@@ -13,7 +13,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Kanal:** YouTube'da "Zaman Kuryesi" (@ZamanKuryesi). Türkçe animasyonlu anlatım: mit, tarih, felsefe, psikoloji, kitap, film.
   - Örnek aldığı kanal TED-Ed.
   - Kanalı bir arada tutan konu değil biçim: animasyonlu anlatım, tek büyük soru, Emrullah sesi, "geçmişten bugüne soru taşıyan kurye" fikri.
-  - **Bakış (kullanıcının cevapları, 28 Kasım):** `kanal/BAKIS.md`. "Bilgi her yerde; bir başkasının gözü değil." Hikâye değil üstüne düşünülen şey (her videoda bir okuyucu), asıl kahraman başkası olabilir, bedel ve bedele verilen tepki, cevaplanmış soru ama açık kalan hüküm. Konu süzgeci oradaki üç soru.
+  - **Bakış (kullanıcının cevapları, 28 Kasım):** `kanal/BAKIS.md`. "Bilgi her yerde; bir başkasının gözü değil." Hikâye değil üstüne düşünülen şey (her videoda bir okuyucu), asıl kahraman başkası olabilir, bedel ve bedele verilen tepki, cevaplanmış soru ama açık kalan hüküm. Konu süzgeci oradaki üç soru. Anlatıcı birinci tekil kurye ("Ben bu hikâyede başka birine bakıyorum"; kullanıcının kararı, 28 Kasım); "ben" kancada ve bedel anında birer kez.
   - Kanal kullanıcının hobi alanı: amaç yalnız izlenme değil, ilgisini çeken fikirleri paylaşmak. Büyüme için konu ve kaliteden ödün verilmez; kaldıraç paketleme, düzenli yayın ve tek soru biçimi.
 - **Oynatma listeleri** (kanaldaki adlarıyla): Mitoloji ve Felsefe · Tarihin Dönüm Noktaları · Kitapların Sorduğu Sorular · Ekrandaki Felsefe (ayrıca "Türk Tarihi", 2 video). Marka ve altyapı okuması: `analiz/2026-11-27-marka-altyapi.md`.
 - **Kullanıcı:**

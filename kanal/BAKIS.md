@@ -49,6 +49,17 @@ Bakış genelde kapakta görünmez, anlatımda görünür. İstisna: "asıl kahr
 | Midas | dileği gerçekleşen kral | Aristoteles, *Politika* I: altın açlığından ölen Midas örneği |
 | Oidipus | kaçtıkça yaklaşan adam | Sofokles'in kendisi; Freud yalnız tartışmalı bir okuma olarak |
 
-## Açık kararlar (kullanıcıya soruldu, 28 Kasım)
-1. **Anlatıcının "ben"i:** Bakış kanalları bir kişiyle tanınır, ama ses Emrullah ve ekranda yüz yok. Seçenekler: üçüncü kişi sürer; kurye birinci tekil konuşur ("Ben bu hikâyede başka birine bakıyorum"); ileride kullanıcının kendi sesi (bekleyen öneri: ses klonu, kör karşılaştırma).
-2. **Eski videolar:** Yeni bakış yalnız ileriye mi uygulanır, yoksa kanal açıklaması ve banner da ona göre yeniden yazılır mı?
+## Kararlar (kullanıcı, 28 Kasım)
+1. **Anlatıcı birinci tekil kurye.** Emrullah'ın sesi kuryenin "ben"i olur: "Ben bu hikâyede başka birine bakıyorum." Ses değişmez; kendi ses klonu ayrı ve ertelenmiş bir öneri olarak kalır.
+   - Ölçü: "ben" kancada bir kez (bakışı ilan eder) ve bedel anında bir kez (yargı) geçer. Her cümle "bence" olursa yorum yoğunluğu artar, bu da "somut olay tutar" kuralını bozar.
+   - Kurye kendi yargısını söyler; kişilerin iç dünyasını uydurmaz (kaynak kuralı aynen geçerli).
+2. **Kanal açıklaması yeniden yazılır** (`kanal/KANAL_ACIKLAMASI.md`). Banner'daki "geçmişe gider, bir soruyla döner" cümlesi kalır.
+
+## Başkanın eleştirisi (kullanıcı istedi: "beni zorbala")
+1. **Bakış senden gelmezse "Bercan'ın bakışı" olmaz.** Bugüne kadar okumaların çoğunu başkan kurdu, kullanıcı onayladı. Kanalın farkı kullanıcının bakışıysa, her videoda o bakış kullanıcının kendi cümleleriyle alınmalı. Öneri: iskeletten önce kullanıcı 3–5 cümle yazar: "Bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne?" Başkan bunu zenginleştirir ve sınar, yerine yazmaz. (Kullanıcıya soruldu.)
+2. **"Mitler çocuk masalı gibi" riski.** Camus'nün denemesi kısa, çünkü okuru Sisifos'u zaten biliyor; bizim izleyicimiz çoğu zaman bilmiyor. Hikâyeyi küçümseyen anlatım onu aceleyle geçer ve doğrudan fikre atlar; veri bunun bedelini söylüyor (soyut açıklama düşürür, Mary Stuart 1:12–1:36). Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur.
+3. **Borges zevki okurda çalışır, videoda çalışmaz.** "İlk okuduğumda hiçbir şey anlamam" diyen okur sayfayı yeniden açar; izleyici 0:30'da çıkar. Labirent yapıda olabilir (bölümler birbirini aynalar, son başa döner), cümlede olamaz. Her cümle ilk duyuşta anlaşılır.
+4. **"Her konuyu yapabilirim" dağınıklığın kaynağıydı.** Sınır konu süzgecidir; süzgeçten geçmeyen konu ilginç de olsa yapılmaz.
+5. **Belirsiz son emek ister.** *Başlangıç* belirsizliğini iki saatlik çözülmüş bir hikâyeyle kazanır. 12 dakikalık videoda olay çözülmeden bırakılan son "boşa izledim" okunur. Kural: olay kapanır, hüküm açık kalır.
+6. **Sezgi ile popüler psikoloji arasındaki çizgi.** Kullanıcı psikoloji okuyor; kanalın güvenilirliği tam olarak bu çizgiden gelir. Klinik terim ("narsisizm", "Oidipus kompleksi") kullanıldığında ne olduğu ve ne olmadığı bir cümleyle söylenir.
+7. **Darboğaz yer değiştirir.** Dört günde bir video ve her videoda kullanıcının okuması: yavaşlayan üretim değil, düşünme süresi olur. Okuma birkaç video önden toplanır (seri planı bunu kolaylaştırır).
