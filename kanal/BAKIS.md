@@ -1,5 +1,7 @@
 # Zaman Kuryesi'nin bakışı
 
+**Katman: ilke (kullanıcının kararı, 28 Kasım).** Bu belge pusuladır, kalıp değil. Her video yapısına göre ilkelerden sapabilir; sapma plana bir satırla, gerekçesiyle yazılır.
+
 Kaynak: kullanıcının 28 Kasım 2026'daki cevapları (on soru). Başkan zenginleştirdi; açık kalan kararlar en altta.
 Amaç: kanal konuyla değil bakışla bir arada dursun. Konu tıklamayı getirir, bakış izleyiciyi tutar ve geri getirir.
 
@@ -27,7 +29,7 @@ Amaç: kanal konuyla değil bakışla bir arada dursun. Konu tıklamayı getirir
    - Kullanıcı psikoloji okuyor. Psikolojik okuma kanalın doğal dili, ama klinik iddia gibi sunulmaz.
 
 ## Konu süzgeci
-Kullanıcı her konuyu yapabileceğini söylüyor. Sınırı konu değil süzgeç çizer. Bir konu şu üç sorudan en az ikisine "evet" diyorsa bizimdir:
+Kullanıcı her konuyu yapabileceğini söylüyor. Sınırı konu değil süzgeç çizer. Bir konu şu üç sorudan en az ikisine "evet" diyorsa güçlü adaydır (demiyorsa zayıf aday; seçilirse gerekçesi yazılır):
 1. Hikâyenin asıl kahramanı başlıktaki kişiden başkası olabilir mi?
 2. Belirgin bir bedel anı ve o bedele verilmiş bir tepki var mı?
 3. Bu hikâyeye herkesten başka bakmış bir okuyucu var mı (ya da biz o okumayı kurabilir miyiz)?
@@ -59,7 +61,7 @@ Bakış genelde kapakta görünmez, anlatımda görünür. İstisna: "asıl kahr
 1. **Bakış senden gelmezse "Bercan'ın bakışı" olmaz.** Bugüne kadar okumaların çoğunu başkan kurdu, kullanıcı onayladı. Kanalın farkı kullanıcının bakışıysa, her videoda o bakış kullanıcının kendi cümleleriyle alınmalı. Öneri: iskeletten önce kullanıcı 3–5 cümle yazar: "Bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne?" Başkan bunu zenginleştirir ve sınar, yerine yazmaz. (Kullanıcı onayladı.)
 2. **"Mitler çocuk masalı gibi" riski.** Camus'nün denemesi kısa, çünkü okuru Sisifos'u zaten biliyor; bizim izleyicimiz çoğu zaman bilmiyor. Hikâyeyi küçümseyen anlatım onu aceleyle geçer ve doğrudan fikre atlar; veri bunun bedelini söylüyor (soyut açıklama düşürür, Mary Stuart 1:12–1:36). Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur.
 3. **Borges zevki okurda çalışır, videoda çalışmaz.** "İlk okuduğumda hiçbir şey anlamam" diyen okur sayfayı yeniden açar; izleyici 0:30'da çıkar. Labirent yapıda olabilir (bölümler birbirini aynalar, son başa döner), cümlede olamaz. Her cümle ilk duyuşta anlaşılır.
-4. **"Her konuyu yapabilirim" dağınıklığın kaynağıydı.** Sınır konu süzgecidir; süzgeçten geçmeyen konu ilginç de olsa yapılmaz.
+4. **"Her konuyu yapabilirim" dağınıklığın kaynağıydı.** Sınır konu süzgecidir; süzgeçten geçmeyen konu zayıf adaydır; yine seçilirse neden seçildiği yazılır.
 5. **Belirsiz son emek ister.** *Başlangıç* belirsizliğini iki saatlik çözülmüş bir hikâyeyle kazanır. 12 dakikalık videoda olay çözülmeden bırakılan son "boşa izledim" okunur. Kural: olay kapanır, hüküm açık kalır.
 6. **Sezgi ile popüler psikoloji arasındaki çizgi.** Kullanıcı psikoloji okuyor; kanalın güvenilirliği tam olarak bu çizgiden gelir. Klinik terim ("narsisizm", "Oidipus kompleksi") kullanıldığında ne olduğu ve ne olmadığı bir cümleyle söylenir.
 7. **Darboğaz yer değiştirir.** Dört günde bir video ve her videoda kullanıcının okuması: yavaşlayan üretim değil, düşünme süresi olur. Okuma birkaç video önden toplanır (seri planı bunu kolaylaştırır).
