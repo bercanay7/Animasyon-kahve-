@@ -32,6 +32,7 @@ Kaynak: kullanıcının tarayıcı ajanına çektirdiği salt okuma raporu (PDF,
 | Prometheus bitiş ekranı | **Eklenemedi:** alan yetmedi, değişiklik atıldı (Abone ol + Sisifos aynı). Gerekirse kart ile. |
 | Narkissos bitiş ekranı | + "Mitoloji ve Felsefe" oynatma listesi. |
 | Kafka bitiş ekranı | Yoktu; + Abone ol + Narkissos videosu (6:18–6:38). |
+| Narkissos bitiş ekranı (28 Kasım, Dorian yayında; kullanıcının ajanı, Claude in Chrome) | **"Mitoloji ve Felsefe" listesi kaldırıldı, yerine Dorian Gray videosu (sağ üst, 8:31–8:51).** 4. öğe sol üste sığmadı (Sisifos'la 3 px, "öğeler çakışamaz"); verilen yedek yol uygulandı. Sisifos (sol alt) ve Abone ol (sağ alt) aynı. Kaydedildi, yeniden yüklemede kalıcı. Önce/sonra görüntüleri: `narkissos-bitis-ekrani-once.png`, `-sonra.png` (kullanıcıda). |
 Şerit denemesi Ş2'nin başlangıcı: bitiş ekranı değişiklikleri 27 Kasım'da yürürlükte.
 
 ## Aday 3 elendi (kullanıcı, 27 Kasım)

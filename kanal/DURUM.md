@@ -28,7 +28,7 @@ Son güncelleme: 28 Kasım 2026.
 ## Yayında (ölçüm bekleyen)
 | Video | Yayın | Ölçüm |
 |---|---|---|
-| Narkissos | 24 Kasım | 48. saat ve 4. gün alındı (`analiz/2026-11-26-narkissos-48saat.md`): tutma en iyi (%48,4, 0:30 %66), gösterim 2,8 B'de durdu; "Önemli an" kapağın vaadi (3:13–5:01). Bitiş ekranına Dorian bekliyor; 7. gün 1 Aralık |
+| Narkissos | 24 Kasım | 48. saat ve 4. gün alındı (`analiz/2026-11-26-narkissos-48saat.md`): tutma en iyi (%48,4, 0:30 %66), gösterim 2,8 B'de durdu; "Önemli an" kapağın vaadi (3:13–5:01). Bitiş ekranına Dorian eklendi (28 Kas, listenin yerine); 7. gün 1 Aralık |
 
 ## Video arşivi
 Bitmiş videolar depoda tutulmaz (27 Kasım). Her teslimden sonra kullanıcı YouTube kopyasını Google Drive'daki "Zaman Kuryesi / teslim" klasörüne atar; YouTube'un sakladığı dosya yeniden sıkıştırılmış kopyadır, yüklenen dosya değil. Depodan çıkarılan eski çıktılar git geçmişinde: `kanal/arsiv/cikarilan_videolar_2026-11-27.md`.
