@@ -55,8 +55,8 @@ Bakış genelde kapakta görünmez, anlatımda görünür. İstisna: "asıl kahr
    - Kurye kendi yargısını söyler; kişilerin iç dünyasını uydurmaz (kaynak kuralı aynen geçerli).
 2. **Kanal açıklaması yeniden yazılır** (`kanal/KANAL_ACIKLAMASI.md`). Banner'daki "geçmişe gider, bir soruyla döner" cümlesi kalır.
 
-## Başkanın eleştirisi (kullanıcı istedi: "beni zorbala")
-1. **Bakış senden gelmezse "Bercan'ın bakışı" olmaz.** Bugüne kadar okumaların çoğunu başkan kurdu, kullanıcı onayladı. Kanalın farkı kullanıcının bakışıysa, her videoda o bakış kullanıcının kendi cümleleriyle alınmalı. Öneri: iskeletten önce kullanıcı 3–5 cümle yazar: "Bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne?" Başkan bunu zenginleştirir ve sınar, yerine yazmaz. (Kullanıcıya soruldu.)
+## Başkanın eleştirisi (kullanıcı istedi: "beni zorbala"; hepsi 28 Kasım'da kural oldu, `CLAUDE.md` iş akışı 1–3 ve senaryo kuralları)
+1. **Bakış senden gelmezse "Bercan'ın bakışı" olmaz.** Bugüne kadar okumaların çoğunu başkan kurdu, kullanıcı onayladı. Kanalın farkı kullanıcının bakışıysa, her videoda o bakış kullanıcının kendi cümleleriyle alınmalı. Öneri: iskeletten önce kullanıcı 3–5 cümle yazar: "Bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne?" Başkan bunu zenginleştirir ve sınar, yerine yazmaz. (Kullanıcı onayladı.)
 2. **"Mitler çocuk masalı gibi" riski.** Camus'nün denemesi kısa, çünkü okuru Sisifos'u zaten biliyor; bizim izleyicimiz çoğu zaman bilmiyor. Hikâyeyi küçümseyen anlatım onu aceleyle geçer ve doğrudan fikre atlar; veri bunun bedelini söylüyor (soyut açıklama düşürür, Mary Stuart 1:12–1:36). Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur.
 3. **Borges zevki okurda çalışır, videoda çalışmaz.** "İlk okuduğumda hiçbir şey anlamam" diyen okur sayfayı yeniden açar; izleyici 0:30'da çıkar. Labirent yapıda olabilir (bölümler birbirini aynalar, son başa döner), cümlede olamaz. Her cümle ilk duyuşta anlaşılır.
 4. **"Her konuyu yapabilirim" dağınıklığın kaynağıydı.** Sınır konu süzgecidir; süzgeçten geçmeyen konu ilginç de olsa yapılmaz.

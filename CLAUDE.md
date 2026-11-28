@@ -61,12 +61,15 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
    - Türkçede boşluk, dünyada yankı: `araclar/talep/iki_dil.py "tr|en"`.
    - (b) Başlık ve kapak izleyiciye kendi hayatından bir soru soruyor mu?
    - (c) **Arama niyeti (28 Kasım):** bu kelimeyi arayan kişi bizim anlatımımızı mı istiyor? "Narsisizm" arayan psikoloji testi, "I. Elizabeth" arayan tarih özeti istiyordu; iki video da aramadan 5–7 görüntüleme aldı. Niyete uyan uzun kuyruklu ifade seçilir ("Narkissos efsanesi", "Pandora'nın kutusu nedir", "panik kelimesinin kökeni").
+   - (d) **Konu süzgeci (28 Kasım, `kanal/BAKIS.md`):** asıl kahraman başkası olabilir mi, bedel anı var mı, hikâyeye başka bakan bir okuyucu var mı? İkisine "evet" demeyen konu ilginç de olsa yapılmaz.
    - Kontrol zayıfsa açı kullanıcıya önerilir; konuyu değiştirmek kullanıcının kararıdır.
    - Konu taramaları: `analiz/2026-11-1*-konu-adaylari*.md`, `2026-11-2*-turkce-*.md`, `2026-11-23-bosluk-2-ve-gilgamis.md`.
 2. **Kullanıcının fikri sorulur (kullanıcının kararı, 22 Kasım):** konu seçildikten sonra, iskeletten önce kısa ve seçenekli sorular sorulur.
    - Amaç herkesin yaptığı anlatım değil, farklı bir bakış; ama sıkıcı olmamalı.
    - Öne alınacak üç bakış: kaybedenin ya da sıradan birinin gözünden; bir nesnenin yolculuğu; bildiğimiz hikâyeyi arşivle bozmak.
    - Konu taramasında adaylar bu üç bakışla da tartılır.
+   - **Kullanıcının okuması (28 Kasım):** iskeletten önce kullanıcı kendi cümleleriyle 3–5 cümle yazar: bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne? Başkan zenginleştirir ve sınar, yerine yazmaz. Okumalar birkaç video önden toplanır (darboğaz düşünme süresi).
+   - Her videonun bir okuyucusu olur (Camus, Azra Erhat gibi); okuyucu soyut ders değil, sahne olarak verilir. Özeti yetmez: kurye okumayı izleyicinin bugünkü sorusuna taşır.
 3. **Paketleme taslağı ve iskelet** (senaryodan önce, `uretim_plani.md`):
    - **En az 10 başlık adayı.** Her biri şu sorularla elenir:
      - izleyiciye kendi hayatından soru soruyor mu?
@@ -83,7 +86,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
      - kahraman (her zaman başlıktaki karakter değildir) ve her adımın cümle numarası;
      - merak döngüleri (soru → cevap cümlesi);
      - bir önceki videonun iskeleti.
-   - Kanalın imzası: "yolculuk nerede kırıldı?"
+   - Kanalın imzası: "yolculuk nerede kırıldı?" Kırıldığı yerde bedel gelir; karakteri bedele verdiği tepki gösterir. Senaryoda bedel ve tepki cümleleri işaretlenir.
 4. **Senaryo** (`senaryo.json`; `tts` seslendirme metni, `alt` altyazı):
    - Aşağıdaki "Senaryo ve kurgu kuralları"na uyar.
    - **Tempo kontrolü:** `python3 araclar/analiz/tempo_kontrol.py PROJE/senaryo.json --yazar "…"`. Seslendirmeden sonra `timeline.js` ile tekrarlanır.
@@ -150,6 +153,12 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
   - İksir, abone çağrısı ve bitiş ekranına yönlendirme hikâyenin son anının içinde verilir.
   - İfşadan sonra yorum kısa tutulur.
   - Anlatım "… ekranda" diyorsa o kelime bitiş ekranının (son 20 sn) içinde olur.
+- **Bakışın senaryo kuralları (kullanıcının kararı, 28 Kasım; `kanal/BAKIS.md`):**
+  - Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur; fikre atlamak için hikâye aceleyle geçilmez.
+  - Labirent yapıda olabilir (bölümler birbirini aynalar, son başa döner), cümlede olmaz: her cümle ilk duyuşta anlaşılır.
+  - Belirsiz son: olay kapanır, hüküm açık kalır. Kapanmamış olay "boşa izledim" okunur.
+  - Kötüyü anlamak aklamak değildir: anlatım onun gözünden bakar, hüküm vermez.
+  - Klinik ya da bilimsel terim geçtiğinde ne olduğu ve ne olmadığı bir cümleyle söylenir; olgu ile yorum karışmaz, yorum "bence" ya da "bir okumaya göre" diye işaretlenir.
 - **Uzunluk tutmayı bozmaz** (10 video). Her bölüm kendi küçük merak sorusuyla açılır; YouTube bölüm damgaları konur.
 - **Sadelik:** her bölümün tek kahramanı, tek karşıtı, tek mekânı olur ("isimlerden beynim allak bullak", Medici).
 - **Kahramanın Yolculuğu** kalıp değil, kontrol listesidir; uymayan aşama zorlanmaz (tablo: `kanal/arsiv/depo_akis_2026-11-23.md`).
