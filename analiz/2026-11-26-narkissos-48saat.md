@@ -77,3 +77,35 @@ TO sabit (%2,2–3,1), gösterim her hafta yarıya yakın düşüyor. Sisifos da
 
 ### Hüküm (başkan)
 **Algoritma cezası yok.** Kanal durumu temiz, kitle ayarı doğru, "değiştirilmiş içerik" ayarı farkı açıklamıyor. Videoların hepsi aynı 2–3 B'de duruyor, çünkü kanalın bütün gösterimi Sisifos dalgasından sonra her hafta yarılanıyor ve yeni video önce bu havuza gösteriliyor. Video kalitesi düşmüyor, yükseliyor (Narkissos: kanalın en iyi tutması). Narsisizm kapısı aramada 48 saatte işe yaramadı; arama trafiği haftalar içinde birikir, 7. günde yeniden bakılır.
+
+## Ek (28 Kasım 22:09, ~100. saat): 4. gün okuması
+Kaynak: kullanıcının Studio (telefon) ekran görüntüleri; Genel Bakış, Erişim, Etkileşim, Kitle.
+
+### Ham veri (46. saatle karşılaştırmalı)
+| | 46. saat | ~100. saat |
+|---|---|---|
+| Gösterim | 2,4 B | **2,8 B** |
+| TO | %2,8 | **%2,9** |
+| Görüntüleme | 150 | **174** (Studio: "normalden 16 daha az") |
+| Ortalama izleme | 4:13 (%47,6) | **4:17 (%48,4)**; "normalden 0:59 daha fazla" |
+| 0:30 | %67 | **~%66** ("standart değer") |
+| Son 48 saatte görüntüleme | – | 21 |
+- Gösterim eğrisi ~2. günden sonra düz; son iki günde +0,4 B. Video ilk deneme grubundan sonra yeni kitleye açılmadı.
+- Keşif (ömür boyu): göz atma %41,4 · önerilen %21,8 · kanal sayfaları %16,1 · diğer YouTube %5,8 · diğer %14,9. Görüntüleme: YouTube önerileri 73 · abonelik akışı 35 · kanal sayfaları 28 · diğer YouTube 10 · diğer 26.
+- **Önerilen kaynakları hâlâ ilgisiz** (ilahi %5,4, Volvo incelemesi %5,4, Kirpi Mesafesi %2,7, altın fiyatı %2,7, astroloji %2,7). Kendi videolarımız yok. "Kullanıcıların izlediği diğer içerikler": yeterli veri yok.
+- Arama: görünen tek terim "yer6" (%11,1, alakasız). **"Narsisizm" kapısı 4. günde de çalışmıyor.**
+- Kitle: yeni %42,2 · sıradan %57,8 · düzenli < %0,1. Abonelerden gelen izlenme süresi %57,4. Türkiye %76,2.
+- Cihaz (izlenme süresi): telefon %65,8 · TV %13,3 (birlikte izleme 1,44) · bilgisayar %12,6 · tablet %8,2.
+- Altyazı: yok %75,0 · Türkçe %23,3 · İngilizce %1,7. Hype 0.
+
+### Yeni: Studio "Önemli an" işareti, ~3:13–5:01
+Kare piksellerinden okundu (±5 sn). SRT'de bu aralık **kaynak sahnesi**: Narkissos suya uzanır (3:14) → sudaki yüze âşık olur → Ovidius'un seslenişi (3:53–4:10) → "Ama gidemez" (4:14) → aynadaki hareketler (4:22–4:31) → **"O benim. Anladım."** (4:38) → **"Artık yanılmıyor. Ama yine de gidemiyor."** (4:45) → "Sahip olduğum şey beni yoksul etti" (4:55).
+- Studio işaretli aralıkta eğri yatay (~%53–55); gövdenin geri kalanından yatık.
+- **Bu iki kapağın da vaadi:** "O BENİM" ve "ANLADI. YİNE DE GİDEMEDİ." (kazanan, %61). Kapağın vaat ettiği an filmin en çok tutan bölümü oldu. CLAUDE.md'deki "kapağın vaadi senaryoda karşılanır" kuralı ilk kez tutmayla eşleşti.
+- Somut sahne (su, el, gözyaşı) ve kişinin kendi sözü (Ovidius'tan) art arda: "somut olay tutar" ve "iç dünya kendi sözlerinden" kurallarına bir kanıt daha.
+
+### Hüküm (başkan, 4. gün)
+- **Video kalitesi kanalın en iyisi, dağıtımı en zayıfı.** Tutma ve TO medyanın üstünde; gösterim 2,8 B'de durdu, önerilen kaynakları rastgele, arama yok.
+- Paketleme değişmez: TO %2,9, kapak testi açık ayrıştı. Sorun tıklama değil, gösterim havuzu (CLAUDE.md "TO iyi ama gösterim yoksa").
+- Şerit denemesi bu teşhisi sınıyor: Narkissos'un önerilen listesinde Dorian ve Sisifos görünürse bağ çalışıyor demektir (Ş1). Bitiş ekranına Dorian eklenmesi bekliyor (28 Kasım hatırlatıcısı).
+- 7. gün (1 Aralık): arama terimleri ve önerilen kaynakları yeniden okunur.
