@@ -52,6 +52,10 @@ Dorian Gray, Dorian Gray'in Portresi, Dorian Grayin Portresi, Oscar Wilde, Doria
 ## Sabit yorum (cevabı vermez)
 Wilde'a göre Basil "olduğunu sandığı" kişiydi, Lord Henry "dünyanın onu sandığı", Dorian ise "olmak istediği". Sence güzellik bir lanet miydi, yoksa lanet "kimse görmüyor" düşüncesi mi? Kimse görmeseydi senin portren bugün nasıl görünürdü?
 
+Aynı hikâyenin öteki yüzü: kendi yansımasına bakmaktan kurtulamayan Narkissos 👉 [Narkissos videosunun bağlantısı]
+
+(28 Kasım: şerit kuralı gereği sabit yorum bitiş ekranının ikinci öğesine, Narkissos'a bağlanır.)
+
 ## SEO (19 Kasım; YouTube otomatik tamamlama, `uretim_plani.md` §1)
 | Arama (hl=tr, gl=tr) | Ne çıktı | Nerede kullanıldı |
 |---|---|---|
