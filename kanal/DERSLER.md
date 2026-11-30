@@ -117,6 +117,7 @@ Ayrıntı: `dorian-gray/geriye_bakis.md`, `dorian-gray/uretim_plani.md`.
 - **Başlık uzunluğu karakterle sayılır:** 54 karakterlik başlık mobilde sorunun ortasında kesiliyordu; tanıdık kapı + soru 42 karaktere sığdı.
 - **Fable'ın tek son yorumu (kullanıcının düzeni):** iki engelleyici bulgu (yaka, bitiş ekranı) ve dört görüntü düzeltmesi getirdi; bir saatlik bedeli yayın öncesi yeniden üretimle karşılaştırıldığında ucuz. Bulgu "iddia" olarak alındı, her biri karede doğrulandı; bir düzeltme denemesi (cinayette öne uzanan kol) yeni bir kusur doğurduğu için tekrar çizildi.
 - **Paralel render yerine öncelik:** iki film aynı 4 çekirdeği paylaşırken, yarın yayımlanacak olanın kodlaması için öteki render'ın süreçleri `kill -STOP` ile durdurulup sonra `-CONT` ile sürdürüldü; Playwright işçileri sorunsuz devam etti.
+- **Yayın verisi (48. saat, 30 Kasım; `analiz/2026-11-30-dorian-48saat.md`):** hikâyeden sonraki mahkeme sahnesi kuyruğu 0 puan/dk (Narkissos'un kavram tarihi kuyruğu 2,1 × gövde): gerçek dünya bölümü sahne olarak kurulursa tutuyor. Kancadaki kimlik cümlesi ("Wilde bu soruyu 1890'da bir romanda sordu") 7 sn'de −17; 0:30 %53. "Yıllar geçer" özeti (3:07–3:31) Studio'nun iki düşüşü.
 
 ## Lale Çılgınlığı dersleri (22 Kasım 2026)
 Ayrıntı: `lale-cilginligi/geriye_bakis.md`, `lale-cilginligi/uretim_plani.md`, `lale-cilginligi/kaynak/DOGRULAMA.md`.

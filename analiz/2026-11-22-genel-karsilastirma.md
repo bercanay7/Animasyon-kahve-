@@ -21,6 +21,7 @@ Yaş farkı var: eski videolar için ilk 7 gün ya da ömür boyu, yeni videolar
 | Ran | 17 Kas | 8:03 | film | yok (2,2 B; 7. gün 3,9 B) | **%3,0** (7. gün %2,8) | ≈80 | 66 (7. gün 63) | %39 (7. gün %38) |
 | Mary Stuart | 20 Kas | 20:49 | kitap + tarih | yok (2,2 B; 7. gün 3,0 B) | %2,3 (7. gün %2,4) | **≈88** (7. gün ≈87) | **70** (7. gün 70; Studio 74) | %36 (7. gün %37) |
 | Narkissos | 24 Kas | 8:52 | mit + psikoloji | yok (46. sa 2,4 B) | %2,8 | – | – | **%48** |
+| Dorian Gray | 28 Kas | 8:16 | edebiyat | yok (48. sa **3,9 B**) | %1,5 | ≈83 | 53 | %34 |
 | **Medyan** | | | | | %1,8 | ≈77 | 61 | %40 |
 
 ## 2. Dağıtım: izlenme neden az?
