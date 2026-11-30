@@ -34,3 +34,5 @@ Kapak sistemi gösterim sorununun küçük bir parçasıdır. Tıklama oranı za
 - videolar arası bağlantı;
 - ana sayfa sekmesi;
 - konu dışı Shorts üretmemek.
+
+- **Test gözlemi (30 Kasım, iki video; kural değil):** eylem ya da bedel söyleyen yazı, yer gösteren yazıyı geçti: Narkissos "ANLADI. YİNE DE GİDEMEDİ." %61 / "O BENİM" %38; Dorian "BİRKAÇ CÜMLE YETTİ" %59 / "GERÇEK YÜZÜ BURADA" %40 (48. saat, testler sürüyor). Üçüncü videoda da görülürse kapak yazısı kuralına girer.
