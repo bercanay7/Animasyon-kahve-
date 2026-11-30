@@ -117,6 +117,7 @@
   - Önerilen kaynakları ilgisiz eğlence videoları; kanalın kendi videosu ilk beşte yok (şerit izi yok). Arama 2 ilgisiz terim.
   - Tahminler: D1 tutmadı (kimlik cümlesinde 0:10 %83 → 0:17 %66), D2 tuttu, **D3 tuttu: mahkeme sahnesi kuyruğu 0 puan/dk; Narkissos'un kavram tarihi kuyruğu 2,1 × gövde.** Studio düşüşleri ~3:08 ve ~3:28, "yıllar geçer" özetinde. Üç videoda 9 tahminden 6'sı tuttu; tutmayanlar kancada.
   - Kapak testi (2 gün 1 saat): **A "GERÇEK YÜZÜ BURADA" %40 / B "BİRKAÇ CÜMLE YETTİ" %59** (sürüyor); 177 görüntüleme, aynı yaştaki 10 videoda 5. Narkissos'tan sonra ikinci kez eylem/bedel söyleyen yazı, yer gösteren yazıyı geçiyor.
+  - Cihaz (izlenme süresi): telefon %58,9, bilgisayar %21,7, tablet %15,9, TV %3,5 (kanalın en düşük TV payı).
   - Karar: paketleme değişmez (kapak testi sürüyor). 7. gün 5 Aralık: Studio 0:30, cihaz, önerilen kaynakları.
 - **Mary Stuart ("Kalbinle mi Yaşarsın, Aklınla mı? | I. Elizabeth ve Mary Stuart"; 20:49; kapak testi "RAKİBİNE SIĞINDI" / "İDAMINA KIRMIZI GİYDİ"), 45. saat (22 Kasım; ayrıntı `analiz/2026-11-22-mary-stuart-45saat.md`):**
   - 2,2 B gösterim (iki küçük basamak, ~25. saatten beri düz; büyük test yok), TO %2,3, ~145 görüntüleme (YouTube önerileri 106, abonelik akışı 19, kanal 10, arama yok). Ortalama 7:24 (%35,6). **0:10'da ≈%88, 0:30'da %70: kanalın en iyi açılışı.** Gösterim başına izlenme %2,3 × 7,4 dk ≈ **0,17 dk: kanalın en iyisi.**
