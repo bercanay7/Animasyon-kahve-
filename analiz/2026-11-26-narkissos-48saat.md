@@ -109,3 +109,44 @@ Kare piksellerinden okundu (±5 sn). SRT'de bu aralık **kaynak sahnesi**: Narki
 - Paketleme değişmez: TO %2,9, kapak testi açık ayrıştı. Sorun tıklama değil, gösterim havuzu (CLAUDE.md "TO iyi ama gösterim yoksa").
 - Şerit denemesi bu teşhisi sınıyor: Narkissos'un önerilen listesinde Dorian ve Sisifos görünürse bağ çalışıyor demektir (Ş1). Bitiş ekranına Dorian eklenmesi bekliyor (28 Kasım hatırlatıcısı).
 - 7. gün (1 Aralık): arama terimleri ve önerilen kaynakları yeniden okunur.
+
+## 7. gün (1 Aralık 2026, 18:01; kullanıcının telefon ekran görüntüleri)
+Not: Dorian 28 Kasım'da çıktı; 5–7. günler örtüşüyor. Dorian'ın bitiş ekranında Narkissos var (şerit).
+
+### Ham veri (4. günle karşılaştırmalı)
+| | ~100. saat | 7. gün |
+|---|---|---|
+| Gösterim | 2,8 B | **3,1 B** (eğri 2. günden sonra yatay; geç test yok) |
+| TO | %2,9 | **%2,9** |
+| Görüntüleme (trafik toplamı) | 174 | **~186** |
+| Ortalama izleme | 4:17 (%48,4) | **4:19 (%48,8)** |
+| 0:30 | ~%66 | **%66,5** (araç) · Studio "%65 kadarı, standart değer" |
+- Trafik (görüntüleme): YouTube önerileri 73 (sıradaki 39, ana sayfa 34; Studio "normal 90–490", yani altında) · kanal sayfaları 36 · abonelik akışı 36 · YouTube arama **11** · diğer YouTube 11 · bildirim 6 · doğrudan 4 · **bitiş ekranları 4** · oynatma listeleri 3 · harici 2 (Google arama).
+- Keşif: göz atma %38,3 · önerilen %20,7 · kanal sayfaları %19,1 · arama %5,8 · diğer %16,0.
+- Arama terimleri: görünen tek terim yine "yer6" (%9,1, alakasız).
+- Önerilen kaynakları: ilahi %5,1 · Volvo incelemesi %5,1 · Kirpi Mesafesi %2,6 · altın fiyatı %2,6 · astroloji %2,6. **Kendi videolarımız yine yok.**
+- Kitle: yeni %41,8 · sıradan %58,2 · düzenli < %0,1. Abonelerden izlenme süresi **%57,9**. Türkiye %69,7. Altyazı: yok %73,4 · Türkçe %21,3 · İngilizce %1,6. Cihaz: telefon %64,7 · TV %13,4 (birlikte izleme 1,40) · bilgisayar %12,8 · tablet %9,1. Beğenme oranı %100 (kanal %99,1).
+- Studio işaretleri: Giriş (0:30 %65) ve Önemli an (~3:13–5:01, kaynak sahnesi; 4. günde de vardı). Artış ve Düşüş yok.
+- **Kapak testi sonucu bu ekranlarda yok** (48. saatte "O BENİM" %38 / "ANLADI. YİNE DE GİDEMEDİ." %61).
+
+### Eğri (7. gün; `elde_tutma.py`, `--kirp 200,1030,1100,1600`, 1170×2532; iki ekran aynı okumayı verdi)
+0:10 %78 · 0:20 %69 · **0:30 %66,5** · 0:45 %64 · 1:00 %61 · 2:00 %57 · 3:00 %56 · 4:00 %52 · 5:00 %52,5 · 6:00 %51 · 6:30 %50 · 7:00 %45 · 8:00 %43 · 8:30 %42 · son %26.
+- Gövde 1:00 → 6:21 (%61 → %50,5): **2,0 puan/dk** (48. saatte 2,8).
+- Kaynak sahnesi 3:13–5:01 yatay (%56 → %52); "Önemli an" yerinde.
+
+### Tahminlerin 7. gün kontrolü
+- **N1 tuttu.** 0:30 %66,5 (≥ %65); 0:21 %69 → 0:45 %64, düşüp geri çıkma yok.
+- **N2 tuttu, daha belirgin.** Kavram tarihi kuyruğu 6:23 %50 → 7:52 %43: **4,7 puan/dk = gövdenin 2,4 katı** (48. saatte 2,1 ×). En dik yer 6:33–6:45 (1646 öğüt kitabı, −4) ve 6:56–7:01 (psikiyatr, −1); Freud cümlelerinde 45→43.
+- **N3 bu kez tuttu.** 0:48 %64 → 0:59 %62 (−2; 48. saatte −4). Delfi cümlesi gürültü içinde.
+- Dorian D3 ile birlikte: **somut sahneyle kurulan kuyruk düz, kavram tarihi kuyruğu dik** (iki videoda, aynı yaşta yeniden doğrulandı).
+
+### Okuma (başkan)
+1. **Dalga yok; havuz açıklaması değişmedi.** 7 günde 3,1 B (Mary 3,0 B, Ran 3,9 B). Ana sayfa 34 görüntüleme, Studio'nun "normal 90–490" aralığının altında: video iyi tutuyor ama ana sayfa ona yer vermiyor.
+2. **"Narsisizm" arama kapısı 7 günde çalışmadı.** 11 arama görüntülemesi, görünen terim alakasız. Mary Stuart'ta "I. Elizabeth" 7 günde 7 getirmişti. **İkinci video doğruladı:** tanıdık ad başlıkta tıklamayı taşıyor (TO %2,9), arama trafiği getirmiyor; sebep arama niyeti (narsisizm arayan test ve tanı istiyor). CLAUDE.md "Ölçüt çizgisi"nde Teşhis satırı güncellendi; iş akışındaki (c) arama niyeti adımı bunun karşılığı.
+3. **Şeridin ilk işareti: bitiş ekranından 4 görüntüleme.** 4. günde bu kaynak listede yoktu; Dorian (28 Kasım) bitiş ekranında Narkissos'u gösteriyor. Küçük ama sıfır değil (Ş2 ölçütü: bitiş ekranı payı ≥ %0,5; burada ~%2). Önerilen kaynaklarında kendi videomuz hâlâ yok (Ş1 henüz işaret vermiyor).
+4. **Abonelerden izlenme süresi %57,9:** kanalın en yükseklerinden. Videoyu çoğunlukla mevcut kitle taşıyor; yeni kitleye açılma yok.
+
+### Karar (başkan, 7. gün)
+- **Narkissos kapandı: paketleme değişmez.** TO %2,9 medyanın üstünde; kapak testi 48. saatte açık ayrışmıştı (sonuç ekranı gelirse eklenir).
+- CLAUDE.md: Teşhis satırında arama kapısı gözlemi iki videoda 7. günle doğrulandı.
+- Şerit: Gılgamış (2 Aralık) bitiş ekranı ve sabit yorumu Narkissos/Dorian şeridine bağlanır; 13 Aralık hükmünde bitiş ekranı payı ve önerilen kaynakları yeniden okunur.

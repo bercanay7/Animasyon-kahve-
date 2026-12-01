@@ -71,6 +71,6 @@ Ran 7. gün (24 Kasım): gösterim 3,9 B (dalga yok; 5,5. günde +0,6 B küçük
 
 Mary Stuart 7. gün (27 Kasım): gösterim 3,0 B (dalga yok), TO %2,4, 225 görüntüleme, ort. 7:38 (%36,6), 0:10 ≈%87, **0:30 %70** (Studio %74; çizgi ≥%61: geçti), **abone izlenme payı %44,9** (çizgi ≤%20: tutmadı), kapak testi berabere (%57/%42), gösterim başına izlenme ≈0,18 dk.
 
-Narkissos 46. saat (26 Kasım): gösterim 2,4 B (dalga yok), TO %2,8, ort. **4:13 (%47,6; kanalın en iyisi)**, abone izlenme payı %55,0, göz atma %41 / önerilen %25 / kanal sayfası %16. Eğri henüz yok.
+Narkissos 46. saat (26 Kasım): gösterim 2,4 B (dalga yok), TO %2,8, ort. **4:13 (%47,6; kanalın en iyisi)**, abone izlenme payı %55,0, göz atma %41 / önerilen %25 / kanal sayfası %16. Eğri henüz yok. 7. gün (1 Aralık): 3,1 B, TO %2,9, ort. 4:19 (%48,8), 0:30 %66,5, 0:10 %78, abone izlenme payı %57,9.
 
 Dorian Gray 48. saat (30 Kasım): gösterim **3,9 B** (dalga yok, son dört videonun en yükseği), **TO %1,5** (çizgi ≥ %1,8: tutmadı), 161 görüntüleme, ort. 2:47 (%33,8; çizgi %40: tutmadı), 0:10 ≈%83, **0:30 %53** (çizgi ≥ %61: tutmadı), abone izlenme payı %56,4, gösterim başına izlenme ≈0,04 dk.

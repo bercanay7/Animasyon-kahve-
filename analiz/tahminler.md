@@ -22,7 +22,7 @@
 |---|---|---|---|
 | N1 | Köprü yok (kanca sorusu A05'ten sonra ilk cümle hikâye, 0:33). 0:20–0:45'te Ran'daki "düşüp geri çıkma" görülmez; 0:30 (48. saat) ≥ %65. | 0:20–0:45 eğrisi, 0:30 | **Tuttu.** 0:32 %67 (Studio "0:30'da %67,3"); 0:21 %70 → 0:48 %66, düşüp geri çıkma yok (Ran'da 0:31–0:40 −10). |
 | N2 | Hikâye 6:23'te bitiyor; ardından 2 dakikalık kavram tarihi (1646 öğüt kitabı, 1898 hekim, 1899 psikiyatr, Freud). Filmin büyük gövde düşüşü burada, en dik yer F06–F07 (7:19–7:40, "Freud'a göre… Ona göre…", aracın tek soyut dizisi). 6:23–7:50 dik (≥1,5 × gövde ortalaması). | dakika başına kayıp | **Tuttu.** 6:21 %47 → 7:52 %38: 5,9 puan/dk; gövde (1:00–6:21) 2,8 puan/dk → **2,1 ×**. En dik 6:32–6:59 (−4) ve 7:20–7:52 (−3). Studio işareti yok. |
-| N3 | 0:49 Delfi öğüdü (tek bağlam cümlesi, hikâyenin içinde): küçük, ≤3 puan. | 0:45–1:00 | **Sınırda tutmadı.** 0:48 %66 → 0:59 %62 (−4; ±3 gürültü eşiğinin hemen üstü). |
+| N3 | 0:49 Delfi öğüdü (tek bağlam cümlesi, hikâyenin içinde): küçük, ≤3 puan. | 0:45–1:00 | **Sınırda tutmadı.** 0:48 %66 → 0:59 %62 (−4; ±3 gürültü eşiğinin hemen üstü). **7. gün: tuttu** (0:48 %64 → 0:59 %62, −2). N1 7. gün 0:30 %66,5; N2 7. gün 4,7 puan/dk (2,4 ×). |
 
 ## Dorian Gray (8:16; yayın 28 Kasım 18:00 (kullanıcı, 23 Kasım); 48. saat 30 Kasım, 7. gün 5 Aralık)
 | # | Tahmin | Nasıl sınanır | Sonuç |

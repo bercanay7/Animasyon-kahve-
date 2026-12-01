@@ -229,7 +229,7 @@ Ayrıntı ve kompozisyon menüsü: `kanal/KAPAK_DERSLERI.md`.
 - **Hesaplar:** gösterim başına izlenme süresi = TO × ortalama izleme. Görüntüleme/gösterim TO değildir. Abone sayısı Studio gelişmiş moddan alınır.
 - **Okuma araçları:** elde tutma eğrisi Studio ekran görüntüsünden `araclar/analiz/elde_tutma.py` ile okunur. Eğri ~100–400 izleyicilik; ±3 puanın altındaki fark yok sayılır.
 - **Teşhis (27 Kasım):** kanalda geniş kitleye açılan tek video Sisifos oldu; onun havuzu söndükçe kanalın toplam gösterimi düşüyor, yeni videoların denemesi ise sabit (48 saatte 2–3 B).
-  - Talep kontrolü TO'yu medyanın üstüne taşıyor, ama arama trafiği getirmiyor: "narsisizm" (Narkissos, 48 sa) ve "I. Elizabeth" (Mary Stuart, 7 gün) kapıları aramadan 5–7 görüntüleme getirdi. Trafiğin ~%80'i ana sayfa.
+  - Talep kontrolü TO'yu medyanın üstüne taşıyor, ama arama trafiği getirmiyor: "narsisizm" (Narkissos) ve "I. Elizabeth" (Mary Stuart) kapıları 7 günde aramadan 11 ve 7 görüntüleme getirdi (iki videoda doğrulandı, 1 Aralık): tanıdık ad tıklamayı taşır, aramayı arama niyeti taşır. Trafiğin ~%80'i ana sayfa.
   - Kalan açıklamalar: videolar birbirini beslemiyor (bitiş ekranı payı %0,1) ve kitle kimliği dağınık. Şerit denemesi ikisini sınıyor (`analiz/tahminler.md` Ş1–Ş2, sonuç 13 Aralık).
   - **Kanal denetimi (26 Kasım): ceza yok.** İhtar, kısıtlama, özgün olmayan içerik uyarısı yok; "değiştirilmiş içerik" ayarı gösterimi açıklamıyor. Kanalın haftalık gösterimi Sisifos'tan sonra her hafta yarıya yakın düşüyor (158 B → 64 B → 34 B); yeni videolar bu havuzda 48 saatte 2–3 B alıyor. Ayrıntı: `analiz/2026-11-26-narkissos-48saat.md`.
   - Video video kayıt: `kanal/OLCUTLER_GECMIS.md` ve `analiz/`.
