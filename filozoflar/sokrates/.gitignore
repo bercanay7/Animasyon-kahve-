@@ -2,3 +2,4 @@
 vo/vo.wav
 *.png
 audio/*.wav
+.parts*/
