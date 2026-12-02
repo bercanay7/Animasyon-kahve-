@@ -25,7 +25,7 @@ Son güncelleme: 2 Aralık 2026.
 | Mit serisi (8 bölüm, 26 Aralık – 23 Ocak) | yok (plan) | — | plan onaylandı (28 Kasım): Medusa · Pygmalion · Odysseus · Psykhe · Pandora · Truva atı · Midas · Oidipus; plan belgesi https://claude.ai/artifact/EL8Q7Jnobb537eFQbWxMLu, talep `analiz/2026-11-28-seri-talep.md` | seri onayı 13 Aralık şerit hükmüne bağlı; sonra Medusa için kullanıcının fikri ve paketleme taslağı (iki kapaktan biri `kanal/KAPAK_DERSLERI.md` 1of10 uyarlamalarından, 2 Aralık) |
 | Shorts S5: Shorts'a özel seslendirme + yeni ilk kare (Gılgamış) | `shorts-sart/` | yeni sohbette (27 Kasım, kullanıcı başlatacak) | sırada | ölçüt izlemeye devam eden ≥ %55, tutmazsa Shorts'a ara; kredi onayı üretimden önce; yayın Gılgamış'tan 2–3 gün sonra |
 
-| Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | main | tahmin yazıldı (2 Aralık) | Frankenstein, Çernobil, Stanford kapak testleri bitince doldurulur |
+| Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | `claude/youtube-thumbnail-formats-380n0l` (main'e birleşmeyi bekliyor) | tahmin yazıldı (2 Aralık) | Frankenstein, Çernobil, Stanford kapak testleri bitince doldurulur |
 
 ## Yayında (ölçüm bekleyen)
 | Video | Yayın | Ölçüm |
