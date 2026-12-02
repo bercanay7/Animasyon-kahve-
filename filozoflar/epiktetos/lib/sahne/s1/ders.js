@@ -122,7 +122,7 @@
   plan('P009', (ctx, st) => {
     const t = st.t, tE = PE('P009', 0), tN = PE('P009', 1);
     S1.cam(ctx, lerp(930, 960, E.sine(st.p)), 560, lerp(1.12, 1.17, E.sine(st.p)));
-    S1.vaseRoom(ctx, t, { win: false, lamp: [380, FL - 6, 1.6] });
+    S1.vaseRoom(ctx, t, { win: false, lamp: [860, FL - 6, 1.6] });
     // pano: duvarda fresk gibi; 'efendisi'nde ortadan dışa boyanır (kırmızı pano, okra çerçeve, içinde tomarlı siluet)
     const px = 1050, py = 250, pw = 420, ph = 330, rv = ramp(t, tE - .1, tE + .7, E.out2);
     if (rv > 0) {
@@ -156,7 +156,7 @@
     S1.stick(ctx, [250, FL - 4], [300, FL - 430]);
     const up = ramp(t, tI - .25, tI + .3, E.out3);
     const f = S1.epkSit(ex, FL, sE, 1, { handN: 'fist', mouthOpen: S1.talk(t, st.at, Se('B04')) });
-    { const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), sh = p(J.shoulder); f.ik.hN = lerp2([kn[0] - 30, kn[1] - 18], [sh[0] + 70, sh[1] - 34], up); }
+    { const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), sh = p(J.shoulder); f.ik.hN = lerp2([kn[0] - 30, kn[1] - 18], [sh[0] + 150, sh[1] + 30], up); }
     figure(ctx, f);
     if (up > .05) { const { J, p } = S1.jp(ctx, f); twoFingers(ctx, p(J.AN.wr), sE, 1, up); }
     arrianos(ctx, t, 1020, 6.0, ramp(t, tY - .2, tY + 1.6, E.lin));
@@ -183,7 +183,7 @@
     stool(ctx, ex - 10, FL, 150, 27 * sE - 10);
     S1.stick(ctx, [300, FL - 4], [350, FL - 430]);
     const f = S1.epkSit(ex, FL, sE, 1, { handN: up > .5 ? 'open' : 'flat', head: .1 + shk * .1, neck: .08 - shk * .05, mouthOpen: S1.talk(t, tS - .1, Se('B09')) + .1 * (t > tH && t < tH + .5 ? 1 : 0) });
-    { const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), sh2 = p(J.shoulder); f.ik.hN = lerp2([kn[0] - 30, kn[1] - 18], [sh2[0] + 105, sh2[1] + 10], up); }
+    { const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), sh2 = p(J.shoulder); f.ik.hN = lerp2([kn[0] - 30, kn[1] - 18], [sh2[0] + 112, sh2[1] + 44], up); }
     ctx.save(); ctx.translate(shk * 4, 0); figure(ctx, f); ctx.restore();
     S1.post(ctx);
   }, S1.O());
@@ -194,7 +194,7 @@
     const t = st.t, tA = PE('P017', 0), tB = PE('P017', 1);
     const s = 11, ex = 760, fl = 1260;
     const dn = ramp(t, tB - .1, tB + .8, E.io2) * (1 - ramp(t, tB + 1.2, tB + 2.2, E.io2) * .9);
-    S1.cam(ctx, lerp(1000, 1030, E.sine(st.p)) + dn * 60, lerp(420, 600, dn), lerp(1.0, 1.04, E.sine(st.p)));
+    S1.cam(ctx, lerp(1010, 1040, E.sine(st.p)) + dn * 40, lerp(640, 900, dn), lerp(1.22, 1.27, E.sine(st.p)));
     epkGlaze(ctx, { x: 1300, y: 500, r: 1300 }); wallBand(ctx, 60);
     epkFloor(ctx, fl);
     clayLamp(ctx, 1500, 860, 2.4, t);
@@ -219,7 +219,7 @@
   plan('P025', (ctx, st) => {
     const t = st.t, tK = Wd('C08', 'kuruyor'), tZ = PE('P025', 0);
     S1.cam(ctx, lerp(900, 930, E.sine(st.p)), 520, lerp(1.25, 1.3, E.sine(st.p)));
-    S1.vaseRoom(ctx, t, { lamp: [1500, FL - 6, 1.6], wx: 1000 });
+    S1.vaseRoom(ctx, t, { lamp: [1000, FL - 6, 1.4], wx: 1000 });
     bench(ctx, t, 1560, 5.6);
     const s = 7.2, ex = 560, up = ramp(t, tK - .35, tK + .9, E.io2);
     stool(ctx, ex - 40, FL, 160, 27 * s - 10);
@@ -239,7 +239,7 @@
     // 'zorba': genç (sakalsız) kaşlarını çatıp bir adım öne çıkar, kollar yanda (yumruk yok)
     const go = ramp(t, tZ - .15, tZ + .55, E.io2), sc = ramp(t, tZ - .2, tZ + .3, E.out3);
     walkScene(ctx, null, lerp(1280, 1180, go), 6.4, t, -1, { noCam: true, ground: groundOf(() => FL), sty: STY_EPK, lk: S1.genc(1), stand: go > 0 && go < 1 ? .2 : 1, lean: .02 + .06 * sc, dist: lerp(1280, 1180, go) * -1,
-      brow: -.4 * sc, p: { scowl: sc * .9, brow: -.4 * sc, mouthFlat: true, head: -.08 * sc, shN: .05, elN: .25, shF: -.05, elF: .3, handN: 'flat', handF: 'flat' } });
+      brow: -.7 * sc, p: { scowl: sc, brow: -.7 * sc, mouthFlat: true, head: -.08 * sc, shN: .05, elN: .25, shF: -.05, elF: .3, handN: 'flat', handF: 'flat' } });
     S1.post(ctx);
   }, S1.O());
 
@@ -250,22 +250,22 @@
     const t = st.t, tZ = PE('P026', 0), tI = PE('P026', 1), tZe = PE('P026', 2), tB = Wd('C09', 'bacağımı');
     const s = 20, ex = 640, fl = 1840;
     const dn = ramp(t, tZ - .2, tZ + 1.0, E.io2) * (1 - ramp(t, tI - .15, tI + .9, E.io2));
-    S1.cam(ctx, lerp(900, 1080, dn) + 20 * E.sine(st.p), lerp(430, 1260, dn), lerp(1.0, .96, dn) + .03 * E.sine(st.p));
+    S1.cam(ctx, lerp(860, 1060, dn) + 20 * E.sine(st.p), lerp(600, 1240, dn), lerp(1.25, 1.05, dn) + .04 * E.sine(st.p));
     epkGlaze(ctx, { x: 1300, y: 640, r: 1300, warm: 'rgba(150,88,50,.45)' });
     const f = S1.epkSit(ex, fl, s, 1, { smile: ramp(t, tZe - .1, tZe + .6, E.io2) * .5, mouthFlat: t < tZe - .1, mouthOpen: S1.talk(t, Wd('C09', 'Epiktetos'), tZe - .2) * .6, head: .12, neck: .1, handN: 'flat', handF: 'flat' }, { idle: .35, seed: 5 });
     { const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), hip = p(J.hip); f.ik.hN = lerp2(hip, kn, .62).map((v, k) => v - (k ? 2.2 * s : 0)); f.ik.hF = lerp2(hip, kn, .45).map((v, k) => v - (k ? 1.5 * s : 0)); }
-    S1.fig(ctx, f, { tint: 'rgba(70,40,26,.08)', light: { x: 1400, y: 700, r: 900, c: 'rgba(255,170,96,A)', a: .16 } });
-    // zincir gölgesi: dizden incik üstüne çapraz düşen halka dizisi; bulanık, yarı saydam; bileği sarmaz (pranga değil)
+    // zincir gölgesi: yalnız figürün üstüne (source-atop), dizden incik boyunca çapraz düşen iri halkalar; bulanık; bileği sarmaz (pranga değil)
     const sh = ramp(t, tZ, tZ + .8, E.io2) * (1 - ramp(t, tI + .3, tI + 1.2, E.io2) * .7);
-    if (sh > 0) {
-      const { J, p } = S1.jp(ctx, f), kn = p(J.LN.knee), an = p(J.LN.ank);
-      const slide = 40 * ramp(t, tB - .1, tB + .5, E.out3) + 6 * Math.sin(t * 1.3);
-      const a0 = [kn[0] - 260 + slide, kn[1] - 120], a1 = [an[0] + 220 + slide, an[1] - 260];
-      ctx.save(); ctx.filter = `blur(${(5 * RS).toFixed(1)}px)`; ctx.strokeStyle = `rgba(40,20,12,${(.42 * sh).toFixed(3)})`; ctx.lineWidth = 11;
-      const n = 11; for (let i = 0; i < n; i++) { const u = (i + .5) / n, c = [lerp(a0[0], a1[0], u), lerp(a0[1], a1[1], u) + Math.sin(u * PI) * 140], ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]) + (i % 2 ? 0 : 0);
-        ctx.save(); ctx.translate(...c); ctx.rotate(ang); ctx.scale(1, i % 2 ? .38 : 1); ctx.beginPath(); ctx.ellipse(0, 0, 30, 15, 0, 0, TAU); ctx.stroke(); ctx.restore(); }
-      ctx.restore();
-    }
+    const chain = lx => { if (sh <= 0) return;
+      const { J, p } = S1.jp(lx, f), kn = p(J.LN.knee), an = p(J.LN.ank), hip = p(J.hip);
+      const slide = 50 * ramp(t, tB - .1, tB + .5, E.out3) + 8 * Math.sin(t * 1.3);
+      const a0 = [lerp(hip[0], kn[0], .55) + slide, kn[1] - 150], a1 = [an[0] + 60 + slide, an[1] - 40];
+      lx.save(); lx.globalCompositeOperation = 'source-atop'; lx.filter = `blur(${(4 * RS).toFixed(1)}px)`; lx.strokeStyle = `rgba(30,14,8,${(.5 * sh).toFixed(3)})`; lx.lineWidth = 16;
+      const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), n = 9;
+      for (let i = 0; i < n; i++) { const u = (i + .5) / n, c = [lerp(a0[0], a1[0], u), lerp(a0[1], a1[1], u) + Math.sin(u * PI) * 60];
+        lx.save(); lx.translate(...c); lx.rotate(ang); lx.scale(1, i % 2 ? .3 : 1); lx.beginPath(); lx.ellipse(0, 0, 52, 26, 0, 0, TAU); lx.stroke(); lx.restore(); }
+      lx.restore(); };
+    S1.fig(ctx, f, { tint: 'rgba(70,40,26,.08)', light: { x: 1400, y: 700, r: 900, c: 'rgba(255,170,96,A)', a: .16 }, post: chain });
     S1.post(ctx);
   }, S1.O());
 
@@ -273,12 +273,12 @@
   function lunette(ctx, cx, by, r, kind, rv, hi) {
     if (rv <= 0) return;
     ctx.save(); ctx.beginPath(); ctx.rect(cx - r - 10, by - r * 2 * rv, 2 * r + 20, r * 2 * rv + 10); ctx.clip();
-    ctx.beginPath(); ctx.moveTo(cx - r, by); ctx.arc(cx, by, r, PI, 0); ctx.closePath(); ctx.fillStyle = kind === 'el' ? SK.clayL : SK.clay; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = SK.dil; ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx - r, by); ctx.arc(cx, by, r, PI, 0); ctx.closePath(); ctx.fillStyle = SK.groundL; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = SK.dil; ctx.stroke();
     if (hi > 0) { ctx.save(); ctx.beginPath(); ctx.moveTo(cx - r, by); ctx.arc(cx, by, r, PI, 0); ctx.closePath(); ctx.clip(); glow(ctx, cx, by - r * .4, r * 1.2, kind === 'el' ? `rgba(255,214,140,${(.5 * hi).toFixed(3)})` : `rgba(40,20,10,${(.35 * hi).toFixed(3)})`); ctx.restore(); }
     ctx.lineWidth = 3.2; ctx.strokeStyle = SK.ink; ctx.lineJoin = 'round';
     if (kind === 'el') { // avuç yukarı, yan görünüş: bilek solda, parmaklar sağa uzanır, başparmak yukarı
       ctx.save(); ctx.translate(cx - r * .55, by - r * .32); const k = r / 60; ctx.scale(k, k);
-      ctx.fillStyle = SK.cream; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(28, -10); ctx.quadraticCurveTo(40, -14, 52, -12); ctx.quadraticCurveTo(68, -12, 74, -7); ctx.quadraticCurveTo(76, -2, 70, 0); ctx.quadraticCurveTo(50, 6, 30, 8); ctx.lineTo(0, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(28, -10); ctx.quadraticCurveTo(40, -14, 52, -12); ctx.quadraticCurveTo(68, -12, 74, -7); ctx.quadraticCurveTo(76, -2, 70, 0); ctx.quadraticCurveTo(50, 6, 30, 8); ctx.lineTo(0, 8); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(30, -10); ctx.quadraticCurveTo(34, -22, 42, -26); ctx.quadraticCurveTo(46, -24, 44, -18); ctx.quadraticCurveTo(40, -14, 40, -12); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(52, -6); ctx.lineTo(70, -5); ctx.moveTo(50, -1); ctx.lineTo(66, 0); ctx.lineWidth = 2; ctx.stroke(); ctx.restore();
     } else {
@@ -295,13 +295,13 @@
   plan('P027', (ctx, st) => {
     const t = st.t, tH = PE('P027', 0), tA = PE('P027', 1), tBe = Wd('C10', 'bedenimi'), tD = Wd('C10', 'dersin'), tEl = Wd('C10', 'elinde'), tOl = Wd('C10', 'olmayanı');
     S1.cam(ctx, lerp(980, 960, E.sine(st.p)), 520, lerp(.9, .97, E.sine(ramp(t, tD, st.end))));
-    S1.vaseRoom(ctx, t, { lamp: [380, FL - 6, 1.6], win: false });
-    lunette(ctx, 700, 470, 150, 'el', ramp(t, tD - .1, tD + .9, E.out2), ramp(t, tEl - .1, tEl + .5, E.io2));
-    lunette(ctx, 1220, 470, 150, 'kapı', ramp(t, tD + .25, tD + 1.15, E.out2), ramp(t, tOl - .1, tOl + .5, E.io2));
+    S1.vaseRoom(ctx, t, { lamp: [250, FL - 6, 1.6], win: false });
+    lunette(ctx, 820, 330, 120, 'el', ramp(t, tD - .1, tD + .9, E.out2), ramp(t, tEl - .1, tEl + .5, E.io2));
+    lunette(ctx, 1180, 330, 120, 'kapı', ramp(t, tD + .25, tD + 1.15, E.out2), ramp(t, tOl - .1, tOl + .5, E.io2));
     bench(ctx, t, 1400, 5.6);
     // 'zorba' genç: 'hapse'de güler, oyun biter: döner ve sıraya doğru yürür
     const L = ramp(t, tH - .1, tH + .3, E.out2) * (1 - ramp(t, tH + 1.6, tH + 2.4, E.io2));
-    const go = ramp(t, tH + .9, tH + 3.2, E.lin), tk = S1.turnK(t, tH + .6, .3), gx = lerp(1080, 1330, E.io2(go));
+    const go = ramp(t, tH + .9, tH + 2.6, E.lin), tk = t > tH + 2.8 ? -S1.turnK(t, tH + 2.8, .3) : S1.turnK(t, tH + .6, .3), gx = lerp(1000, 1180, E.io2(go));
     ctx.save(); S1.flipAt(ctx, gx, tk);
     walkScene(ctx, null, gx, 6.0, t, -1, { noCam: true, ground: groundOf(() => FL), sty: STY_EPK, lk: S1.genc(1), stand: go > 0 && go < 1 ? 0 : 1, lean: .03 + L * .05 * Math.sin(t * 16), dist: -gx * (tk < 0 ? -1 : 1), smile: L * .75,
       p: { mouthOpen: L * .25, head: -.1 * L, shN: .05, elN: .3, handN: 'flat', handF: 'flat' } });
@@ -313,7 +313,7 @@
     const f = epkStand(ex, FL, s, 1, { handN: op > .5 ? 'open' : 'flat', handF: sp > .6 ? 'open' : 'fist', mouthOpen: S1.talk(t, st.at, Se('C10')) });
     { const { J, p } = S1.jp(ctx, f), sh = p(J.shoulder), hip = p(J.hip);
       f.ik.hN = lerp2(lerp2([hip[0] + 4 * s, hip[1] - 4 * s], [sh[0] + 22 * s, sh[1] + 6 * s], op), [sh[0] + 25 * s, sh[1] + 4 * s], sp);
-      f.ik.hF = lerp2([hip[0] - 1 * s, hip[1] - 2 * s], [sh[0] - 15 * s, sh[1] + 10 * s], sp); }
+      f.ik.hF = lerp2([hip[0] + 1 * s, hip[1] + 5 * s], [hip[0] - 9 * s, hip[1] + 1 * s], sp); }
     figure(ctx, f);
     // bırakılan taş (küçük çakıl): uzak elden düşer
     if (t > tA + .35) { const { J, p } = S1.jp(ctx, f), w = p(J.AF.wr), u = t - (tA + .35), y = Math.min(FL - 8, w[1] + 8 + 900 * u * u);

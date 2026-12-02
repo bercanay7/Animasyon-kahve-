@@ -1,6 +1,6 @@
 # Epiktetos: sınanabilir tahminler (yayından önce; merkez birleştirmede `analiz/tahminler.md`'ye taşır)
 
-Yazıldı: 2 Aralık 2026 (senaryo rev2). Ölçüm: 48. saat (16 Aralık 2026 18:00; takvim 2 Aralık'ta öne çekildi) ve 7. gün.
+Yazıldı: 2 Aralık 2026 (senaryo rev2). Ölçüm: 48. saat (15 Aralık 2026 18:00; takvim 2 Aralık'ta öne çekildi) ve 7. gün.
 
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|

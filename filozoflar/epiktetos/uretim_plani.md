@@ -1,6 +1,6 @@
 # Epiktetos: üretim planı (Filozofların bedeli, 2. bölüm)
 
-Yayın: **14 Aralık 2026 pazartesi, 18:00. K4 en geç 12 Aralık** (merkezin 2 Aralık takvim değişikliği; önce 30 Aralık). Dal: `filozof-epiktetos`.
+Yayın: **13 Aralık 2026 pazar, 18:00. K4 en geç 11 Aralık** (merkezin 2 Aralık takvim değişiklikleri; önce 30, sonra 14 Aralık). Dal: `filozof-epiktetos`.
 Önceki bölüm: Sokrates (10 Aralık; Harmon çemberi, kahraman Platon, başlık "Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?", kapaklar "kişi + büyütülmüş nesne" ve "anlatı ve gerçek").
 Kaynak metinler: `kaynak/metin/` (Origenes VII.53 Crombie 1885; *Söylevler* Long 1877; Suda ε 2424 Yunanca). Kaynak denetimi K2'de (`kaynak/DOGRULAMA.md`).
 
@@ -156,7 +156,7 @@ Seri motoru `filozoflar/sokrates/lib/` (vazo, `film.js`, `sahne/`, `sok.js`) bu 
 - Sokrates'in karanlık dersi: zemin baştan daha açık (geniş planlarda gölge eğrisi gerekmesin).
 
 ## 7. Bitiş ekranı
-Sıradaki bölüm **Seneca** (18 Aralık cuma). Köprü kaynakta: Epaphroditos'un sorguladığı komplo Seneca'nın ölüm emrini getirdi; Epaphroditos, Seneca'ya ölüm emri gönderen Nero'nun son gecesinde yanındaki adam. İkinci öğe: Sokrates (seri listesi). Anlatımda "ekranda" son 20 saniyenin içinde.
+Sıradaki bölüm **Seneca** (16 Aralık çarşamba). Köprü kaynakta: Epaphroditos'un sorguladığı komplo Seneca'nın ölüm emrini getirdi; Epaphroditos, Seneca'ya ölüm emri gönderen Nero'nun son gecesinde yanındaki adam. İkinci öğe: Sokrates (seri listesi). Anlatımda "ekranda" son 20 saniyenin içinde.
 
 ## Bilerek sapmalar
 - **Başlıkta "hayatından soru" zayıf** (yukarıda gerekçe). İzleyicinin sorusu kapak B ve son cümlede.

@@ -1,6 +1,6 @@
 # Epiktetos: YouTube metinleri (Filozofların bedeli, 2. bölüm)
 
-Taslak (2 Aralık, K4'te kesinleşir). Yayın: 14 Aralık 2026 pazartesi 18:00.
+Taslak (2 Aralık, K4'te kesinleşir). Yayın: 13 Aralık 2026 pazar 18:00.
 
 ## Başlık
 Epiktetos'un Bacağını Efendisi mi Kırdı?
@@ -19,7 +19,7 @@ Epiktetos kimdir? Hierapolis'te, bugünkü Pamukkale'de doğmuş, Roma'da köle 
 6:02 Epiktetos'un bacağı: üç anlatı
 7:53 Toprak kandil
 
-Serinin sıradaki bölümü: Seneca (18 Aralık) →
+Serinin sıradaki bölümü: Seneca (16 Aralık) →
 Serinin ilk bölümü: Sokrates →
 
 Kaynaklar:
@@ -51,6 +51,6 @@ Yapım:
 epiktetos, epiktetos kimdir, epiktetos'un hayatı, epiktetos hikayesi, stoacılık nedir, stoacılık, stoacı felsefe, epaphroditos, nero, kölelikten filozofluğa, enkheiridion, düşünceler ve sohbetler, hierapolis, pamukkale, seneca, filozofların bedeli, zaman kuryesi
 
 ## Sabit yorum
-Herkesin anlattığı "kıracaksın" sahnesini Epiktetos'un kendisi hiç anlatmamış. Bilinen ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri. Epiktetos'un bacağı için kurduğu tek cümle şu: "Tek bir bacak yüzünden mi dünyaya kızacaksın?" Bu cümleden hemen önce Sokrates'i anıyor: "Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu." Başına gelen kötülüğün bir suçlusu yoksa öfkeni nereye koyarsın? Yaz. Sıradaki bölüm Seneca: ölüm emrini öğrencisi Nero gönderdi. 18 Aralık'ta.
+Herkesin anlattığı "kıracaksın" sahnesini Epiktetos'un kendisi hiç anlatmamış. Bilinen ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri. Epiktetos'un bacağı için kurduğu tek cümle şu: "Tek bir bacak yüzünden mi dünyaya kızacaksın?" Bu cümleden hemen önce Sokrates'i anıyor: "Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu." Başına gelen kötülüğün bir suçlusu yoksa öfkeni nereye koyarsın? Yaz. Sıradaki bölüm Seneca: ölüm emrini öğrencisi Nero gönderdi. 16 Aralık'ta.
 
 (Merkez, Sokrates videosunun sabit yorumuna I.12.23 cümlesini ve bu videonun adresini ekler. Bu metin bu videonun tarafıdır.)

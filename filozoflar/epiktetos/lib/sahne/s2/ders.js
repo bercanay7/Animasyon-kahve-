@@ -85,7 +85,7 @@
   // oturan öğrenci (tabure ya da sıra); o.hn: el hedefi; o.tor/hd duruş
   S2E.student = (ctx, o) => {
     const s = o.s || 5.6, i = o.i ?? 1, lk = o.lk || S2E.lkG(i);
-    const f = S2E.seat({ x: o.x, s, dir: o.dir || -1, lk, seed: 20 + i, sh: o.sh ?? 27, feet: o.feet || [20, 15], extra: o.extra ?? drape(lk.himCol), idle: .6,
+    const f = S2E.seat({ x: o.x, s, dir: o.dir || -1, lk, seed: 20 + i, sh: o.sh ?? 27, fl: o.fl, feet: o.feet || [20, 15], extra: o.extra ?? drape(lk.himCol), idle: .6,
       p: { torso: o.tor ?? .04, neck: .06 + (o.nk || 0), head: o.hd ?? 0, handN: o.handN || 'flat', handF: 'flat', mouthFlat: !(o.smile), smile: o.smile || 0, ...(o.p || {}) } });
     const { J, M } = joints(ctx, f); const kn = jointPt(ctx, M, J.LN.knee), hip = jointPt(ctx, M, J.hip);
     f.ik.hN = o.hN || lerp2(hip, kn, .7).map((v, k) => v - (k ? 14 : 0)); f.ik.hF = o.hF || lerp2(hip, kn, .5);
@@ -146,7 +146,7 @@
     S2E.cam(ctx, st, [960, 560, .96], [990, 545, 1.02]);
     epkGlaze(ctx, { x: 1100, y: 420, r: 1400 });
     // uzakta kent: alçak kil damlar (Roma)
-    const r = rng(33); for (let i = 0; i < 26; i++) { const hx = -200 + i * 96 + r() * 30, hw = 50 + r() * 40, hh = 30 + r() * 50; ctx.fillStyle = r() < .5 ? 'rgba(162,78,43,.35)' : 'rgba(122,58,34,.3)'; ctx.fillRect(hx, 640 - hh, hw, hh + 10); }
+    crag(ctx, [[-300, 780], [200, 690], [640, 650], [1100, 700], [1500, 640], [2300, 760], [2300, 900], [-300, 900]], { fill: 'rgba(162,78,43,.28)', line: 'rgba(122,58,34,.35)', seed: 33, wob: 5, lw: 2 });
     // revak: basamak + sütunlar + arşitrav
     ctx.fillStyle = SK.clay; ctx.fillRect(-300, 160, 2600, 46); ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.strokeRect(-300, 160, 2600, 46);
     meander(ctx, -300, 2300, 168, 30, 'rgba(14,9,7,.55)');
@@ -175,7 +175,7 @@
       f.ik.hN = lerp2([hip[0] - 10, hip[1] + 120], lerp2(hip, kn, .7), u); f.ik.hF = lerp2([hip[0] + 6, hip[1] + 110], lerp2(hip, kn, .5), u);
       figure(ctx, f);
     });
-    S2E.student(ctx, { x: 1380, s: sS, i: 2, sh: 22.2 + 2, feet: [19, 14], tor: .08, hd: -.05 });
+    S2E.student(ctx, { x: 1370, s: sS, i: 2, fl: fl2, sh: 120 / sS + 2, feet: [19, 14], tor: .08, hd: -.12 + .04 * Math.sin(t * .8) });
   }, { post: POST });
 
   // ── P038 · orta · E05 · Yaşlı Epiktetos derste, gülümseyerek anlatır. E05@sürgüne: el yolu gösterir (açık el, göğüs hizasının altında, aşağı doğru; selam değil); E05@gülerek: kapalı ağızlı gülümseme ──
@@ -206,20 +206,17 @@
     S2E.tab(ctx, [700, 560], -.04, 520, 360, 0, { lw: 4 });
     S2E.tab(ctx, [1240, 560], .03, 520, 360, wr * .25, { lw: 4, rows: 5, lw2: 4 });
     ctx.fillStyle = SK.ink; for (const y of [450, 660]) { ctx.beginPath(); ctx.ellipse(970, y, 14, 8, 0, 0, TAU); ctx.fill(); } // kanatları bağlayan ip düğümleri
-    // kalem (stylus) ve tutan el: yukarı sağdan iner, 'ulaştı'da tablete değer
+    // kalem (stylus) ve tutan el: yukarı sağdan iner, 'ulaştı'da tablete değer; sonra ilk satırı çizer
     const dn = ramp(t, st.at, tU, E.io2), hov = Math.sin(t * 2.2) * 6 * (1 - dn);
     const wu = Math.min(1, 1.25 * wr), tip = t < tU ? [lerp(1300, 1042, dn), lerp(230, 448, dn) + hov] : [1042 + 395 * wu, 448 + Math.sin(wu * 70) * 4];
     const ang = -.62;
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(...tip); ctx.lineTo(tip[0] + Math.cos(ang) * 380, tip[1] + Math.sin(ang) * 380); ctx.stroke();
+    // el ve kol: figür motoruyla (tek kontur kol), gövde kadrajın sağ üstünde dışarıda; el kalemi tutar (işaret parmağı kalem boyunca: 'point' değil 'fist' + kalem)
+    const grip = [tip[0] + Math.cos(ang) * 150, tip[1] + Math.sin(ang) * 150];
+    const fH = { x: 2060, y: 760, s: 22, dir: -1, sty: STY_EPK, lk: S2E.lkG(0), seed: 11, idle: .2, noFarArm: true, still: true,
+      p: { torso: .35, neck: 0, head: 0, handN: 'fist', mouthFlat: true }, ik: { fN: [2700, 1300, 0], fF: [2700, 1300, 0], hN: grip } };
+    figure(ctx, fH);
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(...tip); ctx.lineTo(grip[0] + Math.cos(ang) * 60, grip[1] + Math.sin(ang) * 60); ctx.stroke();
     ctx.strokeStyle = '#B88A4A'; ctx.lineWidth = 11; ctx.stroke(); ctx.restore();
-    // el: kil renkli, parmaklar kalemi sarar (yumruk değil: işaret parmağı kalem boyunca)
-    const hc = [tip[0] + Math.cos(ang) * 170, tip[1] + Math.sin(ang) * 170];
-    ctx.save(); ctx.translate(...hc); ctx.rotate(ang);
-    ctx.fillStyle = SK.clay; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3;
-    ctx.beginPath(); spline(ctx, [[-60, -6], [-10, -26], [40, -30], [90, -18], [140, -40], [260, -46], [270, 40], [150, 46], [80, 34], [20, 30], [-40, 14]]); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(30, 0); ctx.quadraticCurveTo(70, 16, 110, 10); ctx.moveTo(60, -16); ctx.quadraticCurveTo(100, -6, 130, -14); ctx.lineWidth = 2.4; ctx.stroke();
-    ctx.fillStyle = '#7A3A22'; ctx.fillRect(250, -60, 140, 120); // kol yeni: khiton kolluğu
-    ctx.restore();
   }, { post: POST });
 
   // ── ders odası geniş (P043, P050): Epiktetos solda, Arrianos tabureli, sıra ve gençler ──
@@ -262,7 +259,7 @@
   plan('P044', (ctx, st) => {
     const t = st.t, tA = W_('F03', 'arrianos'), tT = W_('F03', 'tarihçi'), tY = W_('F03', 'yazıyor');
     const look = ramp(t, tA - .2, tA + .5, E.io2) * (1 - ramp(t, tT - .4, tT + .2, E.io2));
-    S2E.cam(ctx, st, [990, 520, 2.15], [975, 512, 2.28]);
+    S2E.cam(ctx, st, [1010, 650, 2.1], [995, 638, 2.2]);
     epkGlaze(ctx, { x: 760, y: 420, r: 900 });
     wallBand(ctx, 120); epkFloor(ctx, FL);
     const sA = 6.0, axp = 1060, lk = S2E.lkG(0), Wm = ctx.getTransform();
@@ -285,7 +282,6 @@
     S2E.cam(ctx, st, [900, 560, 1.32], [915, 552, 1.4]);
     epkGlaze(ctx, { x: 640, y: 460, r: 1200 }); wallBand(ctx, 120);
     // raf ve eski tabletler (yığın)
-    ctx.fillStyle = '#5A2C16'; ctx.fillRect(300, 520, 360, 22); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2; ctx.strokeRect(300, 520, 360, 22);
     epkFloor(ctx, FL);
     // alçak masa (trapeza): üstünde eski tabletler ve kandil (önde, başın arkasında değil)
     const tx0 = 330, tx1 = 760, ty = 690;
@@ -343,7 +339,7 @@
     const rev = ramp(t, tD - .3, tD + .6, E.io2);
     if (rev > 0) {
       ctx.save(); ctx.beginPath(); ctx.rect(150, 200, 760 * rev + 10, 600); ctx.clip();
-      const s = 5.2, x = 470, fl = 772;
+      const s = 6.4, x = 440, fl = 772;
       stool(ctx, x - 10, fl, 120, 27 * s - 10);
       const op = ramp(t, tI - .2, tI + .5, E.io2), turn = ramp(t, tKa - .2, tKa + .5, E.io2) * (1 - ramp(t, tEl - .1, tEl + .5, E.io2));
       const f = S2E.seat({ x, s, dir: 1, lk: S2E.LK_MID, fl, seed: 70, extra: longDrape(S2E.LK_MID.himCol), p: { torso: .18 - .1 * op, neck: .16, head: .18 - .1 * op + .2 * turn, handN: op > .5 ? 'open' : 'flat' } });
@@ -354,10 +350,10 @@
     }
     // sağ: üç nesne zeminde; sırayla sağa kayar, küçülür, frizin kenarında kaybolur (klip)
     ctx.save(); ctx.beginPath(); ctx.rect(916, 200, 860, 580); ctx.clip();
-    const go = (t0) => E.in2(clamp((t - t0) / 2.2));
+    const go = (t0) => E.in2(clamp((t - t0) / 3.2));
     const obj = (x0, y0, t0, fn) => { const u = go(t0); ctx.save(); ctx.translate(x0 + u * 760, y0 + u * 30); ctx.scale(1 - .45 * u, 1 - .45 * u); fn(); ctx.restore(); };
     // beden: boş himation (askıda, katlı) ve bir çift sandalet
-    obj(1080, 640, tB, () => { ctx.fillStyle = '#6E331B'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-70, -220], [60, -230], [90, -60], [70, 120], [-80, 124], [-96, -40]]); ctx.fill(); ctx.stroke();
+    obj(1080, 660, tB, () => { ctx.fillStyle = '#6E331B'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-70, -220], [60, -230], [90, -60], [70, 120], [-80, 124], [-96, -40]]); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(201,112,63,.7)'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-50 + k * 34, -200); ctx.quadraticCurveTo(-40 + k * 36, -40, -60 + k * 38, 110); ctx.stroke(); }
       ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; for (const dx of [-60, 10]) { ctx.beginPath(); ctx.ellipse(dx, 140, 34, 9, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
     // mal: bağlı kese ve üç sikke (yassı, yan görünüş)
@@ -382,11 +378,14 @@
     const up = ramp(t, tH - .3, tH + .7, E.io2), br = ramp(t, tH0 - .1, tH0 + .4, E.io2) * (1 - ramp(t, tBe + .2, tBe + .8)), sm = ramp(t, tH0, tH0 + .6) * .4 * (1 - .5 * ramp(t, tAm, tAm + .5));
     const tilt = ramp(t, tBe - .1, tBe + .5, E.io2) * (1 - ramp(t, tAm - .2, tAm + .4, E.io2));
     const flick = ramp(t, tAm - .05, tAm + .25, E.out3) * (1 - ramp(t, tAm + .4, tAm + 1.2, E.io2)) + .4 * up * (1 - ramp(t, tH + .6, tH + 1.4));
-    const lamp = lerp2([1120, 900], [1060, 690], up);
+    const lamp = lerp2([1150, 900], [1090, 700], up);
     const s = 24;
     const fS = { x: 520, y: 1480, s, dir: 1, sty: STY_EPK, lk: LK_EPK, seed: 5, idle: .3, faceW: 1.1, extra: shoulderCloak(LK_EPK.himCol),
       p: { torso: .12, neck: .14 - .04 * up, head: .2 - .06 * up + .05 * tilt, hipN: 1.5, knN: 1.5, hipF: 1.4, knF: 1.4, handN: 'fist', brow: .25 * br, browUp: .4 * br, smile: sm, mouthFlat: sm < .05, mouthOpen: S2E.talk(t, t > tAn - .2 && t < tAm - .1, .6) * (1 - up * .6) } };
-    fS.ik = { hN: [lamp[0] - 70, lamp[1] + 34] };
+    // kandil açık avucun üstünde: el ileri bakar (avuç yukarı), kandilin tabanı avuçta
+    fS.ik = { hN: [lamp[0] - 150, lamp[1] + 40] };
+    { const { J } = joints(ctx, fS); fS.p.wrN = 1.5 - J.AN.foA; }
+    fS.p.handN = 'flat';
     shadedFigure(ctx, fS, { tint: 'rgba(70,40,26,.12)', light: { x: lamp[0] - 40, y: lamp[1] - 80, r: 520, c: 'rgba(255,170,96,A)', a: .2 + .08 * flick + .08 * up } });
     clayLamp(ctx, lamp[0], lamp[1], 2.6, t, { flick });
   }, { post: POST, mb: 4 });
@@ -432,7 +431,6 @@
     }
     // Epiktetos: solda oturur; @anıyor başını duvara (sağ üste) çevirir; @yazmamış el kalkar
     const look = ramp(t, tAn - .2, tAn + .6, E.io2), hand = ramp(t, tY - .2, tY + .6, E.io2);
-    S2E.oldSeat(ctx, t, { x: 420, s: 6.6, talk: S2E.talk(t, t > tD - .2 && t < tAn + .4, .8), g: .3 * hand, head: -.16 * look, p: { neck: .08 - .1 * look, handN: hand > .5 ? 'open' : 'flat' },
-      hN: hand > 0 ? lerp2([560, 720], [650, 560], hand) : null });
+    S2E.oldSeat(ctx, t, { x: 420, s: 6.6, talk: S2E.talk(t, t > tD - .2 && t < tAn + .4, .8), g: .25, way: .8 * hand, head: -.16 * look, p: { neck: .08 - .1 * look, handN: hand > .5 ? 'open' : 'flat' } });
   }, { post: POST });
 })();

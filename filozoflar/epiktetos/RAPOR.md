@@ -133,3 +133,5 @@ Ayrıntı ve ölçümler `kapi/RAPOR_K3.md` "Tur 3"te, özet görseli `kapi/kare
   - **Öneri (merkezin kararına):** A'da bacağı kadrajdan çıkar. Yalnız el, altın halka ve elin kavradığı inciğin kısa bir parçası kalsın; ayak hiç girmesin. Bacak, inciği kavrayan elle ima edilir. "A, B'yi etkiliyor" biçimi el ve yüzle kurulur.
   - Kontrast iki kapakta da rakiplerin altında. Öneri: figür konturunu kapakta koyulaştır, zemin ile figür arasında bir ton ayrımı bırak.
 - Simge taraması temiz. Ara denemelerde "timsah ağzı" (bacak ve ayak) ile "bıyık" (kalın ağız) okunmuş, ikisi de düzeltilmişti.
+
+### Takvim (2 Aralık, merkez): seri üç günde bir. Yayın **13 Aralık pazar 18:00**, K4 en geç **11 Aralık**; Seneca 16 Aralık çarşamba. Plan, youtube.md ve tahminler düzeltildi. Süre sıkışırsa ilk kesilecek: Fable son okumasının kapsamı (iki izleyici).
