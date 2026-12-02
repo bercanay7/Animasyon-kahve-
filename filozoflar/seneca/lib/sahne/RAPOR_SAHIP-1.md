@@ -33,7 +33,7 @@ Yer tutucu kalmadı: 25/25 plan gerçek sahne. Sabit saniye yok; her olay `PE`, 
 | P020 | yakın | Mumun içinde genç imparatorun soluk profili (yansıma, kırpılı). Kalemli el önde. | **'ayna' parlama + yüz** |
 | P021 | orta | Bronz ayna sehpada, içinde soluk yansıma. Kılıç kında. Hoca geride. | 'söylüyor' çene kalkar · 'ölümün' hoca gözünü indirir · **'hakemi' el kabzaya** · **'kınında' el çekilir** |
 | P022 | geniş | Uzak pinaks: tahtta oturan sakallı filozof gölgesi. | 'filozof' gölge belirir · 'yüz' kamera iter · **'Marcus' pano aydınlanır, söner** |
-| P023 | ayrıntı | Gece; kıç direğinde asılı fener. | 'Neron' fener daha çok sallanır · **'annesini' söner, duman** |
+| P023 | ayrıntı | Gece; uzak gemi yandan, fener kıç küpeştesinde sabit. | Gemi dalgada yükselip alçalır · **'annesini' söner, duman** |
 | P024 | yakın | Kendi diptiğim; satırlar okunmaz karalama. | Kalem hızlı yazar · **'mektup' yumruk mühür basar (koyu kahve, ipin ucunda)** · 'komplo' kamera mühre iter · **'talihiymiş' sol kanat menteşeden kapanır** |
 | P025 | orta | Senato: senatörler iki yanda sırasız; okuyucu; boş taht; sağda Seneca. | **'kınanan' kamera boş tahta, üstüne ışık** · **'yazan' sağdakiler sırayla döner, soldakiler başını kaldırır, kamera Seneca'ya** |
 
@@ -69,6 +69,7 @@ Yer tutucu kalmadı: 25/25 plan gerçek sahne. Sabit saniye yok; her olay `PE`, 
 | Uzun saç kalıbı (Mısır başlığı) | P017, P025 | Kısa saç |
 | Seneca uçurum kenarında, denize bakan tek figür (atlama okuması) | P010 | Deniz seviyesinde alçak taş |
 | Küpeşte direkle kesişiyordu (haç) | P023 | Küpeşte direğin arkasında biter |
+| **Yönetmen (engelleyici):** kıvrık kıç direği + iple asılı fener darağacı okunuyordu | P023 | Yeniden çizildi: uzak gemi yandan, fener kıç küpeştesinin üstünde sabit kutu; ip, askı, çıkıntı kol yok. 'annesini'de söner. P022–P024 tam boyda yeniden bakıldı: temiz |
 | Taht modern sandalye gibi | P025 | Kol dayanağı, minder, okra süs |
 | Mühür izinde "@" gibi kıvrım | P024 | Kaldırıldı; yalnız iç içe halka |
 

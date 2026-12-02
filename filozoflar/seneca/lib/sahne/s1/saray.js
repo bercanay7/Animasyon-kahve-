@@ -188,34 +188,36 @@
     ctx.restore();
   });
 
-  // P023 · ayrıntı · C05 · Gece denizde bir geminin kıç feneri (annenin ölümü: yalnız fener; cinayet gösterilmez)
+  // P023 · ayrıntı · C05 · Gece denizde uzak gemi yandan; kıç küpeştesinde sabit fener (annenin ölümü: yalnız fener; cinayet gösterilmez).
+  //   Yönetmen bulgusu: kıvrık direk + iple asılı fener darağacı okunuyordu → ip, askı, çıkıntı kol yok
   //   'Neron'da fener daha çok sallanır · C05@annesini: fener söner, ince duman
   plan('P023', (ctx, st) => {
     const t = st.t, u = st.p, tA = PE('P023', 0), tN = Wd('C05', 'Neron');
-    const out = ramp(t, tA, tA + .7, E.in2), sw = .05 + .07 * ramp(t, tN - .2, tN + .4, E.io2);
-    baseT(ctx); camAt(ctx, lerp(960, 980, E.sine(u)), lerp(540, 530, E.sine(u)), lerp(1.0, 1.05, E.sine(u)));
+    const out = ramp(t, tA, tA + .7, E.in2); void tN;
+    baseT(ctx); camAt(ctx, lerp(1080, 1120, E.sine(u)), lerp(560, 580, E.sine(u)), lerp(1.25, 1.32, E.sine(u)));
     const g = ctx.createLinearGradient(0, 0, 0, 700); g.addColorStop(0, '#4E5A66'); g.addColorStop(1, '#6A7276'); ctx.fillStyle = g; ctx.fillRect(-400, -400, 2800, 1100);
     ctx.fillStyle = '#3E4A54'; ctx.fillRect(-400, 700, 2800, 800);
     { const r = rng(23); ctx.lineCap = 'round'; for (let i = 0; i < 40; i++) { const y = 710 + Math.pow(r(), 1.3) * 400, d = (y - 700) / 400, x = ((r() * 2600 + t * (8 + d * 20)) % 2600) - 400; ctx.strokeStyle = `rgba(160,170,176,${(.18 + .2 * d).toFixed(3)})`; ctx.lineWidth = 2 + 3 * d; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 40 + d * 60, y - 4, x + 80 + d * 120, y); ctx.stroke(); } }
-    // kıç direği (kıvrık ahşap) ve kanca
-    const bob = Math.sin(t * 1.2) * 6;
-    ctx.save(); ctx.translate(0, bob); ctx.fillStyle = '#2A2420';
-    ctx.fillRect(-400, 900, 1880, 60); // küpeşte: direğin arkasında biter (direkle kesişip haç yapmasın)
-    ctx.beginPath(); ctx.moveTo(1500, 1200); ctx.quadraticCurveTo(1460, 700, 1300, 420); ctx.quadraticCurveTo(1250, 330, 1140, 300); ctx.lineTo(1150, 270); ctx.quadraticCurveTo(1290, 290, 1350, 400); ctx.quadraticCurveTo(1520, 690, 1600, 1200); ctx.closePath(); ctx.fill();
-    // fener: kanca → ip → bronz kutu; alev; ışık suda yansır
-    const ax = 1170, ay = 300, a = Math.sin(t * 1.6) * sw, L = 120, lx = ax + Math.sin(a) * L, ly = ay + Math.cos(a) * L;
-    ctx.strokeStyle = '#2A2420'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lx, ly); ctx.stroke();
-    const k = 1 - out;
-    if (k > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, lx, ly + 40, 260 * (.4 + .6 * k), `rgba(255,190,110,${(.4 * k).toFixed(3)})`); ctx.restore();
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,200,120,${(.22 * k).toFixed(3)})`; for (let i = 0; i < 6; i++) { const yy = 760 + i * 30 - bob, ww = 30 + i * 12; ctx.beginPath(); ctx.ellipse(lx + Math.sin(t * 2 + i) * 10, yy, ww, 4, 0, 0, TAU); ctx.fill(); } ctx.restore(); }
-    ctx.save(); ctx.translate(lx, ly); ctx.rotate(-a);
-    ctx.fillStyle = '#6A4A24'; ctx.fillRect(-26, 0, 52, 12); ctx.fillRect(-22, 70, 44, 10); ctx.beginPath(); ctx.moveTo(-26, 0); ctx.lineTo(0, -16); ctx.lineTo(26, 0); ctx.fill();
-    ctx.fillStyle = `rgba(${Math.round(lerp(60, 255, k))},${Math.round(lerp(56, 214, k))},${Math.round(lerp(52, 150, k))},.85)`; ctx.fillRect(-20, 12, 40, 58);
-    ctx.strokeStyle = '#6A4A24'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-22, 12); ctx.lineTo(-22, 70); ctx.moveTo(22, 12); ctx.lineTo(22, 70); ctx.stroke();
-    if (k > 0) { const fh = (26 + Math.sin(t * 11) * 4) * k; ctx.fillStyle = '#FFE2A0'; ctx.beginPath(); ctx.moveTo(-6, 62); ctx.quadraticCurveTo(-8, 62 - fh * .6, 0, 62 - fh); ctx.quadraticCurveTo(8, 62 - fh * .6, 6, 62); ctx.fill(); }
+    // uzak gemi, yandan; fener KIÇ küpeştesinin ÜSTÜNDE sabit duran alçak kutu (ip, askı, çıkıntı kol yok: darağacı okunmasın)
+    const bob = Math.sin(t * 1.2) * 4, rl = Math.sin(t * .9) * .012, k = 1 - out;
+    ctx.save(); ctx.translate(980, 700 + bob); ctx.rotate(rl);
+    ctx.fillStyle = '#262022';
+    ctx.beginPath(); ctx.moveTo(-330, -40); ctx.quadraticCurveTo(-350, -80, -320, -100); ctx.lineTo(-300, -88); ctx.quadraticCurveTo(-300, -60, -270, -52); ctx.lineTo(250, -52);
+    ctx.quadraticCurveTo(300, -56, 330, -92); ctx.lineTo(348, -86); ctx.quadraticCurveTo(336, -20, 290, 10); ctx.lineTo(-290, 10); ctx.closePath(); ctx.fill();
+    ctx.fillRect(-6, -330, 12, 280); ctx.fillRect(-150, -318, 300, 9);                              // direk ve seren
+    ctx.fillStyle = '#3A3638'; ctx.fillRect(-140, -309, 280, 22);                                   // sarılı yelken (seren boyunca kalın demet)
+    ctx.strokeStyle = '#262022'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, -330); ctx.lineTo(-318, -96); ctx.moveTo(0, -330); ctx.lineTo(330, -90); ctx.moveTo(-140, -300); ctx.lineTo(-100, -52); ctx.moveTo(140, -300); ctx.lineTo(100, -52); ctx.stroke();
+    // fener: kıç güvertesinde (x 240), küpeştenin üstünde oturan kutu
+    const lx = 236, ly = -52;
+    if (k > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, lx, ly - 24, 190 * (.4 + .6 * k), `rgba(255,190,110,${(.38 * k).toFixed(3)})`); ctx.restore(); }
+    ctx.fillStyle = '#6A4A24'; ctx.fillRect(lx - 20, ly - 6, 40, 8); ctx.fillRect(lx - 18, ly - 50, 36, 7);
+    ctx.fillStyle = `rgba(${Math.round(lerp(60, 255, k))},${Math.round(lerp(56, 214, k))},${Math.round(lerp(52, 150, k))},.9)`; ctx.fillRect(lx - 15, ly - 43, 30, 37);
+    ctx.strokeStyle = '#6A4A24'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(lx - 16, ly - 44); ctx.lineTo(lx - 16, ly - 6); ctx.moveTo(lx + 16, ly - 44); ctx.lineTo(lx + 16, ly - 6); ctx.stroke();
+    if (k > 0) { const fh = (20 + Math.sin(t * 11) * 3) * k; ctx.fillStyle = '#FFE2A0'; ctx.beginPath(); ctx.moveTo(lx - 5, ly - 10); ctx.quadraticCurveTo(lx - 7, ly - 10 - fh * .6, lx, ly - 10 - fh); ctx.quadraticCurveTo(lx + 7, ly - 10 - fh * .6, lx + 5, ly - 10); ctx.fill(); }
+    smoke(ctx, t, lx, ly - 56, out * (1 - ramp(t, tA + 1.5, tA + 3.5, E.lin)));
     ctx.restore();
-    smoke(ctx, t, lx, ly - 18, out * (1 - ramp(t, tA + 1.5, tA + 3.5, E.lin)));
-    ctx.restore();
+    // ışığın suda yansıması (gövdenin altında)
+    if (k > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,200,120,${(.2 * k).toFixed(3)})`; for (let i = 0; i < 6; i++) { const yy = 740 + i * 28, ww = 24 + i * 10; ctx.beginPath(); ctx.ellipse(1216 + Math.sin(t * 2 + i) * 8, yy, ww, 4, 0, 0, TAU); ctx.fill(); } ctx.restore(); }
   });
 
   // P025 · orta · C07 · Senato: senatörler mektubu dinler (sırasız); C07@kınanan: Neron'un tahtı boş görünür (kamera tahta) · C07@yazan: başlar Seneca'ya döner, kamera Seneca'ya kayar
