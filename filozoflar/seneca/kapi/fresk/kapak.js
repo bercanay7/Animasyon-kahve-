@@ -27,43 +27,50 @@ function kapakA(ctx, yazili) {
   // sıcak ışık soldan, alçaktan
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 700, 900, 1100, 'rgba(255,214,160,.55)'); ctx.restore();
   // gölge: çocuğun büyütülmüş gölgesi, yetişkin Neron (toga), çene havada; duvarda sağ üstte
-  const sG = 8.0, gx = 1640;
+  const sG = 8.0, gx = 1665;
   const fG = { x: gx, y: DADO - 48 * sG + 30, s: sG, dir: -1, lk: { ...LK_NER_A },
     p: { torso: -.07, neck: -.08, head: -.2, shN: .28, elN: .45, shF: .05, elF: .3, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
     ik: { fN: [gx - 14, DADO + 27, 0], fF: [gx + 14, DADO + 27, 0] } };
   castShadow(ctx, fG, { a: .62, col: '#2E0A06', blur: 1.5 });
   { const { J, M } = joints(ctx, fG); laurel(ctx, J, M, 1, { p: 1, k: 1.8 }); }
-  // figürler: Seneca (yaşlı, ayakta, sola bakar) arkada; çocuk önünde sola bakar; Seneca'nın eli çocuğun omzunda (yukarıda değil)
-  const tr = textRight('ZORBAYI O', 'YETİŞTİRDİ');
-  const sS = 8.6, xs = Math.max(1290, tr + 70), FL = 1250;
-  const fB = { x: xs - 250, y: FL - 48 * sS * .74 + 4, s: sS * .74, dir: -1, sty: STY_FR, lk: LK_NER_C, seed: 41, still: true,
-    p: { torso: -.02, neck: .0, head: -.06, shN: .1, elN: .3, shF: .05, elF: .25, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
-    ik: { fN: [xs - 266, FL - 3, 0], fF: [xs - 238, FL - 3, 0] } };
-  const fS = { x: xs, y: FL - 48 * sS + 4, s: sS, dir: -1, sty: STY_FR, lk: LK_SEN, seed: 7, still: true,
-    p: { torso: .06, neck: .1, head: .16, handN: 'flat', handF: 'flat', shF: .05, elF: .3, ankN: 0, ankF: 0, mouthFlat: true },
-    ik: { fN: [xs - 14, FL - 3, 0], fF: [xs + 14, FL - 3, 0] } };
-  const jb = joints(ctx, fB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [-1.0, -.2]));
-  fS.ik.hN = [shB[0] + 4, shB[1] + 2];
-  figure(ctx, fS); figure(ctx, fB);
-  // elin parmakları omzun üstünde (çocuğun omzunun önüne değil): eli çocuktan sonra yeniden çiz
-  { const { J, M } = joints(ctx, fS); void J; void M; }
+  // tur 2: figürler %20 büyük ve bir grup: Seneca oturur (sandalye kadraj altında), öne eğik, çocuğa bakar; çocuk dizinin yanında ayakta.
+  // Dirsek bükük, el çocuğun omzunun üstünde (doğal yükseklik; kutsama gibi yukarıda değil)
+  const sS = 10.3, xs = 1325, PY = 1010;
+  const fB = { x: 1090, y: 985, s: 7.6, dir: -1, sty: STY_FR, lk: LK_NER_C, seed: 41, still: true,
+    p: { torso: -.02, neck: .0, head: -.04, shN: .1, elN: .3, shF: .05, elF: .25, handN: 'flat', handF: 'flat', hipN: 0, knN: 0, hipF: .05, knF: 0, mouthFlat: true } };
+  const fS = { x: xs, y: PY, s: sS, dir: -1, sty: STY_FR, lk: LK_SEN, seed: 7, still: true, extra: drape(LK_SEN.himCol),
+    p: { torso: .05, neck: .08, head: .2, handN: 'flat', handF: 'flat', shF: .05, elF: .4, hipN: 1.5, knN: 1.4, hipF: 1.45, knF: 1.35, mouthFlat: true }, ik: {} };
+  const jb = joints(ctx, fB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [-2.2, 3.4])); // omzun arka-üstü (boyun ve göğüs değil)
+  fS.ik.hN = [shB[0] + 2, shB[1] + 2];
+  { const { J, M } = joints(ctx, fS), th = jointPt(ctx, M, lerp2(J.hip, J.LF.knee, .6)); fS.ik.hF = [th[0] + 10, th[1] - 8]; }
+  figure(ctx, fB); figure(ctx, fS);
   // rozet köşesi düz: siyah bant zaten düz; ek kararma yok
   post(ctx, 0, {});
   if (yazili) kapakYazi(ctx, 'ZORBAYI O', 'YETİŞTİRDİ', FR.gold, 1);
 }
 
 // ---- B: "YOKSULLUĞU / ÖĞÜTLEDİ": sonu görünmeyen aynı masalar dizisi (fildişi ayaklar); öndeki masada Seneca yazar (vurgu: kehribar masa) ----
-function tableAt(ctx, x, y, k, top, leg, edge) { // y: masa üstü merkezi; k: ölçek (perspektif). Yuvarlak limon ağacı masa, üç fildişi ayak (yandan iki görünür + biri ortada)
-  const R = 120 * k, ry = 42 * k, L = 150 * k;
-  ctx.fillStyle = leg;
-  for (const [dx, dy] of [[-.62, .25], [.62, .25], [0, .7]]) { const lx = x + dx * R, ly = y + dy * ry; ctx.beginPath(); ctx.moveTo(lx - 7 * k, ly); ctx.quadraticCurveTo(lx - 14 * k, ly + L * .5, lx - 4 * k, ly + L); ctx.lineTo(lx + 8 * k, ly + L); ctx.quadraticCurveTo(lx + 2 * k, ly + L * .5, lx + 7 * k, ly); ctx.fill(); }
-  ctx.fillStyle = edge; ctx.beginPath(); ctx.ellipse(x, y + 10 * k, R, ry, 0, 0, TAU); ctx.fill();
+// tur 2: lüks yuvarlak limon ağacı masa: kalın tabla (yan kalınlık + dalgalı damar; eş merkezli halka YOK: hedef okunmasın),
+// üç kıvrık fildişi ayak (hayvan bacağı: diz dışa, bilek içe, pençe dışa)
+function tableAt(ctx, x, y, k, top, leg, edge, grain = 'rgba(60,30,10,.35)') {
+  const R = 130 * k, ry = 46 * k, th = 24 * k, L = 150 * k;
+  const legAt = (lx, ly, sg, col) => { ctx.fillStyle = col; ctx.strokeStyle = 'rgba(40,24,14,.6)'; ctx.lineWidth = Math.max(1, 2 * k);
+    ctx.beginPath(); ctx.moveTo(lx - 9 * k, ly); ctx.bezierCurveTo(lx + sg * 26 * k - 9 * k, ly + L * .3, lx + sg * 2 * k - 6 * k, ly + L * .7, lx + sg * 4 * k - 4 * k, ly + L * .88);
+    ctx.quadraticCurveTo(lx + sg * 22 * k, ly + L * .9, lx + sg * 24 * k, ly + L); ctx.lineTo(lx - sg * 6 * k, ly + L);
+    ctx.bezierCurveTo(lx + sg * 2 * k + 4 * k, ly + L * .75, lx + sg * 12 * k + 6 * k, ly + L * .35, lx + 9 * k, ly); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+  legAt(x, y + th + ry * .55, 0, mixCol(leg, '#000', .25));
+  legAt(x - R * .62, y + th + ry * .3, -1, leg); legAt(x + R * .62, y + th + ry * .3, 1, leg);
+  ctx.fillStyle = edge; ctx.beginPath(); ctx.ellipse(x, y + th, R, ry, 0, 0, PI); ctx.lineTo(x - R, y); ctx.ellipse(x, y, R, ry, 0, PI, 0, true); ctx.closePath(); ctx.fill();
   ctx.fillStyle = top; ctx.beginPath(); ctx.ellipse(x, y, R, ry, 0, 0, TAU); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, R, ry, 0, 0, TAU); ctx.clip(); ctx.strokeStyle = grain; ctx.lineWidth = Math.max(1, 2.4 * k);
+  for (let i = 0; i < 6; i++) { const yy = y - ry + (i + .5) * ry * 2 / 6; ctx.beginPath(); ctx.moveTo(x - R, yy); ctx.bezierCurveTo(x - R * .4, yy - 10 * k + i * 3 * k, x + R * .2, yy + 12 * k, x + R, yy - 6 * k); ctx.stroke(); }
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(30,14,6,.5)'; ctx.lineWidth = Math.max(1, 2 * k); ctx.beginPath(); ctx.ellipse(x, y, R, ry, 0, 0, TAU); ctx.stroke();
 }
 function kapakB(ctx, yazili) {
   baseView(ctx);
   // salon: arkası (sol üst) karanlık kırmızı duvar ve derinlik; zemin açık mozaikten uzakta kararır
-  const VX = 300, VY = 150;
+  const VX = 1150, VY = 170;
   const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3A1510'); g.addColorStop(.35, '#5E2A1E'); g.addColorStop(1, '#B49870');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // zemin perspektifi: VX,VY kaçış noktası; derinlik z (1 yakın .. büyük uzak)
@@ -72,22 +79,22 @@ function kapakB(ctx, yazili) {
   ctx.strokeStyle = 'rgba(40,20,12,.25)'; ctx.lineWidth = 2;
   for (let X = -6000; X <= 6000; X += 420) { const a = P(X, 1), b = P(X, 40); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
   // masalar: sıra sıra, uzaktan yakına; uzaktakiler sise (karanlığa) karışır: dizinin sonu görünmez
+  // tur 2: daha az ve daha büyük masa; yazı alanının arkasına masa konmaz (yazı temiz kalır)
   const items = [];
-  for (let zi = 0; zi < 26; zi++) for (let xi = -2; xi <= 5; xi++) {
-    const Z = 1.45 + zi * .62, X = 280 + xi * 520 + (zi % 2) * 260;
-    items.push({ X, Z });
-  }
+  for (let zi = 0; zi < 16; zi++) for (let xi = -1; xi <= 4; xi++) items.push({ X: 300 + xi * 760 + (zi % 2) * 380, Z: 1.7 + zi * .85 });
   items.sort((a, b) => b.Z - a.Z);
   for (const it of items) {
-    const [x, y] = P(it.X, it.Z), k = 1 / it.Z;
+    const [x, y] = P(it.X, it.Z), k = 1.25 / it.Z, R = 130 * k;
     if (x < -200 || x > 2100 || y > 1200) continue;
-    if (x > 1440 - 140 * k && y > 760) continue; // rozet bölgesi boş kalsın
-    const fog = clamp((it.Z - 1.4) / 14);
-    tableAt(ctx, x, y - 100 * k, k, mixCol('#6E5A48', '#3A1A12', fog), mixCol('#C9BCA0', '#4A221A', Math.min(1, fog * 1.15)), mixCol('#4A3A2E', '#2E120C', fog));
+    if (x - R < 1010 && y - 150 * k < 650) continue;   // yazı kutusu
+    if (x + R > 1440 && y > 700) continue;            // rozet bölgesi boş kalsın
+    if (Math.abs(x - 1040) < 330 && y > 640) continue; // öndeki masa ve Seneca'nın yeri
+    const fog = clamp((it.Z - 1.6) / 11);
+    tableAt(ctx, x, y - 100 * k, k, mixCol('#7A6656', '#3A1A12', fog), mixCol('#CFC3A8', '#4A221A', Math.min(1, fog * 1.1)), mixCol('#4A3A2E', '#2E120C', fog), `rgba(50,30,20,${.3 * (1 - fog)})`);
   }
   // öndeki masa: kehribar limon ağacı (tek renkli nesne), üstünde mumlu tablet; Seneca solda oturur, sağa (masaya) dönük... profil
   const fx = 1040, fy = 800, k = 1.35;
-  tableAt(ctx, fx, fy, k, FR.amber, '#D8CCB0', FR.amberD);
+  tableAt(ctx, fx, fy, k / 1.1, FR.amber, '#DCD0B4', FR.amberD, 'rgba(110,50,10,.45)');
   ctx.fillStyle = 'rgba(255,214,150,.25)'; ctx.beginPath(); ctx.ellipse(fx - 30, fy - 8, 110, 30, 0, 0, TAU); ctx.fill();
   // tablet (açık diptik, masada yatar)
   ctx.save(); ctx.translate(fx - 10, fy - 6); ctx.transform(1, 0, -.3, .42, 0, 0);

@@ -195,6 +195,8 @@ const LK_CEN = { headgear: 'helmet', garment: 'short', khiton: { col: '#3A2620',
 function castShadow(ctx, f, o = {}) {
   const T = ctx.getTransform(), lx = layer('sh'); lx.setTransform(T);
   const J = figure(lx, { ...f, still: true, sty: STY_FR, contour: false, cutW: .001 });
+  // tur 2: ikinci giysi (toga) aynı pozla yarı saydam üst üste: tunika → toga geçişi sürekli (tek karede sıçrama yok)
+  if (o.over && o.over.a > 0) { lx.save(); lx.globalAlpha = o.over.a; figure(lx, { ...f, lk: o.over.lk, still: true, sty: STY_FR, contour: false, cutW: .001 }); lx.restore(); }
   lx.globalCompositeOperation = 'source-in'; lx.setTransform(1, 0, 0, 1, 0, 0); lx.fillStyle = o.col || '#3A0F0A'; lx.fillRect(0, 0, CW, CH);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = o.a ?? .5;
   if (o.blur) ctx.filter = `blur(${o.blur * RS}px)`;
@@ -298,11 +300,10 @@ function sceneK(ctx, t) {
   const fG = { x: gx, y: K_DADO + 30 - 48 * gs * lerp(1.0, 1.0, g), s: gs, dir: -1, lk: g < .5 ? LK_NER_C : LK_NER_A,
     p: { torso: lerp(-.02, -.07, g), neck: lerp(.02, -.08, g), head: lerp(-.04, -.18, g), shN: lerp(.12, .28, g), elN: lerp(.35, .45, g), shF: .05, elF: .3, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
     ik: { fN: [gx - 6 * gs * .3, K_DADO + 30 - 3, 0], fF: [gx + 6 * gs * .3, K_DADO + 30 - 3, 0] } };
-  if (g > 0 && g < .5) fG.lk = { ...LK_NER_C, headS: lerp(1.16, 1.0, g * 2) };
-  else if (g >= .5) fG.lk = { ...LK_NER_A };
+  fG.lk = { ...LK_NER_C, headS: lerp(1.16, 1.0, g) };
   const fSsh = { x: 900, y: K_DADO + 40 - 48 * sS * .95, s: sS * 1.12, dir: 1, lk: LK_SEN, p: { torso: .05, hipN: 1.45, knN: 1.45, hipF: 1.4, knF: 1.4 } };
   void fSsh; // tur 1: Seneca'nın oturan gölgesi bacaksız, havada asılı bir gövde gibi duruyordu (hayalet); çizilmez
-  const JG = castShadow(ctx, fG, { a: lerp(.42, .55, g), col: '#3A0F0A', blur: lerp(2, 1, g) });
+  const JG = castShadow(ctx, fG, { a: lerp(.42, .55, g), col: '#3A0F0A', blur: lerp(2, 1, g), over: { lk: { ...LK_NER_A, headS: fG.lk.headS }, a: smooth(clamp((g - .2) / .7)) } });
   if (k.wreath > 0) { const { J, M } = joints(ctx, fG); laurel(ctx, J, M, fG.lk.headS || 1, { p: k.wreath, k: 1.15 }); }
   // Seneca: cathedra'da oturur, sağa (çocuğa) bakar; 'yaşında'da eli çocuğun omzuna (yukarı kalkık değil, omzun üstünde)
   cathedra(ctx, 790, K_FL, 1.15);
@@ -438,16 +439,49 @@ function sceneT(ctx, t) {
 }
 
 // =================== D / U: akşam yemeği (orta). Uzun masa YOK, karşılıklı iki sedir, figürler profilden, asimetrik ===================
-const D_FL = 880, D_DADO = 760;
-function lectus(ctx, x0, x1, y, o = {}) { // y: şilte üstü; yandan sedir: tornalı ayaklar, çerçeve, şilte, bir ucunda dayanak (fulcrum)
-  const leg = o.leg || 120, wood = '#4A3426';
+const D_FL = 700, D_DADO = 600;   // tur 2: duvar alçak, zemin geniş (3/4 yüksekten bakış)
+// sedir (kline/lectus) 3/4 yüksekten: üst yüzü derinlik veren paralelkenar (dx, dy: arkaya kayma), ön yüz, tornalı ayaklar, iç uçta yastık
+function couch(ctx, x0, x1, y, o = {}) {
+  const dx = o.dx ?? 60, dy = o.dy ?? -46, leg = o.leg ?? 90, wood = '#4A3426', k = o.k ?? 1;
   ctx.fillStyle = wood;
-  for (const lx of [x0 + 30, x1 - 40]) { ctx.beginPath(); ctx.moveTo(lx - 13, y + 24); ctx.lineTo(lx + 13, y + 24); ctx.lineTo(lx + 8, y + 24 + leg * .45); ctx.lineTo(lx + 14, y + 24 + leg * .55); ctx.lineTo(lx + 6, y + 24 + leg); ctx.lineTo(lx - 6, y + 24 + leg); ctx.lineTo(lx - 14, y + 24 + leg * .55); ctx.lineTo(lx - 8, y + 24 + leg * .45); ctx.closePath(); ctx.fill(); }
-  ctx.fillRect(x0, y + 10, x1 - x0, 16); brushLine(ctx, [x0, y + 18], [x1, y + 18], FR.ochre, 2, 7);
-  ctx.fillStyle = '#D9CBA8'; ctx.beginPath(); ctx.roundRect(x0 - 6, y - 10, x1 - x0 + 12, 24, 10); ctx.fill();
-  ctx.strokeStyle = '#7F8C63'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y - 2); ctx.lineTo(x1, y - 2); ctx.stroke();
-  const fx = o.fulcrumRight ? x1 : x0, sg = o.fulcrumRight ? -1 : 1;
-  ctx.fillStyle = wood; ctx.beginPath(); ctx.moveTo(fx - sg * 4, y + 12); ctx.quadraticCurveTo(fx - sg * 18, y - 46, fx + sg * 18, y - 58); ctx.lineTo(fx + sg * 26, y - 50); ctx.quadraticCurveTo(fx + sg * 6, y - 36, fx + sg * 16, y + 6); ctx.closePath(); ctx.fill();
+  for (const lx of [x0 + 24, x1 - 30, x0 + 24 + dx, x1 - 30 + dx]) { const ly = y + 30 + (lx > x1 - 40 + 1 || lx > x0 + 30 + 1 && lx < x1 - 40 ? 0 : 0); const back = lx === x0 + 24 + dx || lx === x1 - 30 + dx; const yy = back ? y + 30 + dy : y + 30;
+    ctx.beginPath(); ctx.moveTo(lx - 11 * k, yy); ctx.lineTo(lx + 11 * k, yy); ctx.lineTo(lx + 6 * k, yy + leg * .45); ctx.lineTo(lx + 12 * k, yy + leg * .55); ctx.lineTo(lx + 5 * k, yy + leg); ctx.lineTo(lx - 5 * k, yy + leg); ctx.lineTo(lx - 12 * k, yy + leg * .55); ctx.lineTo(lx - 6 * k, yy + leg * .45); ctx.closePath(); ctx.fill(); void ly; }
+  // çerçeve ön yüz
+  ctx.fillRect(x0, y + 12, x1 - x0, 20); brushLine(ctx, [x0, y + 22], [x1, y + 22], FR.ochre, 2, 7);
+  // şilte üst yüzü (paralelkenar) ve ön kalınlığı
+  ctx.fillStyle = '#CDBF9E'; ctx.beginPath(); ctx.moveTo(x0 - 6, y + 12); ctx.lineTo(x1 + 6, y + 12); ctx.lineTo(x1 + 6, y - 8); ctx.lineTo(x0 - 6, y - 8); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#E0D3B4'; ctx.beginPath(); ctx.moveTo(x0 - 6, y - 8); ctx.lineTo(x1 + 6, y - 8); ctx.lineTo(x1 + 6 + dx, y - 8 + dy); ctx.lineTo(x0 - 6 + dx, y - 8 + dy); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#7F8C63'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 - 6 + dx * .5, y - 8 + dy * .5); ctx.lineTo(x1 + 6 + dx * .5, y - 8 + dy * .5); ctx.stroke();
+  // iç uçta yastık (dirsek dayanağı)
+  if (o.pillow != null) { const px = o.pillow; ctx.fillStyle = '#6E7A55'; ctx.beginPath(); ctx.ellipse(px + dx * .4, y - 18 + dy * .4, 62, 26, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#4A5638'; ctx.lineWidth = 2; ctx.stroke(); }
+}
+// küçük yuvarlak masa (mensa), üç kıvrık ayak; üstünde yalnız kandil (ekmek/kadeh yok)
+function roundTable(ctx, x, y, r, t) {
+  ctx.fillStyle = '#4A3426';
+  for (const dx of [-.6, 0, .6]) { const lx = x + dx * r; ctx.beginPath(); ctx.moveTo(lx - 5, y + 8); ctx.quadraticCurveTo(lx + dx * 30 - 8, y + 50, lx + dx * 14, y + 96); ctx.lineTo(lx + dx * 14 + 10, y + 96); ctx.quadraticCurveTo(lx + dx * 30 + 6, y + 50, lx + 5, y + 8); ctx.fill(); }
+  ctx.fillStyle = '#5A4030'; ctx.beginPath(); ctx.ellipse(x, y + 7, r, r * .34, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#7A5A40'; ctx.beginPath(); ctx.ellipse(x, y, r, r * .34, 0, 0, TAU); ctx.fill();
+  // kandil: pişmiş toprak, emzikli; alev kıpırdar
+  ctx.fillStyle = '#8A5A3A'; ctx.beginPath(); ctx.ellipse(x - 6, y - 8, 24, 9, 0, 0, TAU); ctx.fill(); ctx.fillRect(x + 12, y - 12, 18, 7);
+  const fh = 18 + Math.sin(t * 11) * 2.5 + Math.sin(t * 6.7) * 2;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, x + 30, y - 24, 170, 'rgba(255,190,110,.22)'); ctx.restore();
+  ctx.fillStyle = '#F6C66E'; ctx.beginPath(); ctx.moveTo(x + 27, y - 12); ctx.quadraticCurveTo(x + 34, y - 12 - fh * .6, x + 31, y - 12 - fh); ctx.quadraticCurveTo(x + 25, y - 12 - fh * .5, x + 27, y - 12); ctx.fill();
+}
+// yaslanan (uzanan) figür: sol dirseği yastıkta, gövde öne-yukarı, bacaklar geriye (sedir boyunca); dir yüz yönü
+function recliner(f0, o = {}) {
+  const lean = o.lean ?? .95;
+  return { ...f0, p: { torso: lean, neck: -.5 - (o.up || 0), head: -.25 + (o.nod || 0), hipN: -1.5, knN: -.12, hipF: -1.58, knF: .02, ankN: .9, ankF: .8,
+    handN: o.handN || 'flat', handF: 'flat', mouthFlat: true, ...(o.p || {}) } };
+}
+// bacakların üstüne örtü (himation): kalçadan ayak bileğine, sedirin üstüne dökülür
+function legCover(ctx, f, col) {
+  const { J, M } = joints(ctx, f), L = q => jointPt(ctx, M, q);
+  const hip = J.hip, kn = J.LN.knee, kf = J.LF.knee, an = J.LN.ank, af = J.LF.ank;
+  const pts = [[hip[0] + 8, hip[1] - 9], [hip[0] + 9, hip[1] + 4], lerp2(kn, kf, .5).map((v, i) => v + (i ? 5 : 0)), [lerp(an[0], af[0], .5), Math.max(an[1], af[1]) + 4], [lerp(an[0], af[0], .5) - 3, Math.min(an[1], af[1]) - 5], lerp2(kn, kf, .5).map((v, i) => v - (i ? 5 : 0)), [hip[0] - 9, hip[1] - 8]].map(L);
+  ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .8); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#120C09'; ctx.stroke(); ctx.clip();
+  ctx.strokeStyle = STY_FR.cut; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+  for (let i = 1; i < 5; i++) { const a = L(lerp2(hip, lerp2(an, af, .5), i / 5).map((v, k) => v + (k ? -6 : 0))), b = L(lerp2(hip, lerp2(an, af, .5), i / 5 + .08).map((v, k) => v + (k ? 6 : 0))); ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(a[0] + 6, (a[1] + b[1]) / 2, ...b); ctx.stroke(); }
+  ctx.restore();
 }
 function door(ctx, x, y0, y1, w, open) { // arka duvarda çift kanatlı kapı; open 0..1 (kanatlar daralır, içerisi gece mavisi-gri)
   ctx.fillStyle = '#2E3236'; ctx.fillRect(x, y0, w, y1 - y0);
@@ -457,43 +491,42 @@ function door(ctx, x, y0, y1, w, open) { // arka duvarda çift kanatlı kapı; o
   brushRect(ctx, x - 22, y0 - 26, w + 44, 26, FR.ochre, 401, { strokes: false });
   ctx.fillStyle = FR.ochreD; ctx.fillRect(x - 18, y0, 16, y1 - y0); ctx.fillRect(x + w + 2, y0, 16, y1 - y0);
 }
+// triclinium (tur 2): iki sedir açılı (L/V), iç uçlar masaya dönük; Seneca solda dirseğine yaslanır, Paulina aynı sedirin ayak ucunda oturur;
+// iki dost sağdaki (geride, yüksekte) sedirde içe (sola) dönük yaslanır. Ortada küçük yuvarlak masa ve kandil. Uzun masa yok, merkez figür yok.
 function dinner(ctx, t, o) {
-  frescoWall(ctx, 'D', { dado: D_DADO, base: D_FL, top: 120, phase: 40, mod: [['red', 430], ['vista', 120], ['red', 430], ['ochre', 260], ['vista', 120]] });
-  mosaicFloor(ctx, D_FL, 1100, 6);
-  door(ctx, 1670, 300, D_FL, 190, o.door || 0);
-  // kandil ayağı solda (tek ışık kaynağı; ortada masa ya da kandil yok)
-  lampStand(ctx, 250, D_FL, 430, t, 1);
-  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 280, 420, 1000, 'rgba(255,214,150,.5)'); ctx.restore();
-  // sağdaki sedir (geride, daha küçük): iki dost sola (Seneca'ya) bakar
-  const yB = D_FL - 6, sB = 5.0;
-  lectus(ctx, 1170, 1580, yB - 96, { leg: 86, fulcrumRight: true });
-  const look = o.look || 0, gst = o.gesture || 0;
-  const f1 = { x: 1250, y: yB - 96 - 16, s: sB, dir: -1, sty: STY_FR, lk: LK_DO1, seed: 61, idle: .6, extra: drape(LK_DO1.himCol),
-    p: { torso: .16, neck: .08, head: .06 - .08 * gst, handN: 'open', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [1170, yB - 3, 0], fF: [1196, yB - 3, 0] } };
-  const f2 = { x: 1470, y: yB - 96 - 16, s: sB * .98, dir: -1, sty: STY_FR, lk: LK_DO2, seed: 62, idle: .6, extra: drape(LK_DO2.himCol),
-    p: { torso: .02, neck: .02, head: -.02, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [1392, yB - 3, 0], fF: [1420, yB - 3, 0] } };
-  if (o.turn) { f1.dir = 1; f1.p.head = .05; f1.ik = { fN: [1322, yB - 3, 0], fF: [1300, yB - 3, 0] }; f1.p.neck = .12 + .1 * (o.drop || 0); } // U: dost 1 kapıya döner; dost 2 ayağa kalkmış, sedirin ucunda durur (yüz yüze iki figür ya da aynı yöne dizi okunmasın)
-  for (const f of [f1, f2]) { const { J, M } = joints(ctx, f), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); f.ik.hN = f.ik.hN || [th[0] + 6 * f.dir, th[1] - 10]; f.ik.hF = [th[0] - 10 * f.dir, th[1] - 6]; }
-  // dost 1 'dostuyla'da konuşur: ön kol göğüs hizasına kalkar (omuz üstüne çıkmaz)
-  { const { J, M } = joints(ctx, f1), sh = jointPt(ctx, M, J.shoulder); const th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); f1.ik.hN = lerp2([th[0] + 6 * f1.dir, th[1] - 10], [sh[0] + 120 * f1.dir, sh[1] + 70], gst); }
-  if (o.turn) { const x2 = 1120; Object.assign(f2, { x: x2, y: yB - 48 * sB + 4, dir: 1, extra: null, p: { torso: .02, neck: .06 + .16 * (o.drop || 0), head: .05 + .08 * (o.drop || 0), shN: .05, elN: .2, shF: .02, elF: .15, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x2 + 14, yB - 3, 0], fF: [x2 - 12, yB - 3, 0] } }); }
-  figure(ctx, f2); figure(ctx, f1);
-  // soldaki sedir (önde): Paulina ve Seneca, sağa (dostlara) bakar
-  const yA = D_FL + 150, sA = 7.3;
-  lectus(ctx, 420, 1010, yA - 150, { leg: 136 });
-  const pau = o.pale ? STY_FR_PALE : STY_FR, pl = o.pLook || 0;
-  const fP = { x: 560, y: yA - 150 - 18, s: sA * .93, dir: 1, sty: pau, lk: LK_PAU, seed: 71, idle: .5, extra: drape(LK_PAU.himCol),
-    p: { torso: .04, neck: .06 - .1 * pl, head: .1 - .12 * pl, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [712, yA - 3, 0], fF: [680, yA - 3, 0] } };
-  const fS = { x: 860, y: yA - 150 - 18, s: sA, dir: 1, sty: STY_FR, lk: LK_SEN, seed: 72, idle: .5, extra: drape(LK_SEN.himCol),
-    p: { torso: .08, neck: .08, head: .06, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [1024, yA - 3, 0], fF: [990, yA - 3, 0] } };
-  for (const f of [fP, fS]) { const { J, M } = joints(ctx, f), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); f.ik.hN = [th[0] + 10, th[1] - 12]; f.ik.hF = [th[0] - 12, th[1] - 6]; }
-  { const sp = o.speak || 0, { J, M } = joints(ctx, fS), sh = jointPt(ctx, M, J.shoulder); fS.ik.hN = lerp2(fS.ik.hN, [sh[0] + 130, sh[1] + 95], sp); }
-  figure(ctx, fP); figure(ctx, fS);
+  frescoWall(ctx, 'D2', { dado: D_DADO, base: D_FL, top: 90, phase: 40, mod: [['red', 430], ['vista', 120], ['red', 430], ['ochre', 260], ['vista', 120]] });
+  brushRect(ctx, -400, D_FL, 2800, 600, FR.floor, 6, { dens: .4 });
+  { const r = rng(6); ctx.fillStyle = 'rgba(150,120,80,.16)'; for (let i = 0; i < 900; i++) ctx.fillRect(-300 + r() * 2600, D_FL + 4 + r() * 420, 5, 5);
+    // mozaik bordürü perspektifle (zeminde, duvardan uzaklaşan çizgiler)
+    ctx.strokeStyle = 'rgba(44,37,32,.55)'; ctx.lineWidth = 3; for (const yy of [D_FL + 24, D_FL + 36]) { ctx.beginPath(); ctx.moveTo(-400, yy); ctx.lineTo(2400, yy); ctx.stroke(); } }
+  door(ctx, 1700, 240, D_FL, 180, o.door || 0);
   if (o.centurion) o.centurion(ctx);
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1000, 800, 900, 'rgba(255,214,150,.45)'); ctx.restore();
+  // sağ sedir (geride): iki dost, içe (sola) dönük
+  const yB = 760, sB = 5.6, look = o.look || 0, gst = o.gesture || 0, drop = o.drop || 0;
+  couch(ctx, 1110, 1660, yB, { dx: -70, dy: -40, leg: 80, pillow: 1150, k: .85 });
+  const f1 = recliner({ x: 1230, y: yB - 14, s: sB, dir: -1, sty: STY_FR, lk: LK_DO1, seed: 61, idle: .6 }, { lean: .85, nod: .1 * drop });
+  const f2 = recliner({ x: 1500, y: yB - 16, s: sB, dir: -1, sty: STY_FR, lk: LK_DO2, seed: 62, idle: .6 }, { lean: .45, up: .1, nod: .14 * drop });
+  for (const f of [f1, f2]) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik = { hF: [sh[0] + 24 * f.dir, sh[1] + 70], hN: [sh[0] + 70 * f.dir, sh[1] + 64] }; }
+  { const { J, M } = joints(ctx, f1), sh = jointPt(ctx, M, J.shoulder); f1.ik.hN = lerp2(f1.ik.hN, [sh[0] + 62 * f1.dir, sh[1] + 46], gst); } // tur 2: el kendi göğsünün önünde (Seneca'nın yüzüne uzanmaz) // 'dostuyla': konuşur, el göğüs hizasında
+  if (o.turn) { f1.p.neck -= .25; f1.p.head -= .1; f2.p.head += .15 * drop; }
+  for (const f of [f2, f1]) { figure(ctx, f); legCover(ctx, f, f === f1 ? '#4A3C2C' : '#3E3A30'); }
+  roundTable(ctx, 1010, 905, 92, t);
+  // sol sedir (önde): Seneca iç uçta (sağda) dirseğine yaslanır; Paulina ayak ucunda (solda) oturur, ona dönük
+  const yA = 930, sA = 6.8;
+  couch(ctx, 250, 900, yA, { dx: 80, dy: -50, leg: 100, pillow: 840 });
+  const pau = o.pale ? STY_FR_PALE : STY_FR, pl = o.pLook || 0;
+  const fP = { x: 330, y: yA - 22 - 18, s: sA * .92, dir: 1, sty: pau, lk: LK_PAU, seed: 71, idle: .5, extra: drape(LK_PAU.himCol),
+    p: { torso: .06, neck: .08 - .1 * pl + .2 * drop, head: .12 - .1 * pl + .1 * drop, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [470, yA + 128, 0], fF: [440, yA + 128, 0] } };
+  { const { J, M } = joints(ctx, fP), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); fP.ik.hN = [th[0] + 10, th[1] - 12]; fP.ik.hF = [th[0] - 12, th[1] - 6]; }
+  const fS = recliner({ x: 720, y: yA - 22, s: sA, dir: 1, sty: STY_FR, lk: LK_SEN, seed: 72, idle: .5 }, { lean: .9 });
+  { const sp = o.speak || 0, { J, M } = joints(ctx, fS), sh = jointPt(ctx, M, J.shoulder); fS.ik = { hF: [sh[0] + 30, sh[1] + 84], hN: lerp2([sh[0] + 60, sh[1] + 80], [sh[0] + 120, sh[1] + 40], sp) }; }
+  figure(ctx, fS); legCover(ctx, fS, LK_SEN.himCol);
+  figure(ctx, fP);
 }
 function sceneD(ctx, t) {
   const P = ZAMAN.planId('D'), u = clamp((t - P.t0) / (P.t1 - P.t0));
-  baseView(ctx); camAt(ctx, lerp(940, 1000, E.sine(u)), lerp(560, 580, E.sine(u)), lerp(1.0, 1.06, E.sine(u)));
+  baseView(ctx); camAt(ctx, lerp(940, 990, E.sine(u)), lerp(600, 620, E.sine(u)), lerp(1.0, 1.06, E.sine(u)));
   const tP = Wd('A02', 'Paulina'), tD = Wd('A02', 'dostuyla'), tA = Wd('A02', 'akşam');
   dinner(ctx, t, { pLook: ramp(t, tP - .1, tP + .6, E.io2), gesture: ramp(t, tD - .1, tD + .6, E.io2) * (1 - ramp(t, tD + 1.6, tD + 2.3, E.io2)), speak: ramp(t, tA, tA + .7, E.io2) });
   return {};
@@ -505,7 +538,7 @@ function sceneU(ctx, t) {
   const op = ramp(t, tY - .3, tY + .6, E.io2), give = ramp(t, tE - .1, tE + .7, E.io2);
   const centurion = c => {
     if (op < .3) return;
-    const sC = 6.2, x = 1765, fC = { x, y: D_FL - 48 * sC + 4, s: sC, dir: -1, sty: STY_FR, lk: LK_CEN, seed: 81, idle: .3, p: { torso: .0, neck: .02, head: 0, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x - 14, D_FL - 3, 0], fF: [x + 12, D_FL - 3, 0] } };
+    const sC = 4.5, x = 1790, fC = { x, y: D_FL - 48 * sC + 4, s: sC, dir: -1, sty: STY_FR, lk: LK_CEN, seed: 81, idle: .3, p: { torso: .0, neck: .02, head: 0, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x - 14, D_FL - 3, 0], fF: [x + 12, D_FL - 3, 0] } };
     const { J, M } = joints(c, fC), sh = jointPt(c, M, J.shoulder), hip = jointPt(c, M, J.hip);
     fC.ik.hN = lerp2([hip[0] - 20, hip[1] - 30], [sh[0] - 150, sh[1] + 70], give); // ön kol öne, omuz hizasının altında (selam değil)
     figure(c, fC);
@@ -533,8 +566,10 @@ const latin = s => [...s].map(ch => LAT[ch] || ch).join('');
 // De clementia I.1.1 (kamu malı özgün metin: kaynak/metin/11_seneca_latince.txt:67): "Scribere de clementia, Nero Caesar, institui, ut quodam modo speculi vice fungerer"
 const Y_LEFT = ['DE CLEMENTIA', 'AD NERONEM', 'CAESAREM'];
 const Y_RIGHT = ['SCRIBERE DE', 'CLEMENTIA', 'NERO CAESAR', 'INSTITVI VT', 'QVODAM MODO', 'SPECVLI VICE'];
-const Y_PL = { ox: 470, oy: 610, sh: -.18, sy: .5 };  // tablet düzlemi masada yatar, izleyiciye eğik (dik iki levha değil: mezar taşı / levha okunmasın)
-const yPl = (x, y) => [Y_PL.ox + x + y * Y_PL.sh, Y_PL.oy + y * Y_PL.sy];
+// tur 2: tablet kucakta (toga üstünde) yatar; yukarıdan, açılı bakış: düzlem = öteleme · dikey basma · döndürme
+const Y_PL = { ox: 470, oy: 520, sy: .58, rot: -9 };
+const Y_M = new DOMMatrix().translate(Y_PL.ox, Y_PL.oy).scale(1, Y_PL.sy).rotate(Y_PL.rot);
+const yPl = (x, y) => { const q = Y_M.transformPoint(new DOMPoint(x, y)); return [q.x, q.y]; };
 const Y_LH = 40, Y_LS = .3, Y_DY = 66, Y_X0 = 30;
 function yTimes() {
   return [[Wd('C01', 'yazıyor'), Wd('C01', 'Merhamet') - .05], [Wd('C01', 'Merhamet'), Se('C01') + .1], [Wd('C02', 'Neron'), Wd('C02', 'Sezar', 1, true)],
@@ -554,20 +589,23 @@ function yWrite(t) {
 }
 function dipX(s, h, p, ls = Y_LS) { const g = [...s].map(ch => DIP[ch] || DIP[' ']), n = g.length, q = p * n; let x = 0; for (let i = 0; i < n; i++) { const w = g[i][0] * h; if (q <= i) break; x += Math.min(1, q - i) * w + (q >= i + 1 ? ls * h : 0); } return x; }
 function waxTablet(ctx, prog) {
-  const M0 = ctx.getTransform(), PM = M0.multiply(new DOMMatrix([1, 0, Y_PL.sh, Y_PL.sy, Y_PL.ox, Y_PL.oy]));
+  const M0 = ctx.getTransform(), PM = M0.multiply(Y_M);
   ctx.save(); ctx.setTransform(PM);
   // gölge, iki kanat (dikdörtgen köşeli tahta çerçeve, içi koyu mum), menteşe ipleri
   ctx.fillStyle = 'rgba(40,24,14,.35)'; ctx.fillRect(14, 24, 1040, 460);
   for (const [x0, lines, pr] of [[0, Y_LEFT, null], [520, Y_RIGHT, prog]]) {
-    ctx.fillStyle = '#A47E55'; ctx.fillRect(x0, 0, 500, 450);
+    // kalın tahta kenar (yan yüz) + çerçeve; içi koyu bal rengi mum
+    ctx.fillStyle = '#5A3E26'; ctx.fillRect(x0, 450, 500, 34);
+    ctx.fillStyle = '#B08656'; ctx.fillRect(x0, 0, 500, 450);
     ctx.strokeStyle = '#5A3E26'; ctx.lineWidth = 3; ctx.strokeRect(x0, 0, 500, 450);
-    ctx.fillStyle = '#2F2620'; ctx.fillRect(x0 + 24, 24, 452, 402);
-    { const gg = ctx.createLinearGradient(x0, 0, x0 + 500, 450); gg.addColorStop(0, 'rgba(255,230,180,.06)'); gg.addColorStop(.5, 'rgba(255,230,180,0)'); gg.addColorStop(1, 'rgba(255,230,180,.04)'); ctx.fillStyle = gg; ctx.fillRect(x0 + 24, 24, 452, 402); } // mumun donuk parıltısı
-    const r = rng(x0 + 3); ctx.strokeStyle = 'rgba(120,100,80,.18)'; ctx.lineWidth = 2;
+    ctx.fillStyle = '#8E5E1E'; ctx.fillRect(x0 + 26, 26, 448, 398);
+    { const gg = ctx.createLinearGradient(x0, 0, x0 + 500, 450); gg.addColorStop(0, 'rgba(255,214,140,.16)'); gg.addColorStop(.55, 'rgba(255,214,140,0)'); gg.addColorStop(1, 'rgba(60,30,0,.18)'); ctx.fillStyle = gg; ctx.fillRect(x0 + 26, 26, 448, 398); } // mumun donuk parıltısı
+    ctx.strokeStyle = 'rgba(60,30,0,.5)'; ctx.lineWidth = 3; ctx.strokeRect(x0 + 26, 26, 448, 398);
+    const r = rng(x0 + 3); ctx.strokeStyle = 'rgba(70,40,8,.22)'; ctx.lineWidth = 2;
     for (let i = 0; i < 30; i++) { const y = 30 + r() * 390; ctx.beginPath(); ctx.moveTo(x0 + 28, y); ctx.lineTo(x0 + 470, y + (r() - .5) * 6); ctx.stroke(); } // eski silinmiş yazının izi (mum yeniden düzlenmiş)
-    lines.forEach((s, i) => { const p = pr ? pr[i] : 1; if (p > 0) { dipinto(ctx, latin(s), x0 + Y_X0 + 1.2, 40 + i * Y_DY + Y_LH / 2 + 1.6, Y_LH, { col: '#16100C', align: 'left', p, w: .07, ls: Y_LS, seed: 3 + i + x0 }); dipinto(ctx, latin(s), x0 + Y_X0, 40 + i * Y_DY + Y_LH / 2, Y_LH, { col: '#BFA06C', align: 'left', p, w: .05, ls: Y_LS, seed: 3 + i + x0 }); } }); // kazınmış oluk: koyu gölge + açık kenar (tebeşir okunmasın)
+    lines.forEach((s, i) => { const p = pr ? pr[i] : 1; if (p > 0) { dipinto(ctx, latin(s), x0 + Y_X0 + 1.2, 40 + i * Y_DY + Y_LH / 2 + 1.6, Y_LH, { col: '#4A2C08', align: 'left', p, w: .075, ls: Y_LS, seed: 3 + i + x0 }); dipinto(ctx, latin(s), x0 + Y_X0, 40 + i * Y_DY + Y_LH / 2, Y_LH, { col: '#EDCB82', align: 'left', p, w: .045, ls: Y_LS, seed: 3 + i + x0 }); } }); // kazınmış oluk: koyu gölge + açık kenar (tebeşir okunmasın)
   }
-  ctx.fillStyle = '#5A3E26'; for (const y of [110, 340]) { ctx.beginPath(); ctx.ellipse(510, y, 14, 9, 0, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = '#5A3E26'; for (const y of [110, 340]) { ctx.beginPath(); ctx.ellipse(510, y, 16, 10, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#3A2614'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(494, y); ctx.lineTo(526, y); ctx.stroke(); } // menteşe ipleri
   ctx.restore();
 }
 // kol (omuz kadraj dışında, sağ üstte): koyu siluet ten + tunika kolluğu; el yumruk, kalemi tutar
@@ -610,7 +648,7 @@ function frForearm(ctx, wr, a, s) {
 // yazan el (yakın): kalemi başparmak ve işaret parmağı arasında tutar; kalem ucu yukarı-sola (satıra), el satırın altında kalır.
 // Yerel çerçeve: +x kalem yönü (uca), -y başparmak tarafı (ekranda üst). Ön kol bilekten geriye (sağ alta) tek parça.
 function writingHand(ctx, tip, a, k) {
-  const TIP = [146, -8];
+  const TIP = [130, -9]; // tur 2: kalemin parmaktan taşan ucu kısa (gösterme çubuğu okunmasın)
   ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(a); ctx.scale(k, k);
   const flipY = Math.cos(a) < 0 ? -1 : 1; ctx.scale(1, flipY); ctx.translate(-TIP[0], -TIP[1]);
   const fill = STY_FR.fill, ol = '#120C09', ln = STY_FR.cut;
@@ -642,17 +680,18 @@ function sceneY(ctx, t) {
   // yakın: sağ kanat kadrajı doldurur; kamera kalemi yavaşça izler. 'İlk cümlesi'nde ilk satıra kayar
   const tw0 = yPl(tip[0], tip[1]);
   const toFirst = ramp(t, tI - .2, tI + 1.2, E.io2) * (1 - ramp(t, Wd('C02', 'Neron') - 1.0, Wd('C02', 'Neron') - .1, E.io2));
-  const first = yPl(520 + 170, 70), mid = yPl(520 + 250, 210);
-  const fx = lerp(lerp(mid[0] - 30, mid[0] + 40, E.sine(u)), first[0], toFirst), fy = lerp(lerp(mid[1], mid[1] + 20, E.sine(u)), first[1] + 30, toFirst);
-  camAt(ctx, fx, fy, lerp(2.2, 2.35, E.sine(u)) + .3 * toFirst);
-  frescoWall(ctx, 'Y', { dado: 330, base: 400, top: 40, phase: -260, y0: -400, mod: [['red', 520], ['vista', 140], ['ochre', 360], ['vista', 140]] });
-  brushRect(ctx, -400, 390, 2800, 1200, '#7A5A40', 501, { dens: .5 });
-  ctx.strokeStyle = 'rgba(50,30,18,.25)'; ctx.lineWidth = 3; const r = rng(5); for (let i = 0; i < 26; i++) { const y = 420 + i * 28 + r() * 10; ctx.beginPath(); ctx.moveTo(-400, y); ctx.bezierCurveTo(400, y + (r() - .5) * 20, 1200, y + (r() - .5) * 20, 2400, y + (r() - .5) * 14); ctx.stroke(); }
-  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 760, 620, 700, 'rgba(255,220,160,.6)'); ctx.restore();
+  const first = yPl(520 + 170, 70), mid = yPl(520 + 230, 220);
+  const fx = lerp(lerp(mid[0] - 20, mid[0] + 30, E.sine(u)), first[0], toFirst), fy = lerp(lerp(mid[1] + 40, mid[1] + 60, E.sine(u)), first[1] + 60, toFirst);
+  camAt(ctx, fx, fy, lerp(1.95, 2.05, E.sine(u)) + .25 * toFirst);
+  // kucak: beyaz yün toga, kalın kıvrımlar (duvar ya da masa yok: karatahta okunmasın)
+  brushRect(ctx, -400, -400, 2800, 2000, '#D8CBAE', 511, { dens: .5 });
+  { const r = rng(9); for (let i = 0; i < 18; i++) { const x = -500 + i * 170 + r() * 80, w = 50 + r() * 70; ctx.fillStyle = 'rgba(120,96,64,.22)'; ctx.beginPath(); ctx.moveTo(x - 700, -300); ctx.bezierCurveTo(x - 300, 100 + i * 9, x + 100, 700, x + 700, 1100 + (i % 3) * 90); ctx.lineTo(x + 700 + w, 1100 + (i % 3) * 90); ctx.bezierCurveTo(x + 100 + w, 700, x - 300 + w, 100 + i * 9, x - 700 + w * .6, -300); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,66,40,.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - 700, -300); ctx.bezierCurveTo(x - 300, 100 + i * 9, x + 100, 700, x + 700, 1100 + (i % 3) * 90); ctx.stroke(); } } // kucaktaki toga: dizlerin üstünden çapraz kıvrımlar (perde/duvar çizgisi okunmasın)
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 900, 500, 800, 'rgba(255,220,160,.5)'); ctx.restore();
   waxTablet(ctx, prog);
   // kalem ucu (dünya) ve el: ön kol sağ alttan girer (dirsek kadraj dışında; kol tek parça okunur)
   const tw = yPl(tip[0], tip[1]), tipW = [tw[0], tw[1] - 16 * lift];
-  writingHand(ctx, tipW, Math.atan2(-.58, -.82) + .06 * Math.sin(t * 1.3), 1.25);
+  writingHand(ctx, tipW, Math.atan2(-.5, -.86) + .05 * Math.sin(t * 1.3), 1.7);
   return {};
 }
 

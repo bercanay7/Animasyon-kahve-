@@ -148,3 +148,57 @@ Taranıp temiz bulunanlar:
 - İstek 2: uzanan (yaslanan) figür pozu (triclinium, buhar sahnesi).
 - İstek 3: `castShadow` + `laurel` ortak ilkel olabilir (gölge ve taç kapakta ve filmde).
 - Lisans: dış varlık yok. Fontlar seri kopyası (Bebas Neue, OFL; zaten kayıtlı). Gerçek görsel kullanılmadı.
+
+## Tur 2 (yönetmenin notları, 2 Aralık)
+Kareler yeniden üretildi (aynı adlar, JPG 88, klasör 4,4 MB). Klip aynı aralıktan, sessiz, aynı yere yeniden render edildi: `/tmp/claude-0/-home-user-Animasyon-kahve-/b6083348-97b6-5137-8628-558dde6d6f05/scratchpad/seneca_kapi_klip.mp4` (15,0 sn, 9,8 MB, H.264 CRF 18, BT.709). Render 450 kare, MB=4, 3 işçi, 85 sn, 0,56 sn/kare/işçi.
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 | Sofra: dört figür düz bankta tek yöne, bekleme salonu ve "aynı yöne dizi" okunuyordu | **Triclinium kuruldu** (`dinner`, `couch`, `recliner`, `legCover`, `roundTable`). Duvar alçaldı (dado 600, taban 700), bakış 3/4 yüksekten, sedirlerin şilte üstü derinlikli paralelkenar. İki açılı sedir var. Önde, alçakta solda olan: Seneca iç uçta sol dirseği yeşil yastıkta yaslanır, gövdesi öne-yukarı, bacakları sedir boyunca geriye, örtülü (motor pozuyla: gövde .9–.95, kalça −1.5). Paulina aynı sedirin ayak ucunda oturur, sağa (ona ve masaya) bakar. Geride, yüksekte sağda olan: iki dost içe (sola) dönük yaslanır; biri daha dik. İç uçların arasında küçük yuvarlak üç ayaklı masa ve üstünde yalnız pişmiş toprak kandil. Uzun masa yok, ekmek ya da kadeh yok, merkez figür yok (masa ortada ve boş, figürler iki yanda). Kapı sağ arkada; U'da yüzbaşı kapıya göre ölçeklendi (s 4,5). |
+| 2 | Yakın plan karatahta + gösterme çubuğu (öğretmen) okunuyordu | **Duvar ve masa kalktı:** tablet kucakta, beyaz yün toga üstünde, çapraz kıvrımlar. Düzlem döndürüldü (−9°) ve yukarıdan basık (sy .58). Mum koyu bal rengi (`#8E5E1E`, donuk parıltı). Kanatların kalın tahta yan yüzü görünür, menteşe ipleri var. Harfler kazınmış oluk: koyu kenar + açık bal rengi çizgi. El büyüdü (k 1,7), kamera ×2; sol kanadın yalnız kenarı görünür. Kalemin parmaktan taşan ucu kısaldı (TIP 130). |
+| 3 | Kapak B'de masalar mantar/tabure okunuyordu | `tableAt` yeniden çizildi. Kalın yuvarlak limon ağacı tabla: yan kalınlık + dalgalı damar; eş merkezli halka yok, hedef okunmasın. Üç kıvrık fildişi hayvan bacağı: diz dışa, bilek içe, pençe dışa. Daha az ve daha büyük masa (16 sıra × 6, aralık 760). Kaçış noktası sağ üste (1150, 170) taşındı. Yazı kutusunun ve rozet bölgesinin arkasına masa konmuyor. Öndeki masa kehribar (`#C9792C`), ötekiler soluk ve sisle kararır. |
+| 4 | Kapak A'da kol sert yatay çubuk | Figürler %20 büyük (Seneca s 10,3, çocuk 7,6). Seneca oturur (sandalye kadraj altında), hafif öne eğik, çocuğa bakar; çocuk dizinin yanında. Dirsek bükük, el çocuğun omzunda doğal yükseklikte. Defne yine yaprak; halka ya da ışık yok. |
+| 5 | Gölgede tunika → toga sıçraması | `castShadow(…, { over })`: aynı pozla toga sürümü tunikalı gölgenin üstüne çiziliyor; saydamlığı büyümeyle sürekli artar (`smooth((g − .2)/.7)`). Baş oranı (`headS` 1,16 → 1,0) sürekli. Tek renkli gölge katmanında iki giysi birleşir; ara karede çift çizgi yok. Klipte 2,0–3,9 sn aralığına 4 kare/sn bakıldı: sıçrama yok. |
+
+### Tur 2 simge taraması
+- **Sofra:**
+  - Yaslanan figürlerin bacakları ilk denemede şiltenin üstünde havada asılı, örtüleri aşağı sarkıyordu ("uçan beden"): kalça açısı −1.5 ve pelvis şilte hizasına indi.
+  - Dost 1'in 'dostuyla' jesti ilk denemede açık avuçla Seneca'nın yüzüne uzanıyordu (yüze dokunma / tokat okuması): el kendi göğsünün önünde kalır.
+  - Yaslanan figürler vazo dilinde symposion kalıbıdır, ama kadeh yok: masada yalnız kandil var.
+  - Uzun masa ya da merkezde çerçevelenmiş figür yok. Figürler iki yana bakıyor; aynı yöne dizi yok.
+  - Paulina'nın ağzı düz.
+- **Kapak A:**
+  - İlk büyütmede Seneca'nın başı çocuğun başının üstüne biniyordu (yanak yanağa / fısıltı) ve eli çocuğun yüzüne kalkıyordu (kutsama). Seneca sağa, çocuk aşağı alındı.
+  - Sonra el çocuğun ensesinde ve boynundaydı (boğan el). Hedef omzun arka üstüne, sonra omuz eklemine indirildi (`shoulder + [−2.2, 3.4]`). Tam boyda doğrulandı.
+  - Rozet bölgesine Seneca'nın sırtı giriyordu (en çok 81,5): x 1325'e kaydı (en çok 39,1).
+- **Yakın:**
+  - Dikey toga kıvrımları perde ya da çizgili duvar okunuyordu: kıvrımlar dizlerin üstünden çapraz.
+  - Tablet yatık ve köşeli, yuvarlak tepeli iki levha okunmuyor.
+- **Kapak B:** masa tablasında damar dalgalı, halka yok (hedef okunmasın). Masalar ayaklı ve yatık; dik yuvarlak tepeli dizi (mezar taşı) okunmuyor.
+
+### Tur 2 ölçümleri
+- **Kare süresi** (mb=1, toplam): K 0,14–0,24 sn; D 0,12–0,15; U 0,14; Y 0,06–0,07; kapak 0,09–0,15.
+- **Kapak parlaklığı** (0–255):
+  - A yazılı 78,2, yazısız 67,7. Rozet bölgesi ortalaması 26,9, en çok 39,1 (düz siyah dado).
+  - B yazılı 88,3, yazısız 73,6. Rozet bölgesi 118 ±7,7 (boş zemin).
+- **Rakip akış** (8 rakip, aracın ölçeğiyle):
+
+| Arama | Kapak | Parlaklık biz / medyan | Kontrast | Doygunluk | En yakın rakip rengi |
+|---|---|---|---|---|---|
+| "seneca" | A | 31 / 27 | 18 / 25 | %63 / %36 | 40 |
+| "seneca" | B | 35 / 27 | 19 / 25 | %53 / %36 | **22 (< 30)** |
+| "seneca kimdir" | A | 31 / 26 | 18 / 25 | %63 / %39 | 45 |
+| "seneca kimdir" | B | 35 / 26 | 19 / 25 | %53 / %39 | 34 |
+
+- **Odak:**
+  - A yazısız: 1. odak x%68 y%51, el ve omuz grubu ile gölgenin arası. 2. odak defne (0,74).
+  - B yazısız: tek odak kehribar masa (2./1. = 0).
+- **168 px:**
+  - A: başta altın dal, grup (yaşlı + çocuk) ve taçlı gölge okunuyor. Halka okunmuyor.
+  - B: yazı ve kehribar masa okunuyor. Arka masalar küçükte hâlâ küçük tabure gibi duruyor; yakın sıradakiler masa.
+
+### Tur 2'den sonra açık kalanlar
+1. B'nin ortalama rengi "seneca" aramasında bir rakibe yakın (22 birim). Zemin daha soğuk ya da açık yapılabilir.
+2. Yazan el kalemi tutuyor, ama işaret parmağı uzun: kör okumada "gösteren el" sorusu sorulmalı.
+3. Triclinium'da figürler profilden ve sedirler yandan; 3/4 bakış yalnız şilte üstünde ve sedir yüksekliklerinde.
+4. K'deki Seneca'nın uzanan kolu (sınıf) tur 2'de değişmedi. Dirseği bükük ama ayrı parça gibi duruyor; motor işi.

@@ -62,3 +62,17 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (10 dosya, satır
 - Bitiş: "Seri, ekranda." onaylandı ve **seri kuralı**: bitiş ekranının büyük öğesi "Filozofların bedeli" oynatma listesi, ikinci öğe bir önceki bölüm (Epiktetos); 22 Aralık'ta Marcus yayına girince ikinci öğe Marcus. Kullanıcı oynatma listesini 10 Aralık'tan önce açar: `yayin.md`'ye adım olarak yazılacak (K4).
 - Kredi (~15.230): onay kullanıcıdan çağrıdan hemen önce; indirme engeli çıkarsa flow_id ve session_id'ler merkeze.
 - Sıradaki: K3 (Roma paleti; Marcus da bu karara bağlı), merkeze gösterilecek.
+
+## K3 Üslup (2 Aralık 2026)
+Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fresk/` (Sokrates K3 düzeneğinin kopyası; figür motoru aynı). Kareler `kapi/kareler/` (özet `ozet_tur2.jpg`). 15 sn klip scratchpad'de (depo dışı). Zaman: geçici `timeline.js` (seslendirmeden sonra yeniden).
+- **Üslup: Roma freski.** Pompei kırmızısı ve okra paneller, beyaz pilastrlar, ince boyalı çerçeveler, sıva dokusu; siyah yalnız alt bant ve çizgiler. Figürler serinin koyu profil siluetleri. Zemin açık: kapak ortalama parlaklığı A 78, B 89 (Sokrates ilk taslağı 17,6); rakip akış ölçeğinde 31 / 27 medyan.
+- **Kapı kareleri:** manzara (kır evi bir duvar paneli olarak; meşaleli askerler yolda), orta plan (triclinium: açılı iki sedir, Seneca dirseğine yaslanmış, Paulina sedirin ucunda, dostlar içe dönük, küçük yuvarlak masa ve kandil; kapıda yüzbaşı), yakın plan (kucakta bal rengi mumlu tablet, *De clementia* I.1.1'in Latincesi kazınıyor), 15 sn hareket (derslik → "Neron"da çocuğun gölgesi defne taçlı imparatora büyür → sıva yırtığıyla kır evine geçiş → sofra).
+- **Kalemin kuralı (göz):** Seneca'nın yazdıkları görüntüde kazınan Latince satırlar olarak; yazı yalnız onun elinden çıkar (Sokrates'te Platon'un eli kuralının aynası).
+- **Başkanın tur 1 notları (işlendi):** sofra bekleme salonu gibiydi (aynı yöne dönük dörtlü dizi) → triclinium; yakın plan kara tahta ve işaret çubuğu (öğretmen) okunuyordu → kucakta tablet; kapak B masaları mantar/tabure → fildişi ayaklı yuvarlak masalar; kapak A'da kol çubuk gibi → oturan Seneca, bükük dirsek; gölgede tunikten togaya atlama → sürekli geçiş. Set sahibinin yakalayıp düzelttikleri: selam (düz kol), boğazda el, havada gölge (hayalet), ok motifli duvar, sargı gibi saç, kan sıçraması gibi geçiş, manken kol, yüzler karşılıklı (öpücük), kapak A'da ikinci parlak leke, yüze uzanan el.
+- **Gövdeye kalan (başkanın tur 2 bakışı):**
+  1. Yaslanan figürlerin alt bedeni uzun koyu bir torba gibi: **kefen okuması riski** (ölüm gecesi sahnesinde ağır). Bacaklar ayrı, kumaş kıvrımlı, ayaklar görünür olacak.
+  2. Hareket karesinde (K4) Seneca'nın kolu hâlâ yatay çubuk; kapaktaki bükük kol filme de geçecek.
+  3. Kapak B'de Seneca ve kapak A'da çocuk sağ alt süre rozeti bölgesine (x 1440–1874, y 829–1034) giriyor; K4'te figür sola ve yukarı.
+  4. Kapak B'nin rengi bir "seneca" rakibine yakın (22 birim): zemin daha açık ya da kırmızıya.
+  5. Uzaktaki masalar 168 px'te hâlâ tabure gibi.
+- **Set sahibinin soruları ve başkanın kararı:** Paulina'nın solgunluğu paletin kuralı olarak kalır (G03'te ten fildişi-griye çekilir). Vazo kırmızı figürü yalnız fresk duvarında küçük, çerçeveli bir Yunan resmi olarak (F15–F16, Atina'nın zehri: Sokrates bölümüne görsel bağ). Kapak B Tacitus sahnesine dönmez; masa dizisi kalır.
