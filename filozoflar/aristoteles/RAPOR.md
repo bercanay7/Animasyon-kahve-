@@ -41,3 +41,9 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - **İlahi:** "Erdem, ölümlü soyuna çok emek veren" diye açılır; Hermias adıyla değil "Atarneus'un yetiştirmesi" diye anılır. Merak 2'nin cevabı bu dize.
 - **Seri dikişi:** Dio 72.31.3 (yalnız Cary İngilizcesi elde) "her bilgi dalında" maaşlı hoca; dört okulu Philostratos VS II.2 (566) sayıyor; 176 yılı ikisinde de yok. Cümle yılsız kurulur: "Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina'daki dört felsefe okuluna maaşlı hocalar atayacak; biri bu okuldu." Dio'nun Yunancası K2'de ikinci kaynakla.
 - **Kitaplar (Strabon):** "mahzen" değil διῶρυξ (hendek / yeraltı), süre yok ("çok sonra"). Anlatımda yok; açıklamaya girerse bu doğrulukla.
+
+### Merkezin K1 kararı (3 Aralık): GEÇTİ
+- Kapanış: G05 ayna (iki cümle) → G06 kısa koşul sorusu → "Sokrates, ekranda". Sapma notu gerekmez.
+- *Politika* VII ayrı bölüm (F) değil; vasiyet sahnesinin (E) içinde 2–3 cümle: madde → "nedenini sonra anlatacağını yazmıştı; anlatmadı" → "bir okumaya göre vasiyet o yazılmamış sayfa".
+- Kapak B onaylı, iki şartla: mühür yuvarlak ve kabartma, damla ya da akıntı yok (168 px'te kan okunmasın); kuryenin eli dua ya da yemin eli okunmasın.
+- Brifi main'de merkez düzeltir.
