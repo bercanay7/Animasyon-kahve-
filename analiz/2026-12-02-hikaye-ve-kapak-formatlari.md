@@ -137,3 +137,30 @@ Liste artık eksiksiz. Yeni olan yalnız 13 "sıradan nesne, büyük sayı"; Lal
 **Başkanın okuması:** ölçü küçük (yeni video sayısı 1–15) ve konu dışı sonuçlarla kirlenebilir; karar vermez, işaret koyar. Ama Medusa'da iki ayrı ölçü (rakip akış ve doygunluk) aynı şeyi söylüyor: "Medusa'nın hikâyesi" olarak girersek kalabalığın içinde kalırız. Seri açılışı için iki seçenek, karar 13 Aralık'ta seriyle birlikte kullanıcının:
 1. Medusa açılışta kalır ama ayrışan açıyla (nesnenin yolculuğu: kesik baş → kalkan → Yerebatan) ve ayrışan kapakla; arama niyeti "yerebatan sarnıcı medusa hikayesi" önerisinde zaten var.
 2. Açılışa Pandora alınır (talep güçlü, niyet tam uyuyor, yeni videolar iyi izleniyor), Medusa seride ileri kayar.
+
+### Niş tablosu, Türkçe (3 Aralık; @sarpstar grafiğinin bizim dildeki karşılığı)
+Grafik İngilizce aramayı ve yapay zekâ kanallarını ölçüyordu. Aynı soru kanalın oynatma listelerinde, Türkçe aramada (`talep.py`, doygunluk satırıyla) soruldu. "Yeniler" = aramada son 12 ayda yayımlanmış videolar.
+
+| Liste | Sorgu | İlk 10 medyan | Yeniler: sayı / medyan | Okuma |
+|---|---|---|---|---|
+| Mitoloji ve Felsefe | yunan mitolojisi | 48.141 | 6 / 16.073 | orta: yeniler eskilerin üçte biri |
+| | stoacılık | 16.242 | 16 / 46.409 | **yükselen:** çok yeni video var ve eskilerden iyi izleniyor. İngilizce grafikte "doygun" olan niş Türkçede açık |
+| | varoluşçuluk | 59.831 | 3 / 26.699 | orta |
+| | felsefe | 197.707 | — | **kirli:** okul sınavı videoları |
+| Kitapların Sorduğu Sorular | kitap özeti | 45.434 | 8 / 26.772 | orta |
+| | suç ve ceza | 198.039 | 3 / 776 | ilk 10'u sesli kitap tutuyor; yeni anlatımlar takılıyor |
+| | dostoyevski | 116.400 | — | kirli (yarışma programı, sesli kitap) |
+| Ekrandaki Felsefe | film analizi | 77.319 | 4 / 182.746 | **yer var:** yeniler eskilerden iyi |
+| | film incelemesi | 94.858 | 7 / 163.152 | yer var |
+| Tarihin Dönüm Noktaları | osmanlı tarihi | 595.803 | — | kirli (KPSS) |
+| | tarihte bugün | 3.928 | 2 / 3.968 | küçük |
+| Psikoloji (Stanford hattı) | psikoloji deneyleri | 244.292 | 3 / 42.246 | eskiler çok güçlü |
+| | milgram deneyi | 18.129 | 7 / 1.700 | **doygun:** 7 yeni video, ortanca 1.700. Aynı deneyleri aynı biçimde anlatan çok kanal var |
+| | sosyal psikoloji | 17.479 | 1 / 491 | ders içeriği |
+
+(`türk mitolojisi` ve `tarihin dönüm noktaları` aramaları sonuç satırı döndürmedi; sayfa raf düzeninde, ölçülemedi.)
+
+**Okuma (işaret, karar değil; yeni video sayısı küçük):**
+- İngilizce grafik Türkçeye aktarılamaz. Stoacılık ve film analizi Türkçede açık; mitoloji orta; "bilinen psikoloji deneyi" doygun.
+- **Stanford'a etkisi:** Milgram'daki tablo Stanford için de uyarıdır. Stanford'un paketi bu yüzden deneyi anlatmıyor, izleyiciye soruyor ("Gardiyan olsan zalim olur muydun?") ve bant gibi kanıta dayanıyor; bu doğru yön. Aynı hattan ikinci bir deney videosu (Milgram) şimdilik önerilmez.
+- **Sonraki konu adayları için:** Ekrandaki Felsefe (film analizi) ve stoacılık en açık kapılar. Bekleyen öneriler listesindeki *Oppenheimer* köprüsü ("film incelemesi" önerilerinde "oppenheimer film incelemesi" var) bu tabloyla güçleniyor. Stoacılık için bakış süzgeci geçerli: "Marcus Aurelius'un özlü sözleri" değil, bir bedel anı (Seneca'nın ölümü, Epiktetos'un kırılan bacağı).
