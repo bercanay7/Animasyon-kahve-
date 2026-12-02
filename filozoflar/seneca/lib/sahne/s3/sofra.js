@@ -25,7 +25,7 @@
     const g = o.give || 0;
     fC.ik.hN = lerp2([sh[0] - 38, sh[1] + 78], [sh[0] - 62, sh[1] + 76], g);   // dirsek bükük: üst kol aşağı, ön kol öne; el göğüs hizasının altında
     fC.ik.hF = [hip[0] + 6, hip[1] - 8];
-    figure(c, fC);
+    figure(c, fC); { const q = joints(c, fC); O.plume(c, q.J, q.M); }
     if (o.tablet === false) return;
     const h = fC.ik.hN; c.save(); c.translate(h[0] - 8, h[1] - 8); c.rotate(-.12);
     c.fillStyle = '#9C7A52'; c.strokeStyle = F.black; c.lineWidth = 2; c.beginPath(); c.rect(-26, -30, 30, 40); c.fill(); c.stroke();
@@ -36,14 +36,18 @@
 
   // ── SAHİP-1'in düzelttiği yaslanma pozu (lib/sahne/s1/sofra.js, P003), aynı kişiler aynı görünsün diye yerel kopya (önekli) ──
   //   göğüs dirseğin üstünde DİK (gövde .5), uzak dirsek yastıkta, yakın diz kalkık, bacaklar ayrı, ayaklar aşağıda.
+  // Roma ziyafet pozu (başkan, 3 Aralık; SAHİP-1'in P003 hedefiyle aynı): göğüs ~65–70° dik, sol (uzak) dirsek yastıkta, kalça sedirde,
+  // üstteki (yakın) bacak dizden bükük ve kalkık, alttaki düz; yakın el bükük dizin üstünde dinlenir. Yüzüstü/emekleme okunmasın.
   function s3sofra_recliner(f0, o = {}) {
     const lk = { ...f0.lk, garment: 'short', khiton: { col: f0.lk.robeCol || '#3A2A22', edge: 1.1 }, himation: false };
-    return { ...f0, lk, p: { torso: o.lean ?? .5, neck: -.12 - (o.up || 0), head: -.06 + (o.nod || 0), hipN: -2.2, knN: -1.5, hipF: -1.62, knF: 0, ankN: 0, ankF: -1.35,
+    return { ...f0, lk, p: { torso: (o.lean ?? .5) - .22, neck: -.02 - (o.up || 0), head: -.04 + (o.nod || 0), hipN: -2.15, knN: -.85, hipF: -1.6, knF: .05, ankN: -.6, ankF: -1.3,
       handN: o.handN || 'flat', handF: 'flat', mouthFlat: true, ...(o.p || {}) } };
   }
   function s3sofra_leanArms(ctx, f, sp = 0, gst = 0) {
-    const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), d = f.dir, s = f.s;
-    f.ik = { hF: [sh[0] + 13 * s * d, sh[1] + 17 * s], hN: lerp2(lerp2([sh[0] + 8 * s * d, sh[1] + 22 * s], [sh[0] + 16 * s * d, sh[1] + 8 * s], sp), [sh[0] + 9 * s * d, sh[1] + 10 * s], gst) };
+    const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee), d = f.dir, s = f.s;
+    const rest = [kn[0] + 1.5 * s * d, kn[1] - 3 * s];                     // yakın el dizin üstünde
+    f.ik = { hF: [sh[0] + 9 * s * d, sh[1] + 25 * s],                      // uzak dirsek omzun altında, yastıkta; ön kol öne
+      hN: lerp2(lerp2(rest, [sh[0] + 16 * s * d, sh[1] + 8 * s], sp), [sh[0] + 9 * s * d, sh[1] + 10 * s], gst) };
     return f;
   }
   // ölüm gecesi sofrası (s1 dinner kopyası + yüzbaşı, dost 1 kapıya döner, dostların başı düşer, Seneca başını dik tutar)
@@ -100,14 +104,14 @@
     SEN.couch(ctx, 170, 930, 930, { dx: 80, dy: -50, leg: 100, pillow: 880 });
     // dost 1: sedirin önünde taburede, Seneca'ya sırtını dönmüş (sağa bakar), başı eğik; 'hazırlık'ta başını kaldırır
     const up = ramp(t, tH - .1, tH + .8, E.io2), sob = Math.sin(t * 5.5) * .025 * (1 - up) * ramp(t, tA, tA + .5);
-    SEN.brushRect(ctx, 1000, 930, 120, 26, '#4A3426', 491, { strokes: false });
-    const fD1 = { x: 1050, y: 930 - 18, s: 6.4, dir: 1, sty: STY, lk: SEN.LK_DO1, seed: 61, idle: .5, extra: SEN.drape(SEN.LK_DO1.himCol),
-      p: O.flat({ torso: .18 - .1 * up + sob, neck: .4 - .38 * up, head: .2 - .2 * up }), ik: { fN: [1190, 1060, 0], fF: [1160, 1060, 0] } };
+    SEN.brushRect(ctx, 935, 930, 120, 26, '#4A3426', 491, { strokes: false });
+    const fD1 = { x: 985, y: 930 - 18, s: 6.4, dir: 1, sty: STY, lk: SEN.LK_DO1, seed: 61, idle: .5, extra: SEN.drape(SEN.LK_DO1.himCol),
+      p: O.flat({ torso: .18 - .1 * up + sob, neck: .4 - .38 * up, head: .2 - .2 * up }), ik: { fN: [1125, 1060, 0], fF: [1095, 1060, 0] } };
     { const th = seat(ctx, fD1); fD1.ik.hN = [th[0] + 8, th[1] - 12]; fD1.ik.hF = [th[0] - 12, th[1] - 6]; }
     // Seneca: sedirde yaslanır (göğüs dik, başı dik, sakin); 'öğütleri'nde eli dostun omzuna iner
     const fS = s3sofra_recliner({ x: 770, y: 904, s: 6.8, dir: 1, sty: STY, lk: SEN.LK_SEN, seed: 72, idle: .4 }, { lean: .5, up: .12 });
     const hand = ramp(t, tO - .3, tO + .8, E.io2);
-    { const { J, M } = joints(ctx, fS), sh = jointPt(ctx, M, J.shoulder), d1 = joints(ctx, fD1), shD = jointPt(ctx, d1.M, add(d1.J.shoulder, [-2.6, 1.2]));
+    { const { J, M } = joints(ctx, fS), sh = jointPt(ctx, M, J.shoulder), d1 = joints(ctx, fD1), shD = jointPt(ctx, d1.M, add(d1.J.shoulder, [-3.2, 3.0]));
       fS.ik = { hF: [sh[0] + 13 * fS.s, sh[1] + 17 * fS.s], hN: lerp2([sh[0] + 8 * fS.s, sh[1] + 22 * fS.s], [shD[0] - 6, shD[1] - 2], hand) }; }
     figure(ctx, fD1);
     figure(ctx, fS); SEN.legCover(ctx, fS, SEN.LK_SEN.himCol);

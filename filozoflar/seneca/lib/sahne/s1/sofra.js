@@ -7,17 +7,21 @@
 'use strict';
 (() => {
   const FR = SEN.FR, STY_FR = SEN.STY_FR, D_FL = SEN.D_FL, D_DADO = SEN.D_DADO;
+  // Klasik Roma ziyafet duruşu (yönetmen tur 2): kalça sedirde, gövde GERİYE yaslanır (yataydan ~60°), uzak dirsek arkadaki yastıkta;
+  // bacaklar yüzün yönünde sedir boyunca uzanır, üstteki (yakın) diz kalkık, alttaki bacak düz. Göğüs dik ve açık: yüzüstü/sfenks okunmaz.
   function s1sofra_recliner(f0, o = {}) {
     const lk = { ...f0.lk, garment: 'short', khiton: { col: f0.lk.robeCol || '#3A2A22', edge: 1.1 }, himation: false };
-    return { ...f0, lk, p: { torso: o.lean ?? .5, neck: -.12 - (o.up || 0), head: -.06 + (o.nod || 0), hipN: -2.2, knN: -1.5, hipF: -1.62, knF: 0, ankN: 0, ankF: -1.35,
+    return { ...f0, lk, p: { torso: -(o.lean ?? .52), neck: .38 + (o.nod || 0) - (o.up || 0), head: .16, hipN: 2.25, knN: 1.4, hipF: 1.6, knF: .06, ankN: .05, ankF: 1.2,
       handN: o.handN || 'flat', handF: 'flat', mouthFlat: true, ...(o.p || {}) } };
   }
-  // uzak kol: dirsek yastıkta (ön kol yastık boyunca öne); yakın kol: dinlenir ya da konuşur
+  // uzak kol: dirsek arkadaki yastıkta, ön kol öne; yakın kol: kalkık dizde dinlenir, konuşurken göğüs önünde (omuz altı)
   function leanArms(ctx, f, sp = 0, gst = 0) {
-    const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), d = f.dir, s = f.s;
-    f.ik = { hF: [sh[0] + 13 * s * d, sh[1] + 17 * s], hN: lerp2(lerp2([sh[0] + 8 * s * d, sh[1] + 22 * s], [sh[0] + 16 * s * d, sh[1] + 8 * s], sp), [sh[0] + 9 * s * d, sh[1] + 10 * s], gst) };
+    const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee), d = f.dir, s = f.s;
+    f.ik = { hF: [sh[0] + 9 * s * d, sh[1] + 15 * s], hN: lerp2(lerp2([kn[0] - 2 * s * d, kn[1] - 2 * s], [sh[0] + 14 * s * d, sh[1] + 9 * s], sp), [sh[0] + 12 * s * d, sh[1] + 10 * s], gst) };
+    f._pillow = [sh[0] - 1 * s * d, sh[1] + 17.5 * s];
     return f;
   }
+  const cushion = (ctx, p, s) => { ctx.fillStyle = '#6E7A55'; ctx.beginPath(); ctx.ellipse(p[0], p[1], 9 * s, 3.6 * s, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = '#4A5638'; ctx.lineWidth = 2; ctx.stroke(); };
   function dinner(ctx, t, o) {
     SEN.frescoWall(ctx, 'D2', { dado: D_DADO, base: D_FL, top: 90, phase: 40, mod: [['red', 430], ['vista', 120], ['red', 430], ['ochre', 260], ['vista', 120]] });
     SEN.brushRect(ctx, -400, D_FL, 2800, 600, FR.floor, 6, { dens: .4 });
@@ -27,8 +31,9 @@
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1000, 800, 900, 'rgba(255,214,150,.45)'); ctx.restore();
     // sağ sedir (geride): dost 1 yaslanır (dik), dost 2 sedirin dış ucunda oturur
     const yB = 760, sB = 5.6, gst = o.gesture || 0;
-    SEN.couch(ctx, 1200, 1780, yB, { dx: -70, dy: -40, leg: 80, pillow: 1240, k: .85 });
-    const f1 = leanArms(ctx, s1sofra_recliner({ x: 1330, y: yB - 18, s: sB, dir: -1, sty: STY_FR, lk: SEN.LK_DO1, seed: 61, idle: .6 }, { lean: .55 }), 0, gst);
+    SEN.couch(ctx, 1200, 1780, yB, { dx: -70, dy: -40, leg: 80, k: .85 });
+    const f1 = leanArms(ctx, s1sofra_recliner({ x: 1455, y: yB - 22, s: sB, dir: -1, sty: STY_FR, lk: SEN.LK_DO1, seed: 61, idle: .6 }, { lean: .5 }), 0, gst);
+    cushion(ctx, f1._pillow, sB);
     const f2 = { x: 1735, y: yB - 30, s: sB, dir: -1, sty: STY_FR, lk: SEN.LK_DO2, seed: 62, idle: .6, extra: SEN.drape(SEN.LK_DO2.himCol),
       p: { torso: .06, neck: .06, head: .04, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [1620, yB + 108, 0], fF: [1650, yB + 108, 0] } };
     { const { J, M } = joints(ctx, f2), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); f2.ik.hN = [th[0] - 10, th[1] - 12]; f2.ik.hF = [th[0] + 12, th[1] - 6]; }
@@ -36,12 +41,13 @@
     SEN.roundTable(ctx, 1010, 905, 92, t);
     // sol sedir (önde): Seneca iç uçta dirseğine yaslanır, göğsü dik; Paulina ayak ucunda oturur
     const yA = 930, sA = 6.8;
-    SEN.couch(ctx, 170, 930, yA, { dx: 80, dy: -50, leg: 100, pillow: 880 });
+    SEN.couch(ctx, 170, 930, yA, { dx: 80, dy: -50, leg: 100 });
     const pl = o.pLook || 0;
-    const fP = { x: 236, y: yA - 40, s: sA * .92, dir: 1, sty: STY_FR, lk: SEN.LK_PAU, seed: 71, idle: .5, extra: SEN.drape(SEN.LK_PAU.himCol),
-      p: { torso: .06, neck: .08 - .1 * pl, head: .12 - .12 * pl, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [376, yA + 128, 0], fF: [346, yA + 128, 0] } };
-    { const { J, M } = joints(ctx, fP), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); fP.ik.hN = [th[0] + 10, th[1] - 12]; fP.ik.hF = [th[0] - 12, th[1] - 6]; }
-    const fS = leanArms(ctx, s1sofra_recliner({ x: 770, y: yA - 26, s: sA, dir: 1, sty: STY_FR, lk: SEN.LK_SEN, seed: 72, idle: .5 }, { lean: .5, up: o.sUp || 0 }), o.speak || 0);
+    const fP = { x: 925, y: yA - 40, s: sA * .92, dir: -1, sty: STY_FR, lk: SEN.LK_PAU, seed: 71, idle: .5, extra: SEN.drape(SEN.LK_PAU.himCol),
+      p: { torso: .06, neck: .08 - .1 * pl, head: .12 - .12 * pl, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [800, yA + 128, 0], fF: [830, yA + 128, 0] } };
+    { const { J, M } = joints(ctx, fP), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); fP.ik.hN = [th[0] - 10, th[1] - 12]; fP.ik.hF = [th[0] + 12, th[1] - 6]; }
+    const fS = leanArms(ctx, s1sofra_recliner({ x: 345, y: yA - 30, s: sA, dir: 1, sty: STY_FR, lk: SEN.LK_SEN, seed: 72, idle: .5 }, { lean: .52, up: o.sUp || 0 }), o.speak || 0);
+    cushion(ctx, fS._pillow, sA);
     figure(ctx, fS); SEN.legCover(ctx, fS, SEN.LK_SEN.himCol);
     figure(ctx, fP);
   }

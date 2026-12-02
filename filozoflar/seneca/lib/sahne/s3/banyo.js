@@ -10,6 +10,13 @@
   O.STY_PB = { ...SEN.STY_FR, red: '#4A3326' };
   O.STY_PB_PALE = { ...SEN.STY_FR_PALE, red: '#4A3326' };
   O.flat = (p = {}) => ({ handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true, ...p });
+  // ── miğfer tepeliği: motorun tepeliğindeki ışınsal kazıma çizgileri küçük boyda "ışın/taç/hale" okunuyordu (başkan, 3 Aralık).
+  //    Aynı yayın üstüne tek parça, dolu, kıvrık sorguç basılır (kazımasız). J, M: figürün eklemleri; hs: baş ölçeği.
+  O.plume = (ctx, J, M, hs = 1) => {
+    const P = q => headPt(ctx, J, M, q, hs);
+    const pts = [[4.8, -16.4], [2.0, -19.6], [-2.4, -20.8], [-7.0, -19.6], [-10.6, -16.1], [-12.0, -11.4], [-12.4, -7.2], [-10.4, -7.6], [-9.7, -11.4], [-8.0, -14.6], [-5.0, -16.6], [-1.4, -17.0], [2.2, -16.2]].map(P);
+    ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .9); ctx.fillStyle = '#4E1A12'; ctx.fill(); ctx.lineWidth = Math.max(1.2, len(sub(P([0, 0]), P([1, 0]))) * .35); ctx.strokeStyle = '#1A0E08'; ctx.stroke(); ctx.restore();
+  };
   // ── kandil (pişmiş toprak, emzikli). k: alev 0..1 (söner), smoke: sönünce ince duman 0..1 ──
   O.lamp = (ctx, x, y, s, t, k = 1, o = {}) => {
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
@@ -198,9 +205,10 @@
     figure(ctx, fK1);
     // haberci: soldan koşar (walkScene, uzun adım, öne eğik), 'ölmeyecek'te durur; elinde kapalı tablet (omuz altında, dirsek bükük)
     const run = ramp(t, st.at, tStop, E.out2), stand = ramp(t, tStop - .35, tStop + .25, E.io2), low = ramp(t, tZ - .1, tZ + .8, E.io2);
-    const xm = lerp(-120, 420, run); let hand = null;
+    const xm = lerp(-120, 420, run); let hand = null, mJ = null;
     O.walk(ctx, xm, 860, 5.4, t, 1, { lk: SEN.LK_CEN, seed: 94, stand, stride: 44, lean: lerp(.22, .03, stand), p: { handN: 'fist', shN: lerp(.3, .25 + .35 * (1 - low), stand), elN: lerp(.6, 1.35 - .5 * low, stand) },
-      onJoints: (J, M) => { hand = jointPt(ctx, M, J.AN.wr); } });
+      onJoints: (J, M) => { hand = jointPt(ctx, M, J.AN.wr); mJ = [J, M]; } });
+    if (mJ) O.plume(ctx, mJ[0], mJ[1]);
     if (hand) { ctx.fillStyle = '#9C7A52'; ctx.strokeStyle = F.black; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(hand[0] - 10, hand[1] - 26, 34, 24); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(hand[0] - 10, hand[1] - 14); ctx.lineTo(hand[0] + 24, hand[1] - 14); ctx.stroke(); }
   });
 

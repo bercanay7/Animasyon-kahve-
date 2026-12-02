@@ -51,12 +51,12 @@
     const { J: JS0, M: MS0 } = joints(ctx, fS), th = jointPt(ctx, MS0, lerp2(JS0.hip, JS0.LN.knee, .55)), shS = jointPt(ctx, MS0, JS0.shoulder);
     // el omzun ÜSTÜNE iner: bilek omzun ön-üst kenarında, avuç geriye ve aşağı (boyun/baş/göğüs değil)
     const fakeB = { x: cx, y: K_FL - 48 * 5.1 + 4, s: 5.1, dir: -1, sty: STY_FR, lk: LK_CH, p: { torso: -.02 }, ik: { fN: [cx - 17, K_FL - 3, 0], fF: [cx + 10, K_FL - 3, 0] } };
-    const jb = joints(ctx, fakeB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [-.6, -1.2]));
+    const jb = joints(ctx, fakeB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [1.6, 1.0]));
     const hk = (k.hand || 0) * (step >= 1 ? 1 : 0);
     const rest = [th[0] + 8, th[1] - 14];
     const spk = k.speak || 0, speakPt = [shS[0] + 62, shS[1] + 58]; // konuşan el kendi göğsünün önünde, omuz altında
     fS.ik.hN = lerp2(lerp2(rest, speakPt, spk), [shB[0], shB[1]], hk);
-    fS.p.wrN = lerp(0, -1.0, hk) + lerp(0, -.6, spk);
+    fS.p.wrN = lerp(0, -.55, hk) + lerp(0, -.6, spk);
     fS.ik.hF = [th[0] - 18, th[1] - 8];
     child(ctx, t, k, cx, sd);
     figure(ctx, fS);

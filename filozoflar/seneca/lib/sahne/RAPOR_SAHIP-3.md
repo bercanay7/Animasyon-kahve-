@@ -75,6 +75,14 @@ Kör okumaya bırakılanlar:
 - P061'de buhar içindeki seyrek pencere.
 
 ## Başkanın notları (sonradan gelen)
+- **Yaslanma (bütün film taraması):** P003'ün kopyası da yüzüstü okunuyordu. Bu yüzden P047–P050'de Roma ziyafet pozu yerel olarak kuruldu (`s3sofra_recliner`, `s3sofra_leanArms`):
+  - göğüs yaklaşık 70° dik, baş yüksek;
+  - uzak dirsek yastıkta, kalça sedirde;
+  - yakın bacak dizden bükük, yakın el dizde.
+  - P049'da yakın kol bükük, el dostun omzunun üstünde; dost yaklaştırıldı, düz yatay kol kalmadı.
+  - SAHİP-1 P003'ü aynı hedefe yükseltince iki poz karşılaştırılmalı.
+- **Miğfer tepeliği:** motorun ışınsal kazımalı tepeliği küçük boyda ışın, taç ya da hale okunuyordu. Üstüne tek parça, dolu, koyu kıvrık sorguç basılıyor (`O.plume`): P045 muhafızları, P047 ve P048 yüzbaşısı, P056 habercisi.
+  - Motor isteği: `helmetCrest`'teki ışınsal kazımalar kaldırılsın.
 - **P057 engelleyicisi:** yukarıdaki biçimde yeniden çizildi. P056'da da Paulina artık yarı yaslı ve gözleri yarı açık. P056–P058 tam boyda yeniden bakıldı; yeni simge yok.
 - **SENECA sırtları:** başkan onayladı. **F12 çapası:** başkan düzeltti; P055'teki yedek arama (`wHat`) zararsız, kalabilir.
 - **Yaslanma pozu:** SAHİP-1'in P003 pozu yerel kopya olarak alındı (`s3sofra_recliner`, `s3sofra_leanArms`, `s3sofra_dinner`; `s3/sofra.js`). P047, P048, P049 ve P050 artık bu pozla çiziliyor; `SEN.dinner` ve `SEN.recliner` kullanılmıyor.

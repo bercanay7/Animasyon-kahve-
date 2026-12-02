@@ -59,7 +59,8 @@
     const go = ramp(t, tK - .1, tK + 1.3, E.lin);
     for (const [x0, sd, sc, lag] of [[560, 452, 5.4, 0], [700, 453, 5.7, .25]]) {
       const g = clamp(go * 1.3 - lag), x = x0 + 110 * E.io2(g);
-      O.walk(ctx, x, S_FL, sc, t, 1, { lk: SEN.LK_CEN, seed: sd, stand: 1 - Math.sin(PI * g), dist: x, p: { handN: 'fist', shN: .05, elN: .25, shF: .05, elF: .25 } });
+      let gj = null; O.walk(ctx, x, S_FL, sc, t, 1, { lk: SEN.LK_CEN, seed: sd, stand: 1 - Math.sin(PI * g), dist: x, p: { handN: 'fist', shN: .05, elN: .25, shF: .05, elF: .25 }, onJoints: (J, M) => { gj = [J, M]; } });
+      if (gj) O.plume(ctx, gj[0], gj[1]); // dolu sorguç (ışınsal kazıma 'taç/hale' okunuyordu)
     }
   });
 
