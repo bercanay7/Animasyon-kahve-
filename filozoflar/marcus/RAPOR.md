@@ -19,6 +19,10 @@ Ayrıntı: `uretim_plani.md` §1.0–§5. İlk K1 (göz Commodus) aşağıda ar�
 - **Görüntü kuralı adayı:** yazı yalnız defterde ve hep aynı kandil ışığında; mektuplar hiçbir planda açılmaz.
 - **Hassasiyet:** önceki listeye ek: yanan tomarlar (kitap yakma okuması), kesik baş görüntüde yok. Hekim söylentisi ve "gladyatör" etiketi kullanılmıyor (merkez onayladı).
 
+### Merkezin K1 notu (2 Aralık): GEÇTİ
+- Ayna ve bedel anı onaylandı; Commodus sonda iki-üç cümle. Başlık ve yedek tercihi yerinde. Seri içinde kapak biçimleri tekrar etmiyor.
+- Seri ipi (yazıyla kurulan ilişki) filmde söylenmez; Sokrates/Epiktetos'a göz kırpışı tek cümle: I.7 (B03). Senaryoda Sokrates aynası ve Platon'un sözü çıkarıldı.
+
 ## K1 Paketleme, ilk hâl (2 Aralık 2026; merkez şartlı geri çevirdi, arşiv)
 Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Yunanca *Kendime Düşünceler* Leopold 1908, Long 1862 seçmeleri, HA *Marcus* ve *Commodus* Latince; satır numaralı, kamu malı).
 
