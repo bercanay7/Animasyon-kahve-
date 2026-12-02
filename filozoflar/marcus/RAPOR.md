@@ -111,3 +111,9 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 ### Merkez notu (gövde için, 2 Aralık)
 - Karikatür birleşimi motorun varsayılanından geliyor (bembeyaz göz akı + kıvırcık yuvarlak saç; Seneca'da çocuk Neron'da da çıktı). Gövdede bütün figürlerde (Marcus, Commodus, askerler, Cassius'un adamları) `lk.eyeLine` (küçük sıcak göz) ve kısa bukle ya da düz saç (`lk.curlJit`) varsayılan olacak; K4 tam boy taramasında ayrıca bakılır.
 - Gerekirse Roma figür duruşları ve yaşlı/genç görünümler: `origin/filozof-seneca` `lib/sahne/s1/sofra.js`, `s3/sofra.js`.
+
+## Gövde (başladı, 2 Aralık; takvim: yayın 19 Aralık cumartesi 18:00, K4 en geç 17 Aralık)
+- Seslendirme kullanıcının kredi onayını bekliyor; merkezin isteğiyle sesten bağımsız işler ilerliyor (zaman geçici, seslendirmeden sonra film.js kaydırır).
+- **Hat:** Seneca'nın altyapısı (`lib/film.js`, `lib/ilkel.js`, `lib/main.js`, `lib/yer_tutucu.js`, `lib/fresk/*`, `render.js`, `film.html`, `tools/*`) kopyalandı; kapı kodu `lib/marcus.js` (tek `MAR` nesnesi) oldu; `lib/fresk/figure.js`'e kapının `eyeLine` (küçük sıcak göz) ve `curlJit` (kısa düzensiz bukle) seçenekleri işlendi. Geçici timeline ve plan aracı film.js'in sözcük normalleştirmesine (Türkçe harfler korunur) uyduruldu.
+- **Plan listesi:** `tools/planlar_kaynak.py` → `planlar.md/json/js`: 76 plan, 13 set (CADIR, DEFTER, MANGAL, ORDUGAH, ROMA, ISYAN, KONUSMA, SENATO, DIO, ATINA, OLUM, HERKUL, YOLCULUK, SON). Sıra ve ölçek denetimi temiz; 5 sn'yi aşan eylemsiz aralıklar listede (sahipler sözcüğe bağlı ara eylem ekler).
+- **Setler:** üç set sahibi (SAHİP-1 P001–P031, SAHİP-2 P032–P053, SAHİP-3 P054–P076), kurallar `lib/sahne/KILAVUZ.md`. **Ses:** ses sahibi `audio/` (Seneca motoru; DEFTER, MÜHÜR, ÖDÜL, DOĞAN GÜNEŞ, ALTIN→PAS motifleri).
