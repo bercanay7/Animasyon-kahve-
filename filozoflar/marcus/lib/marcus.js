@@ -343,7 +343,7 @@ function sceneC1(ctx, t, u = 0, t0 = t) {
   const P = { t0 };
   const tK = Wd('A01', 'Kandil'), tY = Wd('A01', 'yazıyor'), tKe = Wd('A01', 'kendine');
   baseT(ctx); camAt(ctx, lerp(1000, 1010, E.sine(u)), lerp(560, 600, E.sine(u)), lerp(1.0, 1.1, E.sine(u)));
-  cadir(ctx, t, { br: lerp(.25, 1, ramp(t, tK - .1, tK + .9, E.io2)), write: ramp(t, tY - .2, tY + .5, E.io2), nod: .06 * ramp(t, tKe - .2, tKe + .6, E.io2), lines: .35 + .25 * ramp(t, tY, P.t1, E.lin) });
+  cadir(ctx, t, { br: lerp(.25, 1, ramp(t, tK - .1, tK + .9, E.io2)), write: ramp(t, tY - .2, tY + .5, E.io2), nod: .06 * ramp(t, tKe - .2, tKe + .6, E.io2), lines: .35 + .25 * ramp(t, tY, Se('A01') + 1.5, E.lin) });
   return {};
 }
 function sceneC2(ctx, t, u = 0, t0 = t) {
@@ -499,7 +499,7 @@ function sealedBundle(ctx, x, y, k, o = {}) {
   ctx.strokeStyle = '#6A2E1E'; ctx.lineWidth = 5; ctx.lineCap = 'round';
   for (const cx of [-90, 80]) { ctx.beginPath(); ctx.moveTo(cx - 6, -80); ctx.bezierCurveTo(cx + 4, -40, cx - 4, 10, cx + 6, 50); ctx.stroke(); }
   ctx.beginPath(); ctx.moveTo(80, 12); ctx.quadraticCurveTo(110, 34, 104, 62); ctx.stroke();
-  ctx.fillStyle = '#7A3A24'; ctx.beginPath(); ctx.ellipse(104, 70, 17, 14, .2, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#4E3A2A'; ctx.beginPath(); ctx.ellipse(104, 70, 17, 14, .2, 0, TAU); ctx.fill();
   ctx.fillStyle = '#9A5236'; ctx.beginPath(); ctx.ellipse(101, 67, 10, 8, .2, 0, TAU); ctx.fill(); // mühür baskısı: düz, içinde şekil yok
   // yanma: sol alt köşeden kömürleşme ve kıvrılma (kâğıt "kitap" değil: tomar ucu)
   if (o.char > 0) { ctx.globalAlpha = clamp(o.char); ctx.fillStyle = 'rgba(40,22,12,.85)'; ctx.beginPath(); ctx.ellipse(-150, 20, 60 * o.char + 10, 26 * o.char + 6, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }
@@ -631,7 +631,7 @@ function dabs(ctx, x, y, rx, ry, col, n, seed, a = 1) {
 }
 function cypressF(ctx, x, y, h, col = '#3E4A33') { ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y - h); ctx.quadraticCurveTo(x + h * .15, y - h * .45, x + h * .07, y); ctx.lineTo(x - h * .07, y); ctx.quadraticCurveTo(x - h * .15, y - h * .45, x, y - h); ctx.fill(); }
 const SHORE = groundOf(x => 770 + Math.sin(x * .003) * 8);
-const LK_SOL = { headgear: 'helmet', garment: 'short', khiton: { col: '#3A2620', edge: 1.1 }, noBelt: true, cape: true };
+const LK_SOL = { headgear: 'attic', eyeS: .7, eyeLine: '#B8833F', noBand: true, noCurls: true, garment: 'short', khiton: { col: '#3A2620', edge: 1.1 }, noBelt: true, cape: true };
 function campSoldiers(t) {
   return c => {
     // iki yürüyen: biri sağa, biri sola (aynı yöne dizi yok); ayak kaymaz (x mesafesi = faz)

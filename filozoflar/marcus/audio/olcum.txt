@@ -25,12 +25,12 @@ TONLU müzik: medyan -26.9 | konuşmada -26.9 | konuşma dışı -27.5
 konuşmada tonlu müzik − anlatım: medyan -23.1 dB, en kötü %10: -26.5
 kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -18.1 dBFS | aralarda (konuşmasız saniyeler) -18.2 dBFS | fark -0.1 dB
 kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -26.9 dBFS | aralarda -27.5 dBFS | fark -0.6 dB  (konuşmasız saniye: 69)
-tonlu müziğin telefonda duyulduğu saniye: 448/632 (%71)
+tonlu müziğin telefonda duyulduğu saniye: 449/632 (%71)
 
 == 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
-4 aralık, toplam 36 sn
+4 aralık, toplam 35 sn
   5:01–5:17 (16 sn) [E02] E02-E03 Cassius ve baş: sessizliğe yakın, yalnız ince dron (bilerek)
-  7:09–7:15 (6 sn) [F02] BİLEREK DEĞİL
+  7:10–7:15 (5 sn) [F02] BİLEREK DEĞİL
   8:45–8:51 (6 sn) [G03] G03 "yine sessizlik": yalnız alçak dron (bilerek)
   9:53–10:01 (8 sn) [G11] G11 son soru temiz (bilerek)
 

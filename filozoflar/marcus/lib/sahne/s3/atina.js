@@ -194,11 +194,11 @@
   plan('P055', (ctx, st) => {
     const t = st.t, tH = PE('P055', 0), tAr = PE('P055', 1), tF = Wd('F02', 'felsefe');
     const k = ramp(t, tF - .2, tAr + .4, E.io2);
-    baseT(ctx); camAt(ctx, lerp(820, 1000, k), lerp(560, 600, k), lerp(1.06, 1.0, k) + .02 * E.sine(st.p));
+    baseT(ctx); camAt(ctx, lerp(760, 880, k), lerp(640, 660, k), lerp(1.36, 1.28, k) + .02 * E.sine(st.p));
     // stoa içi: arka duvar (fresk), önde sütun dizisi
     O.room(ctx, 'S3ATH', { dado: 720, base: FL5, top: 120, mod: [['ochre', 360], ['vista', 120], ['red', 300], ['vista', 120]], phase: -80, seed: 7 });
     O.warm(ctx, 900, 500, 1100, .35);
-    const s = 4.4, X = [330, 760, 1190, 1620];
+    const s = 4.4, X = [250, 580, 910, 1260];
     X.forEach((x, i) => {
       if (i === 3) { // boş kürsü (Aristoteles'in okulu yürüyerek ders verir): kürsü yerine yalnız gölgeli zemin
         ctx.fillStyle = 'rgba(110,80,50,.18)'; ctx.beginPath(); ctx.ellipse(x, FL5 + 6, 110, 14, 0, 0, TAU); ctx.fill(); return; }
@@ -209,8 +209,8 @@
       O.hands(ctx, f, [7, 5], [3, 7]); O.fig(ctx, f);
     });
     // Peripatos: 'Aristoteles'te önden geçer (sağa)
-    const wx = lerp(1180, 1880, ramp(t, tAr - 1.2, st.end + .5, E.lin));
-    if (t > tAr - 1.3) O.peripatos(ctx, wx, FL5 + 150, 5.2, t);
+    const wx = lerp(700, 1640, ramp(t, tAr - 1.2, st.end + .5, E.lin));
+    if (t > tAr - 1.3) O.peripatos(ctx, wx, FL5 + 90, 5.0, t);
     // ön plan sütunları (stoa): kesmesiz kenar, düz; üstte arşitrav kadraj dışında
     for (const cx of [90, 1840]) { MAR.brushRect(ctx, cx - 34, -200, 68, 1300, '#E3D6B8', 552 + cx, { dens: .4, vert: true }); ctx.fillStyle = 'rgba(120,90,60,.3)'; ctx.fillRect(cx + 14, -200, 20, 1300); }
   }, { over: (ctx, st) => kunye(ctx, 'Cassius Dio 72.31; Philostratos, Sofistlerin Hayatları II.2', st.lt, st.d) });

@@ -45,7 +45,7 @@
     const back = [60, 210, 380, 520, 690, 860, 1010, 1160], front = [130, 320, 480, 640, 830, 990, 1150];
     back.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 880 + r() * 14, s: 3.4 + r() * .3, dir: r() < .8 ? 1 : -1, k: i, row: 0 }));
     front.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 990 + r() * 18, s: 4.6 + r() * .4, dir: r() < .85 ? 1 : -1, k: i + 8, row: 1 }));
-    out.forEach(c => { c.lag = r() * .5; c.hy = 19 + r() * 5; c.hx = 5 + r() * 3; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
+    out.forEach(c => { c.lag = r() * .5; c.hy = 17 + r() * 5; c.hx = 8 + r() * 3; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
     return out.sort((a, b) => a.y - b.y); })();
   const crowd = (ctx, t, o = {}) => {
     for (const c of CROWD) {
@@ -53,10 +53,11 @@
       const x = c.x + (o.away ? -go * (260 + c.k * 17) * (c.k % 2 ? 1 : .6) : 0), dir = go > .2 ? -1 : c.dir;
       const f = O.stand(x, c.y, c.s, dir, c.lk, c.seed, { neck: -.05 * up, head: -.08 * up + .04 * Math.sin(t * 1.1 + c.k), handN: up > .2 ? 'open' : 'flat', handF: up2 > .2 ? 'open' : 'flat' }, { idle: .8 });
       const sway = Math.sin(t * 2.6 + c.k) * .8 * up;
-      O.hands(ctx, f, [2, 9], [-1, 10]);
-      // hedefler omuz göreli değil leğen göreli: yükseltilmiş el omzun hemen üstünde kalsın
-      if (up > 0) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik.hN = lerp2(f.ik.hN, [sh[0] + c.hx * c.s * dir, sh[1] - c.hy * c.s + sway * c.s], E.io2(up)); }
-      if (up2 > 0) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik.hF = lerp2(f.ik.hF, [sh[0] + (c.hx + 4) * c.s * dir, sh[1] - (c.hy - 5) * c.s - sway * c.s], E.io2(up2)); }
+      // tek eklem hesabı: el hedefleri leğen (inik) ve omuz (kalkık, dirsek bükük) göreli
+      { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), hp = jointPt(ctx, M, J.hip), s = c.s;
+        const dN = [hp[0] + 2 * s * dir, hp[1] + 9 * s], dF = [hp[0] - 1 * s * dir, hp[1] + 10 * s];
+        f.ik.hN = up > 0 ? lerp2(dN, [sh[0] + c.hx * s * dir, sh[1] - c.hy * s + sway * s], E.io2(up)) : dN;
+        f.ik.hF = up2 > 0 ? lerp2(dF, [sh[0] + (c.hx + 4) * s * dir, sh[1] - (c.hy - 5) * s - sway * s], E.io2(up2)) : dF; }
       O.fig(ctx, f);
     }
   };

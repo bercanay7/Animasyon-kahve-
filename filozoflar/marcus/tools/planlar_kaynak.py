@@ -91,7 +91,7 @@ P = [
  ('E09', 'MANGAL', 'ayrıntı', "Kor ve kül; duman yükselir, boş mangal", [('E09@bilmiyoruz', "alev söner"), ('E09@bilmiyor', "son duman kıvrılır")], FADE(.6), "", ""),
  ('E10', 'SENATO', 'orta', "Çadırda Marcus mektup yazar; boş bir sedir örtülü (karısı adsız; yüz yok)", [('E10@karısı', "kamera örtülü boş sedire kayar"), ('E10@senatoya', "rulo mühürlenir"), ('E10@öldürülmesin', "haberci ruloyu alır")], CUT, "", "Örtü kefen değil: boş sedir, katlı örtü"),
  ('E11', 'SENATO', 'geniş', "Senato salonu (fresk panosu): senatörler sırasız; rulo okunur", [('E11@saltanatımda', "okuyan senatör ruloyu açar"), ('E11@sizinkiyle', "senatörler birbirine döner")], CUT, "", "Siluetler değmez"),
- ('E12', 'DIO', 'ayrıntı', "Dio'nun rulosunda tek bir kelime (künye düzeyinde, okunaksız Yunanca)", [('E12@nankör', "kalem kelimenin altını çizer")], CUT, "", ""),
+ ('E12', 'DIO', 'ayrıntı', "Dio'nun rulosunda tek bir kelime (künye düzeyinde, okunaksız Yunanca)", [('E12@nankör', "kalem kelimenin altını çizer")], CUT, "künye: Cassius Dio 72.27.1", ""),
  ('E13', 'DEFTER', 'yakın', "Defter: IX.42'den bir satır yazılır", [('E13@sayfa', "kalem iner"), ('E13@dön', "kalem durur, kamera Marcus'un eline kayar"), ('E13@sendin', "el kalemi bırakır")], CUT, "künye: Kendime Düşünceler IX.42", ""),
  # ── F · Doğan güneş ──
  ('F01', 'ATINA', 'geniş', "Atina (fresk panosu): Akropolis silueti, stoa", [('F01@Atina', "kamera stoaya iter")], FADE(.6), "", ""),

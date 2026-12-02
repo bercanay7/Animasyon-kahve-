@@ -78,7 +78,7 @@
   // açık sayfa (yandan masada; mektup kâğıdı) ve kopan yaprak
   const scholar = (ctx, t, o = {}) => {
     MAR.stool(ctx, 600, BFL, 170, 176);
-    const f = O.seat(610, BFL, 6.4, 1, LK_BYZ(), 681, { torso: .22, neck: .2, head: .14, handN: 'fist', handF: 'flat' }, { idle: .4, extra: MAR.drape(LK_BYZ().himCol) });
+    const f = O.seat(610, BFL, 6.4, 1, LK_BYZ(), 681, { torso: .22, neck: .2 - .12 * (o.look || 0), head: .14 - .08 * (o.look || 0), handN: 'fist', handF: 'flat' }, { idle: .4, extra: MAR.drape(LK_BYZ().himCol) });
     const wob = (o.write || 0) * (Math.sin(t * 9) * 4 + Math.sin(t * 3.1) * 5);
     f.ik.hN = [lerp(BD.x0 + 20, BD.x0 + 90 + wob, o.write || 0), BD.y - 26 + Math.abs(Math.sin(t * 9)) * 3 * (o.write || 0)];
     f.ik.hF = lerp2([BD.x0 - 10, BD.y - 16], [BD.x0 + 120, BD.y - 56], o.reach || 0);
@@ -87,6 +87,7 @@
     ctx.fillStyle = '#EBDCB0'; ctx.beginPath(); ctx.moveTo(BD.x0 + 30, BD.y - 4); ctx.lineTo(BD.x0 + 260, BD.y - 4); ctx.lineTo(BD.x0 + 246, BD.y - 24); ctx.lineTo(BD.x0 + 16, BD.y - 24); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(42,26,16,.55)'; ctx.lineWidth = 1.4; for (let i = 0; i < 3; i++) { const L = 200 * (i < 2 ? 1 : clamp(o.lines ?? .3)); ctx.beginPath(); ctx.moveTo(BD.x0 + 34 - i * 4, BD.y - 8 - i * 5); ctx.lineTo(BD.x0 + 34 - i * 4 + L, BD.y - 8 - i * 5); ctx.stroke(); }
     codexSide(ctx, BD.x0 + 120, BD.y - 26, 190, 62, { wear: 1, cover: '#5E3420' });
+    if (o.lid > 0) { ctx.save(); ctx.translate(BD.x0 + 120, BD.y - 88); ctx.rotate(-.5 * o.lid); ctx.fillStyle = '#5E3420'; ctx.fillRect(0, -8, 190, 8); ctx.restore(); } // 'kitabının'da üst kapak hafifçe kalkar
     figure(ctx, f);
     const h = f.ik.hN; ctx.strokeStyle = '#3B2A1E'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(h[0] - 18, h[1] - 32); ctx.lineTo(h[0] + 10, h[1] + 10); ctx.stroke();
     O.lamp(ctx, BD.x1 - 70, BD.y - 26, 1.3, t, 1, { R: 220 });
@@ -96,7 +97,7 @@
       for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-32, -18 + i * 9); ctx.lineTo(26, -18 + i * 9); ctx.stroke(); } ctx.restore(); }
   };
   // P068 · yakın · G04 · Bizanslı kitap meraklısı masada (adsız; dinî simge yok): dağılmak üzere eski nüsha, kandil
-  //   G04@mektup: kalem mektuba yazar. (ara) 'elinde'de öteki el eski nüshaya uzanır (masada, dirsek bükük); 'kitabının'da nüshaya dokunur.
+  //   (ara) 'Bizanslı'da başını kaldırır. G04@mektup: kalem mektuba yazar. (ara) 'elinde'de öteki el eski nüshaya uzanır (masada, dirsek bükük); 'kitabının'da nüshanın kapağı hafifçe kalkar.
   //   G04@dağılmak: eski nüshanın bir yaprağı kopar, masanın önüne düşer.
   plan('P068', (ctx, st) => {
     const t = st.t, tM = PE('P068', 0), tD = PE('P068', 1), tE = Wd('G04', 'elinde');
@@ -104,7 +105,8 @@
     baseT(ctx); camAt(ctx, lerp(860, 900, E.sine(st.p)), lerp(580, 600, E.sine(st.p)), lerp(1.5, 1.6, E.sine(st.p)));
     O.room(ctx, 'S3BYZ', { dado: 820, base: BFL, top: 90, mod: [['ochre', 380], ['vista', 120], ['green', 300], ['vista', 120]], phase: -60, seed: 12 });
     O.warm(ctx, BD.x1 - 60, BD.y - 120, 800, .5);
-    scholar(ctx, t, { write: wr, reach, lines: ramp(t, st.at, tE, E.lin), leaf: ramp(t, tD - .1, tD + 1.6, E.lin) });
+    const tK = Wd('G04', 'kitabının'), tBz = Wd('G04', 'bizanslı');
+    scholar(ctx, t, { write: wr, reach, lines: ramp(t, st.at, tE, E.lin), leaf: ramp(t, tD - .1, tD + 1.6, E.lin), lid: ramp(t, tK - .2, tK + .6, E.io2) * (1 - ramp(t, tD - .4, tD, E.io2)), look: ramp(t, tBz - .3, tBz + .6, E.io2) * (1 - ramp(t, tM - .4, tM, E.io2)) });
   }, { over: (ctx, st) => kunye(ctx, "Arethas'ın Demetrios'a mektubu (~900)", st.lt, st.d) });
 
   // ── yukarıdan masa: kodeksler ve eller ──

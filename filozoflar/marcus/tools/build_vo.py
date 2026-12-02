@@ -21,8 +21,8 @@ SR = 48000
 ONCE, SEC_GAP, KIRP, SONRA_MIN = 0.5, 1.0, 0.3, 15.0
 
 norm1 = lambda w: re.sub(r"[^\wçğıöşüâî]+", '', w.lower().replace('İ', 'i').replace('I', 'ı').replace("'", '').replace('’', '').replace('â', 'a').replace('î', 'i').replace('û', 'u'))
-# WORDS.w için: düzeltme işaretli harfler korunur (çapa 'F12@kâtiplerini')
-normw = lambda w: re.sub(r"[^\wçğıöşüâîû]+", '', w.lower().replace('İ', 'i').replace('I', 'ı').replace("'", '').replace('’', ''))
+# WORDS.w için (Marcus): düzeltme işareti atılır; film.js Wd() sorguyu da işaretsiz arıyor ('C05@ordugâhlarda' bulunamıyordu)
+normw = norm1
 def raw_words(text):
     return [x for x in re.sub(r'\[[^\]]*\]', ' ', text).replace('…', ' ').split() if norm1(x)]
 
