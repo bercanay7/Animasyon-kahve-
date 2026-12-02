@@ -1,6 +1,6 @@
 # Seneca: sınanabilir tahminler (yayından önce; merkez birleştirmede `analiz/tahminler.md`'ye taşır)
 
-Yazıldı: 2 Aralık 2026 (senaryo rev2; seslendirmeden sonra zamanlar güncellenir). Ölçüm: 48. saat (20 Aralık 2026 18:00) ve 7. gün.
+Yazıldı: 2 Aralık 2026 (senaryo rev2; seslendirmeden sonra zamanlar güncellenir). Ölçüm: 48. saat (18 Aralık 2026 18:00) ve 7. gün (23 Aralık). Yayın 16 Aralık 18:00.
 
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|

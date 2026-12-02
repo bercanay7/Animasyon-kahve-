@@ -112,3 +112,7 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 ### Merkezin K4 notu (2 Aralık): tek engelleyici, işlendi
 - Kapak A ve filmde çocuk Neron: koyu siluet + bembeyaz göz akı + kıvırcık yuvarlak baş (karikatür birleşimi). Düzeltme: Neron'un saçı sikkelerdeki gibi düz, alna dökülen kâkül (`lib/sen.js` HAIR_NER; çocuk ve yetişkin gölge); bütün figürlerde göz bebeği küçük ve sıcak ton (`lib/fresk/figure.js`, bembeyaz akı yok). Kapaklar yeniden üretildi; film tamamen yeniden render edildi (göz bütün figürlere değdi).
 - Yeni teslim: `seneca-kimdir.mp4` 8:40,8, −14,8 LUFS, gerçek tepe −1,7 dBTP, çözülme temiz; telefon kopyası yeniden.
+
+
+### Takvim güncellemesi (merkez, 2 Aralık)
+Seri üç günde bire indi. Yayın 16 Aralık çarşamba 18:00; ölçüm 48. saat 18 Aralık, 7. gün 23 Aralık; bitiş ekranının ikinci öğesi 19 Aralık'ta Marcus olur. `yayin.md`, `tahminler.md` ve `youtube.md` (sabit yorum: Aristoteles'in tarihi merkezden gelmediği için yazılmadı) buna göre güncellendi. Oynatma listesi Sokrates'ten önce (10 Aralık) açılmalı; bu satır değişmedi.

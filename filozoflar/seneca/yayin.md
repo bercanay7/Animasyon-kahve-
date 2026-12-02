@@ -6,8 +6,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **"Filozofların bedeli" oynatma listesini aç** (merkezin seri kuralı): Studio → İçerik → Oynatma listeleri → Yeni oynatma listesi. Ad: `Filozofların bedeli`. Açıklama: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır." Sırayla: Sokrates, Epiktetos, Seneca, Marcus Aurelius, Aristoteles. Bu bölümün bitiş ekranının büyük öğesi bu liste.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** 18 Aralık 2026 cuma, 18:00.
-- **Ölçüm:** 48. saat 20 Aralık 18:00, 7. gün 25 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
+- **Uzun video:** 16 Aralık 2026 çarşamba, 18:00 (3 Aralık'ta seri üç günde bire indi; merkezin kararı).
+- **Ölçüm:** 48. saat 18 Aralık 18:00, 7. gün 23 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
 
 ## Dosyalar
 | Dosya | Ne için |
@@ -40,12 +40,12 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
    - Altyazı ekle → Dosya yükle → "Zamanlamalı" → `seneca.tr.srt`.
    - **Bitiş ekranı: son 20 saniye, 8:20,8'den sona.** Anlatım 8:21,0'da "Seri, ekranda." diyor (sözcük son 20 saniyenin içinde). Son kare: fresk duvarı, solda Seneca'nın paneli ve uzakta tahta oturan bir filozofun gölgesi; orta-sağ ve üst boş.
      - **Büyük öğe: oynatma listesi "Filozofların bedeli"** (o gün yayında olmayan bölümü vaat etmez; merkezin seri kuralı).
-     - **İkinci öğe: Epiktetos** (bir önceki bölüm). **22 Aralık'ta Marcus Aurelius yayına girince ikinci öğe Marcus olur.**
+     - **İkinci öğe: Epiktetos** (bir önceki bölüm). **19 Aralık'ta Marcus Aurelius yayına girince ikinci öğe Marcus olur.**
      - "Abone ol" düğmesi sağ alta.
-4. **Görünürlük:** Planla → 18.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 16.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".
-- **Bağlantılar:** Epiktetos'un bitiş ekranına bu video eklenir (Epiktetos'un anlatımı "Nero'nun öğretmeni Seneca'nın hikâyesi ekranda" diyor). 22 Aralık'ta bu videonun ikinci öğesi Marcus olur.
+- **Bağlantılar:** Epiktetos'un bitiş ekranına bu video eklenir (Epiktetos'un anlatımı "Nero'nun öğretmeni Seneca'nın hikâyesi ekranda" diyor). 19 Aralık'ta bu videonun ikinci öğesi Marcus olur.
 - **Topluluk gönderisi (isteğe bağlı):** `youtube.md` → "Paylaşım cümlesi".
-- **Ölçüm:** 20 Aralık 18:00 (48. saat): gösterim, TO, ortalama izleme, 0:30'da kalan, paylaşım sayısı, kapak testi; `tahminler.md` SE1–SE3'e yaz.
+- **Ölçüm:** 18 Aralık 18:00 (48. saat): gösterim, TO, ortalama izleme, 0:30'da kalan, paylaşım sayısı, kapak testi; `tahminler.md` SE1–SE3'e yaz.
