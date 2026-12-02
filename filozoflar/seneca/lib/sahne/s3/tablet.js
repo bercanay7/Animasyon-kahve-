@@ -121,7 +121,8 @@
   //   H04@yazan: el yazar (satır sözcüklere bağlı). H04@buharın: sağ panoda buhar yoğunlaşır.
   plan('P069', (ctx, st) => {
     const t = st.t, tY = PE('P069', 0), tB = PE('P069', 1);
-    baseT(ctx); camAt(ctx, lerp(940, 980, E.sine(st.p)), lerp(480, 485, E.sine(st.p)), lerp(1.42, 1.48, E.sine(st.p)));
+    const pan = ramp(t, tB - .5, tB + .9, E.io2); // ayrıntı: önce sol pano (el), 'buharın'da sağ panoya kayar
+    baseT(ctx); camAt(ctx, lerp(lerp(560, 600, E.sine(st.p)), 1350, pan), lerp(480, 485, E.sine(st.p)), lerp(2.3, 2.4, E.sine(st.p)));
     ctx.fillStyle = F.red; ctx.fillRect(-300, -300, 2600, 1800); SEN.brushRect(ctx, -300, -300, 2600, 1800, F.red, 691, { dens: .7 });
     const times = [[tY, Wd('H04', 'el', 0, true)], [Wd('H04', 'el', 0, true) + .05, Wd('H04', 'buharın')]];
     pairLeft(ctx, 250, 300, 640, 360, t, st.p, { times, t0: st.at });
