@@ -14,7 +14,7 @@ def b(i, bolum, alt, kaynak, isaret=None, tts=None, **k):
 
 K = 'Kanca'
 b('A01', K, 'Roma, MS 49. On bir yaşında bir çocuğa yeni bir hoca getiriliyor.',
-  'TAC XII.8 (01:017-021, oğlunun eğitimi için hoca); doğum 15 Aralık 37 (Suetonius Nero 6, K2 satırı). Görüntü: derslik, kapak A vaadi 0:00–0:08 (merkez K1 notu 3: "hocası oydu" olgusu sahneyle).',
+  'TAC XII.8 (01:017-021, oğlunun eğitimi için hoca); doğum 15 Aralık 37 (Suetonius Nero 6.1, 04:073-074, 082 "XVIII. Kal. Ian."). Görüntü: derslik, kapak A vaadi 0:00–0:08 (merkez K1 notu 3: "hocası oydu" olgusu sahneyle).',
   tts='Roma, milattan sonra kırk dokuz. On bir yaşında bir çocuğa yeni bir hoca getiriliyor.')
 b('A02', K, 'Hoca, sürgünden yeni dönmüş bir filozof: Seneca. Çocuğun adı Neron.',
   'TAC XII.8 (01:018-019 "remission of his exile"). Kapak A: çocuğun duvardaki gölgesi taçlı.')
@@ -36,13 +36,13 @@ b('A10', K, 'Ve bir soruya: Seneca, Neron\'u neden bırakamadı?',
   'Başlığın sorusu (D1); cevap E03–E05, E12, F02.', 'T merak (D1, başlık)')
 
 B = 'Hoca'
-b('B01', B, 'MS 41. Sarayda bir suçlama, Seneca\'ya bir ceza: Korsika adasına sürgün.',
-  'DIO 61.10.1 (03:014-015: Julia ile zina suçu ve sürgün); DIO 60.8.5 ve Korsika: K2 satırı (Ad Helviam). Suçun ayrıntısı verilmez.',
-  tts='Milattan sonra kırk bir. Sarayda bir suçlama, Seneca\'ya bir ceza: Korsika adasına sürgün.')
+b('B01', B, 'MS 41. Sarayda bir suçlama, Seneca\'ya bir ceza: çorak bir adaya sürgün.',
+  'DIO 60.8.5 (13:024-025 "adultery (for which Annaeus Seneca was also exiled)"); 61.10.2 (03:021-022 "island of his exile"); Ad Helviam 6.5 "hoc saxum" (11:128). Ada adı Latincede yok (Stewart "Corsica" diye çeviriyor, Latince Cossura): film ad vermez. Suçun ayrıntısı verilmez.',
+  tts='Milattan sonra kırk bir. Sarayda bir suçlama, Seneca\'ya bir ceza: çorak bir adaya sürgün.')
 b('B02', B, 'Yüz elli yıl sonra yazan bir tarihçiye göre, adadan saraya övgü dolu bir kitap gönderiyor; sonra utanıp ortadan kaldırıyor.',
   'DIO 61.10.2 (03:020-023). Dio adı verilmez (açıklamada). Çekince bu sahnede bir kez; D03 "aynı tarihçi" ile döner.')
 b('B03', B, 'Sekiz yıl sonra bir haber geliyor: imparatorun yeni karısı onu geri çağırıyor.',
-  'TAC XII.8 (01:017-019; Agrippina adsız). Sürgün süresi K2 (MS 41–49).')
+  'TAC XII.8 (01:017-019; Agrippina adsız). Süre çıkarım: Dio 60.8.5 (MS 41) → TAC XII.8 (MS 49); hiçbir kaynak "sekiz yıl" demiyor.')
 b('B04', B, 'Kadının bir oğlu var. Oğlunu tahta hazırlıyor ve ona ünlü bir hoca istiyor.',
   'TAC XII.8 (01:019-021).')
 b('B05', B, 'Bir filozof bir çocuğa ne öğretir?', 'Bölüm sorusu; cevap B06 ve C01–C03 (olay).', 'T bölüm sorusu')

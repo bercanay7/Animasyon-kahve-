@@ -1,0 +1,153 @@
+[
+ {
+  "ad": "Kanca",
+  "ids": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A08",
+   "A09",
+   "A10"
+  ],
+  "metin": "[calmly] Roma, milattan sonra kırk dokuz. On bir yaşında bir çocuğa yeni bir hoca getiriliyor. [calmly] Hoca, sürgünden yeni dönmüş bir filozof: Seneca. Çocuğun adı Neron. [calmly] On altı yıl sonra, Roma'nın dışında bir kır evi. Aynı filozof, karısı ve iki dostuyla akşam yemeğinde. [calmly] Askerler evi sarıyor. Getirdikleri ölüm emrini öğrencisi göndermiş. [calmly] Seneca yoksulluğu öven kitaplar yazmıştı. Kendisi Roma'nın en zengin adamlarından biriydi. [calmly] Bu geceyi elli yıl sonra yazan tarihçi Tacitus'a göre, Seneca vasiyetini yazmak için tablet istiyor. Vermiyorlar. [calmly] Dostlarına dönüyor ve onlara bırakabileceği tek şeyin, ama en güzelinin, hayatının görüntüsü olduğunu söylüyor. [calmly] Hangi görüntü? Yoksulluğu yazan zenginin mi, zorbanın hocasının mı? [calmly] Ben bu sofrada Seneca'ya değil, yanında oturan kadına bakıyorum: karısı Paulina. [calmly] Ve bir soruya: Seneca, Neron'u neden bırakamadı?",
+  "onek": "s00",
+  "karakter": 839
+ },
+ {
+  "ad": "Hoca",
+  "ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09"
+  ],
+  "metin": "[calmly] Milattan sonra kırk bir. Sarayda bir suçlama, Seneca'ya bir ceza: Korsika adasına sürgün. [calmly] Yüz elli yıl sonra yazan bir tarihçiye göre, adadan saraya övgü dolu bir kitap gönderiyor; sonra utanıp ortadan kaldırıyor. [calmly] Sekiz yıl sonra bir haber geliyor: imparatorun yeni karısı onu geri çağırıyor. [calmly] Kadının bir oğlu var. Oğlunu tahta hazırlıyor ve ona ünlü bir hoca istiyor. [calmly] Bir filozof bir çocuğa ne öğretir? [calmly] Seneca ona konuşmayı öğretiyor: söz sanatını. [calmly] Milattan sonra elli dört: imparator ölüyor. On altı yaşındaki öğrenci tahta çıkıyor. [calmly] Cenazede genç imparator bir övgü konuşması okuyor. Konuşmayı hocası yazmış. [calmly] Yaşlılar fısıldaşıyor: başkasının sözüyle konuşan ilk imparator.",
+  "onek": "s01",
+  "karakter": 675
+ },
+ {
+  "ad": "Ayna",
+  "ids": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09"
+  ],
+  "metin": "[calmly] Seneca öğrencisine bir kitap yazıyor: Merhamet Üzerine. [calmly] İlk cümlesi şöyle: Bu kitabı sana bir ayna olsun diye yazıyorum, Neron Sezar. [calmly] Aynadaki imparator kendine şunu söylüyor: Ölümün ve hayatın hakemi benim. [calmly] Hoca, gücün büyüklüğünü merhametin gerekçesi yapıyor. [calmly] Tahtta oturan bir filozof umudu ise ancak yüz yıl sonra, Marcus Aurelius'la gerçek olacak. [calmly] Ama öğrenci başka şeyler öğreniyor. [calmly] Milattan sonra elli dokuz: Neron annesini öldürtüyor. [calmly] Senatoya imparatorun adına bir mektup gidiyor: annesi komplo kurmuş, ölümü devletin talihiymiş. [calmly] Tacitus'a göre Roma'da kınanan Neron değil, o mektubu yazan Seneca oluyor.",
+  "onek": "s02",
+  "karakter": 613
+ },
+ {
+  "ad": "Servet",
+  "ids": [
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D08",
+   "D09"
+  ],
+  "metin": "[calmly] Bu arada hocanın serveti büyüyor: bahçeler, kır evleri, uzak eyaletlerde faize verilmiş paralar. [calmly] Bir senatör mahkemede bağırıyor: hangi felsefeyle, dört yılda üç yüz milyon sestertius? [calmly] O geç tarihçi ayrıntı da veriyor: fildişi ayaklı, birbirinin aynı beş yüz masa. Ve bir suçlama: zorbalığa karşı yazıp bir zorbanın hocası olmak. [calmly] Zengin bir filozof bunu nasıl savunur? [calmly] Seneca'nın cevabı kendi kitabında. Mutlu Yaşam Üzerine'de bir eleştirmeni konuşturuyor. [calmly] Eleştirmen soruyor: Neden yaşadığından daha cesur konuşuyorsun? Neden şarabın senden yaşlı? Neden karının küpeleri bir zenginin evi değerinde? [calmly] Seneca cevap veriyor: Ben bilge değilim. Erdemden söz ediyorum, kendimden değil. [calmly] Ve ekliyor: yaşamadığım ama yaşamam gerektiğini bildiğim hayatı övmeye devam edeceğim. Çok gerisinden, aksayarak da olsa. [calmly] Kendine yöneltilen suçlamayı kendi kitabına kendi eliyle yazmış bir adam.",
+  "onek": "s03",
+  "karakter": 876
+ },
+ {
+  "ad": "Gitmek",
+  "ids": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E07",
+   "E08",
+   "E09",
+   "E10",
+   "E11",
+   "E12"
+  ],
+  "metin": "[calmly] Bir zorbadan nasıl izin istenir? [calmly] Milattan sonra altmış iki. Neron'un öteki danışmanı ölüyor. Saray Seneca'ya kapanmaya başlıyor. [calmly] Seneca imparatorun karşısına çıkıyor: On dört yıldır yanındayım, diyor. Servetimi geri al, beni bırak. [calmly] Neron cevap veriyor: Sana hemen cevap verebiliyorsam, bunu da sen öğrettin. Gidersen insanlar senin ölçülülüğünü değil, benim zalimliğimi konuşur. [calmly] Sonra ona sarılıyor ve öpüyor. [calmly] Tacitus ekliyor: nefretini sahte okşayışlarla örtmek onun huyuydu. [calmly] Seneca teşekkür ediyor. Tacitus'a göre bir zorbayla konuşma hep böyle biter. [calmly] Ama artık kalabalığı kapıda bırakıyor, kente nadiren iniyor; hastaymış ya da kitaplarına gömülmüş gibi. [calmly] Bu yıllardan bir mektubunda karısını anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor. [calmly] Seneca yazıyor: Onun soluğu benimkiyle gidip geliyor. Onun için kendime özen göstermeye başladım. [calmly] Milattan sonra altmış dört. Seneca bir kez daha izin istiyor: uzak bir kır evine çekilmek. Yine bırakılmıyor. [calmly] Kimi yazarlara göre Neron onu zehirletmek istiyor. Seneca artık yalnızca yabani meyve yiyor, dereden su içiyor.",
+  "onek": "s04",
+  "karakter": 1100
+ },
+ {
+  "ad": "Son gece",
+  "ids": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F10",
+   "F11",
+   "F12",
+   "F13",
+   "F14",
+   "F15",
+   "F16",
+   "F17",
+   "F18",
+   "F19"
+  ],
+  "metin": "[calmly] Yazdığı hayatı bir gece yaşayabilecek mi? [calmly] Milattan sonra altmış beş. Neron'a karşı bir komplo ortaya çıkıyor. Sorguda bir sanık Seneca'nın adını veriyor. [calmly] Tacitus'a göre suçu kanıtlanmış değil; Neron zehrin yapamadığını kılıçla bitirmek istiyor. [calmly] Yine o akşam yemeği. Bir yüzbaşı ölüm emrini bildiriyor. [calmly] Seneca hiç sarsılmıyor. Ağlayan dostlarına soruyor: Felsefenin öğütleri nerede? Bunca yıl kötülüğe karşı yaptığımız hazırlık nerede? [calmly] Ve ekliyor: Neron'un zalimliğini bilmeyen var mıydı? Annesini, kardeşini öldürdü; geriye hocasını öldürmek kalmıştı. [calmly] Sonra Paulina'ya sarılıyor. Ona yaşamasını, kocasının kaybını iyi geçmiş bir hayatın hatırasıyla taşımasını söylüyor. [calmly] Paulina cevap veriyor: o da ölmeye karar vermiş. [calmly] Seneca karşı çıkmıyor: Sana hayatı tatlandırmanın yollarını gösterdim, diyor; sen ölümün onurunu seçiyorsun. [calmly] Aynı anda, bir bıçakla kollarını açıyorlar. [calmly] Yaşlı, zayıf bedeninde ölüm gecikiyor. [calmly] Paulina'nın acısını görüp kendisi de sarsılmaktan korkuyor ve onu başka bir odaya gönderiyor. [calmly] Sonra yazıcılarını çağırıyor ve onlara uzun uzun yazdırıyor. [calmly] Ölüm hâlâ gelmiyor. Hekim dostundan, Atina'da halkın kararıyla ölüme mahkûm edilenlere verilen zehri istiyor. [calmly] Sokrates'in içtiği zehir. [calmly] İçiyor. İşe yaramıyor; bedeni çoktan soğumuş. [calmly] Sonunda bir hamamın buharına taşınıyor ve orada ölüyor. [calmly] Bence o gece Seneca, yaşamadığını itiraf ettiği hayatı bir geceliğine yaşadı. Ama bir gece, on altı yılı öder mi? [calmly] Cesedi törensiz yakılıyor. Bunu yıllar önce, en zengin günlerinde vasiyetine eklemiş.",
+  "onek": "s05",
+  "karakter": 1503
+ },
+ {
+  "ad": "Paulina",
+  "ids": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05",
+   "G06",
+   "G07",
+   "G08",
+   "G09",
+   "G10"
+  ],
+  "metin": "[calmly] Ya Paulina? [calmly] Öteki odaya Neron'un emri yetişiyor: Paulina ölmeyecek. [calmly] Tacitus nedenini de yazıyor: Neron'un ona bir kini yoktu ve zalimliğinin daha çok konuşulmasını istemiyordu. [calmly] Askerlerin isteğiyle köleleri kollarını sarıyor. Paulina'nın bilgisiyle mi, bilinmiyor. [calmly] Tacitus, halkın hep en kötüsüne inanmaya hazır olduğunu söyleyerek bir söylenti aktarıyor: Neron acımasızken ölümün şanını istedi, umut doğunca hayatın tatlılığına yenildi. [calmly] Bir okumaya göre bu, kocasına yöneltilen suçlamanın aynısı: söylediği gibi yaşamamak. [calmly] O geç tarihçi ise başka bir şey yazıyor: Paulina'nın ölmesini isteyen Seneca'nın kendisiydi. [calmly] Kimin kararıydı? Kaynaklar ayrılıyor. Paulina'nın kendi sesi ise hiçbir yerde yok. [calmly] Bildiğimiz şu: Paulina birkaç yıl daha yaşadı ve kocasının anısına bağlı kaldı. [calmly] Yüzü ve bedeni öyle solgundu ki, Tacitus'a göre o gece ondan ne kadar hayat gittiğini görmek için ona bakmak yetiyordu.",
+  "onek": "s06",
+  "karakter": 899
+ },
+ {
+  "ad": "Görüntü",
+  "ids": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09"
+  ],
+  "metin": "[calmly] Geriye hangi görüntü kaldı? [calmly] Elli yıl sonra Tacitus masasında bu geceyi yazıyor. Seneca'nın son gece yazdırdıklarına geliyor ve duruyor. [calmly] Onları aktarmıyor. Gerekçesi: nasılsa herkes okuyabiliyor. [calmly] Bugün o metin yok. Herkesin okuyabildiği şey kaybolmuş. [calmly] Elde iki görüntü kalıyor: beş yüz masalı saraylı ve buharın içindeki yaşlı adam. [calmly] Bir de üçüncüsü: Paulina'nın solgun yüzü. [calmly] Bir okumaya göre Seneca'nın dostlarına bıraktığı hayatın görüntüsü kitaplarda kalmadı; birkaç yıl boyunca bir kadının yüzünde yaşadı. [calmly] Peki sen? Kötü bir yerde, onu düzeltmek için kalan biri, hangi gün ortağı olur? [calmly] Seneca bir zorbanın yanında duran filozoftu. Yüz yıl sonra tahta bir filozof oturdu: Marcus Aurelius. Onun kendine yazdığı notlar, serinin sıradaki bölümünde, ekranda.",
+  "onek": "s07",
+  "karakter": 755
+ }
+]

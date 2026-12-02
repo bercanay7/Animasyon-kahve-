@@ -8,7 +8,7 @@
    "bolum": "Kanca",
    "tts": "[calmly] Roma, milattan sonra kırk dokuz. On bir yaşında bir çocuğa yeni bir hoca getiriliyor.",
    "alt": "Roma, MS 49. On bir yaşında bir çocuğa yeni bir hoca getiriliyor.",
-   "kaynak": "TAC XII.8 (01:017-021, oğlunun eğitimi için hoca); doğum 15 Aralık 37 (Suetonius Nero 6, K2 satırı). Görüntü: derslik, kapak A vaadi 0:00–0:08 (merkez K1 notu 3: \"hocası oydu\" olgusu sahneyle)."
+   "kaynak": "TAC XII.8 (01:017-021, oğlunun eğitimi için hoca); doğum 15 Aralık 37 (Suetonius Nero 6.1, 04:073-074, 082 \"XVIII. Kal. Ian.\"). Görüntü: derslik, kapak A vaadi 0:00–0:08 (merkez K1 notu 3: \"hocası oydu\" olgusu sahneyle)."
   },
   {
    "id": "A02",
@@ -80,9 +80,9 @@
   {
    "id": "B01",
    "bolum": "Hoca",
-   "tts": "[calmly] Milattan sonra kırk bir. Sarayda bir suçlama, Seneca'ya bir ceza: Korsika adasına sürgün.",
-   "alt": "MS 41. Sarayda bir suçlama, Seneca'ya bir ceza: Korsika adasına sürgün.",
-   "kaynak": "DIO 61.10.1 (03:014-015: Julia ile zina suçu ve sürgün); DIO 60.8.5 ve Korsika: K2 satırı (Ad Helviam). Suçun ayrıntısı verilmez."
+   "tts": "[calmly] Milattan sonra kırk bir. Sarayda bir suçlama, Seneca'ya bir ceza: çorak bir adaya sürgün.",
+   "alt": "MS 41. Sarayda bir suçlama, Seneca'ya bir ceza: çorak bir adaya sürgün.",
+   "kaynak": "DIO 60.8.5 (13:024-025 \"adultery (for which Annaeus Seneca was also exiled)\"); 61.10.2 (03:021-022 \"island of his exile\"); Ad Helviam 6.5 \"hoc saxum\" (11:128). Ada adı Latincede yok (Stewart \"Corsica\" diye çeviriyor, Latince Cossura): film ad vermez. Suçun ayrıntısı verilmez."
   },
   {
    "id": "B02",
@@ -96,7 +96,7 @@
    "bolum": "Hoca",
    "tts": "[calmly] Sekiz yıl sonra bir haber geliyor: imparatorun yeni karısı onu geri çağırıyor.",
    "alt": "Sekiz yıl sonra bir haber geliyor: imparatorun yeni karısı onu geri çağırıyor.",
-   "kaynak": "TAC XII.8 (01:017-019; Agrippina adsız). Sürgün süresi K2 (MS 41–49)."
+   "kaynak": "TAC XII.8 (01:017-019; Agrippina adsız). Süre çıkarım: Dio 60.8.5 (MS 41) → TAC XII.8 (MS 49); hiçbir kaynak \"sekiz yıl\" demiyor."
   },
   {
    "id": "B04",
