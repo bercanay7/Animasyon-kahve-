@@ -79,7 +79,7 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 - Durdurma üçlüsü: **tanıdık** Epiktetos adı (başlık) + köle ve efendi · **beklenmedik** acıya gülümseme (Kelsos'un "gülümseyerek") · **benimle ilgili** başlık: efendisi mi kırdı? (şüphe) — üçüncü kol zayıf.
 - Kapak ↔ başlık: kapak tepkiyi söyler (merak: nasıl gülümsenir?), başlık suçluyu sorar. Sözcük tekrarı yok.
 - Vaat ilk 5 saniyede: kanca sahnenin kendisi ("Kıracaksın." gülümseyerek).
-- Hassasiyet: işkence görüntüsü kapakta; gerçekçi kırık yok, eller ve gölge. "Gülümseyen kurban" alay gibi okunmasın: yüzde gülümseme çizilmez (Sokrates dersi: düz ağız), söz yazıda kalır. Küçük boyda bükülen bacak + iki el başka bir şey okunmasın (simge taraması K3'te: dua eden eller, boğan el).
+- Hassasiyet: işkence görüntüsü kapakta; gerçekçi kırık yok, eller ve gölge. Gülümseme (merkez notu 3): Kelsos'un sahnesinde Epiktetos'un yüzünde sakin, kapalı ağızlı bir gülümseme görünür (kapağın vaadi görüntüde karşılanır); işkenceyi yapanda gülümseme yok (Sokrates dersi: bedel sahnesinde düz ağız). Sırıtış ya da alay okunmaması için K3'te küçük boyda kör okuma. Küçük boyda bükülen bacak + iki el başka bir şey okunmasın (simge taraması K3'te: dua eden eller, boğan el).
 - Ritim notu: Narkissos "ANLADI. YİNE DE GİDEMEDİ." ve Sokrates "KAÇABİLİRDİ. KAÇMADI." iki cümlelik eylem/karşı eylem; A tek cümle, eylem söyleyen yazı (30 Kasım gözlemi: eylem ya da bedel söyleyen yazı kazanıyor).
 
 ### Kapak B: "BELKİ HİÇ OLMADI" · biçim: **yırtık yüzey** (100 biçim listesi, 33)
@@ -113,6 +113,10 @@ Neden: bu bölüm bir hayatın yükselişi değil, bir hikâyenin katman katman 
 - **Sadelik:** her bölümün tek kahramanı, tek mekânı: saray (Ki 1), sorgu odası (Ki 2), kaçış evi (Ki 3), Roma'dan Nikopolis'e yol (Ki 4), okul (Ki 5), yazıcı masaları (Ten), kandil (Ketsu).
 - **Adlar ve ekim:** Epiktetos, Epaphroditos, Nero (kancada saray, Ki 1'de görüntü), Kelsos (kancada ekilir, Ten'de döner), Seneca (Ki 2'de ekilir, bitişte döner), Domitianus (Ki 4), Arrianos (Ki 5). İkinci yarıda yeni ad riski: Simplikios ve Suda. Çözüm: ad yerine çağ ("altı yüz yıl sonra bir şerhçi", "bin yıl sonra bir Bizans sözlüğü"); Simplikios adı açıklamada. Lateranus ve Felicion adsız ya da tek kez ("bir senatör", "efendinin sattığı ayakkabıcı").
 - **Önceki bölümün iskeleti:** Sokrates Harmon (kahraman Platon). Stanford Kişōtenketsu'ydu (iki video önce): süs farklı (buzdağı katmanları).
+
+### Merkezin K1 notlarından sonra (2 Aralık; yukarıdaki tabloyu geçersiz kılar)
+- **Adıyla anılan en çok 7:** Epiktetos, Epaphroditos, Nero, Seneca, Domitianus, Arrianos, Kelsos. Sokrates yalnız seri bağı cümlesinde (I.12.23). Adsız: Piso komplosu ("Nero'ya karşı bir komplo"), Lateranus ("bir senatör"), Felicion ("efendinin sattığı ayakkabıcı"), Simplikios ve Suda ("iki geç kaynak", tek cümle; adlar açıklamada), Lukianos ("bir yazar alay eder"), Musonius yok.
+- **Ten olgu cümlesiyle kapanır:** "Hiçbir kaynak efendinin adını vermiyor. İlk anlatan yarım yüzyıl sonra yazıyor. Daha geç iki kaynak hastalık diyor. Epiktetos'un kendisi yalnız şunu söylüyor: …" (I.12.24). Başlığın sorusunun olgu cevabı: kaynaklar efendiyi suçlamıyor. Açık kalan hüküm: hikâyeye neden bir zalim istiyoruz?
 
 ### Merak döngüleri
 | # | Soru (cümle) | Cevap (olay, cümle) |

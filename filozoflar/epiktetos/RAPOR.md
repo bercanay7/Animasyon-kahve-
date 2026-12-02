@@ -35,3 +35,9 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Origenes VII.53 
 - **Seri bağı:** *Söylevler* I.12.23'te Epiktetos Sokrates'i bacak cümlesinin hemen önünde anıyor; Sokrates bölümünün `youtube.md` sabit yorumu ya da bitiş ekranı metni için aday (ortak dosya değil, Sokrates klasörü: merkezin kararı).
 - **Takvim:** 30 Aralık 2026 çarşamba (doğru; Sokrates'teki gün hatası burada yok).
 - `talep.py`: "stoacılık" ve "stoacı felsefe" için kirlilik uyarısı çalıştı (7/10 ve 10/10 tek kanal). Araç sorunsuz.
+
+### Merkezin K1 notu (2 Aralık): GEÇTİ, dört not; işlendi (`uretim_plani.md` §5 "Merkezin K1 notlarından sonra")
+1. **Ad sayısı (zorunlu):** adıyla anılan en çok 7: Epiktetos, Epaphroditos, Nero, Seneca, Domitianus, Arrianos, Kelsos (+ Sokrates seri bağı olarak tek cümle). Piso, Lateranus, Felicion adsız ("Nero'ya karşı bir komplo", "bir senatör", "efendinin sattığı ayakkabıcı"); Simplikios ve Suda tek cümlede "iki geç kaynak" (adları açıklamada); Lukianos adsız ("bir yazar alay eder").
+2. **Olay kapanır (zorunlu):** Ten olgu düzeyinde net cümleyle kapanır: "Hiçbir kaynak efendinin adını vermiyor. İlk anlatan yarım yüzyıl sonra yazıyor. Daha geç iki kaynak hastalık diyor. Epiktetos'un kendisi yalnız şunu söylüyor: [I.12.24]." Açık kalan yalnız hüküm (zalime ihtiyacımız).
+3. **Kapak A'nın vaadi görüntüde:** Kelsos'un sahnesinde Epiktetos'un yüzünde sakin bir gülümseme görünür (sırıtış değil; K3'te küçük boyda kör okuma); işkenceyi yapanda yok. Epiktetos'un kendi cümlesinde bacak ve yüz görünmez (görüntü kuralı). Hassasiyet notu buna göre değişti.
+4. **Sokrates sabit yorumu:** merkez yapar; bu bölümün `youtube.md`'sine kendi tarafı (I.12.23 bağı) yazılacak (K4).
