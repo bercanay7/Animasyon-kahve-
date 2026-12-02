@@ -23,7 +23,7 @@
 2. Sonra K1'e kadar ilerle ve merkeze rapor ver.
 
 ## Hassasiyet (baştan)
-- Ölüm kişinin kendi eliyle (zehir) geliyor: ayrıntısız, kaynağın diliyle; özendiren ya da ayrıntılı tasvir yok. Ölümden sonra yorum kısa.
+- **Dram ölçüsü (3 Aralık, `CLAUDE.md`):** ölüm sahnesi yumuşatılmaz; *Phaidon* 117a–118a'nın kendi ayrıntısıyla verilir (zehri içiş, yürüyüş, ayaklardan yükselen uyuşma ve soğuk, yüzün örtülmesi, son söz, gardiyanın ve arkadaşların ağlaması, Ksanthippe'nin feryadı). Gerçekçi yakın plan yok, üslupla; zehrin hazırlanışı tarif edilmez; ölüm güzellenmez. Kaynakta olmayan ara sahneler işaretli canlandırma olarak serbest.
 - Suçlama "tanrılara saygısızlık ve gençleri baştan çıkarmak": kendi tarihî bağlamında; bugünkü dinlerle karşılaştırma yok. Sokrates'in "daimon"u için de aynı.
 - Bilinen yanlışlar: "baldıran içerken söylenen son sözler" çok sayıda yanlış alıntıyla dolaşıyor; yalnız *Phaidon* 118a ("Kriton, Asklepios'a bir horoz borçluyuz…").
 - Simge taraması: hücre, zincir, kâse ve kalabalık mahkeme sahneleri (`kanal/HASSASIYET.md`).

@@ -191,6 +191,12 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
   - Serbest: künyeli kısa alıntı (FSEK m. 35), örneğin modern bir çeviriden birkaç dize. Eleştiri ve yorum için birkaç saniyelik film karesi ya da kesiti, modern bir eserin görseli; künyeyle, yorumun malzemesi olarak, tek başına içerik olarak değil.
   - Yok: uzun film klibi, eserin bütünü ya da ana kısmı, telifli müzik (filmin müziği dahil), oyuncuya benzeyen gerçekçi çizim, telifli karakter tasarımı kopyası.
   - Esnemez: 5816 ve bayrak kuralları, doğru bilgi, simge taraması.
+- **Dram ölçüsü (kullanıcının kararı, 3 Aralık): bedel ve dram yumuşatılmaz.** Esneyen:
+  - Ölüm, şiddet ve acı kaynak anlatıyorsa kaynağın ayrıntısıyla gösterilir (*Phaidon*'da ayaklardan yükselen uyuşma, Tacitus'ta Seneca). Sınır: gerçekçi yara ve kan yakın planı yok, üslupla verilir (siluet, gölge, vazo); yöntem tarifi yok; ölüm güzellenmez, özendirilmez.
+  - Kan ve yara bedelin kendisiyse bilerek gösterilebilir; simge taraması yalnız kazara okunan şekillere bakar.
+  - **İşaretli canlandırma:** kaynakta olmayan ama kaynakla çelişmeyen ara sahne (bakış, sessizlik, yürüyüş) görüntüde serbest. Anlatımda iç dünya "belki", "bence", "bir okumaya göre" ile verilir; tırnak içinde uydurma söz yok; açıklamaya "canlandırma" notu.
+  - Kaynağın sert ya da rahatsız edici anı yumuşatılmaz.
+  - Esnemeyen: 5816, bayrak, telif ihtarı, olgu uydurmak, gerçek kişiye tırnak içinde söz, dinî karşılaştırma.
 - **Simge taraması:** kodla çizilen masum şekil küçük boyda başka bir şey okunabilir (namaz safı, haç, selam, kan, hale, darağacı…). Her video tam boy karede `kanal/HASSASIYET.md` listesiyle taranır; yeni yakalanan simge oraya eklenir.
 - **Düzeltme yeni simge üretebilir:** düzeltilen her plan tam boy karede yeniden bakılır (Lale).
 - **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur (Milton kararı). Tanrı figürle çizilmez, ışıkla gösterilir.
