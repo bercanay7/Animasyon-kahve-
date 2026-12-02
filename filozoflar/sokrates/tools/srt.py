@@ -1,4 +1,4 @@
-"""Altyazı: senaryo 'alt' metni + kelime zamanları → narkissos.tr.srt (python3 tools/srt.py)"""
+"""Altyazı: senaryo 'alt' metni + kelime zamanları → sokrates.tr.srt (python3 tools/srt.py)"""
 import json, re, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAXL, MAXC = 42, 80  # satır / altyazı başına karakter (iki satır 42'yi aşmadan sığsın)
@@ -6,7 +6,7 @@ CUEMAX = 86  # yumuşak altyazı sınırı: 81-86 karakter küçük ceza (iki sa
 CPS = 17  # okuma hızı hedefi (karakter/sn)
 MAXDUR = 6.4  # bir cümle bundan uzun sürerse en az iki altyazıya bölünür (altyazı 7 sn'yi aşmasın)
 
-segs = json.load(open(os.path.join(ROOT, 'senaryo.json')))['segments']
+segs = [s for s in json.load(open(os.path.join(ROOT, 'senaryo.json')))['segments'] if not s.get('cikar')]
 tl = open(os.path.join(ROOT, 'timeline.js')).read()
 WORDS = json.loads(re.search(r'window\.WORDS = (\[.*?\]);', tl, re.S).group(1))
 _ilk = {}
@@ -160,7 +160,7 @@ while i < len(cues) - 1:
         settle_times()
     else: i += 1
 
-out = os.path.join(ROOT, 'narkissos.tr.srt')
+out = os.path.join(ROOT, 'sokrates.tr.srt')
 with open(out, 'w', encoding='utf-8') as f:
     for i, (a, b, t) in enumerate(cues, 1):
         f.write(f'{i}\n{fmt(a)} --> {fmt(b)}\n{t}\n\n')
