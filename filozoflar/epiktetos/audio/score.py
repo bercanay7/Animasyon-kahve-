@@ -1998,7 +1998,7 @@ def reverb_ir(fs=SR, length=4.0, pre=0.02, seed=7):
     return out
 
 
-PRIORITY = {'A01': 1.3, 'C13': 1.3, 'E25': 1.35, 'E26': 1.3, 'F02': 1.2, 'F16': 1.3, 'F19': 1.3}   # kesin duyulması gereken cümleler
+PRIORITY = {'A02': 1.15, 'A03': 1.3, 'G12': 1.25, 'G15': 1.3, 'H07': 1.35, 'H08': 1.2}   # kesin duyulması gereken cümleler
 
 
 def speech_mask():
@@ -2044,7 +2044,7 @@ def speech_mask():
 def duck_depth(freqs, scale=1.0):
     """How many dB each frequency is pulled down while narration is present."""
     pts_f = np.log2([20, 110, 220, 3800, 6500, 24000])
-    pts_d = np.array([2.5, 2.5, 4.5, 4.5, 3.0, 3.0]) * scale       # Sokrates: telefon bandında müzik duyulsun (9 → 4,5 dB)
+    pts_d = np.array([2.5, 2.5, 4.5, 4.5, 3.0, 3.0]) * scale       # Sokrates'ten: telefon bandında müzik duyulsun (9 → 4,5 dB)
     return np.interp(np.log2(np.maximum(freqs, 20)), pts_f, pts_d)
 
 
@@ -2104,11 +2104,15 @@ def upsample(x, k):
 
 def sessizlikler():
     """Bilerek sessizlikler: (düşüş başı, tam sessizlik, dönüş başı, tam dönüş).
-    C13: 'seçti'deki tek ağır vuruş çınlar, sonra kısa sessizlik; C14'le dron geri gelir.
-    E25-E27: son söz, cevap gelmeyen soru, gözlerin kapanması: tam sessizlik; E28 başında döner (horoz efekt izinde)."""
-    ts = W('C13', 'seçti')
-    return [(ts + 1.0, ts + 1.6, S('C14') + .4, S('C14') + 2.0),
-            (S('E25') - 1.0, S('E25') - .4, S('E28') - .3, S('E28') + .2)]
+    A03 'kırılıyor': gergin tel kopar, müzik hemen susar (~1,5 sn), A03 'köle yine konuşuyor' içinde döner.
+      Efekt izinde KIRIK=darbe ise susma darbeden sonra başlar (darbe duyulsun); sessiz ise müzikle birlikte.
+    D03 'kıyıyor': kapı kapanır, ışık söner: müzik ~1 sn çekilir (efekt izi kapının çınlamasını korur)."""
+    kr = W('A03', 'kırılıyor')
+    ky = W('D03', 'kıyıyor')
+    if STEM == 'efekt':
+        a = [(kr + .75, kr + 1.0, 12.85, 13.6)] if KIRIK == 'darbe' else [(kr + .02, kr + .08, 12.85, 13.6)]
+        return a
+    return [(kr + .02, kr + .08, 12.85, 13.6), (ky + .45, ky + .9, ky + 1.3, ky + 2.4)]
 
 
 def master_gain(n):
@@ -2221,7 +2225,7 @@ def write_notelog(path):
 
 
 def main():
-    out = HERE / {None: 'music.wav', 'ton': 'music_ton.wav', 'efekt': 'efekt.wav'}[STEM]
+    out = HERE / {None: 'music.wav', 'ton': 'music_ton.wav', 'efekt': 'efekt.wav' if KIRIK == 'darbe' else 'efekt_sessiz.wav'}[STEM]
     print(f'film {DUR:.2f} s, {N} samples, {len(CUE)} sentences, STEM={STEM}', flush=True)
     for f in ([efektler] if STEM == 'efekt' else SECTIONS):
         t = time.time()

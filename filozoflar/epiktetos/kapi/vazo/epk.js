@@ -153,7 +153,7 @@ function grabArm(ctx0, sh, wr, s, o = {}) {
   const W = [4.3, 3.7, 2.9, 2.5, 1.75].map(v => v * s);
   const C = [sh, lerp2(sh, el, .5), el, lerp2(el, r.e, .5), r.e], N = [n1, n1, ne, n2, n2];
   const left = C.map((c, i) => add(c, scl(N[i], W[i]))), right = C.map((c, i) => add(c, scl(N[i], -W[i] * (i === 2 ? .92 : 1)))).reverse();
-  ctx.beginPath(); spline(ctx, left.concat(right), true, .7); ctx.fillStyle = cl; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = ink; ctx.stroke();
+  ctx.beginPath(); spline(ctx, left.concat(right), true, .7); ctx.fillStyle = cl; ctx.fill(); ctx.lineWidth = o.lw || 2.6; ctx.strokeStyle = ink; ctx.stroke();
   // kolluk: omuzdan dirseğin hemen üstüne, koyu himation
   const sl = [add(sh, scl(n1, W[0] * 1.2)), add(lerp2(sh, el, .8), scl(n1, W[1] * 1.15)), add(lerp2(sh, el, .86), scl(n1, -W[1] * 1.15)), add(sh, scl(n1, -W[0] * 1.2))];
   ctx.beginPath(); spline(ctx, sl, true, .5); ctx.fillStyle = o.shadow ? '#3A2216' : '#5E2C18'; ctx.fill(); ctx.stroke();

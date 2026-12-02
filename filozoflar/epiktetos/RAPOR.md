@@ -135,3 +135,15 @@ Ayrıntı ve ölçümler `kapi/RAPOR_K3.md` "Tur 3"te, özet görseli `kapi/kare
 - Simge taraması temiz. Ara denemelerde "timsah ağzı" (bacak ve ayak) ile "bıyık" (kalın ağız) okunmuş, ikisi de düzeltilmişti.
 
 ### Takvim (2 Aralık, merkez): seri üç günde bir. Yayın **13 Aralık pazar 18:00**, K4 en geç **11 Aralık**; Seneca 16 Aralık çarşamba. Plan, youtube.md ve tahminler düzeltildi. Süre sıkışırsa ilk kesilecek: Fable son okumasının kapsamı (iki izleyici).
+
+### K3 kapandı: kapakların son düzeltmesi (merkez kararı, 2 Aralık)
+Özet görseli `kapi/kareler/ozet_tur4.jpg`.
+- **Kapak A:**
+  - Ayak çıktı. Kadrajda inciğin iki ucu da dışarıda; sağ ucu khiton eteğinin altına giriyor (kesik uzuv okunmasın).
+  - Tek el inciğin üstünde, altın halka bilekte.
+  - Kontrast 17'den 19'a çıktı (rakip medyanı 26); parlaklık 40 (medyan 29).
+  - Belirginlikte ilk durak el ve halka (merkezin kabul ettiği okuma), en parlak yer yüz.
+- **Kapak B:** Kontur kalınlaştı; kontrast 16. Koyu "HİÇ" okunsun diye bedeli kabul edildi.
+- **Renk:** Her iki kapak "epiktetos kimdir" aramasında rakiplerden renkte ayrışıyor (en yakın renk A 58, B 47).
+- **Simge taraması:** İlk denemede el ve kol "direkte yumruk" gibi okunuyordu; düzeltildi. Hale, pranga, haç, kan ve karikatür okuması yok.
+- **Kabul edilen sınır:** A'da 168 px'te el ve incik şeridi belirsiz kalıyor. Vaat küçük boyda yazı ve gülümsemeyle taşınıyor. Fable K4 kör okumasında ("küçük kapakta ne görüyorsun?") sorulacak; test EP2'de A/B ayrımı ölçülür.

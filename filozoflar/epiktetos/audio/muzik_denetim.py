@@ -2,8 +2,10 @@
 Miks = a·anlatım + b·müzik + c·efekt (en küçük kareler) → her iz miksteki kazancıyla.
 Telefon hoparlörü vekili: 300 Hz–8 kHz bant geçiren. Saniye saniye:
   tonlu müzik (audio/music_ton.wav: piyano, dron, akor; hışırtı/uğultu/motor yok) ve anlatım düzeyi, telefon bandında.
-Kullanım: python3 tools/muzik_denetim.py [son_dosya.wav]   (son dosya verilirse müziğin oradaki kazancı da ölçülür)"""
-import wave, json, re, sys, numpy as np
+Kullanım (film klasöründen): python3 audio/muzik_denetim.py [son_dosya.wav]
+(stanford/tools/muzik_denetim.py kopyası; Epiktetos için yalnız klasör ve npz yolu değişti)   (son dosya verilirse müziğin oradaki kazancı da ölçülür)"""
+import wave, json, re, sys, os, numpy as np
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SR = 48000
 def rd(p):
     w = wave.open(p); n = w.getnframes(); ch = w.getnchannels()
@@ -53,4 +55,4 @@ if len(sys.argv) > 1:
         if np.sqrt(np.mean(M[sl] ** 2)) < 1e-4: continue
         c, *_ = np.linalg.lstsq(np.stack([V[sl], M[sl], ef[sl] * coef[2]], 1), F[sl], rcond=None); bf.append(c[1])
     print('son dosyada müzik kazancı (1 = miksle aynı): medyan %.3f, en düşük %%5: %.3f' % (np.median(bf), np.percentile(bf, 5)))
-np.savez('/tmp/claude-0/-home-user/fecdf416-d52a-5b19-840a-06fb4a2a3acf/scratchpad/muzik_st.npz', dM=dM, dMt=dMt, dV=dV, kz=kz, duy=duy)
+if os.environ.get('OLCUM_NPZ'): np.savez(os.environ['OLCUM_NPZ'], dM=dM, dMt=dMt, dV=dV, kz=kz, duy=duy)   # isteğe bağlı, depo dışı yol

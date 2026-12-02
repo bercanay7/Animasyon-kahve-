@@ -50,7 +50,10 @@ print('== 1. music.wav düzey eğrisi (saniye saniye RMS)')
 d_full, d_ust = db(mu), db(band(mu, 300))
 print('tam bant: medyan %.1f dBFS | -60 dB üstü saniye %d/%d | -40 dB üstü %d' % (np.median(d_full), (d_full > -60).sum(), sec, (d_full > -40).sum()))
 print('300 Hz üstü: medyan %.1f dBFS | -60 dB üstü saniye %d/%d' % (np.median(d_ust), (d_ust > -60).sum(), sec))
-print('bölüm başı (tam bant):', ' '.join(f"{i}:{d_full[int(S(i)) + 1]:.0f}" for i in ['A01', 'B01', 'C01', 'D01', 'D05', 'E01', 'E20', 'F01', 'F02', 'F15']))
+print('bölüm başı (tam bant):', ' '.join(f"{i}:{d_full[int(S(i)) + 1]:.0f}" for i in ['A01', 'B01', 'C01', 'C05', 'D01', 'D05', 'E01', 'E08', 'F01', 'G01', 'G15', 'H01', 'H08']))
+print('saniye saniye eğri (tam bant dBFS; her satır 30 sn):')
+for r0 in range(0, sec, 30):
+    print('  %s  %s' % (fmt(r0), ' '.join('%3d' % round(v) for v in d_full[r0:r0 + 30])))
 d_ef = db(ef)
 print('efekt.wav: -60 dB üstü saniye %d/%d (seyrek olmalı)' % ((d_ef > -60).sum(), sec))
 
@@ -71,10 +74,10 @@ print('konuşmada tonlu müzik − anlatım: medyan %.1f dB, en kötü %%10: %.1
 print('tonlu müziğin telefonda duyulduğu saniye: %d/%d (%%%d)' % (duy.sum(), sec, round(100 * duy.mean())))
 
 print('\n== 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar')
-BILEREK = [(Wd('C13', 'seçti') - .5, S('C14') + 3.5, 'C13 sonrası kısa sessizlik (bilerek)'),
-           (S('E17') - 1.5, E('E19') + 2.5, 'E17-E19 müzik neredeyse çekilir (bilerek)'),
-           (Wd('F16', 'öğrencinin') - 1.0, S('F17') + 2.5, 'F16 tek tel, dron çekilir (bilerek)'),
-           (S('E25') - 2.0, S('E28') + 4.0, 'E25-E27 tam sessizlik (bilerek)'),
+BILEREK = [(Wd('A03', 'kırılıyor') - 1.0, 14.5, 'A03 kırılıyor: tel kopar, kısa sessizlik (bilerek)'),
+           (S('C05') - .5, E('C05') + 1.5, 'C05 idam: müzik neredeyse çekilir (bilerek)'),
+           (Wd('D03', 'kıyıyor') - 1.0, Wd('D03', 'kıyıyor') + 3.5, 'D03 kıyıyor: kapı, ışık söner, kısa sessizlik (bilerek)'),
+           (Wd('E07', 'öldürtüyor') - .5, S('E08') + 1.5, 'E07 öldürtüyor: kapı, ışık söner (bilerek)'),
            (len(mu) / SR - 6, len(mu) / SR + 1, 'son kapanış')]
 ara = []; i = 0
 while i < sec:
@@ -94,8 +97,8 @@ print('\n== 4. mix.wav')
 r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', A('audio/mix.wav'), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 print('entegre %s LUFS, gerçek tepe %s dBTP, LRA %s LU' % (re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1], re.findall(r'LRA:\s+(-?[\d.]+) LU', r)[-1]))
 d_mix = db(mix)
-for a, b, t in BILEREK[1:2] + BILEREK[3:4]:
-    s0, s1 = int(a + 2), int(b - 2)
+for a, b, t in BILEREK[:4]:
+    s0, s1 = int(a), int(b + 1)
     print('  %s: miks düzeyi %s' % (t, ' '.join('%.0f' % v for v in d_mix[s0:s1])))
 if os.environ.get('OLCUM_NPZ'):   # isteğe bağlı: eğriler bir npz'ye (depo dışı bir yol verin)
     np.savez(os.environ['OLCUM_NPZ'], d_full=d_full, d_ust=d_ust, dMt=dMt, dV=dV, kz=kz, duy=duy)

@@ -15,7 +15,7 @@ function kapakText(ctx, lines) {
 // kapak zemini: sağda açık terrakotta (figürün arkası), solda yazının arkasında koyu toprak (fildişi yazı okunsun). Başın arkasında ışık lekesi yok.
 function kapakGround(ctx) {
   const g = ctx.createLinearGradient(0, 0, W, 0);
-  g.addColorStop(0, '#5E2E1B'); g.addColorStop(.42, '#7E4428'); g.addColorStop(.62, '#B07A52'); g.addColorStop(1, '#C08A60');
+  g.addColorStop(0, '#42200F'); g.addColorStop(.42, '#6E3A22'); g.addColorStop(.62, '#B8845A'); g.addColorStop(1, '#D29C70'); // son düzeltme: yazı tarafı koyu, figür tarafı açık (kontrast)
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 // rozet köşesi: zemin rengiyle düz (figürün omzu oraya taşarsa zemine erir)
@@ -24,21 +24,21 @@ function rozetFlat(ctx, col = '192,138,96') {
   ctx.fillStyle = g; ctx.fillRect(1000, 520, 920, 560);
 }
 // alt kenar: kölenin inciği (yatay, kadrajın altına taşar) ve onu kavrayan iki el; kollar sol alt köşeden, efendi kadraj dışında
-function kapakLeg(ctx) { // kölenin bacağı (tur 3): diz kadrajın altında, incik sola yükselir; ayak topuk ve parmaklarıyla kadrajın içinde, tabanı yere dönük
-  const ank = [470, 820], kn = [1250, 1120];
-  const pts = smoothLimbPts([ank, lerp2(ank, kn, .3), lerp2(ank, kn, .7), kn], [[34, 36], [44, 48], [52, 54], [60, 60]]);
-  ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .75); ctx.fillStyle = SK.clayD; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = SK.ink; ctx.stroke();
-  // ayak: topuk bilekte, parmaklar sola (köle sola bakar), taban aşağı; hafif sarkık
-  ctx.translate(ank[0] + 6, ank[1] + 10); ctx.rotate(-.8); ctx.scale(-26, 26); // parmaklar aşağı-sola: bilekte belirgin kırılım (bacak + ayak tek kütük okunmasın)
-  ctx.beginPath(); spline(ctx, FOOT); ctx.fill(); ctx.lineWidth = 4 / 26; ctx.stroke();
-  ctx.beginPath(); for (const x of [10.0, 8.7, 7.4, 6.1]) { ctx.moveTo(x, 3.0); ctx.lineTo(x + .4, 2.0); } ctx.lineWidth = 2.6 / 26; ctx.stroke(); // parmak çizgileri
-  ctx.beginPath(); ctx.arc(0, -.2, .8, PI * .15, PI * 1.05); ctx.stroke(); // bilek kemiği
+function kapakLeg(ctx) { // son düzeltme: ayak kadraj dışında. İncik alt sol köşede, iki ucu da kadraj dışında (kesik uzuv okunmasın): bilek sol kenarın, diz alt kenarın dışında
+  const ank = [-120, 905], kn = [1080, 1200];
+  const pts = smoothLimbPts([ank, lerp2(ank, kn, .35), lerp2(ank, kn, .7), kn], [[30, 32], [38, 50], [44, 64], [50, 56]]);
+  ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .75); ctx.fillStyle = SK.clayD; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = SK.ink; ctx.stroke(); ctx.restore();
+  // kölenin khitonu dizin üstüne düşer: inciğin sağ ucu kumaşın altına girer (kesik uzuv / sopa okunmasın)
+  ctx.save(); ctx.beginPath(); spline(ctx, [[700, 1120], [760, 1000], [830, 968], [930, 990], [1010, 1060], [1040, 1120]], true, .7);
+  ctx.fillStyle = '#7A3A22'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = SK.ink; ctx.stroke();
+  ctx.lineWidth = 2.6; for (const [x0, x1] of [[790, 760], [860, 840], [930, 930]]) { ctx.beginPath(); ctx.moveTo(x0, 1000 + (x0 - 790) * .1); ctx.quadraticCurveTo(x0 + 10, 1060, x1, 1110); ctx.stroke(); }
+  ctx.strokeStyle = SK.ink; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(712, 1095); ctx.quadraticCurveTo(745, 1010, 770, 995); ctx.stroke(); // etek kenarı (koyu sır bant)
   ctx.restore();
-  ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(ank[0] + 170, ank[1] + 18); ctx.quadraticCurveTo(lerp(ank[0], kn[0], .5), lerp(ank[1], kn[1], .5) - 28, kn[0] - 160, kn[1] - 40); ctx.stroke(); // incik kemiği hattı
+  ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(120, 905); ctx.quadraticCurveTo(450, 955, 800, 1060); ctx.stroke(); // incik kemiği hattı
 }
-function kapakHands(ctx) { // tur 3: tek el, bileğin hemen üstünden kavrayıp büker; kol kadrajın altından (efendi kadraj dışında), koyu tonda; bilekte altın halka
-  const tE = 'rgba(70,34,20,.5)';
-  const a = grabArm(ctx, [760, 1520], [620, 880], 26, { wr: .35, bend: -1, hs: .74, tint: tE }); // kol sağ alttan: ayağın önünü kapatmaz
+function kapakHands(ctx) { // tek el inciği kavrayıp büker; kol alt kenardan (efendi kadraj dışında); bilekte altın halka (tek renkli nesne)
+  const tE = 'rgba(70,34,20,.45)';
+  const a = grabArm(ctx, [860, 1480], [470, 930], 26, { wr: -1.25, bend: -1, hs: .8, tint: tE, lw: 6 }); // el inciğin üstüne kapanır, parmaklar incik boyunca
   bracelet(ctx, a.el, a.wr, 26);
 }
 function kapakA(ctx) {
@@ -51,7 +51,7 @@ function kapakA(ctx) {
   const { J, M } = joints(ctx, f), hp = headPt(ctx, J, M, [4, -5]);
   shadedFigure(ctx, f, { tint: 'rgba(60,30,18,.22)', light: { x: hp[0] - 60, y: hp[1] + 20, r: 300, c: 'rgba(255,222,176,A)', a: .9 } });
   kapakLeg(ctx);
-  rozetFlat(ctx);
+  rozetFlat(ctx, '210,156,112');
   kapakHands(ctx);
   window.KAPAK_YUZ = hp;
 }
@@ -67,7 +67,7 @@ function ostrakon(ctx, cx, cy, ang) {
   ctx.beginPath(); poly(ctx, P.map(([x, y]) => [x * .965, y * .93 - 4])); ctx.fillStyle = OSTR.face; ctx.fill(); // pişmiş toprak yüz (sırsız iç yüz)
   // sırda hafif yanal parlama (düz, halka değil)
   const g = ctx.createLinearGradient(-400, -170, 300, 170); g.addColorStop(0, 'rgba(255,230,200,.14)'); g.addColorStop(.5, 'rgba(255,230,200,0)'); ctx.fillStyle = g; ctx.fill();
-  ctx.lineWidth = 3; ctx.strokeStyle = SK.ink; ctx.beginPath(); poly(ctx, P); ctx.stroke();
+  ctx.lineWidth = 6; ctx.strokeStyle = SK.ink; ctx.beginPath(); poly(ctx, P); ctx.stroke();
   ctx.save(); ctx.beginPath(); poly(ctx, P.map(([x, y]) => [x * .965, y * .93 - 4])); ctx.clip(); ctx.fillStyle = '#1E1410'; ctx.fillRect(-440, -215, 900, 60); meander(ctx, -440, 460, -182, 26, 'rgba(201,112,63,.85)'); ctx.restore(); // dış yüzden kalan siyah sırlı süs şeridi
   // Suda: ὑπὸ ῥεύματος ('akıntı / romatizma yüzünden'): büyük harf, sırrın içine kazınmış (kil görünür)
   dipinto(ctx, 'ΥΠΟ', -290, -112, 86, { col: OSTR.col, align: 'left', p: 1, w: .085, ls: .3, seed: 3 });
@@ -99,10 +99,12 @@ function kapakB(ctx) {
   window.KAPAK_B_KIRIK = { ank, kn, sh };
 }
 function renderKapak(ctx, v) {
+  const cp = STY_EPK.contourPx; STY_EPK.contourPx = 4.6; // son düzeltme: kapakta koyu ve kalın dış kontur (kontrast)
   const [which, mode] = (v || 'A:yazili').split(':');
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH);
   if (which === 'A') kapakA(ctx); else kapakB(ctx);
   post(ctx, 0, { kapak: true });
+  STY_EPK.contourPx = cp;
   if (mode === 'yazisiz') return;
   if (which === 'A') kapakText(ctx, [[[['ACIYA', SK.ivory]], 318], [[['GÜLÜMSEDİ', SK.gold]], 612]]);
   else kapakText(ctx, [[[['BELKİ', SK.ivory], ['HİÇ', OSTR.col]], 318], [[['OLMADI', SK.ivory]], 612]]);

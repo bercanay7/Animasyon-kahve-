@@ -216,7 +216,7 @@
     const grip = [tip[0] + Math.cos(ang) * 250, tip[1] + Math.sin(ang) * 250];
     ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(...tip); ctx.lineTo(tip[0] + Math.cos(ang) * 230, tip[1] + Math.sin(ang) * 230); ctx.stroke();
     ctx.strokeStyle = '#B88A4A'; ctx.lineWidth = 10; ctx.stroke(); ctx.restore();
-    const fH = { x: 2240, y: 1180, s: 22, dir: -1, sty: STY_EPK, lk: S2E.lkG(0), seed: 11, idle: .2, noFarArm: true, still: true,
+    const fH = { x: 2250, y: 520, s: 22, dir: -1, sty: STY_EPK, lk: S2E.lkG(0), seed: 11, idle: .2, noFarArm: true, still: true,
       p: { torso: .5, neck: 0, head: 0, handN: 'fist', mouthFlat: true }, ik: { fN: [2900, 1600, 0], fF: [2900, 1600, 0], hN: grip } };
     figure(ctx, fH);
   }, { post: POST });
@@ -355,15 +355,16 @@
     const go = (t0) => E.in2(clamp((t - t0) / 3.2));
     const obj = (x0, y0, t0, fn) => { const u = go(t0); ctx.save(); ctx.translate(x0 + u * 760, y0 + u * 30); ctx.scale(1 - .45 * u, 1 - .45 * u); fn(); ctx.restore(); };
     // beden: duvardaki çivide asılı aryballos (yağ şişesi) ve strigil (kazıyıcı): vazo resminde atletin bedeninin simgesi; altında bir çift sandalet
-    obj(1090, 520, tB, () => { ctx.strokeStyle = SK.ink; ctx.lineWidth = 4; ctx.fillStyle = SK.ink; ctx.beginPath(); ctx.arc(0, -150, 7, 0, TAU); ctx.fill();
-      ctx.beginPath(); ctx.moveTo(-4, -146); ctx.lineTo(-40, -96); ctx.moveTo(4, -146); ctx.lineTo(44, -100); ctx.stroke();
-      ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(-46, -48, 46, 44, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillRect(-58, -104, 24, 16); ctx.strokeRect(-58, -104, 24, 16);
-      ctx.strokeStyle = SK.dil; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-46, -48, 30, 28, 0, PI * 1.1, PI * 1.9); ctx.stroke();
-      ctx.strokeStyle = SK.ink; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(44, -100); ctx.lineTo(56, 20); ctx.quadraticCurveTo(60, 70, 24, 80); ctx.stroke();
+    obj(1090, 660, tB, () => { ctx.strokeStyle = SK.ink; ctx.lineWidth = 4;
+      ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(-30, 30, 50, 46, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.rect(-42, -30, 24, 16); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = SK.dil; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-30, 30, 32, 30, 0, PI * 1.1, PI * 1.9); ctx.stroke();
+      ctx.strokeStyle = SK.ink; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(40, 70); ctx.lineTo(150, 66); ctx.quadraticCurveTo(196, 62, 200, 28); ctx.stroke();
       ctx.strokeStyle = SK.clayL; ctx.lineWidth = 6; ctx.stroke();
-      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-60, 20]) { ctx.beginPath(); ctx.ellipse(dx, 236, 40, 10, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
+      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-80, 10]) { ctx.beginPath(); ctx.ellipse(dx, 100, 40, 10, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
     // mal: bağlı kese ve üç sikke (yassı, yan görünüş)
-    obj(1360, 700, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-10, -110], [12, -112], [20, -84], [70, -50], [80, 20], [40, 60], [-40, 60], [-80, 20], [-70, -50], [-20, -84]]); ctx.fill(); ctx.stroke();
+    obj(1400, 700, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-30, -120], [-6, -96], [20, -126], [22, -88], [66, -40], [84, 26], [46, 62], [-44, 60], [-82, 20], [-64, -46], [-24, -88]], true, .8); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(14,9,7,.6)'; ctx.lineWidth = 2.4; for (const [a0, b0] of [[-40, -60], [0, -64], [36, -56]]) { ctx.beginPath(); ctx.moveTo(a0 * .4, -84); ctx.quadraticCurveTo(a0, b0 + 40, a0 * 1.2, 40); ctx.stroke(); }
+      ctx.strokeStyle = SK.ink; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-26, -84); ctx.quadraticCurveTo(0, -74, 30, -84); ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = SK.gold; for (const [dx, dy] of [[96, 50], [130, 56], [112, 40]]) { ctx.beginPath(); ctx.ellipse(dx, dy, 20, 6, 0, 0, TAU); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); } });
     // ün: defne tacı (açık çelenk, iki dal; yerde yatık, baş yok)

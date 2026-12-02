@@ -259,3 +259,47 @@ Taranıp temiz bulunanlar:
 2. **İki kapağın da kontrastı** rakip medyanının altında.
 3. **"stoacılık nedir"de A renkte bir rakibe yakın** (27 birim).
 4. **168 px'te ayak** küçük ama ayak biçimi okunuyor (`ozet_tur3.jpg`). Kör okumada yeniden sorulmalı.
+
+## Son düzeltme (kapaklar, K3 kapanış)
+Yalnız `vazo/kapak.js` ve `epk.js`'teki `grabArm`'a `o.lw` (kontur kalınlığı) seçeneği eklendi; film karesi değişmedi. Kapaklar aynı adlarla, özet: `kareler/ozet_tur4.jpg` (iki kapak yarım boy + 168 + 120).
+
+### Kapak A
+- **Ayak kadrajdan çıktı.**
+- Alt sol köşede yalnız incik var; iki ucu da kadraj dışında (bilek sol kenarın, diz alt kenarın dışında). Baldır şişkinliği verildi.
+- Sağ ucu kölenin khitonunun altına giriyor (koyu sır etek kenarı, kıvrımlar): kesik uzuv okunmasın diye.
+- Efendinin tek eli inciğin üstüne kapanıyor; kol alt kenardan, bilekte altın halka.
+- Yüz ve gülümseme aynen kaldı.
+- Kontrast için zemin: yazı tarafı koyu (`#42200F`), figür tarafı açık (`#D29C70`). Rozet bu açık tonda düz.
+
+### Kapak B
+Kontur kalınlaştı (figür `contourPx` 4,6, ostrakon kenarı 6 px). Başka değişiklik yok.
+
+### Ölçümler
+
+| | ort. (yazılı / yazısız) | luma std (yazılı) | rozet ort. / std | en parlak %0,5 (yazısız) |
+|---|---|---|---|---|
+| A | 102,0 / 90,5 | 51,3 (tur 3: 44,6) | 147,2 / 3,6 | yüz (x 1258–1352, y 304–434) |
+| B | 118,4 / 111,3 | 43,2 | 98,7 / 2,4 | ostrakon (x 1054–1228, y 375–560) |
+
+- `odak.py`:
+  - A yazılı: 9 odak, 1. odak x %39 y %44 (yazı), 2./1. = 1,00.
+  - A yazısız: 1. odak x %52 y %99 (alt kenar: el, halka, khiton), 2./1. = 1,00. Merkezin kabulüne uygun: belirginlikte ilk durak el ve halka, parlaklıkta yüz.
+  - B: 3 odak, 1. odak x %99 y %43 (ostrakonun sağ ucu, kalın konturla), 2./1. = 0,74–0,76.
+  - Rozet payı ikisinde de %0.
+- Rakip akış ("epiktetos kimdir", 8 rakip):
+
+| Kapak | parlaklık biz / medyan | kontrast biz / medyan | doygunluk biz / medyan | aynı tonda (turuncu) rakip | en yakın renk |
+|---|---|---|---|---|---|
+| A | 40 / 29 (+11) | **19 / 26 (−6; tur 3: 17)** | %59 / %32 | 3 | 58 |
+| B | 46 / 29 (+17) | 16 / 26 (−10; tur 3: 15) | %51 / %32 | 3 | 47 |
+
+  Parlaklık rakiplerin üstünde kaldı.
+
+### Simge taraması (tam boy)
+- Tek el + incik: ilk denemede kol ve yuvarlak elin ucu yukarı bakıyordu ("direkte yumruk", fallik okunabilir). El, inciğin üstüne kapanacak biçimde yatırıldı.
+- Düz incik şeridi tam boyda bacak okunuyor: baldır şişkinliği ve khiton kenarı var. **168 px'te ise alt kenarda ince bir şerit + el; "sopa tutan el" okuması tamamen kalkmadı** (açık).
+- Hale, pranga, haç, kan, karikatür: yok. Halka efendinin kolunda; kölenin bileği kadrajda değil.
+
+### Açık kalanlar
+1. **Kapak A, 168 px:** el + incik küçük ve kesin okunmuyor. Vaat ("acı") büyük boyda taşınıyor, küçük boyda yalnız yazı ve gülümsemeyle taşınıyor.
+2. **Kapak B'nin kontrastı** medyanın 10 altında. Koyu "HİÇ"in okunması için yazı arkası orta tonda tutuldu; kontrast bunun bedeli.
