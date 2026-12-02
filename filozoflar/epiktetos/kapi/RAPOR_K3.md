@@ -182,3 +182,80 @@ Taranıp temiz bulunanlar:
 2. Ostrakon tam boyda vazo kırığı okunuyor; 168 px'te "siyah levha" olarak da okunabilir.
 3. C'de kandil küçük; sıcak odak zayıf. Kandil büyütülebilir.
 4. Açık zeminde kırmızı figür, gerçek vazodan çok "beyaz zeminli" bir ara dil oldu. Seri kimliği açısından kararı yönetmen verir.
+
+## Tur 3 (kapaklar)
+Film karelerine (D ve ötekiler) dokunulmadı. Yalnız `vazo/kapak.js` değişti, `lib/figure.js`'e de tek bir ek yapıldı: `p.mouthW` yalnız ağız çizgisini kalınlaştırır; filmde kullanılmıyor. Kapak dosyaları aynı adlarla yeniden yazıldı. Yeni küçültmeler: `kapak_A/B_246.jpg`, `kapak_A/B_120.jpg`. Özet: `kareler/ozet_tur3.jpg` (iki kapak yarım boy + 168, 120 ve 246 gerçek boyda).
+
+### Kapak A: yapılanlar
+1. **Ayak:** bacak 60 px yukarı (bilek y 880 → 820). Ayak bilekte belirgin bir açıyla aşağı-sola kırılıyor; topuk, taban, dört parmak çizgisi ve bilek kemiği kadrajın içinde. Kol artık sağ alttan geliyor, ayağın önünü kapatmıyor.
+2. **Tek el** bileğin hemen üstünden inciği kavrayıp büküyor. İki yumruk kalktı.
+3. **Altın halka** kavrayan kolda, vurgu rengi GÜLÜMSEDİ ile aynı (`#E2B04F`).
+4. **Ağız** çizgisi 1,7 kat kalın (`p.mouthW`). İlk denemede 2 kat bıyık gibi koyu bir leke okundu; 1,7'de kaldı.
+   - Yanak kıvrımı: tur 2'de sırıtış okunduğu için çene/yanak çizgisi (`jaw`) kaldırılmıştı; yeniden eklenmedi.
+   - Göz büyütülmedi: küçük, koyu bebek; göz akı yok.
+
+### Kapak B: yapılanlar
+1. **Ostrakon pişmiş toprak** (`#E39C64` yüz, açık kil kırık kenarı, koyu kesit). Harfler koyu kazıma (`#3A1A0C`). Üst kenarda dış yüzden kalan siyah sırlı meander şeridi, vazo kırığı olduğunu gösteriyor. **HİÇ aynı koyu renkte.** Okunsun diye yazının arkası orta terrakotta; fildişi BELKİ/OLMADI da okunuyor.
+2. **Kırık çizgisi:** ostrakonun sol kenarından çıkıyor, dişli bir hatla kölenin inciğinin üstünden geçip döşemeye iniyor (koyu çizgi + hafif açık kenar).
+3. **Arkadaki sahne netleşti:** üstteki kahverengi örtü sağda .55'ten .36'ya indi; figür, eller ve halka okunuyor.
+4. **Baş ile yazı arası:** sahne 260 px sağa kaydırıldı. Kölenin başı x ≈ 1230'da, "HİÇ"in Ç'si x ≈ 930'da bitiyor: ≈ 300 px (≥ 30).
+- Rozet bölgesi döşeme renginde düz.
+- Kod hatası düzeltmesi: iki satırda araya eklenen yorum, arkasındaki kodu yutmuştu. Biri ostrakonun kırpma bölgesini kapatan `restore`, öteki rozet gradyanıydı. Rozet bu yüzden boyanmıyordu; düzeltildi ve ölçüldü.
+
+### Ölçümler
+- **Ortalama parlaklık** (Rec.709 luma 0–255):
+
+| | yazılı | yazısız | rozet bölgesi ort. / std |
+|---|---|---|---|
+| A | 101,4 | 90,9 | 131,4 / 3,3 (düz) |
+| B | 119,0 | 111,9 | 98,7 / 2,4 (düz) |
+
+- **En parlak %0,5** (yazısız):
+  - A: tümüyle yüzde (x 1256–1353, y 303–438; eşik 174). Halka eşiğin altında.
+  - B: ostrakonun sol yarısı (x 1052–1227, y 375–561).
+- **Odak haritası** (`araclar/kapak/odak.py`, spektral belirginlik):
+
+| Kapak | odak sayısı | 1. odak | 2./1. |
+|---|---|---|---|
+| A yazılı | 10 | x %39 y %46 (yazı) | 1,00 |
+| A yazısız | 5 | x %38 y %88 (kavrayan el + altın halka) | 1,00; ikincisi saç/başın arkası |
+| B yazılı | 3 | x %70 y %40 (ostrakon) | 0,72 |
+| B yazısız | 3 | x %71 y %42 (ostrakon) | 0,78 |
+
+  - Rozet payı ikisinde de %0.
+  - **A'da bulgu:** parlaklık odağı yüz, ama belirginlik odağı el + halka ile koyu saç kütlesi; ikisi eşit. Göz önce eli ve halkayı bulabilir. Bu "A, B'yi etkiliyor" biçimine uygun, ama yüz tek odak değil. Seçenek: saçın açık zemine karşı kontrastını yumuşatmak, ya da halkayı küçültmek.
+  - **B:** tek odak ostrakon (≥ %60 kuralıyla 3 tepe, en güçlüsü açık ara).
+- **Rakip akış** (`araclar/kapak/rakip_akis.py`, 8 rakip; aracın kendi ölçeği; çıktılar scratchpad'de, depoya girmedi):
+
+| Arama | Kapak | parlaklık biz / rakip med. | kontrast biz / med. | doygunluk biz / med. | baskın ton | aynı tonda rakip | ortalama renge en yakın rakip |
+|---|---|---|---|---|---|---|---|
+| "epiktetos kimdir" | A | 40 / 29 (+10) | 17 / 26 (−9) | %60 / %32 (+28) | turuncu | 3 | 61 birim |
+| "epiktetos kimdir" | B | 47 / 29 (+17) | 15 / 26 (−10) | %51 / %32 (+19) | turuncu | 3 | 46 birim |
+| "stoacılık nedir" | A | 40 / 29 (+11) | 17 / 26 (−9) | %60 / %40 (+20) | turuncu | 2 | **27 birim (< 30: renkte ayrışmıyor)** |
+
+  - "epiktetos kimdir" rakipleri: altısı mermer büst ya da beyaz sakallı yaşlı adam (koyu zemin), biri çizgi film bilge, biri gravür. **Büst ya da yaşlı yüz göstermeyen tek kapak bizimki.** Yazı kalıbı rakiplerle aynı aile (sarı/turuncu Bebas, "İYİ YAŞAMA SANATI", "KAYBEDEN OLUN").
+  - **Kontrast iki kapakta da medyanın 9–10 altında:** terrakotta zemin üstünde terrakotta figür, düşük kontrast. Akışta sakin ama silik görünebilir.
+  - "stoacılık nedir"de A'nın ortalama rengi bir rakibe 27 birim (kırmızı-turuncu kapak): renk olarak ayrışmıyor.
+- Kare başına çizim (kapak, mb=1): 0,12–0,17 sn.
+
+### Tur 3 simge taraması (son kareler tam boyda)
+| Bulgu | Nerede | Düzeltme |
+|---|---|---|
+| Bacak + yatay ayak tek kütük: **timsah ağzı / balık başı** | A, ara deneme | Ayak bilekte aşağı kırıldı; bilek kemiği ve parmak çizgileri |
+| Ağız çizgisi 2 kat kalın: **bıyık** okunuyordu | A, ara deneme | 1,7 kat |
+| Ostrakon başta sol üst köşeye fırladı (dönüşüm sırası hatası) | B, ara deneme | Düzeltildi |
+| Rozet köşesinde duvar/döşeme çizgisi (kırpma bölgesi açık kalmıştı) | B | `restore` düzeltildi, rozet düz |
+
+Taranıp temiz bulunanlar:
+- Ostrakon yatay, düzensiz ve asimetrik; **mezar taşı ya da kalkan değil**.
+- Kırık çizgisi ince ve dişli; **yıldırım ya da ok değil**: ucu yok, ostrakona bağlı.
+- Pranga yok: halka efendinin kolunda, kölenin bileğinden ayrı.
+- Hale yok: kapak A'da ışık yalnız yüzün üstünde.
+- Sopa/silah okunmuyor: tek el, ayağı görünen bir bacağı kavrıyor.
+- Karikatür yok: göz küçük ve koyu, saç düz.
+
+### Tur 3'ten sonra açık kalanlar
+1. **Kapak A'nın belirginlik odağı** el + halka ile saç (yüz değil). Parlaklıkta yüz önde.
+2. **İki kapağın da kontrastı** rakip medyanının altında.
+3. **"stoacılık nedir"de A renkte bir rakibe yakın** (27 birim).
+4. **168 px'te ayak** küçük ama ayak biçimi okunuyor (`ozet_tur3.jpg`). Kör okumada yeniden sorulmalı.

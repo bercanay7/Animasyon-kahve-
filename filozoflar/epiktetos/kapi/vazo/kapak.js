@@ -20,7 +20,7 @@ function kapakGround(ctx) {
 }
 // rozet köşesi: zemin rengiyle düz (figürün omzu oraya taşarsa zemine erir)
 function rozetFlat(ctx, col = '192,138,96') {
-  const g = ctx.createRadialGradient(1660, 1060, 140, 1660, 1060, 520); g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(.6, `rgba(${col},.95)`); g.addColorStop(1, `rgba(${col},0)`);
+  const g = ctx.createRadialGradient(1660, 1060, 0, 1660, 1060, 560); g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(.62, `rgba(${col},1)`); g.addColorStop(1, `rgba(${col},0)`);
   ctx.fillStyle = g; ctx.fillRect(1000, 520, 920, 560);
 }
 // alt kenar: kölenin inciği (yatay, kadrajın altına taşar) ve onu kavrayan iki el; kollar sol alt köşeden, efendi kadraj dışında
@@ -38,7 +38,7 @@ function kapakLeg(ctx) { // kölenin bacağı (tur 3): diz kadrajın altında, i
 }
 function kapakHands(ctx) { // tur 3: tek el, bileğin hemen üstünden kavrayıp büker; kol kadrajın altından (efendi kadraj dışında), koyu tonda; bilekte altın halka
   const tE = 'rgba(70,34,20,.5)';
-  const a = grabArm(ctx, [420, 1470], [640, 872], 26, { wr: -.55, bend: 1, hs: .74, tint: tE });
+  const a = grabArm(ctx, [760, 1520], [620, 880], 26, { wr: .35, bend: -1, hs: .74, tint: tE }); // kol sağ alttan: ayağın önünü kapatmaz
   bracelet(ctx, a.el, a.wr, 26);
 }
 function kapakA(ctx) {
@@ -56,7 +56,7 @@ function kapakA(ctx) {
   window.KAPAK_YUZ = hp;
 }
 // ostrakon: siyah sırlı yüz, kırık kenarında kil kesit, harfler kazınmış (kilin rengi). Biçim: asimetrik, kenarları düz kırık; yuvarlak tepe (mezar taşı) ve simetrik oval (kalkan) yok.
-const OSTR = { col: '#3A1A0C', face: '#C9703F' }; // tur 3: pişmiş toprak yüz, koyu kazıma harf (siyah levha okunmasın); HİÇ bu koyu renk
+const OSTR = { col: '#3A1A0C', face: '#E39C64' }; // tur 3: pişmiş toprak yüz, koyu kazıma harf (siyah levha okunmasın); HİÇ bu koyu renk
 function ostrakon(ctx, cx, cy, ang) {
   // düzensiz, dişli kırık kenar (tabela/plaka okunmasın); üst kenarda vazonun kendi süsünden kalan meander parçası (vazo kırığı olduğu okunsun)
   const P = [[-430, -50], [-350, -150], [-250, -138], [-150, -196], [-20, -170], [120, -205], [250, -168], [330, -190], [420, -96], [380, -10], [440, 70], [300, 150], [170, 128], [40, 176], [-110, 150], [-250, 168], [-330, 100], [-400, 72]];
@@ -68,7 +68,7 @@ function ostrakon(ctx, cx, cy, ang) {
   // sırda hafif yanal parlama (düz, halka değil)
   const g = ctx.createLinearGradient(-400, -170, 300, 170); g.addColorStop(0, 'rgba(255,230,200,.14)'); g.addColorStop(.5, 'rgba(255,230,200,0)'); ctx.fillStyle = g; ctx.fill();
   ctx.lineWidth = 3; ctx.strokeStyle = SK.ink; ctx.beginPath(); poly(ctx, P); ctx.stroke();
-  ctx.save(); ctx.beginPath(); poly(ctx, P.map(([x, y]) => [x * .965, y * .93 - 4])); ctx.clip(); ctx.fillStyle = '#1E1410'; ctx.fillRect(-440, -215, 900, 60); meander(ctx, -440, 460, -182, 26, 'rgba(201,112,63,.85)'); // dış yüzden kalan siyah sırlı süs şeridi ctx.restore();
+  ctx.save(); ctx.beginPath(); poly(ctx, P.map(([x, y]) => [x * .965, y * .93 - 4])); ctx.clip(); ctx.fillStyle = '#1E1410'; ctx.fillRect(-440, -215, 900, 60); meander(ctx, -440, 460, -182, 26, 'rgba(201,112,63,.85)'); ctx.restore(); // dış yüzden kalan siyah sırlı süs şeridi
   // Suda: ὑπὸ ῥεύματος ('akıntı / romatizma yüzünden'): büyük harf, sırrın içine kazınmış (kil görünür)
   dipinto(ctx, 'ΥΠΟ', -290, -112, 86, { col: OSTR.col, align: 'left', p: 1, w: .085, ls: .3, seed: 3 });
   dipinto(ctx, 'ΡΕΥΜΑΤΟΣ', -340, 8, 86, { col: OSTR.col, align: 'left', p: 1, w: .085, ls: .25, seed: 4 });
@@ -82,7 +82,8 @@ function kapakB(ctx) {
   const T = ctx.getTransform(), toS = q => { const p = T.transformPoint(new DOMPoint(q[0], q[1])); return [p.x, p.y]; };
   const ank = toS(R.ank), kn = toS(R.knee);
   baseView(ctx);
-  const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(120,66,40,.88)'); g.addColorStop(.4, 'rgba(120,70,44,.5)'); g.addColorStop(1, 'rgba(110,62,40,.18)');
+  const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(158,98,64,.94)'); g.addColorStop(.44, 'rgba(158,98,64,.9)'); g.addColorStop(.52, 'rgba(120,70,44,.32)'); g.addColorStop(1, 'rgba(110,62,40,.36)');
+  // yazının arkası orta terrakotta (fildişi BELKİ/OLMADI ve koyu HİÇ ikisi de okunur); sahne net, yalnız tonu kısık: tek odak ostrakon
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // kırık çizgisi: ostrakonun sol kenarından çıkar, bacağın (inciğin) üstünden geçerek sahneyi böler ("kırık" vaadi görüntüde)
   const sh = lerp2(ank, kn, .55), start = [1090, 470], r = rng(9), pts = [start];
@@ -90,11 +91,11 @@ function kapakB(ctx) {
   const jag = (a, b, n) => { for (let i = 1; i <= n; i++) { const q = lerp2(a, b, i / n); pts.push(i === n ? b : [q[0] + (r() - .5) * 30, q[1] + (r() - .5) * 22]); } };
   jag(start, sh, 6); jag(sh, end, 4); // kırık kesin olarak inciğin üstünden geçer
   ctx.save(); ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(240,215,180,.75)'; ctx.lineWidth = 9; ctx.beginPath(); poly(ctx, pts.map(([x, y]) => [x + 3, y + 3]), false); ctx.stroke();
+  ctx.strokeStyle = 'rgba(240,215,180,.4)'; ctx.lineWidth = 8; ctx.beginPath(); poly(ctx, pts.map(([x, y]) => [x + 3, y + 3]), false); ctx.stroke();
   ctx.strokeStyle = '#2A140A'; ctx.lineWidth = 6; ctx.beginPath(); poly(ctx, pts, false); ctx.stroke();
   ctx.restore();
   ostrakon(ctx, 1480, 470, -.12);
-  rozetFlat(ctx, '120,70,46');
+  rozetFlat(ctx, '148,102,68'); // döşemenin rengi
   window.KAPAK_B_KIRIK = { ank, kn, sh };
 }
 function renderKapak(ctx, v) {

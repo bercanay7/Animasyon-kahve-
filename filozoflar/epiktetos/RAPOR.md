@@ -104,3 +104,32 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu: plan tablosu, ölçümler, 
 - **Tur 2'de yakalanan simgeler** (set sahibi, tam boyda yeniden bakıldı): kapak A ara denemesinde düz silindir + iki yumruk = sopa/silah; bacak kölenin gövdesinden çıkıp kol sanılıyordu; yukarı bakan ayak boynuz/başparmak; geniş gülümseme sırıtış; altın halka ikinci odak; ostrakonun ilk hâli tabela; efendinin gölgesi koyu daire. Hale, mezar taşı, kalkan, pranga, haç, kan, karikatür: yok.
 - **Başkanın bakışı (özet kare, B2):** kapak A'nın alt kenarı küçük boyda "kütük/sopa tutan eller" olarak da okunabiliyor: Fable K4 kör okumasına soru olarak girer. B2'de iki figürde kırmızı saç bandı kaldı (yazan genç, sakallı öğrenci): gövdede kaldırılacak (tur 1'deki kan çizgisi bulgusuyla tutarlılık).
 - **Açık:** ostrakon 168 px'te "siyah levha" da okunabilir; C'de kandil küçük; açık zeminle kırmızı figür beyaz zemine yakın bir ara dil oldu (seri kimliği kararı merkezde); D render 0,68 sn/kare/işçi (sınır 1,2).
+
+### K3 tur 3: kapaklar (2 Aralık)
+Ayrıntı ve ölçümler `kapi/RAPOR_K3.md` "Tur 3"te, özet görseli `kapi/kareler/ozet_tur3.jpg`.
+- **Kapak A:**
+  - Bacak 60 px yukarı alındı, ayak kadrajın içinde.
+  - İki yumruğun yerine tek el geldi, altın halka o kolda.
+  - Ağız çizgisi 1,7 kat kalın: 2 katta bıyık gibi okunuyordu.
+- **Kapak B:**
+  - Ostrakon pişmiş toprak renginde, harfler koyu kazıma.
+  - Kırık çizgisi ostrakondan çıkıp inciğin üstünden geçiyor.
+  - Sahne 260 px sağa kaydı, başla "Ç" arası ≈ 300 px.
+  - Rozet bölgesi düz.
+- **Odak:** B'de tek odak ostrakon. A'da en parlak bölge yüz, ama belirginlik haritasında ilk durak el ve halka, ikincisi saç (oran 1,00).
+- **Rakip akış ("epiktetos kimdir", 8 rakip):**
+
+| | Biz | Rakip medyanı |
+|---|---|---|
+| Parlaklık, A / B | 40 / 47 | 29 |
+| Kontrast, A / B | 17 / 15 | 26 |
+| Doygunluk, A / B | %60 / %51 | %32 |
+
+  - Bu aramada büst ya da yaşlı yüz göstermeyen tek kapak bizimki.
+  - "stoacılık nedir" aramasında A bir rakibe renkte çok yakın (27 birim < 30).
+- **Başkanın bakışı (özet kare):**
+  - **B:** Tutuyor. Kırık çizgisi ve ostrakon küçük boyda okunuyor. "HİÇ" koyu kahve; vurgu olarak zayıf ama okunuyor.
+  - **A:** Yüz ve gülümseme okunuyor. Alt kenardaki bacak ve ayak 168 px'te hâlâ belirsiz, bir alet ya da toynak gibi duruyor.
+  - **Öneri (merkezin kararına):** A'da bacağı kadrajdan çıkar. Yalnız el, altın halka ve elin kavradığı inciğin kısa bir parçası kalsın; ayak hiç girmesin. Bacak, inciği kavrayan elle ima edilir. "A, B'yi etkiliyor" biçimi el ve yüzle kurulur.
+  - Kontrast iki kapakta da rakiplerin altında. Öneri: figür konturunu kapakta koyulaştır, zemin ile figür arasında bir ton ayrımı bırak.
+- Simge taraması temiz. Ara denemelerde "timsah ağzı" (bacak ve ayak) ile "bıyık" (kalın ağız) okunmuş, ikisi de düzeltilmişti.
