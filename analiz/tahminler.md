@@ -100,7 +100,7 @@ Yeni değişken: senaryodan önce kanca araştırması (`stanford/arastirma/`). 
 - **Ara işaret (Dorian, 48. saat, 30 Kasım):** 3,9 B gösterim (son dört videonun en yükseği), ama önerilen kaynaklarının ilk beşinde kanalın videosu yok (ilgisiz eğlence videoları); ek gösterim ana sayfadan (%64), TO %1,5. Şeridin izi henüz yok; Ş1'in sınavı Gılgamış ve Frankenstein.
 - **Tahmin Ş2:** kanal genelinde bitiş ekranı payı (son 28 gün) 13 Aralık'ta %0,1'in üstünde, ≥ %0,5.
 - **Tutmazsa:** ana şüpheli yapı değil, kapak ve başlığın ana sayfadaki rekabeti (marka analizi, `2026-11-27-marka-analizi-prompt.md`). Lale (şerit dışı, 10 Ara) karşılaştırma için kullanılır.
-- **Takvim değişikliği (3 Aralık):** Lale tampona alındı; 10 Aralık'ta Sokrates çıkıyor. Sokrates mit şeridinin dışında ama yeni bir şeridin (filozoflar) ilk bölümü; karşılaştırma ölçüsü olarak Lale'nin yerini o alır. Ş1 ve Ş2 değişmez.
+- **Takvim değişikliği (3 Aralık):** Lale tampona alındı; 10 Aralık'ta Sokrates çıkıyor. Sokrates mit şeridinin dışında ama yeni bir şeridin (filozoflar) ilk bölümü; karşılaştırma ölçüsü olarak Lale'nin yerini o alır. Ş1 ve Ş2 değişmez. Aynı gün seri içinde üç günlük aralığa geçildi (Epiktetos 13, Seneca 16, Marcus 19, Aristoteles 22 Aralık): bölümlerin 7. gün pencereleri birbirine biner, kanal medyanıyla karşılaştırmada not edilir.
 
 ## Dikey Shorts deneyi (Narkissos; 23 Kasım yazıldı, yayından önce)
 - **Ne değişti:** yatay filmden kırpma yerine plan başına dikey mercekle yeniden çizim (figür kadrajı dolduruyor, keskin); ilk karede yazılı ve sesli kişisel soru + telefon camında hareket; üstte künye bandı yok; altyazı ortada, sağ sütun boş; 24,5 sn.

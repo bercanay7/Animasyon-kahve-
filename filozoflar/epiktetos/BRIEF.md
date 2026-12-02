@@ -4,13 +4,13 @@
 
 ## Karar verilmiş olanlar
 - **Seri:** "Filozofların bedeli" ("Düşüncen sana neye mal olur?"), 2. bölüm. Sokrates bölümü Epiktetos'u bitişte ekti (F17: *Encheiridion* Sokrates'in sözleriyle biter). Bu bölüm o köprüden açılabilir, zorunlu değil.
-- **Yayın:** **14 Aralık 2026 pazartesi**, 18:00 (3 Aralık: seri öne çekildi; önce 30 Aralık). **K4 en geç 12 Aralık.**
+- **Yayın:** **13 Aralık 2026 pazar**, 18:00 (3 Aralık: seri öne çekildi, önce 30 Aralık; aynı gün üç günlük aralık, önce 14 Aralık). **K4 en geç 11 Aralık.**
 - **Bedel anı:** köle Epiktetos; efendisi bacağını büker. "Kıracaksın." Kırılınca: "Söylemiştim, kıracaksın." Tepki: öfkesiz bir cümle.
 - **Tanıdık kapı (düzeltilmiş ölçüm, 3 Aralık):** "epiktetos kimdir" ilk 10 medyanı 13 B, son 12 ay medyanı 53 B (yer var); "stoacılık nedir" 64 B / 100 B. Düz "stoacılık" ve "epiktetos" aramalarının ilk 10'u kısmen tek kanal rafı (Stoacı Filozof): talep aracı uyarıyor, okumayı niyetli aramayla yap.
 - **Kaynaklar (kamu malı; satır numarasıyla depoya):** Arrianos, *Söylevler* (Oldfather, Loeb 1925–28) ve *Encheiridion*; Aulus Gellius II.18 (köleliği); Origenes, *Kelsos'a Karşı* VII.53 (bacak anekdotu, Kelsos'tan aktarma); Simplikios'un *Encheiridion* şerhi ("küçüklüğünden topal") ve Suda ε 2424 ("romatizma yüzünden"; K1'de video sohbetinin düzeltmesi). Efendisi Epaphroditos: Nero'nun azatlısı (*Söylevler* I.19.21 ve başka yerler; Suetonius, *Nero* 49).
 - **Okuyucu adayı:** iki anlatı yan yana: Kelsos'un aktardığı "kıracaksın" sahnesi ile Simplikios'un "hastalıktan topaldı" notu. Hangi bacak hikâyesi doğru? Bu, Sokrates'teki "Platon orada değildi" sahnesinin akrabası: hikâyeyi kim, neden anlatıyor? (Bir öneri; kendi okumanı kur.)
 - **Üslup:** seri motoru `filozoflar/sokrates/lib/` (vazo, `film.js`, `sahne/`, `sok.js` ve Sokrates'te eklenen figür yetenekleri: `HAIR_BALD`, `snub`, `hairCol`, `preArm`, `earHidden`, `S2.baby`, `S3.foreHand`, `kylix`, `lapDrape`…). Kendi klasörüne kopyala. Vazo seri kimliği; Epiktetos Roma çağında yaşadı ama Yunanca konuşan bir Stoacı: vazo kalır. Roma sarayı sahneleri (Nero'nun çevresi) için palet ya da zemin farkı üslup kapısında önerilebilir.
-- **Bitiş ekranı:** sıradaki bölüm Seneca (18 Aralık cuma). Köprü kaynakta: Epiktetos'un efendisi Epaphroditos, Seneca'nın ölümünü emreden Nero'nun azatlısı ve Nero'nun ölümünde yanındaki adam (Suetonius, *Nero* 49). Seneca adı filmin içinde önceden ekilir (Sokrates dersi: bitişte yeni ad düşürür).
+- **Bitiş ekranı:** sıradaki bölüm Seneca (16 Aralık çarşamba). Köprü kaynakta: Epiktetos'un efendisi Epaphroditos, Seneca'nın ölümünü emreden Nero'nun azatlısı ve Nero'nun ölümünde yanındaki adam (Suetonius, *Nero* 49). Seneca adı filmin içinde önceden ekilir (Sokrates dersi: bitişte yeni ad düşürür).
 
 ## Sokrates'ten devralınan dersler (zorunlu)
 - Kredi onayında etiketli karakter sayısı. `tts`'te tırnak yok, konuşan sözden önce adıyla.
