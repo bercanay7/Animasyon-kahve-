@@ -638,7 +638,7 @@ function drawHead(G, f, J, det) {
     if (!rf || !lk.beard) { // siyah sakallı kırmızı figürde ağız ve sakal yukarıda boyandı (sakalsız kırmızı figürde ağız kazıma çizgi)
     // ağız: gülümsedikçe köşe yanağa doğru yükselir ve çizgi kalınlaşır; yanakta gülme çizgisi
     if (p.mouthFlat) det(c => { c.moveTo(5.75, -3.92); c.lineTo(4.55, -3.86); }, .28 * FW); // Narkissos tur 3: nötr ağız (düz, kısa; köşe kalkmaz, 'mest' okunmasın)
-    else det(c => { c.moveTo(5.75, -3.9); c.quadraticCurveTo(4.9, -3.6 - sm * .1, 4.0 - sm * .15, -4.1 - sm * .55); }, (.3 + clamp(sm / 2) * .14) * FW);
+    else det(c => { c.moveTo(5.75, -3.9); c.quadraticCurveTo(4.9, -3.6 - sm * .1, 4.0 - sm * .15, -4.1 - sm * .55); }, (.3 + clamp(sm / 2) * .14) * FW * (p.mouthW || 1)); // Epiktetos kapak tur 3: p.mouthW yalnız ağız çizgisini kalınlaştırır
     if (p.mouthOpen && lk.efeb) { const mo = p.mouthOpen; G.cut(c => { c.moveTo(6.5, -4.25); c.quadraticCurveTo(5.2, -4.1, 4.3, -3.85); c.quadraticCurveTo(5.0, -3.3 - mo * .7, 6.5, -3.15 - mo * .55); c.closePath(); }, .3, true); } // tur 2: irkilmede açık ağız profilde görünür boşluk
     else if (p.mouthOpen) G.cut(c => { c.moveTo(5.8, -3.95); c.quadraticCurveTo(5.0, -3.2 - p.mouthOpen * .6, 4.6, -3.7); c.closePath(); }, .3, true);
     // sakal ve saç kazımaları
