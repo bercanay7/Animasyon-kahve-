@@ -15,6 +15,20 @@ Bu dosya K1'in (paketleme + iskelet) ayrıntısıdır; kapı özeti `RAPOR.md`'d
 - **Rahatsız eden:** "Yazı ile eylem çelişkisi". Seçeneğin metni: *Köleliği doğal sayan metin ile kölelerini azat eden vasiyet aynı elden.*
 - Kendi cümlesini yazmadı; dış kaynak yok. Sonuç: **tahmin tutmadı** (merkeze bildirildi; günlüğü merkez yazar).
 
+### 1b'. Kullanıcının getirdiği gerekçe (dış kaynak: Gemini, 3 Aralık gecesi; ekran görüntüleri, okuma kullanıcınındır)
+- **Göz:** ibre "Kaçan Aristoteles"e; "Azat edilen köleler" güçlü ikinci; "ya da ikisini birleştiren kendi cümlen".
+- **Neden kaçan:** siyah-beyaz ahlakçılıktan, klişe kahramanlıktan ve "ölümüne ilke" romantizminden hoşlanmıyor. Sokrates'in kalıp ölmesi bir duruşsa, Aristoteles'in "ikinci kez" diyerek gitmesi pragmatizm ile hayatta kalma içgüdüsünün rasyonel birleşimi. Kendi ilkeleriyle çelişen ya da sınırlarını kabul eden insanın gri alanı daha gerçek.
+- **Neden kitaplar değil:** mahzen ve Sulla bir arşiv tesadüfü; ilgisi metinlerin kaderinde değil, karar veren öznenin psikolojik ve ahlaki kırılma anında.
+- **Rahatsız eden:** düşünce ile pratik arasındaki makas (Seneca'daki gibi). Köleliği felsefi olarak meşrulaştıran sistem kurucu ile vasiyetinde teoriyi pratikte bırakan insan. **"İkiyüzlülük mü, yoksa teorinin gerçek hayat karşısındaki çaresizliği mi?"** Sistem kurucunun kendi soğuk mantığına insani bir refleksle yenilmesi: sevdiği türden bir ironi.
+- **Neden uydurma söz değil:** güldürür, ciddiye almaz (popüler kültürün felsefeyi yüzeyselleştirmesine zaten aşina).
+- **Neden "kaçış neyi kurtardı" değil:** kaçtıktan bir yıl sonra ölmek trajik bir ironi olsa da ölümden kaçmak için rasyonel bir hamle rahatsız edici değil, anlaşılır bir refleks.
+
+**Plana etkisi (başkanın kararı):**
+1. **Açık hüküm cümlesi kullanıcınınki:** "İkiyüzlülük mü, teorinin hayat karşısındaki çaresizliği mi?" Film bunu sormaz, iki ucunu olayla gösterir (vasiyet ↔ *Politika*); hüküm izleyicide kalır.
+2. **Kaçış romantize edilmez, ironiye de çevrilmez:** "bir yıl sonra yine öldü" olgu olarak G'de kalır ama bedel cümlesinin yükü olmaz. Kurye "ben" 2 yeniden yazıldı (§8). Sokrates'in kalışı da yüceltilmez: iki duruş yan yana.
+3. **Kitapların yolculuğu anlatımdan çıktı** (kullanıcı açıkça reddetti); en çok açıklamada bir not.
+4. *Politika* VII kıvrımı korunur, çünkü tam kullanıcının sorusunun içine düşüyor: teorinin kendisi de bir yerde çatlamıştı. Doğrulanmazsa çıkar.
+
 ### 1c. Başkanın zenginleştirmesi ve sınaması
 Kullanıcının iki seçimi tek bir okumada birleşiyor: **Aristoteles'i iki yazısı ele veriyor.**
 1. **Suçlayan yazı:** kaçışının sebebi kendi kalemi. Ölen dostu Hermias için yazdığı "Erdeme" ilahisi, yirmi yıl sonra *asebeia* suçlamasının dayanağı olur (Diogenes V.5–8). Sokrates hiç yazmadı ve yaptığı yüzünden öldü; Aristoteles'i yazdığı suçladı ve o gitti.
@@ -143,7 +157,7 @@ Seride kullanılan biçimler: Sokrates A kişi + büyütülmüş nesne, B anlat�
 "Sokrates hiç yazmadı ve kaldı; Aristoteles'i kendi yazdığı bir şiir kaçırdı, son yazısı da kendi kitabıyla çelişti."
 
 ## 8. Bedel ve tepki cümleleri (senaryoda işaretlenecek)
-- **Bedel:** D05 (taslak): "Aristoteles okulunu öğrencisine, kitaplarını raflarına, şehrini rahibe bıraktı ve Khalkis'e gitti." · kurye "ben" 2, D06: "Ben bu kaçışta korkaklık görmüyorum; ama bedelsiz de görmüyorum: bir yıl sonra o da öldü, sürgünde."
+- **Bedel:** D05 (taslak): "Aristoteles okulunu öğrencisine, kitaplarını raflarına, şehrini rahibe bıraktı ve Khalkis'e gitti." · kurye "ben" 2, D06 (kullanıcının gerekçesinden sonra yeniden): "Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık; ölmeyi bir ilke saymayan bir adamın hesabını görüyorum." Bedel olgu olarak: okul, şehir, kitaplar geride; sürgün.
 - **Tepki:** D07–D08: Aelianus'un aktardığı söz (tırnaksız, konuşan sözden önce adıyla: "Aelianus'a göre bir mektubunda şöyle yazdı: Atinalıların felsefeye karşı ikinci kez suç işlemesine izin vermeyeceğim."); ve E bölümü: kalan zamanı bir vasiyet yazarak kullanması.
 
 ## 9. Adıyla anılan kişiler (≤ 7)
