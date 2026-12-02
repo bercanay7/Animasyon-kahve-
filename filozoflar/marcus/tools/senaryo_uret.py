@@ -83,8 +83,7 @@ b('D', D, 'Marcus askerlerini toplayıp onlara yazdığı bir konuşmayı okuyor
   'DIO 72.23.3 "συνεκάλεσεν αὐτοὺς καὶ ἀνέγνω τοιάδε" (dio 00571–00573). Konuşmanın sözcükleri tarihçinin: tek işaret burada (Fable Ö4).')
 b('D', D, 'Bu konuşmada Marcus\'un korktuğu tek bir şey var: en sevdiği dostunun kendini öldürmesi, ya da birinin onu öldürmesi.',
   'DIO 72.24.2 "ὑπὸ τοῦ φιλτάτου"; 72.26.1 (dio 00598–00600, 00650–00662).')
-b('D', D, 'Çünkü o zaman Marcus, hiçbir insanın kazanmadığı bir ödülü kaybedecek.', 'DIO 72.26.1–2 (Fable Ö4: zamir).')
-b('D', D, 'Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.', 'DIO 72.26.2 "ἀδικήσαντα ἄνθρωπον ἀφεῖναι, πρὸς φιλίαν ὑπερβάντα φίλον μεῖναι" (dio 00662–00666).', 'T cevap (D3) / ÖDÜL')
+b('D', D, 'Çünkü o zaman en büyük ödülünü kaybedecek: kendisine haksızlık edeni affetmeyi.', 'DIO 72.26.1–2 "ἀδικήσαντα ἄνθρωπον ἀφεῖναι". Kullanıcının notu (3 Aralık): ödül romantizmi; D08 çıktı, söz Dio\'nun konuşmasında tek cümle (D05 işaretli).', 'T cevap (D3) / ÖDÜL')
 
 E = 'Okunmayan mektuplar'
 b('E', E, 'Kısa süre sonra bir haber geliyor.', 'DIO 72.27.2 (Fable E5: "üç ay altı gün" isyanın toplam süresi).')
@@ -99,10 +98,8 @@ b('E', E, 'Sonra isyancılardan birinin sandıklarında bulunan bütün yazılar
 b('E', E, 'Marcus hiçbirini okumuyor. Hepsini yok ettiriyor.', 'DIO 72.29.2 "διέφθειρε μηδὲν ἀναγνούς".', 'TEPKİ 2')
 b('E', E, 'Dio nedenini de yazar: adlarını öğrenirse, istemese de onlardan nefret edecekti.',
   'DIO 72.29.2 "κἀκ τούτου καὶ ἄκων αὐτοὺς ἀναγκασθῇ μισῆσαι" (Fable Ö7).', 'T cevap (D2)')
-b('E', E, 'Aynı yerde başka bir anlatı da var: yazıları Marcus\'un bir komutanı bulmuş ve ortadan kaldırmış. İmparator kızarsa, birçok kişi yerine yalnız kendisi ölecekti.',
-  'DIO 72.29.2 (Verus, ἠφάνισεν; dolaylı söz, tırnaksız: Fable E3).')
-b('E', E, 'İki yüzyıl sonra yazan bir başka tarihçiye göre ise mektuplar mühürlü bir demet hâlinde geldi ve Marcus onları mühürleri açılmadan yaktırdı.',
-  'Ammianus XXI.16.11 "epistularum fascem … signatum exuri praecepit … ne insidiatoribus cognitis invitus quosdam habere posset offensos" (ammianus 00002). Kapak B\'nin alevi bu anlatıdan (DOGRULAMA 1–2). Ammianus adsız.')
+b('E', E, 'Başka anlatılar da var: birine göre yazıları Marcus\'un bir komutanı ortadan kaldırdı. İki yüzyıl sonra yazan bir tarihçiye göre ise mektuplar mühürleri bile açılmadan yakıldı.',
+  'DIO 72.29.2 (Verus, ἠφάνισεν); Ammianus XXI.16.11 "signatum exuri praecepit" (kapak B\'nin alevi). Kullanıcının notu: "tarihsel dedektiflik" azaltıldı, iki anlatı tek cümle.')
 b('E', E, 'Hangisi doğru, bilmiyoruz. Bildiğimiz şu: yazılar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor.', 'Olay olgu düzeyinde kapanır.', 'T cevap (D2) kapanış')
 b('E', E, 'Aynı günlerde karısı ölüyor. Marcus senatoya yazıyor: tek tesellisi şu olacak, isyana katılanlardan hiçbiri öldürülmesin.',
   'DIO 72.29.1, 72.30.1 (Faustina adsız; Fable Ö6). "Kimse öldürülmedi" denmez: birkaç idam var (DIO 72.28.3).')
@@ -149,15 +146,17 @@ b('G', G, 'Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan 
 b('G', G, 'Oysa Marcus bir sayfada kendine şöyle yazmıştı: "Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et."',
   'KD III.14 "Μηκέτι πλανῶ· οὔτε γὰρ τὰ ὑπομνημάτιά σου μέλλεις ἀναγινώσκειν … σπεῦδε οὖν εἰς τέλος" (leopold 00140). Notlarına kendisi "küçük notlar" (ὑπομνημάτια) diyor (haines 00259–00261).',
   tts='Oysa Marcus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.')
-b('G', G, 'O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.',
-  'Ayna, kaynağın gerekçesiyle (Fable Ö2: gerekçe mahremiyete kaydırılmadı).', 'M (olgu yan yana)')
-b('G', G, 'Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.', 'İşaretli okuma; hüküm açık.', 'M (işaretli okuma)')
-b('G', G, 'Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?', 'Son soru (tek soru; Fable Ö3). Başlığın sorusu sabit yoruma.', 'SON SORU')
+b('G', G, 'Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.',
+  'Kullanıcının okuması: mahremiyete saygı duyan adamın defteri tüketim nesnesi (alıntı kartları). Olgu cümlesi; Seneca\'nın raf imgesinden ayrı.', 'M (olgu)')
+b('G', G, 'Bir okumaya göre mektupları yok etmek de, bu defteri tutmak da aynı işti: kendi zihnini korumak.',
+  'İşaretli okuma (kullanıcının okuması: azizlik değil, zihnini kirletmemek). DIO 72.29.2 gerekçesi + KD VI.30.', 'M (işaretli okuma)')
+b('G', G, 'Kimse okumasın diye yazdığın satırları bir gün herkes okuyacak olsa, yine de yazar mıydın?',
+  'Son soru (tek soru; başlık "Kimseye Açmadığı Defter" ile aynı yerden). Kapak B\'nin sorusu E bölümünde cevaplandı.', 'SON SORU')
 b('G', G, 'Serinin son bölümü, Marcus\'un kürsü kurduğu okula dönüyor: Atina\'dan kaçan filozofa, Aristoteles\'e. Seri, ekranda.',
   'Seri kuralı (merkez K2): yayında olmayan bölüm vaat edilmez; bitiş ekranının büyük öğesi oynatma listesi. Aristoteles ekim olarak kalır. "Ekranda" son 20 sn içinde (seslendirmeden sonra ölçülür).', 'BİTİŞ')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
-           'revizyon': 'rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
+           'revizyon': 'rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
            'not': 'Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.',
            'segments': S}, open(os.path.join(ROOT, 'senaryo.json'), 'w'), ensure_ascii=False, indent=1)
 w = sum(len(s['alt'].split()) for s in S)

@@ -914,18 +914,14 @@
   "levha": false
  },
  "P039": {
-  "at": "D08",
+  "at": "D07@kendisine",
   "set": "KONUSMA",
   "olcek": "geniş",
   "ne": "Askerler dinler; vexillum",
   "eylem": [
    {
-    "at": "D08@affetmek",
-    "ne": "bir asker kalkanını indirir"
-   },
-   {
-    "at": "D08@dost",
-    "ne": "kamera geri çekilir"
+    "at": "D07@affetmeyi",
+    "ne": "bir asker kalkanını indirir; kamera geri çekilir"
    }
   ],
   "tr": {
@@ -1109,19 +1105,15 @@
   "at": "E08",
   "set": "ISYAN",
   "olcek": "orta",
-  "ne": "Suriye'de bir komutan çadırda sandığı bulur, kapakları kapatır, götürür",
+  "ne": "Suriye'de bir komutan çadırda sandığı bulur, kapağı açmadan götürür",
   "eylem": [
    {
     "at": "E08@komutanı",
-    "ne": "komutan sandığı açar"
+    "ne": "komutan sandığı bulur"
    },
    {
-    "at": "E08@kaldırmış",
-    "ne": "kapağı kapatır"
-   },
-   {
-    "at": "E08@ölecekti",
-    "ne": "sandığı tek başına taşır (araclar/hareket)"
+    "at": "E08@kaldırdı",
+    "ne": "sandığı kapalı hâliyle taşır (araclar/hareket)"
    }
   ],
   "tr": {
@@ -1134,17 +1126,17 @@
   "levha": false
  },
  "P048": {
-  "at": "E09",
+  "at": "E08@İki",
   "set": "MANGAL",
   "olcek": "yakın",
   "ne": "Ammianus'un anlatısı: mühürlü demet açılmadan alevde (kapak B'nin karesi)",
   "eylem": [
    {
-    "at": "E09@mühürlü",
+    "at": "E08@mühürleri",
     "ne": "demet yakın"
    },
    {
-    "at": "E09@yaktırdı",
+    "at": "E08@yakıldı",
     "ne": "alev demeti sarar"
    }
   ],
@@ -1158,17 +1150,17 @@
   "levha": false
  },
  "P049": {
-  "at": "E10",
+  "at": "E09",
   "set": "MANGAL",
   "olcek": "ayrıntı",
   "ne": "Kor ve kül; duman yükselir, boş mangal",
   "eylem": [
    {
-    "at": "E10@bilmiyoruz",
+    "at": "E09@bilmiyoruz",
     "ne": "alev söner"
    },
    {
-    "at": "E10@bilmiyor",
+    "at": "E09@bilmiyor",
     "ne": "son duman kıvrılır"
    }
   ],
@@ -1184,21 +1176,21 @@
   "levha": false
  },
  "P050": {
-  "at": "E11",
+  "at": "E10",
   "set": "SENATO",
   "olcek": "orta",
   "ne": "Çadırda Marcus mektup yazar; boş bir sedir örtülü (karısı adsız; yüz yok)",
   "eylem": [
    {
-    "at": "E11@karısı",
+    "at": "E10@karısı",
     "ne": "kamera örtülü boş sedire kayar"
    },
    {
-    "at": "E11@senatoya",
+    "at": "E10@senatoya",
     "ne": "rulo mühürlenir"
    },
    {
-    "at": "E11@öldürülmesin",
+    "at": "E10@öldürülmesin",
     "ne": "haberci ruloyu alır"
    }
   ],
@@ -1212,17 +1204,17 @@
   "levha": false
  },
  "P051": {
-  "at": "E12",
+  "at": "E11",
   "set": "SENATO",
   "olcek": "geniş",
   "ne": "Senato salonu (fresk panosu): senatörler sırasız; rulo okunur",
   "eylem": [
    {
-    "at": "E12@saltanatımda",
+    "at": "E11@saltanatımda",
     "ne": "okuyan senatör ruloyu açar"
    },
    {
-    "at": "E12@sizinkiyle",
+    "at": "E11@sizinkiyle",
     "ne": "senatörler birbirine döner"
    }
   ],
@@ -1236,13 +1228,13 @@
   "levha": false
  },
  "P052": {
-  "at": "E13",
+  "at": "E12",
   "set": "DIO",
   "olcek": "ayrıntı",
   "ne": "Dio'nun rulosunda tek bir kelime (künye düzeyinde, okunaksız Yunanca)",
   "eylem": [
    {
-    "at": "E13@nankör",
+    "at": "E12@nankör",
     "ne": "kalem kelimenin altını çizer"
    }
   ],
@@ -1256,21 +1248,21 @@
   "levha": false
  },
  "P053": {
-  "at": "E14",
+  "at": "E13",
   "set": "DEFTER",
   "olcek": "yakın",
   "ne": "Defter: IX.42'den bir satır yazılır",
   "eylem": [
    {
-    "at": "E14@sayfa",
+    "at": "E13@sayfa",
     "ne": "kalem iner"
    },
    {
-    "at": "E14@dön",
+    "at": "E13@dön",
     "ne": "kalem durur, kamera Marcus'un eline kayar"
    },
    {
-    "at": "E14@sendin",
+    "at": "E13@sendin",
     "ne": "el kalemi bırakır"
    }
   ],
@@ -1741,15 +1733,15 @@
   "at": "G09",
   "set": "SON",
   "olcek": "orta",
-  "ne": "İç içe geçiş: yanan mühürlü demet ve açık kitap sayfası",
+  "ne": "Bugün: açık kitap ve sayfadan koparılan bir cümle kartlara, kartlar ellerden ellere (siluet eller, ekran ve logo yok)",
   "eylem": [
    {
-    "at": "G09@okumadı",
-    "ne": "demet alevde (açılmaz)"
+    "at": "G09@koparıp",
+    "ne": "bir satır sayfadan kalkar, karta dönüşür"
    },
    {
-    "at": "G09@Biz",
-    "ne": "kitap sayfası çevrilir"
+    "at": "G09@gönderiyoruz",
+    "ne": "kartlar çoğalıp dağılır"
    }
   ],
   "tr": {
@@ -1765,15 +1757,19 @@
   "at": "G10",
   "set": "SON",
   "olcek": "yakın",
-  "ne": "Çadırda kandil ve sarılı defter; kandilin ışığı sayfaya düşer",
+  "ne": "İç içe geçiş: mangalda mühürlü demet ve çadırda sarılı defter, aynı kandil ışığı",
   "eylem": [
    {
-    "at": "G10@mektuptu",
-    "ne": "papirüs kendiliğinden açılır gibi rüzgârla kıpırdar"
+    "at": "G10@yok",
+    "ne": "demet (açılmaz)"
    },
    {
-    "at": "G10@bize",
-    "ne": "kamera kandile kalkar"
+    "at": "G10@defteri",
+    "ne": "sarılı defter"
+   },
+   {
+    "at": "G10@korumak",
+    "ne": "kandil eli örter gibi titrer"
    }
   ],
   "tr": {
@@ -1789,11 +1785,15 @@
   "at": "G11",
   "set": "SON",
   "olcek": "ayrıntı",
-  "ne": "Mangal: mühürlü demet, alev henüz yok (son soru)",
+  "ne": "Defter yakın: papirüs açık, kalem bırakılmış (son soru)",
   "eylem": [
    {
-    "at": "G11@okumadan",
-    "ne": "kor parlar, alev yok: soru açık"
+    "at": "G11@herkes",
+    "ne": "kandil ışığı papirüsün dışına taşar"
+   },
+   {
+    "at": "G11@yazar",
+    "ne": "kalem durur: soru açık"
    }
   ],
   "tr": {

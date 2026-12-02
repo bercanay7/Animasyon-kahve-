@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
- "revizyon": "rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
+ "revizyon": "rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
  "not": "Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.",
  "segments": [
   {
@@ -250,16 +250,9 @@
   {
    "id": "D07",
    "bolum": "İhanet",
-   "tts": "[calmly] Çünkü o zaman Markus, hiçbir insanın kazanmadığı bir ödülü kaybedecek.",
-   "alt": "Çünkü o zaman Marcus, hiçbir insanın kazanmadığı bir ödülü kaybedecek.",
-   "kaynak": "DIO 72.26.1–2 (Fable Ö4: zamir)."
-  },
-  {
-   "id": "D08",
-   "bolum": "İhanet",
-   "tts": "[calmly] Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
-   "alt": "Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
-   "kaynak": "DIO 72.26.2 \"ἀδικήσαντα ἄνθρωπον ἀφεῖναι, πρὸς φιλίαν ὑπερβάντα φίλον μεῖναι\" (dio 00662–00666).",
+   "tts": "[calmly] Çünkü o zaman en büyük ödülünü kaybedecek: kendisine haksızlık edeni affetmeyi.",
+   "alt": "Çünkü o zaman en büyük ödülünü kaybedecek: kendisine haksızlık edeni affetmeyi.",
+   "kaynak": "DIO 72.26.1–2 \"ἀδικήσαντα ἄνθρωπον ἀφεῖναι\". Kullanıcının notu (3 Aralık): ödül romantizmi; D08 çıktı, söz Dio'nun konuşmasında tek cümle (D05 işaretli).",
    "isaret": "T cevap (D3) / ÖDÜL"
   },
   {
@@ -317,19 +310,12 @@
   {
    "id": "E08",
    "bolum": "Okunmayan mektuplar",
-   "tts": "[calmly] Aynı yerde başka bir anlatı da var: yazıları Markus'un bir komutanı bulmuş ve ortadan kaldırmış. İmparator kızarsa, birçok kişi yerine yalnız kendisi ölecekti.",
-   "alt": "Aynı yerde başka bir anlatı da var: yazıları Marcus'un bir komutanı bulmuş ve ortadan kaldırmış. İmparator kızarsa, birçok kişi yerine yalnız kendisi ölecekti.",
-   "kaynak": "DIO 72.29.2 (Verus, ἠφάνισεν; dolaylı söz, tırnaksız: Fable E3)."
+   "tts": "[calmly] Başka anlatılar da var: birine göre yazıları Markus'un bir komutanı ortadan kaldırdı. İki yüzyıl sonra yazan bir tarihçiye göre ise mektuplar mühürleri bile açılmadan yakıldı.",
+   "alt": "Başka anlatılar da var: birine göre yazıları Marcus'un bir komutanı ortadan kaldırdı. İki yüzyıl sonra yazan bir tarihçiye göre ise mektuplar mühürleri bile açılmadan yakıldı.",
+   "kaynak": "DIO 72.29.2 (Verus, ἠφάνισεν); Ammianus XXI.16.11 \"signatum exuri praecepit\" (kapak B'nin alevi). Kullanıcının notu: \"tarihsel dedektiflik\" azaltıldı, iki anlatı tek cümle."
   },
   {
    "id": "E09",
-   "bolum": "Okunmayan mektuplar",
-   "tts": "[calmly] İki yüzyıl sonra yazan bir başka tarihçiye göre ise mektuplar mühürlü bir demet hâlinde geldi ve Markus onları mühürleri açılmadan yaktırdı.",
-   "alt": "İki yüzyıl sonra yazan bir başka tarihçiye göre ise mektuplar mühürlü bir demet hâlinde geldi ve Marcus onları mühürleri açılmadan yaktırdı.",
-   "kaynak": "Ammianus XXI.16.11 \"epistularum fascem … signatum exuri praecepit … ne insidiatoribus cognitis invitus quosdam habere posset offensos\" (ammianus 00002). Kapak B'nin alevi bu anlatıdan (DOGRULAMA 1–2). Ammianus adsız."
-  },
-  {
-   "id": "E10",
    "bolum": "Okunmayan mektuplar",
    "tts": "[calmly] Hangisi doğru, bilmiyoruz. Bildiğimiz şu: yazılar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor.",
    "alt": "Hangisi doğru, bilmiyoruz. Bildiğimiz şu: yazılar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor.",
@@ -337,14 +323,14 @@
    "isaret": "T cevap (D2) kapanış"
   },
   {
-   "id": "E11",
+   "id": "E10",
    "bolum": "Okunmayan mektuplar",
    "tts": "[calmly] Aynı günlerde karısı ölüyor. Markus senatoya yazıyor: tek tesellisi şu olacak, isyana katılanlardan hiçbiri öldürülmesin.",
    "alt": "Aynı günlerde karısı ölüyor. Marcus senatoya yazıyor: tek tesellisi şu olacak, isyana katılanlardan hiçbiri öldürülmesin.",
    "kaynak": "DIO 72.29.1, 72.30.1 (Faustina adsız; Fable Ö6). \"Kimse öldürülmedi\" denmez: birkaç idam var (DIO 72.28.3)."
   },
   {
-   "id": "E12",
+   "id": "E11",
    "bolum": "Okunmayan mektuplar",
    "tts": "[calmly] Ve ekliyor: Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin.",
    "alt": "Ve ekliyor: \"Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin.\"",
@@ -352,14 +338,14 @@
    "isaret": "TEPKİ 2b"
   },
   {
-   "id": "E13",
+   "id": "E12",
    "bolum": "Okunmayan mektuplar",
    "tts": "[calmly] Dio'ya göre Markus, isyancıdan söz ederken ona tek bir ad takıyordu: nankör.",
    "alt": "Dio'ya göre Marcus, isyancıdan söz ederken ona tek bir ad takıyordu: nankör.",
    "kaynak": "DIO 72.27.1 \"ἀχάριστον αὐτὸν συνεχῶς ἀπεκάλει\" (dio 00679–00684)."
   },
   {
-   "id": "E14",
+   "id": "E13",
    "bolum": "Okunmayan mektuplar",
    "tts": "[calmly] Defterinde, bir okumaya göre o günlerden kalma bir sayfa var: Birini güvenilmez ya da nankör diye suçladığında, kendine dön. Ona güvenen sendin.",
    "alt": "Defterinde, bir okumaya göre o günlerden kalma bir sayfa var: \"Birini güvenilmez ya da nankör diye suçladığında, kendine dön. Ona güvenen sendin.\"",
@@ -507,25 +493,25 @@
   {
    "id": "G09",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.",
-   "alt": "O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.",
-   "kaynak": "Ayna, kaynağın gerekçesiyle (Fable Ö2: gerekçe mahremiyete kaydırılmadı).",
-   "isaret": "M (olgu yan yana)"
+   "tts": "[calmly] Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.",
+   "alt": "Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.",
+   "kaynak": "Kullanıcının okuması: mahremiyete saygı duyan adamın defteri tüketim nesnesi (alıntı kartları). Olgu cümlesi; Seneca'nın raf imgesinden ayrı.",
+   "isaret": "M (olgu)"
   },
   {
    "id": "G10",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
-   "alt": "Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
-   "kaynak": "İşaretli okuma; hüküm açık.",
+   "tts": "[calmly] Bir okumaya göre mektupları yok etmek de, bu defteri tutmak da aynı işti: kendi zihnini korumak.",
+   "alt": "Bir okumaya göre mektupları yok etmek de, bu defteri tutmak da aynı işti: kendi zihnini korumak.",
+   "kaynak": "İşaretli okuma (kullanıcının okuması: azizlik değil, zihnini kirletmemek). DIO 72.29.2 gerekçesi + KD VI.30.",
    "isaret": "M (işaretli okuma)"
   },
   {
    "id": "G11",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?",
-   "alt": "Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?",
-   "kaynak": "Son soru (tek soru; Fable Ö3). Başlığın sorusu sabit yoruma.",
+   "tts": "[calmly] Kimse okumasın diye yazdığın satırları bir gün herkes okuyacak olsa, yine de yazar mıydın?",
+   "alt": "Kimse okumasın diye yazdığın satırları bir gün herkes okuyacak olsa, yine de yazar mıydın?",
+   "kaynak": "Son soru (tek soru; başlık \"Kimseye Açmadığı Defter\" ile aynı yerden). Kapak B'nin sorusu E bölümünde cevaplandı.",
    "isaret": "SON SORU"
   },
   {
