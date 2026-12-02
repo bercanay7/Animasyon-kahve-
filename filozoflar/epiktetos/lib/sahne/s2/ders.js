@@ -76,7 +76,7 @@
     const s = o.s || 6.6, x = o.x ?? 420, dir = o.dir || 1;
     stool(ctx, x - 10 * dir, FL, 150 * s / 6.6, 27 * s - 10);
     if (o.cane !== false) S2E.cane(ctx, [x - 170 * dir * s / 6.6, FL - 4], [x - 120 * dir * s / 6.6, FL - 430 * s / 6.6]);
-    const f = S2E.seat({ x, s, dir, lk: o.lk || LK_EPK, seed: 3, extra: longDrape((o.lk || LK_EPK).himCol), p: { torso: .06, neck: .08, head: .1 + (o.head || 0), handN: (o.g || 0) > .5 ? 'open' : 'flat', mouthOpen: o.talk || 0, mouthFlat: !(o.smile > 0), smile: o.smile || 0, brow: o.brow || 0, ...(o.p || {}) } });
+    const f = S2E.seat({ x, s, dir, lk: o.lk || LK_EPK, seed: 3, feet: [26, 26], extra: longDrape((o.lk || LK_EPK).himCol), p: { torso: .06, neck: .08, head: .1 + (o.head || 0), handN: (o.g || 0) > .5 ? 'open' : 'flat', mouthOpen: o.talk || 0, mouthFlat: !(o.smile > 0), smile: o.smile || 0, brow: o.brow || 0, ...(o.p || {}) } });
     const { J, M } = joints(ctx, f); const kn = jointPt(ctx, M, J.LN.knee), sh = jointPt(ctx, M, J.shoulder);
     f.ik.hN = o.hN || lerp2(lerp2([kn[0] - 30 * dir, kn[1] - 18], [sh[0] + 120 * dir * s / 6.6, sh[1] + 70 * s / 6.6], o.g || 0), [sh[0] + 150 * dir * s / 6.6, sh[1] + 125 * s / 6.6], o.way || 0);
     if (o.hF) f.ik.hF = o.hF;
@@ -313,7 +313,7 @@
   // ── P046 · ayrıntı · F05 · El kitabının ilk sayfası (rulo): satırlar okunmaz. F05@elimizde: rulo açılır (ikinci sütun görünür) ──
   plan('P046', (ctx, st) => {
     const t = st.t, tE = W_('F05', 'elimizde'), tC = W_('F05', 'cümleyle'), tB = W_('F05', 'bazıları');
-    S2E.cam(ctx, st, [960, 540, 1.0], [985, 535, 1.06]);
+    S2E.cam(ctx, st, [960, 550, 1.18], [990, 548, 1.3]);
     epkGlaze(ctx, { x: 960, y: 500, r: 1100 });
     // masa yüzü (açık ahşap)
     ctx.fillStyle = '#B4835A'; ctx.fillRect(-300, 300, 2600, 900); ctx.strokeStyle = 'rgba(122,58,34,.35)'; ctx.lineWidth = 2;
@@ -349,27 +349,26 @@
       const { J, M } = joints(ctx, f); const sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee), hp = headPt(ctx, J, M, [5, -3]);
       f.ik.hN = lerp2([hp[0] - 6, hp[1] + 26], [kn[0] - 10, kn[1] - 16], op); f.ik.hF = [kn[0] - 30, kn[1] - 10]; // el çeneden dizine iner (göğüste açık avuç yok: dua okunmasın)
       figure(ctx, f);
+      // üç küçük işaret yüzün ÖNÜNDE (başın arkasında değil): düşündüğümüz / istediğimiz / kaçındığımız sırayla yanar (kısa fırça vuruşları)
+      [tD, tI, tKa].forEach((tk, k) => { const a = ramp(t, tk - .05, tk + .3, E.out3); if (a <= 0) return; const mx = hp[0] + 70 + k * 34, my = hp[1] - 30 + k * 10;
+        ctx.save(); ctx.strokeStyle = SK.dil; ctx.lineCap = 'round'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx + 22 * a, my - 8 * a); ctx.stroke(); ctx.restore(); });
       ctx.restore();
     }
     // sağ: üç nesne zeminde; sırayla sağa kayar, küçülür, frizin kenarında kaybolur (klip)
     ctx.save(); ctx.beginPath(); ctx.rect(916, 200, 860, 580); ctx.clip();
-    const go = (t0) => E.in2(clamp((t - t0) / 3.2));
-    const obj = (x0, y0, t0, fn) => { const u = go(t0); ctx.save(); ctx.translate(x0 + u * 760, y0 + u * 30); ctx.scale(1 - .45 * u, 1 - .45 * u); fn(); ctx.restore(); };
-    // beden: duvardaki çivide asılı aryballos (yağ şişesi) ve strigil (kazıyıcı): vazo resminde atletin bedeninin simgesi; altında bir çift sandalet
-    obj(1090, 660, tB, () => { ctx.strokeStyle = SK.ink; ctx.lineWidth = 4;
-      ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(-30, 30, 50, 46, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.rect(-42, -30, 24, 16); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = SK.dil; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-30, 30, 32, 30, 0, PI * 1.1, PI * 1.9); ctx.stroke();
-      ctx.strokeStyle = SK.ink; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(40, 70); ctx.lineTo(150, 66); ctx.quadraticCurveTo(196, 62, 200, 28); ctx.stroke();
-      ctx.strokeStyle = SK.clayL; ctx.lineWidth = 6; ctx.stroke();
-      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-80, 10]) { ctx.beginPath(); ctx.ellipse(dx, 100, 40, 10, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
+    const go = (t0) => E.in2(clamp((t - t0 + .05) / 1.6));
+    const obj = (x0, y0, t0, fn) => { const u = go(t0), k = 1.5; ctx.save(); ctx.translate(x0 + u * 900, y0 + u * 20); ctx.scale(k * (1 - .3 * u), k * (1 - .3 * u)); fn(); ctx.restore(); }; // Fable: nesneler büyük, her biri kendi sözcüğünde tek tek çıkar
+    // beden: Epiktetos'un değneği (filmin motifi) ve bir çift sandalet; @bedenimiz kayar
+    obj(1040, 690, tB, () => { S2E.cane(ctx, [-40, 50], [70, -300], 12);
+      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-10, 70]) { ctx.beginPath(); ctx.ellipse(dx, 52, 34, 8, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
     // mal: bağlı kese ve üç sikke (yassı, yan görünüş)
-    obj(1400, 700, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-30, -120], [-6, -96], [20, -126], [22, -88], [66, -40], [84, 26], [46, 62], [-44, 60], [-82, 20], [-64, -46], [-24, -88]], true, .8); ctx.fill(); ctx.stroke();
+    obj(1330, 650, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-30, -120], [-6, -96], [20, -126], [22, -88], [66, -40], [84, 26], [46, 62], [-44, 60], [-82, 20], [-64, -46], [-24, -88]], true, .8); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(14,9,7,.6)'; ctx.lineWidth = 2.4; for (const [a0, b0] of [[-40, -60], [0, -64], [36, -56]]) { ctx.beginPath(); ctx.moveTo(a0 * .4, -84); ctx.quadraticCurveTo(a0, b0 + 40, a0 * 1.2, 40); ctx.stroke(); }
       ctx.strokeStyle = SK.ink; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-26, -84); ctx.quadraticCurveTo(0, -74, 30, -84); ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = SK.gold; for (const [dx, dy] of [[96, 50], [130, 56], [112, 40]]) { ctx.beginPath(); ctx.ellipse(dx, dy, 20, 6, 0, 0, TAU); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); } });
     // ün: defne tacı (açık çelenk, iki dal; yerde yatık, baş yok)
-    obj(1600, 650, tU, () => { ctx.strokeStyle = '#55603F'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 110, 40, 0, PI * .15, PI * .85, true); ctx.stroke();
+    obj(1590, 600, tU, () => { ctx.strokeStyle = '#55603F'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 110, 40, 0, PI * .15, PI * .85, true); ctx.stroke();
       ctx.fillStyle = '#7F8C63'; for (let k = 0; k < 16; k++) { const a = PI * .15 - (k / 15) * PI * 1.7 * .5 * 2 * .5 - k * .0; const aa = PI * .85 + (k / 15) * (PI * 1.3); const px = Math.cos(aa) * 110, py = Math.sin(aa) * 40;
         ctx.save(); ctx.translate(px, py); ctx.rotate(aa + PI / 2 + (k % 2 ? .5 : -.5)); ctx.beginPath(); ctx.ellipse(0, -14, 7, 16, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore(); } });
     ctx.restore();
@@ -418,25 +417,28 @@
   // ara eylemler (6,4 sn boşluk): @anıyor: Epiktetos başını duvara çevirir; @beş: kamera duvara kayar; @yazmamış: el duvara doğru kalkar (göğüs hizası, avuç açık); @Sokrates: friz boyanarak belirir
   plan('P053', (ctx, st) => {
     const t = st.t, tAn = W_('F12', 'anıyor'), tB = W_('F12', 'beş'), tY = W_('F12', 'yazmamış'), tS = W_('F12', 'sokrates'), tD = W_('F12', 'derslerinde');
-    const pan = ramp(t, tB - .3, tB + 2.2, E.io2);
-    S2E.camK(ctx, S2E.mixC([700, 560, 1.32], [880, 520, 1.36], pan));
+    const pan = ramp(t, tAn - .4, tB + 1.2, E.io2);
+    S2E.camK(ctx, S2E.mixC([700, 560, 1.32], [900, 520, 1.36], pan));
     S2E.room(ctx, t, { win: false, lamp: [690, FL - 6, 1.5] });
     // friz paneli duvarda (boş çerçeve baştan var; figür 'Sokrates'te soldan sağa boyanır)
     const px = 900, py = 250, pw = 560, ph = 400;
     S2E.friezePanel(ctx, px, py, pw, ph, { bg: '#E8D2AE' });
-    const rev = ramp(t, tS - .35, tS + .55, E.io2);
-    if (rev > 0) {
-      ctx.save(); ctx.beginPath(); ctx.rect(px + 4, py + 40, (pw - 8) * rev, ph - 80); ctx.clip();
-      const s = 3.9, x = px + 250, fl = py + ph - 46;
-      stool(ctx, x - 10, fl, 90, 27 * s - 8);
-      const f = S2E.seat({ x, s, dir: 1, lk: { rf: true, smooth: true, noBand: true, bald: true, snub: true, beard: 'short', hairPts: HAIR_BALD, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true },
-        fl, seed: 77, still: true, extra: longDrape('#6E331B'), p: { torso: .08, neck: .06, head: .02, handN: 'open' } });
-      const { J, M } = joints(ctx, f); const sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee); f.ik.hN = [sh[0] + 60, sh[1] + 50]; f.ik.hF = [kn[0] - 20, kn[1] - 6];
-      figure(ctx, f);
-      ctx.restore();
-      // boyanan kenar: ince fırça çizgisi
-      if (rev < 1) { const ex = px + 4 + (pw - 8) * rev; ctx.strokeStyle = 'rgba(122,58,34,.7)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ex, py + 44); ctx.lineTo(ex, py + ph - 44); ctx.stroke(); }
-    }
+    // Fable düzeltmesi: friz 'anıyor'da başlar, dört aşamada dolar. 1 @anıyor: kel, basık burunlu profilin düz silueti boyanır;
+    // 2 @beş: iç çizgiler (kırmızı figür, soluk); 3 @yazmamış: yanında boş, açık bir rulo; 4 @sokrates: tam renk, zemin ısınır.
+    const r1 = ramp(t, tAn - .1, tAn + .8, E.io2), r2 = ramp(t, tB - .1, tB + .7, E.io2), r3 = ramp(t, tY - .1, tY + .5, E.io2), r4 = ramp(t, tS - .2, tS + .5, E.io2);
+    if (r4 > 0) { ctx.save(); ctx.globalAlpha = .4 * r4; ctx.fillStyle = '#F4E2BE'; ctx.fillRect(px + 4, py + 40, pw - 8, ph - 80); ctx.restore(); }
+    const s = 3.9, x = px + 230, fl = py + ph - 46;
+    const LKS = { rf: true, smooth: true, noBand: true, bald: true, snub: true, beard: 'short', hairPts: HAIR_BALD, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true };
+    const sok = sty => { const f = S2E.seat({ x, s, dir: 1, sty, lk: LKS, fl, seed: 77, still: true, extra: longDrape(sty === STY_EPK ? '#6E331B' : sty.fill), p: { torso: .08, neck: .06, head: .02, handN: 'open' } });
+      const { J, M } = joints(ctx, f); const sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee); f.ik.hN = [sh[0] + 60, sh[1] + 60]; f.ik.hF = [kn[0] - 20, kn[1] - 6]; figure(ctx, f); };
+    const SIL = { fill: '#9A6A48', cut: '#9A6A48', red: '#9A6A48', white: '#9A6A48', line: '#9A6A48', hair: '#9A6A48', eye: '#9A6A48', dilute: '#9A6A48' };
+    const wipe = (u, fn) => { if (u <= 0) return; ctx.save(); ctx.beginPath(); ctx.rect(px + 4, py + 40, (pw - 8) * u, ph - 80); ctx.clip(); fn(); ctx.restore();
+      if (u < 1) { const ex = px + 4 + (pw - 8) * u; ctx.strokeStyle = 'rgba(122,58,34,.7)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ex, py + 44); ctx.lineTo(ex, py + ph - 44); ctx.stroke(); } };
+    wipe(r1, () => { stool(ctx, x - 10, fl, 90, 27 * s - 8, '#9A6A48', '#9A6A48'); if (r2 < 1) sok(SIL); });
+    wipe(r2, () => { stool(ctx, x - 10, fl, 90, 27 * s - 8); sok(STY_EPK);
+      if (r4 < 1) { ctx.save(); ctx.globalAlpha = .38 * (1 - r4); ctx.fillStyle = '#E8D2AE'; ctx.fillRect(px + 4, py + 40, pw - 8, ph - 80); ctx.restore(); } });
+    // boş rulo: frizdeki figürün yanında (yazısız)
+    wipe(r3, () => S2E.scroll(ctx, x + 70, fl - 46, 130, 30, 1, { rows: 0, lw: 2, left: true }));
     // Epiktetos: solda oturur; @anıyor başını duvara (sağ üste) çevirir; @yazmamış el kalkar
     const look = ramp(t, tAn - .2, tAn + .6, E.io2), hand = ramp(t, tY - .2, tY + .6, E.io2);
     S2E.oldSeat(ctx, t, { x: 420, s: 6.6, talk: S2E.talk(t, t > tD - .2 && t < tAn + .4, .8), g: .25, way: .8 * hand, head: -.16 * look, p: { neck: .08 - .1 * look, handN: hand > .5 ? 'open' : 'flat' } });

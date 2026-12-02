@@ -169,7 +169,7 @@
     // figür: ctx pelvis etrafında -90° döner (baş solda, yüz yukarı); gövde .3 kalkık (yastığa yaslı), sırt şiltede
     const s = o.s || 7.2, px = 1180, py = bt - 4.2 * s, lift = o.lift || 0;
     const f = { x: 0, y: 0, s, dir: 1, sty: STY_EPK, lk: o.lk || LK_KOLE, seed: o.seed || 17, idle: .35, noFarArm: true,
-      p: { torso: .3 + .04 * lift, neck: -.1 + .06 * lift, head: -.12 + .08 * lift, hipN: 0, knN: .08, hipF: 0, knF: .08, ankN: 1.2, ankF: 1.2, shN: .22, elN: -.05, wrN: -.25, handN: 'flat', mouthFlat: true, blink: o.blink } };
+      p: { torso: .36 + .04 * lift, neck: -.02 + .06 * lift, head: .06 + .08 * lift + .04 * Math.sin(t * .6), hipN: .32, knN: .62, hipF: .05, knF: .12, ankN: 1.5, ankF: 1.3, shN: .22 + .03 * Math.sin(t * 1.3), elN: -.05 + .12 * Math.max(0, Math.sin(t * .9)), wrN: -.25 + .2 * Math.sin(t * 1.7), handN: 'flat', mouthFlat: true, blink: o.blink ?? (blinkAt(t, 17) * .9) } }; // Fable [8]: bir diz bükük, el örtüde kıpırdar, göz açık (yaşıyor)
     const toLoc = w => rot(sub(w, [px, py]), PI / 2);
     // kol: omuzdan örtünün üstüne uzanır, el kalçanın üstünde örtüde durur (göğüste değil: ölü pozu ya da dua eli okunmasın)
     ctx.save(); ctx.translate(px, py); ctx.rotate(-PI / 2); const { J, M } = joints(ctx, f); ctx.restore();
@@ -181,7 +181,7 @@
     ctx.save(); ctx.translate(px, py); ctx.rotate(-PI / 2); figure(ctx, f); ctx.restore();
     // örtü: koltuk altından ayak ucuna; ayaklar örtüyü kaldırır; yatağın yanından sarkar
     const ch = lerp2(sh, hip, .22);
-    const top = [add(ch, [0, -8.6 * s]), add(lerp2(ch, hip, .5), [0, -8.4 * s]), add(hip, [0, -7.6 * s]), add(kn, [0, -5.6 * s]), add(an, [-3 * s, -6 * s]), add(an, [2 * s, -9.5 * s]), add(an, [7 * s, -8 * s]), add(an, [9.5 * s, -2.5 * s])];
+    const top = [add(ch, [0, -8.6 * s]), add(lerp2(ch, hip, .5), [0, -8.4 * s]), add(hip, [0, -7.6 * s]), add(kn, [0, -5.2 * s]), add(an, [-2 * s, -5.6 * s]), add(an, [2 * s, -9.5 * s]), add(an, [7 * s, -8 * s]), add(an, [9.5 * s, -2.5 * s])];
     ctx.save(); ctx.beginPath(); ctx.moveTo(ch[0] - 1.5 * s, bt + 2); ctx.lineTo(...top[0]); spline(ctx, top, false, .8); ctx.lineTo(an[0] + 10.5 * s, bt + 70); ctx.quadraticCurveTo(lerp(ch[0], an[0], .5), bt + 86, ch[0] - 2 * s, bt + 62); ctx.closePath();
     ctx.fillStyle = o.coverCol || '#A2522E'; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = 2.6; ctx.stroke();
     ctx.clip(); ctx.strokeStyle = 'rgba(239,221,190,.45)'; ctx.lineWidth = 3; // kıvrımlar (kazıma)
@@ -194,7 +194,7 @@
     lx.save(); lx.translate(px, py); lx.rotate(-PI / 2); figure(lx, { ...f, idle: 0, still: true, p: { ...f.p, blink: 0 } }); lx.restore();
     lx.globalCompositeOperation = 'destination-in'; lx.lineCap = 'round'; lx.lineWidth = 8.5 * s; lx.beginPath(); lx.moveTo(...lerp2(sh, el, .45)); lx.lineTo(...el); lx.lineTo(...add(wr, sub(wr, el).map(v => v * .6))); lx.stroke();
     lx.globalCompositeOperation = 'source-over'; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.s3arm, 0, 0); ctx.restore();
-    if (o.lamp !== false) { const lt = [bx1 + 150, fl - 6]; stool(ctx, lt[0], fl, 120, 120); clayLamp(ctx, lt[0] - 8, fl - 132, 2.0, t, { flick: o.flick || 0 }); }
+    if (o.lamp !== false) { const lt = [bx1 + 150, fl - 6]; stool(ctx, lt[0], fl, 120, 120); clayLamp(ctx, lt[0] - 14, fl - 132, 2.0, t, { flick: o.flick || 0 }); ctx.save(); ctx.fillStyle = SK.clayD; ctx.beginPath(); ctx.ellipse(lt[0] + 40, fl - 130, 20, 9, 0, 0, PI); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(lt[0] + 20, fl - 130); ctx.lineTo(lt[0] + 60, fl - 130); ctx.stroke(); ctx.restore(); } // sehpada kandil ve kâse
     return { head: W(J.neckT), sh, an };
   };
 
@@ -313,13 +313,21 @@
     baseView(ctx); camAt(ctx, lerp(960, 990, u), lerp(560, 540, u), lerp(1.08, 1.16, u));
     epkGlaze(ctx, { x: 960, y: 420, r: 1300 });
     ctx.fillStyle = '#B98C62'; ctx.fillRect(-400, 860, 2800, 600); ctx.strokeStyle = SK.dil; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-400, 860); ctx.lineTo(2400, 860); ctx.stroke();
-    const open = ramp(t, tSz - .3, tSz + .8, E.io2);
+    // Fable: kapalı cilt ≤ 0,5 sn; 'Öteki'de açılır, 'sekiz' ve 'yıl'da sayfalar çevrilir (yüzyıllar), 'sözlüğü'nde durur ve bir madde satırı vurgulanır
+    const open = ramp(t, st.at - .1, st.at + .45, E.io2), tSe = Wd('G06', 'sekiz'), tYi = Wd('G06', 'yıl');
     const twoCol = (g, x, y, w, h) => { S3.rows(g, x + 26, y + 40, w / 2 - 44, 12, 34, 120 + (x | 0) % 7, { k: .6, lw: 2.2 }); S3.rows(g, x + w / 2 + 10, y + 40, w / 2 - 40, 12, 34, 131 + (x | 0) % 5, { k: .6, lw: 2.2 }); };
     S3.codex(ctx, 960, 520, 1100, 560, open, { cover: '#5E301C', right: twoCol, left: twoCol });
+    for (const [t0, d] of [[tSe - .1, .55], [tYi - .1, .55], [tSz - .5, .6]]) { const fu = ramp(t, t0, t0 + d, E.io2); if (fu <= 0 || fu >= 1) continue;
+      const pw = 550 * Math.abs(Math.cos(PI * fu)); ctx.fillStyle = '#F1E4C6'; ctx.strokeStyle = 'rgba(74,48,32,.6)'; ctx.lineWidth = 1.6;
+      if (fu < .5) { ctx.fillRect(960, 250, pw, 540); ctx.strokeRect(960, 250, pw, 540); } else { ctx.fillRect(960 - pw, 250, pw, 540); ctx.strokeRect(960 - pw, 250, pw, 540); } }
+    const lem = ramp(t, tSz, tSz + .5, E.out3); if (lem > 0) { ctx.fillStyle = `rgba(226,176,79,${(.3 * lem).toFixed(3)})`; ctx.fillRect(990, 384, 500 * lem, 30); }
     // ostrakon: 'hastalık'ta yukarıdan sayfanın üstüne düşer ve oturur
     const fall = ramp(t, tHa - .35, tHa + .15, E.in2), bounce = settle(t, tHa + .15, 1, 2.2, 6);
     if (t > tHa - .35) S3.ostrakon(ctx, 1080, lerp(-200, 560, fall) - bounce * 14, -.1 + .05 * bounce, .62, ramp(t, tHa + .1, tHa + 1.6, E.lin));
-  }, { mb: 4 });
+  }, { mb: 4, over: (ctx, st) => { // Fable: Yunancanın Türkçe karşılığı, ostrakonun altında (y ≤ 880), oturduktan sonra planın sonuna dek (≤ 3,3 sn)
+    const tHa = PE('P059', 1), a = clamp((st.t - tHa - .3) / .4);
+    if (a > 0) txt(ctx, '“bir akıntı (hastalık) yüzünden”', 1090, 812, { font: FONT.alinti(58), px: 58, a, panel: .6, col: YAZI.krem });
+  } });
 
   // ── P060 · geniş · G07 · Üçüncü anlatı: hasta yatağında genç (örtü göğüste, yüz açık), yanında kandil
   //   G07@işkence: solda bacak sahnesi silinir · G07@yatağı: yatak belirir · ara: G07@bambaşka kamera sağa kayar

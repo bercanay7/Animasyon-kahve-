@@ -29,7 +29,7 @@ Kaynaklar:
   - Alıntılar bu çevirilerden ve Yunanca metinden bizim Türkçemiz.
 - **Origenes**, *Kelsos'a Karşı* VII.53 (F. Crombie, 1885, kamu malı): Kelsos'un aktardığı bacak sahnesi.
 - **Simplikios**, *Encheiridion* üzerine şerh: Epiktetos'un "gençliğinden beri topal" olduğu ve büyüttüğü çocuk (F. Dübner, 1840).
-- **Suda**, ε 2424 (10. yüzyıl): "romatizma yüzünden bacağından sakat".
+- **Suda**, ε 2424 (10. yüzyıl): "bir akıntı (ῥεῦμα, hastalık) yüzünden bacağından sakat".
 - **Aulus Gellius**, *Attika Geceleri* II.18 ve XV.11 (J. C. Rolfe, 1927): köleliği ve filozofların Roma'dan kovulması.
 - **Suetonius**, *Nero* 49, *Domitianus* 10 ve 14 (J. C. Rolfe, 1914). **Cassius Dio** 63.27–29, 67.14 (E. Cary, 1925).
 - **Tacitus**, *Annales* XV.48–60 (J. Jackson, 1937): Piso komplosu, Lateranus'un idamı, Seneca'ya ölüm emri.

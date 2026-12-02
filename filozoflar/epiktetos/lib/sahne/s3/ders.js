@@ -15,6 +15,13 @@
     fE.ik.hF = [kn[0] - 52 * dir * s / 6.6, kn[1] - 10 * s / 6.6]; // uzak el kucakta (taburenin altına sarkmaz)
     if (o.stool !== false) stool(ctx, ex - 10 * dir, fl, 150 * s / 6.6, 27 * s - 10);
     figure(ctx, fE);
+    // Fable [7]: himation yere dek iner; diz önünden zemine etek, alt bacak ve ayaklar görünmez (G10–G15 görüntü kuralı)
+    const X = d => kn[0] + d * s * dir, flY = fl + 12;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(X(-7), kn[1] + 1.5 * s); ctx.quadraticCurveTo(X(-1), kn[1] - 3.4 * s, X(4.8), kn[1] - 1.2 * s);
+    ctx.quadraticCurveTo(X(9.5), lerp(kn[1], flY, .5), X(17.5), flY + 3); ctx.lineTo(X(-12), flY + 3); ctx.quadraticCurveTo(X(-11), lerp(kn[1], flY, .5), X(-7), kn[1] + 1.5 * s); ctx.closePath();
+    ctx.fillStyle = LK_EPK.himCol; ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.stroke(); ctx.clip();
+    ctx.strokeStyle = 'rgba(201,112,63,.45)'; ctx.lineWidth = 2.4; for (let i = 0; i < 5; i++) { const x0 = X(-4 + i * 3.2); ctx.beginPath(); ctx.moveTo(x0, kn[1] + 1 * s); ctx.quadraticCurveTo(x0 + dir * (1 + i) * s * .4, lerp(kn[1], flY, .55), x0 + dir * (1.5 + i * 1.1) * s, flY); ctx.stroke(); }
+    ctx.restore();
     return { kn, sh, head: headPt(ctx, J, M, [2, -6]) };
   };
   S3.cane = (ctx, a, b, w = 9, hi = 0) => { ctx.save(); ctx.lineCap = 'round'; for (const [lw, col] of [[w + 3, SK.ink], [w, '#5A2C16']]) { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }

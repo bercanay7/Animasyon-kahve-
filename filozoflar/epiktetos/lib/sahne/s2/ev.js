@@ -67,46 +67,54 @@
 
   // ── P051 · orta · F10 · Epiktetos evinde yalnız; sonra kucağında kundak bebek, yanında bir kadın (dadı) ──
   // F10@yalnız: kandilin yanındaki tabureye oturur; @dostu: sağdan kadın kundakla girer; F10@bebeği#1: bebeği alır, kucağında tutar (sakallı, profil; hale yok, yuvarlak motif yok)
-  plan('P051', (ctx, st) => {
+  // bebek: kundak (bantlı, bezin ucu açık) + yuvarlakça baş, küçük profil yüz (göz, burun, ağız çizgisi), kundaktan çıkan küçük el.
+  // p: başın merkezi; a: gövdenin baştan ayağa yönü (açı). Hale/disk yok: baş ten renginde, saçlı, kenarı koyu kontur.
+  const baby = (c, p, a, t) => { c.save(); c.translate(...p); c.rotate(a); c.scale(1.4, 1.4);
+    c.fillStyle = '#E9DCC0'; c.strokeStyle = SK.ink; c.lineWidth = 2.4;
+    c.beginPath(); spline(c, [[10, -20], [40, -22], [78, -16], [96, -4], [92, 12], [60, 20], [24, 22], [6, 14]], true, .8); c.fill(); c.stroke();
+    c.strokeStyle = 'rgba(122,58,34,.7)'; c.lineWidth = 2; for (const k of [36, 58, 78]) { c.beginPath(); c.moveTo(k - 3, -19); c.quadraticCurveTo(k + 4, 0, k - 2, 18); c.stroke(); }
+    // baş (kundağın ucundan çıkar), yüz yukarı bakar
+    c.fillStyle = SK.clayL; c.strokeStyle = SK.ink; c.lineWidth = 2;
+    c.beginPath(); spline(c, [[8, -14], [-4, -20], [-18, -16], [-24, -4], [-20, 10], [-6, 16], [8, 12]], true, .9); c.fill(); c.stroke();
+    c.fillStyle = '#3A2418'; c.beginPath(); spline(c, [[2, -16], [-8, -20], [-20, -15], [-23, -6], [-14, -10], [-4, -10]], true, .8); c.fill(); // ince saç
+    c.strokeStyle = SK.ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-12, 2); c.quadraticCurveTo(-10, 0, -8, 2); c.stroke(); // kapalı göz
+    c.beginPath(); c.moveTo(-6, 14); c.quadraticCurveTo(-2, 18, 2, 14); c.stroke(); // ağız
+    c.beginPath(); c.moveTo(-14, 12); c.lineTo(-16, 17); c.lineTo(-11, 16); c.stroke(); // burun ucu
+    // küçük el kundaktan çıkar, hafifçe kıpırdar
+    const w = Math.sin(t * 2.3) * 2; c.fillStyle = SK.clayL; c.beginPath(); c.ellipse(26 + w, 20, 7, 5, .4, 0, TAU); c.fill(); c.stroke();
+    c.restore(); };
+  // P051'in sahnesi (P052 aynı odayı yakın planda sürdürür): o.cam [a, b] kamera
+  S2E.ev51 = (ctx, st, o = {}) => {
     const S2E = window.S2E, t = st.t, tY = W_('F10', 'yalnız'), tD = W_('F10', 'dostu'), tB = W_('F10', 'bebeği', 1), tBu = W_('F10', 'büyütüyor'), FL = S2E.FL;
-    S2E.cam(ctx, st, [960, 560, 1.15], [985, 556, 1.2]);
+    S2E.cam(ctx, st, ...(o.cam || [[960, 560, 1.15], [985, 556, 1.2]]));
     room(ctx, t, { lx: 900 });
-    // rafta artık toprak kandil
-    clayLamp(ctx, NI.x + 66, NI.shelf - 8, 1.4, t);
-    // yerde kandil (önde, başın arkasında değil)
-    clayLamp(ctx, 900, FL - 6, 1.5, t);
-    // Epiktetos: tabure (x 560); 'yalnız'da oturur (ayaklar sabit, kalça iner)
+    clayLamp(ctx, NI.x + 66, NI.shelf - 8, 1.4, t); // rafta toprak kandil
+    clayLamp(ctx, 900, FL - 6, 1.5, t);             // yerde kandil (önde, başın arkasında değil)
     const s = 6.4, ex = 560, sit = ramp(t, tY - .3, tY + .9, E.io2) * (1 - ramp(t, tD, tD + .8, E.io2)); // 'yalnız': baş eğilir, omuz düşer
     stool(ctx, ex - 10, FL, 150, 27 * s - 10);
     S2E.cane(ctx, [ex - 160, FL - 4], [ex - 110, FL - 430]);
     const take = ramp(t, tB - .25, tB + .55, E.io2), hold = t > tB + .3;
-    // kadın: 'dostu'nda sağdan girer, kundağı göğsünde taşır; bebeği verince bir adım geride durur
+    // kadın: 'dostu'nda sağdan girer, bebeği iki kolla göğüs hizasında taşır; verince bir adım geride durur
     const wgo = ramp(t, tD - .2, tD + 1.9, E.lin), wst = ramp(t, tD + 1.5, tD + 2.1, E.io2), wx = lerp(1900, 1030, E.out2(wgo));
     const LKW = { fem: true, rf: true, smooth: true, noBand: true, hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true };
-    const STW = { ...STY_EPK, white: '#D98A55', red: '#2E1E16' }; // kadının saç bandı koyu (kırmızı bant yok)
-    // kundak: yatık oval, bantlı; küçük yüz bir uçta (profil, yuvarlak motif yok: oval değil disk değil)
-    const bundle = (c, p, a) => { c.save(); c.translate(...p); c.rotate(a);
-      c.fillStyle = '#E9DCC0'; c.strokeStyle = SK.ink; c.lineWidth = 2.4; c.beginPath(); spline(c, [[-46, -6], [-30, -18], [10, -20], [34, -14], [44, -2], [36, 12], [0, 18], [-34, 14]], true, .8); c.fill(); c.stroke();
-      c.strokeStyle = 'rgba(122,58,34,.7)'; c.lineWidth = 2; for (const k of [-20, 0, 18]) { c.beginPath(); c.moveTo(k - 4, -17); c.quadraticCurveTo(k + 4, 0, k - 2, 16); c.stroke(); }
-      c.fillStyle = SK.clayL; c.beginPath(); c.ellipse(34, -6, 11, 9, 0, 0, TAU); c.fill(); c.strokeStyle = SK.ink; c.lineWidth = 1.6; c.stroke();
-      c.restore(); };
-    let bPos = null;
+    const STW = { ...STY_EPK, white: '#D98A55', red: '#2E1E16' }; // saç bandı koyu (kırmızı bant yok)
+    const chestE = [ex + 70, FL - 27 * s - 118]; // Epiktetos'un göğsü: bebeğin başı omzuna yakın
     if (t > tD - .2) {
-      const fw = { x: wx, s: 6.0, dir: -1, sty: STW, lk: LKW, seed: 55, idle: .5 };
-      // yürürken kollar göğüste (kundak): walkScene ik ile
-      const chest = [wx - 30, FL - 46.5 * 6 + 70];
-      const giveP = lerp2(chest, [ex + 175, FL - 27 * s - 95], take * .6);
-      if (!hold) bPos = giveP;
-      walkScene(ctx, null, wx, 6.0, t, -1, { noCam: true, ground: groundOf(() => FL), sty: STW, lk: LKW, stand: wst, lean: .03, seed: 55,
-        p: { mouthFlat: true, handN: 'flat', handF: 'flat', head: .06 }, ik: { hN: hold ? [wx - 26, FL - 46.5 * 6 + 120] : [giveP[0] + 16, giveP[1] + 14], hF: hold ? [wx - 10, FL - 46.5 * 6 + 130] : [giveP[0] - 26, giveP[1] + 16] } });
-      if (bPos) bundle(ctx, bPos, .05);
+      const chest = [wx - 46, FL - 46.5 * 6 - 96];
+      const bp = hold ? null : lerp2(chest, [chestE[0] + 120, chestE[1] + 10], take);
+      // kısa, alçak adım (etek açılmaz, diz eteğin içinde kalır)
+      walkScene(ctx, null, wx, 6.0, t, -1, { noCam: true, ground: groundOf(() => FL), sty: STW, lk: LKW, stand: wst, lean: .02, seed: 55, stride: 20,
+        p: { mouthFlat: true, handN: 'flat', handF: 'flat', head: .1, smile: .15 }, ik: hold ? { hN: [wx - 30, FL - 46.5 * 6 + 10], hF: [wx - 14, FL - 46.5 * 6 + 24] } : { hN: [bp[0] + 30, bp[1] + 22], hF: [bp[0] - 50, bp[1] + 20] } });
+      if (bp) baby(ctx, [bp[0] + 50, bp[1] - 4], PI + .15, t); // baş kadının omzuna doğru (sağ), gövde kolları üstünde
     }
-    // Epiktetos kucakta tutar: eller kundağın altında; baş bebeğe eğik
-    const lap = [ex + 140, FL - 27 * s - 80];
-    const fE = S2E.seat({ x: ex, s, dir: 1, lk: LK_EPK, seed: 3, extra: longDrape(LK_EPK.himCol), p: { torso: .06 + .06 * sit + .08 * take, neck: .08 + .1 * sit + .12 * take, head: .1 + .12 * sit + .14 * take, handN: 'flat', handF: 'flat', mouthFlat: true, smile: .25 * ramp(t, tBu, tBu + .6) } });
-    const tgt = hold ? lap : lerp2([ex + 110, FL - 27 * s + 40], [ex + 170, FL - 27 * s - 90], take);
-    fE.ik.hN = [tgt[0] + 30, tgt[1] + 18]; fE.ik.hF = [tgt[0] - 30, tgt[1] + 16];
+    // Epiktetos: bebeği göğsüne alır, baş bebeğe eğik
+    const fE = S2E.seat({ x: ex, s, dir: 1, lk: LK_EPK, seed: 3, feet: [26, 26], extra: longDrape(LK_EPK.himCol), p: { torso: .06 + .06 * sit + .06 * take, neck: .08 + .1 * sit + .14 * take, head: .1 + .12 * sit + .16 * take, handN: 'flat', handF: 'flat', mouthFlat: !(t > tBu), smile: .3 * ramp(t, tBu, tBu + .6) } });
+    const tgt = hold ? chestE : lerp2([ex + 110, FL - 27 * s + 40], [chestE[0] + 90, chestE[1] + 10], take);
+    fE.ik.hN = [tgt[0] + 105, tgt[1] + 34]; fE.ik.hF = [tgt[0] - 4, tgt[1] + 30];
     figure(ctx, fE);
-    if (hold) bundle(ctx, lap, .04);
-  }, { post: window.S2E.POST });
+    if (hold) baby(ctx, [chestE[0] - 6, chestE[1] - 8], -.18, t); // başı omzuna yakın (solda), ayak ucu sağda
+  };
+  // ── P051 · orta · F10 · Epiktetos evinde yalnız; sonra kucağında kundak bebek, yanında bir kadın (dadı) ──
+  // F10@yalnız: baş ve omuz düşer; @dostu: kadın bebeği göğsünde taşıyarak girer; F10@bebeği#1: bebeği göğsüne alır (sakallı, profil; hale ve yuvarlak motif yok)
+  plan('P051', (ctx, st) => window.S2E.ev51(ctx, st), { post: window.S2E.POST });
 })();

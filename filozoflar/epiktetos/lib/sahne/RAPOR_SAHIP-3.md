@@ -109,3 +109,15 @@ Düzeltilen her plana ve aynı yardımcıyı kullanan komşulara tam boyda yenid
 - Kod: `filozoflar/epiktetos/lib/sahne/s3/{kanca,kaynak,ders,kandil,saray}.js`
 - Kurgu özeti: `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s3/s3oz/sayfa01.jpg` ve `sayfa02.jpg`, genel bakış `genel.jpg`
 - Deneme kareleri: `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s3/k/`
+
+## Fable düzeltmeleri (izleyici_sentezi.md, mercek_hassasiyet.md [6] [7] [8] [14]; 2 Aralık)
+| Bulgu | Plan | Düzeltme | Tam boy bakılan |
+|---|---|---|---|
+| [7] Ayak ucu ve arkada açık renkli, taramalı alt bacak görünüyor; G10–G15'teki görüntü kuralı çiğneniyor | P064 (ayrıca P063, P067, P068) | `S3.epk`'e yere dek inen himation eteği eklendi: dizin önünden zemine geniş, kıvrımlı kumaş; alt bacak ve iki ayak tümüyle örtülü. Kural bütün G10–G15 oturuşlarına uygulandı. | P063, P064, P067, P068: bacak ve ayak yok |
+| [6] Büyük yüzde gülümseme muzip ya da alaycı okunuyor | P073 | Gülümseme .5'ten .06'ya indi, kısa ve ince kavis kaldı; çene altındaki ikinci çizgi kaldırıldı (`jaw: false`); 'hayatıdır'da düz ağız. | P073 (0,4 ve 0,97) |
+| [8] Hasta yatağı "ölü yatağı" okunuyor | P060 (ayrıca P061, P068, P073 panoları) | Gövde yastıkta daha kalkık, baş biraz öne dönük ve yavaşça kıpırdıyor. Göz açık; yalnız doğal göz kırpma var. Bir diz örtünün altında bükülü (tümsek). Örtünün üstündeki el ve bilek hafifçe kıpırdıyor. Sehpada kandilin yanına bir kâse kondu. İlk denemede ayak örtüden çıktı; diz azaltılıp bilek döndürülerek giderildi. | P060, P061 |
+| 6:24–6:42 düşüşü: kapalı cilt ve çevirisiz Yunanca | P059 | Kapalı cilt artık 0,5 sn. 'Öteki'de açılıyor, 'sekiz' ve 'yıl'da sayfalar çevriliyor, 'sözlüğü'nde bir madde satırı vurgulanıyor. Ostrakon oturunca altında Türkçe karşılık: “romatizma yüzünden” (Cormorant italik 58 px, panelli, y ≈ 812 ≤ 880, planın sonuna dek yaklaşık 3 sn). | P059 (0,08, 0,25, 0,9), P058 |
+
+- **Not (karşılık metni):** “romatizma yüzünden” merkezin istediği metin. Ama `kaynak/DOGRULAMA` ve senaryo notu "Romatizma değil hastalık" diyor (Fable Ö13). Fable de “bir akıntı yüzünden” önermişti. Seslendirme "bir hastalık yüzünden" diyor. Çelişki yönetmenin kararı; metin `kaynak.js` içindeki P059 `over`'ında tek satır.
+- **Yeni simge:** düzeltmeler yeni simge üretmedi. Etek düz bir kumaş kütlesi, kâse yarım elips; haç, kan ve kefen okuması yok.
+- **Kare süresi:** P073 0,93–0,97 sn, diğer düzeltilen planlar ≤ 0,8 sn (mb=4).

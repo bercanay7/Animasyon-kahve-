@@ -253,17 +253,18 @@
     const fl = S2E.corridor(ctx, t, { key: 'S2KOR2', phase: -300, door: [1500, 230], open: 1 - shut });
     const dEdge = 1500 + 115 * (1 - shut); // kapıdan geçen figür bu x'te kırpılır
     const walkGo = t > tS ? (t - tS) : 0, sp = 300;
-    const xs = [1000, 1140, 1280]; // asker, Epaphroditos, asker
+    const xs = [950, 1140, 1330]; // asker, Epaphroditos, asker (aralık geniş: eller birbirine değmez)
     const arrive = ramp(t, tG - .2, tG + 1.4, E.lin);
     const down = ramp(t, tEp - .1, tEp + .5, E.io2);
     const drawW = (x, s, lk, o) => { ctx.save(); ctx.beginPath(); ctx.rect(-2000, -1000, Math.max(0, dEdge + 2000), 3000); ctx.clip(); if (x < dEdge + 140) S2E.frWalk(ctx, x, s, t, 1, { gy: fl - 2, lk, ...o }); ctx.restore(); };
     const SOL = { ...LK_EPA, headgear: 'attic', garment: 'short', himation: false, robeCol: '#3A2E26', khiton: { col: '#3A2E26', edge: 1.0 }, beard: 'short' };
     // arka asker (sağdaki): Epaphroditos'un önünde yürür
-    const xA = lerp(560, xs[2], E.out2(arrive)) + walkGo * sp, xB = lerp(420, xs[0], E.out2(arrive)) + walkGo * sp, xE = xs[1] + walkGo * sp;
+    const xA = lerp(610, xs[2], E.out2(arrive)) + walkGo * sp, xB = lerp(420, xs[0], E.out2(arrive)) + walkGo * sp, xE = xs[1] + walkGo * sp;
     const stA = ramp(t, tG + 1.0, tG + 1.5, E.io2) * (1 - ramp(t, tS - .05, tS + .3, E.io2));
-    if (t > tG - .3) drawW(xA, 4.6, SOL, { stand: stA, lean: .04 });
-    drawW(xE, 4.6, LK_EPA, { stand: 1 - ramp(t, tS - .05, tS + .3, E.io2), ring: true, lean: .06 + .06 * down, p: { head: .14 * down, neck: .08 * down } });
-    if (t > tG - .3) drawW(xB, 4.6, SOL, { stand: stA, lean: .04 });
+    const SOLP = { p: { shN: .05, shF: -.05, elN: .25, elF: .25, handN: 'flat', handF: 'flat' } }; // asker kolları kendi yanında
+    if (t > tG - .3) drawW(xA, 4.6, SOL, { stand: stA, lean: .04, ...SOLP });
+    drawW(xE, 4.6, LK_EPA, { stand: 1 - ramp(t, tS - .05, tS + .3, E.io2), ring: true, lean: .06 + .06 * down, p: { head: .14 * down, neck: .08 * down, shN: .12, elN: .75, shF: .12, elF: .75, handN: 'fist', handF: 'fist' } }); // eller önde, bel altında kenetli (kimse tutmaz)
+    if (t > tG - .3) drawW(xB, 4.6, SOL, { stand: stA, lean: .04, ...SOLP });
     S2E.columns(ctx, [700, 2140]);
     // kandil kapının yanında: 'öldürtüyor'da söner (alev küçülür, ışık gider)
     if (lampOff < 1) { ctx.save(); ctx.globalAlpha = 1 - lampOff; lampStand(ctx, 1820, fl + 10, 300, t, 1); ctx.restore(); }

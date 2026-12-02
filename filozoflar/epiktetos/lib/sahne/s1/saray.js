@@ -11,8 +11,16 @@
   const frWalk = (ctx, t, x, s, dir, lk, o = {}) => walkScene(ctx, null, x, s, t, dir, { noCam: true, ground: groundOf(() => o.fl ?? FL), sty: STY_FR, lk, margin: 40, ...o, p: { mouthFlat: true, ...(o.p || {}) } });
   // ayakkabıcı köle: kısa khiton, sakalsız, kısa saç (siluet)
   const LK_AYK = S1.frLK(1, { garment: 'short', himation: false, beard: undefined, hairPts: HAIR_MOD });
-  // sandalet (ayakkabıcının elinde): küçük taban + iki kayış
-  const sandal = (G) => { G.part(g => g.ellipse(1.6, 4.2, 1.1, 3.2, .15, 0, TAU), { fill: '#8A5A34', outline: FR.black, olW: .22 }); G.paint(g => { g.moveTo(.6, 3); g.lineTo(2.6, 2.6); g.moveTo(.7, 5); g.lineTo(2.6, 4.8); }, FR.cream, .2, false); };
+  // Fable D1: ayakkabıcının üç planda (P011–P013) değişmeyen işareti: belde açık renkli deri önlük (bel → diz üstü)
+  const apron = (G, J) => { const R = q => rot(q, J.T), kn = lerp2(J.hip, J.LN.knee, .72);
+    G.part(c => spline(c, [R([-1.2, -9.2]), R([5.6, -9.4]), [kn[0] + 4.2, kn[1] + .5], [kn[0] - 1.5, kn[1] + 1.4], [J.hip[0] - 1, J.hip[1] + 2]], true, .6), { fill: '#E3CFA0', outline: FR.black, olW: .22 });
+    G.paint(c => { c.moveTo(...R([-1.2, -9.2])); c.lineTo(...R([5.6, -9.4])); }, '#8A5A34', .5, false); };
+  const aykX = o => ({ ...o, extra: apron });
+  // büyük sandalet: üstten görünen ayak izi biçimli açık deri taban (topuk dar, parmak ucu geniş) + çapraz koyu kayışlar; göğüs hizasında tutulur
+  // (ilk deneme: yandan uzun yuvarlak taban kalça hizasında → fallik okunuyordu; düzeltildi)
+  const SOLE = [[-2.2, 2.5], [-2.4, 5], [-1.6, 8], [-2.9, 12], [-3, 15], [-1.8, 17.6], [.8, 18.4], [3.1, 17.2], [3.8, 13.5], [2.7, 9], [2.5, 5], [1.9, 2.5], [0, 1.6]];
+  const sandal = (G) => { G.part(g => spline(g, SOLE, true, .7), { fill: '#D9B57A', outline: FR.black, olW: .25 });
+    G.paint(g => { g.moveTo(-2.3, 6); g.lineTo(2.5, 6.4); g.moveTo(-2.8, 11.2); g.lineTo(3.2, 11.6); g.moveTo(-2.4, 6.4); g.lineTo(3.4, 12.8); g.moveTo(2.4, 6.4); g.lineTo(-2.8, 12.6); g.moveTo(-.2, 14.8); g.lineTo(.3, 17.6); }, '#5A3A22', .45, false); };
 
   // P007 · geniş · B01 · Vazo zemininden saraya: kapıdan dışa açılan sıva maskesi (kapı A); koridorda tomarlı Epaphroditos
   //   B01@sarayı: plan içinde fresk geçişi (sıva maskesi saray kapısından dışa, saydam karışım yok)
@@ -68,10 +76,10 @@
     const go = ramp(t, tS + .25, st.end + .5, E.lin), turn = S1.turnK(t, tS - .05, .3);
     const xb = lerp(1340, 1700, go), xs = lerp(1020, 1380, go), bow = ramp(t, tB - .1, tB + .5, E.io2);
     ctx.save(); S1.flipAt(ctx, xs, turn);
-    frWalk(ctx, t, xs, s, -1, LK_AYK, { fl, stand: go > 0 ? 0 : 1, dist: -xs * Math.sign(turn), lean: .03, neck: .18 * bow, head: .15 * bow, p: { handN: 'flat', handF: 'flat' } });
+    frWalk(ctx, t, xs, s, -1, LK_AYK, aykX({ fl, stand: go > 0 ? 0 : 1, dist: -xs * Math.sign(turn), lean: .03, neck: .18 * bow, head: .15 * bow, hold: { N: sandal }, p: { handN: 'fist', handF: 'flat', shN: .55, elN: 1.75 } }));
     ctx.restore();
     ctx.save(); S1.flipAt(ctx, xb, turn);
-    frWalk(ctx, t, xb, s * 1.03, -1, S1.frLK(2), { fl, stand: go > 0 ? 0 : 1, dist: -xb * Math.sign(turn), lean: .04, p: { handN: 'fist', shN: go > 0 ? .4 : .2, elN: 1.2 } });
+    frWalk(ctx, t, xb, s * 1.14, -1, S1.frLK(2, { himCol: '#5A2848', robeCol: '#2A2228', beard: 'short' }), { fl, stand: go > 0 ? 0 : 1, dist: -xb * Math.sign(turn), lean: .04, p: { handN: 'fist', shN: go > 0 ? .4 : .2, elN: 1.2 } });
     ctx.restore();
     S1.post(ctx, 1);
   }, S1.O());
@@ -101,7 +109,7 @@
     // ayakkabıcı: 'adam'da kapıdan çıkar, sola yürür; başı dik; elinde sandalet
     if (t > tAd - .4) {
       const go = ramp(t, tAd - .4, st.end + .4, E.lin), x = lerp(1000, 640, go), up = ramp(t, tY - .2, tY + .4, E.io2);
-      frWalk(ctx, t, x, s, -1, LK_AYK, { stand: 0, lean: .02 - .04 * up, neck: -.05 * up, head: -.1 * up, hold: { N: sandal }, p: { shN: .4, elN: 1.4, handN: 'fist' } });
+      frWalk(ctx, t, x, s, -1, LK_AYK, aykX({ stand: 0, lean: .02 - .04 * up, neck: -.05 * up, head: -.1 * up, hold: { N: sandal }, p: { shN: .55, elN: 1.75, handN: 'fist' } }));
     }
     S1.post(ctx, 1);
   }, S1.O());
@@ -122,13 +130,14 @@
     brushLine(ctx, [600, 300], [600, 860], FR.ochreD, 8, 3); brushLine(ctx, [750, 300], [750, 860], FR.ochreD, 8, 4);
     // sıra (bank) ve oturan ayakkabıcı (sağda, sola bakar), elinde sandalet
     ctx.fillStyle = '#5A3A26'; ctx.fillRect(860, fl - 150, 760, 22); ctx.fillRect(880, fl - 128, 20, 128); ctx.fillRect(1580, fl - 128, 20, 128);
-    const fA = S1.sitF(1420, fl, s, -1, LK_AYK, { mouthFlat: true, head: -.04, shN: .5, elN: 1.3, handN: 'fist' }, { sty: STY_FR, seed: 44, hh: 27, fx: 24 });
+    const fA = S1.sitF(1420, fl, s, -1, LK_AYK, { mouthFlat: true, head: -.04, shN: .6, elN: 1.7, handN: 'fist' }, { sty: STY_FR, seed: 44, hh: 27, fx: 24, extra: apron });
     fA.hold = { N: sandal }; S1.fig(ctx, fA);
     // Epaphroditos: 'efendiyi'de baş eğer (gövde dik); 'danışıyor'da sıranın sol ucuna oturur
     const bw = ramp(t, tE - .15, tE + .5, E.io2) * (1 - .6 * ramp(t, tD, tD + .8, E.io2)), sit = ramp(t, tD - .1, tD + .9, E.io2);
     const fSt = epa(800, fl, s, 1, {}), fSi = S1.sitF(960, fl, s, 1, LK_EPA, {}, { sty: STY_FR, fx: 20 });
     const hip = lerp(0, 1.5, sit), kn = lerp(0, 1.5, sit);
-    const f = { ...fSt, x: lerp(800, 960, sit), y: lerp(fSt.y, fSi.y, sit), p: { ...fSt.p, torso: .03 + .1 * Math.sin(sit * PI), neck: .22 * bw, head: .2 * bw, hipN: hip, knN: kn, hipF: hip, knF: kn, ankN: 0, ankF: 0, mouthOpen: S1.talk(t, tD + .1, st.end) * .6 } };
+    const low = ramp(t, tD - .3, tD + .6, E.io2), lis = ramp(t, tD + .4, tD + 1, E.io2);
+    const f = { ...fSt, x: lerp(800, 960, sit), y: lerp(fSt.y, fSi.y, sit), p: { ...fSt.p, shN: .55 - .45 * low, elN: 1.75 - 1.2 * low, torso: .03 + .1 * Math.sin(sit * PI) + .1 * lis, neck: .22 * bw + .12 * lis, head: .2 * bw + .06 * lis, hipN: hip, knN: kn, hipF: hip, knF: kn, ankN: 0, ankF: 0, mouthOpen: S1.talk(t, tD + .1, st.end) * .6 } };
     f.ik = sit < .02 ? fSt.ik : { fN: [lerp(fSt.ik.fN[0], fSi.ik.fN[0], sit), fl - 3 - 3 * s * (1 - sit), 0], fF: [lerp(fSt.ik.fF[0], fSi.ik.fF[0], sit), fl - 3 - 3 * s * (1 - sit), 0] };
     epaDraw(ctx, f);
     S1.post(ctx, 1);
@@ -141,37 +150,53 @@
     f.ik = k < .01 ? fS.ik : undefined;
     return f;
   }
-  // kese: yerde, 'milyon'da ağzı açılır, birkaç altın sikke görünür
+  // kese (Fable D1: espri görünsün): büyük, ağzı 'milyon'da açılır ve taşar; sikkeler ağızdan yere dökülüp yığın olur.
+  // Sikkeler rastgele değil düzgün yığın (üst üste sıra): iki nokta + yay (gülen surat) dizilişi oluşmaz.
   function purse(ctx, x, y, op, t) {
-    ctx.save(); ctx.translate(x, y);
-    ctx.fillStyle = '#6A4A2E'; ctx.strokeStyle = FR.black; ctx.lineWidth = 2.4;
-    ctx.beginPath(); ctx.moveTo(-34, 0); ctx.quadraticCurveTo(-44, -40, -14 - 10 * op, -58 - 6 * op); ctx.lineTo(14 + 10 * op, -58 - 6 * op); ctx.quadraticCurveTo(44, -40, 34, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
-    if (op > 0) { ctx.fillStyle = '#2B1E18'; ctx.beginPath(); ctx.ellipse(0, -60 - 6 * op, 24 * op, 6 * op, 0, 0, TAU); ctx.fill();
-      ctx.fillStyle = FR.gold; ctx.strokeStyle = FR.goldD; ctx.lineWidth = 1.5;
-      [[-14, -64, 0], [4, -70, .15], [18, -62, .3], [42, -6, .45], [58, -4, .6], [-48, -5, .5]].forEach(([cx, cy, d]) => { const a = clamp((op - d) / .4); if (a <= 0) return; ctx.beginPath(); ctx.ellipse(cx, cy - (1 - a) * 20, 8, 5, 0, 0, TAU); ctx.fill(); ctx.stroke(); }); }
-    ctx.strokeStyle = FR.ochreD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-16, -50); ctx.quadraticCurveTo(0, -44, 16, -50); ctx.stroke();
+    ctx.save(); ctx.translate(x, y); const k = 2.1; ctx.scale(k, k);
+    ctx.fillStyle = '#6A4A2E'; ctx.strokeStyle = FR.black; ctx.lineWidth = 2.4 / k;
+    // çuval kese: şişkin gövde, büzülmüş boyun (ip bağı), üstte kumaş fırfırı (çömlek okunmasın; gülen ağız çizgisi yok)
+    const nk = 9 + 9 * op;
+    ctx.beginPath(); ctx.moveTo(-30, 0); ctx.bezierCurveTo(-54, -8, -50, -40, -nk, -48); ctx.lineTo(-nk - 8, -60); ctx.lineTo(-nk + 2, -56); ctx.lineTo(-4, -63); ctx.lineTo(4, -57); ctx.lineTo(nk - 2, -62); ctx.lineTo(nk + 8, -58); ctx.lineTo(nk, -48);
+    ctx.bezierCurveTo(50, -40, 54, -8, 30, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(30,18,10,.55)'; ctx.lineWidth = 1.4 / k; for (const dx of [-22, -6, 12]) { ctx.beginPath(); ctx.moveTo(dx * .4, -46); ctx.quadraticCurveTo(dx, -26, dx * .9, -4); ctx.stroke(); }
+    ctx.strokeStyle = FR.ochreD; ctx.lineWidth = 3.4 / k; ctx.beginPath(); ctx.moveTo(-nk - 1, -49); ctx.lineTo(nk + 1, -49); ctx.moveTo(nk, -49); ctx.quadraticCurveTo(nk + 10, -44, nk + 8, -34); ctx.stroke();
+    const coin = (cx, cy) => { ctx.beginPath(); ctx.ellipse(cx, cy, 7, 2.6, 0, 0, TAU); ctx.fill(); ctx.stroke(); };
+    ctx.fillStyle = FR.gold; ctx.strokeStyle = FR.goldD; ctx.lineWidth = 1.2 / k;
+    if (op > 0) {
+      // ağızda taşan tepe: üst üste yatay sikke sıraları (tümsek biçimi)
+      const rows = [[-20, -64, 6], [-14, -69, 5], [-8, -74, 4], [-2, -79, 3]];
+      rows.forEach(([x0, yy, n], r) => { const a = clamp((op - r * .12) / .35); if (a <= 0) return; for (let i = 0; i < n; i++) coin(x0 + i * 10 + (r % 2) * 2, yy - (1 - a) * 12); });
+      // yere dökülen yığınlar (sağda ve solda, alçak sıralar)
+      const sp = clamp((op - .35) / .65);
+      for (const [px, n0] of [[52, 5], [-58, 4]]) for (let r = 0; r < 3; r++) { const n = n0 - r; for (let i = 0; i < n; i++) { const a = clamp(sp * 3 - r - i * .15); if (a <= 0) continue; coin(px + (i - n / 2) * 10 + r * 4, -2 - r * 5 - (1 - a) * 30); } }
+    }
     ctx.restore();
   }
   // P014 · orta · B08 · Bir adam Epaphroditos'un dizlerine kapanır, ağlar
-  //   (ara) B08@biri: adam soldan gelir · B08@kapanıp: diz çöker (gövde dik), elleri efendinin dizlerinde · (ara) B08@ağlıyor: omuzları sarsılır
-  //   B08@milyon: yerdeki kesenin ağzı açılır, sikkeler görünür
+  //   Fable [1] (engelleyici, düzeltildi): adam efendiden ~190 px solda diz çöker; aralarında açık zemin. Başı öne eğik, elleri KENDİ yüzünde (ağlar), uzanmaz.
+  //   (ara) B08@biri: adam soldan gelir · B08@kapanıp: diz çöker; Epaphroditos tomarı indirip yarım adım geri çekilir · (ara) B08@ağlıyor: omuzlar sarsılır, eller yüze
+  //   B08@milyon: büyük kese ağzından taşar, sikkeler yere dökülür (zengin adam: okra himation)
   plan('P014', (ctx, st) => {
     const t = st.t, tK = PE('P014', 0), tM = PE('P014', 1), tB = Wd('B08', 'biri'), tAg = Wd('B08', 'ağlıyor');
-    S1.cam(ctx, lerp(1000, 1030, E.sine(st.p)), 600, lerp(1.25, 1.3, E.sine(st.p)));
+    S1.cam(ctx, lerp(980, 1010, E.sine(st.p)), 600, lerp(1.25, 1.3, E.sine(st.p)));
     S1.fresco(ctx, 'S1P14', { top: 160, dado: 800, base: 900, phase: -40, mod: [['red', 480], ['vista', 140], ['ochre', 360], ['vista', 140]] });
-    lampStand(ctx, 1500, FL + 10, 300, t, 1);
-    const s = 4.8;
-    // Epaphroditos sağda, sola bakar; şaşkın değil, tepeden bakar
-    const fE = epa(1220, FL, s, -1, { head: .08, neck: .05 });
+    lampStand(ctx, 1560, FL + 10, 300, t, 1);
+    const s = 4.8, back = ramp(t, tK - .1, tK + .7, E.io2);
+    // Epaphroditos sağda, sola bakar; 'kapanıp'ta tomarı indirir ve yarım adım geri çekilir (şaşkınlık P016'ya bağ)
+    const fE = epa(lerp(1250, 1300, back), FL, s, -1, { head: .08 - .06 * back, neck: .05, shN: .55 - .45 * back, elN: 1.75 - 1.25 * back, torso: -.04 * back });
     epaDraw(ctx, fE);
-    const { J, p } = S1.jp(ctx, fE), knE = add(p(J.LN.knee), [4, 1.5 * s]);
-    // adam: 'biri'de soldan yürür, 'kapanıp'ta diz çöker
-    const go = ramp(t, tB - .3, tK - .1, E.lin), x = lerp(720, 1010, go), k = ramp(t, tK - .1, tK + .6, E.io2);
-    const cry = ramp(t, tAg - .1, tAg + .3) * Math.sin(t * 19) * .035;
-    purse(ctx, 870, FL - 2, ramp(t, tM - .15, tM + .7, E.out2), t);
-    if (k <= 0) frWalk(ctx, t, x, s, 1, S1.frLK(2), { stand: ramp(t, tK - .5, tK - .1, E.io2), lean: .08, p: { head: .12, neck: .1 } });
-    else { const f = kneelF(1010, FL, s, 1, k, { neck: .22 + cry, head: .18 + cry * 1.5, torso: .05 + cry, handN: 'open', handF: 'open', mouthFlat: true });
-      f.ik = { ...(f.ik || {}), hN: lerp2([1040, FL - 22 * s], knE, k), hF: lerp2([1030, FL - 20 * s], [knE[0] - 8, knE[1] + 18], k) };
+    // kese: adamın arkasında (solda), büyük
+    purse(ctx, 690, FL - 2, ramp(t, tM - .15, tM + .9, E.out2), t);
+    // adam: 'biri'de soldan yürür, 'kapanıp'ta diz çöker (kalça x 960; efendinin önü x ≈ 1200 → arada açık zemin)
+    const RICH = { himCol: '#B8862E', robeCol: '#3A2E26' };
+    const go = ramp(t, tB - .3, tK - .1, E.lin), x = lerp(700, 960, go), k = ramp(t, tK - .1, tK + .6, E.io2);
+    const cr = ramp(t, tAg - .15, tAg + .35, E.io2), cry = cr * Math.sin(t * 19) * .03;
+    if (k <= 0) frWalk(ctx, t, x, s, 1, S1.frLK(2, RICH), { stand: ramp(t, tK - .5, tK - .1, E.io2), lean: .08, p: { head: .12, neck: .1 } });
+    else { const f = kneelF(960, FL, s, 1, k, { torso: .12 + .1 * cr + cry, neck: .3 + .1 * cr + cry, head: .3 + .1 * cr, handN: 'flat', handF: 'flat', mouthFlat: true }, { lk: RICH });
+      const { J, M } = joints(ctx, f), face = headPt(ctx, J, M, [3.5, -4]), kn = jointPt(ctx, M, J.LN.knee), hip = jointPt(ctx, M, J.hip);
+      const rest = [lerp(hip[0], kn[0], .75), kn[1] - 3 * s];
+      f.ik = { hN: lerp2(rest, [face[0] + 1.5 * s, face[1] + 2.5 * s], cr), hF: lerp2([rest[0] - 4, rest[1] + 4], [face[0] + .5 * s, face[1] + 3.5 * s], cr) };
       S1.fig(ctx, f); }
     S1.post(ctx, 1);
   }, S1.O());

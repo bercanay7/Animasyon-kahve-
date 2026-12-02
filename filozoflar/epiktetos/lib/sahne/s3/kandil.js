@@ -129,7 +129,7 @@
     S3.reveal(ctx, pR, c => S3.tri(c, t, 2, 1220, y0, 620, h, { z2: 1.45 }), { seed: 83 });
     // ortada kölenin sakin yüzü (kapak A'nın yüzü; kapalı ağızlı kısa gülümseme)
     S3.panel(ctx, 730, y0, 460, h, 1062, 190, 11.5, c => { epkGlaze(c, { x: 1300, y: 420, r: 1300 }); wallBand(c, 150);
-      const fS = kSlave(t, S3.kP(.3, .5), {}); fS.preArm = seatPatch('#7A3A22'); shadedFigure(c, fS, { light: { x: 1000, y: 240, r: 260, c: 'rgba(255,190,120,A)', a: .12 } }); }); // yalnız köle (kollar ve gölge çizilmez: hız)
+      const fS = kSlave(t, S3.kP(.3, .06 * (1 - ramp(t, tY - .1, tY + .8, E.io2))), {}); fS.lk = { ...LK_KOLE, jaw: false }; /* Fable [6]: sakin, kısa kavis, çene çizgisi yok; 'hayatıdır'da düz ağız */ fS.preArm = seatPatch('#7A3A22'); shadedFigure(c, fS, { light: { x: 1000, y: 240, r: 260, c: 'rgba(255,190,120,A)', a: .12 } }); }); // yalnız köle (kollar ve gölge çizilmez: hız)
   }, { mb: 4 });
 
   // P075 · yakın · H07 · Kandil ve boş tabure
