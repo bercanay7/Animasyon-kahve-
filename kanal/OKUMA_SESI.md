@@ -8,7 +8,7 @@ Bu dosya iki iş görür:
 
 `kanal/BAKIS.md` kanalın ilkeleridir (28 Kasım, on soru). Bu dosya o ilkelerin kullanıcının elinde nasıl işlediğidir. Eğilim kural değildir; başkan bir eğilimi bir videoda bilerek dışarıda bırakabilir. Kopya da değildir: amaç kullanıcının yerine yazmak değil, onun ilk cümlesine yakın bir yerden başlamak.
 
-## Eğilimler (5 okumadan; her biri kanıtıyla)
+## Eğilimler (6 okumadan; her biri kanıtıyla)
 
 1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus.
    - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
@@ -30,6 +30,11 @@ Bu dosya iki iş görür:
    - Marcus: "tarihsel dedektiflik" istemedi.
    - **Gerilim:** "bildiğimiz hikâyeyi arşivle bozmak" bakışını seviyor (22 Kasım). Ayrım şu: arşiv hikâyeyi ters çeviriyorsa sahne olur (Epiktetos'un ikinci anlatısı), yalnız "kim doğru?" diye soruyorsa tek cümle olur.
 8. **Kanalın kendi evreni.** Yeni bir hikâyeyi eski videolara bağlar (Sisifos, Milton). Bu bağ bitiş ekranına ve sabit yoruma malzemedir.
+10. **Söz ile eylem arasındaki açıklık.** Kişinin yazdığıyla yaptığını yan yana koyar; çelişki onu rahatsız eder ve çekici bulur. Hüküm vermez, iki tanığı birlikte gösterir.
+   - Seneca: "söylem ile eylem arasındaki açıklık"; "söylediği gibi yaşamayanın sözü yalan mı olur?"
+   - Aristoteles: köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet.
+   - **Başkanın notu:** iki bölümde yön ters. Seneca'da söz eylemden iyiydi; Aristoteles'te eylem sözden iyi. Bu bir tekrar değil ayna, yine de anlatım bunu açıkça kurmalı.
+11. **Nesne değil insan, ama yapı düşünür.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama seçim anında insanı seçer (Aristoteles'te kitaplar değil kaçan adam). Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
 9. **Psikoloji okuyor.** Psikolojik kavramlarla düşünür ("kurban psikolojisi", "zalime ihtiyaç"). Kanal bunu klinik iddia olarak değil okuma olarak kullanır (`BAKIS.md` ilke 5).
 
 ## Usul (her yeni bölümde)
@@ -48,9 +53,9 @@ Bu dosya iki iş görür:
 | 2 Ara | Epiktetos | göz efendi Epaphroditos; rahatsız eden zalime ihtiyaç | aynı | tuttu | (yok; okuma seslendirmeden sonra soruldu) |
 | 2 Ara | Seneca | göz Paulina | göz Seneca'nın kendi kalemi; rahatsız eden zorbanın yanındaki aydın, cesaret mi ortaklık mı; raftaki öğüt (dış kaynak: Gemini) | tutmadı | melodram karşıtlığı; güç ilişkisinin yanındaki; tüketim tavrı |
 | 3 Ara | Marcus Aurelius | göz defter ve onu okuyan biz | aynı; ek: affetmeyi ödül saymak romantik, tarihsel dedektiflik istemez, tüketim notu (dış kaynak: Gemini) | kısmen | romantizm karşıtlığı; kaynak çekişmesine sabırsızlık |
-| 3 Ara | Aristoteles | aşağıda, kullanıcıya sorulacak | — | — | — |
+| 3 Ara | Aristoteles | göz kitaplar (mahzen); rahatsız eden uydurma Durant sözü | göz kaçan Aristoteles, Sokrates'in aynası (o kaldı, bu kaçtı; korkaklık mı, ders mi, hüküm açık); rahatsız eden yazı ile eylem çelişkisi (köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet). Seçeneklerden seçti, kendi cümlesi yok; dış kaynak yok | tutmadı | nesne değil insan; serinin yapısal aynası; söz ile eylem çelişkisi (eğilim 10); tüketim teması seride iki kez geçtiği için seçilmedi |
 
-Toplam: 1 tuttu, 2 kısmen, 1 tutmadı. Eşik henüz yok.
+Toplam: 1 tuttu, 2 kısmen, 2 tutmadı. Eşik henüz yok.
 
 ### Aristoteles için başkanın tahmini (kullanıcıya sorulmadan önce yazıldı, 3 Aralık)
 - **Göz:** kitaplar. Aristoteles'in yazıları Theophrastos'tan Neleus'a geçer, mirasçılar onları bir mahzende saklar, nem ve kurt yer, iki yüz yıl sonra Sulla Roma'ya götürür (Strabon XIII.1.54). Sokrates'in mirası başkasının kaleminde yaşadı; Aristoteles'inki kendi kaleminde neredeyse çürüdü. (Eğilim 4 ve Sokrates okumasındaki "düşünsel miras.")
