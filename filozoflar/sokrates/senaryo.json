@@ -1,0 +1,701 @@
+{
+ "voice": "Emrullah (ElevenLabs voice_id DpEiQMnL9WxMsymCsjPY; 3 Aralık creative_list_voices ile bulundu, önceki videolarla aynı)",
+ "revizyon": "rev2 (3 Aralık 2026): Fable senaryo okuması (fable/senaryo_okumasi.md: 5 engelleyici, 25 öneri) ve merkezin K1 notları işlendi",
+ "not": "Kaynak kısaltmaları kaynak/DOGRULAMA.md. İskelet: Harmon, kahraman Platon. Alıntılar bizim Türkçemiz (Fowler 1914, Lamb 1924, Bury 1929, Hicks 1925, Carter).",
+ "segments": [
+  {
+   "id": "A01",
+   "bolum": "Kanca",
+   "tts": "[calmly] Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı.",
+   "alt": "Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı.",
+   "kaynak": "PH 117a-b (kâse, zehir); KR 45a-c (kaçış). Görüntü: David'in tablosundan kâseye uzanan el (kapak A'nın nesnesi; ilk kare testi). Kapak A vaadi ~0:05."
+  },
+  {
+   "id": "A02",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bu sahneyi bize anlatan adam ise o gün orada değildi. Ama bu ölümün en ünlü tablosunda, yatağın ucunda oturuyor.",
+   "alt": "Bu sahneyi bize anlatan adam ise o gün orada değildi. Ama bu ölümün en ünlü tablosunda, yatağın ucunda oturuyor.",
+   "kaynak": "PH 59b; David 1787 (Met 31.45). Görüntü: kamera kâseden ayak ucundaki yaşlı adama kayar, küçük kırmızı ok. Kapak B vaadi ~0:12 (merkezin zorunlu notu; Fable Ö1-Ö2).",
+   "isaret": "T merak (D2)"
+  },
+  {
+   "id": "A03",
+   "bolum": "Kanca",
+   "tts": "[calmly] Adı Platon, Sokrates'in öğrencisi. Hocasının son gününü yazarken kendi adını şöyle andı: Platon hastaydı sanırım.",
+   "alt": "Adı Platon, Sokrates'in öğrencisi. Hocasının son gününü yazarken kendi adını şöyle andı: \"Platon hastaydı sanırım.\"",
+   "kaynak": "PH 59b 'But Plato, I think, was ill.' Yazarın Platon olduğu söylendi (Fable Ö1)."
+  },
+  {
+   "id": "A04",
+   "bolum": "Kanca",
+   "tts": "[calmly] Sokrates ise hayatında tek bir kitap yazmadı. Ondan geriye ne kaldıysa, o gün odada olmayan bu öğrencinin eliyle kaldı.",
+   "alt": "Sokrates ise hayatında tek bir kitap yazmadı. Ondan geriye ne kaldıysa, o gün odada olmayan bu öğrencinin eliyle kaldı.",
+   "kaynak": "DL I.16 ('others wrote nothing at all, as was the case according to some authorities with Socrates'). 'Kitap': hücrede şiir yazdı (PH 60d). Başlığın olgusu ve kullanıcının miras okuması.",
+   "isaret": "T merak (başlık sorusu)"
+  },
+  {
+   "id": "A05",
+   "bolum": "Kanca",
+   "tts": "[calmly] Ben Sokrates'in hikâyesinde Sokrates'e değil, o odada olmayan öğrenciye bakıyorum.",
+   "alt": "Ben Sokrates'in hikâyesinde Sokrates'e değil, o odada olmayan öğrenciye bakıyorum.",
+   "kaynak": "Kurye 'ben' 1. Ana arama ifadesi 'Sokrates'in hikâyesi' (Fable Ö25). Eski A06 (köprü ve tekrar) çıkarıldı; yıl C01'e taşındı (Fable Ö3)."
+  },
+  {
+   "id": "B01",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Atina'nın çarşısında çoğu zaman yalınayak dolaşan bir adam, insanları sorularıyla durduruyor.",
+   "alt": "Atina'nın çarşısında çoğu zaman yalınayak dolaşan bir adam, insanları sorularıyla durduruyor.",
+   "kaynak": "PHR 229a (yalınayak); AP 17c (çarşıda konuşur). Hikâye ~0:30'da başlar."
+  },
+  {
+   "id": "B02",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Bir gün bir komutana cesaretin ne olduğunu soruyor. Komutan emin: cesur adam yerinde kalır, düşmandan kaçmaz.",
+   "alt": "Bir gün bir komutana cesaretin ne olduğunu soruyor. Komutan emin: cesur adam yerinde kalır, düşmandan kaçmaz.",
+   "kaynak": "Platon, Lakhes 190e ('stays at his post and fights the enemy'; Lamb 1924, depoda değil, Perseus tlg0059.tlg019). Kaçmak/kalmak ekimi; D18'de döner. Merkez notu 2: sorgu sahnesi."
+  },
+  {
+   "id": "B03",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Sokrates bir soru daha soruyor: Peki kaçarken savaşanlar? İskitler geri çekilirken de savaşır. Onlar korkak mı?",
+   "alt": "Sokrates bir soru daha soruyor: \"Peki kaçarken savaşanlar? İskitler geri çekilirken de savaşır. Onlar korkak mı?\"",
+   "kaynak": "Lakhes 191a-b ('as the Scythians are said to fight, as much fleeing as pursuing'). Homeros örneği çıkarıldı."
+  },
+  {
+   "id": "B04",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Komutanın tanımı dağılıyor. Devlet adamlarına sorduğunda ise karşısındakiler ondan nefret ediyor.",
+   "alt": "Komutanın tanımı dağılıyor. Devlet adamlarına sorduğunda ise karşısındakiler ondan nefret ediyor.",
+   "kaynak": "Lakhes 191c vd. (tanım çöker); AP 21c-d ('I became hateful to him'), 23a."
+  },
+  {
+   "id": "B05",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Mahkemede kendisi anlatacaktı: her şey Delfi'deki bir kehanetle başlamış. Kâhin, Sokrates'ten bilge kimse yok demiş.",
+   "alt": "Mahkemede kendisi anlatacaktı: her şey Delfi'deki bir kehanetle başlamış. Kâhin, Sokrates'ten bilge kimse yok demiş.",
+   "kaynak": "AP 21a. -miş kipinin gerekçesi cümlede (Fable küçük). C11'deki 'Delfi'deki tanrı'nın ekimi (Fable Ö4). | 3 Aralık: merkezin kararıyla filmden çıkarıldı (kredisiz, build_vo 'cikar'); C11 'Delfi'deki tanrı' kendi başına duruyor. Mahkeme girişi öne alındı.",
+   "cikar": true
+  },
+  {
+   "id": "B06",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Peşinden gençler geliyor, onun gibi soru sormayı öğreniyor. Bunlardan biri soylu bir aileden gelen Platon.",
+   "alt": "Peşinden gençler geliyor, onun gibi soru sormayı öğreniyor. Bunlardan biri soylu bir aileden gelen Platon.",
+   "kaynak": "AP 23c; DL III.1, III.6."
+  },
+  {
+   "id": "B07",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Anlatılır ki Platon bir tragedya yarışmasına girmek üzereyken tiyatronun önünde Sokrates'i dinledi, ve yazdığı şiirleri ateşe attı.",
+   "alt": "Anlatılır ki Platon bir tragedya yarışmasına girmek üzereyken tiyatronun önünde Sokrates'i dinledi, ve yazdığı şiirleri ateşe attı.",
+   "kaynak": "DL III.5 ('when he was about to compete for the prize with a tragedy, he listened to Socrates in front of the theatre of Dionysus, and then consigned his poems to the flames'). Geç anlatı: 'anlatılır ki'. D04'ü aynalar (öğrenci şiirini yakar, hoca hücrede şiire başlar; Fable Ö21 ek malzeme)."
+  },
+  {
+   "id": "B08",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Atina uzun bir savaşı kaybetti. Yönetimi otuz kişilik bir kurul ele geçirdi. İçlerinde Platon'un akrabaları vardı.",
+   "alt": "Atina uzun bir savaşı kaybetti. Yönetimi otuz kişilik bir kurul ele geçirdi. İçlerinde Platon'un akrabaları vardı.",
+   "kaynak": "L7 324c-d ('Thirty were established as irresponsible rulers'; Kharmides, Kritias). 'Darbe' çıkarıldı (Fable Ö7). Platon'un siyaset niyeti F05'te."
+  },
+  {
+   "id": "B09",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Otuzlar Sokrates'i ve dört kişiyi çağırdı: bir yurttaşı getireceklerdi, idam edilsin diye. Dördü gitti. Sokrates evine döndü.",
+   "alt": "Otuzlar Sokrates'i ve dört kişiyi çağırdı: bir yurttaşı getireceklerdi, idam edilsin diye. Dördü gitti. Sokrates evine döndü.",
+   "kaynak": "AP 32c-d ('with four others'; 'I simply went home'). Fable Ö8."
+  },
+  {
+   "id": "B10",
+   "bolum": "Soru soran adam",
+   "tts": "[calmly] Otuzlar devrildi, demokrasi geri geldi. Ve birkaç yıl sonra Sokrates mahkemeye çıkarıldı.",
+   "alt": "Otuzlar devrildi, demokrasi geri geldi. Ve birkaç yıl sonra Sokrates mahkemeye çıkarıldı.",
+   "kaynak": "L7 325b-c. Otuzlar 404-403, dava 399."
+  },
+  {
+   "id": "C01",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Milattan önce üç yüz doksan dokuz. Bir adam sadece soru sorduğu için mahkemeye çıkarılabilir mi?",
+   "alt": "MÖ 399. Bir adam sadece soru sorduğu için mahkemeye çıkarılabilir mi?",
+   "kaynak": "Yıl (DL II.44); bölüm sorusu. Mahkemeye ~1:30'da girilir (merkez notu 2: en geç 1:45).",
+   "isaret": "T bölüm sorusu"
+  },
+  {
+   "id": "C02",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Suçlama şuydu: şehrin tanıdığı tanrıları tanımamak ve gençleri baştan çıkarmak.",
+   "alt": "Suçlama şuydu: şehrin tanıdığı tanrıları tanımamak ve gençleri baştan çıkarmak.",
+   "kaynak": "AP 24b-c (üçüncü yan, 'yeni ruhani varlıklar', açıklamada). Tarihî bağlamında."
+  },
+  {
+   "id": "C03",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Yüzlerce Atinalı yurttaş yargıç olarak oturuyordu. Dinleyenlerin arasında Platon da vardı.",
+   "alt": "Yüzlerce Atinalı yurttaş yargıç olarak oturuyordu. Dinleyenlerin arasında Platon da vardı.",
+   "kaynak": "AP 34a, 38b. Sayı verilmedi."
+  },
+  {
+   "id": "C04",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Sokrates yargıçlara yıllar önce izledikleri bir komediyi hatırlattı. Aristophanes'in oyununda havada yürüdüğünü söyleyen, saçma sapan konuşan bir Sokrates vardı.",
+   "alt": "Sokrates yargıçlara yıllar önce izledikleri bir komediyi hatırlattı. Aristophanes'in oyununda havada yürüdüğünü söyleyen, saçma sapan konuşan bir Sokrates vardı.",
+   "kaynak": "AP 19c ('you yourselves saw these things in Aristophanes' comedy, a Socrates being carried about there, proclaiming that he was treading on air'); 18b-d. Merkezin üç tanık önerisi: ekim burada, F08'de döner."
+  },
+  {
+   "id": "C05",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Yargıçların çoğu onu ilk kez çocukken, böyle sözlerden tanımıştı.",
+   "alt": "Yargıçların çoğu onu ilk kez çocukken, böyle sözlerden tanımıştı.",
+   "kaynak": "AP 18b-c ('they got hold of most of you in childhood')."
+  },
+  {
+   "id": "C06",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] O dönemde sanıklar ağlar, çocuklarını mahkemeye getirip merhamet dilerdi. Evde karısı Ksantipe ve üç oğlu vardı. Sokrates hiçbirini getirmedi.",
+   "alt": "O dönemde sanıklar ağlar, çocuklarını mahkemeye getirip merhamet dilerdi. Evde karısı Ksanthippe ve üç oğlu vardı. Sokrates hiçbirini getirmedi.",
+   "kaynak": "AP 34c-d (üç oğul; getirmez); PH 60a (Ksanthippe karısı). Ksanthippe'nin adıyla ekimi (Fable Ö18; tempo aracı ikinci yarıda yeni ad dedi)."
+  },
+  {
+   "id": "C07",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Yargıçlara dedi ki: Diyelim beni bıraktınız, ama bir şartla: felsefeyi bırakacağım, bir daha yakalanırsam öleceğim.",
+   "alt": "Yargıçlara dedi ki: \"Diyelim beni bıraktınız, ama bir şartla: felsefeyi bırakacağım, bir daha yakalanırsam öleceğim.\"",
+   "kaynak": "AP 29c (varsayım). Fable küçük (C05 dili)."
+  },
+  {
+   "id": "C08",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Cevabını kendi verdi: Atinalılar, sizi sayarım, severim, ama tanrıya sizden çok itaat edeceğim. Nefes aldıkça felsefeyi bırakmayacağım.",
+   "alt": "Cevabını kendi verdi: \"Atinalılar, sizi sayarım, severim, ama tanrıya sizden çok itaat edeceğim. Nefes aldıkça felsefeyi bırakmayacağım.\"",
+   "kaynak": "AP 29d tam (Fable Ö4: çıkarılan gerekçe geri kondu; tarihî bağlam, karşılaştırma yok).",
+   "isaret": "bedelin kaynağı (kullanıcının okuması)"
+  },
+  {
+   "id": "C09",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Oylar sayıldı. Suçlu. Kendi hesabına göre otuz oy öbür tarafa düşse aklanacaktı.",
+   "alt": "Oylar sayıldı. Suçlu. Kendi hesabına göre otuz oy öbür tarafa düşse aklanacaktı.",
+   "kaynak": "AP 36a."
+  },
+  {
+   "id": "C10",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Atina'da cezayı sanık da önerebilirdi. Sürgünü önerse belki kabul edilecekti. Önermedi: Gittiğim her şehirde gençler beni dinler, ben de oradan kovulurum.",
+   "alt": "Atina'da cezayı sanık da önerebilirdi. Sürgünü önerse belki kabul edilecekti. Önermedi: \"Gittiğim her şehirde gençler beni dinler, ben de oradan kovulurum.\"",
+   "kaynak": "AP 37c ('Perhaps'), 37d; KR 52c. Fable Ö5."
+  },
+  {
+   "id": "C11",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Peki gidip sussa, sessizce yaşasa? Bu, Delfi'deki tanrıya itaatsizlik olur, dedi. Sorgulanmamış bir hayat yaşanmaya değmez.",
+   "alt": "Peki gidip sussa, sessizce yaşasa? Bu, Delfi'deki tanrıya itaatsizlik olur, dedi. Sorgulanmamış bir hayat yaşanmaya değmez.",
+   "kaynak": "AP 37e-38a. Fable Ö4 ve küçük (C10 öznesi).",
+   "isaret": "bedelin kaynağı"
+  },
+  {
+   "id": "C12",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Sonunda bir para cezası önerdi. Otuz mina için arkadaşları kefil oldu: biri yaşıtı Kriton'du, biri Platon.",
+   "alt": "Sonunda bir para cezası önerdi. Otuz mina için arkadaşları kefil oldu: biri yaşıtı Kriton'du, biri Platon.",
+   "kaynak": "AP 38b; 33e (Kriton yaşıtı ve aynı mahalleden). Kriton ekimi (Fable Ö18)."
+  },
+  {
+   "id": "C13",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Yargıçlar ölümü seçti.",
+   "alt": "Yargıçlar ölümü seçti.",
+   "kaynak": "AP 38c-39a."
+  },
+  {
+   "id": "C14",
+   "bolum": "Mahkeme",
+   "tts": "[calmly] Sokrates onlara son bir şey söyledi: Beni öldürerek hesap vermekten kurtulacağınızı sandınız. Sizden hesap soranlar çoğalacak. Daha genç oldukları için daha sert olacaklar.",
+   "alt": "Sokrates onlara son bir şey söyledi: \"Beni öldürerek hesap vermekten kurtulacağınızı sandınız. Sizden hesap soranlar çoğalacak. Daha genç oldukları için daha sert olacaklar.\"",
+   "kaynak": "AP 39c-d. Kullanıcının okumasının ekimi (Fable Ö24, sahne 2); F15'te döner. Görüntü: salonda Platon.",
+   "isaret": "miras ekimi"
+  },
+  {
+   "id": "D01",
+   "bolum": "Hücre",
+   "tts": "[calmly] Ama ölüm hemen gelmedi. Mahkemeden bir gün önce Delos adasına kutsal sefer başlamıştı.",
+   "alt": "Ama ölüm hemen gelmedi. Mahkemeden bir gün önce Delos adasına kutsal sefer başlamıştı.",
+   "kaynak": "PH 58a-c (geminin kıçı çelenklendi). Fable küçük."
+  },
+  {
+   "id": "D02",
+   "bolum": "Hücre",
+   "tts": "[calmly] Gemi dönene kadar şehirde kimse idam edilemezdi. Rüzgâr ters eserse bu haftalar sürerdi.",
+   "alt": "Gemi dönene kadar şehirde kimse idam edilemezdi. Rüzgâr ters eserse bu haftalar sürerdi.",
+   "kaynak": "PH 58b-c. Sayı yok (otuz gün Ksenophon'da; DL 'birkaç gün')."
+  },
+  {
+   "id": "D03",
+   "bolum": "Hücre",
+   "tts": "[calmly] Sokrates hücrede, ayaklarında zincir, bekledi.",
+   "alt": "Sokrates hücrede, ayaklarında zincir, bekledi.",
+   "kaynak": "PH 60a. Simge taraması: zincir."
+  },
+  {
+   "id": "D04",
+   "bolum": "Hücre",
+   "tts": "[calmly] Ve hayatında ilk kez şiir yazmaya başladı.",
+   "alt": "Ve hayatında ilk kez şiir yazmaya başladı.",
+   "kaynak": "PH 60d ('why you never wrote any poetry before'). Fable Ö11. B07'yi aynalar.",
+   "isaret": "T merak (D5)"
+  },
+  {
+   "id": "D05",
+   "bolum": "Hücre",
+   "tts": "[calmly] Yıllardır aynı rüyayı görüyordu. Rüya ona hep aynı şeyi söylüyordu: Sokrates, müzik yap.",
+   "alt": "Yıllardır aynı rüyayı görüyordu. Rüya ona hep aynı şeyi söylüyordu: \"Sokrates, müzik yap.\"",
+   "kaynak": "PH 60e."
+  },
+  {
+   "id": "D06",
+   "bolum": "Hücre",
+   "tts": "[calmly] Rüyaya borçlu kalmak istemedi. Apollon'a bir övgü şiiri yazdı, Ezop'un masallarını şiire çevirdi.",
+   "alt": "Rüyaya borçlu kalmak istemedi. Apollon'a bir övgü şiiri yazdı, Ezop'un masallarını şiire çevirdi.",
+   "kaynak": "PH 61b. 'İlahi' yerine 'övgü şiiri' (Fable Ö17)."
+  },
+  {
+   "id": "D07",
+   "bolum": "Hücre",
+   "tts": "[calmly] O şiirler bize ulaşmadı. Yüzyıllar sonra bir yazar birkaç dizesini aktarır; onların bile Sokrates'e ait olduğu şüpheli.",
+   "alt": "O şiirler bize ulaşmadı. Yüzyıllar sonra bir yazar birkaç dizesini aktarır; onların bile Sokrates'e ait olduğu şüpheli.",
+   "kaynak": "DL II.42 ('according to some'; Dionysodorus inkâr eder).",
+   "isaret": "D5 cevap"
+  },
+  {
+   "id": "D08",
+   "bolum": "Hücre",
+   "tts": "[calmly] Bir sabah, şafaktan önce, eski arkadaşı Kriton hücreye girdi. Gardiyan onu tanıyordu, Kriton ona bir iyilik yapmıştı.",
+   "alt": "Bir sabah, şafaktan önce, eski arkadaşı Kriton hücreye girdi. Gardiyan onu tanıyordu, Kriton ona bir iyilik yapmıştı.",
+   "kaynak": "KR 43a. 'Eski arkadaşı' (Fable Ö18)."
+  },
+  {
+   "id": "D09",
+   "bolum": "Hücre",
+   "tts": "[calmly] Sokrates uyuyordu. Kriton onu uyandırmaya kıyamadı, başında oturup bekledi.",
+   "alt": "Sokrates uyuyordu. Kriton onu uyandırmaya kıyamadı, başında oturup bekledi.",
+   "kaynak": "KR 43b."
+  },
+  {
+   "id": "D10",
+   "bolum": "Hücre",
+   "tts": "[calmly] Haber kötüydü: gemi yakında görülmüştü, bugün yarın limana girecekti. Sokrates sakindi: Tanrılar böyle istiyorsa, öyle olsun.",
+   "alt": "Haber kötüydü: gemi yakında görülmüştü, bugün yarın limana girecekti. Sokrates sakindi: \"Tanrılar böyle istiyorsa, öyle olsun.\"",
+   "kaynak": "KR 43d ('If this is the will of the gods, so be it'). 'Yarın ölecek' kesinliği kalktı (Fable E5). Cümle F17'de Epiktetos'un el kitabının sonunda döner (Encheiridion son bölüm, Carter çevirisi; alt ajan okudu)."
+  },
+  {
+   "id": "D11",
+   "bolum": "Hücre",
+   "tts": "[calmly] Kriton'un bir planı vardı. Para hazırdı, yabancı dostları da para getirmişti, Tesalya'da onu koruyacak insanlar vardı.",
+   "alt": "Kriton'un bir planı vardı. Para hazırdı, yabancı dostları da para getirmişti, Tesalya'da onu koruyacak insanlar vardı.",
+   "kaynak": "KR 45a-c."
+  },
+  {
+   "id": "D12",
+   "bolum": "Hücre",
+   "tts": "[calmly] Çocuklarını yüzüstü bırakıyorsun, dedi Kriton. Ya hiç çocuk yapmayacaktın, ya da onları büyütecektin.",
+   "alt": "\"Çocuklarını yüzüstü bırakıyorsun\" dedi Kriton. \"Ya hiç çocuk yapmayacaktın, ya da onları büyütecektin.\"",
+   "kaynak": "KR 45c-d."
+  },
+  {
+   "id": "D13",
+   "bolum": "Hücre",
+   "tts": "[calmly] Sokrates cevabını bir sahneyle verdi. Diyelim ki tam kaçarken Atina'nın yasaları kapıda belirdi.",
+   "alt": "Sokrates cevabını bir sahneyle verdi. Diyelim ki tam kaçarken Atina'nın yasaları kapıda belirdi.",
+   "kaynak": "KR 50a. Simge (Fable Ö17): yasalar figürle değil, kapı aralığında ses ve gölgeyle; K3'te karar."
+  },
+  {
+   "id": "D14",
+   "bolum": "Hücre",
+   "tts": "[calmly] Yasalar sorar: Mahkemelerin kararını herkes kendi kafasına göre bozarsa, bir şehir ayakta kalabilir mi?",
+   "alt": "Yasalar sorar: \"Mahkemelerin kararını herkes kendi kafasına göre bozarsa, bir şehir ayakta kalabilir mi?\"",
+   "kaynak": "KR 50b. Fable küçük."
+  },
+  {
+   "id": "D15",
+   "bolum": "Hücre",
+   "tts": "[calmly] Sürgünü mahkemede kendin seçebilirdin, derler. Seçmedin, ölümü tercih ettin.",
+   "alt": "\"Sürgünü mahkemede kendin seçebilirdin\" derler. \"Seçmedin, ölümü tercih ettin.\"",
+   "kaynak": "KR 52c."
+  },
+  {
+   "id": "D16",
+   "bolum": "Hücre",
+   "tts": "[calmly] Yasalar ekler: Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.",
+   "alt": "Yasalar ekler: \"Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.\"",
+   "kaynak": "KR 54b-c ('you will go away wronged ... not by us, the laws, but by men'). Fable E4: 'gidersen' kaçış sanılıyordu."
+  },
+  {
+   "id": "D17",
+   "bolum": "Hücre",
+   "tts": "[calmly] Sokrates Kriton'a döndü: Bu sözler kulağımda yankılanıyor, başka bir şey duyamıyorum.",
+   "alt": "Sokrates Kriton'a döndü: \"Bu sözler kulağımda yankılanıyor, başka bir şey duyamıyorum.\"",
+   "kaynak": "KR 54d."
+  },
+  {
+   "id": "D18",
+   "bolum": "Hücre",
+   "tts": "[calmly] Kriton'un söyleyecek bir şeyi kalmadı. Sokrates kaçmadı. Komutanın tanımındaki gibi, yerinde kaldı.",
+   "alt": "Kriton'un söyleyecek bir şeyi kalmadı. Sokrates kaçmadı. Komutanın tanımındaki gibi, yerinde kaldı.",
+   "kaynak": "KR 54d-e; B02'nin dönüşü (Lakhes). D1 cevap.",
+   "isaret": "TEPKİ 1; D1 cevap"
+  },
+  {
+   "id": "D19",
+   "bolum": "Hücre",
+   "tts": "[calmly] Bunu çelişki sayanlar var: düşüncesi için şehre boyun eğmeyen adam, onu öldüren karara boyun eğiyor.",
+   "alt": "Bunu çelişki sayanlar var: düşüncesi için şehre boyun eğmeyen adam, onu öldüren karara boyun eğiyor.",
+   "kaynak": "Savunma-Kriton gerilimi literatürde bilinen tartışma; 'sayanlar var' olgu (Fable Ö4).",
+   "isaret": "yorum; açık hüküm"
+  },
+  {
+   "id": "E01",
+   "bolum": "Son gün",
+   "tts": "[calmly] Peki böyle bir adamın dünyadaki son cümlesi ne olur?",
+   "alt": "Peki böyle bir adamın dünyadaki son cümlesi ne olur?",
+   "kaynak": "Bölüm sorusu.",
+   "isaret": "T merak (D4)"
+  },
+  {
+   "id": "E02",
+   "bolum": "Son gün",
+   "tts": "[calmly] Gemi bir akşam limana girdi. Ertesi sabah öğrencileri hapishanenin kapısında her zamankinden erken toplandı. Platon aralarında değildi.",
+   "alt": "Gemi bir akşam limana girdi. Ertesi sabah öğrencileri hapishanenin kapısında her zamankinden erken toplandı. Platon aralarında değildi.",
+   "kaynak": "PH 59d-e, 59b. Fable Ö19 (D2 bedel anından önce yeniden açılır)."
+  },
+  {
+   "id": "E03",
+   "bolum": "Son gün",
+   "tts": "[calmly] İçeride karısı Ksantipe, kucağında küçük oğluyla, Sokrates'in yanında oturuyordu.",
+   "alt": "İçeride karısı Ksanthippe, kucağında küçük oğluyla, Sokrates'in yanında oturuyordu.",
+   "kaynak": "PH 60a. Simge (Fable Ö17): hale benzeri şekil yok."
+  },
+  {
+   "id": "E04",
+   "bolum": "Son gün",
+   "tts": "[calmly] Onları görünce haykırdı: Sokrates, dostlarınla son kez konuşuyorsun.",
+   "alt": "Onları görünce haykırdı: \"Sokrates, dostlarınla son kez konuşuyorsun.\"",
+   "kaynak": "PH 60a."
+  },
+  {
+   "id": "E05",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sokrates Kriton'a baktı ve dedi ki: Biri onu eve götürsün. Kriton'un adamları onu götürdü. Ağlıyor, göğsünü dövüyordu.",
+   "alt": "Sokrates Kriton'a baktı ve dedi ki: \"Biri onu eve götürsün.\" Kriton'un adamları onu götürdü. Ağlıyor, göğsünü dövüyordu.",
+   "kaynak": "PH 60a-b. Dram ölçüsü (Fable Ö16)."
+  },
+  {
+   "id": "E06",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sonra bütün gün konuştular. Konu ölümdü, ve ölümden sonra ruha ne olduğu.",
+   "alt": "Sonra bütün gün konuştular. Konu ölümdü, ve ölümden sonra ruha ne olduğu.",
+   "kaynak": "PH 61c-115a."
+  },
+  {
+   "id": "E07",
+   "bolum": "Son gün",
+   "tts": "[calmly] Akşamüstü Kriton sordu: Çocukların için bir isteğin var mı?",
+   "alt": "Akşamüstü Kriton sordu: \"Çocukların için bir isteğin var mı?\"",
+   "kaynak": "PH 115b."
+  },
+  {
+   "id": "E08",
+   "bolum": "Son gün",
+   "tts": "[calmly] Hep söylediğim şey, dedi Sokrates, yeni bir şey değil. Konuşmalarımızın çizdiği yolu izleyin.",
+   "alt": "\"Hep söylediğim şey,\" dedi Sokrates, \"yeni bir şey değil. Konuşmalarımızın çizdiği yolu izleyin.\"",
+   "kaynak": "PH 115b ('in the path marked out by our present and past discussions'). Kullanıcının okumasının Sokrates'in ağzından karşılığı (Fable Ö24, sahne 1).",
+   "isaret": "miras (Sokrates'in sözü)"
+  },
+  {
+   "id": "E09",
+   "bolum": "Son gün",
+   "tts": "[calmly] Kriton sordu: Seni nasıl gömelim? Sokrates güldü: Nasıl isterseniz. Yeter ki beni yakalayın, elinizden kaçmayayım.",
+   "alt": "Kriton sordu: \"Seni nasıl gömelim?\" Sokrates güldü: \"Nasıl isterseniz. Yeter ki beni yakalayın, elinizden kaçmayayım.\"",
+   "kaynak": "PH 115c. Kapak A'nın yankısı (Fable Ö24)."
+  },
+  {
+   "id": "E10",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sonra ekledi: Şu an sizinle konuşan, tartışan Sokrates benim. Kriton ise az sonra göreceği cesedi ben sanıyor.",
+   "alt": "Sonra ekledi: \"Şu an sizinle konuşan, tartışan Sokrates benim. Kriton ise az sonra göreceği cesedi ben sanıyor.\"",
+   "kaynak": "PH 115c-d. Fable küçük (dil)."
+  },
+  {
+   "id": "E11",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sokrates için bu, ruhunun gideceği demekti. Ben bu sahnede başka bir şey de duyuyorum: geride kalacak olan bedeni değil, konuşması.",
+   "alt": "Sokrates için bu, ruhunun gideceği demekti. Ben bu sahnede başka bir şey de duyuyorum: geride kalacak olan bedeni değil, konuşması.",
+   "kaynak": "PH 115d (ruhun gidişi); kurye 'ben' 2, yorum ayrıştırıldı (Fable Ö24).",
+   "isaret": "yorum; kurye 'ben' 2"
+  },
+  {
+   "id": "E12",
+   "bolum": "Son gün",
+   "tts": "[calmly] Yıkandıktan sonra çocukları getirildi, iki küçük ve bir büyük oğlu, ailenin kadınları da. Onlarla konuştu, isteklerini söyledi, sonra gönderdi.",
+   "alt": "Yıkandıktan sonra çocukları getirildi, iki küçük ve bir büyük oğlu, ailenin kadınları da. Onlarla konuştu, isteklerini söyledi, sonra gönderdi.",
+   "kaynak": "PH 116a-b."
+  },
+  {
+   "id": "E13",
+   "bolum": "Son gün",
+   "tts": "[calmly] Güneş batmak üzereydi. Hapishanenin görevlisi içeri girdi.",
+   "alt": "Güneş batmak üzereydi. Hapishanenin görevlisi içeri girdi.",
+   "kaynak": "PH 116b-c."
+  },
+  {
+   "id": "E14",
+   "bolum": "Son gün",
+   "tts": "[calmly] Başkaları bana lanet ederdi, dedi görevli. Sen burada gördüğüm en soylu, en yumuşak insandın. Sonra ağlayarak döndü ve çıktı.",
+   "alt": "\"Başkaları bana lanet ederdi\" dedi görevli. \"Sen burada gördüğüm en soylu, en yumuşak insandın.\" Sonra ağlayarak döndü ve çıktı.",
+   "kaynak": "PH 116c-d. tts 'bana' (Fable E2)."
+  },
+  {
+   "id": "E15",
+   "bolum": "Son gün",
+   "tts": "[calmly] Kriton bekletmek istedi: Güneş daha dağların üstünde, acele etme.",
+   "alt": "Kriton bekletmek istedi: \"Güneş daha dağların üstünde, acele etme.\"",
+   "kaynak": "PH 116e."
+  },
+  {
+   "id": "E16",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sokrates kabul etmedi: Bir saat kazanmak için hayata yapışırsam kendi gözümde gülünç olurum.",
+   "alt": "Sokrates kabul etmedi: \"Bir saat kazanmak için hayata yapışırsam kendi gözümde gülünç olurum.\"",
+   "kaynak": "PH 117a ('a little later'). Sınır eklendi (Fable Ö15)."
+  },
+  {
+   "id": "E17",
+   "bolum": "Son gün",
+   "tts": "[calmly] Bir adam içeri girdi. Elindeki kâsede zehir vardı.",
+   "alt": "Bir adam içeri girdi. Elindeki kâsede zehir vardı.",
+   "kaynak": "PH 117a. 'Zehir' kelimesi (Fable Ö14). Bitkinin adı ve hazırlanışı yok.",
+   "isaret": "BEDEL"
+  },
+  {
+   "id": "E18",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sokrates kâseyi aldı. Titremedi, rengi değişmedi. Adama her zamanki gibi iri gözleriyle dik dik baktı.",
+   "alt": "Sokrates kâseyi aldı. Titremedi, rengi değişmedi. Adama her zamanki gibi iri gözleriyle dik dik baktı.",
+   "kaynak": "PH 117b."
+  },
+  {
+   "id": "E19",
+   "bolum": "Son gün",
+   "tts": "[calmly] Kâseyi dudaklarına götürdü ve sakin sakin içti.",
+   "alt": "Kâseyi dudaklarına götürdü ve sakin sakin içti.",
+   "kaynak": "PH 117c. Simge (Fable Ö17): şarap içen symposion figürü okunmasın; E17 'zehir' bunu keser."
+  },
+  {
+   "id": "E20",
+   "bolum": "Son gün",
+   "tts": "[calmly] Öğrencileri gözyaşlarını artık tutamadı. Kriton kalkıp çıktı. Bir öğrenci yüksek sesle ağlamaya başladı.",
+   "alt": "Öğrencileri gözyaşlarını artık tutamadı. Kriton kalkıp çıktı. Bir öğrenci yüksek sesle ağlamaya başladı.",
+   "kaynak": "PH 117c-d."
+  },
+  {
+   "id": "E21",
+   "bolum": "Son gün",
+   "tts": "[calmly] Sokrates onları azarladı: Kadınları bunun için göndermiştim. İnsan sessizlik içinde ölmeli. Utandılar, sustular.",
+   "alt": "Sokrates onları azarladı: \"Kadınları bunun için göndermiştim. İnsan sessizlik içinde ölmeli.\" Utandılar, sustular.",
+   "kaynak": "PH 117d-e."
+  },
+  {
+   "id": "E22",
+   "bolum": "Son gün",
+   "tts": "[calmly] Bir süre yürüdü. Bacakları ağırlaşınca sırtüstü uzandı.",
+   "alt": "Bir süre yürüdü. Bacakları ağırlaşınca sırtüstü uzandı.",
+   "kaynak": "PH 117e."
+  },
+  {
+   "id": "E23",
+   "bolum": "Son gün",
+   "tts": "[calmly] Zehri veren adam ayağını sıktı, sordu: Hissediyor musun? Hissetmiyordu.",
+   "alt": "Zehri veren adam ayağını sıktı, sordu: \"Hissediyor musun?\" Hissetmiyordu.",
+   "kaynak": "PH 117e ('pinched his foot hard'). Fable E3: görevli değil."
+  },
+  {
+   "id": "E24",
+   "bolum": "Son gün",
+   "tts": "[calmly] Soğuk bacaklarından yukarı çıkıyordu. Yüzü örtülmüştü.",
+   "alt": "Soğuk bacaklarından yukarı çıkıyordu. Yüzü örtülmüştü.",
+   "kaynak": "PH 118a. Simge: örtü himation, kefen okunmasın (Fable Ö17)."
+  },
+  {
+   "id": "E25",
+   "bolum": "Son gün",
+   "tts": "[calmly] Örtüyü açtı ve son sözünü söyledi: Kriton, Asklepios'a bir horoz borçluyuz. Öde, unutma.",
+   "alt": "Örtüyü açtı ve son sözünü söyledi: \"Kriton, Asklepios'a bir horoz borçluyuz. Öde, unutma.\"",
+   "kaynak": "PH 118a.",
+   "isaret": "TEPKİ 2; D4 cevap"
+  },
+  {
+   "id": "E26",
+   "bolum": "Son gün",
+   "tts": "[calmly] Kriton cevap verdi: Ödenecek. Başka bir şey var mı? Cevap gelmedi.",
+   "alt": "Kriton cevap verdi: \"Ödenecek. Başka bir şey var mı?\" Cevap gelmedi.",
+   "kaynak": "PH 118a. Fable küçük."
+  },
+  {
+   "id": "E27",
+   "bolum": "Son gün",
+   "tts": "[calmly] Kriton onun gözlerini ve ağzını kapadı.",
+   "alt": "Kriton onun gözlerini ve ağzını kapadı.",
+   "kaynak": "PH 118a."
+  },
+  {
+   "id": "E28",
+   "bolum": "Son gün",
+   "tts": "[calmly] Asklepios şifa tanrısıydı. Bu borcun ne anlama geldiği iki bin yılı aşkın süredir tartışılıyor.",
+   "alt": "Asklepios şifa tanrısıydı. Bu borcun ne anlama geldiği iki bin yılı aşkın süredir tartışılıyor.",
+   "kaynak": "Yorum geleneği; tek cümle. Glenn Most okuması bellekten, kullanılmadı (Fable Ö20/3)."
+  },
+  {
+   "id": "E29",
+   "bolum": "Son gün",
+   "tts": "[calmly] Bu sahneyi anlatan öğrenci sözünü şöyle bitirir: tanıdığımız insanların en iyisi, en bilgesi, en adili.",
+   "alt": "Bu sahneyi anlatan öğrenci sözünü şöyle bitirir: tanıdığımız insanların en iyisi, en bilgesi, en adili.",
+   "kaynak": "PH 118a."
+  },
+  {
+   "id": "F01",
+   "bolum": "Platon",
+   "tts": "[calmly] Bu son günü yazan Platon'du. Kitabın adı Faydon; olanları orada bulunan bir öğrenciye anlattırır.",
+   "alt": "Bu son günü yazan Platon'du. Kitabın adı Phaidon; olanları orada bulunan bir öğrenciye anlattırır.",
+   "kaynak": "PH 57a-59c."
+  },
+  {
+   "id": "F02",
+   "bolum": "Platon",
+   "tts": "[calmly] Platon onlarca kitabında kendi adını yalnız üç kez yazar. İkisi mahkemede: oradaydım. Üçüncüsü bu satır: Platon hastaydı sanırım.",
+   "alt": "Platon onlarca kitabında kendi adını yalnız üç kez yazar. İkisi mahkemede: oradaydım. Üçüncüsü bu satır: \"Platon hastaydı sanırım.\"",
+   "kaynak": "AP 34a, 38b; PH 59b. 'Yalnız üç kez' yaygın kabul (KISMEN). D2'yi yeni bir olayla kapatır (Fable Ö20). Palet geçişi bu sözcükte: kırmızı figürden beyaz zemine.",
+   "isaret": "D2 cevap (olay)"
+  },
+  {
+   "id": "F03",
+   "bolum": "Platon",
+   "tts": "[calmly] Kendi hastalığından emin olmayan yazar olmaz. Neden sanırım diye yazdı? Metin susar.",
+   "alt": "Kendi hastalığından emin olmayan yazar olmaz. Neden \"sanırım\" diye yazdı? Metin susar.",
+   "kaynak": "Yorumun gerekçesi olgu: 'I think' PH 59b. Hüküm açık.",
+   "isaret": "açık hüküm"
+  },
+  {
+   "id": "F04",
+   "bolum": "Platon",
+   "tts": "[calmly] Geç bir kaynağa göre, hocasının ölümünden sonra, yirmi sekiz yaşında, Platon Atina'dan ayrıldı.",
+   "alt": "Geç bir kaynağa göre, hocasının ölümünden sonra, yirmi sekiz yaşında, Platon Atina'dan ayrıldı.",
+   "kaynak": "DL III.6 (Hermodoros'a göre). Fable Ö10."
+  },
+  {
+   "id": "F05",
+   "bolum": "Platon",
+   "tts": "[calmly] Ona atfedilen mektup, gençken siyasete girmek istediğini, ama bu ölümden sonra yıllar geçtikçe bu isteğin söndüğünü anlatır.",
+   "alt": "Ona atfedilen mektup, gençken siyasete girmek istediğini, ama bu ölümden sonra yıllar geçtikçe bu isteğin söndüğünü anlatır.",
+   "kaynak": "L7 324b, 325b-326a. Fable Ö9 (yıllara yayılan; özne)."
+  },
+  {
+   "id": "F06",
+   "bolum": "Platon",
+   "tts": "[calmly] Atina'nın dışında, bir korulukta bir okul açtı: Akademi. Ve yaklaşık elli yıl yazdı.",
+   "alt": "Atina'nın dışında, bir korulukta bir okul açtı: Akademi. Ve yaklaşık elli yıl yazdı.",
+   "kaynak": "DL III.7; ö. MÖ 348/7. Sahne: Platon'un masası, rulo (işaretli canlandırma serbest; yazı yalnız Platon'un elinden çıkar). Fable Ö21."
+  },
+  {
+   "id": "F07",
+   "bolum": "Platon",
+   "tts": "[calmly] Yazdığı diyalogların çoğunda konuşan aynı adam: Sokrates. Kitap yazmayan adam, bir öğrencinin kitaplarında konuşmaya devam etti.",
+   "alt": "Yazdığı diyalogların çoğunda konuşan aynı adam: Sokrates. Kitap yazmayan adam, bir öğrencinin kitaplarında konuşmaya devam etti.",
+   "kaynak": "Diyalogların çoğunda Sokrates (Yasalar'da yok). Miras olayı.",
+   "isaret": "miras: olay"
+  },
+  {
+   "id": "F08",
+   "bolum": "Platon",
+   "tts": "[calmly] Sokrates'i yazan tek kişi Platon değildi. Aristophanes onu sahnede havada yürüyen gülünç bir adam yapmıştı; Platon bilge bir adam.",
+   "alt": "Sokrates'i yazan tek kişi Platon değildi. Aristophanes onu sahnede havada yürüyen gülünç bir adam yapmıştı; Platon bilge bir adam.",
+   "kaynak": "AP 19c (C04 ekimi); merkezin üç tanık önerisi iki tanıkla (Ksenophon'un somut farkı kaynakta okunmadı, yeni ad yükü: Fable Ö22)."
+  },
+  {
+   "id": "F09",
+   "bolum": "Platon",
+   "tts": "[calmly] Hangisi gerçek Sokrates? Platon'un adıyla bize ulaşan, ama büyük ihtimalle onun olmayan başka bir mektup var. İçinde şu cümle geçer: Platon'un eseri yoktur. Onun adını taşıyanlar, güzelleşmiş ve gençleşmiş bir Sokrates'e aittir.",
+   "alt": "Hangisi gerçek Sokrates? Platon'un adıyla bize ulaşan, ama büyük ihtimalle onun olmayan başka bir mektup var. İçinde şu cümle geçer: \"Platon'un eseri yoktur. Onun adını taşıyanlar, güzelleşmiş ve gençleşmiş bir Sokrates'e aittir.\"",
+   "kaynak": "L2 314c. Fable Ö22 (bölündü)."
+  },
+  {
+   "id": "F10",
+   "bolum": "Platon",
+   "tts": "[calmly] İşin tuhafı, Platon'un yazdığı bir diyalogda Sokrates yazıya hiç güvenmez.",
+   "alt": "İşin tuhafı, Platon'un yazdığı bir diyalogda Sokrates yazıya hiç güvenmez.",
+   "kaynak": "PHR 274c-277a."
+  },
+  {
+   "id": "F11",
+   "bolum": "Platon",
+   "tts": "[calmly] Resimdeki insana soru sorarsan susar, der. Yazı da öyle: ne sorarsan sor, hep aynı şeyi söyler, kendini savunamaz.",
+   "alt": "Resimdeki insana soru sorarsan susar, der. Yazı da öyle: ne sorarsan sor, hep aynı şeyi söyler, kendini savunamaz.",
+   "kaynak": "PHR 275d-e. Fable küçük."
+  },
+  {
+   "id": "F12",
+   "bolum": "Platon",
+   "tts": "[calmly] Bin yedi yüz seksen yedide Jak Lui David bu ölümü resmetti. Bu tabloya da soramayız: Platon orada mıydı?",
+   "alt": "1787'de Jacques-Louis David bu ölümü resmetti. Bu tabloya da soramayız: Platon orada mıydı?",
+   "kaynak": "DAV; PHR 275d'ye bağ (Fable Ö22)."
+  },
+  {
+   "id": "F13",
+   "bolum": "Platon",
+   "tts": "[calmly] Yatağın ayak ucunda, başı önüne düşmüş yaşlı bir adam oturuyor. Genellikle Platon olarak tanımlanır. O gün yirmili yaşlarındaydı ve orada değildi.",
+   "alt": "Yatağın ayak ucunda, başı önüne düşmüş yaşlı bir adam oturuyor. Genellikle Platon olarak tanımlanır. O gün yirmili yaşlarındaydı ve orada değildi.",
+   "kaynak": "WD (ikincil); 'genellikle' (Fable Ö12). Met kataloğu okunamadı."
+  },
+  {
+   "id": "F14",
+   "bolum": "Platon",
+   "tts": "[calmly] Merdivende ise geri dönüp bakan bir kadın var: kitapta sabah gönderilen Ksantipe.",
+   "alt": "Merdivende ise geri dönüp bakan bir kadın var: kitapta sabah gönderilen Ksanthippe.",
+   "kaynak": "WD (ikincil). Fable Ö22 (bağlandı)."
+  },
+  {
+   "id": "F15",
+   "bolum": "Platon",
+   "tts": "[calmly] Sokrates düşüncesinden vazgeçmedi, bedelini hayatıyla ödedi. Ve mahkemede dediği gibi, ondan sonra hesap soranlar gerçekten çoğaldı.",
+   "alt": "Sokrates düşüncesinden vazgeçmedi, bedelini hayatıyla ödedi. Ve mahkemede dediği gibi, ondan sonra hesap soranlar gerçekten çoğaldı.",
+   "kaynak": "C14'ün dönüşü; olay kapanır (kullanıcının 'aynen öyle de oldu'su). Görüntü: rulolar, öğrenciler (Fable küçük F18).",
+   "isaret": "miras: olay kapandı"
+  },
+  {
+   "id": "F16",
+   "bolum": "Platon",
+   "tts": "[calmly] Ama bugün duyduğumuz ses kimin: Sokrates'in mi, onu yazan öğrencinin mi?",
+   "alt": "Ama bugün duyduğumuz ses kimin: Sokrates'in mi, onu yazan öğrencinin mi?",
+   "kaynak": "Açık hüküm (Fable Ö23).",
+   "isaret": "hüküm açık"
+  },
+  {
+   "id": "F17",
+   "bolum": "Platon",
+   "tts": "[calmly] Beş yüz yıldan fazla sonra, Epiktetos adında bir filozofun derslerinden derlenen küçük bir el kitabı, Sokrates'in sözleriyle biter: Kriton, tanrılar böyle istiyorsa öyle olsun. Beni öldürebilirler, ama bana zarar veremezler.",
+   "alt": "Beş yüz yıldan fazla sonra, Epiktetos adında bir filozofun derslerinden derlenen küçük bir el kitabı, Sokrates'in sözleriyle biter: \"Kriton, tanrılar böyle istiyorsa öyle olsun.\" \"Beni öldürebilirler, ama bana zarar veremezler.\"",
+   "kaynak": "Encheiridion son bölüm (Carter çevirisi, classics.mit.edu; alt ajan okudu): 'O Crito, if it thus pleases the gods, thus let it be. Anytus and Melitus may kill me indeed, but hurt me they cannot.' Kaynağı KR 43d ve AP 30c-d. Derleyen Arrianos (adı verilmedi). Merkez: 2. bölüm Epiktetos."
+  },
+  {
+   "id": "F18",
+   "bolum": "Platon",
+   "tts": "[calmly] Epiktetos'un hikâyesi bir sonraki bölümde, ekranda.",
+   "alt": "Epiktetos'un hikâyesi bir sonraki bölümde, ekranda.",
+   "kaynak": "Bitiş ekranı (son 20 sn içinde)."
+  },
+  {
+   "id": "F19",
+   "bolum": "Platon",
+   "tts": "[calmly] Senden geriye ne kalacak, ve onu kim taşıyacak?",
+   "alt": "Senden geriye ne kalacak, ve onu kim taşıyacak?",
+   "kaynak": "Son soru (BAKIS ilke 4).",
+   "isaret": "son soru"
+  }
+ ]
+}

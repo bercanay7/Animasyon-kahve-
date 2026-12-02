@@ -1,0 +1,46 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:15.87  A03   PLATON                             Mi4 La4
+00:37.70  A05   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+00:53.60  B02   YERİNDE                            Mi3 Si3 Mi4
+01:18.69  B06   PLATON                             Mi4 La4
+02:14.37  C03   PLATON                             Mi4 La4
+02:59.14  C08   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+03:36.91  C12   PLATON                             Mi4 La4
+03:48.53  C14   MÜZİK YAP/tohum/3 (lir)            Mi4 La4 Sol4
+03:48.94  C14   MÜZİK YAP/tohum/3 (lir)            La4 Re5 Do5
+04:23.31  D05   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+04:26.19  D06   PAİAN (lir)                        Mi4 La4 Si4 Do5 Re5 Mi5
+04:31.49  D07   MÜZİK YAP/3 (lir)                  Mi5 La5 Sol5
+05:50.95  D17   AULOS                              Mi4 Fa4 Mi4 Fa4 Mi4
+05:52.45  D17   AULOS                              Mi4 Fa4 Mi4
+05:59.31  D18   YERİNDE                            Mi3 Si3 Mi4
+06:21.81  E02   PLATON/eksik                       Mi4
+06:30.44  E04   AULOS                              Mi4 Fa4 Fa4 Mi4
+06:41.41  E05   AULOS                              Si4 Si4 La4 Sol4 Fa4
+07:15.33  E10   MÜZİK YAP/2 (lir)                  Mi4 La4
+07:28.25  E11   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+07:31.18  E12   AULOS                              La3 Sol3 Fa3 Mi3
+07:52.44  E14   AULOS                              La4 Sol4 Sol4 Fa4
+08:24.41  E19   AULOS                              Si4 Si4 La4 Sol4 Fa4 Fa4 Mi4 La4 Sol4 Sol4 Fa4 Sol4 Fa4 Fa4 Mi4
+08:44.98  E22   İNEN DÖRTLÜ                        La3
+08:50.64  E23   İNEN DÖRTLÜ                        Sol3
+08:54.83  E24   İNEN DÖRTLÜ                        Fa3
+09:30.88  E29   MÜZİK YAP (lir)                    Mi3 La3 Sol3 Fa3 Mi3
+09:51.89  F02   MÜZİK YAP (lir)                    Mi5 La5 Sol5 Fa5 Mi5
+10:24.25  F07   MÜZİK YAP/2 (lir)                  Mi4 La4
+10:28.38  F07   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+10:37.54  F08   MÜZİK YAP/3 (lir)                  La4 Re5 Do5
+10:52.30  F09   MÜZİK YAP (lir)                    Mi5 La5 Sol5 Fa5 Mi5
+11:26.03  F13   PLATON/eksik                       Mi4
+11:31.97  F14   AULOS                              Fa4 Fa4 Mi4
+11:38.11  F15   MÜZİK YAP/tohum/3 (lir)            Mi4 La4 Sol4
+11:40.32  F15   MÜZİK YAP/çoğalan (lir)            Mi4 La4 Sol4 Fa4 Mi4
+11:40.70  F15   MÜZİK YAP/çoğalan (lir)            La4 Re5 Do5 Si4 La4
+11:41.12  F15   MÜZİK YAP/çoğalan (lir)            Mi5 La5 Sol5 Fa5 Mi5
+11:41.76  F15   MÜZİK YAP/çoğalan (lir)            Si4 Mi5 Re5 Do5 Si4
+11:42.06  F15   MÜZİK YAP/çoğalan (lir)            Mi3 La3 Sol3 Fa3 Mi3
+11:42.31  F15   MÜZİK YAP/çoğalan (lir)            La5 Re6 Do6 Si5 La5
+12:03.05  F17   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+12:12.02  F19   PLATON                             Mi4 La4
+12:13.42  F19   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+12:24.34  F19   MÜZİK YAP (lir)                    Mi5 La5 Sol5 Fa5 Mi5

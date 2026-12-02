@@ -1,0 +1,22 @@
+== 1. music.wav düzey eğrisi (saniye saniye RMS)
+tam bant: medyan -25.0 dBFS | -60 dB üstü saniye 729/754 | -40 dB üstü 708
+300 Hz üstü: medyan -30.5 dBFS | -60 dB üstü saniye 728/754
+bölüm başı (tam bant): A01:-26 B01:-25 C01:-23 D01:-25 D05:-31 E01:-25 E20:-20 F01:-28 F02:-28 F15:-26
+efekt.wav: -60 dB üstü saniye 78/754 (seyrek olmalı)
+
+== 2. telefon bandı (300 Hz-8 kHz), tonlu müzik miksteki kazancıyla
+kazançlar anlatım/müzik/efekt: [2.4169 0.377  0.1868] | artık/miks dB: -15.9
+tüm müzik (doku dahil): medyan -39.0 dBFS
+TONLU müzik: medyan -39.0 | konuşmada -39.1 | konuşma dışı -38.3
+konuşmada tonlu müzik − anlatım: medyan -17.2 dB, en kötü %10: -24.4
+tonlu müziğin telefonda duyulduğu saniye: 677/754 (%90)
+
+== 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
+2 aralık, toplam 33 sn
+  8:16–8:23 (7 sn) [E18] E17-E19 müzik neredeyse çekilir (bilerek)
+  8:56–9:22 (26 sn) [E24] E25-E27 tam sessizlik (bilerek)
+
+== 4. mix.wav
+entegre -14.3 LUFS, gerçek tepe -1.4 dBTP, LRA 4.8 LU
+  E17-E19 müzik neredeyse çekilir (bilerek): miks düzeyi -16 -20 -17 -26 -44 -16 -19 -18 -21 -15 -17 -19 -28 -16 -17 -19 -26
+  E25-E27 tam sessizlik (bilerek): miks düzeyi -20 -17 -19 -20 -19 -15 -25 -19 -67 -67 -17 -23 -21 -16 -18 -25 -21 -15 -18 -28 -67 -19 -17
