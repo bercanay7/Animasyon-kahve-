@@ -1,4 +1,4 @@
-// Seneca kapı klibi (ya da herhangi bir aralık): node render.js <çıktı.mp4>
+// Marcus kapı klibi (ya da herhangi bir aralık): node render.js <çıktı.mp4>
 // Ortam: WORKERS=3, MB=4 (hareket bulanıklığı alt kare), CRF=18, ARALIK='t0-t1' (film saniyesi; yoksa sayfadaki KLIP: 'yaşında'dan 15 sn)
 // Ses: ../../vo/vo.wav varsa aynı aralık (AAC 192k, dil tur); yoksa (seslendirme henüz yok) sessiz klip, ses izi yok.
 // Her işçi ardışık bir kare aralığını kendi parçasına kodlar; parçalar sonda kayıpsız birleştirilir.

@@ -1,4 +1,4 @@
-// Seneca kapısı (K3): zaman çizelgesi (../../timeline.js: window.CUES, window.WORDS; şimdilik GEÇİCİ, seslendirmeden önce tahmin).
+// Marcus kapısı (K3): zaman çizelgesi (../../timeline.js: window.CUES, window.WORDS; şimdilik GEÇİCİ, seslendirmeden önce tahmin).
 // Sabit saniye yazılmaz: her olay cümleye ya da kelimeye bağlı; seslendirme gelince planlar kendiliğinden kayar.
 'use strict';
 (function (g) {
@@ -15,20 +15,21 @@
   // kapı planları (film zamanı; aralıklar çakışmaz). ölçek: plan listesindeki ölçek etiketi
   Z.kur = () => {
     const S = Z.S, Se = Z.Se, Wd = Z.Wd;
-    const kEnd = Se('A01') + .35; // sınıf: gölge 'Neron'da büyür, A01'in sonundaki sessizlikte biraz durur
+    const yEnd = Se('A02') + .35, eStart = Wd('A03', 'ihanet') - .15;
     Z.planlar = [
-      { id: 'K', olcek: 'orta', t0: 0, t1: kEnd },
-      // M'nin ilk 0,55 sn'si zaman sıçraması geçişi (sıva maskesi, K → M; saydamlıkla karışma yok)
-      { id: 'M', olcek: 'geniş', t0: kEnd, t1: Wd('A02', 'Kır') - .1 },
-      { id: 'D', olcek: 'orta', t0: Wd('A02', 'Kır') - .1, t1: S('A03') - .2 },
-      { id: 'T', olcek: 'geniş', t0: S('A03') - .2, t1: Se('A03') + .45 },
-      { id: 'Y', olcek: 'yakın', t0: S('C01') - .5, t1: Se('C02') + .4 },
-      { id: 'U', olcek: 'orta', t0: S('F05') - .4, t1: Se('F05') + .3 },
+      // açılış: çadır (orta) → defter (yakın) → aynı çadır (orta) → mangal (ayrıntı). Aynı mekânda kesme; ardışık ölçekler farklı
+      { id: 'C1', olcek: 'orta', t0: 0, t1: Se('A01') + .3 },
+      { id: 'Y', olcek: 'yakın', t0: Se('A01') + .3, t1: yEnd },
+      { id: 'C2', olcek: 'orta', t0: yEnd, t1: eStart },
+      { id: 'E', olcek: 'ayrıntı', t0: eStart, t1: Se('A03') + .5 },
+      // Tuna kıyısında ordugâh (geniş): C05 'Tuna kıyısına gidiyor' ve C08 'Granua ırmağının kıyısında'
+      { id: 'R', olcek: 'geniş', t0: S('C05') - .3, t1: Se('C05') + .4 },
+      { id: 'R2', olcek: 'geniş', t0: Wd('C08', "Quadi'lerin") - .4, t1: Se('C08') + .4 },
     ];
-    // 15 sn klip: 'yaşında'dan (el omza) gölgenin büyümesi, zaman sıçraması, kır evi, sofra ('Paulina')
-    const k0 = Wd('A01', 'yaşında') - .4;
+    // 15 sn klip: 'yazıyor'da kalem iner → defter (Yunanca satırlar, 'Sezarlaşma'da kalem durur) → çadır ('Marcus'ta baş kalkar, 'ihanet'te rüzgâr) → mangal ('mektuplarını')
+    const k0 = Wd('A01', 'yazıyor') - .3;
     Z.klip = [k0, k0 + 15];
-    Z.trans = [kEnd, kEnd + .55];
+    Z.trans = [0, 0];
     return Z;
   };
   Z.plan = t => Z.planlar.find(p => t >= p.t0 && t < p.t1) || null;
