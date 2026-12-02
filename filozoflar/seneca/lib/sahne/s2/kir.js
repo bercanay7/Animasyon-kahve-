@@ -84,14 +84,13 @@
   // Akşam. Evin önü: krem duvar, çift kanatlı kapı, üstte pencere. Kapının önünde sırasız bekleyen yedi kişi (farklı yönler, boylar, aralıklar).
   //   E07@kapıda: kapı kapanır · E07@kente: iki kişi döner, sola yürüyüp gider (ara) · E07@hastaymış: bir kişi daha gider (ara)
   //   E07@kitaplarına: pencerede kandil yanar; içeride raf ve okuyan Seneca'nın gölgesi
-  const CROWD = [ // derinlik (y ve ölçek) ve yön karışık: sıra/kuyruk okunmasın; kimse birbirine değmez
-    { x: 470, y: 1004, s: 3.9, dir: 1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#33302A', himCol: '#7E7258' }, leave: 'kente', k: 0 },
-    { x: 610, y: 922, s: 2.9, dir: -1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#3A2C26', himCol: '#5E6A4A' }, leave: null },
-    { x: 730, y: 968, s: 3.4, dir: 1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#3A3030', himCol: '#8A6A4A' }, leave: 'kente', k: 1 },
-    { x: 840, y: 912, s: 2.75, dir: 1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, old: true, robeCol: '#2E2A26', himCol: '#6A5A66' }, leave: null },
-    { x: 975, y: 996, s: 3.75, dir: -1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#3A2A22', himCol: '#9A8A6A' }, leave: 'hastaymış', k: 0 },
-    { x: 1070, y: 936, s: 3.05, dir: 1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#2E3028', himCol: '#6E6450' }, leave: null },
-    { x: 1185, y: 958, s: 3.3, dir: 1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#3A3028', himCol: '#7A6A52' }, leave: null },
+  const CROWD = [ // üç küçük öbek, farklı derinlik; birbirine dönükler var; aralıklar düzensiz; iki kişi gider (sıra/kuyruk okunmasın)
+    { x: 400, y: 1006, s: 3.9, dir: 1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#33302A', himCol: '#7E7258' }, leave: null },
+    { x: 560, y: 1000, s: 3.85, dir: -1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#3A2C26', himCol: '#5E6A4A' }, leave: null },
+    { x: 790, y: 912, s: 2.7, dir: 1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#3A3030', himCol: '#8A6A4A' }, leave: 'kente', k: 0 },
+    { x: 905, y: 920, s: 2.8, dir: -1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, old: true, robeCol: '#2E2A26', himCol: '#6A5A66' }, leave: null },
+    { x: 1120, y: 962, s: 3.3, dir: 1, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#3A2A22', himCol: '#9A8A6A' }, leave: 'hastaymış', k: 0 },
+    { x: 1215, y: 944, s: 3.1, dir: 1, lk: { ...LKB, hairPts: SEN.LK_DO2.hairPts, robeCol: '#2E3028', himCol: '#6E6450' }, leave: null },
   ];
   plan('P040', (ctx, st) => {
     const t = st.t, tK = PE('P040', 0), tKi = PE('P040', 1), tL = { kente: Wd('E07', 'kente'), hastaymış: Wd('E07', 'hastaymış') };

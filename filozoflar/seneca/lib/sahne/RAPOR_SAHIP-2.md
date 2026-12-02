@@ -66,7 +66,7 @@ Bütün olaylar `PE`/`Wd`/`S` ile gerçek zaman çizelgesine bağlı; sabit sani
 | P041 | Tente kemeri Seneca'nın başının arkasında: hale | Kapalı kabin, düz kenarlı pencere |
 | P041 | Pencere başı kesiyordu: başsız beden | Figür indirildi, baş pencerede |
 | P041 | Tekerlek | On parmaklı (dört kollu yıldız/haç değil) |
-| P040 | Kalabalık düz sıra, kuyruk gibi | Farklı y'ler ve ölçekler, karışık yön |
+| P040 | Kalabalık düz sıra, kuyruk gibi (başkan taramasında da yakalandı) | Altı kişi, üç öbek: önde birbirine dönük ikili, geride ikili, kapıda ikili. Derinlikler ve aralıklar farklı; her öbekten biri gider |
 | P043 | İnciri koparan ve kâseyi iten kol düz uzanıyordu | Hedefler yakına alındı |
 | P043 | Su içen el yüzü örtüyordu | Avuç çenenin altında, yatay |
 | P033 | Çam tepesi Seneca'nın başının hemen üstünde | Ağaç sola alındı |
@@ -74,7 +74,7 @@ Bütün olaylar `PE`/`Wd`/`S` ile gerçek zaman çizelgesine bağlı; sabit sani
 Aynı seti kullanan komşu planlar düzeltmeden sonra yeniden karede görüldü: P038/P039 birlikte, P030/P032 birlikte, P026/P028 birlikte.
 
 Açık bıraktıklarım (kör okumaya):
-1. P040'ın ortasında giden iki kişi bir an yan yana yürüyor.
+1. (Çözüldü: P040 öbeklere ayrıldı.)
 2. P038 orta planda sarılma küçükte "arka arkaya iki kişi" gibi de okunabilir.
 3. P030 ve P031'deki eleştirmen silueti cinsiyetsiz. Bilerek böyle: anonim eleştirmen.
 
