@@ -53,6 +53,7 @@
       c.lk = k % 3 === 0 ? O.LK_Y(k) : { ...O.LK_T[k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][k % 4] }; out.push(c); });
     return out.sort((a, b) => a.y - b.y); })();
   // açık el (parmaklar yukarı, avuç kişinin kendine dönük): n açık parmak, kalanı kıvrık
+  // iki el simetrik değil: beşli el yüz hizasında, üçlü el belirgin biçimde aşağıda ve önde, parmaklar öne yatık (dua/yakarış okunmasın)
   const fingerHand = (ctx, w, s, n, tilt) => {
     ctx.save(); ctx.translate(...w); ctx.rotate(tilt); ctx.fillStyle = MAR.STY_FR.fill; ctx.strokeStyle = MAR.STY_FR.cut; ctx.lineWidth = Math.max(1, .18 * s); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.ellipse(0, -1.4 * s, 1.35 * s, 1.5 * s, 0, 0, TAU); ctx.fill();
@@ -69,7 +70,7 @@
       const lift = sh * 1.2 * s; // omuz kalkar: kollar biraz yukarı, bele
       const dN = [hp[0] + 3 * s * dir, hp[1] + 8 * s - lift], dF = [hp[0] + 1 * s * dir, hp[1] + 9 * s - lift];
       let wN = dN, wF = dF;
-      if (cu > 0) { const [, hgt, fw] = c.cnt; wN = lerp2(dN, [shp[0] + fw * s * dir, shp[1] - hgt * s + 3 * s], E.io2(cu)); wF = lerp2(dF, [shp[0] + (fw + 1.5) * s * dir, shp[1] - hgt * s + 10.5 * s], E.io2(cu)); // ikinci el belirgin biçimde aşağıda ve önde: iki el simetrik değil (dua okunmasın) }
+      if (cu > 0) { const [, hgt, fw] = c.cnt; wN = lerp2(dN, [shp[0] + fw * s * dir, shp[1] - hgt * s + 3 * s], E.io2(cu)); wF = lerp2(dF, [shp[0] + (fw + 1.5) * s * dir, shp[1] - hgt * s + 10.5 * s], E.io2(cu)); }
       f.ik.hN = wN; f.ik.hF = wF;
       O.fig(ctx, f);
       if (cu > .3) { const k = clamp((cu - .3) / .4); ctx.save(); ctx.globalAlpha *= k; fingerHand(ctx, wF, s * 1.5, 3, .75 * dir); fingerHand(ctx, wN, s * 1.5, 5, .3 * dir); ctx.restore(); }
