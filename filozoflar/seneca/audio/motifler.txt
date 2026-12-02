@@ -1,0 +1,25 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:09.12  A01   NERON (soğuk ton)                  Mib6
+00:25.82  A03   NERON (soğuk ton)                  Mib6
+00:38.93  A05   GÖRÜNTÜ                            Re3 La3
+00:40.56  A06   GÖRÜNTÜ/soru                       Re3 La3 Mi5
+00:42.88  A07   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+00:49.84  A08   NERON (soğuk ton)                  Mib6
+01:27.00  B06   NERON (soğuk ton)                  Mib6
+01:48.45  C01   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+01:55.91  C02   TABLET/ayna                        Re5 Si4 Do5 La4 Sol4
+02:01.18  C03   NERON (soğuk ton)                  Mib6
+02:13.88  C06   NERON (soğuk ton)                  Mib6
+02:15.65  C06   TABLET/mektup                      Re4 Fa4 Mib4 Re4
+03:45.88  E04   NERON (soğuk ton)                  Mib6
+04:24.81  E09   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+04:40.84  E10   NERON (soğuk ton)                  Mib6
+05:37.24  F07   NERON (soğuk ton)                  Mib6
+06:07.67  F12   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+06:08.22  F12   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+06:11.51  F13   NERON (soğuk ton)                  Mib6
+06:35.73  F16   SOKRATES tek tel                   Mi4
+07:48.00  H03   GÖRÜNTÜ/soru                       Re3 La3 Mi5
+07:51.72  H04   TABLET/yarim                       Re4 Fa4 Mi4 Sol4
+08:30.08  H08   TABLET/tam                         Re4 Fa4 Mi4 Sol4 La4
+08:32.82  H08   GÖRÜNTÜ                            Re3 La3

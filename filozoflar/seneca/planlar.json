@@ -1,0 +1,1658 @@
+{
+ "P001": {
+  "at": "A01-0.4",
+  "set": "DERSLIK",
+  "olcek": "orta",
+  "ne": "İlk kare: oturan Seneca, eli önünde duran çocuğun omzunda (kapak A'nın kompozisyonu, yazısız); duvarda çocuğun gölgesi",
+  "eylem": [
+   {
+    "at": "A01@öğrenci",
+    "ne": "çocuk adım atıp öğretmenin önüne gelir"
+   },
+   {
+    "at": "A01@Neron",
+    "ne": "gölge büyür, defne tacı belirir, kolları yanda (kapı K4)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Gölgede düz uzanan kol yok (selam); tac yaprak, hale değil",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P002": {
+  "at": "A02",
+  "set": "KIREVI",
+  "olcek": "geniş",
+  "ne": "Sıva yırtığıyla geçiş: kır evi, akşam; pencerelerde ışık (kapı M0–M2)",
+  "eylem": [
+   {
+    "at": "A02@zengin",
+    "ne": "kamera bahçe terasına kayar, bahçede sıra sıra masa"
+   },
+   {
+    "at": "A02@akşam",
+    "ne": "pencereler yanar"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P003": {
+  "at": "A02@Kır",
+  "set": "SOFRA",
+  "olcek": "orta",
+  "ne": "Triclinium: Seneca, Paulina, iki dost (kapı D1)",
+  "eylem": [
+   {
+    "at": "A02@Paulina",
+    "ne": "Paulina başını Seneca'ya çevirir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Son Akşam Yemeği dizilimi yok",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P004": {
+  "at": "A03",
+  "set": "KIREVI",
+  "olcek": "geniş",
+  "ne": "Meşaleli askerler yoldan eve yürür, evi sarar (kapı T1–T2)",
+  "eylem": [
+   {
+    "at": "A03@sarıyor",
+    "ne": "askerler evin çevresine dağılır"
+   },
+   {
+    "at": "A03@öğrenci",
+    "ne": "uzakta Roma'nın ışıkları"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Meşaleler ateş topu değil; askerler sırasız",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P005": {
+  "at": "A04",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Seneca'nın eli boş tablete uzanır; bir başka el tabletleri geri çeker",
+  "eylem": [
+   {
+    "at": "A04@istiyor",
+    "ne": "el uzanır"
+   },
+   {
+    "at": "A04@Vermiyorlar",
+    "ne": "tabletler kadrajdan çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Tacitus, Annales XV.62",
+  "hassasiyet": "Tabletler ahşap diptik, mezar taşı gibi yuvarlak tepeli değil",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P006": {
+  "at": "A05",
+  "set": "SOFRA",
+  "olcek": "yakın",
+  "ne": "Seneca dostlarına döner (profil); arkadaki fresk panelleri hafifçe parlar",
+  "eylem": [
+   {
+    "at": "A05@görüntüsü",
+    "ne": "duvardaki paneller birer birer aydınlanır: hayatının sahneleri (silik)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P007": {
+  "at": "A06",
+  "set": "SOFRA",
+  "olcek": "geniş",
+  "ne": "Duvar: hayatın panelleri yan yana, hepsi silik",
+  "eylem": [
+   {
+    "at": "A06@görüntü",
+    "ne": "kamera panellerin üstünde kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P008": {
+  "at": "A07",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Kalem mumda bir satır kazır: SCRIBERE…",
+  "eylem": [
+   {
+    "at": "A07@kalemine",
+    "ne": "kalem mumu keser"
+   },
+   {
+    "at": "A07@zorbanın",
+    "ne": "satırın üstüne bir gölge düşer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P009": {
+  "at": "A08",
+  "set": "DERSLIK",
+  "olcek": "orta",
+  "ne": "İlk karenin dönüşü: hoca ve çocuk; gölge duvarda",
+  "eylem": [
+   {
+    "at": "A08@bırakamadı",
+    "ne": "Seneca elini çocuğun omzundan çeker; gölge kalır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Gölgenin kolu yanda",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P010": {
+  "at": "B01",
+  "set": "ADA",
+  "olcek": "geniş",
+  "ne": "Sürgün adası: çıplak kaya, deniz; tek başına Seneca kıyıda",
+  "eylem": [
+   {
+    "at": "B01@suçlama",
+    "ne": "dalga kıyıyı döver"
+   },
+   {
+    "at": "B01@sürgün",
+    "ne": "kamera yavaşça yaklaşır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P011": {
+  "at": "B02",
+  "set": "TABLET",
+  "olcek": "yakın",
+  "ne": "Seneca kulübede yazar; rulo bir gemiye verilir",
+  "eylem": [
+   {
+    "at": "B02@kitap",
+    "ne": "rulo mühürlenir"
+   },
+   {
+    "at": "B02@utanıp",
+    "ne": "rulo kandil alevine tutulur, kıvrılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Alev küçük, kandilde",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P012": {
+  "at": "B03",
+  "set": "ADA",
+  "olcek": "ters açı",
+  "ne": "Kıyıya bir gemi yanaşır; haberci tablet uzatır",
+  "eylem": [
+   {
+    "at": "B03@geri",
+    "ne": "Seneca tableti açar, başını kaldırır"
+   },
+   {
+    "at": "B03@hoca",
+    "ne": "gemi yelken açar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P013": {
+  "at": "B04",
+  "set": "DERSLIK",
+  "olcek": "geniş",
+  "ne": "Saray dersliği: fresk duvar, boş sandalye ve küçük tabure",
+  "eylem": [
+   {
+    "at": "B04@ne",
+    "ne": "kapıdan çocuk girer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P014": {
+  "at": "B05",
+  "set": "DERSLIK",
+  "olcek": "orta",
+  "ne": "Seneca konuşur, çocuk dinler, sonra aynı jestle tekrarlar (söz sanatı)",
+  "eylem": [
+   {
+    "at": "B05@söz",
+    "ne": "çocuk elini kaldırır, bükük kol, hatip jesti"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalkık düz kol yok; bükük kol",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P015": {
+  "at": "B06",
+  "set": "SARAY",
+  "olcek": "geniş",
+  "ne": "Saray: imparatorun yatağı boş, defne tacı yastıkta; sonra tahtta genç Neron",
+  "eylem": [
+   {
+    "at": "B06@ölüyor",
+    "ne": "kandil söner"
+   },
+   {
+    "at": "B06@tahta",
+    "ne": "genç imparator tahta oturur, taç başına konur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Tac konuşu kutsama gibi değil: tacı kendi alır",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P016": {
+  "at": "B07",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Cenazede kürsüde genç imparator, arkasında perde arkasında Seneca",
+  "eylem": [
+   {
+    "at": "B07@hocası",
+    "ne": "kamera perdenin arkasına kayar: Seneca tableti tutar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalabalık sırasız",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P017": {
+  "at": "B08",
+  "set": "SARAY",
+  "olcek": "yakın",
+  "ne": "Kalabalıktan iki yaşlı adam fısıldaşır",
+  "eylem": [
+   {
+    "at": "B08@başkasının",
+    "ne": "biri gülümser, öteki başını sallar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P018": {
+  "at": "B09",
+  "set": "SARAY",
+  "olcek": "orta-geniş",
+  "ne": "Saray koridoru: bir muhafız elinde hançer ilerler; önünde Seneca ve muhafız komutanı durur",
+  "eylem": [
+   {
+    "at": "B09@durduruyor",
+    "ne": "muhafız durur, hançeri indirir"
+   },
+   {
+    "at": "B09@komutanı",
+    "ne": "komutan Seneca'nın yanında başını eğer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Hançer kınında ya da aşağıda; kan yok",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P019": {
+  "at": "C01",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Mumlu tablete başlık kazınır (kapı Y1–Y3)",
+  "eylem": [
+   {
+    "at": "C01@Merhamet",
+    "ne": "DE CLEMENTIA kazınır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P020": {
+  "at": "C02",
+  "set": "TABLET",
+  "olcek": "yakın",
+  "ne": "Tabletin yüzeyi ayna gibi parlar; içinde genç imparatorun profili",
+  "eylem": [
+   {
+    "at": "C02@ayna",
+    "ne": "mumun yüzeyi parlar, yüz belirir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Seneca, De Clementia I.1",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P021": {
+  "at": "C03",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Genç imparator bir aynaya bakar (bronz ayna); arkasında hoca",
+  "eylem": [
+   {
+    "at": "C03@hakemi",
+    "ne": "imparator kılıcın kabzasına dokunur"
+   },
+   {
+    "at": "C03@kınında",
+    "ne": "kılıç kında kalır; el çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kılıç kalkmaz",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P022": {
+  "at": "C04",
+  "set": "SON",
+  "olcek": "geniş",
+  "ne": "Fresk duvarında uzak bir panel: tahtta oturan bir filozofun gölgesi (Marcus ekimi)",
+  "eylem": [
+   {
+    "at": "C04@Marcus",
+    "ne": "panel bir an aydınlanır, söner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Taç ve ışık hale olmasın",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P023": {
+  "at": "C05",
+  "set": "SARAY",
+  "olcek": "ayrıntı",
+  "ne": "Gece denizde bir geminin feneri (annenin ölümü: yalnız fener)",
+  "eylem": [
+   {
+    "at": "C05@annesini",
+    "ne": "geminin feneri söner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Cinayet gösterilmez; tek cümle, uzak plan",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P024": {
+  "at": "C06",
+  "set": "TABLET",
+  "olcek": "yakın",
+  "ne": "Senatoya giden mektup: kalem hızlı yazar, mühür basılır",
+  "eylem": [
+   {
+    "at": "C06@mektup",
+    "ne": "mühür mumda"
+   },
+   {
+    "at": "C06@talihiymiş",
+    "ne": "mektup katlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Mühür kırmızısı kan okunmasın: koyu kahve",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P025": {
+  "at": "C07",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Senato: senatörler mektubu dinler; başlar Seneca'ya döner",
+  "eylem": [
+   {
+    "at": "C07@kınanan",
+    "ne": "Neron'un tahtı boş görünür"
+   },
+   {
+    "at": "C07@yazan",
+    "ne": "bütün başlar Seneca'ya döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Senatörler sırasız",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P026": {
+  "at": "D01",
+  "set": "SERVET",
+  "olcek": "geniş",
+  "ne": "Bahçe terasları, kır evleri; kamera yukarıdan kayar",
+  "eylem": [
+   {
+    "at": "D01@bahçeler",
+    "ne": "çeşmeler akar"
+   },
+   {
+    "at": "D01@paralar",
+    "ne": "terasların ardında gemiler ve keseler"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P027": {
+  "at": "D02",
+  "set": "SERVET",
+  "olcek": "orta",
+  "ne": "Mahkemede yaşlı sanık senatör, yüzü öfkeli; çevresi dinler",
+  "eylem": [
+   {
+    "at": "D02@felsefeyle",
+    "ne": "senatör parmağıyla uzağı gösterir (bükük kol)"
+   },
+   {
+    "at": "D02@sestertius",
+    "ne": "dinleyenler fısıldaşır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Masa + karşılıklı iki figür + tepeden ışık (sorgu odası) yok",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P028": {
+  "at": "D03",
+  "set": "SERVET",
+  "olcek": "geniş",
+  "ne": "Kapak B: fildişi ayaklı yuvarlak masalar dizisi, sonu görünmez",
+  "eylem": [
+   {
+    "at": "D03@masa",
+    "ne": "kamera dizinin içine kayar"
+   },
+   {
+    "at": "D03@zorbanın",
+    "ne": "en öndeki masada Seneca yazar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 61.10",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P029": {
+  "at": "D04",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Seneca'nın kalemi durur",
+  "eylem": [
+   {
+    "at": "D04@savunur",
+    "ne": "kalem havada bekler"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P030": {
+  "at": "D05",
+  "set": "KITAP",
+  "olcek": "orta",
+  "ne": "Açık rulo: Mutlu Yaşam Üzerine; rulonun kenarında eleştirmenin gölgesi",
+  "eylem": [
+   {
+    "at": "D05@eleştirmeni",
+    "ne": "gölge rulodan çıkıp yanında durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Gölgenin ayakları yerde (hayalet okunmasın)",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P031": {
+  "at": "D06",
+  "set": "KITAP",
+  "olcek": "yakın",
+  "ne": "Eleştirmenin her sorusunda bir nesne: şarap testisi, küpe, masa",
+  "eylem": [
+   {
+    "at": "D06@şarabın",
+    "ne": "eski bir amfora"
+   },
+   {
+    "at": "D06@küpeleri",
+    "ne": "bir çift küpe (Paulina'ya takılmaz)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Küpe Paulina'nın görüntüsünde yok",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P032": {
+  "at": "D07",
+  "set": "KITAP",
+  "olcek": "ters açı",
+  "ne": "Seneca eleştirmene döner, rulo elinde",
+  "eylem": [
+   {
+    "at": "D07@bilge",
+    "ne": "Seneca rulodan başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Seneca, De Vita Beata XVII–XVIII",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P033": {
+  "at": "D08",
+  "set": "KIR",
+  "olcek": "geniş",
+  "ne": "Simgesel: önde erdem yolu; çok önde yürüyen biri, gerisinde aksayarak yürüyen Seneca (araclar/hareket)",
+  "eylem": [
+   {
+    "at": "D08@aksayarak",
+    "ne": "Seneca aksar ama yürür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Önde yürüyen ışıklı figür değil (melek okunmasın); yalnız uzak bir gölge",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P034": {
+  "at": "E01",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Saray kapısının önünde Seneca bekler",
+  "eylem": [
+   {
+    "at": "E01@izin",
+    "ne": "kapı aralanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P035": {
+  "at": "E02",
+  "set": "SARAY",
+  "olcek": "geniş",
+  "ne": "Komutanın cenazesi: örtülü sedye uzaklaşır; Seneca yalnız kalır",
+  "eylem": [
+   {
+    "at": "E02@ölüyor",
+    "ne": "sedye çerçeveden çıkar"
+   },
+   {
+    "at": "E02@kapanmaya",
+    "ne": "saray kapıları birer birer kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Örtülü beden kefen/ceset torbası okunmasın: uzak, sedye kıvrımlı kumaş",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P036": {
+  "at": "E03",
+  "set": "SARAY",
+  "olcek": "yakın",
+  "ne": "Seneca imparatorun karşısında, profil; elinde tablet listesi (servet)",
+  "eylem": [
+   {
+    "at": "E03@yılım",
+    "ne": "tableti uzatır"
+   },
+   {
+    "at": "E03@bırak",
+    "ne": "başını eğer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P037": {
+  "at": "E04",
+  "set": "SARAY",
+  "olcek": "ters açı",
+  "ne": "Neron'un yüzü (profil), gülümsemesiz",
+  "eylem": [
+   {
+    "at": "E04@sen",
+    "ne": "imparator tableti iter"
+   },
+   {
+    "at": "E04@zalimliğimi",
+    "ne": "gözlerini kısar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "mouthFlat",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P038": {
+  "at": "E05",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Neron Seneca'ya sarılır (tek kol, omuzdan), yanağa öpücük uzaktan",
+  "eylem": [
+   {
+    "at": "E05@öpüyor",
+    "ne": "baş baş yanında bir an"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yahuda öpücüğü okunmasın: dudak görünmez, tek kol, omuz",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P039": {
+  "at": "E06",
+  "set": "SARAY",
+  "olcek": "yakın",
+  "ne": "Seneca'nın yüzü sarılmanın içinde; gözler açık",
+  "eylem": [
+   {
+    "at": "E06@teşekkür",
+    "ne": "başını eğer"
+   },
+   {
+    "at": "E06@Tacitus",
+    "ne": "kamera geri çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P040": {
+  "at": "E07",
+  "set": "KIR",
+  "olcek": "geniş",
+  "ne": "Kır evi: kapıda bekleyen kalabalık; kapı kapanır; Seneca içerde kitaplarla",
+  "eylem": [
+   {
+    "at": "E07@kapıda",
+    "ne": "kapı kapanır"
+   },
+   {
+    "at": "E07@kitaplarına",
+    "ne": "pencerede kandil"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalabalık sırasız",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P041": {
+  "at": "E08",
+  "set": "KIR",
+  "olcek": "orta",
+  "ne": "Araba yolda; Paulina arabanın yanında elini uzatıp durdurmaya çalışır",
+  "eylem": [
+   {
+    "at": "E08@Paulina",
+    "ne": "Paulina'nın eli arabanın kenarında"
+   },
+   {
+    "at": "E08@tutmaya",
+    "ne": "araba yürür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P042": {
+  "at": "E09",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Mektup: kalem yazar; yanında Paulina'nın elinin gölgesi",
+  "eylem": [
+   {
+    "at": "E09@soluğu",
+    "ne": "kandil alevi soluk gibi kıpırdar"
+   },
+   {
+    "at": "E09@kollamak",
+    "ne": "kalem durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Seneca, Epistulae 104",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P043": {
+  "at": "E10",
+  "set": "KIR",
+  "olcek": "yakın",
+  "ne": "Seneca dereden suyu avucuyla içer; yanında yabani meyve",
+  "eylem": [
+   {
+    "at": "E10@bırakılmıyor",
+    "ne": "uzakta saraydan bir haberci döner"
+   },
+   {
+    "at": "E10@zehirletmeyi",
+    "ne": "sofradaki bir kâse geri itilir"
+   },
+   {
+    "at": "E10@dereden",
+    "ne": "su avuçta"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kâse ve meyve kutsal sofra okunmasın; kadeh yok",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P044": {
+  "at": "F01",
+  "set": "SARAY",
+  "olcek": "geniş",
+  "ne": "Saray gece: Neron'un penceresinde ışık",
+  "eylem": [
+   {
+    "at": "F01@nasıl",
+    "ne": "ışık söner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P045": {
+  "at": "F02",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Sorgu: zincirli bir sanık konuşur (yüz göstermez), muhafızlar",
+  "eylem": [
+   {
+    "at": "F02@komplo",
+    "ne": "muhafızlar yaklaşır"
+   },
+   {
+    "at": "F02@adını",
+    "ne": "sanık başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Masa + iki figür + tepeden ışık yok; zincir belirsiz",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P046": {
+  "at": "F03",
+  "set": "SARAY",
+  "olcek": "yakın",
+  "ne": "Neron'un eli bir mührü kaldırır",
+  "eylem": [
+   {
+    "at": "F03@kılıçla",
+    "ne": "mühür basılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Mühür izi kan gibi değil: koyu",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P047": {
+  "at": "F04",
+  "set": "SOFRA",
+  "olcek": "geniş",
+  "ne": "Kır evi gece: subay kapıda soru sorar; Seneca sedirde (kapı U1)",
+  "eylem": [
+   {
+    "at": "F04@soru",
+    "ne": "subay içeri adım atar"
+   },
+   {
+    "at": "F04@açık",
+    "ne": "Seneca başını dik tutar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P048": {
+  "at": "F05",
+  "set": "SOFRA",
+  "olcek": "orta",
+  "ne": "Yüzbaşı emri bildirir (kapı U2)",
+  "eylem": [
+   {
+    "at": "F05@ölecek",
+    "ne": "yüzbaşı tableti uzatır"
+   },
+   {
+    "at": "F05@eliyle",
+    "ne": "yüzbaşı geri çekilir, kapıda kalır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yüzbaşının kolu bükük, tablet yakın",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P049": {
+  "at": "F06",
+  "set": "SOFRA",
+  "olcek": "yakın",
+  "ne": "Seneca sakin, dostlar ağlar",
+  "eylem": [
+   {
+    "at": "F06@öğütleri",
+    "ne": "Seneca elini dostunun omzuna koyar"
+   },
+   {
+    "at": "F06@hazırlık",
+    "ne": "dost başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "El başın üstünde değil (kutsama yok)",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P050": {
+  "at": "F07",
+  "set": "SOFRA",
+  "olcek": "ters açı",
+  "ne": "Dostların yüzleri; ön planda Seneca'nın omzu",
+  "eylem": [
+   {
+    "at": "F07@hocasını",
+    "ne": "kandil alevi eğilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P051": {
+  "at": "F08",
+  "set": "SOFRA",
+  "olcek": "orta",
+  "ne": "Seneca Paulina'ya sarılır (oturur hâlde)",
+  "eylem": [
+   {
+    "at": "F08@erdemle",
+    "ne": "Paulina'nın başı onun omzunda"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Pietà okunmasın: Paulina onu kucağında tutmaz; yan yana",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P052": {
+  "at": "F09",
+  "set": "SOFRA",
+  "olcek": "yakın",
+  "ne": "Paulina'nın profili; başını kaldırır",
+  "eylem": [
+   {
+    "at": "F09@ölecek",
+    "ne": "gözler Seneca'ya"
+   },
+   {
+    "at": "F09@çıkmıyor",
+    "ne": "Seneca başını eğer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "mouthFlat",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P053": {
+  "at": "F10",
+  "set": "BANYO",
+  "olcek": "ayrıntı",
+  "ne": "Kandil ve gölge: iki gölge duvarda yan yana; buhar başlar",
+  "eylem": [
+   {
+    "at": "F10@damarlarını",
+    "ne": "kandil söner gibi kısılır; gölgeler kıpırdamaz"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yara, kan, bıçak görüntüsü yok",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P054": {
+  "at": "F11",
+  "set": "BANYO",
+  "olcek": "orta",
+  "ne": "Seneca yatar, Paulina'yı kapıya yönlendirir; köleler Paulina'yı öteki odaya götürür",
+  "eylem": [
+   {
+    "at": "F11@gecikiyor",
+    "ne": "Seneca'nın eli yavaşça kalkar"
+   },
+   {
+    "at": "F11@odaya",
+    "ne": "kapı kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yatan beden kefen gibi değil: örtü göğüste, kol dışarıda (Sokrates aynası)",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P055": {
+  "at": "F12",
+  "set": "TABLET",
+  "olcek": "yakın",
+  "ne": "Kâtipler hızla yazar; Seneca konuşur (gölge)",
+  "eylem": [
+   {
+    "at": "F12@çağırıyor",
+    "ne": "iki kâtip oturur"
+   },
+   {
+    "at": "F12@yazdırıyor",
+    "ne": "tabletler dolar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kâtipler sırasız",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P056": {
+  "at": "F13",
+  "set": "BANYO",
+  "olcek": "geniş",
+  "ne": "Öteki oda: haberci koşarak gelir; köleler Paulina'nın yanında",
+  "eylem": [
+   {
+    "at": "F13@ölmeyecek",
+    "ne": "haberci durur"
+   },
+   {
+    "at": "F13@söylemişti",
+    "ne": "kısa geri dönüş: E05'in sarılması bir panelde"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P057": {
+  "at": "F14",
+  "set": "BANYO",
+  "olcek": "yakın",
+  "ne": "Paulina'nın kolları sargıyla bağlanır; yüzü yana dönük, gözler kapalı",
+  "eylem": [
+   {
+    "at": "F14@sargıyla",
+    "ne": "sargı dolanır"
+   },
+   {
+    "at": "F14@kendinde",
+    "ne": "Paulina'nın parmakları kıpırdar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Sargı beyaz değil keten rengi; kan yok",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P058": {
+  "at": "F15",
+  "set": "YUNAN",
+  "olcek": "ayrıntı",
+  "ne": "Fresk duvarında küçük çerçeveli kırmızı figür vazo resmi: kâse ve oturan yaşlı adam",
+  "eylem": [
+   {
+    "at": "F15@Atina",
+    "ne": "çerçeve aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kâse kupa/kutsal kâse değil (Sokrates dersi)",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P059": {
+  "at": "F16",
+  "set": "YUNAN",
+  "olcek": "yakın",
+  "ne": "Vazo resminin içinde kâse",
+  "eylem": [
+   {
+    "at": "F16@Sokrates",
+    "ne": "kâse hafifçe parlar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P060": {
+  "at": "F17",
+  "set": "BANYO",
+  "olcek": "orta",
+  "ne": "Seneca kâseyi içer (profil), kâse aşağı iner",
+  "eylem": [
+   {
+    "at": "F17@Boşuna",
+    "ne": "eli düşer"
+   },
+   {
+    "at": "F17@soğumuş",
+    "ne": "nefesi buhar olur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P061": {
+  "at": "F18",
+  "set": "BANYO",
+  "olcek": "geniş",
+  "ne": "Hamam: buhar her şeyi kaplar; yalnız gölge",
+  "eylem": [
+   {
+    "at": "F18@buharına",
+    "ne": "buhar yükselir"
+   },
+   {
+    "at": "F18@yakılıyor",
+    "ne": "buharın içinden alev değil kor: uzak plan"
+   },
+   {
+    "at": "F18@vasiyetine",
+    "ne": "duvardaki panellerden biri kararır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.8,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Ceset gösterilmez; yakma uzak kor ışığı",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P062": {
+  "at": "F19",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Boş mumlu tablet; kalem yanında yatar (kurye 'ben' 2)",
+  "eylem": [
+   {
+    "at": "F19@inandı",
+    "ne": "mumun yüzeyi yavaşça düzleşir"
+   },
+   {
+    "at": "F19@faturası",
+    "ne": "kalem yuvarlanıp durur"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P063": {
+  "at": "G01",
+  "set": "SARAY",
+  "olcek": "orta",
+  "ne": "Roma sokağı: kadınlar ve adamlar fısıldaşır; uzakta Paulina'nın evi",
+  "eylem": [
+   {
+    "at": "G01@korktuğu",
+    "ne": "fısıltı yayılır"
+   },
+   {
+    "at": "G01@yenildi",
+    "ne": "bir kapı kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalabalık sırasız",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P064": {
+  "at": "G02",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Tacitus'un rulosunda bir not (ileride TACITUS setinin eli)",
+  "eylem": [
+   {
+    "at": "G02@halk",
+    "ne": "kalem bir satırın altını çizer"
+   },
+   {
+    "at": "G02@kocasına",
+    "ne": "D03 masa dizisi bir panelde kısa"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P065": {
+  "at": "G03",
+  "set": "KIR",
+  "olcek": "yakın",
+  "ne": "Paulina yaşlı, solgun (ten fildişi-gri; renk geri çekilir); bahçede oturur",
+  "eylem": [
+   {
+    "at": "G03@solgundu",
+    "ne": "yüzünün rengi son kez söner"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Hale yok; başın çevresi boş",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P066": {
+  "at": "H01",
+  "set": "TACITUS",
+  "olcek": "orta",
+  "ne": "Elli yıl sonra Tacitus masasında yazar; rulolar",
+  "eylem": [
+   {
+    "at": "H01@aktarmıyor",
+    "ne": "kalemini kaldırır, yazmaz"
+   },
+   {
+    "at": "H01@okuyabiliyor",
+    "ne": "rulo kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Tacitus, Annales XV.63",
+  "hassasiyet": "",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P067": {
+  "at": "H02",
+  "set": "TACITUS",
+  "olcek": "geniş",
+  "ne": "Duvardaki paneller; biri boş kalır (kayıp metin)",
+  "eylem": [
+   {
+    "at": "H02@yok",
+    "ne": "boş panelin sıvası dökülür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P068": {
+  "at": "H03",
+  "set": "TACITUS",
+  "olcek": "yakın",
+  "ne": "İki panel yan yana yaklaşır",
+  "eylem": [
+   {
+    "at": "H03@görüntü",
+    "ne": "kamera iki panelin arasında durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P069": {
+  "at": "H04",
+  "set": "TABLET",
+  "olcek": "ayrıntı",
+  "ne": "Sol panel: zorba için yazan el (C06 mektubu); sağ panel: buhar",
+  "eylem": [
+   {
+    "at": "H04@yazan",
+    "ne": "el yazar"
+   },
+   {
+    "at": "H04@buharın",
+    "ne": "sağ panelde buhar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P070": {
+  "at": "H05",
+  "set": "RAF",
+  "olcek": "geniş",
+  "ne": "Bugün: kitapçı rafı; SENECA sırtlı kitaplar, öğüt kitapları",
+  "eylem": [
+   {
+    "at": "H05@raflarda",
+    "ne": "kamera raf boyunca kayar"
+   },
+   {
+    "at": "H05@sakin",
+    "ne": "bir kitap öne çıkar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Gerçek yayınevi, kitap ya da kanal adı yok",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P071": {
+  "at": "H06",
+  "set": "RAF",
+  "olcek": "yakın",
+  "ne": "Rafta bir boşluk: bir kitap yeri boş",
+  "eylem": [
+   {
+    "at": "H06@rafta",
+    "ne": "boşluk aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P072": {
+  "at": "H07",
+  "set": "DERSLIK",
+  "olcek": "orta",
+  "ne": "İlk karenin dönüşü: boş derslik; duvarda yalnız gölge (kolları yanda)",
+  "eylem": [
+   {
+    "at": "H07@sen",
+    "ne": "kamera izleyiciye döner gibi yaklaşır"
+   },
+   {
+    "at": "H07@ortağı",
+    "ne": "gölge kıpırdamaz"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Gölgede selam yok",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P073": {
+  "at": "H08",
+  "set": "SON",
+  "olcek": "geniş",
+  "ne": "Bitiş: fresk duvarında Seneca'nın paneli ve uzakta tahta oturan bir filozofun gölgesi (Marcus); sağ ve üst boş (bitiş ekranı)",
+  "eylem": [
+   {
+    "at": "H08@Marcus",
+    "ne": "uzak panel aydınlanır"
+   },
+   {
+    "at": "H08@ekranda",
+    "ne": "kamera durur; bitiş ekranı alanı boş"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.8,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Son 20 sn: YouTube öğeleri için orta-sağ ve üst boş",
+  "bolum": "H",
+  "sahip": "SAHİP-3",
+  "levha": false
+ }
+}

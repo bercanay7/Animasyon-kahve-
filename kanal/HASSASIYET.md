@@ -20,3 +20,9 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Seneca) Roma bağlamında defne taçlı figürün omuz hizasında öne uzanan düz kolu, avuç açık ("Roma selamı", bugün faşist selamla eşleşir); imparator heykellerindeki kalkık kol da (atlı Marcus); yaslanan figürde bacakları saran düz örtü (kefen, mumya).
 - (Seneca K4) yetişkin–çocuk fiziksel yakınlığı: çocuk yetişkinin dizleri arasında, yüz yüze çok yakın, boyuna yakın el; iple sarkan fener ya da kıvrık direk (darağacı); yüzüstü yaslanan figür (ceset); bilek yakın planı (yöntem tarifi).
 - (Seri motoru, 3 Aralık) **karikatür birleşimi motorun varsayılanından doğabiliyor:** koyu siluet + bembeyaz göz akı + sıkı kıvırcık yuvarlak saç. Seneca'daki çocuk Neron ve Marcus'un kapak başı bu yüzden düzeltildi. Göz küçük ve sıcak tonda; Roma figürlerinde saç düz ya da kısa bukle (Neron: alna dökülen kâkül), top gibi kıvırcık değil.
+
+## Seneca K4 (2 Aralık, set sahiplerinin ve Fable'ın yakaladıkları)
+- **Yetişkin ile çocuk arasında fiziksel yakınlık:** çocuk yetişkinin dizleri arasında, yüzler yakın, eli boynuna yakın. Öğretmen sahnesinde çocuk bir adım ötede durur, ikisi aynı nesneye (tablet) bakar. Omuzdaki el kabul edilebilir.
+- **İple sarkan fener ya da kıvrık direk:** darağacı okunur.
+- **Yüzüstü yaslanan figür:** ceset okunur. Roma ziyafet duruşunda figür dirseğe dayanır, gövde yarı dik durur.
+- **Bilek yakın planı:** damar kesme sahnesinde yöntem tarifi okunur. Buhar ve el yeterli; yakın plan yok.

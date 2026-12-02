@@ -1,0 +1,125 @@
+001  ========================================================================
+002  Yazar: Lucius Annaeus Seneca (c. 4 BCE-65 CE)
+003  Eser: De vita beata ("Of a Happy Life"), bolum XVII-XVIII, XXI-XXIII
+004  Cevirmen: Aubrey Stewart (1844-1918)
+005  Baski: L. Annaeus Seneca, Minor Dialogues together with the Dialogue on Clemency, London: George Bell and Sons, 1889 (Bohn's Classical Library)
+006  Kaynak_URL: Project Gutenberg #64576, indirilen ayna: https://gutenberg.pglaf.org/6/4/5/7/64576/64576-0.txt (www.gutenberg.org o an 503 veriyordu)
+007  Kamu_mali_dayanagi: 1889 yayini; Stewart 1918de oldu: her yerde kamu mali.
+008  Not: Stewartin bolum numaralari Latince standart bolumlemeyle ayni (XVII.1 = "Si quis itaque ex istis qui philosophiam conlatrant..."). {sayfa} isaretleri cikarildi. Latince 17.1-4: 09 dosyasi.
+009  ========================================================================
+010
+011
+012  [XVII] If, therefore, any one of those dogs who yelp at philosophy were to say, as they are wont to
+013  do, “Why, then, do you talk so much more bravely than you live? why do you check your words in the
+014  presence of your superiors, and consider money to be a necessary implement? why are you disturbed
+015  when you sustain losses, and weep on hearing of the death of your wife or your friend? why do you
+016  pay regard to common rumour, and feel annoyed by calumnious gossip? why is your estate more
+017  elaborately kept than its natural use requires? why do you not dine according to your own maxims?
+018  why is your furniture smarter than it need be? why do you drink wine that is older than yourself?
+019  why are your grounds laid out? why do you plant trees which afford nothing except shade? why does
+020  your wife wear in her ears the price of a rich man’s house? why are your children at school dressed
+021  in costly clothes? why is it a science to wait upon you at table? why is your silver plate not set
+022  down anyhow or at random, but skilfully disposed in regular order, with a superintendent to preside
+023  over the carving of the viands?” Add to this, if you like, the questions “Why do you own property
+024  beyond the seas? why do you own more than you know of? it is a shame to you not to know your slaves
+025  by sight: for you must be very neglectful of them if you only own a few, or very extravagant if you
+026  have too many for your memory to retain.” I will add some reproaches afterwards, and will bring more
+027  accusations against myself than you think of: for the present I will make you the following answer.
+028  “I am not a wise man, and I will not be one in order to feed your spite: so do not require me to be
+029  on a level with the best of men, but merely to be better than the worst: I am satisfied, if every
+030  day I take away something from my vices and correct my faults. I have not arrived at perfect
+031  soundness of mind, indeed, I never shall arrive at it: I compound palliatives rather than remedies
+032  for my gout, and am satisfied if it comes at rarer intervals and does not shoot so painfully.
+033  Compared with your feet, which are lame, I am a racer.” I make this speech, not on my own behalf,
+034  for I am steeped in vices of every kind, but on behalf of one who has made some progress in virtue.
+035
+036  [XVIII] “You talk one way,” objects our adversary, “and live another.” You most spiteful of
+037  creatures, you who always show the bitterest hatred to the best of men, this reproach was flung at
+038  Plato, at Epicurus, at Zeno: for all these declared how they ought to live, not how they did live. I
+039  speak of virtue, not of myself, and when I blame vices, I blame my own first of all: when I have the
+040  power, I shall live as I ought to do: spite, however deeply steeped in venom, shall not keep me back
+041  from what is best: that poison itself with which you bespatter others, with which you choke
+042  yourselves, shall not hinder me from continuing to praise that life which I do not, indeed, lead,
+043  but which I know I ought to lead, from loving virtue and from following after her, albeit a long way
+044  behind her and with halting gait. Am I to expect that evil speaking will respect anything, seeing
+045  that it respected neither Rutilius nor Cato? Will any one care about being thought too rich by men
+046  for whom Diogenes the Cynic was not poor enough? That most energetic philosopher fought against all
+047  the desires of the body, and was poorer even than the other Cynics, in that besides haying given up
+048  possessing anything he had also given up asking for anything: yet they reproached him for not being
+049  sufficiently in want: as though forsooth it were poverty, not virtue, of which he professed
+050  knowledge.
+051
+052  [XXI] “But how is it that this man studies philosophy and nevertheless lives the life of a rich man?
+053  Why does he say that wealth ought to be despised and yet possess it? that life should be despised,
+054  and yet live? that health should be despised, and yet guard it with the utmost care, and wish it to
+055  be as good as possible? Does he consider banishment to be an empty name, and say, “What evil is
+056  there in changing one country for another?” and yet, if permitted, does he not grow old in his
+057  native land? does he declare that there is no difference between a longer and a shorter time, and
+058  yet, if he be not prevented, lengthen out his life and flourish in a green old age?” His answer is,
+059  that these things ought to be despised, not that he should not possess them, but that he should not
+060  possess them with fear and trembling: he does not drive them away from him, but when they leave him
+061  he follows after them unconcernedly. Where, indeed, can fortune invest riches more securely than in
+062  a place from whence they can always be recovered without any squabble with their trustee? Marcus
+063  Cato, when he was praising Curius and Coruncanius and that century in which the possession of a few
+064  small silver coins were an offence which was punished by the Censor, himself owned four million
+065  sesterces; a less fortune no doubt, than that of Crassus, but larger than of Cato the Censor. If the
+066  amounts be compared, he had outstripped his great-grandfather further than he himself was outdone by
+067  Crassus, and if still greater riches had fallen to his lot, he would not have spurned them: for the
+068  wise man does not think himself unworthy of any chance presents: he does not love riches, but he
+069  prefers to have them; he does not receive them into his spirit, but only into his house: nor does he
+070  cast away from him what he already possesses, but keeps them, and is willing that his virtue should
+071  receive a larger subject-matter for its exercise.
+072
+073  [XXII] Who can doubt, however, that the wise man, if he is rich, has a wider field for the
+074  development of his powers than if he is poor, seeing that in the latter case the only virtue which
+075  he can display is that of neither being perverted nor crushed by his poverty, whereas if he has
+076  riches, he will have a wide field for the exhibition of temperance, generosity, laboriousness,
+077  methodical arrangement, and grandeur. The wise man will not despise himself, however short of
+078  stature he may be, but nevertheless he will wish to be tall: even though he be feeble and one-eyed
+079  he may be in good health, yet he would prefer to have bodily strength, and that too, while he knows
+080  all the while that he has something which is even more powerful: he will endure illness, and will
+081  hope for good health: for some things, though they may be trifles compared with the sum total, and
+082  though they may be taken away without destroying the chief good, yet add somewhat to that constant
+083  cheerfulness which arises from virtue. Riches encourage and brighten up such a man just as a sailor
+084  is delighted at a favourable wind that bears him on his way, or as people feel pleasure at a fine
+085  day or at a sunny spot in the cold weather. What wise man, I mean of our school, whose only good is
+086  virtue, can deny that even these matters which we call neither good nor bad have in themselves a
+087  certain value, and that some of them are preferable to others? to some of them we show a certain
+088  amount of respect, and to some a great deal. Do not, then, make any mistake: riches belong to the
+089  class of desirable things. “Why then,” say you, “do you laugh at me, since you place them in the
+090  same position that I do?” Do you wish to know how different the position is in which we place them?
+091  If my riches leave me, they will carry away with them nothing except themselves: you will be
+092  bewildered and will seem to be left without yourself if they should pass away from you: with me
+093  riches occupy a certain place, but with you they occupy the highest place of all. In fine, my riches
+094  belong to me, you belong to your riches.
+095
+096  [XXIII] Cease, then, forbidding philosophers to possess money: no one has condemned wisdom to
+097  poverty. The philosopher may own ample wealth, but will not own wealth that which has been torn from
+098  another, or which is stained with another’s blood: his must be obtained without wronging any man,
+099  and without its being won by base means; it must be alike honourably come by and honourably spent,
+100  and must be such as spite alone could shake its head at. Raise it to whatever figure you please, it
+101  will still be an honourable possession, if, while it includes much which every man would like to
+102  call his own, there be nothing which any one can say is his own. Such a man will not forfeit his
+103  right to the favour of Fortune, and will neither boast of his inheritance nor blush for it if it was
+104  honourably acquired: yet he will have something to boast of, if he throw his house open, let all his
+105  countrymen come among his property, and say, “If any one recognizes here anything belonging to him,
+106  let him take it.” What a great man, how excellently rich will he be, if after this speech he
+107  possesses as much as he had before! I say, then, that if he can safely and confidently submit his
+108  accounts to the scrutiny of the people, and no one can find in them any item upon which he can lay
+109  hands, such a man may boldly and unconcealedly enjoy his riches. The wise man will not allow a
+110  single ill-won penny to cross his threshold: yet he will not refuse or close his door against great
+111  riches, if they are the gift of fortune and the product of virtue: what reason has he for grudging
+112  them good quarters: let them come and be his guests: he will neither brag of them nor hide them
+113  away: the one is the part of a silly, the other of a cowardly and paltry spirit, which, as it were,
+114  muffles up a good thing in its lap. Neither will he, as I said before, turn them out of his house:
+115  for what will he say? will he say, “You are useless,” or “I do not know how to use riches?” As he is
+116  capable of performing a journey upon his own feet, but yet would prefer to mount a carriage, just so
+117  he will be capable of being poor, yet will wish to be rich; he will own wealth, but will view it as
+118  an uncertain possession which will some day fly away from him. He will not allow it to be a burden
+119  either to himself or to any one else: he will give it—why do you prick up your ears? why do you open
+120  your pockets?—he will give it either to good men or to those whom it may make into good men. He will
+121  give it after having taken the utmost pains to choose those who are fittest to receive it, as
+122  becomes one who bears in mind that he ought to give an account of what he spends as well as of what
+123  he receives. He will give for good and commendable reasons, for a gift ill bestowed counts as a
+124  shameful loss: he will have an easily opened pocket, but not one with a hole in it, so that much may
+125  be taken out of it, yet nothing may fall out of it.

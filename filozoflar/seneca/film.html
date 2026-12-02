@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Seneca: film</title>
+<link rel="stylesheet" href="kapi/fresk/fonts.css">
+<link rel="stylesheet" href="fonts_metin.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<!-- motor (K3 kapısından geçen fresk kodu; lib/fresk = kapi/fresk/lib kopyası: seri figür motoru + bfHair/noBand eklemeleri) -->
+<script src="lib/fresk/core.js"></script>
+<script src="lib/fresk/style.js"></script>
+<script src="lib/fresk/anim.js"></script>
+<script src="lib/fresk/figure.js"></script>
+<script src="lib/fresk/dipinto.js"></script>
+<script src="lib/fresk/walk.js"></script>
+<script src="lib/fresk/env.js"></script>
+<script src="lib/fresk/world.js"></script>
+<!-- zaman çizelgesi (seslendirme kesin, DUR 520,8 sn) ve plan listesi -->
+<script src="timeline.js"></script>
+<script src="planlar.js"></script>
+<!-- çekim sistemi ve ortak ilkeller (yalnız başkan değiştirir) -->
+<script src="lib/film.js"></script>
+<script src="lib/ilkel.js"></script>
+<script src="lib/sen.js"></script>
+<script src="lib/yer_tutucu.js"></script>
+<!-- SETLER (tools/iskelet_uret.py yazar) -->
+<script src="lib/sahne/s1/ada.js"></script>
+<script src="lib/sahne/s1/derslik.js"></script>
+<script src="lib/sahne/s1/kirevi.js"></script>
+<script src="lib/sahne/s1/saray.js"></script>
+<script src="lib/sahne/s1/sofra.js"></script>
+<script src="lib/sahne/s1/son.js"></script>
+<script src="lib/sahne/s1/tablet.js"></script>
+<script src="lib/sahne/s2/kir.js"></script>
+<script src="lib/sahne/s2/kitap.js"></script>
+<script src="lib/sahne/s2/saray.js"></script>
+<script src="lib/sahne/s2/servet.js"></script>
+<script src="lib/sahne/s2/tablet.js"></script>
+<script src="lib/sahne/s3/banyo.js"></script>
+<script src="lib/sahne/s3/derslik.js"></script>
+<script src="lib/sahne/s3/kir.js"></script>
+<script src="lib/sahne/s3/raf.js"></script>
+<script src="lib/sahne/s3/saray.js"></script>
+<script src="lib/sahne/s3/sofra.js"></script>
+<script src="lib/sahne/s3/son.js"></script>
+<script src="lib/sahne/s3/tablet.js"></script>
+<script src="lib/sahne/s3/tacitus.js"></script>
+<script src="lib/sahne/s3/yunan.js"></script>
+<!-- /SETLER -->
+<script src="lib/main.js"></script>
+</body></html>

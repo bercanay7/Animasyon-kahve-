@@ -1,0 +1,38 @@
+== 1. music.wav düzey eğrisi (saniye saniye RMS)
+tam bant: medyan -18.1 dBFS | -60 dB üstü saniye 519/520 | -40 dB üstü 515
+300 Hz üstü: medyan -27.3 dBFS | -60 dB üstü saniye 519/520
+bölüm bölüm (music.wav, saniye RMS; tam bant medyan | 300 Hz üstü medyan | -60 dB üstü saniye):
+  A Kanca     0:00–0:52   -17.1 |  -25.5 |  52/52
+  B Hoca      0:52–1:46   -17.9 |  -27.1 |  54/54
+  C Ayna      1:46–2:26   -16.9 |  -26.2 |  40/40
+  D Servet    2:26–3:29   -18.2 |  -27.3 |  63/63
+  E Gitmek    3:29–4:48   -17.7 |  -26.3 |  79/79
+  F Son gece  4:48–6:59   -21.3 |  -32.2 | 130/131
+  G Paulina   6:59–7:33   -18.3 |  -28.1 |  34/34
+  H Görüntü   7:33–8:40   -16.9 |  -27.4 |  67/67
+  ölüm gecesi F10–F18 5:52–6:51: medyan -32.8 dBFS, -60 üstü 58/59 (neredeyse sessiz, bilerek)
+  son soru H07 8:04–8:09: medyan -40.7 dBFS (temiz: müzik -12 dB kısılı)
+efekt.wav: -60 dB üstü saniye 143/520 (seyrek olmalı)
+
+== 2. telefon bandı (300 Hz-8 kHz), tonlu müzik miksteki kazancıyla
+kazançlar anlatım/müzik/efekt: [2.3642 0.1925 0.214 ] | artık/miks dB: -18.1
+tüm müzik (doku dahil): medyan -41.6 dBFS
+TONLU müzik: medyan -41.6 | konuşmada -41.6 | konuşma dışı -40.9
+konuşmada tonlu müzik − anlatım: medyan -20.4 dB, en kötü %10: -27.7
+kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -18.1 dBFS | aralarda (konuşmasız saniyeler) -18.4 dBFS | fark -0.3 dB
+kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -27.3 dBFS | aralarda -26.6 dBFS | fark 0.7 dB  (konuşmasız saniye: 45)
+konuşmada müzik (miksteki kazancıyla, tam bant) − anlatım: medyan -15.3 dB
+tonlu müziğin telefonda duyulduğu saniye: 405/520 (%78)
+
+== 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
+5 aralık, toplam 40 sn
+  5:59–6:04 (5 sn) [F11] F10-F18 ölüm gecesi neredeyse sessiz: iplik + buhar (bilerek)
+  6:09–6:23 (14 sn) [F13] F10-F18 ölüm gecesi neredeyse sessiz: iplik + buhar (bilerek)
+  6:30–6:35 (5 sn) [F15] F10-F18 ölüm gecesi neredeyse sessiz: iplik + buhar (bilerek)
+  6:41–6:50 (9 sn) [F18] F10-F18 ölüm gecesi neredeyse sessiz: iplik + buhar (bilerek)
+  8:04–8:11 (7 sn) [H07] H07 son soru temiz (bilerek)
+
+== 4. mix.wav
+entegre -14.2 LUFS, gerçek tepe -1.5 dBTP, LRA 4.4 LU
+  F10-F18 ölüm gecesi neredeyse sessiz: iplik + buhar (bilerek): miks düzeyi -17 -18 -19 -22 -18 -19 -29 -14 -17 -21 -18 -21 -19 -17 -18 -18 -27 -15 -15 -18 -16 -18 -16 -15 -18 -19 -17 -22 -16 -16 -16 -24 -17 -17 -24 -15 -15 -24 -17 -15 -14 -16 -18 -23 -20 -24 -22 -21 -21 -16 -13 -20 -22 -18 -24 -15 -15 -16 -24
+  H07 son soru temiz (bilerek): miks düzeyi -21 -16 -15 -17

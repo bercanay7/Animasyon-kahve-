@@ -1,0 +1,66 @@
+001  ========================================================================
+002  Yazar: Lucius Annaeus Seneca (c. 4 BCE-65 CE)
+003  Eser: De clementia, Kitap I, bolum 1 (Nerona hitap; MS 55-56)
+004  Cevirmen: Aubrey Stewart (1844-1918)
+005  Baski: L. Annaeus Seneca, Minor Dialogues together with the Dialogue on Clemency, London: George Bell and Sons, 1889 (Bohn's Classical Library)
+006  Kaynak_URL: Project Gutenberg #64576, indirilen ayna: https://gutenberg.pglaf.org/6/4/5/7/64576/64576-0.txt (www.gutenberg.org o an 503 veriyordu)
+007  Kamu_mali_dayanagi: 1889 yayini; Stewart 1918de oldu: her yerde kamu mali.
+008  Not: Stewart bolumu alt bolum numarasiz verir; Latincede I.1.1-1.9. Latince I.1.1-4: 09 dosyasi.
+009  ========================================================================
+010
+011
+012  [I.1] I have determined to write a book upon clemency, Nero Caesar, in order that I may as it were
+013  serve as a mirror to you, and let you see yourself arriving at the greatest of all pleasures. For
+014  although the true enjoyment of good deeds consists in the performance of them, and virtues have no
+015  adequate reward beyond themselves, still it is worth your while to consider and investigate a good
+016  conscience from every point of view, and afterwards to cast your eyes upon this enormous mass of
+017  mankind— quarrelsome, factious, and passionate as they are; likely, if they could throw off the yoke
+018  of your government, to take pleasure alike in the ruin of themselves and of one another —and thus to
+019  commune with yourself:—“Have I of all mankind been chosen and thought fit to perform the office of a
+020  god upon earth? I am the arbiter of life and death to mankind: it rests with me to decide what lot
+021  and position in life each man possesses: fortune makes use of my mouth to announce what she bestows
+022  on each man: cities and nations are moved to joy by my words: no region {381} anywhere can flourish
+023  without my favour and good will: all these thousands of swords now restrained by my authority, would
+024  be drawn at a sign from me: it rests with me to decide which tribes shall be utterly exterminated,
+025  which shall be moved into other lands, which shall receive and which shall be deprived of liberty,
+026  what kings shall be reduced to slavery and whose heads shall be crowned, what cities shall be
+027  destroyed and what new ones shall be founded. In this position of enormous power I am not tempted to
+028  punish men unjustly by anger, by youthful impulse, by the recklessness and insolence of men, which
+029  often overcomes the patience even of the best regulated minds, not even that terrible vanity, so
+030  common among great sovereigns, of displaying my power by inspiring terror. My sword is sheathed,
+031  nay, fixed in its sheath: I am sparing of the blood even of the lowest of my subjects: a man who has
+032  nothing else to recommend him, will nevertheless find favour in my eyes because he is a man. I keep
+033  harshness concealed, but I have clemency always at hand: I watch myself as carefully as though I had
+034  to give an account of my actions to those laws which I have brought out of darkness and neglect into
+035  the light of day. I have been moved to compassion by the youth of one culprit, and the age of
+036  another: I have spared one man because of his great place, another on account of his insignificance:
+037  when I could find no reason for showing mercy, I have had mercy upon myself. I am prepared this day,
+038  should the gods demand it, to render to them an account of the human race.” You, Caesar, can boldly
+039  say that everything which has come into your charge has been kept safe, and that the state has
+040  neither openly nor secretly suffered any loss at your hands. You have coveted a glory which is most
+041  rare, and which has been obtained by no emperor before you, that of innocence. Your remarkable
+042  goodness is not thrown away, nor is it ungratefully or spitefully undervalued. Men feel {382}
+043  gratitude towards you: no one person ever was so dear to another as you are to the people of Rome,
+044  whose great and enduring benefit you are. You have, however, taken upon yourself a mighty burden: no
+045  one any longer speaks of the good times of the late Emperor Augustus, or the first years of the
+046  reign of Tiberius, or proposes for your imitation any model outside yourself: yours is a pattern
+047  reign. This would have been difficult had your goodness of heart not been innate, but merely adopted
+048  for a time; for no one can wear a mask for long, and fictitious qualities soon give place to true
+049  ones. Those which are founded upon truth, and which, so to speak, grow out of a solid basis, only
+050  become greater and better as time goes on. The Roman people were in a state of great hazard as long
+051  as it was uncertain how your generous[1] disposition would turn out; now, however, the prayers of
+052  the community are sure of an answer, for there is no fear that you should suddenly forget your own
+053  character. Indeed, excess of happiness makes men greedy, and our desires are never so moderate as to
+054  be bounded by what they have obtained: great successes become the stepping-stones to greater ones,
+055  and those who have obtained more than they hoped, entertain even more extravagant hopes than before;
+056  yet by all your countrymen we hear it admitted that they are now happy, and moreover, that nothing
+057  can be added to the blessings that they enjoy, except that they should be eternal. Many
+058  circumstances force this admission from them, although it is the one which men are least willing to
+059  make: we enjoy a profound and prosperous peace, the power of the law has been openly asserted in the
+060  sight of all men, and raised beyond the reach of any violent interference: the form of our
+061  government is so happy, as to contain all the essentials of liberty except the power of destroying
+062  itself. It is {383} nevertheless your clemency which is most especially admired by the high and low
+063  alike: every man enjoys or hopes to enjoy the other blessings of your rule according to the measure
+064  of his own personal good fortune, whereas from your clemency all hope alike: no one has so much
+065  confidence in his own innocence, as not to feel glad that in your presence stands a clemency which
+066  is ready to make allowance for human errors.

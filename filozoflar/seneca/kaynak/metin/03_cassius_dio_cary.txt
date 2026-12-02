@@ -1,0 +1,65 @@
+001  ========================================================================
+002  Yazar: Cassius Dio (c. 155-c. 235)
+003  Eser: Romaike Historia (Roman History), epitome 61.10, 61.12, 62.25
+004  Cevirmen: Earnest Cary (Herbert B. Foster cevirisi temelinde)
+005  Baski: Loeb Classical Library, Dio vol. VIII, 1925
+006  Kaynak_URL: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/61*.html ; .../62*.html
+007  Kamu_mali_dayanagi: 1925 yayini; ABDde 1925 yayinlari kamu mali (95 yil). LacusCurtius: "The text is in the public domain". (Caryin olum yili burada dogrulanmadi; olum+70 olcusu icin bakilmali.)
+008  Not: 61. ve 62. kitaplar yalniz Bizansli ozetcilerin (Xiphilinos, Zonaras) ozetiyle gelmistir. Yunanca metin indirilemedi (bkz. README).
+009  ========================================================================
+010
+011
+012  [61.10.1] On a later occasion some judicial contests were held, and even these brought exile or
+013  death to many. Seneca now found himself under accusation, one of the charges against him being that
+014  he was intimate with Agrippina. It had not been enough for him, it seems, to commit adultery with
+015  Julia, nor had he become wiser as a result of his banishment, but he must establish improper
+016  relations with Agrippina, in spite of the kind of woman she was and the kind of son she had.
+017  [61.10.2] Nor was this the only instance in which his conduct was seen to be diametrically opposed
+018  to the teachings of his philosophy. For while denouncing tyranny, he was making himself the teacher
+019  of a tyrant; while inveighing against the associates of the powerful, he did not hold aloof from the
+020  palace itself; and though he had nothing good to say of flatterers, he himself had constantly fawned
+021  upon Messalina and the freedmen of Claudius, to such an extent, in fact, as actually to send them
+022  from the island of his exile a book containing their praises — a book that he afterwards suppressed
+023  out of shame. [61.10.3] Though finding fault with the rich, he himself acquired a fortune of
+024  300,000,000 sesterces; and though he censured the extravagances of others, he had five hundred
+025  tables of citrus wood with legs of ivory, all identically alike, and he served banquets on them. In
+026  stating thus much I have also made clear what naturally went with it — the licentiousness in which
+027  he indulged at the very time that he contracted a most brilliant marriage, and the delight that he
+028  took in boys past their prime, [61.10.4] a practice which he also taught Nero to follow. And yet
+029  earlier he had been of such austere habits that he had asked his pupil to excuse him from kissing
+030  him or eating at the same table with him. [61.10.5] For the latter request he had a fairly good
+031  excuse, namely, that he wished to carry on his philosophical studies at leisure without being
+032  interrupted by the young man's dinners. As for the kiss, however, I cannot conceive how he came to
+033  decline it; for the only explanation that one could think of, namely, his unwillingness to kiss that
+034  sort of lips, is shown to be false by the facts concerning his favourites. [61.10.6] Because of this
+035  and because of his adultery some complaints were lodged against him; but at the time in question he
+036  not only got off himself without even being formally accused, but succeeded in begging off Pallas
+037  and Burrus besides. Later on however, he did not fare so well.
+038
+039  [61.12.1] Sabina on learning of this persuaded Nero to get rid of his mother, alleging that she was
+040  plotting against him. He was incited likewise by Seneca (or so many trustworthy men have stated),
+041  whether from a desire to hush the complaint against his own name, or from his willingness to lead
+042  Nero on to a career of unholy bloodguiltiness that should bring about most speedily his destruction
+043  by gods and men alike. [61.12.2] But they shrank from doing the deed openly and, on the other hand,
+044  were unable to put her out of the way secretly by means of poison, since she took extreme
+045  precautions against any such possibility. One day they saw in the theatre a ship that automatically
+046  parted asunder, let out some beasts, and then came together again so as to be once more seaworthy;
+047  and they at once caused another to be built like it. [61.12.3] By the time the ship was finished
+048  Agrippina had been quite won over by Nero's attentions, for he exhibited devotion to her in every
+049  way, to make sure that she should suspect nothing and be off her guard. He did not dare to do
+050  anything in Rome, however, for fear the crime should become generally known. Hence he went off to a
+051  distance, even to Campania, accompanied by his mother, making the voyage on this very ship, which
+052  was adorned in most brilliant fashion, in the hope of inspiring in her a desire to use the vessel
+053  constantly.
+054
+055  [62.25.1] It would be no small task to speak of all the others that perished, but the fate of Seneca
+056  calls for a few words. It was his wish to end the life of his wife Paulina at the same time with his
+057  own, for he declared that he had taught her both to despise death and to desire to leave the world
+058  in company with him. So he opened her veins as well as his own. [62.25.2] But as he died hard, his
+059  end was hastened by the soldiers; and she was still alive when he passed away, and thus survived. He
+060  did not lay hands upon himself, however, until he had revised the book which he was writing and had
+061  deposited his other books with some friends, fearing that they would otherwise fall into Nero's
+062  hands and be destroyed. [62.25.3] Thus died Seneca, notwithstanding that he had on the pretext of
+063  illness abandoned the society of the emperor and had bestowed upon him his entire property,
+064  ostensibly to help to pay for the buildings he was constructing. His brothers, too, perished after
+065  him.

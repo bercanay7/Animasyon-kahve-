@@ -1,0 +1,147 @@
+001  ========================================================================
+002  Yazar: Lucius Annaeus Seneca
+003  Eser: Epistulae morales ad Lucilium: Ep. 1 (tamami); 13.14; 24.4; 67.7; 104.1-5; 104.27-28
+004  Cevirmen: Richard Mott Gummere (1883-1969)
+005  Baski: Loeb Classical Library, Seneca, Ad Lucilium Epistulae Morales, vol. I 1917 (Ep. 1-65), vol. II 1920 (Ep. 66-92), vol. III 1925 (Ep. 93-124)
+006  Kaynak_URL: https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_N (action=render; N = 1, 13, 24, 67, 104)
+007  Kamu_mali_dayanagi: ABD: 1917/1920/1925 yayinlari kamu mali (1929 oncesi). DIKKAT: Gummere 1969da oldu; olum+70 olcusuyle (TR/AB) 2039a kadar korumada sayilabilir. Gorevlendirmedeki "Gummere died 1930" bilgisi yanlis (1883-1969). Uzun alinti yerine Latinceden kendi cevirimiz onerilir.
+008  Not: Bolum isaretleri [104.2]; Gummere dipnotlari "Gummere notu [N]" satirlarinda.
+009  ========================================================================
+010
+011
+012  [Ep. 1] mektubun tamami
+013  I. ON SAVING TIME
+014  Greetings from Seneca to his friend Lucilius.
+015  [1.1] Continue to act thus, my dear Lucilius—set yourself free for your own sake; gather and save
+016  your time, which till lately has been forced from you, or filched away, or has merely slipped from
+017  your hands. Make yourself believe the truth of my words,—that certain moments are torn from us, that
+018  some are gently removed, and that others glide beyond our reach. The most disgraceful kind of loss,
+019  however, is that due to carelessness. Furthermore, if you will pay close heed to the problem, you
+020  will find that the largest portion of our life passes while we are doing ill, a goodly share while
+021  we are doing nothing, and the whole while we are doing that which is not to the purpose.
+022  [1.2] What man can you show me who places any value on his time, who reckons the worth of each day,
+023  who understands that he is dying daily? For we are mistaken when we look forward to death; the major
+024  portion of death has already passed. Whatever years lie behind us are in death’s hands.
+025  Therefore, Lucilius, do as you write me that you are doing: hold every hour in your grasp. Lay hold
+026  of to-day’s task, and you will not need to depend so much upon to-morrow’s. While we are postponing,
+027  life speeds by.
+028  [1.3] Nothing, Lucilius, is ours, except time. We were entrusted by nature with the ownership of
+029  this single thing, so fleeting and slippery that anyone who will can oust us from possession. What
+030  fools these mortals be! They allow the cheapest and most useless things, which can easily be
+031  replaced, to be charged in the reckoning, after they have acquired them; but they never regard
+032  themselves as in debt when they have received some of that precious commodity,—time! And yet time is
+033  the one loan which even a grateful recipient cannot repay.
+034  [1.4] You may desire to know how I, who preach to you so freely, am practising. I confess frankly:
+035  my expense account balances, as you would expect from one who is free-handed but careful. I cannot
+036  boast that I waste nothing, but I can at least tell you what I am wasting, and the cause and manner
+037  of the loss; I can give you the reasons why I am a poor man. My situation, however, is the same as
+038  that of many who are reduced to slender means through no fault of their own: every one forgives
+039  them, but no one comes to their rescue.
+040  [1.5] What is the state of things, then? It is this: I do not regard a man as poor, if the little
+041  which remains is enough for him. I advise you, however, to keep what is really yours; and you cannot
+042  begin too early. For, as our ancestors believed, it is too late to spare when you reach the dregs of
+043  the cask.[1] Of that which remains at the bottom, the amount is slight, and the quality is vile.
+044  Farewell.
+045  Gummere notu [1]: Hesiod, Works and Days, 369.
+046
+047  [Ep. 13] yalniz 13.14 (Sokrates ve baldiran)
+048  XIII. ON GROUNDLESS FEARS
+049  [13.14] But I am ashamed either to admonish you sternly or to try to beguile you with such mild
+050  remedies.[2] Let another say: “Perhaps the worst will not happen.” You yourself must say: “Well,
+051  what if it does happen? Let us see who wins! Perhaps it happens for my best interests; it may be
+052  that such a death will shed credit upon my life.” Socrates was ennobled by the hemlock draught.
+053  Wrench from Cato’s hand his sword, the vindicator of liberty, and you deprive him of the greatest
+054  share of his glory.
+055  Gummere notu [2]: Cf. Solon’s καί με κωτίλλοντα λείως τραχὺν ἐκφανεῖ νόον.
+056
+057  [Ep. 24] yalniz 24.4 (Sokrates hapiste). 24.6-8: Catonun olumu (yontem tasviri iceriyor; bilerek
+058  alinmadi)
+059  XXIV. ON DESPISING DEATH[1]
+060  [24.4] Sentence of conviction was borne by Rutilius as if the injustice of the decision were the
+061  only thing which annoyed him. Exile was endured by Metellus with courage, by Rutilius even with
+062  gladness; for the former consented to come back only because his country called him; the latter
+063  refused to return when Sulla summoned him,—and nobody in those days said “No” to Sulla! Socrates in
+064  prison discoursed, and declined to flee when certain persons gave him the opportunity; he remained
+065  there, in order to free mankind from the fear of two most grievous things, death and imprisonment.
+066  Gummere notu [1]: Seneca’s theme is suggested by the fear which possesses Lucilius as to the issue
+067  of a lawsuit. This fear is taken as typical of all fears, and Seneca devotes most of his letter to
+068  the greatest fear of all,—fear of death.
+069
+070  [Ep. 67] yalniz 67.7 (Sokratesin zehir kupasi)
+071  LXVII. ON ILL-HEALTH AND ENDURANCE OF SUFFERING
+072  [67.7] “But,” you say, “who ever desired such a thing for himself?” Some prayers are open and
+073  outspoken, when the requests are offered specifically; other prayers are indirectly expressed, when
+074  they include many requests under one title. For example, I desire a life of honour. Now a life of
+075  honour includes various kinds of conduct; it may include the chest in which Regulus was confined, or
+076  the wound of Cato which was torn open by Cato’s own hand, or the exile of Rutilius,[5] or the cup of
+077  poison which removed Socrates from gaol to heaven. Accordingly, in praying for a life of honour, I
+078  have prayed also for those things without which, on some occasions, life cannot be honourable
+079  Gummere notu [5]: Banished from Rome in 92 B.C. Cf. Ep. xxiv. 4.
+080
+081  [Ep. 104] 104.1-5 (Nomentum, ates, Paulina)
+082  CIV. ON CARE OF HEALTH AND PEACE OF MIND
+083  [104.1] I have run off to my villa at Nomentum, for what purpose, do you suppose? To escape the
+084  city? No; to shake off a fever which was surely working its way into my system. It had already got a
+085  grip upon me. My physician kept insisting that when the circulation was upset and irregular,
+086  disturbing the natural poise, the disease was under way. I therefore ordered my carriage to be made
+087  ready at once, and insisted on departing, in spite of my wife Paulina’s[1] efforts to stop me; for I
+088  remembered my master Gallio’s[2] words, when he began to develop a fever in Achaia and took ship at
+089  once, insisting that the disease was not of the body but of the place.
+090  [104.2] That is what I remarked to my dear Paulina, who always urges me to take care of my health. I
+091  know that her very life-breath comes and goes with my own, and I am beginning, in my solicitude for
+092  her, to be solicitous for myself. And although old age has made me braver to bear many things, I am
+093  gradually losing this boon that old age bestows. For it comes into my mind that in this old man
+094  there is a youth also, and youth needs tenderness. Therefore, since I cannot prevail upon her to
+095  love me any more heroically, she prevails upon me to cherish myself more carefully.
+096  [104.3] For one must indulge genuine emotions; sometimes, even in spite of weighty reasons, the
+097  breath of life must be called back and kept at our very lips even at the price of great suffering,
+098  for the sake of those whom we hold dear; because the good man should not live as long as it pleases
+099  him, but as long as he ought. He who does not value his wife, or his friend, highly enough to linger
+100  longer in life—he who obstinately persists in dying—is a voluptuary.
+101  The soul should also enforce this command upon itself whenever the needs of one’s relatives require;
+102  it should pause and humour those near and dear, not only when it desires, but even when it has
+103  begun, to die.
+104  [104.4] It gives proof of a great heart to return to life for the sake of others; and noble men have
+105  often done this. But this procedure also, I believe, indicates the highest type of kindness: that
+106  although the greatest advantage of old age is the opportunity to be more negligent regarding
+107  self-preservation and to use life more adventurously, one should watch over one’s old age with still
+108  greater care if one knows that such action is pleasing, useful, or desirable in the eyes of a person
+109  whom one holds dear.
+110  [104.5] This is also a source of no mean joy and profit; for what is sweeter than to be so valued by
+111  one’s wife that one becomes more valuable to oneself for this reason? Hence my dear Paulina is able
+112  to make me responsible, not only for her fears, but also for my own.
+113  Gummere notu [1]: Pompeia Paulina, the second wife of Seneca; cf. Tac. Ann. xv. 60. Though much
+114  younger than her husband, she was a model of devotion, and remained loyal to him through all the
+115  Neronian persecution.
+116  Gummere notu [2]: Elder brother of Seneca, whose name before his adoption by Lucius Iunius Gallio
+117  was Annaeus Novatus. He was governor of Achaia from A.D. July 1, 51 to July 1, 52. See Acts xviii.
+118  11 ff., and Duff, Three Dialogues of Seneca, p. xliii.
+119
+120  [Ep. 104] 104.27-28 (Sokrates: hapis ve zehir kupasi)
+121  CIV. ON CARE OF HEALTH AND PEACE OF MIND
+122  [104.27] If, however, you desire a pattern, take Socrates, a long-suffering old man, who was
+123  sea-tossed amid every hardship and yet was unconquered both by poverty (which his troubles at home
+124  made more burdensome) and by toil, including the drudgery of military service. He was much tried at
+125  home, whether we think of his wife, a woman of rough manners and shrewish tongue, or of the children
+126  whose intractability showed them to be more like their mother than their father.[9] And if you
+127  consider the facts, he lived either in time of war, or under tyrants, or under a democracy, which is
+128  more cruel than wars and tyrants.
+129  [104.28] The war lasted for twenty-seven years;[10] then the state became the victim of the Thirty
+130  Tyrants, of whom many were his personal enemies. At the last came that climax of condemnation under
+131  the gravest of charges: they accused him of disturbing the state religion and corrupting the
+132  youth,[11] for they declared that he had influenced the youth to defy the gods, to defy the council,
+133  and to defy the state in general. Next came the prison, and the cup of poison.[12] But all these
+134  measures changed the soul of Socrates so little that they did not even change his features. What
+135  wonderful and rare distinction! He maintained this attitude up to the very end, and no man ever saw
+136  Socrates too much elated or too much depressed. Amid all the disturbance of Fortune, he was
+137  undisturbed.
+138  Gummere notu [9]: At first a sculptor, then an independent seeker after truth, whose wants were
+139  reduced to a minimum. Husband of the shrewish Xanthippe and father of the dull and worthless
+140  Lamprocles. Brave soldier at Potidaea, Delium, and Amphipolis.
+141  Gummere notu [10]: 431–404 B.C. (the Peloponnesian War).
+142  Gummere notu [11]: See Plato’s Apology, 23 D. They had previously aimed at him a law forbidding the
+143  teaching of dialectic.
+144  Gummere notu [12]: 399 B.C.
+145
+146  Isaretci (metin alinmadi): Ep. 70 ve Ep. 77 Senecanin intihar tartismalaridir; hassasiyet karari
+147  geregi bu dosyaya konmadi.

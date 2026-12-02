@@ -1,0 +1,13 @@
+{"flow_id": "ibDXyQssnsEsC2UibuFT", "voice": "Emrullah", "voice_id": "DpEiQMnL9WxMsymCsjPY", "model": "eleven_v4",
+ "not": "2 Aralık 2026: kullanıcının onayı ('Tamam onaylıyorum kredi kullanımını', ~15.230 kredi). Merkez K2 GEÇTİ. 8 bölüm × 2 çekim; her çağrı bir kez. Okunuş tts'te: Seneka, Tasitus, Markus.",
+ "deneme": {"node": "2Lkx9oAwaB52VVr2rlL9", "session": ["cOyXn1qCepEwSOrxfiVf"], "kredi": 160},
+ "cekimler": {
+  "s00": {"node": "854C6zKDKRDk6fkf4E2Q", "session": ["VArftm6Zsa9G5J1yYxTw", "igLBAEu7VhQAjmRJEMoO"], "kredi_cekim": 765},
+  "s01": {"node": "FTDJHbD8YkoMvzu3kko7", "session": ["uRk8L9ITge2vMxF1cp97", "N0RPGAv4nQlWYerdlJ86"], "kredi_cekim": 815},
+  "s02": {"node": "9V1D6jfL4jhZwO59pbCg", "session": ["qaX7e09o5ZlKflrZa9ji", "8YLdHmfdZ8M6WDqpqhbL"], "kredi_cekim": 602},
+  "s03": {"node": "IC1WkZyvvL9WInqqyrcI", "session": ["bQtXSj42lTfDI9RGPd9E", "XcRYZiecAAbkzpmlEX61"], "kredi_cekim": 934},
+  "s04": {"node": "3iPwnnBYSDJHZhK1PkxH", "session": ["K8K2vEa9xkDVhnPves2I", "zgvXVxM8EwVYPYFBmigA"], "kredi_cekim": 1181},
+  "s05": {"node": "g97O6frZeCeM9SGmTe8C", "session": ["pFamkA5gxsGvBehBg847", "tDPOG6kmCVTPEyLIPThz"], "kredi_cekim": 2046},
+  "s06": {"node": "Z8vxdGpkbEKSocs1KUTR", "session": ["4iEhWcKLJJ8lgvOvyj7n", "TEigYAUDM4V2YQiNXgGk"], "kredi_cekim": 468},
+  "s07": {"node": "cXPXYbnu7z8z2UgsEfkB", "session": ["uCg5YD8KTUztTOdYPxuA", "OiT9VR34k0XKSeOWeOnf"], "kredi_cekim": 728}},
+ "toplam_kredi": 15238}

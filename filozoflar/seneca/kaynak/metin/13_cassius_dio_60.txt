@@ -1,0 +1,31 @@
+001  ========================================================================
+002  Yazar: Cassius Dio
+003  Eser: Roman History 60.8 (Seneca 60.8.5te; MS 41)
+004  Cevirmen: Earnest Cary
+005  Baski: Loeb Classical Library, Dio vol. VII, 1924
+006  Kaynak_URL: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/60*.html
+007  Kamu_mali_dayanagi: 1924 yayini; ABDde kamu mali. LacusCurtius: "The text is in the public domain."
+008  Not: Thayer bu sayfa icin "This text has not yet been proofread" diyor. Bolum 60.8 tam verildi. Yunanca alinamadi.
+009  ========================================================================
+010
+011
+012  [60.8.1] Next he restored Commagene to Antiochus, since Gaius, though he had himself given him the
+013  district, had taken it away again; and Mithridates the Iberian, whom Gaius had summoned and
+014  imprisoned, was sent home again to resume his throne. [60.8.2] To another Mithridates, a lineal
+015  descendant of Mithridates the Great, he granted Bosporus, giving to Polemon some land in Cilicia in
+016  place of it. He enlarged the domain of Agrippa of Palestine, who, happening to be in Rome, had
+017  helped him to become emperor, and bestowed on him the rank of consul; [60.8.3] and to his brother
+018  Herod he gave the rank of praetor and a principality. And he permitted them to enter the senate and
+019  to express their thanks to him in Greek. [60.8.4] The acts I have named, now, were the acts of
+020  Claudius himself, and they were praised by everybody; but certain other thing were done at this time
+021  of quite a different nature by his freedmen and by his wife Valeria Messalina. [60.8.5] The latter
+022  became enraged at her niece Julia because she neither paid her honour nor flattered her; and she was
+023  also jealous because the girl was extremely beautiful and was often alone with Claudius.
+024  Accordingly, she secured her banishment by trumping up various charges against her, including that
+025  of adultery (for which Annaeus Seneca was also exiled), and not long afterward even compassed her
+026  death. [60.8.6] The freedmen, on their part, persuaded Claudius to accept the ornamenta triumphalia
+027  for his exploits in Mauretania, though he had not gained any success and had not yet come to the
+028  throne when the war was finished. [60.8.7] This same year, however, Sulpicius Galba overcame the
+029  Chatti, and Publius Gabinius conquered the Cauchi and as a crowning achievement recovered a military
+030  eagle, the only one that still remained in the hands of the enemy from Varus' disaster. Thanks to
+031  the exploits of these two men Claudius now received the well-merited title of imperator.

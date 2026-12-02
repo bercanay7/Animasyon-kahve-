@@ -1,0 +1,87 @@
+001  ========================================================================
+002  Yazar: Gaius Suetonius Tranquillus (c. 69-c. 122)
+003  Eser: De vita Caesarum, Nero 7, 35 (Seneca: 35.5), 52
+004  Cevirmen: John Carew Rolfe (1859-1943)
+005  Baski: Loeb Classical Library, Suetonius vol. II, 1914
+006  Kaynak_URL: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Nero*.html
+007  Kamu_mali_dayanagi: 1914 yayini; Rolfe 1943te oldu (olum+70 = 2013): her yerde kamu mali.
+008  Not: 35. bolum tamami verildi (baglam: aile cinayetleri listesi); Seneca cumlesi 35.5te. Latince 09 dosyasinda.
+009  ========================================================================
+010
+011
+012  [Nero 7] [Nero.7.1] While he was still a young, half-grown boy he took part in the game of Troy at a
+013  performance in the Circus with great self-possession and success. In the eleventh year of his age he
+014  was adopted by Claudius and consigned to the training of Annaeus Seneca, who was then already a
+015  senator. They say that on the following night Seneca dreamed that he was teaching Gaius Caesar, and
+016  Nero soon proved the dream prophetic by revealing the cruelty of his disposition at the earliest
+017  possible opportunity. For merely because his brother Britannicus had, after his adoption, greeted
+018  him as usual as Ahenobarbus, he tried to convince his father that Britannicus was a changeling. Also
+019  when his aunt Lepida was accused, he publicly gave testimony against her, to gratify his mother, who
+020  was using every effort to ruin Lepida. [Nero.7.2] At his formal introduction into public life he
+021  announced a largess to the people and a gift of money to the soldiers, ordered a drill of the
+022  praetorians and headed them shield in hand; and thereafter returned thanks to his father in the
+023  senate. In the latter's consulship he pleaded the cause of the people of Bononia before him in
+024  Latin, and of those of Rhodes and Ilium in Greek. His first appearance as judge was when he was
+025  prefect of the city during the Latin Festival, when the most celebrated pleaders vied with one
+026  another in bringing before him, not trifling and brief cases according to the usual custom, but many
+027  of the highest importance, though this had been forbidden by Claudius. Shortly afterwards he took
+028  Octavia to wife and gave games and a beast-baiting in the Circus, that health might be vouchsafed
+029  Claudius.
+030
+031  [Nero 35] [Nero.35.1] Besides Octavia he later took two wives, Poppaea Sabina, daughter of an
+032  ex-quaestor and previously married to a Roman knight, and then Statilia Messalina, daughter of the
+033  great-granddaughter of Taurus, who had been twice consul and awarded a triumph. To possess the
+034  latter he slew her husband Atticus Vestinus while he held the office of consul. He soon grew tired
+035  of living with Octavia, and when his friends took him to task, replied that "she ought to be content
+036  with the insignia of wifehood." [Nero.35.2] Presently after several vain attempts to strangle her,
+037  he divorced her on the ground of barrenness, and when the people took it ill and openly reproached
+038  him, he banished her besides; and finally he had her put to death on a charge of adultery that was
+039  so shameless and unfounded, that when all who were put to the torture maintained her innocence, he
+040  bribed his former preceptor Anicetus to make a pretended confession that he had violated her
+041  chastity by a stratagem. [Nero.35.3] He dearly loved Poppaea, whom he married twelve days after his
+042  divorce from Octavia, yet he caused her death too by kicking her when she was pregnant and ill,
+043  because she had scolded him for coming home late from the races. By her he had a daughter, Claudia
+044  Augusta, but lost her when she was still an infant. [Nero.35.4] Indeed there is no kind of
+045  relationship that he did not violate in his career of crime. He put to death Antonia, daughter of
+046  Claudius, for refusing to marry him after Poppaea's death, charging her with an attempt at
+047  revolution; and he treated in the same way all others who were in any way connected with him by
+048  blood or by marriage. Among these was the young Aulus Plautius, whom he forcibly defiled before his
+049  death, saying "Let my mother come now and kiss my successor," openly charging that Agrippina had
+050  loved Plautius and that this had roused him to hopes of the throne. [Nero.35.5] Rufrius Crispinus, a
+051  mere boy, his stepson and the child of Poppaea, he ordered to be drowned by the child's own slaves
+052  while he was fishing, but it was said that he used to play at being a general and an emperor. He
+053  banished his nurse's son Tuscus, because when procurator in Egypt, he had bathed in some baths which
+054  were built for a visit of Nero's. He drove his tutor Seneca to suicide, although when the old man
+055  often pleaded to be allowed to retire and offered to give up his estates, he had sworn most solemnly
+056  that he did wrong to suspect him and that he would rather die than harm him. He sent poison to
+057  Burrus, prefect of the Guard, in place of a throat medicine which he had promised him. The old and
+058  wealthy freedmen who had helped him first to his adoption and later to the throne, and aided him by
+059  their advice, he killed by poison, administered partly in their food and partly in their drink.
+060
+061  [Nero 52] [Nero.52.1] When a boy he took up almost all the liberal arts; but his mother turned him
+062  from philosophy, warning him that it was a drawback to one who was going to rule, while Seneca kept
+063  him from reading the early orators, to make his admiration for his teacher endure the longer.
+064  Turning therefore to poetry, he wrote verses with eagerness and without labour, and did not, as some
+065  think, publish the work of others as his own. I have had in my possession note-books and papers with
+066  some well-known verses of his, written with his own hand and in such wise that it was perfectly
+067  evident that they were not copied or taken down from dictation, but worked out exactly as one writes
+068  when thinking and creating; so many instances were there of words erased or struck through and
+069  written above the lines. He likewise had no slight interest in painting and sculpture.
+070
+071  --- EK (2 Aralik, K2): Nero 6.1, dogum tarihi; ayni kaynaklar (Rolfe 1914; Latince LacusCurtius Loeb metni) ---
+072
+073  [Nero 6.1] Nero was born at Antium nine months after the death of Tiberius, on the eighteenth day
+074  before the Kalends of January, just as the sun rose, so that he was touched by its rays almost
+075  before he could be laid upon the ground. Many people at once made many direful predictions from his
+076  horoscope, and a remark of his father Domitius was also regarded as an omen; for while receiving the
+077  congratulations of his friends, he said that "nothing that was not abominable and a public bane
+078  could be born of Agrippina and himself."
+079
+080  Latince (https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/Nero*.html):
+081
+082  [Nero 6.1] Nero natus est Anti post VIIII. mensem quam Tiberius excessit, XVIII. Kal. Ian. tantum
+083  quod exoriente sole, paene ut radiis prius quam terra contingeretur. De genitura eius statim multa
+084  et formidulosa multis coniectantibus praesagio fuit etiam Domiti patris vox, inter gratulationes
+085  amicorum negantis quicquam ex se et Agrippina nisi detestabile et malo publico nasci potuisse.
+086
+087  Not: "XVIII. Kal. Ian." = 15 Aralik; Tiberius 16 Mart 37de oldu, dolayisiyla yil MS 37 (yil metinde rakamla yazmiyor, "nine months after the death of Tiberius" diye veriliyor).

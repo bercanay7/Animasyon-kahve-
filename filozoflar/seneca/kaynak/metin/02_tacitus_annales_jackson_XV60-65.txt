@@ -1,0 +1,121 @@
+001  ========================================================================
+002  Yazar: Publius Cornelius Tacitus
+003  Eser: Annales XV.60-65 (+ XIII.42) - capraz kontrol cevirisi
+004  Cevirmen: John Jackson (olum yili burada dogrulanmadi)
+005  Baski: Loeb Classical Library, Tacitus vol. IV-V, 1937
+006  Kaynak_URL: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/15C*.html ; .../13B*.html (LacusCurtius, Bill Thayer)
+007  Kamu_mali_dayanagi: LacusCurtius: "The text is in the public domain" (ABD; 1937 Loeb, telif yenilenmemis). DIKKAT: olum+70 olcusu (TR/AB) icin Jacksonin olum yili dogrulanmali; uzun alinti icin 01 (Church & Brodribb) kullanilsin.
+008  Not: Bolum.alt-bolum isaretleri [XV.63.3] Loeb/Thayer bolumlemesi; dipnotlar cikarildi.
+009  ========================================================================
+010
+011
+012  [XV.60.1] The next killing, that of the consul designate Plautius Lateranus, was added by Nero to
+013  the list with such speed that he allowed him neither to embrace his children nor the usual moment's
+014  respite in which to choose his death. Dragged to the place reserved for the execution of slaves, he
+015  was slaughtered by the hand of the tribune Statius, resolutely silent and disdaining to reproach the
+016  tribune with his complicity in the same affair. There followed the murder of Annaeus Seneca, a
+017  joyful event to the sovereign: not that he had established his connection with the plot, but, as
+018  poison had not worked, he was anxious to proceed by the sword. Only Natalis, in fact, mentioned
+019  Seneca; nor did his statement go further than that he had been sent to visit him when sick and to
+020  make a complaint:— "Why did he close his door on Piso? It would be better if they cultivated their
+021  friendship by meeting on intimate terms." Seneca's answer had been that "spoken exchanges and
+022  frequent interviews were to the advantage of neither; still, his own existence depended on the
+023  safety of Piso." Gavius Silvanus, tribune of a praetorian cohort, was instructed to take this report
+024  and ask Seneca if he admitted Natalis' words and his own reply. By accident or design, Seneca that
+025  day had returned from Campania and broke his journey at one of his country-houses four miles out of
+026  Rome. Evening was near when the tribune arrived and surrounded the villa with pickets of soldiers:
+027  then he delivered the imperial message to the owner, who was dining with his wife Pompeia Paulina
+028  and two friends.
+029
+030  [XV.61.1] Seneca rejoined that "Natalis had been sent to him, and had remonstrated in Piso's name
+031  against his refusal to receive his visits. By way of excuse, he had pleaded considerations of health
+032  and love of quiet. He had had no reason for ranking the security of a private person higher than his
+033  own safety, and his temper was not one which was quick to flattery: no one was better aware of that
+034  than Nero, who had more often experienced the frankness of Seneca than his servility." When the
+035  tribune made his report in the presence of Poppaea and Tigellinus — the emperor's privy council in
+036  his ferocious moods — Nero demanded if Seneca was preparing for a voluntary death. The officer then
+037  assured him that there were no evidences of alarm, and that he had not detected any sadness in his
+038  words or looks. He was therefore directed to go back and pronounce the death-sentence. Fabius
+039  Rusticus states that, instead of returning by the road he had come, the tribune went out of his way
+040  to the prefect Faenius, and, after recapitulating the Caesar's orders, asked if he should obey them;
+041  only to be advised by Faenius to carry them out. Fate had made cowards of them all. For Silvanus,
+042  too, was numbered with the plotters; and now he was engaged in adding to the crimes he had conspired
+043  to avenge. However, he was so far considerate of his voice and his eyes as to send one of his
+044  centurions in to Seneca, to announce the last necessity.
+045
+046  [XV.62.1] Seneca, nothing daunted, asked for the tablets containing his will. The centurion
+047  refusing, he turned to his friends, and called them to witness that "as he was prevented from
+048  showing his gratitude for their services, he left them his sole but fairest possession — the image
+049  of his life. If they bore it in mind, they would reap the reward of their loyal friendship in the
+050  credit accorded to virtuous accomplishments." At the same time, he recalled them from tears to
+051  fortitude, sometimes conversationally, sometimes in sterner, almost coercive tones. "Where," he
+052  asked, "were the maxims of your philosophy? Where that reasoned attitude towards impending evils
+053  which they had studied through so many years? For to whom had Nero's cruelty been unknown? Nor was
+054  anything left him, after the killing of his mother and his brother, but to add the murder of his
+055  guardian and preceptor."
+056
+057  [XV.63.1] After these and some similar remarks, which might have been meant for a wider audience, he
+058  embraced his wife, and, softening momentarily in view of the terrors at present threatening her,
+059  begged her, conjured her, to moderate her grief — not to take it upon her for ever, but in
+060  contemplating the life he had spent in virtue to find legitimate solace for the loss of her husband.
+061  Paulina replied by assuring him that she too had made death her choice, and she demanded her part in
+062  the executioner's stroke. Seneca, not wishing to stand in the way of her glory, and influenced also
+063  by his affection, that he might not leave the woman who enjoyed his whole-hearted love exposed to
+064  outrage, now said: "I had shown you the mitigations of life, you prefer the distinction of death:
+065  I shall not grudge your setting that example. May the courage of this brave ending be divided
+066  equally between us both, but may more of fame attend your own departure!" Aforesaid, they made the
+067  incision in their arms with a single cut. Seneca, since his aged body, emaciated further by frugal
+068  living, gave slow escape to the blood, severed as well the arteries in the leg and behind the knee.
+069  Exhausted by the racking pains, and anxious lest his sufferings might break down the spirit of his
+070  wife, and he himself lapse into weakness at the sight of her agony, he persuaded her to withdraw
+071  into another bedroom. And since, even at the last moment his eloquence remained at command, he
+072  called his secretaries, and dictated a long discourse, which has been given to the public in his own
+073  words, and which I therefore refrain from modifying.
+074
+075  [XV.64.1] Nero, however, who had no private animosity against Paulina, and did not wish to increase
+076  the odium of his cruelty, ordered her suicide to be arrested. Under instructions from the military,
+077  her slaves and freedmen bandaged her arms and checked the bleeding — whether without her knowledge
+078  is uncertain. For, with the usual readiness of the multitude to think the worst, there were those
+079  who believed that, so long as she feared an implacable Nero, she had sought the credit of sharing
+080  her husband's fate, and then, when a milder prospect offered itself, had succumbed to the
+081  blandishments of life. To that life she added a few more years — laudably faithful to her husband's
+082  memory and blanched in face and limb to a pallor which showed how great had been the drain upon her
+083  vital powers. Seneca, in the meantime, as death continued to be protracted and slow, asked Statius
+084  Annaeus, who had long held his confidence as a loyal friend and a skilful doctor, to produce the
+085  poison — it had been provided much earlier — which was used for despatching prisoners condemned by
+086  the public tribunal of Athens. It was brought, and he swallowed it, but to no purpose; his limbs
+087  were already cold, and his system closed to the action of the drug. In the last resort, he entered a
+088  vessel of heated water, sprinkling some on the slaves nearest, with the remark that he offered the
+089  liquid as a drink-offering to Jove the Liberator. He was then lifted into a bath, suffocated by the
+090  vapour, and cremated without ceremony. It was the order he had given in his will, at a time when,
+091  still at the zenith of his wealth and power, he was already taking thought for his latter end.
+092
+093  [XV.65.1] It was rumoured that Subrius Flavus and the centurions had decided in private conference,
+094  though not without Seneca's knowledge, that, once Nero had been struck down by the agency of Piso,
+095  Piso should be disposed of in his turn, and the empire made over to Seneca; who would thus appear to
+096  have been chosen for the supreme power by innocent men, as a consequence of his distinguished
+097  virtues. More than this, there was a saying of Flavus in circulation, that "so far as disgrace went,
+098  it was immaterial if a harper was removed, and a tragic actor took his place"; for Nero singing to
+099  his instrument was matched by Piso singing in his stage costume.
+100
+101  --- Ek: ayni ceviriden Suillius (XIII.42) ---
+102
+103  [XIII.42.1] And now the hero of a chequered and stormy career, who had earned himself a multitude of
+104  hatreds, received his condemnation, though not without some detriment to the popularity of Seneca.
+105  This was Publius Suillius, the terrible and venal favourite of the Claudian reign, now less cast
+106  down by the change in the times than his enemies could wish, and more inclined to be counted a
+107  criminal than a suppliant. For the sake, it was believed, of crushing him, there had been revived an
+108  earlier decree of the senate, together with the penalties prescribed by the Cincian law against
+109  advocates who had pleaded for profit. Suillius himself spared neither complaints nor objurgations,
+110  using the freedom natural not only to his fierce temper but to his extreme age, and assailing Seneca
+111  as "the embittered enemy of the friends of Claudius, under whom he had suffered his well-earned
+112  exile. At the same time, since his only experience was of bookish studies and single-minded youths,
+113  he had a jaundiced eye for those who applied a living and unsophisticated eloquence to the defence
+114  of their fellow-citizens. He himself had been Germanicus' quaestor; Seneca, the adulterer under the
+115  prince's roof. To obtain as the voluntary gift of a litigant some reward for honourable service —
+116  was that an offence to be judged more harshly than the pollution of the couch of imperial
+117  princesses? By what branch of wisdom, by what rules of philosophy, had he acquired, within four
+118  years of royal favour, three hundred million sesterces? In Rome his nets were spread for the
+119  childless and their testaments: Italy and the provinces were sucked dry by his limitless usury. But
+120  he, Suillius, had his hard-earned and modest competence! He would suffer accusation, trial,
+121  everything, rather than stoop his old, home-made honour before this upstart success."

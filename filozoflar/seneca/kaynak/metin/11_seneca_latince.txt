@@ -1,0 +1,246 @@
+001  ========================================================================
+002  Yazar: L. Annaeus Seneca
+003  Eser: De vita beata XVII-XVIII, XXI; De clementia I.1.1-2; Ep. 104.1-3; Ad Helviam 6-9 (Latince tam metin)
+004  Kaynak: The Latin Library (diyaloglar; metin baskisi sayfada belirtilmiyor) ve Perseus (mektuplar: Gummere, Loeb 1917-1925 Latincesi)
+005  Kamu_mali_dayanagi: Antik metin. The Latin Library kamu mali metinler yayinlar; Perseus kodlamasi CC BY-SA 4.0.
+006  Not: Bolum isaretleri [VB.XVII.1], [Clem.I.1.2], [Ep.104.2], [Helv.7.9]. Latin Library yazimi (u/v) korunmustur. Alt bolum numaralari kaynagin "1." "2." isaretlerinden uretildi.
+007  ========================================================================
+008
+009
+010  ############################################################
+011  # DE VITA BEATA XVII, XVIII, XXI (The Latin Library)
+012  ############################################################
+013  URL: https://www.thelatinlibrary.com/sen/sen.vita.shtml
+014
+015  [VB.XVII.1] Si quis itaque ex istis qui philosophiam conlatrant quod solent dixerit: 'quare ergo tu
+016  fortius loqueris quam uiuis? Quare et superiori uerba summittis et pecuniam necessarium tibi
+017  instrumentum existimas et damno moueris et lacrimas audita coniugis aut amici morte demittis et
+018  respicis famam et malignis sermonibus tangeris? [VB.XVII.2] Quare cultius rus tibi est quam
+019  naturalis usus desiderat? Cur non ad praescriptum tuum cenas? Cur tibi nitidior supellex est? Cur
+020  apud te uinum aetate tua uetustius bibitur? Cur aurum disponitur? Cur arbores nihil praeter umbram
+021  daturae conseruntur? Quare uxor tua locupletis domus censum auribus gerit? Quare paedagogium
+022  pretiosa ueste succingitur? Quare ars est apud te ministrare nec temere et ut libet conlocatur
+023  argentum sed perite struitur et est aliquis scindendi obsonii magister?' Adice si uis: 'cur trans
+024  mare possides? Cur plura quam nosti? <Cur> turpiter aut tam neglegens es ut non noueris pauculos
+025  seruos aut tam luxuriosus ut plures habeas quam quorum notitiae memoria sufficiat?' [VB.XVII.3]
+026  Adiuuabo postmodo conuicia et plura mihi quam putas obiciam, nunc hoc respondeo tibi: non sum
+027  sapiens et, ut maliuolentiam tuam pascam, nec ero. Exige itaque a me, non ut optimis par sim, sed ut
+028  malis melior: hoc mihi satis est, cotidie aliquid ex uitiis meis demere et errores meos obiurgare.
+029  [VB.XVII.4] Non perueni ad sanitatem, ne perueniam quidem; delenimenta magis quam remedia podagrae
+030  meae compono, contentus si rarius accedit et si minus uerminatur: uestris quidem pedibus comparatus,
+031  debiles, cursor sum. Haec non pro me loquor — ego enim in alto uitiorum omnium sum — sed pro illo
+032  cui aliquid acti est.
+033
+034  [VB.XVIII.1] 'Aliter' inquis 'loqueris, aliter uiuis.' Hoc, malignissima capita et optimo cuique
+035  inimicissima, Platoni obiectum est, obiectum Epicuro, obiectum Zenoni; omnes enim isti dicebant non
+036  quemadmodum ipsi uiuerent, sed quemadmodum esset <et> ipsis uiuendum. De uirtute, non de me loquor,
+037  et cum uitiis conuicium facio, in primis meis facio: cum potuero, uiuam quomodo oportet.
+038  [VB.XVIII.2] Nec malignitas me ista multo ueneno tincta deterrebit ab optimis; ne uirus quidem istud
+039  quo alios spargitis, quo uos necatis, me inpediet quominus perseuerem laudare uitam non quam ago sed
+040  quam agendam scio, quominus uirtutem adorem et ex interuallo ingenti reptabundus sequar.
+041  [VB.XVIII.3] Expectabo scilicet ut quicquam maliuolentiae inuiolatum sit, cui sacer nec Rutilius
+042  fuit nec Cato? Curet aliquis an istis nimis diues uideatur quibus Demetrius Cynicus parum pauper
+043  est? Virum acerrimum et contra omnia naturae desideria pugnantem, hoc pauperiorem quam ceteros
+044  Cynicos quod, cum sibi interdixerit habere, interdixit et poscere, negant satis egere. Vides enim:
+045  non uirtutis scientiam sed egestatis professus est.
+046
+047  [VB.XXI.1] 'Quare ille philosophiae studiosus est et tam diues uitam agit? Quare opes contemnendas
+048  dicit et habet, uitam contemnendam putat et tamen uiuit, ualetudinem contemnendam, et tamen illam
+049  diligentissime tuetur atque optimam mauult? Et exilium uanum nomen putat et ait "quid enim est mali
+050  mutare regiones?" et tamen, si licet, senescit in patria? Et inter longius tempus et breuius nihil
+051  interesse iudicat, tamen, si nihil prohibet, extendit aetatem et in multa senectute placidus uiret?'
+052  [VB.XXI.2] Ait ista debere contemni, non ne habeat, sed ne sollicitus habeat; non abigit illa a se,
+053  sed abeuntia securus prosequitur. Diuitias quidem ubi tutius fortuna deponet quam ibi unde sine
+054  querella reddentis receptura est? [VB.XXI.3] M. Cato cum laudaret Curium et Coruncanium et illud
+055  saeculum in quo censorium crimen erat paucae argenti lamellae possidebat ipse quadragies sestertium,
+056  minus sine dubio quam Crassus, plus quam censorius Cato. Maiore spatio, si compararentur, proauum
+057  uicerat quam a Crasso uinceretur, et, si maiores illi obuenissent opes, non spreuisset. [VB.XXI.4]
+058  Nec enim se sapiens indignum ullis muneribus fortuitis putat: non amat diuitias sed mauult; non in
+059  animum illas sed in domum recipit, nec respuit possessas sed continet, et maiorem uirtuti suae
+060  materiam subministrari uult.
+061
+062  ############################################################
+063  # DE CLEMENTIA I.1.1-2 (The Latin Library)
+064  ############################################################
+065  URL: https://www.thelatinlibrary.com/sen/sen.clem.shtml
+066
+067  [Clem.I.1.1] Scribere de clementia, Nero Caesar, institui, ut quodam modo speculi vice fungerer et
+068  te tibi ostenderem perventurum ad voluptatem maximam omnium. Quamvis enim recte factorum verus
+069  fructus sit fecisse nec ullum virtutum pretium dignum illis extra ipsas sit, iuvat inspicere et
+070  circumire bonam conscientiam, tum immittere oculos in hanc immensam multitudinem discordem,
+071  seditiosam, impotentem, in perniciem alienam suamque pariter exsultaturam, si hoc iugum fregerit, et
+072  ita loqui secum: [Clem.I.1.2] 'Egone ex omnibus mortalibus placui electusque sum, qui in terris
+073  deorum vice fungerer? Ego vitae necisque gentibus arbiter; qualem quisque sortem statumque habeat,
+074  in mea manu positum est; quid cuique mortalium Fortuna datum velit, meo ore pronuntiat; ex nostro
+075  responso laetitiae causas populi urbesque concipiunt; nulla pars usquam nisi volente propitioque me
+076  floret; haec tot milia gladiorum, quae pax mea comprimit, ad nutum meum stringentur; quas nationes
+077  funditus excidi, quas transportari, quibus libertatem dari, quibus eripi, quos reges mancipia fieri
+078  quorumque capiti regium circumdari decus oporteat, quae ruant urbes, quae oriantur, mea iuris dictio
+079  est.
+080
+081  ############################################################
+082  # EPISTULAE 104.1-3 (Gummere Loeb Latincesi, Perseus phi1017.phi015.perseus-lat2)
+083  ############################################################
+084  URL:
+085  https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi015/phi1017.phi015.perseus-lat2.xml
+086  [Ep.104.1] In Nomentanum meum fugi, quid putas? Urbem? Immo febrem et quidem subrepentem. Iam manum
+087  mihi iniecerat. Medicus initia esse dicebat motis venis et incertis et naturalem turbantibus modum.
+088  Protinus itaque parari vehiculum iussi; Paulina mea retinente exire perseveravi; illud mihi ore erat
+089  domini mei Gallionis, qui cum in Achaia febrem habere coepisset, protinus navem ascendit clamitans
+090  non corporis esse, sed loci morbum.
+091  [Ep.104.2] Hoc ego Paulinae meae dixi, quae mihi valitudinem meam commendat. Nam cum sciam spiritum
+092  illius in meo verti, incipio, ut illi consulam, mihi consulere. Et cum me fortiorem senectus ad
+093  multa reddiderit, hoc beneficium aetatis amitto, venit enim mihi in mentem, in hoc sene et
+094  adulescentem esse, cui parcitur. Itaque quoniam ego ab illa non impetro, ut me fortius amet, a me
+095  impetrat illa, ut me diligentius amem.
+096  [Ep.104.3] Indulgendum est enim honestis adfectibus; et interdum, etiam si premunt causae, spiritus
+097  in honorem suorum vel cum tormento revocandus et in ipso ore retinendus est, cum bono viro vivendum
+098  sit non quamdiu iuvat sed quamdiu oportet. Ille, qui non uxorem, non amicum tanti putat, ut diutius
+099  in vita commoretur, qui perseverabit mori, delicatus est. Hoc quoque imperet sibi animus, ubi
+100  utilitas suorum exigit, nec tantum, si vult mori, sed si coepit, intermittat et suis se commodet.
+101
+102  ############################################################
+103  # AD HELVIAM MATREM DE CONSOLATIONE 6-9 (The Latin Library)
+104  ############################################################
+105  URL: https://www.thelatinlibrary.com/sen/sen.consolatione3.shtml
+106  DIKKAT: Bu Latince metinde "Corsica" adi GECMIYOR. 6.4te ada listesi "Sciathum et Seriphum, Gyaram
+107  et Cossuran" (Cossura = Pantelleria); Stewart 1889 burada "Gyarus and Corsica" cevirmis (baska bir
+108  el yazmasi okumasi ya da duzeltme). Ada 7.8-7.9da "haec ipsa insula" diye anilir; adi yalniz
+109  Stewartin dipnotunda ([1] Corsica).
+110
+111  [Helv.6.1] Remoto ergo iudicio plurium, quos prima rerum species, utcumque credita est, aufert,
+112  uideamus quid sit exilium. Nempe loci commutatio. Ne angustare uidear uim eius et quidquid pessimum
+113  in se habet subtrahere, hanc commutationem loci sequuntur incommoda, paupertas ignominia contemptus.
+114  Aduersus ista postea confligam: interim primum illud intueri uolo, quid acerbi adferat ipsa loci
+115  commutatio. [Helv.6.2] 'Carere patria intolerabile est.' Aspice agedum hanc frequentiam, cui uix
+116  urbis inmensae tecta sufficiunt: maxima pars istius turbae patria caret. Ex municipiis et coloniis
+117  suis, ex toto denique orbe terrarum confluxerunt: alios adduxit ambitio, alios necessitas officii
+118  publici, alios inposita legatio, alios luxuria opportunum et opulentum uitiis locum quaerens, alios
+119  liberalium studiorum cupiditas, alios spectacula; quosdam traxit amicitia, quosdam industria laxam
+120  ostendendae uirtuti nancta materiam; quidam uenalem formam attulerunt, quidam uenalem eloquentiam.
+121  [Helv.6.3] Nullum non hominum genus concucurrit in urbem et uirtutibus et uitiis magna pretia
+122  ponentem. Iube istos omnes ad nomen citari et 'unde domo' quisque sit quaere: uidebis maiorem partem
+123  esse quae relictis sedibus suis uenerit in maximam quidem ac pulcherrimam urbem, non tamen suam.
+124  [Helv.6.4] Deinde ab hac ciuitate discede, quae ueluti communis potest dici, omnes urbes circumi:
+125  nulla non magnam partem peregrinae multitudinis habet. Transi ab iis quarum amoena positio et
+126  opportunitas regionis plures adlicit, deserta loca et asperrimas insulas, Sciathum et Seriphum,
+127  Gyaram et Cossuran percense: nullum inuenies exilium in quo non aliquis animi causa moretur.
+128  [Helv.6.5] Quid tam nudum inueniri potest, quid tam abruptum undique quam hoc saxum? Quid ad copias
+129  respicienti ieiunius? Quid ad homines inmansuetius? Quid ad ipsum loci situm horridius? Quid ad
+130  caeli naturam intemperantius? Plures tamen hic peregrini quam ciues consistunt. Vsque eo ergo
+131  commutatio ipsa locorum grauis non est ut hic quoque locus a patria quosdam abduxerit. [Helv.6.6]
+132  Inuenio qui dicant inesse naturalem quandam inritationem animis commutandi sedes et transferendi
+133  domicilia; mobilis enim et inquieta homini mens data est, nusquam se tenet, spargitur, et
+134  cogitationes suas in omnia nota atque ignota dimittit, uaga et quietis inpatiens et nouitate rerum
+135  laetissima. [Helv.6.7] Quod non miraberis, si primam eius originem aspexeris: non est ex terreno et
+136  graui concreta corpore, ex illo caelesti spiritu descendit; caelestium autem natura semper in motu
+137  est, fugit et uelocissimo cursu agitur. Aspice sidera mundum inlustrantia: nullum eorum perstat.
+138  <Sol> labitur adsidue et locum ex loco mutat et, quamuis cum uniuerso uertatur, in contrarium nihilo
+139  minus ipsi mundo refertur, per omnis signorum partes discurrit, numquam resistit; perpetua eius
+140  agitatio et aliunde alio commigratio est. [Helv.6.8] Omnia uoluuntur semper et in transitu sunt; ut
+141  lex et naturae necessitas ordinauit, aliunde alio deferuntur; cum per certa annorum spatia orbes
+142  suos explicuerint, iterum ibunt per quae uenerant: i nunc et humanum animum, ex isdem quibus diuina
+143  constant seminibus compositum, moleste ferre transitum ac migrationem puta, cum dei natura adsidua
+144  et citatissima commutatione uel delectet se uel conseruet.
+145
+146  [Helv.7.1] A caelestibus agedum te ad humana conuerte: uidebis gentes populosque uniuersos mutasse
+147  sedem. Quid sibi uolunt in mediis barbarorum regionibus Graecae urbes? Quid inter Indos Persasque
+148  Macedonicus sermo? Scythia et totus ille ferarum indomitarumque gentium tractus ciuitates Achaiae
+149  Ponticis inpositas litoribus ostentat: non perpetuae hiemis saeuitia, non hominum ingenia ad
+150  similitudinem caeli sui horrentia transferentibus domos suas obstiterunt. [Helv.7.2] Atheniensis in
+151  Asia turba est; Miletus quinque et septuaginta urbium populum in diuersa effudit; totum Italiae
+152  latus quod infero mari adluitur maior Graecia fuit. Tuscos Asia sibi uindicat; Tyrii Africam
+153  incolunt, [in] Hispaniam Poeni; Graeci se in Galliam inmiserunt, in Graeciam Galli; Pyrenaeus
+154  Germanorum transitus non inhibuit — per inuia, per incognita uersauit se humana leuitas. [Helv.7.3]
+155  Liberos coniugesque et graues senio parentes traxerunt. Alii longo errore iactati non iudicio
+156  elegerunt locum sed lassitudine proximum occupauerunt, alii armis sibi ius in aliena terra fecerunt;
+157  quasdam gentes, cum ignota peterent, mare hausit, quaedam ibi consederunt ubi illas rerum omnium
+158  inopia deposuit. [Helv.7.4] Nec omnibus eadem causa relinquendi quaerendique patriam fuit: alios
+159  excidia urbium suarum hostilibus armis elapsos in aliena spoliatos suis expulerunt; alios domestica
+160  seditio summouit; alios nimia superfluentis populi frequentia ad exonerandas uires emisit; alios
+161  pestilentia aut frequentes terrarum hiatus aut aliqua intoleranda infelicis soli uitia eiecerunt;
+162  quosdam fertilis orae et in maius laudatae fama corrupit. [Helv.7.5] Alios alia causa exciuit
+163  domibus suis: illud utique manifestum est, nihil eodem loco mansisse quo genitum est. Adsiduus
+164  generis humani discursus est; cotidie aliquid in tam magno orbe mutatur: noua urbium fundamenta
+165  iaciuntur, noua gentium nomina extinctis prioribus aut in accessionem ualidioris conuersis oriuntur.
+166  Omnes autem istae populorum transportationes quid aliud quam publica exilia sunt? [Helv.7.6] Quid te
+167  tam longo circumitu traho? Quid interest enumerare Antenorem Pataui conditorem et Euandrum in ripa
+168  Tiberis regna Arcadum conlocantem? Quid Diomeden aliosque quos Troianum bellum uictos simul
+169  uictoresque per alienas terras dissipauit? [Helv.7.7] Romanum imperium nempe auctorem exulem
+170  respicit, quem profugum capta patria, exiguas reliquias trahentem, necessitas et uictoris metus
+171  longinqua quaerentem in Italiam detulit. Hic deinde populus quot colonias in omnem prouinciam misit!
+172  ubicumque uicit Romanus, habitat. Ad hanc commutationem locorum libentes nomina dabant, et relictis
+173  aris suis trans maria sequebatur colonos senex. [Helv.7.8] Res quidem non desiderat plurium
+174  enumerationem; unum tamen adiciam quod in oculos se ingerit: haec ipsa insula saepe iam cultores
+175  mutauit. Vt antiquiora, quae uetustas obduxit, transeam, Phocide relicta Graii qui nunc Massiliam
+176  incolunt prius in hac insula consederunt, ex qua quid eos fugauerit incertum est, utrum caeli
+177  grauitas an praepotentis Italiae conspectus an natura inportuosi maris; nam in causa non fuisse
+178  feritatem accolarum eo apparet quod maxime tunc trucibus et inconditis Galliae populis se
+179  interposuerunt. [Helv.7.9] Transierunt deinde Ligures in eam, transierunt et Hispani, quod ex
+180  similitudine ritus apparet; eadem enim tegmenta capitum idemque genus calciamenti quod Cantabris
+181  est, et uerba quaedam; nam totus sermo conuersatione Graecorum Ligurumque a patrio desciuit.
+182  Deductae deinde sunt duae ciuium Romanorum coloniae, altera a Mario, altera a Sulla: totiens huius
+183  aridi et spinosi saxi mutatus est populus! [Helv.7.10] Vix denique inuenies ullam terram quam
+184  etiamnunc indigenae colant; permixta omnia et insiticia sunt. Alius alii successit: hic concupiuit
+185  quod illi fastidio fuit; ille unde expulerat eiectus est. Ita fato placuit, nullius rei eodem semper
+186  loco stare fortunam.
+187
+188  [Helv.8.1] Aduersus ipsam commutationem locorum, detractis ceteris incommodis quae exilio adhaerent,
+189  satis hoc remedii putat Varro, doctissimus Romanorum, quod quocumque uenimus eadem rerum natura
+190  utendum est; M. Brutus satis hoc putat, quod licet in exilium euntibus uirtutes suas secum ferre.
+191  [Helv.8.2] Haec etiam si quis singula parum iudicat efficacia ad consolandum exulem, utraque in unum
+192  conlata fatebitur plurimum posse. Quantulum enim est quod perdimus! duo quae pulcherrima sunt
+193  quocumque nos mouerimus sequentur, natura communis et propria uirtus. [Helv.8.3] Id actum est, mihi
+194  crede, ab illo, quisquis formator uniuersi fuit, siue ille deus est potens omnium, siue incorporalis
+195  ratio ingentium operum artifex, siue diuinus spiritus per omnia maxima ac minima aequali intentione
+196  diffusus, siue fatum et inmutabilis causarum inter se cohaerentium series — id, inquam, actum est ut
+197  in alienum arbitrium nisi uilissima quaeque non caderent. [Helv.8.4] Quidquid optimum homini est, id
+198  extra humanam potentiam iacet, nec dari nec eripi potest. Mundus hic, quo nihil neque maius neque
+199  ornatius rerum natura genuit, <et> animus contemplator admiratorque mundi, pars eius
+200  magnificentissima, propria nobis et perpetua et tam diu nobiscum mansura sunt quam diu ipsi
+201  manebimus. [Helv.8.5] Alacres itaque et erecti quocumque res tulerit intrepido gradu properemus,
+202  emetiamur quascumque terras: nullum inueniri exilium intra mundum <potest; nihil enim quod intra
+203  mundum> est alienum homini est. Vndecumque ex aequo ad caelum erigitur acies, paribus interuallis
+204  omnia diuina ab omnibus humanis distant. [Helv.8.6] Proinde, dum oculi mei ab illo spectaculo cuius
+205  insatiabiles sunt non abducantur, dum mihi solem lunamque intueri liceat, dum ceteris inhaerere
+206  sideribus, dum ortus eorum occasusque et interualla et causas inuestigare uel ocius meandi uel
+207  tardius, <dum> spectare tot per noctem stellas micantis et alias inmobiles, alias non in magnum
+208  spatium exeuntis sed intra suum se circumagentis uestigium, quasdam subito erumpentis, quasdam igne
+209  fuso praestringentis aciem, quasi decidant, uel longo tractu cum luce multa praeteruolantis, dum cum
+210  his sim et caelestibus, qua homini fas est, inmiscear, dum animum ad cognatarum rerum conspectum
+211  tendentem in sublimi semper habeam, quantum refert mea quid calcem?
+212
+213  [Helv.9.1] 'At non est haec terra frugiferarum aut laetarum arborum ferax; non magnis nec
+214  nauigabilibus fluminum alueis inrigatur; nihil gignit quod aliae gentes petant, uix ad tutelam
+215  incolentium fertilis; non pretiosus hic lapis caeditur, non auri argentique uenae eruuntur.'
+216  [Helv.9.2] Angustus animus est quem terrena delectant: ad illa abducendus est quae ubique aeque
+217  apparent, ubique aeque splendent. Et hoc cogitandum est, ista ueris bonis per falsa et praue credita
+218  obstare. Quo longiores porticus expedierint, quo altius turres sustulerint, quo latius uicos
+219  porrexerint, quo depressius aestiuos specus foderint, quo maiori mole fastigia cenationum
+220  subduxerint, hoc plus erit quod illis caelum abscondat. [Helv.9.3] In eam te regionem casus eiecit
+221  in qua lautissimum receptaculum casa est: ne [et] tu pusilli animi es et sordide se consolantis, si
+222  ideo id fortiter pateris quia Romuli casam nosti. Dic illud potius: 'istud humile tugurium nempe
+223  uirtutes recipit? iam omnibus templis formosius erit, cum illic iustitia conspecta fuerit, cum
+224  continentia, cum prudentia, pietas, omnium officiorum recte dispensandorum ratio, humanorum
+225  diuinorumque scientia. Nullus angustus est locus qui hanc tam magnarum uirtutium turbam capit;
+226  nullum exilium graue est in quod licet cum hoc ire comitatu.' [Helv.9.4] Brutus in eo libro quem de
+227  uirtute composuit ait se Marcellum uidisse Mytilenis exulantem et, quantum modo natura hominis
+228  pateretur, beatissime uiuentem neque umquam cupidiorem bonarum artium quam illo tempore. Itaque
+229  adicit uisum sibi se magis in exilium ire, qui sine illo rediturus esset, quam illum in exilio
+230  relinqui. [Helv.9.5] O fortunatiorem Marcellum eo tempore quo exilium suum Bruto adprobauit quam quo
+231  rei publicae consulatum! Quantus ille uir fuit qui effecit ut aliquis exul sibi uideretur quod ab
+232  exule recederet! Quantus uir fuit qui in admirationem sui adduxit hominem etiam Catoni suo mirandum!
+233  [Helv.9.6] Idem Brutus ait C. Caesarem Mytilenas praeteruectum, quia non sustineret uidere
+234  deformatum uirum. Illi quidem reditum inpetrauit senatus publicis precibus, tam sollicitus ac
+235  maestus ut omnes illo die Bruti habere animum uiderentur et non pro Marcello sed pro se deprecari,
+236  ne exules essent si sine illo fuissent; sed plus multo consecutus est quo die illum exulem Brutus
+237  relinquere non potuit, Caesar uidere. Contigit enim illi testimonium utriusque: Brutus sine Marcello
+238  reuerti se doluit, Caesar erubuit. [Helv.9.7] Num dubitas quin se ille [Marcellus] tantus uir sic ad
+239  tolerandum aequo animo exilium saepe adhortatus sit: 'quod patria cares, non est miserum: ita te
+240  disciplinis inbuisti ut scires omnem locum sapienti uiro patriam esse. Quid porro? hic qui te
+241  expulit, non ipse per annos decem continuos patria caruit? propagandi sine dubio imperii causa; sed
+242  nempe caruit. [Helv.9.8] Nunc ecce trahit illum ad se Africa resurgentis belli minis plena, trahit
+243  Hispania, quae fractas et adflictas partes refouet, trahit Aegyptus infida, totus denique orbis, qui
+244  ad occasionem concussi imperii intentus est: cui primum rei occurret? cui parti se opponet? Aget
+245  illum per omnes terras uictoria sua. Illum suspiciant et colant gentes: tu uiue Bruto miratore
+246  contentus.'
