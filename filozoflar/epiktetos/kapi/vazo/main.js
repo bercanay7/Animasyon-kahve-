@@ -1,4 +1,4 @@
-// Kare döngüsü: index.html?t=…&mb=… tek kare çizer; window.renderAt(t, mb) ve window.READY (render betiği için).
+// Epiktetos kapısı. Kare döngüsü: index.html?t=…&mb=… tek kare çizer; window.renderAt(t, mb) ve window.READY (render betiği için).
 // Hareket bulanıklığı: 180° obtüratör, kare süresinin yarısında mb alt kare; alt kareler plan sınırını aşmaz.
 'use strict';
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -32,9 +32,8 @@ window.renderAt = renderAt;
 window.READY = false;
 (async () => {
   ZAMAN.kur();
-  await document.fonts.load('400 100px "Bebas Neue"', 'KAÇMADI');
-  await loadImg(E_IMG);
-  buildTextures();
+  await document.fonts.load('400 100px "Bebas Neue"', 'ACIYA GÜLÜMSEDİ BELKİ HİÇ OLMADI');
+  buildTextures(); buildPlaster();
   window.PLANLAR = ZAMAN.planlar.map(p => ({ id: p.id, olcek: p.olcek, t0: p.t0, t1: p.t1 })); window.KLIP_D = ZAMAN.klipD;
   window.READY = true;
   if (Qs.has('t') || Qs.has('kapak')) renderAt(+Qs.get('t') || 0, +Qs.get('mb') || 1);

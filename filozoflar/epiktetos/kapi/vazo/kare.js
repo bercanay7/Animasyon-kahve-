@@ -1,6 +1,6 @@
 // Tek kareler: node kare.js <çıktı_klasörü> ad=ifade[|mb] ... | ad=kapak:yazili
 // ifade sayfada değerlendirilir (çapa kullanılabilir): C_aldi="Wd('E18','aldı.')+0.3|4"  D_mid="ZAMAN.planId('D').t0+5"
-// Yerel http sunucusu (kök filozoflar/sokrates: ../../timeline.js erişilir; file:// görselleri tuvali kirletir).
+// Yerel http sunucusu (kök filozoflar/epiktetos: ../../timeline.js erişilir; file:// görselleri tuvali kirletir).
 const { chromium } = require('playwright');
 const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..');

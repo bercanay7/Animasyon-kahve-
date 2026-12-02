@@ -1,4 +1,4 @@
-// Sokrates kapısı: gerçek zaman çizelgesi (../../timeline.js: window.CUES, window.WORDS) üstünde S()/Se()/Wd() çapaları.
+// Epiktetos kapısı: gerçek zaman çizelgesi (../../timeline.js: window.CUES, window.WORDS) üstünde S()/Se()/Wd() çapaları.
 // Sabit saniye yazılmaz: her olay cümleye ya da kelimeye bağlı; seslendirme değişince planlar kendiliğinden kayar.
 'use strict';
 (function (g) {
@@ -14,16 +14,14 @@
   };
   // kapı planları (film zamanı; aralıklar çakışmaz). ölçek: plan listesindeki ölçek etiketi
   Z.kur = () => {
-    const S = Z.S, Se = Z.Se, Wd = Z.Wd;
-    const dEnd = Wd('F02', 'sanırım', 1, true) + 1.15; // D klibi: "sanırım"ın sonundan 1,15 sn sonra biter (F03'ten önceki sessizlik)
+    const S = Z.S, Se = Z.Se;
     Z.planlar = [
-      { id: 'E', olcek: 'ayrıntı → orta', t0: 0, t1: S('A03') - .25 },
-      { id: 'B', olcek: 'orta', t0: S('D09') - .9, t1: S('D10') - .2 },
-      { id: 'A', olcek: 'geniş', t0: S('E13') - .6, t1: S('E14') - .2 },
-      { id: 'C', olcek: 'yakın', t0: S('E18') - .7, t1: S('E19') - .25 },
-      { id: 'D', olcek: 'orta → ayrıntı', t0: Se('F01') - 3.5, t1: S('F03') - .05 },
+      { id: 'D', olcek: 'orta → ayrıntı (gölge) → yakın', t0: 0, t1: Se('A03') + .6 },
+      { id: 'A', olcek: 'geniş', t0: S('B01') - .5, t1: S('B02') - .1 },
+      { id: 'B', olcek: 'orta', t0: S('F02') - .4, t1: Se('F04') + .4 },
+      { id: 'C', olcek: 'yakın', t0: S('G12') - .5, t1: Se('G12') + .5 },
     ];
-    Z.klipD = [dEnd - 15, dEnd];
+    Z.klipD = [0, Se('A03') + .6]; // D klibi: kanca A01–A03, 'kıracaksın'dan 0,6 sn sonra biter
     return Z;
   };
   Z.plan = t => Z.planlar.find(p => t >= p.t0 && t < p.t1) || null;
