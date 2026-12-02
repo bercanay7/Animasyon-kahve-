@@ -30,12 +30,12 @@ Bu dosya iki iş görür:
    - Marcus: "tarihsel dedektiflik" istemedi.
    - **Gerilim:** "bildiğimiz hikâyeyi arşivle bozmak" bakışını seviyor (22 Kasım). Ayrım şu: arşiv hikâyeyi ters çeviriyorsa sahne olur (Epiktetos'un ikinci anlatısı), yalnız "kim doğru?" diye soruyorsa tek cümle olur.
 8. **Kanalın kendi evreni.** Yeni bir hikâyeyi eski videolara bağlar (Sisifos, Milton). Bu bağ bitiş ekranına ve sabit yoruma malzemedir.
+9. **Psikoloji okuyor.** Psikolojik kavramlarla düşünür ("kurban psikolojisi", "zalime ihtiyaç"). Kanal bunu klinik iddia olarak değil okuma olarak kullanır (`BAKIS.md` ilke 5).
 10. **Söz ile eylem arasındaki açıklık.** Kişinin yazdığıyla yaptığını yan yana koyar; çelişki onu rahatsız eder ve çekici bulur. Hüküm vermez, iki tanığı birlikte gösterir.
    - Seneca: "söylem ile eylem arasındaki açıklık"; "söylediği gibi yaşamayanın sözü yalan mı olur?"
    - Aristoteles: köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet.
    - **Başkanın notu:** iki bölümde yön ters. Seneca'da söz eylemden iyiydi; Aristoteles'te eylem sözden iyi. Bu bir tekrar değil ayna, yine de anlatım bunu açıkça kurmalı.
 11. **Nesne değil insan, ama yapı düşünür.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama seçim anında insanı seçer (Aristoteles'te kitaplar değil kaçan adam). Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
-9. **Psikoloji okuyor.** Psikolojik kavramlarla düşünür ("kurban psikolojisi", "zalime ihtiyaç"). Kanal bunu klinik iddia olarak değil okuma olarak kullanır (`BAKIS.md` ilke 5).
 
 ## Usul (her yeni bölümde)
 
