@@ -98,6 +98,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
    - **Tempo kontrolü:** `python3 araclar/analiz/tempo_kontrol.py PROJE/senaryo.json --yazar "…"`. Seslendirmeden sonra `timeline.js` ile tekrarlanır.
      - Araç işaret koyar, karar vermez; her işaretli cümleye başkan "olay" ya da "soyut" der.
      - İşaretler: K köprü, M soyut, E erken soyut, T merak, A yeni ad, Y yazar.
+   - **tts ↔ alt denetimi (3 Aralık):** `python3 araclar/analiz/tts_alt_denetim.py PROJE/senaryo.json`; seslendirmeden önce, sayı yazımı dışındaki her fark ya düzeltilir ya "bilerek" (okunuş) diye geçilir.
    - **Tempo tahminleri:** 3 sınanabilir tahmin **yayından önce** `analiz/tahminler.md`'ye yazılır, 48. saatte doldurulur.
 5. **Kaynak denetimi seslendirmeden önce** (`kaynak/DOGRULAMA.md`): her tarih, sayı ve alıntı kaynağıyla.
    - Kamu malı özgün metin satır numarasıyla depoya alınır.
