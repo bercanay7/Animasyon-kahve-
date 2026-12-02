@@ -33,7 +33,7 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Origenes VII.53 
 ### Merkeze not edilecekler (ortak dosyalar)
 - **Brif düzeltmesi:** "Simplikios: topallığın başka açıklaması: hastalık" → hastalık (romatizma) diyen Suda ε 2424; Simplikios "küçüklükten topal" diyor (Long'un aktarımı). İki ayrı kaynak, ikisi de efendi demiyor.
 - **Seri bağı:** *Söylevler* I.12.23'te Epiktetos Sokrates'i bacak cümlesinin hemen önünde anıyor; Sokrates bölümünün `youtube.md` sabit yorumu ya da bitiş ekranı metni için aday (ortak dosya değil, Sokrates klasörü: merkezin kararı).
-- **Takvim:** 30 Aralık 2026 çarşamba (doğru; Sokrates'teki gün hatası burada yok).
+- **Takvim:** 30 Aralık 2026 çarşamba idi; merkezin 2 Aralık değişikliğiyle **14 Aralık pazartesi 18:00**, K4 en geç 12 Aralık.
 - `talep.py`: "stoacılık" ve "stoacı felsefe" için kirlilik uyarısı çalıştı (7/10 ve 10/10 tek kanal). Araç sorunsuz.
 
 ### Merkezin K1 notu (2 Aralık): GEÇTİ, dört not; işlendi (`uretim_plani.md` §5 "Merkezin K1 notlarından sonra")
