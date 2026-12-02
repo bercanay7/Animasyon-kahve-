@@ -174,3 +174,9 @@ Aristoteles · Sokrates · Hermias · İskender (bir cümle) · Platon (bir cüm
 
 ## 11. Üslup (K3'te sınanacak)
 Seri motoru `filozoflar/sokrates/lib/` klasöre kopyalanır. Açık zeminde kırmızı figür; Sokrates'e ait her an (kâse, örtü) beyaz zeminli lekythos çizgisiyle. Lykeion yürüyüşü `araclar/hareket/`. Tanınan dönem nesnesi: papirüs rulosu (vasiyet) ve Lysippos tipi büst (kendi çizimimiz; büst fotoğrafı yalnız başvuru, eklenirse `lisans-kontrol`).
+
+## 12. Merkezin K1 öncesi notu (3 Aralık) ve başkanın kararı
+- **Seneca'yla ters ayna, tekrar değil.** Seneca'da söz eylemden iyiydi; burada eylem (vasiyet) yazıdan (*Politika* I) iyi. Anlatım bunu ters ayna olarak kurar. Seneca'nın kalıpları ("söylediği gibi yaşamak", "söz yalan mı") ve "ikiyüzlülük" kelimesi anlatıma girmez; kullanıcının sorusunun ("ikiyüzlülük mü, teorinin çaresizliği mi?") Seneca'ya yakın ucu bu. Anlatımda soru olmayacak (§5 kapanış); hükmü açık bırakan ayna şu çerçeveye kurulur: **"Hangisi Aristoteles: yazdığı mı, son yaptığı mı?"** (merkezin önerisi; kullanıcının "çaresizlik" ucu *Politika* VII'nin yarım cümlesiyle olaya bağlanır).
+- **Kölelik görüntüsü:** zincir, pranga ya da halka yakın planı yok (Epiktetos'ta altın halka pranga okundu). Azat üslupla: açılan kapı, bırakılan alet, yürüyüp giden figür. *Politika* I'den tek kısa cümle, kendi Türkçemiz; vasiyet aklamaz, *Politika* mahkûm etmez; bugünle karşılaştırma yok.
+- **Kitaplar:** merkez "son vasiyet ve kitaplar" diyor; kullanıcı Gemini gerekçesinde kitapları açıkça geri çevirdi ("arşiv tesadüfü"). Karar: anlatımda yok, açıklamada bir not. Merkeze gerekçesiyle bildirildi.
+- **Kanca:** merkez kâseyle açılmayı öneriyor; plan vasiyetle açılıp A02'de kâseye dönüyor (önceki dört kanca bir sahneyle açıldı; sondan açılış yeni). İlk 5 sn'de ikisi de görünür; karar K2'de kanca seslendirme süresiyle ölçülünce.
