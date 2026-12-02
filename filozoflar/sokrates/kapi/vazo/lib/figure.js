@@ -368,6 +368,7 @@ function drawBody(G, f, J, tor, tP) {
   drawLeg(J.LN, true);
   drawGarment(G, f, J, tP, det);
   drawHead(G, f, J, det);
+  if (f.preArm) f.preArm(G, J); // Sokrates kapısı: yakın koldan önce çizilen eşya (kucaktaki rulo)
   drawArm(J.AN, true);
   if (f.extra) f.extra(G, J);
 }

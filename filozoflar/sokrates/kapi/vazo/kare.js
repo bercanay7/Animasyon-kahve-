@@ -27,7 +27,7 @@ function serve() { return new Promise(r => { const s = http.createServer((q, res
     else { const [e, m] = spec.split('|'); expr = e; mb = +m || 1; }
     const p = await get(q);
     const t0 = Date.now();
-    const r = await p.evaluate(({ expr, mb, fmt }) => { const t = eval(expr); const a = performance.now(); const c = window.renderAt(t, mb); const ms = performance.now() - a; return { b64: c.toDataURL(fmt, .95).split(',')[1], t, ms }; },
+    const r = await p.evaluate(({ expr, mb, fmt }) => { const t = eval(expr); const a = performance.now(); const c = window.renderAt(t, mb); const ms = performance.now() - a; return { b64: c.toDataURL(fmt, fmt === 'image/jpeg' ? .88 : .95).split(',')[1], t, ms }; },
       { expr, mb, fmt: ad.endsWith('.jpg') ? 'image/jpeg' : 'image/png' });
     const fn2 = path.join(out, ad.includes('.') ? ad : ad + '.png');
     fs.writeFileSync(fn2, Buffer.from(r.b64, 'base64'));
