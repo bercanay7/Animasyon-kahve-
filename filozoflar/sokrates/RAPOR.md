@@ -78,3 +78,73 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin iki turu), kod `kapi/vazo/` (Narkis
 - **Seri kimliği:** vazo Sisifos'la bağ kuruyor; kırmızı figür Sisifos'un siyah figüründen ayrışıyor. Roma bölümleri için fresk kararı merkezde.
 - **Motor kopyasına eklenenler** (`kapi/vazo/lib/figure.js`; asıl motorlara taşınması merkezin kararı): `HAIR_BALD`/`lk.bald` (kel baş, bantsız alın), `lk.snub` (basık burun), `hairCol` (kırçıl saç/sakal), `noHemBand`, `f.preArm` (yakın koldan önce çizilen nesne: dizdeki rulo); `sok.js`'te `lapDrape`, `loneArm`.
 - **Bir sonraki adım:** filmin gövdesi (plan listesi, ölçekler, sahneler). Merkezin K3 notundan sonra.
+
+## K4 Teslim (2 Aralık 2026)
+Ayrıntı: `yayin.md` (yükleme adımları), `youtube.md` (başlık, açıklama, etiketler, sabit yorum), `fable/son_okuma_dogrulama.md` (bulgu bulgu karar), `geriye_bakis.md` (dersler).
+
+**Film**
+- **v1 render** 12:34,8; 1920×1080, 30 fps, H.264 CRF 18, BT.709, AAC 256k `tur`.
+  - −14,3 LUFS, −1,3 dBTP, LRA 4,7.
+  - Donma taraması (`tools/donma.py`): 5 sn'yi aşan durgun aralık yok. En uzun 4,4 sn, P100'de (bitiş ekranı planı).
+- **v2:** Fable düzeltmelerinden sonra 32 parçanın 21'i yeniden render edildi (`ONLY=`).
+- **Teslim kesimi:**
+  - Video 747,4 sn'de biter, son 3 sn'de ses söner.
+  - Anlatım "ekranda"yı 12:08'de söylüyor; 12:34,8'lik sürede kelime bitiş ekranının (son 20 sn) 7 sn dışında kalıyordu.
+  - Bitiş ekranı 12:07,4–12:27,4. P100'ün sağındaki iki boş alan öğeler için kurulu.
+- **Gölge eğrisi (teslim kodlamasında):** üç izleyicinin ortak bulgusu karanlıktı.
+  - Karanlık geniş planlarda parlaklık ~%30 artıyor; siyah sır siyah kalıyor, beyaz zemin patlamıyor.
+  - Render değişmedi; eğri yalnız teslim kopyasında.
+- **Kopyalar:** `teslim/sokrates-hikayesi.mp4` (YouTube, iki geçiş 3,8 Mbps), `teslim/sokrates-telefon.mp4` (H.265). Depoya girmez.
+
+**Fable son okuması (üç izleyici + hassasiyet merceği)**
+- **Ortak düşüşler:**
+  - 10:40–11:09 mektup levhası ve art arda üç çekince;
+  - 1:29–1:56 Otuzlar;
+  - karanlık;
+  - horoz borcunun yorumsuz geçmesi;
+  - Epiktetos planı.
+- **Görüntüyle karşılananlar:**
+  - P090'da rulo baştan açık;
+  - P017'de "mahkemeye" sözcüğünde kapıda Sokrates (yürüyen görevli Sokrates sanılıyordu);
+  - karanlık için gölge eğrisi.
+- **Seslendirmede kalanlar** (yeni kredi gerektirir; derse yazıldı): çekince yoğunluğu, horoz borcunun tek bir okumayla kapanması, köprü cümlesinin son 20 saniyeye alınması.
+- **Ortak en iyi anlar:** kâse ve son söz (8:07–9:17), siyahtan beyaza kazınma (9:42–9:59), tabloya dönüş (11:09–11:33). SK2'ye uyuyor.
+- **Hassasiyet: 3 engelleyici, 8 düzeltme, hepsi karede doğrulandı ve düzeltildi.**
+  - Hücrede figür çakışmaları: P072/P073'te kucağa giren bacak, P081'de karşılaşan profiller, P058/P063'te karna gömülü yüz, P072'de Kriton'un geçişi.
+  - P096'da dik rulo ve kol haç oluşturuyordu.
+  - P064'te kapı kirişinin arkasında başsız bedenler.
+  - P071'de yumruk gibi dirsekler ve başın çevresinde halka gibi kulplar.
+  - P056'da çocuk bohça gibiydi.
+  - P069'da zehri sunan adam gülümsüyordu.
+  - P087'de Platon'un eli yumruktu.
+  - Kapak A'da kâse altın sarısıydı (kupa okuması).
+- **Tek izleyicinin doğru çıkan bulguları:**
+  - P073'te sakalsız öğrenci "Kadınları…" cümlesinde kadın okunuyordu; öğrenci 1 sakallı oldu.
+  - P077'de son sözde "sırıtış" vardı; asıl neden yatan başta kulağın "c" çizgisiydi, kulak gizlendi.
+- K3'ten açık kalan kör okuma soruları kapandı: uyku/ölüm ayrımı, yasaların gölgeleri, mahkeme sıraları, David kırpması. Merceğin hükmü: temiz.
+
+**Kapaklar (`kapak/yap.py`)**
+- **A:** filmin P070 karesi aynalandı, figür %72'ye küçüldü, yazıdan ayrıldı. Zemin rakip medyanına göre açıldı (parlaklık 28, medyan 29). Kâse vurgu turuncusunda.
+- **B:** David 1787 ve Platon'a giden ok.
+- **Rakip akış ("sokrates'in ölümü", 8 kapak):** A renkte ayrışıyor. B üç David kapağının yanında ayrışmıyor (21 birim); test sınayacak (SK3).
+- Odak, küçültme ve rozet testleri `yayin.md`'de.
+
+**Kaynak:** tablodaki Platon için Met kaydı yine okunamadı (429). İkinci kaynak: Almanca Wikipedia'nın dayandığı L. de Nanteuil, *Jacques-Louis David*. Anlatımın "genellikle Platon olarak tanımlanır" ifadesi bu belirsizliği karşılıyor (`kaynak/DOGRULAMA.md`).
+
+**Merkeze**
+- **Takvim:** 26 Aralık 2026 **cumartesi**. Brif ve seri planı "Cuma" yazıyor (`seri_plani.md` ortak dosya; düzeltmesi merkezde). Bu bölümün plan ve yayın dosyaları düzeltildi.
+- **Ortak motora taşınacak eklemeler** (bölüm kopyalarında; karar merkezin):
+  - `kapi/vazo/lib/figure.js`: `HAIR_BALD`/`lk.bald`, `lk.snub`, `hairCol`, `noHemBand`, `f.preArm`, `earHidden` kullanımı;
+  - `lib/sahne/s1`: `S1.arm`;
+  - `lib/sahne/s2`: `S2.wrap`, `S2.sleeper`, `S2.walk`, yeni `S2.baby` (kundaksız çocuk);
+  - `lib/sahne/s3`: `S3.foreHand`, yatan figür için `LK_SOK_LIE` (kulaksız);
+  - `sok.js`: `kylix`, `lapDrape`, `loneArm`.
+- **Kural adayları** (`geriye_bakis.md`):
+  - kalabalık iç mekânda figür siluetleri birbirine değmez, değecekse ilişki bilerek çizilir;
+  - ölüm ve bedel sahnelerinde sakalsız figürde düz ağız;
+  - aynı bölümde art arda çekince yerine bir çekince;
+  - açılan merak en az bir işaretli okumayla kapanır;
+  - seslendirmeden sonra `DUR − 20 ≤ "ekranda"` kontrolü.
+- **Simge listesine öneriler:** "kutsal kâse / kupa" (K3), "kulak çizgisi yatan başta gülümseme", "dik rulo + kol = haç".
+- **Tahminler:** `tahminler.md` (SK1–SK3), birleştirmede `analiz/tahminler.md`'ye.
+- **`kanal/DURUM.md`:** ortak dosya, pano güncellemesi merkezde. Bu bölümün durumu: K4 hazır, yayın 26 Aralık 18:00.
