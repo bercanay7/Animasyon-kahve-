@@ -20,8 +20,8 @@
   {
    "id": "A03",
    "bolum": "Kanca",
-   "tts": "[calmly] On altı yıl sonra, Roma'nın dışında bir kır evi. Aynı filozof, karısı ve iki dostuyla akşam yemeğinde.",
-   "alt": "On altı yıl sonra, Roma'nın dışında bir kır evi. Aynı filozof, karısı ve iki dostuyla akşam yemeğinde.",
+   "tts": "[calmly] On altı yıl sonra, Roma'nın dışında bir kır evi. Aynı filozof, karısı Paulina ve iki dostuyla akşam yemeğinde.",
+   "alt": "On altı yıl sonra, Roma'nın dışında bir kır evi. Aynı filozof, karısı Paulina ve iki dostuyla akşam yemeğinde.",
    "kaynak": "TAC XV.60 (01:265-268: \"four miles from Rome… at dinner with his wife, Pompeia Paulina, and two friends\"). 49→65. Sofra \"Son Akşam Yemeği\" dizilimine düşmez (hassasiyet)."
   },
   {
@@ -59,15 +59,15 @@
    "bolum": "Kanca",
    "tts": "[calmly] Hangi görüntü? Yoksulluğu yazan zenginin mi, zorbanın hocasının mı?",
    "alt": "Hangi görüntü? Yoksulluğu yazan zenginin mi, zorbanın hocasının mı?",
-   "kaynak": "D2 merakı; cevap H05–H07.",
+   "kaynak": "D2 merakı; cevap H05–H07 (iki görüntü, raf).",
    "isaret": "T merak (D2)"
   },
   {
    "id": "A09",
    "bolum": "Kanca",
-   "tts": "[calmly] Ben bu sofrada Seneca'ya değil, yanında oturan kadına bakıyorum: karısı Paulina.",
-   "alt": "Ben bu sofrada Seneca'ya değil, yanında oturan kadına bakıyorum: karısı Paulina.",
-   "kaynak": "Kurye \"ben\" 1. Paulina adıyla ve görüntüsüyle kancada."
+   "tts": "[calmly] Ben bu hikâyede ölüm gecesine değil, ondan önceki on altı yıla bakıyorum: bir filozofun bir zorbanın yanında geçirdiği yıllara.",
+   "alt": "Ben bu hikâyede ölüm gecesine değil, ondan önceki on altı yıla bakıyorum: bir filozofun bir zorbanın yanında geçirdiği yıllara.",
+   "kaynak": "Kurye \"ben\" 1. Kullanıcının okuması (2 Aralık): göz Seneca'nın kendisi ve öğrencisi; Paulina sofrada görünür, adıyla F07'de (kancada A03 \"karısı\")."
   },
   {
    "id": "A10",
@@ -337,8 +337,8 @@
   {
    "id": "E09",
    "bolum": "Gitmek",
-   "tts": "[calmly] Bu yıllardan bir mektubunda karısını anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.",
-   "alt": "Bu yıllardan bir mektubunda karısını anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.",
+   "tts": "[calmly] Bu yıllardan bir mektubunda karısı Paulina'yı anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.",
+   "alt": "Bu yıllardan bir mektubunda karısı Paulina'yı anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.",
    "kaynak": "EP 104.1 (08:085-088). Paulina ekimi (Seneca'nın kendi sözüyle)."
   },
   {
@@ -492,9 +492,9 @@
   {
    "id": "F18",
    "bolum": "Son gece",
-   "tts": "[calmly] Bence o gece Seneca, yaşamadığını itiraf ettiği hayatı bir geceliğine yaşadı. Ama bir gece, on altı yılı öder mi?",
-   "alt": "Bence o gece Seneca, yaşamadığını itiraf ettiği hayatı bir geceliğine yaşadı. Ama bir gece, on altı yılı öder mi?",
-   "kaynak": "Kurye \"ben\" 2 (bedel anında yargı); hüküm açık. 49→65.",
+   "tts": "[calmly] Bence Seneca on altı yıl boyunca zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.",
+   "alt": "Bence Seneca on altı yıl boyunca zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.",
+   "kaynak": "Kurye \"ben\" 2 (bedel anında yargı). Kullanıcının rahatsızlığı (c): içeriden düzeltme inancı ve ortaklık. Hüküm (cesaret mi ortaklık mı) H08'de açık. 49→65.",
    "isaret": "M (işaretli okuma)"
   },
   {
@@ -610,24 +610,24 @@
   {
    "id": "H05",
    "bolum": "Görüntü",
-   "tts": "[calmly] Elde iki görüntü kalıyor: beş yüz masalı saraylı ve buharın içindeki yaşlı adam.",
-   "alt": "Elde iki görüntü kalıyor: beş yüz masalı saraylı ve buharın içindeki yaşlı adam.",
-   "kaynak": "D2 cevabı (1)."
+   "tts": "[calmly] Elde iki görüntü kalıyor: zorbanın sofrasındaki hoca ve buharın içindeki yaşlı adam.",
+   "alt": "Elde iki görüntü kalıyor: zorbanın sofrasındaki hoca ve buharın içindeki yaşlı adam.",
+   "kaynak": "D2 cevabı: iki görüntü yan yana, hüküm verilmez."
   },
   {
    "id": "H06",
    "bolum": "Görüntü",
-   "tts": "[calmly] Bir de üçüncüsü: Paulina'nın solgun yüzü.",
-   "alt": "Bir de üçüncüsü: Paulina'nın solgun yüzü.",
-   "kaynak": "D2 cevabı (2)."
+   "tts": "[calmly] Bugün raflarda yalnızca birincisinin kitapları var, öğüt diye: sakin ol, zamanını boşa harcama.",
+   "alt": "Bugün raflarda yalnızca birincisinin kitapları var, öğüt diye: sakin ol, zamanını boşa harcama.",
+   "kaynak": "Rakip rafı (uretim_plani §2: öğüt ve sesli kitap) ve kullanıcının eleştirisi: bağlamından koparılmış öğüt. BV I (06) \"yaşamın kısalığı\" tanıdık cümle. Belirli kanal ya da kitap anılmaz.",
+   "isaret": "M"
   },
   {
    "id": "H07",
    "bolum": "Görüntü",
-   "tts": "[calmly] Bir okumaya göre Seneca'nın dostlarına bıraktığı hayatın görüntüsü kitaplarda kalmadı; birkaç yıl boyunca bir kadının yüzünde yaşadı.",
-   "alt": "Bir okumaya göre Seneca'nın dostlarına bıraktığı hayatın görüntüsü kitaplarda kalmadı; birkaç yıl boyunca bir kadının yüzünde yaşadı.",
-   "kaynak": "İşaretli okuma (\"ben\" sayısı aşılmasın diye \"bence\" değil). D2 kapanışı.",
-   "isaret": "M"
+   "tts": "[calmly] O öğütlerin yazıldığı saray ise rafta yok.",
+   "alt": "O öğütlerin yazıldığı saray ise rafta yok.",
+   "kaynak": "Olaydan sonra tek cümle; D2 kapanışı."
   },
   {
    "id": "H08",

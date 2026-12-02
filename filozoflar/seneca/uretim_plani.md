@@ -4,7 +4,20 @@ Yayın: 18 Aralık 2026 cuma, 18:00. K4 en geç 16 Aralık. Dal: `filozof-seneca
 Önceki bölümler: Sokrates (Harmon; göz Platon, anlatan ama orada olmayan; başlık "Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?"; kapaklar "kişi + büyütülmüş nesne", "anlatı ve gerçek") · Epiktetos (Kişōtenketsu + buzdağı; göz efendi Epaphroditos, kötü adam sanılan; başlık "Epiktetos'un Bacağını Efendisi mi Kırdı?"; kapaklar "A, B'yi etkiliyor", "yırtık yüzey").
 Kaynak metinler: `kaynak/metin/` (Tacitus, Cassius Dio, Suetonius, Seneca; README'de künye). Kaynak denetimi K2'de (`kaynak/DOGRULAMA.md`). K1'de başkanın metinde satırıyla gördükleri: Tacitus XIII.42 (`01:068-069`), XIV.56 sarılma (`01:219`), XV.62–64 (`01:286-330`, Latince `09:059-090`), Dio 61.10.3 ve 62.25 (`03:023-025`, `03:055-060`), Mektup 104.2–3 (`08:090-103`). Geri kalanı "K2" diye işaretli.
 
-## 1. Okuma (başkanın önerisi, 2 Aralık; kullanıcı kendi cümlesiyle düzeltir)
+## 1. Okuma (kullanıcının okuması, 2 Aralık; başkan zenginleştirdi)
+Kullanıcı iki soruya kendi cevabını getirdi (daha önce Seneca üzerine yaptığı bir sohbetin özeti; "benim görüş açım bu"): göz **(b) Neron ya da (d) Seneca'nın kendisi, kitabındaki savunmasıyla**; rahatsız eden **(c) zorbanın yanında kalıp onu yumuşatmaya çalışmak: cesaret mi, ortaklık mı**, yanında **(b) söylem ile eylem arasındaki açıklık**. Paulina'yı göz yapmak melodram ve kurban psikolojisi katar; "iyi ölüm her şeyi temize çıkarır mı" bir klişedir. Bir de bugün Seneca'nın bağlamından koparılıp öğüt diye satılmasına karşı net bir tavır var.
+
+> **Kime bakıyorum:** Seneca'nın kendisine, kendi kalemine: öğrencisine "ayna" diye yazdığı kitaba, annesinin öldürülmesinden sonra Neron adına yazdığı mektuba, eleştirmenine kendi kitabında verdiği cevaba. Karşısında yetiştirdiği öğrenci: Neron.
+> **Bedel nerede:** zorbanın yanında kalmanın faturasında. On altı yıl boyunca taksit taksit ödendi (mektup, servet suçlaması, verilmeyen izin); son taksit ölüm emri.
+> **Beni rahatsız eden:** sistemin içinde kalıp onu içeriden düzeltebileceğine inanan aydının bu inancı ne zaman ortaklığa döner? Söylediği gibi yaşamayanın sözü yalan mı olur? Bugün aynı adamın öğütleri, yazıldıkları saraydan koparılıp raflarda satılıyor.
+
+**Başkanın tartması:** kullanıcının okuması alındı, başkanın Paulina önerisi geri çekildi. Gerekçe: (1) başlık ("Neron'u neden bırakamadı?") ve kapak A ("ZORBAYI O YETİŞTİRDİ") zaten bu okumanın sorusu; Paulina gözü onlardan bir adım uzaktı. (2) Rakip rafı (öğüt, sesli kitap) bu okumayla doğrudan karşılanıyor: film rafın kendisini son sahne yapar (H06–H07; kanal ya da kitap adı anılmaz). (3) Paulina filmde kalır ama göz değil **ayna**: Tacitus'un aktardığı söylenti ("ölümün şanını istedi, sonra hayata yenildi") kocasına yöneltilen söylem-eylem suçlamasının aynısı; Tacitus/Dio ayrılığı kaynakların sesini tartar. Paulina bölümü duygu değil kanıt sahnesi olarak kurulur.
+- Kurye "ben" 1 (A09): "ölüm gecesine değil, ondan önceki on altı yıla bakıyorum." "Ben" 2 (F18): "zorbayı içeriden yumuşatabileceğine inandı; o gece o inancın faturası geldi." Hüküm açık (H08: kalan biri hangi gün ortak olur?).
+- Göz seri içinde yine yeni: Sokrates'te anlatan (Platon), Epiktetos'ta kötü adam sanılan (efendi), burada filozofun kendi savunması.
+- Kaynak bunu taşıyor: Dio'nun suçlaması "zorbalığa karşı yazıp bir zorbanın hocası" (03:018-019) ve Seneca'nın cevabı "Ben bilge değilim; yaşamadığım ama yaşamam gerektiğini bildiğim hayatı övüyorum" (VB XVII–XVIII, 05:028-044) filmin ortasında yan yana; Neron'un "gidersen benim zalimliğimi konuşurlar" cevabı (XIV.56) bırakamamanın olayı.
+
+<details><summary>Başkanın ilk önerisi (Paulina gözü; geri çekildi, kayıt için)</summary>
+
 Kullanıcı bu oturumda henüz yazmadı. YONETIM gereği iş durmaz: iki seçenekli soru (göz + rahatsız eden) aşağıda ve sohbette açık. Cevap gelirse bu bölüm, başlık ve iskelet ona göre düzeltilir.
 
 > **Kime bakıyorum:** Paulina'ya, Seneca'nın karısına. Ölüm gecesi sofradaydı, kocasıyla birlikte ölmek istedi, Neron'un emriyle kurtarıldı ve birkaç yıl daha yaşadı; Tacitus'a göre yüzünün solgunluğu o geceyi taşıdı. Seneca dostlarına "hayatımın görüntüsünü" bıraktığını söyledi; o görüntüyü yaşayarak taşıyan Paulina oldu.
@@ -29,6 +42,8 @@ Kullanıcı bu oturumda henüz yazmadı. YONETIM gereği iş durmaz: iki seçene
 ### Kullanıcıya sorulacak iki soru (seçenekli; cevap gelince bu bölüm düzeltilir)
 1. **Bu hikâyede kime bakalım?** (a) Paulina, kurtarılan karısı (öneri) · (b) Neron, filozofun öğrencisi (Epiktetos'un "kötü adam" gözüne yakın) · (c) Tacitus, elli yıl sonra yazan (Sokrates'in Platon'una yakın) · (d) Seneca'nın kendisi, kitabındaki eleştirmene verdiği cevap.
 2. **Seni ne rahatsız ediyor?** (a) İyi bir ölüm, kötü bir yerde geçen yılları temize çıkarır mı (öneri) · (b) Yoksulluğu öğütleyen zengin: söz ile hayat ayrılınca söz yalan mı olur? · (c) Zorbanın yanında kalıp onu yumuşatmaya çalışmak: cesaret mi, ortaklık mı? · (d) başka.
+
+</details>
 
 ## 2. Konu ve talep kontrolü (2 Aralık, `talep.py`, `iki_dil.py`, rakip başlık taraması)
 | Sorgu | İlk 10 medyan | Son 12 ay: sayı / medyan / 1.000 altı | Okuma |
@@ -100,7 +115,7 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 
 ## 5. İskelet: **Kahramanın Yolculuğu, çerçeveli** (Sokrates Harmon, Epiktetos Kişōtenketsu; art arda değil)
 Neden: bu bölüm bir hayatın biyografisi (yonetmenlik tablosu: 12–25 dk biyografi/tarih) ama "hayat hikâyesi" rafı takılıyor; süs olarak **çerçeve**: film ölüm gecesinin ilk dakikasıyla açılır, askerler kapıdayken hayat geri sarılır, son perde aynı sofraya döner. Kontrol listesi olarak; uymayan aşama (mentor, ret) zorlanmaz.
-**Kahraman:** Seneca (bedeli ödeyen). **Göz:** Paulina (çerçevenin içinde, sofrada; finalde asıl kahraman olabilir). **Okuyucu:** Tacitus.
+**Kahraman:** Seneca (bedeli ödeyen). **Göz:** Seneca'nın kendi kalemi (ayna kitabı, mektup, savunma); karşıt Neron; Paulina ayna (kullanıcının okuması). **Okuyucu:** Tacitus.
 
 | Adım | İçerik | Cümleler (taslak) | Kaynak |
 |---|---|---|---|

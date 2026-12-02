@@ -18,7 +18,7 @@ b('A01', K, 'Roma, MS 49. On bir yaşında bir çocuğa yeni bir hoca getiriliyo
   tts='Roma, milattan sonra kırk dokuz. On bir yaşında bir çocuğa yeni bir hoca getiriliyor.')
 b('A02', K, 'Hoca, sürgünden yeni dönmüş bir filozof: Seneca. Çocuğun adı Neron.',
   'TAC XII.8 (01:018-019 "remission of his exile"). Kapak A: çocuğun duvardaki gölgesi taçlı.')
-b('A03', K, 'On altı yıl sonra, Roma\'nın dışında bir kır evi. Aynı filozof, karısı ve iki dostuyla akşam yemeğinde.',
+b('A03', K, 'On altı yıl sonra, Roma\'nın dışında bir kır evi. Aynı filozof, karısı Paulina ve iki dostuyla akşam yemeğinde.',
   'TAC XV.60 (01:265-268: "four miles from Rome… at dinner with his wife, Pompeia Paulina, and two friends"). 49→65. Sofra "Son Akşam Yemeği" dizilimine düşmez (hassasiyet).')
 b('A04', K, 'Askerler evi sarıyor. Getirdikleri ölüm emrini öğrencisi göndermiş.',
   'TAC XV.60–61 (01:266-267, 278). Brifin bedel anı.', 'BEDEL 1')
@@ -29,9 +29,9 @@ b('A06', K, 'Bu geceyi elli yıl sonra yazan tarihçi Tacitus\'a göre, Seneca v
 b('A07', K, 'Dostlarına dönüyor ve onlara bırakabileceği tek şeyin, ama en güzelinin, hayatının görüntüsü olduğunu söylüyor.',
   'TAC XV.62 (01:287-289; 09:060-061 "imaginem vitae suae"). Dolaylı anlatım, Tacitus gibi. Sokrates\'in "geriye ne kaldı?" aynası.', 'TEPKİ 1')
 b('A08', K, 'Hangi görüntü? Yoksulluğu yazan zenginin mi, zorbanın hocasının mı?',
-  'D2 merakı; cevap H05–H07.', 'T merak (D2)')
-b('A09', K, 'Ben bu sofrada Seneca\'ya değil, yanında oturan kadına bakıyorum: karısı Paulina.',
-  'Kurye "ben" 1. Paulina adıyla ve görüntüsüyle kancada.')
+  'D2 merakı; cevap H05–H07 (iki görüntü, raf).', 'T merak (D2)')
+b('A09', K, 'Ben bu hikâyede ölüm gecesine değil, ondan önceki on altı yıla bakıyorum: bir filozofun bir zorbanın yanında geçirdiği yıllara.',
+  'Kurye "ben" 1. Kullanıcının okuması (2 Aralık): göz Seneca\'nın kendisi ve öğrencisi; Paulina sofrada görünür, adıyla F07\'de (kancada A03 "karısı").')
 b('A10', K, 'Ve bir soruya: Seneca, Neron\'u neden bırakamadı?',
   'Başlığın sorusu (D1); cevap E03–E05, E12, F02.', 'T merak (D1, başlık)')
 
@@ -113,7 +113,7 @@ b('E07', E, 'Seneca teşekkür ediyor. Tacitus\'a göre bir zorbayla konuşma he
   'TAC XIV.56 (01:220-221 "the usual end of an interview with a despot").')
 b('E08', E, 'Ama artık kalabalığı kapıda bırakıyor, kente nadiren iniyor; hastaymış ya da kitaplarına gömülmüş gibi.',
   'TAC XIV.56 (01:221-223).', 'TEPKİ 2')
-b('E09', E, 'Bu yıllardan bir mektubunda karısını anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.',
+b('E09', E, 'Bu yıllardan bir mektubunda karısı Paulina\'yı anlatıyor. Ateşlenince kentten hemen ayrılmak istiyor; Paulina onu tutmaya çalışıyor.',
   'EP 104.1 (08:085-088). Paulina ekimi (Seneca\'nın kendi sözüyle).')
 b('E10', E, 'Seneca yazıyor: Onun soluğu benimkiyle gidip geliyor. Onun için kendime özen göstermeye başladım.',
   'EP 104.2 (08:090-092; Latince 11). Finalin aynası. 104.3 bilerek alınmadı (hassasiyet).')
@@ -159,8 +159,8 @@ b('F16', F, 'İçiyor. İşe yaramıyor; bedeni çoktan soğumuş.',
   'TAC XV.64 (01:324-325).')
 b('F17', F, 'Sonunda bir hamamın buharına taşınıyor ve orada ölüyor.',
   'TAC XV.64 (01:325-328). Su serpme ve Jüpiter sözü alınmadı (RAPOR K1).')
-b('F18', F, 'Bence o gece Seneca, yaşamadığını itiraf ettiği hayatı bir geceliğine yaşadı. Ama bir gece, on altı yılı öder mi?',
-  'Kurye "ben" 2 (bedel anında yargı); hüküm açık. 49→65.', 'M (işaretli okuma)')
+b('F18', F, 'Bence Seneca on altı yıl boyunca zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.',
+  'Kurye "ben" 2 (bedel anında yargı). Kullanıcının rahatsızlığı (c): içeriden düzeltme inancı ve ortaklık. Hüküm (cesaret mi ortaklık mı) H08\'de açık. 49→65.', 'M (işaretli okuma)')
 b('F19', F, 'Cesedi törensiz yakılıyor. Bunu yıllar önce, en zengin günlerinde vasiyetine eklemiş.',
   'TAC XV.64 (01:328-330).')
 
@@ -193,11 +193,12 @@ b('H03', H, 'Onları aktarmıyor. Gerekçesi: nasılsa herkes okuyabiliyor.',
   'TAC XV.63 (01:310-311; "quae in vulgus edita… invertere supersedeo").')
 b('H04', H, 'Bugün o metin yok. Herkesin okuyabildiği şey kaybolmuş.',
   'D3 cevabı (olay). Son sözlerin günümüze ulaşmadığı: K2 DOGRULAMA (ikincil kaynak).', 'D3 cevabı')
-b('H05', H, 'Elde iki görüntü kalıyor: beş yüz masalı saraylı ve buharın içindeki yaşlı adam.',
-  'D2 cevabı (1).')
-b('H06', H, 'Bir de üçüncüsü: Paulina\'nın solgun yüzü.', 'D2 cevabı (2).')
-b('H07', H, 'Bir okumaya göre Seneca\'nın dostlarına bıraktığı hayatın görüntüsü kitaplarda kalmadı; birkaç yıl boyunca bir kadının yüzünde yaşadı.',
-  'İşaretli okuma ("ben" sayısı aşılmasın diye "bence" değil). D2 kapanışı.', 'M')
+b('H05', H, 'Elde iki görüntü kalıyor: zorbanın sofrasındaki hoca ve buharın içindeki yaşlı adam.',
+  'D2 cevabı: iki görüntü yan yana, hüküm verilmez.')
+b('H06', H, 'Bugün raflarda yalnızca birincisinin kitapları var, öğüt diye: sakin ol, zamanını boşa harcama.',
+  'Rakip rafı (uretim_plani §2: öğüt ve sesli kitap) ve kullanıcının eleştirisi: bağlamından koparılmış öğüt. BV I (06) "yaşamın kısalığı" tanıdık cümle. Belirli kanal ya da kitap anılmaz.', 'M')
+b('H07', H, 'O öğütlerin yazıldığı saray ise rafta yok.',
+  'Olaydan sonra tek cümle; D2 kapanışı.')
 b('H08', H, 'Peki sen? Kötü bir yerde, onu düzeltmek için kalan biri, hangi gün ortağı olur?',
   'İzleyicinin sorusu; hüküm açık.')
 b('H09', H, 'Seneca bir zorbanın yanında duran filozoftu. Yüz yıl sonra tahta bir filozof oturdu: Marcus Aurelius. Onun kendine yazdığı notlar, serinin sıradaki bölümünde, ekranda.',
