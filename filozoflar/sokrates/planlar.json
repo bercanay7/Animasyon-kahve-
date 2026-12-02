@@ -1,0 +1,2138 @@
+{
+ "P001": {
+  "at": "A01-0.5",
+  "set": "DAVID",
+  "olcek": "ayrıntı",
+  "ne": "İlk kare kâse: David'in tablosunda kâseye uzanan el ve kâse, sıcak ışık; kamera çok yavaş geri çekilir (ilk kare testi: neye bakmalı = kâse)",
+  "eylem": [
+   {
+    "at": "A01@Kaçabilirdi",
+    "ne": "kamera Sokrates'in kalkık eline doğru kayar"
+   },
+   {
+    "at": "A01@Kaçmadı",
+    "ne": "kayma durur; kâse karenin ortasında"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: J.-L. David, Sokrates'in Ölümü, 1787 (Met)",
+  "hassasiyet": "Tabloda çıplak gövde ve yerde zincir: kırp, kâse ve el odakta",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P002": {
+  "at": "A02",
+  "set": "DAVID",
+  "olcek": "geniş",
+  "ne": "Kamera tablonun soluna, yatağın ayak ucunda başı önüne düşmüş yaşlı adama kayar",
+  "eylem": [
+   {
+    "at": "A02@tablosunda",
+    "ne": "küçük kırmızı ok yaşlı adamı gösterir"
+   },
+   {
+    "at": "A02@oturuyor",
+    "ne": "ok durur, adamın çevresi hafifçe aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P003": {
+  "at": "A03",
+  "set": "PLATON",
+  "olcek": "orta",
+  "ne": "Genç Platon (kırmızı figür) taburede, rulo dizlerinde; yazar. Yazı onun elinden çıkar",
+  "eylem": [
+   {
+    "at": "A03@yazarken",
+    "ne": "kalem ruloya değer"
+   },
+   {
+    "at": "A03@hastaydı",
+    "ne": "son satır yazılır: ΠΛΑΤΩΝ ΔΕ … (okunur değil, fırça)"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P004": {
+  "at": "A04",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates profil (kel, kırçıl sakal), elleri boş ve açık önünde; yazı yok",
+  "eylem": [
+   {
+    "at": "A04@kitap",
+    "ne": "boş eller hafifçe açılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalkık düz kol ya da yumruk yok",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P005": {
+  "at": "A04@Ondan",
+  "set": "PLATON",
+  "olcek": "ayrıntı",
+  "ne": "Platon'un eli ve kalem: satır satır yazı çıkar",
+  "eylem": [
+   {
+    "at": "A04@eliyle",
+    "ne": "kalem bir satırı bitirir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P006": {
+  "at": "A05",
+  "set": "ATINA",
+  "olcek": "orta-yakın",
+  "ne": "Gece Atina: hapishane bir yanda; kamera uzaktaki bir evin yanan penceresine (Platon) kayar (işaretli canlandırma)",
+  "eylem": [
+   {
+    "at": "A05@öğrenciye",
+    "ne": "kamera pencerede durur, lamba titrer"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P007": {
+  "at": "B01",
+  "set": "CARSI",
+  "olcek": "geniş",
+  "ne": "Çarşı: stoa, tezgâhlar, dağınık kalabalık; yalınayak Sokrates yürür (araclar/hareket)",
+  "eylem": [
+   {
+    "at": "B01@durduruyor",
+    "ne": "bir tezgâhçının önünde durur, adam dönüp bakar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalabalık sırasız; eğilen dizi yok",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P008": {
+  "at": "B02",
+  "set": "CARSI",
+  "olcek": "orta",
+  "ne": "Sokrates ve miğferli komutan (Lakhes, ad yok) karşılıklı ama yan yana; komutan kalkanına dayanır",
+  "eylem": [
+   {
+    "at": "B02@kalır",
+    "ne": "komutan kalkanı yere sağlam basar"
+   },
+   {
+    "at": "B02@kaçmaz",
+    "ne": "başını iki yana sallar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Masa + iki figür + tek ışık konisi (sorgu) yok",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P009": {
+  "at": "B03",
+  "set": "CARSI",
+  "olcek": "yakın",
+  "ne": "Sokrates sorar (profil, el açık)",
+  "eylem": [
+   {
+    "at": "B03@İskitler",
+    "ne": "sözcükte geçiş: yakın plandan çıkılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P010": {
+  "at": "B03@İskitler",
+  "set": "CARSI",
+  "olcek": "geniş",
+  "ne": "Vazo frizi gibi: İskit atlı okçular geri çekilirken dönüp ok atar (kırmızı figürün bilinen motifi)",
+  "eylem": [
+   {
+    "at": "B03@korkak",
+    "ne": "atlılar çerçeveden çıkar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalkık kol selam okunmasın: yay gergin, kol bükük",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P011": {
+  "at": "B04",
+  "set": "CARSI",
+  "olcek": "ters açı",
+  "ne": "Komutanın yüzü: kaşları çatılır, susar",
+  "eylem": [
+   {
+    "at": "B04@Devlet",
+    "ne": "geçiş: devlet adamları"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P012": {
+  "at": "B04@Devlet",
+  "set": "CARSI",
+  "olcek": "orta",
+  "ne": "Bir devlet adamı Sokrates'ten öfkeyle uzaklaşır; çevredekiler fısıldaşır",
+  "eylem": [
+   {
+    "at": "B04@nefret",
+    "ne": "adam elini savurur, döner gider"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P013": {
+  "at": "B06",
+  "set": "CARSI",
+  "olcek": "geniş",
+  "ne": "Sokrates'in peşinde gençler; içlerinden biri öne çıkar",
+  "eylem": [
+   {
+    "at": "B06@Platon",
+    "ne": "genç Platon başını kaldırır (yüzü ilk kez)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P014": {
+  "at": "B07",
+  "set": "CARSI",
+  "olcek": "orta",
+  "ne": "Dionysos tiyatrosunun önünde Platon, kolunda rulolar; Sokrates konuşur, Platon dinler",
+  "eylem": [
+   {
+    "at": "B07@ateşe",
+    "ne": "Platon ruloları mangala bırakır; alev yükselir (renk tek sıcak nokta)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Alev küçük ve mangalda",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P015": {
+  "at": "B08",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Savaşın sonu: uzun surların taşları sökülür; kent sönük",
+  "eylem": [
+   {
+    "at": "B08@otuz",
+    "ne": "basamakta oturan otuz kişilik kurul belirir (yarım daire, sırasız)"
+   },
+   {
+    "at": "B08@akrabaları",
+    "ne": "kuruldan iki figür hafifçe aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Otuz figür sıra değil, yarım daire ve farklı pozlar",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P016": {
+  "at": "B09",
+  "set": "CARSI",
+  "olcek": "orta",
+  "ne": "Tholos (yuvarlak yapı) önünde beş adam; görevli bir yönü gösterir",
+  "eylem": [
+   {
+    "at": "B09@Dördü",
+    "ne": "dördü bir yöne yürür"
+   },
+   {
+    "at": "B09@evine",
+    "ne": "Sokrates ters yöne, tek başına yürür (araclar/hareket)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "İşaret eden kol bükük; selam okunmasın",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P017": {
+  "at": "B10",
+  "set": "ATINA",
+  "olcek": "orta-yakın",
+  "ne": "Pnyx: halk yeniden toplanır; gökyüzü açılır",
+  "eylem": [
+   {
+    "at": "B10@mahkemeye",
+    "ne": "bir görevli Sokrates'in kapısına gelir, elinde çağrı (yazısız)"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P018": {
+  "at": "C01",
+  "set": "MAHKEME",
+  "olcek": "geniş",
+  "ne": "Halk mahkemesi: basamaklarda yüzlerce yargıç, ortada kürsü; kamera yaklaşır",
+  "eylem": [
+   {
+    "at": "C01@mahkemeye",
+    "ne": "kalabalık susar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "MÖ 399",
+  "hassasiyet": "Yargıçlar düzensiz, farklı pozlar; namaz safı okunmasın",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P019": {
+  "at": "C02",
+  "set": "MAHKEME",
+  "olcek": "orta",
+  "ne": "Suçlayan konuşur; yargıçlar başlarını çevirir",
+  "eylem": [
+   {
+    "at": "C02@tanrıları",
+    "ne": "suçlayanın eli göğe değil kürsüye"
+   },
+   {
+    "at": "C02@gençleri",
+    "ne": "bakışlar gençlere döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P020": {
+  "at": "C03",
+  "set": "MAHKEME",
+  "olcek": "ters açı",
+  "ne": "Dinleyenler arasında genç Platon",
+  "eylem": [
+   {
+    "at": "C03@Platon",
+    "ne": "Platon öne eğilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P021": {
+  "at": "C04",
+  "set": "MAHKEME",
+  "olcek": "orta",
+  "ne": "Sokrates kürsüde konuşur",
+  "eylem": [
+   {
+    "at": "C04@Aristophanes",
+    "ne": "geçiş: komedi sahnesi"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P022": {
+  "at": "C04@Aristophanes",
+  "set": "AKADEMI",
+  "olcek": "geniş",
+  "ne": "Tiyatro sahnesi (kırmızı figür): sepette havada asılı, maskeli bir 'Sokrates'; seyirciler güler",
+  "eylem": [
+   {
+    "at": "C04@havada",
+    "ne": "sepet sallanır"
+   },
+   {
+    "at": "C04@saçma",
+    "ne": "seyirciler el çırpar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Komedi maskesi karikatür sınırında; sepet ip darağacı okunmasın (ip kıvrımlı, vinç yok)",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P023": {
+  "at": "C05",
+  "set": "MAHKEME",
+  "olcek": "yakın",
+  "ne": "Yaşlı bir yargıç: gülümser, hatırlar",
+  "eylem": [
+   {
+    "at": "C05@çocukken",
+    "ne": "bakışı aşağı kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P024": {
+  "at": "C06",
+  "set": "MAHKEME",
+  "olcek": "orta",
+  "ne": "Başka bir sanık çocuklarını öne iter, yalvarır (geçmişten bir sahne)",
+  "eylem": [
+   {
+    "at": "C06@Evde",
+    "ne": "geçiş: ev"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P025": {
+  "at": "C06@Evde",
+  "set": "EV",
+  "olcek": "geniş",
+  "ne": "Ev: Ksanthippe ve üç oğul (biri neredeyse yetişkin, ikisi çocuk); kapı aralık",
+  "eylem": [
+   {
+    "at": "C06@getirmedi",
+    "ne": "kesme: mahkemede Sokrates yalnız"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kucağında çocuklu kadın: başın çevresinde yuvarlak motif yok (Meryem ikonası okunmasın)",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P026": {
+  "at": "C07",
+  "set": "MAHKEME",
+  "olcek": "yakın",
+  "ne": "Sokrates yargıçlara konuşur (profil)",
+  "eylem": [
+   {
+    "at": "C07@felsefeyi",
+    "ne": "eli açık, avuç yukarı"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P027": {
+  "at": "C08",
+  "set": "MAHKEME",
+  "olcek": "geniş",
+  "ne": "Sokrates kürsüde, karşısında basamaklar dolusu yargıç; tek başına",
+  "eylem": [
+   {
+    "at": "C08@tanrıya",
+    "ne": "gökten tek ışık şeridi (tanrı figürle çizilmez)"
+   },
+   {
+    "at": "C08@Nefes",
+    "ne": "kamera Sokrates'e yaklaşır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Işık şeridi başın çevresinde hale olmasın",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P028": {
+  "at": "C09",
+  "set": "MAHKEME",
+  "olcek": "ayrıntı",
+  "ne": "Oy taşları iki kaba düşer; biri doluyor",
+  "eylem": [
+   {
+    "at": "C09@Suçlu",
+    "ne": "son taş düşer"
+   },
+   {
+    "at": "C09@otuz",
+    "ne": "küçük bir taş öbeği öbür kaba kayar ve geri döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P029": {
+  "at": "C10",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Simgesel: kent kapıları; yolda yaşlı bir adam (canlandırma)",
+  "eylem": [
+   {
+    "at": "C10@kovulurum",
+    "ne": "kapılar birer birer kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P030": {
+  "at": "C11",
+  "set": "MAHKEME",
+  "olcek": "yakın",
+  "ne": "Sokrates başını kaldırır",
+  "eylem": [
+   {
+    "at": "C11@Delfi",
+    "ne": "arka planda uzak bir tapınağın ışığı"
+   },
+   {
+    "at": "C11@Sorgulanmamış",
+    "ne": "ışık söner, Sokrates yargıçlara döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P031": {
+  "at": "C12",
+  "set": "MAHKEME",
+  "olcek": "orta",
+  "ne": "İki kefil ayağa kalkar: yaşlı Kriton ve genç Platon",
+  "eylem": [
+   {
+    "at": "C12@Kriton",
+    "ne": "Kriton kalkar"
+   },
+   {
+    "at": "C12@Platon",
+    "ne": "Platon kalkar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P032": {
+  "at": "C13",
+  "set": "MAHKEME",
+  "olcek": "ayrıntı",
+  "ne": "Oy kapları yeniden: taşlar tek kaba",
+  "eylem": [
+   {
+    "at": "C13@ölümü",
+    "ne": "kap dolar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P033": {
+  "at": "C14",
+  "set": "MAHKEME",
+  "olcek": "orta",
+  "ne": "Sokrates yargıçlara son sözünü söyler; ön planda gençlerin başları",
+  "eylem": [
+   {
+    "at": "C14@çoğalacak",
+    "ne": "kalabalıktan gençler başını kaldırır"
+   },
+   {
+    "at": "C14@sert",
+    "ne": "kamera genç Platon'a"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P034": {
+  "at": "D01",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Pire limanı: kıçı çelenkli kutsal gemi açılır",
+  "eylem": [
+   {
+    "at": "D01@sefer",
+    "ne": "yelken dolar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P035": {
+  "at": "D02",
+  "set": "ATINA",
+  "olcek": "ayrıntı",
+  "ne": "Ufukta gemi; rüzgâr ters, dalgalar",
+  "eylem": [
+   {
+    "at": "D02@ters",
+    "ne": "yelken boşalır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P036": {
+  "at": "D03",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Hücre: Sokrates oturur, ayak bileğinde belirsiz bir halka",
+  "eylem": [
+   {
+    "at": "D03@bekledi",
+    "ne": "pencereden ışık kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Zincir belirsiz; pranga yakın planı yok",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P037": {
+  "at": "D04",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates balmumu tableti dizine koyar; tablet arkadan görünür, yazı görünmez",
+  "eylem": [
+   {
+    "at": "D04@şiir",
+    "ne": "kalem tablete değer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Sokrates'in sahnesinde okunur yazı yok",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P038": {
+  "at": "D05",
+  "set": "RUYA",
+  "olcek": "geniş",
+  "ne": "Rüya: siyah sır üstünde bir lir ve ışık; uyuyan Sokrates'in silueti",
+  "eylem": [
+   {
+    "at": "D05@müzik",
+    "ne": "lirin telleri titrer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Tanrı figür değil ışık",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P039": {
+  "at": "D06",
+  "set": "RUYA",
+  "olcek": "orta",
+  "ne": "Duvarda Ezop hayvanları belirir: tilki, karga; bir yanda Apollon'un lir motifi",
+  "eylem": [
+   {
+    "at": "D06@Apollon",
+    "ne": "lir belirir"
+   },
+   {
+    "at": "D06@Ezop",
+    "ne": "tilki ve karga"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P040": {
+  "at": "D07",
+  "set": "HUCRE",
+  "olcek": "ayrıntı",
+  "ne": "Tablet: balmumu güneşte yumuşar, iz silinir",
+  "eylem": [
+   {
+    "at": "D07@şüpheli",
+    "ne": "tablet boşalır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P041": {
+  "at": "D08",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Şafak öncesi: gardiyan kapıyı açar, Kriton girer",
+  "eylem": [
+   {
+    "at": "D08@iyilik",
+    "ne": "gardiyan başını eğip geri çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P042": {
+  "at": "D09",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Kapı B planı: Sokrates yana dönük uyur, örtü göğsünde, bir kol dışarıda, göğüs nefesle iner kalkar; Kriton taburede, elleri dizinde (merkez notu 3: E24'teki örtüden ayrışır)",
+  "eylem": [
+   {
+    "at": "D09@kıyamadı",
+    "ne": "Kriton elini uzatır, geri çeker"
+   },
+   {
+    "at": "D09@bekledi",
+    "ne": "pencere ağarır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Uyku mu ölüm mü: örtü göğüste, kol dışarıda, nefes",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P043": {
+  "at": "D10",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Kriton'un yüzü: endişe",
+  "eylem": [
+   {
+    "at": "D10@Sokrates",
+    "ne": "Sokrates uyanmış, sakin (yakına kesme yok; Kriton'un yüzünden Sokrates'e yatay kayma)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P044": {
+  "at": "D11",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Kaçış yolu: dağlar arasından kuzeye giden yol; bir kese para (ayrıntı aynı planda büyür)",
+  "eylem": [
+   {
+    "at": "D11@Para",
+    "ne": "kese parlar"
+   },
+   {
+    "at": "D11@Tesalya",
+    "ne": "yol aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P045": {
+  "at": "D12",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Kriton ayağa kalkar, kapıyı gösterir",
+  "eylem": [
+   {
+    "at": "D12@büyütecektin",
+    "ne": "Kriton oturur, başı önde"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P046": {
+  "at": "D13",
+  "set": "RUYA",
+  "olcek": "geniş",
+  "ne": "Kapı aralığında ışık; kapıda uzun gölgeler belirir (yasalar: figür değil gölge)",
+  "eylem": [
+   {
+    "at": "D13@yasaları",
+    "ne": "gölgeler büyür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Gölgeler kanatsız, yüzsüz ama melek/hayalet değil: sütun ve insan karışımı",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P047": {
+  "at": "D14",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates kapıya bakar",
+  "eylem": [
+   {
+    "at": "D14@şehir",
+    "ne": "gözleri kısılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P048": {
+  "at": "D15",
+  "set": "RUYA",
+  "olcek": "orta",
+  "ne": "Duvarda gölgeler mahkeme sahnesini oynar: kürsü ve sürgün yolu",
+  "eylem": [
+   {
+    "at": "D15@Seçmedin",
+    "ne": "sürgün yolu silinir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P049": {
+  "at": "D16",
+  "set": "RUYA",
+  "olcek": "ayrıntı",
+  "ne": "Kapı aralığındaki ışık daralır",
+  "eylem": [
+   {
+    "at": "D16@insanlar",
+    "ne": "ışık tek çizgiye iner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P050": {
+  "at": "D17",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates Kriton'a döner",
+  "eylem": [
+   {
+    "at": "D17@duyamıyorum",
+    "ne": "gözlerini kapar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P051": {
+  "at": "D18",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Kriton başı önde; Sokrates yerinde oturur (B02'deki komutanın duruşunun aynası)",
+  "eylem": [
+   {
+    "at": "D18@kaçmadı",
+    "ne": "kapı yavaşça kapanır"
+   },
+   {
+    "at": "D18@yerinde",
+    "ne": "kamera durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P052": {
+  "at": "D19",
+  "set": "CARSI",
+  "olcek": "orta",
+  "ne": "Ayna kompozisyon: solda çarşıda Otuzlar'a sırtını dönen Sokrates, sağda hücrede oturan Sokrates (iki kare yan yana, tek plan)",
+  "eylem": [
+   {
+    "at": "D19@boyun",
+    "ne": "sol yarı söner"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P053": {
+  "at": "E01",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Gece hapishane; kapı aralığında ışık",
+  "eylem": [
+   {
+    "at": "E01@son",
+    "ne": "ışık titrer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P054": {
+  "at": "E02",
+  "set": "ATINA",
+  "olcek": "orta",
+  "ne": "Limana giren gemi; sabah hapishane kapısında öğrenciler",
+  "eylem": [
+   {
+    "at": "E02@Ertesi",
+    "ne": "geçiş aynı planda: kapıdaki öğrenciler"
+   },
+   {
+    "at": "E02@Platon",
+    "ne": "öğrencilerin arasında bir boşluk"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P055": {
+  "at": "E03",
+  "set": "HUCRE",
+  "olcek": "orta-yakın",
+  "ne": "İçeride Ksanthippe, kucağında küçük oğul, Sokrates'in yanında",
+  "eylem": [
+   {
+    "at": "E03@oturuyordu",
+    "ne": "Ksanthippe başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Hale ve yuvarlak motif yok",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P056": {
+  "at": "E04",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Ksanthippe haykırır (profil, ağız açık)",
+  "eylem": [
+   {
+    "at": "E04@son",
+    "ne": "eli göğsüne"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P057": {
+  "at": "E05",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Sokrates Kriton'a bakar; Kriton'un adamları Ksanthippe'yi götürür, göğsünü döver",
+  "eylem": [
+   {
+    "at": "E05@götürdü",
+    "ne": "kapı kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Dövme jesti kol bükük, kendine zarar okunmasın",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P058": {
+  "at": "E06",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Öğrenciler hücrede dağınık oturur, gün ışığı kayar (zaman geçer)",
+  "eylem": [
+   {
+    "at": "E06@ruha",
+    "ne": "ışık turuncuya döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Halka hâlinde diz çökmüş dizi yok",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P059": {
+  "at": "E07",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Kriton sorar",
+  "eylem": [
+   {
+    "at": "E07@isteğin",
+    "ne": "Kriton öne eğilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P060": {
+  "at": "E08",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates cevap verir",
+  "eylem": [
+   {
+    "at": "E08@yolu",
+    "ne": "eli kapıyı değil öğrencileri gösterir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P061": {
+  "at": "E09",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Sokrates güler",
+  "eylem": [
+   {
+    "at": "E09@kaçmayayım",
+    "ne": "omuzları sarsılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P062": {
+  "at": "E10",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Sokrates kendi göğsüne dokunur",
+  "eylem": [
+   {
+    "at": "E10@cesedi",
+    "ne": "geçiş aynı planda: boş yatak"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P063": {
+  "at": "E11",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Öğrenciler dinler; konuşan Sokrates (kurye'nin yorumu)",
+  "eylem": [
+   {
+    "at": "E11@konuşması",
+    "ne": "kamera öğrencilerin yüzlerine kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P064": {
+  "at": "E12",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Çocuklar ve ailenin kadınları gelir; Sokrates konuşur; giderler",
+  "eylem": [
+   {
+    "at": "E12@gönderdi",
+    "ne": "kapı kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Hale yok",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P065": {
+  "at": "E13",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Kapı A planı: alacakaranlıkta Atina, güneş tepelerde",
+  "eylem": [
+   {
+    "at": "E13@görevlisi",
+    "ne": "hapishane kapısında ışık"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P066": {
+  "at": "E14",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Görevli ağlar, döner, çıkar",
+  "eylem": [
+   {
+    "at": "E14@çıktı",
+    "ne": "kapı aralığı"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P067": {
+  "at": "E15",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Kriton pencereyi gösterir: tepelerde güneş",
+  "eylem": [
+   {
+    "at": "E15@acele",
+    "ne": "Kriton'un eli iner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P068": {
+  "at": "E16",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Sokrates başını iki yana sallar",
+  "eylem": [
+   {
+    "at": "E16@gülünç",
+    "ne": "ellerini dizine koyar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P069": {
+  "at": "E17",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "BEDEL: bir adam elinde kâseyle girer",
+  "eylem": [
+   {
+    "at": "E17@zehir",
+    "ne": "kâse tek sıcak nokta"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P070": {
+  "at": "E18",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Kapı C planı: Sokrates kâseyi alır; kâse derin, iç yüzü görünür (merkez notu 1); kol tek kontur (notu 2)",
+  "eylem": [
+   {
+    "at": "E18@Titremedi",
+    "ne": "el sabit"
+   },
+   {
+    "at": "E18@baktı",
+    "ne": "göz adama"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kutsal kâse/kupa/tava okunmasın; kol manken gibi parçalı olmasın",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P071": {
+  "at": "E19",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Arkadan: Sokrates kâseyi kaldırır ve içer (siluet; dudağa yakın plan yok)",
+  "eylem": [
+   {
+    "at": "E19@içti",
+    "ne": "kâse iner, boş"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Symposion okunmasın: tek figür, arkadan, kâse sade",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P072": {
+  "at": "E20",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Öğrenciler ağlar; Kriton kalkıp çıkar; biri yüzünü örter",
+  "eylem": [
+   {
+    "at": "E20@Kriton",
+    "ne": "Kriton kapıya"
+   },
+   {
+    "at": "E20@ağlamaya",
+    "ne": "bir öğrenci başını eğer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P073": {
+  "at": "E21",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Sokrates azarlar; öğrenciler susar",
+  "eylem": [
+   {
+    "at": "E21@sustular",
+    "ne": "herkes başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P074": {
+  "at": "E22",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Sokrates hücrede yürür, sonra uzanır",
+  "eylem": [
+   {
+    "at": "E22@uzandı",
+    "ne": "yatağa uzanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P075": {
+  "at": "E23",
+  "set": "HUCRE",
+  "olcek": "ayrıntı",
+  "ne": "Zehri veren adamın eli Sokrates'in ayağına",
+  "eylem": [
+   {
+    "at": "E23@Hissetmiyordu",
+    "ne": "el çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yalnız ayak ve el; gerçekçi ayrıntı yok",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P076": {
+  "at": "E24",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Yatakta Sokrates; örtü yüzüne çekili (himation, kıvrımlı, renkli; D09'dan ayrışır)",
+  "eylem": [
+   {
+    "at": "E24@örtülmüştü",
+    "ne": "ışık soğur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kefen okunmasın: himation kıvrımlı, kenarı renkli",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P077": {
+  "at": "E25",
+  "set": "HUCRE",
+  "olcek": "yakın",
+  "ne": "Örtü açılır; son söz (profil)",
+  "eylem": [
+   {
+    "at": "E25@horoz",
+    "ne": "dudaklar kıpırdar"
+   },
+   {
+    "at": "E25@unutma",
+    "ne": "baş yastığa döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P078": {
+  "at": "E26",
+  "set": "HUCRE",
+  "olcek": "orta",
+  "ne": "Kriton eğilir, sorar; cevap yok",
+  "eylem": [
+   {
+    "at": "E26@gelmedi",
+    "ne": "sessizlik"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P079": {
+  "at": "E27",
+  "set": "HUCRE",
+  "olcek": "ayrıntı",
+  "ne": "Kriton'un eli: gözleri kapar (yüz kadrajın dışında)",
+  "eylem": [
+   {
+    "at": "E27@kapadı",
+    "ne": "el iner"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.7,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P080": {
+  "at": "E28",
+  "set": "ATINA",
+  "olcek": "orta",
+  "ne": "Asklepios tapınağı önünde bir horoz (vazo motifi); tanrı figürü yok",
+  "eylem": [
+   {
+    "at": "E28@tartışılıyor",
+    "ne": "horoz kanat çırpar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P081": {
+  "at": "E29",
+  "set": "HUCRE",
+  "olcek": "geniş",
+  "ne": "Hücre kararır; öğrenciler kapıda",
+  "eylem": [
+   {
+    "at": "E29@adili",
+    "ne": "son ışık söner"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.7,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P082": {
+  "at": "F01",
+  "set": "PLATON",
+  "olcek": "orta",
+  "ne": "Kapı D planı: Platon rulo dizlerinde yazar (kırmızı figür)",
+  "eylem": [
+   {
+    "at": "F01@anlattırır",
+    "ne": "kalem satır sonuna"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P083": {
+  "at": "F02",
+  "set": "PLATON",
+  "olcek": "yakın",
+  "ne": "Rulo ve el; 'hastaydı' sözcüğünde plan içinde beyaz zemine geçiş (sır kazınır)",
+  "eylem": [
+   {
+    "at": "F02@mahkemede",
+    "ne": "rulo üstünde iki satır parlar"
+   },
+   {
+    "at": "F02@hastaydı",
+    "ne": "GEÇİŞ: kırmızı figür → beyaz zeminli lekythos"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P084": {
+  "at": "F03",
+  "set": "PLATON",
+  "olcek": "ayrıntı",
+  "ne": "Rulodaki 'ΟΙΜΑΙ' (sanırım) sözcüğü; kalem havada durur",
+  "eylem": [
+   {
+    "at": "F03@susar",
+    "ne": "kalem iner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P085": {
+  "at": "F04",
+  "set": "AKADEMI",
+  "olcek": "geniş",
+  "ne": "Platon Atina'dan yolla çıkar (beyaz zemin; araclar/hareket)",
+  "eylem": [
+   {
+    "at": "F04@ayrıldı",
+    "ne": "kent arkada kalır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P086": {
+  "at": "F05",
+  "set": "AKADEMI",
+  "olcek": "orta",
+  "ne": "Boş bir kürsü (Pnyx); Platon önünden geçer, durmaz",
+  "eylem": [
+   {
+    "at": "F05@söndüğünü",
+    "ne": "kürsünün gölgesi uzar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P087": {
+  "at": "F06",
+  "set": "AKADEMI",
+  "olcek": "geniş",
+  "ne": "Akademi korusu: zeytin ağaçları, öğrenciler; sepetlerde rulolar",
+  "eylem": [
+   {
+    "at": "F06@Akademi",
+    "ne": "öğrenciler oturur"
+   },
+   {
+    "at": "F06@yazdı",
+    "ne": "rulolar çoğalır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P088": {
+  "at": "F07",
+  "set": "AKADEMI",
+  "olcek": "orta",
+  "ne": "Rulodan Sokrates figürü yazı satırlarından yeniden çizilir (kural: yazı Platon'un elinden)",
+  "eylem": [
+   {
+    "at": "F07@Sokrates",
+    "ne": "figür tamamlanır"
+   },
+   {
+    "at": "F07@devam",
+    "ne": "figür konuşur gibi el açar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P089": {
+  "at": "F08",
+  "set": "AKADEMI",
+  "olcek": "geniş",
+  "ne": "İki tanık yan yana: solda tiyatroda sepetteki gülünç Sokrates, sağda rulodaki bilge Sokrates",
+  "eylem": [
+   {
+    "at": "F08@Aristophanes",
+    "ne": "sol yarı aydınlanır"
+   },
+   {
+    "at": "F08@bilge",
+    "ne": "sağ yarı aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P090": {
+  "at": "F09",
+  "set": "AKADEMI",
+  "olcek": "ayrıntı",
+  "ne": "Bir mektup rulosu; bir satır parlar (künye: İkinci Mektup 314c, sahteliği tartışmalı)",
+  "eylem": [
+   {
+    "at": "F09@mektup",
+    "ne": "rulo açılır"
+   },
+   {
+    "at": "F09@yoktur",
+    "ne": "satır yazılır gibi belirir"
+   },
+   {
+    "at": "F09@gençleşmiş",
+    "ne": "satır sepya renge döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Platon'a atfedilen İkinci Mektup, 314c",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P091": {
+  "at": "F10",
+  "set": "AKADEMI",
+  "olcek": "orta",
+  "ne": "Ilissos kıyısı: Sokrates konuşur (Phaidros); yanında genç",
+  "eylem": [
+   {
+    "at": "F10@güvenmez",
+    "ne": "eli yazıyı değil ağzını gösterir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P092": {
+  "at": "F11",
+  "set": "AKADEMI",
+  "olcek": "yakın",
+  "ne": "Bir duvar resmindeki figür: soru sorulur, resim susar",
+  "eylem": [
+   {
+    "at": "F11@savunamaz",
+    "ne": "resim solar"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P093": {
+  "at": "F12",
+  "set": "DAVID",
+  "olcek": "geniş",
+  "ne": "David'in tablosunun tamamı",
+  "eylem": [
+   {
+    "at": "F12@orada",
+    "ne": "kamera tablonun soluna kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: J.-L. David, Sokrates'in Ölümü, 1787 (Met)",
+  "hassasiyet": "Çıplak gövde klasik eser; kısa",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P094": {
+  "at": "F13",
+  "set": "DAVID",
+  "olcek": "ayrıntı",
+  "ne": "Ayak ucundaki yaşlı adam; kırmızı ok",
+  "eylem": [
+   {
+    "at": "F13@değildi",
+    "ne": "ok söner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P095": {
+  "at": "F14",
+  "set": "DAVID",
+  "olcek": "yakın",
+  "ne": "Merdivende geri dönüp bakan kadın",
+  "eylem": [
+   {
+    "at": "F14@sabah",
+    "ne": "çevresi aydınlanır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Kalkık el selam okunmasın: kırpma",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P096": {
+  "at": "F15",
+  "set": "AKADEMI",
+  "olcek": "geniş",
+  "ne": "Beyaz zemin: Akademi'den çıkan öğrenciler, ellerinde rulolar, farklı yönlere dağılır (hesap soranlar çoğaldı)",
+  "eylem": [
+   {
+    "at": "F15@çoğaldı",
+    "ne": "figürler çoğalır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Sıra ya da yürüyen dizi namaz safı değil; dağınık",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P097": {
+  "at": "F16",
+  "set": "PLATON",
+  "olcek": "yakın",
+  "ne": "Platon yazar (beyaz zemin); rulodaki Sokrates figürü kalemin altında",
+  "eylem": [
+   {
+    "at": "F16@öğrencinin",
+    "ne": "kalem durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P098": {
+  "at": "F17",
+  "set": "SON",
+  "olcek": "orta",
+  "ne": "Beyaz zemin: yaşlı, değnekli bir filozof (Epiktetos) küçük bir kitapçığı kapatır; arkada boş kâse",
+  "eylem": [
+   {
+    "at": "F17@Kriton",
+    "ne": "kâse belirir"
+   },
+   {
+    "at": "F17@veremezler",
+    "ne": "kitapçık kapanır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P099": {
+  "at": "F18",
+  "set": "SON",
+  "olcek": "geniş",
+  "ne": "Bitiş ekranı: beyaz zemin, sağ üstte boş alanlar; sol altta küçük kâse ve rulo",
+  "eylem": [
+   {
+    "at": "F18@ekranda",
+    "ne": "alanlar açılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P100": {
+  "at": "F19",
+  "set": "SON",
+  "olcek": "ayrıntı",
+  "ne": "Boş rulo; kalem havada (izleyiciye soru)",
+  "eylem": [
+   {
+    "at": "F19@taşıyacak",
+    "ne": "kalem ruloya yaklaşır, değmez"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ }
+}
