@@ -92,3 +92,19 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 - Gemini özeti kaynak değil bir okuma; her iddia kaynakta sınandı.
 - F10: görüntüde kesik ya da kan yok; buhar ve el.
 - Sonuç: okuma tutuyor, değişiklik yok.
+
+## K4 Teslim (2 Aralık 2026)
+- **Gövde:** 73 plan, üç set sahibi (`lib/sahne/RAPOR_SAHIP-1..3.md`), hat raporu `lib/sahne/HAT_RAPORU.md`. Her eylem gerçek zaman çizelgesindeki sözcüğe bağlı; kare süresi mb=4'te ≤ 1,2 sn; alt bant temiz.
+- **Başkanın taramaları:** iki tam film kurgu özeti + tam boy karede ~25 plan. Yakalanıp düzeltilen: P023 darağacı (iple sarkan fener), P057/P056 Paulina ceset ve bilek yakın planı, P003/P047–P050 yüzüstü yaslanma (Roma ziyafet duruşu), P009 boyuna yakın el, P040 kalabalık sırası, P045 ışın gibi sorguç, P038–P039 düz kol ve yakada el.
+- **Fable izleyici okuması** (`fable/son_okuma/`, doğrulama `fable/son_okuma_dogrulama.md`): üç izleyicinin ortak düşüşü 6:59–7:33 (ölümden sonra üç durgun plan) ve 4:31 (P043 tek plan, zehir denemesi görüntüsüz). Engelleyici: P001/P009 çocuk yetişkinin dizleri arasında, yüzler yakın: düzeltildi (çocuk bir adım ötede, ikisi tablete dönük). 11 bulgunun 10'u kabul ve düzeltildi (hepsi yalnız görüntüyle); 1'i ("ses gerekir") ret, Fable da bırakılmasını önerdi. Ölüm gecesi temiz bulundu.
+- **Teslim dosyası** (`teslim/`, depo dışı): `seneca-kimdir.mp4` 8:40,8, 353 MiB, 1920×1080 30 fps, H.264 CRF 18, BT.709 etiketleri, AAC 256k `tur`; **−14,8 LUFS, gerçek tepe −1,7 dBTP** (ilk kodlamada AAC tepeyi −0,9'a çıkardı, ses 0,6 dB indirildi); `-xerror` çözülme temiz. İlk kare: derslik (kapak A'nın vaadi). "Ekranda" 501,7 sn (son 20 sn içinde; bitiş ekranı 8:20,8). Son karede orta-sağ ve üst boş. Telefon kopyası `seneca-telefon.mp4` 42 MiB (H.265 CRF 30).
+- **Ses:** `audio/` müzik + efekt + miks; müzik 519/520 sn duyulur, ölüm gecesi ~15 dB alçak, son soru temiz (`audio/olcum.txt`, `audio/NOTLAR.md`).
+- **Kapak test seti:** `kapak/A.jpg`, `kapak/B.jpg` (1280×720, < 200 KB), `kapak/test_*.jpg`, `kapak/odak_*.png`. Rozet bölgesi boş. Rakip akış ("seneca"): A 40, B 36 birim en yakın rakibe (ayrışıyor); parlaklık 31 ve 38 / rakip medyanı 25–27.
+- **Yayın paketi:** `yayin.md` (oynatma listesini 10 Aralık'tan önce açma adımı dahil), `youtube.md`, `seneca.tr.srt`.
+- **Dersler:** `geriye_bakis.md`.
+
+### Merkeze not edilecekler (ortak dosyalar)
+- `kanal/HASSASIYET.md` adayı: yetişkin–çocuk fiziksel yakınlığı (dizler arası, yüz yakınlığı, boyuna yakın el); iple sarkan fener/kıvrık direk = darağacı; yaslanan figür yüzüstü = ceset; bilek yakın planı = yöntem.
+- `SEN`/seri motoruna (Marcus için): Roma ziyafet duruşu, yaşlı/genç figür görünümleri; set sahiplerinin yerel kopyaları `lib/sahne/s1/sofra.js`, `s3/sofra.js`.
+- Depo geçmişi: `vo/adresler.tsv` (süreli imzalı adresler, geçersiz) ve `.parts_animatik/` (39 MB) birer commit'te kaldı; birleştirmede ayıklanabilir.
+- `analiz/tahminler.md`: SE1–SE3. Bitiş ekranı: oynatma listesi + Epiktetos, 22 Aralık'ta Marcus.

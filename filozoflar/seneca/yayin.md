@@ -12,8 +12,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/seneca-kimdir.mp4` | **YouTube'a yüklenecek dosya** (8:40,8). 1920×1080, 30 fps, H.264, AAC, Türkçe ses etiketi, BT.709; miks −14,2 LUFS, tepe −1,5 dBTP (ölçümler RAPOR K4) |
-| `teslim/seneca-telefon.mp4` | Telefonda izlemek için küçük kopya (H.265). Müziği telefon hoparlöründe bir kez dinle |
+| `teslim/seneca-kimdir.mp4` | **YouTube'a yüklenecek dosya** (8:40,8; 353 MiB). 1920×1080, 30 fps, H.264 CRF 18 (5,4 Mbps), AAC 256k, Türkçe ses etiketi, BT.709; −14,8 LUFS, gerçek tepe −1,7 dBTP; çözülme denetimi temiz |
+| `teslim/seneca-telefon.mp4` | Telefonda izlemek için küçük kopya (42 MiB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "ZORBAYI O YETİŞTİRDİ" (vurgu ZORBAYI, altın: gölgedeki defne tacı). Biçim: dönüşüm anı. Vaat filmde 0:00–0:08 (derslik, çocuğun gölgesi taçlı imparatora büyür) |
 | `kapak/B.jpg` | Kapak B, "YOKSULLUĞU ÖĞÜTLEDİ" (vurgu YOKSULLUĞU, kehribar: Seneca'nın masası). Biçim: sıradan nesne, büyük sayı (beş yüz masa, Cassius Dio 61.10). Vaat filmde ~0:10 (A02) ve 2:49 (masalar) |
 | `seneca.tr.srt` | Türkçe altyazı |
