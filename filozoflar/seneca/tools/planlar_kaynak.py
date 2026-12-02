@@ -58,7 +58,7 @@ P = [
  ('C03', 'SARAY', 'orta', "Genç imparator bir aynaya bakar (bronz ayna); arkasında hoca", [('C03@hakemi', "imparator kılıcın kabzasına dokunur"), ('C03@kınında', "kılıç kında kalır; el çekilir")], CUT, "", "Kılıç kalkmaz"),
  ('C04', 'SON', 'geniş', "Fresk duvarında uzak bir panel: tahtta oturan bir filozofun gölgesi (Marcus ekimi)", [('C04@Marcus', "panel bir an aydınlanır, söner")], CUT, "", "Taç ve ışık hale olmasın"),
  ('C05', 'SARAY', 'ayrıntı', "Gece denizde bir geminin feneri (annenin ölümü: yalnız fener)", [('C05@annesini', "geminin feneri söner")], CUT, "", "Cinayet gösterilmez; tek cümle, uzak plan"),
- ('C06', 'TABLET', 'ayrıntı', "Senatoya giden mektup: kalem hızlı yazar, mühür basılır", [('C06@mektup', "mühür mumda"), ('C06@talihiymiş', "mektup katlanır")], CUT, "", "Mühür kırmızısı kan okunmasın: koyu kahve"),
+ ('C06', 'TABLET', 'yakın', "Senatoya giden mektup: kalem hızlı yazar, mühür basılır", [('C06@mektup', "mühür mumda"), ('C06@talihiymiş', "mektup katlanır")], CUT, "", "Mühür kırmızısı kan okunmasın: koyu kahve"),
  ('C07', 'SARAY', 'orta', "Senato: senatörler mektubu dinler; başlar Seneca'ya döner", [('C07@kınanan', "Neron'un tahtı boş görünür"), ('C07@yazan', "bütün başlar Seneca'ya döner")], CUT, "", "Senatörler sırasız"),
  # ── D · Servet ──
  ('D01', 'SERVET', 'geniş', "Bahçe terasları, kır evleri; kamera yukarıdan kayar", [('D01@bahçeler', "çeşmeler akar"), ('D01@paralar', "terasların ardında gemiler ve keseler")], CUT, "", ""),

@@ -41,7 +41,7 @@
 | P021 | 2:30.6 | SAHİP-1 | SARAY | orta | Genç imparator bir aynaya bakar (bronz ayna); arkasında hoca | C03@hakemi: imparator kılıcın kabzasına dokunur; C03@kınında: kılıç kında kalır; el çekilir | Kılıç kalkmaz |
 | P022 | 2:39.3 | SAHİP-1 | SON | geniş | Fresk duvarında uzak bir panel: tahtta oturan bir filozofun gölgesi (Marcus ekimi) | C04@Marcus: panel bir an aydınlanır, söner | Taç ve ışık hale olmasın |
 | P023 | 2:46.7 | SAHİP-1 | SARAY | ayrıntı | Gece denizde bir geminin feneri (annenin ölümü: yalnız fener) | C05@annesini: geminin feneri söner | Cinayet gösterilmez; tek cümle, uzak plan |
-| P024 | 2:50.9 | SAHİP-1 | TABLET | ayrıntı | Senatoya giden mektup: kalem hızlı yazar, mühür basılır | C06@mektup: mühür mumda; C06@talihiymiş: mektup katlanır | Mühür kırmızısı kan okunmasın: koyu kahve |
+| P024 | 2:50.9 | SAHİP-1 | TABLET | yakın | Senatoya giden mektup: kalem hızlı yazar, mühür basılır | C06@mektup: mühür mumda; C06@talihiymiş: mektup katlanır | Mühür kırmızısı kan okunmasın: koyu kahve |
 | P025 | 2:59.8 | SAHİP-1 | SARAY | orta | Senato: senatörler mektubu dinler; başlar Seneca'ya döner | C07@kınanan: Neron'un tahtı boş görünür; C07@yazan: bütün başlar Seneca'ya döner | Senatörler sırasız |
 | P026 | 3:08.4 | SAHİP-2 | SERVET | geniş | Bahçe terasları, kır evleri; kamera yukarıdan kayar | D01@bahçeler: çeşmeler akar; D01@paralar: terasların ardında gemiler ve keseler |  |
 | P027 | 3:17.6 | SAHİP-2 | SERVET | orta | Mahkemede yaşlı sanık senatör, yüzü öfkeli; çevresi dinler | D02@felsefeyle: senatör parmağıyla uzağı gösterir (bükük kol); D02@sestertius: dinleyenler fısıldaşır | Masa + karşılıklı iki figür + tepeden ışık (sorgu odası) yok |

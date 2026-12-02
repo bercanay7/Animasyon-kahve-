@@ -510,7 +510,7 @@
  "P024": {
   "at": "C06",
   "set": "TABLET",
-  "olcek": "ayrıntı",
+  "olcek": "yakın",
   "ne": "Senatoya giden mektup: kalem hızlı yazar, mühür basılır",
   "eylem": [
    {
