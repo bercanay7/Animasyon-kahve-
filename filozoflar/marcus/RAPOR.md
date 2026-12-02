@@ -102,3 +102,8 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
   5. Klip seslendirmeden sonra A01'in başından (çadır, 'kendine yazıyor') yeniden; mangal E bölümünde.
   6. Odak ısı haritası, rakip akış, kör okuma ve alt bant ölçümü K4'te.
 - **Simge taraması (tam boy, başkan):** selam yok (kollar bükük), hale yok, haç yok, kitap yakma okunmuyor (az sayıda bağlı tomar), saf yok. Yeni simge görülmedi.
+
+### Merkezin K3 notu (2 Aralık): GEÇTİ; tur 3 işlendi
+- **Kapak A ve A2 (zorunlu, karikatür birleşimi):** siluet siyahtan pişmiş toprak koyu kahvesine (#4A2C20), profil Roma büstü gibi düz burun, dudak çıkıntısı yok, sakal kenarı okra, saç kısa bukle kütlesi. Başkan tam boyda baktı: büst okunuyor, karikatür okuması yok; en parlak nokta kandil, rozet bölgesi düz kahve.
+- **Vexillum:** kısa çubuktan sarkan kare kırmızı kumaş, okra saçak; kumaş çubuğu iki uçtan örtüyor, haç ya da ülke bayrağı okunmuyor (başkan tam boyda baktı).
+- **Başkanın kararı (set sahibinin sorusu):** film figürünün dolgusu serinin koyu siluetinde (#2B1E18) kalır: Sokrates ve Seneca'nın film figürleriyle aynı. Kapaktaki büyük baş bir ton açık (#4A2C20): yakın ölçekte koyu dolgu siyah leke gibi okunuyordu. Kapak filmin üslubundan sapmıyor, aynı figürün yakın ölçekteki tonu; K4'te ilk kareyle yan yana bakılır.

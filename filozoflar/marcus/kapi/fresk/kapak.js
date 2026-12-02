@@ -17,11 +17,12 @@ function kapakYazi(ctx, l1, l2, acc, accWord) {
 // ---- A: "KENDİNE / YAZDI" · siluet içinde sahne: sağda Marcus'un ¾ koyu baş silueti (kıvırcık saç, dolgun sakal);
 // başın içinde açık tonlu çadır, deftere eğilmiş küçük figür ve kandil (vurgu: kandil ışığı). Işık başın içinde, kenarında değil (hale yok).
 // ¾ baş: yüz sola (yazıya) döner; burun yanak çizgisinden az taşar; göz, ağız yok (siluet: bembeyaz göz yok)
+// tur 3: Roma büstü profili: düz burun (alından uca tek çizgi), dudak çıkıntısı YOK (bıyıktan sakala düz iner), sakalın kenarı belirgin
 const HEAD_A = [
-  [1236, 214], [1196, 290], [1176, 352], [1170, 392], [1150, 430], [1128, 470], [1134, 488], [1156, 500],   // alın, kaş, burun ucu
-  [1146, 530], [1136, 580], [1142, 650], [1164, 718], [1204, 778], [1262, 812], [1318, 820],                // bıyık, sakal önü, sakal ucu
-  [1352, 806], [1380, 830], [1372, 900], [1290, 960], [1200, 1010], [1160, 1100],                           // boyun önü, yakın omuz (aşağı, kadraj dışı)
-  [1980, 1100], [1980, 860], [1840, 800], [1720, 760], [1660, 700],                                          // uzak omuz (düz koyu kütle; rozet bölgesinde ayrıntı yok)
+  [1240, 210], [1206, 280], [1190, 350], [1186, 384], [1162, 430], [1138, 474], [1146, 490], [1166, 498],   // alın, kaş, düz burun, burun altı
+  [1164, 524], [1158, 570], [1154, 640], [1168, 714], [1206, 776], [1262, 810], [1318, 818],                // bıyıktan sakala düz; sakal önü, sakal ucu
+  [1352, 806], [1380, 830], [1372, 900], [1290, 960], [1200, 1010], [1160, 1100],                           // boyun önü, yakın omuz
+  [1980, 1100], [1980, 860], [1840, 800], [1720, 760], [1660, 700],                                          // uzak omuz (düz kütle; rozet bölgesinde ayrıntı yok)
   [1640, 610], [1662, 520], [1672, 420], [1650, 310], [1598, 210], [1520, 140], [1420, 108], [1320, 132]      // ense, kafatası
 ];
 // saç ve sakal bukleleri: konturun dışına taşan küçük yuvarlak tümsekler (kıvırcık okunsun; büyük tek yuvarlak baş değil)
@@ -40,6 +41,23 @@ const HEAD_A2 = [
 ];
 const WIN_A = [[1250, 250], [1214, 330], [1206, 420], [1222, 520], [1270, 600], [1360, 640], [1470, 640], [1570, 590], [1616, 500], [1618, 390], [1580, 270], [1500, 196], [1400, 170], [1310, 196]];
 const WIN_A2 = [[1262, 246], [1236, 330], [1236, 430], [1258, 520], [1306, 592], [1394, 626], [1500, 606], [1576, 548], [1606, 456], [1598, 346], [1550, 246], [1462, 192], [1362, 190]];
+const HEAD_COL = '#4A2C20', HEAD_LN = '#B8833F';
+// büst iç çizgileri (okra kazıma): sakalın kenarı (yanaktan çeneye), sakalda kısa kıvrımlar, saç diplerinde kısa bukle virgülleri, boyun çizgisi
+function headLines(ctx, v2) {
+  ctx.save(); ctx.strokeStyle = HEAD_LN; ctx.lineCap = 'round'; ctx.lineWidth = 4.5;
+  // sakalın ön kenarı: bıyıktan yanağa doğru kısa çizgi (yüzü saran kayış/maske değil)
+  const x0 = v2 ? 1196 : 1166;
+  ctx.beginPath(); ctx.moveTo(x0, 522); ctx.quadraticCurveTo(x0 + 26, 560, x0 + 70, 590); ctx.stroke();
+  // sakal bukleleri: sakal alanının tamamına dağınık kısa kıvrımlar
+  ctx.lineWidth = 3.5; const R = rng(7);
+  for (let i = 0; i < 40; i++) { const x = lerp(x0 + 10, 1470, R()), y = lerp(620, 800, R());
+    const inBeard = y > 640 + Math.max(0, x - 1260) * .0 && y < 800 - Math.max(0, x - 1330) * .9 && (x > x0 + 6 + Math.max(0, 700 - y) * .3) && !(y < 660 && x > 1260 && x < 1560);
+    if (!inBeard) continue; ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + 9, y + 10, x + 1, y + 20); ctx.stroke(); }
+  // saç: kısa bukle virgülleri, iki düzensiz sıra (tek dizi taç gibi okunuyordu)
+  for (let i = 0; i < 30; i++) { const a = lerp(-2.7, -.15, R()), rr = lerp(.92, 1.05, R()), x = 1415 + Math.cos(a) * 236 * rr, y = 410 + Math.sin(a) * 268 * rr;
+    const b = R() * 6; ctx.beginPath(); ctx.moveTo(x - 6, y + 2); ctx.quadraticCurveTo(x + Math.cos(b) * 3, y - 9, x + 7, y - 1 + Math.sin(b) * 3); ctx.stroke(); }
+  ctx.restore();
+}
 function kapakA(ctx, yazili, v2) {
   baseView(ctx);
   // duvar: Pompei kırmızısı pano, kısık krem çerçeve, alt bant siyah (rozet bölgesi düz)
@@ -51,9 +69,11 @@ function kapakA(ctx, yazili, v2) {
   brushLine(ctx, [-20, DADO + 7], [1940, DADO + 7], '#8E6A3A', 4, 908);
   const HP = v2 ? HEAD_A2 : HEAD_A, WIN = v2 ? WIN_A2 : WIN_A, n = HP.length;
   ctx.save();
-  ctx.fillStyle = STY_FR.fill; ctx.beginPath(); spline(ctx, HP, true, .6); ctx.fill();
-  if (v2) { curlEdge(ctx, HP, 0, 1, 20, 3); curlEdge(ctx, HP, 26, n - 1, 22, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 22, 5); curlEdge(ctx, HP, 8, 13, 18, 6); }
-  else { curlEdge(ctx, HP, 0, 1, 20, 3); curlEdge(ctx, HP, 27, n - 1, 22, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 22, 5); curlEdge(ctx, HP, 9, 14, 17, 6); }
+  // tur 3: siluet pişmiş toprak koyu kahvesi (siyah değil), iç çizgiler okra; saç kısa bukle kütlesi (küçük, sık tümsek), top/topuz değil
+  ctx.fillStyle = HEAD_COL; ctx.beginPath(); spline(ctx, HP, true, .6); ctx.fill();
+  if (v2) { curlEdge(ctx, HP, 0, 1, 12, 3); curlEdge(ctx, HP, 26, n - 1, 13, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 13, 5); curlEdge(ctx, HP, 8, 13, 11, 6); }
+  else { curlEdge(ctx, HP, 0, 1, 12, 3); curlEdge(ctx, HP, 27, n - 1, 13, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 13, 5); curlEdge(ctx, HP, 9, 14, 11, 6); }
+  headLines(ctx, v2);
   // pencere: başın içinde; kenarı çizgi değil, koyu siluete yumuşak geçiş (tur 2: açık halka kenarı söndü)
   ctx.beginPath(); spline(ctx, WIN, true, .8); ctx.clip();
   ctx.save(); ctx.translate(1415, 440); ctx.scale(.42, .42); ctx.translate(-1100, -620);
@@ -64,7 +84,7 @@ function kapakA(ctx, yazili, v2) {
   marcusDesk(ctx, 0, { write: 1, lines: .8 });
   oilLamp(ctx, 1150, C_FL - 266, 1.25, 0, { br: 1, R: 300 });
   ctx.restore();
-  ctx.filter = `blur(${22 * RS}px)`; ctx.strokeStyle = STY_FR.fill; ctx.lineWidth = 56; ctx.beginPath(); spline(ctx, WIN, true, .8); ctx.stroke(); ctx.filter = 'none';
+  ctx.filter = `blur(${22 * RS}px)`; ctx.strokeStyle = HEAD_COL; ctx.lineWidth = 56; ctx.beginPath(); spline(ctx, WIN, true, .8); ctx.stroke(); ctx.filter = 'none';
   ctx.restore();
   post(ctx, 0, {});
   if (yazili) kapakYazi(ctx, 'KENDİNE', 'YAZDI', LAMP.acc, 'KENDİNE');

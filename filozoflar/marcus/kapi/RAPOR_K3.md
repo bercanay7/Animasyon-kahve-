@@ -172,3 +172,28 @@ Kareler aynı adlarla yeniden üretildi; yeni olarak `kapak_A2_*` eklendi. Klas�
 3. A2'nin ¾ etkisi zayıf: siluette iç ayrıntı olmadan ¾ ancak konturla anlatılabiliyor.
 4. Y'de yumruk büyük boyda biraz "eldiven" gibi duruyor; parmak tümsekleri yalnız alt kenarda.
 5. C1/C2'de sol el rulonun sol ucunu tamamen örtüyor; o uç yalnız elin altında, sağ uç görünüyor.
+
+## Tur 3 (merkezin notu, 2 Aralık)
+Kapak A ve A2 ile ordugâh kareleri (R1–R3) yeniden üretildi. Klip yeniden render edilmedi. Klasör 4,3 MB.
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 (zorunlu) | Kapak A ve A2: neredeyse siyah siluet, kıvırcık yuvarlak saç ve öne çıkan dudak birlikte karikatür birleşimi oluşturuyordu | **Renk:** siluet pişmiş toprak koyu kahvesi (`HEAD_COL #4A2C20`, siyah değil), iç çizgiler okra (`#B8833F`). Pencerenin yumuşak kenarı da aynı tonda. **Profil (A):** Roma büstü gibi; alından burun ucuna tek düz çizgi, burun altı kısa. Bıyıktan sakala kontur düz iniyor, dudak çıkıntısı yok. **Sakal:** bıyıktan yanağa giden kısa okra kenar ve sakal alanına dağınık kısa okra kıvrımlar. İlk denemede sakal kenarı pencerenin altını saran bir U çiziyordu (çene kayışı / maske okuması); kısa çizgiye indirildi. **Saç:** dış kenardaki tümsekler küçüldü (yarıçap 20–22 → 12–13), saç sıkı kısa bir bukle kütlesi oldu, top ya da topuz değil. İçeride okra bukle virgülleri iki düzensiz sırada; tek sıra taç gibi okunuyordu. **A2:** aynı renk ve çizgiler; ¾ kontur korundu. Pencere sahnesi ve yazı değişmedi. |
+| 2 | Ordugâhtaki flama düz kırmızı bayrak gibi okunuyordu | **Roma vexillumu:** direğin tepesinde kısa yatay çubuk (64 px kumaşın içinde 54 px). Kumaş çubuğu iki uçtan örtüyor, çubuğun ucu görünmüyor. Direk çubuğun üstüne çıkmıyor, mızrak ucu yok; artı ya da haç oluşmuyor. **Kumaş:** kare, kırmızı (`#9A3426`), üstte okra kenar, altta okra saçak; kenarları ve alt kenar hafif dalgalı. Üstünde simge yok. |
+
+### Tur 3 ölçümleri ve tarama
+- **Rozet bölgesi (A ve A2):** ortalama 45,3, en çok 48,2, std 0,8. Düz kahve omuz, ayrıntı yok. Önceki koyu tonda ortalama 30 idi.
+- **En parlak %0,5 (yazısız):** x 1322–1538, y 358–503. Yine başın içindeki kandil ve iç sahne.
+- **168 px:** A'da sakallı, sıcak kahve bir büst başı ve içinde ışıklı çadır okunuyor. Bembeyaz göz, çıkık ağız ya da siyah yuvarlak baş yok.
+- **Kapak A ve A2 tam boy:**
+  - Saç bukle virgülleri taç ya da defne gibi dizilmiyor, düzensiz.
+  - Hale yok; ışık pencerenin içinde.
+  - Sakal kenarı maske ya da kayış gibi okunmuyor.
+- **R tam boy (vexillum yakından kırpılarak da bakıldı):**
+  - Haç ya da artı yok.
+  - Düz kırmızı bayrak ya da bilinen bir ülke bayrağı okunmuyor: okra kenarlı, saçaklı, sarkık kumaş.
+  - Küçük boyda direkte asılı "tabela" gibi okunabilir. Kör okumada sorulmalı.
+
+### Tur 3'ten sonra açık kalanlar
+1. A2'nin sol konturundaki kaş ve elmacık tümsekleri büyük boyda hafif dalgalı.
+2. Filmdeki Marcus figürünün dolgusu (`STY_FR.fill #2B1E18`) kapaktaki büstten koyu kaldı. Not "filmdeki figürle aynı dolgu" diyordu; kapakta pişmiş toprak tonu tercih edildi. Film figürü de bu tona çekilsin mi, karar yönetmenin.

@@ -577,13 +577,19 @@ function sceneE(ctx, t) {
 
 // =================== R: Tuna kıyısında ordugâh (geniş). Duvarda çerçeveli fresk panosu; ırmak akar, sancak dalgalanır, duman ===================
 const RP = { x0: 70, y0: 50, x1: 1850, y1: 1000 };
+// tur 3: Roma vexillumu: direğin tepesinde KISA yatay çubuk, ondan sarkan kare kumaş çubuğu iki uçtan da örter (çubuk uçları görünmez);
+// direk çubuğun üstüne çıkmaz (artı / haç oluşmasın). Kumaş kırmızı, okra kenar ve saçak; üstünde simge yok; hafif dalgalı.
 function pennant(ctx, x, y, h, t, col = '#9A3426') {
   ctx.strokeStyle = '#3B2E22'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - h); ctx.stroke();
-  // yatay kiriş YOK (vexillum çapraz çubuğu haç okunur): tepeden yana dalgalanan uzun flama
-  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x, y - h);
-  for (let i = 0; i <= 12; i++) { const u = i / 12; ctx.lineTo(x + u * 120, y - h + Math.sin(t * 4 - u * 5) * 10 * u + u * 10); }
-  for (let i = 12; i >= 0; i--) { const u = i / 12; ctx.lineTo(x + u * 120, y - h + 34 - u * 22 + Math.sin(t * 4 - u * 5) * 10 * u + u * 10); }
-  ctx.closePath(); ctx.fill();
+  const w = 64, top = y - h - 3, hh = 70, wv = u => Math.sin(t * 3 + u * 4) * 4;
+  ctx.strokeStyle = '#3B2E22'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x - w * .42, y - h); ctx.lineTo(x + w * .42, y - h); ctx.stroke(); // kısa çubuk (kumaşın ardında kalır)
+  const L = [], Rr = [];
+  for (let i = 0; i <= 8; i++) { const v = i / 8; L.push([x - w / 2 + wv(v) * v, top + v * hh]); Rr.push([x + w / 2 + wv(v + .5) * v, top + v * hh]); }
+  ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(x - w / 2 - 2, top - 2); ctx.lineTo(x + w / 2 + 2, top - 2); Rr.forEach(p => ctx.lineTo(...p));
+  for (let i = 8; i >= 0; i--) { const u = i / 8, bx = lerp(L[8][0], Rr[8][0], u), by = top + hh + Math.sin(t * 3 + u * 6) * 2; ctx.lineTo(bx, by); }
+  L.slice().reverse().forEach(p => ctx.lineTo(...p)); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = FR.ochre; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - w / 2 + 4, top + 6); ctx.lineTo(x + w / 2 - 4, top + 6); ctx.stroke(); // üst okra kenar
+  ctx.lineWidth = 2; for (let i = 0; i <= 10; i++) { const u = i / 10, bx = lerp(L[8][0], Rr[8][0], u), by = top + hh + Math.sin(t * 3 + u * 6) * 2; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + Math.sin(t * 4 + i) * 1.5, by + 10); ctx.stroke(); } // saçak
 }
 function rTent(ctx, x, y, w, h, shade) { // Roma çadırı (papilio): önden üçgen alın, yan yüzü; açık krem bez
   ctx.fillStyle = mixCol(TN.cD, '#8E7A5A', shade); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + w * .5, y - h); ctx.lineTo(x + w * 1.4, y - h * .92); ctx.lineTo(x + w * 1.55, y); ctx.closePath(); ctx.fill();
