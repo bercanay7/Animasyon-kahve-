@@ -209,7 +209,7 @@
     S1.fresco(ctx, 'S1P14', { top: 160, dado: 800, base: 900, phase: -40, mod: [['red', 480], ['vista', 140], ['ochre', 360], ['vista', 140]] });
     const s = 4.8, sur = ramp(t, tS - .1, tS + .4, E.out3), lean = ramp(t, tS, tZ, E.io2);
     // adam (diz çökmüş, sağ altta; başı eğik)
-    const fK = kneelF(1010, FL, s, 1, 1, { neck: .25, head: .2 + .02 * Math.sin(t * 4), handN: 'open', mouthFlat: true });
+    const fK = kneelF(1010, FL, s, 1, 1, { neck: .25, head: .2 + .02 * Math.sin(t * 4), handN: 'open', mouthFlat: true }, { lk: { himCol: '#B8862E', robeCol: '#3A2E26' } }); // P014'teki zengin adamla aynı giysi
     S1.fig(ctx, fK);
     const shK = S1.jp(ctx, fK); const sh = shK.p(shK.J.shoulder);
     // Epaphroditos: eğilir; eli omza uzanır ve bir karış kala durur

@@ -88,3 +88,30 @@ Taranıp temiz bulunanlar:
 - P021'deki krem toga ile koyu siluet kol yan yana duruyor; yakın planda "beyaz önlük" okunabilir.
 - P022'nin sonunda duvar kararıyor ama tam sönmüyor (çarpma .6). Yönetmen daha koyu isterse `S1.night` değeri artırılır.
 - Ses efekti yok. P003'teki kırılma anı yalnız görüntüyle veriliyor (kapı D'nin 4. açık maddesi).
+
+## Fable düzeltmeleri (izleyici_sentezi D1–D2, mercek_hassasiyet [1], [3])
+| Bulgu | Plan | Düzeltme | Tam boy yeniden bakıldı |
+|---|---|---|---|
+| **[1] engelleyici:** diz çöken adamın yüzü Epaphroditos'un bel hizasında, elleri kasıkta; uygunsuz temas / ayin okunuyor | P014 | Adam 1010 → 960'ta diz çöküyor, Epaphroditos 1220 → 1300'e yarım adım geri çekiliyor (aralarındaki açık zemin ~200 px). Adamın başı öne eğik; `ağlıyor`da elleri kendi yüzüne gidiyor, ötekine uzanmıyor. Epaphroditos `kapanıp`ta tomarı bel altına indiriyor. Adam zengin: okra himation. | evet: 0,3 / 0,55 / 0,95; komşu P013, P016 |
+| Espri görünmüyordu: kese küçük ve kapalıydı | P014 | Kese 2,1 kat büyüdü, çömlek değil çuval biçiminde (büzgülü boyun, ip bağı). `milyon`da ağzından taşan sikkeler yatay sıralı bir tümsek oluyor, yere de iki alçak yığın dökülüyor. Sikkeler düzgün sıralı: göz ve ağız dizilişi yok, **gülen surat okunmuyor**. | evet |
+| Ayakkabıcı ayırt edilemiyordu | P011–P013 | Üç planda değişmeyen açık deri önlük ve göğüs hizasında tutulan büyük açık renkli sandalet (ayak izi biçimi, çapraz kayışlı, ~100 px). İlk denemede sandalet yandan uzun bir yuvarlak taban olarak kalça hizasındaydı ve **fallik okunuyordu**; düzeltildi. | evet |
+| Alıcı ötekilerin aynısıydı | P011 | Boyu %14 uzun, sakallı, mor himationlu. | evet |
+| Efendi ayakkabıcıya bakmıyordu | P013 | `danışıyor`da tomarı dizine indiriyor, ayakkabıcıya doğru eğilip dönüyor. | evet |
+| Kapılar ilk 2 sn'de kapanıyordu; Seneca ~30 px'ti | P020 | Üç kapı sırayla `öldürülüyor`, `Nero` ve `ölüm` sözcüklerinde kapanıyor. Her kapının lentosunda yatan bir toprak kandil var: `birer` / `birer#1`'de parlıyor, kapı kapanınca sönüyor. İlk denemedeki dikme+tabla "T" / haç okunuyordu; yerine yatan kandil kondu. `Seneca`da kamera ×3,5 ile sağdaki yazı masasına kayıyor; yaşlı figür ~280 px boyunda, yazıyor, sonra başını kaldırıyor. Bu yakın kadrajda ulak görünmüyor. | evet |
+| Ölçek çok genişti, "biri" efendiden ayırt edilemiyordu | P023 | Plan genişte açılıyor; `yaklaşıp`tan sonra kamera ×1,42'ye yaklaşıp orta ölçeğe iniyor (figürler ~600 px). "Biri" sakallı, krem togalı (senatörle aynı sınıf). Masa ve tepe ışığı yok. Komşularla ölçek çakışmıyor: P022 orta, P024 yakın; P023 geniş açılıp orta biter. | evet |
+| 6,7 sn boyunca sabit profil | P024 | Yavaş yaklaşma (×0,95 → 1,22). `efendine`de tomarlı el iniyor. `senin`de soldaki kırmızı panoda defne taçlı, tahtta oturan yarı saydam bir gölge beliriyor (Nero'nun kendisi görünmüyor). `efendin#1`de halka parlıyor. | evet |
+| **[3]** Epaphroditos ihbarcının sırtına yapışıktı | P019 | İkisinin arası 27 → 33 birim (~150 px). El ötekinin üst koluna gidiyor ve kol açıkça görünüyor; iki siluet arasında zemin kalıyor. | evet: 0,6 / 0,9 |
+| Süreklilik | P016 | Diz çöken adam P014'teki okra himationla aynı giyiniyor; el bir karış önde duruyor. | evet |
+
+Yeni simge taraması:
+- Haç, T ve fallik biçim düzeltildi (yukarıda).
+- Gülen surat yok.
+- Secde yok: P014'te gövde dik, alın yere değmiyor, eller yerde değil.
+- Temas yok: P014, P016 ve P019'da figürler arasında zemin görünüyor.
+- Gölge Nero'nun yüz hatları belirsiz; oyuncu benzerliği yok.
+
+Kare süreleri (mb=4): düzeltilen planlar 0,23–0,64 sn.
+
+Kurgu özeti yeniden üretildi: `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s1/s1oz/`.
+
+Kör okumada sorulmalı: P014'teki "ellerini yüzüne kapamış ağlayan adam" okunuyor mu, ve kesenin yanındaki sikke yığınları anlaşılıyor mu?

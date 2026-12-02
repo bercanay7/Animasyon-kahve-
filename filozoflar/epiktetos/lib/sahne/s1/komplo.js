@@ -69,7 +69,7 @@
     ctx.fillStyle = '#6A4A2E'; ctx.fillRect(1700 + DX, 712, 46, 6); ctx.fillRect(1704 + DX, 718, 4, 22); ctx.fillRect(1738 + DX, 718, 4, 22); // yazı masası (açık hava, tek figür; tepe ışığı yok)
     ctx.fillStyle = FR.cream; ctx.fillRect(1712 + DX, 707, 22, 5); // masada açık tomar
     const wr = ramp(t, tS + .3, tS + 1.2, E.io2); // yakın kadrajda yazar, sonra başını kaldırır
-    S1.fig(ctx, S1.sitF(1676 + DX, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25 - .1 * wr, neck: .2 - .12 * wr, head: .25 - .2 * wr + .03 * Math.sin(t * 2), handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20, ik: { hN: [1718 + DX + 5 * Math.sin(t * 6) * (1 - wr), 704] } }));
+    S1.fig(ctx, S1.sitF(1688 + DX, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25 - .1 * wr, neck: .2 - .12 * wr, head: .25 - .2 * wr + .03 * Math.sin(t * 2), handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20, ik: { hN: [1704 + DX + 4 * Math.sin(t * 6) * (1 - wr), 708] } }));
     // saray cephesi (solda): üç kapı
     frescoWall(ctx, 'S1DIS', { x0: -400, x1: 1320, top: 160, dado: 800, base: 900, phase: 0, mod: [['ochre', 320], ['red', 250], ['ochre', 320], ['red', 250]] }); mosaicFloor(ctx, 900, 1400, 23);
     brushLine(ctx, [1318, 100], [1318, 900], FR.blackL, 5, 9);
