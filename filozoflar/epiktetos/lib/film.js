@@ -226,7 +226,7 @@ function txtDipinto(ctx, s, x, y, px, p, o = {}) {
 
 // ── gerçek görseller (kaynak/gorsel/; lisans kaynak/GORSELLER.md) ──
 // gorsel('david1787_met31.45.jpg') → yüklenmiş Image (main.js READY'den önce hepsini yükler). file:// ile tuval kirlenir: sayfa yerel http'den açılır.
-const GORSEL_LISTE = ['david1787_met31.45.jpg'];
+const GORSEL_LISTE = []; // Epiktetos: dış görsel yok
 const GORSEL = {};
 function gorselYukle() {
   return Promise.all(GORSEL_LISTE.map(ad => new Promise(res => { const im = new Image(); im.onload = () => { GORSEL[ad] = im; res(); }; im.onerror = () => { console.log('görsel yok: ' + ad); res(); }; im.src = 'kaynak/gorsel/' + ad; })));

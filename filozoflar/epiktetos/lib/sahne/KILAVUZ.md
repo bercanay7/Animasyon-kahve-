@@ -1,53 +1,82 @@
-# Sahne üretim kılavuzu (Sokrates)
+# Sahne üretim kılavuzu (Epiktetos)
 
-Set sahipleri için. Önce bunu, sonra `planlar.md` (plan listesi: zaman, ölçek, ne, eylemler, hassasiyet), sonra kendi set dosyalarını (iskelet), `lib/sok.js` (K3 kapısının sahneleri ve yardımcıları: `sceneA`–`sceneE`, `kylix`, `loneArm`, `lapDrape`, `prison`, `klineBed`, `stool`, `dScene`, `LK_SOK`, `LK_KRI`, `LK_PLA`, `LK_PLA_W`, `SK`, `STY_LEK`) ve `kapi/RAPOR_K3.md` oku. Kanal kuralları `CLAUDE.md`.
+Set sahipleri için. Önce bunu oku, sonra şunları:
+- `planlar.md`: plan listesi (zaman, ölçek, ne, eylemler, hassasiyet);
+- kendi set dosyaların (iskelet);
+- `lib/epk.js`: K3 kapısının vazo sahneleri ve yardımcıları (`sceneD` kanca, `sceneB` ders odası, `sceneC` yüz ve kandil, `kSlave`, `grabArm`, `bracelet`, `clayLamp`, `stool`, `tablet`, `longDrape`, `LK_KOLE`, `LK_EFE`, `LK_EPK`, `LK_EPA`, `STY_EPK`, `SK`);
+- `lib/fresk.js`: Seneca'nın Roma freski (`frescoWall`, `mosaicFloor`, `plasterWipe`, `lampStand`, `STY_FR`);
+- `kapi/RAPOR_K3.md`: tur 1 ve tur 2.
+
+Kanal kuralları `CLAUDE.md`'de.
 
 ## Dosya düzeni ve sahiplik
-- **SAHİP-1** (A–C: kanca, soru soran adam, mahkeme; P001–P034): `lib/sahne/s1/*.js`
-- **SAHİP-2** (D ve E01–E12: hücre, Kriton, yasalar, son günün sabahı; P034–P064): `lib/sahne/s2/*.js`
-- **SAHİP-3** (E13–E29 ve F: güneş batarken, kâse, ölüm, Platon, beyaz zemin, David, bitiş; P065–P100): `lib/sahne/s3/*.js`
-- Yalnız kendi `sN/` dosyalarına yaz. **Ortak dosyalara dokunma:** `lib/vazo/*`, `lib/film.js`, `lib/ilkel.js`, `lib/sok.js`, `lib/main.js`, `lib/yer_tutucu.js`, `film.html`, `render.js`, `planlar.*`, `timeline.js`, `tools/*`. Motordan isteğini raporuna yaz; başkan ekler.
-- Genel adlar dosya önekiyle: `s2hucre_…`. Tercihen her şey `(() => { … })()` içinde (`const` çakışması sayfayı durdurur).
-- Geçici dosyalar scratchpad'de. Commit yapma. `pkill -f`, `playwright install`, `NODE_PATH` yok.
+| Sahip | Bölümler | Planlar | Dosyalar |
+|---|---|---|---|
+| **SAHİP-1** | A kanca, B efendi, C komplo | P001–P029 | `lib/sahne/s1/*.js` |
+| **SAHİP-2** | D Nero'nun son gecesi, E sürgün, F okul | P030–P055 | `lib/sahne/s2/*.js` |
+| **SAHİP-3** | G peki bacak?, H kandil ve bitiş | P056–P076 | `lib/sahne/s3/*.js` |
+
+- Yalnız kendi `sN/` dosyalarına yaz.
+- **Ortak dosyalara dokunma:** `lib/vazo/*`, `lib/film.js`, `lib/ilkel.js`, `lib/epk.js`, `lib/fresk.js`, `lib/main.js`, `lib/yer_tutucu.js`, `film.html`, `render.js`, `planlar.*`, `timeline.js`, `tools/*`. Motordan isteğin varsa raporuna yaz; başkan ekler. Gerekirse yardımcıyı kendi dosyana önekle kopyala.
+- Genel adlar dosya önekiyle başlar (`s2ders_…`). Her şey `(() => { … })()` içinde olsun; `const` çakışması sayfayı durdurur.
+- Geçici dosyalar scratchpad'e. Commit yapma. `pkill -f`, `playwright install`, `NODE_PATH` yok.
 
 ## Çekim sistemi (`lib/film.js`)
 ```js
 plan('P053', (ctx, st) => { /* sahne: mantıksal 1920×1080 */ }, { over: (ctx, st) => { /* ekran yazıları */ }, mb: 8, post: { tex: .3 } });
 ```
 - `st`: `{ t, lt, d, p, at, end, id }`. Çekim bir sonraki planın çapasına kadar sürer.
-- Çapalar: `S('E04')`, `Se('E04')`, `Wd('E04','kelime')`, `A('E04@kelime+0.3')`, `PA('P053')`, `PE('P053', 1)` (planlar.json eylemleri). **Sabit saniye yazma**; her olayı kelimeye bağla.
-- Geçiş planlar.json'dan; fade eşikli çözülmedir (gri ara kare yok).
-- Hareket bulanıklığı render'da 4 alt kare; hızlı harekette `mb: 8`.
+- Çapalar: `S('E04')`, `Se('E04')`, `Wd('E04','kelime')`, `A('E04@kelime+0.3')`, `PA('P053')`, `PE('P053', 1)`. Sonuncusu planlar.json'daki eylemlerdir.
+- **Sabit saniye yazma**; her olayı bir kelimeye bağla.
 
-## Üslup (K3, merkez onayı)
-- **Kırmızı figür vazo** (siyah sır zemin, pişmiş toprak figür, kazıma çizgi); soğuk lacivert alacakaranlık zemin, tek sıcak nesne.
-- **F02@hastaydı**'dan sonra **beyaz zeminli lekythos** (`whiteGround`, `STY_LEK`, `LK_PLA_W`); geçiş yalnız P083'te, plan içinde (kapı D: `sceneD`).
-- **Yazı yalnız Platon'un elinden çıkar** (Yunanca büyük harf dipinto). Sokrates'in sahnelerinde okunur yazı yok (D04'te tablet arkadan).
-- Kapıdan hazır sahneler: `sceneA` (Atina alacakaranlık) → E13 (SAHİP-3) ve A05 (SAHİP-1) için temel; `sceneB` (uyuyan Sokrates, Kriton) → D09 (SAHİP-2); `sceneC` (kâse) → E17–E18 (SAHİP-3); `sceneD` (Platon yazar, geçiş) → A03, A04@Ondan (SAHİP-1), F01–F03, F16 (SAHİP-3); `sceneE` (David) → A01–A02 (SAHİP-1), F12–F14 (SAHİP-3). Plan kimlikleri planlar.md'de.
+## Üslup (K3, merkez onayı 2 Aralık)
+- **Yunan dünyası açık zeminde vazo:** açık pişmiş toprak ya da krem zemin, kırmızı figür kili, koyu dış kontur (`STY_EPK`, `contourPx`). Beyaz zeminli lekythos geleneği bu. Kanca, köle, sürgün, Nikopolis, ev, kaynaklar ve kandil bu dilde. Karanlık zemin yok; kandil sıcak odaktır.
+- **Roma sarayı ve Roma dışı Seneca'nın freskiyle:** Pompei kırmızısı, okra paneller, açık zemin, koyu siluet figürler (`fresk.js`). Roma'nın dışı gece de olsa açık tonda kalır. Vazodan freske geçiş P007'de, B01@sarayı sözcüğünde, plan içinde olur (`plasterWipe`, kapı A). P046 (E08) iki yarıdır: sol fresk söner, sağ vazo aydınlanır.
+- **Figür:**
+  - Uzuvlar tek kontur (`lk.smooth`): omuz-dirsek-bilek ve kalça-diz-bilek kesintisiz; eklem diski ve dikiş yok.
+  - Kırmızı saç bandı yok (`noBand`): kan çizgisi okunuyor.
+  - Göz küçük ve koyu sıcak; göz akı büyümez. Saç düz ya da dalgalı, top kıvırcık değil (karikatür birleşimi: koyu siluet + bembeyaz göz + kıvırcık yuvarlak baş).
+  - Motor yalnız profil çizer.
+- **Görüntü kuralı:** bacak her anlatıda başka çizilir:
+  - Kelsos'ta efendinin elleri ve altın halka;
+  - şerhçide değnekle topal yürüyüş;
+  - sözlükte hasta yatağı.
 
-## Merkezin K3 notları (zorunlu)
-1. **Kâse:** tava/tabak okunmasın. İç yüz görünsün: elips ağız + koyu iç + kenar kalınlığı; bakış biraz yukarıdan. Kutsal kâse/kupa da okunmasın: mat pişmiş toprak, parlama ve hale yok.
-2. **Kollar (yakın ve ayrıntı planlarda):** omuz-dirsek-bilek tek kontur; eklem yuvarlakları ve dikişler görünmesin (manken/kukla okunuyor). Geniş planlarda sorun değil.
-3. **Uyku ile ölüm:** D09 şafak sahnesinde (SAHİP-2) örtü göğüste, bir kol dışarıda, göğüs nefesle hareketli; E24 ölümde (SAHİP-3) örtü yüze çekili (himation, kıvrımlı, renkli kenar). İki sahne birbirini aynalar, karışmaz.
-4. Motor yalnız profil çizer; ¾ yüz yok. Yakın planlarda profil kabul.
+  Epiktetos'un kendi cümlelerinde (G10–G15) bacak görünmez, yalnız yüz ve kandil görünür.
+- Efendinin yüzü kanca sahnesinde hiç görünmez.
 
 ## Kurallar (her plan)
-- **Ölçek:** planlar.md'deki ölçeğe uy (ardışık iki plan aynı ölçekte değil).
-- **Donuk plan yok:** her plan ilk saniyeden hareketli (yavaş kamera + kandil, ışık, kumaş kıpırtısı) ve eylemleri sözcüğe bağlı. planlar.md'nin sonundaki listede 5 sn'yi aşan eylemsiz aralıklar var: o planlara kendi sözcük çapalı ara eylemlerini ekle.
-- **Yürüyen ya da taşıyan figür** `walk.js` / `araclar/hareket/` ile (ayak kaymaz).
-- **Dram ölçüsü:** ölüm sahnesi Phaidon'un sırasıyla; gerçekçi yakın plan yok, yöntem tarifi yok, güzelleme yok. Ağlama, azar, sessizlik gösterilir.
-- **Hassasiyet (simge taraması, tam boy karede):** hale (başın çevresinde halka ya da ışık), haç, secde/diz çökme/dört ayak, selam (kalkık düz kol), yumruk, kan (kırmızı leke), darağacı (ters L, sarkan ip), kefen ve ceset torbası (baştan ayağa örtülü düz beden, kutu gibi örtü), mezar taşı (dik yuvarlak tepeli dizi), namaz safı (aynı yöne eğilen dizi), symposion (kâse dudakta, iki figür arası kâse), Meryem ikonası (kucağında çocuklu kadın + yuvarlak motif), ölüm meleği/hayalet (yasaların gölgeleri), kutsal kâse/kupa, sorgu odası (masa + karşılıklı iki figür + tepeden ışık), çıplaklık (himation/khiton örter; David'in tablosu klasik eser, kırp). `kanal/HASSASIYET.md` tam liste.
-- **Dinî karşılaştırma yok;** tanrı figürle çizilmez, ışıkla gösterilir (Delfi, Apollon, Asklepios: tapınak, lir, horoz).
-- **Yazı:** ekran yazısı ve künye y ≤ 880 (alt bant altyazının); x 120–1800; künye ≥ 40 px. Yazı metinleri planlar.json `yazi` alanından.
-- **Belirlenimcilik:** `Math.random`, `Date.now` yok; `rng(tohum)`, `hash`, `noise1/2`.
+- **Ölçek:** planlar.md'deki ölçeğe uy; ardışık iki plan aynı ölçekte olmaz.
+- **Donuk plan yok:** her plan ilk saniyeden hareket eder (yavaş kamera, kandil, kumaş). Eylemler sözcüğe bağlıdır. planlar.md'nin sonunda 5 sn'yi aşan eylemsiz aralıklar listeli: o planlara sözcük çapalı ara eylem ekle.
+- **Yürüyen ya da taşıyan figür** `walk.js` ya da `araclar/hareket/` ile çizilir (ayak kaymaz). Topal yürüyüşte değnek ve aksak adım.
+- **Dram ölçüsü:**
+  - Bacak sahnesi yumuşatılmaz ama kırık ve kan çizilmez; "kırılıyor" anı gölge, kesme ve sarsıntıyla verilir.
+  - İdam (P021) yalnız gölge.
+  - Nero'nun ölümü (P032) ve Epaphroditos'un ölümü (P044) yöntemsiz: kapı kapanır ya da ışık söner. Hançer, boğaz ve kan yok.
+- **Hassasiyet (simge taraması, tam boy karede).** Bakılacaklar:
+  - çarmıh ya da haç (açık kollar), secde, rükû ya da öne eğilen dizi (namaz safı), selam (kalkık düz kol), dua eden ya da yerden çıkan eller, yumruk;
+  - kan (kırmızı leke ya da çizgi), darağacı (ters L, ip), zincir ve pranga (bilekte bant ya da halka!), kefen ya da ceset torbası (hasta yatağı: örtü göğüste, yüz açık);
+  - hale (kandil ışığı başın arkasında!), ikona (kucağında çocuklu figür + yuvarlak motif: F10'da Epiktetos sakallı, profil, hale yok), kodeks üstünde haç ya da süs (G03: Kelsos'u alıntılayan kitap süssüz), mezar taşı (dik yuvarlak tepeli dizi, kırık çömlek);
+  - sorgu odası (masa + karşılıklı iki figür + tepe ışığı: P022), sopa ya da silah okunan düz silindir + yumruk, kütük gibi bacak, çıplaklık, karikatür yüz.
+  - Tam liste `kanal/HASSASIYET.md`'de.
+- **Dinî karşılaştırma yok:**
+  - Kelsos'un metnindeki karşılaştırma ima bile edilmez.
+  - G03'teki "sonraki yazarın kitabı" süssüz bir kodekstir; yalnız iki satırın karşılığı görünür, adı ya da konusu görünmez.
+  - Ev tanrılarının nişi figürsüzdür.
+- **Yazı:** ekran yazısı ve künye y ≤ 880 (alt bant altyazının); x 120–1800. Okunur yazı yalnız ostrakon (ΥΠΟ ΡΕΥΜΑΤΟΣ) ve gerekirse kaynak sayfalarında, kısa olur.
+- **Belirlenimcilik:** `Math.random` ve `Date.now` yok; `rng(tohum)`, `hash`, `noise1/2` kullanılır.
 - **Hız:** mb=4 ile kare başına ≤ 1,2 sn.
 
 ## Deneme
 ```
-cd filozoflar/sokrates
+cd filozoflar/epiktetos
 node tools/kare.js <scratchpad>/k P043 P043:0.2 --mb=4 --jpg   # tek kareler
 node tools/kare.js <scratchpad>/k P043 --notext --jpg          # yazısız
-node -e "new Function(require('fs').readFileSync('lib/sahne/s2/hucre.js','utf8'))"   # sözdizimi
-python3 tools/kurgu_ozet.py <scratchpad>/oz 0.5 --sec='P0(3[5-9]|[4-7])'           # setinin kurgu özeti
+node -e "new Function(require('fs').readFileSync('lib/sahne/s2/ders.js','utf8'))"   # sözdizimi
+python3 tools/kurgu_ozet.py <scratchpad>/oz 0.5 --sec='P0(3|4|5)'                  # setinin kurgu özeti
 ```
-Raporunu `lib/sahne/RAPOR_<sahip>.md`'ye yaz: çizdiğin planlar, ölçülen kare süresi, kendi kare taraman (yakalayıp düzelttiğin simgeler), motordan istekler.
+Raporunu `lib/sahne/RAPOR_<sahip>.md`'ye yaz. İçinde şunlar olsun:
+- çizdiğin planlar;
+- ölçülen kare süresi;
+- kendi kare taraman: yakaladığın ve düzelttiğin simgeler. Her düzeltilen kareye ve aynı seti kullanan komşu planlara tam boyda yeniden bak;
+- motordan isteklerin.

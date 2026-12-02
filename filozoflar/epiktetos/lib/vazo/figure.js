@@ -255,6 +255,12 @@ function figure(ctx, f) {
   return J;
 }
 
+// Epiktetos kapısı tur 2 (lk.smooth): uzuv tek kesintisiz kontur (kalça-diz-bilek / omuz-dirsek-bilek), eklem diski ve dikiş yok (manken/kukla okunmasın)
+function smoothLimbPts(P, Wd) {
+  const N = P.map((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(d[0], d[1]) || 1; return [-d[1] / L, d[0] / L]; });
+  const L = P.map((q, i) => [q[0] + N[i][0] * Wd[i][0], q[1] + N[i][1] * Wd[i][0]]), R = P.map((q, i) => [q[0] - N[i][0] * Wd[i][1], q[1] - N[i][1] * Wd[i][1]]);
+  return L.concat(R.reverse());
+}
 function drawBody(G, f, J, tor, tP) {
   const lk = f.lk || {}, p = f.p || {}, sty = G.sty, g = G.g;
   const skin = lk.fem ? { fill: sty.white, outline: sty.line, olW: .3, cut: false } : {};
@@ -275,6 +281,13 @@ function drawBody(G, f, J, tor, tP) {
     } else for (const [pos, ang, path] of shapes) G.at(pos, ang, () => G.part(path, { ...o, cut: false }));
   };
   const drawLeg = (L, near) => {
+    if (lk.smooth) {
+      const h = J.hip, k = L.knee, a = L.ank, m1 = lerp2(h, k, .45), m2 = lerp2(k, a, .3), m3 = lerp2(k, a, .75);
+      const pts = smoothLimbPts([h, m1, k, m2, m3, a], [[5.6, 5.8], [5.4, 5.0], [3.4, 3.4], [3.2, 4.6], [2.3, 2.6], [1.8, 1.9]].map(w => w.map(v => v * thin)));
+      limb([[[0, 0], 0, c => spline(c, pts, true, .75)], [L.ank, -L.footA, c => spline(c, FOOT.map(q => [q[0] * (lk.fem ? .9 : 1), q[1]]))]], lk.fem ? skin : {});
+      G.at(L.ank, -L.footA, () => det(c => { c.moveTo(9.0, 3.0); c.lineTo(9.4, 2.1); c.moveTo(7.7, 3.0); c.lineTo(8.1, 2.2); }, .2));
+      return;
+    }
     const shapes = [
       [L.knee, -L.shA, c => spline(c, limbPts(PROF.shin, BL.sh, thin))],
       [L.ank, -L.footA, c => spline(c, FOOT.map(q => [q[0] * (lk.fem ? .9 : 1), q[1]]))],
@@ -299,6 +312,22 @@ function drawBody(G, f, J, tor, tP) {
   };
   const drawArm = (A, near) => {
     const hs = p['hand' + (near ? 'N' : 'F')] || 'open';
+    if (lk.smooth) {
+      const sh = J.shoulder, e = A.elb, w = A.wr, pts = smoothLimbPts([sh, lerp2(sh, e, .5), e, lerp2(e, w, .4), w], [[4.0, 3.9], [3.6, 3.4], [2.7, 2.7], [2.8, 2.6], [1.7, 1.7]].map(v => v.map(x => x * thin)));
+      const shp = [[[0, 0], 0, c => spline(c, pts, true, .75)], [A.wr, -A.haA, c => spline(c, HAND[hs] || HAND.open)]];
+      if (hs === 'open' || hs === 'flat' || hs === 'press') shp.push([A.wr, -A.haA, c => spline(c, THUMB)]);
+      limb(shp, lk.fem ? skin : {});
+      if (lk.khiton && lk.khiton.sleeve !== false) {
+        const SL = BL.up * .5, pr = PROF.up.filter(q => q[0] <= .5).concat([[.5, 3.3, 3.2]]), k = thin * 1.12;
+        const sp = pr.map(([u, a]) => [a * k, u * BL.up]).concat(pr.slice().reverse().map(([u, , b]) => [-b * k, u * BL.up]));
+        G.at(J.shoulder, -A.upA, () => { G.part(c => poly(c, sp), { fill: lk.khiton.col, cutW: .3 }); G.paint(c => { c.moveTo(3.3 * k, SL); c.lineTo(-3.2 * k, SL); }, sty.line, .45, false); });
+      }
+      G.at(A.wr, -A.haA, () => { if (hs === 'fist') det(c => { c.moveTo(1.6, 2.4); c.lineTo(-.6, 2.6); c.moveTo(1.8, 3.6); c.lineTo(-.4, 3.8); }, .3);
+        if (hs === 'open' || hs === 'flat') det(c => { c.moveTo(1.4, 3.2); c.lineTo(.2, 6.4); c.moveTo(.2, 3.0); c.lineTo(-.7, 6.2); }, .26); });
+      const hold = f.hold && f.hold[near ? 'N' : 'F'];
+      if (hold) G.at(A.wr, -A.haA, () => { G.handA = A.haA; hold(G); });
+      return;
+    }
     const shapes = [
       [A.wr, -A.haA, c => spline(c, HAND[hs] || HAND.open)],
       [A.elb, -A.foA, c => spline(c, limbPts(PROF.fo, BL.fo, thin))],
@@ -528,6 +557,10 @@ function drawHead(G, f, J, det) {
     }
     G.part(c => spline(c, headOutline(lk)), {});
     const rf = lk.rf && sty !== STY.black;
+    // Seneca kapısı (fresk): siyah figürde saç ayrı koyu kütle, kenarı kazıma çizgisiyle ayrılır (yoksa baş kel okunuyor)
+    if (!rf && lk.bfHair) { G.part(c => spline(c, lk.hairPts || HAIR_RF_N, true, .9), { fill: lk.bfHair, cutW: .34 });
+      if (lk.efeb) for (const [x, y, r] of efebCurls()) G.part(c => c.arc(x, y, r, 0, TAU), { fill: lk.bfHair, cutW: .22 });
+      else for (let i = 0; i < 7; i++) { const u = i / 6, x0 = lerp(-6.2, 1.4, u), y0 = lerp(-6.0, -11.6, Math.sin(u * PI * .5)); det(c => { c.moveTo(x0, y0); c.quadraticCurveTo(x0 + 1.4, y0 - .9, x0 + 2.6, y0 - .2); }, .2); } }
     if (rf) {
       // saç ve sakal siyah sır; çevresinde ince ayrılmış kil şerit (zeminden ayrılsın)
       // rüzgâr: ensedeki bukleler ve sakal ucu geriye savrulur, uca doğru gecikmeyle dalgalanır
@@ -554,7 +587,7 @@ function drawHead(G, f, J, det) {
           G.paint(c => c.arc(bx, by, .3, 0, TAU), sty.fill); } }
       // iç bukleler: kil rengi ince S eğrileri
       const hl = lk.hair === 'nape' ? 1.2 : 2.6;
-      if (!lk.modern && !lk.efeb) for (let i = 0; i < 3; i++) G.paint(c => { const x = -6.8 + i * 1.3, sw = wd * 1.2 + .3 * wd * Math.sin(ft * 3.1 + i); c.moveTo(x + .5, -6.4); c.bezierCurveTo(x - 1.4, -3.4, x + 1.4, -.8, x - .2 - sw, hl); }, sty.fill, .2, false);
+      if (!lk.modern && !lk.efeb && !lk.noInner) for (let i = 0; i < 3; i++) G.paint(c => { const x = -6.8 + i * 1.3, sw = wd * 1.2 + .3 * wd * Math.sin(ft * 3.1 + i); c.moveTo(x + .5, -6.4); c.bezierCurveTo(x - 1.4, -3.4, x + 1.4, -.8, x - .2 - sw, hl); }, sty.fill, .2, false);
       if (lk.beard) for (let i = 0; i < 3; i++) G.paint(c => { const u = i / 2, x0 = lerp(1.0, 4.6, u), y0 = -2.2, x1 = lerp(2.6, 6.0, u) + jut * .5 - wd * .5 * u, y1 = lerp(1.6, 5.0, u); c.moveTo(x0, y0); c.bezierCurveTo(x0 + 1.2, lerp(y0, y1, .33), x1 - 1.0, lerp(y0, y1, .66), x1, y1); }, sty.fill, .2, false);
       // ağız: bıyık ile sakal arasında kil çizgi
       const mo = p.mouthOpen || 0;
@@ -586,7 +619,7 @@ function drawHead(G, f, J, det) {
         const es = lk.eyeS || 1, ex = x => 3.55 + (x - 3.55) * es, eY = y => ey + (y - ey) * es; // lk.eyeS: daha iri göz (karakter ayrımı)
         const ew = 1 + (p.eyeWide || 0); // tur 2: şaşkınlıkta göz açılır
         det(c => { c.moveTo(ex(2.2), eY(ey)); c.quadraticCurveTo(ex(3.5), eY(ey - .9 * bl * ew), ex(4.9), eY(ey - .2)); c.quadraticCurveTo(ex(3.5), eY(ey + .6 * bl * ew), ex(2.2), eY(ey)); }, .36 * Math.sqrt(es));
-        if (bl > (p.eyeWide ? .6 : .3) && !lk.blind) G.cut(c => c.arc(ex(3.75), eY(ey - .12), .5 * es, 0, TAU), .3, true); // lk.blind: açık ama boş göz (bebeksiz); tur 3: iri gözde yarı kırpışta bebek kapaktan taşmasın
+        if (bl > (p.eyeWide ? .6 : .3) && !lk.blind) G.paint(c => c.arc(ex(3.75), eY(ey - .12), .36 * es, 0, TAU), sty.eye || '#8E5A34'); // karikatür kuralı (CLAUDE.md): göz bebeği küçük ve sıcak tonda; bembeyaz akı (cut) yok // lk.blind: açık ama boş göz (bebeksiz); tur 3: iri gözde yarı kırpışta bebek kapaktan taşmasın
       }
     }
     // kaş
@@ -639,12 +672,12 @@ function drawHead(G, f, J, det) {
         for (let i = 0; i < 9; i++) { const u = i / 8, x = lerp(4.6, -5.8, u), y = lerp(-11.5, -10.6, u) - Math.sin(u * PI) * 2.1;
           for (const sg of [-1, 1]) G.paint(c => c.ellipse(x + sg * .35, y + sg * .55, .42, 1.15, (-.6 + u * 1.2) + sg * .9, 0, TAU), sty.red); }
       } else if (lk.bald) { det(c => { c.moveTo(4.6, -10.6); c.quadraticCurveTo(2.0, -11.6, -.6, -11.2); }, .2); det(c => { c.moveTo(4.9, -9.6); c.quadraticCurveTo(2.6, -10.4, .4, -10.1); }, .18); } // Sokrates kapısı: kel alın, iki ince alın çizgisi (bant yok)
-      else if (rf && !lk.modern) G.paint(c => { c.moveTo(5.0, -11.2); c.quadraticCurveTo(.2, -13.4, -6.0, -10.2); }, sty.red, .9, false);
-      else det(c => { c.moveTo(5.0, -11.1); c.quadraticCurveTo(.2, -13.2, -5.8, -10.0); }, .34);
+      else if (rf && !lk.modern && !lk.noBand) G.paint(c => { c.moveTo(5.0, -11.2); c.quadraticCurveTo(.2, -13.4, -6.0, -10.2); }, sty.red, .9, false); // Epiktetos kapısı: lk.noBand kırmızı figürde de (kırmızı bant kan/yara okunmasın)
+      else if (!lk.noBand) det(c => { c.moveTo(5.0, -11.1); c.quadraticCurveTo(.2, -13.2, -5.8, -10.0); }, .34);
       // alın üstü bukleler
-      if (!lk.modern && !rf) for (let i = 0; i < 3; i++) det(c => c.arc(4.8 - i * .9, -10.2 - i * .45, .42, 0, TAU), .24);
+      if (!lk.modern && !rf && !lk.noCurls) for (let i = 0; i < 3; i++) det(c => c.arc(4.8 - i * .9, -10.2 - i * .45, .42, 0, TAU), .24);
       else if (rf && lk.modern) { for (let i = 0; i < 4; i++) G.paint(c => { const u = i / 3; c.moveTo(lerp(4.6, -4.6, u), lerp(-12.0, -11.6, u) - Math.sin(u * PI) * 1.6); c.quadraticCurveTo(lerp(2.4, -6.2, u), lerp(-13.2, -9.6, u) - Math.sin(u * PI), lerp(.2, -6.6, u), lerp(-12.8, -6.8, u)); }, sty.fill, .2, false); }
-      else if (!rf) {
+      else if (!rf && !lk.bfHair) {
         // modern saç: belirgin saç çizgisi, taranmış saç telleri ve favori
         det(c => { c.moveTo(5.2, -10.2); c.quadraticCurveTo(1.6, -11.6, -1.6, -10.6); c.quadraticCurveTo(-3.8, -9.6, -4.4, -6.6); c.lineTo(-2.6, -5.6); }, .42);
         for (let i = 0; i < 5; i++) det(c => { const u = i / 4; c.moveTo(lerp(4.4, -5.4, u), lerp(-11.6, -10.0, u) - Math.sin(u * PI) * 1.8); c.quadraticCurveTo(lerp(2.6, -6.6, u), lerp(-12.6, -9.0, u) - Math.sin(u * PI) * 1.2, lerp(.6, -6.8, u), lerp(-12.4, -6.6, u)); }, .2);
