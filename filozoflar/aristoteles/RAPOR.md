@@ -1,0 +1,31 @@
+# Aristoteles: kapı raporu (Filozofların bedeli, 5. bölüm)
+
+Dal `filozof-aristoteles` · yayın 22 Aralık 2026 salı 18:00 · K4 en geç 20 Aralık. Ayrıntı: `uretim_plani.md`.
+
+## K1 Paketleme (3 Aralık)
+
+- **Okuma: kullanıcının.** İki seçenekli soru soruldu (merkezin tahmini ilk seçenek, BRIEF'in dört adayı yanında, "Other" açık).
+  - Göz: **"Kaçan Aristoteles"** (Sokrates'e bakan göz: aynı suçlama, aynı şehir; o kaldı, bu kaçtı; hüküm açık).
+  - Rahatsız eden: **"Yazı ile eylem çelişkisi"** (köleliği doğal sayan metin ile kölelerini azat eden vasiyet aynı elden).
+  - Kendi cümlesi yok, dış kaynak yok. Tahmin **tutmadı** (göz kitaplar değil kaçan adam; rahatsız eden Durant sözü değil *Politika*–vasiyet). Fark merkeze `send_message` ile bildirildi; günlük merkezde.
+- **Başkanın birleştirmesi:** Aristoteles'i iki yazısı ele veriyor. Biri onu suçladı (Hermias ilahisi → *asebeia* → kaçış), öbürü kitabıyla çelişti (vasiyet ↔ *Politika* I). Dönüşün ikinci kıvrımı: *Politika* VII.10'da (1330a32–33) bütün kölelere özgürlüğün ödül olarak gösterilmesi gerektiğini yazıp "nedenini sonra anlatacağız" der; açıklama metinde yok. Bir okumaya göre vasiyet o yazılmamış bölüm. **K2'de kaynakta doğrulanacak.** Ayna: Sokrates'i yaptığı anlattı (başkasının kalemiyle); Aristoteles'in son yaptığı bir yazıydı.
+- **Dışarıda bırakılanlar:** kitapların mahzen yolculuğu en çok bir cümle (kullanıcı seçmedi; hikâyeden sonra yeni olay kaybettirir); Durant sözü anlatımda yok (eğilim 5 seride iki kez işlendi); İskender bir cümle, bir sahne (Seneca–Neron'a yakınlık, merkezin uyarısı).
+- **Talep:** "aristoteles kimdir" ilk 10 medyanı 79,6 B, son 12 ay 2 video medyan 115 B (ana kapı; ilk 10'da Entelgraf ×3 uyarısı). "aristoteles hayatı" 79 B / 20 B. "aristoteles neden atinadan kaçtı" eşleşen öneri yok (830; kaçış aranmıyor). "aristoteles ve iskender" 697 / yeniler 180 (zayıf, doygun). "aristoteles kölelik" niyetsiz. Kontrol "sokrates hikayesi" 231 B / 187 B. Okuma: tıklamayı ad taşır, aramayı beklemiyoruz.
+- **Başlık (12 aday):** **"Aristoteles Kaçtı. Sokrates Kalmıştı."** (36). Kapı önde, Sokrates ikinci kapı ve serinin ilk bölümüne bağ; iki düz cümle (Marcus'un "…'un … Şey" ad öbeğinden ve önceki üç soru kalıbından ayrı). Yarı tahmin ettirir, ele vermez. Yedek "Aristoteles de Sokrates Gibi Suçlandı" (37).
+- **Kapak A:** "İKİNCİ KEZ OLMAYACAK" · biçim **o zaman ve şimdi** (#35, seride ilk). Solda bastırılmış beyaz zeminli lekythos: MÖ 399, örtülü figür ve kâse; sağda odak, kırmızı figür Aristoteles ¾ yüz, rulo elinde, kapıdan çıkarken. Vurgu İKİNCİ, himationun terrakotası. Üçlü: kâse + ad / "ikinci kez ne?" / biri kaldı biri gitti. Kapak merak açar, başlık tamamlar. Şart: söz Aelianus III.36'da doğrulanır; yoksa "AYNI SUÇ, BAŞKA CEVAP".
+- **Kapak B:** "KÖLE DEDİ. AZAT ETTİ." · biçim **kuryenin eli** (#59, seride ilk). Kuryenin siluet eli açılmış vasiyet rulosunu tutuyor, kırmızı mühür; arkada bastırılmış Lysippos tipi büst ¾ (kendi çizimimiz). Vurgu AZAT, mühür kırmızısı. Üçlü: büstün yüzü / köleliği doğal sayan filozof azat ediyor / yazdığın ile yaptığın. Doğruluk: vasiyet bazı köleleri azat ediyorsa anlatım "bazılarını" der; yazı yine doğru. Hassasiyet sorusu Fable K2 okumasına.
+- **İskelet: Kişōtenketsu** (Sokrates ve Marcus Harmon'du). Kanca A01–A05 (0:00–0:30) · Ki: İskender'in ölümü, Lykeion, suçlama (B, ~0:30) · Shō: Hermias ve ilahi (C) · bedel: kaçış (D, ~4:00) · Ten: Khalkis, vasiyet, Diogenes Laertios okuyucu sahnesi (E) · Ten 2: *Politika* VII'nin yarım cümlesi (F) · Ketsu: ölüm, Sokrates aynası, "Sokrates, ekranda" (G). ~9:20 + 20 sn bitiş; ~950 kelime. Beş merak döngüsü planda.
+- **Kalıp değişiklikleri (bilerek):**
+  - Kanca: önceki dördü şimdiki zamanda bir sahneyle açıldı; bu kanca sondan açılır ("kaçtığında ölmesine bir yıl vardı; o yıl yazdırdığı son metin kitabıyla çelişiyordu"), sonra geri sarar.
+  - Kapanış: önceki dördü izleyiciye "sen" diye soran bir soruyla bitti. Bu bölüm iki cümlelik aynayla biter ("Sokrates kaldı ve yaptığı başkasının kaleminde kitap oldu. Aristoteles gitti ve son kitabı yaptığı oldu."); soruyu başlık soruyor. BAKIS ilke 4'ten sapma, gerekçesi planda; tahmini K2'de.
+- **Duygu eğrisi:** iki doruk, bedel (~4:30, 9) ve vasiyet (~6:30, 8); arada Khalkis vadisi (4).
+- **Paylaşım cümlesi:** "Sokrates hiç yazmadı ve kaldı; Aristoteles'i kendi yazdığı bir şiir kaçırdı, son yazısı da kendi kitabıyla çelişti."
+- **Bedel ve tepki:** bedel D05 (okulunu, kitaplarını, şehrini bırakır) + kurye "ben" 2 D06 ("korkaklık görmüyorum; bedelsiz de görmüyorum"); tepki D07–D08 ("ikinci kez" sözü, Aelianus'a göre; tırnaksız, konuşan önce adıyla) ve E'de kalan yılı bir vasiyetle kullanması.
+- **Adlar:** Aristoteles, Sokrates, Hermias, İskender, Platon, Diogenes Laertios, Marcus Aurelius (7; Marcus bir cümle, gerekirse Pythias onun yerine). Rahip, Pythias, Herpyllis, Theophrastos, Sulla adsız.
+- **Seri dikişi:** Marcus'un 176 kürsüsü Ki bölümünde Lykeion'un yanında tek cümle (Marcus'un son cümlesi "Marcus'un kürsü kurduğu okula dönüyor" diyor; burada karşılanır). Dio 72.31'de K2'de doğrulanacak.
+- **Kaynak durumu:** Diogenes V, Aelianus III.36, *Politika* I.4–6 ve VII.10, Strabon XIII.1.54, Plutarkhos *Sulla* 26, Dio 72.31 bir alt ajana indirtiliyor (`kaynak/`, `kaynak/IDDIALAR.md`). Bulgu iddiadır; K2'de başkan doğrular.
+
+### Merkeze sorular
+1. Başlıkta "hayatından soru" kolu örtük (~). Kapanışta soru yok, başlık soruyor. Kabul mü, yoksa son cümleye bir soru geri mi gelsin?
+2. *Politika* VII kıvrımı doğrulanırsa F bölümü olarak kalsın mı? Eğilim 7 ("kaynak tartışması değil hikâye") ile çatışmıyor sanıyorum: arşiv hikâyeyi ters çeviriyor, "kim doğru" diye sormuyor. Ama filmde ikinci bir dönüş, Ketsu'yu geciktirir.
+3. Kapak B'de kölelik kelimesi kapakta: hassasiyet açısından bir itirazın var mı?
