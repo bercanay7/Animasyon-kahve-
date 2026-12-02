@@ -150,3 +150,8 @@ Not: Dorian 28 Kasım'da çıktı; 5–7. günler örtüşüyor. Dorian'ın biti
 - **Narkissos kapandı: paketleme değişmez.** TO %2,9 medyanın üstünde; kapak testi 48. saatte açık ayrışmıştı (sonuç ekranı gelirse eklenir).
 - CLAUDE.md: Teşhis satırında arama kapısı gözlemi iki videoda 7. günle doğrulandı.
 - Şerit: Gılgamış (2 Aralık) bitiş ekranı ve sabit yorumu Narkissos/Dorian şeridine bağlanır; 13 Aralık hükmünde bitiş ekranı payı ve önerilen kaynakları yeniden okunur.
+
+### Ek (2 Aralık): kapak testi sonucu
+- Kullanıcının bildirimi (ekran görüntüsü yok): test 48. saatteki gibi sonuçlandı. **Kazanan "ANLADI. YİNE DE GİDEMEDİ."** (48. saatte %61), kaybeden "O BENİM" (%38). Kesin son yüzdeler kayda geçmedi.
+- Sisifos'tan ("NEDEN GÜLÜYOR?") sonra ikinci açık sonuç, ikisinde de kazanan bir **çelişki** kurup cevabı saklayan yazı. Bu, `kanal/KAPAK_SISTEMI.md`'deki "yazı bir çelişki söyler, cevabı saklar" kuralının ikinci video kanıtı.
+- Kazanan kapağın vaat ettiği an (4:38–4:45, "O benim. Anladım." → "Ama yine de gidemiyor.") filmin "Önemli an" işaretli bölümünün içinde.
