@@ -39,3 +39,8 @@ Alınmayanlar: Platon (yeni videolar 3 B'de kalıyor; Platon Sokrates bölümün
 4. Seslendirme (Emrullah; kredi hesabı ve kullanıcı onayı), müzik, animasyon, render, kapak, `yayin.md`.
 
 13 Aralık'taki şerit hükmü seriyi durdurmaz; yalnız bölümlerin birbirine ne kadar sıkı bağlanacağını (başlıkta seri adı, bitiş ekranı) belirler.
+
+## Yazım kuralları (seri boyunca)
+- **Neron** (3 Aralık, Seneca K1): Türkçe aramalar "neron" ("neron roma'yı neden yaktı", "neron kimdir"); "nero" dondurma, rapçi ve ASMR ile kirli. Seneca'dan itibaren başlık, anlatım ve altyazıda "Neron". Epiktetos "Nero" diye seslendirildi (ek kredi harcanmadı); açıklamasına "Neron" etiketi eklenir.
+- **Çeviriler:** kamu malı özgün metinden (Yunanca, Latince) kendi Türkçemiz. İngilizce çeviriler Türkiye'de çevirmenin ölümünden 70 yıl korunur (ör. Gummere, ö. 1969: 2039'a kadar); ABD'de kamu malı olması yetmez.
+- **Başlık kalıbı:** Sokrates, Epiktetos ve Seneca soru başlık; Marcus'ta soru olmayan bir kalıp.

@@ -21,6 +21,7 @@
 - Çekince bir kez; açılan merak işaretli okumayla kapanır; olay olgu düzeyinde kapanır, hüküm açık kalır.
 - Adıyla anılan kişi en çok 6–7; tekrar eden anlatı kalıbı yok ("yıllar sonra derste…").
 - Karanlık zemin yok; kalabalıkta siluetler değmez; ölüm sahnesinde düz ağız; simge listesi (`kanal/HASSASIYET.md`).
+- **Başlık soru olmayacak** (önceki üç bölüm soru başlık); "Neron" yazımı (seri planı, yazım kuralları).
 - Kapak: önceki üç bölümün biçimlerinden farklı (Sokrates: kişi + nesne, anlatı ve gerçek; Epiktetos: A B'yi etkiliyor, yırtık yüzey; Seneca'nınkileri RAPOR'undan oku). Başlık kalıbı farklı.
 - **İndirme engeli:** ortam elevenlabsusercontent.com'dan indirmeyi reddederse flow_id ve session_id'leri merkeze yaz; merkez indirip `filozof-marcus-vo` dalına koyar.
 
