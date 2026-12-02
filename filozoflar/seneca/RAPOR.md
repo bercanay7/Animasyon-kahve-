@@ -84,3 +84,11 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 - Marcus: fresk paleti Roma bölümlerinin ortak dili (merkezin kararı).
 - Özet: `kapi/kareler/ozet_tur3.jpg`.
 - **K3 KAPANDI (merkez, tur 3):** tek not: kapak A'da gölgenin ayak ucu rozet alanının üst kenarına değebilir; test setinde rozet bölgesinde sıfır yazı pikseli ölçülecek (K4).
+
+### Merkezin kullanıcının okumasına notu (2 Aralık; kullanıcının isteğiyle eleştiri)
+- Güçlü: göz Seneca'nın kendi metinleri olunca anlatım ne melodrama ne aklamaya kayıyor; D05–D08 onu kendi sesiyle savunuyor. "Bırakmadı" değil "bırakamadı" doğru kelime (iki izin isteği, E03, E10).
+- "Aydının kibri" yargısı senaryoda yok, öyle kalır; F19 "inandı" ve "bence" ile işaretli. Kanıt iki yöne işaret ediyor (XIII.2), film ikisini de gösteriyor.
+- Raf eleştirisi rakip kanallara değil bağlamsızlaştırmaya; ton: H05'teki iki öğüt alayla değil düz okunur (kurgu sessizliğiyle; yama yok).
+- Gemini özeti kaynak değil bir okuma; her iddia kaynakta sınandı.
+- F10: görüntüde kesik ya da kan yok; buhar ve el.
+- Sonuç: okuma tutuyor, değişiklik yok.
