@@ -58,3 +58,9 @@ Ayrıntı: `uretim_plani.md`.
 - `vo/vo.wav` + `timeline.js`: **12:44** (bitiş kuyruğu 20 sn dahil). A vaadi 0:00.6–0:05.6, B vaadi ~0:12, hikâye B01 **0:41**, mahkeme C01 **2:06**, kâse E17 8:16, son söz E25 9:06, Platon bölümü F01 9:44, son soru F19 12:19.
 - **Sapma:** merkezin "mahkemeye en geç ~1:45" hedefi 21 sn aşıldı (Emrullah saniyede ~1,9 kelime okudu; tahminim 2,1'di). Kredisiz kısaltma hazır: `build_vo.py`'ye `"cikar": true` desteği eklendi. Adaylar ve süreleri: B07 Platon şiirlerini yakar (8,4 sn), B05 Delfi (8,4; ama C11'deki "Delfi'deki tanrı"nın ekimi), B08+B09 Otuzlar (16,7; ama D19'daki çelişkinin yarısı ve B10'un bağlamı). Başkanın önerisi: B07'yi çıkarmak (C01 ~1:57) ya da sapmayı gerekçesiyle tutmak; karar merkezde.
 - `tools/merge.json` elle düzeltildi (merge_uret.py "MÖ"yü tek sözcük sayıyordu). Merkeze araç notu: merge_uret.py kısaltma ve çok sözcüklü rakamda kayıyor.
+
+### Mahkeme kararı (merkez, 3 Aralık)
+- B05 (Delfi) `"cikar": true` ile çıkarıldı, kredisiz. C11 ("Delfi'deki tanrıya itaatsizlik olur") geri göndermesiz, kendi başına duruyor. B07 ve B08–B09 kaldı.
+- Yeni zamanlar: B06 1:12, **C01 1:57**, E17 8:07, F01 9:35, F19 12:09; film **12:35**. Sapma `uretim_plani.md` "Bilerek sapmalar"da, SK1'in yanında.
+- `build_vo.py` (bölümün kendi kopyası, `filozoflar/sokrates/tools/`; kaynağı `stanford/tools/build_vo.py`): `cikar` desteği ve sayım denetimi buna göre.
+- **merge_uret.py kayması:** dosya `stanford/tools/merge_uret.py` (Sokrates'e kopyalandı: `filozoflar/sokrates/tools/merge_uret.py`). Ortak araç değil, video kopyası; kaynak Stanford'un. "MÖ 399." → "milattan önce üç yüz doksan dokuz" eşlemesinde MÖ'yü 1, 399'u 5 sözcük saydı (doğrusu 2 ve 4); "1787'de Jacques-Louis" → 1 ve 6 (doğrusu 5 ve 2). Neden: difflib eşleşmeyen bloğu sözcük sözcük değil blok olarak ilk sözcüğe yazıyor. `tools/merge.json` elle düzeltildi.

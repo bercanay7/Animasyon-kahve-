@@ -171,7 +171,7 @@ for si, (bad, ids) in enumerate(SIRA):
         g = plan['gap'].get(sid, plan.get('varsayilan', 0.35))
         if k == len(ids) - 1: g += plan.get('secGap', 1.5)
         out.append(np.zeros(int(g * SR), np.float32)); t += g
-assert len(cues) == len(d['segments']), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
+assert len(cues) == len([s for s in d['segments'] if not s.get('cikar')]), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
 t += plan.get('sonra', 0)
 out.append(np.zeros(int(plan.get('sonra', 0) * SR), np.float32))
 vo = np.concatenate(out)

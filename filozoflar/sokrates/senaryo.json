@@ -73,7 +73,8 @@
    "bolum": "Soru soran adam",
    "tts": "[calmly] Mahkemede kendisi anlatacaktı: her şey Delfi'deki bir kehanetle başlamış. Kâhin, Sokrates'ten bilge kimse yok demiş.",
    "alt": "Mahkemede kendisi anlatacaktı: her şey Delfi'deki bir kehanetle başlamış. Kâhin, Sokrates'ten bilge kimse yok demiş.",
-   "kaynak": "AP 21a. -miş kipinin gerekçesi cümlede (Fable küçük). C11'deki 'Delfi'deki tanrı'nın ekimi (Fable Ö4)."
+   "kaynak": "AP 21a. -miş kipinin gerekçesi cümlede (Fable küçük). C11'deki 'Delfi'deki tanrı'nın ekimi (Fable Ö4). | 3 Aralık: merkezin kararıyla filmden çıkarıldı (kredisiz, build_vo 'cikar'); C11 'Delfi'deki tanrı' kendi başına duruyor. Mahkeme girişi öne alındı.",
+   "cikar": true
   },
   {
    "id": "B06",
