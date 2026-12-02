@@ -27,7 +27,7 @@
     if (o.door != null) SEN.door(ctx, 1640, 420, K_FL, 190, o.door);
     if (o.stool) { ctx.fillStyle = FR.blackL; ctx.fillRect(o.stool - 60, K_FL - 120, 120, 14); for (const dx of [-50, 40]) ctx.fillRect(o.stool + dx, K_FL - 108, 10, 108); }
     // çocuğun konumu: adım
-    const step = k.step ?? 1, cx = o.childX ?? lerp(1150, 935, E.io2(clamp(step)));
+    const step = k.step ?? 1, cx = o.childX ?? lerp(1220, 1020, E.io2(clamp(step))); // yönetmen tur 3: çocuk öğretmenin dizleri arasında değil, bir adım yanında
     const g = k.grow || 0;
     if (o.shadow !== false) {
       const sB = 5.1, gx = lerp(1290, 1360, g) + (cx - 935) * .8, gs = lerp(sB * .95, 7.2, g);
@@ -49,21 +49,31 @@
       p: { torso: .06, neck: .08 + .12 * (1 - lift), head: .1 - .05 * (k.hand || 0) + .12 * (1 - lift), handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
       ik: { fN: [880, K_FL - 3, 0], fF: [850, K_FL - 3, 0] } };
     const { J: JS0, M: MS0 } = joints(ctx, fS), th = jointPt(ctx, MS0, lerp2(JS0.hip, JS0.LN.knee, .55)), shS = jointPt(ctx, MS0, JS0.shoulder);
-    // el omzun ÜSTÜNE iner: bilek omzun ön-üst kenarında, avuç geriye ve aşağı (boyun/baş/göğüs değil)
+    // ders düzeni (yönetmen tur 3): Seneca'nın uzak eli dizinde mumlu tableti tutar; yakın eli KISA bir an, kol boyu mesafeden çocuğun omzunun üstüne konar.
+    // Yüzler arası en az bir baş genişliği; el boyna, başa, göğse gitmez.
     const fakeB = { x: cx, y: K_FL - 48 * 5.1 + 4, s: 5.1, dir: -1, sty: STY_FR, lk: LK_CH, p: { torso: -.02 }, ik: { fN: [cx - 17, K_FL - 3, 0], fF: [cx + 10, K_FL - 3, 0] } };
-    const jb = joints(ctx, fakeB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [1.6, 1.0]));
+    const jb = joints(ctx, fakeB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [-.4, 4.2]));
     const hk = (k.hand || 0) * (step >= 1 ? 1 : 0);
-    const rest = [th[0] + 8, th[1] - 14];
+    if (hk > 0) { fS.p.torso += .1 * hk; const j2 = joints(ctx, fS); shS[0] = jointPt(ctx, j2.M, j2.J.shoulder)[0]; }
+    const tabP = [th[0] + 62, th[1] - 34];
+    const rest = [tabP[0] + 6, tabP[1] + 10];
     const spk = k.speak || 0, speakPt = [shS[0] + 62, shS[1] + 58]; // konuşan el kendi göğsünün önünde, omuz altında
     fS.ik.hN = lerp2(lerp2(rest, speakPt, spk), [shB[0], shB[1]], hk);
-    fS.p.wrN = lerp(0, -.55, hk) + lerp(0, -.6, spk);
-    fS.ik.hF = [th[0] - 18, th[1] - 8];
+    fS.p.wrN = lerp(0, -.9, hk) + lerp(0, -.6, spk);
+    fS.ik.hF = [tabP[0] - 30, tabP[1] + 6];
+    fS.p.neck += .1; fS.p.head += .06; // bakış tablete ve çocuğa, aşağı
     child(ctx, t, k, cx, sd);
     figure(ctx, fS);
+    if (o.tablet !== false) { // dizdeki açık mumlu tablet: köşeli diptik, hafif yatık, okunmaz çizgiler
+      ctx.save(); ctx.translate(tabP[0] - 14, tabP[1] - 2); ctx.rotate(-.28);
+      for (const dx of [-46, 2]) { ctx.fillStyle = '#B08656'; ctx.fillRect(dx, -30, 44, 32); ctx.fillStyle = '#8E5E1E'; ctx.fillRect(dx + 4, -26, 36, 24); ctx.strokeStyle = '#5A3E26'; ctx.lineWidth = 2; ctx.strokeRect(dx, -30, 44, 32);
+        ctx.strokeStyle = 'rgba(237,203,130,.7)'; ctx.lineWidth = 1.5; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(dx + 8, -20 + i * 7); ctx.lineTo(dx + 34, -20 + i * 7); ctx.stroke(); } }
+      ctx.restore();
+    }
   }
 
   // dışa açılan tek ad (önekli): kirevi.js'teki sıva maskesinin A yüzü P001'in son karesiyle aynı olsun
-  window.s1derslik_p001 = (ctx, t, u) => { const k = SEN.kPose(t); k.lift = 1; k.step = 1; classroom(ctx, t, u, k); };
+  window.s1derslik_p001 = (ctx, t, u) => { const k = SEN.kPose(t); k.lift = 1; k.step = 1; k.hand = 0; classroom(ctx, t, u, k); };
   // P001 · orta · A01-0.4 · İlk kare: oturan Seneca, eli önünde duran çocuğun omzunda; duvarda çocuğun gölgesi
   //   ara eylemler (5 sn boşluk): 'filozof'ta Seneca başını kaldırır; 'öğrenci'de çocuk iki adımla önüne gelir; kandil sürekli titrer
   //   A01@öğrenci: çocuk adım atıp öğretmenin önüne gelir · 'yaşında' el omza · 'çocuk' baş kalkar · A01@Neron: gölge büyür, defne (kollar yanda)
@@ -71,12 +81,13 @@
     const t = st.t, k = SEN.kPose(t), tF = Wd('A01', 'filozof'), tO = PE('P001', 0);
     k.lift = ramp(t, tF - .1, tF + .8, E.io2);
     k.step = ramp(t, tO - .1, tO + 1.5, E.lin);
+    const tAd = Wd('A01', 'adı'); k.hand *= 1 - ramp(t, tAd - .1, tAd + .6, E.io2); // el omuzda kısa bir an
     classroom(ctx, t, st.p, k);
   });
   // P009 · orta · A08 · İlk karenin dönüşü: 'bırakamadı'da el omuzdan çekilir; gölge kalır. 'soruya'da Seneca başını eğer.
   plan('P009', (ctx, st) => {
     const tB = PE('P009', 0), tQ = Wd('A08', 'soruya');
-    const k = { hand: 1 - ramp(st.t, tB - .1, tB + .9, E.io2), look: 1, grow: 1, wreath: 1, step: 1, lift: 1 - .6 * ramp(st.t, tQ, tQ + .8, E.io2) * (1 - ramp(st.t, tB + .2, tB + 1, E.io2)) };
+    const k = { hand: ramp(st.t, tQ - .1, tQ + .6, E.io2) * (1 - ramp(st.t, tB - .1, tB + .9, E.io2)), look: 1, grow: 1, wreath: 1, step: 1, lift: 1 - .6 * ramp(st.t, tQ, tQ + .8, E.io2) * (1 - ramp(st.t, tB + .2, tB + 1, E.io2)) };
     classroom(ctx, st.t, st.p, k, { cam: [1040, 1010, 530, 560, 1.06, 1.0] });
   });
   // P013 · geniş · B04 · Saray dersliği: boş sandalye ve küçük tabure; 'filozof'ta kapı aralanır, B04@ne: çocuk kapıdan girer (yürür, ayak kaymaz)

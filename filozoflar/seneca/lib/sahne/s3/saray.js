@@ -113,7 +113,8 @@
     O.floor(ctx, 820, 63);
     // öbekler (farklı derinlik ve ölçek; sıra yok)
     const lean = (t0) => ramp(t, t0 - .1, t0 + .8, E.io2);
-    const L1 = lean(tS), L2 = lean(tK), L3 = lean(tSa), L4 = lean(tH);
+    const L1 = lean(tS) * 1.4, L2 = lean(tK) * 1.4, L3 = lean(tSa) * 1.4, L4 = lean(tH);
+    const tD = Wd('G01', 'dolaşıyor'), tKo = Wd('G01', 'kocasıyla'), tI = Wd('G01', 'istedi'), tT = Wd('G01', 'tatlılığına');
     const fem = (robe, him) => ({ ...SEN.LK_PAU, robeCol: robe, himCol: him });
     const man = (lk, col) => ({ ...lk, garment: 'robe', himation: true, robeCol: col, himCol: '#3E3A30' });
     const P = [
@@ -124,15 +125,23 @@
       [990, 4.0, -1, fem('#3F4434', '#7A5A3A'), STY, 634, .24 * L2, .1 * L2],
       [1260, 5.1, 1, man(SEN.LK_DO2, '#33302A'), STY, 635, .22 * L3, .08 * L3],
       [1470, 4.9, -1, man(SEN.LK_DO1, '#423628'), STY, 636, .02 - .1 * L3, 0],
-      [1640, 3.5, 1, fem('#4E4436', '#5A3A2A'), STY, 637, -.08 * L4, -.06 * L4],
+      [1640, 3.5, 1, fem('#4E4436', '#5A3A2A'), STY, 637, -.08 * L4, -.06 * L4], // 'hayatın'da başını kaldırıp eve bakar
     ];
     const y0 = 940;
     P.sort((a, b) => a[1] - b[1]);
     for (const [x, s, dir, lk, sty, sd, nk, hd] of P) {
       const yy = y0 - (5.9 - s) * 75, f = { x, y: yy - 48 * s + 4, s, dir, sty, lk, seed: sd, idle: .7, p: O.flat({ torso: .03 + nk * .3, neck: .04 + nk, head: hd }), ik: { fN: [x + 10 * dir, yy - 3, 0], fF: [x - 12 * dir, yy - 3, 0] } };
       { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), q = sd % 3; f.ik.hN = q ? [sh[0] + 22 * dir, sh[1] + 58] : [sh[0] + 6 * dir, sh[1] + 92]; f.ik.hF = [sh[0] + (q === 1 ? 14 : 2) * dir, sh[1] + 88]; }
+      // (el çeneye kaldırılınca iki el birleşip 'dua eden eller' okundu: el kaldırma yok, fısıltı eğilme ve yürüyüşle)
       figure(ctx, f);
     }
+    // söylentiyi taşıyanlar (izleyici okuması: plan durağandı): öbekten öbeğe yürürler (walkScene, ayak kaymaz)
+    const W1 = ramp(t, tD, tK - .3, E.io2), W2 = ramp(t, tKo, tI + .3, E.io2), W3 = ramp(t, tT - .6, tY - .1, E.io2);
+    const st1 = 1 - Math.sin(PI * W1), st2 = 1 - Math.sin(PI * W2), st3 = 1 - Math.sin(PI * W3);
+    O.walk(ctx, lerp(90, 650, W1), 945, 5.5, t, 1, { lk: fem('#6A5A3A', '#4A3A2A'), seed: 638, stand: st1, dist: lerp(90, 650, W1) });
+    O.walk(ctx, lerp(900, 1150, W2), 905, 4.5, t, 1, { lk: man(SEN.LK_DO2, '#4A3C30'), seed: 639, stand: st2, dist: lerp(900, 1150, W2) });
+    // 'tatlılığına'da tek kadın eve yürür; 'yenildi'de kapı arkasından kapanır
+    void st3;
   });
   function brushLineSafe(ctx, x, y, w) { SEN.brushRect(ctx, x, y, w, 16, F.ochre, 641, { strokes: false }); }
 })();

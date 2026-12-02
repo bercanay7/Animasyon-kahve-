@@ -76,10 +76,12 @@
     } else if (kind === 1) { // ada: kaya ve deniz
       ctx.fillStyle = '#7E8C8A'; ctx.fillRect(x, y + h * .6, w, h * .4);
       ctx.fillStyle = '#6A4A36'; ctx.beginPath(); ctx.moveTo(x + w * .2, y + h * .62); ctx.lineTo(x + w * .38, y + h * .32); ctx.lineTo(x + w * .5, y + h * .4); ctx.lineTo(x + w * .62, y + h * .28); ctx.lineTo(x + w * .82, y + h * .62); ctx.fill();
-    } else if (kind === 2) { // saray: sütunlar ve boş taht
-      for (let i = 0; i < 4; i++) ctx.fillRect(x + w * (.14 + i * .22), y + h * .18, 10 * k, h * .68);
-      ctx.fillRect(x + w * .1, y + h * .14, w * .8, 8 * k);
-      ctx.fillRect(cx - 18 * k, by - 50 * k, 36 * k, 8 * k); ctx.fillRect(cx - 18 * k, by - 50 * k, 6 * k, 50 * k); ctx.fillRect(cx + 12 * k, by - 50 * k, 6 * k, 50 * k); ctx.fillRect(cx - 20 * k, by - 100 * k, 7 * k, 52 * k);
+    } else if (kind === 2) { // çocuk mumlu tabletle (ders): ayakta, iki eliyle açık tableti tutar (yönetmen tur 3: sütun + tabure darağacı okunuyordu)
+      ctx.fillRect(x, by, w, 4 * k);
+      const fC = { x: cx, y: by - 48 * 2.4 * k + 2, s: 2.4 * k, dir: 1, sty: { ...STY_FR, fill: '#6A4A36', cut: '#E4D3AE' }, lk: LK_CHP, still: true, p: { neck: .25, head: .15, mouthFlat: true, handN: 'flat', handF: 'flat' } };
+      { const { J, M } = joints(ctx, fC), sh = jointPt(ctx, M, J.shoulder); fC.ik = { hN: [sh[0] + 26 * k, sh[1] + 34 * k], hF: [sh[0] + 20 * k, sh[1] + 36 * k] }; fC._t = [sh[0] + 30 * k, sh[1] + 30 * k]; }
+      figure(ctx, fC);
+      ctx.save(); ctx.translate(fC._t[0], fC._t[1]); ctx.rotate(-.5); ctx.fillRect(-4 * k, -18 * k, 30 * k, 18 * k); ctx.restore();
     } else if (kind === 3) { // kır evi
       ctx.fillRect(x + w * .2, y + h * .5, w * .6, h * .3); ctx.beginPath(); ctx.moveTo(x + w * .16, y + h * .5); ctx.lineTo(cx, y + h * .34); ctx.lineTo(x + w * .84, y + h * .5); ctx.fill();
       ctx.fillStyle = '#7F8C63'; ctx.beginPath(); ctx.ellipse(x + w * .12, y + h * .42, w * .1, h * .06, 0, 0, TAU); ctx.fill();

@@ -4,12 +4,12 @@
 (() => {
   const FR = SEN.FR, STY_FR = SEN.STY_FR;
   // P022 · geniş · C04 · Fresk duvarında uzak bir pano: tahtta oturan sakallı bir filozofun gölgesi (Marcus ekimi)
-  //   'filozof'ta panodaki gölge belirir · 'yüz'de kamera panoya doğru yavaşça iter · C04@Marcus: pano bir an aydınlanır, söner
+  //   'filozof'ta panodaki gölge belirir · 'ancak'tan 'Marcus'a kamera panoya iter (yakınlaşma ×2) · C04@Marcus: pano bir an aydınlanır, söner
   //   Hale yok: ışık başın arkasında değil, panonun bütün yüzeyini eşit yıkar (dikdörtgen); başta taç yok.
   plan('P022', (ctx, st) => {
     const t = st.t, u = st.p, tF = Wd('C04', 'filozof'), tY = Wd('C04', 'yüz'), tM = PE('P022', 0);
-    const appear = ramp(t, tF - .1, tF + 1.0, E.io2), push = ramp(t, tY - .2, st.end, E.io2), lit = ramp(t, tM - .1, tM + .4, E.out2) * (1 - ramp(t, tM + .9, tM + 1.7, E.io2));
-    baseT(ctx); camAt(ctx, lerp(960, 1000, E.sine(u)) + 300 * push, lerp(520, 500, E.sine(u)) - 120 * push, lerp(.86, .9, E.sine(u)) + .45 * push);
+    const appear = ramp(t, tF - .1, tF + 1.0, E.io2), push = ramp(t, Wd('C04', 'ancak') - .2, tM + .6, E.io2), lit = ramp(t, tM - .1, tM + .35, E.out2) * (1 - ramp(t, tM + 1.0, tM + 1.9, E.io2));
+    baseT(ctx); camAt(ctx, lerp(960, 1000, E.sine(u)) + 340 * push, lerp(520, 500, E.sine(u)) - 160 * push, lerp(.86, .9, E.sine(u)) + 1.0 * push);
     SEN.frescoWall(ctx, 'S22', { dado: 820, base: 920, top: 120, phase: -60, mod: [['red', 440], ['vista', 120], ['ochre', 340], ['vista', 120]] });
     SEN.mosaicFloor(ctx, 920, 1400, 12);
     // pano (pinaks): koyu okra zemin, çerçeve
@@ -19,7 +19,7 @@
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     SEN.brushRect(ctx, x, y + h * .82, w, h * .2, '#B08A50', 2203, { strokes: false });
     if (appear > 0) {
-      ctx.globalAlpha = .55 * appear;
+      ctx.globalAlpha = .7 * appear;
       const fl = y + h * .84, s = 2.6, sty = { ...STY_FR, fill: '#5A3A22', cut: '#C9A86A' };
       // taht (gölge): arkalık sağda, kol dayanaksız sade; filozof sola bakar, sakallı, kitap rulosu dizinde
       ctx.fillStyle = '#5A3A22'; ctx.fillRect(x + 168, fl - 58, 64, 8); ctx.fillRect(x + 222, fl - 140, 9, 140); ctx.fillRect(x + 172, fl - 52, 8, 52); ctx.fillRect(x + 140, fl - 6, 40, 6);
@@ -27,7 +27,7 @@
         p: { torso: .06, neck: .1, head: .08, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x + 156, fl - 3, 0], fF: [x + 166, fl - 3, 0], hN: [x + 176, fl - 66], hF: [x + 186, fl - 62] } });
     }
     ctx.restore();
-    if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,226,170,${(.45 * lit).toFixed(3)})`; ctx.fillRect(x - 16, y - 16, w + 32, h + 32); ctx.restore(); }
+    if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = `rgba(255,226,170,${(.7 * lit).toFixed(3)})`; ctx.fillRect(x - 16, y - 16, w + 32, h + 32); ctx.restore(); }
     SEN.frameLines(ctx, x - 16, y - 16, w + 32, h + 32, 6, FR.cream, 3, 2210);
     // sıcak oda ışığı soldan (görünmeyen kandil)
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 380, 700, 900, 'rgba(255,220,160,.5)'); ctx.restore();

@@ -36,6 +36,7 @@
       if (lit < 1) { c.fillStyle = `rgba(30,20,14,${(.35 * (1 - lit)).toFixed(3)})`; c.fillRect(MP.x, MP.y, MP.w, MP.h); }
     });
     // kandil ayağı (solda, alçakta): tek sürekli hareket alevde
-    SEN.lampStand(ctx, 70, 1000, 330, t, 1.0);
-  });
+    // (izleyici okuması 8:08: kırmızı duvardaki kandil parıltısı ve geçişteki kırmızı lekeler kan okunuyordu: kandil kaldırıldı, geçiş kesme)
+    motesN(ctx, t, 26, 731, 700, 600, 600, 320, .35);
+  }, { tr: { type: 'cut' } });
 })();

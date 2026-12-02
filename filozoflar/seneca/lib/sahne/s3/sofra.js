@@ -77,7 +77,8 @@
   //   'subay'da kapı açılır; F04@soru: subay içeri adım atar (ayak kaymaz); dost 1 kapıya döner; F04@açık: Seneca başını dik tutar.
   plan('P047', (ctx, st) => {
     const t = st.t, tS = Wd('F04', 'subay'), tQ = PE('P047', 0), tA = PE('P047', 1), dr = ramp(t, tS - .3, tS + .6, E.io2);
-    baseT(ctx); camAt(ctx, lerp(1000, 1030, E.sine(st.p)), lerp(560, 570, E.sine(st.p)), lerp(.9, .94, E.sine(st.p)));
+    // başkan (izleyici okuması): P048 ile aynı geniş kadraj olmasın: orta plan, kapı ve Seneca'nın kalkan başı arasında, sağdan; kapıya doğru yavaş iter
+    baseT(ctx); camAt(ctx, lerp(1110, 1190, E.sine(st.p)), lerp(600, 565, E.sine(st.p)), lerp(1.55, 1.66, E.sine(st.p)));
     s3sofra_dinner(ctx, t, { door: dr, turn: dr > .5, drop: 0, sUp: .12 * ramp(t, tA - .1, tA + .7, E.io2), centurion: centurion(t, { op: dr, step: ramp(t, tQ - .2, tQ + 1.0, E.lin), tablet: false }) });
   });
   // P048 · orta · F05 · Yüzbaşı emri bildirir (kapı U2)
@@ -128,12 +129,15 @@
     // dostların duvardaki gölgeleri (alev eğilince kayar)
     const a2 = ramp(t, tAn - .1, tAn + .7, E.io2), a1 = ramp(t, tK - .1, tK + .7, E.io2);
     SEN.couch(ctx, 920, 1720, 860, { dx: -70, dy: -40, leg: 80, pillow: 1680, k: .9 });
-    const fD1 = s3sofra_leanArms(ctx, s3sofra_recliner({ x: 1540, y: 842, s: 6.0, dir: -1, sty: STY, lk: SEN.LK_DO1, seed: 61, idle: .5 }, { lean: .55, nod: .15 + .2 * a1, p: { blink: a1 > .5 ? 1 : undefined } }), 0);
+    // izleyici okuması: yaslanan dost secde gibi okunuyordu: sedirin ucunda oturur, başı ellerinde ('kardeşini'de daha da eğilir)
+    const fD1 = { x: 1500, y: 860 - 30, s: 6.0, dir: -1, sty: STY, lk: SEN.LK_DO1, seed: 61, idle: .5, extra: SEN.drape(SEN.LK_DO1.himCol),
+      p: O.flat({ torso: .3 + .08 * a1, neck: .45 + .1 * a1, head: .25, blink: a1 > .5 ? 1 : undefined }), ik: { fN: [1400, 990, 0], fF: [1430, 990, 0] } };
+    { const { J, M } = joints(ctx, fD1), f1 = headPt(ctx, J, M, [4.6, -2.6]), f2 = headPt(ctx, J, M, [2.6, -1.2]); fD1.ik.hN = [f1[0] + 6, f1[1] + 10]; fD1.ik.hF = [f2[0] + 4, f2[1] + 12]; }
     const fD2 = { x: 1180, y: 860 - 30, s: 6.0, dir: -1, sty: STY, lk: SEN.LK_DO2, seed: 62, idle: .6, extra: SEN.drape(SEN.LK_DO2.himCol),
       p: O.flat({ torso: .06, neck: .12 + .25 * a2, head: .06 + .12 * a2 }), ik: { fN: [1080, 990, 0], fF: [1110, 990, 0] } };
     { const th = seat(ctx, fD2); fD2.ik.hN = [th[0] - 10, th[1] - 12]; fD2.ik.hF = [th[0] + 12, th[1] - 6]; }
     O.shadow(ctx, [fD2, fD1].map(f => ({ ...f, x: f.x + 60 + 90 * lean, y: f.y - 40 })), { a: .22, blur: 6, col: '#3A1A0E' });
-    figure(ctx, fD2); figure(ctx, fD1); SEN.legCover(ctx, fD1, '#4A3C2C');
+    figure(ctx, fD2); figure(ctx, fD1);
     // kandil (küçük masada), alev 'hocasını'nda eğilir
     SEN.brushRect(ctx, 820, 900, 170, 20, '#7A5A40', 501, { strokes: false });
     ctx.fillStyle = '#4A3426'; ctx.fillRect(860, 918, 14, 90); ctx.fillRect(936, 918, 14, 90);

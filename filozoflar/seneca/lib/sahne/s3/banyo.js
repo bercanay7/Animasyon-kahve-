@@ -170,18 +170,20 @@
 
   // P056 · geniş · F13 · Öteki oda: haberci koşarak gelir; köleler Paulina'nın yanında
   //   F13@ölmeyecek: haberci durur. Ara (eylemsiz 7 sn): 'Nedeni'nde ayaktaki köle habercive döner; 'zalimliğinin'de haberci tableti indirir;
-  //   'hocasını'nda kamera duvardaki panoya kayar. F13@söylemişti: kısa geri dönüş: E05'in sarılması bir panoda
-  //   (tek kol, omuzdan; ikisi de aynı yöne bakar, yüzler ayrık; Neron yetişkin: koyu profil, gülümsemesiz).
+  //   'hocasını'nda kamera duvardaki panoya kayar. F13@söylemişti: kısa geri dönüş panosu (tahttaki Neron'un gölgesi ve karşısında Seneca; dokunma yok).
   const MEM = { x: 1330, y: 170, w: 330, h: 380 };
+  // geri dönüş panosu (izleyici okuması: sarılma panosunda el boyuna gidiyor, "boğma" okunuyordu → değiştirildi):
+  // "hocasını bırakmadığı gün": tahtta oturan Neron'un gölgesi, karşısında ayakta Seneca, başı eğik; aralarında boşluk, dokunma yok.
   const embrace = (ctx, t, lit) => {
     ctx.fillStyle = mixCol('#C9B48E', '#E6D6B4', lit); ctx.fillRect(MEM.x - 10, MEM.y - 10, MEM.w + 20, MEM.h + 20);
-    const s = 3.4, yb = MEM.y + MEM.h - 28, y = yb - 48 * s + 4;
-    const fS = { x: MEM.x + 205, y, s, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_SEN, seed: 7, idle: .2, p: O.flat({ torso: .02, neck: 0, head: .04 }), ik: { fN: [MEM.x + 200, yb - 3, 0], fF: [MEM.x + 176, yb - 3, 0] } };
-    const fN = { x: MEM.x + 95, y: y + 6, s: s * .98, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_NER_A, seed: 8, idle: .2, p: O.flat({ torso: .16, neck: .1, head: .06 }), ik: { fN: [MEM.x + 102, yb - 3, 0], fF: [MEM.x + 78, yb - 3, 0] } };
-    { const a = joints(ctx, fS), shS = jointPt(ctx, a.M, add(a.J.shoulder, [-3.4, 3.2])), b = joints(ctx, fN), hipS = jointPt(ctx, a.M, a.J.hip);
-      fN.ik.hN = [shS[0] - 4, shS[1] + 2]; fN.ik.hF = [jointPt(ctx, b.M, b.J.hip)[0] + 10, jointPt(ctx, b.M, b.J.hip)[1] - 4];
-      fS.ik.hN = [hipS[0] + 14, hipS[1] + 6]; fS.ik.hF = [hipS[0] - 8, hipS[1] + 8]; }
-    figure(ctx, fS); figure(ctx, fN);
+    const yb = MEM.y + MEM.h - 28, s = 3.2;
+    ctx.fillStyle = F.floor; ctx.fillRect(MEM.x, yb, MEM.w, 40);
+    const fN = { x: MEM.x + 235, y: yb - 22 * s, s, dir: -1, lk: SEN.LK_NER_A, still: true, p: O.flat({ torso: .04, neck: .04, head: .02, hipN: 1.5, knN: 1.5, hipF: 1.45, knF: 1.45 }) };
+    { const { J, M } = joints(ctx, fN), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .7)); fN.ik = { hN: [th[0] - 6, th[1] - 10], hF: [th[0] + 12, th[1] - 8] }; }
+    O.shadow(ctx, fN, { a: .55, blur: 2, col: '#2A0E08', extra: x => { x.fillStyle = '#000'; x.fillRect(MEM.x + 200, yb - 22 * s, 90, 12); x.fillRect(MEM.x + 278, yb - 130, 12, 130); } });
+    const fS = { x: MEM.x + 95, y: yb - 48 * s + 4, s, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_SEN, seed: 7, idle: .2, p: O.flat({ torso: .04, neck: .22, head: .14 }), ik: { fN: [MEM.x + 104, yb - 3, 0], fF: [MEM.x + 84, yb - 3, 0] } };
+    { const { J, M } = joints(ctx, fS), hip = jointPt(ctx, M, J.hip); fS.ik.hN = [hip[0] + 10, hip[1] + 30]; fS.ik.hF = [hip[0] - 6, hip[1] + 32]; }
+    figure(ctx, fS);
     ctx.fillStyle = `rgba(150,120,80,${(.35 - .2 * lit).toFixed(3)})`; ctx.fillRect(MEM.x - 10, MEM.y - 10, MEM.w + 20, MEM.h + 20);
   };
   plan('P056', (ctx, st) => {
@@ -195,7 +197,7 @@
     SEN.lampStand(ctx, 1780, 900, 300, t, 1.1);
     // Paulina sedirde yatar (örtü göğüste, kol dışarıda); köleler yanında: biri sedirin ucunda oturur, biri ayakta
     SEN.couch(ctx, 620, 1460, 900, { dx: 60, dy: -40, leg: 90, pillow: 680 });
-    const fP = O.lying({ x: 860, y: 850, s: 5.6, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 92, idle: .3 }, { sit: .5, up: -.1, p: { blink: .5 } }); // yaşıyor: yarı yaslı, gözler yarı açık (başkan: taşta beden okunmasın)
+    const fP = O.lying({ x: 860, y: 850, s: 5.6, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 92, idle: .3, extra: SEN.drape('#5B5240') }, { sit: .5, up: -.1, p: { blink: .5 } }); // yaşıyor: yarı yaslı, gözler yarı açık (başkan: taşta beden okunmasın)
     { const { J, M } = joints(ctx, fP), sh = jointPt(ctx, M, J.shoulder); fP.ik = { hF: [sh[0] + 50, sh[1] + 40], hN: [sh[0] + 120, sh[1] + 64] }; }
     figure(ctx, fP); O.blanket(ctx, fP, '#5B5240'); O.armOver(ctx, fP, 'N');
     const turn = ramp(t, tN - .1, tN + .6, E.io2);
@@ -227,7 +229,7 @@
     const fK1 = { x: 560, y: FK - 48 * s1 + 4, s: s1, dir: 1, sty: SEN.STY_FR, lk: { ...SEN.LK_PAU, robeCol: '#4A4A3A', himCol: '#6A5A44' }, seed: 571, idle: .4,
       p: O.flat({ torso: .3, neck: .22, head: .12 }), ik: { fN: [572, FK - 3, 0], fF: [548, FK - 3, 0] } };
     // Paulina: yarı oturur (gövde geriye yaslı, göğüs yukarıda), bacaklar sedir boyunca; başı yana eğik, gözler yarı açık
-    const fP = O.lying({ x: 800, y: 905, s: 6.4, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 572, idle: .4 }, { sit: .8, up: -.05 - .1 * wake, nod: .1 - .08 * wake, p: { hipN: 1.6, knN: .15, hipF: 1.52, knF: .05, ankN: -.1, ankF: 0, blink: .55 - .3 * wake, wrN: .2 + Math.sin((t - tK) * 20) * .14 * tw, handN: tw > .3 ? 'open' : 'flat' } });
+    const fP = O.lying({ x: 800, y: 905, s: 6.4, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 572, idle: .4, extra: SEN.drape('#55603F') }, { sit: .8, up: -.05 - .1 * wake, nod: .1 - .08 * wake, p: { hipN: 1.6, knN: .15, hipF: 1.52, knF: .05, ankN: -.1, ankF: 0, blink: .55 - .3 * wake, wrN: .2 + Math.sin((t - tK) * 20) * .14 * tw, handN: tw > .3 ? 'open' : 'flat' } });
     const P = joints(ctx, fP), shP = jointPt(ctx, P.M, P.J.shoulder), hipP = jointPt(ctx, P.M, P.J.hip);
     fP.ik = { hN: [shP[0] + 105, shP[1] + 55], hF: [hipP[0] + 40, hipP[1] - 10] }; // ön kol kucakta, dirsek bükük (öne uzanan düz kol yok)
     { const shT = jointPt(ctx, P.M, add(P.J.shoulder, [-4.5, 7.5])), k = joints(ctx, fK1), sh1 = jointPt(ctx, k.M, k.J.shoulder); // el kürek kemiğinde/omuz arkasında (başa değil)

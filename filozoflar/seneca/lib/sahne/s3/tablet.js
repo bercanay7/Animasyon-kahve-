@@ -8,6 +8,33 @@
   const wHat = (id, pre) => { const x = (window.WORDS || []).find(w => w.id === id && w.w.startsWith(pre)); return x ? x.s : S(id); };
   const O = new Proxy({}, { get: (_, k) => window.s3_ortak[k] });
   const F = SEN.FR, STY = SEN.STY_FR;
+  // SEN.writingHand'in yerel kopyası (önekli): kolluk rengi parametre. Tacitus'un eli mavi kolluklu (izleyici okuması: Seneca'nın eliyle karışıyordu).
+  const s3tablet_writingHand = (ctx, tip, a, k, sleeve = '#4E3426') => {
+    const TIP = [130, -9]; // tur 2: kalemin parmaktan taşan ucu kısa (gösterme çubuğu okunmasın)
+    ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(a); ctx.scale(k, k);
+    const flipY = Math.cos(a) < 0 ? -1 : 1; ctx.scale(1, flipY); ctx.translate(-TIP[0], -TIP[1]);
+    const fill = SEN.STY_FR.fill, ol = '#120C09', ln = SEN.STY_FR.cut;
+    const shape = (pts, f = fill) => { ctx.beginPath(); spline(ctx, pts, true, .8); ctx.fillStyle = f; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = ol; ctx.stroke(); };
+    // ön kol (bilekten -x yönüne, kadraj dışına) ve üstüne sarkan toga kıvrımı
+    shape([[6, -20], [-60, -26], [-420, -40], [-420, 46], [-60, 26], [6, 20]]);
+    shape([[-150, -36], [-110, -44], [-70, -30], [-60, 6], [-90, 40], [-420, 60], [-420, -52], [-250, -50]], sleeve);
+    ctx.strokeStyle = ln; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (const y0 of [-30, -8, 18]) { ctx.beginPath(); ctx.moveTo(-80, y0 * .7); ctx.quadraticCurveTo(-200, y0 + 6, -420, y0 * 1.3); ctx.stroke(); }
+    // kalem (önce: parmaklar üstüne biner); arka ucu düz (silme ucu)
+    ctx.strokeStyle = '#3E3A36'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-30, -44); ctx.lineTo(TIP[0], TIP[1]); ctx.stroke();
+    ctx.save(); ctx.translate(-30, -44); ctx.rotate(Math.atan2(TIP[1] + 44, TIP[0] + 30)); ctx.fillStyle = '#3E3A36'; ctx.fillRect(-20, -8, 20, 16); ctx.restore();
+    // kıvrık parmaklar (alt), avuç, işaret parmağı kalem boyunca, başparmak üstte
+    for (const [x, y, r] of [[66, 14, 11], [54, 24, 11], [38, 28, 10]]) { ctx.beginPath(); ctx.ellipse(x, y, r * 1.25, r, .3, 0, TAU); ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = ol; ctx.stroke(); }
+    shape([[0, -22], [30, -28], [58, -22], [70, -8], [66, 8], [44, 20], [12, 22], [-4, 8]]);
+    // işaret parmağı kalemin üstüne kıvrılır (uzanıp göstermez: 'çubukla gösteren öğretmen' okunmasın); başparmak kalemin altında, kısa
+    shape([[54, -24], [84, -26], [104, -20], [112, -12], [106, -6], [90, -10], [60, -8]]);
+    shape([[34, -12], [64, -4], [92, -2], [100, 4], [90, 8], [62, 6], [36, 2]]);
+    ctx.strokeStyle = ln; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(86, -24); ctx.quadraticCurveTo(90, -18, 88, -11); ctx.stroke();       // işaret parmağı eklemi
+    ctx.beginPath(); ctx.moveTo(4, -10); ctx.quadraticCurveTo(10, 0, 4, 12); ctx.stroke();          // bilek
+    ctx.beginPath(); ctx.moveTo(70, -2); ctx.quadraticCurveTo(74, 2, 72, 6); ctx.stroke();     // başparmak eklemi
+    ctx.restore();
+  };
   // ── iki pano (H04): sol, Seneca'nın kalemi (SEN.tablet bir katmana çizilir, panoya yerleşir); sağ, buhar ve içinde oturan yaşlı adamın gölgesi ──
   const pairLeft = (ctx, x, y, w, h, t, u, o = {}) => O.panel(ctx, x, y, w, h, c => O.memory(c, x, y, w, h, lx => SEN.tablet(lx, t, u, { times: o.times, t0: o.t0, cam: 'kanat', z: [1.55, 1.62], left: [] }), { sepia: false }));
   const pairRight = (ctx, x, y, w, h, t, k = .5) => O.panel(ctx, x, y, w, h, c => {
@@ -107,8 +134,11 @@
     ctx.restore();
     for (const xx of [X0, X1]) { ctx.fillStyle = '#B89A6A'; ctx.fillRect(xx - 22, Y0 - 20, 44, Y1 - Y0 + 40); ctx.fillStyle = '#8A6A44'; ctx.fillRect(xx - 22, Y0 - 20, 10, Y1 - Y0 + 40); ctx.strokeStyle = '#4A3420'; ctx.lineWidth = 2; ctx.strokeRect(xx - 22, Y0 - 20, 44, Y1 - Y0 + 40); }
     // kalem: önce altını çizer, 'Söz'de kalkıp ikinci sütuna geçer
-    const tip = t < tS ? [ux0 + 250 * ul, uy - 2 - 30 * (1 - ramp(t, tH - .6, tH, E.io2))] : lerp2([ux0 + 250, uy - 30], [mx, my - 12 + 70 * mk], ramp(t, tS, tS + .3, E.io2));
-    SEN.writingHand(ctx, tip, Math.atan2(-.5, -.86), 1.5);
+    // ara: 'aktarırken'den 'halk'a kadar kalem bir satır yazar (yazının ucu sağa ilerler), sonra altını çizeceği satıra iner
+    const tAk = Wd('G02', 'aktarırken'), wl = ramp(t, tAk - .2, tH - .7, E.lin), wy = Y0 + 50 + 3 * 34 - 4, wTip = [ux0 + 20 + 230 * wl + Math.sin(t * 18) * 4, wy + Math.cos(t * 14) * 2];
+    const tip0 = t < tH - .6 ? wTip : lerp2(wTip, [ux0, uy - 2], ramp(t, tH - .6, tH - .05, E.io2));
+    const tip = t < tS ? (t < tH ? tip0 : [ux0 + 250 * ul, uy - 2]) : lerp2([ux0 + 250, uy - 30], [mx, my - 12 + 70 * mk], ramp(t, tS, tS + .3, E.io2));
+    s3tablet_writingHand(ctx, tip, Math.atan2(-.5, -.86), 1.5, '#36404A');
     // 'kocasına'da köşede küçük pano: D03 masa dizisi (fildişi ayaklı masalar uzaklaşır)
     const pa = ramp(t, tK - .15, tK + .35, E.io2) * (1 - ramp(t, st.end - .6, st.end - .1, E.lin));
     if (pa > 0) { ctx.save(); ctx.globalAlpha = pa; O.panel(ctx, 1180, 120, 420, 260, c => {

@@ -142,19 +142,22 @@
   //   B09@durduruyor: muhafız durur, hançeri indirir ve kınına sokar · 'Seneca'da Seneca başını muhafıza kaldırır · B09@komutanı: komutan başını eğer
   plan('P018', (ctx, st) => {
     const t = st.t, u = st.p, tD = PE('P018', 0), tK = PE('P018', 1), tS = Wd('B09', 'Seneca');
-    baseT(ctx); camAt(ctx, lerp(980, 1010, E.sine(u)), lerp(560, 570, E.sine(u)), lerp(.98, 1.04, E.sine(u)));
+    baseT(ctx); camAt(ctx, lerp(940, 980, E.sine(u)), lerp(590, 600, E.sine(u)), lerp(1.12, 1.18, E.sine(u)) + .12 * ramp(t, tD - .3, tD + 1.2, E.io2));
     wall(ctx, 'SC', { mod: [['red', 300], ['vista', 110], ['ochre', 300], ['vista', 110]], phase: -40, seed: 9, dado: 740, base: 820 });
     for (let i = 0; i < 6; i++) column(ctx, 90 + i * 360, 100, 830, 60);
     const fl = 900; SEN.brushRect(ctx, -400, 820, 2800, 500, FR.floor, 18, { dens: .4 });
     // muhafız: sağdan yürür (walkScene, ayak kaymaz), 'durduruyor'da durur
-    const go = ramp(t, st.at, tD + .1, E.lin), gx = lerp(1780, 1230, go), stand = ramp(t, tD - .5, tD + .1, E.io2), lower = ramp(t, tD, tD + .8, E.io2), sheath = ramp(t, tD + .8, tD + 1.6, E.io2);
+    const go = ramp(t, st.at, tD + .1, E.lin), gx = lerp(1760, 1180, go), stand = ramp(t, tD - .5, tD + .1, E.io2), lower = ramp(t, tD, tD + .8, E.io2), sheath = ramp(t, tD + .8, tD + 1.6, E.io2);
     let gW = null, gHip = null;
-    walkScene(ctx, null, gx, 5.6, t, -1, { ground: { y: () => fl, a: () => 0 }, noCam: true, sty: STY_FR, lk: SEN.LK_CEN, stand, lean: .06 * (1 - stand),
+    walkScene(ctx, null, gx, 6.2, t, -1, { ground: { y: () => fl, a: () => 0 }, noCam: true, sty: STY_FR, lk: SEN.LK_CEN, stand, lean: .06 * (1 - stand),
       p: { shN: lerp(.35, .05, lower), elN: lerp(.55, .1, lower) + .3 * sheath, handN: 'fist', mouthFlat: true }, onJoints: (J, M) => { gW = jointPt(ctx, M, J.AN.wr); gHip = jointPt(ctx, M, J.hip); } });
-    // kın (kalçada) ve hançer (bıçak aşağı dönük; kan yok); 'durduruyor'dan sonra kına girer
-    if (gHip) { ctx.strokeStyle = '#2C2520'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(gHip[0] - 16, gHip[1] - 6); ctx.lineTo(gHip[0] - 4, gHip[1] + 56); ctx.stroke(); }
-    if (gW && sheath < 1) { const tip = lerp2([gW[0] - 6, gW[1] + 70], [gHip[0] - 4, gHip[1] + 56], sheath), hb = lerp2([gW[0] - 2, gW[1] + 18], [gHip[0] - 14, gHip[1] - 4], sheath);
-      ctx.strokeStyle = '#9A958A'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(hb[0], hb[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke(); ctx.fillStyle = '#3E2A1E'; ctx.fillRect(hb[0] - 9, hb[1] - 4, 18, 6); }
+    // kın (kalçada, kabzası görünür) ve hançer: yürürken elde, bıçak AŞAĞI dönük ve iri (okunsun); 'durduruyor'dan sonra kına girer, kabza kında görünür kalır. Kan yok.
+    if (gHip) { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#2C2520'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(gHip[0] - 18, gHip[1] - 4); ctx.lineTo(gHip[0] - 2, gHip[1] + 76); ctx.stroke(); ctx.strokeStyle = FR.ochreD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(gHip[0] - 15, gHip[1] + 12); ctx.lineTo(gHip[0] - 6, gHip[1] + 56); ctx.stroke(); ctx.restore(); }
+    if (gW) { const inS = E.io2(sheath), hb = lerp2([gW[0] - 2, gW[1] + 14], [gHip[0] - 20, gHip[1] - 12], inS), dirv = lerp2([.06, 1], [.2, 1], inS), L = lerp(96, 16, inS);
+      const tip = [hb[0] + dirv[0] * L, hb[1] + dirv[1] * L];
+      ctx.save(); ctx.lineCap = 'butt'; ctx.strokeStyle = '#3A3430'; ctx.lineWidth = 12; ctx.beginPath(); ctx.moveTo(hb[0], hb[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+      ctx.strokeStyle = '#D8D2C4'; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(hb[0], hb[1]); ctx.lineTo(tip[0], tip[1]); ctx.stroke();
+      ctx.fillStyle = '#3E2A1E'; ctx.fillRect(hb[0] - 13, hb[1] - 6, 26, 8); ctx.fillStyle = FR.ochreD; ctx.beginPath(); ctx.arc(hb[0], hb[1] - 16, 6, 0, TAU); ctx.fill(); ctx.fillStyle = '#3E2A1E'; ctx.fillRect(hb[0] - 4, hb[1] - 14, 8, 10); ctx.restore(); }
     // Seneca ve komutan (sağa, muhafıza bakar)
     const up = ramp(t, tS - .1, tS + .6, E.io2), bow = ramp(t, tK - .1, tK + .7, E.io2);
     const fC = standing(780, fl, 5.9, 1, SEN.LK_CEN, 21, { neck: .05 + .3 * bow, head: .04 + .2 * bow, handN: 'fist' });

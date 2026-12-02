@@ -61,6 +61,19 @@ Yer tutucu kalmadı: 25/25 plan gerçek sahne. Sabit saniye yok; her olay `PE`, 
   - Paulina sedirin öbür ucunda oturur, Seneca'ya döner. Dost 1 aynı pozun aynası. SAHİP-3 bunu kopyalayabilir.
 - **P001 ve P009:** el çocuğun yakın omzunun üstüne iner (`shoulder + [1.6, 1.0]`, `wrN` −.55); boyna ya da arka omza uzanmaz. Öbür el kendi dizinde. Tam boyda yeniden bakıldı.
 
+**Yönetmen tur 3 (Fable okuması):**
+- **P001, P009, P014:** ders düzeni.
+  - Çocuk öğretmenin dizlerinin arasında değil, bir adım yanında durur (x 1020).
+  - Seneca dizinde açık mumlu bir tablet tutar.
+  - Yakın el kol boyu mesafeden, kısa bir an çocuğun üst koluna/omuz başına konar: P001'de 'yaşında'dan 'adı'ya, P009'da 'soruya'dan 'bırakamadı'ya.
+  - Yüzler arası ≥ ~1 baş genişliği. El boyna, başa, göğse gitmez.
+  - Sapma: çocuk sağa değil, tablete (sola) bakar. Profilde ikisi de sağa bakarsa çocuk öğretmene sırtını döner ve tablet görünmez.
+  - Not: uzanan kol neredeyse yatay. Ama elin altında çocuğun kolu var, havada açık avuç ya da defne yok; selam okunmuyor.
+  - P072 (SAHİP-3) boş derslik, figür yok.
+- **P006 ve P007:** dördüncü pano (sütunlar + tabure) darağacı okunuyordu. Yerine "çocuk elinde açık tabletle" sahnesi kondu.
+- **P018:** hançer iri ve açık renkli, bıçağı aşağı dönük; kın ve kabzası görünür. 'durduruyor'da kına girer, kamera hafifçe iter.
+- **P022:** 'ancak'tan 'Marcus'a kamera panoya iter (yakınlaşma ×2). 'Marcus'ta pano belirgin aydınlanır, sonra söner. Gölge daha belirgin.
+
 ## Yakalanan ve düzeltilen simgeler
 | Bulgu | Nerede | Düzeltme |
 |---|---|---|

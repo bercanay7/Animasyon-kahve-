@@ -75,6 +75,16 @@ Kör okumaya bırakılanlar:
 - P061'de buhar içindeki seyrek pencere.
 
 ## Başkanın notları (sonradan gelen)
+- **İzleyici okuması (Fable, başkan doğruladı):**
+  1. **P047:** artık orta plan, sağdan. Kapıdan giren asker ve Seneca'nın kalkan başı görünüyor; P048'in geniş kadrajıyla aynı değil.
+  2. **P050:** secde gibi okunan dost 1 sedirin ucunda oturuyor, başı ellerinde.
+  3. **P056:** "boğma" okunan sarılma panosu değişti. Yerine tahttaki Neron'un gölgesi ve karşısında başı eğik Seneca var; aralarında temas yok.
+  4. **P057 ve P056:** Paulina'nın kalçası kumaşla örtüldü (`SEN.drape`).
+  5. **P063–P065, her ~3 sn'de sözcüğe bağlı bir eylem:**
+     - **P063:** söylentiyi iki kişi öbekten öbeğe yürüyerek taşır ('dolaşıyor' → 'korktuğu', 'kocasıyla' → 'istedi'), öbekler belirgin eğilir, 'yenildi'de kapı kapanır. Ağız/çene hizasına kalkan el iki elin birleşmesiyle 'dua eden eller' okundu; el kaldırılmadı.
+     - **P064:** el, `SEN.writingHand`'in önekli yerel kopyasıyla (`s3tablet_writingHand`) Tacitus'un mavi kolluğunu giyiyor. 'aktarırken'de bir satır yazar, sonra 'halk'ta altını çizer.
+     - **P065:** Paulina daha yaşlı (kambur, gri saç). 'yaşadı'da yaprak düşer, 'yüzü'nde el göğsüne kalkar, 'solgundu'da renk çekilir, 'gece'de başı kalkar, 'hayat'ta esinti.
+  6. **8:08'deki kırmızı leke:** P072 → P073 eşikli çözülmesinde kırmızı duvar lekeleri ve P073'te kırmızı duvara düşen kandil parıltısı kan okunuyordu. P073'ün geçişi kesmeye çevrildi (`tr: cut`), kandil kaldırıldı; yerine hafif toz noktaları.
 - **Yaslanma (bütün film taraması):** P003'ün kopyası da yüzüstü okunuyordu. Bu yüzden P047–P050'de Roma ziyafet pozu yerel olarak kuruldu (`s3sofra_recliner`, `s3sofra_leanArms`):
   - göğüs yaklaşık 70° dik, baş yüksek;
   - uzak dirsek yastıkta, kalça sedirde;

@@ -187,7 +187,7 @@
   // Sonu görünmeyen aynı yuvarlak limon ağacı masalar, kıvrık fildişi ayaklar (kapak B, K3 tur 3 masası). En öndeki masa kehribar; Seneca orada.
   //   D03@fildişi: fildişi ayaklarda ışık dalgası geçer (ara) · D03@beş: uzak sıralar sisten çıkar (ara)
   //   D03@masa: kamera dizinin içine kayar · D03@yazıp: Seneca kalemi kaldırır (ara) · D03@zorbanın: yazar
-  function tableAt(ctx, x, y, k, top, leg, edge, grain, shine = 0) {
+  function tableAt(ctx, x, y, k, top, leg, edge, grain, shine = 0, lamp = -1, t = 0) {
     const R = 150 * k, ry = 56 * k, th = 30 * k, L = 100 * k;
     const legAt = (lx, ly, sg, col) => { ctx.fillStyle = col; ctx.strokeStyle = 'rgba(40,24,14,.6)'; ctx.lineWidth = Math.max(1, 2 * k);
       ctx.beginPath(); ctx.moveTo(lx - 9 * k, ly); ctx.bezierCurveTo(lx + sg * 26 * k - 9 * k, ly + L * .3, lx + sg * 2 * k - 6 * k, ly + L * .7, lx + sg * 4 * k - 4 * k, ly + L * .88);
@@ -202,6 +202,13 @@
     for (let i = 0; i < 6; i++) { const yy = y - ry + (i + .5) * ry * 2 / 6; ctx.beginPath(); ctx.moveTo(x - R, yy); ctx.bezierCurveTo(x - R * .4, yy - 10 * k + i * 3 * k, x + R * .2, yy + 12 * k, x + R, yy - 6 * k); ctx.stroke(); }
     ctx.restore();
     ctx.strokeStyle = 'rgba(30,14,6,.5)'; ctx.lineWidth = Math.max(1, 2 * k); ctx.beginPath(); ctx.ellipse(x, y, R, ry, 0, 0, TAU); ctx.stroke();
+    if (lamp >= 0) { // her masada aynı pişmiş toprak kandil; lamp 0..1 yanar (alev + yumuşak ışık)
+      const lx = x + R * .25, ly = y - 4 * k;
+      ctx.fillStyle = '#7A4A2E'; ctx.beginPath(); ctx.ellipse(lx, ly, 26 * k, 10 * k, 0, 0, TAU); ctx.fill(); ctx.fillRect(lx + 18 * k, ly - 5 * k, 16 * k, 7 * k);
+      if (lamp > 0) { const fh = (22 + 3 * Math.sin(t * 11 + x)) * k * lamp;
+        ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, lx + 30 * k, ly - 12 * k, 120 * k, `rgba(255,190,110,${(.28 * lamp).toFixed(3)})`); ctx.restore();
+        ctx.fillStyle = '#F6C66E'; ctx.beginPath(); ctx.moveTo(lx + 26 * k, ly - 4 * k); ctx.quadraticCurveTo(lx + 32 * k, ly - 4 * k - fh * .6, lx + 30 * k, ly - 4 * k - fh); ctx.quadraticCurveTo(lx + 24 * k, ly - 4 * k - fh * .5, lx + 26 * k, ly - 4 * k); ctx.fill(); }
+    }
   }
   const VX = 1150, VY = 150;
   const PP = (X, Z) => [VX + X / Z, VY + 900 / Z];
@@ -222,16 +229,17 @@
       // 'beş'te uzak sıralar sisten çıkar (sis geri çekilir)
       const fogL = lerp(5.5, 11, o.far), fog = clamp((it.Z - 1.6) / fogL);
       const sh = clamp(1 - Math.abs((x - lerp(-400, 2300, o.sweep)) / 260)) * (1 - fog) * (o.sweep > 0 && o.sweep < 1 ? 1 : 0);
-      tableAt(ctx, x, y - 100 * k, k, mixCol('#8A7258', '#3A1A12', fog), mixCol('#E6DCC4', '#4A221A', Math.min(1, fog * 1.1)), mixCol('#5A4434', '#2E120C', fog), `rgba(50,30,20,${(.3 * (1 - fog)).toFixed(3)})`, sh);
+      tableAt(ctx, x, y - 100 * k, k, mixCol('#8A7258', '#3A1A12', fog), mixCol('#E6DCC4', '#4A221A', Math.min(1, fog * 1.1)), mixCol('#5A4434', '#2E120C', fog), `rgba(50,30,20,${(.3 * (1 - fog)).toFixed(3)})`, sh, ramp(t, o.tL + it.zi * .28, o.tL + it.zi * .28 + .4, E.out2), t);
     }
   }
   plan('P028', (ctx, st) => {
     const t = st.t, tFi = Wd('D03', 'fildişi'), tB = Wd('D03', 'beş'), tM = PE('P028', 0), tZ = PE('P028', 1), tY = Wd('D03', 'yazıp');
-    const o = { sweep: ramp(t, tFi - .1, tFi + 1.6, E.lin), far: ramp(t, tB - .2, tB + 1.4, E.io2) };
+    const o = { sweep: ramp(t, tFi - .1, tFi + 1.6, E.lin), far: ramp(t, tB - .2, tB + 1.4, E.io2), tL: Wd('D03', 'tarihçi') }; // 'tarihçi'den itibaren kandiller sıra sıra, önden arkaya yanar
     baseT(ctx);
     // geniş başlar (yüksekten), 'masa'da dizinin içine, öndeki masaya kayar
     const m = ramp(t, tM - .1, tM + 2.4, E.io2);
-    camAt(ctx, lerp(lerp(1010, 1000, st.p), 930, m), lerp(560, 690, m), lerp(1.0 + .02 * st.p, 1.42, m));
+    const dl = E.sine(clamp((t - st.at) / (tM - st.at))); // plan başından 'masa'ya kadar sıraların arasında yavaş ilerleme (dolly)
+    camAt(ctx, lerp(lerp(1060, 1010, dl), 930, m), lerp(lerp(520, 580, dl), 690, m), lerp(lerp(1.0, 1.16, dl), 1.42, m));
     tableHall(ctx, t, o);
     // öndeki masa: kehribar (tek vurgu), üstünde açık mumlu diptik
     const fx = 900, fy = 800, k = 1.12;
