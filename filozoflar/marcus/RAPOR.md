@@ -79,3 +79,10 @@ Yunanca anahtar sözler (VI.30, X.10, I.7, I.17, IX.42, XI.34) ve Haines 1916 il
 - Kaynak dersi (seri geneli, Epiktetos'un Long dersinin ikinci örneği): eski çeviriler ve modern özetler fiili büyütüyor ("burned" → Yunancada "yok etti"); IX.40 "little son" Long'un eklemesi (τεκνίον cinsiyetsiz). Fiil ve sözcük özgünden sınanmalı.
 - Ortak araç notu: `tempo_kontrol.py` cümle başındaki "Ertesi yıl Marcus Atina'ya" gibi iki büyük harfli sözcüğü tek yeni ad sayıyor ("Marcus Atina").
 - Açıklama notları (K4): Dio'nun 72. kitabı Bizans özetiyle elde; "canlandırma" notu; "defterin kimseye gösterilip gösterilmediğini bilmiyoruz".
+
+### Merkezin K2 notu (2 Aralık): GEÇTİ; işlendi (senaryo rev3)
+1. G08 ("kitapçılarda kişisel gelişim rafında") çıktı: Seneca aynı imgeyle bitiyor. Son, III.14 (G08 şimdi) → "Biz okuyoruz" (G09).
+2. Son cümle seri kuralına göre: "…Aristoteles'e. Seri, ekranda." (yayında olmayan bölüm vaat edilmez; büyük öğe oynatma listesi).
+- tts↔alt: farkların hepsi okunuş (Markus, Kasius, Kommodus, Kuadi, Karnuntum) ve sayı yazımı (161, 175, 900'ler, 1559); başka fark yok.
+- Yeni sayım: 73 segment, 889 kelime; etiketli **7.208 karakter** → iki çekim **14.416** + okunuş denemesi ~150 = **~14.570 kredi**.
+

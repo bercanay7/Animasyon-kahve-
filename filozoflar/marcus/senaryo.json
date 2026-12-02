@@ -500,19 +500,12 @@
   {
    "id": "G08",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] Ve bugün Kendime Düşünceler, kitapçılarda kişisel gelişim rafında duruyor.",
-   "alt": "Ve bugün Kendime Düşünceler, kitapçılarda kişisel gelişim rafında duruyor.",
-   "kaynak": "Arama kapısı; raf gözlemi genel bilgi."
-  },
-  {
-   "id": "G09",
-   "bolum": "Defterin yolculuğu",
    "tts": "[calmly] Oysa Markus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.",
    "alt": "Oysa Marcus bir sayfada kendine şöyle yazmıştı: \"Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.\"",
    "kaynak": "KD III.14 \"Μηκέτι πλανῶ· οὔτε γὰρ τὰ ὑπομνημάτιά σου μέλλεις ἀναγινώσκειν … σπεῦδε οὖν εἰς τέλος\" (leopold 00140). Notlarına kendisi \"küçük notlar\" (ὑπομνημάτια) diyor (haines 00259–00261)."
   },
   {
-   "id": "G10",
+   "id": "G09",
    "bolum": "Defterin yolculuğu",
    "tts": "[calmly] O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz.",
    "alt": "O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz.",
@@ -520,7 +513,7 @@
    "isaret": "M (olgu yan yana)"
   },
   {
-   "id": "G11",
+   "id": "G10",
    "bolum": "Defterin yolculuğu",
    "tts": "[calmly] Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
    "alt": "Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
@@ -528,7 +521,7 @@
    "isaret": "M (işaretli okuma)"
   },
   {
-   "id": "G12",
+   "id": "G11",
    "bolum": "Defterin yolculuğu",
    "tts": "[calmly] Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?",
    "alt": "Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?",
@@ -536,11 +529,11 @@
    "isaret": "SON SORU"
   },
   {
-   "id": "G13",
+   "id": "G12",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] Serinin son bölümünde, Markus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
-   "alt": "Serinin son bölümünde, Marcus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
-   "kaynak": "Bitiş ekranı (\"Ekranda\" son 20 sn içinde; seslendirmeden sonra ölçülür). Sıradaki: Aristoteles (26 Aralık).",
+   "tts": "[calmly] Serinin son bölümü, Markus'un kürsü kurduğu okula dönüyor: Atina'dan kaçan filozofa, Aristoteles'e. Seri, ekranda.",
+   "alt": "Serinin son bölümü, Marcus'un kürsü kurduğu okula dönüyor: Atina'dan kaçan filozofa, Aristoteles'e. Seri, ekranda.",
+   "kaynak": "Seri kuralı (merkez K2): yayında olmayan bölüm vaat edilmez; bitiş ekranının büyük öğesi oynatma listesi. Aristoteles ekim olarak kalır. \"Ekranda\" son 20 sn içinde (seslendirmeden sonra ölçülür).",
    "isaret": "BİTİŞ"
   }
  ]

@@ -146,7 +146,6 @@ b('G', G, '1559\'da Zürih\'te kitap ilk kez basılıyor. Basımda kullanılan e
   'İlk baskı başlık sayfası M.D.LIX, Zürih, Andreas Gesner (farquharson; DOGRULAMA 5); kayıp yazma (long 761–764). Fable E2: "ad veriyor" çıktı.',
   tts='Bin beş yüz elli dokuzda Zürih\'te kitap ilk kez basılıyor. Basımda kullanılan el yazması sonra kayboluyor.')
 b('G', G, 'Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan el yazmasına dayanıyor.', 'long 761–766; haines giriş.', 'T cevap (D1) 2')
-b('G', G, 'Ve bugün Kendime Düşünceler, kitapçılarda kişisel gelişim rafında duruyor.', 'Arama kapısı; raf gözlemi genel bilgi.')
 b('G', G, 'Oysa Marcus bir sayfada kendine şöyle yazmıştı: "Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et."',
   'KD III.14 "Μηκέτι πλανῶ· οὔτε γὰρ τὰ ὑπομνημάτιά σου μέλλεις ἀναγινώσκειν … σπεῦδε οὖν εἰς τέλος" (leopold 00140). Notlarına kendisi "küçük notlar" (ὑπομνημάτια) diyor (haines 00259–00261).',
   tts='Oysa Marcus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.')
@@ -154,8 +153,8 @@ b('G', G, 'O başkalarının mektuplarını, nefret etmek zorunda kalmamak için
   'Ayna, kaynağın gerekçesiyle (Fable Ö2: gerekçe mahremiyete kaydırılmadı).', 'M (olgu yan yana)')
 b('G', G, 'Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.', 'İşaretli okuma; hüküm açık.', 'M (işaretli okuma)')
 b('G', G, 'Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?', 'Son soru (tek soru; Fable Ö3). Başlığın sorusu sabit yoruma.', 'SON SORU')
-b('G', G, 'Serinin son bölümünde, Marcus\'un kürsü kurduğu okula dönüyoruz: Atina\'dan kaçan filozofa, Aristoteles\'e. Ekranda.',
-  'Bitiş ekranı ("Ekranda" son 20 sn içinde; seslendirmeden sonra ölçülür). Sıradaki: Aristoteles (26 Aralık).', 'BİTİŞ')
+b('G', G, 'Serinin son bölümü, Marcus\'un kürsü kurduğu okula dönüyor: Atina\'dan kaçan filozofa, Aristoteles\'e. Seri, ekranda.',
+  'Seri kuralı (merkez K2): yayında olmayan bölüm vaat edilmez; bitiş ekranının büyük öğesi oynatma listesi. Aristoteles ekim olarak kalır. "Ekranda" son 20 sn içinde (seslendirmeden sonra ölçülür).', 'BİTİŞ')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
            'revizyon': 'rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
