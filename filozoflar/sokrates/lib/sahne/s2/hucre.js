@@ -278,18 +278,28 @@
     c0.save(); c0.setTransform(1, 0, 0, 1, 0, 0); c0.drawImage(LY.fig2, 0, 0); c0.restore();
   };
   // kundaklı bebek: kumaş kozası + küçük baş (saç başlığı koyu); (x, y) kozanın ortası, a açı, s ölçek. Başın çevresinde halka ya da ışık yok.
+  // K4 (Fable hassasiyet [5]): çizgili koza bohça/somun okunuyordu → kundaksız küçük çocuk: tunik, sarkan bacaklar, anneye uzanan kol, büyük kıvırcık baş
   S2.baby = (ctx, x, y, s, a, t) => {
     ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.scale(s, s);
-    const br = Math.sin(t * 2.4) * .2;
-    ctx.fillStyle = '#C98E5A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = .45; ctx.lineJoin = 'round';
-    ctx.beginPath(); spline(ctx, [[-7.5, -1.2], [-3, -4.4 - br], [3.5, -4.8 - br], [7.4, -3.6], [8.4, .4], [6, 4.2], [-2.5, 4.4], [-8, 2.4]], true, .8); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(14,9,7,.55)'; ctx.lineWidth = .3; for (const k of [-4, -1, 2]) { ctx.beginPath(); ctx.moveTo(k, -4.2); ctx.quadraticCurveTo(k + 2.2, 0, k + 1.2, 4.2); ctx.stroke(); }
-    // baş: kozanın ucunda, yüz yukarı-öne (profil: alın, küçük burun, kapalı göz); saç koyu sır
-    ctx.save(); ctx.translate(10.6, -3.4); ctx.rotate(-.35);
+    const br = Math.sin(t * 2.4) * .15, kick = Math.sin(t * 1.7) * .25;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    // bacaklar (gövdenin kuyruk ucundan sarkar)
     ctx.fillStyle = SK.clay; ctx.strokeStyle = SK.ink; ctx.lineWidth = .4;
+    for (const [dx, k] of [[-5.6, 0], [-4.2, 1]]) { ctx.save(); ctx.translate(dx, 2.6); ctx.rotate(.9 + .25 * k + kick * (k ? -1 : 1));
+      ctx.beginPath(); ctx.roundRect(-1.1, 0, 2.2, 6.4, 1.1); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.ellipse(.6, 6.6, 1.6, .9, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    // gövde: kısa tunik
+    ctx.fillStyle = '#8E4A2C'; ctx.beginPath(); spline(ctx, [[-7, -.6], [-3, -3.6 - br], [3.2, -3.9 - br], [6.6, -2.4], [7.0, 1.2], [3.6, 3.6], [-3, 3.8], [-7.2, 2.4]], true, .8); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(14,9,7,.5)'; ctx.lineWidth = .3; ctx.beginPath(); ctx.moveTo(-6.6, 2.0); ctx.quadraticCurveTo(-3, 3.2, 1, 3.4); ctx.stroke();
+    // kol: omuzdan anneye doğru yukarı uzanır
+    ctx.fillStyle = SK.clay; ctx.strokeStyle = SK.ink; ctx.lineWidth = .4;
+    ctx.save(); ctx.translate(4.2, -2.6); ctx.rotate(-1.15 + .1 * Math.sin(t * 1.3)); ctx.beginPath(); ctx.roundRect(-1, -1, 7.2, 2, 1); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(7.2, 0, 1.25, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
+    // baş: büyük, kıvırcık saçlı, profil (açık göz)
+    ctx.save(); ctx.translate(10.2, -3.0); ctx.rotate(-a - .15); ctx.scale(1.35, 1.35); // baş ekrana göre dik, yüz sağa (anneye)
+    ctx.fillStyle = SK.clay; ctx.strokeStyle = SK.ink; ctx.lineWidth = .32;
     ctx.beginPath(); spline(ctx, [[-3.6, -.4], [-2.6, -3.4], [.6, -4.2], [3.2, -2.6], [4.0, -.6], [4.6, .2], [3.9, .7], [3.6, 1.9], [2.4, 3.2], [-.6, 3.6], [-3.0, 2.4]], true, .8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = SK.ink; ctx.beginPath(); ctx.moveTo(-3.6, -.2); ctx.quadraticCurveTo(-3, -3.8, .8, -4.1); ctx.quadraticCurveTo(-.6, -2.4, -1.4, .4); ctx.closePath(); ctx.fill();
-    ctx.lineWidth = .3; ctx.beginPath(); ctx.moveTo(1.6, -.9); ctx.quadraticCurveTo(2.3, -.5, 2.9, -.9); ctx.stroke();
+    ctx.fillStyle = SK.ink; ctx.beginPath(); ctx.moveTo(-3.6, .2); ctx.quadraticCurveTo(-3.4, -3.9, .9, -4.2); ctx.quadraticCurveTo(-.2, -2.6, -1.6, .8); ctx.closePath(); ctx.fill();
+    for (const [cx, cy] of [[-3.2, -2.4], [-2.2, -3.6], [-.8, -4.3], [-3.7, -.9]]) { ctx.beginPath(); ctx.arc(cx, cy, .75, 0, TAU); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(2.2, -1.0, .38, 0, TAU); ctx.fill();
     ctx.restore();
     ctx.restore();
   };
@@ -466,7 +476,7 @@
   const holdBaby = (ctx, f, t, wig = 0) => {
     const c = S2.bodyPt(ctx, f, [10.5, -17]); f.ik.hN = [c[0] + 4 * f.dir, c[1] + 38]; f.ik.hF = [c[0] - 26 * f.dir, c[1] - 30];
     figure(ctx, f);
-    S2.baby(ctx, c[0] + 16 * f.dir, c[1] + 4, 4.4, (f.dir < 0 ? PI + .75 : -.75) + .05 * wig, t);
+    S2.baby(ctx, c[0] + 16 * f.dir, c[1] + 4, 5.3, (f.dir < 0 ? PI + .75 : -.75) + .05 * wig, t);
   };
   plan('P055', (ctx, st) => {
     const t = st.t, tKu = w('E03', 'kucağında'), tO = w('E03', 'oturuyordu');
@@ -492,7 +502,7 @@
     f.ik.hF = [c[0] + 10, c[1] + 4]; // bebeği göğse bastıran kol (gövdenin ardında)
     f.extra = S2.sleeve(S2.LK_KSA.himCol);
     figure(ctx, f);
-    S2.baby(ctx, c[0] - 8, c[1] + 4, 4.4, PI + .55, t);
+    S2.baby(ctx, c[0] - 8, c[1] + 4, 5.3, PI + .55, t);
     S2.mouth(ctx, f, cry * (1.15 + .2 * sob));
   });
   // P057 · orta · E05 · Sokrates Kriton'a bakar; Kriton'un adamları Ksanthippe'yi götürür (göğsünü döver: kol bükük, avuç göğse); E05@götürdü: kapı kapanır
@@ -518,13 +528,13 @@
       S2.walk(ctx, kx, s, t, -1, { sty: S2.STY_F, lk: fF, stand: walkU <= 0 ? 1 : 0, lean: .12, stride: 26, seed: 29,
         p: { neck: .3, head: .2, handN: 'fist', handF: 'flat', mouthFlat: false },
         ik: (() => { const c = [kx - 9 * s, FL - 47.6 * s - 20 * s]; return { hN: [c[0] - 2 * s + 1.2 * s * beat, c[1] + 2 * s], hF: [kx - 6 * s, FL - 47.6 * s - 8 * s] }; })() });
-      S2.baby(ctx, kx - 10 * s, FL - 47.6 * s - 9 * s, 4.2, PI + .5, t);
+      S2.baby(ctx, kx - 10 * s, FL - 47.6 * s - 9 * s, 5.1, PI + .5, t);
     }
     ctx.restore();
   });
   // öğrenciler (dağınık: taburede, ayakta, duvara dayanmış; aynı yöne eğilen dizi ya da halka yok)
   const OGR = [ // [x, tür ('t' tabure, 'a' ayakta), yön, ölçek, lk, tohum, baş (eksi: yukarı)]
-    [395, 'a', 1, 5.7, 0, 81, -.06], [520, 't', -1, 5.6, 1, 82, .02], [1760, 't', -1, 5.8, 2, 83, .1], [1885, 'a', -1, 6.0, 3, 84, -.02], [2000, 't', 1, 5.5, 4, 85, -.16],
+    [300, 'a', 1, 5.7, 0, 81, -.06], [520, 't', -1, 5.6, 1, 82, .02], // K4 (Fable hassasiyet [6]): ayaktaki kapıya kayar (395→300); oturan gencin yüzü onun karnına gömülü okunuyordu [1760, 't', -1, 5.8, 2, 83, .1], [1885, 'a', -1, 6.0, 3, 84, -.02], [2000, 't', 1, 5.5, 4, 85, -.16],
   ];
   const students = (ctx, t, o = {}) => OGR.forEach(([x0, k, d, s, li, sd, hd], i) => {
     const x = x0 + (o.dx || 0), lift = o.lift && o.lift[i] ? o.lift[i] : 0;
@@ -650,7 +660,7 @@
     S2.room(ctx, t, { day: .8, sun: 1.9, patch: 1.0, door: open, doorLight: [240, 150, 90], doorA: .45, lamp: .4,
       inDoor: c => { // kadınlar kapı aralığında (arkada), soğuk gölgede
         const a = r(t, tKa - .3, tKa + .6);
-        if (a > 0) for (const [x, sd] of [[200, 101], [280, 102]]) shadedFigure(c, S2.standing({ x: x - 60 * back, s: 5.9, dir: 1, sty: S2.STY_F, lk: { ...S2.LK_KSA, robeCol: sd % 2 ? '#7E3920' : '#8E3F22' }, seed: sd, p: { neck: .14, head: .1, shN: .1, elN: .6, shF: .1, elF: .5 } }), { tint: 'rgba(12,10,10,.5)', a });
+        if (a > 0) for (const [x, sd] of [[200, 101], [280, 102]]) shadedFigure(c, S2.standing({ x: x - 60 * back, s: 4.7, /* K4 (Fable hassasiyet [7]): baş kapı kirişinin altında kalsın (başsız asılı beden okunuyordu) */ dir: 1, sty: S2.STY_F, lk: { ...S2.LK_KSA, robeCol: sd % 2 ? '#7E3920' : '#8E3F22' }, seed: sd, p: { neck: .14, head: .1, shN: .1, elN: .6, shF: .1, elF: .5 } }), { tint: 'rgba(12,10,10,.5)', a });
         if (inside) drawKids(c);
       } });
     S2.bed(ctx);

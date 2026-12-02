@@ -41,7 +41,7 @@
     const [w, h] = dims(), z = lerp(3.7, 4.05, E.sine(st.p)), c = [.236 * w, .53 * h, z];
     const dim = ramp(t, tY - .2, tY + .8, E.io2) * (1 - ramp(t, tD + .3, tD + 1.2, E.io2));
     paint(ctx, c, dim > 0 ? { light: { x: .276 * w, y: .55 * h, r: 120, a: .55 * dim } } : {});
-    const hp = P(.282, .487), from = [hp[0] + 95, hp[1] - 75], to = [hp[0] + 22, hp[1] - 16];
+    const hp = P(.282, .487), from = [hp[0] + 105, hp[1] - 83], to = [hp[0] + 36, hp[1] - 28]; // K4: uç başa değmesin
     const pulse = t > tPl && t < tPl + .6 ? 1 + .25 * Math.sin((t - tPl) / .6 * PI) : 1;
     ctx.save(); ctx.translate(...to); ctx.scale(pulse, pulse); ctx.translate(-to[0], -to[1]);
     arrow(ctx, from, to, ramp(t, tU - .1, tU + .45, E.out3), z, 1 - ramp(t, tD, tD + .6, E.io2)); ctx.restore();

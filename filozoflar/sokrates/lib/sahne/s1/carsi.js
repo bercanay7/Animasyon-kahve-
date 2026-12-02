@@ -199,9 +199,9 @@
       S1.walk(ctx, 1010, GY + 30, s * 1.02, 1, d, lkD, { tint: TINT, seed: 50, lean: .14, p: { scowl: .7, head: .05 } }); }
     // fısıldaşanlar (sağ önde ve solda): biri ötekinin kulağına eğilir (araları açık); 'ediyor'da yaklaşır
     const w = ramp(t, tEd - .3, tEd + .4, E.io2);
-    S1.fig(ctx, S1.F(1470, GY + 70, 4.2, 1, S1.man(5), { torso: .08 + .1 * w, neck: .12 + .1 * w, head: .1, shN: .15, elN: 2.5, handN: 'flat' }, { seed: 52 }), TINT);
+    S1.fig(ctx, S1.F(1470, GY + 70, 4.2, 1, S1.man(5), { torso: .08 + .1 * w, neck: .12 + .1 * w, head: .1, shN: .5, elN: 2.75, handN: 'flat' }, { seed: 52 }) /* K4: el ağız yanında (fısıltı), göğüste avuç avuca dua eli okunmasın */, TINT);
     S1.fig(ctx, S1.F(1640, GY + 70, 4.1, -1, S1.youth(2), { head: -.05, shN: .02, elN: .25 }, { seed: 53 }), TINT);
-    S1.fig(ctx, S1.F(260, GY + 90, 4.3, 1, S1.man(9), { torso: .1 * w, neck: .1 + .08 * w, head: .08, shN: .15, elN: 2.5, handN: 'flat' }, { seed: 54 }), TINT);
+    S1.fig(ctx, S1.F(260, GY + 90, 4.3, 1, S1.man(9), { torso: .1 * w, neck: .1 + .08 * w, head: .08, shN: .5, elN: 2.75, handN: 'flat' }, { seed: 54 }), TINT);
     S1.fig(ctx, S1.F(440, GY + 90, 4.2, -1, S1.man(8), { head: -.04, shN: .02, elN: .3 }, { seed: 55 }), TINT);
   }, { over: () => {} });
 

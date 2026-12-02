@@ -99,7 +99,7 @@
       figure(ctx, f);
     }
     // Platon ortada, ayakta, elinde rulo (konuşur gibi)
-    const fP = lekStand(960, 5.3, i => 1, lkW.PLA, { neck: .02, head: -.02 + .04 * Math.sin(t * .8), shN: .7, elN: .9, handN: 'fist', mouthOpen: .2 * Math.abs(Math.sin(t * 3)), mouthFlat: false }, { seed: 23 });
+    const fP = lekStand(960, 5.3, i => 1, lkW.PLA, { neck: .02, head: -.02 + .04 * Math.sin(t * .8), shN: .7, elN: .9, handN: 'open', mouthOpen: .2 * Math.abs(Math.sin(t * 3)), mouthFlat: false }, { seed: 23 });
     fP.dir = Math.sin(t * .35) > 0 ? 1 : -1; fP.ik = { fN: [960 + 6 * 5.3, FLW - 3, 0], fF: [960 - 5 * 5.3, FLW - 3, 0] };
     figure(ctx, fP);
     // sepetler: 'yazdı'dan sonra rulolar tek tek çoğalır (elli yıl)
@@ -163,7 +163,7 @@
     ctx.beginPath(); ctx.moveTo(0, 360); ctx.quadraticCurveTo(-60, 400, -90, 470); ctx.moveTo(0, 360); ctx.quadraticCurveTo(60, 400, 90, 470); ctx.stroke();
     // sepetteki figür (yalnız göğüs üstü), yüzünde komedi maskesi
     ctx.save(); ctx.beginPath(); ctx.rect(-300, 0, 600, 500); ctx.clip(); // yalnız sepetin üstü (bacaklar sepette)
-    figure(ctx, { x: 0, y: 560, s: 4.4, dir: 1, sty: STY_LEK, lk: lkW.SOK, seed: 4, still: true, noFarArm: true, p: { torso: .08, neck: .1, head: -.05, shN: 2.0, elN: 1.1, handN: 'point', mouthFlat: true } });
+    figure(ctx, { x: 0, y: 560, s: 4.4, dir: 1, sty: STY_LEK, lk: lkW.SOK, seed: 4, still: true, noFarArm: true, p: { torso: .08, neck: .1, head: -.05, shN: 2.0, elN: 1.1, handN: 'open', mouthFlat: true } });
     ctx.restore();
     // maske: büyük kaşlı, ağzı açık (sepya çizgi, krem); karikatür sınırında, beyaz göz yok
     { const hx = 4, hy = 560 - 35.2 * 4.4 - 6 * 4.4; ctx.fillStyle = '#E8D7B4'; ctx.beginPath(); ctx.ellipse(hx + 14, hy, 34, 40, .1, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.4; ctx.stroke();

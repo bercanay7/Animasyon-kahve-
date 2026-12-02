@@ -16,11 +16,17 @@ def zemin_a():
     im = ImageOps.mirror(Image.open(f'{K}/kaynak_P070_0.70.jpg').convert('RGB'))   # figür sağda, yüzü yazıya
     im = ImageEnhance.Contrast(ImageEnhance.Brightness(im).enhance(1.55)).enhance(1.08)
     a = np.asarray(im).astype(float)
+    # K4 (Fable hassasiyet [11]): parlatınca kâsenin kenarı ve kulpları altın sarısına kayıyordu (kupa okuması) → sarıyı
+    # vurgu turuncusuna (#E07E40, pişmiş toprak) çek: yeşil kanal kırmızıya göre düşer, ışık değeri korunur
+    R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    yel = np.clip((G - .45 * R) / 60, 0, 1) * np.clip((R - 150) / 50, 0, 1) * np.clip((G - B - 40) / 40, 0, 1)
+    a[..., 1] = G - yel * (G - R * .58); a[..., 2] = B - yel * (B - R * .3)
+    im = Image.fromarray(a.clip(0, 255).astype('uint8'))
     col = a[:, 1880:1915].mean(axis=1)                       # karenin en koyu kenarı: zemin rengi
     base = np.repeat(col[:, None, :], 1920, axis=1)
     yy, xx = np.mgrid[0:1080, 0:1920]
     g = np.exp(-(((xx - 1050) / 620) ** 2 + ((yy - 700) / 420) ** 2))[..., None]
-    base = base * (1 - g * .85) + np.array([38, 52, 88.]) * g * .85   # kâsenin arkasında lacivert ışık
+    base = base * (1 - g * .55) + np.array([38, 52, 88.]) * g * .55   # kâsenin arkasında lacivert ışık (K4: kısıldı)
     c = Image.fromarray(base.clip(0, 255).astype('uint8'))
     k = 0.72                                                  # figür küçülür, sağ alta yaslanır: yazıyla çakışmaz
     sm = im.resize((int(1920 * k), int(1080 * k)), Image.LANCZOS)

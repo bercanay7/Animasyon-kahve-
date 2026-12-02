@@ -290,7 +290,7 @@
   const student = (i, p = {}, o = {}) => { const [x0, k, dir, s, li] = STU[i], lk = S3.LK.stu(li), x = x0 + (o.dx || 0); // o.dx: plan başına kaydırma (K4)
     return k === 'a' ? S3.standing(x, s, dir, lk, p, { seed: 31 + i, ...o }) : S3.seated(x + 10, FL - 112, s, dir, lk, p, { seed: 31 + i, fd: 15, ...o }); };
   const holdCup = (ctx, M, J, w, o = {}) => { const wr = jointPt(ctx, M, J.AN.wr); S3.kase(ctx, wr[0] + (o.dx || 0), wr[1] - w * .02 + (o.dy || 0), w, { view: .36, ...o }); return wr; };
-  const zehWalk = (ctx, t, x, dir, o = {}) => { let J0, M0; const J = S3.walk(ctx, t, x, SS, dir, S3.LK.ZEH, { seed: 61, onJoints: (j, m) => { J0 = j; M0 = m; }, ...o }); return { J: J0, M: M0 }; };
+  const zehWalk = (ctx, t, x, dir, o = {}) => { let J0, M0; const J = S3.walk(ctx, t, x, SS, dir, S3.LK.ZEH, { seed: 61, onJoints: (j, m) => { J0 = j; M0 = m; }, ...o, p: { mouthFlat: true, ...(o.p || {}) } }); /* K4 (Fable hassasiyet [10]): zehri sunan adam gülümsemesin */ return { J: J0, M: M0 }; };
 
   // P066 · orta · E14 · Görevli ağlar, döner, çıkar
   plan('P066', (ctx, st) => {
