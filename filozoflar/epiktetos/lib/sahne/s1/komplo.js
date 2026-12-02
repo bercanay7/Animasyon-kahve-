@@ -43,9 +43,9 @@
     const fN = S1.sitF(nx, FL, s, -1, LK_NERO, { torso: -.04, neck: .02 + .1 * look, head: .04 + .08 * look, shN: .35 + .35 * look, elN: 1.2 - .2 * look, handN: 'flat', mouthFlat: true }, { sty: STY_FR, seed: 51, extra: laurel, fx: 22 });
     S1.fig(ctx, fN);
     // ihbarcı ve Epaphroditos: kapıdan girer, 'getiren'de durur. Epaphroditos'un eli adamın dirseğinde
-    const go = ramp(t, tKy - .6, tG, E.lin), stn = ramp(t, tG - .45, tG + .1, E.io2), xm = lerp(330, 1080, go), xe = xm - 31 * s;
+    const go = ramp(t, tKy - .6, tG, E.lin), stn = ramp(t, tG - .45, tG + .1, E.io2), xm = lerp(330, 1080, go), xe = xm - 33 * s;
     if (t > tK + .2) {
-      frWalk(ctx, t, xe, s, 1, LK_EPA, { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .04, extra: null, ik: { hN: [xm - 4 * s, FL - 63 * s] }, p: { handN: 'fist', head: .05, shF: .1, elF: .4 } });
+      frWalk(ctx, t, xe, s, 1, LK_EPA, { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .04, extra: null, ik: { hN: [xm - 5 * s, FL - 58 * s] }, p: { handN: 'fist', head: .05, shF: .1, elF: .4 } });
       frWalk(ctx, t, xm, s * .98, 1, S1.frLK(1), { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .02, head: -.04, p: { shF: -.1, elF: .3 } });
     }
     S1.post(ctx, 1);
@@ -69,7 +69,7 @@
     ctx.fillStyle = '#6A4A2E'; ctx.fillRect(1700 + DX, 712, 46, 6); ctx.fillRect(1704 + DX, 718, 4, 22); ctx.fillRect(1738 + DX, 718, 4, 22); // yazı masası (açık hava, tek figür; tepe ışığı yok)
     ctx.fillStyle = FR.cream; ctx.fillRect(1712 + DX, 707, 22, 5); // masada açık tomar
     const wr = ramp(t, tS + .3, tS + 1.2, E.io2); // yakın kadrajda yazar, sonra başını kaldırır
-    S1.fig(ctx, S1.sitF(1676 + DX, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25 - .1 * wr, neck: .2 - .12 * wr, head: .25 - .2 * wr + .03 * Math.sin(t * 2), shN: .9, elN: 1.3 + .06 * Math.sin(t * 7) * (1 - wr), handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20 }));
+    S1.fig(ctx, S1.sitF(1676 + DX, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25 - .1 * wr, neck: .2 - .12 * wr, head: .25 - .2 * wr + .03 * Math.sin(t * 2), handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20, ik: { hN: [1718 + DX + 5 * Math.sin(t * 6) * (1 - wr), 704] } }));
     // saray cephesi (solda): üç kapı
     frescoWall(ctx, 'S1DIS', { x0: -400, x1: 1320, top: 160, dado: 800, base: 900, phase: 0, mod: [['ochre', 320], ['red', 250], ['ochre', 320], ['red', 250]] }); mosaicFloor(ctx, 900, 1400, 23);
     brushLine(ctx, [1318, 100], [1318, 900], FR.blackL, 5, 9);
@@ -79,8 +79,8 @@
       if (cl[i] > 0 && cl[i] < 1) { const j = settle(t, TD[i] + .3, 2, 4, 8); ctx.fillStyle = 'rgba(30,20,14,.15)'; ctx.fillRect(cx - 90, 450 + j, 180, 4); }
       // kapının üstündeki kandil: 'birer'/'birer#1'de (ilk ikisi) parlar, kapı kapanınca söner
       const fl = [tB0, tB1, tB1 + .3][i], on = 1 - ramp(t, TD[i] + .2, TD[i] + .6, E.io2), fla = 1 + .8 * ramp(t, fl - .1, fl + .2) * (1 - ramp(t, fl + .4, fl + 1, E.io2));
-      ctx.fillStyle = FR.black; ctx.fillRect(cx - 14, 400, 28, 6); ctx.fillRect(cx - 3, 406, 6, 22);
-      if (on > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, 388, 70 * fla, `rgba(255,180,90,${(.35 * on).toFixed(3)})`); ctx.restore(); ctx.fillStyle = `rgba(246,198,110,${on.toFixed(3)})`; ctx.beginPath(); ctx.ellipse(cx + 6, 392 - 4 * fla, 4, 9 * Math.min(fla, 1.4), 0, 0, TAU); ctx.fill(); } });
+      ctx.fillStyle = '#7A4A2A'; ctx.beginPath(); ctx.ellipse(cx, 428, 18, 6, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(cx + 12, 424); ctx.lineTo(cx + 26, 424); ctx.lineTo(cx + 12, 430); ctx.fill(); // lentoda yatan toprak kandil (dikme/çubuk yok: haç okunmasın)
+      if (on > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx + 22, 410, 70 * fla, `rgba(255,180,90,${(.35 * on).toFixed(3)})`); ctx.restore(); ctx.fillStyle = `rgba(246,198,110,${on.toFixed(3)})`; ctx.beginPath(); ctx.ellipse(cx + 24, 414 - 4 * fla, 4, 9 * Math.min(fla, 1.4), 0, 0, TAU); ctx.fill(); } });
     // ulak (sağda bekler) ve görevli (tomarla gelir); 'gönderiyor'da tomar el değiştirir; 'Seneca'da ulak yola çıkar
     const s = 3.8, give = ramp(t, tGo - .2, tGo + .5, E.io2) * (1 - ramp(t, tGo + .7, tGo + 1.4, E.io2)), hand = t > tGo + .3;
     const go = ramp(t, tEm - .5, tGo - .3, E.lin), xo = lerp(1000, 1270, go);
@@ -172,8 +172,8 @@
     const sh = ramp(t, tSe - .15, tSe + .8, E.io2);
     if (sh > 0) { const k = lerp(.92, 1, sh);
       ctx.save(); ctx.translate(380, 1300); ctx.scale(k, k); ctx.translate(-380, -1300);
-      throne(ctx, 380 + 2 * 9, 1300, 9, 1);
-      shadedFigure(ctx, S1.sitF(380, 1300, 9, 1, LK_NERO, { torso: -.04, neck: .04, head: .02, shN: .35, elN: 1.0, mouthFlat: true }, { sty: STY_FR, seed: 51, extra: laurel, fx: 22, still: true }), { tint: 'rgba(60,18,12,1)', a: .38 * sh, ly: 's1g1' });
+      ctx.save(); ctx.globalAlpha = .4 * sh; ctx.fillStyle = 'rgba(60,18,12,1)'; ctx.fillRect(380 - 14 * 9, 1300 - 61 * 9, 8 * 9, 61 * 9); ctx.fillRect(380 - 14 * 9, 1300 - 29 * 9, 26 * 9, 4 * 9); ctx.restore(); // tahtın gölgesi
+      shadedFigure(ctx, S1.sitF(380, 1300, 9, 1, LK_NERO, { torso: -.04, neck: .04, head: .02, shN: .35, elN: 1.0, mouthFlat: true }, { sty: STY_FR, seed: 51, extra: laurel, fx: 22, still: true }), { tint: 'rgba(60,18,12,1)', a: .46 * sh, ly: 's1g1' });
       ctx.restore(); }
     const fr = ramp(t, tD - .05, tD + .25, E.out3), dn = ramp(t, tE0 - .1, tE0 + .9, E.io2);
     const f = epa(900, 1720, 12, 1, { eyeWide: .35 * fr, head: -.02 * fr + .05 * sh, neck: .03 * sh, shN: .55 - .3 * dn, elN: 1.75 - .8 * dn }, { idle: .5 * (1 - fr) + .04 });
