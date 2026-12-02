@@ -5,7 +5,7 @@ Yayın: **14 Aralık 2026 pazartesi, 18:00. K4 en geç 12 Aralık** (merkezin 2 
 Kaynak metinler: `kaynak/metin/` (Origenes VII.53 Crombie 1885; *Söylevler* Long 1877; Suda ε 2424 Yunanca). Kaynak denetimi K2'de (`kaynak/DOGRULAMA.md`).
 
 ## 1. Okuma (başkanın önerisi, 2 Aralık; kullanıcı kendi cümlesiyle düzeltir)
-Kullanıcı bu oturumda henüz yazmadı. YONETIM gereği iş durmaz: başkan bir okuma önerir, kullanıcının iki seçenekli sorusu (göz + rahatsız eden) RAPOR ve sohbette açık bekler. Cevap gelirse bu bölüm, başlık ve iskelet ona göre düzeltilir.
+**Kullanıcının seçimi (2 Aralık, iki seçenekli soru):** göz **efendi Epaphroditos**, rahatsız eden **zalime ihtiyacımız**. İkisi de aşağıdaki öneriyle aynı; okuma onaylandı, senaryo değişmez. (Önceki not: kullanıcı ilk turda yazmamıştı.) YONETIM gereği iş durmaz: başkan bir okuma önerir, kullanıcının iki seçenekli sorusu (göz + rahatsız eden) RAPOR ve sohbette açık bekler. Cevap gelirse bu bölüm, başlık ve iskelet ona göre düzeltilir.
 
 > **Kime bakıyorum:** bacağı büken adama, efendi Epaphroditos'a. Hikâyenin kötü adamı o; ama hikâyeyi bize ulaştıran tek metin (Kelsos, Origenes'in aktarımıyla) efendinin adını bile vermiyor. Epaphroditos'un kendisi de bir zamanlar köleydi: Nero'nun azatlısı, Nero'nun son gecesinde yanındaki adam, bu yüzden sonra idam edilen adam.
 > **Bedel nerede:** Epiktetos'un bacağında, ama bacağın nasıl gittiği belli değil. Bir anlatıda efendisi kırdı; başka iki kaynakta hastalıktan, küçüklükten topaldı. Kesin olan bedeller kölelik ve, düşüncesinin ona doğrudan faturası, sürgün: Domitianus filozofları Roma'dan kovdu.

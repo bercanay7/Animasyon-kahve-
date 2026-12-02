@@ -74,3 +74,8 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Origenes VII.53 
 2. "Yıllar sonra derste anlatacak" kalıbı: C01 (yalnız soru), C05 ("şöyle anlatır"), C06 ("hemen ardından"), C08 (kalıpsız) değişti; kalıp B04 ve E05'te kaldı.
 3. H05 "Bence" ile işaretlendi (H04 "belki" ile zaten işaretli; kurye "ben"i G15'te).
 - Yeni sayım: 76 segment, 918 kelime; etiketli **7.368 karakter** → iki çekim **14.736** + okunuş denemesi ~150 = **~14.890 kredi**. tts↔alt 0 fark.
+
+### Kullanıcının okuması (2 Aralık, seslendirmeden sonra; merkezin isteğiyle soruldu)
+- Göz: efendi Epaphroditos. Rahatsız eden: zalime ihtiyacımız. Başkanın önerisiyle aynı: okuma onaylandı, senaryo değişmedi, yama gerekmez.
+- Takvim: 14 Aralık pazartesi 18:00, K4 en geç 12 Aralık; Seneca 18 Aralık cuma.
+- Seslendirme üretildi (14.927 kredi, `vo/indirme.json`). mp3 indirme ortamın izin denetiminde bekliyor.
