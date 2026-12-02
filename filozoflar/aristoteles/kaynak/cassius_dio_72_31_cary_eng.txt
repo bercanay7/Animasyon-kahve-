@@ -1,0 +1,11 @@
+# Cassius Dio, Roma Tarihi, Kitap 72 (Xiphilinos özeti), bölüm 31, İngilizce çeviri E. Cary (Loeb, cilt IX, 1927)
+# Kaynak URL: https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/72*.html (LacusCurtius, Bill Thayer; Loeb metni ABD'de kamu malı)
+# İndirme: 2 Aralık 2026.
+# Not: Numara Loeb/Boissevain düzeninde 72.31; birçok modern çalışmada 71.31.3 diye anılır. Yunanca metin bulunamadı (Perseus'ta Dio yalnız 36-60. kitaplar; LacusCurtius'ta Yunanca yok).
+# Satır içindeki '2', '3', '32' kesim numaraları; 'p55' Loeb sayfası.
+
+
+[72.31.1] A law was passed at this time that no one should serve as governor in the province from which he had originally come, inasmuch as the revolt of Cassius had occurred during his administration of Syria, which included his native district. And it was decreed by the senate that silver images of Marcus and Faustina should be set up in
+the temple of p55 Venus and Rome, and that an altar should be erected whereon all the maidens married in the city and their bridegrooms should offer sacrifice; 2 also that a golden statue of Faustina should be carried in a chair into the theatre, on every occasion when the emperor was to be a spectator, and placed in the special section from which she herself had been wont, when alive, to view the games, and that the most influential women should sit round about it.
+3
+When Marcus had come to Athens and had been initiated into the Mysteries, he not only bestowed honours upon the Athenians, but also, for the benefit of the whole world, he established teachers at Athens in every branch of knowledge, granting these teachers an annual salary. 32 Then upon his return to Rome [...]

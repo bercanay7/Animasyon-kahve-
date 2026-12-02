@@ -30,3 +30,14 @@ Dal `filozof-aristoteles` · yayın 22 Aralık 2026 salı 18:00 · K4 en geç 20
 1. Başlıkta "hayatından soru" kolu örtük (~). Kapanışta soru yok, başlık soruyor. Kabul mü, yoksa son cümleye bir soru geri mi gelsin?
 2. *Politika* VII kıvrımı doğrulanırsa F bölümü olarak kalsın mı? Eğilim 7 ("kaynak tartışması değil hikâye") ile çatışmıyor sanıyorum: arşiv hikâyeyi ters çeviriyor, "kim doğru" diye sormuyor. Ama filmde ikinci bir dönüş, Ketsu'yu geciktirir.
 3. Kapak B'de kölelik kelimesi kapakta: hassasiyet açısından bir itirazın var mı?
+
+### K1 kaynak sonucu (alt ajan indirdi, başkan spot-check etti: Pol. 1330a32–33, Ael. III.36, DL V.15 satırları metinde)
+Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
+- ***Politika* VII kıvrımı doğrulandı:** "Kölelere nasıl davranmalı ve neden bütün kölelere ödül olarak özgürlüğün önde tutulması daha iyidir, sonra söyleyeceğiz" (1330a32–33). VII–VIII taraması: açıklama yok, eser yarım biter. F bölümü kalır, olgu olarak: vasiyet kitabın ikinci sesi olabilir ("bir okumaya göre").
+- **"İkinci kez" sözü düzeltildi:** yalnız Aelianus VH III.36; mektup değil, "neden Atina'dan ayrıldın?" diye soran birine cevap; fiil οὐ βούλεται: "istemiyor", "izin vermeyeceğim" değil. Diogenes aktarmıyor. "Armut üstüne armut" ayrı bağlam (ispiyoncular), anlatıma girmez. Tepki cümlesi: "Aelianus'un aktardığına göre neden gittiğini soran birine, Atinalıların felsefeye karşı ikinci kez suç işlemesini istemediğini söyledi." **Kapak A yazısı "İKİNCİ KEZ OLMASIN"** (istek kipi, kaynağa sadık; "OLMAYACAK" fazla güçlüydü).
+- **Vasiyet bütün köleleri azat etmiyor:** Ambrakis hemen; Tykhon, Philon, Olympios ve çocuğu kız evlenince; "bana hizmet edenlerden hiçbiri satılmasın, yaşa gelince hak ettiklerince azat edilsin." Aynı vasiyet Herpyllis'e hizmetçiler ve bir köle çocuk bırakır. Anlatım "bazılarını" der ve bu olguyu da bir cümleyle verir (vasiyet aklamaz). Kapak B "KÖLE DEDİ. AZAT ETTİ." doğru kalır.
+- **Ölüm:** Khalkis, hastalık, 63 yaşlarında (DL V.10, Apollodoros). Eumelos'un akonit iddiası girmez.
+- **Kişiler:** 17 yaşında Platon'a, 20 yıl; Platon ölünce Hermias'a, 3 yıl. Diogenes anlatıda karısının adını vermiyor (Hermias'ın kızı/yeğeni); Pythias adı yalnız vasiyette. Anlatım "karısı" der; vasiyetteki "kemikleri yanıma" maddesi kalır.
+- **İlahi:** "Erdem, ölümlü soyuna çok emek veren" diye açılır; Hermias adıyla değil "Atarneus'un yetiştirmesi" diye anılır. Merak 2'nin cevabı bu dize.
+- **Seri dikişi:** Dio 72.31.3 (yalnız Cary İngilizcesi elde) "her bilgi dalında" maaşlı hoca; dört okulu Philostratos VS II.2 (566) sayıyor; 176 yılı ikisinde de yok. Cümle yılsız kurulur: "Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina'daki dört felsefe okuluna maaşlı hocalar atayacak; biri bu okuldu." Dio'nun Yunancası K2'de ikinci kaynakla.
+- **Kitaplar (Strabon):** "mahzen" değil διῶρυξ (hendek / yeraltı), süre yok ("çok sonra"). Anlatımda yok; açıklamaya girerse bu doğrulukla.
