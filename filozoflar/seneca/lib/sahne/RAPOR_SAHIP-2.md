@@ -119,3 +119,30 @@ Diğer denetimler:
 3. **`SEN.cathedra` aynalama** (yöne göre). kitap.js'te sarmalayıcıyla çözdüm.
 4. **Ortak ilkel önerisi:** yüzsüz siluet (figür → tek renk, opak) ve yalnız el kırpma tekniği. kitap.js'teki `silhouette`, saray.js'teki `hug`. SAHİP-3'te P056 geri dönüş panelinde aynı sarılma kullanılacaksa ortak olabilir.
 5. **planlar.json `eylem`'e eklenmesi önerilen ara çapalar:** yukarıdaki tablonun son sütunu.
+
+## Son okuma turu (Fable bulguları, başkan doğruladı)
+- **P028:** plan başından "masa"ya kadar sıraların arasında yavaş kamera ilerlemesi. Her masada aynı pişmiş toprak kandil var; D03@tarihçi'den başlayarak sıra sıra, önden arkaya yanıyor (sıra başına 0,28 sn).
+- **P038–P039, sarılma yeniden çizildi:**
+  - Yandan, yüz yüze, kol boyu. Neron solda (sağa dönük), Seneca sağda (sola dönük).
+  - Neron'un tek yakın eli Seneca'nın omuz başında, parmaklar aşağı. Başlar arasında yaklaşık bir baş genişliği boşluk var; dudak ya da öpücük çizilmiyor.
+  - P039 ara eylemleri:
+
+    | Sözcük | Zaman | Eylem |
+    |---|---|---|
+    | sahte | 239,3 | el omuzda sıkar |
+    | huyuydu | 241,2 | Neron dikleşir |
+    | teşekkür | 242,8 | Seneca başını eğer |
+    | zorbayla | 244,5 | el çekilir |
+    | Tacitus | 247,2 | kamera geri çekilir |
+
+  - En uzun eylemsiz aralık 2,7 sn.
+- **P041:**
+  - Okların ucunda katır; bacakları yol mesafesine göre salınıyor.
+  - Paulina arabanın yanında, kameraya yakın taraftan pencereye uzanıyor; eli pencere kenarında.
+  - Araba uzaklaşıyor: Paulina en çok 90 px/sn ile birkaç adım izliyor, eli kayıyor, duruyor.
+- **P043, aynı planda üç sözcük vuruşu:**
+  - bırakılmıyor: haberci kır evinin kapısında durur, döner, geri yürür.
+  - zehirletmeyi: dokunulmamış, koyu içecekli kap (ayaksız pişmiş toprak) küçük ahşap masada elin tersiyle itilir.
+  - dereden: avuç dereye, ardından su avuçta.
+- **P040:** öbek düzeni (önceki tur).
+- **Ölçümler:** düzeltilen planlarda mb=4 kare süresi ≤ 0,75 sn. Alt bant temiz.
