@@ -29,7 +29,7 @@ Kullanıcı getirdi: "bunlar işimize yarar, kendimize entegre edelim."
 ## Kapak biçimleri: süzgeç
 Süzgeç: kapak sistemi (yazı solda ve üstte, figür sağda, Bebas fildişi, tek vurgu rengi, rozet ve çerçeve yok), sunucu yok (kanalın yüzü yok), kodla çizimin güçlü yanı (siluet, ışık, dönüşüm) ve zayıf yanı (yüz, el), telif ve 5816.
 
-**Kanala uyanlar** (menüye işlendi: `kanal/KAPAK_DERSLERI.md`, "\"100 kapak biçimi\" listesinden uyarlananlar"):
+**Kanala uyanlar** (menüye işlendi: `kanal/KAPAK_DERSLERI.md`, "100 kapak biçimi listesinden uyarlananlar"):
 | 1of10 | Bizim adı | Neden uyuyor | Örnek |
 |---|---|---|---|
 | 54 Kurucu + simge ürün | **Kişi + büyütülmüş nesne** | Zaten yapıyoruz ("tanınan dönem nesnesi"): Mary'nin madalyası, Lale'nin terazisi, Çernobil'in bardağı. Artık adı var | Midas + altın elma |
