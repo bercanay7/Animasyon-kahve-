@@ -35,6 +35,12 @@ for q in sys.argv[1:]:
     except Exception as e: s=['HATA '+str(e)[:40]]
     try: hep=ara(q)
     except Exception as e: hep=[]
+    if not hep:  # sayfa boş döndü (YouTube bazen sonuçsuz sayfa veriyor): sıfır değil, ölçülemedi
+        time.sleep(2)
+        try: hep=ara(q)
+        except Exception: hep=[]
+    if not hep:
+        print(f"{q:22s} öneri {len(s):2d} | arama ÖLÇÜLEMEDİ (sayfa boş döndü; tekrar çalıştır) | {' / '.join(s[:6])}"); time.sleep(0.6); continue
     v=sorted([x[0] for x in hep[:10]],reverse=True); med=v[len(v)//2] if v else 0
     yeni=sorted(n for n,t in hep if re.search(r'(saniye|dakika|saat|gün|hafta|ay) önce',t))
     print(f"{q:22s} öneri {len(s):2d} | ilk10 en çok {v[0] if v else 0:>10,} medyan {med:>9,} | {' / '.join(s[:6])}")
