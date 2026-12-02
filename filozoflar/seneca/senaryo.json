@@ -6,7 +6,7 @@
   {
    "id": "A01",
    "bolum": "Kanca",
-   "tts": "[calmly] Roma, milattan sonra kırk dokuz. Stoacı filozof Seneca'ya bir öğrenci getiriliyor: on bir yaşında bir çocuk. Adı Neron.",
+   "tts": "[calmly] Roma, milattan sonra kırk dokuz. Stoacı filozof Seneka'ya bir öğrenci getiriliyor: on bir yaşında bir çocuk. Adı Neron.",
    "alt": "Roma, MS 49. Stoacı filozof Seneca'ya bir öğrenci getiriliyor: on bir yaşında bir çocuk. Adı Neron.",
    "kaynak": "TAC XII.8 (01:017-021); doğum 15 Aralık 37 (Suetonius Nero 6.1, 04:073-074, 082 \"XVIII. Kal. Ian.\"). Kapak A vaadi 0:00–0:08 (merkez K1 notu 3). \"Stoacı\" arama kelimesi (Fable Ö1, Ö6)."
   },
@@ -28,7 +28,7 @@
   {
    "id": "A04",
    "bolum": "Kanca",
-   "tts": "[calmly] Tarihçi Tacitus anlatıyor: Seneca vasiyet tabletlerini istiyor. Vermiyorlar.",
+   "tts": "[calmly] Tarihçi Tasitus anlatıyor: Seneka vasiyet tabletlerini istiyor. Vermiyorlar.",
    "alt": "Tarihçi Tacitus anlatıyor: Seneca vasiyet tabletlerini istiyor. Vermiyorlar.",
    "kaynak": "TAC XV.62 (09:059 \"poscit testamenti tabulas\"; Jackson 02:046 \"containing his will\"). Var olan vasiyet (F15 ile tutarlı; Fable E4)."
   },
@@ -51,14 +51,14 @@
   {
    "id": "A07",
    "bolum": "Kanca",
-   "tts": "[calmly] Ben bu hikâyede Seneca'nın kalemine bakıyorum: on altı yıl boyunca bir zorbanın yanında yazdıklarına.",
+   "tts": "[calmly] Ben bu hikâyede Seneka'nın kalemine bakıyorum: on altı yıl boyunca bir zorbanın yanında yazdıklarına.",
    "alt": "Ben bu hikâyede Seneca'nın kalemine bakıyorum: on altı yıl boyunca bir zorbanın yanında yazdıklarına.",
    "kaynak": "Kurye \"ben\" 1. Kullanıcının okuması: göz Seneca'nın kendi kalemi (Fable Ö4)."
   },
   {
    "id": "A08",
    "bolum": "Kanca",
-   "tts": "[calmly] Ve bir soruya: Seneca, Neron'u neden bırakamadı?",
+   "tts": "[calmly] Ve bir soruya: Seneka, Neron'u neden bırakamadı?",
    "alt": "Ve bir soruya: Seneca, Neron'u neden bırakamadı?",
    "kaynak": "Başlığın sorusu (D1); cevap E03–E05, E09, F03.",
    "isaret": "T merak (D1, başlık)"
@@ -66,7 +66,7 @@
   {
    "id": "B01",
    "bolum": "Hoca",
-   "tts": "[calmly] Milattan sonra kırk bir. Sarayda bir suçlama, Seneca'ya bir ceza: çorak bir adaya sürgün.",
+   "tts": "[calmly] Milattan sonra kırk bir. Sarayda bir suçlama, Seneka'ya bir ceza: çorak bir adaya sürgün.",
    "alt": "MS 41. Sarayda bir suçlama, Seneca'ya bir ceza: çorak bir adaya sürgün.",
    "kaynak": "DIO 60.8.5 (13:024-025); 61.10.2 (03:021-022 \"island\"); HEL 6.5 \"hoc saxum\" (11:128). Ada adı Latincede yok: ad verilmez."
   },
@@ -95,7 +95,7 @@
   {
    "id": "B05",
    "bolum": "Hoca",
-   "tts": "[calmly] Seneca ona konuşmayı öğretiyor: söz sanatını.",
+   "tts": "[calmly] Seneka ona konuşmayı öğretiyor: söz sanatını.",
    "alt": "Seneca ona konuşmayı öğretiyor: söz sanatını.",
    "kaynak": "TAC XIII.2 (01:028); XIV.55 (01:196)."
   },
@@ -123,14 +123,14 @@
   {
    "id": "B09",
    "bolum": "Hoca",
-   "tts": "[calmly] Tacitus'a göre ilk yıllarda sarayda yeni cinayetleri iki kişi durduruyor: Seneca ve muhafız komutanı.",
+   "tts": "[calmly] Tasitus'a göre ilk yıllarda sarayda yeni cinayetleri iki kişi durduruyor: Seneka ve muhafız komutanı.",
    "alt": "Tacitus'a göre ilk yıllarda sarayda yeni cinayetleri iki kişi durduruyor: Seneca ve muhafız komutanı.",
    "kaynak": "TAC XIII.2 (01:025-030). \"Cesaret\" kefesinin olayı (Fable E5); E02'deki komutanı eker."
   },
   {
    "id": "C01",
    "bolum": "Ayna",
-   "tts": "[calmly] Seneca öğrencisine bir kitap yazıyor: Merhamet Üzerine.",
+   "tts": "[calmly] Seneka öğrencisine bir kitap yazıyor: Merhamet Üzerine.",
    "alt": "Seneca öğrencisine bir kitap yazıyor: Merhamet Üzerine.",
    "kaynak": "CL I.1 (07:012; Latince 11:067)."
   },
@@ -151,7 +151,7 @@
   {
    "id": "C04",
    "bolum": "Ayna",
-   "tts": "[calmly] Tahta gerçekten bir filozof ancak yüz yıl sonra oturacak: Marcus Aurelius.",
+   "tts": "[calmly] Tahta gerçekten bir filozof ancak yüz yıl sonra oturacak: Markus Aurelius.",
    "alt": "Tahta gerçekten bir filozof ancak yüz yıl sonra oturacak: Marcus Aurelius.",
    "kaynak": "Marcus ekimi; 161'de imparator (genel bilgi)."
   },
@@ -172,7 +172,7 @@
   {
    "id": "C07",
    "bolum": "Ayna",
-   "tts": "[calmly] Tacitus'a göre Roma'da kınanan Neron değil, o mektubu yazan Seneca oluyor.",
+   "tts": "[calmly] Tasitus'a göre Roma'da kınanan Neron değil, o mektubu yazan Seneka oluyor.",
    "alt": "Tacitus'a göre Roma'da kınanan Neron değil, o mektubu yazan Seneca oluyor.",
    "kaynak": "TAC XIV.11 (01:145-146).",
    "isaret": "BEDEL (taksit)"
@@ -187,7 +187,7 @@
   {
    "id": "D02",
    "bolum": "Servet",
-   "tts": "[calmly] Yargılanan yaşlı bir senatör, Seneca'nın düşmanı, herkese soruyor: hangi felsefeyle, dört yılda üç yüz milyon sesters?",
+   "tts": "[calmly] Yargılanan yaşlı bir senatör, Seneka'nın düşmanı, herkese soruyor: hangi felsefeyle, dört yılda üç yüz milyon sesters?",
    "alt": "Yargılanan yaşlı bir senatör, Seneca'nın düşmanı, herkese soruyor: Hangi felsefeyle, dört yılda üç yüz milyon sestertius?",
    "kaynak": "TAC XIII.42 (01:055-069: Suillius sanık, sözleri Seneca'ya taşınıyor; 09:027 \"ter milies sestertium\"). Ad verilmez. Fable Ö8."
   },
@@ -209,7 +209,7 @@
   {
    "id": "D05",
    "bolum": "Servet",
-   "tts": "[calmly] Seneca'nın cevabı kendi kitabında. Mutlu Yaşam Üzerine'de bir eleştirmeni konuşturuyor.",
+   "tts": "[calmly] Seneka'nın cevabı kendi kitabında. Mutlu Yaşam Üzerine'de bir eleştirmeni konuşturuyor.",
    "alt": "Seneca'nın cevabı kendi kitabında. Mutlu Yaşam Üzerine'de bir eleştirmeni konuşturuyor.",
    "kaynak": "VB XVII (05:012).",
    "isaret": "Y"
@@ -224,7 +224,7 @@
   {
    "id": "D07",
    "bolum": "Servet",
-   "tts": "[calmly] Seneca cevap veriyor: Ben bilge değilim. Erdemden söz ediyorum, kendimden değil.",
+   "tts": "[calmly] Seneka cevap veriyor: Ben bilge değilim. Erdemden söz ediyorum, kendimden değil.",
    "alt": "Seneca cevap veriyor: Ben bilge değilim. Erdemden söz ediyorum, kendimden değil.",
    "kaynak": "VB XVII.3 (05:028) ve XVIII.1 (05:039)."
   },
@@ -246,14 +246,14 @@
   {
    "id": "E02",
    "bolum": "Gitmek",
-   "tts": "[calmly] Milattan sonra altmış iki. O komutan ölüyor. Saray Seneca'ya kapanmaya başlıyor.",
+   "tts": "[calmly] Milattan sonra altmış iki. O komutan ölüyor. Saray Seneka'ya kapanmaya başlıyor.",
    "alt": "MS 62. O komutan ölüyor. Saray Seneca'ya kapanmaya başlıyor.",
    "kaynak": "TAC XIV.51–52 (01:148-149). B09'da ekildi."
   },
   {
    "id": "E03",
    "bolum": "Gitmek",
-   "tts": "[calmly] Seneca imparatorun karşısına çıkıyor: Bu, yanındaki on dördüncü yılım, diyor. Servetimi geri al, beni bırak.",
+   "tts": "[calmly] Seneka imparatorun karşısına çıkıyor: Bu, yanındaki on dördüncü yılım, diyor. Servetimi geri al, beni bırak.",
    "alt": "Seneca imparatorun karşısına çıkıyor: Bu, yanındaki on dördüncü yılım, diyor. Servetimi geri al, beni bırak.",
    "kaynak": "TAC XIV.53–54 (10:080-081 \"quartus decimus annus\"; 01:187-188). Fable Ö17.",
    "isaret": "D1 cevabı (1)"
@@ -276,7 +276,7 @@
   {
    "id": "E06",
    "bolum": "Gitmek",
-   "tts": "[calmly] Nefretini sahte okşayışlarla örtmek onun huyuydu. Seneca teşekkür ediyor. Bir zorbayla her konuşma böyle biter, diye yazıyor Tacitus.",
+   "tts": "[calmly] Nefretini sahte okşayışlarla örtmek onun huyuydu. Seneka teşekkür ediyor. Bir zorbayla her konuşma böyle biter, diye yazıyor Tasitus.",
    "alt": "Nefretini sahte okşayışlarla örtmek onun huyuydu. Seneca teşekkür ediyor. Bir zorbayla her konuşma böyle biter, diye yazıyor Tacitus.",
    "kaynak": "TAC XIV.56 (01:219-221). Atıf bir kez (Fable Ö20)."
   },
@@ -298,14 +298,14 @@
   {
    "id": "E09",
    "bolum": "Gitmek",
-   "tts": "[calmly] Seneca yazıyor: Biliyorum, onun soluğu benimkine bağlı. Onu kollamak için kendimi kollamaya başladım.",
+   "tts": "[calmly] Seneka yazıyor: Biliyorum, onun soluğu benimkine bağlı. Onu kollamak için kendimi kollamaya başladım.",
    "alt": "Seneca yazıyor: Biliyorum, onun soluğu benimkine bağlı. Onu kollamak için kendimi kollamaya başladım.",
    "kaynak": "EP 104.2 (Latince 09:281-282 \"spiritum illius in meo verti… ut illi consulam, mihi consulere\"). Kendi çevirimiz (Fable Ö15)."
   },
   {
    "id": "E10",
    "bolum": "Gitmek",
-   "tts": "[calmly] Milattan sonra altmış dört. Anlatılana göre Seneca bir kez daha izin istiyor: uzak bir kır evine çekilmek. Yine bırakılmıyor. Neron onu zehirletmeyi deniyor; Seneca artık yalnızca yabani meyve yiyor, dereden su içiyor.",
+   "tts": "[calmly] Milattan sonra altmış dört. Anlatılana göre Seneka bir kez daha izin istiyor: uzak bir kır evine çekilmek. Yine bırakılmıyor. Neron onu zehirletmeyi deniyor; Seneka artık yalnızca yabani meyve yiyor, dereden su içiyor.",
    "alt": "MS 64. Anlatılana göre Seneca bir kez daha izin istiyor: uzak bir kır evine çekilmek. Yine bırakılmıyor. Neron onu zehirletmeyi deniyor; Seneca artık yalnızca yabani meyve yiyor, dereden su içiyor.",
    "kaynak": "TAC XV.45 (10:132-134 \"ferebatur\", \"tradidere quidam\"); zehir XV.60'ta olgu (01:258-259). Tek çekince başta (Fable Ö16). Yangın anılmaz.",
    "isaret": "D1 cevabı (2)"
@@ -321,14 +321,14 @@
   {
    "id": "F02",
    "bolum": "Son gece",
-   "tts": "[calmly] Milattan sonra altmış beş. Neron'a karşı bir komplo ortaya çıkıyor. Sorguda bir sanık Seneca'nın adını veriyor.",
+   "tts": "[calmly] Milattan sonra altmış beş. Neron'a karşı bir komplo ortaya çıkıyor. Sorguda bir sanık Seneka'nın adını veriyor.",
    "alt": "MS 65. Neron'a karşı bir komplo ortaya çıkıyor. Sorguda bir sanık Seneca'nın adını veriyor.",
    "kaynak": "TAC XV.56 (01:240-245)."
   },
   {
    "id": "F03",
    "bolum": "Son gece",
-   "tts": "[calmly] Tacitus'a göre suçu kanıtlanmış değil; Neron zehrin yapamadığını kılıçla bitirmek istiyor.",
+   "tts": "[calmly] Tasitus'a göre suçu kanıtlanmış değil; Neron zehrin yapamadığını kılıçla bitirmek istiyor.",
    "alt": "Tacitus'a göre suçu kanıtlanmış değil; Neron zehrin yapamadığını kılıçla bitirmek istiyor.",
    "kaynak": "TAC XV.60 (01:257-259).",
    "isaret": "D1 cevabı (3)"
@@ -336,14 +336,14 @@
   {
    "id": "F04",
    "bolum": "Son gece",
-   "tts": "[calmly] Kır evine gelen subay önce bir soru soruyor. Seneca cevap veriyor: Neron benim yaltaklanmamı değil, açık sözümü daha çok gördü.",
+   "tts": "[calmly] Kır evine gelen subay önce bir soru soruyor. Seneka cevap veriyor: Neron benim yaltaklanmamı değil, açık sözümü daha çok gördü.",
    "alt": "Kır evine gelen subay önce bir soru soruyor. Seneca cevap veriyor: Neron benim yaltaklanmamı değil, açık sözümü daha çok gördü.",
    "kaynak": "TAC XV.60–61 (01:263-274). Seneca'nın son savunması (Fable E3 fırsatı)."
   },
   {
    "id": "F05",
    "bolum": "Son gece",
-   "tts": "[calmly] Aynı gece bir yüzbaşı emri getiriyor: Seneca ölecek. Başka bir sanığa tanınmayan şey ona tanınıyor: ölümünü kendi eliyle gerçekleştirecek.",
+   "tts": "[calmly] Aynı gece bir yüzbaşı emri getiriyor: Seneka ölecek. Başka bir sanığa tanınmayan şey ona tanınıyor: ölümünü kendi eliyle gerçekleştirecek.",
    "alt": "Aynı gece bir yüzbaşı emri getiriyor: Seneca ölecek. Başka bir sanığa tanınmayan şey ona tanınıyor: ölümünü kendi eliyle gerçekleştirecek.",
    "kaynak": "TAC XV.60–61 (01:253-254 Lateranus'a \"mortis arbitrium\" tanınmadı; 01:276 Neron \"gönüllü ölüme hazırlanıyor mu?\"; 09:056-057 \"necessitatem ultimam\"). İdam çerçevesi (Fable E2). \"Kendi eliyle\" kaynağın olay sırasından çıkarım, KISMEN.",
    "isaret": "BEDEL 1 (dönüş)"
@@ -351,7 +351,7 @@
   {
    "id": "F06",
    "bolum": "Son gece",
-   "tts": "[calmly] Seneca hiç sarsılmıyor. Ağlayan dostlarına soruyor: Felsefenin öğütleri nerede? Bunca yıl kötülüğe karşı yaptığımız hazırlık nerede?",
+   "tts": "[calmly] Seneka hiç sarsılmıyor. Ağlayan dostlarına soruyor: Felsefenin öğütleri nerede? Bunca yıl kötülüğe karşı yaptığımız hazırlık nerede?",
    "alt": "Seneca hiç sarsılmıyor. Ağlayan dostlarına soruyor: Felsefenin öğütleri nerede? Bunca yıl kötülüğe karşı yaptığımız hazırlık nerede?",
    "kaynak": "TAC XV.62 (01:286, 290-292).",
    "isaret": "TEPKİ 1"
@@ -373,7 +373,7 @@
   {
    "id": "F09",
    "bolum": "Son gece",
-   "tts": "[calmly] Paulina cevap veriyor: kendisi de ölecek. Seneca karşı çıkmıyor.",
+   "tts": "[calmly] Paulina cevap veriyor: kendisi de ölecek. Seneka karşı çıkmıyor.",
    "alt": "Paulina cevap veriyor: kendisi de ölecek. Seneca karşı çıkmıyor.",
    "kaynak": "TAC XV.63 (09:070 \"sibi quoque destinatam mortem\"). Alıntı çıkarıldı (Fable Ö25: güzelleme riski).",
    "isaret": "TEPKİ (Paulina)"
@@ -418,7 +418,7 @@
   {
    "id": "F15",
    "bolum": "Son gece",
-   "tts": "[calmly] Seneca'nın ölümü hâlâ gelmiyor. Hekim dostundan, Atina'da halkın kararıyla ölüme mahkûm edilenlere verilen zehri istiyor.",
+   "tts": "[calmly] Seneka'nın ölümü hâlâ gelmiyor. Hekim dostundan, Atina'da halkın kararıyla ölüme mahkûm edilenlere verilen zehri istiyor.",
    "alt": "Seneca'nın ölümü hâlâ gelmiyor. Hekim dostundan, Atina'da halkın kararıyla ölüme mahkûm edilenlere verilen zehri istiyor.",
    "kaynak": "TAC XV.64 (01:320-324; 09:087-088). Zehrin adı verilmez."
   },
@@ -446,7 +446,7 @@
   {
    "id": "F19",
    "bolum": "Son gece",
-   "tts": "[calmly] Bence Seneca yıllarca bir zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.",
+   "tts": "[calmly] Bence Seneka yıllarca bir zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.",
    "alt": "Bence Seneca yıllarca bir zorbayı içeriden yumuşatabileceğine inandı. O gece, o inancın faturası geldi.",
    "kaynak": "Kurye \"ben\" 2 (bedel anında yargı); \"on altı yıl\" → \"yıllarca\" (Fable E5: E03, E10 ile çelişmesin). Hüküm H07'de açık.",
    "isaret": "M (işaretli okuma)"
@@ -461,7 +461,7 @@
   {
    "id": "G02",
    "bolum": "Paulina",
-   "tts": "[calmly] Tacitus bunu aktarırken bir not düşüyor: halk hep en kötüsüne inanır. Söz başka, yapılan başka: Roma aynı suçlamayı önce kocasına yöneltmişti.",
+   "tts": "[calmly] Tasitus bunu aktarırken bir not düşüyor: halk hep en kötüsüne inanır. Söz başka, yapılan başka: Roma aynı suçlamayı önce kocasına yöneltmişti.",
    "alt": "Tacitus bunu aktarırken bir not düşüyor: halk hep en kötüsüne inanır. Söz başka, yapılan başka: Roma aynı suçlamayı önce kocasına yöneltmişti.",
    "kaynak": "TAC XV.64 (09:082 \"vulgus ad deteriora promptum\"); D02–D06 ile ayna (Fable Ö12). Dio'nun farklı anlatısı (62.25) kesildi: Fable kesme listesi 1, RAPOR K2.",
    "isaret": "M"
@@ -476,7 +476,7 @@
   {
    "id": "H01",
    "bolum": "Görüntü",
-   "tts": "[calmly] Elli yıl sonra Tacitus masasında bu geceyi yazıyor. Seneca'nın son gece yazdırdıklarını aktarmıyor: nasılsa herkes okuyabiliyor.",
+   "tts": "[calmly] Elli yıl sonra Tasitus masasında bu geceyi yazıyor. Seneka'nın son gece yazdırdıklarını aktarmıyor: nasılsa herkes okuyabiliyor.",
    "alt": "Elli yıl sonra Tacitus masasında bu geceyi yazıyor. Seneca'nın son gece yazdırdıklarını aktarmıyor: nasılsa herkes okuyabiliyor.",
    "kaynak": "TAC XV.63 (01:309-311; \"quae in vulgus edita… invertere supersedeo\"). Fable Ö18.",
    "isaret": "Y"
@@ -529,7 +529,7 @@
   {
    "id": "H08",
    "bolum": "Görüntü",
-   "tts": "[calmly] Seneca bir zorbanın yanında duran filozoftu. Yüz yıl sonra tahta bir filozof oturdu: Marcus Aurelius. Onun kendine yazdığı notlar serinin sıradaki bölümünde. Seri, ekranda.",
+   "tts": "[calmly] Seneka bir zorbanın yanında duran filozoftu. Yüz yıl sonra tahta bir filozof oturdu: Markus Aurelius. Onun kendine yazdığı notlar serinin sıradaki bölümünde. Seri, ekranda.",
    "alt": "Seneca bir zorbanın yanında duran filozoftu. Yüz yıl sonra tahta bir filozof oturdu: Marcus Aurelius. Onun kendine yazdığı notlar serinin sıradaki bölümünde. Seri, ekranda.",
    "kaynak": "Bitiş köprüsü. \"Ekranda\" seri listesine bakar (18–22 Aralık arası Marcus yayında değil; Fable Ö29). Ses bitince 6–8 sn kuyruk."
   }

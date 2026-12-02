@@ -6,9 +6,13 @@ Alıntılar bizim Türkçemiz, Latinceden (merkezin K1 kararı). Kullanım: pyth
 import json, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = []
+# Okunuş (yalnız tts; altyazı özgün yazımla): Türkçe okuyucu 'c'yi 'ce' okur.
+OKUNUS = [(r'Seneca', 'Seneka'), (r'Tacitus', 'Tasitus'), (r'Marcus', 'Markus')]
 def b(i, bolum, alt, kaynak, isaret=None, tts=None, **k):
+    t = tts or re.sub(r'["“”]', '', alt)
+    for a_, b_ in OKUNUS: t = re.sub(a_, b_, t)
     d = {'id': i, 'bolum': bolum,
-         'tts': '[calmly] ' + (tts or re.sub(r'["“”]', '', alt)), 'alt': alt, 'kaynak': kaynak}
+         'tts': '[calmly] ' + t, 'alt': alt, 'kaynak': kaynak}
     if isaret: d['isaret'] = isaret
     d.update(k); S.append(d)
 
