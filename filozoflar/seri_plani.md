@@ -30,6 +30,7 @@ Alınmayanlar: Platon (yeni videolar 3 B'de kalıyor; Platon Sokrates bölümün
 ## Seri kimliği
 - **Kapak:** kapak sistemi aynen; seri boyunca aynı yerleşim (şerit kimliği). İki kapaktan biri `kanal/KAPAK_DERSLERI.md` menüsünden (adaylar: kanıt nesnesi, kırık simge, arada nesne). Her kapak rakip akış testinden geçer.
 - **Üslup:** varsayılan vazo motoru (`sisifos/lib`, `prometheus`): Yunan bölümlerine birebir, Sisifos'la görsel bağ kurar. Roma bölümleri (Seneca, Marcus) için üslup kapısında fresk denenir; karar 4. bölümden önce.
+  - **Zemin kararı (3 Aralık, Epiktetos K3):** serinin bütün dünyaları açık zeminde. Yunan dünyası açık zeminde kırmızı figür, tarihteki adıyla beyaz zeminli lekythos geleneği. Roma sarayı Pompei freski: kırmızı ve okra paneller, açık zemin. Gerekçe Sokrates'in karanlık dersi: koyu kapak rakip akışta kayboluyor, rakip medyan parlaklık ~30. Siyah zeminli vazo yalnız bilinçli bir sahne için kullanılır.
 - **Bağlantı:** her bölümün bitiş ekranında sıradaki filozof; sabit yorumda serinin sorusu. Sisifos'un bitiş ekranına Sokrates eklenir (Camus köprüsü).
 
 ## Yol (her bölüm için kanalın iş akışı, `CLAUDE.md`)
