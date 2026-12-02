@@ -42,24 +42,47 @@
     // ağız: elips; iç koyu
     ctx.fillStyle = '#0B0605'; ctx.beginPath(); ctx.ellipse(0, -214, 92, 22, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.clay; ctx.lineWidth = 6; ctx.stroke();
     // taş yığını: ağız içinde ve üstünde kubbe (taşlar tek tek)
-    const r = rng(seed), n = Math.round(70 * fill), hh = 70 * fill;
-    for (let i = 0; i < n; i++) { const u = r() * 2 - 1, v = r(), px = u * 80 * (1 - .5 * v), py = -214 + 10 * Math.abs(u) - v * hh * (1 - u * u);
-      ctx.fillStyle = (i % 3) ? '#D8B08A' : '#C99B72'; ctx.beginPath(); ctx.ellipse(px, py, 8, 5.5, (r() - .5), 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 1.2; ctx.stroke(); }
+    const r = rng(seed), n = Math.round(150 * fill), hh = 64 * fill, P = [];
+    for (let i = 0; i < n; i++) { const u = r() * 2 - 1, h = hh * (1 - u * u), v = Math.sqrt(r()); P.push([u * 84, -214 + 8 - v * h + 6 * Math.abs(u), r()]); }
+    P.sort((a, b) => a[1] - b[1]); // arkadan öne (dolu yığın)
+    for (const [px, py, k] of P) { ctx.fillStyle = k < .33 ? '#C99B72' : '#D8B08A'; ctx.beginPath(); ctx.ellipse(px, py, 8, 5.5, (k - .5), 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 1.2; ctx.stroke(); }
     ctx.restore();
+  }
+  // yüksek açı (P018): kürsünün çevresinde tepeden görülen yarım halka sıralar (elips yaylar); kişiler yayın üstünde kürsüye döner
+  const HC = [960, 930], HR = k => 250 + k * 92;
+  const HIGH = (() => { const r = rng(1018), out = [];
+    for (let k = 0; k < 8; k++) { const R = HR(k), n = Math.round(R * 3.6 / 62);
+      for (let i = 0; i < n; i++) { if (r() < .15) continue; const a = PI * (.04 + .92 * (i + .5 + (r() - .5) * .5) / n), x = HC[0] - Math.cos(a) * R * 1.32, y = HC[1] - Math.sin(a) * R * .56;
+        out.push({ x, y, s: 1.32 + k * .035 + r() * .1, v: Math.floor(r() * 14), pose: Math.floor(r() * 4), dir: r() < .85 ? (x < HC[0] ? 1 : -1) : (x < HC[0] ? -1 : 1), ph: r() * 10, row: k }); } }
+    return out.sort((a, b) => a.y - b.y); })();
+  function judge(ctx, c, t, q, o) { // önbellekli yargıç: sustuktan sonra kürsüye döner, kıpırtı söner
+    const k = hash(c.ph * 13.1), quiet = clamp((t - (o.silence ?? -1e9) - k * .8) / .3), toward = c.x < (o.cx ?? BX) ? 1 : -1;
+    const dir = quiet > .5 ? toward : c.dir, cc = dir === c.dir ? c : { ...c, dir };
+    const { sp } = S1.crowdFig(cc, 0, q, o.tint || TINT);
+    S1.stamp(ctx, sp, c.x, c.y - 4 * c.s + (1 - quiet) * Math.sin(t * 2.1 + c.ph) * 1.4 + Math.sin(t * .9 + c.ph) * .5, o.a ?? 1);
   }
   S1.court = court; S1.bema = bema; // ev.js'teki kesme (P025 'getirmedi') aynı mahkemeyi kullanır
   const pebble = (ctx, x, y, a = 1) => { ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#D8B08A'; ctx.beginPath(); ctx.ellipse(x, y, 9, 6, .3, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 1.4; ctx.stroke(); ctx.restore(); };
 
-  // P018 · geniş · C01 · Halk mahkemesi: basamaklarda yüzlerce yargıç, ortada kürsü; kamera yaklaşır. Yazı: MÖ 399
-  //   (ara) 'Bir adam': kürsüye Sokrates çıkar (yürür) · C01@mahkemeye: kalabalık susar (kıpırtı söner, herkes kürsüye döner)
+  // P018 · geniş · C01 · Halk mahkemesi (tur 2: YÜKSEK AÇI, tepeden): kürsünün çevresinde yarım halka tahta sıralar, yüzlerce yargıç; kamera iner ve yaklaşır. Yazı: MÖ 399
+  //   (ara) 'adam': kürsüye Sokrates çıkar · C01@mahkemeye: kalabalık susar (kıpırtı söner, herkes kürsüye döner)
   plan('P018', (ctx, st) => {
     const t = st.t, tB = Wd('C01', 'adam'), tM = S1.ev('P018', 0);
-    const cz = lerp(1.0, 1.16, E.sine(st.p));
-    S1.cam(ctx, BX, lerp(560, 640, E.sine(st.p)), cz);
-    court(ctx, t, cz, { silence: tM - .2, gap: [BX - 220, BX + 220], gapRow: 6 });
-    const top = bema(ctx, BX, FY, 1.0);
-    const d = 150 * ramp(t, tB - 1.6, tB + .2, E.lin);
-    S1.walk(ctx, BX - 160, top, 2.6, 1, d, LK_SOK, { tint: TINT, stand: ramp(t, tB - .1, tB + .3, E.io2), seed: 3 });
+    const u = E.sine(st.p), cz = lerp(1.0, 1.22, u);
+    S1.cam(ctx, HC[0], lerp(600, 760, u), cz);
+    nightGlaze(ctx, { x: 960, y: 700, r: 1400, cool: 'rgba(44,56,82,.3)' });
+    // zemin (tepeden: düz toprak) ve sıralar: her sıra üst yüzü açık, ön kenarı koyu kalın bant
+    ctx.fillStyle = '#1C0F09'; ctx.fillRect(-1000, -1000, 4000, 4000);
+    for (let k = 8; k >= 0; k--) { const R = HR(k) - 22;
+      ctx.beginPath(); ctx.ellipse(HC[0], HC[1], R * 1.32 + 30, R * .56 + 14, 0, PI, TAU); ctx.lineWidth = 34; ctx.strokeStyle = k % 2 ? '#3A1D10' : '#43220F'; ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(HC[0], HC[1] + 16, R * 1.32 + 30, R * .56 + 14, 0, PI * 1.02, PI * 1.98); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(201,112,63,.5)'; ctx.stroke(); }
+    const q = S1.q(cz);
+    for (const c of HIGH) judge(ctx, c, t, q, { silence: tM - .2, cx: HC[0] });
+    // kürsü (tepeden: üst yüzü görünen taş) ve Sokrates
+    ctx.fillStyle = SK.clayD; ctx.beginPath(); ctx.ellipse(HC[0], HC[1] + 10, 110, 40, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.stroke();
+    ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(HC[0], HC[1] - 4, 96, 32, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    const d = 110 * ramp(t, tB - 1.4, tB + .2, E.lin);
+    S1.walk(ctx, HC[0] - 110, HC[1] + 4, 1.9, 1, d, LK_SOK, { tint: 'rgba(10,12,20,.2)', stand: ramp(t, tB - .1, tB + .3, E.io2), seed: 3 });
   }, { over: (ctx, st) => etiket(ctx, 'MÖ 399', W / 2, 140, st.lt - .3, st.d - .2, { px: 56 }) });
 
   // P019 · orta · C02 · Suçlayan konuşur; yargıçlar başlarını çevirir
@@ -85,20 +108,30 @@
     [[1720, 6], [1830, 7], [1900, 8]].forEach(([x, i], k) => S1.fig(ctx, S1.F(x, 900 + k * 16, 3.6 - k * .1, k === 1 ? 1 : -1, S1.youth(i), { shN: .05, elN: .3 + .2 * k, head: -.03 }, { seed: 80 + k }), TINT));
   }, { over: () => {} });
 
-  // P020 · ters açı · C03 · Dinleyenler arasında genç Platon (kürsünün arkasından, Sokrates'in omzunun üstünden)
-  //   (ara) 'yargıç': kamera dinleyenlere yaklaşır · C03@Platon: Platon öne eğilir (hafif ışık)
+  // P020 · ters açı · C03 · Dinleyenler arasında genç Platon (tur 2: ALÇAK AÇI, kürsünün dibinden yargıçlara: yakın sıra büyük, üst sıralar küçülerek yükselir)
+  //   (ara) 'yargıç': kamera yukarı kayar · C03@Platon: Platon öne eğilir; tek açık renkli himation, yüzü kürsünün ışığına dönük
+  const LOW = [[1010, 5.0], [790, 3.8], [640, 3.0], [530, 2.45], [446, 2.05], [382, 1.75], [332, 1.5], [292, 1.3]]; // [sıra üst kenarı y, ölçek]
+  const LOWJ = (() => { const r = rng(1020), out = []; LOW.forEach(([y, s], k) => { let x = -200 + r() * 80; const gap = 62 * s / 1.6;
+    while (x < 2150) { if (r() > .14 && !(k === 2 && x > 1040 && x < 1300) && !(k === 0 && Math.abs(x - 960) < 260)) out.push({ x, y, s: s * (.94 + r() * .1), v: Math.floor(r() * 14), pose: Math.floor(r() * 4), dir: k === 0 ? (x < 960 ? -1 : 1) : (r() < .8 ? (x < 960 ? 1 : -1) : (x < 960 ? -1 : 1)), ph: r() * 10, row: k }); // ön sıra: ortadan dışa bakar (yüz yüze gelmesin)
+      x += gap * (.8 + r() * .55); } }); return out.sort((a, b) => a.y - b.y); })();
   plan('P020', (ctx, st) => {
     const t = st.t, tY = Wd('C03', 'yargıç'), tP = S1.ev('P020', 0);
-    const push = ramp(t, tY, tP + .6, E.io2), cz = lerp(1.05, 1.5, push);
-    S1.cam(ctx, lerp(980, 1100, push), lerp(520, 500, push), cz);
-    court(ctx, t, cz, { silence: -1e9, gap: [1060, 1260], gapRow: 3 });
-    // Platon (sıranın içinde, sola bakar): 'Platon'da öne eğilir
-    const lean = ramp(t, tP - .1, tP + .6, E.io2), row = 3, py = ROWS[row];
-    const fP = S1.seat(1160, py + 4 + S1.seatH(2.1), 2.1, -1, S1.PLA, { torso: .06 + .3 * lean, neck: .1 + .1 * lean, head: .05, shN: .4, elN: 1.2 }, { seed: 23 });
-    S1.fig(ctx, fP, `rgba(10,12,20,${(.42 - .22 * lean).toFixed(3)})`);
-    // ön plan: Sokrates'in sırtı ve omzu (koyu siluet; kürsüden yargıçlara bakar)
-    const fS = { x: 260, y: 1300, s: 16, dir: 1, sty: STY.red, lk: LK_SOK, seed: 3, idle: .4, noFarArm: true, p: { torso: .04, head: .04, shN: .1, elN: .4, handN: 'flat', mouthFlat: true } };
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); baseT(ctx); shadedFigure(ctx, fS, { tint: 'rgba(12,8,6,.6)' }); ctx.restore();
+    const up = ramp(t, tY - .4, tP + .3, E.io2), cz = lerp(1.0, 1.25, ramp(t, tP - .3, st.end, E.sine));
+    S1.cam(ctx, lerp(1000, 1150, up), lerp(700, 610, up), cz);
+    nightGlaze(ctx, { x: 960, y: 120, r: 1300, cool: 'rgba(44,56,82,.4)' });
+    for (let k = LOW.length - 1; k >= 0; k--) { const [y, s] = LOW[k], h = (k ? LOW[k - 1][0] : 1400) - y;
+      ctx.fillStyle = k % 2 ? '#2A150C' : '#33190E'; ctx.fillRect(-600, y, 3200, h); ctx.fillStyle = '#4A2414'; ctx.fillRect(-600, y, 3200, Math.max(3, 7 * s / 2)); }
+    const q = S1.q(Math.max(cz, 1.6));
+    for (const c of LOWJ) { if (c.row === 0) continue; judge(ctx, c, t, q, {}); }
+    // Platon (3. sıra): krem himation, kürsünün ışığı yüzünde; 'Platon'da öne eğilir
+    const lean = ramp(t, tP - .1, tP + .6, E.io2), [py, ps] = LOW[2];
+    const fP = S1.seat(1170, py + S1.seatH(ps) + 4, ps, -1, S1.PLA, { torso: .06 + .28 * lean, neck: .1 + .08 * lean, head: -.04, shN: .4, elN: 1.0 }, { seed: 23 });
+    shadedFigure(ctx, fP, { tint: 'rgba(10,12,20,.2)', light: S1.faceLight(1170 - 8 * ps, py - 40 * ps, 30 * ps, .55 + .25 * lean) });
+    // ön sıra (büyük, kadrajın altında kesik) gerçek figür
+    for (const c of LOWJ) if (c.row === 0) S1.fig(ctx, S1.seat(c.x, c.y + S1.seatH(c.s) + 4, c.s, c.dir, c.v % 5 === 4 ? S1.youth(c.v) : S1.man(c.v), { shN: .2, elN: .5 + (c.v % 3) * .25, head: .03 * Math.sin(t + c.ph) }, { seed: 200 + c.v }), 'rgba(10,12,20,.5)');
+    // en önde: kürsünün taş kenarı (kamera dibinden bakar), sol altta koyu kütle
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); baseT(ctx); ctx.fillStyle = '#120A07'; ctx.beginPath(); ctx.moveTo(0, 1080); ctx.lineTo(0, 860); ctx.lineTo(760, 920); ctx.lineTo(860, 1080); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = SK.clayD; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 860); ctx.lineTo(760, 920); ctx.stroke(); ctx.restore();
   }, { over: () => {} });
 
   // P021 · orta · C04 · Sokrates kürsüde konuşur
@@ -127,23 +160,29 @@
     shadedFigure(ctx, f, { tint: 'rgba(16,22,34,.3)' });
   }, { over: () => {} });
 
-  // P024 · orta · C06 · Başka bir sanık çocuklarını öne iter, yalvarır (geçmişten bir sahne: daha soğuk, sönük)
-  //   (ara) 'ağlar': sanık uzak elini yüzüne götürür · 'çocuklarını': çocuklar birer adım öne · 'merhamet': yakın el avuç yukarı yargıçlara (kol bükük; diz çökme yok)
+  // P024 · orta · C06 · Başka bir sanık çocuklarını öne iter, yalvarır (geçmişten bir sahne: soğuk, sönük)
+  //   tur 2: önde YAKIN GRUP: 5 yargıcın başı ve omzu (biri parmakları arasında oy taşı tutar); sanık ve çocukları başların arasından, arkada küçük
+  //   (ara) 'ağlar': sanık elini yüzüne · 'çocuklarını': çocuklar bir adım öne · 'merhamet': sanığın avucu yukarı (diz çökme yok); taşı tutan yargıç taşı parmaklarında çevirir, bir yargıç başını çevirir
   plan('P024', (ctx, st) => {
     const t = st.t, tAg = Wd('C06', 'ağlar'), tCo = Wd('C06', 'çocuklarını'), tMe = Wd('C06', 'merhamet');
-    const cz = lerp(1.0, 1.06, E.sine(st.p));
-    S1.cam(ctx, lerp(860, 900, E.sine(st.p)), 560, cz);
-    court(ctx, t, cz, { silence: -1e9, gap: [200, 1000], tint: DIM });
-    const PT = 'rgba(14,18,30,.5)';
-    const top = bema(ctx, 560, 930, 1.5);
+    const cz = lerp(1.0, 1.05, E.sine(st.p));
+    S1.cam(ctx, 960, 540, cz);
+    court(ctx, t, 1.3, { silence: -1e9, gap: [700, 1220], tint: DIM, a: .6 });
+    const PT = 'rgba(14,18,30,.5)', top = bema(ctx, 960, 700, .9);
     const cry = ramp(t, tAg - .1, tAg + .5, E.io2) * (1 - ramp(t, tMe - .3, tMe + .2)), beg = ramp(t, tMe - .2, tMe + .5, E.io2), step = ramp(t, tCo - .1, tCo + .9, E.lin);
-    // çocuklar (önde): iki küçük figür, sağa (yargıçlara) bakar; 'çocuklarını'da bir adım öne (yürüme aracıyla, ayak kaymaz)
-    const kids = [[625, 3, 2.3], [700, 5, 2.6]];
-    kids.forEach(([x, i, s], k) => S1.walk(ctx, x, top, s, 1, 34 * s * .45 * step, S1.youth(i, { headS: 1.25 }), { tint: PT, stand: 1 - Math.sin(step * PI) * .8, seed: 95 + k, p: { shN: .05, elN: .3 } }));
-    // sanık: arkadan çocukları iter, başı önde; ağlar, sonra avucunu açar
-    const fD = S1.F(470 + 30 * step, top, 4.2, 1, S1.man(4, { beard: 'short' }), { torso: .14 + .08 * cry, neck: .22 + .1 * cry, head: .2 + .1 * cry,
-      shF: lerp(.3, 1.2, cry), elF: lerp(.6, 2.4, cry), handF: 'flat', shN: lerp(.5, .75, beg), elN: lerp(.7, 1.1, beg), handN: 'open', wrN: -.5 * beg, mouthFlat: false, mouthOpen: .25 * cry }, { seed: 97 });
-    S1.fig(ctx, fD, PT);
+    [[985, 3, 1.35], [1030, 5, 1.55]].forEach(([x, i, s], k) => S1.walk(ctx, x, top, s, 1, 34 * s * .45 * step, S1.youth(i, { headS: 1.25 }), { tint: PT, stand: 1 - Math.sin(step * PI) * .8, seed: 95 + k, p: { shN: .05, elN: .3 } }));
+    S1.fig(ctx, S1.F(905 + 15 * step, top, 2.4, 1, S1.man(4, { beard: 'short' }), { torso: .14 + .08 * cry, neck: .22 + .1 * cry, head: .2 + .1 * cry,
+      shF: lerp(.3, 1.2, cry), elF: lerp(.6, 2.4, cry), handF: 'flat', shN: lerp(.5, .75, beg), elN: lerp(.7, 1.1, beg), handN: 'open', wrN: -.5 * beg }, { seed: 97 }), PT);
+    // yakın grup: beş yargıç (sanığa bakar; aralar açık, boy ve yükseklik farklı)
+    const turn = ramp(t, tMe + .2, tMe + .8, E.io2), roll = Math.sin((t - st.at) * 3.2);
+    const G5 = [[150, 1, 9.5, 120, 0], [470, 1, 10.5, 210, 1], [1420, -1, 10, 170, 2], [1700, -1, 9.2, 90, 3], [1890, -1, 10.8, 260, 4]];
+    G5.forEach(([x, dir, s, dy, k]) => {
+      const lk = S1.man([0, 2, 6, 1, 3][k], { old: k !== 2 }), away = k === 3 ? turn : 0;
+      const f = S1.seat(x, 1080 + dy + 220, s, away > .5 ? -dir : dir, lk, { torso: .02, neck: .04, head: .05 + .05 * Math.sin(t * .8 + k), mouthFlat: true, scowl: k === 2 ? .4 : 0, shN: .15, elN: .4 }, { seed: 300 + k, noDrape: true });
+      if (k === 1) { const pel = [x, f.y]; f.ik = { hN: [pel[0] + 16 * s, pel[1] - 17 * s + 3 * roll] }; f.p.handN = 'open'; f.p.wrN = -1.3; f.noFarArm = true; } // avuç yukarı, taş avuçta (yumruk okunmasın)
+      S1.fig(ctx, f, 'rgba(10,12,20,.45)');
+      if (k === 1) { S1.arm(ctx, f, { tint: 'rgba(10,12,20,.45)' }); const h = f.ik.hN; ctx.save(); ctx.translate(h[0] + 3.2 * s, h[1] - .6 * s); ctx.scale(1.6, 1.6); pebble(ctx, 0, 0); ctx.restore(); }
+    });
   }, { over: () => {} });
 
   // P026 · yakın · C07 · Sokrates yargıçlara konuşur (profil)
@@ -181,7 +220,7 @@
   //   'aklanacaktı'nın sonunda geri, yığına yuvarlanır (öbür tarafa düşmez)
   plan('P028', (ctx, st) => {
     const t = st.t, tS = S1.ev('P028', 0), tO = S1.ev('P028', 1), tAk = Wd('C09', 'aklanacaktı', 0, true);
-    S1.cam(ctx, lerp(960, 930, E.sine(st.p)), lerp(560, 540, st.p), lerp(1.05, 1.16, E.sine(st.p)));
+    S1.cam(ctx, lerp(950, 910, E.sine(st.p)), lerp(640, 600, st.p), lerp(1.3, 1.45, E.sine(st.p)));
     nightGlaze(ctx, { x: 960, y: 400, r: 1200, cool: 'rgba(44,56,82,.36)' });
     S1.floor(ctx, 880, { fill: '#1A0E09' });
     const UL = 740, UR = 1200, K = 1.6, RIM = 880 - 214 * K;
@@ -193,8 +232,8 @@
     { const u = (t - tS + .45) / .5; if (u > 0 && u < 1) pebble(ctx, UL + 10, lerp(-40, RIM - 70, E.in2(u))); }
     // otuz taş: yığının sağ yamacından dudağa kayar (go), dudakta sallanır, geri yuvarlanır (back)
     const go = ramp(t, tO - .1, tO + .8, E.io2), back = ramp(t, tAk - .1, tAk + .7, E.in2);
-    if (go > 0 && back < 1) { const rr = rng(30), lip = [UL + 92 * K - 14, RIM - 4], top = [UL + 30, RIM - 60], wob = Math.sin((t - tO) * 9) * 3 * go * (1 - back);
-      for (let i = 0; i < 30; i++) { const ox = (rr() - .5) * 50, oy = -Math.abs(rr() - .5) * 46 * (1 - Math.abs(ox) / 40), roll = back * (1 + rr() * .4);
+    if (go > 0 && back < 1) { const rr = rng(30), lip = [UL + 92 * K - 18, RIM - 10], top = [UL + 30, RIM - 70], wob = Math.sin((t - tO) * 9) * 4 * go * (1 - back);
+      for (let i = 0; i < 30; i++) { const ox = (rr() - .5) * 70, oy = -Math.abs(rr() - .5) * 110 * (1 - Math.abs(ox) / 45), roll = back * (1 + rr() * .4);
         const p0 = lerp2(top, lip, go), p1 = lerp2(p0, [UL + 20 + ox * .6, RIM - 40], clamp(roll));
         pebble(ctx, p1[0] + ox + wob, p1[1] + oy - Math.sin(clamp(roll) * PI) * 26, 1 - clamp(roll - .8) * 5); } }
   }, { over: () => {} });
@@ -227,21 +266,23 @@
     if (e < .4) f.extra = drape(lk.himCol);
     return f;
   }
-  plan('P031', (ctx, st) => {
+  plan('P031', (ctx, st) => { // tur 2: kalabalık yerine iki kefilin YAKIN GRUBU (orta-yakın); arkada sönük sıralar
+    //   (ara) 'para': Kriton elini kucağındaki keseye koyar · 'arkadaşları': kamera ikisine yaklaşır · C12@Kriton: Kriton kalkar · C12@Platon: Platon kalkar (krem himation, yüzü ışığa)
     const t = st.t, tPa = Wd('C12', 'para'), tAr = Wd('C12', 'arkadaşları'), tK = S1.ev('P031', 0), tP = S1.ev('P031', 1);
-    const pan = ramp(t, tAr - .3, tK, E.io3), cz = lerp(1.0, 1.12, pan);
-    S1.cam(ctx, lerp(820, 1180, pan), lerp(560, 600, pan), cz);
-    court(ctx, t, cz, { silence: -1e9, gap: [300, 2100], gapRow: 5, a: .8 });
-    const top = bema(ctx, 420, 900, 1.4), op = ramp(t, tPa - .1, tPa + .5, E.io2);
-    S1.fig(ctx, S1.F(420, top, 4.2, 1, LK_SOK, { shN: .2 + .4 * op, elN: 1.0, handN: 'open', head: .06 * pan }, { seed: 3 }), TINT);
-    // sıra (tahta): dört kişi oturur, sola bakar; Kriton ve Platon kalkar
-    const BY = 900, s = 4.0;
-    ctx.fillStyle = SK.clayD; ctx.fillRect(900, BY - S1.seatH(s) - 4, 900, 18); ctx.fillRect(930, BY - S1.seatH(s) + 14, 16, S1.seatH(s) - 14); ctx.fillRect(1760, BY - S1.seatH(s) + 14, 16, S1.seatH(s) - 14);
-    ctx.strokeStyle = SK.ink; ctx.lineWidth = 2; ctx.strokeRect(900, BY - S1.seatH(s) - 4, 900, 18);
-    S1.fig(ctx, S1.seat(1000, BY, s, -1, S1.man(6), { shN: .3, elN: .6, head: .03 }, { seed: 101 }), TINT);
-    S1.fig(ctx, riser(1240, BY, s, -1, LK_KRI, ramp(t, tK - .15, tK + .8), 17), TINT);
-    S1.fig(ctx, riser(1470, BY, s * .98, -1, S1.PLA, ramp(t, tP - .15, tP + .8), 23), TINT);
-    S1.fig(ctx, S1.seat(1700, BY, s, -1, S1.youth(4), { shN: .3, elN: .9, head: .1 * ramp(t, tP, tP + .5) }, { seed: 102 }), TINT);
+    const push = ramp(t, tAr - .3, tP + 1, E.io3), cz = lerp(1.0, 1.1, push);
+    S1.cam(ctx, lerp(980, 1000, push), lerp(560, 520, push), cz);
+    court(ctx, t, 1.3, { silence: -1e9, a: .35, tint: DIM });
+    const BY = 1020, s = 7.2, sh = S1.seatH(s);
+    ctx.fillStyle = SK.clayD; ctx.fillRect(400, BY - sh - 4, 1200, 22); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.strokeRect(400, BY - sh - 4, 1200, 22);
+    ctx.fillStyle = '#5A2A16'; for (const lx of [430, 1550]) ctx.fillRect(lx, BY - sh + 18, 22, sh - 18);
+    S1.floor(ctx, BY, { fill: '#160C08' });
+    const uK = ramp(t, tK - .15, tK + .8), uP = ramp(t, tP - .15, tP + .8), purse = ramp(t, tPa - .1, tPa + .5, E.io2) * (1 - uK);
+    const fK = riser(820, BY, s, -1, LK_KRI, uK, 17);
+    if (uK < .05) { fK.ik.hN = [fK.x - 12 * s, fK.y - 4 * s - 3 * s * purse]; fK.p.handN = 'flat'; }
+    S1.fig(ctx, fK, TINT);
+    if (uK < .3) { const px = 820 - 13 * s, py = BY - sh - 2 * s; ctx.fillStyle = '#7A3A22'; ctx.beginPath(); ctx.ellipse(px, py - 10, 22, 16, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2; ctx.stroke(); ctx.beginPath(); ctx.moveTo(px - 8, py - 24); ctx.lineTo(px + 8, py - 24); ctx.stroke(); }
+    const fP = riser(1260, BY, s * .97, -1, S1.PLA, uP, 23);
+    shadedFigure(ctx, fP, { tint: 'rgba(10,12,20,.22)', light: S1.faceLight(fP.x - 10 * s, fP.y - 40 * s, 22 * s, .4 + .3 * uP) });
   }, { over: () => {} });
 
   // P032 · ayrıntı · C13 · Oy kapları yeniden: taşlar tek kaba (yakın: tek kap, öbürü kadrajın kenarında boş kalır)
@@ -262,21 +303,29 @@
     for (let i = 0; i < 6; i++) { const sx = i % 2 ? 1 : -1; pebble(ctx, 860 + sx * (120 + i * 22 * ov), lerp(880 - 214 * 1.6 - 40, 872, ov) - Math.sin(ov * PI) * 30, ov); }
   }, { over: () => {} });
 
-  // P033 · orta · C14 · Sokrates yargıçlara son sözünü söyler; ön planda gençlerin başları
-  //   (ara) 'öldürerek': Sokrates eli açık · 'Sizden': başını gençlere çevirir · C14@çoğalacak: gençler başını kaldırır · C14@sert: kamera genç Platon'a
+  // P033 · orta · C14 · Sokrates yargıçlara son sözünü söyler (tur 2: arkada KÜÇÜK Sokrates; önde gençlerin başları BÜYÜK ve FLU)
+  //   (ara) 'öldürerek': Sokrates eli açık · 'Sizden': başını gençlere çevirir · C14@çoğalacak: gençler başını kaldırır
+  //   C14@sert: kamera genç Platon'a; netlik ona geçer (krem himation, yüzü kürsünün ışığına dönük)
   plan('P033', (ctx, st) => {
     const t = st.t, tOl = Wd('C14', 'öldürerek'), tSi = Wd('C14', 'Sizden'), tC = S1.ev('P033', 0), tS = S1.ev('P033', 1);
-    const push = ramp(t, tS - .3, st.end, E.io3), cz = lerp(1.0, 1.6, push) + .03 * E.sine(st.p);
-    S1.cam(ctx, lerp(900, 1350, push), lerp(560, 820, push), cz);
-    court(ctx, t, cz, { silence: -1e9, gap: [200, 900], a: .9 });
-    const top = bema(ctx, 520, 860, 1.4), op = ramp(t, tOl - .1, tOl + .5, E.io2), turn = ramp(t, tSi - .1, tSi + .5, E.io2), talk = Math.max(0, Math.sin((t - st.at) * 8.5)) * .3;
-    S1.fig(ctx, S1.F(520, top, 4.2, 1, LK_SOK, { shN: .2 + .4 * op, elN: 1.0, handN: 'open', neck: .06 * turn, head: .14 * turn, mouthFlat: false, mouthOpen: talk }, { seed: 3 }), TINT);
-    // ön plan gençler (göğüsten yukarısı kadrajda, sola bakar); 'çoğalacak'ta başlar kalkar; ortadaki Platon
-    const up = ramp(t, tC - .1, tC + .7, E.io2);
-    // düzensiz: farklı boy, aralık ve yön (ikisi birbirine döner); yalnız baş ve omuzlar kadrajda (sıra okunmasın)
-    const Yn = [[980, 1, 6.2, -1, 40], [1150, 3, 7.4, -1, 130], [1350, -1, 7.0, -1, 70], [1560, 5, 6.5, -1, 150], [1790, 7, 7.6, 1, 20]];
+    const push = ramp(t, tS - .3, st.end, E.io3), cz = lerp(1.0, 1.35, push) + .03 * E.sine(st.p);
+    S1.cam(ctx, lerp(960, 1120, push), lerp(520, 640, push), cz);
+    court(ctx, t, 1.3, { silence: -1e9, gap: [760, 1160], gapRow: 4, a: .75 });
+    const top = bema(ctx, 960, 760, .8), op = ramp(t, tOl - .1, tOl + .5, E.io2), turn = ramp(t, tSi - .1, tSi + .5, E.io2), talk = Math.max(0, Math.sin((t - st.at) * 8.5)) * .3;
+    S1.fig(ctx, S1.F(960, top, 2.3, 1, LK_SOK, { shN: .2 + .4 * op, elN: 1.0, handN: 'open', neck: .06 * turn, head: .14 * turn, mouthFlat: false, mouthOpen: talk }, { seed: 3 }), 'rgba(10,12,20,.2)');
+    // önde gençler: büyük, flu (ayrı katmanda bulanık); düzensiz boy/yükseklik, yönler karışık; Platon (krem) 'sert'te netleşir
+    const up = ramp(t, tC - .1, tC + .7, E.io2), T0 = ctx.getTransform();
+    const Yn = [[150, 1, 11, 1, 120], [520, 3, 12.5, -1, 260], [1240, -1, 11.6, -1, 150], [1640, 5, 12, -1, 300], [1900, 7, 11, 1, 90]];
+    const lay = layer('s1fg'), lP = layer('s1pla');
     Yn.forEach(([x, i, s, dir, dy], k) => { const lk = i < 0 ? S1.PLA : S1.youth(i), del = [0, .12, .05, .2, .09][k], u = ramp(t, tC - .1 + del, tC + .6 + del, E.io2);
-      const f = S1.seat(x, 1080 + 240 + dy, s, dir, lk, { torso: .04 - .05 * u, neck: .08 - .16 * u, head: .1 - .22 * u + (dir > 0 ? .05 : 0), shN: .1, elN: .4 } /* başlar hafif önde (eğilen dizi okunmasın), 'çoğalacak'ta kalkar */, { seed: 110 + k, noDrape: true });
-      S1.fig(ctx, f, `rgba(10,12,20,${(.5 - (i < 0 ? .2 * push : 0)).toFixed(3)})`); });
+      const f = S1.seat(x, 1080 + dy + 260, s, dir, lk, { torso: .04 - .05 * u, neck: .08 - .16 * u, head: .1 - .22 * u, shN: .1, elN: .4 }, { seed: 110 + k, noDrape: true });
+      const L = i < 0 ? lP : lay; L.setTransform(T0);
+      if (i < 0) shadedFigure(L, f, { tint: 'rgba(10,12,20,.18)', light: S1.faceLight(x - 10 * s, f.y - 42 * s, 24 * s, .35 + .35 * up) });
+      else shadedFigure(L, f, { tint: 'rgba(10,12,20,.5)' }); });
+    // bulanıklık dörtte bir çözünürlükte (tam boy blur filtresi kareyi 1,2 sn'nin üstüne çıkarıyordu)
+    const soft = (src, b) => { if (b < .6) { ctx.drawImage(src, 0, 0); return; } const w = CW >> 2, h = CH >> 2; if (!S1._sm) S1._sm = makeCanvas(w, h);
+      const x = S1._sm.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, w, h); x.filter = `blur(${(b / 4).toFixed(2)}px)`; x.drawImage(src, 0, 0, w, h); x.filter = 'none';
+      ctx.imageSmoothingQuality = 'high'; ctx.drawImage(S1._sm, 0, 0, CW, CH); };
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); soft(LY.s1fg, 9 * RS); soft(LY.s1pla, lerp(8, 0, ramp(t, tS - .2, tS + .7, E.io2)) * RS); ctx.restore();
   }, { over: () => {} });
 })();

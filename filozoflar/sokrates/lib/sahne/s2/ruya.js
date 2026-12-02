@@ -163,20 +163,39 @@
   }
   // P046 · geniş · D13 · Kapı aralığında ışık; yerde uzun gölgeler belirir (yasalar: figür değil gölge)
   //   D13@yasaları: gölgeler büyür · ara: D13@sahneyle kapı aralanır; D13@kaçarken aralıktan bir gölge geçer
+  // tur 2 (yönetmen): gölgeler soyut kalıyordu. Kapı aralığının dışında duran birkaç insanın uzun gölgesi içeri düşer: yerde (kapıdan izleyiciye uzanır)
+  // ve kapının yanındaki duvarda (ışık lekesinin içinde); arkada sütun gölgeleri. İnsanların kendisi hiç görünmez; gölgeler yere basar, kanat ve yüz yok.
+  const LAWP = [[0, 5.6, .0, 141], [1, 6.2, .04, 142], [2, 5.3, -.03, 143], [3, 5.9, .02, 144]]; // [sıra, ölçek, baş, tohum]
+  function shadowFig(ctx, items, col) { // figür silüetlerini (gölge rengi) dönüşümle tek katmanda bas: [sx, sy, kx, ky, f]; (sx,sy) ayak noktası; kx yatay kayma, ky dikey ölçek (eksi: yere yatık, baş izleyiciye)
+    const L = layer('s2law'), T = ctx.getTransform();
+    for (const [sx, sy, kx, ky, f] of items) { L.setTransform(T); L.translate(sx, sy); L.transform(1, 0, kx, ky, 0, 0); figure(L, { ...f, x: 0, y: -47.6 * f.s, idle: 0, still: true }); }
+    L.setTransform(1, 0, 0, 1, 0, 0); L.globalCompositeOperation = 'source-in'; L.fillStyle = col; L.fillRect(0, 0, CW, CH); L.globalCompositeOperation = 'source-over';
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.s2law, 0, 0); ctx.restore();
+  }
   plan('P046', (ctx, st) => {
     const t = st.t, tSa = w('D13', 'sahneyle'), tK = w('D13', 'kaçarken'), tY = w('D13', 'yasaları'), tB = w('D13', 'belirdi');
-    S2.cam(ctx, st, [900, 760, .9], [880, 790, .98]);
-    const gap = .12 + .5 * r(t, tSa - .3, tSa + 1.4), pass = r(t, tK - .2, tK + .9, E.lin);
-    const D = doorWall(ctx, t, gap, { flick: .25 * Math.sin(pass * PI) });
-    const grow = r(t, tY - .3, tB + .6, E.out2), L = lerp(80, 470, grow);
+    S2.cam(ctx, st, [900, 700, .92], [880, 720, .98]);
+    const gap = .12 + .55 * r(t, tSa - .3, tSa + 1.4), pass = r(t, tK - .2, tK + .9, E.lin);
+    const D = doorWall(ctx, t, gap, { x: 360, flick: .25 * Math.sin(pass * PI) });
+    const grow = r(t, tY - .3, tB + .6, E.out2), a = Math.min(1, .15 + grow), fl = .85 + .07 * Math.sin(t * 6.1) + .04 * Math.sin(t * 13.3);
+    // duvarda ışık lekesi: kapının sağında, eğik (aralık açıldıkça genişler)
+    const wx0 = D.X + D.Wd + 40, wx1 = wx0 + 260 + 620 * gap;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(214,140,84,${(.30 * fl * Math.min(1, gap * 2)).toFixed(3)})`;
+    ctx.beginPath(); ctx.moveTo(wx0, FL); ctx.lineTo(wx0, 330); ctx.lineTo(wx1, 250); ctx.lineTo(wx1 + 80, FL); ctx.closePath(); ctx.fill(); ctx.restore();
+    const shd = `rgba(9,6,5,${(.9 * a).toFixed(3)})`;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(wx0, FL); ctx.lineTo(wx0, 330); ctx.lineTo(wx1, 250); ctx.lineTo(wx1 + 80, FL); ctx.closePath(); ctx.clip();
+    // arkada sütun gölgeleri (düz gövde, başlık), sonra insan gölgeleri: 'yasaları'nda uzar (dikey ölçek büyür)
+    for (const [k, cx] of [[0, wx0 + 470], [1, wx0 + 640]]) { const top = lerp(FL - 120, 210, grow); ctx.fillStyle = `rgba(9,6,5,${(.75 * a).toFixed(3)})`; ctx.fillRect(cx, top + 40, 46, FL - top); ctx.fillRect(cx - 18, top + 14, 82, 28); ctx.fillRect(cx - 10, top, 66, 16); }
+    shadowFig(ctx, LAWP.map(([i, s, hd, sd]) => [wx0 + 80 + i * 105, FL, -.16, lerp(.3, .92, grow), S2.standing({ x: 0, s, dir: i % 2 ? -1 : 1, lk: S2.LK_OGR[i % 5], seed: sd, sleeve: false, p: { neck: .04 + hd, head: hd, shN: .12, elN: .3 + .1 * i } })]), shd);
+    ctx.restore();
+    // yerde: aynı insanların gölgeleri eşikten izleyiciye uzanır (baş aşağıda, ışık kamasının içinde)
     ctx.save(); ctx.beginPath(); ctx.rect(-400, FL, 2800, 900); ctx.clip();
-    lawShadows(ctx, D.X + D.Wd - D.gw * .5, FL + 2, L, Math.min(1, .25 + grow), lerp(.55, 1, grow));
+    shadowFig(ctx, LAWP.map(([i, s, hd, sd]) => [D.X + D.Wd - D.gw * .5 + (i - 1.5) * 16, FL + 4, (i - 1.5) * .45 + .3, -lerp(.15, .62, grow), S2.standing({ x: 0, s, dir: 1, lk: S2.LK_OGR[i % 5], seed: sd, sleeve: false, p: { neck: .04 + hd, head: hd, shN: .12, elN: .3 } })]), `rgba(9,6,5,${(.82 * a).toFixed(3)})`);
     ctx.restore();
     // aralıktan geçen gölge (kaçış anı): ışık şeridi bir an kararır
     if (pass > 0 && pass < 1) { ctx.fillStyle = `rgba(8,6,6,${(.8 * Math.sin(pass * PI)).toFixed(3)})`; ctx.fillRect(D.X + D.Wd - D.gw, D.top, D.gw, FL - D.top); }
-    // Sokrates ve Kriton sağda, küçük ve karanlıkta (sahnenin tanıkları; soğuk gölge)
-    const T = ctx.getTransform(); ctx.save(); ctx.translate(1500, 0);
-    stool(ctx, 0, FL, 100, 140);
+    // Sokrates sağda, karanlıkta (sahnenin tanığı)
+    ctx.save(); ctx.translate(1660, 0); stool(ctx, 0, FL, 100, 140);
     shadedFigure(ctx, S2.seated({ x: 0, seat: FL - 140, s: 5.2, dir: -1, lk: LK_SOK, seed: 3, idle: .5, feet: [23, 18], p: { neck: .02, head: .02 } }), { tint: 'rgba(10,12,18,.62)' });
     ctx.restore();
   });

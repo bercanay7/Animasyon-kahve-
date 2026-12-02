@@ -85,6 +85,7 @@
   // ayakta figür (pelvis yerden 47,6 birim yukarıda)
   S2.standing = o => ({ x: o.x, y: (o.floor ?? FL) - 47.6 * o.s, s: o.s, dir: o.dir || 1, sty: o.sty || STY.red, lk: o.lk, seed: o.seed ?? 5, idle: o.idle ?? .7,
     noFarArm: o.noFarArm, extra: o.extra ?? (o.sleeve !== false ? S2.sleeve(o.lk.himCol || '#5E2C18') : null), hold: o.hold, alpha: o.alpha,
+    preArm: o.preArm ?? (o.wrap !== false ? S2.wrap(o.lk) : null),
     p: { torso: .02, neck: .04, head: .06, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true, ...(o.p || {}) }, ik: o.ik });
   // eller kucakta (uyluğun ortası; c: 0 ayrı .. 1 dizde birleşik)
   S2.lapHands = (ctx, f, c = 0, k = .5) => {
@@ -102,6 +103,43 @@
     G.cut(c => { const a = P(L * .2, 3.6), b = P(L + 1.8, 2.6); c.moveTo(...a); c.quadraticCurveTo(...P(L * .6, 4.4), ...b); }, .3);
     G.cut(c => { const a = P(L * .1, -2.8), b = P(L + 1.6, -1.6); c.moveTo(...a); c.quadraticCurveTo(...P(L * .55, -3.6), ...b); }, .26);
     G.paint(c => { c.moveTo(...P(L + 2.9, 4.4)); c.quadraticCurveTo(...P(L + 3.6, .3), ...P(L + 2.6, -4.2)); }, SK.ink, .5, false);
+  };
+  // ayakta ve yürüyen figürde uzun khiton boru gibi daralıp iki bacağı ayrı gösteriyordu (pantolon): üstüne A biçimli etek ve dizlere kadar sarılı himation.
+  //  yakın koldan önce çizilir (preArm): sarkan el kumaşın önünde kalır
+  S2.wrap = lk => (G, J) => {
+    const T = J.T, R = q => rot(q, T), aN = J.LN.ank, aF = J.LF.ank, kN = J.LN.knee, kF = J.LF.knee;
+    const fr = Math.max(aN[0], aF[0]), bk = Math.min(aN[0], aF[0]), hem = Math.max(aN[1], aF[1]) - 2.2;
+    const kFr = Math.max(kN[0], kF[0]), kBk = Math.min(kN[0], kF[0]), ky = Math.max(kN[1], kF[1]);
+    const robe = lk.robeCol || '#A85A33', him = lk.himCol || '#5E2C18', line = SK.ink;
+    // etek: kalçadan bileğe genişleyen tek parça (ortada yarık yok)
+    const sk = [R([7.6, -12]), [kFr + 6.4, ky], [fr + 8.5, hem], [(fr + bk) / 2, hem + .9], [bk - 8.5, hem], [kBk - 7.6, ky], R([-8.8, -12])];
+    G.part(c => spline(c, sk, true, .85), { fill: robe, cutW: .4 });
+    for (let i = 0; i < 4; i++) { const u = (i + .7) / 4.4, a = lerp2(R([6, -8]), R([-7, -8]), u), b = [lerp(fr + 6, bk - 6, u), hem - 1.2];
+      G.cut(c => { c.moveTo(...a); c.quadraticCurveTo(lerp(a[0], b[0], .5) + (i % 2 ? 1.2 : -1), lerp(a[1], b[1], .5), b[0], b[1]); }, .26); }
+    G.paint(c => { c.moveTo(bk - 7.8, hem - .6); c.quadraticCurveTo((fr + bk) / 2, hem + .4, fr + 7.8, hem - .6); }, line, .5, false);
+    // himation: göğüs altından çapraz iner, dizlerin hemen altında biter
+    const hm = [R([9.0, -19]), R([8.2, -10]), [kFr + 5.6, ky + 3.5], [(kFr + kBk) / 2, ky + 6.5], [kBk - 6.8, ky + 3], R([-9.2, -6]), R([-8.6, -24])];
+    G.part(c => spline(c, hm, true, .8), { fill: him, cutW: .4 });
+    for (let i = 0; i < 4; i++) { const u = (i + .5) / 4, a = lerp2(R([8.4, -18]), R([-8.2, -22]), u), b = lerp2([kFr + 4.4, ky + 3.6], [kBk - 5.4, ky + 3], u);
+      G.cut(c => { c.moveTo(...a); c.quadraticCurveTo(lerp(a[0], b[0], .5) - 1.4, lerp(a[1], b[1], .5) + .6, b[0], b[1]); }, i % 2 ? .22 : .3); }
+    G.paint(c => { c.moveTo(kFr + 5.4, ky + 3.6); c.quadraticCurveTo((kFr + kBk) / 2, ky + 7.2, kBk - 6.6, ky + 3.1); }, SK.clay, .45, false);
+  };
+  // walk.js walkScene'in kopyası (preArm geçirir; ayak kayması yok: d = x * dir)
+  S2.walk = (ctx, x, s, t, dir, o = {}) => {
+    const hillY = () => o.floor ?? FL, S2_ = (o.stride || 34) * s, d = x * dir;
+    const fN = gait(d, S2_, 6 * s, 0), fF = gait(d, S2_, 6 * s, .5);
+    const footPos = f => { const fx = x + (f.x - d) * dir; return [fx, hillY() - 3 * s - f.lift - Math.max(0, Math.sin(f.heel)) * 9 * s, -f.heel]; };
+    let PF = [footPos(fN), footPos(fF)];
+    const sd = o.stand || 0;
+    if (sd > 0) { const fs = [x + 6 * s * dir, x - 5 * s * dir]; PF = PF.map((q, i) => [lerp(q[0], fs[i], sd), lerp(q[1], hillY() - 3 * s, sd), lerp(q[2], 0, sd)]); }
+    const L = 43.4 * s * lerp(.968, .99, sd); let py = -1e9;
+    for (const [fx, fy] of PF) { const dx = Math.min(Math.abs(fx - x), L * .97); py = Math.max(py, fy - Math.sqrt(L * L - dx * dx)); }
+    const ph = d / S2_;
+    return figure(ctx, { x, y: py, s, dir, sty: o.sty || STY.red, lk: o.lk, seed: o.seed ?? 9, idle: .5, alpha: o.alpha, preArm: o.preArm ?? S2.wrap(o.lk), extra: o.extra ?? S2.sleeve(o.lk.himCol || '#5E2C18'),
+      p: { torso: (o.lean ?? .08) + Math.sin(ph * TAU * 2 - .6) * .02, neck: -Math.sin(ph * TAU * 2 - .9) * .035, head: 0,
+        shN: Math.sin(ph * TAU - .35) * .3, elN: .3 + Math.max(0, Math.sin(ph * TAU - .6)) * .3, shF: -Math.sin(ph * TAU - .35) * .3, elF: .3,
+        handN: 'flat', handF: 'flat', breath: Math.sin(t * 2) * .6, mouthFlat: true, ...(o.p || {}) },
+      ik: { fN: PF[0], fF: PF[1], ...(o.ik || {}) } });
   };
   S2.extras = (...fs) => (G, J) => fs.forEach(fn => fn && fn(G, J));
   // Sokrates ve Kriton görünüşleri (sok.js) ve Ksanthippe (kırmızı figürde kadın teni de kil: beyaz ten siyah figürün uylaşımı)
@@ -146,9 +184,11 @@
   //    avuç karnın üstünde; göğüs ve örtü kenarı nefesle iner kalkar. E24'teki ölüm örtüsü (yüze çekili) ile karışmaz. ──
   S2.sleeper = (ctx, t, o = {}) => {
     const s = o.s || 6.6, br = Math.sin(t * 1.25 + .4), awake = o.awake || 0, armUp = 0;
-    const fS = { x: 0, y: 0, s, dir: 1, sty: STY.red, lk: LK_SOK, seed: 3, idle: .2, noFarArm: true,
-      p: { torso: .06 + .02 * br, neck: .1 - .1 * awake, head: .16 - .1 * awake, hipN: .55, knN: 1.0, hipF: .5, knF: .95, ankN: 0, ankF: 0, blink: 1 - awake, breath: br * 1.6,
-        handN: 'flat', mouthFlat: true }, ik: { hN: [(7.6 + br * .3) * s, 3.5 * s] } }; // kol gövde boyunca örtünün üstünde, el kalçada (yerel: +x göğüs yüzü, +y ayak)
+    // tur 2 (yönetmen): klasik uyku işareti. Kol dirsekten bükük, el başın altında yastıkta (uzak kol: başın ardından geçer, dirsek tepenin ötesinde);
+    // baş hafif öne, göğse doğru; dizler belirgin kırık (örtü dizlerde tümsek); öbür kol örtünün altında. (yerel: +x göğüs yüzü = ekranda yukarı, +y ayak)
+        const fS = { x: 0, y: 0, s, dir: 1, sty: STY.red, lk: LK_SOK, seed: 3, idle: .2, noFarArm: true,
+      p: { torso: .04 + .02 * br, neck: (o.neck ?? .3) - .1 * awake, head: (o.head ?? .2) - .1 * awake, hipN: o.hipN ?? .7, knN: o.knN ?? 1.15, hipF: (o.hipN ?? .7) - .1, knF: (o.knN ?? 1.15) - .15, ankN: 0, ankF: 0, blink: 1 - awake, breath: br * 1.6,
+        handN: 'flat', handF: 'flat', mouthFlat: true, shN: o.shA ?? PI + .7, elN: o.elA ?? -1.6, wrN: o.wrA ?? 1.2 }, ik: {} }; // yakın kol: dirsek yastıkta, ön kol başın altına katlanır, avuç yastıkta başın ardında
     const Wt = ctx.getTransform(), PX = o.px ?? 1290, PY = (o.by ?? BY) - 46;
     const enter = () => { ctx.save(); ctx.translate(PX, PY); ctx.rotate(-PI / 2); };
     enter(); const { J: JS, M: MS } = joints(ctx, fS); const R0 = ctx.getTransform(); const hpR = headPt(ctx, JS, MS, [0, -6]); ctx.restore();
@@ -175,8 +215,6 @@
     const e0 = L([9.6 + b * .5, -19.4]), e1 = L([4, -20.6]), e2 = L([-8.8, -19.6]);
     ctx.strokeStyle = SK.clay; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(...e2); ctx.quadraticCurveTo(...e1, ...e0); ctx.stroke();
     // yakın kol örtünün üstünde: omuzdan dirseğe gövde boyunca, ön kol karnın üstünde, avuç örtüde (kalkık değil)
-    const JA = JS.AN, sh = L(JS.shoulder), el = L(JA.elb), wr = L(JA.wr);
-    S2.flatArm(ctx, sh, el, wr, s, { lift: b * .4 });
     ctx.restore();
     return { head: [hw.x, hw.y] };
   };
@@ -233,7 +271,7 @@
   S2.sok = sok; S2.kri = kri;
   // yürüyen figür (walk.js; ayak kaymaz): x konumu, o: {lk, s, dir, sty, stand, ik, p, tint}
   S2.walker = (ctx, t, x, o) => {
-    const go = () => walkScene(ctx, null, x, o.s, t, o.dir, { ground: groundOf(() => o.floor ?? FL), noCam: true, sty: o.sty || STY.red, lk: o.lk, stand: o.stand, ik: o.ik, p: o.p, extra: o.extra, stride: o.stride, lean: o.lean });
+    const go = () => S2.walk(ctx, x, o.s, t, o.dir, o);
     if (!o.tint) return go();
     const T = ctx.getTransform(), lx = layer('fig2'); lx.setTransform(T); const c0 = ctx; ctx = lx; go(); ctx = c0;
     lx.globalCompositeOperation = 'source-atop'; lx.setTransform(1, 0, 0, 1, 0, 0); lx.fillStyle = o.tint; lx.fillRect(0, 0, CW, CH); lx.globalCompositeOperation = 'source-over';
@@ -258,7 +296,7 @@
   // ağız açık (kadın başında motor ağız açmıyor): baş yerelinde dudak noktasına koyu kesik
   S2.mouth = (ctx, f, mo) => {
     if (mo <= .02) return;
-    const { J, M } = joints(ctx, f), a = headPt(ctx, J, M, [5.9, -4.05]), b = headPt(ctx, J, M, [4.5, -3.75]), c = headPt(ctx, J, M, [5.3, -3.75 + 1.5 * mo]);
+    const { J, M } = joints(ctx, f), a = headPt(ctx, J, M, [6.0, -4.1]), b = headPt(ctx, J, M, [4.4, -3.7]), c = headPt(ctx, J, M, [5.4, -3.6 + 1.7 * mo]);
     ctx.save(); ctx.fillStyle = SK.ink; ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...headPt(ctx, J, M, [5.1, -4.15]), ...b); ctx.quadraticCurveTo(...c, ...a); ctx.closePath(); ctx.fill(); ctx.restore();
   };
   // gövde yerel noktasının dünyası (el hedefi için)
@@ -443,17 +481,19 @@
   //   ara: E04@haykırdı ağız açılır, baş kalkar
   plan('P056', (ctx, st) => {
     const t = st.t, tH = w('E04', 'haykırdı'), tS = w('E04', 'son'), tK = w('E04', 'konuşuyorsun', 0, true);
-    S2.cam(ctx, st, [1330, 400, 2.35], [1320, 395, 2.5]);
+    // tur 2: haykırış bedenle: baş geriye ve yukarı, gövde geri, serbest el göğse; bebek öbür kolla göğse bastırılmış; çene açık profil
+    S2.cam(ctx, st, [1345, 470, 1.95], [1335, 462, 2.08]);
     S2.room(ctx, t, { day: .8, sun: .7, patch: .15, lamp: 0 });
     S2.bed(ctx);
-    const cry = r(t, tH - .15, tH + .3) * (1 - .4 * r(t, tK, tK + .6)), hand = r(t, tS - .25, tS + .35);
-    const f = ksa({ p: { torso: .02 - .05 * cry, neck: .2 - .35 * cry, head: .1 - .22 * cry, mouthFlat: false } });
-    const c = S2.bodyPt(ctx, f, [10.5, -15]), chest = S2.bodyPt(ctx, f, [6.4, -23]);
-    f.ik.hN = lerp2([c[0] - 4, c[1] + 38], [chest[0] - 4, chest[1] + 10], hand); f.ik.hF = [c[0] + 26, c[1] - 30]; f.p.wrN = -1.2 * hand;
+    const cry = r(t, tH - .2, tH + .25, E.out3) * (1 - .35 * r(t, tK, tK + .6)), hand = r(t, tS - .25, tS + .3), sob = Math.sin(t * 7.5) * .5 + .5;
+    const f = ksa({ p: { torso: .1 - .2 * cry + .02 * sob * cry, neck: .2 - .62 * cry, head: .1 - .42 * cry, mouthFlat: false, breath: 1.4 * sob * cry } });
+    const c = S2.bodyPt(ctx, f, [9.6, -13]), chest = S2.bodyPt(ctx, f, [5.6, -25]);
+    f.ik.hN = lerp2([c[0] - 4, c[1] + 30], [chest[0] - 2, chest[1] + 6], Math.max(hand, .35 * cry)); f.p.wrN = -1.3 * Math.max(hand, .35 * cry); f.p.handN = 'flat';
+    f.ik.hF = [c[0] + 10, c[1] + 4]; // bebeği göğse bastıran kol (gövdenin ardında)
     f.extra = S2.sleeve(S2.LK_KSA.himCol);
     figure(ctx, f);
-    S2.baby(ctx, c[0] - 16, c[1] + 6 + 10 * hand, 4.4, PI + .75, t);
-    S2.mouth(ctx, f, cry * (.75 + .15 * Math.sin(t * 9)));
+    S2.baby(ctx, c[0] - 8, c[1] + 4, 4.4, PI + .55, t);
+    S2.mouth(ctx, f, cry * (1.15 + .2 * sob));
   });
   // P057 · orta · E05 · Sokrates Kriton'a bakar; Kriton'un adamları Ksanthippe'yi götürür (göğsünü döver: kol bükük, avuç göğse); E05@götürdü: kapı kapanır
   //   ara: E05@baktı baş Kriton'a döner; E05@götürsün kapıda iki adam belirir; E05@ağlıyor Sokrates'in başı iner
@@ -475,9 +515,8 @@
     ctx.save(); ctx.beginPath(); ctx.rect(S2.DOOR.x + 6, -400, 3000, 2000); ctx.clip();
     if (walkU < 1) {
       const fF = S2.LK_KSA, s = 5.9;
-      let JJ = null;
-      walkScene(ctx, null, kx, s, t, -1, { ground: groundOf(() => FL), noCam: true, sty: S2.STY_F, lk: fF, stand: walkU <= 0 ? 1 : 0, lean: .12, stride: 26,
-        p: { neck: .3, head: .2, handN: 'fist', handF: 'flat', mouthFlat: false }, onJoints: (j, m) => { JJ = { j, m }; },
+      S2.walk(ctx, kx, s, t, -1, { sty: S2.STY_F, lk: fF, stand: walkU <= 0 ? 1 : 0, lean: .12, stride: 26, seed: 29,
+        p: { neck: .3, head: .2, handN: 'fist', handF: 'flat', mouthFlat: false },
         ik: (() => { const c = [kx - 9 * s, FL - 47.6 * s - 20 * s]; return { hN: [c[0] - 2 * s + 1.2 * s * beat, c[1] + 2 * s], hF: [kx - 6 * s, FL - 47.6 * s - 8 * s] }; })() });
       S2.baby(ctx, kx - 10 * s, FL - 47.6 * s - 9 * s, 4.2, PI + .5, t);
     }

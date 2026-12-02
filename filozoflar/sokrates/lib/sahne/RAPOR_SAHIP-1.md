@@ -76,3 +76,27 @@ Kalkan (P008) önden görünen yuvarlak disk ama başın değil kalçanın hizas
 - Kod: `filozoflar/sokrates/lib/sahne/s1/*.js` (8 dosya, ~1200 satır).
 - Kurgu özeti: `scratchpad/sahip1/oz1/genel.jpg` (33 plan, 8 sütun), `sayfa01.jpg`, `sayfa02.jpg` (kopya; asıl çıktı `scratchpad/oz1/`).
 - Tarama kareleri: `scratchpad/s1/P0xx_{0.15,0.55,0.92}.jpg`; tarama sayfaları `scratchpad/sahip1/tarama_1..5.jpg`; süreler `scratchpad/sahip1/sureler.txt`.
+
+## Tur 2 (yönetmenin notları, 2 Aralık)
+Tur 1 dosya yolları değişti: bütün kareler, tarama ve kurgu özeti artık yalnız `scratchpad/sahip1/` altında (`k/`, `oz1/`); `scratchpad/s1/` ve `scratchpad/oz1/` silindi.
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 | P022: göğüs önünde birleşik avuçlar dua okunuyor | Birleşik avuç pozu tamamen kalktı. Altı seyirci altı ayrı pozda: başını geriye atıp elleri dizinde gülen (iki kişi, biri yanındakine sırtı dönük), yanındakine dönmüş (aralık ≈ 300 px), sepetteki adamı **işaret parmağıyla gösterip gülen** (kol bükük), eli karnında öne gülen, 'saçma'da elini dizine vuran. "Tek el havada" denendi: açık avuç yüzün yanında kalınca tam boy karede **yemin/selam** okundu; yerine işaret eden bükük kol kondu. |
+| 2 | Mahkeme planları birbirine benziyor | **P018** yüksek açı: kürsü ortada, çevresinde tepeden görülen 8 yarım halka tahta sıra (elips yaylar), ~300 yargıç kürsüye döner. **P020** alçak açı: kürsünün taş kenarı sol altta, ön sıra büyük ve kesik, üst sıralar küçülerek yükselir; ön sıra ortadan dışa bakar (yüz yüze gelmez). **P024** önde 5 yargıcın başı ve omzu (biri avucunda oy taşı tutar, 'merhamet'ten sonra bir yargıç başını çevirir); sanık ve çocukları başların arasından, arkada küçük. **P027** aynı. **P031** kalabalık yerine iki kefilin yakın grubu (s 7,2): Kriton 'para'da elini kucağındaki keseye koyar, iki kefil sırayla kalkar. **P033** arkada küçük Sokrates kürsüde; önde gençlerin başları büyük ve flu (katmanda `blur`), 'sert'te netlik Platon'a geçer ve kamera ona iter. |
+| 2 | Platon kalabalıkta seçilsin | `S1.PLA` = LK_PLA + **soluk krem himation `#D6C3A0`**; SAHİP-1'deki bütün Platon planlarında (P003, P005, P006, P013, P014, P020, P031, P033) aynı. Kalabalık planlarında yüzüne kürsünün tarafından yumuşak ışık (`S1.faceLight`, yalnız figürün üstünde; başın arkasında ışık yok). `S1.walk`'a `light` seçeneği eklendi (P013). |
+| 3 | P028: havada yay çizen taş öbeği soyut | Kaplar yan yana; soldaki kap kenarına kadar dolar (yoğun taş yığını). 'otuz'da yığının tepesinden otuz taşlık öbek kabın öbür kaba bakan dudağına kayar, orada sallanır, 'aklanacaktı'nın sonunda yığına geri yuvarlanır. Kamera yakınlaştı. |
+| 4 | P006: penceredeki siluet çömelmiş/zıplıyor gibi | Pencere büyüdü (84×66). Taburede dik oturan profil; rulo dizlerinde iki elle tutulur (açık renk yaprak, iki koyu sarılı uç), eli satır boyunca kıpırdar. |
+
+### Tur 2 taraması (düzeltilen her plan tam boyda yeniden bakıldı)
+- P022: birleşik avuç yok; açık avuç yüz yanında 'selam/yemin' okundu, işaret eden kola çevrildi. Seyirciler arasında yüz yüze yakınlık yok.
+- P018: yaylar ve oturan yargıçlar halka, kuyruk ya da saf okunmuyor (oturan, dik, kürsüye dönük). Kürsü tepeden yuvarlak açık taş disk: ayağın altında, başın çevresinde değil.
+- P020: ilk denemede ön sıranın ortasında iki yargıç diz dize yüz yüzeydi; orta boşaltıldı, ön sıra dışa döndü.
+- P024: oy taşını tutan el ilk denemede yumruktu (göğüs önünde **kalkık yumruk**); avuç yukarı açıldı, taş avuçta.
+- P031, P033, P028, P006, P013, P003, P005, P014: yeni simge yok. P033'te ön plan baş dizisi yön ve boyca karışık, eğilen dizi yok.
+
+### Tur 2 açık sorunları
+1. **Platon'un krem himationu süreklilik sorusu:** kapı D'de ve SAHİP-3'ün P082'sinde (F01, kırmızı figür) Platon koyu himationlu (`LK_PLA`). P003/P005'te krem, P082'de koyu olursa aynı kişi iki farklı giysiyle görünür. Ya `LK_PLA.himCol` ortakta kreme çekilir ya da SAHİP-3 de `S1.PLA` kullanır. Karar sizin.
+2. P003 ve P005'te krem himation büyük açık alan oluşturuyor; "tek sıcak nesne" kuralını bozmuyor (krem soğuk ve sönük) ama Platon'un ilk görünüşü daha parlak.
+3. Kare süreleri (mb=4, ölçülen): sıcak kare P018 0,38, P024 0,92, P020 1,04, P033 1,02–1,06 sn (bulanıklık dörtte bir çözünürlükte yapıldı; tam boy `blur` 1,36 sn'ydi). Hepsi ≤ 1,2. Soğuk ilk kare (önbellek doluyor) 1,6–2,7 sn; render'da işçi başına plan başına bir kez.
+4. P018'de kadrajın alt üçte biri boş zemin (tepeden yalnızlık için bilerek); isterseniz kamera aşağı alınır.

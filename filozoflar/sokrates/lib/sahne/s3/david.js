@@ -51,7 +51,7 @@
   //   Tablodaki kalkık açık el yüzün hemen yanında: kırpmayla ayrılamıyor (görselin çözünürlüğü); ışık yüz ve gövdeye odaklı.
   plan('P095', (ctx, st) => {
     const t = st.t, tB = Wd('F14', 'bakan'), tS = Wd('F14', 'sabah'), [w, h] = dims();
-    const c = camMix([.232 * w, .418 * h, 3.6], [.226 * w, .41 * h, 4.0], st.p, E.sine);
+    const c = camMix([.208 * w, .43 * h, 4.0], [.206 * w, .425 * h, 4.3], st.p, E.sine); // sağdaki duvara kalkık kol kadraj dışında
     const lit = ramp(t, tS - .2, tS + 1.0, E.io2);
     paint(ctx, c, { light: { x: .224 * w, y: .425 * h, r: 70 + 30 * lit, a: lerp(.25, .6, lit) } });
     if (lit > 0) { ctx.save(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = .45 * lit; const g = ctx.createRadialGradient(.224 * w, .425 * h, 0, .224 * w, .425 * h, 110);

@@ -65,7 +65,7 @@ const LK_SOK = { rf: true, beard: 'full', old: true, hairCol: '#4A3A32', hairPts
 // Kriton: yaşıt (yaşlı, sakallı), ense saçı
 const LK_KRI = { rf: true, beard: 'long', old: true, hairCol: '#3E312A', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#5E2C18', noHemBand: true };
 // Platon: genç yetişkin, kısa sakal
-const LK_PLA = { rf: true, beard: 'short', hair: 'nape', hairPts: HAIR_RF_N, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true };
+const LK_PLA = { rf: true, beard: 'short', hair: 'nape', hairPts: HAIR_RF_N, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#D6C3A0', noHemBand: true }; // himation krem: Platon kalabalıkta seçilsin (SAHİP-1 tur 2; bütün filmde süreklilik)
 const LK_PLA_W = { ...LK_PLA, robeCol: '#AEB6B2', himCol: SK.wash }; // lekythos: soluk mavi-gri khiton, soluk kırmızı himation (ten zeminin kremi; çıplak bacak okunmasın)
 
 // =================== A: Atina, gün batımı (geniş) ===================

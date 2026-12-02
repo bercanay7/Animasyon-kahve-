@@ -221,7 +221,8 @@
       const isP = i === 2, ahead = isP ? 150 * ramp(t, tBu, tPl, E.io2) : 0;
       const pt = i === 1 ? ramp(t, tSo - .2, tSo + .3, E.io2) * (1 - ramp(t, tSo + 1.4, tSo + 1.9)) : 0;
       const lk = isP ? S1.PLA : S1.youth(i);
-      S1.walk(ctx, 550 + off, gy, sc, 1, v * lt + ahead, lk, { tint: TINT, seed: 90 + i, lean: .06,
+      const hx = 550 + off + v * lt + ahead + 4 * sc, hy = gy - 88 * sc, Lp = isP ? .3 + .3 * ramp(t, tPl - .15, tPl + .5) : 0;
+      S1.walk(ctx, 550 + off, gy, sc, 1, v * lt + ahead, lk, { tint: isP ? 'rgba(10,12,20,.15)' : TINT, light: isP ? S1.faceLight(hx, hy, 22 * sc, Lp) : null, seed: 90 + i, lean: .06,
         p: { head: isP ? lerp(.32, -.08, ramp(t, tPl - .15, tPl + .5, E.io2)) : .02 * i, neck: isP ? lerp(.2, 0, ramp(t, tPl - .15, tPl + .5)) : 0, ...(pt > .02 ? { shN: lerp(.1, .55, pt), elN: lerp(.3, 1.35, pt), handN: 'point' } : {}) } });
     });
   }, { over: () => {} });

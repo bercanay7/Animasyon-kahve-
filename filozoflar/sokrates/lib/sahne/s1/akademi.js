@@ -92,9 +92,12 @@
   S1.walk = (ctx, x0, gy, s, dir, d, lk, o = {}) => {
     const go = c => walkScene(c, null, x0 + dir * d, s, FIG_T, dir, { noCam: true, ground: groundOf(() => gy), dist: d, sty: lk.fem ? STF : STY.red, lk, ...o,
       p: { mouthFlat: true, ankN: 0, ...(o.p || {}) } });
-    if (!o.tint) return go(ctx);
+    if (!o.tint && !o.light) return go(ctx);
     const lx = layer('walk'); lx.setTransform(ctx.getTransform()); const J = go(lx);
-    lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-atop'; lx.fillStyle = o.tint; lx.fillRect(0, 0, CW, CH); lx.globalCompositeOperation = 'source-over';
+    lx.globalCompositeOperation = 'source-atop';
+    lx.setTransform(1, 0, 0, 1, 0, 0); if (o.tint) { lx.fillStyle = o.tint; lx.fillRect(0, 0, CW, CH); }
+    if (o.light && o.light.a > 0) { const L = o.light; lx.setTransform(ctx.getTransform()); const g = lx.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r); g.addColorStop(0, L.c.replace('A', L.a.toFixed(3))); g.addColorStop(1, L.c.replace('A', '0')); lx.fillStyle = g; lx.fillRect(-4000, -4000, 12000, 12000); }
+    lx.globalCompositeOperation = 'source-over';
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.walk, 0, 0); ctx.restore();
     return J;
   };
@@ -222,7 +225,7 @@
     const SEAT = [
       [110, 1, 0, k => ({ torso: -.12 - .1 * laugh, neck: -.25 * laugh, head: -.35 * laugh, shN: .45, elN: .3, shF: .4, elF: .35 })],                  // başı geride, eller dizde
       [420, -1, 1, k => ({ torso: .05, neck: .05, head: .05 + .04 * Math.sin(lt * 7), shN: .35 + .15 * slap(k), elN: .5 - .2 * slap(k), shF: .2, elF: .4 })], // yanındakine (sola) dönmüş
-      [700, 1, 4, k => ({ torso: -.05, neck: -.1, head: -.1, shN: 2.0 + .25 * Math.sin(lt * 8) * clap, elN: 1.3, handN: 'open', shF: .3, elF: .4 })],    // tek el havada, dirsek bükük
+      [700, 1, 4, k => ({ torso: -.05, neck: -.1, head: -.1, shN: 1.3 + .12 * Math.sin(lt * 8) * clap, elN: .6, handN: 'point', shF: .3, elF: .4 })],    // tek el havada, dirsek bükük: sepetteki adamı gösterip güler (açık avuç yüz yanında 'yemin/selam' okunuyordu)
       [1230, -1, 2, k => ({ torso: .15 + .06 * Math.sin(lt * 10) * laugh, neck: .1, head: .05, shN: .1, elN: 1.7, handN: 'flat', shF: .35, elF: .4 })],  // eli karnında, öne güler
       [1510, -1, 3, k => ({ torso: -.04, neck: -.05, head: -.08, shN: .3 + .3 * slap(k), elN: .55 - .35 * slap(k), shF: .4, elF: .3 })],               // dizine vurur
       [1800, 1, 5, k => ({ torso: -.1 - .08 * laugh, neck: -.2 * laugh, head: -.3 * laugh, shN: .4, elN: .35, shF: .35, elF: .3 })],                   // başı geride (yanındakine sırtı dönük)

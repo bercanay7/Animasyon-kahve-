@@ -88,7 +88,7 @@
 
   // P083 · yakın · F02 · Rulo ve el; 'mahkemede' iki satır parlar; 'hastaydı'da plan içinde beyaz zemine geçiş (sır kalem ucundan dışa kazınır)
   let NZ = null;
-  const nz = () => { if (NZ) return NZ; const w = 480, h = 270, a = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a[y * w + x] = .7 * noise2(x * .008, y * .16, 3) + .3 * noise2(x * .03, y * .4, 8); return (NZ = { w, h, a, cv: makeCanvas(w, h) }); };
+  const nz = () => { if (NZ) return NZ; const w = 320, h = 180, a = new Float32Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a[y * w + x] = .7 * noise2(x * .012, y * .24, 3) + .3 * noise2(x * .045, y * .6, 8); return (NZ = { w, h, a, cv: makeCanvas(w, h) }); };
   const P083post = { white: 0 };
   plan('P083', (ctx, st) => {
     const t = st.t, K = T(), w = wSched(t);
@@ -135,15 +135,15 @@
     // kalem: 'sanırım'a kadar kelimenin üstünde havada (hafif titrer), 'sanırım'da harfleri izler, 'yazdı'da kalkar, 'susar'da ruloya iner ve yatar
     const xs = k => D_X0 + dipX(LAST.s, D_H, k * 5 / nLast);
     const tr = ramp(t, tSa - .1, tSaE + .2, E.lin);
-    let tip = tr > 0 && tr < 1 ? [xs(tr), LAST.y - D_H * .5 + Math.sin(tr * 5 * PI * 2) * D_H * .28] : [xs(.55), LAST.y - D_H * 1.15 + 1.2 * Math.sin(t * 6)];
+    let tip = tr > 0 && tr < 1 ? [xs(tr), LAST.y - D_H * .5 + Math.sin(tr * 5 * PI * 2) * D_H * .28] : [xs(.55), LAST.y + 5 + 1.2 * Math.sin(t * 6)];
     const up = ramp(t, tY - .1, tY + .5, E.io2) * (1 - ramp(t, tSu - .15, tSu + .5, E.io2)), down = ramp(t, tSu - .15, tSu + .6, E.io2);
-    tip = [lerp(tip[0], xs(1) + 150, down), lerp(tip[1] - 14 * up, LAST.y + 34, down)];
+    tip = [lerp(tip[0], xs(1) + 60, down), lerp(tip[1] + 10 * up, LAST.y + 60, down)];
     // kalem sağ üstten gelir (sağ el): gövdesi yazının üstüne düşmez; inişte satırın sağında, yazıdan uzağa yatar (karalama okunmasın)
-    const tw = dPl(tip[0], tip[1]), ang = lerp(-1.3, -.45, down), L = 120;
+    const tw = dPl(tip[0], tip[1]), ang = lerp(.85, .35, down), L = 120; // kalem aşağı-sağa uzanır: gövdesi satırların üstüne düşmez
     const back = [tw[0] + Math.cos(ang) * L, tw[1] + Math.sin(ang) * L];
     // el (tek kontur, beyaz zemin rengi) kalemin arka ucunu tutar; omuz kadraj dışında
     const hw = lerp2(tw, back, .62);
-    S3.arm(ctx, [hw[0] + 150, hw[1] - 60], [hw[0] + 6, hw[1] - 4], 4.2, { bend: 1, hand: 'fist', flip: -1, wr: -.3, fill: STY_LEK.fill, ink: LEK_INK, lw: 1.6 });
+    S3.arm(ctx, [hw[0] + 160, hw[1] + 70], [hw[0] + 6, hw[1] + 4], 4.2, { bend: -1, hand: 'fist', flip: 1, wr: .3, fill: STY_LEK.fill, ink: LEK_INK, lw: 1.6 });
     ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(...back); ctx.lineTo(...tw); ctx.stroke();
   }, { mb: 4, post: { white: 1 } });
 

@@ -3,8 +3,55 @@
 'use strict';
 (() => {
   // P065 · geniş · E13 · Kapı A planı: alacakaranlıkta Atina, güneş tepelerde; 'Hapishanenin görevlisi'nde kapıda ışık, 'girdi'de kapanır
-  // sok.js sceneA olduğu gibi (kapıdaki aralık: E13 − 0,6 → E14); ZAMAN yalnız çağrı süresince S3.kapi ile verilir.
-  plan('P065', (ctx, st) => S3.kapi(sceneA, () => S('E13') - .6, () => S('E14'))(ctx, st), { mb: 4 });
+  // sok.js sceneA'nın kopyası; ZAMAN.planId yerine çekim aralığı (st.at − 0,6 → st.end), çapalar Wd (0 tabanlı).
+  function s3sceneA(ctx, st) {
+      const t = st.t;
+    const P = { t0: st.at - .6, t1: st.end }, tS = Wd('E13', 'Güneş'), tB = Wd('E13', 'batmak'), tH = Wd('E13', 'Hapishanenin'), tG = Wd('E13', 'girdi');
+    baseView(ctx);
+    const u = clamp((t - P.t0) / (P.t1 - P.t0));
+    camAt(ctx, lerp(960, 1080, E.sine(u)), lerp(540, 600, E.sine(u)), lerp(1.0, 1.07, E.sine(u)));
+    // gökyüzü: kara sır; batıda (sağda) alçak, sönük sıcak ışık; üstte soğuk
+    nightGlaze(ctx, { x: 900, y: 150, r: 1200, cool: 'rgba(40,54,78,.38)' });
+    // güneş: tepelerin üstünde, 'batmak'tan sonra yavaşça alçalır (halka ve ışın yok)
+    const sy = lerp(540, 566, ramp(t, tB, P.t1 + 2, E.lin)), sx = 1480;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, sx, sy, 520, 'rgba(170,80,34,.42)'); ctx.restore();
+    ctx.fillStyle = '#D27D48'; ctx.beginPath(); ctx.arc(sx, sy, 40, 0, TAU); ctx.fill();
+    // uzak tepeler (batı: Aigaleo), seyreltik sır
+    ctx.fillStyle = '#3A1C10'; ctx.beginPath(); hillPath(ctx, [[1000, 640], [1180, 590], [1330, 560], [1480, 575], [1640, 548], [1800, 570], [2000, 600]]); ctx.lineTo(2100, 900); ctx.lineTo(1000, 900); ctx.fill();
+    // Akropolis kayası (solda), üstünde tapınak (kil, sır kazıma)
+    crag(ctx, [[180, 760], [300, 610], [420, 575], [760, 568], [880, 600], [980, 760]], { fill: '#5A2C16', seed: 21, wob: 6, strata: 3, lobes: 3, lw: 3 });
+    temple(ctx, 600, 578, .62, 8, SK.clay, SK.ink);
+    // ova ve şehir: alçak damlar (koyu), tepeler arası düzlük
+    ctx.fillStyle = '#1C0F09'; ctx.fillRect(-400, 700, 2800, 600);
+    const r = rng(5);
+    for (let i = 0; i < 26; i++) { const hx = 60 + i * 72 + r() * 30, hw = 40 + r() * 34, hh = 18 + r() * 22; if (hx > 1080 && hx < 1560) continue; ctx.fillStyle = r() < .5 ? '#3A1D10' : '#4A2414'; ctx.fillRect(hx, 712 - hh, hw, hh + 10); }
+    ctx.strokeStyle = 'rgba(201,112,63,.5)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, 712); ctx.lineTo(2400, 712); ctx.stroke();
+    for (const [cx, ch] of [[1020, 120], [1050, 96], [1600, 130], [1640, 104], [260, 110]]) cypress(ctx, cx, 716, ch);
+    // hapishane (önde sağ), kapı ışığı 'Hapishanenin'de açılır, 'girdi'de kapanır
+    const door = ramp(t, tH - .2, tH + .4, E.io2) * (1 - ramp(t, tG, tG + .5, E.io2));
+    prison(ctx, 1320, 760, 1.0, t, door);
+    // ön zemin (tur 2): çarşıdan hapishane kapısına inen yol; kapının önünde karanlıkta bekleyen birkaç kişi
+    ctx.fillStyle = '#120A07'; ctx.fillRect(-400, 760, 2800, 600);
+    ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-400, 762); ctx.lineTo(2400, 762); ctx.stroke();
+    // yol: çarşıdan kıvrılarak kapıya iner (düz koni değil: ışık konisi okunmasın); kenarında seyrek taşlar
+    const road = [[1300, 764], [1345, 764], [1300, 820], [1150, 900], [1060, 980], [1080, 1100], [560, 1100], [700, 980], [900, 880], [1180, 805]];
+    ctx.fillStyle = '#1F120C'; ctx.beginPath(); spline(ctx, road, true, .7); ctx.fill();
+    const rs = rng(19); ctx.fillStyle = 'rgba(201,112,63,.22)';
+    for (let k = 0; k < 26; k++) { const v = rs(), sd = rs() < .5 ? 0 : 1, x = sd ? lerp(1320, 1080, v) + (v > .6 ? -60 * (v - .6) : 0) : lerp(1200, 640, v), y = lerp(790, 1080, v) + (rs() - .5) * 14; ctx.beginPath(); ctx.ellipse(x + (sd ? 12 : -12), y, 5 + rs() * 5, 2.5 + rs() * 2, 0, 0, TAU); ctx.fill(); }
+    // bekleyenler: dik duran, sırasız (farklı boy, aralık ve yön); 'Hapishanenin'de kapıdaki ışığa döner
+    const turn = ramp(t, tH, tH + .8, E.io2);
+    const W8 = [[880, 985, 2.25, 1, .2, .15, .35], [1020, 952, 2.05, -1, .15, .05, .55], [1200, 858, 1.6, 1, .05, .12, .25], [1262, 884, 1.75, -1, .25, .05, .45], [690, 905, 1.5, 1, -.05, .2, .3]]; // [x, y, ölçek, yön, baş, kol, dirsek]
+    W8.forEach(([x, y, sc, dir, hd, sh, el], i) => {
+      const lk = { rf: true, beard: i % 2 ? 'short' : 'long', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#5E2C18', noHemBand: true };
+      const tr = i === 3 ? turn : 0; // kapının önündeki biri kapıdaki ışığa döner
+      const f = { x, y: y - 48 * sc, s: sc, dir: tr > .5 ? -dir : dir, sty: STY.red, lk, seed: 51 + i, idle: .8,
+        p: { torso: .02 + .03 * (i % 2), neck: .05, head: hd, shN: sh, elN: el, shF: .1, elF: .25 + .2 * (i % 3), handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 } };
+      shadedFigure(ctx, f, { tint: 'rgba(10,12,18,.56)' });
+    });
+    // kuşlar yok; ışık kıpırtısı: güneş ışığı tepelerin kenarında hafifçe nefes alır
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, 1480, 600, 260, `rgba(200,96,40,${.10 + .03 * Math.sin(t * .9)})`); ctx.restore();
+  }
+  plan('P065', (ctx, st) => s3sceneA(ctx, st), { mb: 4 });
 
   // ── horoz (vazo motifi, kırmızı figür): kil gövde, siyah sır kuyruk (kil çizgili), koyu kırmızı ibik; tek kontur ──
   // (x, y): ayakların yere bastığı nokta; s ölçek (1 ≈ 220 px boy); dir -1 sola bakar; o: {peck 0..1, look 0..1, flap 0..1 (kanat açıklığı), ph (adım)}

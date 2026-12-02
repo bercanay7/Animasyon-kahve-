@@ -1,16 +1,12 @@
 // HUCRE seti, SAHİP-3: P066–P079, P081. Bu dosyayı yalnız bu sahip değiştirir.
 // Kurallar: lib/sahne/KILAVUZ.md. Bu dosya ayrıca SAHİP-3'ün ortak yardımcılarını (window.S3) tanımlar:
-// kâse (S3.kase), tek konturlu kol (S3.arm), hücre zemini (S3.cell), uzanan Sokrates ve örtü (S3.lie), kapı sahnesi köprüsü (S3.kapi).
+// kâse (S3.kase), tek konturlu kol (S3.arm), hücre zemini (S3.cell), uzanan Sokrates ve örtü (S3.lie).
+// Kapı sahneleri (sok.js sceneA/C/D) ZAMAN.planId okuduğu için doğrudan çağrılmaz; mantıkları s3 dosyalarına kopyalanıp çekim çapalarına bağlandı.
 // Yardımcılar yükleme anında kullanılmaz, yalnız çizimde (dosya sırası önemsiz).
 'use strict';
 (() => {
   const S3 = window.S3 = window.S3 || {};
 
-  // ── kapı sahneleri (sok.js) film içinde: ZAMAN yalnız çağrı süresince tanımlanır (film.js'te ZAMAN yok) ──
-  S3.kapi = (fn, t0f, t1f) => (ctx, st) => {
-    const prev = window.ZAMAN; window.ZAMAN = { planId: () => ({ t0: t0f(), t1: t1f() }), plan: () => null };
-    try { return fn(ctx, st.t); } finally { window.ZAMAN = prev; }
-  };
   S3.u = st => clamp(st.p);
   S3.cam = (ctx, a, b, st, e = E.sine) => { baseT(ctx); camAt(ctx, ...camMix(a, b, st.p, e)); };
 
@@ -21,12 +17,18 @@
     const a = layer('s3ua'); a.setTransform(T); a.fillStyle = ink;
     for (const s of shapes) { a.beginPath(); s.path(a); a.fill(); }
     const b = layer('s3ub');
-    for (let k = 0; k < 12; k++) { const an = k * TAU / 12; b.drawImage(LY.s3ua, Math.cos(an) * r, Math.sin(an) * r); }
+    // o.bb: dünya kutusu [x0, y0, x1, y1] verilirse kopyalar yalnız o bölgede (hız)
+    let R = [0, 0, CW, CH];
+    if (o.bb) { const P = [[o.bb[0], o.bb[1]], [o.bb[2], o.bb[1]], [o.bb[0], o.bb[3]], [o.bb[2], o.bb[3]]].map(q => T.transformPoint(new DOMPoint(q[0], q[1])));
+      const xs = P.map(q => q.x), ys = P.map(q => q.y), m = r + 4; R = [Math.max(0, Math.floor(Math.min(...xs) - m)), Math.max(0, Math.floor(Math.min(...ys) - m)), Math.min(CW, Math.ceil(Math.max(...xs) + m)), Math.min(CH, Math.ceil(Math.max(...ys) + m))]; }
+    const [rx0, ry0, rx1, ry1] = R, rw = rx1 - rx0, rh = ry1 - ry0;
+    if (rw <= 0 || rh <= 0) return;
+    for (let k = 0; k < 12; k++) { const an = k * TAU / 12; b.drawImage(LY.s3ua, rx0, ry0, rw, rh, rx0 + Math.cos(an) * r, ry0 + Math.sin(an) * r, rw, rh); }
     b.setTransform(T);
     for (const s of shapes) { b.fillStyle = s.fill; b.beginPath(); s.path(b); b.fill(); }
     if (o.detail) { b.save(); o.detail(b); b.restore(); }
     if (o.tint) { b.setTransform(1, 0, 0, 1, 0, 0); b.globalCompositeOperation = 'source-atop'; b.fillStyle = o.tint; b.fillRect(0, 0, CW, CH); b.globalCompositeOperation = 'source-over'; }
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= o.a ?? 1; ctx.drawImage(LY.s3ub, 0, 0); ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= o.a ?? 1; ctx.drawImage(LY.s3ub, rx0 - r, ry0 - r, rw + 2 * r, rh + 2 * r, rx0 - r, ry0 - r, rw + 2 * r, rh + 2 * r); ctx.restore();
   };
   // uzuv çokgeni: a'dan b'ye profil (PROF), s ölçek, k kalınlık çarpanı
   const limbW = (a, b, prof, s, k = 1) => {
@@ -59,7 +61,8 @@
       shapes.push({ path: c => spline(c, sl), fill: o.sleeve.col }); }
     if (o.preShapes) shapes.unshift(...o.preShapes);
     const shC = o.shoulder ? { col: o.shoulder.col || (o.sleeve ? o.sleeve.col : fill), r: (o.shoulder.r ?? 4.6) * s * k } : null; // omuz ucu gövdeye karışır (dış hat yok)
-    S3.union(ctx, shapes, { ink: o.ink, lw: o.lw ?? Math.max(1.6, .3 * s * k), tint: o.tint, a: o.a,
+    const mg = 12 * s * k, bb = [Math.min(sh[0], el[0], w[0]) - mg, Math.min(sh[1], el[1], w[1]) - mg, Math.max(sh[0], el[0], w[0]) + mg, Math.max(sh[1], el[1], w[1]) + mg];
+    S3.union(ctx, shapes, { bb, ink: o.ink, lw: o.lw ?? Math.max(1.6, .3 * s * k), tint: o.tint, a: o.a,
       detail: c => { c.strokeStyle = o.ink || SK.ink; c.lineCap = 'round'; c.lineWidth = Math.max(1, .24 * s * k);
         const L = (q0, q1) => { c.beginPath(); c.moveTo(...H.P(q0)); c.lineTo(...H.P(q1)); c.stroke(); };
         if (hs === 'open' || hs === 'flat') { L([1.4, 3.2], [.2, 6.4]); L([.2, 3.0], [-.7, 6.2]); }
@@ -587,7 +590,7 @@
     const back = ramp(t, tO - .2, tO + .6, E.io2);
     fig(ctx, S3.standing(1700, 6.3, 1, S3.LK.stu(1), { neck: .3, head: .2 }, { seed: 72 }), 'rgba(8,10,16,.62)');
     fig(ctx, S3.standing(1815, 6.5, back > .5 ? -1 : 1, S3.LK.stu(3), { neck: .2 - .15 * back, head: .1 }, { seed: 73 }), 'rgba(8,10,16,.62)');
-    fig(ctx, S3.standing(1600, 6.1, 1, S3.LK.stu(0), { neck: .4, head: .3, shN: .9, elN: 2.1 }, { seed: 74 }), 'rgba(8,10,16,.62)');
+    fig(ctx, weep(ctx, S3.standing(1600, 6.1, 1, S3.LK.stu(0), { neck: .25, head: .2 }, { seed: 74 }), 1), 'rgba(8,10,16,.62)');
     S3.lamp(ctx, t, 1690, FL - 4, 1.3, w3 * .9);
     S3.dark(ctx, .1 + .25 * (1 - w2) + .22 * (1 - w3));
   }, { mb: 4 });
