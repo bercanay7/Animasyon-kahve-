@@ -64,3 +64,6 @@ Ayrıntı: `uretim_plani.md`.
 - Yeni zamanlar: B06 1:12, **C01 1:57**, E17 8:07, F01 9:35, F19 12:09; film **12:35**. Sapma `uretim_plani.md` "Bilerek sapmalar"da, SK1'in yanında.
 - `build_vo.py` (bölümün kendi kopyası, `filozoflar/sokrates/tools/`; kaynağı `stanford/tools/build_vo.py`): `cikar` desteği ve sayım denetimi buna göre.
 - **merge_uret.py kayması:** dosya `stanford/tools/merge_uret.py` (Sokrates'e kopyalandı: `filozoflar/sokrates/tools/merge_uret.py`). Ortak araç değil, video kopyası; kaynak Stanford'un. "MÖ 399." → "milattan önce üç yüz doksan dokuz" eşlemesinde MÖ'yü 1, 399'u 5 sözcük saydı (doğrusu 2 ve 4); "1787'de Jacques-Louis" → 1 ve 6 (doğrusu 5 ve 2). Neden: difflib eşleşmeyen bloğu sözcük sözcük değil blok olarak ilk sözcüğe yazıyor. `tools/merge.json` elle düzeltildi.
+
+### Merkeze: `araclar/ASSETS.md` satırı (ortak dosya, merkez ekler)
+`David, The Death of Socrates (1787) · Met 31.45 · https://images.metmuseum.org/CRDImages/ep/original/DP-13139-001.jpg · kamu malı, Met Open Access CC0 · atıf gerekmez, künye açıklamada · 3 Aralık 2026 · Sokrates` (ayrıntı `filozoflar/sokrates/kaynak/GORSELLER.md`).
