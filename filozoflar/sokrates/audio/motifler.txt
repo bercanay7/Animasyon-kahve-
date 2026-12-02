@@ -35,11 +35,11 @@
 11:31.97  F14   AULOS                              Fa4 Fa4 Mi4
 11:38.11  F15   MÜZİK YAP/tohum/3 (lir)            Mi4 La4 Sol4
 11:40.32  F15   MÜZİK YAP/çoğalan (lir)            Mi4 La4 Sol4 Fa4 Mi4
-11:40.70  F15   MÜZİK YAP/çoğalan (lir)            La4 Re5 Do5 Sib4 La4
+11:40.70  F15   MÜZİK YAP/çoğalan (lir)            La4 Re5 Do5 Si4 La4
 11:41.12  F15   MÜZİK YAP/çoğalan (lir)            Mi5 La5 Sol5 Fa5 Mi5
 11:41.76  F15   MÜZİK YAP/çoğalan (lir)            Si4 Mi5 Re5 Do5 Si4
 11:42.06  F15   MÜZİK YAP/çoğalan (lir)            Mi3 La3 Sol3 Fa3 Mi3
-11:42.31  F15   MÜZİK YAP/çoğalan (lir)            La5 Re6 Do6 Sib5 La5
+11:42.31  F15   MÜZİK YAP/çoğalan (lir)            La5 Re6 Do6 Si5 La5
 12:03.05  F17   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
 12:12.02  F19   PLATON                             Mi4 La4
 12:13.42  F19   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4

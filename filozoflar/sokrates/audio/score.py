@@ -1251,7 +1251,7 @@ def mel_lyre(t, ph, vel, **kw):
 
 def muzik(t, root='E4', beat=.42, vel=.24, parca=None, inst='lir', pan=-.1, ad='MÜZİK YAP', **kw):
     items = MUZIK if parca is None else MUZIK[:parca]
-    ph = mot(root, items, beat)
+    ph = [(m + (1 if m % 12 in (1, 3, 6, 8, 10) else 0), d, v) for m, d, v in mot(root, items, beat)]   # beyaz tuşlarda kal (La'da Si♭ değil Si)
     _log(t, ad + (f'/{parca}' if parca else '') + f' ({inst})', ph)
     if inst == 'lir':
         mel_lyre(t, ph, vel, pan=pan, **kw)

@@ -73,6 +73,19 @@
     return { el, w, fa };
   };
 
+  // yalnız ön kol ve el (tek kontur): from (kadraj dışı) → bilek wr; s ölçek; o: {hand, flip, wr, fill, ink, lw, tint}
+  S3.foreHand = (ctx, from, wr, s, o = {}) => {
+    const fa = Math.atan2(wr[1] - from[1], wr[0] - from[0]) + (o.wr || 0), hs = o.hand || 'flat', fill = o.fill || SK.clay;
+    const H = handW(wr, fa, hs, s, o.flip ?? 1), L = len(sub(wr, from)) / s;
+    const prof = [[0, 2.7, 2.6], [.6, 2.4, 2.3], [.85, 2.0, 2.05], [1, 1.6, 1.7]];
+    const fo = limbW(from, wr, prof, s);
+    const shapes = [{ path: c => spline(c, fo), fill }, { path: c => spline(c, H.hand), fill }];
+    if (o.sleeve) { const m = lerp2(from, wr, o.sleeve.to ?? .35), sl = limbW(from, m, [[0, 3.1, 3.0], [1, 3.0, 2.9]], s); shapes.push({ path: c => poly(c, sl), fill: o.sleeve.col }); }
+    const mg = 12 * s, bb = [Math.min(from[0], wr[0]) - mg, Math.min(from[1], wr[1]) - mg, Math.max(from[0], wr[0]) + mg, Math.max(from[1], wr[1]) + mg];
+    S3.union(ctx, shapes, { bb, ink: o.ink, lw: o.lw ?? Math.max(1.4, .3 * s), tint: o.tint, detail: c => { c.strokeStyle = o.ink || SK.ink; c.lineCap = 'round'; c.lineWidth = Math.max(1, .22 * s);
+      if (hs === 'press') { c.beginPath(); c.moveTo(...H.P([.9, 3.4])); c.lineTo(...H.P([.6, 6.0])); c.stroke(); } } });
+  };
+
   // ── kâse (kylix): elips ağız + koyu iç + kenar kalınlığı; hafif yukarıdan bakış; mat pişmiş toprak, parlama ve hale yok ──
   // (x, y): sapın ortası; w: ağız genişliği; o: {view (ağız elipsi yassılığı .2–.5), rot, a, empty (iç boş: dip görünür), dim}
   const KS = { body: '#D97A3E', low: '#B9612F', rim: '#E89A5C', glaze: '#140B07', inner: '#2A170E', line: '#1C0E08' };
@@ -231,7 +244,7 @@
     if (o.cold > 0) { const a0 = L([0, J.LN.ank[1] + 6]), a1 = L([0, -30]), fr = lerp2(a0, a1, clamp(o.cold));
       lx.setTransform(Wt); lx.globalCompositeOperation = 'source-atop';
       const g = lx.createLinearGradient(a0[0], a0[1], fr[0] + (a1[0] - a0[0]) * .12, fr[1] + (a1[1] - a0[1]) * .12);
-      g.addColorStop(0, 'rgba(96,128,170,.5)'); g.addColorStop(.86, 'rgba(96,128,170,.34)'); g.addColorStop(1, 'rgba(96,128,170,0)');
+      g.addColorStop(0, 'rgba(40,48,64,.5)'); g.addColorStop(.86, 'rgba(40,48,64,.32)'); g.addColorStop(1, 'rgba(40,48,64,0)'); // sönük-soğuk ton (mavi çizgi değil)
       lx.fillStyle = g; lx.fillRect(-3000, -3000, 9000, 9000); lx.globalCompositeOperation = 'source-over'; }
     if (o.tint) { lx.setTransform(1, 0, 0, 1, 0, 0); lx.globalCompositeOperation = 'source-atop'; lx.fillStyle = o.tint; lx.fillRect(0, 0, CW, CH); lx.globalCompositeOperation = 'source-over'; }
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.s3lie, 0, 0); ctx.restore();
@@ -386,7 +399,7 @@
     ctx.strokeStyle = SK.clayD; ctx.lineWidth = 8; ctx.strokeRect(wx, wy, ww, wh);
     ctx.fillStyle = '#140B07'; ctx.fillRect(-200, 960, 2400, 300); ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-200, 960); ctx.lineTo(2200, 960); ctx.stroke();
     // zaman: 'kâseyi' kaldırır → 'dudaklarına' baş hizasında → 'sakin sakin' içer (baş hafif geriye) → 'içti' iner, sağ elde boş kâse
-    const up = ramp(t, tK - .15, tDu + .45, E.io2), down = ramp(t, tI + .05, tI + 1.0, E.io2), drink = ramp(t, tSa - .3, tI, E.io2) * (1 - down);
+    const up = ramp(t, tK - .3, tDu + .6, E.sine), down = ramp(t, tI + .05, tI + 1.0, E.io2), drink = ramp(t, tSa - .3, tI, E.io2) * (1 - down);
     const bx = 880, by = 520 + 10 * drink; // başın merkezi
     const body = '#3A1F14', skin = '#4A2A1A', him = '#2A140C', ink = '#0A0705';
     const shL = [bx - 150, 690], shR = [bx + 150, 690];
@@ -394,9 +407,10 @@
     const elL = lerp2(lerp2([bx - 200, 860], [bx - 225, 640], up), [bx - 205, 860], down), elR = lerp2(lerp2([bx + 200, 860], [bx + 225, 640], up), [bx + 212, 850], down);
     const limb = (a, b, w0, w1) => { const d = sub(b, a), n = scl([-d[1], d[0]], 1 / len(d)); return [add(a, scl(n, w0)), add(lerp2(a, b, .5), scl(n, (w0 + w1) * .55)), add(b, scl(n, w1)), sub(b, scl(n, w1)), sub(lerp2(a, b, .5), scl(n, (w0 + w1) * .55)), sub(a, scl(n, w0))]; };
     // kâse (başın önünde): kalkıkken kulplar ve çanağın kenarı başın iki yanından görünür
-    const cupA = up * (1 - clamp(down * 2.5));
-    if (cupA > .01) { const cy = lerp(760, by - 6, up), cw = 340;
-      ctx.save(); ctx.globalAlpha *= cupA; S3.kase(ctx, bx, cy + 60, cw, { view: .18, rot: -.08 * drink }); ctx.restore(); }
+    const cupA = clamp(up * 4) * (1 - clamp(down * 2.5)); // yarı saydam 'hayalet' kâse olmasın
+    // tur 2: kâse başın üstüne çıkmaz; ağız hizasına kalkar, başın arkasında kaybolur; kulplar yalnız kulak hizasında az görünür (kısa yay: alt karelerde kopya yok)
+    if (cupA > .01) { const cy = lerp(by + 250, by + 128, up), cw = 286;
+      ctx.save(); ctx.globalAlpha *= cupA; S3.kase(ctx, bx, cy, cw, { view: .16, rot: -.04 * drink }); ctx.restore(); }
     const fo = lerp2(elR, [elR[0] + 6, 1010], down); // inişte sağ ön kol
     const shapes = [
       { path: c => { c.moveTo(bx - 170, 1220); c.bezierCurveTo(bx - 200, 980, bx - 215, 760, bx - 150, 700); c.quadraticCurveTo(bx - 80, 650, bx, 650); c.quadraticCurveTo(bx + 80, 650, bx + 150, 700); c.bezierCurveTo(bx + 215, 760, bx + 200, 980, bx + 170, 1220); c.closePath(); }, fill: body },
@@ -539,7 +553,7 @@
     S3.cam(ctx, [1060, 600, 2.7], [1045, 605, 2.85], st);
     bg(ctx, t, { sun: .1, cool: 1, patch: 0 }); S3.bed(ctx); S3.pillow(ctx, 1013);
     const op = ramp(t, tO - .1, tAc + .5, E.io2), turn = ramp(t, tUn + .2, tUn + 1.3, E.io2);
-    S3.lie(ctx, t, { cover: 1 - op, cold: .82, faceW: 1.3, tint: 'rgba(16,22,34,.36)',
+    S3.lie(ctx, t, { cover: 1 - op, cold: 0, faceW: 1.3, tint: 'rgba(16,22,34,.36)',
       p: { neck: .1 - .12 * turn, head: .08 - .1 * turn, mouthOpen: talk(t, tK, Se('E25') - .1, .7), mouthFlat: false, blink: lerp(0, .55, turn) } });
     // (örtüyü indiren el çizilmez: yakın planda gövdeden kopuk el okunuyordu; örtü kendiliğinden göğse kayar)
   }, { mb: 4 });
@@ -547,9 +561,9 @@
   // P078 · orta · E26 · Kriton eğilir, sorar; cevap yok ('gelmedi': sessizlik)
   plan('P078', (ctx, st) => {
     const t = st.t, tO = W('E26', 'ödenecek'), tB = W('E26', 'başka'), tG = W('E26', 'gelmedi');
-    S3.cam(ctx, [930, 610, 1.6], [940, 612, 1.66], st);
+    S3.cam(ctx, [1000, 610, 1.6], [1010, 612, 1.66], st); // tur 2: ayaklar kadrajda (bacak çizgileri kenara akmasın)
     bg(ctx, t, { sun: .1, cool: 1, patch: 0 }); S3.bed(ctx); S3.pillow(ctx, 1013); S3.lamp(ctx, t, 1690, FL - 4, 1.3, .7);
-    S3.lie(ctx, t, { cover: 0, cold: .9, tint: 'rgba(16,22,34,.38)', p: { neck: -.02, head: -.02, blink: .55 } });
+    S3.lie(ctx, t, { cover: 0, cold: 0, tint: 'rgba(16,22,34,.38)', p: { neck: -.02, head: -.02, blink: .55 } });
     stool(ctx, 720, FL, 120, 160);
     const lean = ramp(t, tO - .3, tO + .5, E.io2), still = ramp(t, tG, tG + 1.2, E.io2);
     fig(ctx, S3.seated(732, FL - 172, 6.4, 1, LK_KRI, { torso: .1 + .32 * lean - .06 * still, neck: .15 + .1 * lean, head: .15 + .1 * lean, mouthOpen: talk(t, tO, tG - .4), mouthFlat: false },
@@ -560,19 +574,19 @@
   plan('P079', (ctx, st) => {
     const t = st.t, tG = W('E27', 'gözlerini'), tAg = W('E27', 'ağzını'), tK = W('E27', 'kapadı');
     // baş noktası (dünya): uzanan figürün göz noktası
-    const lo = { cover: 0, cold: .9, faceW: 1.5, tint: 'rgba(16,22,34,.38)' };
+    const lo = { cover: 0, cold: 0, faceW: 1.5, tint: 'rgba(16,22,34,.38)' };
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(1290, BY - 60); ctx.rotate(-PI / 2);
     const fj = S3.lieFig(lo), { J, M } = joints(ctx, fj); ctx.restore();
     const eyeL = add(J.neckT, rot([3.6, -7], J.headA)), eyeP = M.transformPoint(new DOMPoint(eyeL[0], eyeL[1])), eye = [eyeP.x, eyeP.y];
     S3.cam(ctx, [eye[0] + 20, eye[1] + 26, 4.4], [eye[0] + 14, eye[1] + 24, 4.6], st);
     bg(ctx, t, { sun: .05, cool: 1, patch: 0 }); S3.bed(ctx); S3.pillow(ctx, 1013);
-    const close = ramp(t, tG + .1, tG + .55, E.io2);
+    const close = ramp(t, tG + .05, tG + .5, E.io2);
     S3.lie(ctx, t, { ...lo, p: { neck: -.02, head: -.02, blink: lerp(.55, 1, close), mouthFlat: true } });
-    // el yukarıdan iner, gözün üstünden geçer, ağza iner, 'kapadı'da kadrajdan aşağı-sağa çekilir
-    const p0 = [eye[0] + 60, eye[1] - 110], p1 = [eye[0] + 6, eye[1] - 4], p2 = [eye[0] + 22, eye[1] + 44], p3 = [eye[0] + 110, eye[1] + 40];
-    const a = ramp(t, st.at, tG + .2, E.io2), b = ramp(t, tG + .55, tAg + .3, E.io2), c = ramp(t, tK, tK + .9, E.io2);
-    const wr = lerp2(lerp2(lerp2(p0, p1, a), p2, b), p3, c);
-    S3.arm(ctx, [eye[0] + 120, eye[1] - 150], [wr[0] + 26, wr[1] - 30], 6.4 * .95, { bend: -1, hand: 'flat', flip: 1, wr: .5, fill: SK.clay, sleeve: { col: LK_KRI.robeCol, to: .7 }, tint: 'rgba(16,22,34,.36)', lw: 1.6 });
+    // tur 2: Kriton'un eli başın tepesi yönünden (sol üst) ve küçük gelir; yalnız iki parmak ucu göz kapağına değer, avuç yüzden uzak,
+    //   el hemen kalkar. Ağıza ve boyna hiçbir şey değmez (boğma okunmasın). 'kapadı'da kadrajda yalnız kapalı göz ve sessizlik.
+    const from = [eye[0] - 330, eye[1] - 40], far = [eye[0] - 240, eye[1] - 30], touch = [eye[0] - 30, eye[1] - 7];
+    const inn = ramp(t, tG - .75, tG + .1, E.io2), out = ramp(t, tG + .65, tG + 1.5, E.io2), k = inn * (1 - out);
+    if (k > .001) S3.foreHand(ctx, from, lerp2(far, touch, k), 5.0, { hand: 'press', flip: -1, wr: .12, fill: SK.clay, sleeve: { col: LK_KRI.robeCol, to: .3 }, tint: 'rgba(16,22,34,.36)', lw: 1.6 });
   }, { mb: 4 });
 
   // P081 · geniş · E29 · Hücre kararır; öğrenciler kapıda; 'iyisi', 'bilgesi', 'adili'de üç ışık söner (pencere, kapı, kandil)
@@ -582,7 +596,7 @@
     const w1 = 1 - ramp(t, tI, tI + .7, E.io2), w2 = 1 - ramp(t, tB, tB + .7, E.io2), w3 = 1 - ramp(t, tA2, tA2 + .9, E.io2);
     bg(ctx, t, { sun: .0, cool: 1, patch: 0, winA: w1, door: .9 });
     S3.bed(ctx); S3.pillow(ctx, 1013);
-    S3.lie(ctx, t, { cover: 0, cold: .95, tint: 'rgba(10,14,24,.5)', p: { blink: 1, neck: -.02, head: -.02 } });
+    S3.lie(ctx, t, { cover: 0, cold: 0, tint: 'rgba(10,14,24,.5)', p: { blink: 1, neck: -.02, head: -.02 } });
     // kapıda üç öğrenci (sırasız): biri 'öğrenci'de geri dönüp bakar
     const back = ramp(t, tO - .2, tO + .6, E.io2);
     fig(ctx, S3.standing(1700, 6.3, 1, S3.LK.stu(1), { neck: .3, head: .2 }, { seed: 72 }), 'rgba(8,10,16,.62)');

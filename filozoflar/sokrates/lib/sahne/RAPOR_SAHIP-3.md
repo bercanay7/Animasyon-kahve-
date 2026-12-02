@@ -107,3 +107,27 @@ Temiz bulunanlar:
 4. film.html'e `lib/sahne/s3/ortak.js` eklenirse S3 yardımcıları hucre.js'ten oraya taşınır. Şu an yükleme sırasından bağımsız; yalnız çizimde kullanılıyor.
 5. Motor: yan yatan figür, sırttan görünüş ve ¾ baş (K3'ten beri açık).
 6. `lisans-kontrol`: yeni dış varlık eklemedim. David görselinin kaydı K3'ten açık (yönetmen).
+
+## Tur 2 (yönetmenin notları, 2 Aralık)
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 | **P079 boğma okunuyordu** (engelleyici) | Kol tamamen kaldırıldı. Yerine yalnız ön kol ve el (`S3.foreHand`, tek kontur) yandan, başın tepesi yönünden (soldan) neredeyse yatay geliyor; boyutu küçüldü (5,0). Yalnız iki parmak ucu (`press`) göz kapağına değiyor, avuç alının üstünde, yüzden uzakta. Takvim: 'gözlerini'den 0,75 sn önce girer, 'gözlerini'de değer ve göz kapanır, 0,65–1,5 sn sonra çekilip kadrajdan çıkar. Ağıza ve boyna hiçbir şey değmiyor. 'kapadı'da kadrajda yalnız kapalı göz ve sessizlik |
+| 2 | **P071'de kâse başın üstünde taç gibi** | Kâse artık ağız hizasına kalkıyor (`by + 128`) ve başın arkasında kalıyor; kulplar kulak/çene hizasında, iki yandan az görünüyor. Yay kısaldı (122 px) ve yumuşadı (sine, 1,3 sn). Kalkarken yarı saydam "hayalet" kâse olmasın diye hemen tam opak. mb=4 karelerinde kopya yok |
+| 3 | **P078'de bacaklardan sağ kenara giden gri çizgiler** | P077–P081'de soğuk boyaması kaldırıldı (cold 0). P078 kadrajı sağa kaydı; ayaklar kadrajda, khiton kıvrımları kenara akmıyor. P076'da "soğuk yukarı çıkıyor" artık mavi değil: ayaktan göğse sönük, koyu-soğuk ton (rgba 40,48,64) |
+| 4 | P095, Ksanthippe'nin eli | Karar uygulandı: jest kabul, kadraj tur 1'deki gibi (duvara kalkık kol dışarıda). **Not:** depodaki `kaynak/gorsel/david1787_met31.45.jpg` 2400×1598; 4000 px'lik özgün dosya depoda değil. Daha yakın kırpma için o dosya gerekir |
+| 5 | P076–P081 örtülü beden | Ayaklar açık, örtü kenarı renkli bordürlü kaldı. Kör okumada sorulacak |
+
+Düzeltilen her plana tam boyda, mb=4 ile yeniden bakıldı:
+- P071: 500,6 / 501,9 / 505,1 sn.
+- P076: 0,8.
+- P078: 0,5 / 0,9.
+- P079: 553,2 / 553,8 / 554,4 / 555,2 sn.
+- P081: 0,5.
+
+Yeni simge yok: parmak uçlarının değdiği yer göz ve alın; ağız ve boyun boş; kâsede başın üstünde halka ya da taç yok.
+
+Kare süresi tur 2'den sonra:
+- P071 0,65–0,87 sn.
+- P079 0,28–0,58 sn.
+- P078 0,45 sn.

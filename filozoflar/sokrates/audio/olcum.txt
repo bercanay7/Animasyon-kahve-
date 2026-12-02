@@ -17,3 +17,6 @@ tonlu müziğin telefonda duyulduğu saniye: 676/754 (%90)
   8:56–9:22 (26 sn) [E24] E25-E27 tam sessizlik (bilerek)
 
 == 4. mix.wav
+entegre -14.3 LUFS, gerçek tepe -1.4 dBTP, LRA 4.8 LU
+  E17-E19 müzik neredeyse çekilir (bilerek): miks düzeyi -16 -20 -18 -26 -44 -16 -19 -18 -21 -15 -17 -19 -28 -16 -17 -19 -26
+  E25-E27 tam sessizlik (bilerek): miks düzeyi -20 -17 -19 -20 -19 -15 -25 -19 -67 -67 -17 -24 -21 -16 -18 -25 -21 -15 -18 -28 -67 -19 -17
