@@ -1,11 +1,11 @@
 """Son miks (scipy/pyloudnorm yok; ffmpeg ile): vo/vo.wav + audio/music.wav + audio/efekt.wav → audio/mix.wav
 (48 kHz stereo, -14 LUFS, ≤ -1 dBTP). stanford/tools/mix_ffmpeg.py mantığı; bu filmin audio/ klasöründe durur.
-python3 audio/mix_ffmpeg.py [müzik_farkı_LU=12] [efekt_farkı_LU=16]
+python3 audio/mix_ffmpeg.py [müzik_farkı_LU=13] [efekt_farkı_LU=16]
 Müzik, anlatımın entegre ses yüksekliğinin GAP LU altına ayarlanır (konuşma altında ayrıca score.py kısar);
 efektler GAP_E LU altına; toplam iki geçişli loudnorm."""
 import subprocess, json, re, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = lambda p: os.path.join(ROOT, p)
-GAP = float(sys.argv[1]) if len(sys.argv) > 1 else 12.0
+GAP = float(sys.argv[1]) if len(sys.argv) > 1 else 13.0
 GAP_E = float(sys.argv[2]) if len(sys.argv) > 2 else 16.0
 def lufs(path, extra=''):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', (extra + ',' if extra else '') + 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr

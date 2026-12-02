@@ -539,12 +539,9 @@
     S3.cam(ctx, [1060, 600, 2.7], [1045, 605, 2.85], st);
     bg(ctx, t, { sun: .1, cool: 1, patch: 0 }); S3.bed(ctx); S3.pillow(ctx, 1013);
     const op = ramp(t, tO - .1, tAc + .5, E.io2), turn = ramp(t, tUn + .2, tUn + 1.3, E.io2);
-    const R = S3.lie(ctx, t, { cover: 1 - op, cold: .82, faceW: 1.3, tint: 'rgba(16,22,34,.36)',
+    S3.lie(ctx, t, { cover: 1 - op, cold: .82, faceW: 1.3, tint: 'rgba(16,22,34,.36)',
       p: { neck: .1 - .12 * turn, head: .08 - .1 * turn, mouthOpen: talk(t, tK, Se('E25') - .1, .7), mouthFlat: false, blink: lerp(0, .55, turn) } });
-    // el örtünün kenarını göğse indirir (tek kontur; yalnız el ve ön kol)
-    const edge = S3.lieHead(ctx, R, [lerp(6, 12, op), lerp(-12, 10, op)]);
-    const hand = [edge[0] + lerp(10, 90, op), edge[1] + 34], away = ramp(t, tK - .4, tK + .6, E.io2);
-    S3.arm(ctx, [1600, 820], lerp2(hand, [1380, 700], away), 6.6 * 1.05, { bend: 1, hand: 'fist', wr: -.3, flip: -1, k: 1.05, fill: SK.clay, tint: 'rgba(40,60,96,.42)', lw: 2.2 });
+    // (örtüyü indiren el çizilmez: yakın planda gövdeden kopuk el okunuyordu; örtü kendiliğinden göğse kayar)
   }, { mb: 4 });
 
   // P078 · orta · E26 · Kriton eğilir, sorar; cevap yok ('gelmedi': sessizlik)

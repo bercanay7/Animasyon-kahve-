@@ -93,3 +93,27 @@ Taranıp temiz bulunanlar:
 ## Dosyalar (scratchpad, depo dışı)
 - **Kurgu özeti** (31 plan, her plandan bir kare, oran 0,5, mb=4): `/tmp/claude-0/-home-user-Animasyon-kahve-/160559e0-f5d0-5ab7-a004-6be73aa43e8e/scratchpad/sahip2/SAHIP2_kurgu_ozeti.jpg` (sayfalar `.../scratchpad/sahip2/oz/sayfa01.jpg`, `sayfa02.jpg`)
 - Tam boy tarama kareleri: `.../scratchpad/sahip2/s2/` (her plandan eylem anı) ve `.../scratchpad/sahip2/s2b/` (ikinci örnek: başlangıç ve son anları)
+
+## Tur 2 (yönetmenin notları, 2 Aralık)
+Düzeltilen her plana tam boyda yeniden bakıldı. Tarama kareleri: `scratchpad/sahip2/t2/`. Kurgu özeti: `scratchpad/sahip2/SAHIP2_kurgu_ozeti_tur2.jpg`.
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 | P042: dışarıdaki kol dümdüz ve kaskatı, baş geriye düşmüş; ölü okunuyor | `S2.sleeper` yeniden kuruldu. Yakın kol dirsekten bükük: dirsek yastıkta, ön kol başın altına katlanıyor, avuç yastıkta başın ardında. Bu, uyku işareti olan "kol başın altında" duruşu. Baş öne ve göğse doğru (neck .3, head .2). Dizler kırık (hip .7, diz 1,15): örtü dizlerde tümsek yapıyor. Örtü göğüste, nefes sürüyor. Öbür kol örtünün altında. Yastık yassı kaldı. Kriton'un uzanan eli aynen korundu. P038 (rüyadaki küçük uyuyan) ve P041 de aynı yardımcıyı kullandığı için düzeldi. |
+| 2 | P056: haykırış zayıf | Haykırış bedenle veriliyor: baş geriye ve yukarı (neck −.42, head −.32), gövde geri, hıçkırıkla küçük göğüs ve nefes atımı. Serbest el `son`da göğse gidiyor. Bebek öbür kolla göğse bastırılmış. Çene açık profil: ağız kesiği büyütüldü ve çeneye doğru açılıyor (`S2.mouth`). Kamera biraz geri çekildi, gövde kadrajda okunuyor. |
+| 3 | P046: gölgeler soyut | Kapı sola alındı. Kapının sağındaki duvara aralıktan eğik bir ışık lekesi düşüyor. İçinde dört insanın uzun gölgesi var: farklı boy ve sakal, ikisi karşılıklı, ayakları zemin çizgisinde, hafif eğik. Arkada iki sütun gölgesi (gövde ve başlık). Yerde aynı insanların gölgeleri eşikten izleyiciye uzanıyor, baş aşağıda ve ışık kamasının içinde. İnsanların kendisi hiç görünmüyor. `yasaları`da gölgeler uzayıp koyulaşıyor, `kaçarken`de aralıktan bir gölge geçiyor. Gölgeler motor figürlerinin silüeti (`shadowFig`: tek katman, tek dolgu). |
+| 4 | Uzun khiton pantolon gibi | Motor ayarı gerekmedi. `S2.wrap` (preArm, yakın koldan önce çiziliyor) iki şey ekliyor: kalçadan bileğe genişleyen tek parça A biçimli etek (ortada yarık yok, seyrek kıvrım) ve göğüs altından çapraz inip dizlerin hemen altında biten himation (kıvrımlı, kil kenarlı). Sarkan el kumaşın önünde kalıyor. Ayakta duran her figürde varsayılan (`S2.standing`; `wrap: false` ile kapanır). Yürüyenler için `walkScene`'in kopyası `S2.walk` yazıldı: preArm geçiriyor ve ayak kayması yok. Etkilenen planlar: P041, P045, P046, P048, P052, P054, P057, P058, P060, P063, P064. |
+
+### Tur 2 taraması
+- **P042:** Baş yastıkta, yastık yassı; başın ardında yuvarlak biçim yok. El yataktan sarkmıyor. İlk denemede el yatağın baş ucundan aşağı sarkıyordu (Marat'nın ölü kolu), ikincide parmaklar dik yukarı kalkıyordu (selam); ikisi de atıldı. Seçilen duruşta avuç yastıkta, başın ardında.
+- **P056:** Baş geriye, göğüste el, pencereye bakıyor; yakarış ya da dua jesti olarak da okunabilir. Ağıt jesti olarak bilerek seçildi, ama kör okumada sorulmalı. Başın çevresinde halka yok. Topuz saçın parçası.
+- **P046:** Gölgeler yere basıyor ve kenarları keskin; kanat yok, gövde yarı saydam değil. Melek ya da hayalet okunmuyor. Dört gölge sıra değil (ikisi karşılıklı).
+- **Sarma:** Yeni simge çıkmadı. Kıvrımlar çapraz, haç ya da X yok.
+
+### Tur 2 ölçümleri
+Kare başına (mb=4): P046 0,94–1,05 sn (sekiz silüet), P058 0,82–0,86, P063 0,84, P064 0,83, P042 0,35, P056 0,34. Hepsi ≤ 1,2 sn. P046 sınıra yakın; gerekirse duvar gölgeleri 3'e indirilebilir.
+
+### Tur 2'den sonra açık kalanlar
+1. P056'da geriye atılmış baş ve göğüsteki el, ağıt kadar yakarış da okunabilir (kör okuma).
+2. P046'daki gölgeler okunuyor, ama dört koyu insan silüeti küçük boyda "kalabalık gölgesi" gibi de görünebilir. Kanat ya da yüz yok.
+3. `S2.wrap` motora `garment: 'himation'` (ayakta, dize kadar sarılı) olarak alınabilir. Oturan figürdeki `lapDrape`'in eşi olur.
