@@ -175,24 +175,28 @@
     S1.fig(ctx, S1.F(BX + 10, top, 2.7, 1, LK_SOK, { shN: .2 + .4 * op, elN: 1.0 - .2 * op, handN: 'open', head: -.04 * L }, { seed: 3 }), TINT);
   }, { over: () => {} });
 
-  // P028 · ayrıntı · C09 · Oy taşları iki kaba düşer; soldaki (suçlu) doluyor
-  //   (ara) 'sayıldı': taşlar düşmeye devam eder · C09@Suçlu: son taş düşer · C09@otuz: küçük bir taş öbeği sağdaki kaba kayar ve geri döner
+  // P028 · ayrıntı · C09 · Oy taşları iki kaba düşer; soldaki (suçlu) kenarına kadar dolar
+  //   (ara) 'sayıldı': taşlar düşmeye devam eder · C09@Suçlu: son taş düşer
+  //   C09@otuz (tur 2): yığının tepesinden otuz taşlık bir öbek kabın dudağına (öbür kaba bakan kenara) kayar, orada durur, sallanır;
+  //   'aklanacaktı'nın sonunda geri, yığına yuvarlanır (öbür tarafa düşmez)
   plan('P028', (ctx, st) => {
     const t = st.t, tS = S1.ev('P028', 0), tO = S1.ev('P028', 1), tAk = Wd('C09', 'aklanacaktı', 0, true);
-    S1.cam(ctx, 960, lerp(560, 580, st.p), lerp(1.0, 1.06, E.sine(st.p)));
+    S1.cam(ctx, lerp(960, 930, E.sine(st.p)), lerp(560, 540, st.p), lerp(1.05, 1.16, E.sine(st.p)));
     nightGlaze(ctx, { x: 960, y: 400, r: 1200, cool: 'rgba(44,56,82,.36)' });
     S1.floor(ctx, 880, { fill: '#1A0E09' });
-    const fillL = .55 + .45 * ramp(t, st.at - 2, tS, E.out2), fillR = .25 + .2 * ramp(t, st.at - 2, tS, E.out2);
-    urn(ctx, 640, 880, 1.6, fillL, 11); urn(ctx, 1280, 880, 1.6, fillR, 12);
-    // düşen taşlar (yukarıdan, eller kadraj dışında); 'Suçlu'da sonuncusu
+    const UL = 740, UR = 1200, K = 1.6, RIM = 880 - 214 * K;
+    const fillL = .5 + .5 * ramp(t, st.at - 1, tS, E.out2), fillR = .2 + .18 * ramp(t, st.at - 1, tS, E.out2);
+    urn(ctx, UR, 880, K, fillR, 12); urn(ctx, UL, 880, K, fillL, 11);
     const r = rng(28);
     for (let i = 0; i < 14; i++) { const tL = st.at + i * (tS - st.at) / 14 + r() * .15, right = r() < .28, u = (t - tL) / .55; if (u < 0 || u > 1) continue;
-      const x = (right ? 1280 : 640) + (r() - .5) * 90, y = lerp(-40, 880 - 214 * 1.6 - (right ? fillR : fillL) * 60, E.in2(u)); pebble(ctx, x, y); }
-    { const u = (t - tS + .45) / .5; if (u > 0 && u < 1) pebble(ctx, 650, lerp(-40, 880 - 214 * 1.6 - 70, E.in2(u))); }
-    // otuz taşlık öbek: soldan sağa yay çizerek kayar, 'aklanacaktı'nın sonunda geri döner (olmadı)
-    const go = ramp(t, tO - .1, tO + .9, E.io2), back = ramp(t, tAk - .2, tAk + .7, E.io2), m = go * (1 - back);
-    if (go > 0 && back < 1) { const rr = rng(30); for (let i = 0; i < 30; i++) { const ox = (rr() - .5) * 60, oy = (rr() - .5) * 26;
-      const x = lerp(640, 1280, m) + ox, y = 880 - 214 * 1.6 - 70 - Math.sin(m * PI) * 140 + oy; pebble(ctx, x, y, .95); } }
+      const x = (right ? UR : UL) + (r() - .5) * 90, y = lerp(-40, RIM - (right ? fillR : fillL) * 60, E.in2(u)); pebble(ctx, x, y); }
+    { const u = (t - tS + .45) / .5; if (u > 0 && u < 1) pebble(ctx, UL + 10, lerp(-40, RIM - 70, E.in2(u))); }
+    // otuz taş: yığının sağ yamacından dudağa kayar (go), dudakta sallanır, geri yuvarlanır (back)
+    const go = ramp(t, tO - .1, tO + .8, E.io2), back = ramp(t, tAk - .1, tAk + .7, E.in2);
+    if (go > 0 && back < 1) { const rr = rng(30), lip = [UL + 92 * K - 14, RIM - 4], top = [UL + 30, RIM - 60], wob = Math.sin((t - tO) * 9) * 3 * go * (1 - back);
+      for (let i = 0; i < 30; i++) { const ox = (rr() - .5) * 50, oy = -Math.abs(rr() - .5) * 46 * (1 - Math.abs(ox) / 40), roll = back * (1 + rr() * .4);
+        const p0 = lerp2(top, lip, go), p1 = lerp2(p0, [UL + 20 + ox * .6, RIM - 40], clamp(roll));
+        pebble(ctx, p1[0] + ox + wob, p1[1] + oy - Math.sin(clamp(roll) * PI) * 26, 1 - clamp(roll - .8) * 5); } }
   }, { over: () => {} });
 
   // P030 · yakın · C11 · Sokrates başını kaldırır
