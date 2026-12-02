@@ -83,3 +83,4 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 - Kapaklar süre rozeti alanından çıktı; kapak B zemini açıldı (en yakın rakip 22 → 36 birim).
 - Marcus: fresk paleti Roma bölümlerinin ortak dili (merkezin kararı).
 - Özet: `kapi/kareler/ozet_tur3.jpg`.
+- **K3 KAPANDI (merkez, tur 3):** tek not: kapak A'da gölgenin ayak ucu rozet alanının üst kenarına değebilir; test setinde rozet bölgesinde sıfır yazı pikseli ölçülecek (K4).
