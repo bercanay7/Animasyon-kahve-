@@ -7,12 +7,11 @@
    "A03",
    "A04",
    "A05",
-   "A06",
-   "A07"
+   "A06"
   ],
-  "metin": "[calmly] Tuna kıyısında bir ordu çadırı. Kandilin ışığında bir adam, kimse okusun diye yazılmamış bir deftere yazıyor. [calmly] Kendine sen diye sesleniyor: Dikkat et, Sezarlaşma. O boyaya boyanma. [calmly] Bu adam Roma İmparatoru Markus Avrelius. Dünyanın en güçlü adamı. [calmly] Aynı adam bir gün, kendisine ihanet edenlerin mektuplarını okumadan yok ettirdi. [calmly] Adlarını bile öğrenmek istemedi. [calmly] Ben bu hikâyede imparatora değil, defterine bakıyorum. Ve o defteri bugün okuyan bize. [calmly] Bugün Kendime Düşünceler diye okuduğumuz bu defter, bize nasıl geldi?",
+  "metin": "[calmly] Tuna kıyısında bir çadır. Kandil ışığında bir adam kendine yazıyor. [calmly] Kendine sen diyor: Sakın Sezarlaşma. O boyaya boyanma. [calmly] Bu adam Roma İmparatoru Markus Aurelius. Ve bir gün, kendisine ihanet edenlerin mektuplarını okumadan yok ettirecek. [calmly] Adlarını bile öğrenmek istemeyecek. [calmly] Ben bu hikâyede imparatora değil, defterine bakıyorum. Ve o defteri bugün okuyan bize. [calmly] Bugün Kendime Düşünceler diye okuduğumuz bu defter, kimse için yazılmamıştı. Bize nasıl geldi?",
   "onek": "s00",
-  "karakter": 516
+  "karakter": 457
  },
  {
   "ad": "Filozof çocuk",
@@ -24,9 +23,9 @@
    "B05",
    "B06"
   ],
-  "metin": "[calmly] Roma. Geç bir Roma kaynağına göre, on iki yaşında bir çocuk kaba bir Yunan pelerini giyiyor ve yerde yatıyor. [calmly] Filozoflar böyle yaşar diye. Annesi yalvarınca, yere bir post serilmesine razı oluyor. [calmly] Hocalarından biri bir gün ona kendi kitaplığından bir defter veriyor: köle doğmuş bir filozofun, Epiktetos'un ders notları. [calmly] Markus bunu, kendi defterinde hocalarına teşekkür ettiği sayfada sayar. [calmly] On yedi yaşında hayatı değişiyor: imparator onu tahtın varisleri arasına alıyor. [calmly] Yirmi üç yıl sonra, yüz altmış bir yılında, tahta oturuyor. Dünyanın en güçlü adamı artık bir filozof.",
+  "metin": "[calmly] Roma. Geç bir Roma kaynağına göre, on iki yaşına giren bir çocuk filozof pelerini giyiyor ve yerde yatıyor. [calmly] Annesi yalvarınca, ancak küçük bir yatağa post serilmesine razı oluyor. [calmly] Yıllar sonra bir hocası ona kendi kitaplığından bir armağan verecek: köle doğmuş Stoacı filozof Epiktetos'un ders notları. [calmly] Markus bunu unutmuyor: defterinin ilk sayfaları, hocalarına bir teşekkür listesi. [calmly] On yedi yaşındayken imparator onu tahtın varisleri arasına alıyor. Haberi alınca sevinmekten çok korkuyor. [calmly] Yirmi üç yıl sonra, yüz altmış bir yılında, tahta oturuyor. Dünyanın en güçlü adamı, yerde yatmak isteyen o çocuk.",
   "onek": "s01",
-  "karakter": 576
+  "karakter": 606
  },
  {
   "ad": "Veba ve savaş",
@@ -36,8 +35,6 @@
    "C03",
    "C04",
    "C05",
-   "C06a",
-   "C06b",
    "C06",
    "C07",
    "C08",
@@ -45,11 +42,14 @@
    "C10",
    "C11",
    "C12",
-   "C13"
+   "C13",
+   "C14",
+   "C15",
+   "C16"
   ],
-  "metin": "[calmly] Ama tahtta onu bekleyen ilk şey felsefe değil. [calmly] Doğudan dönen ordu yanında bir salgın getiriyor. Roma'da ölüleri arabalarla taşıyorlar. [calmly] Aynı yıllarda kuzeyden kabileler Tuna'yı geçiyor. [calmly] Hazine boş. İmparator yeni vergi koymuyor; sarayın eşyalarını, karısının mücevherlerini Forum'da satışa çıkarıyor. [calmly] Sonra kendisi Tuna kıyısına gidiyor. Filozof imparator yıllarını ordugâhlarda geçirecek. [calmly] Dönemin bir senatörü, tarihçi Dio, onu orada şöyle anlatır: bedeni zayıf, soğuğa dayanamıyor; çok az yiyor, o da yalnız geceleri. [calmly] Savaşın arasında davaları dinliyor; aynı davaya on bir, on iki gün ayırdığı oluyor, kimi zaman geceleri de. [calmly] Defterin bazı sayfaları bu ordugâhlardan kalma. Bir bölümün sonunda şu not var: Kuadilerin ülkesinde, Granua kıyısında. [calmly] Bir başka yerde: Karnuntum'da. [calmly] Bir sayfada kendine bir örümcek anlatıyor. [calmly] Örümcek bir sinek yakalayınca övünür. Biri bir tavşan yakalayınca övünür, biri bir yaban domuzu, biri de Sarmatları. [calmly] Sonra soruyor: İlkelerine bakarsan, hepsi soyguncu değil mi? [calmly] Sarmatlara karşı savaşan ordunun başında kendisi var. Savaşı bırakmıyor. [calmly] Bir başka sayfada Epiktetos'tan bir cümle kopyalıyor: Çocuğunu öperken içinden, yarın belki öleceksin, de. [calmly] Markus çocuklarının çoğunu küçükken kaybetti. Oğullarından yalnız biri büyüyecek: Kommodus.",
+  "metin": "[calmly] Ama tahtta onu felsefe beklemiyor. [calmly] Bir salgın imparatorluğu kasıp kavuruyor. Roma'da ölüleri arabalarla taşıyorlar. [calmly] Aynı yıllarda kuzeyden kabileler Tuna'yı geçiyor. [calmly] Hazine boş. İmparator yeni vergi koymuyor; sarayın eşyalarını, karısının süslerini meydanda satışa çıkarıyor. [calmly] Sonra kendisi Tuna kıyısına gidiyor. Filozof imparator yıllarını ordugâhlarda geçirecek. [calmly] Bir kuşak sonra yazan tarihçi Dio onu orada şöyle anlatır: bedeni zayıf, soğuğa dayanamıyor; çok az yiyor, o da yalnız geceleri. [calmly] Savaşın arasında davaları dinliyor; aynı davaya on bir, on iki gün ayırdığı oluyor, kimi zaman geceleri de. [calmly] Defterin bazı sayfaları bu ordugâhlardan kalma. Bir bölümün sonunda şu not var: Kuadilerin ülkesinde, Granua ırmağının kıyısında. [calmly] Bir başkasında: Karnuntum'da. Bugünkü Viyana'nın biraz doğusu. [calmly] Bir yerde kendine bir örümcek anlatıyor. [calmly] Örümcek bir sinek yakalayınca övünür. Bir adam tavşan yakalayınca, bir başkası yaban domuzu, bir başkası da Sarmatları. [calmly] Sonra soruyor: İlkelerine bakarsan, bunlar da soyguncu değil mi? [calmly] Sarmatlara karşı savaşan ordunun başında kendisi var. Bir okumaya göre, soyguncuların arasına kendini de sayıyor. [calmly] Savaşı yine de bırakmıyor. [calmly] Epiktetos'tan bir cümleyi deftere geçiriyor: Çocuğunu öperken içinden şunu söyle: yarın belki öleceksin. [calmly] Markus çocuklarının birçoğunu küçükken kaybetti. Oğullarından yalnız biri büyüyecek: Kommodus.",
   "onek": "s02",
-  "karakter": 1270
+  "karakter": 1361
  },
  {
   "ad": "İhanet",
@@ -63,9 +63,9 @@
    "D07",
    "D08"
   ],
-  "metin": "[calmly] Peki bu defter, gerçek bir ihanetle karşılaşınca ne yapıyor? [calmly] Yıl yüz yetmiş beş. İmparatorun en güvendiği generali Avidius Kasius, Doğudaki orduların başında. [calmly] Bir söylenti yayılıyor: Markus ölmüş. General kendini imparator ilan ediyor. [calmly] Ama Markus ölmemiş. [calmly] Tarihçi Dio, Markus'un bu haber üzerine askerlerine yaptığı konuşmayı aktarır. [calmly] Markus'a göre korkulacak tek bir şey var: generalin kendini öldürmesi, ya da birinin onu öldürmesi. [calmly] Çünkü o zaman büyük bir ödülden mahrum kalacak. [calmly] Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
+  "metin": "[calmly] Peki bunları yazan adam, gerçek bir ihanetle karşılaşınca ne yapıyor? [calmly] Yıl yüz yetmiş beş. Doğudaki orduların başında general Avidius Kasius var. [calmly] Bir haber geliyor: Markus ölmüş. General doğruluğunu beklemeden kendini imparator ilan ediyor. [calmly] Ama Markus ölmemiş. General bunu öğreniyor; yine de geri dönmüyor. [calmly] Markus askerlerini toplayıp onlara yazdığı bir konuşmayı okuyor. Tarihçi Dio bu konuşmayı kendi kalemiyle aktarır. [calmly] Bu konuşmada Markus'un korktuğu tek bir şey var: en sevdiği dostunun kendini öldürmesi, ya da birinin onu öldürmesi. [calmly] Çünkü o zaman Markus, hiçbir insanın kazanmadığı bir ödülü kaybedecek. [calmly] Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
   "onek": "s03",
-  "karakter": 556
+  "karakter": 683
  },
  {
   "ad": "Okunmayan mektuplar",
@@ -79,34 +79,34 @@
    "E07",
    "E08",
    "E09",
-   "E09a",
-   "E09b",
-   "E09c",
    "E10",
-   "E11"
+   "E11",
+   "E12",
+   "E13",
+   "E14"
   ],
-  "metin": "[calmly] Üç ay sonra yeni bir haber geliyor. [calmly] Avidius Kasius yolda kendi subaylarından birinin saldırısına uğramış ve öldürülmüş. [calmly] Başını kesip Markus'a getiriyorlar. Markus bakmıyor; gömülmesini emrediyor. [calmly] Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı. [calmly] Sonra isyancıların sandıklarında bulunan yazılar önüne getiriliyor: kimin kime ne yazdığını gösteren mektuplar. [calmly] Markus hiçbirini okumuyor. Hepsini yok ettiriyor. [calmly] Dio nedenini de yazar: komplocuların adlarını öğrenip, istemeden onlardan nefret etmek zorunda kalmamak için. [calmly] Aynı yerde ikinci bir anlatı da verir: mektupları imparatorun bir komutanı bulmuş ve imparator kızarsa yalnız ben ölürüm diyerek kendisi yakmış. [calmly] Hangisi doğru, bilmiyoruz. Bildiğimiz şu: mektuplar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor. [calmly] Aynı günlerde karısı da ölüyor. [calmly] Markus senatoya bir mektup yazıyor: isyana katılanlardan hiçbiri öldürülmesin. [calmly] Ve ekliyor: Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin. [calmly] Defterinin bir sayfası şöyle başlar: Sabah kendine söyle: bugün nankörle, kibirliyle, hainle karşılaşacağım. [calmly] Ve şöyle sürer: Hiçbirine kızamam, hiçbirinden nefret edemem.",
+  "metin": "[calmly] Kısa süre sonra bir haber geliyor. [calmly] Avidius Kasius yolda bir yüzbaşının saldırısına uğramış; bir başka subay işini bitirmiş. [calmly] Başını kesip Markus'a götürüyorlar. Markus bakmaya dayanamıyor; onlar daha yaklaşmadan, gömülmesini emrediyor. [calmly] Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı. [calmly] Sonra isyancılardan birinin sandıklarında bulunan bütün yazılar önüne getiriliyor. [calmly] Markus hiçbirini okumuyor. Hepsini yok ettiriyor. [calmly] Dio nedenini de yazar: adlarını öğrenirse, istemese de onlardan nefret edecekti. [calmly] Aynı yerde başka bir anlatı da var: yazıları Markus'un bir komutanı bulmuş ve ortadan kaldırmış. İmparator kızarsa, birçok kişi yerine yalnız kendisi ölecekti. [calmly] İki yüzyıl sonra yazan bir başka tarihçiye göre ise mektuplar mühürlü bir demet hâlinde geldi ve Markus onları mühürleri açılmadan yaktırdı. [calmly] Hangisi doğru, bilmiyoruz. Bildiğimiz şu: yazılar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor. [calmly] Aynı günlerde karısı ölüyor. Markus senatoya yazıyor: tek tesellisi şu olacak, isyana katılanlardan hiçbiri öldürülmesin. [calmly] Ve ekliyor: Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin. [calmly] Dio'ya göre Markus, isyancıdan söz ederken ona tek bir ad takıyordu: nankör. [calmly] Defterinde, bir okumaya göre o günlerden kalma bir sayfa var: Birini güvenilmez ya da nankör diye suçladığında, kendine dön. Ona güvenen sendin.",
   "onek": "s04",
-  "karakter": 1192
+  "karakter": 1389
  },
  {
   "ad": "Doğan güneş",
   "ids": [
    "F01",
    "F02",
-   "F02a",
-   "F02b",
    "F03",
    "F04",
    "F05",
    "F06",
    "F07",
    "F08",
-   "F09"
+   "F09",
+   "F10",
+   "F11"
   ],
-  "metin": "[calmly] Ertesi yıl Markus Atina'ya gidiyor. [calmly] Orada her bilim dalı için maaşlı hocalar atıyor. Kürsülerden biri, Aristoteles'in okulunun. [calmly] Roma'ya döndüğünde halka yıllardır uzakta olduğunu söylüyor. Kalabalık sekiz diye bağırıyor, elleriyle de sekizi gösteriyor. [calmly] Markus gülümsüyor, o da sekiz diyor; herkese o güne kadar görülmemiş bir bağış dağıtıyor. [calmly] Sonra yeniden Tuna'ya, savaşa dönüyor. Bu kez yanında on altı yaşındaki oğlu Kommodus var. [calmly] Mart yüz seksen. Ordugâhta Markus hastalanıyor. [calmly] Ölüm döşeğinde nöbetçi subay ondan o günün parolasını istiyor. [calmly] Markus diyor ki: Doğan güneşe git. Ben artık batıyorum. [calmly] Doğan güneş, on sekiz yaşındaki Kommodus'tu. [calmly] Babası kendine Sezarlaşma diye yazmıştı. Oğlu tahta çıkınca kendine Herkül adını verdi, Roma'yı kendi kolonisi ilan etti. [calmly] Dio, Markus'u anlattığı satırları şöyle bitirir: Tarihimiz artık altından bir krallıktan, demir ve pas krallığına iniyor.",
+  "metin": "[calmly] Ertesi yıl Markus Atina'ya gidiyor. [calmly] Orada felsefe okullarına ve hitabete yıllık maaşlı hocalar atıyor. Kürsülerden biri, Aristoteles'in okulu. [calmly] Roma'ya döndüğünde halka yıllardır uzakta olduğunu söylüyor. Kalabalık sekiz diye bağırıyor, elleriyle de gösteriyor: sekiz yıl, adam başı sekiz altın. [calmly] Markus gülümsüyor, o da sekiz diyor ve veriyor. [calmly] Sonra yeniden Tuna'ya, savaşa dönüyor. Bu kez yanında on altı yaşındaki oğlu Kommodus var. [calmly] Mart yüz seksen. Ordugâhta Markus hastalanıyor. [calmly] Ölüm döşeğinde nöbetçi subay ondan o günün parolasını istiyor. [calmly] Markus diyor ki: Doğan güneşe git. Ben artık batıyorum. [calmly] Doğan güneş, on sekiz yaşındaki Kommodus'tu. [calmly] Babası kendine Sezarlaşma diye yazmıştı. Oğlu on iki yıl hüküm sürdü; sonunda kendine Herkül adını verdi, Roma'yı kendi kolonisi ilan etti, ayların adlarını kendi unvanlarıyla değiştirdi. [calmly] Dio, Markus'u anlattığı satırları şöyle bitirir: Tarihimiz artık altından bir krallıktan, demir ve pas krallığına iniyor.",
   "onek": "s05",
-  "karakter": 889
+  "karakter": 955
  },
  {
   "ad": "Defterin yolculuğu",
@@ -121,10 +121,12 @@
    "G08",
    "G09",
    "G10",
-   "G11"
+   "G11",
+   "G12",
+   "G13"
   ],
-  "metin": "[calmly] Peki ya defter? [calmly] Onu yazdığı yıllarda kimse ondan söz etmiyor. İlk izleri yüzyıllar sonra çıkıyor. [calmly] Yaklaşık yedi yüz yıl sonra bir piskopos bir mektup yazıyor: elinde imparator Markus'un çok yararlı bir kitabı var; eskimiş, yenisini yazdırmış. [calmly] Bin beş yüz elli dokuzda Zürih'te bir bilgin kitabı ilk kez basıyor. Kitabın bir adı yok; ona bir ad veriyor: Kendine. [calmly] Kullandığı el yazması sonra kayboluyor. Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan el yazmasına dayanıyor. [calmly] Bugün Kendime Düşünceler, kitapçıların kişisel gelişim raflarında duruyor. [calmly] Bu defteri okurken akla hep bir sahne geliyor: okunmadan yok olan mektuplar. [calmly] Markus başkalarının mektuplarını okumayı reddetti. Biz onun kimseye açmadığı defterini okuyoruz. [calmly] Bir okumaya göre bu defter de bir mektuptu; yalnız alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz. [calmly] Kimse okumayacak sansan, kendine ne yazardın? Ve birinin mektupları elinde olsa, okumadan yakabilir miydin? [calmly] Serinin son bölümünde, Markus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
+  "metin": "[calmly] Peki ya defter? [calmly] Çağdaşı tarihçiler ondan hiç söz etmiyor. İlk izi neredeyse iki yüzyıl sonra, bir hatibin konuşmasında. [calmly] Sonra yüzyıllarca yine sessizlik. [calmly] Dokuz yüzlere doğru, Bizanslı bir kitap meraklısı bir dostuna mektup yazıyor. Elinde imparator Markus'un çok yararlı bir kitabının eski bir nüshası var; dağılmak üzere. [calmly] Yenisini yazdırmış; eskisini dostuna gönderiyor. [calmly] Bin beş yüz elli dokuzda Zürih'te kitap ilk kez basılıyor. Basımda kullanılan el yazması sonra kayboluyor. [calmly] Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan el yazmasına dayanıyor. [calmly] Ve bugün Kendime Düşünceler, kitapçılarda kişisel gelişim rafında duruyor. [calmly] Oysa Markus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et. [calmly] O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz. [calmly] Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz. [calmly] Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin? [calmly] Serinin son bölümünde, Markus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
   "onek": "s06",
-  "karakter": 1069
+  "karakter": 1174
  }
 ]
