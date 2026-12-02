@@ -123,6 +123,18 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 | 7 Dönüş | Platon'a dönüş: o gün yoktu. Atina'dan ayrılır (Megara). | S99–S106 | *Phaidon* 59b; Diogenes Laertios III.6 |
 | 8 Değişim (iksir) | Miras: Sokrates'in kendi elinden kalan tek yazı (hücre şiirleri) kayboldu; kalan, Platon'un yazdığı. Platon siyasetten vazgeçer, yazar: Akademi, diyaloglarda konuşan hep Sokrates. Geride kalanın tepkisi. David'in tablosu: 2.000 yıl sonra bir ressam, Platon'u olmadığı odaya koyar. Açık hüküm: Bildiğimiz Sokrates kim, Platon'un yasındaki adam mı? Son soru izleyiciye; bitiş ekranı Diyojen. | S107–S120 | *Yedinci Mektup* 325b–326b; David 1787 |
 
+
+### Senaryodaki karşılıklar (rev1, 3 Aralık; yukarıdaki S numaraları taslaktı)
+| Adım | Segmentler |
+|---|---|
+| Kanca (iki kapağın vaadi, kurye "ben" 1, D1 ve D2) | A01–A06 |
+| 1 Konfor + 2 İhtiyaç (soru soran adam, Platon, Otuzlar) | B01–B13 |
+| 3 Eşik (mahkeme; bedelin kaynağı C06, C10) | C01–C12 |
+| 4 Uyum (Delos, hücre şiirleri D5, Kriton) + 5 Ödül (yasalar, "kaçmadı": tepki 1, D1 cevap D18; çelişki D19) | D01–D19 |
+| 6 Bedel (son gün; kurye "ben" 2 E09; BEDEL E15; tepki 2 ve D4 cevap E23) | E01–E27 |
+| 7 Dönüş + 8 Değişim (Platon, D2 cevap F03; yazı; David; açık hüküm F19; Diyojen F20; son soru F21) | F01–F21 |
+- 98 segment, 1.150 kelime, ~9 dk (tahmin). Hikâye B01'de, ~0:35'te başlar.
+
 ### Merak döngüleri
 | # | Soru (cümle) | Cevap (olay, cümle) |
 |---|---|---|
