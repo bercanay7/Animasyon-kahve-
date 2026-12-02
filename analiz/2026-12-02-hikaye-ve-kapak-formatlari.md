@@ -114,3 +114,6 @@ Kayıt: `araclar/ADAYLAR.md`, 2 Aralık.
 Liste böylece baştan sona okundu (9 ve 12–14'ün yalnız başlıkları ekranda). Toplam: ~100 biçimden 19'u menüye uyarlandı, gerisi sunucu yüzü, para vaadi, liste ya da doygun palete dayanıyor. Bu turdan üç biçim girdi: **anlatı ve gerçek** (25), **yırtık yüzey** (33), **hangisi?** (30); buzdağı (26) kapak değil, yapı fikri olarak not edildi. Ayrıntı: `kanal/KAPAK_DERSLERI.md`.
 
 **Başkanın notu:** menü artık yeterince geniş. Daha fazla dış liste eklemek kararı kolaylaştırmaz, zorlaştırır. Sıradaki değer okumada değil denemede: Medusa'nın iki kapağı bu menüden iki farklı biçimle yapılır, rakip akış testinden geçer ve "Test ve karşılaştır" hangisinin tuttuğunu kanalın kendi verisiyle söyler. Medusa için en güçlü iki aday: **anlatı ve gerçek** (Ovidius'un Medusa'sı / Yerebatan'daki baş) ve **kırık simge** ya da **dönüşüm anı** (saç ↔ yılan).
+
+### Beşinci mesaj: eksik kalan 9 ve 12–14
+Liste artık eksiksiz. Yeni olan yalnız 13 "sıradan nesne, büyük sayı"; Lale ve Çernobil B'de zaten kullandığımız uyumsuzluğun adı. Menüde toplam 20 uyarlama.
