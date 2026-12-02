@@ -7,7 +7,7 @@ description: YouTube animasyon yönetmenliği — hook, senaryo, storyboard, sho
 (Kendi yazımız; dış repodan kopya yok.)
 
 ## 1. Kısa brief (yazmadan başlama)
-Kim izliyor · tek cümlelik vaat · süre · format (16:9 / Shorts 9:16) · bitişte izleyici ne yapsın (abone/ziyaret/rezervasyon) · ton.
+Kim izliyor · tek cümlelik vaat · paylaşım cümlesi (izleyicinin arkadaşına söyleyeceği tek cümle; hüzün değil hayret ya da huzursuzluk taşır) · duygu eğrisi (yükseliş, trajedi, çukurdaki adam, İkaros, Külkedisi, Oidipus; kayıt için) · süre · format (16:9 / Shorts 9:16) · bitişte izleyici ne yapsın (abone/ziyaret/rezervasyon) · ton.
 
 ## 2. Hook (ilk 5 sn)
 İlk karede boş ekran yok. Üç hook tipi: **merak** (cevapsız soru), **sonuç önden** (finali göster), **çatışma** (sorun/abartılı durum). Giriş logosu/uzun selam yok. İlk 30 sn'de ilk "ödül" (şaşırtma/gülme).
@@ -58,7 +58,7 @@ Düzey **A** = YouTube resmi yardım sayfası · **B** = kanalın kendi verisi (
 Vaat edilmeyen şeyi başlık/kapakta gösterme · selam/uzun intro ile açma · en iyi anı sona gömme · art arda iki videoda aynı başlık kalıbı (CLAUDE.md) · tek metriğe (yalnız TO ya da yalnız izlenme süresi) bakma · benzer kapak varyantı test etme · ücretli analiz/zamanlama servislerini (DataForSEO, Buffer vb.) ekleme.
 
 ## Yayın sonrası not şablonu (48. saat / 7. gün)
-Gösterim · TO · ort. izleme (%) · 0:30'da kalan % · trafik payı (Göz at/Önerilen/Kanal) · tutma grafiğinde ilk düşüş saniyesi · spike'lar ("sevildi" / "anlaşılmadı" diye etiketle) · ders → CLAUDE.md "Ölçütler"e işle.
+Gösterim · TO · ort. izleme (%) · paylaşım sayısı · 0:30'da kalan % · trafik payı (Göz at/Önerilen/Kanal) · tutma grafiğinde ilk düşüş saniyesi · spike'lar ("sevildi" / "anlaşılmadı" diye etiketle) · ders → CLAUDE.md "Ölçütler"e işle.
 
 Kaynaklar (yardım sayfaları, erişim 2026-11-11, 3–6 ayda yenile): support.google.com/youtube/answer/9314415 (retention), /13861714 (Test ve Karşılaştır), /2801973 (spam/aldatıcı politikalar), /10059070 (Shorts). Repo fikirleri (claude-youtube MIT, claude-gtm-plugin MIT) yalnız paraphrase; kurulmadı; ücretli bağlantıları (DataForSEO/Gemini/Buffer) alınmadı.
 
@@ -87,6 +87,7 @@ Her bölümün ve cümle geçişinin kontrolü. "…ve sonra… ve sonra…" ile
 - **Durdur, tut, hissettir, bitir (C; Tuan Le, 2 Aralık; `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`):** kanalın kurallarının çoğunu başka yoldan doğruluyor. Bizden üç kontrol çıktı:
   - *Durdurma üçlüsü:* kapak taslağının yanında tanıdık ne, beklenmedik ne, benimle ilgili ne? Biri boşsa kapak zayıf.
   - *İlk kare testi:* yazısız ilk kare dört soruyu cevaplıyor mu: nerede, kim, ton ne, neye bakmalı? Neye bakmalı = kapaktaki nesne. Yetki işaretimiz kişi değil kanıttır (tarih, yer, belge).
+  - *Yeni bilgi sorusu:* kurgu özetinde her plan için "bu plan bir öncekinin vermediği neyi veriyor?" Cevabı yoksa kesme adayı. (İlke alındı; TikTok'un birkaç saniyelik klip temposu alınmadı.)
   - *Gözü kapalı sorusu:* senaryo okumasında her cümle için "gözümün önünde ne var?" Cevap yoksa soyut; tempo aracının M işaretiyle karşılaştır.
 - **Çözülmeyen kalıp riski:** art arda videolarda aynı iskelet ve aynı başlık kalıbı ("NEDEN…?") izleyiciyi ve "şablon seri" riskini besler; kalıbı koru, süsünü değiştir.
 

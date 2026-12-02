@@ -204,7 +204,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Türkçe çeviriler çoğunlukla telifli:** uzun pasajlar kamu malı özgün metinden ya da kamu malı çeviriden kendi Türkçemizle verilir; birkaç dizelik alıntı modern çeviriden künyeyle verilebilir.
 
 ## Kapak kuralları
-Ayrıntı ve kompozisyon menüsü (2 Aralık: 1of10 biçimlerinden dokuz uyarlama): `kanal/KAPAK_DERSLERI.md`.
+Ayrıntı ve kompozisyon menüsü (2 Aralık: "100 kapak biçimi" listesinden dokuz uyarlama): `kanal/KAPAK_DERSLERI.md`.
 - **Kapak sistemi (kullanıcının isteği, 27 Kasım):** `kanal/KAPAK_SISTEMI.md`. Yazı solda ve üstte, figür sağda. Bebas fildişi, tek vurgu kelimesi; vurgu rengi görüntüdeki tek renkli nesneyle aynı. Yazı bir çelişki söyler, cevabı saklar. Rozet ya da çerçeve eklenmez.
 - **Odak:** tek odak, karenin en parlak noktası orası. İkinci bir beyaz leke odağı böler.
 - **Figür:** en iyi sonuç filmin ilk karesiyle aynı figür + tek vurgu rengi.

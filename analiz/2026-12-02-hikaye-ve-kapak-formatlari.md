@@ -1,8 +1,8 @@
-# İki dış kaynak: Tuan Le'nin hikâye yazısı ve 1of10'un kapak biçimleri (2 Aralık 2026)
+# İki dış kaynak: Tuan Le'nin hikâye yazısı ve "100 kapak biçimi" listesi (2 Aralık 2026)
 
 Kullanıcı getirdi: "bunlar işimize yarar, kendimize entegre edelim."
-- **Tuan Le, "A Masterclass On The Addictive Storytelling"** (X yazısı, ekran görüntüleri). Yazar markalar için TikTok kurgusu yapıyor (4 milyar görüntüleme iddiası). Görüntülerde yazının dört adımı var: Durdur, Tut, Hissettir, Bitir. Beşinci adım ekranda yok; tahminle doldurulmadı.
-- **1of10 kapak biçimleri 49–100** (aynı kaynaktan bir liste; 1–48 gelmedi). Sunucunun "1of10 MCP" önerisi ücretli bir hizmet; eklenmedi (yönetmenlik becerisi: ücretli analiz servisleri eklenmez).
+- **Tuan Le, "A Masterclass On The Addictive Storytelling"** (X yazısı, ekran görüntüleri). Yazar markalar için TikTok kurgusu yapıyor (4 milyar görüntüleme iddiası). Beş adım: Durdur, Tut, Hissettir, Bitir, Gönder. İlk dört adım birinci mesajla, Bitir'in ayrıntısı ve Gönder ikinci mesajla geldi (aşağıda "Yazının geri kalanı").
+- **"100 Thumbnail Formats", Richard (@Richard_YTS, 9 Kasım; 1of10'da çalışıyor, Kallaway kapağını onlar yapmış).** Önce 49–100, sonra 1–8 geldi; 9–48 gelmedi. Yazar "şu an en iyi performans gösteren" diyor ama ölçüt vermiyor: kanal ortalamasının katı (2,6x, 13,4x gibi rozetler) görsellerde var, yöntem yok. Sunucunun "1of10 MCP" önerisi ücretli bir hizmet; eklenmedi (yönetmenlik becerisi: ücretli analiz servisleri eklenmez).
 
 **Katman (CLAUDE.md, 28 Kasım):** ikisi de dış kaynak; kanalın verisiyle doğrulanmadı. Buradan kural çıkmaz. Uyanlar öneri ve menü olarak işlendi; ikisi sınanabilir tahmin olarak `analiz/tahminler.md`'ye yazıldı.
 
@@ -26,10 +26,10 @@ Kullanıcı getirdi: "bunlar işimize yarar, kendimize entegre edelim."
 
 **Sonuç:** yazı kanalın veriden çıkardığı kuralların çoğunu başka yoldan doğruluyor. Yeni olan üç küçük kontrol ve bir araç.
 
-## 1of10 kapak biçimleri: süzgeç
+## Kapak biçimleri: süzgeç
 Süzgeç: kapak sistemi (yazı solda ve üstte, figür sağda, Bebas fildişi, tek vurgu rengi, rozet ve çerçeve yok), sunucu yok (kanalın yüzü yok), kodla çizimin güçlü yanı (siluet, ışık, dönüşüm) ve zayıf yanı (yüz, el), telif ve 5816.
 
-**Kanala uyanlar** (menüye işlendi: `kanal/KAPAK_DERSLERI.md`, "1of10 biçimlerinden uyarlananlar"):
+**Kanala uyanlar** (menüye işlendi: `kanal/KAPAK_DERSLERI.md`, "\"100 kapak biçimi\" listesinden uyarlananlar"):
 | 1of10 | Bizim adı | Neden uyuyor | Örnek |
 |---|---|---|---|
 | 54 Kurucu + simge ürün | **Kişi + büyütülmüş nesne** | Zaten yapıyoruz ("tanınan dönem nesnesi"): Mary'nin madalyası, Lale'nin terazisi, Çernobil'in bardağı. Artık adı var | Midas + altın elma |
@@ -50,12 +50,24 @@ Süzgeç: kapak sistemi (yazı solda ve üstte, figür sağda, Bebas fildişi, t
 - **72 Neon yazı, 91 altı kol:** doygun ve karikatür palet kapak sisteminin kural 4'üne aykırı.
 - **95–96 Pano ve uçuşan liste, 100 vitrin:** liste videosu ya da mekân tanıtımı yapmıyoruz.
 
+## Yazının geri kalanı: Bitir'in ayrıntısı ve Gönder (ikinci mesaj)
+| Ne diyor | Bizde zaten | Karar |
+|---|---|---|
+| **"Ama" ve "bu yüzden"** (South Park yaratıcıları): her vuruş bir sonrakine "ama" ya da "bu yüzden" ile bağlanır, "ve sonra" ile değil | Yönetmenlik becerisinde ABT ("Ve… Ama… Bu yüzden…") ve taslak kontrol listesinde "her bölümde AMA + BU YÜZDEN" | Doğrulama; değişiklik yok |
+| **Yeni bilgi vermeyen kare kesilir;** 2,2 milyonluk videoda her klip birkaç saniye | "Donuk plan yok"; 5 sn'yi aşan eylemsiz aralıklar listelenir | İlke alındı, tempo alınmadı. Birkaç saniyelik klip TikTok ölçüsü; bizim uzun ve sakin videolarımız TV'de daha çok izleniyor (Mary Stuart TV %32). Kurgu özetine bir soru eklendi: "bu plan bir önceki planın vermediği neyi veriyor?" Cevabı olmayan plan kesme adayıdır |
+| **Altı duygu eğrisi** (Vonnegut'un fikri; Vermont Üniversitesi, 1.327 hikâye, Reagan ve ark. 2016, *EPJ Data Science*): yükseliş, trajedi, çukurdaki adam (düş, kalk), İkaros (çık, düş), Külkedisi (çık, düş, çık), Oidipus (düş, çık, düş). İndirme verisinde İkaros, Oidipus ve çukurdaki adam öne çıkıyor | Yok. İskeleti seçiyoruz (Harmon, Kahramanın Yolculuğu) ama duygunun yönünü yazmıyoruz | **Alındı, kayıt olarak.** `uretim_plani.md`'nin iskelet bölümüne eğrinin adı yazılır. Çalışma kitap indirmesini ölçtü, video izlemesini değil; kural olmaz. Birkaç video sonra eğri tipi ortalama izleme yüzdesiyle yan yana konur. Gözlem (ölçüm değil): kanalın bedel imzası doğal olarak İkaros ve Oidipus eğrisini, okuyucunun dönüşü ("Sisifos'u mutlu düşünmek") çukurdaki adam eğrisini verir |
+| **Gönder: sosyal sermaye** (Jonah Berger): insan beğendiğini değil, kendini iyi gösterenini paylaşır. Paylaşan arkadaşına ne diyecek? Hikâye tek cümlede yeniden anlatılabilmeli | Yönetmenlik becerisinde "tek cümlelik vaat" (yapımcının cümlesi); "dış paylaşım" `analiz/2026-11-22-genel-karsilastirma.md`'de bir kaldıraç olarak geçiyor ama ölçülmüyor | **Alındı:** `uretim_plani.md`'ye bir **paylaşım cümlesi** yazılır: izleyicinin arkadaşına söyleyeceği cümle ("Çernobil'den sonra bakan kameraların önünde çay içmiş, biliyor musun?"). Vaatten farkı: izleyicinin ağzından ve videoyu izlemeden anlaşılır. Aynı cümle sabit yorumun, topluluk gönderisinin ve Shorts'un ilk satırına aday olur. 48. saat notuna **paylaşım sayısı** eklendi (Studio: Etkileşim) |
+| **Yüksek enerjili duygu paylaşılır** (Berger ve Milkman 2012, *Journal of Marketing Research*, ~7.000 New York Times yazısı): hayret, öfke, kaygı paylaşılır; hüzün daha az | Bakış ilke 4: son cümle izleyiciye rahatsız bir soru bırakır | **Not olarak:** kanalın doğal tonu hüzne yakın (bedel anı). Bedel anı değişmez; ama paylaşım cümlesinin taşıdığı duygu hüzün değil hayret ya da huzursuzluk olmalı ("bunu bilmiyordum" ya da "ben olsam?"). Haber yazısı verisi; animasyonlu anlatıma aktarımı sınanmadı |
+
+**Kapak biçimleri 1–8** ("sonucu göster": gelir panosu, para duvarı, "too-good ratio", ayakları masada, omuz üstünden kanıt): hepsi sunucu yüzü ve para vaadi üstüne kurulu; para/yan gelir kitlesi için. Alınan tek şey zaten bizde: **iki sayının çarpıcı oranı** (5: gelir + haftalık saat) Lale'nin "bir soğan = bir ev" karşıtlığıdır. **Omuz üstünden kanıt** (7) "kuryenin eli" biçimine eklendi: kuryenin omzunun üstünden okunan belge.
+
 ## Uygulama
 1. **Durdurma üçlüsü** (paketleme taslağı, `uretim_plani.md`): her kapak taslağının yanına bir satır yazılır: tanıdık ne (ad ya da nesne), beklenmedik ne (çelişki), benimle ilgili ne (başlığın sorusu). Biri boşsa kapak zayıftır. Ayrı bir kural değil; talep kontrolünün (a) ve (b) maddeleri ile kapak sistemi kural 5'i tek satırda birleştirir.
 2. **İlk kare testi** (kurgu özetinde, render'dan önce): filmin ilk karesi yazısız bakıldığında dört soruyu cevaplıyor mu: nerede, kim, ton ne, neye bakmalıyım? "Neye bakmalıyım"ın cevabı kapaktaki nesne olmalı (ilk 5 saniye kuralının görüntüdeki karşılığı).
 3. **Gözü kapalı sorusu** (seslendirmeden önce senaryo okumasında): her cümle için "bu cümlede gözümün önünde ne var?" Cevap yoksa cümle soyuttur; tempo aracının M işaretiyle karşılaştırılır.
 4. **Rakip akış testi** (yeni araç, `araclar/kapak/rakip_akis.py`): kapak, aynı aramadaki gerçek kapakların arasında gösterilir ve ölçülür (parlaklık, kontrast, doygunluk, baskın ton, en yakın rakibe renk uzaklığı, rakip başlıklar). Test setindeki akış taklidi kapağı boş kutuların yanına koyuyordu; "etraftakilere benzememek" ancak onların yanında görülür. Rakip kapaklar yerel karşılaştırma içindir; çıktı depoya girmez.
-5. **Kapak menüsü:** yukarıdaki dokuz biçim `kanal/KAPAK_DERSLERI.md`'ye işlendi. Mit serisinde (Medusa'dan başlayarak) iki kapaktan biri bu menüden seçilir ve kapak kaydına biçimin adı yazılır; birkaç video sonra hangi biçimin tuttuğu kanalın kendi verisiyle görülür.
+5. **Duygu eğrisi ve paylaşım cümlesi** (paketleme taslağı ve iskelet): `uretim_plani.md`'ye eğrinin adı ve izleyicinin ağzından tek paylaşım cümlesi yazılır. 48. saat notuna paylaşım sayısı eklenir.
+6. **Kapak menüsü:** yukarıdaki dokuz biçim `kanal/KAPAK_DERSLERI.md`'ye işlendi. Mit serisinde (Medusa'dan başlayarak) iki kapaktan biri bu menüden seçilir ve kapak kaydına biçimin adı yazılır; birkaç video sonra hangi biçimin tuttuğu kanalın kendi verisiyle görülür.
 
 ## İlk ölçüm: rakip akış testi, Çernobil ve Stanford (2 Aralık)
 Araç yayına girmemiş iki videonun kapaklarında denendi (`"çernobil"` ve `"stanford hapishane deneyi"` aramaları, ilk 8 sonuç).
