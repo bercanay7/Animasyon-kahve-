@@ -7,7 +7,18 @@ Yayın: 26 Aralık 2026 Cuma, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrat
 > "Kriton'un bakış açısı güzel ama izleyici çok da bilmeyebilir, o yüzden Platon'u kullanabiliriz. Bedel burada benim için ölüm tabii ki, ama ne için? Diğer videolarımda anlattığım gibi, nasıl ki Sisifos mutluydu, Milton'ın Şeytanı cennette köle olacağına cehennemde kral olurum diyordu, Sokrates'te özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
 > Rahatsız eden: **geride kalanlar**.
 
-### Başkanın zenginleştirmesi ve sınaması
+### Kullanıcının düzeltmesi (3 Aralık, ikinci mesaj)
+> "Böyle adamlar için geride bıraktığını düşündüğü şey ailesi değil. Ondan belki de vazgeçmedi: bıraktığını düşündüğü şey düşünsel bir miras, ve aynen öyle de oldu."
+
+**Okumanın son hâli (bu dosyada bundan sonrası buna göre):** Sokrates'in geride bıraktığı şey ailesi değil, bir düşünce mirası. Bedel ölüm; karşılığı miras. Miras gerçekten kaldı. Ama tuhaf bir yoldan: **Sokrates tek bir kitap yazmadı.** Bütün mirası, o gün odada bile olmayan bir öğrencinin eline kaldı. Aile hikâyeden çıkmaz (*Phaidon* 116b: son saatte çocuklarıyla ve ailesinin kadınlarıyla konuşur, isteklerini söyler; ailesinden vazgeçmez). Ama bedelin merkezinde de durmaz: bir sahne, bir cümle.
+
+**Başkanın sınaması:**
+- **Olgular tutuyor ve okumayı keskinleştiriyor.** Sokrates hiçbir eser yazmadı; onu Platon'un ve Ksenophon'un yazdıklarından tanıyoruz. Hücrede, hayatında ilk kez, Ezop masallarını şiire çevirdi ve Apollon'a bir ilahi yazdı (*Phaidon* 60c–61b; tekrar eden bir rüya ona "müzik yap" diyordu). İkisi de kayboldu. Yani düşünce mirası bırakan adamın kendi elinden kalan tek yazı yok olmuş. Bu sahne bir olay ve "miras" fikrini somut yapıyor.
+- **Labirent:** yazıya güvenmeyen Sokrates'i (*Phaidros* 274c–277a: yazı kendini savunamaz, hep aynı şeyi söyler) bize yazarak taşıyan Platon. Yazıya karşı sözleri bile yazıyla bize ulaştı. Bölümler birbirini aynalar, cümleler sade kalır.
+- **"Aynen öyle de oldu": olay kapanır, hüküm açık kalır.** Miras kaldı, bu olgu. Ama elimizdeki Sokrates ne kadar Sokrates, ne kadar Platon? Ksenophon'un Sokrates'i başka bir adam (Sokratik sorun). Olay kapanır: düşünce 2.400 yıl yaşadı. Hüküm açık: yaşayan kimin düşüncesi?
+- **İzleyicinin sorusu:** Sen geride ne bırakmak istiyorsun, ve onu kim taşıyacak?
+
+### Başkanın zenginleştirmesi ve sınaması (ilk mesaja)
 - **Göz Platon'da: tutuyor ve kaynakta bir sahnesi var.** Platon mahkemede vardı (*Savunma* 34a, 38b: adını kendisi yazıyor, 30 mina kefil olanlar arasında). Ölüm günü yoktu: *Phaidon* 59b, "Platon hastaydı sanırım." Platon diyaloglarında kendi adını yalnız bu üç yerde anar. Yani hikâyeyi anlatan adam kendini en önemli günden **kendi eliyle siliyor**. Okuyucu sahnesi bu satırın kendisi.
 - **Bedel "hür düşünce için ölüm": kaynakla tutuyor.** *Savunma* 29c–d: "Felsefeyi bırakırsan seni salarız" denirse, "nefes aldıkça felsefeden vazgeçmem." 37e–38a: sürgüne gidip susmayı reddeder; "sorgulanmamış hayat yaşanmaya değmez." Burası kullanıcının cümlesinin kaynaktaki karşılığı.
 - **Sınama 1, okumanın içindeki çelişki (hükmün açık kalacağı yer):** Sokrates düşüncesi için şehre boyun eğmiyor; ama *Kriton*'da şehrin yasasına boyun eğip kaçmıyor (yasalar kapıyı çalıp onu sorguya çeker, 50a–54d). Düşünceden vazgeçmeyen adam, onu öldüren hükme itaat ediyor. Bu özgürlük mü, itaat mi? Video olayı kapatır, bu hükmü izleyiciye bırakır.
@@ -42,7 +53,7 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 
 | # | Başlık | Kar. | H | N | Y | K | B | Not |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **Sokrates Susmadı. Bedelini Kim Ödedi?** | 37 | ✓ | ✓ | ✓ | ✓ | ✓ | **seçilen** |
+| 1 | **Sokrates Susmadı. Bedelini Kim Ödedi?** | 37 | ✓ | ✓ | ✓ | ✓ | ✓ | ilk seçim (aile okuması; düzeltmeden sonra bırakıldı) |
 | 2 | Sokrates: Susmak mı, Ölmek mi? | 30 | ✓ | ✓ | ~ | ✓ | ✓ | Stanford'la aynı kalıp (iki nokta + soru); Frankenstein'ın "…mı, …mu?"su da yakın |
 | 3 | Sokrates Neden Kaçmadı? | 23 | ✗ | ✓ | ✗ | ✓ | ✓ | doygun soru (yeniler 379) |
 | 4 | Sokrates'in Ölümünü Anlatan Orada Yoktu | 40 | ✗ | ✓ | ✓ | ✓ | ~ | kapak B'nin işi; başlıkta tekrar olur |
@@ -55,17 +66,21 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 | 11 | Sokrates'in Bedelini Ödeyenler | 30 | ~ | ✓ | ✓ | ✓ | ✓ | soru değil |
 | 12 | Düşüncen İçin Ölür müydün? Sokrates | 35 | ✓ | ✓ | ✗ | ✗ | ✓ | kapı arkada |
 
-**Seçilen: "Sokrates Susmadı. Bedelini Kim Ödedi?"** (37)
-- Kullanıcının okumasını iki cümleye taşıyor: "susmadı" = hür düşünce (*Savunma* 37e–38a, susarak sürgünü reddeder), "kim ödedi" = geride kalanlar.
-- İzleyiciye sorduğu: kendi doğrularının bedelini çevrendekiler mi öder? Cevap yarı tahmin edilir (Sokrates, ailesi) ama asıl cevap (orada bile olmayan Platon, ömrü boyunca) ele verilmez.
-- Doğruluk: "susmadı" olgu (*Savunma* 29d, 37e–38a). "Bedel" seri sorusuyla aynı kelime.
+**İlk seçim:** "Sokrates Susmadı. Bedelini Kim Ödedi?" (37). Aile okumasına dayanıyordu; kullanıcının düzeltmesinden sonra değişti.
+
+**Seçilen (3 Aralık, düzeltmeden sonra): "Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?"** (42)
+- Okumanın iki yarısı: "hiç kitap yazmadı" olgu ve beklenmedik (çoğu izleyici Sokrates'in kitabı olduğunu sanıyor); "geriye ne kaldı" miras.
+- İzleyiciye sorduğu: senden geriye ne kalacak? Cevabı yarı tahmin edilir ("düşünceleri"), ama yol (odada olmayan öğrenci) ele verilmez.
+- Doğruluk: "kitap" kelimesi bilerek: hücrede yazdığı şiirler var (*Phaidon* 60d), "hiç yazmadı" yanlış olurdu.
+- Kalıp: Stanford'un "iki nokta + …mıydın"ından ayrı; Narkissos'un kapağındaki "olgu. karşı olgu." ritmi başlıkta ilk kez.
+- Ek adaylar: 13 "Sokrates Hiç Kitap Yazmadı. Onu Kim Yaşattı?" (40; cevabı fazla ele veriyor), 14 "Sokrates'in Tek Satırı Yok. Nasıl Unutulmadı?" (43; "tek satırı yok" hücre şiirleriyle çelişir).
 
 ## 4. Kapak taslakları (kapak sistemi: yazı sol üst, figür sağda, Bebas fildişi, tek vurgu)
-### Kapak A: "KAÇABİLİRDİ. KALDI." · biçim: **kişi + büyütülmüş nesne** (menü)
+### Kapak A: "KAÇABİLİRDİ. KAÇMADI." (ilk yazımı "KALDI."; başlık "kaldı" dediği için değişti) · biçim: **kişi + büyütülmüş nesne** (menü)
 - Görüntü: sağda Sokrates ¾ koyu siluet, oturuyor; elinde büyütülmüş kylix (kâse), karenin en parlak ve tek renkli noktası. Arkada hücrenin kapı aralığı karanlık (kapı açık çizilmez: kaynak açık kapı demiyor; Kriton gardiyanla tanışıklığı sayesinde içeride, *Kriton* 43a).
 - Vurgu kelimesi: **KALDI.** kâsenin rengi (vazo motorunun pişmiş toprak turuncusu ya da kâsenin içindeki koyu). Karar K3'te üslupla.
-- Durdurma üçlüsü: **tanıdık** Sokrates + kâse (baldıran kanonik imgesi) · **beklenmedik** "kaçabilirdi" (çoğu izleyici kaçışın mümkün olduğunu bilmiyor) · **benimle ilgili** başlık: bedelini kim ödedi?
-- Başlıkla tekrar yok (kaç-, kal- başlıkta geçmiyor). Kapak olayı söyler, başlık bedeli sorar.
+- Durdurma üçlüsü: **tanıdık** Sokrates + kâse (baldıran kanonik imgesi) · **beklenmedik** "kaçabilirdi" (çoğu izleyici kaçışın mümkün olduğunu bilmiyor) · **benimle ilgili** başlık: geriye ne kaldı?
+- Başlıkla tekrar yok. Kapak bedeli söyler (kaldı), başlık karşılığını sorar (geriye ne kaldı). "KALDI" ile "kaldı" aynı kökü bilerek iki anlamda kullanır: Sokrates kaldı, geriye bir şey kaldı. **Eleme sorusu:** kapak yazısı başlıkta var mı? Kelime düzeyinde evet (kal-). Ya kapak "KAÇABİLİRDİ. KAÇMADI." olur ya da tekrar bilerek tutulur; karar kapak testinde, K4'ten önce. Başkanın tercihi: "KAÇMADI." (kural uygulanır, sapmaya gerek yok).
 - Vaat ilk 5 saniyede: kanca "Kaçabilirdi. Para hazırdı, arkadaşlar hazırdı. Kaldı." ve kâse.
 - Hassasiyet: kâse ayrıntısız; içilen an değil elde tutulan nesne. Kendine zarar özendirmesi okunmaz; yine de rakip akışta ve tam boyda bakılır.
 - Not: "ANLADI. YİNE DE GİDEMEDİ." (Narkissos, %61) ile aynı ritim ailesi (eylem + karşı eylem); art arda değil.
@@ -102,11 +117,11 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 | 1 Konfor | Genç Platon (~28), soylu aile, siyasete girmeye niyetli. Agorada soru soran, ayakkabısız yaşlı adam. | S08–S16 | *Yedinci Mektup* 324b (atfedilen) |
 | 2 İhtiyaç | Sokrates'in yöntemi sahne olarak (bir sorgu; delfi kâhininin "kimse ondan bilge değil" cevabı ve Sokrates'in bunu sınaması) | S17–S27 | *Savunma* 21a–23b |
 | 3 Eşik | Suçlama ve mahkeme: 501 jüri, oylar; Platon salonda. "Susarsan bırakırız": "nefes aldıkça vazgeçmem." Ceza önerisi: sürgün ve susmayı reddeder. Platon 30 mina kefil. | S28–S45 | *Savunma* 29c–d, 34a, 36a, 37e–38b |
-| 4 Uyum | Delos gemisi: 30 gün infaz yok. Hücre, ziyaretler. Şafakta Kriton: para, Tesalya, plan. | S46–S58 | *Phaidon* 58a–c; *Kriton* 43a–46a |
+| 4 Uyum | Delos gemisi: 30 gün infaz yok. Hücre, ziyaretler; hayatında ilk kez yazar: Ezop'u şiire çevirir (*Phaidon* 60c–61b; D5 açılır). Şafakta Kriton: para, Tesalya, plan. | S46–S58 | *Phaidon* 58a–c; *Kriton* 43a–46a |
 | 5 Ödül (Sokrates'in kazancı) | Yasalar kapıyı çalar: Sokrates kaçmamanın gerekçesini kurar. "Kaçmam." **Tepki cümlesi 1.** | S59–S72 | *Kriton* 50a–54e |
 | 6 Bedel | Son gün: Ksanthippe ve çocuklar gönderilir; gün boyu konuşma; çocuklar yine gelir; güneş tepelere; gardiyan ağlayarak gelir; kâse, yürüyüş, uyuşma, örtü, son söz. Dram ölçüsü: 117a–118a'nın kendi ayrıntısıyla, gerçekçi yakın plan yok. **Bedel cümlesi** (kâse gelir) ve **tepki cümlesi 2** (son söz). Kurye'nin ikinci "ben"i burada. | S73–S98 | *Phaidon* 59e–60a, 116a–118a |
 | 7 Dönüş | Platon'a dönüş: o gün yoktu. Atina'dan ayrılır (Megara). | S99–S106 | *Phaidon* 59b; Diogenes Laertios III.6 |
-| 8 Değişim (iksir) | Platon siyasetten vazgeçer, yazar: Akademi, diyaloglarda konuşan hep Sokrates. Geride kalanın tepkisi. David'in tablosu: 2.000 yıl sonra bir ressam, Platon'u olmadığı odaya koyar. Açık hüküm: Bildiğimiz Sokrates kim, Platon'un yasındaki adam mı? Son soru izleyiciye; bitiş ekranı Diyojen. | S107–S120 | *Yedinci Mektup* 325b–326b; David 1787 |
+| 8 Değişim (iksir) | Miras: Sokrates'in kendi elinden kalan tek yazı (hücre şiirleri) kayboldu; kalan, Platon'un yazdığı. Platon siyasetten vazgeçer, yazar: Akademi, diyaloglarda konuşan hep Sokrates. Geride kalanın tepkisi. David'in tablosu: 2.000 yıl sonra bir ressam, Platon'u olmadığı odaya koyar. Açık hüküm: Bildiğimiz Sokrates kim, Platon'un yasındaki adam mı? Son soru izleyiciye; bitiş ekranı Diyojen. | S107–S120 | *Yedinci Mektup* 325b–326b; David 1787 |
 
 ### Merak döngüleri
 | # | Soru (cümle) | Cevap (olay, cümle) |
@@ -114,6 +129,7 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 | D1 | Neden kaçmadı? (S03) | Yasaların kapıyı çaldığı sahne, "kaçmam" (S59–S72) ve kâse (S90) |
 | D2 | Bu ölümü anlatan neden orada değildi? (S05) | *Phaidon* 59b satırı (S99–S101). Neden: kaynak söylemiyor, açık kalan hükmün yarısı |
 | D3 | Platon'u bekleyen ne? (S16 "siyasete girecekti") | Siyaseti bırakıp yazması (S107–S112) |
+| D5 | Hiç yazmayan adam hücrede ne yazdı, nereye gitti? (S50) | Şiirler kayboldu; kalan Platon'un yazdıkları (S107–S110) |
 | D4 | Son sözü ne oldu? (S73, son bölümün açılış sorusu) | "Kriton, Asklepios'a bir horoz borçluyuz…" (S96): dünyadaki son cümlesi bir borç. Seri sorusuyla ("neye mal olur") yankı |
 - Bölüm başlarına küçük sorular: Mahkeme ("Bir soru adamı nasıl mahkemeye çıkar?"), Hücre ("30 gün neden?"), Son gün ("Son sözü ne?"), Platon ("Hikâyeyi kim yazdı?").
 
@@ -121,14 +137,15 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 - **Bedel (Sokrates):** gardiyan kâseyi getirir, 117a–b.
 - **Tepki (Sokrates):** 1) Kriton'a "kaçmam" (*Kriton* 54d–e); 2) son söz, borç (118a).
 - **Bedel (geride kalan):** Ksanthippe'nin feryadı (60a), Apollodoros (117d), Platon'un yokluğu (59b).
-- **Tepki (Platon):** siyaseti bırakır, 50 yıl boyunca ölüyü konuşturur.
+- **Tepki (Platon):** siyaseti bırakır, 50 yıl boyunca ölüyü konuşturur. Miras böyle kalır.
+- Aile: bedelin merkezi değil (kullanıcının düzeltmesi). Ksanthippe'nin feryadı (60a) ve son saatte çocuklarla konuşma (116b) birer sahne; Sokrates ailesinden vazgeçmiyor.
 
 ### Duygu eğrisi
 - Sokrates hattı: **Oidipus** (düş: mahkûmiyet · çık: kaçış imkânı, son günün huzuru · düş: kâse).
 - Platon hattı kapanışta **çukurdaki adam** (kayıp → yazı). Film bütünüyle Oidipus, son bölüm çıkışla biter ama hüküm açık.
 
 ### Paylaşım cümlesi
-"Sokrates'in ölümünü anlatan Platon o gün orada değilmiş; kendi kitabında 'Platon hastaydı sanırım' diye yazmış." (Duygu: hayret.)
+"Sokrates hiç kitap yazmamış; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazmış." (Hayret.) Önceki aday: "Sokrates'in ölümünü anlatan Platon o gün orada değilmiş; kendi kitabında 'Platon hastaydı sanırım' diye yazmış." (Duygu: hayret.)
 
 ### Ölçüye uygunluk
 - Kanca-hikâye köprüsü sıfır cümle; hikâye ~0:30'da Atina'da başlar.
@@ -136,8 +153,17 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 - Sadelik: her bölümün tek mekânı (agora, mahkeme, hücre, hücre-son gün, Akademi).
 - Kişi sayısı: Sokrates, Platon, Kriton, Ksanthippe, gardiyan (adsız). Meletos tek cümle. Phaidon ve Apollodoros adı verilmeden "bir öğrenci" olabilir (yeni ad kuralı).
 
-## 6. Üslup (K3'te karar)
-Varsayılan vazo motoru (`sisifos/lib`, `prometheus`): Sisifos'la bağ. David'in tablosu gerçek görsel arası (okuyucu sahnesi ve kapak B). İlk kare testi: kâse (kapak A'nın nesnesi) ilk karede.
+## 6. Üslup (öneri; K3'te karar. Kullanıcı: "vazo demiştik ama önerilere açığız")
+Üç aday tartıldı:
+1. **Vazo, ama dönemin kendi vazosu (öneri).** `sisifos/lib` üç kayıt taşıyor: siyah figür, kırmızı figür, beyaz zemin.
+   - Sokrates'in Atina'sı **kırmızı figürlü** vazonun çağı (MÖ 5. yüzyıl): hikâye boyunca kırmızı figür.
+   - Ölümden sonrası ve Platon bölümü **beyaz zeminli lekythos**: Atina'nın mezara bırakılan yağ kabı, üstünde yas sahneleri, tam Sokrates'in yüzyılında yapılıyordu. Geride kalanın bakışı görüntüde de mezar vazosuna geçer. Palet değişimi sözcüğe bağlanır ("Platon hastaydı sanırım").
+   - Sisifos'la bağ korunur (kanalın en çok izlenen videosu), ama Sisifos siyah figürdü: aynı motor, başka çağ.
+   - Kapak A'ya da yarar: kırmızı figürün siyah zemini soğuk alacakaranlığa yakın; kâse tek sıcak nesne olur (rakip akış bulgusu).
+2. **Papirüs ve mürekkep.** Fikir güçlü: Sokrates'i yalnız yazının içinden görürüz, çünkü kendisi yazmadı. Ama yeni motor ister (en pahalı aşama) ve Yunan papirüsünde figür çizimi tarihî bir dil değil. **Reddedilmedi, küçültüldü:** fikir görüntünün kuralı olarak vazoya girer. Filmde **yazı yalnız Platon'un elinden çıkar**; Sokrates'in sahnelerinde hiç yazı yok, son bölümde Platon'un rulosu açıldıkça Sokrates'in figürü yazı satırlarından yeniden çizilir.
+3. **Fresk.** Seri planında Roma bölümlerine (Seneca, Marcus) ayrıldı; burada kullanılırsa seri içi ayrım kaybolur.
+
+David'in tablosu gerçek görsel arası olarak kalır (okuyucu sahnesi ve kapak B; 1787, Met, kamu malı). İlk kare testi: kâse (kapak A'nın nesnesi) ilk karede.
 
 ## 7. Bitiş ekranı
 Sıradaki bölüm Diyojen (30 Aralık); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi. Anlatımda Diyojen'in adı son 20 saniyede geçer.

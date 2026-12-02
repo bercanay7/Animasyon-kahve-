@@ -21,3 +21,11 @@ Ayrıntı: `uretim_plani.md`.
 - `analiz/tahminler.md`: kapak testi A (eylem yazısı) / B (kanıt + ok) yine K1–K3 sorusunu sınar; tahmin K2'de `tahminler.md`'ye yazılacak.
 - `talep.py` ve `rakip_akis.py`: tek kelimelik özel ad aramaları başka şeylerle kirlenebiliyor ("sokrates" = Socrates Dergi). Kirliliği ilk bakışta talep satırı göstermiyor, rakip akış gösterdi. Öneri: talep satırına ilk 10'un en sık kanal adı eklensin. Ayrıca `talep.py`: "sokrates" sorgusu ilk çalıştırmada sayfa boş döndü (0), ikincide ölçtü. Araç boş sonucu "0" diye yazıyor; "ölçülemedi" demeli (öneri).
 - Diyojen bölümüne ders: kullanıcı okumayı seçenekli soruda kendi cümleleriyle "Other"a yazdı; iki soru (göz + rahatsız eden) yetti.
+
+### K1 güncellemesi: kullanıcının düzeltmesi (3 Aralık)
+- **Okuma:** "Geride bıraktığını düşündüğü şey ailesi değil (ondan belki de vazgeçmedi), düşünsel bir miras, ve aynen öyle de oldu." Bedel ölüm, karşılığı miras. Aile bir sahne olarak kalır, bedelin merkezinde değil.
+- **Başkanın sınaması:** Sokrates hiç kitap yazmadı; hücrede ilk kez yazdığı şiirler (*Phaidon* 60c–61b) kayboldu. Miras, o gün odada olmayan Platon'un eliyle kaldı. Olay kapanır (miras yaşadı), hüküm açık kalır (yaşayan kimin düşüncesi: Sokrates'in mi, Platon'un mu?).
+- **Başlık değişti:** "Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?" (42). "Hiç yazmadı" değil "hiç kitap yazmadı": hücre şiirleri yüzünden.
+- **Kapak A:** "KAÇABİLİRDİ. KAÇMADI." (başlıktaki "kaldı"yı tekrar etmemek için). B aynı.
+- **Paylaşım cümlesi:** "Sokrates hiç kitap yazmamış; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazmış."
+- **Üslup önerisi (kullanıcı açık):** dönemin kendi vazosu. Hikâye kırmızı figür (Sokrates'in Atina'sı), ölümden sonrası ve Platon beyaz zeminli lekythos (Atina'nın mezar vazosu). Motor hazır (`sisifos/lib` üç kaydı da taşıyor). Papirüs fikri görüntü kuralı olarak girer: yazı yalnız Platon'un elinden çıkar. Fresk Roma bölümlerine kalır. Karar K3'te.
