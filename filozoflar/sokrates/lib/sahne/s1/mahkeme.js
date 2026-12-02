@@ -94,7 +94,7 @@
     court(ctx, t, cz, { silence: -1e9, gap: [1060, 1260], gapRow: 3 });
     // Platon (sıranın içinde, sola bakar): 'Platon'da öne eğilir
     const lean = ramp(t, tP - .1, tP + .6, E.io2), row = 3, py = ROWS[row];
-    const fP = S1.seat(1160, py + 4 + S1.seatH(2.1), 2.1, -1, LK_PLA, { torso: .06 + .3 * lean, neck: .1 + .1 * lean, head: .05, shN: .4, elN: 1.2 }, { seed: 23 });
+    const fP = S1.seat(1160, py + 4 + S1.seatH(2.1), 2.1, -1, S1.PLA, { torso: .06 + .3 * lean, neck: .1 + .1 * lean, head: .05, shN: .4, elN: 1.2 }, { seed: 23 });
     S1.fig(ctx, fP, `rgba(10,12,20,${(.42 - .22 * lean).toFixed(3)})`);
     // ön plan: Sokrates'in sırtı ve omzu (koyu siluet; kürsüden yargıçlara bakar)
     const fS = { x: 260, y: 1300, s: 16, dir: 1, sty: STY.red, lk: LK_SOK, seed: 3, idle: .4, noFarArm: true, p: { torso: .04, head: .04, shN: .1, elN: .4, handN: 'flat', mouthFlat: true } };
@@ -236,7 +236,7 @@
     ctx.strokeStyle = SK.ink; ctx.lineWidth = 2; ctx.strokeRect(900, BY - S1.seatH(s) - 4, 900, 18);
     S1.fig(ctx, S1.seat(1000, BY, s, -1, S1.man(6), { shN: .3, elN: .6, head: .03 }, { seed: 101 }), TINT);
     S1.fig(ctx, riser(1240, BY, s, -1, LK_KRI, ramp(t, tK - .15, tK + .8), 17), TINT);
-    S1.fig(ctx, riser(1470, BY, s * .98, -1, LK_PLA, ramp(t, tP - .15, tP + .8), 23), TINT);
+    S1.fig(ctx, riser(1470, BY, s * .98, -1, S1.PLA, ramp(t, tP - .15, tP + .8), 23), TINT);
     S1.fig(ctx, S1.seat(1700, BY, s, -1, S1.youth(4), { shN: .3, elN: .9, head: .1 * ramp(t, tP, tP + .5) }, { seed: 102 }), TINT);
   }, { over: () => {} });
 
@@ -271,7 +271,7 @@
     const up = ramp(t, tC - .1, tC + .7, E.io2);
     // düzensiz: farklı boy, aralık ve yön (ikisi birbirine döner); yalnız baş ve omuzlar kadrajda (sıra okunmasın)
     const Yn = [[980, 1, 6.2, -1, 40], [1150, 3, 7.4, -1, 130], [1350, -1, 7.0, -1, 70], [1560, 5, 6.5, -1, 150], [1790, 7, 7.6, 1, 20]];
-    Yn.forEach(([x, i, s, dir, dy], k) => { const lk = i < 0 ? LK_PLA : S1.youth(i), del = [0, .12, .05, .2, .09][k], u = ramp(t, tC - .1 + del, tC + .6 + del, E.io2);
+    Yn.forEach(([x, i, s, dir, dy], k) => { const lk = i < 0 ? S1.PLA : S1.youth(i), del = [0, .12, .05, .2, .09][k], u = ramp(t, tC - .1 + del, tC + .6 + del, E.io2);
       const f = S1.seat(x, 1080 + 240 + dy, s, dir, lk, { torso: .04 - .05 * u, neck: .08 - .16 * u, head: .1 - .22 * u + (dir > 0 ? .05 : 0), shN: .1, elN: .4 } /* başlar hafif önde (eğilen dizi okunmasın), 'çoğalacak'ta kalkar */, { seed: 110 + k, noDrape: true });
       S1.fig(ctx, f, `rgba(10,12,20,${(.5 - (i < 0 ? .2 * push : 0)).toFixed(3)})`); });
   }, { over: () => {} });

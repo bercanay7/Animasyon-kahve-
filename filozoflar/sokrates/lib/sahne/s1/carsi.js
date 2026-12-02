@@ -220,7 +220,7 @@
     Y.forEach(([off, gy, sc, i]) => {
       const isP = i === 2, ahead = isP ? 150 * ramp(t, tBu, tPl, E.io2) : 0;
       const pt = i === 1 ? ramp(t, tSo - .2, tSo + .3, E.io2) * (1 - ramp(t, tSo + 1.4, tSo + 1.9)) : 0;
-      const lk = isP ? LK_PLA : S1.youth(i);
+      const lk = isP ? S1.PLA : S1.youth(i);
       S1.walk(ctx, 550 + off, gy, sc, 1, v * lt + ahead, lk, { tint: TINT, seed: 90 + i, lean: .06,
         p: { head: isP ? lerp(.32, -.08, ramp(t, tPl - .15, tPl + .5, E.io2)) : .02 * i, neck: isP ? lerp(.2, 0, ramp(t, tPl - .15, tPl + .5)) : 0, ...(pt > .02 ? { shN: lerp(.1, .55, pt), elN: lerp(.3, 1.35, pt), handN: 'point' } : {}) } });
     });
@@ -249,7 +249,7 @@
     const bx = 1120, by = GY + 90;
     // Platon: rulolar yakın kolunda; 'dinledi'de baş Sokrates'e döner (yön değişir), 'yazdığı'da kollar mangala uzanır, 'ateşe'de bırakır
     const lis = ramp(t, tDi - .2, tDi + .4, E.io2), reach = ramp(t, tYa - .1, tAt, E.io2) * (1 - ramp(t, tAt + .5, tAt + 1.2, E.io2) * .6), drop = t > tAt;
-    const fP = S1.F(1330, GY + 90, s * .98, -1, LK_PLA, { head: .1 - .1 * lis, neck: .05, torso: .05 + .12 * reach, shN: .3 + .5 * reach, elN: 1.5 - .9 * reach, handN: drop ? 'open' : 'fist', shF: .3 + .4 * reach, elF: 1.3 - .7 * reach }, { seed: 23,
+    const fP = S1.F(1330, GY + 90, s * .98, -1, S1.PLA, { head: .1 - .1 * lis, neck: .05, torso: .05 + .12 * reach, shN: .3 + .5 * reach, elN: 1.5 - .9 * reach, handN: drop ? 'open' : 'fist', shF: .3 + .4 * reach, elF: 1.3 - .7 * reach }, { seed: 23,
       hold: drop ? undefined : { N: G => { for (let k = 0; k < 3; k++) G.part(c => c.roundRect(-6 + k * 2.2, 2 + k * 1.6, 12, 3.2, 1.5), { fill: SK.clayL, cutW: .3 }); } } });
     S1.fig(ctx, fP, TINT);
     // düşen rulolar

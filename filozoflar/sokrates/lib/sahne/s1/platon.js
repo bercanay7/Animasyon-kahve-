@@ -38,8 +38,8 @@
     ctx.fillStyle = '#140B07'; ctx.fillRect(-400, FL + 2, 2800, 400);
     const tw = dPl(tip[0], tip[1]), hand = [tw[0] - 26, tw[1] - 54 - 22 * lift];
     const s = 8.4, pel = [600, FL - 192], Wm = ctx.getTransform();
-    const f = { x: pel[0], y: pel[1], s, dir: 1, sty: STY.red, lk: LK_PLA, seed: 23, idle: .45,
-      preArm: (G, J) => { G.drapeCol = LK_PLA.himCol; lapDrape(G, J); scroll(G, Wm, lines, prog, s); },
+    const f = { x: pel[0], y: pel[1], s, dir: 1, sty: STY.red, lk: S1.PLA, seed: 23, idle: .45,
+      preArm: (G, J) => { G.drapeCol = S1.PLA.himCol; lapDrape(G, J); scroll(G, Wm, lines, prog, s); },
       p: { torso: .26 + .04 * Math.sin(t * .6), neck: .22 + (o.neck || 0), head: .55 + (o.head || 0), handN: 'fist', ankN: 0, ankF: 0, mouthFlat: true, blink: o.blink },
       ik: { fN: [800, FL - 3, 0], fF: [760, FL - 3, 0], hN: hand, hF: dPl(-20, 130) } };
     ctx.fillStyle = SK.clay; ctx.fillRect(500, FL - 186, 150, 15); ctx.fillStyle = SK.clayD; ctx.fillRect(514, FL - 171, 13, 171); ctx.fillRect(622, FL - 171, 13, 171);

@@ -16,6 +16,10 @@
     hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: i % 4 !== 3, robeCol: ROBE[i % 4], himCol: HIM[(i * 3 + 1) % 4], noHemBand: true, ...o });
   S1.youth = (i, o = {}) => ({ rf: true, hair: 'nape', hairPts: i % 2 ? HAIR_EF : HAIR_RF_N, efeb: i % 2 === 1, noCurls: true, garment: 'robe', robeCol: ROBE[(i + 1) % 4],
     himation: i % 2 === 0, himCol: HIM[i % 4], noHemBand: true, ...o });
+  // Platon (tur 2, yönetmen): kalabalıkta seçilsin diye tek açık renkli himation (soluk krem); SAHİP-1'in bütün Platon planlarında aynı
+  S1.PLA = { ...LK_PLA, himCol: '#D6C3A0' };
+  // yüzünü ışığa döndüren figür için yumuşak ön ışık (shadedFigure light)
+  S1.faceLight = (x, y, r, a) => ({ x, y, r, c: 'rgba(255,214,160,A)', a });
   S1.woman = (i, o = {}) => ({ fem: true, rf: true, garment: 'robe', robeCol: ['#8E4826', '#A85A33'][i % 2], himation: true, himCol: '#5E2C18', noHemBand: true, ...o });
   // figür tanımı (ayak tabanı zemine: y = zemin − 48·s)
   S1.F = (x, gy, s, dir, lk, p = {}, o = {}) => ({ x, y: gy - 48 * s, s, dir, sty: lk.fem ? STF : STY.red, lk, seed: o.seed ?? 7, idle: o.idle ?? .6,
@@ -211,14 +215,22 @@
     ctx.fillStyle = SK.clay; ctx.fillRect(-102, -94, 218, 12); ctx.strokeRect(-102, -94, 218, 12);
     ctx.restore();
     // seyirciler (önde, taş sıralarda oturur, dağınık): gülerler, başlar birbirine döner; 'saçma'da el çırpar (eller göğüs hizasında, kollar bükük; yukarı uzanan el yok)
-    const clap = ramp(t, tS - .1, tS + .3, E.io2);
+    // tur 2: iki avuç göğüs önünde birleşik poz YOK (durağan karede dua okunuyordu). Gülme ve alkış başka pozlarla:
+    //   başını geriye atıp eli dizinde gülen, yanındakine dönen (aralık geniş), tek eli havada bükük sallanan, elini dizine vuran, eli karnında öne gülen
+    const clap = ramp(t, tS - .1, tS + .3, E.io2), laugh = .3 + .7 * ramp(t, tH, tH + .4), lt = t - st.at;
+    const slap = k => clap * Math.max(0, Math.sin(lt * 9 + k * 1.3)); // 'saçma'da dize vurma / el sallama ritmi
+    const SEAT = [
+      [110, 1, 0, k => ({ torso: -.12 - .1 * laugh, neck: -.25 * laugh, head: -.35 * laugh, shN: .45, elN: .3, shF: .4, elF: .35 })],                  // başı geride, eller dizde
+      [420, -1, 1, k => ({ torso: .05, neck: .05, head: .05 + .04 * Math.sin(lt * 7), shN: .35 + .15 * slap(k), elN: .5 - .2 * slap(k), shF: .2, elF: .4 })], // yanındakine (sola) dönmüş
+      [700, 1, 4, k => ({ torso: -.05, neck: -.1, head: -.1, shN: 2.0 + .25 * Math.sin(lt * 8) * clap, elN: 1.3, handN: 'open', shF: .3, elF: .4 })],    // tek el havada, dirsek bükük
+      [1230, -1, 2, k => ({ torso: .15 + .06 * Math.sin(lt * 10) * laugh, neck: .1, head: .05, shN: .1, elN: 1.7, handN: 'flat', shF: .35, elF: .4 })],  // eli karnında, öne güler
+      [1510, -1, 3, k => ({ torso: -.04, neck: -.05, head: -.08, shN: .3 + .3 * slap(k), elN: .55 - .35 * slap(k), shF: .4, elF: .3 })],               // dizine vurur
+      [1800, 1, 5, k => ({ torso: -.1 - .08 * laugh, neck: -.2 * laugh, head: -.3 * laugh, shN: .4, elN: .35, shF: .35, elF: .3 })],                   // başı geride (yanındakine sırtı dönük)
+    ];
     ctx.fillStyle = '#2A150C'; ctx.fillRect(-200, 905, 2400, 300); ctx.strokeStyle = 'rgba(201,112,63,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-200, 905); ctx.lineTo(2400, 905); ctx.stroke();
-    const SEAT = [[110, 1, 0, 0], [400, 1, 1, 1], [690, 1, 4, 0], [1230, -1, 2, 1], [1510, -1, 3, 0], [1800, -1, 5, 1]];
-    SEAT.forEach(([x, dir, i, back], k) => {
+    SEAT.forEach(([x, dir, i, pose], k) => {
       const lk = i % 3 === 2 ? S1.youth(i) : S1.man(i + 2), s = 4.9 + (k % 2) * .35;
-      const c = clap * (.5 + .5 * Math.sin((t - tS) * 14 + k * 1.7)), laugh = .3 + .7 * ramp(t, tH, tH + .4), shake = .06 * Math.sin((t + k) * 11) * laugh;
-      const f = S1.seat(x, 905 + S1.seatH(s), s, dir, lk, { torso: .05 + shake + .12 * laugh * back, neck: .05, head: (back ? .05 : -.2) + shake, shN: .35 + .15 * clap, elN: 1.9 - .35 * c, shF: .25 + .15 * clap, elF: 1.8 - .3 * c, handN: 'open', handF: 'open', smile: 1.4 * laugh, mouthFlat: false, mouthOpen: .25 * laugh },
-        { seed: 40 + k, idle: .8 });
+      const f = S1.seat(x, 905 + S1.seatH(s), s, dir, lk, { handN: 'flat', handF: 'flat', smile: 1.4 * laugh, mouthFlat: false, mouthOpen: .3 * laugh, ...pose(k) }, { seed: 40 + k, idle: .8 });
       S1.fig(ctx, f, 'rgba(10,12,20,.42)');
     });
     // ön sıra taşının kenarı (bacaklar sıranın arkasında)

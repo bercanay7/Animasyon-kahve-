@@ -449,22 +449,4 @@ function sceneE(ctx, t) {
   }
 }
 
-// =================== kare düzeni ===================
-const SCENES = { A: sceneA, B: sceneB, C: sceneC, D: sceneD, E: sceneE };
-function drawScene(ctx, t) {
-  const p = ZAMAN.plan(t); if (!p) return {};
-  ctx.save(); const r = SCENES[p.id](ctx, t) || {}; ctx.restore();
-  return { id: p.id, ...r };
-}
-function post(ctx, fi, o = {}) {
-  if (o.id === 'E') return; // gerçek görsel: doku yok
-  const wht = o.white || 0;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = lerp(.5, .32, wht); ctx.drawImage(TEX.clay, 0, 0, CW, CH);
-  ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = lerp(.85, .35, wht); ctx.drawImage(TEX.vig, 0, 0, CW, CH);
-  const g = Math.floor(fi / 2), r = rng(g + 1), L = TEX.grain.length;
-  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .06;
-  const ox = -r() * 512, oy = -r() * 512, tile = TEX.grain[g % L];
-  for (let y = oy; y < CH; y += 512) for (let x = ox; x < CW; x += 512) ctx.drawImage(tile, x, y);
-  ctx.restore();
-}
+// (kapının kare düzeni ve post'u film kopyasından çıkarıldı, 3 Aralık: film.js'teki post'u eziyordu; SAHİP-2'nin bulgusu)

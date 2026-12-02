@@ -1340,12 +1340,15 @@ def agir(t):
 
 
 def dron(notes, t0, t1, gain=.12, att=2.0, rel=2.0, ust=1.3, cutoff_ust=1600, alt=.6):
-    """Alçak dron + bir oktav üstünde parlak katman (Stanford dersi: telefon hoparlörü 300 Hz altını vermez)."""
+    """Alçak dron + bir ve iki oktav üstünde katman (Stanford dersi: telefon hoparlörü 300 Hz altını vermez)."""
     if t1 <= t0:
         return
     drone(notes, t0, t1, gain=gain * alt, att=att, rel=rel)
     pad([m + 12 for m in M(notes)], t0, t1, gain=gain * ust, att=att, rel=rel, cutoff=cutoff_ust, voices=1,
         detune=3.0, sine=.55, bus=DRONE, width=.5)
+    hi = [m + 24 for m in M(notes) if m + 24 <= 72]          # iki oktav üstü, sinüs ağırlıklı: telefon bandının tabanı
+    if hi:
+        pad(hi, t0, t1, gain=gain * ust * .4, att=att, rel=rel, cutoff=2000, voices=1, detune=4.0, sine=.85, bus=DRONE, width=.7)
 
 
 def isik(notes, t0, t1, gain=.06, att=1.5, rel=2.0, cutoff=2200):

@@ -34,13 +34,18 @@
     house(ctx, 1180, 772, 200, 120, { col: '#5A2A16' });
     house(ctx, 1500, 772, 240, 170, { col: '#6E331B', dx: -70 });
     house(ctx, 1760, 772, 170, 110, { col: '#5A2A16' });
-    const wx = 1548, wy = 640, ww = 58, wh = 46, fl = .85 + .1 * Math.sin(t * 9.3) + .06 * Math.sin(t * 5.7) + .08 * ramp(t, tO, tO + .3) * Math.sin(t * 17);
-    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, wx, wy, 150, `rgba(255,170,90,${(.22 * fl).toFixed(3)})`); ctx.restore();
+    const wx = 1548, wy = 662, ww = 84, wh = 66, fl = .85 + .1 * Math.sin(t * 9.3) + .06 * Math.sin(t * 5.7) + .08 * ramp(t, tO, tO + .3) * Math.sin(t * 17);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, wx, wy, 170, `rgba(255,170,90,${(.22 * fl).toFixed(3)})`); ctx.restore();
     ctx.fillStyle = `rgba(255,${Math.round(190 + 20 * fl)},120,${(.85 * fl).toFixed(3)})`; ctx.fillRect(wx - ww / 2, wy - wh / 2, ww, wh);
-    // pencerede: taburede yazan genç (koyu siluet, işaretli canlandırma); kalem kıpırdar
+    // pencerede (tur 2): taburede DİK oturan genç, profil, rulo dizlerinde iki elle tutulur (koyu siluet, işaretli canlandırma); eli satır boyunca kıpırdar
     ctx.save(); ctx.beginPath(); ctx.rect(wx - ww / 2, wy - wh / 2, ww, wh); ctx.clip();
-    const fS = S1.seat(wx - 6, wy + 34, .9, 1, LK_PLA, { torso: .3, neck: .25, head: .5, shN: .9 + .08 * Math.sin(t * 7), elN: 1.2, handN: 'fist' }, { seed: 23, idle: .6 });
-    S1.fig(ctx, fS, 'rgba(36,16,8,.82)');
+    const sF = .9, fy = wy + wh / 2 + 3, px = wx - 18, pY = fy - 27.8 * sF, wr = Math.sin(t * 2.2) * 2.5;
+    const fS = { x: px, y: pY, s: sF, dir: 1, sty: STY.red, lk: S1.PLA, seed: 23, idle: .3,
+      p: { torso: .06, neck: .08, head: .32, hipN: 1.45, knN: 1.42, hipF: 1.32, knF: 1.3, handN: 'fist', handF: 'fist', mouthFlat: true },
+      ik: { hN: [px + 17 * sF + wr, pY - 9 * sF], hF: [px + 11 * sF, pY - 8 * sF] } };
+    S1.fig(ctx, fS, 'rgba(36,16,8,.85)');
+    ctx.fillStyle = '#C89A62'; ctx.fillRect(px + 7 * sF, pY - 12 * sF, 15 * sF, 4 * sF); ctx.fillStyle = 'rgba(30,14,8,.95)'; ctx.fillRect(px + 5.5 * sF, pY - 13 * sF, 2.4 * sF, 6 * sF); ctx.fillRect(px + 21 * sF, pY - 13 * sF, 2.4 * sF, 6 * sF); // rulo (açık yaprak, iki sarılı uç)
+    ctx.fillStyle = 'rgba(30,14,8,.9)'; ctx.fillRect(px - 9 * sF, pY + 3 * sF, 16 * sF, 2 * sF); // tabure
     ctx.restore();
     ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.strokeRect(wx - ww / 2, wy - wh / 2, ww, wh);
   }, { over: () => {} });
