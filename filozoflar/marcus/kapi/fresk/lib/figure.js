@@ -530,7 +530,14 @@ function drawHead(G, f, J, det) {
     const rf = lk.rf && sty !== STY.black;
     // Seneca kapısı (fresk): siyah figürde saç ayrı koyu kütle, kenarı kazıma çizgisiyle ayrılır (yoksa baş kel okunuyor)
     if (!rf && lk.bfHair) { G.part(c => spline(c, lk.hairPts || HAIR_RF_N, true, .9), { fill: lk.bfHair, cutW: .34 });
-      if (lk.efeb) for (const [x, y, r] of efebCurls()) G.part(c => c.arc(x, y, r, 0, TAU), { fill: lk.bfHair, cutW: .22 });
+      if (lk.efeb && lk.curlJit) { // Marcus kapısı tur 2: düzensiz bukleler (boncuk dizisi değil): boy ve yer oynar, bazıları ikiz, ense buklesi sakala iner
+        efebCurls().forEach(([x, y, r], k) => { const j = lk.curlJit, h1 = hash(k * 3.1 + 7), h2 = hash(k * 5.7 + 2), rr = r * (.75 + .6 * h1);
+          G.part(c => c.arc(x + (h2 - .5) * j, y + (h1 - .5) * j * .8, rr, 0, TAU), { fill: lk.bfHair, cutW: .05 + .12 * h2 });
+          if (h2 > .55) G.part(c => c.arc(x + (h1 - .5) * j * 1.4 - .3, y + .5, rr * .7, 0, TAU), { fill: lk.bfHair, cutW: .05 }); });
+        for (const [x, y, r] of [[-3.9, -3.6, .7], [-3.1, -2.4, .62], [-2.2, -1.5, .55], [-1.2, -.6, .5]]) G.part(c => c.arc(x, y, r, 0, TAU), { fill: lk.bfHair, cutW: .18 });
+        // içte birkaç kısa kıvrım (kazıma): kütle düz yuvarlak okunmasın
+        for (let k = 0; k < 6; k++) { const x = lerp(-5.2, .6, hash(k + 11)), y = lerp(-12.4, -7.2, hash(k + 23)); det(c => { c.moveTo(x, y); c.quadraticCurveTo(x + .7, y - .6, x + 1.1, y + .2); }, .16); } }
+      else       if (lk.efeb) for (const [x, y, r] of efebCurls()) G.part(c => c.arc(x, y, r, 0, TAU), { fill: lk.bfHair, cutW: .22 });
       else for (let i = 0; i < 7; i++) { const u = i / 6, x0 = lerp(-6.2, 1.4, u), y0 = lerp(-6.0, -11.6, Math.sin(u * PI * .5)); det(c => { c.moveTo(x0, y0); c.quadraticCurveTo(x0 + 1.4, y0 - .9, x0 + 2.6, y0 - .2); }, .2); } }
     if (rf) {
       // saç ve sakal siyah sır; çevresinde ince ayrılmış kil şerit (zeminden ayrılsın)
@@ -586,6 +593,11 @@ function drawHead(G, f, J, det) {
         // Sert üslup (İÖ 480-450) profil göz: buruna açılan V, bebek açık uçta; kapak yavaşça iner
         det(c => { c.moveTo(1.9, ey - .1); c.lineTo(4.75, ey - .9 * bl - .05); c.moveTo(1.9, ey - .1); c.lineTo(4.55, ey + .42 * bl); }, .36 * FW);
         if (bl > .3) G.cut(c => c.arc(4.0, ey - .22, .46, 0, TAU), .3, true);
+      } else if (lk.eyeLine) {
+        // Marcus kapısı tur 2: göz tek sıcak okra çizgi (üst kapak) + küçük okra nokta; beyaz/krem badem zemin YOK (karikatür okunmasın)
+        const es = lk.eyeS || 1, ex = x => 3.55 + (x - 3.55) * es, eY = y => ey + (y - ey) * es, ec = lk.eyeLine;
+        G.paint(c => { c.moveTo(ex(2.3), eY(ey + .05)); c.quadraticCurveTo(ex(3.5), eY(ey - .75 * bl), ex(4.8), eY(ey - .1)); }, ec, .3, false);
+        if (bl > .3) G.paint(c => c.arc(ex(3.85), eY(ey - .05), .3 * es, 0, TAU), ec);
       } else {
         const es = lk.eyeS || 1, ex = x => 3.55 + (x - 3.55) * es, eY = y => ey + (y - ey) * es; // lk.eyeS: daha iri göz (karakter ayrımı)
         const ew = 1 + (p.eyeWide || 0); // tur 2: şaşkınlıkta göz açılır

@@ -30,7 +30,17 @@ function curlEdge(ctx, pts, i0, i1, r, seed) {
   for (let i = i0; i < i1; i++) { const a = pts[i], b = pts[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(L / (r * 1.3)));
     for (let k = 0; k < n; k++) { const u = (k + .5) / n, x = lerp(a[0], b[0], u), y = lerp(a[1], b[1], u); ctx.beginPath(); ctx.arc(x, y, r * (.8 + R() * .4), 0, TAU); ctx.fill(); } }
 }
-function kapakA(ctx, yazili) {
+// tur 2: ¾'e yakın baş (A2): burun konturdan taşmaz; sol konturda uzak kaş çıkıntısı, göz çukuru ve elmacık; sağda kulak. Göz, ağız yok.
+const HEAD_A2 = [
+  [1250, 200], [1214, 280], [1200, 350], [1212, 378], [1196, 404], [1204, 440], [1190, 482], [1196, 522], [1178, 562],   // alın, uzak kaş, göz çukuru, elmacık
+  [1168, 640], [1188, 720], [1236, 790], [1310, 832], [1370, 840],                                                     // sakal (önde, dolgun)
+  [1350, 900], [1250, 950], [1150, 1010], [1110, 1100], [1980, 1100], [1980, 860], [1820, 792], [1660, 744],            // boyun, omuzlar (düz koyu kütle)
+  [1606, 650], [1640, 590], [1680, 540], [1682, 478], [1652, 446],                                                     // ense, kulak
+  [1664, 360], [1640, 262], [1580, 182], [1480, 130], [1370, 128], [1290, 160]                                         // kafatası
+];
+const WIN_A = [[1250, 250], [1214, 330], [1206, 420], [1222, 520], [1270, 600], [1360, 640], [1470, 640], [1570, 590], [1616, 500], [1618, 390], [1580, 270], [1500, 196], [1400, 170], [1310, 196]];
+const WIN_A2 = [[1262, 246], [1236, 330], [1236, 430], [1258, 520], [1306, 592], [1394, 626], [1500, 606], [1576, 548], [1606, 456], [1598, 346], [1550, 246], [1462, 192], [1362, 190]];
+function kapakA(ctx, yazili, v2) {
   baseView(ctx);
   // duvar: Pompei kırmızısı pano, kısık krem çerçeve, alt bant siyah (rozet bölgesi düz)
   const DADO = 812;
@@ -39,16 +49,14 @@ function kapakA(ctx, yazili) {
   frameLines(ctx, 30, 40, 1860, DADO - 40, 12, FR.redD, 2, 905);
   brushRect(ctx, -20, DADO, 1960, 300, FR.black, 907, { dens: .5 });
   brushLine(ctx, [-20, DADO + 7], [1940, DADO + 7], '#8E6A3A', 4, 908);
-  // baş silueti
+  const HP = v2 ? HEAD_A2 : HEAD_A, WIN = v2 ? WIN_A2 : WIN_A, n = HP.length;
   ctx.save();
-  ctx.fillStyle = STY_FR.fill; ctx.beginPath(); spline(ctx, HEAD_A, true, .6); ctx.fill();
-  curlEdge(ctx, HEAD_A, 0, 1, 20, 3); curlEdge(ctx, HEAD_A, 27, HEAD_A.length - 1, 22, 4); curlEdge(ctx, [HEAD_A[HEAD_A.length - 1], HEAD_A[0]], 0, 1, 22, 5);
-  curlEdge(ctx, HEAD_A, 9, 14, 17, 6);
-  // pencere: başın içinde (kafatası ve yüz), konturdan içeride; altında sakal ve boyun koyu kalır
-  const WIN = [[1250, 250], [1214, 330], [1206, 420], [1222, 520], [1270, 600], [1360, 640], [1470, 640], [1570, 590], [1616, 500], [1618, 390], [1580, 270], [1500, 196], [1400, 170], [1310, 196]];
+  ctx.fillStyle = STY_FR.fill; ctx.beginPath(); spline(ctx, HP, true, .6); ctx.fill();
+  if (v2) { curlEdge(ctx, HP, 0, 1, 20, 3); curlEdge(ctx, HP, 26, n - 1, 22, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 22, 5); curlEdge(ctx, HP, 8, 13, 18, 6); }
+  else { curlEdge(ctx, HP, 0, 1, 20, 3); curlEdge(ctx, HP, 27, n - 1, 22, 4); curlEdge(ctx, [HP[n - 1], HP[0]], 0, 1, 22, 5); curlEdge(ctx, HP, 9, 14, 17, 6); }
+  // pencere: başın içinde; kenarı çizgi değil, koyu siluete yumuşak geçiş (tur 2: açık halka kenarı söndü)
   ctx.beginPath(); spline(ctx, WIN, true, .8); ctx.clip();
-  // içerideki sahne (açık): çadır bezi, dam dikişleri, masa, deftere eğilmiş küçük Marcus, kandil (pencerenin ortasında)
-  ctx.save(); ctx.translate(1415, 440); ctx.scale(.42, .42); ctx.translate(-1170, -620);
+  ctx.save(); ctx.translate(1415, 440); ctx.scale(.42, .42); ctx.translate(-1100, -620);
   tentInterior(ctx, 0, { FL: C_FL, eave: 360, mat: [520, 1300] });
   ctx.fillStyle = 'rgba(70,40,20,.30)'; ctx.fillRect(-2000, -2000, 6000, 6000); // içerisi kandilden sönük: en parlak nokta kandil
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1210, 600, 700, 'rgba(255,214,150,.6)'); ctx.restore();
@@ -56,9 +64,8 @@ function kapakA(ctx, yazili) {
   marcusDesk(ctx, 0, { write: 1, lines: .8 });
   oilLamp(ctx, 1150, C_FL - 266, 1.25, 0, { br: 1, R: 300 });
   ctx.restore();
+  ctx.filter = `blur(${22 * RS}px)`; ctx.strokeStyle = STY_FR.fill; ctx.lineWidth = 56; ctx.beginPath(); spline(ctx, WIN, true, .8); ctx.stroke(); ctx.filter = 'none';
   ctx.restore();
-  // pencerenin kenarı: koyu siluetle yumuşak birleşim (ışık kenara taşmasın)
-  ctx.save(); ctx.strokeStyle = 'rgba(43,30,24,.55)'; ctx.lineWidth = 14; ctx.beginPath(); spline(ctx, [[1250, 250], [1214, 330], [1206, 420], [1222, 520], [1270, 600], [1360, 640], [1470, 640], [1570, 590], [1616, 500], [1618, 390], [1580, 270], [1500, 196], [1400, 170], [1310, 196]], true, .8); ctx.stroke(); ctx.restore();
   post(ctx, 0, {});
   if (yazili) kapakYazi(ctx, 'KENDİNE', 'YAZDI', LAMP.acc, 'KENDİNE');
 }
@@ -73,18 +80,18 @@ function kapakB(ctx, yazili) {
   brushRect(ctx, -20, DADO, 1960, 300, FR.black, 917, { dens: .5 });
   brushLine(ctx, [-20, DADO + 7], [1940, DADO + 7], '#8E6A3A', 4, 918);
   // ateşin duvara düşen sıcak ışığı (yumuşak; disk yok)
-  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1180, 560, 700, 'rgba(255,170,90,.7)'); ctx.restore();
-  const t = 1.3, bx = 1170, by = 690, k = .78;
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1200, 500, 760, 'rgba(255,170,90,.7)'); ctx.restore();
+  const t = 1.3, bx = 1200, by = 660, k = .92; // tur 2: mangal %18 büyük ve 30 px yukarıda (alev yazıya değmesin); rozet bölgesine girmez
   brazier(ctx, bx, by, k, t, { heat: .9 });
-  sealedBundle(ctx, bx + 8, by - 40, .74, { char: .45 });
-  flame(ctx, bx - 100, by - 34, 330, t, 1, 3);
-  flame(ctx, bx - 40, by - 44, 210, t + .7, .7, 7);
-  smoke(ctx, bx - 120, by - 330, t, .35, 2);
+  sealedBundle(ctx, bx + 9, by - 47, .87, { char: .45 });
+  flame(ctx, bx - 118, by - 40, 268, t, 1, 3);
+  flame(ctx, bx - 47, by - 52, 190, t + .7, .7, 7);
+  // tur 2: duman kaldırıldı (yazının içine yükseliyordu)
   post(ctx, 0, {});
   if (yazili) kapakYazi(ctx, 'ADLARINI BİLMEK', 'İSTEMEDİ', FIRE.acc, 'İSTEMEDİ');
 }
 function renderKapak(ctx, v) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, CW, CH);
   const [k, m] = v.split(':');
-  if (k === 'B') kapakB(ctx, m !== 'yazisiz'); else kapakA(ctx, m !== 'yazisiz');
+  if (k === 'B') kapakB(ctx, m !== 'yazisiz'); else kapakA(ctx, m !== 'yazisiz', k === 'A2');
 }

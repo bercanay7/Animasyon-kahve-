@@ -86,3 +86,19 @@ Yunanca anahtar sözler (VI.30, X.10, I.7, I.17, IX.42, XI.34) ve Haines 1916 il
 - tts↔alt: farkların hepsi okunuş (Markus, Kasius, Kommodus, Kuadi, Karnuntum) ve sayı yazımı (161, 175, 900'ler, 1559); başka fark yok.
 - Yeni sayım: 73 segment, 889 kelime; etiketli **7.208 karakter** → iki çekim **14.416** + okunuş denemesi ~150 = **~14.570 kredi**.
 
+
+## K3 Üslup (2 Aralık 2026)
+Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fresk/` (Seneca K3 düzeneğinin kopyası; sahne dosyası `marcus.js`, `lib/figure.js` kopyasına `eyeLine` ve `curlJit` seçenekleri). Kareler `kapi/kareler/` (özet `ozet.jpg`). 15 sn klip scratchpad'de (depo dışı; tur 1 görüntüsü, seslendirmeden sonra yeniden). Zaman: geçici `timeline.js`.
+- **Üslup: merkezin kararı, Roma freski** (Seneca'nın paleti): Pompei kırmızısı ve okra, sıva dokusu, serinin koyu profil siluetleri. Tuna çadırında zemin açık krem (çadır bezi), kandil tek sıcak odak; kapı aralığında akşam lacivert-kremi ve ırmak.
+- **Kapı kareleri:** manzara (R: ordugâh, kırmızı çerçeveli fresk panosu; Tuna akar, flama, duman, dağınık dört asker; R2 Granua kıyısı) · orta plan (C1/C2: çadırda Marcus küçük masada papirüs ruloya yazıyor, sol el rulonun ucunda; 'yazıyor'da kalem iner, 'Marcus'ta baş kalkar, 'ihanet'te kapı kanatları şişer) · yakın plan (Y: papirüs rulo, kamış kalem, VI.30'un Yunancası ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır; sol sütunda VI.27–29'un gerçek Yunancası soluk; 'Sezarlaşma'da kalem durur) · ayrıntı (E: mühürlü demet, üç tomar + bir kapalı tablet, mangalda; 'mektuplarını'da kor, 'okumadan'da duman, 'yok'ta alev; hiç açılmaz, el yok) · 15 sn hareket (çadır → defter → çadır → mangal).
+- **Görüntü kuralı (göz):** yazı yalnız defterde, Yunan harfleriyle, hep aynı kandil ışığında; mektuplar hiçbir planda açılmaz. Seneca'nın mumlu tabletinden (Latince kazıma) ayrışıyor: papirüs rulo ve mürekkep.
+- **Kapaklar:** A "KENDİNE YAZDI" (siluet içinde sahne: koyu baş silueti, içinde kandilli çadır; vurgu okra; A2 varyantı ¾'e yakın baş) · B "ADLARINI BİLMEK İSTEMEDİ" (kanıt nesnesi: mangal ve mühürlü demet, tek renk alev; vurgu alev turuncusu). En parlak nokta A'da kandil, B'de alev; rozet bölgesi ikisinde de koyu ve boş (en çok 32 / 39,5).
+- **Başkanın tur 1 notları (işlendi):** göz beyaz badem içinde bebek (karikatür birleşimi) → okra çizgi + küçük nokta; saç boncuk dizisi → düzensiz kütle · yakın planda robot el ve boru kol → kapalı avuç, kumaşlı yen; koyu masa → açık ahşap; anlamsız Latin harfler → Leopold'dan gerçek Yunanca · kucakta açık avuç → rulo ucunda el; rulo görünür · kapak A pencere halkası söndü · kapak B mangal %18 büyüdü. Set sahibinin yakalayıp düzelttikleri: masaya paralel düz kollar (selam), kadrajda yuvarlak uçlu kol (manken), kandilin ikinci ışık sütunu, sehpa ayaklı mangal, çatlak gibi duman sütunu. Baştan kaçınılan: çadır direği yok (haç), kandil başın önünde (hale), tomar ucunda eş merkezli halka yok (hedef), asker dağınık (saf).
+- **Gövdeye kalan (başkanın tur 2 bakışı):**
+  1. Yakın plandaki yumruk büyük boyda eldiven gibi; gövdede başparmak kıvrımı ve bilek.
+  2. Kıvırcık saç 168 px'te "tümsekli kenar"; kapak A'da kör okuma.
+  3. Kapak A ile A2 küçük boyda aynı; test için A yeter, A2 yedek.
+  4. Ordugâh çadırları beyaz üçgen ve küçük; gövdede çadır kumaşı ve gölge (palisat ve ırmak yeterli).
+  5. Klip seslendirmeden sonra A01'in başından (çadır, 'kendine yazıyor') yeniden; mangal E bölümünde.
+  6. Odak ısı haritası, rakip akış, kör okuma ve alt bant ölçümü K4'te.
+- **Simge taraması (tam boy, başkan):** selam yok (kollar bükük), hale yok, haç yok, kitap yakma okunmuyor (az sayıda bağlı tomar), saf yok. Yeni simge görülmedi.

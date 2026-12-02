@@ -221,7 +221,8 @@ const LAMP = { core: '#FFF1C4', flame: '#F6C66E', glow: 'rgba(255,196,110,', acc
 const FIRE = { o: '#EE7A26', y: '#F8B24A', core: '#FFE09A', coal: '#3A2418', acc: '#F08A2E' };   // vurgu B: alev turuncusu
 // Marcus: dolgun kıvırcık sakal, kıvırcık saç (bukle tümsekleri), koyu siluet; göz küçük ve sıcak (okra kazıma), ağız düz.
 // Giysi: tunika + paludamentum (koyu kırmızı-kahve pelerin; parlak kırmızı değil: kan okunmasın)
-const LK_MAR = { beard: 'full', efeb: true, hairPts: HAIR_EF, bfHair: '#17100C', noBand: true, noCurls: true, eyeS: .78,
+const LK_MAR = { beard: 'full', efeb: true, hairPts: HAIR_EF, bfHair: '#17100C', noBand: true, noCurls: true, eyeS: .7, eyeLine: '#B8833F', curlJit: .55, // tur 2: göz tek okra çizgi; bukleler düzensiz
+ 
   garment: 'robe', himation: true, robeCol: '#3A2A22', himCol: '#4E2A22', noHemBand: true };
 
 // ---- kandil (pişmiş toprak, emzikli); alev sola-yukarı kıpırdar; br: parlaklık 0..1, gust: rüzgâr eğmesi ----
@@ -304,13 +305,18 @@ function deskSide(ctx, x0, x1, y, h) {
   ctx.fillStyle = '#4A3426'; for (const lx of [x0 + 14, x1 - 34]) { ctx.beginPath(); ctx.moveTo(lx, y + 18); ctx.lineTo(lx + 20, y + 18); ctx.lineTo(lx + 16, y + h); ctx.lineTo(lx + 4, y + h); ctx.closePath(); ctx.fill(); }
 }
 // masadaki papirüs (orta planda): sol ucu sarılı, açık kısım sağa; üstünde küçük satır izleri (okunmaz)
+// masadaki papirüs (orta planda; tur 2): iki sarılı uç (derinliğe yatık silindir, önde açık uç yüzü) ve aradaki açık yaprak; üstünde küçük satır izleri
 function scrollOnDesk(ctx, x0, x1, y, lines) {
-  ctx.fillStyle = '#E8D6A6'; ctx.beginPath(); ctx.moveTo(x0, y - 2); ctx.lineTo(x1, y - 2); ctx.lineTo(x1 - 10, y - 20); ctx.lineTo(x0 + 10, y - 20); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#C9B07A'; ctx.beginPath(); ctx.ellipse(x0 + 6, y - 11, 11, 13, 0, 0, TAU); ctx.fill();
-  ctx.fillStyle = '#8C7048'; ctx.beginPath(); ctx.ellipse(x0 + 2, y - 11, 4, 5, 0, 0, TAU); ctx.fill();
-  ctx.strokeStyle = 'rgba(42,26,16,.55)'; ctx.lineWidth = 1.6; for (let i = 0; i < 4; i++) { const yy = y - 17 + i * 4, L = (x1 - x0 - 50) * (i < 3 ? 1 : lines); if (L > 2) { ctx.beginPath(); ctx.moveTo(x0 + 26 + i * 2, yy); ctx.lineTo(x0 + 26 + i * 2 + L * .85, yy); ctx.stroke(); } }
+  const dep = 24, sk = 14; // tabla derinliği ve perspektif kayması
+  ctx.fillStyle = '#EBDCB0'; ctx.beginPath(); ctx.moveTo(x0, y - 2); ctx.lineTo(x1, y - 2); ctx.lineTo(x1 - sk, y - dep); ctx.lineTo(x0 - sk, y - dep); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(42,26,16,.6)'; ctx.lineWidth = 1.5;
+  for (let i = 0; i < 4; i++) { const yy = y - 6 - i * 4.6, L = (x1 - x0 - 34) * (i === 0 ? lines : 1); if (L > 2) { ctx.beginPath(); ctx.moveTo(x0 + 14 - i * 3, yy); ctx.lineTo(x0 + 14 - i * 3 + L, yy); ctx.stroke(); } }
+  for (const rx of [x0 - 4, x1 + 4]) {
+    ctx.fillStyle = '#CDB27A'; ctx.beginPath(); ctx.moveTo(rx - 11, y - 4); ctx.lineTo(rx - 11 - sk, y - dep - 2); ctx.quadraticCurveTo(rx - sk, y - dep - 24, rx + 11 - sk, y - dep - 2); ctx.lineTo(rx + 11, y - 4); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#E2CC94'; ctx.beginPath(); ctx.ellipse(rx, y - 12, 11.5, 11, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(120,90,50,.45)'; ctx.beginPath(); ctx.ellipse(rx + 3, y - 10, 6, 8, .4, 0, TAU); ctx.fill(); // uç yüzünde tek yumuşak gölge (halka ya da merkez nokta yok: hedef okunmasın)
+  }
 }
-
 // =================== Ç: çadır içi (orta). Marcus küçük masada yazar; kandil tek sıcak odak ===================
 const C_FL = 900;
 // figür: tabureye oturur, sağa (masaya, kandile) dönük. w: yazma (0 kalem yukarıda, 1 kalem kâğıtta), up: başını kaldırır
@@ -318,22 +324,23 @@ function marcusDesk(ctx, t, o) {
   const x = 700, sS = 7.2, w = o.write || 0, up = o.up || 0;
   stool(ctx, x + 10, C_FL, 170, 176);
   const fM = { x, y: C_FL - 196, s: sS, dir: 1, sty: STY_FR, lk: LK_MAR, seed: 17, idle: .55, extra: drape(LK_MAR.himCol),
-    p: { torso: lerp(.3, .08, up), neck: lerp(.22, -.02, up), head: lerp(.26, -.06, up) + (o.nod || 0), handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
+    p: { torso: lerp(.3, .08, up), neck: lerp(.22, -.02, up), head: lerp(.26, -.06, up) + (o.nod || 0), handN: 'fist', handF: 'fist', ankN: 0, ankF: 0, mouthFlat: true },
     ik: { fN: [x + 170, C_FL - 3, 0], fF: [x + 130, C_FL - 3, 0] } };
   // masa: diz önünde; tabla dirsek hizasında
   const D0 = x + 120, D1 = x + 500, DY = C_FL - 236;
   // el hedefleri: yazan el (yakın taraf) papirüsün üstünde küçük yazı hareketiyle; öteki el papirüsün ucunu tutar (masada, öne uzanmaz)
   const wob = w * (Math.sin(t * 9.0) * 4 + Math.sin(t * 3.1) * 6), pen = [lerp(x + 150, x + 205 + wob, w) - 40 * up, lerp(DY - 60, DY - 22 + Math.abs(Math.sin(t * 9)) * 3 * w, w) + 6 * up];
   // tur 1: iki kol masaya paralel uzanıyordu (uzanan kol / selam): masa yaklaştı, öteki el kucakta/masanın kenarında, dirsekler bükük
-  fM.ik.hN = pen; fM.ik.hF = [x + 150 - 30 * up, DY + 8];
+  // tur 2: öteki el masada, rulonun sol sarılı ucunu tutar (kucakta açık avuç yok)
+  fM.ik.hN = pen; fM.ik.hF = [x + 140 - 10 * up, DY - 20];
   deskSide(ctx, D0, D1, DY, 236);
-  scrollOnDesk(ctx, D0 + 30, D1 - 130, DY - 4, clamp(o.lines ?? .5));
+  scrollOnDesk(ctx, x + 145, x + 345, DY - 2, clamp(o.lines ?? .5));
   figure(ctx, fM);
   // kamış kalem: yumruktan masaya doğru eğik
   const tipY = pen[1] + lerp(10, 26, w);
   ctx.strokeStyle = '#3B2A1E'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pen[0] - 20, pen[1] - 34); ctx.lineTo(pen[0] + 10, tipY); ctx.stroke();
   // mürekkep hokkası
-  ctx.fillStyle = '#3A2A20'; ctx.beginPath(); ctx.ellipse(D1 - 150, DY - 16, 16, 7, 0, 0, TAU); ctx.fill(); ctx.fillRect(D1 - 166, DY - 30, 32, 16); ctx.beginPath(); ctx.ellipse(D1 - 150, DY - 30, 16, 6, 0, 0, TAU); ctx.fillStyle = '#5A4434'; ctx.fill();
+  ctx.fillStyle = '#3A2A20'; ctx.beginPath(); ctx.ellipse(D1 - 92, DY - 16, 16, 7, 0, 0, TAU); ctx.fill(); ctx.fillRect(D1 - 108, DY - 30, 32, 16); ctx.beginPath(); ctx.ellipse(D1 - 92, DY - 30, 16, 6, 0, 0, TAU); ctx.fillStyle = '#5A4434'; ctx.fill();
   return { D1, DY };
 }
 function cadir(ctx, t, o) {
@@ -388,6 +395,8 @@ function myWrite(t) {
 function dipX(s, h, p, ls) { const g = [...s].map(ch => DIP[ch] || DIP[' ']), n = g.length, q = p * n; let x = 0; for (let i = 0; i < n; i++) { const w = g[i][0] * h; if (q <= i) break; x += Math.min(1, q - i) * w + (q >= i + 1 ? ls * h : 0); } return x; }
 // eski sütunlar: küçük, soluk, okunmaz Yunan harfleri (önceki günlerin notları)
 const GRK = 'ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ';
+// Önceki sütunlar: Leopold 1908 (kamu malı), kendime_dusunceler_yunanca_leopold.txt satır 00399 (VI.27), 00401 (VI.28), 00403 (VI.29); büyük harfe çevrildi, aksan ve noktalama atıldı, ῳ/ῃ/ᾳ → ΩΙ/ΗΙ/ΑΙ
+const MY_OLD = [["ΠΩΣ ΩΜΟΝ ΕΣΤΙ ΜΗ", "ΕΠΙΤΡΕΠΕΙΝ ΤΟΙΣ", "ΑΝΘΡΩΠΟΙΣ ΟΡΜΑΝ", "ΕΠΙ ΤΑ ΦΑΙΝΟΜΕΝΑ", "ΑΥΤΟΙΣ ΟΙΚΕΙΑ ΚΑΙ", "ΣΥΜΦΕΡΟΝΤΑ ΚΑΙΤΟΙ", "ΤΡΟΠΟΝ ΤΙΝΑ ΟΥ", "ΣΥΓΧΩΡΕΙΣ ΑΥΤΟΙΣ", "ΤΟΥΤΟ ΠΟΙΕΙΝ ΟΤΑΝ", "ΑΓΑΝΑΚΤΗΙΣ ΟΤΙ", "ΑΜΑΡΤΑΝΟΥΣΙ", "ΦΕΡΟΝΤΑΙ ΓΑΡ", "ΠΑΝΤΩΣ ΩΣ ΕΠΙ", "ΟΙΚΕΙΑ ΚΑΙ", "ΣΥΜΦΕΡΟΝΤΑ ΑΥΤΟΙΣ", "ΑΛΛ ΟΥΚ ΕΧΕΙ", "ΟΥΤΩΣ ΟΥΚΟΥΝ"], ["ΘΑΝΑΤΟΣ ΑΝΑΠΑΥΛΑ", "ΑΙΣΘΗΤΙΚΗΣ", "ΑΝΤΙΤΥΠΙΑΣ ΚΑΙ", "ΟΡΜΗΤΙΚΗΣ", "ΝΕΥΡΟΣΠΑΣΤΙΑΣ ΚΑΙ", "ΔΙΑΝΟΗΤΙΚΗΣ", "ΔΙΕΞΟΔΟΥ ΚΑΙ ΤΗΣ", "ΠΡΟΣ ΤΗΝ ΣΑΡΚΑ", "ΛΕΙΤΟΥΡΓΙΑΣ", "ΑΙΣΧΡΟΝ ΕΣΤΙΝ ΕΝ", "ΩΙ ΒΙΩΙ ΤΟ ΣΩΜΑ", "ΣΟΙ ΜΗ ΑΠΑΥΔΑΙ ΕΝ", "ΤΟΥΤΩΙ ΤΗΝ ΨΥΧΗΝ", "ΠΡΟΑΠΑΥΔΑΝ"]];
 function oldColumn(ctx, x0, y0, rows, h, seed) {
   const r = rng(seed);
   for (let i = 0; i < rows; i++) { let s = ''; const n = 13 + Math.floor(r() * 6); for (let k = 0; k < n; k++) s += r() < .14 ? ' ' : GRK[Math.floor(r() * GRK.length)];
@@ -396,18 +405,18 @@ function oldColumn(ctx, x0, y0, rows, h, seed) {
 function papyrus(ctx, prog) {
   const M0 = ctx.getTransform(); ctx.save(); ctx.setTransform(M0.multiply(MY_M));
   // masa tablası (koyu ceviz) papirüsün altında
-  ctx.fillStyle = '#6A4A32'; ctx.fillRect(-500, -300, 2400, 1100);
-  { const r = rng(4); ctx.strokeStyle = 'rgba(40,24,14,.25)'; ctx.lineWidth = 3; for (let i = 0; i < 26; i++) { const y = -280 + i * 42 + r() * 10; ctx.beginPath(); ctx.moveTo(-500, y); ctx.bezierCurveTo(200, y + 18, 800, y - 14, 1900, y + 6); ctx.stroke(); } }
+  ctx.fillStyle = '#B48E62'; ctx.fillRect(-500, -300, 2400, 1100); // tur 2: açık ahşap (koyu kahve değil)
+  { const r = rng(4); ctx.strokeStyle = 'rgba(120,84,46,.22)'; ctx.lineWidth = 3; for (let i = 0; i < 26; i++) { const y = -280 + i * 42 + r() * 10; ctx.beginPath(); ctx.moveTo(-500, y); ctx.bezierCurveTo(200, y + 18, 800, y - 14, 1900, y + 6); ctx.stroke(); } }
   // gölge, açık yaprak (lifli), iki uçta sarılı rulo
-  ctx.fillStyle = 'rgba(40,22,10,.35)'; ctx.fillRect(-60, 24, 1260, 420);
-  ctx.fillStyle = '#E6D3A2'; ctx.fillRect(0, 0, 1100, 400);
+  ctx.fillStyle = 'rgba(90,60,30,.25)'; ctx.fillRect(-60, 24, 1260, 420);
+  ctx.fillStyle = '#EFE0B4'; ctx.fillRect(0, 0, 1100, 400);
   { const r = rng(12); ctx.lineWidth = 2; for (let i = 0; i < 70; i++) { const y = r() * 400; ctx.strokeStyle = `rgba(150,120,70,${.10 + r() * .1})`; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1100, y + (r() - .5) * 4); ctx.stroke(); }
     ctx.lineWidth = 1.2; for (let i = 0; i < 40; i++) { const x = r() * 1100; ctx.strokeStyle = `rgba(150,120,70,${.025 + r() * .03})`; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + (r() - .5) * 4, 400); ctx.stroke(); }
     // kollesis (yaprak birleşimi): tek açık dikey şerit; yatay çizgiyle kesişen koyu çizgi yok
     ctx.fillStyle = 'rgba(255,248,220,.25)'; ctx.fillRect(560, 0, 14, 400); }
   for (const [x, sg] of [[0, -1], [1100, 1]]) { const g = ctx.createLinearGradient(x + sg * 0, 0, x + sg * 70, 0); g.addColorStop(0, '#C9AF78'); g.addColorStop(.5, '#EAD8A8'); g.addColorStop(1, '#A88C5A'); ctx.fillStyle = g; ctx.fillRect(Math.min(x, x + sg * 70), -14, 70, 428); }
   // önceki sütunlar (soluk, okunmaz), sonra bu günün satırları (koyu mürekkep, kalemle)
-  oldColumn(ctx, 50, 44, 17, 11, 31); oldColumn(ctx, 320, 44, 17, 11, 47); // önceki günlerin sütunları: küçük, soluk (okunaksıza yakın)
+  MY_OLD.forEach((col, ci) => col.forEach((s, i) => dipinto(ctx, s, 50 + ci * 285, 44 + i * 19.5, 11, { col: 'rgba(70,46,24,.45)', align: 'left', w: .1, ls: .22, seed: 31 + ci * 17 + i }))); // tur 2: gerçek Yunanca (VI.27–29), küçük ve soluk
   MY_LINES.forEach((s, i) => { const p = prog[i]; if (p > 0) dipinto(ctx, s, MY_X0, MY_Y0 + i * MY_DY + MY_LH / 2, MY_LH, { col: '#2A1A10', align: 'left', p, w: .075, ls: MY_LS, seed: 5 + i }); });
   ctx.restore();
 }
@@ -436,20 +445,46 @@ function reedHand(ctx, tip, a, k) {
   ctx.beginPath(); ctx.moveTo(70, -2); ctx.quadraticCurveTo(74, 2, 72, 6); ctx.stroke();
   ctx.restore();
 }
+// tur 2: yazan el (yakın) yeniden: kapalı avuç (parmaklar ayrı çizilmez), başparmak kalemin üstünde; işaret parmağı uzanmaz.
+// Bilek kısa, kol kumaşlı bir yenle (kıvrımlı, dalgalı kenar) sağ alttan kadraja girer. Yerel çerçeve: +x kalemin arka ucuna (sağ alt), uç orijinde.
+function fistPen(ctx, tip, a, k) {
+  ctx.save(); ctx.translate(tip[0], tip[1]); ctx.rotate(a); ctx.scale(k, k);
+  const fill = STY_FR.fill, ol = '#120C09', ln = STY_FR.cut;
+  const shape = (pts, f = fill, sm = .8) => { ctx.beginPath(); spline(ctx, pts, true, sm); ctx.fillStyle = f; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = ol; ctx.stroke(); };
+  // bilek (kısa) ve kapalı avuç: tek siluet
+  shape([[150, -16], [196, -16], [196, 40], [150, 44]]); // bilek (yenin içine girer)
+  shape([[48, 10], [60, -14], [90, -28], [128, -26], [156, -12], [166, 12], [160, 38], [144, 54], [128, 50], [114, 60], [98, 56], [82, 60], [64, 50], [50, 32]], fill, .7); // kapalı avuç: alt kenarda kıvrık parmakların siluet tümsekleri
+  // kamış kalem: uçtan avucun üstünden geçip arkaya
+  ctx.strokeStyle = '#7A5A34'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(14, -1); ctx.lineTo(230, -34); ctx.stroke();
+  ctx.strokeStyle = '#4A3420'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(16, -2); ctx.stroke();
+  // başparmak: kalemin üstüne kapanan kısa yastık (kalemin önünde)
+  shape([[66, -12], [88, -30], [118, -32], [130, -22], [110, -12], [86, -4]]);
+  ctx.strokeStyle = ln; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(70, 28); ctx.quadraticCurveTo(100, 38, 140, 30); ctx.stroke(); // kıvrık parmakların tek kazıma çizgisi
+  // yen: kalın yün, ağzı dalgalı; kıvrım çizgileri sıva rengi
+  // yen: düz kenarlar (spline taşması 'sivri koni' yapıyordu), ağzı dalgalı kumaş kenarı
+  ctx.beginPath(); ctx.moveTo(1100, -96); ctx.lineTo(206, -40); ctx.quadraticCurveTo(186, -40, 184, -26);
+  for (let i = 1; i <= 12; i++) { const u = i / 12; ctx.lineTo(184 + Math.sin(u * PI * 3) * 7 + u * 6, -26 + u * 98); }
+  ctx.quadraticCurveTo(192, 84, 210, 84); ctx.lineTo(1100, 170); ctx.closePath();
+  ctx.fillStyle = '#4E3426'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = ol; ctx.stroke();
+  ctx.strokeStyle = ln; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+  for (const [y0, y1] of [[-14, -50], [24, 30], [56, 110]]) { ctx.beginPath(); ctx.moveTo(214, y0); ctx.bezierCurveTo(360, y0 + 14, 600, y1 - 8, 1100, y1); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(196, -22); ctx.quadraticCurveTo(214, 18, 200, 60); ctx.stroke(); // yen ağzının iç kıvrımı
+  ctx.restore();
+}
 function sceneY(ctx, t) {
   const P = ZAMAN.planId('Y'), u = clamp((t - P.t0) / (P.t1 - P.t0));
   const { prog, tip, lift } = myWrite(t);
   baseView(ctx);
   // kamera kalemi yavaşça izler (satır satır aşağı kayar)
   const tw = myPl(tip[0], tip[1]), c0 = myPl(MY_X0 + 260, MY_Y0 + 60);
-  camAt(ctx, lerp(c0[0], tw[0], .35) + 40, lerp(c0[1], tw[1], .45) + 70, lerp(1.62, 1.74, E.sine(u)));
+  camAt(ctx, lerp(c0[0], tw[0], .35) - 60, lerp(c0[1], tw[1], .45) + 70, lerp(1.45, 1.55, E.sine(u)));
   papyrus(ctx, prog);
   // kandil: sağ üstte, aynı sıcak ışık (sahnenin tek odağı); papirüse yumuşak ışık
   const lp = myPl(1180, -60);
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, lp[0] - 60, lp[1] + 120, 700, 'rgba(255,214,150,.7)'); ctx.restore();
   oilLamp(ctx, lp[0] - 40, lp[1] - 10, 1.4, t, { br: 1, R: 300 });
   const tipW = [tw[0], tw[1] - 16 * lift];
-  reedHand(ctx, tipW, Math.atan2(-.5, -.86) + .05 * Math.sin(t * 1.3), .82);
+  fistPen(ctx, tipW, Math.atan2(.5, .86) + .04 * Math.sin(t * 1.3), .95);
   return {};
 }
 

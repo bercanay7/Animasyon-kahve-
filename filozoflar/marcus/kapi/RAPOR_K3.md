@@ -124,3 +124,51 @@ Tasarımda baştan kaçınılanlar:
 
 ## Lisans
 Dış varlık yok. Fontlar seri kopyası (Bebas Neue, OFL). Yunanca metin Leopold 1908, kamu malı (`kaynak/metin/kendime_dusunceler_yunanca_leopold.txt`, VI.30, dosya satırı 00405). Görevde 00404 yazıyordu; o satır yalnız "[30]" başlığı.
+
+## Tur 2 (yönetmenin notları, 2 Aralık)
+Kareler aynı adlarla yeniden üretildi; yeni olarak `kapak_A2_*` eklendi. Klasör 4,2 MB. Klip, nota uyularak yeniden render edilmedi: eski klipte tur 1 görüntüsü duruyor.
+
+| # | Not | Yapılan |
+|---|---|---|
+| 1 | Göz krem badem + koyu bebekti; saç boncuk dizisi | **Göz:** motor kopyasına `lk.eyeLine` eklendi (`lib/figure.js`). Göz tek sıcak okra üst kapak çizgisi (`#B8833F`) ve küçük okra nokta; badem zemin ve kazıma bebek yok. `eyeS` .7. **Saç:** `lk.curlJit` eklendi. Bukleler boyca (×0,75–1,35) ve yerce oynuyor, bazıları ikiz. Kesik çizgisi inceldi; bukleler tek tek boncuk değil, birleşik kütle. Enseden sakala dört bukle iniyor, kütlenin içinde altı kısa kıvrım kazıması var. |
+| 2 | Y'de robot el, çizgili boru kol, koyu masa | `reedHand` yerine `fistPen` yazıldı. **El:** tek koyu siluet kapalı avuç; parmaklar ayrı çizilmedi, yalnız alt kenarda kıvrık parmak tümsekleri ve tek kazıma çizgisi var. Başparmak kalemin üstüne kapanıyor; işaret parmağı uzanmıyor. **Kol:** kısa bilek, ardından kumaşlı yen. Ağzı dalgalı, kenarları düz; ilk denemede spline taşması "sivri koni" yapıyordu. Kol sağ alttan giriyor. **Masa:** açık ahşap (`#B48E62`), papirüs daha açık (`#EFE0B4`). Kamera 1,62'den 1,45'e açıldı. Kandil yine sağ üstte, tek sıcak odak. |
+| 3 | Sol sütunlarda anlamsız harf dizileri vardı | Rastgele diziler kaldırıldı. Yerine Leopold metninden gerçek Yunanca geldi: satır 00399 (VI.27), 00401 (VI.28) ve 00403 (VI.29). Hepsi büyük harfe çevrildi, aksan ve noktalama atıldı, iota subscriptum açıldı (ΩΙ, ΗΙ, ΑΙ). İki sütun hâlinde, 11 px, soluk. Yalnız Yunan glifleri kullanıldı (`MY_OLD`); Latin harfi yok. Yeni satırlar (VI.30) üçüncü sütun. |
+| 4 | C1/C2'de kucakta açık avuç; defter rulo okunmuyordu | Öteki el masada, kapalı avuç (`handF:'fist'`), rulonun sol sarılı ucunu tutuyor. **Papirüs:** iki sarılı uç, derinliğe yatık silindirler ve önde açık uç yüzü. Aradaki açık yaprakta satır izleri var. Uç yüzünde halka ya da merkez nokta yok, tek yumuşak gölge var (hedef okunmasın). Mürekkep hokkası rulodan uzağa kaydı. |
+| 5 | Kapak A: pencere kenarı açık halka; ¾ deneme | Açık kenar çizgisi kaldırıldı. Pencerenin içine bulanık (22 px), koyu siluet renginde kalın bir iç kenar çizildi; ışık koyuya yumuşakça geçiyor. İç sahne 29 px sağa kaydı, figür artık pencerede kesilmiyor. **A2 (`kapak_A2_*`):** burun konturdan taşmıyor. Sol konturda uzak kaş çıkıntısı, göz çukuru ve elmacık var, sağda kulak, sakal önde dolgun. 168 px'lik kopyalar: `kapak_A_168.jpg`, `kapak_A2_168.jpg`. |
+| 6 | Kapak B: mangal büyüsün, yukarı çıksın | Mangal %18 büyüdü (k .78 → .92), tomar demeti .74 → .87. 30 px yukarı çıktı, x 1170 → 1200. Gerekçeler: 60 px çıkınca alev "BİLMEK" satırına (taban y 318) değiyordu; sola kayınca "İSTEMEDİ"ye 25 px kalıyordu. Şimdi alevin ucu ≈ y 350, "İSTEMEDİ"den ≈ 70 px uzakta. Duman kaldırıldı, yazının içine yükseliyordu. Rozet bölgesi ölçüldü: ort 26,8, en çok 39,5; mangalın sağ ayağı ≈ x 1430'da bitiyor. |
+
+### Tur 2 ölçümleri
+| Kapak | ort. yazılı / yazısız | rozet bölgesi | en parlak %0,5 (yazısız) |
+|---|---|---|---|
+| A | 70,8 / 62,6 | 30,3 / en çok 32,3 | x 1322–1538, y 358–503 (kandil ve iç sahne) |
+| A2 | 70,4 / 62,2 | 30,3 / 32,3 | x 1322–1530, y 358–503 |
+| B | 80,2 / 64,5 | 26,8 / 39,5 | x 1044–1359, y 504–628 (alev) |
+
+**168 px:** üçüne de baktım.
+- A ve A2'de "koyu baş ve içinde ışıklı çadır" okunuyor. A ile A2 bu boyda neredeyse aynı; ¾ farkı ancak büyük boyda seçiliyor.
+- B'de yazı ve alev okunuyor.
+
+### Tur 2 simge taraması (düzeltilen her kare tam boy)
+- **C1, C2:**
+  - Göz artık beyaz ya da krem değil; karikatür birleşimi yok.
+  - Kapalı yumruk masada; kucakta açık avuç kalmadı.
+  - Rulo ucu düz yüzlü, halka yok.
+  - Kandil başın önünde ve altında; hale yok.
+- **Y:**
+  - İşaret parmağı uzanmıyor; "gösteren el" okuması yok.
+  - Kol, kumaş yen içinde ve tek parça; manken ya da eklem okunmuyor.
+  - İlk denemede yen ağzı sivri koniydi, düzeltildi.
+  - Kollesis şeridi tek açık dikey şerit; artı oluşmuyor.
+- **Kapak A ve A2:**
+  - Pencere kenarı artık yumuşak. Sol altta saç teli inceliğinde bir antialias kenarı seçiliyor; kör okumada sorulmalı.
+  - Işık başın içinde; halka okunmuyor.
+- **Kapak B:**
+  - Alev yazıya değmiyor.
+  - Tomar sayısı az; kitap okunmuyor.
+
+### Tur 2'den sonra açık kalanlar
+1. Klip tur 1 görüntüsüyle duruyor (yeniden render edilmedi, not 7).
+2. Kıvırcık saç daha düzensiz, ama küçük boyda yine "tümsekli kenar" okunuyor. Kör okumada sorulmalı.
+3. A2'nin ¾ etkisi zayıf: siluette iç ayrıntı olmadan ¾ ancak konturla anlatılabiliyor.
+4. Y'de yumruk büyük boyda biraz "eldiven" gibi duruyor; parmak tümsekleri yalnız alt kenarda.
+5. C1/C2'de sol el rulonun sol ucunu tamamen örtüyor; o uç yalnız elin altında, sağ uç görünüyor.
