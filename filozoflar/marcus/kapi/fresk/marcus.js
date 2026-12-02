@@ -511,7 +511,7 @@ function sealedBundle(ctx, x, y, k, o = {}) {
   ctx.strokeStyle = '#6A2E1E'; ctx.lineWidth = 5; ctx.lineCap = 'round';
   for (const cx of [-90, 80]) { ctx.beginPath(); ctx.moveTo(cx - 6, -80); ctx.bezierCurveTo(cx + 4, -40, cx - 4, 10, cx + 6, 50); ctx.stroke(); }
   ctx.beginPath(); ctx.moveTo(80, 12); ctx.quadraticCurveTo(110, 34, 104, 62); ctx.stroke();
-  ctx.fillStyle = '#7A3A24'; ctx.beginPath(); ctx.ellipse(104, 70, 17, 14, .2, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#4E3A2A'; ctx.beginPath(); ctx.ellipse(104, 70, 17, 14, .2, 0, TAU); ctx.fill();
   ctx.fillStyle = '#9A5236'; ctx.beginPath(); ctx.ellipse(101, 67, 10, 8, .2, 0, TAU); ctx.fill(); // mühür baskısı: düz, içinde şekil yok
   // yanma: sol alt köşeden kömürleşme ve kıvrılma (kâğıt "kitap" değil: tomar ucu)
   if (o.char > 0) { ctx.globalAlpha = clamp(o.char); ctx.fillStyle = 'rgba(40,22,12,.85)'; ctx.beginPath(); ctx.ellipse(-150, 20, 60 * o.char + 10, 26 * o.char + 6, 0, 0, TAU); ctx.fill(); ctx.globalAlpha = 1; }

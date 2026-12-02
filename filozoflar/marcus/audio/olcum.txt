@@ -1,40 +1,37 @@
-!! vo/vo.wav yok: telefon bandı bölümü TAHMİN (anlatım saniye düzeyi = müzik LUFS + 13 - 2, sabit); timeline.js GEÇİCİ
-
 == 1. music.wav düzey eğrisi (saniye saniye RMS)
-tam bant: medyan -18.1 dBFS | -60 dB üstü saniye 632/632 | -40 dB üstü 630
-300 Hz üstü: medyan -26.9 dBFS | -60 dB üstü saniye 630/632
+tam bant: medyan -17.8 dBFS | -60 dB üstü saniye 474/474 | -40 dB üstü 470
+300 Hz üstü: medyan -26.2 dBFS | -60 dB üstü saniye 473/474
 bölüm bölüm (music.wav, saniye RMS; tam bant medyan | 300 Hz üstü medyan | -60 dB üstü saniye):
-  A Kanca     0:00–0:46   -17.2 |  -25.4 |  46/46
-  B Çocuk     0:46–1:44   -18.2 |  -26.9 |  58/58
-  C Ordugâh   1:44–3:55   -17.4 |  -26.5 | 131/131
-  D İhanet    3:55–4:55   -18.0 |  -27.9 |  60/60
-  E Bedel     4:55–6:59   -17.8 |  -27.2 | 124/124
-  F Güneş     6:59–8:32   -19.0 |  -27.7 |  93/93
-  G Defter    8:32–10:11   -19.3 |  -27.4 |  99/99
-  - kuyruk    10:11–10:32   -14.8 |  -20.9 |  21/21
-  Cassius ve baş E02–E03 4:59–5:18: medyan -26.1 dBFS, -60 üstü 19/19 (sessizliğe yakın: yalnız ince dron)
-  son soru G11 9:53–10:02: medyan -39.1 dBFS (temiz: müzik -12 dB kısılı)
-  F08 sonrası sessizlik (7:57, 50 ms dilimler, -60 dB altı): 9 dilim = 0.45 sn
-  en sessiz 10 sn aralıklar: 5:02–5:12 -26.2 dB, 5:12–5:22 -23.4 dB, 7:18–7:28 -21.1 dB, 8:39–8:49 -21.2 dB, 9:53–10:03 -34.5 dB
-efekt.wav: -60 dB üstü saniye 316/632 (seyrek olmalı)
+  A Kanca     0:00–0:35   -16.8 |  -24.5 |  35/35
+  B Çocuk     0:35–1:19   -17.2 |  -26.1 |  44/44
+  C Ordugâh   1:19–2:55   -17.2 |  -26.1 |  96/96
+  D İhanet    2:55–3:40   -17.5 |  -26.1 |  45/45
+  E Bedel     3:40–5:12   -18.3 |  -27.1 |  92/92
+  F Güneş     5:12–6:23   -18.0 |  -26.5 |  71/71
+  G Defter    6:23–7:36   -19.2 |  -27.2 |  73/73
+  - kuyruk    7:36–7:54   -15.3 |  -20.9 |  18/18
+  Cassius ve baş E02–E03 3:42–3:56: medyan -22.1 dBFS, -60 üstü 14/14 (sessizliğe yakın: yalnız ince dron)
+  son soru G11 7:21–7:28: medyan -40.5 dBFS (temiz: müzik -12 dB kısılı)
+  F08 sonrası sessizlik (5:56, 50 ms dilimler, -60 dB altı): 9 dilim = 0.45 sn
+  en sessiz 10 sn aralıklar: 3:44–3:54 -23.1 dB, 3:54–4:04 -20.4 dB, 6:31–6:41 -20.6 dB, 7:01–7:11 -21.1 dB, 7:20–7:30 -24.7 dB
+efekt.wav: -60 dB üstü saniye 252/474 (seyrek olmalı)
 
 == 2. telefon bandı (300 Hz-8 kHz), tonlu müzik miksteki kazancıyla
-music.wav ölçeği; music.wav -14.8 LUFS → varsayılan anlatım saniye düzeyi -3.8 dBFS (telefon bandı; LUFS+13-2)
-tüm müzik (doku dahil): medyan -26.9 dBFS
-TONLU müzik: medyan -26.9 | konuşmada -26.9 | konuşma dışı -27.5
-konuşmada tonlu müzik − anlatım: medyan -23.1 dB, en kötü %10: -26.5
-kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -18.1 dBFS | aralarda (konuşmasız saniyeler) -18.2 dBFS | fark -0.1 dB
-kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -26.9 dBFS | aralarda -27.5 dBFS | fark -0.6 dB  (konuşmasız saniye: 69)
-tonlu müziğin telefonda duyulduğu saniye: 449/632 (%71)
+kazançlar anlatım/müzik/efekt: [2.3139 0.1846 0.2749] | artık/miks dB: -17.9
+tüm müzik (doku dahil): medyan -40.9 dBFS
+TONLU müzik: medyan -40.9 | konuşmada -41.0 | konuşma dışı -40.3
+konuşmada tonlu müzik − anlatım: medyan -19.6 dB, en kötü %10: -25.8
+kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -17.8 dBFS | aralarda (konuşmasız saniyeler) -17.8 dBFS | fark -0.0 dB
+kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -26.3 dBFS | aralarda -25.6 dBFS | fark 0.8 dB  (konuşmasız saniye: 39)
+konuşmada müzik (miksteki kazancıyla, tam bant) − anlatım: medyan -15.0 dB
+tonlu müziğin telefonda duyulduğu saniye: 401/474 (%85)
 
 == 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
-4 aralık, toplam 35 sn
-  5:01–5:17 (16 sn) [E02] E02-E03 Cassius ve baş: sessizliğe yakın, yalnız ince dron (bilerek)
-  7:10–7:15 (5 sn) [F02] BİLEREK DEĞİL
-  8:45–8:51 (6 sn) [G03] G03 "yine sessizlik": yalnız alçak dron (bilerek)
-  9:53–10:01 (8 sn) [G11] G11 son soru temiz (bilerek)
+2 aralık, toplam 21 sn
+  3:43–3:56 (13 sn) [E02] E02-E03 Cassius ve baş: sessizliğe yakın, yalnız ince dron (bilerek)
+  7:21–7:29 (8 sn) [G10] G11 son soru temiz (bilerek)
 
-== 4. audio/mix_onizleme.wav
-entegre -14.0 LUFS, gerçek tepe -1.5 dBTP, LRA 5.3 LU
-  E02-E03 Cassius ve baş: sessizliğe yakın, yalnız ince dron (bilerek): miks düzeyi -17 -19 -29 -23 -22 -23 -22 -21 -21 -22 -25 -27 -22 -20 -25 -23
-  G11 son soru temiz (bilerek): miks düzeyi -36 -35 -35 -35 -35 -39 -37
+== 4. audio/mix.wav
+entegre -14.2 LUFS, gerçek tepe -1.5 dBTP, LRA 4.2 LU
+  E02-E03 Cassius ve baş: sessizliğe yakın, yalnız ince dron (bilerek): miks düzeyi -16 -16 -22 -19 -24 -16 -19 -28 -18 -23 -14
+  G11 son soru temiz (bilerek): miks düzeyi -14 -16 -17 -19

@@ -40,38 +40,52 @@
     O.hands(ctx, f, [lerp(3, 10, tk), lerp(10, 2 + wv, tk)], [-2, 10]);
     O.fig(ctx, f);
   };
-  // kalabalık: dağınık, iki derinlik, farklı yön ve boy; hands 0..1 kollar kalkar (her figür kendi gecikmesi ve yüksekliğiyle)
+  // kalabalık (başkan bulgusu sonrası): seyrek, birbirine değmez, sıra/saf yok; çoğu kolları inik BAĞIRIR (baş geriye, ağız açık, omuz kalkık).
+  // Yalnız 3–4 kişi sekizi sayar: iki el yan yana, göğüs/yüz hizasında, kendi önünde (birinde beş, ötekinde üç açık parmak); dirsek bükük,
+  // kol kürsüye uzanmaz, avuç kürsüye dönmez (sayanlar kürsüye sırtını ya da yanını döner, birbirine bakar). Yükseklik ve zaman farklı.
   const CROWD = (() => { const r = rng(57), out = [];
-    const back = [60, 210, 380, 520, 690, 860, 1010, 1160], front = [130, 320, 480, 640, 830, 990, 1150];
-    back.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 880 + r() * 14, s: 3.4 + r() * .3, dir: r() < .8 ? 1 : -1, k: i, row: 0 }));
-    front.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 990 + r() * 18, s: 4.6 + r() * .4, dir: r() < .85 ? 1 : -1, k: i + 8, row: 1 }));
-    out.forEach(c => { c.lag = r() * .5; c.hy = 17 + r() * 5; c.hx = 8 + r() * 3; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
+    // (x, y, ölçek, yön); yön: -1 sola (kürsüden öteye), 1 sağa (kürsüye). Arka ve ön figürlerin x'i birbirinin arasına düşer (değmez)
+    const P = [[70, 862, 3.3, 1], [300, 884, 3.5, 1], [520, 856, 3.2, -1], [745, 892, 3.6, 1], [975, 868, 3.3, 1], [1160, 880, 3.4, -1],
+      [185, 1000, 4.5, -1], [415, 968, 4.3, 1], [640, 1012, 4.7, -1], [870, 978, 4.4, 1], [1090, 1004, 4.6, 1]];
+    const COUNT = { 2: [.0, 5, 11], 6: [.35, 7.5, 12], 8: [.7, 4.5, 11.5], 9: [1.0, 6.5, 12.5] }; // sayan: [gecikme, el yüksekliği (omuzdan yukarı, birim), ileri]
+    P.forEach(([x, y, s, dir], k) => { const c = { x, y, s, dir, k, seed: 580 + k, lag: r() * .35, cnt: COUNT[k] || null };
+      if (c.cnt && k === 9) c.dir = -1; // 9 sağdaki komşusuna değil, soldakine döner
+      c.lk = k % 3 === 0 ? O.LK_Y(k) : { ...O.LK_T[k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][k % 4] }; out.push(c); });
     return out.sort((a, b) => a.y - b.y); })();
+  // açık el (parmaklar yukarı, avuç kişinin kendine dönük): n açık parmak, kalanı kıvrık
+  const fingerHand = (ctx, w, s, n, tilt) => {
+    ctx.save(); ctx.translate(...w); ctx.rotate(tilt); ctx.fillStyle = MAR.STY_FR.fill; ctx.strokeStyle = MAR.STY_FR.cut; ctx.lineWidth = Math.max(1, .18 * s); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.ellipse(0, -1.4 * s, 1.35 * s, 1.5 * s, 0, 0, TAU); ctx.fill();
+    for (let i = 0; i < 5; i++) { const a = (i - 2) * .22, open = i < n, L = open ? 2.3 * s : .8 * s, bx = (i - 2) * .55 * s, by = -2.4 * s;
+      ctx.strokeStyle = MAR.STY_FR.fill; ctx.lineWidth = .62 * s; ctx.beginPath(); ctx.moveTo(bx, by + .6 * s); ctx.lineTo(bx + Math.sin(a) * L, by - Math.cos(a) * L); ctx.stroke(); }
+    ctx.restore();
+  };
   const crowd = (ctx, t, o = {}) => {
+    const sh0 = o.shout || 0;
     for (const c of CROWD) {
-      const up = clamp((o.hands || 0) * 1.3 - c.lag), up2 = clamp((o.hands2 || 0) * 1.3 - c.lag) * (c.two ? 1 : 0), go = o.leave || 0;
-      const x = c.x + (o.away ? -go * (260 + c.k * 17) * (c.k % 2 ? 1 : .6) : 0), dir = go > .2 ? -1 : c.dir;
-      const f = O.stand(x, c.y, c.s, dir, c.lk, c.seed, { neck: -.05 * up, head: -.08 * up + .04 * Math.sin(t * 1.1 + c.k), handN: up > .2 ? 'open' : 'flat', handF: up2 > .2 ? 'open' : 'flat' }, { idle: .8 });
-      const sway = Math.sin(t * 2.6 + c.k) * .8 * up;
-      // tek eklem hesabı: el hedefleri leğen (inik) ve omuz (kalkık, dirsek bükük) göreli
-      { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder), hp = jointPt(ctx, M, J.hip), s = c.s;
-        const dN = [hp[0] + 2 * s * dir, hp[1] + 9 * s], dF = [hp[0] - 1 * s * dir, hp[1] + 10 * s];
-        f.ik.hN = up > 0 ? lerp2(dN, [sh[0] + c.hx * s * dir, sh[1] - c.hy * s + sway * s], E.io2(up)) : dN;
-        f.ik.hF = up2 > 0 ? lerp2(dF, [sh[0] + (c.hx + 4) * s * dir, sh[1] - (c.hy - 5) * s - sway * s], E.io2(up2)) : dF; }
+      const s = c.s, dir = c.dir, sh = c.cnt ? 0 : clamp(sh0 * 1.25 - c.lag) * (1 - .5 * clamp(o.calm || 0)), cu = c.cnt ? ramp(o.t || t, (o.tS || 0) + c.cnt[0] - .2, (o.tS || 0) + c.cnt[0] + .5, E.io2) * (1 - clamp(o.calm || 0)) : 0;
+      const f = O.stand(c.x, c.y, s, dir, c.lk, c.seed, { torso: -.05 * sh, neck: -.12 * sh + .04 * cu, head: -.22 * sh + .08 * cu + .03 * Math.sin(t * 1.1 + c.k), mouthFlat: sh < .15, mouthOpen: sh > .15 ? .5 + .25 * Math.sin(t * 9 + c.k) * sh : 0, handN: cu > .3 ? 'fist' : 'flat', handF: cu > .3 ? 'fist' : 'flat' }, { idle: .8 });
+      const { J, M } = joints(ctx, f), shp = jointPt(ctx, M, J.shoulder), hp = jointPt(ctx, M, J.hip);
+      const lift = sh * 1.2 * s; // omuz kalkar: kollar biraz yukarı, bele
+      const dN = [hp[0] + 3 * s * dir, hp[1] + 8 * s - lift], dF = [hp[0] + 1 * s * dir, hp[1] + 9 * s - lift];
+      let wN = dN, wF = dF;
+      if (cu > 0) { const [, hgt, fw] = c.cnt; wN = lerp2(dN, [shp[0] + fw * s * dir, shp[1] - hgt * s + 3 * s], E.io2(cu)); wF = lerp2(dF, [shp[0] + (fw + 1.5) * s * dir, shp[1] - hgt * s + 10.5 * s], E.io2(cu)); // ikinci el belirgin biçimde aşağıda ve önde: iki el simetrik değil (dua okunmasın) }
+      f.ik.hN = wN; f.ik.hF = wF;
       O.fig(ctx, f);
+      if (cu > .3) { const k = clamp((cu - .3) / .4); ctx.save(); ctx.globalAlpha *= k; fingerHand(ctx, wF, s * 1.5, 3, .75 * dir); fingerHand(ctx, wN, s * 1.5, 5, .3 * dir); ctx.restore(); }
     }
   };
 
   // P056 · geniş · F03 · Roma, meydan: kalabalık (sırasız); Marcus kürsüde
-  //   (ara) 'halka'da Marcus elini açar (bükük). F03@Sekiz: kalabalıktan eller kalkar (açık avuç, dirsek bükük, farklı yükseklik).
-  //   (ara) 'elleriyle'de ikinci eller de kalkar. F03@altın: kamera Marcus'a döner.
+  //   (ara) 'halka'da Marcus elini açar (bükük). F03@Sekiz: kalabalık bağırır (baş geriye, ağız açık; kollar inik); 3–4 kişi
+  //   kendi önünde iki elle sekizi sayar (sırayla, farklı yükseklikte; kürsüye dönük değil). (ara) 'elleriyle': sayanlar artar. F03@altın: kamera Marcus'a döner.
   plan('P056', (ctx, st) => {
     const t = st.t, tS = PE('P056', 0), tAl = PE('P056', 1), tH = Wd('F03', 'halka'), tE = Wd('F03', 'elleriyle');
     const k = ramp(t, tAl - .6, tAl + 1.2, E.io2);
     baseT(ctx); camAt(ctx, lerp(lerp(860, 900, E.sine(st.p)), 1420, k), lerp(560, 520, k), lerp(1.0, 1.75, k));
     forum(ctx, t);
     marcusRostra(ctx, t, { talk: ramp(t, tH - .2, tH + .6, E.io2) * (1 - .6 * ramp(t, tS - .2, tS + .6, E.io2)), head: .04 * ramp(t, tS, tS + .5) });
-    crowd(ctx, t, { hands: ramp(t, tS - .15, tS + .9, E.io2) * (1 - .35 * ramp(t, tAl, tAl + 1.2, E.io2)), hands2: ramp(t, tE - .2, tE + .8, E.io2) * (1 - ramp(t, tAl, tAl + 1.2, E.io2)) });
+    crowd(ctx, t, { shout: ramp(t, tS - .15, tS + .5, E.io2), tS, calm: ramp(t, tAl + .3, tAl + 1.5, E.io2) });
   }, { over: (ctx, st) => kunye(ctx, 'Cassius Dio 72.32', st.lt, st.d) });
 
   // P057 · yakın · F04 · Marcus gülümser (tek gülümseme yeri: kaynakta var)
