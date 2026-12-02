@@ -93,7 +93,7 @@ b('E', E, 'Avidius Cassius yolda bir yüzbaşının saldırısına uğramış; b
   tts='Avidius Kasius yolda bir yüzbaşının saldırısına uğramış; bir başka subay işini bitirmiş.')
 b('E', E, 'Başını kesip Marcus\'a götürüyorlar. Marcus bakmaya dayanamıyor; onlar daha yaklaşmadan, gömülmesini emrediyor.',
   'DIO 72.28.1 "οὐδὲ τὴν κεφαλὴν αὐτοῦ ἰδεῖν ὑπέμεινεν, ἀλλὰ πρὶν πλησιάσαι τοὺς αὐτόχειρας ταφῆναί που ἐκέλευσεν" (dio 00711–00715). Görüntüde baş yok (Fable Ö5).')
-b('E', E, 'Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı.',
+b('E', E, 'Bence bu hikâyenin bedeli burada: affetmeye hazırlanan adamın elinden o fırsat alındı. Ona yalnız bir seçim kaldı: bilmemek.',
   'Kurye "ben" 2. İkinci dayanak: HA Avidius Cassius 8.1 "doluit ereptam sibi esse occasionem misericordiae" (ha_avidius 00010).', 'BEDEL 2 (doruk)')
 b('E', E, 'Sonra isyancılardan birinin sandıklarında bulunan bütün yazılar önüne getiriliyor.', 'DIO 72.29.2 "τὰ ἐν τοῖς κιβωτίοις εὑρεθέντα τοῦ Πούδεντος" (Pudens adsız; Fable E3).')
 b('E', E, 'Marcus hiçbirini okumuyor. Hepsini yok ettiriyor.', 'DIO 72.29.2 "διέφθειρε μηδὲν ἀναγνούς".', 'TEPKİ 2')
@@ -149,7 +149,7 @@ b('G', G, 'Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan 
 b('G', G, 'Oysa Marcus bir sayfada kendine şöyle yazmıştı: "Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et."',
   'KD III.14 "Μηκέτι πλανῶ· οὔτε γὰρ τὰ ὑπομνημάτιά σου μέλλεις ἀναγινώσκειν … σπεῦδε οὖν εἰς τέλος" (leopold 00140). Notlarına kendisi "küçük notlar" (ὑπομνημάτια) diyor (haines 00259–00261).',
   tts='Oysa Marcus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.')
-b('G', G, 'O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz.',
+b('G', G, 'O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.',
   'Ayna, kaynağın gerekçesiyle (Fable Ö2: gerekçe mahremiyete kaydırılmadı).', 'M (olgu yan yana)')
 b('G', G, 'Bir okumaya göre bu defter bir mektuptu; alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.', 'İşaretli okuma; hüküm açık.', 'M (işaretli okuma)')
 b('G', G, 'Sana ihanet edenlerin mektupları elinde olsa, onları okumadan yakabilir miydin?', 'Son soru (tek soru; Fable Ö3). Başlığın sorusu sabit yoruma.', 'SON SORU')
@@ -157,7 +157,7 @@ b('G', G, 'Serinin son bölümü, Marcus\'un kürsü kurduğu okula dönüyor: A
   'Seri kuralı (merkez K2): yayında olmayan bölüm vaat edilmez; bitiş ekranının büyük öğesi oynatma listesi. Aristoteles ekim olarak kalır. "Ekranda" son 20 sn içinde (seslendirmeden sonra ölçülür).', 'BİTİŞ')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
-           'revizyon': 'rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
+           'revizyon': 'rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
            'not': 'Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.',
            'segments': S}, open(os.path.join(ROOT, 'senaryo.json'), 'w'), ensure_ascii=False, indent=1)
 w = sum(len(s['alt'].split()) for s in S)

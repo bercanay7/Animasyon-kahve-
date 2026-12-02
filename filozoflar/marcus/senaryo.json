@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
- "revizyon": "rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
+ "revizyon": "rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
  "not": "Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.",
  "segments": [
   {
@@ -286,8 +286,8 @@
   {
    "id": "E04",
    "bolum": "Okunmayan mektuplar",
-   "tts": "[calmly] Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı.",
-   "alt": "Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı.",
+   "tts": "[calmly] Bence bu hikâyenin bedeli burada: affetmeye hazırlanan adamın elinden o fırsat alındı. Ona yalnız bir seçim kaldı: bilmemek.",
+   "alt": "Bence bu hikâyenin bedeli burada: affetmeye hazırlanan adamın elinden o fırsat alındı. Ona yalnız bir seçim kaldı: bilmemek.",
    "kaynak": "Kurye \"ben\" 2. İkinci dayanak: HA Avidius Cassius 8.1 \"doluit ereptam sibi esse occasionem misericordiae\" (ha_avidius 00010).",
    "isaret": "BEDEL 2 (doruk)"
   },
@@ -507,8 +507,8 @@
   {
    "id": "G09",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz.",
-   "alt": "O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz.",
+   "tts": "[calmly] O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.",
+   "alt": "O başkalarının mektuplarını, nefret etmek zorunda kalmamak için okumadı. Kendine, notlarını okumayacağını yazdı. Biz okuyoruz; cümlelerini koparıp birbirimize gönderiyoruz.",
    "kaynak": "Ayna, kaynağın gerekçesiyle (Fable Ö2: gerekçe mahremiyete kaydırılmadı).",
    "isaret": "M (olgu yan yana)"
   },
