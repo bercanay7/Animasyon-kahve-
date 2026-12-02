@@ -297,7 +297,11 @@
       const x = 960 + dir * (v * 1.5 * (t - t0) + 60 + (li * 53) % 160), lk = lkW.STU(li); let J0, M0;
       const app = clamp((t - t0) / .4);
       lekWalk(ctx, t, x, s, dir, lk, { seed: 80 + li, fl: gy, stride: 30, a: app, onJoints: (j, m) => { J0 = j; M0 = m; }, p: { shN: .15, elN: 1.2, handN: 'fist' } });
-      if (J0) { const wr = jointPt(ctx, M0, J0.AN.wr); ctx.save(); ctx.globalAlpha *= app; ctx.translate(wr[0], wr[1] - 2 * s); ctx.rotate(dir * .35); ctx.fillStyle = '#EFE2C4'; ctx.fillRect(-1.8 * s, -9 * s, 3.6 * s, 18 * s); ctx.strokeStyle = SK.sepia; ctx.lineWidth = 1.6; ctx.strokeRect(-1.8 * s, -9 * s, 3.6 * s, 18 * s); ctx.restore(); }
+      if (J0) { const wr = jointPt(ctx, M0, J0.AN.wr); ctx.save(); ctx.globalAlpha *= app; ctx.translate(wr[0], wr[1]); ctx.scale(dir, 1); ctx.rotate(-.12);
+        // K4 (Fable hassasiyet [3]): dik rulo + önünden geçen kol haç okunuyordu → yatay silindir, el ucundan tutar (kesişim yok)
+        ctx.fillStyle = '#EFE2C4'; ctx.strokeStyle = SK.sepia; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(-1 * s, -1.8 * s, 15 * s, 3.6 * s, 1.8 * s); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(14 * s, 0, .9 * s, 1.8 * s, 0, 0, TAU); ctx.stroke();
+        ctx.strokeStyle = 'rgba(74,48,32,.45)'; ctx.lineWidth = 1.1; for (const k of [4.5, 9]) { ctx.beginPath(); ctx.moveTo(k * s, -1.8 * s); ctx.lineTo(k * s, 1.8 * s); ctx.stroke(); } ctx.restore(); }
     }
   }, { mb: 4, post: POSTW });
 })();

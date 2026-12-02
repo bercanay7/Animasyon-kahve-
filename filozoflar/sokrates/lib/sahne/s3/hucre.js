@@ -280,15 +280,15 @@
   // ağlama: avuç gözlerin üstünde, parmaklar kulağa doğru (dua ya da düşünme jesti okunmasın); k 0..1
   const weep = (ctx, f, k = 1) => { if (k <= 0) return f; const { J, M } = joints(ctx, f), hp = headPt(ctx, J, M, [8.6, -5.4]), w0 = jointPt(ctx, M, J.AN.wr);
     return { ...f, ik: { ...(f.ik || {}), hN: lerp2(w0, hp, E.io2(k)) }, p: { ...f.p, wrN: 1.45 * k, handN: 'flat', neck: (f.p.neck || 0) + .22 * k, head: (f.p.head || 0) + .18 * k, blink: k > .5 ? 1 : f.p.blink } }; };
-  const KX = 560, PHX = 760, SOX = 1100; // Kriton'un taburesi, Phaidon'un alçak taburesi, Sokrates'in yatak kenarındaki yeri
+  const KX = 560, PHX = 800, SOX = 1190; // K4 (Fable hassasiyet [1]): Sokrates yatakta sağa, Phaidon araya; dizler birbirine değmez // Kriton'un taburesi, Phaidon'un alçak taburesi, Sokrates'in yatak kenarındaki yeri
   const kriStool = (ctx) => stool(ctx, KX, FL, 120, 160);
   const kriton = (p = {}, o = {}) => S3.seated(KX + 12, FL - 172, 6.4, 1, LK_KRI, p, { seed: 17, fd: 25, ...o });
-  const sokSeat = (x, dir, p = {}, o = {}) => S3.seated(x, BY - 8 - 4 * SS, SS, dir, LK_SOK, p, { seed: 3, fd: 24, ...o });
+  const sokSeat = (x, dir, p = {}, o = {}) => S3.seated(x, BY - 8 - 4 * SS, SS, dir, LK_SOK, p, { seed: 3, fd: 15, ...o }); // K4: fd 24→15, bacak yataktan aşağı iner, Phaidon'un kucağına uzanmaz
   // öğrenciler (solda, sırasız): [x, tür, yön, ölçek]; tür 'a' ayakta, 'o' alçak taburede
-  const STU = [[1590, 'a', -1, 6.2, 2], [330, 'a', 1, 6.55, 1], [760, 'o', 1, 6.3, 0]]; // dağınık: biri sağda kapının yanında, biri solda ayakta, Phaidon alçak taburede
+  const STU = [[1590, 'a', -1, 6.2, 2], [330, 'a', 1, 6.55, 1], [800, 'o', 1, 6.3, 0]]; // dağınık: biri sağda kapının yanında, biri solda ayakta, Phaidon alçak taburede
   const lowStool = (ctx, x) => stool(ctx, x, FL, 90, 100);
-  const student = (i, p = {}, o = {}) => { const [x, k, dir, s, li] = STU[i], lk = S3.LK.stu(li);
-    return k === 'a' ? S3.standing(x, s, dir, lk, p, { seed: 31 + i, ...o }) : S3.seated(x + 10, FL - 112, s, dir, lk, p, { seed: 31 + i, fd: 22, ...o }); };
+  const student = (i, p = {}, o = {}) => { const [x0, k, dir, s, li] = STU[i], lk = S3.LK.stu(li), x = x0 + (o.dx || 0); // o.dx: plan başına kaydırma (K4)
+    return k === 'a' ? S3.standing(x, s, dir, lk, p, { seed: 31 + i, ...o }) : S3.seated(x + 10, FL - 112, s, dir, lk, p, { seed: 31 + i, fd: 15, ...o }); };
   const holdCup = (ctx, M, J, w, o = {}) => { const wr = jointPt(ctx, M, J.AN.wr); S3.kase(ctx, wr[0] + (o.dx || 0), wr[1] - w * .02 + (o.dy || 0), w, { view: .36, ...o }); return wr; };
   const zehWalk = (ctx, t, x, dir, o = {}) => { let J0, M0; const J = S3.walk(ctx, t, x, SS, dir, S3.LK.ZEH, { seed: 61, onJoints: (j, m) => { J0 = j; M0 = m; }, ...o }); return { J: J0, M: M0 }; };
 
@@ -411,18 +411,21 @@
     // kâse (başın önünde): kalkıkken kulplar ve çanağın kenarı başın iki yanından görünür
     const cupA = clamp(up * 4) * (1 - clamp(down * 2.5)); // yarı saydam 'hayalet' kâse olmasın
     // tur 2: kâse başın üstüne çıkmaz; ağız hizasına kalkar, başın arkasında kaybolur; kulplar yalnız kulak hizasında az görünür (kısa yay: alt karelerde kopya yok)
-    if (cupA > .01) { const cy = lerp(by + 250, by + 128, up), cw = 286;
+    if (cupA > .01) { const cy = lerp(by + 250, by + 128, up), cw = 150; // K4 (Fable hassasiyet [4]): kâse başın arkasında kalır, kulplar başın çevresinde halka yapmaz
       ctx.save(); ctx.globalAlpha *= cupA; S3.kase(ctx, bx, cy, cw, { view: .16, rot: -.04 * drink }); ctx.restore(); }
     const fo = lerp2(elR, [elR[0] + 6, 1010], down); // inişte sağ ön kol
     const shapes = [
       { path: c => { c.moveTo(bx - 170, 1220); c.bezierCurveTo(bx - 200, 980, bx - 215, 760, bx - 150, 700); c.quadraticCurveTo(bx - 80, 650, bx, 650); c.quadraticCurveTo(bx + 80, 650, bx + 150, 700); c.bezierCurveTo(bx + 215, 760, bx + 200, 980, bx + 170, 1220); c.closePath(); }, fill: body },
       { path: c => spline(c, limb(shL, elL, 46, 34)), fill: body }, { path: c => spline(c, limb(shR, elR, 46, 34)), fill: body },
-      { path: c => c.arc(elL[0], elL[1], 34, 0, TAU), fill: body }, { path: c => c.arc(elR[0], elR[1], 34, 0, TAU), fill: body },
+      { path: c => c.arc(elL[0], elL[1], 30, 0, TAU), fill: body }, { path: c => c.arc(elR[0], elR[1], 30, 0, TAU), fill: body },
       { path: c => { c.moveTo(bx - 52, 600); c.lineTo(bx + 52, 600); c.lineTo(bx + 66, 680); c.lineTo(bx - 66, 680); c.closePath(); }, fill: skin }, // ense
       { path: c => { c.moveTo(bx, by - 120); c.bezierCurveTo(bx + 70, by - 120, bx + 92, by - 60, bx + 90, by + 4); c.bezierCurveTo(bx + 88, by + 70, bx + 50, by + 108, bx, by + 110); c.bezierCurveTo(bx - 50, by + 108, bx - 88, by + 70, bx - 90, by + 4); c.bezierCurveTo(bx - 92, by - 60, bx - 70, by - 120, bx, by - 120); }, fill: skin }, // baş (arkadan)
       { path: c => { for (const sg of [-1, 1]) { c.moveTo(bx + sg * 84, by - 14); c.quadraticCurveTo(bx + sg * 112, by - 10, bx + sg * 106, by + 22); c.quadraticCurveTo(bx + sg * 100, by + 44, bx + sg * 82, by + 40); c.closePath(); } }, fill: skin }, // kulaklar
     ];
     if (down > .02) shapes.push({ path: c => spline(c, limb(elR, fo, 32, 26)), fill: body });
+    // K4 (Fable hassasiyet [4]): ön kollar başa doğru içe kıvrılır; dirsek yuvarlağı tek başına yumruk okunuyordu
+    else if (up > .05) { const k = clamp(up * 1.4), hL = lerp2(elL, [bx - 40, by + 18], k), hR = lerp2(elR, [bx + 40, by + 18], k); // ön kol başın yanından öne (yüze) gider, başın arkasında kaybolur
+      shapes.push({ path: c => spline(c, limb(elL, hL, 30, 22)), fill: body }, { path: c => spline(c, limb(elR, hR, 30, 22)), fill: body }); }
     S3.union(ctx, shapes, { ink, lw: 3.2, detail: c => {
       // ense saçı: kulaktan kulağa koyu, alt kenarı bukleli (kırçıl birkaç tel); kel tepe kil tonunda
       c.fillStyle = '#1C110B'; c.beginPath(); c.moveTo(bx - 88, by - 6); c.bezierCurveTo(bx - 60, by + 4, bx + 60, by + 4, bx + 88, by - 6);
@@ -451,13 +454,14 @@
     bg(ctx, t); kriStool(ctx); S3.bed(ctx); S3.lamp(ctx, t, 1690, FL - 4); lowStool(ctx, PHX);
     // Phaidon (taburede) yüzünü himation'la örter ('gözyaşlarını'); ayaktaki öğrenci başını eğer ('ağlamaya'); diğeri eli yüzünde
     const cov = ramp(t, tGz - .1, tGz + .6, E.io2), bow = ramp(t, tAg - .1, tAg + .6, E.io2);
-    fig(ctx, weep(ctx, student(0, { neck: .1, head: .1 }), cov));
-    fig(ctx, student(1, { neck: lerp(.05, .55, bow), head: lerp(.05, .35, bow), torso: .03 + .12 * bow, blink: bow > .4 ? 1 : undefined }));
-    fig(ctx, student(2, { torso: .05 + .25 * cov, neck: .2 + .3 * cov, head: .2 + .2 * cov, blink: cov > .3 ? 1 : undefined }, { ik: { hN: [PHX + 50 + 6 * 6.3, FL - 112 - 50 * cov], hF: [PHX + 50 + 2 * 6.3, FL - 112 - 44 * cov] } }));
-    // Kriton: 'Kriton'da kalkar, 'çıktı'da sola yürür (kadrajdan çıkar)
+    // K4 (Fable hassasiyet [8]): Kriton çıkarken öğrenciyle yüz yüze bitişikti → Kriton önce (arkada) çizilir, öğrenci sırtını döner
     const up = ramp(t, tK, tKa + .4, E.io2), go = ramp(t, tKa + .3, st.end, E.lin);
     if (go <= 0) fig(ctx, kriton({ torso: .04 + .2 * up, neck: .1, head: .15 }, { }));
-    else S3.walk(ctx, t, lerp(KX + 40, -160, go), 6.4, -1, LK_KRI, { seed: 17, stride: 30, neck: .25, head: .15 });
+    else S3.walk(ctx, t, lerp(KX + 40, -160, go), 6.4, -1, LK_KRI, { seed: 17, stride: 30, neck: .25, head: .15, tint: 'rgba(8,10,16,.55)' });
+    fig(ctx, weep(ctx, student(0, { neck: .1, head: .1 }), cov));
+    fig(ctx, S3.standing(300, 6.55, -1, S3.LK.stu(1), { neck: lerp(.05, .55, bow), head: lerp(.05, .35, bow), torso: .03 + .12 * bow, blink: bow > .4 ? 1 : undefined }, { seed: 32 }));
+    fig(ctx, student(2, { torso: .05 + .25 * cov, neck: .2 + .3 * cov, head: .2 + .2 * cov, blink: cov > .3 ? 1 : undefined }, { ik: { hN: [PHX + 50 + 6 * 6.3, FL - 112 - 50 * cov], hF: [PHX + 50 + 2 * 6.3, FL - 112 - 44 * cov] } }));
+    // (Kriton yukarıda, öğrencilerin arkasında çizildi)
     // Sokrates oturur, öğrencilere döner ('ağlamaya')
     fig(ctx, sokSeat(SOX, -1, { neck: .08, head: .1 - .05 * bow }, { ik: { hN: [SOX - 8 * SS, BY + 2], hF: [SOX - 5 * SS, BY + 4] } }));
     // zehri veren: sağda, kapının yanında bekler; kâseyi geri almış (elinde, aşağıda)
@@ -468,14 +472,14 @@
   plan('P073', (ctx, st) => {
     const t = st.t, tAz = W('E21', 'azarladı'), tKa = W('E21', 'kadınları'), tI = W('E21', 'insan'), tO = W('E21', 'ölmeli'), tU = W('E21', 'utandılar'), tSu = W('E21', 'sustular');
     S3.cam(ctx, [900, 590, 1.42], [915, 585, 1.48], st);
-    bg(ctx, t); S3.bed(ctx); lowStool(ctx, PHX);
+    bg(ctx, t); S3.bed(ctx); lowStool(ctx, PHX - 80);
     // 'azarladı': ön kol öne, avuç aşağı (yumruk ya da kalkık kol değil); 'insan'da el iner; 'ölmeli' baş dik
     const g = ramp(t, tAz - .2, tAz + .4, E.io2) * (1 - ramp(t, tI - .1, tI + .5, E.io2)), firm = ramp(t, tO - .2, tO + .4, E.io2);
     fig(ctx, sokSeat(SOX, -1, { neck: .02 - .04 * firm, head: .02 - .06 * firm, scowl: .3 * g, mouthOpen: talk(t, tKa, Se('E21') - 2.4), mouthFlat: false, handN: 'flat' },
       { ik: { hN: lerp2([SOX - 7 * SS, BY + 4], [SOX - 15 * SS, BY - 34], g), hF: [SOX - 5 * SS, BY + 4] }, noFarArm: false }));
     // öğrenciler: 'utandılar' başlar eğilir (biri, ötekiler yüzü yana), 'sustular' herkes başını kaldırır
     const sh = ramp(t, tU - .1, tU + .5, E.io2) * (1 - ramp(t, tSu, tSu + .6, E.io2)), lift = ramp(t, tSu, tSu + .6, E.io2);
-    fig(ctx, student(2, { torso: .08 + .14 * sh, neck: .1 + .4 * sh - .05 * lift, head: .1 + .25 * sh, blink: sh > .5 ? 1 : undefined }, { ik: { hN: [PHX + 50 + 6 * 6.3, FL - 120], hF: [PHX + 50 + 2 * 6.3, FL - 116] } }));
+    fig(ctx, student(2, { torso: .08 + .14 * sh, neck: .1 + .4 * sh - .05 * lift, head: .1 + .25 * sh, blink: sh > .5 ? 1 : undefined }, { dx: -80, ik: { hN: [PHX + -30 + 6 * 6.3, FL - 120], hF: [PHX + -30 + 2 * 6.3, FL - 116] } }));
     fig(ctx, student(1, { neck: .3 - .25 * lift + .15 * sh, head: .2 - .15 * lift, torso: .05 }));
   }, { mb: 4 });
 
@@ -601,9 +605,10 @@
     S3.lie(ctx, t, { cover: 0, cold: 0, tint: 'rgba(10,14,24,.5)', p: { blink: 1, neck: -.02, head: -.02 } });
     // kapıda üç öğrenci (sırasız): biri 'öğrenci'de geri dönüp bakar
     const back = ramp(t, tO - .2, tO + .6, E.io2);
-    fig(ctx, S3.standing(1700, 6.3, 1, S3.LK.stu(1), { neck: .3, head: .2 }, { seed: 72 }), 'rgba(8,10,16,.62)');
-    fig(ctx, S3.standing(1815, 6.5, back > .5 ? -1 : 1, S3.LK.stu(3), { neck: .2 - .15 * back, head: .1 }, { seed: 73 }), 'rgba(8,10,16,.62)');
-    fig(ctx, weep(ctx, S3.standing(1600, 6.1, 1, S3.LK.stu(0), { neck: .25, head: .2 }, { seed: 74 }), 1), 'rgba(8,10,16,.62)');
+    // K4 (Fable hassasiyet [2]): yüz yüze gelen iki profil öpüşme okunuyordu → ilk ikisi yatağa (sola) bakar, üçüncü dönünce aynı yöne bakar; aralar açık
+    fig(ctx, S3.standing(1660, 6.3, -1, S3.LK.stu(1), { neck: .3, head: .2 }, { seed: 72 }), 'rgba(8,10,16,.62)');
+    fig(ctx, S3.standing(1850, 6.5, back > .5 ? -1 : 1, S3.LK.stu(3), { neck: .2 - .15 * back, head: .1 }, { seed: 73 }), 'rgba(8,10,16,.62)');
+    fig(ctx, weep(ctx, S3.standing(1480, 6.1, -1, S3.LK.stu(0), { neck: .25, head: .2 }, { seed: 74 }), 1), 'rgba(8,10,16,.62)');
     S3.lamp(ctx, t, 1690, FL - 4, 1.3, w3 * .9);
     S3.dark(ctx, .1 + .25 * (1 - w2) + .22 * (1 - w3));
   }, { mb: 4 });
