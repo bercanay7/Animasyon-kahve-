@@ -206,9 +206,11 @@
     baseView(ctx); camAt(ctx, lerp(940, 1000, u), lerp(560, 540, u), lerp(1.0, 1.04, u));
     epkGlaze(ctx, { x: 1200, y: 420, r: 1400 }); wallBand(ctx, 130); epkFloor(ctx, 920);
     // rulo: yazıcının kucağından sağa; 'yarım'da sağa doğru uzar, üstünde yılların çentikleri belirir
-    const ext = ramp(t, tY - .2, tY + 1.6, E.io2), x0 = 560, x1 = lerp(1080, 1860, ext), ry = 690, rh = 96;
+    const ext = ramp(t, tY - .2, tY + 1.6, E.io2), x0 = 560, x1 = lerp(1080, 1860, ext), ry = 724, rh = 92;
+    // alçak sıra: rulonun açılan kısmı üstünde yatar
+    ctx.fillStyle = SK.clay; ctx.fillRect(640, ry + rh + 4, 1260, 16); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.strokeRect(640, ry + rh + 4, 1260, 16); ctx.fillStyle = SK.clayD; for (const lx of [670, 1250, 1850]) ctx.fillRect(lx, ry + rh + 20, 14, 920 - ry - rh - 20);
     // bacak sahnesi rulodan yükselen pano olarak (P054'ün sayfası); 'yarım'da rulo uzarken sağa, yılların ucuna taşınır
-    const pw = 560, ph = 330, pxl = lerp(640, x1 - pw - 30, ext), pyl = 250, rise = ramp(t, st.at, st.at + .8, E.out3);
+    const pw = 560, ph = 330, pxl = lerp(700, x1 - pw - 30, ext), pyl = 250, rise = ramp(t, st.at, st.at + .8, E.out3);
     ctx.save(); ctx.fillStyle = 'rgba(241,228,198,.9)'; ctx.beginPath(); ctx.moveTo(pxl + 40, ry); ctx.lineTo(pxl + pw - 40, ry); ctx.lineTo(pxl + pw, pyl + ph); ctx.lineTo(pxl, pyl + ph); ctx.closePath(); ctx.globalAlpha = .55; ctx.fill(); ctx.restore();
     S3.panel(ctx, pxl, lerp(ry - 40, pyl, rise), pw, ph, 780, 760, 2.0, c => S3.kancaWorld(c, st.t, .35, { still: true, lamp: false }), { dim: .12 });
     S3.scroll(ctx, x0, x1, ry, rh, { noLeft: true });
@@ -219,10 +221,10 @@
     for (let i = 0; i < nT; i++) { const xx = 1100 + i * ((1820 - 1100) / 50); if (xx > x1 - 20) break; ctx.beginPath(); ctx.moveTo(xx, ry + rh - 8); ctx.lineTo(xx, ry + rh - (i % 10 === 0 ? 34 : 18)); ctx.stroke(); }
     ctx.restore();
     // yazıcı: adsız koyu siluet (yüz ayrıntısı yok), soldaki tabureye oturmuş, rulo kucağında; 'Kelsos'ta belirir
-    const sE = 6.4, ex = 360, fl = 920, ey = fl - 27 * sE, wob = t > tW - .3 && t < Se('G02') + .4 ? Math.sin(t * 11) * 5 : Math.sin(t * 2) * 1.5;
+    const sE = 6.4, ex = 440, fl = 920, ey = fl - 27 * sE, wob = t > tW - .3 && t < Se('G02') + .4 ? Math.sin(t * 11) * 5 : Math.sin(t * 2) * 1.5;
     const fW = { x: ex, y: ey, s: sE, dir: 1, sty: STY_EPK, lk: { ...LK_EFE, smooth: true }, seed: 31, idle: .5,
-      p: { torso: .2, neck: .22, head: .28, hipN: 1.5, knN: 1.5, hipF: 1.45, knF: 1.5, ankN: 0, ankF: 0, handN: 'fist', handF: 'flat', mouthFlat: true },
-      ik: { fN: [ex + 26 * sE, fl - 3, 0], fF: [ex + 25 * sE, fl - 3, 0], hN: [x0 + 70 + wob, ry + 10 + wob * .4], hF: [x0 + 10, ry + 60] } };
+      p: { torso: .36, neck: .2, head: .3, hipN: 1.5, knN: 1.5, hipF: 1.45, knF: 1.5, ankN: 0, ankF: 0, handN: 'fist', handF: 'flat', mouthFlat: true },
+      ik: { fN: [ex + 26 * sE, fl - 3, 0], fF: [ex + 25 * sE, fl - 3, 0], hN: [x0 + 36 + wob, ry + 22 + wob * .4], hF: [x0 + 4, ry + 70] } };
     S3.reveal(ctx, ramp(t, tK - .25, tK + .7, E.lin), c => {
       stool(c, ex - 10, fl, 150, 27 * sE - 10, 'rgba(58,34,22,.9)', 'rgba(58,34,22,.9)');
       shadedFigure(c, fW, { tint: 'rgba(58,34,22,1)', a: .92 });
@@ -360,20 +362,25 @@
   //   G09@tek: satırın altı çizilir · G09@Epaphroditos: boş yerden siluete giden ince bağ kopar, siluet soluklaşır
   plan('P062', (ctx, st) => {
     const t = st.t, tTe = PE('P062', 0), tEp = PE('P062', 1), tKs = Wd('G09', 'kelsos'), u = E.sine(st.p);
-    baseView(ctx); camAt(ctx, lerp(1060, 1120, u), 560, lerp(.86, .9, u));
+    baseView(ctx); camAt(ctx, lerp(940, 990, u), lerp(540, 530, u), lerp(1.0, 1.06, u));
+    // satır solda (sayfa yakın), ölçek .64
+    const LX = 30, LY = 190, LK = .64, Wp = q => [LX + LK * q[0], LY + LK * q[1]];
+    ctx.save(); ctx.translate(LX, LY); ctx.scale(LK, LK);
     const { slot, y } = S3.lineClose(ctx, t, { glow: .35 + .4 * ramp(t, tKs - .1, tKs + .4, E.out3) * (1 - ramp(t, tKs + 1, tKs + 1.8, E.io2)), rest: 1, word: 1 });
     // 'tek'te satırın altı çizilir (mürekkep)
-    const ul = ramp(t, tTe - .1, tTe + .7, E.io2); if (ul > 0) { ctx.save(); ctx.strokeStyle = '#8E2A16'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(120, y + 78); for (let x = 120; x <= lerp(120, 1830, ul); x += 20) ctx.lineTo(x, y + 78 + Math.sin(x * .03) * 3); ctx.stroke(); ctx.restore(); }
+    const ul = ramp(t, tTe - .1, tTe + .7, E.io2); if (ul > 0) { ctx.strokeStyle = '#8E2A16'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(120, y + 80); for (let x = 120; x <= lerp(120, 1830, ul); x += 20) ctx.lineTo(x, y + 80 + Math.sin(x * .03) * 3); ctx.stroke(); }
+    ctx.restore();
     // sağda fresk parçası: Epaphroditos'un koyu silueti (Seneca freski dili); 'Epaphroditos'ta bağ kopar, siluet soluklaşır
-    const fx = 1980, fy = 170, fw = 520, fh = 720, fade = ramp(t, tEp - .1, tEp + 2.2, E.io2);
-    ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip(); ctx.fillStyle = FR.red; ctx.fillRect(fx, fy, fw, fh); ctx.fillStyle = FR.ochre; ctx.fillRect(fx, fy + fh - 120, fw, 120);
-    figure(ctx, { x: fx + 260, y: fy + fh - 120 - 41 * 6.4, s: 6.4, dir: -1, sty: STY_FR, lk: LK_EPA, seed: 13, idle: .5, alpha: 1 - .85 * fade, p: { shN: .5, elN: 1.6, handN: 'fist', mouthFlat: true, hipN: .05, hipF: -.05 } });
+    const fx = 1290, fy = 170, fw = 500, fh = 690, fade = ramp(t, tEp - .1, tEp + 2.2, E.io2);
+    ctx.save(); ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip(); ctx.fillStyle = FR.red; ctx.fillRect(fx, fy, fw, fh); ctx.fillStyle = FR.ochre; ctx.fillRect(fx, fy + fh - 110, fw, 110);
+    ctx.strokeStyle = FR.cream; ctx.lineWidth = 6; ctx.strokeRect(fx + 26, fy + 26, fw - 52, fh - 160);
+    figure(ctx, { x: fx + 250, y: fy + fh - 110 - 41 * 6.6, s: 6.6, dir: -1, sty: STY_FR, lk: LK_EPA, seed: 13, idle: .5, alpha: 1 - .88 * fade, p: { shN: .5, elN: 1.6, handN: 'fist', mouthFlat: true, hipN: .05, hipF: -.05 } });
     ctx.restore(); ctx.save(); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.strokeRect(fx, fy, fw, fh); ctx.restore();
-    // bağ: boş ad yerinden siluete noktalı ince çizgi; 'Epaphroditos'ta ortadan kopar ve iki ucu geri çekilir
-    const br = ramp(t, tEp - .05, tEp + .8, E.out3), a = [slot[1], y - 60], b = [fx + 140, fy + 260], m = lerp2(a, b, .5);
-    ctx.save(); ctx.setLineDash([10, 12]); ctx.strokeStyle = 'rgba(142,42,22,.8)'; ctx.lineWidth = 4; ctx.beginPath();
-    const draw = (p0, p1) => { ctx.moveTo(...p0); ctx.quadraticCurveTo(lerp(p0[0], p1[0], .5), Math.min(p0[1], p1[1]) - 60, ...p1); };
-    if (br <= 0) draw(a, b); else { draw(a, lerp2(a, m, 1 - .7 * br)); draw(lerp2(b, m, 1 - .7 * br), b); }
+    // bağ: boş ad yerinden siluete noktalı ince çizgi; 'Epaphroditos'ta ortadan kopar, iki ucu geri çekilir
+    const br = ramp(t, tEp - .05, tEp + .8, E.out3), a = Wp([(slot[0] + slot[1]) / 2, y - 62]), b = [fx + 200, fy + 240], m = lerp2(a, b, .5);
+    ctx.save(); ctx.setLineDash([10, 12]); ctx.strokeStyle = 'rgba(142,42,22,.85)'; ctx.lineWidth = 4; ctx.beginPath();
+    const arc = (p0, p1, up) => { ctx.moveTo(...p0); ctx.quadraticCurveTo(lerp(p0[0], p1[0], .5), Math.min(p0[1], p1[1]) - up, ...p1); };
+    if (br <= 0) arc(a, b, 120); else { arc(a, lerp2(a, m, 1 - .75 * br), 60); arc(lerp2(b, m, 1 - .75 * br), b, 30); }
     ctx.globalAlpha = 1 - .6 * br; ctx.stroke(); ctx.restore();
   }, { mb: 4 });
 })();
