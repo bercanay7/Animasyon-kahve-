@@ -200,17 +200,17 @@
     wbg(ctx, { floor: false });
     // masa yüzeyi (soluk yıkama) ve rulo: açılma 'mektup'ta
     ctx.fillStyle = 'rgba(205,180,140,.3)'; ctx.fillRect(-300, 760, 2600, 600);
-    const op = ramp(t, tMe - .1, tMe + 1.1, E.io3), xL = 380, wMax = 1160, xR = xL + 40 + wMax * op, y0 = 300, y1 = 760;
+    const op = ramp(t, st.at + .5, tUl + .4, E.io3) /* K4: rulo planın başında açılır (önce 7 sn kapalı duruyordu) */, xL = 380, wMax = 1160, xR = xL + 40 + wMax * op, y0 = 300, y1 = 760;
     if (op > .01) { ctx.fillStyle = '#F2E6CC'; ctx.fillRect(xL, y0, xR - xL, y1 - y0); ctx.strokeStyle = SK.sepiaL; ctx.lineWidth = 2; ctx.strokeRect(xL, y0, xR - xL, y1 - y0); }
     for (const [x, big] of [[xL, 0], [xR, 1]]) { const r = big ? lerp(46, 26, op) : 24; ctx.fillStyle = '#D9C49A'; ctx.beginPath(); ctx.roundRect(x - r, y0 - 18, 2 * r, y1 - y0 + 36, r); ctx.fill(); ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.4; ctx.stroke();
       ctx.strokeStyle = 'rgba(74,48,32,.35)'; ctx.lineWidth = 1.4; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x - r + k * r / 2, y0 - 14); ctx.lineTo(x - r + k * r / 2, y1 + 14); ctx.stroke(); } }
     // bağ (ip): 'ulaşan'da çözülüp düşer
-    const un = ramp(t, tUl - .1, tUl + .7, E.io2), cx = xR + 4;
+    const un = ramp(t, st.at, st.at + .7, E.io2), cx = xR + 4;
     if (op < .2) { ctx.strokeStyle = '#8A6A48'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx - 46, 520); ctx.quadraticCurveTo(cx, 530 + 6 * Math.sin(t * 2), cx + 46, 520); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(cx + 40, 524); ctx.quadraticCurveTo(cx + 80, 560 + 140 * un, cx + 60 + 50 * un, 620 + 150 * un); ctx.stroke(); }
     // önceki satırlar (soluk), sonra 314c satırları yazılır gibi belirir, 'gençleşmiş'ten sonra sepyaya döner
     ctx.save(); ctx.beginPath(); ctx.rect(xL + 20, y0, xR - xL - 40, y1 - y0); ctx.clip();
-    const pre = ramp(t, tIc - .2, tIc + .6);
+    const pre = ramp(t, tUl, tMe + .4);
     for (let k = 0; k < 2; k++) dipinto(ctx, ['ΠΛΑΤΩΝΔΙΟΝΥΣΙΩΙΕΥΠΡΑΤΤΕΙΝ', 'ΠΕΡΙΤΟΥΠΡΩΤΟΥ'][k], xL + 60, 340 + k * 60, 26, { col: SK.sepiaL, align: 'left', w: .09, ls: .25, seed: 90 + k, a: .55 * pre });
     const wr = [ramp(t, tYo - .4, tYo + .6, E.lin), ramp(t, tYo + .5, W('onun', 1) + .3, E.lin), ramp(t, W('onun', 1), tTa + .5, E.lin), ramp(t, tTa + .4, tGe + .2, E.lin), ramp(t, tGe, tAi, E.lin)];
     const sep = ramp(t, tAi - .2, tAi + 1.2, E.io2);

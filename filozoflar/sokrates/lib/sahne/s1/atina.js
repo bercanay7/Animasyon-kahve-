@@ -126,8 +126,15 @@
     ctx.fillStyle = '#6E331B'; ctx.fillRect(1640, 430, 520, 372); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.strokeRect(1640, 430, 520, 372);
     ctx.fillStyle = '#4A2414'; ctx.fillRect(1620, 410, 560, 24);
     for (let k = 1; k < 6; k++) { ctx.strokeStyle = 'rgba(14,9,7,.35)'; ctx.beginPath(); ctx.moveTo(1640, 430 + k * 62); ctx.lineTo(2160, 430 + k * 62); ctx.stroke(); }
-    ctx.fillStyle = '#2A150C'; ctx.fillRect(1690, 470, 150, 332); ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.strokeRect(1690, 470, 150, 332);
-    ctx.strokeStyle = 'rgba(201,112,63,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1765, 476); ctx.lineTo(1765, 798); ctx.stroke();
+    // K4 (Fable izleyici okuması): 'mahkemeye'de kapı açılır, eşikte Sokrates (kel, sakallı) çağrıyı karşılar; yürüyen görevli Sokrates sanılıyordu
+    const opn = ramp(t, tM - .25, tM + .55, E.io2);
+    ctx.fillStyle = '#2A150C'; ctx.fillRect(1690, 470, 150, 332);
+    if (opn > 0) { ctx.fillStyle = '#0B0605'; ctx.fillRect(1690, 470, 150, 332);
+      ctx.save(); ctx.beginPath(); ctx.rect(1690, 470, 150, 332); ctx.clip(); ctx.globalAlpha *= opn;
+      S1.fig(ctx, S1.F(1772, 800, 3.3, -1, LK_SOK, { neck: .06, head: .04, shN: .1, elN: .35, handN: 'flat' }, { seed: 3 }), 'rgba(10,12,20,.25)'); ctx.restore();
+      ctx.fillStyle = '#2A150C'; const lw = 75 * (1 - .82 * opn); ctx.fillRect(1690, 470, lw, 332); ctx.fillRect(1840 - lw, 470, lw, 332); }
+    ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.strokeRect(1690, 470, 150, 332);
+    if (opn < .02) { ctx.strokeStyle = 'rgba(201,112,63,.4)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1765, 476); ctx.lineTo(1765, 798); ctx.stroke(); }
     // görevli: 'birkaç'ta soldan girer, kapıya yürür, 'mahkemeye'de durur; elinde sarılı çağrı (yazısız)
     const s = 3.4, x0 = 1180, x1 = 1600, wT0 = tB - .2, d = (x1 - x0) * ramp(t, wT0, tM, E.lin), stand = t < wT0 ? 1 - ramp(t, wT0 - .3, wT0) : ramp(t, tM - .35, tM + .2, E.io2); // yürümeden önce bekler (adım ortasında donmaz)
     const lift = ramp(t, tM, tM + .6, E.outBack);

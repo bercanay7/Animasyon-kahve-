@@ -169,7 +169,7 @@
   S3.dark = (ctx, a, col = '5,7,12') => { if (a <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(${col},${a})`; ctx.fillRect(0, 0, CW, CH); ctx.restore(); };
 
   // ── kişiler ──
-  const lkStu = (i) => ({ rf: true, beard: ['short', null, 'short', 'long', null][i % 5] || undefined, hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true,
+  const lkStu = (i) => ({ rf: true, beard: ['short', 'short', 'short', 'long', null][i % 5]  /* K4: öğrenci 1 sakallı (P073'te sakalsız uzun etekli figür 'Kadınları…' cümlesinde kadın okunuyordu) */ || undefined, hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true,
     robeCol: ['#A85A33', '#9C5230', '#A0583A', '#94502E', '#A65C36'][i % 5], himCol: ['#5E2C18', '#4E2414', '#6A3420', '#3E1F12', '#58301A'][i % 5], noHemBand: true });
   S3.LK = {
     SOK: LK_SOK, KRI: LK_KRI,
@@ -199,7 +199,9 @@
 
   // ── uzanan Sokrates (sırtüstü, baş solda) ve örtüsü ──
   // o: {px, py, s, cover (1: yüz örtülü … 0: örtü göğüste), coverA (örtü var mı), cold 0..1 (ayaktan göğse soğuk), p (poz ekleri), tint, armOut}
-  S3.lieFig = (o = {}) => ({ x: 0, y: 0, s: o.s ?? 6.6, dir: 1, sty: STY.red, lk: LK_SOK, seed: 3, idle: o.idle ?? .05, noFarArm: true, faceW: o.faceW,
+  // K4 (Fable izleyici B): yatan başta kulağın 'c' çizgisi gözün altına düşüp gülümseme okunuyordu → yatan figürde kulak çizilmez
+  const LK_SOK_LIE = { ...LK_SOK, earHidden: true };
+  S3.lieFig = (o = {}) => ({ x: 0, y: 0, s: o.s ?? 6.6, dir: 1, sty: STY.red, lk: LK_SOK_LIE, seed: 3, idle: o.idle ?? .05, noFarArm: true, faceW: o.faceW,
     p: { torso: .02, neck: .1, head: .08, hipN: .04, knN: .06, hipF: .08, knF: .1, ankN: -.05, ankF: -.1, shN: -.05, elN: .1, handN: 'flat', mouthFlat: true, blink: 0, ...(o.p || {}) } });
   S3.lie = (ctx, t, o = {}) => {
     const PX = o.px ?? 1290, PY = o.py ?? BY - 60, f = S3.lieFig(o);
