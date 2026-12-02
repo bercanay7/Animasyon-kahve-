@@ -47,3 +47,4 @@ Alınmayanlar: Platon (yeni videolar 3 B'de kalıyor; Platon Sokrates bölümün
 
 ## Serinin ipi: yazı (3 Aralık, bölümler kuruldukça ortaya çıktı)
 Sokrates hiç yazmadı, onu Platon yazdı · Epiktetos'u öğrencisi Arrianos not etti · Seneca'nın yazdığı ile yaptığı ayrıldı · Marcus yalnız kendine yazdı, herkes okudu · Aristoteles: okul ve yazılar (kapanışta ip Atina'ya döner). Filmlerde açıkça söylenmez; bölümler arasında birer cümlelik göz kırpışlarla taşınır. Aristoteles brifi bunu kapanış olarak kullanır.
+- **Bitiş ekranı (3 Aralık, Seneca K2):** anlatımın son cümlesi "Seri, ekranda." kalıbında olabilir; büyük öğe "Filozofların bedeli" oynatma listesi, ikinci öğe bir önceki bölüm; sıradaki bölüm yayına girince ikinci öğe o olur. Kullanıcı oynatma listesini 10 Aralık'tan önce Studio'da açar (Sokrates `yayin.md`).
