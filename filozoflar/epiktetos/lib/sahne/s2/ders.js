@@ -146,7 +146,7 @@
     S2E.cam(ctx, st, [960, 560, .96], [990, 545, 1.02]);
     epkGlaze(ctx, { x: 1100, y: 420, r: 1400 });
     // uzakta kent: alçak kil damlar (Roma)
-    crag(ctx, [[-300, 780], [200, 690], [640, 650], [1100, 700], [1500, 640], [2300, 760], [2300, 900], [-300, 900]], { fill: 'rgba(162,78,43,.28)', line: 'rgba(122,58,34,.35)', seed: 33, wob: 5, lw: 2 });
+    ctx.fillStyle = 'rgba(162,78,43,.22)'; ctx.beginPath(); spline(ctx, [[-300, 900], [-300, 760], [200, 690], [640, 655], [1100, 700], [1500, 645], [2300, 740], [2300, 900]], true, .6); ctx.fill();
     // revak: basamak + sütunlar + arşitrav
     ctx.fillStyle = SK.clay; ctx.fillRect(-300, 160, 2600, 46); ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.strokeRect(-300, 160, 2600, 46);
     meander(ctx, -300, 2300, 168, 30, 'rgba(14,9,7,.55)');
@@ -175,7 +175,8 @@
       f.ik.hN = lerp2([hip[0] - 10, hip[1] + 120], lerp2(hip, kn, .7), u); f.ik.hF = lerp2([hip[0] + 6, hip[1] + 110], lerp2(hip, kn, .5), u);
       figure(ctx, f);
     });
-    S2E.student(ctx, { x: 1370, s: sS, i: 2, fl: fl2, sh: 120 / sS + 2, feet: [19, 14], tor: .08, hd: -.12 + .04 * Math.sin(t * .8) });
+    // üçüncü genç: sütuna yakın ayakta kalır (dizi saf okunmasın)
+    figure(ctx, S2E.stand({ x: 1880, s: sS, dir: -1, lk: S2E.lkG(2), seed: 47, fl: fl2, feet: [3, -5], p: { head: -.06 + .03 * Math.sin(t * .7), neck: .03 } }));
   }, { post: POST });
 
   // ── P038 · orta · E05 · Yaşlı Epiktetos derste, gülümseyerek anlatır. E05@sürgüne: el yolu gösterir (açık el, göğüs hizasının altında, aşağı doğru; selam değil); E05@gülerek: kapalı ağızlı gülümseme ──
@@ -211,12 +212,13 @@
     const wu = Math.min(1, 1.25 * wr), tip = t < tU ? [lerp(1300, 1042, dn), lerp(230, 448, dn) + hov] : [1042 + 395 * wu, 448 + Math.sin(wu * 70) * 4];
     const ang = -.62;
     // el ve kol: figür motoruyla (tek kontur kol), gövde kadrajın sağ üstünde dışarıda; el kalemi tutar (işaret parmağı kalem boyunca: 'point' değil 'fist' + kalem)
-    const grip = [tip[0] + Math.cos(ang) * 150, tip[1] + Math.sin(ang) * 150];
-    const fH = { x: 2060, y: 760, s: 22, dir: -1, sty: STY_EPK, lk: S2E.lkG(0), seed: 11, idle: .2, noFarArm: true, still: true,
-      p: { torso: .35, neck: 0, head: 0, handN: 'fist', mouthFlat: true }, ik: { fN: [2700, 1300, 0], fF: [2700, 1300, 0], hN: grip } };
+    // kalem önce, el sonra (yumruk kalemin üst ucunu sarar); gövde kadrajın sağ altında dışarıda, baş kadraj dışı
+    const grip = [tip[0] + Math.cos(ang) * 250, tip[1] + Math.sin(ang) * 250];
+    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(...tip); ctx.lineTo(tip[0] + Math.cos(ang) * 230, tip[1] + Math.sin(ang) * 230); ctx.stroke();
+    ctx.strokeStyle = '#B88A4A'; ctx.lineWidth = 10; ctx.stroke(); ctx.restore();
+    const fH = { x: 2240, y: 1180, s: 22, dir: -1, sty: STY_EPK, lk: S2E.lkG(0), seed: 11, idle: .2, noFarArm: true, still: true,
+      p: { torso: .5, neck: 0, head: 0, handN: 'fist', mouthFlat: true }, ik: { fN: [2900, 1600, 0], fF: [2900, 1600, 0], hN: grip } };
     figure(ctx, fH);
-    ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(...tip); ctx.lineTo(grip[0] + Math.cos(ang) * 60, grip[1] + Math.sin(ang) * 60); ctx.stroke();
-    ctx.strokeStyle = '#B88A4A'; ctx.lineWidth = 11; ctx.stroke(); ctx.restore();
   }, { post: POST });
 
   // ── ders odası geniş (P043, P050): Epiktetos solda, Arrianos tabureli, sıra ve gençler ──
@@ -344,7 +346,7 @@
       const op = ramp(t, tI - .2, tI + .5, E.io2), turn = ramp(t, tKa - .2, tKa + .5, E.io2) * (1 - ramp(t, tEl - .1, tEl + .5, E.io2));
       const f = S2E.seat({ x, s, dir: 1, lk: S2E.LK_MID, fl, seed: 70, extra: longDrape(S2E.LK_MID.himCol), p: { torso: .18 - .1 * op, neck: .16, head: .18 - .1 * op + .2 * turn, handN: op > .5 ? 'open' : 'flat' } });
       const { J, M } = joints(ctx, f); const sh = jointPt(ctx, M, J.shoulder), kn = jointPt(ctx, M, J.LN.knee), hp = headPt(ctx, J, M, [5, -3]);
-      f.ik.hN = lerp2([hp[0] - 6, hp[1] + 26], [sh[0] + 70, sh[1] + 40], op); f.ik.hF = [kn[0] - 30, kn[1] - 10];
+      f.ik.hN = lerp2([hp[0] - 6, hp[1] + 26], [kn[0] - 10, kn[1] - 16], op); f.ik.hF = [kn[0] - 30, kn[1] - 10]; // el çeneden dizine iner (göğüste açık avuç yok: dua okunmasın)
       figure(ctx, f);
       ctx.restore();
     }
@@ -352,12 +354,16 @@
     ctx.save(); ctx.beginPath(); ctx.rect(916, 200, 860, 580); ctx.clip();
     const go = (t0) => E.in2(clamp((t - t0) / 3.2));
     const obj = (x0, y0, t0, fn) => { const u = go(t0); ctx.save(); ctx.translate(x0 + u * 760, y0 + u * 30); ctx.scale(1 - .45 * u, 1 - .45 * u); fn(); ctx.restore(); };
-    // beden: boş himation (askıda, katlı) ve bir çift sandalet
-    obj(1080, 660, tB, () => { ctx.fillStyle = '#6E331B'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-70, -220], [60, -230], [90, -60], [70, 120], [-80, 124], [-96, -40]]); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = 'rgba(201,112,63,.7)'; ctx.lineWidth = 3; for (let k = 0; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-50 + k * 34, -200); ctx.quadraticCurveTo(-40 + k * 36, -40, -60 + k * 38, 110); ctx.stroke(); }
-      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; for (const dx of [-60, 10]) { ctx.beginPath(); ctx.ellipse(dx, 140, 34, 9, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
+    // beden: duvardaki çivide asılı aryballos (yağ şişesi) ve strigil (kazıyıcı): vazo resminde atletin bedeninin simgesi; altında bir çift sandalet
+    obj(1090, 520, tB, () => { ctx.strokeStyle = SK.ink; ctx.lineWidth = 4; ctx.fillStyle = SK.ink; ctx.beginPath(); ctx.arc(0, -150, 7, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-4, -146); ctx.lineTo(-40, -96); ctx.moveTo(4, -146); ctx.lineTo(44, -100); ctx.stroke();
+      ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(-46, -48, 46, 44, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.fillRect(-58, -104, 24, 16); ctx.strokeRect(-58, -104, 24, 16);
+      ctx.strokeStyle = SK.dil; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(-46, -48, 30, 28, 0, PI * 1.1, PI * 1.9); ctx.stroke();
+      ctx.strokeStyle = SK.ink; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(44, -100); ctx.lineTo(56, 20); ctx.quadraticCurveTo(60, 70, 24, 80); ctx.stroke();
+      ctx.strokeStyle = SK.clayL; ctx.lineWidth = 6; ctx.stroke();
+      ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-60, 20]) { ctx.beginPath(); ctx.ellipse(dx, 236, 40, 10, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
     // mal: bağlı kese ve üç sikke (yassı, yan görünüş)
-    obj(1360, 690, tM, () => { ctx.fillStyle = SK.clay; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-10, -110], [12, -112], [20, -84], [70, -50], [80, 20], [40, 60], [-40, 60], [-80, 20], [-70, -50], [-20, -84]]); ctx.fill(); ctx.stroke();
+    obj(1360, 700, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-10, -110], [12, -112], [20, -84], [70, -50], [80, 20], [40, 60], [-40, 60], [-80, 20], [-70, -50], [-20, -84]]); ctx.fill(); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(-26, -84); ctx.quadraticCurveTo(0, -74, 30, -84); ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = SK.gold; for (const [dx, dy] of [[96, 50], [130, 56], [112, 40]]) { ctx.beginPath(); ctx.ellipse(dx, dy, 20, 6, 0, 0, TAU); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); } });
     // ün: defne tacı (açık çelenk, iki dal; yerde yatık, baş yok)

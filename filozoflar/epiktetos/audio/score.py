@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-SOKRATES (Filozofların bedeli, 1. bölüm): özgün müzik ve efektler, tamamen numpy sentezi
+EPİKTETOS (Filozofların bedeli): özgün müzik ve efektler, tamamen numpy sentezi
 (örnek ses yok, indirme yok, ücretli üretim yok, telifli müzik yok).
-Motor (çalgılar, efektler, miks) narkissos/audio/score.py'den (o da milton'dan); beste bölümleri (a_..f_) ve efektler bu filme özgü.
+Motor (çalgılar, efektler, miks) sokrates/audio/score.py'den (o da narkissos ve milton'dan); beste bölümleri (a_..h_) ve efektler bu filme özgü.
     python3 audio/score.py              -> audio/music.wav (48 kHz stereo, timeline.js DUR), audio/motifler.txt
     STEM=ton python3 audio/score.py     -> audio/music_ton.wav (yalnız tonlu müzik, music.wav ile aynı ölçek: telefon denetimi)
     STEM=efekt python3 audio/score.py   -> audio/efekt.wav (yalnız efektler; miks kazancı audio/mix_ffmpeg.py'de)
+    KIRIK=sessiz STEM=efekt ...         -> audio/efekt_sessiz.wav (A03 'kırılıyor'da darbe yok, yalnız susma; müzik iki hâlde aynı)
 Her vuruş bir cümleye ya da kelimeye bağlı (timeline.js); çizelge değişince yeniden çalıştırmak yeter.
 """
 import os
@@ -34,7 +35,7 @@ FILM = HERE.parent
 OUT = HERE / 'music.wav'
 VO_PATH = FILM / 'vo' / 'vo.wav'
 SR, SRL = 48000, 16000          # tam hız: tel/vurmalı/efekt; düşük hız: ped, koro, org, dron
-rng = np.random.default_rng(399)
+rng = np.random.default_rng(135)
 STEM = os.environ.get('STEM')        # None: müzik (tonlu + doku) | 'ton': yalnız tonlu müzik | 'efekt': yalnız efektler
 _CTX = ['muzik']
 
@@ -1225,20 +1226,27 @@ def card(t, notes='G1 D2 G2', vel=0.5):
 
 
 
-# =============================================================================== SOKRATES: beste
-# Ses dünyası MÖ 399 Atina: kithara/lir (KS teli + tahta gövde), aulos (çift kamış; yalnız yas ve "kulakta yankı"),
-# alçak dron (üst oktav katmanıyla: telefon bandında da duyulsun), çok seyrek tef. Koro, org, yaylı takımı, çan yok.
-# Ses kümesi beyaz tuşlar: Mi merkezli (antik "Dor" dizisi = bugünkü Frig rengi, Fa doğal) mahkeme, hücre ve yas;
-# Re merkezli (bugünkü Dor) çarşı; La merkezli Akademi (beyaz zemin, yeni yer).
-# Ana motif MÜZİK YAP: Mi4 La4 | Sol4 Fa4 Mi4 (dörtlü atlayış + inen Dor dörtlüsü). Tohum A05, C08; açıkça D05 ("müzik yap");
-# paian dönüşü D06 (çıkan dizi); yüksek yazmaçta F02 "hastaydı"; çoğalan kanon F15; kuyrukta son kez.
-# Platon'un imzası motifin ilk aralığı Mi→La; Platon'un olmadığı yerde yalnız Mi çalar (E02, F13).
-# İnen dörtlü La-Sol-Fa (E22-E24, ölüm) Mi'ye inmeden kesilir: E25-E27 tam sessizlik; Mi E29 "en adili"nde motifle gelir.
+# =============================================================================== EPİKTETOS: beste
+# İki dünya, görüntüyle aynı.
+#  YUNAN (kanca, köle, sürgün, Nikopolis okulu, ev, kaynaklar, kandil): Sokrates'in çalgı ailesi: kithara/lir teli,
+#    alçak Mi dronu (bir ve iki oktav üst katmanıyla), çok seyrek tef. Mi merkezli "Dor" (bugünkü Frig rengi);
+#    okul La merkezli (Sokrates'te Akademi gibi "yeni yer") ve AKSAK ölçüde (7/8: 2+2+3): topal adamın okulu.
+#  ROMA (B01@sarayı'ndan: saray, komplo, Nero'nun son gecesi, Domitianus): parlak ama soğuk. Çift aulos (ezgi + bir oktav
+#    altında ikinci boru, bordun Fa), çerçeve davul (tören yürüyüşü), yüksek ve boş bir beşli ped (Do5-Sol5) ile Fa2-Do3.
+#    Fa merkezli Lidya: Fa ile Si arasındaki üç tam ses (tritone) sarayın soğukluğu. Metal zil, org, koro, çan, yaylı takımı,
+#    timpani YOK (dinî/Batı çağrışımı). Motordaki organ/choir/bell/timp/toll fonksiyonları duruyor, çağrılmıyor.
+# Motifler (motifler.txt her çalışı saniyesiyle listeler):
+#  BACAK: gergin tek tel, A01@tutmuş'tan A03@kırılıyor'a tremolo; perde Mi3'ten çeyrek seslerle yükselir, Si3'e varmadan
+#    (La#3 ile Si3 arası) kopar. Hedefi Mi3 Si3 Mi4 (Sokrates'in YERİNDE beşlisi): G11 "isteyerek kalıyordu" ve G15'te gerilimsiz gelir.
+#    "Söylemiştim"de aynı tel sakin tek Mi4; G12 "Köle!"de aynı tel gevşek Mi3.
+#  EPAPHRODİTOS (İkaros: çık, düş): Fa4 La4 Si4 · Do5 (Lidya dörtlüsü, tritone'a tırmanır). Takılır: Fa La Si (Do gelmez);
+#    düşer: Do5 Si4 La4 Fa4 (Fa yarıda kesilir, E07@öldürtüyor). E08'de lirin çıkan çizgisiyle kesişir.
+#  AYIRMAK: Mi4 tınlar (elimizde) · Fa4 boğulur (elimizde değil). C10, F05, F06, F09, G13.
+#  KANDİL: La3 Do4 Mi4 Re4 (sıcak, tek tel, açık biter); kapanışta Mi4'e çıkar, yine açık.
+#  SENECA: iki borulu aulos, Re4 bordun üstünde La4 → Sol4 (C03 ekim, H08 bitiş köprüsü).
+#  MÜZİK YAP (seri bağı, Sokrates'ten alıntı): Mi4 La4 · Sol4 Fa4 Mi4 (F12 "Sokrates"); G11'de iki ses.
 MUZIK = [(0, .5), (5, 1.0), (3, .5), (1, .5), (0, 1.5)]
-PAIAN = [(0, .75), (5, .25), (7, .25), (8, .25), (10, .75), (12, 1.75)]     # Mi La Si Do Re Mi: çıkan, paion ritmi (– u u u)
-AGIT = [('B4', .7), (('B4', 'A4'), .25), ('A4', .55), ('G4', .45), ('F4', 1.0), (('F4', 'E4'), .3), ('E4', 1.8)]
-AGIT2 = [('A4', .6), ('G4', .4), (('G4', 'F4'), .25), ('F4', .9), ('G4', .45), ('F4', .45), (('F4', 'E4'), .3), ('E4', 2.0)]
-CIGLIK = [(('E4', 'F4'), .25), ('F4', .9), (('F4', 'E4'), .35), ('E4', 1.1)]
+KIRIK = os.environ.get('KIRIK', 'darbe')        # 'darbe' | 'sessiz': yalnız efekt izini değiştirir (müzik ikisinde aynı)
 
 AUL = Bus('aulos', SRL, gain=0.5, send=0.38)
 
@@ -1249,117 +1257,56 @@ def mel_lyre(t, ph, vel, **kw):
         t += d
 
 
-def muzik(t, root='E4', beat=.42, vel=.24, parca=None, inst='lir', pan=-.1, ad='MÜZİK YAP', **kw):
+def muzik(t, root='E4', beat=.42, vel=.24, parca=None, pan=-.1, ad='MÜZİK YAP', **kw):
     items = MUZIK if parca is None else MUZIK[:parca]
-    ph = [(m + (1 if m % 12 in (1, 3, 6, 8, 10) else 0), d, v) for m, d, v in mot(root, items, beat)]   # beyaz tuşlarda kal (La'da Si♭ değil Si)
-    _log(t, ad + (f'/{parca}' if parca else '') + f' ({inst})', ph)
-    if inst == 'lir':
-        mel_lyre(t, ph, vel, pan=pan, **kw)
-    else:
-        aulos(t, ph, gain=vel, pan=pan, **kw)
+    ph = [(m + (1 if m % 12 in (1, 3, 6, 8, 10) else 0), d, v) for m, d, v in mot(root, items, beat)]
+    _log(t, ad + (f'/{parca}' if parca else '') + ' (lir)', ph)
+    mel_lyre(t, ph, vel, pan=pan, **kw)
     return sum(d for _, d, _ in ph)
 
 
-def paian(t, root='E4', beat=.36, vel=.22, tef=True):
-    ph = mot(root, PAIAN, beat)
-    _log(t, 'PAİAN (lir)', ph)
-    mel_lyre(t, ph, vel, pan=-.05, bright=.6)
-    if tef:
-        for k, (kind, d, v) in enumerate([('dum', .75, .5), ('tek', .25, .3), ('tek', .25, .26), ('tek', .25, .3)] * 2):
-            fdrum(t, kind, vel=.12 * v / .5, f0=88 if kind == 'dum' else 220, pan=.2)
-            t += d * beat * (1 if k < 4 else 1.0)
-
-
-def tel(t, m='E4', vel=.2, t60=None, bright=.5, pan=-.05):
-    """Tek tel: Sokrates'in sesi gibi tek, çıplak bir koparma."""
-    lyre(t, m, vel=vel, t60=t60, bright=bright, damp=.45, pan=pan)
-
-
-def tek_tel(t0, t1, m='E4', period=2.4, vel=.12, **kw):
-    t = t0
-    while t < t1:
-        tel(t, m, vel=vel * (0.8 if speaking(t) else 1.0) * rng.uniform(.85, 1.0), **kw)
-        t += period * rng.uniform(.94, 1.06)
+def tel(t, m='E4', vel=.2, t60=None, bright=.5, pan=-.05, damp=.45):
+    """Tek tel: Yunan dünyasının sesi."""
+    lyre(t, m, vel=vel, t60=t60, bright=bright, damp=damp, pan=pan)
 
 
 def seyrek(t0, t1, notes, period=3.0, vel=.1, **kw):
-    """Seyrek, gece: notalar sırayla, aralar düzensiz."""
     notes = M(notes) if isinstance(notes, str) else notes
     t, i = t0, 0
     while t < t1:
-        lyre(t, notes[i % len(notes)], vel=vel * rng.uniform(.8, 1.0), pan=rng.uniform(-.3, .3), **kw)
+        lyre(t, notes[i % len(notes)], vel=vel * rng.uniform(.8, 1.0) * (.8 if speaking(t) else 1.0), pan=rng.uniform(-.3, .3), **kw)
         t += period * rng.uniform(.8, 1.25)
         i += 1
 
 
-def platon(t, tam=True, vel=.16):
-    """Platon'un imzası: Mi→La (motifin ilk aralığı). tam=False: yalnız Mi, La gelmez (Platon orada değil)."""
-    _log(t, 'PLATON' + ('' if tam else '/eksik'), [(note('E4'), 0, 1)] + ([(note('A4'), 0, 1)] if tam else []))
-    lyre(t, 'E4', vel=vel, pan=.15, bright=.5)
-    if tam:
-        lyre(t + .26, 'A4', vel=vel * 1.05, pan=.2, bright=.5)
-
-
-def yerinde(t, vel=.16):
-    """'Yerinde kalır / yerinde kaldı': açık beşli, uzun tınlar (B02 ve D18 birbirini aynalar)."""
-    _log(t, 'YERİNDE', [(note('E3'), 0, 1), (note('B3'), 0, 1), (note('E4'), 0, 1)])
+def yerinde(t, vel=.14, ad='YERİNDE (Sokrates)'):
+    _log(t, ad, [(note('E3'), 0, 1), (note('B3'), 0, 1), (note('E4'), 0, 1)])
     strum(t, ['E3', 'B3', 'E4'], vel=vel, spread=.035, t60=4.5, bright=.45)
 
 
-def komik(t, vel=.13):
-    """Aristophanes: kısa, sekip duran gülünç bir koşu (kurulu kalkar, aşağı düşer)."""
-    for k, m in enumerate(['D5', 'E5', 'F5', 'G5', 'A5']):
-        pizz(t + k * .075, m, vel=vel, pan=.3, t60=.35, bright=.55)
-    pizz(t + .55, 'D4', vel=vel * 1.2, pan=-.2, t60=.5, bright=.4)
-    pizz(t + .78, 'D4', vel=vel * .6, pan=-.2, t60=.4, bright=.4)
-
-
-def galop(t0, t1, vel=.2, period=.4, pan0=-.6, pan1=.6):
-    """İskit atlıları: tefte dörtnal (dum-tek-tek), çekilen atlılar soldan sağa geçer."""
-    t = t0
-    while t < t1:
-        k = (t - t0) / max(t1 - t0, 1e-3)
-        e = .35 + .65 * np.sin(np.pi * k)
-        p = pan0 + (pan1 - pan0) * k
-        fdrum(t, 'dum', vel=vel * e, f0=96, pan=p, dur=.6)
-        fdrum(t + .11, 'tek', vel=vel * e * .55, f0=232, pan=p, dur=.35)
-        fdrum(t + .21, 'tek', vel=vel * e * .45, f0=214, pan=p, dur=.35)
-        t += period * rng.uniform(.97, 1.03)
-
-
-def tok(t, vel=.4, f0=70):
-    """Tok vuruş: tefin ortasına tek, alçak darbe (oy, karar)."""
+def tok(t, vel=.3, f0=70):
     fdrum(t, 'dum', vel=vel, f0=f0, dur=1.6)
 
 
-def agir(t):
-    """C13 'seçti': tek ağır vuruş (tef + derin gümbürtü + en kalın tel)."""
-    fdrum(t, 'dum', vel=1.0, f0=58, dur=2.2)
-    boom(t, vel=.55, f0=74, f1=41.2, decay=.9, knock=.4)
-    lyre(t + .005, 'E2', vel=.35, t60=3.0, bright=.35, damp=.6)
-
-
 def dron(notes, t0, t1, gain=.12, att=2.0, rel=2.0, ust=1.3, cutoff_ust=1600, alt=.6):
-    """Alçak dron + bir ve iki oktav üstünde katman (Stanford dersi: telefon hoparlörü 300 Hz altını vermez)."""
+    """Alçak dron + bir ve iki oktav üstünde katman (telefon hoparlörü 300 Hz altını vermez)."""
     if t1 <= t0:
         return
     drone(notes, t0, t1, gain=gain * alt, att=att, rel=rel)
     pad([m + 12 for m in M(notes)], t0, t1, gain=gain * ust, att=att, rel=rel, cutoff=cutoff_ust, voices=1,
         detune=3.0, sine=.55, bus=DRONE, width=.5)
-    hi = [m + 24 for m in M(notes) if m + 24 <= 72]          # iki oktav üstü, sinüs ağırlıklı: telefon bandının tabanı
+    hi = [m + 24 for m in M(notes) if m + 24 <= 72]
     if hi:
         pad(hi, t0, t1, gain=gain * ust * .4, att=att, rel=rel, cutoff=2000, voices=1, detune=4.0, sine=.85, bus=DRONE, width=.7)
 
 
 def isik(notes, t0, t1, gain=.06, att=1.5, rel=2.0, cutoff=2200):
-    """Yüksek, yumuşak sinüs ağırlıklı ped (rüya ışığı, beyaz zemin)."""
     pad(M(notes), t0, t1, gain=gain, att=att, rel=rel, cutoff=cutoff, voices=1, detune=4.0, sine=.8, bus=DRONE, width=.8)
 
 
 def aulos(t0, phrase, gain=.18, pan=.1, vib=9.0, glide=.06, att=.045, rel=.4, breath=.10, bord=None, bord_g=.35,
-          accent=.35, cutoff=4200):
-    """Aulos: çift kamışlı nefesli. Ezgi borusu (kamış tınısı: tüm harmonikler + burun formantı ~1,1-1,6 kHz,
-    nota başında aşağıdan kayma, nefes gürültüsü); isteğe bağlı ikinci boru bordun (bord = sabit nota)."""
+          accent=.35, cutoff=4200, ad='AULOS'):
+    """Aulos: çift kamışlı nefesli (Sokrates'ten). ad=None: motif adı dışarıda yazılır."""
     fs = AUL.fs
     items = [(nn(it[0]), it[1], it[2] if len(it) > 2 else 1.0) for it in phrase]
     total = sum(d for _, d, _ in items)
@@ -1389,7 +1336,7 @@ def aulos(t0, phrase, gain=.18, pan=.1, vib=9.0, glide=.06, att=.045, rel=.4, br
     pitch[np.isnan(pitch)] = pitch[valid][0]
     i_end = min(int(total * fs), n - 1)
     amp[i_end:] = amp[max(i_end - 1, 0)]
-    p = smooth(pitch, glide, fs) - .35 * np.clip(decays(acc, .06, fs), 0, 1)       # kamışçının aşağıdan girişi
+    p = smooth(pitch, glide, fs) - .35 * np.clip(decays(acc, .06, fs), 0, 1)
     a = smooth(amp, att, fs) * (1 + accent * decays(acc, .12, fs))
     a[i_end:] *= rc(n - i_end)[::-1]
     c = wobble(n, fs, 6.0, (.1, .6)) + vib * smooth(vibz, .35, fs) * np.sin(2 * np.pi * rng.uniform(4.8, 5.6) * tt)
@@ -1412,376 +1359,624 @@ def aulos(t0, phrase, gain=.18, pan=.1, vib=9.0, glide=.06, att=.045, rel=.4, br
     y = y / 4.0 + breath * noise(n, 1200, 6000, fs, 2) * (.5 + .5 * np.abs(np.sin(2 * np.pi * 3.1 * tt)))
     y = lp(y, cutoff, fs, 2) * a
     place(AUL, y, t0, gain=gain, pan=pan)
-    _log(t0, 'AULOS', [(m if not isinstance(m, tuple) else m[0], d, v) for m, d, v in items if m is not None])
+    if ad:
+        _log(t0, ad, [(m if not isinstance(m, tuple) else m[0], d, v) for m, d, v in items if m is not None])
+
+
+# ------------------------------------------------------------------------------- yeni çalgılar ve motifler (bu film)
+def _tr(phrase, k):
+    out = []
+    for it in phrase:
+        m = nn(it[0])
+        if m is not None:
+            m = (m[0] + k, m[1] + k) if isinstance(m, tuple) else m + k
+        out.append((m,) + tuple(it[1:]))
+    return out
+
+
+def cift_aulos(t0, phrase, gain=.08, pan=0.0, bord='F3', ad=None, rel=.4):
+    """Roma: iki aulos birlikte (ezgi + bir oktav altında ikinci çalgıcı, 22 ms geriden; bordun Fa). Az vibrato: soğuk, tören."""
+    aulos(t0, phrase, gain=gain, pan=pan - .25, vib=2.5, bord=bord, bord_g=.28, cutoff=5200, rel=rel, ad=None)
+    aulos(t0 + .022, _tr(phrase, -12), gain=gain * .5, pan=pan + .3, vib=2.0, cutoff=3800, breath=.06, rel=rel, ad=None)
+    if ad:
+        _log(t0, ad + ' (çift aulos)', [(nn(it[0]) if not isinstance(nn(it[0]), tuple) else nn(it[0])[0], it[1], 1)
+                                        for it in phrase if it[0] is not None])
+
+
+def saray(t0, t1, gain=.07, ped=.03, att=1.5, rel=2.0):
+    """Saray zemini: Fa2-Do3 dron (üst katmanlarıyla) + yüksek boş beşli Do5-Sol5 (cam gibi, soğuk)."""
+    dron('F2 C3', t0, t1, gain=gain, att=att, rel=rel)
+    if ped:
+        isik('C5 G5', t0, t1, gain=ped, att=att, rel=rel, cutoff=2800)
+
+
+def toren(t0, t1, bar=1.5, vel=.1, f0=82):
+    """Çerçeve davulda tören yürüyüşü: dum . tek tek (konuşmada yarı yarıya)."""
+    t = t0
+    while t < t1 - .05:
+        for dt, kind, v in [(0, 'dum', 1.0), (.5, 'tek', .45), (.75, 'tek', .35)]:
+            tx = t + dt * bar
+            if tx < t1:
+                s = .6 if speaking(tx) else 1.0
+                fdrum(tx, kind, vel=vel * v * s * rng.uniform(.9, 1.05), f0=f0 if kind == 'dum' else 205, pan=.15, dur=.9)
+        t += bar * rng.uniform(.98, 1.02)
+
+
+def nabiz(t0, t1, period=1.4, vel=.1, f0=62):
+    t = t0
+    while t < t1 - .05:
+        fdrum(t, 'dum', vel=vel * (.7 if speaking(t) else 1.0) * rng.uniform(.9, 1.05), f0=f0, dur=1.2)
+        t += period * rng.uniform(.98, 1.02)
+
+
+EPAF = {'çık': [('F4', .32), ('A4', .32), ('B4', .45), ('C5', 1.3)],
+        'takılır': [('F4', .32), ('A4', .32), ('B4', 1.7)],
+        'düş': [('C5', .5), ('B4', .5), ('A4', .6), ('F4', .28)],
+        'iki': [('F3', .5), ('A3', 1.5)]}
+
+
+def epaf(t, kind='çık', gain=.08, pan=.1, cift=True):
+    ph = EPAF[kind]
+    if cift:
+        cift_aulos(t, ph, gain=gain, pan=pan, ad=f'EPAPHRODİTOS/{kind}', rel=.12 if kind == 'düş' else .4)
+    else:
+        aulos(t, ph, gain=gain, pan=pan, vib=2.5, bord='F3', bord_g=.25, ad=f'EPAPHRODİTOS/{kind}')
+
+
+def seneca(t, gain=.06, pan=.3):
+    aulos(t, [('A4', 1.0), (('A4', 'G4'), .3), ('G4', 1.6)], gain=gain, pan=pan, vib=3, bord='D4', bord_g=.5, ad='SENECA')
+
+
+def gergin_tel(t0, t1, m0=52.0, m1=58.5, p0=.26, p1=.09, v0=.06, v1=.15, ad='BACAK/gergin'):
+    """Gergin tek tel: tremolo; perde m0'dan m1'e (çeyrek seslerle) yükselir, sıklık ve parlaklık artar."""
+    t, k = t0, 0
+    while t < t1 - .02:
+        x = (t - t0) / max(t1 - t0, 1e-3)
+        m = m0 + (m1 - m0) * x ** 1.25
+        v = (v0 + (v1 - v0) * x) * (.8 if speaking(t) else 1.0) * rng.uniform(.85, 1.0)
+        lyre(t, m, vel=v, t60=.5 + .3 * x, bright=.38 + .35 * x, damp=.55, pan=-.1 + .06 * np.sin(k), detune=1.0 + 4 * x)
+        t += (p0 + (p1 - p0) * x) * rng.uniform(.93, 1.07)
+        k += 1
+    if ad:
+        _log(t0, ad, [(m0, 0, 1), (m1, 0, 1)])
+
+
+def gerilim(t0, t1, m0, m1, gain=.04):
+    """Telin bir oktav üstünde ince, sürekli gerilim tonu (telefon bandı için): iki ses, yavaş vuru; sonda kesilir."""
+    fs = STR.fs
+    n = int((t1 - t0) * fs)
+    if n <= 0:
+        return
+    tt = np.arange(n) / fs
+    x = tt / (t1 - t0)
+    f = mtof(m0 + (m1 - m0) * x ** 1.25)
+    y = 0
+    for c in (-5, 5):
+        ph = 2 * np.pi * np.cumsum(f * 2 ** (c / 1200)) / fs + rng.uniform(0, 6.3)
+        y = y + np.sin(ph) + .3 * np.sin(2 * ph) + .12 * np.sin(3 * ph)
+    e = env_ar(n, fs, 1.5, .03) * (.4 + .6 * x)
+    place(STR, y * e * .5, t0, gain=gain, pan=.1)
+
+
+def kopma(t, m=58.5):
+    """Tel kopar: çok kısa, parlak bir koparma ve aşağı kıvrılan bir 'tıng' (kemik sesi değil, tel sesi)."""
+    lyre(t, m + 12, vel=.1, t60=.18, bright=.9, damp=.15, dur=.2, pan=-.05)
+    n = int(.09 * SR)
+    tt = np.arange(n) / SR
+    f = mtof(m + 24) * (.35 + .65 * np.exp(-tt / .02))
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / .022) * np.minimum(1, tt / .0005)
+    place(FX, y, t, gain=.05, pan=-.05)
+    _log(t, 'BACAK/kopar', [(m, 0, 1)])
+
+
+def bacak_coz(t1, t2, t3, vel=.15, ad='BACAK/çözülüş'):
+    """Gerilimsiz: telin hiç ulaşamadığı Si3'e varılır; Mi3 Si3 Mi4 (Sokrates'in YERİNDE beşlisi)."""
+    for t, m in [(t1, 'E3'), (t2, 'B3'), (t3, 'E4')]:
+        lyre(t, m, vel=vel, t60=4.5, bright=.42, damp=.5, pan=-.05)
+    _log(t1, ad, [(note('E3'), 0, 1), (note('B3'), 0, 1), (note('E4'), 0, 1)])
+
+
+def ayir(t_ic, t_dis, vel=.14):
+    """AYIRMAK: Mi4 tınlar (elimizde) · Fa4 boğulur (elimizde değil)."""
+    lyre(t_ic, 'E4', vel=vel, t60=4.0, damp=.45, bright=.5, pan=-.2)
+    lyre(t_dis, 'F4', vel=vel * .9, t60=.25, dur=.3, damp=.95, bright=.4, pan=.25)
+    _log(min(t_ic, t_dis), 'AYIRMAK', [(note('E4'), 0, 1), (note('F4'), 0, 1)])
+
+
+def kandil(t, beat=.5, vel=.14, son=False):
+    ph = [('A3', 1.0), ('C4', 1.0), ('E4', 1.6), ('D4', 2.4)] + ([('E4', 3.0)] if son else [])
+    _log(t, 'KANDİL' + ('/son' if son else '') + ' (lir)', [(note(m), d, 1) for m, d in ph])
+    for i, (m, d) in enumerate(ph):
+        lyre(t, m, vel=vel * (1.0 if i < 2 else .9) * (.75 if speaking(t) else 1.0), t60=3.5, bright=.36, damp=.5, pan=-.1)
+        t += d * beat
+
+
+def aksak(t0, t1, root='A3', e=.17, vel=.075, tef=False, ad=None):
+    """AKSAK (7/8 = 2+2+3): topal adamın okulu. Kök, beşli, üçlü/dörtlü sırayla; son vuruş uzun."""
+    r = note(root)
+    t, b = t0, 0
+    if ad:
+        _log(t0, ad, [(r, 0, 1), (r + 7, 0, 1), (r + 3, 0, 1)])
+    while t < t1 - .05:
+        for k, (dt, off, v) in enumerate([(0, 0, 1.0), (2, 7, .7), (4, 3 if b % 2 == 0 else 5, .8)]):
+            tx = t + dt * e
+            if tx >= t1:
+                break
+            s = .7 if speaking(tx) else 1.0
+            lyre(tx, r + off + (12 if k else 0), vel=vel * v * s * rng.uniform(.85, 1.0), t60=1.1, damp=.62, bright=.42,
+                 pan=-.25 + .25 * k)
+            if tef and not speaking(tx):
+                fdrum(tx, 'dum' if k == 0 else 'tek', vel=.05 if k == 0 else .03, f0=96 if k == 0 else 220, pan=.25, dur=.6)
+        t += 7 * e * rng.uniform(.99, 1.01)
+        b += 1
 
 
 # ------------------------------------------------------------------------------- A: kanca (0-41 sn)
-def a_kase():
-    """A: kâse, tek tel ve dron. Platon'un adında Mi→La; 'öğrenciye bakıyorum'da motifin ilk tohumu."""
-    dron('E2 B2', 0.0, S('B01') + 1.5, gain=.13, att=2.5, rel=2.5)
-    tel(0.12, 'E4', vel=.3, t60=4.0)                                  # ilk kare: kâse, tek tel
-    tel(W('A01', 'kaçabilirdi'), 'E4', vel=.17)
-    tel(W('A01', 'kaçmadı'), 'B3', vel=.24, t60=4.2)
-    tek_tel(Se('A01') + .5, S('A03') - .3, 'E4', period=2.3, vel=.12)
-    platon(W('A03', 'platon'), vel=.16)
-    tek_tel(W('A03', 'öğrencisi') + .6, S('A05') - .4, 'E4', period=2.3, vel=.11)
-    tel(W('A04', 'kitap'), 'B3', vel=.13)
-    muzik(W('A05', 'öğrenciye') - .15, 'E4', beat=.42, vel=.19)
+def a_kanca():
+    """A: ilk kare tek tel; A01 'tutmuş'tan gergin tel (perde yükselir), A03 'kırılıyor'da kopar ve susar;
+    'söylemiştim'de aynı tel sakin. A04 herkes anlatıyor; A06 'efendisine'de sarayın rengi ilk kez, uzakta."""
+    kr = W('A03', 'kırılıyor')
+    dron('E2 B2', 0.0, kr + .3, gain=.1, att=2.0, rel=.2)
+    tel(0.1, 'E4', vel=.2, t60=3.5)
+    gergin_tel(W('A01', 'tutmuş'), kr, 52.0, 58.5)
+    gerilim(W('A01', 'büküyor'), kr + .02, 64.0, 70.5, gain=.035)
+    kopma(kr, 58.5)
+    # sessizlik (master_gain) ~11,3-12,9; dron ve tel döner
+    dron('E2 B2', 12.85, S('A05') + 1.5, gain=.09, att=1.0, rel=2.0)
+    tel(W('A03', 'söylemiştim'), 'E4', vel=.19, t60=4.5)
+    _log(W('A03', 'söylemiştim'), 'BACAK/sakin', [(note('E4'), 0, 1)])
+    for k, p in enumerate([-.6, .6, 0.0]):                               # herkes anlatıyor: aynı sahne üç vazoda
+        lyre(W('A04', 'herkes') + k * .28, 'E4', vel=.08, t60=2.5, pan=p)
+    lyre(W('A04', 'ama'), 'F3', vel=.12, t60=2.5, damp=.7)              # vazo ostrakon gibi çatlar
+    tel(W('A04', 'anlatmıyor'), 'B3', vel=.11)
+    arp(S('A05') + .2, W('A05', 'romada') - .2, ['E3', 'B3', 'E4', 'G4'], (0, 1, 2, 1, 3, 1), .5, vel=.08, bright=.42)
+    lyre(W('A05', 'köle'), 'F3', vel=.11, t60=2.5, damp=.65)
+    tel(W('A05', 'filozof'), 'E4', vel=.14)
+    dron('E2 B2', S('A06') - 1.0, W('B01', 'sarayı') + .6, gain=.085, att=1.5, rel=1.2)
+    gergin_tel(W('A06', 'bacağı'), W('A06', 'büken') + .45, 52.0, 53.5, p0=.22, p1=.16, v0=.05, v1=.07, ad='BACAK/anı')
+    aulos(W('A06', 'efendisine') + .1, [('B4', 1.8)], gain=.035, pan=.45, vib=2, bord='F4', bord_g=.4, ad='SARAY/ilk renk')
+    tel(W('A06', 'kırdı'), 'B3', vel=.13, t60=4.0)
+    seyrek(Se('A06') + .6, W('B01', 'sarayı') - .3, ['E3', 'B3'], period=1.2, vel=.07)
 
 
-# ------------------------------------------------------------------------------- B: çarşı (41-116 sn)
-CARSI = ['A4', 'D4', 'F4', 'E4', 'G4', 'C5']          # 0 = La pedalı; Re merkezli (bugünkü Dor)
-CARSI_P = (1, 0, 2, 0, 3, 0, 4, 0, 2, 0, 5, 0)
+# ------------------------------------------------------------------------------- B: efendi (41-108 sn)
+def b_efendi():
+    """B: 'sarayı'nda renk değişir: çift aulos, tören davulu, soğuk beşli. Ders odası anlarında Yunan teli araya girer."""
+    ts = W('B01', 'sarayı')
+    saray(ts - .2, W('B11', 'bacağından') + .5, gain=.065, ped=.028, att=.8)
+    cift_aulos(ts, [('C5', .22), ('F4', .22), ('A4', .3), ('C5', 1.0)], gain=.06, ad='SARAY/tören')
+    toren(W('B01', 'koridorlarda'), Se('B02') + .3, bar=1.5, vel=.09)
+    epaf(W('B01', 'epaphroditos') + .05, 'çık', gain=.075)
+    tel(W('B02', 'köleydi'), 'E4', vel=.13)                              # profil bir an kil renginde: köle
+    aulos(W('B02', 'azatlı'), [('C5', .7)], gain=.04, vib=2, ad=None)
+    # B03-B04: ders odasındaki pano
+    tel(W('B03', 'efendisi'), 'E4', vel=.12)
+    tel(W('B03', 'nasıl'), 'B3', vel=.12, t60=3.5)
+    for k in range(2):
+        lyre(W('B04', 'iki') + k * .2, 'E4', vel=.08, t60=1.5)
+    # B05-B08: saray sahneleri (hafif alay)
+    toren(S('B05'), Se('B08'), bar=1.6, vel=.07)
+    aulos(W('B05', 'satıyor'), [('A4', .3), (('A4', 'G4'), .2), ('G4', .6)], gain=.04, vib=2, ad=None)
+    cift_aulos(W('B06', 'ayakkabıcısı') + .1, [('F4', .2), ('A4', .2), ('C5', .8)], gain=.05, ad='SARAY/tören (alay)')
+    aulos(W('B07', 'danışıyor'), [('C5', .4), (('C5', 'B4'), .25), ('B4', .8)], gain=.045, vib=2, ad=None)
+    aulos(W('B08', 'ağlıyor'), [('A4', .4), ('G4', .4), ('F4', .9)], gain=.04, vib=6, ad='SARAY/sahte ağıt')
+    fdrum(W('B08', 'milyon'), 'dum', vel=.09, f0=82)
+    fdrum(W('B08', 'milyon') + .18, 'tek', vel=.05, f0=210)
+    # B09 ders: öğrenciler gülüyor (Yunan teli)
+    pizz(W('B09', 'gülüyor'), 'B4', vel=.09, t60=.6)
+    pizz(W('B09', 'gülüyor') + .14, 'E5', vel=.08, t60=.6)
+    tel(W('B09', 'hayır'), 'E3', vel=.12, t60=3.0)
+    aulos(W('B10', 'zavallı'), [('A4', .5), (('A4', 'G4'), .3), ('G4', .9)], gain=.04, vib=5, ad=None)
+    pizz(W('B11', 'alayla'), 'G4', vel=.07, t60=.5)
+    gergin_tel(W('B11', 'bacağından') - .05, W('B11', 'bacağından') + .9, 52.0, 53.0, p0=.2, p1=.15, v0=.06, v1=.08, ad='BACAK/anı')
+    dron('E2 B2', W('B11', 'bacağından') + .2, S('C01') + .8, gain=.075, att=1.2, rel=1.5)
+    tel(Se('B11') + .4, 'E4', vel=.1)
 
 
-def b_carsi():
-    """B: hafif, meraklı lir; İskit atlıları kısa ritim; Otuzlar'da ağır tef; mahkemeye çağrı."""
-    strum(S('B01') - .05, ['D3', 'A3', 'D4'], vel=.2, t60=3.0)
-    dron('D2 A2', S('B01'), S('B04') + 2.0, gain=.08, att=1.5, rel=2.0)
-    arp(S('B01') + .4, S('B03') + .4, CARSI, CARSI_P, .3, vel=.13, bright=.55)
-    yerinde(W('B02', 'yerinde'), vel=.13)
-    arp(S('B03') + .4, W('B03', 'iskitler') - .2, CARSI, CARSI_P, .3, vel=.11, bright=.55)
-    galop(W('B03', 'iskitler') - .15, W('B03', 'korkak') - .1, vel=.2)
-    # "Komutanın tanımı dağılıyor": düzen dağılır, birkaç tel düşer
-    for k, (m, dt) in enumerate([('F4', 0), ('E4', .2), ('C4', .55), ('D4', .62), ('A3', 1.1)]):
-        pizz(W('B04', 'dağılıyor') + dt, m, vel=.11 * (1 - .12 * k), pan=rng.uniform(-.4, .4), t60=.8)
-    lyre(W('B04', 'nefret'), 'F3', vel=.13, t60=2.5, damp=.7)
-    dron('E2 B2', W('B04', 'dağılıyor') + 1.0, S('B06') + 1.0, gain=.08, att=1.0, rel=1.5)
-    seyrek(W('B04', 'dağılıyor') + 1.8, S('B06') - .3, ['E3', 'B3', 'F3', 'B3'], period=1.9, vel=.1, damp=.6)
-    # gençler: çarşı yeniden, daha yüksek ve hafif
-    dron('D2 A2', S('B06') - .5, Se('B07') + .5, gain=.07, att=1.5, rel=1.5)
-    arp(S('B06'), W('B06', 'platon') - .3, ['A4', 'D5', 'F4', 'E5', 'C5', 'G4'], CARSI_P, .32, vel=.11, bright=.6)
-    platon(W('B06', 'platon'), vel=.15)
-    arp(S('B07'), W('B07', 'ateşe') - .1, ['A4', 'D4', 'F4', 'E4', 'G4', 'C5'], CARSI_P, .34, vel=.135, bright=.5)
-    # şiirleri ateşe attı: inen dörtlü, hızlı
-    mel_lyre(W('B07', 'ateşe'), [(note(m), .16, 1) for m in ['A4', 'G4', 'F4', 'E4']], .12, pan=.2)
-    lyre(W('B07', 'ateşe') + .7, 'E3', vel=.14, t60=3.0)
-    # savaş kaybedildi, Otuzlar: Mi dronu, ağır tef
-    dron('E2 B2', S('B08') - .3, W('B09', 'evine') + 1.0, gain=.1, att=1.2, rel=1.5)
-    lyre(S('B08'), 'F3', vel=.12, t60=3.0, damp=.65)
-    t = W('B08', 'otuz')
-    while t < W('B09', 'dördü') - .3:
-        tok(t, vel=.16 if speaking(t) else .2, f0=66)
-        t += 1.6
-    for k in range(4):                                              # "Dördü gitti": dört hafif adım
-        fdrum(W('B09', 'dördü') + .1 + k * .27, 'tek', vel=.07, f0=200, pan=.3)
-    tel(W('B09', 'evine'), 'E4', vel=.2, t60=4.0)                    # Sokrates evine döndü: tek tel
-    # demokrasi geri geldi; mahkeme çağrısı
-    strum(W('B10', 'demokrasi'), ['D3', 'A3', 'D4', 'F4'], vel=.15, t60=2.5)
-    dron('D2 A2', W('B10', 'demokrasi'), W('B10', 'mahkemeye') + .5, gain=.07, att=.8, rel=1.0)
-    arp(W('B10', 'demokrasi') + .5, W('B10', 'mahkemeye') - .3, ['A4', 'D4', 'F4', 'E4'], (1, 0, 2, 0, 3, 0), .34, vel=.09)
-    tok(W('B10', 'mahkemeye'), vel=.3, f0=66)
-    boom(W('B10', 'mahkemeye'), vel=.12, f0=72, f1=41.2, decay=.8, knock=.25)
-    dron('E2 B2', W('B10', 'mahkemeye'), S('C01') + 1.0, gain=.09, att=1.5, rel=1.0)
+# ------------------------------------------------------------------------------- C: komplo (110-185 sn)
+def c_komplo():
+    """C: saray gece: Fa-Si tritone, yavaş davul nabzı; üç kapı; Seneca ekimi; idamda müzik çekilir, 'uzatıyor'da tek tel.
+    C08-C10 ders odası: zorbanın tehdidi davulda, Epiktetos'un cevabı telde; 'ayırmak'ta AYIRMAK."""
+    saray(S('C01') - .5, S('C05') + .5, gain=.07, ped=0, att=1.0, rel=1.5)
+    isik('F4 B4', S('C01'), S('C05') + .8, gain=.025, att=2.0, rel=1.5, cutoff=2400)        # Lidya'nın tritone'u
+    nabiz(S('C01') + .3, S('C05') - .3, period=1.4, vel=.1)
+    epaf(W('C02', 'epaphroditos') + .1, 'çık', gain=.06)
+    for k in range(3):                                                  # komplocular birer birer: üç kapı
+        tok(W('C03', 'öldürülüyor') + .05 + k * .6, vel=.12 - .02 * k, f0=66)
+    seneca(We('C03', 'senecaya') + .05, gain=.055)
+    # C05: idam (Epiktetos'un anlatısı): neredeyse yalnız ince ped; darbe yumuşak, kılıç yok; 'uzatıyor'da tel
+    isik('F4 B4', S('C05') + .3, Se('C05') + .5, gain=.016, att=1.0, rel=1.0, cutoff=2000)
+    dron('F2', S('C05'), Se('C05') + .3, gain=.05, att=1.0, rel=.8, ust=.8)
+    tok(W('C05', 'vuruyor'), vel=.1, f0=58)
+    tel(W('C05', 'uzatıyor'), 'E4', vel=.15, t60=4.5)
+    # C06-C07: 'efendine söylerim'
+    saray(Se('C05') + .3, S('C08') + .3, gain=.065, ped=.02, att=1.5, rel=1.5)
+    nabiz(S('C06') + .5, W('C06', 'söylerim'), period=1.5, vel=.07)
+    tel(W('C06', 'söylerim'), 'E4', vel=.14)
+    epaf(Se('C06') - .4, 'takılır', gain=.05, cift=False)
+    aulos(W('C07', 'efendin') + .1, [('B4', 2.2)], gain=.04, pan=-.3, vib=1.5, ad='SARAY/halka söner')
+    # C08-C10: ders odası, hayalî sorgu
+    dron('E2 B2', S('C08') - .4, S('D01') + .5, gain=.08, att=1.2, rel=1.5)
+    tok(W('C08', 'zorba'), vel=.15)
+    tok(W('C09', 'zincire'), vel=.13)
+    tel(W('C09', 'bacağımı'), 'E3', vel=.13, t60=3.5)
+    tel(W('C09', 'irademe'), 'E4', vel=.13)
+    tel(W('C09', 'zeus'), 'B4', vel=.09)
+    tok(W('C10', 'hapse'), vel=.12)
+    tel(W('C10', 'bedenimi'), 'E3', vel=.11, t60=3.0)
+    ayir(W('C10', 'elinde'), W('C10', 'olmayanı'))
+    seyrek(Se('C10') + .5, S('D01') - .3, ['B3', 'E3'], period=1.2, vel=.07)
 
 
-# ------------------------------------------------------------------------------- C: mahkeme (117-233 sn)
-def c_mahkeme():
-    """C: dron yükselir; oy taşları için seyrek tok vuruş; C13'te tek ağır vuruş, ardından kısa sessizlik."""
-    tok(S('C01'), vel=.32)
-    dron('E2 B2', S('C01'), S('C06'), gain=.1, att=1.5, rel=1.5)
-    seyrek(S('C01') + 2.0, S('C04') - .5, ['E3', 'B3', 'A3', 'B3'], period=2.4, vel=.12)
-    platon(W('C03', 'platon'), vel=.15)
-    komik(W('C04', 'havada') - .1)
-    komik(W('C04', 'saçma') + .2, vel=.1)
-    seyrek(S('C05'), S('C06'), ['E3', 'B3'], period=2.6, vel=.09)
-    dron('E2 B2 E3', S('C06') - .5, S('C09') - .2, gain=.11, att=1.5, rel=1.0)
-    seyrek(S('C06'), W('C06', 'getirmedi') - .5, ['B3', 'A3', 'E3'], period=2.8, vel=.09)
-    tel(W('C06', 'getirmedi'), 'E4', vel=.2, t60=4.0)
-    # savunma: yavaş Mi ostinatosu; "felsefeyi bırakmayacağım"da motif (felsefe = en büyük müzik)
-    tek_tel(S('C07'), W('C08', 'felsefeyi') - .6, 'E4', period=1.3, vel=.09)
-    seyrek(S('C07') + .65, W('C08', 'felsefeyi') - .6, ['B3', 'A3', 'G3', 'A3'], period=2.6, vel=.08)
-    muzik(W('C08', 'felsefeyi') - .1, 'E4', beat=.4, vel=.2)
-    # oylar: tok vuruşlar seyrek; 'Suçlu'da en toku
-    dron('E2 B2 E3', S('C09') - .3, S('C13') - .1, gain=.13, att=1.0, rel=.6)
-    tok(S('C09') + .05, vel=.22)
-    tok(W('C09', 'suçlu'), vel=.48, f0=62)
-    lyre(W('C09', 'suçlu') + .02, 'F3', vel=.14, t60=2.8, damp=.7)
-    tok(W('C09', 'otuz'), vel=.16)
-    # sürgün ve kapılar: üç tok kapanış
-    for k in range(3):
-        tok(W('C10', 'kovulurum') + .1 + k * .55, vel=.18 - .04 * k, f0=74)
-    dron('F3', W('C10', 'önermedi'), S('C12'), gain=.05, att=2.0, rel=1.5, ust=.4)  # Frig gerilimi: Mi üstünde Fa
-    tel(W('C11', 'sorgulanmamış'), 'B4', vel=.17, t60=3.5)
-    tel(W('C11', 'değmez'), 'E5', vel=.16, t60=3.5)
-    seyrek(S('C12'), W('C12', 'platon') - .5, ['E3', 'B3'], period=2.4, vel=.08)
-    platon(W('C12', 'platon'), vel=.14)
-    # C13: kap dolar (efekt), 'seçti'de tek ağır vuruş; ses master_gain ile kısa sessizliğe çekilir
-    agir(W('C13', 'seçti'))
-    # C14: dron sessizlikten döner; 'çoğalacak'ta motifin iki sesli tohumu (F15'te çoğalır)
-    dron('E2 B2', S('C14') + .6, S('D01') + 1.0, gain=.1, att=2.5, rel=2.0)
-    tok(W('C14', 'hesap', 1) - .05, vel=.12)
-    muzik(W('C14', 'çoğalacak'), 'E4', beat=.36, vel=.16, parca=3, ad='MÜZİK YAP/tohum')
-    muzik(W('C14', 'çoğalacak') + .42, 'A4', beat=.36, vel=.12, parca=3, pan=.35, ad='MÜZİK YAP/tohum')
+# ------------------------------------------------------------------------------- D: Nero'nun son gecesi (187-224 sn)
+def d_gece():
+    """D: efendinin son görevi: EPAPHRODİTOS tam çıkar (doruk). Kaçış: davul nabzı hızlanır; 'kıyıyor'da kapı, ışık söner,
+    müzik kısa susar; 'Epaphroditos'ta motif alçakta iki ses. D05 Yunan dünyasına dönüş: özgürlük, ders."""
+    saray(S('D01') - .6, W('D03', 'kıyıyor') + .3, gain=.07, ped=.022, att=1.2, rel=.3)
+    epaf(Se('D01') + .05, 'çık', gain=.08)
+    aulos(W('D02', 'çöküyor') + .1, [('C5', .45), ('A4', .45), ('F4', 1.2)], gain=.045, vib=2, ad='SARAY/ışıklar söner')
+    nabiz(W('D02', 'kaçıyor'), W('D03', 'kıyıyor') - .05, period=.62, vel=.07, f0=70)
+    aulos(W('D02', 'epaphroditos') + .1, [('F4', 1.2)], gain=.035, pan=.4, vib=2, ad=None)
+    # sessizlik (master_gain) 'kıyıyor' sonrası ~1 sn
+    ky = W('D03', 'kıyıyor')
+    saray(ky + 1.3, Se('D04') + .6, gain=.06, ped=0, att=1.0, rel=1.2)
+    epaf(W('D03', 'epaphroditos'), 'iki', gain=.06, cift=False)
+    tok(W('D04', 'bedelini'), vel=.12, f0=58)
+    aulos(W('D04', 'bedelini') + .2, [('B3', 2.4)], gain=.035, vib=1.5, ad=None)
+    # D05-D06: Yunan dünyası
+    dron('E2 B2', S('D05') - .6, S('E01') + .6, gain=.08, att=1.5, rel=1.5)
+    tel(W('D05', 'özgürlüğüne'), 'E4', vel=.15, t60=4.0)
+    lyre(W('D05', 'söylemiyor'), 'D4', vel=.08, t60=1.2)
+    lyre(W('D05', 'söylemiyor') + .25, 'E4', vel=.08, t60=1.8)
+    arp(W('D06', 'felsefe') - .2, S('E01') - .3, ['E3', 'B3', 'E4', 'G4'], (0, 1, 2, 1, 3, 1), .45, vel=.08, bright=.45)
 
 
-# ------------------------------------------------------------------------------- D: hücre (235-369 sn)
-def d_hucre():
-    """D: seyrek, gece; D05 rüyada 'müzik yap' motifi; D06 paian; yasalar; D17 kulakta aulos; D18 'yerinde kaldı'."""
-    dron('E2 B2', S('D01') - .5, S('D05') + .5, gain=.09, att=2.0, rel=2.0)
-    seyrek(S('D01') + .8, S('D04') - .3, ['E3', 'B3', 'G3', 'A3'], period=3.3, vel=.09)
-    with ctx('tex'):
-        wind(W('D02', 'rüzgâr') - .3, Se('D02') + 1.5, vel=.035, lo=250, hi=1400)
-    tel(W('D04', 'şiir'), 'A4', vel=.15)
-    # D05: rüya. Işık açılır, 'müzik'te tellerin hepsi titrer, cümle bitince motif tam ve açık
-    isik('E4 B4', S('D05'), S('D07') + 1.0, gain=.045, att=2.0, rel=2.0)
-    dron('E2 B2', S('D05'), S('D08'), gain=.08, att=2.0, rel=2.0)
-    seyrek(S('D05') + .5, W('D05', 'müzik') - .4, ['E4', 'B3'], period=2.2, vel=.08)
-    for k in range(7):                                              # telleri titrer
-        lyre(W('D05', 'müzik') + k * .07, ['E3', 'B3', 'E4', 'A4', 'B4', 'E5', 'A5'][k], vel=.07, t60=2.5, bright=.6,
-             pan=-.5 + k / 6)
-    muzik(Se('D05') + .05, 'E4', beat=.44, vel=.26)
-    # D06: Apollon'a övgü: paian dönüşü (çıkan dizi) + tefte paion; Ezop: tilki ve karga
-    paian(W('D06', 'apollona') - .1, 'E4', beat=.34, vel=.2)
-    pizz(W('D06', 'ezopun'), 'B5', vel=.08, t60=.4, pan=.4)
-    pizz(W('D06', 'ezopun') + .22, 'G5', vel=.07, t60=.4, pan=-.3)
-    pizz(W('D06', 'masallarını') + .1, 'A5', vel=.06, t60=.4, pan=.4)
-    # D07: şiirler bize ulaşmadı: motif yarıda kalır
-    muzik(S('D07') + .1, 'E5', beat=.5, vel=.1, parca=3)
-    seyrek(S('D07') + 3.0, S('D08') - .5, ['E3', 'B3'], period=3.0, vel=.07)
-    # D08-D12: şafak öncesi; Kriton; uyuyan Sokrates; plan
-    dron('E2 B2', S('D08') - .3, S('D13') + .3, gain=.085, att=1.5, rel=1.5)
-    seyrek(S('D08') + 1.5, S('D09'), ['B3', 'E3', 'A3'], period=3.0, vel=.08)
-    lyre_line(S('D09') + .3, [('E4', 1.1), ('G4', 1.1), ('A4', 1.1), ('G4', 1.1), ('E4', 1.4)], vel=.09, bright=.4)
-    tel(W('D10', 'gemi'), 'F3', vel=.12, t60=3.0)
-    tel(W('D10', 'sakindi'), 'E4', vel=.16, t60=4.0)
-    arp(S('D11'), Se('D12') + .3, ['B3', 'E4', 'A3', 'G3'], (0, 1, 0, 1, 2, 1, 0, 1, 3, 1), .5, vel=.09, bright=.45)
-    seyrek(S('D13'), W('D13', 'yasaları') - .3, ['B3', 'E3', 'F3'], period=1.8, vel=.11)
-    # D13-D16: yasalar kapıda: dron derinleşir, seyrek tok vuruş
-    dron('E2 B2 E3', W('D13', 'yasaları') - .5, Se('D16') + .5, gain=.11, att=1.5, rel=1.2)
-    t = W('D13', 'yasaları')
-    while t < W('D16', 'insanlar') - .3:
-        tok(t, vel=.11 if speaking(t) else .15, f0=64)
-        t += 2.2
-    seyrek(S('D14'), W('D16', 'haksızlığa'), ['E3', 'B3', 'A3', 'B3'], period=2.5, vel=.08)
-    lyre(W('D16', 'haksızlığa'), 'F3', vel=.11, t60=2.5, damp=.65)
-    tel(W('D16', 'insanlar'), 'E4', vel=.16)
-    # D17: "Bu sözler kulağımda yankılanıyor" (Kriton 54d: Korybantların kulağındaki aulos gibi): uzak aulos
-    dron('E2 B2', S('D17') - .3, Se('D19') + 1.5, gain=.08, att=1.5, rel=2.0)
-    aulos(W('D17', 'yankılanıyor') - .1, [('E4', .7), ('F4', .5), ('E4', .9), ('F4', .4), ('E4', 1.6)], gain=.09, pan=.3,
-          bord='E3', bord_g=.3, vib=6)
-    aulos(W('D17', 'yankılanıyor') + 1.4, [('E4', .5), ('F4', .4), ('E4', 1.5)], gain=.045, pan=-.4, vib=6)
-    yerinde(W('D18', 'yerinde'), vel=.15)
-    seyrek(S('D19'), W('D19', 'boyun') - .2, ['B3', 'E3', 'A3'], period=1.9, vel=.11)
-    seyrek(W('D19', 'boyun') + 2.0, S('E01') - .3, ['E3', 'F3'], period=1.8, vel=.09)
-    strum(W('D19', 'boyun'), ['E3', 'F3'], vel=.1, t60=3.0, spread=.05)
+# ------------------------------------------------------------------------------- E: sürgün (225-277 sn)
+def e_surgun():
+    """E: Domitianus (saray, sert); 'filozof'ta tek tel; deniz (sallanan lir), topal adam; 'gülerek'te hafif çıkış (tepki).
+    E06-E07 eski efendi: EPAPHRODİTOS düşer, 'öldürtüyor'da kesilir. E08 kesişme: aulos iner, lir çıkar."""
+    saray(S('E01') - .4, S('E04') + .5, gain=.07, ped=.022, att=1.0, rel=1.5)
+    tok(W('E01', 'mal'), vel=.16, f0=62)
+    cift_aulos(W('E02', 'domitianus') + .05, [('F3', .3), ('C4', .3), ('B3', 1.1)], gain=.06, ad='SARAY/Domitianus')
+    tok(W('E02', 'domitianus'), vel=.14, f0=60)
+    aulos(W('E02', 'kovuyor') + .1, [('B3', .4), ('A3', .4), ('F3', 1.0)], gain=.04, vib=2, ad=None)
+    tel(W('E03', 'filozof'), 'E4', vel=.16, t60=4.0)
+    # E04: deniz ve topal adam
+    dron('E2 B2', S('E04') - .8, S('E06') + .5, gain=.08, att=1.5, rel=1.5)
+    for k in range(2):                                                   # topal: uzun-kısa
+        lyre(W('E04', 'topal') + k * .34, 'E3' if k == 0 else 'B3', vel=.07, t60=1.0, damp=.6)
+    t = W('E04', 'denizi')
+    while t < W('E04', 'nikopolise') - .2:                                # sallanan lir (6/8)
+        for dt, m, v in [(0, 'E3', 1.0), (.3, 'B3', .6), (.6, 'E4', .7), (.9, 'B3', .5)]:
+            lyre(t + dt, m, vel=.065 * v * (.8 if speaking(t + dt) else 1), t60=1.6, bright=.4, pan=-.2 + .4 * (dt / .9))
+        t += 1.2
+    strum(W('E04', 'nikopolise'), ['E3', 'B3', 'E4'], vel=.08, t60=3.5, spread=.05)
+    tel(W('E05', 'sürgüne'), 'E4', vel=.12)
+    mel_lyre(W('E05', 'gülerek'), [(note(m), .13, 1) for m in ['E4', 'G4', 'A4', 'B4']], .07, pan=.15, bright=.55)
+    _log(W('E05', 'gülerek'), 'TEPKİ/gülerek (lir)', [(note(m), 0, 1) for m in ['E4', 'G4', 'A4', 'B4']])
+    seyrek(Se('E05') + .3, S('E06') + .3, ['B3'], period=2, vel=.07)
+    # E06-E07: sıra eski efendide
+    saray(W('E06', 'efendisine') - .3, W('E07', 'öldürtüyor') + .6, gain=.07, ped=.024, att=1.0, rel=.6)
+    nabiz(W('E06', 'efendisine'), W('E07', 'sürgüne'), period=1.4, vel=.08)
+    epaf(W('E07', 'sürgüne') - .05, 'düş', gain=.07)
+    t_od = W('E07', 'öldürtüyor')
+    isik('F4', t_od + .6, S('E08') + .4, gain=.012, att=.8, rel=1.0, cutoff=1800)
+    tok(W('E07', 'yirmi'), vel=.08, f0=58)
+    tok(W('E07', 'yedi'), vel=.07, f0=58)
+    # E08: iki eski köle: biri saraydan iner, öteki sürgünden çıkar
+    saray(S('E08') - .3, W('E08', 'öteki') + .4, gain=.06, ped=.02, att=1.0, rel=.8)
+    aulos(W('E08', 'saraydan'), [('C5', .5), ('B4', .45), ('A4', .45), ('F4', .5), ('C4', .5), ('B3', .6)], gain=.045, vib=2,
+          bord='F3', bord_g=.2, rel=.3, ad='KESİŞME/iner (aulos)')
+    dron('E2 B2', W('E08', 'öteki') - .2, S('F01') + .8, gain=.085, att=1.2, rel=1.5)
+    mel_lyre(W('E08', 'sürgünden'), [(note(m), d, 1) for m, d in [('E3', .3), ('B3', .3), ('E4', .3), ('G4', .3), ('B4', 1.5)]],
+             .1, pan=-.1, bright=.48)
+    _log(W('E08', 'sürgünden'), 'KESİŞME/çıkar (lir)', [(note(m), 0, 1) for m in ['E3', 'B3', 'E4', 'G4', 'B4']])
 
 
-# ------------------------------------------------------------------------------- E: son gün (370-575 sn)
-def e_songun():
-    """E: aulos ağıtı; E17-E19 müzik neredeyse çekilir; E22-E24 inen dörtlü; E25-E27 tam sessizlik; E29 motif."""
-    tel(S('E01'), 'E4', vel=.2, t60=4.0)
-    dron('E2 B2', S('E01') - .3, S('E06'), gain=.09, att=2.0, rel=1.5)
-    arp(S('E02') + .3, W('E02', 'platon') - .4, ['E3', 'B3', 'E4', 'G4'], (0, 1, 2, 3, 2, 1), .6, vel=.08, bright=.4)
-    platon(W('E02', 'platon'), tam=False, vel=.15)                    # Platon aralarında değildi: La gelmez
-    seyrek(S('E03'), W('E04', 'haykırdı') - .4, ['B3', 'A3', 'E3'], period=2.4, vel=.08)
-    aulos(W('E04', 'haykırdı') - .05, CIGLIK, gain=.13, pan=.25, bord='E3', bord_g=.3)
-    aulos(W('E05', 'ağlıyor') - .1, AGIT[:5], gain=.1, pan=.25, bord='E3', bord_g=.3)
-    # E06-E11: bütün gün konuştular: lir sohbeti
-    dron('E2 B2', S('E06') - .5, S('E12'), gain=.085, att=1.5, rel=1.5)
-    arp(S('E06'), W('E09', 'güldü') - .2, ['E3', 'B3', 'E4', 'A3', 'G4'], (0, 1, 2, 1, 3, 1, 4, 1), .55, vel=.1, bright=.42)
-    pizz(W('E09', 'güldü'), 'B4', vel=.1, t60=.6)
-    pizz(W('E09', 'güldü') + .14, 'E5', vel=.09, t60=.6)
-    arp(W('E09', 'güldü') + .6, W('E10', 'benim') - .2, ['E3', 'B3', 'E4', 'G4'], (0, 1, 2, 1, 3, 1), .55, vel=.1)
-    muzik(W('E10', 'benim'), 'E4', beat=.4, vel=.14, parca=2)
-    seyrek(Se('E10'), W('E11', 'konuşması') - .3, ['E3', 'B3', 'A3'], period=2.4, vel=.08)
-    muzik(W('E11', 'konuşması') - .1, 'E4', beat=.42, vel=.17)
-    # E12: çocuklar ve kadınlar: aulos alçak
-    dron('E2 B2', S('E12') - .5, Se('E16') + .5, gain=.085, att=1.5, rel=1.2)
-    aulos(W('E12', 'çocukları'), [('A3', .9), ('G3', .6), ('F3', 1.2), ('E3', 1.8)], gain=.08, pan=-.2)
-    seyrek(W('E12', 'onlarla'), S('E14'), ['E3', 'B3', 'G3'], period=2.6, vel=.075)
-    aulos(W('E14', 'ağlayarak') - .2, AGIT2[:4], gain=.09, pan=.3, bord='E3', bord_g=.25)
-    seyrek(S('E15'), S('E17') - 1.0, ['B3', 'E3'], period=2.5, vel=.07)
-    # E17-E19: bir adam girdi, kâse, içti: müzik neredeyse çekilir (yalnız çok ince, yüksek bir ışık)
-    isik('B3 E4', S('E17') - .8, We('E19', 'içti') + 1.2, gain=.022, att=1.0, rel=1.5, cutoff=1500)
-    # E20-E21: ağıt (aulos), 'sessizlik'te kesilir
-    dron('E2 B2', Se('E19') + .4, S('E25') - .4, gain=.085, att=1.5, rel=1.0)
-    t = aulos_dizi(Se('E19') + .7, W('E21', 'sessizlik') - .05)
-    # E22-E24: inen dörtlü (La Sol Fa), her cümlede bir nota; Mi gelmez
-    for i, w, m in [('E22', 'uzandı', 'A3'), ('E23', 'hissetmiyordu', 'G3'), ('E24', 'yüzü', 'F3')]:
-        lyre(W(i, w), m, vel=.15, t60=4.0, bright=.38, damp=.55)
-        _log(W(i, w), 'İNEN DÖRTLÜ', [(note(m), 0, 1)])
-    # E25-E27: tam sessizlik (master_gain). E28: dron geri; horoz efekt izinde. E29: motif alçakta, Mi'ye iner
-    dron('E2 B2', W('E28', 'borcun'), S('F01') + .5, gain=.075, att=3.0, rel=2.0)
-    muzik(W('E29', 'adili') - 1.25, 'E3', beat=.5, vel=.2, bright=.4)
+# ------------------------------------------------------------------------------- F: okul (278-360 sn)
+def f_okul():
+    """F: Nikopolis: La merkezli, AKSAK okul ritmi (topal). AYIRMAK F05-F06; kandil gecesi (F07) KANDİL ilk kez;
+    bebek (F10) KANDİL ninni gibi; F12 'Sokrates'te MÜZİK YAP alıntısı."""
+    dron('A2 E3', S('F01') - 1.0, S('F07') + .5, gain=.075, att=1.5, rel=1.5)
+    tel(W('F01', 'ulaştı'), 'A4', vel=.11)
+    aksak(W('F02', 'ders'), Se('F02') + .4, 'A3', vel=.08, tef=True, ad='AKSAK (lir, 7/8)')
+    aksak(Se('F02') + .4, W('F03', 'arrianos') - .2, 'A3', vel=.06)
+    tel(W('F03', 'arrianos'), 'A4', vel=.12)
+    aksak(W('F03', 'tarihçi'), W('F04', 'kelimeleriyle') - .3, 'A3', vel=.055)
+    tel(W('F04', 'kelimeleriyle'), 'E4', vel=.13, t60=3.5)
+    ayir(W('F05', 'elimizde'), W('F05', 'değil'))
+    for w, m in [('düşündüğümüz', 'A3'), ('istediğimiz', 'C4'), ('kaçındığımız', 'E4')]:
+        lyre(W('F06', w), m, vel=.08, t60=3.0, damp=.5)
+    for w, m in [('bedenimiz', 'F4'), ('malımız', 'D4'), ('ünümüz', 'B3')]:
+        lyre(W('F06', w), m, vel=.075, t60=.25, dur=.3, damp=.95)
+    ayir(W('F06', 'elimizde'), W('F06', 'değil'), vel=.1)
+    # F07-F08: gece, ev, demir kandil
+    dron('A2 E3', S('F07') - .3, Se('F08') + .8, gain=.06, att=1.5, rel=1.5, ust=1.1)
+    tel(S('F07') + .2, 'E4', vel=.09)
+    lyre(W('F07', 'çalınıyor'), 'F3', vel=.11, t60=2.5, damp=.7)
+    kandil(Se('F07') - .05, beat=.42, vel=.12)
+    pizz(W('F08', 'iyiydi'), 'B4', vel=.06, t60=.5)
+    pizz(W('F08', 'iyiydi') + .14, 'E5', vel=.05, t60=.5)
+    lyre(W('F08', 'hırsız', 1), 'F3', vel=.09, t60=2.5, damp=.7)
+    # F09: Stoacılık buradan başlar
+    dron('A2 E3', S('F09') - .3, S('F10') + .6, gain=.07, att=1.2, rel=1.5)
+    aksak(S('F09') + .1, W('F09', 'gücümüzün') - .2, 'A3', vel=.055)
+    ayir(W('F09', 'ayırmak'), W('F09', 'ayırmak') + .38, vel=.12)
+    # F10-F11: yalnız; bebek
+    dron('A2 E3', S('F10') - .3, S('F12') + .6, gain=.065, att=1.5, rel=1.5)
+    tel(W('F10', 'yalnız'), 'A3', vel=.11, t60=3.0)
+    kandil(W('F10', 'bebeği', 1) - .1, beat=.38, vel=.1)
+    seyrek(S('F11') + .3, S('F12'), ['E3', 'A3'], period=1.6, vel=.07)
+    # F12: Sokrates (seri bağı)
+    dron('E2 B2', S('F12') - .5, S('G02') + .5, gain=.075, att=1.5, rel=1.5)
+    seyrek(S('F12') + .5, W('F12', 'sokrates') - .3, ['E3', 'B3', 'A3'], period=2.0, vel=.07)
+    muzik(We('F12', 'sokrates') + .1, 'E4', beat=.42, vel=.17)
 
 
-def aulos_dizi(t0, t1):
-    """E20-E21 ağıtı: iki ağıt cümlesi art arda, t1'de (sessizlik sözcüğü) kısa bırakışla kesilir."""
-    ph = [(nn(m), d, 1.0) for m, d in AGIT] + [(None, .35, 0)] + [(nn(m), d, 1.0) for m, d in AGIT2]
-    out, t = [], 0.0
-    for m, d, v in ph:
-        if t0 + t + d > t1:
-            if t0 + t < t1 and m is not None:
-                out.append((m, t1 - t0 - t, v))
-            break
-        out.append((m, d, v))
-        t += d
-    aulos(t0, out, gain=.14, pan=.15, bord='E3', bord_g=.35, rel=.25)
-    return t0 + t
+# ------------------------------------------------------------------------------- G: peki bacak? (362-471 sn)
+def g_bacak():
+    """G: kaynaklar: seyrek, alçak; gergin tel yalnız anı olarak (G01, G07, G12 yakınan). G11'de Sokrates: iki ses + YERİNDE.
+    G12 'Köle!': aynı tel gevşek; G13 AYIRMAK; G15 BACAK çözülüşü (Mi3 Si3 Mi4)."""
+    gergin_tel(W('G01', 'bacak') - .1, W('G01', 'bacak') + 1.0, 52.0, 54.0, p0=.2, p1=.12, v0=.07, v1=.1, ad='BACAK/anı')
+    seyrek(S('G02') + .3, W('G03', 'kayboldu') - .3, ['E3', 'B3', 'A3', 'B3'], period=2.2, vel=.08)
+    tel(W('G02', 'kelsos'), 'B3', vel=.12)
+    dron('E2 B2', S('G02') - .3, S('G05') + .5, gain=.075, att=1.5, rel=1.5)
+    lyre(W('G03', 'kayboldu'), 'F3', vel=.09, t60=2.5, damp=.7)
+    tel(W('G03', 'kaldı'), 'E4', vel=.11)
+    aulos(W('G04', 'efendisi'), [('B4', 1.8)], gain=.03, pan=-.4, vib=1.5, bord='F4', bord_g=.4, ad='SARAY/adsız efendi')
+    dron('E2 B2', S('G05') - .3, S('G08') + .5, gain=.075, att=1.2, rel=1.5)
+    seyrek(S('G05') + .2, W('G05', 'topal') - .3, ['E3', 'B3', 'A3'], period=2.0, vel=.07)
+    aksak(W('G05', 'topal'), W('G05', 'topal') + 2.2, 'E3', e=.18, vel=.06, ad='AKSAK/topal (lir)')
+    lyre(W('G06', 'hastalık'), 'F3', vel=.1, t60=2.5)
+    gergin_tel(W('G07', 'işkence'), W('G07', 'işkence') + .8, 52.0, 53.0, p0=.18, p1=.14, v0=.05, v1=.06, ad='BACAK/anı')
+    strum(W('G07', 'yatağı'), ['A3', 'C4', 'E4'], vel=.08, t60=3.5, spread=.06, bright=.36)
+    lyre(W('G08', 'kelsosa'), 'E4', vel=.1, pan=-.6)
+    lyre(W('G08', 'hastalığa'), 'A3', vel=.1, pan=.6, bright=.36)
+    dron('E2 B2', S('G09') - .4, S('G11') + .5, gain=.075, att=1.2, rel=1.5)
+    tel(W('G09', 'tek'), 'E4', vel=.12)
+    aulos(W('G09', 'epaphroditos') + .1, [('F4', 1.6)], gain=.03, pan=.4, vib=1.5, ad='EPAPHRODİTOS/soluk')
+    seyrek(S('G10') + .4, W('G10', 'söylemeden') - .3, ['B3', 'E3', 'A3'], period=2.0, vel=.07)
+    tel(W('G10', 'söylemeden'), 'E4', vel=.1)
+    # G11: Sokrates hapiste değildi: isteyerek kalıyordu
+    dron('E2 B2', S('G11') - .4, Se('G15') + 1.5, gain=.08, att=1.5, rel=2.0)
+    muzik(W('G11', 'sokratesi'), 'E4', beat=.4, vel=.12, parca=2)
+    yerinde(W('G11', 'kalıyordu'), vel=.12)
+    # G12: 'Bacağım sakat kaldı!' (gergin) → 'Köle!' (aynı tel, gevşek)
+    gergin_tel(W('G12', 'bacağım') - .1, W('G12', 'köle') - .02, 52.0, 55.0, p0=.18, p1=.1, v0=.06, v1=.11, ad='BACAK/yakınan')
+    tel(W('G12', 'köle'), 'E3', vel=.17, t60=4.5, damp=.5)
+    _log(W('G12', 'köle'), 'BACAK/gevşek', [(note('E3'), 0, 1)])
+    tel(W('G12', 'kızacaksın'), 'E4', vel=.12)
+    ayir(W('G13', 'iradenin'), W('G13', 'engelidir'), vel=.12)
+    for k in range(2):
+        lyre(W('G14', 'topaldı') + k * .34, 'E3' if k == 0 else 'B3', vel=.07, t60=1.0, damp=.6)
+    tel(W('G14', 'bacağıyla'), 'E3', vel=.1, t60=3.0)
+    # G15: ben şunu düşünüyorum
+    aulos(W('G15', 'efendi'), [('B3', 1.0)], gain=.025, pan=-.5, vib=1.5, ad=None)
+    lyre(W('G15', 'hastalık'), 'A3', vel=.08, pan=.5)
+    bacak_coz(W('G15', 'bacak'), W('G15', 'elinde'), W('G15', 'şeydi'), vel=.15)
+    tel(W('G15', 'değildi'), 'E4', vel=.13, t60=4.5)
 
 
-# ------------------------------------------------------------------------------- F: Platon (575-755 sn)
-def f_platon():
-    """F: F02 'hastaydı'da beyaz zemin: yüksekte motif; Akademi (La); F15 motif çoğalır; F16 tek tel; bitiş kuyruğu."""
-    seyrek(S('F01') + .5, W('F02', 'hastaydı') - .5, ['E3', 'B3', 'A3', 'B3'], period=2.6, vel=.085, bright=.38)
-    dron('E2 B2', S('F01') - .3, W('F02', 'hastaydı') + 1.0, gain=.08, att=1.5, rel=1.5)
-    # GEÇİŞ: renk açılır
-    t = W('F02', 'hastaydı')
-    isik('E4 B4 E5', t - .2, W('F03', 'susar') + .5, gain=.05, att=1.2, rel=1.5)
-    dron('E3 B3', t, S('F04') + .5, gain=.06, att=1.5, rel=1.5)
-    for k, m in enumerate(['E6', 'B5', 'E6', 'A5']):
-        lyre(t + .05 + k * .11, m, vel=.05, t60=2.0, bright=.7, pan=-.5 + k * .33)
-    muzik(We('F02', 'sanırım') + .25, 'E5', beat=.45, vel=.17, bright=.6)
-    tel(W('F03', 'susar'), 'E5', vel=.12, t60=3.5, bright=.6)
-    # Akademi: La merkezli, hafif yürüyüş
-    dron('A2 E3', S('F04') - .3, S('F09'), gain=.07, att=2.0, rel=1.5)
-    arp(S('F04'), W('F07', 'sokrates') - .3, ['A3', 'E4', 'C4', 'B3', 'D4', 'E4'], (0, 1, 2, 1, 3, 1, 4, 1, 2, 1, 5, 1), .42,
-        vel=.085, bright=.5)
-    muzik(W('F07', 'sokrates'), 'E4', beat=.38, vel=.14, parca=2)
-    arp(W('F07', 'sokrates') + 1.2, W('F07', 'devam') - .3, ['A3', 'E4', 'C4', 'B3'], (0, 1, 2, 1, 3, 1), .42, vel=.075)
-    muzik(W('F07', 'devam'), 'E4', beat=.42, vel=.15)
-    komik(W('F08', 'aristophanes') - .05, vel=.1)
-    seyrek(W('F08', 'aristophanes') + 1.3, W('F08', 'bilge') - .3, ['A3', 'E4'], period=1.8, vel=.07)
-    muzik(W('F08', 'bilge'), 'A4', beat=.4, vel=.13, parca=3)
-    # F09: hangisi gerçek? Mi ile Fa arası; 'gençleşmiş'te motif yüksek ve hızlı
-    dron('E2 B2', S('F09') - .5, S('F12'), gain=.08, att=1.5, rel=1.5)
-    for k, m in enumerate(['E4', 'F4', 'E4', 'F4']):
-        tel(S('F09') + .2 + k * 2.0, m, vel=.13, t60=2.5)
-    seyrek(S('F09') + 1.2, W('F09', 'gençleşmiş') - .3, ['E3', 'B3', 'A3'], period=2.0, vel=.1)
-    muzik(W('F09', 'gençleşmiş'), 'E5', beat=.28, vel=.12, bright=.65)
-    # F10-F11: yazı susar, hep aynı şeyi söyler: tek tel aynı notayı tekrarlar
-    seyrek(S('F10'), W('F11', 'susar') - .3, ['E3', 'B3'], period=2.4, vel=.07)
-    tel(W('F11', 'susar'), 'E4', vel=.14)
-    tek_tel(W('F11', 'hep'), Se('F11') + .5, 'E4', period=.9, vel=.1)
-    # F12-F14: David'in tablosu
-    dron('E2 B2', S('F12') - .5, S('F15') + .5, gain=.08, att=1.5, rel=1.5)
-    isik('E3 B3 E4', S('F12'), Se('F14') + .5, gain=.035, att=2.0, rel=1.5, cutoff=1500)
-    seyrek(S('F12') + .5, W('F13', 'değildi') - .4, ['E3', 'B3', 'A3', 'G3'], period=2.7, vel=.08)
-    platon(W('F13', 'değildi'), tam=False, vel=.14)
-    aulos(W('F14', 'ksantipe'), [('F4', .5), (('F4', 'E4'), .3), ('E4', 1.2)], gain=.07, pan=.35, vib=6)
-    # F15: düşüncesinden vazgeçmedi; hesap soranlar çoğaldı: motif çoğalır (kanon)
-    dron('E2 B2 E3', S('F15') - .3, S('F16') - .1, gain=.09, att=1.0, rel=.4)
-    seyrek(S('F15'), W('F15', 'mahkemede') - .3, ['E3', 'B3'], period=1.6, vel=.08)
-    muzik(W('F15', 'mahkemede'), 'E4', beat=.36, vel=.12, parca=3, ad='MÜZİK YAP/tohum')
-    t = W('F15', 'hesap')
-    for k, (dt, r, p, v) in enumerate([(0, 'E4', -.1, .13), (.38, 'A4', .45, .11), (.8, 'E5', -.5, .1),
-                                       (W('F15', 'çoğaldı') - t, 'B4', .25, .13), (W('F15', 'çoğaldı') - t + .3, 'E3', -.3, .12),
-                                       (W('F15', 'çoğaldı') - t + .55, 'A5', .6, .07)]):
-        muzik(t + dt, r, beat=.27, vel=v, pan=p, ad='MÜZİK YAP/çoğalan')
-    # F16: tek tel (her şey çekilir): Sokrates'in Mi'si, öğrencinin La'sı
-    tel(W('F16', 'sokratesin'), 'E4', vel=.19, t60=4.0)
-    tel(W('F16', 'öğrencinin'), 'A4', vel=.17, t60=4.0)
-    # F17-F19: Epiktetos; son soru
-    dron('E2 B2', Se('F16') + .3, DUR, gain=.085, att=2.5, rel=3.0)
-    arp(S('F17') + .3, W('F17', 'veremezler') - .4, ['E3', 'B3', 'E4', 'A3', 'G4'], (0, 1, 2, 1, 3, 1, 4, 1), .5, vel=.08, bright=.45)
-    muzik(W('F17', 'veremezler'), 'E4', beat=.42, vel=.16)
-    tel(W('F18', 'ekranda'), 'B4', vel=.1)
-    platon(W('F19', 'taşıyacak'), vel=.14)
-    # bitiş ekranı kuyruğu (son ~22 sn): motif iki kez, sonra yalnız dron ve seyrek tel
-    t = Se('F19') + .8
-    isik('E3 B3 E4', t - .5, DUR, gain=.04, att=3.0, rel=4.0, cutoff=1600)
-    muzik(t, 'E4', beat=.55, vel=.19)
-    arp(t + 3.2, DUR - 7.0, ['E3', 'B3', 'E4', 'A3', 'G4'], (0, 1, 2, 1, 3, 1, 4, 1), .6, vel=.075, thin=False, bright=.45)
-    muzik(DUR - 10.5, 'E5', beat=.55, vel=.13, bright=.55)
-    tel(DUR - 5.5, 'E4', vel=.12, t60=4.5)
+# ------------------------------------------------------------------------------- H: kandil (473-547 sn)
+def h_kandil():
+    """H: sıcak, tek çalgı (lir) ve alçak La dronu; az nota. Zalim/saray yalnız soluk bir aulos anısı.
+    H07 sonrası KANDİL (açık); H08'de Seneca uzakta; bitiş ekranında KANDİL/son ve gerilimsiz bacak."""
+    dron('A2 E3', Se('G15') + .4, DUR, gain=.06, att=2.5, rel=3.0, ust=1.1)
+    kandil(We('H01', 'kandil') + .1, beat=.45, vel=.14)
+    lyre(W('H02', 'drahmi'), 'A3', vel=.07, t60=2.5)
+    pizz(W('H03', 'gülüyor'), 'B4', vel=.055, t60=.5)
+    pizz(W('H03', 'gülüyor') + .15, 'E5', vel=.045, t60=.5)
+    aulos(W('H04', 'zalim'), [('B4', 1.6)], gain=.025, pan=-.45, vib=1.5, bord='F4', bord_g=.45, ad='SARAY/zalim')
+    lyre(W('H05', 'hastalığın'), 'A3', vel=.08, pan=.4)
+    lyre(W('H05', 'hastalığın') + .25, 'E4', vel=.07, pan=.4)
+    tel(W('H05', 'hayatıdır'), 'E4', vel=.12, t60=4.5)
+    tel(W('H06', 'köleydi'), 'E4', vel=.09)
+    aulos(W('H06', 'neronun'), [('F4', 1.2)], gain=.022, pan=.45, vib=1.5, ad=None)
+    tel(W('H06', 'söylemiyor'), 'A3', vel=.09, t60=3.0)
+    # H07: son soru; müzik yalnız dron. Ardından KANDİL açık.
+    kandil(We('H07', 'koyarsın') + .55, beat=.36, vel=.13)
+    seneca(W('H08', 'senecanın'), gain=.028, pan=.5)
+    # bitiş ekranı kuyruğu
+    t = Se('H08') + .4
+    isik('A3 E4', t - .5, DUR, gain=.03, att=2.5, rel=4.0, cutoff=1600)
+    kandil(t, beat=.62, vel=.15, son=True)
+    bacak_coz(t + 7.0, t + 7.9, t + 8.8, vel=.1, ad='BACAK/çözülüş (kuyruk)')
+    tel(DUR - 5.0, 'E4', vel=.1, t60=4.5)
 
 
-SECTIONS = [a_kase, b_carsi, c_mahkeme, d_hucre, e_songun, f_platon]
+SECTIONS = [a_kanca, b_efendi, c_komplo, d_gece, e_surgun, f_okul, g_bacak, h_kandil]
 
 
-# =============================================================================== efektler (STEM=efekt → audio/efekt.wav)
-def tas(t, vel=.2, pan=0.0):
-    """Oy taşı (bronz/taş psephos) kil kaba düşer: tık + kabın kısa tınısı + alçak tok."""
-    n = int(.35 * SR)
-    tt = np.arange(n) / SR
-    y = noise(n, 1800, 7000, SR, 2) * np.exp(-tt / .0025)
-    f1, f2 = rng.uniform(780, 980), rng.uniform(1500, 1900)
-    y += .35 * (np.sin(2 * np.pi * f1 * tt) * np.exp(-tt / .045) + .6 * np.sin(2 * np.pi * f2 * tt) * np.exp(-tt / .03))
-    y += .4 * np.sin(2 * np.pi * rng.uniform(170, 230) * tt) * np.exp(-tt / .03)
-    place(FX, y * np.minimum(1, tt / .0004), t, gain=vel, pan=pan)
-
-
-def taslar(t0, t1, count, vel=.15, pan=0.0):
-    for dt in np.sort(rng.uniform(0, t1 - t0, count)):
-        tas(t0 + dt, vel=vel * rng.uniform(.5, 1.0), pan=pan + rng.uniform(-.25, .25))
-
-
-def kapi(t, kind='ac', vel=.3, pan=-.2):
-    """Ahşap hücre kapısı. 'ac': kısa gıcırtı (yapış-kay) + menteşe; 'kapa': kısa gıcırtı + tahta tok + sürgü."""
-    fs = SR
-    dur = 1.1 if kind == 'ac' else .55
-    n = int(dur * fs)
-    tt = np.arange(n) / fs
-    rate = 30 + 26 * (.5 + .5 * np.sin(2 * np.pi * .7 * tt + 1.0)) + 5 * noise(n, None, 5, fs)
+# =============================================================================== efektler (STEM=efekt → audio/efekt.wav; KIRIK=sessiz → efekt_sessiz.wav)
+def _stickslip(n, fs, rate, formants):
     ph = np.cumsum(rate) / fs
     imp = np.zeros(n)
     imp[np.nonzero(np.diff(np.floor(ph)) > 0)[0]] = 1.0
-    imp *= rng.uniform(.5, 1.0, n)
+    imp *= rng.uniform(.4, 1.0, n)
     y = np.zeros(n)
-    for f0, r in [(520, .994), (900, .992), (1500, .99), (2500, .985)]:
+    for f0, r in formants:
         w = 2 * np.pi * f0 / fs
         y += lfilter([1.0], [1, -2 * r * np.cos(w), r * r], imp) * (1 - r)
-    y *= env_ar(n, fs, .1, .2)
-    y /= np.abs(y).max() + 1e-9
-    place(FX, y, t, gain=.35 * vel, pan=pan)
-    if kind == 'kapa':
-        m = int(.5 * fs)
-        tm = np.arange(m) / fs
-        thd = np.sin(2 * np.pi * np.cumsum(95 * (1 + .5 * np.exp(-tm / .015))) / fs) * np.exp(-tm / .08)
-        thd += .6 * noise(m, 150, 1800, fs) * np.exp(-tm / .02)
-        place(FX, thd * np.minimum(1, tm / .001), t + dur - .05, gain=.7 * vel, pan=pan)
-        metal(t + dur + .12, f0=rng.uniform(900, 1100), vel=.06 * vel / .3, decay=.12, ratios=(1, 2.4, 3.9), click=.6, pan=pan,
-              bus=FX)
+    return y / (np.abs(y).max() + 1e-9)
 
 
-def horoz(t, vel=.12, pan=.35):
-    """Uzak bir horoz: dört hece (kü-kü-rü-küüü), harmonik ses + gırtlak pürüzü, uzaklık için alçak geçiren."""
-    segs = [(0, .11, 560, 700), (.15, .14, 700, 880), (.33, .12, 820, 1000), (.5, .62, 1000, 860)]
-    n = int(1.3 * SR)
-    y = np.zeros(n)
-    for a, d, f0, f1 in segs:
-        i0, m = int(a * SR), int(d * SR)
-        tm = np.arange(m) / SR
-        f = f0 + (f1 - f0) * (tm / d) + (60 * np.sin(np.pi * tm / d) if d > .3 else 0)
-        f = f * (1 + .012 * np.sin(2 * np.pi * 28 * tm))
-        ph = 2 * np.pi * np.cumsum(f) / SR
-        s = sum((1 / k) * (1 + 2.0 * np.exp(-((k * f - 2300) / 700) ** 2)) * np.sin(k * ph) for k in range(1, 9))
-        s *= (1 + .35 * np.sin(2 * np.pi * 70 * tm)) * np.sin(np.pi * np.clip(tm / d, 0, 1)) ** .6
-        y[i0:i0 + m] += s
-    y = lp(y + .05 * noise(n, 1500, 5000), 3800, SR, 2)
+def gicirti(t0, t1, vel=.08, pan=.1):
+    """Bükülen bacak: kumaş sürtünmesi + tahta/eklem gıcırtısı (yapış-kay), yavaş yavaş sıklaşır; t1'de kesilir. Abartısız."""
+    fs = SR
+    n = int((t1 - t0) * fs)
+    if n <= 0:
+        return
+    tt = np.arange(n) / fs
+    x = tt / (t1 - t0)
+    rate = 4 + 22 * x ** 1.6 + 3 * noise(n, None, 3, fs)
+    y = _stickslip(n, fs, np.maximum(rate, 1), [(310, .993), (640, .99), (1150, .985)])
+    y = y * (.25 + .75 * x ** 1.3)
+    rustle = noise(n, 900, 4200, fs, 2) * (.5 + .5 * np.tanh(2 * noise(n, None, 6, fs))) * .25 * (.3 + .7 * x)
+    e = env_ar(n, fs, .6, .006)
+    place(FX, (y + rustle) * e, t0, gain=vel, pan=pan)
+
+
+def bogu_darbe(t, vel=.3, f0=150, f1=72, lpf=900, pan=0.0):
+    """Boğuk tahta darbe: kalın tahtaya keçeyle vurulmuş gibi; tiz çatırtı yok (kemik sesi değil)."""
+    n = int(.7 * SR)
+    tt = np.arange(n) / SR
+    f = f1 + (f0 - f1) * np.exp(-tt / .03)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt / .09)
+    y += .55 * noise(n, None, 700, SR, 2) * np.exp(-tt / .018)
+    y += .35 * np.sin(2 * np.pi * 46 * tt) * np.exp(-tt / .22)                 # sarsıntı
+    y = lp(y * np.minimum(1, tt / .0015), lpf, SR, 2)
     place(FX, y / (np.abs(y).max() + 1e-9), t, gain=vel, pan=pan)
 
 
-def kanat(t, vel=.08, count=6, pan=.35):
-    for k in range(count):
-        whoosh(t + k * .1 * rng.uniform(.9, 1.1), vel=vel * (1 - .08 * k), dur=.12, lo=300, hi=2600, pan=pan)
+def catla(t, vel=.12, pan=.1):
+    """Çömlek (ostrakon) çatlar: 3-5 kısa çıtırtı + kil tınısı."""
+    for k, dt in enumerate(np.sort(rng.uniform(0, .09, rng.integers(3, 6)))):
+        n = int(.06 * SR)
+        tt = np.arange(n) / SR
+        y = noise(n, 1500, 6500, SR, 2) * np.exp(-tt / .0018)
+        y += .4 * np.sin(2 * np.pi * rng.uniform(1300, 2600) * tt) * np.exp(-tt / .015)
+        place(FX, y * np.minimum(1, tt / .0003), t + dt, gain=vel * rng.uniform(.5, 1.0), pan=pan + rng.uniform(-.1, .1))
+
+
+def kil(t, vel=.1, pan=0.0):
+    """Kil parça yere/masaya değer: tık + kısa kil tınısı + küçük sekme."""
+    for k, (dt, v) in enumerate([(0, 1.0), (.11, .35)]):
+        n = int(.2 * SR)
+        tt = np.arange(n) / SR
+        y = noise(n, 1200, 6000, SR, 2) * np.exp(-tt / .0025)
+        y += .45 * (np.sin(2 * np.pi * rng.uniform(900, 1300) * tt) * np.exp(-tt / .03) + .5 * np.sin(2 * np.pi * rng.uniform(2000, 2600) * tt) * np.exp(-tt / .02))
+        y += .3 * np.sin(2 * np.pi * rng.uniform(180, 240) * tt) * np.exp(-tt / .025)
+        place(FX, y * np.minimum(1, tt / .0004), t + dt, gain=vel * v, pan=pan)
+
+
+def nal(t0, t1, vel=.1, pan0=.6, pan1=.25):
+    """Uzakta atlılar: dörtnal (üç toynak + ara), toprakta boğuk; yaklaştıkça yükselir ve parlaklaşır."""
+    t = t0
+    while t < t1:
+        x = (t - t0) / max(t1 - t0, 1e-3)
+        g = vel * (.15 + .85 * x ** 1.5)
+        for dt in (0, .085, .17):
+            n = int(.15 * SR)
+            tt = np.arange(n) / SR
+            y = np.sin(2 * np.pi * np.cumsum(70 + 40 * np.exp(-tt / .01)) / SR) * np.exp(-tt / .04)
+            y += .6 * noise(n, None, 400 + 1400 * x, SR, 2) * np.exp(-tt / .015)
+            place(FX, y * np.minimum(1, tt / .001), t + dt + rng.normal(0, .006), gain=g * rng.uniform(.7, 1.0),
+                  pan=pan0 + (pan1 - pan0) * x)
+        t += .42 * rng.uniform(.96, 1.04)
+
+
+def deniz(t0, t1, vel=.07):
+    """Deniz ve küçük gemi: dalga kabarması (yavaş), köpük, gövdede ara ara tahta gıcırtısı."""
+    fs = SRL
+    n = int((t1 - t0) * fs)
+    tt = np.arange(n) / fs
+    sw = (.35 + .65 * (.5 + .5 * np.sin(2 * np.pi * tt / 4.3 + 1.0)) ** 2)
+    sw2 = (.35 + .65 * (.5 + .5 * np.sin(2 * np.pi * tt / 3.7 + 2.5)) ** 2)
+    e = env_ar(n, fs, 1.2, 1.5)
+    L = noise(n, 60, 900, fs, 2) * sw + .3 * noise(n, 1500, 5500, fs, 2) * sw ** 3
+    R = noise(n, 60, 900, fs, 2) * sw2 + .3 * noise(n, 1500, 5500, fs, 2) * sw2 ** 3
+    place(DRONE, np.stack([L, R], 1) * e[:, None], t0, gain=vel)
+    for tc in np.sort(rng.uniform(t0 + .6, t1 - 1.2, 3)):                    # gövde gıcırtısı
+        m = int(.7 * SR)
+        tm = np.arange(m) / SR
+        rate = 9 + 10 * np.sin(np.pi * tm / .7) + 2 * noise(m, None, 4, SR)
+        y = _stickslip(m, SR, np.maximum(rate, 1), [(260, .994), (540, .992), (980, .988)]) * env_ar(m, SR, .2, .3)
+        place(FX, y, tc, gain=vel * .5, pan=rng.uniform(-.3, .3))
+
+
+def alev(t0, t1, vel=.025, pan=-.2):
+    """Kandil alevi: neredeyse sessiz; alçak, kıpırdayan bir hışırtı ve çok seyrek küçük çıtırtı."""
+    fs = SRL
+    n = int((t1 - t0) * fs)
+    if n <= 0:
+        return
+    fl = .55 + .45 * np.tanh(1.5 * noise(n, None, 4.0, fs))
+    y = noise(n, 90, 650, fs, 2) * fl * env_ar(n, fs, .8, 1.0)
+    place(DRONE, y, t0, gain=vel, pan=pan)
+    for dt in rng.uniform(0, t1 - t0, int((t1 - t0) * .5)):
+        m = int(.01 * SR)
+        tm = np.arange(m) / SR
+        place(FX, noise(m, 1500, 6000) * np.exp(-tm / .0015), t0 + dt, gain=vel * rng.uniform(.4, 1.0), pan=pan)
+
+
+def kalem(t0, t1, vel=.05, pan=.25):
+    """Balmumu tablete kalem (stylus): kalem'den daha alçak ve kumlu çizikler."""
+    t = t0
+    while t < t1:
+        d = rng.uniform(.1, .35)
+        n = int(d * SR)
+        tt = np.arange(n) / SR
+        grain = .5 + .5 * np.sin(2 * np.pi * rng.uniform(18, 35) * tt + rng.uniform(0, 6))
+        y = noise(n, 1300, 5200, SR, 2) * grain * np.minimum(1, tt / .015) * np.exp(-tt / (.7 * d))
+        place(FX, y, t, gain=vel * rng.uniform(.6, 1.0), pan=pan + rng.uniform(-.05, .05))
+        t += d + rng.uniform(.05, .25)
+
+
+def muhur(t, vel=.12):
+    """Balmumuna mühür: boğuk bası + kısa ezilme."""
+    bogu_darbe(t, vel=vel, f0=120, f1=80, lpf=700, pan=.1)
+    n = int(.25 * SR)
+    tt = np.arange(n) / SR
+    place(FX, noise(n, 400, 2500, SR, 2) * np.exp(-tt / .06) * np.minimum(1, tt / .01), t + .02, gain=vel * .3, pan=.1)
+
+
+def toz(t, vel=.05):
+    """Rulo toza döner: yumuşak tiz hışırtı, sönerek + birkaç kum tanesi."""
+    n = int(1.4 * SR)
+    tt = np.arange(n) / SR
+    y = noise(n, 2500, 9000, SR, 2) * np.minimum(1, tt / .15) * np.exp(-tt / .45)
+    place(FX, y, t, gain=vel, pan=-.15)
+    for dt in rng.uniform(.05, 1.0, 9):
+        m = int(.008 * SR)
+        place(FX, noise(m, 3000, 9000) * np.exp(-np.arange(m) / (.0012 * SR)), t + dt, gain=vel * .6, pan=rng.uniform(-.4, .3))
+
+
+def kese(t, vel=.06):
+    """Kese el değiştirir: deri hışırtısı + boğuk birkaç sikke."""
+    n = int(.35 * SR)
+    tt = np.arange(n) / SR
+    place(FX, noise(n, 500, 3000, SR, 2) * np.sin(np.pi * np.clip(tt / .35, 0, 1)) ** 2, t, gain=vel * .6, pan=.2)
+    clinks(t + .12, count=4, spread=.2, vel=vel * .5, pan=.2)
 
 
 def efektler():
-    """Ayrı ve hafif: çarşı uğultusu, kalem, ateş, oy taşları, zincir, kapı, horoz. Kâse yere değmez: sesi yok."""
-    crowd(S('B01') - .8, S('B02') + 1.2, vel=.1, att=.8, rel=1.5)                  # B01 çarşı uğultusu
-    quill(W('A03', 'yazarken'), W('A03', 'yazarken') + 1.6, vel=.06)               # P003: kalem ruloya değer
-    quill(28.0, Se('A04') - .2, vel=.05)                                         # P005: satır satır yazı
-    crackle(W('B07', 'ateşe'), W('B07', 'ateşe') + 2.8, vel=.06, density=7, hiss=.07)   # mangalda şiirler
-    crowd(S('C03'), Se('C03') + .6, vel=.04, att=.8, rel=.8)                       # yüzlerce yargıç, uzak
-    taslar(S('C09') - .1, W('C09', 'suçlu') - .05, 9, vel=.12, pan=-.15)          # P028: oy taşları iki kaba
-    tas(W('C09', 'suçlu'), vel=.18, pan=-.15)                                    # son taş
-    taslar(W('C09', 'otuz'), W('C09', 'otuz') + .4, 4, vel=.06, pan=.3)           # küçük öbek kayar ve döner
-    taslar(S('C13') - .1, W('C13', 'ölümü') + .15, 7, vel=.12, pan=.1)            # P032: kap dolar
-    chain_rattle(W('D03', 'zincir'), vel=.08, dur=.45, pan=.15)                   # D03 zincir, çok hafif
-    quill(W('D04', 'şiir'), W('D04', 'şiir') + .8, vel=.035, pan=.1)              # balmumu tablette kalem
-    kapi(S('D08'), 'ac', vel=.28)                                                # gardiyan kapıyı açar
-    kapi(W('D18', 'kaçmadı'), 'kapa', vel=.22)                                   # kapı yavaşça kapanır
-    kapi(W('E05', 'götürdü'), 'kapa', vel=.24)
-    kapi(W('E12', 'gönderdi'), 'kapa', vel=.2)
-    kapi(W('E14', 'çıktı'), 'kapa', vel=.16)
-    kapi(S('E17') - .1, 'ac', vel=.14)                                           # bir adam içeri girdi
-    kanat(W('E28', 'tartışılıyor'), vel=.07)                                     # P080: horoz kanat çırpar
-    horoz(Se('E28') + .05, vel=.11)                                              # E28: horoz, hafif ve uzak
-    quill(S('F01') + .2, W('F01', 'anlattırır') + .5, vel=.05)                   # P082
-    quill(W('F06', 'yazdı'), W('F06', 'yazdı') + 1.8, vel=.04)                   # Akademi: yaklaşık elli yıl yazdı
-    quill(S('F16') - .1, W('F16', 'öğrencinin'), vel=.035)                       # P097: kalem durur
+    """Ayrı ve hafif; hepsi sözcüğe bağlı. Kırılma: KIRIK=darbe (boğuk tahta darbe) | sessiz (yalnız susma)."""
+    kr = W('A03', 'kırılıyor')
+    gicirti(W('A01', 'tutmuş') + .1, kr, vel=.075)                               # bükülen bacak (P001-P003)
+    if KIRIK == 'darbe':
+        bogu_darbe(kr, vel=.3)                                                  # A03 kırılıyor: kesme + sarsıntı
+    catla(W('A04', 'ama'), vel=.1)                                              # P004 vazo ostrakon gibi çatlar
+    kil(W('A04', 'anlatmıyor') + .25, vel=.08)                                  # kırık parça düşer
+    kapi(W('B06', 'alıyor'), 'ac', vel=.1, pan=.3)                              # P012 kapı açılır
+    kapi(W('C02', 'komplo'), 'ac', vel=.1, pan=-.3)                             # P019
+    for k in range(3):                                                          # P020 üç kapı sırayla kapanır
+        kapi(W('C03', 'öldürülüyor') + k * .6 - .45, 'kapa', vel=.1 - .02 * k, pan=-.4 + .4 * k)
+    bogu_darbe(W('C05', 'vuruyor'), vel=.09, f0=110, f1=60, lpf=500)           # P022 gölgede kısa hareket: yumuşak, kılıç yok
+    puff(Se('C05') + .15, vel=.06)                                              # ışık söner
+    nal(W('D03', 'atlıların') - 1.6, W('D03', 'kıyıyor') - .1, vel=.07)        # P030 atlılar uzakta, yaklaşır
+    kapi(W('D03', 'kıyıyor'), 'kapa', vel=.16, pan=-.1)                         # kapı kapanır
+    puff(W('D03', 'kıyıyor') + .7, vel=.06)                                     # ışık söner
+    kapi(W('D05', 'özgürlüğüne') - .3, 'kapa', vel=.1, pan=.2)                  # P032 kapı arkasında kapanır
+    muhur(W('E01', 'mal'))                                                      # P034 mühür basılır
+    kapi(W('E02', 'kovuyor') - .2, 'ac', vel=.12, pan=-.2)                      # P035 kapı açılır
+    deniz(W('E04', 'denizi') - 1.2, W('E04', 'nikopolise') + 1.2, vel=.06)     # P037 deniz ve gemi
+    kapi(W('E07', 'öldürtüyor'), 'kapa', vel=.14, pan=.1)                       # P040 kapı kapanır
+    puff(W('E07', 'öldürtüyor') + .7, vel=.05)                                  # ışık söner
+    kalem(W('F01', 'ulaştı'), W('F01', 'ulaştı') + .7, vel=.05)                # P042 kalem tablete değer
+    kalem(W('F03', 'yazıyor'), W('F03', 'yazıyor') + 1.3, vel=.045)            # P044 Arrianos yazar
+    kalem(W('F03', 'tarihçi'), Se('F03') + .4, vel=.04)
+    kalem(S('F04') + .2, W('F04', 'kelimeleriyle') + .3, vel=.035)             # P045 kalem durur
+    alev(S('F07') - .3, W('F07', 'çalınıyor') + .1, vel=.03)                   # P048 demir kandil
+    alev(W('F07', 'toprak'), Se('F08'), vel=.022)                              # toprak kandil
+    alev(W('F10', 'yalnız') - .3, Se('F10') + .3, vel=.022)                    # P051
+    page(W('F11', 'yorumcudan'), vel=.08)                                       # P052 sayfa çevrilir
+    toz(W('G03', 'kayboldu'))                                                   # P056 rulo toza döner
+    page(W('G06', 'sözlüğü'), vel=.07)                                          # P059 sözlük
+    kil(W('G06', 'hastalık'), vel=.06, pan=.2)                                  # ostrakon ΥΠΟ ΡΕΥΜΑΤΟΣ belirir
+    alev(S('G12') - .3, Se('G13') + .5, vel=.025)                               # P065-P066 kandil
+    whoosh(W('G12', 'köle'), vel=.03, dur=.3, lo=200, hi=900, pan=-.2)          # alev kıpırdar
+    alev(S('H01') - .5, DUR - 3.0, vel=.022)                                    # H: kandil boyunca
+    kese(W('H02', 'drahmi'))                                                    # P070 kese el değiştirir
 
 
 # =============================================================================== mixing
