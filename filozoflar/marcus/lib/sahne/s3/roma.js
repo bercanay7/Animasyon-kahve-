@@ -45,7 +45,7 @@
     const back = [60, 210, 380, 520, 690, 860, 1010, 1160], front = [130, 320, 480, 640, 830, 990, 1150];
     back.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 880 + r() * 14, s: 3.4 + r() * .3, dir: r() < .8 ? 1 : -1, k: i, row: 0 }));
     front.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 990 + r() * 18, s: 4.6 + r() * .4, dir: r() < .85 ? 1 : -1, k: i + 8, row: 1 }));
-    out.forEach(c => { c.lag = r() * .5; c.hy = 6 + r() * 8; c.hx = 1 + r() * 3; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
+    out.forEach(c => { c.lag = r() * .5; c.hy = 15 + r() * 7; c.hx = 3 + r() * 4; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
     return out.sort((a, b) => a.y - b.y); })();
   const crowd = (ctx, t, o = {}) => {
     for (const c of CROWD) {
@@ -56,7 +56,7 @@
       O.hands(ctx, f, [2, 9], [-1, 10]);
       // hedefler omuz göreli değil leğen göreli: yükseltilmiş el omzun hemen üstünde kalsın
       if (up > 0) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik.hN = lerp2(f.ik.hN, [sh[0] + c.hx * c.s * dir, sh[1] - c.hy * c.s + sway * c.s], E.io2(up)); }
-      if (up2 > 0) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik.hF = lerp2(f.ik.hF, [sh[0] + (c.hx + 3) * c.s * dir, sh[1] - (c.hy - 3) * c.s - sway * c.s], E.io2(up2)); }
+      if (up2 > 0) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik.hF = lerp2(f.ik.hF, [sh[0] + (c.hx + 4) * c.s * dir, sh[1] - (c.hy - 5) * c.s - sway * c.s], E.io2(up2)); }
       O.fig(ctx, f);
     }
   };
@@ -77,11 +77,15 @@
   //   F04@gülümsüyor: ağız hafif kıvrılır. (ara) 'sekiz'de başını hafifçe eğer. F04@veriyor: arkada kalabalık dağılır.
   plan('P057', (ctx, st) => {
     const t = st.t, tG = PE('P057', 0), tV = PE('P057', 1), tS = Wd('F04', 'sekiz');
-    baseT(ctx); camAt(ctx, lerp(1450, 1440, E.sine(st.p)), lerp(400, 410, E.sine(st.p)), lerp(2.9, 3.05, E.sine(st.p)));
+    baseT(ctx); camAt(ctx, lerp(1430, 1400, E.sine(st.p)), lerp(300, 310, E.sine(st.p)), lerp(2.8, 2.95, E.sine(st.p)));
     forum(ctx, t);
-    // arka plan kalabalığı (kürsünün önünde, kadrajın altında başlar): 'veriyor'da dağılır
-    ctx.save(); ctx.translate(820, -150); crowd(ctx, t, { leave: ramp(t, tV - .2, tV + 2.2, E.io2), away: true, hands: .25 * (1 - ramp(t, tV - .4, tV + .4)) }); ctx.restore();
-    ctx.save(); ctx.fillStyle = 'rgba(230,220,196,.35)'; ctx.fillRect(1100, 0, 800, 900); ctx.restore(); // arka plan biraz soluk (odak Marcus)
+    // önde, kürsünün altında dinleyenlerin başları (sağa, Marcus'a bakar); 'veriyor'da dönüp sola yürürler (dağılır)
+    const lv = ramp(t, tV - .2, tV + 2.4, E.lin);
+    [[1150, 4.3, 0, .0], [1235, 4.0, 1, .25], [1320, 4.4, 2, .1], [1060, 4.2, 3, .4]].forEach(([x, s, k, lag]) => {
+      const u = clamp((lv - lag) / (1 - lag)), y = 560 + s * 48;
+      if (u <= 0) { const f = O.stand(x, y, s, 1, k % 2 ? O.LK_Y(k) : O.LK_T[k], 590 + k, { neck: -.12, head: -.1 }, { idle: .9 }); O.hands(ctx, f, [2, 9], [-1, 10]); O.fig(ctx, f); }
+      else O.walk(ctx, x - 520 * E.in2(u), y, s, t + k * .3, -1, { lk: k % 2 ? O.LK_Y(k) : O.LK_T[k], seed: 590 + k, stand: 1 - clamp(u * 4) });
+    });
     marcusRostra(ctx, t, { smile: 1.05 * ramp(t, tG - .1, tG + .7, E.io2), head: .06 * ramp(t, tS - .2, tS + .5, E.io2) - .04 * ramp(t, tV - .2, tV + .6, E.io2), talk: .35 });
   });
 })();

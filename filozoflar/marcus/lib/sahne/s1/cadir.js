@@ -77,17 +77,17 @@ window.s1ortak = (() => {
   // ---- papirüs (MAR.papyrus kopyası; satırlar ve eski sütunlar parametre). M: papirüs düzlemi (DOMMatrix). lines: [{s, x, y, h, p, col}] ----
   function papyrusN(ctx, M, o = {}) {
     const M0 = ctx.getTransform(); ctx.save(); ctx.setTransform(M0.multiply(M));
-    ctx.fillStyle = '#B48E62'; ctx.fillRect(-700, -500, 2800, 1500);
-    { const r = rng(4); ctx.strokeStyle = 'rgba(120,84,46,.22)'; ctx.lineWidth = 3; for (let i = 0; i < 34; i++) { const y = -480 + i * 42 + r() * 10; ctx.beginPath(); ctx.moveTo(-700, y); ctx.bezierCurveTo(200, y + 18, 800, y - 14, 2100, y + 6); ctx.stroke(); } }
+    if (!o.noTable) { ctx.fillStyle = '#B48E62'; ctx.fillRect(-700, -500, 2800, 1500);
+    { const r = rng(4); ctx.strokeStyle = 'rgba(120,84,46,.22)'; ctx.lineWidth = 3; for (let i = 0; i < 34; i++) { const y = -480 + i * 42 + r() * 10; ctx.beginPath(); ctx.moveTo(-700, y); ctx.bezierCurveTo(200, y + 18, 800, y - 14, 2100, y + 6); ctx.stroke(); } } }
     const PW = o.w ?? 1100, PH = o.h ?? 400;
     ctx.fillStyle = 'rgba(90,60,30,.25)'; ctx.fillRect(-60, 24, PW + 160, PH + 20);
-    ctx.fillStyle = '#EFE0B4'; ctx.fillRect(0, 0, PW, PH);
+    ctx.fillStyle = o.col || '#EFE0B4'; ctx.fillRect(0, 0, PW, PH);
     { const r = rng(12); ctx.lineWidth = 2; for (let i = 0; i < 70 * PH / 400; i++) { const y = r() * PH; ctx.strokeStyle = `rgba(150,120,70,${.10 + r() * .1})`; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(PW, y + (r() - .5) * 4); ctx.stroke(); }
       ctx.lineWidth = 1.2; for (let i = 0; i < 40; i++) { const x = r() * PW; ctx.strokeStyle = `rgba(150,120,70,${.025 + r() * .03})`; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + (r() - .5) * 4, PH); ctx.stroke(); }
       ctx.fillStyle = 'rgba(255,248,220,.25)'; ctx.fillRect(560, 0, 14, PH); }
     if (o.rollL !== false) { const g = ctx.createLinearGradient(0, 0, -70, 0); g.addColorStop(0, '#C9AF78'); g.addColorStop(.5, '#EAD8A8'); g.addColorStop(1, '#A88C5A'); ctx.fillStyle = g; ctx.fillRect(-70, -14, 70, PH + 28); }
     const rx = o.rollX ?? PW; // sağ rulo (sarılınca sola kayar; ötesi masa)
-    if (rx < PW) { ctx.fillStyle = '#B48E62'; ctx.fillRect(rx, -20, PW - rx + 200, PH + 60); const r = rng(4); ctx.strokeStyle = 'rgba(120,84,46,.22)'; ctx.lineWidth = 3; for (let i = 0; i < 34; i++) { const y = -480 + i * 42 + r() * 10; if (y < -20 || y > PH + 40) continue; ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(PW + 200, y + 4); ctx.stroke(); } }
+    if (rx < PW && !o.noTable) { ctx.fillStyle = '#B48E62'; ctx.fillRect(rx, -20, PW - rx + 200, PH + 60); const r = rng(4); ctx.strokeStyle = 'rgba(120,84,46,.22)'; ctx.lineWidth = 3; for (let i = 0; i < 34; i++) { const y = -480 + i * 42 + r() * 10; if (y < -20 || y > PH + 40) continue; ctx.beginPath(); ctx.moveTo(rx, y); ctx.lineTo(PW + 200, y + 4); ctx.stroke(); } }
     (o.old || []).forEach(([s, x, y, h]) => { if (x < rx - 20) dipinto(ctx, s, x, y, h, { col: 'rgba(70,46,24,.45)', align: 'left', w: .1, ls: .22, seed: 31 + Math.round(x + y) }); });
     (o.lines || []).forEach((L, i) => { if (L.p > 0 && L.x < rx - 20) dipinto(ctx, L.s, L.x, L.y, L.h, { col: L.col || '#2A1A10', align: 'left', p: L.p, w: .075, ls: .26, seed: 5 + i }); });
     { const k = (o.rollR ?? 70) * (1 + .5 * clamp((PW - rx) / PW)); const g = ctx.createLinearGradient(rx, 0, rx + k, 0); g.addColorStop(0, '#C9AF78'); g.addColorStop(.5, '#EAD8A8'); g.addColorStop(1, '#A88C5A'); ctx.fillStyle = g; ctx.fillRect(rx, -14 - (k - 70) * .2, k, PH + 28 + (k - 70) * .4); }
