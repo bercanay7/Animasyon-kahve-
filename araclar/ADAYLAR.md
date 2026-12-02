@@ -41,3 +41,8 @@ Bulunamayanlar:
 | Akış önizleme eklentileri (PrevYou vb.) | **Gerek yok** | Asıl PrevYou deposu bulunamadı (GitHub aramasında yalnız boş kopyalar). Kapak test setindeki akış taklidi (`mkfeed.py` mantığı) aynı işi görüyor. |
 | matthias-k/DeepGaze (göz izleme tahmini) | **Alınmadı** | Depoda LICENSE yok (`setup.py`'de MIT satırı yorumda), yani kullanım izni yok; büyük model ister. |
 | Spektral artık belirginlik (Hou & Zhang, CVPR 2007) | **Yazıldı** | `araclar/kapak/odak.py`: eğitilmiş model yok, yalnız numpy + PIL; parlaklık + iki renk karşıtlığı kanalı. Kanalın 14 kapağında denendi: Sisifos'ta anahtar, Milton'da alev, Kafka'da elma 1. odak çıktı. Tıklanmayı tahmin etmez; "göz amaçladığımız yere mi gidiyor?" sorusunu ölçer. |
+
+## 2 Aralık 2026
+| Depo | Karar | Gerekçe |
+|---|---|---|
+| JamesDimachkie/make-the-film (Apache-2.0; 57 satırlık bir Agent Skill, kod yok) | **Kurulmadı; üç denetim uyarlandı** | Yöntem belgesi: "ne oluyor"u iki cümlede söyle, en büyük şüpheyi en küçük testle sına, erken bir iş kopyası (baştan sona, sesli, düşük çözünürlük), filmin kırıldığı yerlere bak, teslim dosyasını ölç. Bizim hattımız bunların çoğunu zaten, daha ayrıntılı yapıyor (üslup kapısı, kurgu özeti, tek kare süre ölçümü). Kurulsaydı genel talimatları kanalın kurallarıyla çakışırdı ("ne çekileceğine sen karar ver"), `npx skills add` de doğrulanmamış uzak kod çalıştırırdı. Alınanlar `render` becerisinde (Teslim öncesi QA 6–7): ölçüm teslim dosyasında (AAC tepeyi yükseltiyor; İkaros'ta −1,5 → −1,3 dBTP), çözülme denetimi, her kesmenin iki yanına bakış. GPU notları bizim CPU hattımıza uymuyor. Depo yalnız okundu (commit `95450e8`). |

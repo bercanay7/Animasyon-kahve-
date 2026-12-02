@@ -62,7 +62,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 
 ## İş akışı
 1. **Konu ve talep kontrolü** (`uretim_plani.md`, senaryodan önce):
-   - (a) Türk izleyici bu adı tanıyor mu? `python3 araclar/talep/talep.py "sorgu" …` (otomatik tamamlama + ilk 10 izlenme). Kontrol satırı olarak kanalın eski konuları da aranır. Ne ölçtüğü: tanıdık ad başlıkta tıklamayı taşır; arama trafiği getirmez (trafiğin ~%80'i ana sayfa).
+   - (a) Türk izleyici bu adı tanıyor mu? `python3 araclar/talep/talep.py "sorgu" …` (otomatik tamamlama + ilk 10 izlenme + son 12 ayın videoları: doygunluk). Kontrol satırı olarak kanalın eski konuları da aranır. Ne ölçtüğü: tanıdık ad başlıkta tıklamayı taşır; arama trafiği getirmez (trafiğin ~%80'i ana sayfa).
    - Türkçede boşluk, dünyada yankı: `araclar/talep/iki_dil.py "tr|en"`.
    - (b) Başlık ve kapak izleyiciye kendi hayatından bir soru soruyor mu?
    - (c) **Arama niyeti (28 Kasım):** bu kelimeyi arayan kişi bizim anlatımımızı mı istiyor? "Narsisizm" arayan psikoloji testi, "I. Elizabeth" arayan tarih özeti istiyordu; iki video da aramadan 5–7 görüntüleme aldı. Niyete uyan uzun kuyruklu ifade seçilir ("Narkissos efsanesi", "Pandora'nın kutusu nedir", "panik kelimesinin kökeni").
@@ -204,7 +204,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Türkçe çeviriler çoğunlukla telifli:** uzun pasajlar kamu malı özgün metinden ya da kamu malı çeviriden kendi Türkçemizle verilir; birkaç dizelik alıntı modern çeviriden künyeyle verilebilir.
 
 ## Kapak kuralları
-Ayrıntı ve kompozisyon menüsü: `kanal/KAPAK_DERSLERI.md`.
+Ayrıntı ve kompozisyon menüsü (2 Aralık: "100 kapak biçimi" listesinden dokuz uyarlama): `kanal/KAPAK_DERSLERI.md`.
 - **Kapak sistemi (kullanıcının isteği, 27 Kasım):** `kanal/KAPAK_SISTEMI.md`. Yazı solda ve üstte, figür sağda. Bebas fildişi, tek vurgu kelimesi; vurgu rengi görüntüdeki tek renkli nesneyle aynı. Yazı bir çelişki söyler, cevabı saklar. Rozet ya da çerçeve eklenmez.
 - **Odak:** tek odak, karenin en parlak noktası orası. İkinci bir beyaz leke odağı böler.
 - **Figür:** en iyi sonuç filmin ilk karesiyle aynı figür + tek vurgu rengi.
@@ -216,7 +216,8 @@ Ayrıntı ve kompozisyon menüsü: `kanal/KAPAK_DERSLERI.md`.
 - **Test seti:**
   - tam boy; 246×138, 168×94, 120×68 küçültmeler;
   - odak ısı haritası (`araclar/kapak/odak.py`); gri değer;
-  - koyu ve açık mobil akış taklidi; TV boyu; süre rozeti bölgesi.
+  - koyu ve açık mobil akış taklidi; TV boyu; süre rozeti bölgesi;
+  - rakip akış: aynı aramadaki gerçek kapakların arasında (`araclar/kapak/rakip_akis.py`; çıktı depoya girmez).
 - **"Test ve karşılaştır":** kazananı izlenme süresi payına göre seçer. Test sürerken başlık değiştirilmez.
 
 ## Ölçüt çizgisi
@@ -265,7 +266,7 @@ Projeye özel tuzaklar (SwiftShader, motor ayrıntıları, ses sentezi, kurulums
 | `shorts-sart/` | dikey mitoloji Shorts serisi "Şart" (Narkissos, Gılgamış): filmin sesinden kesit, dikey mercek ya da dikey kil sahneleri, Shorts'a özel müzik; `README.md` hat |
 | `gunluk-shorts/` | Şarlken, Medici (Python motoru); dersler `DERSLER.md` |
 | `analiz/` | Studio analizleri, konu taramaları, `tahminler.md`, **`2026-11-22-genel-karsilastirma.md`**, `2026-11-17-kanal-ortalamasi.md` |
-| `araclar/` | `talep/` (talep ve iki dil), `analiz/` (tempo, elde tutma), `hareket/`, `kapak/odak.py`, `lemo/KATALOG.md`, `efekt/KAYNAKLAR.md` (dış depolardan geçiş, parçacık, 2.5D kamera tarifleri), `ASSETS.md`, `ADAYLAR.md` |
+| `araclar/` | `talep/` (talep ve iki dil), `analiz/` (tempo, elde tutma), `hareket/`, `kapak/odak.py` ve `rakip_akis.py`, `lemo/KATALOG.md`, `efekt/KAYNAKLAR.md` (dış depolardan geçiş, parçacık, 2.5D kamera tarifleri), `ASSETS.md`, `ADAYLAR.md` |
 | `kanal/DURUM.md` | **durum panosu:** hangi iş hangi dalda, hangi aşamada, sıradaki adım |
 | `kanal/` | `logo/` kanal kimliği (avatar, kapak, filigran, logo hareketi; `KIMLIK.md`, 26 Kasım) · bu dosyadan taşınan ayrıntı: `DERSLER.md` (video video dersler), `OLCUTLER_GECMIS.md`, `KANAL_YONU.md`, `KAPAK_DERSLERI.md`, `KAPAK_SISTEMI.md`, `HASSASIYET.md` (simge listesi), `TEKNIK.md` (projeye özel tuzaklar), `hatirlaticilar/`, `KURUL_YONTEMI.md` (arşiv), `arsiv/` (ayrıntılı eski depo tablosu ve iş akışı) |
 | `.claude/skills/` | `yonetmenlik`, `cizim`, `karakter`, `ses`, `render`, `lisans-kontrol`; `cinecode` (yalnız `/cinecode` ile çalışır; kanal videolarında başvuru kütüphanesi) |

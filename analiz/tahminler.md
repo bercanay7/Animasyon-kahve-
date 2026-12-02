@@ -119,6 +119,20 @@ Yeni değişken: senaryodan önce kanca araştırması (`stanford/arastirma/`). 
 - **Tahmin S4 (günlük seri, 26–30 Kasım, 25 Kasım yazıldı):** beş Shorts'tan en az birinde 20. saatte izlemeye devam eden ≥ %55. En yükseği şart ilk sözcükte açılanlardan biri olur (Prometheus ya da İkaros), çünkü soru Shorts'unda kayıp ilk saniyedeydi. Tutmazsa sorun açılış cümlesinde değil, ilk karede ya da Shorts'ta kanalın konusunda aranır.
   - **Ara okuma: Prometheus/Pandora (28 Kasım, 5. saat; kullanıcının ekran görüntüleri):** 1,0 B görüntüleme, izlemeye devam eden **%38,7** (kaydıran %61,3), ortalama izleme yüzdesi %92, 3 beğeni; Studio sıralaması 10'da 9. Şart ilk sözcükte (0,1 sn) olmasına rağmen soru açılışlı Narkissos'un (%43,2) altında, Sisifos şartının (%35,9) üstünde. Kalan izleyici videoyu sonuna kadar izliyor (%92): içerik tutuyor, kayıp ilk saniyede. 20. saat değeri gelince S4 kesinleşir; şimdilik ≥ %55 görünmüyor.
 
+## Kapak biçimi: kanıt nesnesi mi, eylem mi? (2 Aralık 2026, üç videonun yayınından önce yazıldı)
+Kaynak: `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`. İki açıklama karşı karşıya:
+- **İç gözlem** (`kanal/KAPAK_SISTEMI.md`, iki video): eylem ya da bedel söyleyen yazı kazanır (Narkissos %61, Dorian %59).
+- **Dış iddia** (Tuan Le, 1of10): kanıt gibi görünen nesne ve tek bir yetki işareti kazandırır.
+Kapaklara dokunulmadı; testler zaten kurulu. Ölçü: "Test ve karşılaştır" sonucu (izlenme süresi payı). ≥ %55 kazanır; arası berabere.
+
+| # | Tahmin | Nasıl sınanır | Sonuç |
+|---|---|---|---|
+| K1 | **Çernobil:** A "BAKAN İÇTİ" (eylem, figür) B "58 BİN TON NEREYE?"yi (nesne, sayı) geçer. Dış iddia B'yi söyler. Rakip akış testinde de A ayrışıyor, B renk olarak en yakın rakibe 16 birim | test sonucu, 14 Aralık'tan sonra | |
+| K2 | **Stanford:** A "RASTGELE SEÇİLDİ" (kişi, eylem) B "BANTTA NE İSTENDİ?"yi (kanıt nesnesi, soru) geçer. Dış iddianın en temiz sınandığı test: B tam bir kanıt kapağı | test sonucu, 18 Aralık'tan sonra | |
+| K3 | **Frankenstein:** B "18 YAŞINDA YAZDI" (yetki işareti: yazarın yaşı) A "ELİNİ UZATTI"yı geçmez. Burada iki açıklama da eylem içeriyor; dış iddia B'yi söyler | test sonucu, 6 Aralık'tan sonra | |
+
+Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak sistemine bir seçenek olarak girer ve iç gözlem kural olmaz. İkisi iç gözlem yönünde çıkarsa iç gözlem kapak yazısı kuralına girer (üçüncü video koşulu karşılanır).
+
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)
 - **Mary Stuart (45. saat, 22 Kasım):** M1 ve M3 tuttu, M2 tutmadı. Tempo aracının M işareti inceltilir: "göre" sözcüğü değil, olaydan kopuk açıklama kaybettiriyor (1:12–1:36 arma ve meşruiyet: 24 sn'de −11; 17:38–18:03 "Neden kırmızı?" yorumu: −7). Ayrıntı `2026-11-22-mary-stuart-45saat.md`.

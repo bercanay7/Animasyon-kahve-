@@ -47,3 +47,34 @@ Kaynak: Mario Joos'un 1 milyonu geçen videolardaki 15 kapak kompozisyonu listes
   - **Deneme önerisi:** bizim kapak yazılarımız 2–3 kelime ("BEN CEHENNEMİM", "İKİ UYARI VARDI"). Bir videoda iki kapaktan biri 4–6 kelimelik iki satırla denenebilir; %18 harf yüksekliği kuralıyla çatışması test setinde ölçülür.
   - **Odak ölçümü:** `araclar/kapak/odak.py` göz ilk nereye gider sorusunu ısı haritasıyla gösterir. Kapak test setindeki "belirginlik (odak noktası)" maddesine sayı verir. Tıklanmayı tahmin etmez: en kalabalık kapak Sisifos'unki ve en iyi tıklanan o; en temiz tek odak Milton'da ve TO düşük.
   - Kaynak ve araç kararları: `araclar/ADAYLAR.md`.
+
+### "100 kapak biçimi" listesinden uyarlananlar (öneri, kural değil; 2 Aralık 2026)
+Kaynak: Richard (@Richard_YTS, 1of10), 1–8 ve 49–100 numaralı biçimler (kullanıcı getirdi). Süzgeç, gerekçe ve uymayanlar: `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`. Hepsi kapak sisteminin içinde kurulur: yazı solda ve üstte, figür sağda, tek vurgu rengi.
+- **Kişi + büyütülmüş nesne:** zaten yapıyoruz (Mary'nin madalyası, Lale'nin terazisi, Çernobil'in bardağı). Nesne vurgu rengini taşır.
+- **Kırık simge:** tanıdık nesne çatlamış ya da kırılmış. "Yolculuk nerede kırıldı?" imzasının kapaktaki hâli (Pandora'nın küpü, Medusa'nın kalkanı).
+- **Dönüşüm anı:** iki şey birbirine akarken (mermer ↔ ten, saç ↔ yılan, yüz ↔ çiçek). Kodla çizimin en güçlü yanı.
+- **Siluet içinde sahne:** koyu baş silueti, içinde hikâyenin tek sahnesi. Psikolojik okumalar için; simge yağmuru değil.
+- **Kanıt nesnesi:** mektup, belge, ses bandı, gazete kupürü; tek satırı okunur. Stanford B ve Çernobil B bu biçimde (K1–K2 bunu sınıyor). Gerçek gazete adı ve logosu çizilmez; okunan cümle kaynaktan gelir.
+- **Kuşbakışı:** akıştaki göz hizası kapaklardan ayrışır; siluet tepeden iyi okunur.
+- **Kuryenin eli:** birinci tekil kuryenin elinde okuyucunun kitabı ya da bir mektup, ya da omzunun üstünden okunan belge; yüz gerekmez. Kitabın kapağı kendi çizimimiz, telifli kapak tasarımı kopyalanmaz.
+- **Arada nesne:** iki figür, ortada hikâyenin nesnesi (Dorian ve portre). "Çatışma"nın özel hâli.
+- **Tek kelime + tanıdık kompozisyon:** film videolarında, sahnenin bizim çizimimizle kurulmuş kompozisyonu (oyuncu benzerliği yok). 2–4 kelime kuralından sapar; yalnız iki kapaktan biri olarak test edilir.
+- **Kullanım:** mit serisinde (Medusa'dan başlayarak) iki kapaktan biri bu menüden seçilir; kapak kaydına biçimin adı yazılır. Kapak taslağının yanına durdurma üçlüsü yazılır: tanıdık ne, beklenmedik ne, benimle ilgili ne.
+- **Rakip akış testi:** `python3 araclar/kapak/rakip_akis.py "arama" kapak.jpg --baslik "…" --sure 12:00 --cikti …` kapağı aynı aramadaki gerçek kapakların arasında gösterir ve ölçer. Çıktı depoya girmez (rakip kapaklar).
+- **35–48 numaralı biçimlerden (ikinci tur, 2 Aralık):**
+  - **El yazmasında küçük kırmızı ok** (39): eski metin ya da tablet, tuhaf bir ayrıntıyı gösteren tek küçük ok; ok tek vurgu rengidir. Kanıt nesnesinin oklu hâli (Gılgamış tableti, Ovidius'un el yazması). Eden çalışmasında da ok ve halka kazananlarda biraz daha sık.
+  - **Spot ışığında nesne** (43): karanlık zeminde tek aydınlık nesne; liste "tarih derinlemesine" videolarına uyduğunu söylüyor. Stanford B (teyp) bu biçimde.
+  - **Kesit + tek kelime** (44): tanınan bir nesnenin tepeden ya da kesit görünümü ve hüküm gibi tek kelime. Truva atının kesiti, içinde askerler. Tek kelime 2–4 kelime kuralından sapar: test olarak.
+  - **Harita + tek ok** (40–42): bir bölge ve ona giden ok (Çernobil'den Karadeniz'e bulut; Gordion). **Hassasiyet:** Türkiye haritası çizilirse sınırlar ve adalar doğru çizilir (Hatay dahil); yanlış harita bayrak kadar hassastır. Sınırı tartışmalı bölge kapağa konmaz.
+  - **Kalabalıkta tek kişi** (48): soluk ya da gri bir dizide tek renkli figür. Tek vurgu rengi kuralıyla birebir (Stanford'da sayıma dizilmiş mahkûmlar, Truvalılar arasında Kassandra). Simge taraması: sıra hâlinde eğilen figür namaz safı okunur; dizi dik durur.
+  - **O zaman ve şimdi** (35): aynı sahnenin iki çağı yan yana. "Geçmişten bugüne soru taşıyan kurye" fikrinin kapaktaki hâli. Yazı yine sol üstte; iki yarıdan biri odak olur, yoksa tek odak bölünür. "Bugün" yarısı da doğru bilgi kuralına tabidir.
+  - **Şüpheli gündelik nesne** (45): herkesin güvendiği nesne + kuşku. Çernobil A'nın çay bardağı bu biçimin kendisi.
+  - Alınmadı: tahmin grafiği (34), saatli paneller ve gün sayacı (36–37; çok panel tek odağı böler), küçük harfli etiket (38; Bebas kuralı, ama ok fikri 39'la alındı), havadan bakış + sunucu (46), beyaz konturlu çıkartma (47; karikatür ve "kâğıt kesme" okunur).
+- **10–34 numaralı biçimlerden (son tur, 2 Aralık; liste böylece 1–100 okundu):**
+  - **Anlatı ve gerçek** (25 "oyun ve gerçek"): kare ikiye bölünür, bir yanı bilinen anlatı, öbür yanı arşiv; tek küçük ok gerçek yandaki ayrıntıyı gösterir. "Bildiğimiz hikâyeyi arşivle bozmak" bakışının kapaktaki en doğrudan hâli: Homeros'un atı / Hisarlık kazısı; Ekrandaki Felsefe'de filmdeki sahne / tarihteki belge (film sahnesi kendi çizimimizle, oyuncu benzerliği yok). Yazı sol üstte kalır; odak gerçek yanda olur.
+  - **Yırtık yüzey** (33): bilinen görüntü kâğıt gibi yırtılmış, altından başka bir şey görünüyor (bir belge, bir yüz, bir tarih). Odak yırtığın içi; üst görüntü bastırılır. Kâğıt kesme ve baskı motorlarımıza doğal uyar.
+  - **Hangisi?** (30 "tahmin et"): "kalabalıkta tek kişi"nin soru hâli; dizide kimin işaretli olduğu gizlenir, yazı soruyu sorar ("HANGİSİ GARDİYAN OLDU?"). Cevap filmin içinde bir olayla verilir (merak sorusu kuralı).
+  - **Buzdağı** (26) kapak olarak alınmadı (çok etiket, tek odak bölünür) ama **yapı fikri** olarak not edildi: aynı hikâyenin yüzeyden derine okumaları (halk anlatısı → antik yazar → modern okuyucu). Bir mit bölümünün iskeletine uyabilir.
+  - Alınmadı: para, gelir grafiği ve "kopyala" biçimleri (10–19), ucuz/pahalı (20; karşıtlık zaten menüde, Lale'de kullanıldı), ürün dizileri ve yanlış/doğru (21–24), "buradasın" eğrisi (27), seviye ve sıralama listeleri (28–29), isim etiketli yüz dizileri ve CEO sütunları (31–32), geri sayım grafiği (34), saatli paneller (36).
+  - **Sıradan nesne, büyük sayı** (13, son eksik parça): gündelik bir nesne + ona yakışmayan büyük bir sayı; uyumsuzluk merakı taşır. Bizde zaten iki kez var: Lale (bir soğan = bir ev) ve Çernobil B (çay çuvalı + 58 bin ton). Sayı kaynaktan gelir, yuvarlanmaz.
+  - Alınmadı: 9 (önce/sonra izlenme kartları), 12 (kırmızıdan yeşile zemin), 14 ("…'nin ekonomisi" etiketli şema; çok yazı, tek odak bölünür).
