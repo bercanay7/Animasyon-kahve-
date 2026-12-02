@@ -67,3 +67,21 @@
 067  evident that they were not copied or taken down from dictation, but worked out exactly as one writes
 068  when thinking and creating; so many instances were there of words erased or struck through and
 069  written above the lines. He likewise had no slight interest in painting and sculpture.
+070
+071  --- EK (2 Aralik, K2): Nero 6.1, dogum tarihi; ayni kaynaklar (Rolfe 1914; Latince LacusCurtius Loeb metni) ---
+072
+073  [Nero 6.1] Nero was born at Antium nine months after the death of Tiberius, on the eighteenth day
+074  before the Kalends of January, just as the sun rose, so that he was touched by its rays almost
+075  before he could be laid upon the ground. Many people at once made many direful predictions from his
+076  horoscope, and a remark of his father Domitius was also regarded as an omen; for while receiving the
+077  congratulations of his friends, he said that "nothing that was not abominable and a public bane
+078  could be born of Agrippina and himself."
+079
+080  Latince (https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/Nero*.html):
+081
+082  [Nero 6.1] Nero natus est Anti post VIIII. mensem quam Tiberius excessit, XVIII. Kal. Ian. tantum
+083  quod exoriente sole, paene ut radiis prius quam terra contingeretur. De genitura eius statim multa
+084  et formidulosa multis coniectantibus praesagio fuit etiam Domiti patris vox, inter gratulationes
+085  amicorum negantis quicquam ex se et Agrippina nisi detestabile et malo publico nasci potuisse.
+086
+087  Not: "XVIII. Kal. Ian." = 15 Aralik; Tiberius 16 Mart 37de oldu, dolayisiyla yil MS 37 (yil metinde rakamla yazmiyor, "nine months after the death of Tiberius" diye veriliyor).
