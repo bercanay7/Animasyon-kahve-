@@ -151,7 +151,7 @@
     // vexillum taşıyıcı (atın hemen arkasında)
     const vx = o.sx(7, -250);
     let hd = null; walkScene(c, null, vx, ss, t + .2, 1, { ground: PLAIN, noCam: true, sty: STY, stripe: 0, lk: LK_SOL, onJoints: (J, M) => { hd = jointPt(c, M, J.AN.wr); }, p: { handN: 'fist', handF: 'flat', shN: .5, elN: -1.6 }, stand: o.stand ? o.stand(7) : 0 });
-    if (hd) MAR.pennant(c, hd[0] + 4, hd[1] + 30, 34 * ss * 2.2, t);
+    if (hd) MAR.pennant(c, hd[0] + 4, hd[1] + 30, 34 * ss * 3.3, t);
     // atlı Marcus
     const hs = ss * .78, hr = O.horse(c, xm, PLAIN.y(xm) + 10, hs, 1, xm / (110 * hs), go);
     O.rider(c, hr, ss * .98, 1, MAR.LK_MAR, { seed: 17, neck: o.neck ?? 0, head: o.head ?? 0, extra: MAR.drape(MAR.LK_MAR.himCol) });
@@ -173,6 +173,6 @@
     const goK = ramp(t, tB - .2, tB + .8, E.io2), t0 = tB - .2;
     const xm = 1000 + (t > t0 ? 34 * ((t - t0) - .5 * (1 - Math.exp(-(t - t0) * 2)) * 1) : 0);
     baseT(ctx); camAt(ctx, lerp(1000, xm, .7) + 30, PLAIN_Y - 170, lerp(1.75, 1.7, E.sine(u)));
-    O.panel(ctx, ...P0, c => { plain(c, t); army(c, t, xm, goK, { sx: (i, dx) => 1000 + dx + 30 * (t - st.at) + 60, ss: 2.4, neck: .04 * (1 - goK), head: .1 * (1 - goK) }); });
+    O.panel(ctx, ...P0, c => { plain(c, t); army(c, t, xm, goK, { sx: (i, dx) => 1000 + dx + 30 * (t - st.at) - 60, ss: 2.4, neck: .04 * (1 - goK), head: .1 * (1 - goK) }); });
   });
 })();
