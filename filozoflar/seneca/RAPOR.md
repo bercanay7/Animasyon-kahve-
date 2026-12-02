@@ -57,3 +57,8 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (10 dosya, satır
 - `analiz/tahminler.md`: SE1–SE3.
 - Seri dersi adayı: eski İngilizce çeviriler yorum taşıyor (C&B "to inscribe his will" / Latince "testamenti tabulas"); her alıntı Latinceyle sınanır (Epiktetos dersini doğruluyor).
 - "İntihar" sözcüğü başlık, etiket, damga ve kapakta kullanılmaz (YouTube kendine zarar politikası); seri geneli, Sokrates'e de bakılabilir.
+
+### Merkezin K2 notu (2 Aralık): GEÇTİ
+- Bitiş: "Seri, ekranda." onaylandı ve **seri kuralı**: bitiş ekranının büyük öğesi "Filozofların bedeli" oynatma listesi, ikinci öğe bir önceki bölüm (Epiktetos); 22 Aralık'ta Marcus yayına girince ikinci öğe Marcus. Kullanıcı oynatma listesini 10 Aralık'tan önce açar: `yayin.md`'ye adım olarak yazılacak (K4).
+- Kredi (~15.230): onay kullanıcıdan çağrıdan hemen önce; indirme engeli çıkarsa flow_id ve session_id'ler merkeze.
+- Sıradaki: K3 (Roma paleti; Marcus da bu karara bağlı), merkeze gösterilecek.
