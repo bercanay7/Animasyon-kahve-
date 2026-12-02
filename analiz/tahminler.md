@@ -100,6 +100,7 @@ Yeni değişken: senaryodan önce kanca araştırması (`stanford/arastirma/`). 
 - **Ara işaret (Dorian, 48. saat, 30 Kasım):** 3,9 B gösterim (son dört videonun en yükseği), ama önerilen kaynaklarının ilk beşinde kanalın videosu yok (ilgisiz eğlence videoları); ek gösterim ana sayfadan (%64), TO %1,5. Şeridin izi henüz yok; Ş1'in sınavı Gılgamış ve Frankenstein.
 - **Tahmin Ş2:** kanal genelinde bitiş ekranı payı (son 28 gün) 13 Aralık'ta %0,1'in üstünde, ≥ %0,5.
 - **Tutmazsa:** ana şüpheli yapı değil, kapak ve başlığın ana sayfadaki rekabeti (marka analizi, `2026-11-27-marka-analizi-prompt.md`). Lale (şerit dışı, 10 Ara) karşılaştırma için kullanılır.
+- **Takvim değişikliği (3 Aralık):** Lale tampona alındı; 10 Aralık'ta Sokrates çıkıyor. Sokrates mit şeridinin dışında ama yeni bir şeridin (filozoflar) ilk bölümü; karşılaştırma ölçüsü olarak Lale'nin yerini o alır. Ş1 ve Ş2 değişmez.
 
 ## Dikey Shorts deneyi (Narkissos; 23 Kasım yazıldı, yayından önce)
 - **Ne değişti:** yatay filmden kırpma yerine plan başına dikey mercekle yeniden çizim (figür kadrajı dolduruyor, keskin); ilk karede yazılı ve sesli kişisel soru + telefon camında hareket; üstte künye bandı yok; altyazı ortada, sağ sütun boş; 24,5 sn.
@@ -133,7 +134,7 @@ Kapaklara dokunulmadı; testler zaten kurulu. Ölçü: "Test ve karşılaştır"
 
 Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak sistemine bir seçenek olarak girer ve iç gözlem kural olmaz. İkisi iç gözlem yönünde çıkarsa iç gözlem kapak yazısı kuralına girer (üçüncü video koşulu karşılanır).
 
-## Sokrates (Filozofların bedeli 1; yayın 26 Aralık 2026 cumartesi 18:00; 48. saat 28 Aralık, 7. gün 2 Ocak; 3 Aralık yazıldı, seslendirmeden önce)
+## Sokrates (Filozofların bedeli 1; yayın 10 Aralık 2026 perşembe 18:00 (3 Aralık: öne çekildi); 48. saat 12 Aralık, 7. gün 17 Aralık; 3 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | SK1 | 0:30'da kalan izleyici **≥ %63** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca kapak A'nın vaadini ~0:05'te (kâse, "kaçmadı"), kapak B'ninkini ~0:13'te (tablo, ayak ucundaki Platon) karşılıyor; köprü sıfır, kimlik cümlesi kâseye gömülü (Dorian dersi); hikâye ~0:33'te başlıyor (B01). Gerçek timeline (B05 çıktıktan sonra): A vaadi 0:00.6–0:05.6, B ~0:12, hikâye 0:41, **mahkeme 1:57** (merkezin hedefi 1:45; 48. saatte 0:41–1:57 eğimi ayrıca okunur), kâse E17 8:07, film 12:35 | İki vaatli kanca ağır geliyor; sonraki bölümde tek vaat |

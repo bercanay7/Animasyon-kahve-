@@ -1,6 +1,6 @@
 # Sokrates: üretim planı (Filozofların bedeli, 1. bölüm)
 
-Yayın: 26 Aralık 2026 Cumartesi, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrates`.
+Yayın: 10 Aralık 2026 Perşembe, 18:00 (3 Aralık: seri öne çekildi; önce 26 Aralık). K4 teslim edildi. Dal: `filozof-sokrates`.
 Önceki video: Stanford (18 Aralık; Kişōtenketsu, başlık "Stanford: Gardiyan Olsan Zalim Olur muydun?").
 
 ## 1. Kullanıcının okuması (3 Aralık, kendi cümleleriyle)

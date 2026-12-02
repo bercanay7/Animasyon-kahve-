@@ -5,16 +5,16 @@ Kullanıcı mit serisinin yerine bu seriyi seçti (3 Aralık). Karşılaştırma
 ## Serinin sorusu
 **"Düşüncen sana neye mal olur?"** Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı ve faturaya verdiği tepkiyi anlatır (`kanal/BAKIS.md` ilke 3). Fikir, bedel anının içinden anlatılır; özlü söz listesi yapılmaz.
 
-## Bölümler ve sıra (3 Aralık, düzeltilmiş ölçümle; takvim 4 günde bir, 18:00; günler: 26 Ara cumartesi, 30 Ara çarşamba, 3 Oca pazar, 7 Oca perşembe, 11 Oca pazartesi)
+## Bölümler ve sıra (3 Aralık, düzeltilmiş ölçümle; takvim 4 günde bir, 18:00; **3 Aralık takvim güncellemesi (kullanıcının önerisi, başkanın kararı): seri öne çekildi, Frankenstein'dan hemen sonra**)
 **Ölçüm düzeltmesi (3 Aralık):** ilk ölçümde "sokrates", "diyojen" ve "stoacılık" aramalarının ilk 10'u tek bir kanalın video rafıydı (Socrates Dergi, Diyojen, Stoacı Filozof); "yükselen" işaretleri o kanallardan geliyordu. Talep aracı artık bunu uyarıyor. Niyetli aramalarla yeniden ölçüldü ("… hikayesi", "… kimdir", "… nedir"). Sonuç: Diyojen zayıf kapı çıktı ve ikinci sıradan çıkarıldı; seri beş bölüm.
 
 | # | Tarih | Bölüm | Bedel anı | Tanıdık kapı (ilk 10 medyan / son 12 ay medyanı) | Ana kaynak (kamu malı) |
 |---|---|---|---|---|---|
-| 1 | 26 Aralık | **Sokrates** | kaçabilecekken kalır, baldıranı içer | "sokrates hikayesi" 142 B / 106 B | Platon, *Savunma*, *Kriton*, *Phaidon* |
-| 2 | 30 Aralık | **Epiktetos** | köle; efendisi bacağını büker: "kıracaksın" | "epiktetos kimdir" 13 B / 53 B (yer var); "stoacılık nedir" 64 B / 100 B | Origenes, *Kelsos'a Karşı* VII.53; Arrianos, *Söylevler* |
-| 3 | 3 Ocak | **Seneca** | öğrencisi Nero'nun emriyle ölüm | "seneca kimdir" 13 B / 14 B | Tacitus, *Annales* XV.60–64 |
-| 4 | 7 Ocak | **Marcus Aurelius** | vebanın ve savaşın ortasında imparator, gece kendine yazdığı notlar | "marcus aurelius kimdir" 21 B / 36 B; "marcus aurelius" 1,2 M | *Kendime Düşünceler* |
-| 5 | 11 Ocak | **Aristoteles** | Atina'dan kaçar: "Atinalılara felsefeye karşı ikinci kez suç işletmeyeceğim" | "aristoteles kimdir" 79 B / 52 B | Diogenes Laertios V; Aelianus |
+| 1 | 10 Aralık perşembe | **Sokrates** | kaçabilecekken kalır, baldıranı içer | "sokrates hikayesi" 142 B / 106 B | Platon, *Savunma*, *Kriton*, *Phaidon* |
+| 2 | 14 Aralık pazartesi | **Epiktetos** | köle; efendisi bacağını büker: "kıracaksın" | "epiktetos kimdir" 13 B / 53 B (yer var); "stoacılık nedir" 64 B / 100 B | Origenes, *Kelsos'a Karşı* VII.53; Arrianos, *Söylevler* |
+| 3 | 18 Aralık cuma | **Seneca** | öğrencisi Nero'nun emriyle ölüm | "seneca kimdir" 13 B / 14 B | Tacitus, *Annales* XV.60–64 |
+| 4 | 22 Aralık salı | **Marcus Aurelius** | vebanın ve savaşın ortasında imparator, gece kendine yazdığı notlar | "marcus aurelius kimdir" 21 B / 36 B; "marcus aurelius" 1,2 M | *Kendime Düşünceler* |
+| 5 | 26 Aralık cumartesi | **Aristoteles** | Atina'dan kaçar: "Atinalılara felsefeye karşı ikinci kez suç işletmeyeceğim" | "aristoteles kimdir" 79 B / 52 B | Diogenes Laertios V; Aelianus |
 
 **Yedek: Diyojen** ("diyojen kimdir" 5 B / 3 B; "diyojen ve iskender" yeniler 530: doygun ve zayıf). Bedel anı güçlü, kapı zayıf; seri tutarsa altıncı bölüm ya da tekil video olarak yeniden ölçülür.
 

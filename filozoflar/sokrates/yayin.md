@@ -3,8 +3,8 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** 26 Aralık 2026 Cumartesi, 18:00 (seri planı; dört günde bir).
-- **Ölçüm:** 48. saat 28 Aralık 18:00, 7. gün 2 Ocak. Tahminler: `tahminler.md` (SK1–SK3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
+- **Uzun video:** 10 Aralık 2026 Perşembe, 18:00 (3 Aralık takvim güncellemesi: seri öne çekildi; dört günde bir).
+- **Ölçüm:** 48. saat 12 Aralık 18:00, 7. gün 17 Aralık. Tahminler: `tahminler.md` (SK1–SK3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
 - Bir önceki videonun 48. saat ölçümü bu video yayına girmeden alınır.
 
 ## Dosyalar
@@ -49,8 +49,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - Son kare: beyaz zemin. Solda açık bir rulo ve kalemi rulonun üstünde tutan bir el; kalem değmez. Sağda iki soluk dikdörtgen alan: büyük olan sağ üstte (x %54–92, y %16–55), küçük olan altında (x %54–73, y %58–79).
      - **Video öğesini büyük alana, ikinci öğeyi küçük alana koy.** "Abone ol" düğmesi sağ alta, küçük alanın sağına. Rulo ve el solda kalır, örtülmez.
    - **Video öğesi:**
-     - 26–30 Aralık: "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (Camus köprüsü: sonucu bildiği hâlde kalan adam).
-     - **30 Aralık'ta Epiktetos yayına girince büyük alan Epiktetos olur**, Sisifos ikinci öğeye iner. Anlatım "ekranda" derken Epiktetos'u vaat ediyor; ilk dört günün uyumsuzluğu kaçınılmaz.
+     - 10–14 Aralık: "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (Camus köprüsü: sonucu bildiği hâlde kalan adam).
+     - **14 Aralık'ta Epiktetos yayına girince büyük alan Epiktetos olur**, Sisifos ikinci öğeye iner. Anlatım "ekranda" derken Epiktetos'u vaat ediyor; ilk dört günün uyumsuzluğu kaçınılmaz.
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
 4. **Görünürlük:** Planla → 26.12.2026, 18:00 (GMT+3) → **Planla**.
 
@@ -59,7 +59,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Bağlantılar (şerit):**
   - Sisifos'un bitiş ekranına bu video eklenir (seri planı: Camus köprüsü).
   - Bir önceki yayının bitiş ekranına da bu video eklenir.
-  - 30 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Epiktetos'a bağlanır.
+  - 14 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Epiktetos'a bağlanır.
 - **Yorumlarda beklenenler:**
   - **"Son sözü yanlış":** internette dolaşan uydurma son sözler çok. Videodaki tek son söz *Phaidon* 118a'dan. Cevap verilecekse künye verilir, başka söz eklenmez.
   - **"Tablodaki o adam Platon değil":** videoda "genellikle Platon olarak tanımlanır" deniyor. Tanım Wikipedia'da ve de Nanteuil'ün David monografisinde var. Met kaydı okunamadı (`kaynak/DOGRULAMA.md`).

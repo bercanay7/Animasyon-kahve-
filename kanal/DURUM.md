@@ -14,19 +14,21 @@ Son güncelleme: 3 Aralık 2026.
 |---|---|---|---|---|
 | Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat alındı (`analiz/2026-11-30-dorian-48saat.md`): 3,9 B gösterim ama TO %1,5, 0:30 %53; D3 tuttu (somut kuyruk dümdüz). kapak testi A %40 / B %59 (sürüyor). 7. gün 5 Aralık |
 | Gılgamış | `gilgamis/` | main | teslim | yayın 2 Aralık 18:00; 48. saat 4 Aralık |
-| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | yayın 10 Aralık 18:00 (27 Kasım: Frankenstein'la yer değiştirdi); 48. saat 12 Aralık |
+| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **tampon (3 Aralık): tarihsiz**; seri öne çekildi. Yayın tarihi seriden sonra verilir; tarih verilince 48. saat hatırlatıcısı yeniden kurulur |
 | Frankenstein | `frankenstein/` | main | teslim | yayın 6 Aralık 18:00 (kullanıcı, 27 Kasım; şerit denemesi); 48. saat 8 Aralık |
-| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | yayın 14 Aralık 18:00 (öneri); 48. saat 16 Aralık |
-| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | yayın 18 Aralık 18:00 (öneri); `stanford/yayin.md` |
+| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | **tampon (3 Aralık): belirsiz süre ertelendi** (kullanıcının önerisi) |
+| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | **tampon (3 Aralık): tarihsiz**; 18 Aralık'ı Seneca aldı |
 | Şart Shorts'ları | `shorts-sart/` | main (26 Kasım birleşti) | teslim; günlük takvim 26 Kasım – 4 Aralık, 20:00 | takvim ve ölçüm: `shorts-sart/yayin.md` |
 | Topluluk gönderileri | `topluluk/` | main (26 Kasım birleşti) | hazır | 26 Kasım Dorian, 30 Kasım Gılgamış, 4 Aralık Frankenstein (28 Kasım yazıldı, `frankenstein.jpg`), 8 Aralık Lale (tarih düzeltildi); Çernobil ve Stanford gönderileri yok; `topluluk/gonderiler.md` |
 | Kanal kimliği (logo, avatar, kapak) | `kanal/logo/` | main | bitti (`KIMLIK.md`); 1440p yükleme deneyi yapılmayacak (kullanıcı kararı) | Studio'ya yükleme kullanıcıda |
 | Mektuplar: kanal tanıtımı (kurye, yağlıboya canlanan resim) + 3B manken aracı | `kurye/`, `araclar/manken/`, `araclar/tablo/` | `claude/3d-puppet-drawing-shader-4ca4y8` | **sürüyor** (v7, eleştiri turları) | bitince `main`'e birleşir; `CLAUDE.md`'de çakışma var, birleştirmede elle çözülür |
-| **Filozofların bedeli** (5 bölüm, 26 Aralık – 11 Ocak) | `filozoflar/` | main | seri planı `filozoflar/seri_plani.md`, düzen `filozoflar/YONETIM.md`. **Sokrates: teslim, main'e birleşti (3 Aralık)**: yayın 26 Aralık cumartesi 18:00, `filozoflar/sokrates/yayin.md`; 48. saat 28 Aralık | **Epiktetos** sohbeti açıldı (`session_01DiDBP9n9qRLqG2avofr9B2`; brif `filozoflar/epiktetos/BRIEF.md`, dal `filozof-epiktetos`, yayın 30 Aralık); seri motoru `filozoflar/sokrates/lib/`. Epiktetos K2 geçti (3 Aralık): göz Epaphroditos, başlık "Epiktetos'un Bacağını Efendisi mi Kırdı?", senaryo 76 segment ~8,5 dk, kredi ~15.050 kullanıcı onayında. **30 Aralık'ta:** Sokrates'in sabit yorumuna *Söylevler* I.12.23 cümlesi + Epiktetos bağlantısı (merkez) |
+| **Filozofların bedeli** (5 bölüm, **10–26 Aralık**; 3 Aralık öne çekildi) | `filozoflar/` | main | seri planı `filozoflar/seri_plani.md`, düzen `filozoflar/YONETIM.md`. **Sokrates: teslim, main'e birleşti (3 Aralık)**: yayın **10 Aralık perşembe** 18:00, `filozoflar/sokrates/yayin.md`; 48. saat 12 Aralık | **Epiktetos** sohbeti açıldı (`session_01DiDBP9n9qRLqG2avofr9B2`; brif `filozoflar/epiktetos/BRIEF.md`, dal `filozof-epiktetos`, yayın 14 Aralık, K4 en geç 12 Aralık); seri motoru `filozoflar/sokrates/lib/`. Epiktetos K2 geçti (3 Aralık): göz Epaphroditos, başlık "Epiktetos'un Bacağını Efendisi mi Kırdı?", senaryo 76 segment ~8,5 dk, kredi ~15.050 kullanıcı onayında. **14 Aralık'ta:** Sokrates'in sabit yorumuna *Söylevler* I.12.23 cümlesi + Epiktetos bağlantısı (merkez) |
 | Mit serisi | yok (plan) | — | **bekletildi (3 Aralık)**: yerine filozof serisi. Güçlü bölümler (Pandora, Psyche, Oidipus, Odysseus) tekil ya da ikinci seri olarak kalır; Pandora açılış kararı ve Medusa notları `analiz/2026-12-03-seri-adaylari.md` | — |
 | Shorts S5: Shorts'a özel seslendirme + yeni ilk kare (Gılgamış) | `shorts-sart/` | yeni sohbette (27 Kasım, kullanıcı başlatacak) | sırada | ölçüt izlemeye devam eden ≥ %55, tutmazsa Shorts'a ara; kredi onayı üretimden önce; yayın Gılgamış'tan 2–3 gün sonra |
 
-| Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | main (3 Aralık birleşti) | tahmin yazıldı (2 Aralık) | Frankenstein, Çernobil, Stanford kapak testleri bitince doldurulur |
+| Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | main (3 Aralık birleşti) | tahmin yazıldı (2 Aralık) | Frankenstein ve Sokrates (SK3) testleriyle doldurulur; Çernobil ve Stanford tampona alındı, K1–K2 onlar yayınlanınca |
+
+| Van Gogh | yok | — | **depoda kaydı yok** (başka bir sohbette konuşulmuş olabilir); 3 Aralık: tarihsiz ertelendi | konu yeniden açılınca talep kontrolüyle başlar |
 
 ## Yayında (ölçüm bekleyen)
 | Video | Yayın | Ölçüm |
