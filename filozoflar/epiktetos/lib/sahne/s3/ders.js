@@ -104,7 +104,7 @@
     epkGlaze(ctx, { x: 980, y: 520, r: 1100, warm: 'rgba(150,88,50,.45)' });
     // gölge: duvarda büyük, sağa ve yukarı düşer; alevle kıpırdar, 'iradenin'de durulur
     const lean = Math.sin(te * 9.1) * (1.2 + fl * 4), wob = Math.sin(te * 11) * fl;
-    ctx.save(); ctx.fillStyle = 'rgba(92,52,30,.26)'; ctx.translate(640 - lean * 9, 650); ctx.transform(1, 0, .35 + wob * .05, 1, 0, 0); ctx.scale(1.35 + wob * .03, 1.2); lampSil(ctx, 0, 0, 9.5); ctx.restore(); // gölge: alevin karşı yanında, duvarda (sola ve yukarı)
+    ctx.save(); ctx.fillStyle = 'rgba(92,52,30,.22)'; ctx.filter = `blur(${(10 * RS).toFixed(1)}px)`; ctx.translate(-lean * 3, -6); lampSil(ctx, 820, 712, 9.5 * (1.06 + wob * .01)); ctx.restore(); ctx.filter = 'none'; // gölge: kandilin hemen arkasında, kısa ve yumuşak; alevle hafifçe kıpırdar
     ctx.fillStyle = '#5A2C16'; ctx.fillRect(300, 760, 1400, 46); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.strokeRect(300, 760, 1400, 46); // taş raf
     clayLamp(ctx, 860, 716, 9.5, te, { flick: fl });
   }, { mb: 4 });

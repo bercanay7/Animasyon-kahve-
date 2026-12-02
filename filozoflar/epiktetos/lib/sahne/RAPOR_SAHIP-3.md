@@ -63,6 +63,7 @@ Tarih 2 Aralık 2026. Bulgular iddiadır, yönetmen karede doğrular. Commit yap
 | Öğrencide **kırmızı saç bandı** (`lkGenc(2)`): kan çizgisi | P063 | `S3.genc` bütün öğrencilerde `noBand: true` kullanıyor. |
 | Satır altı çizgisi koyu kırmızı (kan çizgisi riski) | P062 | Sepya mürekkep. |
 | Kandilin gölgesi alevin üstünde büyük bir leke (balina / kara leke) | P066 | Gölge alevin karşı yanına, duvara, alçağa alındı. |
+| (yönetmen, tur 2) Kandilin solunda gri, yatık leke: küçük boyda **yatan beden / çuval / fok** okunuyordu | P066 | Gölge kandilin kendi şeklinde, yalnız ~%6 büyük, hemen arkasında ve bulanık (blur 10). Alevle yalnız birkaç piksel kıpırdıyor. P066 (0,3 ve 0,8), P065 ve P067 tam boyda yeniden bakıldı: leke yok. kTimes düzeltmesinden sonra 'kelime yok' uyarısı da kalmadı. |
 | Kadraj dışındaki öğrencinin gölgesi iki koyu top gibi duruyordu | P065 | Tek parça, çok soluk baş-omuz silueti (alfa .2, bulanık). |
 | Satıcı genç köleye (Epiktetos), sonra alıcıya benziyordu | P070 | Satıcı kısa khitonlu, kısa sakallı zanaatkâr; alıcı uzun saçlı ve uzun giysili; yazar sivri sakallı. |
 | Kandil havada kalıyordu | P070 | Kandil alıcının yumruğunda, figürden önce çiziliyor. |
