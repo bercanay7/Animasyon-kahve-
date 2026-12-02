@@ -152,24 +152,31 @@
   // ───────────── P038 · orta · E05 · Neron Seneca'ya sarılır (tek kol, omuzdan) ─────────────
   // P039 · yakın · E06 · aynı çizim, iki başa yakın; 'Tacitus'ta geri çekilir.
   // Sahneleme (son okuma turu, başkan): yandan, yüz yüze, kol boyu. Neron solda (sağa dönük), Seneca sağda (sola dönük, P036'yla aynı yön).
-  // Neron'un TEK yakın eli Seneca'nın omuz başına iner, parmaklar aşağı. Başlar arasında bir baş genişliği boşluk kalır: dudak/öpücük çizilmez, anlatım taşır.
+  // Neron bir adım yakın; dirseği bükük, kolu Seneca'nın sırtının arkasından geçer, eli UZAK omuz başında (boyundan uzak), parmaklar aşağı. Başlar arasında boşluk: dudak/öpücük çizilmez.
   // Bedenler birbirine değmez (iki ayrı siluet). Seneca'nın kolları yanında, gözleri açık, ağzı düz.
   function hug(ctx, t, o) {
     const s = 6.8, xS = 1110, step = o.arm ?? 0, lean = o.lean ?? 0, go = o.go ?? 1;
-    const fS = standing(xS, s, -1, LK_S, 7, { torso: .02 + .03 * (o.bow || 0), neck: .03 + .2 * (o.bow || 0), head: .02 + .12 * (o.bow || 0), blink: 0, shN: .04, elN: .12, shF: .04, elF: .1 });
-    const jS = joints(ctx, fS), shS = jointPt(ctx, jS.M, add(jS.J.shoulder, [.4, -.4])); // omuz başı (boyun ve göğüs değil)
-    // Neron: kol boyu uzaktan bir adım yaklaşır (walkScene: ayak kaymaz); 'öpüyor'da başını hafif öne eğer, yine de bir baş genişliği boşluk kalır
-    const xEnd = xS - 33.5 * s, xStart = xEnd - 110, xN = lerp(xStart, xEnd, go);
-    const pN = { torso: .04 + .05 * lean - .03 * (o.back || 0), neck: .05 + .08 * lean - .06 * (o.back || 0), head: .03 + .04 * lean, handF: 'flat', shF: .05, elF: .25, mouthFlat: true };
+    const fS = standing(xS, s, -1, LK_S, 7, { torso: -.04 + .03 * (o.bow || 0), neck: -.04 + .2 * (o.bow || 0), head: .02 + .12 * (o.bow || 0), blink: 0, shN: .04, elN: .12, shF: .04, elF: .1 });
+    const jS = joints(ctx, fS), cap = jointPt(ctx, jS.M, add(jS.J.shoulder, [-4.2, -.2])); // UZAK omuz başı: Seneca'nın sırt tarafı, boyundan uzak
+    // Neron bir adım yakın (gövdeler arası ~18 birim, değmez); başını hafif geride tutar: başlar arası yaklaşık bir baş genişliği
+    const xEnd = xS - 18 * s, xStart = xEnd - 110, xN = lerp(xStart, xEnd, go) - 100 * (o.release || 0); // 'zorbayla'da kolunu çekip geri adım atar
+    const pN = { torso: .02 - .24 * step, neck: -.1 * step + .03 * lean - .04 * (o.back || 0), head: .01 * lean, handF: 'flat', shF: .05, elF: .25, mouthFlat: true };
     const ground = groundOf(() => FL);
     const jN0 = joints(ctx, { x: xN, y: FL - 48 * s, s, dir: 1, lk: LK_NERO, p: pN }), hipN = jointPt(ctx, jN0.M, jN0.J.hip);
     const press = o.press || 0;
-    const hand = lerp2([hipN[0] + 40, hipN[1] + 10], [shS[0] + 2, shS[1] + 4 + 4 * press], step);
+    const hand = lerp2([hipN[0] + 40, hipN[1] + 10], [cap[0], cap[1] + 3 + 3 * press], step);
     const drawN = (c, cb, wrN = 0) => walkScene(c, null, xN, s, t, 1, { ground, noCam: true, sty: SEN.STY_FR, lk: LK_NERO, stand: ramp(go, .75, 1, E.io2), lean: pN.torso, neck: pN.neck, head: pN.head,
       p: { ...pN, handN: 'flat', wrN }, ik: { hN: hand }, onJoints: cb });
     let foA = 0; { const lx0 = layer('s2arm'); lx0.setTransform(ctx.getTransform()); drawN(lx0, J => { foA = J.AN.foA; }); }
+    const wrN = (.3 - foA) * step;
+    drawN(ctx, null, wrN);   // Neron önce: ön kolu Seneca'nın sırtının ARKASINDAN geçer
     figure(ctx, fS);
-    drawN(ctx, null, (.25 - foA) * step); // Neron sonra: eli Seneca'nın omzunun üstünde; parmaklar öne-aşağı
+    if (step > .05) {        // yalnız el, Seneca'nın uzak omzunun üstüne (parmaklar aşağı)
+      let hc = null; const lx = layer('s2arm'); lx.setTransform(ctx.getTransform());
+      drawN(lx, (J, M) => { hc = jointPt(lx, M, add(J.AN.wr, [Math.sin(J.AN.foA + wrN) * 4.2, Math.cos(J.AN.foA + wrN) * 4.2])); }, wrN);
+      ctx.save(); ctx.beginPath(); ctx.arc(hc[0], hc[1], 4.2 * s, 0, TAU); ctx.clip(); ctx.globalAlpha = clamp((step - .05) * 4);
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.s2arm, 0, 0); ctx.restore();
+    }
   }
   plan('P038', (ctx, st) => {
     const t = st.t, tSa = Wd('E05', 'sarılıyor'), tO = PE('P038', 0);
@@ -184,6 +191,6 @@
     const back = ramp(t, tTa - .2, tTa + 1.2, E.io2);
     baseT(ctx); camAt(ctx, lerp(lerp(1000, 990, E.sine(st.p)), 920, back), lerp(lerp(400, 408, E.sine(st.p)), 545, back), lerp(lerp(2.3, 2.4, E.sine(st.p)), 1.2, back));
     wall(ctx);
-    hug(ctx, t, { arm: 1 - ramp(t, tZ - .1, tZ + .9, E.io2), lean: 1 - ramp(t, tH - .1, tH + .7, E.io2), back: ramp(t, tH - .1, tH + .7, E.io2), press: Math.sin(PI * ramp(t, tSa - .1, tSa + .8, E.lin)), bow: ramp(t, tT - .1, tT + .8, E.io2) });
+    hug(ctx, t, { release: ramp(t, tZ + .2, tZ + 1.4, E.io2), arm: 1 - ramp(t, tZ - .1, tZ + .9, E.io2), lean: 1 - ramp(t, tH - .1, tH + .7, E.io2), back: ramp(t, tH - .1, tH + .7, E.io2), press: Math.sin(PI * ramp(t, tSa - .1, tSa + .8, E.lin)), bow: ramp(t, tT - .1, tT + .8, E.io2) });
   });
 })();
