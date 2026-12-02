@@ -139,6 +139,7 @@ Liste artık eksiksiz. Yeni olan yalnız 13 "sıradan nesne, büyük sayı"; Lal
 2. Açılışa Pandora alınır (talep güçlü, niyet tam uyuyor, yeni videolar iyi izleniyor), Medusa seride ileri kayar.
 
 ### Niş tablosu, Türkçe (3 Aralık; @sarpstar grafiğinin bizim dildeki karşılığı)
+> **Düzeltme (3 Aralık):** "stoacılık" satırının ilk 10'u tek kanalın rafıydı (Stoacı Filozof); "yükselen" okuması o kanalın başarısıydı, nişin değil. Niyetli arama "stoacılık nedir" 64 B / yeniler 100 B: niş yine açık. "film analizi"nin ilk 10'unun 3'ü tek kanaldan (25. Kare).
 Grafik İngilizce aramayı ve yapay zekâ kanallarını ölçüyordu. Aynı soru kanalın oynatma listelerinde, Türkçe aramada (`talep.py`, doygunluk satırıyla) soruldu. "Yeniler" = aramada son 12 ayda yayımlanmış videolar.
 
 | Liste | Sorgu | İlk 10 medyan | Yeniler: sayı / medyan | Okuma |

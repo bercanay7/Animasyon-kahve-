@@ -10,7 +10,7 @@
 - **Kaynaklar (kamu malı):** Platon, *Sokrates'in Savunması*, *Kriton*, *Phaidon* (son sahne 115b–118a); Ksenophon, *Sokrates'in Savunması*. Kamu malı İngilizce çeviri (Jowett, 1871; Fowler, Loeb 1914) satır numarasıyla depoya alınır; Türkçesi bizim. Modern Türkçe çeviriler telifli: yalnız birkaç dize, künyeyle.
 - **Okuyucu adayı:** Platon (olayı anlatan ama son gün orada olmayan öğrenci: *Phaidon* 59b "Platon hastaydı sanırım"). Kullanıcının okuması başka bir okuyucu getirebilir.
 - **Üslup:** varsayılan vazo motoru (`sisifos/lib`, `prometheus`); Sisifos'la görsel bağ. Üslup kapısında (K3) karar.
-- **Bitiş ekranı:** sıradaki bölüm Diyojen (30 Aralık); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi.
+- **Bitiş ekranı:** sıradaki bölüm Epiktetos (30 Aralık; 3 Aralık düzeltmesi, Diyojen yedeğe indi); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi.
 
 ## Senin ilk işin
 1. **Okumayı sen kur** (3 Aralık güncellemesi: yaratıcı kararlar merkezde ve video sohbetinde; kullanıcı yalnız isterse düzeltir, onu beklemek için durma). 3–5 cümle: kime bakıyorum, bedel nerede, beni rahatsız eden ne? Adaylar:

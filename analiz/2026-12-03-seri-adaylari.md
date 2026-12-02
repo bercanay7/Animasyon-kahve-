@@ -1,5 +1,8 @@
 # Seri adayları: mit serisi mi, başka bir seri mi? (3 Aralık 2026)
 
+> **Düzeltme (3 Aralık, aynı gün):** aşağıdaki tablolarda "diyojen", "stoacılık" ve "sokrates" satırları tek bir kanalın video rafıydı (Diyojen, Stoacı Filozof, Socrates Dergi); "yükselen" işaretleri o kanallardan geliyordu. "pandoranın kutusu" da film ve podcast adlarıyla karışıktı. Niyetli aramalarla yeniden ölçüm: sokrates hikayesi 142 B / yeniler 106 B (güçlü) · epiktetos kimdir 13 B / 53 B · stoacılık nedir 64 B / 100 B · marcus aurelius kimdir 21 B / 36 B · aristoteles kimdir 79 B / 52 B · **diyojen kimdir 5 B / 3 B (zayıf)** · **pandoranın kutusu nedir 1,2 B / 2,2 B (zayıf)**. Filozof seçimi değişmedi (Sokrates, Epiktetos, Marcus, stoacılık güçlü); Diyojen seriden yedeğe indi. Güncel tablo: `filozoflar/seri_plani.md`. Araç artık tek kanal rafını uyarıyor.
+
+
 Kullanıcı sordu: "Mit serisi yerine başka bir seriyi değerlendirmeye açalım mı?" Karar 13 Aralık'ta, şerit denemesinin (Ş1–Ş2) hükmüyle birlikte. Bu belge o gün okunacak karşılaştırmadır.
 
 Ölçü: `araclar/talep/talep.py` (ilk 10 medyanı = talep; son 12 ayın videoları = sonradan girene yer var mı). Küçük örnek, işaret koyar.
