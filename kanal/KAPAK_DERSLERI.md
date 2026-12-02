@@ -47,3 +47,17 @@ Kaynak: Mario Joos'un 1 milyonu geçen videolardaki 15 kapak kompozisyonu listes
   - **Deneme önerisi:** bizim kapak yazılarımız 2–3 kelime ("BEN CEHENNEMİM", "İKİ UYARI VARDI"). Bir videoda iki kapaktan biri 4–6 kelimelik iki satırla denenebilir; %18 harf yüksekliği kuralıyla çatışması test setinde ölçülür.
   - **Odak ölçümü:** `araclar/kapak/odak.py` göz ilk nereye gider sorusunu ısı haritasıyla gösterir. Kapak test setindeki "belirginlik (odak noktası)" maddesine sayı verir. Tıklanmayı tahmin etmez: en kalabalık kapak Sisifos'unki ve en iyi tıklanan o; en temiz tek odak Milton'da ve TO düşük.
   - Kaynak ve araç kararları: `araclar/ADAYLAR.md`.
+
+### 1of10 biçimlerinden uyarlananlar (öneri, kural değil; 2 Aralık 2026)
+Kaynak: 1of10'un 49–100 numaralı kapak biçimleri (kullanıcı getirdi). Süzgeç, gerekçe ve uymayanlar: `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`. Hepsi kapak sisteminin içinde kurulur: yazı solda ve üstte, figür sağda, tek vurgu rengi.
+- **Kişi + büyütülmüş nesne:** zaten yapıyoruz (Mary'nin madalyası, Lale'nin terazisi, Çernobil'in bardağı). Nesne vurgu rengini taşır.
+- **Kırık simge:** tanıdık nesne çatlamış ya da kırılmış. "Yolculuk nerede kırıldı?" imzasının kapaktaki hâli (Pandora'nın küpü, Medusa'nın kalkanı).
+- **Dönüşüm anı:** iki şey birbirine akarken (mermer ↔ ten, saç ↔ yılan, yüz ↔ çiçek). Kodla çizimin en güçlü yanı.
+- **Siluet içinde sahne:** koyu baş silueti, içinde hikâyenin tek sahnesi. Psikolojik okumalar için; simge yağmuru değil.
+- **Kanıt nesnesi:** mektup, belge, ses bandı, gazete kupürü; tek satırı okunur. Stanford B ve Çernobil B bu biçimde (K1–K2 bunu sınıyor). Gerçek gazete adı ve logosu çizilmez; okunan cümle kaynaktan gelir.
+- **Kuşbakışı:** akıştaki göz hizası kapaklardan ayrışır; siluet tepeden iyi okunur.
+- **Kuryenin eli:** birinci tekil kuryenin elinde okuyucunun kitabı ya da bir mektup; yüz gerekmez. Kitabın kapağı kendi çizimimiz, telifli kapak tasarımı kopyalanmaz.
+- **Arada nesne:** iki figür, ortada hikâyenin nesnesi (Dorian ve portre). "Çatışma"nın özel hâli.
+- **Tek kelime + tanıdık kompozisyon:** film videolarında, sahnenin bizim çizimimizle kurulmuş kompozisyonu (oyuncu benzerliği yok). 2–4 kelime kuralından sapar; yalnız iki kapaktan biri olarak test edilir.
+- **Kullanım:** mit serisinde (Medusa'dan başlayarak) iki kapaktan biri bu menüden seçilir; kapak kaydına biçimin adı yazılır. Kapak taslağının yanına durdurma üçlüsü yazılır: tanıdık ne, beklenmedik ne, benimle ilgili ne.
+- **Rakip akış testi:** `python3 araclar/kapak/rakip_akis.py "arama" kapak.jpg --baslik "…" --sure 12:00 --cikti …` kapağı aynı aramadaki gerçek kapakların arasında gösterir ve ölçer. Çıktı depoya girmez (rakip kapaklar).

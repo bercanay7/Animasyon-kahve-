@@ -84,7 +84,11 @@ Her bölümün ve cümle geçişinin kontrolü. "…ve sonra… ve sonra…" ile
 - **Beklentiyi yıkma:** "Herkes X sanıyor, ama…" mit videolarında izleyicinin bildiği hikâyenin başka yüzünü gösterir; doğruluk veto kuralına tabidir (kurul).
 - **Bahis ve tırmanış:** her bölümde kaybedilecek şey bir öncekinden büyük; bölüm sonunda küçük bir "tadımlık" sonraki bölüme köprü.
 - **Vaat → ilerleme → ödül:** başlıkta vaat, ilk 30 sn'de kanıt, sonda gerçekten teslim. Teslim edilmeyen vaat memnuniyeti düşürür.
+- **Durdur, tut, hissettir, bitir (C; Tuan Le, 2 Aralık; `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`):** kanalın kurallarının çoğunu başka yoldan doğruluyor. Bizden üç kontrol çıktı:
+  - *Durdurma üçlüsü:* kapak taslağının yanında tanıdık ne, beklenmedik ne, benimle ilgili ne? Biri boşsa kapak zayıf.
+  - *İlk kare testi:* yazısız ilk kare dört soruyu cevaplıyor mu: nerede, kim, ton ne, neye bakmalı? Neye bakmalı = kapaktaki nesne. Yetki işaretimiz kişi değil kanıttır (tarih, yer, belge).
+  - *Gözü kapalı sorusu:* senaryo okumasında her cümle için "gözümün önünde ne var?" Cevap yoksa soyut; tempo aracının M işaretiyle karşılaştır.
 - **Çözülmeyen kalıp riski:** art arda videolarda aynı iskelet ve aynı başlık kalıbı ("NEDEN…?") izleyiciyi ve "şablon seri" riskini besler; kalıbı koru, süsünü değiştir.
 
 ### Taslak kontrol listesi (kurula girmeden önce)
-□ İskelet senaryodan önce seçildi ve `uretim_plani.md`'de adım → cümle eşlemesi var □ Tek cümlelik vaat yazılı □ İlk 5 sn kapağın vaadini karşılıyor □ Her bölümde AMA + BU YÜZDEN var □ En az bir açık döngü sonuna kadar taşınıyor □ Büyük sınav/kırılma anı net (kapak buradan seçilir) □ Sonda iksir: bugüne taşınan fikir □ Doğruluk: tarih, alıntı, atıf kaynakla doğrulandı.
+□ İskelet senaryodan önce seçildi ve `uretim_plani.md`'de adım → cümle eşlemesi var □ Tek cümlelik vaat yazılı □ İlk 5 sn kapağın vaadini karşılıyor □ Her bölümde AMA + BU YÜZDEN var □ En az bir açık döngü sonuna kadar taşınıyor □ Büyük sınav/kırılma anı net (kapak buradan seçilir) □ Her cümleye "gözümün önünde ne var?" sorusu soruldu □ Kapak taslaklarında durdurma üçlüsü yazılı □ Sonda iksir: bugüne taşınan fikir □ Doğruluk: tarih, alıntı, atıf kaynakla doğrulandı.

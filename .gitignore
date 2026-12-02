@@ -4,3 +4,6 @@ __pycache__/
 *.mp4
 *.MP4
 .claude/worktrees/
+# rakip kapaklar yalnız yerel karşılaştırma içindir (araclar/kapak/rakip_akis.py)
+*rakip_akis*.jpg
+*rakip_akis*.txt
