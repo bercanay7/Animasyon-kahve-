@@ -132,7 +132,7 @@
   // P054 · orta · F11 · Seneca yatar, Paulina'yı kapıya yönlendirir; köleler Paulina'yı öteki odaya götürür
   //   F11@gecikiyor: Seneca'nın eli yavaşça kalkar (dirsek bükük, omuz altında: selam değil)
   //   F11@odaya: kapı kapanır
-  //   Yatan beden: örtü göğüste, kol dışarıda (uyku aynası); baş, kol ve ayaklar açık. Paulina başını geri çevirir (headBack).
+  //   Yatan beden: örtü göğüste, kol dışarıda (uyku aynası); baş, kol ve ayaklar açık. Paulina başı eğik yürür.
   const DOOR = { x: 1470, y0: 330, w: 190 };
   plan('P054', (ctx, st) => {
     const t = st.t, tG = PE('P054', 0), tO = PE('P054', 1), tW = Wd('F11', 'acısını'), tK = Wd('F11', 'korkuyor');
@@ -142,13 +142,13 @@
     O.wallB(bx, 'S3B'); O.floor(bx, O.B_FL);
     SEN.door(bx, DOOR.x, DOOR.y0, O.B_FL, DOOR.w, 1 - ramp(t, tO - .5, tO + .5, E.io2));
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(LY.s3bg, 0, 0); ctx.restore();
-    // Paulina ve iki köle: kapıya yürür (korkuyor → odaya); Paulina başını Seneca'ya çevirir, sonra önüne döner
+    // Paulina ve iki köle: 'acısını'da kapıya yürümeye başlar, 'odaya'dan önce kapıdan geçer; Paulina'nın başı eğik
     const go = ramp(t, tW + .1, tO - .55, E.lin), stand = 1 - ramp(t, tW - .2, tW + .2, E.io2), s = 4.5, y = 790;
     const grp = [[1240, SEN.LK_DO2, 91, .0], [1120, SEN.LK_PAU, 92, .08], [1000, SEN.LK_DO1, 93, .16]];
     for (const [x0, lk, sd, lag] of grp) {
       const x = x0 + 780 * E.io2(clamp((go - lag) / (1 - lag))), fem = lk === SEN.LK_PAU;
       const lk2 = fem ? lk : { ...lk, garment: 'short', khiton: { col: '#4A4034', edge: 1.1 }, himation: false };
-      O.walk(ctx, x, y, s * (fem ? .94 : 1), t, 1, { lk: lk2, seed: sd, stand, p: fem ? { headBack: 1 - ramp(t, tW + .3, tK + .2, E.io2) > .5, headBackA: .1, neck: .08 } : { neck: .12, head: .05 } });
+      O.walk(ctx, x, y, s * (fem ? .94 : 1), t, 1, { lk: lk2, seed: sd, stand, p: fem ? { neck: .28, head: .14 } : { neck: .12, head: .05 } });
     }
     // kapının sağındaki duvar (pervaz dahil) yürüyenlerin önünde: kapıdan geçip öteki odaya girerler
     { const p0 = T0.transformPoint(new DOMPoint(DOOR.x + DOOR.w + 2, 0)).x; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(p0, 0, CW - p0, T0.transformPoint(new DOMPoint(0, O.B_FL + 70)).y); ctx.clip(); ctx.drawImage(LY.s3bg, 0, 0); ctx.restore(); }

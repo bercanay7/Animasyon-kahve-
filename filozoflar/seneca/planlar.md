@@ -72,7 +72,7 @@
 | P052 | 5:47.5 | SAHİP-3 | SOFRA | yakın | Paulina'nın profili; başını kaldırır | F09@ölecek: gözler Seneca'ya; F09@çıkmıyor: Seneca başını eğer | mouthFlat |
 | P053 | 5:52.3 | SAHİP-3 | BANYO | ayrıntı | Kandil ve gölge: iki gölge duvarda yan yana; buhar başlar | F10@damarlarını: kandil söner gibi kısılır; gölgeler kıpırdamaz | Yara, kan, bıçak görüntüsü yok |
 | P054 | 5:55.8 | SAHİP-3 | BANYO | orta | Seneca yatar, Paulina'yı kapıya yönlendirir; köleler Paulina'yı öteki odaya götürür | F11@gecikiyor: Seneca'nın eli yavaşça kalkar; F11@odaya: kapı kapanır | Yatan beden kefen gibi değil: örtü göğüste, kol dışarıda (Sokrates aynası) |
-| P055 | 6:04.7 | SAHİP-3 | TABLET | yakın | Kâtipler hızla yazar; Seneca konuşur (gölge) | F12@kâtip: iki kâtip oturur; F12@yazdırıyor: tabletler dolar | Kâtipler sırasız |
+| P055 | 6:04.7 | SAHİP-3 | TABLET | yakın | Kâtipler hızla yazar; Seneca konuşur (gölge) | F12@çağırıyor: iki kâtip oturur; F12@yazdırıyor: tabletler dolar | Kâtipler sırasız |
 | P056 | 6:09.1 | SAHİP-3 | BANYO | geniş | Öteki oda: haberci koşarak gelir; köleler Paulina'nın yanında | F13@ölmeyecek: haberci durur; F13@söylemişti: kısa geri dönüş: E05'in sarılması bir panelde |  |
 | P057 | 6:20.3 | SAHİP-3 | BANYO | yakın | Paulina'nın kolları sargıyla bağlanır; yüzü yana dönük, gözler kapalı | F14@sargıyla: sargı dolanır; F14@kendinde: Paulina'nın parmakları kıpırdar | Sargı beyaz değil keten rengi; kan yok |
 | P058 | 6:27.3 | SAHİP-3 | YUNAN | ayrıntı | Fresk duvarında küçük çerçeveli kırmızı figür vazo resmi: kâse ve oturan yaşlı adam | F15@Atina: çerçeve aydınlanır | Kâse kupa/kutsal kâse değil (Sokrates dersi) |
