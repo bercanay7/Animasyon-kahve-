@@ -58,3 +58,25 @@
 - Mektup 104.3 (ölüm üzerine düşünce), Mektup 70/77: hassasiyet.
 - XV.65 Seneca'nın imparator yapılması planı: yeni ad ve yan dal.
 - Natalis, Piso, Burrus, Suillius, Agrippina, Claudius, Statius Annaeus: adsız (ad ölçüsü).
+
+## 3. Rev2 eki (Fable senaryo okumasından sonra; yukarıdaki tablo rev1 kimlikleriyle)
+| Rev2 | İddia | Durum | Kaynak |
+|---|---|---|---|
+| A01 | "Stoacı filozof"; 11 yaşında öğrenci | DOĞRU | TAC XII.8; SUE Nero 6.1 |
+| A03 | Askerler evi sarıyor; ölüm emri gece bitmeden gelecek | DOĞRU | TAC XV.60–61 (01:263-284): ilk gelişte soru, hüküm sonra |
+| A04 | Vasiyet tabletlerini istiyor (var olan vasiyet) | DOĞRU | 09:059; 02:046; 01:328-330 |
+| B09 | İlk yıllarda yeni cinayetleri Seneca ve muhafız komutanı durduruyor | DOĞRU | TAC XIII.2 (01:025-030) |
+| C02 | "Merhamet üzerine yazmaya karar verdim, Neron Sezar; sana ayna olayım diye" | DOĞRU | CL I.1.1 (11:067) |
+| C03 | "Kılıcım kınında" | DOĞRU | CL I.1.3 (07:030; 09:213) |
+| D02 | Yargılanan senatör, Seneca'nın düşmanı | DOĞRU | TAC XIII.42 (01:055-063, 075) |
+| E03 | "Yanındaki on dördüncü yılım" | DOĞRU | 10:080-081 "quartus decimus annus" |
+| E09 | "Onun soluğu benimkine bağlı; onu kollamak için kendimi kollamaya başladım" | DOĞRU | EP 104.2 (09:281-282) |
+| E10 | "Anlatılana göre" izin; zehir denemesi | DOĞRU | 10:132-134; 01:258-259 |
+| F04 | Subay önce soru soruyor; "yaltaklanmamı değil, açık sözümü" | DOĞRU | 01:263-274 |
+| F05 | Yüzbaşı emri getiriyor; ölümü kendi eliyle | KISMEN | 01:283-284; 01:253-254 (Lateranus'a ölüm seçimi tanınmadı); 01:276. "Kendi eliyle" olay sırasından çıkarım |
+| F08 | "Erdemle geçmiş bir hayat" | DOĞRU | 09:069 |
+| F09 | Paulina: kendisi de ölecek | DOĞRU | 09:070 "sibi quoque destinatam mortem" |
+| F13 | Neron'un gerekçesi E04'tekiyle aynı | DOĞRU | 01:313-314; 01:215-217 |
+| F14 | Paulina kendinde miydi, bilinmiyor | DOĞRU | 09:082 "incertum an ignarae" |
+| F17 | Zehir boşuna | DOĞRU | 01:324-325 |
+| H05 | Raflarda öğütleri | DOĞRU (rafın kendisi) | `uretim_plani.md` §2; BV I, EP 1 |
