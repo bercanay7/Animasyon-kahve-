@@ -1,0 +1,596 @@
+{
+ "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
+ "revizyon": "rev1 (2 Aralık 2026): merkezin K1 notları işlendi; kaynak denetimi sürüyor",
+ "not": "Kısaltmalar: KEL Origenes, Kelsos'a Karşı VII.53; SOY Söylevler; ENC Encheiridion. Alıntılar bizim Türkçemiz (Long 1877, Crombie 1885, Oldfather). İskelet: Kişōtenketsu + buzdağı.",
+ "segments": [
+  {
+   "id": "A01",
+   "bolum": "Kanca",
+   "tts": "[calmly] Efendi, kölesinin bacağını tutmuş, yavaş yavaş büküyor.",
+   "alt": "Efendi, kölesinin bacağını tutmuş, yavaş yavaş büküyor.",
+   "kaynak": "KEL (Origenes VII.53, origenes_kelsos_VII53.txt 013). Görüntü: kapak A, iki el ve bacak; kırık yok. Kapak A vaadi 0:00–0:05.",
+   "isaret": "BEDEL 1"
+  },
+  {
+   "id": "A02",
+   "bolum": "Kanca",
+   "tts": "[calmly] Köle gülümsüyor ve sakin bir sesle diyor ki: kıracaksın.",
+   "alt": "Köle gülümsüyor ve sakin bir sesle diyor ki: \"Kıracaksın.\"",
+   "kaynak": "KEL 013–014 \"smiling and unmoved\". Gülümseme görüntüde (merkez notu 3)."
+  },
+  {
+   "id": "A03",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bacak kırılıyor. Köle yine aynı sesle konuşuyor: Söylemiştim, kıracaksın.",
+   "alt": "Bacak kırılıyor. Köle yine aynı sesle konuşuyor: \"Söylemiştim, kıracaksın.\"",
+   "kaynak": "KEL 014 \"Did I not tell you that you would break it?\" Dram ölçüsü: ses ve gölge, kırık görüntüsü yok.",
+   "isaret": "TEPKİ 1"
+  },
+  {
+   "id": "A04",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bu kölenin adı Epiktetos; Hierapolis'te, bugünkü Pamukkale'de doğmuş, Roma'da büyümüş bir filozof.",
+   "alt": "Bu kölenin adı Epiktetos; Hierapolis'te, bugünkü Pamukkale'de doğmuş, Roma'da büyümüş bir filozof.",
+   "kaynak": "Suda ε 2424 (Hierapolis); Roma’da kölelik: Gellius II.18 (K2 ajanı). Kimlik cümlesi kancada tek cümle; ana kelime \"Epiktetos kimdir\" bu cümlenin cevabı."
+  },
+  {
+   "id": "A05",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bu sahneyi ilk anlatan Kelsos adlı bir yazar; bugün herkes anlatıyor. Ama Epiktetos'un kendisi onu bir kez bile anlatmadı.",
+   "alt": "Bu sahneyi ilk anlatan Kelsos adlı bir yazar; bugün herkes anlatıyor. Ama Epiktetos'un kendisi onu bir kez bile anlatmadı.",
+   "kaynak": "Söylevler’de bacağın nasıl gittiği yok (SOY I.12.24, I.16.20, I.8.14 yalnız topallığı anar). Kapak B vaadi ~0:12 (görüntü: sahne vazo kırığı gibi yırtılır).",
+   "isaret": "T merak (D1)"
+  },
+  {
+   "id": "A06",
+   "bolum": "Kanca",
+   "tts": "[calmly] Ben bu hikâyede bacağı büken adama bakıyorum: efendisine. Gerçekten o mu kırdı?",
+   "alt": "Ben bu hikâyede bacağı büken adama bakıyorum: efendisine. Gerçekten o mu kırdı?",
+   "kaynak": "Kurye \"ben\" 1. Başlığın sorusu.",
+   "isaret": "T merak (başlık)"
+  },
+  {
+   "id": "B01",
+   "bolum": "Efendi",
+   "tts": "[calmly] Roma, imparator Nero'nun sarayı. Bir adam koridorlarda dilekçe tomarlarıyla dolaşıyor: Epaphroditos.",
+   "alt": "Roma, imparator Nero'nun sarayı. Bir adam koridorlarda dilekçe tomarlarıyla dolaşıyor: Epaphroditos.",
+   "kaynak": "Suetonius Nero 49 \"a libellis\" (dilekçe yazmanı). Bölüm sorusu B03."
+  },
+  {
+   "id": "B02",
+   "bolum": "Efendi",
+   "tts": "[calmly] Kendisi de bir zamanlar köleydi. Nero onu azat etmiş, yanına almış.",
+   "alt": "Kendisi de bir zamanlar köleydi. Nero onu azat etmiş, yanına almış.",
+   "kaynak": "Azatlı (libertus): Suetonius Nero 49; SOY I.1.20 Long notu \"Nero’s freedman\". K2 ajanı."
+  },
+  {
+   "id": "B03",
+   "bolum": "Efendi",
+   "tts": "[calmly] Epiktetos'u satın alan efendi bu adam. Peki nasıl bir efendi?",
+   "alt": "Epiktetos'u satın alan efendi bu adam. Peki nasıl bir efendi?",
+   "kaynak": "SOY I.19.19–22, I.26.11–12 (\"we slaves of Epaphroditus\"). Epiktetos’un nasıl köle olduğu bilinmiyor (Long 1877: kaynak yok).",
+   "isaret": "T merak (D2)"
+  },
+  {
+   "id": "B04",
+   "bolum": "Efendi",
+   "tts": "[calmly] Epiktetos yıllar sonra öğrencilerine onu iki sahneyle anlatacak.",
+   "alt": "Epiktetos yıllar sonra öğrencilerine onu iki sahneyle anlatacak.",
+   "kaynak": "SOY I.19, I.26 (Arrianos’un notları). Arrianos’un adı F bölümünde."
+  },
+  {
+   "id": "B05",
+   "bolum": "Efendi",
+   "tts": "[calmly] Birinci sahne: efendi, işe yaramaz bulduğu bir ayakkabıcıyı satıyor.",
+   "alt": "Birinci sahne: efendi, işe yaramaz bulduğu bir ayakkabıcıyı satıyor.",
+   "kaynak": "SOY I.19.19."
+  },
+  {
+   "id": "B06",
+   "bolum": "Efendi",
+   "tts": "[calmly] Ayakkabıcıyı imparatorun adamları alıyor; adam imparatorun ayakkabıcısı oluyor.",
+   "alt": "Ayakkabıcıyı imparatorun adamları alıyor; adam imparatorun ayakkabıcısı oluyor.",
+   "kaynak": "SOY I.19.19 \"became Caesar’s shoemaker\". Hangi imparator olduğu yazmıyor: \"imparatorun\"."
+  },
+  {
+   "id": "B07",
+   "bolum": "Efendi",
+   "tts": "[calmly] Ve Epaphroditos, sattığı adamın önünde eğilmeye başlıyor. Bizim değerli ayakkabıcımız nasıl? diye soruyor.",
+   "alt": "Ve Epaphroditos, sattığı adamın önünde eğilmeye başlıyor. \"Bizim değerli ayakkabıcımız nasıl?\" diye soruyor.",
+   "kaynak": "SOY I.19.20 \"How does the good Felicion do, I pray?\" Ad (Felicion) verilmez (merkez notu 1)."
+  },
+  {
+   "id": "B08",
+   "bolum": "Efendi",
+   "tts": "[calmly] İkinci sahne: biri efendinin dizlerine kapanıp ağlıyor. Elinde yalnızca bir buçuk milyon dinar kalmış.",
+   "alt": "İkinci sahne: biri efendinin dizlerine kapanıp ağlıyor. Elinde yalnızca bir buçuk milyon dinar kalmış.",
+   "kaynak": "SOY I.26.11–12 \"one hundred and fifty times ten thousand denarii\"."
+  },
+  {
+   "id": "B09",
+   "bolum": "Efendi",
+   "tts": "[calmly] Epiktetos ve öteki köleler kapının arkasında gülüyor.",
+   "alt": "Epiktetos ve öteki köleler kapının arkasında gülüyor.",
+   "kaynak": "SOY I.26.12 \"as we slaves of Epaphroditus did\" (laugh)."
+  },
+  {
+   "id": "B10",
+   "bolum": "Efendi",
+   "tts": "[calmly] Efendi ise adamın elini tutuyor ve soruyor: Zavallı, buna nasıl dayandın?",
+   "alt": "Efendi ise adamın elini tutuyor ve soruyor: \"Zavallı, buna nasıl dayandın?\"",
+   "kaynak": "SOY I.26.12 \"Poor man, how then did you keep silence, how did you endure it?\""
+  },
+  {
+   "id": "B11",
+   "bolum": "Efendi",
+   "tts": "[calmly] Epiktetos efendisini anlatırken alay ediyor. Ama bu sahnelerin hiçbirinde bacağından söz etmiyor.",
+   "alt": "Epiktetos efendisini anlatırken alay ediyor. Ama bu sahnelerin hiçbirinde bacağından söz etmiyor.",
+   "kaynak": "SOY I.19, I.26; bacak yok (K2 ajanı: Söylevler’in bütününde Epaphroditos geçen yerler).",
+   "isaret": "M (olaydan sonra tek cümle)"
+  },
+  {
+   "id": "C01",
+   "bolum": "Komplo",
+   "tts": "[calmly] Bir köle korkuyu nerede öğrenir? Epiktetos'unki bir sorgu odasında başlıyor.",
+   "alt": "Bir köle korkuyu nerede öğrenir? Epiktetos'unki bir sorgu odasında başlıyor.",
+   "kaynak": "Bölüm sorusu.",
+   "isaret": "T bölüm sorusu"
+  },
+  {
+   "id": "C02",
+   "bolum": "Komplo",
+   "tts": "[calmly] Nero'ya karşı bir komplo ortaya çıkmış. Suçlananlardan biri bir senatör.",
+   "alt": "Nero'ya karşı bir komplo ortaya çıkmış. Suçlananlardan biri bir senatör.",
+   "kaynak": "Tacitus Ann. XV.49, 60 (Piso komplosu, MS 65; Lateranus konsul adayı). Adlar verilmez (merkez notu 1). K2 ajanı."
+  },
+  {
+   "id": "C03",
+   "bolum": "Komplo",
+   "tts": "[calmly] Onu sorgulamaya gelen adam Epaphroditos. Suçunun ne olduğunu soruyor.",
+   "alt": "Onu sorgulamaya gelen adam Epaphroditos. Suçunun ne olduğunu soruyor.",
+   "kaynak": "SOY I.1.20 \"asked him about the cause of offense\"."
+  },
+  {
+   "id": "C04",
+   "bolum": "Komplo",
+   "tts": "[calmly] Senatör tek cümle söylüyor: söyleyeceğim bir şey olursa, efendine söylerim.",
+   "alt": "Senatör tek cümle söylüyor: \"Söyleyeceğim bir şey olursa, efendine söylerim.\"",
+   "kaynak": "SOY I.1.20 \"If I choose to tell anything, I will tell your master.\""
+  },
+  {
+   "id": "C05",
+   "bolum": "Komplo",
+   "tts": "[calmly] Efendine. Yani: sen de bir kölesin.",
+   "alt": "Efendine. Yani: sen de bir kölesin.",
+   "kaynak": "Bizim okuma cümlemiz (olaydan sonra tek cümle; \"azatlı\" olgusu B02). K2: Fable’a \"aşırı yorum mu\" sorusu.",
+   "isaret": "M"
+  },
+  {
+   "id": "C06",
+   "bolum": "Komplo",
+   "tts": "[calmly] Senatör idam ediliyor. Cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
+   "alt": "Senatör idam ediliyor. Cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
+   "kaynak": "SOY I.1.19 \"stretched out his neck, and received a feeble blow…stretched it out again\". Dram ölçüsü: siluet, kan yok."
+  },
+  {
+   "id": "C07",
+   "bolum": "Komplo",
+   "tts": "[calmly] Aynı komplo yüzünden Nero bir ölüm emri daha gönderiyor: kendi öğretmeni, filozof Seneca'ya.",
+   "alt": "Aynı komplo yüzünden Nero bir ölüm emri daha gönderiyor: kendi öğretmeni, filozof Seneca'ya.",
+   "kaynak": "Tacitus Ann. XV.60–64 (Seneca’ya ölüm emri; komplo ile bağı). Seneca’nın ekimi (bitiş ekranı köprüsü). K2 ajanı."
+  },
+  {
+   "id": "C08",
+   "bolum": "Komplo",
+   "tts": "[calmly] Epiktetos bu sorguyu yıllar sonra derste anlatıyor. Ve ardından kendi kendine bir konuşma kuruyor.",
+   "alt": "Epiktetos bu sorguyu yıllar sonra derste anlatıyor. Ve ardından kendi kendine bir konuşma kuruyor.",
+   "kaynak": "SOY I.1.21–24 sırası."
+  },
+  {
+   "id": "C09",
+   "bolum": "Komplo",
+   "tts": "[calmly] Biri tehdit eder: Seni zincire vururum. Epiktetos cevap verir: Bacağımı vurursun. İrademe Zeus bile güç yetiremez.",
+   "alt": "Biri tehdit eder: \"Seni zincire vururum.\" Epiktetos cevap verir: \"Bacağımı vurursun. İrademe Zeus bile güç yetiremez.\"",
+   "kaynak": "SOY I.1.23 \"You may fetter my leg, but my will not even Zeus himself can overpower.\""
+  },
+  {
+   "id": "C10",
+   "bolum": "Komplo",
+   "tts": "[calmly] Tehdit sürer: Seni hapse atarım. Cevap: Bedenimi atarsın. İlk dersi bu: elinde olanla olmayanı ayırmak.",
+   "alt": "Tehdit sürer: \"Seni hapse atarım.\" Cevap: \"Bedenimi atarsın.\" İlk dersi bu: elinde olanla olmayanı ayırmak.",
+   "kaynak": "SOY I.1.23–24 \"My poor body, you mean\"; I.1.21 \"What is mine, and what is not mine\". \"İlk dersi\" = Söylevler’in ilk bölümü (I.1)."
+  },
+  {
+   "id": "D01",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Efendinin son görevi ne olacak?",
+   "alt": "Efendinin son görevi ne olacak?",
+   "kaynak": "Bölüm sorusu.",
+   "isaret": "T bölüm sorusu"
+  },
+  {
+   "id": "D02",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Üç yıl sonra Nero'nun askerleri onu terk ediyor. Senato onu düşman ilan ediyor.",
+   "alt": "Üç yıl sonra Nero'nun askerleri onu terk ediyor. Senato onu düşman ilan ediyor.",
+   "kaynak": "Suetonius Nero 47–49 (MS 68). K2 ajanı."
+  },
+  {
+   "id": "D03",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Nero kentin dışında küçük bir eve kaçıyor. Yanında birkaç kişi var; biri Epaphroditos.",
+   "alt": "Nero kentin dışında küçük bir eve kaçıyor. Yanında birkaç kişi var; biri Epaphroditos.",
+   "kaynak": "Suetonius Nero 48–49 (Phaon’un villası). K2 ajanı."
+  },
+  {
+   "id": "D04",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Atlıların sesi yaklaşırken Nero kendi canına kıyıyor. Ona son anda yardım eden el Epaphroditos'un.",
+   "alt": "Atlıların sesi yaklaşırken Nero kendi canına kıyıyor. Ona son anda yardım eden el Epaphroditos'un.",
+   "kaynak": "Suetonius Nero 49 \"iuvante Epaphrodito a libellis\". Ayrıntısız (seri hassasiyeti: kendi eliyle ölüm, yöntem yok). K2 ajanı ifadeyi doğrulayacak.",
+   "isaret": "BEDEL 3 tohumu"
+  },
+  {
+   "id": "D05",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Bu yardımın bedelini yıllar sonra ödeyecek.",
+   "alt": "Bu yardımın bedelini yıllar sonra ödeyecek.",
+   "kaynak": "Suetonius Dom. 14.4. Cevap E11."
+  },
+  {
+   "id": "D06",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Epiktetos bu sırada özgür kalıyor. Nasıl, ne zaman: kaynaklar söylemiyor.",
+   "alt": "Epiktetos bu sırada özgür kalıyor. Nasıl, ne zaman: kaynaklar söylemiyor.",
+   "kaynak": "Long 1877: \"I can find no evidence\" (azat). Uydurma yok; çekince sahnenin başında bir kez."
+  },
+  {
+   "id": "D07",
+   "bolum": "Nero’nun son gecesi",
+   "tts": "[calmly] Bildiğimiz şu: Roma'da ders vermeye başlıyor. Topal bir adam, yanında birkaç öğrenci.",
+   "alt": "Bildiğimiz şu: Roma'da ders vermeye başlıyor. Topal bir adam, yanında birkaç öğrenci.",
+   "kaynak": "Long 1877 (Roma’da öğretti); Gellius XV.11 (Roma’dan sürülen filozoflar arasında). K2 ajanı."
+  },
+  {
+   "id": "E01",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Düşüncesi ona neye mal oldu?",
+   "alt": "Düşüncesi ona neye mal oldu?",
+   "kaynak": "Bölüm sorusu (seri sorusu).",
+   "isaret": "T bölüm sorusu (D3)"
+  },
+  {
+   "id": "E02",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Nero'dan sonra tahta oturanlardan biri, Domitianus, filozoflardan hoşlanmıyor.",
+   "alt": "Nero'dan sonra tahta oturanlardan biri, Domitianus, filozoflardan hoşlanmıyor.",
+   "kaynak": "Suetonius Dom. 10.3; Gellius XV.11.4. K2 ajanı."
+  },
+  {
+   "id": "E03",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Bir fermanla bütün filozofları Roma'dan kovuyor.",
+   "alt": "Bir fermanla bütün filozofları Roma'dan kovuyor.",
+   "kaynak": "Suetonius Dom. 10.3 \"banished all philosophers\"; Gellius XV.11.4. Yıl verilmez (kaynaklar arasında 89 / 93–95). K2 ajanı.",
+   "isaret": "BEDEL 2"
+  },
+  {
+   "id": "E04",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Epiktetos'un suçu bir eylem değil: düşüncesi. Yaşlanmaya başlamış, topal bir adam yola çıkıyor.",
+   "alt": "Epiktetos'un suçu bir eylem değil: düşüncesi. Yaşlanmaya başlamış, topal bir adam yola çıkıyor.",
+   "kaynak": "Gellius XV.11.5 (Epiktetos da Roma’dan ayrıldı). \"Yaşlanmaya başlamış\" ~40 yaş: K2’de doğum tarihiyle sınanacak."
+  },
+  {
+   "id": "E05",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Denizi geçiyor, Yunanistan'ın kıyısında Nikopolis adlı bir kente yerleşiyor.",
+   "alt": "Denizi geçiyor, Yunanistan'ın kıyısında Nikopolis adlı bir kente yerleşiyor.",
+   "kaynak": "Gellius XV.11.5; Suda ε 2424 (Nikopolis, Yeni Epir)."
+  },
+  {
+   "id": "E06",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Sürgünü nasıl karşıladığını kendi sözlerinden biliyoruz.",
+   "alt": "Sürgünü nasıl karşıladığını kendi sözlerinden biliyoruz.",
+   "kaynak": "SOY I.1.22."
+  },
+  {
+   "id": "E07",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Epiktetos der ki: Sürgüne mi gideceğim? Gülerek, neşeyle gitmeme kim engel olabilir?",
+   "alt": "Epiktetos der ki: \"Sürgüne mi gideceğim? Gülerek, neşeyle gitmeme kim engel olabilir?\"",
+   "kaynak": "SOY I.1.22 \"I must go into exile. Does any man then hinder me from going with smiles and cheerfulness and contentment?\"",
+   "isaret": "TEPKİ 2"
+  },
+  {
+   "id": "E08",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Roma'da ise eski efendisinin sırası geliyor.",
+   "alt": "Roma'da ise eski efendisinin sırası geliyor.",
+   "kaynak": "Geçiş: iki eğri kesişir."
+  },
+  {
+   "id": "E09",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Domitianus, Nero'nun ölümüne yardım ettiği için Epaphroditos'u önce sürüyor, sonra öldürtüyor.",
+   "alt": "Domitianus, Nero'nun ölümüne yardım ettiği için Epaphroditos'u önce sürüyor, sonra öldürtüyor.",
+   "kaynak": "Suetonius Dom. 14.4. \"Önce sürgün\" K2 ajanında doğrulanmazsa \"öldürtüyor\" kalır.",
+   "isaret": "BEDEL 3"
+  },
+  {
+   "id": "E10",
+   "bolum": "Sürgün",
+   "tts": "[calmly] İki eski köle. Biri insanların efendisi oldu ve efendisiyle birlikte düştü.",
+   "alt": "İki eski köle. Biri insanların efendisi oldu ve efendisiyle birlikte düştü.",
+   "kaynak": "Okuma: iki eğri (İkaros / çukurdaki adam). Olaydan sonra tek cümle.",
+   "isaret": "M"
+  },
+  {
+   "id": "E11",
+   "bolum": "Sürgün",
+   "tts": "[calmly] Öteki sürgünde, kendi iradesinin efendisi olmaya çalışıyordu.",
+   "alt": "Öteki sürgünde, kendi iradesinin efendisi olmaya çalışıyordu.",
+   "kaynak": "Okuma (C09 \"irade\"nin dönüşü).",
+   "isaret": "M"
+  },
+  {
+   "id": "F01",
+   "bolum": "Okul",
+   "tts": "[calmly] Hiç kitap yazmayan bir adamın sözleri bize nasıl ulaştı?",
+   "alt": "Hiç kitap yazmayan bir adamın sözleri bize nasıl ulaştı?",
+   "kaynak": "Bölüm sorusu. Arrianos’un önsözü: Epiktetos yazmadı.",
+   "isaret": "T merak (D4)"
+  },
+  {
+   "id": "F02",
+   "bolum": "Okul",
+   "tts": "[calmly] Nikopolis'te küçük bir ders odası. Sabahları gençler geliyor, topal ihtiyar konuşuyor.",
+   "alt": "Nikopolis'te küçük bir ders odası. Sabahları gençler geliyor, topal ihtiyar konuşuyor.",
+   "kaynak": "Long 1877; SOY I.16.20 \"a lame old man\". Gellius II.18 (yaşlılığında Nikopolis). K2 ajanı."
+  },
+  {
+   "id": "F03",
+   "bolum": "Okul",
+   "tts": "[calmly] Gençlerden biri her söyleneni yazıyor. Adı Arrianos; yıllar sonra ünlü bir tarihçi olacak.",
+   "alt": "Gençlerden biri her söyleneni yazıyor. Adı Arrianos; yıllar sonra ünlü bir tarihçi olacak.",
+   "kaynak": "Arrianos’un önsözü (Lucius Gellius’a mektup); Anabasis. K2 ajanı."
+  },
+  {
+   "id": "F04",
+   "bolum": "Okul",
+   "tts": "[calmly] Bir mektupta bunu şöyle anlatacak: ne söylediyse, elimden geldiğince onun sözleriyle yazdım.",
+   "alt": "Bir mektupta bunu şöyle anlatacak: \"Ne söylediyse, elimden geldiğince onun sözleriyle yazdım.\"",
+   "kaynak": "Arrianos’un önsözü: \"whatever I heard him say, the same I attempted to write down in his own words as nearly as possible\"."
+  },
+  {
+   "id": "F05",
+   "bolum": "Okul",
+   "tts": "[calmly] Ders hep aynı yerden başlıyor. Bazı şeyler elimizde, bazıları değil.",
+   "alt": "Ders hep aynı yerden başlıyor. Bazı şeyler elimizde, bazıları değil.",
+   "kaynak": "ENC 1. K2 ajanı."
+  },
+  {
+   "id": "F06",
+   "bolum": "Okul",
+   "tts": "[calmly] Düşüncemiz, isteğimiz, kaçındığımız elimizde. Bedenimiz, malımız, adımız elimizde değil.",
+   "alt": "Düşüncemiz, isteğimiz, kaçındığımız elimizde. Bedenimiz, malımız, adımız elimizde değil.",
+   "kaynak": "ENC 1.1 \"opinion, impulse, desire, aversion… body, property, reputation, office\". K2 ajanı."
+  },
+  {
+   "id": "F07",
+   "bolum": "Okul",
+   "tts": "[calmly] Stoacılık budur: duyguları bastırmak değil, gücün nereye yetip nereye yetmediğini ayırmak.",
+   "alt": "Stoacılık budur: duyguları bastırmak değil, gücün nereye yetip nereye yetmediğini ayırmak.",
+   "kaynak": "Stoacılık nedir (ikincil arama ifadesi; \"ne olduğu ve ne olmadığı\" kuralı). Ad: Atina’daki boyalı sütunlu galeri (Stoa Poikile) — gerekirse F08.",
+   "isaret": "M (tanım; olaydan sonra tek cümle)"
+  },
+  {
+   "id": "F08",
+   "bolum": "Okul",
+   "tts": "[calmly] Bir gece ders odasından demir kandili çalınıyor. Epiktetos ertesi gün toprak bir kandil alıyor.",
+   "alt": "Bir gece ders odasından demir kandili çalınıyor. Epiktetos ertesi gün toprak bir kandil alıyor.",
+   "kaynak": "SOY I.18.15; I.29.21. K2 ajanı. D5’in tohumu (H bölümü)."
+  },
+  {
+   "id": "F09",
+   "bolum": "Okul",
+   "tts": "[calmly] Öğrencilerine diyor ki: hırsız benden daha uyanıktı. Kandil gitti; ben kaldım.",
+   "alt": "Öğrencilerine diyor ki: \"Hırsız benden daha uyanıktı. Kandil gitti; ben kaldım.\"",
+   "kaynak": "SOY I.18.15 \"I lost my lamp because the thief was superior to me in vigilance\". \"Ben kaldım\" yorumsal mı: K2 ajanının cümlesine göre düzeltilecek."
+  },
+  {
+   "id": "F10",
+   "bolum": "Okul",
+   "tts": "[calmly] Ve sık sık bir adı anıyor: kendisinden beş yüz yıl önce yaşamış, o da hiç kitap yazmamış Sokrates.",
+   "alt": "Ve sık sık bir adı anıyor: kendisinden beş yüz yıl önce yaşamış, o da hiç kitap yazmamış Sokrates.",
+   "kaynak": "Söylevler’de Sokrates sık geçer; seri bağı (1. bölüm). \"Beş yüz yıl\": Sokrates MÖ 399, Epiktetos ~MS 100 → ~500. K2."
+  },
+  {
+   "id": "G01",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Peki bacak?",
+   "alt": "Peki bacak?",
+   "kaynak": "Bölüm sorusu; D1’e dönüş.",
+   "isaret": "T"
+  },
+  {
+   "id": "G02",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Sahneyi ilk anlatan Kelsos, Epiktetos'un ölümünden yarım yüzyıl kadar sonra yazıyor.",
+   "alt": "Sahneyi ilk anlatan Kelsos, Epiktetos'un ölümünden yarım yüzyıl kadar sonra yazıyor.",
+   "kaynak": "Kelsos ~175–180; Epiktetos ö. ~135 (K2 ajanı: SEP/Britannica). Kelsos ilk kez burada adıyla: ekim sorunu → A05’e \"bir yazarın aktardığına göre\" eklenmeli mi? (Fable’a sor)."
+  },
+  {
+   "id": "G03",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Kelsos'un kitabı kayboldu. Sahne yalnızca başka bir yazarın onu aktardığı satırlarda yaşıyor.",
+   "alt": "Kelsos'un kitabı kayboldu. Sahne yalnızca başka bir yazarın onu aktardığı satırlarda yaşıyor.",
+   "kaynak": "Origenes VII.53 (Kelsos’un eseri yalnız Origenes’in alıntılarında). Dinî bağlam anılmaz (BRIEF). Fable ve hassasiyete sorulacak."
+  },
+  {
+   "id": "G04",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Ve o satırlarda efendinin adı yok. Yalnızca: efendisi.",
+   "alt": "Ve o satırlarda efendinin adı yok. Yalnızca: \"efendisi\".",
+   "kaynak": "KEL 013 \"when his master was twisting his leg\". Ad yok."
+  },
+  {
+   "id": "G05",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Daha geç iki kaynak başka bir şey söylüyor.",
+   "alt": "Daha geç iki kaynak başka bir şey söylüyor.",
+   "kaynak": "Simplikios (6. yy), Suda (10. yy); adlar açıklamada (merkez notu 1)."
+  },
+  {
+   "id": "G06",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Biri, Epiktetos'un bedeninin küçüklüğünden beri zayıf ve topal olduğunu yazıyor.",
+   "alt": "Biri, Epiktetos'un bedeninin küçüklüğünden beri zayıf ve topal olduğunu yazıyor.",
+   "kaynak": "Simplikios, Encheiridion şerhi (Long 1877 aktarımı; Yunancası K2 ajanı)."
+  },
+  {
+   "id": "G07",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Öteki, bacağının romatizma yüzünden sakat kaldığını.",
+   "alt": "Öteki, bacağının romatizma yüzünden sakat kaldığını.",
+   "kaynak": "Suda ε 2424 satır 002 \"ὑπὸ ῥεύματος\"."
+  },
+  {
+   "id": "G08",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Görüntü değişiyor: işkence odası yerine bir hasta yatağı.",
+   "alt": "Görüntü değişiyor: işkence odası yerine bir hasta yatağı.",
+   "kaynak": "Görüntü kuralı (bacak sahnesi her anlatıda başka çizilir). Kapak B’nin yırtığı."
+  },
+  {
+   "id": "G09",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Hiçbir kaynak efendinin adını vermiyor. İlk anlatan yarım yüzyıl sonra yazıyor. Daha geç iki kaynak hastalık diyor.",
+   "alt": "Hiçbir kaynak efendinin adını vermiyor. İlk anlatan yarım yüzyıl sonra yazıyor. Daha geç iki kaynak hastalık diyor.",
+   "kaynak": "Merkez notu 2: olay olgu cümlesiyle kapanır. Başlığın cevabı: kaynaklar Epaphroditos’u suçlamıyor.",
+   "isaret": "Cevap (başlık)"
+  },
+  {
+   "id": "G10",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Epiktetos'un kendisi ise bacağı hakkında yalnızca şunu söylüyor.",
+   "alt": "Epiktetos'un kendisi ise bacağı hakkında yalnızca şunu söylüyor.",
+   "kaynak": "Geçiş; I.12.24."
+  },
+  {
+   "id": "G11",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Önce Sokrates'i anıyor: Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu.",
+   "alt": "Önce Sokrates'i anıyor: \"Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu.\"",
+   "kaynak": "SOY I.12.23 \"So Socrates was not in prison, for he was there willingly.\" Seri bağı."
+  },
+  {
+   "id": "G12",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Sonra kendine dönüyor: bacağım sakat mı kalacak? Bir bacak yüzünden mi dünyaya kızacaksın?",
+   "alt": "Sonra kendine dönüyor: \"Bacağım sakat mı kalacak? Bir bacak yüzünden mi dünyaya kızacaksın?\"",
+   "kaynak": "SOY I.12.24 \"Must my leg then be lamed? Wretch, do you then on account of one poor leg find fault with the world?\" (\"Wretch\" Yunanca ἀνδράποδον mu: K2 ajanı).",
+   "isaret": "Cevap D1 / TEPKİ (kendi)"
+  },
+  {
+   "id": "G13",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Kimin kırdığını söylemiyor. Belki de onun için soru bu değildi.",
+   "alt": "Kimin kırdığını söylemiyor. Belki de onun için soru bu değildi.",
+   "kaynak": "Okuma (işaretli: \"belki\"). Görüntü: yalnız yüz ve kandil, bacak görünmez.",
+   "isaret": "M"
+  },
+  {
+   "id": "G14",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Ben bu cümlede bir şey fark ediyorum: efendi suçlu olsa da, hastalık suçlu olsa da, bacak elinde olmayan bir şey.",
+   "alt": "Ben bu cümlede bir şey fark ediyorum: efendi suçlu olsa da, hastalık suçlu olsa da, bacak elinde olmayan bir şey.",
+   "kaynak": "Kurye \"ben\" 2 (bedel anında yargı). ENC 9 (\"topallık bacağın engelidir, iradenin değil\") K2 ajanı doğrularsa G15.",
+   "isaret": "Okuma"
+  },
+  {
+   "id": "G15",
+   "bolum": "Peki bacak?",
+   "tts": "[calmly] Başka bir yerde açıkça söylüyor: Topallık bacağın engelidir, iradenin değil.",
+   "alt": "Başka bir yerde açıkça söylüyor: \"Topallık bacağın engelidir, iradenin değil.\"",
+   "kaynak": "ENC 9. K2 ajanı doğrulamazsa çıkar."
+  },
+  {
+   "id": "H01",
+   "bolum": "Kandil",
+   "tts": "[calmly] Peki ondan geriye ne kaldı?",
+   "alt": "Peki ondan geriye ne kaldı?",
+   "kaynak": "Bölüm sorusu (D5).",
+   "isaret": "T merak (D5)"
+  },
+  {
+   "id": "H02",
+   "bolum": "Kandil",
+   "tts": "[calmly] Öldükten sonra o toprak kandil bir koleksiyoncuya üç bin drahmiye satılıyor.",
+   "alt": "Öldükten sonra o toprak kandil bir koleksiyoncuya üç bin drahmiye satılıyor.",
+   "kaynak": "Lukianos, Adv. Indoctum 13. K2 ajanı; doğrulanmazsa H02–H04 çıkar."
+  },
+  {
+   "id": "H03",
+   "bolum": "Kandil",
+   "tts": "[calmly] Bir yazar ona gülüyor: kandilin ışığında okursa Epiktetos'un bilgeliğine kavuşacağını sanmış.",
+   "alt": "Bir yazar ona gülüyor: kandilin ışığında okursa Epiktetos'un bilgeliğine kavuşacağını sanmış.",
+   "kaynak": "Lukianos Ind. 13 (alay). Ad verilmez (merkez notu 1)."
+  },
+  {
+   "id": "H04",
+   "bolum": "Kandil",
+   "tts": "[calmly] Bugün de onun sözlerini kandil gibi alıp satıyoruz: psikologdan daha güçlü on beş öğüt.",
+   "alt": "Bugün de onun sözlerini kandil gibi alıp satıyoruz: \"Psikologdan daha güçlü on beş öğüt.\"",
+   "kaynak": "Rakip rafı (talep taraması; telif: başlık alıntısı kısa, kanal adı verilmez). Hassasiyet: rakibi küçümseme tonu Fable’a.",
+   "isaret": "M (olaydan sonra)"
+  },
+  {
+   "id": "H05",
+   "bolum": "Kandil",
+   "tts": "[calmly] Ve kırılan bacak hikâyesini seviyoruz, çünkü içinde bir zalim var.",
+   "alt": "Ve kırılan bacak hikâyesini seviyoruz, çünkü içinde bir zalim var.",
+   "kaynak": "Okuma (kullanıcıya önerilen rahatsızlık).",
+   "isaret": "M"
+  },
+  {
+   "id": "H06",
+   "bolum": "Kandil",
+   "tts": "[calmly] Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
+   "alt": "Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
+   "kaynak": "Okuma (\"bence\" bağlamında; G14’ün devamı).",
+   "isaret": "M"
+  },
+  {
+   "id": "H07",
+   "bolum": "Kandil",
+   "tts": "[calmly] Belki hikâyeyi efendiye biz yükledik. Epaphroditos köle sahibiydi, Nero'nun adamıydı; ama bu bacağı kırdığını hiçbir kaynak söylemiyor.",
+   "alt": "Belki hikâyeyi efendiye biz yükledik. Epaphroditos köle sahibiydi, Nero'nun adamıydı; ama bu bacağı kırdığını hiçbir kaynak söylemiyor.",
+   "kaynak": "Kötüyü anlamak aklamak değildir: olgu + çekince yok, \"belki\" işaretli."
+  },
+  {
+   "id": "H08",
+   "bolum": "Kandil",
+   "tts": "[calmly] Hikâyenin sonunda iki adam var. Biri öfkesini koyacak bir efendi bulamadı; öteki ondan bir kötü adam yaptı: biz.",
+   "alt": "Hikâyenin sonunda iki adam var. Biri öfkesini koyacak bir efendi bulamadı; öteki ondan bir kötü adam yaptı: biz.",
+   "kaynak": "Kapanış imgesi. K2: \"biz\" yükü ağır mı (Fable)."
+  },
+  {
+   "id": "H09",
+   "bolum": "Kandil",
+   "tts": "[calmly] Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın?",
+   "alt": "Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın?",
+   "kaynak": "İzleyicinin sorusu (hüküm açık).",
+   "isaret": "Son soru"
+  },
+  {
+   "id": "H10",
+   "bolum": "Kandil",
+   "tts": "[calmly] Kendi öğretmenine ölüm emri gelen filozof Seneca'nın hikâyesi ekranda. Ona o emri gönderen Nero'nun yanındaki adamı artık tanıyorsun.",
+   "alt": "Kendi öğretmenine ölüm emri gelen filozof Seneca'nın hikâyesi ekranda. Ona o emri gönderen Nero'nun yanındaki adamı artık tanıyorsun.",
+   "kaynak": "Bitiş ekranı köprüsü (C07 ekimi). \"Ekranda\" son 20 sn içinde (seslendirmeden sonra ölçülecek).",
+   "isaret": "Bitiş"
+  }
+ ]
+}
