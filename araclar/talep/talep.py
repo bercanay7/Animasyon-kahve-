@@ -2,6 +2,11 @@
 """Talep kontrolü (CLAUDE.md, iş akışı 1a): YouTube Türkçe otomatik tamamlama + aramadaki ilk 10 videonun izlenmeleri.
   python3 araclar/talep/talep.py "sisifos" "dönüşüm kafka" ...
 Not: ilk 10 içinde konu dışı videolar (şarkı, ürün, oyun) olabilir; öneri listesine bakarak yorumla. Ölçü kaba bir vekildir.
+
+Doygunluk satırı (2 Aralık 2026; fikir: "yükselenlere değil, takılıp kalanlara bak" önerisi, `analiz/2026-12-02-hikaye-ve-kapak-formatlari.md`):
+aramanın bütün sonuçlarından son 12 ayda yayımlananlar: sayı, izlenme medyanı ve 1.000'in altında kalanların sayısı.
+Okuma: ilk 10 medyanı yüksek ama yeni videolar düşük kalıyorsa izleyici var, yer eski videolarda (doygun).
+Yeni videolar da makul izleniyorsa sonradan girene yer var. Yeni video azsa ölçü sessiz kalır.
 """
 import urllib.request, urllib.parse, json, sys, time, re
 H={'User-Agent':'Mozilla/5.0','Accept-Language':'tr-TR,tr;q=0.9'}
@@ -20,16 +25,19 @@ def ara(q):
         if isinstance(o,dict):
             if 'videoRenderer' in o:
                 v=o['videoRenderer']; vc=v.get('viewCountText',{}).get('simpleText','')
-                n=re.sub(r'[^\d]','',vc); out.append(int(n) if n else 0)
+                n=re.sub(r'[^\d]','',vc); out.append((int(n) if n else 0, v.get('publishedTimeText',{}).get('simpleText','')))
             for x in o.values(): gez(x)
         elif isinstance(o,list):
             for x in o: gez(x)
-    gez(d); return out[:10]
+    gez(d); return out
 for q in sys.argv[1:]:
     try: s=oner(q)
     except Exception as e: s=['HATA '+str(e)[:40]]
-    try: v=ara(q)
-    except Exception as e: v=[]
-    v=sorted(v,reverse=True); med=v[len(v)//2] if v else 0
+    try: hep=ara(q)
+    except Exception as e: hep=[]
+    v=sorted([x[0] for x in hep[:10]],reverse=True); med=v[len(v)//2] if v else 0
+    yeni=sorted(n for n,t in hep if re.search(r'(saniye|dakika|saat|gün|hafta|ay) önce',t))
     print(f"{q:22s} öneri {len(s):2d} | ilk10 en çok {v[0] if v else 0:>10,} medyan {med:>9,} | {' / '.join(s[:6])}")
+    if yeni: print(f"{'':22s} son 12 ay: {len(yeni)} video, medyan {yeni[len(yeni)//2]:>9,}, 1.000 altı {sum(n<1000 for n in yeni)}")
+    else: print(f"{'':22s} son 12 ay: yeni video yok")
     time.sleep(0.6)

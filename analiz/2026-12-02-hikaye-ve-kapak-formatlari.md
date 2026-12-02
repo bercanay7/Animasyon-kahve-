@@ -117,3 +117,23 @@ Liste böylece baştan sona okundu (9 ve 12–14'ün yalnız başlıkları ekran
 
 ### Beşinci mesaj: eksik kalan 9 ve 12–14
 Liste artık eksiksiz. Yeni olan yalnız 13 "sıradan nesne, büyük sayı"; Lale ve Çernobil B'de zaten kullandığımız uyumsuzluğun adı. Menüde toplam 20 uyarlama.
+
+### Altıncı mesaj: "yükselenlere değil, takılıp kalanlara bak" (Japonca bir paylaşım, 3 Aralık)
+İki öneri: (1) ivme: son ayın izlenmesi × 3 ile son üç ayın toplamı karşılaştırılır; (2) aynı biçimde ve benzer kalitede yeni videolar ~30 izlenmede takılıyorsa pazar doygundur, aramanın alt sıralarında bile makul izlenme varsa sonradan girene yer vardır.
+- (1) rakip kanal seçerken işe yarar; bizim kanalda zaten ölçülüyor (haftalık gösterim 158 → 64 → 34 B, `CLAUDE.md` teşhis). Yeni araç gerekmedi.
+- (2) talep kontrolünde eksikti: `talep.py` yalnız ilk 10'un medyanını veriyordu, yani eski kazananları. Araca **doygunluk satırı** eklendi: aramadaki son 12 ayda yayımlanmış videoların sayısı, medyanı ve 1.000 altında kalanlar.
+
+**Mit serisinde ilk ölçüm (3 Aralık):**
+| Sorgu | İlk 10 medyan | Son 12 ay: sayı / medyan / 1.000 altı | Okuma |
+|---|---|---|---|
+| medusa hikayesi | 7.544 | 5 / 1.827 / 2 | **doygunluğa en yakın:** yeni videolar düşük kalıyor; bir önceki mesajdaki uyarıyla aynı yön (açı alınmış, kapaklar benzer) |
+| oidipus | 52.329 | 3 / 6.507 / 0 | ilk 10'un çok altında; dikkat |
+| pandoranın kutusu | 25.496 | 4 / 42.202 / 0 | **yer var:** yeniler eskilerden iyi |
+| psyche ve eros | 31.152 | 3 / 19.321 / 0 | yer var |
+| pygmalion | 188.871 | 1 / 1.259 / 0 | yeni video yok denecek kadar az; ölçü sessiz |
+| odysseus, truva atı, midas | yüksek | yüksek | **kirli:** yeni sonuçlar 2026 *Odyssey* filmi, dizi ve aracı kurum; mit talebi değil |
+| sisifos (kontrol) | 70.586 | 3 / 70.586 / 0 | güçlü kapı, yer var |
+
+**Başkanın okuması:** ölçü küçük (yeni video sayısı 1–15) ve konu dışı sonuçlarla kirlenebilir; karar vermez, işaret koyar. Ama Medusa'da iki ayrı ölçü (rakip akış ve doygunluk) aynı şeyi söylüyor: "Medusa'nın hikâyesi" olarak girersek kalabalığın içinde kalırız. Seri açılışı için iki seçenek, karar 13 Aralık'ta seriyle birlikte kullanıcının:
+1. Medusa açılışta kalır ama ayrışan açıyla (nesnenin yolculuğu: kesik baş → kalkan → Yerebatan) ve ayrışan kapakla; arama niyeti "yerebatan sarnıcı medusa hikayesi" önerisinde zaten var.
+2. Açılışa Pandora alınır (talep güçlü, niyet tam uyuyor, yeni videolar iyi izleniyor), Medusa seride ileri kayar.
