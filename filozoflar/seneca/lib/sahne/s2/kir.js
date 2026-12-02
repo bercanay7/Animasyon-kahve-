@@ -285,10 +285,10 @@
       // kâse taşı (önde sağ, alçak) ve kâse: 'zehirletmeyi'de geri itilir
       const pushB = ramp(t, tZ - .05, tZ + .6, E.out2);
       // küçük ahşap masa (üç ayak) ve üstünde dolu kap: 'zehirletmeyi'de dokunulmadan elin tersiyle masanın kenarına itilir (ayaksız pişmiş toprak: kadeh değil)
-      { const tx = S_X - 250, ty = 900; c.fillStyle = '#4A3426'; for (const lx of [-70, 0, 70]) { c.beginPath(); c.moveTo(tx + lx - 5, ty + 10); c.quadraticCurveTo(tx + lx * 1.3, ty + 70, tx + lx * 1.2, ty + 140); c.lineTo(tx + lx * 1.2 + 10, ty + 140); c.quadraticCurveTo(tx + lx * 1.3 + 8, ty + 70, tx + lx + 5, ty + 10); c.fill(); }
+      { const tx = S_X - 220, ty = 820; c.fillStyle = '#4A3426'; for (const lx of [-70, 0, 70]) { c.beginPath(); c.moveTo(tx + lx - 5, ty + 10); c.quadraticCurveTo(tx + lx * 1.3, ty + 110, tx + lx * 1.2, ty + 230); c.lineTo(tx + lx * 1.2 + 10, ty + 230); c.quadraticCurveTo(tx + lx * 1.3 + 8, ty + 110, tx + lx + 5, ty + 10); c.fill(); }
         c.fillStyle = '#5A4030'; c.beginPath(); c.ellipse(tx, ty + 8, 120, 26, 0, 0, TAU); c.fill(); c.fillStyle = '#7A5A40'; c.beginPath(); c.ellipse(tx, ty, 120, 26, 0, 0, TAU); c.fill(); }
-      const bx = S_X - 210 - 110 * pushB; bowl(c, bx, 880 - 8, .7);
-      c.fillStyle = 'rgba(90,40,30,.85)'; c.beginPath(); c.ellipse(bx, 874, 34, 8, 0, 0, TAU); c.fill(); // içindeki koyu içecek (dokunulmamış)
+      const bx = S_X - 175 - 100 * pushB; bowl(c, bx, 792, .7);
+      c.fillStyle = 'rgba(90,40,30,.85)'; c.beginPath(); c.ellipse(bx, 794, 34, 8, 0, 0, TAU); c.fill(); // içindeki koyu içecek (dokunulmamış)
       // yabani incir dalı (sağ): üç incir; biri 'yabani'de koparılır
       c.strokeStyle = '#4A3A2A'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(1300, 1060); c.quadraticCurveTo(1060, 800, 840, 700); c.stroke();
       c.lineWidth = 5; c.beginPath(); c.moveTo(1040, 800); c.quadraticCurveTo(980, 790, 960, 760); c.stroke();
@@ -306,7 +306,7 @@
       const { J, M } = joints(c, fS), th = jointPt(c, M, lerp2(J.hip, J.LN.knee, .7)), sh = jointPt(c, M, J.shoulder), mouth = headPt(c, J, M, [6.6, -1.4]);
       let hN = [th[0] + 14, th[1] - 10];
       const zp = ramp(t, tZ - .35, tZ, E.io2) * (1 - ramp(t, tZ + .7, tZ + 1.2, E.io2));
-      hN = lerp2(hN, [bx + 50, 878], zp);                                    // kâseyi geri (sola) iter: uzak kol değil, yakın el geriye
+      hN = lerp2(hN, [bx + 46, 800], zp);                                    // kâseyi geri (sola) iter: uzak kol değil, yakın el geriye
       hN = lerp2(hN, [866, 752], pick);                                      // inciri koparır
       hN = lerp2(hN, [800, 985], dip * (1 - drink));                // avuç dereye
       hN = lerp2(hN, [mouth[0] + 16, mouth[1] + 44], drink);                  // avuç çenenin altında, yatay (alına/yüze değil); baş avuca eğilir
