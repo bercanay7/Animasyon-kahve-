@@ -1,0 +1,165 @@
+# Epiktetos, Söylevler (Arrianos'un notları) ve Encheiridion. Çeviri: W. A. Oldfather, Loeb Classical Library, c. I 1925, c. II 1928 (ABD'de kamu malı: 1925 ve 1928 yayınları 2021 ve 2024'te kamu malına geçti).
+# Kaynak: archive.org/details/epictetusdiscour01epicuoft ve epictetusdiscour02epicuoft (1946/1952 tıpkı basımlarının taraması; metin ilk baskıyla aynı), OCR elle düzeltildi. İndirme 2 Aralık 2026.
+# Bölüm numaraları Schenkl (Teubner 1916) numaralamasıyla, Scaife/Perseus "perseus-grc2" metninden kesinleştirildi (scaife.perseus.org). Yunanca yalnız kısa anahtar sözler olarak verildi (Perseus dijital metni CC BY-SA; özgün Schenkl metni kamu malı).
+# [..] içindeki notlar bizim.
+
+## Oldfather Giriş, s. viii–xii (hayat: Hierapolis, Epaphroditos, topallık, Simplikios, Nikopolis, tarihler)
+007  It is perhaps no less noteworthy that he came from Hierapolis in Phrygia. [...] He was owned for a
+008  time by Epaphroditus, the freedman and administrative secretary of Nero, and it was while yet in his
+009  service that he began to take lessons from Musonius Rufus, the greatest Stoic teacher of the age,
+010  whose influence was the dominant one in his career. He was of feeble health, and lame, the latter
+011  probably because of the brutality of a master in his early years;
+012  [Dipnot, s. ix–x] This is generally doubted nowadays, especially since Bentley's emphatic
+013  pronouncement [...] in favour of the account in Suidas, to the effect that his lameness was the
+014  result of rheumatism. [...] the other authorities are several, early, and excellent. In the first
+015  place Celsus (in Origen, contra Celsum, VII, 53), who was probably a younger contemporary of
+016  Epictetus [...] The very brief statement in Simplicius, "that he was lame from an early period of
+017  his life" (Comm. on the Encheiridion, 102b Heins.), establishes nothing and would agree perfectly
+018  with either story.
+019  [Dipnot devamı, s. x] Epictetus' own allusions to his lameness are non-committal, but of course he
+020  would have been the last person to boast about such things.
+021  long unmarried, until in his old age he took a wife to help him bring up a little child whose
+022  parents, friends of his, were about to expose it; so simple in his style of living, that in Rome he
+023  never locked the doors of a habitation, whose only furniture was said to be a pallet and a rush mat,
+024  and in Nicopolis (in Epirus, opposite Actium) contented himself with an earthenware lamp after the
+025  theft of his iron one.
+026  Of the external aspects of his career it should be noted that he had a recognized position as a
+027  philosopher when Domitian banished all such persons from Rome (presumably in A.D. 89 or 92); that he
+028  settled in Nicopolis, where he conducted what seems to have been a fairly large and well-regarded
+029  school [...]
+030  The dates of his birth and of his death cannot be determined with any accuracy. [...] he enjoyed the
+031  personal acquaintance of Hadrian, but not of Marcus Aurelius, for all the latter's admiration of
+032  him; and he speaks freely of himself as an old man, and is characterized as such by Lucian (Adv.
+033  Indoctum, 13); accordingly his life must have covered roughly the period ca. A.D. 50-120 [...]
+
+## Arrianos'un Lucius Gellius'a mektubu (Söylevler önsözü)
+036  Arrian to Lucius Gellius, greeting: I have not composed these Words of Epictetus as one might be
+037  said to "compose" books of this kind, nor have I of my own act published them to the world; indeed,
+038  I acknowledge that I have not "composed" them at all. But whatever I heard him say I used to write
+039  down, word for word, as best I could, endeavouring to preserve it as a memorial, for my own future
+040  use, of his way of thinking and the frankness of his speech. They are, accordingly, as you might
+041  expect, such remarks as one man might make off-hand to another, not such as he would compose for men
+042  to read in after time. This being their character, they have fallen, I know not how, without my will
+043  or knowledge, into the hands of men. Yet to me it is a matter of small concern if I shall be thought
+044  incapable of "composing" a work, and to Epictetus of no concern at all if anyone shall despise his
+045  words, seeing that even when he uttered them he was clearly aiming at nothing else but to incite the
+046  minds of his hearers to the best things. If, now, these words of his should produce that same
+047  effect, they would have, I think, just that success which the words of the philosophers ought to
+048  have; but if not, let those who read them be assured of this, that when Epictetus himself spoke
+049  them, the hearer could not help but feel exactly what Epictetus wanted him to feel. If, however, the
+050  words by themselves do not produce this effect, perhaps I am at fault, or else, perhaps, it cannot
+051  well be otherwise. Farewell.
+052  [Yunanca anahtar] Ἀρριανὸς Λουκίῳ Γελλίῳ χαίρειν. Οὔτε συνέγραψα ἐγὼ τοὺς Ἐπικτήτου λόγους ... ὅσα
+053  δὲ ἤκουον αὐτοῦ λέγοντος, ταῦτα αὐτὰ ἐπειράθην αὐτοῖς ὀνόμασιν ... γραψάμενος ὑπομνήματα (0.1–2).
+
+## Söylevler I.1.18–25 (18 sonu; 19 Lateranus; 20 Epaphroditos; 22 sürgün ve gülümseme; 23 "bacağımı zincire vurursun")
+056  [18 sonu] "Must I, then, be the only one to be beheaded now?" Why, did you want everybody to be
+057  beheaded for your consolation?
+058  [19] Are you not willing to stretch out your neck as did a certain Lateranus at Rome, when Nero
+059  ordered him to be beheaded? For he stretched out his neck and received the blow, but, as it was a
+060  feeble one, he shrank back for an instant, and then stretched out his neck [again].
+061  [20] Yes, and before that, when Epaphroditus, a freedman of Nero, approached a certain man and asked
+062  about the ground of his offence, he answered, "If I wish anything, I will speak to your master."
+063  [Oldfather dipnotu: The point of the retort lies in the defiance of the officious but all-powerful
+064  freedman.]
+065  [21] "What aid, then, must we have ready at hand in such circumstances?" Why, what else than the
+066  knowledge of what is mine, and what is not mine, and what is permitted me, and what is not permitted
+067  me?
+068  [22] I must die: must I, then, die groaning too? I must be fettered: and wailing too? I must go into
+069  exile: does anyone, then, keep me from going with a smile and cheerful and serene?
+070  [23] "Tell your secrets." I say not a word; for this is under my control. "But I will fetter you."
+071  What is that you say, man? fetter me? My leg you will fetter, but my moral purpose not even Zeus
+072  himself has power to overcome.
+073  [24] "I will throw you into prison." My paltry body, rather! "I will behead you." Well, when did I
+074  ever tell you that mine was the only neck that could not be severed?
+075  [25] These are the lessons that philosophers ought to rehearse, these they ought to write down
+076  daily, in these they ought to exercise themselves.
+077  [Yunanca anahtar] 19: ὡς Λατερανός τις ἐν τῇ Ῥώμῃ ... πληγὴν ἀσθενῆ γενομένην ... πάλιν ἐξέτεινεν.
+078  20: προσελθόντι τις Ἐπαφροδίτῳ ... "ἄν τι θέλω, ἐρῶ σου τῷ κυρίῳ" [özne τις = "biri"; Lateranus
+079  adıyla anılmaz]. 22: φυγαδευθῆναι· μή τις οὖν κωλύει γελῶντα. 23: τὸ σκέλος μου δήσεις, τὴν
+080  προαίρεσιν δὲ οὐδ' ὁ Ζεὺς νικῆσαι δύναται. [Not: "again" OCR'de düşmüş; Yunanca πάλιν ἐξέτεινεν.]
+
+## Söylevler I.8.14 ("ben filozof olsaydım, siz de mi topal olacaktınız?")
+083  Are you not willing to observe and distinguish just what that is by virtue of which men become
+084  philosophers, and what qualities pertain to them for no particular reason? Come now, if I were a
+085  philosopher, ought you to become lame like me? What then?
+086  [Yunanca anahtar] ἄγε εἰ δ' ἐγὼ φιλόσοφος ἤμην, ἔδει ὑμᾶς καὶ χωλοὺς γενέσθαι;
+
+## Söylevler I.12.21–24 ("Sokrates hapiste değildi"; "bir bacak yüzünden")
+089  [21–22] What, then, is the punishment of those who do not accept? To be just as they are. Is one
+090  peevish because he is alone? Let him be in solitude! Is he peevish with his parents? Let him be an
+091  evil son and grieve! Is he peevish with his children?
+092  [23] Let him be a bad father! "Throw him into prison." What sort of prison? Where he now is. For he
+093  is there against his will, and where a man is against his will, that for him is a prison. Just as
+094  Socrates was not in prison, for he was there willingly.
+095  [24] "Alas, that I should be lame in my leg!" Slave, do you, then, because of one paltry leg blame
+096  the universe? Will you not make a free gift of it to the whole? Will you not relinquish it? Will you
+097  not gladly yield it to the giver?
+098  [Yunanca anahtar] 23: καθὸ καὶ Σωκράτης οὐκ ἦν ἐν φυλακῇ, ἑκὼν γὰρ ἦν. 24: σκέλος οὖν μοι γενέσθαι
+099  πεπηρωμένον. ἀνδράποδον, εἶτα δι' ἓν σκελύδριον τῷ κόσμῳ ἐγκαλεῖς;
+
+## Söylevler I.16.20 ("topal bir ihtiyar")
+102  Why, what else can I, a lame old man, do but sing hymns to God? If, indeed, I were a nightingale, I
+103  should be singing as a nightingale; if a swan, as a swan.
+104  [Yunanca anahtar] τί γὰρ ἄλλο δύναμαι γέρων χωλὸς εἰ μὴ ὑμνεῖν τὸν θεόν;
+
+## Söylevler I.18.15 (demir kandil çalınır)
+107  Something similar happened to me also the other day. I keep an iron lamp by the side of my household
+108  gods, and, on hearing a noise at the window, I ran down. I found that the lamp had been stolen. I
+109  reflected that the man who stole it was moved by no unreasonable motive. What then? To-morrow, I
+110  say, you will find one of earthenware.
+111  [Yunanca anahtar] σιδηροῦν λύχνον ἔχων παρὰ τοῖς θεοῖς ... εὗρον ἡρπασμένον τὸν λύχνον ... αὔριον,
+112  φημί, ὀστράκινον εὑρήσεις. [Schenkl'de bu cümle I.18.15'tir.]
+
+## Söylevler I.19.19–22 (Epaphroditos ve ayakkabıcı Felicion)
+115  [19] Epaphroditus owned a certain cobbler whom he sold because he was useless; then by some chance
+116  the fellow was bought by a member of Caesar's household and became cobbler to Caesar. You should
+117  have seen how Epaphroditus honoured him! [20] "How is my good Felicio, I pray you?" he used to say.
+118  [21] And then if someone asked us, "What is your master doing?" he was told, "He is consulting
+119  Felicio about something or other." [22] Why, had he not sold him as being useless? Who, then, had
+120  suddenly made a wise man out of him?
+121  [Oldfather dipnotu] Epaphroditus once owned Epictetus.
+122  [Yunanca anahtar] εἶχέν τινα Ἐπαφρόδιτος σκυτέα ... τί πράσσει Φηλικίων ὁ ἀγαθός; ... εἴ τις ἡμῶν
+123  ἐπύθετο τί ποιεῖ αὐτός [ἡμῶν = "bizden biri", Epiktetos'un o evde olduğunu ima eder].
+
+## Söylevler I.26.11–12 (Epaphroditos'un dizlerine kapanan adam)
+126  [11] I know a certain man who clung in tears to the knees of Epaphroditus and said that he was in
+127  misery; for he had nothing left but a million and a half sesterces. [12] What, then, did
+128  Epaphroditus do? Did he laugh at him as you are laughing? No; he only said, in a tone of amazement,
+129  "Poor man, how, then, did you manage to keep silence? How did you endure it?"
+130  [Yunanca anahtar] τί οὖν ὁ Ἐπαφρόδιτος; κατεγέλασεν ὡς ὑμεῖς; οὔ. [Schenkl ve Oldfather "ὡς ὑμεῖς"
+131  (sizin gibi) okur. Long'un "as we slaves of Epaphroditus did" çevirisi metinde yoktur; Higginson "as
+132  we should do" der (ἡμεῖς okuması). "Biz Epaphroditos'un köleleri gülerdik" cümlesi kaynağa
+133  dayandırılamaz.]
+
+## Söylevler I.29.21 (kandil hırsızı)
+136  That is why I lost my lamp, because in the matter of keeping awake the thief was better than I was.
+137  However, he bought a lamp for a very high price; for a lamp he became a thief, for a lamp he became
+138  faithless, for a lamp he became beast-like. This seemed to him to be profitable!
+139  [Yunanca anahtar] διὰ τοῦτο κἀγὼ τὸν λύχνον ἀπώλεσα, ὅτι ἐν τῷ ἀγρυπνεῖν μου κρείσσων ἦν ὁ κλέπτης
+140  ... ἀντὶ λύχνου κλέπτης ἐγένετο. [Bu cümlede kandilin demir olduğu söylenmez; I.18.15'e gönderir.]
+
+## Encheiridion 1.1–3 (Oldfather c. II, 1928)
+143  Some things are under our control, while others are not under our control. Under our control are
+144  conception, choice, desire, aversion, and, in a word, everything that is our own doing; not under
+145  our control are our body, our property, reputation, office, and, in a word, everything that is not
+146  our own doing. Furthermore, the things under our control are by nature free, unhindered, and
+147  unimpeded; while the things not under our control are weak, servile, subject to hindrance, and not
+148  our own. Remember, therefore, that if what is naturally slavish you think to be free, and what is
+149  not your own to be your own, you will be hampered, will grieve, will be in turmoil, and will blame
+150  both gods and men; while if you think only what is your own to be your own, and what is not your own
+151  to be, as it really is, not your own, then no one will ever be able to exert compulsion upon you, no
+152  one will hinder you, you will blame no one, will find fault with no one, will do absolutely nothing
+153  against your will, you will have no personal enemy, no one will harm you, for neither is there any
+154  harm that can touch you.
+155  [Yunanca anahtar] τῶν ὄντων τὰ μέν ἐστιν ἐφ' ἡμῖν, τὰ δὲ οὐκ ἐφ' ἡμῖν ... οὐκ ἐφ' ἡμῖν δὲ τὸ σῶμα.
+156  [Bedenin "elimizde olmayanlar" arasında sayılması 1.1'dedir.]
+
+## Encheiridion 9 (Oldfather c. II, 1928)
+159  Disease is an impediment to the body, but not to the moral purpose, unless that consents. Lameness
+160  is an impediment to the leg, but not to the moral purpose. And say this to yourself at each thing
+161  that befalls you; for you will find the thing to be an impediment to something else, but not to
+162  yourself.
+163  [Yunanca anahtar] νόσος σώματός ἐστιν ἐμπόδιον, προαιρέσεως δὲ οὔ, ἐὰν μὴ αὐτὴ θέλῃ. χώλανσις
+164  σκέλους ἐστὶν ἐμπόδιον, προαιρέσεως δὲ οὔ. [προαίρεσις: Oldfather "moral purpose", Long "will";
+165  Türkçede "irade/tercih yetisi".]

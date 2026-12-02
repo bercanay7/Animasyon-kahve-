@@ -1,0 +1,148 @@
+[
+ {
+  "ad": "Kanca",
+  "ids": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06"
+  ],
+  "metin": "[calmly] Efendi, kölesinin bacağını tutmuş, yavaş yavaş büküyor. [calmly] Köle gülümsüyor ve sakin bir sesle diyor ki: kıracaksın. [calmly] Bacak kırılıyor. Köle yine aynı sesle konuşuyor: Söylemiştim, kıracaksın. [calmly] Bu kölenin adı Epiktetos. Hierapolis'te, bugünkü Pamukkale'de doğmuş; Roma'da köle olarak yaşamış bir filozof. [calmly] Bu sahneyi bilinen ilk anlatan, Kelsos adlı bir yazar; bugün herkes anlatıyor. Ama Epiktetos'un kendisi onu bir kez bile anlatmadı. [calmly] Ben bu hikâyede bacağı büken adama bakıyorum: efendisine. Gerçekten o mu kırdı?",
+  "onek": "s00",
+  "karakter": 509
+ },
+ {
+  "ad": "Efendi",
+  "ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10",
+   "B11"
+  ],
+  "metin": "[calmly] Roma, imparator Nero'nun sarayı. Bir adam koridorlarda dilekçe tomarlarıyla dolaşıyor: Epaphroditos. [calmly] Kendisi de bir zamanlar köleydi. Nero onu azat etmiş, yanına almış. [calmly] Epiktetos'u satın alan efendi bu adam. Peki nasıl bir efendi? [calmly] Epiktetos yıllar sonra öğrencilerine onu iki sahneyle anlatacak. [calmly] Birinci sahne: efendi, işe yaramaz bulduğu bir ayakkabıcıyı satıyor. [calmly] Ayakkabıcıyı imparatorun adamları alıyor; adam imparatorun ayakkabıcısı oluyor. [calmly] Ve Epaphroditos, sattığı adamın önünde eğilmeye başlıyor. Bizim değerli ayakkabıcımız nasıl? diye soruyor. [calmly] İkinci sahne: biri efendinin dizlerine kapanıp ağlıyor. Elinde yalnızca bir buçuk milyon dinar kalmış. [calmly] Epiktetos bu hikâyeyi derste anlatırken öğrencileri gülüyor. O soruyor: Efendi de sizin gibi güldü mü? Hayır. [calmly] Efendi ise adamın elini tutuyor ve soruyor: Zavallı, buna nasıl dayandın? [calmly] Efendisini alayla anlatıyor. Ama bu sahnelerin hiçbirinde bacağından söz etmiyor.",
+  "onek": "s01",
+  "karakter": 920
+ },
+ {
+  "ad": "Komplo",
+  "ids": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10"
+  ],
+  "metin": "[calmly] Bir köle korkuyu nerede öğrenir? Epiktetos'unki, efendisinin çevresinde dönen bir korku hikâyesiyle başlıyor. [calmly] Nero'ya karşı bir komplo ortaya çıkıyor. Komployu ihbar eden adamı Nero'nun önüne getiren Epaphroditos. [calmly] Komplocular birer birer öldürülüyor. Biri, konsül olmak üzere olan bir senatör. [calmly] Epiktetos onun ölümünü derste anlatıyor: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor. [calmly] Aynı komplo yüzünden Nero bir ölüm emri daha gönderiyor: kendi öğretmeni, filozof Seneca'ya. [calmly] Aynı derste bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: Bir şey söylemek istersem, efendine söylerim. [calmly] Efendine. Nero'nun en güçlü adamlarından birine, sen de bir kölesin demek. [calmly] Epiktetos bu sahnelerin ardından kendi kendine bir konuşma kuruyor. [calmly] Biri tehdit eder: Seni zincire vururum. Epiktetos cevap verir: Bacağımı vurursun. İrademe Zeus bile güç yetiremez. [calmly] Tehdit sürer: Seni hapse atarım. Cevap: Bedenimi atarsın. İlk dersi bu: elinde olanla olmayanı ayırmak.",
+  "onek": "s02",
+  "karakter": 1026
+ },
+ {
+  "ad": "Nero’nun son gecesi",
+  "ids": [
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07"
+  ],
+  "metin": "[calmly] Efendinin son görevi ne olacak? [calmly] Üç yıl sonra Nero'nun askerleri onu terk ediyor. Senato onu düşman ilan ediyor. [calmly] Nero kentin dışında küçük bir eve kaçıyor. Yanında birkaç kişi var; biri Epaphroditos. [calmly] Atlıların sesi yaklaşırken Nero kendi canına kıyıyor. Yanında, ona yardım eden adam: Epaphroditos. [calmly] Bu yardımın bedelini yıllar sonra ödeyecek. [calmly] Epiktetos bir noktada özgür kalıyor. Nasıl ve ne zaman: kaynaklar söylemiyor. [calmly] Bildiğimiz şu: Roma'da felsefe dersleri vermeye başlıyor.",
+  "onek": "s03",
+  "karakter": 477
+ },
+ {
+  "ad": "Sürgün",
+  "ids": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E07",
+   "E08",
+   "E09",
+   "E10",
+   "E11"
+  ],
+  "metin": "[calmly] Düşüncesi ona neye mal oldu? [calmly] Yıllar sonra tahtta Domitianus var ve filozoflardan hoşlanmıyor. [calmly] Bütün filozofları Roma'dan kovuyor. [calmly] Epiktetos'un suçu bir eylem değil, düşüncesi. Kırk yaşlarında, topal bir adam yola çıkıyor. [calmly] Denizi geçiyor, Yunanistan'ın kıyısında Nikopolis adlı bir kente yerleşiyor. [calmly] Yıllar sonra derslerinde sürgünden şöyle söz edecek. [calmly] Ders şöyle: Sürgüne mi gideceğim? Gülerek, neşeyle gitmeme kim engel olabilir? [calmly] Roma'da ise eski efendisinin sırası geliyor. [calmly] Domitianus, Nero'nun ölümüne yardım ettiği için Epaphroditos'u önce sürgüne yolluyor, sonra öldürtüyor. [calmly] İki eski köle. Biri insanların efendisi oldu ve efendisiyle birlikte düştü. [calmly] Öteki sürgünde, kendi iradesinin efendisi olmaya çalışıyordu.",
+  "onek": "s04",
+  "karakter": 717
+ },
+ {
+  "ad": "Okul",
+  "ids": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F09b",
+   "F10"
+  ],
+  "metin": "[calmly] Hiç kitap yazmayan bir adamın sözleri bize nasıl ulaştı? [calmly] Nikopolis'te küçük bir ders odası. Sabahları gençler geliyor, topal ihtiyar konuşuyor. [calmly] Gençlerden biri her söyleneni yazıyor. Adı Arrianos; yıllar sonra ünlü bir tarihçi olacak. [calmly] Bir mektupta bunu şöyle anlatacak: Ne söylediyse, elimden geldiğince onun kendi kelimeleriyle yazdım. [calmly] Ders hep aynı yerden başlıyor. Bazı şeyler elimizde, bazıları değil. [calmly] Düşüncemiz, isteğimiz, kaçındığımız elimizde. Bedenimiz, malımız, adımız elimizde değil. [calmly] Stoacılık budur: duyguları bastırmak değil, gücün nereye yetip nereye yetmediğini ayırmak. [calmly] Bir gece evinden demir bir kandil çalınıyor. Kendine diyor ki: Yarın toprak bir kandil bulursun. [calmly] Öğrencilerine de anlatıyor: Hırsız uyanık kalmakta benden iyiydi. Ama bir kandil için hırsız oldu. [calmly] Uzun yıllar yalnız yaşıyor. Dört yüz yıl sonra yazan bir şerhçiye göre, yoksul bir dostu bebeğini sokağa bırakmak üzereyken Epiktetos bebeği alıp büyütüyor. [calmly] Ve sık sık bir adı anıyor: kendisinden beş yüz yıl önce yaşamış, o da hiç kitap yazmamış Sokrates.",
+  "onek": "s05",
+  "karakter": 1037
+ },
+ {
+  "ad": "Peki bacak?",
+  "ids": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05",
+   "G06",
+   "G07",
+   "G08",
+   "G09",
+   "G10",
+   "G11",
+   "G12",
+   "G12b",
+   "G13",
+   "G14",
+   "G15"
+  ],
+  "metin": "[calmly] Peki bacak? [calmly] Sahneyi bilinen ilk anlatan Kelsos, Epiktetos'un ölümünden yarım yüzyıl kadar sonra yazıyor. [calmly] Kelsos'un kitabı kayboldu. Sahne yalnızca başka bir yazarın onu aktardığı satırlarda yaşıyor. [calmly] Ve o satırlarda efendinin adı yok. Yalnızca: efendisi. [calmly] İki geç kaynak başka bir şey söylüyor. [calmly] Bebeği büyüten adamı anlatan şerhçi, Epiktetos'un bedeninin güçsüz olduğunu ve gençliğinden beri topal olduğunu yazıyor. Neden topal olduğunu söylemiyor. [calmly] Sekiz yüz yıl sonra bir Bizans sözlüğü ise bacağının romatizma yüzünden sakat kaldığını yazıyor. [calmly] Görüntü değişiyor: işkence odası yerine bir hasta yatağı. [calmly] Hiçbir kaynak efendinin adını vermiyor. Bilinen ilk anlatan yarım yüzyıl sonra yazıyor. Daha geç iki kaynakta efendi yok; biri topallığı gençliğine, öteki hastalığa bağlıyor. [calmly] Epiktetos'un kendisi ise bacağı hakkında yalnızca şunu söylüyor. [calmly] Önce Sokrates'i anıyor: Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu. [calmly] Sonra kendine dönüyor: Bacağım sakat mı kalacak? Köle! Tek bir bacak yüzünden mi dünyaya kızacaksın? [calmly] Kendisi köleydi. Ve bacağı için yakınan kişiye, kendine, köle diyor. [calmly] Kimin kırdığını söylemiyor. Belki de onun için soru bu değildi. [calmly] Ben bu cümlede bir şey fark ediyorum: efendi suçlu olsa da, hastalık suçlu olsa da, bacak elinde olmayan bir şey. [calmly] Başka bir yerde açıkça söylüyor: Topallık bacağın engelidir, iradenin değil.",
+  "onek": "s06",
+  "karakter": 1349
+ },
+ {
+  "ad": "Kandil",
+  "ids": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "H10"
+  ],
+  "metin": "[calmly] Peki ondan geriye ne kaldı? [calmly] Öldükten sonra o toprak kandil üç bin drahmiye satılıyor. [calmly] Bir yazar alıcıyla alay ediyor: kandilin ışığında okursa Epiktetos'un bilgeliğine kavuşacağını sanmış. [calmly] Bugün de onun sözlerini kandil gibi alıp satıyoruz: psikologdan daha güçlü on beş öğüt. [calmly] Ve kırılan bacak hikâyesini seviyoruz, çünkü içinde bir zalim var. [calmly] Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır. [calmly] Belki hikâyeyi efendiye biz yükledik. Epaphroditos köle sahibiydi, Nero'nun adamıydı; ama bu bacağı kırdığını hiçbir kaynak söylemiyor. [calmly] Hikâyenin sonunda iki adam var. Biri öfkesini koyacak bir efendi bulamadı; öteki ondan bir kötü adam yaptı: biz. [calmly] Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın? [calmly] Kendi öğretmenine ölüm emri gelen filozof Seneca'nın hikâyesi ekranda. Ona o emri gönderen Nero'nun yanındaki adamı artık tanıyorsun.",
+  "onek": "s07",
+  "karakter": 928
+ }
+]

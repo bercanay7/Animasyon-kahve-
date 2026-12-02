@@ -1,0 +1,87 @@
+# Epaphroditos, Nero'nun ölümü, Piso komplosu ve Domitianus'un filozof sürgünü: Roma tarihçileri.
+# Suetonius, De vita Caesarum: çeviri J. C. Rolfe, Loeb 1914 (kamu malı); Latince aynı baskı. LacusCurtius: penelope.uchicago.edu/Thayer/E/Roman/Texts/Suetonius/12Caesars/Nero*.html, Domitian*.html (ve /L/ Latince).
+# Tacitus, Annales XV: çeviri J. Jackson, Loeb 1937 (LacusCurtius'a göre telif yenilenmemiş, kamu malı): penelope.uchicago.edu/Thayer/E/Roman/Texts/Tacitus/Annals/15C*.html. [Daha güvenli seçenek: Church & Brodribb 1876; erişilemedi, gerekirse değiştirilir.]
+# Cassius Dio, Roma Tarihi (Xiphilinos özeti): çeviri E. Cary, Loeb 1925 (kamu malı): penelope.uchicago.edu/Thayer/E/Roman/Texts/Cassius_Dio/63*.html, 67*.html. İndirme 2 Aralık 2026.
+
+## Suetonius, Nero 49.3–4 (Rolfe 1914) — Nero'nun ölümü, MS 68
+007  [3] [...] And now the horsemen were at hand who had orders to take him off alive. When he heard
+008  them, he quavered: "Hark, now strikes on my ear the trampling of swift-footed coursers!" and drove a
+009  dagger into his throat, aided by Epaphroditus, his private secretary. [4] He was all but dead when a
+010  centurion rushed in, and as he placed a cloak to the wound, pretending that he had come to aid him,
+011  Nero merely gasped: "Too late!" and "This is fidelity!"
+012  [Latince] ferrum iugulo adegit iuvante Epaphrodito a libellis. [Özne Nero'dur: "demiri gırtlağına
+013  sapladı, a libellis Epaphroditos yardım ederek". "iuvante" yardımın biçimini söylemez.]
+
+## Suetonius, Nero 49.2 (Rolfe 1914) — iki hançer
+016  he seized two daggers which he had brought with him, and then, after trying the point of each, put
+017  them up again, pleading that the fatal hour had not yet come.
+
+## Cassius Dio 63.27.3 ve 63.29.2 (Cary 1925; Xiphilinos özeti) — Nero'nun ölümü
+020  [63.27.3] [...] he rode while it was yet night towards an estate of Phaon, an imperial freedman, in
+021  company with Phaon himself, Epaphroditus and Sporus.
+022  [63.29.2] He, then, perceiving that they were drawing near, commanded his companions to kill him.
+023  And when they refused, he uttered a groan and said: "I alone have neither friend nor foe." By this
+024  time the horsemen were close at hand, and so he killed himself, after uttering that oft-quoted
+025  remark: "Jupiter, what an artist perishes in me!" And as he lingered in his agony, Epaphroditus
+026  dealt him the finishing stroke.
+
+## Suetonius, Domitianus 10.3 (Rolfe 1914) — filozofların kovulması
+029  [...] Junius Rusticus, because he had published eulogies of Paetus Thrasea and Helvidius Priscus and
+030  called them the most upright of men; and on the occasion of this charge he banished all the
+031  philosophers from the city and from Italy.
+032  [Latince] Iunium Rusticum, quod Paeti Thraseae et Helvidi Prisci laudes edidisset appellassetque eos
+033  sanctissimos viros; cuius criminis occasione philosophos omnis urbe Italiaque summovit.
+
+## Cassius Dio 67.13.2–3 (Cary 1925) — Rusticus ve ikinci sürgün
+036  [2] [...] I refer to his killing of Arulenus Rusticus because he was a philosopher and because he
+037  called Thrasea holy, and to his slaying of Herennius Senecio because in his long career he had stood
+038  for no office after his quaestorship and because he had written the biography of Helvidius Priscus.
+039  [3] Many others also perished as a result of this same charge of philosophizing, and all the
+040  philosophers that were left in Rome were banished once more.
+
+## Suetonius, Domitianus 14.4 (Rolfe 1914) — Epaphroditos'un idamı
+043  Further, to convince his household that one must not venture to kill a patron even on good grounds,
+044  he condemned Epaphroditus, his confidential secretary, to death, because it was believed that after
+045  Nero was abandoned the freedman's hand had aided him in taking his life.
+046  [Latince] Epaphroditum a libellis capitali poena condemnavit, quod post destitutionem Nero in
+047  adipiscenda morte manu eius adiutus existimabatur. ["existimabatur" = "sanılıyordu"; Suetonius da
+048  yardımı kesin olgu diye değil, kanaat diye verir.]
+
+## Cassius Dio 67.14.4 (Cary 1925) — Epaphroditos'un önce sürgünü, sonra idamı
+051  He had first banished and now slew Epaphroditus, Nero's freedman, accusing him of having failed to
+052  defend Nero; for he wished by the vengeance that he took on Nero's behalf to terrify his own
+053  freedmen long in advance, so that they should venture no similar deed. [5] Yet it availed him
+054  naught, for he became the object of a conspiracy in the following year [...]
+
+## Tacitus, Annales XV.48.1 (Jackson 1937) — komplonun yılı
+057  Silius Nerva and Vestinus Atticus then entered upon their consulate — the year of a conspiracy, no
+058  sooner hatched than full-grown, for which senators, knights, soldiers, and women themselves had vied
+059  in giving their names, not simply through hatred of Nero, but also through partiality for Gaius
+060  Piso. [Silius Nerva ve Vestinus Atticus'un konsüllük yılı = MS 65.]
+
+## Tacitus, Annales XV.55.1 (Jackson 1937) — Epaphroditos komployu Nero'ya iletir
+063  At the break of day, then, Milichus went straight to the Servilian Gardens. He was turned from the
+064  door; but, on insisting that he was the bearer of great and terrible news, was escorted by the
+065  porters to Nero's freedman Epaphroditus, and by him in due course to Nero, whom he informed of the
+066  urgency of the danger, of the desperate character of the conspirators, and of all else that he had
+067  heard or conjectured.
+068  [Jackson dipnotu 13] Libertus a libellis in succession to Doryphorus (XIV.65); accompanied the
+069  fallen Nero to Phaon's villa, and assisted him in his suicide (Suet. Ner. 49; D. Cass. LXII.29 [sic;
+070  Cary numaralamasında 63.29]); executed on that account by Domitian (Suet. Dom. 14; D. Cass.
+071  LXVII.14). — He was the owner of Epictetus [...]
+
+## Tacitus, Annales XV.60.1–2 (Jackson 1937) — Lateranus'un idamı, Seneca'ya sıra
+074  [1] The next killing, that of the consul designate Plautius Lateranus, was added by Nero to the list
+075  with such speed that he allowed him neither to embrace his children nor the usual moment's respite
+076  in which to choose his death. Dragged to the place reserved for the execution of slaves, he was
+077  slaughtered by the hand of the tribune Statius, resolutely silent and disdaining to reproach the
+078  tribune with his complicity in the same affair. [2] There followed the murder of Annaeus Seneca, a
+079  joyful event to the sovereign: not that he had established his connection with the plot, but, as
+080  poison had not worked, he was anxious to proceed by the sword.
+081  [Jackson dipnotu] Lateranus' courage is noticed also by Epictetus (Diss. I.1.19-20).
+
+## Not
+084  Tacitus Lateranus'u adıyla ve ölümüyle verir, Epaphroditos'la konuşmasını vermez. Epiktetos
+085  I.1.20'deki "Söylemek istersem efendine söylerim" cevabını Yunanca metin "biri" (τις) diye verir;
+086  Lateranus'a bağlanması yaygın bir okumadır (Long, Jackson dipnotu "I.1.19-20"), metnin açık
+087  söylediği değildir. Seneca'nın ölümü XV.61–64'tedir (bu dosyaya alınmadı).
