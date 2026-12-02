@@ -68,3 +68,9 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Origenes VII.53 
 - Kaynak dersi (seri geneli): kamu malı eski çeviriler (Long 1877) Yunancada olmayan sözler ekleyebiliyor ("we slaves of Epaphroditus"). Alıntı yapılan her cümle Yunanca/Latince anahtar sözle ya da ikinci bir çeviriyle sınanmalı. Kural adayı.
 - Tacitus çevirisi Jackson 1937 (LacusCurtius kamu malı beyanı); Church & Brodribb'e erişilemedi. Anlatımda Tacitus'tan tırnaklı söz yok.
 - ElevenLabs bağlayıcısı `account_get_usage` için hâlâ yeniden bağlanma istiyor (Sokrates'te de vardı).
+
+### Merkezin K2 notu (2 Aralık): GEÇTİ; işlendi (senaryo rev4)
+1. H02 "Çağdaşı bir hiciv yazarı" → "Bir kuşak sonra bir hiciv yazarı" (Lukianos satışın zamanını söylemiyor; "öldükten sonra" da denmedi).
+2. "Yıllar sonra derste anlatacak" kalıbı: C01 (yalnız soru), C05 ("şöyle anlatır"), C06 ("hemen ardından"), C08 (kalıpsız) değişti; kalıp B04 ve E05'te kaldı.
+3. H05 "Bence" ile işaretlendi (H04 "belki" ile zaten işaretli; kurye "ben"i G15'te).
+- Yeni sayım: 76 segment, 918 kelime; etiketli **7.368 karakter** → iki çekim **14.736** + okunuş denemesi ~150 = **~14.890 kredi**. tts↔alt 0 fark.

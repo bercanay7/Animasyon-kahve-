@@ -46,9 +46,9 @@
    "C09",
    "C10"
   ],
-  "metin": "[calmly] Nero'nun sarayında yanlış bir söz neye mal olur? Epiktetos derste bunu da iki sahneyle anlatacak. [calmly] Nero'ya karşı bir komplo ortaya çıkıyor. Komployu ihbar eden adamı Nero'nun önüne getiren Epaphroditos. [calmly] Komplocular birer birer öldürülüyor. Nero bir ölüm emrini kendi öğretmenine de gönderiyor: filozof Seneca'ya. [calmly] Ölenlerden biri, konsül olmak üzere olan bir senatör. [calmly] Epiktetos onun ölümünü yıllar sonra derste anlatacak: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor. [calmly] Aynı derste bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: Bir şey söylemek istersem, efendine söylerim. [calmly] Efendine, diyor. Nero'nun en güçlü adamlarından birine: senin de bir efendin var. [calmly] Sonra Epiktetos derste hayalî bir sorgu kuruyor. Karşısında bir zorba var. [calmly] Zorba tehdit ediyor: Seni zincire vururum. Epiktetos cevap veriyor: Bacağımı zincire vurursun. İrademe Zeus bile güç yetiremez. [calmly] Tehdit sürüyor: Seni hapse atarım. Cevap: Bedenimi atarsın. Dersin özü bu: elinde olanla olmayanı ayırmak.",
+  "metin": "[calmly] Nero'nun sarayında yanlış bir söz neye mal olur? [calmly] Nero'ya karşı bir komplo ortaya çıkıyor. Komployu ihbar eden adamı Nero'nun önüne getiren Epaphroditos. [calmly] Komplocular birer birer öldürülüyor. Nero bir ölüm emrini kendi öğretmenine de gönderiyor: filozof Seneca'ya. [calmly] Ölenlerden biri, konsül olmak üzere olan bir senatör. [calmly] Epiktetos onun ölümünü şöyle anlatır: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor. [calmly] Hemen ardından bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: Bir şey söylemek istersem, efendine söylerim. [calmly] Efendine, diyor. Nero'nun en güçlü adamlarından birine: senin de bir efendin var. [calmly] Sonra hayalî bir sorgu kuruyor. Karşısında bir zorba var. [calmly] Zorba tehdit ediyor: Seni zincire vururum. Epiktetos cevap veriyor: Bacağımı zincire vurursun. İrademe Zeus bile güç yetiremez. [calmly] Tehdit sürüyor: Seni hapse atarım. Cevap: Bedenimi atarsın. Dersin özü bu: elinde olanla olmayanı ayırmak.",
   "onek": "s02",
-  "karakter": 1048
+  "karakter": 969
  },
  {
   "ad": "Nero'nun son gecesi",
@@ -135,8 +135,8 @@
    "H07",
    "H08"
   ],
-  "metin": "[calmly] Ya toprak kandil? [calmly] Çağdaşı bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş. [calmly] O kandilin ışığında okursa Epiktetos'un bilgeliğine kavuşacağını sanmış. Hiciv yazarı ona gülüyor. [calmly] Kırılan bacak hikâyesini de belki bu yüzden seviyoruz: içinde bir zalim var. [calmly] Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır. [calmly] Epaphroditos da bir zamanlar köleydi; sonra köle sahibi oldu, Nero'nun adamı oldu. Ama bu bacağı onun kırdığını hiçbir eski kaynak söylemiyor. [calmly] Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın? [calmly] Nero'nun öğretmeni Seneca'nın hikâyesi ekranda. Ölüm emrini ona öğrencisi gönderdi.",
+  "metin": "[calmly] Ya toprak kandil? [calmly] Bir kuşak sonra bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş. [calmly] O kandilin ışığında okursa Epiktetos'un bilgeliğine kavuşacağını sanmış. Hiciv yazarı ona gülüyor. [calmly] Kırılan bacak hikâyesini de belki bu yüzden seviyoruz: içinde bir zalim var. [calmly] Bence bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır. [calmly] Epaphroditos da bir zamanlar köleydi; sonra köle sahibi oldu, Nero'nun adamı oldu. Ama bu bacağı onun kırdığını hiçbir eski kaynak söylemiyor. [calmly] Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın? [calmly] Nero'nun öğretmeni Seneca'nın hikâyesi ekranda. Ölüm emrini ona öğrencisi gönderdi.",
   "onek": "s07",
-  "karakter": 717
+  "karakter": 731
  }
 ]

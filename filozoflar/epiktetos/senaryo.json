@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
- "revizyon": "rev3 (2 Aralık 2026): kaynak denetimi (DOGRULAMA) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 9 engelleyici, 30 öneri) işlendi",
+ "revizyon": "rev4 (2 Aralık 2026): merkezin K2 notu (H02, derste kalıbı, H05 işareti); rev3: kaynak denetimi (DOGRULAMA) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 9 engelleyici, 30 öneri) işlendi",
  "not": "Kısaltmalar: KEL Origenes, Kelsos'a Karşı VII.53; SOY Söylevler; ENC Encheiridion. Alıntılar bizim Türkçemiz (Long 1877, Crombie 1885, Oldfather). İskelet: Kişōtenketsu + buzdağı.",
  "segments": [
   {
@@ -131,8 +131,8 @@
   {
    "id": "C01",
    "bolum": "Komplo",
-   "tts": "[calmly] Nero'nun sarayında yanlış bir söz neye mal olur? Epiktetos derste bunu da iki sahneyle anlatacak.",
-   "alt": "Nero'nun sarayında yanlış bir söz neye mal olur? Epiktetos derste bunu da iki sahneyle anlatacak.",
+   "tts": "[calmly] Nero'nun sarayında yanlış bir söz neye mal olur?",
+   "alt": "Nero'nun sarayında yanlış bir söz neye mal olur?",
    "kaynak": "Bölüm sorusu (Fable Ö6); cevap C05 ve C06 (olay).",
    "isaret": "T bölüm sorusu"
   },
@@ -160,15 +160,15 @@
   {
    "id": "C05",
    "bolum": "Komplo",
-   "tts": "[calmly] Epiktetos onun ölümünü yıllar sonra derste anlatacak: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
-   "alt": "Epiktetos onun ölümünü yıllar sonra derste anlatacak: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
+   "tts": "[calmly] Epiktetos onun ölümünü şöyle anlatır: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
+   "alt": "Epiktetos onun ölümünü şöyle anlatır: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.",
    "kaynak": "SOY I.1.19 \"πάλιν ἐξέτεινεν\" (oldfather 058–060). Dram ölçüsü: siluet, kan yok."
   },
   {
    "id": "C06",
    "bolum": "Komplo",
-   "tts": "[calmly] Aynı derste bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: Bir şey söylemek istersem, efendine söylerim.",
-   "alt": "Aynı derste bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: \"Bir şey söylemek istersem, efendine söylerim.\"",
+   "tts": "[calmly] Hemen ardından bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: Bir şey söylemek istersem, efendine söylerim.",
+   "alt": "Hemen ardından bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: \"Bir şey söylemek istersem, efendine söylerim.\"",
    "kaynak": "SOY I.1.20 (oldfather 061–062, 078); konuşan \"biri\" (τις)."
   },
   {
@@ -182,8 +182,8 @@
   {
    "id": "C08",
    "bolum": "Komplo",
-   "tts": "[calmly] Sonra Epiktetos derste hayalî bir sorgu kuruyor. Karşısında bir zorba var.",
-   "alt": "Sonra Epiktetos derste hayalî bir sorgu kuruyor. Karşısında bir zorba var.",
+   "tts": "[calmly] Sonra hayalî bir sorgu kuruyor. Karşısında bir zorba var.",
+   "alt": "Sonra hayalî bir sorgu kuruyor. Karşısında bir zorba var.",
    "kaynak": "SOY I.1.21–24 (Fable Ö25)."
   },
   {
@@ -512,8 +512,8 @@
   {
    "id": "H02",
    "bolum": "Kandil",
-   "tts": "[calmly] Çağdaşı bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş.",
-   "alt": "Çağdaşı bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş.",
+   "tts": "[calmly] Bir kuşak sonra bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş.",
+   "alt": "Bir kuşak sonra bir hiciv yazarı not ediyor: biri, Epiktetos'un toprak kandiline üç bin drahmi ödemiş.",
    "kaynak": "Lukianos, Adv. Indoct. 13 (Harmon 1921; lukianos 006–009). \"Öldükten sonra\" çıktı; F07'deki kandille aynı olduğu söylenmez, \"Epiktetos'un toprak kandili\" (Fable Ö12)."
   },
   {
@@ -534,8 +534,8 @@
   {
    "id": "H05",
    "bolum": "Kandil",
-   "tts": "[calmly] Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
-   "alt": "Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
+   "tts": "[calmly] Bence bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
+   "alt": "Bence bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.",
    "kaynak": "Okuma (kullanıcıya önerilen rahatsızlık).",
    "isaret": "M"
   },

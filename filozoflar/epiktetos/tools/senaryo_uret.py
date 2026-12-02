@@ -32,14 +32,14 @@ b('B10', B, 'Efendi ise şaşkınlıkla sormuş: "Zavallı, buna nasıl dayandı
 b('B11', B, 'Epiktetos efendisini alayla anlatıyor. Ama bu sahnelerin hiçbirinde bacağından söz etmiyor.', 'SOY I.19, I.26, I.1.20; bacak yok.', 'M (olaydan sonra tek cümle)')
 
 C = 'Komplo'
-b('C01', C, 'Nero\'nun sarayında yanlış bir söz neye mal olur? Epiktetos derste bunu da iki sahneyle anlatacak.', 'Bölüm sorusu (Fable Ö6); cevap C05 ve C06 (olay).', 'T bölüm sorusu')
+b('C01', C, 'Nero\'nun sarayında yanlış bir söz neye mal olur?', 'Bölüm sorusu (Fable Ö6); cevap C05 ve C06 (olay).', 'T bölüm sorusu')
 b('C02', C, 'Nero\'ya karşı bir komplo ortaya çıkıyor. Komployu ihbar eden adamı Nero\'nun önüne getiren Epaphroditos.', 'Tacitus Ann. XV.48 (MS 65), XV.55 (roma dosyası). Piso adı verilmez.')
 b('C03', C, 'Komplocular birer birer öldürülüyor. Nero bir ölüm emrini kendi öğretmenine de gönderiyor: filozof Seneca\'ya.', 'Tacitus XV.60. Seneca\'nın ekimi (Fable Ö20: ikiz sahneleri bölmesin diye öne alındı).')
 b('C04', C, 'Ölenlerden biri, konsül olmak üzere olan bir senatör.', 'Tacitus XV.49, XV.60; SOY I.1.19 (Lateranus; ad verilmez).')
-b('C05', C, 'Epiktetos onun ölümünü yıllar sonra derste anlatacak: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.', 'SOY I.1.19 "πάλιν ἐξέτεινεν" (oldfather 058–060). Dram ölçüsü: siluet, kan yok.')
-b('C06', C, 'Aynı derste bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: "Bir şey söylemek istersem, efendine söylerim."', 'SOY I.1.20 (oldfather 061–062, 078); konuşan "biri" (τις).')
+b('C05', C, 'Epiktetos onun ölümünü şöyle anlatır: cellat vuruyor, darbe zayıf geliyor. Adam bir an boynunu çekiyor, sonra yeniden uzatıyor.', 'SOY I.1.19 "πάλιν ἐξέτεινεν" (oldfather 058–060). Dram ölçüsü: siluet, kan yok.')
+b('C06', C, 'Hemen ardından bir sahne daha: Epaphroditos birine yaklaşıp suçunun ne olduğunu soruyor. Adam diyor ki: "Bir şey söylemek istersem, efendine söylerim."', 'SOY I.1.20 (oldfather 061–062, 078); konuşan "biri" (τις).')
 b('C07', C, 'Efendine, diyor. Nero\'nun en güçlü adamlarından birine: senin de bir efendin var.', 'Oldfather dipnotu "defiance of the officious but all-powerful freedman" (oldfather 063). Okuma.', 'M')
-b('C08', C, 'Sonra Epiktetos derste hayalî bir sorgu kuruyor. Karşısında bir zorba var.', 'SOY I.1.21–24 (Fable Ö25).')
+b('C08', C, 'Sonra hayalî bir sorgu kuruyor. Karşısında bir zorba var.', 'SOY I.1.21–24 (Fable Ö25).')
 b('C09', C, 'Zorba tehdit ediyor: "Seni zincire vururum." Epiktetos cevap veriyor: "Bacağımı zincire vurursun. İrademe Zeus bile güç yetiremez."', 'SOY I.1.23 (oldfather 070–072). Fable E9: "zincire" sözcüğü cevapta da.')
 b('C10', C, 'Tehdit sürüyor: "Seni hapse atarım." Cevap: "Bedenimi atarsın." Dersin özü bu: elinde olanla olmayanı ayırmak.', 'SOY I.1.24 "My paltry body, rather!"; I.1.21 (oldfather 065–067, 073). "İlk dersi" → "dersin özü" (Fable Ö7).')
 
@@ -94,16 +94,16 @@ b('G15', G, 'Ben şunu düşünüyorum: efendi de kırmış olsa, hastalık da o
 
 H = 'Kandil'
 b('H01', H, 'Ya toprak kandil?', 'Bölüm sorusu (D5); "Peki" tekrarı ve "geriye ne kaldı" kalıbı çıktı (Fable Ö28).', 'T merak (D5)')
-b('H02', H, 'Çağdaşı bir hiciv yazarı not ediyor: biri, Epiktetos\'un toprak kandiline üç bin drahmi ödemiş.', 'Lukianos, Adv. Indoct. 13 (Harmon 1921; lukianos 006–009). "Öldükten sonra" çıktı; F07\'deki kandille aynı olduğu söylenmez, "Epiktetos\'un toprak kandili" (Fable Ö12).')
+b('H02', H, 'Bir kuşak sonra bir hiciv yazarı not ediyor: biri, Epiktetos\'un toprak kandiline üç bin drahmi ödemiş.', 'Lukianos, Adv. Indoct. 13 (Harmon 1921; lukianos 006–009). "Öldükten sonra" çıktı; F07\'deki kandille aynı olduğu söylenmez, "Epiktetos\'un toprak kandili" (Fable Ö12).')
 b('H03', H, 'O kandilin ışığında okursa Epiktetos\'un bilgeliğine kavuşacağını sanmış. Hiciv yazarı ona gülüyor.', 'Lukianos Ind. 13.')
 b('H04', H, 'Kırılan bacak hikâyesini de belki bu yüzden seviyoruz: içinde bir zalim var.', 'Okuma (işaretli "belki").', 'M')
-b('H05', H, 'Bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.', 'Okuma (kullanıcıya önerilen rahatsızlık).', 'M')
+b('H05', H, 'Bence bir zalimin karşısında sakin kalmak kahramanlık gibi görünür. Bir hastalığın karşısında sakin kalmak ise yalnızca bir adamın hayatıdır.', 'Okuma (kullanıcıya önerilen rahatsızlık).', 'M')
 b('H06', H, 'Epaphroditos da bir zamanlar köleydi; sonra köle sahibi oldu, Nero\'nun adamı oldu. Ama bu bacağı onun kırdığını hiçbir eski kaynak söylemiyor.', 'Olgular yan yana; aklama yok (Fable Ö16). H07 eski hâli çıkarıldı (Fable E8).')
 b('H07', H, 'Başına gelen kötülüğün bir suçlusu yoksa, öfkeni nereye koyarsın?', 'İzleyicinin sorusu (hüküm açık).', 'Son soru')
 b('H08', H, 'Nero\'nun öğretmeni Seneca\'nın hikâyesi ekranda. Ölüm emrini ona öğrencisi gönderdi.', 'Bitiş ekranı (C03 ekimi; Fable E1). "Ekranda" son 20 sn içinde: seslendirmeden sonra ölçülecek.', 'Bitiş')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
-           'revizyon': 'rev3 (2 Aralık 2026): kaynak denetimi (DOGRULAMA) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 9 engelleyici, 30 öneri) işlendi',
+           'revizyon': 'rev4 (2 Aralık 2026): merkezin K2 notu (H02, derste kalıbı, H05 işareti); rev3: kaynak denetimi (DOGRULAMA) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 9 engelleyici, 30 öneri) işlendi',
            'not': 'Kısaltmalar: KEL Origenes, Kelsos\'a Karşı VII.53; SOY Söylevler; ENC Encheiridion. Alıntılar bizim Türkçemiz (Long 1877, Crombie 1885, Oldfather). İskelet: Kişōtenketsu + buzdağı.',
            'segments': S}, open(os.path.join(ROOT, 'senaryo.json'), 'w'), ensure_ascii=False, indent=1)
 print(len(S), 'segment', sum(len(re.sub(r'\[[^\]]*\]', '', s['tts']).split()) for s in S), 'kelime')
