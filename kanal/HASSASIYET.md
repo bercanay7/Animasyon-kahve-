@@ -14,4 +14,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - yuvarlak nesnede halka tarama (hedef tahtası). Yeni sette yuvarlak nesneye halka tarama verilmez.
 - (Çernobil) sıra hâlinde dik, yuvarlak tepeli nesneler (çuval, güğüm: mezar taşı); dikenli tel + baraka + çantalı figür (toplama kampı); ters L direk ve sarkan ince çizgi (vinç: darağacı); kırmızı dolu dairede eş merkezli halka (hedef, bayrak); toprakta tek tümsek + dik saplanmış kürek (taze mezar).
 - (Stanford) masa + karşılıklı iki figür + tepeden tek ışık konisi (sorgu odası); gözü bağlı figürün sırtına yapışık figür (taciz); taşınan yastıklı yatak (sedyede ceset); yerde düz uzanan beden (ceset, dayak); bileğe kadar koyu etek + küt saç (çarşaf, rahibe); burun buruna iki figür; belge tutan ince uzun kol + yuvarlak el (uygunsuz); gözlükte oval beyaz parıltı (beyaz göz: parıltı çapraz şerit olur).
-
+- parlayan, ayaklı altın kâse (kutsal kâse / kupa okunur; Sokrates K3, 3 Aralık: mat pişmiş toprak kylix'e çevrildi); yassı kâse küçük boyda tava ya da tabak okunur (iç yüzü görünsün);
+- eklemleri ayrı parça gibi görünen kol yakın planda kukla ya da manken okunur (Sokrates K3).
