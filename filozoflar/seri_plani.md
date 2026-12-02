@@ -5,7 +5,7 @@ Kullanıcı mit serisinin yerine bu seriyi seçti (3 Aralık). Karşılaştırma
 ## Serinin sorusu
 **"Düşüncen sana neye mal olur?"** Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı ve faturaya verdiği tepkiyi anlatır (`kanal/BAKIS.md` ilke 3). Fikir, bedel anının içinden anlatılır; özlü söz listesi yapılmaz.
 
-## Bölümler ve sıra (3 Aralık, düzeltilmiş ölçümle; takvim 4 günde bir, 18:00)
+## Bölümler ve sıra (3 Aralık, düzeltilmiş ölçümle; takvim 4 günde bir, 18:00; günler: 26 Ara cumartesi, 30 Ara çarşamba, 3 Oca pazar, 7 Oca perşembe, 11 Oca pazartesi)
 **Ölçüm düzeltmesi (3 Aralık):** ilk ölçümde "sokrates", "diyojen" ve "stoacılık" aramalarının ilk 10'u tek bir kanalın video rafıydı (Socrates Dergi, Diyojen, Stoacı Filozof); "yükselen" işaretleri o kanallardan geliyordu. Talep aracı artık bunu uyarıyor. Niyetli aramalarla yeniden ölçüldü ("… hikayesi", "… kimdir", "… nedir"). Sonuç: Diyojen zayıf kapı çıktı ve ikinci sıradan çıkarıldı; seri beş bölüm.
 
 | # | Tarih | Bölüm | Bedel anı | Tanıdık kapı (ilk 10 medyan / son 12 ay medyanı) | Ana kaynak (kamu malı) |

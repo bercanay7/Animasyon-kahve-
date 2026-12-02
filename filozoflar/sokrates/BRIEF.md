@@ -4,7 +4,7 @@
 
 ## Karar verilmiş olanlar
 - **Seri:** "Filozofların bedeli", sorusu "Düşüncen sana neye mal olur?" Bu bölüm serinin açılışı; 6 bölümün ilki. Son bölüm (Aristoteles kaçar) buna cevap verir: Sokrates **kalır**.
-- **Yayın:** 26 Aralık 2026 Cuma, 18:00. K4 en geç 22 Aralık (merkez gözden geçirmesi ve kullanıcının yüklemesi için pay).
+- **Yayın:** 26 Aralık 2026 Cumartesi, 18:00. K4 en geç 22 Aralık (merkez gözden geçirmesi ve kullanıcının yüklemesi için pay).
 - **Bedel anı:** kaçabilecekken kalır ve baldıranı içer (MÖ 399). Tepki: Kriton'a "kaçmam" der; son gün felsefe konuşur.
 - **Tanıdık kapı:** "Sokrates" (talep: ilk 10 medyanı 85 B; son 12 ayda 16 yeni video, medyanı 153 B, yükselen). "Sokrates'in ölümü" araması doygun (yeniler 104), "Sokrates'in savunması" orta. Başlık "Sokrates" adıyla açılır; arama niyeti için talep ve `iki_dil.py` yeniden çalıştırılır.
 - **Kaynaklar (kamu malı):** Platon, *Sokrates'in Savunması*, *Kriton*, *Phaidon* (son sahne 115b–118a); Ksenophon, *Sokrates'in Savunması*. Kamu malı İngilizce çeviri (Jowett, 1871; Fowler, Loeb 1914) satır numarasıyla depoya alınır; Türkçesi bizim. Modern Türkçe çeviriler telifli: yalnız birkaç dize, künyeyle.

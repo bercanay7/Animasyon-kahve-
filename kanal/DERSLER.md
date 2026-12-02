@@ -202,3 +202,13 @@ Kaynak: Linus (@linus5x), filmlerini Claude'a çizdiren biri; X'te 5 maddelik li
 6. Shorts.
 7. `yayin.md`.
 8. İngilizce dublaj: zaman kalırsa.
+
+## Sokrates dersleri (3 Aralık 2026; Filozofların bedeli 1; ayrıntı `filozoflar/sokrates/geriye_bakis.md`)
+- **Seri düzeni işledi:** dört kapı + iki Fable okuması; Fable senaryoda 5 engelleyiciyi kredisiz, son okumada 3 hassasiyet engelleyicisini yakaladı.
+- **Kredi tahmini:** duygu etiketleri (`[calmly]`) de ücretleniyor; onay sorusuna etiketli karakter sayısı yazılır.
+- **`tts`'te tırnak yok:** konuşan sözden önce adıyla anılır ("Yasalar ekler:"); tırnak kalkınca konuşma anlatıcıya geçiyor.
+- **Kredisiz kısaltma:** `build_vo.py` `"cikar": true` (filozoflar/sokrates/tools).
+- **Çekince ölçüsü:** doğru bilgi çekince ister, ama art arda üç çekince en çarpıcı cümleyi söndürür (üç izleyicinin ortak düşüşü); bir kez, sahnenin başında.
+- **Açılan merak bir okumayla kapanır:** "tartışılıyor" ile bitmez; en az bir işaretli okuma ("bir okumaya göre").
+- **Hikâye bittikten sonra yeni ad** (bitişte Epiktetos) düşürür: sıradaki bölümün adı filmin içinde önceden ekilir.
+- **Kapak filmin kendi karesinden:** kesip yapıştırma maskeyi deldi; bütün kareye tek gölge eğrisi işe yaradı.
