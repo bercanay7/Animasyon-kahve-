@@ -1,0 +1,338 @@
+001  ========================================================================
+002  Yazar: Publius Cornelius Tacitus (c. 56-c. 120)
+003  Eser: Annales (The Annals), XII.8; XIII.2-3, 42-43; XIV.2, 7, 11, 52-56; XV.45, 56, 60-65
+004  Cevirmen: Alfred John Church (1829-1912) & William Jackson Brodribb (1829-1905)
+005  Baski: Annals of Tacitus, London: Macmillan, 1869 (1876/1895 rev.); Perseus dijital metni 1942 Modern Library baskisina dayanir
+006  Kaynak_URL: https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi005/phi1351.phi005.perseus-eng2.xml (Perseus urn:cts:latinLit:phi1351.phi005.perseus-eng2)
+007  Kamu_mali_dayanagi: Ceviri 1869; iki cevirmen de 1912 oncesi oldu (olum+70 her yerde dolmus). Perseus XML isaretlemesi CC BY-SA 4.0 (metin degil, kodlama).
+008  Not: Perseus notu: dijital metin "1942 reprint"e dayaniyor, ki erken baskilardan farklar iceriyor. Dogrudan konusmalarin tirnaklari dijital metinde yok. Bolum isaretleri [XV.63]; paragraf sonu = ¶. Ingilizce bolum sinirlari Fisher Latincesiyle su yerlerde kayar: 13.16-17, 14.30-31, 15.9-10 (bizim bolumlerimizi etkilemez).
+009  Satir_bicimi: "NNN  metin"; satirlar 100 karakterde sarildi
+010  ========================================================================
+011
+012
+013  [XII.8] On the day of the marriage Silanus committed suicide, having up to that time prolonged his
+014  hope of life, or else choosing that day to heighten the popular indignation. His sister, Calvina,
+015  was banished from Italy. Claudius further added that sacrifices after the ordinances of King
+016  Tullius, and atonements were to be offered by the pontiffs in the grove of Diana, amid general
+017  ridicule at the idea of devising penalties and propitiations for incest at such a time. Agrippina,
+018  that she might not be conspicuous only by her evil deeds, procured for Annæus Seneca a remission of
+019  his exile, and with it the prætorship. She thought this would be universally welcome, from the
+020  celebrity of his attainments, and it was her wish too for the boyhood of Domitius to be trained
+021  under so excellent an instructor, and for them to have the benefit of his counsels in their designs
+022  on the throne. For Seneca, it was believed, was devoted to Agrippina from a remembrance of her
+023  kindness, and an enemy to Claudius from a bitter sense of wrong.
+024
+025  [XIII.2] And now they had proceeded to further murders but for the opposition of Afranius Burrus and
+026  Annæus Seneca. These two men guided the emperor’s youth with an unity of purpose seldom found where
+027  authority is shared, and though their accomplishments were wholly different, they had equal
+028  influence. Burrus, with his soldier’s discipline and severe manners, Seneca, with lessons of
+029  eloquence and a dignified courtesy, strove alike to confine the frailty of the prince’s youth,
+030  should he loathe virtue, within allowable indulgences. They had both alike to struggle against the
+031  domineering spirit of Agrippina, who inflamed with all the passions of an evil ascendency had Pallas
+032  on her side, at whose suggestion Claudius had ruined himself by an incestuous marriage and a fatal
+033  adoption of a son. Nero’s temper however was not one to submit to slaves, and Pallas, by a surly
+034  arrogance quite beyond a freedman, had provoked disgust. Still every honour was openly heaped on
+035  Agrippina, and to a tribune who according to military custom asked the watchword, Nero gave the best
+036  of mothers. The Senate also decreed her two lictors, with the office of priestess to Claudius, and
+037  voted to the late emperor a censor’s funeral, which was soon followed by deification.
+038
+039  [XIII.3] On the day of the funeral the prince pronounced Claudius’s panegyric, and while he dwelt on
+040  the antiquity of his family and on the consulships and triumphs of his ancestors, there was
+041  enthusiasm both in himself and his audience. The praise of his graceful accomplishments, and the
+042  remark that during his reign no disaster had befallen Rome from the foreigner, were heard with
+043  favour. When the speaker passed on to his foresight and wisdom, no one could refrain from laughter,
+044  though the speech, which was composed by Seneca, exhibited much elegance, as indeed that famous man
+045  had an attractive genius which suited the popular ear of the time. Elderly men who amuse their
+046  leisure with comparing the past and the present, observed that Nero was the first emperor who needed
+047  another man’s eloquence. The dictator Cæsar rivalled the greatest orators, and Augustus had an easy
+048  and fluent way of speaking, such as became a sovereign. Tiberius too thoroughly understood the art
+049  of balancing words, and was sometimes forcible in the expression of his thoughts, or else
+050  intentionally obscure. Even Caius Cæsar’s disordered intellect did not wholly mar his faculty of
+051  speech. Nor did Claudius, when he spoke with preparation, lack elegance. Nero from early boyhood
+052  turned his lively genius in other directions; he carved, painted, sang, or practised the management
+053  of horses, occasionally composing verses which showed that he had the rudiments of learning.
+054
+055  [XIII.42] A man who had struggled with various calamities and earned the hate of many, was then
+056  impeached and condemned, but not without angry feelings towards Seneca. This was Publius Suilius. He
+057  had been terrible and venal, while Claudius reigned, and when times were changed, he was not so much
+058  humbled as his enemies wished, and was one who would rather seem a criminal than a suppliant. With
+059  the intent of crushing him, so men believed, a decree of the Senate was revived, along with the
+060  penalty of the Cincian law against persons who had pleaded for hire. Suilius spared not complaint or
+061  indignant remonstrance; freespoken because of his extreme age as well as from his insolent temper,
+062  he taunted Seneca with his savage enmity against the friends of Claudius, under whose reign he had
+063  endured a most righteously deserved exile. The man, he said, familiar as he was only with profitless
+064  studies, and with the ignorance of boyhood, envied those who employed a lively and genuine eloquence
+065  in the defence of their fellow-citizens. He had been Germanicus’s quæstor, while Seneca had been a
+066  paramour in his house. Was it to be thought a worse offence to obtain a reward for honest service
+067  with the litigant’s consent, than to pollute the chamber, of the imperial ladies? By what kind of
+068  wisdom or maxims of philosophy had Seneca within four years of royal favour amassed three hundred
+069  million sesterces? At Rome the wills of the childless were, so to say, caught in his snare while
+070  Italy and the provinces were drained by a boundless usury. His own money, on the other hand, had
+071  been acquired by industry and was not excessive. He would suffer prosecutions, perils, anything
+072  indeed rather than make an old and self-earned position of honour to bow before an upstart
+073  prosperity.
+074
+075  [XIII.43] Persons were not wanting to report all this to Seneca, in the exact words, or with a worse
+076  sense put on it. Accusers were also found who alleged that our allies had been plundered, when
+077  Suilius governed the province of Asia, and that there had been embezzlement of public monies. Then,
+078  as an entire year had been granted to them for inquiries, it seemed a shorter plan to begin with his
+079  crimes at Rome, the witnesses of which were on the spot. These men charged Suilius with having
+080  driven Quintus Pomponius by a relentless prosecution into the extremity of civil war, with having
+081  forced Julia, Drusus’s daughter, and Sabina Poppæa to suicide, with having treacherously ruined
+082  Valerius Asiaticus, Lusius Saturninus and Cornelius Lupus, in fact, with the wholesale conviction of
+083  troops of Roman knights, and with all the cruelty of Claudius. His defence was that of all this he
+084  had done nothing on his own responsibility but had simply obeyed the emperor, till Nero stopped such
+085  pleadings, by stating that he had ascertained from his father’s note-books that he had never
+086  compelled the prosecution of a single person. ¶ Suilius then sheltered himself under Messalina’s
+087  orders, and the defence began to collapse. Why, it was asked, was no one else chosen to put his
+088  tongue at the service of that savage harlot? We must punish the instruments of atrocious acts, when,
+089  having gained the rewards of wickedness, they impute the wickedness to others. ¶ And so, with the
+090  loss of half his property, his son and granddaughter being allowed to retain the other half, and
+091  what they had inherited under their mother’s or grandmother’s will being also exempted from
+092  confiscation, Suilius was banished to the Balearic isles. Neither in the crisis of his peril nor
+093  after his condemnation did he quail in spirit. Rumour said that he supported that lonely exile by a
+094  life of ease and plenty. When the accusers attacked his son Nerullinus on the strength of men’s
+095  hatred of the father and of some charges of extortion, the emperor interposed, as if implying that
+096  vengeance was fully satisfied.
+097
+098  [XIV.2] Cluvius relates that Agrippina in her eagerness to retain her influence went so far that
+099  more than once at midday, when Nero, even at that hour, was flushed with wine and feasting, she
+100  presented herself attractively attired to her half intoxicated son and offered him her person, and
+101  that when kinsfolk observed wanton kisses and caresses, portending infamy, it was Seneca who sought
+102  a female’s aid against a woman’s fascinations, and hurried in Acte, the freed girl, who alarmed at
+103  her own peril and at Nero’s disgrace, told him that the incest was notorious, as his mother boasted
+104  of it, and that the soldiers would never endure the rule of an impious sovereign. Fabius Rusticus
+105  tells us that it was not Agrippina, but Nero, who lusted for the crime, and that it was frustrated
+106  by the adroitness of that same freed girl. Cluvius’s account, however, is also that of all other
+107  authors, and popular belief inclines to it, whether it was that Agrippina really conceived such a
+108  monstrous wickedness in her heart, or perhaps because the thought of a strange passion seemed
+109  comparatively credible in a woman, who in her girlish years had allowed herself to be seduced by
+110  Lepidus in the hope of winning power, had stooped with a like ambition to the lust of Pallas, and
+111  had trained herself for every infamy by her marriage with her uncle.
+112
+113  [XIV.7] Nero, meantime, as he waited for tidings of the consummation of the deed, received
+114  information that she had escaped with the injury of a slight wound, after having so far encountered
+115  the peril that there could be no question as to its author. Then, paralysed with terror and
+116  protesting that she would show herself the next moment eager for vengeance, either arming the slaves
+117  or stirring up the soldiery, or hastening to the Senate and the people, to charge him with the
+118  wreck, with her wound, and with the destruction of her friends, he asked what resource he had
+119  against all this, unless something could be at once devised by Burrus and Seneca. He had instantly
+120  summoned both of them, and possibly they were already in the secret. There was a long silence on
+121  their part; they feared they might remonstrate in vain, or believed the crisis to be such that Nero
+122  must perish, unless Agrippina were at once crushed. Thereupon Seneca was so far the more prompt as
+123  to glance back on Burrus, as if to ask him whether the bloody deed must be required of the soldiers.
+124  Burrus replied that the prætorians were attached to the whole family of the Cæsars, and remembering
+125  Germanicus would not dare a savage deed on his offspring. It was for Anicetus to accomplish his
+126  promise. ¶ Anicetus, without a pause, claimed for himself the consummation of the crime. At those
+127  words, Nero declared that that day gave him empire, and that a freedman was the author of this
+128  mighty boon. Go, he said, with all speed and take with you the men readiest to execute your orders.
+129  He himself, when he had heard of the arrival of Agrippina’s messenger, Agerinus, contrived a
+130  theatrical mode of accusation, and, while the man was repeating his message, threw down a sword at
+131  his feet, then ordered him to be put in irons, as a detected criminal, so that he might invent a
+132  story how his mother had plotted the emperor’s destruction and in the shame of discovered guilt had
+133  by her own choice sought death.
+134
+135  [XIV.11] He even revived the charges of a period long past, how she had aimed at a share of empire,
+136  and at inducing the prætorian cohorts to swear obedience to a woman, to the disgrace of the Senate
+137  and people; how, when she was disappointed, in her fury with the soldiers, the Senate, and the
+138  populace, she opposed the usual donative and largess, and organised perilous prosecutions against
+139  distinguished citizens. What efforts had it cost him to hinder her from bursting into the
+140  Senate-house and giving answers to foreign nations! He glanced too with indirect censure at the days
+141  of Claudius, and ascribed all the abominations of that reign to his mother, thus seeking to show
+142  that it was the State’s good fortune which had destroyed her. For he actually told the story of the
+143  shipwreck; but who could be so stupid as to believe that it was accidental, or that a shipwrecked
+144  woman had sent one man with a weapon to break through an emperor’s guards and fleets? So now it was
+145  not Nero, whose brutality was far beyond any remonstrance, but Seneca who was in ill repute, for
+146  having written a confession in such a style.
+147
+148  [XIV.52] The death of Burrus was a blow to Seneca’s power, for virtue had not the same strength when
+149  one of its companions, so to say, was removed, and Nero too began to lean on worse advisers. They
+150  assailed Seneca with various charges, representing that he continued to increase a wealth which was
+151  already so vast as to be beyond the scale of a subject, and was drawing to himself the attachment of
+152  the citizens, while in the picturesqueness of his gardens and the magnificence of his country houses
+153  he almost surpassed the emperor. They further alleged against him that he claimed for himself alone
+154  the honours of eloquence, and composed poetry more assiduously, as soon as a passion for it had
+155  seized on Nero. Openly inimical to the prince’s amusements, he disparaged his ability in driving
+156  horses, and ridiculed his voice whenever he sang. When was there to be an end of nothing being
+157  publicly admired but what Seneca was thought to have originated? Surely Nero’s boyhood was over, and
+158  he was all but in the prime of youthful manhood. He ought to shake off a tutor, furnished as he was
+159  with sufficiently noble instructors in his own ancestors.
+160
+161  [XIV.53] Seneca, meanwhile, aware of these slanders, which were revealed to him by those who had
+162  some respect for merit, coupled with the fact that the emperor more and more shunned his intimacy,
+163  besought the opportunity of an interview. This was granted, and he spoke as follows:— ¶ It is
+164  fourteen years ago, Cæsar, that I was first associated with your prospects, and eight years since
+165  you have been emperor. In the interval, you have heaped on me such honours and riches that nothing
+166  is wanting to my happiness but a right use of it. I will refer to great examples taken not from my
+167  own but from your position. Your great-grandfather Augustus granted to Marcus Agrippa the calm
+168  repose of Mitylene, to Caius Mæcenas what was nearly equivalent to a foreign retreat in the capital
+169  itself. One of these men shared his wars; the other struggled with many laborious duties at Rome;
+170  both received awards which were indeed splendid, but only proportioned to their great merits. For
+171  myself, what other recompense had I for your munificence, than a culture nursed, so to speak, in the
+172  shade of retirement, and to which a glory attaches itself, because I thus seem to have helped on the
+173  early training of your youth, an ample reward for the service. ¶ You on the other hand have
+174  surrounded me with vast influence and boundless wealth, so that I often think within myself, Am I,
+175  who am but of an equestrian and provincial family, numbered among the chief men of Rome? Among
+176  nobles who can show a long succession of glories, has my new name become famous? Where is the mind
+177  once content with a humble lot? Is this the man who is building up his garden terraces, who paces
+178  grandly through these suburban parks, and revels in the affluence of such broad lands and such
+179  widely-spread investments? Only one apology occurs to me, that it would not have been right in me to
+180  have thwarted your bounty.
+181
+182  [XIV.54] And yet we have both filled up our respective measures, you in giving as much as a prince
+183  can bestow on a friend, and I in receiving as much as a friend can receive from a prince. All else
+184  only fosters envy, which, like all things human, sinks powerless beneath your greatness, though on
+185  me it weighs heavily. To me relief is a necessity. Just as I should implore support if exhausted by
+186  warfare or travel, so in this journey of life, old as I am and unequal even to the lightest cares,
+187  since I cannot any longer bear the burden of my wealth, I crave assistance. Order my property to be
+188  managed by your agents and to be included in your estate. Still I shall not sink myself into
+189  poverty, but having surrendered the splendours which dazzle me, I will henceforth again devote to my
+190  mind all the leisure and attention now reserved for my gardens and country houses. You have yet
+191  before you a vigorous prime, and that on which for so many years your eyes were fixed, supreme
+192  power. We, your older friends, can answer for our quiet behaviour. It will likewise redound to your
+193  honour that you have raised to the highest places men who could also bear moderate fortune.
+194
+195  [XIV.55] Nero’s reply was substantially this:—My being able to meet your elaborate speech with an
+196  instant rejoinder is, I consider, primarily your gift, for you taught me how to express myself not
+197  only after reflection but at a moment’s notice. My great-grandfather Augustus allowed Agrippa and
+198  Mæcenas to enjoy rest after their labours, but he did it at an age carrying with it an authority
+199  sufficient to justify any boon, of any sort, he might have bestowed. But neither of them did he
+200  strip of the rewards he had given. It was by war and its perils they had earned them; for in these
+201  the youth of Augustus was spent. And if I had passed my years in arms, your sword and right hand
+202  would not have failed me. But, as my actual condition required, you watched over my boyhood, then
+203  over my youth, with wisdom, counsel, and advice. And indeed your gifts to me will, as long as life
+204  holds out, be lasting possessions; those which you owe to me, your parks, investments, your country
+205  houses, are liable to accidents. Though they seem much, many far inferior to you in merit have
+206  obtained more. I am ashamed to quote the names of freedmen who parade a greater wealth. Hence I
+207  actually blush to think that, standing as you do first in my affections, you do not as yet surpass
+208  all in fortune.
+209
+210  [XIV.56] Yours too is a still vigorous manhood, quite equal to the labours of business and to the
+211  fruit of those labours; and, as for myself, I am but treading the threshold of empire. But perhaps
+212  you count yourself inferior to Vitellius, thrice a consul, and me to Claudius. Such wealth as long
+213  thrift has procured for Volusius, my bounty, you think, cannot fully make up to you. Why not rather,
+214  if the frailty of my youth goes in any respect astray, call me back and guide yet more zealously
+215  with your help the manhood which you have instructed? It will not be your moderation, if you restore
+216  me your wealth, not your love of quiet, if you forsake your emperor, but my avarice, the fear of my
+217  cruelty, which will be in all men’s mouths. Even if your self-control were praised to the utmost,
+218  still it would not be seemly in a wise man to get glory for himself in the very act of bringing
+219  disgrace on his friend. ¶ To these words the emperor added embraces and kisses; for he was formed by
+220  nature and trained by habit to veil his hatred under delusive flattery. Seneca thanked him, the
+221  usual end of an interview with a despot. But he entirely altered the practices of his former
+222  greatness; he kept the crowds of his visitors at a distance, avoided trains of followers, seldom
+223  appeared in Rome, as though weak health or philosophical studies detained him at home.
+224
+225  [XV.45] Meanwhile Italy was thoroughly exhausted by contributions of money, the provinces were
+226  ruined, as also the allied nations and the free states, as they were called. Even the gods fell
+227  victims to the plunder; for the temples in Rome were despoiled and the gold carried off, which, for
+228  a triumph or a vow, the Roman people in every age had consecrated in their prosperity or their
+229  alarm. Throughout Asia and Achaia not only votive gifts, but the images of deities were seized,
+230  Acratus and Secundus Carinas having been sent into those provinces. The first was a freedman ready
+231  for any wickedness; the latter, as far as speech went, was thoroughly trained in Greek learning, but
+232  he had not imbued his heart with sound principles. Seneca, it was said, to avert from himself the
+233  obloquy of sacrilege, begged for the seclusion of a remote rural retreat, and, when it was refused,
+234  feigning ill health, as though he had a nervous ailment, would not quit his chamber. According to
+235  some writers, poison was prepared for him at Nero’s command by his own freedman, whose name was
+236  Cleonicus. This Seneca avoided through the freedman’s disclosure, or his own apprehension, while he
+237  used to support life on the very simple diet of wild fruits, with water from a running stream when
+238  thirst prompted.
+239
+240  [XV.56] Natalis was therefore summoned, and they were separately asked what the conversation was,
+241  and what was its subject. Then a suspicion arose because their answers did not agree, and they were
+242  both put in irons. They could not endure the sight and the threat of torture. Natalis however,
+243  taking the initiative, knowing as he did more of the whole conspiracy, and being also more practised
+244  in accusing, first confessed about Piso, next added the name of Annæus Seneca, either as having been
+245  a messenger between him and Piso, or to win the favour of Nero, who hated Seneca and sought every
+246  means for his ruin. Then Scævinus too, when he knew the disclosure of Natalis, with like
+247  pusillanimity, or under the impression that everything was now divulged, and that there could be no
+248  advantage in silence, revealed the other conspirators. Of these, Lucanus, Quintianus, and Senecio
+249  long persisted in denial; after a time, when bribed by the promise of impunity, anxious to excuse
+250  their reluctance, Lucanus named his mother Atilla, Quintianus and Senecio, their chief friends,
+251  respectively, Glitius Gallus and Annius Pollio.
+252
+253  [XV.60] In quick succession Nero added the murder of Plautius Lateranus, consul-elect, so promptly
+254  that he did not allow him to embrace his children or to have the brief choice of his own death. He
+255  was dragged off to a place set apart for the execution of slaves, and butchered by the hand of the
+256  tribune Statius, maintaining a resolute silence, and not reproaching the tribune with complicity in
+257  the plot. ¶ Then followed the destruction of Annæus Seneca, a special joy to the emperor, not
+258  because he had convicted him of the conspiracy, but anxious to accomplish with the sword what poison
+259  had failed to do. It was, in fact, Natalis alone who divulged Seneca’s name, to this extent, that he
+260  had been sent to Seneca when ailing, to see him and remonstrate with him for excluding Piso from his
+261  presence, when it would have been better to have kept up their friendship by familiar intercourse;
+262  that Seneca’s reply was that mutual conversations and frequent interviews were to the advantage of
+263  neither, but still that his own life depended on Piso’s safety. Gavius Silvanus, tribune of a
+264  prætorian cohort, was ordered to report this to Seneca and to ask him whether he acknowledged what
+265  Natalis said and his own answer. Either by chance or purposely Seneca had returned on that day from
+266  Campania, and had stopped at a country-house four miles from Rome. Thither the tribune came next
+267  evening, surrounded the house with troops of soldiers, and then made known the emperor’s message to
+268  Seneca as he was at dinner with his wife, Pompeia Paulina, and two friends.
+269
+270  [XV.61] Seneca replied that Natalis had been sent to him and had complained to him in Piso’s name
+271  because of his refusal to see Piso, upon which he excused himself on the ground of failing health
+272  and the desire of rest. He had no reason, he said, for preferring the interest of any private
+273  citizen to his own safety, and he had no natural aptitude for flattery. No one knew this better than
+274  Nero, who had oftener experienced Seneca’s freespokenness than his servility. When the tribune
+275  reported this answer in the presence of Poppæa and Tigellinus, the emperor’s most confidential
+276  advisers in his moments of rage, he asked whether Seneca was meditating suicide. Upon this the
+277  tribune asserted that he saw no signs of fear, and perceived no sadness in his words or in his
+278  looks. He was accordingly ordered to go back and to announce sentence of death. Fabius Rusticus
+279  tells us that he did not return the way he came, but went out of his course to Fænius, the commander
+280  of the guard, and having explained to him the emperor’s orders, and asked whether he was to obey
+281  them, was by him admonished to carry them out, for a fatal spell of cowardice was on them all. For
+282  this very Silvanus was one of the conspirators, and he was now abetting the crimes which he had
+283  united with them to avenge. But he spared himself the anguish of a word or of a look, and merely
+284  sent in to Seneca one of his centurions, who was to announce to him his last doom.
+285
+286  [XV.62] Seneca, quite unmoved, asked for tablets on which to inscribe his will, and, on the
+287  centurion’s refusal, turned to his friends, protesting that as he was forbidden to requite them, he
+288  bequeathed to them the only, but still the noblest possession yet remaining to him, the pattern of
+289  his life, which, if they remembered, they would win a name for moral worth and steadfast friendship.
+290  At the same time he called them back from their tears to manly resolution, now with friendly talk,
+291  and now with the sterner language of rebuke. Where, he asked again and again, are your maxims of
+292  philosophy, or the preparation of so many years’ study against evils to come? Who knew not Nero’s
+293  cruelty? After a mother’s and a brother’s murder, nothing remains but to add the destruction of a
+294  guardian and a tutor.
+295
+296  [XV.63] Having spoken these and like words, meant, so to say, for all, he embraced his wife; then
+297  softening awhile from the stern resolution of the hour, he begged and implored her to spare herself
+298  the burden of perpetual sorrow, and, in the contemplation of a life virtuously spent, to endure a
+299  husband’s loss with honourable consolations. She declared, in answer, that she too had decided to
+300  die, and claimed for herself the blow of the executioner. Thereupon Seneca, not to thwart her noble
+301  ambition, from an affection too which would not leave behind him for insult one whom he dearly
+302  loved, replied: I have shown you ways of smoothing life; you prefer the glory of dying. I will not
+303  grudge you such a noble example. Let the fortitude of so courageous an end be alike in both of us,
+304  but let there be more in your decease to win fame. ¶ Then by one and the same stroke they sundered
+305  with a dagger the arteries of their arms. Seneca, as his aged frame, attenuated by frugal diet,
+306  allowed the blood to escape but slowly, severed also the veins of his legs and knees. Worn out by
+307  cruel anguish, afraid too that his sufferings might break his wife’s spirit, and that, as he looked
+308  on her tortures, he might himself sink into irresolution, he persuaded her to retire into another
+309  chamber. Even at the last moment his eloquence failed him not; he summoned his secretaries, and
+310  dictated much to them which, as it has been published for all readers in his own words, I forbear to
+311  paraphrase.
+312
+313  [XV.64] Nero meanwhile, having no personal hatred against Paulina and not wishing to heighten the
+314  odium of his cruelty, forbade her death. At the soldiers’ prompting, her slaves and freedmen bound
+315  up her arms, and stanched the bleeding, whether with her knowledge is doubtful. For as the vulgar
+316  are ever ready to think the worst, there were persons who believed that, as long as she dreaded
+317  Nero’s relentlessness, she sought the glory of sharing her husband’s death, but that after a time,
+318  when a more soothing prospect presented itself, she yielded to the charms of life. To this she added
+319  a few subsequent years, with a most praiseworthy remembrance of her husband, and with a countenance
+320  and frame white to a degree of pallor which denoted a loss of much vital energy. ¶ Seneca meantime,
+321  as the tedious process of death still lingered on, begged Statius Annæus, whom he had long esteemed
+322  for his faithful friendship and medical skill, to produce a poison with which he had some time
+323  before provided himself, the same drug which extinguished the life of those who were condemned by a
+324  public sentence of the people of Athens. It was brought to him and he drank it in vain, chilled as
+325  he was throughout his limbs, and his frame closed against the efficacy of the poison. At last he
+326  entered a pool of heated water, from which he sprinkled the nearest of his slaves, adding the
+327  exclamation, I offer this liquid as a libation to Jupiter the Deliverer. He was then carried into a
+328  bath, with the steam of which he was suffocated, and he was burnt without any of the usual funeral
+329  rites. So he had directed in a codicil of his will, when even in the height of his wealth and power
+330  he was thinking of his life’s close.
+331
+332  [XV.65] There was a rumour that Sabrius Flavus had held a secret consultation with the centurions,
+333  and had planned, not without Seneca’s knowledge, that when Nero had been slain by Piso’s
+334  instrumentality, Piso also was to be murdered, and the empire handed over to Seneca, as a man
+335  singled out for his splendid virtues by all persons of integrity. Even a saying of Flavus was
+336  popularly current, that it mattered not as to the disgrace if a harp-player were removed and a
+337  tragic actor succeeded him. For as Nero used to sing to the harp, so did Piso in the dress of a
+338  tragedian.

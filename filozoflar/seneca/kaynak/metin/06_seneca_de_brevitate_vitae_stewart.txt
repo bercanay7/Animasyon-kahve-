@@ -1,0 +1,63 @@
+001  ========================================================================
+002  Yazar: Lucius Annaeus Seneca (c. 4 BCE-65 CE)
+003  Eser: De brevitate vitae ("Of the Shortness of Life"), bolum I ve III
+004  Cevirmen: Aubrey Stewart (1844-1918)
+005  Baski: L. Annaeus Seneca, Minor Dialogues together with the Dialogue on Clemency, London: George Bell and Sons, 1889 (Bohn's Classical Library)
+006  Kaynak_URL: Project Gutenberg #64576, indirilen ayna: https://gutenberg.pglaf.org/6/4/5/7/64576/64576-0.txt (www.gutenberg.org o an 503 veriyordu)
+007  Kamu_mali_dayanagi: 1889 yayini; Stewart 1918de oldu: her yerde kamu mali.
+008  Not: Latince bolum I (1.1-1.4 dahil): 09 dosyasi.
+009  ========================================================================
+010
+011
+012  [I] The greater part of mankind, my Paulinus, complains of the unkindness of Nature, because we are
+013  born only for a short space of time, and that this allotted period of life runs away so swiftly, nay
+014  so hurriedly, that with but few exceptions men’s life comes to an end just as they are preparing to
+015  enjoy it: nor is it only the common herd and the ignorant vulgar who mourn over this universal
+016  misfortune, as they consider it to be: this reflection has wrung complaints even from great men.
+017  Hence comes that well-known saying of physicians, that art is long but life is short: hence arose
+018  that quarrel, so unbefitting a sage, which Aristotle picked with Nature, because she had indulged
+019  animals with such length of days that some of them lived for ten or fifteen centuries, while man,
+020  although born for many and such great exploits, had the term of his existence cut so much shorter.
+021  We do not have a very short time assigned to us, but we lose a great deal of it: life is long enough
+022  to carry out the most important projects: we have an ample portion, if we do but arrange the whole
+023  of it aright: but when it all runs to waste through luxury and carelessness, when it is not devoted
+024  to any good purpose, then at the last we are forced to feel that it is all over, although we never
+025  noticed how it glided away. Thus it is: we do not receive a short life, but we make it a short one,
+026  and we are not poor in days, but wasteful of them. When great and kinglike riches fall into the
+027  hands of a bad master, they are dispersed straightway, but even a moderate fortune, when bestowed
+028  upon a wise guardian, increases by use: and in like manner our life has great opportunities for one
+029  who knows how to dispose of it to the best advantage.
+030
+031  [III] Were all the brightest intellects of all time to employ themselves on this one subject, they
+032  never could sufficiently express their wonder at this blindness of men’s minds: men will not allow
+033  any one to establish himself upon their estates, and upon the most trifling dispute about the
+034  measuring of boundaries, they betake themselves to stones and cudgels: yet they allow others to
+035  encroach upon their lives, nay, they themselves actually lead others in to take possession of them.
+036  You cannot find any one who wants to distribute his money; yet among how many people does every one
+037  distribute his life? men covetously guard their property from waste, but when it comes to waste of
+038  time, they are most prodigal of that of which it would become them to be sparing. Let us take one of
+039  the elders, and say to him, “We perceive that you have arrived at the extreme limits of human life:
+040  you are in your hundredth year, or even older. Come now, reckon up your whole life in black and
+041  white: tell us how much of your time has been spent upon your creditors, how much on your mistress,
+042  how much on your king, how much on your clients, how much in quarrelling with your wife, how much in
+043  keeping your slaves in order, how much in running up and down the city on business. Add to this the
+044  diseases which we bring upon us with our own hands, and the time which has laid idle without any use
+045  having been made of it; you will see that you have not lived as many years as you count. Look back
+046  in your memory and see how often you have been consistent in your projects, how many days passed as
+047  you intended them to do when you were at your own disposal, how often you did not change colour and
+048  your spirit did not quail, how much work you have done in so long a time, how many people have
+049  without your knowledge stolen parts of your life from you, how much you have lost, how large a part
+050  has been taken up by useless grief, foolish gladness, greedy desire, or polite conversation; how
+051  little of yourself is left to you: you will then perceive that you will die prematurely.” What,
+052  then, is the reason of this? It is that people live as though they would live for ever: you never
+053  remember your human frailty; you never notice how much of your time has already gone by: you spend
+054  it as though you had an abundant and overflowing store of it, though all the while that day which
+055  you devote to some man or to some thing is perhaps your last. You fear everything, like mortals as
+056  you are, and yet you desire everything as if you were immortals. You will hear many men say, “After
+057  my fiftieth year I will give myself up to leisure: my sixtieth shall be my last year of public
+058  office”: and what guarantee have you that your life will last any longer? who will let all this go
+059  on just as you have arranged it? are you not ashamed to reserve only the leavings of your life for
+060  yourself, and appoint for the enjoyment of your own right mind only that time which you cannot
+061  devote to any business? How late it is to begin life just when we have to be leaving it! What a
+062  foolish forgetfulness of our mortality, to put off wholesome counsels until our fiftieth or sixtieth
+063  year, and to choose that our lives shall begin at a point which few of us ever reach.

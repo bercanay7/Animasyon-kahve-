@@ -1,0 +1,309 @@
+001  ========================================================================
+002  Icerik: Ozgun dil metinleri (Latince); Dio icin Yunanca alinamadi
+003  Kaynaklar: Perseus (Fisher 1906 Tacitus); LacusCurtius (Suetonius, Loeb metni); The Latin Library (Seneca diyaloglari); Perseus (Seneca mektuplari, Gummere Loeb Latincesi)
+004  Kamu_mali_dayanagi: Antik metinler; kullanilan elestirel baskilar 1906-1914 ya da The Latin Library kamu mali metinleri
+005  Not: ★ = gorevlendirmede isaretli anahtar cumleler. Latin Library metninde u/v ve i/j yazimi kaynaktaki gibidir.
+006  ========================================================================
+007
+008
+009  ############################################################
+010  # TACITUS, ANNALES - Latince (C. D. Fisher, Oxford: Clarendon, 1906; Perseus
+011  phi1351.phi005.perseus-lat2)
+012  ############################################################
+013  URL:
+014  https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1351/phi005/phi1351.phi005.perseus-lat2.xml
+015  Kamu mali: antik metin; 1906 Oxford baskisi. Perseus kodlamasi CC BY-SA 4.0.
+016
+017  [XIII.42 (Suillius: "ter milies sestertium" = 300 milyon sestersius, "intra quadriennium")] Variis
+018  deinde casibus iactatus et multorum odia meritus reus haud tamen sine invidia Senecae damnatur. is
+019  fuit P. Suillius, imperitante Claudio terribilis ac venalis et mutatione temporum non quantum
+020  inimici cuperent demissus quique se nocentem videri quam supplicem mallet. eius opprimendi gratia
+021  repetitum credebatur senatus consultum poenaque Cinciae legis adversum eos qui pretio causas
+022  oravissent. nec Suillius questu aut exprobratione abstinebat, praeter ferociam animi extrema senecta
+023  liber et Senecam increpans infensum amicis Claudii, sub quo iustissimum exilium pertulisset. simul
+024  studiis inertibus et iuvenum imperitiae suetum livere iis qui vividam et incorruptam eloquentiam
+025  tuendis civibus exercerent. se quaestorem Germanici, illum domus eius adulterum fuisse. an gravius
+026  aestimandum sponte litigatoris praemium honestae operae adsequi quam corrumpere cubicula principum
+027  feminarum? qua sapientia, quibus philosophorum praeceptis intra quadriennium regiae amicitiae ter
+028  milies sestertium paravisset? Romae testamenta et orbos velut indagine eius capi, Italiam et
+029  provincias immenso faenore hauriri: at sibi labore quaesitam et modicam pecuniam esse. crimen,
+030  periculum, omnia potius toleraturum, quam veterem ac domi partam dignationem subitae felicitati
+031  submitteret.
+032
+033  [XV.60] Proximam necem Plautii Laterani consulis designati Nero adiungit, adeo propere ut non
+034  complecti liberos, non illud breve mortis arbitrium permitteret. raptus in locum servilibus poenis
+035  sepositum manu Statii tribuni trucidatur, plenus constantis silentii nec tribuno obiciens eandem
+036  conscientiam. Sequitur caedes Annaei Senecae, laetissima principi, non quia coniurationis manifestum
+037  compererat, sed ut ferro grassaretur, quando venenum non processerat. solus quippe Natalis et
+038  hactenus prompsit missum se ad aegrotum Senecam uti viseret conquerereturque cur Pisonem aditu
+039  arceret: melius fore si amicitiam familiari congressu exercuissent; et respondisse Senecam sermones
+040  mutuos et crebra conloquia neutri conducere; ceterum salutem suam incolumitate Pisonis inniti. haec
+041  ferre Gavius Silvanus tribunus praetoriae cohortis et an dicta Natalis suaque responsa nosceret
+042  percontari Senecam iubetur. is forte an prudens ad eum diem ex Campania remeaverat quartumque apud
+043  lapidem suburbano rure substiterat. illo propinqua vespera tribunus venit et villam globis militum
+044  saepsit; tum ipsi cum Pompeia Paulina uxore et amicis duobus epulanti mandata imperatoris edidit.
+045
+046  [XV.61] Seneca missum ad se Natalem conquestumque nomine Pisonis quod a visendo eo prohiberetur,
+047  seque rationem valetudinis et amorem quietis excusavisse respondit. cur salutem privati hominis
+048  incolumitati suae anteferret causam non habuisse; nec sibi promptum in adulationes ingenium. idque
+049  nulli magis gnarum quam Neroni, qui saepius libertatem Senecae quam servitium expertus esset. ubi
+050  haec a tribuno relata sunt Poppaea et Tigellino coram, quod erat saevienti principi intimum
+051  consiliorum, interrogat an Seneca voluntariam mortem pararet. tum tribunus nulla pavoris signa,
+052  nihil triste in verbis eius aut vultu deprensum confirmavit. ergo regredi et indicere mortem
+053  iubetur. tradit Fabius Rusticus non eo quo venerat itinere reditum sed flexisse ad Faenium
+054  praefectum, et expositis Caesaris iussis an obtemperaret interrogavisse, monitumque ab eo ut
+055  exequeretur, fatali omnium ignavia. nam et Silvanus inter coniuratos erat augebatque scelera in
+056  quorum ultionem consenserat. voci tamen et aspectui pepercit intromisitque ad Senecam unum ex
+057  centurionibus qui necessitatem ultimam denuntiaret.
+058
+059  [XV.62 ★ "imaginem vitae suae relinquere"] Ille interritus poscit testamenti tabulas; ac denegante
+060  centurione conversus ad amicos, quando meritis eorum referre gratiam prohiberetur, quod unum iam et
+061  tamen pulcherrimum habeat, imaginem vitae suae relinquere testatur, cuius si memores essent, bonarum
+062  artium famam fructum constantis amicitiae laturos. simul lacrimas eorum modo sermone, modo intentior
+063  in modum coercentis ad firmitudinem revocat, rogitans ubi praecepta sapientiae, ubi tot per annos
+064  meditata ratio adversum imminentia? cui enim ignaram fuisse saevitiam Neronis? neque aliud superesse
+065  post matrem fratremque interfectos quam ut educatoris praeceptorisque necem adiceret.
+066
+067  [XV.63 ★ dikte edilen sozler] Vbi haec atque talia velut in commune disseruit, complectitur uxorem
+068  et paululum adversus praesentem fortitudinem mollitus rogat oratque temperaret dolori neu aeternum
+069  susciperet, sed in contemplatione vitae per virtutem actae desiderium mariti solaciis honestis
+070  toleraret. illa contra sibi quoque destinatam mortem adseverat manumque percussoris exposcit. tum
+071  Seneca gloriae eius non adversus, simul amore, ne sibi unice dilectam ad iniurias relinqueret, vitae
+072  inquit delenimenta monstraveram tibi, tu mortis decus mavis: non invidebo exemplo. sit huius tam
+073  fortis exitus constantia penes utrosque par, claritudinis plus in tuo fine. post quae eodem ictu
+074  brachia ferro exolvunt. Seneca, quoniam senile corpus et parco victu tenuatum lenta effugia sanguini
+075  praebebat, crurum quoque et poplitum venas abrumpit; saevisque cruciatibus defessus, ne dolore suo
+076  animum uxoris infringeret atque ipse visendo eius tormenta ad impatientiam delaberetur, suadet in
+077  aliud cubiculum abscedere. et novissimo quoque momento suppeditante eloquentia advocatis
+078  scriptoribus pleraque tradidit, quae in vulgus edita eius verbis invertere supersedeo.
+079
+080  [XV.64 ★ Paulina, "vulgus" cumlesi, solgunluk; Atina zehri] At Nero nullo in Paulinam proprio odio,
+081  ac ne glisceret invidia crudelitatis, iubet inhiberi mortem. hortantibus militibus servi libertique
+082  obligant brachia, premunt sanguinem, incertum an ignarae. nam ut est vulgus ad deteriora promptum,
+083  non defuere qui crederent, donec implacabilem Neronem timuerit, famam sociatae cum marito mortis
+084  petivisse, deinde oblata mitiore spe blandimentis vitae evictam; cui addidit paucos postea annos,
+085  laudabili in maritum memoria et ore ac membris in eum pallorem albentibus ut ostentui esset multum
+086  vitalis spiritus egestum. Seneca interim, durante tractu et lentitudine mortis, Statium Annaeum, diu
+087  sibi amicitiae fide et arte medicinae probatum, orat provisum pridem venenum quo damnati publico
+088  Atheniensium iudicio extinguerentur promeret; adlatumque hausit frustra, frigidus iam artus et cluso
+089  corpore adversum vim veneni. postremo stagnum calidae aquae introiit, respergens proximos servorum
+090  addita voce libare se liquorem illum Iovi liberatori. exim balneo inlatus et vapore eius exanimatus
+091  sine ullo funeris sollemni crematur. ita codicillis praescripserat, cum etiam tum praedives et
+092  praepotens supremis suis consuleret.
+093
+094  [XV.65 (Subrius Flavus plani)] Fama fuit Subrium Flavum cum centurionibus occulto consilio neque
+095  tamen ignorante Seneca destinavisse ut post occisum opera Pisonis Neronem Piso quoque interficeretur
+096  tradereturque imperium Senecae, quasi insontibus claritudine virtutum ad summum fastigium delecto.
+097  quin et verba Flavi vulgabantur, non referre dedecori si citharoedus demoveretur et tragoedus
+098  succederet, quia ut Nero cithara, ita Piso tragico ornatu canebat.
+099
+100  ############################################################
+101  # CASSIUS DIO 61.10, 62.25 - Yunanca: ALINAMADI
+102  ############################################################
+103  Perseus canonical-greekLit tlg0385.tlg001 yalniz 36-55. kitaplari iceriyor; LacusCurtiusta 61-62
+104  icin Yunanca sayfa yok (Gr/, L/ yollari 404). Anahtar kelime (Yunanca "kitrinos/kitreos trapezai"
+105  vb.) bu dosyada dogrulanmadi; Boissevain 1901 baskisi (archive.org) ya da Loeb vol. VIII
+106  taramasindan bakilmali.
+107
+108  ############################################################
+109  # SUETONIUS, NERO 7.1, 35.5, 52 - Latince (Loeb 1913/1914 metni, LacusCurtius)
+110  ############################################################
+111  URL: https://penelope.uchicago.edu/Thayer/L/Roman/Texts/Suetonius/12Caesars/Nero*.html ("Hic textus
+112  in dominio publico est")
+113
+114  [Nero.7.1] Tener adhuc necdum matura pueritia circensibus ludis Troiam constantissime
+115  favorabiliterque lusit. Undecimo aetatis anno a Claudio adoptatus est Annaeoque Senecae iam tunc
+116  senatori in disciplinam traditus. Ferunt Senecam proxima nocte visum sibi per quietem C. Caesari
+117  praecipere, et fidem somnio Nero brevi fecit prodita immanitate naturae quibus primum potuit
+118  experimentis. Namque Britannicum fratrem, quod se post adoptionem Ahenobarbum ex consuetudine
+119  salutasset, ut subditivum apud patrem arguere conatus est. Amitam autem Lepidam ream testimonio
+120  coram afflixit gratificans matri, a qua rea premebatur.
+121
+122  [Nero.35.5] Privignum Rufrium Crispinum Poppaea natum, impuberem adhuc, quia ferebatur ducatus et
+123  imperia ludere, mergendum mari, dum piscaretur, servis ipsius demandavit. Tuscum nutricis filium
+124  relegavit, quod in procuratione Aegypti balineis in adventum suum exstructis lavisset. Senecam
+125  praeceptorem ad necem compulit, quamvis saepe commeatum petenti bonisque cedenti persancte iurasset
+126  suspectum se frustra periturumque potius quam nociturum ei. Burro praefecto remedium ad fauces
+127  pollicitus toxicum misit. Libertos divites et senes, olim adoptionis mox dominationis suae fautores
+128  atque rectores, veneno partim cibis partim potionibus indito intercepit.
+129
+130  [Nero.52.1] Liberalis disciplinas omnis fere puer attigit. Sed a philosophia eum mater avertit
+131  monens imperaturo contrariam esse; a cognitione veterum oratorum Seneca praeceptor, quo diutius in
+132  admiratione sui detineret. Itaque ad poeticam pronus carmina libenter ac sine labore composuit nec,
+133  ut quidam putant, aliena pro suis edidit. Venere in manus meas pugillares libellique cum quibusdam
+134  notissimis versibus ipsius chirographo scriptis, ut facile appareret non tralatos aut dictante
+135  aliquo exceptos, sed plane quasi a cogitante atque generante exaratos; ita multa et deleta et
+136  inducta et superscripta inerant. Habuit et pingendi fingendique non mediocre studium.
+137
+138  ############################################################
+139  # SENECA, DE VITA BEATA 17 (tamami; ★ 17.1) - Latince (The Latin Library)
+140  ############################################################
+141  URL: https://www.thelatinlibrary.com/sen/sen.vita.shtml
+142
+143  [De vita beata XVII] 1. Si quis itaque ex istis qui philosophiam conlatrant quod solent dixerit:
+144  'quare ergo tu fortius loqueris quam uiuis? Quare et superiori uerba summittis et pecuniam
+145  necessarium tibi instrumentum existimas et damno moueris et lacrimas audita coniugis aut amici morte
+146  demittis et respicis famam et malignis sermonibus tangeris? 2. Quare cultius rus tibi est quam
+147  naturalis usus desiderat? Cur non ad praescriptum tuum cenas? Cur tibi nitidior supellex est? Cur
+148  apud te uinum aetate tua uetustius bibitur? Cur aurum disponitur? Cur arbores nihil praeter umbram
+149  daturae conseruntur? Quare uxor tua locupletis domus censum auribus gerit? Quare paedagogium
+150  pretiosa ueste succingitur? Quare ars est apud te ministrare nec temere et ut libet conlocatur
+151  argentum sed perite struitur et est aliquis scindendi obsonii magister?' Adice si uis: 'cur trans
+152  mare possides? Cur plura quam nosti? <Cur> turpiter aut tam neglegens es ut non noueris pauculos
+153  seruos aut tam luxuriosus ut plures habeas quam quorum notitiae memoria sufficiat?' 3. Adiuuabo
+154  postmodo conuicia et plura mihi quam putas obiciam, nunc hoc respondeo tibi: non sum sapiens et, ut
+155  maliuolentiam tuam pascam, nec ero. Exige itaque a me, non ut optimis par sim, sed ut malis melior:
+156  hoc mihi satis est, cotidie aliquid ex uitiis meis demere et errores meos obiurgare. 4. Non perueni
+157  ad sanitatem, ne perueniam quidem; delenimenta magis quam remedia podagrae meae compono, contentus
+158  si rarius accedit et si minus uerminatur: uestris quidem pedibus comparatus, debiles, cursor sum.
+159  Haec non pro me loquor — ego enim in alto uitiorum omnium sum — sed pro illo cui aliquid acti est.
+160
+161  [De vita beata XVIII] 1. 'Aliter' inquis 'loqueris, aliter uiuis.' Hoc, malignissima capita et
+162  optimo cuique inimicissima, Platoni obiectum est, obiectum Epicuro, obiectum Zenoni; omnes enim isti
+163  dicebant non quemadmodum ipsi uiuerent, sed quemadmodum esset <et> ipsis uiuendum. De uirtute, non
+164  de me loquor, et cum uitiis conuicium facio, in primis meis facio: cum potuero, uiuam quomodo
+165  oportet. 2. Nec malignitas me ista multo ueneno tincta deterrebit ab optimis; ne uirus quidem istud
+166  quo alios spargitis, quo uos necatis, me inpediet quominus perseuerem laudare uitam non quam ago sed
+167  quam agendam scio, quominus uirtutem adorem et ex interuallo ingenti reptabundus sequar. 3.
+168  Expectabo scilicet ut quicquam maliuolentiae inuiolatum sit, cui sacer nec Rutilius fuit nec Cato?
+169  Curet aliquis an istis nimis diues uideatur quibus Demetrius Cynicus parum pauper est? Virum
+170  acerrimum et contra omnia naturae desideria pugnantem, hoc pauperiorem quam ceteros Cynicos quod,
+171  cum sibi interdixerit habere, interdixit et poscere, negant satis egere. Vides enim: non uirtutis
+172  scientiam sed egestatis professus est.
+173
+174  ############################################################
+175  # SENECA, DE BREVITATE VITAE 1 (tamami; ★ 1.3-1.4) - Latince (The Latin Library)
+176  ############################################################
+177  URL: https://www.thelatinlibrary.com/sen/sen.brevita.shtml
+178
+179  [De brevitate vitae I] 1 Maior pars mortalium, Pauline, de naturae malignitate conqueritur, quod in
+180  exiguum aeui gignimur, quod haec tam uelociter, tam rapide dati nobis temporis spatia decurrant,
+181  adeo ut exceptis admodum paucis ceteros in ipso uitae apparatu uita destituat. Nec huic publico, ut
+182  opinantur, malo turba tantum et imprudens uulgus ingemuit; clarorum quoque uirorum hic affectus
+183  querellas euocauit. 2 Inde illa maximi medicorum exclamatio est: "uitam breuem esse, longam artem".
+184  Inde Aristotelis cum rerum natura exigentis minime conueniens sapienti uiro lis: "aetatis illam
+185  animalibus tantum indulsisse, ut quina aut dena saecula educerent, homini in tam multa ac magna
+186  genito tanto citeriorem terminum stare." 3 Non exiguum temporis habemus, sed multum perdidimus.
+187  Satis longa uita et in maximarum rerum consummationem large data est, si tota bene collocaretur; sed
+188  ubi per luxum ac neglegentiam diffluit, ubi nulli bonae rei impenditur, ultima demum necessitate
+189  cogente, quam ire non intelleximus transisse sentimus. 4 Ita est: non accipimus breuem uitam sed
+190  fecimus, nec inopes eius sed prodigi sumus. Sicut amplae et regiae opes, ubi ad malum dominum
+191  peruenerunt, momento dissipantur, at quamuis modicae, si bono custodi traditae sunt, usu crescunt:
+192  ita aetas nostra bene disponenti multum patet.
+193
+194  ############################################################
+195  # SENECA, DE CLEMENTIA I.1.1-4 - Latince (The Latin Library)
+196  ############################################################
+197  URL: https://www.thelatinlibrary.com/sen/sen.clem.shtml
+198
+199  [De clementia I.1] 1. Scribere de clementia, Nero Caesar, institui, ut quodam modo speculi vice
+200  fungerer et te tibi ostenderem perventurum ad voluptatem maximam omnium. Quamvis enim recte factorum
+201  verus fructus sit fecisse nec ullum virtutum pretium dignum illis extra ipsas sit, iuvat inspicere
+202  et circumire bonam conscientiam, tum immittere oculos in hanc immensam multitudinem discordem,
+203  seditiosam, impotentem, in perniciem alienam suamque pariter exsultaturam, si hoc iugum fregerit, et
+204  ita loqui secum: 2. 'Egone ex omnibus mortalibus placui electusque sum, qui in terris deorum vice
+205  fungerer? Ego vitae necisque gentibus arbiter; qualem quisque sortem statumque habeat, in mea manu
+206  positum est; quid cuique mortalium Fortuna datum velit, meo ore pronuntiat; ex nostro responso
+207  laetitiae causas populi urbesque concipiunt; nulla pars usquam nisi volente propitioque me floret;
+208  haec tot milia gladiorum, quae pax mea comprimit, ad nutum meum stringentur; quas nationes funditus
+209  excidi, quas transportari, quibus libertatem dari, quibus eripi, quos reges mancipia fieri quorumque
+210  capiti regium circumdari decus oporteat, quae ruant urbes, quae oriantur, mea iuris dictio est. 3.
+211  In hac tanta facultate rerum non ira me ad iniqua supplicia compulit, non iuvenilis impetus, non
+212  temeritas hominum et contumacia, quae saepe tranquillissimis quoque pectoribus patientiam extorsit,
+213  non ipsa ostentandae per terrores potentiae dira, sed frequens magnis imperiis gloria. Conditum,
+214  immo constrictum apud me ferrum est, summa parsimonia etiam vilissimi sanguinis; nemo non, cui alia
+215  desunt, hominis nomine apud me gratiosus est. 4. Severitatem abditam, at clementiam in procinctu
+216  habeo; sic me custodio, tamquam legibus, quas ex situ ac tenebris in lucem evocavi, rationem
+217  redditurus sim. Alterius aetate prima motus sum, alterius ultima; alium dignitati donavi, alium
+218  humilitati; quotiens nullam inveneram misericordiae causam, mihi peperci. Hodie dis immortalibus, si
+219  a me rationem repetant, adnumerare genus humanum paratus sum.'
+220
+221  ############################################################
+222  # SENECA, EPISTULAE MORALES - Latince (R. M. Gummere, Loeb 1917-1925 metni; Perseus
+223  phi1017.phi015.perseus-lat2)
+224  ############################################################
+225  URL:
+226  https://raw.githubusercontent.com/PerseusDL/canonical-latinLit/master/data/phi1017/phi015/phi1017.phi015.perseus-lat2.xml
+227  Not: The Latin Library sayfasinda (seneca.ep17-18) satir sonlarinda bitisik kelimeler vardi
+228  ("quidemsubrepentem"); bu yuzden Perseus kullanildi.
+229
+230  [Ep. 1] tamami; ★ 1.1 "vindica te tibi"
+231  [1.1] Ita fac, mi Lucili; vindica te tibi, et tempus, quod adhuc aut auferebatur aut subripiebatur
+232  aut excidebat, collige et serva. Persuade tibi hoc sic esse, ut scribo: quaedam tempora eripiuntur
+233  nobis, quaedam subducuntur, quaedam effluunt. Turpissima tamen est iactura, quae per neglegentiam
+234  fit. Et si volueris attendere, maxima pars vitae elabitur male agentibus, magna nihil agentibus,
+235  tota vita aliud agentibus.
+236  [1.2] Quem mihi dabis, qui aliquod pretium tempori ponat, qui diem aestimet, qui intellegat se
+237  cotidie mori? In hoc enim fallimur, quod mortem prospicimus; magna pars eius iam praeterit. Quicquid
+238  aetatis retro est, mors tenet. Fac ergo, mi Lucili, quod facere te scribis, omnes horas conplectere.
+239  Sic fiet, ut minus ex crastino pendeas, si hodierno manum inieceris. Dum differtur, vita
+240  transcurrit.
+241  [1.3] Omnia, Lucili, aliena sunt, tempus tantum nostrum est. In huius rei unius fugacis ac lubricae
+242  possessionem natura nos misit, ex qua expellit quicumque vult. Et tanta stultitia mortalium est, ut
+243  quae minima et vilissima sunt, certe reparabilia, imputari sibi, cum impetravere, patiantur; nemo se
+244  iudicet quicquam debere, qui tempus accepit, cum interim hoc unum est, quod ne gratus quidem potest
+245  reddere.
+246  [1.4] Interrogabis fortasse, quid ego faciam, qui tibi ista praecipio. Fatebor ingenue: quod apud
+247  luxuriosum sed diligentem evenit, ratio mihi constat inpensae. Non possum me dicere nihil perdere,
+248  sed quid perdam et quare et quemadmodum, dicam; causas paupertatis meae reddam, sed evenit mihi,
+249  quod plerisque non suo vitio ad inopiam redactis: omnes ignoscunt, nemo succurrit.
+250  [1.5] Quid ergo est? Non puto pauperem, cui quantulumcumque superest, sat est. Tu tamen malo serves
+251  tua, et bono tempore incipies. Nam ut visum est maioribus nostris, sera parsimonia in fundo est. Non
+252  enim tantum minimum in imo, sed pessimum remanet. Vale.
+253
+254  [Ep. 13] "cicuta"
+255  [13.14] Expavescimus dubia pro certis. Non servamus modum rerum. Statim in timorem vertit scrupulus.
+256  Pudet me et triste tecum loqui, et tam lenibus te remediis focillare. Alius dicat: Fortasse non
+257  veniet. Tu dic: Quid porro, si veniet? Videbimus uter vincat. Fortasse pro me venit, et mors ista
+258  vitam honestabit. Cicuta magnum Socratem fecit. Catoni gladium adsertorem libertatis extorque;
+259  magnam partem detraxeris gloriae.
+260
+261  [Ep. 24]
+262  [24.4] Damnationem suam Rutilius sic tulit, tamquam nihil illi molestum aliud esset quam quod male
+263  iudicaretur. Exilium Metellus fortiter tulit, Rutilius etiam libenter; alter, ut rediret, rei
+264  publicae praestitit, alter reditum suum Sullae negavit, cui nihil tunc negabatur. In carcere
+265  Socrates disputavit et exire, cum essent qui promitterent fugam, noluit remansitque, ut duarum rerum
+266  gravissimarum hominibus metum demeret, mortis et carceris.
+267
+268  [Ep. 67] "venenum"
+269  [67.7] Quis tamen umquam hoc sibi optavit? Quaedam vota aperta et professa sunt, cum particulatim
+270  fiunt, quaedam latent, cum uno voto multa conprensa sunt. Tamquam opto mihi vitam honestam. Vita
+271  autem honesta actionibus variis constat; in hac est Reguli arca, Catonis scissum manu sua vulnus,
+272  Rutili exilium, calix venenatus, qui Socraten transtulit e carcere in caelum. Ita cum optavi mihi
+273  vitam honestam, et haec optavi, sine quibus interdum honesta non potest esse.
+274
+275  [Ep. 104] ★ 104.2
+276  [104.1] In Nomentanum meum fugi, quid putas? Urbem? Immo febrem et quidem subrepentem. Iam manum
+277  mihi iniecerat. Medicus initia esse dicebat motis venis et incertis et naturalem turbantibus modum.
+278  Protinus itaque parari vehiculum iussi; Paulina mea retinente exire perseveravi; illud mihi ore erat
+279  domini mei Gallionis, qui cum in Achaia febrem habere coepisset, protinus navem ascendit clamitans
+280  non corporis esse, sed loci morbum.
+281  [104.2] Hoc ego Paulinae meae dixi, quae mihi valitudinem meam commendat. Nam cum sciam spiritum
+282  illius in meo verti, incipio, ut illi consulam, mihi consulere. Et cum me fortiorem senectus ad
+283  multa reddiderit, hoc beneficium aetatis amitto, venit enim mihi in mentem, in hoc sene et
+284  adulescentem esse, cui parcitur. Itaque quoniam ego ab illa non impetro, ut me fortius amet, a me
+285  impetrat illa, ut me diligentius amem.
+286  [104.3] Indulgendum est enim honestis adfectibus; et interdum, etiam si premunt causae, spiritus in
+287  honorem suorum vel cum tormento revocandus et in ipso ore retinendus est, cum bono viro vivendum sit
+288  non quamdiu iuvat sed quamdiu oportet. Ille, qui non uxorem, non amicum tanti putat, ut diutius in
+289  vita commoretur, qui perseverabit mori, delicatus est. Hoc quoque imperet sibi animus, ubi utilitas
+290  suorum exigit, nec tantum, si vult mori, sed si coepit, intermittat et suis se commodet.
+291  [104.4] Ingentis animi est aliena causa ad vitam reverti, quod magni viri saepe fecerunt. Sed hoc
+292  quoque summae humanitatis existimo, senectutem suam, cuius maximus fructus est securior sui tutela
+293  et vitae usus animosior, attentius custodire, si scias alicui tuorum esse dulce, utile, optabile.
+294  [104.5] Habet praeterea in se non mediocre ista res gaudium et mercedem; quid enim iucundius quam
+295  uxori tam carum esse, ut propter hoc tibi carior fias? Potest itaque Paulina mea non tantum suum
+296  mihi timorem inputare, sed etiam meum.
+297
+298  [Ep. 104]
+299  [104.27] Si tamen exemplum desideratis, accipite Socraten, perpessicium senem, per omnia aspera
+300  iactatum, invictum tamen et paupertate, quam graviorem illi domestica onera faciebant, et laboribus,
+301  quos militares quoque pertulit. Quibus ille domi exercitus est, sive uxorem eius reminiscimur
+302  moribus feram, lingua petulantem, sive liberos indociles et matri quam patri similiores. Si vere
+303  reputes, aut in bello fuit aut in tyrannide aut in libertate bellis ac tyrannis saeviore.
+304  [104.28] Viginti et septem annis pugnatum est; post finita arma triginta tyrannis noxae dedita est
+305  civitas, ex quibus plerique inimici erant. Novissima damnatio est sub gravissimis nominibus impleta:
+306  obiecta est et religionum violatio et iuventutis corruptela, quam inmittere in deos, in patres, in
+307  rem publicam dictus est. Post haec carcer et venenum. Haec usque eo animum Socratis non moverant, ut
+308  ne vultum quidem moverent. O illam mirabilem laudem et singularem! Usque ad extremum nec hilariorem
+309  quisquam nec tristiorem Socraten vidit. Aequalis fuit in tanta inaequalitate fortunae.
