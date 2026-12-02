@@ -29,9 +29,9 @@ function kapakLeg(ctx) { // kölenin bacağı (tur 3): diz kadrajın altında, i
   const pts = smoothLimbPts([ank, lerp2(ank, kn, .3), lerp2(ank, kn, .7), kn], [[34, 36], [44, 48], [52, 54], [60, 60]]);
   ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .75); ctx.fillStyle = SK.clayD; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = SK.ink; ctx.stroke();
   // ayak: topuk bilekte, parmaklar sola (köle sola bakar), taban aşağı; hafif sarkık
-  ctx.translate(ank[0] + 10, ank[1] + 6); ctx.rotate(.18); ctx.scale(-30, 30);
-  ctx.beginPath(); spline(ctx, FOOT); ctx.fill(); ctx.lineWidth = 4 / 30; ctx.stroke();
-  ctx.beginPath(); for (const x of [10.0, 8.7, 7.4, 6.1]) { ctx.moveTo(x, 3.0); ctx.lineTo(x + .4, 2.0); } ctx.lineWidth = 2.6 / 30; ctx.stroke(); // parmak çizgileri
+  ctx.translate(ank[0] + 6, ank[1] + 10); ctx.rotate(-.8); ctx.scale(-26, 26); // parmaklar aşağı-sola: bilekte belirgin kırılım (bacak + ayak tek kütük okunmasın)
+  ctx.beginPath(); spline(ctx, FOOT); ctx.fill(); ctx.lineWidth = 4 / 26; ctx.stroke();
+  ctx.beginPath(); for (const x of [10.0, 8.7, 7.4, 6.1]) { ctx.moveTo(x, 3.0); ctx.lineTo(x + .4, 2.0); } ctx.lineWidth = 2.6 / 26; ctx.stroke(); // parmak çizgileri
   ctx.beginPath(); ctx.arc(0, -.2, .8, PI * .15, PI * 1.05); ctx.stroke(); // bilek kemiği
   ctx.restore();
   ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(ank[0] + 170, ank[1] + 18); ctx.quadraticCurveTo(lerp(ank[0], kn[0], .5), lerp(ank[1], kn[1], .5) - 28, kn[0] - 160, kn[1] - 40); ctx.stroke(); // incik kemiği hattı
@@ -46,7 +46,7 @@ function kapakA(ctx) {
   // köle: baş + omuz yakın plan, sola (yazıya) bakar; yüz tek odak (ışık yüzün önünde, başın arkasında değil)
   const s = 30, P = kPose(0, true);
   const f = { x: 1560, y: 1550, s, dir: -1, sty: STY_EPK, lk: { ...LK_KOLE, jaw: false }, seed: 7, idle: 0, still: true, noFarArm: true, faceW: 2.6,
-    p: { torso: .06, neck: .04, head: -.02, hipN: 1.5, knN: 1.5, hipF: 1.5, knF: 1.5, handN: 'flat', smile: .55, mouthW: 2, blink: 0, brow: -.05 },
+    p: { torso: .06, neck: .04, head: -.02, hipN: 1.5, knN: 1.5, hipF: 1.5, knF: 1.5, handN: 'flat', smile: .55, mouthW: 1.7, blink: 0, brow: -.05 },
     ik: { hN: [1520, 1570] } };
   const { J, M } = joints(ctx, f), hp = headPt(ctx, J, M, [4, -5]);
   shadedFigure(ctx, f, { tint: 'rgba(60,30,18,.22)', light: { x: hp[0] - 60, y: hp[1] + 20, r: 300, c: 'rgba(255,222,176,A)', a: .9 } });
@@ -85,14 +85,15 @@ function kapakB(ctx) {
   const g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(120,66,40,.88)'); g.addColorStop(.4, 'rgba(120,70,44,.5)'); g.addColorStop(1, 'rgba(110,62,40,.18)');
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // kırık çizgisi: ostrakonun sol kenarından çıkar, bacağın (inciğin) üstünden geçerek sahneyi böler ("kırık" vaadi görüntüde)
-  const sh = lerp2(ank, kn, .45), start = [1000, 560], r = rng(9), pts = [start];
-  const end = [sh[0] - 260, sh[1] + 160];
-  for (let i = 1; i <= 9; i++) { const u = i / 9, q = lerp2(start, end, u); pts.push([q[0] + (r() - .5) * 34, q[1] + (r() - .5) * 26]); }
+  const sh = lerp2(ank, kn, .55), start = [1090, 470], r = rng(9), pts = [start];
+  const end = [sh[0] - 150, KD.fl - 10];
+  const jag = (a, b, n) => { for (let i = 1; i <= n; i++) { const q = lerp2(a, b, i / n); pts.push(i === n ? b : [q[0] + (r() - .5) * 30, q[1] + (r() - .5) * 22]); } };
+  jag(start, sh, 6); jag(sh, end, 4); // kırık kesin olarak inciğin üstünden geçer
   ctx.save(); ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
   ctx.strokeStyle = 'rgba(240,215,180,.75)'; ctx.lineWidth = 9; ctx.beginPath(); poly(ctx, pts.map(([x, y]) => [x + 3, y + 3]), false); ctx.stroke();
   ctx.strokeStyle = '#2A140A'; ctx.lineWidth = 6; ctx.beginPath(); poly(ctx, pts, false); ctx.stroke();
   ctx.restore();
-  ostrakon(ctx, 1370, 600, -.12);
+  ostrakon(ctx, 1480, 470, -.12);
   rozetFlat(ctx, '120,70,46');
   window.KAPAK_B_KIRIK = { ank, kn, sh };
 }
