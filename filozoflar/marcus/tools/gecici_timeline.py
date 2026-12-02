@@ -4,8 +4,8 @@ import json, os, re, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.path.join(ROOT, 'senaryo.json')))['segments']
 def norm(w):
-    w = w.lower().replace('ı', 'i').replace("'", '').replace('’', '')
-    w = unicodedata.normalize('NFKD', w); return re.sub(r'[^a-z0-9]', '', ''.join(c for c in w if not unicodedata.combining(c)))
+    w = w.replace('I', 'ı').replace('İ', 'i').lower().replace('â', 'a').replace('î', 'i').replace('û', 'u')
+    return re.sub(r'[^\wçğıöşü]', '', w)
 t, cues, words, sec, prev = 0.5, {}, [], -1, None
 for s in S:
     if prev is not None and s['bolum'] != prev: sec += 1; t += 1.2

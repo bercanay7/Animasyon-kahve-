@@ -1,0 +1,1834 @@
+{
+ "P001": {
+  "at": "A01-0.3",
+  "set": "CADIR",
+  "olcek": "orta",
+  "ne": "İlk kare (kapı C1): çadırda Marcus küçük masada papirüse yazıyor; kandil tek sıcak odak; kapı aralığında ırmak",
+  "eylem": [
+   {
+    "at": "A01@Kandil",
+    "ne": "kandil parlar"
+   },
+   {
+    "at": "A01@yazıyor",
+    "ne": "kalem iner, satır başlar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kollar bükük; kandil başın önünde (hale değil)",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P002": {
+  "at": "A02",
+  "set": "DEFTER",
+  "olcek": "yakın",
+  "ne": "Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır",
+  "eylem": [
+   {
+    "at": "A02@Sakın",
+    "ne": "ikinci satır başlar"
+   },
+   {
+    "at": "A02@Sezarlaşma",
+    "ne": "kalem durur (0,45 sn)"
+   },
+   {
+    "at": "A02@boyaya",
+    "ne": "üçüncü satır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P003": {
+  "at": "A03",
+  "set": "CADIR",
+  "olcek": "geniş",
+  "ne": "Çadır, geri çekilmiş (kapı C2): Marcus başını kaldırır; kapı kanatları rüzgârla şişer",
+  "eylem": [
+   {
+    "at": "A03@Marcus",
+    "ne": "baş kalkar"
+   },
+   {
+    "at": "A03@ihanet",
+    "ne": "kapı kanatları şişer, alev eğilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P004": {
+  "at": "A03@mektuplarını-0.3",
+  "set": "MANGAL",
+  "olcek": "ayrıntı",
+  "ne": "Mangal (kapı E): mühürlü demet korların üstünde",
+  "eylem": [
+   {
+    "at": "A03@okumadan",
+    "ne": "duman yükselir"
+   },
+   {
+    "at": "A03@yok",
+    "ne": "alev tutuşur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kitap yakma okunmasın; el yok",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P005": {
+  "at": "A04",
+  "set": "MANGAL",
+  "olcek": "yakın",
+  "ne": "Alev demeti sarar; mühürler (kırmızı balmumu yok: koyu kordon düğümleri) kararır",
+  "eylem": [
+   {
+    "at": "A04@Adlarını",
+    "ne": "kordon düğümü alevde kararır, açılmaz"
+   },
+   {
+    "at": "A04@istemeyecek",
+    "ne": "kamera alevden yukarı kalkar, duman"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Mühür kan damlası gibi okunmasın: kırmızı yok",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P006": {
+  "at": "A05",
+  "set": "DEFTER",
+  "olcek": "ayrıntı",
+  "ne": "Defterin kenarı, kandil; papirüs yavaşça sarılır",
+  "eylem": [
+   {
+    "at": "A05@defterine",
+    "ne": "kalem bırakılır"
+   },
+   {
+    "at": "A05@okuyan",
+    "ne": "papirüs sarılır, kandil kısılır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P007": {
+  "at": "A06",
+  "set": "YOLCULUK",
+  "olcek": "orta",
+  "ne": "Bugün: masada açık bir kitap (sayfa başında ΤΑ ΕΙΣ ΕΑΥΤΟΝ), bir okurun eli sayfayı çevirir (koyu siluet, yüz kadraj dışı)",
+  "eylem": [
+   {
+    "at": "A06@Kendime",
+    "ne": "sayfa çevrilir"
+   },
+   {
+    "at": "A06@nasıl",
+    "ne": "kamera sayfadan kalkar, sayfadaki Yunanca satırlar papirüs çizgisine döner"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Telifli kapak ve çeviri metni yok",
+  "bolum": "A",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P008": {
+  "at": "B01",
+  "set": "ROMA",
+  "olcek": "geniş",
+  "ne": "Roma, Caelius tepesinde bir ev (fresk duvar panosu): avlu, sütunlar; içeride bir oda",
+  "eylem": [
+   {
+    "at": "B01@çocuk",
+    "ne": "kamera odaya girer"
+   },
+   {
+    "at": "B01@pelerini",
+    "ne": "çocuk kaba pelerini omzuna alır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "künye: Historia Augusta, Marcus 2.6",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P009": {
+  "at": "B01@yerde",
+  "set": "ROMA",
+  "olcek": "orta",
+  "ne": "Oda: on bir yaşında çocuk yerde, pelerine sarılı, yatar; yanında rulolar",
+  "eylem": [
+   {
+    "at": "B01@yatıyor",
+    "ne": "çocuk yere uzanır, pelerini çeker"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Yerde yatan figür ölü okunmasın: başı kalkık, gözü açık, rulo elinde",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P010": {
+  "at": "B02",
+  "set": "ROMA",
+  "olcek": "yakın",
+  "ne": "Anne kapıda (sıcak tenli kadın figürü), elinde post",
+  "eylem": [
+   {
+    "at": "B02@yalvarınca",
+    "ne": "anne eğilir"
+   },
+   {
+    "at": "B02@post",
+    "ne": "küçük yatağa post serilir, çocuk oturur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Figürler değmez",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P011": {
+  "at": "B03",
+  "set": "ROMA",
+  "olcek": "orta",
+  "ne": "Yıllar sonra: genç adam Marcus (ince sakal), yaşlı hoca (adsız) kitaplığından bir rulo uzatır",
+  "eylem": [
+   {
+    "at": "B03@armağan",
+    "ne": "rulo el değiştirir (iki el rulonun iki ucunda; eller değmez)"
+   },
+   {
+    "at": "B03@Epiktetos",
+    "ne": "rulo açılır: Yunanca satırlar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Uzatılan kol bükük, öne düz uzanmaz",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P012": {
+  "at": "B04",
+  "set": "DEFTER",
+  "olcek": "ayrıntı",
+  "ne": "Defterin ilk sayfası: kısa satırlar alt alta (teşekkür listesi), kandil",
+  "eylem": [
+   {
+    "at": "B04@unutmuyor",
+    "ne": "kalem bir satırı bitirir"
+   },
+   {
+    "at": "B04@listesi",
+    "ne": "kamera satırlar boyunca aşağı kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P013": {
+  "at": "B05",
+  "set": "ROMA",
+  "olcek": "geniş",
+  "ne": "Saray: imparatorun (adsız, sakallı yaşlı) önünde genç Marcus; arkada fresk duvar",
+  "eylem": [
+   {
+    "at": "B05@varisleri",
+    "ne": "imparator başını Marcus'a çevirir"
+   },
+   {
+    "at": "B05@korkuyor",
+    "ne": "Marcus bir adım geri çekilir, başını eğer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: HA, Marcus 5.3–6",
+  "hassasiyet": "Taç koyma ve kutsama jesti yok",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P014": {
+  "at": "B06",
+  "set": "ROMA",
+  "olcek": "orta",
+  "ne": "161: tahtta Marcus (sakal dolgun); yerde hâlâ kaba pelerin katlı duruyor",
+  "eylem": [
+   {
+    "at": "B06@161",
+    "ne": "defne tacı kendi elinde, başına koyar"
+   },
+   {
+    "at": "B06@çocuk",
+    "ne": "kamera yerde katlı pelerine iner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Defne + kol: kol bükük, düz uzanmaz (selam)",
+  "bolum": "B",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P015": {
+  "at": "C01",
+  "set": "ROMA",
+  "olcek": "yakın",
+  "ne": "Saray terasında Marcus (profil, yakın), elinde rulo; arkada kent",
+  "eylem": [
+   {
+    "at": "C01@felsefe",
+    "ne": "rüzgâr ruloyu elinden kaydırır, Marcus kente döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P016": {
+  "at": "C02",
+  "set": "ROMA",
+  "olcek": "orta",
+  "ne": "Roma sokağı uzaktan (fresk panosu): kapılar kapalı, araba örtülü yükle yavaşça geçer",
+  "eylem": [
+   {
+    "at": "C02@salgın",
+    "ne": "kapılar birer birer kapanır"
+   },
+   {
+    "at": "C02@arabalarla",
+    "ne": "örtülü araba geçer (yük örtülü, beden görünmez)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: HA, Marcus 13.3",
+  "hassasiyet": "Ceset görünmez; örtüler düz, kefen biçimi yok; kalabalık değmez",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P017": {
+  "at": "C03",
+  "set": "ORDUGAH",
+  "olcek": "geniş",
+  "ne": "Tuna panosu: karşı kıyıdan küçük siluetler sallarla geçer",
+  "eylem": [
+   {
+    "at": "C03@kuzeyden",
+    "ne": "sallar suya iner"
+   },
+   {
+    "at": "C03@geçiyor",
+    "ne": "sallar ırmağın ortasında"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Silah kalkık değil",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P018": {
+  "at": "C04",
+  "set": "ROMA",
+  "olcek": "orta",
+  "ne": "Meydan: masalarda saray eşyaları (vazo, kandil, süs kutusu), alıcılar sırasız; Marcus kenarda",
+  "eylem": [
+   {
+    "at": "C04@vergi",
+    "ne": "hazine sandığı açılır, boş"
+   },
+   {
+    "at": "C04@süslerini",
+    "ne": "bir alıcı bir kolyeyi kaldırır"
+   },
+   {
+    "at": "C04@satışa",
+    "ne": "Marcus başını çevirir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: HA, Marcus 17.4",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P019": {
+  "at": "C05",
+  "set": "ORDUGAH",
+  "olcek": "geniş",
+  "ne": "Ordugâh panosu (kapı R): kamera panodan ırmağa iter",
+  "eylem": [
+   {
+    "at": "C05@Tuna",
+    "ne": "kamera iter"
+   },
+   {
+    "at": "C05@ordugâhlarda",
+    "ne": "vexillum dalgalanır, duman"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Vexillum: haç okunmasın",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P020": {
+  "at": "C06",
+  "set": "DIO",
+  "olcek": "orta",
+  "ne": "Okuyucu ekimi: bir kuşak sonra Dio masasında yazar (kandil, rulolar)",
+  "eylem": [
+   {
+    "at": "C06@Dio",
+    "ne": "Dio kalemi kaldırır"
+   },
+   {
+    "at": "C06@zayıf",
+    "ne": "geçiş: rulodan çadıra"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio, Roma Tarihi 72.6",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P021": {
+  "at": "C06@soğuğa",
+  "set": "CADIR",
+  "olcek": "yakın",
+  "ne": "Çadırda Marcus pelerine sarınmış; masada az ekmek; kandil",
+  "eylem": [
+   {
+    "at": "C06@yiyor",
+    "ne": "ekmekten küçük bir parça koparır"
+   },
+   {
+    "at": "C06@geceleri",
+    "ne": "kapı aralığında gece mavisi koyulaşır (zemin açık kalır)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Karanlık zemin yok",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P022": {
+  "at": "C07",
+  "set": "KONUSMA",
+  "olcek": "orta",
+  "ne": "Ordugâh mahkemesi: Marcus oturur, önünde iki davacı (dağınık), katip",
+  "eylem": [
+   {
+    "at": "C07@davaları",
+    "ne": "davacı tablet uzatır (kol bükük)"
+   },
+   {
+    "at": "C07@gün",
+    "ne": "kandil yanar, gün kararır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kollar bükük",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P023": {
+  "at": "C08",
+  "set": "DEFTER",
+  "olcek": "ayrıntı",
+  "ne": "Defter: bir bölümün sonunda kısa yer notu ΤΑ ΕΝ ΚΟΥΑΔΟΙΣ ΠΡΟΣ ΤΩΙ ΓΡΑΝΟΥΑΙ yazılır",
+  "eylem": [
+   {
+    "at": "C08@sonunda",
+    "ne": "kalem son satıra iner"
+   },
+   {
+    "at": "C08@Granua",
+    "ne": "satır biter"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P024": {
+  "at": "C09",
+  "set": "ORDUGAH",
+  "olcek": "geniş",
+  "ne": "Pano: Carnuntum (taş kale duvarı, ırmak); köşede küçük harita işareti yok, yalnız manzara",
+  "eylem": [
+   {
+    "at": "C09@Carnuntum",
+    "ne": "kamera kaleye kayar"
+   },
+   {
+    "at": "C09@Viyana",
+    "ne": "ırmak boyunca uzanan uzak tepeler"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P025": {
+  "at": "C10",
+  "set": "DEFTER",
+  "olcek": "yakın",
+  "ne": "Papirüste bir örümcek ağı çizimi değil: gerçek küçük örümcek çadır direği yok, masanın köşesinde ağ; kandil ışığında",
+  "eylem": [
+   {
+    "at": "C10@örümcek",
+    "ne": "örümcek ağda iner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Ağ hedef/mandala gibi okunmasın: asimetrik",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P026": {
+  "at": "C11",
+  "set": "ORDUGAH",
+  "olcek": "orta",
+  "ne": "Fresk panosu üçlü: sinek ağda, avcı ve tavşan, avcı ve yaban domuzu; sonra Tuna kıyısında esir Sarmat siluetleri (uzak)",
+  "eylem": [
+   {
+    "at": "C11@tavşan",
+    "ne": "panolar sırayla aydınlanır"
+   },
+   {
+    "at": "C11@domuzu",
+    "ne": "ikinci pano"
+   },
+   {
+    "at": "C11@Sarmatları",
+    "ne": "son pano: ordunun önünde Sarmatlar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Esir sahnesinde şiddet yok, zincir yok",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P027": {
+  "at": "C12",
+  "set": "CADIR",
+  "olcek": "yakın",
+  "ne": "Marcus kalemi kaldırır, başı hafif eğik",
+  "eylem": [
+   {
+    "at": "C12@soyguncu",
+    "ne": "kalem durur, kandil kıpırdar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Ağız düz",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P028": {
+  "at": "C13",
+  "set": "ORDUGAH",
+  "olcek": "geniş",
+  "ne": "Ordunun başında atlı Marcus (yandan, profil; kol aşağıda dizginde)",
+  "eylem": [
+   {
+    "at": "C13@başında",
+    "ne": "ordu yürür (araclar/hareket)"
+   },
+   {
+    "at": "C13@kendini",
+    "ne": "Marcus durur, kamera yakınlaşır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Atlı heykel kompozisyonu yok; kol öne uzanmaz",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P029": {
+  "at": "C14",
+  "set": "ORDUGAH",
+  "olcek": "orta",
+  "ne": "Ordu ırmağa doğru ilerler; vexillum",
+  "eylem": [
+   {
+    "at": "C14@bırakmıyor",
+    "ne": "Marcus atı yeniden yürütür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P030": {
+  "at": "C15",
+  "set": "DEFTER",
+  "olcek": "yakın",
+  "ne": "Defter: Epiktetos'un notlarından bir cümle kopyalanır (iki rulo yan yana)",
+  "eylem": [
+   {
+    "at": "C15@Epiktetos",
+    "ne": "eski rulo açılır"
+   },
+   {
+    "at": "C15@öperken",
+    "ne": "kalem yazar"
+   },
+   {
+    "at": "C15@öleceksin",
+    "ne": "kalem durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Kendime Düşünceler XI.34",
+  "hassasiyet": "",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P031": {
+  "at": "C16",
+  "set": "ROMA",
+  "olcek": "geniş",
+  "ne": "Saray bahçesi: küçük çocuk siluetleri birer birer solar; yalnız biri kalır ve büyür (çocuk Commodus)",
+  "eylem": [
+   {
+    "at": "C16@kaybetti",
+    "ne": "siluetler solar (mezar, tabut yok)"
+   },
+   {
+    "at": "C16@Commodus",
+    "ne": "kalan çocuk büyür: genç Commodus (sakalsız, kısa düz saç)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Mezar ve kefen yok; çocuk figüründe karikatür göz/saç yok",
+  "bolum": "C",
+  "sahip": "SAHİP-1",
+  "levha": false
+ },
+ "P032": {
+  "at": "D01",
+  "set": "CADIR",
+  "olcek": "orta",
+  "ne": "Çadır: Marcus rulosunu sarar; kapı aralığına bakar",
+  "eylem": [
+   {
+    "at": "D01@ihanetle",
+    "ne": "kapı kanadı açılır, haberci gölgesi"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P033": {
+  "at": "D02",
+  "set": "ISYAN",
+  "olcek": "geniş",
+  "ne": "Doğu: kum rengi tepeler, ordu kampı; general Avidius Cassius çadır önünde",
+  "eylem": [
+   {
+    "at": "D02@175",
+    "ne": "kamera generale iter"
+   },
+   {
+    "at": "D02@Cassius",
+    "ne": "general başını kaldırır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.5,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P034": {
+  "at": "D03",
+  "set": "ISYAN",
+  "olcek": "orta",
+  "ne": "Atlı haberci gelir; general mor pelerin alır",
+  "eylem": [
+   {
+    "at": "D03@ölmüş",
+    "ne": "haberci başını eğer"
+   },
+   {
+    "at": "D03@ilan",
+    "ne": "askerler generalin çevresinde toplanır (sırasız); general pelerini omzuna alır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Kalabalıkta selam yok (kollar aşağıda)",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P035": {
+  "at": "D04",
+  "set": "ISYAN",
+  "olcek": "yakın",
+  "ne": "General ikinci haberciyi dinler; yüzü dönmez",
+  "eylem": [
+   {
+    "at": "D04@ölmemiş",
+    "ne": "ikinci haberci gelir"
+   },
+   {
+    "at": "D04@dönmüyor",
+    "ne": "general sırtını döner, kampa yürür"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P036": {
+  "at": "D05",
+  "set": "KONUSMA",
+  "olcek": "geniş",
+  "ne": "Tuna ordugâhı: Marcus askerlerin önünde, iki elinde yazılı konuşma; askerler dağınık",
+  "eylem": [
+   {
+    "at": "D05@okuyor",
+    "ne": "rulo açılır, okur"
+   },
+   {
+    "at": "D05@Dio",
+    "ne": "geçiş: Dio'nun rulosu"
+   },
+   {
+    "at": "D05@kalemiyle",
+    "ne": "Dio yazar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.23–26",
+  "hassasiyet": "Kol öne UZANMAZ (Roma selamı); iki el ruloda",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P037": {
+  "at": "D06",
+  "set": "KONUSMA",
+  "olcek": "orta",
+  "ne": "Marcus okur; arkada askerler",
+  "eylem": [
+   {
+    "at": "D06@korktuğu",
+    "ne": "Marcus başını rulodan kaldırır"
+   },
+   {
+    "at": "D06@öldürmesi",
+    "ne": "rüzgâr ruloyu kıpırdatır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P038": {
+  "at": "D07",
+  "set": "KONUSMA",
+  "olcek": "yakın",
+  "ne": "Marcus'un yüzü (profil), sakal",
+  "eylem": [
+   {
+    "at": "D07@ödülü",
+    "ne": "göz kapağı iner (ağır kırpış)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Göz küçük sıcak; ağız düz",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P039": {
+  "at": "D08",
+  "set": "KONUSMA",
+  "olcek": "geniş",
+  "ne": "Askerler dinler; vexillum",
+  "eylem": [
+   {
+    "at": "D08@affetmek",
+    "ne": "bir asker kalkanını indirir"
+   },
+   {
+    "at": "D08@dost",
+    "ne": "kamera geri çekilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "D",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P040": {
+  "at": "E01",
+  "set": "CADIR",
+  "olcek": "orta",
+  "ne": "Çadır: haberci kapıda; Marcus ayağa kalkar",
+  "eylem": [
+   {
+    "at": "E01@haber",
+    "ne": "haberci içeri bir adım"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P041": {
+  "at": "E02",
+  "set": "ISYAN",
+  "olcek": "geniş",
+  "ne": "Doğu yolu, uzak siluet: yaya general, iki atlı yaklaşır",
+  "eylem": [
+   {
+    "at": "E02@yüzbaşının",
+    "ne": "atlı yaklaşır"
+   },
+   {
+    "at": "E02@bitirmiş",
+    "ne": "toz bulutu; figürler toz içinde kaybolur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.27",
+  "hassasiyet": "Şiddet görünmez: toz; kan yok",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P042": {
+  "at": "E03",
+  "set": "CADIR",
+  "olcek": "orta",
+  "ne": "Çadırın önü: iki asker örtülü bir sepetle gelir; Marcus kapıda başını çevirir",
+  "eylem": [
+   {
+    "at": "E03@götürüyorlar",
+    "ne": "askerler yaklaşır"
+   },
+   {
+    "at": "E03@dayanamıyor",
+    "ne": "Marcus başını çevirir"
+   },
+   {
+    "at": "E03@gömülmesini",
+    "ne": "Marcus el işaretiyle durdurur (kol bükük, avuç aşağı); askerler geri döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Baş görünmez; sepet örtülü; avuç aşağı (selam değil)",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P043": {
+  "at": "E04",
+  "set": "CADIR",
+  "olcek": "yakın",
+  "ne": "Marcus masada, yalnız; kandil; defter kapalı",
+  "eylem": [
+   {
+    "at": "E04@bedeli",
+    "ne": "kandil alevi küçülür"
+   },
+   {
+    "at": "E04@alındı",
+    "ne": "Marcus elini defterin üstüne koyar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Ağız düz",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P044": {
+  "at": "E05",
+  "set": "CADIR",
+  "olcek": "geniş",
+  "ne": "Askerler bir sandık getirir; sandık açılır: bağlı yazılar",
+  "eylem": [
+   {
+    "at": "E05@sandıklarında",
+    "ne": "sandık açılır"
+   },
+   {
+    "at": "E05@getiriliyor",
+    "ne": "yazılar masaya konur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P045": {
+  "at": "E06",
+  "set": "MANGAL",
+  "olcek": "ayrıntı",
+  "ne": "Mangal: yazılar ateşe gider (Dio: yok etti; görüntü yakmaz: demet korlara bırakılır, karartılır)",
+  "eylem": [
+   {
+    "at": "E06@okumuyor",
+    "ne": "el demetin üstünde durur, açmaz"
+   },
+   {
+    "at": "E06@yok",
+    "ne": "demet korlara bırakılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "El koyu siluet, avuç kapalı",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P046": {
+  "at": "E07",
+  "set": "DIO",
+  "olcek": "yakın",
+  "ne": "Dio yazar: 'nefret' satırı (yalnız künye)",
+  "eylem": [
+   {
+    "at": "E07@nedenini",
+    "ne": "Dio kalemi mürekkebe batırır"
+   },
+   {
+    "at": "E07@nefret",
+    "ne": "kalem durur"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.29.2",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P047": {
+  "at": "E08",
+  "set": "ISYAN",
+  "olcek": "orta",
+  "ne": "Suriye'de bir komutan çadırda sandığı bulur, kapakları kapatır, götürür",
+  "eylem": [
+   {
+    "at": "E08@komutanı",
+    "ne": "komutan sandığı açar"
+   },
+   {
+    "at": "E08@kaldırmış",
+    "ne": "kapağı kapatır"
+   },
+   {
+    "at": "E08@ölecekti",
+    "ne": "sandığı tek başına taşır (araclar/hareket)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P048": {
+  "at": "E09",
+  "set": "MANGAL",
+  "olcek": "yakın",
+  "ne": "Ammianus'un anlatısı: mühürlü demet açılmadan alevde (kapak B'nin karesi)",
+  "eylem": [
+   {
+    "at": "E09@mühürlü",
+    "ne": "demet yakın"
+   },
+   {
+    "at": "E09@yaktırdı",
+    "ne": "alev demeti sarar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Ammianus Marcellinus XXI.16.11",
+  "hassasiyet": "Kitap yakma okunmasın",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P049": {
+  "at": "E10",
+  "set": "MANGAL",
+  "olcek": "ayrıntı",
+  "ne": "Kor ve kül; duman yükselir, boş mangal",
+  "eylem": [
+   {
+    "at": "E10@bilmiyoruz",
+    "ne": "alev söner"
+   },
+   {
+    "at": "E10@bilmiyor",
+    "ne": "son duman kıvrılır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P050": {
+  "at": "E11",
+  "set": "SENATO",
+  "olcek": "orta",
+  "ne": "Çadırda Marcus mektup yazar; boş bir sedir örtülü (karısı adsız; yüz yok)",
+  "eylem": [
+   {
+    "at": "E11@karısı",
+    "ne": "kamera örtülü boş sedire kayar"
+   },
+   {
+    "at": "E11@senatoya",
+    "ne": "rulo mühürlenir"
+   },
+   {
+    "at": "E11@öldürülmesin",
+    "ne": "haberci ruloyu alır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Örtü kefen değil: boş sedir, katlı örtü",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P051": {
+  "at": "E12",
+  "set": "SENATO",
+  "olcek": "geniş",
+  "ne": "Senato salonu (fresk panosu): senatörler sırasız; rulo okunur",
+  "eylem": [
+   {
+    "at": "E12@saltanatımda",
+    "ne": "okuyan senatör ruloyu açar"
+   },
+   {
+    "at": "E12@sizinkiyle",
+    "ne": "senatörler birbirine döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Siluetler değmez",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P052": {
+  "at": "E13",
+  "set": "DIO",
+  "olcek": "ayrıntı",
+  "ne": "Dio'nun rulosunda tek bir kelime (künye düzeyinde, okunaksız Yunanca)",
+  "eylem": [
+   {
+    "at": "E13@nankör",
+    "ne": "kalem kelimenin altını çizer"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P053": {
+  "at": "E14",
+  "set": "DEFTER",
+  "olcek": "yakın",
+  "ne": "Defter: IX.42'den bir satır yazılır",
+  "eylem": [
+   {
+    "at": "E14@sayfa",
+    "ne": "kalem iner"
+   },
+   {
+    "at": "E14@dön",
+    "ne": "kalem durur, kamera Marcus'un eline kayar"
+   },
+   {
+    "at": "E14@sendin",
+    "ne": "el kalemi bırakır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Kendime Düşünceler IX.42",
+  "hassasiyet": "",
+  "bolum": "E",
+  "sahip": "SAHİP-2",
+  "levha": false
+ },
+ "P054": {
+  "at": "F01",
+  "set": "ATINA",
+  "olcek": "geniş",
+  "ne": "Atina (fresk panosu): Akropolis silueti, stoa",
+  "eylem": [
+   {
+    "at": "F01@Atina",
+    "ne": "kamera stoaya iter"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P055": {
+  "at": "F02",
+  "set": "ATINA",
+  "olcek": "orta",
+  "ne": "Dört kürsü: biri Peripatos (yürüyen hoca ve öğrenciler)",
+  "eylem": [
+   {
+    "at": "F02@hocalar",
+    "ne": "kürsülere birer hoca oturur"
+   },
+   {
+    "at": "F02@Aristoteles",
+    "ne": "yürüyen hoca ve öğrenciler öne çıkar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.31; Philostratos, Sofistlerin Hayatları II.2",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P056": {
+  "at": "F03",
+  "set": "ROMA",
+  "olcek": "geniş",
+  "ne": "Roma, meydan: kalabalık (sırasız); Marcus kürsüde",
+  "eylem": [
+   {
+    "at": "F03@Sekiz",
+    "ne": "kalabalıktan eller sekizi gösterir (parmak sayısı: açık avuçlar, yumruk yok)"
+   },
+   {
+    "at": "F03@altın",
+    "ne": "kamera Marcus'a döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.32",
+  "hassasiyet": "Kalkık kollar selam okunmasın: dirsekler bükük, avuçlar açık, farklı yükseklikte",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P057": {
+  "at": "F04",
+  "set": "ROMA",
+  "olcek": "yakın",
+  "ne": "Marcus gülümser (tek gülümseme yeri: kaynakta var)",
+  "eylem": [
+   {
+    "at": "F04@gülümsüyor",
+    "ne": "ağız hafif kıvrılır"
+   },
+   {
+    "at": "F04@veriyor",
+    "ne": "kalabalık dağılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P058": {
+  "at": "F05",
+  "set": "ORDUGAH",
+  "olcek": "geniş",
+  "ne": "Tuna yolu: Marcus ve yanında genç Commodus at üstünde",
+  "eylem": [
+   {
+    "at": "F05@Tuna",
+    "ne": "ordu yürür"
+   },
+   {
+    "at": "F05@Commodus",
+    "ne": "kamera Commodus'a kayar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Commodus: sakalsız, kısa düz saç, karikatür yok; film benzerliği yok",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P059": {
+  "at": "F06",
+  "set": "OLUM",
+  "olcek": "orta",
+  "ne": "Çadır, kış; Marcus yatakta, örtü göğüste",
+  "eylem": [
+   {
+    "at": "F06@Mart",
+    "ne": "kar tanesi kapı aralığında"
+   },
+   {
+    "at": "F06@hastalanıyor",
+    "ne": "kandil kısılır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Zemin açık kalır",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P060": {
+  "at": "F07",
+  "set": "OLUM",
+  "olcek": "geniş",
+  "ne": "Nöbetçi subay kapıda tablet ile parola sorar",
+  "eylem": [
+   {
+    "at": "F07@parolasını",
+    "ne": "subay bir adım öne"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.34",
+  "hassasiyet": "Kol bükük",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P061": {
+  "at": "F08",
+  "set": "OLUM",
+  "olcek": "yakın",
+  "ne": "Marcus'un yüzü yastıkta (profil); konuşur",
+  "eylem": [
+   {
+    "at": "F08@Doğan",
+    "ne": "göz kapağı kalkar"
+   },
+   {
+    "at": "F08@batıyorum",
+    "ne": "göz kapağı iner; yarım saniye sessiz tut"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Ağız düz; ölüm güzellenmez",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P062": {
+  "at": "F09",
+  "set": "OLUM",
+  "olcek": "orta",
+  "ne": "Çadırın kapısında genç Commodus, arkasında gün doğuyor (soğuk sabah ışığı)",
+  "eylem": [
+   {
+    "at": "F09@güneş",
+    "ne": "kapı aralığından ışık girer"
+   },
+   {
+    "at": "F09@Commodus",
+    "ne": "Commodus içeri adım atar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P063": {
+  "at": "F10",
+  "set": "HERKUL",
+  "olcek": "geniş",
+  "ne": "Herkül kılığında Commodus (aslan postu, lobut); altın heykel kaidesi; takvim levhası ay adlarıyla (okunaksız Latin)",
+  "eylem": [
+   {
+    "at": "F10@Sezarlaşma",
+    "ne": "geçiş: defterin satırı soluklaşır"
+   },
+   {
+    "at": "F10@Herkül",
+    "ne": "aslan postu omza"
+   },
+   {
+    "at": "F10@ayların",
+    "ne": "takvim levhasında adlar değişir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 73.15; HA, Commodus 8.6, 11.8",
+  "hassasiyet": "Arena yok; kılıç kalkık değil; lobut omuzda",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P064": {
+  "at": "F11",
+  "set": "DIO",
+  "olcek": "yakın",
+  "ne": "Dio'nun masası: altın renkli bir mühür pasa döner (tek renk dönüşü sözcükte)",
+  "eylem": [
+   {
+    "at": "F11@altından",
+    "ne": "altın parıltı"
+   },
+   {
+    "at": "F11@pas",
+    "ne": "altın pas rengine döner"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Cassius Dio 72.36.4",
+  "hassasiyet": "",
+  "bolum": "F",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P065": {
+  "at": "G01",
+  "set": "CADIR",
+  "olcek": "orta",
+  "ne": "Boş çadır: masada sarılı defter, kandil sönük",
+  "eylem": [
+   {
+    "at": "G01@defter",
+    "ne": "kamera deftere iter"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.6,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P066": {
+  "at": "G02",
+  "set": "YOLCULUK",
+  "olcek": "geniş",
+  "ne": "4. yy: bir hatip kürsüde (adsız); kalabalık; defter yok",
+  "eylem": [
+   {
+    "at": "G02@hiç",
+    "ne": "boş raflar"
+   },
+   {
+    "at": "G02@hatibin",
+    "ne": "hatip konuşur (kol bükük)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Themistios, Söylev VI (364)",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P067": {
+  "at": "G03",
+  "set": "YOLCULUK",
+  "olcek": "orta",
+  "ne": "Yüzyıllar: toz, rafta boşluk; ışık değişir",
+  "eylem": [
+   {
+    "at": "G03@sessizlik",
+    "ne": "toz zerreleri"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P068": {
+  "at": "G04",
+  "set": "YOLCULUK",
+  "olcek": "yakın",
+  "ne": "Bizanslı kitap meraklısı masada (adsız; dinî simge yok): dağılmak üzere eski nüsha, kandil",
+  "eylem": [
+   {
+    "at": "G04@mektup",
+    "ne": "kalem mektuba yazar"
+   },
+   {
+    "at": "G04@dağılmak",
+    "ne": "eski nüshanın sayfası kopar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Arethas'ın Demetrios'a mektubu (~900)",
+  "hassasiyet": "Haç, hale, ikon yok",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P069": {
+  "at": "G05",
+  "set": "YOLCULUK",
+  "olcek": "ayrıntı",
+  "ne": "İki nüsha yan yana; eski olan bağlanıp haberciye",
+  "eylem": [
+   {
+    "at": "G05@Yenisini",
+    "ne": "yeni nüsha kapanır"
+   },
+   {
+    "at": "G05@gönderiyor",
+    "ne": "eski nüsha el değiştirir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P070": {
+  "at": "G06",
+  "set": "YOLCULUK",
+  "olcek": "geniş",
+  "ne": "1559 Zürih baskı atölyesi: pres, mürekkep, asılı kurumakta sayfalar",
+  "eylem": [
+   {
+    "at": "G06@basılıyor",
+    "ne": "pres iner"
+   },
+   {
+    "at": "G06@kayboluyor",
+    "ne": "el yazması rafından kaybolur (boş yer)"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Pres vidası ve kolu haç okunmasın",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P071": {
+  "at": "G07",
+  "set": "YOLCULUK",
+  "olcek": "orta",
+  "ne": "İki kaynak: basılı sayfa ve bir el yazması, yan yana; aralarında boş yer",
+  "eylem": [
+   {
+    "at": "G07@baskıya",
+    "ne": "basılı sayfa"
+   },
+   {
+    "at": "G07@Vatikan",
+    "ne": "el yazması"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "Vatikan simgesi yok (anahtar, haç); yalnız el yazması",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P072": {
+  "at": "G08",
+  "set": "DEFTER",
+  "olcek": "yakın",
+  "ne": "Defter: III.14 satırı yazılır (ΜΗΚΕΤΙ ΠΛΑΝΩ…)",
+  "eylem": [
+   {
+    "at": "G08@Oyalanma",
+    "ne": "kalem iner"
+   },
+   {
+    "at": "G08@okumayacaksın",
+    "ne": "kalem durur"
+   },
+   {
+    "at": "G08@acele",
+    "ne": "papirüs sarılır"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "künye: Kendime Düşünceler III.14",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P073": {
+  "at": "G09",
+  "set": "SON",
+  "olcek": "orta",
+  "ne": "İç içe geçiş: yanan mühürlü demet ve açık kitap sayfası",
+  "eylem": [
+   {
+    "at": "G09@okumadı",
+    "ne": "demet alevde (açılmaz)"
+   },
+   {
+    "at": "G09@Biz",
+    "ne": "kitap sayfası çevrilir"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P074": {
+  "at": "G10",
+  "set": "SON",
+  "olcek": "yakın",
+  "ne": "Çadırda kandil ve sarılı defter; kandilin ışığı sayfaya düşer",
+  "eylem": [
+   {
+    "at": "G10@mektuptu",
+    "ne": "papirüs kendiliğinden açılır gibi rüzgârla kıpırdar"
+   },
+   {
+    "at": "G10@bize",
+    "ne": "kamera kandile kalkar"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P075": {
+  "at": "G11",
+  "set": "SON",
+  "olcek": "ayrıntı",
+  "ne": "Mangal: mühürlü demet, alev henüz yok (son soru)",
+  "eylem": [
+   {
+    "at": "G11@okumadan",
+    "ne": "kor parlar, alev yok: soru açık"
+   }
+  ],
+  "tr": {
+   "type": "cut"
+  },
+  "yazi": "",
+  "hassasiyet": "",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ },
+ "P076": {
+  "at": "G12",
+  "set": "SON",
+  "olcek": "geniş",
+  "ne": "Bitiş: Atina panosu silik, ortada sönen kandil; son 20 sn bitiş ekranı (büyük öğe oynatma listesi; orta-sağ ve üst boş)",
+  "eylem": [
+   {
+    "at": "G12@Aristoteles",
+    "ne": "pano: yürüyen hoca"
+   },
+   {
+    "at": "G12@ekranda",
+    "ne": "bitiş ekranı alanları açılır"
+   }
+  ],
+  "tr": {
+   "type": "fade",
+   "dur": 0.8,
+   "end": true
+  },
+  "yazi": "",
+  "hassasiyet": "Alt bant temiz",
+  "bolum": "G",
+  "sahip": "SAHİP-3",
+  "levha": false
+ }
+}
