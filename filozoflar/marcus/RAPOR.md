@@ -107,3 +107,7 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
 - **Kapak A ve A2 (zorunlu, karikatür birleşimi):** siluet siyahtan pişmiş toprak koyu kahvesine (#4A2C20), profil Roma büstü gibi düz burun, dudak çıkıntısı yok, sakal kenarı okra, saç kısa bukle kütlesi. Başkan tam boyda baktı: büst okunuyor, karikatür okuması yok; en parlak nokta kandil, rozet bölgesi düz kahve.
 - **Vexillum:** kısa çubuktan sarkan kare kırmızı kumaş, okra saçak; kumaş çubuğu iki uçtan örtüyor, haç ya da ülke bayrağı okunmuyor (başkan tam boyda baktı).
 - **Başkanın kararı (set sahibinin sorusu):** film figürünün dolgusu serinin koyu siluetinde (#2B1E18) kalır: Sokrates ve Seneca'nın film figürleriyle aynı. Kapaktaki büyük baş bir ton açık (#4A2C20): yakın ölçekte koyu dolgu siyah leke gibi okunuyordu. Kapak filmin üslubundan sapmıyor, aynı figürün yakın ölçekteki tonu; K4'te ilk kareyle yan yana bakılır.
+
+### Merkez notu (gövde için, 2 Aralık)
+- Karikatür birleşimi motorun varsayılanından geliyor (bembeyaz göz akı + kıvırcık yuvarlak saç; Seneca'da çocuk Neron'da da çıktı). Gövdede bütün figürlerde (Marcus, Commodus, askerler, Cassius'un adamları) `lk.eyeLine` (küçük sıcak göz) ve kısa bukle ya da düz saç (`lk.curlJit`) varsayılan olacak; K4 tam boy taramasında ayrıca bakılır.
+- Gerekirse Roma figür duruşları ve yaşlı/genç görünümler: `origin/filozof-seneca` `lib/sahne/s1/sofra.js`, `s3/sofra.js`.
