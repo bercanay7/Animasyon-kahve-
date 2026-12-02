@@ -202,3 +202,46 @@ Kareler yeniden üretildi (aynı adlar, JPG 88, klasör 4,4 MB). Klip aynı aral
 2. Yazan el kalemi tutuyor, ama işaret parmağı uzun: kör okumada "gösteren el" sorusu sorulmalı.
 3. Triclinium'da figürler profilden ve sedirler yandan; 3/4 bakış yalnız şilte üstünde ve sedir yüksekliklerinde.
 4. K'deki Seneca'nın uzanan kolu (sınıf) tur 2'de değişmedi. Dirseği bükük ama ayrı parça gibi duruyor; motor işi.
+
+## Tur 3 (seri yönetmeninin engelleyici bulgusu ve notlar, 2 Aralık)
+
+### Değişenler
+Kareler değişti: K1–K4, D1, D2, U1, U2, kapak A ve B (1920, 1280, 168). Yeni özet: `kareler/ozet_tur3.jpg`, 2×3: D1_paulina, U2_emri, Y2_ilk, K4_defne, kapak_A_yazili, kapak_B_yazili. Klasör 5,0 MB.
+
+Klip yeniden render edildi, aynı yer: `…/scratchpad/seneca_kapi_klip.mp4`. 15,0 sn, 9,8 MB, BT.709, 95 sn, 0,63 sn/kare/işçi.
+
+| # | Bulgu | Yapılan |
+|---|---|---|
+| 1 | **ENGELLEYİCİ:** defne taçlı gölgenin kolu omuz hizasında öne düz uzanmış, avuç açık (K4, kapak A). Roma bağlamı + defne + düz kol = "Roma selamı", bugün faşist selamı (`kanal/HASSASIYET.md`: selam) | Yetişkin gölgenin iki kolu da yanlarında sarkar (`shN .04, elN .12, shF .05, elF .14`; kapakta da). Büyüme boyunca kol hedefi çocuğun duruşundan (.12/.35) yanlara iniyor; hiçbir karede öne uzanan düz ön kol yok. Klipte 2,2–3,5 sn'ye 3 kare/sn bakıldı. |
+| 2 | Yaslanan figürler kefen gibi okunuyor | Yaslananlar kısa tunikayla çiziliyor (`recliner`: `garment 'short'`). Örtü (`legCover`) artık yalnız kalça ve uyluklarda, dizde kıvrımlı etekle biter, üstünde altı kıvrım çizgisi var. Yakın diz kalkık, uzak bacak düz: iki bacak ayrı, baldırlar ve ayaklar görünür. Bedenler arasında boşluk: Seneca'nın ayakları ile Paulina'nın dizleri ayrık. Dost 2 sağ sedirin dış ucunda ayakları yerde oturur, dost 1'in ayaklarından ayrık. Kapı ve yüzbaşı birlikte sola kaydı (x 1560 / 1645). |
+| 3 | Sınıf karelerinde Seneca'nın kolu sert ve yatay | Çocuk Seneca'ya yaklaştı (x 935), Seneca'nın ayakları geri alındı. Dirsek bükük, el omzun üstünde. |
+| 4 | Kapaklarda figürler rozet bölgesinde (x 1440–1874, y 829–1034) | A: gölgenin ayakları dado çizgisine çıktı (y ≈ 815); rozet bölgesi ortalaması 27,1, en çok 39,1, std 2,5, düz siyah. B: masa ve Seneca sola alındı (x 930 / 1195); rozet bölgesine masa konmuyor; ortalama 127, std 7,4, boş zemin. İkisi tam boyda rozet çerçevesiyle denetlendi. |
+| 5 | B'nin zemini bir rakibe yakın (22 birim); uzak masalar tabure gibi | Zemin degradesi daha açık ve kırmızı (`#4A1C14 → #7A3526 → #D29A7C`). Tabla daha geniş ve kalın (R 150k, kalınlık 30k), ayak kısa (L 105k): masa oranı. |
+
+### Tur 3 simge taraması
+Değişen her kare ve iki kapak hem tam boyda hem 168 px'te tarandı.
+- **D1:** Dost 1'in açık eli Seneca'nın başına değiyordu (başa dokunma / kutsama). El gövdesine yakın alındı (`sh + 38`, 'dostuyla'da + 50), dost 1 sağa kaydı. Son hâlde eller kendi önlerinde.
+- **U2:**
+  - Dost 2 kapıdaki yüzbaşının önünde, ona çok yakın oturuyor; yüz yüze değiller, ikisi de sola bakıyor. Bakılmalı: kalabalık ama simge değil.
+  - Yüzbaşının tableti tutan kolu omuz altında. Defne yok, selam okunmuyor.
+- **Kapak A:**
+  - Gölge: kollar yanda, çene havada, başta yaprak defne. 168 px'te altın dal okunuyor; halka ya da selam yok.
+  - Seneca'nın eli çocuğun omzunda; boyun ya da yüz değil.
+- **Kapak B:** masalar damarlı ve kalın tablalı; halka yok, dik yuvarlak tepeli dizi yok. Seneca yumrukla yazıyor; masaya vuruyor gibi değil, kalem görünür.
+- **K2–K4:** el omuzda (köprücük kemiğinin üstü). Gölgenin tunika → toga geçişi sürekli.
+
+### Tur 3 ölçümleri
+- **Kapak parlaklığı** (0–255): A yazılı 78,3 / yazısız 67,8; B yazılı 95,9 / yazısız 82,6.
+- **Rakip akış:**
+  - B "seneca": biz 38, rakip medyanı 25; en yakın rakip **36 birim** (tur 2'de 22; artık ayrışıyor).
+  - B "seneca kimdir": 38 / 27, en yakın 49 birim.
+  - A "seneca": 31 / 25, en yakın 40 birim.
+- **Odak:**
+  - A yazısız: 1. odak x%67 y%51, gölge ile grubun arası; defne 2. odak (0,77).
+  - B yazısız: 1. odak öndeki kehribar masa (x%50 y%72); 2. odak 0,61.
+- **Kare süresi** (mb=1): K 0,17–0,28 sn; D 0,15–0,17; U 0,14; kapak 0,08–0,19.
+
+### Açık kalanlar
+1. Yaslanan figür motorda gövde öne-yukarı kurulu. Durağan karede "yüzüstü uzanmış" da okunabilir; kör okumaya sorulmalı.
+2. U'da kapı, yüzbaşı ve oturan dost 2 aynı köşede toplanıyor. Yüzbaşı kapıdan bir adım içeri alınabilir.
+3. Uzak masalar 168 px'te hâlâ küçük yuvarlak lekeler; yakın sıralar masa okunuyor.

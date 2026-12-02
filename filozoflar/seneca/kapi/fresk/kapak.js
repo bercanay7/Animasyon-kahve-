@@ -28,9 +28,10 @@ function kapakA(ctx, yazili) {
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 700, 900, 1100, 'rgba(255,214,160,.55)'); ctx.restore();
   // gölge: çocuğun büyütülmüş gölgesi, yetişkin Neron (toga), çene havada; duvarda sağ üstte
   const sG = 8.0, gx = 1665;
-  const fG = { x: gx, y: DADO - 48 * sG + 30, s: sG, dir: -1, lk: { ...LK_NER_A },
-    p: { torso: -.07, neck: -.08, head: -.2, shN: .28, elN: .45, shF: .05, elF: .3, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
-    ik: { fN: [gx - 14, DADO + 27, 0], fF: [gx + 14, DADO + 27, 0] } };
+  const fG = { x: gx, y: DADO - 48 * sG + 6, s: sG, dir: -1, lk: { ...LK_NER_A },
+    p: { torso: -.07, neck: -.08, head: -.2, shN: .04, elN: .12, shF: .05, elF: .14, // tur 3: kollar yanlarda (selam okunmasın)
+      handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
+    ik: { fN: [gx - 14, DADO + 3, 0], fF: [gx + 14, DADO + 3, 0] } }; // ayaklar dado çizgisinde (rozet bölgesi y ≥ 829 dışında)
   castShadow(ctx, fG, { a: .62, col: '#2E0A06', blur: 1.5 });
   { const { J, M } = joints(ctx, fG); laurel(ctx, J, M, 1, { p: 1, k: 1.8 }); }
   // tur 2: figürler %20 büyük ve bir grup: Seneca oturur (sandalye kadraj altında), öne eğik, çocuğa bakar; çocuk dizinin yanında ayakta.
@@ -53,7 +54,7 @@ function kapakA(ctx, yazili) {
 // tur 2: lüks yuvarlak limon ağacı masa: kalın tabla (yan kalınlık + dalgalı damar; eş merkezli halka YOK: hedef okunmasın),
 // üç kıvrık fildişi ayak (hayvan bacağı: diz dışa, bilek içe, pençe dışa)
 function tableAt(ctx, x, y, k, top, leg, edge, grain = 'rgba(60,30,10,.35)') {
-  const R = 130 * k, ry = 46 * k, th = 24 * k, L = 150 * k;
+  const R = 150 * k, ry = 52 * k, th = 30 * k, L = 105 * k; // tur 3: geniş kalın tabla, kısa ayak (tabure okunmasın)
   const legAt = (lx, ly, sg, col) => { ctx.fillStyle = col; ctx.strokeStyle = 'rgba(40,24,14,.6)'; ctx.lineWidth = Math.max(1, 2 * k);
     ctx.beginPath(); ctx.moveTo(lx - 9 * k, ly); ctx.bezierCurveTo(lx + sg * 26 * k - 9 * k, ly + L * .3, lx + sg * 2 * k - 6 * k, ly + L * .7, lx + sg * 4 * k - 4 * k, ly + L * .88);
     ctx.quadraticCurveTo(lx + sg * 22 * k, ly + L * .9, lx + sg * 24 * k, ly + L); ctx.lineTo(lx - sg * 6 * k, ly + L);
@@ -71,7 +72,7 @@ function kapakB(ctx, yazili) {
   baseView(ctx);
   // salon: arkası (sol üst) karanlık kırmızı duvar ve derinlik; zemin açık mozaikten uzakta kararır
   const VX = 1150, VY = 170;
-  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#3A1510'); g.addColorStop(.35, '#5E2A1E'); g.addColorStop(1, '#B49870');
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#4A1C14'); g.addColorStop(.35, '#7A3526'); g.addColorStop(1, '#D29A7C'); // tur 3: zemin daha açık ve kırmızı
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   // zemin perspektifi: VX,VY kaçış noktası; derinlik z (1 yakın .. büyük uzak)
   const P = (X, Z) => [VX + (X) / Z, VY + 900 / Z];
@@ -88,12 +89,12 @@ function kapakB(ctx, yazili) {
     if (x < -200 || x > 2100 || y > 1200) continue;
     if (x - R < 1010 && y - 150 * k < 650) continue;   // yazı kutusu
     if (x + R > 1440 && y > 700) continue;            // rozet bölgesi boş kalsın
-    if (Math.abs(x - 1040) < 330 && y > 640) continue; // öndeki masa ve Seneca'nın yeri
+    if (Math.abs(x - 980) < 360 && y > 620) continue; // öndeki masa ve Seneca'nın yeri
     const fog = clamp((it.Z - 1.6) / 11);
     tableAt(ctx, x, y - 100 * k, k, mixCol('#7A6656', '#3A1A12', fog), mixCol('#CFC3A8', '#4A221A', Math.min(1, fog * 1.1)), mixCol('#4A3A2E', '#2E120C', fog), `rgba(50,30,20,${.3 * (1 - fog)})`);
   }
   // öndeki masa: kehribar limon ağacı (tek renkli nesne), üstünde mumlu tablet; Seneca solda oturur, sağa (masaya) dönük... profil
-  const fx = 1040, fy = 800, k = 1.35;
+  const fx = 930, fy = 810, k = 1.35;
   tableAt(ctx, fx, fy, k / 1.1, FR.amber, '#DCD0B4', FR.amberD, 'rgba(110,50,10,.45)');
   ctx.fillStyle = 'rgba(255,214,150,.25)'; ctx.beginPath(); ctx.ellipse(fx - 30, fy - 8, 110, 30, 0, 0, TAU); ctx.fill();
   // tablet (açık diptik, masada yatar)
@@ -102,7 +103,7 @@ function kapakB(ctx, yazili) {
   ctx.strokeStyle = '#BFA06C'; ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(20, -36 + i * 22); ctx.lineTo(20 + 90 - (i === 3 ? 50 : 0), -36 + i * 22); ctx.stroke(); }
   ctx.restore();
   // Seneca: taburede, sola bakar (masaya), yazar
-  const sS = 8.2, X = 1310, FL = 1180;
+  const sS = 8.2, X = 1195, FL = 1180;
   const fS = { x: X, y: FL - 196 - 22, s: sS, dir: -1, sty: STY_FR, lk: LK_SEN, seed: 7, still: true, extra: drape(LK_SEN.himCol),
     p: { torso: .3, neck: .25, head: .3, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
     ik: { fN: [X - 190, FL + 60, 0], fF: [X - 160, FL + 60, 0], hN: [fx + 30, fy - 30], hF: [fx + 120, fy - 8] } };

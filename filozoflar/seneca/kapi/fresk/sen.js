@@ -292,13 +292,14 @@ function sceneK(ctx, t) {
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 420, 700, 900, 'rgba(255,220,160,.55)'); ctx.restore();
   // figürler
   const sS = 7.0, sB = 5.1;
-  const fB = { x: 1000, y: K_FL - 48 * sB * 1.0 + 4, s: sB, dir: -1, sty: STY_FR, lk: LK_NER_C, seed: 41, idle: .5,
+  const fB = { x: 935, y: K_FL - 48 * sB * 1.0 + 4, s: sB, dir: -1, sty: STY_FR, lk: LK_NER_C, seed: 41, idle: .5,
     p: { torso: -.02, neck: .02 - .06 * k.look, head: -.04 - .08 * k.look, shN: .12, elN: .35, shF: .05, elF: .3, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
-    ik: { fN: [982, K_FL - 3, 0], fF: [1010, K_FL - 3, 0] } };
+    ik: { fN: [918, K_FL - 3, 0], fF: [945, K_FL - 3, 0] } };
   // gölgeler (önce): Seneca'nınki soluk; çocuğunki 'Neron'da büyür, yetişkin + defne
   const g = k.grow, gx = lerp(1290, 1360, g), gs = lerp(sB * .95, 7.2, g);
   const fG = { x: gx, y: K_DADO + 30 - 48 * gs * lerp(1.0, 1.0, g), s: gs, dir: -1, lk: g < .5 ? LK_NER_C : LK_NER_A,
-    p: { torso: lerp(-.02, -.07, g), neck: lerp(.02, -.08, g), head: lerp(-.04, -.18, g), shN: lerp(.12, .28, g), elN: lerp(.35, .45, g), shF: .05, elF: .3, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
+    p: { torso: lerp(-.02, -.07, g), neck: lerp(.02, -.08, g), head: lerp(-.04, -.18, g), shN: lerp(.12, .04, g), elN: lerp(.35, .12, g), shF: .05, elF: .14, // tur 3: yetişkin gölgenin kolları yanlarda (öne uzanan düz kol + defne = Roma/faşist selamı okunuyordu)
+      handN: 'flat', handF: 'flat', ankN: 0, ankF: 0 },
     ik: { fN: [gx - 6 * gs * .3, K_DADO + 30 - 3, 0], fF: [gx + 6 * gs * .3, K_DADO + 30 - 3, 0] } };
   fG.lk = { ...LK_NER_C, headS: lerp(1.16, 1.0, g) };
   const fSsh = { x: 900, y: K_DADO + 40 - 48 * sS * .95, s: sS * 1.12, dir: 1, lk: LK_SEN, p: { torso: .05, hipN: 1.45, knN: 1.45, hipF: 1.4, knF: 1.4 } };
@@ -309,7 +310,7 @@ function sceneK(ctx, t) {
   cathedra(ctx, 790, K_FL, 1.15);
   const fS = { x: 760, y: K_FL - 186, s: sS, dir: 1, sty: STY_FR, lk: LK_SEN, seed: 7, idle: .5, extra: drape(LK_SEN.himCol),
     p: { torso: .06, neck: .08, head: .1 - .05 * k.hand, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
-    ik: { fN: [930, K_FL - 3, 0], fF: [890, K_FL - 3, 0] } };
+    ik: { fN: [880, K_FL - 3, 0], fF: [850, K_FL - 3, 0] } };
   // çocuğun omzu (dünya): joints
   const jb = joints(ctx, fB), shB = jointPt(ctx, jb.M, add(jb.J.shoulder, [-1.8, .2])); // omzun üstü (boyun değil: 'boğan el' okunmasın)
   const { J: JS0, M: MS0 } = joints(ctx, fS), th = jointPt(ctx, MS0, lerp2(JS0.hip, JS0.LN.knee, .55));
@@ -470,17 +471,20 @@ function roundTable(ctx, x, y, r, t) {
 // yaslanan (uzanan) figür: sol dirseği yastıkta, gövde öne-yukarı, bacaklar geriye (sedir boyunca); dir yüz yönü
 function recliner(f0, o = {}) {
   const lean = o.lean ?? .95;
-  return { ...f0, p: { torso: lean, neck: -.5 - (o.up || 0), head: -.25 + (o.nod || 0), hipN: -1.5, knN: -.12, hipF: -1.58, knF: .02, ankN: .9, ankF: .8,
+  // tur 3: kısa tunika (uzun giysi yatay bacakta bez torba gibi okunuyordu); yakın diz kalkık, uzak bacak düz: iki bacak ayrı, ayaklar görünür
+  const lk = { ...f0.lk, garment: 'short', khiton: { col: f0.lk.robeCol || '#3A2A22', edge: 1.1 }, himation: false };
+  return { ...f0, lk, p: { torso: lean, neck: -.5 - (o.up || 0), head: -.25 + (o.nod || 0), hipN: -1.95, knN: -.8, hipF: -1.52, knF: .06, ankN: .7, ankF: .9,
     handN: o.handN || 'flat', handF: 'flat', mouthFlat: true, ...(o.p || {}) } };
 }
-// bacakların üstüne örtü (himation): kalçadan ayak bileğine, sedirin üstüne dökülür
+// tur 3: örtü yalnız kalça ve uyluklarda (dizlerde biter, etek kıvrımlı); baldırlar ve ayaklar açık, iki bacak ayrı okunur (kefen değil)
 function legCover(ctx, f, col) {
   const { J, M } = joints(ctx, f), L = q => jointPt(ctx, M, q);
-  const hip = J.hip, kn = J.LN.knee, kf = J.LF.knee, an = J.LN.ank, af = J.LF.ank;
-  const pts = [[hip[0] + 8, hip[1] - 9], [hip[0] + 9, hip[1] + 4], lerp2(kn, kf, .5).map((v, i) => v + (i ? 5 : 0)), [lerp(an[0], af[0], .5), Math.max(an[1], af[1]) + 4], [lerp(an[0], af[0], .5) - 3, Math.min(an[1], af[1]) - 5], lerp2(kn, kf, .5).map((v, i) => v - (i ? 5 : 0)), [hip[0] - 9, hip[1] - 8]].map(L);
-  ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .8); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#120C09'; ctx.stroke(); ctx.clip();
-  ctx.strokeStyle = STY_FR.cut; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
-  for (let i = 1; i < 5; i++) { const a = L(lerp2(hip, lerp2(an, af, .5), i / 5).map((v, k) => v + (k ? -6 : 0))), b = L(lerp2(hip, lerp2(an, af, .5), i / 5 + .08).map((v, k) => v + (k ? 6 : 0))); ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(a[0] + 6, (a[1] + b[1]) / 2, ...b); ctx.stroke(); }
+  const hip = J.hip, kn = J.LN.knee, kf = J.LF.knee;
+  const pts = [[hip[0] + 7, hip[1] - 11], lerp2(hip, kn, .5).map((v, i) => v + (i ? -5 : 0)), [kn[0] + 1, kn[1] - 4], [kn[0] - 1.5, kn[1] + 2.5], lerp2(kn, kf, .5).map((v, i) => v + (i ? 3.5 : -.5)), [kf[0] - 1, kf[1] + 4], lerp2(hip, kf, .5).map((v, i) => v + (i ? 5.5 : 0)), [hip[0] + 8, hip[1] + 7]].map(L);
+  ctx.save(); ctx.beginPath(); spline(ctx, pts, true, .7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = '#120C09'; ctx.stroke(); ctx.clip();
+  ctx.strokeStyle = STY_FR.cut; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { const u = (i + .5) / 6, a = L([hip[0] + 4, lerp(hip[1] - 9, hip[1] + 5, u)]), b = L(lerp2(kn, kf, u).map((v, k) => v + (k ? 0 : 1.5))); const m = L(lerp2([hip[0] + 4, lerp(hip[1] - 9, hip[1] + 5, u)], lerp2(kn, kf, u), .5).map((v, k) => v + (k ? (i % 2 ? 1.2 : -1.2) : 0)));
+    ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...m, ...b); ctx.stroke(); }
   ctx.restore();
 }
 function door(ctx, x, y0, y1, w, open) { // arka duvarda çift kanatlı kapı; open 0..1 (kanatlar daralır, içerisi gece mavisi-gri)
@@ -499,27 +503,30 @@ function dinner(ctx, t, o) {
   { const r = rng(6); ctx.fillStyle = 'rgba(150,120,80,.16)'; for (let i = 0; i < 900; i++) ctx.fillRect(-300 + r() * 2600, D_FL + 4 + r() * 420, 5, 5);
     // mozaik bordürü perspektifle (zeminde, duvardan uzaklaşan çizgiler)
     ctx.strokeStyle = 'rgba(44,37,32,.55)'; ctx.lineWidth = 3; for (const yy of [D_FL + 24, D_FL + 36]) { ctx.beginPath(); ctx.moveTo(-400, yy); ctx.lineTo(2400, yy); ctx.stroke(); } }
-  door(ctx, 1700, 240, D_FL, 180, o.door || 0);
+  door(ctx, 1560, 240, D_FL, 170, o.door || 0);
   if (o.centurion) o.centurion(ctx);
   ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 1000, 800, 900, 'rgba(255,214,150,.45)'); ctx.restore();
   // sağ sedir (geride): iki dost, içe (sola) dönük
   const yB = 760, sB = 5.6, look = o.look || 0, gst = o.gesture || 0, drop = o.drop || 0;
-  couch(ctx, 1110, 1660, yB, { dx: -70, dy: -40, leg: 80, pillow: 1150, k: .85 });
-  const f1 = recliner({ x: 1230, y: yB - 14, s: sB, dir: -1, sty: STY_FR, lk: LK_DO1, seed: 61, idle: .6 }, { lean: .85, nod: .1 * drop });
-  const f2 = recliner({ x: 1500, y: yB - 16, s: sB, dir: -1, sty: STY_FR, lk: LK_DO2, seed: 62, idle: .6 }, { lean: .45, up: .1, nod: .14 * drop });
-  for (const f of [f1, f2]) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik = { hF: [sh[0] + 24 * f.dir, sh[1] + 70], hN: [sh[0] + 70 * f.dir, sh[1] + 64] }; }
-  { const { J, M } = joints(ctx, f1), sh = jointPt(ctx, M, J.shoulder); f1.ik.hN = lerp2(f1.ik.hN, [sh[0] + 62 * f1.dir, sh[1] + 46], gst); } // tur 2: el kendi göğsünün önünde (Seneca'nın yüzüne uzanmaz) // 'dostuyla': konuşur, el göğüs hizasında
-  if (o.turn) { f1.p.neck -= .25; f1.p.head -= .1; f2.p.head += .15 * drop; }
-  for (const f of [f2, f1]) { figure(ctx, f); legCover(ctx, f, f === f1 ? '#4A3C2C' : '#3E3A30'); }
+  couch(ctx, 1200, 1780, yB, { dx: -70, dy: -40, leg: 80, pillow: 1240, k: .85 });
+  const f1 = recliner({ x: 1300, y: yB - 14, s: sB, dir: -1, sty: STY_FR, lk: LK_DO1, seed: 61, idle: .6 }, { lean: .85, nod: .1 * drop });
+  // tur 3: dost 2 sedirin dış ucunda oturur (ayakları yerde): iki beden arasında boşluk
+  const f2 = { x: 1735, y: yB - 30, s: sB, dir: -1, sty: STY_FR, lk: LK_DO2, seed: 62, idle: .6, extra: drape(LK_DO2.himCol),
+    p: { torso: .06, neck: .06 + .2 * drop, head: .04 + .12 * drop, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [1620, yB + 108, 0], fF: [1650, yB + 108, 0] } };
+  { const { J, M } = joints(ctx, f2), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); f2.ik.hN = [th[0] - 10, th[1] - 12]; f2.ik.hF = [th[0] + 12, th[1] - 6]; }
+  for (const f of [f1]) { const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder); f.ik = { hF: [sh[0] + 24 * f.dir, sh[1] + 70], hN: [sh[0] + 38 * f.dir, sh[1] + 74] }; } // tur 3: el gövdeye yakın (Seneca'nın başına uzanmaz)
+  { const { J, M } = joints(ctx, f1), sh = jointPt(ctx, M, J.shoulder); f1.ik.hN = lerp2(f1.ik.hN, [sh[0] + 50 * f1.dir, sh[1] + 48], gst); } // tur 2: el kendi göğsünün önünde (Seneca'nın yüzüne uzanmaz) // 'dostuyla': konuşur, el göğüs hizasında
+  if (o.turn) { f1.p.neck -= .25; f1.p.head -= .1; }
+  figure(ctx, f2); figure(ctx, f1); legCover(ctx, f1, '#4A3C2C');
   roundTable(ctx, 1010, 905, 92, t);
   // sol sedir (önde): Seneca iç uçta (sağda) dirseğine yaslanır; Paulina ayak ucunda (solda) oturur, ona dönük
   const yA = 930, sA = 6.8;
-  couch(ctx, 250, 900, yA, { dx: 80, dy: -50, leg: 100, pillow: 840 });
+  couch(ctx, 170, 930, yA, { dx: 80, dy: -50, leg: 100, pillow: 880 });
   const pau = o.pale ? STY_FR_PALE : STY_FR, pl = o.pLook || 0;
-  const fP = { x: 330, y: yA - 22 - 18, s: sA * .92, dir: 1, sty: pau, lk: LK_PAU, seed: 71, idle: .5, extra: drape(LK_PAU.himCol),
-    p: { torso: .06, neck: .08 - .1 * pl + .2 * drop, head: .12 - .1 * pl + .1 * drop, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [470, yA + 128, 0], fF: [440, yA + 128, 0] } };
+  const fP = { x: 236, y: yA - 22 - 18, s: sA * .92, dir: 1, sty: pau, lk: LK_PAU, seed: 71, idle: .5, extra: drape(LK_PAU.himCol),
+    p: { torso: .06, neck: .08 - .1 * pl + .2 * drop, head: .12 - .1 * pl + .1 * drop, handN: 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [376, yA + 128, 0], fF: [346, yA + 128, 0] } };
   { const { J, M } = joints(ctx, fP), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); fP.ik.hN = [th[0] + 10, th[1] - 12]; fP.ik.hF = [th[0] - 12, th[1] - 6]; }
-  const fS = recliner({ x: 720, y: yA - 22, s: sA, dir: 1, sty: STY_FR, lk: LK_SEN, seed: 72, idle: .5 }, { lean: .9 });
+  const fS = recliner({ x: 790, y: yA - 22, s: sA, dir: 1, sty: STY_FR, lk: LK_SEN, seed: 72, idle: .5 }, { lean: .9 });
   { const sp = o.speak || 0, { J, M } = joints(ctx, fS), sh = jointPt(ctx, M, J.shoulder); fS.ik = { hF: [sh[0] + 30, sh[1] + 84], hN: lerp2([sh[0] + 60, sh[1] + 80], [sh[0] + 120, sh[1] + 40], sp) }; }
   figure(ctx, fS); legCover(ctx, fS, LK_SEN.himCol);
   figure(ctx, fP);
@@ -538,7 +545,7 @@ function sceneU(ctx, t) {
   const op = ramp(t, tY - .3, tY + .6, E.io2), give = ramp(t, tE - .1, tE + .7, E.io2);
   const centurion = c => {
     if (op < .3) return;
-    const sC = 4.5, x = 1790, fC = { x, y: D_FL - 48 * sC + 4, s: sC, dir: -1, sty: STY_FR, lk: LK_CEN, seed: 81, idle: .3, p: { torso: .0, neck: .02, head: 0, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x - 14, D_FL - 3, 0], fF: [x + 12, D_FL - 3, 0] } };
+    const sC = 4.5, x = 1645, fC = { x, y: D_FL - 48 * sC + 4, s: sC, dir: -1, sty: STY_FR, lk: LK_CEN, seed: 81, idle: .3, p: { torso: .0, neck: .02, head: 0, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true }, ik: { fN: [x - 14, D_FL - 3, 0], fF: [x + 12, D_FL - 3, 0] } };
     const { J, M } = joints(c, fC), sh = jointPt(c, M, J.shoulder), hip = jointPt(c, M, J.hip);
     fC.ik.hN = lerp2([hip[0] - 20, hip[1] - 30], [sh[0] - 150, sh[1] + 70], give); // ön kol öne, omuz hizasının altında (selam değil)
     figure(c, fC);

@@ -76,3 +76,10 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu, tur 1 ve 2). Kod `kapi/fres
   4. Kapak B'nin rengi bir "seneca" rakibine yakın (22 birim): zemin daha açık ya da kırmızıya.
   5. Uzaktaki masalar 168 px'te hâlâ tabure gibi.
 - **Set sahibinin soruları ve başkanın kararı:** Paulina'nın solgunluğu paletin kuralı olarak kalır (G03'te ten fildişi-griye çekilir). Vazo kırmızı figürü yalnız fresk duvarında küçük, çerçeveli bir Yunan resmi olarak (F15–F16, Atina'nın zehri: Sokrates bölümüne görsel bağ). Kapak B Tacitus sahnesine dönmez; masa dizisi kalır.
+
+### Merkezin K3 notu (2 Aralık): GEÇTİ, bir engelleyiciyle; tur 3'te işlendi
+- **Engelleyici (simge):** defne taçlı gölgenin öne uzanan düz kolu "Roma selamı" (bugün faşist selam) okunuyordu. Tur 3: gölgenin kolları yanda, büyüme animasyonunun hiçbir karesinde düz ön kol yok (kapak A ve K4 tam boyda ve 168 px'te bakıldı). **Seri için simge listesine öneri:** "Roma bağlamında defne + düz uzanan kol = selam".
+- Kefen: bacaklar ayrı, ayaklar görünür, örtü yalnız uylukta, bedenler arası boşluk. Gövdede not: yaslanan figürler şimdi yüzüstü uzanmış gibi; dirsekte yarı oturur duruş (göğüs dik) gövde planlarında kurulacak.
+- Kapaklar süre rozeti alanından çıktı; kapak B zemini açıldı (en yakın rakip 22 → 36 birim).
+- Marcus: fresk paleti Roma bölümlerinin ortak dili (merkezin kararı).
+- Özet: `kapi/kareler/ozet_tur3.jpg`.
