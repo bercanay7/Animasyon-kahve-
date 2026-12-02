@@ -1,0 +1,532 @@
+{
+ "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
+ "revizyon": "rev1 (2 Aralık 2026): K1 düzeltilmiş okuma (defter + okunmayan mektuplar); kaynak denetimi sürüyor",
+ "not": "Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.",
+ "segments": [
+  {
+   "id": "A01",
+   "bolum": "Kanca",
+   "tts": "[calmly] Tuna kıyısında bir ordu çadırı. Kandilin ışığında bir adam, kimse okusun diye yazılmamış bir deftere yazıyor.",
+   "alt": "Tuna kıyısında bir ordu çadırı. Kandilin ışığında bir adam, kimse okusun diye yazılmamış bir deftere yazıyor.",
+   "kaynak": "İşaretli canlandırma (çadır, kandil). Defterin hitabı hep \"sen\"; başlıksız (Long girişi 761–771). Kapak A vaadi 0:00–0:05.",
+   "isaret": "T merak (D1 tohumu)"
+  },
+  {
+   "id": "A02",
+   "bolum": "Kanca",
+   "tts": "[calmly] Kendine sen diye sesleniyor: Dikkat et, Sezarlaşma. O boyaya boyanma.",
+   "alt": "Kendine \"sen\" diye sesleniyor: \"Dikkat et, Sezarlaşma. O boyaya boyanma.\"",
+   "kaynak": "KD VI.30 \"ὅρα μὴ ἀποκαισαρωθῇς, μὴ βαφῇς\" (Leopold 404). Görüntü: defter satırı Yunanca, okunaksız; Türkçesi seste."
+  },
+  {
+   "id": "A03",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bu adam Roma İmparatoru Markus Avrelius. Dünyanın en güçlü adamı.",
+   "alt": "Bu adam Roma İmparatoru Marcus Aurelius. Dünyanın en güçlü adamı.",
+   "kaynak": "Kimlik cümlesi kancada tek cümle (köprü yok)."
+  },
+  {
+   "id": "A04",
+   "bolum": "Kanca",
+   "tts": "[calmly] Aynı adam bir gün, kendisine ihanet edenlerin mektuplarını okumadan yok ettirdi.",
+   "alt": "Aynı adam bir gün, kendisine ihanet edenlerin mektuplarını okumadan yok ettirdi.",
+   "kaynak": "DIO 72.29.2 (Yunanca K2: DOGRULAMA). Kapak B vaadi ~0:12. \"Yaktı\" değil \"yok ettirdi\": Dio'nun fiili K2'de (ἀνεῖλεν/κατέκαυσε?).",
+   "isaret": "T merak (D2)"
+  },
+  {
+   "id": "A05",
+   "bolum": "Kanca",
+   "tts": "[calmly] Adlarını bile öğrenmek istemedi.",
+   "alt": "Adlarını bile öğrenmek istemedi.",
+   "kaynak": "DIO 72.29.2 \"not learn even the name\". Kapak B yazısı \"ADLARINI BİLMEK İSTEMEDİ\" burada karşılanır."
+  },
+  {
+   "id": "A06",
+   "bolum": "Kanca",
+   "tts": "[calmly] Ben bu hikâyede imparatora değil, defterine bakıyorum. Ve o defteri bugün okuyan bize.",
+   "alt": "Ben bu hikâyede imparatora değil, defterine bakıyorum. Ve o defteri bugün okuyan bize.",
+   "kaynak": "Kurye \"ben\" 1 (göz ilanı)."
+  },
+  {
+   "id": "A07",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bugün Kendime Düşünceler diye okuduğumuz bu defter, bize nasıl geldi?",
+   "alt": "Bugün Kendime Düşünceler diye okuduğumuz bu defter, bize nasıl geldi?",
+   "kaynak": "Merak D1; cevap G03–G05 (olay: piskoposun yenilettiği nüsha, 1559 baskısı, kayıp el yazması).",
+   "isaret": "T merak (D1)"
+  },
+  {
+   "id": "B01",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] Roma. Geç bir Roma kaynağına göre, on iki yaşında bir çocuk kaba bir Yunan pelerini giyiyor ve yerde yatıyor.",
+   "alt": "Roma. Geç bir Roma kaynağına göre, on iki yaşında bir çocuk kaba bir Yunan pelerini giyiyor ve yerde yatıyor.",
+   "kaynak": "HA Marcus 2.6 (pallium, humi cubaret). Bölümün tek çekincesi (\"geç bir Roma kaynağı\") burada, sahnenin başında; HA'nın sonraki kullanımları (13.3 veba) işaretsiz."
+  },
+  {
+   "id": "B02",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] Filozoflar böyle yaşar diye. Annesi yalvarınca, yere bir post serilmesine razı oluyor.",
+   "alt": "Filozoflar böyle yaşar diye. Annesi yalvarınca, yere bir post serilmesine razı oluyor.",
+   "kaynak": "HA 2.6 \"vix autem matre agente instrato pellibus lectulo accubaret\"."
+  },
+  {
+   "id": "B03",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] Hocalarından biri bir gün ona kendi kitaplığından bir defter veriyor: köle doğmuş bir filozofun, Epiktetos'un ders notları.",
+   "alt": "Hocalarından biri bir gün ona kendi kitaplığından bir defter veriyor: köle doğmuş bir filozofun, Epiktetos'un ders notları.",
+   "kaynak": "KD I.7 \"τὸ ἐντυχεῖν τοῖς Ἐπικτητείοις ὑπομνήμασιν, ὧν οἴκοθεν μετέδωκε\" (Rusticus; ad verilmez). Seri göz kırpışı (merkez: tek cümle). \"Bir gün\" ve yaş: metin vermiyor."
+  },
+  {
+   "id": "B04",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] Markus bunu, kendi defterinde hocalarına teşekkür ettiği sayfada sayar.",
+   "alt": "Marcus bunu, kendi defterinde hocalarına teşekkür ettiği sayfada sayar.",
+   "kaynak": "KD Kitap I (teşekkür listesi). Olay olarak: defterin ilk kitabı bir teşekkür listesi."
+  },
+  {
+   "id": "B05",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] On yedi yaşında hayatı değişiyor: imparator onu tahtın varisleri arasına alıyor.",
+   "alt": "On yedi yaşında hayatı değişiyor: imparator onu tahtın varisleri arasına alıyor.",
+   "kaynak": "HA 5.1–6 (on sekizinci yaşında evlat edinme; Hadrianus adsız). Yaş K2: \"on sekizinci yaşında\" = 17."
+  },
+  {
+   "id": "B06",
+   "bolum": "Filozof çocuk",
+   "tts": "[calmly] Yirmi üç yıl sonra, yüz altmış bir yılında, tahta oturuyor. Dünyanın en güçlü adamı artık bir filozof.",
+   "alt": "Yirmi üç yıl sonra, 161'de, tahta oturuyor. Dünyanın en güçlü adamı artık bir filozof.",
+   "kaynak": "138 → 161 (K2). Platon'un sözü (HA 27.7) kullanılmadı: ad sınırı ve seri ipi filmde söylenmez (merkez)."
+  },
+  {
+   "id": "C01",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Ama tahtta onu bekleyen ilk şey felsefe değil.",
+   "alt": "Ama tahtta onu bekleyen ilk şey felsefe değil.",
+   "kaynak": "Bölüm köprüsü (olaya bağlanır, C02).",
+   "isaret": "T bölüm sorusu"
+  },
+  {
+   "id": "C02",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Doğudan dönen ordu yanında bir salgın getiriyor. Roma'da ölüleri arabalarla taşıyorlar.",
+   "alt": "Doğudan dönen ordu yanında bir salgın getiriyor. Roma'da ölüleri arabalarla taşıyorlar.",
+   "kaynak": "HA 13.3 \"tanta autem pestilentia fuit ut vehiculis cadavera sint exportata serracisque\". Doğudan gelişi: HA Verus 8.1–2 (K2). Dram ölçüsü: siluet, arabalar uzakta, kalabalıkta siluetler değmez."
+  },
+  {
+   "id": "C03",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Aynı yıllarda kuzeyden kabileler Tuna'yı geçiyor.",
+   "alt": "Aynı yıllarda kuzeyden kabileler Tuna'yı geçiyor.",
+   "kaynak": "HA 12.13, 14.1 (Marcomanni savaşı; K2)."
+  },
+  {
+   "id": "C04",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Hazine boş. İmparator yeni vergi koymuyor; sarayın eşyalarını, karısının mücevherlerini Forum'da satışa çıkarıyor.",
+   "alt": "Hazine boş. İmparator yeni vergi koymuyor; sarayın eşyalarını, karısının mücevherlerini Forum'da satışa çıkarıyor.",
+   "kaynak": "DIO 72 parçaları (Cary numarası K2; Yunanca); HA 17.4–5."
+  },
+  {
+   "id": "C05",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Sonra kendisi Tuna kıyısına gidiyor. Filozof imparator yıllarını ordugâhlarda geçirecek.",
+   "alt": "Sonra kendisi Tuna kıyısına gidiyor. Filozof imparator yıllarını ordugâhlarda geçirecek.",
+   "kaynak": "HA 14, 17; Long girişi 170–177."
+  },
+  {
+   "id": "C06a",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Dönemin bir senatörü, tarihçi Dio, onu orada şöyle anlatır: bedeni zayıf, soğuğa dayanamıyor; çok az yiyor, o da yalnız geceleri.",
+   "alt": "Dönemin bir senatörü, tarihçi Dio, onu orada şöyle anlatır: bedeni zayıf, soğuğa dayanamıyor; çok az yiyor, o da yalnız geceleri.",
+   "kaynak": "DIO 72.6.4 (Cary bölüm 6; Yunanca K2). Okuyucu Dio ilk perdede ekilir."
+  },
+  {
+   "id": "C06b",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Savaşın arasında davaları dinliyor; aynı davaya on bir, on iki gün ayırdığı oluyor, kimi zaman geceleri de.",
+   "alt": "Savaşın arasında davaları dinliyor; aynı davaya on bir, on iki gün ayırdığı oluyor, kimi zaman geceleri de.",
+   "kaynak": "DIO 72.6.1–2."
+  },
+  {
+   "id": "C06",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Defterin bazı sayfaları bu ordugâhlardan kalma. Bir bölümün sonunda şu not var: Kuadilerin ülkesinde, Granua kıyısında.",
+   "alt": "Defterin bazı sayfaları bu ordugâhlardan kalma. Bir bölümün sonunda şu not var: Quadi'lerin ülkesinde, Granua kıyısında.",
+   "kaynak": "KD Kitap I sonu \"Τὰ ἐν Κουάδοις πρὸς τῷ Γρανούᾳ\" (Leopold 061)."
+  },
+  {
+   "id": "C07",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Bir başka yerde: Karnuntum'da.",
+   "alt": "Bir başka yerde: Carnuntum'da.",
+   "kaynak": "KD \"Τὰ ἐν Καρνούντῳ\" (Leopold 102; II sonu mu III başı mı: K2, anlatım yer belirtmiyor)."
+  },
+  {
+   "id": "C08",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Bir sayfada kendine bir örümcek anlatıyor.",
+   "alt": "Bir sayfada kendine bir örümcek anlatıyor.",
+   "kaynak": "KD X.10."
+  },
+  {
+   "id": "C09",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Örümcek bir sinek yakalayınca övünür. Biri bir tavşan yakalayınca övünür, biri bir yaban domuzu, biri de Sarmatları.",
+   "alt": "Örümcek bir sinek yakalayınca övünür. Biri bir tavşan yakalayınca övünür, biri bir yaban domuzu, biri de Sarmatları.",
+   "kaynak": "KD X.10 (Ἀράχνιον μυῖαν θηράσαν μέγα φρονεῖ… ἄλλος Σαρμάτας). Balık ve ayı kısaltıldı."
+  },
+  {
+   "id": "C10",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Sonra soruyor: İlkelerine bakarsan, hepsi soyguncu değil mi?",
+   "alt": "Sonra soruyor: \"İlkelerine bakarsan, hepsi soyguncu değil mi?\"",
+   "kaynak": "KD X.10 \"οὐχὶ λῃσταὶ οὗτοι, ἐὰν τὰ δόγματα ἐξετάζῃς;\""
+  },
+  {
+   "id": "C11",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Sarmatlara karşı savaşan ordunun başında kendisi var. Savaşı bırakmıyor.",
+   "alt": "Sarmatlara karşı savaşan ordunun başında kendisi var. Savaşı bırakmıyor.",
+   "kaynak": "Long dipnotu (6071); DIO 72.16 (Iazyges/Sarmatlar; K2).",
+   "isaret": "BEDEL 1 / TEPKİ 1"
+  },
+  {
+   "id": "C12",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Bir başka sayfada Epiktetos'tan bir cümle kopyalıyor: Çocuğunu öperken içinden, yarın belki öleceksin, de.",
+   "alt": "Bir başka sayfada Epiktetos'tan bir cümle kopyalıyor: \"Çocuğunu öperken içinden, yarın belki öleceksin, de.\"",
+   "kaynak": "KD XI.34 (Epiktetos III.24.88). Seri dikişi ikinci kez, kaynağın içinde."
+  },
+  {
+   "id": "C13",
+   "bolum": "Veba ve savaş",
+   "tts": "[calmly] Markus çocuklarının çoğunu küçükken kaybetti. Oğullarından yalnız biri büyüyecek: Kommodus.",
+   "alt": "Marcus çocuklarının çoğunu küçükken kaybetti. Oğullarından yalnız biri büyüyecek: Commodus.",
+   "kaynak": "Çocuk sayısı K2 (telifsiz kaynak yoksa sayı verilmez). Commodus ilk perdede ekilir (doruk kuralı). Görüntü: küçük siluetler, mezar yok."
+  },
+  {
+   "id": "D01",
+   "bolum": "İhanet",
+   "tts": "[calmly] Peki bu defter, gerçek bir ihanetle karşılaşınca ne yapıyor?",
+   "alt": "Peki bu defter, gerçek bir ihanetle karşılaşınca ne yapıyor?",
+   "kaynak": "Bölüm sorusu; cevap D08 ve E06–E08 (olay).",
+   "isaret": "T bölüm sorusu (D3)"
+  },
+  {
+   "id": "D02",
+   "bolum": "İhanet",
+   "tts": "[calmly] Yıl yüz yetmiş beş. İmparatorun en güvendiği generali Avidius Kasius, Doğudaki orduların başında.",
+   "alt": "Yıl 175. İmparatorun en güvendiği generali Avidius Cassius, Doğu'daki orduların başında.",
+   "kaynak": "DIO 72.22.2–3; HA Avidius Cassius (K2)."
+  },
+  {
+   "id": "D03",
+   "bolum": "İhanet",
+   "tts": "[calmly] Bir söylenti yayılıyor: Markus ölmüş. General kendini imparator ilan ediyor.",
+   "alt": "Bir söylenti yayılıyor: Marcus ölmüş. General kendini imparator ilan ediyor.",
+   "kaynak": "DIO 72.22.3–23 (söylenti; Faustina'nın payı anlatılmaz)."
+  },
+  {
+   "id": "D04",
+   "bolum": "İhanet",
+   "tts": "[calmly] Ama Markus ölmemiş.",
+   "alt": "Ama Marcus ölmemiş.",
+   "kaynak": "Olay."
+  },
+  {
+   "id": "D05",
+   "bolum": "İhanet",
+   "tts": "[calmly] Tarihçi Dio, Markus'un bu haber üzerine askerlerine yaptığı konuşmayı aktarır.",
+   "alt": "Tarihçi Dio, Marcus'un bu haber üzerine askerlerine yaptığı konuşmayı aktarır.",
+   "kaynak": "DIO 72.24–26. Okuyucu ekimi: Dio adı burada (ilk perde). \"Konuşmayı aktarır\": antik tarihçilerin konuşmaları kendi kalemidir; \"aktarır\" yeterli, ikinci çekince yok."
+  },
+  {
+   "id": "D06",
+   "bolum": "İhanet",
+   "tts": "[calmly] Markus'a göre korkulacak tek bir şey var: generalin kendini öldürmesi, ya da birinin onu öldürmesi.",
+   "alt": "Marcus'a göre korkulacak tek bir şey var: generalin kendini öldürmesi, ya da birinin onu öldürmesi.",
+   "kaynak": "DIO 72.26.1 (Cary metni satır 98–101; Yunanca K2)."
+  },
+  {
+   "id": "D07",
+   "bolum": "İhanet",
+   "tts": "[calmly] Çünkü o zaman büyük bir ödülden mahrum kalacak.",
+   "alt": "Çünkü o zaman büyük bir ödülden mahrum kalacak.",
+   "kaynak": "DIO 72.26.2."
+  },
+  {
+   "id": "D08",
+   "bolum": "İhanet",
+   "tts": "[calmly] Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
+   "alt": "Ödül şu: kendisine haksızlık edeni affetmek. Dostluğu bozana dost kalmak.",
+   "kaynak": "DIO 72.26.2.",
+   "isaret": "T cevap (D3) / ÖDÜL"
+  },
+  {
+   "id": "E01",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Üç ay sonra yeni bir haber geliyor.",
+   "alt": "Üç ay sonra yeni bir haber geliyor.",
+   "kaynak": "DIO 72.27.3 (\"üç ay altı gün\")."
+  },
+  {
+   "id": "E02",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Avidius Kasius yolda kendi subaylarından birinin saldırısına uğramış ve öldürülmüş.",
+   "alt": "Avidius Cassius yolda kendi subaylarından birinin saldırısına uğramış ve öldürülmüş.",
+   "kaynak": "DIO 72.27.3 (bir yüzbaşı yaraladı, bir başkası öldürdü; K2 Yunanca). Dram ölçüsü: uzak siluet, kan yok."
+  },
+  {
+   "id": "E03",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Başını kesip Markus'a getiriyorlar. Markus bakmıyor; gömülmesini emrediyor.",
+   "alt": "Başını kesip Marcus'a getiriyorlar. Marcus bakmıyor; gömülmesini emrediyor.",
+   "kaynak": "DIO 72.28.1; HA 25.2–3. Görüntüde baş yok: örtülü sepet, bakmayan yüz."
+  },
+  {
+   "id": "E04",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı.",
+   "alt": "Bence bu hikâyenin bedeli burada: affetmeyi en büyük ödül sayan adamın elinden, o ödül alındı.",
+   "kaynak": "Kurye \"ben\" 2 (yargı, bedel anı).",
+   "isaret": "BEDEL 2 (doruk)"
+  },
+  {
+   "id": "E05",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Sonra isyancıların sandıklarında bulunan yazılar önüne getiriliyor: kimin kime ne yazdığını gösteren mektuplar.",
+   "alt": "Sonra isyancıların sandıklarında bulunan yazılar önüne getiriliyor: kimin kime ne yazdığını gösteren mektuplar.",
+   "kaynak": "DIO 72.29.2 (Pudens'in sandıkları; ad verilmez)."
+  },
+  {
+   "id": "E06",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Markus hiçbirini okumuyor. Hepsini yok ettiriyor.",
+   "alt": "Marcus hiçbirini okumuyor. Hepsini yok ettiriyor.",
+   "kaynak": "DIO 72.29.2.",
+   "isaret": "TEPKİ 2"
+  },
+  {
+   "id": "E07",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Dio nedenini de yazar: komplocuların adlarını öğrenip, istemeden onlardan nefret etmek zorunda kalmamak için.",
+   "alt": "Dio nedenini de yazar: komplocuların adlarını öğrenip, istemeden onlardan nefret etmek zorunda kalmamak için.",
+   "kaynak": "DIO 72.29.2 \"in order that he might not learn even the name… and so be reluctantly forced to hate them\".",
+   "isaret": "T cevap (D2)"
+  },
+  {
+   "id": "E08",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Aynı yerde ikinci bir anlatı da verir: mektupları imparatorun bir komutanı bulmuş ve imparator kızarsa yalnız ben ölürüm diyerek kendisi yakmış.",
+   "alt": "Aynı yerde ikinci bir anlatı da verir: mektupları imparatorun bir komutanı bulmuş ve \"imparator kızarsa yalnız ben ölürüm\" diyerek kendisi yakmış.",
+   "kaynak": "DIO 72.29.2 (Verus'un anlatısı; ad verilmez)."
+  },
+  {
+   "id": "E09",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Hangisi doğru, bilmiyoruz. Bildiğimiz şu: mektuplar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor.",
+   "alt": "Hangisi doğru, bilmiyoruz. Bildiğimiz şu: mektuplar okunmadan yok oldu; içlerindeki adları bugün de kimse bilmiyor.",
+   "kaynak": "Olay olgu düzeyinde kapanır.",
+   "isaret": "T cevap (D2) kapanış"
+  },
+  {
+   "id": "E09a",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Aynı günlerde karısı da ölüyor.",
+   "alt": "Aynı günlerde karısı da ölüyor.",
+   "kaynak": "DIO 72.29.1 (Faustina adsız; ölüm nedeni söylentisi anlatılmaz). Görüntü: boş sedir, örtü yüzde değil."
+  },
+  {
+   "id": "E09b",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Markus senatoya bir mektup yazıyor: isyana katılanlardan hiçbiri öldürülmesin.",
+   "alt": "Marcus senatoya bir mektup yazıyor: isyana katılanlardan hiçbiri öldürülmesin.",
+   "kaynak": "DIO 72.30.1."
+  },
+  {
+   "id": "E09c",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Ve ekliyor: Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin.",
+   "alt": "Ve ekliyor: \"Benim saltanatımda hiçbiriniz, ne benim oyumla ne sizinkiyle öldürülmesin.\"",
+   "kaynak": "DIO 72.30.2.",
+   "isaret": "TEPKİ 2b"
+  },
+  {
+   "id": "E10",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Defterinin bir sayfası şöyle başlar: Sabah kendine söyle: bugün nankörle, kibirliyle, hainle karşılaşacağım.",
+   "alt": "Defterinin bir sayfası şöyle başlar: \"Sabah kendine söyle: bugün nankörle, kibirliyle, hainle karşılaşacağım.\"",
+   "kaynak": "KD II.1 (ἀχαρίστῳ, ὑβριστῇ, δολίῳ…). Kısaltılmış liste."
+  },
+  {
+   "id": "E11",
+   "bolum": "Okunmayan mektuplar",
+   "tts": "[calmly] Ve şöyle sürer: Hiçbirine kızamam, hiçbirinden nefret edemem.",
+   "alt": "Ve şöyle sürer: \"Hiçbirine kızamam, hiçbirinden nefret edemem.\"",
+   "kaynak": "KD II.1 \"οὔτε ὀργίζεσθαι τῷ συγγενεῖ οὔτε ἀπέχθεσθαι αὐτῷ\" (K2: tam yer ve anlamı: \"akrabama\", yani insan soyuna)."
+  },
+  {
+   "id": "F01",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Ertesi yıl Markus Atina'ya gidiyor.",
+   "alt": "Ertesi yıl Marcus Atina'ya gidiyor.",
+   "kaynak": "DIO 72.31.1 (176; Eleusis anlatılmaz)."
+  },
+  {
+   "id": "F02",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Orada her bilim dalı için maaşlı hocalar atıyor. Kürsülerden biri, Aristoteles'in okulunun.",
+   "alt": "Orada her bilim dalı için maaşlı hocalar atıyor. Kürsülerden biri, Aristoteles'in okulunun.",
+   "kaynak": "DIO 72.31.3; Aristoteles kürsüsü: Lukianos Eunuchos 3, Philostratos VS II.2 (K2). Bitiş ekranının tohumu."
+  },
+  {
+   "id": "F02a",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Roma'ya döndüğünde halka yıllardır uzakta olduğunu söylüyor. Kalabalık sekiz diye bağırıyor, elleriyle de sekizi gösteriyor.",
+   "alt": "Roma'ya döndüğünde halka yıllardır uzakta olduğunu söylüyor. Kalabalık \"Sekiz!\" diye bağırıyor, elleriyle de sekizi gösteriyor.",
+   "kaynak": "DIO 72.32.1 (sekiz yıl, sekiz altın)."
+  },
+  {
+   "id": "F02b",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Markus gülümsüyor, o da sekiz diyor; herkese o güne kadar görülmemiş bir bağış dağıtıyor.",
+   "alt": "Marcus gülümsüyor, o da \"sekiz\" diyor; herkese o güne kadar görülmemiş bir bağış dağıtıyor.",
+   "kaynak": "DIO 72.32.1."
+  },
+  {
+   "id": "F03",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Sonra yeniden Tuna'ya, savaşa dönüyor. Bu kez yanında on altı yaşındaki oğlu Kommodus var.",
+   "alt": "Sonra yeniden Tuna'ya, savaşa dönüyor. Bu kez yanında on altı yaşındaki oğlu Commodus var.",
+   "kaynak": "Commodus doğum 31.08.161; Tuna'ya çıkış 3.08.178 (HA notu; K2) → 16 yaşında."
+  },
+  {
+   "id": "F04",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Mart yüz seksen. Ordugâhta Markus hastalanıyor.",
+   "alt": "Mart 180. Ordugâhta Marcus hastalanıyor.",
+   "kaynak": "Long girişi 271–275; DIO 72.33.4 (hekim söylentisi kullanılmaz)."
+  },
+  {
+   "id": "F05",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Ölüm döşeğinde nöbetçi subay ondan o günün parolasını istiyor.",
+   "alt": "Ölüm döşeğinde nöbetçi subay ondan o günün parolasını istiyor.",
+   "kaynak": "DIO 72.34.1 (χιλίαρχος, σύνθημα; K2)."
+  },
+  {
+   "id": "F06",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Markus diyor ki: Doğan güneşe git. Ben artık batıyorum.",
+   "alt": "Marcus diyor ki: \"Doğan güneşe git. Ben artık batıyorum.\"",
+   "kaynak": "DIO 72.34.1.",
+   "isaret": "TEPKİ 3"
+  },
+  {
+   "id": "F07",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Doğan güneş, on sekiz yaşındaki Kommodus'tu.",
+   "alt": "Doğan güneş, on sekiz yaşındaki Commodus'tu.",
+   "kaynak": "Doğum 161 → Mart 180: 18.",
+   "isaret": "T cevap (D4)"
+  },
+  {
+   "id": "F08",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Babası kendine Sezarlaşma diye yazmıştı. Oğlu tahta çıkınca kendine Herkül adını verdi, Roma'yı kendi kolonisi ilan etti.",
+   "alt": "Babası kendine \"Sezarlaşma\" diye yazmıştı. Oğlu tahta çıkınca kendine Herkül adını verdi, Roma'yı kendi kolonisi ilan etti.",
+   "kaynak": "DIO 73.15.2 (Herkül; \"Ölümsüz, Talihli Koloni\"); HA Commodus 8.6–9. Son fatura (merkez: iki-üç cümle).",
+   "isaret": "BEDEL 3"
+  },
+  {
+   "id": "F09",
+   "bolum": "Doğan güneş",
+   "tts": "[calmly] Dio, Markus'u anlattığı satırları şöyle bitirir: Tarihimiz artık altından bir krallıktan, demir ve pas krallığına iniyor.",
+   "alt": "Dio, Marcus'u anlattığı satırları şöyle bitirir: \"Tarihimiz artık altından bir krallıktan, demir ve pas krallığına iniyor.\"",
+   "kaynak": "DIO 72.36.4."
+  },
+  {
+   "id": "G01",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Peki ya defter?",
+   "alt": "Peki ya defter?",
+   "kaynak": "D1 dönüşü (çerçeve).",
+   "isaret": "T merak (D1)"
+  },
+  {
+   "id": "G02",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Onu yazdığı yıllarda kimse ondan söz etmiyor. İlk izleri yüzyıllar sonra çıkıyor.",
+   "alt": "Onu yazdığı yıllarda kimse ondan söz etmiyor. İlk izleri yüzyıllar sonra çıkıyor.",
+   "kaynak": "K2: çağdaş kaynaklarda defter yok mu; Themistios (4. yy) anışı."
+  },
+  {
+   "id": "G03",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Yaklaşık yedi yüz yıl sonra bir piskopos bir mektup yazıyor: elinde imparator Markus'un çok yararlı bir kitabı var; eskimiş, yenisini yazdırmış.",
+   "alt": "Yaklaşık yedi yüz yıl sonra bir piskopos bir mektup yazıyor: elinde imparator Marcus'un çok yararlı bir kitabı var; eskimiş, yenisini yazdırmış.",
+   "kaynak": "Arethas, Demetrios'a mektup (~907; K2 Yunanca). Ad verilmez."
+  },
+  {
+   "id": "G04",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Bin beş yüz elli dokuzda Zürih'te bir bilgin kitabı ilk kez basıyor. Kitabın bir adı yok; ona bir ad veriyor: Kendine.",
+   "alt": "1559'da Zürih'te bir bilgin kitabı ilk kez basıyor. Kitabın bir adı yok; ona bir ad veriyor: Kendine.",
+   "kaynak": "Xylander baskısı (yıl K2: Long 1558 diyor); başlık τὰ εἰς ἑαυτόν (Long 761–771)."
+  },
+  {
+   "id": "G05",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Kullandığı el yazması sonra kayboluyor. Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan el yazmasına dayanıyor.",
+   "alt": "Kullandığı el yazması sonra kayboluyor. Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan el yazmasına dayanıyor.",
+   "kaynak": "Long girişi 761–766 (K2: Haines girişiyle).",
+   "isaret": "T cevap (D1)"
+  },
+  {
+   "id": "G06",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Bugün Kendime Düşünceler, kitapçıların kişisel gelişim raflarında duruyor.",
+   "alt": "Bugün Kendime Düşünceler, kitapçıların kişisel gelişim raflarında duruyor.",
+   "kaynak": "Arama kapısı (\"kendime düşünceler\"). Raf gözlemi: genel bilgi."
+  },
+  {
+   "id": "G07",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Bu defteri okurken akla hep bir sahne geliyor: okunmadan yok olan mektuplar.",
+   "alt": "Bu defteri okurken akla hep bir sahne geliyor: okunmadan yok olan mektuplar.",
+   "kaynak": "İşaretli okuma; birinci tekil yok (kurye \"ben\" yalnız A06 ve E04).",
+   "isaret": "M (okuma)"
+  },
+  {
+   "id": "G08",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Markus başkalarının mektuplarını okumayı reddetti. Biz onun kimseye açmadığı defterini okuyoruz.",
+   "alt": "Marcus başkalarının mektuplarını okumayı reddetti. Biz onun kimseye açmadığı defterini okuyoruz.",
+   "kaynak": "Ayna; olgu iki yanda (E06, G06)."
+  },
+  {
+   "id": "G09",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Bir okumaya göre bu defter de bir mektuptu; yalnız alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
+   "alt": "Bir okumaya göre bu defter de bir mektuptu; yalnız alıcısı kendisiydi. Biz o mektubu bize gelmiş gibi okuyoruz.",
+   "kaynak": "İşaretli okuma; açılan merak (saygı mı, ihlal mi) okumayla kapanır, hüküm açık.",
+   "isaret": "M (işaretli okuma)"
+  },
+  {
+   "id": "G10",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Kimse okumayacak sansan, kendine ne yazardın? Ve birinin mektupları elinde olsa, okumadan yakabilir miydin?",
+   "alt": "Kimse okumayacak sansan, kendine ne yazardın? Ve birinin mektupları elinde olsa, okumadan yakabilir miydin?",
+   "kaynak": "Son soru (izleyicinin hayatından; başlık ve kapak B).",
+   "isaret": "SON SORU"
+  },
+  {
+   "id": "G11",
+   "bolum": "Defterin yolculuğu",
+   "tts": "[calmly] Serinin son bölümünde, Markus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
+   "alt": "Serinin son bölümünde, Marcus'un kürsü kurduğu okula dönüyoruz: Atina'dan kaçan filozofa, Aristoteles'e. Ekranda.",
+   "kaynak": "Bitiş ekranı (son 20 sn içinde \"Ekranda\"; seslendirmeden sonra süre − 20 ≤ ekranda ölçülür). Sıradaki: Aristoteles (26 Aralık).",
+   "isaret": "BİTİŞ"
+  }
+ ]
+}
