@@ -18,7 +18,7 @@ Yayın: 26 Aralık 2026 Cuma, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrat
 ## 2. Konu ve talep kontrolü (3 Aralık, `araclar/talep/talep.py`, `iki_dil.py`)
 | Sorgu | İlk 10 medyan | Son 12 ay: sayı / medyan / 1.000 altı | Okuma |
 |---|---|---|---|
-| sokrates | 185.912 | 10 / 185.912 / 0 | **güçlü kapı, yer var** (ilk çalıştırmada sayfa boş döndü; ikincide ölçüldü) |
+| sokrates | 185.912 | 10 / 185.912 / 0 | **kirli, ölçü geçersiz:** rakip akışta görüldü, düz "sokrates" araması Socrates Dergi (spor) videolarıyla dolu. Filozof talebi aşağıdaki iki satırdan okunur |
 | sokrates hikayesi | 291.188 | 4 / 185.958 / 0 | güçlü; niyet "hayat hikâyesi" |
 | sokrates kimdir | 142.369 | 4 / 185.958 / 0 | güçlü; niyet biyografi |
 | sokrates'in savunması | 47.492 | 2 / 15.965 / 0 | orta; niyet kitap özeti ve sesli kitap |
@@ -30,6 +30,7 @@ Yayın: 26 Aralık 2026 Cuma, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrat
 | platon | 153.300 | 6 / 51.312 / 0 | kirli ("platonik") |
 | sisifos (kontrol) | 27.364 | 2 / 70.586 / 0 | kanalın kapısı, karşılaştırma için |
 
+- **Düzeltme (rakip akıştan sonra):** filozofun tanıdık kapısı "sokrates hikayesi" ve "sokrates kimdir"; ikisi de güçlü ve yeni videolar iyi izleniyor. Başlıkta ad yine önde; "Sokrates" kelimesi tek başına arama getirmez, tanınmayla tıklamayı taşır.
 - Otomatik tamamlamada "sokrates'in ölümü **tablosu inceleme**" var: David'in tablosu Türk izleyicinin bildiği bir görüntü. Kapak B buna dayanıyor.
 - İki dil: "socrates" EN ilk 10 medyanı 210 B; "why socrates did not escape" EN'de bile boş (medyan 46). TR'deki rakip başlıklar "Niçin ölümü seçti?", "Neden idama mahkûm edildi?", "Neden kaçmadı?". **Sonuç:** "neden kaçmadı / neden öldü" sorusunu soran çok; Platon'un yokluğunu anlatan yok. Açımız ayrışıyor.
 - **Arama niyeti (c):** "sokrates" ve "sokrates hikayesi" arayan hikâyeyi istiyor: anlatımımız uyuyor. Ana kelime **"Sokrates'in hikâyesi"**, ikincil "Sokrates'in ölümü", "Sokrates ve Platon", "Sokrates'in savunması". Açıklamanın ilk cümlesinde ve anlatımda geçer. (Trafiğin ~%80'i ana sayfa; arama küçük pay.)
@@ -75,6 +76,20 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 - Kapak sistemi kural 4 (filmde olmayan çizim dili kullanılmaz): tablo filmin içinde okuyucu sahnesi olarak yer alacak (Ran'daki gerçek görsel araları gibi). Bu yüzden kapakta kullanılabilir. Tabloda Sokrates'in çıplak gövdesi var; küçük boyda bakılır.
 - **K2'de doğrulanacak:** tablodaki ayak ucundaki figürün Platon olduğu (Met kataloğu ve sanat tarihi kaynağı). Doğrulanmazsa B, "kanıt nesnesi" biçimine döner: *Phaidon* 59b satırı papirüste, kırmızı ok "Platon hastaydı sanırım" satırında.
 - İki vaat ayrı: A olayın kendisi (kalmak), B anlatıcının yokluğu. Test, "eylem söyleyen yazı mı, kanıt mı?" sorusunu (tahmin K1–K3) bir kez daha sınar.
+
+### Rakip akış testi (3 Aralık, kaba taslaklarla; çıktı depoda değil, scratchpad)
+Aramalar: "sokrates hikayesi", "sokrates'in ölümü" (düz "sokrates" spor dergisiyle kirli). 8 rakip.
+| Kapak | Parlaklık biz / rakip | Doygunluk biz / rakip | Aynı tonda rakip | En yakın renk |
+|---|---|---|---|---|
+| A, "sokrates hikayesi" | 16 / 31 | %50 / %27 | 4 (turuncu) | **27 (ayrışmıyor)** |
+| B, "sokrates hikayesi" | 10 / 31 | %42 / %30 | 4 | 55 |
+| B, "sokrates'in ölümü" | 10 / 28 | %42 / %33 | 3 | 55 |
+- Rakiplerin hepsi sakallı Sokrates yüzü (büst, yağlıboya ya da yapay zekâ portresi) + sarı ya da kırmızı yazı, sıcak turuncu-kahve zemin. Yüz göstermeyen tek kapak bizimkiler.
+- **David'in tablosu iki rakipte var** (Khan Academy ve Ardıç), ikisi de kâseyi tutan Sokrates'i kırpıyor. B aynı tablonun kimsenin bakmadığı köşesini gösteriyor: tanıdık + beklenmedik. Ama akışta "bu tabloyu gördüm" etkisi riski var.
+- **İki taslak da fazla karanlık** (rakip medyanından 12–21 birim). Asıl kapakta odak (A'da kâse, B'de Platon) çok daha parlak olur.
+- **A'nın tonu:** turuncu vurgu rakiplerin paletinde kayboluyor. K3'te deneme: zemin soğuk lacivert alacakaranlık (*Phaidon* 116e, güneş henüz tepelerde), kâse tek sıcak nesne. Vazo motorunun turuncusu zeminden çıkar, yalnız kâsede kalır.
+- **Rakip başlıklar:** "Niçin ölümü seçti?", "Neden idama mahkûm edildi?", "İlkeler uğruna ölmeye değer mi?" (bir kapak yazısı). Bizim başlık bedeli ödeyeni soruyor; ayrışıyor.
+- Tabloda Platon figürü (yatağın ayak ucunda başı eğik, gri giysili yaşlı adam) ve arka plandaki merdivende el sallayan Ksanthippe görülüyor (karede bakıldı; kaynakla K2'de). Simge taraması notu: tabloda yerde zincir var.
 
 ## 5. İskelet: Harmon çemberi, kahraman **Platon** (Stanford: Kişōtenketsu; art arda değil)
 Neden: hikâyeyi taşıyan Sokrates'in değil, geride kalanın dönüşümü (gelir, kaybeder, değişir). Sokrates bedeli ödeyen; Platon faturayı taşıyan.
