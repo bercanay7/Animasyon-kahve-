@@ -103,3 +103,42 @@ Project Gutenberg (Jowett) 3 Aralık'ta bakımdaydı (503); Fowler kullanıldı.
 - **Simge taraması (K3 ve K4'te karede):** zincir (D03), kâse, hücre, kalabalık mahkeme (C03: oturan dizi namaz safı okunmasın, sıra düzensiz), merdivende kalkık el (F15, David: selam okunur mu?), David tablosunda yerde zincir, yatak başında kalkık parmak.
 - **Gerçek kişiye söz:** bütün tırnak içi sözler kaynaktan (Platon'un aktarımı); uydurma söz yok. İşaretli canlandırma şimdilik yok.
 - **Telif:** modern Türkçe çeviri kullanılmadı; bütün alıntılar Fowler/Bury/Hicks İngilizcesinden bizim Türkçemiz. David kamu malı.
+
+## 4. rev2 eklemeleri (3 Aralık; Fable senaryo okuması ve merkez notlarından sonra)
+| Cümle | İddia | Durum | Kaynak |
+|---|---|---|---|
+| A04 | Sokrates hiçbir şey yazmadı | DOĞRU (tanıklık) | DL I.16 ("others wrote nothing at all, as was the case according to some authorities with Socrates"); Fable Ö13. Eski KISMEN kaldırıldı |
+| B02-B04 | Komutana cesaret sorusu; "yerinde kalır, kaçmaz"; İskitler | DOĞRU | Platon, *Lakhes* 190e-191b (Lamb 1924, Perseus tlg0059.tlg019.perseus-eng2; depoya alınmadı: Lamb ö. 1961, Türkiye'de henüz kamu malı değil, yalnız fikir ve kendi Türkçemiz) |
+| B05 | Delfi kehaneti, "mahkemede kendisi anlatacaktı" | DOĞRU | AP 21a |
+| B07 | Platon tragedyayla yarışacakken Sokrates'i dinler, şiirlerini yakar | KISMEN (geç anlatı) | DL III.5; anlatımda "anlatılır ki" |
+| B08 | Savaş kaybı, otuz kişilik kurul, akrabalar | DOĞRU | L7 324c-d ("revolution", "Thirty"); "darbe" kelimesi çıkarıldı (Fable Ö7) |
+| B09 | Sokrates ve dört kişi | DOĞRU | AP 32c-d ("with four others", "the other four went") |
+| C04-C05 | Aristophanes'in komedisi; yargıçlar onu çocukken tanıdı | DOĞRU | AP 19c, 18b-c |
+| C06 | Karısı Ksanthippe, üç oğul | DOĞRU | PH 60a; AP 34d |
+| C08 | "tanrıya sizden çok itaat edeceğim" geri kondu | DOĞRU | AP 29d (Fable Ö4) |
+| C10 | Sürgün "belki" kabul edilirdi | DOĞRU | AP 37c ("Perhaps"); Fable Ö5 |
+| C11 | Susmak tanrıya itaatsizlik | DOĞRU | AP 37e |
+| C12 | Kriton yaşıtı | DOĞRU | AP 33e ("of my own age and my own deme") |
+| C14 | "Hesap soranlar çoğalacak, daha genç ve sert" | DOĞRU | AP 39c-d |
+| D04 | İlk kez **şiir** yazdı | DOĞRU | PH 60d (Fable Ö11) |
+| D06 | Apollon'a övgü şiiri | DOĞRU | PH 61b; "ilahi" kelimesi çıkarıldı (Fable Ö17) |
+| D10 | Gemi yakında; "tanrılar böyle istiyorsa öyle olsun" | DOĞRU | KR 43d; "yarın ölecekti" kesinliği kaldırıldı (Fable E5) |
+| D16 | "Şimdi ölürsen haksızlığa uğramış olarak ölürsün" | DOĞRU | KR 54b-c; "gidersen" kaçış sanılıyordu (Fable E4) |
+| D18 | "Yerinde kaldı" (Lakhes'e dönüş) | yorum bağı | Olgu KR 54d-e; Lakhes'le bağ anlatımın kurgusu |
+| D19 | "Çelişki sayanlar var" | DOĞRU (olgu olarak) | Savunma-Kriton gerilimi bilinen bir tartışma; ad verilmedi |
+| E02 | Platon aralarında değildi | DOĞRU | PH 59b |
+| E05 | Ksanthippe götürülür, ağlar, göğsünü döver | DOĞRU | PH 60a-b (Fable Ö16) |
+| E07-E08 | Çocuklar için istek; "konuşmalarımızın çizdiği yolu izleyin" | DOĞRU | PH 115b |
+| E09 | "Yeter ki beni yakalayın, elinizden kaçmayayım", güler | DOĞRU | PH 115c |
+| E11 | Sokrates için ruhun gidişi | DOĞRU | PH 115d; kuryenin okuması ayrı ve işaretli |
+| E14 | "Başkaları bana lanet ederdi" | DOĞRU | PH 116c; tts düzeltildi (Fable E2) |
+| E16 | "Bir saat kazanmak için" | DOĞRU | PH 117a ("a little later"); Fable Ö15 |
+| E17 | Kâsede zehir | DOĞRU | PH 117a; Fable Ö14. Bitkinin adı ölüm sahnesinde yok |
+| E21 | Utandılar, sustular | DOĞRU | PH 117e |
+| E23 | Ayağı sıkan zehri veren adam | DOĞRU | PH 117e; Fable E3 (görevli değil) |
+| F02 | Platon adını yalnız üç kez yazar | KISMEN | AP 34a, 38b, PH 59b depodaki metinlerde görüldü; "yalnız üç" bütün diyaloglar taranmadan yaygın kabule dayanıyor |
+| F08 | Aristophanes'in Sokrates'i | DOĞRU | AP 19c |
+| F13-F14 | Tablodaki Platon ve Ksanthippe | KISMEN | WD; "genellikle Platon olarak tanımlanır" (Fable Ö12). Met kataloğu iki kez okunamadı (429) |
+| F17 | Epiktetos'un el kitabı Sokrates'in sözleriyle biter | DOĞRU | *Encheiridion* son bölüm (Elizabeth Carter çevirisi, http://classics.mit.edu/Epictetus/epicench.html; alt ajan okudu; Carter numaralamasında 52, ötekilerde 53): "O Crito, if it thus pleases the gods, thus let it be. Anytus and Melitus may kill me indeed, but hurt me they cannot." Kaynağı KR 43d ve AP 30c-d (okundu). "Epiktetos köleydi" bu sayfada yok, kullanılmadı |
+
+**Kullanılmayanlar (gerekçe):** Glenn Most'un horoz borcu okuması (Fable bellekten, kaynak okunmadı); Ksenophon'un Sokrates'inin somut farkı (kaynak okunmadı); Diyojen "fıçı/küp" (bölüm Epiktetos'a döndü); Sisifos köprüsü (son bölüm kalabalık, bitiş ekranında kalır).
