@@ -179,10 +179,11 @@ const drape = col => (G, J) => { G.drapeCol = col; lapDrape(G, J); };
 // Seneca: yaşlı, SAKALSIZ (Neron çağı Roma'sı; Berlin'deki yazıtlı herm), kısa ve seyrek saç, iri çene; tunika + toga (koyu)
 const HAIR_SEN = [[3.6, -10.6], [1.0, -12.4], [-2.6, -12.6], [-5.6, -11.0], [-7.0, -8.4], [-7.2, -5.2], [-6.4, -2.6], [-5.2, -2.6], [-4.6, -4.6], [-3.4, -7.0], [-1.2, -9.2], [1.6, -10.4]];
 const LK_SEN = { old: true, hairPts: HAIR_SEN, bfHair: '#17100C', noBand: true, noCurls: true, eyeS: .82, garment: 'robe', himation: true, robeCol: '#3A2A22', himCol: '#4E3426', noHemBand: true };
-// Neron, 11 yaşında: bukleli kısa saç, sakalsız, kısa tunika; baş gövdeye göre büyük
-const LK_NER_C = { efeb: true, hairPts: HAIR_EF, bfHair: '#17100C', noBand: true, noCurls: true, headS: 1.16, thin: .9, eyeS: .8, garment: 'short', khiton: { col: '#3C2B22', edge: 1.1 }, noBelt: true };
+// Neron, 11 yaşında: düz, alna dökülen kâküllü saç, sakalsız, kısa tunika; baş gövdeye göre büyük
+const HAIR_NER = [[4.3, -9.9], [4.9, -11.2], [3.6, -13.1], [.8, -14.3], [-2.6, -14.1], [-5.4, -12.4], [-6.9, -9.6], [-7.1, -6.4], [-6.6, -3.6], [-5.4, -3.1], [-4.4, -4.8], [-3.4, -7.0], [-1.6, -8.6], [.6, -8.9], [1.8, -9.5], [3.2, -9.3]]; // Neron sikkeleri: düz, alna dökülen kâkül (merkez K4 notu)
+const LK_NER_C = { efeb: false, hairPts: HAIR_NER, bfHair: '#17100C', noBand: true, noCurls: true, headS: 1.16, thin: .9, eyeS: .8, garment: 'short', khiton: { col: '#3C2B22', edge: 1.1 }, noBelt: true };
 // Neron, yetişkin (yalnız gölge): aynı bukleler, toga
-const LK_NER_A = { efeb: true, hairPts: HAIR_EF, noBand: true, noCurls: true, garment: 'robe', himation: true, robeCol: '#000', himCol: '#000', noHemBand: true, jaw: true };
+const LK_NER_A = { efeb: false, hairPts: HAIR_NER, noBand: true, noCurls: true, garment: 'robe', himation: true, robeCol: '#000', himCol: '#000', noHemBand: true, jaw: true };
 // Paulina: uzun giysi (stola) ve palla; sıcak ten
 const LK_PAU = { fem: true, garment: 'robe', himation: true, robeCol: '#3F4434', himCol: '#5A3A2A', noHemBand: true };
 // iki dost: biri sakallı (filozof dostu), biri sakalsız

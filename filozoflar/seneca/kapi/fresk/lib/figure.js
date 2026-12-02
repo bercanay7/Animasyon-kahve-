@@ -590,7 +590,7 @@ function drawHead(G, f, J, det) {
         const es = lk.eyeS || 1, ex = x => 3.55 + (x - 3.55) * es, eY = y => ey + (y - ey) * es; // lk.eyeS: daha iri göz (karakter ayrımı)
         const ew = 1 + (p.eyeWide || 0); // tur 2: şaşkınlıkta göz açılır
         det(c => { c.moveTo(ex(2.2), eY(ey)); c.quadraticCurveTo(ex(3.5), eY(ey - .9 * bl * ew), ex(4.9), eY(ey - .2)); c.quadraticCurveTo(ex(3.5), eY(ey + .6 * bl * ew), ex(2.2), eY(ey)); }, .36 * Math.sqrt(es));
-        if (bl > (p.eyeWide ? .6 : .3) && !lk.blind) G.cut(c => c.arc(ex(3.75), eY(ey - .12), .5 * es, 0, TAU), .3, true); // lk.blind: açık ama boş göz (bebeksiz); tur 3: iri gözde yarı kırpışta bebek kapaktan taşmasın
+        if (bl > (p.eyeWide ? .6 : .3) && !lk.blind) G.paint(c => c.arc(ex(3.75), eY(ey - .12), .36 * es, 0, TAU), sty.eye || '#8E5A34'); // karikatür kuralı (CLAUDE.md): göz bebeği küçük ve sıcak tonda; bembeyaz akı (cut) yok // lk.blind: açık ama boş göz (bebeksiz); tur 3: iri gözde yarı kırpışta bebek kapaktan taşmasın
       }
     }
     // kaş
