@@ -1522,7 +1522,7 @@ def a_kanca():
     gerilim(W('A01', 'büküyor'), kr + .02, 64.0, 70.5, gain=.035)
     kopma(kr, 58.5)
     # sessizlik (master_gain) ~11,3-12,9; dron ve tel döner
-    dron('E2 B2', 12.85, S('A05') + 1.5, gain=.09, att=1.0, rel=2.0)
+    dron('E2 B2', 12.85, S('A06') + .5, gain=.09, att=1.0, rel=2.0)
     tel(W('A03', 'söylemiştim'), 'E4', vel=.19, t60=4.5)
     _log(W('A03', 'söylemiştim'), 'BACAK/sakin', [(note('E4'), 0, 1)])
     for k, p in enumerate([-.6, .6, 0.0]):                               # herkes anlatıyor: aynı sahne üç vazoda
@@ -1691,7 +1691,7 @@ def f_okul():
         lyre(W('F06', w), m, vel=.075, t60=.25, dur=.3, damp=.95)
     ayir(W('F06', 'elimizde'), W('F06', 'değil'), vel=.1)
     # F07-F08: gece, ev, demir kandil
-    dron('A2 E3', S('F07') - .3, Se('F08') + .8, gain=.06, att=1.5, rel=1.5, ust=1.1)
+    dron('A2 E3', S('F07') - .3, S('F09') + 1.0, gain=.06, att=1.5, rel=1.5, ust=1.1)
     tel(S('F07') + .2, 'E4', vel=.09)
     lyre(W('F07', 'çalınıyor'), 'F3', vel=.11, t60=2.5, damp=.7)
     kandil(Se('F07') - .05, beat=.42, vel=.12)
@@ -1724,7 +1724,7 @@ def g_bacak():
     lyre(W('G03', 'kayboldu'), 'F3', vel=.09, t60=2.5, damp=.7)
     tel(W('G03', 'kaldı'), 'E4', vel=.11)
     aulos(W('G04', 'efendisi'), [('B4', 1.8)], gain=.03, pan=-.4, vib=1.5, bord='F4', bord_g=.4, ad='SARAY/adsız efendi')
-    dron('E2 B2', S('G05') - .3, S('G08') + .5, gain=.075, att=1.2, rel=1.5)
+    dron('E2 B2', S('G05') - .3, S('G09') + .5, gain=.075, att=1.2, rel=1.5)
     seyrek(S('G05') + .2, W('G05', 'topal') - .3, ['E3', 'B3', 'A3'], period=2.0, vel=.07)
     aksak(W('G05', 'topal'), W('G05', 'topal') + 2.2, 'E3', e=.18, vel=.06, ad='AKSAK/topal (lir)')
     lyre(W('G06', 'hastalık'), 'F3', vel=.1, t60=2.5)
@@ -1788,6 +1788,34 @@ SECTIONS = [a_kanca, b_efendi, c_komplo, d_gece, e_surgun, f_okul, g_bacak, h_ka
 
 
 # =============================================================================== efektler (STEM=efekt → audio/efekt.wav; KIRIK=sessiz → efekt_sessiz.wav)
+def kapi(t, kind='ac', vel=.3, pan=-.2):
+    """Ahşap kapı (Sokrates'ten). 'ac': kısa gıcırtı (yapış-kay) + menteşe; 'kapa': kısa gıcırtı + tahta tok + sürgü."""
+    fs = SR
+    dur = 1.1 if kind == 'ac' else .55
+    n = int(dur * fs)
+    tt = np.arange(n) / fs
+    rate = 30 + 26 * (.5 + .5 * np.sin(2 * np.pi * .7 * tt + 1.0)) + 5 * noise(n, None, 5, fs)
+    ph = np.cumsum(rate) / fs
+    imp = np.zeros(n)
+    imp[np.nonzero(np.diff(np.floor(ph)) > 0)[0]] = 1.0
+    imp *= rng.uniform(.5, 1.0, n)
+    y = np.zeros(n)
+    for f0, r in [(520, .994), (900, .992), (1500, .99), (2500, .985)]:
+        w = 2 * np.pi * f0 / fs
+        y += lfilter([1.0], [1, -2 * r * np.cos(w), r * r], imp) * (1 - r)
+    y *= env_ar(n, fs, .1, .2)
+    y /= np.abs(y).max() + 1e-9
+    place(FX, y, t, gain=.35 * vel, pan=pan)
+    if kind == 'kapa':
+        m = int(.5 * fs)
+        tm = np.arange(m) / fs
+        thd = np.sin(2 * np.pi * np.cumsum(95 * (1 + .5 * np.exp(-tm / .015))) / fs) * np.exp(-tm / .08)
+        thd += .6 * noise(m, 150, 1800, fs) * np.exp(-tm / .02)
+        place(FX, thd * np.minimum(1, tm / .001), t + dur - .05, gain=.7 * vel, pan=pan)
+        metal(t + dur + .12, f0=rng.uniform(900, 1100), vel=.06 * vel / .3, decay=.12, ratios=(1, 2.4, 3.9), click=.6, pan=pan,
+              bus=FX)
+
+
 def _stickslip(n, fs, rate, formants):
     ph = np.cumsum(rate) / fs
     imp = np.zeros(n)

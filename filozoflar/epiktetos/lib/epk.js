@@ -116,7 +116,7 @@ function wallBand(ctx, y, h = 34) { meander(ctx, -400, 2400, y, h, 'rgba(122,58,
 // Bacak 'büküyor'dan itibaren yavaşça zorlanır (diz geriye); kırık, kan yok. 'kırılıyor'da kesme: duvardaki gölge + sarsıntı.
 const KD = { fl: 930, x: 1080, s: 11.5 };
 function kTimes() {
-  return { tut: Wd('A01', 'tutmuş,'), yav: Wd('A01', 'yavaş', 1), buk: Wd('A01', 'büküyor.'), gul: Wd('A02', 'gülümsüyor'), sak: Wd('A02', 'sakin'), kir: Wd('A02', 'Kıracaksın.'), kirE: Wd('A02', 'Kıracaksın.', 1, true),
+  return { tut: Wd('A01', 'tutmuş,'), yav: Wd('A01', 'yavaş', 1), buk: Wd('A01', 'büküyor.'), gul: Wd('A02', 'gülümsüyor'), sak: Wd('A02', 'sakin'), kir: Wd('A02', 'Kıracaksın.'), kirE: Wd('A02', 'Kıracaksın.', 0, true),
     kr: Wd('A03', 'kırılıyor.'), kole: Wd('A03', 'Köle'), soy: Wd('A03', 'Söylemiştim,'), son: Wd('A03', 'kıracaksın.'), sonE: Se('A03') };
 }
 // t'de köle + efendi pozu (kapakta sabit)

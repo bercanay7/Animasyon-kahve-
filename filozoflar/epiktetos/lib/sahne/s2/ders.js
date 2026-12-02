@@ -16,6 +16,7 @@
   S2E.lkG = i => ({ ...lkGenc(i), noBand: true });                        // öğrenci: kırmızı saç bandı yok
   S2E.LK_OLD = LK_EPK;                                                   // yaşlı Epiktetos (Nikopolis)
   S2E.LK_MID = { ...LK_EPK, old: false, beard: 'short', hairCol: '#2E1E16', robeCol: '#9A5230', himCol: '#5E2C18' }; // kırk yaşlarında (Roma, sürgün)
+  S2E.LK_WALK = { ...S2E.LK_MID, garment: 'short', himation: false, khiton: { col: '#9A5230', edge: 1.1 }, noBelt: true }; // yürürken bacak görünür (topal adım okunsun)
   S2E.LK_ARR2 = { ...lkGenc(0), noBand: true, beard: 'long', jaw: false, hairCol: '#3A2A20', robeCol: '#8E4A2C', himCol: '#4E2414' }; // olgun Arrianos
   // oturan figür: pelvis taburenin üstünde (sh birim), ayaklar yerde (IK)
   S2E.seat = o => {
@@ -56,7 +57,7 @@
     py += limpK * 1.6 * s;
     const J = figure(ctx, { x, y: py, s, dir, sty: o.sty || STY_EPK, lk: o.lk || S2E.LK_MID, seed: o.seed ?? 9, idle: .3, extra: o.extra, alpha: o.alpha, margin: o.margin,
       p: { torso: (o.lean ?? .06) + .07 * limpK, neck: (o.neck || 0) - .03 * limpK, head: o.head || 0, shF: -Math.sin((d / S2) * TAU - .35) * .3 * (1 - sd), elF: .3, handN: 'fist', handF: 'open', mouthFlat: true, ...(o.p || {}) },
-      ik: { fN: PF[0], fF: PF[1], hN: top } });
+      ik: { fN: PF[0], fF: PF[1], hN: top, ...(o.ik || {}) } });
     S2E.cane(ctx, tip, [top[0] + 1.5 * s * dir, top[1] - 2.5 * s], Math.max(5, 1.3 * s));
     return { J, py, tip, top };
   };

@@ -260,10 +260,11 @@
       const { J, p } = S1.jp(lx, f), kn = p(J.LN.knee), an = p(J.LN.ank), hip = p(J.hip);
       const slide = 50 * ramp(t, tB - .1, tB + .5, E.out3) + 8 * Math.sin(t * 1.3);
       const a0 = [lerp(hip[0], kn[0], .55) + slide, kn[1] - 150], a1 = [an[0] + 60 + slide, an[1] - 40];
-      lx.save(); lx.globalCompositeOperation = 'source-atop'; lx.filter = `blur(${(4 * RS).toFixed(1)}px)`; lx.strokeStyle = `rgba(30,14,8,${(.5 * sh).toFixed(3)})`; lx.lineWidth = 16;
+      lx.save(); lx.globalCompositeOperation = 'source-atop'; // yumuşak kenar: bulanıklık filtresi yerine üç kat geniş-dar çizgi (filtre kareyi 1,7 sn'ye çıkarıyordu)
       const ang = Math.atan2(a1[1] - a0[1], a1[0] - a0[0]), n = 9;
       for (let i = 0; i < n; i++) { const u = (i + .5) / n, c = [lerp(a0[0], a1[0], u), lerp(a0[1], a1[1], u) + Math.sin(u * PI) * 60];
-        lx.save(); lx.translate(...c); lx.rotate(ang); lx.scale(1, i % 2 ? .3 : 1); lx.beginPath(); lx.ellipse(0, 0, 52, 26, 0, 0, TAU); lx.stroke(); lx.restore(); }
+        lx.save(); lx.translate(...c); lx.rotate(ang); lx.scale(1, i % 2 ? .3 : 1); lx.beginPath(); lx.ellipse(0, 0, 52, 26, 0, 0, TAU);
+        for (const [w, al] of [[28, .12], [20, .16], [12, .22]]) { lx.lineWidth = w; lx.strokeStyle = `rgba(30,14,8,${(al * sh).toFixed(3)})`; lx.stroke(); } lx.restore(); }
       lx.restore(); };
     S1.fig(ctx, f, { tint: 'rgba(70,40,26,.08)', light: { x: 1400, y: 700, r: 900, c: 'rgba(255,170,96,A)', a: .16 }, post: chain });
     S1.post(ctx);
