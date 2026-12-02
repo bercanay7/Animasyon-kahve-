@@ -77,6 +77,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
    - Öne alınacak üç bakış: kaybedenin ya da sıradan birinin gözünden; bir nesnenin yolculuğu; bildiğimiz hikâyeyi arşivle bozmak.
    - Konu taramasında adaylar bu üç bakışla da tartılır.
    - **Kullanıcının okuması (28 Kasım):** iskeletten önce kullanıcı kendi cümleleriyle 3–5 cümle yazar: bu hikâyede kime bakıyorum, bedel nerede, beni rahatsız eden ne? Başkan zenginleştirir ve sınar, yerine yazmaz. Okumalar birkaç video önden toplanır (darboğaz düşünme süresi). Kullanıcının vakti yoksa başkan bir okuma önerir, kullanıcı kendi cümlesiyle düzeltir.
+   - **Okuma sesi (kullanıcının isteği, 3 Aralık):** `kanal/OKUMA_SESI.md`. Kullanıcının bakış eğilimleri ve okuma günlüğü burada tutulur. Sormadan önce başkan onun gözüyle bir okuma tahmin eder; gelen cevapla arasındaki fark günlüğe yazılır. Dışarıdan getirilen okuma da buraya işlenir; amaç dış kaynağa gerek bırakmamak. Art arda üç "tuttu" gelince tahmin varsayılan olur.
    - Her videonun bir okuyucusu olur (Camus, Azra Erhat gibi); okuyucu soyut ders değil, sahne olarak verilir. Özeti yetmez: kurye okumayı izleyicinin bugünkü sorusuna taşır.
 3. **Paketleme taslağı ve iskelet** (senaryodan önce, `uretim_plani.md`):
    - **En az 10 başlık adayı.** Her biri şu sorularla elenir:

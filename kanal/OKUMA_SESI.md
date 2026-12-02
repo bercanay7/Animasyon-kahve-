@@ -1,0 +1,59 @@
+# Kullanıcının okuma sesi
+
+**Neden (kullanıcının isteği, 3 Aralık 2026):** kullanıcı okumalarını zaman zaman dışarıdan getiriyor (Gemini'yle önceki sohbetler). Bu dış kaynak onun bakışını bizden iyi tanıyordu. Kullanıcı bu bakışın kanalın içinde öğrenilmesini, bir süre sonra dışarıdan getirmeye gerek kalmamasını istedi.
+
+Bu dosya iki iş görür:
+1. Kullanıcının hikâyelere nasıl baktığını, onun kendi cümlelerinden çıkan eğilimler olarak tutar.
+2. Her yeni okumada başkanın tahmini ile kullanıcının gerçek okuması arasındaki farkı kaydeder. Fark, öğrenilen şeydir.
+
+`kanal/BAKIS.md` kanalın ilkeleridir (28 Kasım, on soru). Bu dosya o ilkelerin kullanıcının elinde nasıl işlediğidir. Eğilim kural değildir; başkan bir eğilimi bir videoda bilerek dışarıda bırakabilir. Kopya da değildir: amaç kullanıcının yerine yazmak değil, onun ilk cümlesine yakın bir yerden başlamak.
+
+## Eğilimler (5 okumadan; her biri kanıtıyla)
+
+1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus.
+   - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
+2. **Duygusal olan değil düşünsel olan.** Aileyi, aşkı, gözyaşını merkeze koymaz. Melodramı, kurban psikolojisini ve romantizmi sezince geri çevirir.
+   - Sokrates: "geride bıraktığını düşündüğü şey ailesi değil… düşünsel bir miras."
+   - Seneca: Paulina'yı göz yapmak "melodram, kurban psikolojisi"; "iyi ölüm her şeyi temize çıkarır mı" klişe.
+   - Marcus: "affetmeyi ödül saymak" romantik.
+3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar.
+   - Epiktetos: rahatsız eden "zalime ihtiyacımız."
+   - Seneca: "sistemin içinde kalıp onu düzeltebileceğine inanan aydının bu inancı ne zaman ortaklığa döner?"
+4. **Göz kişinin kendi kalemindedir: yazı, miras, defter.** Başkalarının anlatısından çok kişinin geride bıraktığı metne bakar. Serinin ipi ("yazı") başkanın değil, kullanıcının okumalarından çıktı.
+   - Sokrates: Platon ve düşünce mirası. Seneca: "kendi kalemine." Marcus: "defter ve onu okuyan biz."
+5. **Bugüne köprü: bağlamından koparılıp tüketilen düşünce.** Felsefenin öğüt, alıntı ve kişisel gelişim malzemesi olarak satılmasına net bir tavrı var.
+   - Seneca: "öğütleri, yazıldıkları saraydan koparılıp raflarda satılıyor." Marcus: tüketim notu.
+   - **Başkanın uyarısı:** bu en güçlü eğilim, ama her videonun sonunda tekrar ederse kalıba döner. Seri içinde bir kez tam söylenir (Seneca), sonrakilerde başka bir yüzü bulunur (Marcus: tüketim değil izinsiz okuma).
+6. **İzleyicinin etik konumu.** Kurbanı ya da kahramanı izleyen bizi de hikâyenin içine koyar; izleyiciyi masum seyirci bırakmaz.
+   - Marcus: "mahremiyete saygı duyan adamın mahremiyeti kalmadı", ve onu okuyan biziz.
+7. **Kaynak tartışması değil hikâye.** Kaynakların çekişmesini anlatının merkezine koymaz. İki anlatı varsa bir cümle yeter.
+   - Marcus: "tarihsel dedektiflik" istemedi.
+   - **Gerilim:** "bildiğimiz hikâyeyi arşivle bozmak" bakışını seviyor (22 Kasım). Ayrım şu: arşiv hikâyeyi ters çeviriyorsa sahne olur (Epiktetos'un ikinci anlatısı), yalnız "kim doğru?" diye soruyorsa tek cümle olur.
+8. **Kanalın kendi evreni.** Yeni bir hikâyeyi eski videolara bağlar (Sisifos, Milton). Bu bağ bitiş ekranına ve sabit yoruma malzemedir.
+9. **Psikoloji okuyor.** Psikolojik kavramlarla düşünür ("kurban psikolojisi", "zalime ihtiyaç"). Kanal bunu klinik iddia olarak değil okuma olarak kullanır (`BAKIS.md` ilke 5).
+
+## Usul (her yeni bölümde)
+
+1. **Önce tahmin:** video sohbeti kullanıcıya sormadan önce bu dosyayla bir "kullanıcının gözüyle" okuması yazar (göz, bedel, rahatsız eden, üçer cümle) ve onu `uretim_plani.md`'ye koyar.
+2. **Sonra sor:** iki kısa soru (göz + rahatsız eden). Tahmin, seçeneklerden biri olarak sunulur; "Other" her zaman açık kalır.
+3. **Farkı yaz:** kullanıcının cevabı geldiğinde aşağıdaki günlüğe bir satır eklenir: tahmin, kullanıcının cümlesi (aynen), sonuç (tuttu / kısmen / tutmadı) ve fark (başkanın kaçırdığı şey). Yeni bir eğilim görülürse yukarıya kanıtıyla eklenir. Ortak dosya olduğu için satırı merkez yazar; video sohbeti farkı merkeze rapor eder.
+4. **Dışarıdan gelen okuma** (Gemini ya da başka bir yer): okuma kullanıcınındır ve öyle işlenir, olgu iddiaları kaynakta sınanır (`filozoflar/YONETIM.md`). Bu dosyaya da işlenir. Böylece aynı bakış bir dahaki sefere dışarıdan getirilmeden burada olur.
+5. **Eşik:** art arda üç "tuttu" gelirse usul değişir. Başkanın tahmini varsayılan okuma olur, kullanıcıya yalnız "düzeltmek istediğin bir şey var mı?" diye sorulur. Bir "tutmadı" gelirse iki soruya geri dönülür.
+
+## Okuma günlüğü
+
+| Tarih | Video | Başkanın tahmini | Kullanıcının okuması (özet; tam metin plan dosyasında) | Sonuç | Fark: başkanın kaçırdığı |
+|---|---|---|---|---|---|
+| 3 Ara | Sokrates | göz Platon (okuyucu) | göz Platon; bedel hür düşünce için ölüm; geride kalan aile değil düşünce mirası, "aynen öyle de oldu" | kısmen | bedelin *neyin karşılığı* olduğu (miras); Sisifos–Milton bağı |
+| 2 Ara | Epiktetos | göz efendi Epaphroditos; rahatsız eden zalime ihtiyaç | aynı | tuttu | (yok; okuma seslendirmeden sonra soruldu) |
+| 2 Ara | Seneca | göz Paulina | göz Seneca'nın kendi kalemi; rahatsız eden zorbanın yanındaki aydın, cesaret mi ortaklık mı; raftaki öğüt (dış kaynak: Gemini) | tutmadı | melodram karşıtlığı; güç ilişkisinin yanındaki; tüketim tavrı |
+| 3 Ara | Marcus Aurelius | göz defter ve onu okuyan biz | aynı; ek: affetmeyi ödül saymak romantik, tarihsel dedektiflik istemez, tüketim notu (dış kaynak: Gemini) | kısmen | romantizm karşıtlığı; kaynak çekişmesine sabırsızlık |
+| 3 Ara | Aristoteles | aşağıda, kullanıcıya sorulacak | — | — | — |
+
+Toplam: 1 tuttu, 2 kısmen, 1 tutmadı. Eşik henüz yok.
+
+### Aristoteles için başkanın tahmini (kullanıcıya sorulmadan önce yazıldı, 3 Aralık)
+- **Göz:** kitaplar. Aristoteles'in yazıları Theophrastos'tan Neleus'a geçer, mirasçılar onları bir mahzende saklar, nem ve kurt yer, iki yüz yıl sonra Sulla Roma'ya götürür (Strabon XIII.1.54). Sokrates'in mirası başkasının kaleminde yaşadı; Aristoteles'inki kendi kaleminde neredeyse çürüdü. (Eğilim 4 ve Sokrates okumasındaki "düşünsel miras.")
+- **Bedel:** kaçış. Sokrates kalıp öldü; Aristoteles kaçtı, bir yıl sonra sürgünde öldü. Kaçış korkaklık değil bir seçimdi, ama bedelsiz değildi: okulunu, şehrini, kitaplarını geride bıraktı. (Eğilim 1: değer düşüncenin kendisi; romantizm yok, eğilim 2.)
+- **Rahatsız eden:** bugün en çok paylaşılan Aristoteles sözü ("Mükemmellik bir eylem değil, alışkanlıktır") onun değil; Will Durant'ın 1926'daki özeti. Eğilim 5'in Seneca'dan ve Marcus'tan farklı bir yüzü: burada sorun koparılmak değil uydurulmak.
+- **Başkanın kendi uyarısı:** Aristoteles de bir hükümdarın (İskender) hocasıydı. Seneca–Neron okumasına (eğilim 3) çok yakın; seride tekrar olur, ana okuma yapılmaz, en çok bir cümle.

@@ -5,6 +5,7 @@
 - **Kullanıcı:** kanalın sahibi; görüşünü öneri olarak verir, son söz merkezde. Kullanıcıda kalan iki şey: **kredi onayı** (`CLAUDE.md`, esnemez) ve YouTube Studio'ya **yükleme**.
 - **Okuma:** bölümün okumasını video sohbeti önerir; kullanıcı isterse kendi cümlesiyle düzeltir. Kullanıcıyı beklemek için iş durmaz.
 - Kullanıcı okumasını başka bir yerde (ör. başka bir yapay zekâyla) düşünüp getirebilir (Seneca, 3 Aralık). Okuma onundur ve öyle işlenir; içindeki her olgu iddiası yine kaynakta sınanır.
+- **Okuma sesi (3 Aralık):** video sohbeti kullanıcıya sormadan önce `kanal/OKUMA_SESI.md` ile onun gözünden bir okuma tahmini yazar ve seçenek olarak sunar. Cevap gelince tahmin ile cevap arasındaki farkı (dış kaynaktan geldiyse o da) merkeze bildirir. Günlüğü merkez yazar.
 - **Video sohbeti** (her bölüme bir tane): o videonun yönetmeni. `CLAUDE.md` iş akışını baştan sona yürütür; ayrıntıyı kullanıcıyla orada konuşur.
 
 ## Kanalın hafızası (video sohbeti başta okur)
