@@ -1,7 +1,7 @@
 # Marcus Aurelius: kapı raporları (merkeze)
 
 ## K1 Paketleme (2 Aralık 2026)
-Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Long 1862 seçmeleri, Cary 1927 Dio 72–73, Magie 1921 HA *Marcus*; satır numaralı, kamu malı).
+Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Yunanca *Kendime Düşünceler* Leopold 1908, Long 1862 seçmeleri, HA *Marcus* ve *Commodus* Latince; satır numaralı, kamu malı).
 
 - **Okuma: başkanın önerisi, kullanıcı henüz yazmadı.** YONETIM gereği beklenmeden ilerlendi; iki seçenekli soru (göz + rahatsız eden) `uretim_plani.md` §1.3'te ve sohbette açık.
   - **Göz: oğul Commodus.** Kahraman Marcus. Platon'un "filozof kral" rüyası bir kez gerçek oldu (HA 27.7: sözü dilinden düşmüyordu; aynı paragrafta Commodus'u ortak imparator yapar). Seri labirenti: bölüm 1'in Platon'u burada rüyasıyla döner.
@@ -11,7 +11,7 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Long 1862 seçme
   - **Merak sorusunun cevabı olay:** "Oğluna neyi öğretemedi?" → VI.30 "Sezarlaşma, o boyaya boyanma" / oğul kendine Herkül der, Roma'yı kendi kolonisi ilan eder, altın heykelini diktirir (Dio 73.15.2–3).
   - **Seri dikişi:** I.7 (Rusticus, Epiktetos'un notları) ve XI.34 (Marcus Epiktetos'tan kopyalar: "Çocuğunu öperken içinden 'yarın belki öleceksin' de"). Baba-oğul okumasına bağlanıyor.
 - **Talep:** "marcus aurelius kimdir" 25 B / son 12 ay 5 video medyan 20 B (yer var, ana kapı); "marcus aurelius" 1,2 M ama sesli kitap/edit rafı; "kendime düşünceler" 35 B / 18 B; "marcus aurelius kendime düşünceler" yeniler 747 (doygun özet rafı); "marcus aurelius oğlu" otomatik tamamlamada var, Türkçe sonuç yok; "marcus aurelius commodus" ilk 10'un hepsi İngilizce (Gladyatör klipleri, 965 B'lik "Commodus: Emperor, Gladiator, Madman"): **Türkçede boşluk, dünyada yankı.** "…hikayesi" ve "…hayatı" aramaları Stoacı Filozof kanalıyla kirli (araç uyardı). Rakip Türkçe başlıklar Marcus'u öğüt kaynağı olarak anlatıyor; oğlunu anlatan yok. Konu süzgeci 3/3. Brifteki "21 B / 36 B" bugün 25 B / 20 B; sonuç aynı.
-- **Başlık (12 aday):** **"Marcus Aurelius Oğluna Neyi Öğretemedi?"** (39). Kapı önde, ebeveyn/öğretmen sorusu, yarı tahmin (Commodus'u bilen), cevabı olay. Sokrates ("X Hiç Y. Geriye Ne Kaldı?") ve Epiktetos ("X'in Y'ni Z mi Kırdı?") kalıplarından ayrı; Seneca'nın başlığı yazılınca merkez karşılaştırsın. Yedek: "Marcus Aurelius Bile Oğlunu Değiştiremedi" (41).
+- **Başlık (12 aday; merkezin 3 Aralık kuralıyla soru olmayan):** **"Marcus Aurelius'un Oğluna Öğretemediği Şey"** (43). Kapı önde, ebeveyn/öğretmen cümlesi, saklı cevap bir olay (VI.30'un tersi). İlk seçim "Marcus Aurelius Oğluna Neyi Öğretemedi?" soru olduğu için elendi. Yedek: "Marcus Aurelius Bile Oğlunu Değiştiremedi" (41).
 - **Kapak A:** "ALTINDAN PASA" · biçim **dönüşüm anı** (menü #92). Atlı Marcus heykeli (kendi çizimimiz), üstü altın, toynaklardan yukarı pas. Vurgu ALTINDAN, altın. Üçlü: heykel ve ad / mirasın paslanması / başlığın sorusu. Metafor Dio'nun.
 - **Kapak B:** "KENDİNE YAZDI" · biçim **siluet içinde sahne** (menü #93). Marcus'un ¾ baş silueti, içinde Tuna gecesi, kandil ışığında çadır ve deftere eğilmiş figür. Vurgu KENDİNE, kandilin sıcak ışığı. Üçlü: Marcus ve *Kendime Düşünceler* / kimse okusun diye yazılmadı / başlık.
 - İki biçim de Sokrates ve Epiktetos'un biçimlerinden farklı. Vaatler: B 0:00 (A01 "Bu defter kimse okusun diye yazılmadı"), A ~0:10 (Dio'nun pas cümlesi + heykel). Rakip akış testi K3'te ilk karelerle.
@@ -27,7 +27,8 @@ Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Long 1862 seçme
 ### Merkezin bilgisine ve kararına
 1. **Dio'nun hekim söylentisi (72.33.4):** "hastalığından değil, Commodus'a yaranmak isteyen hekimlerin eliyle öldü, bana açıkça böyle söylendi." Çağdaş kaynakta var. Brif ölümü "Commodus'un elinden" anlatmayı yasaklıyor (film); söylenti filmin kalıbına çok yakın. **Başkanın kararı: kullanılmaz.** Merkez farklı düşünürse tek cümle, "Dio bir söylenti aktarır" diye girebilir.
 2. **Etiketlerde "gladyatör":** "marcus aurelius commodus" kapısı güçlü ama İngilizce ve film niyetli. Başlıkta film yok; etikette "commodus" var, "gladyatör" yok (niyet uyuşmazlığı). Merkezin kararı.
-3. **Seneca'nın başlık kalıbı ve kapak biçimleri** henüz yok; çakışma olursa yedek başlık ve kapak B'nin biçimi değişir.
+3. **Seneca'nın kapak biçimleri** henüz yok; çakışma olursa kapak B'nin biçimi değişir.
+5. **Merkezin 3 Aralık notu işlendi:** başlık soru değil (yukarıda). "Neron" yazımı: bu bölümde Neron yalnız HA'nın ölüm döşeği cümlesinde geçebilir ("bir Neron, Caligula, Domitianus olmasın"); geçerse "Neron". Çeviri: Magie (ö. 22 Nisan 1960) Türkiye'de 2030 sonuna kadar korunuyor; Cary'nin (d. 1879) ölüm yılı belirsiz (Waltham 1959 olabilir), korumalı sayıldı. İkisi depodan çıkarıldı; yerine HA Latince ve *Kendime Düşünceler* Yunanca (Leopold 1908) kondu. Long (ö. 1879) ve Haines (ö. 1935) serbest. Dio'nun Yunancası K2'de (Boissevain ya da Loeb'un Yunanca sayfaları); bütün Dio ve HA alıntıları özgünden kendi Türkçemizle.
 4. **Takvim:** 22 Aralık 2026 salı (doğru). K4 en geç 20 Aralık pazar.
 
 ### K2'de doğrulanacaklar (özet; tam liste `uretim_plani.md` §9)

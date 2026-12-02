@@ -2,7 +2,7 @@
 
 Yayın: **22 Aralık 2026 salı, 18:00**; K4 en geç 20 Aralık. Dal: `filozof-marcus`.
 Önceki bölümler: Sokrates (Harmon; "Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?"), Epiktetos (Kişōtenketsu; "Epiktetos'un Bacağını Efendisi mi Kırdı?"), Seneca (dalı henüz yok; başlık kalıbı ve kapak biçimleri merkezde karşılaştırılacak).
-Kaynak metinler: `kaynak/metin/` (Long 1862, Cary 1927, Magie 1921; satır numaralı, kamu malı).
+Kaynak metinler: `kaynak/metin/` (Yunanca *Kendime Düşünceler*, Leopold 1908; Long 1862 çevirisi, çevirmen ö. 1879; HA Latince özgün). **Çeviri kuralı (merkez, 3 Aralık):** Magie (ö. 1960) Türkiye'de 2030'a kadar korunuyor, Cary'nin ölüm yılı belirsiz: ikisi depodan çıkarıldı, yalnız yer bulmak için kullanıldı. Dio ve HA alıntıları K2'de Yunanca/Latince özgünden kendi Türkçemizle (Dio Yunancası: Boissevain ya da Loeb'un Yunanca sayfaları, archive.org).
 
 ## 1. Okuma (başkanın önerisi; kullanıcı henüz yazmadı)
 YONETIM gereği beklenmeden ilerlendi. Kullanıcıya iki seçenekli soru açık (§1.3). Cevap gelirse okuma, başlık ve iskelet ona göre düzeltilir.
@@ -50,12 +50,13 @@ YONETIM gereği beklenmeden ilerlendi. Kullanıcıya iki seçenekli soru açık 
 - Brif "marcus aurelius kimdir 21 B / 36 B" yazmıştı; bugünkü ölçüm 25 B / 20 B (5 yeni video). Fark ölçüm gününden; sonuç değişmiyor.
 
 ## 3. Başlık adayları (≤ 45 karakter)
-Eleme: H hayatından soru · N tek nefes · Y yarı tahmin, ele vermez · K tanıdık kapı önde · B bağlamsız. Kalıp: Sokrates "X Hiç Y. Geriye Ne Kaldı?", Epiktetos "X'in Y'ni Z mi Kırdı?" ile aynı kalıp elendi.
+Eleme: H hayatından soru · N tek nefes · Y yarı tahmin, ele vermez · K tanıdık kapı önde · B bağlamsız. Kalıp: **merkezin kuralı (3 Aralık): başlık soru olmayacak** (Sokrates, Epiktetos, Seneca soru başlık). Soru başlıklar (#1, #3–#6, #9, #11, #12) bu yüzden elendi; seçim soru olmayanlardan.
 
 | # | Başlık | Kar. | H | N | Y | K | B | Not |
 |---|---|---|---|---|---|---|---|---|
-| 1 | **Marcus Aurelius Oğluna Neyi Öğretemedi?** | 39 | ✓ | ✓ | ✓ | ✓ | ✓ | **seçilen** |
-| 2 | Marcus Aurelius Bile Oğlunu Değiştiremedi | 41 | ✓ | ✓ | ~ | ✓ | ✓ | yedek; sert, cevabı yarı veriyor |
+| 0 | **Marcus Aurelius'un Oğluna Öğretemediği Şey** | 43 | ✓ | ✓ | ✓ | ✓ | ✓ | **seçilen** (soru değil, saklı cevap) |
+| 1 | Marcus Aurelius Oğluna Neyi Öğretemedi? | 39 | ✓ | ✓ | ✓ | ✓ | ✓ | ilk seçim; soru kuralıyla elendi |
+| 2 | Marcus Aurelius Bile Oğlunu Değiştiremedi | 41 | ✓ | ✓ | ~ | ✓ | ✓ | **yedek**; sert, cevabı yarı veriyor |
 | 3 | Marcus Aurelius Neden Tahtı Oğluna Bıraktı? | 43 | ~ | ✓ | ✓ | ✓ | ✓ | merak sorusu hükme gidiyor, olaya değil |
 | 4 | Marcus Aurelius Çocuğunu Değiştirebilir miydi? | 44 | ✓ | ~ | ✓ | ✓ | ✓ | "…mıydı" Stanford/Çernobil ailesine yakın |
 | 5 | Marcus Aurelius'un Defteri Kime Yazıldı? | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | kapak B'nin vaadi; başlıkta tekrar olur |
@@ -67,8 +68,8 @@ Eleme: H hayatından soru · N tek nefes · Y yarı tahmin, ele vermez · K tan�
 | 11 | Marcus Aurelius Her Gece Kendine Ne Yazdı? | 41 | ✗ | ✓ | ✓ | ✓ | ✓ | öğüt rafına düşer |
 | 12 | Marcus Aurelius'un Oğlu Commodus Kimdi? | 39 | ✗ | ✓ | ✗ | ✓ | ✓ | niyet temiz, merak yok; bölüm damgasına |
 
-- **Seçilen #1:** kapı önde; "öğretemedi" ebeveynin, öğretmenin, ağabeyin sorusu (H). Commodus'u bilen yarı tahmin eder, neyin öğretilemediğini bilmez (Y). Doğruluk: Dio "en iyi şekilde yetiştirip eğitti, hayal kırıklığına uğradı" diyor; "öğretemedi" yargısı kaynağın. Cevap bir olay: VI.30'un tersi (Herkül, Roma'nın adı).
-- Yedek #2 (kapak testinde başlık değişmez; yalnız merkez #1'i reddederse).
+- **Seçilen #0:** soru değil, saklı cevap ("öğretemediği şey" ne?). Kapı önde; "öğretemediği" ebeveynin, öğretmenin, ağabeyin cümlesi (H). Commodus'u bilen yarı tahmin eder, neyin öğretilemediğini bilmez (Y). Önceki üç bölümün soru kalıbından ve "X Hiç Y" bildirisinden ayrı. Doğruluk: Dio "en iyi şekilde yetiştirip eğitti, hayal kırıklığına uğradı" diyor; "öğretemedi" yargısı kaynağın. Saklı cevap bir olay: VI.30'un tersi (Herkül, Roma'nın adı). Mobilde 43 karakter sınırın içinde.
+- Yedek #2 (yalnız merkez #0'ı reddederse; kapak testinde başlık değişmez).
 
 ## 4. Kapak taslakları (kapak sistemi: yazı sol üst, figür sağda, Bebas fildişi, tek vurgu)
 Önceki bölümlerin biçimleri: Sokrates (kişi + büyütülmüş nesne; anlatı ve gerçek), Epiktetos (A, B'yi etkiliyor; yırtık yüzey). Seneca'nınkiler henüz yazılmadı; merkez karşılaştırır.
