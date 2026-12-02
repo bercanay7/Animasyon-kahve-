@@ -87,7 +87,7 @@
     ctx.fillStyle = '#EBDCB0'; ctx.beginPath(); ctx.moveTo(BD.x0 + 30, BD.y - 4); ctx.lineTo(BD.x0 + 260, BD.y - 4); ctx.lineTo(BD.x0 + 246, BD.y - 24); ctx.lineTo(BD.x0 + 16, BD.y - 24); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(42,26,16,.55)'; ctx.lineWidth = 1.4; for (let i = 0; i < 3; i++) { const L = 200 * (i < 2 ? 1 : clamp(o.lines ?? .3)); ctx.beginPath(); ctx.moveTo(BD.x0 + 34 - i * 4, BD.y - 8 - i * 5); ctx.lineTo(BD.x0 + 34 - i * 4 + L, BD.y - 8 - i * 5); ctx.stroke(); }
     codexSide(ctx, BD.x0 + 120, BD.y - 26, 190, 62, { wear: 1, cover: '#5E3420' });
-    if (o.lid > 0) { ctx.save(); ctx.translate(BD.x0 + 120, BD.y - 88); ctx.rotate(-.5 * o.lid); ctx.fillStyle = '#5E3420'; ctx.fillRect(0, -8, 190, 8); ctx.restore(); } // 'kitabının'da üst kapak hafifçe kalkar
+    if (o.lid > 0) { ctx.save(); ctx.translate(BD.x0 + 120, BD.y - 88); ctx.rotate(-.16 * o.lid); ctx.fillStyle = "#5E3420"; ctx.fillRect(0, -8, 190, 8); ctx.restore(); } // 'kitabının'da üst kapak hafifçe kalkar
     figure(ctx, f);
     const h = f.ik.hN; ctx.strokeStyle = '#3B2A1E'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(h[0] - 18, h[1] - 32); ctx.lineTo(h[0] + 10, h[1] + 10); ctx.stroke();
     O.lamp(ctx, BD.x1 - 70, BD.y - 26, 1.3, t, 1, { R: 220 });
