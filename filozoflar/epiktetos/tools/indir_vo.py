@@ -1,5 +1,5 @@
 """creative_get_flow_run_status çıktısını (JSON dosyası) okur; vo/indirme.json'daki oturumlara göre
-tamamlanan çekimlerin adreslerini vo/adresler.tsv'ye yazar (oturum, hedef dosya, süre, adres).
+tamamlanan çekimlerin adreslerini vo/adresler.tsv'ye yazar (imzalı, süreli adresler: depoya girmez, iş bitince silinir) (oturum, hedef dosya, süre, adres).
 İndirme ayrıca curl ile yapılır.
 Kullanım: python3 tools/indir_vo.py DURUM.json"""
 import json, os, sys
