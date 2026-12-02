@@ -53,6 +53,14 @@ Yer tutucu kalmadı: 25/25 plan gerçek sahne. Sabit saniye yok; her olay `PE`, 
   - El omzun üst kenarında, avuç geriye ve aşağı (`wrN` −1,0).
   - İlk denemede el boyun ve yüzdeydi; düzeltildi, tam boyda doğrulandı.
 
+**Yönetmen tur 2:**
+- **P003:** önceki poz plan ortasında hâlâ sfenks gibi okunuyordu. Yeni `s1sofra_recliner` klasik Roma ziyafet duruşu:
+  - kalça sedirde, gövde geriye yaslanır (yataydan ~60°);
+  - uzak dirsek arkadaki yeşil yastıkta;
+  - bacaklar sedir boyunca uzanır, üstteki diz kalkık, alttaki bacak düz.
+  - Paulina sedirin öbür ucunda oturur, Seneca'ya döner. Dost 1 aynı pozun aynası. SAHİP-3 bunu kopyalayabilir.
+- **P001 ve P009:** el çocuğun yakın omzunun üstüne iner (`shoulder + [1.6, 1.0]`, `wrN` −.55); boyna ya da arka omza uzanmaz. Öbür el kendi dizinde. Tam boyda yeniden bakıldı.
+
 ## Yakalanan ve düzeltilen simgeler
 | Bulgu | Nerede | Düzeltme |
 |---|---|---|
