@@ -95,3 +95,12 @@ Ayrıntı: `kapi/RAPOR_K3.md` (set sahibinin raporu: plan tablosu, ölçümler, 
   5. Kör okumaya (Fable K4): D6 gülümsemesinin tonu ("bilmiş" mi), B'deki oturan dizi.
   6. Kırılma sesi (boğuk darbe) ses kararı: dram ölçüsü yumuşatma istemez, efekt miksle denenecek.
 - **Motor kopyasına eklenenler** (asıl motora taşıma merkezin kararı): `fresk.js` (Seneca kopyası), `lk.noBand`, `lk.noInner`, `grabArm`, `bracelet`, `seatPatch`, `longDrape`, `shoulderCloak`, `clayLamp`.
+
+### K3 tur 2 (merkezin iki zorunlusu ve kapak kararları; 2 Aralık)
+- **Karanlık:** vazo dünyasının zemini açık pişmiş toprak / krem; figürler kırmızı figür kili + koyu dış kontur (Sokrates lekythos'unun `contourPx`'i). Ortalama parlaklık: D 128–163, B 159–161, C 159–160 (tur 1: 34–40; Seneca orta planları 123–137, geniş 150–153). Kapak A 101 (yazısız 91), kapak B 85 (72); rakip medyanı ~30.
+- **Manken eklemi:** `lk.smooth` (motor kopyası): kalça-diz-bilek ve omuz-dirsek-bilek tek yol, eklem diski yok. Efendinin elleri: yuvarlak avuç, başparmak, iki parmak çizgisi.
+- **Kapak A:** baş + omuz yakın plan, kapalı ağızlı tek kavis gülümseme; 168 px'te okunuyor (başkan özet karede baktı). Alt kenarda efendinin iki eli ve altın halka. Tek odak yüz.
+- **Kapak B:** siyah sırlı ostrakon, dişli kenar, kil kesiti, meander parçası; kazıma ΥΠΟ ΡΕΥΜΑΤΟΣ; arkada bastırılmış bacak sahnesi.
+- **Tur 2'de yakalanan simgeler** (set sahibi, tam boyda yeniden bakıldı): kapak A ara denemesinde düz silindir + iki yumruk = sopa/silah; bacak kölenin gövdesinden çıkıp kol sanılıyordu; yukarı bakan ayak boynuz/başparmak; geniş gülümseme sırıtış; altın halka ikinci odak; ostrakonun ilk hâli tabela; efendinin gölgesi koyu daire. Hale, mezar taşı, kalkan, pranga, haç, kan, karikatür: yok.
+- **Başkanın bakışı (özet kare, B2):** kapak A'nın alt kenarı küçük boyda "kütük/sopa tutan eller" olarak da okunabiliyor: Fable K4 kör okumasına soru olarak girer. B2'de iki figürde kırmızı saç bandı kaldı (yazan genç, sakallı öğrenci): gövdede kaldırılacak (tur 1'deki kan çizgisi bulgusuyla tutarlılık).
+- **Açık:** ostrakon 168 px'te "siyah levha" da okunabilir; C'de kandil küçük; açık zeminle kırmızı figür beyaz zemine yakın bir ara dil oldu (seri kimliği kararı merkezde); D render 0,68 sn/kare/işçi (sınır 1,2).

@@ -255,6 +255,12 @@ function figure(ctx, f) {
   return J;
 }
 
+// Epiktetos kapısı tur 2 (lk.smooth): uzuv tek kesintisiz kontur (kalça-diz-bilek / omuz-dirsek-bilek), eklem diski ve dikiş yok (manken/kukla okunmasın)
+function smoothLimbPts(P, Wd) {
+  const N = P.map((q, i) => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(d[0], d[1]) || 1; return [-d[1] / L, d[0] / L]; });
+  const L = P.map((q, i) => [q[0] + N[i][0] * Wd[i][0], q[1] + N[i][1] * Wd[i][0]]), R = P.map((q, i) => [q[0] - N[i][0] * Wd[i][1], q[1] - N[i][1] * Wd[i][1]]);
+  return L.concat(R.reverse());
+}
 function drawBody(G, f, J, tor, tP) {
   const lk = f.lk || {}, p = f.p || {}, sty = G.sty, g = G.g;
   const skin = lk.fem ? { fill: sty.white, outline: sty.line, olW: .3, cut: false } : {};
@@ -275,6 +281,13 @@ function drawBody(G, f, J, tor, tP) {
     } else for (const [pos, ang, path] of shapes) G.at(pos, ang, () => G.part(path, { ...o, cut: false }));
   };
   const drawLeg = (L, near) => {
+    if (lk.smooth) {
+      const h = J.hip, k = L.knee, a = L.ank, m1 = lerp2(h, k, .45), m2 = lerp2(k, a, .3), m3 = lerp2(k, a, .75);
+      const pts = smoothLimbPts([h, m1, k, m2, m3, a], [[5.6, 5.8], [5.4, 5.0], [3.4, 3.4], [3.2, 4.6], [2.3, 2.6], [1.8, 1.9]].map(w => w.map(v => v * thin)));
+      limb([[[0, 0], 0, c => spline(c, pts, true, .75)], [L.ank, -L.footA, c => spline(c, FOOT.map(q => [q[0] * (lk.fem ? .9 : 1), q[1]]))]], lk.fem ? skin : {});
+      G.at(L.ank, -L.footA, () => det(c => { c.moveTo(9.0, 3.0); c.lineTo(9.4, 2.1); c.moveTo(7.7, 3.0); c.lineTo(8.1, 2.2); }, .2));
+      return;
+    }
     const shapes = [
       [L.knee, -L.shA, c => spline(c, limbPts(PROF.shin, BL.sh, thin))],
       [L.ank, -L.footA, c => spline(c, FOOT.map(q => [q[0] * (lk.fem ? .9 : 1), q[1]]))],
@@ -299,6 +312,22 @@ function drawBody(G, f, J, tor, tP) {
   };
   const drawArm = (A, near) => {
     const hs = p['hand' + (near ? 'N' : 'F')] || 'open';
+    if (lk.smooth) {
+      const sh = J.shoulder, e = A.elb, w = A.wr, pts = smoothLimbPts([sh, lerp2(sh, e, .5), e, lerp2(e, w, .4), w], [[4.0, 3.9], [3.6, 3.4], [2.7, 2.7], [2.8, 2.6], [1.7, 1.7]].map(v => v.map(x => x * thin)));
+      const shp = [[[0, 0], 0, c => spline(c, pts, true, .75)], [A.wr, -A.haA, c => spline(c, HAND[hs] || HAND.open)]];
+      if (hs === 'open' || hs === 'flat' || hs === 'press') shp.push([A.wr, -A.haA, c => spline(c, THUMB)]);
+      limb(shp, lk.fem ? skin : {});
+      if (lk.khiton && lk.khiton.sleeve !== false) {
+        const SL = BL.up * .5, pr = PROF.up.filter(q => q[0] <= .5).concat([[.5, 3.3, 3.2]]), k = thin * 1.12;
+        const sp = pr.map(([u, a]) => [a * k, u * BL.up]).concat(pr.slice().reverse().map(([u, , b]) => [-b * k, u * BL.up]));
+        G.at(J.shoulder, -A.upA, () => { G.part(c => poly(c, sp), { fill: lk.khiton.col, cutW: .3 }); G.paint(c => { c.moveTo(3.3 * k, SL); c.lineTo(-3.2 * k, SL); }, sty.line, .45, false); });
+      }
+      G.at(A.wr, -A.haA, () => { if (hs === 'fist') det(c => { c.moveTo(1.6, 2.4); c.lineTo(-.6, 2.6); c.moveTo(1.8, 3.6); c.lineTo(-.4, 3.8); }, .3);
+        if (hs === 'open' || hs === 'flat') det(c => { c.moveTo(1.4, 3.2); c.lineTo(.2, 6.4); c.moveTo(.2, 3.0); c.lineTo(-.7, 6.2); }, .26); });
+      const hold = f.hold && f.hold[near ? 'N' : 'F'];
+      if (hold) G.at(A.wr, -A.haA, () => { G.handA = A.haA; hold(G); });
+      return;
+    }
     const shapes = [
       [A.wr, -A.haA, c => spline(c, HAND[hs] || HAND.open)],
       [A.elb, -A.foA, c => spline(c, limbPts(PROF.fo, BL.fo, thin))],

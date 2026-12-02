@@ -33,17 +33,21 @@ function shadedFigure(ctx, f, o = {}) {
 
 // ---- palet: açık sır (Sokrates'in kara sırrından bir ton açık, sıcak kahve-siyah) ----
 const SK = {
-  glaze: '#231B17', glazeL: '#3A2B22', clay: '#C9703F', clayL: '#DB8655', clayD: '#A24E2B', dil: '#7A3A22', ink: '#0E0907',
+  glaze: '#231B17', glazeL: '#3A2B22', ground: '#E2C7A0', groundL: '#EFDDBE', groundD: '#C9A078', floor: '#B4835A', clay: '#C9703F', clayL: '#DB8655', clayD: '#A24E2B', dil: '#7A3A22', ink: '#0E0907',
   gold: '#E2B04F', goldD: '#9A7024', ivory: '#F3EAD7', cream: '#EEE3CB', sepia: '#4A3020',
 };
 // kırmızı figür göz bebeği: küçük, koyu sıcak (karikatür kuralı: bembeyaz göz yok)
-const STY_EPK = { ...STY.red, eye: '#2A140A' };
+const STY_EPK = { ...STY.red, eye: '#2A140A', contourPx: 2.2 }; // tur 2: açık zeminde koyu dış kontur (sırın yerini tutar)
+// tur 2 (merkez): vazo dünyasının zemini açık pişmiş toprak / krem (beyaz zeminli lekythos'a yakın). Ortada açık krem, kenara doğru terrakotta.
+// o.x/o.y: zeminin en açık yeri (ışık tarafı; başın arkasına konmaz). o.warm verilirse kandil yanında hafif sıcak leke.
 function epkGlaze(ctx, o = {}) {
-  ctx.fillStyle = SK.glaze; ctx.fillRect(-4000, -4000, 12000, 12000);
+  ctx.fillStyle = SK.groundD; ctx.fillRect(-4000, -4000, 12000, 12000);
   const g = ctx.createRadialGradient(o.x ?? 960, o.y ?? 480, 0, o.x ?? 960, o.y ?? 480, o.r ?? 1300);
-  g.addColorStop(0, o.warm || 'rgba(120,72,44,.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  g.addColorStop(0, SK.groundL); g.addColorStop(.55, SK.ground); g.addColorStop(1, SK.groundD);
   ctx.fillStyle = g; ctx.fillRect(-4000, -4000, 12000, 12000);
 }
+// zemin (döşeme): koyu terrakotta şerit, üst kenarı sır çizgi
+function epkFloor(ctx, y) { ctx.fillStyle = SK.floor; ctx.fillRect(-400, y, 2800, 600); ctx.strokeStyle = SK.dil; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-400, y); ctx.lineTo(2400, y); ctx.stroke(); }
 // oturan figürde kucağa sarılı himation (Sokrates kapısı)
 function lapDrape(G, J) {
   const T = J.T, kn = J.LN.knee[0] > J.LF.knee[0] ? J.LN.knee : J.LF.knee, hip = J.hip, R = q => rot(q, T);
@@ -70,13 +74,13 @@ function longDrape(col) { return (G, J) => {
 
 // ---- kişiler ----
 // Kelsos'un kölesi (kanca, kapak A): genç yetişkin, sakalsız, düz ense saçı (kıvırcık top saç yok), kısa koyu khiton (çıplak gövde okunmasın)
-const LK_KOLE = { rf: true, hairPts: HAIR_MOD, noBand: true, noInner: true, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true };
+const LK_KOLE = { rf: true, smooth: true, hairPts: HAIR_MOD, noBand: true, noInner: true, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true };
 // efendi (yüzü kadraj dışında / gölgede): himationlu, uzun giysi
 const LK_EFE = { rf: true, noBand: true, beard: 'short', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#7A3A22', himCol: '#5E2C18', noHemBand: true };
 // Epiktetos (Nikopolis, yaşlı): uzun sakal, seyrek ense saçı, sade khiton + himation
-const LK_EPK = { rf: true, noBand: true, beard: 'long', old: true, hairCol: '#4A3A32', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true };
+const LK_EPK = { rf: true, smooth: true, noBand: true, beard: 'long', old: true, hairCol: '#4A3A32', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#6E331B', noHemBand: true };
 // gençler (öğrenciler): sakalsız ya da ince sakallı, düz saç
-const lkGenc = i => ({ rf: true, noBand: i % 2 === 1, beard: i === 2 ? 'short' : null, hair: 'nape', hairPts: [HAIR_RF_N, HAIR_MOD, HAIR_RF_N, HAIR_MOD][i % 4], noCurls: true, modern: false, garment: 'robe', himation: true,
+const lkGenc = i => ({ rf: true, smooth: true, noBand: i % 2 === 1, beard: i === 2 ? 'short' : null, hair: 'nape', hairPts: [HAIR_RF_N, HAIR_MOD, HAIR_RF_N, HAIR_MOD][i % 4], noCurls: true, modern: false, garment: 'robe', himation: true,
   robeCol: ['#A85A33', '#9A5230', '#A85A33', '#B0643A'][i % 4], himCol: ['#5E2C18', '#6E331B', '#4E2414', '#6A3018'][i % 4], noHemBand: true, jaw: i % 2 === 0 });
 // Epaphroditos (fresk, siyah figür kipi): Seneca kapısının dost figürü gibi koyu siluet, saç ayrı kütle, küçük sıcak göz
 const LK_EPA = { hair: 'nape', hairPts: HAIR_RF_N, eyeS: .82, bfHair: '#17100C', noBand: true, noCurls: true, garment: 'robe', himation: true, robeCol: '#33302A', himCol: '#4A3A2C', noHemBand: true };
@@ -85,7 +89,7 @@ const LK_EPA = { hair: 'nape', hairPts: HAIR_RF_N, eyeS: .82, bfHair: '#17100C',
 function clayLamp(ctx, x, y, s, t, o = {}) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
   const fl = o.flick || 0, fh = (14 + Math.sin(t * 11) * 1.6 + Math.sin(t * 6.3) * 1.2) * (1 + fl * .35), lean = Math.sin(t * 9.1) * (1.2 + fl * 4);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, 30, -14 - fh * .5, 140, `rgba(255,170,90,${(.16 + .05 * fl).toFixed(3)})`); ctx.restore();
+  ctx.save(); glow(ctx, 30, -14 - fh * .5, 120, `rgba(255,160,70,${(.22 + .08 * fl).toFixed(3)})`); ctx.restore(); // açık zeminde sıcak leke (lighter beyaza yakar)
   ctx.fillStyle = SK.clay; ctx.beginPath(); ctx.ellipse(0, 0, 26, 11, 0, 0, TAU); ctx.fill();
   ctx.beginPath(); ctx.moveTo(18, -6); ctx.quadraticCurveTo(34, -6, 38, -2); ctx.quadraticCurveTo(34, 3, 18, 5); ctx.fill();
   ctx.beginPath(); ctx.moveTo(-24, -2); ctx.quadraticCurveTo(-36, -8, -34, 2); ctx.quadraticCurveTo(-30, 6, -22, 4); ctx.lineWidth = 3.4; ctx.strokeStyle = SK.clay; ctx.stroke();
@@ -104,7 +108,7 @@ function stool(ctx, x, y, w = 110, h = 150, col = SK.clay, colD = SK.clayD) {
   ctx.fillRect(x - w / 2 + 10, y - h * .4, w - 20, 6);
 }
 // vazo süsü: sır zeminde kil meander bandı (oda duvarı)
-function wallBand(ctx, y, h = 34) { meander(ctx, -400, 2400, y, h, 'rgba(201,112,63,.42)'); }
+function wallBand(ctx, y, h = 34) { meander(ctx, -400, 2400, y, h, 'rgba(122,58,34,.55)'); }
 
 // =================== D: kanca, Kelsos'un sahnesi (orta → ayrıntı (gölge) → yakın) ===================
 // Köle tabureye oturur, sola bakar; yakın bacağı öne uzanır. Efendi solda ayakta, öne eğik; başı kadrajın üstünde ve gölgede.
@@ -143,7 +147,7 @@ function bracelet(ctx, a, b, k) {
 // himation kolluğu dirseğe kadar, el bacağı kavrar (küçük, parmaklar bacağın üstüne kıvrılır). o.hs: el ölçeği (kol ölçeğine oran)
 function grabArm(ctx0, sh, wr, s, o = {}) {
   const T = ctx0.getTransform(), ctx = layer('arm'); ctx.setTransform(T);
-  const r = ik2(sh, wr, BL.up * s, BL.fo * s, o.bend ?? 1), el = r.j, ink = o.shadow ? '#0A0605' : SK.ink, cl = o.shadow ? '#0A0605' : SK.clay;
+  const r = ik2(sh, wr, BL.up * s, BL.fo * s, o.bend ?? 1), el = r.j, ink = o.shadow ? '#3A2216' : SK.ink, cl = o.shadow ? '#3A2216' : SK.clay;
   const nrm = (a, b) => { const d = sub(b, a), L = len(d); return [-d[1] / L, d[0] / L]; };
   const n1 = nrm(sh, el), n2 = nrm(el, r.e), ne = scl(add(n1, n2), .5);
   const W = [4.3, 3.7, 2.9, 2.5, 1.75].map(v => v * s);
@@ -152,20 +156,25 @@ function grabArm(ctx0, sh, wr, s, o = {}) {
   ctx.beginPath(); spline(ctx, left.concat(right), true, .7); ctx.fillStyle = cl; ctx.fill(); ctx.lineWidth = 2.6; ctx.strokeStyle = ink; ctx.stroke();
   // kolluk: omuzdan dirseğin hemen üstüne, koyu himation
   const sl = [add(sh, scl(n1, W[0] * 1.2)), add(lerp2(sh, el, .8), scl(n1, W[1] * 1.15)), add(lerp2(sh, el, .86), scl(n1, -W[1] * 1.15)), add(sh, scl(n1, -W[0] * 1.2))];
-  ctx.beginPath(); spline(ctx, sl, true, .5); ctx.fillStyle = o.shadow ? '#0A0605' : '#5E2C18'; ctx.fill(); ctx.stroke();
+  ctx.beginPath(); spline(ctx, sl, true, .5); ctx.fillStyle = o.shadow ? '#3A2216' : '#5E2C18'; ctx.fill(); ctx.stroke();
   if (!o.shadow) { ctx.strokeStyle = 'rgba(201,112,63,.45)'; ctx.lineWidth = 2; for (const k of [-.35, .3]) { const a = add(sh, scl(n1, W[0] * k)), b = add(lerp2(sh, el, .78), scl(n1, W[1] * k * .8)); ctx.beginPath(); ctx.moveTo(...a); ctx.quadraticCurveTo(...add(lerp2(a, b, .5), scl(n1, 6)), ...b); ctx.stroke(); } }
   // el: kavrayan (yumruk biçimi, parmak çizgileri bacağın üstünde), kol ölçeğinin o.hs'i
   const hs = s * (o.hs ?? .72);
   ctx.save(); ctx.translate(r.e[0], r.e[1]); ctx.rotate(Math.atan2(r.e[1] - el[1], r.e[0] - el[0]) - PI / 2 + (o.wr || 0)); ctx.scale(hs * (o.flip ? -1 : 1), hs);
-  ctx.beginPath(); spline(ctx, HAND.fist); ctx.fillStyle = cl; ctx.fill(); ctx.lineWidth = 2.4 / hs; ctx.strokeStyle = ink; ctx.stroke();
-  if (!o.shadow) { ctx.beginPath(); for (const y of [2.2, 3.4]) { ctx.moveTo(2.2, y); ctx.lineTo(-.4, y + .2); } ctx.lineWidth = 1.6 / hs; ctx.stroke(); }
+  // kavrayan el (tur 2): yuvarlak avuç + başparmak çıkıntısı, bacağın üstüne kıvrılan iki parmak çizgisi (kutu okunmasın)
+  const GRIP = [[-2.0, 0], [2.0, 0], [2.9, 1.8], [3.0, 4.0], [2.2, 5.6], [.4, 6.2], [-1.6, 5.8], [-2.8, 4.2], [-2.9, 2.0]];
+  ctx.beginPath(); spline(ctx, GRIP); ctx.fillStyle = cl; ctx.fill(); ctx.lineWidth = 2.4 / hs; ctx.strokeStyle = ink; ctx.stroke();
+  ctx.beginPath(); spline(ctx, [[-2.4, 1.2], [-4.2, 2.2], [-4.4, 3.6], [-3.2, 3.8], [-2.4, 3.0]]); ctx.fill(); ctx.stroke(); // başparmak
+  if (!o.shadow) { ctx.beginPath(); ctx.moveTo(2.6, 2.6); ctx.quadraticCurveTo(.6, 2.2, -1.4, 2.9); ctx.moveTo(2.7, 4.2); ctx.quadraticCurveTo(.6, 3.9, -1.2, 4.6); ctx.lineWidth = 1.7 / hs; ctx.stroke(); }
   ctx.restore();
   if (o.tint) { ctx.globalCompositeOperation = 'source-atop'; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = o.tint; ctx.fillRect(0, 0, CW, CH); ctx.globalCompositeOperation = 'source-over'; }
   ctx0.save(); ctx0.setTransform(1, 0, 0, 1, 0, 0); ctx0.drawImage(LY.arm, 0, 0); ctx0.restore();
   return { el, wr: r.e };
 }
 // efendinin gövdesi karanlıkta: kolların kökünü yutan yumuşak gölge (zeminin sır rengi)
-function darkness(ctx, x, y, r) { const g = ctx.createRadialGradient(x, y, r * .25, x, y, r); g.addColorStop(0, 'rgba(23,17,14,1)'); g.addColorStop(.55, 'rgba(26,20,16,.9)'); g.addColorStop(1, 'rgba(30,22,18,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); }
+function darkness(ctx, x, y, r) { // tur 2 (açık zemin): soldan gelen kapı gölgesi; kolların kökü (kolluk) gölgede erir, yuvarlak leke değil
+  const x0 = x + 130, x1 = x + 330, g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, 'rgba(92,55,36,.97)'); g.addColorStop(1, 'rgba(120,76,50,0)'); // x: omuzların ortası
+  ctx.fillStyle = g; ctx.fillRect(-400, -400, x1 + 400, 2000); }
 // oturan kısa khitonlu figürde kalça arkası (çıplak okunmasın): khiton renginde küçük örtü, yakın koldan önce
 const seatPatch = col => (G, J) => { const T = J.T, R = q => rot(q, T), hip = J.hip, kn = J.LN.knee, th = lerp2(hip, kn, .42);
   G.part(c => spline(c, [R([-8.9, -7]), R([-3, -6]), [th[0], th[1] + 4.6], [hip[0] - 4, hip[1] + 6.4], [hip[0] - 9.6, hip[1] + 2.6]], true, .8), { fill: col }); };
@@ -180,15 +189,15 @@ function kSetup(ctx, t, P, o = {}) {
 function kDraw(ctx, t, P, o = {}) {
   const R = kSetup(ctx, t, P, o), sA = o.armS || 13.5;
   const sh = o.sh || [[R.ank[0] - 300, R.ank[1] - 230], [R.ank[0] - 250, R.ank[1] - 290]];
-  stool(ctx, R.fS.x + 20, KD.fl, 150, 27 * KD.s - 10, o.shadow ? '#0A0605' : SK.clay, o.shadow ? '#0A0605' : SK.clayD);
-  shadedFigure(ctx, R.fS, { tint: o.shadow ? 'rgba(10,6,5,1)' : o.tintS, light: o.lightS });
-  const tE = o.shadow ? null : 'rgba(14,9,7,.30)';
+  stool(ctx, R.fS.x + 20, KD.fl, 150, 27 * KD.s - 10, o.shadow ? 'rgba(58,34,22,.88)' : SK.clay, o.shadow ? 'rgba(58,34,22,.88)' : SK.clayD);
+  shadedFigure(ctx, R.fS, { tint: o.shadow ? 'rgba(58,34,22,1)' : o.tintS, light: o.lightS, a: o.shadow ? .88 : 1 });
+  const tE = o.shadow ? null : 'rgba(70,40,26,.30)';
   // uzak kol: dizin altında incikte (bastırır); yakın kol: ayak bileğini kavrar + altın halka
   const a = grabArm(ctx, sh[1], [R.shin[0] - 6, R.shin[1] - 14], sA, { wr: -.5, tint: tE, shadow: o.shadow, bend: 1 });
   // halka incikteki elin ön kolunda, bileğin bir karış üstünde (kölenin ayak bileğine değmez: pranga okunmasın)
   if (!o.shadow) bracelet(ctx, a.el, a.wr, sA);
   grabArm(ctx, sh[0], [R.ank[0] + 14, R.ank[1] - 6], sA, { wr: -.4, tint: tE, shadow: o.shadow, bend: 1 });
-  if (!o.shadow) { darkness(ctx, (sh[0][0] + sh[1][0]) / 2 - 60, (sh[0][1] + sh[1][1]) / 2, o.darkR || 330); }
+  if (!o.shadow) { darkness(ctx, Math.max(sh[0][0], sh[1][0]), 0, 0); }
   return R;
 }
 const kCam = (u) => [lerp(900, 960, E.sine(u)), lerp(560, 520, E.sine(u)), lerp(1.0, 1.1, E.sine(u))];
@@ -201,8 +210,7 @@ function sceneD(ctx, t) {
     camAt(ctx, ...kCam(u));
     epkGlaze(ctx, { x: 1300, y: 420, r: 1300 });
     wallBand(ctx, 150);
-    ctx.fillStyle = '#17110E'; ctx.fillRect(-400, KD.fl, 2800, 600);
-    ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-400, KD.fl); ctx.lineTo(2400, KD.fl); ctx.stroke();
+    epkFloor(ctx, KD.fl);
     clayLamp(ctx, 1760, KD.fl - 8, 2.2, t);
     kDraw(ctx, t, P, { light: null });
     return { id: 'D' };
@@ -211,7 +219,7 @@ function sceneD(ctx, t) {
   if (t < T.kole - .05) {
     const jolt = settle(t, T.kr + .08, 1, 3.2, 4.5);
     camAt(ctx, 880 + jolt * 14, 700 + jolt * 22, 1.5); // kolların kökü (kolluk) kadraj dışında
-    epkGlaze(ctx, { x: 1250, y: 520, r: 900, warm: 'rgba(170,100,58,.55)' });
+    epkGlaze(ctx, { x: 1350, y: 620, r: 1100 });
     ctx.fillStyle = 'rgba(201,112,63,.16)'; ctx.fillRect(-400, 140, 2800, 4); ctx.fillRect(-400, 176, 2800, 2);
     const P2 = { ...P, kn: P.kn - .2 * ramp(t, T.kr, T.kr + .18, E.out3), sm: P.sm, sp: 0 };
     // gölge: figürler katmanda, tamamı koyu; duvara biraz büyütülüp eğik düşer (kandil yerde, sağda)
@@ -252,8 +260,7 @@ function aVase(ctx, t, u) {
   ctx.restore();
   const r = rng(7);
   for (let i = 0; i < 30; i++) { const hx = -40 + i * 68 + r() * 26, hw = 40 + r() * 30, hh = 24 + r() * 36; if (hx > 640 && hx < 1360) continue; ctx.fillStyle = r() < .5 ? '#3A1D10' : '#4A2414'; ctx.fillRect(hx, 860 - hh, hw, hh + 10); }
-  ctx.fillStyle = '#17110E'; ctx.fillRect(-400, 860, 2800, 600);
-  ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-400, 862); ctx.lineTo(2400, 862); ctx.stroke();
+  epkFloor(ctx, 862);
   // saray kapısında kandil ışığı kıpırdar
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, 1000, 560, 110, `rgba(255,170,90,${.18 + .04 * Math.sin(t * 7)})`); ctx.restore();
 }
@@ -319,8 +326,7 @@ function sceneB(ctx, t) {
   wallBand(ctx, 120);
   // pencere: gün ışığı, yüksek (haç olmasın: tek dikme yok, düz açıklık)
   ctx.fillStyle = 'rgba(214,170,120,.30)'; ctx.fillRect(1180, 230, 150, 120); ctx.strokeStyle = SK.clayD; ctx.lineWidth = 4; ctx.strokeRect(1180, 230, 150, 120);
-  ctx.fillStyle = '#17110E'; ctx.fillRect(-400, B_FL, 2800, 600);
-  ctx.strokeStyle = SK.clay; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-400, B_FL); ctx.lineTo(2400, B_FL); ctx.stroke();
+  epkFloor(ctx, B_FL);
   // kandil yerde, Epiktetos'un önünde (başın arkasında değil)
   clayLamp(ctx, 700, B_FL - 6, 1.6, t);
   // Epiktetos: oturur; 'konuşuyor'da yakın eli dizden göğüs altına kalkar (açık avuç), ağız konuşma ritminde
@@ -388,7 +394,7 @@ function sceneC(ctx, t) {
   const fS = { x: 520, y: 1480, s, dir: 1, sty: STY_EPK, lk: LK_EPK, seed: 5, idle: .3, noFarArm: true, faceW: 1.1, extra: shoulderCloak(LK_EPK.himCol),
     p: { torso: .12, neck: .14 - .06 * up, head: .2 - .05 * ans - .14 * up, hipN: 1.5, knN: 1.5, hipF: 1.4, knF: 1.4, handN: 'flat', scowl: .25 * up, brow: -.1 * up, mouthFlat: true, blink: ki * .35 } };
   fS.ik = { hN: [lamp[0] - 420, lamp[1] + 420] };
-  shadedFigure(ctx, fS, { tint: 'rgba(16,12,10,.30)', light: { x: lamp[0] - 30, y: lamp[1] - 90, r: 520, c: 'rgba(255,170,96,A)', a: .22 + .08 * flick } });
+  shadedFigure(ctx, fS, { tint: 'rgba(70,40,26,.12)', light: { x: lamp[0] - 30, y: lamp[1] - 90, r: 520, c: 'rgba(255,170,96,A)', a: .22 + .08 * flick } });
   clayLamp(ctx, lamp[0], lamp[1], 3.4, t, { flick });
 }
 
@@ -400,16 +406,16 @@ function drawScene(ctx, t) {
   return { id: p.id, ...r };
 }
 function post(ctx, fi, o = {}) {
+  // tur 2: vazo dünyası da açık zemin; kil dokusu hafif, vinyet açık (TEX.vigL)
   const fr = o.fresk || 0;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalCompositeOperation = 'multiply';
-  if (fr < 1) { ctx.globalAlpha = .42 * (1 - fr); ctx.drawImage(TEX.clay, 0, 0, CW, CH); }
+  if (fr < 1) { ctx.globalAlpha = .28 * (1 - fr); ctx.drawImage(TEX.clay, 0, 0, CW, CH); ctx.globalAlpha = .35 * (1 - fr); ctx.drawImage(TEX.plaster, 0, 0, CW, CH); }
   if (fr > 0) { ctx.globalAlpha = .55 * fr; ctx.drawImage(TEX.plaster, 0, 0, CW, CH); }
   ctx.globalCompositeOperation = 'source-over';
-  if (fr < 1) { ctx.globalAlpha = .5 * (1 - fr); ctx.drawImage(TEX.vig, 0, 0, CW, CH); }
-  if (fr > 0) { ctx.globalAlpha = .8 * fr; ctx.drawImage(TEX.vigL, 0, 0, CW, CH); }
+  ctx.globalAlpha = .75; ctx.drawImage(TEX.vigL, 0, 0, CW, CH);
   const g = Math.floor(fi / 2), r = rng(g + 1), L = TEX.grain.length;
-  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .055;
+  ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = .05;
   const ox = -r() * 512, oy = -r() * 512, tile = TEX.grain[g % L];
   for (let y = oy; y < CH; y += 512) for (let x = ox; x < CW; x += 512) ctx.drawImage(tile, x, y);
   ctx.restore();

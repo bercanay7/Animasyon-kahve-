@@ -106,3 +106,79 @@ Taranıp temiz bulunanlar:
 - `lib/figure.js` (Seneca sürümü üstüne): `lk.noBand` kırmızı figürde de kırmızı saç bandını kapatır; `lk.noInner` iç saç buklelerini kapatır (kısa saçlı figürde havada asılı çizgiler).
 - `epk.js`: `grabArm` (karanlıktan giren tek kontur kol, kavrayan küçük el, `shadow` kipi), `darkness` (kol kökünü yutan gölge), `bracelet` (ince altın halka, kol üstünde konumlu), `seatPatch` (kısa khitonda kalça örtüsü), `longDrape` (oturan figürde dizden bileğe himation), `shoulderCloak` (yakın planda omza atılı himation), `clayLamp` (toprak kandil, kelimeye bağlı alev sıçraması `flick`), `epkGlaze` (açık sıcak vazo sırrı), `frColumn` (Seneca sütunu), `STY_EPK` (küçük koyu göz bebekli kırmızı figür stili), gölge plakası (`kDraw(..., {shadow:true})` + eğik dönüşüm).
 - `fresk.js`: Seneca K3'ün fresk ilkellerinin değiştirilmemiş kopyası. Asıl seri motoruna (`filozoflar/epiktetos/lib/`) taşıma kararı yönetmenin.
+
+## Tur 2 (merkezin zorunlu düzeltmeleri, 2 Aralık)
+Kareler aynı adlarla yeniden üretildi (JPG 88, mb=4). Ek: `kareler/ozet_tur2.jpg` (kapak A ve B yarım boy + 168 px gerçek boy + 168 px ×2 + D3). D klibi aynı yola yeniden render edildi.
+
+### 1. Karanlık → açık zemin
+- Vazo dünyasının zemini (D, B, C ve A'nın vazo açılışı) açık pişmiş toprak / krem: ortada `#EFDDBE`, kenarda `#C9A078`, döşeme `#B4835A` (`epkGlaze`, `epkFloor`).
+- Figürler kırmızı figür kili ve koyu kazıma olarak kaldı. Açık zeminde kaybolmasınlar diye `STY_EPK.contourPx = 2.2` (Sokrates lekythos'undaki sepya dış kontur mekanizması, burada mürekkep).
+- Meander bandı koyu kil. Kandil ışığı `lighter` yerine sıcak bir leke (açık zemini beyaza yakmasın); kandil hâlâ tek sıcak nesne.
+- `post`: kil dokusu .28 + sıva dokusu .35, açık vinyet (`TEX.vigL`).
+- D'de efendi soldaki kapı gölgesinde. Önceki koyu daire bir leke gibi duruyordu; yerine soldan gelen doğrusal gölge kondu ve kolların kökü onun içinde eriyor. Gölge plakası (D5) krem duvarda kahverengi siluet.
+- **Ortalama parlaklık** (Rec.709 luma, 0–255):
+
+| | tur 1 | tur 2 | Seneca K3 (karşılaştırma, `origin/filozof-seneca` kareleri) |
+|---|---|---|---|
+| D (orta/yakın) | 34–40 (gölge 28) | 128–163 (gölge 149) | K1 orta 137, D1 orta 124, U1 orta 123 |
+| B (orta) | 36–38 | 159–161 | M1 geniş 150, T1 geniş 153 |
+| C (yakın) | 38–40 | 159–160 | Y1 yakın 135 |
+| A vazo açılışı (geniş) | 37 | 145 | |
+| A fresk | 134–151 | 150–151 | |
+| Kapak A (yazılı / yazısız / 168) | 43 / 29 / 44 | **101 / 91 / 102** | Seneca kapak A 78 |
+| Kapak B (yazılı / yazısız / 168) | 49 / 32 / 49 | **85 / 72 / 85** | Seneca kapak B 96 |
+
+Hedef sağlandı: geniş ve orta planlar Seneca düzeyinde ya da biraz üstünde, iki kapak ≥ 30 (rakip akış medyanı 31).
+
+### 2. Manken eklemi → tek kontur
+- Motor kopyasına `lk.smooth` eklendi (`lib/figure.js`: `smoothLimbPts`). Bacak kalça-diz-bilek, kol omuz-dirsek-bilek boyunca tek kesintisiz kapalı yol. Diz/dirsek diski, diz kapağı ve baldır kazıması ile dirsek kıvrımı çizilmiyor. Ayak ve el ayrı parça kalıyor; ayakta yalnız iki parmak çizgisi var.
+- `lk.smooth` köleye (D, kapaklar), Epiktetos'a (B, C) ve gençlere (B, yürüyen genç dahil) verildi. Epaphroditos (fresk) Seneca motoruyla aynı kaldı.
+- Efendinin elleri: kutu biçimi yerine yuvarlak avuç, başparmak çıkıntısı ve bacağın üstüne kıvrılan iki parmak çizgisi (`grabArm`).
+- Tam boyda D1–D4 ve kapak A'da eklem yuvarlağı ve dikiş görülmedi.
+- **Kalan:** khitonun kısa kolunun omuzdaki üst kenarında küçük bir çentik (kolluk ile gövde birleşimi); D1'de görünür, kukla okunmuyor.
+
+### 3. Kapak A (baş + omuz)
+- Köle sağda, sola (yazıya) bakıyor. Gülümseme `smile .55`, dudak ucunda tek kavis, kapalı ağız, `jaw` çizgisi kaldırıldı (tur 2 ilk denemede `.95` + çene hattı sırıtış okunuyordu), `faceW 2.6`.
+- **168 px'te gülümseme okunuyor** (`ozet_tur2.jpg` ×2 büyütme).
+- Alt kenarda kölenin bacağı kadrajın altından girer. Efendinin iki eli soldan aşağıdan gelip inciği kavrar; bilekte altın halka var. Efendinin yüzü yok.
+- Zemin: yazının arkası koyu toprak (fildişi yazı okunsun), figürün arkası açık terrakotta. Omuz rozet köşesinde zemin rengine eriyor.
+- Ölçüm (yazısız): en parlak %0,5 neredeyse tümüyle yüzde (x 1120–1440, y 240–480; eşik 175). Halka ikinci, eşiğin altında. Rozet ortalaması 131, std 3,0 (düz).
+- Bebas 300 px, "ACIYA" büyük harf yüksekliği 215 px = %19,9. Yazının sağ kenarı x ≈ 1087, burun ucu x ≈ 1240 (≥ 30 px).
+
+### 4. Kapak B (ostrakon)
+- Bacak sahnesinin (D'nin ilk çekimi) önünde siyah sırlı bir pişmiş toprak kırığı var. Kırık kenarı düzensiz ve dişli, alt kenarda kil kesit (kalınlık) görünüyor. Üst kenarda vazonun kendi meander süsünden kalan bir şerit, kırığın bir vazodan koptuğunu gösteriyor.
+- Üstüne ΥΠΟ ΡΕΥΜΑΤΟΣ kazınmış; kazıma kilin rengini gösteriyor (`#E39A5C`). **HİÇ aynı renkte.**
+- Arka plan kahverengi örtüyle bastırıldı. En parlak bölge kırığın yazısı (x 960–1600, y 360–720). Rozet ortalaması 72, std 1,7 (düz).
+
+### 5. A2 geçiş kenarı
+Vazo zemini artık açık olduğu için sıva maskesinin kenarında koyu bulut kalmadı. Kenar açık terrakotta ile fresk arasında. Maskenin kendisine dokunulmadı.
+
+### Tur 2 simge taraması (düzeltilen her kare tam boyda)
+| Bulgu | Nerede | Düzeltme |
+|---|---|---|
+| Efendinin kök gölgesi yuvarlak koyu leke (lekeli zemin / kara delik) | D, ilk açık zemin denemesi | Soldan doğrusal kapı gölgesi |
+| Kapak A: inciği kavrayan iki yumruk + düz açık silindir: **sopa / beyzbol sopası tutan eller** (silah) | kapak A, ara deneme | Bacak kadrajın altından giriyor, incik kemiği hattı, diz kadraj dışında, ayak var |
+| Kapak A: bacak gövdeden çıkıyordu: **kölenin kolu** okunuyordu | kapak A, ara deneme | Bacağın kökü kadrajın altına alındı |
+| Kapak A: ayak yukarı bakıyordu: **başparmak / boynuz** okunuyordu | kapak A, ara deneme | Ayak aşağı-sola döndü. Son hâlde ayağın çoğu kolların altında (açık kalan) |
+| Kapak A: gülümseme .95 + çene çizgisi: **sırıtış** | kapak A, ilk deneme | .55, çene çizgisi yok |
+| Kapak A: altın halka yüz kadar parlak (ikinci odak) | kapak A | Yüze düşen ışık artırıldı; halka eşiğin altında |
+| Kapak B: altıgen siyah levha **tabela / plaka** | kapak B, ilk deneme | Dişli, düzensiz kırık kenar + kil kesit + meander parçası |
+
+Taranıp temiz bulunanlar:
+- **Hale yok:** C'de kandil yüzün önünde ve altında. Açık zeminde ışık lekesi kandilin üstünde, başın arkasında değil. Kapak A'da ışık yalnız yüzün üstünde, zeminde değil.
+- **Mezar taşı yok:** ostrakon yatay, düzensiz, yuvarlak tepeli dik taş değil.
+- **Kalkan yok:** ostrakon simetrik ve oval değil.
+- **Pranga yok:** halka efendinin ön kolunda, kölenin bileğinden ayrı (D1–D4, kapak A).
+- **Haç, secde, selam, kan yok.**
+- **Karikatür okuması yok:** göz küçük ve koyu sıcak, saç düz, ağız çıkık değil.
+
+### Tur 2 ölçümleri
+- D klibi yeniden render: 493 kare, 3 işçi, MB=4, 112 sn, 0,68 sn/kare/işçi (tur 1: 0,32; dış kontur maliyeti). ffprobe: h264 1920×1080 bt709, aac `tur`, 16,43 sn; aynı yol `epiktetos_kapi_D.mp4`.
+- Kare başına çizim (mb=4; D render'ıyla aynı anda ölçüldü, işlemci paylaşılıyordu): D 0,48–0,63 sn, A 0,09–0,37, B 0,82–0,95, C 0,54–0,60, kapak 0,13–0,16. Artışın nedeni dış kontur (12 kaydırmalı çizim) ve eşzamanlı render. Hepsi ≤ 1,2 sn.
+- Motor kopyasına tur 2'de eklenen: `lk.smooth` + `smoothLimbPts` (`lib/figure.js`), `epkFloor`, açık zemin `epkGlaze`, doğrusal `darkness`, kavrayan el (`grabArm`), `ostrakon`, `kapakLeg`, `rozetFlat` (`kapak.js`).
+
+### Tur 2'den sonra açık kalanlar
+1. Kapak A'da ayağın çoğu efendinin kollarının altında kalıyor; bacak, incik hattıyla okunuyor. Kör okumada "bacak mı?" sorulmalı.
+2. Ostrakon tam boyda vazo kırığı okunuyor; 168 px'te "siyah levha" olarak da okunabilir.
+3. C'de kandil küçük; sıcak odak zayıf. Kandil büyütülebilir.
+4. Açık zeminde kırmızı figür, gerçek vazodan çok "beyaz zeminli" bir ara dil oldu. Seri kimliği açısından kararı yönetmen verir.
