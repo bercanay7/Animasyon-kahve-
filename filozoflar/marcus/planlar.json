@@ -1733,15 +1733,15 @@
   "at": "G09",
   "set": "SON",
   "olcek": "orta",
-  "ne": "Bugün: açık kitap ve sayfadan koparılan bir cümle kartlara, kartlar ellerden ellere (siluet eller, ekran ve logo yok)",
+  "ne": "Bugün: açık kitap, okurun eli (siluet) sayfayı çevirir; sayfanın altında papirüs dokusu belirir",
   "eylem": [
    {
-    "at": "G09@koparıp",
-    "ne": "bir satır sayfadan kalkar, karta dönüşür"
+    "at": "G09@yazılmamış",
+    "ne": "sayfa çevrilir"
    },
    {
-    "at": "G09@gönderiyoruz",
-    "ne": "kartlar çoğalıp dağılır"
+    "at": "G09@bize",
+    "ne": "basılı satırlar papirüs harflerine döner, okurun gölgesi sayfaya düşer"
    }
   ],
   "tr": {

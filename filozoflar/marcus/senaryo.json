@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
- "revizyon": "rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
+ "revizyon": "rev6 (3 Aralık 2026): merkezin notu: G09 izinsiz okuma (kartlar çıktı); rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı",
  "not": "Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.",
  "segments": [
   {
@@ -493,9 +493,9 @@
   {
    "id": "G09",
    "bolum": "Defterin yolculuğu",
-   "tts": "[calmly] Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.",
-   "alt": "Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.",
-   "kaynak": "Kullanıcının okuması: mahremiyete saygı duyan adamın defteri tüketim nesnesi (alıntı kartları). Olgu cümlesi; Seneca'nın raf imgesinden ayrı.",
+   "tts": "[calmly] Biz ise kimseye yazılmamış bu defteri, sanki bize yazılmış gibi okuyoruz.",
+   "alt": "Biz ise kimseye yazılmamış bu defteri, sanki bize yazılmış gibi okuyoruz.",
+   "kaynak": "Kullanıcının tüketim notu Marcus'a özgü hâliyle: tüketim değil izinsiz okuma (merkez: alıntı kartı Seneca'nın rafıyla aynı fikir, çıktı).",
    "isaret": "M (olgu)"
   },
   {

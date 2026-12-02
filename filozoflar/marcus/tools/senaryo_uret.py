@@ -146,8 +146,8 @@ b('G', G, 'Bugün okuduğumuz metin büyük ölçüde o baskıya ve bir Vatikan 
 b('G', G, 'Oysa Marcus bir sayfada kendine şöyle yazmıştı: "Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et."',
   'KD III.14 "Μηκέτι πλανῶ· οὔτε γὰρ τὰ ὑπομνημάτιά σου μέλλεις ἀναγινώσκειν … σπεῦδε οὖν εἰς τέλος" (leopold 00140). Notlarına kendisi "küçük notlar" (ὑπομνημάτια) diyor (haines 00259–00261).',
   tts='Oysa Marcus bir sayfada kendine şöyle yazmıştı: Oyalanma artık. Bu notlarını okumayacaksın. Sona doğru acele et.')
-b('G', G, 'Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz.',
-  'Kullanıcının okuması: mahremiyete saygı duyan adamın defteri tüketim nesnesi (alıntı kartları). Olgu cümlesi; Seneca\'nın raf imgesinden ayrı.', 'M (olgu)')
+b('G', G, 'Biz ise kimseye yazılmamış bu defteri, sanki bize yazılmış gibi okuyoruz.',
+  'Kullanıcının tüketim notu Marcus\'a özgü hâliyle: tüketim değil izinsiz okuma (merkez: alıntı kartı Seneca\'nın rafıyla aynı fikir, çıktı).', 'M (olgu)')
 b('G', G, 'Bir okumaya göre mektupları yok etmek de, bu defteri tutmak da aynı işti: kendi zihnini korumak.',
   'İşaretli okuma (kullanıcının okuması: azizlik değil, zihnini kirletmemek). DIO 72.29.2 gerekçesi + KD VI.30.', 'M (işaretli okuma)')
 b('G', G, 'Kimse okumasın diye yazdığın satırları bir gün herkes okuyacak olsa, yine de yazar mıydın?',
@@ -156,7 +156,7 @@ b('G', G, 'Serinin son bölümü, Marcus\'un kürsü kurduğu okula dönüyor: A
   'Seri kuralı (merkez K2): yayında olmayan bölüm vaat edilmez; bitiş ekranının büyük öğesi oynatma listesi. Aristoteles ekim olarak kalır. "Ekranda" son 20 sn içinde (seslendirmeden sonra ölçülür).', 'BİTİŞ')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
-           'revizyon': 'rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
+           'revizyon': 'rev6 (3 Aralık 2026): merkezin notu: G09 izinsiz okuma (kartlar çıktı); rev5 (3 Aralık 2026): kullanıcıyla okuma turu: D08 çıktı (ödül tek cümle), E08+E09 tek cümle (dedektiflik azaldı), son üç cümle (tüketim, zihni korumak, son soru); rev4 (3 Aralık 2026): kullanıcının okuması (göz defter ve okuyan biz; rahatsız eden: mahremiyete saygı duyan adamın mahremiyetinin kalmaması; ödül romantizmi yumuşatıldı) E04, G09; rev3 merkezin K2 notu; rev2 (2 Aralık 2026): kaynak denetimi (kaynak/DOGRULAMA.md, 20 uyuşmazlık) ve Fable senaryo okuması (fable/senaryo_okumasi.md: 8 engelleyici, 16 öneri) işlendi; kimlikler yeniden numaralandı',
            'not': 'Kısaltmalar: KD Kendime Düşünceler; DIO Cassius Dio (Cary numarası); HA Historia Augusta. Alıntılar özgünden bizim Türkçemiz. İskelet: çerçeveli Harmon.',
            'segments': S}, open(os.path.join(ROOT, 'senaryo.json'), 'w'), ensure_ascii=False, indent=1)
 w = sum(len(s['alt'].split()) for s in S)

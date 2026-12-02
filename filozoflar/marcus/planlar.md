@@ -90,10 +90,10 @@
 | P070 | 9:08.2 | SAHİP-3 | YOLCULUK | geniş | 1559 Zürih baskı atölyesi: pres, mürekkep, asılı kurumakta sayfalar | G06@basılıyor: pres iner; G06@kayboluyor: el yazması rafından kaybolur (boş yer) | Pres vidası ve kolu haç okunmasın |
 | P071 | 9:16.8 | SAHİP-3 | YOLCULUK | orta | İki kaynak: basılı sayfa ve bir el yazması, yan yana; aralarında boş yer | G07@baskıya: basılı sayfa; G07@Vatikan: el yazması | Vatikan simgesi yok (anahtar, haç); yalnız el yazması |
 | P072 | 9:25.2 | SAHİP-3 | DEFTER | yakın | Defter: III.14 satırı yazılır (ΜΗΚΕΤΙ ΠΛΑΝΩ…) | G08@Oyalanma: kalem iner; G08@okumayacaksın: kalem durur; G08@acele: papirüs sarılır |  |
-| P073 | 9:36.0 | SAHİP-3 | SON | orta | Bugün: açık kitap ve sayfadan koparılan bir cümle kartlara, kartlar ellerden ellere (siluet eller, ekran ve logo yok) | G09@koparıp: bir satır sayfadan kalkar, karta dönüşür; G09@gönderiyoruz: kartlar çoğalıp dağılır |  |
-| P074 | 9:43.5 | SAHİP-3 | SON | yakın | İç içe geçiş: mangalda mühürlü demet ve çadırda sarılı defter, aynı kandil ışığı | G10@yok: demet (açılmaz); G10@defteri: sarılı defter; G10@korumak: kandil eli örter gibi titrer |  |
-| P075 | 9:53.2 | SAHİP-3 | SON | ayrıntı | Defter yakın: papirüs açık, kalem bırakılmış (son soru) | G11@herkes: kandil ışığı papirüsün dışına taşar; G11@yazar: kalem durur: soru açık |  |
-| P076 | 10:02.2 | SAHİP-3 | SON | geniş | Bitiş: Atina panosu silik, ortada sönen kandil; son 20 sn bitiş ekranı (büyük öğe oynatma listesi; orta-sağ ve üst boş) | G12@Aristoteles: pano: yürüyen hoca; G12@ekranda: bitiş ekranı alanları açılır | Alt bant temiz |
+| P073 | 9:36.0 | SAHİP-3 | SON | orta | Bugün: açık kitap, okurun eli (siluet) sayfayı çevirir; sayfanın altında papirüs dokusu belirir | G09@yazılmamış: sayfa çevrilir; G09@bize: basılı satırlar papirüs harflerine döner, okurun gölgesi sayfaya düşer |  |
+| P074 | 9:43.4 | SAHİP-3 | SON | yakın | İç içe geçiş: mangalda mühürlü demet ve çadırda sarılı defter, aynı kandil ışığı | G10@yok: demet (açılmaz); G10@defteri: sarılı defter; G10@korumak: kandil eli örter gibi titrer |  |
+| P075 | 9:53.1 | SAHİP-3 | SON | ayrıntı | Defter yakın: papirüs açık, kalem bırakılmış (son soru) | G11@herkes: kandil ışığı papirüsün dışına taşar; G11@yazar: kalem durur: soru açık |  |
+| P076 | 10:02.0 | SAHİP-3 | SON | geniş | Bitiş: Atina panosu silik, ortada sönen kandil; son 20 sn bitiş ekranı (büyük öğe oynatma listesi; orta-sağ ve üst boş) | G12@Aristoteles: pano: yürüyen hoca; G12@ekranda: bitiş ekranı alanları açılır | Alt bant temiz |
 
 ## 5 sn'yi aşan eylemsiz aralıklar (sahip sözcüğe bağlı ara eylem ekler)
 

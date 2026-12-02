@@ -132,3 +132,8 @@ Kullanıcının okumasıyla (ekran görüntüleri: göz defter ve okuyan biz; ra
 - **Son (G09–G11):** "Biz ise okuyoruz; cümlelerini koparıp kartlara yazıyor, birbirimize gönderiyoruz." · "Bir okumaya göre mektupları yok etmek de, bu defteri tutmak da aynı işti: kendi zihnini korumak." · Son soru: "Kimse okumasın diye yazdığın satırları bir gün herkes okuyacak olsa, yine de yazar mıydın?" (başlığın yerinden; eski "mektup" okuması çıktı, vaaz riski azaldı). Kurye "ben" yine yalnız A05 ve E04.
 - E kimlikleri bir kaydı (E10→E09 … E14→E13); plan çapaları güncellendi, set iskeleti denetimi temiz.
 - Yeni sayım: 71 segment, 862 kelime (~7:35); etiketli **6.991 karakter** → iki çekim **~13.980** + okunuş denemesi ~150 = **~14.130 kredi**. tts↔alt farkları yalnız okunuş ve sayı.
+
+### Merkezin okuma notu (3 Aralık): onaylandı; senaryo rev6
+- E04 kabul. Dio'nun "ödül" sözü Cary 72.26.2 = Boissevain LXXI.26.2 (DOGRULAMA'da iki numara).
+- G09 eki çıktı (alıntı kartı = Seneca'nın raf kapanışıyla aynı fikir). Yerine Marcus'a özgü hâli: **"Biz ise kimseye yazılmamış bu defteri, sanki bize yazılmış gibi okuyoruz."** (tüketim değil izinsiz okuma). P073 görüntüsü buna göre (okurun eli, basılı satırlar papirüs harflerine döner).
+- Yeni sayım: 71 segment, 864 kelime; etiketli **6.983 karakter** → iki çekim **~13.970** + okunuş denemesi ~150 = **~14.120 kredi**.
