@@ -25,7 +25,7 @@
       for (let k = 0; k < 6; k++) { const cx = x + 50 + k * 76 + rr() * 10; if (i === 1 && k >= 2 && k <= 3) continue; if (rr() < .2) continue;
         MAR.rollSide(ctx, cx, sy - 16, 66, 15, (rr() - .5) * .06, ['#D6BC86', '#DDC390', '#C9AF78'][k % 3]); if (rr() < .5) MAR.rollSide(ctx, cx + 4, sy - 44, 60, 13, (rr() - .5) * .06, '#D2B47C'); }
     }
-    if (!o.empty) { ctx.strokeStyle = 'rgba(240,226,190,.35)'; ctx.setLineDash([8, 8]); ctx.lineWidth = 2; ctx.strokeRect(x + 50 + 2 * 76 - 40, y + r + 20 + 100 - 52, 152, 46); ctx.setLineDash([]); } // boş yerin silik izi
+    if (!o.empty) { ctx.fillStyle = 'rgba(160,140,110,.35)'; ctx.fillRect(x + 50 + 2 * 76 - 40, y + r + 20 + 100 - 6, 152, 6); } // boş yer: rafta tozsuz açık iz (rulo eksik)
   };
   const hallWall = (ctx, key) => O.room(ctx, key, { dado: 840, base: 920, top: 80, mod: [['green', 420], ['vista', 120], ['ochre', 360], ['vista', 120]], phase: -200, seed: 11 });
 
@@ -40,12 +40,12 @@
     niche(ctx, t, {});
     O.warm(ctx, 1300, 500, 1000, .35);
     // bema: alçak kürsü
-    MAR.brushRect(ctx, 1380, 800, 420, 120, '#CDBB95', 661, { dens: .4 }); MAR.brushRect(ctx, 1370, 788, 440, 18, '#E3D6B8', 662, { strokes: false });
+    MAR.brushRect(ctx, 1430, 800, 400, 120, '#CDBB95', 661, { dens: .4 }); MAR.brushRect(ctx, 1420, 788, 420, 18, '#E3D6B8', 662, { strokes: false });
     const talk = ramp(t, tHa - .2, tHa + .5, E.io2), wv = Math.sin(t * 2.4) * talk;
-    const fh = O.stand(1560, 790, 4.4, -1, LK_HAT(), 663, { torso: .03, head: .02 * wv, handN: 'flat' }, { idle: .4 });
-    O.hands(ctx, fh, [lerp(3, 9, talk), lerp(10, 3 + wv, talk)], [-2, 10]); figure(ctx, fh);
+    const fh = O.stand(1600, 790, 4.4, -1, LK_HAT(), 663, { torso: .03, head: .02 * wv, handN: 'flat' }, { idle: .4 });
+    O.hands(ctx, fh, [lerp(3, 7, talk), lerp(10, 2 + 2 * wv, talk)], [-2, 10]); figure(ctx, fh);
     // dinleyiciler: oturan ve ayakta, dağınık
-    const L = [[880, 4.1, 1, 'seat'], [1060, 4.3, 1, 'stand'], [1210, 4.0, 1, 'seat'], [740, 4.4, 1, 'stand'], [1300, 3.9, -1, 'stand']];
+    const L = [[960, 4.1, 1, 'seat'], [1110, 4.3, 1, 'stand'], [1260, 4.0, 1, 'seat'], [1380, 4.2, 1, 'stand'], [850, 4.4, 1, 'stand']];
     L.forEach(([x, s, d, m], i) => {
       const lk = i % 2 ? O.LK_Y(i) : O.LK_T[(i + 1) % 4];
       if (m === 'seat') { MAR.stool(ctx, x - 5, 920, 90, 96); const f = O.seat(x, 920, s, d, lk, 670 + i, { neck: .05, head: .05 }); O.hands(ctx, f, [7, 5], [4, 7]); figure(ctx, f); }
@@ -67,7 +67,7 @@
   });
 
   // ── Bizans masası ──
-  const BFL = 900, BD = { x0: 820, x1: 1380, y: 640 };
+  const BFL = 900, BD = { x0: 700, x1: 1260, y: 660 };
   // kodeks yandan (masada yatık): kalın, kenarları yıpranık; wear 0..1
   const codexSide = (ctx, x, y, w, h, o = {}) => {
     ctx.fillStyle = o.cover || '#6A3A22'; ctx.fillRect(x, y - h, w, h);
@@ -80,18 +80,18 @@
     MAR.stool(ctx, 600, BFL, 170, 176);
     const f = O.seat(610, BFL, 6.4, 1, LK_BYZ(), 681, { torso: .22, neck: .2, head: .14, handN: 'fist', handF: 'flat' }, { idle: .4, extra: MAR.drape(LK_BYZ().himCol) });
     const wob = (o.write || 0) * (Math.sin(t * 9) * 4 + Math.sin(t * 3.1) * 5);
-    f.ik.hN = [lerp(BD.x0 + 40, BD.x0 + 150 + wob, o.write || 0), BD.y - 28 + Math.abs(Math.sin(t * 9)) * 3 * (o.write || 0)];
-    f.ik.hF = lerp2([BD.x0 + 10, BD.y - 20], [BD.x0 + 330, BD.y - 46], o.reach || 0);
+    f.ik.hN = [lerp(BD.x0 + 20, BD.x0 + 90 + wob, o.write || 0), BD.y - 26 + Math.abs(Math.sin(t * 9)) * 3 * (o.write || 0)];
+    f.ik.hF = lerp2([BD.x0 - 10, BD.y - 16], [BD.x0 + 120, BD.y - 56], o.reach || 0);
     MAR.deskSide(ctx, BD.x0, BD.x1, BD.y, BFL - BD.y);
     // mektup kâğıdı (masanın önünde) ve eski nüsha (sağda), kandil en sağda (başın arkasında değil)
     ctx.fillStyle = '#EBDCB0'; ctx.beginPath(); ctx.moveTo(BD.x0 + 30, BD.y - 4); ctx.lineTo(BD.x0 + 260, BD.y - 4); ctx.lineTo(BD.x0 + 246, BD.y - 24); ctx.lineTo(BD.x0 + 16, BD.y - 24); ctx.closePath(); ctx.fill();
     ctx.strokeStyle = 'rgba(42,26,16,.55)'; ctx.lineWidth = 1.4; for (let i = 0; i < 3; i++) { const L = 200 * (i < 2 ? 1 : clamp(o.lines ?? .3)); ctx.beginPath(); ctx.moveTo(BD.x0 + 34 - i * 4, BD.y - 8 - i * 5); ctx.lineTo(BD.x0 + 34 - i * 4 + L, BD.y - 8 - i * 5); ctx.stroke(); }
-    codexSide(ctx, BD.x0 + 300, BD.y - 26, 190, 62, { wear: 1, cover: '#5E3420' });
+    codexSide(ctx, BD.x0 + 120, BD.y - 26, 190, 62, { wear: 1, cover: '#5E3420' });
     figure(ctx, f);
     const h = f.ik.hN; ctx.strokeStyle = '#3B2A1E'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(h[0] - 18, h[1] - 32); ctx.lineTo(h[0] + 10, h[1] + 10); ctx.stroke();
     O.lamp(ctx, BD.x1 - 70, BD.y - 26, 1.3, t, 1, { R: 220 });
     // kopan yaprak: nüshanın üstünden kalkar, döne döne masanın önüne iner
-    const lf = o.leaf || 0; if (lf > 0) { const lx = BD.x0 + 470 + 60 * lf, ly = BD.y - 90 + 260 * E.in2(lf) - 40 * Math.sin(lf * PI);
+    const lf = o.leaf || 0; if (lf > 0) { const lx = BD.x0 + 290 + 60 * lf, ly = BD.y - 90 + 260 * E.in2(lf) - 40 * Math.sin(lf * PI);
       ctx.save(); ctx.translate(lx, ly); ctx.rotate(-.3 + lf * 2.2 + Math.sin(t * 3) * .2); ctx.fillStyle = '#E2CFA0'; ctx.strokeStyle = 'rgba(110,80,40,.7)'; ctx.lineWidth = 1.5; ctx.fillRect(-40, -28, 80, 56); ctx.strokeRect(-40, -28, 80, 56);
       for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-32, -18 + i * 9); ctx.lineTo(26, -18 + i * 9); ctx.stroke(); } ctx.restore(); }
   };
@@ -101,7 +101,7 @@
   plan('P068', (ctx, st) => {
     const t = st.t, tM = PE('P068', 0), tD = PE('P068', 1), tE = Wd('G04', 'elinde');
     const wr = ramp(t, tM - .2, tM + .4, E.io2) * (1 - ramp(t, tE - .3, tE + .3, E.io2) * .9), reach = ramp(t, tE - .2, tE + 1, E.io2);
-    baseT(ctx); camAt(ctx, lerp(940, 980, E.sine(st.p)), lerp(560, 580, E.sine(st.p)), lerp(1.45, 1.55, E.sine(st.p)));
+    baseT(ctx); camAt(ctx, lerp(860, 900, E.sine(st.p)), lerp(580, 600, E.sine(st.p)), lerp(1.5, 1.6, E.sine(st.p)));
     O.room(ctx, 'S3BYZ', { dado: 820, base: BFL, top: 90, mod: [['ochre', 380], ['vista', 120], ['green', 300], ['vista', 120]], phase: -60, seed: 12 });
     O.warm(ctx, BD.x1 - 60, BD.y - 120, 800, .5);
     scholar(ctx, t, { write: wr, reach, lines: ramp(t, st.at, tE, E.lin), leaf: ramp(t, tD - .1, tD + 1.6, E.lin) });
@@ -111,7 +111,7 @@
   const tableTop = (ctx, key) => { MAR.brushRect(ctx, -400, -300, 2800, 1700, '#A9845A', 691, { dens: .5 }); const r = rng(69); ctx.strokeStyle = 'rgba(110,76,42,.25)'; ctx.lineWidth = 3; for (let i = 0; i < 30; i++) { const y = -250 + i * 46 + r() * 10; ctx.beginPath(); ctx.moveTo(-400, y); ctx.bezierCurveTo(300, y + 16, 1100, y - 14, 2400, y + 6); ctx.stroke(); } };
   // kodeks yukarıdan: open 0..1 (1 açık, 0 kapalı: kapak sağ yaprağın üstüne kapanır)
   const codexTop = (ctx, x, y, w, h, open, o = {}) => {
-    ctx.fillStyle = 'rgba(50,30,14,.3)'; ctx.fillRect(x - w + 10, y + 12, w * 2, h);
+    ctx.fillStyle = 'rgba(50,30,14,.3)'; ctx.fillRect(x + 10, y + 12, w, h); ctx.fillRect(x + 10 - w * Math.max(0, Math.cos(PI * (1 - open))), y + 12, w * Math.max(0, Math.cos(PI * (1 - open))), h);
     // sağ yaprak (ya da kapalıyken kapak)
     ctx.fillStyle = o.cover || '#6A3A22'; ctx.fillRect(x - 4, y - 4, w + 8, h + 8);
     ctx.fillStyle = '#EBDCB0'; ctx.fillRect(x, y, w, h);
@@ -151,7 +151,7 @@
   //   G05@gönderiyor: haberci eli (üstten) nüshayı alır, kadraj dışına çeker (eller değmez: nüshanın iki ucu).
   plan('P069', (ctx, st) => {
     const t = st.t, tY = PE('P069', 0), tG = PE('P069', 1), tE = Wd('G05', 'eskisini');
-    const close = ramp(t, tY - .1, tY + .8, E.io2), push = ramp(t, tE - .2, tE + .7, E.io2), take = ramp(t, tG - .1, st.end + .2, E.in2);
+    const close = ramp(t, tY - .1, tY + .8, E.io2), push = ramp(t, tE - .2, tE + .7, E.io2), take = ramp(t, tG + .5, st.end + .4, E.in2);
     baseT(ctx); camAt(ctx, lerp(960, 980, E.sine(st.p)), lerp(540, 520, E.sine(st.p)), lerp(1.12, 1.18, E.sine(st.p)));
     tableTop(ctx);
     O.warm(ctx, 1500, 200, 1000, .5);
@@ -169,20 +169,16 @@
   // ── 1559 Zürih baskı atölyesi ──
   const PFL = 920;
   const press = (ctx, t, down, pull) => {
-    // iki dikme, başlık kirişi (П), kutu (vida görünmez), tabla (yatağa uzanır), çapraz kol
+    // iki dikme ve başlık kirişi (П); kutu (vida içinde, görünmez); tabla kutudan iner; yatak bel hizasında sağa uzanır; kol çapraz
     ctx.fillStyle = '#4A3426';
-    ctx.fillRect(700, 340, 56, PFL - 340); ctx.fillRect(1000, 340, 56, PFL - 340);
-    ctx.fillRect(680, 330, 396, 70); ctx.fillRect(690, 560, 376, 40); // başlık ve orta kiriş
-    ctx.fillStyle = '#5A4030'; ctx.fillRect(820, 400, 116, 110); // kutu (vida içinde)
-    ctx.fillStyle = '#3A281C'; ctx.fillRect(830, 410, 96, 6);
-    const py = 510 + 34 * down; ctx.fillStyle = '#6A4C34'; ctx.fillRect(800, py, 156, 26); ctx.fillStyle = '#4A3426'; ctx.fillRect(862, 510, 30, py - 510 + 2); // tabla
-    // yatak (taş + kâğıt) ve uzantı rayı sağa
-    ctx.fillStyle = '#5A4030'; ctx.fillRect(640, 640, 820, 36); ctx.fillRect(1380, 676, 30, PFL - 676); ctx.fillRect(660, 676, 30, PFL - 676);
-    ctx.fillStyle = '#EBDCB0'; ctx.fillRect(810, 616, 136, 24);
-    // kol: kutunun sağ yanından aşağı-sağa çapraz; çekilince döner
-    const a = lerp(.55, 1.05, pull), cx = 936, cy = 470;
-    ctx.strokeStyle = '#2A1810'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * 250, cy + Math.sin(a) * 250); ctx.stroke();
-    return [cx + Math.cos(a) * 240, cy + Math.sin(a) * 240];
+    ctx.fillRect(700, 340, 56, PFL - 340); ctx.fillRect(1000, 340, 56, PFL - 340); ctx.fillRect(680, 330, 396, 70);
+    ctx.fillStyle = '#5A4030'; ctx.fillRect(812, 400, 132, 130); ctx.fillStyle = '#3A281C'; ctx.fillRect(822, 410, 112, 6);
+    const py = 560 + 104 * down; ctx.fillStyle = '#4A3426'; ctx.fillRect(864, 530, 28, py - 530 + 2); ctx.fillStyle = '#6A4C34'; ctx.fillRect(796, py, 164, 26);
+    ctx.fillStyle = '#5A4030'; ctx.fillRect(640, 700, 820, 34); ctx.fillRect(1380, 734, 30, PFL - 734); ctx.fillRect(660, 734, 30, PFL - 734);
+    ctx.fillStyle = '#EBDCB0'; ctx.fillRect(806, 686, 144, 14);
+    const a = lerp(.5, .95, pull), cx = 944, cy = 480;
+    ctx.strokeStyle = '#2A1810'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * 270, cy + Math.sin(a) * 270); ctx.stroke();
+    return [cx + Math.cos(a) * 258, cy + Math.sin(a) * 258];
   };
   const sheets = (ctx, t) => { // ip üstünde kuruyan sayfalar
     ctx.strokeStyle = '#6A5038'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-100, 170); ctx.quadraticCurveTo(960, 200, 2100, 170); ctx.stroke();
@@ -197,7 +193,7 @@
   plan('P070', (ctx, st) => {
     const t = st.t, tB = PE('P070', 0), tK = PE('P070', 1), tEl = Wd('G06', 'el');
     const pull = ramp(t, tB - .3, tB + .6, E.io2) * (1 - ramp(t, tB + 1.2, tB + 2, E.io2)), pan = ramp(t, tEl - .3, tK + .3, E.io2), gone = ramp(t, tK - .1, tK + 1.2, E.io2);
-    baseT(ctx); camAt(ctx, lerp(lerp(940, 960, E.sine(st.p)), 1400, pan), lerp(560, 600, pan), lerp(1.0, 1.5, pan));
+    baseT(ctx); camAt(ctx, lerp(lerp(940, 960, E.sine(st.p)), 1470, pan), lerp(560, 600, pan), lerp(1.0, 1.5, pan));
     MAR.brushRect(ctx, -400, -300, 2800, PFL + 300, '#E4D6B4', 701, { dens: .5 }); // sıvalı duvar (ahşap çatkı yok)
     ctx.fillStyle = '#B89A6A'; ctx.fillRect(-400, PFL - 80, 2800, 80); MAR.brushRect(ctx, -400, PFL, 2800, 500, '#C9B48A', 702, { dens: .4 });
     // pencere (tek açıklık, kemerli; kayıtsız)
@@ -206,19 +202,19 @@
     sheets(ctx, t);
     const hd = press(ctx, t, pull, pull);
     // basımcı (kolu çeker): sağda, sola bakar; iki eli kolda, dirsekler bükük
-    const fP = O.stand(1200, PFL, 4.6, -1, LK_PRN(1), 711, { torso: .08 + .14 * pull, neck: .05, head: .04, handN: 'fist', handF: 'fist' }, { idle: .5 });
+    const fP = O.stand(1260, PFL, 4.6, -1, LK_PRN(1), 711, { torso: .08 + .14 * pull, neck: .05, head: .04, handN: 'fist', handF: 'fist' }, { idle: .5 });
     fP.ik.hN = hd; fP.ik.hF = [hd[0] + 26, hd[1] + 10]; figure(ctx, fP); beret(ctx, fP);
     // mürekkepçi (solda, sağa bakar): iki top yatağa vurur
     const dab = Math.abs(Math.sin(t * 3.2));
-    const fI = O.stand(520, PFL, 4.4, 1, LK_PRN(0), 712, { torso: .12, neck: .1, head: .05, handN: 'fist', handF: 'fist' }, { idle: .5 });
-    const b1 = [760, 600 - 30 * dab], b2 = [700, 606 - 30 * (1 - dab)]; fI.ik.hN = [b1[0] - 8, b1[1] - 34]; fI.ik.hF = [b2[0] - 8, b2[1] - 34]; figure(ctx, fI); beret(ctx, fI, '#3A2A20');
+    const fI = O.stand(560, PFL, 4.4, 1, LK_PRN(0), 712, { torso: .12, neck: .1, head: .05, handN: 'fist', handF: 'fist' }, { idle: .5 });
+    const b1 = [700, 690 - 26 * dab], b2 = [660, 694 - 26 * (1 - dab)]; fI.ik.hN = [b1[0] - 4, b1[1] - 34]; fI.ik.hF = [b2[0] - 4, b2[1] - 34]; figure(ctx, fI); beret(ctx, fI, '#3A2A20');
     for (const b of [b1, b2]) { ctx.fillStyle = '#3A281C'; ctx.fillRect(b[0] - 5, b[1] - 46, 10, 30); ctx.fillStyle = '#2A1E18'; ctx.beginPath(); ctx.ellipse(b[0], b[1] - 14, 26, 16, 0, 0, TAU); ctx.fill(); }
     // okuma sehpası: üstünde el yazması (açık kodeks); 'kayboluyor'da tozla silinir
-    ctx.fillStyle = '#4A3426'; ctx.fillRect(1490, 640, 22, PFL - 640); ctx.fillRect(1440, PFL - 16, 122, 16); ctx.save(); ctx.translate(1500, 640); ctx.rotate(-.12); ctx.fillStyle = '#5A4030'; ctx.fillRect(-110, -20, 220, 22); ctx.restore();
-    if (gone < 1) { ctx.save(); ctx.globalAlpha *= 1 - gone; ctx.translate(1500, 610); ctx.rotate(-.12);
+    ctx.fillStyle = '#4A3426'; ctx.fillRect(1560, 640, 22, PFL - 640); ctx.fillRect(1510, PFL - 16, 122, 16); ctx.save(); ctx.translate(1570, 640); ctx.rotate(-.12); ctx.fillStyle = '#5A4030'; ctx.fillRect(-110, -20, 220, 22); ctx.restore();
+    if (gone < 1) { ctx.save(); ctx.globalAlpha *= 1 - gone; ctx.translate(1570, 610); ctx.rotate(-.12);
       ctx.fillStyle = '#6A3A22'; ctx.fillRect(-104, -26, 208, 30); ctx.fillStyle = '#E2CFA0'; ctx.fillRect(-98, -34, 94, 32); ctx.fillRect(4, -34, 94, 32);
       for (let i = 0; i < 3; i++) { O.glyphRow(ctx, -90, -26 + i * 8, 4, 12, 720 + i, 'rgba(42,26,16,.6)'); O.glyphRow(ctx, 12, -26 + i * 8, 4, 12, 730 + i, 'rgba(42,26,16,.6)'); } ctx.restore(); }
-    if (gone > 0 && gone < 1) { const r = rng(73); ctx.fillStyle = `rgba(225,212,184,${(.8 * Math.sin(gone * PI)).toFixed(3)})`; for (let i = 0; i < 40; i++) { const a = r() * TAU, d = 20 + gone * 140 * r(); ctx.beginPath(); ctx.arc(1500 + Math.cos(a) * d, 590 + Math.sin(a) * d * .5 - gone * 40 * r(), 3 + r() * 5, 0, TAU); ctx.fill(); } }
+    if (gone > 0 && gone < 1) { const r = rng(73); ctx.fillStyle = `rgba(225,212,184,${(.8 * Math.sin(gone * PI)).toFixed(3)})`; for (let i = 0; i < 40; i++) { const a = r() * TAU, d = 20 + gone * 140 * r(); ctx.beginPath(); ctx.arc(1570 + Math.cos(a) * d, 590 + Math.sin(a) * d * .5 - gone * 40 * r(), 3 + r() * 5, 0, TAU); ctx.fill(); } }
   });
 
   // P071 · orta · G07 · İki kaynak: basılı sayfa ve bir el yazması, yan yana; aralarında boş yer
@@ -242,9 +238,9 @@
     for (let j = 0; j < 22; j++) { O.glyphRow(ctx, -220, -250 + j * 25, 9, 15, 740 + j, 'rgba(90,50,24,.7)'); O.glyphRow(ctx, 24, -250 + j * 25, 9, 15, 770 + j, 'rgba(90,50,24,.7)'); }
     ctx.restore();
     // ışık: söz anında her kaynağın üstüne yumuşak kandil ışığı; aradaki boş yer koyu kalır
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(40,24,12,.3)'; ctx.fillRect(0, 0, CW, CH); ctx.restore();
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = 'rgba(40,24,12,.18)'; ctx.fillRect(0, 0, CW, CH); ctx.restore();
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 470, 540, 520, `rgba(255,220,160,${(.2 + .6 * lb).toFixed(3)})`); glow(ctx, 1450, 560, 520, `rgba(255,220,160,${(.2 + .6 * lv).toFixed(3)})`); ctx.restore();
-    ctx.save(); ctx.strokeStyle = 'rgba(230,210,170,.25)'; ctx.setLineDash([10, 10]); ctx.lineWidth = 3; ctx.strokeRect(830, 330, 250, 420); ctx.setLineDash([]); ctx.restore(); // boş yer: kayıp el yazmasının silik izi
+    ctx.save(); ctx.fillStyle = 'rgba(190,160,120,.22)'; ctx.fillRect(835, 335, 240, 410); ctx.restore(); // boş yer: tozun altında kalmış açık iz (kayıp el yazması)
     motesN(ctx, t, 24, 781, 955, 540, 140, 240, .5);
   });
 })();

@@ -134,7 +134,7 @@
   // P010 · yakın · B02 · Anne kapıda (sıcak tenli), elinde post. B02@yalvarınca: anne eğilir · B02@post: küçük yatağa post serilir, çocuk oturur. Figürler değmez.
   plan('P010', (ctx, st) => {
     const t = st.t, u = st.p, tY = PE('P010', 0), tP = PE('P010', 1);
-    baseT(ctx); camAt(ctx, lerp(990, 1010, E.sine(u)), lerp(560, 575, E.sine(u)), lerp(1.55, 1.62, E.sine(u)));
+    baseT(ctx); camAt(ctx, lerp(990, 1010, E.sine(u)), lerp(515, 525, E.sine(u)), lerp(1.5, 1.56, E.sine(u)));
     room(ctx, 'R9', { dado: 700, base: 820, top: 100, phase: 120, mod: [['red', 520], ['vista', 150], ['ochre', 300], ['vista', 150]], gx: 900, gy: 500, ga: .45 });
     doorway(ctx, 420, 300, 820, 260);
     const bend = ramp(t, tY - .2, tY + .9, E.io2), lay = ramp(t, tP - .3, tP + 1, E.io2), sit = ramp(t, tP + .4, tP + 1.6, E.io2);

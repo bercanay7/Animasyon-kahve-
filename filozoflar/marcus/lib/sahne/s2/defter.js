@@ -23,6 +23,7 @@
     const toHand = ramp(t, tD - .1, tD + 1.2, E.io2), a = Math.atan2(.5, .86), hw = [tw[0] + Math.cos(a) * 95, tw[1] + Math.sin(a) * 95];
     const cx = lerp(lerp(c0[0], tw[0], .35) - 60, hw[0], toHand), cy = lerp(lerp(c0[1], tw[1], .45) + 70, hw[1] - 20, toHand);
     camAt(ctx, cx, cy, lerp(1.45, 2.05, toHand) + .05 * E.sine(u));
+    ctx.fillStyle = '#B48E62'; ctx.fillRect(-2000, -2000, 6000, 5000);
     MAR.papyrus(ctx, [0, 0, 0]);
     { const M0 = ctx.getTransform(); ctx.save(); ctx.setTransform(M0.multiply(MAR.MY_M));
       L.forEach((s, i) => { if (prog[i] > 0) dipinto(ctx, s, X0, Y0 + i * DY + LH / 2, LH, { col: '#2A1A10', align: 'left', p: prog[i], w: .075, ls: LS, seed: 60 + i }); });
@@ -37,7 +38,7 @@
     else {
       ctx.strokeStyle = '#7A5A34'; ctx.lineWidth = 7 * .95; ctx.lineCap = 'round'; const pa = a - .05;
       ctx.beginPath(); ctx.moveTo(tipW[0] + 14, tipW[1] + 6 * rel); ctx.lineTo(tipW[0] + Math.cos(pa) * 230 * .95, tipW[1] + Math.sin(pa) * 230 * .95 - 32 * (1 - rel) + 6 * rel); ctx.stroke();
-      window.s2cadir_K.fist(ctx, [tipW[0] + 26 * rel, tipW[1] - 30 * rel], a + .08 * rel, .95, { open: rel > .5 });
+      window.s2cadir_K.fist(ctx, [tipW[0] + 70 * rel, tipW[1] - 10 - 40 * rel], a + .08 * rel, .95);
     }
   }, { over: (ctx, st) => kunye(ctx, 'Kendime Düşünceler IX.42', st.lt, st.d) });
 })();

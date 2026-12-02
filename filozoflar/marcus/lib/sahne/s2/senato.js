@@ -24,12 +24,13 @@
     const rl = ramp(t, tS + .2, tS + 1.2, E.io2), seal = ramp(t, tS + 1.2, tS + 1.6, E.io2), walkIn = ramp(t, tI - .2, tO - .4, E.lin), take = ramp(t, tO - .4, tO + .3, E.io2), outW = ramp(t, tO + .4, st.end + 1, E.lin);
     const RX = 900, RY = C_FL - 236 - 18;
     K().tentScene(ctx, t, { write: 1 - ramp(t, tS - .1, tS + .2, E.io2), up: .2 * toC, lines: .6, roll: rl, rollHands: rl > 0 && rl < 1,
-      behind: c => K().couch(c, 60, 470, 790, t),
+      behind: c => K().couch(c, 40, 540, 790, t),
       onDesk: (c) => { if (rl >= 1 && take < .5) sealedRoll(c, RX, RY, 1, seal); },
       front: c => { if (walkIn <= 0) return; const k = K();
         const x = lerp(1640, 1100, walkIn) + 520 * outW, back = outW > 0;
         let hp = null;
-        const hold = take > 0 ? lerp2([x - 18 * 6.6, C_FL - 260], back ? [x + 10 * 6.6, C_FL - 250] : [RX + 40, RY], take < 1 ? Math.sin(take * PI) : 0) : null;
+        const rest = [x - 6 * 6.6, C_FL - 230], carry = [x + 9 * 6.6, C_FL - 250], rp = [RX + 40, RY];
+        const hold = take <= 0 ? null : back ? carry : take < .5 ? lerp2(rest, rp, take * 2) : lerp2(rp, carry, (take - .5) * 2);
         k.walk(c, x, C_FL + 30, 6.6, t, back ? 1 : -1, k.LK_HAB, { dist: back ? 520 * outW : 540 * walkIn, stand: back ? 0 : ramp(t, tO - .8, tO - .4, E.io2), seed: 24, ik: hold ? { hN: hold } : undefined, onJoints: (J, M) => { hp = M; } });
         if (take >= .5 && hold) sealedRoll(c, hold[0], hold[1] + 8, .8, 1);
         void hp; } });
@@ -47,25 +48,25 @@
   plan('P051', (ctx, st) => {
     const t = st.t, u = st.p, tS = PE('P051', 0), tZ = PE('P051', 1), tE = Wd('E11', 'ekliyor'), tO = Wd('E11', 'oyumla');
     baseT(ctx); camAt(ctx, lerp(940, 990, E.sine(u)), lerp(560, 575, E.sine(u)), lerp(.98, 1.04, E.sine(u)));
-    const FL = 930;
-    MAR.frescoWall(ctx, 's2senato', { dado: 780, base: FL, top: 120, phase: -30, mod: [['ochre', 420], ['vista', 130], ['red', 300], ['vista', 130]] });
+    const FL = 900;
+    MAR.frescoWall(ctx, 's2senato', { dado: 830, base: FL, top: 120, phase: -30, mod: [['ochre', 420], ['vista', 130], ['red', 300], ['vista', 130]] });
     MAR.mosaicFloor(ctx, FL, 1100, 7);
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, 960, 300, 900, 'rgba(255,230,180,.35)'); ctx.restore();
     const k = K(), S = k.LK_SNT, turn = ramp(t, tZ - .2, tZ + .6, E.io2), bow = .16 * ramp(t, tO - .2, tO + .6, E.io2);
     // arka: ayakta iki senatör (farklı uzaklık), taburede biri
-    k.stand(ctx, { x: 420, gy: FL - 40, s: 4.0, dir: 1, lk: S[1], seed: 91, p: { headBack: turn > .5, neck: .04 } });
-    seated(ctx, 1500, FL - 30, 4.2, -1, S[2], 92, { neck: .06 + bow, head: .04 + bow });
-    k.stand(ctx, { x: 1760, gy: FL - 60, s: 3.8, dir: -1, lk: S[3], seed: 93, p: { headBack: turn > .5, headBackA: .1 } });
+    k.stand(ctx, { x: 380, gy: 960, s: 4.0, dir: 1, lk: S[1], seed: 91, p: { headBack: turn > .5, neck: .04 } });
+    seated(ctx, 1620, 965, 4.2, -1, S[2], 92, { neck: .06 + bow, head: .04 + bow });
+    k.stand(ctx, { x: 1810, gy: 955, s: 3.8, dir: -1, lk: S[3], seed: 93, p: { headBack: turn > .5, headBackA: .1 } });
     // okuyan senatör (ortada, öne çıkar): iki eliyle ruloyu tutar, açar (kollar bükük)
     const st0 = ramp(t, tE - .2, tE + 1.2, E.out2), op = ramp(t, tS - .2, tS + .7, E.io2);
     let A = null, B = null;
     const rx = lerp(1060, 1000, st0);
-    k.stand(ctx, { x: rx, gy: FL + 10, s: 5.2, dir: -1, lk: S[0], seed: 94, p: { handN: 'fist', handF: 'fist', neck: .22, head: .16 },
+    k.stand(ctx, { x: rx, gy: 1005, s: 5.2, dir: -1, lk: S[0], seed: 94, p: { handN: 'fist', handF: 'fist', neck: .22, head: .16 },
       hands: sh => { A = [sh[0] - 9 * 5.2, sh[1] + 18 * 5.2]; B = [A[0] - lerp(1.5, 8, op) * 5.2, A[1] - 3]; return [A, B]; } });
     { const s = 5.2, h = 11 * s; ctx.fillStyle = '#E2D2A6'; ctx.beginPath(); ctx.moveTo(A[0], A[1] - h / 2); ctx.lineTo(B[0], B[1] - h / 2 - 4); ctx.lineTo(B[0], B[1] + h / 2 - 4); ctx.lineTo(A[0], A[1] + h / 2); ctx.closePath(); ctx.fill();
       for (const p of [A, B]) { ctx.fillStyle = '#C9AE76'; ctx.fillRect(p[0] - 1.1 * s, p[1] - h / 2 - 1.4 * s, 2.2 * s, h + 2.8 * s); } }
     // ön: taburede biri (solda), ayakta biri (sağda); 'sizinkiyle'de birbirlerine dönerler
-    seated(ctx, 600, FL + 70, 5.6, 1, S[3], 95, { headBack: turn > .5, neck: .04 });
-    k.stand(ctx, { x: 1420, gy: FL + 110, s: 5.8, dir: turn > .5 ? 1 : -1, lk: S[2], seed: 96, p: { neck: .04 } });
+    seated(ctx, 560, 1060, 5.6, 1, S[3], 95, { headBack: turn > .5, neck: .04 });
+    k.stand(ctx, { x: 1330, gy: 1075, s: 5.8, dir: turn > .5 ? 1 : -1, lk: S[2], seed: 96, p: { neck: .04 } });
   });
 })();

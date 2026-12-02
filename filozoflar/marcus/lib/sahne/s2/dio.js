@@ -76,9 +76,9 @@
   // P052 · ayrıntı · E12 · Dio'nun rulosunda tek kelime: ἀχάριστον (72.27.1; künye düzeyinde)
   //   'Dio'ya'da kalem satırın başında; 'ad'da kelimeye gider; E12@nankör: kalem kelimenin altını çizer
   plan('P052', (ctx, st) => {
-    const t = st.t, u = st.p, tN = PE('P052', 0), tA = Wd('E12', 'takıyordu');
+    const t = st.t, u = st.p, tN = PE('P052', 0), tA = Wd('E12', 'takıyordu'), tI = Wd('E12', 'isyancıdan');
     const p = ramp(t, tN - .1, tN + .9, E.io2);
     // kalem satır sonundan (yazı bitti) kelimenin başına iner: dip ile değil, prog=1 + under
-    ruloSahne(ctx, t, u, 'nankor', 1, { z: 1.75, cx: -300 + 160 * ramp(t, tA - .5, tN, E.io2), cy: -10, under: { li: 3, from: 0, to: 9, p }, lift: 1 - ramp(t, tA - .4, tN - .05, E.io2) });
+    ruloSahne(ctx, t, u, 'nankor', 1, { z: 1.75, cx: -300 + 160 * ramp(t, tI - .3, tN, E.io2), cy: -10, under: { li: 3, from: 0, to: 9, p }, lift: 1 - ramp(t, tA - .4, tN - .05, E.io2) });
   });
 })();

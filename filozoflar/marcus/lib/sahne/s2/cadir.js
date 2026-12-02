@@ -225,7 +225,7 @@
     const rr = E.io2(clamp(rise)), lean = Math.sin(clamp(rise) * PI) * .35;
     const px = lerp(x, x + 40, rr), py = lerp(C_FL - 196, C_FL - 48 * sS + 6, rr);
     const fM = { x: px, y: py, s: sS, dir: 1, sty: STY, lk, seed: 17, idle: .55, extra: rr < .5 ? MAR.drape(lk.himCol) : null,
-      p: { torso: lerp(.3, .08, up) * (1 - rr) + lean + .04 * rr, neck: lerp(.22, -.02, up) * (1 - rr) + (o.nod || 0) * .5, head: lerp(.26, -.06, up) * (1 - rr) + (o.nod || 0), handN: o.handShape || 'fist', handF: 'fist', ankN: 0, ankF: 0, mouthFlat: true },
+      p: { torso: lerp(.3, .08, up) * (1 - rr) + lean + .04 * rr, neck: lerp(.22, -.02, up) * (1 - rr) + (o.nod || 0) * .5, head: lerp(.26, -.06, up) * (1 - rr) + (o.nod || 0), handN: o.handShape || 'fist', handF: 'fist', ankN: 0, ankF: 0, mouthFlat: true, ...(o.blink != null ? { blink: o.blink } : {}) },
       ik: { fN: [lerp(x + 170, x + 80, rr), C_FL - 3, 0], fF: [lerp(x + 130, x + 10, rr), C_FL - 3, 0] } };
     const wob = w * (Math.sin(t * 9.0) * 4 + Math.sin(t * 3.1) * 6); let pen = [lerp(x + 150, x + 205 + wob, w) - 40 * up, lerp(DY - 60, DY - 22 + Math.abs(Math.sin(t * 9)) * 3 * w, w) + 6 * up];
     if (o.penTo) pen = lerp2(pen, o.penTo[0], o.penTo[1]);
@@ -351,9 +351,8 @@
     baseT(ctx); camAt(ctx, lerp(900, 930, E.sine(u)), lerp(560, 575, E.sine(u)), lerp(1.75, 1.85, E.sine(u)));
     const br = 1 - .55 * ramp(t, tB - .1, tB + 1.4, E.io2);
     const nod = .05 + .1 * ramp(t, tH - .2, tH + 1.5, E.io2);
-    const R = K.tentScene(ctx, t, { door: false, br, closed: true, noPen: true, write: 0, up: 0, nod, hand: ramp(t, tA - .3, tA + .9, E.io2) * 1, handShape: 'press' });
-    // 'bilmemek': göz kapağı iner (ağır kırpış yerine kapalı kalır)
-    void R; void tBm;
+    const R = K.tentScene(ctx, t, { door: false, br, closed: true, noPen: true, write: 0, up: 0, nod, hand: ramp(t, tA - .3, tA + .9, E.io2) * 1, handShape: 'press', blink: ramp(t, tBm - .1, tBm + .5, E.io2) });
+    void R;
   });
 
   // P044 · geniş · E05 · Askerler bir sandık getirir; sandık açılır: bağlı yazılar

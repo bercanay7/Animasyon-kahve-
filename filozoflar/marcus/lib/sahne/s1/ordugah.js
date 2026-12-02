@@ -67,7 +67,6 @@
     c.fillStyle = '#B8A684'; for (let k = 0; k < w / 70; k++) c.fillRect(x0 + k * 70 + 10, y - 142, 40, 24);
     for (const tx of [x0 - 30, x0 + w * .5 - 40, x0 + w - 50]) { c.fillStyle = '#A8967A'; c.fillRect(tx, y - 200, 80, 210); c.fillStyle = FR.redD; c.beginPath(); c.moveTo(tx - 8, y - 200); c.lineTo(tx + 40, y - 236); c.lineTo(tx + 88, y - 200); c.fill(); c.fillStyle = '#6E5A48'; c.fillRect(tx + 30, y - 160, 20, 30); }
     c.fillStyle = '#5A4434'; c.beginPath(); c.moveTo(x0 + w * .3, y + 10); c.lineTo(x0 + w * .3, y - 60); c.quadraticCurveTo(x0 + w * .3 + 35, y - 92, x0 + w * .3 + 70, y - 60); c.lineTo(x0 + w * .3 + 70, y + 10); c.fill(); // kapı kemeri
-    MAR.pennant(c, x0 + w * .5, y - 200, 90, t, '#9A3426');
   }
   plan('P024', (ctx, st) => {
     const t = st.t, u = st.p, tC = PE('P024', 0), tV = PE('P024', 1);
@@ -116,7 +115,7 @@
       c.fillStyle = 'rgba(126,140,138,.45)'; c.fillRect(x, y + h * .46, w, h * .2);
       c.fillStyle = 'rgba(106,74,54,.5)'; c.beginPath(); c.moveTo(x, y + h * .46); for (let xx = x; xx <= x + w; xx += 20) c.lineTo(xx, y + h * .4 - Math.abs(noise1(xx * .05, 3)) * 14); c.lineTo(x + w, y + h * .46); c.fill();
       const LKS = { ...O.LK.MAN2, eyeLine: '#E4D3AE', hairPts: HAIR_RF_N, beard: 'pointed', garment: 'short', khiton: { col: pcol, edge: 1.1 } };
-      [[.18, 1.7, 1], [.3, 1.8, -1], [.42, 1.6, 1], [.52, 1.75, 1], [.64, 1.65, -1]].forEach(([ux, s, d], j) => figure(c, O.stand(c, x + w * ux, fl + (j % 2) * 4, s * k, d, LKS, { sty: psty, seed: 270 + j, idle: .9, neck: .2, head: .15, hN: [4, 22], hF: [6, 20] })));
+      [[.08, 1.7, 1, 0], [.22, 1.8, 1, -10], [.38, 1.6, -1, 6], [.53, 1.75, 1, -6], [.66, 1.65, 1, 4]].forEach(([ux, s, d, dy], j) => figure(c, O.stand(c, x + w * ux, fl + dy * k, s * k, d, LKS, { sty: psty, seed: 270 + j, idle: .9, neck: .2, head: .15, hN: [4, 22], hF: [6, 20] })));
       [[.8, -1], [.9, -1]].forEach(([ux, d], j) => figure(c, O.stand(c, x + w * ux, fl, 1.8 * k, d, { ...LK_SOL, eyeLine: '#E4D3AE', eyeS: .74 }, { sty: psty, seed: 280 + j, idle: .9, hN: [3, 24], hF: [-2, 25] })));
     }
   }

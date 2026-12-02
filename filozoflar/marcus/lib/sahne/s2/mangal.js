@@ -33,7 +33,7 @@
     MAR.smoke(ctx, 940, 560, t, dark * .8, 4);
     // el: sağ üstten iner, yumruk demetin üstünde durur (avuç kapalı, parmak açılmaz); itince geri çekilir
     const down = ramp(t, st.at, tO, E.out2), away = ramp(t, tY + .5, tY + 1.6, E.io2);
-    const p = [bx - 40 + 260 * away, lerp(250, by - 120, down) - 300 * away];
+    const p = [bx - 70 + 260 * away, lerp(200, by - 10, down) - 300 * away];
     K().fist(ctx, p, -1.0, 1.15);
   });
 

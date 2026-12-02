@@ -1582,7 +1582,7 @@ def f_gunes():
     """F: Atina (açık, ılık), kalabalık 'sekiz', gülümseme; Tuna'ya dönüş (GÜNEŞ tohumu); kış ve ölüm döşeği;
     F08 DOĞAN GÜNEŞ + batan dron, ardından yarım saniye sessizlik; F10 Herkül; F11 ALTIN -> PAS."""
     dron('D2 A2', S('F01') - .4, S('F05') + .5, gain=.09, att=1.5, rel=2.0)
-    ostinato(W('F01', 'atinaya|atina'), W('F02', 'aristotelesin') - .2, 'D3 A3 B3 E4 B3 A3', step=.5, vel=.07, t60=1.8, bright=.55)
+    ostinato(W('F01', 'atinaya|atina'), W('F02', 'aristotelesin') - .2, 'D3 A3 B3 E4 B3 A3', step=.5, vel=.095, t60=1.8, bright=.55)
     tel(W('F02', 'aristotelesin'), 'B4', vel=.1, pan=.3)                     # bir sonraki bölüme ilk iz
     seyrek(S('F03') + .3, S('F04') - .2, 'D4 A4 F4', period=2.3, vel=.07)
     for k in range(3):                                                       # 'sekiz': küçük, hafif teller
