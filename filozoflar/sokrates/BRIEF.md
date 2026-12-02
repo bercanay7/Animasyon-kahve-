@@ -13,14 +13,15 @@
 - **Bitiş ekranı:** sıradaki bölüm Diyojen (30 Aralık); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi.
 
 ## Senin ilk işin
-1. Kullanıcıdan Sokrates okumasını iste (3–5 cümle: kime bakıyorum, bedel nerede, beni rahatsız eden ne?). Ona şu gözleri seçenek olarak sun; zorlamadan:
+1. **Okumayı sen kur** (3 Aralık güncellemesi: yaratıcı kararlar merkezde ve video sohbetinde; kullanıcı yalnız isterse düzeltir, onu beklemek için durma). 3–5 cümle: kime bakıyorum, bedel nerede, beni rahatsız eden ne? Adaylar:
    - **Sokrates:** neden kaçmıyor? (*Kriton*'daki yasaların konuşması)
    - **Kriton:** kaçışı hazırlayan, parayı denkleştiren, reddedilen arkadaş
    - **Ksanthippe:** son gün çocuklarıyla hücreden çıkarılan eş (*Phaidon* 60a)
    - **Gardiyan:** zehri getirirken ağlayan adam (*Phaidon* 116c–d)
    - **Platon:** o gün orada olmayan, ama hikâyeyi bize anlatan öğrenci
-   Kullanıcının vakti yoksa sen bir okuma öner, o kendi cümlesiyle düzeltsin.
-2. Sonra K1'e kadar ilerle ve merkeze rapor ver.
+   Seçimini gerekçesiyle `RAPOR.md`'ye yaz; kullanıcı gelince görür.
+2. K1'e kadar ilerle ve merkeze rapor ver. Kredi onayı (seslendirme) kullanıcıda kalır; o ana kadar her şeyi yürüt.
+3. Fable iki yerde: K2'den önce senaryo okuması, K4'ten önce izleyici okuması (`YONETIM.md`).
 
 ## Hassasiyet (baştan)
 - **Dram ölçüsü (3 Aralık, `CLAUDE.md`):** ölüm sahnesi yumuşatılmaz; *Phaidon* 117a–118a'nın kendi ayrıntısıyla verilir (zehri içiş, yürüyüş, ayaklardan yükselen uyuşma ve soğuk, yüzün örtülmesi, son söz, gardiyanın ve arkadaşların ağlaması, Ksanthippe'nin feryadı). Gerçekçi yakın plan yok, üslupla; zehrin hazırlanışı tarif edilmez; ölüm güzellenmez. Kaynakta olmayan ara sahneler işaretli canlandırma olarak serbest.

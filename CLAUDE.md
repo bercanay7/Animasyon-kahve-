@@ -39,6 +39,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 
 ## Çalışma düzeni (kullanıcının kararları)
 - **Başkan:** ana oturum yönetmendir. Kararları kendisi verir, kullanıcıya her adımda sormaz. Reddettiği öneriyi gerekçesiyle yazar.
+- **Seri yönetimi (3 Aralık):** "Filozofların bedeli" serisinde merkez sohbet serinin sahibi ve yönetmenidir; her bölüm ayrı bir video sohbetinde, dört kapıyla ve iki Fable okumasıyla üretilir (`filozoflar/YONETIM.md`). Kullanıcıda kalan: kredi onayı ve yükleme.
 - **Kurul ve puanlama yok (19 Kasım).**
 - **Alt ajanlar başkanın takdirinde (23 Kasım):** işi hızlandırmak ya da derinleştirmek için gerektiğinde açılır. "Var" ya da "yok" diye bir kural yok; ihtiyaç ölçüdür.
   - Açılırsa:

@@ -1,8 +1,9 @@
 # Seri yönetimi: merkez sohbet ve video sohbetleri (3 Aralık 2026, kullanıcının kararı)
 
 ## Roller
-- **Kullanıcı:** müdür. Seri yönünü ve kritik kararları (okuma, kredi onayı, yayın, birleştirme) verir.
-- **Merkez sohbet** ("YouTube thumbnail formats guide", `session_01DiDBPAieHZdKCUUrYWtjgz`): serinin genel yönetmeni. Seri planı (`seri_plani.md`), bölümler arası tutarlılık, kapılardaki gözden geçirme, ortak dosyalar, `main`'e birleştirme.
+- **Merkez sohbet** ("YouTube thumbnail formats guide", `session_01DiDBPAieHZdKCUUrYWtjgz`): serinin sahibi ve genel yönetmeni (kullanıcının kararı, 3 Aralık: "a'dan z'ye her şey sensin"). Seri planı, bütün yaratıcı kararlar, bölümler arası tutarlılık, kapılardaki gözden geçirme, ortak dosyalar, `main`'e birleştirme.
+- **Kullanıcı:** kanalın sahibi; görüşünü öneri olarak verir, son söz merkezde. Kullanıcıda kalan iki şey: **kredi onayı** (`CLAUDE.md`, esnemez) ve YouTube Studio'ya **yükleme**.
+- **Okuma:** bölümün okumasını video sohbeti önerir; kullanıcı isterse kendi cümlesiyle düzeltir. Kullanıcıyı beklemek için iş durmaz.
 - **Video sohbeti** (her bölüme bir tane): o videonun yönetmeni. `CLAUDE.md` iş akışını baştan sona yürütür; ayrıntıyı kullanıcıyla orada konuşur.
 
 ## Video sohbetinin sınırları
@@ -24,7 +25,13 @@ Merkez dalı okur, notunu mesajla geri yollar. Kullanıcı "devam" derse merkezi
 | **K3 Üslup** | animasyonun gövdesinden önce | üslup kapısı: manzara + orta plan figür + yakın plan + 15 sn hareket; seri kimliğiyle uyum |
 | **K4 Teslim** | yayından önce | kurgu özeti, teslim dosyası ölçümleri (render becerisi QA 6–7), kapak test seti + rakip akış, `yayin.md`, dersler |
 
-K4'ten sonra kullanıcı "birleştir" derse merkez dalı `main`'e alır, panoyu, tahminleri ve dersleri işler.
+K4'ten sonra merkez dalı `main`'e alır, panoyu, tahminleri ve dersleri işler.
+
+## Fable (her bölümde iki okuma; merkezin kararı, 3 Aralık)
+Fable Dorian, Mary Stuart ve Lale'de engelleyici bulgu yakaladı; seri boyunca iki sabit yerde çalışır, başka yerde çalışmaz:
+- **K2'den önce, senaryo okuması:** seslendirmeden ve kredi harcanmadan önce. Puansız bulgu listesi: soyut cümle, kancadan kopukluk, kaynak ve doğruluk şüphesi, hassasiyet (dram ölçüsü dahil), kapak vaadinin karşılanıp karşılanmadığı.
+- **K4'ten önce, izleyici okuması:** render'dan sonra üç izleyici kişiliği zamanlı izleme günlüğü yazar (düzen: `lale-cilginligi/fable_son_okuma/`). Tek kişinin düşüşü zevktir, üçünün ortak düşüşü bulgudur.
+- Nasıl: video sohbeti `Agent` aracını `model: "fable"` ile açar; okuma `filozoflar/<bölüm>/fable/` altına yazılır. Fable'ın her bulgusu iddiadır: video sohbeti karede ve kaynakta doğrular, kabul ya da gerekçeli ret olarak `RAPOR.md`'ye yazar.
 
 ## Seri tutarlılığı (merkezin her kapıda baktığı)
 - Serinin sorusu: "Düşüncen sana neye mal olur?" Bölüm bedel anının içinden anlatılır.
