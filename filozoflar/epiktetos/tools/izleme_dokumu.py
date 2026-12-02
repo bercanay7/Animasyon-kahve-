@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mp4, out = sys.argv[1], sys.argv[2]; ADIM = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
 os.makedirs(out, exist_ok=True)
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', mp4], capture_output=True, text=True).stdout)
-srt = open(os.path.join(ROOT, 'sokrates.tr.srt'), encoding='utf-8').read().strip().split('\n\n')
+srt = open(os.path.join(ROOT, 'epiktetos.tr.srt'), encoding='utf-8').read().strip().split('\n\n')
 def ts(x): h, m, s = x.replace(',', '.').split(':'); return int(h) * 3600 + int(m) * 60 + float(s)
 def mmss(t): return '%d:%04.1f' % (int(t) // 60, t % 60)
 subs = []
