@@ -187,12 +187,12 @@
     // sağda kandil ayağı (yatay çubuksuz)
     SEN.lampStand(ctx, 1780, 900, 300, t, 1.1);
     // Paulina sedirde yatar (örtü göğüste, kol dışarıda); köleler yanında: biri sedirin ucunda oturur, biri ayakta
-    SEN.couch(ctx, 620, 1260, 900, { dx: 60, dy: -40, leg: 90, pillow: 680 });
-    const fP = O.lying({ x: 860, y: 850, s: 5.6, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 92, idle: .3 }, { up: -.2, p: { blink: 1 } });
+    SEN.couch(ctx, 620, 1460, 900, { dx: 60, dy: -40, leg: 90, pillow: 680 });
+    const fP = O.lying({ x: 860, y: 850, s: 5.6, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 92, idle: .3 }, { sit: .5, up: -.1, p: { blink: .5 } }); // yaşıyor: yarı yaslı, gözler yarı açık (başkan: taşta beden okunmasın)
     { const { J, M } = joints(ctx, fP), sh = jointPt(ctx, M, J.shoulder); fP.ik = { hF: [sh[0] + 50, sh[1] + 40], hN: [sh[0] + 120, sh[1] + 64] }; }
     figure(ctx, fP); O.blanket(ctx, fP, '#5B5240'); O.armOver(ctx, fP, 'N');
     const turn = ramp(t, tN - .1, tN + .6, E.io2);
-    const fK1 = { x: 1330, y: 838, s: 5.4, dir: -1, sty: SEN.STY_FR, lk: { ...SEN.LK_DO2, garment: 'short', khiton: { col: '#4A4034', edge: 1.1 }, himation: false }, seed: 93, idle: .5,
+    const fK1 = { x: 1420, y: 838, s: 5.4, dir: -1, sty: SEN.STY_FR, lk: { ...SEN.LK_DO2, garment: 'short', khiton: { col: '#4A4034', edge: 1.1 }, himation: false }, seed: 93, idle: .5,
       p: O.flat({ torso: .1, neck: .22 - .3 * turn, head: .1 - .1 * turn, hipN: 1.55, knN: 1.6, hipF: 1.5, knF: 1.5 }) };
     { const { J, M } = joints(ctx, fK1), th = jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); fK1.ik = { hN: [th[0] - 20, th[1] - 12], hF: [th[0] + 6, th[1] - 8] }; }
     figure(ctx, fK1);
@@ -204,46 +204,45 @@
     if (hand) { ctx.fillStyle = '#9C7A52'; ctx.strokeStyle = F.black; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(hand[0] - 10, hand[1] - 26, 34, 24); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.moveTo(hand[0] - 10, hand[1] - 14); ctx.lineTo(hand[0] + 24, hand[1] - 14); ctx.stroke(); }
   });
 
-  // P057 · yakın · F14 · Paulina'nın kolları sargıyla bağlanır; yüzü yana dönük, gözler kapalı
-  //   F14@sargıyla: sargı dolanır (keten rengi, beyaz değil; kırmızı yok). F14@kendinde: Paulina'nın parmakları kıpırdar
-  //   Köle eli koyu siluet, sağdan girer; sargı bitince çekilir. Kola yakın kırmızı yok (duvar yeşil, örtü yeşil-kahve).
+  // P057 · yakın (başkanın tam boy kararı: sırtüstü yatan + bilek yakın planı 'taşta beden' ve yöntem okunuyordu; orta kadraja yakın yeniden çizildi) · F14 · Paulina'nın kolları sargıyla bağlanır
+  //   Paulina sedirde YARI OTURUR (yaşıyor, kurtarılıyor): arkasında bir kadın köle omzundan destekler (el omzun üstünde); başı yana eğik, gözleri yarı açık.
+  //   Önde ikinci köle taburede, iki eliyle keten renkli bezi ÖN KOLA dolar (yandan; bilek öne çıkarılmaz). Kırmızı yok.
+  //   F14@sargıyla: bez dolanır (bant bant). F14@kendinde: Paulina'nın parmakları kıpırdar, başı hafifçe kalkar.
   plan('P057', (ctx, st) => {
     const t = st.t, tS = PE('P057', 0), tK = PE('P057', 1), tB = Wd('F14', 'bağlıyor', 0, true);
-    baseT(ctx); camAt(ctx, lerp(780, 800, E.sine(st.p)), lerp(560, 570, E.sine(st.p)), lerp(1.45, 1.5, E.sine(st.p)));
-    // arka: duvarın yeşil panosu (üstte dar şerit) ve yatağın örtüsü
-    SEN.brushRect(ctx, -200, -200, 2400, 470, F.green, 571, { dens: .7 }); SEN.brushLine(ctx, [-200, 262], [2200, 262], F.greenD, 4, 572);
-    SEN.brushRect(ctx, -200, 270, 2400, 1000, '#C9BC98', 573, { dens: .6 });
-    { const r = rng(57); ctx.strokeStyle = 'rgba(110,90,60,.35)'; ctx.lineWidth = 3; for (let i = 0; i < 9; i++) { const x = -100 + i * 260 + r() * 60; ctx.beginPath(); ctx.moveTo(x, 280); ctx.bezierCurveTo(x + 40, 520, x - 60, 760, x + 30, 1100); ctx.stroke(); } }
-    // yastık
-    ctx.fillStyle = '#6E7A55'; ctx.beginPath(); ctx.ellipse(330, 560, 320, 110, -.05, 0, TAU); ctx.fill(); ctx.strokeStyle = '#4A5638'; ctx.lineWidth = 3; ctx.stroke();
-    // Paulina: sırtüstü, baş solda, yüz yukarı-sola (koldan yana dönük), gözler kapalı, ağız düz; örtü göğüste, kol dışarıda
-    const tw = ramp(t, tK - .05, tK + .25, E.lin) * (1 - ramp(t, tK + .55, tK + .9, E.lin)), twk = Math.sin((t - tK) * 22) * .12 * tw;
-    const fP = { x: 900, y: 600, s: 15, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 95, idle: .25,
-      p: O.flat({ torso: -1.5, neck: .25, head: -.35, hipN: 1.6, knN: .1, hipF: 1.55, knF: .1, blink: 1, handN: tw > .3 ? 'open' : 'flat', wrN: .25 + twk }) };
-    { const { J, M } = joints(ctx, fP), sh = jointPt(ctx, M, J.shoulder); fP.ik = { hF: [sh[0] + 200, sh[1] - 40], hN: [sh[0] + 470, sh[1] + 150] }; }
-    figure(ctx, fP); O.blanket(ctx, fP, '#55603F'); O.armOver(ctx, fP, 'N', 9);
-    // sargı: bilekten ön kolun ortasına dolanır (bant bant belirir); keten rengi
-    const { J, M } = joints(ctx, fP), A = J.AN, wr = jointPt(ctx, M, A.wr), el = jointPt(ctx, M, A.elb), ax = sub(el, wr), L = len(ax), ux = scl(ax, 1 / L), nx = [-ux[1], ux[0]];
-    const wrap = ramp(t, tS - .3, tB + .2, E.lin), nB = 7, wid = 5.2 * fP.s;
-    for (let i = 0; i < nB; i++) {
-      const a = clamp(wrap * nB - i); if (a <= 0) break;
-      const c = add(wr, scl(ux, L * (.06 + i * .075))), hw = wid * .62, d0 = add(c, scl(nx, -hw)), d1 = add(c, scl(nx, hw)), sk = scl(ux, .05 * L);
-      ctx.globalAlpha = a; ctx.fillStyle = i % 2 ? '#C9B790' : '#BFAC84'; ctx.strokeStyle = '#8C7A58'; ctx.lineWidth = 2.2;
-      ctx.beginPath(); ctx.moveTo(...add(d0, scl(sk, -1))); ctx.lineTo(...add(d1, sk)); ctx.lineTo(...add(add(d1, sk), scl(ux, .07 * L))); ctx.lineTo(...add(add(d0, scl(sk, -1)), scl(ux, .07 * L))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
-    }
-    // köle elleri: sağdan, sargı rulosunu tutar; dolarken küçük daireler çizer, bitince çekilir
-    const out = ramp(t, tB + .1, tB + 1.1, E.io2), inn = ramp(t, st.at, tS - .2, E.out2), ph = (t - tS) * 5.5;
-    const cx = add(wr, scl(ux, L * (.06 + Math.min(wrap * nB, nB - 1) * .075))), hx = cx[0] + 60 + 40 * Math.cos(ph) * (1 - out) + 300 * (1 - inn) + 300 * out, hy = cx[1] + 90 + 30 * Math.sin(ph) * (1 - out) + 500 * (1 - inn) + 500 * out;
-    // köle eli: ön kol sağ üstten kadraja girer (koyu siluet, kolluk), yumruk sargı rulosunu tutar; rulo yatık silindir
-    { const ex = hx + 200, ey = hy + 600, ang = Math.atan2(ey - hy, ex - hx), nx2 = [-Math.sin(ang), Math.cos(ang)];
-      const P = (q, d, w) => [q[0] + Math.cos(ang) * d + nx2[0] * w, q[1] + Math.sin(ang) * d + nx2[1] * w];
-      ctx.fillStyle = SEN.STY_FR.fill; ctx.strokeStyle = '#120C09'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(...P([hx, hy], 10, -34)); ctx.lineTo(...P([hx, hy], 640, -52)); ctx.lineTo(...P([hx, hy], 640, 52)); ctx.lineTo(...P([hx, hy], 10, 34)); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#4A4034'; ctx.beginPath(); ctx.moveTo(...P([hx, hy], 200, -46)); ctx.lineTo(...P([hx, hy], 640, -60)); ctx.lineTo(...P([hx, hy], 640, 60)); ctx.lineTo(...P([hx, hy], 200, 46)); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#C9B790'; ctx.strokeStyle = '#8C7A58'; ctx.lineWidth = 2; ctx.save(); ctx.translate(hx - 30, hy + 4); ctx.rotate(.5); ctx.fillRect(-16, -26, 32, 52); ctx.strokeRect(-16, -26, 32, 52); ctx.beginPath(); ctx.ellipse(0, -26, 16, 6, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = SEN.STY_FR.fill; ctx.strokeStyle = '#120C09'; ctx.beginPath(); ctx.ellipse(hx - 4, hy - 6, 40, 30, ang, 0, TAU); ctx.fill(); ctx.stroke();
-      ctx.strokeStyle = SEN.STY_FR.cut; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(hx - 20, hy - 12); ctx.quadraticCurveTo(hx - 26, hy, hx - 18, hy + 10); ctx.stroke(); }
-    if (out < .95 && wrap > 0) { ctx.strokeStyle = '#BFAC84'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(...cx); ctx.quadraticCurveTo(cx[0] + 10, (cx[1] + hy) / 2 + 10, hx - 30, hy + 4); ctx.stroke(); }
+    baseT(ctx); camAt(ctx, lerp(900, 930, E.sine(st.p)), lerp(640, 630, E.sine(st.p)), lerp(1.4, 1.45, E.sine(st.p)));
+    O.wallB(ctx, 'S3B2'); O.floor(ctx, O.B_FL, 8);
+    SEN.lampStand(ctx, 1500, 900, 300, t, 1.0);
+    const tw = ramp(t, tK - .05, tK + .25, E.lin) * (1 - ramp(t, tK + .8, tK + 1.2, E.lin)), wake = ramp(t, tK, tK + 1, E.io2);
+    // köle kadın 1: Paulina'nın arkasında diz çöker gibi alçak durur, sağa bakar; eli Paulina'nın omzunun üstünde
+    const FK = 965, s1 = 5.4; // köleler sedirin arkasında (ayakları sedirin gövdesinin arkasında kalır)
+    const fK1 = { x: 560, y: FK - 48 * s1 + 4, s: s1, dir: 1, sty: SEN.STY_FR, lk: { ...SEN.LK_PAU, robeCol: '#4A4A3A', himCol: '#6A5A44' }, seed: 571, idle: .4,
+      p: O.flat({ torso: .3, neck: .22, head: .12 }), ik: { fN: [572, FK - 3, 0], fF: [548, FK - 3, 0] } };
+    // Paulina: yarı oturur (gövde geriye yaslı, göğüs yukarıda), bacaklar sedir boyunca; başı yana eğik, gözler yarı açık
+    const fP = O.lying({ x: 800, y: 905, s: 6.4, dir: 1, sty: O.STY_PB, lk: SEN.LK_PAU, seed: 572, idle: .4 }, { sit: .8, up: -.05 - .1 * wake, nod: .1 - .08 * wake, p: { hipN: 1.6, knN: .15, hipF: 1.52, knF: .05, ankN: -.1, ankF: 0, blink: .55 - .3 * wake, wrN: .2 + Math.sin((t - tK) * 20) * .14 * tw, handN: tw > .3 ? 'open' : 'flat' } });
+    const P = joints(ctx, fP), shP = jointPt(ctx, P.M, P.J.shoulder), hipP = jointPt(ctx, P.M, P.J.hip);
+    fP.ik = { hN: [shP[0] + 105, shP[1] + 55], hF: [hipP[0] + 40, hipP[1] - 10] }; // ön kol kucakta, dirsek bükük (öne uzanan düz kol yok)
+    { const shT = jointPt(ctx, P.M, add(P.J.shoulder, [-4.5, 7.5])), k = joints(ctx, fK1), sh1 = jointPt(ctx, k.M, k.J.shoulder); // el kürek kemiğinde/omuz arkasında (başa değil)
+      fK1.ik = { hN: [shT[0] - 4, shT[1] - 2], hF: [sh1[0] + 20, sh1[1] + 80] }; }
+    figure(ctx, fK1);
+    // köle 2 (sedirin arkasında ayakta, sola eğilir): sedirden önce çizilir, bacakları sedirin arkasında kalır
+    const done = ramp(t, tB + .2, tB + 1.0, E.io2), ph = (t - tS) * 5, s2 = 5.6;
+    const fK2 = { x: 1000, y: FK - 48 * s2 + 4, s: s2, dir: -1, sty: SEN.STY_FR, lk: { ...SEN.LK_DO2, garment: 'short', khiton: { col: '#4A4034', edge: 1.1 }, himation: false }, seed: 573, idle: .4,
+      p: O.flat({ torso: .42, neck: .25, head: .12 }), ik: { fN: [1016, FK - 3, 0], fF: [1042, FK - 3, 0] } };
+    const fK2at = (mid) => { const k = joints(ctx, fK2), sh2 = jointPt(ctx, k.M, k.J.shoulder), hip2 = jointPt(ctx, k.M, k.J.hip), wv = (1 - ramp(t, tK + .9, tK + 1.6, E.io2)) * ramp(t, st.at, st.at + .6, E.io2);
+      fK2.ik.hN = lerp2([hip2[0] - 20, hip2[1] - 10], [mid[0] + 14 + 10 * Math.cos(ph) * (1 - done), mid[1] + 10 + 10 * Math.sin(ph) * (1 - done)], wv); fK2.ik.hF = lerp2([hip2[0] + 10, hip2[1] - 6], [mid[0] + 34, mid[1] - 8], wv); void sh2; };
+    { const Q0 = joints(ctx, { ...fP }), e0 = jointPt(ctx, Q0.M, Q0.J.AN.elb), w0 = jointPt(ctx, Q0.M, Q0.J.AN.wr); fK2at(lerp2(e0, w0, .45)); }
+    figure(ctx, fK2);
+    SEN.couch(ctx, 540, 1320, 960, { dx: 70, dy: -44, leg: 96, pillow: 620 });
+    figure(ctx, fP); SEN.legCover(ctx, fP, '#55603F');
+    // sargı: ön kolun ortasında (dirsek ile bilek arasında; bilek öne çıkmaz), yandan; bantlar sırayla belirir
+    const Q = joints(ctx, fP), el = jointPt(ctx, Q.M, Q.J.AN.elb), wr = jointPt(ctx, Q.M, Q.J.AN.wr), ax = sub(wr, el), L = len(ax), ux = scl(ax, 1 / L), nx = [-ux[1], ux[0]];
+    const wrap = ramp(t, tS - .3, tB + .2, E.lin), nB = 5, hw = 2.6 * fP.s;
+    for (let i = 0; i < nB; i++) { const a = clamp(wrap * nB - i); if (a <= 0) break; const c = add(el, scl(ux, L * (.22 + i * .1)));
+      ctx.globalAlpha = a; ctx.fillStyle = i % 2 ? '#C9B790' : '#BFAC84'; ctx.strokeStyle = '#8C7A58'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(...add(c, scl(nx, -hw))); ctx.lineTo(...add(add(c, scl(nx, hw)), scl(ux, .06 * L))); ctx.lineTo(...add(add(c, scl(nx, hw)), scl(ux, .16 * L))); ctx.lineTo(...add(add(c, scl(nx, -hw)), scl(ux, .1 * L))); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1; }
   });
+  const seat = (ctx, f) => { const { J, M } = joints(ctx, f); return jointPt(ctx, M, lerp2(J.hip, J.LN.knee, .6)); };
 
   // P060 · orta · F17 · Seneca kâseyi içer (profil), kâse aşağı iner
   //   F17@Boşuna: eli düşer (kâse örtünün üstüne). F17@soğumuş: nefesi buhar olur (ağızdan kısa, yatay ince buhar; odanın buharına karışır)

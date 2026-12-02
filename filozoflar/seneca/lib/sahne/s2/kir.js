@@ -32,7 +32,7 @@
   //   D08@gerisinden: kamera geri çekilir, aradaki mesafe görünür (ara) · D08@aksayarak: sendeler ama yürür
   const RD = x => 935 - .085 * (x - 200) - 26 * Math.sin((x - 200) / 520);
   const ROADF = groundOf(RD);
-  const RFAR = x => 545 - .16 * (x - 1300);
+  const RFAR = x => 548 - .41 * (x - 1580);
   const ROADFAR = groundOf(RFAR);
   function limpX(t, t0, tGo, tA, x0, v0, S2) {
     // sayısal integral: hız adım evresine bağlı (aksak bacakta yavaş), 'aksayarak'ta bir an neredeyse durur
@@ -54,25 +54,24 @@
       sky(c, .25, t);
       // uzak tepe ve sırt (yolun bittiği yer): sırt çizgisi öndeki gölgeyi örter
       hills(c, .25, [[0, 600], [300, 560], [700, 580], [1000, 520], [1400, 470], [1650, 430], [1950, 470]], [[0, 700], [400, 660], [800, 680], [1200, 620], [1600, 600], [1950, 640]]);
-      // uzak yol (tepeye tırmanır)
-      c.fillStyle = '#E3CFA2'; c.beginPath(); c.moveTo(900, 690); c.quadraticCurveTo(1200, 600, 1300, 545); c.lineTo(1760, 472); c.lineTo(1772, 478); c.lineTo(1310, 560); c.quadraticCurveTo(1220, 620, 960, 700); c.fill();
+      // sırt (önde): yeşil toprak, uzak yolun bittiği yer
+      c.fillStyle = mixCol('#97A07C', '#8A9270', .3); c.beginPath(); c.moveTo(1150, 700); c.bezierCurveTo(1400, 640, 1600, 500, 1950, 515); c.lineTo(1950, 700); c.closePath(); c.fill();
+      for (const [px, h] of [[640, 120], [690, 150], [1180, 90], [1820, 110]]) SEN.cypressF(c, px, 690, h);
+      SEN.umbrellaPine(c, 120, 700, 200, 4);
+      // ön ova ve yol
+      c.fillStyle = '#C3AE7A'; c.fillRect(-100, 690, 2200, 600);
+      for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? 'rgba(127,140,99,.32)' : 'rgba(215,168,81,.22)'; c.beginPath(); c.ellipse(260 + i * 300, 760 + (i % 3) * 40, 240, 26, -.05, 0, TAU); c.fill(); }
+      // yol: tek merkez çizgisi (önde geniş, tepeye doğru incelir), ön yol ile tepe yolu kesintisiz
+      { const C = []; for (let xx = -100; xx <= 1000; xx += 40) C.push([xx, RD(xx)]);
+        const tail = [[1160, 806], [1320, 724], [1440, 628], [1580, 548], [1780, 466]]; for (const q of tail) C.push(q);
+        const wd = i => lerp(64, 6, Math.pow(i / (C.length - 1), .7));
+        const up = C.map((q, i) => [q[0], q[1] - wd(i) * .75]), lo = C.map((q, i) => [q[0], q[1] + wd(i) * .4]).reverse();
+        c.fillStyle = '#E6D3A8'; c.beginPath(); spline(c, up.concat(lo), true, .6); c.fill(); }
       // öndeki uzak yürüyen: küçük, koyu siluet; 'hayatı'nda sırtın ardına iner
       { const fx = 1500 + (t - st.at) * 26, crest = ramp(t, tH - .2, tH + 2.4, E.io2);
         c.save(); c.beginPath(); c.rect(-100, -100, 2200, RFAR(fx) + 2 - 30 * crest + 100); c.clip();
         walkScene(c, null, fx, .95, t, 1, { ground: { y: x2 => RFAR(x2) + 30 * crest, a: ROADFAR.a, n: ROADFAR.n }, noCam: true, sty: SEN.STY_FR, lk: { ...LKB, hairPts: SEN.HAIR_SEN, robeCol: '#2B1E18', himCol: '#2B1E18' }, lean: .12 });
         c.restore(); }
-      // sırt (önde): yeşil toprak, uzak yolun bittiği yer
-      c.fillStyle = mixCol('#97A07C', '#8A9270', .3); c.beginPath(); c.moveTo(1500, 560); c.quadraticCurveTo(1700, 500, 1950, 520); c.lineTo(1950, 700); c.lineTo(1500, 700); c.fill();
-      for (const [px, h] of [[640, 120], [690, 150], [1180, 90], [1820, 110]]) SEN.cypressF(c, px, 690, h);
-      SEN.umbrellaPine(c, 300, 700, 200, 4);
-      // ön ova ve yol
-      c.fillStyle = '#C3AE7A'; c.fillRect(-100, 690, 2200, 600);
-      for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? 'rgba(127,140,99,.32)' : 'rgba(215,168,81,.22)'; c.beginPath(); c.ellipse(260 + i * 300, 760 + (i % 3) * 40, 240, 26, -.05, 0, TAU); c.fill(); }
-      c.fillStyle = '#E6D3A8'; c.beginPath();
-      for (let xx = -100; xx <= 1000; xx += 20) { const yy = RD(xx), w = lerp(46, 16, clamp((xx + 100) / 1100)); xx === -100 ? c.moveTo(xx, yy + w * .4) : c.lineTo(xx, yy + w * .4); }
-      c.quadraticCurveTo(1000, 720, 960, 700); c.lineTo(900, 690); c.quadraticCurveTo(980, 712, 980, 735);
-      for (let xx = 980; xx >= -100; xx -= 20) { const yy = RD(xx), w = lerp(46, 16, clamp((xx + 100) / 1100)); c.lineTo(xx, yy - w * 1.6); }
-      c.fill();
       SEN.dabs(c, 1500, 960, 300, 70, '#58633F', 60, 33); SEN.dabs(c, 60, 990, 160, 80, '#4F5A39', 40, 34);
       // Seneca: aksayarak yürür (dir +1). Aksak adımda gövde ve baş öne çöker; 'aksayarak'ta sendeler
       const ph = (x / S2) * TAU, limp = Math.max(0, Math.sin(ph + .4)), stum = Math.exp(-((t - tA - .25) ** 2) / .09);
@@ -195,9 +194,9 @@
       // araba ve içinde Seneca
       const cr = carriage(c, cx, C_GY - jolt * .3, t, 0), rot = Math.min(dist, 140 * tm) / cr.R;
       const wrap = ramp(t, tA - .1, tA + .8, E.io2);
-      const fS = { x: cx + 210, y: cr.ay - 120 - 50, s: 4.6, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_SEN, seed: 7, idle: .6, extra: SEN.drape(SEN.LK_SEN.himCol),
+      const fS = { x: cx + 230, y: cr.ay - 62, s: 4.6, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_SEN, seed: 7, idle: .6, extra: SEN.drape(SEN.LK_SEN.himCol),
         p: { torso: .12 + .14 * wrap, neck: .1 + .1 * wrap, head: .06, handN: 'fist', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
-        ik: { fN: [cx + 270, cr.ay - 10, 0], fF: [cx + 250, cr.ay - 10, 0] } };
+        ik: { fN: [cx + 330, cr.ay + 60, 0], fF: [cx + 310, cr.ay + 60, 0] } }; // baş ve göğüs pencerede (başsız beden okunmasın)
       { const { J, M } = joints(c, fS), sh = jointPt(c, M, J.shoulder), th = jointPt(c, M, lerp2(J.hip, J.LN.knee, .6)); fS.ik.hN = lerp2([th[0] + 10, th[1] - 8], [sh[0] + 14, sh[1] + 30], wrap); fS.ik.hF = [th[0] - 10, th[1] - 6]; } // örtüyü göğsüne çeker (el alına gitmez)
       c.save(); c.beginPath(); c.rect(cx + 120, cr.ay - 292, 250, 172); c.clip(); figure(c, fS); c.restore(); // yalnız pencereden görünür
       c.strokeStyle = '#5A3E26'; c.lineWidth = 8; c.strokeRect(cx + 120, cr.ay - 292, 250, 160);
@@ -252,46 +251,46 @@
       c.fillStyle = '#8E9A6A'; c.fillRect(-100, 600, 2200, 600);
       SEN.dabs(c, 1100, 700, 600, 60, '#7F8C63', 60, 41);
       // dere: sağ üstten sol alta çapraz bant (önde), akış çizgileri banda paralel kayar
-      const SP = [[880, 1120], [1120, 1120], [1760, 690], [1660, 690]];
-      c.fillStyle = '#8FA7AE'; c.beginPath(); c.moveTo(SP[0][0], SP[0][1]); c.quadraticCurveTo(1150, 940, SP[3][0], SP[3][1]); c.lineTo(SP[2][0], SP[2][1]); c.quadraticCurveTo(1380, 900, SP[1][0], SP[1][1]); c.closePath(); c.fill();
+      const SP = [[560, 1120], [860, 1120], [1240, 690], [1140, 690]];
+      c.fillStyle = '#8FA7AE'; c.beginPath(); c.moveTo(SP[0][0], SP[0][1]); c.quadraticCurveTo(820, 880, SP[3][0], SP[3][1]); c.lineTo(SP[2][0], SP[2][1]); c.quadraticCurveTo(980, 930, SP[1][0], SP[1][1]); c.closePath(); c.fill();
       c.save(); c.clip(); c.strokeStyle = 'rgba(240,244,240,.55)'; c.lineWidth = 3;
-      for (let i = 0; i < 9; i++) { const u0 = ((t * .18 + i / 9) % 1); const a0 = [lerp(1700, 960, u0) + (i % 3 - 1) * 30, lerp(700, 1100, u0)], a1 = [a0[0] - 70, a0[1] + 40]; c.beginPath(); c.moveTo(...a0); c.lineTo(...a1); c.stroke(); }
+      for (let i = 0; i < 9; i++) { const u0 = ((t * .18 + i / 9) % 1); const a0 = [lerp(1200, 700, u0) + (i % 3 - 1) * 30, lerp(690, 1110, u0)], a1 = [a0[0] - 40, a0[1] + 40]; c.beginPath(); c.moveTo(...a0); c.lineTo(...a1); c.stroke(); }
       c.restore();
       const SY = 1000;
       // oturma taşı
       c.fillStyle = '#8A8478'; c.beginPath(); spline(c, [[S_X - 170, ST_Y + 60], [S_X - 150, ST_Y - 70], [S_X - 40, ST_Y - 98], [S_X + 70, ST_Y - 80], [S_X + 110, ST_Y + 60]], false, .8); c.fill();
       // kâse taşı (önde sağ, alçak) ve kâse: 'zehirletmeyi'de geri itilir
       const pushB = ramp(t, tZ - .05, tZ + .6, E.out2);
-      c.fillStyle = '#7E786C'; c.beginPath(); c.ellipse(S_X - 250, 975, 120, 28, 0, 0, TAU); c.fill(); c.fillRect(S_X - 370, 975, 240, 80);
-      const bx = S_X - 220 - 100 * pushB; bowl(c, bx, 948, .85); // kâse Seneca'nın arkasında (solda); geri, ondan uzağa itilir
+      c.fillStyle = '#7E786C'; c.beginPath(); c.ellipse(S_X - 260, 985, 130, 28, 0, 0, TAU); c.fill(); c.fillRect(S_X - 390, 985, 260, 80);
+      const bx = S_X - 190 - 120 * pushB; bowl(c, bx, 958, .85); // kâse yanında, taşın üstünde; uzak eliyle değil yakın eliyle ondan uzağa (sola) itilir
       // yabani incir dalı (sağ): üç incir; biri 'yabani'de koparılır
-      c.strokeStyle = '#4A3A2A'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(1180, 1060); c.quadraticCurveTo(1010, 820, 900, 640); c.stroke();
-      c.lineWidth = 5; c.beginPath(); c.moveTo(1060, 870); c.quadraticCurveTo(1000, 830, 990, 790); c.stroke();
-      for (const [lx, ly, a] of [[930, 640, -.9], [1000, 700, .4], [1080, 860, -.3], [1130, 960, .5], [960, 760, 1.2]]) { c.fillStyle = '#5E6B46'; c.beginPath(); c.ellipse(lx, ly, 46, 24, a, 0, TAU); c.fill(); }
+      c.strokeStyle = '#4A3A2A'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(1300, 1060); c.quadraticCurveTo(1060, 800, 840, 700); c.stroke();
+      c.lineWidth = 5; c.beginPath(); c.moveTo(1040, 800); c.quadraticCurveTo(980, 790, 960, 760); c.stroke();
+      for (const [lx, ly, a] of [[860, 690, -.9], [960, 740, .4], [1120, 880, -.3], [1200, 960, .5], [1000, 790, 1.2]]) { c.fillStyle = '#5E6B46'; c.beginPath(); c.ellipse(lx, ly, 46, 24, a, 0, TAU); c.fill(); }
       const tPick = tY - .3, picked = t > tPick + .35;
-      for (const [fx, fy, k] of [[930, 690, 0], [1010, 740, 1], [1060, 810, 2]]) if (!(k === 0 && picked)) fig(c, fx, fy, 1.4);
+      for (const [fx, fy, k] of [[870, 740, 0], [960, 790, 1], [1060, 850, 2]]) if (!(k === 0 && picked)) fig(c, fx, fy, 1.4);
       // Seneca (oturur, sağa dönük): poz zamanı
       const look = ramp(t, tIz - .1, tIz + .7, E.io2) * (1 - ramp(t, tZ - .4, tZ, E.io2)), down = ramp(t, tAn - .1, tAn + .7, E.io2) * (1 - ramp(t, tIz - .3, tIz, E.io2));
       const pick = ramp(t, tPick, tPick + .4, E.io2) * (1 - ramp(t, tPick + .5, tPick + 1.0, E.io2));
       const dip = ramp(t, tD - .05, tD + .6, E.io2), drink = ramp(t, tIc - .25, tIc + .6, E.io2);
       const s = 7.4;
       const fS = { x: S_X, y: ST_Y - 90 - 4 * s, s, dir: 1, sty: SEN.STY_FR, lk: SEN.LK_SEN, seed: 7, idle: .5, extra: SEN.drape(SEN.LK_SEN.himCol),
-        p: { torso: .12 + .38 * dip * (1 - drink) + .1 * pick, neck: .1 + .12 * down - .2 * look + .1 * drink, head: .08 + .1 * down - .1 * look + .12 * drink, handN: dip > .3 ? 'open' : 'flat', handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
+        p: { torso: .12 + .62 * dip * (1 - drink) + .16 * drink + .1 * pick, neck: .1 + .12 * down - .2 * look + .22 * drink, head: .08 + .1 * down - .1 * look + .22 * drink, handN: dip > .3 ? 'open' : 'flat', wrN: -1.1 * drink, handF: 'flat', ankN: 0, ankF: 0, mouthFlat: true },
         ik: { fN: [S_X + 180, S_GY + 30, 0], fF: [S_X + 150, S_GY + 30, 0] } };
       const { J, M } = joints(c, fS), th = jointPt(c, M, lerp2(J.hip, J.LN.knee, .7)), sh = jointPt(c, M, J.shoulder), mouth = headPt(c, J, M, [6.6, -1.4]);
       let hN = [th[0] + 14, th[1] - 10];
       const zp = ramp(t, tZ - .35, tZ, E.io2) * (1 - ramp(t, tZ + .7, tZ + 1.2, E.io2));
-      hN = lerp2(hN, [bx + 70, 950], zp);                                    // kâseyi geri (sola) iter: uzak kol değil, yakın el geriye
-      hN = lerp2(hN, [926, 700], pick);                                      // inciri koparır
-      hN = lerp2(hN, [980, 1010], dip * (1 - drink));                // avuç dereye
-      hN = lerp2(hN, [mouth[0] + 10, mouth[1] + 26], drink);                  // avuç ağza (çenenin altında, alına değil)
+      hN = lerp2(hN, [bx + 62, 948], zp);                                    // kâseyi geri (sola) iter: uzak kol değil, yakın el geriye
+      hN = lerp2(hN, [866, 752], pick);                                      // inciri koparır
+      hN = lerp2(hN, [800, 985], dip * (1 - drink));                // avuç dereye
+      hN = lerp2(hN, [mouth[0] + 16, mouth[1] + 44], drink);                  // avuç çenenin altında, yatay (alına/yüze değil); baş avuca eğilir
       fS.ik.hN = hN; fS.ik.hF = [th[0] - 14, th[1] - 6];
       figure(c, fS);
       // elde incir (koparınca, dereye kadar), sonra kucakta
       if (picked && t < tD) fig(c, hN[0] + 8, hN[1] - 4, 1.3);
       if (t >= tD) fig(c, th[0] - 10, th[1] - 16, 1.3);
       // avuçta su: 'su'da parlar, damlar
-      if (dip > .5) { const w = ramp(t, tSu - .2, tSu + .3, E.io2); if (w > 0) { c.save(); c.fillStyle = `rgba(200,224,230,${(.85 * w).toFixed(3)})`; c.beginPath(); c.ellipse(hN[0] + 6, hN[1] - 4, 18, 7, 0, 0, TAU); c.fill();
+      if (dip > .5) { const w = ramp(t, tSu - .2, tSu + .3, E.io2) * (1 - .7 * drink); if (w > 0) { c.save(); c.fillStyle = `rgba(200,224,230,${(.85 * w).toFixed(3)})`; c.beginPath(); c.ellipse(hN[0] + 6, hN[1] - 4, 18, 7, 0, 0, TAU); c.fill();
         c.strokeStyle = `rgba(255,255,255,${(.8 * w).toFixed(3)})`; c.lineWidth = 2; c.beginPath(); c.moveTo(hN[0] - 2, hN[1] - 7); c.lineTo(hN[0] + 10, hN[1] - 8); c.stroke();
         for (let i = 0; i < 3; i++) { const u = ((t * 1.6 + i / 3) % 1); c.fillStyle = `rgba(200,224,230,${(.8 * w * (1 - u)).toFixed(3)})`; c.beginPath(); c.ellipse(hN[0] + 4 + i * 5, hN[1] + 6 + u * 60, 3, 4, 0, 0, TAU); c.fill(); } c.restore(); } }
     });

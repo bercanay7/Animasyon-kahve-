@@ -18,7 +18,7 @@
 | P054 | banyo | Seneca yatakta (örtü göğüste, kol dışarıda, baş ve ayaklar açık); Paulina iki köleyle kapıdan çıkar (kapının sağındaki duvar önlerine basılır: kapıdan geçerler) | F11@gecikiyor el yavaş kalkar (dirsek bükük); ara 'acısını' yürüyüş başlar; F11@odaya kapı kapanır |
 | P055 | tablet | İki kâtip (farklı derinlik ve ölçek) taburede, dizde tablet; duvarda konuşan Seneca'nın gölgesi | 'kâtiplerini' ikinci kâtip oturur; F12@yazdırıyor tabletler okunmaz çizgilerle dolar |
 | P056 | banyo | Öteki oda: Paulina sedirde (örtü göğüste), köle yanında, haberci koşar; duvarda E05 geri dönüş panosu | F13@ölmeyecek durur; ara 'Nedeni' köle döner, 'zalimliğinin' haberci tableti indirir, 'hocasını' kamera panoya; F13@söylemişti pano aydınlanır |
-| P057 | banyo | Yakın: yatan Paulina (gözler kapalı), kolu; köle eli alttan girer | F14@sargıyla keten renkli sargı bant bant dolanır; F14@kendinde parmak/bilek kıpırtısı |
+| P057 | banyo | **Yeniden çizildi (başkanın engelleyici bulgusu):** Paulina sedirde yarı oturur, gözler yarı açık, baş eğik. Arkasındaki kadın köle eliyle sırtından destekler. Öteki köle iki eliyle keten bezi ön kola yandan dolar. Bilek yakın planı yok | F14@sargıyla bez bant bant dolanır; F14@kendinde parmaklar kıpırdar, baş hafif kalkar, gözler açılır |
 | P058 | yunan | Fresk duvarında küçük kırmızı figür pinaks: taburede yaşlı adam, kâse | kamera ilk saniyeden iter; F15@Atina çerçeve ısınır |
 | P059 | yunan | Pinaksın içinde kâse (yakın) | F16@Sokrates kâsenin rengi ısınır (hale yok) |
 | P060 | banyo | Seneca yatakta yarı oturur, mat kâseyi içer | F17@Boşuna eli düşer; F17@soğumuş ağızdan kısa yatay buhar (yükselmez) |
@@ -75,6 +75,8 @@ Kör okumaya bırakılanlar:
 - P061'de buhar içindeki seyrek pencere.
 
 ## Başkanın notları (sonradan gelen)
+- **P057 engelleyicisi:** yukarıdaki biçimde yeniden çizildi. P056'da da Paulina artık yarı yaslı ve gözleri yarı açık. P056–P058 tam boyda yeniden bakıldı; yeni simge yok.
+- **SENECA sırtları:** başkan onayladı. **F12 çapası:** başkan düzeltti; P055'teki yedek arama (`wHat`) zararsız, kalabilir.
 - **Yaslanma pozu:** SAHİP-1'in P003 pozu yerel kopya olarak alındı (`s3sofra_recliner`, `s3sofra_leanArms`, `s3sofra_dinner`; `s3/sofra.js`). P047, P048, P049 ve P050 artık bu pozla çiziliyor; `SEN.dinner` ve `SEN.recliner` kullanılmıyor.
 - **Genç Neron:** setimde yok. Yetişkin Neron yalnız gölge (P045, P056, P073) ve el (P046) olarak görünüyor.
 
