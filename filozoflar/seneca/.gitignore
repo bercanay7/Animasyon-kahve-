@@ -1,3 +1,4 @@
 vo/adresler.tsv
 vo/*.wav
 audio/*.wav
+.parts*/
