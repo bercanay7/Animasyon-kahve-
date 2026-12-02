@@ -1,0 +1,11 @@
+# Sokrates: sınanabilir tahminler (yayından önce; merkez birleştirmede `analiz/tahminler.md`'ye taşır)
+
+Yazıldı: 3 Aralık 2026 (senaryo rev1). Ölçüm: 48. saat (28 Aralık 18:00) ve 7. gün.
+
+| # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
+|---|---|---|---|---|
+| SK1 | 0:30'da kalan izleyici **≥ %63** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca iki kapağın vaadini ilk 10 sn'de karşılıyor (kâse + "Platon hastaydı sanırım" + tablo) ve köprü sıfır; hikâye ~0:35'te başlıyor (B01) | İki vaatli kanca ağır geliyor; sonraki bölümde tek vaat |
+| SK2 | Eğrinin en yüksek "yeniden izleme" ya da en düz bölgesi **son gün bölümünde** (E15–E25, kâseden son söze), ikinci yarının ortalamasından ≥ 3 puan yukarıda | Studio "Önemli anlar" ve eğri | Dram ölçüsüyle verilen bedel anı, kanalın imzası; Narkissos'ta "Önemli an" kapağın vaadiydi | Bedel anı tek başına tutmuyor; doruk Platon bölümündeyse "okuyucu sahnesi" asıl çekici |
+| SK3 | Kapak testinde **A "KAÇABİLİRDİ. KAÇMADI."**, B "BU ADAM ORADA YOKTU"yu izlenme süresi payında **≥ %55** ile geçer | YouTube "Test ve karşılaştır" | İç gözlem (Narkissos, Dorian): eylem ya da bedel söyleyen yazı kazandı. B "kanıt + ok" biçimi; tahmin K1–K3 ile aynı soruyu sınar | B kazanırsa: kanıt + tanınan tablo + ok, eylem yazısını geçebiliyor (dış iddia kanalda ilk kez tutar) |
+
+Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Sokrates hiç kitap yazmamış; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazmış."
