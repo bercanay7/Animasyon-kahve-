@@ -1295,7 +1295,8 @@ def muhur(t0, t1, vel=.12, gain=.035, kind='tam'):
         lyre(t0 + .18, 'D4', vel=vel * .7, t60=2.2, bright=.15, damp=.85, pan=.15)
     if t1 > t0 + .5:
         pad(M('A2 E3'), t0, t1, gain=gain * .8, att=.6, rel=1.6, cutoff=520, voices=1, detune=3.0, sine=.6, bus=DRONE, width=.2)
-        pad([note('D4')], t0 + .15, t1, gain=gain, att=.9, rel=1.8, cutoff=900, voices=1, detune=2.0, sine=.85, bus=DRONE, width=.4)
+        pad([note('D4')], t0 + .15, t1, gain=gain * 1.5, att=.9, rel=1.8, cutoff=1000, voices=1, detune=2.0, sine=.85, bus=DRONE, width=.4)
+        pad(M('A3 E4'), t0 + .3, t1, gain=gain * .6, att=1.2, rel=1.8, cutoff=1100, voices=1, detune=3.0, sine=.7, bus=DRONE, width=.6)
 
 
 def odul(t, kind='acik', vel=.15, pad_to=None):
@@ -1337,8 +1338,8 @@ def altin_pas(t_altin, t_pas, t_end):
         lyre(t_altin + k * .16, m, vel=.06, t60=2.5, bright=.85, damp=.25, pan=-.3 + .3 * k)
     pad(M('A5 E6'), t_altin - .1, t_pas + .5, gain=.022, att=.25, rel=.8, cutoff=6000, voices=1, detune=1.0, sine=.7, bus=DRONE, width=.8)
     _log(t_pas, 'PAS (detune, mat)', [(note('A5'), 0, 1), (note('E6'), 0, 1)])
-    pad(M('A5 E6'), t_pas - .15, t_end, gain=.03, att=.35, rel=2.0, cutoff=1100, voices=2, detune=38.0, sine=.2, bus=DRONE, width=.8)
-    pad(M('A4 E5'), t_pas, t_end, gain=.025, att=.6, rel=2.0, cutoff=800, voices=2, detune=30.0, sine=.2, bus=DRONE, width=.6)
+    pad(M('A5 E6'), t_pas - .15, t_end, gain=.045, att=.35, rel=2.0, cutoff=1100, voices=2, detune=38.0, sine=.2, bus=DRONE, width=.8)
+    pad(M('A4 E5'), t_pas, t_end, gain=.04, att=.6, rel=2.0, cutoff=800, voices=2, detune=30.0, sine=.2, bus=DRONE, width=.6)
 
 
 def tel(t, m='D4', vel=.2, t60=None, bright=.5, pan=-.05):
@@ -1405,8 +1406,8 @@ def isik(notes, t0, t1, gain=.06, att=1.5, rel=2.0, cutoff=2200, breathe=0.0):
 def kandil(t0, t1, gain=.04, att=1.8, rel=2.2):
     """Kandil: küçük, sıcak ped (Re4-La4, altta Fa4 gölgesi), alev gibi hafifçe nefes alır."""
     _log(t0, 'KANDİL (ped)', [(note('D4'), 0, 1), (note('A4'), 0, 1)])
-    isik('D4 A4', t0, t1, gain=gain, att=att, rel=rel, cutoff=1500, breathe=.3)
-    isik('F4', t0 + .8, t1, gain=gain * .35, att=att, rel=rel, cutoff=1300, breathe=.5)
+    isik('D4 A4', t0, t1, gain=gain * 1.4, att=att, rel=rel, cutoff=1600, breathe=.3)
+    isik('F4', t0 + .8, t1, gain=gain * .5, att=att, rel=rel, cutoff=1300, breathe=.5)
 
 
 def kis(t0, t1, gain=.014, att=2.0, rel=2.0):
@@ -1494,7 +1495,9 @@ def c_ordugah():
         pizz(W('C10', 'örümcek') + k * .18, m, vel=.05, t60=.35, bright=.6, pan=.35)
     for w, m in [('sinek', 'A4'), ('tavşan', 'F4'), ('domuzu', 'D4'), ('sarmatları', 'A3')]:   # avlar büyür, nota iner
         tel(W('C11', w), m, vel=.09)
-    tel(W('C12', 'soyguncu'), 'E4', vel=.11, t60=3.0)                          # soru askıda
+    tel(W('C12', 'sonra'), 'A3', vel=.09)
+    tel(W('C12', 'soyguncu'), 'E4', vel=.11, t60=3.0)
+    kandil(S('C12') - .3, Se('C12') + 1.0, gain=.03)                          # soru askıda
     # ordu (efekt izinde at ve uzak adımlar); müzikte ağır beşli nabız
     ostinato(S('C13'), W('C13', 'kendini') - .3, 'D2 A2', step=1.25, vel=.08, t60=1.8, bright=.2)
     tel(W('C13', 'kendini'), 'D3', vel=.12)
@@ -1546,9 +1549,11 @@ def e_bedel():
     dron('D2 A2', S('E04') - .3, S('E05') + .5, gain=.09, att=1.0, rel=1.5)
     tel(W('E04', 'bence'), 'D3', vel=.12)
     odul(W('E04', 'bedeli') - .05, 'kesik', vel=.13)
+    kandil(W('E04', 'elinden') - .3, Se('E04') + 1.0, gain=.03)               # masada kandil, defter kapalı
     tel(W('E04', 'bilmemek'), 'D2', vel=.12, t60=2.5, bright=.25)
     # MÜHÜR: E05-E10
-    dron('D2 A2', S('E05') - .3, S('E10') + .5, gain=.08, att=1.5, rel=2.0, ust=1.0)
+    dron('D2 A2', S('E05') - .3, S('E10') + .5, gain=.09, att=1.5, rel=2.0, ust=1.4)
+    seyrek(W('E06', 'okumuyor') + 1.5, S('E08') - .3, 'A3 E4 D4', period=3.0, vel=.07, bright=.3)
     muhur(W('E05', 'yazılar') - .05, Se('E06') + 1.0, vel=.12, gain=.03)
     tel(W('E06', 'okumuyor'), 'D4', vel=.08, t60=2.0, bright=.2)
     dio(W('E07', 'dio'), vel=.09)
@@ -1598,9 +1603,11 @@ def f_gunes():
     gunes(t_dogan - .05, 'tam', beat=max(.6, min(1.1, (W('F08', 'batıyorum') - t_dogan) / 2.8)), vel=.13)
     # yarım saniye sessizlik master_gain'de (sessizlikler); F09 sonra
     tel(W('F09', 'commodustu|kommodustu|commodus|kommodus'), 'A4', vel=.08, t60=1.5, bright=.6, pan=.25)   # güneşin tepe notası, ince ve soğuk
-    pad([note('E5')], W('F09', 'güneş'), Se('F09') + .8, gain=.018, att=.4, rel=1.2, cutoff=2500, voices=1, sine=.95, bus=DRONE)
+    dron('D2 A2', S('F09') - .1, S('F10') + .3, gain=.08, att=1.0, rel=1.0)
+    pad([note('E5')], W('F09', 'güneş'), Se('F09') + .8, gain=.03, att=.4, rel=1.2, cutoff=2500, voices=1, sine=.95, bus=DRONE)
     # F10: Sezarlaşma -> Herkül
-    dron('D2 A2', S('F10') - .3, S('F11') + .5, gain=.09, att=1.0, rel=1.5)
+    dron('D2 A2', S('F10') - .3, S('G01') + .5, gain=.09, att=1.0, rel=1.5, ust=1.4)
+    seyrek(W('F10', 'oğlu') - .1, W('F10', 'herkül') - .3, 'A3 E4 D4', period=2.4, vel=.07)
     defter(W('F10', 'sezarlaşma') - .05, 'bas', vel=.08, beat=.9, bright=.3)   # babanın satırı soluklaşır
     strum(W('F10', 'herkül'), ['D3', 'A3', 'D4', 'A4'], vel=.09, spread=.03, t60=2.0, bright=.75, detune=7.0)   # gösterişli, boş
     ostinato(W('F10', 'ayların') - .1, Se('F10'), 'A4 G4 F4 E4 F4 G4', step=.36, vel=.05, t60=.9, bright=.6)
@@ -1617,9 +1624,10 @@ def g_defter():
     G11 son soru temiz, ardından DEFTER yarım ve askıda; kuyruk."""
     dron('D2 A2', S('G01') - .6, S('G03') + .5, gain=.09, att=1.5, rel=2.0)
     defter(W('G01', 'defter') - .05, 'soru', vel=.13)
+    seyrek(S('G02') + .3, W('G02', 'hatibin') - .3, 'D4 A3', period=2.6, vel=.07)
     tel(W('G02', 'hatibin'), 'A3', vel=.09)
     dron('D2', S('G03') - .2, S('G04') + .5, gain=.07, att=1.0, rel=1.5, ust=.7)   # yüzyıllar: yalnız dron
-    dron('D2 A2', S('G04') - .3, S('G08') + .5, gain=.09, att=1.5, rel=2.0)
+    dron('D2 A2', S('G04') - .3, S('G09') + .5, gain=.09, att=1.5, rel=2.0, ust=1.4)
     kandil(S('G04'), Se('G05') + .5, gain=.028)
     tel(W('G04', 'mektup'), 'D4', vel=.08)
     for k, m in enumerate(['A4', 'F4', 'E4']):                                # dağılmak üzere: kırılgan teller
@@ -1632,7 +1640,7 @@ def g_defter():
     kandil(S('G08') - .4, Se('G10') + 1.0, gain=.032)
     defter(W('G08', 'oyalanma') - .05, 'yarim', vel=.16, t_end=W('G08', 'okumayacaksın'))   # Do'da kalır
     tel(W('G08', 'acele'), 'D3', vel=.08, t60=1.2)
-    dron('D2 A2', S('G09') - .4, S('G11') - .2, gain=.08, att=1.5, rel=1.0, ust=1.0)
+    dron('D2 A2', S('G09') - .4, S('G11') - .2, gain=.09, att=1.5, rel=1.0, ust=1.4)
     t = W('G09', 'bize') - .05                                                 # cümleler koparılıp dağıtılır: DEFTER dağılır
     _log(t, 'DEFTER/dağılır', [(note(m), 0, 1) for m in ['D5', 'F5', 'E5', 'C5', 'D4']])
     for k, (m, p) in enumerate([('D5', -.6), ('F5', .5), ('E5', -.2), ('C5', .7), ('D4', -.4)]):

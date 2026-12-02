@@ -45,7 +45,7 @@
     const back = [60, 210, 380, 520, 690, 860, 1010, 1160], front = [130, 320, 480, 640, 830, 990, 1150];
     back.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 880 + r() * 14, s: 3.4 + r() * .3, dir: r() < .8 ? 1 : -1, k: i, row: 0 }));
     front.forEach((x, i) => out.push({ x: x + (r() - .5) * 30, y: 990 + r() * 18, s: 4.6 + r() * .4, dir: r() < .85 ? 1 : -1, k: i + 8, row: 1 }));
-    out.forEach(c => { c.lag = r() * .5; c.hy = 15 + r() * 7; c.hx = 3 + r() * 4; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
+    out.forEach(c => { c.lag = r() * .5; c.hy = 19 + r() * 5; c.hx = 5 + r() * 3; c.two = r() < .45; c.seed = 580 + c.k; c.lk = c.k % 3 === 0 ? O.LK_Y(c.k) : { ...O.LK_T[c.k % 4], himCol: ['#4A3A2C', '#55603F', '#5A3A2A', '#3E3A30'][c.k % 4] }; });
     return out.sort((a, b) => a.y - b.y); })();
   const crowd = (ctx, t, o = {}) => {
     for (const c of CROWD) {

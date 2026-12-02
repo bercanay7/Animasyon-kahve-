@@ -34,7 +34,10 @@
     return f;
   }
   // yürüyen figür (araclar/hareket: walkScene; ayak kaymaz: x = mesafe)
-  const walk = (ctx, x, gy, s, t, dir, lk, o = {}) => walkScene(ctx, null, x, s, t, dir, { ground: groundOf(() => gy), noCam: true, sty: STY, stripe: 0, lk, p: { handN: 'flat', handF: 'flat', mouthFlat: true, ...(o.p || {}) }, ...o });
+  const walk = (ctx, x, gy, s, t, dir, lk, o = {}) => {
+    const sd = o.stand || 0, d = o.dist ?? x * dir, ph = (d / (34 * s)) * TAU; // durunca kollar iner (selam / uzanan el okunmasın)
+    const arms = { shN: lerp(Math.sin(ph - .35) * .36, .06, sd), elN: lerp(.3 + Math.max(0, Math.sin(ph - .6)) * .3, .28, sd), shF: lerp(-Math.sin(ph - .35) * .36, -.04, sd), elF: lerp(.3 + Math.max(0, -Math.sin(ph - .6)) * .3, .22, sd) };
+    return walkScene(ctx, null, x, s, t, dir, { ground: groundOf(() => gy), noCam: true, sty: STY, stripe: 0, lk, ...o, p: { handN: o.ik ? 'fist' : 'flat', handF: o.ik ? 'fist' : 'flat', mouthFlat: true, ...arms, ...(o.p || {}) } }); };
 
   // ---- pelerin (mor, Cassius): omuzdan sırta; k 0 (katlı, elde) .. 1 (omuzda) ----
   const purpleCape = k => (G, J) => {
@@ -62,9 +65,9 @@
     };
     leg(70, -118, PI, true, true); leg(-82, -124, 0, false, true);
     // gövde, boyun, baş (tek siluet)
-    const hd = o.head || 0, hx = 150 + hd * 6, hy = -238 + hd * 40;
+    const hd = o.head || 0, hx = 162 + hd * 10, hy = -270 + hd * 46;
     ctx.fillStyle = col; ctx.beginPath();
-    spline(ctx, [[-118, -150], [-100, -186], [-40, -180], [40, -178], [86, -196], [112, -232], [hx - 18, hy - 8], [hx + 2, hy - 2], [hx + 34, hy + 34], [hx + 30, hy + 46], [hx + 8, hy + 40], [104, -178], [96, -126], [40, -110], [-50, -112], [-108, -118]], true, .8);
+    spline(ctx, [[-122, -150], [-112, -190], [-60, -200], [20, -196], [70, -206], [100, -238], [128, -270], [hx - 18, hy - 12], [hx + 4, hy - 6], [hx + 36, hy + 30], [hx + 32, hy + 44], [hx + 8, hy + 40], [118, -212], [104, -150], [70, -112], [0, -104], [-70, -108], [-110, -122]], true, .8);
     ctx.fill();
     // kulak, yele, kuyruk
     ctx.beginPath(); ctx.moveTo(hx - 6, hy - 4); ctx.lineTo(hx - 2, hy - 26); ctx.lineTo(hx + 6, hy - 2); ctx.fill();
@@ -80,7 +83,7 @@
     leg(80, -118, 0, true, false); leg(-72, -124, PI, false, false);
     ctx.restore();
     // eyer noktası (binicinin leğeni) ve dizgin ucu (ağız), sahne koordinatında
-    return { seat: [x + dir * (-8) * k, y - 196 * k], mouth: [x + dir * (hx + 26) * k, y + (hy + 36) * k], withers: [x + dir * 90 * k, y - 200 * k] };
+    return { seat: [x + dir * 22 * k, y - 206 * k], mouth: [x + dir * (hx + 26) * k, y + (hy + 36) * k], withers: [x + dir * 90 * k, y - 200 * k] };
   }
   // atlı: binici at üstünde oturur, eller dizginde (dirsek bükük, kol öne uzanmaz)
   function rider(ctx, x, y, k, dir, ph, wk, lk, o = {}) {
@@ -117,13 +120,11 @@
     ctx.fillStyle = '#5A3A22'; ctx.beginPath(); ctx.moveTo(w / 2, -h); ctx.lineTo(w / 2 - 14, -h - dp); ctx.lineTo(w / 2 - 14, -dp); ctx.lineTo(w / 2, 0); ctx.fill();
     ctx.strokeStyle = '#3E2A18'; ctx.lineWidth = 3; ctx.strokeRect(-w / 2, -h, w, h);
     ctx.fillStyle = '#8C6A3E'; for (const yy of [-h + 10, -14]) ctx.fillRect(-w / 2, yy, w, 6); // yatay demir bantlar (dikey bant yok: artı oluşmasın)
-    // kapak: arka kenardan menteşeli
-    const a = -lid * 1.9;
-    ctx.save(); ctx.translate(-w / 2 - 14, -h - dp); ctx.rotate(0);
-    ctx.fillStyle = '#7A5232';
-    if (lid <= .02) { ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w + 14, dp); ctx.lineTo(14, dp); ctx.fill(); }
-    else { const L = dp + 8, ex = Math.cos(a - .9) * 0, top = [[0, 0], [w, 0]]; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w + Math.sin(-a) * -2, -Math.sin(-a) * L * 1.2); ctx.lineTo(Math.sin(-a) * -2, -Math.sin(-a) * L * 1.2); ctx.closePath(); ctx.fill(); ctx.strokeStyle = '#3E2A18'; ctx.lineWidth = 2.5; ctx.stroke(); void ex; void top; }
-    ctx.restore();
+    // kapak: arka kenardan menteşeli; açılınca arkada dik duran levha (alt yüzü koyu)
+    ctx.fillStyle = '#7A5232'; ctx.strokeStyle = '#3E2A18'; ctx.lineWidth = 2.5;
+    if (lid <= .02) { ctx.beginPath(); ctx.moveTo(-w / 2 - 14, -h - dp); ctx.lineTo(w / 2 - 14, -h - dp); ctx.lineTo(w / 2, -h); ctx.lineTo(-w / 2, -h); ctx.closePath(); ctx.fill(); ctx.stroke(); }
+    else { const L = lerp(dp, 74, lid), sk = lerp(14, -6, lid); ctx.fillStyle = lid > .5 ? '#5E3E24' : '#7A5232';
+      ctx.beginPath(); ctx.moveTo(-w / 2 - 14, -h - dp); ctx.lineTo(w / 2 - 14, -h - dp); ctx.lineTo(w / 2 - 14 + sk, -h - dp - L * Math.sin(lid * PI / 2) + (1 - lid) * dp); ctx.lineTo(-w / 2 - 14 + sk, -h - dp - L * Math.sin(lid * PI / 2) + (1 - lid) * dp); ctx.closePath(); ctx.fill(); ctx.stroke(); }
     ctx.restore();
     return { top: [x, y - (h + dp * .5) * k], hL: [x - w / 2 * k, y - h * .55 * k], hR: [x + w / 2 * k, y - h * .55 * k] };
   }
@@ -226,11 +227,12 @@
     const fM = { x: px, y: py, s: sS, dir: 1, sty: STY, lk, seed: 17, idle: .55, extra: rr < .5 ? MAR.drape(lk.himCol) : null,
       p: { torso: lerp(.3, .08, up) * (1 - rr) + lean + .04 * rr, neck: lerp(.22, -.02, up) * (1 - rr) + (o.nod || 0) * .5, head: lerp(.26, -.06, up) * (1 - rr) + (o.nod || 0), handN: o.handShape || 'fist', handF: 'fist', ankN: 0, ankF: 0, mouthFlat: true },
       ik: { fN: [lerp(x + 170, x + 80, rr), C_FL - 3, 0], fF: [lerp(x + 130, x + 10, rr), C_FL - 3, 0] } };
-    const wob = w * (Math.sin(t * 9.0) * 4 + Math.sin(t * 3.1) * 6), pen = [lerp(x + 150, x + 205 + wob, w) - 40 * up, lerp(DY - 60, DY - 22 + Math.abs(Math.sin(t * 9)) * 3 * w, w) + 6 * up];
+    const wob = w * (Math.sin(t * 9.0) * 4 + Math.sin(t * 3.1) * 6); let pen = [lerp(x + 150, x + 205 + wob, w) - 40 * up, lerp(DY - 60, DY - 22 + Math.abs(Math.sin(t * 9)) * 3 * w, w) + 6 * up];
+    if (o.penTo) pen = lerp2(pen, o.penTo[0], o.penTo[1]);
     let hN = pen, hF = [x + 140 - 10 * up, DY - 20];
-    const rl = clamp(o.roll || 0), sx0 = x + 145, sx1 = lerp(x + 345, x + 170, E.io2(rl));
+    const rl = clamp(o.roll || 0), sx0 = x + 145, sx1 = o.closed ? x + 171 : lerp(x + 345, x + 170, E.io2(rl));
     if (o.hand != null) hN = lerp2(pen, [sx1 - 10, DY - 34], E.io2(clamp(o.hand)));
-    if (o.rollHands) { hN = [sx1 + 6, DY - 30]; }
+    if (o.rollHands) { hN = [Math.min(sx1 + 6, x + 250), DY - 30]; }
     if (rr > 0) { const { J, M } = joints(ctx, { ...fM, ik: { fN: fM.ik.fN, fF: fM.ik.fF } }), sh = jointPt(ctx, M, J.shoulder), hip = jointPt(ctx, M, J.hip);
       hN = lerp2(hN, [hip[0] + 14, hip[1] + 20], rr); hF = lerp2(hF, [hip[0] - 4, hip[1] + 26], rr); void sh; }
     fM.ik.hN = hN; fM.ik.hF = hF;
@@ -281,7 +283,7 @@
     baseT(ctx); camAt(ctx, lerp(1020, 1060, E.sine(u)), lerp(570, 555, E.sine(u)), lerp(1.04, 1.12, E.sine(u)));
     const gust = ramp(t, tI - .2, tI + .5, E.io2) * (1 - .5 * ramp(t, tI + .9, tI + 2.4, E.io2));
     const sh = ramp(t, tI, tI + .8, E.io2);
-    K.tentScene(ctx, t, { gust, roll: ramp(t, tY - .3, tY + 1.4, E.io2), rollHands: true, up: ramp(t, tK - .4, tK + .7, E.io2), lines: 1,
+    K.tentScene(ctx, t, { gust, roll: lerp(.5, 1, ramp(t, tY - .3, tY + 1.4, E.io2)), rollHands: true, up: ramp(t, tK - .4, tK + .7, E.io2), lines: 1,
       inDoor: c => { if (sh <= 0) return; c.save(); c.beginPath(); c.rect(1400, 340, 360, 560); c.clip();
         MAR.castShadow(c, { x: 1600 - 40 * (1 - sh), y: 900 - 48 * 6.4, s: 6.4, dir: -1, lk: K.LK_HAB, p: { handN: 'flat', handF: 'flat' }, ik: { fN: [1570, 897, 0], fF: [1625, 897, 0] } }, { col: '#3A2418', a: .55 * sh, blur: 3 }); c.restore(); } });
   });
@@ -326,20 +328,20 @@
     const dA = lerp(0, 620, ap) - (turnBack ? lerp(0, 0, 0) : 0), stopA = clamp((t - (tM)) / .6);
     [[0, 1760, 31, true], [1, 2010, 33, false]].forEach(([i, x0, sd, carry]) => {
       const dist = turnBack ? 620 - back * 700 : dA, x = x0 - dist + (turnBack ? 0 : 0);
-      const xx = turnBack ? x0 - 620 + back * 700 : x;
+      const xx = turnBack ? x0 - 620 + back * 320 : x;
       const dir = turnBack ? 1 : -1, s = 4.4;
       const st0 = turnBack ? 0 : (t > tM - .2 ? clamp((t - tM + .2) / .5) : 0);
       const hold = carry ? { hands: true } : null;
       let hp = null;
-      K.walk(ctx, xx, GY, s, t, dir, K.LK_SOL, { dist: turnBack ? back * 700 : dist, stand: st0, seed: sd, onJoints: (J, M) => { hp = jointPt(ctx, M, J.shoulder); },
+      K.walk(ctx, xx, GY, s, t, dir, K.LK_SOL, { dist: turnBack ? back * 320 : dist, stand: st0, seed: sd, onJoints: (J, M) => { hp = jointPt(ctx, M, J.shoulder); },
         ik: hold ? { hN: [xx + dir * 15 * s, GY - 64 * s], hF: [xx + dir * 12 * s, GY - 62 * s] } : undefined, p: { neck: .04 } });
       if (carry) K.basket(ctx, xx + dir * 17 * s, GY - 52 * s, 1.0);
       void hp; void i;
     });
     // Marcus kapıda (ayakta, sağa bakar): 'dayanamıyor'da başını öbür yana çevirir; 'gömülmesini'de el işareti: dirsek bükük, avuç aşağı, bel hizasında
     const turn = ramp(t, tD - .2, tD + .7, E.io2), sig = ramp(t, tM - .2, tM + .5, E.io2) * (1 - ramp(t, tM + 2.2, tM + 3, E.io2));
-    K.stand(ctx, { x: 300, gy: GY, s: 5.6, dir: 1, lk: MAR.LK_MAR, seed: 17, p: { handN: 'press', headBack: turn > .5, headBackA: .25, neck: .08 + .18 * Math.sin(turn * PI) + .1 * turn, head: .06 + .1 * turn },
-      hands: (sh) => [lerp2([sh[0] + 3 * 5.6, sh[1] + 30 * 5.6], [sh[0] + 17 * 5.6, sh[1] + 24 * 5.6], sig), [sh[0] - 2 * 5.6, sh[1] + 29 * 5.6]] });
+    K.stand(ctx, { x: 300, gy: GY, s: 5.6, dir: 1, lk: MAR.LK_MAR, seed: 17, p: { handN: sig > .3 ? 'press' : 'flat', wrN: lerp(0, -.5, sig), headBack: turn > .5, headBackA: .25, neck: .08 + .18 * Math.sin(turn * PI) + .1 * turn, head: .06 + .1 * turn },
+      hands: (sh) => [lerp2([sh[0] + 3 * 5.6, sh[1] + 30 * 5.6], [sh[0] + 12 * 5.6, sh[1] + 19 * 5.6], sig), [sh[0] - 2 * 5.6, sh[1] + 29 * 5.6]] });
   }, { mb: 4 });
 
   // P043 · yakın · E04 · Marcus masada, yalnız; kandil; defter kapalı (bedel anı)
@@ -355,26 +357,29 @@
   });
 
   // P044 · geniş · E05 · Askerler bir sandık getirir; sandık açılır: bağlı yazılar
-  //   'Sonra'da iki asker sandığı kapıdan getirir, yere koyar; E05@sandıklarında: kapak açılır; E05@getiriliyor: bir demet masaya konur
+  //   'Sonra'da iki asker sandığı kapıdan getirir, sehpaya koyar; E05@sandıklarında: kapak açılır; 'yazılar'da asker bir demet alır; E05@getiriliyor: demet masaya konur
   plan('P044', (ctx, st) => {
-    const t = st.t, u = st.p, tS = PE('P044', 0), tG = PE('P044', 1);
+    const t = st.t, u = st.p, tS = PE('P044', 0), tG = PE('P044', 1), tY = Wd('E05', 'yazılar');
     baseT(ctx); camAt(ctx, lerp(980, 1000, E.sine(u)), lerp(560, 580, E.sine(u)), lerp(.94, .98, E.sine(u)));
-    const cin = ramp(t, st.at, tS - .3, E.lin), lid = ramp(t, tS - .1, tS + .8, E.io2), take = ramp(t, tG - .3, tG + 1.4, E.io2);
-    const s = 6.2, cx = lerp(1700, 1240, cin), CY = C_FL + 40;
-    K.tentScene(ctx, t, { up: ramp(t, tS - .5, tS + .4, E.io2), write: 0, lines: .7, noPen: false,
-      onDesk: (c, D0, D1, DY) => { if (take >= 1) K.bundle(c, D0 + 260, DY - 22, .9, 0); },
+    const cin = ramp(t, st.at, tS - .4, E.lin), lid = ramp(t, tS - .1, tS + .8, E.io2), pick = ramp(t, tY - .4, tY + .5, E.io2), put = ramp(t, tY + .5, tG + .4, E.io2);
+    const s = 6.2, CY = C_FL + 40, cx = lerp(1780, 1330, cin), K2 = 1.6, cyB = CY - 190, HB = 1.0;
+    K.tentScene(ctx, t, { up: ramp(t, tS - .5, tS + .4, E.io2), write: 0, lines: .7,
+      onDesk: (c, D0, D1, DY) => { if (put >= 1) K.bundle(c, 1110, DY - 22, HB, 0); },
       front: c => {
-        const walking = cin < 1, d = cin * 460;
-        // taşıyan iki asker: önde ve arkada, sandığın iki ucunda; sandık yere konunca biri kapağı açar, öteki demeti masaya götürür
-        const ch = K.chest(c, cx, CY, 1.25, lid, { taken: take > .2 });
-        const ax = cx + 150, bx = cx - 150;
-        K.walk(c, ax, CY, s, t, -1, K.LK_SOL, { dist: d, stand: walking ? 0 : 1, seed: 41, ik: walking ? { hN: [cx + 92, CY - 70], hF: [cx + 98, CY - 66] } : { hN: lerp2([cx + 60, CY - 150], [cx + 90, CY - 300], lid), hF: [cx + 120, CY - 230] }, p: { neck: .05 } });
-        const tk = take, bxx = lerp(bx, 1090, E.io2(clamp(tk * 1.6))), bring = clamp(tk * 1.6);
-        const hb = lerp2([cx - 40, CY - 150], [1000, C_FL - 300], E.io2(clamp((tk - .35) / .65)));
-        K.walk(c, bxx, CY, s, t, walking ? -1 : (bring > 0 && bring < 1 ? -1 : -1), K.LK_SOL, { dist: walking ? d : 460 + (bxx - bx) * -1, stand: walking ? 0 : (bring > 0 && bring < 1 ? 0 : 1), seed: 43,
-          ik: walking ? { hN: [cx - 92, CY - 70], hF: [cx - 86, CY - 66] } : tk > 0 ? { hN: hb, hF: add(hb, [16, 6]) } : undefined, p: { neck: .05 } });
-        if (tk > .2 && tk < 1) K.bundle(c, hb[0] - 10, hb[1] + 6, .9, 0);
-        void ch;
+        // sehpa (iki ayak, düz tabla; çapraz yok)
+        c.fillStyle = '#5A4030'; c.fillRect(1330 - 130, cyB, 260, 16); for (const lx of [1330 - 118, 1330 + 98]) c.fillRect(lx, cyB + 14, 20, CY - cyB - 14);
+        const walking = cin < 1, d = cin * 450, bob = walking ? Math.abs(Math.sin(d / (34 * s) * PI)) * 4 : 0;
+        const ch = K.chest(c, cx, cyB - bob, K2, lid, { taken: pick > .5 });
+        // B (sağ uç): taşır, sonra kapağı açar (eli kapağın ön kenarında, kol bükük)
+        const bx = cx + 150;
+        K.walk(c, bx, CY, s, t, -1, K.LK_SOL, { dist: d, stand: walking ? 0 : 1, seed: 41, p: { neck: .05 },
+          ik: walking || lid <= 0 ? { hN: ch.hR, hF: add(ch.hR, [6, -4]) } : { hN: lerp2(ch.hR, [cx + 90, cyB - 160], Math.sin(lid * PI)), hF: add(ch.hR, [6, -4]) } });
+        // A (sol uç): taşır; sonra döner, demeti alıp masaya koyar
+        const ax = cx - 150, face = pick > 0 && put < .5 ? 1 : -1;
+        let hA = ch.hL;
+        if (!walking && pick > 0) { const inC = [cx - 40, cyB - 130], desk = [1150, C_FL - 290]; hA = put > 0 ? lerp2(inC, desk, E.io2(put)) : lerp2(ch.hL, inC, pick); }
+        K.walk(c, ax, CY, s, t, face, K.LK_SOL, { dist: face > 0 ? 0 : d, stand: walking ? 0 : 1, seed: 43, p: { neck: .05 }, ik: { hN: hA, hF: add(hA, [-face * 8, 4]) } });
+        if (!walking && pick > .5 && put < 1) K.bundle(c, hA[0], hA[1] + 6, HB, 0);
       } });
   }, { mb: 4 });
 })();

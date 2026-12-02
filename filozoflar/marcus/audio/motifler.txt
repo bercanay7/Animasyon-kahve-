@@ -10,12 +10,14 @@
 01:16.98  B04   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
 02:27.67  C06   KANDİL (ped)                       Re4 La4
 02:47.43  C08   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+03:15.52  C12   KANDİL (ped)                       Re4 La4
 03:35.74  C15   KANDİL (ped)                       Re4 La4
 03:40.57  C15   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
 03:41.02  C15   DEFTER/bas                         Re3 Fa3 Mi3
 03:52.92  C16   GÜNEŞ/tohum                        La3 Re4
 04:52.78  D07   ÖDÜL/açık                          Fa4 Re5 Do5
 05:19.62  E04   ÖDÜL/kesik                         Fa4 Re5
+05:23.05  E04   KANDİL (ped)                       Re4 La4
 05:34.43  E05   MÜHÜR                              La2 Mi3 Re4
 06:02.90  E08   MÜHÜR                              La2 Mi3 Re4
 06:10.71  E09   MÜHÜR                              La2 Mi3 Re4

@@ -2,7 +2,9 @@
 (48 kHz stereo, -14 LUFS, ≤ -1 dBTP). filozoflar/seneca/audio/mix_ffmpeg.py kopyası (o da sokrates); yollar bu filmin klasörüne göre (FILM = audio/..).
 python3 audio/mix_ffmpeg.py [müzik_farkı_LU=13] [efekt_farkı_LU=16]
 Müzik, anlatımın entegre ses yüksekliğinin GAP LU altına ayarlanır (konuşma altında ayrıca score.py kısar);
-efektler GAP_E LU altına; toplam iki geçişli loudnorm."""
+efektler GAP_E LU altına; toplam iki geçişli loudnorm.
+vo/vo.wav yoksa (seslendirme gelmeden): audio/mix_onizleme.wav = müzik + efekt (efekt müziğin GAP_E-GAP LU altında), -14 LUFS.
+Bu yalnız dinleme önizlemesidir: müzik anlatımsız olduğu için son mikstekinden ~13 dB yüksek duyulur. vo gelince betik aynen çalıştırılır."""
 import subprocess, json, re, sys, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); A = lambda p: os.path.join(ROOT, p)
 GAP = float(sys.argv[1]) if len(sys.argv) > 1 else 13.0
@@ -10,6 +12,20 @@ GAP_E = float(sys.argv[2]) if len(sys.argv) > 2 else 16.0
 def lufs(path, extra=''):
     r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', path, '-af', (extra + ',' if extra else '') + 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]); P = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1]); return I, P
+if not os.path.exists(A('vo/vo.wav')):
+    mi, _ = lufs(A('audio/music.wav')); ei, _ = lufs(A('audio/efekt.wav'))
+    ge = (mi - (GAP_E - GAP)) - ei
+    print(f'vo/vo.wav yok: önizleme. müzik {mi:.1f} LUFS, efekt {ei:.1f} LUFS → {ge:+.1f} dB')
+    pre = A('audio/_premix.wav')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A('audio/music.wav'), '-i', A('audio/efekt.wav'), '-filter_complex',
+      f'[1:a]volume={ge:.2f}dB[e];[0:a][e]amix=inputs=2:normalize=0:duration=first[o]', '-map', '[o]', '-c:a', 'pcm_s24le', pre], check=True)
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
+    af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', af + ',aresample=48000', '-c:a', 'pcm_s16le', A('audio/mix_onizleme.wav')], check=True)
+    os.remove(pre)
+    I, P = lufs(A('audio/mix_onizleme.wav')); print(f'mix_onizleme.wav: {I:.2f} LUFS, gerçek tepe {P:.2f} dBTP')
+    sys.exit(0)
 vi, _ = lufs(A('vo/vo.wav')); mi, _ = lufs(A('audio/music.wav')); ei, _ = lufs(A('audio/efekt.wav'))
 g = (vi - GAP) - mi; ge = (vi - GAP_E) - ei
 print(f'anlatım {vi:.1f} LUFS, müzik {mi:.1f} LUFS → {g:+.1f} dB; efekt {ei:.1f} LUFS → {ge:+.1f} dB')

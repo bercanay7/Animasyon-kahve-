@@ -143,22 +143,22 @@ window.s1ortak = (() => {
     ctx.strokeStyle = '#1E1510'; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(-56, -78 + bob); ctx.quadraticCurveTo(-74, -60 + Math.sin(phase * TAU) * 3, -70, -30 + Math.sin(phase * TAU + 1) * 4); ctx.stroke();
     // gövde + boyun + baş (tek siluet)
     ctx.fillStyle = col; ctx.beginPath();
-    spline(ctx, [[-58, -70 + bob], [-40, -84 + bob], [0, -82 + bob], [30, -86 + bob], [44, -96 + bob], [52, -116 + bob], [62, -128 + bob], [72, -126 + bob], [90, -104 + bob], [92, -96 + bob], [84, -94 + bob], [66, -108 + bob], [56, -86 + bob], [50, -64 + bob], [20, -54 + bob], [-30, -54 + bob], [-56, -58 + bob]], true, .8);
+    spline(ctx, [[-58, -70 + bob], [-40, -84 + bob], [0, -82 + bob], [30, -86 + bob], [48, -98 + bob], [62, -114 + bob], [72, -124 + bob], [82, -122 + bob], [100, -102 + bob], [100, -94 + bob], [92, -93 + bob], [76, -104 + bob], [60, -84 + bob], [50, -64 + bob], [20, -54 + bob], [-30, -54 + bob], [-56, -58 + bob]], true, .8);
     ctx.fill();
     // kulak
-    ctx.beginPath(); ctx.moveTo(64, -126 + bob); ctx.lineTo(62, -138 + bob); ctx.lineTo(70, -128 + bob); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(74, -122 + bob); ctx.lineTo(72, -134 + bob); ctx.lineTo(80, -123 + bob); ctx.fill();
     // yele (koyu) ve iç çizgiler (sıva rengi)
-    ctx.strokeStyle = '#1E1510'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(62, -126 + bob); ctx.quadraticCurveTo(48, -110 + bob, 40, -86 + bob); ctx.stroke();
+    ctx.strokeStyle = '#1E1510'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(72, -122 + bob); ctx.quadraticCurveTo(54, -112 + bob, 42, -90 + bob); ctx.stroke();
     ctx.strokeStyle = lc; ctx.lineWidth = 1.6; ctx.globalAlpha = .7;
     ctx.beginPath(); ctx.moveTo(36, -70 + bob); ctx.quadraticCurveTo(44, -62 + bob, 40, -56 + bob); ctx.moveTo(-40, -76 + bob); ctx.quadraticCurveTo(-30, -64 + bob, -36, -58 + bob); ctx.stroke();
     ctx.globalAlpha = 1;
-    ctx.fillStyle = '#C08A4A'; ctx.beginPath(); ctx.arc(80, -114 + bob, 1.6, 0, TAU); ctx.fill(); // göz: küçük, sıcak
+    ctx.fillStyle = '#C08A4A'; ctx.beginPath(); ctx.arc(86, -112 + bob, 1.6, 0, TAU); ctx.fill(); // göz: küçük, sıcak
     // eyer örtüsü (koyu kırmızı-kahve) ve dizgin
     ctx.fillStyle = o.saddle || '#5A2A22'; ctx.beginPath(); ctx.moveTo(-16, -84 + bob); ctx.lineTo(22, -86 + bob); ctx.lineTo(18, -62 + bob); ctx.lineTo(-14, -62 + bob); ctx.closePath(); ctx.fill();
     leg(legs[0][0], legs[0][1], false); leg(legs[2][0], legs[2][1], false);
     ctx.restore();
     // eyerin üst noktası ve ağız (dünya koordinatı)
-    return { seat: [x + dir * 2 * s, y + (-86 + bob) * s], mouth: [x + dir * 86 * s, y + (-100 + bob) * s] };
+    return { seat: [x + dir * 2 * s, y + (-86 + bob) * s], mouth: [x + dir * 96 * s, y + (-98 + bob) * s] };
   }
   // atlı: oturan figür (kalça bükük, diz aşağı), eller dizginde (kol aşağı-öne bükük; öne düz uzanmaz)
   function rider(ctx, hr, s, dir, lk, o = {}) {
@@ -214,8 +214,8 @@ window.s1ortak = (() => {
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, lampX + 60, lampY - 40, 760, 'rgba(255,214,150,.5)'); ctx.restore();
     // koparma: yakın el ekmekte → küçük parçayla göğüs önüne (ağız hizasının altında); öteki el pelerinin içinde (kucakta)
     const br = ramp(t, tY - .3, tY + .5, E.io2), lift = ramp(t, tY + .5, tY + 1.4, E.io2) * (1 - ramp(t, tY + 3.2, tY + 4.2, E.io2));
-    const DY = fl - 236, loaf = [935, DY - 34];
-    const hN = lerp2(lerp2([858, DY - 44], [loaf[0] - 16, loaf[1] - 6], br), [830, DY - 120], lift);
+    const DY = fl - 236, loaf = [880, DY - 34];
+    const hN = lerp2(lerp2([828, DY - 40], [loaf[0] - 20, loaf[1] - 4], br), [812, DY - 112], lift);
     let fRef = null;
     const R = O.desk(ctx, t, { write: 0, up: .7, lk: MAR.LK_MAR, hN, hF: [790, DY + 30], handN: 'fist', handF: 'fist', pen: false, scroll: false, ink: false,
       onDesk: (c) => {
@@ -225,7 +225,7 @@ window.s1ortak = (() => {
         if (br > .6) { c.fillStyle = '#E2C890'; c.beginPath(); c.ellipse(loaf[0] - 22, loaf[1] + 2, 6, 12, .2, 0, TAU); c.fill(); }
         // tas (su): pişmiş toprak, iç yüzü görünür (kâse okunur, kupa değil)
         c.fillStyle = '#8A5634'; c.beginPath(); c.ellipse(1110, DY - 22, 26, 9, 0, 0, TAU); c.fill(); c.fillStyle = '#5A3A24'; c.beginPath(); c.ellipse(1110, DY - 24, 20, 6, 0, 0, TAU); c.fill();
-        MAR.scrollOnDesk(c, 780, 880, DY - 2, 1);
+        MAR.scrollOnDesk(c, 990, 1060, DY - 2, 1);
       },
       // pelerin: gövdeyi ve omzu saran kalın yün (yakın koldan önce çizilir: el pelerinin içinden çıkar; uzak kol altında kalır)
       preArm: (G, J) => G.at([0, 0], J.T, () => {

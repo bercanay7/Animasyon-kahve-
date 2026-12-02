@@ -122,7 +122,7 @@
     ctx.fillStyle = '#5A4030'; ctx.fillRect(x0, y, x1 - x0, 22);
     ctx.fillStyle = '#4A3426'; for (const lx of [x0 + 16, x1 - 40]) ctx.fillRect(lx, y + 18, 24, o.leg ?? 90);
     ctx.fillStyle = '#B9A26C'; ctx.beginPath(); ctx.moveTo(x0 - 6, y + 2); ctx.lineTo(x1 + 6, y + 2); ctx.quadraticCurveTo(x1 + 10, y - 26, x1 - 10, y - 30); ctx.lineTo(x0 + 10, y - 30); ctx.quadraticCurveTo(x0 - 10, y - 26, x0 - 6, y + 2); ctx.fill();
-    ctx.fillStyle = '#D2BE90'; ctx.beginPath(); ctx.ellipse(x0 + (o.pillow ?? 90), y - 44, 92, 30, -.05, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(110,80,45,.6)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#D2BE90'; ctx.beginPath(); ctx.ellipse(x0 + (o.pillow ?? 90), y - (o.ph ?? 44), 92, o.pr ?? 30, -.05, 0, TAU); ctx.fill(); ctx.strokeStyle = 'rgba(110,80,45,.6)'; ctx.lineWidth = 3; ctx.stroke();
   };
   // ── Atina panosu (fresk): gök, Hymettos, Akropolis kayası ve Parthenon, önde stoa; yürüyen küçük figürler ──
   O.ATH = { x0: 70, y0: 50, x1: 1850, y1: 1000 };
