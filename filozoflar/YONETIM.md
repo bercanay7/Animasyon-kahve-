@@ -6,6 +6,15 @@
 - **Okuma:** bölümün okumasını video sohbeti önerir; kullanıcı isterse kendi cümlesiyle düzeltir. Kullanıcıyı beklemek için iş durmaz.
 - **Video sohbeti** (her bölüme bir tane): o videonun yönetmeni. `CLAUDE.md` iş akışını baştan sona yürütür; ayrıntıyı kullanıcıyla orada konuşur.
 
+## Kanalın hafızası (video sohbeti başta okur)
+Sohbetler birbirini hatırlamaz; kanalın hafızası depodadır. Yazılmayan ders kaybolur.
+- `CLAUDE.md` (her oturuma kendiliğinden yüklenir): birden çok videoda doğrulanmış kurallar.
+- `analiz/2026-11-22-genel-karsilastirma.md` ve `kanal/OLCUTLER_GECMIS.md`: yayın verisi, kanal medyanları.
+- `kanal/DERSLER.md`: video video dersler (Prometheus'tan Lale'ye).
+- Kullanılan motorun ve en yakın videoların `geriye_bakis.md`'si: vazo için `prometheus/`, `narkissos/`, `shorts-sart/`; `film.js` için `lale-cilginligi/`; en yeni hat ve Fable için `stanford/`, `cernobil/`, `frankenstein/`, `gilgamis/`.
+- Son ölçümler: `analiz/tahminler.md` ve `analiz/` altındaki en yeni 48. saat ve 7. gün notları.
+- Bölümün dersleri iş bitince `filozoflar/<bölüm>/geriye_bakis.md`'ye yazılır; merkez kanal geneline taşınacak olanı `kanal/DERSLER.md`'ye işler ve sonraki bölümün brifine ekler.
+
 ## Video sohbetinin sınırları
 - Kendi dalında çalışır (`filozof-<bölüm>`), `main`'e kendisi birleştirmez.
 - Yalnız kendi klasörüne yazar: `filozoflar/<bölüm>/`. Motor ve `film.js` gerekiyorsa klasörün içine kopyalanır (her videoda olduğu gibi).
