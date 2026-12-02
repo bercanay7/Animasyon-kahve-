@@ -362,13 +362,13 @@
     obj(1040, 690, tB, () => { S2E.cane(ctx, [-40, 50], [70, -300], 12);
       ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; for (const dx of [-10, 70]) { ctx.beginPath(); ctx.ellipse(dx, 52, 34, 8, 0, 0, TAU); ctx.fill(); ctx.stroke(); } });
     // mal: bağlı kese ve üç sikke (yassı, yan görünüş)
-    obj(1330, 650, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-30, -120], [-6, -96], [20, -126], [22, -88], [66, -40], [84, 26], [46, 62], [-44, 60], [-82, 20], [-64, -46], [-24, -88]], true, .8); ctx.fill(); ctx.stroke();
+    obj(1260, 650, tM, () => { ctx.scale(.8, .8); ctx.fillStyle = '#B0643A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); spline(ctx, [[-30, -120], [-6, -96], [20, -126], [22, -88], [66, -40], [84, 26], [46, 62], [-44, 60], [-82, 20], [-64, -46], [-24, -88]], true, .8); ctx.fill(); ctx.stroke();
       ctx.strokeStyle = 'rgba(14,9,7,.6)'; ctx.lineWidth = 2.4; for (const [a0, b0] of [[-40, -60], [0, -64], [36, -56]]) { ctx.beginPath(); ctx.moveTo(a0 * .4, -84); ctx.quadraticCurveTo(a0, b0 + 40, a0 * 1.2, 40); ctx.stroke(); }
       ctx.strokeStyle = SK.ink; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(-26, -84); ctx.quadraticCurveTo(0, -74, 30, -84); ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = SK.gold; for (const [dx, dy] of [[96, 50], [130, 56], [112, 40]]) { ctx.beginPath(); ctx.ellipse(dx, dy, 20, 6, 0, 0, TAU); ctx.fill(); ctx.lineWidth = 2; ctx.stroke(); } });
     // ün: defne tacı (açık çelenk, iki dal; yerde yatık, baş yok)
-    obj(1590, 600, tU, () => { ctx.strokeStyle = '#55603F'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 110, 40, 0, PI * .15, PI * .85, true); ctx.stroke();
+    obj(1580, 620, tU, () => { ctx.strokeStyle = '#55603F'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(0, 0, 110, 40, 0, PI * .15, PI * .85, true); ctx.stroke();
       ctx.fillStyle = '#7F8C63'; for (let k = 0; k < 16; k++) { const a = PI * .15 - (k / 15) * PI * 1.7 * .5 * 2 * .5 - k * .0; const aa = PI * .85 + (k / 15) * (PI * 1.3); const px = Math.cos(aa) * 110, py = Math.sin(aa) * 40;
         ctx.save(); ctx.translate(px, py); ctx.rotate(aa + PI / 2 + (k % 2 ? .5 : -.5)); ctx.beginPath(); ctx.ellipse(0, -14, 7, 16, 0, 0, TAU); ctx.fill(); ctx.strokeStyle = SK.ink; ctx.lineWidth = 1.6; ctx.stroke(); ctx.restore(); } });
     ctx.restore();

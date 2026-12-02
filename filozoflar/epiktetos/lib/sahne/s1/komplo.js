@@ -43,9 +43,9 @@
     const fN = S1.sitF(nx, FL, s, -1, LK_NERO, { torso: -.04, neck: .02 + .1 * look, head: .04 + .08 * look, shN: .35 + .35 * look, elN: 1.2 - .2 * look, handN: 'flat', mouthFlat: true }, { sty: STY_FR, seed: 51, extra: laurel, fx: 22 });
     S1.fig(ctx, fN);
     // ihbarcı ve Epaphroditos: kapıdan girer, 'getiren'de durur. Epaphroditos'un eli adamın dirseğinde
-    const go = ramp(t, tKy - .6, tG, E.lin), stn = ramp(t, tG - .45, tG + .1, E.io2), xm = lerp(330, 1080, go), xe = xm - 27 * s;
+    const go = ramp(t, tKy - .6, tG, E.lin), stn = ramp(t, tG - .45, tG + .1, E.io2), xm = lerp(330, 1080, go), xe = xm - 31 * s;
     if (t > tK + .2) {
-      frWalk(ctx, t, xe, s, 1, LK_EPA, { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .04, extra: null, ik: { hN: [xm - 3 * s, FL - 50 * s] }, p: { handN: 'flat', head: .05, shF: .1, elF: .4 } });
+      frWalk(ctx, t, xe, s, 1, LK_EPA, { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .04, extra: null, ik: { hN: [xm - 4 * s, FL - 63 * s] }, p: { handN: 'fist', head: .05, shF: .1, elF: .4 } });
       frWalk(ctx, t, xm, s * .98, 1, S1.frLK(1), { stand: Math.max(stn, go <= 0 ? 1 : 0), lean: .02, head: -.04, p: { shF: -.1, elF: .3 } });
     }
     S1.post(ctx, 1);
@@ -56,20 +56,31 @@
   //   C03@Seneca: ulak yola çıkar; uzakta yaşlı bir figür bir yazı masasında
   plan('P020', (ctx, st) => {
     const t = st.t, tO = PE('P020', 0), tS = PE('P020', 1), tB0 = Wd('C03', 'birer'), tB1 = Wd('C03', 'birer', 1), tEm = Wd('C03', 'emrini'), tGo = Wd('C03', 'gönderiyor');
-    S1.cam(ctx, lerp(960, 1020, E.sine(st.p)) + 80 * ramp(t, tS - .3, st.end, E.io2), 540, lerp(.9, .94, E.sine(st.p)));
+    // Fable D2: kapılar 'öldürülüyor', 'Nero', 'ölüm' sözcüklerine yayılır; 'Seneca'da kamera uzaktaki masaya kayar, yaşlı figür ≥ 250 px olur
+    const tN = Wd('C03', 'Nero'), tOl = Wd('C03', 'ölüm'), zs = ramp(t, tS - .15, tS + 1.1, E.io2);
+    const c0 = [lerp(960, 1010, E.sine(clamp((t - st.at) / (tS - st.at)))), 540, lerp(.9, .95, E.sine(clamp((t - st.at) / (tS - st.at))))];
+    const cc = camMix(c0, [2250, 690, 3.5], zs, E.lin);
+    S1.cam(ctx, cc[0], cc[1], cc[2]);
     ctx.fillStyle = FR.cream; ctx.fillRect(-4000, -4000, 12000, 12000);
     // uzak ova ve küçük ev (sağda): yaşlı figür yazı masasında
-    ctx.fillStyle = '#D8C29A'; ctx.beginPath(); ctx.moveTo(1300, 760); for (let x = 1300; x <= 2600; x += 40) ctx.lineTo(x, 700 - 30 * noise1(x * .004, 7)); ctx.lineTo(2600, 900); ctx.lineTo(1300, 900); ctx.closePath(); ctx.fill();
-    brushRect(ctx, 1760, 650, 170, 90, FR.creamD, 71, { strokes: false }); ctx.fillStyle = FR.redD; ctx.beginPath(); ctx.moveTo(1748, 652); ctx.lineTo(1845, 612); ctx.lineTo(1942, 652); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#6A4A2E'; ctx.fillRect(1700, 712, 46, 6); ctx.fillRect(1704, 718, 4, 22); ctx.fillRect(1738, 718, 4, 22); // yazı masası (küçük, tek figür; tepe ışığı yok)
-    S1.fig(ctx, S1.sitF(1676, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25, neck: .2, head: .25 + .03 * Math.sin(t * 2), shN: .9, elN: 1.3, handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20 }));
+    ctx.fillStyle = '#D8C29A'; ctx.beginPath(); ctx.moveTo(1300, 760); for (let x = 1300; x <= 3200; x += 40) ctx.lineTo(x, 700 - 30 * noise1(x * .004, 7)); ctx.lineTo(3200, 900); ctx.lineTo(1300, 900); ctx.closePath(); ctx.fill();
+    const DX = 550; // ev ve masa sağda: 'Seneca'daki yakın kadrajda ulak görünmez
+    brushRect(ctx, 1760 + DX, 650, 170, 90, FR.creamD, 71, { strokes: false }); ctx.fillStyle = FR.redD; ctx.beginPath(); ctx.moveTo(1748 + DX, 652); ctx.lineTo(1845 + DX, 612); ctx.lineTo(1942 + DX, 652); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#6A4A2E'; ctx.fillRect(1700 + DX, 712, 46, 6); ctx.fillRect(1704 + DX, 718, 4, 22); ctx.fillRect(1738 + DX, 718, 4, 22); // yazı masası (açık hava, tek figür; tepe ışığı yok)
+    ctx.fillStyle = FR.cream; ctx.fillRect(1712 + DX, 707, 22, 5); // masada açık tomar
+    const wr = ramp(t, tS + .3, tS + 1.2, E.io2); // yakın kadrajda yazar, sonra başını kaldırır
+    S1.fig(ctx, S1.sitF(1676 + DX, 740, 1.05, 1, S1.frLK(2, { beard: 'long' }), { torso: .25 - .1 * wr, neck: .2 - .12 * wr, head: .25 - .2 * wr + .03 * Math.sin(t * 2), shN: .9, elN: 1.3 + .06 * Math.sin(t * 7) * (1 - wr), handN: 'fist' }, { sty: STY_FR, seed: 77, fx: 20 }));
     // saray cephesi (solda): üç kapı
     frescoWall(ctx, 'S1DIS', { x0: -400, x1: 1320, top: 160, dado: 800, base: 900, phase: 0, mod: [['ochre', 320], ['red', 250], ['ochre', 320], ['red', 250]] }); mosaicFloor(ctx, 900, 1400, 23);
     brushLine(ctx, [1318, 100], [1318, 900], FR.blackL, 5, 9);
-    const cl = [tB0, tB1, tO].map(a => 1 - ramp(t, a - .05, a + .35, E.in2));
+    const TD = [tO, tN, tOl], cl = TD.map(a => 1 - ramp(t, a - .05, a + .35, E.in2));
     [200, 650, 1100].forEach((cx, i) => { brushRect(ctx, cx - 110, 434, 220, 470, FR.ochreD, 100 + i, { strokes: false }); ctx.fillStyle = '#2E2219'; ctx.fillRect(cx - 90, 450, 180, 450);
       S1.doorLeaf(ctx, cx - 90, 450, 90, 450, cl[i], 1); S1.doorLeaf(ctx, cx + 90, 450, 90, 450, cl[i], -1);
-      if (cl[i] > 0 && cl[i] < 1) { const j = settle(t, [tB0, tB1, tO][i] + .3, 2, 4, 8); ctx.fillStyle = 'rgba(30,20,14,.15)'; ctx.fillRect(cx - 90, 450 + j, 180, 4); } });
+      if (cl[i] > 0 && cl[i] < 1) { const j = settle(t, TD[i] + .3, 2, 4, 8); ctx.fillStyle = 'rgba(30,20,14,.15)'; ctx.fillRect(cx - 90, 450 + j, 180, 4); }
+      // kapının üstündeki kandil: 'birer'/'birer#1'de (ilk ikisi) parlar, kapı kapanınca söner
+      const fl = [tB0, tB1, tB1 + .3][i], on = 1 - ramp(t, TD[i] + .2, TD[i] + .6, E.io2), fla = 1 + .8 * ramp(t, fl - .1, fl + .2) * (1 - ramp(t, fl + .4, fl + 1, E.io2));
+      ctx.fillStyle = FR.black; ctx.fillRect(cx - 14, 400, 28, 6); ctx.fillRect(cx - 3, 406, 6, 22);
+      if (on > 0) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow(ctx, cx, 388, 70 * fla, `rgba(255,180,90,${(.35 * on).toFixed(3)})`); ctx.restore(); ctx.fillStyle = `rgba(246,198,110,${on.toFixed(3)})`; ctx.beginPath(); ctx.ellipse(cx + 6, 392 - 4 * fla, 4, 9 * Math.min(fla, 1.4), 0, 0, TAU); ctx.fill(); } });
     // ulak (sağda bekler) ve görevli (tomarla gelir); 'gönderiyor'da tomar el değiştirir; 'Seneca'da ulak yola çıkar
     const s = 3.8, give = ramp(t, tGo - .2, tGo + .5, E.io2) * (1 - ramp(t, tGo + .7, tGo + 1.4, E.io2)), hand = t > tGo + .3;
     const go = ramp(t, tEm - .5, tGo - .3, E.lin), xo = lerp(1000, 1270, go);
@@ -130,13 +141,15 @@
   //   (ara) C06@Epaphroditos: soldan yürür · C06@soruyor: eğilir · (ara) C06@diyor: adam konuşur · C06@efendine: adam başını çevirir, sırtını döner
   plan('P023', (ctx, st) => {
     const t = st.t, tS = PE('P023', 0), tE = PE('P023', 1), tEp = Wd('C06', 'Epaphroditos'), tD = Wd('C06', 'diyor');
-    S1.cam(ctx, lerp(980, 1010, E.sine(st.p)), 540, lerp(.95, 1.0, E.sine(st.p)));
+    // Fable D2: ölçek orta ölçeğe yaklaşır: giriş genişte, 'yaklaşıp'tan sonra kamera ikiliye yaklaşır (figürler kadrajın ~yarısı)
+    const tY = Wd('C06', 'yaklaşıp'), zin = ramp(t, tY - .2, tY + 1.6, E.io2);
+    S1.cam(ctx, lerp(lerp(940, 980, E.sine(st.p)), 1150, zin), lerp(540, 600, zin), lerp(1.0, 1.42, zin) + .04 * E.sine(st.p));
     S1.fresco(ctx, 'S1REVAK', { top: 150, dado: 800, base: 900, phase: 80, mod: [['ochre', 460], ['vista', 140], ['red', 460], ['vista', 140]] });
-    const s = 4.4;
+    const s = 4.6;
     // adam: sağda, sola bakar; 'efendine'de başını çevirir ve sırtını döner (profil dönüşü)
     const tk = S1.turnK(t, tE - .05, .35), xm = 1300;
     ctx.save(); S1.flipAt(ctx, xm, tk);
-    S1.fig(ctx, frF(xm, FL, s, -1, 5, { neck: tk < 0 ? .04 : 0, head: tk < 0 ? -.06 : 0, mouthOpen: S1.talk(t, tD, tE + .6) * .6, shN: .05, elN: .4, shF: .05, elF: .3 }));
+    S1.fig(ctx, frF(xm, FL, s, -1, 5, { lk: undefined, neck: tk < 0 ? .04 : 0, head: tk < 0 ? -.06 : 0, mouthOpen: S1.talk(t, tD, tE + .6) * .6, shN: .05, elN: .4, shF: .05, elF: .3 }, { lk: { himCol: '#E7DCC3', robeCol: '#CDBF9F', beard: 'short' } })); // 'birine': açık renk toga (senatörlerin sınıfı)
     ctx.restore();
     // Epaphroditos: 'Epaphroditos'ta soldan girer, 'yaklaşıp'ta durur, 'soruyor'da eğilir (baş ve gövde; diz değil)
     const go = ramp(t, tEp - .6, Wd('C06', 'yaklaşıp') + .6, E.lin), xe = lerp(300, 1000, go), lean = ramp(t, tS - .2, tS + .5, E.io2) * (1 - .6 * ramp(t, tE, tE + 1, E.io2));
@@ -149,12 +162,21 @@
 
   // P024 · yakın · C07 · Epaphroditos'un siluet profili donakalır
   //   (ara) C07@diyor: donar (kıpırtı durur, göz açılır) · (ara) C07@güçlü: tomarlı el aşağı iner · C07@efendin (2. geçiş): halka parlar, sonra söner
+  // Fable D2: iki eylem ve yavaş yaklaşma. C07@efendine: tomarlı el aşağı iner · C07@senin: arkadaki panoda defne taçlı, tahtta oturan bir gölge belirir (Nero'yu göstermeden "efendi")
+  //   C07@efendin#1: halka parlar, sonra söner. (ara) C07@diyor: donar.
   plan('P024', (ctx, st) => {
-    const t = st.t, tD = Wd('C07', 'diyor'), tG = Wd('C07', 'güçlü'), tEf = Wd('C07', 'efendin', 1);
-    S1.cam(ctx, lerp(900, 940, E.sine(st.p)), lerp(700, 680, E.sine(st.p)), lerp(1.0, 1.08, E.sine(st.p)));
+    const t = st.t, tE0 = Wd('C07', 'efendine'), tD = Wd('C07', 'diyor'), tSe = Wd('C07', 'senin'), tEf = Wd('C07', 'efendin', 1);
+    S1.cam(ctx, lerp(880, 930, E.sine(st.p)), lerp(720, 640, E.sine(st.p)), lerp(.95, 1.22, E.sine(st.p)));
     S1.fresco(ctx, 'S1P8', { top: 120, dado: 1300, base: 1400, phase: -120, mod: [['red', 900], ['vista', 220], ['ochre', 600]] });
-    const fr = ramp(t, tD - .05, tD + .25, E.out3), dn = ramp(t, tG - .1, tG + .9, E.io2);
-    const f = epa(900, 1720, 12, 1, { eyeWide: .35 * fr, head: -.02 * fr, shN: .55 - .25 * dn, elN: 1.75 - .6 * dn }, { idle: .5 * (1 - fr) + .04 });
+    // gölge: solda kırmızı panoda, tahtta oturan defne taçlı siluet (düz koyu, yarı saydam); sözcükte belirir, büyüyerek yaklaşır
+    const sh = ramp(t, tSe - .15, tSe + .8, E.io2);
+    if (sh > 0) { const k = lerp(.92, 1, sh);
+      ctx.save(); ctx.translate(380, 1300); ctx.scale(k, k); ctx.translate(-380, -1300);
+      throne(ctx, 380 + 2 * 9, 1300, 9, 1);
+      shadedFigure(ctx, S1.sitF(380, 1300, 9, 1, LK_NERO, { torso: -.04, neck: .04, head: .02, shN: .35, elN: 1.0, mouthFlat: true }, { sty: STY_FR, seed: 51, extra: laurel, fx: 22, still: true }), { tint: 'rgba(60,18,12,1)', a: .38 * sh, ly: 's1g1' });
+      ctx.restore(); }
+    const fr = ramp(t, tD - .05, tD + .25, E.out3), dn = ramp(t, tE0 - .1, tE0 + .9, E.io2);
+    const f = epa(900, 1720, 12, 1, { eyeWide: .35 * fr, head: -.02 * fr + .05 * sh, neck: .03 * sh, shN: .55 - .3 * dn, elN: 1.75 - .8 * dn }, { idle: .5 * (1 - fr) + .04 });
     S1.fig(ctx, f);
     S1.ring(ctx, f, ramp(t, tEf - .1, tEf + .35, E.out2) * (1 - ramp(t, tEf + .7, tEf + 1.6, E.io2)));
     S1.post(ctx, 1);

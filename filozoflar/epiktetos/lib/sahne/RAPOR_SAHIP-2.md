@@ -114,3 +114,25 @@ Taranıp temiz bulunanlar:
 - `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s2/s2oz/genel.jpg`
 
 Denetim kareleri: `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s2/k/` ve `/tmp/claude-0/-home-user-Animasyon-kahve-/ad71ff4b-0495-52d0-975a-b5eb19af7b27/scratchpad/s2/zam/`.
+
+## Fable düzeltmeleri (2. tur; `fable/izleyici_sentezi.md`, `fable/mercek_hassasiyet.md`)
+| Bulgu | Plan | Düzeltme |
+|---|---|---|
+| Asker Epaphroditos'un elini tutuyor, "el ele yürüyüş" okunuyor (mercek [4]) | P040 | Askerler arası 190 px. Askerlerin kolları kendi yanında (`shN/shF ≈ 0`). Epaphroditos'un elleri önde, bel altında; kimse tutmuyor. Mızrak ya da kalkan eklenmedi (şiddet yok). |
+| Kundak "somun/ekmek" okunuyor, kadın kalça hizasında tek elle taşıyor; etekten çıplak bacak kıvrımı görünüyor (mercek [5]) | P051 | Yeni `baby()`: bantlı kundak, ince saçlı baş, kapalı göz, burun ve ağız çizgisi, kundaktan çıkan küçük el (×1,4). Kadın iki kolla göğüs hizasında taşıyor. Epiktetos alınca bebeğin başı omzuna doğru. Kısa ve alçak adım (stride 20): diz eteğin içinde. Hale ve disk motifi yok. |
+| 5:52–5:58 boş çerçeve; Sokrates 6:00'da geliyor | P053 | Friz `anıyor`da başlıyor, dört aşamada doluyor (her biri sözcükte, soldan sağa fırça kenarıyla): (1) @anıyor kel, basık burunlu düz siluet; (2) @beş iç çizgiler, soluk; (3) @yazmamış yanında boş açık rulo; (4) @Sokrates tam renk. Kamera duvara `anıyor`da kayıyor. |
+| İki soyut nesne art arda (P052 tam ekran sayfa, P053 friz) | P052 | P051'in odası yakın planda sürüyor (`S2E.ev51`). Şerhin kodeksi sol üstte köşe panosu olarak @dört'te açılıyor, @yorumcudan'da sayfa çevriliyor. Ölçek artık "yakın + pano" (P051 orta → P052 yakın → P053 orta). |
+| El kitabında nesneler küçük | P046, P047 | P046: kamera 1,18→1,30 (rulo kareyi dolduruyor). P047: nesneler ×1,5. "Beden" artık Epiktetos'un değneği + sandalet (filmin motifi). Değnek, kese ve defne tacı her biri kendi sözcüğünde (@bedenimiz / @malımız / @ünümüz) 1,6 sn'de karenin dışına çıkıyor. Düşünen figürün yüzünün önünde üç kısa fırça işareti @düşündüğümüz / @istediğimiz / @kaçındığımız'da sırayla yanıyor (başın arkasında değil). |
+| (ek, mercek [7]) Oturan Epiktetos'ta arkadaki açık renkli bacak görünüyor | P038, P043, P050, P053 (`S2E.oldSeat`) | Uzak ayak yakın ayakla aynı yere (`feet [26, 26]`). Bacak büyük ölçüde gizlendi; diz altında küçük bir çıkıntı kalıyor (açık). P041 ve P051 de aynı oturuşu kullanıyor. |
+
+Düzeltmelerden sonraki tam boy kontrol P040, P046, P047, P050, P051, P052 ve P053'te yapıldı. Yeni simge bulunmadı:
+- Haç, selam, kalkık yumruk yok.
+- Hale yok: P052'de pano başın uzağında; P047'deki işaretler yüzün önünde.
+- Kan yok, ikona okuması yok.
+
+Kare süresi en çok 0,74 sn (P052, iki katman).
+
+**Açık:**
+- P053'ün siluet aşamasında khitonun bazı parçaları renkli kalıyor; tam düz siluet istenirse motor işi.
+- P051'de kadının eteğinin arka kenarında ince bir çizgi var.
+- P052'deki pano duvarda asılı bir levha gibi de okunabilir.
