@@ -39,6 +39,12 @@ Sahnedeki her şey zamanın saf fonksiyonu: `Date.now`, seed'siz `Math.random`, 
 3. **Ses-hareket hizası:** efekt vuruşu ile görsel vuruş aynı karede mi.
 4. **Güvenli alan:** önemli öğe kare kenarlarından en az %5 (action-safe %90); altyazı title-safe %80 içinde.
 5. Ses -14 LUFS, Türkçe karakter test cümlesi, ilk/orta/son karelere gözle bakış.
+6. **Ölçüm teslim dosyasında yapılır, miks dosyasında değil** (2 Aralık; make-the-film, Apache-2.0, kendi cümlemizle). AAC kodlaması tepeyi yükseltebilir: İkaros'ta `mix.wav` −1,5 dBTP, `ikaros.mp4` −1,3 dBTP. Teslim edilen her kopyada (YouTube, telefon, parçalar):
+   - çözülme denetimi, temizse sessiz: `ffmpeg -v error -xerror -i film.mp4 -map 0:v:0 -map 0:a:0 -f null -`
+   - ses: `ffmpeg -hide_banner -nostats -i film.mp4 -map 0:a:0 -af ebur128=peak=true -f null -` (≤ −1 dBTP)
+   - süre ve akışlar: `ffprobe -v error -show_streams -show_format film.mp4`
+   - gözle: teslim dosyasından çözülen karelerde, 7. maddedeki yerler.
+7. **Filmin kırıldığı yerler:** ilk kare, son kare, her kesmenin iki yanı (çıkan ve giren kare yan yana), en hızlı hareket tam boyda, küçük yazı. Her rahatsız eden yer için "izleyici burada neyi kaçırır ya da yanlış okur?" yazılır; nedeni değiştirilir, aynı yere yeniden bakılır.
 Kaynak fikirler: HyperFrames (Apache-2.0), claude-code-video-toolkit (MIT) — kendi cümlelerimizle.
 
 ## Not: bu repodaki iki render hattı

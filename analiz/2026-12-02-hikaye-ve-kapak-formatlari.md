@@ -80,3 +80,32 @@ Araç işaret koyar, karar vermez: ayrışmak tıklanmayı garanti etmez (en tem
 
 ## Sınanacak tahminler
 `analiz/tahminler.md` → "Kapak biçimi: kanıt nesnesi mi, eylem mi?" (K1–K3). İç gözlem (iki video: eylem ya da bedel söyleyen yazı kazandı) ile dış iddia (kanıt görünümü ve yetki işareti kazandırır) Çernobil, Stanford ve Frankenstein'ın kapak testlerinde karşı karşıya geliyor. Kapaklara dokunulmadı; test zaten kurulu.
+
+## Üçüncü mesaj (2 Aralık akşamı)
+Kullanıcı üç şey daha getirdi: kapak listesinin 35–52. biçimleri, make-the-film becerisi ve @sarpstar'ın yapay zekâ niş grafiği.
+
+### Kapak biçimleri 35–48
+Listenin üçüncü bölümü ("nereye bakacaklarını söyle: ok, harita, odak nesnesi") kanala en uygun bölüm; tarih videoları için yazılmış. Yedi biçim menüye girdi (`kanal/KAPAK_DERSLERI.md`, "35–48 numaralı biçimlerden"): el yazmasında küçük kırmızı ok, spot ışığında nesne, kesit + tek kelime, harita + tek ok, kalabalıkta tek kişi, o zaman ve şimdi, şüpheli gündelik nesne. Son ikisi ve spot ışığındaki nesne zaten kapaklarımızda var (Çernobil A, Stanford B); artık adları var. Harita biçimine bir hassasiyet notu eklendi: Türkiye haritası doğru sınırlarla çizilir. Sunucu, panel ve çıkartma biçimleri alınmadı.
+
+### make-the-film (JamesDimachkie, Apache-2.0)
+57 satırlık bir yöntem belgesi; kod yok. Kurulmadı: talimatları genel ("filmin ne olacağına sen karar ver") ve kanalın kurallarıyla çakışır. `npx skills add` de doğrulanmamış uzak kod çalıştırır. Depo yalnız okundu. Hattımızda eksik olan iki denetim `render` becerisine alındı:
+- **Ölçüm teslim dosyasında yapılır.** AAC kodlaması tepeyi yükseltebiliyor; bizim verimizde de görülmüş: İkaros'ta `mix.wav` −1,5 dBTP, `ikaros.mp4` −1,3 dBTP. Teslim edilen her kopyada çözülme denetimi (`-xerror`) ve gerçek tepe ölçümü yapılır.
+- **Filmin kırıldığı yerler:** ilk ve son kare, her kesmenin iki yanı, en hızlı hareket tam boyda, küçük yazı.
+Kayıt: `araclar/ADAYLAR.md`, 2 Aralık.
+
+### @sarpstar'ın grafiği: "yapay zekâyla açacağın YouTube kanalı tutar mı?"
+**Ne ölçüyor:** 50 niş; her nokta son 6 ayda yayımlanmış, yapay zekâyla üretilmiş tek bir video (nişin ortalaması değil). Dikey eksen o videonun izlenmesi, yatay eksen vidIQ'nun **İngilizce** arama terimi için rekabet skoru. Küçük kanallar; nişleri yazar seçmiş.
+
+**Bizi ilgilendiren:** "mitoloji", "felsefe", "stoacılık" ve "kitap özeti" sağ altta: rakip çok, izleyen az. Kanalın dört oynatma listesinden ikisi bu bölgede.
+
+**Sınırı:** nokta başına tek video bir anekdottur; rekabet İngilizce arama için ölçülmüş; bizim kanal yalnız yapay zekâ ile üretilmiş bir kanal değil (çizim kendi motorlarımızla, anlatı kaynakla). Mit serisi kararını tek başına değiştirmez; karar 13 Aralık'ta şerit sonucuyla verilecek.
+
+**Türkçe sınama (rakip akış aracı, "medusa hikayesi" araması, ilk 8):** grafiğin söylediği Türkçede de görülüyor.
+- Yapay zekâ üretimi görünen gerçekçi Medusa yüzlü dört kapak 1,4 B ile 7,5 B arasında izlenmiş.
+- En çok izlenen (809 B) bir insan yüzlü kanalın "Medusa'nın yanlış bilinen gerçek hikâyesi" videosu. Bu, bizim Medusa için düşündüğümüz açı (`kanal/BAKIS.md` tablosu: "cezalandırılan kadın"). **Türkçede bu açı alınmış ve en çok izleneni o.**
+- Mitoloji kapakları turuncu ve sepya tonda. Narkissos kapağımız (vazo üslubu, turuncu) bu aramada renk olarak ayrışmıyor (en yakın rakibe 24 birim).
+
+**Sonuç ve öneri (karar kullanıcının okumasıyla verilir):**
+1. Medusa'da "aslında kurbandı" tek başına yeni bir göz değil. Okuyucu bundan ayrışmalı: Cixous'nun "Medusa'nın Gülüşü" (korkulan yüzün gülmesi) ya da **bir nesnenin yolculuğu**: kesik başın Perseus'tan Athena'nın kalkanına, oradan Yerebatan Sarnıcı'ndaki iki sütun kaidesine uzanan yolculuğu. Bu, kullanıcının öne aldığı üç bakıştan biri ve İstanbul bağı veriyor. Yerebatan'daki başların kökeni kaynakla doğrulanır.
+2. Mit kapakları "yapay zekâ mitolojisi" gibi görünmemeli: gerçekçi parlak yüz ve turuncu-sepya, aramada kalabalığın rengi. Kodla çizilmiş üslup ayrışma unsurudur ve kapakta görünür. Medusa için soğuk taş paleti (bakış taşa çevirir) rakip akış testiyle denenir.
+3. Rakip akış testi, mit serisinde her bölümün kapak taslağında çalıştırılır.
