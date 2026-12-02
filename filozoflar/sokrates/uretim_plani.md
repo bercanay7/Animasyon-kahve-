@@ -1,6 +1,6 @@
 # Sokrates: üretim planı (Filozofların bedeli, 1. bölüm)
 
-Yayın: 26 Aralık 2026 Cuma, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrates`.
+Yayın: 26 Aralık 2026 Cumartesi, 18:00. K4 en geç 22 Aralık. Dal: `filozof-sokrates`.
 Önceki video: Stanford (18 Aralık; Kişōtenketsu, başlık "Stanford: Gardiyan Olsan Zalim Olur muydun?").
 
 ## 1. Kullanıcının okuması (3 Aralık, kendi cümleleriyle)
@@ -178,7 +178,7 @@ Cümle numaraları taslaktır (senaryoda kesinleşir; ~120 cümle, ~13–15 dk).
 David'in tablosu gerçek görsel arası olarak kalır (okuyucu sahnesi ve kapak B; 1787, Met, kamu malı). İlk kare testi: kâse (kapak A'nın nesnesi) ilk karede.
 
 ## 7. Bitiş ekranı
-Sıradaki bölüm Diyojen (30 Aralık); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi. Anlatımda Diyojen'in adı son 20 saniyede geçer.
+Sıradaki bölüm **Epiktetos** (30 Aralık; 3 Aralık düzeltmesi, Diyojen yedeğe indi); ikinci öğe Sisifos (Camus köprüsü) ya da seri listesi. Anlatımda "ekranda" F18'de (12:08); teslim kopyası 747,4 sn'de bitirilir ki kelime son 20 saniyenin içinde kalsın (`yayin.md`).
 
 ## Bilerek sapmalar
 - **Mahkeme girişi 1:57** (merkezin hedefi ~1:45; kural değil). Emrullah saniyede ~1,9 kelime okudu. B05 (Delfi) kredisiz çıkarıldı (merkezin kararı; C11 kendi başına duruyor). B07 (Platon şiirlerini yakar) ve B08–B09 (Otuzlar) kaldı: doruğun tohumu ve D19'un karşı ağırlığı. Hikâye 0:41'de başlıyor (kural ~0:45 tuttu); B bölümü olaylardan oluşuyor. 48. saatte 0:41–1:57 aralığının eğimine bakılır (SK1). Kurye'nin "ben"i iki kez (kanca, bedel anı).

@@ -24,7 +24,7 @@ Project Gutenberg (Jowett) 3 Aralık'ta bakımdaydı (503); Fowler kullanıldı.
 | A01 | Kaçabilirdi; para ve gidecek yer hazırdı | DOĞRU | KR 45a-c (Simmias'ın parası, Tesalya'daki dostlar) |
 | A02 | Hiç kitap yazmadı | KISMEN | Genel kabul; DL II'de Sokrates'e eser sayılmaz. "Kitap" bilerek: hücrede şiir yazdı (PH 60d, 61b) |
 | A03/F03 | "Platon hastaydı sanırım" | DOĞRU | PH 59b "But Plato, I think, was ill." |
-| A04/F13 | Tablonun ayak ucundaki yaşlı adam Platon | KISMEN | WD ("An elderly man, Plato, sits at the end of the bed"); karede bakıldı. Met kataloğu okunamadı: **K4'ten önce Met'le doğrulanacak** |
+| A04/F13 | Tablonun ayak ucundaki yaşlı adam Platon | KISMEN (yeterli) | WD ("An elderly man, Plato, sits at the end of the bed"); karede bakıldı. **K4 (4 Aralık):** Met (429), Smarthistory (403), Khan Academy (bot sayfası) yine okunamadı. Almanca Wikipedia "Der Tod des Sokrates" aynı tanımı L. de Nanteuil, *Jacques-Louis David* (Abrams) monografisine dayandırıyor ("auf dem Gemälde ist er aber der alte Mann, der am Fußende des Bettes sitzt"; Adry'ye danışma da orada). Anlatım "genellikle Platon olarak tanımlanır" diyor; kapak B bu yaygın tanıma dayanıyor. Met kaydı yayından sonra okunabilirse eklenir |
 | A06 | MÖ 399 | KISMEN | DL II.44 (Laches arkonluğu); genel kabul. DL metninde ayrıca bakılmadı |
 | B01 | Yalınayak | DOĞRU | PHR 229a ("you are so always") |
 | B02 | Devlet adamına ve şairlere sorar | DOĞRU | AP 21c, 22b |
