@@ -10,8 +10,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/sokrates-hikayesi.mp4` | **YouTube'a yüklenecek dosya.** 1920×1080, 30 fps, H.264, AAC 256k, Türkçe ses etiketi, BT.709. Süre 12:27,4: render 12:34,8'di, kuyruk 7,4 sn kısaltıldı (aşağıda "Bitiş ekranı") |
-| `teslim/sokrates-telefon.mp4` | Telefonda izlemek için küçük kopya (H.265). Müziği telefon hoparlöründe bir kez dinle |
+| `teslim/sokrates-hikayesi.mp4` | **YouTube'a yüklenecek dosya** (12:27,4, 380 MB). 1920×1080, 30 fps, H.264 iki geçiş 3,8 Mbps, AAC 256k, Türkçe ses etiketi, BT.709; −14,9 LUFS, tepe −1,5 dBTP. Render 12:34,8'di; kuyruk 7,4 sn kısaltıldı (aşağıda "Bitiş ekranı"). Teslim kodlamasında gölge eğrisi var (Fable izleyici okuması: karanlık geniş planlar seçilmiyordu) |
+| `teslim/sokrates-telefon.mp4` | Telefonda izlemek için küçük kopya (55 MB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "KAÇABİLİRDİ. KAÇMADI." (vurgu "KAÇMADI.", kâsenin turuncusu #E07E40: görüntüdeki tek sıcak nesne). Filmin P070 karesi (kâse yakın planı), aynalı: yazı sol üstte, Sokrates sağda, yüzü yazıya dönük. Vaat filmde: kâse 0:00'da ilk karede, "Kaçabilirdi. Kaçmadı." A01'de 0:01–0:06 |
 | `kapak/B.jpg` | Kapak B, "BU ADAM ORADA YOKTU" (vurgu "YOKTU", kırmızı #D2352B) ve ayak ucundaki Platon'a giden küçük kırmızı ok. David, *Sokrates'in Ölümü* (1787, Met 31.45, kamu malı). Vaat filmde: A02 0:07–0:14 ("o gün orada değildi… yatağın ucunda oturuyor"), F13 11:17–11:27 |
 | `sokrates.tr.srt` | Türkçe altyazı (200 satır; çıkarılan B05 yok) |
