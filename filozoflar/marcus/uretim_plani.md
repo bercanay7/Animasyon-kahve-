@@ -5,27 +5,27 @@ Yayın: **22 Aralık 2026 salı, 18:00**; K4 en geç 20 Aralık. Dal: `filozof-m
 Kaynak metinler: `kaynak/metin/` (Yunanca *Kendime Düşünceler*, Leopold 1908; Long 1862 çevirisi, çevirmen ö. 1879; HA Latince özgün). **Çeviri kuralı (merkez, 3 Aralık):** Magie (ö. 1960) Türkiye'de 2030'a kadar korunuyor, Cary'nin ölüm yılı belirsiz: ikisi depodan çıkarıldı, yalnız yer bulmak için kullanıldı. Dio ve HA alıntıları K2'de Yunanca/Latince özgünden kendi Türkçemizle (Dio Yunancası: Boissevain ya da Loeb'un Yunanca sayfaları, archive.org).
 
 ## 1. Okuma (başkanın önerisi; kullanıcı henüz yazmadı)
-YONETIM gereği beklenmeden ilerlendi. Kullanıcıya iki seçenekli soru açık (§1.3). Cevap gelirse okuma, başlık ve iskelet ona göre düzeltilir.
+YONETIM gereği beklenmeden ilerlendi. Kullanıcıya iki seçenekli soru açık (§1.3).
+
+### 1.0 Merkezin K1 notu (2 Aralık): şartlı geri; işlendi
+İlk okuma (göz oğul Commodus, "altından pasa") Seneca bölümünün açısıyla çakışıyordu (göz Paulina, kapak "ZORBAYI O YETİŞTİRDİ", Neron öğrenci): dört gün arayla "filozof kötü bir varis yetiştirdi" ikinci kez sorulurdu. Merkez iki açı bıraktı: (a) defter, (b) okunmayan mektuplar. **Başkanın seçimi: (a) defter; (b) onun içinde bedel sahnesi olarak.** Gerekçe: iki açı birbirini aynalıyor (aşağıda); defter kanalın üç bakışından biri (bir nesnenin yolculuğu), Sokrates'le seri aynası kuruyor ve "Kendime Düşünceler" arama kapısını taşıyor. Commodus göz ve kapak değil; filmin sonunda bedelin son faturası (iki-üç cümle). İlk okumanın kaynak çalışması (§1.2'nin eski hâli) git geçmişinde; Dio'nun pas cümlesi ve defne yaprakları sahnesi son faturada kısaltılmış olarak kalabilir.
 
 ### 1.1 Önerilen okuma (3–5 cümle)
-> Bu hikâyede imparatora değil, çadırın kapısındaki oğluna, Commodus'a bakıyorum. Platon'un "filozoflar kral olsun" rüyası tarihte bir kez gerçek oldu: tahtta bir filozof oturdu, her gece kendine "imparatorlaşma" diye yazdı, oğluna en iyi hocaları tuttu. Bedel, istediği hayatın yerine geçen on dört yıllık savaş ve veba; son fatura ise ondan sonra geldi: tahtı bıraktığı oğul, babasının defterinde yazan her şeyin tersini yaptı. Beni rahatsız eden şu: kendine yazdığın en doğru söz, yanındaki tek kişiye geçmeyebilir. Marcus'un kendi ilkesi bunu zaten söylüyordu: istediğin insanları yaratamazsın.
+> Bu hikâyede imparatora değil, onun defterine ve o defteri bugün okuyan bize bakıyorum. Roma'nın en güçlü adamı her gece Tuna kıyısındaki çadırında kimse okumasın diye kendine yazdı; 1.800 yıldır herkes okuyor. Aynı adam, kendisine ihanet eden generalin yakalanan mektuplarını okumadan yaktırdı, kimin ihanet ettiğini öğrenip nefret etmek zorunda kalmamak için. Bedel orada: affetmeyi en büyük ödül sayan adamdan, generalin öldürülmesiyle o ödül de alındı. Beni rahatsız eden şu: o başkalarının gizli mektuplarını okumayı reddetti, biz onun gizli defterini kişisel gelişim kitabı gibi okuyoruz.
 
 ### 1.2 Başkanın sınaması (kaynakla)
-- **Göz Commodus'ta: tutuyor, kaynakta sahnesi var.** 178–180'de Tuna cephesinde babasının yanında (HA *Marcus* 27.9–28.2; Long girişi 275: "Oğlu Commodus yanındaydı"). Ölüm döşeğinde babası ondan savaşı bitirmesini ister, oğul "önce sağlık" der (HA 28.1–2; geç ve güvenilmez kaynak, bir kez işaretlenir). Babası öldükten sonra barışı hemen yapar ve Roma'ya döner: "her türlü zahmetten nefret ediyor, şehrin rahatını istiyordu" (Dio 73.2.2). **Bakış ilkesi 2 (kötüyü anlamak aklamak değildir):** on dört yıl süren savaşı "filozof" sürdürdü, "canavar" aylar içinde bitirdi. Dio bunu korkaklık sayar; anlatım hüküm vermez.
-- **Okuyucu: Cassius Dio, sahneyle.** Marcus'un çağdaşı, Commodus'un senatörü. Hem "baştan sona aynı kaldı, hiç değişmedi" (72.34.5) hem "altından bir krallıktan demir ve pas krallığına" (72.36.4) cümlelerini o yazdı. Okuyucu sahnesi kendi ağzından: arenada Commodus devekuşunun kesik başını ve kılıcını senatörlere doğru sallar; Dio gülmemek (gülen öldürülürdü) için tacından defne yaprağı koparıp çiğner ve yanındakilere de çiğnetir (73.21.1–2). Bilge imparatorun mirası, gülmemek için yaprak çiğneyen bir tarihçi.
-- **"Oğluna en iyi hocaları tuttu" kaynakta:** I.17: tanrılara "çocuklarım için iyi hocalar bulabildiğim için" teşekkür eder; aynı satırda "çocuklarım ne aptal ne sakat doğdu". Dio 72.36.4: "oğlunu mümkün olan en iyi şekilde yetiştirip eğittikten sonra ondan büyük hayal kırıklığına uğradı."
-- **"İstediğin insanları yaratamazsın" Marcus'un kendi ilkesi:** Dio 72.34.4 ("istenen insanları yaratmak imkânsızdır; olanları, her biri hangi işe yarıyorsa ona kullanmak gerekir") ve *Kendime Düşünceler* IX.42 ("Utanmaz insanların dünyada olmaması mümkün mü? Değil. İmkânsızı isteme."). Okumanın rahatsız eden cümlesi Marcus'un kendi defterinde; kurye onu oğluna çevirir. Bu bir okumadır, "bir okumaya göre" diye işaretlenir.
-- **Merak sorusunun cevabı olay:** "Oğluna neyi öğretemedi?" → VI.30, "Sezarlaşmamaya dikkat et, o boyaya boyanma." Oğul kendine Herkül adını verdi, Roma'yı "kendi kolonisi" ilan etti, altın heykelini diktirdi (Dio 73.15.2–3). Defterin ilk öğüdünün tersi, olay olarak.
-- **Platon köprüsü (seri labirenti):** HA 27.7: Marcus'un dilinden düşmeyen söz Platon'un "filozoflar kral ya da krallar filozof olursa devletler gelişir" sözüydü. HA aynı paragrafta (27.5) Commodus'u ortak imparator yaptığını yazar. Bölüm 1'de Platon hocasını yazıya geçiren öğrenciydi; burada onun rüyası tahta çıkıyor. HA güvenilmez: "geç bir kaynağa göre" (bölümün tek çekincesi buraya ya da ölüm döşeğine konur, ikisine değil; K2'de karar).
-- **Seri dikişi (kaynakta):** I.7: Rusticus ona Epiktetos'un ders notlarını verdi. XI.34: Marcus defterine Epiktetos'tan kopyalar: "Çocuğunu öperken içinden 'yarın belki öleceksin' de." Marcus çocuklarının çoğunu küçük yaşta kaybetti; erkek çocuklarından yetişkinliğe yalnız Commodus kaldı (K2'de kaynakla: Birley ya da HA). Epiktetos bölümünden bu bölüme hem kitap hem cümle geçiyor.
-- **Riskler:**
-  - *Oğula hüküm kurmak.* Commodus'u "kötü" diye anlatmak kolay ve Gladyatör filminin hazır kalıbı. Anlatım onun gözünden bakar: on dört yaşında tahtın varisi, on beşinde ortak imparator, on sekizinde cephede yalnız; hüküm vermez, olguları yan yana koyar. Ölümü (192) tek cümle, ayrıntısız.
-  - *Marcus'u suçlamak.* Okuma "baba hata yaptı" demez. Akademik görüş ikiye ayrılır: oğlunu atlamak iç savaş demekti (evlat edinme geleneği aslında oğulsuzluktan doğmuştu) / HA "öngörmüştü" der. Olay kapanır (Commodus 12 yıl hüküm sürer, öldürülür), hüküm açık: başka yolu var mıydı?
-  - *Dio'nun söylentisi (72.33.4):* "hastalığından değil, Commodus'a yaranmak isteyen hekimlerin eliyle öldü, bana açıkça böyle söylendi." Brif, ölümü Commodus'un elinden anlatmayı yasaklıyor (film). **Kullanılmaz**; ölüm "ordugâhta hastalandı" diye verilir (Long girişi 271–275: bulaşıcı bir hastalık; veba kesin değil). Merkezin bilgisine.
+- **Ayna kaynağın içinde.** Dio 72.29.2: Marcus, Pudens'in sandıklarında bulunan bütün yazıları "hiçbirini okumadan yok etti, kendisine karşı yazan komplocuların adlarını bile öğrenip istemeden onlardan nefret etmek zorunda kalmasın diye". İkinci anlatı aynı yerde: Suriye'ye gönderilen komutan bulup yaktı, "imparator kızsa bile çok kişi yerine yalnız ben ölürüm" diyerek. Kişōtenketsu'nun "dönüşü" değil, okuma kendiliğinden: **okunmayan mektuplar ↔ okunan defter.** Olay iki anlatıyla kapanır, hüküm açık: bizim okumamız saygı mı, ihlal mi?
+- **Defterin kimseye yazılmadığı metinde:** başlığı yok; Xylander'in koyduğu başlık "Kendine" (τὰ εἰς ἑαυτόν; Long girişi 761–771). Kitap I'in sonu "Quadi'ler arasında, Granua kıyısında", Kitap II'nin sonu "Carnuntum'da" (Long 2463, 2707): savaş defteri. Hitap hep "sen": kendine.
+- **Defterin yolculuğu (okuyucu sahnesi):** çağdaşları defterden söz etmez (K2: Dio, HA, Herodianos'ta defter var mı); yüzyıllar sonra anılır (Themistios, 4. yy; Arethas, ~900: eskimiş bir nüshası vardı, yenisini yazdırdı; Suda, 10. yy: "kendi hayatının düzeni" diye on iki kitap); 1559'da Zürih'te Xylander bir el yazmasından basar, **o el yazması kayıptır** (Long 761–764). Bugün tam metin yalnız o baskıya ve bir Vatikan el yazmasına dayanır. Hepsi K2'de birincil kaynakla (Arethas'ın mektubu, Suda maddesi).
+- **Bedel ve tepki (175):** en güvendiği general Avidius Cassius, Marcus öldü söylentisiyle kendini imparator ilan eder (Dio 72.22–23). Marcus askerlerine: korktuğum tek şey, onun kendini öldürmesi ya da birinin onu öldürmesi; "o zaman bir ödülden mahrum kalırım: bana haksızlık edeni affetmek, dostluğu bozana dost kalmak" (72.26.1–2). Üç ay sonra general bir yüzbaşı tarafından öldürülür (72.27.3); başı getirilince Marcus bakmaya dayanamaz, gömülmesini emreder (72.28.1); mektupları okumadan yaktırır (72.29.2). **Bedel anı:** ödül elinden alınır. **Tepki:** mektupları yakmak; senatoya "hiçbir senatör öldürülmesin" (72.30.2; K2). Kurye "ben" 2 burada.
+- **Defter bedeli kaydediyor:** X.10, kendini Sarmatları avlayan örümceğe benzetir: "bunlar soyguncu değil mi?" (savaşı yine sürdürür); XI.34, Epiktetos'tan kopyalar: "Çocuğunu öperken içinden 'yarın belki öleceksin' de" (çocuklarının çoğunu küçük yaşta kaybetti; K2); VI.30, "Sezarlaşma, o boyaya boyanma"; I.7, Rusticus ona Epiktetos'un notlarını verdi (seri dikişi).
+- **Sokrates aynası (seri labirenti):** Sokrates hiç yazmadı, başkası yazdı; Marcus yalnız kendine yazdı, herkes okudu. Tek cümle, sona yakın; anlatım iki bölümü karşılaştırmaz, aynayı gösterir.
+- **Son fatura (Commodus, filmin sonunda, kısa):** ölüm döşeği (Mart 180): "Doğan güneşe git, ben batıyorum" (Dio 72.34.1); defter bütün dünyaya ulaştı, oğluna geçmedi: Dio, "altından demir ve pas krallığına" (72.36.4). Göz değil, iki-üç cümle. Hekim söylentisi (72.33.4) kullanılmaz.
+- **Riskler:** (1) "Okuyoruz, ayıp" vaazı: kurye hüküm vermez; olgu iki yanda (yakılan mektuplar, basılan defter), rahatsızlık işaretli okuma. (2) Kişisel gelişim rafını küçümsemek: izleyicinin bir kısmı oradan geliyor; anlatım defterin kullanımını değil, nasıl okunduğunu sorar. (3) Defterin kimin için yazıldığı tartışmalı (Long: belki Commodus için, varsayım); anlatım "kendine" der, çünkü hitap öyle, "bir okumaya göre" ile.
 
 ### 1.3 Kullanıcıya iki soru (seçenekli; cevap gelirse okuma düzeltilir)
-1. **Bu hikâyede kime bakalım?** (a) oğul Commodus (önerilen) · (b) defterin kendisi: kimseye yazılmamış bir defterin yolculuğu · (c) Cassius Dio: iki saltanatı gören senatör · (d) karısı Faustina (isyan söylentisi).
-2. **Seni en çok ne rahatsız ediyor?** (a) kendine yazdığın en doğru şeyin yanındakine geçmemesi (önerilen) · (b) savaşı "soygun" diye yazan filozofun on dört yıl savaşması (X.10, örümcek ve Sarmatlar) · (c) en iyi niyetli mutlak gücün de kötü bir mirasla bitmesi (Platon'un rüyasının sınavı).
+1. **Bu hikâyede kime bakalım?** (a) defter ve onu okuyan biz (önerilen) · (b) yakılan mektupların sahipleri, adı hiç öğrenilmeyen komplocular · (c) mektupları yakan el (Marcus ya da ikinci anlatıdaki komutan).
+2. **Seni en çok ne rahatsız ediyor?** (a) başkasının mektubunu okumayan adamın defterini herkesin okuması (önerilen) · (b) affetmeyi ödül sayan adamdan o ödülün alınması · (c) kendine yazılan bilgeliğin en yakındakine (oğluna) geçmemesi.
 
 ## 2. Konu ve talep kontrolü (2 Aralık, `talep.py`, `iki_dil.py`)
 | Sorgu | İlk 10 medyan | Son 12 ay: sayı / medyan / 1.000 altı | Okuma |
@@ -43,80 +43,82 @@ YONETIM gereği beklenmeden ilerlendi. Kullanıcıya iki seçenekli soru açık 
 | filozof imparator / filozof kral | 494 / 341 | — | zayıf; başlıkta kapı olmaz, anlatımda geçer |
 | marcus aurelius ölümü | 8.707 | 6 / 325 / 4 | doygun ve zayıf |
 
-- **Sonuç:** kapı "Marcus Aurelius" adı (tanınma tıklamayı taşır), arama niyeti için "Marcus Aurelius kimdir" ve "Marcus Aurelius'un oğlu Commodus". Türkçede baba-oğul hikâyesini anlatan video yok; İngilizcede Gladyatör kliplerinin yanında "gerçek Commodus" belgeselleri yüz binlerde (dünyada yankı). Rakip Türkçe başlıklar: "Filozof İmparator: Marcus Aurelius Belgeseli" (1,6 M), "Dünyanın En Güçlü Adamı Sade Bir Hayat Yaşayabilir mi?", "Hayatınızı Değiştirecek Stoacı Dersler". Hepsi Marcus'u öğüt kaynağı olarak anlatıyor; oğlunu anlatan yok. Açımız ayrışıyor.
-- **Arama niyeti (c):** ana kelime **"Marcus Aurelius kimdir"** (açıklamanın ilk cümlesi ve anlatımda: "Marcus Aurelius kimdi?"), ikincil "Marcus Aurelius oğlu Commodus", "Kendime Düşünceler", "stoacılık nedir" (bölüm damgaları).
-- **Konu süzgeci (d): 3/3.** Asıl kahraman başkası (Commodus) · bedel ve tepki (savaş ve son fatura; affetmek, "doğan güneşe git") · okuyucu (Cassius Dio, kendi ağzından sahne).
-- **(b) İzleyicinin hayatından soru:** "Kendine yazdığın en doğru şeyi, en yakınındakine geçirebilir misin?"
+- **Sonuç (merkezin notundan sonra):** kapı "Marcus Aurelius" adı (tanınma tıklamayı taşır); arama niyeti için "Marcus Aurelius kimdir" ve **"Kendime Düşünceler"** (35 B / yeniler 18 B; niyet kitap: defter açısı niyete uyuyor, özet istemeyen izleyici için kitabın hikâyesi). "marcus aurelius oğlu" ve "commodus" son faturada bölüm damgası. Önceki not: Türkçede baba-oğul hikâyesini anlatan video yok; İngilizcede Gladyatör kliplerinin yanında "gerçek Commodus" belgeselleri yüz binlerde (dünyada yankı). Rakip Türkçe başlıklar: "Filozof İmparator: Marcus Aurelius Belgeseli" (1,6 M), "Dünyanın En Güçlü Adamı Sade Bir Hayat Yaşayabilir mi?", "Hayatınızı Değiştirecek Stoacı Dersler". Hepsi Marcus'u öğüt kaynağı olarak anlatıyor; oğlunu anlatan yok. Açımız ayrışıyor.
+- **Arama niyeti (c):** ana kelime **"Marcus Aurelius kimdir"** (açıklamanın ilk cümlesi), ikincil **"Kendime Düşünceler"** (anlatımda kitabın adı), "Avidius Cassius isyanı", "Marcus Aurelius'un oğlu Commodus", "stoacılık nedir" (bölüm damgaları).
+- **Konu süzgeci (d): 3/3.** Asıl kahraman başkası (defter ve onu okuyan biz) · bedel ve tepki (alınan ödül; mektupları okumadan yakmak) · okuyucu (defterin yolculuğu: Arethas, Xylander; ve onu okuyan biz).
+- **(b) İzleyicinin hayatından soru:** "Kimse okumayacak sanıp kendine ne yazardın? Ve birinin gizli mektuplarını okuma fırsatın olsa, okur muydun?"
 - Brif "marcus aurelius kimdir 21 B / 36 B" yazmıştı; bugünkü ölçüm 25 B / 20 B (5 yeni video). Fark ölçüm gününden; sonuç değişmiyor.
 
 ## 3. Başlık adayları (≤ 45 karakter)
-Eleme: H hayatından soru · N tek nefes · Y yarı tahmin, ele vermez · K tanıdık kapı önde · B bağlamsız. Kalıp: **merkezin kuralı (3 Aralık): başlık soru olmayacak** (Sokrates, Epiktetos, Seneca soru başlık). Soru başlıklar (#1, #3–#6, #9, #11, #12) bu yüzden elendi; seçim soru olmayanlardan.
+Eleme: H hayatından soru · N tek nefes · Y yarı tahmin, ele vermez · K tanıdık kapı önde · B bağlamsız. **Merkezin kuralı (3 Aralık): başlık soru olmayacak.** Kapak A "KENDİNE YAZDI" kaldığı için başlıkta "yazdı" kelimesi kullanılmaz (kapak başlığı tekrar etmez).
 
 | # | Başlık | Kar. | H | N | Y | K | B | Not |
 |---|---|---|---|---|---|---|---|---|
-| 0 | **Marcus Aurelius'un Oğluna Öğretemediği Şey** | 43 | ✓ | ✓ | ✓ | ✓ | ✓ | **seçilen** (soru değil, saklı cevap) |
-| 1 | Marcus Aurelius Oğluna Neyi Öğretemedi? | 39 | ✓ | ✓ | ✓ | ✓ | ✓ | ilk seçim; soru kuralıyla elendi |
-| 2 | Marcus Aurelius Bile Oğlunu Değiştiremedi | 41 | ✓ | ✓ | ~ | ✓ | ✓ | **yedek**; sert, cevabı yarı veriyor |
-| 3 | Marcus Aurelius Neden Tahtı Oğluna Bıraktı? | 43 | ~ | ✓ | ✓ | ✓ | ✓ | merak sorusu hükme gidiyor, olaya değil |
-| 4 | Marcus Aurelius Çocuğunu Değiştirebilir miydi? | 44 | ✓ | ~ | ✓ | ✓ | ✓ | "…mıydı" Stanford/Çernobil ailesine yakın |
-| 5 | Marcus Aurelius'un Defteri Kime Yazıldı? | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | kapak B'nin vaadi; başlıkta tekrar olur |
-| 6 | Marcus Aurelius Kendine Ne Yazdı? | 31 | ✗ | ✓ | ~ | ✓ | ✓ | "kendime düşünceler özet" niyeti: doygun raf |
-| 7 | Marcus Aurelius ve Oğlu: Altından Pasa | 37 | ✗ | ✓ | ✓ | ✓ | ~ | kapak A'nın yazısı |
-| 8 | Platon'un Rüyası Gerçek Oldu: Marcus Aurelius | 44 | ✗ | ✓ | ✓ | ✗ | ~ | kapı arkada |
-| 9 | En Bilge İmparator Oğlunu Neden Seçti? | 38 | ~ | ✓ | ✓ | ✗ | ✓ | ad yok |
-| 10 | Marcus Aurelius'un En Büyük Yenilgisi Oğluydu | 44 | ✗ | ✓ | ✗ | ✓ | ✓ | hüküm veriyor (bakış ilke 4) |
-| 11 | Marcus Aurelius Her Gece Kendine Ne Yazdı? | 41 | ✗ | ✓ | ✓ | ✓ | ✓ | öğüt rafına düşer |
-| 12 | Marcus Aurelius'un Oğlu Commodus Kimdi? | 39 | ✗ | ✓ | ✗ | ✓ | ✓ | niyet temiz, merak yok; bölüm damgasına |
+| 1 | **Marcus Aurelius'un Kimseye Açmadığı Defter** | 43 | ~ | ✓ | ✓ | ✓ | ✓ | **seçilen** |
+| 1b | Marcus Aurelius'un Kimseye Göstermediği Defter | 46 | ~ | ✓ | ✓ | ✓ | ✓ | 45 sınırını aşıyor |
+| 2 | Marcus Aurelius Kimse Okumasın Diye Yazdı | 41 | ~ | ✓ | ✓ | ✓ | ✓ | merkezin örneği; kapak A ile "yazdı" tekrarı. Kapak A değişirse bu seçilir |
+| 3 | Kendime Düşünceler Kimse İçin Yazılmadı | 38 | ~ | ✓ | ✓ | ~ | ✓ | kitap kapısı önde, ad arkada; "yazıl-" tekrarı |
+| 4 | Marcus Aurelius Mektupları Okumadan Yaktı | 40 | ✗ | ✓ | ✓ | ✓ | ~ | kapak B'nin işi |
+| 5 | Marcus Aurelius'un Gizli Defteri | 32 | ~ | ✓ | ~ | ✓ | ✓ | yedek; "gizli" abartı okunabilir (defter gizlenmedi, yalnız kimseye yazılmadı) |
+| 6 | Kendime Düşünceler'in Kayıp Yazması | 35 | ✗ | ✓ | ✓ | ~ | ~ | okuyucu sahnesi; dar |
+| 7 | Marcus Aurelius'un Defterini Okumamalıydık | 42 | ✓ | ✓ | ✓ | ✓ | ✓ | hüküm veriyor (bakış ilke 4) |
+| 8 | Roma İmparatoru Gece Kendine Not Aldı | 37 | ~ | ✓ | ~ | ✗ | ✓ | ad yok |
+| 9 | Marcus Aurelius Hainlerin Adını Bilmek İstemedi | 47 | ✗ | ✓ | ✓ | ✓ | ✓ | 45'i aşıyor; kapak B'nin vaadi |
+| 10 | Marcus Aurelius ve Okunmayan Mektuplar | 38 | ✗ | ✓ | ✓ | ✓ | ~ | merak var, hayat sorusu yok |
+| 11 | Marcus Aurelius'un Defteri Ona Ait Değildi | 42 | ~ | ✓ | ✓ | ✓ | ~ | belirsiz |
+| 12 | Kimse Okumasın Diye Yazılan Kitap | 33 | ~ | ✓ | ✓ | ✗ | ✓ | ad yok; açıklamanın ilk satırına aday |
 
-- **Seçilen #0:** soru değil, saklı cevap ("öğretemediği şey" ne?). Kapı önde; "öğretemediği" ebeveynin, öğretmenin, ağabeyin cümlesi (H). Commodus'u bilen yarı tahmin eder, neyin öğretilemediğini bilmez (Y). Önceki üç bölümün soru kalıbından ve "X Hiç Y" bildirisinden ayrı. Doğruluk: Dio "en iyi şekilde yetiştirip eğitti, hayal kırıklığına uğradı" diyor; "öğretemedi" yargısı kaynağın. Saklı cevap bir olay: VI.30'un tersi (Herkül, Roma'nın adı). Mobilde 43 karakter sınırın içinde.
-- Yedek #2 (yalnız merkez #0'ı reddederse; kapak testinde başlık değişmez).
+- **Seçilen #1:** soru değil; saklı cevap "kimseye açmadığı defteri nasıl okuyoruz?" (D1). Kapı önde, "defter" kişisel (herkesin kimseye açmadığı bir defteri, notu, mesajı var: H yarım, kapak B ve son soru taşır, Epiktetos'taki gibi bilerek). Doğruluk: defter kimseye gösterilmek için yazılmadı (başlıksız, "sen" hitabı); "açmadı" çağdaş kaynakların defterden hiç söz etmemesiyle K2'de sınanır. Sınanamazsa #2'ye dönülür ve kapak A'nın yazısı değişir ("KİMSEYE DEĞİL").
+- Önceki üç bölümün soru kalıplarından ve "X Hiç Y" bildirisinden ayrı.
 
 ## 4. Kapak taslakları (kapak sistemi: yazı sol üst, figür sağda, Bebas fildişi, tek vurgu)
-Önceki bölümlerin biçimleri: Sokrates (kişi + büyütülmüş nesne; anlatı ve gerçek), Epiktetos (A, B'yi etkiliyor; yırtık yüzey). Seneca'nınkiler henüz yazılmadı; merkez karşılaştırır.
+Önceki bölümlerin biçimleri: Sokrates (kişi + büyütülmüş nesne; anlatı ve gerçek), Epiktetos (A, B'yi etkiliyor; yırtık yüzey), Seneca (A dönüşüm anı). Dönüşüm anı art arda iki bölümde olmasın diye çıktı (merkezin notu).
 
-### Kapak A: "ALTINDAN PASA" · biçim: **dönüşüm anı** (menü, 1of10 #92)
-- Görüntü: sağda Marcus'un atlı heykeli (Capitolium'daki kompozisyonun kendi çizimimiz; heykel aslında yaldızlıydı, izleri duruyor: K2'de doğrula). Üst yarı altın parıltısı, at toynaklarından yukarı pas yayılıyor. Tek renkli nesne: altın (vurgu **ALTINDAN**, altın `#E2B04F`); pas koyu kahve-gri, doygunluksuz. Alternatif: vurgu PASA ve tek renk pasın turuncusu; karar K3'te küçük boyda.
-- Durdurma üçlüsü: **tanıdık** atlı Marcus heykeli ve adı · **beklenmedik** heykelin paslanması (bilge imparatorun mirası pas) · **benimle ilgili** başlık: oğluna neyi öğretemedi?
-- Başlıkla kelime tekrarı yok. Vaat: Dio'nun cümlesi ilk 15 sn'de (A02) ve heykel ilk karede.
-- Kaynak: metafor Dio'nun (72.36.4), kapak bir kaynağın imgesini görselleştiriyor; uydurma yok.
+### Kapak A: "KENDİNE YAZDI" · biçim: **siluet içinde sahne** (menü, 1of10 #93; merkez: kalsın)
+- Görüntü: sağda Marcus'un ¾ koyu baş silueti (sakal, kıvırcık saç; bembeyaz göz yok). Başın içinde tek sahne: Tuna kıyısında gece, kandil ışığında çadır ve deftere eğilmiş küçük figür. Tek renkli nesne kandilin sıcak ışığı (vurgu **KENDİNE**).
+- Durdurma üçlüsü: **tanıdık** Marcus ve *Kendime Düşünceler* (sesli kitap rafının izleyicisi kitabı biliyor) · **beklenmedik** kimse okusun diye yazılmadı, herkes okuyor · **benimle ilgili** başlık: kimseye açmadığın defter.
+- Vaat ilk 5 sn'de: A01 "Bu defter kimse okusun diye yazılmadı." + çadır.
+- Hassasiyet: kandil ışığı başın kenarında değil içinde (hale okuması).
 
-### Kapak B: "KENDİNE YAZDI" · biçim: **siluet içinde sahne** (menü, 1of10 #93)
-- Görüntü: sağda Marcus'un ¾ koyu baş silueti (sakal, kıvırcık saç; karikatür okuması kuralı: bembeyaz göz yok). Başın içinde tek sahne: Tuna kıyısında gece, kandil ışığında çadır ve deftere eğilmiş küçük bir figür. Tek renkli nesne kandilin sıcak ışığı (vurgu **KENDİNE**).
-- Durdurma üçlüsü: **tanıdık** Marcus ve *Kendime Düşünceler* (sesli kitap rafının izleyicisi kitabı biliyor) · **beklenmedik** kimse okusun diye yazılmadı, bütün dünya okudu · **benimle ilgili** başlık.
-- Vaat: ilk cümle (A01): "Bu defter kimse okusun diye yazılmadı."
-- Hassasiyet: kandil ve başın çevresindeki ışık hale okunmasın (Epiktetos'ta da işaretli); ışık başın içinde, kenarda değil.
+### Kapak B: "ADLARINI BİLMEK İSTEMEDİ" · biçim: **kanıt nesnesi** (menü, 1of10 #62–66)
+- Görüntü: sağda bir mangalın üstünde açılmamış, bağlı mektup tomarları (rulolar ve mum tabletler); tek renkli nesne alev (vurgu **İSTEMEDİ**, alevin turuncusu). Mangalın arkasında Marcus'un eli tomarı ateşe bırakıyor, yüz kadraj dışında (el kodla çizimin zayıf yanı: siluet, parmaksız kalın kontur; K3'te sınanır, olmazsa elsiz: yalnız tomarlar ve alev).
+- Durdurma üçlüsü: **tanıdık** Marcus (başlıktan) ve mühürlü mektup · **beklenmedik** ihanete uğrayan imparator hainlerin adını öğrenmek istemedi · **benimle ilgili** sen olsan okur muydun?
+- Doğruluk: Dio 72.29.2 "komplocuların adlarını bile öğrenmesin diye"; "mühür" kaynakta yok, görüntüde bağlı tomar yeter. İkinci anlatı (komutan yaktı) filmde; kapak birinci anlatıyı söylüyor, anlatım ikisini verir.
+- Vaat: ~0:15'te (A03) "Aynı adam bir gün, kendisine ihanet edenlerin mektuplarını okumadan ateşe attırdı."
+- Hassasiyet: yanan kâğıt "kitap yakma" okunmasın (kitap değil, tomar ve tablet; az sayıda); simge taramasında bakılır.
 
-İki vaat ayrı: A sonuç (miras pas oldu), B sır (kendine yazılmış defter). Test, "eylem/bedel söyleyen yazı yer gösteren yazıyı geçer" gözlemini bir kez daha sınar: A bedel, B eylem.
+İki vaat ayrı ve birbirinin aynası: A okunan defter, B okunmayan mektuplar. Test, "eylem söyleyen yazı yer gösterenden iyi" gözlemini bir kez daha sınar (ikisi de eylem; B'si reddedilen eylem).
 Rakip akış testi taslak kapaklar çizilince (K3'te ilk karelerle): "marcus aurelius kimdir", "kendime düşünceler".
 
-## 5. İskelet: Harmon çemberi, aynalı (Sokrates Harmon'du; Epiktetos Kişōtenketsu araya girdi; süs değişti: iki çember, babanınki ve oğlununki ters döner)
-Kahraman Marcus, göz Commodus. ~95–110 cümle, ~11–13 dk.
+## 5. İskelet: çerçeveli Harmon (Sokrates Harmon'du, Epiktetos Kişōtenketsu araya girdi; süs: defterin yolculuğu filmi açar ve kapatır)
+Kahraman Marcus; göz defter ve onu okuyan biz. ~95–110 cümle, ~11–13 dk.
 
 | Adım | Ne olur | Kaynak | Cümle (taslak) |
 |---|---|---|---|
-| Kanca | Gece, Tuna kıyısında çadır; imparator kendine yazıyor: "imparatorlaşma". Çadırın kapısında oğlu (işaretli canlandırma). Dio'nun pas cümlesi. Kurye "ben" 1: "Ben bu hikâyede çadırın kapısındaki çocuğa bakıyorum." Merak: oğluna neyi öğretemedi? | VI.30; II başlığı "Carnuntum'da"; Dio 72.36.4 | A01–A06 |
-| 1 Konfor | 12 yaşında filozof pelerini, yerde uyuyan çocuk; Platon'un rüyası | HA 2.6; HA 27.7 | B01–B05 |
-| 2 İhtiyaç | Hadrian'ın seçimi (18 yaşında evlat edinilir); tahta oturur (161); defterin öğüdü: imparatorlaşma | HA 5.1–6; VI.30 | B06–B10 |
-| 3 Eşik | Veba ve Tuna savaşı; hazine boşalınca saray eşyalarını Forum'da satar; Commodus doğar ve büyür (1. çocukları ölür) | Dio 72 parçaları; Dio 73.14.3 (veba, sonraki salgın) K2 | C01–C10 |
-| 4 Uyum | Çadırda defter: Granua, Carnuntum; Epiktetos'un notları (I.7); "çocuğunu öperken" (XI.34); örümcek ve Sarmatlar (X.10) | I.7, I.17, XI.34, X.10 | C11–C20 |
-| 5 Ödül | 175: en iyi generali isyan eder; Marcus askerlerine "en büyük ödül affetmek" der; general öldürülür; mektuplar okunmadan yakılır (iki anlatı); Atina'da kürsüler; Commodus ortak imparator (177), Platon'un sözü | Dio 72.22–31; HA 27.5–7 | D01–D14 |
-| 6 Bedel | Mart 180, ordugâh: "savaşı bitir" / "önce sağlık"; dostlarına "layık olursa"; tribüne "doğan güneşe git, ben batıyorum"; başını örter. Kurye "ben" 2 | HA 28.1–9; Dio 72.34.1 | E01–E10 |
-| 7 Dönüş | Commodus barışı yapar, Roma'ya döner; Herkül, Roma'nın yeni adı, altın heykel (merak D1'in cevabı); Dio arenada defne yaprağı çiğner; 192, tek cümle | Dio 73.2; 73.15; 73.21; 73.22 | F01–F14 |
-| 8 Değişim | Defterin yolculuğu: kimseye yazılmadı; yüzyıllar sonra bir el yazmasından basıldı, o el yazması kayıp. Dio: "istediğin insanları yaratamazsın". Hüküm açık; son soru; Atina'ya köprü (Aristoteles) | Long girişi 756–785; Dio 72.34.4; IX.42 | G01–G10 |
+| Kanca (çerçeve) | Gece, Tuna kıyısında çadır; kandil; "sen" diye başlayan satırlar: "Sezarlaşma." Kimse okusun diye yazılmadı. Aynı adam bir gün mektupları okumadan yaktırdı. Kurye "ben" 1: "Ben bu hikâyede imparatora değil, defterine bakıyorum; ve onu okuyan bize." Merak: bu defter bize nasıl geldi? | VI.30; Kitap I–II yer notları; Dio 72.29.2 | A01–A06 |
+| 1 Konfor | 12 yaşında filozof pelerini, yerde uyuyan çocuk; Rusticus ve Epiktetos'un notları | HA 2.6; I.7 | B01–B05 |
+| 2 İhtiyaç | 18 yaşında evlat edinilir; 161'de tahta oturur; dünyanın en güçlü adamı | HA 5; HA 7 (K2) | B06–B09 |
+| 3 Eşik | Veba ve Tuna savaşı; hazine boşalınca saray eşyalarını Forum'da satar; çadır | Dio 72 parçaları; HA 13, 17 (K2) | C01–C08 |
+| 4 Uyum | Defter: Granua, Carnuntum; örümcek ve Sarmatlar; "çocuğunu öperken" | X.10; XI.34; Kitap I–II | C09–C16 |
+| 5 Ödül | En güvendiği general; affetmek "en büyük ödül"; tahtta filozof (Platon'un sözü, HA 27.7, işaretli) | Dio 72.22–26 | D01–D08 |
+| 6 Bedel | General öldürülür: ödül alınır; baş getirilir, bakmaz; mektuplar okunmadan yanar (iki anlatı). Kurye "ben" 2 | Dio 72.27–29 | D09–D16 |
+| 7 Dönüş | Atina'ya gider, felsefe kürsüleri kurar (Aristoteles'in okulu dahil; bitiş ekranının tohumu); savaşa döner; Mart 180, "doğan güneşe git"; **son fatura:** defter bütün dünyaya ulaştı, oğluna geçmedi (Dio'nun pas cümlesi; iki-üç cümle) | Dio 72.31, 72.34, 72.36 | E01–E10 |
+| 8 Değişim (çerçeve kapanır) | Defterin yolculuğu: kimse anmaz; bir piskopos eskimiş nüshasını yeniletir; Zürih'te basılır, el yazması kaybolur; bugün kişisel gelişim rafında. Sokrates aynası (tek cümle). Okunmayan mektuplar ↔ okunan defter; hüküm açık; son soru; Atina → Aristoteles | Long girişi 756–785; Arethas; Suda (K2) | F01–F12 |
 
-- **Merak döngüleri:** D1 oğluna neyi öğretemedi? (A06 → F06: Herkül ve Roma'nın adı, VI.30'un tersi) · D2 defter nasıl bize ulaştı? (A01 → G03) · D3 isyancının mektupları ne oldu? (D03 → D09) · D4 "doğan güneş" kim? (E05 → E07) · D5 Dio neden yaprak çiğniyor? (F08 → F10).
-- **Duygu eğrisi: Oidipus** (düş, çık, düş): veba ve savaş (düş) → affetmek, Atina, oğluyla zafer (çık) → ölüm döşeği ve pas (düş). Commodus'un eğrisi ters: yükseliş. Sokrates ve Epiktetos'un eğrilerinden (çukurdaki adam) farklı.
-- **Paylaşım cümlesi:** "Kendime Düşünceler'i yazan imparator her gece kendine 'imparatorlaşma' diye yazmış; oğlu Commodus tahta çıkınca kendine Herkül dedi, Roma'nın adını bile kendi adıyla değiştirdi." (K2'de Dio 73.15 ve HA *Commodus* 8.6 ile sınanır.)
+- **Merak döngüleri:** D1 defter bize nasıl geldi? (A06 → F05: kayıp el yazması, basım) · D2 mektuplarda ne vardı / kimin adı? (A03 → D14: hiç bilinmiyor, okunmadan yandı; ikinci anlatı) · D3 en büyük ödül ne? (D04 → D06: affetmek) ve alındı mı? (D10) · D4 "doğan güneş" kim? (E06 → E07).
+- **Duygu eğrisi: Oidipus** (düş, çık, düş): veba ve savaş (düş) → affetme fırsatı (çık) → ödülün alınması, ölüm, pas (düş). Defterin eğrisi ayrı: çukurdaki adam (kaybolur, bulunur). Seneca'nın eğrisi merkezde karşılaştırılır.
+- **Paylaşım cümlesi:** "Marcus Aurelius kendisine ihanet edenlerin mektuplarını okumadan yaktırmış, adlarını öğrenip nefret etmek zorunda kalmamak için. Biz ise onun kimseye yazmadığı defterini 1.800 yıldır okuyoruz." (K2'de Dio'nun Yunancasıyla sınanır.)
 - **Bedel ve tepki cümleleri (senaryoda işaretlenir):**
-  - Bedel 1: istediği hayatın yerine savaş ve veba → tepki: defter; kendini Sarmatları avlayan örümceğe benzetir (X.10), savaşı yine sürdürür.
-  - Bedel 2: en güvendiği adamın ihaneti → tepki: affetmeyi "ödül" sayar; mektupları okumadan yaktırır (Dio 72.29.2; ikinci anlatı: komutanı yaktı).
-  - Bedel 3 (doruk): son fatura, miras → tepki: "Doğan güneşe git, ben batıyorum." Kurye "ben" 2 burada.
+  - Bedel 1: istediği hayatın yerine savaş ve veba → tepki: defter; örümcek cümlesi, savaşı yine sürdürür.
+  - **Bedel 2 (doruk):** affetme ödülünün elinden alınması → tepki: başa bakmaz, mektupları okumadan yaktırır. Kurye "ben" 2.
+  - Bedel 3 (son fatura): defter dünyaya ulaşır, oğluna geçmez → tepki: "Doğan güneşe git, ben batıyorum."
+- **Adıyla anılanlar (≤ 7):** Marcus, Avidius Cassius (general), Epiktetos, Commodus (son fatura), Dio ("tarihçi Dio": iki Cassius karışmasın diye tarihçinin adının ilk yarısı anlatımda söylenmez, açıklamada tam ad), Aristoteles (bitiş), Platon (tek cümle; gerekirse çıkar). Adsız: Rusticus ("hocası"), Arethas ("bir piskopos"), Xylander ("Zürih'te bir bilgin"), Faustina.
 - **Kurye "ben":** kancada (göz ilanı) ve bedel anında (yargı), birer kez.
 
 ## 6. Üslup (K3'te karar, merkezle)
 Seri motoru `filozoflar/sokrates/lib/` + Seneca'nın K3'te kesinleşecek Roma paleti. Seneca dalı henüz açılmadı; K3'e kadar beklenir, beklenmezse vazo + Roma paleti (Epiktetos'un mor-siyah zemini ve altın sırı) önerilir.
-- **Görüntü kuralı adayı:** yalnız altın renkli (Dio'nun "altın krallığı"); pas, Commodus'un sahnelerinde altının yerini plan içinde, sözcüğe bağlı alır (F bölümü). Babanın defteri her sahnede aynı kandil ışığında.
-- Tanınan dönem nesnesi: atlı heykel (kendi çizimimiz; Commons fotoğraflarının çoğu CC BY-SA: kullanılırsa lisans-kontrol). Commodus'un görsel kimliği Capitolium'daki Herkül büstü (aslan postu, lobut), kendi çizimimiz; film benzerliği yok.
+- **Görüntü kuralı adayı:** yazı yalnız defterde görünür ve hep aynı kandil ışığında; mektuplar hiç açılmaz (içleri hiçbir planda görünmez). Defterin satırları Yunanca harflerle, okunaksız; Türkçesi seste.
+- Tanınan dönem nesnesi: defter (Yunanca satırlı rulo ya da kodeks; Marcus'un döneminde hangisi: K2), atlı heykel (kendi çizimimiz). Commodus son faturada kısa; film benzerliği yok.
 - Zemin baştan açık (Sokrates'in karanlık dersi): Tuna gecesi bile lacivert-krem, siyah değil.
 
 ## 7. Bitiş ekranı
@@ -127,7 +129,7 @@ Sıradaki ve son bölüm **Aristoteles** (26 Aralık). Köprü: 176'da Marcus At
 - **Dinî konu yok:** 177 Lyon olayları, "yağmur mucizesi", XI.3 satırı anlatılmaz. Eleusis'e kabul (Dio 72.31.1) yalnız "Atina'ya gitti" düzeyinde.
 - **Ölüm ve şiddet (dram ölçüsü):** veba (siluet, kalabalıkta siluetler değmez), isyancının kesik başı (HA 25.2–3; Dio 72.28.1: Marcus bakmaya dayanamadı, gömülmesini emretti; görüntüde baş yok, örtülü sepet ya da bakmayan yüz), devekuşu başı ve kılıç (Dio 73.21; kan yok, gölge), Commodus'un ölümü (tek cümle, yöntem yok). Ölüm döşeği: başını örter (HA 28.9), düz ağız.
 - **Simge taraması (karede, K3):** örtülü baş (kefen, rahibe), kandil + baş (hale), atlı heykelin kalkık eli (selam: Capitolium heykelinde sağ el ileri uzanır; Nazi selamı okunmasın, açı K3'te), aslan postu + lobut (yalnız Herkül), altın heykel (put okuması), Tuna'da sıra hâlinde askerler (namaz safı).
-- **Gerçek kişiye söz:** tırnak içinde yalnız kaynakta olan söz, kaynağın adıyla. HA'dan gelen her söz "geç bir kaynağa göre" (bir kez, sahnenin başında). İç dünya "belki" ile; çadırın kapısındaki oğul işaretli canlandırma, açıklamada not.
+- **Gerçek kişiye söz:** tırnak içinde yalnız kaynakta olan söz, kaynağın adıyla. HA'dan gelen her söz "geç bir kaynağa göre" (bir kez, sahnenin başında). İç dünya "belki" ile; çadırda yazan imparator ve mektupların yanışı işaretli canlandırma (kaynakta sahne yok, yalnız olgu), açıklamada not.
 - **Faustina:** Dio'nun "isyanı o kışkırttı" ve HA'nın sadakatsizlik söylentileri anlatılmaz (adsız, olgu dışı).
 
 ## 9. K2'de doğrulanacaklar (kaynak)

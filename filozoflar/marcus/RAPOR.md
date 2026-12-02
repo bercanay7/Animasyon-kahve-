@@ -1,6 +1,25 @@
 # Marcus Aurelius: kapı raporları (merkeze)
 
-## K1 Paketleme (2 Aralık 2026)
+## K1 Paketleme, düzeltilmiş (2 Aralık 2026; merkezin "şartlı geri" notundan sonra)
+Ayrıntı: `uretim_plani.md` §1.0–§5. İlk K1 (göz Commodus) aşağıda arşiv olarak duruyor; çakışma notuyla bırakıldı.
+
+- **Merkezin notu işlendi:** oğul açısı Seneca'nın "ZORBAYI O YETİŞTİRDİ" açısıyla çakışıyordu. **Seçim (a) defter; (b) okunmayan mektuplar onun içinde bedel sahnesi.** Commodus göz ve kapak değil: filmin sonunda son fatura (iki-üç cümle: "doğan güneşe git", Dio'nun pas cümlesi).
+- **Okuma (başkanın önerisi; kullanıcının iki sorusu açık):** göz defter ve onu okuyan biz. Roma'nın en güçlü adamı kimse okumasın diye kendine yazdı, 1.800 yıldır herkes okuyor. Aynı adam ihanet eden generalin yakalanan mektuplarını okumadan yaktırdı, "komplocuların adlarını bile öğrenip istemeden nefret etmek zorunda kalmasın diye" (Dio 72.29.2; ikinci anlatı: komutan yaktı). **Ayna kaynağın içinde:** okunmayan mektuplar ↔ okunan defter. Rahatsız eden: o başkalarının gizli mektuplarını okumayı reddetti, biz onun gizli defterini kişisel gelişim kitabı gibi okuyoruz. Hüküm açık: saygı mı, ihlal mi?
+- **Bedel ve tepki (doruk, 175):** "Korktuğum tek şey ödülden mahrum kalmak: bana haksızlık edeni affetmek" (Dio 72.26.2). General öldürülür, ödül alınır; başına bakmaz (72.28.1); mektupları okumadan yaktırır. Kurye "ben" 2 burada. Bedel 1 (savaş, X.10 örümcek) ve bedel 3 (son fatura, Commodus) çevresinde.
+- **Okuyucu sahnesi: defterin yolculuğu.** Başlıksız defter; çağdaşları anmaz (K2'de sınanacak); bir piskopos (Arethas, ~900) eskimiş nüshasını yeniletir; Suda on iki kitap sayar; 1559'da Zürih'te Xylander basar, kullandığı el yazması kayıp (Long girişi 756–785). Sokrates aynası tek cümle: o hiç yazmadı, başkası yazdı; Marcus yalnız kendine yazdı, herkes okudu.
+- **Başlık (soru değil):** **"Marcus Aurelius'un Kimseye Açmadığı Defter"** (43). Merkezin örneği "Marcus Aurelius Kimse Okumasın Diye Yazdı" (41) kapak A "KENDİNE YAZDI" ile "yazdı" tekrarı yaptığı için yedek; kapak A değişirse o seçilir.
+- **Kapak A:** "KENDİNE YAZDI" · **siluet içinde sahne** (merkez: kalsın). Vaat 0:00.
+- **Kapak B:** "ADLARINI BİLMEK İSTEMEDİ" · **kanıt nesnesi**: mangalda açılmamış bağlı tomarlar ve mum tabletler, tek renk alev (vurgu İSTEMEDİ); el ya varsa siluet ya hiç. Dönüşüm anı çıktı (Seneca A). Üçlü: Marcus + mühürlü mektup / ihanete uğrayan imparator hainlerin adını öğrenmek istemedi / sen olsan okur muydun? Vaat ~0:15 (A03). Hassasiyet: "kitap yakma" okunmasın.
+- **İskelet:** çerçeveli Harmon (defterin yolculuğu açar ve kapatır). Kanca (çadır, "Sezarlaşma", mektuplar, kurye "ben" 1) · Konfor (12 yaşında filozof pelerini, Epiktetos'un notları) · İhtiyaç (taht) · Eşik (veba, Tuna) · Uyum (defter: Granua, Carnuntum, örümcek, "çocuğunu öperken") · Ödül (general, "en büyük ödül affetmek") · **Bedel** (ödül alınır, mektuplar yanar) · Dönüş (Atina kürsüleri, Mart 180, son fatura) · Değişim (defterin yolculuğu, ayna, son soru, Aristoteles). ~95–110 cümle.
+- **Merak döngüleri:** D1 defter bize nasıl geldi (→ kayıp el yazması) · D2 mektuplarda kimin adı (→ hiç bilinmiyor) · D3 en büyük ödül ne, alındı mı · D4 "doğan güneş" kim.
+- **Duygu eğrisi:** Oidipus (Marcus); defterinki çukurdaki adam.
+- **Paylaşım cümlesi:** "Marcus Aurelius kendisine ihanet edenlerin mektuplarını okumadan yaktırmış, adlarını öğrenip nefret etmek zorunda kalmamak için. Biz ise onun kimseye yazmadığı defterini 1.800 yıldır okuyoruz."
+- **Talep:** değişmedi; ikincil kapı artık **"Kendime Düşünceler"** (35 B; niyet kitap, açıya uyuyor). Konu süzgeci 3/3.
+- **Adıyla anılanlar (≤ 7):** Marcus, Avidius Cassius, Epiktetos, Commodus, Dio (anlatımda "tarihçi Dio": iki Cassius karışmasın), Aristoteles, Platon (tek cümle, gerekirse çıkar).
+- **Görüntü kuralı adayı:** yazı yalnız defterde ve hep aynı kandil ışığında; mektuplar hiçbir planda açılmaz.
+- **Hassasiyet:** önceki listeye ek: yanan tomarlar (kitap yakma okuması), kesik baş görüntüde yok. Hekim söylentisi ve "gladyatör" etiketi kullanılmıyor (merkez onayladı).
+
+## K1 Paketleme, ilk hâl (2 Aralık 2026; merkez şartlı geri çevirdi, arşiv)
 Ayrıntı: `uretim_plani.md`. Kaynak metinler: `kaynak/metin/` (Yunanca *Kendime Düşünceler* Leopold 1908, Long 1862 seçmeleri, HA *Marcus* ve *Commodus* Latince; satır numaralı, kamu malı).
 
 - **Okuma: başkanın önerisi, kullanıcı henüz yazmadı.** YONETIM gereği beklenmeden ilerlendi; iki seçenekli soru (göz + rahatsız eden) `uretim_plani.md` §1.3'te ve sohbette açık.
