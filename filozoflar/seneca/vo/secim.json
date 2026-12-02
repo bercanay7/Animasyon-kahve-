@@ -1,0 +1,21 @@
+{
+ "s00": "s00_b.mp3",
+ "s01": "s01_b.mp3",
+ "s02": "s02_b.mp3",
+ "s03": "s03_b.mp3",
+ "s04": "s04_a.mp3",
+ "s05": "s05_b.mp3",
+ "s06": "s06_a.mp3",
+ "s07": "s07_b.mp3",
+ "_olcut": "2 Aralık. 16 çekimin hepsinde kelime listesi tts ile birebir (atlanan/yinelenen kelime yok; ElevenLabs kelime zamanları girdi metninin hizalaması olduğu için okunuş hatasını göstermez, kulakla dinlenmeli). Hiçbir çekimde cümle içinde > 1,2 sn ölü duraklama yok (en uzun sessizlik 0,74 sn). İki çekim bu ölçütlerde eşit olunca seçim: cümle sonu nefesi (RMS sessizlik medyanı) daha uzun, tempo daha sakin, ElevenLabs hizalamasında [calmly] etiketinin cümle arasını sıfıra indirdiği yer olmayan çekim (zaman çizelgesi daha güvenilir). s04 ve s05 için servis kelime zamanı vermedi: hizalama yerel (tools/hizala_cumle.py → vo/yerel/; s03_a'da ElevenLabs zamanlarıyla sınandı: cümle başları ±0,2 sn, kelime medyan sapması 0,12 sn).",
+ "_gerekce": {
+  "s00": "b: 'yazdıklarına. Ve bir soruya' geçişinde a'nın hizalaması 0,08 sn; b'de cümle aralığı en az 0,20, 'Seneka, Neron'u' arasında 0,32 sn soru vurgusu; b 1,2 sn daha sakin (11,2 harf/sn).",
+  "s01": "b: cümle aralığı medyanı 0,40 (a 0,30, a'da 'bir. Sarayda' 0,08); duraklama medyanı 0,51 / 0,46.",
+  "s02": "b: cümle aralığı en az 0,28 (a'da 'benim. Kılıcım' 0,08); duraklama medyanı 0,49 / 0,47.",
+  "s03": "b: cümle aralığı en az 0,24 (a'da 'yaşlı? Neden' 0,04); öteki ölçüler eşit.",
+  "s04": "a: iki çekim eşit (yerel hizalama, cümle aralığı en az 0,41); a'nın duraklama medyanı 0,50 / 0,47, 0,6 sn daha sakin.",
+  "s05": "b: bedel bölümü; cümle aralığı en az 0,45 (a 0,31), duraklama medyanı 0,50 / 0,46.",
+  "s06": "a: b'de 'kaldı. Yüzü' hizalaması 0,04; a daha sakin (11,3 harf/sn), cümle aralığı en az 0,31.",
+  "s07": "b: kapanış; a'da üç cümle geçişi 0,04 (hizalama) ve 'var:' gerilmiş; b'nin cümle sonu sessizlikleri 0,53–0,60 sn ('filozoftu.', 'bölümünde.'), daha sakin bitiş."
+ }
+}

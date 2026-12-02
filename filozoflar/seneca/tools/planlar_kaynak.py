@@ -92,7 +92,7 @@ P = [
  ('F09', 'SOFRA', 'yakın', "Paulina'nın profili; başını kaldırır", [('F09@ölecek', "gözler Seneca'ya"), ('F09@çıkmıyor', "Seneca başını eğer")], CUT, "", "mouthFlat"),
  ('F10', 'BANYO', 'ayrıntı', "Kandil ve gölge: iki gölge duvarda yan yana; buhar başlar", [('F10@damarlarını', "kandil söner gibi kısılır; gölgeler kıpırdamaz")], CUT, "", "Yara, kan, bıçak görüntüsü yok"),
  ('F11', 'BANYO', 'orta', "Seneca yatar, Paulina'yı kapıya yönlendirir; köleler Paulina'yı öteki odaya götürür", [('F11@gecikiyor', "Seneca'nın eli yavaşça kalkar"), ('F11@odaya', "kapı kapanır")], CUT, "", "Yatan beden kefen gibi değil: örtü göğüste, kol dışarıda (Sokrates aynası)"),
- ('F12', 'TABLET', 'yakın', "Kâtipler hızla yazar; Seneca konuşur (gölge)", [('F12@kâtiplerini', "iki kâtip oturur"), ('F12@yazdırıyor', "tabletler dolar")], CUT, "", "Kâtipler sırasız"),
+ ('F12', 'TABLET', 'yakın', "Kâtipler hızla yazar; Seneca konuşur (gölge)", [('F12@kâtip', "iki kâtip oturur"), ('F12@yazdırıyor', "tabletler dolar")], CUT, "", "Kâtipler sırasız"),
  ('F13', 'BANYO', 'geniş', "Öteki oda: haberci koşarak gelir; köleler Paulina'nın yanında", [('F13@ölmeyecek', "haberci durur"), ('F13@söylemişti', "kısa geri dönüş: E05'in sarılması bir panelde")], CUT, "", ""),
  ('F14', 'BANYO', 'yakın', "Paulina'nın kolları sargıyla bağlanır; yüzü yana dönük, gözler kapalı", [('F14@sargıyla', "sargı dolanır"), ('F14@kendinde', "Paulina'nın parmakları kıpırdar")], CUT, "", "Sargı beyaz değil keten rengi; kan yok"),
  ('F15', 'YUNAN', 'ayrıntı', "Fresk duvarında küçük çerçeveli kırmızı figür vazo resmi: kâse ve oturan yaşlı adam", [('F15@Atina', "çerçeve aydınlanır")], CUT, "", "Kâse kupa/kutsal kâse değil (Sokrates dersi)"),
