@@ -39,6 +39,20 @@ Bu dosya bu videonun dersleri. Birden çok videoda doğrulananı `CLAUDE.md`'ye 
 - Teslim kopyası 747,4 sn'de bitirildi (son 3 sn'de ses sönüyor). P100 zaten bitiş ekranı için kurulmuştu: sağda iki boş alan.
 - **Ders:** plan listesinde bitiş ekranı planının başlangıcı "ekranda" sözcüğüne değil, filmin son 20 saniyesine göre denetlenmeli. Seslendirmeden sonra `DUR − 20 ≤ ekranda` kontrolü yapılmalı.
 
+## Fable son okuması (K4)
+- **Üç izleyicinin ortak düşüşleri** kanalın bilinen derslerinin yerleriydi:
+  - art arda belge ve çekince (10:40–11:09);
+  - kancadan sonra yoğun ön hikâye (Otuzlar, 1:29–1:56);
+  - karanlık;
+  - açılan bir merakın yorumsuz kapanması (horoz borcu);
+  - hikâye bittikten sonra yeni ad (Epiktetos).
+  Seslendirme sabit olduğu için yalnız görüntüyle karşılanabilenler düzeldi; kalanlar bu derse yazıldı.
+- **Çekince ölçüsü:** doğru bilgi kuralı çekinceyi gerektirir, ama aynı bölümde art arda üç çekince en çarpıcı cümleyi söndürüyor. Bir kez ve sahnenin başında söylenir.
+- **Açılan merak bir okumayla kapanır:** "son cümlesi ne olur?" sorusu "tartışılıyor" ile bitmemeli; en az bir yorum, "bir okumaya göre" diye işaretli.
+- **Hassasiyet merceğinin asıl bulguları listede yoktu:** yan yana konan figürlerin çakışması (kucağa giren bacak, karşılaşan profiller, karna gömülü yüz), dik rulo + kol = haç, kapı kirişinde başsız beden. Kural adayı (merkeze): hücre gibi kalabalık iç mekânlarda figür siluetleri birbirine değmez; değecekse ilişki (sarılma, omuz) bilerek çizilir.
+- **Kulak da simge olabilir:** yatan başta kulağın "c" çizgisi gülümseme okundu. Sakalsız figürde motorun varsayılan ağzı hafif yukarı kıvrık; ölüm ve bedel sahnelerinde `mouthFlat`.
+- **Düzeltme yeni çakışma üretir:** iki düzeltme ilk denemede komşu figürle çakıştı. Düzeltilen her plan ve aynı seti kullanan komşu planlar yeniden kareye bakıldı.
+
 ## Kaynak
 - **Tablodaki Platon:** Met kaydı üç oturumda okunamadı (429). Almanca Wikipedia'nın dayandığı de Nanteuil monografisi ikinci kaynak oldu. Anlatımın temkinli cümlesi ("genellikle Platon olarak tanımlanır") bu belirsizliği karşılıyor.
 - **"Otuz gün":** *Phaidon*'da yok, Ksenophon okunmadı, Diogenes Laertios "birkaç gün" diyor. Sayı verilmedi. Açıklamada da okunmamış kaynağa sayı atfedilmedi.
