@@ -294,7 +294,7 @@
   {
    "id": "D12",
    "bolum": "Hücre",
-   "tts": "[calmly] Çocuklarını yüzüstü bırakıyorsun dedi Kriton. Ya hiç çocuk yapmayacaktın, ya da onları büyütecektin.",
+   "tts": "[calmly] Çocuklarını yüzüstü bırakıyorsun, dedi Kriton. Ya hiç çocuk yapmayacaktın, ya da onları büyütecektin.",
    "alt": "\"Çocuklarını yüzüstü bırakıyorsun\" dedi Kriton. \"Ya hiç çocuk yapmayacaktın, ya da onları büyütecektin.\"",
    "kaynak": "KR 45c-d."
   },
@@ -315,15 +315,15 @@
   {
    "id": "D15",
    "bolum": "Hücre",
-   "tts": "[calmly] Sürgünü mahkemede kendin seçebilirdin derler. Seçmedin, ölümü tercih ettin.",
+   "tts": "[calmly] Sürgünü mahkemede kendin seçebilirdin, derler. Seçmedin, ölümü tercih ettin.",
    "alt": "\"Sürgünü mahkemede kendin seçebilirdin\" derler. \"Seçmedin, ölümü tercih ettin.\"",
    "kaynak": "KR 52c."
   },
   {
    "id": "D16",
    "bolum": "Hücre",
-   "tts": "[calmly] Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.",
-   "alt": "\"Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.\"",
+   "tts": "[calmly] Yasalar ekler: Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.",
+   "alt": "Yasalar ekler: \"Şimdi ölürsen haksızlığa uğramış olarak ölürsün. Ama sana haksızlık eden biz değiliz, insanlar.\"",
    "kaynak": "KR 54b-c ('you will go away wronged ... not by us, the laws, but by men'). Fable E4: 'gidersen' kaçış sanılıyordu."
   },
   {
@@ -446,7 +446,7 @@
   {
    "id": "E14",
    "bolum": "Son gün",
-   "tts": "[calmly] Başkaları bana lanet ederdi dedi görevli. Sen burada gördüğüm en soylu, en yumuşak insandın. Sonra ağlayarak döndü ve çıktı.",
+   "tts": "[calmly] Başkaları bana lanet ederdi, dedi görevli. Sen burada gördüğüm en soylu, en yumuşak insandın. Sonra ağlayarak döndü ve çıktı.",
    "alt": "\"Başkaları bana lanet ederdi\" dedi görevli. \"Sen burada gördüğüm en soylu, en yumuşak insandın.\" Sonra ağlayarak döndü ve çıktı.",
    "kaynak": "PH 116c-d. tts 'bana' (Fable E2)."
   },
@@ -575,8 +575,8 @@
   {
    "id": "F03",
    "bolum": "Platon",
-   "tts": "[calmly] Kendi hastalığından emin olmayan yazar olmaz. Neden sanırım dedi? Metin susar.",
-   "alt": "Kendi hastalığından emin olmayan yazar olmaz. Neden \"sanırım\" dedi? Metin susar.",
+   "tts": "[calmly] Kendi hastalığından emin olmayan yazar olmaz. Neden sanırım diye yazdı? Metin susar.",
+   "alt": "Kendi hastalığından emin olmayan yazar olmaz. Neden \"sanırım\" diye yazdı? Metin susar.",
    "kaynak": "Yorumun gerekçesi olgu: 'I think' PH 59b. Hüküm açık.",
    "isaret": "açık hüküm"
   },
@@ -678,7 +678,7 @@
    "id": "F17",
    "bolum": "Platon",
    "tts": "[calmly] Beş yüz yıldan fazla sonra, Epiktetos adında bir filozofun derslerinden derlenen küçük bir el kitabı, Sokrates'in sözleriyle biter: Kriton, tanrılar böyle istiyorsa öyle olsun. Beni öldürebilirler, ama bana zarar veremezler.",
-   "alt": "Beş yüz yıldan fazla sonra, Epiktetos adında bir filozofun derslerinden derlenen küçük bir el kitabı, Sokrates'in sözleriyle biter: \"Kriton, tanrılar böyle istiyorsa öyle olsun. Beni öldürebilirler, ama bana zarar veremezler.\"",
+   "alt": "Beş yüz yıldan fazla sonra, Epiktetos adında bir filozofun derslerinden derlenen küçük bir el kitabı, Sokrates'in sözleriyle biter: \"Kriton, tanrılar böyle istiyorsa öyle olsun.\" \"Beni öldürebilirler, ama bana zarar veremezler.\"",
    "kaynak": "Encheiridion son bölüm (Carter çevirisi, classics.mit.edu; alt ajan okudu): 'O Crito, if it thus pleases the gods, thus let it be. Anytus and Melitus may kill me indeed, but hurt me they cannot.' Kaynağı KR 43d ve AP 30c-d. Derleyen Arrianos (adı verilmedi). Merkez: 2. bölüm Epiktetos."
   },
   {

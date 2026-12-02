@@ -48,3 +48,13 @@ Ayrıntı: `uretim_plani.md`.
 - `analiz/tahminler.md`: SK1–SK3 (`tahminler.md`).
 - Seri dersi: Fable'ın beş engelleyicisinin üçü (yıl, zamir, kişi karışması) `tts` ile `alt` ayrımından ya da cümle değişirken kişinin adının kaybolmasından doğdu. Öneri: `tts` ile `alt`'ı sayı yazımı dışında otomatik karşılaştıran küçük bir denetim (`araclar/analiz/`).
 - ElevenLabs bağlayıcısı `account_get_usage` için izin istiyor (yeniden bağlanmalı).
+
+## Seslendirme (3 Aralık; K2 ile K3 arası)
+- Merkez K2 GEÇTİ notundan sonra kullanıcının onayıyla üretildi. Akış `4HJ0JY4L4SzIzHCNSaTX`; kayıt `vo/indirme.json`.
+- Okunuş denemesi (134 kredi) kullanıcıya gönderildi; kulak denetimi kullanıcıda.
+- 6 bölüm × 2 çekim, **toplam 21.132 kredi** (deneme dahil). Tahminim 19.200'dü: bu modelde `[calmly]` etiketleri de ücretleniyor (s00: 545 = etiketli karakter). Onay sorusundaki ~20.800'e yakın.
+- Üretimden önce yakalanan sorun: tırnaklar `tts`'ten atılınca konuşma cümleleri anlatıcının cümlesi gibi okunacaktı ("…bırakıyorsun dedi Kriton"; D16'da konuşanın yasalar olduğu belirsiz). s03–s05 üretilmeden düzeltildi ("Yasalar ekler:", virgüller). s00–s02'de bu kalıp yoktu.
+- Seçim (`vo/secim.json`): iki çekim arasında kusur farkı yok; hizalama uyarıları iki çekimde aynı yerlerde (vurgulu kısa sözler). Tempo için kısalar seçildi.
+- `vo/vo.wav` + `timeline.js`: **12:44** (bitiş kuyruğu 20 sn dahil). A vaadi 0:00.6–0:05.6, B vaadi ~0:12, hikâye B01 **0:41**, mahkeme C01 **2:06**, kâse E17 8:16, son söz E25 9:06, Platon bölümü F01 9:44, son soru F19 12:19.
+- **Sapma:** merkezin "mahkemeye en geç ~1:45" hedefi 21 sn aşıldı (Emrullah saniyede ~1,9 kelime okudu; tahminim 2,1'di). Kredisiz kısaltma hazır: `build_vo.py`'ye `"cikar": true` desteği eklendi. Adaylar ve süreleri: B07 Platon şiirlerini yakar (8,4 sn), B05 Delfi (8,4; ama C11'deki "Delfi'deki tanrı"nın ekimi), B08+B09 Otuzlar (16,7; ama D19'daki çelişkinin yarısı ve B10'un bağlamı). Başkanın önerisi: B07'yi çıkarmak (C01 ~1:57) ya da sapmayı gerekçesiyle tutmak; karar merkezde.
+- `tools/merge.json` elle düzeltildi (merge_uret.py "MÖ"yü tek sözcük sayıyordu). Merkeze araç notu: merge_uret.py kısaltma ve çok sözcüklü rakamda kayıyor.

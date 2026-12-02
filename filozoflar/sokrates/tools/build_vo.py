@@ -24,7 +24,8 @@ adlar = []
 for b in bol:
     if b['ad'] not in adlar: adlar.append(b['ad'])
 secs = [(b['onek'], b['ad'], [byid[i] for i in b['ids']], k == len(bol) - 1 or bol[k + 1]['ad'] != b['ad']) for k, b in enumerate(bol)]
-SIRA0 = [(b, [x['id'] for x in sg]) for _, b, sg, _ in secs]
+# Sokrates (3 Aralık): senaryoda "cikar": true işaretli cümle çekimde hizalanır ama filme girmez (kredisiz kısaltma).
+SIRA0 = [(b, [x['id'] for x in sg if not x.get('cikar')]) for _, b, sg, _ in secs]
 # rev3 (25 Kasım): yamalanan cümleler bölüm çekiminde eski okunuşla (cekim_tts) hizalanır; cekim_tts == '' olan cümle o çekimde yok.
 # Yama çekimleri (vo/yama/bolumler.json + vo/yama/secim.json) sonra işlenir ve CLIP'i ezer; düzey eski klibin sesli RMS'ine eşitlenir.
 YAMA = []

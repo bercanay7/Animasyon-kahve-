@@ -1,0 +1,65 @@
+{
+ "flow_id": "4HJ0JY4L4SzIzHCNSaTX",
+ "voice": "Emrullah",
+ "voice_id": "DpEiQMnL9WxMsymCsjPY",
+ "model": "eleven_v4",
+ "not": "3 Aralık 2026: kullanıcının onayı ('Krediyi onaylıyorum'; teyitte 'Merkezi bekle', merkez K2 GEÇTİ notundan sonra başlatıldı). 6 bölüm × 2 çekim; her çağrı bir kez. Kredi etiketli karakteri sayıyor (s00: 545).",
+ "deneme": {
+  "node": "X8MQn8Zqx324xVkpCjiC",
+  "session": [
+   "cGpC8YDfCpM3CqJFZvv4"
+  ],
+  "kredi": 134
+ },
+ "cekimler": {
+  "s00": {
+   "node": "LZLQDsb9h0RmwDbK6lrt",
+   "session": [
+    "fEAd2ulG7ZXwHgQ0YKLg",
+    "2oywHn64kNQrNYX3HuiX"
+   ],
+   "kredi_cekim": 545
+  },
+  "s01": {
+   "node": "JhnA62oRsxeCu9QXQ8gT",
+   "session": [
+    "LMaiWIMdHQTqEA7Tybfn",
+    "9qRgsJmBaCfmZdpiiiDo"
+   ],
+   "kredi_cekim": 1190
+  },
+  "s02": {
+   "node": "3OMcql6nOmhN49YYc9Dc",
+   "session": [
+    "cuLCCAjhQNWJbibvx0NN",
+    "hOHbF9dI9XSl7G1YV7Ts"
+   ],
+   "kredi_cekim": 1679
+  },
+  "s03": {
+   "node": "NQCyOF7fiYTo2dpsNnps",
+   "session": [
+    "KEqLktJCBbONVY8fJ5Yw",
+    "MfEUEmZgnhZpCRL7KcYV"
+   ],
+   "kredi_cekim": 1960
+  },
+  "s04": {
+   "node": "jILj5BGWvrKqNlLB6DSx",
+   "session": [
+    "wjgJi6OtrcJFuwLKBarh",
+    "7DWBIZdkmM512ZAt7Nl7"
+   ],
+   "kredi_cekim": 2792
+  },
+  "s05": {
+   "node": "FN9FArAHbgnTb2UY6NTX",
+   "session": [
+    "6kEo4tmFlZ2nzksivLJj",
+    "KZeYhV6Pn23N4iCJATuk"
+   ],
+   "kredi_cekim": 2333
+  }
+ },
+ "toplam_kredi": 21132
+}

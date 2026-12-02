@@ -1,0 +1,31 @@
+{
+ "_not": "Duraklar (sn): gap cümleden sonraki sessizlik; secGap bölüm sonu eki; once açılış; sonra bitiş ekranı kuyruğu (son 20 sn). Bedel ve okuyucu anlarında uzun nefes.",
+ "once": 0.4,
+ "varsayilan": 0.45,
+ "secGap": 1.5,
+ "sonra": 20.0,
+ "gap": {
+  "A01": 0.8,
+  "A02": 0.6,
+  "A04": 0.7,
+  "B03": 0.6,
+  "B09": 0.7,
+  "C08": 0.9,
+  "C11": 0.8,
+  "C13": 1.0,
+  "D07": 0.7,
+  "D18": 0.9,
+  "E05": 0.7,
+  "E11": 0.9,
+  "E16": 0.8,
+  "E17": 1.2,
+  "E19": 1.5,
+  "E25": 2.0,
+  "E26": 1.0,
+  "E27": 1.5,
+  "F02": 0.9,
+  "F07": 0.8,
+  "F16": 1.2,
+  "F17": 1.0
+ }
+}

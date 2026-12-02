@@ -1,0 +1,5 @@
+{
+ "_not": "Altyazıda tek sözcük, seslendirmede birden çok sözcük. merge_uret.py üretti, C01 ve F12 elle düzeltildi (araç MÖ'yü tek sözcük sayıp kaydırıyordu).",
+ "C01": {"MÖ": 2, "399.": 4},
+ "F12": {"1787'de": 5, "Jacques-Louis": 2}
+}
