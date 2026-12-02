@@ -318,10 +318,11 @@ const D_PRE = 'ΚΑΙΑΝΤΙΣΘΕΝΗΣΗΝΔΕΚΑΙΚΤΗΣΙΠΠΟΣΟΠΑ�
 const D_LINES = (() => { const L = []; for (let i = 0; i < D_PRE.length; i += 12) L.push(D_PRE.slice(i, i + 12)); L.push('ΠΛΑΤΩΝΔΕ', 'ΟΙΜΑΙΗΣΘΕΝΕΙ'); return L.map((s, k) => ({ s, y: 22 + k * D_DY })); })();
 const D_NL = D_LINES.length, D_LW = D_NL - 3; // D_LW: plan başında yazılmakta olan satır; son iki satır anahtar cümle
 function dipX(s, h, p, ls = D_LS) { const g = [...s].map(ch => DIP[ch] || DIP[' ']), n = g.length, q = p * n; let x = 0; for (let i = 0; i < n; i++) { const w = g[i][0] * h; if (q <= i) break; x += Math.min(1, q - i) * w + (q >= i + 1 ? ls * h : 0); } return x; }
+// Filmde kullanılmıyor (SAHİP-1 ve SAHİP-3 kendi takvimlerini yazdı); Wd sayımı film düzenine (0 tabanlı) çevrildi, 3 Aralık.
 function dTimes() {
   const F = 'F02';
-  return { y0: ZAMAN.planId('D').t0, yaz: Wd(F, 'yazar.', 1, true), iki: Wd(F, 'İkisi'), mah: Wd(F, 'mahkemede:'), ora: Wd(F, 'oradaydım.', 1, true), uc: Wd(F, 'Üçüncüsü'),
-    pl: Wd(F, 'Platon', 2), plE: Wd(F, 'Platon', 2, true), /* ikinci 'Platon': alıntıdaki */ has: Wd(F, 'hastaydı'), san: Wd(F, 'sanırım.'), sanE: Wd(F, 'sanırım.', 1, true) };
+  return { y0: ZAMAN.planId('D').t0, yaz: Wd(F, 'yazar.', 0, true), iki: Wd(F, 'İkisi'), mah: Wd(F, 'mahkemede:'), ora: Wd(F, 'oradaydım.', 0, true), uc: Wd(F, 'Üçüncüsü'),
+    pl: Wd(F, 'Platon', 1), plE: Wd(F, 'Platon', 1, true), /* ikinci 'Platon': alıntıdaki */ has: Wd(F, 'hastaydı'), san: Wd(F, 'sanırım.'), sanE: Wd(F, 'sanırım.', 0, true) };
 }
 // satırların yazılma oranı ve kalem ucu (düzlem koordinatı)
 function dWrite(t) {
