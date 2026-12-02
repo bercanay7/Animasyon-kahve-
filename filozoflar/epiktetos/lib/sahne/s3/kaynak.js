@@ -120,9 +120,9 @@
   // Yakın (N) bacak sakat: kısa, alçak, sert adım; değnek onunla birlikte ilerler. Uzak (F) bacak uzun adım; o salınırken ağırlık sakat bacak + değnekte, kalça düşer.
   // o: {x0, fl, s, dir, t0 (yürümeye başlar), t1 (durur), rate (adım/sn), lk, seed, look (baş öne eğilir 0..1), alpha}
   S3.limpState = (t, o) => {
-    const rate = o.rate || 1.35, a = o.t0 ?? -1e9, b = o.t1 ?? 1e9, g = u => ramp(u, a, a + .35, E.io2) * (1 - ramp(u, b - .45, b, E.io2));
+    const rate = o.rate || 1.35; if (o.free) return t * rate; // sürekli yürüyüş (pano içinde)
+    const a = o.t0, b = o.t1, g = u => ramp(u, a, a + .35, E.io2) * (1 - ramp(u, b - .45, b, E.io2));
     let q = 0; if (t > a) { const t2 = Math.min(t, b), n = Math.max(2, Math.ceil((t2 - a) * 90)), dt = (t2 - a) / n; for (let i = 0; i < n; i++) q += g(a + (i + .5) * dt) * dt * rate; }
-    if (o.cycle) q = (o.q0 || 0) + ((t - (o.tc || 0)) * rate) % (o.cycle * 2) + 0; // döngülü (pano içinde)
     return q;
   };
   S3.limp = (ctx, t, o) => {
@@ -332,10 +332,9 @@
   // ── üç anlatı panoları (P061, P068, P073 kullanır): 0 efendinin elleri, 1 topal yürüyüş, 2 hasta yatağı ──
   S3.tri = (ctx, t, k, x, y, w, h, o = {}) => {
     if (k === 0) S3.panel(ctx, x, y, w, h, o.f0 ? o.f0[0] : 720, o.f0 ? o.f0[1] : 700, o.z0 || 2.1, c => { const R = S3.kancaWorld(c, t, .42, { still: true, lamp: false }); if (o.ring) S3.ringGlow(c, R, o.ring, t); }, o);
-    else if (k === 1) { const q = S3.limpState(t, { rate: 1.1, t0: -1e9, t1: 1e9 }), x0 = 420 - (q * 11.5 * 6) % 2000;
-      S3.panel(ctx, x, y, w, h, x0 + q * 11.5 * 6 + 70, 640, o.z1 || 1.55, c => { epkGlaze(c, { x: 960, y: 460, r: 1300 }); c.save(); c.translate(-(q * 11.5 * 6) % 2000 + 0, 0); c.restore();
-        c.fillStyle = SK.groundD; c.fillRect(-4000, -4000, 12000, 12000); epkGlaze(c, { x: x0 + q * 69 + 70, y: 460, r: 1300 }); wallBand(c, 150); epkFloor(c, 900);
-        S3.limp(c, t, { x0, fl: 900, s: 6, dir: 1, t0: -1e9, t1: 1e9, rate: 1.1, seed: 9 }); }, o); }
+    else if (k === 1) { const q = S3.limpState(t, { rate: 1.1, free: true }), x0 = -(q * 69) % 1380, cx = x0 + q * 69 + 70; // kamera yürüyeni izler (adım 11,5 × s=6)
+      S3.panel(ctx, x, y, w, h, cx, 640, o.z1 || 1.55, c => { epkGlaze(c, { x: cx, y: 460, r: 1300 }); wallBand(c, 150); epkFloor(c, 900);
+        S3.limp(c, t, { x0, fl: 900, s: 6, dir: 1, rate: 1.1, free: true, seed: 9 }); }, o); }
     else S3.panel(ctx, x, y, w, h, 1140, 640, o.z2 || 1.5, c => S3.bedWorld(c, t, { s: 7.2 }), o);
   };
 
