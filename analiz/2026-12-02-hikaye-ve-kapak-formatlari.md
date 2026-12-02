@@ -109,3 +109,8 @@ Kayıt: `araclar/ADAYLAR.md`, 2 Aralık.
 1. Medusa'da "aslında kurbandı" tek başına yeni bir göz değil. Okuyucu bundan ayrışmalı: Cixous'nun "Medusa'nın Gülüşü" (korkulan yüzün gülmesi) ya da **bir nesnenin yolculuğu**: kesik başın Perseus'tan Athena'nın kalkanına, oradan Yerebatan Sarnıcı'ndaki iki sütun kaidesine uzanan yolculuğu. Bu, kullanıcının öne aldığı üç bakıştan biri ve İstanbul bağı veriyor. Yerebatan'daki başların kökeni kaynakla doğrulanır.
 2. Mit kapakları "yapay zekâ mitolojisi" gibi görünmemeli: gerçekçi parlak yüz ve turuncu-sepya, aramada kalabalığın rengi. Kodla çizilmiş üslup ayrışma unsurudur ve kapakta görünür. Medusa için soğuk taş paleti (bakış taşa çevirir) rakip akış testiyle denenir.
 3. Rakip akış testi, mit serisinde her bölümün kapak taslağında çalıştırılır.
+
+### Dördüncü mesaj: kapak biçimleri 10–36 (liste tamamlandı)
+Liste böylece baştan sona okundu (9 ve 12–14'ün yalnız başlıkları ekranda). Toplam: ~100 biçimden 19'u menüye uyarlandı, gerisi sunucu yüzü, para vaadi, liste ya da doygun palete dayanıyor. Bu turdan üç biçim girdi: **anlatı ve gerçek** (25), **yırtık yüzey** (33), **hangisi?** (30); buzdağı (26) kapak değil, yapı fikri olarak not edildi. Ayrıntı: `kanal/KAPAK_DERSLERI.md`.
+
+**Başkanın notu:** menü artık yeterince geniş. Daha fazla dış liste eklemek kararı kolaylaştırmaz, zorlaştırır. Sıradaki değer okumada değil denemede: Medusa'nın iki kapağı bu menüden iki farklı biçimle yapılır, rakip akış testinden geçer ve "Test ve karşılaştır" hangisinin tuttuğunu kanalın kendi verisiyle söyler. Medusa için en güçlü iki aday: **anlatı ve gerçek** (Ovidius'un Medusa'sı / Yerebatan'daki baş) ve **kırık simge** ya da **dönüşüm anı** (saç ↔ yılan).
