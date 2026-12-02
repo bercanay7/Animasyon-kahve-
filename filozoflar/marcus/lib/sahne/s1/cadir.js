@@ -214,8 +214,8 @@ window.s1ortak = (() => {
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, lampX + 60, lampY - 40, 760, 'rgba(255,214,150,.5)'); ctx.restore();
     // koparma: yakın el ekmekte → küçük parçayla göğüs önüne (ağız hizasının altında); öteki el pelerinin içinde (kucakta)
     const br = ramp(t, tY - .3, tY + .5, E.io2), lift = ramp(t, tY + .5, tY + 1.4, E.io2) * (1 - ramp(t, tY + 3.2, tY + 4.2, E.io2));
-    const DY = fl - 236, loaf = [1010, DY - 34];
-    const hN = lerp2(lerp2([890, DY - 60], [loaf[0] - 18, loaf[1] - 8], br), [835, DY - 128], lift);
+    const DY = fl - 236, loaf = [935, DY - 34];
+    const hN = lerp2(lerp2([858, DY - 44], [loaf[0] - 16, loaf[1] - 6], br), [830, DY - 120], lift);
     let fRef = null;
     const R = O.desk(ctx, t, { write: 0, up: .7, lk: MAR.LK_MAR, hN, hF: [790, DY + 30], handN: 'fist', handF: 'fist', pen: false, scroll: false, ink: false,
       onDesk: (c) => {
