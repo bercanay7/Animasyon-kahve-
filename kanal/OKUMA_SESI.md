@@ -8,7 +8,7 @@ Bu dosya iki iş görür:
 
 `kanal/BAKIS.md` kanalın ilkeleridir (28 Kasım, on soru). Bu dosya o ilkelerin kullanıcının elinde nasıl işlediğidir. Eğilim kural değildir; başkan bir eğilimi bir videoda bilerek dışarıda bırakabilir. Kopya da değildir: amaç kullanıcının yerine yazmak değil, onun ilk cümlesine yakın bir yerden başlamak.
 
-## Eğilimler (6 okumadan; her biri kanıtıyla)
+## Eğilimler (6 okumadan ve iki dış gerekçeden; her biri kanıtıyla)
 
 1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus.
    - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
@@ -16,6 +16,7 @@ Bu dosya iki iş görür:
    - Sokrates: "geride bıraktığını düşündüğü şey ailesi değil… düşünsel bir miras."
    - Seneca: Paulina'yı göz yapmak "melodram, kurban psikolojisi"; "iyi ölüm her şeyi temize çıkarır mı" klişe.
    - Marcus: "affetmeyi ödül saymak" romantik.
+   - Aristoteles (Gemini gerekçesi): "ölümüne ilke" romantizmini, klişe kahramanlığı ve siyah-beyaz ahlakçılığı da sevmez. Sınırını kabul eden insanın gri alanını daha gerçek bulur: kaçış, pragmatizm ile hayatta kalma içgüdüsünün rasyonel birleşimi. **Sonuç:** Sokrates'in kalışı bile yüceltilmez; bedel ödeyen kahraman değil, karar veren insandır.
 3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar.
    - Epiktetos: rahatsız eden "zalime ihtiyacımız."
    - Seneca: "sistemin içinde kalıp onu düzeltebileceğine inanan aydının bu inancı ne zaman ortaklığa döner?"
@@ -24,6 +25,7 @@ Bu dosya iki iş görür:
 5. **Bugüne köprü: bağlamından koparılıp tüketilen düşünce.** Felsefenin öğüt, alıntı ve kişisel gelişim malzemesi olarak satılmasına net bir tavrı var.
    - Seneca: "öğütleri, yazıldıkları saraydan koparılıp raflarda satılıyor." Marcus: tüketim notu.
    - **Başkanın uyarısı:** bu en güçlü eğilim, ama her videonun sonunda tekrar ederse kalıba döner. Seri içinde bir kez tam söylenir (Seneca), sonrakilerde başka bir yüzü bulunur (Marcus: tüketim değil izinsiz okuma).
+   - **Nüans (Aristoteles):** uydurma ya da sığ alıntı (Durant'ın Aristoteles'e mal edilen sözü) onu rahatsız etmez, güldürür. Rahatsız eden yüzeyselleşme değil, gerçek bir düşüncenin bağlamından koparılmasıdır (Seneca). Tahmin ederken ikisini karıştırma.
 6. **İzleyicinin etik konumu.** Kurbanı ya da kahramanı izleyen bizi de hikâyenin içine koyar; izleyiciyi masum seyirci bırakmaz.
    - Marcus: "mahremiyete saygı duyan adamın mahremiyeti kalmadı", ve onu okuyan biziz.
 7. **Kaynak tartışması değil hikâye.** Kaynakların çekişmesini anlatının merkezine koymaz. İki anlatı varsa bir cümle yeter.
@@ -35,7 +37,10 @@ Bu dosya iki iş görür:
    - Seneca: "söylem ile eylem arasındaki açıklık"; "söylediği gibi yaşamayanın sözü yalan mı olur?"
    - Aristoteles: köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet.
    - **Başkanın notu:** iki bölümde yön ters. Seneca'da söz eylemden iyiydi; Aristoteles'te eylem sözden iyi. Bu bir tekrar değil ayna, yine de anlatım bunu açıkça kurmalı.
-11. **Nesne değil insan, ama yapı düşünür.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama seçim anında insanı seçer (Aristoteles'te kitaplar değil kaçan adam). Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
+   - Kendi sorusu (Aristoteles): "Bu ikiyüzlülük mü, yoksa teorinin gerçek hayat karşısındaki çaresizliği mi?" Sevdiği ironi şu: sistem kuran adam kendi soğuk mantığına insani bir refleksle yenilir.
+11. **Bakış karar veren öznede.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama onun için ikincildir. İlgisi metinlerin ya da nesnelerin kaderinde değil, karar veren insanın psikolojik ve ahlaki kırılma anındadır. Aristoteles'te mahzen ve Sulla "bir arşiv tesadüfü" kaldı; göz kaçmaya karar veren adama gitti. Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
+
+12. **Açık soru: Karl Popper.** Gemini, kullanıcının Popper'a ilgisinden söz ediyor; bizde kayıtlı değil. Kullanıcıya bir kez sorulur. Doğruysa "bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) ve konu havuzuyla bağı yazılır.
 
 ## Usul (her yeni bölümde)
 
@@ -53,7 +58,7 @@ Bu dosya iki iş görür:
 | 2 Ara | Epiktetos | göz efendi Epaphroditos; rahatsız eden zalime ihtiyaç | aynı | tuttu | (yok; okuma seslendirmeden sonra soruldu) |
 | 2 Ara | Seneca | göz Paulina | göz Seneca'nın kendi kalemi; rahatsız eden zorbanın yanındaki aydın, cesaret mi ortaklık mı; raftaki öğüt (dış kaynak: Gemini) | tutmadı | melodram karşıtlığı; güç ilişkisinin yanındaki; tüketim tavrı |
 | 3 Ara | Marcus Aurelius | göz defter ve onu okuyan biz | aynı; ek: affetmeyi ödül saymak romantik, tarihsel dedektiflik istemez, tüketim notu (dış kaynak: Gemini) | kısmen | romantizm karşıtlığı; kaynak çekişmesine sabırsızlık |
-| 3 Ara | Aristoteles | göz kitaplar (mahzen); rahatsız eden uydurma Durant sözü | göz kaçan Aristoteles, Sokrates'in aynası (o kaldı, bu kaçtı; korkaklık mı, ders mi, hüküm açık); rahatsız eden yazı ile eylem çelişkisi (köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet). Seçeneklerden seçti, kendi cümlesi yok; dış kaynak yok | tutmadı | nesne değil insan; serinin yapısal aynası; söz ile eylem çelişkisi (eğilim 10); tüketim teması seride iki kez geçtiği için seçilmedi |
+| 3 Ara | Aristoteles | göz kitaplar (mahzen); rahatsız eden uydurma Durant sözü | göz kaçan Aristoteles, Sokrates'in aynası (o kaldı, bu kaçtı; korkaklık mı, ders mi, hüküm açık); rahatsız eden yazı ile eylem çelişkisi (köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet). Seçeneklerden seçti; gerekçeyi sonra Gemini'den getirdi (dış kaynak) | tutmadı | göz karar veren öznede, nesnede değil (eğilim 11); kahramanlık romantizmine de karşı (eğilim 2); söz–eylem makası (eğilim 10); sığ alıntı onu güldürür, rahatsız etmez (eğilim 5 nüansı) |
 
 Toplam: 1 tuttu, 2 kısmen, 2 tutmadı. Eşik henüz yok.
 
