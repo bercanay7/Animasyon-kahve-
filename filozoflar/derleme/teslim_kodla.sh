@@ -13,3 +13,7 @@ ffmpeg -v error -y -i $M -i $A -map 0:v -map 1:a $X -x265-params "pass=2:stats=i
 ffmpeg -v error -y -i $O -map 0:v -map 0:a -vf scale=1280:720:flags=lanczos -c:v libx265 -preset medium -crf 30 -pix_fmt yuv420p -tag:v hvc1 -x265-params log-level=error $C -c:a copy -movflags +faststart teslim/filozoflarin-hayati-telefon.mp4
 rm -f is/x265.log*
 ls -la teslim
+# K4 (3 Aralık): ilk kodlamada AAC 192k gerçek tepeyi −0,9 dBTP'ye çıkardı; ses −0,5 dB ile yeniden kodlanıp görüntüye kopyalandı
+# (−14,5 LUFS / −1,4 dBTP). Telefon kopyası AAC 96k, −1,6 dB (−15,6 LUFS / −1,2 dBTP), 100 MB altı.
+#   ffmpeg -i is/derleme_ses.wav -af volume=-0.5dB -c:a aac -b:a 192k is/ses192.m4a
+#   ffmpeg -i teslim/filozoflarin-hayati.mp4 -i is/ses192.m4a -map 0:v -map 1:a -c copy -metadata:s:a:0 language=tur -movflags +faststart -tag:v hvc1 ...

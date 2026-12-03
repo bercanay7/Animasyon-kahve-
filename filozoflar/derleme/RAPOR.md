@@ -178,3 +178,35 @@ Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + is
 - **Bilinen sınır:** B'nin kontrastı düşük (düz lacivert zemin + tek nesne). Küçük boyda yine de tek odak ve yazı okunuyor; test bunu ölçecek (DR3).
 - Süre rozeti bölgesi: A'da Sokrates'in gövdesinin ucu (%1,8), B'de boş.
 - Sapma (`uretim_plani.md`): B'de nesne sağda değil sol-ortada, uzatan el sağdan giriyor (kâsenin yanında yazıya yer kalmıyordu; yazı tek satır, üstte).
+
+---
+
+## K4 Teslim (3 Aralık)
+
+### Teslim dosyaları (kullanıcıya `SendUserFile` ile gönderildi; depoda değil)
+| Dosya | Ölçüm |
+|---|---|
+| `filozoflarin-hayati.mp4` (YouTube) | 43:00,7; 1920×1080, 30 fps, **H.265 iki geçiş 1,08 Mbps**, 8 bit yuv420p, `hvc1`, BT.709 (renk etiketleri üçü de); AAC 192k, `tur`; **396,5 MiB** (≤ 400 MiB); ses **−14,5 LUFS, gerçek tepe −1,4 dBTP**; çözülme denetimi temiz (hata yok) |
+| `filozoflarin-hayati-telefon.mp4` | 720p H.265 CRF 30, AAC 96k; 88 MiB (100 MB altı: uygulamada indirme düğmesi çıksın diye); −15,6 LUFS / −1,2 dBTP |
+| Kapaklar, SRT, `yayin.md`, `youtube.md` | aynı gönderimde |
+- **AAC tepeyi yükseltti (üçüncü kez: Seneca, Aristoteles):** ilk kodlamada −1,5 dBTP'lik miks AAC 192k'da −0,9'a çıktı. Ses −0,5 dB ile yeniden kodlanıp görüntüye kopyalandı: −14,5 LUFS / −1,4 dBTP. Telefonda 96k daha çok yükseltti (−0,4), −1,6 dB ile düzeldi.
+- **Kodlama süreleri:** H.265 medium birinci geçiş ~32 kare/sn, ikinci geçiş ve telefon kopyasıyla toplam 79,5 dk.
+- **Dokulu kare karşılaştırması (merkezin koşulu):** ara kopya (x264 CRF 14) ile teslim kopyası yan yana, 1:1 kırpım: Sokrates çarşısı (1:00, koyu zemin ve sakal çizgileri), Seneca'nın kır evi freski (23:32, su çizgileri, fıskiye damlaları), Aristoteles'in Lykeion'u (37:36, sütun yivleri ve giysi çizgileri). Fark gözle yalnız sakal çizgilerinde hafif yumuşama; bantlanma ya da blok yok. 60 sn'lik örnekte SSIM 0,977 (16,5 dB).
+- **Bitiş ekranı:** son 20 sn 42:41–43:00,7; anlatım 42:35'te bitiyor, "ekranda" sözcüğü derlemede yok. Son kare Aristoteles'in kapanışı (solda Sokrates ve kâse, orta-sağ boş).
+- **Kapak testi:** A ve B (K3 tablosu); B'de kol merkezin tavsiyesiyle opak (lacivert kaldırma koyu teni soluklaştırıyordu), parlaklık 30, tek odak kâse.
+
+### Tahminler (`tahminler.md`, merkez `analiz/tahminler.md`'ye taşır)
+- **DR1:** TV payı beş bölümün ortalamasından yüksek. **DR2:** gösterim başına izlenme süresi serinin en iyi bölümünden yüksek. **DR3:** kapak A, B'yi izlenme süresi payında ≥ %55 ile geçer.
+
+### Kulak denetim listesi (kullanıcıya, `yayin.md` sonunda)
+12:05 Sokrates'te çıkan cümlenin eki · levhalarda sönen müzik ve ~1 sn sessizlik · Seneca ve Marcus'un sorudan hemen sonra levhaya kesilmesi · 0:41 seri levhası · 42:35–43:00 sessiz kapanış · Epiktetos'taki "Nero".
+
+### Merkeze (ortak dosyalar; derleme sohbeti dokunmadı)
+- **Pano (`kanal/DURUM.md`):** derleme teslim edildi (3 Aralık), yayın 4 Ocak 18:00, dal `filozof-derleme`.
+- **`analiz/tahminler.md`:** DR1–DR3.
+- **`kanal/DERSLER.md` adayları:**
+  1. *Derleme hattı:* bölüm klasörünün kopyası + `ARALIK` render + `birlestir.py` (kurgu listesi JSON) yeni çizim ve kredi olmadan ~4 saatte (render) + ~1,5 saatte (birleşim ve teslim) 43 dakikalık video çıkarıyor. Sonraki serinin derlemesi bu klasörden kurulabilir.
+  2. *Köprü cümleleri derlemenin düşmanı:* bölüm sonundaki "sıradaki bölüm ekranda" cümleleri son sorudan 0,4 sn sonra başlıyor ve kendi bitiş ekranı planını getiriyor. Sonraki seride köprü cümlesi son sorudan ≥ 1,5 sn sonra ve kendi planında olsun; bölümün son planı bitiş ekranı çerçevesi çizmesin (Sokrates P100'de olduğu gibi), çerçeve ayrı bir katman olsun.
+  3. *Anlatım izini susturup müziği yeniden üretmek:* müziğin kısması anlatım izinden okunduğu için bir cümleyi sesten çıkarmak kredisiz ve temiz (Aristoteles kapanışı, Seneca ve Marcus nefesi).
+  4. *Uzun videoda 400 MiB sınırı:* 40 dakikayı aşan teslimde H.265 iki geçiş; AAC sonrası tepe yine ölçülür.
+- **Dal:** `main`'e birleştirmeye hazır. Teslim kopyaları ve ara dosyalar (`is/`, `teslim/`) `.gitignore`'da.

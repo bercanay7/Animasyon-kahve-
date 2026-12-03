@@ -10,8 +10,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/filozoflarin-hayati.mp4` | **YouTube'a yüklenecek dosya** (43:00,7). 1920×1080, 30 fps, **H.265** iki geçiş (8 bit, hvc1), AAC 192k, Türkçe ses etiketi, BT.709. Ölçümler K4 raporunda. Dosya adı ana arama ifadesi |
-| `teslim/filozoflarin-hayati-telefon.mp4` | Telefonda izlemek için küçük kopya (720p H.265, ses aynı) |
+| `teslim/filozoflarin-hayati.mp4` | **YouTube'a yüklenecek dosya** (43:00,7). 1920×1080, 30 fps, **H.265** iki geçiş (8 bit, hvc1), 1,08 Mbps; AAC 192k, Türkçe ses etiketi, BT.709; **396,5 MiB**; ses −14,5 LUFS, gerçek tepe −1,4 dBTP (teslim dosyasında ölçüldü). Dosya adı ana arama ifadesi. Depoda değil, sohbette gönderildi |
+| `teslim/filozoflarin-hayati-telefon.mp4` | Telefonda izlemek için küçük kopya (88 MiB; 720p H.265 CRF 30, AAC 96k). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "BİRİ KALDI. BİRİ KAÇTI." (vurgu "KALDI.", kâsenin turuncusu #E07E40). Sokrates'e kâse uzatılıyor (Sokrates bölümü P070, 8:12; aynalı). Vaat 0:00–0:06 ("Kaçabilirdi. Kaçmadı."); "biri kaçtı"nın cevabı 36:42'de Aristoteles |
 | `kapak/B.jpg` | Kapak B, "İLKİ ZEHİRDİ" (vurgu "ZEHİRDİ"). Yalnız kâse ve uzatan el (aynı kare, yakın kırpım). Vaat 0:00–0:05 ("eline zehir dolu bir kâse veriliyor") |
 | `filozoflarin-hayati.tr.srt` | Türkçe altyazı (beş bölümün SRT'si kesimlere göre kaydırılıp birleştirildi; "ekranda" satırları çıktı) |
