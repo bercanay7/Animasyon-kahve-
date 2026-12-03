@@ -909,2295 +909,2295 @@ Sokrates'in sözleriyle biter:
 ama bana zarar veremezler."
 
 199
-00:12:04,400 --> 00:12:07,942
+00:12:04,000 --> 00:12:08,542
 Senden geriye ne kalacak,
 ve onu kim taşıyacak?
 
 200
-00:12:13,627 --> 00:12:18,097
+00:12:14,227 --> 00:12:18,697
 Bir adam, kölesinin bacağını tutmuş,
 yavaş yavaş büküyor.
 
 201
-00:12:18,796 --> 00:12:23,157
+00:12:19,396 --> 00:12:23,757
 Köle gülümsüyor ve sakin bir sesle diyor
 ki: "Kıracaksın."
 
 202
-00:12:24,016 --> 00:12:29,257
+00:12:24,616 --> 00:12:29,857
 Bacak kırılıyor. Köle yine konuşuyor:
 "Söylemiştim, kıracaksın."
 
 203
-00:12:30,416 --> 00:12:32,747
+00:12:31,016 --> 00:12:33,347
 Bu sahneyi bugün herkes anlatıyor.
 
 204
-00:12:32,827 --> 00:12:38,377
+00:12:33,427 --> 00:12:38,977
 Ama Epiktetos'un kendisi, bize ulaşan
 derslerinde onu bir kez bile anlatmıyor.
 
 205
-00:12:39,104 --> 00:12:42,087
+00:12:39,704 --> 00:12:42,687
 Epiktetos, Hierapolis'te,
 bugünkü Pamukkale'de
 
 206
-00:12:42,087 --> 00:12:45,877
+00:12:42,687 --> 00:12:46,477
 doğmuş; Roma'da bir köle,
 sonra bir filozof.
 
 207
-00:12:46,354 --> 00:12:50,297
+00:12:46,954 --> 00:12:50,897
 Ben bu hikâyede bacağı büken
 adama bakıyorum: efendisine.
 
 208
-00:12:50,377 --> 00:12:52,247
+00:12:50,977 --> 00:12:52,847
 Gerçekten o mu kırdı?
 
 209
-00:12:54,197 --> 00:12:56,957
+00:12:54,797 --> 00:12:57,557
 Roma, imparator Nero'nun sarayı.
 
 210
-00:12:57,037 --> 00:13:01,907
+00:12:57,637 --> 00:13:02,507
 Bir adam koridorlarda dilekçe
 tomarlarıyla dolaşıyor: Epaphroditos.
 
 211
-00:13:02,236 --> 00:13:04,167
+00:13:02,836 --> 00:13:04,767
 Kendisi de bir zamanlar köleydi.
 
 212
-00:13:04,247 --> 00:13:07,877
+00:13:04,847 --> 00:13:08,477
 Şimdi azatlı
 ve Nero'nun yazmanlarından biri.
 
 213
-00:13:08,354 --> 00:13:10,377
+00:13:08,954 --> 00:13:10,977
 Epiktetos'un efendisi bu adam.
 
 214
-00:13:10,457 --> 00:13:12,447
+00:13:11,057 --> 00:13:13,047
 Peki nasıl bir efendi?
 
 215
-00:13:13,034 --> 00:13:17,287
+00:13:13,634 --> 00:13:17,887
 Epiktetos yıllar sonra derslerinde
 onu iki sahneyle anlatacak.
 
 216
-00:13:17,707 --> 00:13:22,497
+00:13:18,307 --> 00:13:23,097
 Birinci sahne: efendi, işe yaramaz
 bulduğu ayakkabıcı kölesini satıyor.
 
 217
-00:13:22,986 --> 00:13:28,227
+00:13:23,586 --> 00:13:28,827
 Ayakkabıcıyı imparatorun adamları alıyor;
 adam imparatorun ayakkabıcısı oluyor.
 
 218
-00:13:28,647 --> 00:13:31,647
+00:13:29,247 --> 00:13:32,247
 Artık evde biri efendiyi
 sorsa cevap hazır:
 
 219
-00:13:31,647 --> 00:13:34,797
+00:13:32,247 --> 00:13:35,397
 "İşe yaramaz diye sattığı
 ayakkabıcıya danışıyor."
 
 220
-00:13:35,166 --> 00:13:39,017
+00:13:35,766 --> 00:13:39,617
 İkinci sahne:
 biri efendinin dizlerine kapanıp ağlıyor.
 
 221
-00:13:39,097 --> 00:13:41,767
+00:13:39,697 --> 00:13:42,367
 Elinde yalnızca bir buçuk milyon kalmış.
 
 222
-00:13:42,267 --> 00:13:45,547
+00:13:42,867 --> 00:13:46,147
 Epiktetos bunu derste
 anlatırken öğrencileri gülüyor.
 
 223
-00:13:45,627 --> 00:13:48,427
+00:13:46,227 --> 00:13:49,027
 O soruyor: "Efendi de sizin gibi güldü mü?
 
 224
-00:13:48,507 --> 00:13:49,507
+00:13:49,107 --> 00:13:50,107
 Hayır."
 
 225
-00:13:49,964 --> 00:13:54,657
+00:13:50,564 --> 00:13:55,257
 Efendi ise şaşkınlıkla sormuş:
 "Zavallı, buna nasıl dayandın?"
 
 226
-00:13:54,897 --> 00:13:57,557
+00:13:55,497 --> 00:13:58,157
 Epiktetos efendisini alayla anlatıyor.
 
 227
-00:13:57,637 --> 00:14:01,427
+00:13:58,237 --> 00:14:02,027
 Ama bu sahnelerin hiçbirinde
 bacağından söz etmiyor.
 
 228
-00:14:03,434 --> 00:14:07,087
+00:14:04,034 --> 00:14:07,687
 Nero'nun sarayında yanlış
 bir söz neye mal olur?
 
 229
-00:14:07,587 --> 00:14:10,067
+00:14:08,187 --> 00:14:10,667
 Nero'ya karşı bir komplo ortaya çıkıyor.
 
 230
-00:14:10,147 --> 00:14:14,657
+00:14:10,747 --> 00:14:15,257
 Komployu ihbar eden adamı
 Nero'nun önüne getiren Epaphroditos.
 
 231
-00:14:15,066 --> 00:14:17,797
+00:14:15,666 --> 00:14:18,397
 Komplocular birer birer öldürülüyor.
 
 232
-00:14:17,877 --> 00:14:22,707
+00:14:18,477 --> 00:14:23,307
 Nero bir ölüm emrini kendi öğretmenine
 de gönderiyor: filozof Seneca'ya.
 
 233
-00:14:23,287 --> 00:14:26,957
+00:14:23,887 --> 00:14:27,557
 Ölenlerden biri,
 konsül olmak üzere olan bir senatör.
 
 234
-00:14:27,394 --> 00:14:32,857
+00:14:27,994 --> 00:14:33,457
 Epiktetos onun ölümünü şöyle anlatır:
 cellat vuruyor, darbe zayıf geliyor.
 
 235
-00:14:32,937 --> 00:14:36,487
+00:14:33,537 --> 00:14:37,087
 Adam bir an boynunu çekiyor,
 sonra yeniden uzatıyor.
 
 236
-00:14:37,806 --> 00:14:39,977
+00:14:38,406 --> 00:14:40,577
 Hemen ardından bir sahne daha:
 
 237
-00:14:39,977 --> 00:14:43,497
+00:14:40,577 --> 00:14:44,097
 Epaphroditos birine yaklaşıp
 suçunun ne olduğunu soruyor.
 
 238
-00:14:43,577 --> 00:14:47,887
+00:14:44,177 --> 00:14:48,487
 Adam diyor ki: "Bir şey söylemek istersem,
 efendine söylerim."
 
 239
-00:14:48,474 --> 00:14:49,937
+00:14:49,074 --> 00:14:50,537
 Efendine, diyor.
 
 240
-00:14:50,017 --> 00:14:54,407
+00:14:50,617 --> 00:14:55,007
 Nero'nun en güçlü adamlarından birine:
 senin de bir efendin var.
 
 241
-00:14:55,137 --> 00:14:57,377
+00:14:55,737 --> 00:14:57,977
 Sonra hayalî bir sorgu kuruyor.
 
 242
-00:14:57,457 --> 00:14:59,167
+00:14:58,057 --> 00:14:59,767
 Karşısında bir zorba var.
 
 243
-00:14:59,747 --> 00:15:02,737
+00:15:00,347 --> 00:15:03,337
 Zorba tehdit ediyor:
 "Seni zincire vururum."
 
 244
-00:15:02,787 --> 00:15:06,307
+00:15:03,387 --> 00:15:06,907
 Epiktetos cevap veriyor:
 "Bacağımı zincire vurursun.
 
 245
-00:15:06,387 --> 00:15:08,817
+00:15:06,987 --> 00:15:09,417
 İrademe Zeus bile güç yetiremez."
 
 246
-00:15:09,306 --> 00:15:12,917
+00:15:09,906 --> 00:15:13,517
 Tehdit sürüyor:
 "Seni hapse atarım." Cevap:
 
 247
-00:15:12,917 --> 00:15:18,547
+00:15:13,517 --> 00:15:19,147
 "Bedenimi atarsın." Dersin özü bu:
 elinde olanla olmayanı ayırmak.
 
 248
-00:15:20,597 --> 00:15:22,947
+00:15:21,197 --> 00:15:23,547
 Efendinin son görevi ne olacak?
 
 249
-00:15:23,664 --> 00:15:26,247
+00:15:24,264 --> 00:15:26,847
 Üç yıl sonra Nero'nun gücü çöküyor.
 
 250
-00:15:26,327 --> 00:15:29,717
+00:15:26,927 --> 00:15:30,317
 Bir gece kentten kaçıyor,
 bir azatlısının çiftliğine.
 
 251
-00:15:29,847 --> 00:15:33,277
+00:15:30,447 --> 00:15:33,877
 Yanında birkaç kişi var;
 biri Epaphroditos.
 
 252
-00:15:33,714 --> 00:15:37,177
+00:15:34,314 --> 00:15:37,777
 Atlıların sesi yaklaşırken
 Nero kendi canına kıyıyor.
 
 253
-00:15:37,257 --> 00:15:40,567
+00:15:37,857 --> 00:15:41,167
 Yanında, ona yardım eden adam:
 Epaphroditos.
 
 254
-00:15:41,954 --> 00:15:45,887
+00:15:42,554 --> 00:15:46,487
 Epaphroditos bu yardımın
 bedelini yıllar sonra ödeyecek.
 
 255
-00:15:46,324 --> 00:15:48,907
+00:15:46,924 --> 00:15:49,507
 Epiktetos bir gün özgürlüğüne kavuşuyor.
 
 256
-00:15:48,987 --> 00:15:52,057
+00:15:49,587 --> 00:15:52,657
 Ne zaman, nasıl: kaynaklar söylemiyor.
 
 257
-00:15:52,807 --> 00:15:56,817
+00:15:53,407 --> 00:15:57,417
 Bildiğimiz şu:
 Roma'da felsefe dersleri vermeye başlıyor.
 
 258
-00:15:58,474 --> 00:16:01,007
+00:15:59,074 --> 00:16:01,607
 Düşüncesi ona neye mal oldu?
 
 259
-00:16:01,667 --> 00:16:04,387
+00:16:02,267 --> 00:16:04,987
 Yıllar sonra tahtta Domitianus var.
 
 260
-00:16:04,467 --> 00:16:08,217
+00:16:05,067 --> 00:16:08,817
 Bir senato kararıyla
 bütün filozofları Roma'dan kovuyor.
 
 261
-00:16:08,654 --> 00:16:10,597
+00:16:09,254 --> 00:16:11,197
 Epiktetos bir şey yapmış değil.
 
 262
-00:16:10,677 --> 00:16:12,587
+00:16:11,277 --> 00:16:13,187
 Suçu filozof olmak.
 
 263
-00:16:13,417 --> 00:16:16,487
+00:16:14,017 --> 00:16:17,087
 Kırk yaşlarında,
 topal bir adam denizi geçiyor
 
 264
-00:16:16,537 --> 00:16:19,887
+00:16:17,137 --> 00:16:20,487
 ve Yunanistan'ın kıyısında
 Nikopolis'e yerleşiyor.
 
 265
-00:16:20,267 --> 00:16:24,027
+00:16:20,867 --> 00:16:24,627
 Yıllar sonra derste şunu soracak:
 "Sürgüne mi gideceğim?
 
 266
-00:16:24,107 --> 00:16:27,537
+00:16:24,707 --> 00:16:28,137
 Gülerek,
 neşeyle gitmeme kim engel olabilir?"
 
 267
-00:16:28,356 --> 00:16:31,477
+00:16:28,956 --> 00:16:32,077
 Roma'da ise sıra eski efendisine geliyor.
 
 268
-00:16:31,914 --> 00:16:35,457
+00:16:32,514 --> 00:16:36,057
 Domitianus, Nero'nun ölümüne
 yardım ettiği gerekçesiyle
 
 269
-00:16:35,457 --> 00:16:39,537
+00:16:36,057 --> 00:16:40,137
 Epaphroditos'u önce sürgüne yolluyor,
 sonra öldürtüyor.
 
 270
-00:16:39,617 --> 00:16:42,167
+00:16:40,217 --> 00:16:42,767
 Nero öleli yirmi yedi yıl olmuş.
 
 271
-00:16:43,086 --> 00:16:46,967
+00:16:43,686 --> 00:16:47,567
 İki eski köle:
 biri saraydan sürgüne ve ölüme,
 
 272
-00:16:47,017 --> 00:16:49,847
+00:16:47,617 --> 00:16:50,447
 öteki sürgünden bir ders odasına.
 
 273
-00:16:51,927 --> 00:16:55,747
+00:16:52,527 --> 00:16:56,347
 Hiç kitap yazmayan bir adamın
 sözleri bize nasıl ulaştı?
 
 274
-00:16:56,377 --> 00:16:58,377
+00:16:56,977 --> 00:16:58,977
 Nikopolis'te bir ders odası.
 
 275
-00:16:58,527 --> 00:17:01,457
+00:16:59,127 --> 00:17:02,057
 Gençler geliyor, topal ihtiyar konuşuyor.
 
 276
-00:17:02,117 --> 00:17:04,757
+00:17:02,717 --> 00:17:05,357
 Gençlerden biri her söyleneni yazıyor.
 
 277
-00:17:04,937 --> 00:17:09,057
+00:17:05,537 --> 00:17:09,657
 Adı Arrianos;
 yıllar sonra ünlü bir tarihçi olacak.
 
 278
-00:17:09,647 --> 00:17:12,907
+00:17:10,247 --> 00:17:13,507
 Bir mektupta bunu şöyle anlatacak:
 "Ne söylediyse,
 
 279
-00:17:12,907 --> 00:17:16,577
+00:17:13,507 --> 00:17:17,177
 elimden geldiğince onun
 kendi kelimeleriyle yazdım."
 
 280
-00:17:17,307 --> 00:17:22,467
+00:17:17,907 --> 00:17:23,067
 El kitabı şu cümleyle açılıyor:
 "Bazı şeyler elimizde, bazıları değil."
 
 281
-00:17:23,117 --> 00:17:27,597
+00:17:23,717 --> 00:17:28,197
 Ne düşündüğümüz, ne istediğimiz,
 neden kaçındığımız elimizde.
 
 282
-00:17:27,767 --> 00:17:31,207
+00:17:28,367 --> 00:17:31,807
 Bedenimiz, malımız, ünümüz elimizde değil.
 
 283
-00:17:31,867 --> 00:17:35,477
+00:17:32,467 --> 00:17:36,077
 Bir gece Epiktetos'un evinden
 demir bir kandil çalınıyor.
 
 284
-00:17:35,707 --> 00:17:39,107
+00:17:36,307 --> 00:17:39,707
 Kendine diyor ki:
 "Yarın toprak bir kandil bulursun."
 
 285
-00:17:39,627 --> 00:17:43,977
+00:17:40,227 --> 00:17:44,577
 Öğrencilerine de anlatıyor:
 "Hırsız uyanık kalmakta benden iyiydi.
 
 286
-00:17:44,077 --> 00:17:46,157
+00:17:44,677 --> 00:17:46,757
 Ama bir kandil için hırsız oldu."
 
 287
-00:17:46,983 --> 00:17:49,277
+00:17:47,583 --> 00:17:49,877
 Epiktetos'un Stoacılığı buradan başlar:
 
 288
-00:17:49,277 --> 00:17:53,877
+00:17:49,877 --> 00:17:54,477
 duyguyu bastırmak değil,
 gücümüzün nereye yettiğini ayırmak.
 
 289
-00:17:54,487 --> 00:17:56,427
+00:17:55,087 --> 00:17:57,027
 Uzun yıllar yalnız yaşıyor.
 
 290
-00:17:56,607 --> 00:18:01,547
+00:17:57,207 --> 00:18:02,147
 Yoksul bir dostu bebeğini sokağa bırakmak
 üzereyken, bebeği o alıp büyütüyor.
 
 291
-00:18:02,027 --> 00:18:05,262
+00:18:02,627 --> 00:18:05,862
 Bunu dört yüz yıl sonra yazan
 bir yorumcudan biliyoruz.
 
 292
-00:18:05,937 --> 00:18:08,497
+00:18:06,537 --> 00:18:09,097
 Derslerinde sık sık bir adı anıyor:
 
 293
-00:18:08,497 --> 00:18:13,407
+00:18:09,097 --> 00:18:14,007
 kendisinden beş yüz yıl önce yaşamış,
 o da hiç kitap yazmamış Sokrates.
 
 294
-00:18:15,297 --> 00:18:16,477
+00:18:15,897 --> 00:18:17,077
 Peki bacak?
 
 295
-00:18:17,227 --> 00:18:20,887
+00:18:17,827 --> 00:18:21,487
 Kırılma sahnesini ilk kez Kelsos
 adlı bir yazarda okuyoruz.
 
 296
-00:18:21,227 --> 00:18:24,907
+00:18:21,827 --> 00:18:25,507
 Epiktetos'un ölümünden yarım
 yüzyıl kadar sonra yazıyor.
 
 297
-00:18:25,587 --> 00:18:27,427
+00:18:26,187 --> 00:18:28,027
 Kelsos'un kitabı kayboldu.
 
 298
-00:18:27,567 --> 00:18:31,697
+00:18:28,167 --> 00:18:32,297
 Bu satırlar, onu alıntılayan
 daha sonraki bir yazarın kitabında kaldı.
 
 299
-00:18:32,247 --> 00:18:34,717
+00:18:32,847 --> 00:18:35,317
 Ve o satırlarda efendinin adı yok.
 
 300
-00:18:34,947 --> 00:18:36,867
+00:18:35,547 --> 00:18:37,467
 Yalnızca: "efendisi".
 
 301
-00:18:37,837 --> 00:18:39,477
+00:18:38,437 --> 00:18:40,077
 İki geç kaynak daha var.
 
 302
-00:18:39,557 --> 00:18:43,817
+00:18:40,157 --> 00:18:44,417
 Biri bebeği anlatan yorumcu:
 Epiktetos'un bedence güçsüz olduğunu,
 
 303
-00:18:43,817 --> 00:18:46,687
+00:18:44,417 --> 00:18:47,287
 gençliğinden beri topal olduğunu yazıyor.
 
 304
-00:18:46,787 --> 00:18:48,107
+00:18:47,387 --> 00:18:48,707
 Nedenini söylemiyor.
 
 305
-00:18:48,707 --> 00:18:51,477
+00:18:49,307 --> 00:18:52,077
 Öteki, sekiz yüz yıl
 sonra bir Bizans sözlüğü:
 
 306
-00:18:51,477 --> 00:18:55,257
+00:18:52,077 --> 00:18:55,857
 bacağının bir hastalık yüzünden
 sakat kaldığını yazıyor.
 
 307
-00:18:55,877 --> 00:19:00,807
+00:18:56,477 --> 00:19:01,407
 O zaman sahne bambaşka:
 bir işkence odası değil, bir hasta yatağı.
 
 308
-00:19:01,821 --> 00:19:03,997
+00:19:02,421 --> 00:19:04,597
 Bugünün uzmanları da ikiye bölünüyor.
 
 309
-00:19:04,077 --> 00:19:06,757
+00:19:04,677 --> 00:19:07,357
 Kimi Kelsos'a inanıyor, kimi hastalığa.
 
 310
-00:19:07,297 --> 00:19:11,917
+00:19:07,897 --> 00:19:12,517
 Bildiğimiz şu: bir efendinin kırdığını
 yazan tek kaynak Kelsos.
 
 311
-00:19:12,117 --> 00:19:15,997
+00:19:12,717 --> 00:19:16,597
 O efendinin Epaphroditos olduğunu
 söyleyen eski bir kaynak yok.
 
 312
-00:19:17,367 --> 00:19:20,967
+00:19:17,967 --> 00:19:21,567
 Epiktetos'un kendisi ise
 bacağından birkaç kez söz ediyor.
 
 313
-00:19:21,047 --> 00:19:23,827
+00:19:21,647 --> 00:19:24,427
 Nasıl sakat kaldığını
 bir kez bile söylemeden.
 
 314
-00:19:24,367 --> 00:19:27,527
+00:19:24,967 --> 00:19:28,127
 Bir dersinde önce Sokrates'i anıyor
 ve diyor ki:
 
 315
-00:19:27,597 --> 00:19:31,377
+00:19:28,197 --> 00:19:31,977
 "Sokrates hapiste değildi,
 çünkü orada isteyerek kalıyordu."
 
 316
-00:19:32,037 --> 00:19:37,347
+00:19:32,637 --> 00:19:37,947
 Sonra biri yakınıyor: "Bacağım sakat
 kaldı!" Epiktetos cevap veriyor: "Köle!
 
 317
-00:19:37,427 --> 00:19:40,133
+00:19:38,027 --> 00:19:40,733
 Tek bir bacak
 yüzünden mi dünyaya kızacaksın?"
 
 318
-00:19:41,447 --> 00:19:46,197
+00:19:42,047 --> 00:19:46,797
 Başka bir yerde daha açık: "Topallık
 bacağın engelidir, iradenin değil."
 
 319
-00:19:47,157 --> 00:19:49,877
+00:19:47,757 --> 00:19:50,477
 Kendisi köleydi, kendisi topaldı.
 
 320
-00:19:49,987 --> 00:19:53,397
+00:19:50,587 --> 00:19:53,997
 Bir okumaya göre,
 bu derslerde kendi bacağıyla konuşuyor.
 
 321
-00:19:53,997 --> 00:19:56,957
+00:19:54,597 --> 00:19:57,557
 Ben şunu düşünüyorum:
 efendi de kırmış olsa,
 
 322
-00:19:56,957 --> 00:20:00,537
+00:19:57,557 --> 00:20:01,137
 hastalık da olsa,
 bacak onun elinde olmayan bir şeydi.
 
 323
-00:20:00,627 --> 00:20:03,527
+00:20:01,227 --> 00:20:04,127
 Kimin kırdığı sorusu, onun sorusu değildi.
 
 324
-00:20:06,506 --> 00:20:07,907
+00:20:07,106 --> 00:20:08,507
 Ya toprak kandil?
 
 325
-00:20:08,487 --> 00:20:12,327
+00:20:09,087 --> 00:20:12,927
 Bir kuşak sonra bir hiciv
 yazarı not ediyor: biri,
 
 326
-00:20:12,327 --> 00:20:15,997
+00:20:12,927 --> 00:20:16,597
 Epiktetos'un toprak kandiline
 üç bin drahmi ödemiş.
 
 327
-00:20:16,377 --> 00:20:21,177
+00:20:16,977 --> 00:20:21,777
 O kandilin ışığında okursa Epiktetos'un
 bilgeliğine kavuşacağını sanmış.
 
 328
-00:20:21,257 --> 00:20:23,487
+00:20:21,857 --> 00:20:24,087
 Hiciv yazarı ona gülüyor.
 
 329
-00:20:24,217 --> 00:20:29,727
+00:20:24,817 --> 00:20:30,327
 Kırılan bacak hikâyesini de belki bu yüzden
 seviyoruz: içinde bir zalim var.
 
 330
-00:20:30,096 --> 00:20:34,747
+00:20:30,696 --> 00:20:35,347
 Bence bir zalimin karşısında sakin
 kalmak kahramanlık gibi görünür.
 
 331
-00:20:34,827 --> 00:20:40,017
+00:20:35,427 --> 00:20:40,617
 Bir hastalığın karşısında sakin kalmak
 ise yalnızca bir adamın hayatıdır.
 
 332
-00:20:40,847 --> 00:20:43,567
+00:20:41,447 --> 00:20:44,167
 Epaphroditos da bir zamanlar köleydi;
 
 333
-00:20:43,567 --> 00:20:47,087
+00:20:44,167 --> 00:20:47,687
 sonra köle sahibi oldu,
 Nero'nun adamı oldu.
 
 334
-00:20:47,167 --> 00:20:51,317
+00:20:47,767 --> 00:20:51,917
 Ama bu bacağı onun kırdığını
 hiçbir eski kaynak söylemiyor.
 
 335
-00:20:52,036 --> 00:20:56,357
+00:20:52,636 --> 00:20:56,957
 Başına gelen kötülüğün bir suçlusu yoksa,
 öfkeni nereye koyarsın?
 
 336
-00:21:02,080 --> 00:21:04,750
+00:21:02,680 --> 00:21:05,350
 Roma, MS 49.
 
 337
-00:21:05,040 --> 00:21:10,110
+00:21:05,640 --> 00:21:10,710
 Stoacı filozof Seneca'ya bir öğrenci
 getiriliyor: on bir yaşında bir çocuk.
 
 338
-00:21:10,240 --> 00:21:11,657
+00:21:10,840 --> 00:21:12,257
 Adı Neron.
 
 339
-00:21:11,737 --> 00:21:15,150
+00:21:12,337 --> 00:21:15,750
 On altı yıl sonra,
 yoksulluğu öğütleyen o filozof
 
 340
-00:21:15,200 --> 00:21:17,840
+00:21:15,800 --> 00:21:18,440
 Roma'nın en zengin adamlarından biri.
 
 341
-00:21:17,920 --> 00:21:22,377
+00:21:18,520 --> 00:21:22,977
 Kır evinde, karısı Paulina
 ve iki dostuyla akşam yemeğinde.
 
 342
-00:21:22,457 --> 00:21:24,000
+00:21:23,057 --> 00:21:24,600
 Askerler evi sarıyor.
 
 343
-00:21:24,080 --> 00:21:28,430
+00:21:24,680 --> 00:21:29,030
 Gece bitmeden bir ölüm emri gelecek;
 gönderen, o öğrenci.
 
 344
-00:21:28,549 --> 00:21:32,800
+00:21:29,149 --> 00:21:33,400
 Tarihçi Tacitus anlatıyor:
 Seneca vasiyet tabletlerini istiyor.
 
 345
-00:21:32,880 --> 00:21:33,989
+00:21:33,480 --> 00:21:34,589
 Vermiyorlar.
 
 346
-00:21:34,069 --> 00:21:37,160
+00:21:34,669 --> 00:21:37,760
 Dostlarına dönüyor:
 Size bırakabileceğim tek bir şey
 
 347
-00:21:37,160 --> 00:21:41,470
+00:21:37,760 --> 00:21:42,070
 kaldı, diyor; ama en güzeli:
 hayatımın görüntüsü.
 
 348
-00:21:41,806 --> 00:21:42,926
+00:21:42,406 --> 00:21:43,526
 Hangi görüntü?
 
 349
-00:21:43,006 --> 00:21:45,920
+00:21:43,606 --> 00:21:46,520
 Ben bu hikâyede
 Seneca'nın kalemine bakıyorum:
 
 350
-00:21:45,920 --> 00:21:49,200
+00:21:46,520 --> 00:21:49,800
 on altı yıl boyunca
 bir zorbanın yanında yazdıklarına.
 
 351
-00:21:49,280 --> 00:21:53,290
+00:21:49,880 --> 00:21:53,890
 Ve bir soruya: Seneca,
 Neron'u neden bırakamadı?
 
 352
-00:21:54,029 --> 00:21:57,720
+00:21:54,629 --> 00:21:58,320
 MS 41. Sarayda bir suçlama,
 
 353
-00:21:57,720 --> 00:22:01,229
+00:21:58,320 --> 00:22:01,829
 Seneca'ya bir ceza:
 çorak bir adaya sürgün.
 
 354
-00:22:01,309 --> 00:22:05,000
+00:22:01,909 --> 00:22:05,600
 Yüz elli yıl sonra yazan
 bir tarihçiye göre, adadan saraya
 
 355
-00:22:05,000 --> 00:22:09,320
+00:22:05,600 --> 00:22:09,920
 övgü dolu bir kitap gönderiyor;
 sonra utanıp ortadan kaldırıyor.
 
 356
-00:22:09,400 --> 00:22:13,560
+00:22:10,000 --> 00:22:14,160
 Sekiz yıl sonra imparatorun
 yeni karısı onu geri çağırıyor:
 
 357
-00:22:13,560 --> 00:22:17,190
+00:22:14,160 --> 00:22:17,790
 oğlunu tahta hazırlıyor,
 ona ünlü bir hoca istiyor.
 
 358
-00:22:17,440 --> 00:22:19,960
+00:22:18,040 --> 00:22:20,560
 Bir filozof bir çocuğa ne öğretir?
 
 359
-00:22:20,040 --> 00:22:23,590
+00:22:20,640 --> 00:22:24,190
 Seneca ona konuşmayı öğretiyor:
 söz sanatını.
 
 360
-00:22:23,777 --> 00:22:27,030
+00:22:24,377 --> 00:22:27,630
 MS 54: imparator ölüyor.
 
 361
-00:22:27,160 --> 00:22:29,800
+00:22:27,760 --> 00:22:30,400
 On altı yaşındaki öğrenci tahta çıkıyor.
 
 362
-00:22:29,880 --> 00:22:33,320
+00:22:30,480 --> 00:22:33,920
 Cenazede genç imparator
 bir övgü konuşması okuyor.
 
 363
-00:22:33,400 --> 00:22:35,217
+00:22:34,000 --> 00:22:35,817
 Konuşmayı hocası yazmış.
 
 364
-00:22:35,297 --> 00:22:39,990
+00:22:35,897 --> 00:22:40,590
 Yaşlılar fısıldaşıyor:
 başkasının sözüyle konuşan ilk imparator.
 
 365
-00:22:40,160 --> 00:22:43,480
+00:22:40,760 --> 00:22:44,080
 Tacitus'a göre ilk yıllarda
 sarayda yeni cinayetleri
 
 366
-00:22:43,480 --> 00:22:47,330
+00:22:44,080 --> 00:22:47,930
 iki kişi durduruyor:
 Seneca ve muhafız komutanı.
 
 367
-00:22:48,160 --> 00:22:52,320
+00:22:48,760 --> 00:22:52,920
 Seneca öğrencisine bir kitap yazıyor:
 Merhamet Üzerine.
 
 368
-00:22:52,400 --> 00:22:55,280
+00:22:53,000 --> 00:22:55,880
 İlk cümlesi:
 Merhamet üzerine yazmaya karar
 
 369
-00:22:55,280 --> 00:22:58,670
+00:22:55,880 --> 00:22:59,270
 verdim, Neron Sezar;
 sana ayna olayım diye.
 
 370
-00:22:58,800 --> 00:23:04,080
+00:22:59,400 --> 00:23:04,680
 Aynadaki imparator kendine şunu söylüyor:
 Ölümün ve hayatın hakemi benim.
 
 371
-00:23:04,160 --> 00:23:05,657
+00:23:04,760 --> 00:23:06,257
 Kılıcım kınında.
 
 372
-00:23:05,737 --> 00:23:11,200
+00:23:06,337 --> 00:23:11,800
 Tahta gerçekten bir filozof ancak
 yüz yıl sonra oturacak: Marcus Aurelius.
 
 373
-00:23:11,280 --> 00:23:15,497
+00:23:11,880 --> 00:23:16,097
 Ama MS 59'da Neron annesini öldürtüyor.
 
 374
-00:23:15,577 --> 00:23:18,350
+00:23:16,177 --> 00:23:18,950
 Senatoya imparatorun
 adına bir mektup gidiyor:
 
 375
-00:23:18,400 --> 00:23:21,909
+00:23:19,000 --> 00:23:22,509
 annesi komplo kurmuş,
 ölümü devletin talihiymiş.
 
 376
-00:23:21,989 --> 00:23:27,210
+00:23:22,589 --> 00:23:27,810
 Tacitus'a göre Roma'da kınanan Neron
 değil, o mektubu yazan Seneca oluyor.
 
 377
-00:23:28,040 --> 00:23:32,520
+00:23:28,640 --> 00:23:33,120
 Bu arada hocanın serveti büyüyor:
 bahçeler, kır evleri,
 
 378
-00:23:32,520 --> 00:23:35,350
+00:23:33,120 --> 00:23:35,950
 uzak eyaletlerde faize verilmiş paralar.
 
 379
-00:23:35,709 --> 00:23:40,310
+00:23:36,309 --> 00:23:40,910
 Yargılanan yaşlı bir senatör,
 Seneca'nın düşmanı, herkese soruyor:
 
 380
-00:23:40,520 --> 00:23:44,390
+00:23:41,120 --> 00:23:44,990
 Hangi felsefeyle,
 dört yılda üç yüz milyon sestertius?
 
 381
-00:23:44,589 --> 00:23:48,000
+00:23:45,189 --> 00:23:48,600
 Yüz elli yıl sonra yazan
 o tarihçi ayrıntı da veriyor:
 
 382
-00:23:48,000 --> 00:23:51,590
+00:23:48,600 --> 00:23:52,190
 fildişi ayaklı,
 birbirinin aynı beş yüz masa.
 
 383
-00:23:51,880 --> 00:23:56,710
+00:23:52,480 --> 00:23:57,310
 Ve bir suçlama: zorbalığa karşı
 yazıp bir zorbanın hocası olmak.
 
 384
-00:23:56,920 --> 00:23:59,457
+00:23:57,520 --> 00:24:00,057
 Zengin bir filozof bunu nasıl savunur?
 
 385
-00:23:59,537 --> 00:24:01,880
+00:24:00,137 --> 00:24:02,480
 Seneca'nın cevabı kendi kitabında.
 
 386
-00:24:01,960 --> 00:24:05,137
+00:24:02,560 --> 00:24:05,737
 Mutlu Yaşam Üzerine'de
 bir eleştirmeni konuşturuyor.
 
 387
-00:24:05,217 --> 00:24:09,320
+00:24:05,817 --> 00:24:09,920
 Eleştirmen soruyor: Neden
 yaşadığından daha cesur konuşuyorsun?
 
 388
-00:24:09,400 --> 00:24:11,320
+00:24:10,000 --> 00:24:11,920
 Neden şarabın senden yaşlı?
 
 389
-00:24:11,400 --> 00:24:14,710
+00:24:12,000 --> 00:24:15,310
 Neden karının küpeleri
 bir zenginin evi değerinde?
 
 390
-00:24:14,840 --> 00:24:17,800
+00:24:15,440 --> 00:24:18,400
 Seneca cevap veriyor: Ben bilge değilim.
 
 391
-00:24:17,880 --> 00:24:20,550
+00:24:18,480 --> 00:24:21,150
 Erdemden söz ediyorum, kendimden değil.
 
 392
-00:24:20,669 --> 00:24:24,200
+00:24:21,269 --> 00:24:24,800
 Ve ekliyor: yaşamadığım
 ama yaşamam gerektiğini
 
 393
-00:24:24,200 --> 00:24:26,840
+00:24:24,800 --> 00:24:27,440
 bildiğim hayatı övmeye devam edeceğim.
 
 394
-00:24:26,920 --> 00:24:30,210
+00:24:27,520 --> 00:24:30,810
 Erdemin çok gerisinden, aksayarak da olsa.
 
 395
-00:24:30,970 --> 00:24:33,270
+00:24:31,570 --> 00:24:33,870
 Bir zorbadan nasıl izin istenir?
 
 396
-00:24:33,490 --> 00:24:36,940
+00:24:34,090 --> 00:24:37,540
 MS 62. O komutan ölüyor.
 
 397
-00:24:37,070 --> 00:24:39,380
+00:24:37,670 --> 00:24:39,980
 Saray Seneca'ya kapanmaya başlıyor.
 
 398
-00:24:39,550 --> 00:24:45,100
+00:24:40,150 --> 00:24:45,700
 Seneca imparatorun karşısına çıkıyor:
 Bu, yanındaki on dördüncü yılım, diyor.
 
 399
-00:24:45,240 --> 00:24:47,280
+00:24:45,840 --> 00:24:47,880
 Servetimi geri al, beni bırak.
 
 400
-00:24:47,480 --> 00:24:52,530
+00:24:48,080 --> 00:24:53,130
 Neron cevap veriyor: Sana hemen cevap
 verebiliyorsam, bunu da sen öğrettin.
 
 401
-00:24:52,650 --> 00:24:57,320
+00:24:53,250 --> 00:24:57,920
 Gidersen insanlar senin ölçülülüğünü
 değil, benim zalimliğimi konuşur.
 
 402
-00:24:57,500 --> 00:25:00,100
+00:24:58,100 --> 00:25:00,700
 Sonra ona sarılıyor ve öpüyor.
 
 403
-00:25:00,260 --> 00:25:03,690
+00:25:00,860 --> 00:25:04,290
 Nefretini sahte okşayışlarla
 örtmek onun huyuydu.
 
 404
-00:25:03,950 --> 00:25:05,570
+00:25:04,550 --> 00:25:06,170
 Seneca teşekkür ediyor.
 
 405
-00:25:05,800 --> 00:25:09,720
+00:25:06,400 --> 00:25:10,320
 Bir zorbayla her konuşma böyle biter,
 diye yazıyor Tacitus.
 
 406
-00:25:09,851 --> 00:25:13,380
+00:25:10,451 --> 00:25:13,980
 Ama artık kalabalığı kapıda bırakıyor,
 kente nadiren iniyor;
 
 407
-00:25:13,380 --> 00:25:16,640
+00:25:13,980 --> 00:25:17,240
 hastaymış ya da kitaplarına gömülmüş gibi.
 
 408
-00:25:16,720 --> 00:25:20,330
+00:25:17,320 --> 00:25:20,930
 Bu yıllardan bir mektubunda
 karısı Paulina'yı anlatıyor.
 
 409
-00:25:20,590 --> 00:25:25,850
+00:25:21,190 --> 00:25:26,450
 Ateşlenince kentten hemen ayrılmak istiyor;
 Paulina onu tutmaya çalışıyor.
 
 410
-00:25:25,990 --> 00:25:30,150
+00:25:26,590 --> 00:25:30,750
 Seneca yazıyor: Biliyorum,
 onun soluğu benimkine bağlı.
 
 411
-00:25:30,270 --> 00:25:33,000
+00:25:30,870 --> 00:25:33,600
 Onu kollamak için kendimi
 kollamaya başladım.
 
 412
-00:25:33,140 --> 00:25:34,970
+00:25:33,740 --> 00:25:35,570
 MS 64.
 
 413
-00:25:35,170 --> 00:25:40,250
+00:25:35,770 --> 00:25:40,850
 Anlatılana göre Seneca bir kez daha izin
 istiyor: uzak bir kır evine çekilmek.
 
 414
-00:25:40,550 --> 00:25:41,790
+00:25:41,150 --> 00:25:42,390
 Yine bırakılmıyor.
 
 415
-00:25:41,960 --> 00:25:45,140
+00:25:42,560 --> 00:25:45,740
 Neron onu zehirletmeyi deniyor;
 Seneca artık
 
 416
-00:25:45,140 --> 00:25:48,690
+00:25:45,740 --> 00:25:49,290
 yalnızca yabani meyve yiyor,
 dereden su içiyor.
 
 417
-00:25:49,760 --> 00:25:51,750
+00:25:50,360 --> 00:25:52,350
 Neron hocasını nasıl bırakır?
 
 418
-00:25:52,010 --> 00:25:56,510
+00:25:52,610 --> 00:25:57,110
 MS 65. Neron'a karşı
 bir komplo ortaya çıkıyor.
 
 419
-00:25:56,640 --> 00:25:59,310
+00:25:57,240 --> 00:25:59,910
 Sorguda bir sanık
 Seneca'nın adını veriyor.
 
 420
-00:25:59,450 --> 00:26:02,070
+00:26:00,050 --> 00:26:02,670
 Tacitus'a göre suçu kanıtlanmış değil;
 
 421
-00:26:02,070 --> 00:26:05,320
+00:26:02,670 --> 00:26:05,920
 Neron zehrin yapamadığını
 kılıçla bitirmek istiyor.
 
 422
-00:26:05,430 --> 00:26:08,190
+00:26:06,030 --> 00:26:08,790
 Kır evine gelen subay
 önce bir soru soruyor.
 
 423
-00:26:08,310 --> 00:26:11,640
+00:26:08,910 --> 00:26:12,240
 Seneca cevap veriyor:
 Neron benim yaltaklanmamı değil,
 
 424
-00:26:11,640 --> 00:26:13,850
+00:26:12,240 --> 00:26:14,450
 açık sözümü daha çok gördü.
 
 425
-00:26:14,000 --> 00:26:18,000
+00:26:14,600 --> 00:26:18,600
 Aynı gece bir yüzbaşı emri getiriyor:
 Seneca ölecek.
 
 426
-00:26:18,170 --> 00:26:21,120
+00:26:18,770 --> 00:26:21,720
 Başka bir sanığa tanınmayan
 şey ona tanınıyor:
 
 427
-00:26:21,120 --> 00:26:23,560
+00:26:21,720 --> 00:26:24,160
 ölümünü kendi eliyle gerçekleştirecek.
 
 428
-00:26:23,820 --> 00:26:25,630
+00:26:24,420 --> 00:26:26,230
 Seneca hiç sarsılmıyor.
 
 429
-00:26:25,780 --> 00:26:29,500
+00:26:26,380 --> 00:26:30,100
 Ağlayan dostlarına soruyor:
 Felsefenin öğütleri nerede?
 
 430
-00:26:29,580 --> 00:26:32,620
+00:26:30,180 --> 00:26:33,220
 Bunca yıl kötülüğe karşı
 yaptığımız hazırlık nerede?
 
 431
-00:26:32,700 --> 00:26:36,300
+00:26:33,300 --> 00:26:36,900
 Ve ekliyor:
 Neron'un zalimliğini bilmeyen var mıydı?
 
 432
-00:26:36,450 --> 00:26:40,850
+00:26:37,050 --> 00:26:41,450
 Annesini, kardeşini öldürdü;
 geriye hocasını öldürmek kalmıştı.
 
 433
-00:26:41,030 --> 00:26:42,890
+00:26:41,630 --> 00:26:43,490
 Sonra Paulina'ya sarılıyor.
 
 434
-00:26:43,050 --> 00:26:45,950
+00:26:43,650 --> 00:26:46,550
 Yasını ömür boyu taşımamasını,
 erdemle geçmiş
 
 435
-00:26:45,950 --> 00:26:48,850
+00:26:46,550 --> 00:26:49,450
 bir hayatın hatırasıyla
 avunmasını istiyor.
 
 436
-00:26:48,970 --> 00:26:51,870
+00:26:49,570 --> 00:26:52,470
 Paulina cevap veriyor: kendisi de ölecek.
 
 437
-00:26:52,150 --> 00:26:53,690
+00:26:52,750 --> 00:26:54,290
 Seneca karşı çıkmıyor.
 
 438
-00:26:53,830 --> 00:26:57,100
+00:26:54,430 --> 00:26:57,700
 Aynı anda,
 aynı bıçakla damarlarını açıyorlar.
 
 439
-00:26:57,280 --> 00:27:00,280
+00:26:57,880 --> 00:27:00,880
 Yaşlı, zayıf bedeninde ölüm gecikiyor.
 
 440
-00:27:00,360 --> 00:27:03,530
+00:27:00,960 --> 00:27:04,130
 Paulina'nın acısını görüp
 kendisi de sarsılmaktan korkuyor
 
 441
-00:27:03,530 --> 00:27:06,050
+00:27:04,130 --> 00:27:06,650
 ve onu başka bir odaya gönderiyor.
 
 442
-00:27:06,220 --> 00:27:10,370
+00:27:06,820 --> 00:27:10,970
 Sonra kâtiplerini çağırıyor
 ve onlara uzun uzun yazdırıyor.
 
 443
-00:27:10,560 --> 00:27:14,640
+00:27:11,160 --> 00:27:15,240
 Öteki odaya Neron'un emri yetişiyor:
 Paulina ölmeyecek.
 
 444
-00:27:14,860 --> 00:27:18,900
+00:27:15,460 --> 00:27:19,500
 Nedeni tanıdık: zalimliğinin
 daha çok konuşulmasını istemiyor.
 
 445
-00:27:19,100 --> 00:27:21,688
+00:27:19,700 --> 00:27:22,288
 Hocasını bırakmadığı
 gün de bunu söylemişti.
 
 446
-00:27:21,770 --> 00:27:25,510
+00:27:22,370 --> 00:27:26,110
 Askerlerin isteğiyle köleleri
 kollarını sargıyla bağlıyor.
 
 447
-00:27:25,700 --> 00:27:28,650
+00:27:26,300 --> 00:27:29,250
 Paulina o sırada kendinde miydi,
 bilinmiyor.
 
 448
-00:27:28,790 --> 00:27:31,130
+00:27:29,390 --> 00:27:31,730
 Seneca'nın ölümü hâlâ gelmiyor.
 
 449
-00:27:31,320 --> 00:27:34,400
+00:27:31,920 --> 00:27:35,000
 Hekim dostundan,
 Atina'da halkın kararıyla ölüme
 
 450
-00:27:34,400 --> 00:27:37,070
+00:27:35,000 --> 00:27:37,670
 mahkûm edilenlere verilen zehri istiyor.
 
 451
-00:27:37,230 --> 00:27:39,030
+00:27:37,830 --> 00:27:39,630
 Sokrates'in içtiği zehir.
 
 452
-00:27:39,190 --> 00:27:42,810
+00:27:39,790 --> 00:27:43,410
 İçiyor. Boşuna; bedeni çoktan soğumuş.
 
 453
-00:27:42,940 --> 00:27:46,600
+00:27:43,540 --> 00:27:47,200
 Sonunda bir hamamın buharına taşınıyor
 ve orada ölüyor.
 
 454
-00:27:46,760 --> 00:27:49,920
+00:27:47,360 --> 00:27:50,520
 Cesedi törensiz yakılıyor;
 bunu yıllar önce,
 
 455
-00:27:49,920 --> 00:27:52,700
+00:27:50,520 --> 00:27:53,300
 en zengin günlerinde vasiyetine eklemişti.
 
 456
-00:27:52,810 --> 00:27:57,360
+00:27:53,410 --> 00:27:57,960
 Bence Seneca yıllarca bir zorbayı
 içeriden yumuşatabileceğine inandı.
 
 457
-00:27:57,520 --> 00:28:00,100
+00:27:58,120 --> 00:28:00,700
 O gece, o inancın faturası geldi.
 
 458
-00:28:01,120 --> 00:28:06,560
+00:28:01,720 --> 00:28:07,160
 Roma'da bir söylenti dolaşıyor: Paulina,
 Neron'dan korktuğu sürece kocasıyla
 
 459
-00:28:06,560 --> 00:28:12,229
+00:28:07,160 --> 00:28:12,829
 ölmenin şanını istedi; kurtulma umudu
 doğunca hayatın tatlılığına yenildi.
 
 460
-00:28:12,309 --> 00:28:17,760
+00:28:12,909 --> 00:28:18,360
 Tacitus bunu aktarırken bir not düşüyor:
 halk hep en kötüsüne inanır.
 
 461
-00:28:17,840 --> 00:28:23,886
+00:28:18,440 --> 00:28:24,486
 Söz başka, yapılan başka: Roma
 aynı suçlamayı önce kocasına yöneltmişti.
 
 462
-00:28:23,966 --> 00:28:28,190
+00:28:24,566 --> 00:28:28,790
 Paulina birkaç yıl daha yaşadı
 ve kocasının anısına bağlı kaldı.
 
 463
-00:28:28,400 --> 00:28:31,680
+00:28:29,000 --> 00:28:32,280
 Yüzü ve bedeni öyle solgundu
 ki, o gece ondan
 
 464
-00:28:31,680 --> 00:28:34,090
+00:28:32,280 --> 00:28:34,690
 ne kadar hayat gittiği görülüyordu.
 
 465
-00:28:34,840 --> 00:28:38,760
+00:28:35,440 --> 00:28:39,360
 Elli yıl sonra Tacitus
 masasında bu geceyi yazıyor.
 
 466
-00:28:38,840 --> 00:28:43,910
+00:28:39,440 --> 00:28:44,510
 Seneca'nın son gece yazdırdıklarını
 aktarmıyor: nasılsa herkes okuyabiliyor.
 
 467
-00:28:44,177 --> 00:28:45,880
+00:28:44,777 --> 00:28:46,480
 Bugün o metin yok.
 
 468
-00:28:45,960 --> 00:28:48,600
+00:28:46,560 --> 00:28:49,200
 Herkesin okuyabildiği şey kaybolmuş.
 
 469
-00:28:48,680 --> 00:28:50,600
+00:28:49,280 --> 00:28:51,200
 Geriye hangi görüntü kaldı?
 
 470
-00:28:50,680 --> 00:28:54,280
+00:28:51,280 --> 00:28:54,880
 Elde iki görüntü var:
 bir zorba için yazan el
 
 471
-00:28:54,280 --> 00:28:56,600
+00:28:54,880 --> 00:28:57,200
 ve buharın içindeki yaşlı adam.
 
 472
-00:28:56,680 --> 00:29:01,960
+00:28:57,280 --> 00:29:02,560
 Bugün raflarda onun öğütleri satılıyor:
 sakin ol, zamanını boşa harcama.
 
 473
-00:29:02,040 --> 00:29:05,709
+00:29:02,640 --> 00:29:06,309
 O öğütleri yazan adamın
 on altı yılı ise rafta yok.
 
 474
-00:29:05,789 --> 00:29:10,577
+00:29:06,389 --> 00:29:11,177
 Peki sen? Düzeltirim diye kaldığın yerin,
 hangi gün ortağı olursun?
 
 475
-00:29:15,913 --> 00:29:17,913
+00:29:15,313 --> 00:29:17,313
 Tuna kıyısında bir çadır.
 
 476
-00:29:17,993 --> 00:29:20,782
+00:29:17,393 --> 00:29:20,182
 Kandil ışığında bir adam kendine yazıyor.
 
 477
-00:29:20,862 --> 00:29:23,913
+00:29:20,262 --> 00:29:23,313
 Kendine "sen" diyor: "Sakın Sezarlaşma.
 
 478
-00:29:23,993 --> 00:29:25,543
+00:29:23,393 --> 00:29:24,943
 O boyaya boyanma."
 
 479
-00:29:25,810 --> 00:29:29,113
+00:29:25,210 --> 00:29:28,513
 Bu adam Roma İmparatoru Marcus Aurelius.
 
 480
-00:29:29,193 --> 00:29:34,183
+00:29:28,593 --> 00:29:33,583
 Ve bir gün, kendisine ihanet edenlerin
 mektuplarını okumadan yok ettirecek.
 
 481
-00:29:34,313 --> 00:29:36,583
+00:29:33,713 --> 00:29:35,983
 Adlarını bile öğrenmek istemeyecek.
 
 482
-00:29:36,793 --> 00:29:40,503
+00:29:36,193 --> 00:29:39,903
 Ben bu hikâyede imparatora değil,
 defterine bakıyorum.
 
 483
-00:29:40,633 --> 00:29:43,433
+00:29:40,033 --> 00:29:42,833
 Ve o defteri bugün okuyan bize.
 
 484
-00:29:43,513 --> 00:29:48,663
+00:29:42,913 --> 00:29:48,063
 Bugün Kendime Düşünceler diye okuduğumuz
 bu defter, kimse için yazılmamıştı.
 
 485
-00:29:48,873 --> 00:29:50,323
+00:29:48,273 --> 00:29:49,723
 Bize nasıl geldi?
 
 486
-00:29:51,153 --> 00:29:52,033
+00:29:50,553 --> 00:29:51,433
 Roma.
 
 487
-00:29:52,113 --> 00:29:55,033
+00:29:51,513 --> 00:29:54,433
 Geç bir Roma kaynağına göre,
 on iki yaşına giren
 
 488
-00:29:55,033 --> 00:29:58,593
+00:29:54,433 --> 00:29:57,993
 bir çocuk filozof pelerini giyiyor
 ve yerde yatıyor.
 
 489
-00:29:58,673 --> 00:30:03,393
+00:29:58,073 --> 00:30:02,793
 Annesi yalvarınca, ancak küçük bir yatağa
 post serilmesine razı oluyor.
 
 490
-00:30:03,473 --> 00:30:07,953
+00:30:02,873 --> 00:30:07,353
 Yıllar sonra bir hocası ona
 kendi kitaplığından bir armağan verecek:
 
 491
-00:30:07,953 --> 00:30:12,033
+00:30:07,353 --> 00:30:11,433
 köle doğmuş Stoacı filozof
 Epiktetos'un ders notları.
 
 492
-00:30:12,113 --> 00:30:15,713
+00:30:11,513 --> 00:30:15,113
 Marcus bunu unutmuyor:
 defterinin ilk sayfaları,
 
 493
-00:30:15,713 --> 00:30:17,873
+00:30:15,113 --> 00:30:17,273
 hocalarına bir teşekkür listesi.
 
 494
-00:30:17,953 --> 00:30:22,113
+00:30:17,353 --> 00:30:21,513
 On yedi yaşındayken imparator onu
 tahtın varisleri arasına alıyor.
 
 495
-00:30:22,193 --> 00:30:25,153
+00:30:21,593 --> 00:30:24,553
 Haberi alınca sevinmekten çok korkuyor.
 
 496
-00:30:25,233 --> 00:30:29,233
+00:30:24,633 --> 00:30:28,633
 Yirmi üç yıl sonra,
 161'de, tahta oturuyor.
 
 497
-00:30:29,313 --> 00:30:33,803
+00:30:28,713 --> 00:30:33,203
 Dünyanın en güçlü adamı,
 yerde yatmak isteyen o çocuk.
 
 498
-00:30:34,563 --> 00:30:37,193
+00:30:33,963 --> 00:30:36,593
 Ama tahtta onu felsefe beklemiyor.
 
 499
-00:30:37,443 --> 00:30:40,053
+00:30:36,843 --> 00:30:39,453
 Bir salgın imparatorluğu kasıp kavuruyor.
 
 500
-00:30:40,313 --> 00:30:42,673
+00:30:39,713 --> 00:30:42,073
 Roma'da ölüleri arabalarla taşıyorlar.
 
 501
-00:30:42,913 --> 00:30:46,173
+00:30:42,313 --> 00:30:45,573
 Aynı yıllarda kuzeyden
 kabileler Tuna'yı geçiyor.
 
 502
-00:30:46,343 --> 00:30:47,473
+00:30:45,743 --> 00:30:46,873
 Hazine boş.
 
 503
-00:30:47,613 --> 00:30:50,823
+00:30:47,013 --> 00:30:50,223
 İmparator yeni vergi koymuyor;
 sarayın eşyalarını,
 
 504
-00:30:50,823 --> 00:30:53,893
+00:30:50,223 --> 00:30:53,293
 karısının süslerini
 meydanda satışa çıkarıyor.
 
 505
-00:30:54,093 --> 00:30:56,533
+00:30:53,493 --> 00:30:55,933
 Sonra kendisi Tuna kıyısına gidiyor.
 
 506
-00:30:56,813 --> 00:31:00,203
+00:30:56,213 --> 00:30:59,603
 Filozof imparator yıllarını
 ordugâhlarda geçirecek.
 
 507
-00:31:00,403 --> 00:31:05,323
+00:30:59,803 --> 00:31:04,723
 Bir kuşak sonra yazan tarihçi Dio onu
 orada şöyle anlatır: bedeni zayıf,
 
 508
-00:31:05,323 --> 00:31:10,123
+00:31:04,723 --> 00:31:09,523
 soğuğa dayanamıyor; çok az yiyor,
 o da yalnız geceleri.
 
 509
-00:31:10,223 --> 00:31:13,833
+00:31:09,623 --> 00:31:13,233
 Savaşın arasında davaları dinliyor;
 aynı davaya on bir,
 
 510
-00:31:13,833 --> 00:31:17,513
+00:31:13,233 --> 00:31:16,913
 on iki gün ayırdığı oluyor,
 kimi zaman geceleri de.
 
 511
-00:31:17,593 --> 00:31:20,763
+00:31:16,993 --> 00:31:20,163
 Defterin bazı sayfaları
 bu ordugâhlardan kalma.
 
 512
-00:31:20,983 --> 00:31:22,883
+00:31:20,383 --> 00:31:22,283
 Bir bölümün sonunda şu not var:
 
 513
-00:31:23,053 --> 00:31:26,623
+00:31:22,453 --> 00:31:26,023
 Quadi'lerin ülkesinde,
 Granua ırmağının kıyısında.
 
 514
-00:31:26,723 --> 00:31:29,103
+00:31:26,123 --> 00:31:28,503
 Bir başkasında: Carnuntum'da.
 
 515
-00:31:29,183 --> 00:31:31,253
+00:31:28,583 --> 00:31:30,653
 Bugünkü Viyana'nın biraz doğusu.
 
 516
-00:31:31,333 --> 00:31:33,923
+00:31:30,733 --> 00:31:33,323
 Bir yerde kendine bir örümcek anlatıyor.
 
 517
-00:31:34,073 --> 00:31:36,453
+00:31:33,473 --> 00:31:35,853
 Örümcek bir sinek yakalayınca övünür.
 
 518
-00:31:36,533 --> 00:31:38,113
+00:31:35,933 --> 00:31:37,513
 Bir adam tavşan yakalayınca,
 
 519
-00:31:38,113 --> 00:31:41,923
+00:31:37,513 --> 00:31:41,323
 bir başkası yaban domuzu,
 bir başkası da Sarmatları.
 
 520
-00:31:42,033 --> 00:31:46,293
+00:31:41,433 --> 00:31:45,693
 Sonra soruyor: "İlkelerine bakarsan,
 bunlar da soyguncu değil mi?"
 
 521
-00:31:46,363 --> 00:31:49,583
+00:31:45,763 --> 00:31:48,983
 Sarmatlara karşı savaşan
 ordunun başında kendisi var.
 
 522
-00:31:49,733 --> 00:31:53,303
+00:31:49,133 --> 00:31:52,703
 Bir okumaya göre,
 soyguncuların arasına kendini de sayıyor.
 
 523
-00:31:53,403 --> 00:31:55,213
+00:31:52,803 --> 00:31:54,613
 Savaşı yine de bırakmıyor.
 
 524
-00:31:55,353 --> 00:31:58,113
+00:31:54,753 --> 00:31:57,513
 Epiktetos'tan bir cümleyi
 deftere geçiriyor:
 
 525
-00:31:58,463 --> 00:32:02,803
+00:31:57,863 --> 00:32:02,203
 "Çocuğunu öperken içinden şunu söyle:
 yarın belki öleceksin."
 
 526
-00:32:02,943 --> 00:32:06,243
+00:32:02,343 --> 00:32:05,643
 Marcus çocuklarının birçoğunu
 küçükken kaybetti.
 
 527
-00:32:06,443 --> 00:32:09,983
+00:32:05,843 --> 00:32:09,383
 Oğullarından yalnız biri büyüyecek:
 Commodus.
 
 528
-00:32:10,913 --> 00:32:16,113
+00:32:10,313 --> 00:32:15,513
 Peki bunları yazan adam, gerçek
 bir ihanetle karşılaşınca ne yapıyor?
 
 529
-00:32:16,193 --> 00:32:21,713
+00:32:15,593 --> 00:32:21,113
 Yıl 175. Doğu'daki orduların
 başında general Avidius Cassius var.
 
 530
-00:32:21,793 --> 00:32:24,593
+00:32:21,193 --> 00:32:23,993
 Bir haber geliyor: Marcus ölmüş.
 
 531
-00:32:24,673 --> 00:32:28,422
+00:32:24,073 --> 00:32:27,822
 General doğruluğunu beklemeden
 kendini imparator ilan ediyor.
 
 532
-00:32:28,502 --> 00:32:30,113
+00:32:27,902 --> 00:32:29,513
 Ama Marcus ölmemiş.
 
 533
-00:32:30,193 --> 00:32:33,393
+00:32:29,593 --> 00:32:32,793
 General bunu öğreniyor;
 yine de geri dönmüyor.
 
 534
-00:32:33,473 --> 00:32:37,553
+00:32:32,873 --> 00:32:36,953
 Marcus askerlerini toplayıp onlara
 yazdığı bir konuşmayı okuyor.
 
 535
-00:32:37,633 --> 00:32:40,993
+00:32:37,033 --> 00:32:40,393
 Tarihçi Dio bu konuşmayı
 kendi kalemiyle aktarır.
 
 536
-00:32:41,073 --> 00:32:45,073
+00:32:40,473 --> 00:32:44,473
 Bu konuşmada Marcus'un korktuğu
 tek bir şey var: en sevdiği
 
 537
-00:32:45,073 --> 00:32:49,153
+00:32:44,473 --> 00:32:48,553
 dostunun kendini öldürmesi,
 ya da birinin onu öldürmesi.
 
 538
-00:32:49,233 --> 00:32:54,763
+00:32:48,633 --> 00:32:54,163
 Çünkü o zaman en büyük ödülünü kaybedecek:
 kendisine haksızlık edeni affetmeyi.
 
 539
-00:32:55,543 --> 00:32:57,683
+00:32:54,943 --> 00:32:57,083
 Kısa süre sonra bir haber geliyor.
 
 540
-00:32:57,763 --> 00:33:00,873
+00:32:57,163 --> 00:33:00,273
 Avidius Cassius yolda
 bir yüzbaşının saldırısına uğramış;
 
 541
-00:33:00,873 --> 00:33:03,633
+00:33:00,273 --> 00:33:03,033
 bir başka subay işini bitirmiş.
 
 542
-00:33:03,743 --> 00:33:06,093
+00:33:03,143 --> 00:33:05,493
 Başını kesip Marcus'a götürüyorlar.
 
 543
-00:33:06,413 --> 00:33:11,143
+00:33:05,813 --> 00:33:10,543
 Marcus bakmaya dayanamıyor; onlar
 daha yaklaşmadan, gömülmesini emrediyor.
 
 544
-00:33:11,223 --> 00:33:13,103
+00:33:10,623 --> 00:33:12,503
 Bence bu hikâyenin bedeli burada:
 
 545
-00:33:13,103 --> 00:33:16,923
+00:33:12,503 --> 00:33:16,323
 affetmeye hazırlanan adamın
 elinden o fırsat alındı.
 
 546
-00:33:17,253 --> 00:33:19,973
+00:33:16,653 --> 00:33:19,373
 Ona yalnız bir seçim kaldı: bilmemek.
 
 547
-00:33:20,221 --> 00:33:22,633
+00:33:19,621 --> 00:33:22,033
 Sonra isyancılardan birinin sandıklarında
 
 548
-00:33:22,633 --> 00:33:25,413
+00:33:22,033 --> 00:33:24,813
 bulunan bütün yazılar önüne getiriliyor.
 
 549
-00:33:25,623 --> 00:33:27,493
+00:33:25,023 --> 00:33:26,893
 Marcus hiçbirini okumuyor.
 
 550
-00:33:27,573 --> 00:33:28,963
+00:33:26,973 --> 00:33:28,363
 Hepsini yok ettiriyor.
 
 551
-00:33:29,163 --> 00:33:34,983
+00:33:28,563 --> 00:33:34,383
 Dio nedenini de yazar: adlarını öğrenirse,
 istemese de onlardan nefret edecekti.
 
 552
-00:33:35,063 --> 00:33:38,023
+00:33:34,463 --> 00:33:37,423
 Başka anlatılar da var:
 birine göre yazıları
 
 553
-00:33:38,023 --> 00:33:40,633
+00:33:37,423 --> 00:33:40,033
 Marcus'un bir komutanı ortadan kaldırdı.
 
 554
-00:33:40,781 --> 00:33:43,193
+00:33:40,181 --> 00:33:42,593
 İki yüzyıl sonra yazan bir tarihçiye göre
 
 555
-00:33:43,193 --> 00:33:46,663
+00:33:42,593 --> 00:33:46,063
 ise mektuplar mühürleri
 bile açılmadan yakıldı.
 
 556
-00:33:46,803 --> 00:33:48,743
+00:33:46,203 --> 00:33:48,143
 Hangisi doğru, bilmiyoruz.
 
 557
-00:33:48,823 --> 00:33:52,363
+00:33:48,223 --> 00:33:51,763
 Bildiğimiz şu: yazılar okunmadan yok oldu;
 
 558
-00:33:52,363 --> 00:33:55,313
+00:33:51,763 --> 00:33:54,713
 içlerindeki adları
 bugün de kimse bilmiyor.
 
 559
-00:33:55,513 --> 00:33:57,563
+00:33:54,913 --> 00:33:56,963
 Aynı günlerde karısı ölüyor.
 
 560
-00:33:57,733 --> 00:34:01,653
+00:33:57,133 --> 00:34:01,053
 Marcus senatoya yazıyor:
 tek tesellisi şu olacak,
 
 561
-00:34:01,653 --> 00:34:04,323
+00:34:01,053 --> 00:34:03,723
 isyana katılanlardan hiçbiri öldürülmesin.
 
 562
-00:34:04,403 --> 00:34:07,423
+00:34:03,803 --> 00:34:06,823
 Ve ekliyor:
 "Benim saltanatımda hiçbiriniz,
 
 563
-00:34:07,423 --> 00:34:10,943
+00:34:06,823 --> 00:34:10,343
 ne benim oyumla
 ne sizinkiyle öldürülmesin."
 
 564
-00:34:11,003 --> 00:34:15,693
+00:34:10,403 --> 00:34:15,093
 Dio'ya göre Marcus, isyancıdan söz
 ederken ona tek bir ad takıyordu: nankör.
 
 565
-00:34:15,853 --> 00:34:20,793
+00:34:15,253 --> 00:34:20,193
 Defterinde, bir okumaya göre
 o günlerden kalma bir sayfa var:
 
 566
-00:34:20,993 --> 00:34:25,133
+00:34:20,393 --> 00:34:24,533
 "Birini güvenilmez ya da nankör
 diye suçladığında, kendine dön.
 
 567
-00:34:25,283 --> 00:34:26,783
+00:34:24,683 --> 00:34:26,183
 Ona güvenen sendin."
 
 568
-00:34:27,782 --> 00:34:30,513
+00:34:27,182 --> 00:34:29,913
 Ertesi yıl Marcus Atina'ya gidiyor.
 
 569
-00:34:30,593 --> 00:34:35,153
+00:34:29,993 --> 00:34:34,553
 Orada felsefe okullarına
 ve hitabete yıllık maaşlı hocalar atıyor.
 
 570
-00:34:35,233 --> 00:34:38,193
+00:34:34,633 --> 00:34:37,593
 Kürsülerden biri, Aristoteles'in okulu.
 
 571
-00:34:38,273 --> 00:34:42,193
+00:34:37,673 --> 00:34:41,593
 Roma'ya döndüğünde halka yıllardır
 uzakta olduğunu söylüyor.
 
 572
-00:34:42,273 --> 00:34:46,353
+00:34:41,673 --> 00:34:45,753
 Kalabalık "Sekiz!" diye bağırıyor,
 elleriyle de gösteriyor:
 
 573
-00:34:46,353 --> 00:34:49,223
+00:34:45,753 --> 00:34:48,623
 sekiz yıl, adam başı sekiz altın.
 
 574
-00:34:49,347 --> 00:34:52,913
+00:34:48,747 --> 00:34:52,313
 Marcus gülümsüyor,
 o da "sekiz" diyor ve veriyor.
 
 575
-00:34:52,993 --> 00:34:55,873
+00:34:52,393 --> 00:34:55,273
 Sonra yeniden Tuna'ya, savaşa dönüyor.
 
 576
-00:34:55,953 --> 00:34:59,343
+00:34:55,353 --> 00:34:58,743
 Bu kez yanında on altı yaşındaki
 oğlu Commodus var.
 
 577
-00:34:59,667 --> 00:35:03,302
+00:34:59,067 --> 00:35:02,702
 Mart 180. Ordugâhta Marcus hastalanıyor.
 
 578
-00:35:03,382 --> 00:35:07,583
+00:35:02,782 --> 00:35:06,983
 Ölüm döşeğinde nöbetçi subay
 ondan o günün parolasını istiyor.
 
 579
-00:35:07,839 --> 00:35:10,513
+00:35:07,239 --> 00:35:09,913
 Marcus diyor ki: "Doğan güneşe git.
 
 580
-00:35:10,593 --> 00:35:12,113
+00:35:09,993 --> 00:35:11,513
 Ben artık batıyorum."
 
 581
-00:35:12,113 --> 00:35:15,393
+00:35:11,513 --> 00:35:14,793
 Doğan güneş,
 on sekiz yaşındaki Commodus'tu.
 
 582
-00:35:15,473 --> 00:35:18,513
+00:35:14,873 --> 00:35:17,913
 Babası kendine "Sezarlaşma" diye yazmıştı.
 
 583
-00:35:18,593 --> 00:35:23,513
+00:35:17,993 --> 00:35:22,913
 Oğlu on iki yıl hüküm sürdü;
 sonunda kendine Herkül adını verdi,
 
 584
-00:35:23,513 --> 00:35:29,142
+00:35:22,913 --> 00:35:28,542
 Roma'yı kendi kolonisi ilan etti, ayların
 adlarını kendi unvanlarıyla değiştirdi.
 
 585
-00:35:29,222 --> 00:35:32,433
+00:35:28,622 --> 00:35:31,833
 Dio, Marcus'u anlattığı
 satırları şöyle bitirir:
 
 586
-00:35:32,433 --> 00:35:38,123
+00:35:31,833 --> 00:35:37,523
 "Tarihimiz artık altından bir krallıktan,
 demir ve pas krallığına iniyor."
 
 587
-00:35:38,883 --> 00:35:40,083
+00:35:38,283 --> 00:35:39,483
 Peki ya defter?
 
 588
-00:35:40,303 --> 00:35:42,973
+00:35:39,703 --> 00:35:42,373
 Çağdaşı tarihçiler ondan hiç söz etmiyor.
 
 589
-00:35:43,263 --> 00:35:47,523
+00:35:42,663 --> 00:35:46,923
 İlk izi neredeyse iki yüzyıl sonra,
 bir hatibin konuşmasında.
 
 590
-00:35:47,693 --> 00:35:50,493
+00:35:47,093 --> 00:35:49,893
 Sonra yüzyıllarca yine sessizlik.
 
 591
-00:35:50,803 --> 00:35:55,543
+00:35:50,203 --> 00:35:54,943
 900'lere doğru, Bizanslı bir kitap
 meraklısı bir dostuna mektup yazıyor.
 
 592
-00:35:55,748 --> 00:35:57,983
+00:35:55,148 --> 00:35:57,383
 Elinde imparator Marcus'un çok yararlı
 
 593
-00:35:57,983 --> 00:36:01,563
+00:35:57,383 --> 00:36:00,963
 bir kitabının eski bir nüshası var;
 dağılmak üzere.
 
 594
-00:36:01,703 --> 00:36:04,923
+00:36:01,103 --> 00:36:04,323
 Yenisini yazdırmış;
 eskisini dostuna gönderiyor.
 
 595
-00:36:05,063 --> 00:36:08,643
+00:36:04,463 --> 00:36:08,043
 1559'da Zürih'te kitap ilk kez basılıyor.
 
 596
-00:36:08,793 --> 00:36:11,923
+00:36:08,193 --> 00:36:11,323
 Basımda kullanılan el
 yazması sonra kayboluyor.
 
 597
-00:36:12,003 --> 00:36:14,623
+00:36:11,403 --> 00:36:14,023
 Bugün okuduğumuz metin
 büyük ölçüde o baskıya
 
 598
-00:36:14,623 --> 00:36:17,403
+00:36:14,023 --> 00:36:16,803
 ve bir Vatikan el yazmasına dayanıyor.
 
 599
-00:36:17,573 --> 00:36:22,023
+00:36:16,973 --> 00:36:21,423
 Oysa Marcus bir sayfada kendine
 şöyle yazmıştı: "Oyalanma artık.
 
 600
-00:36:22,143 --> 00:36:23,773
+00:36:21,543 --> 00:36:23,173
 Bu notlarını okumayacaksın.
 
 601
-00:36:23,853 --> 00:36:25,373
+00:36:23,253 --> 00:36:24,773
 Sona doğru acele et."
 
 602
-00:36:25,443 --> 00:36:30,383
+00:36:24,843 --> 00:36:29,783
 Biz ise kimseye yazılmamış bu defteri,
 sanki bize yazılmış gibi okuyoruz.
 
 603
-00:36:30,463 --> 00:36:32,813
+00:36:29,863 --> 00:36:32,213
 Bir okumaya göre mektupları yok etmek de,
 
 604
-00:36:32,813 --> 00:36:36,943
+00:36:32,213 --> 00:36:36,343
 bu defteri tutmak da aynı işti:
 kendi zihnini korumak.
 
 605
-00:36:37,023 --> 00:36:39,633
+00:36:36,423 --> 00:36:39,033
 Kimse okumasın diye
 yazdığın satırları bir gün
 
 606
-00:36:39,633 --> 00:36:42,903
+00:36:39,033 --> 00:36:42,303
 herkes okuyacak olsa,
 yine de yazar mıydın?
 
 607
-00:36:48,117 --> 00:36:52,077
+00:36:46,350 --> 00:36:50,310
 Aristoteles hayatının sonunda
 Atina'dan Khalkis'e kaçtı.
 
 608
-00:36:52,377 --> 00:36:56,097
+00:36:50,610 --> 00:36:54,330
 Sürgünde yazdırdığı vasiyet
 bazı kölelerini azat ediyordu;
 
 609
-00:36:56,267 --> 00:37:00,087
+00:36:54,500 --> 00:36:58,320
 oysa Politika adlı kitabı
 köleliği doğal sayıyordu.
 
 610
-00:37:00,713 --> 00:37:03,537
+00:36:58,946 --> 00:37:01,770
 Kaçtığı suçlama,
 yetmiş altı yıl önce Sokrates'i
 
 611
-00:37:03,537 --> 00:37:06,807
+00:37:01,770 --> 00:37:05,040
 öldüren suçlamaydı: tanrılara saygısızlık.
 
 612
-00:37:07,757 --> 00:37:11,327
+00:37:05,990 --> 00:37:09,560
 Neden gittiğini soran birine,
 bir anlatıya göre şöyle dedi:
 
 613
-00:37:11,517 --> 00:37:15,697
+00:37:09,750 --> 00:37:13,930
 Atinalıların felsefeye karşı ikinci
 kez suç işlemesini istemiyorum.
 
 614
-00:37:16,367 --> 00:37:19,337
+00:37:14,600 --> 00:37:17,570
 Sokrates kalmıştı. Aristoteles gitti.
 
 615
-00:37:20,277 --> 00:37:22,727
+00:37:18,510 --> 00:37:20,960
 Ben bu hikâyede kaçan adama bakıyorum.
 
 616
-00:37:24,707 --> 00:37:27,377
+00:37:22,940 --> 00:37:25,610
 Atina, MÖ 323.
 
 617
-00:37:27,797 --> 00:37:30,827
+00:37:26,030 --> 00:37:29,060
 Bir ulak haber getiriyor: İskender öldü.
 
 618
-00:37:31,547 --> 00:37:36,127
+00:37:29,780 --> 00:37:34,360
 Aristoteles on üç yıldır bu şehirde
 bir okul yönetiyor: Lykeion.
 
 619
-00:37:36,787 --> 00:37:39,427
+00:37:35,020 --> 00:37:37,660
 Dersleri öğrencileriyle yürüyerek veriyor.
 
 620
-00:37:39,637 --> 00:37:45,047
+00:37:37,870 --> 00:37:43,280
 Okulu bu yüzden bir başka adla da anılacak:
 Peripatos, yani gezinti yolu.
 
 621
-00:37:45,627 --> 00:37:49,207
+00:37:43,860 --> 00:37:47,440
 Öğrencileriyle yüz elli sekiz
 şehrin anayasasını derliyor.
 
 622
-00:37:49,817 --> 00:37:53,357
+00:37:48,050 --> 00:37:51,590
 Beş yüz yıl sonra bir Roma imparatoru,
 Marcus Aurelius,
 
 623
-00:37:53,357 --> 00:37:57,227
+00:37:51,590 --> 00:37:55,460
 Atina'daki felsefe okullarına
 maaşlı hocalar atayacak.
 
 624
-00:37:57,447 --> 00:37:58,927
+00:37:55,680 --> 00:37:57,160
 Biri bu okul olacak.
 
 625
-00:37:59,577 --> 00:38:04,607
+00:37:57,810 --> 00:38:02,840
 Ama şimdi İskender öldü ve Atina,
 Makedonlara karşı savaşa hazırlanıyor.
 
 626
-00:38:05,217 --> 00:38:10,427
+00:38:03,450 --> 00:38:08,660
 Aristoteles ise Makedon sarayına yakın
 biri: babası Makedon kralının hekimiydi.
 
 627
-00:38:10,947 --> 00:38:15,827
+00:38:09,180 --> 00:38:14,060
 Atina'nın en kıdemli rahiplerinden biri
 onu tanrılara saygısızlıkla suçluyor.
 
 628
-00:38:16,407 --> 00:38:17,747
+00:38:14,640 --> 00:38:15,980
 Kanıt bir şiir.
 
 629
-00:38:17,937 --> 00:38:20,287
+00:38:16,170 --> 00:38:18,520
 Aristoteles'in kendi yazdığı bir şiir.
 
 630
-00:38:20,887 --> 00:38:22,557
+00:38:19,120 --> 00:38:20,790
 Bir şiir nasıl suç olur?
 
 631
-00:38:22,737 --> 00:38:25,967
+00:38:20,970 --> 00:38:24,200
 Bunun için Aristoteles'in gençliğine
 dönmek gerekiyor.
 
 632
-00:38:28,389 --> 00:38:30,977
+00:38:26,622 --> 00:38:29,210
 Aristoteles on yedi yaşında
 Atina'ya gelmiş,
 
 633
-00:38:30,977 --> 00:38:33,867
+00:38:29,210 --> 00:38:32,100
 Platon'un okulunda yirmi yıl kalmıştı.
 
 634
-00:38:34,837 --> 00:38:38,687
+00:38:33,070 --> 00:38:36,920
 Platon ölünce şehirden ayrıldı
 ve bir dostunun yanına gitti:
 
 635
-00:38:38,867 --> 00:38:42,497
+00:38:37,100 --> 00:38:40,730
 Ege kıyısında,
 Atarneus'un hükümdarı Hermias.
 
 636
-00:38:42,852 --> 00:38:45,087
+00:38:41,085 --> 00:38:43,320
 Bir anlatıya göre Hermias bir zamanlar
 
 637
-00:38:45,087 --> 00:38:49,507
+00:38:43,320 --> 00:38:47,740
 bir bankacının kölesiydi;
 efendisini öldürüp yerine geçmişti.
 
 638
-00:38:50,077 --> 00:38:52,347
+00:38:48,310 --> 00:38:50,580
 Aristoteles üç yıl onun yanında kaldı
 
 639
-00:38:52,347 --> 00:38:55,847
+00:38:50,580 --> 00:38:54,080
 ve Hermias'ın yakınlarından
 genç bir kadınla evlendi.
 
 640
-00:38:56,537 --> 00:39:01,577
+00:38:54,770 --> 00:38:59,810
 Sonra Makedon kralı onu sarayına çağırdı:
 oğlu İskender'e hocalık etsin diye.
 
 641
-00:39:02,157 --> 00:39:05,007
+00:39:00,390 --> 00:39:03,240
 Oradayken haber geldi: Hermias bir hileyle
 
 642
-00:39:05,007 --> 00:39:07,897
+00:39:03,240 --> 00:39:06,130
 Perslerin eline düşmüş ve öldürülmüştü.
 
 643
-00:39:09,127 --> 00:39:12,107
+00:39:07,360 --> 00:39:10,340
 Aristoteles ölen
 dostu için bir şiir yazdı.
 
 644
-00:39:12,307 --> 00:39:15,947
+00:39:10,540 --> 00:39:14,180
 Şiir Hermias'a değil,
 erdemin kendisine sesleniyor.
 
 645
-00:39:16,647 --> 00:39:22,277
+00:39:14,880 --> 00:39:20,510
 "Ey erdem, insan soyuna çok emek çektiren,
 
 646
-00:39:22,277 --> 00:39:24,137
+00:39:20,510 --> 00:39:22,370
 hayatın en güzel avı."
 
 647
-00:39:24,687 --> 00:39:27,977
+00:39:22,920 --> 00:39:26,210
 Dizelerin sonunda Hermias,
 erdem uğruna güneşin ışığını
 
 648
-00:39:27,977 --> 00:39:30,477
+00:39:26,210 --> 00:39:28,710
 bırakan kahramanların yanına konuyor.
 
 649
-00:39:31,067 --> 00:39:34,227
+00:39:29,300 --> 00:39:32,460
 Delfi'de Hermias'ın heykeline
 de bir yazıt yazdı.
 
 650
-00:39:34,787 --> 00:39:39,847
+00:39:33,020 --> 00:39:38,080
 Suçlayanlara göre bu bir yas şiiri değildi:
 Aristoteles bir ölümlüye, tanrılara
 
 651
-00:39:39,847 --> 00:39:44,747
+00:39:38,080 --> 00:39:42,980
 söylenen türden bir ilahi yazmış,
 onu her gün ortak sofralarda söylüyordu.
 
 652
-00:39:45,787 --> 00:39:48,517
+00:39:44,020 --> 00:39:46,750
 Sonra Atina'ya döndü ve okulunu kurdu.
 
 653
-00:39:50,487 --> 00:39:53,977
+00:39:48,720 --> 00:39:52,210
 Şimdi, on üç yıl sonra, suçlama yazılmış.
 
 654
-00:39:54,527 --> 00:39:58,297
+00:39:52,760 --> 00:39:56,530
 Aynı şehirde,
 aynı suçlamayla Sokrates yargılanmıştı.
 
 655
-00:39:58,527 --> 00:40:01,527
+00:39:56,760 --> 00:39:59,760
 Kaçabilirdi; kaldı ve zehri içti.
 
 656
-00:40:02,097 --> 00:40:04,817
+00:40:00,330 --> 00:40:03,050
 Aristoteles'in önünde de aynı iki yol var.
 
 657
-00:40:05,407 --> 00:40:09,847
+00:40:03,640 --> 00:40:08,080
 Bir anlatıya göre bu dava için kendini
 savunan bir konuşma bile yazdı.
 
 658
-00:40:09,987 --> 00:40:11,847
+00:40:08,220 --> 00:40:10,080
 Ama yargılanmayı beklemedi.
 
 659
-00:40:12,367 --> 00:40:15,547
+00:40:10,600 --> 00:40:13,780
 Okulunu öğrencilerine,
 kitaplarını okulun duvarları
 
 660
-00:40:15,547 --> 00:40:18,677
+00:40:13,780 --> 00:40:16,910
 arasında bırakıyor ve Atina'dan ayrılıyor.
 
 661
-00:40:18,827 --> 00:40:20,047
+00:40:17,060 --> 00:40:18,280
 Khalkis'e gidiyor.
 
 662
-00:40:21,357 --> 00:40:24,847
+00:40:19,590 --> 00:40:23,080
 Ben bu kaçışta ne korkaklık
 görüyorum ne kahramanlık.
 
 663
-00:40:25,217 --> 00:40:28,437
+00:40:23,450 --> 00:40:26,670
 Ölmeyi bir ilke saymayan
 bir adamın aklını görüyorum.
 
 664
-00:40:29,607 --> 00:40:33,747
+00:40:27,840 --> 00:40:31,980
 Filmin başındaki o söz buraya ait:
 ikinci kez olmasın.
 
 665
-00:40:33,977 --> 00:40:36,247
+00:40:32,210 --> 00:40:34,480
 İlki, Sokrates'in ölümüydü.
 
 666
-00:40:38,237 --> 00:40:41,377
+00:40:36,470 --> 00:40:39,610
 Khalkis.
 Aristoteles vasiyetini yazdırıyor.
 
 667
-00:40:42,032 --> 00:40:45,282
+00:40:40,265 --> 00:40:43,515
 Önce ölmüş karısı:
 kemikleri, kendisi nereye
 
 668
-00:40:45,282 --> 00:40:49,222
+00:40:43,515 --> 00:40:47,455
 gömülürse oraya konsun;
 çünkü karısı da bunu istemişti.
 
 669
-00:40:49,782 --> 00:40:53,522
+00:40:48,015 --> 00:40:51,755
 Son yıllarını paylaştığı kadına bir ev
 ve para bırakıyor.
 
 670
-00:40:53,642 --> 00:40:57,072
+00:40:51,875 --> 00:40:55,305
 Gerekçesi tek cümle:
 bana karşı iyi davrandı.
 
 671
-00:40:57,602 --> 00:40:59,342
+00:40:55,835 --> 00:40:57,575
 Sonra kölelerine geliyor.
 
 672
-00:40:59,542 --> 00:41:02,182
+00:40:57,775 --> 00:41:00,415
 Birinin hemen azat edilmesini istiyor;
 
 673
-00:41:02,182 --> 00:41:05,812
+00:41:00,415 --> 00:41:04,045
 üç kişinin ve birinin çocuğunun da kızı
 evlendiğinde.
 
 674
-00:41:06,312 --> 00:41:11,332
+00:41:04,545 --> 00:41:09,565
 Ve şunu yazdırıyor: bana hizmet eden
 kölelerden hiçbiri satılmasın, yanlarında
 
 675
-00:41:11,332 --> 00:41:16,472
+00:41:09,565 --> 00:41:14,705
 çalışmaya devam etsinler; yaşa gelince
 de hak ettiklerince azat edilsinler.
 
 676
-00:41:17,072 --> 00:41:18,092
+00:41:15,305 --> 00:41:16,325
 Hepsini değil.
 
 677
-00:41:18,172 --> 00:41:21,162
+00:41:16,405 --> 00:41:19,395
 Aynı vasiyet kimi köleleri
 mirasçılarına bırakıyor,
 
 678
-00:41:21,162 --> 00:41:24,182
+00:41:19,395 --> 00:41:22,415
 birine de yeni bir köle
 alınmasını istiyor.
 
 679
-00:41:24,712 --> 00:41:27,342
+00:41:22,945 --> 00:41:25,575
 Aynı el, Politika'da şunu yazmıştı:
 
 680
-00:41:27,882 --> 00:41:31,312
+00:41:26,115 --> 00:41:29,545
 "Kimi insanlar doğası gereği özgürdür,
 kimileri köle;
 
 681
-00:41:31,312 --> 00:41:35,242
+00:41:29,545 --> 00:41:33,475
 bunlar için kölelik
 hem yararlı hem adildir."
 
 682
-00:41:36,272 --> 00:41:41,622
+00:41:34,505 --> 00:41:39,855
 Erdemin kahramanı diye andığı dostu ise
 bir anlatıya göre bir zamanlar köleydi.
 
 683
-00:41:42,142 --> 00:41:46,772
+00:41:40,375 --> 00:41:45,005
 Kitap kimin köle olduğunu söylemiyor;
 vasiyet de neden azat ettiğini.
 
 684
-00:41:47,232 --> 00:41:51,742
+00:41:45,465 --> 00:41:49,975
 Ama Politika'nın sonlarına doğru
 bir cümle daha var: bütün kölelerin önüne
 
 685
-00:41:51,742 --> 00:41:56,592
+00:41:49,975 --> 00:41:54,825
 ödül olarak özgürlüğü koymanın neden
 daha iyi olduğunu, sonra anlatacağız.
 
 686
-00:41:57,472 --> 00:41:59,792
+00:41:55,705 --> 00:41:58,025
 O açıklama elimizdeki kitapta yok.
 
 687
-00:42:00,072 --> 00:42:01,452
+00:41:58,305 --> 00:41:59,685
 Kitap yarım bitiyor.
 
 688
-00:42:01,992 --> 00:42:05,332
+00:42:00,225 --> 00:42:03,565
 Bir okumaya göre vasiyetteki
 o "hak ettiklerince",
 
 689
-00:42:05,332 --> 00:42:10,512
+00:42:03,565 --> 00:42:08,745
 kitaptaki ödülün ta kendisi;
 vasiyet, yazılmamış o sayfa.
 
 690
-00:42:13,422 --> 00:42:16,272
+00:42:11,655 --> 00:42:14,505
 Aristoteles Khalkis'te hastalıktan öldü.
 
 691
-00:42:16,382 --> 00:42:17,742
+00:42:14,615 --> 00:42:15,975
 Altmış üç yaşındaydı.
 
 692
-00:42:19,182 --> 00:42:20,872
+00:42:17,415 --> 00:42:19,105
 Sokrates hiç yazmadı.
 
 693
-00:42:20,952 --> 00:42:23,882
+00:42:19,185 --> 00:42:22,115
 Kaldı. Onu öğrencisi Platon yazdı.
 
 694
-00:42:24,852 --> 00:42:26,682
+00:42:23,085 --> 00:42:24,915
 Aristoteles çok yazdı.
 
 695
-00:42:26,762 --> 00:42:31,342
+00:42:24,995 --> 00:42:29,575
 Gitti. Son yazdırdığı sayfa ise
 kitabının anlatmadığını yaptı.
 
 696
-00:42:32,692 --> 00:42:37,322
+00:42:30,925 --> 00:42:35,555
 Yazdığın ile en son yaptığın çelişse,
 seni hangisiyle hatırlasınlar?

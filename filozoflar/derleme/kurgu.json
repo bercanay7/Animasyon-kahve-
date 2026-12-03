@@ -94,7 +94,8 @@
   {
    "bolum": "seneca",
    "a": 0,
-   "b": 490.34
+   "b": 489.1333,
+   "_not": "H07 (soru) 488,74'te biter; H08'in planı (P073, bitiş ekranı) 489,17'de başlar: kesim plan sınırında, müzik nefesi levhanın altında"
   },
   {
    "levha": 4,
@@ -105,7 +106,8 @@
   {
    "bolum": "marcus",
    "a": 0,
-   "b": 448.82
+   "b": 447.6667,
+   "_not": "G11 447,22'de biter; G12'nin planı (P076, Atina resmi = bitiş ekranı) 447,70'te başlar: kesim plan sınırında"
   },
   {
    "levha": 5,
