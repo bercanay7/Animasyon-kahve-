@@ -21,7 +21,7 @@ Seneca dersi: kullanıcının okuması geç geldiğinde plan iki kez yazıldı. 
 Her raporun sonunda "ortak motora taşınacaklar" listesi birikti; taşıyan olmadı.
 
 **Öneri:**
-- Seri başlamadan merkez ya da bir motor sohbeti `odysseia/lib/` altında tek bir seri motoru kurar. Temeli Aristoteles'in vazo kopyası (en yenisi) olur, bu listeler içine işlenir.
+- Seri başlamadan merkez ya da bir motor sohbeti tek bir seri motoru kurar (`seri-2/motor/`; deniz ilkelleri 13 Aralık'tan sonra başlar, merkez onayladı). Temeli Aristoteles'in vazo kopyası (en yenisi) olur, bu listeler içine işlenir.
 - Seri motoruna dalga ve gemi ilkelleri ilk iş olarak eklenir: friz deseni dalga, kürekli gemi, direk.
 - Bölümler motoru okur, değiştirmez. Bölüme özel ek `odysseia/<bölüm>/ek.js`'e yazılır; merkez K4'te motora alır.
 

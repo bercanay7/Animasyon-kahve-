@@ -71,7 +71,7 @@ Bölüm adayları:
 - **Lavoisier:** giyotin; "Cumhuriyetin bilginlere ihtiyacı yok" sözü uydurma, arşivle bozmak için malzeme.
 - **Tesla:** kapısı güçlü (316 B / 217 B), ama kitlesi komploya meyilli; arama niyeti bizim anlatımımız değil.
 
-Lehine: talep güçlü ("einstein hayatı" yeniler 791 B). Popper bağı var: Popper'ın yanlışlanabilirlik fikri kendi anlatımına göre 1919'da Einstein'ın riskli öngörüsünden doğdu (eğilim 12 doğrulanırsa). Motor hazır (gazete baskısı).
+Lehine: talep güçlü ("einstein hayatı" yeniler 791 B). **Okuyucu: Popper** (eğilim 12, kullanıcı doğruladı, 3 Aralık): yanlışlanabilirlik fikri kendi anlatımına göre 1919'da Einstein'ın riskli öngörüsünden doğdu. Popper 1994'te öldü, telifli: fikir ve kısa alıntı. A seçilirse C'nin ilk sırada kalan adayı. Motor hazır (gazete baskısı).
 Aleyhine:
 - Oppenheimer'ın Türkçe aramasında yeni video yok ve rafı film doldurmuş.
 - Nükleer siyaset ve Hiroşima ağır.
@@ -117,7 +117,9 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | 4 Akhilleus | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
 | 5 İthaka | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
 
-Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in teslimi (20 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem:** motor sohbeti seçimden önce, 13 Aralık şerit hükmünden sonra yalnız deniz ilkelleriyle başlayabilir. Bu iş seri seçilmese de mit videolarına kalır.
+Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in teslimi (20 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
+
+**Kayma:** 4 Ocak merkezin önerisi; tampon tarihleri (25 Aralık Stanford, 28 Aralık Lale) kullanıcının onayında. Başlangıç kayarsa 7 Ocak'tan itibaren her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
 
 **Kredi** (~150 B/ay):
 - **Seri toplamı ~75 B:** bölüm başına ~15 B; Sokrates 21 B'nin üst sınırıyla 5 × 21 = 105 B.
@@ -125,7 +127,7 @@ Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört
 - **Aralık'ın yükü:** Aralık'ta filozof serisi ~75 B harcadı (Sokrates 21 + Epiktetos 15 + Seneca 15 + Marcus 14 + Aristoteles 10). Kota takvim ayıyla yenileniyorsa Aralık'ta ~75 B kalıyor ve Odysseia'nın Aralık payı sığıyor.
 - **Ocak:** seri dışında üç günde bir sürerse ayda ~10 video, ~150 B. Odysseia'nın Ocak payı (~30–45 B) ile seri sonrası 19, 22, 25, 28, 31 Ocak videoları (~75 B) toplam ~105–120 B; sığıyor. Tampon videolar (Stanford, Lale, Çernobil) seslendirilmiş, ek kredi istemiyor.
 - **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 23 Aralık – 5 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
-  - Kullanıcıdan kalan krediyi ve yenilenme gününü seçimden önce bir kez öğrenmek.
+  - Kalan krediyi ve yenilenme gününü merkez kullanıcıya soruyor (3 Aralık); cevap buraya işlenir.
   - Gerekirse çekim ölçümle seçilir (Marcus `secim.json`): hızı ölçü içinde olan bölümde ikinci çekim alınmaz. Bu bölüm başına ~%40 tasarruf eder; tekrar değil, çekim sayısının azalması.
 
 **Yeniden konuşma eşiği** (dört gün varsayılan değil): Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin %80'inin altındaysa ya da Sokrates'in günlük gösterimi Epiktetos çıkınca düşüyorsa, ritim kullanıcıyla yeniden konuşulur. Üç günlük aralıkta bölümler birbirinin denemesini yiyor olabilir.
