@@ -63,3 +63,9 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 - **Ses:** Emrullah `DpEiQMnL9WxMsymCsjPY`.
 - **Kredi hesabı (rev3):** `tts` etiketlerle 4.761 karakter × 2 çekim = **9.522**; Sokrates sapmasıyla en çok ~10.500. Merkezin bildirdiği ön onay sınırı (16.000) altında. Kalan kredi: `account_get_usage` izin hatası; kullanıcıya soruldu. Son onay çağrıdan hemen önce bu sohbette.
 - **rev4 (3 Aralık):** cihad/mesih/kutsal savaş kullanıcının kararıyla, kitabın sözü olarak. B02 "Fremenler için de bir mesih"; C01 "kutsal savaş"; D02 "kitabın deyişiyle cihad" (tek kez, ilk 30 sn dışında, ölü sayısıyla aynı cümlede değil). Gerçek din, kişi ya da bugünle kıyas yok; bu planlarda hilal, sancak, secde, minare, haç, hale yok (K3 simge taraması). Kapakta "mesih" yok. **Kredi rev4: 4.824 × 2 = 9.648.**
+
+### Seslendirme (3 Aralık, kullanıcının bu sohbetteki onayıyla: "Onaylıyorum")
+- Emrullah (`DpEiQMnL9WxMsymCsjPY`), eleven_v4, akış `Q4ho3ZAtEiKWW6Zd6eC4`; 10 bölüm × 2 çekim, oturumlar `vo/indirme.json`. Son düzeltmeler çağrıdan önce: "Doğum günü" → "Doğum vakti" (doğum günü okuması), "koşarak" çıktı (kaynakta yok), 1969/1980 yazıyla.
+- **Gerçek kredi: 9.776** (bildirilen 9.648 ve en çok ~10.600 sınırı içinde; fark son düzeltmelerin karakteri).
+- 20/20 çekim tamam, hata yok. Süreler: a 325,5 sn, b 326,2 sn (~5:26 + bitiş kuyruğu). Kelime zamanları ElevenLabs'ten geldi: `vo/kelimeler.json` (hizalama için Whisper gerekmez).
+- **İndirme engeli:** bu ortamda ses dosyalarının indirilmesi izin sisteminde reddedildi. Brif gereği flow_id ve session_id'ler merkeze yazıldı; dosyalar `vo/s0X_a|b.mp3` adıyla dala konunca seçim ve `build_vo` sürer.

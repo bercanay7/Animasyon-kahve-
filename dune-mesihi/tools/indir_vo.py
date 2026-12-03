@@ -6,7 +6,7 @@ import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ind = json.load(open(os.path.join(ROOT, 'vo', 'indirme.json')))
 d = json.load(open(sys.argv[1]))
-hedef = {ind['deneme']['session'][0]: 'deneme/okunus.mp3'}
+hedef = {}
 for k, v in ind['cekimler'].items():
     for i, s in enumerate(v['session']):
         hedef[s] = f'{k}_{"ab"[i]}.mp3'
