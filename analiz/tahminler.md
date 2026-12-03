@@ -161,7 +161,7 @@ Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: 
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Seneca öldüğü gece yazıcılarına uzun uzun yazdırmış; Tacitus 'zaten herkes okuyabiliyor' diye aktarmamış. Bugün o metin yok."
 
-## Marcus Aurelius (Filozofların bedeli 4; yayın 19 Aralık 2026 cumartesi 18:00; 48. saat 21 Aralık, 7. gün 26 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+## Marcus Aurelius (Filozofların bedeli 4; yayın 22 Aralık 2026 salı 18:00 (3 Aralık'ta 19'dan kaydı); 48. saat 24 Aralık, 7. gün 29 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | MA1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | İki kapağın vaadi ilk ~15 sn'de (A 0:00 defter, B ~0:12 okunmadan yok edilen mektuplar), kimlik tek cümle, köprü yok; kanca bir ayna kuruyor (okunan defter / okunmayan mektuplar) | Kanca olay değil fikir gibi okunuyor: "defter" vaadi sahne olmadan tutmuyor; sonraki bölümde kanca tek olayla açılır |

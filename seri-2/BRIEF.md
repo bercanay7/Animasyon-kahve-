@@ -14,8 +14,9 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
 - `filozoflar/DERLEME.md`: seri sonrası takvim
 
 ## Takvim
-- Seri sonrası takvim kullanıcıyla planlanıyor (tampon videolar tarihsiz). Derleme önerisi 1 Ocak.
-- Yeni serinin ilk bölümü **en erken 5 Ocak 2027 salı 18:00**; merkez kesinleştirir. Serinin ritmini sen öner (üç ya da dört günde bir) ve gerekçesini yaz. Ritim, ilk serinin 48. saat verisiyle sınanır.
+- Takvim (3 Aralık): Dune 19 Aralık (araya), Marcus 22, Aristoteles 25, Stanford 28 Aralık, derleme 1 Ocak.
+- Yeni serinin ilk bölümü **4 Ocak 2027 pazartesi 18:00** (kullanıcının onayı, 3 Aralık). Öncesi: 28 Aralık Stanford, 1 Ocak derleme.
+- **Ritim: üç günde bir** (kullanıcının önerisi, 3 Aralık; merkez kabul etti). Gerekçe: üç gün, her bölümün 48. saat ölçümünü bir sonrakinden önce alır ve ilk seride kredi ve kapılar bu hıza yetti. Bölüm başına seslendirme ~14–15 bin kredi; üç günde bir ayda ~10 video, ~150 bin kredi demek. Planın bu kotaya ve kapı takvimine sığdığını göster; sığmıyorsa nerede sıkıştığını yaz. Ritim, ilk serinin 48. saat verisiyle yeniden sınanır.
 - **Veri günleri:**
   - Sokrates 48. saat: 12 Aralık
   - Şerit denemesinin hükmü (Ş1–Ş2): 13 Aralık
@@ -48,7 +49,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
    - kodla çizime uygunluk (siluet, tek mekân, tek nesne);
    - kaynak durumu (kamu malı özgün metin var mı);
    - hassasiyet riski;
-   - ilk seriyle bağ (kanalın evreni).
+   - ilk seriyle bağ (kanalın evreni);
+   - **kanalın kendi verisi** (Studio, kullanıcıdan): ilk serinin 48. saat ve 7. gün değerleri (TO, ortalama izleme, 0:30, gösterim, abone kazancı, trafik kaynakları, TV payı), şerit denemesinin hükmü (Ş1–Ş2) ve kanal medyanları (`analiz/2026-11-17-kanal-ortalamasi.md`). Soru: hangi konu türü bu kanalda gösterim havuzu açıyor? Dış talep (otomatik tamamlama, rakip izlenme) ile iç veri çelişirse ikisi de tabloya yazılır, seçimde iç veri ağır basar.
    Bölüm bölüm tablo, `filozoflar/seri_plani.md` biçiminde.
 3. **Serinin sorusu.** Tek cümle, ilk serininki gibi: "Düşüncen sana neye mal olur?" Konu değil biçim birleştirir; seri yine bir soru taşır.
 4. **Kullanıcının okuması** (`OKUMA_SESI.md` usulü):

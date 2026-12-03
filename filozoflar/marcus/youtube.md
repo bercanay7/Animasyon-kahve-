@@ -37,7 +37,7 @@ Marcus Aurelius, Marcus Aurelius kimdir, Kendime Düşünceler, Marcus Aurelius 
 ## Sabit yorum
 Marcus Aurelius kendine ihanet edenlerin mektuplarını okumadan yok ettirdi; adlarını öğrenip nefret etmek zorunda kalmak istemedi. Biz ise onun kimseye yazmadığı defterini okuyoruz. Sence bu bir saygısızlık mı, yoksa onun bize bıraktığı en iyi şey mi?
 
-Filozofların bedeli: Sokrates → Epiktetos → Seneca → Marcus Aurelius → Aristoteles (22 Aralık). Liste: "Filozofların bedeli".
+Filozofların bedeli: Sokrates → Epiktetos → Seneca → Marcus Aurelius → Aristoteles (25 Aralık). Liste: "Filozofların bedeli".
 
 ## Paylaşım cümlesi (topluluk gönderisi)
 Marcus Aurelius kendisine ihanet edenlerin mektuplarını okumadan yok ettirmiş, adlarını öğrenip nefret etmek zorunda kalmamak için. Biz ise onun kimseye yazmadığı defterini yüzyıllardır okuyoruz.

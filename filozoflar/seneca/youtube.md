@@ -35,7 +35,7 @@ Seneca, Seneca kimdir, Seneca ve Nero, Seneca ve Neron, Seneca'nın ölümü, Ne
 ## Sabit yorum
 Seneca bir zorbanın yanında kalıp onu yumuşatmaya çalıştı; iki kez gitmek istedi, bırakılmadı. Sence bu cesaret miydi, ortaklık mı? Kötü bir yerde, düzeltirim diye kalınan gün hangi gün ortaklığa döner?
 
-Filozofların bedeli: Sokrates → Epiktetos → Seneca → Marcus Aurelius (19 Aralık) → Aristoteles (22 Aralık). Liste: "Filozofların bedeli".
+Filozofların bedeli: Sokrates → Epiktetos → Seneca → Marcus Aurelius (22 Aralık) → Aristoteles (25 Aralık). Liste: "Filozofların bedeli".
 
 ## Paylaşım cümlesi (topluluk gönderisi, sabit yorumun ilk satırına aday)
 Seneca öldüğü gece kâtiplerine uzun uzun yazdırmış; Tacitus "zaten herkes okuyabiliyor" diye aktarmamış. Bugün o metin yok.
