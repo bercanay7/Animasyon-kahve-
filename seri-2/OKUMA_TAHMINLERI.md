@@ -34,3 +34,32 @@ Usul `kanal/OKUMA_SESI.md`: önce başkanın "kullanıcının gözüyle" tahmini
 **Seriye etkisi:** Helios'un sığırları bölümü (göz Eurylokhos, tayfanın kendi kararı) bu okumanın aynası olur. Kiklop'ta lider karar verir, tayfa öder; Helios'ta tayfa karar verir, kendisi öder. Sirenler'de kulağı tıkalı kürekçiler aynı soruyu taşır. Seri boyunca ip olabilir; her bölümde söylenirse kalıba döner (eğilim 5'teki uyarı).
 
 **Popper:** doğrulandı. Odysseia'da doğal yeri dar. C serisinin (Modern Prometheuslar) okuyucusu olur: yanlışlanabilirlik, Einstein 1919. Merkeze ve OKUMA_SESI'ne.
+
+### 3 Aralık, dış kaynak: kullanıcının seçimlerinin gerekçesi (Gemini, ekran görüntüleri)
+Kullanıcı seçimlerini Gemini'yle düşündü, gerekçeyi getirdi. Okuma kullanıcınındır ve öyle işlenir; olgu iddiaları kaynakta sınandı.
+
+**Gerekçenin özü (özet, aynen değil):**
+- **Odysseia:** "karanlık, ahlaki açıdan gri, karakteri köşeye sıkıştıran" tema. Her durak insan doğasının başka bir zaafı; tek evren tutarlılık getiriyor.
+- **Göz, adını haykıran Odysseus:** kibir (hubris), "zaferin insanı kör etmesi". Bu egonun faturasını ona güvenip arkasından gelen tayfa ödüyor.
+- **Rahatsız eden, "bedeli yanındakiler öder":**
+  - asimetrik sorumluluk ve güç suistimali;
+  - **"yol arkadaşlığına ihanet":** "ilişkilerde ve ekiplerde eşitlikçi, sorumlu, 'yol arkadaşı' zeminine değer veren biri için" kendini izleyenleri egosuna kurban eden lider en yakıcı çatışma.
+- **Elenenler:**
+  - Polyphemos: mağduriyet anlatısı, "ucuz empati", "aslında canavar biziz" klişesi; "ders verir gibi duran ahlaki ters köşe" sevmiyor.
+  - Tayfanın gözü: Odysseus'un zekâ–kibir çatışmasını edilgen bırakıyor; ama tayfanın uyarısı Odysseus açısının içine yedirilebilir.
+  - Ad bırakma isteği: Odysseus'a fazla empatiyle "romantik bir trajediye" kayar.
+  - Kurnazlığın övülmesi: "fazla ahlakçı, siyah-beyaz".
+
+**Okuma sesine yeni olan (merkeze):**
+1. **Eğilim 3'ün yeni yüzü: yol arkadaşlığı.** Güç asimetrisinde sorumluluk yukarıdadır; kullanıcı ilişkide ve ekipte eşitlikçi sorumluluğa değer veriyor. Epiktetos ve Seneca'da "zalimin yanındakinin payı" soruluyordu. Burada soru ters yönde: liderin yanındakilere borcu.
+2. **Eğilim 2'ye nüans: ahlaki ters köşe de klişe.** Kurban psikolojisi ve romantizm gibi, "aslında canavar biziz" türü ders veren ters köşeyi de geri çeviriyor. Seriye etkisi: "asıl kahraman başkası" ilkesi (Eurylokhos, Penelope) ters köşe dersine dönmemeli; bakış kayar, hüküm verilmez.
+3. Tahminim (ad bırakma) neden tutmadı: o seçenek rahatsızlığı Odysseus'un iç dramına koyuyordu; kullanıcı bunu empatiyle romantizme açılan kapı sayıyor.
+
+**Başkanın sınaması (kabul ve ret):**
+- **Olgu düzeltmesi:** "tayfanın karar mekanizmasında söz hakkı yok" kaynağa tam uymuyor. Tayfa konuşuyor ama dinlenmiyor:
+  - mağarada peynirleri alıp kaçalım derler (9.224–230);
+  - gemide iki kez "deviyi kışkırtma" diye yalvarırlar (9.492–499).
+  
+  Bu okumayı zayıflatmaz, güçlendirir: iki uyarı ekranda olay olur. Bölüm 3'te (Helios) ise tayfa Odysseus'u oyla geçer (Eurylokhos, 12.278–297): iki bölüm birbirinin aynası.
+- **Hüküm riski:** gerekçenin dili ("egosantrik, bencil, yıkıcı", "bencilliğini keskinleştirmek") Odysseus'u mahkûm etmeye kayıyor. Bu, kullanıcının "siyah-beyaz" diye ettiği kurnazlık övgüsünün tersinden aynı şey. Bakış ilkesi: kötüyü anlamak aklamak değildir, anlatım hüküm vermez. Kaynağın dengesi de var: Odysseus kaçışı "ölümden kurtulduğumuza sevinerek, yoldaşlarımızın yasını tutarak" anlatır (9.565–566) ve sonraki duraklarda adamları için ağlar. **Öneri:** bedel asimetrisi tam ağırlıkla ve olayla verilir (altı ölü, iki uyarı, beddua, bütün tayfa); yargıyı izleyici verir. Son soru: "Seni izleyenlerin bedelini kim öder?" gibi, hüküm değil soru.
+- **Terim:** gerekçe "narsisizm" diyor. Kanalda klinik terim ne olduğu ve ne olmadığıyla birlikte geçer; burada Yunanca *hybris* hem kaynağın hem bağlamın sözü. Senaryoda "narsisizm" yok. Narkissos videosuyla bağ bitiş ekranında kurulabilir.
