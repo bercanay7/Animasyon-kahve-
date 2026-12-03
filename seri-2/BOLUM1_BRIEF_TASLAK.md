@@ -1,0 +1,37 @@
+# Bölüm 1: Kiklop (brif taslağı; seri-2 planlama sohbetinden, 3 Aralık 2026)
+
+**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim 16 Aralık'ta; K1 en geç 20 Aralık. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+
+Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
+
+## Karar verilmiş olanlar (seri seçilince)
+- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın tarihi merkezin; ilk bölüm en erken 5 Ocak 2027 salı 18:00.
+- **Bedel anı (kaynakta):**
+  - Odysseus on iki adamla mağaraya girer. Tayfa peynirleri ve kuzuları alıp kaçmak ister, Odysseus devi görmek ve konukluk armağanı almak ister (*Od.* 9.224–230).
+  - Polyphemos altı adamı yer: ikisi akşam, ikisi sabah, ikisi ertesi akşam.
+  - Odysseus adını "Kimse" (Οὖτις) diye söyler, devi şarapla uyutur ve gözünü kazıkla kör eder. Öteki kiklopların "seni kim incitiyor?" sorusuna dev "Kimse!" diye cevap verir (9.403–412).
+  - Koçların karnına tutunup kaçarlar.
+  - Gemide, tayfa yalvarırken Odysseus kendi adını, babasının adını ve yurdunu haykırır (9.491–505).
+  - Polyphemos Poseidon'a dua eder: dönmesin; dönecekse geç, kötü, bütün yoldaşlarını yitirmiş, başkasının gemisinde dönsün ve evinde dert bulsun (9.526–535). Kehanet harfi harfine gerçekleşir.
+- **Okuma: `seri-2/OKUMA_TAHMINLERI.md`.** Başkanın tahmini: göz adını haykıran Odysseus, bedeli tayfa öder; rahatsız eden ad bırakma isteği. Kullanıcının cevabı oraya ve brife işlenir.
+- **Okuyucu:** Adorno ve Horkheimer, *Aydınlanmanın Diyalektiği*, "Odysseus ya da mit ve aydınlanma" ekskürsü (1944/47; telifli: fikir, en çok bir cümle künyeyle). Okuma şu: kurnazlık kendini inkâr ederek hayatta kalmaktır. "Kimse" adı Odysseus'u kurtarır, ama ad ile kendilik arasındaki bu yarılma adını haykırdığı anda kapanır ve bedeli getirir. Okuyucu bir sahne olarak verilir: 1944, sürgündeki iki Alman filozof, Kaliforniya'da bir masada. Soyut ders olarak anlatılmaz.
+- **Kancaya aday:** "Bir adam adını söylediği için on yıl eve dönemedi" ya da adın kendisi: "Adım Kimse." Kapağın vaadi ilk 5 saniyede.
+- **Seri dikişi:**
+  - Sokrates (*Savunma* 41c) ölümden sonra Odysseus'u ve Sisifos'u sorgulamak istediğini söyler. Bu, ilk seriden gelen izleyicinin kapısıdır: kancada değil, kapanışta ya da sabit yorumda.
+  - Bitiş ekranı: büyük öğe 2. bölüm (Sirenler; yayında değilse oynatma listesi), ikinci öğe Sokrates.
+- **Tanıdık kapı:** "odysseus kimdir" 135 B / 96 B (15 yeni video, yükseliyor); "odysseus ve kiklop" 69 B / 69 B; "polifemos" aramaları İngilizce ve müzikalle kirli. "Tepegöz" ölçüldü (3 Aralık): ilk 10'un 6'sı Minecraft parodisi, "tepegöz hikayesi" 37 B / 2 B, çocuk ve oyun kitlesi. Arama niyeti bizim anlatımımız değil; başlıkta "Kiklop" ve "Odysseus".
+- **Kaynaklar (kamu malı, satır numarasıyla, Yunancadan kendi Türkçemiz):** Homeros, *Odysseia* IX (Murray 1919 ve Butcher–Lang 1879 yalnız karşılaştırma için); *Od.* I.68–75 (Poseidon'un öfkesi); XI.100–137 (Teiresias: "başkasının gemisinde"); Euripides, *Kyklops* (isteğe bağlı). Erhat ile Kadir'in çevirisi telifli: en çok birkaç dize, künyeyle.
+- **Üslup:** seri motoru (vazo, açık zemin, kırmızı figür; `YONETIM_FARKLARI.md` §2). Tanınan dönem nesnesi: Eleusis amforası (MÖ ~670), Polyphemos'un kör edilmesi; kamu malı fotoğraf, lisans kontrolü. Mekân tek: mağara. Gemi yalnız kapanışta.
+
+## Hassasiyet (baştan)
+- **Yamyamlık ve gözün oyulması:** kaynak anlatıyor, yumuşatılmaz (dram ölçüsü). Görüntüde siluet ve gölge; yakın plan kan ya da yara yok. Kazık + göz yakın planı simge taramasına (darbe yönü, haç).
+- **Tanrılar:** Poseidon mitin içinde, Prometheus'taki Zeus gibi; dinî karşılaştırma yok. Duayı tanrı figürüyle değil denizle göster.
+- **Tepegöz:** Dede Korkut ile karşılaştırma milliyetçi ya da "kim kimden aldı" tartışmasına kayabilir. Ya hiç girmez ya tek cümle olgu olarak girer ("aynı masal tipi Dede Korkut'ta Tepegöz'dür").
+- **Telif:** Nolan'ın *The Odyssey* filmi (2026) ve *EPIC: The Musical*: görüntü, müzik ve tasarım yok. Polyphemos tasarımı vazodan gelir.
+- **Karikatür birleşimi:** tek göz büyük ve beyaz çizilirse karikatür okunur. Kiklop'un gözü küçük, sıcak tonda ve vazo dilinde olur.
+
+## Önceki seriden devralınanlar
+`seri-2/YONETIM_FARKLARI.md` "Brife aktarılacak bölüm dersleri". Bu bölüme özgü olanlar:
+- **Adıyla anılanlar:** Odysseus, Polyphemos, Poseidon. Tayfa adsız kalır: altı adamın adı kaynakta da yok, bu bilerek kullanılır. Adorno ve Horkheimer tek sahne.
+- **Hikâye önce:** izleyicinin çoğu Kiklop'u bilmiyor (Camus dersi). Okuma, mağara iyi anlatıldıktan sonra gelir.
+- **Kapanış:** olay kapanır (kaçış, beddua, kehanet gerçekleşir), hüküm açık kalır: adını haykırmak onu insan yapan an mı, mahveden an mı?

@@ -83,8 +83,10 @@ Aleyhine:
 - **13 Aralık, şerit hükmü (Ş1–Ş2):** seri içi bitiş ekranı ve öneri bağı çalışıyorsa tek destanın sıkı ipi (A) en çok bundan yararlanır.
 - **15 ve 18 Aralık, Epiktetos ve Seneca 48. saat:** ritim kararı (aşağıda) ve küçük kapılı bölümün (Epiktetos 13 B) seride ne aldığı. A'nın zayıf kapılı bölümü (Helios'un sığırları) bu ölçüyle tartılır.
 
-## Ritim önerisi: dört günde bir (7, 11, 15, 19, 23 Ocak, 18:00)
+## Ritim önerisi: dört günde bir (ilk bölüm en erken 5 Ocak 2027 salı; kesin tarih merkezin)
+Örnek: 5, 9, 13, 17, 21 Ocak, 18:00.
 - **İlk serinin bedeli:** üç günlük aralık K4'leri ikişer gün öne çekti, Aristoteles geç başladı. Epiktetos'ta süre sıkışırsa ilk kesilecek iş Fable'ın son okuması olarak yazılmıştı. Kalite kapısı takvim yüzünden daraldı.
-- **Kredi:** bir bölüm 10–21 B kredi (Aristoteles 10.288, Sokrates 21.132). Beş bölüm 12 günde ~75 B ediyor; dört günlük aralık bunu 16 güne yayar. Kalan kredi bağlayıcıdan okunamıyor (izin hatası), dolayısıyla kota sürprizine karşı pay gerekiyor.
-- **Kanalın düzeni:** seri dışında da dört gün geçerli. Seri bitince geçiş dikişsiz olur.
-- **Sınama:** üç günlük aralığın yararı (her bölüm ek deneme hakkı) gerçekse Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin ≥ %80'i olur ve Sokrates'in günlük gösterimi Epiktetos çıkınca düşmez. İkisi de tutarsa üç gün önerilir: 7, 10, 13, 16, 19 Ocak.
+- **Kredi:** bir bölüm 10–21 B kredi (Aristoteles 10.288, Sokrates 21.132). Beş bölüm 12 günde ~75 B ediyor; dört günlük aralık bunu 16 güne yayar. Kalan kredi bağlayıcıdan okunamıyor (izin hatası), kota sürprizine karşı pay gerekiyor.
+- **Kanalın düzeni:** seri dışında da dört gün geçerli; seri bitince geçiş dikişsiz olur.
+- **Sınama:** üç günlük aralığın yararı (her bölüm ek bir deneme hakkı) gerçekse Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin en az %80'i olur ve Sokrates'in günlük gösterimi Epiktetos çıkınca düşmez. İkisi de tutarsa üç gün önerilir (5, 8, 11, 14, 17 Ocak).
+- Ritim ne olursa olsun: **ilk bölüm yayına girdiğinde ikincisi teslime hazır olur** (bir bölüm önde). Takvim sıkışınca kalite kapısı değil tarih kayar.
