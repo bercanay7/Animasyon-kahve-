@@ -1,4 +1,6 @@
-# Kural denetimi: hangi kural hâlâ kazanıyor?
+# Tavsiye denetimi: hangi tavsiye hâlâ kazanıyor?
+
+**3 Aralık (kullanıcının kararı):** esnemez katman (hukuk, hassasiyet, kredi, git) dışındaki her şey tavsiyedir. Bu dosya artık neyin yasak olduğunu değil, hangi tavsiyenin ne kadar güçlü olduğunu gösterir: güçlü tavsiyeden sapmak bilinçli bir risk, kanıtsız tavsiyeden sapmak ise serbesttir.
 
 3 Aralık 2026'da açıldı (kullanıcı onayladı). Dayanağı şu: kural eklemek ucuz, kural kaldırmak hiç yapılmıyor. "İnşa etmediğin şey üründür"; bizde bu, "uygulamadığın kural da kanaldır" demek. Bu dosya üç şey için var: varsayılan kuralların kanıtını görmek, kontrol tarihini koymak, kazanmayan kuralı indirmek.
 
@@ -6,8 +8,8 @@
 
 **Kurallar:**
 - Her kuralın yanında onu sınayan tahminler (`analiz/tahminler.md`) ve bir kontrol tarihi durur.
-- **İndirme:** bir kuralı sınayan tahminlerden **üst üste ikisi tutmazsa** kural "varsayılan"dan "ilke"ye iner. Başkan `CLAUDE.md`'deki satırı taşır ya da inceltir, burada gerekçesini yazar.
-- **Kanıtsız kural:** kanıt sütunu boş kalan kural, kontrol tarihine kadar sınanabilir bir tahmin kazanmazsa ilkeye iner. Bu kurallar yanlış oldukları için değil, sınanmadıkları için iner.
+- **Zayıflatma:** bir tavsiyeyi sınayan tahminlerden **üst üste ikisi tutmazsa** tavsiye "zayıf" diye işaretlenir; `CLAUDE.md`'deki satır inceltilir ya da silinir, gerekçesi burada yazılır.
+- **Kanıtsız tavsiye:** kanıt sütunu boş kalan tavsiye, kontrol tarihine kadar kanıt kazanmazsa `CLAUDE.md`'den çıkarılır ya da "deneme" diye işaretlenir; dosyayı kısa tutmak için.
 - **Genel kontrol günü: 10 Ocak 2027.** O güne kadar en az seri ve Frankenstein ölçülmüş olur (tampon videoların tarihi belirsiz).
 
 ## Senaryo kuralları

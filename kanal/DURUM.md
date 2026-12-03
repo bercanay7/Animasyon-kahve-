@@ -7,7 +7,7 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 - Video teslim edilince dalı `main`'e birleştirilir; satırda dal sütunu `main` olur.
 - Biten ya da yayına giren iş "Arşiv"e iner; tablo kısa kalır.
 
-Son güncelleme: 3 Aralık 2026 (tampon yeniden tarihsiz; IMKANSIZ, KURAL_DENETIMI, kapak hunisi).
+Son güncelleme: 3 Aralık 2026 (esnemez katman dışı her şey tavsiye; tampon yeniden tarihsiz; IMKANSIZ, KURAL_DENETIMI, kapak hunisi).
 
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
