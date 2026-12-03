@@ -35,7 +35,7 @@
     const sA = 5.4, yol = S1.once('P005' + st.at, () => S1.pinned(xx => yurur({ t0: st.at - 1, t1: st.end + 1, x0: xx, dir: 1, s: sA, tip: 'yuru' }), tEnd, 1990 + 18 * sA));
     const look = t < tK + .35;
     const f = walkerFig(yol(t), FL5 - 2, sA, 1, { sty: STY_ARI, lk: LK_ARI, seed: 47, idle: .4, hold: { N: rollHold }, p: { headBack: look, headBackA: .1 } });
-    f.preArm = S1.bag;
+    f.extra = S1.bag;
     figure(ctx, f);
     ctx.restore();
     // bölme: iki ince sepya çizgi arasında nokta dizisi (vazo bandı)

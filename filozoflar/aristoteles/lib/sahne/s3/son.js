@@ -80,11 +80,12 @@
   });
   // P054 · orta · G05 · Bitiş ekranı: lekythos Sokrates solda küçük; orta-sağ ve üst boş (YouTube bitiş ekranı öğeleri)
   //   G05@Sokrates: Sokrates başını kaldırır. Son 20 sn (DUR − 20 = 366,2'den sonra) hareket sürer ama yavaştır; olaylar son sözcüğe ('ekranda') bağlı:
-  //   +4 sn başı hafifçe sağa, ekrana döner (bakış yükselir); +10 sn eli dizinde kayar; +15 sn başı bir an eğilir, kalkar. Işık çok yavaş kayar.
+  //   +4 sn bakış yükselir (ekrana), +7 sn biraz geri iner; +10 sn eli dizinde kayar, +16,5 sn geri gelir; +13 sn başı bir an eğilir, kalkar. Işık çok yavaş kayar.
+//   En uzun eylemsiz aralık ≈ 3,5 sn.
   //   Üst bant (meander) yok: üst boş. Sokrates sol altta: x < 560, baş y ≈ 560 (altyazı bandının üstünde).
   plan('P054', (ctx, st) => {
     const t = st.t, tS = PE('P054', 0), tE = Wd('G05', 'ekranda', 0, true);
-    const lift = ramp(t, tS, tS + .8, io), look = ramp(t, tE + 4, tE + 6, E.sine), hand = ramp(t, tE + 10, tE + 12, E.sine), nod = Math.sin(clamp((t - tE - 15) / 2.4) * PI);
+    const lift = ramp(t, tS, tS + .8, io), look = ramp(t, tE + 4, tE + 6, E.sine) * (1 - .6 * ramp(t, tE + 7, tE + 8.5, E.sine)), hand = ramp(t, tE + 10, tE + 12, E.sine) * (1 - ramp(t, tE + 16.5, tE + 18, E.sine)), nod = Math.sin(clamp((t - tE - 13) / 2.4) * PI);
     baseT(ctx); camAt(ctx, 960, 540, lerp(1.0, 1.02, E.sine(st.p)));
     const L = S3.lek, FL = 862;
     whiteGround(ctx, { x: lerp(500, 820, E.sine(st.p)), y: 520, r: 1300 });

@@ -137,3 +137,43 @@ Her plan tam boy karede tarandı. Bakılanlar: HASSASIYET.md listesi ve KILAVUZ'
   - 0,97'de inen kol ikinci satırın ilk iki harfini örtüyor. Satır yazılırken baştan sona görünür.
 - **Ölçüm:** P014 kare başına 0,53–0,77 sn (mb=4).
 - **Özet tablo:** `ozet_s1.jpg` yeniden üretildi.
+
+## Tur 2 eki (koordinatörün iki notu)
+
+### P004, P033 diliyle eşitlendi
+P004 ile SAHİP-2'nin P033'ü aynı kaçış anının iki çekimi. P033'ün kodu `s1/kacis.js`'e kopyalandı; kopyalar düzenlenmedi.
+
+| Parça | P033'teki kaynağı | P004'teki karşılığı |
+|---|---|---|
+| Omuz torbası | `K.bag` (`s2/atina.js`) | `bag`, `f.extra` olarak. Kayış yakın omuzdan uzak kalçaya çaprazdır, torba kalçanın arkasındadır, sopa yoktur. P005 de aynı torbayı kullanır (`S1.bag`) |
+| Alacakaranlık göğü | `dusk` | `dusk` (önünde `lightGround`) |
+| Alçak sıcak ışık | `duskLight` | `duskLight` (çarpma, denizden) |
+| Kapının içi | duvar nişlerinde yatık rulolar | aynı nişler ve rulolar |
+| Kapı kanadı | açık kalır | açık kalır |
+| Duvar | yatay taş sıraları, kiremit dam | yatay taş sıraları, kiremit dam |
+
+- Elde rulo (`rollHold`) zaten vardı.
+- 'dedi' ara eylemi değişti. Kapı artık kapanmıyor (P033'te açık). Rüzgâr yalnız çınarı, himationu ve yaprakları oynatıyor.
+- **Bakış:** P004'ün 0,1, 0,5 ve 0,75 karelerine tam boyda, P033'ün 0,3 karesiyle yan yana bakıldı. Torba ipi görünür ve yumuşak; sopa, haç ya da zincir okunmuyor.
+- **Ölçüm:** P004 kare başına 0,27–0,33 sn.
+
+### Rahibin çizimi: SAHİP-2'nin P027'si için
+Fonksiyonlar `lib/sahne/s1/atina.js` içinde, global `window.S1` nesnesinde:
+
+| Fonksiyon | Ne yapar |
+|---|---|
+| `S1.rahipFig(x, y, s, dir = 1, p = {}, ik = {})` | `figure()` tanımı döndürür. x, y pelvis noktasıdır. Ayaklar y + 44·s'de yerde. Alın şeridi `extra` kancasıyla kendiliğinden çizilir |
+| `S1.rahipAsa(ctx, x, yTop, yBot)` | Kısa düz asa, topuzsuz. Figürden önce çizilir. Uzak elin hedefi `ik.hF` asanın üstüne konur |
+| `S1.LK_RAH` | Görünüş: kır kısa saç, kısa sakal, açık renkli giysi |
+| `S1.rahipSerit(G, J)` | Krem alın şeridi (strophion). Başka bir `extra` kancasıyla birleştirmek gerekirse ayrıca çağrılır |
+
+- **Kullanım örneği:**
+
+  ```js
+  S1.rahipAsa(ctx, x - 12 * s + 4, y - 9 * s, zeminY);
+  figure(ctx, S1.rahipFig(x, y, s, -1, { neck: .1 }, { hF: [x + 8 * s, y - 6 * s] }));
+  ```
+
+  `dir = -1` sola bakan rahiptir; asanın x'i bakış yönüne göre aynalanır.
+- **Gölgede kullanım (P027 "rahibin gölgesi"):** figür bir katmanda çizilip koyu tonla `source-atop` boyanabilir; `shadedFigure(ctx, f, { tint })` hazır. Gölgede baş açık kalır, örtü ya da kukuleta yoktur.
+- P014 artık bu fonksiyonları kullanıyor. Tam boy kare öncekiyle aynı çıktı.

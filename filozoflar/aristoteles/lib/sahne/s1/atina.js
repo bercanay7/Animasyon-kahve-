@@ -207,6 +207,17 @@
   // alında krem şerit (strophion; kırmızı değil: yara/kan okunmasın), uzun ama açık renkli giysi (krem himation, açık kil khiton). Asa kısa ve düz, topuzsuz.
   const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#6A5C52', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
     garment: 'robe', himation: true, robeCol: '#D9B48A', himCol: '#EADBB8', noHemBand: true, noBelt: true };
+  S1.LK_RAH = LK_RAH;
+  // rahibin alın şeridi (strophion; f.extra olarak): krem şerit saçın içinde, alından enseye
+  S1.rahipSerit = (G, J) => {
+    G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#EADBB8', .9, false));
+    G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#7A5A40', .18, false));
+  };
+  // rahip figürü: S1.rahipFig(x, y, s, dir, p, ik) → figure() tanımı (pelvis x, y; p ve ik isteğe bağlı). Asa ayrı: S1.rahipAsa(ctx, x, yTop, yBot)
+  S1.rahipFig = (x, y, s, dir = 1, p = {}, ik = {}) => ({ x, y, s, dir, sty: STY_ARI, lk: LK_RAH, seed: 44, idle: .35, extra: S1.rahipSerit,
+    p: { handN: 'fist', handF: 'fist', mouthFlat: true, ...p }, ik: { fN: [x + 4 * s * dir, y + 44 * s, 0], fF: [x - 4 * s * dir, y + 44 * s, 0], ...ik } });
+  // kısa düz asa (baston boyu), topuzsuz: dikey çizgi yTop → yBot
+  S1.rahipAsa = (ctx, x, yTop, yBot) => { ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(x, yTop); ctx.lineTo(x, yBot); ctx.stroke(); ctx.strokeStyle = '#8A5A36'; ctx.lineWidth = 9; ctx.stroke(); ctx.restore(); };
   const T14 = { L1: 'ΑΡΙΣΤΟΤΕΛΗΝ', L2: 'ΑΣΕΒΕΙΑΣ', cx: 1335, cy: 770, w: 430, h: 220, ang: -.03, h1: 30 };
   plan('P014', (ctx, st) => {
     const t = st.t, tS = PE('P014', 0), tK = Wd('B08', 'kıdemli'), tT = Wd('B08', 'tanrılara');
@@ -236,18 +247,10 @@
     // rahip: profil, sağa (tablete) bakar; baş örtülü (himation başın üstünden), uzun sakal; yakın el kalemi tutar (dirsek bükük, el göğüs altında),
     // uzak el yanında sarkar ve asayı tutar (asa sırtın gerisinde dik; başın arkasından geçmez)
     const staffX = hipX - 12 * s, look = ramp(t, tK, tK + .6, E.io2) * (1 - ramp(t, tT, tT + .5, E.io2));
-    const f = { x: hipX, y: hipY, s, dir: 1, sty: STY_ARI, lk: LK_RAH, seed: 44, idle: .35,
-      p: { torso: .1, neck: .18 + .05 * Math.sin(pr * PI * 3), head: .14 - .08 * look, handN: 'fist', handF: 'fist', mouthFlat: true },
-      ik: { hN: [tip[0] - 46, tip[1] + 34], hF: [staffX + 4, hipY - 6 * s], fN: [hipX + 4 * s, hipY + 44 * s, 0], fF: [hipX - 4 * s, hipY + 44 * s, 0] } };
-    // kısa düz asa (bastonu boyu): uzak elin biraz üstünden yere; topuz yok, başın yanına çıkmaz
-    ctx.save(); ctx.lineCap = 'round';
-    ctx.strokeStyle = SK.ink; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(staffX + 4, hipY - 9 * s); ctx.lineTo(staffX + 4, 1200); ctx.stroke();
-    ctx.strokeStyle = '#8A5A36'; ctx.lineWidth = 9; ctx.stroke();
-    ctx.restore();
-    f.extra = (G, J) => { // strophion: alında krem şerit, saçın üstünde kalır (başın çevresinde halka değil; ön ve arkada saçın içinde biter)
-      G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#EADBB8', .9, false));
-      G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#7A5A40', .18, false));
-    };
+    const f = S1.rahipFig(hipX, hipY, s, 1, { torso: .1, neck: .18 + .05 * Math.sin(pr * PI * 3), head: .14 - .08 * look },
+      { hN: [tip[0] - 46, tip[1] + 34], hF: [staffX + 4, hipY - 6 * s] });
+    // kısa düz asa (baston boyu): uzak elin biraz üstünden yere; topuz yok, başın yanına çıkmaz
+    S1.rahipAsa(ctx, staffX + 4, hipY - 9 * s, 1200);
     const J0 = joints(ctx, f);
     figure(ctx, f);
     // kalem: yumruktan tablete ince koyu çubuk
