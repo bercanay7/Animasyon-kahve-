@@ -15,7 +15,14 @@ const S2K = (() => {
   // Hermias (orta yaş): kısa sakal (Aristoteles'inkinden bir ton dolgun, öne hafif çıkık), ense hizasında kahve saç, krem himation (hükümdar; taç yok)
   K.LK_HER = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, beardJut: .45, hair: 'nape', hairPts: HAIR_RF_N, hairCol: '#5E4030', noCurls: true,
     garment: 'robe', himation: true, robeCol: '#B87048', himCol: '#E2D0AA', noHemBand: true, noBelt: true };
-  K.PAL_HER = { skin: SK.clay, line: SK.ink, hair: '#5E4030', hairLine: '#A88A6C', eye: '#4A2412' };
+  K.PAL_HER = { skin: SK.clay, line: SK.ink, hair: '#8A6244', hairLine: '#C4A07A', eye: '#4A2412' }; // Tur 4: açık kahve (¾ başta Aristoteles'ten ayrışsın)
+  // Hermias ¾ baş: ensede uzun açık kahve saç (yüzün arkasında), dolgun yüz (yatay %12), sakal kısa ve yuvarlak (alt kenar kısaltılır)
+  K.h34her = (G, J) => G.at(J.neckT, J.headA, () => { G.g.scale(1.12, 1); const P = K.PAL_HER;
+    G.part(c => spline(c, [[-1.0, -14.3], [-4.8, -13.4], [-7.0, -10.6], [-7.9, -6.2], [-7.7, -1.0], [-7.0, 2.4], [-6.0, 1.4], [-5.2, 2.8], [-4.4, 1.2], [-4.2, -3.0], [-3.4, -7.4], [-2.2, -11.4]], true, .8), { fill: P.hair, cut: false });
+    for (let i = 0; i < 3; i++) G.paint(c => { const x = -6.6 + i * .9; c.moveTo(x, -8 + i); c.quadraticCurveTo(x - .6, -3, x + .2, 1.2); }, P.hairLine, .16, false); // ensede bukle telleri
+    head34(G, { pal: P });
+    G.part(c => spline(c, [[-1.6, .4], [1.4, 2.6], [4.2, 2.0], [5.8, .2], [6.6, 2.6], [3.0, 4.4], [-1.0, 3.6]], true, .8), { fill: P.skin, cut: false }); // sakalın sivri alt ucu kesilir: kısa, yuvarlak
+  });
   // genç Aristoteles (Akademi ve Assos, 30–40 yaş): aynı kısa sakal ve kısa saç, ama koyu (kır değil)
   K.LK_GAR = { ...LK_ARI, old: false, hairCol: '#1C120C', himCol: '#4E2414' };
   K.PAL_GAR = { ...PAL_ARI, hair: '#1C120C', hairLine: '#5A4232' };

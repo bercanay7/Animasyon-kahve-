@@ -194,3 +194,43 @@ Elde yatay rulo (`rollHold`) taşıyan her figür değişti. Planlarımda `rollH
   - Kalça hizasında ya da öne uzanan uzun nesne kalmadı.
   - P008 ve P009'da rulo omuz arkasında kısa, açık papirüs renkli bir eğik çubuk olarak görünüyor. Silah ya da sadak okunuyor mu, kör okumada sorulmalı.
 - **Ölçüm (mb=4):** P004 0,25–0,34 sn · P005 0,44 · P008 0,41–0,42 · P009 0,55–0,70.
+
+## Tur 4 (Fable izleyici okumasından sonra)
+- Kareler yeni `timeline.js` ile çizildi. `kare.js` zaman çizelgesini her çalışmada yeniden yüklüyor. `iskelet_uret.py --denetle` temiz.
+
+1. **P008 ve P009 (simge):** sırttaki çapraz rulo ucu iki izleyicide kılıç ya da sadak okundu.
+   - Ortadaki öğrenci ruloyu göğüs önünde dik tutuyor.
+   - Tutuş SAHİP-2'nin `S2K.chest` ve `K.rollUp`'ının kopyası: `S1.chest` (shN .25, elN 2,6, yumruk) ve `S1.rollUp`, ikisi de `s1/atina.js`'te.
+   - Omzun arkasında uzun nesne yok. `S1.underRoll` artık kullanılmıyor.
+   - Tam boy bakış: P008 0,90 ve P009 0,30.
+2. **P004:** kancanın en güçlü cümlesi en uzak karedeydi.
+   - 'Atinalıların'da kamera figüre yaklaşır: geniş plandan orta-yakına (z ≈ 2,7). Figür kadrajın sol üçte birinde, baş üst üçte birinde.
+   - 'istemiyorum'da en yakın (z ≈ 3,3). Kamera yürüyen figürü izler.
+   - Yaklaşınca baş ¾ çizilir (`head34`): 'ikinci'den 'istemiyorum'a kadar aynalı, yani kapıya dönük; sonra öne bakar.
+   - Rulo torbada (tur 3).
+   - Tam boy bakış: 0,20 (geniş), 0,55 (yakın, ileri bakıyor), 0,75 (yakın, kapıya bakıyor), 0,97 (en yakın).
+3. **P011:** Marcus keseli hizmetli okunuyordu.
+   - Artık önde ve büyük: ölçek 6,4, zemin kürsülerin önünde.
+   - Başında defne tacı: yapraklar saçın üstünde alından enseye; arkada halka ya da ışın yok.
+   - Mor-kırmızı paludamentum `#6A2238`, eskisinden geniş.
+   - Kese kalktı. Atama belgesini (rulo) yumrukta dik tutarak kürsülere uzatır; kol göğüs hizasının altında.
+   - Eylemler:
+     - plan başı: soldan gelir, rulo göğsünde;
+     - markus: ruloyu uzatır;
+     - Aurelius: başını kürsülere çevirir;
+     - maaşlı: ruloyu iki elle göğsüne alır;
+     - okul: kamera dördüncü kürsüye yaklaşır.
+   - Kürsüler yeniden yerleşti: x 760, 1110, 1470, 1820.
+   - **Bulgu (başkana):** planlar.json'daki `B05@okul` önek eşleşmesiyle ilk geçişe, 'okullarına'ya (67,1) düşüyor. Kastedilen 'bu okul' (70,2) ikinci geçiş.
+     - P011 kendi içinde `Wd('B05', 'okul', 1)` kullanıyor.
+     - planlar.json'da `B05@okul#1` yazılması önerilir.
+   - Kamera dördüncü kürsüye geçerken sağda dekor bitiyordu; stoa ve zemin genişletildi.
+   - Tam boy bakış: 0,10, 0,40, 0,70, 0,97.
+- **Ölçüm (mb=4, kare başına):**
+
+  | Plan | Süre |
+  |---|---|
+  | P004 | 0,28–0,46 sn |
+  | P008 | 0,43 sn |
+  | P009 | 0,54–0,64 sn |
+  | P011 | 0,14–0,36 sn |

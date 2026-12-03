@@ -126,6 +126,8 @@
   }
   plan('P047', (ctx, st) => {
     const t = st.t, u = E.sine(st.p), tO = PE('P047', 0), tA = PE('P047', 1), tS = Wd('E12', 'sonlarına'), tC = Wd('E12', 'cümle');
+    // Tur 4 (Fable): 'ödül'den 'anlatacağız'a dek sütundan kopulur: eşikteki azatlı genç (P041'in genci) geri bakar, dışarı iki adım atar; 'anlatacağız'da yine sütun
+    if (t > tO + .5 && t < tA - .05) { S3.kapiKare(ctx, t, { tA: tO + 1.2, P: { t0: st.at, t1: st.end } }); return; }
     const q = t < tO ? ramp(t, tC, tO - .1, E.lin) * ((B_ATH + 5 - B_START) / (B_ALL.length - B_START)) : lerp((B_ATH + 5 - B_START) / (B_ALL.length - B_START), 1, ramp(t, tO + 1.5, tA, E.lin)); // 'ödül'de kalem bir an durur (el kenara çekilir, sözcük görünür)
     const shown = B_START + Math.round(q * (B_ALL.length - B_START));
     const hi = ramp(t, tO, tO + .5, io) * (1 - .4 * ramp(t, tO + 2.5, tO + 3.5, io));

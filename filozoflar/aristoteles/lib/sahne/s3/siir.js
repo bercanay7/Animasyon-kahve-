@@ -8,7 +8,7 @@
   const S3 = window.S3 = window.S3 || {};
   const K = () => S2K; // SAHİP-2'nin ortak takımı (s2/atina.js; çizim anında)
   const OK = 'rgba(176,120,40,.8)', OKL = '#B07828';
-  const STY_SIIR = { ...STY_ARI, cut: '#6E4614' };
+  const STY_SIIR = { ...STY_ARI, cut: '#6E4614', red: '#3A2418' }; // Tur 4: miğfer sorgucu koyu (kırmızı sorguç + hilal 'ay' okunuyordu)
   function friz(ctx, o = {}) {
     ctx.fillStyle = '#EADBBE'; ctx.fillRect(-1000, -1000, 4000, 3200);
     const g = ctx.createRadialGradient(o.x ?? 960, 500, 0, o.x ?? 960, 500, 1300); g.addColorStop(0, 'rgba(255,248,232,.55)'); g.addColorStop(1, 'rgba(190,150,100,.25)'); ctx.fillStyle = g; ctx.fillRect(-1000, -1000, 4000, 3200);
@@ -32,7 +32,7 @@
   // yuvarlak kalkan (aspis) ¾: içi koyu sır, tek kenar bandı (eş merkezli halka yok)
   function shield(ctx, x, y, rx, ry, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#C9703F'; ctx.strokeStyle = '#6E4614'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#2A1A12'; ctx.beginPath(); ctx.ellipse(-4, 0, rx * .84, ry * .84, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#C9703F'; ctx.beginPath(); ctx.moveTo(-30, 18); ctx.quadraticCurveTo(-6, -30, 26, -10); ctx.quadraticCurveTo(4, -8, -30, 18); ctx.fill(); ctx.restore(); } // arma: tek kavisli yaprak (hedef okunmasın)
+    ctx.restore(); } // Tur 4: arma kaldırıldı (kiremit renkli hilal 'ay' okunuyordu); düz koyu iç yüz
   // Boiotia kalkanı: uzun oval, iki yanında oyuk; içi koyu sır
   function boeotian(ctx, x, y, s) { const w = 26 * s, h = 34 * s; ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#C9703F'; ctx.strokeStyle = '#6E4614'; ctx.lineWidth = 3;
     const path = k => { ctx.beginPath(); ctx.moveTo(0, -h * k / 2); ctx.bezierCurveTo(w * k * .7, -h * k / 2, w * k * .62, -h * k * .12, w * k * .36, -h * k * .04); ctx.quadraticCurveTo(w * k * .26, 0, w * k * .36, h * k * .06); ctx.bezierCurveTo(w * k * .62, h * k * .14, w * k * .7, h * k / 2, 0, h * k / 2);

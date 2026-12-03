@@ -23,9 +23,11 @@
     ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.stroke();
     ctx.fillStyle = '#E2C8A0'; ctx.beginPath(); ctx.moveTo(-600, FL - 20); ctx.lineTo(1080, FL - 20); ctx.quadraticCurveTo(1110, FL + 20, 1120, FL + 60); ctx.lineTo(-600, FL + 60); ctx.closePath(); ctx.fill(); // kıyı yolu (düz şerit)
     // okulun duvarı ve kapısı (solda): duvar nişlerinde yatık rulolar; arkada stoanın damı
-    ctx.fillStyle = ST.roof; ctx.strokeStyle = ST.line; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-600, 210); ctx.lineTo(-560, 150); ctx.lineTo(1000, 150); ctx.lineTo(1040, 210); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = ST.roof; ctx.strokeStyle = ST.line; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-600, 210); ctx.lineTo(-560, 150); ctx.lineTo(1040, 150); ctx.lineTo(1080, 210); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = ST.stone; ctx.fillRect(-600, 210, 1620, FL - 230); ctx.strokeRect(-600, 210, 1620, FL - 230);
-    ctx.strokeStyle = 'rgba(90,62,42,.25)'; ctx.lineWidth = 2; for (let r = 1; r < 7; r++) { const y = 210 + r * 90; ctx.beginPath(); ctx.moveTo(-600, y); ctx.lineTo(1020, y); ctx.stroke(); }
+    // Tur 4: okul okunsun (Khalkis evinden ayrışsın): cephede stoa, dört sütun + arşitrav + kiremitli saçak; duvar sütunların gerisinde gölgede
+    ctx.fillStyle = ST.inner; ctx.fillRect(-600, 300, 1620, FL - 320);
+
     const D = { x0: 640, x1: 860, y0: 380, y1: FL - 20 };
     // kapının içi: oda, duvarlar arasında raf değil niş; nişlerde yatık rulolar (uçları dolu daire değil, yan görünüş)
     ctx.fillStyle = ST.inner; ctx.fillRect(D.x0, D.y0, D.x1 - D.x0, D.y1 - D.y0);
@@ -35,6 +37,11 @@
     ctx.fillStyle = ST.stoneD; ctx.strokeStyle = ST.line; ctx.lineWidth = 2.6; ctx.fillRect(D.x0 - 30, D.y0 - 36, D.x1 - D.x0 + 60, 36); ctx.strokeRect(D.x0 - 30, D.y0 - 36, D.x1 - D.x0 + 60, 36);
     ctx.fillRect(D.x0 - 30, D.y0, 30, D.y1 - D.y0); ctx.strokeRect(D.x0 - 30, D.y0, 30, D.y1 - D.y0); ctx.fillRect(D.x1, D.y0, 30, D.y1 - D.y0); ctx.strokeRect(D.x1, D.y0, 30, D.y1 - D.y0);
     ctx.fillStyle = '#6E331B'; ctx.fillRect(D.x0, D.y0, 36, D.y1 - D.y0); ctx.strokeStyle = SK.ink; ctx.strokeRect(D.x0, D.y0, 36, D.y1 - D.y0); // açık kanat (içeri)
+    for (const cx of [-260, 120, 440, 1000]) stoaColumn(ctx, cx, 300, FL - 20, 62); // kapının iki yanında sütunlar (kapı sütun aralığında)
+    ctx.fillStyle = ST.stone; ctx.strokeStyle = ST.line; ctx.lineWidth = 2.4; ctx.fillRect(-600, 250, 1660, 50); ctx.strokeRect(-600, 250, 1660, 50);
+    ctx.fillStyle = ST.stoneD; ctx.fillRect(-600, 210, 1660, 40); ctx.strokeRect(-600, 210, 1660, 40);
+    ctx.strokeStyle = 'rgba(90,62,42,.6)'; ctx.lineWidth = 1.6; for (let gx = -600; gx < 1060; gx += 54) { ctx.beginPath(); ctx.moveTo(gx, 213); ctx.lineTo(gx, 247); ctx.moveTo(gx + 8, 213); ctx.lineTo(gx + 8, 247); ctx.stroke(); } // triglif
+    ctx.strokeStyle = 'rgba(90,62,42,.45)'; ctx.lineWidth = 1.6; for (let gx = -560; gx < 1020; gx += 34) { ctx.beginPath(); ctx.moveTo(gx, 206); ctx.lineTo(gx + 14, 156); ctx.stroke(); } // kiremit sıraları
     // tekne: kıyıda (sağda); 'halkis'te ayrılır
     const away = ramp(t, tH - .1, st.end + 1.5, E.in2);
     const s = 3.7, gy = FL + 30;

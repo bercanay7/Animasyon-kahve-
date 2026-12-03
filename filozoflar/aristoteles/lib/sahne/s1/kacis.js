@@ -26,7 +26,14 @@
   S1.bag = bag;
   plan('P004', (ctx, st) => {
     const t = st.t, tD = Wd('A03', 'dedi'), tI = PE('P004', 0), tIs = PE('P004', 1);
-    S1.camK(ctx, [[st.at, 780, 566, 1.0], [tI, 900, 562, 1.035], [st.end, 990, 560, 1.05]], t);
+    // tur 4: kancanın en güçlü cümlesi yakında. 'Atinalıların'da kamera figüre yaklaşır (orta-yakın, yüz kadrajın sol üçte birinde), 'istemiyorum'da en yakın
+    const tAt = Wd('A03', 'Atinalıların');
+    const yol = S1.once('P004' + st.at, () => S1.pinned(xx => yurur({ t0: st.at - 1.2, t1: st.end + 1, x0: xx, dir: 1, s: S4,
+      go: t2 => 1 - ramp(t2, tI - .6, tI - .05, E.io2) + ramp(t2, tIs + .05, tIs + .7, E.io2) }), st.at, 345));
+    { const fx = yol(t).x, hy = G4 - 86 * S4, near = ramp(t, tAt - .3, tAt + 1.1, E.io2), close = ramp(t, tIs - .3, tIs + .6, E.io2);
+      const wide = [lerp(780, 990, clamp((t - st.at) / (st.end - st.at))), 566, lerp(1.0, 1.05, clamp((t - st.at) / (st.end - st.at)))];
+      const z = lerp(wide[2], lerp(2.7, 3.3, close), near), mid = [fx + 320 / z, hy + 120 / z];
+      baseT(ctx); camAt(ctx, lerp(wide[0], mid[0], near), lerp(wide[1], mid[1], near), z); }
     // alacakaranlık göğü (açık: krem → sıcak kum), uzakta deniz ve Akropolis
     lightGround(ctx, { x: 1200, y: 400, r: 1500 }); dusk(ctx, 640);
     acropolis(ctx, 760, 616, .8);
@@ -55,13 +62,13 @@
     // kanat: içeri açık, P033'teki gibi açık kalır (rüzgâr yalnız yaprakları ve ağacı oynatır)
     ctx.fillStyle = '#6E331B'; ctx.fillRect(x0, y0, 32, h); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.strokeRect(x0, y0, 32, h);
     // Aristoteles: eşikten çıkar, sağa yürür; 'ikinci'de durur, başını geriye çevirir; 'istemiyorum'da yürür
-    const yol = S1.once('P004' + st.at, () => S1.pinned(xx => yurur({ t0: st.at - 1.2, t1: st.end + 1, x0: xx, dir: 1, s: S4,
-      go: t2 => 1 - ramp(t2, tI - .6, tI - .05, E.io2) + ramp(t2, tIs + .05, tIs + .7, E.io2) }), st.at, 345));
     const back = t > tI - .05 && t < tIs + .35; // 'ikinci'de baş geriye (kente) döner, 'istemiyorum'da öne
     const f = walkerFig(yol(t), G4, S4, 1, { sty: STY_ARI, lk: LK_ARI, seed: 46, idle: .4, hold: null, // rulo torbada (tur 3: elde kalça hizasında yatay rulo yok)
      
       p: { headBack: back, headBackA: .16, neck: back ? .06 : 0, wind: gust * .6 } });
     f.extra = bag;
+    // yakında ¾ baş (Atinalıların'dan sonra): geriye bakarken ayna (kapıya), sonra öne
+    if (t > tAt - .1) f.head34 = (G, J) => G.at(J.neckT, J.headA, () => { if (back) G.g.scale(-1, 1); head34(G, { pal: PAL_ARI, blink: blinkAt(t, 46) }); });
     figure(ctx, f);
     // savrulan yapraklar ('dedi'den sonra, soldan sağa)
     if (gust > 0) { const r = rng(404); ctx.fillStyle = '#A9814F'; ctx.strokeStyle = 'rgba(90,62,42,.7)'; ctx.lineWidth = 1.4;

@@ -32,6 +32,9 @@
   //   Ara eylem: 'hak'ta vasiyetteki ΚΑΤΑΞΙΑΝ parlar (κατʼ ἀξίαν ↔ ἆθλον); cümle sonunda kuryenin eli yaprağı bırakıp biraz geri çekilir.
   plan('P049', (ctx, st) => {
     const t = st.t, u = E.sine(st.p), tO = PE('P049', 0), tS = PE('P049', 1), tH = Wd('E14', 'hak'), tE = Se('E14');
+    // Tur 4 (Fable): 'ödülün'den sonra kısa oda karesi: kâtip yazar, kapı kapalı (vasiyetin yazıldığı oda); sonra yeniden iki rulo
+    const tOd = Wd('E14', 'ödülün');
+    if (t > tOd + .45 && t < tOd + 2.0) { S3.oda(ctx, t, { P: { t0: st.at, t1: st.end }, cam: [lerp(1270, 1290, ramp(t, tOd + .45, tOd + 2, E.sine)), 520, 1.45], doorOpen: 0, katWrite: 1 }); return; }
     const P = S3.pol, T = S3.POL;
     const fy = lerp(470, 476, u), z = lerp(.9, .94, u);
     baseT(ctx); camAt(ctx, lerp(980, 1000, u), fy, z); S3.YMAX = S3.ymaxOf(fy, z);

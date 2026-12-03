@@ -27,7 +27,7 @@
 
   // ══════════ P008 · geniş · B02 · Lykeion stoası, uzakta Akropolis (kapı G1) ══════════
   //   B02@likeyon: üç figür yürümeye başlar (sceneG, lib/ari.js; değiştirilmedi)
-  // tur 3: lib/ari.js sceneG'nin kopyası; tek fark ortadaki öğrencinin rulosu elde kalça hizasında değil, koltuk altında eğik (S1.underRoll)
+  // tur 3: lib/ari.js sceneG'nin kopyası; tek fark ortadaki öğrencinin rulosu: göğüs önünde dik (tur 4: S2K.chest tutuşu; omuz arkasında uzun nesne yok)
   plan('P008', (ctx, st) => {
     const t = st.t, P = { t0: st.at, t1: st.end }, tL = PE('P008', 0);
     baseT(ctx);
@@ -49,7 +49,7 @@
     const s = 2.25, gy = G_FL - 12;
     [[lkOgr(1), 2, 1110, 0, .92, { head: .32, neck: .1 }], [LK_ARI, 0, 1450, 20, 1, { headBack: 1, headBackA: .1 }], [lkOgr(0), 1, 1300, 34, 1.04, { head: -.08 }]].forEach(([lk, i, x0, dy, k, pp]) => {
       const yk = S1.once('P008y' + i + st.at, () => yurur({ t0: P.t0 - 1 - i * .37, t1: P.t1 + 1, x0, dir: 1, s: s * k, go: t2 => ramp(t2, tL - .2 + i * .12, tL + .5 + i * .12, E.lin) }));
-      figure(ctx, walkerFig(yk(t), gy + dy, s * k, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, preArm: i === 1 ? S1.underRoll : null, p: pp }));
+      figure(ctx, walkerFig(yk(t), gy + dy, s * k, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, hold: i === 1 ? { N: S1.rollUp } : null, p: i === 1 ? { ...pp, ...S1.chest } : pp }));
     });
   });
 
@@ -90,8 +90,8 @@
       const teach = w.ari ? (.5 + .5 * Math.sin(t * 1.7)) * clamp(sw.go) : 0;
       const ok = w.ari ? ramp(t, tOk, tOk + .4, E.io2) * (1 - ramp(t, tOk + 1.3, tOk + 1.8, E.io2)) * clamp(sw.go) : 0; // 'Okulu'nda el göğüs altında açılır (avuç aşağı, kimseye uzanmaz)
       const extra = w.ari ? { shN: .1 + .08 * teach + .12 * ok, elN: .85 + .15 * teach + .25 * ok, handN: 'flat' } : {};
-      figure(ctx, walkerFig(sw, OF - 40 + w.dy, OS * w.k, dir, { sty: STY_ARI, lk: w.lk, seed: w.seed, idle: .4, preArm: w.i === 1 ? S1.underRoll : null,
-        p: { ...(lookTurn ? {} : (w.look || {})), headBack: lookTurn || lookOg, headBackA: .1, mouthOpen: talk, ...extra } }));
+      figure(ctx, walkerFig(sw, OF - 40 + w.dy, OS * w.k, dir, { sty: STY_ARI, lk: w.lk, seed: w.seed, idle: .4, hold: w.i === 1 ? { N: S1.rollUp } : null,
+        p: { ...(lookTurn ? {} : (w.look || {})), headBack: lookTurn || lookOg, headBackA: .1, mouthOpen: talk, ...extra, ...(w.i === 1 ? S1.chest : {}) } }));
     }
   }, { mb: 4 });
 

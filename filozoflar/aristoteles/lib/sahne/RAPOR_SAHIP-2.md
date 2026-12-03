@@ -191,3 +191,30 @@ Kare başına çizim, mb = 4, her plan 0,02 / 0,3 / 0,6 / 0,9 noktalarında (`to
 Kalça hizasında öne uzanan çubuk kalmadı. Dik rulo yumruğun altında, çeneye değmiyor.
 
 **Ölçüm (mb=4):** P018 0,39–0,42; P021 0,53–0,69; P028 0,25–0,31; P031 0,37; P033 0,26–0,30 sn.
+
+## Tur 4 (Fable izleyici okumasından sonra; zamanlar değişmedi)
+1. **P025 (durdurucu simge):** Akhilleus'un kalkanındaki kiremit renkli hilal arma ve kırmızı sorguç "ay" okunuyordu.
+   - Kalkan artık düz kil yüz ve tek koyu kenar çizgisi: arma yok, iç halka yok, koyu iç yüz yok.
+   - Akhilleus ve Aias'ın sorgucu koyu kahve (`STY_WAR.red` `#3A2418`).
+   - Yeniden bakıldı (0,9; tam boy ve kırpıntı): hilal, ay, yıldız ya da hedef okunmuyor.
+2. **P023 / P024:** Erdem P020'deki gelinden ayrıştı.
+   - Topuz yok: dalgalı kenarlı, açık kahve, tel çizgili uzun saç omuza iniyor. Düz blok değil, Mısır başlığı okunmasın diye.
+   - Peplos açık okra-krem (`#E6CC98` / `#D2AE6E`).
+   - Kontur altın-okra ve kalın (3,6 px), boyu %10 uzun (P023).
+   - Işık kenardan geliyor, hale yok.
+3. **P019:** Hermias'ın ¾ başı ayrıştı (yeni `S2K.h34her`).
+   - Saç ve sakal açık kahve (`#8A6244`); ensede yüzün arkasında uzun saç kütlesi.
+   - Yüz %12 dolgun.
+   - Sakalın sivri alt ucu ten rengiyle kesilerek kısa ve yuvarlak yapıldı.
+   - Himation krem (zaten öyleydi).
+4. **P033:** bina okul olarak okunsun diye düz duvar yerine stoa cephesi kuruldu.
+   - Dört Dor sütunu; kapı sütun aralığında.
+   - Triglifli arşitrav, kiremit sıralı saçak, sütunların gerisinde gölgede duvar.
+5. **P035:** teknede artık iki kişi oturuyor.
+   - Arkada kürekçi: adsız, geriye bakar, kürek çeker.
+   - Önde Aristoteles, gidilen yöne bakar. Bacaklar gövdenin içinde kalıyor (kırpma).
+   - Kâse silinmiyor, yalnız söner: renk en çok %45 kremle karışır, kâse görünür kalır.
+
+**Yeniden bakıldı (tam boy):** P019 0,4 · P023 0,9 · P024 0,6 · P025 0,9 · P033 0,3 · P035 0,2 / 0,6 / 0,95.
+
+**Ölçüm (mb=4):** P019 0,58–0,72 · P023 0,49–0,64 · P024 0,48–0,61 · P025 0,77 · P033 0,25 · P035 0,23–0,37 sn.

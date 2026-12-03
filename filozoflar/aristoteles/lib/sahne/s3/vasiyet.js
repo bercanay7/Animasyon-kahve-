@@ -6,6 +6,44 @@
 (() => {
   const S3 = window.S3 = window.S3 || {};
   const io = E.io2;
+
+  // ---------- kapı (ari.js door() kopyası; Tur 4) ----------
+  // Fable: genç çıkıyor mu giriyor mu belli değildi. Burada: 'azat'ta eşikte geri bakar (¾ baş), sonra sırtı odaya dönük DIŞARI, sokağın derinine
+  // iki adım atar (her adımda küçülür ve yükselir: uzaklaşma), ardından kanat kapanır (closeT). Zincir, halka yok; elinde torba.
+  function kapi(ctx, open, t, tA, P, closeT = Infinity) {
+    const D = Y_DOOR, w = D.x1 - D.x0, h = D.y1 - D.y0;
+    ctx.fillStyle = SK.clayD; ctx.fillRect(D.x0 - 24, D.y0 - 28, w + 48, h + 28); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.6; ctx.strokeRect(D.x0 - 24, D.y0 - 28, w + 48, h + 28);
+    ctx.save(); ctx.beginPath(); ctx.rect(D.x0, D.y0, w, h); ctx.clip();
+    ctx.fillStyle = '#ECDCBC'; ctx.fillRect(D.x0, D.y0, w, h);
+    ctx.fillStyle = '#CFAA80'; ctx.fillRect(D.x0, D.y0 + h * .2, w, h * .5); ctx.strokeStyle = 'rgba(74,48,32,.4)'; ctx.lineWidth = 1.6; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(D.x0, D.y0 + h * .2 + k * h * .125); ctx.lineTo(D.x1, D.y0 + h * .2 + k * h * .125); ctx.stroke(); }
+    ctx.fillStyle = '#D9B98E'; ctx.fillRect(D.x0, D.y0 + h * .7, w, h * .3); // sokak zemini (derin: yukarı doğru uzaklaşır)
+    if (t > tA - .5 && t < closeT + .6) {
+      const s = 4.4, tW = tA + .65, back = t < tW;
+      const dep = ramp(t, tW, tW + 1.0, E.io2);              // iki adımda uzaklaşma (0 → 1)
+      const k = lerp(1, .62, dep), gy = lerp(D.y1 - 4, D.y0 + h * .76, dep), cx = lerp(D.x0 + 70, D.x0 + 120, dep);
+      const step = { x: cx, poz: null };
+      const yol = yurur({ t0: tA - .5, t1: P.t1 + 1, x0: cx, dir: 1, s, tip: 'yuru', go: t2 => ramp(t2, tW, tW + .2, E.io2) * (1 - ramp(t2, tW + .9, tW + 1.1, E.io2)) });
+      const stt = { ...yol(t), x: cx };
+      ctx.save(); ctx.translate(cx, gy); ctx.scale(k, k); ctx.translate(-cx, -gy);
+      const f = walkerFig(stt, gy, s, 1, { sty: STY_ARI, lk: LK_AZT, seed: 61, idle: .3, hold: { N: sackHold }, p: { torso: .06, shN: -.05, elN: .1 } });
+      if (back) f.head34 = (G, J) => G.at(J.neckT, J.headA, () => { G.g.scale(-1, 1); head34(G, { pal: PAL_AZT, young: true }); });
+      figure(ctx, f); ctx.restore();
+    }
+    ctx.restore();
+    const op = open * (isFinite(closeT) ? 1 - ramp(t, closeT, closeT + .7, E.io2) : 1);
+    const pw = w * (1 - .8 * op);
+    ctx.fillStyle = '#6E331B'; ctx.fillRect(D.x0, D.y0, pw, h); ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.strokeRect(D.x0, D.y0, pw, h);
+    ctx.strokeStyle = 'rgba(14,9,7,.45)'; ctx.lineWidth = 1.6; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(D.x0 + pw * k / 4, D.y0 + 6); ctx.lineTo(D.x0 + pw * k / 4, D.y1 - 6); ctx.stroke(); }
+    ctx.fillStyle = SK.clay; ctx.fillRect(D.x0 - 28, D.y1, w + 56, 14); ctx.strokeStyle = SK.ink; ctx.strokeRect(D.x0 - 28, D.y1, w + 56, 14);
+  }
+  S3.kapi = kapi;
+  // ara kare (P047, P049): eşikteki azatlı genç, kapıya yakın kamera. o: {tA (geri bakış anı), closeT, P}
+  S3.kapiKare = (ctx, t, o) => {
+    baseT(ctx); camAt(ctx, 1090, 450, 1.75);
+    lightGround(ctx, { x: 1100, y: 420, r: 1300 }); meander(ctx, -400, 2400, 64, 40, 'rgba(122,58,34,.6)');
+    ctx.fillStyle = 'rgba(160,110,70,.2)'; ctx.fillRect(-400, 740, 2800, 500);
+    kapi(ctx, 1, t, o.tA, o.P, o.closeT ?? Infinity);
+  };
   // ---------- oda (sceneY kopyası, parametreli) ----------
   // o: { cam: [fx, fy, z] (st.p ile çağıran hesaplar), doorOpen, tA (kapıdan çıkan gencin 'azat' anı; yoksa Infinity), P: {t0,t1},
   //      talk (0..1 dudak), opn (rulo açıklığı 0..1), headDown (0..1: baş öne eğilir, susar), katUp (0..1: kâtip başını kaldırır), katWrite (0..1 yazma hızı),
@@ -17,7 +55,7 @@
     meander(ctx, -400, 2400, 64, 40, 'rgba(122,58,34,.6)');
     ctx.fillStyle = 'rgba(160,110,70,.2)'; ctx.fillRect(-400, 740, 2800, 500);
     ctx.strokeStyle = 'rgba(122,58,34,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-400, 740); ctx.lineTo(2400, 740); ctx.stroke();
-    door(ctx, o.doorOpen || 0, t, o.tA ?? Infinity, P);
+    kapi(ctx, o.doorOpen || 0, t, o.tA ?? Infinity, P, o.closeT ?? Infinity);
     // kâtip (sağda, tabureye oturmuş, sola bakar; dizindeki tablete yazar)
     const sK = 10.5, kx = 1540, fl = 1010, ky = fl - 23 * sK;
     const ku = clamp(o.katUp || 0), kw = o.katWrite ?? 1;
@@ -83,7 +121,7 @@
     const t = st.t, tSa = PE('P041', 0), tA = PE('P041', 1), tQ = Wd('E06', 'bana'), tY = Wd('E06', 'yaşa');
     const u = E.sine(st.p);
     const ku = ramp(t, tY, tY + .5, io) * (1 - ramp(t, tA + .4, tA + 1.0, io));
-    oda(ctx, t, { P: PLs(st), cam: [lerp(880, 900, u), lerp(560, 552, u), lerp(.96, 1.01, u)], tA, doorOpen: ramp(t, tA - .9, tA - .2, io),
+    oda(ctx, t, { P: PLs(st), cam: [lerp(880, 900, u), lerp(560, 552, u), lerp(.96, 1.01, u)], tA, closeT: tA + 1.45, doorOpen: ramp(t, tA - .9, tA - .2, io), // Tur 4: iki adım dışarı, sonra kanat kapanır
       talk: t > tQ && t < Se('E06') ? Math.max(0, Math.sin(t * 8.1) * Math.sin(t * 2.7)) * .5 : 0, opn: ramp(t, tSa - .1, tSa + .7, io), katUp: ku, katWrite: 1 - ku });
   });
 
@@ -161,7 +199,7 @@
     const lines = [{ s: S0, p: 1 }, { s: S1, p: p1 }, { s: S2, p: p2 }];
     const wr = (t > tM && t < tK) || (t > tK + .5 && t < tI + .3);
     tabletScene(ctx, st, { lines, tip: t < tK + .5 ? lineTip(S1, p1, 1) : lineTip(S2, p2, 2), lift: wr ? 0 : (t < tM ? 1 - ramp(t, tM - .5, tM, io) : ramp(t, tK, tK + .3, io) * (1 - ramp(t, tK + .3, tK + .5, io)) + ramp(t, tI + .3, tI + .7, io)),
-      doorOpen: .8 * (1 - ramp(t, tD - .15, tD + .45, io)) });
+      doorOpen: .35 * (1 - ramp(t, tD - .15, tD + .45, io)) }); // P041 sonunda kanat yarı kapanmıştı (Tur 4); 'değil'de tam kapanır
   });
 
   // ---------- P040 · ters açı · E05 · Kapı aralığında bekleyen gençler (azat edilecekler), yüzleri ayrık ----------
@@ -194,7 +232,9 @@
     // Şimdi üç kişi, üç ayrı iş: biri eşikte alçak taburede oturmuş sepet örer; biri yarı dönük (gövdesi dışarı, başı içeri); Ambrakis 'hemen'de öne adım atar.
     // Kimse cepheden dimdik ayakta değil; aynı yöne bakan sıra yok. Ten kil, zincir/halka/bilek bandı yok.
     const sw = ramp(t, tH - .1, tH + .9, io); // Ambrakis'in adımı
-    const yA = yurur({ t0: tH - .1, t1: st.end + 1, x0: 1040, dir: -1, s: 5.3, tip: 'yuru', go: t2 => ramp(t2, tH - .1, tH + .1, io) * (1 - ramp(t2, tH + .5, tH + .7, io)) });
+    // Tur 4: adım belirgin: 'hemen'de ağırlık öne (gövde eğilir), iki tam adım (ayaklar kalkar), eşikte durur
+    const yA = yurur({ t0: tH - .1, t1: st.end + 1, x0: 1100, dir: -1, s: 5.3, tip: 'yuru', go: t2 => ramp(t2, tH - .15, tH + .05, io) * (1 - ramp(t2, tH + 1.0, tH + 1.25, io)) });
+    const lean = Math.sin(clamp((t - tH + .15) / 1.4) * PI);
     const look3 = ramp(t, tU, tU + .5, io);
     const tEvB = ramp(t, tEv, tEv + .6, io);
     // 1) yarı dönük (geride, avluda): gövde dışarı (sağa), başı odaya döner; 'evlendiğinde' omzunun üstünden yeniden içeri bakar
@@ -202,7 +242,7 @@
       p: { torso: .04, handN: 'flat', handF: 'flat', mouthFlat: true, shN: .25, elN: .9, shF: -.1, elF: .3, head: .1 - .12 * tEvB, neck: .04, headBack: true, headBackA: .1 + .08 * tEvB },
       ik: { fN: [1310 + 4 * 4.4, 772, 0], fF: [1310 - 5 * 4.4, 772, 0] } });
     // 2) Ambrakis: avludan eşiğe bir adım ('hemen'), sola, odaya bakar
-    figure(ctx, walkerFig(yA(t), 850, 5.3, -1, { sty: STY_KAD, lk: LK_AMB, seed: 74, idle: .4, p: { torso: .07, head: .16 - .08 * sw, neck: .06, shN: .02, elN: .35, shF: -.04, elF: .3, handN: 'fist', handF: 'flat', mouthFlat: true } })); // öne hafif eğik, kollar aşağıda (dimdik değil; avuç uzanmaz)
+    figure(ctx, walkerFig(yA(t), 850, 5.3, -1, { sty: STY_KAD, lk: LK_AMB, seed: 74, idle: .4, p: { torso: .07 + .14 * lean, head: .16 - .08 * sw, neck: .06, shN: .02, elN: .35, shF: -.04, elF: .3, handN: 'fist', handF: 'flat', mouthFlat: true } })); // öne hafif eğik, kollar aşağıda (dimdik değil; avuç uzanmaz)
     // 3) eşikte alçak taburede oturan genç: kucağında sepet örer (eller sepetin üstünde gider gelir); 'üç'te başını kaldırıp odaya bakar
     const sw3 = 4.9, px3 = 720, fl3 = 876, py3 = fl3 - 15 * sw3, weave = Math.sin((t - st.at) * 3.1);
     ctx.fillStyle = '#B07848'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.fillRect(px3 - 40, py3 + 4 * sw3, 90, 12); ctx.strokeRect(px3 - 40, py3 + 4 * sw3, 90, 12);

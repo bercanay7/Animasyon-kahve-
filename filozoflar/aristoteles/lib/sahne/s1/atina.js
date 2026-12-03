@@ -58,6 +58,9 @@
     G.part(c => c.ellipse(b[0], b[1], 1.3, 1.3, 0, 0, TAU), { fill: SK.papyrusD, cutW: .25 });
     if (G.pass === 'fig') G.paint(c => { c.moveTo(a[0] + u[0] * 2, a[1] + u[1] * 2); c.lineTo(b[0] - u[0] * 1.5, b[1] - u[1] * 1.5); }, SK.papyrusD, .25, false);
   };
+  // göğüste dik rulo (SAHİP-2 s2/atina.js K.rollUp kopyası): bilek yerelinde ön kol ekseni boyunca; K.chest pozuyla (shN .25, elN 2.6, fist) göğüs önünde dik durur
+  S1.chest = { shN: .25, elN: 2.6, handN: 'fist' };
+  S1.rollUp = G => { G.part(c => c.roundRect(-1.4, -12, 2.8, 15, 1.2), { fill: SK.papyrus, cutW: .3 }); G.paint(c => { c.moveTo(0, -11.6); c.lineTo(0, 2.6); }, SK.papyrusD, .2, false); };
   S1.LK_SOK_W = { rf: true, smooth: true, noBand: true, beard: 'full', old: true, hairCol: '#4A3A32', hairPts: HAIR_BALD, bald: true, noCurls: true, snub: true, garment: 'robe', himation: true, robeCol: '#AEB6B2', himCol: '#C98E72', noHemBand: true, noBelt: true };
   S1.LEK_INK = '#4A3020';
   // kylix (sokrates/lib/sok.js'ten kopya): çok sığ geniş çanak, kısa ayak, iki yatay kulp; donuk kil, iç yüz siyah sır. Metal parlaması ve hale yok.

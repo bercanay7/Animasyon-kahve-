@@ -7,11 +7,19 @@
   const K = () => S2K;
   const OK = 'rgba(176,120,40,.8)', OKL = '#B07828';
   const STY_SIIR = { ...STY_ARI, cut: '#6E4614' };
-  const STY_ERD = { ...STY_SIIR, white: SK.clay, red: '#2A1A12' };
+  // Tur 4: savaşçıların sorgucu koyu (kırmızı sorguç + kalkan 'ay' okunuyordu)
+  const STY_WAR = { ...STY_SIIR, red: '#3A2418' };
+  // Erdem (Tur 4: P020'deki gelinden ayrışsın): açık uzun saç (topuz yok), açık okra-krem peplos, görünür altın-okra kontur, figürlerden biraz uzun
+  const STY_ERD = { ...STY_SIIR, white: SK.clay, red: '#2A1A12', cut: '#B07828', contourPx: 3.6 };
   // rahip: P014 (s1/atina.js LK_RAH) ile aynı görünüş
   const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#6A5C52', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
     garment: 'robe', himation: true, robeCol: '#D9B48A', himCol: '#EADBB8', noHemBand: true, noBelt: true };
-  const LK_ERD = { fem: true, rf: true, smooth: true, garment: 'robe', robeCol: '#C88A50', himation: true, himCol: '#A0562E', noHemBand: true, noBelt: true };
+  // Erdem'in açık, uzun, çözük saçı: başın topuzunu örter, sırta iner (başın çevresinde halka değil; yalnız arkada ve ensede)
+  const erdHair = (G, J) => G.at(J.neckT, J.headA, () => { // dalgalı kenarlı açık kahve saç, omuza iner; tek renk blok değil (Mısır başlığı okunmasın), teller açık çizgi
+    const P = [[4.2, -11.6], [1.4, -14.6], [-3.2, -15.2], [-7.6, -13.4], [-10.0, -10.4], [-10.6, -6.4], [-11.4, -3.0], [-10.6, .4], [-11.2, 3.6], [-10.0, 6.8], [-8.4, 5.4], [-7.6, 7.6], [-6.2, 5.0], [-5.6, 1.2], [-4.8, -2.6], [-3.4, -6.6], [-.4, -9.8], [3.0, -10.6]];
+    G.part(c => spline(c, P, true, .8), { fill: '#8E6238', outline: '#6E4614', olW: .26, cut: false });
+    for (let k = 0; k < 5; k++) G.paint(c => { const x = -9.6 + k * 1.1; c.moveTo(x + 2.4, -12 + k * .6); c.bezierCurveTo(x - .4, -7, x + .8, -1, x - .2, 4 - k * .4); }, '#C9A06A', .2, false); });
+  const LK_ERD = { fem: true, rf: true, smooth: true, garment: 'robe', robeCol: '#E6CC98', himation: true, himCol: '#D2AE6E', noHemBand: true, noBelt: true };
   // friz zemini: krem, üstte ve altta meander, ince altın-okra çerçeve çizgileri
   function friz(ctx, o = {}) {
     ctx.fillStyle = '#EADBBE'; ctx.fillRect(-1000, -1000, 4000, 3200);
@@ -46,8 +54,8 @@
     const P = { x0: 940, x1: 1700, y0: 170, y1: FL };
     ctx.strokeStyle = OK; ctx.lineWidth = 3; ctx.strokeRect(P.x0, P.y0, P.x1 - P.x0, P.y1 - P.y0);
     sideLight(ctx, ap, P.x0 + 200, P.x1 + 300);
-    const sE = 6.6, fE = K().standing(1360, FL, sE, -1, { sty: STY_ERD, lk: LK_ERD, seed: 41, idle: .3 }, { shN: .25, elN: .35, shF: .1, elF: .3, handN: 'flat', handF: 'flat', head: .02 });
-    fE.alpha = ap;
+    const sE = 7.3, fE = K().standing(1360, FL, sE, -1, { sty: STY_ERD, lk: LK_ERD, seed: 41, idle: .3 }, { shN: .25, elN: .35, shF: .1, elF: .3, handN: 'flat', handF: 'flat', head: .02 });
+    fE.alpha = ap; fE.extra = erdHair;
     figure(ctx, fE);
   });
 
@@ -71,6 +79,7 @@
     // Erdem: yakın, solda; yakın eli göğüs altında açık, avuç aşağı, yolu gösterir (işaret parmağı yok)
     const s = 13.5, x = 520, g = ramp(t, tE - .2, tE + .6, E.io2);
     const f = K().standing(x, 1515, s, 1, { sty: STY_ERD, lk: LK_ERD, seed: 42, idle: .3 }, { shN: .2 + .55 * g, elN: .3 + .25 * g, handN: 'flat', shF: .05, elF: .25, head: .06 - .05 * g, neck: .04 });
+    f.extra = erdHair;
     figure(ctx, f);
   });
 
@@ -89,13 +98,13 @@
     figure(ctx, fHe);
     // Akhilleus: kayaya oturur, sola bakar, başı hafif eğik (düşünceli); kalkan dizinin yanında yere dayalı
     ctx.fillStyle = '#D9C098'; ctx.strokeStyle = OKL; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(700, FL); ctx.quadraticCurveTo(700, FL - 120, 790, FL - 128); ctx.quadraticCurveTo(900, FL - 130, 910, FL); ctx.closePath(); ctx.fill(); ctx.stroke();
-    const fAk = K().seated(820, FL - 3, s, -1, { sty: STY_SIIR, lk: { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, hairPts: HAIR_RF_N, hair: 'nape', hairCol: '#3A2418', noCurls: true, headgear: 'attic', garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true }, seed: 52, idle: .3 }, { torso: .22, neck: .2, head: .22, handN: 'flat', handF: 'flat', shN: .6, elN: 1.4 });
+    const fAk = K().seated(820, FL - 3, s, -1, { sty: STY_WAR, lk: { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, hairPts: HAIR_RF_N, hair: 'nape', hairCol: '#3A2418', noCurls: true, headgear: 'attic', garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true }, seed: 52, idle: .3 }, { torso: .22, neck: .2, head: .22, handN: 'flat', handF: 'flat', shN: .6, elN: 1.4 });
     fAk.y = FL - 128 - 2;
     fAk.preArm = (G, J) => { G.drapeCol = '#7A3A22'; lapDrapeY(G, J); };
     figure(ctx, fAk);
     shield(ctx, 640, FL - 92, 92, 76, -.12);
     // Aias: sağda, sola bakar; önünde büyük Boiotia kalkanı (yan oyuklu)
-    const fAi = K().standing(1560, FL, s * 1.06, -1, { sty: STY_SIIR, lk: { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, beardJut: .5, hairPts: HAIR_RF_N, hair: 'nape', hairCol: '#2A1A12', noCurls: true, headgear: 'attic', garment: 'short', khiton: { col: '#6A3018', edge: 1.1 }, noBelt: true }, seed: 53, idle: .3 }, { shN: .3, elN: .9, handN: 'fist', shF: .1, elF: .3 });
+    const fAi = K().standing(1560, FL, s * 1.06, -1, { sty: STY_WAR, lk: { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, beardJut: .5, hairPts: HAIR_RF_N, hair: 'nape', hairCol: '#2A1A12', noCurls: true, headgear: 'attic', garment: 'short', khiton: { col: '#6A3018', edge: 1.1 }, noBelt: true }, seed: 53, idle: .3 }, { shN: .3, elN: .9, handN: 'fist', shF: .1, elF: .3 });
     figure(ctx, fAi);
     boeotian(ctx, 1475, FL - 250, s * 1.06);
     // Hermias: Akhilleus ile Aias arasına iner, belirir (sağa, Herakles'e ve Akhilleus'a bakar)
@@ -122,9 +131,8 @@
     G.part(c => { const p = R([3.2, -27.4]); c.ellipse(p[0], p[1], 2.4, 1.5, T, 0, TAU); }, { fill: col, cutW: .25 }); // ön ayak düğümü
   }
   // yuvarlak kalkan (aspis) ¾: içi koyu sır, tek kenar bandı (eş merkezli halka yok)
-  function shield(ctx, x, y, rx, ry, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#C9703F'; ctx.strokeStyle = '#6E4614'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#2A1A12'; ctx.beginPath(); ctx.ellipse(-4, 0, rx * .84, ry * .84, 0, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#C9703F'; ctx.beginPath(); ctx.moveTo(-30, 18); ctx.quadraticCurveTo(-6, -30, 26, -10); ctx.quadraticCurveTo(4, -8, -30, 18); ctx.fill(); ctx.restore(); } // arma: tek kavisli yaprak (hedef okunmasın)
+  // yuvarlak kalkan (aspis) ¾: düz kil yüz, tek koyu kenar çizgisi. Tur 4: arma yok (hilal/ay okunuyordu; bayrak çağrışımı), iç halka yok
+  function shield(ctx, x, y, rx, ry, a) { ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.fillStyle = '#C9703F'; ctx.strokeStyle = '#6E4614'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, TAU); ctx.fill(); ctx.stroke(); ctx.restore(); }
   // Boiotia kalkanı: uzun oval, iki yanında oyuk; içi koyu sır
   function boeotian(ctx, x, y, s) { const w = 26 * s, h = 34 * s; ctx.save(); ctx.translate(x, y); ctx.fillStyle = '#C9703F'; ctx.strokeStyle = '#6E4614'; ctx.lineWidth = 3;
     const path = k => { ctx.beginPath(); ctx.moveTo(0, -h * k / 2); ctx.bezierCurveTo(w * k * .7, -h * k / 2, w * k * .62, -h * k * .12, w * k * .36, -h * k * .04); ctx.quadraticCurveTo(w * k * .26, 0, w * k * .36, h * k * .06); ctx.bezierCurveTo(w * k * .62, h * k * .14, w * k * .7, h * k / 2, 0, h * k / 2);

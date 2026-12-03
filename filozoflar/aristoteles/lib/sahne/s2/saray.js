@@ -100,7 +100,7 @@
     const fH = { x, y: 1210, s, dir: -1, sty: STY_ARI, lk: K().LK_HER, seed: 33, idle: .25,
       p: { torso: .02, neck: .06 + .06 * look, head: -.04 + .1 * look, shN: .15, elN: .4, shF: .1, elF: .3, mouthFlat: true, breath: Math.sin((t - st.at) * 1.1) * .6 },
       ik: { fN: [x - 3 * s, 2100, 0], fF: [x + 3 * s, 2100, 0] } };
-    fH.head34 = K().h34(K().PAL_HER, { wide: 1.06 });
+    fH.head34 = K().h34her;
     figure(ctx, fH);
   });
 

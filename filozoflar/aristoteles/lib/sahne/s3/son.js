@@ -46,6 +46,14 @@
     const so = { x: o.x, fl: o.fl, s: o.s, dir: 1 };
     L.stoolOf(ctx, so);
     L.kylix(ctx, o.x + 30 * o.s, o.fl - 2, 24 * o.s, { tilt: .7 });
+    if (o.platon) { // Tur 4: Sokrates'in yanında Platon'un rulosu (başkasının kalemi): alçak kaide üstünde açık yaprak + kamış kalem; Sokrates'in elinde değil
+      const s = o.s, bx = o.x - 26 * s, by = o.fl;
+      ctx.fillStyle = '#D8C29C'; ctx.strokeStyle = '#4A3020'; ctx.lineWidth = 2; ctx.fillRect(bx - 9 * s, by - 9 * s, 18 * s, 9 * s); ctx.strokeRect(bx - 9 * s, by - 9 * s, 18 * s, 9 * s);
+      ctx.fillStyle = '#F2E6CC'; ctx.beginPath(); ctx.moveTo(bx - 8 * s, by - 9 * s); ctx.lineTo(bx + 8 * s, by - 10.5 * s); ctx.lineTo(bx + 8 * s, by - 17 * s); ctx.lineTo(bx - 8 * s, by - 15.5 * s); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#D9C49A'; for (const dx of [-8, 8]) { ctx.beginPath(); ctx.roundRect(bx + dx * s - 1.2 * s, by - (dx < 0 ? 16.5 : 18) * s, 2.4 * s, 9 * s, 1 * s); ctx.fill(); ctx.stroke(); }
+      ctx.strokeStyle = 'rgba(74,48,32,.7)'; ctx.lineWidth = 1.4; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(bx - 5 * s, by - (11.5 + i * 1.6) * s); ctx.lineTo(bx + 5 * s, by - (12.5 + i * 1.6) * s); ctx.stroke(); }
+      ctx.strokeStyle = '#4A3020'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(bx - 3 * s, by - 9.6 * s); ctx.lineTo(bx + 9 * s, by - 13 * s); ctx.stroke();
+    }
     figure(ctx, L.seat({ ...so, sit: 1, lk: L.LK_SOK_W, seed: 9, idle: o.idle ?? .5, p: { head: o.head ?? .04, neck: o.neck ?? .05, shN: .05, elN: .3, shF: .02, elF: .25 } }));
   }
   function sagYari(ctx, t, o) { // o: {x, fl, s, back}
@@ -57,7 +65,8 @@
     // Tur 3 (simge: kalça hizasında yatay rulo fallik okunur): rulo göğüs hizasında, kolun önünde eğik, üst ucu yukarı (omuza doğru)
     const chestRoll = (G, J) => { const w = J.AN.wr, a = -1.15, L = 15, H = 2.8, c = Math.cos(a), sn = Math.sin(a), P = (u, v) => [w[0] + u * c - v * sn, w[1] + u * sn + v * c];
       G.part(x => { const q = [P(-L * .35, -H / 2), P(L * .65, -H / 2), P(L * .65, H / 2), P(-L * .35, H / 2)]; x.moveTo(...q[0]); for (const k of q.slice(1)) x.lineTo(...k); x.closePath(); }, { fill: SK.papyrus, cutW: .3 });
-      G.paint(x => { const a1 = P(-L * .35, 0), b1 = P(L * .65, 0); x.moveTo(...a1); x.lineTo(...b1); }, SK.papyrusD, .2, false); };
+      G.paint(x => { const a1 = P(-L * .35, 0), b1 = P(L * .65, 0); x.moveTo(...a1); x.lineTo(...b1); }, SK.papyrusD, .2, false);
+      if (o.seal) { const c0 = P(L * .2, 0); G.part(x => x.arc(c0[0], c0[1], 1.7, 0, TAU), { fill: SK.seal, cutW: .25 }); G.paint(x => x.arc(c0[0], c0[1], 1.05, 0, TAU), SK.sealD, .18, false); } }; // Tur 4: vasiyet (kırmızı mühür)
     figure(ctx, { x: o.x, y: o.fl - 45 * s + .5 * s, s, dir: 1, sty: STY_ARI, lk: LK_ARI, seed: 41, idle: .5, extra: chestRoll,
       p: { shN: .1, elN: .5, shF: -.05, elF: .2, handN: 'fist', mouthFlat: true, head: .02, headBack: o.back, headBackA: .1 },
       ik: { fN: [o.x + 4 * s, o.fl - 2, 0], fF: [o.x - 5 * s, o.fl - 2, 0], hN: [o.x + 7 * s, o.fl - 45 * s - 17 * s] } });
@@ -73,12 +82,12 @@
     ctx.strokeStyle = 'rgba(122,58,34,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L + 30, 860); ctx.lineTo(R - 30, 860); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.rect(-10, -10, L + 10, 1100); ctx.clip();
     ctx.translate(L - 720, 0); camAt(ctx, 960, 540, lerp(1.0, 1.03, u), 960, 540);
-    solYari(ctx, t, { x: 380, fl: 860, s: 5.6, head: .2 - .24 * ramp(t, tSe, tSe + .6, io), neck: .12 - .1 * ramp(t, tSe, tSe + .6, io) });
+    solYari(ctx, t, { x: 380, fl: 860, s: 5.6, platon: true, head: .2 - .24 * ramp(t, tSe, tSe + .6, io), neck: .12 - .1 * ramp(t, tSe, tSe + .6, io) });
     ctx.restore();
     ctx.strokeStyle = 'rgba(74,48,32,.7)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(L, -10); ctx.lineTo(L, 1100); ctx.stroke();
     ctx.save(); ctx.beginPath(); ctx.rect(R, -10, 1940 - R, 1100); ctx.clip();
     ctx.translate(R - 1200, 0); camAt(ctx, 960, 540, lerp(1.0, 1.03, u), 960, 540);
-    sagYari(ctx, t, { x: 1480, fl: 860, s: 5.6, back: t > tC + .1 && t < st.end });
+    sagYari(ctx, t, { x: 1480, fl: 860, s: 5.6, seal: true, back: t > tC + .1 && t < st.end });
     ctx.restore();
     ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(R, -10); ctx.lineTo(R, 1100); ctx.stroke();
   });
