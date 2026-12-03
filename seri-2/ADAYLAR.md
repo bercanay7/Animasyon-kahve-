@@ -105,7 +105,7 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | Abone kazancı ve trafik kaynakları | her ölçümde | göz atma payı yükseliyor | yalnız aboneler izliyor (Medici, Milton örüntüsü) |
 
 ## Ritim: üç günde bir (merkezin kararı, kullanıcının önerisi, 3 Aralık)
-İlk bölüm önerisi **4 Ocak 2027 pazartesi 18:00** (kullanıcının onayını bekliyor): **4, 7, 10, 13, 16 Ocak.**
+İlk bölüm **7 Ocak 2027 perşembe 18:00** (takvimin son hâli, merkez, 3 Aralık; kullanıcı her şeyi üç gün kaydırdı: Stanford 28 Aralık, Lale 31 Aralık, derleme 4 Ocak). Bölümler: **7, 10, 13, 16, 19 Ocak.**
 
 **Düzenin temeli: bir bölüm önde.** Bölüm N yayına girdiğinde bölüm N+1 teslim edilmiş olur. İlk serideki K4 sıkışmasının ilacı ritim değil bu tampon.
 
@@ -113,22 +113,22 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | | K0 seri | K1 paketleme | K2 senaryo + Fable + seslendirme | K3 teslim | Yayın |
 |---|---|---|---|---|---|
 | Seri motoru + beş okuma | 19–23 Ara (deniz ilkelleri 13 Aralık'tan) | | | | |
-| 1 Kiklop | | 21 Ara | 24 Ara | 30 Ara | 4 Oca |
-| 2 Sirenler | | 23 Ara | 27 Ara | 1 Oca | 7 Oca |
-| 3 Helios | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
-| 4 Akhilleus | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
-| 5 İthaka | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
+| 1 Kiklop | | 24 Ara | 27 Ara | 2 Oca | 7 Oca |
+| 2 Sirenler | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
+| 3 Helios | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
+| 4 Akhilleus | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
+| 5 İthaka | | 4 Oca | 8 Oca | 13 Oca | 19 Oca |
 
-Her bölüm sohbetinde K1'den teslime ~8–9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru 19–23 Aralık'a, Aristoteles'in son kapıları (takvim son hâli, 3 Aralık: Dune 9 Aralık, seri 13–25 Aralık, Stanford 28 Aralık, derleme 1 Ocak) ve derlemeyle aynı haftaya düşüyor. Seçim üç gün geç (19 Aralık) olduğu için K0 ile Kiklop K1'i (21 Aralık) üst üste biniyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
+Her bölüm sohbetinde K1'den teslime ~8–9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Üç günlük kayma K0 ile Kiklop K1'inin çakışmasını çözdü: seçim 19 Aralık, seri motoru ve beş okuma 19–23 Aralık, Kiklop K1 24 Aralık. Kalan sıkışma K0 haftası: Aristoteles'in son kapıları (yayın 25 Aralık) ve Stanford (28 Aralık) aynı haftada. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
 
-**Kayma:** 4 Ocak merkezin önerisi; Stanford 28 Aralık, derleme 1 Ocak (merkez, 3 Aralık). Başlangıç kayarsa 7 Ocak'tan itibaren her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
+**Kayma:** bir bölüm kayarsa sonraki her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
 
 **Kredi** (~150 B/ay):
 - **Seri toplamı ~75 B:** bölüm başına ~15 B; Sokrates 21 B'nin üst sınırıyla 5 × 21 = 105 B.
-- **Seslendirme günleri:** 24 Aralık – 5 Ocak; Aralık'ta 2–3 bölüm (~30–45 B), Ocak'ta 2–3 bölüm.
+- **Seslendirme günleri:** 27 Aralık – 8 Ocak; Aralık'ta 2 bölüm (~30 B), Ocak'ta 3 bölüm (~45 B).
 - **Aralık'ın yükü:** Aralık'ta filozof serisi ~75 B harcadı (Sokrates 21 + Epiktetos 15 + Seneca 15 + Marcus 14 + Aristoteles 10). Kota takvim ayıyla yenileniyorsa Aralık'ta ~75 B kalıyor ve Odysseia'nın Aralık payı sığıyor.
-- **Ocak:** seri dışında üç günde bir sürerse ayda ~10 video, ~150 B. Odysseia'nın Ocak payı (~30–45 B) ile seri sonrası 19, 22, 25, 28, 31 Ocak videoları (~75 B) toplam ~105–120 B; sığıyor. Tampon videolar (Stanford, Lale, Çernobil) seslendirilmiş, ek kredi istemiyor.
-- **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 24 Aralık – 5 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
+- **Ocak:** seri dışında üç günde bir sürerse ayda ~10 video, ~150 B. Odysseia'nın Ocak payı (~45 B) ile seri sonrası 22, 25, 28, 31 Ocak videoları (~60 B) toplam ~105 B; sığıyor. Tampon videolar (Stanford, Lale, Çernobil) seslendirilmiş, ek kredi istemiyor.
+- **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 27 Aralık – 8 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
   - Kalan krediyi ve yenilenme gününü merkez kullanıcıya soruyor (3 Aralık); cevap buraya işlenir.
   - Gerekirse çekim ölçümle seçilir (Marcus `secim.json`): hızı ölçü içinde olan bölümde ikinci çekim alınmaz. Bu bölüm başına ~%40 tasarruf eder; tekrar değil, çekim sayısının azalması.
 

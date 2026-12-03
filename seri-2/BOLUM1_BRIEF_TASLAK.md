@@ -1,11 +1,11 @@
 # Bölüm 1: Kiklop (brif taslağı; seri-2 planlama sohbetinden, 3 Aralık 2026)
 
-**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim en geç 19 Aralık'ta; K1 21 Aralık. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim en geç 19 Aralık'ta; K1 24 Aralık, K2 27 Aralık, teslim 2 Ocak. Biçim: `filozoflar/aristoteles/BRIEF.md`.
 
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 
 ## Karar verilmiş olanlar (seri seçilince)
-- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın tarihi merkezin; öneri 4 Ocak 2027 pazartesi 18:00 (kullanıcının onayını bekliyor), seri üç günde bir; bu bölüm yayına girdiğinde 2. bölüm teslim edilmiş olur.
+- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın 7 Ocak 2027 perşembe 18:00 (takvimin son hâli, 3 Aralık), seri üç günde bir (7–19 Ocak); bu bölüm yayına girdiğinde 2. bölüm teslim edilmiş olur.
 - **Bedel anı (kaynakta):**
   - Odysseus on iki adamla mağaraya girer. Tayfa peynirleri ve kuzuları alıp kaçmak ister, Odysseus devi görmek ve konukluk armağanı almak ister (*Od.* 9.224–230).
   - Polyphemos altı adamı yer: ikisi akşam, ikisi sabah, ikisi ertesi akşam.
