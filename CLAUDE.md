@@ -204,7 +204,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
   - Esnemeyen: 5816, bayrak, telif ihtarı, olgu uydurmak, gerçek kişiye tırnak içinde söz, dinî karşılaştırma.
 - **Simge taraması:** kodla çizilen masum şekil küçük boyda başka bir şey okunabilir (namaz safı, haç, selam, kan, hale, darağacı…). Her video tam boy karede `kanal/HASSASIYET.md` listesiyle taranır; yeni yakalanan simge oraya eklenir.
 - **Düzeltme yeni simge üretebilir:** düzeltilen her plan tam boy karede yeniden bakılır (Lale).
-- **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur (Milton kararı). Tanrı figürle çizilmez, ışıkla gösterilir.
+- **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur (Milton kararı). Tanrı figürle çizilmez, ışıkla gösterilir. Kurgunun kendi dinî terimleri (Dune'da cihad, mesih, kutsal savaş) kurgunun dünyasında kitabın sözü olarak kullanılabilir; gerçek bir dinle, kişiyle ya da olayla kıyas yok, başlık ve kapakta yok (kullanıcının kararı, 3 Aralık).
 - **Kapak yazısı da taranır.** Türkçe kelime tuzaklarına dikkat: "dönme" argo okunur, "ŞEYTAN AĞLADI" vaaz gibi okunur.
 - **Atatürk:** 5816 ve saygı kuralları; ona söz ya da düşünce uydurulmaz. **Türk bayrağı** 2893'e göre çizilir: `cumhuriyet/lib/act6.js` → `a6_flagImg`.
 - **Film videoları:** fikir kendi animasyonumuzla anlatılır. Film görüntüsü yalnız yorumlanan sahnenin birkaç saniyelik alıntısı olarak, künyeyle; filmin sesi ve müziği yok. Oyuncuya benzeyen gerçekçi çizim ve telifli karakter tasarımı kopyası yok.
