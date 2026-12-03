@@ -160,6 +160,15 @@ while i < len(cues) - 1:
         settle_times()
     else: i += 1
 
+# Fable son okuma E1 (3 Aralık): satır kırılımı sayıyı bölmesin ("yüz elli / sekiz şehrin"): sayı sözcükleri bir sonraki satırın başına taşmaz.
+SAYI = {'bir','iki','üç','dört','beş','altı','yedi','sekiz','dokuz','on','yirmi','otuz','kırk','elli','altmış','yetmiş','seksen','doksan','yüz','bin'}
+def sayi_kirma(t):
+    if '\n' not in t: return t
+    l1, l2 = t.split('\n', 1); w1, w2 = l1.split(), l2.split()
+    while w1 and w2 and w1[-1].lower() in SAYI and w2[0].lower().strip('.,;:') in SAYI:
+        w1.append(w2.pop(0))
+    return ' '.join(w1) + ('\n' + ' '.join(w2) if w2 else '')
+cues = [(a, b, sayi_kirma(t)) for a, b, t in cues]
 out = os.path.join(ROOT, 'aristoteles.tr.srt')
 with open(out, 'w', encoding='utf-8') as f:
     for i, (a, b, t) in enumerate(cues, 1):

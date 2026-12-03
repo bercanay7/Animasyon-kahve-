@@ -787,32 +787,6 @@
   "sahip": "SAHİP-3",
   "levha": false
  },
- "P037": {
-  "at": "E02",
-  "set": "DERLEYICI",
-  "olcek": "orta",
-  "ne": "Okuyucu sahnesi: beş yüz yıl sonra bir derleyici kandil başında eski bir ruloyu kendi kitabına geçirir",
-  "eylem": [
-   {
-    "at": "E02@rastladığını",
-    "ne": "eski rulo açılır"
-   },
-   {
-    "at": "E02@geçirir",
-    "ne": "kalem yeni sayfaya geçer"
-   }
-  ],
-  "tr": {
-   "type": "fade",
-   "dur": 0.5,
-   "end": true
-  },
-  "yazi": "",
-  "hassasiyet": "",
-  "bolum": "E",
-  "sahip": "SAHİP-3",
-  "levha": false
- },
  "P038": {
   "at": "E03",
   "set": "VASIYET",

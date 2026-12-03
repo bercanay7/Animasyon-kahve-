@@ -52,24 +52,23 @@
 | P034 | 3:33.7 | SAHİP-2 | KACIS | yakın | Teknede Aristoteles'in yüzü (¾), arkada uzaklaşan Atina | D06@aklını: bakışı ileri döner | Kurye 'ben' 2: yüz sakin, kahramanlık pozu yok |
 | P035 | 3:41.9 | SAHİP-2 | SON | orta | Kanca karesinin dönüşü: ikiye bölünmüş kare, solda lekythos kâse | D07@ikinci: sağdaki tekne uzaklaşır; D07@Sokrates: soldaki kâse söner |  |
 | P036 | 3:50.6 | SAHİP-3 | VASIYET | geniş | Khalkis: deniz kıyısında ev; içeri girilir | E01@yazdırıyor: kamera odaya girer |  |
-| P037 | 3:54.3 | SAHİP-3 | DERLEYICI | orta | Okuyucu sahnesi: beş yüz yıl sonra bir derleyici kandil başında eski bir ruloyu kendi kitabına geçirir | E02@rastladığını: eski rulo açılır; E02@geçirir: kalem yeni sayfaya geçer |  |
-| P038 | 4:05.7 | SAHİP-3 | VASIYET | yakın | Yatakta Aristoteles yazdırır, kâtip yazar (kapı Y1) | E03@kemikleri: Aristoteles bir an susar, başını çevirir | Düz ağız; yastık yok, örtü yeşil değil |
-| P039 | 4:13.5 | SAHİP-3 | VASIYET | ayrıntı | Kâtibin tableti, satırlar | E04@davrandı: kâtip başını kaldırır |  |
-| P040 | 4:21.3 | SAHİP-3 | VASIYET | ters açı | Kapı aralığında beklenen gençler (azat edilecekler), yüzleri ayrık | E05@hemen: biri öne adım atar; E05@evlendiğinde: ötekiler bekler | Ten serinin tonu; zincir/halka yok; sıra değil |
-| P041 | 4:30.0 | SAHİP-3 | VASIYET | orta | Rulo açılır, 'satılmasın' satırı (kapı Y2–Y4); 'azat'ta genç eşikte geri bakıp çıkar | E06@satılmasın: rulo açılır; E06@azat: kapı aralanır, genç çıkar | Çıkan figür sakalsız genç, torbalı |
-| P042 | 4:40.8 | SAHİP-3 | VASIYET | ayrıntı | Kâtibin tabletinde başka satırlar; kapı yine kapanır | E07@değil: kapı kapanır |  |
-| P043 | 4:48.4 | SAHİP-3 | POLITIKA | yakın | Aynı el, genç: Politika rulosuna yazar | E08@Politika: rulo açılır |  |
-| P044 | 4:51.6 | SAHİP-3 | POLITIKA | ayrıntı | Sütun yazısı (1255a1–2 Yunancası) kamera boyunca kayar | E09@köle: kayma durur | Yazı yalnız Aristoteles'in elinden; y < 880 |
-| P045 | 4:60.0 | SAHİP-3 | SIIR | orta | Frizdeki Hermias'a dönüş (C09 karesi), gölgesinde tezgâh | E10@köleydi: gölge belirir |  |
-| P046 | 5:05.8 | SAHİP-3 | SON | geniş | İki rulo yan yana: Politika ve vasiyet | E11@vasiyet: vasiyet rulosu ışığa döner |  |
-| P047 | 5:10.9 | SAHİP-3 | POLITIKA | yakın | Politika'nın son sütunları; 1330a32–33 satırı | E12@ödül: satır parlar; E12@anlatacağız: kalem satırın sonunda durur |  |
-| P048 | 5:21.2 | SAHİP-3 | POLITIKA | ayrıntı | Satırdan sonra boş sütun; rulo yarım kesilmiş kenarla biter | E13@yarım: kamera boş sütunda durur |  |
-| P049 | 5:25.7 | SAHİP-3 | EL | orta | Kuryenin eli vasiyet rulosunu boş sütunun yanına koyar | E14@ödülün: iki rulo yan yana; E14@sayfa: vasiyet boş sütunun üstüne kayar |  |
-| P050 | 5:37.1 | SAHİP-3 | VASIYET | geniş | Khalkis evi dışarıdan, akşam (açık); kapı kapalı | G01@öldü: pencerede ışık söner | Ölüm gösterilmez; sanduka/yeşil örtü yok |
-| P051 | 5:42.9 | SAHİP-3 | LEKYTHOS | orta | Lekythos: Sokrates ve yanında rulo yazan genç Platon | G02@Kaldı: Sokrates oturur; G02@Platon: Platon yazar |  |
-| P052 | 5:48.5 | SAHİP-3 | VASIYET | yakın | Kırmızı figür: Aristoteles'in eli vasiyet rulosunu kâtibe uzatır | G03@Gitti: el çekilir; G03@yaptı: rulo kâtibin elinde kalır |  |
-| P053 | 5:56.4 | SAHİP-3 | SON | geniş | İkiye bölünmüş kare: lekythos ve kırmızı figür, ortada boş zemin | G04@hatırlasınlar: iki yarı yavaş birbirine yaklaşır |  |
-| P054 | 6:02.5 | SAHİP-3 | SON | orta | Bitiş ekranı: lekythos Sokrates solda küçük; orta-sağ ve üst boş | G05@Sokrates: Sokrates başını kaldırır | Son 20 sn bitiş ekranı öğelerine boş |
+| P038 | 3:54.4 | SAHİP-3 | VASIYET | yakın | Yatakta Aristoteles yazdırır, kâtip yazar (kapı Y1) | E03@kemikleri: Aristoteles bir an susar, başını çevirir | Düz ağız; yastık yok, örtü yeşil değil |
+| P039 | 4:02.1 | SAHİP-3 | VASIYET | ayrıntı | Kâtibin tableti, satırlar | E04@davrandı: kâtip başını kaldırır |  |
+| P040 | 4:09.9 | SAHİP-3 | VASIYET | ters açı | Kapı aralığında beklenen gençler (azat edilecekler), yüzleri ayrık | E05@hemen: biri öne adım atar; E05@evlendiğinde: ötekiler bekler | Ten serinin tonu; zincir/halka yok; sıra değil |
+| P041 | 4:18.6 | SAHİP-3 | VASIYET | orta | Rulo açılır, 'satılmasın' satırı (kapı Y2–Y4); 'azat'ta genç eşikte geri bakıp çıkar | E06@satılmasın: rulo açılır; E06@azat: kapı aralanır, genç çıkar | Çıkan figür sakalsız genç, torbalı |
+| P042 | 4:29.4 | SAHİP-3 | VASIYET | ayrıntı | Kâtibin tabletinde başka satırlar; kapı yine kapanır | E07@değil: kapı kapanır |  |
+| P043 | 4:37.0 | SAHİP-3 | POLITIKA | yakın | Aynı el, genç: Politika rulosuna yazar | E08@Politika: rulo açılır |  |
+| P044 | 4:40.2 | SAHİP-3 | POLITIKA | ayrıntı | Sütun yazısı (1255a1–2 Yunancası) kamera boyunca kayar | E09@köle: kayma durur | Yazı yalnız Aristoteles'in elinden; y < 880 |
+| P045 | 4:48.6 | SAHİP-3 | SIIR | orta | Frizdeki Hermias'a dönüş (C09 karesi), gölgesinde tezgâh | E10@köleydi: gölge belirir |  |
+| P046 | 4:54.5 | SAHİP-3 | SON | geniş | İki rulo yan yana: Politika ve vasiyet | E11@vasiyet: vasiyet rulosu ışığa döner |  |
+| P047 | 4:59.6 | SAHİP-3 | POLITIKA | yakın | Politika'nın son sütunları; 1330a32–33 satırı | E12@ödül: satır parlar; E12@anlatacağız: kalem satırın sonunda durur |  |
+| P048 | 5:09.8 | SAHİP-3 | POLITIKA | ayrıntı | Satırdan sonra boş sütun; rulo yarım kesilmiş kenarla biter | E13@yarım: kamera boş sütunda durur |  |
+| P049 | 5:14.3 | SAHİP-3 | EL | orta | Kuryenin eli vasiyet rulosunu boş sütunun yanına koyar | E14@ödülün: iki rulo yan yana; E14@sayfa: vasiyet boş sütunun üstüne kayar |  |
+| P050 | 5:25.8 | SAHİP-3 | VASIYET | geniş | Khalkis evi dışarıdan, akşam (açık); kapı kapalı | G01@öldü: pencerede ışık söner | Ölüm gösterilmez; sanduka/yeşil örtü yok |
+| P051 | 5:31.5 | SAHİP-3 | LEKYTHOS | orta | Lekythos: Sokrates ve yanında rulo yazan genç Platon | G02@Kaldı: Sokrates oturur; G02@Platon: Platon yazar |  |
+| P052 | 5:37.2 | SAHİP-3 | VASIYET | yakın | Kırmızı figür: Aristoteles'in eli vasiyet rulosunu kâtibe uzatır | G03@Gitti: el çekilir; G03@yaptı: rulo kâtibin elinde kalır |  |
+| P053 | 5:45.0 | SAHİP-3 | SON | geniş | İkiye bölünmüş kare: lekythos ve kırmızı figür, ortada boş zemin | G04@hatırlasınlar: iki yarı yavaş birbirine yaklaşır |  |
+| P054 | 5:51.2 | SAHİP-3 | SON | orta | Bitiş ekranı: lekythos Sokrates solda küçük; orta-sağ ve üst boş | G05@Sokrates: Sokrates başını kaldırır | Son 20 sn bitiş ekranı öğelerine boş |
 
 ## 5 sn'yi aşan eylemsiz aralıklar (sahip sözcüğe bağlı ara eylem ekler)
 
@@ -82,7 +81,6 @@
 - P027: en uzun boşluk 6.1 sn (plan 11.0 sn)
 - P030: en uzun boşluk 5.1 sn (plan 7.6 sn)
 - P034: en uzun boşluk 5.7 sn (plan 8.2 sn)
-- P037: en uzun boşluk 6.0 sn (plan 11.4 sn)
 - P038: en uzun boşluk 6.7 sn (plan 7.8 sn)
 - P039: en uzun boşluk 6.4 sn (plan 7.8 sn)
 - P041: en uzun boşluk 5.5 sn (plan 10.8 sn)

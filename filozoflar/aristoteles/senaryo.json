@@ -262,7 +262,8 @@
    "tts": "[calmly] Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.",
    "alt": "Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.",
    "kaynak": "Okuyucu sahnesi dönüşten önceye alındı (Fable öneri 2). DL V.11 \"περιετύχομεν, οὕτω πως ἐχούσαις\" (\"aşağı yukarı şöyle\"); \"kelimesi kelimesine\" çıktı. Diogenes ~MS 3. yy (modern tahmin). İlahi de onda (DL V.7–8).",
-   "isaret": "OKUYUCU"
+   "isaret": "OKUYUCU",
+   "cikar": true
   },
   {
    "id": "E03",

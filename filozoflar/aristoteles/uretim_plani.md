@@ -190,3 +190,7 @@ Seri motoru `filozoflar/sokrates/lib/` klasöre kopyalanır. Açık zeminde kır
 - G "ÖLMEYİ SEÇMEDİ": Sokrates'in ölümünü intihar seçimi gibi çerçeveliyor ve hüküm veriyor; rakip rafta "İlkeler uğruna ölmeye değer mi?" kapağına yakın.
 - J "AYNI SUÇLAMA": tek odak yok; Yunanca tablet anlamsız; rafta ayrışmıyor (27).
 Başkanın sıralaması (kapak sahibiyle aynı): **B "KÖLE DEDİ. AZAT ETTİ."**, **H "OKULUNU BIRAKTI"**, **A "İKİNCİ KEZ OLMASIN"** (koşul: kapıdan çıkanın elindeki rulo kalça hizasında, fallik okunabilir; filmde P004'le birlikte düzeliyor; düzelmezse D "SONRA ANLATACAKTI"). A'nın yazısında çekince yok: tırnaksız bir istek, film ~0:20'de "bir anlatıya göre" ile veriyor; kabul. Fable'ın ayrı sıralaması K4'ten önce.
+
+## 14. Fable son okumasından sonra (3 Aralık; `fable/son_okuma/`)
+- **E02 filmden çıktı (kredisiz, build_vo `cikar`)**: üç izleyici kişiliğinin ortak düşüşü 3:50–4:05 (kaçıştan sonra yeni ad, ikinci "beş yüz yıl sonra"). Bedeli: okuyucu sahnesi (Diogenes Laertios). BAKIS ilke 1'den bilerek sapma (artık tavsiye): okuma bölümün kendisinde kurye tarafından yapılıyor (Politika VII ↔ vasiyet, "bir okumaya göre"); Diogenes açıklamada künye olarak kalır. P037 numarası boş; film 6:14,8; "ekranda" 355,8 ≥ DUR − 20 = 354,8.
+- Kapak sıralaması (Fable bağımsız): B, A, H; başkanınki B, H, A. Aynı üçlü; Fable'ın gerekçesi (H'nin vaadi ilk 30 sn'de karşılanmıyor ve başlığın "Kaçtı"sını tekrar ediyor; A ve B iki ayrı vaat, ikisi de kancada karşılanıyor) kabul: **test sırası B, A, H**. A yeni film karesinden, figür ¾ yüz ve büyük.

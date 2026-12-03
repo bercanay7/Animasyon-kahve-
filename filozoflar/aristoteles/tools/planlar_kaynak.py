@@ -148,6 +148,8 @@ P = [
   [('G05@Sokrates', "Sokrates başını kaldırır")], CUT, "", "Son 20 sn bitiş ekranı öğelerine boş"),
 ]
 
+CIKAN = {'E02'}  # Fable son okuma O1 (3 Aralık): E02 filmden çıktı; P037 numarası boş kalır, sonraki planların numarası değişmez
+
 def A(at):
     m = re.match(r'^([A-Z]\d+[a-z]?)(?:@([^#+-]+)(?:#(\d+))?)?([+-][\d.]+)?$', at)
     if not m: raise SystemExit('çapa bozuk: ' + at)
@@ -164,6 +166,7 @@ def A(at):
 
 planlar, rows = {}, []
 for i, (at, st, ol, ne, ey, tr, yazi, has) in enumerate(P):
+    if at in CIKAN: continue
     pid = f'P{i+1:03d}'
     assert st in SETLER, st
     planlar[pid] = {'at': at, 'set': st, 'olcek': ol, 'ne': ne, 'eylem': [{'at': a, 'ne': n} for a, n in ey], 'tr': tr,

@@ -64,8 +64,8 @@ Peripatos, yani gezinti yolu.
 
 15
 00:00:57,960 --> 00:01:01,540
-Öğrencileriyle yüz elli
-sekiz şehrin anayasasını derliyor.
+Öğrencileriyle yüz elli sekiz
+şehrin anayasasını derliyor.
 
 16
 00:01:02,150 --> 00:01:05,690
@@ -273,165 +273,150 @@ Khalkis.
 Aristoteles vasiyetini yazdırıyor.
 
 61
-00:03:54,350 --> 00:03:58,330
-Bu metni bize beş yüz yıldan
-fazla sonra bir derleyici taşıdı:
-
-62
-00:03:58,510 --> 00:04:01,350
-Diogenes Laertios,
-vasiyete rastladığını söyler
-
-63
-00:04:01,350 --> 00:04:05,050
-ve filozofların hayatlarını
-anlattığı kitabına geçirir.
-
-64
-00:04:05,720 --> 00:04:08,970
+00:03:54,365 --> 00:03:57,615
 Önce ölmüş karısı:
 kemikleri, kendisi nereye
 
-65
-00:04:08,970 --> 00:04:12,910
+62
+00:03:57,615 --> 00:04:01,555
 gömülürse oraya konsun;
 çünkü karısı da bunu istemişti.
 
-66
-00:04:13,470 --> 00:04:17,210
+63
+00:04:02,115 --> 00:04:05,855
 Son yıllarını paylaştığı kadına bir ev
 ve para bırakıyor.
 
-67
-00:04:17,330 --> 00:04:20,760
+64
+00:04:05,975 --> 00:04:09,405
 Gerekçesi tek cümle:
 bana karşı iyi davrandı.
 
-68
-00:04:21,290 --> 00:04:23,030
+65
+00:04:09,935 --> 00:04:11,675
 Sonra kölelerine geliyor.
 
-69
-00:04:23,230 --> 00:04:25,870
+66
+00:04:11,875 --> 00:04:14,515
 Birinin hemen azat edilmesini istiyor;
 
-70
-00:04:25,870 --> 00:04:29,500
+67
+00:04:14,515 --> 00:04:18,145
 üç kişinin ve birinin çocuğunun da kızı
 evlendiğinde.
 
-71
-00:04:30,000 --> 00:04:35,020
+68
+00:04:18,645 --> 00:04:23,665
 Ve şunu yazdırıyor: bana hizmet eden
 kölelerden hiçbiri satılmasın, yanlarında
 
-72
-00:04:35,020 --> 00:04:40,160
+69
+00:04:23,665 --> 00:04:28,805
 çalışmaya devam etsinler; yaşa gelince
 de hak ettiklerince azat edilsinler.
 
-73
-00:04:40,760 --> 00:04:41,780
+70
+00:04:29,405 --> 00:04:30,425
 Hepsini değil.
 
-74
-00:04:41,860 --> 00:04:44,850
+71
+00:04:30,505 --> 00:04:33,495
 Aynı vasiyet kimi köleleri
 mirasçılarına bırakıyor,
 
-75
-00:04:44,850 --> 00:04:47,870
+72
+00:04:33,495 --> 00:04:36,515
 birine de yeni bir köle
 alınmasını istiyor.
 
-76
-00:04:48,400 --> 00:04:51,030
+73
+00:04:37,045 --> 00:04:39,675
 Aynı el, Politika'da şunu yazmıştı:
 
-77
-00:04:51,570 --> 00:04:55,000
+74
+00:04:40,215 --> 00:04:43,645
 "Kimi insanlar doğası gereği özgürdür,
 kimileri köle;
 
-78
-00:04:55,000 --> 00:04:58,930
+75
+00:04:43,645 --> 00:04:47,575
 bunlar için kölelik
 hem yararlı hem adildir."
 
-79
-00:04:59,960 --> 00:05:05,310
+76
+00:04:48,605 --> 00:04:53,955
 Erdemin kahramanı diye andığı dostu ise
 bir anlatıya göre bir zamanlar köleydi.
 
-80
-00:05:05,830 --> 00:05:10,460
+77
+00:04:54,475 --> 00:04:59,105
 Kitap kimin köle olduğunu söylemiyor;
 vasiyet de neden azat ettiğini.
 
-81
-00:05:10,920 --> 00:05:15,430
+78
+00:04:59,565 --> 00:05:04,075
 Ama Politika'nın sonlarına doğru
 bir cümle daha var: bütün kölelerin önüne
 
-82
-00:05:15,430 --> 00:05:20,280
+79
+00:05:04,075 --> 00:05:08,925
 ödül olarak özgürlüğü koymanın neden
 daha iyi olduğunu, sonra anlatacağız.
 
-83
-00:05:21,160 --> 00:05:23,480
+80
+00:05:09,805 --> 00:05:12,125
 O açıklama elimizdeki kitapta yok.
 
-84
-00:05:23,760 --> 00:05:25,140
+81
+00:05:12,405 --> 00:05:13,785
 Kitap yarım bitiyor.
 
-85
-00:05:25,680 --> 00:05:29,020
+82
+00:05:14,325 --> 00:05:17,665
 Bir okumaya göre vasiyetteki
 o "hak ettiklerince",
 
-86
-00:05:29,020 --> 00:05:34,200
+83
+00:05:17,665 --> 00:05:22,845
 kitaptaki ödülün ta kendisi;
 vasiyet, yazılmamış o sayfa.
 
-87
-00:05:37,110 --> 00:05:39,960
+84
+00:05:25,755 --> 00:05:28,605
 Aristoteles Khalkis'te hastalıktan öldü.
 
-88
-00:05:40,070 --> 00:05:41,430
+85
+00:05:28,715 --> 00:05:30,075
 Altmış üç yaşındaydı.
 
-89
-00:05:42,870 --> 00:05:44,560
+86
+00:05:31,515 --> 00:05:33,205
 Sokrates hiç yazmadı.
 
-90
-00:05:44,640 --> 00:05:47,570
+87
+00:05:33,285 --> 00:05:36,215
 Kaldı. Onu öğrencisi Platon yazdı.
 
-91
-00:05:48,540 --> 00:05:50,370
+88
+00:05:37,185 --> 00:05:39,015
 Aristoteles çok yazdı.
 
-92
-00:05:50,450 --> 00:05:55,030
+89
+00:05:39,095 --> 00:05:43,675
 Gitti. Son yazdırdığı sayfa ise
 kitabının anlatmadığını yaptı.
 
-93
-00:05:56,380 --> 00:06:01,010
+90
+00:05:45,025 --> 00:05:49,655
 Yazdığın ile en son yaptığın çelişse,
 seni hangisiyle hatırlasınlar?
 
-94
-00:06:02,540 --> 00:06:04,370
+91
+00:05:51,185 --> 00:05:53,015
 Seri burada başa dönüyor.
 
-95
-00:06:04,450 --> 00:06:08,350
+92
+00:05:53,095 --> 00:05:56,995
 Bütün bölümler ve kalan adam,
 Sokrates, ekranda.
 

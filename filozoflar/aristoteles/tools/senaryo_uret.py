@@ -81,7 +81,7 @@ b('D', D, 'Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sok
 E = 'Vasiyet'
 b('E', E, 'Khalkis. Aristoteles vasiyetini yazdırıyor.', 'DL V.11. Vasiyet tarihi ve hastalık kaynakta yok (Fable E7); hastalık G01\'de ölüm nedeni olarak.')
 b('E', E, 'Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.',
-  'Okuyucu sahnesi dönüşten önceye alındı (Fable öneri 2). DL V.11 "περιετύχομεν, οὕτω πως ἐχούσαις" ("aşağı yukarı şöyle"); "kelimesi kelimesine" çıktı. Diogenes ~MS 3. yy (modern tahmin). İlahi de onda (DL V.7–8).', 'OKUYUCU')
+  'Okuyucu sahnesi dönüşten önceye alındı (Fable öneri 2). DL V.11 "περιετύχομεν, οὕτω πως ἐχούσαις" ("aşağı yukarı şöyle"); "kelimesi kelimesine" çıktı. Diogenes ~MS 3. yy (modern tahmin). İlahi de onda (DL V.7–8).', 'OKUYUCU', cikar=True)
 b('E', E, 'Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti.', 'DL V.16.')
 b('E', E, 'Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı.', 'DL V.13–14.')
 b('E', E, 'Sonra kölelerine geliyor. Birinin hemen azat edilmesini istiyor; üç kişinin ve birinin çocuğunun da kızı evlendiğinde.',
