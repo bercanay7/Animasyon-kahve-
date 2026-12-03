@@ -159,7 +159,7 @@
     const lastY = C2[2].y + (C2[2].rows.length - 1) * LDY;
     const xEmpty = x0 + 60 + 3 * CW + 150, xEnd = x0 + 60 + 4 * CW + 40;
     const k = ramp(t, st.at, tY, E.out3);
-    const fy8 = lerp(lastY, 400, k) + 6 * Math.sin((t - st.at) * .7), z8 = lerp(1.75, 1.6, k);
+    const fy8 = lerp(lastY, 520, k) + 6 * Math.sin((t - st.at) * .7), z8 = lerp(1.75, 1.6, k);
     baseT(ctx); camAt(ctx, lerp(x0 + 60 + 2 * CW + 230, xEmpty + 60, k), fy8, z8); S3.YMAX = ymaxOf(fy8, z8);
     masa(ctx);
     sheet(ctx, x0, xEnd, y0, y1, { torn: true, seed: 13 });

@@ -41,10 +41,11 @@
     ctx.fillStyle = '#B87848'; ctx.beginPath(); ctx.roundRect(840, TY, 840, 28, 6); ctx.fill(); ctx.stroke();
     // derleyici (solda oturur, sağa bakar): uzak eli eski ruloyu göğüs hizasında tutar (okur), yakın eli masadaki yaprağa yazar
     const s = 10, px = 700, fl = 1060, py = fl - 25 * s;
-    const reach = ramp(t, tDe, tDe + .7, io), look = ramp(t, tDi, tDi + .5, io);
+    const reach = ramp(t, tDe, tDe + .7, io), lift = ramp(t, tR - .25, tR + .35, io), look = ramp(t, tDi, tDi + .5, io);
     // eski rulo: 'derleyici'de masadan kaldırılır (uzak elde), 'rastladığını'nda açılır (yaprak sağa uzar)
     const op = ramp(t, tR - .1, tR + .8, io);
-    const rh = lerp2([980, TY - 70], [990, 528], reach), ox0 = rh[0], ox1 = ox0 + lerp(28, 250, op), oy0 = rh[1] - 62, oy1 = rh[1] + 44; // el omuz hizasının altında (kalkık kol yok)
+    // 'derleyici'de uzak el masada yatan kapalı ruloya uzanır; 'rastladığını'nda kaldırır ve rulo açılır (dik kapalı rulo + yatay kol durmaz: haç okunmasın)
+    const rh = lerp2(lerp2([900, TY - 40], [1010, TY - 30], reach), [990, 528], lift), ox0 = rh[0], ox1 = ox0 + lerp(28, 250, op), oy0 = rh[1] - 62, oy1 = rh[1] + 44; // el omuz hizasının altında (kalkık kol yok)
     // yeni yaprak (kitabı): masada, yakın elin önünde; satır satır yazılır. 'geçirir'de yazılı yaprak sağa (kandile doğru) kayar, yerine boş yaprak gelir
     const nx0 = 930, nW = 200, ny0 = TY - 156, ny1 = TY - 4, pg = ramp(t, tG - .1, tG + .7, io);
     const p1 = ramp(t, tR + .6, tG - .2, E.lin);
@@ -60,7 +61,7 @@
     const rd = look * (1 - ramp(t, tR + .7, tR + 1.3, io)); // 'Diogenes'te başını kaldırıp ruloya bakar, sonra yaprağa döner
     const f = { x: px, y: py, s, dir: 1, sty: STY_ARI, lk: LK_DIO, seed: 52, idle: .4,
       p: { torso: .2, neck: .22 - .2 * rd, head: .3 - .3 * rd, hipN: 1.55, knN: 1.55, hipF: 1.48, knF: 1.5, ankN: 0, ankF: 0, handN: 'fist', handF: 'fist', mouthFlat: true },
-      ik: { hN: [tip[0] - 24, tip[1] - 30], hF: [rh[0] - 6, rh[1] + 4], fN: [px + 21 * s, fl - 3, 0], fF: [px + 17 * s, fl - 3, 0] },
+      ik: { hN: [tip[0] - 24, tip[1] - 30], hF: lift > 0 ? [rh[0] - 6, rh[1] + 4] : [rh[0], rh[1]], fN: [px + 21 * s, fl - 3, 0], fF: [px + 17 * s, fl - 3, 0] },
       preArm: (G, J) => { G.drapeCol = LK_DIO.himCol; lapDrapeY(G, J); },
       extra: (G) => { const g = G.g; if (G.pass !== 'fig') return; g.save(); g.setTransform(WmD); g.strokeStyle = '#2A1A10'; g.lineWidth = 3.4; g.lineCap = 'round'; g.beginPath(); g.moveTo(tip[0] - 22, tip[1] - 46); g.lineTo(tip[0], tip[1]); g.stroke(); g.restore(); } };
     const WmD = ctx.getTransform();
@@ -68,12 +69,17 @@
     ctx.fillStyle = '#B87848'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.4; ctx.fillRect(px - 150, py + 5 * s, 210, 18); ctx.strokeRect(px - 150, py + 5 * s, 210, 18);
     ctx.fillStyle = '#9A6038'; for (const x of [px - 140, px + 40]) { ctx.fillRect(x, py + 5 * s + 18, 16, fl - py - 5 * s - 18); ctx.strokeRect(x, py + 5 * s + 18, 16, fl - py - 5 * s - 18); }
     figure(ctx, f);
+    if (lift <= 0) { // masada yatan kapalı rulo (yatay silindir)
+      ctx.fillStyle = '#C9B184'; ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.roundRect(1000, TY - 40, 150, 38, 16); ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(74,48,32,.45)'; ctx.lineWidth = 1.4; for (const dx of [1022, 1128]) { ctx.beginPath(); ctx.ellipse(dx, TY - 21, 5, 17, 0, 0, TAU); ctx.stroke(); }
+    } else {
     // eski rulo uzak elin önünde (yaşlı yaprak, koyu sarı; kenar yıpranmış): elde tutulan sarılı uç + açılan yaprak
     ctx.save(); ctx.fillStyle = '#E2CFA2'; ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(ox0, oy0); for (let x = ox0; x <= ox1; x += 20) ctx.lineTo(x, oy0 + Math.sin(x * .09) * 3); ctx.lineTo(ox1, oy1); for (let x = ox1; x >= ox0; x -= 20) ctx.lineTo(x, oy1 + Math.sin(x * .07 + 1) * 3); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.beginPath(); ctx.rect(ox0 + 14, oy0, ox1 - ox0 - 20, oy1 - oy0); ctx.clip();
     OLD.forEach((s2, i) => dipinto(ctx, s2, ox0 + 24, oy0 + 22 + i * 30, 15, { col: 'rgba(74,48,32,.75)', align: 'left', w: .1, seed: 31 + i }));
     ctx.restore();
     for (const x of [ox0, ox1]) { ctx.fillStyle = '#C9B184'; ctx.strokeStyle = SK.sepia; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.roundRect(x - 13, oy0 - 10, 26, oy1 - oy0 + 20, 11); ctx.fill(); ctx.stroke(); }
+    }
 
   });
 })();
