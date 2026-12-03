@@ -134,7 +134,7 @@ Kapaklara dokunulmadı; testler zaten kurulu. Ölçü: "Test ve karşılaştır"
 
 Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak sistemine bir seçenek olarak girer ve iç gözlem kural olmaz. İkisi iç gözlem yönünde çıkarsa iç gözlem kapak yazısı kuralına girer (üçüncü video koşulu karşılanır).
 
-## Sokrates (Filozofların bedeli 1; yayın 10 Aralık 2026 perşembe 18:00 (3 Aralık: öne çekildi); 48. saat 12 Aralık, 7. gün 17 Aralık; 3 Aralık yazıldı, seslendirmeden önce)
+## Sokrates (Filozofların bedeli 1; yayın 13 Aralık 2026 pazar 18:00 (3 Aralık: önce 10; seri üç gün kaydı, önüne Dune); 48. saat 15 Aralık, 7. gün 20 Aralık; 3 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | SK1 | 0:30'da kalan izleyici **≥ %63** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca kapak A'nın vaadini ~0:05'te (kâse, "kaçmadı"), kapak B'ninkini ~0:13'te (tablo, ayak ucundaki Platon) karşılıyor; köprü sıfır, kimlik cümlesi kâseye gömülü (Dorian dersi); hikâye ~0:33'te başlıyor (B01). Gerçek timeline (B05 çıktıktan sonra): A vaadi 0:00.6–0:05.6, B ~0:12, hikâye 0:41, **mahkeme 1:57** (merkezin hedefi 1:45; 48. saatte 0:41–1:57 eğimi ayrıca okunur), kâse E17 8:07, film 12:35 | İki vaatli kanca ağır geliyor; sonraki bölümde tek vaat |
@@ -143,7 +143,7 @@ Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Sokrates hiç kitap yazmamış; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazmış."
 
-## Epiktetos (Filozofların bedeli 2; yayın 13 Aralık 2026 pazar 18:00; 48. saat 15 Aralık, 7. gün 20 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+## Epiktetos (Filozofların bedeli 2; yayın 16 Aralık 2026 çarşamba 18:00 (3 Aralık: önce 13); 48. saat 18 Aralık, 7. gün 23 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | EP1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61; Sokrates SK1 %63) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca bir olayla açılıyor (bacak, "kıracaksın"), iki kapağın vaadi ilk ~15 sn'de (A 0:00–0:05, B ~0:12), köprü yok, kimlik cümlesi tek (Pamukkale). Hikâye B01'de, ~0:30'da | Tanıdık kapı küçük (13 B): kancanın gücü düşük talebi taşımıyor; seri izleyicisi (bitiş ekranı) ayrıca okunur |
@@ -152,7 +152,7 @@ Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: 
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Herkesin anlattığı 'kıracaksın' hikâyesini Epiktetos'un kendisi hiç anlatmamış; ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri."
 
-## Seneca (Filozofların bedeli 3; yayın 16 Aralık 2026 çarşamba 18:00 (3 Aralık: seri üç günde bir; önce 18 Aralık); 48. saat 18 Aralık, 7. gün 23 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+## Seneca (Filozofların bedeli 3; yayın 19 Aralık 2026 cumartesi 18:00 (3 Aralık: önce 16); 48. saat 21 Aralık, 7. gün 26 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | SE1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca iki olayla açılıyor (derslik → 16 yıl sonra ölüm emri), iki kapağın vaadi ilk ~15 sn'de (A 0:00–0:08, B ~0:10), köprü yok. Çerçeve: izleyici sonu baştan biliyor, merak "neden" ve "nasıl"da | Çerçeve (sonu baştan söylemek) merakı tüketiyor; sonraki bölümlerde bedel anı kancada yalnız ima edilir |
@@ -161,7 +161,7 @@ Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: 
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Seneca öldüğü gece yazıcılarına uzun uzun yazdırmış; Tacitus 'zaten herkes okuyabiliyor' diye aktarmamış. Bugün o metin yok."
 
-## Marcus Aurelius (Filozofların bedeli 4; yayın 22 Aralık 2026 salı 18:00 (3 Aralık'ta 19'dan kaydı); 48. saat 24 Aralık, 7. gün 29 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+## Marcus Aurelius (Filozofların bedeli 4; yayın 22 Aralık 2026 salı 18:00 (3 Aralık'ta önce 19); 48. saat 24 Aralık, 7. gün 29 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
 | MA1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | İki kapağın vaadi ilk ~15 sn'de (A 0:00 defter, B ~0:12 okunmadan yok edilen mektuplar), kimlik tek cümle, köprü yok; kanca bir ayna kuruyor (okunan defter / okunmayan mektuplar) | Kanca olay değil fikir gibi okunuyor: "defter" vaadi sahne olmadan tutmuyor; sonraki bölümde kanca tek olayla açılır |

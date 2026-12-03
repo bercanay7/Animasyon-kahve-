@@ -3,9 +3,9 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** **22 Aralık 2026 Salı, 18:00** (3 Aralık güncellemesi: Seneca 16, araya Dune 19, Marcus 22, Aristoteles 25 Aralık).
+- **Uzun video:** **22 Aralık 2026 Salı, 18:00** (3 Aralık son güncelleme: Seneca 19, Marcus 22, Aristoteles 25 Aralık).
 - **Ölçüm:** 48. saat 24 Aralık 18:00, 7. gün 29 Aralık. Tahminler: `tahminler.md` (MA1–MA3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
-- Seneca'nın 48. saat ölçümü (18 Aralık) bu video yayına girmeden alınır.
+- Seneca'nın 48. saat ölçümü (21 Aralık) bu video yayına girmeden alınır.
 
 ## Dosyalar
 | Dosya | Ne için |
