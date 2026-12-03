@@ -15,7 +15,7 @@ Fark üsluptan değil, yazıdan ve yerleşimden geliyor. Gravür, vazo ve ağaç
 - En aykırı kapak Orfeus: doygun mavi-turuncu, karikatür yüz, sarı yazı.
 - Yazı kapakların yarısında solda, yarısında sağda; vurgu rengi her videoda başka.
 
-## Kurallar (yeni kapaklarda zorunlu)
+## Tavsiyeler (3 Aralık: zorunlu değil, kullanıcının kararı; sapma `uretim_plani.md`'ye tek satır)
 1. **Yazı solda ve üstte, figür sağda.** Sağ alt köşe süre rozetine kalır. Yazının kenarı değişmez.
 2. **Yazı:** Bebas Neue, fildişi `#F3EAD7` (açık zeminde lacivert `#101B33`), en fazla 2 satır ve 2–4 kelime. Yalnız tek kelime vurgu renginde olur.
 3. **Tek vurgu rengi:** yazının vurgusu, görüntüdeki tek renkli nesneyle aynı renktir (Mary'nin kırmızısı, Lale'nin lalesi, Çernobil'in çayı). Böyle bir nesne yoksa altın `#E2B04F` kullanılır.
