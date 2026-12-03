@@ -30,12 +30,14 @@ function head34(G, o = {}) {
   for (let i = 0; i < 9; i++) { const u = i / 8, x0 = lerp(-5.4, 4.6, u), y0 = lerp(-8.0, -11.6, Math.sin(u * PI * .5)) - Math.sin(u * PI) * 2.2;
     G.paint(c => { c.moveTo(x0 - 1.6, y0 - 1.6); c.quadraticCurveTo(x0 - .2, y0 - 1.1, x0 + .6, y0 + .3); }, P.hairLine, .2 * k, false); }
   for (let i = 0; i < 2; i++) { const x = lerp(-4.4, -3.0, i); G.paint(c => { c.moveTo(x - .4, -12.0 + i * .3); c.quadraticCurveTo(x - 1.1, -9.6, x - .8, -7.4 + i * .4); }, P.hairLine, .16 * k, false); }
-  // sakal: kısa, düzgün; çene hattını izler, ağzın çevresini açık bırakır
+  // sakal: kısa, düzgün; çene hattını izler, ağzın çevresini açık bırakır (o.young: sakalsız genç; bıyık, alın ve yaş çizgileri yok)
+  if (!o.young) {
   G.paint(sp(H34.beard), P.skin, .5 * k, false);
   G.part(sp(H34.beard), { fill: P.hair, cut: false });
   for (let i = 0; i < 8; i++) { const u = i / 7, a = lerp(PI * .95, PI * .08, u), cx = 1.0, cy = -2.4, x0 = cx + Math.cos(a) * 3.7 * 1.15, y0 = cy + Math.sin(a) * 2.4 + .8 * Math.sin(u * PI);
     G.paint(c => { c.moveTo(x0, y0 - .5); c.quadraticCurveTo(x0 + .25, y0 + .3, x0 - .05, y0 + 1.0); }, P.hairLine, .16 * k, false); } // kır teller sakalın içinde kalır
   G.part(sp(H34.mous), { fill: P.hair, cut: false });
+  }
   // ağız: ince dudak, düz (köşe kalkmaz)
   const mo = (o.talk || 0) * .45;
   ln(c => { c.moveTo(.5, -2.35); c.quadraticCurveTo(2.2, -2.45 - mo * .2, 3.9, -2.45); }, .3);
@@ -55,10 +57,12 @@ function head34(G, o = {}) {
   // kaşlar (hafif çatık: düşünceli), derin göz çukuru, alında iki çizgi, göz altı
   ln(c => { c.moveTo(-1.6, -8.25); c.quadraticCurveTo(.1, -9.05, 1.95, -8.55); }, .34);
   ln(c => { c.moveTo(3.35, -8.6); c.quadraticCurveTo(4.5, -9.0, 5.7, -8.45); }, .3);
+  if (!o.young) {
   ln(c => { c.moveTo(-.6, -10.0); c.quadraticCurveTo(1.8, -10.45, 4.2, -10.05); }, .16);
   ln(c => { c.moveTo(.2, -9.55); c.quadraticCurveTo(1.9, -9.85, 3.6, -9.6); }, .14);
   ln(c => { c.moveTo(-.9, -6.05); c.quadraticCurveTo(.2, -5.75, 1.3, -6.0); }, .14);
   ln(c => { c.moveTo(1.9, -4.6); c.quadraticCurveTo(1.0, -3.9, .5, -3.0); }, .16); // yanak-burun kıvrımı (yaş)
+  }
 }
 // bağımsız çizim nesnesi (motorun G'si yerine): part dolgu + isteğe bağlı dış hat, paint dolgu ya da çizgi
 function painter(ctx) {

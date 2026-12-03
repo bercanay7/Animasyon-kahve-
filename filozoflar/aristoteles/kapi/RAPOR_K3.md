@@ -145,3 +145,35 @@ ffmpeg -i kapak_B_yazili.jpg -vf scale=1280:720:flags=lanczos -q:v 3 kapak_B_yaz
 7. **Y'de çizim süresi ~1,0 sn/kare (mb=4).** Sınırın (1,2) altında ama filmde başka katman eklenirse aşar.
 8. **Motordan istekler:** `head34` kancası, `beardPts`, uzun giyside `noBelt`. Asıl motora (`epiktetos/lib/vazo`, `sokrates/lib/vazo`) taşıma kararı yönetmenin.
 9. `alt_bant.js` ölçümü bu düzenekte çalıştırılmadı. Görüntü içi yazı y < 880 hesapla ve kareden doğrulandı.
+
+## Tur 2 (yönetmenin dört düzeltmesi, 3 Aralık)
+Kareler yeniden üretildi: G1, G2, O1, O2, O3, Y1, Y2, K1, K1b, K2, K3. Y3_azat'ın anı değişti (azat + 0,3). **Y4_cikis** (azat + 1,2) yeni. Kapak dört biçimde yeniden çıkarıldı (yazılı ve yazısız, 1920 ve 1280) ve 168 px'i yeniden üretildi. Orta klip aynı aralıktan yeniden render edildi (`aristoteles_kapi_orta.mp4`, 15,0 sn, 9,97 MB, 0,61 sn/kare/işçi). Önceki tablolarda `K: kuryenin eli … sol alttan çapraz` ve `Y: … kısa iş khitonlu bir figür` tarifleri bu turla değişti.
+
+| # | Düzeltme | Yapılan |
+|---|---|---|
+| 1 | Yürüyüş dizisi "saf" okunuyordu (G1, O2) | **Derinlik:** öğrencilerden biri geride ve yukarıda (zemin çizgisi O'da 44 px, G'de 36 px yukarı; ölçek %92), biri önde (O'da 18 px, G'de 14 px aşağı; %104). Geride olan önce çizilir. **Aralık eşit değil:** O'da 330 / 390 px, G'de 150 / 190 px. **Bakışlar:** Aristoteles öğrencilere geriye döner (O'da iki kez; ikincisi 'öğrencileriyle'den 2,4 sn sonra). Öndeki öğrenci başını hafif kaldırıp ona bakar, geride olan yere bakıp düşünür (baş .34). **Himation tonları** bir ton ayrıştı: Aristoteles `#5E2C18`, öğrenciler `#7A3A1E` ve `#3E2016`. Siluetler değmez: aynı ölçümle en küçük yatay boşluk **40 px** (t = 55,1, durup dönerken). |
+| 2 | Y'de kapıdan çıkan genç Aristoteles'e benziyordu ("ruhun çıkışı") | **Sakalsız genç**, kısa kıvrım kenarlı saç, kısa iş khitonu, elinde ağzı bağlı **torba** (`sackHold`). **Kapı 'hak ettiklerince' sırasında** aralanır (azat − 0,9 → − 0,2). **'azat'ın başında** genç eşikte durur ve başı ¾ geriye, odaya döner. ¾ baş `bas34.js`'te yeni `young` seçeneği: sakal, bıyık, alın ve yaş çizgileri yok. 0,65 sn sonra baş profile, öne döner; eşikten dışarı adım atar, sağa yürür ve kasanın arkasında kaybolur (araclar/hareket). Dışarısı düz gündüz krem `#ECDCBC`; parlak beyaz yok. |
+| 3 | Kâtibin saçı miğfer gibi okunuyordu | `HAIR_KAT`: kısa saç, alt kenarı dalgalı (kıvrımlı), kulağın üstünde biter; kulak görünür. Kapıdan çıkan gençte de aynı saç. |
+| 4 | Kapakta kol çerçevenin alt kenarından yükseliyordu ("yerden çıkan el") | Ön kol ve kolluk **çerçevenin sol kenarından, hafif yukarıdan yatay** girer: sol kenarda y 799–959, alt kenarda koyu piksel 0. El ruloyu aynı biçimde tutar: avuç arkada, dört parmak silindirin önünde. Mühür, yazı ve büst yerinde. Aynı değişiklik K planında da var (K1–K3). |
+
+### Tur 2 simge taraması (düzeltilen her plan tam boyda yeniden bakıldı)
+- **G1, O1, O2, O3:** Üç figür artık aynı yükseklikte değil; aralıklar ve bakışlar farklı. O1'de "hoca geriye dönmüş konuşuyor, biri dinliyor, biri düşünüyor" okunuyor. Temas yok (40 px). Geride olanın ayakları stoanın basamak çizgisine yakın; kör okumada "havada" sorusu sorulmalı.
+- **Y3 / Y4:** Çıkan figür sakalsız ve torbalı. Eşikte geriye bakarken yüzü ¾ ve sakin, düz ağızlı. Aristoteles'e benzemiyor. Dışarısı ev duvarı ve toprak yol, ışık düz. Zincir, halka, pranga yok; torba bilekte değil, elde sarkıyor.
+- **Y kâtip:** saç kenarı kıvrımlı, kulak açık; miğfer okunmuyor.
+- **Kapak / K:** Kol yatay ve soldan; yerden çıkan el, dikey yumruk ve başparmak yukarı yok. 168 px'te "soldan uzatılan belge, kırmızı mühür" okunuyor. Kol kalın düz bir bant gibi; "kurye" kimliği yine seriyi bilene geçer.
+
+### Tur 2 ölçümleri
+- **Kare başına çizim (mb=4):** hepsi ≤ 1,2 sn.
+
+  | Plan | Süre |
+  |---|---|
+  | G | 0,25–0,30 sn |
+  | O | 0,45–0,47 sn |
+  | Y | 0,81–0,97 sn |
+  | K | 0,07–0,12 sn |
+
+- **Kapak:**
+  - Ortalama parlaklık yazılı 156,4, yazısız 167,4.
+  - En parlak %0,5'lik pikseller değişmedi: yaprak, x 815–1346, y 669–762.
+  - Rozet bölgesi değişmedi: ortalama 173, std 9,1, nesne yok.
+  - Büyük harf yüksekliği %19,4.

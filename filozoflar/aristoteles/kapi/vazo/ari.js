@@ -49,10 +49,16 @@ const BEARD_ARI = [[5.95, -3.55], [4.6, -3.75], [2.4, -4.15], [.1, -4.7], [-.6, 
 const LK_ARI = { rf: true, smooth: true, noBand: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#3E322B', hairPts: HAIR_ARI, noCurls: true, noInner: true, garment: 'robe', himation: true, robeCol: '#A85A33', himCol: '#5E2C18', noHemBand: true, noBelt: true };
 // öğrenciler (adsız): genç, sakalsız ya da ince sakallı, düz kısa saç; khiton + himation
 const lkOgr = i => ({ rf: true, smooth: true, noBand: true, noInner: true, beard: i === 1 ? 'short' : null, beardPts: i === 1 ? BEARD_ARI : null, hair: 'nape', hairPts: [HAIR_MOD, HAIR_RF_N, HAIR_MOD][i % 3], noCurls: true, garment: 'robe', himation: true,
-  robeCol: ['#9A5230', '#A85A33', '#B0643A'][i % 3], himCol: ['#6E331B', '#4E2414', '#6A3018'][i % 3], noHemBand: true, noBelt: true, jaw: i !== 1 });
+  robeCol: ['#9A5230', '#B26A40', '#B0643A'][i % 3], himCol: ['#7A3A1E', '#3E2016', '#6A3018'][i % 3], // tur 2: himation tonları ayrışır (Aristoteles #5E2C18)
+  noHemBand: true, noBelt: true, jaw: i !== 1 });
 // kâtip (adsız) ve kapıdan çıkan (adsız): kısa khiton değil, uzun sade khiton; sakalsız
-const LK_KAT = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_ARI, noCurls: true, garment: 'robe', robeCol: '#9A5230', himation: true, himCol: '#7A3A22', noHemBand: true, noBelt: true, jaw: true };
-const LK_AZT = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, hair: 'nape', hairPts: HAIR_RF_N, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true }; // kısa iş khitonu (uzun etek 'kadın elbisesi' okunuyordu)
+// kâtibin saçı (tur 2): kısa, alt kenarı kıvrımlı (dalgalı), kulağın üstünde biter; yuvarlak düz kenarlı 'miğfer' okunmasın
+const HAIR_KAT = [[5.0, -10.2], [5.7, -11.2], [5.1, -12.4], [3.4, -13.8], [.6, -14.5], [-2.7, -14.2], [-5.5, -12.4], [-6.9, -9.6], [-7.1, -6.6], [-6.3, -5.6], [-5.9, -6.7], [-5.1, -5.9], [-4.6, -7.2], [-3.8, -6.9], [-3.2, -8.1], [-2.3, -7.9], [-1.6, -9.3], [-.6, -9.0], [.4, -10.0], [1.5, -9.8], [2.6, -10.5], [3.6, -10.2]];
+const LK_KAT = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_KAT, noCurls: true, garment: 'robe', robeCol: '#9A5230', himation: true, himCol: '#7A3A22', noHemBand: true, noBelt: true, jaw: true };
+const LK_AZT = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_KAT, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true }; // tur 2: sakalsız genç, kısa kıvrım kenarlı saç, kısa iş khitonu (Aristoteles'e benzemesin)
+const PAL_AZT = { skin: '#C9703F', line: '#0E0907', hair: '#2A1C14', hairLine: '#7A5A44', eye: '#4A2412' };
+// elde torba (bilek yerelinde, aşağı sarkar): ağzı bağlı küçük çuval
+const sackHold = G => { G.part(c => spline(c, [[-1.6, 5.4], [1.6, 5.4], [3.6, 8.4], [4.0, 12.6], [2.2, 15.0], [-2.4, 15.0], [-4.0, 12.4], [-3.4, 8.4]], true, .8), { fill: '#B08A5A', cutW: .3 }); G.paint(c => { c.moveTo(-1.8, 6.6); c.quadraticCurveTo(0, 7.4, 1.8, 6.6); }, '#0E0907', .3, false); };
 
 // ---- yürüyüş (araclar/hareket) → motor figürü ----
 // figür uzayı (hareket): ayak y=120, kalça x=40; motor: köken leğen, bacak 23+22. Ölçek o = s·45/46.
@@ -152,13 +158,14 @@ function seal(ctx, x, y, r) {
   ctx.fillStyle = SK.sealD; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .4, Math.sin(a) * r * .4, r * .06, 0, TAU); ctx.fill(); }
   ctx.restore();
 }
-// kuryenin eli: koyu siluet, sol alttan çapraz gelen ön kol; avuç silindirin arkasında, dört parmak önünde yatay şeritler
+// kuryenin eli: koyu siluet, soldan yatay gelen ön kol; avuç silindirin arkasında, dört parmak önünde yatay şeritler
 function courierHand(ctx, k = 1) {
   const c = sheetPt(-5, 30); // silindirin alt yarısı
   ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(KP.tilt); ctx.scale(k, k);
   const D = '#1E1612', E = 'rgba(150,110,85,.5)';
-  ctx.fillStyle = '#2A1F19'; ctx.beginPath(); ctx.moveTo(-430, 420); ctx.lineTo(-250, 150); ctx.lineTo(-170, 205); ctx.lineTo(-330, 470); ctx.closePath(); ctx.fill(); // kolluk (kadraj dışına)
-  ctx.fillStyle = D; ctx.beginPath(); spline(ctx, [[-262, 168], [-150, 40], [-70, 2], [-40, 70], [-120, 120], [-182, 212]], true, .7); ctx.fill(); // ön kol ve bilek
+  // tur 2: kol çerçevenin SOL kenarından, hafif yukarıdan yatay girer (alttan yükselen 'yerden çıkan el' okunmasın)
+  ctx.fillStyle = '#2A1F19'; ctx.beginPath(); ctx.moveTo(-1100, -150); ctx.lineTo(-560, -70); ctx.lineTo(-560, 62); ctx.lineTo(-1100, -10); ctx.closePath(); ctx.fill(); // kolluk (kadraj dışına)
+  ctx.fillStyle = D; ctx.beginPath(); spline(ctx, [[-600, -64], [-300, -32], [-120, -20], [-60, 4], [-50, 70], [-120, 84], [-320, 70], [-600, 56]], true, .6); ctx.fill(); // ön kol ve bilek
   ctx.beginPath(); spline(ctx, [[-96, 6], [-60, -40], [-30, -46], [-30, 74], [-70, 90], [-104, 62]], true, .7); ctx.fill(); // avuç (silindirin solunda/arkasında)
   // dört parmak: silindirin önünden sağa doğru kıvrılır (yatay, hafif aşağı eğik şeritler; uçları silindirin sağ kenarında yuvarlak)
   // parmaklar: silindirin önünde yan yana dört kısa, kalın, yuvarlak uçlu boğum; uçlar silindirin sağ kenarında arkaya döner (pençe gibi uzamaz)
@@ -224,10 +231,11 @@ function sceneG(ctx, t) {
   ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, G_FL - 2); ctx.lineTo(2400, G_FL - 2); ctx.stroke();
   const rs = rng(31); ctx.fillStyle = 'rgba(122,58,34,.2)'; for (let k = 0; k < 70; k++) { ctx.beginPath(); ctx.ellipse(-200 + rs() * 2400, G_FL + 30 + rs() * 320, 4 + rs() * 6, 2 + rs() * 2, 0, 0, TAU); ctx.fill(); }
   // stoanın önünde küçük topluluk: 'Lykeion'da yürümeye başlar (önde yaşlı adam, arkasında iki genç); siluetler değmez
+  // tur 2 (saf okunmasın): derinlik (biri geride ve yukarıda, %92; biri önde), eşit olmayan aralık, bakışlar farklı (Aristoteles geriye, öğrencilere; biri ona bakar, biri yere)
   const s = 2.25, gy = G_FL - 12;
-  [[LK_ARI, 0, 1440], [lkOgr(0), 1, 1290], [lkOgr(1), 2, 1140]].forEach(([lk, i, x0]) => {
-    const yk = yurur({ t0: P.t0 - 1 - i * .37, t1: P.t1 + 1, x0, dir: 1, s, go: t2 => ramp(t2, tL - .2 + i * .12, tL + .5 + i * .12, E.lin) });
-    figure(ctx, walkerFig(yk(t), gy, s, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, hold: i === 1 ? { N: rollHold } : null }));
+  [[lkOgr(1), 2, 1110, -36, .92, { head: .32, neck: .1 }], [LK_ARI, 0, 1450, 0, 1, { headBack: 1, headBackA: .1 }], [lkOgr(0), 1, 1300, 14, 1.04, { head: -.08 }]].forEach(([lk, i, x0, dy, k, pp]) => {
+    const yk = yurur({ t0: P.t0 - 1 - i * .37, t1: P.t1 + 1, x0, dir: 1, s: s * k, go: t2 => ramp(t2, tL - .2 + i * .12, tL + .5 + i * .12, E.lin) });
+    figure(ctx, walkerFig(yk(t), gy + dy, s * k, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, hold: i === 1 ? { N: rollHold } : null, p: pp }));
   });
   return { id: 'G' };
 }
@@ -236,7 +244,8 @@ function sceneG(ctx, t) {
 const O_FL = 975, O_S = 5.5;
 function oPaths() {
   const P = ZAMAN.planId('O'), tPe = Wd('B03', 'Peripatos,'), hz = HAREKET.yuruyus({ tip: 'surun' }).hiz * O_S * 45 / 46;
-  const D = [ { lk: LK_ARI, x: 770, ds: 0, seed: 41, ari: true, dy: 0, k: 1 }, { lk: lkOgr(0), x: 420, ds: .2, seed: 42, dy: 16, k: 1.03 }, { lk: lkOgr(1), x: 110, ds: .4, seed: 43, dy: -12, k: .97 } ]; // derinlik ve boy farkı: sıra/saf okunmasın
+  // tur 2 (saf okunmasın): biri önde ve büyük (y +18, %104), biri geride ve yukarıda (y −44, %92); aralıklar eşit değil (330 / 390 px); bakışlar farklı
+  const D = [ { lk: LK_ARI, x: 790, ds: 0, seed: 41, ari: true, dy: 0, k: 1 }, { lk: lkOgr(0), x: 460, ds: .2, seed: 42, dy: 18, k: 1.04, look: { head: -.07 } }, { lk: lkOgr(1), x: 70, ds: .4, seed: 43, dy: -44, k: .92, look: { head: .34, neck: .12 } } ];
   return D.map((d, i) => {
     // dönüş yolunda öndeki (en soldaki) önce yürür, Aristoteles en son: aralık kapanmaz, siluetler değmez
     const tStop = tPe - .75 + d.ds, tTurn = tPe + .3 + d.ds * .7, tGo = tPe + 1.1 + (.4 - d.ds) * 1.0, tb = P.t0 - 2 - i * .41;
@@ -258,11 +267,11 @@ function sceneO(ctx, t) {
   ctx.fillStyle = '#D6B286'; ctx.fillRect(-400, O_FL - 18, 2800, 600);
   ctx.strokeStyle = 'rgba(122,58,34,.45)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, O_FL - 18); ctx.lineTo(2400, O_FL - 18); ctx.stroke();
   ctx.fillStyle = 'rgba(122,58,34,.15)'; const rs = rng(17); for (let k = 0; k < 50; k++) { ctx.beginPath(); ctx.ellipse(-200 + rs() * 2400, O_FL + 10 + rs() * 200, 5 + rs() * 7, 2 + rs() * 2, 0, 0, TAU); ctx.fill(); }
-  for (const w of O_CACHE.w) {
+  for (const w of O_CACHE.w.slice().sort((a, b) => a.dy - b.dy)) { // geride olan önce çizilir
     const leg2 = t >= w.tTurn, st = leg2 ? w.y2(t) : w.y1(t), dir = leg2 ? -1 : 1;
     // dönüşten hemen önce baş geriye bakar (headBack), sonra gövde döner; Aristoteles 'öğrencileriyle'de de bir an geriye, öğrencilere bakar
     const lookTurn = !leg2 && t > w.tStop + .35;
-    const lookOg = w.ari && t > tOg - .1 && t < tOg + 1.4;
+    const lookOg = w.ari && ((t > tOg - .1 && t < tOg + 1.4) || (t > tOg + 2.4 && t < tOg + 3.8)); // ders: Aristoteles iki kez öğrencilere döner
     const talk = w.ari ? Math.max(0, Math.sin(t * 7.3) * Math.sin(t * 2.1)) * .25 : 0;
     // ders: Aristoteles'in yakın eli konuşurken göğüs altında hafifçe açılıp kapanır (avuç aşağı; kalkık kol yok)
     const teach = w.ari ? (.5 + .5 * Math.sin(t * 1.7)) * clamp(st.go) : 0; // durup dönerken el iner (öndekine uzanmasın)
@@ -270,7 +279,7 @@ function sceneO(ctx, t) {
     const gest = w.ari ? ramp(t, tAn - .3, tAn + .4, E.io2) * (1 - ramp(t, tAn + 1.6, tAn + 2.2, E.io2)) : 0;
     const extra = w.ari ? { shN: .1 + .08 * teach + .2 * gest, elN: .85 + .15 * teach + .35 * gest, handN: 'flat' } : {}; // 'anayasasını'da el göğüs hizasına kalkar (açıklama jesti; işaret parmağı yok, kimseye uzanmaz)
     figure(ctx, walkerFig(st, O_FL - 40 + w.dy, O_S * w.k, dir, { sty: STY_ARI, lk: w.lk, seed: w.seed, idle: .4, hold: w.i === 1 ? { N: rollHold } : null,
-      p: { headBack: lookTurn || lookOg, headBackA: .1, mouthOpen: talk, ...extra } }));
+      p: { ...(lookTurn ? {} : (w.look || {})), headBack: lookTurn || lookOg, headBackA: .1, mouthOpen: talk, ...extra } }));
   }
   return { id: 'O' };
 }
@@ -288,10 +297,14 @@ function door(ctx, open, t, tA, P) {
   ctx.fillStyle = '#ECDCBC'; ctx.fillRect(D.x0, D.y0, w, h);
   ctx.fillStyle = '#CFAA80'; ctx.fillRect(D.x0, D.y0 + h * .2, w, h * .58); ctx.strokeStyle = 'rgba(74,48,32,.4)'; ctx.lineWidth = 1.6; for (let k = 1; k < 5; k++) { ctx.beginPath(); ctx.moveTo(D.x0, D.y0 + h * .2 + k * h * .116); ctx.lineTo(D.x1, D.y0 + h * .2 + k * h * .116); ctx.stroke(); }
   ctx.fillStyle = '#D9B98E'; ctx.fillRect(D.x0, D.y0 + h * .78, w, h * .22);
-  // kapıdan çıkan: 'azat'tan sonra eşikten dışarı adım atar, sağa yürür ve kasanın arkasında kaybolur (araclar/hareket; ayak yerde sabit)
-  if (t > tA - .1) {
-    const s = 4.4, gy = D.y1 - 4, yol = yurur({ t0: tA - .1, t1: P.t1 + 1, x0: D.x0 + 52, dir: 1, s, tip: 'yuru', go: t2 => ramp(t2, tA + .1, tA + .4, E.io2) });
-    figure(ctx, walkerFig(yol(t), gy, s, 1, { sty: STY_ARI, lk: LK_AZT, seed: 61, idle: .3, p: { torso: .06 } }));
+  // kapıdan çıkan (tur 2): sakalsız genç, elinde torba. Kapı 'azat'tan önce aralanır; 'azat'ın başında eşikte durur ve geriye, odaya ¾ bakar;
+  // 0,65 sn sonra başı öne döner, eşikten dışarı adım atar, sağa yürür ve kasanın arkasında kaybolur (araclar/hareket; ayak yerde sabit)
+  if (t > tA - .5) {
+    const s = 4.4, gy = D.y1 - 4, tW = tA + .65, yol = yurur({ t0: tA - .5, t1: P.t1 + 1, x0: D.x0 + 60, dir: 1, s, tip: 'yuru', go: t2 => ramp(t2, tW, tW + .3, E.io2) });
+    const back = t < tW;
+    const f = walkerFig(yol(t), gy, s, 1, { sty: STY_ARI, lk: LK_AZT, seed: 61, idle: .3, hold: { N: sackHold }, p: { torso: .06, shN: -.05, elN: .1 } });
+    if (back) f.head34 = (G, J) => G.at(J.neckT, J.headA, () => { G.g.scale(-1, 1); head34(G, { pal: PAL_AZT, young: true }); });
+    figure(ctx, f);
   }
   ctx.restore();
   // kanat: menteşe solda, içeri açılır (görünen genişlik daralır)
@@ -309,7 +322,7 @@ function sceneY(ctx, t) {
   meander(ctx, -400, 2400, 64, 40, 'rgba(122,58,34,.6)');
   ctx.fillStyle = 'rgba(160,110,70,.2)'; ctx.fillRect(-400, 740, 2800, 500);
   ctx.strokeStyle = 'rgba(122,58,34,.5)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-400, 740); ctx.lineTo(2400, 740); ctx.stroke();
-  door(ctx, ramp(t, tA - .15, tA + .55, E.io2), t, tA, P);
+  door(ctx, ramp(t, tA - .9, tA - .2, E.io2), t, tA, P); // kapı 'hak ettiklerince' sırasında aralanır; 'azat'ta figür eşikte
   // kâtip (sağda, yatağın ayak ucunun arkasında; tabureye oturmuş, sola bakar; dizindeki tablete yazar)
   const sK = 10.5, kx = 1540, fl = 1010, ky = fl - 23 * sK; // yüksek tabure: kucağı ve tableti örtünün üstünde görünür
   const wr = (t - P.t0) * 1.3, wob = Math.sin(t * 10) * 6;
