@@ -8,7 +8,7 @@
 - Her kuralın yanında onu sınayan tahminler (`analiz/tahminler.md`) ve bir kontrol tarihi durur.
 - **İndirme:** bir kuralı sınayan tahminlerden **üst üste ikisi tutmazsa** kural "varsayılan"dan "ilke"ye iner. Başkan `CLAUDE.md`'deki satırı taşır ya da inceltir, burada gerekçesini yazar.
 - **Kanıtsız kural:** kanıt sütunu boş kalan kural, kontrol tarihine kadar sınanabilir bir tahmin kazanmazsa ilkeye iner. Bu kurallar yanlış oldukları için değil, sınanmadıkları için iner.
-- **Genel kontrol günü: 10 Ocak 2027.** Tamponun son videosu (Çernobil) 7. gününü doldurduğu gün. O güne kadar seri ve tamponla sekiz video ölçülmüş olur.
+- **Genel kontrol günü: 10 Ocak 2027.** O güne kadar en az seri ve Frankenstein ölçülmüş olur (tampon videoların tarihi belirsiz).
 
 ## Senaryo kuralları
 

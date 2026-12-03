@@ -30,7 +30,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".
   - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür (tampon aşağıda); 1 Ocak 20:00 beş bölümün derlemesi (kullanıcının önerisi, ek yayın; `filozoflar/DERLEME.md`); ikinci seri en erken 7 Ocak 2027 (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
-  - **Tampon (3 Aralık, tarih verildi):** Stanford 26 Aralık, Lale 30 Aralık, Çernobil 3 Ocak 2027. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır. Bitmiş iş tarihsiz bekletilmez: yayınlanmayan video öğrenme getirmez.
+  - **Tampon (bitmiş, tarihi belirsiz; kullanıcının kararı, 3 Aralık):** Stanford, Lale Çılgınlığı, Çernobil. Seri sonrası yol merkezde kullanıcıyla planlanıyor; tarihler orada verilir. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır.
   - Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**. Kanalın sesidir, değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur, ezberden yazılmaz.
 - **Kredi harcayan üretim** (ElevenLabs, Abracadabrax): yalnız kullanıcı açıkça istediğinde.

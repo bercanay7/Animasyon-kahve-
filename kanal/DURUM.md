@@ -7,17 +7,17 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 - Video teslim edilince dalı `main`'e birleştirilir; satırda dal sütunu `main` olur.
 - Biten ya da yayına giren iş "Arşiv"e iner; tablo kısa kalır.
 
-Son güncelleme: 3 Aralık 2026 (tampona tarih; IMKANSIZ, KURAL_DENETIMI, kapak hunisi).
+Son güncelleme: 3 Aralık 2026 (tampon yeniden tarihsiz; IMKANSIZ, KURAL_DENETIMI, kapak hunisi).
 
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
 |---|---|---|---|---|
 | Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat alındı (`analiz/2026-11-30-dorian-48saat.md`): 3,9 B gösterim ama TO %1,5, 0:30 %53; D3 tuttu (somut kuyruk dümdüz). kapak testi A %40 / B %59 (sürüyor). 7. gün 5 Aralık |
 | Gılgamış | `gilgamis/` | main | teslim | yayın 2 Aralık 18:00; 48. saat 4 Aralık |
-| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **yayın 30 Aralık 2026 çarşamba 18:00** (3 Aralık, tampona tarih); 48. saat 1 Ocak, 7. gün 6 Ocak; hatırlatıcılar yeniden açıldı |
+| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **tampon: tarihi belirsiz** (kullanıcı, 3 Aralık: seri sonrası yol merkezde planlanacak); hatırlatıcılar kapalı, tarih verilince dosyalardaki tarih düzeltilip açılır |
 | Frankenstein | `frankenstein/` | main | teslim | yayın 6 Aralık 18:00 (kullanıcı, 27 Kasım; şerit denemesi); 48. saat 8 Aralık |
-| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | **yayın 3 Ocak 2027 pazar 18:00** (3 Aralık, tampona tarih; ertelenen video olduğu için sıranın sonunda); 48. saat 5 Ocak, 7. gün 10 Ocak; hatırlatıcılar yeniden açıldı |
-| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | **yayın 26 Aralık 2026 cumartesi 18:00** (3 Aralık, tampona tarih); 48. saat 28 Aralık, 7. gün 2 Ocak; hatırlatıcılar yeniden açıldı. 26 Aralık'ta Aristoteles'in bitiş ekranı → Stanford |
+| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | **tampon: tarihi belirsiz** (kullanıcı, 3 Aralık: seri sonrası yol merkezde planlanacak); hatırlatıcılar kapalı |
+| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | **tampon: tarihi belirsiz** (kullanıcı, 3 Aralık: seri sonrası yol merkezde planlanacak); hatırlatıcılar kapalı. Aristoteles'in bitiş ekranı, bir sonraki video belli olunca bağlanır |
 | Şart Shorts'ları | `shorts-sart/` | main (26 Kasım birleşti) | teslim; günlük takvim 26 Kasım – 4 Aralık, 20:00 | takvim ve ölçüm: `shorts-sart/yayin.md` |
 | Topluluk gönderileri | `topluluk/` | main (26 Kasım birleşti) | hazır | 26 Kasım Dorian, 30 Kasım Gılgamış, 4 Aralık Frankenstein (28 Kasım yazıldı, `frankenstein.jpg`), 8 Aralık Lale (tarih düzeltildi); Çernobil ve Stanford gönderileri yok; `topluluk/gonderiler.md` |
 | Kanal kimliği (logo, avatar, kapak) | `kanal/logo/` | main | bitti (`KIMLIK.md`); 1440p yükleme deneyi yapılmayacak (kullanıcı kararı) | Studio'ya yükleme kullanıcıda |
