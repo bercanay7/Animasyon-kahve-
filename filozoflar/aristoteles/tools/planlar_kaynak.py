@@ -55,7 +55,7 @@ P = [
  ('B04', 'LYKEION', 'ayrıntı', "Masada rulolar, her birinde bir şehir adı (Yunanca); el bir ruloyu yığına ekler",
   [('B04@yüz', "rulolar çoğalır"), ('B04@anayasasını', "yığın masayı doldurur")], CUT, "", ""),
  ('B05', 'ROMA', 'orta', "Zaman sıçraması: aynı stoada Roma giysili bir imparator (Marcus) ve dört kürsü",
-  [('B05@markus', "imparator bir keseyi kürsüye koyar"), ('B05@okul', "kamera dört kürsüden birine (Peripatos) yaklaşır")], FADE(.5), "", "Kürsüye kalkan avuç açık kollar yok (toplu selam)"),
+  [('B05@markus', "imparator bir keseyi kürsüye koyar"), ('B05@okul#1', "kamera dört kürsüden birine (Peripatos) yaklaşır")], FADE(.5), "", "Kürsüye kalkan avuç açık kollar yok (toplu selam)"),
  ('B06', 'ATINA', 'geniş', "Pnyx'te toplanan halk, kalkanlar dağıtılır (savaş hazırlığı)",
   [('B06@savaşa', "kalkanlar kalkar")], FADE(.5), "", "Kalkık kol selam okunmasın; şiddet yok"),
  ('B07', 'SARAY', 'orta', "Hatıra: Makedon sarayında bir hekim (baba) kralın başında",

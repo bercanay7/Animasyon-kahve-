@@ -26,7 +26,7 @@
 | P008 | 0:43.9 | SAHİP-1 | LYKEION | geniş | Lykeion stoası, uzakta Akropolis (kapı G1) | B02@likeyon: üç figür yürümeye başlar |  |
 | P009 | 0:49.1 | SAHİP-1 | LYKEION | orta | Yürüyerek ders (kapı O; derinlikli, geride olan basamakta) | B03@öğrencileriyle: Aristoteles başını öğrencilere çevirir; B03@Peripatos: durur ve geri döner (ἀνακάμπτοντα) | Saf okunmasın: eşit olmayan aralık |
 | P010 | 0:58.0 | SAHİP-1 | LYKEION | ayrıntı | Masada rulolar, her birinde bir şehir adı (Yunanca); el bir ruloyu yığına ekler | B04@yüz: rulolar çoğalır; B04@anayasasını: yığın masayı doldurur |  |
-| P011 | 1:02.1 | SAHİP-1 | ROMA | orta | Zaman sıçraması: aynı stoada Roma giysili bir imparator (Marcus) ve dört kürsü | B05@markus: imparator bir keseyi kürsüye koyar; B05@okul: kamera dört kürsüden birine (Peripatos) yaklaşır | Kürsüye kalkan avuç açık kollar yok (toplu selam) |
+| P011 | 1:02.1 | SAHİP-1 | ROMA | orta | Zaman sıçraması: aynı stoada Roma giysili bir imparator (Marcus) ve dört kürsü | B05@markus: imparator bir keseyi kürsüye koyar; B05@okul#1: kamera dört kürsüden birine (Peripatos) yaklaşır | Kürsüye kalkan avuç açık kollar yok (toplu selam) |
 | P012 | 1:11.9 | SAHİP-1 | ATINA | geniş | Pnyx'te toplanan halk, kalkanlar dağıtılır (savaş hazırlığı) | B06@savaşa: kalkanlar kalkar | Kalkık kol selam okunmasın; şiddet yok |
 | P013 | 1:17.5 | SAHİP-1 | SARAY | orta | Hatıra: Makedon sarayında bir hekim (baba) kralın başında | B07@hekimiydi: hekim bir şişe uzatır |  |
 | P014 | 1:23.3 | SAHİP-1 | ATINA | yakın | Rahip (uzun asa, örtülü baş) mahkeme önünde bir tablete suçlamayı kazır | B08@suçluyor: kalem son çizgiyi çeker | Rahip tanrı ya da dinî simge değil; asa düz |
@@ -76,6 +76,7 @@
 - P004: en uzun boşluk 5.3 sn (plan 8.6 sn)
 - P007: en uzun boşluk 5.4 sn (plan 6.8 sn)
 - P009: en uzun boşluk 5.2 sn (plan 8.8 sn)
+- P011: en uzun boşluk 5.7 sn (plan 9.8 sn)
 - P018: en uzun boşluk 6.5 sn (plan 8.2 sn)
 - P024: en uzun boşluk 6.7 sn (plan 8.0 sn)
 - P027: en uzun boşluk 6.1 sn (plan 11.0 sn)
