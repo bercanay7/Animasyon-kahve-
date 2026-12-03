@@ -1,0 +1,29 @@
+# Lukianos (MS 2. yüzyıl), "Cahil Kitap Meraklısına" (Adversus Indoctum, Πρὸς τὸν ἀπαίδευτον) 13 ve "Demonaks'ın Hayatı" 55.
+# Ana metin: A. M. Harmon, Lucian III, Loeb 1921 (ABD'de kamu malı), archive.org/details/lucianhar03luciuoft (1947/1960 tıpkı basımı taraması), OCR elle düzeltildi.
+# Karşılaştırma: H. W. ve F. G. Fowler, The Works of Lucian of Samosata III, Oxford 1905 (kamu malı), archive.org/details/worksoflucianofs03luciuoft. İndirme 2 Aralık 2026.
+
+## Adversus Indoctum 13 (Harmon 1921, "The Ignorant Book-Collector")
+006  But why do I talk to you of Orpheus and Neanthus, when even in our own time there was and still is,
+007  I think, a man who paid three thousand drachmas for the earthenware lamp of Epictetus the Stoic? He
+008  thought, I suppose, that if he should read by that lamp at night, he would forthwith acquire the
+009  wisdom of Epictetus in his dreams and would be just like that marvellous old man.
+010  [Yunanca anahtar, Harmon'un karşı sayfasından; Yunanca OCR bozuk, harf eşlemesiyle okundu, sayfa
+011  görüntüsüyle denetlenmedi] τὸν Ἐπικτήτου λύχνον τοῦ Στωικοῦ κεραμεοῦν ὄντα τρισχιλίων δραχμῶν
+012  ἐπρίατο ... ὅμοιος ἔσεσθαι τῷ θαυμαστῷ ἐκείνῳ γέροντι. [κεραμεοῦς = topraktan/pişmiş kil; τρισχίλιοι
+013  δραχμαί = 3.000 drahmi; ἐπρίατο = satın aldı.]
+
+## Aynı yer (Fowler 1905, "Remarks Addressed to an Illiterate Book-Fancier")
+016  We have instances in our own days: I believe the man is still alive who paid £120 for the
+017  earthenware lamp of Epictetus the Stoic. I suppose he thought he had only to read by the light of
+018  that lamp, and the wisdom of Epictetus would be communicated to him in his dreams, and he himself
+019  assume the likeness of that venerable sage.
+020  [Not] Fowler rakamı 1905 sterlinine çevirmiş (£120); özgün metin 3.000 drahmi. Aynı yerde 14'te
+021  Kinik Proteus'un (Peregrinos) asasının bir talente satıldığı anlatılır (Harmon "a talent", Fowler
+022  "£250").
+
+## Demonaks'ın Hayatı 55 (Fowler 1905) — Epiktetos evlilik öğütler
+025  Epictetus once urged him, with a touch of reproof, to take a wife and raise a family — for it
+026  beseemed a philosopher to leave some one to represent him after the flesh. But he received the home
+027  thrust: 'Very well, Epictetus; give me one of your daughters.'
+028  [Not] Demonaks'ın iğnesi Epiktetos'un evli olmadığını, çocuğu olmadığını ima eder (Oldfather 1925
+029  girişi de böyle okur).

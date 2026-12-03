@@ -143,6 +143,15 @@ Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Sokrates hiç kitap yazmamış; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazmış."
 
+## Epiktetos (Filozofların bedeli 2; yayın 13 Aralık 2026 pazar 18:00; 48. saat 15 Aralık, 7. gün 20 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+| # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
+|---|---|---|---|---|
+| EP1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61; Sokrates SK1 %63) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | Kanca bir olayla açılıyor (bacak, "kıracaksın"), iki kapağın vaadi ilk ~15 sn'de (A 0:00–0:05, B ~0:12), köprü yok, kimlik cümlesi tek (Pamukkale). Hikâye B01'de, ~0:30'da | Tanıdık kapı küçük (13 B): kancanın gücü düşük talebi taşımıyor; seri izleyicisi (bitiş ekranı) ayrıca okunur |
+| EP2 | Kapak testinde **A "ACIYA GÜLÜMSEDİ"**, B "BELKİ HİÇ OLMADI"yı izlenme süresi payında **≥ %55** ile geçer | YouTube "Test ve karşılaştır" | Eylem söyleyen yazı (Narkissos, Dorian; Sokrates SK3 sürüyor). B şüphe söyleyen yazı, yırtık yüzey biçimi ilk kez | B kazanırsa: "bildiğin hikâye yanlış olabilir" vaadi eylem yazısını geçebiliyor; şüphe kapakları seri boyunca denenir |
+| EP3 | Eğrinin en düz bölgesi ya da "Önemli an" **"Peki bacak?" bölümünde** (G01–G15), ikinci yarının ortalamasından ≥ 3 puan yukarıda | Studio "Önemli anlar" ve eğri | Başlığın sorusu orada cevaplanıyor (olgu cümlesi G09 ve Epiktetos'un kendi cümlesi G12) | İzleyici cevabı başta bekliyor ya da kaynak karşılaştırması soyut kalıyor; sonraki bölümde cevap sahneyle (görüntüyle) verilir |
+
+Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Herkesin anlattığı 'kıracaksın' hikâyesini Epiktetos'un kendisi hiç anlatmamış; ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri."
+
 ## Seneca (Filozofların bedeli 3; yayın 16 Aralık 2026 çarşamba 18:00 (3 Aralık: seri üç günde bir; önce 18 Aralık); 48. saat 18 Aralık, 7. gün 23 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
@@ -151,6 +160,15 @@ Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: 
 | SE3 | Eğrinin ikinci yarısında en düz bölge ya da "Önemli an" **son gece (F01–F19)**; ikinci yarının ortalamasından ≥ 3 puan yukarıda. Ölümden (F18) sonraki ~60 sn'de (G, H) düşüş ≥ 5 puan | Studio "Önemli anlar" ve eğri | Bedel anı Tacitus'un ayrıntısıyla (dram ölçüsü); ölümden sonra söylenti, kayıp metin ve raf: hikâye bitince izleyici gider kuralı | Düşüş 5 puandan küçükse raf sahnesi (H04–H06) hikâyenin parçası gibi okunuyor: kanalın "iksir" sahneleri için örnek |
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Seneca öldüğü gece yazıcılarına uzun uzun yazdırmış; Tacitus 'zaten herkes okuyabiliyor' diye aktarmamış. Bugün o metin yok."
+
+## Marcus Aurelius (Filozofların bedeli 4; yayın 19 Aralık 2026 cumartesi 18:00; 48. saat 21 Aralık, 7. gün 26 Aralık; 2 Aralık yazıldı, seslendirmeden önce)
+| # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
+|---|---|---|---|---|
+| MA1 | 0:30'da kalan izleyici **≥ %62** (kanal medyanı %61) | Studio elde tutma, `araclar/analiz/elde_tutma.py` | İki kapağın vaadi ilk ~15 sn'de (A 0:00 defter, B ~0:12 okunmadan yok edilen mektuplar), kimlik tek cümle, köprü yok; kanca bir ayna kuruyor (okunan defter / okunmayan mektuplar) | Kanca olay değil fikir gibi okunuyor: "defter" vaadi sahne olmadan tutmuyor; sonraki bölümde kanca tek olayla açılır |
+| MA2 | Kapak testinde **B "ADLARINI BİLMEK İSTEMEDİ"**, A "KENDİNE YAZDI"yı izlenme süresi payında **≥ %55** ile geçer | YouTube "Test ve karşılaştır" | B bir eylem ve reddedilen bilgi (çelişki); A kitabı bilen rafın diline yakın ("Kendime Düşünceler"), ayrışması zayıf olabilir | A kazanırsa: tanıdık kitap adı çelişkiden güçlü; "Kendime Düşünceler" kapısı kapakta da taşınır |
+| MA3 | Eğrinin en düz bölgesi ya da "Önemli an" **"Okunmayan mektuplar" bölümünde** (E01–E11), ikinci yarının ortalamasından ≥ 3 puan yukarıda | Studio "Önemli anlar" ve eğri | Kapak B'nin ve D2 merakının cevabı orada (ödülün alınması, okunmadan yok edilen mektuplar, iki anlatı) | Doruk sahne değil anlatı olarak geçiyor; bedel anı görüntüde daha güçlü kurulmalı |
+
+Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Marcus Aurelius kendisine ihanet edenlerin mektuplarını okumadan yok ettirmiş, adlarını öğrenip nefret etmek zorunda kalmamak için. Biz ise onun kimseye yazmadığı defterini yüzyıllardır okuyoruz (DOGRULAMA 16: "1.800 yıl" abartı)."
 
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)

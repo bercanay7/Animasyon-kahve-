@@ -1,0 +1,48 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:02.32  A01   BACAK/gergin                       Mi3 Sib3
+00:11.28  A03   BACAK/kopar                        Sib3
+00:13.92  A03   BACAK/sakin                        Mi4
+00:34.19  A06   BACAK/anı                          Mi3 Fa3
+00:36.13  A06   SARAY/ilk renk                     Si4
+00:43.05  B01   SARAY/tören (çift aulos)           Do5 Fa4 La4 Do5
+00:47.50  B01   EPAPHRODİTOS/çık (çift aulos)      Fa4 La4 Si4 Do5
+01:13.79  B06   SARAY/tören (alay) (çift aulos)    Fa4 La4 Do5
+01:25.15  B08   SARAY/sahte ağıt                   La4 Sol4 Fa4
+01:46.44  B11   BACAK/anı                          Mi3 Fa3
+02:00.22  C02   EPAPHRODİTOS/çık (çift aulos)      Fa4 La4 Si4 Do5
+02:09.34  C03   SENECA                             La4 La4 Sol4
+02:34.07  C06   EPAPHRODİTOS/takılır               Fa4 La4 Si4
+02:35.51  C07   SARAY/halka söner                  Si4
+03:02.81  C10   AYIRMAK                            Mi4 Fa4
+03:09.58  D01   EPAPHRODİTOS/çık (çift aulos)      Fa4 La4 Si4 Do5
+03:12.40  D02   SARAY/ışıklar söner                Do5 La4 Fa4
+03:26.27  D03   EPAPHRODİTOS/iki                   Fa3 La3
+03:50.01  E02   SARAY/Domitianus (çift aulos)      Fa3 Do4 Si3
+04:11.04  E05   TEPKİ/gülerek (lir)                Mi4 Sol4 La4 Si4
+04:23.62  E07   EPAPHRODİTOS/düş (çift aulos)      Do5 Si4 La4 Fa4
+04:31.79  E08   KESİŞME/iner (aulos)               Do5 Si4 La4 Fa4 Do4 Si3
+04:34.67  E08   KESİŞME/çıkar (lir)                Mi3 Si3 Mi4 Sol4 Si4
+04:44.20  F02   AKSAK (lir, 7/8)                   La3 Mi4 Do4
+05:07.19  F05   AYIRMAK                            Mi4 Fa4
+05:13.47  F06   AYIRMAK                            Mi4 Fa4
+05:25.64  F07   KANDİL (lir)                       La3 Do4 Mi4 Re4
+05:39.91  F09   AYIRMAK                            Mi4 Fa4
+05:46.22  F10   KANDİL (lir)                       La3 Do4 Mi4 Re4
+06:00.09  F12   MÜZİK YAP (lir)                    Mi4 La4 Sol4 Fa4 Mi4
+06:02.41  G01   BACAK/anı                          Mi3 Fa#3
+06:22.50  G04   SARAY/adsız efendi                 Si4
+06:31.93  G05   AKSAK/topal (lir)                  Mi3 Si3 Sol3
+06:44.31  G07   BACAK/anı                          Mi3 Fa3
+06:59.74  G09   EPAPHRODİTOS/soluk                 Fa4
+07:12.32  G11   MÜZİK YAP/2 (lir)                  Mi4 La4
+07:17.25  G11   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
+07:20.33  G12   BACAK/yakınan                      Mi3 Sol3
+07:23.64  G12   BACAK/gevşek                       Mi3
+07:31.07  G13   AYIRMAK                            Mi4 Fa4
+07:45.17  G15   BACAK/çözülüş                      Mi3 Si3 Mi4
+07:54.59  H01   KANDİL (lir)                       La3 Do4 Mi4 Re4
+08:15.39  H04   SARAY/zalim                        Si4
+08:43.49  H07   KANDİL (lir)                       La3 Do4 Mi4 Re4
+08:46.26  H08   SENECA                             La4 La4 Sol4
+08:51.38  H08   KANDİL/son (lir)                   La3 Do4 Mi4 Re4 Mi4
+08:58.38  H08   BACAK/çözülüş (kuyruk)             Mi3 Si3 Mi4

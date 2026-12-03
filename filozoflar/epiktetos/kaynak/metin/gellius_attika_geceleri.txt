@@ -1,0 +1,39 @@
+# Aulus Gellius, Attika Geceleri (Noctes Atticae) II.18 ve XV.11. Çeviri: John C. Rolfe, Loeb Classical Library, c. I ve III, 1927 (ABD'de kamu malı, 2023'ten beri).
+# II.18: LacusCurtius, penelope.uchicago.edu/Thayer/E/Roman/Texts/Gellius/2*.html (İngilizce) ve /L/.../2*.html (Latince). XV.11: LacusCurtius'ta yalnız Latince var (/L/.../15*.html); İngilizcesi archive.org/details/atticnightsofaul0003unse (Rolfe c. III, 1927) OCR'den elle düzeltildi.
+# Epigram için Macrobius ve Palatina Antolojisi: bu klasörde epigram_kole_epiktetos.txt. İndirme 2 Aralık 2026.
+
+## II.18.1 ve 6–10 (Rolfe, İngilizce)
+006  That Phaedo the Socratic was a slave; and that several others also were of that condition.
+007  [1] Phaedo of Elis belonged to that famous Socratic band and was on terms of close intimacy with
+008  Socrates and Plato. [...] [6] There were not a few other slaves too afterwards who became famous
+009  philosophers, [7] among them that Menippus [...] [9] Diogenes the Cynic also served as a slave, but
+010  he was a freeborn man, who was sold into slavery. [...]
+011  [10, son cümle] But as to the well-known philosopher Epictetus, the fact that he too was a slave is
+012  too fresh in our memory to need to be committed to writing, as if it had been forgotten.
+
+## II.18.10 (Latince)
+015  De Epicteto autem philosopho nobili, quod is quoque servus fuit, recentior est memoria, quam ut
+016  scribi quasi oblitteratum debuerit.
+
+## Not (II.18)
+019  Rolfe'nin metninde II.18 bu cümleyle biter; "Köle Epiktetos'tum, bedenim sakat..." epigramı
+020  Gellius'ta yoktur. Epigram Macrobius, Saturnalia I.11.45'te geçer: Macrobius Gellius'un bu bölümünü
+021  neredeyse kelimesi kelimesine aktarır, sonra epigramı ekler. Epigramı "Gellius aktarır" diye vermek
+022  yanlış olur (Rolfe metninde ve Latince metinde yok).
+
+## XV.11.3–5 (Rolfe c. III; İngilizce)
+025  [3] And it was not only in those times, which were somewhat rude and not yet refined by Greek
+026  training, that philosophers were driven from the city of Rome, [4] but even in the reign of Domitian
+027  by a decree of the senate they were driven from the city and forbidden Italy. [5] And it was at that
+028  time that the philosopher Epictetus also withdrew from Rome to Nicopolis because of that senatorial
+029  decree.
+
+## XV.11.3–5 (Latince)
+032  3 Neque illis solum temporibus nimis rudibus necdum Graeca disciplina expolitis philosophi ex urbe
+033  Roma pulsi sunt, 4 verum etiam Domitiano imperante senatusconsulto eiecti atque urbe et Italia
+034  interdicti sunt. 5 Qua tempestate Epictetus quoque philosophus propter id senatusconsultum Nicopolim
+035  Roma decessit.
+
+## Not (XV.11)
+038  Gellius yıl vermez; kovmayı bir senato kararına (senatusconsultum) bağlar. Yıl için
+039  roma_tarihcileri_epaphroditos.txt (Domitianus 10.3, Dio 67.13) ve DOGRULAMA_taslak.md'ye bakın.

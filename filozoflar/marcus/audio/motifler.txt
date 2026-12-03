@@ -1,0 +1,42 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:00.00  A01   KANDİL (ped)                       Re4 La4
+00:04.41  A01   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+00:07.01  A02   DEFTER/bas                         Re4 Fa4 Mi4
+00:08.77  A02   DEFTER/son                         Do4 Re4
+00:16.25  A03   MÜHÜR                              La2 Mi3 Re4
+00:21.16  A05   KANDİL (ped)                       Re4 La4
+00:33.73  A06   SORU (beşli + Mi5)                 Re3 La3 Mi5
+00:56.48  B04   KANDİL (ped)                       Re4 La4
+00:57.45  B04   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+01:51.82  C06   KANDİL (ped)                       Re4 La4
+02:06.17  C08   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+02:26.40  C12   KANDİL (ped)                       Re4 La4
+02:39.72  C15   KANDİL (ped)                       Re4 La4
+02:43.49  C15   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+02:43.94  C15   DEFTER/bas                         Re3 Fa3 Mi3
+02:53.71  C16   GÜNEŞ/tohum                        La3 Re4
+03:38.25  D07   ÖDÜL/açık                          Fa4 Re5 Do5
+03:56.90  E04   ÖDÜL/kesik                         Fa4 Re5
+03:59.48  E04   KANDİL (ped)                       Re4 La4
+04:08.01  E05   MÜHÜR                              La2 Mi3 Re4
+04:28.92  E08   MÜHÜR                              La2 Mi3 Re4
+04:35.27  E09   MÜHÜR                              La2 Mi3 Re4
+04:42.47  E10   KANDİL (ped)                       Re4 La4
+05:00.12  E13   KANDİL (ped)                       Re4 La4
+05:04.33  E13   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
+05:42.81  F05   GÜNEŞ/tohum                        La3 Re4
+05:44.33  F06   KANDİL (ped)                       Re4 La4
+05:53.69  F08   GÜNEŞ/tam                          La3 Re4 Mi4 La4
+06:01.05  F10   DEFTER/bas                         Re4 Fa4 Mi4
+06:18.49  F11   ALTIN (parlak)                     La5 Mi6
+06:21.02  F11   PAS (detune, mat)                  La5 Mi6
+06:23.90  G01   DEFTER/soru                        Re4 Fa4
+06:35.47  G04   KANDİL (ped)                       Re4 La4
+07:01.84  G08   KANDİL (ped)                       Re4 La4
+07:05.55  G08   DEFTER/yarim                       Re4 Fa4 Mi4 Do4
+07:12.90  G09   DEFTER/dağılır                     Re5 Fa5 Mi5 Do5 Re4
+07:15.92  G10   MÜHÜR                              La2 Mi3 Re4
+07:17.82  G10   DEFTER/bas                         Re4 Fa4 Mi4
+07:27.57  G12   DEFTER/bas                         Re4 Fa4 Mi4
+07:27.92  G12   KANDİL (ped)                       Re4 La4
+07:44.34  G12   DEFTER/bas                         Re4 Fa4 Mi4
