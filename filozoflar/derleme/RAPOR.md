@@ -131,3 +131,50 @@ Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + is
 
 ### Kararlar
 - Teslim kopyası boyutu: 43 dakika ≤ 400 MiB (SendUserFile sınırı) ≈ 1,2 Mbps. K4'te iki seçenek ölçülecek: H.264 iki geçiş (Lale yolu) ve H.265 iki geçiş (YouTube kabul ediyor; aynı bit hızında belirgin daha iyi). Merkezin itirazı yoksa YouTube kopyası H.265 olur; `uretim_plani.md`'ye sapma olarak yazılır.
+
+---
+
+## K3 Tam render (3 Aralık)
+
+### Süre ve parçalar
+- Beş bölüm kendi hattından, yalnız gereken saniyelerle render edildi (sessiz, 4 işçi): Sokrates 59,9 dk, Epiktetos ~58 dk, Seneca ~45 dk, Marcus ~32 dk, Aristoteles ~26 dk (ilk ikisi ses kurulumu ve deneme kodlamasıyla çekirdek paylaştı). Parça önbellekleri silindi.
+- **Tam süre 43:00,7** (77.422 kare): bölümler 725,0 + 5,2 (Sokrates) + 524,9 + 489,1 + 447,7 + 374,8 sn, dört ara levha 14 sn. Seri levhası Sokrates'in içinde (ek süre yok).
+- Ara kopya `is/ara_master.mp4` (x264 ultrafast CRF 14, 6,5 GB, 9,8 dk): bütün teslim kopyaları buradan. Birleştirme hızı 132 kare/sn (girişte `-ss` aramasıyla).
+- **Son kesim düzeltmesi:** Seneca ve Marcus'un köprü cümlelerinin planları (P073, P076: bitiş ekranı kareleri) sorudan 0,4 sn sonra başlıyordu; ilk kesim bu planlardan 1,2 sn gösteriyordu. Kesim plan sınırına alındı (Seneca 489,13, Marcus 447,67); müzik nefesi levhanın altında.
+
+### Ses
+| Aralık | Entegre | Gerçek tepe |
+|---|---|---|
+| Bütün derleme (`derleme_ses.wav`) | **−14,0 LUFS** | **−1,5 dBTP** |
+| 1 Sokrates | −14,1 | −1,5 |
+| 2 Epiktetos | −13,9 | −1,5 |
+| 3 Seneca | −13,9 | −1,5 |
+| 4 Marcus | −13,9 | −1,5 |
+| 5 Aristoteles | −14,2 | −1,5 |
+- Bölümler arasında düzey farkı 0,3 LU: birleşimde ayrıca eşitleme gerekmedi. Teslim dosyası AAC sonrası K4'te yeniden ölçülür.
+- −60 dB altında kalan 5 saniye: üçü Sokrates'in kendi bilinçli sessizliği (9:04–9:16, ölümden sonra), ikisi levha sonları (~1 sn, yeni bölüm kancasından önce).
+
+### Altyazı
+- `filozoflarin-hayati.tr.srt`: 698 satır. Çıkanlar (10): Sokrates F18; Epiktetos H08 (2 satır); Seneca H08'in üç satırı; Marcus G12 (2); Aristoteles G05 (2). Seneca H08'in ilk satırı ("Seneca bir zorbanın yanında duran filozoftu") kesimin dışında kaldığı için o da çıktı (orta noktası kesimden sonra).
+- Damgadan sonraki ilk satırlar denetlendi: 0:00 "Sokrates'in eline zehir…", 12:10 "Bir adam, kölesinin bacağını tutmuş,", 20:58 "Roma, MS 49.", 29:11 "Tuna kıyısında bir çadır.", 36:42 "Aristoteles hayatının sonunda".
+
+### Simge ve kelime taraması (levhalar ve kapaklar; bölümlerin görüntüsü kendi K4'lerinde tarandı, yeni çizim yok)
+- **Levhalar 2–5:** krem zemin, lacivert ad, pişmiş toprak çizgi ve sayı, italik soru. Şekil yok; tek öğe yatay çizgi (haç ya da işaret okunmuyor). "Bacağını efendisi mi kırdı?" sorusu bölümün başlığıyla aynı soru, hüküm değil.
+- **Levha 1 (seri, saydam):** Sokrates'in çarşı planının üstünde, sütun kirişi hizasında; figürlerin başlarına binmiyor, alt bant (y > 880) boş.
+- **Kapak A:** kâse mat pişmiş toprak kylix, iç yüzü koyu ve görünür; parlama ya da hale yok. Uzatan kol pişmiş toprak teni ve koyu yen (siyah çıplak uzuv değil; kölelik bağlamı da yok). Sokrates'in ağzı düz; avuç açık, aşağıda (selam değil).
+- **Kapak B (merkezin durdurucu notu, 168×94 ve 120×68'de bakıldı):** kâse geniş ve sığ, iki yatay kulplu, ayak kısa: küçük boyda **tas ya da kâse** okunuyor, kadeh ya da kutsal kâse değil (kadehin dar gövdesi ve uzun sapı yok; parlak altın yok, renk mat turuncu). Kenarda Sokrates'in yüzü ve sakalı kırpıldı; sol altta kalan başparmak parçası ikinci kırpımla çıktı. Yalnız kâse ve onu uzatan el.
+- **Kelimeler:** "KALDI / KAÇTI" (argo ya da çift anlam yok), "ZEHİRDİ" (kaynaktaki olay; içme anı, yöntem ya da özendirme yok). Başlıkta ve kapakta dinî terim yok.
+
+### Kapak test seti (`kapak/test_*.jpg`; çıktı depoda değil: rakip akış)
+| | A | B | Rakip medyan ("filozofların hayatı", 8 kapak) |
+|---|---|---|---|
+| Parlaklık | 34 | 32 | 33–34 |
+| Kontrast | 17 | 10 | 23 |
+| Doygunluk | %40 | %45 | %26–31 |
+| Baskın ton | mavi (rakiplerde 0) | mavi (0) | kırmızı/turuncu (David, yağlıboya, büst) |
+| En yakın rakibe renk uzaklığı | 34 | 35 | eşik 30 |
+| Odak (`odak.py`) | 3 tepe: kâse kulpu → kâse → "KALDI." | 2 tepe: kâse | |
+- İlk taslaklar koyuydu (parlaklık 18–19); gölgeler laciverte kaldırıldı (Sokrates kapağının yolu).
+- **Bilinen sınır:** B'nin kontrastı düşük (düz lacivert zemin + tek nesne). Küçük boyda yine de tek odak ve yazı okunuyor; test bunu ölçecek (DR3).
+- Süre rozeti bölgesi: A'da Sokrates'in gövdesinin ucu (%1,8), B'de boş.
+- Sapma (`uretim_plani.md`): B'de nesne sağda değil sol-ortada, uzatan el sağdan giriyor (kâsenin yanında yazıya yer kalmıyordu; yazı tek satır, üstte).
