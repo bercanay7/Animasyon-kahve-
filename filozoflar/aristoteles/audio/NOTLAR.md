@@ -102,7 +102,7 @@ Bölüm ortalamaları müzik izinin RMS'idir (dBFS). Bunlar konuşma altındaki 
   - "ekranda" 367,18 sn'de, bitiş ekranı sınırı (DUR − 20 = 366,19) içinde.
 
 ## Bilerek sessizlikler (`score.py` → `sessizlikler()`; altında -58 dB oda tonu)
-1. **D04 "beklemedi" → D05:** nabız kesilir, ~204,1–204,3 sn tam sessizlik. D05 bu boşluktan girer. 1 sn'den kısa.
+1. **D04 "beklemedi" → D05:** nabız kesilir. ~204,0 sn'de düşer, ~204,2–204,4 sn tam sessizlik, 204,65 sn'de tam döner. D05 (204,70) bu boşluktan girer. 1 sn'den kısa.
 2. **E12 "anlatacağız" → E13 "Kitap yarım bitiyor":** motif Do'da kalır. ~320,6–324,7 sn arasında müzik ve efekt yok. E14 başında 1,2 sn'de döner.
 3. **E01–E04 Khalkis vadisi:** sessizlik değil, "neredeyse çekilme". Telefonda iki kısa aralık duyulmuyor (aşağıda).
 
@@ -126,7 +126,7 @@ Bölüm ortalamaları müzik izinin RMS'idir (dBFS). Bunlar konuşma altındaki 
 
 ## Ölçümler (son üretim; ayrıntı `olcum.txt`)
 - **mix.wav:** -14,2 LUFS entegre, gerçek tepe -1,5 dBTP (≤ -1), LRA 5,5 LU. 48 kHz stereo, 386,19 sn.
-- **Kazançlar:** müzik anlatımın 13 LU altında (-20,7 dB), efekt 16 LU altında (-21,5 dB).
+- **Kazançlar:** müzik anlatımın 13 LU altında (-20,7 dB), efekt 16 LU altında (-21,3 dB).
 - **muzik.wav düzey eğrisi (saniye saniye RMS):**
   - tam bant: medyan -21,5 dBFS; -60 dB üstü 382/386 sn; -40 dB üstü 379 sn;
   - 300 Hz üstü: medyan -25,9 dBFS; -60 dB üstü 381/386 sn;
