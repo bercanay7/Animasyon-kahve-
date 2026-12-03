@@ -4,8 +4,8 @@ ARİSTOTELES (Filozofların bedeli, 5. ve son bölüm): özgün müzik ve efektl
 (örnek ses yok, indirme yok, ücretli üretim yok, telifli müzik yok).
 Motor (çalgılar, efektler, miks) sokrates/audio/score.py'den (o da narkissos ve milton'dan); beste bölümleri (a_..g_)
 ve efektler bu filme özgü.
-    python3 audio/score.py              -> audio/music.wav (48 kHz stereo, timeline.js DUR), audio/motifler.txt
-    STEM=ton python3 audio/score.py     -> audio/music_ton.wav (yalnız tonlu müzik, music.wav ile aynı ölçek: telefon denetimi)
+    python3 audio/score.py              -> audio/muzik.wav (48 kHz stereo, timeline.js DUR), audio/motifler.txt
+    STEM=ton python3 audio/score.py     -> audio/muzik_ton.wav (yalnız tonlu müzik, muzik.wav ile aynı ölçek: telefon denetimi)
     STEM=efekt python3 audio/score.py   -> audio/efekt.wav (yalnız efektler; miks kazancı audio/mix_ffmpeg.py'de)
 Her vuruş bir cümleye ya da kelimeye bağlı (timeline.js); çizelge değişince yeniden çalıştırmak yeter.
 """
@@ -32,7 +32,7 @@ except ImportError:   # bu kapta scipy yok: numpy uyum katmanı (audio/dsp_shim.
 T_START = time.time()
 HERE = Path(__file__).resolve().parent
 FILM = HERE.parent
-OUT = HERE / 'music.wav'
+OUT = HERE / 'muzik.wav'
 VO_PATH = FILM / 'vo' / 'vo.wav'
 SR, SRL = 48000, 16000          # tam hız: tel/vurmalı/efekt; düşük hız: ped, koro, org, dron
 rng = np.random.default_rng(322)
@@ -42,7 +42,7 @@ _CTX = ['muzik']
 
 @contextmanager
 def ctx(k):
-    """'tex': tonsuz doku (rüzgâr vb.): music.wav'da var, music_ton.wav'da yok. rng her modda aynı ilerler."""
+    """'tex': tonsuz doku (rüzgâr vb.): muzik.wav'da var, muzik_ton.wav'da yok. rng her modda aynı ilerler."""
     _CTX.append(k)
     try:
         yield
@@ -1437,7 +1437,7 @@ def aulos(t0, phrase, gain=.18, pan=.1, vib=9.0, glide=.06, att=.045, rel=.4, br
 def a_kanca():
     """Merak ve çelişki: La dronu, 'Politika'da Fa sürtünmesi; Sokrates anılınca Mi; 'kalmıştı'da YERİNDE, 'gitti'de
     PERİPATOS'un ilk üç notası sağa gider; 'bakıyorum'da motif tam."""
-    dron('A2 E3', 0.0, S('A02') + .5, gain=.12, att=2.0, rel=2.0)
+    dron('A2 E3', 0.0, S('A02') + .5, gain=.095, att=2.0, rel=2.0)
     tel(0.12, 'A3', vel=.28, t60=4.0)                                 # ilk kare: rulo açılır
     tel(W('A01', 'kaçtı'), 'E4', vel=.17, pan=.3)
     tel(W('A01', 'vasiyet'), 'C5', vel=.11, t60=3.0, bright=.55)
@@ -1445,7 +1445,7 @@ def a_kanca():
     lyre(W('A01', 'politika'), 'F3', vel=.15, t60=3.5, damp=.65)      # çelişki: La üstünde Fa
     tel(W('A01', 'doğal'), 'B3', vel=.1)
     # A02: Sokrates'in suçlaması: Mi dronu (Sokrates bölümünün rengi)
-    dron('E2 B2', S('A02') - .3, Se('A04') + .5, gain=.11, att=1.5, rel=1.5)
+    dron('E2 B2', S('A02') - .3, Se('A04') + .5, gain=.09, att=1.5, rel=1.5)
     tel(W('A02', 'sokratesi'), 'E4', vel=.18, t60=4.0)
     tok(W('A02', 'saygısızlık'), vel=.2)
     seyrek(S('A03') + .3, W('A03', 'ikinci') - .4, ['E3', 'B3', 'A3'], period=2.0, vel=.09)
@@ -1495,6 +1495,8 @@ def b_okul():
     motif(W('B09', 'şiir', 1) - .05, 'ARETA', ARETA, 'A4', beat=.35, vel=.09, parca=3, pan=.3, bright=.55)
     # B10: soru askıda; 'gençliğine': zaman sıçraması
     tel(W('B10', 'olur'), 'B4', vel=.11, t60=3.5)
+    dron('A2 E3', S('B10') + .2, S('C01') + .8, gain=.08, att=1.5, rel=1.5)       # köprü: gençliğe dönüş
+    isik('E4 A4', W('B10', 'gençliğine') - .2, S('C01') + 1.0, gain=.03, att=1.0, rel=1.5)
     for k, m in enumerate(['E6', 'B5', 'A5', 'E5']):
         lyre(W('B10', 'gençliğine') + k * .11, m, vel=.045, t60=2.0, bright=.7, pan=.5 - k * .33)
 
@@ -1519,7 +1521,10 @@ def c_dost():
     tok(W('C03', 'öldürüp'), vel=.1, f0=70)
     arp(S('C04'), W('C04', 'evlendi') - .3, HERM, HERM_P, .45, vel=.09, bright=.48)
     strum(W('C04', 'evlendi'), ['F3', 'C4', 'A4', 'D5'], vel=.12, t60=3.5)
-    seyrek(Se('C04') + .4, W('C06', 'haber') - .3, ['D4', 'A3', 'E4'], period=2.0, vel=.08)
+    # C05: Makedon sarayı, İskender'e hocalık: nötr Mi, seyrek
+    dron('E2 B2', S('C05') - .4, W('C06', 'haber') + .2, gain=.08, att=1.5, rel=1.0)
+    seyrek(Se('C04') + .4, W('C06', 'haber') - .3, ['E4', 'B3', 'A4', 'D4'], period=1.8, vel=.085)
+    tel(W('C05', 'iskendere'), 'B4', vel=.1)
     # C06: haber; Hermias öldürüldü
     dron('E2 B2', W('C06', 'haber') - .2, S('C07') + 1.0, gain=.08, att=1.0, rel=1.5)
     tok(W('C06', 'öldürülmüştü'), vel=.26, f0=62)
@@ -1537,7 +1542,8 @@ def c_dost():
     strum(W('C09', 'kahramanların') - .05, ['A2', 'E3', 'A3', 'E4', 'B4', 'E5'], vel=.12, t60=4.0, bright=.5)
     tel(W('C09', 'konuyor'), 'E5', vel=.09, t60=3.5, bright=.6)
     # C10: Delfi'de yazıt (keski efekt izinde)
-    seyrek(S('C10'), Se('C10'), ['A3', 'E4'], period=1.5, vel=.08)
+    dron('A2 E3', Se('C09') + .5, S('C11') + .3, gain=.08, att=1.0, rel=1.0)
+    seyrek(S('C10'), Se('C10') + .5, ['E4', 'A4', 'C5'], period=1.5, vel=.08)
     # C11: suçlayanlara göre bir ilahi: Frig, ARETA Mi'de (renk bozulur)
     dron('E2 B2', S('C11') - .3, S('C12') + .3, gain=.1, att=1.0, rel=1.2)
     dron('F3', W('C11', 'ölümlüye'), Se('C11') + .3, gain=.04, att=1.2, rel=1.0, ust=.4)
@@ -1571,11 +1577,11 @@ def d_kacis():
         p = max(.9, p * .92)
     tok(W('D04', 'beklemedi'), vel=.22, f0=60)
     # D05: BEDEL. Okulunu bırakıyor ve ayrılıyor: PERİPATOS tam, güçlü; dron yükselir
-    dron('A2 E3 A3', S('D05') - .2, S('D07') + 1.0, gain=.13, att=1.2, rel=2.0)
+    dron('A2 E3 A3', S('D05') - .2, S('D07') + 1.0, gain=.16, att=1.2, rel=2.0)
     isik('E4 A4 E5', W('D05', 'kitaplarını'), Se('D06') + 1.0, gain=.04, att=2.5, rel=2.0)
     strum(S('D05') - .05, ['A2', 'E3', 'A3', 'C4'], vel=.15, t60=3.5)
     arp(S('D05') + .5, W('D05', 'bırakıyor') - .4, ['A3', 'E4', 'C4', 'B3'], (0, 1, 2, 1, 3, 1), .36, vel=.1, bright=.5)
-    peri(W('D05', 'bırakıyor') - .1, 'A3', beat=.42, vel=.22, bright=.5)
+    peri(W('D05', 'bırakıyor') - .1, 'A3', beat=.42, vel=.27, bright=.5)
     peri(W('D05', 'bırakıyor') + .3, 'A4', beat=.42, vel=.09, pan=.4, bright=.55)       # ikinci ses, uzakta
     strum(W('D05', 'ayrılıyor'), ['A2', 'E3', 'A3', 'E4', 'A4'], vel=.16, t60=4.0)
     fdrum(W('D05', 'ayrılıyor'), 'dum', vel=.22, f0=66)
@@ -1595,7 +1601,7 @@ def e_vasiyet():
     E14 'sayfa'da eksik La gelir."""
     isik('A3 E4', S('E01') - 1.0, S('E05'), gain=.022, att=3.0, rel=2.0, cutoff=1500)
     tel(W('E01', 'halkis'), 'A3', vel=.12, t60=4.5)
-    seyrek(W('E01', 'yazdırıyor') + 1.0, S('E03'), ['E4', 'A3', 'C4'], period=3.4, vel=.065)
+    seyrek(W('E01', 'yazdırıyor') + 1.0, S('E03'), ['E4', 'A4', 'C5', 'B4'], period=3.0, vel=.07)
     # E03-E04: ölmüş karısı; son yılların kadını: sıcak, iki nota
     tel(W('E03', 'kemikleri'), 'C4', vel=.1, t60=4.0)
     tel(W('E03', 'istemişti'), 'A3', vel=.1, t60=4.0)
@@ -1611,7 +1617,7 @@ def e_vasiyet():
     # E07: Hepsini değil
     tok(W('E07', 'değil'), vel=.24, f0=62)
     lyre(W('E07', 'değil') + .02, 'F3', vel=.13, t60=3.0, damp=.7)
-    dron('E2 B2', S('E07') + .3, S('E10') + .3, gain=.09, att=1.0, rel=1.5)
+    dron('E2 B2', S('E07') + .3, S('E11') + .3, gain=.09, att=1.0, rel=1.5)
     seyrek(W('E07', 'aynı') - .2, Se('E07'), ['E3', 'B3', 'F3'], period=1.9, vel=.075)
     # E08-E09: Politika: soğuk. Mi + Fa, tel yok; yalnız 'adildir'de Fa→Mi
     dron('F3', S('E08'), Se('E09') + .5, gain=.04, att=1.0, rel=1.2, ust=.45)
@@ -1625,10 +1631,10 @@ def e_vasiyet():
     tel(W('E11', 'söylemiyor'), 'B3', vel=.1)
     tel(W('E11', 'azat'), 'B4', vel=.09)
     # E12: ikinci doruk. Yükselir; motif 'anlatacağız'da Do'da kalır
-    dron('A3 E4', W('E12', 'cümle'), We('E12', 'anlatacağız') + .8, gain=.05, att=2.5, rel=.6, ust=.8)
-    arp(S('E12') + .3, W('E12', 'olduğunu') - .2, ['A3', 'E4', 'C4', 'B3', 'D4', 'E4'], LYK_P, .34, vel=.095, bright=.5)
+    dron('A3 E4', W('E12', 'cümle'), We('E12', 'anlatacağız') + .8, gain=.07, att=2.5, rel=.6, ust=.8)
+    arp(S('E12') + .3, W('E12', 'olduğunu') - .2, ['A3', 'E4', 'C4', 'B3', 'D4', 'E4'], LYK_P, .34, vel=.11, bright=.5)
     t0 = peri_bitis(W('E12', 'anlatacağız'), 'A4', beat=.42, parca=6)
-    peri(t0, 'A4', beat=.42, vel=.16, parca=6, bright=.55)
+    peri(t0, 'A4', beat=.42, vel=.2, parca=6, bright=.55)
     _log(W('E12', 'anlatacağız'), 'YARIM (La gelmez)', [(note('C5'), 0, 1)])
     # E13: sessizlik (master_gain). E14: dron geri; 'sayfa'da eksik La
     dron('A2 E3', S('E14') - .2, S('G01') + .5, gain=.085, att=2.5, rel=2.0)
@@ -1643,12 +1649,13 @@ def g_ayna():
     """Ölüm (tek tel), iki adamın aynası (YERİNDE + PLATON / PERİPATOS'un üç notası), açık soru (Mi ve La birlikte),
     G05 'başa'da Sokrates motifi; kuyrukta iki motif dönüşümlü, açık beşli üstünde biter."""
     tel(W('G01', 'öldü'), 'A2', vel=.2, t60=4.5, bright=.35)
+    dron('A2 E3', S('G01') - .2, S('G02') + .5, gain=.06, att=1.0, rel=1.5, alt=.8)                  # ince, alçak: ölüm
     tel(W('G01', 'yaşındaydı') + .4, 'E3', vel=.09, t60=4.0)
     dron('E2 B2', S('G02') - .3, Se('G02') + .5, gain=.07, att=1.0, rel=1.2)
     tel(W('G02', 'sokrates'), 'E4', vel=.14, t60=4.0)
     yerinde(W('G02', 'kaldı') - .05, vel=.13)
     platon(W('G02', 'platon'), vel=.13)
-    dron('A2 E3', S('G03') - .3, DUR, gain=.08, att=1.5, rel=3.0)
+    dron('A2 E3', S('G03') - .3, DUR, gain=.07, att=1.5, rel=3.0)
     tel(W('G03', 'aristoteles'), 'A3', vel=.13)
     peri(W('G03', 'gitti') - .05, 'A3', beat=.34, vel=.14, parca=3, pan=.4)
     tel(W('G03', 'yaptı'), 'A4', vel=.12, t60=4.0)
@@ -1660,7 +1667,7 @@ def g_ayna():
     tel(W('G05', 'sokrates'), 'E4', vel=.12, t60=4.5)
     # bitiş ekranı kuyruğu (~368-386): iki motif dönüşümlü; son 4 sn kapanış (master_gain)
     t = Se('G05') + .9
-    sokrates(t, 'E4', beat=.55, vel=.13)
+    sokrates(t, 'E4', beat=.55, vel=.11)
     arp(t + 3.0, DUR - 8.5, ['A3', 'E4', 'C4', 'B3'], (0, 1, 2, 1, 3, 1), .6, vel=.065, thin=False, bright=.45)
     peri(DUR - 9.5, 'A3', beat=.5, vel=.12, parca=6)
     iki_yol(DUR - 5.0, dt=.4, vel=.09)
@@ -1837,7 +1844,7 @@ def reverb_ir(fs=SR, length=4.0, pre=0.02, seed=7):
     return out
 
 
-PRIORITY = {'A01': 1.3, 'A05': 1.3, 'D05': 1.2, 'D06': 1.35, 'E13': 1.2, 'E14': 1.25, 'G04': 1.3, 'G05': 1.2}   # kesin duyulması gereken cümleler
+PRIORITY = {'A01': 1.3, 'A05': 1.3, 'D06': 1.35, 'E13': 1.2, 'E14': 1.25, 'G04': 1.3, 'G05': 1.2}   # kesin duyulması gereken cümleler
 
 
 def speech_mask():
@@ -1947,7 +1954,7 @@ def sessizlikler():
     E12 'anlatacağız' → E13 'Kitap yarım bitiyor': motif Do'da kalır, müzik çekilir; E14 başında döner."""
     tb = We('D04', 'beklemedi')
     ta = We('E12', 'anlatacağız')
-    return [(tb + .25, tb + .5, S('D05') - .4, S('D05') - .1),
+    return [(tb + .2, tb + .4, S('D05') - .3, S('D05') - .05),
             (ta + .6, ta + 1.3, S('E14') - .4, S('E14') + .8)]
 
 
@@ -1962,7 +1969,7 @@ def master_gain(n):
 
 
 def room_tone():
-    """Sessizliklerin altında zar zor duyulan boş oda (sessizlik kopukluk sanılmasın), yalnız music.wav'da."""
+    """Sessizliklerin altında zar zor duyulan boş oda (sessizlik kopukluk sanılmasın), yalnız muzik.wav'da."""
     out = []
     for a, b, c, d in sessizlikler():
         n = int((d - a) * SR)
@@ -2024,8 +2031,8 @@ def mixdown():
     mark('duck+eq')
     tg, gg = master_gain(N)
     mix *= np.interp(np.arange(N, dtype=float) / SR, tg, gg).astype(np.float32)[:, None]
-    pkf = HERE / 'music_pk.json'
-    if STEM == 'ton':                       # tonlu iz music.wav ile aynı ölçekte (sınırlayıcısız; yalnız büyük vuruşlarda fark)
+    pkf = HERE / 'muzik_pk.json'
+    if STEM == 'ton':                       # tonlu iz muzik.wav ile aynı ölçekte (sınırlayıcısız; yalnız büyük vuruşlarda fark)
         sc = json.load(open(pkf))['scale']
     else:
         mix *= limiter_gain(mix).astype(np.float32)[:, None]
@@ -2061,7 +2068,7 @@ def write_notelog(path):
 
 
 def main():
-    out = HERE / {None: 'music.wav', 'ton': 'music_ton.wav', 'efekt': 'efekt.wav'}[STEM]
+    out = HERE / {None: 'muzik.wav', 'ton': 'muzik_ton.wav', 'efekt': 'efekt.wav'}[STEM]
     print(f'film {DUR:.2f} s, {N} samples, {len(CUE)} sentences, STEM={STEM}', flush=True)
     for f in ([efektler] if STEM == 'efekt' else SECTIONS):
         t = time.time()

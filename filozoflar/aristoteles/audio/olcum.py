@@ -1,6 +1,6 @@
 """Müzik ölçümleri (kanal kuralı: her üretimden sonra). stanford/tools/muzik_denetim.py mantığı, bu filmin yollarıyla.
-1) music.wav düzey eğrisi: saniye saniye RMS (tam bant ve 300 Hz üstü): medyan, "-60 dB üstü saniye".
-2) Telefon bandı (300 Hz-8 kHz): miks = a·anlatım + b·müzik + c·efekt (en küçük kareler) → tonlu müzik (music_ton.wav)
+1) muzik.wav düzey eğrisi: saniye saniye RMS (tam bant ve 300 Hz üstü): medyan, "-60 dB üstü saniye".
+2) Telefon bandı (300 Hz-8 kHz): miks = a·anlatım + b·müzik + c·efekt (en küçük kareler) → tonlu müzik (muzik_ton.wav)
    miksteki kazancıyla; duyulur sayılan saniye: tonlu müzik > -55 dBFS ve (konuşma yok ya da anlatımın en çok 24 dB altında).
 3) 5 sn'yi aşan tonsuz aralıklar; bilerek olanlar işaretli.
     python3 audio/olcum.py        (önce score.py, STEM=ton, STEM=efekt ve mix_ffmpeg.py)"""
@@ -23,13 +23,16 @@ WORDS = json.loads(re.search(r'window\.WORDS = (\[.*?\]);', TL, re.S).group(1))
 S = lambda i: CUES[i]['s']; E = lambda i: CUES[i]['e']
 
 
-def Wd(i, w):
+def Wd(i, w, k='s'):
     for x in WORDS:
-        if x['id'] == i and x['w'].startswith(w): return x['s']
+        if x['id'] == i and x['w'].startswith(w): return x[k]
     return S(i)
 
 
-vo, mu, mt, ef, mix = rd('vo/vo.wav'), rd('audio/music.wav'), rd('audio/music_ton.wav'), rd('audio/efekt.wav'), rd('audio/mix.wav')
+def We(i, w): return Wd(i, w, 'e')
+
+
+vo, mu, mt, ef, mix = rd('vo/vo.wav'), rd('audio/muzik.wav'), rd('audio/muzik_ton.wav'), rd('audio/efekt.wav'), rd('audio/mix.wav')
 n = min(map(len, [vo, mu, mt, ef, mix])); vo, mu, mt, ef, mix = vo[:n], mu[:n], mt[:n], ef[:n], mix[:n]
 sec = n // SR
 
@@ -46,11 +49,11 @@ def band(x, lo, hi=None):
 
 
 fmt = lambda s: '%d:%02d' % (s // 60, s % 60)
-print('== 1. music.wav düzey eğrisi (saniye saniye RMS)')
+print('== 1. muzik.wav düzey eğrisi (saniye saniye RMS)')
 d_full, d_ust = db(mu), db(band(mu, 300))
 print('tam bant: medyan %.1f dBFS | -60 dB üstü saniye %d/%d | -40 dB üstü %d' % (np.median(d_full), (d_full > -60).sum(), sec, (d_full > -40).sum()))
 print('300 Hz üstü: medyan %.1f dBFS | -60 dB üstü saniye %d/%d' % (np.median(d_ust), (d_ust > -60).sum(), sec))
-print('bölüm başı (tam bant):', ' '.join(f"{i}:{d_full[int(S(i)) + 1]:.0f}" for i in ['A01', 'B01', 'C01', 'D01', 'D05', 'E01', 'E20', 'F01', 'F02', 'F15']))
+print('bölüm başı (tam bant):', ' '.join(f"{i}:{d_full[int(S(i)) + 1]:.0f}" for i in ['A01', 'B02', 'B06', 'C02', 'C07', 'D01', 'D05', 'E01', 'E06', 'E12', 'E14', 'G01', 'G05']))
 d_ef = db(ef)
 print('efekt.wav: -60 dB üstü saniye %d/%d (seyrek olmalı)' % ((d_ef > -60).sum(), sec))
 
@@ -71,10 +74,10 @@ print('konuşmada tonlu müzik − anlatım: medyan %.1f dB, en kötü %%10: %.1
 print('tonlu müziğin telefonda duyulduğu saniye: %d/%d (%%%d)' % (duy.sum(), sec, round(100 * duy.mean())))
 
 print('\n== 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar')
-BILEREK = [(Wd('C13', 'seçti') - .5, S('C14') + 3.5, 'C13 sonrası kısa sessizlik (bilerek)'),
-           (S('E17') - 1.5, E('E19') + 2.5, 'E17-E19 müzik neredeyse çekilir (bilerek)'),
-           (Wd('F16', 'öğrencinin') - 1.0, S('F17') + 2.5, 'F16 tek tel, dron çekilir (bilerek)'),
-           (S('E25') - 2.0, S('E28') + 4.0, 'E25-E27 tam sessizlik (bilerek)'),
+BILEREK = [(We('D04', 'beklemedi') - .5, S('D05') + 3.0, 'D04 beklemedi: nabız kesilir, kısa boşluk (bilerek)'),
+           (S('E01') - 1.0, S('E05') + 1.0, 'E01-E04 Khalkis vadisi: ince ışık + seyrek tel (bilerek)'),
+           (S('E08') - .5, E('E09') + 1.5, 'E08-E09 Politika alıntısı: soğuk, tel yok (bilerek)'),
+           (We('E12', 'anlatacağız'), S('E14') + 3.0, 'E13 yarım bitiyor: sessizlik (bilerek)'),
            (len(mu) / SR - 6, len(mu) / SR + 1, 'son kapanış')]
 ara = []; i = 0
 while i < sec:
@@ -94,7 +97,7 @@ print('\n== 4. mix.wav')
 r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', A('audio/mix.wav'), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
 print('entegre %s LUFS, gerçek tepe %s dBTP, LRA %s LU' % (re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1], re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1], re.findall(r'LRA:\s+(-?[\d.]+) LU', r)[-1]))
 d_mix = db(mix)
-for a, b, t in BILEREK[1:2] + BILEREK[3:4]:
+for a, b, t in BILEREK[1:4]:
     s0, s1 = int(a + 2), int(b - 2)
     print('  %s: miks düzeyi %s' % (t, ' '.join('%.0f' % v for v in d_mix[s0:s1])))
 if os.environ.get('OLCUM_NPZ'):   # isteğe bağlı: eğriler bir npz'ye (depo dışı bir yol verin)

@@ -181,3 +181,12 @@ Seri motoru `filozoflar/sokrates/lib/` klasöre kopyalanır. Açık zeminde kır
 - **Kitaplar:** merkez "son vasiyet ve kitaplar" diyor; kullanıcı Gemini gerekçesinde kitapları açıkça geri çevirdi ("arşiv tesadüfü"). Karar: anlatımda yok, açıklamada bir not. Merkeze gerekçesiyle bildirildi.
 - **Kanca:** merkez kâseyle açılmayı öneriyor; plan vasiyetle açılıp A02'de kâseye dönüyor (önceki dört kanca bir sahneyle açıldı; sondan açılış yeni). İlk 5 sn'de ikisi de görünür; karar K2'de kanca seslendirme süresiyle ölçülünce.
 - **Merkezin ikinci notu (3 Aralık):** kapanışta soru geri gelir ama Seneca'nın "Peki sen?" yapısıyla değil, koşul cümlesiyle: taslak G06 "Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?" Ayna (G05) önce, soru sonra, "Sokrates, ekranda" en son. Başkanın "soru yok" önerisi merkezin kararıyla geri çekildi; kalıp riski yapının değişmesiyle karşılanıyor. Kurye "ben" 2: "hesabını" → "aklını" ("hesaplaşmak" diye duyulmasın): "Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık; ölmeyi bir ilke saymayan bir adamın aklını görüyorum." *Politika* VII yalnız kaynak doğrulanınca, olgu olarak: vasiyet çelişkiden çok kitabın ikinci sesi olabilir.
+
+## 13. Kapak hunisi (3 Aralık; ayrıntı `kapak/HUNI.md`)
+9 aday, gerçek film karesinden; ucuz elemeden 4'ü geçti. Elenme gerekçeleri:
+- C "SUÇU BİR ŞİİRDİ": iki rakip rafta renkte ayrışmıyor (20, 23 < 30); ΑΡΕΤΑ küçük boyda okunmuyor.
+- E "DOSTUNU ÖLDÜRDÜLER": odak tahtta değil ulakta; "DOSTUNU" 168 px'te eriyor.
+- F "HANGİSİ HAKLIYDI?": iki figür 120 px'te okunmuyor.
+- G "ÖLMEYİ SEÇMEDİ": Sokrates'in ölümünü intihar seçimi gibi çerçeveliyor ve hüküm veriyor; rakip rafta "İlkeler uğruna ölmeye değer mi?" kapağına yakın.
+- J "AYNI SUÇLAMA": tek odak yok; Yunanca tablet anlamsız; rafta ayrışmıyor (27).
+Başkanın sıralaması (kapak sahibiyle aynı): **B "KÖLE DEDİ. AZAT ETTİ."**, **H "OKULUNU BIRAKTI"**, **A "İKİNCİ KEZ OLMASIN"** (koşul: kapıdan çıkanın elindeki rulo kalça hizasında, fallik okunabilir; filmde P004'le birlikte düzeliyor; düzelmezse D "SONRA ANLATACAKTI"). A'nın yazısında çekince yok: tırnaksız bir istek, film ~0:20'de "bir anlatıya göre" ile veriyor; kabul. Fable'ın ayrı sıralaması K4'ten önce.

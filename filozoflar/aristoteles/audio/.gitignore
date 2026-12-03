@@ -1,1 +1,3 @@
+# üretilen ses (yeniden üretilebilir: score.py, mix_ffmpeg.py); depoya girmez
 *.wav
+__pycache__/

@@ -24,33 +24,53 @@ const ADAYLAR = require('./adaylar.js');
   const shots = await page.evaluate(() => window.shotList());
   for (const a of ADAYLAR) {
     if (only.length && !only.includes(a.id)) continue;
-    const m = a.kare.match(/^(P\d{3}):([\d.]+)$/);
-    const s = shots.find(x => x.id === m[1]);
-    const t = s.at + (s.end - s.at) * +m[2];
-    const res = await page.evaluate(({ a, t }) => {
-      const src = window.renderAt(t, a.mb || 4);
-      const K = src.width / 1920;
+    const zaman = k => { const m = k.match(/^(P\d{3}):([\d.]+)$/); const s = shots.find(x => x.id === m[1]); return s.at + (s.end - s.at) * +m[2]; };
+    // parçalar: tek kare ya da (o zaman ve şimdi gibi) birden çok karenin çıktıda kırpılmış parçaları
+    const parcalar = (a.parcalar || [{ ...a, hedef: null }]).map(q => ({ ...q, t: zaman(q.kare) }));
+    const t = parcalar[0].t;
+    const res = await page.evaluate(({ a, parcalar }) => {
       const mk = () => { const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; return c; };
-      // 1) görüntü katmanı: out = (src − c)·z + p
       const img = mk(), g = img.getContext('2d');
-      const z = a.z, [cx, cy] = a.c, [px, py] = a.p;
-      const dx = px - cx * z, dy = py - cy * z, dw = 1920 * z, dh = 1080 * z;
       g.imageSmoothingQuality = 'high';
-      if (a.dolgu) {
-        // düz dolgu + karenin yalnız seçilen bölgeleri (kaynak 1920 ölçeğinde [x0,y0,x1,y1])
-        g.fillStyle = a.dolgu; g.fillRect(0, 0, 1920, 1080);
-        for (const [x0, y0, x1, y1] of a.kirp) g.drawImage(src, x0 * K, y0 * K, (x1 - x0) * K, (y1 - y0) * K, dx + x0 * z, dy + y0 * z, (x1 - x0) * z, (y1 - y0) * z);
-      } else {
-        // kenar uzatma: açıkta kalan şeritler karenin kenar pikseliyle
-        const E = 2;
-        if (dx > 0) g.drawImage(src, 0, 0, E * K, src.height, 0, dy, dx + 1, dh);
-        if (dx + dw < 1920) g.drawImage(src, src.width - E * K, 0, E * K, src.height, dx + dw - 1, dy, 1920 - dx - dw + 1, dh);
-        if (dy > 0) g.drawImage(src, 0, 0, src.width, E * K, Math.min(dx, 0) - 1, 0, Math.max(dw, 1920) + 2, dy + 1);
-        if (dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, src.width, E * K, Math.min(dx, 0) - 1, dy + dh - 1, Math.max(dw, 1920) + 2, 1080 - dy - dh + 1);
-        if (dx > 0 && dy > 0) g.drawImage(src, 0, 0, E * K, E * K, 0, 0, dx + 1, dy + 1);
-        if (dx > 0 && dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, E * K, E * K, 0, dy + dh - 1, dx + 1, 1080 - dy - dh + 1);
-        g.drawImage(src, dx, dy, dw, dh);
+      for (const q of parcalar) {
+        const src = window.renderAt(q.t, q.mb || a.mb || 4);
+        const K = src.width / 1920;
+        // görüntü: out = (kaynak − c)·z + p
+        const z = q.z, [cx, cy] = q.c, [px, py] = q.p;
+        const dx = px - cx * z, dy = py - cy * z, dw = 1920 * z, dh = 1080 * z;
+        g.save();
+        if (q.hedef) { const [X0, Y0, X1, Y1] = q.hedef; g.beginPath(); g.rect(X0, Y0, X1 - X0, Y1 - Y0); g.clip(); }
+        if (q.dolgu) {
+          // düz dolgu + karenin yalnız seçilen bölgeleri (kaynak 1920 ölçeğinde [x0,y0,x1,y1])
+          g.fillStyle = q.dolgu; g.fillRect(0, 0, 1920, 1080);
+          for (const [x0, y0, x1, y1] of q.kirp) {
+            const X = dx + x0 * z, Y = dy + y0 * z, W = (x1 - x0) * z, H = (y1 - y0) * z;
+            if (!q.yumusak) { g.drawImage(src, x0 * K, y0 * K, (x1 - x0) * K, (y1 - y0) * K, X, Y, W, H); continue; }
+            // yumuşak kenar: bölge bulanık bir maskeyle dolguya karışır (dikdörtgen izi kalmasın)
+            const f = q.yumusak, tc = mk(), tg = tc.getContext('2d');
+            tg.drawImage(src, x0 * K, y0 * K, (x1 - x0) * K, (y1 - y0) * K, X, Y, W, H);
+            const mc = mk(), mg = mc.getContext('2d'); mg.filter = `blur(${f / 2}px)`; mg.fillStyle = '#000'; mg.fillRect(X + f, Y + f, W - 2 * f, H - 2 * f);
+            tg.globalCompositeOperation = 'destination-in'; tg.drawImage(mc, 0, 0); g.drawImage(tc, 0, 0);
+          }
+        } else {
+          // kenar uzatma: açıkta kalan şeritler karenin kenar şeridiyle. kenar: sol şerit için kaynak sütunu (varsayılan 0);
+          // solKirp: kaynağın bu x'inden solu hiç çizilmez, o sütun sola uzatılır (yazının altını temizlemek için)
+          const E = 2, sx = q.solKirp || 0, kx = (q.solKirp || q.kenar || 0) * K;
+          const lx = dx + sx * z, lw = dw - sx * z, sW = src.width - sx * K; // çizilen kaynak bölgesi ve çıktıdaki yeri
+          if (lx > 0) g.drawImage(src, kx, 0, E * K, src.height, 0, dy, lx + 1, dh);
+          if (lx + lw < 1920) g.drawImage(src, src.width - E * K, 0, E * K, src.height, lx + lw - 1, dy, 1920 - lx - lw + 1, dh);
+          if (dy > 0) g.drawImage(src, sx * K, 0, sW, E * K, lx, 0, lw, dy + 1);
+          if (dy + dh < 1080) g.drawImage(src, sx * K, src.height - E * K, sW, E * K, lx, dy + dh - 1, lw, 1080 - dy - dh + 1);
+          if (lx > 0 && dy > 0) g.drawImage(src, kx, 0, E * K, E * K, 0, 0, lx + 1, dy + 1);
+          if (lx > 0 && dy + dh < 1080) g.drawImage(src, kx, src.height - E * K, E * K, E * K, 0, dy + dh - 1, lx + 1, 1080 - dy - dh + 1);
+          const rx = lx + lw - 1;
+          if (rx < 1920 && dy > 0) g.drawImage(src, src.width - E * K, 0, E * K, E * K, rx, 0, 1920 - rx, dy + 1);
+          if (rx < 1920 && dy + dh < 1080) g.drawImage(src, src.width - E * K, src.height - E * K, E * K, E * K, rx, dy + dh - 1, 1920 - rx, 1080 - dy - dh + 1);
+          g.drawImage(src, sx * K, 0, sW, src.height, lx, dy, lw, dh);
+        }
+        g.restore();
       }
+      if (a.ayrac) { const { x, renk, w } = a.ayrac; g.fillStyle = renk; g.fillRect(x - w / 2, 0, w, 1080); }
       // 2) yazı perdesi (isteğe bağlı): karenin zemin renginde, soldan sağa ve yukarıdan aşağı sönen
       if (a.perde) {
         const { renk, x1, y1, alfa } = a.perde;
@@ -82,7 +102,7 @@ const ADAYLAR = require('./adaylar.js');
       });
       const capH = g.measureText('H').actualBoundingBoxAscent;
       return { yazili: img.toDataURL('image/png').split(',')[1], yazisiz, kutu: [minX, minY, maxX, maxY].map(Math.round), capH: Math.round(capH) };
-    }, { a, t });
+    }, { a, parcalar });
     fs.writeFileSync(path.join(out, `${a.id}_1920.png`), Buffer.from(res.yazili, 'base64'));
     fs.writeFileSync(path.join(out, `${a.id}_yazisiz_1920.png`), Buffer.from(res.yazisiz, 'base64'));
     fs.writeFileSync(path.join(out, `${a.id}.json`), JSON.stringify({ id: a.id, kare: a.kare, t: +t.toFixed(2), kutu: res.kutu, capH: res.capH, capYuzde: +(res.capH / 10.8).toFixed(1), metin: a.satirlar.map(s => s.map(x => x[0]).join('')).join(' / ') }, null, 1));
