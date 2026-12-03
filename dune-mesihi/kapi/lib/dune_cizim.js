@@ -72,6 +72,7 @@ const DC = (() => {
     else blot(L.cw, x, y, 8 * s, a, -.04, .3, sd);
   }
 
+  const PB = [[0, -6.6], [3, -6], [4.6, -3.6], [5, -.6], [5.5, 1.1], [4.7, 2.5], [4.5, 4.4], [2.2, 5.9], [-1.4, 4.8], [-4.1, 1.2], [-4.6, -2.6], [-3, -5.8]];   // Paul başı ¾ (+u ön)
   // ---------- Paul: yürüyen koyu siluet (araclar/hareket yürüyüş çözücüsü) ----------
   // Y: HAREKET.yuruyusYolu çıktısı (x, faz, go, poz). gy: zemin. s: figür birimi → px (boy ≈ 95 s). Kapüşonsuz, kısa saç, yüz yok.
   function paul(L, Y, gy, s, X = {}) {
@@ -102,9 +103,8 @@ const DC = (() => {
     // boyun + baş: ¾ (çene ve burun ucu bakış yönünde); yüz çizgisi yok; kısa saç baş konturunun içinde (ayrı darbe yok: hale okunmasın)
     const hx = 42.4, hy = kY - 43.5;
     mass(L.cw, [[39.6, kY - 33.5], [44.2, kY - 33.5], [44.6, kY - 39], [40, kY - 39.5]].map(P), .93 * am, .3 * s, sd + 30);
-    blot(L.cw, ...P([hx, hy]), 5.5 * s, .96 * am, 0, 1.08, sd);
-    blot(L.cw, ...P([hx + 2.2, hy + 3.9]), 2.9 * s, .94 * am, 0, 1, sd + 1);   // çene
-    blot(L.cw, ...P([hx + 5.0, hy + 1.6]), 1.2 * s, .9 * am, 0, 1, sd + 2);    // burun ucu
+    // baş: tek yumuşatılmış kütle (ayrı çene lekesi arada "ağız" boşluğu açıyordu); burun çıkıntısı çok küçük
+    mass(L.cw, yumusat(PB.map(([u, v]) => [hx + u, hy + v]), 5).map(P), .96 * am, .15 * s, sd);
     kol(arka === 0 ? 1 : 0, .95);
     return { bas: P([hx, hy]), ayak: P([40, 120]) };
   }
@@ -174,22 +174,25 @@ const DC = (() => {
   function koridor(L, n, t, X = {}) {
     if (n <= .002) return;
     const c = L.cw, cx = X.cx ?? 960, half = lerp(1100, (X.w ?? 520) / 2, n), tq = Math.floor(t * 12) / 12;
-    c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+    // kenar: düşük frekanslı, yuvarlak dalgalanma (sivri diş yok: ağız/çene okunmasın); ıslak mürekkep birleştiricide yayılır
     for (const side of [-1, 1]) {
-      const pts = [], N = 40;
+      const pts = [], N = 36;
       for (let i = 0; i <= N; i++) {
-        const y = -60 + i / N * 1200, e = (vnoise(i * .55 + side * 7 + tq * .35) - .5) * 150 + (vnoise(i * 1.9 + side * 3 + tq * .8) - .5) * 50;
-        pts.push([cx + side * (half + e * (.4 + .6 * n)), y]);
+        const y = -80 + i / N * 1240, e = (vnoise(i * .16 + side * 7 + tq * .12) - .5) * 110 + (vnoise(i * .45 + side * 3 + tq * .3) - .5) * 26;
+        pts.push([cx + side * (half + e * (.3 + .7 * n)), y]);
       }
-      const out = side < 0 ? [[-200, 1200], [-200, -100]] : [[2120, 1200], [2120, -100]];
-      mass(c, [...pts, ...out], .9 * clamp(n * 1.6), 0, 5 + side);
-      // kenarda sıçramış mürekkep damlaları
-      for (let k = 0; k < 9; k++) {
-        const y = 80 + k * 115 + vnoise(k + side) * 60, ex = cx + side * (half - 30 - vnoise(k * 3.3 + side) * 90);
-        blot(c, ex, y, (10 + vnoise(k * 2.1) * 26) * n, .8 * n, k, .8, k + side * 20);
+      const out = side < 0 ? [[-200, 1200], [-200, -100]] : [[2120, 1200], [2120, -100]], poly = [...pts, ...out];
+      for (const [cc, op, a] of [[L.cc, 'destination-out', 1], [c, 'source-over', .92 * clamp(n * 1.6)]]) {
+        cc.save(); cc.setTransform(1, 0, 0, 1, 0, 0); cc.globalCompositeOperation = op; mass(cc, poly, a, 0, 5 + side); cc.restore();
       }
+      // kenara yapışık birkaç yumuşak damla (kenardan kopuk değil)
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      for (let k = 0; k < 4; k++) {
+        const i = 4 + k * 8, ex = pts[i][0] - side * (12 + vnoise(k * 3.3 + side) * 18), y = pts[i][1];
+        blot(c, ex, y, (14 + vnoise(k * 2.1 + side) * 16) * n, .7 * n, k, .9, k + side * 20);
+      }
+      c.restore();
     }
-    c.restore();
   }
 
   // ---------- Rüzgârla sürüklenen kum: kuru, ince, yatay darbeler (kumun hareketi) ----------

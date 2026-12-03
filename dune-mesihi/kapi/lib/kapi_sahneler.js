@@ -24,16 +24,16 @@ const VIEWS = {};
 VIEWS.G = (L, t) => {
   const z = 1 + .03 * t / 15, px = 960 + t * 6;
   DC.camK(L, px, 540, z, .1); DC.gok(L, .86, .48);
-  const uzak = { y: 600, amp: 40, f: .0042, ph: 1.1, skew: 50, tone: .62, g0: .55, g1: 1, lee: .3, lw: 3, ltone: .5, seed: 3, fall: 260 };
+  const uzak = { y: 600, amp: 40, f: .0042, ph: 1.1, skew: 50, tone: .72, g0: .7, g1: 1.1, lee: .25, lw: 3, ltone: .5, seed: 3, fall: 260 };
   // ufuk ışığı: uzak sırtın hemen üstünde, sarayın sağında ince mavi çizgi (görü). Kubbe ya da ay yok.
   const ufk = []; for (let x = 1420; x <= 2500; x += 40) ufk.push([x, DC.sirt(x, uzak) - 4]);
   DC.B(L, ufk, { w: 3.4, tone: .95, dry: .25, prof: 'tip', seed: 7, p: clamp(.55 + t * .05) });
   DC.kumul(L, uzak);
   DC.saray(L, { x: 1080, y: DC.sirt(1080, uzak) + 26, s: .75, seed: 17 });
   DC.camK(L, px, 540, z, .45);
-  DC.kumul(L, { y: 740, amp: 130, f: .0024, ph: 2.3, skew: 140, tone: .7, g0: .42, g1: 1.2, lee: .55, lw: 4, ltone: .75, seed: 5, fall: 420 });
+  DC.kumul(L, { y: 740, amp: 130, f: .0024, ph: 2.3, skew: 140, tone: .78, g0: .62, g1: 1.2, lee: .5, lw: 4, ltone: .75, seed: 5, fall: 420 });
   DC.camK(L, px, 540, z, 1);
-  DC.kumul(L, { y: 930, amp: 170, f: .0016, ph: .4, skew: 180, tone: .78, g0: .42, g1: 1.2, lee: .6, lw: 6, ltone: .85, seed: 9, fall: 400 });
+  DC.kumul(L, { y: 930, amp: 170, f: .0016, ph: .4, skew: 180, tone: .84, g0: .6, g1: 1.15, lee: .55, lw: 6, ltone: .85, seed: 9, fall: 400 });
   DC.kumAkisi(L, t, 880, 1060, -200, 2400, 22, .8);
   return NIGHT;
 };
@@ -81,9 +81,9 @@ VIEWS.Y = (L, t) => {
   const z = 1 + .035 * eio(t / 15);
   cam(L, 960, 540, z);
   DC.gok(L, .86, .5);
-  const uz = { y: 640, amp: 30, f: .005, ph: 2.1, skew: 30, tone: .62, g0: .55, g1: 1, lee: .3, lw: 3, ltone: .5, seed: 21, fall: 240 };
+  const uz = { y: 640, amp: 30, f: .005, ph: 2.1, skew: 30, tone: .72, g0: .7, g1: 1.1, lee: .25, lw: 3, ltone: .5, seed: 21, fall: 240 };
   DC.kumul(L, uz);
-  DC.kumul(L, { y: 860, amp: 110, f: .003, ph: 1.4, skew: 90, tone: .74, g0: .42, g1: 1.2, lee: .55, lw: 4, ltone: .75, seed: 23, fall: 380 });
+  DC.kumul(L, { y: 860, amp: 110, f: .003, ph: 1.4, skew: 90, tone: .8, g0: .6, g1: 1.15, lee: .5, lw: 4, ltone: .75, seed: 23, fall: 380 });
   // mavi yol: soldan alttan ufka iner; başın çevresinden geçmez (hale okunmasın), omuz hizasının altında kalır
   const yolP = [[-40, 1040], [240, 960], [470, 860], [640, 770], [780, 690], [900, 646], [960, 634]];
   DC.B(L, yolP, { w: 11, tone: .95, dry: .3, prof: 'cone', seed: 31, p: clamp(.86 + t * .02) });
@@ -105,30 +105,33 @@ VIEWS.K = (L, t) => {
   const c = L.cw, bas = DC.basPts(KB.cx, KB.cy, KB.s);
   delikli(c, rect(-200, -200, 2400, 1500), [bas], .96);   // dış: koyu gece
   c.save(); c.clip(yol2D(bas));
+  // iç sahne 110 px aşağıda: ufuk çizgisi göz hizasından ağız hizasına iner (göz hizasındaki açık bant "göz bağı" okunuyordu)
+  const DY = 110; L.xf(1, 0, DY);
+  INK.mass(c, rect(900, -200, 1200, 200), .82, 0, 3);
   // başın içi: gece göğü; ufukta (geçidin ardında) en açık
-  INK.mass(c, rect(900, -50, 1200, 1200), .82, 0, 3, [0, 60, 0, 440, 1, .3]);
+  INK.mass(c, rect(900, -50, 1200, 1200), .82, 0, 3, [0, 60, 0, 440, .98, .3]);
   const uz = { y: 445, amp: 22, f: .007, ph: .7, skew: 30, tone: .55, g0: .6, g1: 1.1, lee: .3, lw: 3, ltone: .6, seed: 51, x0: 800, x1: 2000, fall: 220 };
   DC.kumul(L, uz);
   // ufuktan gelen soluk izler: yelpaze gibi açılıp geçide doğru daralır
   const gx = 1420, gy = 612;
-  for (let k = 0; k < 11; k++) {
-    const sx = 1140 + k * 56 + vnoise(k * 3) * 20, sy = 452 + vnoise(k) * 8;
-    const mx = lerp(sx, gx, .5) + (vnoise(k * 5.5) - .5) * 50, my = lerp(sy, gy, .45);
-    DC.S(L, [[sx, sy], [mx, my], [gx + (k - 5) * 1.5, gy - 6]], { w: 3, tone: .75, dry: .6, prof: 'tip', seed: 60 + k });
+  for (let k = 0; k < 7; k++) {   // kıvrımlı, kesik kesik (ayak izi dizisi gibi) soluk izler; düz ışın yelpazesi değil
+    const sx = 1150 + k * 88 + vnoise(k * 3) * 30, sy = 452 + vnoise(k) * 8, w = (vnoise(k * 5.5) - .5) * 90;
+    const m1 = [lerp(sx, gx, .33) + w, lerp(sy, gy, .3)], m2 = [lerp(sx, gx, .66) - w * .6, lerp(sy, gy, .68)];
+    DC.S(L, [[sx, sy], m1, m2, [gx + (k - 3) * 2, gy - 6]], { w: 3.4, tone: .8, dry: .9, prof: 'even', seed: 60 + k });
   }
   // geçidin iki yanı: bakışımsız iki kumul omzu (sol yüksek ve geniş, sağ alçak; anahtar deliği ya da kapı okunmasın)
   const sol = [[960, 680], [1100, 620], [1250, 584], [1360, 574], [1404, 604], [1416, 680], [1450, 1100], [960, 1100]];
   const sag = [[1430, 630], [1480, 606], [1580, 596], [1720, 620], [1900, 670], [1900, 1100], [1400, 1100], [1424, 740]];
-  for (const [poly, a, sd] of [[sag, .62, 53], [sol, .7, 52]]) { c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, poly, 1, 0, 0); c.restore(); INK.mass(c, poly, a, 3, sd, [0, 600, 0, 1000, .55, 1.4]); }
+  for (const [poly, a, sd] of [[sag, .62, 53], [sol, .7, 52]]) { c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, poly, 1, 3, sd); c.restore(); INK.mass(c, poly, a, 3, sd, [0, 600, 0, 1000, .6, 1.45]); }
   DC.S(L, sol.slice(0, 6), { w: 5, tone: .9, dry: .5, prof: 'even', seed: 54 });
   DC.S(L, sag.slice(0, 5), { w: 4, tone: .85, dry: .5, prof: 'even', seed: 55 });
   c.restore();
   // tek yol: geçitten öne inen S kıvrımlı mavi çizgi (kama ya da dolgu değil)
-  const yolK = [[gx, gy - 2], [1430, 660], [1408, 720], [1384, 780], [1402, 850], [1378, 930]];
-  L.cc.save(); L.cc.clip(yol2D(bas));
+  const yolK = [[gx, gy - 2], [1430, 660], [1408, 720], [1384, 780], [1396, 840], [1380, 890]];
+  L.cc.save(); L.cc.clip(yol2D(bas)); L.xf(1, 0, DY);
   INK.draw(L.ink, INK.mk(yolK, { w: 22, tone: 1, dry: .15, prof: s => .3 + .7 * s, seed: 71, color: DC.BLUE }), 1, 1);
   DC.B(L, [[gx, gy - 2], [1430, 560], [1442, 500], [1452, 458]], { w: 5, tone: .95, dry: .3, prof: 'cone', seed: 72 });
-  L.cc.restore();
+  L.cc.restore(); L.xf(1, 0, 0);
   window.KAPAK_YAZI = { satir: [['HER ŞEYİ', '#F3EAD7'], ['GÖRDÜ.', '#F3EAD7'], ['KAÇAMADI.', 'BLUE']], x: 60, y: 285 };
   return { bleed: 6, vig: .15, warm: .4 };
 };
@@ -155,13 +158,13 @@ VIEWS.klip = (L, t) => {
   const Y = KL.yol(t), n = KL.dar(t);
   const cx = Y.x + 170, z = 1 + .04 * t / 15 + .05 * n;
   DC.camK(L, cx, 560, z, .08); DC.gok(L, .72, .3);
-  const uz = { y: 600, amp: 34, f: .0042, ph: 1.1, skew: 50, tone: .2, lw: 3, ltone: .45, seed: 3, fall: 260, x0: -600, x1: 3000 };
+  const uz = { y: 600, amp: 38, f: .0042, ph: 1.1, skew: 50, tone: .72, g0: .7, g1: 1.1, lee: .25, lw: 3, ltone: .5, seed: 3, fall: 260, x0: -600, x1: 3000 };
   DC.kumul(L, uz);
   DC.camK(L, cx, 560, z, .4);
-  DC.kumul(L, { y: 720, amp: 80, f: .0027, ph: 2.3, skew: 120, tone: .22, lee: .18, lw: 4, ltone: .7, seed: 5, fall: 420, x0: -600, x1: 3600 });
+  DC.kumul(L, { y: 720, amp: 90, f: .0027, ph: 2.3, skew: 120, tone: .78, g0: .62, g1: 1.2, lee: .5, lw: 4, ltone: .75, seed: 5, fall: 420, x0: -600, x1: 3600 });
   DC.camK(L, cx, 560, z, 1);
   // yürünen düz kum: hafif dalgalı, açık
-  INK.mass(L.cw, [[-1000, KL.gy - 20], [4500, KL.gy - 26], [4500, 1600], [-1000, 1600]], .16, 4, 6, [0, KL.gy, 0, 1200, .5, 1.3]);
+  { const c = L.cw, zp = [[-1000, KL.gy - 20], [4500, KL.gy - 26], [4500, 1600], [-1000, 1600]]; c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, zp, 1, 4, 6); c.restore(); INK.mass(c, zp, .5, 4, 6, [0, KL.gy, 0, 1200, .55, 1.3]); }
   for (let k = 0; k < 26; k++) { const x = -600 + k * 190 + vnoise(k * 3.3) * 80, y = KL.gy + 50 + (k % 4) * 46; DC.S(L, [[x, y], [x + 60, y - 4], [x + 140, y]], { w: 2.2, tone: .4, dry: .8, prof: 'tip', seed: 500 + k }); }
   // izler: geride mürekkep (basılmış), önde soluk mavi (görülen)
   let son = KL.izler[0];
