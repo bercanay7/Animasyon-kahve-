@@ -111,7 +111,7 @@ Bölüm ortalamaları müzik izinin RMS'idir (dBFS). Bunlar konuşma altındaki 
 |---|---|
 | ulak koşu adımları (soldan, yaklaşan) | B01 "bir ulak" → "öldü" (P007); "öldü"de kısa kalabalık |
 | yürüyüş adımları, çok hafif | B03 "yürüyerek" (P009) |
-| rulo/sayfa | B04 "yüz", "anayasasını" (P010); D04 "yazdı" (P032); E02 "rastladığını"; E06 "satılmasın" (P041); E14 "sayfa" (P049); G03 "yaptı" (P052) |
+| rulo/sayfa | B04 "yüz", "anayasasını" (P010); D04 "yazdı" (P032); E06 "satılmasın" (P041); E14 "sayfa" (P049); G03 "yaptı" (P052) |
 | stylus (balmumu tablete kazıma) | B08 "suçluyor" (P014); E01 "yazdırıyor"; E04 kâtibin tableti (P039) |
 | deniz + kürek (ıskarmoz gıcırtısı) | C02 "ayrıldı" → "Ege" (P018); **D05 "Halkis'e gidiyor" → D07 "ikinci"** (P033–P034); E01 Khalkis kıyısı, uzak |
 | ulak adımları, kısa | C06 "haber geldi" (P022) |
@@ -119,12 +119,41 @@ Bölüm ortalamaları müzik izinin RMS'idir (dBFS). Bunlar konuşma altındaki 
 | çekiç (tablet kapıya çakılır) | D01 "yazılmış", iki darbe (P029) |
 | kapı | D05 "ayrılıyor" kapanır (P033); E06 "azat" aralanır (P041); E07 "değil" kapanır (P042) |
 | tek adım | E05 "hemen" (P040) |
-| kandil | E02 derleyici (P037) |
-| kalem (mürekkep) | E02 "geçirir"; E08 *Politika* (P043); E12 "ödül" → "anlatacağız"da durur (P047) |
+| kandil | E01 sonu → E03 başı (oda; E02 derleyici cümlesi filmden çıktı) |
+| kalem (mürekkep) | E08 *Politika* (P043); E12 "ödül" → "anlatacağız"da durur (P047) |
 | kandil söner (üfleme) | G01 "öldü" (P050) |
 | kâse (D02) | **sesi yok:** Sokrates bölümünde olduğu gibi kâse yere değmez |
 
-## Ölçümler (son üretim; ayrıntı `olcum.txt`)
+## Ölçümler: güncel üretim (E02 çıktı, DUR 374,83 sn; ayrıntı `olcum.txt`)
+- **Değişiklik:** E02 cümlesi çıktı (~11,4 sn). Ona bağlı efektler taşındı ya da çıkarıldı:
+  - Khalkis denizi S(E03)+1'e kadar sürer;
+  - kandil E01 sonu → E03 başı;
+  - derleyicinin sayfası ve kalemi çıktı.
+  - Müzikte E02'ye bağlı vuruş yoktu. Beste kelimelere bağlı olduğu için kendiliğinden kaydı.
+- **Efektler 2 dB açıldı:** artık anlatımın 14 LU altında. `mix_ffmpeg.py` varsayılanı 14 oldu.
+- **mix.wav:**
+  - -14,2 LUFS entegre, gerçek tepe -1,5 dBTP (≤ -1), LRA 5,6 LU. 48 kHz stereo, 374,83 sn.
+  - Müzik -20,6 dB (anlatımın 13 LU altı), efekt -19,3 dB (14 LU altı).
+- **muzik.wav düzey eğrisi:**
+  - tam bant: medyan -21,3 dBFS; -60 dB üstü 370/374 sn; -40 dB üstü 366 sn;
+  - 300 Hz üstü: medyan -25,8 dBFS; -60 dB üstü 372/374 sn;
+  - kalan saniyeler E13 sessizliği ve kapanış.
+- **Bölüm ortalamaları (dBFS):**
+  - Kanca -20, Lykeion -21/-22, Hermias -21/-24, şiir -20;
+  - **D05 -16 (en yüksek)**; Khalkis vadisi -33/-34;
+  - vasiyet -20/-22; E13 -61; ayna -22/-25; G05 -19.
+- **Telefon bandı:**
+  - Tonlu müzik medyanı -37,5 dBFS.
+  - Konuşmada anlatımın medyan 16,4 dB altında; en kötü %10'luk dilim 24,7 dB altında.
+  - **Duyulduğu saniye: 338/374 (%90).**
+- **5 sn'yi aşan tonsuz aralık: 1, bilerek.**
+  - 5:10–5:15: E13 sessizliği. Tam sessizlik ~309,9–314,0 sn, dönüş E14'le (314,3).
+  - Khalkis vadisindeki iki aralık E02 çıkınca 5 sn'nin altına indi.
+  - D04 "beklemedi" boşluğu değişmedi: ~204,2–204,4 sn.
+- **"ekranda"** 355,83 sn'de, bitiş ekranı sınırı (DUR − 20 = 354,83) içinde.
+- **Dinleme zaman damgaları:** E01'den sonrası 11,4 sn öne kaydı. E12–E14 5:10'dan 5:23'e, ayna 5:26'dan, kuyruk 5:56–6:15 arası. Aşağıdaki listede eski zamanlar duruyor; E01 sonrasından 11 sn düşülmeli.
+
+## Ölçümler: önceki üretim (E02 dahil, DUR 386,19 sn)
 - **mix.wav:** -14,2 LUFS entegre, gerçek tepe -1,5 dBTP (≤ -1), LRA 5,5 LU. 48 kHz stereo, 386,19 sn.
 - **Kazançlar:** müzik anlatımın 13 LU altında (-20,7 dB), efekt 16 LU altında (-21,3 dB).
 - **muzik.wav düzey eğrisi (saniye saniye RMS):**
