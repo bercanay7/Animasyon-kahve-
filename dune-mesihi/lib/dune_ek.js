@@ -41,7 +41,9 @@ const DE = (() => {
   // ---------- Alçak ev (gece şehri): düz dam, kalın duvar; pencere ışığı delikle ----------
   function ev(L, x, y, w, h, X = {}) {
     const am = X.am ?? 1, sd = X.seed ?? 3;
+    if (am > .5) sil(L, rect(x, y - h, w, h), 1);   // göğü örter (yoksa ton gökle toplanıp kararıyor)
     mass(L.cw, rect(x, y - h, w, h), (X.tone ?? .78) * am, 1.5, sd);
+    for (let r = 1; r < h / 70; r++) S(L, [[x, y - h + r * 70], [x + w, y - h + r * 70 + 2]], { w: 2.4, tone: .55, dry: .85, prof: 'even', seed: sd * 13 + r, am });
     S(L, [[x - 3, y - h], [x + w + 3, y - h]], { w: 5, tone: .95, dry: .4, prof: 'even', seed: sd * 7, am });
     return { pencere: [x + w * .3, y - h * .62], kapi: [x + w * .68, y] };
   }
@@ -94,27 +96,31 @@ const DE = (() => {
 
   // ---------- Gezegen dairesi: tek kontur + kararan dolgu (eş merkezli halka yok) ----------
   function gezegen(L, x, y, r, k = 0, sd = 1) {
-    S(L, qpts(x - r, y, x, y - r * 1.33, x + r, y, 8), { w: 2.4, tone: .8, dry: .5, prof: 'even', seed: sd });
-    S(L, qpts(x + r, y, x, y + r * 1.33, x - r, y, 8), { w: 2.4, tone: .8, dry: .5, prof: 'even', seed: sd + 1 });
+    const c = []; for (let i = 0; i <= 28; i++) { const q = i / 28 * Math.PI * 2; c.push([x + Math.cos(q) * r, y + Math.sin(q) * r]); }   // tam daire (iki yay göz biçimi veriyordu)
+    S(L, c, { w: 2.4, tone: .8, dry: .5, prof: 'even', seed: sd, per: 3 });
     if (k > .01) blot(L.cw, x, y, r * .95, .9 * k, 0, 1, sd + 2);
   }
 
   // ---------- Kundak: sarılı küçük bohça, yüz yok; beşik (alçak sepet) içinde ----------
-  function besik(L, x, y, w, X = {}) {   // örgü sepet: yuvarlak alt, açık ağız (sanduka/sandık okunmasın: köşe yok)
-    const am = X.am ?? 1, alt = INK.qpts(x - w / 2, y - 30, x, y + 190, x + w / 2, y - 30, 16);
-    mass(L.cw, [...alt], .6 * am, 3, 51, [0, y - 30, 0, y + 150, .7, 1.1]);
-    S(L, [[x - w / 2 - 10, y - 34], [x, y - 44], [x + w / 2 + 10, y - 34]], { w: 14, tone: .95, dry: .4, prof: 'even', seed: 52, am });
-    for (let k = 1; k < 4; k++) S(L, INK.qpts(x - w / 2 + k * 20, y - 30 + k * 32, x, y - 10 + k * 50, x + w / 2 - k * 20, y - 30 + k * 32, 10), { w: 3, tone: .85, dry: .75, prof: 'even', seed: 53 + k, am });   // örgü sıraları
+  // Sepet beşik, yukarıdan (ayrıntı): yuvarlak örgü kenar, açık battaniye; içinde iki kundak farklı açılarda (yatay sıra yok),
+  // kundak = sarılı damla biçimli bohça + açık tonlu küçük baş (koyu "göz" lekesi yok, yüz yok), sargı kıvrımları paralel (çapraz yok).
+  function besik(L, x, y, r, t = 0, X = {}) {
+    const am = X.am ?? 1, el = []; for (let i = 0; i <= 36; i++) { const q = i / 36 * Math.PI * 2; el.push([x + Math.cos(q) * r * 1.08, y + Math.sin(q) * r * .86]); }
+    mass(L.cw, el, .7 * am, 3, 51);
+    const ic = el.map(([u, v]) => [x + (u - x) * .82, y + (v - y) * .8]);
+    sil(L, ic, 1); mass(L.cw, ic, .16 * am, 3, 54);
+    for (let k = 0; k < 28; k++) { const q = k / 28 * Math.PI * 2, c1 = [x + Math.cos(q) * r * .9, y + Math.sin(q) * r * .7], c2 = [x + Math.cos(q + .08) * r * 1.05, y + Math.sin(q + .08) * r * .84]; S(L, [c1, c2], { w: 5, tone: .9, dry: .6, prof: 'even', seed: 300 + k, am }); }   // örgü
+    S(L, ic, { w: 6, tone: .85, dry: .5, prof: 'even', seed: 52, am, per: 3 });
+    const kun = (cx, cy, ang, sd) => {
+      const ca = Math.cos(ang), sa = Math.sin(ang), T = ([u, v]) => [cx + u * ca - v * sa, cy + u * sa + v * ca], nf = 1 + .03 * Math.sin(t * 2.2 + sd);
+      const g = [[-150, 0], [-120, -62 * nf], [-20, -76 * nf], [90, -58 * nf], [150, 0], [90, 58 * nf], [-20, 76 * nf], [-120, 62 * nf]];
+      mass(L.cw, DC.yumusat(g, 4).map(T), .42 * am, 2, sd);
+      for (let k = 0; k < 3; k++) S(L, [[-60 + k * 50, -66], [-40 + k * 50, 66]].map(T), { w: 3.5, tone: .7, dry: .6, prof: 'tip', seed: sd + 10 + k, am });
+      const bas = []; for (let i = 0; i < 20; i++) { const q = i / 20 * Math.PI * 2; bas.push([160 + Math.cos(q) * 48, Math.sin(q) * 44]); }
+      const B = bas.map(T); sil(L, B, 1); mass(L.cw, B, .2 * am, 1, sd + 20); S(L, [...B, B[0]], { w: 3, tone: .7, dry: .5, prof: 'even', seed: sd + 21, am });
+    };
+    kun(x - r * .32, y - r * .12, -.5, 61); kun(x + r * .3, y + r * .2, 2.4, 71);
   }
-  function kundak(L, x, y, s = 1, t = 0, X = {}) {   // y: battaniye hizası; nefesle hafif kabarır; açık tonlu bohça, koyu yuvarlak baş, yüz yok
-    const am = X.am ?? 1, nf = 1 + .03 * Math.sin(t * 2.2 + x * .01);
-    const g = []; for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; g.push([x + 20 * s + Math.cos(a) * 80 * s, y - 34 * s + Math.sin(a) * 36 * s * nf]); }
-    mass(L.cw, g, .32 * am, 2 * s, 61);
-    S(L, DC.yumusat(g, 1).slice(0, 12), { w: 3 * s, tone: .7, dry: .5, prof: 'even', seed: 60, am });
-    blot(L.cw, x - 66 * s, y - 42 * s, 26 * s, .85 * am, 0, 1.05, 62);    // baş: yuvarlak, yüz yok
-    for (let k = 0; k < 2; k++) S(L, [[x - 10 * s + k * 50 * s, y - 66 * s], [x + 6 * s + k * 50 * s, y - 4 * s]], { w: 3 * s, tone: .6, dry: .6, prof: 'tip', seed: 63 + k, am });   // sargı kıvrımı (paralel; çapraz değil)
-  }
-
   // ---------- Kılıç kını: kapalı, eğri, yatay; bebeklerden ayrı, beşiğin kenarında ----------
   function kin(L, x, y, len, X = {}) {
     const am = X.am ?? 1, p = qpts(x, y, x + len * .5, y - 26, x + len, y - 6, 10);
@@ -139,6 +145,6 @@ const DE = (() => {
     mass(L.cw, [[x - 40 * s, y], [x + 40 * s, y], [x + 32 * s, y - 16 * s], [x + 14 * s, y - 26 * s], [x + 10 * s, y - 70 * s], [x + 20 * s, y - 78 * s], [x - 20 * s, y - 78 * s], [x - 10 * s, y - 70 * s], [x - 14 * s, y - 26 * s], [x - 32 * s, y - 16 * s]], .95 * am, .5 * s, 91);
     blot(L.cw, x, y - 98 * s, 21 * s, .96 * am, 0, 1, 92);
   }
-  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, kundak, kin, satirlar, satranc, piyon };
+  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, kin, satirlar, satranc, piyon };
 })();
 window.DE = DE;

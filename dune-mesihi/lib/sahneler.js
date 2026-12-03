@@ -26,7 +26,7 @@ function col(L, cx, z, t, o = {}) {
   DC.camK(L, cx, 540, z, .4);
   if (o.orta !== false) DC.kumul(L, { y: o.my ?? 740, amp: 110, f: .0024, ph: (o.ph ?? 1.1) + 1.2, skew: 140, tone: .78, g0: .62, g1: 1.2, lee: .5, lw: 4, ltone: .75, seed: (o.sd ?? 3) + 2, fall: 420, x0: -1800, x1: 4800 });
   DC.camK(L, cx, 540, z, 1);
-  if (o.gy) { const c = L.cw, zp = [[-3000, o.gy - 20], [6000, o.gy - 26], [6000, 2000], [-3000, 2000]]; c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, zp, 1, 4, 6); c.restore(); INK.mass(c, zp, o.zt ?? .72, 4, 6, [0, o.gy, 0, o.gy + 400, .6, 1.25]); DC.yikama(L, -1500, o.gy, 3500, o.gy + 300, 20, .05, 61); }
+  if (o.gy) { const c = L.cw, zp = [[-3000, o.gy - 20], [6000, o.gy - 26], [6000, 2000], [-3000, 2000]]; c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, zp, 1, 4, 6); c.restore(); INK.mass(c, zp, o.zt ?? .9, 4, 6, [0, o.gy, 0, o.gy + 400, .72, 1.12]); DC.yikama(L, -1500, o.gy, 3500, o.gy + 300, 20, .05, 61); }
 }
 // iç mekân: taş duvar (pencere delikli), zemin, gece; pen: [x,y,w,h] ya da null
 function oda(L, t, o = {}) {
@@ -60,6 +60,15 @@ function basGoru(L, cx, cy, s, icerik, o = {}) {
   return { EX, EY, RX, RY };
 }
 
+// görüdeki kız: mavi kontur; önce baş, sonra A biçimli elbise, iki kısa bacak (kemer/mezar taşı biçimi okunmasın: üstü yuvarlak dikdörtgen yok)
+function kizMavi(L, x, y, s, p) {
+  const yuv = []; for (let i = 0; i <= 18; i++) { const a = i / 18 * Math.PI * 2; yuv.push([x + Math.cos(a) * 11 * s, y - 74 * s + Math.sin(a) * 12 * s]); }
+  DC.B(L, yuv, { w: 3.6, tone: .95, dry: .2, prof: 'even', seed: 901, p: clamp(p * 3) });
+  DC.B(L, [[x - 6 * s, y - 60 * s], [x - 24 * s, y - 14 * s], [x + 24 * s, y - 14 * s], [x + 6 * s, y - 60 * s]], { w: 3.6, tone: .95, dry: .2, prof: 'even', seed: 902, p: clamp(p * 3 - 1) });
+  DC.B(L, [[x - 8 * s, y - 14 * s], [x - 9 * s, y]], { w: 3.4, tone: .95, dry: .2, prof: 'even', seed: 903, p: clamp(p * 3 - 2) });
+  DC.B(L, [[x + 8 * s, y - 14 * s], [x + 9 * s, y]], { w: 3.4, tone: .95, dry: .2, prof: 'even', seed: 904, p: clamp(p * 3 - 2) });
+}
+
 // ================= A: Kanca =================
 // P01 A01 Y→O: kumda tek dik figür, önünde soluk mavi izler; "kör"de kamera yüze yaklaşır, göz yeri koyu
 plan('P01', 'A01', (L, st) => {
@@ -79,8 +88,9 @@ plan('P02', 'A02', (L, st) => {
   // kuşbakışı kumullar: hilal değil, uzun eğri sırtlar
   for (let k = 0; k < 6; k++) { const y = 90 + k * 180, p = []; for (let i = 0; i <= 10; i++) p.push([-100 + i * 210, y + Math.sin(i * .8 + k) * 40]); DC.S(L, p, { w: 30, tone: .5, dry: .85, prof: 'lens', seed: 120 + k }); }
   // geçit: iki koyu kaya kütlesi, aralarında dar boşluk (x≈1180)
-  INK.mass(L.cw, DC.yumusat([[880, 120], [1060, 60], [1150, 300], [1172, 520], [1120, 760], [960, 900], [860, 600]], 5), .66, 4, 31);   // geçidin iki yanında yuvarlak kumul gölgeleri
-  INK.mass(L.cw, DC.yumusat([[1215, 330], [1240, 560], [1300, 800], [1480, 900], [1560, 640], [1420, 380]], 5), .62, 4, 32);
+  // geçidin iki yanı: kadrajın dışına taşan uzun, düzensiz kaya sırtları (kapalı oval çift değil)
+  INK.mass(L.cw, [[700, -100], [1150, -100], [1130, 200], [1172, 420], [1166, 700], [1120, 1200], [760, 1200], [820, 700], [740, 300]], .64, 8, 31);
+  INK.mass(L.cw, [[1216, -100], [1700, -100], [1640, 400], [1720, 800], [1680, 1200], [1236, 1200], [1212, 820], [1224, 520], [1200, 240]], .6, 8, 32);
   // izler: soldan dağınık gelir, geçitte birleşir
   const gx = 1190, gy = 560, ap = clamp(t / 3);
   for (let k = 0; k < 7; k++) { const sx = 60 + vnoise(k) * 200, sy = 80 + k * 150; DC.S(L, INK.qpts(sx, sy, lerp(sx, gx, .6), lerp(sy, gy, .2), gx - 20, gy, 10), { w: 3, tone: .7, dry: .85, prof: 'even', seed: 140 + k, p: ap }); }
@@ -161,7 +171,7 @@ plan('P07', 'B03', (L, st) => {
   oda(L, t, { duvar: .55, zy: 2000 });
   cam(L, 960, 540, z);
   const kc = K(st.t, W('B03', 'çani'), .8), ks = K(st.t, W('B03', 'stilgar'), .8), on = ks;   // 0: Chani önde, 1: Stilgar önde
-  const ch = { x: 760 - 40 * (1 - on) * kc, s: 10.5 + 1 * kc * (1 - on), am: lerp(.75, 1, kc * (1 - on) + (1 - kc)) }, sg = { x: 1220 + 40 * on, s: 10.5 + 1 * on, am: lerp(.75, 1, on) };
+  const ch = { x: 760 - 40 * (1 - on) * kc, s: 10.5 + 1 * kc * (1 - on), am: 1 }, sg = { x: 1220 + 40 * on, s: 10.5 + 1 * on, am: 1 };   // öne çıkma yalnız boy ve konumla (soluk figür iskelet gibi okunuyordu)
   const ciz = [[sg, () => figur(L, sg.x, 1420, sg.s, t, { dir: -1, bas: 'yuvarlak', sakal: true, seed: 81, am: sg.am })], [ch, () => figur(L, ch.x, 1420, ch.s, t, { dir: 1, sac: 'uzun', t, seed: 82, am: ch.am })]];
   if (on > .5) ciz.reverse();
   ciz.forEach(([_, f]) => f());
@@ -261,8 +271,9 @@ plan('P15', 'D01', (L, st) => {
   const t = st.lt, z = 1 + .05 * eio(st.p);
   col(L, 960, z, t, { gy: 880, my: 720, uy: 560 });
   const par = K(st.t, W('D01', 'görü'), .6), ac = clamp(t / 4);
-  for (let k = 0; k < 24; k++) { const u = k / 23, ex = lerp(-300, 2220, u), ey = 600 + Math.abs(u - .5) * 60; DC.B(L, INK.qpts(960, 860, lerp(960, ex, .5) + (vnoise(k) - .5) * 120, lerp(860, ey, .6), ex, ey, 10), { w: lerp(5, 1.6, Math.abs(u - .5) * 2), tone: .5 + .45 * par, dry: .35, prof: 'cone', seed: 600 + k, p: ac }); }
-  figur(L, 960, 915, 3.4, t, { dir: 1, seed: 41, kolEk: [.04, .06] });
+  // yollar figürden değil, önündeki kumdan (sağda, yerde) çıkar ve ufka yayılır; figürün çevresinde ışın yok (nur/hale okunmasın)
+  for (let k = 0; k < 22; k++) { const u = k / 21, ex = lerp(900, 2300, u), ey = 610 + Math.abs(u - .5) * 30; DC.B(L, INK.qpts(1000, 1040, lerp(1000, ex, .5) + (vnoise(k) - .5) * 80, lerp(1040, ey, .55), ex, ey, 10), { w: lerp(5, 1.6, u), tone: .5 + .45 * par, dry: .35, prof: 'cone', seed: 600 + k, p: ac }); }
+  figur(L, 560, 960, 3.4, t, { dir: 1, seed: 41, kolEk: [.04, .06] });
   DC.koridor(L, .3 + .3 * K(st.t, W('D01', 'yolları'), 1.2), t, { cx: 960, w: 1300 });
   return NIGHT;
 });
@@ -271,7 +282,7 @@ plan('P16', 'D02', (L, st) => {
   const t = st.lt, z = 1 + .04 * eio(st.p);
   DC.camK(L, 960, 540, z, .1); DC.gok(L, .86, .5);
   cam(L, 960, 540, z);
-  INK.mass(L.cw, DE.rect(-200, 150, 1300, 700), .62, 2, 5);   // saray duvarı (sol), taş sıraları
+  DE.sil(L, DE.rect(-200, 150, 1300, 700), 1); INK.mass(L.cw, DE.rect(-200, 150, 1300, 700), .58, 2, 5);   // saray duvarı (sol), taş sıraları
   for (let r = 0; r < 6; r++) DC.S(L, [[-200, 220 + r * 110], [1100, 224 + r * 110]], { w: 3, tone: .7, dry: .85, prof: 'even', seed: 160 + r });
   DE.sil(L, DE.rect(820, 520, 180, 330), 1); INK.mass(L.cw, DE.rect(820, 520, 180, 330), .22, 1, 7);   // açık kapı: içerisi aydınlık
   DC.S(L, [[808, 512], [1012, 512]], { w: 12, tone: .95, dry: .4, prof: 'even', seed: 8 });
@@ -305,8 +316,8 @@ plan('P18', 'D04', (L, st) => {
   cam(L, 960, 540, z);
   INK.mass(L.cw, DE.rect(-200, -200, 2400, 1500), .5, 0, 3, [0, 0, 1920, 1080, .8, 1.1]); DC.yikama(L, -100, -100, 2000, 1100, 30, .06, 18);
   for (let k = 0; k < 9; k++) { const sx = -100 + k * 120, sy = k % 2 ? -50 : 1130; DC.S(L, INK.qpts(sx, sy, 600, 540 + (k - 4) * 40, 900, 540, 10), { w: 3.4, tone: .7, dry: .85, prof: 'even', seed: 800 + k }); }
-  INK.mass(L.cw, DC.yumusat([[900, 60], [1260, -40], [1560, 160], [1500, 420], [1180, 500], [930, 492]], 5), .66, 4, 33);
-  INK.mass(L.cw, DC.yumusat([[930, 592], [1180, 590], [1480, 690], [1560, 980], [1220, 1100], [910, 960]], 5), .66, 4, 34);
+  INK.mass(L.cw, [[880, -100], [2100, -100], [2100, 420], [1500, 470], [1200, 500], [930, 496]], .64, 8, 33);   // kadraj dışına taşan iki uzun sırt
+  INK.mass(L.cw, [[930, 590], [1200, 596], [1500, 640], [2100, 700], [2100, 1200], [880, 1200]], .64, 8, 34);
   // kuşbakışı figür: omuz ovali + baş, yürürken hafif sallanır
   const fx = 900 + t * 40, fy = 542 + Math.sin(t * 6) * 2;
   INK.mass(L.cw, DC.yumusat([[fx - 14, fy - 22], [fx + 10, fy - 20], [fx + 14, fy], [fx + 10, fy + 20], [fx - 14, fy + 22], [fx - 18, fy]], 4), .95, .5, 35); INK.blot(L.cw, fx + 4, fy, 11, .98, 0, 1, 36);
@@ -350,15 +361,10 @@ plan('P21', 'E03', (L, st) => {
   const t = st.lt, z = 1 + .04 * eio(st.p);
   cam(L, 960, 540, z);
   DE.delikli(L.cw, DE.rect(-200, -200, 2400, 1500), [DC.basPts(1080, 560, 680)], .86, [0, 0, 0, 1080, .95, 1.05]); DC.yikama(L, -200, -100, 2100, 1100, 24, .03, 91);
-  const kz = K(st.t, W('E03', 'kız'), 1.2);
+  const kz = K(st.t, W('E03', 'görüsü'), 1.6);   // görü sözcüğünde belirmeye başlar, "kız"da tamam
   basGoru(L, 1080, 560, 680, L2 => {
     INK.mass(L2.cw, DE.rect(600, -100, 1100, 800), .55, 0, 3, [0, 120, 0, 400, 1, .3]);
-    // kız: basit mavi kontur siluet (küçük, dik), görüde
-    const x = 1130, y = 410, s = 1.6;
-    const kon = [[x - 10 * s, y], [x - 12 * s, y - 40 * s], [x - 6 * s, y - 58 * s], [x + 6 * s, y - 58 * s], [x + 12 * s, y - 40 * s], [x + 10 * s, y]];
-    DC.B(L2, kon, { w: 4, tone: .95, dry: .2, prof: 'even', seed: 901, p: kz });
-    const yuv = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI * 2; yuv.push([x + Math.cos(a) * 10 * s, y - 70 * s + Math.sin(a) * 11 * s]); }
-    DC.B(L2, yuv, { w: 4, tone: .95, dry: .2, prof: 'even', seed: 902, p: kz });
+    kizMavi(L2, 1130, 400, 1.7, kz);
   });
   DC.koridor(L, .5 + .2 * eio(st.p), t, { cx: 1080, w: 1100 });
   return NIGHT;
@@ -383,7 +389,7 @@ plan('P23', 'F01', (L, st) => {
   const gor = K(st.t, W('F01', 'görmüş'), 1), ger = K(st.t, W('F01', 'gidiyor'), 1.2);
   const hx = 1080, hw = 280, hh = 200, gy = 800;
   DC.B(L, [[hx, gy], [hx, gy - hh], [hx + hw, gy - hh], [hx + hw, gy]], { w: 4, tone: .9 * (1 - ger * .7), dry: .2, prof: 'even', seed: 951, p: gor });
-  evs.forEach(([x, w, h], i) => { if (x === hx) { if (ger > 0) DE.ev(L, x, gy, hw, hh, { am: ger, seed: 30 + i }); } else DE.ev(L, x, gy, w, h, { seed: 30 + i, tone: .72 + (i % 2) * .08 }); });
+  evs.forEach(([x, w, h], i) => { if (x === hx) { if (ger > 0) DE.ev(L, x, gy, hw, hh, { am: ger, seed: 30 + i }); } else DE.ev(L, x, gy, w, h, { seed: 30 + i, tone: .52 + (i % 2) * .08 }); });
   if (ger > 0) DE.isik(L, hx + hw * .3, gy - hh * .62, 26, .9 * ger);
   const c = L.cw, zp = [[-300, gy], [2300, gy], [2300, 1400], [-300, 1400]]; c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, zp, 1, 3, 1); c.restore(); INK.mass(c, zp, .6, 3, 1, [0, gy, 0, 1100, .6, 1.2]);
   figur(L, 520, 960, 3.6, t, { yuru: true, hiz: .9, dir: 1, seed: 41 });
@@ -477,14 +483,12 @@ plan('P30', 'G02', (L, st) => {
 // P31 G03 A: beşikte iki kundak (yüz yok, nefesle kabarır: canlı); görüdeki tek mavi kız silueti yanlarında belirir, biri eşleşmez
 plan('P31', 'G03', (L, st) => {
   const t = st.lt, z = 1 + .05 * eio(st.p);
-  oda(L, t, { zy: 2000, duvar: .66 });
-  cam(L, 960, 640, 1.45 * z);
-  INK.mass(L.cw, DC.yumusat([[560, 640], [1360, 630], [1340, 720], [580, 730]], 3), .12, 2, 3);   // battaniye
-  DE.besik(L, 960, 680, 860);
-  DE.kundak(L, 800, 676, 1.25, t); DE.kundak(L, 1110, 676, 1.25, t + 1.3);
+  cam(L, 960, 600, z);
+  DE.masa(L, .62, 31);   // yukarıdan: zemin (halı/taş), sepet üstünde
+  DE.besik(L, 900, 640, 420, t);
   const kz = K(st.t, W('G03', 'kız'), 1);
-  const x = 1340, y = 600, s = 1.1;   // görüdeki tek kız: beşiğin yanında, kundakların dışında
-  DC.B(L, [[x - 34 * s, y], [x - 36 * s, y - 60 * s], [x + 36 * s, y - 60 * s], [x + 34 * s, y]], { w: 4, tone: .9, dry: .2, prof: 'even', seed: 971, p: kz });
+  const x = 1520, y = 880, s = 1.8;   // görüdeki tek kız: sepetin yanında, kundakların dışında
+  kizMavi(L, x, y, s, kz);
   return ICERI;
 });
 // P32 G04 Y ◆: mavi görü çizgileri titrer ve söner (görünün yanılması)
@@ -518,7 +522,7 @@ plan('P34', 'G06', (L, st) => {
   DE.ev(L, -100, 880, 900, 560, { seed: 91, tone: .45 });
   DE.kapi(L, 300, 880, 180, 340, 0);
   const kf = K(st.t, W('G06', 'kafeste'), .6) * (1 - K(st.t, W('G06', 'kafeste') + 1.6, .8));
-  if (kf > 0) { for (let k = 0; k < 7; k++) DC.S(L, [[1200 + k * 70, 260], [1200 + k * 70, 760]], { w: 12, tone: .6 * kf, dry: .3, prof: 'even', seed: 990 + k }); DC.S(L, [[1180, 250], [1640, 250]], { w: 14, tone: .6 * kf, dry: .3, prof: 'even', seed: 998 }); DC.S(L, [[1180, 770], [1640, 770]], { w: 14, tone: .6 * kf, dry: .3, prof: 'even', seed: 999 }); }
+  if (kf > 0) { for (let k = 0; k < 6; k++) DC.S(L, [[40 + k * 56, 400], [40 + k * 56, 780]], { w: 10, tone: .5 * kf, dry: .3, prof: 'even', seed: 990 + k }); DC.S(L, [[20, 392], [340, 392]], { w: 12, tone: .5 * kf, dry: .3, prof: 'even', seed: 998 }); DC.S(L, [[20, 788], [340, 788]], { w: 12, tone: .5 * kf, dry: .3, prof: 'even', seed: 999 }); }   // evin duvarına düşen gölge; Paul'den uzakta (onu hapseder gibi değil)
   const c = L.cw, zp = [[-300, 880], [2300, 880], [2300, 1400], [-300, 1400]]; c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, zp, 1, 3, 1); c.restore(); INK.mass(c, zp, .6, 3, 1, [0, 880, 0, 1100, .6, 1.2]);
   figur(L, 620, 895, 5.4, t, { yuru: true, hiz: .4, dir: 1, seed: 41 });
   return NIGHT;
@@ -528,12 +532,11 @@ plan('P34', 'G06', (L, st) => {
 // P35 H01 A: iki kundak beşikte; eski kılıç kını beşiğin önünde yatay (bebeklerin üstünde değil; kabzasız: haç okunmasın)
 plan('P35', 'H01', (L, st) => {
   const t = st.lt, z = 1 + .05 * eio(st.p);
-  oda(L, t, { zy: 2000, duvar: .66 });
-  cam(L, 960, 700, 1.35 * z);
-  DE.besik(L, 960, 660, 860);
-  DE.kundak(L, 800, 656, 1.25, t); DE.kundak(L, 1110, 656, 1.25, t + 1.3);
+  cam(L, 960, 600, z);
+  DE.masa(L, .62, 35);
+  DE.besik(L, 900, 640, 420, t);
   const kn = K(st.t, W('H01', 'babasının'), 1);
-  DE.kin(L, lerp(1900, 760, eio(kn)), 900, 420);   // beşiğin önünde, yerde
+  DE.kin(L, lerp(2000, 1400, eio(kn)), 1000, 380);   // sepetin yanında, yerde (bebeklerin üstünde değil)
   return ICERI;
 });
 // P36 H02 G: koridor tamamen açılır: uçsuz çöl, tek dik figür yürür (K3 klibi), mavi yok
@@ -623,8 +626,12 @@ plan('P42', 'J02', (L, st) => {
 plan('P43', 'J03', (L, st) => {
   const t = st.lt, z = 1 + .03 * eio(st.p);
   col(L, 960, z, t, { gy: 760, my: 680 });
-  DC.S(L, INK.qpts(960, 1180, 860, 900, 420, 768, 12), { w: 150, tone: .42, dry: .8, prof: 'cone', seed: 431 });   // iki yol: yerde, ufka doğru incelir
-  DC.S(L, INK.qpts(960, 1180, 1060, 900, 1500, 768, 12), { w: 150, tone: .42, dry: .8, prof: 'cone', seed: 432 });
+  // iki yol: yerde açık (kum izi), ufka doğru incelir; kamera ikisinin arasında
+  { const c = L.cw; c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.4)';
+    for (const [cx1, ex] of [[860, 420], [1060, 1500]]) { const q = u => [(1 - u) * (1 - u) * 960 + 2 * u * (1 - u) * cx1 + u * u * ex, (1 - u) * (1 - u) * 1180 + 2 * u * (1 - u) * 900 + u * u * 768], A = [], B = [];
+      for (let k = 0; k <= 20; k++) { const u = k / 20, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + .01)), dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1, w = lerp(80, 5, u); A.push([x - dy / l * w, y + dx / l * w]); B.push([x + dy / l * w, y - dx / l * w]); }
+      c.fill(DE.yol2D([...A, ...B.reverse()])); }
+    c.restore(); }
   DC.kumAkisi(L, t, 760, 1060, 0, 1920, 20, .8);
   return NIGHT;
 });

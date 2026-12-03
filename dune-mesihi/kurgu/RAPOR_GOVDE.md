@@ -1,0 +1,87 @@
+# Dune Mesihi: gövde raporu (set sahibi, 3 Aralık)
+
+Render yapılmadı (ses yok). Ortak dosyalar (`PLANLAR.md`, `timeline.js`) değiştirilmedi. Commit yok.
+
+## Kurulum
+| Dosya | Ne |
+|---|---|
+| `film.html` | `ran/film.html` düzeni: `lib/ink.bundle.js` → `../araclar/hareket/hareket.js` → `lib/dune_cizim.js` → `lib/dune_ek.js` → `./timeline.js` → `lib/film.js` → `lib/sahneler.js` → `lib/main.js` |
+| `lib/ink.bundle.js`, `lib/film.js` | `kapi/lib`'den, değişmedi (`Wd` normalizasyonu Ran'daki gibi: küçük harf, Türkçe; `timeline.js` WORDS ile uyumlu, "kelime yok" uyarısı çıkmadı) |
+| `lib/dune_cizim.js` | `kapi/lib`'den. Eklenenler: arka kol ve bacak gövdeyle aynı koyulukta (merkez K3 notu); `etek` (uzun elbise), `sac: 'uzun'` (açık, dalgalı, alnı örtmez), `bas: 'yuvarlak'` + `sakal` (Stilgar), Stilgar `egik` (efendim'de baş eğilir) |
+| `lib/dune_ek.js` | yeni ilkeller: basamaklı alçak saray (dar yarık pencereli, kubbesiz), ev, kapı (altından ışık), masa, kitap, sayfa, el, gezegen, sepet beşik + kundaklar (yukarıdan), kın, okunmaz satırlar, satranç, piyon |
+| `lib/sahneler.js` | 44 plan, `PLANLAR.md` ile aynı numara ve bağlar |
+| `lib/main.js` | Ran'ınki + `window.OLC` (kare başı ölçüm) ve `PLANLAR()` |
+| `fonts.css`, `fonts/` | Bebas + Cormorant (500, 600, italik 500) |
+| `tools/kare.js` | `ozet` (her planın ortası → `kurgu/kareler/Pxx.jpg`, 960×540), `donma`, `tek`, `coklu` |
+| `tools/ozet_yap.py` | `kurgu/ozet.png` kontak sayfası (plan no, bağ, ölçek) |
+
+## Çıktılar
+- `kurgu/ozet.png`: 44 planın orta karesi yan yana.
+- `kurgu/kareler/P01.jpg` … `P44.jpg`.
+- `kurgu/planlar_olcum.json`: kare başı ölçüm.
+- `kurgu/donma.json`: donma ölçümü.
+
+## Ölçümler
+- Kare başı çizim (2D) medyan 22,8 ms, en çok 80 ms. Birleştirme (WebGL, SwiftShader) medyan 571 ms, en çok 748 ms.
+- 351,6 sn × 30 fps ≈ 10.550 kare. Tek işçiyle ~1,8 sa; 4 işçiyle ~30–40 dk (tahmin, ölçülmedi).
+- **Donma:** her plan 1 sn arayla örneklendi. Ölçüt: 240×135 küçültmede bir önceki örnekle değişen piksel oranı > %0,2 ya da yerel fark > 40. 5 sn'yi aşan eylemsiz aralık çıkmadı.
+  - En uzunlar: P44 4,0 sn (bitiş ekranı; figür söndükten sonra yalnız kum akışı ve yavaş yaklaşma), P24/P27/P39/P40 1,0 sn.
+  - Diğer bütün planlarda durgun aralık 0.
+  - Kamera yaklaşması da değişim sayılıyor; bu ölçüt "ekranda bir şey hareket ediyor" demek, "olay oluyor" demek değil.
+
+## Plan notları (PLANLAR.md'den sapmalar; başkanın onayına)
+- **P04:** sayfadaki yol figürün önünden yerde sağa gider ve ikiye ayrılır. Planda yol başın üstünden yukarı doğru ayrılıyordu; başın üstünde "V" hale ya da boynuz gibi okunuyordu.
+- **P15:** mavi yollar figürden değil, figürün sağındaki kumdan çıkıp ufka yayılıyor. Figürden ışınsal çıkan yollar "nur" okunuyordu.
+- **P31 / P35:** "iki kundak" yukarıdan görülen yuvarlak örgü sepette, farklı açılarda yatan iki sarılı bohça. Başlar açık tonlu, yüz yok; nefesle kabarıyorlar. Ayrıntı aşağıda.
+- **P35:** kın bebeklerin üstünde değil, sepetin yanında yerde duruyor. Kın kabzasız (haç okunmasın).
+- **P34:** kafes gölgesi evin duvarına düşüyor. Yalnız dikey parmaklık ve üst/alt ray var; Paul'den uzakta, onu içine almıyor.
+- **P08:** pencere geniş; imparatoriçe pencerenin önünde değil, yanında duruyor (koyu giysi + açık dikey şerit haç okunmasın).
+- **P20:** kupa mat kil, ayaksız, parıltısız. El yandan geliyor: geniş yen, aralıklı kısa parmaklar. Ayrıntı aşağıda.
+- **P21 / P31:** görüdeki kız aynı mavi kontur: baş, A biçimli elbise, iki kısa bacak.
+- **P07, P25:** ölçek ve öne çıkma yalnız boy ve konumla. Soluklaştırılmış figür iskelet gibi okunuyordu.
+- **P02, P18:** kuşbakışı figür omuz ovali + baş. Geçidin iki yanı kadraj dışına taşan uzun kaya sırtları. İlk denemedeki kapalı oval çift kahve çekirdeği / cinsel biçim, üst üste iki oval de "8" gibi okunuyordu.
+- **P17:** ad sürekli dalga çizgisi değil, kopuk harf halkaları. Dalga yılan/solucan gibi okunuyordu; solucan hiç görünmeyecek.
+- **P24:** "patlama"da 0,25 sn'de kâğıt beyazına çıkan tek flaş var, 2 sn'de iniyor. Işığa duyarlılık için tek ve yumuşak tuttum.
+
+## Kendi hassasiyet taramam (tam boy, `kanal/HASSASIYET.md` listesi)
+Yakalayıp düzelttiklerim:
+1. **P17:** dalga biçimli "ad" yılan/solucan gibi okunuyordu; kopuk harf halkasına çevrildi.
+2. **P02, P18:** kapalı oval çift (kahve çekirdeği / cinsel biçim, "8"); kadraj dışına taşan sırtlara çevrildi.
+3. **P04:** başın üstünde "V" (hale, boynuz); yol yere alındı.
+4. **P15:** figürden ışınsal mavi yollar (nur); kaynak yere ve figürden uzağa alındı.
+5. **P20:** yukarıdan sarkan tek parça koyu el, parmak gibi okunuyordu (fallik). Yandan gelen, aralıklı parmaklı ele çevrildi. Tane düzensiz ve küçük; damla biçimi yok, kırmızı yok.
+6. **P31 / P35:** üç ara deneme atıldı:
+   - yandan görülen sepet: kayık, tabut, sanduka;
+   - yatan iki bohça: sedye;
+   - iki koyu baş + kavisli kenar: gülen yüz;
+   - elips sepet içinde iki koyu baş: iki göz.
+   Son hâl: yuvarlak sepet yukarıdan, başlar açık tonlu, bohçalar farklı açılarda.
+7. **P31 (görüdeki kız):** üstü yuvarlak dikdörtgen kontur kemer ya da mezar taşı okunuyordu; insan konturuna çevrildi.
+8. **P09:** gezegenler iki yayla çizilince göz biçimi oluyordu; tam daire yapıldı, tek kontur, halka tarama yok.
+9. **P34:** kafes Paul'ün üstüne biniyordu ("tutsak Paul"); duvara ve uzağa alındı.
+10. **P05, P06, P25:** figürler aynı boyda tek sıra hâlinde saf okunabiliyordu. Boy, derinlik ve yön karıştırıldı; hepsi dik, eğilen yok.
+11. **P16, P23, P29, P30, P34:** ev ve saray duvarları gökle üst üste binip simsiyah blok oluyordu; önce gök siliniyor, sonra açık taş tonu ve taş sıraları çiziliyor.
+12. **P07:** soluk Stilgar iskelet ya da zombi gibiydi; tam koyuluk.
+
+Özel bakılanlar (görevdeki liste):
+- **P06:** saray düz, basamaklı, kubbesiz; kalabalık dik ve dağınık; "mesih"te yalnız kollar hafifçe kımıldıyor (secde, el kaldırma yok).
+- **P09:** sancak ve hilal yok; gezegenler tam daire; yürüyenler dağınık sütunlar.
+- **P13:** yalnız nokta (delik) ışıklar; simge, haç ya da yıldız biçimi yok.
+- **P16:** gölge ve iz koyu mürekkep, mavi değil; "hayaletinin"de uzuyor; kapı içeriden aydınlık.
+- **P20:** kan okunmuyor (tane küçük ve gri, damla biçimi yok).
+- **P24:** yara yok, silah biçimi yok; yalnız beyaz ışık ve kararma.
+- **P26:** figür ayakta, zemine basıyor, üstünde hiçbir şey yok (ölü ya da asılı okunmuyor); rüzgâr ayaklarına kum taşıyor.
+- **P31:** yukarıdaki son hâl.
+- **P39:** el gölgesi yumuşak, parmak biçimi seçilmiyor; piyon kısa ve geniş tabanlı.
+
+## Açık riskler
+1. **P31/P35'in son hâli** de küçük boyda "iki ayakkabı tabanı" gibi okunabilir. Bir göz daha bakmalı (Fable).
+2. **P21/P32:** kafatası içindeki açık oval K kapağıyla aynı dil; "açık kafatası" okuması tamamen sıfır değil (K3 Tur 2'de not edilmişti).
+3. **P15:** yerden bir noktadan çıkan mavi yelpaze, figürden uzakta da olsa küçük boyda "ışın" gibi okunabilir.
+4. **P42:** büyük ayak izi küçük boyda biçimsiz bir leke ya da el izi gibi.
+5. **P43:** iki açık yol küçük boyda "V" ya da kuş gibi; perspektif zayıf.
+6. **P44:** bitiş ekranı öğelerinin yeri (sol üst, sağ) boş bırakıldı; son 20 sn'nin tarifi son kareden yapılmalı.
+7. **Görünürlük:** bazı sözcüğe bağlı eylemler (P21'de kız, P23'te ışıklı pencere, P30'da ışığın sönmesi) orta karede görünmüyor, çünkü sözcük planın ikinci yarısında. Ses gelince `timeline.js` yenilenir, planlar kendiliğinden kayar.
+8. **Ölçek kuralı** `PLANLAR.md`'ye uyuyor. P31 ve P35 aynı çerçeveyi kullanıyor (ikisi de A, ardışık değil); tekrar gibi görünebilir.
+9. **Figürler kaba:** Stilgar'ın başı ve sakalı küçük boyda belirsiz; Chani'nin saçı bazı açılarda pelerin gibi.
+10. **P24 flaşı:** tek ve yumuşak; ışığa duyarlılık açısından yine de kontrol edilmeli.
