@@ -3,7 +3,7 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Önce (10 Aralık'tan önce, bir kez)
-- **"Filozofların bedeli" oynatma listesini aç** (merkezin seri kuralı): Studio → İçerik → Oynatma listeleri → Yeni oynatma listesi. Ad: `Filozofların bedeli`. Açıklama: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır." Sırayla: Sokrates, Epiktetos, Seneca, Marcus Aurelius, Aristoteles. Bu bölümün bitiş ekranının büyük öğesi bu liste.
+- ~~"Filozofların bedeli" oynatma listesini aç~~ **açıldı (3 Aralık).** Yalnız bu videoyu listeye ekle (merkezin seri kuralı): Studio → İçerik → Oynatma listeleri → Yeni oynatma listesi. Ad: `Filozofların bedeli`. Açıklama: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır." Sırayla: Sokrates, Epiktetos, Seneca, Marcus Aurelius, Aristoteles. Bu bölümün bitiş ekranının büyük öğesi bu liste.
 
 ## Zamanlama (Europe/Istanbul)
 - **Uzun video:** 16 Aralık 2026 çarşamba, 18:00 (3 Aralık: seri üç günde bir; önce 18 Aralık).

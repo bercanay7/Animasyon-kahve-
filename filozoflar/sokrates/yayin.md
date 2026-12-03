@@ -3,7 +3,7 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Önce (bir kez, seri için):** Studio'da "Filozofların bedeli" adında herkese açık bir oynatma listesi aç; Sokrates'i ilk sıraya koy. Sonraki her bölüm yayına girince listeye eklenir; bitiş ekranlarının büyük öğesi bu liste olur.
+- **Önce (bir kez, seri için):** "Filozofların bedeli" listesi açıldı (3 Aralık); listenin herkese açık olduğundan emin ol; Sokrates'i ilk sıraya koy. Sonraki her bölüm yayına girince listeye eklenir; bitiş ekranlarının büyük öğesi bu liste olur.
 - **Uzun video:** 10 Aralık 2026 Perşembe, 18:00 (3 Aralık takvim güncellemesi: seri öne çekildi; dört günde bir).
 - **Ölçüm:** 48. saat 12 Aralık 18:00, 7. gün 17 Aralık. Tahminler: `tahminler.md` (SK1–SK3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
 - Bir önceki videonun 48. saat ölçümü bu video yayına girmeden alınır.

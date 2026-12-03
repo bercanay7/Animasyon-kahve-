@@ -21,6 +21,7 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Seneca K4) yetişkin–çocuk fiziksel yakınlığı: çocuk yetişkinin dizleri arasında, yüz yüze çok yakın, boyuna yakın el; iple sarkan fener ya da kıvrık direk (darağacı); yüzüstü yaslanan figür (ceset); bilek yakın planı (yöntem tarifi).
 - (Epiktetos K4) diz çöken figürün başı ya da elleri ayaktaki figürün bel ve kasık hizasında (uygunsuz); el ele yürüyen iki figür, tutsak ve asker; kalça hizasında uzun yuvarlak nesne (fallik; sandalet bağı da); ayaklı kandil ya da şamdan (T, haç); bilekte halka (pranga); kırmızı saç bandı (kan çizgisi); kapakta küçük boyda bacak ya da incik (kütük, sopa).
 - (Marcus K4) kalabalığın kürsüye avuç açık kaldırdığı kollar (toplu selam, hükümdara tapınma: kollar iner, sayan eller göğüs hizasında); ölüm döşeğinde yeşil örtü (sanduka örtüsü: sıcak kahve); başın arkasında konturlu elips yastık (hale: köşeli, konturuz).
+- (Aristoteles K3) kölelik konusunda çıplak, saf siyah insan uzvu (kapakta "KÖLE" yazısının yanında soldan giren siyah kol: ırk temelli kölelik okunur). Kölelik anlatılan karede el ten rengi olur, kurye kolu kumaş yenle verilir.
 - (Seri motoru, 3 Aralık) **karikatür birleşimi motorun varsayılanından doğabiliyor:** koyu siluet + bembeyaz göz akı + sıkı kıvırcık yuvarlak saç. Seneca'daki çocuk Neron ve Marcus'un kapak başı bu yüzden düzeltildi. Göz küçük ve sıcak tonda; Roma figürlerinde saç düz ya da kısa bukle (Neron: alna dökülen kâkül), top gibi kıvırcık değil.
 
 ## Seneca K4 (2 Aralık, set sahiplerinin ve Fable'ın yakaladıkları)

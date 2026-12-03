@@ -3,6 +3,7 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. YouTube'un kendi zamanlaması kullanıldığı için yükleme bittikten sonra bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
+- **YENİ TARİH (3 Aralık, kullanıcı onayladı): 3 Ocak 2027 pazar 18:00.** Ölçüm: 48. saat 5 Ocak, 7. gün 10 Ocak. Önceki video Lale (30 Aralık). Aşağıdaki eski tarihler geçersiz.
 - **Uzun video (öneri):** 14 Aralık 2026 Pazartesi, 18:00. Dört günde bir düzeninin sıradaki yuvası (Frankenstein 6 Aralık, Lale Çılgınlığı 10 Aralık; 27 Kasım'da yer değiştirdiler). Takvim kullanıcının; başka güne alınırsa yalnız bu satır ve ölçüm günleri değişir.
 - **Ölçüm:** 48. saat 16 Aralık 18:00; 7. gün 21 Aralık. Lale'nin 48. saat ölçümü (12 Aralık) bu video yayına girmeden alınır.
 
