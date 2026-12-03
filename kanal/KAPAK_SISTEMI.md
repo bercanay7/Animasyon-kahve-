@@ -39,3 +39,11 @@ Kapak sistemi gösterim sorununun küçük bir parçasıdır. Tıklama oranı za
 - konu dışı Shorts üretmemek.
 
 - **Test gözlemi (30 Kasım, iki video; kural değil):** eylem ya da bedel söyleyen yazı, yer gösteren yazıyı geçti: Narkissos "ANLADI. YİNE DE GİDEMEDİ." %61 / "O BENİM" %38; Dorian "BİRKAÇ CÜMLE YETTİ" %59 / "GERÇEK YÜZÜ BURADA" %40 (48. saat, testler sürüyor). Üçüncü videoda da görülürse kapak yazısı kuralına girer.
+
+## Kapak hunisi (3 Aralık 2026; deneme, ilk video Aristoteles)
+Kullanıcı onayladı. Fikir şu: kapak çizmek ucuzladı ama tartışmak ucuzlamadı. İki taslak çizip aralarında karar vermek yerine çok taslak çizilir, ucuz testlerle elenir. Paketleme kanalın asıl darboğazı (Dorian: 3,9 B gösterim, TO %1,5). Trafik az olduğu için gerçek testte en çok 2–3 kapak ayrışır, bu yüzden eleme YouTube'dan önce yapılır.
+1. **8–10 kapak**, her biri ayrı bir vaatle (ayrı kelime, ayrı nesne ya da ayrı an), gerçek film karesinden. Kurallar 1–6 geçerli. Aynı vaadin iki yazılışı ayrı kapak sayılmaz.
+2. **Ucuz eleme**, test setiyle: 168×94 ve 120×68 küçültmede yazı okunuyor mu, odak haritasında (`araclar/kapak/odak.py`) tek odak var mı, rakip akışta (`rakip_akis.py`) ayrışıyor mu, simge ve kelime taraması temiz mi? Geçemeyen kapak elenir; elenme gerekçesi tek satırla `uretim_plani.md`'ye yazılır.
+3. **Üç kapak seçilir:** başkan ve Fable ayrı ayrı sıralar, gerekçesiyle. Fable'ın bulgusu yine iddiadır.
+4. **YouTube "Test ve karşılaştır"**: üç kapakla (YouTube üçe izin veriyor).
+- Bu bir **sapmadır** ("iki kapak taslağı" varsayılanından). Sınanabilir tahmini `analiz/tahminler.md` → KH1. Tutarsa varsayılan "huni" olur, tutmazsa iki taslağa dönülür.

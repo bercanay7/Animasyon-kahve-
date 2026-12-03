@@ -13,6 +13,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
   - **Veriyle doğrulanmış varsayılan** (senaryo, görüntü, kapak kuralları): uygulanır; bir video bilerek sapabilir. Sapma `uretim_plani.md`'ye gerekçesiyle ve `analiz/tahminler.md`'ye sınanabilir tahmin olarak yazılır, 48. saatte ölçülür.
   - **İlke (bakış, `kanal/BAKIS.md`):** pusula, kalıp değil. Yapıdan yapıya değişir; hangi ilkenin bu videoda neden uymadığı plana bir satırla yazılır.
   - Ölçü: sapmak serbest, sessiz sapmak değil. Her şey esnerse kanal yine dağılır.
+  - **Kural da ölür (3 Aralık):** varsayılan kuralların kanıtı ve indirme düzeni `kanal/KURAL_DENETIMI.md`'de (üst üste iki tutmayan tahmin → ilke). Denenip olmayanlar `kanal/IMKANSIZ.md`'ye yazılır; sınanmamış "yapılmaz" kural gibi uygulanmaz.
 
 ## Kanal ve kullanıcı
 - **Kanal:** YouTube'da "Zaman Kuryesi" (@ZamanKuryesi). Türkçe animasyonlu anlatım: mit, tarih, felsefe, psikoloji, kitap, film.
@@ -28,8 +29,8 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".
-  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür: 26 Aralık Stanford, 30 Aralık Lale (tampon); 1 Ocak beş bölümün derlemesi (kullanıcının önerisi, ek yayın; `filozoflar/DERLEME.md`); ikinci seri en erken 3 Ocak (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
-  - **Tampon (bitmiş, tarihsiz):** Lale Çılgınlığı, Çernobil, Stanford. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır; tampon seriden sonra kullanılır.
+  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür (tampon aşağıda); 1 Ocak 20:00 beş bölümün derlemesi (kullanıcının önerisi, ek yayın; `filozoflar/DERLEME.md`); ikinci seri en erken 7 Ocak 2027 (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
+  - **Tampon (3 Aralık, tarih verildi):** Stanford 26 Aralık, Lale 30 Aralık, Çernobil 3 Ocak 2027. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır. Bitmiş iş tarihsiz bekletilmez: yayınlanmayan video öğrenme getirmez.
   - Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**. Kanalın sesidir, değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur, ezberden yazılmaz.
 - **Kredi harcayan üretim** (ElevenLabs, Abracadabrax): yalnız kullanıcı açıkça istediğinde.

@@ -9,20 +9,21 @@ Kullanıcının önerisi (3 Aralık): seri bitince beş bölüm tek parça hâli
 - **Risk:** derleme, bölümlerin izlenmesini bir miktar emebilir. Bu yüzden her bölümün 7. gün ölçümü alındıktan sonra yayınlanır. Kanalın kendi videolarından derleme "yeniden kullanılmış içerik" sayılmaz. Yine de açıklamanın ilk satırı bunun serinin beş bölümü olduğunu söyler, yeni bir video gibi sunulmaz.
 
 ## Tarih
-**1 Ocak 2027 cuma 18:00.** Resmî tatil, TV izlemesi yüksek. Aristoteles'in 7. gün ölçümü 29 Aralık'ta alınmış olur.
+**1 Ocak 2027 cuma 20:00.** Resmî tatil akşamı, TV izlemesi yüksek. Aristoteles'in 7. gün ölçümü 29 Aralık'ta alınmış olur.
+
+Saat 18:00 değil 20:00, çünkü Lale'nin 48. saat ölçümü 1 Ocak 18:00'de ve yeni yayından önce alınır.
 
 Derleme takvimde ek yayın sayılır, dört günlük düzenin yerini almaz.
 
-Seri sonrası takvim (merkezin kararı):
+Seri sonrası takvim (tampon tarihleri 3 Aralık'ta başka bir sohbette verildi, `CLAUDE.md`):
 
 | Tarih | Yayın |
 |---|---|
-| 26 Aralık cumartesi | Stanford (tampon) |
-| 30 Aralık çarşamba | Lale Çılgınlığı (tampon) |
-| 1 Ocak cuma | Derleme |
-| en erken 3 Ocak pazar | Yeni serinin ilk bölümü (`seri-2/BRIEF.md`) |
-
-Çernobil, kullanıcının kararıyla belirsiz süre ertelendi.
+| 26 Aralık cumartesi | Stanford |
+| 30 Aralık çarşamba | Lale Çılgınlığı |
+| 1 Ocak cuma 20:00 | Derleme |
+| 3 Ocak pazar | Çernobil |
+| en erken 7 Ocak perşembe | Yeni serinin ilk bölümü (`seri-2/BRIEF.md`) |
 
 ## Kurgu kuralları
 1. **Kaynak.** Her bölüm depodaki kendi hattından yeniden render edilir (`filozoflar/<bölüm>/render.js`, `vo/`, `audio/`). Teslim mp4'leri depoda yok; render için gerekmez. Ses düzeyi beş bölümde aynı olmalı: −14 LUFS, −1 dBTP, birleşimde yeniden ölçülür.

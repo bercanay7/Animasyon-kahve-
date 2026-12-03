@@ -14,8 +14,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
 - `filozoflar/DERLEME.md`: seri sonrası takvim
 
 ## Takvim
-- Seri sonrası: 26 Aralık Stanford, 30 Aralık Lale, 1 Ocak derleme.
-- Yeni serinin ilk bölümü **en erken 3 Ocak 2027 pazar 18:00**. Serinin ritmini sen öner (üç ya da dört günde bir) ve gerekçesini yaz. Ritim, ilk serinin 48. saat verisiyle sınanır.
+- Seri sonrası: 26 Aralık Stanford, 30 Aralık Lale, 1 Ocak derleme (20:00), 3 Ocak Çernobil.
+- Yeni serinin ilk bölümü **en erken 7 Ocak 2027 perşembe 18:00**. Serinin ritmini sen öner (üç ya da dört günde bir) ve gerekçesini yaz. Ritim, ilk serinin 48. saat verisiyle sınanır.
 - **Veri günleri:**
   - Sokrates 48. saat: 12 Aralık
   - Şerit denemesinin hükmü (Ş1–Ş2): 13 Aralık
