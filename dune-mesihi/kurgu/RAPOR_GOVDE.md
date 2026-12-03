@@ -135,3 +135,25 @@ Sapmaların hepsi kabul edildi (P04, P15, P31/P35 sepet, P34, P08, P17). Bu turd
 **Tur 3'te açık kalanlar:**
 - P35'in kavrama hareketi küçük, yalnız parmak boyu değişiyor; sözcüğe bağlı eylem ince.
 - Mavi kız çizilirken (baş, sonra gövde) bir an soru işareti gibi duruyor. Tamamlanınca insan konturu.
+
+## Tur 4 (merkezin simge taraması, 3 Aralık)
+1. **P17 (durdurucuydu):** kumdaki "ad" ve bütün çizgi, halka ve kıvrımlar kaldırıldı. Yeni plan (A ölçek kaldı):
+   - Yakın kum yüzeyine düşen tek insan gölgesi: iki ayrı bacak, gövdeye bitişik kollar, omuz, baş.
+   - Gölge yatay, soluk (yoğunluk .32), yumuşak kenarlı. Alçak güneşte olduğu gibi uzun ve ince (eni boyunun .62 katı), baş gölgede uzamış.
+   - Oran sabit; "büyümüştü"ye kadar boyu 1100 → 4200 px uzuyor ve kadrajı dolduruyor (orta karede iki bacak bandı).
+   - Ara denemede sivri koni + top biçimi anahtar ya da fallik gibi okunduğu için atıldı.
+2. **P31 (durdurucuydu):** uzun kasa kalktı. Yerine iki AYRI küçük beşik yan yana (`DE.besikKucuk`):
+   - kısa, derin; üst kenar kavisli (iki ucu yüksek), alt köşeler yuvarlak;
+   - altında sallanma kızağı, hafifçe sallanıyor;
+   - içinde birer pürüzsüz battaniye kabarığı; aralarında belirgin boşluk.
+   - Mavi kız sağdakinin yanında.
+   - Ara denemede yarım küre gövde kâse gibi okunduğu için kutuya çevrildi.
+3. **P35:** öndeki beşik kenarı kavisli (yay çiziyor, uzun düz kasa değil). El bu kenarda duruyor; arkada ikinci küçük beşik (aynı biçim) var.
+4. **P43:** şerit ve bant kaldırıldı. Kameranın önünden iki ayak izi sırası (P42'deki iz biçimi, küçük, sol-sağ dönüşümlü) iki yöne ayrılıp ufka gidiyor.
+   - İzler yay uzunluğuna göre aralıklı. Ara denemede üst üste binen izler zincir ya da dokunaç gibi okunuyordu.
+   - Kalan risk: iki iz sırası aşağıdan yukarı açıldığı için küçük boyda yine geniş bir "V" çiziyor, ama kesik ve ince.
+5. Kurgu özeti ve kareler yenilendi. Donma yeniden ölçüldü: 5 sn'yi aşan aralık yok, en uzun P44 4,0 sn.
+
+**Tur 4'te açık kalanlar:**
+- P17'deki yatay insan gölgesi, ilk saniyelerde küçükken "yerde yatan beden" gibi okunabilir (Stanford listesi). Soluk ton, yumuşak kenar ve uzun oran bunu azaltıyor ama sıfırlamıyor. Başkan bakmalı; gerekirse gölge kadraja ayak ucundan girsin ve baş hiç görünmesin.
+- P43'te geniş "V" (yukarıda).

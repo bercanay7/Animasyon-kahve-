@@ -140,8 +140,8 @@ const DE = (() => {
   // Bebekler: üst kenardan taşan iki yumuşak battaniye kabarığı, açık-orta ton, kıvrım çizgili; sert kontur yok (taş okunmasın), aralarında küçük boşluk.
   function kabarik(L, cx, taban, rx, ry, t, sd, am = 1) {
     const nf = 1 + .04 * Math.sin(t * 2.2 + sd), g = [];
-    for (let i = 0; i <= 16; i++) { const q = Math.PI + i / 16 * Math.PI; g.push([cx + Math.cos(q) * rx, taban + Math.sin(q) * ry * nf * (1 + .08 * Math.sin(i * 1.7 + sd))]); }
-    mass(L.cw, [...g, [cx + rx, taban + 20], [cx - rx, taban + 20]], .3 * am, 3, sd);
+    for (let i = 0; i <= 16; i++) { const q = Math.PI + i / 16 * Math.PI; g.push([cx + Math.cos(q) * rx, taban + Math.sin(q) * ry * nf]); }
+    mass(L.cw, [...g, [cx + rx, taban + 20], [cx - rx, taban + 20]], .3 * am, 1, sd);   // pürüzsüz yumuşak kabarık (taş gibi pürüz yok)
     for (let k = 0; k < 3; k++) S(L, INK.qpts(cx - rx * .6 + k * rx * .45, taban - ry * .15, cx - rx * .5 + k * rx * .45, taban - ry * .6 * nf, cx - rx * .3 + k * rx * .45, taban - ry * .75 * nf, 6), { w: 3, tone: .45, dry: .7, prof: 'tip', seed: sd + 10 + k, am });
   }
   function besikYan(L, x, y, w, t = 0, X = {}) {
@@ -154,6 +154,21 @@ const DE = (() => {
     for (const f of [.38, .7]) S(L, [[x - w / 2 + 20, ust + h * f], [x + w / 2 - 20, ust + h * f + 2]], { w: 3, tone: .8, dry: .8, prof: 'even', seed: 83 + f * 10, am });   // iki yatay ahşap çizgisi
     for (const sx of [-.44, .44]) S(L, [[x + sx * w, ust + h], [x + sx * w, y]], { w: 14, tone: .9, dry: .3, prof: 'even', seed: 95 + sx * 10, am });   // kısa ayaklar
     return { ust };
+  }
+
+  // Küçük beşik (tur 4): kısa, derin, kavisli kenarlı gövde (yan görünüş), altında sallanma kızağı; içinde tek battaniye kabarığı. y: kızağın değdiği zemin
+  function besikKucuk(L, x, y, s = 1, t = 0, sd = 0, X = {}) {
+    const am = X.am ?? 1, a = .03 * Math.sin(t * 1.1 + sd), ca = Math.cos(a), sa = Math.sin(a), T = ([u, v]) => [x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s];
+    const ust = -300, w = 190;
+    kabarik(L, ...T([-10, ust + 4]), 140 * s, 95 * s, t, 80 + sd * 10, am);
+    // gövde: derin kutu, üst kenar kavisli (iki ucu yüksek), alt köşeler yuvarlak (kâse değil)
+    const kenar = INK.qpts(-w - 20, ust - 40, 0, ust + 30, w + 20, ust - 40, 12).map(T);
+    const gov = [...kenar, ...[[w + 14, -70], [w - 10, -40], [-w + 10, -40], [-w - 14, -70]].map(T)];
+    sil(L, gov, 1); mass(L.cw, gov, .66 * am, 0, 81 + sd);
+    S(L, kenar, { w: 10, tone: .92, dry: .4, prof: 'even', seed: 82 + sd, am });
+    S(L, INK.qpts(-w, ust + 120, 0, ust + 150, w, ust + 120, 8).map(T), { w: 3, tone: .8, dry: .8, prof: 'even', seed: 84 + sd, am });
+    S(L, INK.qpts(-w - 30, -10, 0, 22, w + 30, -10, 12).map(T), { w: 12, tone: .92, dry: .3, prof: 'even', seed: 86 + sd, am });   // kızak
+    for (const sx of [-.6, .6]) S(L, [[sx * w, -36], [sx * w * 1.1, 2]].map(T), { w: 9, tone: .92, dry: .3, prof: 'even', seed: 88 + sd + sx * 3, am });
   }
 
   // ---------- Kılıç kını: kapalı, eğri, yatay; bebeklerden ayrı, beşiğin kenarında ----------
@@ -182,6 +197,6 @@ const DE = (() => {
     mass(L.cw, [[x - 40 * s, y], [x + 40 * s, y], [x + 32 * s, y - 16 * s], [x + 14 * s, y - 26 * s], [x + 10 * s, y - 70 * s], [x + 20 * s, y - 78 * s], [x - 20 * s, y - 78 * s], [x - 10 * s, y - 70 * s], [x - 14 * s, y - 26 * s], [x - 32 * s, y - 16 * s]], .95 * am, .5 * s, 91);
     blot(L.cw, x, y - 98 * s, 21 * s, .96 * am, 0, 1, 92);
   }
-  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, kabarik, elKenar, kin, satirlar, satranc, piyon };
+  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, besikKucuk, kabarik, elKenar, kin, satirlar, satranc, piyon };
 })();
 window.DE = DE;
