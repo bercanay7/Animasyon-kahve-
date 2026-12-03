@@ -55,3 +55,23 @@ Dayanak: eğilim 3 (yol arkadaşlığı, Kiklop'ta kendi cümlesi), eğilim 11 (
 - Hüküm açık: geleceği bilen bir adam seçim yapabilir mi? Kör yürüyüş bir seçim mi, yine görünen yolun kendisi mi? (Kitap ikisine de kapı bırakıyor; anlatım hüküm vermez.)
 - Kurtarıcı/tiran ikiliği anlatımda yok; savaşın bilançosu yumuşatılmadan olay olarak verilir (dram ölçüsü), "kötü" kelimesi kullanılmaz.
 - Stilgar ve "yanındakiler" ikincil iz: tek sahne (dosttan müride), bedelin sayısını taşıyan.
+
+## 5. Başlık adayları (K1; ≤ 45 karakter, kapı önde)
+Önceki bölüm (Aristoteles, 22 Aralık) "Aristoteles Kaçtı. Sokrates Kalmıştı." iki düz cümle kalıbıydı; burada o kalıp kullanılmaz. "Kahraman mı kötü mü / kurtarıcı mı tiran mı" kalıbı doygun ve kullanıcıya klişe: elendi.
+
+| # | Başlık | Kr. | Hayatından soru | Tek nefes | Yarı tahmin | Kapı önde | Bağlamsız | Not |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Dune Mesihi: Geleceği Bilmek Bir Hapis mi?** | 41 | ✓ (geleceğini bilmek ister miydin?) | ✓ | ✓ | ✓ | ✓ | **seçilen** |
+| 2 | Dune Mesihi Özeti: Paul'ün Göremediği Tek Şey | 44 | ~ | ✓ | ✓ | ✓ ("özet" niyeti) | ✓ | **yedek**; cevap bir olay (ikinci çocuk); kapak B ile çakışmaz |
+| 3 | Dune Mesihi: Sonunu Bilsen Yine Yürür müydün? | 44 | ✓ | ~ | ✓ | ✓ | ✗ ("yürümek" bağlamsız) | |
+| 4 | Paul Atreides Geleceği Gördü. Kaçamadı. | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | Aristoteles'in iki cümle kalıbı: art arda olmaz |
+| 5 | Dune Mesihi: Her Şeyi Gören Adamın Hapsi | 39 | ✗ | ✓ | ~ | ✓ | ✓ | ad öbeği, soru yok |
+| 6 | Dune Mesihi: Paul Kör Olunca Özgür mü Oldu? | 42 | ~ | ✓ | ✗ (sonu ele veriyor) | ✓ | ✓ | film izlemeyene sürpriz bozar |
+| 7 | Dune Mesihi Ne Anlatıyor? Kehanetin Bedeli | 42 | ✗ | ✓ | ✗ | ✓ ("ne anlatıyor" niyeti) | ✓ | düz, merak yok |
+| 8 | Dune Mesihi: Paul Neden Çöle Yürüdü? | 36 | ✗ | ✓ | ✓ | ✓ | ~ | "sonu ne anlatıyor" niyeti; film izleyicisine iyi, ötekine kapalı |
+| 9 | Dune Mesihi: Geleceği Gören Neden Kaçamadı? | 42 | ~ | ✓ | ✓ | ✓ | ✓ | 1'in olay hâli; yedek 2 |
+| 10 | Dune Mesihi: Bildiğin Gelecekten Kaçabilir misin? | 49 | ✓ | ✓ | ✓ | ✓ | ✓ | 45'i aşıyor |
+| 11 | Dune Mesihi: Paul Ölenleri Önceden Saydı | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | 61 milyar açısına kayar (rakip) |
+| 12 | Herbert Neden Kahramanını Kör Etti? | 35 | ✗ | ✓ | ✓ | ✗ (Dune yok) | ✗ | kapı yok |
+
+**Seçilen: 1.** Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. 19–20 Aralık ölçümünde film adı otomatik tamamlamaya girerse "Dune 3" eki düşünülür (karakter sınırı yüzünden yedek 2'nin "Özeti" sözcüğü o zaman yeniden tartılır).
