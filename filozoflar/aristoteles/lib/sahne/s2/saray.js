@@ -150,7 +150,7 @@
 
   // P021 · ters açı · C05 · Makedon sarayı: genç İskender rulo başında, Aristoteles yanında ayakta
   //   C05@İskender: İskender başını rulodan kaldırır, hocasına bakar (tarafsız: silah, at, harita, fetih imgesi yok)
-  //   Ara eylem: C05@çağırdı'da Aristoteles masaya bir rulo daha bırakır, eli iner.
+  //   Ara eylem: C05@çağırdı'da İskender masadaki ruloyu bir sütun açar. Aristoteles'in rulosu göğsünde dik (Tur 3).
   plan('P021', (ctx, st) => {
     const t = st.t, tI = PE('P021', 0), tC = Wd('C05', 'çağırdı');
     // ters açı: alçak kamera, tavan kirişleri görünür (paralel, kesişmez)
@@ -172,19 +172,18 @@
     ctx.fillStyle = '#9A5A34'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.6; ctx.fillRect(820, FL - 186, 300, 20); ctx.strokeRect(820, FL - 186, 300, 20);
     for (const lx of [840, 1090]) { ctx.fillRect(lx, FL - 166, 16, 166); ctx.strokeRect(lx, FL - 166, 16, 166); }
     ctx.fillRect(xI - 60, FL - 150, 130, 16); ctx.strokeRect(xI - 60, FL - 150, 130, 16); for (const lx of [xI - 50, xI + 48]) { ctx.fillRect(lx, FL - 134, 12, 134); ctx.strokeRect(lx, FL - 134, 12, 134); }
-    K().scrollFlat(ctx, 1000, FL - 196, 190, 34, { n: 3, seed: 21, lw: 2 });
-    const add2 = ramp(t, tC - .3, tC + .5, E.io2), back = ramp(t, tC + .7, tC + 1.4, E.io2);
-    if (add2 >= .95) K().scrollFlat(ctx, 905, FL - 194, 70, 14, { lines: false, lw: 1.6 });
+    // 'çağırdı'da İskender masadaki ruloyu bir sütun açar (Tur 3: Aristoteles'in rulosu masaya taşınmaz; taşırken kalça hizasında yatay kalıyordu)
+    const un = ramp(t, tC - .2, tC + .6, E.io2);
+    K().scrollFlat(ctx, 1000 - 40 * un, FL - 196, 190 + 80 * un, 34, { n: 3, seed: 21, lw: 2 });
     // İskender: sağda tabureye oturur, sola (masaya) bakar; 'İskender'de başını kaldırır
     const up = ramp(t, tI - .15, tI + .55, E.io2);
     const sI = s * .9, fI = { x: xI, y: FL - 152, s: sI, dir: -1, sty: STY_ARI, lk: { ...K().LK_ISK, hairPts: HAIR_KAT, hair: null }, seed: 24, idle: .35,
       p: { torso: .3 - .22 * up, neck: .35 - .3 * up, head: .3 - .38 * up, hipN: 1.55, knN: 1.62, hipF: 1.45, knF: 1.55, handN: 'flat', handF: 'flat', mouthFlat: true },
-      ik: { fN: [xI - 21 * sI, FL - 3, 0], fF: [xI - 17 * sI, FL - 3, 0], hN: [1072, FL - 200], hF: [1100, FL - 204] } };
+      ik: { fN: [xI - 21 * sI, FL - 3, 0], fF: [xI - 17 * sI, FL - 3, 0], hN: [1080 - 30 * un, FL - 200], hF: [1100, FL - 204] } };
     fI.preArm = K().skirt(K().LK_ISK.robeCol);
     // Aristoteles: solda ayakta, sağa bakar; 'çağırdı'da masaya bir rulo bırakır, sonra kol yanına iner
-    const xA = 640, pA = { ...K().chest, shF: .05, elF: .3, head: .08 };
-    const fA = K().standing(xA, FL, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 25, idle: .45, hold: { N: add2 < .95 ? K().rollUp : null } }, back < 1 ? pA : { ...pA, shN: .05, elN: .25, handN: 'flat' });
-    if (add2 > 0 && back < 1) fA.ik.hN = lerp2(lerp2([xA + 60, FL - 400], [900, FL - 200], add2), [xA + 40, FL - 300], back); // göğüsten masaya
+    const xA = 640;
+    const fA = K().standing(xA, FL, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 25, idle: .45, hold: { N: K().rollUp } }, { ...K().chest, shF: .05, elF: .3, head: .08 });
     figure(ctx, fA); figure(ctx, fI);
   });
 

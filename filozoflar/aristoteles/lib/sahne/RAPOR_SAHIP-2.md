@@ -154,3 +154,40 @@ Kare başına çizim, mb = 4, her plan 0,02 / 0,3 / 0,6 / 0,9 noktalarında (`to
 - **Koordinatörün kararları:**
   - `S2K.skirt` ari.js'e taşınmayacak.
   - P004–P033 sürekliliği SAHİP-1'e iletildi.
+
+## Tur 3 (koordinatör, durdurucu simge: kalça hizasında öne uzanan yatay rulo, fallik)
+**Tarama.** P017–P035'te elde tutulan her uzun nesneye bakıldı.
+- Bulgu olan planlar:
+  - P018: yürüyen Aristoteles;
+  - P021: masaya rulo taşıma;
+  - P028: sepete rulo taşıma;
+  - P031: duran Aristoteles;
+  - P033: yürüyen ve teknedeki Aristoteles.
+- Temiz bulunanlar:
+  - P017: açık rulo kucakta, geniş yaprak, çubuk değil;
+  - P026: keski çapraz, yazı hizasında;
+  - P027: lir eğik, göğüs hizasında;
+  - P030: kâse;
+  - P032: kalem masada;
+  - P035: elde nesne yok.
+
+**Düzeltme.** Yeni `S2K.chest` + `S2K.rollUp`.
+- Ön kol göğse katlanır (shN .25, elN 2,6). Rulo ön kol boyunca dik durur ve yumruğun altından dirseğe doğru uzanır: uçlar yukarı ve aşağı, öne değil, göğüs hizasında.
+- Bu tutuş P018, P031 ve P033'e (yürürken ve teknede) uygulandı.
+- **P028:** taşıma sırasında ön kol yataylaşıyordu, rulo yine kalça hizasında öne uzanıyordu. Taşıma kaldırıldı.
+  - Rulo göğüste kalır; sepet yalnız dekor ve figürden uzağa alındı.
+  - 'döndü' ara eylemi: Aristoteles başını stoaya, geriye çevirir.
+- **P021:** aynı sebeple masaya taşıma kaldırıldı.
+  - Aristoteles'in rulosu göğüste dik kalır.
+  - 'çağırdı' ara eylemi: İskender masadaki ruloyu bir sütun açar.
+
+**Yeniden bakıldı (tam boy ve kırpıntı):**
+- P018: 0,2 / 0,7
+- P021: 0,2 / 0,5 / 0,9; taşıma anı (130,4–130,95) eski hâlde bulgu üretiyordu, şimdi yok
+- P028: 0,16–0,5
+- P031: 0,5
+- P033: 0,3 / 0,6 / 0,95
+
+Kalça hizasında öne uzanan çubuk kalmadı. Dik rulo yumruğun altında, çeneye değmiyor.
+
+**Ölçüm (mb=4):** P018 0,39–0,42; P021 0,53–0,69; P028 0,25–0,31; P031 0,37; P033 0,26–0,30 sn.
