@@ -1,0 +1,44 @@
+# Dune Mesihi: üretim planı
+
+Video sohbeti: `session_01DiDBPCYHz5zf9RYNhjA9jz`. Dal `dune-mesihi`. Brif: `BRIEF.md`.
+Yayın 25 Aralık 2026 cuma 18:00; K1 ≈ 7 Aralık, K2 ≈ 11, K3 ≈ 14, K4 ≤ 23 Aralık.
+
+## 1. Talep ve doygunluk (3 Aralık; `araclar/talep/talep.py`, `iki_dil.py`)
+Ham çıktı: `analiz_talep.txt`.
+
+| Sorgu | Öneri | İlk 10 medyanı | Son 12 ay | Not |
+|---|---|---|---|---|
+| dune mesihi | 5 | 105 B | 9 video, medyan 139 B | öneriler: inceleme / özet / sesli kitap / anlatım. İlk 10'da iki Warner fragmanı (45 M, 41 M) |
+| dune mesih | 8 | 105 B | 8 video, medyan 287 B | Warner kirliliği |
+| dune mesihi özet | 6 | 19 B | 5 video, medyan 32 B | **niyet tam bizim anlatımımız**; Türkçe rakipler küçük (Dune Profesörü 9 B, 100 Temel Eser 203, Qush 2,5 B) |
+| dune mesihi inceleme | 5 | 5,6 B | 4 video | aynı niyet, zayıf arz |
+| paul atreides kötü mü | 5 | 9 B | 10 video, medyan 26 B | **doygun açı:** "Kurtarıcı mı tiran mı" (13,9 B), "Paul aslında kahraman değildi / Herbert'in uyarısı" (570), "Bir kurtarıcı nasıl felakete dönüştü" (Mert&Mert, 38 B, 11 gün önce), "Paul'ü yanlış mı anladık?" (10 B), "Kahraman mı cellat mı" (191), "61 milyar insan" (Dune Sırları, 32 B) |
+| paul atreides | 14 | 1,04 M | 3 video | dövüş ve edit niyeti; bizim için kapı değil |
+| paul atreides kimdir | 4 | 38 B | 7 video | tanıtım niyeti |
+| dune ne anlatıyor | 5 | 203 B | 4 video | "dune analiz", "dune hikayesi": anlam arayan niyet, büyük |
+| dune felsefesi | 5 | 45 B | 7 video | |
+| dune kitap / dune kitabı sırası | 14 / 3 | 41 B / 21 B | 40ip kirliliği | okuma rehberi niyeti |
+| frank herbert | 14 | 147 B | 5 video | İngilizce röportaj niyeti |
+| dune 3 / dune 3 sonu | 14 / 1 | 163 B / 2 M | Warner kirliliği | fragman niyeti; "sonu" henüz yok (film 18 Aralık) |
+| karizmatik lider | 3 | 20 B | 6 video | konu dışı kontrol |
+
+İki dil: "dune messiah" İngilizcede 14 öneri ("explained", "audiobook"), ilk 10 medyanı 310 B; Türkçede boşluk var ama küçük: dalga filmle gelecek.
+
+Türkiye tarihi: WarnerBrosTurkey fragmanının başlığı "Dune: Çöl Gezegeni Bölüm Üç | … | 18 Aralık'ta Sinemalarda" (287 B). Tarih böylece distribütörün kendi başlığından doğrulandı; filmin Türkçe adı **Dune: Çöl Gezegeni Bölüm Üç**.
+
+**Okuma:**
+- Tanıdık kapı "Dune Mesihi" (kitabın Türkçe adı) ve "Paul Atreides". Arama niyeti olarak en temiz ifade "dune mesihi özet / inceleme / ne anlatıyor": anlatım arayan izleyici, rakipler küçük.
+- **En önemli bulgu:** Türkçe YouTube'da "Paul aslında kötü / kurtarıcı felakete dönüştü / Herbert'in uyarısı" açısı son üç ayda en az altı videoyla doldu. Bu hem kullanıcının klişe dediği ters köşe (eğilim 2 nüansı) hem de doygun. Bizim farkımız hükmün yönü değil gözün yeri olmalı: **Paul'ün yanında duranlar.** Başlık "kahraman mı kötü mü" kalıbına girmez.
+- Film çıkınca otomatik tamamlama değişir: 19–20 Aralık'ta yeniden ölçülür (brif).
+
+## 2. Okuma: kullanıcının gözünden tahmin (sormadan önce yazıldı, 3 Aralık; `kanal/OKUMA_SESI.md` usulü)
+Dayanak: eğilim 3 (yol arkadaşlığı, Kiklop'ta kendi cümlesi), eğilim 11 (göz karar veren öznede), eğilim 1 (bedel özgürlük için), eğilim 2 nüansı ("kahraman aslında kötü" klişe).
+
+- **Göz: sayıyı bilen Paul.** Kararı veren özne (eğilim 11); geleceği gördüğü hâlde kendi adına yürüyen savaşı durduramayan adam. Ölenlerin sayısını kendi ağzından sayar. Kiklop'taki Odysseus'un aynası: orada lider adını haykırdı, burada adı onu aşmış. Kötü ilan edilmez; karar anlarıyla anlatılır.
+- **Bedel:** iki katlı. Sayıyı yanındakiler öder (Fremen, savaşın milyarları, Chani'nin ölümü). Paul'ün kendi bedeli körlük; tepkisi Fremen geleneğiyle çöle tek başına yürümek. Bu, kararı verenin sonunda faturayı kendi üstüne alması (eğilim 1: başı dik).
+- **Rahatsız eden: dostun müride dönüşmesi.** Stilgar'ın Paul'ün yol arkadaşıyken ona tapan birine dönüşmesi. Bedel yalnız ölüm değil, yanındakinin kendi yargısını lidere teslim etmesi; Herbert'in "kendi yargına güven" uyarısı tam buraya düşüyor (eğilim 3'ün ikinci yüzü + eğilim 1'in özgürlüğü).
+- **Okuyucu adayı:** Herbert'in kendisi (eğilim 4: kişinin kendi kalemi). Kahramanını yıkan kitabı yazdı; okur yine kahramanı sevdi. Bu, sonda izleyiciyi de içine alabilir (eğilim 6), ama tek cümle: bugün sinemadan çıkan biz.
+- **Başkanın kendi uyarısı:** "kararı lider verir, bedeli yanındakiler öder" Kiklop'un (seri 2) okumasıyla aynı. Dune 25 Aralık'ta, Odysseia 4 Ocak'ta çıkarsa aynı fikir iki hafta arayla iki kez söylenir. Dune'da ağırlık "yanındakinin yargısını teslim etmesi"nde (Stilgar), Kiklop'ta "tayfanın ölümü"nde kalırsa ayna olur, tekrar olmaz. Merkeze bildirilecek.
+
+## 3. Kullanıcıya sorulan (3 Aralık)
+(cevap gelince buraya aynen yazılır)
