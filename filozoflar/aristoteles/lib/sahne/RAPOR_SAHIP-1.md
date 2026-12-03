@@ -177,3 +177,20 @@ Fonksiyonlar `lib/sahne/s1/atina.js` içinde, global `window.S1` nesnesinde:
   `dir = -1` sola bakan rahiptir; asanın x'i bakış yönüne göre aynalanır.
 - **Gölgede kullanım (P027 "rahibin gölgesi"):** figür bir katmanda çizilip koyu tonla `source-atop` boyanabilir; `shadedFigure(ctx, f, { tint })` hazır. Gölgede baş açık kalır, örtü ya da kukuleta yoktur.
 - P014 artık bu fonksiyonları kullanıyor. Tam boy kare öncekiyle aynı çıktı.
+
+## Tur 3 (durdurucu simge: elde, kalça hizasında, öne uzanan yatay rulo fallik okunuyor; Epiktetos K4 listesi)
+Elde yatay rulo (`rollHold`) taşıyan her figür değişti. Planlarımda `rollHold` artık kullanılmıyor.
+
+| Plan | Önce | Şimdi |
+|---|---|---|
+| P004 | Aristoteles'in yakın elinde rulo | Rulo torbada, eller boş; omuz torbası P033'teki gibi. Baş 'ikinci'den ('ikinci' − 0,05) 'istemiyorum' + 0,35'e dek geriye, kapıya dönük (`headBackA` .16, boyun hafif eğik); sonra öne döner. Tam boy kare 0,70'te gövde sağa, yüz kapıya bakıyor |
+| P005 | Sağdaki Aristoteles'in elinde rulo | Rulo torbada, eller boş |
+| P009 | Ortadaki öğrencinin elinde rulo | `S1.underRoll`: rulo koltuk altında ve göğüs hizasında eğik; ön ucu göğüste, öbür ucu yukarı ve geriye, omuz arkasına çıkar |
+| P008 | `sceneG` (`lib/ari.js`) | `sceneG`'nin kopyası `s1/lykeion.js`'e alındı (`plan('P008', …)`); ortadaki öğrenci P009'daki gibi koltuk altında rulo taşır. Başka hiçbir şey değişmedi |
+
+- `lib/ari.js`'e dokunulmadı; izin kullanılmadı, kopya yeterdi.
+- **Yeni yardımcı:** `S1.underRoll` (`s1/atina.js`), `f.preArm` olarak verilir; yakın kol rulonun üstünden geçer.
+- **Bakış (tam boy):** P004 0,40 ve 0,70 · P005 0,40 · P008 0,90 · P009 0,30 ve 0,85.
+  - Kalça hizasında ya da öne uzanan uzun nesne kalmadı.
+  - P008 ve P009'da rulo omuz arkasında kısa, açık papirüs renkli bir eğik çubuk olarak görünüyor. Silah ya da sadak okunuyor mu, kör okumada sorulmalı.
+- **Ölçüm (mb=4):** P004 0,25–0,34 sn · P005 0,44 · P008 0,41–0,42 · P009 0,55–0,70.

@@ -57,9 +57,10 @@
     // Aristoteles: eşikten çıkar, sağa yürür; 'ikinci'de durur, başını geriye çevirir; 'istemiyorum'da yürür
     const yol = S1.once('P004' + st.at, () => S1.pinned(xx => yurur({ t0: st.at - 1.2, t1: st.end + 1, x0: xx, dir: 1, s: S4,
       go: t2 => 1 - ramp(t2, tI - .6, tI - .05, E.io2) + ramp(t2, tIs + .05, tIs + .7, E.io2) }), st.at, 345));
-    const back = t > tI - .2 && t < tIs + .25;
-    const f = walkerFig(yol(t), G4, S4, 1, { sty: STY_ARI, lk: LK_ARI, seed: 46, idle: .4, hold: { N: rollHold },
-      p: { headBack: back, headBackA: .12, wind: gust * .6 } });
+    const back = t > tI - .05 && t < tIs + .35; // 'ikinci'de baş geriye (kente) döner, 'istemiyorum'da öne
+    const f = walkerFig(yol(t), G4, S4, 1, { sty: STY_ARI, lk: LK_ARI, seed: 46, idle: .4, hold: null, // rulo torbada (tur 3: elde kalça hizasında yatay rulo yok)
+     
+      p: { headBack: back, headBackA: .16, neck: back ? .06 : 0, wind: gust * .6 } });
     f.extra = bag;
     figure(ctx, f);
     // savrulan yapraklar ('dedi'den sonra, soldan sağa)

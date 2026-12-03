@@ -43,7 +43,7 @@
 
   // P028 · geniş · C12 · Atina'ya dönüş: Lykeion'un ilk günü
   //   C12@kurdu: öğrenciler sağdan gelir (üç genç; biri geride basamakta %92, aralıklar ve bakışlar farklı: saf yok)
-  //   Ara eylem: C12@döndü'de Aristoteles elindeki ruloyu sütunun dibindeki sepete bırakır.
+  //   Ara eylem: C12@döndü'de Aristoteles başını stoaya, geriye çevirir (rulo göğüste dik; sepet yalnız dekor).
   plan('P028', (ctx, st) => {
     const t = st.t, tK = PE('P028', 0), tD = Wd('C12', 'döndü');
     baseT(ctx); K().cam(ctx, st, [960, 560, 1.06], [1000, 575, 1.13]);
@@ -55,12 +55,12 @@
     ctx.fillStyle = '#D2AC80'; ctx.fillRect(-400, FLs + 2, 2800, 600);
     ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, FLs + 2); ctx.lineTo(2400, FLs + 2); ctx.stroke();
     // sepet (capsa) sütun dibinde; 'döndü'de içine rulo girer
-    const drop = ramp(t, tD - .2, tD + .5, E.io2);
-    ctx.fillStyle = '#B08A5A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.roundRect(820, FLs + 26, 66, 62, 8); ctx.fill(); ctx.stroke();
-    for (let i = 0; i < 3 + (drop > .9 ? 1 : 0); i++) { ctx.save(); ctx.translate(834 + i * 14, FLs + 30); ctx.rotate(-.9 + i * .35); ctx.fillStyle = SK.papyrus; ctx.beginPath(); ctx.roundRect(-30, -6, 60, 12, 5); ctx.fill(); ctx.stroke(); ctx.restore(); } // yatık rulolar (dik çubuk dizisi mum okunur)
+    ctx.fillStyle = '#B08A5A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.roundRect(800, FLs + 26, 66, 62, 8); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(814 + i * 14, FLs + 30); ctx.rotate(-.9 + i * .35); ctx.fillStyle = SK.papyrus; ctx.beginPath(); ctx.roundRect(-30, -6, 60, 12, 5); ctx.fill(); ctx.stroke(); ctx.restore(); } // yatık rulolar (dik çubuk dizisi mum okunur)
     const s = 3.3, gy = FLs + 92;
-    const fA = K().standing(760, gy, s, 1, { sty: STY_ARI, lk: LK_ARI, seed: 28, idle: .45, hold: { N: drop < .9 ? rollHold : null } }, { shN: .1 + .5 * drop * (1 - drop) * 4 * .5, elN: .3, head: .05 });
-    if (drop > 0 && drop < .9) fA.ik.hN = lerp2([800, gy - 150], [880, FLs + 18], drop);
+    // Tur 3: rulo sepete taşınmaz (taşırken ön kol yatay, rulo kalça hizasında öne uzanıyordu); rulo göğüste dik kalır. 'döndü'de başını stoaya, geriye çevirir
+    const lookB = t > tD - .1 && t < tD + 1.3;
+    const fA = K().standing(760, gy, s, 1, { sty: STY_ARI, lk: LK_ARI, seed: 28, idle: .45, hold: { N: K().rollUp } }, { ...K().chest, head: .05, headBack: lookB, headBackA: .1 });
     figure(ctx, fA);
     // öğrenciler: 'kurdu'da sağdan girer, Aristoteles'e doğru yürür, ayrı ayrı durur
     const D = [ { lk: lkOgr(0), x0: 1880, stop: 1250, dy: 10, k: 1.04, sd: 81, d: 0 }, { lk: lkOgr(1), x0: 1980, stop: 1420, dy: -30, k: .92, sd: 82, d: .35 }, { lk: lkOgr(2), x0: 2070, stop: 1560, dy: 18, k: 1.0, sd: 83, d: .62 } ];
@@ -102,7 +102,7 @@
     // Aristoteles: ortada durur, ruloyu tutar; 'önünde'de başı kürsüye (geriye) döner, 'iki'de kapıya (öne)
     const back = t > tO + .15 && t < tI + .1;
     const s = 6.0;
-    figure(ctx, K().standing(xA, FL + 70, s, 1, { sty: STY_ARI, lk: LK_ARI, seed: 31, idle: .45, hold: { N: rollHold } }, { shN: .1, elN: .45, head: .04, headBack: back, headBackA: .08 }));
+    figure(ctx, K().standing(xA, FL + 70, s, 1, { sty: STY_ARI, lk: LK_ARI, seed: 31, idle: .45, hold: { N: K().rollUp } }, { ...K().chest, head: .04, headBack: back, headBackA: .08 }));
   });
 
   // P032 · ayrıntı · D04 · Masada yazılmış savunma rulosu; el onu bırakır

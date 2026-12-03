@@ -40,9 +40,9 @@
     const s = 3.1, gyA = 848, x0 = 640 + 60;
     const go = t2 => ramp(t2, tE, tE + .4) * (1 - ramp(t2, tH - .55, tH - .1));
     const yol = K().yol('P018' + st.at, { t0: tE - .2, t1: st.end + 1, x0, dir: 1, s, tip: 'yuru', go });
-    const hold = { N: rollHold };
-    const fA = t < tE ? K().standing(bx + 60, by - 6, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 18, idle: .5, hold }, { shN: .1, elN: .3 })
-      : walkerFig(yol(t), gyA, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 18, idle: .5, hold });
+    const hold = { N: K().rollUp };
+    const fA = t < tE ? K().standing(bx + 60, by - 6, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 18, idle: .5, hold }, { ...K().chest })
+      : walkerFig(yol(t), gyA, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 18, idle: .5, hold, p: { ...K().chest } });
     const inBoat = t < tE + .35; // iner inmez teknenin önüne geçer
     if (!inBoat) K().boat(ctx, bx, by, 1.0, 1);
     figure(ctx, fA);
@@ -182,9 +182,9 @@
       ik: { fN: [xI - 21 * sI, FL - 3, 0], fF: [xI - 17 * sI, FL - 3, 0], hN: [1072, FL - 200], hF: [1100, FL - 204] } };
     fI.preArm = K().skirt(K().LK_ISK.robeCol);
     // Aristoteles: solda ayakta, sağa bakar; 'çağırdı'da masaya bir rulo bırakır, sonra kol yanına iner
-    const xA = 640, pA = { handN: 'fist', shF: .05, elF: .3, head: .08 };
-    const fA = K().standing(xA, FL, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 25, idle: .45, hold: { N: add2 < .95 ? rollHold : null } }, back < 1 ? pA : { ...pA, shN: .05, elN: .25, handN: 'flat' });
-    if (back < 1) fA.ik.hN = lerp2(lerp2([xA + 70, FL - 330], [900, FL - 200], add2), [xA + 40, FL - 300], back);
+    const xA = 640, pA = { ...K().chest, shF: .05, elF: .3, head: .08 };
+    const fA = K().standing(xA, FL, s, 1, { sty: STY_ARI, lk: K().LK_GAR, seed: 25, idle: .45, hold: { N: add2 < .95 ? K().rollUp : null } }, back < 1 ? pA : { ...pA, shN: .05, elN: .25, handN: 'flat' });
+    if (add2 > 0 && back < 1) fA.ik.hN = lerp2(lerp2([xA + 60, FL - 400], [900, FL - 200], add2), [xA + 40, FL - 300], back); // göğüsten masaya
     figure(ctx, fA); figure(ctx, fI);
   });
 

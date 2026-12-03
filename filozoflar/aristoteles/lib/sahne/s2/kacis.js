@@ -48,8 +48,8 @@
     const w = { ...yol(t) }; w.x += xOff; const boarded = t > tH - .4;
     const LKB = { ...LK_ARI };
     let f;
-    if (!boarded) f = walkerFig(w, gy, s, 1, { sty: STY_ARI, lk: LKB, seed: 33, idle: .4, hold: { N: rollHold }, p: { headBack: look, headBackA: .1 } });
-    else { const xb = bx - 110 * bs / 1.25; f = K().standing(xb, by - 6, s, 1, { sty: STY_ARI, lk: LKB, seed: 33, idle: .4, hold: { N: rollHold } }, {}); }
+    if (!boarded) f = walkerFig(w, gy, s, 1, { sty: STY_ARI, lk: LKB, seed: 33, idle: .4, hold: { N: K().rollUp }, p: { ...K().chest, headBack: look, headBackA: .1 } });
+    else { const xb = bx - 110 * bs / 1.25; f = K().standing(xb, by - 6, s, 1, { sty: STY_ARI, lk: LKB, seed: 33, idle: .4, hold: { N: K().rollUp } }, { ...K().chest }); }
     f.extra = K().bag;
     if (!boarded) { K().boat(ctx, bx, by, bs, 1); figure(ctx, f); }
     else { figure(ctx, f); K().boat(ctx, bx, by, bs, 1, { oars: true, oar: Math.sin(t * 3) * .3 }); }

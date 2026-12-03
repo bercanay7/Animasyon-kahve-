@@ -45,6 +45,10 @@ const S2K = (() => {
     for (let i = 0; i < 3; i++) { const u = (i + .5) / 3, a = [lerp(kn[0] - 3.6, kn[0] + 4.2, u), kn[1] + 3], b = [lerp(an[0] - 4.6, an[0] + 4.2, u), an[1] - 2.2]; G.cut(c => { c.moveTo(...a); c.quadraticCurveTo(lerp(a[0], b[0], .5) + (i % 2 ? .6 : -.6), lerp(a[1], b[1], .5), ...b); }, .26); }
     for (let i = 0; i < 2; i++) { const u = (i + .6) / 2.4, a = lerp2(R([-7, -10]), R([6, -10.4]), u), b = lerp2([hip[0] - 5, hip[1] + 4.8], [kn[0] + 2.4, kn[1] - 3], u); G.cut(c => { c.moveTo(...a); c.quadraticCurveTo(lerp(a[0], b[0], .5) + 1, lerp(a[1], b[1], .5) - .8, ...b); }, .24); }
   };
+  // Tur 3 (durdurucu: kalça hizasında öne uzanan yatay rulo fallik okunur): rulo göğüs hizasında, ön kol boyunca dik tutulur; uçlar yukarı ve aşağı, öne değil.
+  // K.chest: yakın kolun pozu (ön kol göğse katlanır); K.rollUp: bilek yerelinde ön kol ekseni boyunca rulo
+  K.chest = { shN: .25, elN: 2.6, handN: 'fist' };
+  K.rollUp = G => { G.part(c => c.roundRect(-1.4, -12, 2.8, 15, 1.2), { fill: SK.papyrus, cutW: .3 }); G.paint(c => { c.moveTo(0, -11.6); c.lineTo(0, 2.6); }, SK.papyrusD, .2, false); };
   // omuz torbası (sopa yok): yakın omuzdan uzak kalçaya çapraz kayış, torba kalçanın arkasında; ip yumuşak
   K.bag = (G, J) => {
     const a = add(J.shoulder, rot([1.6, -1.2], J.T)), b = add(J.hip, rot([-7.6, -4.2], J.T)), m = lerp2(a, b, .5);

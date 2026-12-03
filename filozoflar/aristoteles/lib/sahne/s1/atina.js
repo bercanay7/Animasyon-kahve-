@@ -50,6 +50,14 @@
   };
 
   // ── lekythos Sokrates (beyaz zemin: STY_LEK; Sokrates bölümünün LK_SOK'u, soluk mavi-gri khiton, soluk kırmızı himation) ──
+  // koltuk altında rulo (f.preArm; yakın kol üstünden geçer): göğüs-koltuk altı hizasında eğik, uç yukarı ve geriye.
+  // Elde kalça hizasında öne uzanan yatay rulo fallik okunuyordu (Epiktetos K4 listesi; tur 3, durdurucu)
+  S1.underRoll = (G, J) => {
+    const R = q => rot(q, J.T), a = R([6.4, -15.6]), b = R([-10.4, -29.6]), d = [b[0] - a[0], b[1] - a[1]], L = Math.hypot(...d), u = [d[0] / L, d[1] / L], n = [-u[1] * 1.25, u[0] * 1.25];
+    G.part(c => { c.moveTo(a[0] + n[0], a[1] + n[1]); c.lineTo(b[0] + n[0], b[1] + n[1]); c.lineTo(b[0] - n[0], b[1] - n[1]); c.lineTo(a[0] - n[0], a[1] - n[1]); c.closePath(); }, { fill: SK.papyrus, cutW: .3 });
+    G.part(c => c.ellipse(b[0], b[1], 1.3, 1.3, 0, 0, TAU), { fill: SK.papyrusD, cutW: .25 });
+    if (G.pass === 'fig') G.paint(c => { c.moveTo(a[0] + u[0] * 2, a[1] + u[1] * 2); c.lineTo(b[0] - u[0] * 1.5, b[1] - u[1] * 1.5); }, SK.papyrusD, .25, false);
+  };
   S1.LK_SOK_W = { rf: true, smooth: true, noBand: true, beard: 'full', old: true, hairCol: '#4A3A32', hairPts: HAIR_BALD, bald: true, noCurls: true, snub: true, garment: 'robe', himation: true, robeCol: '#AEB6B2', himCol: '#C98E72', noHemBand: true, noBelt: true };
   S1.LEK_INK = '#4A3020';
   // kylix (sokrates/lib/sok.js'ten kopya): çok sığ geniş çanak, kısa ayak, iki yatay kulp; donuk kil, iç yüz siyah sır. Metal parlaması ve hale yok.

@@ -27,7 +27,31 @@
 
   // ══════════ P008 · geniş · B02 · Lykeion stoası, uzakta Akropolis (kapı G1) ══════════
   //   B02@likeyon: üç figür yürümeye başlar (sceneG, lib/ari.js; değiştirilmedi)
-  ariPlan('P008', sceneG);
+  // tur 3: lib/ari.js sceneG'nin kopyası; tek fark ortadaki öğrencinin rulosu elde kalça hizasında değil, koltuk altında eğik (S1.underRoll)
+  plan('P008', (ctx, st) => {
+    const t = st.t, P = { t0: st.at, t1: st.end }, tL = PE('P008', 0);
+    baseT(ctx);
+    const u = clamp((t - P.t0) / (P.t1 - P.t0));
+    camAt(ctx, lerp(1090, 1150, E.sine(u)), lerp(600, 620, E.sine(u)), lerp(1.12, 1.2, E.sine(u)));
+    skyLight(ctx, 760);
+    const ridge = [[-300, 700], [200, 672], [700, 688], [1100, 660], [1500, 682], [1900, 656], [2300, 690]];
+    ctx.fillStyle = '#DCC09A'; ctx.beginPath(); spline(ctx, ridge, false, .8); ctx.lineTo(2300, 800); ctx.lineTo(-300, 800); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(90,62,42,.3)'; ctx.lineWidth = 2; ctx.beginPath(); spline(ctx, ridge, false, .8); ctx.stroke();
+    acropolis(ctx, 560, 722, 1.2);
+    ctx.fillStyle = '#D9BC92'; ctx.fillRect(-400, 724, 2800, 200);
+    ctx.strokeStyle = 'rgba(90,62,42,.35)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-400, 724); ctx.lineTo(2400, 724); ctx.stroke();
+    for (const [x, h, sd] of [[900, 150, 3], [1000, 120, 4]]) planeTree(ctx, x, 736, h, sd, { lw: 1.6, crown: '#B99468', trunk: '#9A7050' });
+    stoa(ctx, 1080, 2060, G_FL - 12, 290, 40, 10);
+    ctx.fillStyle = '#D2AC80'; ctx.fillRect(-400, G_FL - 2, 2800, 600);
+    ctx.fillStyle = '#E2C8A0'; ctx.beginPath(); ctx.moveTo(-400, G_FL + 40); ctx.quadraticCurveTo(900, G_FL + 10, 2400, G_FL + 20); ctx.lineTo(2400, G_FL + 120); ctx.quadraticCurveTo(900, G_FL + 150, -400, G_FL + 190); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, G_FL - 2); ctx.lineTo(2400, G_FL - 2); ctx.stroke();
+    const rs = rng(31); ctx.fillStyle = 'rgba(122,58,34,.2)'; for (let k = 0; k < 70; k++) { ctx.beginPath(); ctx.ellipse(-200 + rs() * 2400, G_FL + 30 + rs() * 320, 4 + rs() * 6, 2 + rs() * 2, 0, 0, TAU); ctx.fill(); }
+    const s = 2.25, gy = G_FL - 12;
+    [[lkOgr(1), 2, 1110, 0, .92, { head: .32, neck: .1 }], [LK_ARI, 0, 1450, 20, 1, { headBack: 1, headBackA: .1 }], [lkOgr(0), 1, 1300, 34, 1.04, { head: -.08 }]].forEach(([lk, i, x0, dy, k, pp]) => {
+      const yk = S1.once('P008y' + i + st.at, () => yurur({ t0: P.t0 - 1 - i * .37, t1: P.t1 + 1, x0, dir: 1, s: s * k, go: t2 => ramp(t2, tL - .2 + i * .12, tL + .5 + i * .12, E.lin) }));
+      figure(ctx, walkerFig(yk(t), gy + dy, s * k, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, preArm: i === 1 ? S1.underRoll : null, p: pp }));
+    });
+  });
 
   // ══════════ P009 · orta · B03 · Yürüyerek ders (kapı O; derinlikli, geride olan basamakta) ══════════
   // lib/ari.js sceneO'nun kopyası; iki fark:
@@ -66,7 +90,7 @@
       const teach = w.ari ? (.5 + .5 * Math.sin(t * 1.7)) * clamp(sw.go) : 0;
       const ok = w.ari ? ramp(t, tOk, tOk + .4, E.io2) * (1 - ramp(t, tOk + 1.3, tOk + 1.8, E.io2)) * clamp(sw.go) : 0; // 'Okulu'nda el göğüs altında açılır (avuç aşağı, kimseye uzanmaz)
       const extra = w.ari ? { shN: .1 + .08 * teach + .12 * ok, elN: .85 + .15 * teach + .25 * ok, handN: 'flat' } : {};
-      figure(ctx, walkerFig(sw, OF - 40 + w.dy, OS * w.k, dir, { sty: STY_ARI, lk: w.lk, seed: w.seed, idle: .4, hold: w.i === 1 ? { N: rollHold } : null,
+      figure(ctx, walkerFig(sw, OF - 40 + w.dy, OS * w.k, dir, { sty: STY_ARI, lk: w.lk, seed: w.seed, idle: .4, preArm: w.i === 1 ? S1.underRoll : null,
         p: { ...(lookTurn ? {} : (w.look || {})), headBack: lookTurn || lookOg, headBackA: .1, mouthOpen: talk, ...extra } }));
     }
   }, { mb: 4 });
