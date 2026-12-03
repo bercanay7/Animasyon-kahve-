@@ -62,3 +62,4 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 - **Tahminler:** `tahminler.md` DM1 (arama payı ≥ %15), DM2 (0:30 ≥ %65), DM3 (kayıp "İki okur"da).
 - **Ses:** Emrullah `DpEiQMnL9WxMsymCsjPY`.
 - **Kredi hesabı (rev3):** `tts` etiketlerle 4.761 karakter × 2 çekim = **9.522**; Sokrates sapmasıyla en çok ~10.500. Merkezin bildirdiği ön onay sınırı (16.000) altında. Kalan kredi: `account_get_usage` izin hatası; kullanıcıya soruldu. Son onay çağrıdan hemen önce bu sohbette.
+- **rev4 (3 Aralık):** cihad/mesih/kutsal savaş kullanıcının kararıyla, kitabın sözü olarak. B02 "Fremenler için de bir mesih"; C01 "kutsal savaş"; D02 "kitabın deyişiyle cihad" (tek kez, ilk 30 sn dışında, ölü sayısıyla aynı cümlede değil). Gerçek din, kişi ya da bugünle kıyas yok; bu planlarda hilal, sancak, secde, minare, haç, hale yok (K3 simge taraması). Kapakta "mesih" yok. **Kredi rev4: 4.824 × 2 = 9.648.**

@@ -1,7 +1,7 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile)",
- "revizyon": "rev3 (3 Aralık 2026): Fable senaryo okuması (fable/senaryo_okumasi.md, 5 engelleyici) işlendi; rev2 kaynak ikinci turu",
- "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Cihad', 'kutsal savaş', Hitler adı yok (merkez, durdurucu).",
+ "revizyon": "rev4 (3 Aralık 2026): kullanıcının kararıyla mesih/kutsal savaş/cihad kitabın sözü olarak; rev3: Fable senaryo okuması (fable/senaryo_okumasi.md, 5 engelleyici) işlendi; rev2 kaynak ikinci turu",
+ "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Mesih', 'kutsal savaş' ve 'cihad' (bir kez, D02, kitabın sözü olarak) kullanıcının kararıyla; Hitler adı yok; ölü sayısıyla 'cihad' aynı cümlede yok.",
  "segments": [
   {
    "id": "A01",
@@ -45,8 +45,8 @@
   {
    "id": "B02",
    "bolum": "İmparator",
-   "tts": "[calmly] Şimdi bilinen evrenin imparatoru. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
-   "alt": "Şimdi bilinen evrenin imparatoru. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
+   "tts": "[calmly] Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
+   "alt": "Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
    "kaynak": "Kitabın genel durumu."
   },
   {
@@ -67,9 +67,9 @@
   {
    "id": "C01",
    "bolum": "Hesap",
-   "tts": "[calmly] Pol'ün adına bir savaş yürüyor. Onun adını taşıyan ordular gezegenden gezegene ilerliyor.",
-   "alt": "Paul'ün adına bir savaş yürüyor. Onun adını taşıyan ordular gezegenden gezegene ilerliyor.",
-   "kaynak": "Arka plan. 'Cihad / kutsal savaş' yok (merkez, durdurucu)."
+   "tts": "[calmly] Pol'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor.",
+   "alt": "Paul'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor.",
+   "kaynak": "Arka plan. 'Kutsal savaş' kullanıcının kararıyla, kitabın dünyasında (merkez, 3 Aralık)."
   },
   {
    "id": "C02",
@@ -118,8 +118,8 @@
   {
    "id": "D02",
    "bolum": "Koridor",
-   "tts": "[calmly] Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Savaş onun hayaletinin peşinden gelecekti.",
-   "alt": "Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Savaş onun hayaletinin peşinden gelecekti.",
+   "tts": "[calmly] Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti.",
+   "alt": "Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti.",
    "kaynak": "K3 B87 s. 45–46 'It was a useless thought, and he knew it. The Jihad would follow his ghost.' Paul'ün düşüncesi olarak işaretli (Fable 8)."
   },
   {

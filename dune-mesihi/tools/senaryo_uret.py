@@ -25,12 +25,12 @@ s("A04", K, "Ben bu hikâyede geleceği bilen bir adama bakıyorum, ve bir soruy
 
 B = "İmparator"
 s("B01", B, "Paul Atreides yıllar önce çölde bir kaçaktı. Fremen denen çöl halkı onu saklamış, onunla birlikte savaşmıştı.", "Dune (1965). K12: sayı yok.", "A yeni ad: Fremen")
-s("B02", B, "Şimdi bilinen evrenin imparatoru. Çöl gezegeninde, taştan bir sarayda yaşıyor.", "Kitabın genel durumu.")
+s("B02", B, "Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor.", "Kitabın genel durumu.")
 s("B03", B, "Yanında iki kişi var. Biri Chani: çölde tanıyıp sevdiği Fremen kadın. Öteki Stilgar: onu ilk günden koruyan çöl reisi, şimdi sarayın en yakın adamı.", "Kişiler (Fable 12: Stilgar'ın bugünkü yeri ekildi).", "A yeni ad: Chani, Stilgar")
 s("B04", B, "Bir de imparatoriçesi var: yenilen eski imparatorun kızı. Paul onunla yalnızca bir antlaşma için evlendi; çocukları yok.", "Irulan (adsız): Dune'un sonu (Shaddam IV'ün kızı, siyasi evlilik). Fable 12'nin 'vâris istiyor' önerisi birincil satırla doğrulanamadı: yerine olgu (evlilik antlaşma, çocuk yok).")
 
 C = "Hesap"
-s("C01", C, "Paul'ün adına bir savaş yürüyor. Onun adını taşıyan ordular gezegenden gezegene ilerliyor.", "Arka plan. 'Cihad / kutsal savaş' yok (merkez, durdurucu).")
+s("C01", C, "Paul'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor.", "Arka plan. 'Kutsal savaş' kullanıcının kararıyla, kitabın dünyasında (merkez, 3 Aralık).")
 s("C02", C, "Bir gün Paul, Stilgar'a eski tarih kayıtlarını okutuyor. Eski bir fatihin adını anıyor. Stilgar soruyor: O da imparatorluk askerlerinden miydi, efendim?", "K2 (✔ başkan sırası; Fable 3): Cengiz Han için 'Was he of the Sardaukar, m'Lord?' Ad yok.")
 s("C03", C, "Paul ona milyonlarla ölçülen ölüleri sayıyor. Stilgar: Pek etkileyici sayılar değil, efendim.", "K2: 'Not very impressive statistics, m'Lord.' (✔ başkan, B87). İkinci ad (Hitler) ve 'altı milyon' söylenmez (merkez, durdurucu).")
 s("C04", C, "Sonra Paul kendi hesabını yapıyor: En temkinli tahminle altmış bir milyar insan öldürdüm.", "K1 B87 s. 135–136 'at a conservative estimate, I've killed sixty-one billion'. Sayı ayrı cümle (Fable 7).", "bedelin sayısı")
@@ -39,7 +39,7 @@ s("C06", C, "Bir zamanlar çölde Paul'le yan yana yürüyen adam bu sayıları 
 
 D = "Koridor"
 s("D01", D, "Peki neden durdurmuyor? Paul geleceği görüyor; tek bir geleceği değil, önündeki bütün yolları. Kitap buna görü diyor.", "Kehanet. 'görü' kelimesi kurulur (Fable 12).", "T merak M2 tekrar")
-s("D02", D, "Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Savaş onun hayaletinin peşinden gelecekti.", "K3 B87 s. 45–46 'It was a useless thought, and he knew it. The Jihad would follow his ghost.' Paul'ün düşüncesi olarak işaretli (Fable 8).")
+s("D02", D, "Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti.", "K3 B87 s. 45–46 'It was a useless thought, and he knew it. The Jihad would follow his ghost.' Paul'ün düşüncesi olarak işaretli (Fable 8).")
 s("D03", D, "Ona göre adı ondan büyümüştü. Ölse de kaybolsa da, savaş onun adıyla yürüyecekti.", "K3 'His name would remain behind…' (aktarım; 'ona göre' Fable 8).")
 s("D04", D, "Benim gözümde bu bir dar geçit: gördüğü bütün yollar sonunda aynı yere çıkıyor, ve Paul o geçidin içinde yürüyor.", "Kuryenin imgesi, işaretli (Fable 8; kitapta karşılığı yok). Görüntü kuralı 'dar koridor'. 'ben' sayımına girmez (yorum işareti), ama kısa.", "M imge (işaretli)")
 
@@ -82,8 +82,8 @@ s("J03", J, "Sonunu bildiğin bir yolu yürürsen, onu sen mi seçmiş olursun?"
 s("J04", J, "Yarattığı şey kendinden büyüyen bir adam daha var: Victor Frankenstein. Onun hikâyesi şimdi ekranda.", "Bitiş ekranı Frankenstein (merkez); D03 'adı ondan büyümüştü' ile bağ (Fable 14). 'ekranda' son 20 sn içinde ölçülecek.")
 
 out = {"voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile)",
-       "revizyon": "rev3 (3 Aralık 2026): Fable senaryo okuması (fable/senaryo_okumasi.md, 5 engelleyici) işlendi; rev2 kaynak ikinci turu",
-       "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Cihad', 'kutsal savaş', Hitler adı yok (merkez, durdurucu).",
+       "revizyon": "rev4 (3 Aralık 2026): kullanıcının kararıyla mesih/kutsal savaş/cihad kitabın sözü olarak; rev3: Fable senaryo okuması (fable/senaryo_okumasi.md, 5 engelleyici) işlendi; rev2 kaynak ikinci turu",
+       "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Mesih', 'kutsal savaş' ve 'cihad' (bir kez, D02, kitabın sözü olarak) kullanıcının kararıyla; Hitler adı yok; ölü sayısıyla 'cihad' aynı cümlede yok.",
        "segments": S}
 p = os.path.join(os.path.dirname(__file__), '..', 'senaryo.json')
 json.dump(out, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
