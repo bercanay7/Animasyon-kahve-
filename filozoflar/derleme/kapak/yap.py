@@ -41,7 +41,13 @@ def zeminler():
     # B: kâse yakın kırpımı (2× kaynaktan, büyütme yok): kâse sağ-ortada, el sağdan
     b = im.crop((1680, 465, 1680 + 2160, 465 + 1215)).resize((1920, 1080), Image.LANCZOS)  # yüz dışarıda; uzatan el sağda, alan avuç sol altta
     x = np.asarray(b).astype(float); l = x.mean(2, keepdims=True) / 255
-    Image.fromarray((x + np.array([48, 64, 110.]) * (1 - l) ** 2.5).clip(0, 255).astype('uint8')).save(f'{K}/_B_zemin.jpg', quality=94)
+    # merkez K3 notu: lacivert kaldırma koyu teni maviye çekip kolu "hayalet" gösteriyordu → ten tonları (R>B) kaldırmadan korunur, kol opak
+    ten = np.clip((x[..., 0] - x[..., 2] - 6) / 14, 0, 1)
+    from PIL import ImageFilter
+    ten = (np.asarray(Image.fromarray((ten * 255).astype('uint8')).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(6))).astype(float) / 255)[..., None]
+    y = x + np.array([48, 64, 110.]) * (1 - l) ** 2.5 * (1 - ten)
+    y = y * (1 + .18 * ten)  # kol bir ton açılır ama kâseden koyu kalır (tek parlak odak)
+    Image.fromarray(y.clip(0, 255).astype('uint8')).save(f'{K}/_B_zemin.jpg', quality=94)
 
 
 HTML = """<!doctype html><meta charset=utf-8><style>

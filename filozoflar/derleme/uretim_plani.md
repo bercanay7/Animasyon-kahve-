@@ -17,3 +17,4 @@ Ayrıntı ve gerekçeler `RAPOR.md`'de; burada yalnız tavsiyeden sapmalar (tek 
 - Dört köprü/"ekranda" cümlesi anlatım izinde susturuldu, müzik yeniden üretildi (son sorudan sonra müzik nefesi ve levha altında sönen müzik için).
 - Kapak B'de nesne sol-ortada, el sağdan; yazı tek satır üstte (kâse tek odak kalsın, yazıyla çakışmasın).
 - YouTube kopyası H.265 iki geçiş (CLAUDE.md varsayılanı H.264 CRF 18): 43 dk ≤ 400 MiB sınırında H.264 ~1,2 Mbps'ye düşüyor; aynı bit hızında H.265 belirgin daha temiz (merkezin K2 kararı). Ses AAC 192k.
+- Kapak B'de uzatan kol opak yapıldı (merkezin K3 tavsiyesi: lacivert kaldırma koyu teni soluklaştırıp "hayalet kol" gösteriyordu); ten tonları kaldırmadan korunuyor.
