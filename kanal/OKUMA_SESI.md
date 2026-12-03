@@ -4,7 +4,7 @@
 
 Bu dosya iki iş görür:
 1. Kullanıcının hikâyelere nasıl baktığını, onun kendi cümlelerinden çıkan eğilimler olarak tutar.
-2. Her yeni okumada başkanın tahmini ile kullanıcının gerçek okuması arasındaki farkı kaydeder. Fark, öğrenilen şeydir. Nüans (Kiklop, 3 Aralık): ters yöndeki ahlak dersi de klişedir ("canavar aslında biziz"), kahramana fazla empatiyle kurulan romantik trajedi de.
+2. Her yeni okumada başkanın tahmini ile kullanıcının gerçek okuması arasındaki farkı kaydeder. Fark, öğrenilen şeydir.
 
 `kanal/BAKIS.md` kanalın ilkeleridir (28 Kasım, on soru). Bu dosya o ilkelerin kullanıcının elinde nasıl işlediğidir. Eğilim kural değildir; başkan bir eğilimi bir videoda bilerek dışarıda bırakabilir. Kopya da değildir: amaç kullanıcının yerine yazmak değil, onun ilk cümlesine yakın bir yerden başlamak.
 
@@ -12,7 +12,7 @@ Bu dosya iki iş görür:
 
 1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus.
    - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
-2. **Duygusal olan değil düşünsel olan.** Aileyi, aşkı, gözyaşını merkeze koymaz. Melodramı, kurban psikolojisini ve romantizmi sezince geri çevirir.
+2. **Duygusal olan değil düşünsel olan.** Aileyi, aşkı, gözyaşını merkeze koymaz. Melodramı, kurban psikolojisini ve romantizmi sezince geri çevirir. Nüans (Kiklop, 3 Aralık): ters yöndeki ahlak dersi de klişedir ("canavar aslında biziz"), kahramana fazla empatiyle kurulan romantik trajedi de.
    - Sokrates: "geride bıraktığını düşündüğü şey ailesi değil… düşünsel bir miras."
    - Seneca: Paulina'yı göz yapmak "melodram, kurban psikolojisi"; "iyi ölüm her şeyi temize çıkarır mı" klişe.
    - Marcus: "affetmeyi ödül saymak" romantik.
