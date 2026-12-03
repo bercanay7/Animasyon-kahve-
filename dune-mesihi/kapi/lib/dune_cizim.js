@@ -15,8 +15,9 @@ const DC = (() => {
   function camK(L, cx, cy, z = 1, k = 1) { const x = cx * k + 960 * (1 - k); L.xf(z, 960 - x * z, 540 - cy * z); }
 
   // ---------- Gece göğü: üstte koyu, ufka doğru açılan ıslak yıkama; yıldız yok (yıldız şekli haç okunabilir) ----------
-  function gok(L, k = .72, alt = .36) { mass(L.cw, [[-2000, -400], [6000, -400], [6000, 1500], [-2000, 1500]], k, 0, 1, [0, -100, 0, 900, 1, alt]); }
+  function gok(L, k = .72, alt = .36) { mass(L.cw, [[-2000, -400], [6000, -400], [6000, 1500], [-2000, 1500]], k * .92, 0, 1, [0, -100, 0, 900, 1, alt]); yikama(L, -400, -100, 2600, 700, 34, .06 * k, 77); }
 
+  const yol2D_ = poly => { const p = new Path2D(); poly.forEach((q, i) => i ? p.lineTo(q[0], q[1]) : p.moveTo(q[0], q[1])); p.closePath(); return p; };
   // ---------- Kumul sırtı: testere dişi (rüzgâr yüzü uzun ve yatık, rüzgâraltı kısa ve dik); her kumulun boyu ayrı ----------
   function sirt(x, o) {
     const w = x * o.f / Math.PI + o.ph + (vnoise(x * .0013 + o.ph * 3) - .5) * 1.1, k = Math.floor(w), u = w - k, r = o.rise ?? .74;
@@ -40,6 +41,7 @@ const DC = (() => {
         mass(c, [...seg, [ft[0] - d * .2, ft[1] + d * .25], [top[i][0] - d * .15, ft[1] + d * .1]], o.lee * am, 1.5, (o.seed || 3) * 7 + i, [top[i][0], top[i][1], top[i][0], ft[1] + d * .3, 1, .35]);
       }
     }
+    if (o.doku !== false) { c.save(); c.clip(yol2D_(poly)); yikama(L, x0, o.y - o.amp, x1, o.y + 400, Math.round((x1 - x0) / 90), .07 * am, o.seed || 3); c.restore(); supur(L, top, Math.round((x1 - x0) / 420), am, o.seed || 3); }
     S(L, top, { w: o.lw ?? 5, tone: o.ltone ?? .75, dry: .65, prof: 'even', seed: (o.seed || 3) * 13, am, per: 4, ds: 3 });
     return top;
   }
@@ -48,21 +50,49 @@ const DC = (() => {
   // x: orta, y: taban, s: ölçek (1 → genişlik ~460 px). En yüksek blok eninden alçak (kule okunmasın).
   function saray(L, X) {
     const x = X.x, y = X.y, s = X.s ?? 1, am = X.am ?? 1, sd = X.seed ?? 17;
-    const blok = [[-150, 120, 115, .74], [-40, 190, 160, .82], [130, 150, 125, .76], [255, 80, 85, .7], [-260, 95, 80, .7], [-300, 640, 58, .66]];   // son: önde uzun alçak sur
+    // kayalık sırt: köşeli, kırık kaya kütlesi (kumdan ayrı); üstünde düz taş temel
+    const kaya = [[-620, 200], [-480, 120], [-400, 70], [-330, 40], [-270, 0], [-200, -14], [-90, -26], [60, -30], [180, -20], [250, 6], [300, 30], [380, 60], [470, 110], [600, 200]];   // geniş, kırık omuzlu sırt; tabanı kumulun altına gömülür
+    mass(L.cw, kaya.map(([u, v]) => [x + u * s, y + v * s]), .78 * am, 5 * s, sd + 1, [0, y - 30 * s, 0, y + 200 * s, 1, .6]);
+    S(L, kaya.slice(2, 12).map(([u, v]) => [x + u * s, y + v * s]), { w: 5 * s, tone: .95, dry: .55, prof: 'even', seed: sd * 11, am });
+    for (let k = 0; k < 7; k++) {   // kaya çatlakları: kısa, kırık kuru darbeler
+      const u = -280 + k * 85 + vnoise(k * 4.1) * 30, v = -14 + vnoise(k * 2.3) * 40;
+      S(L, [[x + u * s, y + v * s], [x + (u + 18) * s, y + (v + 26) * s], [x + (u + 8) * s, y + (v + 50) * s]], { w: 3 * s, tone: .95, dry: .6, prof: 'tip', seed: sd * 5 + k, am });
+    }
+    const ty = y - 28 * s;
+    mass(L.cw, [[x - 250 * s, ty], [x + 250 * s, ty], [x + 228 * s, ty - 34 * s], [x - 228 * s, ty - 34 * s]], .86 * am, 1 * s, sd + 2);   // taş temel (hafif şevli)
+    S(L, [[x - 230 * s, ty - 34 * s], [x + 230 * s, ty - 34 * s]], { w: 4 * s, tone: TONE.jiao, dry: .4, prof: 'even', seed: sd * 3, am });
+    // dikey kütleler: düz damlı, dikdörtgen; en yüksek olanın boyu eninden uzun; kubbe, minare, kemer yok
+    const by = ty - 34 * s, blok = [[-205, 85, 120, .78], [-115, 105, 205, .86], [5, 120, 270, .92], [140, 95, 185, .84], [-30, 60, 150, .8]];
     const kut = [];
     for (const [dx, w, h, t] of blok) {
-      const bx = x + dx * s, by = y, bw = w * s, bh = h * s;
+      const bx = x + dx * s, bw = w * s, bh = h * s;
       mass(L.cw, [[bx, by], [bx + bw, by], [bx + bw, by - bh], [bx, by - bh]], t * am, 1.2 * s, sd + dx);
-      // üst kenar: düz, kuru fırça
       S(L, [[bx - 2, by - bh], [bx + bw + 2, by - bh]], { w: 4 * s, tone: TONE.jiao, dry: .45, prof: 'even', seed: sd * 3 + dx, am });
+      S(L, [[bx + bw, by - bh], [bx + bw + 1, by]], { w: 3 * s, tone: .95, dry: .5, prof: 'even', seed: sd * 7 + dx, am });
       kut.push([bx, by, bw, bh]);
     }
-    // dar dikdörtgen pencereler (koyu nokta); kemer yok
-    for (const [bx, by, bw, bh] of kut.slice(0, 5)) for (let k = 0; k < Math.floor(bw / (38 * s)); k++) {
-      const wx = bx + 14 * s + k * 38 * s, wy = by - bh * .62;
-      if (wx + 6 * s < bx + bw - 8 * s) mass(L.cw, [[wx, wy], [wx + 7 * s, wy], [wx + 7 * s, wy + 16 * s], [wx, wy + 16 * s]], .5 * am, 0, sd + k);
+    // dar dikdörtgen pencere dizileri (koyu); kemer yok
+    for (const [bx, b0, bw, bh] of kut) for (let r = 0; r < Math.floor(bh / (70 * s)); r++) for (let k = 0; k < Math.floor(bw / (34 * s)); k++) {
+      const wx = bx + 12 * s + k * 34 * s, wy = b0 - bh + 30 * s + r * 70 * s;
+      if (wx + 6 * s < bx + bw - 8 * s) mass(L.cw, [[wx, wy], [wx + 6 * s, wy], [wx + 6 * s, wy + 18 * s], [wx, wy + 18 * s]], .55 * am, 0, sd + k + r * 5);
     }
-    return { top: y - 160 * s, x0: x - 300 * s, x1: x + 340 * s };
+    return { top: by - 270 * s, x0: x - 360 * s, x1: x + 360 * s };
+  }
+
+  // ---------- Yıkama dokusu: ıslak katmanda büyük, düşük yoğunluklu, üst üste binen lekeler (birleştiricide kenarı koyulaşır) ----------
+  function yikama(L, x0, y0, x1, y1, n = 40, a = .08, sd = 1) {
+    for (let i = 0; i < n; i++) {
+      const u = vnoise(i * 7.31 + sd * 3.7), v = vnoise(i * 3.17 + sd * 9.1), r = 60 + vnoise(i * 1.9 + sd) * 220;
+      blot(L.cw, lerp(x0, x1, u), lerp(y0, y1, v), r, a * (.5 + vnoise(i * 5.3 + sd)), vnoise(i) * 3, .45 + vnoise(i * 2.2) * .4, sd * 100 + i);
+    }
+  }
+  // kuru fırça süpürmesi: kumulun yamacı boyunca yatay, kesik
+  function supur(L, top, n = 14, am = 1, sd = 1) {
+    for (let k = 0; k < n; k++) {
+      const i = Math.floor(vnoise(k * 3.3 + sd) * (top.length - 8)), dy = 12 + vnoise(k * 1.7 + sd) * 60;
+      const seg = top.slice(i, i + 4 + Math.floor(vnoise(k + sd) * 4)).map(([x, y]) => [x, y + dy]);
+      if (seg.length > 1) S(L, seg, { w: 18 + vnoise(k) * 20, tone: .22, dry: .92, prof: 'lens', seed: sd * 50 + k, am });
+    }
   }
 
   // ---------- Ayak izi ----------
@@ -136,9 +166,10 @@ const DC = (() => {
     // baş: Paul'e doğru hafif kalkık (dinliyor)
     const hx = 3.5, hy = -48 + nefes, tilt = X.tilt ?? -.25;
     S(L, [[2, -40], [3, -44]].map(P), { w: 4.6 * s, tone: .9, dry: .05, wet: .5, bristle: .2, prof: 'even', seed: sd + 7, am });
-    blot(L.cw, ...P([hx, hy]), 6.2 * s, .95 * am, tilt * d, 1.1, sd + 8);
+    const yuv = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; yuv.push([hx + Math.cos(a) * 5.6, hy + Math.sin(a) * 6.1]); }
+    mass(L.cw, yuv.map(P), .95 * am, .05 * s, sd + 8);   // temiz yuvarlak baş (düzensiz üst sarık/kulaklık okunuyordu)
     // sakal: kısa, düz, çene altında; ağız çizgisi yok
-    mass(L.cw, [[hx + 0, hy + 2.5], [hx + 4.6, hy + 2.5], [hx + 3.6, hy + 8.4], [hx - .5, hy + 8.6]].map(P), .92 * am, .6 * s, sd + 9);
+    mass(L.cw, [[hx - 1.5, hy + 3], [hx + 4.4, hy + 2.6], [hx + 3.4, hy + 8.6], [hx - .8, hy + 8.4]].map(P), .92 * am, .6 * s, sd + 9);
     return { bas: P([hx, hy]) };
   }
 
@@ -173,24 +204,19 @@ const DC = (() => {
   // n: 0 açık → 1 dar; t: kenarın kaynaması; w: dar hâlde kalan genişlik
   function koridor(L, n, t, X = {}) {
     if (n <= .002) return;
-    const c = L.cw, cx = X.cx ?? 960, half = lerp(1100, (X.w ?? 520) / 2, n), tq = Math.floor(t * 12) / 12;
-    // kenar: düşük frekanslı, yuvarlak dalgalanma (sivri diş yok: ağız/çene okunmasın); ıslak mürekkep birleştiricide yayılır
+    L.xf(1, 0, 0);
+    const c = L.cw, cx = X.cx ?? 960, half = lerp(1060, (X.w ?? 560) / 2, n), tq = Math.floor(t * 12) / 12;
+    // iki yan aynı mesafeden, aynı hızla kapanır; kenar düşük frekanslı dalga (diş yok: ağız okunmasın)
+    // duvar düz perde değil: dıştan içe incelen üç yıkama katmanı + kenar boyunca dikey kuru fırça izleri
     for (const side of [-1, 1]) {
-      const pts = [], N = 36;
-      for (let i = 0; i <= N; i++) {
-        const y = -80 + i / N * 1240, e = (vnoise(i * .16 + side * 7 + tq * .12) - .5) * 110 + (vnoise(i * .45 + side * 3 + tq * .3) - .5) * 26;
-        pts.push([cx + side * (half + e * (.3 + .7 * n)), y]);
-      }
-      const out = side < 0 ? [[-200, 1200], [-200, -100]] : [[2120, 1200], [2120, -100]], poly = [...pts, ...out];
-      for (const [cc, op, a] of [[L.cc, 'destination-out', 1], [c, 'source-over', .92 * clamp(n * 1.6)]]) {
-        cc.save(); cc.setTransform(1, 0, 0, 1, 0, 0); cc.globalCompositeOperation = op; mass(cc, poly, a, 0, 5 + side); cc.restore();
-      }
-      // kenara yapışık birkaç yumuşak damla (kenardan kopuk değil)
+      const kenar = (off) => { const pts = []; for (let i = 0; i <= 36; i++) { const y = -80 + i / 36 * 1240, e = (vnoise(i * .16 + side * 7 + tq * .12) - .5) * 110 + (vnoise(i * .45 + side * 3 + tq * .3) - .5) * 26; pts.push([cx + side * (half + off + e * (.3 + .7 * n)), y]); } return pts; };
+      const dis = side < 0 ? [[-300, 1200], [-300, -100]] : [[2220, 1200], [2220, -100]];
+      const k0 = kenar(0);
+      L.cc.save(); L.cc.setTransform(1, 0, 0, 1, 0, 0); L.cc.globalCompositeOperation = 'destination-out'; mass(L.cc, [...k0, ...dis], 1, 0, 0); L.cc.restore();
       c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
-      for (let k = 0; k < 4; k++) {
-        const i = 4 + k * 8, ex = pts[i][0] - side * (12 + vnoise(k * 3.3 + side) * 18), y = pts[i][1];
-        blot(c, ex, y, (14 + vnoise(k * 2.1 + side) * 16) * n, .7 * n, k, .9, k + side * 20);
-      }
+      const A = clamp(n * 1.5);
+      for (let j = 0; j < 7; j++) mass(c, [...kenar(j * 38), ...dis], (j ? .2 : .22) * A, 4, 5 + side * 9 + j);   // dıştan içe incelen yıkama
+      for (let j = 0; j < 3; j++) S(L, kenar(6 + j * 30), { w: 26 - j * 6, tone: .55 - j * .1, dry: .85, prof: 'even', seed: 600 + j + (side > 0 ? 50 : 0), am: A, per: 4 });   // kenar boyunca kuru fırça
       c.restore();
     }
   }
@@ -203,6 +229,6 @@ const DC = (() => {
       S(L, [[x, y], [x + len * .5, y - 2], [x + len, y - 1]], { w: 1.6, tone: .5, dry: .8, prof: 'tip', seed: 900 + i, am: am * Math.sin(Math.PI * (((vnoise(i * 7.7) * span + t * sp) % span) / span)) });
     }
   }
-  return { BLUE, S, B, camK, gok, sirt, kumul, saray, iz, paul, paulDur, stilgar, bas34, basPts, koridor, kumAkisi };
+  return { BLUE, S, B, camK, gok, sirt, kumul, saray, yikama, supur, iz, paul, paulDur, stilgar, bas34, basPts, koridor, kumAkisi };
 })();
 window.DC = DC;

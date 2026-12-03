@@ -4,7 +4,7 @@
 // Mavi yalnız görü: ufuk çizgisi, önden gelen izler, görülen yol. Başka renk yok.
 'use strict';
 const { ss, seg, lerp, clamp, vnoise, eio } = LIB;
-const NIGHT = { bleed: 7, vig: .34, warm: .45 };
+const NIGHT = { bleed: 8, rim: 1.15, vig: .34, warm: .45 };   // tur 2: yıkama kenarı (rim) belirgin
 const G1 = HAREKET.yuruyus({ tip: 'yuru' });
 
 // evenodd dolgu: dış dikdörtgen eksi delikler (pencere, baş)
@@ -29,7 +29,7 @@ VIEWS.G = (L, t) => {
   const ufk = []; for (let x = 1420; x <= 2500; x += 40) ufk.push([x, DC.sirt(x, uzak) - 4]);
   DC.B(L, ufk, { w: 3.4, tone: .95, dry: .25, prof: 'tip', seed: 7, p: clamp(.55 + t * .05) });
   DC.kumul(L, uzak);
-  DC.saray(L, { x: 1080, y: DC.sirt(1080, uzak) + 26, s: .75, seed: 17 });
+  DC.saray(L, { x: 1080, y: DC.sirt(1080, uzak) + 8, s: .62, seed: 17 });
   DC.camK(L, px, 540, z, .45);
   DC.kumul(L, { y: 740, amp: 130, f: .0024, ph: 2.3, skew: 140, tone: .78, g0: .62, g1: 1.2, lee: .5, lw: 4, ltone: .75, seed: 5, fall: 420 });
   DC.camK(L, px, 540, z, 1);
@@ -46,9 +46,8 @@ VIEWS.O = (L, t) => {
   const c = L.cw, pen = rect(130, 110, 600, 240);
   // dışarısı: gece göğü içeriden açık (ufukta ışık), uzak kumul, mavi ufuk çizgisi
   INK.mass(c, pen, .5, 0, 2, [0, 110, 0, 350, 1, .45]);
-  const ufkO = { y: 318, amp: 16, f: .009, ph: .3, skew: 20, tone: .55, g0: .8, g1: 1, lw: 2, ltone: .6, seed: 4, x0: 130, x1: 730, fall: 40, ort: false };
-  const ufk = []; for (let x = 140; x <= 720; x += 20) ufk.push([x, DC.sirt(x, ufkO) - 3]);
-  DC.B(L, ufk, { w: 2.8, tone: .95, dry: .25, prof: 'tip', seed: 8 });
+  const ufkO = { y: 318, amp: 30, f: .004, doku: false, ph: .3, skew: 20, tone: .55, g0: .8, g1: 1, lw: 2, ltone: .6, seed: 4, x0: 130, x1: 730, fall: 40, ort: false };
+  // tur 2: pencerede mavi yok (ufuk çizgisi borsa grafiği okunuyordu); yalnız mürekkep kumul
   c.save(); c.clip(yol2D(pen)); DC.kumul(L, ufkO); c.restore();
   // duvar (pencere delikli): gece içerisi, kandil yanda ve alçakta: üst ve sağ koyu
   delikli(c, rect(-200, -200, 2400, 1180), [pen], .6, [300, 900, 1700, 0, .7, 1.15]);
@@ -99,41 +98,51 @@ VIEWS.Y = (L, t) => {
 // ---------------- K: kapak A taslağı: siluet içinde sahne ----------------
 // Sağda baş silueti ¾ (sola, yazıya bakar); içinde gece çölü: ufuktan gelen soluk izler tek dar geçitte birleşir, geçitten sonraki tek yol mavi.
 // Sağ alt (x 1440–1874, y 829–1034) yalnız koyu zemin.
-const KB = { cx: 1450, cy: 470, s: 610 };
+// Tur 2 (başkan): iç sahne yalnız kafatasında (alnın üstü); yüz, boyun ve omuz düz koyu siluet. Zemin bir ton açık (siluet okunsun).
+// Soluk izler soldan gelip tek dar geçitte birleşir; yalnız geçitten sonraki tek yol mavi ve sağa-yukarı çapraz akar (aşağı akan dikey mavi yok).
+const KB = { cx: 1480, cy: 520, s: 700 };
 VIEWS.K = (L, t) => {
   cam(L, 960, 540, 1);
-  const c = L.cw, bas = DC.basPts(KB.cx, KB.cy, KB.s);
-  delikli(c, rect(-200, -200, 2400, 1500), [bas], .96);   // dış: koyu gece
-  c.save(); c.clip(yol2D(bas));
-  // iç sahne 110 px aşağıda: ufuk çizgisi göz hizasından ağız hizasına iner (göz hizasındaki açık bant "göz bağı" okunuyordu)
-  const DY = 110; L.xf(1, 0, DY);
-  INK.mass(c, rect(900, -200, 1200, 200), .82, 0, 3);
-  // başın içi: gece göğü; ufukta (geçidin ardında) en açık
-  INK.mass(c, rect(900, -50, 1200, 1200), .82, 0, 3, [0, 60, 0, 440, .98, .3]);
-  const uz = { y: 445, amp: 22, f: .007, ph: .7, skew: 30, tone: .55, g0: .6, g1: 1.1, lee: .3, lw: 3, ltone: .6, seed: 51, x0: 800, x1: 2000, fall: 220 };
+  const c = L.cw, bas = DC.basPts(KB.cx, KB.cy, KB.s), Y0 = KB.cy - .16 * KB.s;   // pencerenin alt sınırı: kaş hizasının üstü
+  delikli(c, rect(-200, -200, 2400, 1500), [bas], .86, [0, 0, 0, 1080, .95, 1.05]);   // zemin: koyu gece, bir ton açık
+  DC.yikama(L, -200, -100, 2100, 1100, 24, .03, 91);
+  const kirp = () => { for (const cc of [L.cw, L.cd, L.cc]) { cc.save(); cc.clip(yol2D(bas)); } };
+  const kirpP = () => { for (const cc of [L.cw, L.cd, L.cc]) { cc.save(); cc.beginPath(); cc.rect(800, -100, 1300, Y0 + 100); cc.clip(); } };
+  const birak = () => { for (const cc of [L.cw, L.cd, L.cc]) cc.restore(); };
+  kirp();
+  // kafatası penceresi: kafatasının içinde oval, kenarı yumuşak (yatay kesik yok: "açılmış kafatası" ya da göz bağı okunmasın)
+  const EX = KB.cx + .07 * KB.s, EY = KB.cy - .36 * KB.s, RX = .44 * KB.s, RY = .27 * KB.s;
+  const oval = (stops, op) => { c.save(); c.globalCompositeOperation = op; c.translate(EX, EY); c.scale(1, RY / RX); const g = c.createRadialGradient(0, 0, 0, 0, 0, RX); stops.forEach(([u, a]) => g.addColorStop(u, `rgba(0,0,0,${a})`)); c.fillStyle = g; c.fillRect(-4 * RX, -8 * RX, 8 * RX, 16 * RX); c.restore(); };   // son durak dışarı uzar: oval dışı baş düz koyu
+  const HZ = KB.cy - .43 * KB.s;   // ufuk: kafatasının ortası
+  INK.mass(c, rect(800, -100, 1300, 700), .62, 0, 3, [0, 60, 0, HZ, 1, .22]);
+  const uz = { y: HZ + 8, amp: 14, f: .008, ph: .7, skew: 20, tone: .34, g0: .6, g1: 1.2, lee: .3, lw: 2.5, ltone: .6, seed: 51, x0: 1100, x1: 1960, fall: 160, doku: false };
   DC.kumul(L, uz);
-  // ufuktan gelen soluk izler: yelpaze gibi açılıp geçide doğru daralır
-  const gx = 1420, gy = 612;
-  for (let k = 0; k < 7; k++) {   // kıvrımlı, kesik kesik (ayak izi dizisi gibi) soluk izler; düz ışın yelpazesi değil
-    const sx = 1150 + k * 88 + vnoise(k * 3) * 30, sy = 452 + vnoise(k) * 8, w = (vnoise(k * 5.5) - .5) * 90;
-    const m1 = [lerp(sx, gx, .33) + w, lerp(sy, gy, .3)], m2 = [lerp(sx, gx, .66) - w * .6, lerp(sy, gy, .68)];
-    DC.S(L, [[sx, sy], m1, m2, [gx + (k - 3) * 2, gy - 6]], { w: 3.4, tone: .8, dry: .9, prof: 'even', seed: 60 + k });
+  DC.kumul(L, { y: HZ + 95, amp: 30, f: .006, ph: 2.2, skew: 30, tone: .42, g0: .55, g1: 1.3, lee: .35, lw: 3, ltone: .75, seed: 56, x0: 1100, x1: 1960, fall: 160, doku: false });
+  // geçidin iki yanı: iki yumuşak kumul omzu (bakışımsız, köşesiz)
+  const gx = 1557, gy = HZ + 52;
+  // iki kumulun arasındaki dar geçit: sol kumulun uzun yamacı ve dik düşüşü, sağınki dik yükselip uzun iner (yuvarlak tepe yok)
+  const solK = [[1330, gy + 70], [1420, gy + 30], [1490, gy + 2], [1534, gy - 10], [1549, gy - 2], [1557, gy + 8], [1560, gy + 70]];
+  const sagK = [[1553, gy + 70], [1556, gy + 10], [1567, gy - 4], [1588, gy - 9], [1680, gy + 14], [1800, gy + 44], [1800, gy + 70]];
+  INK.mass(c, sagK, .4, 1.5, 53, [0, gy - 22, 0, gy + 95, .6, 1.2]);
+  INK.mass(c, solK, .48, 1.5, 52, [0, gy - 26, 0, gy + 95, .6, 1.2]);
+  DC.S(L, solK.slice(1, 6), { w: 2.6, tone: .8, dry: .55, prof: 'tip', seed: 52 });
+  DC.S(L, sagK.slice(1, 6), { w: 2.6, tone: .75, dry: .55, prof: 'tip', seed: 53 });
+  // izler: soldan önden gelen ayrık ayak izi dizileri, geçitte birleşir
+  for (let k = 0; k < 5; k++) {
+    const sx = 1270 + k * 26, sy = HZ + 150 + k * 6 - (k % 2) * 10, cxk = lerp(sx, gx, .5) + (k - 2) * 24, cyk = lerp(sy, gy, .5) + 18;
+    for (let j = 0; j < 12; j++) {
+      const u = j / 12, x = (1 - u) * (1 - u) * sx + 2 * u * (1 - u) * cxk + u * u * gx, y = (1 - u) * (1 - u) * sy + 2 * u * (1 - u) * cyk + u * u * gy, sc = 1 - u * .6;
+      INK.blot(c, x + (j % 2 ? 2.5 : -2.5) * sc, y, 3.2 * sc, .55, 0, .45, k * 20 + j);
+    }
   }
-  // geçidin iki yanı: bakışımsız iki kumul omzu (sol yüksek ve geniş, sağ alçak; anahtar deliği ya da kapı okunmasın)
-  const sol = [[960, 680], [1100, 620], [1250, 584], [1360, 574], [1404, 604], [1416, 680], [1450, 1100], [960, 1100]];
-  const sag = [[1430, 630], [1480, 606], [1580, 596], [1720, 620], [1900, 670], [1900, 1100], [1400, 1100], [1424, 740]];
-  for (const [poly, a, sd] of [[sag, .62, 53], [sol, .7, 52]]) { c.save(); c.globalCompositeOperation = 'destination-out'; INK.mass(c, poly, 1, 3, sd); c.restore(); INK.mass(c, poly, a, 3, sd, [0, 600, 0, 1000, .6, 1.45]); }
-  DC.S(L, sol.slice(0, 6), { w: 5, tone: .9, dry: .5, prof: 'even', seed: 54 });
-  DC.S(L, sag.slice(0, 5), { w: 4, tone: .85, dry: .5, prof: 'even', seed: 55 });
-  c.restore();
-  // tek yol: geçitten öne inen S kıvrımlı mavi çizgi (kama ya da dolgu değil)
-  const yolK = [[gx, gy - 2], [1430, 660], [1408, 720], [1384, 780], [1396, 840], [1380, 890]];
-  L.cc.save(); L.cc.clip(yol2D(bas)); L.xf(1, 0, DY);
-  INK.draw(L.ink, INK.mk(yolK, { w: 22, tone: 1, dry: .15, prof: s => .3 + .7 * s, seed: 71, color: DC.BLUE }), 1, 1);
-  DC.B(L, [[gx, gy - 2], [1430, 560], [1442, 500], [1452, 458]], { w: 5, tone: .95, dry: .3, prof: 'cone', seed: 72 });
-  L.cc.restore(); L.xf(1, 0, 0);
+  oval([[0, 0], [.66, 0], [.84, .55], [1, .985]], 'source-over');   // sahnenin üstüne baş silueti: oval dışı düz koyu, kenar yumuşak
+  birak();
+  // tek yol: geçitten sağa-yukarı, ufka çapraz; yalnız kafatası penceresinde
+  L.cc.save(); L.cc.beginPath(); L.cc.ellipse(EX, EY, RX * .8, RY * .8, 0, 0, Math.PI * 2); L.cc.clip();
+  INK.draw(L.ink, INK.mk([[gx, gy + 4], [1600, gy - 4], [1670, gy - 26], [1745, HZ + 10], [1820, HZ + 1]], { w: 11, tone: 1, dry: .15, prof: s => 1 - .7 * s, seed: 71, color: DC.BLUE }), 1, 1);
+  L.cc.restore();
   window.KAPAK_YAZI = { satir: [['HER ŞEYİ', '#F3EAD7'], ['GÖRDÜ.', '#F3EAD7'], ['KAÇAMADI.', 'BLUE']], x: 60, y: 285 };
-  return { bleed: 6, vig: .15, warm: .4 };
+  return { bleed: 6, rim: 1, vig: .15, warm: .4 };
 };
 
 // ---------------- klip: 15 sn: tek dik figür çölde yürür; arkada mürekkep izleri, önde soluk mavi izler.
@@ -181,7 +190,7 @@ VIEWS.klip = (L, t) => {
   DC.paul(L, Y, KL.gy, KL.s, { dir: 1, seed: 41 });
   DC.kumAkisi(L, t, KL.gy - 10, 1060, cx - 1300, cx + 1300, 24, .9);
   // dar koridor (ekran uzayı)
-  DC.koridor(L, n, t, { cx: 960 - 170 * z + 40, w: 560 });
+  DC.koridor(L, n, t, { cx: 960, w: 620 });
   return NIGHT;
 };
 window.SERIT_ODAK = t => [960 - 170, KL.gy];

@@ -72,3 +72,32 @@ Temiz bulunanlar: hilal ve ay yok (gökte hiç cisim yok); yıldız yok; sancak,
 6. **İç mekânın penceresi** küçük boyda tablo ya da ekran gibi okunabiliyor.
 7. **Gece tonu:** mürekkep birleştiricisinde yoğunluk ~0,85'in altında kalan alanlar açık gri çıkıyor; gece hissi tamamen koyu değil, "ay ışığı" gibi. Kapakta başın içi bilerek açık (silueti okutmak için).
 8. Klip kısa sürümdür (ses yok); hareket şeridi (`araclar/hareket/serit.js`) çalıştırılmadı, ayak kayması gözle ve izlerin basış noktasıyla denetlendi.
+
+## Tur 2 (başkanın tam boy bakışı; 3 Aralık)
+Değişen kareler aynı yollarda: `kareler/G.png`, `O.png`, `Y.png` (yalnız doku), `K_kapakA_1280.png` + `.jpg`, `klip/serit.png`, klip mp4 aynı scratchpad yolunda (yeniden üretildi).
+
+1. **K (engelleyici) yeniden kuruldu.** Sahne yalnız kafatasının içinde, yumuşak kenarlı bir ovalde; ufuk kafatasının ortasında. Alnın altı, yüz, boyun ve omuz düz koyu siluet. Siluetin okunması için zemin bir ton açık, yıkama dokulu. Ovalde gece çölü var: soldan önden gelen beş ayrık ayak izi dizisi, iki köşesiz kumulun arasındaki dar geçitte birleşiyor. Yalnız geçitten sonraki tek yol mavi; sağa ve yukarı çapraz akıp ufka varıyor. Aşağı akan ya da dikey mavi yok. Baş ¾'te kaldı (burun ve çene çıkıntısı hafif). Yazı 3 satır.
+   - Ara denemede iki yeni okuma yakalandı ve atıldı. İki yuvarlak kumul tepesi göğüs gibi okunuyordu; iki sivri üçgen çadır ya da piramit gibi okunuyordu. Kumullar yassı ve köşesiz, biri uzun yamaçlı biri dik düşüşlü oldu.
+   - Pencerenin düz yatay alt kenarı da "açılmış kafatası" okunuyordu; oval ve yumuşak kenarlı oldu.
+2. **O:** penceredeki mavi ufuk çizgisi kaldırıldı; pencerede yalnız mürekkep tonlu, yumuşak tek kumul var. Stilgar'ın başı temiz bir yuvarlak kütle oldu, altında kısa sakal kütlesi.
+3. **G:** saray artık kayalık bir sırtın üstünde. Sırtın tabanı kumulun altına gömülü; sarayla sırt arasında şevli taş temel var. Dikey kütleler yükseldi: en yüksek blok 270 birim boyunda, 120 birim eninde. Ufuktaki mavi çizgi kaldı. Yeni risk: dört düz damlı yüksek blok küçük boyda modern bir şehir ya da gökdelen silueti gibi okunabilir. Gerekirse kütlelere kademeli teras eklenir.
+4. **Klip:** koridor duvarı artık düz perde değil.
+   - Dıştan içe yoğunlaşan yedi yıkama katmanı var; ayrı katmanlar kâğıt üstünde kademeli gradyan gibi görünüyor.
+   - Kenar boyunca tam boy, üç ince kuru fırça çizgisi var.
+   - Kenardaki kaya topakları kalktı.
+   - Ara denemedeki leke biçimli dikey darbeler "asılı figür, hayalet, yosun" okunduğu için atıldı.
+   - İki yan ekran ortasından eşit uzaklıkta başlıyor ve eşit hızla kapanıyor.
+5. **Doku:** gök ve kumullarda büyük, düşük yoğunluklu ıslak lekeler (`DC.yikama`) ve yamaçlarda seyrek kuru fırça süpürmesi (`DC.supur`) eklendi. Birleştiricide kenar koyulaşması güçlendirildi (`rim` 0,8 → 1,15, `bleed` 7 → 8). Yıkama kenarları artık kâğıtta seçiliyor. Süpürme darbeleri ilk denemede hız çizgisi gibi okunduğu için seyreltildi ve açıldı.
+
+**Ölçüm (tur 2):** kare başı çizim 9–39 ms, birleştirme 570–660 ms. Klip 450 karede ortalama çizim 38,6 ms, birleştirme 596 ms, toplam 867 ms/kare.
+
+**168×94'te yeniden bakış (dört kare ve kapak):**
+- Hale, haç, hilal, minare, kubbe, sancak, darağacı, saf ve karikatür birleşimi yok.
+- Kapakta göz bağı ya da kesik boğaz okunmuyor; mavi yalnız çapraz yol.
+- Rozet bölgesi düz koyu: 1280 ölçeğinde medyan parlaklık 15/255, en çok 31.
+
+**Tur 2'de açık kalanlar:**
+- K'de kafatasındaki açık oval küçük boyda "beyin içi / düşünce" olarak okunuyor; bu amaçlanan okuma. Yine de "kafa feneri" ya da "açık kafatası" okuması tamamen sıfır değil.
+- K'de mavi yol küçük boyda kısa kalıyor; vurguyu esas yazı taşıyor.
+- Y'de ufka doğru gök açılıyor; bu açıklık başın değil boynun çevresinde, hale okunmuyor.
+- G'de gökdelen okuması (madde 3).
