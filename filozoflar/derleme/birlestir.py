@@ -21,6 +21,11 @@ P = K['parcalar']
 if opt('--parca'):
     a, b = map(int, opt('--parca').split('-')); P = P[a:b + 1]
 
+if opt('--uclar'):  # deneme kesiti: seçimin ilk parçasının son N sn'si ve son parçasının ilk N sn'si
+    n = float(opt('--uclar')); P = [dict(x) for x in P]
+    if 'bolum' in P[0]: P[0]['a'] = max(P[0]['a'], P[0]['b'] - n)
+    if 'bolum' in P[-1]: P[-1]['b'] = min(P[-1]['b'], P[-1]['a'] + n); P[-1].pop('son_sonme', None)
+
 def plen(p):  # kare
     return fr(p['sure']) if 'levha' in p else fr(p['b']) - fr(p['a'])
 
@@ -45,6 +50,9 @@ def ses():
         if 'levha' in p:
             if 'ses_kaynak' in p:
                 b, t0 = p['ses_kaynak']; s0 = fr(t0) * SPF; x = mixwav(b)[s0:s0 + n].copy(); src = (b, s0, s0 + n)
+            elif p.get('devam_sonme') and prev_src:  # önceki bölümün müziği levhanın altında söner
+                b, _, s0 = prev_src; x = mixwav(b)[s0:s0 + n].copy(); x = np.vstack([x, np.zeros((max(0, n - len(x)), 2), np.float32)])
+                k = int(p['devam_sonme'] * SR); env = np.zeros(n); env[:k] = 0.5 + 0.5 * np.cos(np.linspace(0, np.pi, k)); x *= env[:, None]; src = None
             else:
                 x = np.zeros((n, 2), np.float32); src = None
         else:
@@ -121,16 +129,18 @@ def srt():
 # ---------------- görüntü ----------------
 def video():
     srcs, fc, labels = [], [], []
-    def inp(f):
-        srcs.append(f); return len(srcs) - 1  # her parça kendi girdisi (filtre çizgesinde bir akış bir kez kullanılır)
+    def inp(f, ss=0):
+        srcs.append((f, ss)); return len(srcs) - 1  # her parça kendi girdisi (filtre çizgesinde bir akış bir kez kullanılır)
     BT = 'colorspace=all=bt709:iall=bt709:range=tv:irange=tv'
     for k, p in enumerate(P):
         if 'levha' in p:
             i = inp(os.path.join(IS, 'levha', f'levha_{p["levha"]}.mp4')); a, n = 0, plen(p)
             chain = f'[{i}:v]trim=start_frame=0:end_frame={n},setpts=PTS-STARTPTS'
         else:
-            i = inp(os.path.join(IS, p['bolum'], 'video.mp4')); a, b = fr(p['a']), fr(p['b'])
-            chain = f'[{i}:v]trim=start_frame={a}:end_frame={b},setpts=PTS-STARTPTS'
+            v0 = fr(p.get('v0', 0)); a, b = fr(p['a']) - v0, fr(p['b']) - v0
+            # girişte doğru arama (-ss, yeniden kodlamada kareye kesin); baştan çözüp atmaktan çok hızlı
+            i = inp(os.path.join(IS, p['bolum'], p.get('video', 'video.mp4')), a / FPS)
+            chain = f'[{i}:v]trim=start_frame=0:end_frame={b - a},setpts=PTS-STARTPTS'
             renk = K['bolumler'][p['bolum']].get('renk')
             if renk:  # RGB'de eğri; YUV<->RGB dönüşümü açıkça BT.709 sınırlı aralık
                 chain += f',scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=gbrp,{renk},scale=out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p'
@@ -143,7 +153,7 @@ def video():
     out = os.path.abspath(opt('--cikti', os.path.join(IS, 'derleme_master.mp4')))
     sesf = opt('--ses', os.path.join(IS, 'derleme_ses.wav'))
     cmd = ['ffmpeg', '-y', '-v', 'error', '-stats']
-    for f in srcs: cmd += ['-i', f]
+    for f, ss in srcs: cmd += (['-ss', f'{ss:.4f}'] if ss else []) + ['-i', f]
     cmd += ['-i', sesf, '-filter_complex', ';'.join(fc), '-map', '[vo]', '-map', f'{len(srcs)}:a',
             '-c:v', 'libx264', '-preset', opt('--preset', 'medium'), '-crf', opt('--crf', '18'), '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', '60', '-bf', '3',
             '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',

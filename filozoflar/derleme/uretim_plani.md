@@ -12,3 +12,6 @@ Ayrıntı ve gerekçeler `RAPOR.md`'de; burada yalnız tavsiyeden sapmalar (tek 
 - Başlıkta "stoacılık" yok (talep kontrolünde en yüksek hacim ama arama niyeti öğüt videosu; Narkissos/Elizabeth dersi).
 - Kapaklar iki taslak (huni değil): derlemenin vaadi serinin kendi vaadi, bölümlerin hunilerinden yeni bir vaat çıkmaz; YouTube'da iki kapakla trafik daha hızlı ayrışır.
 - Aristoteles'in son cümlesi (G05) yalnız sesten çıkarılıyor, görüntü ve müzik kalıyor (kuyruk derlemenin bitiş ekranı).
+- Seri levhası (levha 1) boş kâğıt değil, B01'in üstünde saydam katman (merkezin K1 notu); soru satırı yok (figürlerin başına biniyordu).
+- Bölüm kopyasında Sokrates P100'ün bitiş ekranı çerçeveleri çizilmedi (`?derleme=1`): derlemede boş dikdörtgenlerin karşılığı yok.
+- Dört köprü/"ekranda" cümlesi anlatım izinde susturuldu, müzik yeniden üretildi (son sorudan sonra müzik nefesi ve levha altında sönen müzik için).

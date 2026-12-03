@@ -25,12 +25,8 @@ const ease = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 - Math.pow(1 - u, 3);
 window.renderAt = t => {
   const z = 1 + 0.03 * (t / DUR);
   g.setTransform(1, 0, 0, 1, 0, 0);
-  if (SEF) {  // filmin planının üstünde: yalnız yazının arkasında yumuşak krem bulut (okunurluk), kenarları saydam
+  if (SEF) {  // filmin planının üstünde: zemin yok, fildişi yazı + yumuşak koyu gölge (sahne karanlık; ikinci beyaz leke olmasın)
     g.clearRect(0, 0, 1920, 1080);
-    const o = 1 - ease((t - (DUR - 0.35)) / 0.35), a = Math.min(1, ease(t / 0.4)) * o;
-    g.save(); g.translate(960, 300); g.scale(2.6, 1);
-    const rg = g.createRadialGradient(0, 0, 0, 0, 0, 300); rg.addColorStop(0, `rgba(243,234,215,${0.92 * a})`); rg.addColorStop(0.6, `rgba(243,234,215,${0.75 * a})`); rg.addColorStop(1, 'rgba(243,234,215,0)');
-    g.fillStyle = rg; g.fillRect(-300, -300, 600, 600); g.restore();
   } else {
   g.fillStyle = BG; g.fillRect(0, 0, 1920, 1080);
   g.globalAlpha = 0.55; g.drawImage(grain, 0, 0); g.globalAlpha = 1;
@@ -38,26 +34,27 @@ window.renderAt = t => {
   const vg = g.createRadialGradient(960, 520, 300, 960, 540, 1150); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(60,40,20,0.16)');
   g.fillStyle = vg; g.fillRect(0, 0, 1920, 1080);
   }
-  const Y = SEF ? -230 : 0;  // saydam levha üst üçte birde: figürün ve alt bandın üstünde
+  const Y = SEF ? -200 : 0;  // saydam levha üst üçte birde: figürün ve alt bandın üstünde
   g.setTransform(z, 0, 0, z, 960 * (1 - z), 500 * (1 - z));
   const out = 1 - ease((t - (DUR - 0.25)) / 0.25);
   const a1 = ease(t / 0.5) * out, a2 = ease((t - 0.45) / 0.5) * out;
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
   // üst satır
-  g.globalAlpha = a1; g.fillStyle = TER; g.font = "64px 'Bebas Neue'";
+  g.globalAlpha = a1; g.fillStyle = SEF ? '#E2B04F' : TER; g.font = "64px 'Bebas Neue'";
+  if (SEF) { g.shadowColor = 'rgba(10,6,4,.85)'; g.shadowBlur = 28; }
   if ('letterSpacing' in g) g.letterSpacing = '14px';
   g.fillText(UST, 960, 330 + Y);
   if ('letterSpacing' in g) g.letterSpacing = '6px';
   // ad
-  g.fillStyle = INK; g.font = SEF ? "190px 'Bebas Neue'" : "230px 'Bebas Neue'";
+  g.fillStyle = SEF ? '#F3EAD7' : INK; g.font = SEF ? "190px 'Bebas Neue'" : "230px 'Bebas Neue'";
   g.fillText(AD, 960, 560 + Y + 24 * (1 - ease(t / 0.5)));
   // çizgi
-  const w = 360 * ease((t - 0.15) / 0.6); g.globalAlpha = a1; g.fillStyle = TER; g.fillRect(960 - w / 2, 612 + Y, w, 4);
+  const w = 360 * ease((t - 0.15) / 0.6); g.globalAlpha = a1; g.fillStyle = SEF ? '#E2B04F' : TER; g.fillRect(960 - w / 2, 612 + Y, w, 4);
   // soru
   if ('letterSpacing' in g) g.letterSpacing = '0px';
   g.globalAlpha = a2; g.fillStyle = SOFT; g.font = "italic 500 76px 'Cormorant'";
   g.fillText(SORU, 960, 730 + Y + 12 * (1 - ease((t - 0.45) / 0.5)));
-  g.globalAlpha = 1; g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1; g.shadowBlur = 0; g.setTransform(1, 0, 0, 1, 0, 0);
   return c;
 };
 document.fonts.load("230px 'Bebas Neue'", AD + UST).then(() => document.fonts.load("italic 500 76px 'Cormorant'", SORU)).then(() => document.fonts.ready).then(() => { window.renderAt(0); window.READY = true; });

@@ -100,3 +100,34 @@ Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + is
 1. Açılışta kancadan sonraki seri levhası (3 sn) konsun mu? Varsayılanım: K2'de müzik uygunsa evet.
 2. Bitiş ekranının büyük öğesi 4–7 Ocak arası Sisifos mu, Aristoteles mi (seriyi bitiren bölüm, aynı izleyici)? Varsayılanım Sisifos (DERLEME kural 5: "kanalın en güçlü videosu").
 3. Bölüm `yayin.md`'lerinde planlama tarihleri tutarsız: Sokrates "Planla → 26.12.2026", Epiktetos "13.12", Seneca "18.12", Marcus "19.12" yazıyor; üst bölümlerde doğru tarihler (13, 16, 19, 22 Aralık) var. Merkezin düzeltmesi için not; derlemeyi etkilemiyor.
+
+---
+
+## K2 Tek bölüm denemesi: Sokrates (3 Aralık)
+
+### Merkezin K1 notunun işlenişi
+- **Seri levhası:** boş kâğıt değil, Sokrates'in ilk hikâye planının (B01 çarşı, 41,5 sn) üstünde saydam katman; 41,4–44,4 sn, 3 sn. Zemin yok: fildişi "SOKRATES" + altın üst satır "FİLOZOFLARIN BEDELİ · 1 / 5" + ince çizgi, koyu yumuşak gölge. Ses ve hikâye kesintisiz (hiç gecikme yok). İlk taslakta yazının arkasına krem bulut koymuştum; karanlık sahnede ikinci beyaz leke oldu, kaldırıldı. Soru satırı figürlerin başına biniyordu, levha 1'den çıktı (serinin sorusu başlıkta ve açıklamada).
+- Bitiş ekranı: büyük öğe Sisifos, ikinci öğe liste (yayin.md'ye K4'te).
+- Kapak B'nin küçük boy kâse taraması K3'te (168×94).
+
+### Ölçümler (CLAUDE.md render 10: çizim, birleştirme, kodlama ayrı)
+| Ölçü | Değer | Not |
+|---|---|---|
+| Ses yeniden kurulumu | birebir | `build_vo.py` → `timeline.js` depodakiyle bayt bayt aynı; mix −14,30 LUFS / −1,4 dBTP (yayin.md'deki teslim değeriyle aynı) |
+| Sayfa yükleme | 0,4 sn | `tools/olcum_kare.js` |
+| Tek kare çizim (MB=4 + JPEG, tek işçi, boş makine) | 0,13–0,25 sn, ort. 0,19 sn | kanca planı hafif, hücre/akademi ağır |
+| Tek kare kodlama (x264 slow CRF 18, tek süreç) | 0,058 sn | |
+| Bölüm render'ı (4 işçi, 0–734,6 sn, 22.038 kare) | 59,9 dk (0,65 sn/kare/işçi) | aynı anda dört bölümün ses kurulumu çalışıyordu |
+| Birleştirme + kodlama (Sokrates 4 parça + levha, 12:13, CRF 18 medium) | 35 dk, 10 kare/sn | render ile çekirdek paylaştı. Baştan çözüp atan `trim` yerine girişte `-ss` aramasına geçildi: aynı kesit 2× hızlı, kareler bayt bayt aynı (md5) |
+| Deneme dosyası ses | −14,0 LUFS, gerçek tepe −1,2 dBTP (AAC sonrası) | hedef −14 / ≤ −1 |
+**Takvim tahmini:** kalan dört bölüm sıralı render ~3 saat (`render_hepsi.sh`, arka planda; Epiktetos bitti), tam birleşim ~1–1,5 saat. K3 aynı gün ya da yarın sabah.
+
+### Kesimde çıkanlar ve düzeltmeler
+- **Sokrates F19 planı (P100) bitiş ekranı çerçevelerini taşıyordu:** iki boş dikdörtgen, derlemede anlamsız. Bölüm kopyasında (`is/sokrates/lib/sahne/s3/son.js`, yalnız `?derleme=1` ile) çerçeveler çizilmeden 729,4–734,6 yeniden render edildi (5 sn). Yeni çizim değil, bir öğenin çıkarılması; bölüm klasörüne dokunulmadı.
+- **F17 → F19 arası:** ilk kesimde 0,66 sn kalıyordu; kesim 725,0'a alındı (F18 725,14'te başlıyor), nefes 1,26 sn.
+- **Seneca H08 ve Marcus G12 son sorudan 0,4 sn sonra başlıyor:** müzik nefesi için kesim ileri alınamıyordu. Bu cümleler bölüm kopyasının anlatım izinde susturuldu (`sessizlestir.py`), müzik yeniden üretildi: kısma anlatım izinden okunduğu için o aralıkta müzik tam düzeyde. Aynısı Epiktetos H08 ve Aristoteles G05 için.
+- **Bölümler arası sessizlik:** ilk denemede levha altında 3,25 sn tam sessizlik vardı (telefonda arıza gibi duyulabilir; Epiktetos 0:11 dersi). Şimdi önceki bölümün müziği levhanın altında sürüyor ve 2,4 sn'de sönüyor; yeni bölüm kendi kancasıyla açılıyor.
+- Kesim kareleri karede denetlendi (F17 sonu → boş rulo → "2 / 5 EPİKTETOS" → kancanın ilk karesi); görüntüde ve seste sıçrama yok.
+
+### Kararlar
+- Teslim kopyası boyutu: 43 dakika ≤ 400 MiB (SendUserFile sınırı) ≈ 1,2 Mbps. K4'te iki seçenek ölçülecek: H.264 iki geçiş (Lale yolu) ve H.265 iki geçiş (YouTube kabul ediyor; aynı bit hızında belirgin daha iyi). Merkezin itirazı yoksa YouTube kopyası H.265 olur; `uretim_plani.md`'ye sapma olarak yazılır.
