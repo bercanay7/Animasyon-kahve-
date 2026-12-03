@@ -57,7 +57,7 @@ function renderKey() {
   const h = crypto.createHash('sha1');
   const html = fs.readFileSync(path.join(ROOT, 'film.html'), 'utf8');
   const files = ['film.html', 'fonts.css', ...[...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1])];
-  for (const d of ['fonts', 'kaynak/gorsel']) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) { const p = path.join(d, f); if (fs.statSync(path.join(ROOT, p)).isFile()) files.push(p); }
+  for (const d of ['fonts', 'kaynak/gorsel']) if (fs.existsSync(path.join(ROOT, d))) for (const f of fs.readdirSync(path.join(ROOT, d)).sort()) { const p = path.join(d, f); if (fs.statSync(path.join(ROOT, p)).isFile()) files.push(p); }
   for (const f of files) { h.update(f + '\0'); h.update(fs.readFileSync(path.join(ROOT, f))); }
   h.update(JSON.stringify({ FPS, RS, MB, EXTRA, PRESET, CRF }));
   return h.digest('hex').slice(0, 16);
