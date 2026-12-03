@@ -2,12 +2,12 @@
 
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
-## Önce (10 Aralık'tan önce, bir kez)
+## Önce (13 Aralık'tan önce, bir kez)
 - ~~"Filozofların bedeli" oynatma listesini aç~~ **açıldı (3 Aralık).** Yalnız bu videoyu listeye ekle (merkezin seri kuralı): Studio → İçerik → Oynatma listeleri → Yeni oynatma listesi. Ad: `Filozofların bedeli`. Açıklama: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır." Sırayla: Sokrates, Epiktetos, Seneca, Marcus Aurelius, Aristoteles. Bu bölümün bitiş ekranının büyük öğesi bu liste.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** 16 Aralık 2026 çarşamba, 18:00 (3 Aralık: seri üç günde bir; önce 18 Aralık).
-- **Ölçüm:** 48. saat 18 Aralık 18:00, 7. gün 23 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
+- **Uzun video:** **19 Aralık 2026 cumartesi, 18:00** (3 Aralık son güncelleme: önce 16).
+- **Ölçüm:** 48. saat 21 Aralık 18:00, 7. gün 26 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
 
 ## Dosyalar
 | Dosya | Ne için |
@@ -48,4 +48,4 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".
 - **Bağlantılar:** Epiktetos'un bitiş ekranına bu video eklenir (Epiktetos'un anlatımı "Nero'nun öğretmeni Seneca'nın hikâyesi ekranda" diyor). 22 Aralık'ta bu videonun ikinci öğesi Marcus olur.
 - **Topluluk gönderisi (isteğe bağlı):** `youtube.md` → "Paylaşım cümlesi".
-- **Ölçüm:** 18 Aralık 18:00 (48. saat): gösterim, TO, ortalama izleme, 0:30'da kalan, paylaşım sayısı, kapak testi; `tahminler.md` SE1–SE3'e yaz.
+- **Ölçüm:** 21 Aralık 18:00 (48. saat): gösterim, TO, ortalama izleme, 0:30'da kalan, paylaşım sayısı, kapak testi; `tahminler.md` SE1–SE3'e yaz.

@@ -17,7 +17,7 @@ Sokrates'in hikâyesi bir kâseyle biter: hapisten kaçabilirdi, kaçmadı. Ama 
 9:34 Platon: odada olmayan öğrenci
 11:09 David'in tablosu, 1787
 
-Serinin sıradaki bölümü: Epiktetos (13 Aralık) →
+Serinin sıradaki bölümü: Epiktetos (16 Aralık) →
 Kanalda ayrıca: Sisifos'u Neden Mutlu Hayal Etmeliyiz? | Camus ve Absürt →
 
 Kaynaklar:
@@ -42,4 +42,4 @@ sokrates, sokrates'in hikayesi, sokrates'in ölümü, sokrates neden kaçmadı, 
 ## Sabit yorum
 Sokrates hiç kitap yazmadı; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazdı. Serinin sorusu bu: düşüncen sana neye mal olur? Sokrates hayatıyla ödedi; Platon ödemeyi yazarak sürdürdü. Senden geriye ne kalacak, ve onu kim taşıyacak? Yaz. Sıradaki bölüm Epiktetos: bir anlatıya göre efendisi bacağını bükerken "kıracaksın" diye uyaran bir köle. 30 Aralık'ta.
 
-(13 Aralık'tan sonra son cümleye Epiktetos videosunun adresi eklenir.)
+(16 Aralık'tan sonra son cümleye Epiktetos videosunun adresi eklenir.)

@@ -14,15 +14,16 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
 - `filozoflar/DERLEME.md`: seri sonrası takvim
 
 ## Takvim
-- Takvim (3 Aralık): Dune 19 Aralık (araya), Marcus 22, Aristoteles 25, Stanford 28 Aralık, derleme 1 Ocak.
+- Takvim (3 Aralık): Dune 9 Aralık, seri 13–25 Aralık (Sokrates 13, Epiktetos 16, Seneca 19, Marcus 22, Aristoteles 25), Stanford 28 Aralık, derleme 1 Ocak.
 - Yeni serinin ilk bölümü **4 Ocak 2027 pazartesi 18:00** (kullanıcının onayı, 3 Aralık). Öncesi: 28 Aralık Stanford, 1 Ocak derleme.
 - **Ritim: üç günde bir** (kullanıcının önerisi, 3 Aralık; merkez kabul etti). Gerekçe: üç gün, her bölümün 48. saat ölçümünü bir sonrakinden önce alır ve ilk seride kredi ve kapılar bu hıza yetti. Bölüm başına seslendirme ~14–15 bin kredi; üç günde bir ayda ~10 video, ~150 bin kredi demek. Planın bu kotaya ve kapı takvimine sığdığını göster; sığmıyorsa nerede sıkıştığını yaz. Ritim, ilk serinin 48. saat verisiyle yeniden sınanır.
 - **Veri günleri:**
-  - Sokrates 48. saat: 12 Aralık
+  - Dune 48. saat: 11 Aralık
+  - Sokrates 48. saat: 15 Aralık
   - Şerit denemesinin hükmü (Ş1–Ş2): 13 Aralık
-  - Epiktetos 48. saat: 15 Aralık
-  - Seneca 48. saat: 18 Aralık
-- Seri seçimi bu verilerden önce kesinleşmez. Kısa liste şimdi kurulur; seçim en geç **16 Aralık**'ta merkeze sunulur. İlk bölümün K1'i (paketleme ve iskelet) 20 Aralık'a kadar hazır olur.
+  - Epiktetos 48. saat: 18 Aralık
+  - Seneca 48. saat: 21 Aralık
+- Seri seçimi bu verilerden önce kesinleşmez. Kısa liste şimdi kurulur; seçim en geç **19 Aralık**'ta merkeze sunulur (3 Aralık: seri üç gün kaydı). İlk bölümün K1'i (paketleme ve iskelet) 21 Aralık'a kadar hazır olur.
 
 ## Ne isteniyor
 1. **En az dört seri adayı.**

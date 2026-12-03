@@ -1,6 +1,6 @@
 # Epiktetos: YouTube metinleri (Filozofların bedeli, 2. bölüm)
 
-Kesin (K4, 3 Aralık). Altyazı seslendirmeye uyar ("Nero"); açıklama, etiket ve sabit yorum serinin yazımıyla "Neron" (`seri_plani.md`). Yayın: 13 Aralık 2026 pazar 18:00.
+Kesin (K4, 3 Aralık). Altyazı seslendirmeye uyar ("Nero"); açıklama, etiket ve sabit yorum serinin yazımıyla "Neron" (`seri_plani.md`). Yayın: 16 Aralık 2026 çarşamba 18:00.
 
 ## Başlık
 Epiktetos'un Bacağını Efendisi mi Kırdı?
@@ -19,7 +19,7 @@ Epiktetos kimdir? Hierapolis'te, bugünkü Pamukkale'de doğmuş, Roma'da köle 
 6:02 Epiktetos'un bacağı: üç anlatı
 7:53 Toprak kandil
 
-Serinin sıradaki bölümü: Seneca (16 Aralık) →
+Serinin sıradaki bölümü: Seneca (19 Aralık) →
 Serinin ilk bölümü: Sokrates →
 
 Kaynaklar:

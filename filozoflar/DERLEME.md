@@ -11,7 +11,7 @@ Kullanıcının önerisi (3 Aralık): seri bitince beş bölüm tek parça hâli
 ## Tarih
 **1 Ocak 2027 cuma 18:00** (kullanıcının onayı, 3 Aralık). Resmî tatil, TV izlemesi yüksek. Aristoteles 25 Aralık'a kaydığı için 7. gün ölçümü 1 Ocak'a, derlemeyle aynı güne düşer: ölçüm yayından önce (öğlen) alınır; 6. gün verisi yeter.
 
-Takvim (3 Aralık, kullanıcının önerisi): 19 Aralık *Dune Mesihi*, 22 Aralık Marcus, 25 Aralık Aristoteles, 28 Aralık Stanford, 1 Ocak derleme, 4 Ocak ikinci seri.
+Takvim (3 Aralık, kullanıcının kararı): 9 Aralık *Dune Mesihi*, seri 13, 16, 19, 22 Aralık (Marcus), 25 Aralık Aristoteles, 28 Aralık Stanford, 1 Ocak derleme, 4 Ocak ikinci seri.
 
 ## Kurgu kuralları
 1. **Kaynak.** Her bölüm depodaki kendi hattından yeniden render edilir (`filozoflar/<bölüm>/render.js`, `vo/`, `audio/`). Teslim mp4'leri depoda yok; render için gerekmez. Ses düzeyi beş bölümde aynı olmalı: −14 LUFS, −1 dBTP, birleşimde yeniden ölçülür.
