@@ -4,7 +4,7 @@
 
 **Kurallar:**
 - Bir iş denenip kontrolden geçemediğinde buraya tek satır yazılır: görev, girdi, düşen kontrol, tarih.
-- Denenmemiş kanaat de buraya yazılır, ama "sınanmadı" diye işaretlenir. Sınanmamış bir kanaat, kural gibi uygulanmaz.
+- Denenmemiş kanaat de buraya yazılır, ama "sınanmadı" diye işaretlenir. Sınanmamış bir kanaat engel sayılmaz.
 - **Yeniden deneme:** model değiştiğinde ya da üç ayda bir (ilk tur 3 Mart 2027), "açık" satırlar daha iyi girdiyle ve daha iyi kontrolle yeniden denenir. Çoğu "imkânsız" aslında eksik tarif edilmiş bir iştir.
 - Çözülen satır silinmez; "çözüldü" olur ve çözümün nerede olduğu yazılır. Liste, tavanın nasıl yükseldiğinin kaydıdır.
 - Kredi harcayan yeniden denemeler (ses, Abracadabrax) yine kullanıcının onayıyla yapılır.

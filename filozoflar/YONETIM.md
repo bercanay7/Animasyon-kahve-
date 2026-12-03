@@ -29,6 +29,11 @@ Her kapıda: `RAPOR.md`'ye o kapının bölümü yazılır, commit ve push edili
 `send_message(session_id="session_01DiDBPAieHZdKCUUrYWtjgz", message="<bölüm> K<n> hazır: <iki cümle özet>, dal <dal>, RAPOR.md")`.
 Merkez dalı okur, notunu mesajla geri yollar. Kullanıcı "devam" derse merkezi beklemeden de geçilebilir; not sonradan işlenir.
 
+**Kapıda ne durdurur (kullanıcının kararı, 3 Aralık; `CLAUDE.md` katmanlar):** merkezin notları iki türlüdür.
+- **Durdurucu:** yalnız esnemez maddeler. Bunlar hukuk ve hassasiyettir: telif ihtarı, 5816, bayrak, doğru bilgi, simge taraması. Kredi onayı ve git düzeni de bu türdendir. Bunlar düzeltilmeden kapı geçilmez. Örnekler: Aristoteles K2'de Athenaios düzeltmesi, K3'te kapaktaki siyah kol.
+- **Tavsiye:** geri kalan her şey. Senaryo, görüntü, kapak ve tempo notları, seri tutarlılığı ve tekrar uyarıları bu türdendir. Video sohbeti tartar. Daha iyi bir iş başka yol gerektiriyorsa uymayabilir; o zaman `uretim_plani.md`'ye tek satır neden yazar. Tavsiye kapıyı bekletmez. "Kural yüzünden daha iyisini yapamadık" kabul edilmez.
+- Merkez her notunun başına hangi türden olduğunu yazar.
+
 | Kapı | Ne zaman | Raporda ne var |
 |---|---|---|
 | **K1 Paketleme** | senaryodan önce | kullanıcının okuması, talep ve doygunluk, 10 başlık + seçilen, iki kapak taslağı (durdurma üçlüsü, menüdeki biçimin adı), iskelet, duygu eğrisi, paylaşım cümlesi, bedel ve tepki cümleleri |

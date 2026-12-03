@@ -8,12 +8,11 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
   - Ölçüm kayıtları `analiz/` altına gider.
 - Bir motoru ya da aracı yeniden kullanırken o projenin `geriye_bakis.md`'si ve `kanal/DERSLER.md`'deki bölümü okunur.
 - Sadeleştirme: 23 Kasım 2026, eski metin satırı satırına `kanal/` içinde.
-- **Kuralların ağırlığı (kullanıcının kararı, 28 Kasım):** üç katman.
-  - **Esnemez:** hukuk ve hassasiyet (telif ihtarı, 5816, bayrak, doğru bilgi, simge taraması), kredi onayı, git düzeni.
-  - **Veriyle doğrulanmış varsayılan** (senaryo, görüntü, kapak kuralları): uygulanır; bir video bilerek sapabilir. Sapma `uretim_plani.md`'ye gerekçesiyle ve `analiz/tahminler.md`'ye sınanabilir tahmin olarak yazılır, 48. saatte ölçülür.
-  - **İlke (bakış, `kanal/BAKIS.md`):** pusula, kalıp değil. Yapıdan yapıya değişir; hangi ilkenin bu videoda neden uymadığı plana bir satırla yazılır.
-  - Ölçü: sapmak serbest, sessiz sapmak değil. Her şey esnerse kanal yine dağılır.
-  - **Kural da ölür (3 Aralık):** varsayılan kuralların kanıtı ve indirme düzeni `kanal/KURAL_DENETIMI.md`'de (üst üste iki tutmayan tahmin → ilke). Denenip olmayanlar `kanal/IMKANSIZ.md`'ye yazılır; sınanmamış "yapılmaz" kural gibi uygulanmaz.
+- **Kuralların ağırlığı (kullanıcının kararı, 28 Kasım; 3 Aralık güncellemesi):** iki katman.
+  - **Esnemez (yalnız bunlar):** hukuk ve hassasiyet (telif ihtarı, 5816, bayrak, doğru bilgi, simge taraması), kredi onayı, git düzeni. Bunlar kanalın kapanma, para ve veri kaybı riskleridir; tavsiye değildir.
+  - **Geri kalan her şey tavsiyedir (kullanıcının kararı, 3 Aralık):** senaryo, görüntü, kapak, iş akışı ve bakış bölümlerindeki "kural" sözcüğü bu dosyada "tavsiye" diye okunur. Geçmiş videolardan çıkmış iyi varsayılanlardır; daha iyi bir iş onları gerektirmiyorsa bırakılır. "Kural yüzünden daha iyisini yapamadık" kabul edilmez.
+  - Tek beklenti: bir tavsiyeden sapılırsa `uretim_plani.md`'ye tek satır neden yazılır (ders çıkarabilmek için; izin almak için değil). Sınanabilir tahmin yazmak isteğe bağlı.
+  - Tavsiyelerin hangi veriden geldiği ve ne kadar güçlü olduğu `kanal/KURAL_DENETIMI.md`'de. Denenip olmayanlar `kanal/IMKANSIZ.md`'ye yazılır; sınanmamış "yapılmaz" engel sayılmaz.
 
 ## Kanal ve kullanıcı
 - **Kanal:** YouTube'da "Zaman Kuryesi" (@ZamanKuryesi). Türkçe animasyonlu anlatım: mit, tarih, felsefe, psikoloji, kitap, film.
@@ -29,8 +28,8 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".
-  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür (tampon aşağıda); 1 Ocak 20:00 beş bölümün derlemesi (kullanıcının önerisi, ek yayın; `filozoflar/DERLEME.md`); ikinci seri en erken 7 Ocak 2027 (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
-  - **Tampon (3 Aralık, tarih verildi):** Stanford 26 Aralık, Lale 30 Aralık, Çernobil 3 Ocak 2027. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır. Bitmiş iş tarihsiz bekletilmez: yayınlanmayan video öğrenme getirmez.
+  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür (tampon aşağıda); 1 Ocak beş bölümün derlemesi (kullanıcının önerisi, ek yayın, tarih önerisi; `filozoflar/DERLEME.md`); ikinci seri en erken 5 Ocak 2027 (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
+  - **Tampon (bitmiş, tarihi belirsiz; kullanıcının kararı, 3 Aralık):** Stanford, Lale Çılgınlığı, Çernobil. Seri sonrası yol merkezde kullanıcıyla planlanıyor; tarihler orada verilir. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır.
   - Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**. Kanalın sesidir, değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur, ezberden yazılmaz.
 - **Kredi harcayan üretim** (ElevenLabs, Abracadabrax): yalnız kullanıcı açıkça istediğinde.
@@ -148,7 +147,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
     - Uygulamada 100 MB'ı aşan dosyada indirme düğmesi çıkmayabilir.
     - İnce taramalı gravürde CRF kopyası şişer; 100 MB altı kopya iki geçişli sabit bit hızıyla üretilir (Lale: `-b:v 1150k`, 2 pass).
 
-## Senaryo ve kurgu kuralları (yayın verisiyle doğrulanmış)
+## Senaryo ve kurgu tavsiyeleri (yayın verisinden; esnek)
 Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni video planlanırken önce o okunur.
 - **Açılış:** ilk 5 saniye kapağın vaadini karşılar (ikinci kapağınki de). Merak sorusu ilk cümlede sorulur, cevabı sona saklanır. Kayıp ilk 10–15 saniyede.
 - **Kancadan hikâyeye köprü sıfır cümle** (4 video). Kimlik bilgisi (ad, yıl) kancanın içinde tek cümle olabilir.
@@ -174,7 +173,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Sadelik:** her bölümün tek kahramanı, tek karşıtı, tek mekânı olur ("isimlerden beynim allak bullak", Medici).
 - **Kahramanın Yolculuğu** kalıp değil, kontrol listesidir; uymayan aşama zorlanmaz (tablo: `kanal/arsiv/depo_akis_2026-11-23.md`).
 
-## Görüntü ve kurgu kuralları
+## Görüntü ve kurgu tavsiyeleri (esnek)
 - **Donuk plan yok:** her plan ilk saniyeden hareket eder (varsayılan yavaş yaklaşma + sözcüğe bağlı eylem). Kesmesiz ya da eylemsiz geçen en uzun süre ölçülür; 5 sn'yi aşan aralıklar listelenir.
 - **Plan listesinde her plana ölçek yazılır** (geniş / orta / yakın / ayrıntı / ters açı); ardışık iki plan aynı ölçekte olmaz.
 - **Yazı levhası:** plan başına ≤ 8 sn ve toplamda filmin beşte birini geçmez. Boş kâğıt ≤ 2 sn.
@@ -215,7 +214,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
   - Kaynaklar: Met Open Access API (`isPublicDomain`). Commons'ta oran sınırı var.
 - **Türkçe çeviriler çoğunlukla telifli:** uzun pasajlar kamu malı özgün metinden ya da kamu malı çeviriden kendi Türkçemizle verilir; birkaç dizelik alıntı modern çeviriden künyeyle verilebilir.
 
-## Kapak kuralları
+## Kapak tavsiyeleri (esnek)
 Ayrıntı ve kompozisyon menüsü (2 Aralık: "100 kapak biçimi" listesinden dokuz uyarlama): `kanal/KAPAK_DERSLERI.md`.
 - **Kapak sistemi (kullanıcının isteği, 27 Kasım):** `kanal/KAPAK_SISTEMI.md`. Yazı solda ve üstte, figür sağda. Bebas fildişi, tek vurgu kelimesi; vurgu rengi görüntüdeki tek renkli nesneyle aynı. Yazı bir çelişki söyler, cevabı saklar. Rozet ya da çerçeve eklenmez.
 - **Odak:** tek odak, karenin en parlak noktası orası. İkinci bir beyaz leke odağı böler.
