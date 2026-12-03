@@ -101,3 +101,5 @@ Kapak sahibinin (alt ajan) raporu. Yönetmen doğrular; bulgular iddiadır. Comm
 - A'nın yazısı "İKİNCİ KEZ OLMASIN". Senaryo A03 sözü "bir anlatıya göre" çekincesiyle veriyor. Kapakta tırnaksız ve çekincesiz duruyor; söz Aelianus'tan, doğrulanmış (K2).
 - H'nin rozet bölgesinde iki sütun kenarı var (std 28). Bunlar nesne değil, arka plan. Rozet onları örter, bir şey kaybolmaz.
 - G'nin görüntüsü en güçlü yüz karesi. Geçen bir vaatle (ör. H'nin yazısı) bu kareye taşınması denenebilir; aynı vaat sayılacağı için hunide ayrı aday yapmadım.
+
+Fable (bağımsız, `../fable/son_okuma/izleyici_sentezi.md`): 1) B: küçük boyda en okunur, tek odak, vaat 0:04'te (zayıf yanı: bu kapakla gelen izleyici asıl konuya 4:21'de kavuşuyor). 2) A: başlıkla en iyi çift, B'den ayrı bir vaat, 0:13–0:28'de karşılanıyor (koşul: rulo kalkmalı, figür büyümeli; yapıldı). 3) H: en iyi figür ama başlığın "Kaçtı"sını tekrar ediyor, vaadi ilk 30 sn'de karşılanmıyor. Başkan gerekçeyi kabul etti: test çiftinin iki ayrı vaat olması ve ikisinin de kancada karşılanması.
