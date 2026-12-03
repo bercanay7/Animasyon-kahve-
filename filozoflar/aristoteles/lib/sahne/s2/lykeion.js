@@ -55,8 +55,8 @@
     ctx.fillStyle = '#D2AC80'; ctx.fillRect(-400, FLs + 2, 2800, 600);
     ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, FLs + 2); ctx.lineTo(2400, FLs + 2); ctx.stroke();
     // sepet (capsa) sütun dibinde; 'döndü'de içine rulo girer
-    ctx.fillStyle = '#B08A5A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.roundRect(800, FLs + 26, 66, 62, 8); ctx.fill(); ctx.stroke();
-    for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(814 + i * 14, FLs + 30); ctx.rotate(-.9 + i * .35); ctx.fillStyle = SK.papyrus; ctx.beginPath(); ctx.roundRect(-30, -6, 60, 12, 5); ctx.fill(); ctx.stroke(); ctx.restore(); } // yatık rulolar (dik çubuk dizisi mum okunur)
+    ctx.fillStyle = '#B08A5A'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.roundRect(860, FLs + 26, 66, 62, 8); ctx.fill(); ctx.stroke();
+    for (let i = 0; i < 3; i++) { ctx.save(); ctx.translate(874 + i * 14, FLs + 30); ctx.rotate(-.9 + i * .35); ctx.fillStyle = SK.papyrus; ctx.beginPath(); ctx.roundRect(-30, -6, 60, 12, 5); ctx.fill(); ctx.stroke(); ctx.restore(); } // yatık rulolar (dik çubuk dizisi mum okunur)
     const s = 3.3, gy = FLs + 92;
     // Tur 3: rulo sepete taşınmaz (taşırken ön kol yatay, rulo kalça hizasında öne uzanıyordu); rulo göğüste dik kalır. 'döndü'de başını stoaya, geriye çevirir
     const lookB = t > tD - .1 && t < tD + 1.3;
