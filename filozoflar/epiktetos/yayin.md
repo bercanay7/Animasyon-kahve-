@@ -39,7 +39,16 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 3. **Video öğeleri:**
    - Altyazı ekle → Dosya yükle → "Zamanlamalı" → `epiktetos.tr.srt`.
    - **Bitiş ekranı: son 20 saniye.** Anlatım 8:47,5'te "Nero'nun öğretmeni Seneca'nın hikâyesi ekranda" diyor. Video 9:06,8'de bitiyor, yani "ekranda" son 20 saniyenin içinde. Son soru ("öfkeni nereye koyarsın?") 8:39–8:43'te, bitiş ekranından hemen önce.
-     - Son karenin tarifi K4'te, karenin kendisinden yazılacak.
+     - **Son kare (karenin kendisinden):**
+       - Krem zemin, altta pişmiş toprak bant.
+       - Solda alçak bir rafta yanan toprak kandil (x %6–25, y %75–83).
+       - Ortanın solunda Pompei kırmızısı küçük bir fresk kapısı (x %30–39, y %50–86). Kapı aralığında Seneca'nın koyu silueti profilden durup sağa, boş alana bakıyor.
+       - Sağ yarı ve üst tamamen boş.
+     - **Yerleşim:**
+       - Video öğesi sağ üstteki büyük boş alana (x %50–92, y %12–55).
+       - İkinci öğe onun altına (x %50–72, y %58–80).
+       - "Abone ol" düğmesi sağ alta.
+       - Kandil ve kapı örtülmez. Seneca öğeye bakıyor.
    - **Video öğesi:** Seneca videosu. Seneca 16 Aralık'ta yayına girene kadar ilk üç gün "Belirli video: Sokrates" kullanılır (serinin ilk bölümü). 16 Aralık'ta Seneca'ya çevrilir.
    - **İkinci öğe:** "Filozofların bedeli" oynatma listesi. "Abone ol" düğmesi sağ alta konur.
 4. **Görünürlük:** Planla → 13.12.2026, 18:00 (GMT+3) → **Planla**.
