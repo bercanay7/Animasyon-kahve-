@@ -11,7 +11,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 | Dosya | Ne için |
 |---|---|
 | `teslim/marcus-aurelius-kimdir.mp4` | **YouTube'a yüklenecek dosya** (7:54,9, ~361 MB). 1920×1080, 30 fps, H.264 CRF 18, AAC 256k, Türkçe ses etiketi, BT.709; −14,2 LUFS, gerçek tepe −1,2 dBTP. Dosya adı ana arama ifadesi ("Marcus Aurelius kimdir"). Depoya girmez; teslim kopyası kullanıcının Drive arşivinde |
-| `teslim/marcus-telefon.mp4` | Telefonda izlemek için küçük kopya (H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
+| `teslim/marcus-telefon.mp4` | Telefonda izlemek için küçük kopya (41 MB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "KENDİNE YAZDI" (vurgu "KENDİNE", kandilin okra ışığı). Marcus'un koyu kahve baş silueti, içinde kandil ışığında çadırda yazan figür (filmin ilk karesi). Vaat filmde: 0:00–0:08 (A01–A02, "Kandil ışığında bir adam kendine yazıyor") |
 | `kapak/B.jpg` | Kapak B, "ADLARINI BİLMEK İSTEMEDİ" (vurgu "İSTEMEDİ", alevin turuncusu). Mangalda mühürlü, bağlı tomar demeti, tek renk alev. Vaat filmde: 0:10–0:22 (A03–A04) ve 3:40–5:00 ("Okunmayan mektuplar"; alev Ammianus'un anlatısı) |
 | `marcus.tr.srt` | Türkçe altyazı (135 satır) |
