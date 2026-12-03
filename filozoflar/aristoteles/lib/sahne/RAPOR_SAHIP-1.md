@@ -118,3 +118,22 @@ Her plan tam boy karede tarandı. Bakılanlar: HASSASIYET.md listesi ve KILAVUZ'
    - P012: oval kalkanlar ayna gibi mi okunuyor?
    - P014: rahibin örtüsü kukuleta gibi mi okunuyor?
 6. **`window.S1` adı:** kendi yardımcı nesnem. Başka sahipte aynı ad yok, ama çakışmayı önlemek için başkan bilsin.
+
+## Tur 2 (koordinatörün kararları, 3 Aralık)
+- **Kabul edilenler:**
+  - P012'nin geçişteki 1,26 sn'si (motora dokunulmuyor);
+  - P003'te yüzün açık kalması;
+  - P013'te kralın tahtta oturması;
+  - P011'deki ΠΕΡΙΠΑΤΗΤΙΚΟΙ.
+- **P014 düzeltmesi (durdurucu simge):** kukuletalı baş ve uzun asa "ölüm meleği / Azrail" okunabiliyordu. Yapılanlar:
+  - Kukuleta kaldırıldı. Baş açık: kır kısa saç ve kısa düzgün sakal (`BEARD_ARI` biçimi, saç ve sakal kır).
+  - Alında krem bir şerit (strophion). Saçın içinde kalıyor; kırmızı değil, yani yara ya da kan okunmuyor. Başın çevresinde halka da değil.
+  - Giysi uzun ama açık renkli: krem himation `#EADBB8` ve açık kil khiton `#D9B48A`.
+  - Asa kısa ve düz, topuzsuz. Uzak elin hemen üstünden yere iniyor, başın yanına çıkmıyor; yatay bir çizgiyle kesişmediği için haç da okunmuyor.
+  - Yazı bitince ("suçluyor") yazan el tabletin altına iniyor.
+- **Yeniden bakış (tam boy):** P014 0,40 ve 0,97 karelerine bakıldı.
+  - "Yazı yazan yaşlı rahip" okunuyor; ölüm meleği, kukuleta ve dinî simge okunmuyor.
+  - Yazan kol göğüs altında.
+  - 0,97'de inen kol ikinci satırın ilk iki harfini örtüyor. Satır yazılırken baştan sona görünür.
+- **Ölçüm:** P014 kare başına 0,53–0,77 sn (mb=4).
+- **Özet tablo:** `ozet_s1.jpg` yeniden üretildi.

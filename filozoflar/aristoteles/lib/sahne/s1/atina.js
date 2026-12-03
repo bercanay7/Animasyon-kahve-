@@ -203,8 +203,10 @@
   //   plan başından kalem ikinci satırı kazır; B08@suçluyor: kalem son çizgiyi çeker (ΑΣΕΒΕΙΑΣ'ın son harfi)
   //   Tablet yazısı DL V.8 (kaynak/diogenes_laertios_V_1-35_grc.txt satır 51: "Ἀριστοτέλην ἀσεβείας"), aksansız büyük harf.
   //   Asa düz, ucunda yalnız küçük topuz (haç ya da simge yok); arkasında yatay mimari çizgi asanın ucunu kesmez (haç okunmasın).
-  const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'long', old: true, hairCol: '#3A302A', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
-    garment: 'robe', himation: true, robeCol: '#8E4A2A', himCol: '#3E2418', noHemBand: true, noBelt: true };
+  // Rahip (koordinatör kararı, durdurucu simge düzeltmesi): kukuleta yok (kukuletalı baş + uzun asa 'ölüm meleği' okunabiliyordu). Başı açık, kır kısa saç ve kısa sakal,
+  // alında krem şerit (strophion; kırmızı değil: yara/kan okunmasın), uzun ama açık renkli giysi (krem himation, açık kil khiton). Asa kısa ve düz, topuzsuz.
+  const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#6A5C52', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
+    garment: 'robe', himation: true, robeCol: '#D9B48A', himCol: '#EADBB8', noHemBand: true, noBelt: true };
   const T14 = { L1: 'ΑΡΙΣΤΟΤΕΛΗΝ', L2: 'ΑΣΕΒΕΙΑΣ', cx: 1335, cy: 770, w: 430, h: 220, ang: -.03, h1: 30 };
   plan('P014', (ctx, st) => {
     const t = st.t, tS = PE('P014', 0), tK = Wd('B08', 'kıdemli'), tT = Wd('B08', 'tanrılara');
@@ -221,7 +223,7 @@
     const gl = [...T14.L2].map(c => DIP[c][0]), nL = gl.length, q = pr * nL; let ex = 0;
     for (let i = 0; i < nL; i++) { if (q <= i) break; ex += Math.min(1, q - i) * gl[i] * h + (q - i >= 1 ? ls * h : 0); }
     const lift = pr >= 1 ? ramp(t, tS + .35, tS + .9, E.io2) : 0, wob = pr < 1 ? Math.sin(t * 23) * 3 : 0;
-    const lp = [lx0 + ex, 34 + wob * .4], tip = [T14.cx + lp[0] * Math.cos(T14.ang) - lp[1] * Math.sin(T14.ang) + 70 * lift, T14.cy + lp[0] * Math.sin(T14.ang) + lp[1] * Math.cos(T14.ang) + 60 * lift]; // bitince kalem satırın sağ altına çekilir, yazı görünür
+    const lp = [lx0 + ex, 34 + wob * .4], tip = [T14.cx + lp[0] * Math.cos(T14.ang) - lp[1] * Math.sin(T14.ang) + 60 * lift, T14.cy + lp[0] * Math.sin(T14.ang) + lp[1] * Math.cos(T14.ang) + 150 * lift]; // bitince el tabletin altına iner, yazı açıkta kalır
     // ayak (sehpa) ve tablet: ahşap çerçeve, koyu mum; harfler mumda açık kazıma
     ctx.save(); ctx.translate(T14.cx, T14.cy); ctx.rotate(T14.ang);
     ctx.fillStyle = '#7A4A2C'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3;
@@ -233,18 +235,18 @@
     ctx.restore();
     // rahip: profil, sağa (tablete) bakar; baş örtülü (himation başın üstünden), uzun sakal; yakın el kalemi tutar (dirsek bükük, el göğüs altında),
     // uzak el yanında sarkar ve asayı tutar (asa sırtın gerisinde dik; başın arkasından geçmez)
-    const staffX = hipX - 9.5 * s, look = ramp(t, tK, tK + .6, E.io2) * (1 - ramp(t, tT, tT + .5, E.io2));
+    const staffX = hipX - 12 * s, look = ramp(t, tK, tK + .6, E.io2) * (1 - ramp(t, tT, tT + .5, E.io2));
     const f = { x: hipX, y: hipY, s, dir: 1, sty: STY_ARI, lk: LK_RAH, seed: 44, idle: .35,
       p: { torso: .1, neck: .18 + .05 * Math.sin(pr * PI * 3), head: .14 - .08 * look, handN: 'fist', handF: 'fist', mouthFlat: true },
-      ik: { hN: [tip[0] - 46, tip[1] + 34], hF: [staffX + 6, hipY - 5 * s], fN: [hipX + 4 * s, hipY + 44 * s, 0], fF: [hipX - 4 * s, hipY + 44 * s, 0] } };
+      ik: { hN: [tip[0] - 46, tip[1] + 34], hF: [staffX + 4, hipY - 6 * s], fN: [hipX + 4 * s, hipY + 44 * s, 0], fF: [hipX - 4 * s, hipY + 44 * s, 0] } };
+    // kısa düz asa (bastonu boyu): uzak elin biraz üstünden yere; topuz yok, başın yanına çıkmaz
     ctx.save(); ctx.lineCap = 'round';
-    ctx.strokeStyle = SK.ink; ctx.lineWidth = 17; ctx.beginPath(); ctx.moveTo(staffX, 270); ctx.lineTo(staffX, 1200); ctx.stroke();
-    ctx.strokeStyle = '#7A4A2C'; ctx.lineWidth = 11; ctx.stroke();
-    ctx.fillStyle = '#7A4A2C'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(staffX, 266, 13, 11, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = SK.ink; ctx.lineWidth = 15; ctx.beginPath(); ctx.moveTo(staffX + 4, hipY - 9 * s); ctx.lineTo(staffX + 4, 1200); ctx.stroke();
+    ctx.strokeStyle = '#8A5A36'; ctx.lineWidth = 9; ctx.stroke();
     ctx.restore();
-    f.extra = (G, J) => { // örtü: himation başın üstünden enseye ve omza iner (koyu kumaş; başın çevresinde açık çizgi yok)
-      G.at(J.neckT, J.headA, () => G.part(c => spline(c, [[4.6, -11.6], [2.6, -14.4], [-1.6, -15.6], [-6.2, -14.0], [-8.6, -10.4], [-9.6, -4.4], [-9.4, 2.4], [-7.2, 7.4], [-3.0, 6.2], [-4.6, 1.4], [-5.2, -4.0], [-3.8, -8.6], [-.4, -11.0], [3.2, -11.8]], true, .7), { fill: LK_RAH.himCol, cutW: .3 }));
-      G.at(J.neckT, J.headA, () => G.cut(c => { c.moveTo(-1.8, -13.6); c.quadraticCurveTo(-6.6, -11.0, -7.6, -3.0); c.moveTo(-4.6, -13.2); c.quadraticCurveTo(-8.4, -8.6, -8.2, 1.0); }, .22));
+    f.extra = (G, J) => { // strophion: alında krem şerit, saçın üstünde kalır (başın çevresinde halka değil; ön ve arkada saçın içinde biter)
+      G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#EADBB8', .9, false));
+      G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#7A5A40', .18, false));
     };
     const J0 = joints(ctx, f);
     figure(ctx, f);
