@@ -1,4 +1,4 @@
-# Aristoteles: sınanabilir tahminler (yayından önce; 48. saatte doldurulur, merkez `analiz/tahminler.md`'ye taşır)
+# Aristoteles: sınanabilir tahminler (yayın 25 Aralık 18:00; 48. saat 27 Aralık, 7. gün 1 Ocak; 48. saatte doldurulur, merkez `analiz/tahminler.md`'ye taşır)
 
 | # | Tahmin | Gerekçe | Ölçüm (48. saat) | Sonuç |
 |---|---|---|---|---|

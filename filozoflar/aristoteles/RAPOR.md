@@ -85,3 +85,6 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - **Kapak hunisi** (`kanal/KAPAK_SISTEMI.md`): Aristoteles ilk deneme. K4'ten önce 8–10 ayrı vaatli kapak (gerçek film karesinden) → ucuz eleme (168/120 px, odak.py, rakip_akis.py, simge ve kelime taraması; elenme gerekçesi `uretim_plani.md`'ye) → başkan ve Fable ayrı ayrı üç kapak sıralar → YouTube üçlü test. K3'te geçen kapak B (ten rengi el + yen) adaylardan biri. Tahmin KH1 merkezde.
 - **Bitiş ekranı:** (düzeltme, 3 Aralık) Stanford 26 Aralık'ta çıkmıyor, tampon tarihsiz; seri sonrası bağlantıyı merkez bildirecek. Şimdilik büyük öğe oynatma listesi, ikinci öğe Sokrates.
 - **Kapı engelleyici sayıları** ("Üç sinyal" tablosu merkezde; ortak dosyaya yazmıyorum): K1 0 · K2 Fable 8 engelleyici (5'i kabul edilip düzeldi, 1'i ikinci kaynak turuyla doğrulandı; kalan şüpheler doğrulandı) + merkez 1 doğru bilgi (Athenaios fiili) + 1 seri imgesi (raf) · K3 başkan 4 simge (saf, ruh çıkışı, miğfer, alttan el) + merkez 1 engelleyici (siyah uzuv).
+
+### Takvim (3 Aralık, merkez; main 220331a)
+- 19 Aralık'a seri dışı Dune Mesihi girdi; seri üç gün kaydı. **Aristoteles yayını 25 Aralık cuma 18:00.** K4 yine en geç 20 Aralık. Ölçümler: 48. saat 27 Aralık, 7. gün 1 Ocak (öğlen). Marcus'un bitiş ekranı 25 Aralık'ta Aristoteles'e bağlanır. `yayin.md` ve tahminler bu tarihlerle yazılacak.
