@@ -28,7 +28,7 @@
     const f = O.lying({ x: BED.x0 + 330, y: BED.y - 66, s: 6.2, dir: 1, sty: MAR.STY_FR, lk: { ...MAR.LK_MAR, earHidden: true }, seed: 591, idle: .25 }, { up: (o.up || 0) - .25, sit: -.38, p: { hipF: 1.5, knF: .2, hipN: 1.75, knN: .55, ankN: .1, blink: o.blink, ...(o.p || {}) } });
     const { J, M } = joints(ctx, f), sh = jointPt(ctx, M, J.shoulder);
     f.ik = { hF: [sh[0] + 70, sh[1] + 40], hN: [sh[0] + 120, sh[1] + 34] }; // yakın el örtünün üstünde, karnın üstünde dinlenir
-    figure(ctx, f); O.blanket(ctx, f, '#55603F'); O.armOver(ctx, f, 'N');
+    figure(ctx, f); O.blanket(ctx, f, '#6A4A32')  /* K4 (Fable [1]): yeşil örtü sanduka örtüsü okunuyordu */; O.armOver(ctx, f, 'N');
     return f;
   };
   // kandil taburesi (yatağın ayak ucunda; başın arkasında değil)

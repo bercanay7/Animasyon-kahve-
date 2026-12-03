@@ -213,8 +213,10 @@
     room(ctx, 'R13', { dado: 760, base: 880, top: 110, phase: -200, mod: [['red', 560], ['vista', 170], ['red', 560], ['ochre', 220]], gx: 1000, gy: 600, ga: .45 });
     chair(ctx, 860, 880, 210, 190, 1, 210);
     const put = ramp(t, t1 - .3, t1 + 1.4, E.io2), off = ramp(t, t1 + 1.6, t1 + 2.4, E.io2);
+    // K4 (Fable ortak düşüş 1:02–1:19): 'güçlü'de baş yerdeki pelerine eğilir; plan ortasındaki 6 sn'lik durgunluk kırılır
+    const tG = Wd('B06', 'güçlü'), look = ramp(t, tG - .2, tG + 1.1, E.io2);
     const s = 6.6;
-    const fM = seat(ctx, 880, 880, 190, s, 1, MAR.LK_MAR, { seed: 17, torso: .04, neck: .04 + .05 * put * (1 - off), head: .0 });
+    const fM = seat(ctx, 880, 880, 190, s, 1, MAR.LK_MAR, { seed: 17, torso: .04 + .02 * look, neck: .04 + .05 * put * (1 - off) + .14 * look, head: .22 * look });
     const head = (() => { const { J, M } = joints(ctx, fM); return headPt(ctx, J, M, [0, -12.4]); })();
     const lap = [fM._kn[0] - 6 * s, fM._kn[1] - 6 * s];
     const wPos = put < 1 ? lerp2(lap, head, E.io2(put)) : head;
