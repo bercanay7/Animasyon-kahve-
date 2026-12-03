@@ -8,6 +8,9 @@
   const OK = 'rgba(176,120,40,.8)', OKL = '#B07828';
   const STY_SIIR = { ...STY_ARI, cut: '#6E4614' };
   const STY_ERD = { ...STY_SIIR, white: SK.clay, red: '#2A1A12' };
+  // rahip: P014 (s1/atina.js LK_RAH) ile aynı görünüş
+  const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#6A5C52', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
+    garment: 'robe', himation: true, robeCol: '#D9B48A', himCol: '#EADBB8', noHemBand: true, noBelt: true };
   const LK_ERD = { fem: true, rf: true, smooth: true, garment: 'robe', robeCol: '#C88A50', himation: true, himCol: '#A0562E', noHemBand: true, noBelt: true };
   // friz zemini: krem, üstte ve altta meander, ince altın-okra çerçeve çizgileri
   function friz(ctx, o = {}) {
@@ -164,7 +167,7 @@
   //   C11@ilahi: rahibin gölgesi duvarda sofraya doğru uzar. C11@söylüyordu: kamera sofradan rahibe kayar.
   //   Ara eylemler: C11@değildi'de şarkı başlar (ağızlar, lir telleri); C11@ölümlüye'de rahip gölgeden öne çıkar.
   //   Sofra sıra değil: dört kişi masanın çevresinde, ikisi arkada (küçük, yukarıda), ikisi önde; kupa/kâse yok (kâse Sokrates'in simgesi): masada ekmek ve meyve.
-  //   Rahip: uzun düz asa, örtülü baş (taç değil); tanrı ya da dinî simge yok.
+  //   Rahip: P014 diliyle başı açık, strophionlu, kısa düz asa; tanrı ya da dinî simge yok.
   plan('P027', (ctx, st) => {
     const t = st.t, tI = PE('P027', 0), tS = PE('P027', 1), tD = Wd('C11', 'değildi'), tO = Wd('C11', 'ölümlüye');
     const pan = ramp(t, tS - .3, st.end, E.io2);
@@ -196,19 +199,23 @@
     const fL = K().seated(1240, FL, s, -1, { sty: STY_SIIR, lk: lkOgr(2), seed: 74, idle: .4, ik: { hN: [1150 + str, FL - 160], hF: [1150, FL - 228] } }, { torso: .06, neck: .08, head: -.04, mouthFlat: false, mouthOpen: mo(74), handN: 'flat', handF: 'fist' });
     fL.preArm = K().skirt('#B0643A'); figure(ctx, fL);
     lyre(ctx, 1150, FL - 205, -.55, sing ? Math.sin(t * 9) : 0);
-    // rahip: sağda, gölgede durur; 'ölümlüye'de öne çıkar (belirir), uzun düz asa elinde, örtülü baş.
-    // Gölgesi duvarda (kahve, yarı saydam; siyah değil): rahibin kendi şekli, 'ilahi'de ayaklarından sola, sofraya doğru uzar.
-    if (pr > 0) { const sp = 6.0, xP = 1720 - 40 * pr, hN = [xP - 92, FL - 300];
-      const fP = K().standing(xP, FL, sp, -1, { sty: STY_SIIR, lk: { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, beardJut: .3, hairCol: '#3A2418', noCurls: true, headgear: 'hood', garment: 'robe', robeCol: '#7E5A44', himation: true, himCol: '#5A3E30', noHemBand: true, noBelt: true }, seed: 75, idle: .3, ik: { hN } }, { handN: 'fist', shF: .05, elF: .2, head: .06, mouthFlat: true });
-      const staff = c => { c.save(); c.strokeStyle = SK.ink; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(hN[0] - 14, FL - 2); c.lineTo(hN[0] + 12, FL - 640); c.stroke(); c.strokeStyle = '#8A6A44'; c.lineWidth = 5; c.stroke(); c.restore(); };
-      const lx = layer('s2rahip'); lx.setTransform(ctx.getTransform()); staff(lx); figure(lx, fP);
+    // rahip (koordinatör kararı, durdurucu simge düzeltmesi; P014 ile aynı dil): kukuleta yok, başı açık, kır kısa saç ve kısa sakal, alında krem strophion,
+    // açık renkli uzun giysi; asa kısa ve düz (baston boyu, topuzsuz, sırtın gerisinde). 'ölümlüye'de gölgeden öne çıkar (belirir).
+    // Gölgesi duvarda rahibin kendi şekli, asasız; 'ilahi'de sofraya doğru eğilir, boyu figürün 1,3 katını geçmez.
+    if (pr > 0) { const sp = 6.0, xP = 1720 - 40 * pr, hipY = FL - 45.2 * sp, staffX = xP + 12 * sp, hN = [xP - 38, FL - 250]; // yakın el gövdeye yakın, aşağıda (sofraya uzanan yumruk okunmasın)
+      const fP = K().standing(xP, FL, sp, -1, { sty: STY_SIIR, lk: LK_RAH, seed: 75, idle: .3, ik: { hN, hF: [staffX - 4, hipY - 6 * sp] } }, { handN: 'fist', handF: 'fist', head: .06, mouthFlat: true });
+      fP.extra = (G, J) => { G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#EADBB8', .9, false));
+        G.at(J.neckT, J.headA, () => G.paint(c => { c.moveTo(4.8, -9.4); c.quadraticCurveTo(-.6, -11.0, -6.6, -8.2); }, '#7A5A40', .18, false)); };
+      const staff = c => { c.save(); c.globalAlpha *= pr; c.strokeStyle = SK.ink; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(staffX - 4, hipY - 9 * sp); c.lineTo(staffX - 4, FL - 2); c.stroke(); c.strokeStyle = '#8A6A44'; c.lineWidth = 5; c.stroke(); c.restore(); };
+      const lx = layer('s2rahip'); lx.setTransform(ctx.getTransform()); figure(lx, fP);
       // gölge: aynı katman kahveye boyanıp ayaktan sola uzatılır. Katman işlemleri yalnız rahibin kutusunda (hız)
-      const T = ctx.getTransform(), foot = T.transformPoint(new DOMPoint(xP, FL)), q0 = T.transformPoint(new DOMPoint(xP - 260, FL - 700)), q1 = T.transformPoint(new DOMPoint(xP + 140, FL + 20));
+      const T = ctx.getTransform(), foot = T.transformPoint(new DOMPoint(xP, FL)), q0 = T.transformPoint(new DOMPoint(xP - 200, FL - 700)), q1 = T.transformPoint(new DOMPoint(xP + 160, FL + 20));
       const rx = Math.max(0, Math.floor(q0.x)), ry = Math.max(0, Math.floor(q0.y)), rw = Math.min(DW, Math.ceil(q1.x)) - rx, rh = Math.min(DH, Math.ceil(q1.y)) - ry;
       if (rw > 0 && rh > 0) {
         const shC = layer('s2golge'); shC.drawImage(LY.s2rahip, rx, ry, rw, rh, rx, ry, rw, rh); shC.globalCompositeOperation = 'source-in'; shC.fillStyle = 'rgb(110,74,50)'; shC.fillRect(rx, ry, rw, rh);
-        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .26 * pr; ctx.translate(foot.x - 30, foot.y); ctx.transform(1, 0, .25 + 1.1 * sh, 1, 0, 0); ctx.translate(-foot.x, -foot.y); ctx.drawImage(LY.s2golge, rx, ry, rw, rh, rx, ry, rw, rh); ctx.restore();
-        lx.globalCompositeOperation = 'source-atop'; lx.setTransform(1, 0, 0, 1, 0, 0); lx.fillStyle = 'rgba(60,40,30,.32)'; lx.fillRect(rx, ry, rw, rh); lx.globalCompositeOperation = 'source-over';
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .26 * pr; ctx.translate(foot.x - 30, foot.y); ctx.transform(1, 0, .2 + .6 * sh, 1, 0, 0); /* eğim ≤ .8: gölge boyu ≤ 1,3 × figür */ ctx.translate(-foot.x, -foot.y); ctx.drawImage(LY.s2golge, rx, ry, rw, rh, rx, ry, rw, rh); ctx.restore();
+        lx.globalCompositeOperation = 'source-atop'; lx.setTransform(1, 0, 0, 1, 0, 0); lx.fillStyle = 'rgba(60,40,30,.12)'; lx.fillRect(rx, ry, rw, rh); lx.globalCompositeOperation = 'source-over';
+        staff(ctx);
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = pr; ctx.drawImage(LY.s2rahip, rx, ry, rw, rh, rx, ry, rw, rh); ctx.restore();
       }
     }

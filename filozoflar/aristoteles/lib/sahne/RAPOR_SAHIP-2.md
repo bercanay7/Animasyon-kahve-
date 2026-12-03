@@ -136,3 +136,21 @@ Kare başına çizim, mb = 4, her plan 0,02 / 0,3 / 0,6 / 0,9 noktalarında (`to
 3. **Tutarlılık (başkan kararı):** P004 (SAHİP-1, kanca) ile P033 aynı anın iki çekimi. P033'te torba kayışla omuzda (`S2K.bag`), elde `rollHold`, LK_ARI, alacakaranlık paleti. P004 aynı dili kullanırsa süreklilik tutar.
 4. **SAHİP-3 için:** P045 "frizdeki Hermias'a dönüş (C09 karesi)" P025'in karesini istiyor. Friz kişileri, `STY_SIIR` ve Hermias'ın frizdeki yeri (x 1160) `s2/siir.js`'te. İsterlerse P025'in çizimi ortak bir işleve çıkarılabilir.
 5. Geçişlerde (`planlar.json` tr) değişiklik yapmadım. P028'in fade'i en ağır anı üretiyor, ama önbellekle sınırın altında.
+
+## Tur 2 (koordinatör, durdurucu simge: P027 rahibi)
+- **Bulgu:** kukuletalı baş + uzun asa + duvarda uzun gölge "ölüm meleği / Azrail" okunabiliyordu.
+- **Düzeltme:** rahip P014 ile aynı dilde (`s1/atina.js` `LK_RAH` görünüşü `s2/siir.js`'e kopyalandı):
+  - kukuleta yok, başı açık;
+  - kır kısa saç, kısa sakal;
+  - alında krem strophion (kırmızı değil);
+  - açık renk giysi: krem himation, açık kil khiton;
+  - gölgede koyulaştırma %32'den %12'ye indi.
+- **Asa:** kısa, düz, topuzsuz (baston boyu). Sırtın gerisinde uzak elde, başın yanına çıkmaz.
+- **Yakın el:** gövdeye yakın ve aşağıda. Sofraya uzanan yumruk okunmuyor.
+- **Gölge:** rahibin kendi şekli, asasız (asa ayrı çiziliyor, gölge katmanına girmiyor). Eğim en çok 0,8, yani gölge boyu ≤ 1,3 × figür boyu. 'ilahi'de sofraya doğru eğilmesi korunuyor.
+- **Yeniden bakıldı:** P027 0,5 / 0,75 / 0,97, tam boy. Haç ve darağacı okunmuyor, hale yok (strophion saçın üstünde kalıyor, başın çevresinde halka değil).
+- **Ölçüm** (sayfa içinde 4 tekrar ortalaması, mb=4): P027 ~0,69 sn; P027 → P028 çözülmesi ~0,99 sn.
+- **Not:** `kare.js` tek ölçümde ilk çağrıda 1,3–1,6 sn gösterebiliyor (soğuk önbellek ve yük). Ortalama sınırın altında.
+- **Koordinatörün kararları:**
+  - `S2K.skirt` ari.js'e taşınmayacak.
+  - P004–P033 sürekliliği SAHİP-1'e iletildi.
