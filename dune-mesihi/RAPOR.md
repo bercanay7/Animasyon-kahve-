@@ -85,3 +85,27 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 - Set sahibinin yakalayıp düzelttikleri: yılan/solucan (P17), cinsel/"8" ovaller (P02, P18), sarkan parmak (P20), tabut/kayık/sedye/gülen yüz okunan beşik denemeleri, mezar taşı konturlu kız (P31), göz biçimli gezegenler (P09), saf riski (P05, P06, P25), ayakta duran bırakılmış figür (P26: ölü/asılı değil).
 - Açık (Fable K4 izleyici okumasına): P21/P32 pencere "düşünce balonu" gibi; P35 kavrama hareketi ince; mavi kız çizilirken bir an soru işareti; figürler kaba (Stilgar küçük boyda belirsiz, Chani'nin saçı bazen pelerin).
 - **Tur 4 (merkezin simge taraması):** P17 kumdaki ad (ilmik/darağacı + yılan, durdurucu) → yatay uzayan insan gölgesi, çizgi/halka yok; P31 uzun kasa + iki tümsek (sanduka, durdurucu) → iki ayrı kısa, kavisli kenarlı, kızaklı küçük beşik; P35 beşik kenarı buna uydu; P43 asfalt şeridi → kumda iki yöne ayrılan aralıklı ayak izi sıraları. Başkan tam boyda baktı: simge yok. Açık: P17'nin ilk saniyelerinde küçük gölge 'yerde yatan beden' okunabilir (Fable izleyici okumasına); P31 beşikler küçük boyda sepet/kova okunabilir (zararsız).
+
+## K4 Teslim (3 Aralık)
+- **Ses:** merkez 20 çekimi indirdi (aacdaf7). Seçim `vo/secim.json` (kısa çekimler; kulakla onay kullanıcıda). Hizalama ElevenLabs kelime zamanlarından (`vo/kelimeler.json` → `vo/sNN_x.words.json`), Whisper gerekmedi. `build_vo` → 6:27,5; hikâye B01 0:29; **"ekranda" 368,02 sn ≥ DUR − 20 = 367,51** ✓; sözcük bağları 53/53.
+- **Miks:** −14,3 LUFS, gerçek tepe −1,5 dBTP; müzik 378/387 sn −60 dB üstü; telefon bandında 4 sn'yi aşan müziksiz aralık 3: C04 "altmış bir milyar" ve G02 "Öldü" (bilerek), H03 "Artık özgürüm" sonrası 5 sn rüzgâr (bilerek sayıldı, kulak listesinde). "mesih"e konan cam notası kaldırıldı.
+- **Render:** 1920×1080, 30 fps, H.264 CRF 18, BT.709, AAC tur; 4 işçiyle ~33 dk (iki tam render: ilk + Fable düzeltmeleri). Donma: 4 sn'yi aşan durgun aralık yalnız bitiş ekranının son 7 sn'si (bitiş öğeleri kaplar; kabul).
+- **Teslim:** `teslim/dune_mesihi_ozet.mp4` (YouTube, 190 MB), `dune_mesihi_telefon.mp4` (H.265 CRF 30, 26 MB), `dune_mesihi.tr.srt` (96), kapaklar A/B/F; hepsi kullanıcıya gönderildi. `yayin.md` hazır.
+- **Fable izleyici okuması** (`fable/son_okuma/`; üç kişi: öğrenci, edebiyat öğretmeni, hiç bilmeyen): 3 engelleyici, başkan karelerde doğruladı ve düzeldi: P16 kapı lentosu boyun hizasında (kesik baş/haç), **P35 beşiğe uzanan dev el (pençe; üç izleyici)**, P08 imparatoriçe "baştan ayağa siyah örtülü kadın". Ortak düşüşler düzeldi: P17 gölge (anlaşılmayan şeritler → ayaklardan uzanan gölge), P31 beşikler (kazan → yüzsüz küçük başlar, kamera ikinci beşiğe), P40 15 sn sayfa (dört alt görüntü ≤ 6 sn), P03–P04 ilk 30 sn'de durgun kâğıt (kitap açılır, figür yürür). Öneriler de uygulandı: P25 körlük kararması, P33 beyaz şimşek → koyu çatlak, P09 hilal evresi yok, P23 kontur, P39 piyon.
+  - Reddedilen: kapak A için "parlak alan göz hizasında keskin banda insin" (K3'te göz bağı okunmuştu).
+- **Kapak hunisi** (`kapak/HUNI.md`): 6 aday; test üçlüsü **A "HER ŞEYİ GÖRDÜ. KAÇAMADI.", B "KÖR. AMA HÂLÂ GÖRÜYOR.", F "BAŞKA YOL YOKTU."** (set sahibi, Fable ve başkan aynı üçlüyü seçti). Elenen C, E (gerekçeler dosyada), D yedek. Rakip akışta hepsi koyu ve tek mavi lekeyle ayrışıyor (rakipler doygun turuncu film kareleri).
+- **Tahminler:** `tahminler.md` DM1–DM3 (merkez `analiz/tahminler.md`'ye taşır). DM2 0:30 ≥ %65 için not: hikâye 0:29'da başlıyor.
+
+### Kapı engelleyici sayıları (merkezin "üç sinyal" tablosu için)
+K1 0 · K2 Fable 5 (hepsi kaynakta doğrulandı) · K3 başkan 1 (kapak A anatomi) · gövde başkan 2 (hale, solucan) + merkez 2 (ilmik, sanduka) · K4 Fable 3.
+
+### Dersler (merkeze; `kanal/` ortak dosyalarına önerilen)
+1. **ElevenLabs akış durumu kelime zamanlarını veriyor** (`media[].words`): hizalama için Whisper ya da `hizala_cumle.py` gerekmiyor; ses dosyaları gelmeden zaman çizelgesi, plan listesi, gövde ve müzik kurulabiliyor (`tools/zaman_gecici.py`). Bu videoda indirme engeli bir günü yemedi.
+2. **Kodla çizimde aynı simge riskleri tekrar ediyor ve hep yeni biçimde:** başın tepesinde ışık (hale/nur), uzun koyu sivrilen nesne (yılan/solucan), uzun kasa + tümsek (sanduka), halka + çizgi (ilmik), dev el + bebek (pençe), kesintisiz siyah dik kadın silueti (örtü), lento boyun hizasında (kesik baş/haç). Önerim: HASSASIYET.md'ye "lento/kiriş boyun hizasında" ve "bebeğe uzanan büyük el" maddeleri.
+3. **Fable'ın izleyici okuması kareden çalışıyor** (2,5 sn aralıklı 155 kare + SRT): üç engelleyiciyi buldu; ince hareketleri kaçırabileceğini kendisi söyledi.
+4. **Çekim kısaltması:** senaryo 9 dk planlandı, 6:27 çıktı (Harmon, 44 cümle); hikâye kaybı yok, takvim kazancı büyük.
+5. **Kaynak:** Open Library "search inside" kararsız; aynı sorgu bir turda boş, ötekinde dolu dönebiliyor. "Bulunamadı" metinde olmadığı anlamına gelmiyor ("Now I am free" önce yok sanıldı, Fable buldu).
+
+### Açık (kullanıcıda)
+- Kulakla: çekim seçimi, okunuşlar (Pol, Çani, Hörbırt, Dün, Kembıl), G03'teki "yanlış" nota, cam tınısı, sessizlikler (`yayin.md` §7).
+- Yükleme 9 Aralık 18:00; Frankenstein'ın bitiş ekranına bu video eklenir.
