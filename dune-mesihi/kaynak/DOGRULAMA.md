@@ -50,3 +50,11 @@ Uyarı: Open Library araması bu turda kararsız çalıştı; "bulunamadı" meti
 | K8 | Son: çöle yürüyüş, "now I am free", arama ekibi yok, Stilgar'ın suyu çöle vermesi | yalnız özet (LitCharts 24) | **"now I am free" doğrulanamadı** | yürüyüş olay olarak (H02); söz ve arama ekibi yok |
 | H4b | Campbell, 12 Ağustos 1968: "our central character, who is a helpless pawn manipulated against his will, by a cruel, destructive fate" · "they want heroes—not anti-heroes" | B. Herbert ve K. J. Anderson, *The Road to Dune* (2005; sayfa okunamadı); T. O'Reilly, *Frank Herbert* (1981), 9. bölüm (✔ başkan "helpless pawn manipulated") | doğrulandı (iki aktarım, küçük sözcük farkı) | I02 tırnaksız aktarım; "Pawn of Fate" yalnız O'Reilly: kullanılmadı |
 | — | Saldırıyı kimin düzenlediği | yalnız özet | doğrulanamadı | anlatımda yok |
+
+## Fable okumasından sonra düzeltmeler (3 Aralık; başkan aynı araçla buldu ✔)
+- **K2/K9 sırası düzeltildi:** "Was he of the Sardaukar, m'Lord?" Cengiz Han için, sahnenin başında. İkinci adın (Hitler) ardından Stilgar: "Not very impressive statistics, m'Lord." (✔ B87). Paul'ün altmış bir milyar hesabı bunlardan **sonra** geliyor. Senaryo C02–C05 bu sırayla.
+- **K15 bağlamı düzeltildi:** "I must pay the price" doğum isteğine değil, kitabın başında Chani'nin "Will we go back to the Sietch?" sorusuna verilen "Yes"ten sonra (✔ B87 "'Will we go back to the Sietch?' Chani pressed. 'Yes,' he whispered"). Senaryo E01.
+- **K8 düzeltildi: "Now I am free" kitapta var.** "When he left me, he called back. 'Now I am free' were his words" (Tandis aktarıyor, Idaho'nun bölümü; ✔ B87). Senaryo H03.
+- **K16 doğrulandı:** "…and kinder. They'd have held our children hostage, displayed you in a cage…" (✔ `dunemessiah00herb`); sırada önce "There was no other way" (Fable, beş baskı). Senaryo G06.
+- **Doğum haberi:** "'Chani?' Paul said. 'It was the birth, m'Lord,' Tandis husked." (✔ `dunemessiah00herb`); Paul doğum odasında değil. Paul'ün "Is dead… I heard her call" sözü Fable'ın beş baskı kaydı. Senaryo G01–G02.
+- **Çıkanlar:** yapay göz (F04 eski) birincil satır yok; "görü ilk kez" (perdeleme önceden de var); "vâris istiyor" doğrulanamadı.
