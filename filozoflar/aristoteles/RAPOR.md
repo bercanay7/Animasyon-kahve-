@@ -59,3 +59,8 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - **Hassasiyet:** asebeia kendi bağlamında, bugünkü dinlerle karşılaştırma yok; Hermias'ın asılması gösterilmez (boş taht); kölelik olgu düzeyinde, *Politika* tek cümle, okuma işaretli, vasiyetin kimi köleleri miras bıraktığı söyleniyor; İskender tek sahne, tarafsız; ölüm hastalık.
 - **Tahminler:** `tahminler.md` AR1–AR3.
 - **Kredi hesabı:** `tts` etiketlerle 5.082 karakter; iki çekim 10.164 (Sokrates'te gerçek/tahmin 1,10 → ~11.200 bekleniyor). Kalan kredi bağlayıcı izni yüzünden okunamadı (account_get_usage: ek izin gerekiyor); kullanıcıya bildirildi. Ses: Emrullah, voice_id `DpEiQMnL9WxMsymCsjPY` (3 Aralık creative_list_voices).
+
+### Merkezden taşınanlar (3 Aralık, Epiktetos ve Marcus K4)
+- Yer adı sınırı (Marcus dersi: bölüm başına en çok iki yeni yer adı): B'de Eleusis çıktı ("Atina'nın en kıdemli rahiplerinden biri"; hierophant açıklamada), D'de "Eğriboz adası" çıktı (Khalkis kancada ekili). Kalan yeni yer adları: B Lykeion (+ Peripatos okul adı), C Atarneus ve Delfi.
+- Seslendirmeden sonra: build_vo WORDS ile Wd() normalizasyonu (â/î/û) tek tek sınanacak.
+- K3: `filozoflar/epiktetos/lib/vazo/figure.js` (lk.smooth, noBand, noInner) değerlendirilecek; ölüm sahnesinde (Khalkis) yeşil örtü = sanduka ve konturlu yastık = hale uyarısı; kalabalık (Lykeion yürüyüşü) set sahibine beden somut tarif edilir.

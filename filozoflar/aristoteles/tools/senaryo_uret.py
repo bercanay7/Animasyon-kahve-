@@ -42,7 +42,7 @@ b('B', B, 'Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina\'dak
   'Seri dikişi, yılsız. DIO 72.31.3; PHI VS II.2 (566) Peripatos\'u sayar. Okunuş önceki bölümle aynı (Markus).')
 b('B', B, 'Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.', 'DIOD XVIII.8–10 (Lamia Savaşı).')
 b('B', B, 'Aristoteles ise Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.', 'DL V.1.')
-b('B', B, 'Eleusis gizemlerinin başrahibi onu tanrılara saygısızlıkla suçluyor.', 'DL V.5 hierophant Eurymedon (adsız; Athenaios\'ta davayı Demophilos açar, açıklamada).')
+b('B', B, 'Atina\'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor.', 'DL V.5 hierophant Eurymedon (adsız; Athenaios\'ta davayı Demophilos açar, açıklamada).')
 b('B', B, 'Kanıt bir şiir. Aristoteles\'in kendi yazdığı bir şiir.', 'DL V.5.')
 b('B', B, 'Bir şiir nasıl suç olur? Bunun için Aristoteles\'in gençliğine dönmek gerekiyor.', 'Merak D2 (cevap C09). İki "yirmi yıl" ayrıldı (Fable).', 'T merak (D2)')
 
@@ -72,7 +72,7 @@ b('D', D, 'Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabi
 b('D', D, 'Aristoteles\'in önünde de aynı iki yol var.', 'Merak D4.', 'T merak (D4)')
 b('D', D, 'Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi.',
   'DL V.9 (Favorinus: λόγον δικανικὸν ὑπὲρ ἑαυτοῦ); V.5 ὑπεξῆλθεν. Görüntü: masada bırakılan rulo.')
-b('D', D, 'Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina\'dan ayrılıyor. Eğriboz adasına, Khalkis\'e gidiyor.',
+b('D', D, 'Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina\'dan ayrılıyor. Khalkis\'e gidiyor.',
   'DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos\'a (DL V.36). Euboia → Eğriboz (tts "ev boya" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).', 'BEDEL')
 b('D', D, 'Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.', 'Kurye "ben" 2.', 'BEDEL (yargı)')
 b('D', D, 'Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates\'in ölümüydü.',

@@ -92,8 +92,8 @@
   {
    "id": "B08",
    "bolum": "Okul",
-   "tts": "[calmly] Elevsis gizemlerinin başrahibi onu tanrılara saygısızlıkla suçluyor.",
-   "alt": "Eleusis gizemlerinin başrahibi onu tanrılara saygısızlıkla suçluyor.",
+   "tts": "[calmly] Atina'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor.",
+   "alt": "Atina'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor.",
    "kaynak": "DL V.5 hierophant Eurymedon (adsız; Athenaios'ta davayı Demophilos açar, açıklamada)."
   },
   {
@@ -228,8 +228,8 @@
   {
    "id": "D05",
    "bolum": "Kaçış",
-   "tts": "[calmly] Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Halkis'e gidiyor.",
-   "alt": "Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Khalkis'e gidiyor.",
+   "tts": "[calmly] Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Halkis'e gidiyor.",
+   "alt": "Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Khalkis'e gidiyor.",
    "kaynak": "DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos'a (DL V.36). Euboia → Eğriboz (tts \"ev boya\" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).",
    "isaret": "BEDEL"
   },
