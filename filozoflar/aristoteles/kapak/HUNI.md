@@ -40,7 +40,7 @@ Kapak sahibinin (alt ajan) raporu. Yönetmen doğrular; bulgular iddiadır. Comm
 ## Tablo
 | Aday | Kare | Vaat | Biçim (menü) | Tanıdık / beklenmedik / benimle ilgili | 168/120 | Odak (görüntü) | Rakip ak / sh | Rozet | Simge, kelime | Sonuç |
 |---|---|---|---|---|---|---|---|---|---|---|
-| **A** "İKİNCİ KEZ OLMASIN" | P035 (kâse) + P004 (kapıdan çıkış) | Sokrates'in kâsesi ve gidiş: neyin ikincisi? (söz) | o zaman ve şimdi (#35) | Sokrates'in kâsesi · "ikinci kez" neyin? · biri kaldı, biri gitti; sen? | okunuyor; figür 120'de küçük | iki tepe (kâse, baş), iki yarı bilerek | 92 / 24 | std 12, %0,5 | **bulgu:** P004'te elde yatay tutulan rulo kalça hizasında öne uzanıyor (Epiktetos K4: "kalça hizasında uzun yuvarlak nesne"). Figür ¾ değil profil, geri bakmıyor. Kâse mat kylix, iç yüzü görünüyor (temiz). | **koşullu geçti** (rulo) |
+| **A** "İKİNCİ KEZ OLMASIN" (2. sürüm) | P035 (kâse) + P034:0.3 (teknede ¾ yüz) | Sokrates'in kâsesi ve gidiş: neyin ikincisi? (söz) | o zaman ve şimdi (#35) | Sokrates'in kâsesi · "ikinci kez" neyin? · biri kaldı, biri gitti; sen? | okunuyor; yüz 120'de de seçiliyor | 1. tepe yüz (x %67, y %44); kâse ikinci (iki yarı bilerek) | 73 / 33 | std 20, %0,6: yalnız omuz kenarı x 1440–1460 (bölgenin ilk 20 px'i), geri kalanı deniz | temiz: elde rulo yok, kâse mat kylix ve iç yüzü görünüyor, kol göğüste, haç yok | **geçti** |
 | **B** "KÖLE DEDİ. AZAT ETTİ." | P001 (K3 kapısındaki kare) | kitap ↔ vasiyet çelişkisi | kuryenin eli (#59) | büst · köleliği savunan azat ediyor · yazdığın ile yaptığın | okunuyor | mühür + yazı; tek görüntü odağı mühür | 59 / 53 | std 10, %0 | temiz (K3 tur 3: ten rengi el, yen; siyah uzuv yok) | **geçti** |
 | C "SUÇU BİR ŞİİRDİ" | P015 (ΑΡΕΤΑ tableti) | suçun dayanağı bir şiir | el yazmasında kırmızı işaret (#39) | — · şiir suç olur mu · — | yazı okunuyor; ΑΡΕΤΑ 168'de anlamsız kırmızı leke | yalnız yazı ve ΑΡΕΤΑ | **20 / 23** | boş | temiz | **elendi:** iki rafta renkte ayrışmıyor (koyu kahve), figür ve nesne yok |
 | **D** "SONRA ANLATACAKTI" | P047 (Politika, kalem ΣΑΘΛΟΝ'da durur) | kitabın yarım kalan sözü | kanıt nesnesi | Politika · filozof açıklamayı sona bırakmış · — | okunuyor | tek: el ve kalem | 110 / 23 | std 5, %0 | temiz (kalem ve kol haç kurmuyor) | **geçti** |
@@ -63,7 +63,22 @@ Kapak sahibinin (alt ajan) raporu. Yönetmen doğrular; bulgular iddiadır. Comm
 - G: "ölmeyi seçmedi" Sokrates'i intihar seçimi gibi çerçeveliyor ve hüküm veriyor (kelime taraması).
 - J: tek odak yok, Yunanca tablet anlamsız, ak rafında renkte ayrışmıyor (27).
 
-## Sıralamam (ilk üç)
+## Son üçlü ve test sırası (merkezin kararı, 3 Aralık): B, A, H
+- **Başkan:** B, H, A (aşağıda ilk sıralamam). **Fable** bağımsız sıraladı: B, A, H. **Test sırası: B, A, H.**
+- Fable'ın gerekçesi merkezde; bana yalnız sırası iletildi, gerekçeyi merkez buraya ekler.
+- **A yeniden kuruldu (2. sürüm):**
+  - Sol yarı aynı (P035, lekythos kâsesi).
+  - Sağ yarı yeni filmden P034:0.3: teknede ¾ yüz, kadrajın sağ yarısının çoğu (z 1,35), rulo yok.
+  - Tek vurgu İKİNCİ.
+  - Ayraç P035'in kendi bölme çizgisine (x 976) oturtuldu; ilk sürümde iki çizgi görünüyordu.
+  - Sonuç: 1280 JPG 109 KB; 168 ve 120 px'te yazı ve yüz okunuyor.
+  - Rakip akış ak 73 ve sh 33. İlk sürümde sh 24'tü, artık iki rafta da 30'un üstünde.
+  - İlk sürümün rulo bulgusu kapakta yok. P004 için film bulgusu aşağıda duruyor.
+- **Not:** P034 karesi 3 Aralık 11:05'te alındı (`lib/sahne/s2/kacis.js` son değişikliği 10:10, commit 28b3b9d). Set sahipleri P033–P034'ü yeniden değiştirirse kare yeniden alınır:
+  `node filozoflar/aristoteles/kapak/kod/huni.js <ana> A_ikinci && python3 filozoflar/aristoteles/kapak/kod/olc.py <ana> filozoflar/aristoteles/kapak/adaylar`
+  - Kadraj teknenin kenarı ve yüz konumuna bağlı (kaynak yüz merkezi x 1200, y 420). Kare değişirse `adaylar.js`'teki `c` yeniden ölçülür.
+
+## İlk sıralamam (başkanın ve Fable'ın sıralamasından önce)
 1. **B "KÖLE DEDİ. AZAT ETTİ."**
    - Kanalın iki testte kazanan kalıbı: çelişki, eylem fiili, cevap saklı. Tek renkli odak mühür.
    - Rakip rafta büst tanıdıklığı taşıyor ama açık zeminle ayrışıyor (59/53).
@@ -79,7 +94,7 @@ Kapak sahibinin (alt ajan) raporu. Yönetmen doğrular; bulgular iddiadır. Comm
    - Rulo düzeltilmezse üçüncü sıra **D "SONRA ANLATACAKTI"** olur: tek odak el, iki rafta ayrışıyor. Zayıf yanı vaadin filmde geç (5:10) gelmesi.
 
 ## Başkana açık sorular ve bulgular
-- **Film bulgusu (P004, 0:20–0:28):** kapıdan çıkan Aristoteles'in elindeki rulo yatay, kalça hizasında ve öne uzanıyor.
+- **Film bulgusu (P004, 0:20–0:28; kapak A'nın 2. sürümünde artık yok, filmde duruyor):** kapıdan çıkan Aristoteles'in elindeki rulo yatay, kalça hizasında ve öne uzanıyor.
   - Epiktetos K4 listesindeki "kalça hizasında uzun yuvarlak nesne" bulgusu.
   - Öneri: rulo omuzdaki torbaya ya da göğüs hizasına.
   - Ayrıca plan figürün "geriye bakması"nı istiyor; karede profil ve önüne bakıyor.

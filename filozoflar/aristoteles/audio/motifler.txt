@@ -19,16 +19,16 @@
 03:28.25  D05   PERİPATOS (lir)                    La3 Mi4 Re4 Do4 Si3 Do4 La3
 03:28.65  D05   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
 03:39.28  D06   PERİPATOS/3 (lir)                  La4 Mi5 Re5
-04:37.80  E06   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
-04:59.91  E10   ARETA/3 (lir)                      La4 Si4 Do5
-05:18.08  E12   PERİPATOS/6 (lir)                  La4 Mi5 Re5 Do5 Si4 Do5
-05:19.13  E12   YARIM (La gelmez)                  Do5
-05:33.21  E14   PERİPATOS/eksik La                 La4
-05:44.59  G02   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
-05:46.32  G02   PLATON (Sokrates)                  Mi4 La4
-05:50.40  G03   PERİPATOS/3 (lir)                  La3 Mi4 Re4
-06:00.81  G04   İKİ YOL                            Mi4 La4
-06:03.08  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
-06:08.90  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
-06:16.69  G05   PERİPATOS/6 (lir)                  La3 Mi4 Re4 Do4 Si3 Do4
-06:21.19  G05   İKİ YOL                            Mi4 La4
+04:26.44  E06   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+04:48.56  E10   ARETA/3 (lir)                      La4 Si4 Do5
+05:06.72  E12   PERİPATOS/6 (lir)                  La4 Mi5 Re5 Do5 Si4 Do5
+05:07.77  E12   YARIM (La gelmez)                  Do5
+05:21.86  E14   PERİPATOS/eksik La                 La4
+05:33.24  G02   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
+05:34.96  G02   PLATON (Sokrates)                  Mi4 La4
+05:39.05  G03   PERİPATOS/3 (lir)                  La3 Mi4 Re4
+05:49.45  G04   İKİ YOL                            Mi4 La4
+05:51.72  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
+05:57.54  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
+06:05.33  G05   PERİPATOS/6 (lir)                  La3 Mi4 Re4 Do4 Si3 Do4
+06:09.83  G05   İKİ YOL                            Mi4 La4

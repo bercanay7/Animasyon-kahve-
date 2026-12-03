@@ -15,10 +15,18 @@
   const LK_RAH = { rf: true, smooth: true, noBand: true, noInner: true, beard: 'short', beardPts: BEARD_ARI, old: true, hairCol: '#6A5C52', hair: 'nape', hairPts: HAIR_RF_N, noCurls: true,
     garment: 'robe', himation: true, robeCol: '#D9B48A', himCol: '#EADBB8', noHemBand: true, noBelt: true };
   // Erdem'in açık, uzun, çözük saçı: başın topuzunu örter, sırta iner (başın çevresinde halka değil; yalnız arkada ve ensede)
-  const erdHair = (G, J) => G.at(J.neckT, J.headA, () => { // dalgalı kenarlı açık kahve saç, omuza iner; tek renk blok değil (Mısır başlığı okunmasın), teller açık çizgi
-    const P = [[4.2, -11.6], [1.4, -14.6], [-3.2, -15.2], [-7.6, -13.4], [-10.0, -10.4], [-10.6, -6.4], [-11.4, -3.0], [-10.6, .4], [-11.2, 3.6], [-10.0, 6.8], [-8.4, 5.4], [-7.6, 7.6], [-6.2, 5.0], [-5.6, 1.2], [-4.8, -2.6], [-3.4, -6.6], [-.4, -9.8], [3.0, -10.6]];
-    G.part(c => spline(c, P, true, .8), { fill: '#8E6238', outline: '#6E4614', olW: .26, cut: false });
-    for (let k = 0; k < 5; k++) G.paint(c => { const x = -9.6 + k * 1.1; c.moveTo(x + 2.4, -12 + k * .6); c.bezierCurveTo(x - .4, -7, x + .8, -1, x - .2, 4 - k * .4); }, '#C9A06A', .2, false); });
+  // Tur 5 (koordinatör: önceki saç başörtüsü okunuyordu): koyu kestane saç; alın ve alındaki saç çizgisi açık, tepede ayrık çizgi, kulak açık;
+  // saç yüzü çerçevelemez, tepeden arkaya ve sırta akar (omuzun önüne düşmez); kenar dalgalı; örtü gibi dış kenar çizgisi yok
+  const erdHair = (G, J) => G.at(J.neckT, J.headA, () => {
+    const CH = '#4A2818', CHL = '#8A5A36';
+    G.part(c => spline(c, HAIR_F, true, .9), { fill: CH, cut: false }); // motorun saç kütlesi (topuz dahil) kestaneye boyanır
+    const P = [[-1.0, -14.5], [-5.0, -14.2], [-8.6, -12.2], [-10.4, -8.6], [-10.9, -4.2], [-10.4, .6], [-11.0, 4.6], [-9.8, 8.6], [-8.6, 6.8], [-7.6, 9.4], [-6.4, 5.8], [-5.8, 1.4], [-5.2, -2.4], [-4.4, -5.6], [-3.2, -8.2], [-1.8, -10.8]];
+    G.part(c => spline(c, P, true, .8), { fill: CH, cut: false });
+    for (let k = 0; k < 5; k++) G.paint(c => { const x = -9.4 + k * .9; c.moveTo(x + 2.2, -12.6 + k * .5); c.bezierCurveTo(x - .4, -7, x + .7, -1.5, x - .2, 5 - k * .6); }, CHL, .18, false);
+    G.paint(c => { c.moveTo(.6, -14.4); c.quadraticCurveTo(.2, -12.6, 1.6, -11.0); }, CHL, .22, false); // ortadan ayrık
+    G.part(c => c.ellipse(-1.2, -5.6, .95, 1.6, -.15, 0, TAU), { fill: SK.clay, outline: SK.ink, olW: .22, cut: false }); // kulak açık
+    G.paint(c => { c.moveTo(-.9, -6.6); c.quadraticCurveTo(-1.6, -5.6, -1.0, -4.6); }, SK.ink, .14, false);
+  });
   const LK_ERD = { fem: true, rf: true, smooth: true, garment: 'robe', robeCol: '#E6CC98', himation: true, himCol: '#D2AE6E', noHemBand: true, noBelt: true };
   // friz zemini: krem, üstte ve altta meander, ince altın-okra çerçeve çizgileri
   function friz(ctx, o = {}) {

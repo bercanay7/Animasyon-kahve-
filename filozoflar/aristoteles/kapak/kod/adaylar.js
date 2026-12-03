@@ -10,10 +10,10 @@ const KIL_D = '#A24E2B'; // kırmızı figür kilinin motordaki gölge tonu (sty
 module.exports = [
   { id: 'A_ikinci', kare: 'P035:0.5', renk: NAVY, vurgu: KIL_D,
     parcalar: [
-      { kare: 'P035:0.5', z: 1.25, c: [500, 640], p: [400, 840], hedef: [0, 0, 1004, 1080] },        // lekythos: Sokrates'in kâsesi
-      { kare: 'P004:0.3', z: 1.55, c: [756, 640], p: [1290, 600], hedef: [1004, 0, 1920, 1080] },     // kırmızı figür: kapıdan çıkan, geri bakan Aristoteles
+      { kare: 'P035:0.5', z: 1.25, c: [500, 640], p: [400, 840], hedef: [0, 0, 977, 1080] },        // lekythos: Sokrates'in kâsesi
+      { kare: 'P034:0.3', z: 1.35, c: [1200, 420], p: [1250, 400], hedef: [977, 0, 1920, 1080] },    // kırmızı figür: teknede ¾ yüz (rulo yok); 3 Aralık ikinci sürüm
     ],
-    ayrac: { x: 1004, w: 4, renk: '#B58A4E' },
+    ayrac: { x: 976, w: 5, renk: '#B58A4E' },
     fs: 280, x: 72, y: [270, 520], satirlar: [[['İKİNCİ', 1], [' KEZ']], [['OLMASIN']]] },
   { id: 'B_azat', kare: 'P001:0.8', z: 1.0, c: [960, 540], p: [960, 540], renk: NAVY, vurgu: '#B3241D',
     x: 80, y: [290, 550], satirlar: [[['KÖLE DEDİ.']], [['AZAT', 1], [' ETTİ.']]] },
