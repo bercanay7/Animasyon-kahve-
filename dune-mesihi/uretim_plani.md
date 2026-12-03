@@ -49,6 +49,21 @@ Dayanak: eğilim 3 (yol arkadaşlığı, Kiklop'ta kendi cümlesi), eğilim 11 (
 **Sonuç: kısmen** (göz tuttu, rahatsız eden tutmadı).
 **Fark (başkanın kaçırdığı):** son okumaya (Kiklop, eğilim 3) fazla ağırlık verdim. Kullanıcı rahatsızlığı güç ilişkisine değil, karar veren öznenin özgürlüğüne koydu: **irade** (eğilim 1'in en eski yüzü, Sokrates'teki "özgür irade"). Göz ile rahatsız eden bu kez aynı kişide (Paul), Kiklop ve Seneca'daki gibi ayrı kişide değil. Ders: tahminde son okumanın eğilimi değil, en çok tekrarlanan eğilim (1 ve 11) ağır basmalı. Kazanç: Kiklop'la tekrar riski kendiliğinden kalktı.
 
+### 3b. Dış kaynak (Gemini; kullanıcı ekran görüntüsüyle getirdi, 3 Aralık)
+Okuma kullanıcınındır ve öyle işlenir (`OKUMA_SESI.md` usul 4). Özü:
+- **Göz neden Paul:** "bu karakter aslında kötüydü" kolaycılığı ve siyah-beyaz ahlakçılık yok; kendi kararlarının ağırlığı altında ezilen gri karakter. "Kötü ilan edilmiyor; karar anlarıyla anlatılıyor" vurgusu tam aranan derinlik. Hikâye bir yan karakterin hayranlığından (Stilgar) ya da yazarın niyet okumasından (Herbert) değil, **yükü sırtlayan öznenin zihninden** izlenir. Tarih ve strateji ilgisi: büyük kararların bedeli, kaçınılmaz sonuçlar.
+- **Rahatsız eden neden hapis:** özgür irade ve varoluşsal sıkışmışlık. Bireyin kendi seçimlerinin sorumluluğunu alması merkezde; her ihtimali önceden görüp **tek bir dar koridora sıkışmak**, "seçme" illüzyonunun elinden alınması.
+- **İkinci güçlü aday "dostun müride dönüşmesi"** (başkanın tahmini): eşitlikçi "yol arkadaşlığı" karşısında biat kültürü; Stilgar'ın düşünen bir dosttan yargısını teslim eden bir müride dönüşmesi de ters geliyor, "ama Paul'ün içsel hapishanesi hikâyenin varoluşsal ağırlığını daha doğrudan taşıyor."
+
+**Plana etkisi:**
+- Anlatım Paul'ün içinden kurulur. Roman kurmaca ve Paul'ün iç sesi Herbert'in metninde yazılı; iç dünya uydurulmaz, kitabın kendi iç sesinden kısa ve künyeli alınır (kendi çevirimiz). Kitapta olmayan iç dünya "belki / bir okumaya göre".
+- "Dar koridor" görüntünün kuralı adayı: kehanet sahnelerinde kadraj daralır, yollar kapanır; kör yürüyüşte kadraj ilk kez açılır (K3'te sınanır). Kitapta buna denk düşen bir imge varsa (kaynak ajanına soruldu) o kullanılır.
+- Stilgar ikincil iz olarak kalır: tek sahne, "biat" kelimesi kullanılmadan (yüklü), olayla.
+- Gemini'nin "tarih ve strateji" notu: savaşın bilançosu bir karar sahnesi olarak verilir (Paul'ün sayıları), soyut tarih karşılaştırması olarak değil.
+- Olgu iddiası yok; sınanacak bir şey getirmedi.
+
+**Günlük için düzeltme:** tahmin edilen rahatsızlık kullanıcının (Gemini aracılığıyla) ikinci adayıymış. Sonuç yine "kısmen", ama fark daha dar: yön doğruydu (yol arkadaşlığı onu rahatsız ediyor), ağırlık yanlıştı (varoluşsal hapis > güç ilişkisi). Eğilim adayı: **irade ve seçimin sorumluluğu** (eğilim 1'in "özgürlük"ü burada dış baskıdan değil kaderden/bilgiden kurtulmak).
+
 ## 4. Okuma (kullanıcının seçtiği göz ve rahatsızlık, başkanın birleştirmesi)
 **Paul geleceği gördüğü için özgür değil.** Kitapta Paul bütün yolların sonunu görüyor; her birinde kendi adına yürüyen savaş var. Kaçabileceği tek yol daha kötüsü. Ölenlerin sayısını biliyor, durduramıyor. Bedel anı: gözlerini kaybediyor, ama kehanetle görmeye devam ediyor (görmek bir hapis olarak sürüyor). Kırılma: Chani ölürken kehanet onu yarı yolda bırakıyor (ikinci çocuğu görmemişti); hapis ancak görü bitince kırılıyor. Tepki: kör bir adam olarak, Fremen geleneğine uyup çöle tek başına yürüyor. Bir okumaya göre bu, kitaptaki tek özgür adımı.
 - Okuyucu: Herbert (Omni, 1980): kahramanlara değil kendi yargına güven. Bu okumada uyarı iki katlı: liderin yanındakiler için tehlikeli olması (Herbert'in sözü) ve liderin kendisi için bir hapis olması (kitabın sahnesi).
