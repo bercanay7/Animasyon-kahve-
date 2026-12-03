@@ -42,3 +42,16 @@ Dayanak: eğilim 3 (yol arkadaşlığı, Kiklop'ta kendi cümlesi), eğilim 11 (
 
 ## 3. Kullanıcıya sorulan (3 Aralık)
 (cevap gelince buraya aynen yazılır)
+- **Göz:** "Kime bakıyoruz?" → **"Sayıyı bilen Paul"** (tahmin, ilk seçenek). Diğer seçenekler: Stilgar, Chani, Herbert'in kalemi.
+- **Rahatsız eden:** "Seni en çok ne rahatsız ediyor?" → **"Geleceği görmenin hapsi"** ("Her şeyi önceden bilen adam kaçamıyor. Görmek özgürlüğü yok ediyor; kehanet bir hapishaneye dönüşüyor."). Tahmin ("dostun müride dönüşmesi") seçilmedi; diğerleri: bedeli yanındakiler öder, okurun uyarıyı duymaması.
+- Kendi cümlesi yok, dış kaynak yok.
+
+**Sonuç: kısmen** (göz tuttu, rahatsız eden tutmadı).
+**Fark (başkanın kaçırdığı):** son okumaya (Kiklop, eğilim 3) fazla ağırlık verdim. Kullanıcı rahatsızlığı güç ilişkisine değil, karar veren öznenin özgürlüğüne koydu: **irade** (eğilim 1'in en eski yüzü, Sokrates'teki "özgür irade"). Göz ile rahatsız eden bu kez aynı kişide (Paul), Kiklop ve Seneca'daki gibi ayrı kişide değil. Ders: tahminde son okumanın eğilimi değil, en çok tekrarlanan eğilim (1 ve 11) ağır basmalı. Kazanç: Kiklop'la tekrar riski kendiliğinden kalktı.
+
+## 4. Okuma (kullanıcının seçtiği göz ve rahatsızlık, başkanın birleştirmesi)
+**Paul geleceği gördüğü için özgür değil.** Kitapta Paul bütün yolların sonunu görüyor; her birinde kendi adına yürüyen savaş var. Kaçabileceği tek yol daha kötüsü. Ölenlerin sayısını biliyor, durduramıyor. Bedel anı: gözlerini kaybediyor, ama kehanetle görmeye devam ediyor (görmek bir hapis olarak sürüyor). Kırılma: Chani ölürken kehanet onu yarı yolda bırakıyor (ikinci çocuğu görmemişti); hapis ancak görü bitince kırılıyor. Tepki: kör bir adam olarak, Fremen geleneğine uyup çöle tek başına yürüyor. Bir okumaya göre bu, kitaptaki tek özgür adımı.
+- Okuyucu: Herbert (Omni, 1980): kahramanlara değil kendi yargına güven. Bu okumada uyarı iki katlı: liderin yanındakiler için tehlikeli olması (Herbert'in sözü) ve liderin kendisi için bir hapis olması (kitabın sahnesi).
+- Hüküm açık: geleceği bilen bir adam seçim yapabilir mi? Kör yürüyüş bir seçim mi, yine görünen yolun kendisi mi? (Kitap ikisine de kapı bırakıyor; anlatım hüküm vermez.)
+- Kurtarıcı/tiran ikiliği anlatımda yok; savaşın bilançosu yumuşatılmadan olay olarak verilir (dram ölçüsü), "kötü" kelimesi kullanılmaz.
+- Stilgar ve "yanındakiler" ikincil iz: tek sahne (dosttan müride), bedelin sayısını taşıyan.
