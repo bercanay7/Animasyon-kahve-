@@ -21,7 +21,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     for (const s of P) { const t = (s.at + s.end) / 2, f = path.join(dir, s.id + '.jpg'); const o = await kare(t, f, .82); olc.push({ ...s, t: +t.toFixed(2), cizim: +o.cizim.toFixed(1), birlestir: +o.birlestir.toFixed(1) }); console.log(s.id, t.toFixed(1), o.cizim.toFixed(0), o.birlestir.toFixed(0)); }
     fs.writeFileSync(path.join(PROJ, 'kurgu/planlar_olcum.json'), JSON.stringify(olc, null, 1));
   } else if (kip === 'donma') {
-    const adim = +(a1 || 1), P = await p.evaluate(() => PLANLAR()), out = [];
+    const adim = +(a1 || 1), sec = process.env.PLAN ? process.env.PLAN.split(',') : null, P = (await p.evaluate(() => PLANLAR())).filter(x => !sec || sec.includes(x.id)), out = [];   // PLAN=P03,P04 ile yalnız seçilenler
     for (const s of P) {
       const r = await p.evaluate(async ({ at, end, adim }) => {
         const w = 240, h = 135, cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cx = cv.getContext('2d', { willReadFrequently: true });
@@ -39,7 +39,7 @@ const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
       out.push({ id: s.id, sure: +(s.end - s.at).toFixed(2), enUzunDurgun: +r.enUzun.toFixed(2), seri: r.seri });
       console.log(s.id, 'süre', (s.end - s.at).toFixed(1), 'en uzun durgun', r.enUzun.toFixed(1));
     }
-    fs.writeFileSync(path.join(PROJ, 'kurgu/donma.json'), JSON.stringify(out));
+    if (!sec) fs.writeFileSync(path.join(PROJ, 'kurgu/donma.json'), JSON.stringify(out)); else console.log('(seçili planlar; donma.json yazılmadı)');
   }
   await b.close(); srv.close();
 })();

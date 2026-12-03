@@ -157,3 +157,36 @@ Sapmaların hepsi kabul edildi (P04, P15, P31/P35 sepet, P34, P08, P17). Bu turd
 **Tur 4'te açık kalanlar:**
 - P17'deki yatay insan gölgesi, ilk saniyelerde küçükken "yerde yatan beden" gibi okunabilir (Stanford listesi). Soluk ton, yumuşak kenar ve uzun oran bunu azaltıyor ama sıfırlamıyor. Başkan bakmalı; gerekirse gölge kadraja ayak ucundan girsin ve baş hiç görünmesin.
 - P43'te geniş "V" (yukarıda).
+
+## Son okuma düzeltmeleri (Fable izleyici sentezi + başkanın doğrulaması, 3 Aralık)
+Yalnız `lib/sahneler.js`, `lib/dune_ek.js`, `lib/dune_cizim.js` (yalnız seçenek ekleri: `sac: 'topuz'`, `etekTon`) değişti. `tools/kare.js`'e `PLAN=` süzgeci eklendi.
+
+| Plan | Aralık (sn, güncel timeline) | Parça (CHUNK 24) | Ne değişti |
+|---|---|---|---|
+| P03 | 11,96–18,90 | 0 | Kitap kameraya yaklaşıyor (z 1→1,35). "romanı"da kapak sırttan dönerek açılıyor (kapak üç katmanı da örtüyor). İçeride okunmaz satırlar ve kumul çizimi var. Not büyüdü (52 px). |
+| P04 | 18,90–29,76 | 0–1 | Sayfadaki Paul "soruya"ya kadar yürüyor; yol "soruya"da geniş açıyla, açıkça ikiye ayrılıyor. El kaldırıldı (pençe/kukla okunuyordu, S12); sayfa kendiliğinden çevriliyor. |
+| P08 | 58,21–68,24 | 2 | **E3:** imparatoriçede topuz, görünür boyun, bel, gövdeden ayrı kollar, bilek üstünde biten bir ton açık etek (kenar çizgili). Siyah sütun okuması kalktı. |
+| P09 | 68,24–76,01 | 2–3 | Gezegen kararması bütün diske eşit opaklık; kenardan dolmuyor, hilal evresi yok. |
+| P16 | 128,66–138,95 | 5 | **E1:** kapı figürden ~%40 yüksek (lento başın çok üstünde). Paul kapının dışında, sağ yanında başlıyor. |
+| P17 | 138,95–146,02 | 5–6 | Solda Paul'ün bacakları ve ayakları (ayakta); gölge ayaklardan kumda sağa uzuyor, baş yuvarlak; "büyümüştü"de kadrajı dolduruyor. |
+| P21 | 174,14–180,91 | 7 | Mavi kızın kısa kolları ve saç çizgisi var (piktogram/piyon okunmasın). |
+| P23 | 185,75–195,00 | 7–8 | Mavi kontur gerçek evin dış hattıyla aynı dikdörtgen, köşeli, üç ayrı kenar; kemer yok. |
+| P25 | 203,72–211,22 | 8 | Körlük: ~1 sn neredeyse karanlık (fade .94), sonra Paul'ün silueti ve kör askerler soluk geri geliyor (fade .28). |
+| P31 | 250,45–258,79 | 10 | Battaniyenin ucunda yarı kenar arkasında küçük yuvarlak baş (yüzsüz). "iki"de kamera ikinci beşiğe kayıyor. Mavi kız G03'ün başında (0,4 sn) beliriyor: büyük, soldaki beşiğin önünde, kadrajın içinde. |
+| P33 | 262,98–267,42 | 10–11 | Beyaz simetrik zikzak kaldırıldı. Koyu, ince, asimetrik, dallanan çatlaklar (sol duvarda iki dallı, sağda tek kısa). |
+| P35 | 281,62–286,55 | 11 | **E2:** el yakın planı ve kın tamamen kaldırıldı. Kamera iki küçük beşik ve yanında ayakta duran Paul'ün bel-aşağısında (A). "babasının"da eli beşiğe doğru hafifçe kalkıyor, dokunmuyor, avuç görünmüyor. |
+| P39 | 311,67–323,56 | 12–13 | Piyon: tam yuvarlak küçük baş, yaka, geniş taban (fil okunmuyor). |
+| P40 | 323,56–340,21 | 13–14 | Alt görüntüler: sayfa (geniş, ~5,1 sn) → "bilerek"te figüre yakın (2,4 sn) → "süper"de çöl yürüyüşü, küçük figür, mavi yok (5,4 sn) → "felakete"de sayfa; siluet koyu ince çatlakla iki parçaya ayrılıp kayıyor (3,7 sn). Beyaz zikzak yok. Hiçbiri 6 sn'yi geçmiyor. |
+
+**Render parçaları (floor(t/24)):** 0, 1, 2, 3, 5, 6, 7, 8, 10, 11, 12, 13, 14.
+
+**Ara denemede yakalayıp attıklarım:**
+- P35'te duvara düşen dik, soluk Paul gölgesi kefen ya da mumya gibi okundu; kaldırdım. Başkanın "başı hafif eğilir" isteği bu yüzden baş yerine el hareketiyle karşılandı; A ölçekte baş kadraj dışında.
+- P31/P35'te kenarın üstünde havada duran koyu baş + kavisli kenar "göz + gülen ağız" yüzü gibi okundu. Baş battaniyenin ucuna, yarısı kenarın arkasına alındı ve tonu açıldı.
+
+**Donma (yalnız değişen planlar, 1 sn örnek):** 5 sn'yi aşan aralık yok. En uzunları P40 2,0 sn, P25 ve P39 1,0 sn.
+
+**Açık riskler:**
+- P35'te Paul'ün başı görünmüyor (A ölçek isteği). "babasının" eylemi elde, küçük.
+- P40'ın çatlayan siluet parçaları kayınca figür kırık bir oyuncak gibi görünebilir; çatlak koyu ve ince.
+- P03'te kapak açılırken (genişlik → 0) bir an ince dikey şerit oluyor (gerçek sayfa çevrilmesinin kenar anı).

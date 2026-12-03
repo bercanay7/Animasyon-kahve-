@@ -17,6 +17,7 @@ const DE = (() => {
   }
   // ıslak katmandan delik açar (ışık: kâğıt görünür). a: 0..1 ne kadar açık
   function isik(L, x, y, r, a = 1) { if (a <= .01) return; const c = L.cw; c.save(); c.globalCompositeOperation = 'destination-out'; const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(0,0,0,${a})`); g.addColorStop(.6, `rgba(0,0,0,${a * .6})`); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); }
+  function silHepsi(L, poly) { for (const c of [L.cw, L.cd, L.cc]) { c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000'; c.fill(yol2D(poly)); c.restore(); } }   // üç katmanı da siler (önündeki nesne arkadakini tam örter)
   function sil(L, poly, a = 1) { const c = L.cw; c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = `rgba(0,0,0,${a})`; c.fill(yol2D(poly)); c.restore(); }
 
   // ---------- Saray (merkez K3): alçak, geniş, basamaklı taş kütle; kalın duvar, dar yarık pencereler; kubbe, kule, kemer yok ----------
@@ -111,7 +112,7 @@ const DE = (() => {
   function gezegen(L, x, y, r, k = 0, sd = 1) {
     const c = []; for (let i = 0; i <= 28; i++) { const q = i / 28 * Math.PI * 2; c.push([x + Math.cos(q) * r, y + Math.sin(q) * r]); }   // tam daire (iki yay göz biçimi veriyordu)
     S(L, c, { w: 2.4, tone: .8, dry: .5, prof: 'even', seed: sd, per: 3 });
-    if (k > .01) blot(L.cw, x, y, r * .95, .9 * k, 0, 1, sd + 2);
+    if (k > .01) { const d = []; for (let i = 0; i < 28; i++) { const q = i / 28 * Math.PI * 2; d.push([x + Math.cos(q) * r * .95, y + Math.sin(q) * r * .95]); } mass(L.cw, d, .9 * k, 0, sd + 2); }   // kararma bütün diske eşit (opaklık): kenardan dolmaz, hilal evresi oluşmaz
   }
 
   // ---------- Kundak: sarılı küçük bohça, yüz yok; beşik (alçak sepet) içinde ----------
@@ -161,6 +162,7 @@ const DE = (() => {
     const am = X.am ?? 1, a = .03 * Math.sin(t * 1.1 + sd), ca = Math.cos(a), sa = Math.sin(a), T = ([u, v]) => [x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s];
     const ust = -300, w = 190;
     kabarik(L, ...T([-10, ust + 4]), 140 * s, 95 * s, t, 80 + sd * 10, am);
+    if (X.bas) { const [bx, by] = T([-95, ust - 26]); const yuv = []; for (let i = 0; i < 20; i++) { const q = i / 20 * Math.PI * 2; yuv.push([bx + Math.cos(q) * 30 * s, by + Math.sin(q) * 27 * s]); } mass(L.cw, yuv, .62 * am, 1, 70 + sd); }   // baş: battaniyenin ucunda, kenara yaslı, yarısı kenarın arkasında (ayrı 'göz' noktası gibi havada durmaz)   // battaniyenin üstünde küçük koyu yuvarlak baş, yüzsüz
     // gövde: derin kutu, üst kenar kavisli (iki ucu yüksek), alt köşeler yuvarlak (kâse değil)
     const kenar = INK.qpts(-w - 20, ust - 40, 0, ust + 30, w + 20, ust - 40, 12).map(T);
     const gov = [...kenar, ...[[w + 14, -70], [w - 10, -40], [-w + 10, -40], [-w - 14, -70]].map(T)];
@@ -194,9 +196,11 @@ const DE = (() => {
   }
   function piyon(L, x, y, s = 1, X = {}) {   // kısa, geniş taban; tepede küçük top
     const am = X.am ?? 1;
-    mass(L.cw, [[x - 40 * s, y], [x + 40 * s, y], [x + 32 * s, y - 16 * s], [x + 14 * s, y - 26 * s], [x + 10 * s, y - 70 * s], [x + 20 * s, y - 78 * s], [x - 20 * s, y - 78 * s], [x - 10 * s, y - 70 * s], [x - 14 * s, y - 26 * s], [x - 32 * s, y - 16 * s]], .95 * am, .5 * s, 91);
-    blot(L.cw, x, y - 98 * s, 21 * s, .96 * am, 0, 1, 92);
+    mass(L.cw, [[x - 42 * s, y], [x + 42 * s, y], [x + 34 * s, y - 16 * s], [x + 16 * s, y - 26 * s], [x + 11 * s, y - 64 * s], [x - 11 * s, y - 64 * s], [x - 16 * s, y - 26 * s], [x - 34 * s, y - 16 * s]], .95 * am, 0, 91);
+    mass(L.cw, [[x - 24 * s, y - 64 * s], [x + 24 * s, y - 64 * s], [x + 22 * s, y - 74 * s], [x - 22 * s, y - 74 * s]], .95 * am, 0, 93);   // yaka
+    const bas = []; for (let i = 0; i < 28; i++) { const q = i / 28 * Math.PI * 2; bas.push([x + Math.cos(q) * 20 * s, y - 94 * s + Math.sin(q) * 20 * s]); }
+    mass(L.cw, bas, .96 * am, 0, 92);   // tam yuvarlak küçük baş (çentik yok: fil okunmasın)
   }
-  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, besikKucuk, kabarik, elKenar, kin, satirlar, satranc, piyon };
+  return { yol2D, rect, delikli, isik, sil, silHepsi, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, besikKucuk, kabarik, elKenar, kin, satirlar, satranc, piyon };
 })();
 window.DE = DE;

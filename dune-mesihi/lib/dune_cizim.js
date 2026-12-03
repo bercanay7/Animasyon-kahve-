@@ -130,7 +130,8 @@ const DC = (() => {
     mass(L.cw, govde.map(P), .93 * am, 1 * s, sd + 20);
     if (X.etek) {   // uzun etek / elbise: kalçadan bileğe; adımla hafif açılır
       const ba = Po.ayaklar[arka].bilek, bo = Po.ayaklar[Po.on].bilek, ex = X.etek;
-      mass(L.cw, [[34, kY - 6], [46, kY - 6], [Math.max(bo[0], ba[0]) + 4 + 4 * ex, lerp(kY, bo[1] - 1, ex)], [Math.min(bo[0], ba[0]) - 5 - 3 * ex, lerp(kY, ba[1] - 1, ex)]].map(P), .93 * am, 1 * s, sd + 22);
+      mass(L.cw, [[34, kY - 6], [46, kY - 6], [Math.max(bo[0], ba[0]) + 4 + 4 * ex, lerp(kY, bo[1] - 1, ex)], [Math.min(bo[0], ba[0]) - 5 - 3 * ex, lerp(kY, ba[1] - 1, ex)]].map(P), (X.etekTon ?? .93) * am, 1 * s, sd + 22);
+      if (X.etekTon) S(L, [[Math.min(bo[0], ba[0]) - 5 - 3 * ex, lerp(kY, ba[1] - 1, ex)], [Math.max(bo[0], ba[0]) + 4 + 4 * ex, lerp(kY, bo[1] - 1, ex)]].map(P), { w: 1.6 * s, tone: .9, dry: .4, prof: 'even', seed: sd + 23, am });   // etek kenarı
     }
     S(L, [[35.5, kY - 30], [33.6, kY - 18], [34, kY - 4], [hk[0] - 4.5, hk[1]]].map(P), { w: 2.6 * s, tone: TONE.jiao, dry: .3, prof: 'robe', seed: sd + 21, am });
     bacak(Po.on, .95);
@@ -141,6 +142,7 @@ const DC = (() => {
     if (X.bas === 'yuvarlak') { const yuv = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; yuv.push([hx + Math.cos(a) * 5.4, hy + Math.sin(a) * 5.9]); } mass(L.cw, yuv.map(P), .96 * am, .1 * s, sd); }
     else mass(L.cw, yumusat(PB.map(([u, v]) => [hx + u, hy + v]), 5).map(P), .96 * am, .15 * s, sd);
     if (X.sakal) mass(L.cw, [[hx - 1.5, hy + 3], [hx + 4.6, hy + 2.6], [hx + 3.6, hy + 9], [hx - .8, hy + 8.6]].map(P), .95 * am, .1 * s, sd + 3);
+    if (X.sac === 'topuz') { blot(L.cw, ...P([hx - 3.6, hy - 5.4]), 3 * s, .96 * am, 0, 1, sd + 5); S(L, [[hx - 5.4, hy - 2.6], [hx - 2, hy - 6.6]].map(P), { w: 1.2 * s, tone: .6, dry: .5, prof: 'even', seed: sd + 6, am }); }   // toplu saç: başın üstünde/arkasında küçük kütle, saç inmez; boyun açık
     if (X.sac === 'uzun') {   // uzun, açık, dalgalı saç: tepeden ensenin arkasına ve sırta iner; alnı ve yüz konturunu örtmez (başörtüsü okunmasın)
       const dal = Math.sin((X.t ?? 0) * 1.3) * .8, sac = [[hx - 1, hy - 6.4], [hx - 4.6, hy - 4], [hx - 6.4, hy + 2], [hx - 7.2 + dal, hy + 9], [hx - 6 + dal, hy + 16], [hx - 8.4 + dal * 1.4, hy + 22], [hx - 4.4 + dal, hy + 21], [hx - 3, hy + 13], [hx - 1.6, hy + 6], [hx + 1, hy + 1], [hx + 2.6, hy - 4.4]];
       mass(L.cw, yumusat(sac, 4).map(P), .95 * am, .25 * s, sd + 4);
