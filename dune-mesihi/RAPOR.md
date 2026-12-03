@@ -48,3 +48,12 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 - [Tavsiye, kabul] **Asıl başlık "Dune Mesihi Özeti: Paul'ün Göremediği Tek Şey"** (Frankenstein'ın "Ad: soru mu?" kalıbı art arda gelmesin). Kapak A "HER ŞEYİ GÖRDÜ. KAÇAMADI." ile "gör" kökü bilerek ortak: her şeyi gördü / göremediği tek şey.
 - [Durdurucu, K3'te] Kapak A siluet oyuncuya benzemez (genel saç ve profil, gerçekçi yüz yok); damıtıcı giysi ve solucan tasarımı yok. Kapak B 168×94'te hale / "nur yolu" okuması; kapak A'da dar geçit anahtar deliği ya da mezar kapısı okuması: K3'te küçük boyda bakılır.
 - Kancadaki sürpriz uyarısı somut tek cümle, köprüye dönmez. `süre − 20 ≤ "ekranda"` seslendirmeden sonra.
+
+## K2 Senaryo (sürüyor, 3 Aralık)
+- **Senaryo rev2:** `senaryo.json` (üreteç `tools/senaryo_uret.py`), 49 segment, 612 kelime, ~5,1 dk + 20 sn bitiş. Kanca A · İmparator B · Hesap C (Stilgar sahnesi) · Koridor D · Çocuk E · Taş yakıcı F · Görünün sonu G · Çöl H · İki okur I · Kapanış J.
+- **Kaynak ikinci turunun etkisi:** Paul taş yakıcının patlayacağı evi önceden görüp gidiyor ("Olması gerektiği gibi oldu", ✔ başkan); Chani'nin ölümünü önceden görüp kabul ediyor ("Bedelini ödemeliyim", alt ajan; başkan tekrar edemedi) ve "bu ölüm senin için daha çabuktu… başka yol yoktu" (sayfasız). Hapis artık iki olayla kanıtlı: körlüğü de, Chani'nin ölümünü de görerek yürüyor; görünün göstermediği tek şey oğlu. "now I am free" ve arama ekibi doğrulanamadı: anlatımda yok.
+- **tempo_kontrol:** art arda soyut yok. C02 "olay" (Paul Stilgar'a kayıtları okutuyor), A04 kimlik + uyarı tek cümle (merkezin şartı), I01'de Campbell okuyucu sahnesinin adı (yazar).
+- **tts_alt_denetim:** farkların hepsi bilerek okunuş (Pol, Çani, Hörbırt, Dün/Dün'ü, Kembıl, Frankenştayn, Atreydis).
+- **Ses:** Emrullah, voice_id `DpEiQMnL9WxMsymCsjPY` (3 Aralık creative_list_voices).
+- **Kredi hesabı (rev2):** `tts` etiketlerle 4.621 karakter × 2 çekim = 9.242; Sokrates'teki %10 sapmayla ~10.200. Kalan kredi: `account_get_usage` bu oturumda da izin hatası veriyor; kullanıcıya soruldu. Kesin sayı Fable düzeltmelerinden sonra.
+- Fable senaryo okuması sürüyor (`fable/senaryo_okumasi.md`).
