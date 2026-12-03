@@ -51,3 +51,9 @@ Simge taraması (tam boy ve 168×94, `kanal/HASSASIYET.md`):
 **D** dördüncü: güçlü bir an, ama ölüm klişesi riski var ve vaadi 3:00'te karşılanıyor. **C** başlıkla birlikte cevabı ele verdiği için elenmeli. **E** elendi.
 
 Test ve karşılaştır için önerim: **A, F, B**. Üçü üç ayrı vaat (kaçamamak / seçeneksizlik / körlükteki görü) ve iki ayrı kompozisyon (siluet içinde sahne / küçük figür + büyük alan).
+
+## Karar (başkan, 3 Aralık): test üçlüsü A, B, F
+- Set sahibinin sırası A, F, B; Fable'ın sırası B, A (koşullu), F; başkanın F, A, B. Üçlü ortak; YouTube testi üçünü birlikte dener, sıra önemsiz.
+- A'nın oval riski: Fable "hale okuması zayıf, açık kafatası riski"; merkez 168×94'te bakıp oval büyütme ve yumuşak kenar önermişti (uygulandı). Fable'ın "parlak alanı göz hizasında keskin banda indir" önerisi reddedildi: K3'te o biçim göz bağı okunmuştu.
+- F'nin vaadi ("başka yol yoktu", G06) ilk 5 sn'de söz olarak değil; A02 "her şeyi önceden gördü, yine de kaçamadı" aynı vaadi taşıyor. Sapma notu `uretim_plani.md`'de.
+- Elenen: C (başlıkla cevabı ele veriyor, bebek ölümü okuması), E (altın renk filmde yok, sayı sansasyonu, doygun açı), D (yedek; ışığa yürüyen figür ölüm klişesi).
