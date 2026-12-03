@@ -5,11 +5,11 @@ Kullanıcının önerisi (3 Aralık): gündemdeki *Dune* dalgası değerlendiril
 Önce oku: `CLAUDE.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/YONETIM.md` (kapı düzeni, durdurucu/tavsiye ayrımı; bu video seri dışı ama aynı düzenle üretilir), `analiz/2026-11-22-genel-karsilastirma.md`, `kanal/DERSLER.md`, en yeni hat için `filozoflar/aristoteles/` (dal `filozof-aristoteles`) ve `filozoflar/sokrates/geriye_bakis.md`, kitap videosu dersleri için `frankenstein/geriye_bakis.md` ve `dorian-gray/geriye_bakis.md`.
 
 ## Karar verilmiş olanlar
-- **Yayın 19 Aralık 2026 cumartesi 18:00. K4 en geç 17 Aralık.** (Kullanıcının önerisi, 3 Aralık: filmin ilk haftasonu. Filozof serisi üç gün kaydı: Marcus 22, Aristoteles 25 Aralık.)
-  - Film (*Dune: Part Three*, Villeneuve) 18 Aralık'ta vizyonda; Türkiye tarihi doğrulanmadı.
-  - Video filmin ertesi günü çıkar: ilk haftasonu "dune mesihi", "paul atreides", "dune 3 sonu" aramaları tepede.
-  - Kayma yeri yok: Marcus 22 Aralık'ta. Kayarsa Dune 28 Aralık'a, Stanford 31 Aralık'a gider; merkeze erken haber ver.
-  - 25 Aralık'tan kaçınıldı: Noel günü "Mesih" başlıklı yayın yanlış okunabilirdi.
+- **Yayın 9 Aralık 2026 çarşamba 18:00. K4 en geç 7 Aralık.** (Kullanıcının kararı, 3 Aralık: Dune seriyi bölmez, seriden önce çıkar; seri üç gün kaydı, Sokrates 13 Aralık.)
+  - **Neden 9, 10 değil:** 10 Aralık Regaip Kandili (Diyanet takvimi; üç ayların başı). "Mesih" ve kutsal savaş anlatan bir video kandil gecesi yayına girmez (hassasiyet, durdurucu).
+  - Film (*Dune: Part Three*, Villeneuve) 18 Aralık'ta vizyonda; Türkiye tarihi doğrulanmadı. Video **filmden önce** çıkar: "filme girmeden önce kitabın sorusu". Niyet: "dune mesihi özet / anlatım" arayan, filmi bekleyen izleyici.
+  - **Karar noktası 6 Aralık akşamı:** K3 (üslup) geçmediyse Dune 9 Aralık'ta çıkmaz; 28 Aralık'a (filmden sonra) gider, Stanford 31 Aralık'a. Seri her durumda 13 Aralık'ta başlar. 6 Aralık'ta durumu merkeze yaz.
+  - Takvim çok sıkı: kanıtlanmış motor, tek üslup denemesi, Fable okumaları kısa tutulur ama atlanmaz (iki kapı).
 - **Konu kitap, film değil.** Frank Herbert'in *Dune Mesihi*'si (1969). Film bu kitabı uyarlıyor.
   - Video kitabı ve Herbert'in niyetini anlatır.
   - Film teslimden sonra çıkıyor: filmin içeriğine dair cümle yok. Yalnız önceden bilinen olgu ("üçüncü film bu kitabı uyarlıyor") kalabilir. Film kitaptan ayrılırsa yayın sonrası sabit yorumla karşılanır.
@@ -19,7 +19,7 @@ Kullanıcının önerisi (3 Aralık): gündemdeki *Dune* dalgası değerlendiril
   - **"paul atreides":** ilk 10 medyanı 1,2 M.
   - **"dune 3":** fragman niyeti.
   - Bu üç sorguda Warner tek kanal kirliliği var; ölçüyü yeniden al. Ölç: "dune mesihi özet", "paul atreides kötü mü", "dune 3 sonu", "frank herbert", "dune kitabı sırası".
-  - Film çıkınca otomatik tamamlama değişir. 18 Aralık akşamı bir kez daha ölç; yedek başlık hazır olsun, kullanıcı yüklemede seçer.
+  - Film çıkınca (18 Aralık) otomatik tamamlama değişir; o gün merkez bir kez daha ölçer, gerekirse başlık güncellenir (kapak testi sürmüyorsa).
 - **Kanalın bakışı burada güçlü:**
   - Herbert kurtarıcı kahramana karşı bir uyarı yazdığını söyler. Ona göre karizmatik lider yanındakiler için tehlikedir.
   - Kullanıcının son okuması (Kiklop, 3 Aralık; `OKUMA_SESI.md` eğilim 3 "yol arkadaşlığı"): kararı lider verir, bedeli yanındakiler öder. *Dune Mesihi* bunun en büyük ölçekli hâli.
@@ -40,7 +40,7 @@ Kullanıcının önerisi (3 Aralık): gündemdeki *Dune* dalgası değerlendiril
   - Göz adayları: Herbert; Stilgar (yol arkadaşı); ölenlerin sayısını bilen Paul; Chani.
   - Dikkat (eğilim 2 nüansı): "kahraman aslında kötü" ya da "canavar biziz" ters köşesi kullanıcıya klişe geliyor. Romantik trajedi de. Bedel olayla tam ağırlığıyla verilir, hüküm izleyicide kalır.
 - **Oynatma listesi:** Kitapların Sorduğu Sorular.
-- **Bitiş ekranı:** yayın günü büyük öğe kanalın uyan bir videosu; aday Frankenstein ("Modern Prometheus": yarattığı şeyin onu aşması). 28 Aralık'ta Stanford eklenebilir: sıradan insan gücün yanında. Anlatımın son cümlesi bunu sahnenin içinde verir; `süre − 20 ≤ "ekranda"`.
+- **Bitiş ekranı:** yayın günü büyük öğe kanalın uyan bir videosu; aday Frankenstein ("Modern Prometheus": yarattığı şeyin onu aşması). 13 Aralık'ta Sokrates (serinin ilk bölümü) eklenebilir: sıradan insan gücün yanında. Anlatımın son cümlesi bunu sahnenin içinde verir; `süre − 20 ≤ "ekranda"`.
 
 ## Hassasiyet ve hukuk (durdurucu)
 - **Telif:**
@@ -59,7 +59,7 @@ Kullanıcının önerisi (3 Aralık): gündemdeki *Dune* dalgası değerlendiril
 - **Simge taraması:** `kanal/HASSASIYET.md`. Çöl ve kalabalık sahnelerinde dikkat: toplu secde ya da namaz safı, sancak, hilal, hale.
 
 ## Üretim
-- **Kapılar:** K1 paketleme + iskelet (≈ 6 Aralık), K2 senaryo (≈ 9 Aralık), K3 üslup (≈ 11 Aralık), K4 teslim (≤ 17 Aralık). Takvim sıkı: mevcut motoru kullan, yeni motor yazma.
+- **Kapılar:** K1 paketleme + iskelet (4 Aralık), K2 senaryo + seslendirme onayı (5 Aralık), K3 üslup (6 Aralık, karar noktası), K4 teslim (≤ 7 Aralık akşamı). Yeni motor yazma.
   - Fable'ın iki okuması: K2'den önce senaryo, K4'ten önce izleyici. Düzen `YONETIM.md`.
   - Merkezin notları durdurucu ya da tavsiye diye etiketlenir; tavsiye kapıyı bekletmez.
   - Kullanıcı "devam" derse merkezi beklemeden geçilebilir.

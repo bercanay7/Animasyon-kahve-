@@ -3,9 +3,9 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** 13 Aralık 2026 pazar, 18:00. Seri üç günde bir yayımlanıyor: Sokrates 10 Aralık, Epiktetos 13 Aralık, Seneca 16 Aralık.
-- **Ölçüm:** 48. saat 15 Aralık 18:00, 7. gün 20 Aralık. Tahminler `tahminler.md`'de (EP1–EP3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
-- Sokrates'in 48. saat ölçümü (12 Aralık 18:00) bu video yayına girmeden alınır.
+- **Uzun video:** **16 Aralık 2026 çarşamba, 18:00** (3 Aralık son güncelleme: önce 13). Seri üç günde bir: Sokrates 13, Epiktetos 16, Seneca 19 Aralık.
+- **Ölçüm:** 48. saat 18 Aralık 18:00, 7. gün 23 Aralık. Tahminler `tahminler.md`'de (EP1–EP3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
+- Sokrates'in 48. saat ölçümü (15 Aralık 18:00) bu video yayına girmeden alınır.
 
 ## Dosyalar
 | Dosya | Ne için |
@@ -49,15 +49,15 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
        - İkinci öğe onun altına (x %50–72, y %58–80).
        - "Abone ol" düğmesi sağ alta.
        - Kandil ve kapı örtülmez. Seneca öğeye bakıyor.
-   - **Video öğesi:** Seneca videosu. Seneca 16 Aralık'ta yayına girene kadar ilk üç gün "Belirli video: Sokrates" kullanılır (serinin ilk bölümü). 16 Aralık'ta Seneca'ya çevrilir.
+   - **Video öğesi:** Seneca videosu. Seneca 19 Aralık'ta yayına girene kadar ilk üç gün "Belirli video: Sokrates" kullanılır (serinin ilk bölümü). 19 Aralık'ta Seneca'ya çevrilir.
    - **İkinci öğe:** "Filozofların bedeli" oynatma listesi. "Abone ol" düğmesi sağ alta konur.
 4. **Görünürlük:** Planla → 13.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
-- **Sabit yorum:** `youtube.md` → "Sabit yorum". 16 Aralık'tan sonra son cümleye Seneca videosunun adresi eklenir.
+- **Sabit yorum:** `youtube.md` → "Sabit yorum". 19 Aralık'tan sonra son cümleye Seneca videosunun adresi eklenir.
 - **Bağlantılar (şerit):**
   - Sokrates videosunun bitiş ekranına bu video eklenir. Sokrates'in sabit yorumuna I.12.23 cümlesi ve bu videonun adresi eklenir (merkezin işi).
-  - 16 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Seneca'ya bağlanır.
+  - 19 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Seneca'ya bağlanır.
 - **Yorumlarda beklenenler:**
   - **"Bacağını efendisi kırdı, herkes biliyor":** Video bunu yalanlamıyor. Bilinen ilk kaynağın Kelsos olduğunu, onun da efendinin adını vermediğini söylüyor; uzmanların ikiye bölündüğünü de anlatıyor. Cevap verilecekse künye verilir (Origenes, *Kelsos'a Karşı* VII.53), Kelsos'un eserinin konusu ve bağlamı tartışılmaz.
   - **Din üzerine tartışma:** Kelsos'un metnindeki karşılaştırma videoda anlatılmadı; cevapta da yapılmaz.
