@@ -85,9 +85,9 @@
   {
    "id": "B07",
    "bolum": "Okul",
-   "tts": "[calmly] Ama şimdi İskender öldü ve Atina'da Makedonlara karşı öfke kabarıyor.",
-   "alt": "Ama şimdi İskender öldü ve Atina'da Makedonlara karşı öfke kabarıyor.",
-   "kaynak": "DIOD XVIII.8–10 (kaynak n)."
+   "tts": "[calmly] Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.",
+   "alt": "Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.",
+   "kaynak": "DIOD XVIII.8–10 (Lamia Savaşı; kaynak n)."
   },
   {
    "id": "B08",
@@ -137,7 +137,7 @@
    "bolum": "Dost",
    "tts": "[calmly] Hermias da bir zamanlar Atina'da, Platon'un yanında felsefe dinlemişti. Bir anlatıya göre daha önce bir bankacının kölesiydi; efendisini öldürüp onun yerine geçmişti.",
    "alt": "Hermias da bir zamanlar Atina'da, Platon'un yanında felsefe dinlemişti. Bir anlatıya göre daha önce bir bankacının kölesiydi; efendisini öldürüp onun yerine geçmişti.",
-   "kaynak": "DL V.3 (Demetrios: \"δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα\"); V.11 Theokritos epigramı \"Εὐβούλου ἅμα δούλου\". Eubulos'un bankacılığı ve Hermias'ın Platon'u dinlemesi: Strabon XIII.1.57 (kaynak k'de doğrulanacak; doğrulanmazsa \"bankacının\" ve ilk cümle çıkar). Doruğa ekim (E11). Simge: efendinin ölümü gösterilmez."
+   "kaynak": "DL V.3 (Demetrios: \"δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα\"); V.11 Theokritos epigramı \"Εὐβούλου ἅμα δούλου\". Strabon XIII.1.57 \"τραπεζίτου τινὸς οἰκέτης\" (adsız bir bankacının kölesi) ve Atina'da Platon'u dinlemesi (kaynak q); efendiyi öldürme DL V.3. İki kaynağın birleşimi, \"bir anlatıya göre\" ile. Doruğa ekim (E11). Simge: efendinin ölümü gösterilmez."
   },
   {
    "id": "C04",
@@ -186,7 +186,7 @@
    "bolum": "Dost",
    "tts": "[calmly] Suçlayanlara göre bu bir yas şiiri değildi: bir ölümlüye, tanrılara söylenen türden bir ilahi yazmıştı.",
    "alt": "Suçlayanlara göre bu bir yas şiiri değildi: bir ölümlüye, tanrılara söylenen türden bir ilahi yazmıştı.",
-   "kaynak": "ATH XV 696a–697b (kaynak l; doğrulanmazsa cümle \"Atina bu dizeleri başka türlü okuyacaktı\" olur). Merak D2'nin cevabı. Yorum yok, bugünle karşılaştırma yok.",
+   "kaynak": "ATH XV 696a–697b (kaynak l: Demophilos'un suçlaması, her gün ortak sofrada Hermias'a paian söylemek; Athenaios şiirin skolion olduğunu savunur). Merak D2'nin cevabı. Yorum yok, bugünle karşılaştırma yok.",
    "isaret": "T cevap (D2)"
   },
   {

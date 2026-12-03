@@ -44,7 +44,7 @@ b('B', B, 'İnsanların nasıl yönetileceğini sorduğu kitap, Politika, bu yı
   'Modern tarihleme (Lykeion dönemi; K2\'de bir modern kaynakla, ör. Ross ya da Barnes giriş). Politika ilk perdede ekilir (tempo A bayrağı).')
 b('B', B, 'Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina\'daki felsefe okullarına maaşlı hocalar atayacak. Biri bu okul olacak.',
   'Seri dikişi, yılsız. DIO 72.31.3 ("her bilgi dalında", yıllık maaş); PHI VS II.2 (566) Peripatos\'u sayar.')
-b('B', B, 'Ama şimdi İskender öldü ve Atina\'da Makedonlara karşı öfke kabarıyor.', 'DIOD XVIII.8–10 (kaynak n).')
+b('B', B, 'Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.', 'DIOD XVIII.8–10 (Lamia Savaşı; kaynak n).')
 b('B', B, 'Aristoteles de Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.', 'DL V.1 (kaynak o).')
 b('B', B, 'Eleusis gizemlerinin başrahibi, onu tanrılara saygısızlıkla suçluyor.',
   'DL V.5 hierophant Eurymedon (ad verilmez; Favorinus\'un Demophilos\'u açıklamada).')
@@ -56,7 +56,7 @@ b('C', C, 'Aristoteles on yedi yaşında Atina\'ya gelmiş, Platon\'un okulunda 
 b('C', C, 'Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus\'un hükümdarı Hermias.',
   'DL V.3, V.9 (Platon\'un ölümünden sonra Hermias, 3 yıl). Tek mekân: Hermias\'ın sarayı.')
 b('C', C, 'Hermias da bir zamanlar Atina\'da, Platon\'un yanında felsefe dinlemişti. Bir anlatıya göre daha önce bir bankacının kölesiydi; efendisini öldürüp onun yerine geçmişti.',
-  'DL V.3 (Demetrios: "δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα"); V.11 Theokritos epigramı "Εὐβούλου ἅμα δούλου". Eubulos\'un bankacılığı ve Hermias\'ın Platon\'u dinlemesi: Strabon XIII.1.57 (kaynak k\'de doğrulanacak; doğrulanmazsa "bankacının" ve ilk cümle çıkar). Doruğa ekim (E11). Simge: efendinin ölümü gösterilmez.')
+  'DL V.3 (Demetrios: "δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα"); V.11 Theokritos epigramı "Εὐβούλου ἅμα δούλου". Strabon XIII.1.57 "τραπεζίτου τινὸς οἰκέτης" (adsız bir bankacının kölesi) ve Atina\'da Platon\'u dinlemesi (kaynak q); efendiyi öldürme DL V.3. İki kaynağın birleşimi, "bir anlatıya göre" ile. Doruğa ekim (E11). Simge: efendinin ölümü gösterilmez.')
 b('C', C, 'Aristoteles üç yıl onun yanında kaldı ve Hermias\'ın yakınlarından genç bir kadınla evlendi.',
   'DL V.3–4 (kızı ya da yeğeni; Aristippos\'un cariye anlatısı girmez). Pythias adı burada verilmez (kaynak j).')
 b('C', C, 'Sonra Hermias Perslerin eline düştü ve öldürüldü.',
@@ -70,7 +70,7 @@ b('C', C, 'Dizelerin sonunda Hermias, Erdem uğruna güneşin ışığını bır
   'DL V.8 (Herakles, Dioskurlar, Akhilleus, Aias ile; "ἀελίου χήρωσεν αὐγάς").')
 b('C', C, 'Delfi\'de Hermias\'ın heykeline de bir yazıt yazdı.', 'DL V.5–6 (ἐπίγραμμα ἐπὶ τοῦ ἐν Δελφοῖς ἀνδριάντος).')
 b('C', C, 'Suçlayanlara göre bu bir yas şiiri değildi: bir ölümlüye, tanrılara söylenen türden bir ilahi yazmıştı.',
-  'ATH XV 696a–697b (kaynak l; doğrulanmazsa cümle "Atina bu dizeleri başka türlü okuyacaktı" olur). Merak D2\'nin cevabı. Yorum yok, bugünle karşılaştırma yok.',
+  'ATH XV 696a–697b (kaynak l: Demophilos\'un suçlaması, her gün ortak sofrada Hermias\'a paian söylemek; Athenaios şiirin skolion olduğunu savunur). Merak D2\'nin cevabı. Yorum yok, bugünle karşılaştırma yok.',
   'T cevap (D2)')
 b('C', C, 'Hermias\'tan birkaç yıl sonra Makedon kralı onu sarayına çağırdı: oğlu İskender\'e hocalık etsin diye.',
   'DL V.9 (Philippos\'un sarayı, 109.2). İskender\'in tek sahnesi; Seneca–Neron aynası kurulmaz (merkez).')

@@ -72,3 +72,51 @@ Metinler bu klasörde, kaynak URL'si her dosyanın başında. DL = Diogenes Laer
 - Çeviri: "Platon'a katıldı ve on yedi yaşında yanına gelip yirmi yıl onunla kaldı … Platon ölünce (Theophilos arkonluğu, 108. Olimpiyat'ın 1. yılı) Hermias'ın yanına gitti ve üç yıl kaldı." Ardından Midilli (108.4), Philippos'un sarayı (109.2, İskender 15 yaşında), Atina'ya dönüş (111.2) ve Lykeion'da 13 yıl.
 - Pythias: Diogenes karısının adını anlatıda **vermez**: Demetrios'a göre Hermias'ın kızı ya da yeğeni (θυγατέρα ἢ ἀδελφιδῆν), Aristippos'a göre Hermias'ın cariyesi (παλλακίδος τοῦ Ἑρμίου), onunla evlendi (V.3–4). Pythias adı yalnız vasiyette (V.16) kemikleriyle geçer; vasiyetteki "kız" (ἡ παῖς) adı verilmeyen kızıdır. "Pythias = Hermias'ın kızı/yeğeni" eşleştirmesi Diogenes'te açıkça yazılı değil, çıkarımdır.
 - Hüküm: **doğru** (17 yaş, 20 yıl, Platon'un ölümünden sonra Hermias, 3 yıl); Pythias'ın kimliği: **kısmen** (Diogenes'te adla bağlanmıyor). Eumelos'un "30 yaşında geldi" sözünü Diogenes yanlış sayar (V.6).
+
+## İkinci tur (k–q), 3 Aralık 2026
+
+**k. Hermias'ın ölümü: "Perslerin eline düştü ve öldürüldü"**
+- Yer: Strabon XIII.1.57 (`strabon_XIII_1_57_grc.txt`); Diodoros XVI.52.5–7 (`diodoros_XVI_52_grc.txt`); DL V.6 (Delfi yazıtı).
+- Strabon: Μέμνων δ' ὁ Ῥόδιος … προσποιησάμενος φιλίαν καλεῖ πρὸς ἑαυτὸν … συλλαβὼν δ' ἀνέπεμψεν ὡς τὸν βασιλέα, κἀκεῖ κρεμασθεὶς ἀπώλετο. Çeviri: "Perslerin komutanı Rodoslu Memnon dostluk numarası yapıp onu konukluk ve sözde iş için yanına çağırdı, yakalayıp krala gönderdi; orada asılarak (κρεμασθείς: asılarak ya da çarmıha gerilerek) öldü."
+- Diodoros: hileyi yapan **Mentor** (Memnon'un kardeşi): kralla barıştırma sözüyle görüşmeye çağırıp yakaladı, Hermias'ın mührüyle sahte mektuplar yazıp kalelerini teslim aldı. Diodoros Hermias'ın krala gönderildiğini ya da öldürüldüğünü **söylemiyor**. DL V.6'daki yazıt: Pers kralı onu "açıkça mızrakla değil, güvendiği bir adamın hilesiyle" öldürdü.
+- Hüküm: **doğru** (hile ile yakalandı, Pers kralının emriyle öldü). Hileyi yapanın adı kaynakta ikiye ayrılıyor (Strabon Memnon, Diodoros Mentor); ölüm biçimi yalnız Strabon'da (asılma).
+
+**l. Athenaios XV 696a–697b: suçlamanın içeriği**
+- Yer: Athenaios XV.51–52 Kaibel = 696a–697b (`athenaios_XV_696a-697b_grc.txt`).
+- Yunanca: … οὐ παιάν ἐστιν, ὡς ὁ τὴν τῆς ἀσεβείας κατὰ τοῦ φιλοσόφου γραφὴν ἀπενεγκάμενος Δημόφιλος … παρασκευασθεὶς ὑπ' Εὐρυμέδοντος, ὡς ἀσεβοῦντος καὶ ᾄδοντος ἐν τοῖς συσσιτίοις ὁσημέραι εἰς τὸν Ἑρμείαν παιᾶνα.
+- Çeviri: "[Aristoteles'in Hermias için yazdığı şiir] bir paian değildir; oysa filozofa karşı dinsizlik davası açan Demophilos, Eurymedon'un kışkırtmasıyla, onun dinsizlik ettiğini ve ortak yemeklerde her gün Hermias'a paian söylediğini ileri sürmüştü." Paian tanrılara söylenen ilahidir; suçlama, ölümlü bir insanı tanrı gibi övmek.
+- Athenaios'un cevabı: şiir paian değil skolion'dur (sofra şarkısı); paian nidası yok; şiir Hermias'ın öldüğünü açıkça söylüyor. Aristoteles'in kendi *Savunma*sından (sahte olabilir diye: εἰ μὴ κατέψευσται ὁ λόγος): "Hermias'a ölümsüz gibi kurban sunmak isteseydim ona ölümlü gibi mezar yapmazdım."
+- Not: Athenaios'ta davayı açan Demophilos, arkasındaki Eurymedon (DL'de tersine, asıl Eurymedon). Hüküm: **doğru** (suç: insana paian söylemek, her gün, ortak yemeklerde).
+
+**m. DL V.2: Peripatos adının kökeni ve Lykeion**
+- Yer: DL V.2.
+- Yunanca: ἑλέσθαι περίπατον τὸν ἐν Λυκείῳ καὶ μέχρι μὲν ἀλείμματος ἀνακάμπτοντα τοῖς μαθηταῖς συμφιλοσοφεῖν· ὅθεν περιπατητικὸν προσαγορευθῆναι. οἱ δ', ὅτι ἐκ νόσου περιπατοῦντι Ἀλεξάνδρῳ συμπαρὼν διελέγετο ἄττα.
+- Çeviri: "Lykeion'daki yürüyüş yolunu (peripatos) seçti, yağlanma saatine kadar bir aşağı bir yukarı yürüyerek öğrencileriyle felsefe yaptı; 'peripatetik' adı buradan. Bazılarına göre ise hastalıktan sonra yürüyüş yapan İskender'in yanında yürüyüp onunla konuştuğu için."
+- Bağlam: Hermippos'a göre Aristoteles elçilikteyken Akademi'nin başına Ksenokrates geçti; dönünce okulu başkasının elinde görüp Lykeion'u seçti.
+- Hüküm: **doğru** (DL iki açıklama veriyor; "yürüyerek ders" ana açıklama). "μέχρι ἀλείμματος" Bywater'ca bozuk sayılmış (Hicks dipnotu).
+
+**n. İskender'in ölümünden sonra Atina: "İskender ölünce Atina Makedonlara karşı ayaklandı"**
+- Yer: Diodoros XVIII.8.1, 9.1–4, 10.1–2 (`diodoros_XVIII_8-10_grc.txt`).
+- Yunanca: Ἀθηναῖοι δὲ πρὸς Ἀντίπατρον πόλεμον ἐξήνεγκαν τὸν ὀνομασθέντα Λαμιακόν (8.1); τελευτήσαντος Ἀλεξάνδρου … ἐτόλμησαν ἀντιλαβέσθαι τῆς ἐλευθερίας καὶ τῆς κοινῆς τῶν Ἑλλήνων ἡγεμονίας (9.1).
+- Çeviri: "Atinalılar Antipatros'a karşı Lamia Savaşı denen savaşı açtılar." / "İskender ölünce … özgürlüklerine ve Yunanların ortak önderliğine el atmaya cesaret ettiler." Ölüm kesinleşince halk açıkça savaşa döndü, Leosthenes'e para ve silah gönderdi (9.4); "Yunanların ortak özgürlüğü" kararı çıktı (10.2).
+- Ayrıntı: hazırlık ölüm kesinleşmeden başlamıştı (Leosthenes'in paralı askerleri gizlice toplaması, 9.2–4); toprak sahipleri barıştan yanaydı (10.1).
+- Hüküm: **doğru**, daha kesin söyleyiş: "Atina Makedon naibi Antipatros'a savaş açtı." (Not: 18.8.3'te İskender'in sürgünler mektubunu Olimpia'ya getiren "Stageiralı Nikanor" geçiyor; vasiyetteki Nikanor'la aynı kişi olup olmadığı kaynakta söylenmiyor.)
+
+**o. DL V.1: babası Nikomakhos, Amyntas'ın hekimi; doğum yeri Stageira**
+- Yer: DL V.1, V.4, V.14.
+- Yunanca: Ἀριστοτέλης Νικομάχου καὶ Φαιστίδος Σταγειρίτης … συνεβίω Ἀμύντᾳ τῷ Μακεδόνων βασιλεῖ ἰατροῦ καὶ φίλου χρείᾳ.
+- Çeviri: "Stageiralı Aristoteles, Nikomakhos ile Phaistis'in oğlu … [Nikomakhos] Makedon kralı Amyntas'ın yanında hekim ve dost olarak yaşadı." (Hermippos'a göre soyu Asklepios'un oğlu Makhaon'a dayanır.)
+- Stageira: DL "Σταγειρίτης" (Stageiralı) diyor. V.4: Philippos'un yıktığı yurdunu yeniden kurdurdu (τὴν πατρίδα κατασκαφεῖσαν); V.14 vasiyet: Stageira'daki "baba evi" (τὴν πατρῴαν οἰκίαν).
+- Hüküm: **doğru.**
+
+**p. Diogenes Laertios ve Aelianus ne zaman yaşadı**
+- Diogenes: kaynakta kendi tarihi **yok**. Andığı en geç adlar Sextus Empiricus'un öğrencisi Saturninus (DL IX.116: Σέξτου δὲ διήκουσε Σατορνῖνος ὁ Κυθηνᾶς, "Sextus'u Kythenaslı Saturninus dinledi"). Buna dayanan **modern tahmin: MS 3. yüzyıl** (çoğunlukla ilk yarısı).
+- Aelianus: Philostratos VS II.31 (`philostratos_VS_II_31_grc.txt`): Romalıydı ama Attika Yunancası yazdı; Pausanias'ın öğrencisi, Herodes Atticus'un hayranı; "yeni devrilen tirana" (Elagabalus olduğu düşünülür) karşı yazdı; altmışı aşkın yaşadı, evlenmedi. Yıl yok. **Modern tahmin: yak. MS 170–235.**
+- Hüküm: **kaynakta kesin değil; ikisi de modern tahmin** olarak verilmeli: "Diogenes Laertios (MS 3. yy)", "Aelianus (MS 2.–3. yy)".
+
+**q. Strabon XIII.1.57: Hermias bankacı Eubulos'un kölesi mi, Atina'da Platon'u dinledi mi**
+- Yer: Strabon XIII.1.57.
+- Yunanca: ἦν δὲ Ἑρμείας εὐνοῦχος, τραπεζίτου τινὸς οἰκέτης· γενόμενος δ' Ἀθήνησιν ἠκροάσατο καὶ Πλάτωνος καὶ Ἀριστοτέλους.
+- Çeviri: "Hermias bir hadımdı, bir bankacının kölesiydi; Atina'ya gidip hem Platon'u hem Aristoteles'i dinledi." Sonra efendisiyle birlikte Atarneus ve Assos'ta tiran oldu, onun yerine geçti, Aristoteles'i ve Ksenokrates'i yanına çağırdı, Aristoteles'i "kardeşinin kızıyla" (θυγατέρα ἀδελφοῦ) evlendirdi.
+- Ad: Strabon bankacının adını **vermiyor** ("bir bankacı"). "Eubulos" adı DL'de: V.3 (Demetrios: δοῦλον Εὐβούλου) ve V.11 (Theokritos'un epigramı); DL Eubulos'un bankacı olduğunu söylemiyor. "Bankacı Eubulos" iki kaynağın birleştirilmesidir.
+- Hüküm: **kısmen** (köle ve Platon'u dinleme Strabon'da doğru; "Eubulos" adı Strabon'da yok, DL'den). Ek: Strabon karısını adsız olarak Hermias'ın yeğeni (kardeşinin kızı) diye anıyor; bunun Pythias olduğu çıkarımdır.
