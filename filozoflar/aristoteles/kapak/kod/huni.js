@@ -35,29 +35,34 @@ const ADAYLAR = require('./adaylar.js');
       const img = mk(), g = img.getContext('2d');
       const z = a.z, [cx, cy] = a.c, [px, py] = a.p;
       const dx = px - cx * z, dy = py - cy * z, dw = 1920 * z, dh = 1080 * z;
-      // kenar uzatma: açıkta kalan şeritler karenin kenar pikseliyle
       g.imageSmoothingQuality = 'high';
-      const E = 2; // kaynak piksel (1920 ölçeği) kalınlığında kenar şeridi
-      if (dx > 0) g.drawImage(src, 0, 0, E * K, src.height, 0, dy, dx + 1, dh);
-      if (dx + dw < 1920) g.drawImage(src, src.width - E * K, 0, E * K, src.height, dx + dw - 1, dy, 1920 - dx - dw + 1, dh);
-      if (dy > 0) g.drawImage(src, 0, 0, src.width, E * K, Math.min(dx, 0) - 1, 0, Math.max(dw, 1920) + 2, dy + 1);
-      if (dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, src.width, E * K, Math.min(dx, 0) - 1, dy + dh - 1, Math.max(dw, 1920) + 2, 1080 - dy - dh + 1);
-      // köşeler (ikisi birden açıksa): köşe pikseli
-      g.drawImage(src, dx, dy, dw, dh);
-      if (dx > 0 && dy > 0) g.drawImage(src, 0, 0, E * K, E * K, 0, 0, dx + 1, dy + 1);
-      if (dx > 0 && dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, E * K, E * K, 0, dy + dh - 1, dx + 1, 1080 - dy - dh + 1);
-      // 2) yazı perdesi (isteğe bağlı): zemin renginde, soldan sağa sönen
-      if (a.scrim) {
-        const { renk, x0, x1, y0, y1, alfa } = a.scrim;
-        const gr = g.createLinearGradient(x0, 0, x1, 0);
-        gr.addColorStop(0, `rgba(${renk},${alfa})`); gr.addColorStop(0.55, `rgba(${renk},${alfa})`); gr.addColorStop(1, `rgba(${renk},0)`);
-        g.save(); g.fillStyle = gr;
-        // dikeyde de yumuşak: üst/alt 60 px geçiş
-        const gv = g.createLinearGradient(0, y0, 0, y1);
-        g.fillRect(0, y0, x1, y1 - y0); g.restore();
-        if (a.scrim.alt) { // alt kenar yumuşatması: perdenin altını karenin kendisiyle yeniden harmanla
-          const h = 80, band = document.createElement('canvas'); band.width = 1920; band.height = h;
-        }
+      if (a.dolgu) {
+        // düz dolgu + karenin yalnız seçilen bölgeleri (kaynak 1920 ölçeğinde [x0,y0,x1,y1])
+        g.fillStyle = a.dolgu; g.fillRect(0, 0, 1920, 1080);
+        for (const [x0, y0, x1, y1] of a.kirp) g.drawImage(src, x0 * K, y0 * K, (x1 - x0) * K, (y1 - y0) * K, dx + x0 * z, dy + y0 * z, (x1 - x0) * z, (y1 - y0) * z);
+      } else {
+        // kenar uzatma: açıkta kalan şeritler karenin kenar pikseliyle
+        const E = 2;
+        if (dx > 0) g.drawImage(src, 0, 0, E * K, src.height, 0, dy, dx + 1, dh);
+        if (dx + dw < 1920) g.drawImage(src, src.width - E * K, 0, E * K, src.height, dx + dw - 1, dy, 1920 - dx - dw + 1, dh);
+        if (dy > 0) g.drawImage(src, 0, 0, src.width, E * K, Math.min(dx, 0) - 1, 0, Math.max(dw, 1920) + 2, dy + 1);
+        if (dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, src.width, E * K, Math.min(dx, 0) - 1, dy + dh - 1, Math.max(dw, 1920) + 2, 1080 - dy - dh + 1);
+        if (dx > 0 && dy > 0) g.drawImage(src, 0, 0, E * K, E * K, 0, 0, dx + 1, dy + 1);
+        if (dx > 0 && dy + dh < 1080) g.drawImage(src, 0, src.height - E * K, E * K, E * K, 0, dy + dh - 1, dx + 1, 1080 - dy - dh + 1);
+        g.drawImage(src, dx, dy, dw, dh);
+      }
+      // 2) yazı perdesi (isteğe bağlı): karenin zemin renginde, soldan sağa ve yukarıdan aşağı sönen
+      if (a.perde) {
+        const { renk, x1, y1, alfa } = a.perde;
+        const pc = mk(), pg = pc.getContext('2d');
+        const gr = pg.createLinearGradient(0, 0, x1, 0);
+        gr.addColorStop(0, `rgba(${renk},${alfa})`); gr.addColorStop(0.6, `rgba(${renk},${alfa})`); gr.addColorStop(1, `rgba(${renk},0)`);
+        pg.fillStyle = gr; pg.fillRect(0, 0, x1, y1);
+        pg.globalCompositeOperation = 'destination-in';
+        const gv = pg.createLinearGradient(0, 0, 0, y1);
+        gv.addColorStop(0, 'rgba(0,0,0,1)'); gv.addColorStop(0.7, 'rgba(0,0,0,1)'); gv.addColorStop(1, 'rgba(0,0,0,0)');
+        pg.fillStyle = gv; pg.fillRect(0, 0, x1, y1);
+        g.drawImage(pc, 0, 0);
       }
       const yazisiz = img.toDataURL('image/png').split(',')[1];
       // 3) yazı
