@@ -5,7 +5,7 @@
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 
 ## Karar verilmiş olanlar (seri seçilince)
-- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın tarihi merkezin; ilk bölüm en erken 5 Ocak 2027 salı 18:00.
+- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın tarihi merkezin; öneri 4 Ocak 2027 pazartesi 18:00 (kullanıcının onayını bekliyor), seri üç günde bir; bu bölüm yayına girdiğinde 2. bölüm teslim edilmiş olur.
 - **Bedel anı (kaynakta):**
   - Odysseus on iki adamla mağaraya girer. Tayfa peynirleri ve kuzuları alıp kaçmak ister, Odysseus devi görmek ve konukluk armağanı almak ister (*Od.* 9.224–230).
   - Polyphemos altı adamı yer: ikisi akşam, ikisi sabah, ikisi ertesi akşam.
@@ -24,6 +24,8 @@
 - **Üslup:** seri motoru (vazo, açık zemin, kırmızı figür; `YONETIM_FARKLARI.md` §2). Tanınan dönem nesnesi: Eleusis amforası (MÖ ~670), Polyphemos'un kör edilmesi; kamu malı fotoğraf, lisans kontrolü. Mekân tek: mağara. Gemi yalnız kapanışta.
 
 ## Hassasiyet (baştan)
+- **Durdurucu (merkez, 3 Aralık):** 2026 *The Odyssey* filmi ve *EPIC: The Musical* telifli. Karakter tasarımı, kostüm ya da görsel dünya taklidi yok, müzikleri yok. Kapakta ya da başlıkta filme gönderme yapılacaksa yalnız adla yapılır. Bütün figürler vazo geleneğinden gelir.
+- **Durdurucu, seri boyunca (5. bölüm):** talip katliamı ve asılan hizmetçiler dram ölçüsüyle verilir: yumuşatılmaz, gerçekçi yakın plan yok (siluet, gölge, vazo dili). İp ve direk birleşimi simge taramasında tam boy karede bakılır.
 - **Yamyamlık ve gözün oyulması:** kaynak anlatıyor, yumuşatılmaz (dram ölçüsü). Görüntüde siluet ve gölge; yakın plan kan ya da yara yok. Kazık + göz yakın planı simge taramasına (darbe yönü, haç).
 - **Tanrılar:** Poseidon mitin içinde, Prometheus'taki Zeus gibi; dinî karşılaştırma yok. Duayı tanrı figürüyle değil denizle göster.
 - **Tepegöz:** Dede Korkut ile karşılaştırma milliyetçi ya da "kim kimden aldı" tartışmasına kayabilir. Ya hiç girmez ya tek cümle olgu olarak girer ("aynı masal tipi Dede Korkut'ta Tepegöz'dür").

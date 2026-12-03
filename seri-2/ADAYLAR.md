@@ -41,8 +41,8 @@ Odysseus kahraman değil, hayatta kalan biri: yalan söyler, saklar, kaçar, dö
 **Hassasiyet:**
 - Tanrılar mitin içinde, Prometheus'taki gibi edebî bağlamda. Dinî karşılaştırma yok.
 - Kiklop'un yamyamlığı ve gözün oyulması: siluet ve gölge; dram ölçüsü yumuşatma istemez, yakın plan istemez.
-- **İthaka'da talip katliamı ve on iki hizmetçinin asılması (22.465–473):** kaynağın sert anı yumuşatılmaz kuralı ile darağacı simgesi çatışır. Öneri: anlatımda bir cümle, görüntüde ip yok (boş avlu, gölge). K1'de merkez karar verir.
-- Telif: Nolan filminin karesi, müziği, karakter tasarımı yok. *EPIC: The Musical* yok. "The Odyssey" filmine anlatımda en çok bir cümlelik değinme, görüntüsüz.
+- **İthaka'da talip katliamı ve on iki hizmetçinin asılması (22.465–473):** merkezin kararı (3 Aralık): dram ölçüsüyle verilir, yumuşatılmaz, gerçekçi yakın plan yok. Darağacı simgesi riski: ip ve direk tam boy karede taranır; siluet ve gölge.
+- Telif (merkez, durdurucu): 2026 filmi ve *EPIC: The Musical*: karakter tasarımı, kostüm, görsel dünya taklidi ve müzik yok. Kapakta ya da başlıkta gönderme yalnız adla.
 - Penelope ve Kalypso bölümlerinde romantizm riski (eğilim 2): aşk değil seçim anlatılır. Kalypso'nun ölümsüzlük teklifi (5.203–224) bölüm 5'in içine tek sahne olarak girer.
 
 **Risk:** filmin dalgası Ocak'ta sönebilir. Yine de "odysseus kimdir" filmden önce de güçlü bir kapıydı: ilk 10'un en çok izleneni 599 B, eski videolar. Bir de seri boyunca aynı adın beş kez başlıkta durması "tekrar" okunabilir. Bu yüzden başlıklar Odysseus'u değil durağı öne koyar (Kiklop, Sirenler, Akhilleus, Penelope).
@@ -83,10 +83,49 @@ Aleyhine:
 - **13 Aralık, şerit hükmü (Ş1–Ş2):** seri içi bitiş ekranı ve öneri bağı çalışıyorsa tek destanın sıkı ipi (A) en çok bundan yararlanır.
 - **15 ve 18 Aralık, Epiktetos ve Seneca 48. saat:** ritim kararı (aşağıda) ve küçük kapılı bölümün (Epiktetos 13 B) seride ne aldığı. A'nın zayıf kapılı bölümü (Helios'un sığırları) bu ölçüyle tartılır.
 
-## Ritim önerisi: dört günde bir (ilk bölüm en erken 5 Ocak 2027 salı; kesin tarih merkezin)
-Örnek: 5, 9, 13, 17, 21 Ocak, 18:00.
-- **İlk serinin bedeli:** üç günlük aralık K4'leri ikişer gün öne çekti, Aristoteles geç başladı. Epiktetos'ta süre sıkışırsa ilk kesilecek iş Fable'ın son okuması olarak yazılmıştı. Kalite kapısı takvim yüzünden daraldı.
-- **Kredi:** bir bölüm 10–21 B kredi (Aristoteles 10.288, Sokrates 21.132). Beş bölüm 12 günde ~75 B ediyor; dört günlük aralık bunu 16 güne yayar. Kalan kredi bağlayıcıdan okunamıyor (izin hatası), kota sürprizine karşı pay gerekiyor.
-- **Kanalın düzeni:** seri dışında da dört gün geçerli; seri bitince geçiş dikişsiz olur.
-- **Sınama:** üç günlük aralığın yararı (her bölüm ek bir deneme hakkı) gerçekse Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin en az %80'i olur ve Sokrates'in günlük gösterimi Epiktetos çıkınca düşmez. İkisi de tutarsa üç gün önerilir (5, 8, 11, 14, 17 Ocak).
-- Ritim ne olursa olsun: **ilk bölüm yayına girdiğinde ikincisi teslime hazır olur** (bir bölüm önde). Takvim sıkışınca kalite kapısı değil tarih kayar.
+## Kanalın kendi verisi (iç veri; 16 Aralık'ta doldurulur, seçimde ağır basar)
+Brif güncellemesi (3 Aralık): dış talep ile Studio verisi çelişirse ikisi de yazılır, iç veri ağır basar.
+
+**Bugün eldeki iç veri** (`analiz/2026-11-17-kanal-ortalamasi.md`, ömür boyu gösterim):
+- **Mit + vazo:** Sisifos 230 B (TO %2,6, kanalın tek geniş dalgası), Prometheus 53 B (gösterim başına 0,40 dk, kanalın en iyisi), Orfeus 24 B, İkaros 9,6 B (TO %0,8, zayıf kanca). Narkissos 48 saatte 2,4 B, TO %2,8.
+- **Tarih:** Abdülhamid 27 B.
+- **Kitap:** Milton 5,8 B, Kafka 2,4 B. Dorian 48 saatte 3,9 B ama TO %1,5 ve gösterim başına 0,04 dk.
+
+Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus); kitap videoları dar kalıyor. **İç veri A'yı (mit, vazo) destekliyor, B'yi (kitap okuyucusu Zweig) zayıflatıyor.** Dış talep de aynı yönde, çelişki yok. Ama Sisifos'un dalgası tek olaydı. Son dört mit ve kitap videosu aynı 2–4 B havuzunda kaldı: konu türünden çok havuzun kendisi sorun olabilir.
+
+**16 Aralık'ta tabloya girecekler:**
+| Veri | Gün | A'yı güçlendirir | A'yı zayıflatır |
+|---|---|---|---|
+| Sokrates 48. saat (gösterim, TO, 0:30, TV payı) | 12 Ara | gösterim ≥ 4 B ya da TO ≥ %2 (antik dünya + vazo yeniden havuz açıyor) | 2–3 B ve TO ≤ %1,8 (tür değil havuz sorunu: seçim dış talebe ve okumaya kalır) |
+| Şerit hükmü Ş1–Ş2 | 13 Ara | önerilenlerde kendi videomuz, bitiş ekranı ≥ %0,5 (sıkı ipli tek destan bundan en çok yararlanır) | şerit işlemiyor: seri ipinin gösterime katkısı yok, karar bölüm bölüm kapıya kalır |
+| Epiktetos 48. saat | 15 Ara | küçük kapılı bölüm (13 B) seride Sokrates'in ≥ %80'i | küçük kapı seride de küçük kalıyor: Helios bölümünün kapısı yeniden düşünülür |
+| Seneca 48. saat | 18 Ara | (seçimden sonra; ritmi sınar) | |
+| Abone kazancı ve trafik kaynakları | her ölçümde | göz atma payı yükseliyor | yalnız aboneler izliyor (Medici, Milton örüntüsü) |
+
+## Ritim: üç günde bir (merkezin kararı, kullanıcının önerisi, 3 Aralık)
+İlk bölüm önerisi **4 Ocak 2027 pazartesi 18:00** (kullanıcının onayını bekliyor): **4, 7, 10, 13, 16 Ocak.**
+
+**Düzenin temeli: bir bölüm önde.** Bölüm N yayına girdiğinde bölüm N+1 teslim edilmiş olur. İlk serideki K4 sıkışmasının ilacı ritim değil bu tampon.
+
+**Kapı takvimi** (seçim 16 Aralık; üç kapı, `YONETIM_FARKLARI.md`):
+| | K0 seri | K1 paketleme | K2 senaryo + Fable + seslendirme | K3 teslim | Yayın |
+|---|---|---|---|---|---|
+| Seri motoru + beş okuma | 17–22 Ara | | | | |
+| 1 Kiklop | | 20 Ara | 23 Ara | 29 Ara | 4 Oca |
+| 2 Sirenler | | 22 Ara | 26 Ara | 1 Oca | 7 Oca |
+| 3 Helios | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
+| 4 Akhilleus | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
+| 5 İthaka | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
+
+Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in teslimi (20 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem:** motor sohbeti seçimden önce, 13 Aralık şerit hükmünden sonra yalnız deniz ilkelleriyle başlayabilir. Bu iş seri seçilmese de mit videolarına kalır.
+
+**Kredi** (~150 B/ay):
+- **Seri toplamı ~75 B:** bölüm başına ~15 B; Sokrates 21 B'nin üst sınırıyla 5 × 21 = 105 B.
+- **Seslendirme günleri:** 23 Aralık – 5 Ocak; Aralık'ta 2–3 bölüm (~30–45 B), Ocak'ta 2–3 bölüm.
+- **Aralık'ın yükü:** Aralık'ta filozof serisi ~75 B harcadı (Sokrates 21 + Epiktetos 15 + Seneca 15 + Marcus 14 + Aristoteles 10). Kota takvim ayıyla yenileniyorsa Aralık'ta ~75 B kalıyor ve Odysseia'nın Aralık payı sığıyor.
+- **Ocak:** seri dışında üç günde bir sürerse ayda ~10 video, ~150 B. Odysseia'nın Ocak payı (~30–45 B) ile seri sonrası 19, 22, 25, 28, 31 Ocak videoları (~75 B) toplam ~105–120 B; sığıyor. Tampon videolar (Stanford, Lale, Çernobil) seslendirilmiş, ek kredi istemiyor.
+- **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 23 Aralık – 5 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
+  - Kullanıcıdan kalan krediyi ve yenilenme gününü seçimden önce bir kez öğrenmek.
+  - Gerekirse çekim ölçümle seçilir (Marcus `secim.json`): hızı ölçü içinde olan bölümde ikinci çekim alınmaz. Bu bölüm başına ~%40 tasarruf eder; tekrar değil, çekim sayısının azalması.
+
+**Yeniden konuşma eşiği** (dört gün varsayılan değil): Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin %80'inin altındaysa ya da Sokrates'in günlük gösterimi Epiktetos çıkınca düşüyorsa, ritim kullanıcıyla yeniden konuşulur. Üç günlük aralıkta bölümler birbirinin denemesini yiyor olabilir.
