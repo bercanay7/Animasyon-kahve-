@@ -1808,11 +1808,9 @@ def efektler():
     kapi(W('D05', 'ayrılıyor') - .2, 'kapa', vel=.16)                                                     # P033 kapıdan çıkış
     deniz(W('D05', 'halkise') - .6, W('D07', 'ikinci') + 1.0, vel=.08, att=1.2, rel=2.5)                 # tekne kıyıdan ayrılır
     kurekler(W('D05', 'halkise'), W('D07', 'ikinci') - .4, period=1.7, vel=.08)
-    deniz(S('E01') - 1.0, W('E02', 'derleyici') + 1.0, vel=.045, att=2.0, rel=2.5)                       # P036 Khalkis kıyısı
+    deniz(S('E01') - 1.0, S('E03') + 1.0, vel=.045, att=2.0, rel=2.5)                                    # P036 Khalkis kıyısı
     stylus(W('E01', 'yazdırıyor'), W('E01', 'yazdırıyor') + 1.4, vel=.04)
-    kandil(W('E02', 'beş') - .3, Se('E02') + .8, vel=.035)                                               # P037 derleyici, kandil
-    page(W('E02', 'rastladığını'), vel=.06)
-    quill(W('E02', 'geçirir'), We('E02', 'geçirir') + 1.2, vel=.04)
+    kandil(Se('E01') - .5, S('E03') + 2.5, vel=.035)                                                     # oda: kandil (E02 çıktı; E01 sonu-E03 başı)
     stylus(W('E04', 'gerekçesi'), W('E04', 'davrandı') - .2, vel=.035)                                   # P039 kâtibin tableti
     adim(W('E05', 'hemen'), vel=.06, pan=.2)                                                              # P040 biri öne adım atar
     page(W('E06', 'satılmasın') - .1, vel=.06)                                                           # P041 rulo açılır
