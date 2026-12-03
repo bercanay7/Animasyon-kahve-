@@ -1,0 +1,38 @@
+[
+ {
+  "n": 1,
+  "dur": 3.0,
+  "ust": "FİLOZOFLARIN BEDELİ · 1 / 5",
+  "ad": "SOKRATES",
+  "soru": "Düşüncen sana neye mal olur?",
+  "seffaf": true
+ },
+ {
+  "n": 2,
+  "dur": 3.5,
+  "ust": "2 / 5",
+  "ad": "EPİKTETOS",
+  "soru": "Bacağını efendisi mi kırdı?"
+ },
+ {
+  "n": 3,
+  "dur": 3.5,
+  "ust": "3 / 5",
+  "ad": "SENECA",
+  "soru": "Neron'u neden bırakamadı?"
+ },
+ {
+  "n": 4,
+  "dur": 3.5,
+  "ust": "4 / 5",
+  "ad": "MARCUS AURELIUS",
+  "soru": "Kimseye açmadığı defterde ne vardı?"
+ },
+ {
+  "n": 5,
+  "dur": 3.5,
+  "ust": "5 / 5",
+  "ad": "ARİSTOTELES",
+  "soru": "Sokrates kalmıştı. O neden kaçtı?"
+ }
+]
