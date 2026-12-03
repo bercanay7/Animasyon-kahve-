@@ -1,0 +1,7 @@
+# Suda, ε 2424 (Adler), 10. yüzyıl Bizans sözlüğü. Yunanca özgün (kamu malı), Suda On Line betacode'undan; çeviri bizim.
+# Kaynak: cs.uky.edu/~raphael/sol/sol-entries/epsilon/2424 (indirme 2 Aralık 2026). SOL çevirisi depoya alınmadı (lisansı ayrı).
+001  *)epi/kthtos, *(ierapo/lews th=s *frugi/as, filo/sofos, dou=los *)epafrodi/tou, tw=n swmatofula/kwn tou= basile/ws *ne/rwnos.
+002  phrwqei\s de\ to\ ske/los u(po\ r(eu/matos e)n *nikopo/lei th=s ne/as *)hpei/rou w)/|khse, kai\ diatei/nas me/xri *ma/rkou *)antwni/nou: e)/graye polla/.
+003  [Bizim çevirimiz] Epiktetos: Frigya'daki Hierapolis'ten, filozof; imparator Nero'nun muhafızlarından Epaphroditos'un kölesi.
+004  Romatizma (akıntı, rheuma) yüzünden bacağından sakat kalınca Yeni Epir'deki Nikopolis'te yaşadı; Marcus Antoninus'a dek ömrü uzadı. Çok şey yazdı.
+005  [Not] "Çok şey yazdı" yanlış: Epiktetos yazmadı (Arrianos'un önsözü). "Marcus'a dek" de tartışmalı. Suda geç ve karışık bir kaynak; anlatımda öyle anılır.

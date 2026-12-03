@@ -1,0 +1,27 @@
+# "Köle Epiktetos'tum" epigramı: iki tanık.
+# 1) Macrobius, Saturnalia I.11.44–45 (MS 5. yüzyıl başı). Latince ve Yunanca metin LacusCurtius, penelope.uchicago.edu/Thayer/L/Roman/Texts/Macrobius/Saturnalia/1*.html (site: kamu malı). Türkçe bizim.
+# 2) Palatina Antolojisi (Anthologia Palatina) VII.676, "Anonim". Çeviri: W. R. Paton, The Greek Anthology II, Loeb 1917 (kamu malı), archive.org/details/greekanthologyii0002pato (OCR düzeltildi). İndirme 2 Aralık 2026.
+
+## Macrobius, Saturnalia I.11.44–45 (Latince + Yunanca epigram)
+006  44 De Epicteto autem philosopho nobili, quod is quoque servus fuit, recentior est memoria quam ut
+007  possit inter oblitterata nesciri. 45 Cuius etiam de se scripti duo versus feruntur, ex quibus aliud
+008  latenter intellegas, non omni modo dis exosos esse qui in hac vita cum aerumnarum varietate
+009  luctantur, sed esse archanas causas ad quas paucorum potuit pervenire curiositas:
+010  Δοῦλος Ἐπίκτητος γενόμην, καὶ σῶμ' ἀνάπηρος, / Καὶ πενίην Ἶρος, καὶ φίλος ἀθανάτοις.
+011  [Bizim çevirimiz] Ünlü filozof Epiktetos'un da köle olduğu ise unutulmuşlar arasında bilinmeyecek
+012  kadar yakın bir hatıradır. Onun kendisi hakkında yazdığı söylenen (feruntur) iki dize de vardır;
+013  bunlardan, bu hayatta türlü sıkıntılarla boğuşanların tanrılarca büsbütün sevilmediği değil, ancak
+014  pek az kişinin merakının erişebildiği gizli sebepler olduğu üstü kapalı anlaşılır: "Köle
+015  Epiktetos'tum, bedenim sakattı (ἀνάπηρος), yoksullukta İros'tum (Odysseia'daki dilenci); ve
+016  ölümsüzlerin dostuydum."
+
+## Palatina Antolojisi VII.676 (Paton 1917, İngilizce)
+019  676. ANONYMOUS. I, Epictetus, was a slave, and not sound in all my limbs, and poor as Irus, and
+020  beloved by the gods.
+021  [Paton dipnotları] The celebrated philosopher. / The beggar in the Odyssey.
+
+## Not
+024  Kimin yazdığı bilinmiyor: Antoloji anonim verir; Macrobius "kendisi hakkında yazdığı söylenir" der,
+025  kesinlik bildirmez. Gellius II.18'de epigram yoktur (gellius_attika_geceleri.txt). Anlatımda
+026  "Epiktetos'a atfedilen bir epigram" ya da "eski bir mezar epigramı" denmeli; "Epiktetos yazdı"
+027  denmemeli. Not: "δοῦλος ... γενόμην" geçmiş zamandır ("köle oldum/idim"), mezar yazıtı kalıbıdır.

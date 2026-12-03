@@ -1,0 +1,62 @@
+# Simplikios (MS 6. yüzyıl), Epiktetos'un Encheiridion'u üzerine şerh. Yalnız iki ilgili yer.
+# Yunanca: F. Dübner (ed.), Theophrasti Characteres, Marci Antonini Commentarii, Epicteti Dissertationes ... et Enchiridion cum commentario Simplicii, Paris: Didot, 1840 (kamu malı). Yunanca sayfa görüntüsünden elle okundu (archive.org/details/theophrastichar00schugoog, yaprak 401 ve 472). Latince: aynı baskının karşı sütundaki Latince çevirisi (kamu malı), OCR'den düzeltildi.
+# İngilizce: George Stanhope, Epictetus his Morals, with Simplicius his Comment, 5. baskı, Londra 1741 (kamu malı), archive.org/details/epictetushismora00epic; OCR'deki uzun s (ſ→f) s'ye çevrildi, yazım korunmuştur.
+# Yer bilgisi: Dübner sayfa/satır; Dübner kenar numaraları (Heinsius 1640 sayfaları) Oldfather'ın "102b Heins." göndermesiyle uyuşuyor. Hadot (1996/2001) bölüm ve satır numarası denetlenemedi (baskı telifli, erişilemedi). İndirme 2 Aralık 2026.
+
+## Ench. 9 şerhi: Dübner s. 45, satır 34–45 ("In Ench. cap. IX"; kenar: Schweighäuser 162–167, Heinsius 101–103) — Yunanca
+007  Καὶ τί νῦν ἄλλων δεόμεθα παραδειγμάτων; ὅτε αὐτὸς ὁ ταῦτα λέγων Ἐπίκτητος, καὶ δοῦλος ἦν, καὶ τὸ
+008  σῶμα ἀσθενής, καὶ χωλὸς ἐκ νέας ἡλικίας, καὶ πενίαν ἀκροτάτην ἐπετήδευσεν, ὡς τὸ ἐν Ῥώμῃ οἴκημα
+009  αὐτοῦ μηδέποτε κλείθρου δεηθῆναι, ἅτε μηδὲν ἔνδον ἔχον, εἰ μὴ τὴν στιβάδα καὶ τὴν ψίαθον, ἐφ' ὧν
+010  ἐκάθευδε. Καὶ οὗτός ἐστιν ὁ λέγων, «Χώλανσις σκέλους ἐμπόδιον, προαιρέσεως δὲ οὔ, ἐὰν μὴ αὐτὴ θέλῃ·»
+011  ἀπὸ ζωῆς προφέρων τοὺς λόγους, καὶ οὐχὶ τὰ ἐπαινεῖσθαι δοκοῦντα σπουδάζων λέγειν· ὅπερ οἱ πολλοὶ
+012  ποιοῦσιν ἡμῶν.
+013  [Bizim çevirimiz] Başka örneğe ne gerek var? Bunları söyleyen Epiktetos'un kendisi hem köleydi, hem
+014  bedence güçsüzdü, hem de genç yaştan beri topaldı (χωλὸς ἐκ νέας ἡλικίας); yoksulluğun en ucunu
+015  kendine iş edinmişti; öyle ki Roma'daki odası hiç sürgüye ihtiyaç duymadı, çünkü içinde üstünde
+016  uyuduğu hasır döşekle kamış örtüden başka bir şey yoktu. "Topallık bacağın engelidir, iradenin
+017  değil, o kendisi istemedikçe" diyen de odur; sözlerini hayattan getiriyordu.
+
+## Aynı yer — Dübner'in Latincesi (s. 45, sağ sütun)
+020  Atque adeo, quid alia exempla requirimus? cum is ipse qui hoc dicit Epictetus, et servus fuerit, et
+021  infirmo corpore, et ab ineunte aetate claudus, et extremae paupertatis ita studiosus, ut ejus
+022  domuncula Romae nullis umquam claustris eguerit, ut in qua nihil esset praeter lectulum et stoream
+023  in quibus dormiret. Et is est qui dicit, Claudicationem pedi esse impedimentum, non voluntati, nisi
+024  ipsa voluerit.
+
+## Aynı yer — Stanhope 1741, CHAP. XIII (s. 95)
+027  But what need we go so far for Examples of this kind, when even Epictetus himself who makes this
+028  Declaration, was so eminent an Instance of it? As to his Fortune and Condition, he was a Slave,
+029  Infirm in his Body, Lame from a Child, and one who was so much exercised with Poverty, and made it
+030  so much his Choice, that his little Cottage at Rome was not thought worth a Lock or a Bolt. For
+031  alas! there was no Temptation within, nothing but a Coarse Coverlet, and a hard Mattress, upon which
+032  he lay. And yet this is the very Man, that tells us, Lameness may obstruct the Feet, but the Mind it
+033  cannot, except we please to let it.
+
+## Ench. 33.7 şerhi: Dübner s. 116, satır 44–52 ("In Ench. cap. XXXIII, § 7", hizmetçiler bahsi) — Yunanca
+036  Ὀλίγη δέ ἐστιν αὕτη, καὶ διὰ τὴν λιτότητα τοῦ βίου, καὶ διὰ τὸ τὰ πολλὰ αὐτουργεῖν· ὥστε οἰκέτου
+037  δεῖσθαι, ἢ νοσοῦντα, ἢ τῆς χρείας δεομένης συλλήπτορος, ἢ καὶ δι' ἀσχολίαν ἐνίοτε τὴν πρὸς καλλίονα·
+038  ὥσπερ καὶ ὁ θαυμαστὸς οὗτος Ἐπίκτητος, μόνος τὸν πολὺν χρόνον διατελέσας, ὀψέ ποτε γυναῖκα
+039  προσελάβετο, παιδίου τροφόν, ὅπερ ἐκτίθεσθαι μέλλον ὑπό τινος τῶν αὐτοῦ φίλων διὰ πενίαν, αὐτὸς
+040  λαβὼν ἀνεθρέψατο.
+041  [Bizim çevirimiz] (Filozofun hizmetçi ihtiyacı) azdır; hem hayatı sade olduğu, hem işlerin çoğunu
+042  kendi eliyle gördüğü için. Hizmetçiye ancak hastayken, iş bir yardımcı gerektirdiğinde ya da daha
+043  güzel bir uğraş yüzünden vakti olmadığında ihtiyaç duyar. Tıpkı bu hayranlık verici Epiktetos gibi:
+044  ömrünün uzun bir kısmını yalnız geçirdikten sonra, geç bir vakitte bir kadını yanına aldı; bir
+045  çocuğa sütanne/dadı olsun diye. Çocuğu, dostlarından biri yoksulluk yüzünden sokağa bırakmak
+046  (ἐκτίθεσθαι) üzereydi; Epiktetos onu alıp kendisi büyüttü.
+
+## Aynı yer — Dübner'in Latincesi (s. 116, sağ sütun)
+049  quemadmodum et admirandus hic Epictetus, cum majorem aetatis partem solus exegisset, sero tandem
+050  mulierculam nutricem adscivit puero, quem ab amico quodam suo, propter inopiam exponendum, ipse
+051  susceptum educavit.
+
+## Aynı yer — Stanhope 1741, CHAP. XLII
+054  Thus Epictetus is said to have lived a long time all alone, 'till at last he was forced to hire a
+055  Nurse, to bring up a poor Friend's Child: whose extreme Necessity had made him resolved to drop the
+056  poor Infant, if Epictetus in Charity had not taken it home, and maintained it.
+
+## Not
+059  "Evlat edindi" ifadesi yorumdur: Simplikios hukuki evlat edinmeden söz etmez; "alıp büyüttü" (λαβὼν
+060  ἀνεθρέψατο) der. "γυναῖκα προσελάβετο" hem "bir kadını yanına aldı" hem "evlendi" okunabilir; metin
+061  kadının işlevini "çocuğun bakıcısı" (παιδίου τροφόν) diye verir. Oldfather 1925 bunu "took a wife"
+062  diye özetler; SEP (Graver) "never married ... adopted a child" der.

@@ -1,0 +1,18 @@
+# Kelsos'un "Alethes Logos"unun tarihi: ikincil kaynak (kamu malı). W. Turner, "Celsus the Platonist", The Catholic Encyclopedia, c. 3, New York 1908.
+# Kaynak: newadvent.org/cathen/03490a.htm (indirme 2 Aralık 2026). Epiktetos'un tarihleri için bu klasörde epiktetos_soylevler_oldfather.txt (Oldfather girişi) ve DOGRULAMA_taslak.md'deki SEP künyesi.
+
+## Catholic Encyclopedia (1908), "Celsus the Platonist", 1. ve 2. paragraf
+005  An eclectic Platonist and polemical writer against Christianity, who flourished towards the end of
+006  the second century. Very little is known about his personal history except that he lived during the
+007  reign of Marcus Aurelius, that his literary activity falls between the years 175 and 180, and that
+008  he wrote a work entitled alethès lógos ("The True Word", or "The True Discourse"), against the
+009  Christian religion.
+010  Celsus owes his prominence in the history of Christian polemics not so much to the pre-eminent
+011  character of his work, as to the circumstance that about the year 240 a copy of the work was sent to
+012  Origen by his friend Ambrosius, with a request to write a refutation of it.
+
+## Not
+015  Epiktetos'un ölümü: Oldfather (1925) "ca. A.D. 50-120"; SEP (Graver, 2025 revizyonu) "around 135".
+016  Kelsos 175–180 alınırsa ara 40–60 yıl; "ölümünden yaklaşık yarım yüzyıl sonra" bu aralığın
+017  içindedir. Origenes'in cevabı (Contra Celsum) "yaklaşık 240"ta istendi (modern tarih genelde MS
+018  248).
