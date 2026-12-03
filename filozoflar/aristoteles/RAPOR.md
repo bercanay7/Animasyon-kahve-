@@ -70,4 +70,5 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - Gerçek kredi: **10.288** (tahmin 10.194; etiketli karakter ≈ kredi, Sokrates'teki %10 sapma bu kez yok).
 - İndirme bu ortamda çalıştı (Epiktetos'taki engel yok); 12 dosya `vo/s0X_a|b.mp3`. Süreler: s00 32,2/33,3 · s01 57,8/57,3 · s02 75,1/74,4 · s03 42,0/41,8 · s04 97,1/97,0 · s05 27,0/26,7 sn; toplam ~5:31 + bitiş kuyruğu.
 - "ekranda" s05'in son sözcüğü (çekimin 26,2–27,0 sn'si): bitiş ekranı kuyruğu 20 sn ise `süre − 20 ≤ ekranda` sağlanır; kurguda ölçülecek.
-- Sıradaki: çekim seçimi (kulak + kelime zamanları), hizalama (`build_vo`/`hizala_cumle`), Wd() normalizasyon denetimi, sonra K3 üslup kapısı.
+- **Seçim ve hizalama (3 Aralık):** ölçümler eşit (−24,2…−25,3 LUFS, tepe −4…−6 dBFS, 0,9 sn üstü sessizlik yok); tempo için kısa çekimler s00_a, s01_b, s02_b, s03_b, s04_b, s05_b (`vo/secim.json`; kulak denetimi kullanıcıda). Hizalama `tools/hizala_cumle.py` (Whisper yok); "şüpheli hız" işaretleri virgül ve noktalı virgüldeki bilinçli duraklar (C08, D01, D02; iki çekimde aynı). `tools/build_vo.py` → `vo/vo.wav` (depoya girmez) + `timeline.js`: **DUR 386,2 sn (6:26)**; hikâye B01 0:37'de; "ekranda" 367,2 sn ≥ DUR − 20 = 366,2 ✓ (1 sn pay).
+- Sıradaki: Wd() normalizasyon denetimi ("hikâyede" A05) film.js kopyalanınca; K3 üslup kapısı.
