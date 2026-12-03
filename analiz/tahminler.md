@@ -195,3 +195,11 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 - **DM1 (film dalgası, arama):** 7. günde arama trafiği payı kanal medyanının (~%5–8, eski videolarda 7 günde aramadan 5–11 görüntüleme) üstünde olur: **≥ %15**. Gerekçe: "dune mesihi özet" niyeti tam bizim anlatımımız ve film öncesi ilgi artıyor. 18–25 Aralık arası arama payı 7. günün de üstüne çıkar (ikinci ölçüm).
 - **DM2 (tutma, kanca):** 0:30'da kalan ≥ %65 (medyan %61). Gerekçe: ilk iki cümle iki kapağın vaadini 5 sn içinde karşılıyor, kimlik + sürpriz uyarısı tek cümle, hikâye ~0:25'te başlıyor.
 - **DM3 (somut olay):** en büyük içerik kaybı (eğride ±3 puanı aşan ilk düşüş) "İki okur" bölümünde (I01–I03, Campbell ve Herbert), hikâye bitip yorum başlayınca olur; C bölümündeki sayılar (altmış bir milyar) ise düz ya da yükselen kalır. Tutmazsa: okuyucu sahnesi mektup nesnesiyle olay gibi tutuyor demektir.
+
+## Derleme: Filozofların bedeli (yayın 4 Ocak 2027 18:00; 48. saat 6 Ocak, 7. gün 11 Ocak; kaynak `filozoflar/derleme/tahminler.md`)
+
+| # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
+|---|---|---|---|---|
+| DR1 (DERLEME kural 10) | Derlemenin **TV payı**, beş bölümün TV paylarının ortalamasından yüksek | 7. gün, izlenme süresi içinde TV yüzdesi | uzun ve sakin derleme TV oturumuna gidiyor (Mary Stuart %32 bulgusu ikinci kez); her seri sonunda derleme varsayılan olur | TV payı uzunluktan değil konudan geliyor; derleme tek başına TV'yi çekmiyor |
+| DR2 (DERLEME kural 10) | Derlemenin **gösterim başına izlenme süresi** (TO × ortalama izleme süresi), serinin en iyi bölümününkinden yüksek | 7. gün; TO ve ortalama izleme süresi (dakika) | 43 dakikalık süre, düşük ortalama izleme yüzdesine rağmen gösterim başına daha çok dakika getiriyor | derleme bölümleri emiyor ama gösterim havuzuna katkısı bölümlerden fazla değil |
+| DR3 (kapak) | Kapak A ("BİRİ KALDI. BİRİ KAÇTI.", insanlı) B'yi ("İLKİ ZEHİRDİ", yalnız nesne) izlenme süresi payında ≥ %55 ile geçer | "Test ve karşılaştır" sonucu | insanlı kapak + seçim çatışması; Marcus MA2 ile birlikte "insansız nesne kapağı zayıf" dersi | nesne kapağı en az eşit: kanıt nesnesi kalıbı güçlenir |
