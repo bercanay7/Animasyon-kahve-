@@ -181,3 +181,11 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)
 - **Mary Stuart (45. saat, 22 Kasım):** M1 ve M3 tuttu, M2 tutmadı. Tempo aracının M işareti inceltilir: "göre" sözcüğü değil, olaydan kopuk açıklama kaybettiriyor (1:12–1:36 arma ve meşruiyet: 24 sn'de −11; 17:38–18:03 "Neden kırmızı?" yorumu: −7). Ayrıntı `2026-11-22-mary-stuart-45saat.md`.
 - **Mary Stuart (7. gün, 27 Kasım):** M1 sınırda tuttu (5 puan), M2 tutmadı, M3 tuttu. Hüküm değişmedi. Kapak testi berabere (%57/%42). 3,0 B gösterim, dalga yok.
+
+## Aristoteles (yayın 25 Aralık 18:00; 48. saat 27 Aralık, 7. gün 1 Ocak; kaynak `filozoflar/aristoteles/tahminler.md`)
+
+| # | Tahmin | Gerekçe | Ölçüm (48. saat) | Sonuç |
+|---|---|---|---|---|
+| AR1 | 0:30'da elde tutma ≥ seri medyanı (Sokrates–Marcus'un 0:30 değerlerinin medyanı); kanca sondan açılıyor ve ilk 15 sn'de iki kapağın vaadi (vasiyet, kâse) görünüyor | önceki dört kanca şimdiki zamanda sahneyle açıldı; sondan açılış bu bölümde ilk kez | Studio elde tutma, `araclar/analiz/elde_tutma.py` | |
+| AR2 | Ortalama izleme yüzdesi seri medyanının ≥ 5 puan üstünde; film 6:14,8 (seride en kısa; tahmin yazılırken 6:26) | "uzunluk tutmayı bozmaz" kuralına karşı sınama: kısalık tek başına yüzdeyi yükseltir mi, yoksa yüzde süreye bağlı değil mi? Yüzde yükselip izlenme süresi düşerse kısalık kazanç değil | Studio ortalama izleme %, ortalama izlenme süresi | |
+| AR3 | Bitiş ekranındaki Sokrates öğesine tıklama, serinin önceki bölümlerindeki "sıradaki bölüm" öğelerinin medyanının üstünde | son bölüm başa dönüyor; başlık Sokrates'i adıyla anıyor | Studio bitiş ekranı öğe tıklama oranı | |

@@ -1,0 +1,103 @@
+[
+ {
+  "ad": "Kanca",
+  "ids": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05"
+  ],
+  "metin": "[calmly] Aristoteles hayatının sonunda Atina'dan Halkis'e kaçtı. Sürgünde yazdırdığı vasiyet bazı kölelerini azat ediyordu; oysa Politika adlı kitabı köleliği doğal sayıyordu. [calmly] Kaçtığı suçlama, yetmiş altı yıl önce Sokrates'i öldüren suçlamaydı: tanrılara saygısızlık. [calmly] Neden gittiğini soran birine, bir anlatıya göre şöyle dedi: Atinalıların felsefeye karşı ikinci kez suç işlemesini istemiyorum. [calmly] Sokrates kalmıştı. Aristoteles gitti. [calmly] Ben bu hikâyede kaçan adama bakıyorum.",
+  "onek": "s00",
+  "karakter": 463
+ },
+ {
+  "ad": "Okul",
+  "ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10"
+  ],
+  "metin": "[calmly] Atina, milattan önce üç yüz yirmi üç. Bir ulak haber getiriyor: İskender öldü. [calmly] Aristoteles on üç yıldır bu şehirde bir okul yönetiyor: Likeyon. [calmly] Dersleri öğrencileriyle yürüyerek veriyor. Okulu bu yüzden bir başka adla da anılacak: Peripatos, yani gezinti yolu. [calmly] Öğrencileriyle yüz elli sekiz şehrin anayasasını derliyor. [calmly] Beş yüz yıl sonra bir Roma imparatoru, Markus Aurelius, Atina'daki felsefe okullarına maaşlı hocalar atayacak. Biri bu okul olacak. [calmly] Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor. [calmly] Aristoteles ise Makedon sarayına yakın biri: babası Makedon kralının hekimiydi. [calmly] Atina'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor. [calmly] Kanıt bir şiir. Aristoteles'in kendi yazdığı bir şiir. [calmly] Bir şiir nasıl suç olur? Bunun için Aristoteles'in gençliğine dönmek gerekiyor.",
+  "onek": "s01",
+  "karakter": 817
+ },
+ {
+  "ad": "Dost",
+  "ids": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C09",
+   "C10",
+   "C11",
+   "C12"
+  ],
+  "metin": "[calmly] Aristoteles on yedi yaşında Atina'ya gelmiş, Platon'un okulunda yirmi yıl kalmıştı. [calmly] Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus'un hükümdarı Hermias. [calmly] Bir anlatıya göre Hermias bir zamanlar bir bankacının kölesiydi; efendisini öldürüp yerine geçmişti. [calmly] Aristoteles üç yıl onun yanında kaldı ve Hermias'ın yakınlarından genç bir kadınla evlendi. [calmly] Sonra Makedon kralı onu sarayına çağırdı: oğlu İskender'e hocalık etsin diye. [calmly] Oradayken haber geldi: Hermias bir hileyle Perslerin eline düşmüş ve öldürülmüştü. [calmly] Aristoteles ölen dostu için bir şiir yazdı. Şiir Hermias'a değil, erdemin kendisine sesleniyor. [calmly] Şiir şöyle açılıyor: Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı. [calmly] Dizelerin sonunda Hermias, erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor. [calmly] Delfi'de Hermias'ın heykeline de bir yazıt yazdı. [calmly] Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu. [calmly] Sonra Atina'ya döndü ve okulunu kurdu.",
+  "onek": "s02",
+  "karakter": 1063
+ },
+ {
+  "ad": "Kaçış",
+  "ids": [
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07"
+  ],
+  "metin": "[calmly] Şimdi, on üç yıl sonra, suçlama yazılmış. [calmly] Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabilirdi; kaldı ve zehri içti. [calmly] Aristoteles'in önünde de aynı iki yol var. [calmly] Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi. [calmly] Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Halkis'e gidiyor. [calmly] Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum. [calmly] Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates'in ölümüydü.",
+  "onek": "s03",
+  "karakter": 575
+ },
+ {
+  "ad": "Vasiyet",
+  "ids": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E07",
+   "E08",
+   "E09",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14"
+  ],
+  "metin": "[calmly] Halkis. Aristoteles vasiyetini yazdırıyor. [calmly] Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir. [calmly] Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti. [calmly] Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı. [calmly] Sonra kölelerine geliyor. Birinin hemen azat edilmesini istiyor; üç kişinin ve birinin çocuğunun da kızı evlendiğinde. [calmly] Ve şunu yazdırıyor: bana hizmet eden kölelerden hiçbiri satılmasın, yanlarında çalışmaya devam etsinler; yaşa gelince de hak ettiklerince azat edilsinler. [calmly] Hepsini değil. Aynı vasiyet kimi köleleri mirasçılarına bırakıyor, birine de yeni bir köle alınmasını istiyor. [calmly] Aynı el, Politika'da şunu yazmıştı: [calmly] Kimi insanlar doğası gereği özgürdür, kimileri köle; bunlar için kölelik hem yararlı hem adildir. [calmly] Erdemin kahramanı diye andığı dostu ise bir anlatıya göre bir zamanlar köleydi. [calmly] Kitap kimin köle olduğunu söylemiyor; vasiyet de neden azat ettiğini. [calmly] Ama Politika'nın sonlarına doğru bir cümle daha var: bütün kölelerin önüne ödül olarak özgürlüğü koymanın neden daha iyi olduğunu, sonra anlatacağız. [calmly] O açıklama elimizdeki kitapta yok. Kitap yarım bitiyor. [calmly] Bir okumaya göre vasiyetteki o hak ettiklerince sözü, kitaptaki ödülün ta kendisi; vasiyet, yazılmamış o sayfa.",
+  "onek": "s04",
+  "karakter": 1401
+ },
+ {
+  "ad": "Ayna",
+  "ids": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05"
+  ],
+  "metin": "[calmly] Aristoteles Halkis'te hastalıktan öldü. Altmış üç yaşındaydı. [calmly] Sokrates hiç yazmadı. Kaldı. Onu öğrencisi Platon yazdı. [calmly] Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı. [calmly] Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar? [calmly] Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.",
+  "onek": "s05",
+  "karakter": 348
+ }
+]

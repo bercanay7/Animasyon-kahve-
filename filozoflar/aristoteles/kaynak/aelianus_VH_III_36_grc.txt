@@ -1,0 +1,10 @@
+# Aelianus, Ποικίλη ἱστορία (Varia Historia) III.36, Yunanca (Hercher, Teubner 1866)
+# Kaynak URL: https://scaife.perseus.org/library/passage/urn:cts:greekLit:tlg0545.tlg002.perseus-grc2:3.36/json/
+# Lisans: Perseus Digital Library metni, CC BY-SA 4.0 (sayısallaştırma); özgün antik metin kamu malı. İndirme: 2 Aralık 2026.
+# Not: Perseus/Scaife'de bu eserin İngilizce çevirisi yok.
+# Biçim: [kitap.bölüm.kesim] ya da [Bekker sayfası]; satır başındaki [5], [10] ... Bekker/sayfa satır işaretidir.
+
+[3.36] Ἀριστοτέλης ὅτε ἀπέλιπε τὰς Ἀθήνας δέει τῆς κρίσεως, πρὸς τὸν ἐρόμενον αὐτὸν ʽτίς ἐστιν ἡ τῶν Ἀθηναίων πόλις;ʼ ἔφη ʽπαγκάλη· ἀλλʼ ἐν αὐτῇ 
+ὄγχνη ἐπʼ ὄγχνῃ γηράσκει, σῦκον δʼ ἐπὶ σύκῳ, 
+ τοὺς συκοφάντας λέγων. καὶ πρὸς τὸν ἐρόμενον δια τί ἀπέλιπε τὰς Ἀθήνας, ἀπεκρίνατο ὅτι οὐ βούλεται Ἀθηναίους δὶς ἐξαμαρτεῖν ἐς φιλοσοφίαν, τὸ περὶ Σωκράτην πάθος αἰνιττόμενος καὶ τὸν καθʼ ἑαυτὸν κίνδυνον.
+

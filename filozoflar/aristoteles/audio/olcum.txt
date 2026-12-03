@@ -1,0 +1,22 @@
+== 1. muzik.wav düzey eğrisi (saniye saniye RMS)
+tam bant: medyan -21.3 dBFS | -60 dB üstü saniye 370/374 | -40 dB üstü 366
+300 Hz üstü: medyan -25.8 dBFS | -60 dB üstü saniye 372/374
+bölüm başı (tam bant): A01:-21 B02:-25 B06:-22 C02:-39 C07:-19 D01:-22 D05:-19 E01:-38 E06:-20 E12:-21 E14:-27 G01:-25 G05:-23
+efekt.wav: -60 dB üstü saniye 82/374 (seyrek olmalı)
+
+== 2. telefon bandı (300 Hz-8 kHz), tonlu müzik miksteki kazancıyla
+kazançlar anlatım/müzik/efekt: [2.4741 0.2595 0.2856] | artık/miks dB: -18.3
+tüm müzik (doku dahil): medyan -37.5 dBFS
+TONLU müzik: medyan -37.5 | konuşmada -37.8 | konuşma dışı -35.8
+konuşmada tonlu müzik − anlatım: medyan -16.4 dB, en kötü %10: -24.7
+tonlu müziğin telefonda duyulduğu saniye: 338/374 (%90)
+
+== 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
+1 aralık, toplam 5 sn
+  5:10–5:15 (5 sn) [E13] E13 yarım bitiyor: sessizlik (bilerek)
+
+== 4. mix.wav
+entegre -14.2 LUFS, gerçek tepe -1.5 dBTP, LRA 5.6 LU
+  E01-E04 Khalkis vadisi: ince ışık + seyrek tel (bilerek): miks düzeyi -19 -17 -32 -15 -20 -16 -13 -18 -24 -19 -36 -14 -16 -17 -29 -19 -20
+  E08-E09 Politika alıntısı: soğuk, tel yok (bilerek): miks düzeyi -16 -29 -13 -14 -24 -19 -16 -15
+  E13 yarım bitiyor: sessizlik (bilerek): miks düzeyi -16 -21 -19 -27 -16
