@@ -10,11 +10,11 @@ Kullanıcı mit serisinin yerine bu seriyi seçti (3 Aralık). Karşılaştırma
 
 | # | Tarih | Bölüm | Bedel anı | Tanıdık kapı (ilk 10 medyan / son 12 ay medyanı) | Ana kaynak (kamu malı) |
 |---|---|---|---|---|---|
-| 1 | 10 Aralık perşembe | **Sokrates** | kaçabilecekken kalır, baldıranı içer | "sokrates hikayesi" 142 B / 106 B | Platon, *Savunma*, *Kriton*, *Phaidon* |
-| 2 | 13 Aralık pazar | **Epiktetos** | köle; efendisi bacağını büker: "kıracaksın" | "epiktetos kimdir" 13 B / 53 B (yer var); "stoacılık nedir" 64 B / 100 B | Origenes, *Kelsos'a Karşı* VII.53; Arrianos, *Söylevler* |
-| 3 | 16 Aralık çarşamba | **Seneca** | öğrencisi Nero'nun emriyle ölüm | "seneca kimdir" 13 B / 14 B | Tacitus, *Annales* XV.60–64 |
-| 4 | 19 Aralık cumartesi | **Marcus Aurelius** | vebanın ve savaşın ortasında imparator, gece kendine yazdığı notlar | "marcus aurelius kimdir" 21 B / 36 B; "marcus aurelius" 1,2 M | *Kendime Düşünceler* |
-| 5 | 22 Aralık salı | **Aristoteles** | Atina'dan kaçar: "Atinalılara felsefeye karşı ikinci kez suç işletmeyeceğim" | "aristoteles kimdir" 79 B / 52 B | Diogenes Laertios V; Aelianus |
+| 1 | 13 Aralık pazar (3 Aralık: önce 10; önüne 9 Aralık'ta Dune) | **Sokrates** | kaçabilecekken kalır, baldıranı içer | "sokrates hikayesi" 142 B / 106 B | Platon, *Savunma*, *Kriton*, *Phaidon* |
+| 2 | 16 Aralık çarşamba | **Epiktetos** | köle; efendisi bacağını büker: "kıracaksın" | "epiktetos kimdir" 13 B / 53 B (yer var); "stoacılık nedir" 64 B / 100 B | Origenes, *Kelsos'a Karşı* VII.53; Arrianos, *Söylevler* |
+| 3 | 19 Aralık cumartesi | **Seneca** | öğrencisi Nero'nun emriyle ölüm | "seneca kimdir" 13 B / 14 B | Tacitus, *Annales* XV.60–64 |
+| 4 | 22 Aralık salı | **Marcus Aurelius** | vebanın ve savaşın ortasında imparator, gece kendine yazdığı notlar | "marcus aurelius kimdir" 21 B / 36 B; "marcus aurelius" 1,2 M | *Kendime Düşünceler* |
+| 5 | 25 Aralık cuma | **Aristoteles** | Atina'dan kaçar: "Atinalılara felsefeye karşı ikinci kez suç işletmeyeceğim" | "aristoteles kimdir" 79 B / 52 B | Diogenes Laertios V; Aelianus |
 
 **Üç günlük aralık (başkanın gerekçesi):** 72 saat, her bölümün 48. saat ölçümünü ve göz atma denemesini bir sonraki bölümden önce kapatıyor; seri izleyicisinin alışkanlığı sık aralıkta daha kolay kuruluyor; kanalın her yeni videosu havuzdan 48 saatte 2–3 B gösterim alıyor, yani her ek yayın ek bir deneme hakkı. Bedeli: pay daralıyor. Epiktetos ve Marcus'un K4'ü ikişer gün öne geliyor, Aristoteles henüz başlamadı. Önlem: Aristoteles sohbeti hemen açılır. Aristoteles kayarsa yalnız o kayar, çünkü son bölüm (22 → 25 Aralık); ortadaki bir bölüm kayarsa sonrakiler üçer gün kayar. 7. gün ölçümleri sonraki bölümlerle örtüşür: bölümler birbirini besler, kanal medyanıyla karşılaştırmada bu not edilir.
 

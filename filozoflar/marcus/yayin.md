@@ -3,9 +3,9 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** 19 Aralık 2026 Cumartesi, 18:00 (merkezin takvimi: Seneca 16 Aralık, Marcus 19 Aralık, Aristoteles 22 Aralık).
-- **Ölçüm:** 48. saat 21 Aralık 18:00, 7. gün 26 Aralık. Tahminler: `tahminler.md` (MA1–MA3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
-- Seneca'nın 48. saat ölçümü (18 Aralık) bu video yayına girmeden alınır.
+- **Uzun video:** **22 Aralık 2026 Salı, 18:00** (3 Aralık son güncelleme: Seneca 19, Marcus 22, Aristoteles 25 Aralık).
+- **Ölçüm:** 48. saat 24 Aralık 18:00, 7. gün 29 Aralık. Tahminler: `tahminler.md` (MA1–MA3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
+- Seneca'nın 48. saat ölçümü (21 Aralık) bu video yayına girmeden alınır.
 
 ## Dosyalar
 | Dosya | Ne için |
@@ -42,8 +42,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - Son kare: açık sıva duvar. Solda çerçeveli bir Atina manzarası (x %0–41, y %33–79), altında rafta sönük bir kandil. Sağ yarı düz duvar.
      - **Video öğesini sağ üstteki boş duvara (büyük), ikinci öğeyi altına koy.** "Abone ol" düğmesi sağ alta. Atina resmi ve kandil örtülmez.
    - **Video öğesi:**
-     - 19–22 Aralık: "Belirli video: Seneca" (serinin bir önceki bölümü).
-     - **22 Aralık'ta Aristoteles yayına girince video öğesi Aristoteles olur.** Anlatım "ekranda" derken Aristoteles'i vaat ediyor; ilk üç günün uyumsuzluğu kaçınılmaz.
+     - 22–25 Aralık: "Belirli video: Seneca" (serinin bir önceki bölümü).
+     - **25 Aralık'ta Aristoteles yayına girince video öğesi Aristoteles olur.** Anlatım "ekranda" derken Aristoteles'i vaat ediyor; ilk üç günün uyumsuzluğu kaçınılmaz.
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
 4. **Görünürlük:** Planla → 19.12.2026, 18:00 (GMT+3) → **Planla**.
 
@@ -51,7 +51,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".
 - **Bağlantılar (şerit):**
   - Seneca'nın bitiş ekranına bu video eklenir.
-  - 22 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Aristoteles'e bağlanır.
+  - 25 Aralık'ta bu videonun bitiş ekranı ve sabit yorumu Aristoteles'e bağlanır.
 - **Yorumlarda beklenenler:**
   - **"Mektupları yakmadı / yaktı":** videoda üç anlatı ayrı söyleniyor: Dio "okumadan yok etti" (72.29.2), bir başka anlatı bir komutanın ortadan kaldırdığını, Ammianus mühürleri açılmadan yakıldığını (XXI.16.11) yazar. Cevap verilecekse künye verilir.
   - **"Gladyatör'de böyle değildi":** filmin Commodus'u ve Marcus'un ölümü kurgudur; videodaki ölüm Dio 72.34 ve "doğan güneşe git" sözü oradan. Film üzerine tartışmaya girilmez.

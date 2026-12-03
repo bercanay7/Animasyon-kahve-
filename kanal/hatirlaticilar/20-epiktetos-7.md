@@ -2,7 +2,7 @@
 
 Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; "Filozofların bedeli" serisinin merkez sohbeti açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), filozoflar/YONETIM.md, filozoflar/seri_plani.md, filozoflar/epiktetos/yayin.md ve geriye_bakis.md, analiz/tahminler.md (Epiktetos EP1–EP3, Sokrates SK1–SK3, önceki bölümlerin tahminleri, kapak biçimi K1–K3, şerit Ş1–Ş2), kanal/OLCUTLER_GECMIS.md. Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
-GÖREV: Epiktetos'un 7. günü (yayın 13 Aralık; 48. saat notu analiz/ altında). Seneca 16, Marcus 19 Aralık'ta çıktı; 7. gün penceresi bu bölümlerle örtüşüyor, karşılaştırmada not et.
+GÖREV: Epiktetos'un 7. günü (yayın 16 Aralık; 48. saat notu analiz/ altında). Seneca 19, Marcus 22 Aralık'ta çıktı; 7. gün penceresi bu bölümlerle örtüşüyor, karşılaştırmada not et.
 1. İste: Genel Bakış, Erişim (TO, gösterim, trafik kaynakları), Etkileşim (elde tutma eğrisi, paylaşım sayısı), Kitle, kapak testi.
 2. Eğriyi elde_tutma.py ile oku (filozoflar/epiktetos/epiktetos.tr.srt). EP1–EP3.
 3. Seri şeridi: Sokrates'ten gelen ve Seneca'ya giden trafik, bitiş ekranı payı.
