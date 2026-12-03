@@ -31,7 +31,7 @@
 | D2 | 1:15 B07 dergi/kitap karşılaştırması: tek soyut cümle; küçük düşüş olabilir, ≤4 puan. | 1:12–1:25 | **Tuttu:** 1:12 %42 → 1:15 %41 → 1:19 %44; düşüş yok. |
 | D3 | **Doğal deney (N2 ile karşılaştırma):** hikâye 6:43'te bitiyor; ardından gelen bölüm somut bir anekdot (1895 mahkemesi, avukat romandan sayfa okur, Wilde hapse girer). Tahmin: 6:45–7:35 dik değil (< 1,5 × gövde ortalaması) ve Narkissos'un 6:23–7:50'sinden yatık. İki video da hikâye bittikten sonra gerçek dünyaya geçiyor; biri somut, biri soyut. | iki videonun aynı bölümü yan yana | **Tuttu:** 6:45–7:36 %31'de dümdüz, 0 puan/dk (gövde 1:00–6:41: 2,8). Narkissos kuyruğu 5,9 puan/dk (2,1 ×). Sahneyle kurulan kuyruk tutuyor, kavram tarihi düşürüyor (kalan ~50 kişi; küçük örneklem). |
 
-## Lale Çılgınlığı (10:02; yayın 10 Aralık 2026 18:00 (27 Kasım: şerit denemesi için Frankenstein'la yer değiştirdi; önce 6, 2 ve 11 Aralık); 48. saat = 12 Aralık 18:00, 7. gün = 17 Aralık)
+## Lale Çılgınlığı (10:02; **yayın 30 Aralık 2026 18:00, 48. saat 1 Ocak, 7. gün 6 Ocak (3 Aralık kararı)**; eski: 10 Aralık 2026 18:00 (27 Kasım: şerit denemesi için Frankenstein'la yer değiştirdi; önce 6, 2 ve 11 Aralık); 48. saat = 12 Aralık 18:00, 7. gün = 17 Aralık)
 Yazıldı: 22 Kasım 2026, senaryo rev2 (seslendirmeden önce). Zamanlar seslendirmeden sonra cümle kimliğinden eklendi; tahminin içeriği değişmedi.
 **Zamanlar:** B01 0:44,6 (ilk 20 sn: 0:44,6–1:04,6); F08 5:18,4 – F11 sonu 5:51,0; G01 5:53,0 (+30 sn: 6:23); I03 8:01,3 – I07 sonu 8:45,9.
 **Not (Fable son okuması, 22 Kasım, yayından önce):** üç izleyici kişiliği de ilk düşüşü 0:44–1:33'te gördü ("önce seksen yıl geriye" ile üçüncü zaman sıçraması, adsız elçi ve botanikçi, Latince mektup). L1 bu tahmine karşı çıkan bir okuma; yayından önce görüntüyle karşılandı (B01'in ilk 4,8 sn'sinde 1554 · 1637 · 1730 zaman çizgisi; B04'te çarşıda akçeyle çiçek; B05'te soğan sandığı). L1 bu hâliyle sınanır; tutmazsa düşüş görüntünün değil anlatımın sorunudur (seslendirme sabit kaldı).
@@ -58,7 +58,7 @@ Yazıldı: 22 Kasım 2026, senaryo rev2 (seslendirmeden önce). Zamanlar seslend
 | F3 | Hikâye G05'te (9:07) bitiyor; ardından ~90 sn Mary bölümü (adsız kitap, afiş, 1831 önsözü, 1815 günlüğü, "çirkin evladım"). Kapak B'nin ve peşinden gidilen sorunun cevabı burada olduğu için kuyruk dik değil: H01–H10 dakika başına kayıp < 1,5 × gövde ortalaması. Tutmazsa kanal dersi güçlenir: yazarın hikâyesi bile, yaratığın hikâyesi bitince "ek" sayılıyor. | H01–H10 | |
 
 
-## Çernobil'in çayı (14 Aralık 2026 önerisi; 24 Kasım'da, seslendirmeden önce yazıldı)
+## Çernobil'in çayı (yayın 3 Ocak 2027 18:00, 48. saat 5 Ocak (3 Aralık kararı; önce 14 Aralık önerisi); 24 Kasım'da, seslendirmeden önce yazıldı)
 Zamanlar tahmini (seslendirmeden sonra `cernobil/timeline.js` ile güncellenir).
 | # | Tahmin | Ölçü | Sonuç |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Zamanlar tahmini (seslendirmeden sonra `cernobil/timeline.js` ile güncellenir).
 
 ---
 
-## Stanford Hapishane Deneyi (18 Aralık 2026 önerisi; 48. saat = 20 Aralık 18:00, 7. gün = 25 Aralık; 25 Kasım'da, seslendirmeden önce yazıldı)
+## Stanford Hapishane Deneyi (yayın 26 Aralık 2026 18:00, 48. saat 28 Aralık, 7. gün 2 Ocak (3 Aralık kararı; önce 18 Aralık önerisi); 25 Kasım'da, seslendirmeden önce yazıldı)
 Yeni değişken: senaryodan önce kanca araştırması (`stanford/arastirma/`). Araştırmanın getirdiği tek yeni şey sorudan hemen sonra ikinci kanca (bant); ST1 onu sınar. (S1–S3 adları Narkissos Shorts tahminiyle çakıştığı için 25 Kasım'da ST1–ST3 oldu.)
 
 | # | Tahmin | Ölçü | Sonuç |
@@ -169,6 +169,13 @@ Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: 
 | MA3 | Eğrinin en düz bölgesi ya da "Önemli an" **"Okunmayan mektuplar" bölümünde** (E01–E11), ikinci yarının ortalamasından ≥ 3 puan yukarıda | Studio "Önemli anlar" ve eğri | Kapak B'nin ve D2 merakının cevabı orada (ödülün alınması, okunmadan yok edilen mektuplar, iki anlatı) | Doruk sahne değil anlatı olarak geçiyor; bedel anı görüntüde daha güçlü kurulmalı |
 
 Ek kayıt (tahmin değil): 48. saatte paylaşım sayısı. Paylaşım cümlesi: "Marcus Aurelius kendisine ihanet edenlerin mektuplarını okumadan yok ettirmiş, adlarını öğrenip nefret etmek zorunda kalmamak için. Biz ise onun kimseye yazmadığı defterini yüzyıllardır okuyoruz (DOGRULAMA 16: "1.800 yıl" abartı)."
+
+## Kapak hunisi (3 Aralık 2026, Aristoteles'in kapağından önce yazıldı)
+Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KAPAK_SISTEMI.md` → Kapak hunisi). Küçük örneklem: tek video karar vermez, Stanford ya da Lale'de tekrarlanırsa okunur.
+
+| # | Tahmin | Ölçü | Sonuç |
+|---|---|---|---|
+| KH1 | Huniden çıkan Aristoteles kapakları (a) 48. saatte TO ≥ %2,0 getirir (kanal medyanı %1,8, Dorian %1,5) ve (b) üçlü testte kazanan kapak ≥ %45 pay alır (üç kapakta eşit dağılım %33; belirgin galip, elemenin gerçek bir fark seçtiğini gösterir). İkisi de tutmazsa huninin maliyeti boşa gitmiştir, iki taslağa dönülür. | Aristoteles 48. saat TO; kapak testi payları (test bitiminde) | |
 
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)

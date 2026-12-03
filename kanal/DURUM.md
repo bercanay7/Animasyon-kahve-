@@ -7,17 +7,17 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 - Video teslim edilince dalı `main`'e birleştirilir; satırda dal sütunu `main` olur.
 - Biten ya da yayına giren iş "Arşiv"e iner; tablo kısa kalır.
 
-Son güncelleme: 3 Aralık 2026 (Epiktetos ve Marcus K4, main).
+Son güncelleme: 3 Aralık 2026 (tampona tarih; IMKANSIZ, KURAL_DENETIMI, kapak hunisi).
 
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
 |---|---|---|---|---|
 | Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat alındı (`analiz/2026-11-30-dorian-48saat.md`): 3,9 B gösterim ama TO %1,5, 0:30 %53; D3 tuttu (somut kuyruk dümdüz). kapak testi A %40 / B %59 (sürüyor). 7. gün 5 Aralık |
 | Gılgamış | `gilgamis/` | main | teslim | yayın 2 Aralık 18:00; 48. saat 4 Aralık |
-| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **tampon (3 Aralık): tarihsiz**; seri öne çekildi. Yayın tarihi seriden sonra verilir; tarih verilince 48. saat hatırlatıcısı yeniden kurulur |
+| Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **yayın 30 Aralık 2026 çarşamba 18:00** (3 Aralık, tampona tarih); 48. saat 1 Ocak, 7. gün 6 Ocak; hatırlatıcılar yeniden açıldı |
 | Frankenstein | `frankenstein/` | main | teslim | yayın 6 Aralık 18:00 (kullanıcı, 27 Kasım; şerit denemesi); 48. saat 8 Aralık |
-| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | **tampon (3 Aralık): belirsiz süre ertelendi** (kullanıcının önerisi) |
-| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | **tampon (3 Aralık): tarihsiz**; seri sonrası 26 Aralık tampon yeri |
+| Çernobil'in çayı | `cernobil/` | main | teslim (Fable düzeltmeleriyle) | **yayın 3 Ocak 2027 pazar 18:00** (3 Aralık, tampona tarih; ertelenen video olduğu için sıranın sonunda); 48. saat 5 Ocak, 7. gün 10 Ocak; hatırlatıcılar yeniden açıldı |
+| Stanford Hapishane Deneyi | `stanford/` | main (26 Kasım birleşti) | teslim: YouTube 360 MB, telefon 93 MB | **yayın 26 Aralık 2026 cumartesi 18:00** (3 Aralık, tampona tarih); 48. saat 28 Aralık, 7. gün 2 Ocak; hatırlatıcılar yeniden açıldı. 26 Aralık'ta Aristoteles'in bitiş ekranı → Stanford |
 | Şart Shorts'ları | `shorts-sart/` | main (26 Kasım birleşti) | teslim; günlük takvim 26 Kasım – 4 Aralık, 20:00 | takvim ve ölçüm: `shorts-sart/yayin.md` |
 | Topluluk gönderileri | `topluluk/` | main (26 Kasım birleşti) | hazır | 26 Kasım Dorian, 30 Kasım Gılgamış, 4 Aralık Frankenstein (28 Kasım yazıldı, `frankenstein.jpg`), 8 Aralık Lale (tarih düzeltildi); Çernobil ve Stanford gönderileri yok; `topluluk/gonderiler.md` |
 | Kanal kimliği (logo, avatar, kapak) | `kanal/logo/` | main | bitti (`KIMLIK.md`); 1440p yükleme deneyi yapılmayacak (kullanıcı kararı) | Studio'ya yükleme kullanıcıda |
@@ -26,6 +26,7 @@ Son güncelleme: 3 Aralık 2026 (Epiktetos ve Marcus K4, main).
 | Mit serisi | yok (plan) | — | **bekletildi (3 Aralık)**: yerine filozof serisi. Güçlü bölümler (Pandora, Psyche, Oidipus, Odysseus) tekil ya da ikinci seri olarak kalır; Pandora açılış kararı ve Medusa notları `analiz/2026-12-03-seri-adaylari.md` | — |
 | Shorts S5: Shorts'a özel seslendirme + yeni ilk kare (Gılgamış) | `shorts-sart/` | yeni sohbette (27 Kasım, kullanıcı başlatacak) | sırada | ölçüt izlemeye devam eden ≥ %55, tutmazsa Shorts'a ara; kredi onayı üretimden önce; yayın Gılgamış'tan 2–3 gün sonra |
 
+| Doğrulama düzeni (3 Aralık; "10 kat hırs" yazısından) | `kanal/IMKANSIZ.md`, `kanal/KURAL_DENETIMI.md`, `kanal/KAPAK_SISTEMI.md` → Kapak hunisi | main | kuruldu | Aristoteles kapağında huni (KH1); her 48. saat ölçümü `KURAL_DENETIMI.md` sinyal satırını doldurur; genel kural kontrolü 10 Ocak 2027; İMKANSIZ yeniden deneme 3 Mart 2027 |
 | Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | main (3 Aralık birleşti) | tahmin yazıldı (2 Aralık) | Frankenstein ve Sokrates (SK3) testleriyle doldurulur; Çernobil ve Stanford tampona alındı, K1–K2 onlar yayınlanınca |
 
 | Van Gogh | yok | — | **depoda kaydı yok** (başka bir sohbette konuşulmuş olabilir); 3 Aralık: tarihsiz ertelendi | konu yeniden açılınca talep kontrolüyle başlar |
