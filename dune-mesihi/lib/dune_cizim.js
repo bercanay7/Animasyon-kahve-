@@ -175,7 +175,7 @@ const DC = (() => {
     // kol: omuzdan dize, el tomarın üstünde
     S(L, [[3, -36], [7, -22], [14, -5]].map(P), { w: 5 * s, tone: .9, dry: .05, wet: .5, bristle: .25, prof: 'robe', seed: sd + 6, am, per: 6 });
     // baş: Paul'e doğru hafif kalkık (dinliyor)
-    const hx = 3.5, hy = -48 + nefes, tilt = X.tilt ?? -.25;
+    const eg = X.egik ?? 0, hx = 3.5 + 2.2 * eg, hy = -48 + nefes + 3 * eg, tilt = X.tilt ?? -.25;   // egik: 0..1 baş öne eğilir (efendim)
     S(L, [[2, -40], [3, -44]].map(P), { w: 4.6 * s, tone: .9, dry: .05, wet: .5, bristle: .2, prof: 'even', seed: sd + 7, am });
     const yuv = []; for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; yuv.push([hx + Math.cos(a) * 5.6, hy + Math.sin(a) * 6.1]); }
     mass(L.cw, yuv.map(P), .95 * am, .05 * s, sd + 8);   // temiz yuvarlak baş (düzensiz üst sarık/kulaklık okunuyordu)
