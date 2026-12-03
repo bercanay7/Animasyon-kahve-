@@ -8,3 +8,11 @@
 - Yan yana yürüyen üç eş figür, donmuş karede "saf" okunuyor; derinlik, eşit olmayan aralık, ayrışan bakış.
 - Ölüm döşeğinde kapıdan çıkan, ölen adama benzeyen figür "ruhun çıkışı" okunur; çıkan kişi açıkça başka biri (yaş, sakal, eşya).
 - Derinlik için yukarı kaydırılan figürün ayakları zeminden kopuyor; ya zemin düzlemi ya örtü (sütun).
+
+## Gövde ve K4 dersleri
+- **Simge listesine (merkeze):** kukuleta + uzun asa = ölüm meleği (P014, P027); kapıda yan yana ayakta bekleyen köleler = köle pazarı (P040); ince açık renk değnek = görme engelli bastonu (P045); kalça hizasında yatay rulo = fallik (on plan); kalkanda kiremit hilal + kırmızı sorguç = ay/bayrak (P025, P045); yüzü çerçeveleyen tek renk saç kütlesi = başörtüsü (P023, düzeltmenin ürettiği yeni simge: Lale dersi bir kez daha).
+- **Düzeltme yeni simge üretir:** Erdem'i gelinden ayırmak için verilen saç başörtüsü okundu; düzeltilen her kareye başkan tam boyda baktı.
+- **Fable'ın üç izleyicisi** kaçıştan sonra gelen 11 sn'lik künye cümlesinde ortak düştü (hikâye bitti duygusu + yeni ad + ikinci "beş yüz yıl sonra"). Kredisiz `cikar` ile çıktı; okuyucu sahnesi gitti. Ders: okuyucu, hikâyenin doruğundan sonra yeni bir kişi olarak gelmez; ya kancada ya bedelden önce.
+- **Teslim kodlaması tepeyi yükseltir:** miks −1,5 dBTP, render'ın AAC'si −0,5. Teslim dosyasında ölçüldü, sınırlayıcıyla yeniden kodlandı (make-the-film dersi doğrulandı).
+- **Kapak hunisi:** kapak sahibi film karesinden kapak kurarken filmdeki bir simgeyi yakaladı (rulo); huni kapak kadar filme de bakıyor.
+- **Set sahipleri ve başkan:** üç sahip paralel; başkanın tam boy bakışı her turda sahiplerin kaçırdığı 1–2 simge yakaladı; merkez de başkanın kaçırdığını (siyah kol).

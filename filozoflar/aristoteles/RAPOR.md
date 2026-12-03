@@ -94,3 +94,17 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - **Başkanın tam boy bakışında durdurucu simgeler** (düzeltme öncesi | sonrası: `k4/once_sonra/`): P014 ve P027 rahip kukuleta + uzun asa = ölüm meleği · P040 kapıda dizilmiş dört köle = köle pazarı · P045 frizde ince açık değnek = görme engelli bastonu (kahraman frizi de eksikti). Merkez bunları `kanal/HASSASIYET.md`'ye işledi (92f3f5d).
 - Sıradaki: müzik/miks (ses sahibi), kapak hunisi (kapak sahibi), sonra render, kurgu özeti, Fable izleyici okuması, `yayin.md`.
 - **Takvim son hâli (merkez, main 5a69311; kullanıcının kararı):** Dune Mesihi 9 Aralık'ta seriden önce çıkıyor (10 Aralık Regaip Kandili). Seri: Sokrates 13, Epiktetos 16, Seneca 19, Marcus 22, **Aristoteles 25 Aralık cuma 18:00**. K4 en geç 20 Aralık; ölçümler 27 Aralık (48. saat) ve 1 Ocak (7. gün; derleme 4 Ocak'a kaydı, çakışma yok). Tahmin dosyasındaki tarihler zaten bunlar.
+
+## K4 Teslim (3 Aralık)
+- **Teslim dosyası** `aristoteles-kimdir.mp4` (depoda değil; kullanıcıya gönderildi): 6:14,8, 1920×1080, 30 fps, H.264 CRF 18, BT.709, AAC 256k, ses dili tur, faststart; **−14,3 LUFS, −1,6 dBTP** (teslim dosyasında ölçüldü; render'ın AAC'si tepeyi −0,5'e çıkarmıştı, ses alimiter 0,79 ile yeniden kodlandı), `-xerror` çözülme temiz. Telefon kopyası H.265 CRF 30.
+- **Kurgu özeti:** 54→53 plan (P037 boş), her plandan bir kare yan yana bakıldı; düzeltilen dört durdurucunun öncesi/sonrası `k4/once_sonra/`.
+- **Fable izleyici okuması** (`fable/son_okuma/`): hukuk/olgu bulgusu yok.
+  - Kabul, durdurucu: kalkanda kiremit hilal + kırmızı sorguç "ay" (P025, P045; kalktı) · SRT "yüz elli / sekiz" (sayı sözcüğü kırılmıyor) · omuzdaki rulo ucu kılıç/sadak (P008/P009; rulo göğüste).
+  - Kabul, tavsiye: E02 (derleyici) kredisiz çıktı, üç kişiliğin ortak düşüşü (bedel: okuyucu sahnesi; gerekçe `uretim_plani.md` §14) · P004 kancada yakınlaşma · P011 Marcus imparator işareti · P019 Hermias yüzü · P023/P024 Erdem gelinden ayrıştı (yeni saç başörtüsü okununca yeniden düzeldi: başkan yakaladı) · P033 stoa cephesi · P035 kürekçi · P041 çıkış yönü · P040 adım · P047/P049 sütundan odaya kesme · P053 kapanış karesinde iki rulo.
+  - Ret: soru en sona (merkezin sırası korunur); "çelişse" mantık pürüzü (soru geneldir, kalır).
+- **Kalça hizasında yatay rulo** (kapak sahibi yakaladı; Epiktetos K4 maddesi): üç sahip taradı; P004, P005, P008, P009, P018, P021, P028, P031, P033, P053 düzeldi. Merkeze öneri: `kanal/HASSASIYET.md` maddesine "elde ya da kucakta yatay kapalı rulo".
+- **Kapak hunisi:** 9 aday → 4 geçti → test üçlüsü B, A, H (başkan B-H-A, Fable B-A-H; Fable'ın gerekçesi kabul). A yeni film karesinden (¾ yüz, rulo yok), iki rakip rafta ayrışıyor (73, 33).
+- **Ses:** −14,2 LUFS miks; müzik 370/374 sn'de duyuluyor; telefon bandı %90; tek uzun sessizlik bilinçli E13.
+- **Bitiş ekranı:** "ekranda" 5:55,8 ≥ DUR − 20 = 5:54,8 (1 sn pay). Son kare sol altta lekythos Sokrates, orta-sağ boş; tarif `yayin.md`'de.
+- **Dosyalar:** `yayin.md`, `youtube.md`, `aristoteles.tr.srt`, `kapak/HUNI.md`, `tahminler.md` (AR1–AR3; tarihleri 25 Aralık/27 Aralık/1 Ocak).
+- **Merkeze taşınacaklar:** tahminler AR1–AR3 → `analiz/tahminler.md`; simge listesine kalça hizasında rulo, başörtüsü okunan saç kütlesi, kalkanda hilal, kukuleta + uzun asa; pano satırı; dersler `geriye_bakis.md`.
