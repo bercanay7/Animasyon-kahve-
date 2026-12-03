@@ -190,21 +190,33 @@
     ctx.fillStyle = SK.clayD; ctx.strokeStyle = SK.ink; ctx.lineWidth = 3; ctx.fillRect(D0 - 40, DT - 44, D1 - D0 + 80, DB - DT + 44); ctx.strokeRect(D0 - 40, DT - 44, D1 - D0 + 80, DB - DT + 44);
     ctx.save(); ctx.beginPath(); ctx.rect(D0, DT, D1 - D0, DB - DT); ctx.clip();
     kapiArka(ctx, t, D0, D1);
-    // gençler: derinlik (geride olan yukarıda ve küçük), eşit olmayan aralık, farklı bakış, farklı giysi tonu
+    // Başkan düzeltmesi (3 Aralık, durdurucu): dört kişi yan yana ayakta "köle pazarı / satışa dizilmiş insanlar" okunuyordu.
+    // Şimdi üç kişi, üç ayrı iş: biri eşikte alçak taburede oturmuş sepet örer; biri yarı dönük (gövdesi dışarı, başı içeri); Ambrakis 'hemen'de öne adım atar.
+    // Kimse cepheden dimdik ayakta değil; aynı yöne bakan sıra yok. Ten kil, zincir/halka/bilek bandı yok.
     const sw = ramp(t, tH - .1, tH + .9, io); // Ambrakis'in adımı
-    const yA = yurur({ t0: tH - .1, t1: st.end + 1, x0: 1070, dir: -1, s: 5.3, tip: 'yuru', go: t2 => ramp(t2, tH - .1, tH + .1, io) * (1 - ramp(t2, tH + .5, tH + .7, io)) });
+    const yA = yurur({ t0: tH - .1, t1: st.end + 1, x0: 1040, dir: -1, s: 5.3, tip: 'yuru', go: t2 => ramp(t2, tH - .1, tH + .1, io) * (1 - ramp(t2, tH + .5, tH + .7, io)) });
     const look3 = ramp(t, tU, tU + .5, io);
-    const tEvB = ramp(t, tEv, tEv + .6, io); // 'evlendiğinde': dışarı bakan başını odaya çevirir (bekler)
-    const back = [ // yüzler ayrık: kimse kimseye burun buruna dönmez; çoğu odaya (sola) bakar, biri dışarı
-      { lk: LK_G1, x: 600, gy: 806, s: 4.7, dir: 1, seed: 73, p: { head: .14 - .1 * sw, neck: .04 } },                         // öne çıkanı izler (araları ≥ 300 px)
-      { lk: LK_G3, x: 1230, gy: 746, s: 4.2, dir: -1, seed: 72, p: { head: .06 - .16 * look3, neck: -.04 * look3 } },            // 'üç'te başını kaldırır
-      { lk: LK_G2, x: 1345, gy: 778, s: 4.5, dir: 1, seed: 71, p: { head: .12 }, headBack: tEvB > .5 },                          // dışarı bakar; 'evlendiğinde' odaya döner
-    ];
-    for (const b of back) figure(ctx, { x: b.x, y: b.gy - 45 * b.s, s: b.s, dir: b.dir, sty: STY_ARI, lk: b.lk, seed: b.seed, idle: .5,
-      p: { handN: 'flat', handF: 'flat', mouthFlat: true, shN: .05, elN: .15, shF: -.05, elF: .12, ...b.p, headBack: !!b.headBack, headBackA: .08 },
-      ik: { fN: [b.x + 3 * b.s * b.dir, b.gy, 0], fF: [b.x - 4 * b.s * b.dir, b.gy, 0] } });
-    // Ambrakis (önde, eşiğe doğru adım)
-    figure(ctx, walkerFig(yA(t), 860, 5.3, -1, { sty: STY_KAD, lk: LK_AMB, seed: 74, idle: .4, p: { head: .1 - .08 * sw, shN: .04, elN: .22, shF: -.06, elF: .18, mouthFlat: true } }));
+    const tEvB = ramp(t, tEv, tEv + .6, io);
+    // 1) yarı dönük (geride, avluda): gövde dışarı (sağa), başı odaya döner; 'evlendiğinde' omzunun üstünden yeniden içeri bakar
+    figure(ctx, { x: 1310, y: 772 - 45 * 4.4 + 2, s: 4.4, dir: 1, sty: STY_ARI, lk: LK_G2, seed: 71, idle: .5,
+      p: { torso: .04, handN: 'flat', handF: 'flat', mouthFlat: true, shN: .25, elN: .9, shF: -.1, elF: .3, head: .1 - .12 * tEvB, neck: .04, headBack: true, headBackA: .1 + .08 * tEvB },
+      ik: { fN: [1310 + 4 * 4.4, 772, 0], fF: [1310 - 5 * 4.4, 772, 0] } });
+    // 2) Ambrakis: avludan eşiğe bir adım ('hemen'), sola, odaya bakar
+    figure(ctx, walkerFig(yA(t), 850, 5.3, -1, { sty: STY_KAD, lk: LK_AMB, seed: 74, idle: .4, p: { torso: .07, head: .16 - .08 * sw, neck: .06, shN: .02, elN: .35, shF: -.04, elF: .3, handN: 'fist', handF: 'flat', mouthFlat: true } })); // öne hafif eğik, kollar aşağıda (dimdik değil; avuç uzanmaz)
+    // 3) eşikte alçak taburede oturan genç: kucağında sepet örer (eller sepetin üstünde gider gelir); 'üç'te başını kaldırıp odaya bakar
+    const sw3 = 4.9, px3 = 720, fl3 = 876, py3 = fl3 - 15 * sw3, weave = Math.sin((t - st.at) * 3.1);
+    ctx.fillStyle = '#B07848'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.2; ctx.fillRect(px3 - 40, py3 + 4 * sw3, 90, 12); ctx.strokeRect(px3 - 40, py3 + 4 * sw3, 90, 12);
+    ctx.fillRect(px3 - 34, py3 + 4 * sw3 + 12, 12, fl3 - py3 - 4 * sw3 - 12); ctx.fillRect(px3 + 30, py3 + 4 * sw3 + 12, 12, fl3 - py3 - 4 * sw3 - 12);
+    const bc = [px3 - 70, py3 - 6]; // sepet (kucakta, öne)
+    const fW = { x: px3, y: py3, s: sw3, dir: -1, sty: STY_ARI, lk: LK_G3, seed: 72, idle: .4,
+      p: { torso: .32 - .12 * look3, neck: .3 - .25 * look3, head: .3 - .32 * look3, hipN: 1.7, knN: 2.3, hipF: 1.6, knF: 2.2, ankN: 0, ankF: 0, handN: 'flat', handF: 'flat', mouthFlat: true },
+      ik: { fN: [px3 - 15 * sw3, fl3 - 2, 0], fF: [px3 - 12 * sw3, fl3 - 2, 0], hN: [bc[0] + 18 + 10 * weave, bc[1] - 26], hF: [bc[0] - 22 - 6 * weave, bc[1] - 22] },
+      preArm: (G, J) => { G.drapeCol = '#7A3A22'; lapDrapeY(G, J);
+        const g = G.g; g.save(); g.setTransform(ctx.getTransform());
+        G.part(c => { c.moveTo(bc[0] - 52, bc[1] - 30); c.lineTo(bc[0] + 52, bc[1] - 30); c.quadraticCurveTo(bc[0] + 46, bc[1] + 26, bc[0], bc[1] + 28); c.quadraticCurveTo(bc[0] - 46, bc[1] + 26, bc[0] - 52, bc[1] - 30); }, { fill: '#C8A060', cutW: 2 / sw3 / G.LWK });
+        if (G.pass === 'fig') { g.strokeStyle = 'rgba(90,60,30,.7)'; g.lineWidth = 2; for (let k = -4; k <= 4; k++) { g.beginPath(); g.moveTo(bc[0] + k * 12, bc[1] - 28); g.lineTo(bc[0] + k * 10 + 10, bc[1] + 22); g.moveTo(bc[0] + k * 12, bc[1] - 28); g.lineTo(bc[0] + k * 10 - 10, bc[1] + 22); g.stroke(); } } // çapraz örgü (halka tarama yok)
+        g.restore(); } };
+    figure(ctx, fW);
     ctx.restore();
     // kanatlar (içeri açılmış, iki yanda dar)
     ctx.fillStyle = '#6E331B'; ctx.strokeStyle = SK.ink; ctx.lineWidth = 2.6;

@@ -124,3 +124,27 @@ Her plan için en az bir tam boy kare (1920) incelendi. Düzeltilen her plana ye
    - P037: elde açık rulo + yazan el.
 5. **P041 değişti:** sceneY'nin film kopyası artık `s3/vasiyet.js`'te. `ari.js`'teki `sceneY` yalnız kapı kareleri için kaldı.
 6. Platon'un yazısı okunur harf değil, yazı izi; lekythosta küçük boyda Yunanca kaynağı bu projede yok.
+
+## Tur 2: başkanın iki düzeltmesi (3 Aralık)
+1. **P040 (durdurucu, simge).** Kapı aralığında yan yana ayakta bekleyen dört kişi "köle pazarı / satışa dizilmiş insanlar" okunabiliyordu. Şimdi üç kişi, üç ayrı iş:
+   - eşikte alçak taburede oturan genç, kucağında sepet örer (eller gider gelir; örgü çapraz çizgiyle, halka tarama yok); 'üç'te başını kaldırıp odaya bakar;
+   - Ambrakis 'hemen'de eşiğe bir adım atar (araclar/hareket); öne hafif eğik, kolları aşağıda;
+   - geride yarı dönük biri: gövdesi dışarı, eli kapı kanadında, başı odaya döner; 'evlendiğinde' omzunun üstünden yeniden bakar.
+   - Kimse cepheden dimdik ayakta değil; boylar, duruşlar ve derinlik ayrı.
+   - Ten kil; zincir, halka ve bilek bandı yok.
+   - Ara karede Ambrakis'in kolları açık avuçla öne, oturanın başının üstüne uzanıyordu ("sunan el"). Kollar indirildi; tam boyda yeniden bakıldı.
+2. **P045.** SAHİP-2'nin P025 kurulumu `s3/siir.js`'e kopyalandı; s2 dosyası değiştirilmedi.
+   - Kopyalananlar: friz zemini, aslan postlu Herakles, kayada oturan Akhilleus (Attika miğferi, kalkan), Boiotia kalkanlı Aias ve aralarında Hermias (`S2K.LK_HER`).
+   - Aias 180 px sağa alındı; Hermias'ın ardında duvar resmine yer açıldı.
+   - 'köleydi'de duvarda P019'un soluk resmi belirir: tezgâh, sikke yığını, sayan genç. Ten kil, saydam, ince okra pano çerçevesi var; siyah siluet yok. Sikke yığını yassı elips, halka tarama yok.
+   - Değnek, sopa ve mızrak yok.
+   - Kenar ışığı sağdan geliyor, hale yok.
+   - Tam boyda bakıldı. Çerçeve ilk denemede Hermias'ın saçına değiyordu; resim ve çerçeve sağa alındı, yeniden bakıldı.
+- **Ölçüm** (mb=4):
+
+  | Plan | sn |
+  |---|---|
+  | P040 | 0,54 |
+  | P045 | 0,99 |
+
+- `iskelet_uret.py --denetle`: 54/54 plan, eksik yok.
