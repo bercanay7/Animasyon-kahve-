@@ -49,11 +49,16 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 - [Durdurucu, K3'te] Kapak A siluet oyuncuya benzemez (genel saç ve profil, gerçekçi yüz yok); damıtıcı giysi ve solucan tasarımı yok. Kapak B 168×94'te hale / "nur yolu" okuması; kapak A'da dar geçit anahtar deliği ya da mezar kapısı okuması: K3'te küçük boyda bakılır.
 - Kancadaki sürpriz uyarısı somut tek cümle, köprüye dönmez. `süre − 20 ≤ "ekranda"` seslendirmeden sonra.
 
-## K2 Senaryo (sürüyor, 3 Aralık)
-- **Senaryo rev2:** `senaryo.json` (üreteç `tools/senaryo_uret.py`), 49 segment, 612 kelime, ~5,1 dk + 20 sn bitiş. Kanca A · İmparator B · Hesap C (Stilgar sahnesi) · Koridor D · Çocuk E · Taş yakıcı F · Görünün sonu G · Çöl H · İki okur I · Kapanış J.
-- **Kaynak ikinci turunun etkisi:** Paul taş yakıcının patlayacağı evi önceden görüp gidiyor ("Olması gerektiği gibi oldu", ✔ başkan); Chani'nin ölümünü önceden görüp kabul ediyor ("Bedelini ödemeliyim", alt ajan; başkan tekrar edemedi) ve "bu ölüm senin için daha çabuktu… başka yol yoktu" (sayfasız). Hapis artık iki olayla kanıtlı: körlüğü de, Chani'nin ölümünü de görerek yürüyor; görünün göstermediği tek şey oğlu. "now I am free" ve arama ekibi doğrulanamadı: anlatımda yok.
-- **tempo_kontrol:** art arda soyut yok. C02 "olay" (Paul Stilgar'a kayıtları okutuyor), A04 kimlik + uyarı tek cümle (merkezin şartı), I01'de Campbell okuyucu sahnesinin adı (yazar).
-- **tts_alt_denetim:** farkların hepsi bilerek okunuş (Pol, Çani, Hörbırt, Dün/Dün'ü, Kembıl, Frankenştayn, Atreydis).
-- **Ses:** Emrullah, voice_id `DpEiQMnL9WxMsymCsjPY` (3 Aralık creative_list_voices).
-- **Kredi hesabı (rev2):** `tts` etiketlerle 4.621 karakter × 2 çekim = 9.242; Sokrates'teki %10 sapmayla ~10.200. Kalan kredi: `account_get_usage` bu oturumda da izin hatası veriyor; kullanıcıya soruldu. Kesin sayı Fable düzeltmelerinden sonra.
-- Fable senaryo okuması sürüyor (`fable/senaryo_okumasi.md`).
+## K2 Senaryo (3 Aralık)
+- **Senaryo rev3:** `senaryo.json` (üreteç `tools/senaryo_uret.py`), 44 segment, 638 kelime, ~5,3 dk + 20 sn bitiş. Kanca A · İmparator B · Hesap C (Stilgar) · Koridor D · Çocuk E · Taş yakıcı F · Görünün sonu G · Çöl H · İki okur I · Kapanış J.
+- **Kaynak:** `kaynak/DOGRULAMA.md` (iki alt ajan turu + Fable + başkanın spot-check'leri). Hapis artık kitabın kendi satırlarıyla kurulu: Paul körlüğünü önceden görüp gidiyor ("olması gerektiği gibi oldu"), Chani'nin ölümünü önceden kabul ediyor ("bedelini ödemeliyim"), ölümden sonra "başka yol yoktu… daha merhametliydi" diyor; görünün göstermediği tek şey oğlu; giderken "Artık özgürüm" diye sesleniyor (Tandis aktarıyor).
+- **Fable senaryo okuması** (`fable/senaryo_okumasi.md`, 15 bulgu):
+  - Engelleyiciler, hepsi kabul ve başkan kaynakta buldu: (1) Paul doğumda Chani'nin yanında değil, haberi bir asker getiriyor (G01–G02); (2) "bedelini ödemeliyim" doğum isteğine değil, kitabın başında "çöle dönecek miyiz?" sorusuna (E01'e taşındı); (3) Stilgar'ın "imparatorluk askerlerinden miydi" sorusu Cengiz Han için ve hesap ondan sonra; Stilgar'ın asıl cevabı "pek etkileyici sayılar değil, efendim" (C02–C05 kitabın sırasıyla); (4) "on bir yıl sonra" → "yıllar sonra, 1980'de"; (5) Herbert'e kaynaksız düşünce → H2 "temayı bilerek tersine çevirdi" (Omni 1980).
+  - Öneriler kabul: A01 kısaldı (kapak A ilk 5 sn'de), kimlik cümlesi tek ve "ben"siz, soru öncesine; "kısırlaştırdım" → "canlı bırakmadım"; Paul'ün gerekçeleri "ona göre / kendine söylüyor" ile işaretli (aklama kayması); "görü" kelimesi kuruldu; M1'in cevabı olay (gözsüz yürüyor, tanıyor); "kör bir adam olarak" çelişkisi kalktı; J03 A04'ün sorusunu aynen tekrar ediyor; I05 çıktı; "bütün" çıktı.
+  - Gerekçeli ret / değişiklik: "imparatoriçe vâris istiyor" eklenmedi (birincil satır yok); yerine "antlaşma, çocukları yok". "Görü söner / artık gerçekten kör" eklenmedi (birincil satır yok); H02 yalnız olay. "Özet" vaadi: açıklamaya "kitabın tek hattı: Paul ve görü" notu (yayin.md).
+- **tempo_kontrol:** art arda soyut yok, ilk iki dakikada soyut yok, köprü yok. İkinci yarıda tek yeni ad Campbell (okuyucu, bilerek).
+- **tts_alt_denetim:** 30 segmentte fark, hepsi bilerek okunuş (Pol, Çani, Hörbırt, Dün, Kembıl, Frankenştayn, Atreydis).
+- **Hassasiyet:** "cihad", "kutsal savaş", Hitler adı ve "altı milyon" yok; "Mesih" yalnız kitabın adı. C05'in görüntüsünde gerçek din simgesi yok (simge taraması notu). Ölüm yalın; taş yakıcı yöntem tarifsiz. Paul'ün gerekçeleri onun ağzında, kurye hüküm vermiyor; bedel sayıyla tam.
+- **Tahminler:** `tahminler.md` DM1 (arama payı ≥ %15), DM2 (0:30 ≥ %65), DM3 (kayıp "İki okur"da).
+- **Ses:** Emrullah `DpEiQMnL9WxMsymCsjPY`.
+- **Kredi hesabı (rev3):** `tts` etiketlerle 4.761 karakter × 2 çekim = **9.522**; Sokrates sapmasıyla en çok ~10.500. Merkezin bildirdiği ön onay sınırı (16.000) altında. Kalan kredi: `account_get_usage` izin hatası; kullanıcıya soruldu. Son onay çağrıdan hemen önce bu sohbette.
