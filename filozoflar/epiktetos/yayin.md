@@ -10,8 +10,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/epiktetos-kimdir.mp4` | **YouTube'a yüklenecek dosya.** Ayrıntılar K4'te (`RAPOR.md`) |
-| `teslim/epiktetos-telefon.mp4` | Telefonda izlemek için küçük kopya (H.265). Müziği telefon hoparlöründe bir kez dinle |
+| `teslim/epiktetos-kimdir.mp4` | **YouTube'a yüklenecek dosya** (9:06,8, 395 MB). 1920×1080, 30 fps, H.264 iki geçişte 5,5 Mbps, AAC 256k, Türkçe ses etiketi, BT.709. Ses −14,2 LUFS, tepe −1,3 dBTP. Dosya depoda değil, sohbette gönderildi |
+| `teslim/epiktetos-telefon.mp4` | Telefonda izlemek için küçük kopya (40 MB; H.265 CRF 30, ses YouTube kopyasıyla aynı). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "ACIYA GÜLÜMSEDİ". Vurgu "GÜLÜMSEDİ"de, efendinin bileğindeki altın halkayla aynı renk (#E2B04F). Kölenin baş ve omzu, alt kenarda efendinin inciği kavrayan eli. Vaadi filmde 0:00–0:10'da karşılanıyor: bacak bükülüyor, köle gülümsüyor, "Kıracaksın" |
 | `kapak/B.jpg` | Kapak B, "BELKİ HİÇ OLMADI". Pişmiş toprak ostrakonun üstünde ΥΠΟ ΡΕΥΜΑΤΟΣ yazıyor, kırık çizgisi bacak sahnesinin üstünden geçiyor. Vaadi filmde 0:17'de ("Epiktetos'un kendisi … bir kez bile anlatmıyor") ve 6:35–6:54'te karşılanıyor |
 | `epiktetos.tr.srt` | Türkçe altyazı (138 satır) |

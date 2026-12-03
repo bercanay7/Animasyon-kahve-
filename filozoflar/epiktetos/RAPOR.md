@@ -147,3 +147,70 @@ Ayrıntı ve ölçümler `kapi/RAPOR_K3.md` "Tur 3"te, özet görseli `kapi/kare
 - **Renk:** Her iki kapak "epiktetos kimdir" aramasında rakiplerden renkte ayrışıyor (en yakın renk A 58, B 47).
 - **Simge taraması:** İlk denemede el ve kol "direkte yumruk" gibi okunuyordu; düzeltildi. Hale, pranga, haç, kan ve karikatür okuması yok.
 - **Kabul edilen sınır:** A'da 168 px'te el ve incik şeridi belirsiz kalıyor. Vaat küçük boyda yazı ve gülümsemeyle taşınıyor. Fable K4 kör okumasında ("küçük kapakta ne görüyorsun?") sorulacak; test EP2'de A/B ayrımı ölçülür.
+
+## K4 Teslim (3 Aralık 2026)
+Ayrıntı: `yayin.md` (yükleme adımları, bitiş ekranı, kulak listesi), `youtube.md` (başlık, açıklama, etiketler, sabit yorum), `fable/son_okuma_dogrulama.md` (bulgu bulgu karar), `geriye_bakis.md` (dersler).
+
+**Film**
+- **Plan listesi ve çizim:** 76 plan, üç set sahibi (P001–P027, P028–P053, P054–P076). Raporlar `lib/sahne/RAPOR_SAHIP-1..3.md`. Kare başına ≤ 1,04 sn (mb=4).
+- **Render v1:**
+  - 9:06,8; 1920×1080, 30 fps, H.264 CRF 18, BT.709, AAC `tur`.
+  - 52 dakikada, 4 işçiyle bitti (0,76 sn/kare/işçi).
+  - Ses −14,2 LUFS, −1,3 dBTP, LRA 4,7.
+- **Donma taraması:** 5 sn'yi aşan tek aralık bitiş ekranı (son 20 sn; çok yavaş hareket, ortalama fark 0,42). Öbür durgun anlar 1,8–3,3 sn.
+- **Alt bant:** temiz (`tools/alt_bant.js`; Fable düzeltmelerinden önce ve sonra iki kez).
+- **"Ekranda":** 8:47,5'te, DUR − 20 = 8:46,8, yani son 20 sn'nin içinde.
+- **Kopyalar** (depoda değil; sohbette kullanıcıya gönderildi):
+  - `teslim/epiktetos-kimdir.mp4`: YouTube, iki geçiş 5,5 Mbps, 395 MB.
+  - `teslim/epiktetos-telefon.mp4`: H.265 CRF 30, 40 MB.
+
+**Fable son okuması** (animatiğin izleme dökümü; üç izleyici ve hassasiyet merceği):
+- **Engelleyici:** P014'te diz çöken adamın yüzü ve elleri ayaktaki Epaphroditos'un bel ve kasık hizasındaydı. Başkan karede doğruladı; düzeltildi ve yeniden tam boyda bakıldı.
+- **Üç ortak düşüş, görüntüyle karşılandı:**
+  - 1:04–1:29 ayakkabıcı sahnesinde özdeş siluetler;
+  - 2:02–2:42 komplo zincirinin durgun planları;
+  - 5:41–6:02 kundak ve geç dolan friz.
+- **Düzeltilen diğer hassasiyet bulguları:**
+  - P019 yapışık figürler;
+  - P040 el ele yürüyüş;
+  - P073 alaycı gülümseme;
+  - P063/P064'te Epiktetos'un ayakları (görüntü kuralı);
+  - P060 ölü yatağı okuması.
+- **Gerekçeli ret:** P022'deki gölge bıçak (idam, dram ölçüsü içinde).
+- **Kabul edilen sınır:** Kapak A 168 px'te "sopa tutan el" okunabiliyor (K3 merkez kararıyla kapandı; EP2 ölçecek).
+- **Ortak en iyi anlar:** kanca ve çatlayan vazo, zincirin gölgesi, "iki eski köle", "EFENDİSİ", başlığın cevabı (6:42–7:04), "Köle!", son soru. EP3'le karşılaştırılacak.
+
+**Ses** (`audio/NOTLAR.md`):
+- Müzik ve efekt özgün numpy sentezi.
+- Müzik medyanı −18,4 dBFS; −60 dB üstü 545/546 sn (tek boşluk 0:12'deki bilerek konan kırılma sessizliği).
+- Telefon bandında tonlu müzik %97–98.
+- Kırılma anında boğuk darbe (`mix_sessiz.wav` alternatifi hazır).
+
+**Kapaklar** (`kapak/A.jpg`, `kapak/B.jpg`; test seti `kapi/RAPOR_K3.md` tur 3–4): rakip akışta parlaklıkta üstte, kontrastta altta; renkte ayrışıyorlar.
+
+**Simge ve karikatür taraması:**
+- Set sahipleri her planı tam boyda taradı; başkan kurgu özetlerine ve şüpheli karelere baktı; Fable merceği hepsine bir kez daha baktı.
+- Karikatür birleşimi (koyu siluet + bembeyaz göz + kıvırcık saç) hiçbir figürde yok: gözler küçük ve koyu sıcak, saçlar düz ya da dalgalı.
+- Yakalanıp düzeltilenler: pranga gibi okunan halka, kan gibi okunan saç bantları, fallik okunan sandalet, haç gibi okunan ayaklı kandil, direkte yumruk, el ele yürüyüş ve P014.
+
+### Merkeze not edilecekler (ortak dosyalar)
+- **`analiz/tahminler.md`:** EP1–EP3 (`tahminler.md`); ölçüm 15 Aralık 18:00.
+- **`kanal/HASSASIYET.md` için öneriler:**
+  - diz çöken figürün başı ya da elleri ayaktaki figürün bel ve kasık hizasında (P014);
+  - el ele yürüyen iki figür (tutsak ve asker);
+  - uzun yuvarlak nesne kalça hizasında (fallik);
+  - ayaklı kandil ya da şamdan (T/haç);
+  - bilekte halka (pranga);
+  - kırmızı saç bandı (kan çizgisi);
+  - kapakta küçük boyda bacak ya da incik (kütük, sopa).
+- **Kural adayları (`geriye_bakis.md`):**
+  - eski çevirideki alıntı Yunanca ya da Latince anahtar sözle sınanır;
+  - plan numaraları brif ve kılavuzda elle yazılmaz;
+  - kapı sahneleri `t0, t1` parametresiyle yazılır.
+- **Ortak motora taşınacak eklemeler** (bölüm kopyasında; karar merkezin):
+  - `lib/vazo/figure.js`: `lk.smooth` (tek kontur uzuv), `lk.noBand`, `lk.noInner`;
+  - `lib/epk.js`: `grabArm`, `bracelet`, `clayLamp`, `longDrape`;
+  - set yardımcıları: `S2E.limp` / `S3.limp` (topal yürüyüş), `S3.reveal` (gürültü eşikli beliriş).
+- **Motor hatası:** `figure.js`'te kadın başı `lk.noBand`'e uymuyor (SAHİP-2).
+- **Takvim:** yayın 13 Aralık pazar 18:00; Seneca 16 Aralık. Sokrates'in bitiş ekranına ve sabit yorumuna Epiktetos bağlantısı (I.12.23 cümlesi) merkezin işi.
+- **`kanal/DURUM.md`:** Epiktetos K4 hazır, yayın 13 Aralık 18:00.
