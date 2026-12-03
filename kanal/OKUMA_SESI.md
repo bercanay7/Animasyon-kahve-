@@ -17,7 +17,7 @@ Bu dosya iki iş görür:
    - Seneca: Paulina'yı göz yapmak "melodram, kurban psikolojisi"; "iyi ölüm her şeyi temize çıkarır mı" klişe.
    - Marcus: "affetmeyi ödül saymak" romantik.
    - Aristoteles (Gemini gerekçesi): "ölümüne ilke" romantizmini, klişe kahramanlığı ve siyah-beyaz ahlakçılığı da sevmez. Sınırını kabul eden insanın gri alanını daha gerçek bulur: kaçış, pragmatizm ile hayatta kalma içgüdüsünün rasyonel birleşimi. **Sonuç:** Sokrates'in kalışı bile yüceltilmez; bedel ödeyen kahraman değil, karar veren insandır.
-3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar.
+3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar. İkinci yüzü (Kiklop, 3 Aralık): liderin kararının faturası yanındakilere çıkar; kararı veren yaşar, bedeli tayfa öder.
    - Epiktetos: rahatsız eden "zalime ihtiyacımız."
    - Seneca: "sistemin içinde kalıp onu düzeltebileceğine inanan aydının bu inancı ne zaman ortaklığa döner?"
 4. **Göz kişinin kendi kalemindedir: yazı, miras, defter.** Başkalarının anlatısından çok kişinin geride bıraktığı metne bakar. Serinin ipi ("yazı") başkanın değil, kullanıcının okumalarından çıktı.
@@ -40,7 +40,7 @@ Bu dosya iki iş görür:
    - Kendi sorusu (Aristoteles): "Bu ikiyüzlülük mü, yoksa teorinin gerçek hayat karşısındaki çaresizliği mi?" Sevdiği ironi şu: sistem kuran adam kendi soğuk mantığına insani bir refleksle yenilir.
 11. **Bakış karar veren öznede.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama onun için ikincildir. İlgisi metinlerin ya da nesnelerin kaderinde değil, karar veren insanın psikolojik ve ahlaki kırılma anındadır. Aristoteles'te mahzen ve Sulla "bir arşiv tesadüfü" kaldı; göz kaçmaya karar veren adama gitti. Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
 
-12. **Açık soru: Karl Popper.** Gemini, kullanıcının Popper'a ilgisinden söz ediyor; bizde kayıtlı değil. Kullanıcıya bir kez sorulur. Doğruysa "bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) ve konu havuzuyla bağı yazılır.
+12. **Karl Popper (doğrulandı, 3 Aralık).** Kullanıcı sorulunca "evet, ilgimi çekiyor" dedi (ilk duyum: Gemini). "Bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) bağlı: yanlışlanabilirlik, kesinlik iddiasına kuşku. Konu havuzunda yeri: bilim insanlarının bedeli ya da "Modern Prometheuslar" serisinin okuyucusu; Odysseia'da yeri dar.
 
 ## Usul (her yeni bölümde)
 
@@ -59,6 +59,7 @@ Bu dosya iki iş görür:
 | 2 Ara | Seneca | göz Paulina | göz Seneca'nın kendi kalemi; rahatsız eden zorbanın yanındaki aydın, cesaret mi ortaklık mı; raftaki öğüt (dış kaynak: Gemini) | tutmadı | melodram karşıtlığı; güç ilişkisinin yanındaki; tüketim tavrı |
 | 3 Ara | Marcus Aurelius | göz defter ve onu okuyan biz | aynı; ek: affetmeyi ödül saymak romantik, tarihsel dedektiflik istemez, tüketim notu (dış kaynak: Gemini) | kısmen | romantizm karşıtlığı; kaynak çekişmesine sabırsızlık |
 | 3 Ara | Aristoteles | göz kitaplar (mahzen); rahatsız eden uydurma Durant sözü | göz kaçan Aristoteles, Sokrates'in aynası (o kaldı, bu kaçtı; korkaklık mı, ders mi, hüküm açık); rahatsız eden yazı ile eylem çelişkisi (köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet). Seçeneklerden seçti; gerekçeyi sonra Gemini'den getirdi (dış kaynak) | tutmadı | göz karar veren öznede, nesnede değil (eğilim 11); kahramanlık romantizmine de karşı (eğilim 2); söz–eylem makası (eğilim 10); sığ alıntı onu güldürür, rahatsız etmez (eğilim 5 nüansı) |
+| 3 Ara | Seri 2: Odysseia, Kiklop | seri Odysseia; göz adını haykıran Odysseus; rahatsız eden ad bırakma isteği (gurur) | seri ve göz aynı; rahatsız eden "bedeli yanındakiler öder". Seçeneklerden seçti, kendi cümlesi yok | kısmen | rahatsızlığı kişinin içine (ad, gurur) koydum, kullanıcı güç ilişkisine koydu: kararı lider verir, bedeli tayfa öder (eğilim 3). Göz ile rahatsız eden ayrı kişide olabiliyor (Seneca'da da) |
 
 Toplam: 1 tuttu, 2 kısmen, 2 tutmadı. Eşik henüz yok.
 
