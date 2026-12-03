@@ -669,10 +669,11 @@ plan('P43', 'J03', (L, st) => {
 });
 // P44 J04 G: bitiş ekranı zemini; ufukta kaybolan figür; sol üst ve sağ bitiş öğelerine boş
 plan('P44', 'J04', (L, st) => {
-  const t = st.lt, z = 1 + .02 * eio(st.p);
-  col(L, 960, z, t, { gy: 860, my: 720 });
-  const kay = 1 - K(st.t, st.at + 14, 6);
-  figur(L, 760, 700, .9, t, { yuru: true, hiz: .25, dir: 1, seed: 41, am: kay });
+  // başkan (render sonrası donma ölçümü: 6:01–6:27 durgun okundu): yaklaşma 2% → 9%, hafif yatay kayma, figür daha hızlı yürür
+  const t = st.lt, z = 1 + .09 * eio(st.p);
+  col(L, 960 + 60 * eio(st.p), z, t, { gy: 860, my: 720 });
+  const kay = 1 - K(st.t, st.at + 16, 6);
+  figur(L, 640, 700, .9, t, { yuru: true, hiz: .5, dir: 1, seed: 41, am: kay });
   DC.kumAkisi(L, t, 820, 1060, 0, 1920, 18, .7);
   return NIGHT;
 });
