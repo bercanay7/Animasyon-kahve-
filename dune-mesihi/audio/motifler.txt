@@ -1,19 +1,19 @@
 # Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
-00:02.73  A01   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-00:07.41  A02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-00:24.40  A04   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
-01:52.15  D01   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-01:59.67  D02   GÖRÜ/tam/3                         Re5 Mi5 La5
-02:15.87  D04   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-02:17.78  D04   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-02:44.81  E03   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-02:53.23  F01   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
-03:02.49  F02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-03:22.27  F05   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-03:28.23  F05   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-03:34.27  F06   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-03:35.54  F06   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
-03:53.17  G03   GÖRÜ/yanlis                        Re5 Mi5 La5 Sol5 Do#5
-05:10.78  J01   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
-05:16.07  J02   GÖRÜ/yeni                          Re5 Mi5 La5 Sol5 Si5
-05:19.26  J02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+00:02.64  A01   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+00:07.68  A02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+00:25.92  A04   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
+02:02.00  D01   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+02:09.97  D02   GÖRÜ/tam/3                         Re5 Mi5 La5
+02:27.07  D04   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+02:28.98  D04   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+02:58.61  E03   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+03:09.46  F01   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
+03:19.01  F02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+03:40.27  F05   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+03:46.15  F05   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+03:52.91  F06   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+03:54.18  F06   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
+04:15.96  G03   GÖRÜ/yanlis                        Re5 Mi5 La5 Sol5 Do#5
+05:44.67  J01   GÖRÜ/tam/4                         Re5 Mi5 La5 Sol5
+05:50.41  J02   GÖRÜ/yeni                          Re5 Mi5 La5 Sol5 Si5
+05:53.60  J02   GÖRÜ/tam                           Re5 Mi5 La5 Sol5 Re5
