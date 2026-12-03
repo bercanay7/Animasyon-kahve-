@@ -1,7 +1,7 @@
 # Dune Mesihi: üretim planı
 
 Video sohbeti: `session_01DiDBPCYHz5zf9RYNhjA9jz`. Dal `dune-mesihi`. Brif: `BRIEF.md`.
-Yayın 25 Aralık 2026 cuma 18:00; K1 ≈ 7 Aralık, K2 ≈ 11, K3 ≈ 14, K4 ≤ 23 Aralık.
+**Yayın 9 Aralık 2026 çarşamba 18:00** (merkez, 3 Aralık; 10 Aralık Regaip Kandili). K1 4 · K2 5 (seslendirme onayı kullanıcıdan) · K3 6 · K4 ≤ 7 Aralık akşamı. **Karar noktası 6 Aralık akşamı:** K3 geçmediyse 28 Aralık. Video filmden önce çıkar: niyet "filme girmeden kitabın sorusu"; filmin içeriğine dair cümle yok. Hazır motor.
 
 ## 1. Talep ve doygunluk (3 Aralık; `araclar/talep/talep.py`, `iki_dil.py`)
 Ham çıktı: `analiz_talep.txt`.
@@ -89,4 +89,4 @@ Okuma kullanıcınındır ve öyle işlenir (`OKUMA_SESI.md` usul 4). Özü:
 | 11 | Dune Mesihi: Paul Ölenleri Önceden Saydı | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | 61 milyar açısına kayar (rakip) |
 | 12 | Herbert Neden Kahramanını Kör Etti? | 35 | ✗ | ✓ | ✓ | ✗ (Dune yok) | ✗ | kapı yok |
 
-**Seçilen: 1.** Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. 19–20 Aralık ölçümünde film adı otomatik tamamlamaya girerse "Dune 3" eki düşünülür (karakter sınırı yüzünden yedek 2'nin "Özeti" sözcüğü o zaman yeniden tartılır).
+**Seçilen: 1.** Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. Film 18 Aralık'ta çıkınca merkez yeniden ölçer; kapak testi sürmüyorsa başlık güncellenebilir. **Sürpriz notu:** video filmden önce çıkıyor ve kitabın (dolayısıyla büyük olasılıkla filmin) sonunu anlatıyor. "Özet" arayan bunu bekler; açıklamanın ilk satırına ve kancadan sonra ekrana küçük bir "kitabın sonu anlatılıyor" notu (K2'de yeri).
