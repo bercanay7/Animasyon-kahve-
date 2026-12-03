@@ -20,3 +20,17 @@ Usul `kanal/OKUMA_SESI.md`: önce başkanın "kullanıcının gözüyle" tahmini
 
 ## Sorular ve cevaplar
 (Kullanıcının cevabı aynen buraya; sonuç ve fark merkeze.)
+
+### 3 Aralık, seçenekli dört soru (kullanıcı seçeneklerden seçti, kendi cümlesi yok)
+| Soru | Tahmin (ilk seçenek) | Kullanıcının seçimi | Sonuç |
+|---|---|---|---|
+| Seri | Odysseia | Odysseia | tuttu (tercih; seçim yine 16 Aralık verisiyle merkezde) |
+| Kiklop: göz | adını haykıran Odysseus | adını haykıran Odysseus | tuttu |
+| Kiklop: rahatsız eden | ad bırakma isteği (kendini silmek / adını duyurmak) | **bedeli yanındakiler öder** (merak ve kibir Odysseus'un, ölüm tayfanın) | tutmadı |
+| Popper | (eğilim 12, açık soru) | evet, ilgimi çekiyor | eğilim doğrulandı |
+
+**Kiklop okumasının sonucu: kısmen.** Fark şu: başkan rahatsızlığı kişinin kendi içine koydu (ad, gurur, kimlik). Kullanıcı onu güç ilişkisine taşıdı: kararı lider verir, bedeli yanındakiler öder. Bu eğilim 3'ün yeni bir yüzü. Epiktetos'ta ve Seneca'da zalimin yanındakinin payıydı; burada liderin kararının yanındakilere faturası. Seneca'daki gibi göz yine karar verende, rahatsızlık yine bedeli ödeyende. **Ders:** iki ayrı soruda göz ile rahatsız eden aynı kişide olmayabilir; kullanıcı ikisini ayrı yerlere koyuyor.
+
+**Seriye etkisi:** Helios'un sığırları bölümü (göz Eurylokhos, tayfanın kendi kararı) bu okumanın aynası olur. Kiklop'ta lider karar verir, tayfa öder; Helios'ta tayfa karar verir, kendisi öder. Sirenler'de kulağı tıkalı kürekçiler aynı soruyu taşır. Seri boyunca ip olabilir; her bölümde söylenirse kalıba döner (eğilim 5'teki uyarı).
+
+**Popper:** doğrulandı. Odysseia'da doğal yeri dar. C serisinin (Modern Prometheuslar) okuyucusu olur: yanlışlanabilirlik, Einstein 1919. Merkeze ve OKUMA_SESI'ne.
