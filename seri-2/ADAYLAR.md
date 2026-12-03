@@ -100,6 +100,7 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | Şerit hükmü Ş1–Ş2 | 13 Ara | önerilenlerde kendi videomuz, bitiş ekranı ≥ %0,5 (sıkı ipli tek destan bundan en çok yararlanır) | şerit işlemiyor: seri ipinin gösterime katkısı yok, karar bölüm bölüm kapıya kalır |
 | Epiktetos 48. saat | 15 Ara | küçük kapılı bölüm (13 B) seride Sokrates'in ≥ %80'i | küçük kapı seride de küçük kalıyor: Helios bölümünün kapısı yeniden düşünülür |
 | Seneca 48. saat | 18 Ara | (seçimden sonra; ritmi sınar) | |
+| Dune Mesihi 48. saat (seri dışı, 19 Aralık yayın) | 21 Ara | (seçimden sonra; ek veri) kitap/film türü Dune'da da 2–4 B'de kalırsa iç verinin "havuzu açan tür mit" okuması güçlenir | Dune havuz açarsa tür değil tanıdık ad belirleyici: C (Einstein, Oppenheimer) yeniden tartılır |
 | Abone kazancı ve trafik kaynakları | her ölçümde | göz atma payı yükseliyor | yalnız aboneler izliyor (Medici, Milton örüntüsü) |
 
 ## Ritim: üç günde bir (merkezin kararı, kullanıcının önerisi, 3 Aralık)
@@ -117,7 +118,7 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | 4 Akhilleus | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
 | 5 İthaka | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
 
-Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in teslimi (20 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
+Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in son kapıları (yayın 25 Aralık; 3 Aralık takvim güncellemesi: 19 Aralık Dune Mesihi, Marcus 22, Aristoteles 25, Stanford 28 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
 
 **Kayma:** 4 Ocak merkezin önerisi; tampon tarihleri (25 Aralık Stanford, 28 Aralık Lale) kullanıcının onayında. Başlangıç kayarsa 7 Ocak'tan itibaren her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
 
