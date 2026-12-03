@@ -1,0 +1,26 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Dune Mesihi: kapak hunisi</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}#ust{position:absolute;left:0;top:0}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas><canvas id="ust" width="1920" height="1080"></canvas>
+<script src="../lib/ink.bundle.js"></script>
+<script src="../../araclar/hareket/hareket.js"></script>
+<script src="../lib/dune_cizim.js"></script>
+<script src="../lib/dune_ek.js"></script>
+<script src="../timeline.js"></script>
+<script src="../lib/film.js"></script>
+<script src="../lib/sahneler.js"></script>
+<script src="kapaklar.js"></script>
+<script>
+// kapak ana döngüsü: ?k=A..F. Yazı WebGL birleştiricisine girmez (kâğıt lifi Bebas'ı benekliyordu): üstteki 2D tuvale keskin.
+'use strict';
+const Q = new URLSearchParams(location.search), CV = document.getElementById('c'), COMP = INKC.makeComp(CV), LA = INKC.layerSet(), UST = document.getElementById('ust').getContext('2d');
+function ciz() {
+  LA.clear(); cam(LA);
+  let o = {}; try { o = KP[Q.get('k') || 'A'](LA) || {}; } catch (e) { console.log('[kapak] ' + e.message + ' ' + e.stack); }
+  COMP(LA, null, o);
+  const K = window.KAPAK_YAZI; UST.clearRect(0, 0, 1920, 1080); if (!K) return;
+  UST.font = K.px + 'px "Bebas Neue"'; UST.letterSpacing = '3px'; UST.textBaseline = 'alphabetic';
+  window.GENISLIK = K.satir.map((sat, i) => { let x = K.x; for (let j = 0; j < sat.length; j += 2) { const s = sat[j], col = sat[j + 1]; UST.shadowColor = 'rgba(0,0,0,.7)'; UST.shadowBlur = 22; UST.fillStyle = col === 'BLUE' ? `rgb(${DC.BLUE})` : col; UST.fillText(s, x, K.y + i * K.px * .94); x += UST.measureText(s).width; } return Math.round(x - K.x); });
+}
+(async () => { for (const f of ['400 40px "Bebas Neue"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'ÂâİıŞşĞğÜüÖöÇç0123456789.'); ciz(); window.READY = true; })();
+</script></body></html>

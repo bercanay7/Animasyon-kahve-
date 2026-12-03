@@ -1,0 +1,126 @@
+[
+ {
+  "ad": "Kanca",
+  "ids": [
+   "A01",
+   "A02",
+   "A03",
+   "A04"
+  ],
+  "metin": "[calmly] Bu adam kör. Ama hâlâ görüyor: kendi adına ölecek insanları. [calmly] Her şeyi önceden gördü, yine de kaçamadı. Bir tek şeyi görmedi. [calmly] Frenk Hörbırt'ın bin dokuz yüz altmış dokuz romanı Dün Mesihi; kitabın sonu bu videoda anlatılıyor. [calmly] Ben bu hikâyede geleceği bilen bir adama bakıyorum, ve bir soruya: Sonunu bildiğin bir yolu yürürsen, o yolu sen mi seçmiş olursun?",
+  "onek": "s00",
+  "karakter": 356
+ },
+ {
+  "ad": "İmparator",
+  "ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B04"
+  ],
+  "metin": "[calmly] Pol Atreydis yıllar önce çölde bir kaçaktı. Fremen denen çöl halkı onu saklamış, onunla birlikte savaşmıştı. [calmly] Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor. [calmly] Yanında iki kişi var. Biri Çani: çölde tanıyıp sevdiği Fremen kadın. Öteki Stilgar: onu ilk günden koruyan çöl reisi, şimdi sarayın en yakın adamı. [calmly] Bir de imparatoriçesi var: yenilen eski imparatorun kızı. Pol onunla yalnızca bir antlaşma için evlendi; çocukları yok.",
+  "onek": "s01",
+  "karakter": 484
+ },
+ {
+  "ad": "Hesap",
+  "ids": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06"
+  ],
+  "metin": "[calmly] Pol'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor. [calmly] Bir gün Pol, Stilgar'a eski tarih kayıtlarını okutuyor. Eski bir fatihin adını anıyor. Stilgar soruyor: O da imparatorluk askerlerinden miydi, efendim? [calmly] Pol ona milyonlarla ölçülen ölüleri sayıyor. Stilgar: Pek etkileyici sayılar değil, efendim. [calmly] Sonra Pol kendi hesabını yapıyor: En temkinli tahminle altmış bir milyar insan öldürdüm. [calmly] Doksan gezegende canlı bırakmadım. Beş yüz gezegenin direncini kırdım. Kırk inancın mensuplarını yok ettim. [calmly] Bir zamanlar çölde Pol'le yan yana yürüyen adam bu sayıları dinliyor ve ona yine efendim diyor.",
+  "onek": "s02",
+  "karakter": 642
+ },
+ {
+  "ad": "Koridor",
+  "ids": [
+   "D01",
+   "D02",
+   "D03",
+   "D04"
+  ],
+  "metin": "[calmly] Peki neden durdurmuyor? Pol geleceği görüyor; tek bir geleceği değil, önündeki bütün yolları. Kitap buna görü diyor. [calmly] Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti. [calmly] Ona göre adı ondan büyümüştü. Ölse de kaybolsa da, savaş onun adıyla yürüyecekti. [calmly] Benim gözümde bu bir dar geçit: gördüğü bütün yollar sonunda aynı yere çıkıyor, ve Pol o geçidin içinde yürüyor.",
+  "onek": "s03",
+  "karakter": 465
+ },
+ {
+  "ad": "Çocuk",
+  "ids": [
+   "E01",
+   "E02",
+   "E03",
+   "E04"
+  ],
+  "metin": "[calmly] Bir gün Çani soruyor: Çöle, kendi halkımızın arasına dönecek miyiz? Pol evet diyor, ve içinden geçiriyor: Bedelini ödemeliyim. [calmly] Yıllardır imparatoriçe, Çani'nin yemeğine gizlice bir ilaç katıyor: Çani'nin çocuğu olmasın diye. [calmly] Sonunda Çani hamile kalıyor. Pol'ün görüsü doğacak çocuğu da gösteriyor: bir kız. [calmly] Ve Çani'nin doğumda öleceğini.",
+  "onek": "s04",
+  "karakter": 337
+ },
+ {
+  "ad": "Taş yakıcı",
+  "ids": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06"
+  ],
+  "metin": "[calmly] Bir gece Pol eski bir askerinin evine çağrılıyor. Görüsünde o evi görmüş, orada ne olacağını biliyor. Yine de gidiyor. [calmly] Patlama oluyor. Pol'ün içinden şu geçiyor: Olması gerektiği gibi oldu. Biri bağırıyor: Taş yakıcı! [calmly] Taş yakıcı, patladığı yerdekilerin gözlerini yakan bir silah. Pol kör oluyor; yanındaki askerler de. [calmly] Fremen yasası açık: Kör bir adam çöle bırakılır. [calmly] Ama Pol gözsüz yürüyor, odadakileri tanıyor, bir sonraki adımı biliyor. Görü sürüyor. Ve şöyle diyor: Körlerin çöle bırakılması yasası yalnızca körler içindir. Ben kör değilim. [calmly] Bence kitabın en korkunç anı bu: gözlerini kaybeden adam, hapsini kaybetmiyor.",
+  "onek": "s05",
+  "karakter": 623
+ },
+ {
+  "ad": "Görünün sonu",
+  "ids": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05",
+   "G06"
+  ],
+  "metin": "[calmly] Doğum vakti geliyor. Pol dışarıda bekliyor. Ne olacağını biliyor. [calmly] Bir asker geliyor: Doğum, efendim. Pol ondan önce söylüyor: Öldü. Sesini duydum. [calmly] İçeri giriyor. İki bebek var. Kitap onun aklından şunu geçiriyor: Görü yalnızca bir kız göstermişti. [calmly] Pol'ün göremediği tek şey, kendi oğluydu. [calmly] Görü onu en gerekli yerde yarı yolda bırakmıştı. [calmly] Ve kendine şunu söylüyor: Başka yol yoktu. Bu ölüm Çani için daha çabuktu, daha merhametliydi; düşmanları çocuklarını rehin alacak, onu bir kafeste sergileyecekti.",
+  "onek": "s06",
+  "karakter": 502
+ },
+ {
+  "ad": "Çöl",
+  "ids": [
+   "H01",
+   "H02",
+   "H03"
+  ],
+  "metin": "[calmly] Pol iki çocuğuna ad veriyor; oğluna kendi babasının adını. [calmly] Sonra Fremen yasasına uyuyor: körler çöle gider. Pol tek başına çöle yürüyor. [calmly] Onu çölün kenarına kadar götüren asker dönüyor ve Pol'ün arkasından seslendiği sözü aktarıyor: Artık özgürüm.",
+  "onek": "s07",
+  "karakter": 246
+ },
+ {
+  "ad": "İki okur",
+  "ids": [
+   "I01",
+   "I02",
+   "I03"
+  ],
+  "metin": "[calmly] Hörbırt bu kitabı yazdığında, Dün'ü ilk yayımlayan derginin editörü Con Kembıl onu reddetti. [calmly] Mektubunda Pol'ü, kendi iradesine karşı, acımasız ve yıkıcı bir kaderin elinde çaresiz bir piyon olarak görüyordu. Okurlar kahraman istiyordu, anti-kahraman değil. [calmly] Hörbırt ise yıllar sonra, bin dokuz yüz seksende, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
+  "onek": "s08",
+  "karakter": 472
+ },
+ {
+  "ad": "Kapanış",
+  "ids": [
+   "J01",
+   "J02",
+   "J03",
+   "J04"
+  ],
+  "metin": "[calmly] Pol çöle yürüdü ve özgür olduğunu söyledi. Bu adımı da önceden görmüş müydü? Kitap bunu söylemiyor. [calmly] Bir okumaya göre o yürüyüş, görünün göstermediği ilk adımdı. Bir başkasına göre koridorun son metresi. [calmly] Sonunu bildiğin bir yolu yürürsen, onu sen mi seçmiş olursun? [calmly] Yarattığı şey kendinden büyüyen bir adam daha var: Viktor Frankenştayn. Onun hikâyesi şimdi ekranda.",
+  "onek": "s09",
+  "karakter": 365
+ }
+]

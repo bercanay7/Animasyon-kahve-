@@ -189,3 +189,9 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | AR1 | 0:30'da elde tutma ≥ seri medyanı (Sokrates–Marcus'un 0:30 değerlerinin medyanı); kanca sondan açılıyor ve ilk 15 sn'de iki kapağın vaadi (vasiyet, kâse) görünüyor | önceki dört kanca şimdiki zamanda sahneyle açıldı; sondan açılış bu bölümde ilk kez | Studio elde tutma, `araclar/analiz/elde_tutma.py` | |
 | AR2 | Ortalama izleme yüzdesi seri medyanının ≥ 5 puan üstünde; film 6:14,8 (seride en kısa; tahmin yazılırken 6:26) | "uzunluk tutmayı bozmaz" kuralına karşı sınama: kısalık tek başına yüzdeyi yükseltir mi, yoksa yüzde süreye bağlı değil mi? Yüzde yükselip izlenme süresi düşerse kısalık kazanç değil | Studio ortalama izleme %, ortalama izlenme süresi | |
 | AR3 | Bitiş ekranındaki Sokrates öğesine tıklama, serinin önceki bölümlerindeki "sıradaki bölüm" öğelerinin medyanının üstünde | son bölüm başa dönüyor; başlık Sokrates'i adıyla anıyor | Studio bitiş ekranı öğe tıklama oranı | |
+
+## Dune Mesihi (yayın 9 Aralık 18:00; 48. saat 11 Aralık, 7. gün 16 Aralık; film vizyonu 18 Aralık sonrası ek ölçüm; kaynak `dune-mesihi/tahminler.md`)
+
+- **DM1 (film dalgası, arama):** 7. günde arama trafiği payı kanal medyanının (~%5–8, eski videolarda 7 günde aramadan 5–11 görüntüleme) üstünde olur: **≥ %15**. Gerekçe: "dune mesihi özet" niyeti tam bizim anlatımımız ve film öncesi ilgi artıyor. 18–25 Aralık arası arama payı 7. günün de üstüne çıkar (ikinci ölçüm).
+- **DM2 (tutma, kanca):** 0:30'da kalan ≥ %65 (medyan %61). Gerekçe: ilk iki cümle iki kapağın vaadini 5 sn içinde karşılıyor, kimlik + sürpriz uyarısı tek cümle, hikâye ~0:25'te başlıyor.
+- **DM3 (somut olay):** en büyük içerik kaybı (eğride ±3 puanı aşan ilk düşüş) "İki okur" bölümünde (I01–I03, Campbell ve Herbert), hikâye bitip yorum başlayınca olur; C bölümündeki sayılar (altmış bir milyar) ise düz ya da yükselen kalır. Tutmazsa: okuyucu sahnesi mektup nesnesiyle olay gibi tutuyor demektir.
