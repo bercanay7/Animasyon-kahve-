@@ -14,8 +14,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
 - `filozoflar/DERLEME.md`: seri sonrası takvim
 
 ## Takvim
-- Seri sonrası takvim kullanıcıyla planlanıyor (tampon videolar tarihsiz). Derleme önerisi 1 Ocak.
-- Yeni serinin ilk bölümü **en erken 4 Ocak 2027 pazartesi 18:00** (merkezin önerisi, kullanıcının onayını bekliyor); merkez kesinleştirir.
+- Seri sonrası takvim kesin (3 Aralık): Dune 25 Aralık, Stanford 28 Aralık, derleme 1 Ocak.
+- Yeni serinin ilk bölümü **4 Ocak 2027 pazartesi 18:00** (kullanıcının onayı, 3 Aralık). Öncesi: 25 Aralık *Dune Mesihi*, 28 Aralık Stanford, 1 Ocak derleme.
 - **Ritim: üç günde bir** (kullanıcının önerisi, 3 Aralık; merkez kabul etti). Gerekçe: üç gün, her bölümün 48. saat ölçümünü bir sonrakinden önce alır ve ilk seride kredi ve kapılar bu hıza yetti. Bölüm başına seslendirme ~14–15 bin kredi; üç günde bir ayda ~10 video, ~150 bin kredi demek. Planın bu kotaya ve kapı takvimine sığdığını göster; sığmıyorsa nerede sıkıştığını yaz. Ritim, ilk serinin 48. saat verisiyle yeniden sınanır.
 - **Veri günleri:**
   - Sokrates 48. saat: 12 Aralık
