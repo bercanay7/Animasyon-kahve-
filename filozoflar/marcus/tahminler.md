@@ -1,6 +1,6 @@
 # Marcus Aurelius: sınanabilir tahminler (yayından önce; merkez birleştirmede `analiz/tahminler.md`'ye taşır)
 
-Yazıldı: 2 Aralık 2026 (senaryo rev1; K2'de son hâli). Ölçüm: 48. saat (24 Aralık 2026 18:00) ve 7. gün.
+Yazıldı: 2 Aralık 2026 (senaryo rev1; K2'de son hâli). Ölçüm: 48. saat (21 Aralık 2026 18:00) ve 7. gün (26 Aralık).
 
 | # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
 |---|---|---|---|---|
