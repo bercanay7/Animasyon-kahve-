@@ -1,6 +1,6 @@
 # Bölüm 1: Kiklop (brif taslağı; seri-2 planlama sohbetinden, 3 Aralık 2026)
 
-**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim 16 Aralık'ta; K1 en geç 20 Aralık. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim en geç 19 Aralık'ta; K1 21 Aralık. Biçim: `filozoflar/aristoteles/BRIEF.md`.
 
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 

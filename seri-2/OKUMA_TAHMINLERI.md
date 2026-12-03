@@ -24,7 +24,7 @@ Usul `kanal/OKUMA_SESI.md`: önce başkanın "kullanıcının gözüyle" tahmini
 ### 3 Aralık, seçenekli dört soru (kullanıcı seçeneklerden seçti, kendi cümlesi yok)
 | Soru | Tahmin (ilk seçenek) | Kullanıcının seçimi | Sonuç |
 |---|---|---|---|
-| Seri | Odysseia | Odysseia | tuttu (tercih; seçim yine 16 Aralık verisiyle merkezde) |
+| Seri | Odysseia | Odysseia | tuttu (tercih; seçim 19 Aralık'ta, veriyle, merkezde) |
 | Kiklop: göz | adını haykıran Odysseus | adını haykıran Odysseus | tuttu |
 | Kiklop: rahatsız eden | ad bırakma isteği (kendini silmek / adını duyurmak) | **bedeli yanındakiler öder** (merak ve kibir Odysseus'un, ölüm tayfanın) | tutmadı |
 | Popper | (eğilim 12, açık soru) | evet, ilgimi çekiyor | eğilim doğrulandı |

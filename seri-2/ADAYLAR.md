@@ -1,6 +1,6 @@
 # İkinci seri: adaylar ve ölçü (3 Aralık 2026, seri-2 planlama sohbeti)
 
-Brif: `seri-2/BRIEF.md`. Bu belge kısa listedir; **seçim değildir**. Seçim 12–15 Aralık verisinden sonra, en geç 16 Aralık'ta merkeze sunulur (aşağıda "Veri günlerinde ne değişir").
+Brif: `seri-2/BRIEF.md`. Bu belge kısa listedir; **seçim değildir**. Seçim 11–18 Aralık verisinden sonra, en geç 19 Aralık'ta merkeze sunulur (takvim son hâli, merkez 3 Aralık: Dune 9 Aralık, seri 13–25 Aralık) (aşağıda "Veri günlerinde ne değişir").
 
 Ölçü: `araclar/talep/talep.py` (ilk 10 medyanı / son 12 ayın videoları: sayı, medyan), `iki_dil.py`. Bütün sorgular niyetli yazıldı ("… kimdir", "… hikayesi", "… deneyi"). Tek kanal uyarısı çıkanlar ayrıca işaretli. Ölçüm 3 Aralık 2026. Küçük örnek: sayı işaret koyar, karar vermez. Kontrol satırları: "sisifos" 71 B / 27 B, "sokrates hikayesi" 142 B / 106 B (merkezin ölçümü).
 
@@ -78,12 +78,13 @@ Aleyhine:
 - Turing seçilirse kendine zarar ve kimlik konusu ayrı titizlik ister.
 - Seri bugünün siyasetine en yakın aday.
 
-## Veri günlerinde ne değişir (seçim 16 Aralık)
-- **12 Aralık, Sokrates 48. saat:** filozof serisinin ilk bölümü medyanı geçtiyse "antik dünya + vazo + bedel" biçimi tuttu demektir: A güçlenir (aynı motor, aynı kitle). Geçmediyse sorun biçimde mi konuda mı, ona bakılır; C ve B ayrı dünyalar olarak öne çıkar.
+## Veri günlerinde ne değişir (seçim 19 Aralık)
+- **11 Aralık, Dune Mesihi 48. saat** (seri dışı, kitap/film): tür sınaması, aşağıdaki tabloda.
+- **15 Aralık, Sokrates 48. saat:** filozof serisinin ilk bölümü medyanı geçtiyse "antik dünya + vazo + bedel" biçimi tuttu demektir: A güçlenir (aynı motor, aynı kitle). Geçmediyse sorun biçimde mi konuda mı, ona bakılır; C ve B ayrı dünyalar olarak öne çıkar.
 - **13 Aralık, şerit hükmü (Ş1–Ş2):** seri içi bitiş ekranı ve öneri bağı çalışıyorsa tek destanın sıkı ipi (A) en çok bundan yararlanır.
-- **15 ve 18 Aralık, Epiktetos ve Seneca 48. saat:** ritim kararı (aşağıda) ve küçük kapılı bölümün (Epiktetos 13 B) seride ne aldığı. A'nın zayıf kapılı bölümü (Helios'un sığırları) bu ölçüyle tartılır.
+- **18 Aralık, Epiktetos 48. saat** (Seneca'nınki 21 Aralık, seçimden sonra): ritim kararı (aşağıda) ve küçük kapılı bölümün (Epiktetos 13 B) seride ne aldığı. A'nın zayıf kapılı bölümü (Helios'un sığırları) bu ölçüyle tartılır.
 
-## Kanalın kendi verisi (iç veri; 16 Aralık'ta doldurulur, seçimde ağır basar)
+## Kanalın kendi verisi (iç veri; 19 Aralık'ta doldurulur, seçimde ağır basar)
 Brif güncellemesi (3 Aralık): dış talep ile Studio verisi çelişirse ikisi de yazılır, iç veri ağır basar.
 
 **Bugün eldeki iç veri** (`analiz/2026-11-17-kanal-ortalamasi.md`, ömür boyu gösterim):
@@ -93,14 +94,14 @@ Brif güncellemesi (3 Aralık): dış talep ile Studio verisi çelişirse ikisi 
 
 Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus); kitap videoları dar kalıyor. **İç veri A'yı (mit, vazo) destekliyor, B'yi (kitap okuyucusu Zweig) zayıflatıyor.** Dış talep de aynı yönde, çelişki yok. Ama Sisifos'un dalgası tek olaydı. Son dört mit ve kitap videosu aynı 2–4 B havuzunda kaldı: konu türünden çok havuzun kendisi sorun olabilir.
 
-**16 Aralık'ta tabloya girecekler:**
+**19 Aralık'ta tabloya girecekler:**
 | Veri | Gün | A'yı güçlendirir | A'yı zayıflatır |
 |---|---|---|---|
-| Sokrates 48. saat (gösterim, TO, 0:30, TV payı) | 12 Ara | gösterim ≥ 4 B ya da TO ≥ %2 (antik dünya + vazo yeniden havuz açıyor) | 2–3 B ve TO ≤ %1,8 (tür değil havuz sorunu: seçim dış talebe ve okumaya kalır) |
+| Dune Mesihi 48. saat (seri dışı, 9 Aralık yayın) | 11 Ara | kitap/film türü Dune'da da 2–4 B'de kalırsa "havuzu açan tür mit" okuması güçlenir | Dune havuz açarsa tür değil tanıdık ad belirleyici: C (Einstein, Oppenheimer) yeniden tartılır |
+| Sokrates 48. saat (gösterim, TO, 0:30, TV payı) | 15 Ara | gösterim ≥ 4 B ya da TO ≥ %2 (antik dünya + vazo yeniden havuz açıyor) | 2–3 B ve TO ≤ %1,8 (tür değil havuz sorunu: seçim dış talebe ve okumaya kalır) |
 | Şerit hükmü Ş1–Ş2 | 13 Ara | önerilenlerde kendi videomuz, bitiş ekranı ≥ %0,5 (sıkı ipli tek destan bundan en çok yararlanır) | şerit işlemiyor: seri ipinin gösterime katkısı yok, karar bölüm bölüm kapıya kalır |
-| Epiktetos 48. saat | 15 Ara | küçük kapılı bölüm (13 B) seride Sokrates'in ≥ %80'i | küçük kapı seride de küçük kalıyor: Helios bölümünün kapısı yeniden düşünülür |
-| Seneca 48. saat | 18 Ara | (seçimden sonra; ritmi sınar) | |
-| Dune Mesihi 48. saat (seri dışı, 19 Aralık yayın) | 21 Ara | (seçimden sonra; ek veri) kitap/film türü Dune'da da 2–4 B'de kalırsa iç verinin "havuzu açan tür mit" okuması güçlenir | Dune havuz açarsa tür değil tanıdık ad belirleyici: C (Einstein, Oppenheimer) yeniden tartılır |
+| Epiktetos 48. saat | 18 Ara | küçük kapılı bölüm (13 B) seride Sokrates'in ≥ %80'i | küçük kapı seride de küçük kalıyor: Helios bölümünün kapısı yeniden düşünülür |
+| Seneca 48. saat | 21 Ara | (seçimden sonra; ritmi sınar) | |
 | Abone kazancı ve trafik kaynakları | her ölçümde | göz atma payı yükseliyor | yalnız aboneler izliyor (Medici, Milton örüntüsü) |
 
 ## Ritim: üç günde bir (merkezin kararı, kullanıcının önerisi, 3 Aralık)
@@ -108,27 +109,27 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 
 **Düzenin temeli: bir bölüm önde.** Bölüm N yayına girdiğinde bölüm N+1 teslim edilmiş olur. İlk serideki K4 sıkışmasının ilacı ritim değil bu tampon.
 
-**Kapı takvimi** (seçim 16 Aralık; üç kapı, `YONETIM_FARKLARI.md`):
+**Kapı takvimi** (seçim en geç 19 Aralık; üç kapı, `YONETIM_FARKLARI.md`):
 | | K0 seri | K1 paketleme | K2 senaryo + Fable + seslendirme | K3 teslim | Yayın |
 |---|---|---|---|---|---|
-| Seri motoru + beş okuma | 17–22 Ara | | | | |
-| 1 Kiklop | | 20 Ara | 23 Ara | 29 Ara | 4 Oca |
-| 2 Sirenler | | 22 Ara | 26 Ara | 1 Oca | 7 Oca |
+| Seri motoru + beş okuma | 19–23 Ara (deniz ilkelleri 13 Aralık'tan) | | | | |
+| 1 Kiklop | | 21 Ara | 24 Ara | 30 Ara | 4 Oca |
+| 2 Sirenler | | 23 Ara | 27 Ara | 1 Oca | 7 Oca |
 | 3 Helios | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
 | 4 Akhilleus | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
 | 5 İthaka | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
 
-Her bölüm sohbetinde K1'den teslime ~9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru (dalga, gemi, direk) 17–22 Aralık'a, Aristoteles'in son kapıları (yayın 25 Aralık; 3 Aralık takvim güncellemesi: 19 Aralık Dune Mesihi, Marcus 22, Aristoteles 25, Stanford 28 Aralık) ve derlemeyle aynı haftaya düşüyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
+Her bölüm sohbetinde K1'den teslime ~8–9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Sıkışabilecek yer K0: seri motoru 19–23 Aralık'a, Aristoteles'in son kapıları (takvim son hâli, 3 Aralık: Dune 9 Aralık, seri 13–25 Aralık, Stanford 28 Aralık, derleme 1 Ocak) ve derlemeyle aynı haftaya düşüyor. Seçim üç gün geç (19 Aralık) olduğu için K0 ile Kiklop K1'i (21 Aralık) üst üste biniyor. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
 
-**Kayma:** 4 Ocak merkezin önerisi; tampon tarihleri (25 Aralık Stanford, 28 Aralık Lale) kullanıcının onayında. Başlangıç kayarsa 7 Ocak'tan itibaren her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
+**Kayma:** 4 Ocak merkezin önerisi; Stanford 28 Aralık, derleme 1 Ocak (merkez, 3 Aralık). Başlangıç kayarsa 7 Ocak'tan itibaren her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
 
 **Kredi** (~150 B/ay):
 - **Seri toplamı ~75 B:** bölüm başına ~15 B; Sokrates 21 B'nin üst sınırıyla 5 × 21 = 105 B.
-- **Seslendirme günleri:** 23 Aralık – 5 Ocak; Aralık'ta 2–3 bölüm (~30–45 B), Ocak'ta 2–3 bölüm.
+- **Seslendirme günleri:** 24 Aralık – 5 Ocak; Aralık'ta 2–3 bölüm (~30–45 B), Ocak'ta 2–3 bölüm.
 - **Aralık'ın yükü:** Aralık'ta filozof serisi ~75 B harcadı (Sokrates 21 + Epiktetos 15 + Seneca 15 + Marcus 14 + Aristoteles 10). Kota takvim ayıyla yenileniyorsa Aralık'ta ~75 B kalıyor ve Odysseia'nın Aralık payı sığıyor.
 - **Ocak:** seri dışında üç günde bir sürerse ayda ~10 video, ~150 B. Odysseia'nın Ocak payı (~30–45 B) ile seri sonrası 19, 22, 25, 28, 31 Ocak videoları (~75 B) toplam ~105–120 B; sığıyor. Tampon videolar (Stanford, Lale, Çernobil) seslendirilmiş, ek kredi istemiyor.
-- **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 23 Aralık – 5 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
+- **Sıkışma noktası:** kotanın yenilenme günü bilinmiyor (`account_get_usage` izin istiyor). Yenilenme ayın ortasındaysa 24 Aralık – 5 Ocak seslendirmeleri tek döneme düşer: Aralık'ın 75 B'si + Odysseia 75 B = 150 B, sınırda ve 21 B'lik bir bölüm aşırır. **Önlem:**
   - Kalan krediyi ve yenilenme gününü merkez kullanıcıya soruyor (3 Aralık); cevap buraya işlenir.
   - Gerekirse çekim ölçümle seçilir (Marcus `secim.json`): hızı ölçü içinde olan bölümde ikinci çekim alınmaz. Bu bölüm başına ~%40 tasarruf eder; tekrar değil, çekim sayısının azalması.
 
-**Yeniden konuşma eşiği** (dört gün varsayılan değil): Epiktetos'un 48 saatlik gösterimi (15 Aralık) Sokrates'inkinin %80'inin altındaysa ya da Sokrates'in günlük gösterimi Epiktetos çıkınca düşüyorsa, ritim kullanıcıyla yeniden konuşulur. Üç günlük aralıkta bölümler birbirinin denemesini yiyor olabilir.
+**Yeniden konuşma eşiği** (dört gün varsayılan değil): Epiktetos'un 48 saatlik gösterimi (18 Aralık) Sokrates'inkinin %80'inin altındaysa ya da Sokrates'in günlük gösterimi Epiktetos çıkınca düşüyorsa, ritim kullanıcıyla yeniden konuşulur. Üç günlük aralıkta bölümler birbirinin denemesini yiyor olabilir.
