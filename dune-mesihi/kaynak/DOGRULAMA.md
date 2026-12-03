@@ -36,3 +36,17 @@ Anlatımda alıntılar İngilizce özgünden kendi Türkçemizle; Türkçe çevi
 
 ## Türkçe baskı (yalnız künye)
 *Dune Mesihi*, İthaki, çev. Dost Körpe (önce Kabalcı 2008). Alıntılanmaz.
+
+## İkinci tur (3 Aralık; alt ajan, başkanın spot-check'leri işaretli)
+Uyarı: Open Library araması bu turda kararsız çalıştı; "bulunamadı" metinde olmadığı anlamına gelmez.
+| # | Olay / söz | Yer | Durum | Senaryoda |
+|---|---|---|---|---|
+| K14 | Paul taş yakıcının patlayacağı evi görüsünde görmüş, yine gidiyor: "Otheym's house, Fate's house" · "an odd sense of fulfillment. It went the way it must. 'Stone burner!' someone screamed." | B87; `dunemessiah0000unse` | ✔ başkan (iki satır) | F01, F01b |
+| K15 | Chani'nin ölümünü önceden görmesi ve kabulü: "'Yes,' he whispered. And he thought: I must pay the price." (sietch'te doğum isteğine) · ölüm anında "This was the way the vision went. Chani is dead." | B75 s. 38–39; B87 son bölüm | alt ajan buldu; **başkan tekrar edemedi** (arama kararsız) | E05, E06, G02 |
+| K16 | "Chani, beloved, believe me that this death was quicker for you… and kinder." · "There was no other way." | B87/B75, sayfa okunamadı | alt ajan; başkan tekrar edemedi | G02b; K4'ten önce sayfası bulunamazsa ses yamasıyla çıkar |
+| K17 | Başka zaman çizgilerinde "worse possibilities than accepting godhead for himself. Much worse." | B87/B75 | bakış açısı belirsiz (Gilde dümencisi olabilir) | **kullanılmadı** |
+| K12 | "Twelve years of Muad'dib's Jihad" (Bronso bölümü); "birinci romandan 12 yıl sonra" yalnız ikincil (Touponce 1988) | B87 | kısmen | "yıllar" dendi, sayı yok |
+| K5b | "They were thinking of Muad'dib's blind-sight… By their law, a blind man should be abandoned in the desert." | B87 | doğrulandı | F03 |
+| K8 | Son: çöle yürüyüş, "now I am free", arama ekibi yok, Stilgar'ın suyu çöle vermesi | yalnız özet (LitCharts 24) | **"now I am free" doğrulanamadı** | yürüyüş olay olarak (H02); söz ve arama ekibi yok |
+| H4b | Campbell, 12 Ağustos 1968: "our central character, who is a helpless pawn manipulated against his will, by a cruel, destructive fate" · "they want heroes—not anti-heroes" | B. Herbert ve K. J. Anderson, *The Road to Dune* (2005; sayfa okunamadı); T. O'Reilly, *Frank Herbert* (1981), 9. bölüm (✔ başkan "helpless pawn manipulated") | doğrulandı (iki aktarım, küçük sözcük farkı) | I02 tırnaksız aktarım; "Pawn of Fate" yalnız O'Reilly: kullanılmadı |
+| — | Saldırıyı kimin düzenlediği | yalnız özet | doğrulanamadı | anlatımda yok |

@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile)",
- "revizyon": "rev1 (3 Aralık 2026): K1 iskeletinden ilk taslak; kaynak ikinci turu ve Fable okuması bekleniyor",
+ "revizyon": "rev2 (3 Aralık 2026): kaynak ikinci turu işlendi (taş yakıcıyı önceden görüp gitmesi, Chani'nin ölümünü kabul, Campbell aktarımı); Fable okuması bekleniyor",
  "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Cihad', 'kutsal savaş', Hitler adı yok (merkez, durdurucu).",
  "segments": [
   {
@@ -145,13 +145,6 @@
    "isaret": "M imge"
   },
   {
-   "id": "E01",
-   "bolum": "Çocuk",
-   "tts": "[calmly] Sarayda ona karşı bir komplo kuruluyor; Pol onu da görüyor.",
-   "alt": "Sarayda ona karşı bir komplo kuruluyor; Paul onu da görüyor.",
-   "kaynak": "K13 (ikinci tur): komployu görüp yolunu değiştirmemesi doğrulanacak; doğrulanmazsa ikinci yarı çıkar."
-  },
-  {
    "id": "E02",
    "bolum": "Çocuk",
    "tts": "[calmly] Yıllardır imparatoriçe, Çani'nin yemeğine gizlice bir ilaç katıyor: Çani'nin çocuğu olmasın diye.",
@@ -174,11 +167,34 @@
    "isaret": "T merak M3"
   },
   {
+   "id": "E05",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Görü ona bir şey daha gösteriyor: Çani doğumda ölecek.",
+   "alt": "Görü ona bir şey daha gösteriyor: Chani doğumda ölecek.",
+   "kaynak": "K15 (ikinci tur, alt ajan): Paul ölümün türünü önceden görüyor ('he had a particular death…'; 'This was the way the vision went. Chani is dead.').",
+   "isaret": "bedel ekilir"
+  },
+  {
+   "id": "E06",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Çani doğumu çölde, kendi halkının arasında yapmak istiyor. Pol evet diyor ve içinden geçiriyor: Bedelini ödemeliyim.",
+   "alt": "Chani doğumu çölde, kendi halkının arasında yapmak istiyor. Paul evet diyor ve içinden geçiriyor: Bedelini ödemeliyim.",
+   "kaynak": "K15 B75 s. 38–39: 'Yes, he whispered. And he thought: I must pay the price.' (alt ajan buldu; başkan araçla tekrar edemedi, arama kararsız). Sietch → çöldeki halkı.",
+   "isaret": "TEPKİ 1 (kabul)"
+  },
+  {
    "id": "F01",
    "bolum": "Taş yakıcı",
-   "tts": "[calmly] Bir gece şehirde bir saldırı oluyor. Biri bağırıyor: Taş yakıcı!",
-   "alt": "Bir gece şehirde bir saldırı oluyor. Biri bağırıyor: Taş yakıcı!",
-   "kaynak": "K4: \"'Stone burner!' someone screamed.\""
+   "tts": "[calmly] Bir gece Pol şehirde bir eve gidiyor. Görüsünde o evi görmüş, orada ne olacağını biliyor. Yine de gidiyor.",
+   "alt": "Bir gece Paul şehirde bir eve gidiyor. Görüsünde o evi görmüş, orada ne olacağını biliyor. Yine de gidiyor.",
+   "kaynak": "K14 B87: Otheym's house, Fate's house (✔ başkan); LitCharts 18 'Fulfilling his vision'."
+  },
+  {
+   "id": "F01b",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Patlama oluyor. Kitap onun içinden şunu geçiriyor: Olması gerektiği gibi oldu. Biri bağırıyor: Taş yakıcı!",
+   "alt": "Patlama oluyor. Kitap onun içinden şunu geçiriyor: Olması gerektiği gibi oldu. Biri bağırıyor: Taş yakıcı!",
+   "kaynak": "K14: 'an odd sense of fulfillment. It went the way it must. Stone burner! someone screamed.' (✔ başkan, dunemessiah0000unse)."
   },
   {
    "id": "F02",
@@ -221,17 +237,25 @@
   {
    "id": "G01",
    "bolum": "Görünün sonu",
-   "tts": "[calmly] Doğum günü geliyor. Pol, Çani'nin yanında.",
-   "alt": "Doğum günü geliyor. Paul, Chani'nin yanında.",
-   "kaynak": "K7. K13 (ölümü önceden görmesi) doğrulanırsa: 'Ne olacağını biliyor.' eklenir."
+   "tts": "[calmly] Doğum günü geliyor. Pol, Çani'nin yanında. Ne olacağını biliyor.",
+   "alt": "Doğum günü geliyor. Paul, Chani'nin yanında. Ne olacağını biliyor.",
+   "kaynak": "K7, K15."
   },
   {
    "id": "G02",
    "bolum": "Görünün sonu",
-   "tts": "[calmly] Çani doğumda ölüyor.",
-   "alt": "Chani doğumda ölüyor.",
-   "kaynak": "K7 ('Chani is dead').",
+   "tts": "[calmly] Çani doğumda ölüyor. Görü böyle gitmişti.",
+   "alt": "Chani doğumda ölüyor. Görü böyle gitmişti.",
+   "kaynak": "K7, K15: 'This was the way the vision went. Chani is dead.'",
    "isaret": "bedel"
+  },
+  {
+   "id": "G02b",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Pol içinden ona sesleniyor: İnan bana, bu ölüm senin için daha çabuktu, daha merhametliydi. Başka yol yoktu.",
+   "alt": "Paul içinden ona sesleniyor: İnan bana, bu ölüm senin için daha çabuktu, daha merhametliydi. Başka yol yoktu.",
+   "kaynak": "K16 (alt ajan; sayfa okunamadı): 'Chani, beloved, believe me that this death was quicker for you… and kinder.' + 'There was no other way.' Hapsin özü: Paul ölümler arasından seçiyor. Sayfa doğrulanamazsa çıkar.",
+   "isaret": "M (okumanın kanıtı)"
   },
   {
    "id": "G03",
@@ -278,13 +302,6 @@
    "isaret": "TEPKİ"
   },
   {
-   "id": "H03",
-   "bolum": "Çöl",
-   "tts": "[calmly] Fremenler onu aramaya kimseyi göndermiyor. Çöle yürüyen körün nereye gittiğini bilirler.",
-   "alt": "Fremenler onu aramaya kimseyi göndermiyor. Çöle yürüyen körün nereye gittiğini bilirler.",
-   "kaynak": "K8 (LitCharts 24: arama ekibi yok; körlerin çölde öldüğü gelenek). İkinci turda metin; doğrulanmazsa çıkar."
-  },
-  {
    "id": "I01",
    "bolum": "İki okur",
    "tts": "[calmly] Hörbırt bu kitabı bitirdiğinde, Dün'ü ilk yayımlayan derginin editörü Con Kembıl onu reddetti.",
@@ -294,9 +311,9 @@
   {
    "id": "I02",
    "bolum": "İki okur",
-   "tts": "[calmly] Mektubunda, bir aktarıma göre, şunu söylüyordu: Pol bu kitapta artık bir kahraman değil, kaderin çaresiz bir piyonu. Okurlar kahraman ister.",
-   "alt": "Mektubunda, bir aktarıma göre, şunu söylüyordu: Paul bu kitapta artık bir kahraman değil, kaderin çaresiz bir piyonu. Okurlar kahraman ister.",
-   "kaynak": "H4: 'he is not a Hero—he's simply a helpless Pawn of Fate', '[readers] want heroes—not anti-heroes' (12 Ağustos 1968; O'Reilly aktarımı). Özgün künye doğrulanmazsa 'bir aktarıma göre' kalır, tırnak yok."
+   "tts": "[calmly] Mektubunda Pol'ü, kendi iradesine karşı, acımasız ve yıkıcı bir kaderin elinde çaresiz bir piyon olarak görüyordu. Okurlar kahraman istiyordu, anti-kahraman değil.",
+   "alt": "Mektubunda Paul'ü, kendi iradesine karşı, acımasız ve yıkıcı bir kaderin elinde çaresiz bir piyon olarak görüyordu. Okurlar kahraman istiyordu, anti-kahraman değil.",
+   "kaynak": "H4: Campbell, 12 Ağustos 1968: 'a helpless pawn manipulated against his will, by a cruel, destructive fate' ve 'they want heroes—not anti-heroes' (B. Herbert ve K. J. Anderson, The Road to Dune, 2005; T. O'Reilly, Frank Herbert, 1981, 9. bölüm (✔ başkan 'helpless pawn manipulated'); küçük sözcük farkıyla). Tırnaksız aktarım. 'Pawn of Fate' yalnız O'Reilly'de: kullanılmadı."
   },
   {
    "id": "I03",
