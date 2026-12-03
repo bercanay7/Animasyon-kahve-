@@ -1,0 +1,87 @@
+# A. S. L. Farquharson, The Meditations of the Emperor Marcus Antoninus, cilt 1, Oxford 1944, Giriş (seçmeler). Yazar ö. 1942; eser ölümünden sonra 1944'te yayımlandı: iki ölçüyle de (ölümden 70 yıl / yayımdan 70 yıl) Türkiye'de kamu malı. Wikisource'ta kamu malı olarak yayımlı.
+# Kaynak: en.wikisource.org Page:Meditations_of_the_Emperor_Marcus_Antoninus_-_Volume_1_-_Farquharson_1944.pdf/24–26 (ham vikimetin, indirme 2 Aralık 2026) ve archive.org "the-meditations-of-the-emperor-marcus-antoninus-1" djvu.txt (Wikisource dışa aktarımı).
+# Arethas'ın mektubunun Yunancası buradaki dipnotta (Cod. Mosquensis 315 f. 115r, ed. Sonny, Philologus 54, 1895, s. 182). Sonny'nin baskısına erişilemedi; Wikisource dizgisinde bariz dizgi hataları var (DOGRULAMA.md'de düzeltilmiş okuma).
+
+00001  --- Wikisource Page: ...Farquharson_1944.pdf/24 (giriş s. xvi): Themistios ve HA Avidius Cassius ---
+00002  recalls a word used by the biographer of Avidius Cassius, [DİPNOT: 'Iturus ad bellum Marcomannicum, timentibus cunctis ne quid fatale proveniret, rogatus sit non adulatione sed serio ut praecepta philosophiae ederet. nec ille timuit sed per ordinem paraineseos (hoc est praeceptionum) per triduum disputavit.' Hist. Aug. vi. 3. 6–7, cf. Aurel. Victor, De Caes. 16. 9. The date of this extravagant life of Avidius Cassius is generally put in Julian's reign—see Baynes, Hist. Augusta, p. 84.] whose work belongs to about this date. He says: 'Antoninus, on the eve of his departure for the Marcomannic war, was invited not from flattery but seriously to publish his philosophic precepts. Accordingly, for three successive days, the emperor disputed publicly in a series of Exhortations.' If it is true that this biography and others in the Historia Augusta were composed under the influence of Julian, to justify his political ideals, we see that the writer states here the view which contemporaries had adopted of the Meditations, viz. that they were admonitions intended for the world. Many years later the fiction has altered, and they are thought to be Offices written for the behoof of Commodus, as Cicero wrote his famous Offices for his son Marcus. Still later we find them described in a manuscript of extracts from the Meditations as the Second Manual of Epictetus! After Themistius, darkness falls again. There is no extract, such as we might well have expected, in the ample store of prose and poetry in the Eclogues of Johannes Stobaeus circa a.d. 450. We have to wait more than four centuries for the next notice of the book.
+00003  
+00004  
+00005  III. The Meditations from the Ninth to the Fifteenth Century
+00006  
+00007  Arethas, the deacon of Patras who was afterwards Archbishop of Caesarea in Cappadocia, a follower of Photius and fellow worker in the revival of Greek literature at the end of the ninth century (circa a.d. 850–935), was a great collector of manuscripts. Writing at some date before 907, when he was a bishop, to Demetrius,
+00008  --- Wikisource Page: .../25 (giriş s. xvii): Arethas'ın Demetrios'a mektubu; dipnotta Yunancası ---
+00009  Archbishop of Heracleia, he sends him an ancient volume of the Meditations: 'I have had for some time an old copy of the Emperor Marcus' most profitable book, so old indeed that it is altogether falling to pieces. . . . This I have had copied and am able to hand down to posterity in its new dress. . . . Thinking accordingly that it would be a sign of a grudging disposition to retain what is a duplicate, I designed to make your Holiness the inheritor of my former possession.' [DİPNOT: Μάρκου τοῡ αὐτοκράτορος τὸ μεγαλωφελέστατον βιβλίον παλαιὸν μὲν καὶ πρὸ τοῡ ἔχων, οὐ μὴν ὄτι καὶ παντάπασι διερρυηκὸς καὶ τοῡ χρησίμου ἑαυτοῡ τοῖς πουλομένοις βασκήναντος, ὄμως ἐπεὶ τὸ νῡν ἐξεγένετό μοι ἐκεῖθεν ἀντιγράψαι καὶ νεαρὸν αὖθις τοῖς μεθ' ἡμᾶς παραπέμψαι, διττὸν δὲ τοῡτο κεκτῆσθαι ἑτέρου μηδὲ καθ' ἐν ἔχοντος χρῆσθαι, φθανερᾶς ἐργον καλῶς ὑπολαμβάνων ψυχῆς . . . ἐπιδείκνυσθαι τὸ γλίσχρον . . . τῆς προτέρας ἐμοὶ κτήσεως κληρονόμον δίκαιον ᾠήθην τὴν μανίερον ὑμῶν καταστῆσαι ἀγιωσύνην Cod. Mosc. 315 f. 115 r., ed. Sonny, Philol. liv, p. 182. For a full account of Arethas and his MSS., see Kougeas, Arethas of Caesarea, Athens, 1913.] So he sends the Archbishop the old copy and puts the new one on his shelves. Arethas writes with the enthusiasm of a lover of learning and wise doctrine, as well as with the ardour of a bibliophile. He does not say, however, that Marcus' book is a rarity, only that its teaching is most profitable and that he has obtained an old and tattered copy. He writes as of a volume with which his correspondent will be already acquainted.
+00010  
+00011  We know what the restored and perhaps emended text would have been like from the many beautiful manuscripts from Arethas' collection in our libraries, the Euclid, for instance, in the Bodleian, the Plato, which Clarke brought to Oxford from Patmos, the Clement of Alexandria in Paris, and the Aristotle's Categories at Rome. [DİPNOT: Kougeas gives references to eight such codices, l.c., p. 99. One or more are to be seen reproduced in most Greek palaeographical books, e.g. Maunde Thompson, An Introduction etc. Nos. 53 and 54.] But alas! the inestimable Meditations has vanished, and we can only surmise that the learned deacon edited this copy with the same care that he lavished upon his Plato. Many scholars suppose that this Arethas volume is the ancestor of our present late versions. All that is certain is what we can
+00012  --- Wikisource Page: .../26 (giriş s. xviii): Arethas'ın scholia'larındaki başlık; Suda ---
+00013  gather from the letter to Demetrius, and from notes made by the learned Archbishop of Caesarea in others of his books, [DİPNOT: Testimonia M. Ant. ii. 3; iv. 3.1; vi. 47; οὖ Μᾶρκος ἐφ τοῖς Ἠθικοῖς αὑτοῡ μέμνηται Test. viii. 25; ἦς καὶ Μᾶρκος ὁ καῖσαρ ἐφ τοῖς εἰς ἑαυτὸν Ἠθικοῖς αὑτοῡ μέμνηται Test. viii. 37.] where he refers to passages in Marcus' Treatise to Himself, the title which the book bore in the manuscript from which the first edition was printed by Gesner in a.d. 1558–9.
+00014  
+00015  Some fifty years later (circa a.d. 950) Suidas published his Lexicon. There he refers to the Emperor's Conduct of his own Life, in xii Books, [DİPNOT: Μάρκος, ὁ καὶ Ἀντωνῖνος . . . οὖτος ἔγραψε τοῡ ἰδίου βίου ἀγωγὴν ἐν βιβλίοις ιβʹ Suid. s.v. Μάρκος.] the first mention of the now familiar division into twelve Books. The Lexicon has preserved many passages of our author and, as Suidas clearly used earlier collections, we have important evidence as to the text from an older tradition than that of our manuscripts, if these, as some scholars suppose, are all to be traced to Arethas' recension.
+00016  
+00017  Two hundred years later Tzetzes (a.d. 1110–85) cites Marcus by name in his Chiliades, [DİPNOT: Testimonia, M. Ant. iv. 21; v. 33; vi. 13.] but as that work is in verse, what he quotes cannot be used to correct the actual words of our text.
+00018  
+00019  That the reputation of the philosophic Emperor persisted in the Byzantine period, and perhaps some knowledge of his sayings, is shown by four notes in the Bodleian manuscript of Arrian's Discourses of Epictetus. [DİPNOT: This is the one manuscript upon which our knowledge of Epictetus' Discourses depends. The notes have been displaced in the margin, which shows that they have been copied from an earlier source. They belong to Epict. i. 17. 27; ii. 19. 20; iii. 22, 80; iv. 5. 17. See Schenkl, Epict. (1894), pp. lxxii (Schenkl, M. Ant. p. v), lxxvi, lxxix, lxxxiii. The MS. actually has Ἀντώνινος for Ἀντωνῖνος in each case, a scribal error which occurs, e.g. in the title of the Marcus Excerpts, X vat. 6, μάρκου ἀντωνίου αὐτοκράτορος ἐκ τῶν εἰς ἐαυτόν (Weyland, Berlin, pb. W. 1914, col. 1181); in a note in the excerpts D, fol. 161r: ζητεῖ τὸ ἐξῆς ὄπισθε εἰς τὸ τέλος τοῡ ἀντωνίου. The error appears venial; at least it abounds in modern books and catalogues, e.g. in Lilius Giraldus, cited at p. xxii, note 3, in the xvith, and in Hobein's Maximus Tyrius (p. xl) in the xxth cent.] The
+00020  --- Wikisource dışa aktarımı (archive.org), giriş: Themistios'un söylevi ve tarihi (djvu satır 736–745) ---
+00021  orientalism and mystical writing. !*4!
+00022  The first direct mention of the Meditations as a book known
+00023  to his hearers is made by the friend of Julian, the orator
+00024  Themistius, in a.p. 364, the year after Julian's death. He is
+00025  addressing Valens, the feeble colleague of Valentinian I, on
+00026  Brotherly Love, and says: 'You have no need of the
+00027  Admonitions of a Marcus or the excellent words of this or
+00028  that ruler of days gone by; you have your Phoenix in your
+00029  --- aynı: V. İlk basım (Gesner, Zürih 1558–9; Xylander'in ithafı Ekim 1558) (djvu satır 965–1004) ---
+00030  V. THE Epitio PRINCEPS, A.D. 1559
+00031  The recent history of the Meditations dates from the issue
+00032  of the first printed edition by Andreas Gesner, filius, at
+00033  Ziirich in a.b. 1558-9. It was accompanied by Marinus'
+00034  Proclus vel De Felicitate, also a first edition. Both books
+00035  were translated into Latin, the former by Wm. Xylander of
+00036  Augsburg (1532-76), and brief notes to each author were
+00037  added.
+00038  The importance of this text of the Meditations is that the
+00039  manuscript from which Conrad Gesner caused it to be
+00040  printed is now lost, so that it is one of the two principal
+00041  sources of all modern texts, there being only one complete
+00042  manuscript, Vaticanus Gk. 1950 (referred to as A), with
+00043  which to compare it. The other evidence for the text,
+00044  besides these two, is of little independent value. The book
+00045  was produced under the auspices of the learned naturalist
+00046  and humanist, Conrad Gesner (a.p. 1516-65), who says in
+00047  his dedicatory letter‘! that he ‘received the books of
+00048  Marcus from the gifted poet Michael Toxites!42! from the
+00049  library of Otto Heinrich, Prince Palatine’, that is from the
+00050  famous collection at Heidelberg. Conrad Gesner, writing in
+00051  1562, states that he 'gave the books of M. Antoninus and
+00052  Marinus to his cousin Andrew to print in 1558, with Latin
+00053  35
+00054  translations, of Antoninus by William Xylander, of Marinus
+00055  by a friend, a learned youth, who modestly desired to be
+00056  anonymous'.!46!
+00057  Xylander dates his Latin dedication from Heidelberg in
+00058  October 1558, whither he had recently gone from Basel to
+00059  --- aynı: kayıp el yazması (djvu satır 1150–1158) ---
+00060  whereas Pacius' manuscript, now in the Palatine library at
+00061  Rome, contains the entire thirty-eight chapters.
+00062  The lamentable truth is that both parts of Gesner's MS. are
+00063  at present lost. The precious codex may never have been
+00064  reassembled and returned to Heidelberg, or it may have
+00065  been lost in the journey to Rome or in the later passage of
+00066  some of the Vatican treasures to Paris and back. It is no
+00067  --- aynı: ilk baskının künyesi (başlık sayfası M.D.LIX; ithaf 1558) (djvu satır 1185–1193) ---
+00068  / adiestis [sic] itidem Scholiis. / E BIBLIOTHECA
+00069  ILLVSTRISSIMI / principis Othonis Henrici, / CVM
+00070  PRIVILEGIO IN TRIENNIVM. / TIGVRI APVD
+00071  ANDREAM / Gesnerum F. M.D.LIX.
+00072  Xylander's dedication follows, dated Heidelbergae Calendis
+00073  Octobribus. Anno salutis 1558, and a translation of the
+00074  Testimonia (6 leaves); Latin translation (pp. 1-200);
+00075  --- aynı: notların rulo ya da kodekse aktarılması (Farquharson'un tahmini) (djvu satır 2638–2646) ---
+00076  with the inevitable divergent results. As to his theory of the
+00077  cause of the dispersion of the parts, there is no evidence of a
+00078  Greek book, at this date certainly, being preserved thus
+00079  upon a series of wax tablets, consisting of pieces of such
+00080  divergent lengths, and presumably docketed by subjects.
+00081  One would suppose that the notes would have been
+00082  transferred by Marcus' secretary to a roll or codex at some
+00083  early stage of his work.

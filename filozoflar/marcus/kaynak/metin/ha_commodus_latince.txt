@@ -1,0 +1,281 @@
+# Historia Augusta, Latince özgün metin (LacusCurtius; Loeb 1921 metni, antik eser kamu malı). Çeviri yok: alıntılar buradan kendi Türkçemizle. Geç ve güvenilirliği düşük kaynak.
+
+00001  
+00002  -->
+00003  Historia Augusta • Commodus
+00004  Brevis URL huic paginae:
+00005  bit.ly/CommodusSHA
+00006  ad litteras
+00007  mittendas
+00008  Bill Thayer
+00009  English
+00010  Adiutorium
+00011  Altius
+00012  Ostium
+00013  			antecedens:	
+00014  Avidius Cassius
+00015  Haec pagina telaris pars est
+00016  Historiae Augustae
+00017  a
+00018  Loeb Classical Library
+00019  editae
+00020  MCMXXI
+00021  Hic textus in dominio publico est.
+00022  Textum quam diligentissime perscrutavi et recensui —
+00023  sed si quemlibet errorem invenies, mihi, obsecro, scribe.
+00024  			insequens:	
+00025  Pertinax
+00026  	(Vol. I)
+00027  Historia Augusta
+00028  	 p264 
+00029  Commodus Antoninus
+00030  11 De Commodi Antonini parentibus in vita Marci Antonini satis est disputatum. 2 ipse autem natus est apud Lanuvium cum fratre Antonino gemino pridie kal. Sept. patre patruoque consulibus, ubi et avus maternus dicitur natus. 3 Faustina cum esset Commodo cum fratre praegnans, visa est in somnis serpentes parere, sed ex his unum ferociorem. 4 cum autem peperisset Commodum atque Antoninum, Antoninus quadrimus elatus est, quem parem astrorum cursu Commodo mathematici promittebant. 5 mortuo igitur fratre Commodum Marcus et suis praeceptis et magnorum atque optimorum virorum erudire conatus est. 6 habuit litteratorem Graecum Onesicratem, Latinum Capellam Antistium; orator ei Ateius Sanctus fuit.
+00031  7 Sed tot disciplinarum magistri nihil ei profuerunt. tantum valet aut ingenii vis aut eorum qui in aula institutores habentur. nam a prima statim pueritia turpis, improbus, crudelis, libidinosus, ore quoque pollutus
+00032   p266 et constupratus⁠1 fuit. 8 iam in his artifex, quae stationis imperatoriae non erant, ut calices fingeret, saltaret, cantaret, sibilaret, scurram denique et gladiatorem perfectum ostenderet. 9 auspicium crudelitatis apud Centumcellas dedit anno aetatis duodecimo. nam cum tepidius forte lautus esset, balneatorem in fornacem conici iussit; quando a paedagogo, cui hoc iussum fuerat, vervecina pellis in fornace consumpta est, ut fidem poenae de foetore nidoris impleret.
+00033  10 Appellatus est autem Caesar puer cum fratre suo Vero.⁠2 quarto decimo aetatis anno in collegium sacerdotum⁠3 adscitus est. 2cooptatus est inter trossulos⁠4 principes⁠5 iuventutis, cum togam sumpsit. adhuc in praetexta puerili congiarium dedi atque ipse in Basilica Traiani praesedit. 2 indutus autem toga est Nonarum Iuliarum die, quo in terris Romulus non apparuit, et eo tempore quo Cassius a Marco descivit. 3 profectus est commendatus militibus cum patre in Syriam et Aegyptum et cum⁠6 eo Romam
+00034   p268 rediit. 4 post haec venia legis annariae impetrata consul est factus, et cum patre imperator est appellatus V kal. Dec. die Pollione et Apro consulibus et triumphavit cum patre. 5 nam et hoc patres decreverant. profectus est cum patre et ad Germanicum bellum.
+00035  6 Adhibitos custodes vitae suae honestiores ferre non potuit, pessimos quosque detinuit et summotos usque ad aegritudinem desideravit. 7 quibus per patris mollitiem restitutis popinas et ganeas in Palatinis semper aedibus fecit neque umquam pepercit vel pudori vel sumptui. 8 in domo aleam exercuit. mulierculas formae scitioris ut prostibula mancipia per speciem⁠7 lupanarium et ludibrium pudicitiae contraxit. imitatus est propolas circumforanos. 9 equos currules sibi comparavit. aurigae habitu currus rexit, gladiatoribus convixit, atque se⁠8 gessit ut lenonum minister, ut probris natum magis quam ei loco eum crederes,⁠9 ad quem fortuna provexit.
+00036  3 1 Patris ministeria seniora summovit, amicos senes abiecit. 2 filium Salvii Iuliani, qui exercitibus praeerat,
+00037   p270 ob⁠10 impudicitiam frustra temptavit atque exinde Iuliano tetendit insidias. 3 honestissimos quosque aut per contumeliam aut per honorem indignissimum abiecit. 4 appellatus est a mimis quasi obstupratus eosdemque ita ut non apparerent subito deportavit. 5 bellum etiam quod pater paene confecerat legibus hostium addictus remisit ac Romam reversus est. 6 Romam ut rediit, subactore suo Saotero post se in curro locato ita triumphavit ut eum saepius⁠11 cervice reflexa publice oscularetur. etiam in orchestra hoc idem fecit. 7 et cum potaret in lucem helluareturque viribus Romani imperii, vespera etiam per tabernas ac lupanaria volitavit. 8 misit homines ad provincias regendas vel criminum socios vel a criminosis commendatos. 9 in senatus odium ita venit⁠12 ut et ipse crudeliter in tanti ordinis perniciem saeviret fieretque e contempto crudelis.
+00038  	4
+00039  Vita Commodi Quadratum et Lucillam compulit ad eius interfectionem consilia inire, non sine praefecti
+00040   p272 praetorio Tarrutenii Paterni consilio. 2 datum autem est negotium peragendae necis Claudio Pompeiano propinquo. 3 qui ingressus ad Commodum destricto gladio, cum faciendi potestatem habuisset, in haec verba prorumpens 'Hunc tibi pugionem senatus mittit' detexit facinus fatuus nec implevit, multis cum eo participantibus causam. 4 post haec interfecti sunt Pompeianus primo et Quadratus, dein Norbana atque Norbanus et Paralius; et mater eius et Lucilla in exsilium exacta.
+00041  5 Tum praefecti praetorio cum vidissent Commodum in tantum odium incidisse obtentu Saoteri, cuius potentiam populus Romanus ferre non poterat, urbane Saoterum eductum a Palatio sacrorum causa et redeuntem in hortos suos per frumentarios occiderunt. 6 id vero gravius quam de se ipso Commodo fuit. 7 Paternum autem et huius caedis auctorem et, quantum videbatur, paratae necis Commodi conscium et interventorem, ne coniuratio latius puniretur, instigante Tigidio per lati clavi honorem a praefecturae administratione summovit. 8 post paucos dies insimulavit eum coniurationis, cum diceret ob hoc promissam Iuliani filio filiam Paterni, ut in Iulianum
+00042   p274 transferretur imperium. quare et Paternum et Iulianum et Vitruvium Secundum, Paterni familiarissimum, qui epistulas imperatorias curarat, interfecit. 9 domus praeterea Quintiliorum omnis exstincta, quod Sextus Condiani⁠13 filius specie mortis ad defectionem diceretur evasisse. 10 interfecta et Vitrasia Faustina et Velius Rufus et Egnatius Capito consularis. 11 in exsilium autem acti sunt Aemilius Iuncus et Atilius Severus consules. et in multos alios varie saevitum est.
+00043  5 1 Post haec Commodus numquam facile in publicum processit neque quicquam sibi nuntiari passus est nisi quod Perennis ante tractasset. 2 Perennis autem Commodi persciens invenit quem ad modum ipse potens esset. 3 nam persuasit Commodo, ut ipse deliciis vacaret, idem vero Perennis curis incumberet. quod Commodus laetanter accepit. 4 hac igitur lege vivens ipse cum trecentis concubinis, quas ex matronarum meretricumque dilectu ad formae speciem concivit,⁠14 trecentisque aliis puberibus exoletis, quos aeque ex plebe ac nobilitate vi pretiisque⁠15 forma disceptatrice collegerat, in Palatio per convivia et balneas bacchabatur.
+00044   p276 5 inter haec habitu victimarii victimas immolavit. in harena rudibus, inter cubicularios gladiatores pugnavit lucentibus aliquando mucronibus. 6 tunc tamen Perennis cuncta sibimet vindicavit. quos voluit interemit, spoliavit plurimos, omnia iura subvertit, praedam omnem in sinum contulit. 7 ipse autem Commodus Lucillam sororem, cum Capreas misisset, occidit. 8 sororibus dein suis ceteris, ut dicitur, constupratis, consobrina patris complexibus suis iniuncta uni etiam ex concubinis matris⁠16 nomen imposuit. 9 uxorem,⁠17 quam deprehensam in adulterio exegit, exactam relegavit et postea occidit. 10 ipsas concubinas suas sub oculis suis stuprari iubebat. 11 nec inruentium in se iuvenum carebat infamia, omni parte corporis atque ore in sexum utrumque pollutus.
+00045  12 Occisus est eo tempore etiam Claudius quasi a latronibus, cuius filius cum pugione quondam ad Commodum ingressus est, multique alii senatores sine iudicio interempti, feminae quoque divites. 13 et nonnulli per provincias a Perenni ob divitias insimulati spoliati sunt vel etiam interempti. 14 iis autem quibus deerat ficti criminis adpositio obiciebatur, quod scribere noluissent⁠18 Commodum heredem.
+00046  	 p278 
+00047  	6
+00048  	1 Eo tempore in Sarmatia res bene gestas per alios duces in filium suum Perennis referebat. 2 hic tamen Perennis, qui tantum potuit, subito, quod bello Britannico militibus equestris loci viros praefecerat amotis senatoribus, prodita re per legatos exercitus hostis appellatus lacerandusque militibus est deditus. 3 in cuius potentiae locum Cleandrum ex cubiculariis subrogavit.
+00049  4 Multa sane post interfectum Perennem eiusque filium quasi a se non gesta rescidit, velut in integrum restituens. 5 et hanc quidem paenitentiam scelerum ultra triginta dies tenere non potuit, graviora per Cleandrum faciens quam fecerat per supradictum Perennem. 6 et in potentia quidem Cleander Perenni successerat, in praefectura vero Niger, qui sex tantum horis praefectus praetorio fuisse perhibetur. 7 mutabantur enim praefecti praetorio per horas ac dies,
+00050   p280 Commodo peiora omnia, quam fecerat ante, faciente. 8 fuit Marcius Quartus praefectus praetorio diebus quinque. horum successores ad arbitrium Cleandri aut retenti sunt aut occisi. 9 ad cuius nutum etiam libertini in senatum⁠19 atque in patricios lecti sunt, tuncque primum viginti quinque consules in unum annum, venditaeque omnes provinciae. 10 omnia Cleander pecunia venditabat; revocatos de exsilio dignitatibus ornabat, res iudicatas rescindebat. 11 qui tantum per stultitiam Commodi potuit, ut Burrum, sororis Commodi virum, reprehendentem nuntiantemque Commodo quae fiebant in suspicionem regni adfectati traheret et occideret, multis aliis, qui Burrum defendebant, pariter interemptis. 12 praefectus etiam Aebutianus inter hos est interemptus; in cuius locum ipse Cleander cum aliis duobus, quos ipse delegerat, praefectus est factus. 13 tuncque primum tres praefecti praetorio fuere, inter quos libertinus,⁠20 qui a pugione appellatus est.
+00051  7 1 Sed et Cleandro dignus tandem vitae finis impositus. nam cum insidiis illius Arrius Antoninus fictis⁠21 criminibus in Attali gratiam, quem in proconsulatu
+00052   p282 Asiae damnaverat, esset occisus, nec eam tum invidiam populo saeviente Commodus ferre potuisset, plebi ad poenam donatus est, 2 cum etiam Apolaustus aliique liberti aulici pariter interempti sunt. Cleander inter cetera etiam concubinas eius construpravit, de quibus filios suscepit, 3 qui post eius interitum cum matribus interempti sunt.
+00053  4 In cuius locum Iulianus et Regillus subrogati sunt, quos et ipsos postea poenis adfecit. 5 his occisis interemit Servilium et Dulium Silanos cum suis, mox Antium Lupum et Petronios Mamertinum et Suram filiumque Mamertini Antoninum ex sorore sua genitum. 6 et post eos sex simul ex consulibus Allium Fuscum, Caelium Felicem, Lucceium Torquatum, Larcium Eurupianum, Valerium Bassianum, Pactumeium⁠22 Magnum cum suis, 7 atque in Asia Sulpicium Crassum pro consule et Iulium Proculum cum suis Claudiumque Lucanum consularem et consobrinam patris sui Faustinam Anniam in Achaia et alios infinitos. 8 destinaverat et alios quattuordecim occidere, cum sumptus eius vires⁠23 Romani imperii sustinere non possent.
+00054  	 p284 
+00055  	8
+00056  	1 Inter haec Commodus senatu semet inridente,⁠24 cum adulterum matris consulem designasset, appellatus est Pius; cum occidisset Perennem, appellatus est Felix, inter plurimas caedes multorum civium quasi quidam novus Sulla. 2 idem Commodus, ille Pius, ille Felix, finxisse etiam quandam contra se coniurationem dicitur, ut multos occideret. 3 nec alia ulla fuit defectio praeter Alexandri, qui postea se et suos interemit, et⁠25 sororis Lucillae. 4 appellatus est Commodus etiam Britannicus ab adulatoribus, cum Britanni etiam imperatorem contra eum deligere voluerint. 5 appellatus est etiam Romanus Hercules, quod feras Lanuvii⁠26 in amphitheatro occidisset. erat enim haec illi consuetudo, ut domi bestias interficeret. 6 fuit praeterea ea dementia, ut urbem Romanam coloniam Commodianam vocari voluerit. qui⁠27 furor
+00057   p286 dicitur ei inter delenimenta Marciae iniectus. 7 voluit etiam in Circo quadrigas agitare. 8 dalmaticatus in publico processit atque ita signum quadrigis emittendis dedit. 9 et eo quidem tempore quo ad senatum rettulit de Commodiana facienda Roma, non solum senatus hoc libenter accepit per inrisionem, quantum intellegitur, sed etiam se ipsum Commodianum vocavit, Commodum Herculem et deum appellans.
+00058  9 1 Simulavit se et in Africam iturum, ut sumptum itinerarium exigeret, et exegit eumque in convivia et aleam convertit. 2 Motilenum, praefectum praetorii, per ficus veneno interemit. accepit statuas in Herculis habitu, eique immolatum est ut deo. 3 multos praeterea paraverat interimere. quod per parvulum quendam proditum est, qui tabulam e cubiculo eiecit, in qua occidendorum erant nomina scripta.
+00059  4 Sacra Isidis coluit, ut et caput raderet et Anubim portaret. 5 Bellonae servientes vere exsecare bracchium praecepit studio crudelitatis. 6 Isiacos vere
+00060   p288 pineis usque ad perniciem pectus tundere cogebat. cum Anubim portaret, capita Isiacorum graviter obtundebat ore simulacri. clava non solum leones in veste muliebri et pelle leonina sed etiam homines multos adflixit. debiles pedibus et eos, qui ambulare non possent, in gigantum modum formavit, ita ut a genibus⁠28 de pannis et linteis quasi dracones tegerentur,⁠29 eosdemque sagittis confecit. sacra Mithriaca homicidio vero polluit, cum illic⁠30 aliquid ad speciem timoris vel dici vel fingi soleat.
+00061  10 1 Etiam puer et gulosus et impudicus fuit. adulescens omne genus hominum infamavit quod erat secum, et ab omnibus est infamatus. 2 inridentes se feris obiciebat. eum etiam, qui Tranquilli librum vitae Caligulae continentem legerat, feris obici iussit, quia eundem diem natalis habuerat, quem et Caligula. 3 si quis sane⁠31 se mori velle praedixisset, hunc invitum praecipitari iubebat.
+00062  In iocis quoque perniciosus. 4 nam eum,⁠32 quem vidisset albescentes inter nigros capillos quasi vermiculos habere, sturno adposito, qui se vermes sectari crederet, capite suppuratum reddebat obtunsione oris.⁠33 5 pinguem hominem medio ventre dissicuit, ut eius intestina subito funderentur. 6 monopodios et luscinios eos, quibus aut singulos tulisset oculos⁠34 aut singulos pedes fregisset, appellabat. 7 multos praeterea passim exstinxit alios, quia barbarico habitu occurrerant, alios, quia nobiles et speciosi erant. 8 habuit in deliciis homines appellatos nominibus verendorum utriusque sexus, quos libentius suis osculis⁠35 applicabat. 9 habuit et hominem pene prominente ultra modum animalium, quem Onon appellabat, sibi carissimum. quem et ditavit et sacerdotio Herculis rustici praeposuit. 
+00063  11 1 dicitur saepe pretiosissimis cibis humana stercora miscuisse nec abstinuisse gustum aliis, ut putabat, inrisis. 2 duos gibbos retortos in lance argentea sibi sinapi perfusos exhibuit eosdemque statim promovit ac ditavit. 3 praefectum praetorii suum Iulianum togatum praesente officio suo in piscinam detrusit. quem saltare etiam nudum ante concubinas suas iussit quatientem cymbala deformato vultu. 4 genera⁠36 leguminum coctorum ad convivium propter luxuriae continuationem raro vocavit. 5 lavabat per diem septies
+00064   p292 atque octies et in ipsis balneis edebat. 6 adibat⁠37 deorum templa pollutus⁠38 stupris et humano sanguine. 7 imitatus est et medicum, ut sanguinem hominibus emitteret scalpris feralibus.
+00065  8 Menses quoque in honorem eius pro Augusto Commodum, pro Septembri Herculem, pro Octobri Invictum, pro Novembri Exsuperatorium, pro Decembri Amazonium ex signo ipsius adulatores vocabant. 9 Amazonius autem vocatus est ex amore concubinae suae Marciae, quam pictam in Amazone diligebat, propter quam et ipse Amazonico habitu in arenam Romanam procedere voluit.
+00066  10 Gladiatorium etiam certamen subiit et nomina gladiatorum recepit eo gaudio quasi acciperet triumphalia. 11 ludum semper⁠39 ingressus est et, quotiens ingrederetur, publicis monumentis indi iussit. 12 pugnasse autem dicitur septingenties tricies quinquies.
+00067  13 Nominatus inter Caesares quartum iduum Octobrium, quas Herculeas postea nominavit, Pudente et Pollione consulibus. 14 appellatus Germanicus idibus Herculeis
+00068   p294 Maximo et Orfito consulibus. 
+00069  12 1 adsumptus est in omnia collegia sacerdotalia sacerdos XIII kal. Invictas Pisone Iuliano consulibus. 2 profectus in Germaniam XIIII Kal. Aelias, ut postea nominavit. 3 iisdem consulibus togam virilem accepit. 4 cum patre appellatus imperator V kal. Exsuperatorias Pollione et Apro iterum⁠40 consulibus. 5 triumphavit X kal. Ian iisdem consulibus. 6 iterum profectus III nonas Commodias Orfito et Rufo consulibus. 7 datus in perpetuum ab exercitu et senatu in domo Palatina Commodiana conservandus XI kal. Romanas Praesente iterum consule. 8 tertio meditans de profectione a senatu et populo suo retentus est. 9 vota pro eo facta sunt nonis Piis Fusciano iterum consule. 10 inter haec refertur in litteras pugnasse illum sub patre trecenties sexagies quinquies.⁠41 11 item postea tantum palmarum gladiatoriarum confecisse vel victis retiariis vel occisis, ut mille contingeret. 12 ferarum autem diversarum manu sua occidit, ita ut elephantos occideret, multa milia. et haec fecit spectante saepe populo Romano.
+00070  13 1 Fuit autem validus ad haec, alias debilis et infirmus, vitio etiam inter inguina prominenti, ita ut
+00071   p296 eius tumorem per sericas vestes populus Romanus agnosceret. 2 versus in eo multi scripti sunt, de quibus etiam in opere suo Marius Maximus gloriatur. 3 virium ad conficiendas fera tantarum fuit, ut elephantum conto transfigeret⁠42 et orygis cornu basto transmiserit et singulis ictibus multa milia ferarum ingentium conficeret. 4 impudentiae tantae fuit, ut cum muliebri veste in amphitheatro vel theatro sedens publice saepissime biberit.
+00072  5 Victi sunt sub eo tamen, cum ille sic viveret, per legatos Mauri, victi Daci, Pannoniae quoque compositae, in⁠43 Britannia, in Germania et in Dacia imperium eius recusantibus provincialibus. 6 quae omnia ista per duces sedata sunt. 7 ipse Commodus in subscribendo tardus et neglegens, ita ut libellis una forma multis subscriberet, in epistulis autem plurimis 'Vale' tantum scriberet. 8 agebanturque omnia per alios, qui etiam condemnationes in sinum vertisse dicuntur. 
+00073  14 1 per hanc autem neglegentiam, cum et annonam vastarent ii qui tunc rem publicam gerebant,
+00074   p298 etiam inopia ingens Romae exorta est, cum fruges non⁠44 deessent. 2 et eos quidem qui omnia vastabant postea Commodus occidit atque proscripsit. 3 ipse vero saeculum aureum Commodianum nomina adsimulans vilitatem proposuit, ex qua maiorem penuriam fecit.
+00075  4 Multi sub eo et alienam poenam et salutem suam pecunia redemerunt. 5 vendidit etiam suppliciorum diversitates et sepulturas et inminutiones malorum et alios pro aliis occidit. 6 vendidit etiam provincias et administrationes, cum ii per quos venderet partem acciperent, partem vero Commodus. 7 vendidit nonnullis et inimicorum suorum caedes. vendiderunt sub eo etiam eventus litium liberti. 8 praefectos Paternum et Perennium non diu tulit, ita tamen ut etiam de iis praefectis quos ipse fecerat triennium nullus impleret, quorum plurimos interfecit vel veneno vel gladio. et praefectos urbi eadem facilitate mutavit. 
+00076  15 1 cubicularios suos libenter occidit, cum omnia ex nutu eorum semper fecisset. 2 Eclectus⁠45 cubicularius cum videret eum tam facile cubicularios occidere, praevenit eum et factioni mortis eius interfuit.
+00077  3 Spectator gladiatoria sumpsit arma, panno purpureo nudos umeros advelans. 4 habuit praeterea morem, ut
+00078   p300 omnia quae turpiter, quae impure, quae crudeliter, quae gladiatorie, quae lenonie faceret, actis urbis indi iuberet, ut Marii Maximi scripta testantur. 5 Commodianum etiam populum Romanum dixit, quo saepissime praesente gladiator pugnavit. 6 sane cum illi saepe pugnanti ut deo populus favisset, inrisum se credens populum Romanum a militibus classiariis, qui vela ducebant, in amphitheatro interimi praeceperat. 7 urbem incendi iusserat, utpote coloniam suam. quod factum esset, nisi Laetus praefectus praetorii Commodum deterruisset. 8 appellatus est sane inter cetera triumphalia nomina etiam sescenties vicies Palus Primus Secutorum.
+00079  16 1 Prodigia eius imperio et publice et privatim haec facta sunt: crinita stella apparuit. 2 vestigia deorum in foro visa sunt exeuntia. et ante bellum desertorum caelum arsit. et repentina caligo ac tenebra in Circo kalendis Ianuariis oborta; et ante
+00080   p302 lucem fuerant etiam incendiariae aves ac dirae. 3 de Palatio ipse ad Caelium montem in Vectilianas aedes migravit, negans se in Palatio posse dormire. 4 Ianus geminus sua sponte apertus est, et Anubis simulacrum marmoreum moveri visum est. 5 Herculis signum aeneum sudavit in Minucia per plures dies. bubo etiam supra cubiculum eius deprehensa est tam Romae quam Lanuvii. 6 ipse autem prodigium non leve sibi fecit; nam cum in gladiatoris occisi vulnus manum misisset, ad caput sibi detersit, et contra consuetudinem paenulatos iussit spectatores non togatos ad munus convenire, quod funeribus solebat, ipse in pullis vestimentis praesidens. 7 galea eius bis per portam Libitinensem elata est.
+00081  8 Congiarium dedit populo singulis denarios septingenos vicenos quinos. circa alios omnes parcissimus fuit, quod luxuriae sumptibus aerarium minuerat.⁠46
+00082   p304 9 circenses multos addidit ex libidine potius quam religione et ut dominos factionum ditaret.
+00083  17 1 His incitati, licet nimis sero, Quintus Aemilius Laetus praefectus et Marcia concubina eius inierunt coniurationem ad occidendum eum. 2 primumque ei venenum dederunt; quod cum minus operaretur, per athletam, cum quo exerceri solebat, eum strangularunt.
+00084  3 Fuit forma quidem corporis iusta, vultu insubido, ut ebriosi solent, et sermone incondito, capillo semper fucato et auri ramentis inluminato, adurens comam et barbam timore tonsoris.
+00085  4 Corpus eius ut unco traheretur atque in Tiberim mitteretur, senatus et populus postulavit, sed postea iussu Pertinacis in monumentum Hadriani translatum est.
+00086  5 Opera eius praeter lavacrum, quod Cleander nomine ipsius fecerat, nulla exstant. 6 sed nomen eius alienis operibus incisum senatus erasit. 7 nec patris autem sui opera perfecit. classem Africanam instituit, quae subsidio esset, si forte Alexandrina frumenta cessassent. 8 ridicule etiam Carthaginem Alexandriam Commodianam togatam appellavit, cum classem quoque Africanam Commodianam Herculeam appellasset. 9 ornamenta
+00087   p306 sane quaedam Colosso addidit, quae postea cuncta sublata sunt. 10 Colossi autem caput dempsit, quod Neronis esset, ac suum imposuit et titulum more solito subscripsit, ita ut illum Gladiatorium et Effeminatum non praetermitteret. 11 hunc tamen Severus, imperator gravis et vir nominis sui, odio, quantum⁠47 videtur, senatus inter deos rettulit, flamine addito, quem ipse vivus sibi paraverat, Herculaneo Commodiano.
+00088  12 Sorores tres superstites reliquit. ut natalis eius celebraretur, Severus instituit.
+00089  18 1 Adclamationes senatus post mortem Commodi graves fuerunt. 2 ut autem sciretur quod iudicium senatus de Commodo fuerit, ipsas adclamationes de Mario Maximo indidi et sententiam senatus consulti:
+00090  3 "Hosti patriae honores detrahantur. parricidae honores detrahantur. parricida trahatur. hostis patriae, parricida, gladiator in spoliario lanietur. 4 hostis deorum, carnifex senatus, hostis deorum, parricida senatus; hostis deorum, hostis senatus. 5 gladiatorem in spoliario. qui senatum occidit, in spoliario ponatur; qui senatum occidit, unco trahatur; qui innocentes occidit, unco trahatur. hostis, parricida,
+00091   p308 vere vere.⁠48 6 qui sanguini suo non pepercit, unco trahatur. 7 qui te occisurus fuit, unco trahatur. nobiscum timuisti, nobiscum periclitatus es. ut salvi simus, Iuppiter optime maxime, serva nobis Pertinacem. 8 fidei praetorianorum feliciter. praetoriis cohortibus feliciter. exercitibus Romanis feliciter. pietati senatus feliciter.
+00092  9 Parricida trahatur. rogamus, Auguste, parricida trahatur. hoc rogamus, parricida trahatur. 10 exaudi Caesar: delatores ad leonem. exaudi Caesar: Speratum ad leonem. 11 victoriae populi Romani feliciter. fidei militum feliciter. fidei praetorianorum feliciter. cohortibus praetoriis feliciter.
+00093  12 Hostis statuas undique, parricidae statuas undique, gladiatoris statuas undique. gladiatoris et parricidae statuae detrahantur. 13 necator civium trahatur. parricida civium trahatur. gladiatoris statuae detrahantur. 14 te salvo salvi et securi sumus, vere vere, modo vere, modo digne, modo vere, modo libere.
+00094  15 Nunc securi sumus; delatoribus metum. ut securi simus,⁠49 delatoribus metum. ut⁠50 salvi simus, delatores de senatu, delatoribus fustem. te salvo delatores ad leonem. 16 te imperante delatoribus fustem.
+00095  	 p310 
+00096  	19
+00097  	1 Parricidae gladiatoris memoria aboleatur, parricidae gladiatoris statuae detrahantur. impuri gladiatoris memoria aboleatur. gladiatorem in spoliario. 2 exaudi Caesar: carnifex unco trahatur. carnifex senatus more maiorum unco trahatur. saevior Domitiano, impurior Nerone. sic fecit, sic patiatur. memoriae innocentium serventur. honores innocentium restituas, rogamus. parricidae cadaver unco trahatur. 3 gladiatoris cadaver unco trahatur. gladiatoris cadaver in spoliario ponatur. perroga, perroga: omnes censemus unco trahendum. 4 qui omnes occidit, unco trahatur. qui omnem aetatem occidit, unco trahatur. qui utrumque sexum occidit, unco trahatur. 5 qui sanguini suo non pepercit, unco trahatur. qui templa spoliavit, unco trahatur. qui testamenta delevit, unco trahatur. qui vivos spoliavit, unco trahatur. servis serviimus. 6 qui pretia vitae exegit, unco trahatur. qui pretia vitae exegit et fidem non servavit, unco trahatur. qui senatum vendidit, unco trahatur. qui filiis abstulit hereditatem, unco trahatur.
+00098  7 Indices de senatu, delatores de senatu, servorum
+00099   p312 subornatores de senatu. et tu nobiscum timuisti; omnia scis et bonos et malos nosti. 8 omnia scis, omnia emenda; pro te timuimus. o nos felices, te vere⁠51 imperante! de parricida refer, refer, perroga. 9 praesentiam tuam rogamus. innocentes sepulti non sunt. parricidae cadaver trahatur. parricida sepultos eruit; parricidae cadaver trahatur."
+00100  20 1 Et cum iussu Pertinacis Livius Laurensis, procurator patrimonii, Fabio Ciloni consuli designato dedisset, per noctem Commodi cadaver sepultum est. 2 senatus adclamavit: 3 "Quo auctore sepelierunt, parricida sepultus eruatur,⁠52 trahatur." Cincius Severus dixit: "Iniuste sepultus est. qua pontifex dico, hoc collegium pontificum dicit. 4 quoniam laeta⁠53 percensui, nunc convertar ad necessaria: censeo quas⁠54 is, qui nonnisi ad perniciem civium et ad dedecus suum vixit, ob honorem suum decerni coegit, abolendas statuas, quae undique sunt abolendae, 5 nomenque ex omnibus privatis publicisque monumentis eradendum mensesque iis nominibus nuncupandos quibus nuncupabantur, cum primum illud malum in re publica incubuit."
+00101  Apparatus Criticus:
+00102  	1
+00103  constuppatus P.
+00104  ❦
+00105  	2
+00106  suo Vero Ursinus; Seuero P.
+00107  ❦
+00108  	3
+00109  sacerdotis P.
+00110  ❦
+00111  	4
+00112  trossulos Lipsius; tres solos P.
+00113  ❦
+00114  	5
+00115  princeps P.
+00116  ❦
+00117  	6
+00118  So P corr.; et cum om. in P1.
+00119  ❦
+00120  	7
+00121  per speciem Turnebus; perficium P1; perficiens P corr.
+00122  ❦
+00123  	8
+00124  atque se Editor; aquam P, Peter.
+00125  ❦
+00126  	9
+00127  crederet P.
+00128  ❦
+00129  	10
+00130  ob P, Petschenig; ad Peter.
+00131  ❦
+00132  	11
+00133  serius P.
+00134  ❦
+00135  	12
+00136  uehit P1.
+00137  ❦
+00138  	13
+00139  Condiani Casaubon; condiciani P.
+00140  ❦
+00141  	14
+00142  conciuit Egnatius; concilii P.
+00143  ❦
+00144  	15
+00145  ui pretiisque Madvig, Peter2; nuptiisque P; uultusque Turnebus, Peter1.
+00146  ❦
+00147  	16
+00148  matris P; patris Salmasius, Peter.
+00149  ❦
+00150  	17
+00151  inposuit. uxorem Heer; inposuit uxoris P, Peter.
+00152  ❦
+00153  	18
+00154  noluissent Casaubon, Baehrens; uoluissent P, Peter.
+00155  ❦
+00156  	19
+00157  senatu P.
+00158  ❦
+00159  	20
+00160  libertinus Jordan; libertinos P.
+00161  ❦
+00162  	21
+00163  factis P.
+00164  ❦
+00165  	22
+00166  Pactumeium Casaubon; Pactuleium P.
+00167  ❦
+00168  	23
+00169  uires Ursinus; iuriis P1; iniuriis P corr.
+00170  ❦
+00171  	24
+00172  senatu semet inridente Peter2; senatu semettridente P1; senatu ridente Peter1.
+00173  ❦
+00174  	25
+00175  et om. in P.
+00176  ❦
+00177  	26
+00178  lanuuium P.
+00179  ❦
+00180  	27
+00181  cui P.
+00182  ❦
+00183  	28
+00184  gentibus P.
+00185  ❦
+00186  	29
+00187  tegerentur Petschenig, Peter2; degerentur P, Peter1.
+00188  ❦
+00189  	30
+00190  illihic P.
+00191  ❦
+00192  	31
+00193  sane P, Peter; ante Mommsen.
+00194  ❦
+00195  	32
+00196  eum Jordan; eam P.
+00197  ❦
+00198  	33
+00199  obtunsione oris Petschenig, Peter2; obtunsioneris P; obtunsionibus Peter1.
+00200  ❦
+00201  	34
+00202  oculos om. in P1, add. in P corr.
+00203  ❦
+00204  	35
+00205  osculis Ursinus; oculis P.
+00206  ❦
+00207  	36
+00208  genera . . . uocauit P, Peter2; genere . . . uacauit Salmasius, Peter1.
+00209  ❦
+00210  	37
+00211  adibat ins. by Klein.
+00212  ❦
+00213  	38
+00214  pollutus P; polluit Peter.
+00215  ❦
+00216  	39
+00217  semper P, Lenze; saepe Casaubon, Peter.
+00218  ❦
+00219  	40
+00220  so Peter; iterum et Apro P.
+00221  ❦
+00222  	41
+00223  quinties P.
+00224  ❦
+00225  	42
+00226  transigeret P.
+00227  ❦
+00228  	43
+00229  in om. in P.
+00230  ❦
+00231  	44
+00232  So P (Ballou in Class. Philol. iii p273); et non in P acc. to Peter.
+00233  ❦
+00234  	45
+00235  Eclectus Mommsen, Peter; electus P.
+00236  ❦
+00237  	46
+00238  minueret P.
+00239  ❦
+00240  	47
+00241  quantum Peter; quam P.
+00242  ❦
+00243  	48
+00244  uere Peter; seuere P.
+00245  ❦
+00246  	49
+00247  sumus P.
+00248  ❦
+00249  	50
+00250  ut ins. by Salmasius; om. in P.
+00251  ❦
+00252  	51
+00253  uere Editor (cf. Claud. iv.3); uiro P; uero Exc. Cusana, Mommsen; uiso Hirschfeld, Peter2.
+00254  ❦
+00255  	52
+00256  seruatur P.
+00257  ❦
+00258  	53
+00259  laeta Peter1; laetam P; laeta iam Baehrens, Peter2.
+00260  ❦
+00261  	54
+00262  quae P.
+00263  Images with borders lead to more information.
+00264  The thicker the border, the more information.
+00265  (Details here.)
+00266  ALTIVS:
+00267  Historia Augusta
+00268  Textus
+00269  Aevi Classici
+00270  LacusCurtius
+00271  Home
+00272  A page or image on this site is in the public domain ONLY if its URL has a total of one *asterisk. If the URL has two **asterisks, the item is copyright someone else, and used by permission or fair use. If the URL has none the item is © Bill Thayer.
+00273  See
+00274  my copyright page
+00275  for details and contact information.
+00276  Pagina recensita:
+00277  Kal. Jan. 05
+00278  Accessibility
+00279  

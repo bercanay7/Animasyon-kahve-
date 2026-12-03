@@ -1,0 +1,265 @@
+# Marcus Aurelius, The Communings with Himself, çev. C. R. Haines (Loeb Classical Library 58, 1916). Çevirmen ö. 1935: kamu malı.
+# Kaynak: archive.org "thecommuningswit00marcuoft" djvu.txt OCR (indirme 2 Aralık 2026). Seçmeler; her bölümün başında djvu satır aralığı. Karşı sayfadaki Yunanca OCR'de bozuk (Latin harfine dönmüş); Yunanca için leopold dosyası.
+# Kullanım: Long'un çevirisini ikinci bir kamu malı çeviriyle sınamak ve Haines'in giriş bölümündeki aktarım bilgisi.
+
+00001  --- Giriş: el yazmasındaki yer notları (djvu satır 496–519) ---
+00002  INTRODUCTION
+00003  Ir is not known how this small but priceless book
+00004  of private devotional memoranda! came to be
+00005  preserved for posterity. But the writer that in it
+00006  puts away all desire for after-fame has by means of
+00007  it attained to imperishable remembrance. As
+00008  Rénan has said, “ tous, tant que nous sommes, nous
+00009  portons au coeur le deuil de Mare Auréle comme
+00010  sil était mort d’hier.’’ Internal evidence proves
+00011  that the author was Marcus Antoninus, emperor of
+00012  Rome 7 March 161 to 17 March 180, and notes
+00013  added in one MS between Books I and II and II
+00014  and III shew that the second Book was composed
+00015  when the writer was among the Quadi on the
+00016  Gran, and the third at Carnuntum (Haimburg).
+00017  The headquarters of Marcus in the war against the
+00018  barbarians were at Carnuntum 171-173, and we
+00019  know that the so-called “‘ miraculous victory ’’ against -
+00020  the Quadi was in 174.2. But Professor Schenkl has
+00021  given good reasons for thinking that the first book
+00022  was really written last and prefixed as a sort of
+00023  --- Giriş: metnin aktarımı (Themistios, Suda, Arethas, Xylander, Palatinus, Vaticanus) (djvu satır 649–760) ---
+00024  Whoever rescued the MS of the “Thoughts” on
+00025  the death of their author in 180, whether it was
+00026  that noble Roman, Pompeianus, the son-in-law of
+00027  Marcus, or the high-minded Victorinus, his lifelong
+00028  friend, we seem to hear an echo of its teaching in
+00029  the dying words of Cornificia, his possibly last
+00030  surviving daughter, when put to death by Caracalla
+00031  in 215: “O wretched little soul of mine, imprisoned
+00032  in an unworthy body, go forth, be free!”® It was
+00033  doubtless known to Chryseros the freedman and
+00034  nomenclator of Marcus who wrote a history of Rome
+00035  to the death of his patron,® and to the Emperor
+00036  1 Dio 71. 35, § 6. 2 Aristides ad Reg. § 106 (Jebb).
+00037  3 Who, however, in the field of morality cannot be said to
+00038  have profited by its lessons.
+00039  4 March, 1911. 5 See Dio, Fragm. Dindorf v. 214.
+00040  8 Theoph. ad Autol. iii. 27.
+00041  xiv
+00042  INTRODUCTION
+00043  Gordian I., for the latter in his youth, soon after the
+00044  Emperor’s death, wrote an epic poem on Pius and
+00045  Marcus. He also married Fabia Orestilla, the
+00046  latter's granddaughter through Fadilla (probably)
+00047  and Claudius Severus. As their eldest son Gordian
+00048  Il. had sixty children, the blood of Marcus was soon
+00049  widely diffused.
+00050  The first direct mention of the work is about 350
+00051  A.D. in the Orations of the pagan philosopher Themis-
+00052  tius, who speaks of the rapayycAuara (precepts) of
+00053  Marcus. Then for 550 years we lose sight of the
+00054  book entirely, until, about 900, the compiler of the
+00055  dictionary, which goes by the name of Suidas, reveals
+00056  the existence of a MS of it by making some thirty
+00057  quotations, taken from books I, III, IV, V, IX, and
+00058  XI.1 He calls the book (cvyypady) an “ dywyy (a
+00059  directing) of his own life by Marcus the Emperor in
+00060  twelve books.” About the same time Arethas, a
+00061  Cappadocian bishop, writing to his metropolitan,
+00062  speaks of the scarcity of this peyadwdedéotarov
+00063  BiBAiov, and apparently sends him a copy of it.?
+00064  He also refers to it three times in scholia to Lucian,
+00065  calling it 7a eis éavtov 76ixé. Two similar references
+00066  are found in the scholia to Dio Chrysostom, possibly
+00067  by the same Arethas.
+00068  Again a silence of 250 years, after which Tzetzes, a
+00069  grammarian of Constantinople, quotes passages from
+00070  Books IV. and V. attributing them to Marcus. About
+00071  150 years later (1300 a.p.) the ecclesiastical historian,
+00072  Nicephorus Callistus (iii. 31) writes that Marcus
+00073  * composed a book of instruction for his son, full of
+00074  universal (xooptxjs, ? secular) experience and
+00075  wisdom.” About this very time Planudes, a monk
+00076  1 See Index, under ‘‘Suidas.” ? See A. Sonny in Philol, 54, 182f.
+00077  XV
+00078  INTRODUCTION
+00079  of Constantinople, may have been engaged in com-
+00080  piling the anthology of extracts from various authors,
+00081  including Marcus and Aelian, which has come down
+00082  to us in twenty-five or more MSS dating from the
+00083  fourteenth to the sixteenth century.1 They are
+00084  practically of no help in re-establishing the text,? and
+00085  contain in all forty-four extracts from books IV.-XII.
+00086  Our present text is based almost entirely upon two
+00087  MSS, the Codex Palatinus (P) first printed in 1558
+00088  by Xylander but now lost, which contains the whole
+00089  work, and the Codex Vaticanus 1950 (A) from which
+00090  about forty-two lines have dropped out by accidental
+00091  omissions here and there. Two other MSS give some
+00092  independent help to the text, but they are incom-
+00093  plete, the Codex Darmstadtinus 2773 (D) with 112
+00094  extracts from books I.-IX. and Codex Parisinus 319
+00095  (C) with twenty-nine extracts from Books I.-IV.,
+00096  with seven other MSS derived from it or from the same
+00097  source. Apart from all these there is but one other
+00098  MS (Monacensis 323) which contains only fourteen
+00099  very short fragments from Books II., III.,[V., and VII.
+00100  Translations of this Book have been made into
+00101  Latin, English, French, Italian, German, Spanish,
+00102  Norse, Russian, Czech, Polish and Persian. In
+00103  England alone twenty-six editions of the work
+00104  appeared in the seventeenth century, fifty-eight in the
+00105  eighteenth, eighty-one in the nineteenth, and in the
+00106  twentieth up to 1908 thirty more.*
+00107  The English translations are as follows.—
+00108  1. Meric Casaubon.—* Marcus Aurelius Antoninus.
+00109  His Meditations concerning himselfe: Treating of a
+00110  1 One (Vat. 2231) has just come to light.
+00111  2 Except Cod. Monacensis 2 = C. Hoeschelianus,
+00112  --- I.7 sonu (Rusticus, Epiktetos'un notları) (djvu satır 1760–1770) ---
+00113  breach of good taste; and to write letters without
+00114  affectation, like his own letter written to my mother
+00115  from Sinuessa ; to shew oneself ready to be reconciled
+00116  to those who have lost their temper and trespassed
+00117  against one, and ready to meet them halfway as soon
+00118  as ever they seem to be willing to retrace their steps?
+00119  to read with minute care and not to be content with
+00120  a superficial bird’s-eye view; nor to be too quick in
+00121  agreeing with every voluble talker; and to make the
+00122  acquaintance of the Memoirs of Epictetus, which he
+00123  supplied me with out of his own library.
+00124  --- I.17 (çocuklar) (djvu satır 2523–2533) ---
+00125  That it was my lot to have such a brother,? capable
+00126  ‘by his character of stimulating me to watchful care
+00127  over myself, and at the same time delighting me by
+00128  his deference * and affection : that my children have
+00129  not been devoid of intelligence nor physically
+00130  deformed. That I did not make more progress in
+00131  rhetoric* and poetry® and my other studies, in which
+00132  --- I.17 (çocuklara hocalar) (djvu satır 2626–2635) ---
+00133  That as often as I had the inclination to help any-
+00134  one, who was in pecuniary distress or needing any
+00135  other assistance, I was never told that there was no
+00136  money available for the purpose; and that I was
+00137  never under any similar need of accepting help from
+00138  another. That I have been blessed with a wife so
+00139  docile,® so affectionate, so unaffected ;® that I had no
+00140  lack of suitable tutors for my children.
+00141  --- I.17 sonu ve Kitap I'in yer notu (djvu satır 2700–2709) ---
+00142  spitting of blood and vertigo; and there is that
+00143  response also at Caieta, “as thou shalt use it.” And
+00144  that, when I had set my heart on philosophy, I did
+00145  not fall into the hands of a sophist, nor sat down
+00146  at the author’s desk, or became a solver of syllogisms,
+00147  nor busied myself with physical phenomena. For
+00148  all the above the Gods as helpers and good fortune
+00149  need.
+00150  Written among the Quadi on the Gran,?
+00151  --- II.17 sonu ve Kitap II'nin yer notu (djvu satır 3515–3531) ---
+00152  42
+00153  BOOK II
+00154  be nothing terrible in each thing being continuously
+00155  changed into another thing, why should a man look
+00156  askance at the change and dissolution of all things?
+00157  For it is in the way of Nature, and in the way of
+00158  Nature there can be no evil.
+00159  Written at Carnuntum.}
+00160  1 Now Haimburg in Hungary.
+00161  --- III.14 (kendi notları) (djvu satır 4510–4519) ---
+00162  well any human duty unless thou correlate it to the
+00163  divine, nor the reverse. °
+00164  14, Go astray no more ; for thou art not likely to
+00165  read thy little Memoranda,? or the Acts of the Romans
+00166  and the Greeks of Old Time,? and the extracts‘ from
+00167  their writings which thou wast laying up against
+00168  thine old age. Haste then to the consummation and,
+00169  casting away all empty hopes, if thou carest aught —
+00170  for thy welfare, come to thine own rescue, while it
+00171  --- VI.30 (Sezarlaşma, boya) (djvu satır 8636–8651) ---
+00172  succumb.?
+00173  30. See thou be not Caesarified, nor take that
+00174  dye,* for there is the possibility. So keep thyself a
+00175  simple and good man, uncorrupt, dignified, plain, a
+00176  friend of justice, god-fearing, gracious, affectionate,
+00177  manful in doing thy duty. Strive to be always such
+00178  as Philosophy minded to make thee. Revere the
+00179  Gods, save mankind. Lifeis short. This only is the
+00180  iv. 8): Turpe fuerit diutius vitam corporis quam animi
+00181  studium ad reciperandam sanitatem posse durare.
+00182  4 There was also a ‘‘ philosophic dye”; see Lucian, Bis
+00183  Accus. 8.
+00184  --- IX.40 (çocuğu kaybetmemek için dua) (djvu satır 14440–14462) ---
+00185  power. If they have no power, why pray to them!?
+00186  But if they have power, why not rather pray that
+00187  they should give thee freedom from fear of any of
+00188  these things and from lust for any of these things and
+00189  from grief at any of these things [rather] than that
+00190  they should grant this or refuse that. For obviously
+00191  if they can assist men at all, they can assist them in
+00192  this. But perhaps thou wilt say: The Gods have put
+00193  this in my power. Then is it not better to use what is
+00194  in thy power like a free man than to concern thyself
+00195  with what is not in thy power like a slave and an
+00196  abject? And who told thee that the Gods do not
+00197  co-operate with us? even in the things that are in
+00198  our power? Begin at any rate with prayers for such
+00199  things and thou wilt see. One prays: How may I lie
+00200  mith that woman!*® Thou: How may I not lust to lie
+00201  with her! Another: How may I be quit of that man !
+00202  Thou: How may I not mish to be quit of him!
+00203  Another: How may I not lose my little child! Thou:
+00204  How may I not dread to lose him.4 In a word, give
+00205  thy prayers this turn, and see what comes of it.
+00206  --- IX.40 dipnot 4 (djvu satır 14478–14478) ---
+00207  4 Capit. xxi. § 3. 5 See Diog. Laert. Bpicur. § 10.
+00208  --- IX.42 (sadakatsizlik ve nankörlük) (djvu satır 14644–14662) ---
+00209  most likely be the case. Nevertheless all this is
+00210  forgotten, and thou art surprised at his wrongdoing.
+00211  But above all, when thou findest fault with a
+00212  man for faithlessness and ingratitude,? turn thy
+00213  thoughts to thyself. For evidently the fault is thine
+00214  own, whether thou hadst faith that a man with such
+00215  a character would keep faith with thee, or if in
+00216  bestowing a kindness thou didst not bestow it
+00217  absolutely and as from the very doing of it having
+00218  at once received the full complete fruit.’
+00219  For when thou hast done a kindness, what more
+00220  wouldst thou have? Is not this enough that thou
+00221  hast done something in accordance with thy nature ?
+00222  Seekest thou a recompense for it? As though the
+00223  _eye should claim a guerdon for seeing, or the feet
+00224  for walking! For just as these latter were made for
+00225  _ their special work, and by carrying this out according
+00226  --- IX.42 dipnot 2 (Haines): Cassius isyanıyla bağ (djvu satır 14620–14632) ---
+00227  2 cp. the striking parallel in Dio 71. 24, § 2, 7d under
+00228  motoy év dvOpémots elvat: ibid. 71. 26, § 2, riorw naraddoarts
+00229  miorbdv diaryeverOat, where Marcus is speaking to his soldiers
+00230  on the revolt of Cassius; and 27, § 1, where, writing to the
+00231  Senate, he calls Cassius axdpitos. I cannot help thinking
+00232  258 -_—
+00233  --- IX.42 dipnot 2 devamı (djvu satır 14669–14671) ---
+00234  that this section of the Thoughts was written at the time of
+00235  the rebellion in 175, and that Marcus is here taking himself
+00236  to task. 3 v. 63 vii., 73.
+00237  --- X.10 (örümcek, Sarmatlar) (djvu satır 15306–15318) ---
+00238  it away ?
+00239  10. A spider prides itself on capturing a fly ; one
+00240  man on catching a hare, another on netting a sprat,
+00241  another on taking wild boars, another bears, another |
+00242  Sarmatians.* Are not these brigands, if thou test
+00243  their principles ?
+00244  2 apva.oroyntws, would mean without due study of Nature.
+00245  3 See Domaszewski, Marcus-Saiile Plates, 62. 102, for
+00246  Marcus ‘‘taking Sarmatians”’; and cp. the story of Alexander
+00247  --- XI.33–34 (Epiktetos'tan) (djvu satır 17842–17852) ---
+00248  No better is he who looks for a child when he may no
+00249  longer have one.'
+00250  34. 4 man while fondly kissing his child, says
+00251  Epictetus, should whisper in his heart®: ‘ To-morrow
+00252  peradventure thou wilt die.’ Ill-omened words these !
+00253  Nay, said he, nothing is ill-omened that signifies a natural
+00254  process. Or it is ill-omened also to talk of ears of corn
+00255  being reaped.
+00256  --- XI.33–34 dipnotları (djvu satır 17829–17831) ---
+00257  1 Kpict. iii. 24, § 87 quoted, not verbatim.
+00258  2 ibid. iii. 24, § 88. 3 Epict. iii. 24, § 91.
+00259  --- Giriş dipnotu 1 (djvu satır 523–524): III.14'teki 'ὑπομνημάτια' ---
+00260  1 Marcus may be referring in Bk. III. 14 to this his own
+00261  work as ὑπομνημάτια. [OCR 'dmouynudria' olarak okumuş; Yunancası III.14'ten]

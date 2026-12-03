@@ -1,0 +1,134 @@
+{
+ "flow_id": "Ol0x8bdARFzKQP1UqG0F",
+ "voice": "Emrullah",
+ "voice_id": "DpEiQMnL9WxMsymCsjPY",
+ "model": "eleven_v4",
+ "not": "3 Aralık 2026: kullanıcı kredi ekledi; onay AskUserQuestion 'Üret (13.966 kredi)'. 7 bölüm × 2 çekim, her çağrı bir kez. Okunuş denemesi (134) önceki turda.",
+ "deneme": {
+  "node": "f002uDaN8MerCKRId4qg",
+  "session": [
+   "2emAkVtizoKUGIdb3nI5"
+  ],
+  "kredi": 134
+ },
+ "cekimler": {
+  "s00": {
+   "node": "NYUBzmz1u4ALEijiITf7",
+   "session": [
+    "2nhyJow4BdpDza4dUprG",
+    "hA2NhLJf5yYuTgGBPpyA"
+   ],
+   "kredi_cekim": 511
+  },
+  "s01": {
+   "node": "oRREwJc74kGxgH6kK2rs",
+   "session": [
+    "f63yQOhh5ObRjzONtP3o",
+    "HCgx2cQqsWFclnAukSyy"
+   ],
+   "kredi_cekim": 660
+  },
+  "s02": {
+   "node": "cZw5AHba3nDogXSc0SSf",
+   "session": [
+    "CLdsnqtpWesN1cWkCJSn",
+    "h9zphnvuTApSdCW5sE7r"
+   ],
+   "kredi_cekim": 1505
+  },
+  "s03": {
+   "node": "SGB1l4InORvHkiG1wWqI",
+   "session": [
+    "d3shIOsNr0F8vF0WlbKh",
+    "h7JfNQOW36hJV4vAEkXD"
+   ],
+   "kredi_cekim": 681
+  },
+  "s04": {
+   "node": "udOtKfqdnIwmPrcLjgyj",
+   "session": [
+    "hpB7A8dMa142w0zadfkv",
+    "8kdiWkCpThEC7Ghqxxa6"
+   ],
+   "kredi_cekim": 1411
+  },
+  "s05": {
+   "node": "s44uVohHQOawuaD2mqIa",
+   "session": [
+    "I6QzfF1yEvPCi7I1yHsJ",
+    "Pqxd8gseS3W62UaxUW7G"
+   ],
+   "kredi_cekim": 1054
+  },
+  "s06": {
+   "node": "bIrJRa1LYc9MqTH3o3Og",
+   "session": [
+    "4auuuI3XuRW5qxEfSQGH",
+    "7on0xVXydKIGtPwPg61G"
+   ],
+   "kredi_cekim": 1161
+  }
+ },
+ "toplam_kredi": 14100,
+ "ilk_deneme_basarisiz": {
+  "not": "2 Aralık 22:09 (makine saati): yalnız okunuş denemesi tamamlandı (134 kredi, 11,8 sn; vo/deneme/okunus.mp3 indirildi). 14 bölüm çekiminin HEPSİ başarısız: 'This request exceeds your quota of 175042. You have 253 credits remaining'. Başarısız çekimler ücretlenmedi (fiyat yalnız tahmin). Harcanan: 134. Yeniden üretim kullanıcının kredi eklemesinden ya da kota yenilenmesinden sonra, yeni onayla.",
+  "cekimler": {
+   "s00": {
+    "node": "8eI0iXKt3nxyArbkUCyP",
+    "session": [
+     "a2AWDf8vE0AKv8Kn9ve2",
+     "ffQcT3OehJIC2aUOiONk"
+    ],
+    "kredi_cekim": 511
+   },
+   "s01": {
+    "node": "e4Xq5ySGX3ACUoYzHcAR",
+    "session": [
+     "VW2698PKqIQsmLvNgrJU",
+     "BKygBWSVEgiiWprFxheD"
+    ],
+    "kredi_cekim": 660
+   },
+   "s02": {
+    "node": "yIR4ubhhnN2T2aRwOUms",
+    "session": [
+     "iWIQqYHINVloUdoBjXV9",
+     "kfke8G0MEsmnhqSkNmRc"
+    ],
+    "kredi_cekim": 1505
+   },
+   "s03": {
+    "node": "qqlzsg6hLalvV7NuoouF",
+    "session": [
+     "gVeftxJq1XYBVZH2AqbQ",
+     "D6FCyoF1D4hnX5Nv1N5J"
+    ],
+    "kredi_cekim": 681
+   },
+   "s04": {
+    "node": "W3T55mCvzWmNjrKyJSkz",
+    "session": [
+     "uzdZe1U8LddrriRa0Aii",
+     "U3T0MC970mG63TKz97lU"
+    ],
+    "kredi_cekim": 1411
+   },
+   "s05": {
+    "node": "MpgAssldd27inImrnWWf",
+    "session": [
+     "57zrGOJnmClAF1epItcY",
+     "UngVwcTla7A5lyYEi8Pi"
+    ],
+    "kredi_cekim": 1054
+   },
+   "s06": {
+    "node": "nRuYXkbyolFr483b77Kh",
+    "session": [
+     "lTUUWK7LTVH1Jdkdxf9H",
+     "C7HzybpZNQ1bTybOKuAR"
+    ],
+    "kredi_cekim": 1161
+   }
+  }
+ }
+}
