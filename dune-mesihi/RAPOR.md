@@ -40,3 +40,11 @@ Dal `dune-mesihi` · yayın **9 Aralık 2026 çarşamba 18:00** · K4 en geç 7 
 1. Hitler adının anlatımda geçmemesi (yukarıdaki öneri) uygun mu?
 2. Okuyucu sahnesinde Campbell'ın mektubu (1968) Herbert'in 1980 denemesinden önce gelirse "kaderin piyonu" cümlesi kullanıcının okumasını dışarıdan doğruluyor. Bunu "okuyucu" olarak kabul ediyor musun, yoksa okuyucu yalnız Herbert mi olsun?
 3. Takvim: K2 yarın akşam (5 Aralık) seslendirme onayıyla. Senaryo ~1000 kelime, iki çekim ~13–14 B kredi tahmini (K2'de kesin).
+
+### Merkezin K1 kararı (3 Aralık): GEÇTİ
+- Brif düzeltmeleri kabul; `BRIEF.md` bu dalda düzeltildi.
+- [Durdurucu, kabul] Hitler adı anlatımda yok. "Cihad" ve "kutsal savaş" anlatımda, ekranda ve açıklamada yok. **Gerekçe:** kelime Türkçede gerçek bir dinî kavram olarak yüklü; Herbert'in kurmacası içinde kalsa da izleyiciye gerçek dinle karşılaştırma gibi duyulur (dinî karşılaştırma kuralı). Anlatımda "Paul'ün adına yürüyen savaş" / "onun savaşı".
+- [Tavsiye, kabul] Okuyucu sahnesi: Campbell ve Herbert aynı şeyi görüyor, iki ayrı hüküm veriyor. [Durdurucu] Campbell'ın özgün sözü K2'den önce künyesiyle (alt ajanda); yalnız ikincil özet bulunursa tırnak yok.
+- [Tavsiye, kabul] **Asıl başlık "Dune Mesihi Özeti: Paul'ün Göremediği Tek Şey"** (Frankenstein'ın "Ad: soru mu?" kalıbı art arda gelmesin). Kapak A "HER ŞEYİ GÖRDÜ. KAÇAMADI." ile "gör" kökü bilerek ortak: her şeyi gördü / göremediği tek şey.
+- [Durdurucu, K3'te] Kapak A siluet oyuncuya benzemez (genel saç ve profil, gerçekçi yüz yok); damıtıcı giysi ve solucan tasarımı yok. Kapak B 168×94'te hale / "nur yolu" okuması; kapak A'da dar geçit anahtar deliği ya da mezar kapısı okuması: K3'te küçük boyda bakılır.
+- Kancadaki sürpriz uyarısı somut tek cümle, köprüye dönmez. `süre − 20 ≤ "ekranda"` seslendirmeden sonra.

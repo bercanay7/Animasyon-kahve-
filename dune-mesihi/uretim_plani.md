@@ -89,7 +89,9 @@ Okuma kullanıcınındır ve öyle işlenir (`OKUMA_SESI.md` usul 4). Özü:
 | 11 | Dune Mesihi: Paul Ölenleri Önceden Saydı | 39 | ✗ | ✓ | ✓ | ✓ | ✓ | 61 milyar açısına kayar (rakip) |
 | 12 | Herbert Neden Kahramanını Kör Etti? | 35 | ✗ | ✓ | ✓ | ✗ (Dune yok) | ✗ | kapı yok |
 
-**Seçilen: 1.** Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. Film 18 Aralık'ta çıkınca merkez yeniden ölçer; kapak testi sürmüyorsa başlık güncellenebilir. **Sürpriz notu:** video filmden önce çıkıyor ve kitabın (dolayısıyla büyük olasılıkla filmin) sonunu anlatıyor. "Özet" arayan bunu bekler; açıklamanın ilk satırına ve kancadan sonra ekrana küçük bir "kitabın sonu anlatılıyor" notu (K2'de yeri).
+**Merkezin kararı (K1, 3 Aralık): asıl başlık 2 oldu: "Dune Mesihi Özeti: Paul'ün Göremediği Tek Şey".** Gerekçe: 1, Frankenstein'ın (6 Aralık) "Ad: soru mu?" kalıbını art arda tekrarlıyordu; 2 "özet" niyetini önde taşıyor. Kabul: kapak A ile "gördü / göremediği" çelişkisi bilerek. (Eski gerekçe aşağıda.)
+
+~~Seçilen: 1.~~ Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. Film 18 Aralık'ta çıkınca merkez yeniden ölçer; kapak testi sürmüyorsa başlık güncellenebilir. **Sürpriz notu:** video filmden önce çıkıyor ve kitabın (dolayısıyla büyük olasılıkla filmin) sonunu anlatıyor. "Özet" arayan bunu bekler; açıklamanın ilk satırına ve kancadan sonra ekrana küçük bir "kitabın sonu anlatılıyor" notu (K2'de yeri).
 
 **Kaynaktan sonra başlık notu (3 Aralık):** yedek 2 ("Paul'ün Göremediği Tek Şey") olgu olarak doğru: görü yalnız bir kız göstermişti, ikizlerin oğlu görünmemişti (B75 s. 240–241). Seçilen başlık değişmedi.
 
@@ -129,7 +131,7 @@ Adlar (en çok 5): Paul, Chani, Stilgar, Frank Herbert, (Campbell okuyucu sahnes
 | 6 **Bedel** | Taş yakıcı (K4): kör olur. Fremen yasası: kör çöle bırakılır (K5). Paul: "yasa körler içindir" der, çünkü görü hâlâ görüyor. Halk bunu mucize sayar. **Kurye "ben" 2 (yargı):** "Bence bu kitabın en korkunç cümlesi bu: gözlerini kaybeden adam hapsini kaybetmiyor." Bedel cümlesi işaretli | E, ~5:00 |
 | 7 Dönüş | Doğum: iki bebek. "Görü yalnız bir kız göstermişti." Chani ölür (K7). Görüde bir oğul yoktu: görü onu ilk kez yarı yolda bıraktı. **Merak 1/3'ün cevabı (olay)** · **Tepki cümlesi işaretli** | F, ~6:30 |
 | 8 Değişim | Kör, ve artık gerçekten kör, Paul çöle tek başına yürür (K8; söz doğrulanmazsa yalnız olay). Stilgar geride kalır. Kum yalnız kumun hareketiyle | F, ~7:30 |
-| Okuyucu | 1968: Campbell ikinci kitabı reddeder: "artık bir kahraman değil, kaderin çaresiz piyonu" (H4); Herbert'e göre asıl rahatsızlık kehaneti yıkmasıydı (H5). 1980: "süper kahramanlar insanlık için felakettir" (H1). Kurye: Herbert'in uyarısı iki yönlü: liderin peşindekiler için ve liderin kendisi için | G, ~8:00 |
+| Okuyucu | **Aynı şeyi gören iki okuyucu, iki hüküm** (merkez): 1968'de Campbell kitabı reddeder: artık kahraman değil, kaderin çaresiz piyonu (H4; özgün söz doğrulanmazsa tırnaksız aktarım). Kusur sayar. Herbert'e göre asıl mesele buydu (H5; 1980: "süper kahramanlar insanlık için felakettir", H1). Hüküm açık; Campbell kullanıcının okumasını doğrulayan değil, onu reddeden göz | G, ~8:00 |
 | Kapanış | Olay kapandı (yürüdü). Hüküm açık: "Bu yürüyüşü de önceden görmüş müydü? Bilmiyoruz; kitap söylemiyor." + kısa soru: "Sonunu bildiğin bir yolu sen yürür müydün?" + bitiş ekranına bağ: yarattığı şeyin onu aştığı bir adam daha, Victor Frankenstein, "ekranda" | G, ~8:40–9:00 + 20 sn |
 
 **Merak döngüleri:**
