@@ -90,3 +90,58 @@ Okuma kullanıcınındır ve öyle işlenir (`OKUMA_SESI.md` usul 4). Özü:
 | 12 | Herbert Neden Kahramanını Kör Etti? | 35 | ✗ | ✓ | ✓ | ✗ (Dune yok) | ✗ | kapı yok |
 
 **Seçilen: 1.** Kapı ("Dune Mesihi") önde, izleyiciye kendi hayatından bir soru soruyor (geleceğini bilmek ister miydin?), cevabı yarı tahmin ettiriyor. Merak sorusunun cevabı bir olay: görünün Chani'nin ölümünde onu yarı yolda bırakması ve kör yürüyüş. Film 18 Aralık'ta çıkınca merkez yeniden ölçer; kapak testi sürmüyorsa başlık güncellenebilir. **Sürpriz notu:** video filmden önce çıkıyor ve kitabın (dolayısıyla büyük olasılıkla filmin) sonunu anlatıyor. "Özet" arayan bunu bekler; açıklamanın ilk satırına ve kancadan sonra ekrana küçük bir "kitabın sonu anlatılıyor" notu (K2'de yeri).
+
+**Kaynaktan sonra başlık notu (3 Aralık):** yedek 2 ("Paul'ün Göremediği Tek Şey") olgu olarak doğru: görü yalnız bir kız göstermişti, ikizlerin oğlu görünmemişti (B75 s. 240–241). Seçilen başlık değişmedi.
+
+## 6. Kapak taslakları (K1; huni K4'te 8–10 aday)
+Merkezin tavsiyesi (3 Aralık): "kurtarıcı mı tiran mı / Herbert'in uyarısı" kapakta yok; kapı "geleceği görmenin hapsi". "MESİH" kelimesi kapakta yok (vaaz okuması).
+
+**Kapak A: "HER ŞEYİ GÖRDÜ. / KAÇAMADI."** · biçim **siluet içinde sahne** (KAPAK_DERSLERI)
+- Sağda koyu baş silueti ¾ (Paul; film oyuncusuna benzerlik yok, kapüşonsuz, saç kısa, yüz çizgisi yok). Siluetin içinde gece çölü: kumulların arasından ayrılan birçok soluk iz, hepsi tek bir dar geçitte birleşiyor; o tek yol mavi (baharatın mavisi: romanın "mavi içinde mavi" gözleri; görüntüdeki tek renkli nesne).
+- Yazı sol üstte, fildişi Bebas; vurgu **KAÇAMADI** mavi.
+- Durdurma üçlüsü: tanıdık = Dune çölü ve Paul'ün başı; beklenmedik = geleceği gören biri kaçamıyor; benimle ilgili = bildiğim sonu değiştirebilir miyim?
+- Kanıt: Narkissos "ANLADI. YİNE DE GİDEMEDİ." (%61, kanalın en net kazananı) aynı çelişki kalıbı. Kalıp tekrarı riski: başka videoda (Narkissos, Kasım) ve arada 8 video var; kabul.
+- Hassasiyet: baş içinde ışıklı yol "hale" okunmasın (ışık başın üstünde değil, içinde ve aşağıda); iz çizgileri haç ya da yıldız kurmasın.
+
+**Kapak B: "KÖR. / AMA HÂLÂ GÖRÜYOR."** · biçim **kuşbakışı**
+- Tepeden: uçsuz bucaksız kum, tek küçük koyu figür, arkasında tek sıra ayak izi; önünde kumda henüz basılmamış ama soluk mavi parlayan izler (gördüğü yol, tek renkli nesne).
+- Yazı sol üst; vurgu **GÖRÜYOR** mavi.
+- Durdurma üçlüsü: tanıdık = Dune çölü; beklenmedik = kör adam görüyor; benimle ilgili = bilmek mi körlük mü?
+- A'dan ayrı vaat: A kaçamamak (hapis), B körlük paradoksu (bedel). İkisi de ilk 5 sn'de karşılanır (kanca A01–A02).
+- Hassasiyet: tek figür secde ya da kalabalık değil, dik yürüyor; ayak izi sırası "tespih" ya da yazı okunmasın (168 px'te bakılacak). Kum solucanı yok.
+- Not: B körlüğü ele veriyor; "özet" arayana sorun değil, kancada zaten söyleniyor.
+
+Huni (K4, 7 Aralık): A ve B'ye ek adaylar: "61 MİLYAR" (sıradan nesne büyük sayı; rakip açıya yakın, düşük öncelik), "GÖRÜDE BİR ÇOCUK EKSİKTİ" (kanıt nesnesi), "HEPSİNİ GÖRDÜ. BİRİNİ DEĞİL." vb. Takvim sıkı: huni en çok 6 aday.
+
+## 7. İskelet: Harmon çemberi (önceki video Aristoteles: Kişōtenketsu)
+Gerekçe: kahraman tek (Paul), kırılma tek (görünün yarı yolda bırakması), dönüş açık (çöl). Süs: kanca sondan değil ortadan (Aristoteles sondan açıldı): kör ama gören Paul'le açılır. Duygu eğrisi: **Oidipus** (kaçtıkça yaklaşan).
+Kahraman: Paul. Karşıt: kehanetin kendisi (kişi değil); insan karşıt gerekirse imparatoriçe (doğum kontrolü) adsız. Mekân: Arrakeen sarayı ve çöl.
+Adlar (en çok 5): Paul, Chani, Stilgar, Frank Herbert, (Campbell okuyucu sahnesinde). Irulan, Alia, Korba, Hayt/Duncan, Bijaz adsız ya da yok.
+
+| Adım | Ne olur | Bölüm, ~zaman |
+|---|---|---|
+| Kanca | A01 "Bu adam kör, ama hâlâ görüyor: yarını, gelecek yılı, kendi adına ölecek insanları." (kapak B) · A02 "Her şeyi önceden gördü ve kaçamadı." (kapak A) · A03 kurye "ben" 1: "Ben bu hikâyede geleceği bilen bir adama bakıyorum, ve bir soruya: sonunu bildiğin bir yolu yürürsen, onu sen mi seçmiş olursun?" · A04 kimlik: Herbert, 1969, Dune Mesihi; üçüncü film bu kitabı uyarlıyor; "kitabın sonunu anlatacağım" (ekranda küçük not) | A, 0:00–0:30 |
+| 1 Konfor | Çöl savaşından yıllar sonra (K12) Paul imparator; çadırdaki Fremen artık sarayda. Chani yanında. Stilgar, bir zamanlar çölde yol arkadaşı, şimdi sarayda | B, ~0:30 |
+| 2 İhtiyaç | Paul'ün adına bir savaş sürüyor. **Stilgar sahnesi:** Paul ona tarihi okutur, kendi sayısını söyler: "altmış bir milyar", doksan gezegen, kırk inanç (K1). Kendini tarihin katliamcılarıyla kıyaslar (kitabın cümlesi, kısa); Stilgar yalnız "onun askeri miydi?" diye sorar (K2): dostu anlamıyor, hayranlıkla bakıyor (K9). Bedel tam ağırlıkla, sayıyla, hüküm yok | C, ~1:00 |
+| 3 Eşik | Neden durdurmuyor? Kehanet: bütün yolları görüyor; kaçarsa savaş "hayaletinin peşinden gelir" (K3). Dar koridor. **Merak 2'nin cevabı** | C/D, ~2:30 |
+| 4 Uyum | Saray: komplo var, Paul görüyor ve yolunu değiştirmiyor (K13); imparatoriçe Chani'ye gizlice doğum kontrol veriyor (K6); Chani bir çocuk bekliyor; görü bir kız gösteriyor (K7, ekilir) | D, ~3:30 |
+| 5 Ödül | Görünün sonuna kadar yürüyen adam: ne olacağını biliyor ve bilmek onu yatıştırıyor (K13 doğrulanırsa) | D |
+| 6 **Bedel** | Taş yakıcı (K4): kör olur. Fremen yasası: kör çöle bırakılır (K5). Paul: "yasa körler içindir" der, çünkü görü hâlâ görüyor. Halk bunu mucize sayar. **Kurye "ben" 2 (yargı):** "Bence bu kitabın en korkunç cümlesi bu: gözlerini kaybeden adam hapsini kaybetmiyor." Bedel cümlesi işaretli | E, ~5:00 |
+| 7 Dönüş | Doğum: iki bebek. "Görü yalnız bir kız göstermişti." Chani ölür (K7). Görüde bir oğul yoktu: görü onu ilk kez yarı yolda bıraktı. **Merak 1/3'ün cevabı (olay)** · **Tepki cümlesi işaretli** | F, ~6:30 |
+| 8 Değişim | Kör, ve artık gerçekten kör, Paul çöle tek başına yürür (K8; söz doğrulanmazsa yalnız olay). Stilgar geride kalır. Kum yalnız kumun hareketiyle | F, ~7:30 |
+| Okuyucu | 1968: Campbell ikinci kitabı reddeder: "artık bir kahraman değil, kaderin çaresiz piyonu" (H4); Herbert'e göre asıl rahatsızlık kehaneti yıkmasıydı (H5). 1980: "süper kahramanlar insanlık için felakettir" (H1). Kurye: Herbert'in uyarısı iki yönlü: liderin peşindekiler için ve liderin kendisi için | G, ~8:00 |
+| Kapanış | Olay kapandı (yürüdü). Hüküm açık: "Bu yürüyüşü de önceden görmüş müydü? Bilmiyoruz; kitap söylemiyor." + kısa soru: "Sonunu bildiğin bir yolu sen yürür müydün?" + bitiş ekranına bağ: yarattığı şeyin onu aştığı bir adam daha, Victor Frankenstein, "ekranda" | G, ~8:40–9:00 + 20 sn |
+
+**Merak döngüleri:**
+- M1 (A01) Kör adam nasıl görüyor? → E (taş yakıcı + görü).
+- M2 (A02) Neden kaçamadı? → C/D "savaş hayaletinin peşinden gelir" (K3).
+- M3 (D, ekilir) Görü bir kız gösterdi → F iki bebek; görüde olmayan oğul.
+- M4 (A03) Sonunu bildiğin yolu seçmiş olur musun? → G açık hüküm (olay kapanır).
+
+**Paylaşım cümlesi:** "Dune Mesihi'nde Paul geleceği gördüğü için kaçamıyor; gözlerini kaybedince bile görmeye devam ediyor, hapis ancak görü onu yarı yolda bırakınca kırılıyor."
+**Bedel ve tepki:** bedel E (körlük + körün çöle bırakılma yasası, ve görünün sürmesi); tepki F–G (görü yanılınca çöle yürümek).
+**Süre:** ~9 dk + 20 sn bitiş, ~1000 kelime (takvim sıkı: senaryo uzamaz).
+**Bitiş ekranı:** Frankenstein (merkez); 13 Aralık'ta Sokrates eklenir.
+
+## 8. Üslup ön seçimi (K3 6 Aralık; hazır motor)
+Öneri: **kâğıt kesme (`orfeus`)**, gece paleti (lacivert-mor kum katmanları), tek renk mavi. Gerekçe: kumul katmanları kâğıt katmanının kendisi; "dar koridor" kuralı katmanların kadrajı daraltmasıyla kurulur (kehanet sahnelerinde katmanlar yaklaşır, çöl yürüyüşünde açılır). Filmin brütalist gri-turuncu dilinden uzak. Yedek: mürekkep (`ran`). K3'te üslup kapısı tek turda; motorun `geriye_bakis`'ı K3'ten önce okunur.
