@@ -85,3 +85,35 @@ Yakalayıp düzelttiklerim:
 8. **Ölçek kuralı** `PLANLAR.md`'ye uyuyor. P31 ve P35 aynı çerçeveyi kullanıyor (ikisi de A, ardışık değil); tekrar gibi görünebilir.
 9. **Figürler kaba:** Stilgar'ın başı ve sakalı küçük boyda belirsiz; Chani'nin saçı bazı açılarda pelerin gibi.
 10. **P24 flaşı:** tek ve yumuşak; ışığa duyarlılık açısından yine de kontrol edilmeli.
+
+## Tur 2 (başkanın bakışı, 3 Aralık)
+Sapmaların hepsi kabul edildi (P04, P15, P31/P35 sepet, P34, P08, P17). Bu turda değişenler:
+
+1. **P21 / P32 (engelleyiciydi):** görü artık başın içinde değil.
+   - Paul'ün koyu başı ¾ olarak kadrajın solunda, sağa bakıyor.
+   - Görü önündeki karanlıkta, mürekkep yıkamasıyla açılan yumuşak kenarlı ayrı bir pencerede (`goruPencere`). Pencere göz hizasının altında ve yanında; başa değmiyor, başın üstünde ışık yok.
+   - Zemin orta koyu, başın silueti seçiliyor.
+   - P21: pencerede mavi tek kız beliriyor ("görüsü"nden "kız"a kadar).
+   - P32: mavi çizgiler titreyip sönüyor, sonra pencere kararıyor.
+   - Kapak K'nin kafatası ovaline dokunulmadı.
+2. **P31:** yukarıdan sepet kaldırıldı. Yan görünüş:
+   - alçak, uzun, düz kenarlı beşik (`DE.besikYan`), iki ucu biraz yüksek, kısa ayaklı, dikme çubuklu;
+   - içteki iki küçük koyu yuvarlak kütle ve battaniye kabarıklığı yalnız üst kenardan görünüyor (yüz yok, açık ton baş yok), nefesle hafifçe kalkıp iniyor;
+   - kamera yakın (A); görüdeki mavi kız yanında.
+3. **P35:** ayrı kompozisyon. Kamera yerde, önde büyük kın (kalın, hafif eğri, uç kapaklı, iki paralel bant, kabzasız). "babasının"da kadraja kayıyor. Beşik arkada soluk ve ıslak (flu).
+4. **P17:** harfe benzeyen halkalar kaldırıldı. Yerine tek düzensiz uzun eğri, üstünde tek ilmek (düğüm) ve iki kısa kopuk kanca var. Yinelenen dalga ya da harf dizisi yok.
+5. **P42:** açık bir insan ayak izi: topuk, daralan orta, geniş taban ve beş küçük parmak izi. Mürekkep, mavi değil. "başkasına"da yanına ikinci (sol) iz geliyor.
+6. **P43:** üç deneme yaptım.
+   - Tek gövdeden ayrılan iki kol "Y", balina kuyruğu ya da gülümseme gibi okundu.
+   - İki yanda sivrilen kıvrık kollar boynuz ya da diş gibi okundu.
+   - Son hâl: ayrım noktası kameranın arkasında. Kamera iki yolun arasındaki kumda, alçakta. İki yol iki yanda, uçları sivrilmeden ufka gidiyor; küçük boyda iki yol / şerit okunuyor.
+7. **Eylem anı kareleri:** `kareler/P21_b.jpg` (kız tamamlanmış), `P23_b.jpg` (mavi kontur ev + yanan pencere), `P30_b.jpg` (kapının altındaki ışık sönmüş).
+   - Kurgu özeti (`ozet.png`) yalnız 44 orta kareyi gösteriyor; `_b` kareleri ayrı dosyalarda.
+
+**Donma (yeniden):** 5 sn'yi aşan durgun aralık yok. En uzunu yine P44 (4,0 sn).
+
+**Tur 2'de açık kalanlar:**
+- P31'in yan beşiği küçük boyda çit, sıra ya da sehpa gibi okunabilir; üstteki iki kütle "taş" gibi.
+- P35'te kın küçük boyda kütük ya da sopa gibi okunabilir.
+- P21/P32'deki parlak pencere, başın yanında bir "düşünce balonu" gibi okunabilir. Hale okumasını kaldırdığını düşünüyorum, ama Fable gözüyle bakılmalı.
+- P17'deki ilmekli eğri imza ya da kurdele gibi; harf çağrışımı görmedim.

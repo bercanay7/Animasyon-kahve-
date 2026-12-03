@@ -121,11 +121,30 @@ const DE = (() => {
     };
     kun(x - r * .32, y - r * .12, -.5, 61); kun(x + r * .3, y + r * .2, 2.4, 71);
   }
+  // Yandan beşik (tur 2): alçak, uzun, düz kenarlı; kısa ayaklar ve dikme çubuklar; içindeki iki küçük yuvarlak kütle yalnız üst kenardan görünür (yüz yok, açık ton baş yok).
+  // flu: ıslak katmana soluk çizilir (arka plan).
+  function besikYan(L, x, y, w, t = 0, X = {}) {
+    // alçak, düz kenarlı yan görünüş; iki ucu biraz yüksek (baş ve ayak tahtası), kısa ayaklar; içte battaniye kabarıklığı ve iki küçük yuvarlak kütle (yalnız tepeleri)
+    const am = X.am ?? 1, h = w * .28, ust = y - h - 40, cw = L.cw, nf = 2 * Math.sin(t * 2.2);
+    mass(cw, DC.yumusat([[x - w * .42, ust + 4], [x - w * .3, ust - 22 - nf], [x - w * .08, ust - 14], [x + w * .12, ust - 26 + nf], [x + w * .36, ust - 12], [x + w * .44, ust + 4]], 4), .42 * am, 2, 79);   // battaniye
+    [[x - w * .24, 44], [x + w * .1, 50]].forEach(([kx, r], i) => INK.blot(cw, kx, ust - 16 - (i ? nf : -nf), r * w / 760, .7 * am, 0, .8, 80 + i));
+    if (!X.flu) sil(L, rect(x - w / 2, ust, w, h), 1);
+    mass(cw, rect(x - w / 2, ust, w, h), .72 * am, 2, 81);
+    for (const sx of [-1, 1]) mass(cw, rect(x + sx * w / 2 - (sx > 0 ? 26 : 0), ust - 50, 26, h + 50), .8 * am, 1, 85 + sx);   // uç tahtaları
+    if (!X.flu) {
+      S(L, [[x - w / 2 - 8, ust], [x + w / 2 + 8, ust]], { w: 10, tone: .95, dry: .4, prof: 'even', seed: 82, am });
+      for (let k = 1; k < 8; k++) S(L, [[x - w / 2 + k * w / 8, ust + 10], [x - w / 2 + k * w / 8, ust + h - 10]], { w: 4, tone: .9, dry: .6, prof: 'even', seed: 83 + k, am });
+      for (const sx of [-.47, .47]) S(L, [[x + sx * w, ust + h], [x + sx * w, y]], { w: 12, tone: .95, dry: .3, prof: 'even', seed: 95 + sx * 10, am });
+    }
+  }
+
   // ---------- Kılıç kını: kapalı, eğri, yatay; bebeklerden ayrı, beşiğin kenarında ----------
-  function kin(L, x, y, len, X = {}) {
-    const am = X.am ?? 1, p = qpts(x, y, x + len * .5, y - 26, x + len, y - 6, 10);
-    S(L, p, { w: 22, tone: .9, dry: .15, wet: .4, prof: 'even', seed: 71, am });
-    S(L, [[x - 8, y - 20], [x - 8, y + 20]], { w: 10, tone: .95, dry: .3, prof: 'even', seed: 72, am });   // ağız kısmı (kabza yok: haç okunmasın)
+  function kin(L, x, y, len, X = {}) {   // kalın, hafif eğri; iki deri bant (paralel, çapraz değil); kabza yok (haç okunmasın)
+    const am = X.am ?? 1, k = X.kalin ?? 1, p = qpts(x, y, x + len * .5, y - 40 * k, x + len, y - 14 * k, 14);
+    S(L, p, { w: 26 * k, tone: X.ton ?? .9, dry: .12, wet: .4, prof: s => s > .9 ? (1 - s) / .1 * .7 + .3 : 1, seed: 71, am });
+    S(L, p.slice(12), { w: 30 * k, tone: .97, dry: .2, prof: 'cone', seed: 72, am });   // uç kapağı
+    S(L, p.slice(0, 12), { w: 6 * k, tone: .5, dry: .7, prof: 'even', seed: 73, am });   // sırt parıltısı yerine kuru doku
+    for (const u of [.12, .2]) { const i = Math.round(u * 14), [bx, by] = p[i]; S(L, [[bx - 4, by - 18 * k], [bx + 4, by + 18 * k]], { w: 8 * k, tone: .95, dry: .3, prof: 'even', seed: 74 + i, am }); }
   }
 
   // ---------- Okunmaz yazı satırları (mektup, dergi) ----------
@@ -145,6 +164,6 @@ const DE = (() => {
     mass(L.cw, [[x - 40 * s, y], [x + 40 * s, y], [x + 32 * s, y - 16 * s], [x + 14 * s, y - 26 * s], [x + 10 * s, y - 70 * s], [x + 20 * s, y - 78 * s], [x - 20 * s, y - 78 * s], [x - 10 * s, y - 70 * s], [x - 14 * s, y - 26 * s], [x - 32 * s, y - 16 * s]], .95 * am, .5 * s, 91);
     blot(L.cw, x, y - 98 * s, 21 * s, .96 * am, 0, 1, 92);
   }
-  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, kin, satirlar, satranc, piyon };
+  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, kin, satirlar, satranc, piyon };
 })();
 window.DE = DE;

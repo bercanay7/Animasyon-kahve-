@@ -69,6 +69,24 @@ function kizMavi(L, x, y, s, p) {
   DC.B(L, [[x + 8 * s, y - 14 * s], [x + 9 * s, y]], { w: 3.4, tone: .95, dry: .2, prof: 'even', seed: 904, p: clamp(p * 3 - 2) });
 }
 
+// görü penceresi (tur 2): Paul'ün koyu başı ¾ kadrajın solunda, sağa bakar; görü başın DIŞINDA, önünde, göz hizasının altında
+// karanlıkta mürekkep yıkamasıyla açılan yumuşak kenarlı ayrı bir pencere (başla teması yok; başın üstünde ışık yok: hale/nur okunmasın).
+function goruPencere(L, t, ac, icerik, o = {}) {
+  const c = L.cw, EX = o.ex ?? 1300, EY = o.ey ?? 660, RX = o.rx ?? 400, RY = o.ry ?? 230;
+  INK.mass(c, DE.rect(-200, -200, 2400, 1500), .72, 0, 3, [0, 0, 0, 1080, 1.05, .9]); DC.yikama(L, -200, -100, 2100, 1100, 26, .04, 93);   // zemin orta koyu: baş silueti seçilsin
+  if (ac > .01) {
+    c.save(); c.globalCompositeOperation = 'destination-out'; c.translate(EX, EY); c.scale(1, RY / RX);
+    const g = c.createRadialGradient(0, 0, 0, 0, 0, RX); g.addColorStop(0, `rgba(0,0,0,${.75 * ac})`); g.addColorStop(.55, `rgba(0,0,0,${.6 * ac})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(-RX, -RX, 2 * RX, 2 * RX); c.restore();
+    for (const cc of [L.cw, L.cd, L.cc]) { cc.save(); cc.beginPath(); cc.ellipse(EX, EY, RX * .78, RY * .78, 0, 0, Math.PI * 2); cc.clip(); }
+    DC.kumul(L, { y: EY + RY * .35, amp: 26, f: .006, ph: .9, skew: 30, tone: .5 * ac, g0: .6, g1: 1.1, lw: 2.5, ltone: .6 * ac, seed: 95, x0: EX - RX, x1: EX + RX, fall: 120, ort: false, doku: false });
+    if (icerik) icerik(L, EX, EY, RX, RY);
+    for (const cc of [L.cw, L.cd, L.cc]) cc.restore();
+  }
+  const H = DC.bas34(L, o.bx ?? 470, o.by ?? 500, o.bs ?? 600, { dir: -1 });
+  DC.S(L, [[.36, .62], [.70, .74 + .004 * Math.sin(t * 1.3)], [.86, .92]].map(H.P), { w: 14, tone: .95, dry: .3, prof: 'robe', seed: 41 });
+}
+
 // ================= A: Kanca =================
 // P01 A01 Y→O: kumda tek dik figür, önünde soluk mavi izler; "kör"de kamera yüze yaklaşır, göz yeri koyu
 plan('P01', 'A01', (L, st) => {
@@ -293,20 +311,21 @@ plan('P16', 'D02', (L, st) => {
   figur(L, fx, 852, 4.2, t, { dir: 1, seed: 41, kolEk: [.05, .12] });
   return NIGHT;
 });
-// P17 D03 A: kumda yazılmış bir ad (okunmaz kıvrımlar) rüzgârla büyür, kadrajı doldurur
+// P17 D03 A (tur 2): kumda okunmaz ad: harfe benzemeyen kıvrık mürekkep izleri (tek uzun eğri, bir düğüm, iki kopuk kanca); rüzgârla büyür
 plan('P17', 'D03', (L, st) => {
   const t = st.lt, gr = lerp(1, 3.2, eio(st.p));
   cam(L, 960, 560, gr);
   INK.mass(L.cw, DE.rect(-200, -200, 2400, 1500), .42, 0, 3, [0, 0, 0, 1080, .7, 1.1]); DC.yikama(L, -100, -100, 2000, 1100, 24, .06, 17);
   for (let k = 0; k < 14; k++) { const y = 200 + k * 60; DC.S(L, [[-100, y], [700, y + 12], [1400, y - 8], [2100, y + 6]], { w: 8, tone: .25, dry: .9, prof: 'tip', seed: 700 + k }); }
   const p = clamp(t / 2.5);
-  // okunmaz el yazısı: kısa kopuk harf halkaları ve dik çizgiler (sürekli dalga değil: yılan/solucan okunmasın)
-  const harf = [[0, 'o'], [55, 'l'], [85, 'o'], [140, 'n'], [200, 'l'], [235, 'o'], [300, 'u'], [380, 'l'], [410, 'n']];
-  harf.forEach(([dx, h], i) => { const x = 720 + dx, y = 580, q = clamp(p * 1.3 - i * .08);
-    if (h === 'o') DC.S(L, [[x + 30, y - 20], [x + 10, y - 34], [x - 6, y - 10], [x + 14, y + 6], [x + 32, y - 14], [x + 40, y]], { w: 12, tone: .85, dry: .5, prof: 'even', seed: 720 + i, p: q });
-    else if (h === 'l') DC.S(L, [[x, y], [x + 8, y - 80], [x + 14, y - 6]], { w: 12, tone: .85, dry: .5, prof: 'even', seed: 720 + i, p: q });
-    else if (h === 'n') DC.S(L, [[x, y], [x + 4, y - 34], [x + 26, y - 30], [x + 34, y]], { w: 12, tone: .85, dry: .5, prof: 'even', seed: 720 + i, p: q });
-    else DC.S(L, [[x, y - 34], [x + 4, y], [x + 26, y + 2], [x + 34, y - 34]], { w: 12, tone: .85, dry: .5, prof: 'even', seed: 720 + i, p: q }); });
+  // uzun eğri: tek, düzensiz (yinelenen dalga yok)
+  DC.S(L, [[640, 620], [760, 560], [900, 590], [980, 540], [1100, 600], [1260, 560]], { w: 13, tone: .85, dry: .5, prof: 'tip', seed: 720, p });
+  // düğüm: eğrinin üstünde tek kapalı ilmek
+  const dg = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * Math.PI * 2.3; dg.push([960 + Math.cos(a) * 34 + i * 2, 520 + Math.sin(a) * 26]); }
+  DC.S(L, dg, { w: 10, tone: .85, dry: .5, prof: 'even', seed: 721, p: clamp(p * 1.4 - .3) });
+  // kopuk kancalar: kısa, eğik, bir ucu kıvrık
+  DC.S(L, [[700, 690], [760, 676], [776, 700]], { w: 9, tone: .8, dry: .6, prof: 'nail', seed: 722, p: clamp(p * 1.6 - .5) });
+  DC.S(L, [[1180, 660], [1230, 650], [1240, 628]], { w: 9, tone: .8, dry: .6, prof: 'nail', seed: 723, p: clamp(p * 1.6 - .6) });
   DC.kumAkisi(L, t, 300, 900, 200, 1800, 30, 1);
   return AYR;
 });
@@ -356,17 +375,13 @@ plan('P20', 'E02', (L, st) => {
   if (tane > 0) INK.blot(L.cw, cx + 30, lerp(450, cy - 6, clamp((st.t - W('E02', 'gizlice')) / 2)), 10, .9 * tane, .7, .7, 99);
   return AYR;
 });
-// P21 E03 Y ◆: Paul'ün başının içinde mavi çizgiyle tek küçük siluet (kız çocuğu) belirir (başın içinde; üstünde ışın/hale yok)
+// P21 E03 Y ◆ (tur 2): görü başın dışında, önündeki karanlıkta açılan pencerede; "görüsü"nde pencere açılır, "kız"da mavi tek kız silueti tamamlanır
 plan('P21', 'E03', (L, st) => {
   const t = st.lt, z = 1 + .04 * eio(st.p);
   cam(L, 960, 540, z);
-  DE.delikli(L.cw, DE.rect(-200, -200, 2400, 1500), [DC.basPts(1080, 560, 680)], .86, [0, 0, 0, 1080, .95, 1.05]); DC.yikama(L, -200, -100, 2100, 1100, 24, .03, 91);
-  const kz = K(st.t, W('E03', 'görüsü'), 1.6);   // görü sözcüğünde belirmeye başlar, "kız"da tamam
-  basGoru(L, 1080, 560, 680, L2 => {
-    INK.mass(L2.cw, DE.rect(600, -100, 1100, 800), .55, 0, 3, [0, 120, 0, 400, 1, .3]);
-    kizMavi(L2, 1130, 400, 1.7, kz);
-  });
-  DC.koridor(L, .5 + .2 * eio(st.p), t, { cx: 1080, w: 1100 });
+  const ac = K(st.t, st.at + .4, 1.6), kz = K(st.t, W('E03', 'görüsü'), 1.8);
+  goruPencere(L, t, ac, (L2, EX, EY) => kizMavi(L2, EX, EY + 90, 2.2, kz));
+  DC.koridor(L, .45 + .2 * eio(st.p), t, { cx: 960, w: 1500 });
   return NIGHT;
 });
 // P22 E04 O ◆: aynı görüde Chani'nin silueti soluklaşır
@@ -480,28 +495,23 @@ plan('P30', 'G02', (L, st) => {
   figur(L, 1280, 930, 6, t, { dir: -1, seed: 41, kolEk: [.03, .08] });
   return NIGHT;
 });
-// P31 G03 A: beşikte iki kundak (yüz yok, nefesle kabarır: canlı); görüdeki tek mavi kız silueti yanlarında belirir, biri eşleşmez
+// P31 G03 A (tur 2): yandan alçak, uzun, düz kenarlı beşik; içindeki iki küçük yuvarlak kütle yalnız üst kenardan görünür (yüz yok, açık ton baş yok);
+// görüdeki tek mavi kız yanında belirir, biri eşleşmez
 plan('P31', 'G03', (L, st) => {
   const t = st.lt, z = 1 + .05 * eio(st.p);
-  cam(L, 960, 600, z);
-  DE.masa(L, .62, 31);   // yukarıdan: zemin (halı/taş), sepet üstünde
-  DE.besik(L, 900, 640, 420, t);
-  const kz = K(st.t, W('G03', 'kız'), 1);
-  const x = 1520, y = 880, s = 1.8;   // görüdeki tek kız: sepetin yanında, kundakların dışında
-  kizMavi(L, x, y, s, kz);
+  cam(L, 960, 700, 1.7 * z);   // ayrıntı: beşiğe yakın
+  oda(L, t, { zy: 860, duvar: .62 });
+  DE.besikYan(L, 860, 860, 760, t);
+  kizMavi(L, 1340, 860, 1.9, K(st.t, W('G03', 'kız'), 1));
   return ICERI;
 });
-// P32 G04 Y ◆: mavi görü çizgileri titrer ve söner (görünün yanılması)
+// P32 G04 Y ◆ (tur 2): aynı pencerede mavi görü çizgileri titreyip söner, sonra pencere kararır (görünün yanılması)
 plan('P32', 'G04', (L, st) => {
   const t = st.lt, z = 1 + .04 * eio(st.p);
   cam(L, 960, 540, z);
-  DE.delikli(L.cw, DE.rect(-200, -200, 2400, 1500), [DC.basPts(1080, 560, 680)], .86, [0, 0, 0, 1080, .95, 1.05]); DC.yikama(L, -200, -100, 2100, 1100, 24, .03, 92);
-  const son = K(st.t, W('G04', 'oğluydu'), 1.2), tit = (1 - son) * (.6 + .4 * Math.sin(t * 23));
-  basGoru(L, 1080, 560, 680, L2 => {
-    INK.mass(L2.cw, DE.rect(600, -100, 1100, 800), .55, 0, 3, [0, 120, 0, 400, 1, .3]);
-    for (let k = 0; k < 5; k++) DC.B(L2, INK.qpts(900, 380, 1100, 300 - k * 20, 1360, 260 + k * 24, 8), { w: 3, tone: .9 * tit, dry: .3, prof: 'cone', seed: 980 + k });
-  });
-  DC.koridor(L, .7, t, { cx: 1080, w: 1100 });
+  const son = K(st.t, W('G04', 'oğluydu'), 1.2), tit = (1 - son) * (.6 + .4 * Math.sin(t * 23)), ac = 1 - K(st.t, W('G04', 'oğluydu') + .6, 1.4);
+  goruPencere(L, t, ac, (L2, EX, EY) => { for (let k = 0; k < 5; k++) DC.B(L2, INK.qpts(EX - 260, EY + 40 - k * 14, EX, EY - 40 - k * 16, EX + 260, EY - 10 + k * 18, 8), { w: 3, tone: .9 * tit, dry: .3, prof: 'cone', seed: 980 + k }); });
+  DC.koridor(L, .65, t, { cx: 960, w: 1500 });
   return NIGHT;
 });
 // P33 G05 G ◆: dar koridor bir an kırılır: mürekkep duvarlar çatlar (açılmaz)
@@ -529,14 +539,15 @@ plan('P34', 'G06', (L, st) => {
 });
 
 // ================= H: Çöl =================
-// P35 H01 A: iki kundak beşikte; eski kılıç kını beşiğin önünde yatay (bebeklerin üstünde değil; kabzasız: haç okunmasın)
+// P35 H01 A (tur 2, ayrı kompozisyon): kamera yerde, beşiğin dibinde; önde eski kılıç kını (kabzasız), beşik arkada yumuşak/flu
 plan('P35', 'H01', (L, st) => {
-  const t = st.lt, z = 1 + .05 * eio(st.p);
-  cam(L, 960, 600, z);
-  DE.masa(L, .62, 35);
-  DE.besik(L, 900, 640, 420, t);
-  const kn = K(st.t, W('H01', 'babasının'), 1);
-  DE.kin(L, lerp(2000, 1400, eio(kn)), 1000, 380);   // sepetin yanında, yerde (bebeklerin üstünde değil)
+  const t = st.lt, z = 1 + .06 * eio(st.p);
+  cam(L, 960, 540, z);
+  oda(L, t, { zy: 640, duvar: .62 });
+  DE.besikYan(L, 1260, 640, 900, t, { am: .35, flu: true });   // arka plan: soluk ve ıslak (flu)
+  const kn = K(st.t, W('H01', 'babasının'), 1.2);
+  INK.mass(L.cw, DE.rect(-200, 820, 2400, 400), .35, 4, 7, [0, 820, 0, 1080, .4, 1]);   // önde zemin
+  DE.kin(L, lerp(-120, 300, eio(kn)), 940, 1300, { kalin: 2.4, ton: .72 });   // "babasının"da kadraja kayar, sonra durur; kamera kına yakın
   return ICERI;
 });
 // P36 H02 G: koridor tamamen açılır: uçsuz çöl, tek dik figür yürür (K3 klibi), mavi yok
@@ -610,29 +621,35 @@ plan('P41', 'J01', (L, st) => {
   figur(L, 1520, 760, 1.1, t, { yuru: true, hiz: .4, dir: 1, seed: 41 });
   return NIGHT;
 });
-// P42 J02 A: kumda tek ayak izi (mavi değil); ardından ikinci iz
+// P42 J02 A (tur 2): kumda açık bir insan ayak izi (topuk, taban, küçük düz parmak sırası), mavi değil; "başkasına"da yanında ikinci iz
 plan('P42', 'J02', (L, st) => {
   const t = st.lt, z = 1 + .06 * eio(st.p);
   cam(L, 960, 540, z);
   INK.mass(L.cw, DE.rect(-200, -200, 2400, 1500), .4, 0, 3, [0, 0, 0, 1080, .7, 1.1]); DC.yikama(L, -100, -100, 2000, 1100, 24, .06, 42);
   for (let k = 0; k < 12; k++) { const y = 120 + k * 80; DC.S(L, [[-100, y], [700, y + 12], [1400, y - 8], [2100, y + 6]], { w: 8, tone: .22, dry: .9, prof: 'tip', seed: 420 + k }); }
-  const iz = (x, y, a, sd) => { if (a <= 0) return; INK.blot(L.cw, x, y, 150, .5 * a, -.2, .4, sd); INK.blot(L.cw, x + 140, y - 46, 62, .48 * a, -.2, .75, sd + 1); for (let k = 0; k < 4; k++) INK.blot(L.cw, x + 200 + k * 6, y - 60 + k * 26, 16, .45 * a, 0, 1, sd + 5 + k); };
-  iz(620, 640, K(st.t, st.at + .2, .8), 1);
-  iz(1120, 460, K(st.t, W('J02', 'başkasına'), .8), 3);
+  const ayak = (x, y, ang, a, sol, sd) => { if (a <= 0) return; const ca = Math.cos(ang), sa = Math.sin(ang), T = ([u, v]) => [x + u * ca - v * sa, y + u * sa + v * ca], m = sol ? -1 : 1;
+    const g = [[-150, -50], [-90, -62], [10, -50], [110, -70], [170, -50], [190, 0], [170, 46], [100, 56], [10, 34], [-90, 52], [-150, 46], [-175, 0]].map(([u, v]) => [u, v * m]);
+    INK.mass(L.cw, DC.yumusat(g, 4).map(T), .5 * a, 2, sd);
+    DC.S(L, DC.yumusat(g, 4).slice(0, 26).map(T), { w: 4, tone: .65 * a, dry: .6, prof: 'even', seed: sd + 1 });
+    [[226, -46, 22], [222, -12, 15], [212, 14, 13], [198, 36, 12], [180, 54, 11]].forEach(([u, v, r], i) => INK.blot(L.cw, ...T([u, v * m]), r, .5 * a, 0, 1, sd + 5 + i)); };
+  ayak(780, 640, -.12, K(st.t, st.at + .2, .8), false, 1);
+  ayak(1120, 480, -.12, K(st.t, W('J02', 'başkasına'), .8), true, 31);
   DC.kumAkisi(L, t, 200, 1000, 0, 1920, 22, .8);
   return AYR;
 });
-// P43 J03 O: iki yol ayrımı, kamera ikisinin arasında durur
+// P43 J03 O (tur 2): kamera iki yolun arasında, alçakta; ayrım noktası kameranın arkasında kaldı, iki yol iki yanda ayrı kıvrımlarla ufka gider (V/kuş/onay işareti yok)
 plan('P43', 'J03', (L, st) => {
   const t = st.lt, z = 1 + .03 * eio(st.p);
-  col(L, 960, z, t, { gy: 760, my: 680 });
-  // iki yol: yerde açık (kum izi), ufka doğru incelir; kamera ikisinin arasında
-  { const c = L.cw; c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = 'rgba(0,0,0,.4)';
-    for (const [cx1, ex] of [[860, 420], [1060, 1500]]) { const q = u => [(1 - u) * (1 - u) * 960 + 2 * u * (1 - u) * cx1 + u * u * ex, (1 - u) * (1 - u) * 1180 + 2 * u * (1 - u) * 900 + u * u * 768], A = [], B = [];
-      for (let k = 0; k <= 20; k++) { const u = k / 20, [x, y] = q(u), [x2, y2] = q(Math.min(1, u + .01)), dx = x2 - x, dy = y2 - y, l = Math.hypot(dx, dy) || 1, w = lerp(80, 5, u); A.push([x - dy / l * w, y + dx / l * w]); B.push([x + dy / l * w, y - dx / l * w]); }
-      c.fill(DE.yol2D([...A, ...B.reverse()])); }
-    c.restore(); }
-  DC.kumAkisi(L, t, 760, 1060, 0, 1920, 20, .8);
+  col(L, 960, z, t, { gy: 712, my: 640, uy: 560 });
+  const c = L.cw, oc = (window.__yolCv ||= Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 })), o = oc.getContext('2d');
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, 1920, 1080); o.setTransform(c.getTransform()); o.lineCap = 'butt'; o.lineJoin = 'round'; o.strokeStyle = '#000';
+  const kol = (pts, w0, w1) => { for (let k = 1; k < pts.length; k++) { o.lineWidth = lerp(w0, w1, k / pts.length); o.beginPath(); o.moveTo(...pts[k - 1]); o.lineTo(...pts[k]); o.stroke(); } };
+  const bez = (p0, p1, p2, p3, n = 30) => { const r = []; for (let i = 0; i <= n; i++) { const u = i / n, a = (1 - u) ** 3, b = 3 * u * (1 - u) ** 2, cc = 3 * u * u * (1 - u), d = u ** 3; r.push([a * p0[0] + b * p1[0] + cc * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + cc * p2[1] + d * p3[1]]); } return r; };
+  // ayrım kameranın arkasında kaldı: kamera iki yolun arasındaki kumda; yollar iki yanda, ayrı eğrilerle ufka gider (birleşme noktası görünmez: V/Y/kuyruk okunmasın)
+  kol(bez([300, 1220], [330, 1000], [420, 840], [470, 714]), 150, 46);    // uçları sivrilmez (boynuz/diş okunmasın), yumuşak tek kıvrım
+  kol(bez([1640, 1220], [1610, 1000], [1500, 850], [1460, 714]), 150, 46);
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'destination-out'; c.globalAlpha = .3; c.drawImage(oc, 0, 0); c.restore();
+  DC.kumAkisi(L, t, 700, 1060, 0, 1920, 20, .8);
   return NIGHT;
 });
 // P44 J04 G: bitiş ekranı zemini; ufukta kaybolan figür; sol üst ve sağ bitiş öğelerine boş
