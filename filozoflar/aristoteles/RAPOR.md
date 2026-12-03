@@ -88,3 +88,8 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 
 ### Takvim (3 Aralık, merkez; main 220331a)
 - 19 Aralık'a seri dışı Dune Mesihi girdi; seri üç gün kaydı. **Aristoteles yayını 25 Aralık cuma 18:00.** K4 yine en geç 20 Aralık. Ölçümler: 48. saat 27 Aralık, 7. gün 1 Ocak (öğlen). Marcus'un bitiş ekranı 25 Aralık'ta Aristoteles'e bağlanır. `yayin.md` ve tahminler bu tarihlerle yazılacak.
+
+## Gövde (3 Aralık)
+- 54 plan üç set sahibinde (`lib/sahne/RAPOR_SAHIP-1/2/3.md`); 128 çapa çözülüyor (Wd() build_vo norm1 ile aynı), alt bant temiz, kare başına ≤ 1,2 sn (P012 geçişi 1,26 kabul).
+- **Başkanın tam boy bakışında durdurucu simgeler** (düzeltme öncesi | sonrası: `k4/once_sonra/`): P014 ve P027 rahip kukuleta + uzun asa = ölüm meleği · P040 kapıda dizilmiş dört köle = köle pazarı · P045 frizde ince açık değnek = görme engelli bastonu (kahraman frizi de eksikti). Merkez bunları `kanal/HASSASIYET.md`'ye işledi (92f3f5d).
+- Sıradaki: müzik/miks (ses sahibi), kapak hunisi (kapak sahibi), sonra render, kurgu özeti, Fable izleyici okuması, `yayin.md`.
