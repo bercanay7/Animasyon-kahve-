@@ -28,7 +28,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".
-  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür: 26 Aralık'a tampondan bir video girer. 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
+  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** Sokrates 10 Aralık, Epiktetos 13, Seneca 16, Marcus Aurelius 19, Aristoteles 22 Aralık. Seri bitince dört günlük düzene dönülür: 26 Aralık Stanford, 30 Aralık Lale (tampon); 1 Ocak beş bölümün derlemesi (kullanıcının önerisi, ek yayın; `filozoflar/DERLEME.md`); ikinci seri en erken 3 Ocak (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
   - **Tampon (bitmiş, tarihsiz):** Lale Çılgınlığı, Çernobil, Stanford. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır; tampon seriden sonra kullanılır.
   - Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**. Kanalın sesidir, değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur, ezberden yazılmaz.
