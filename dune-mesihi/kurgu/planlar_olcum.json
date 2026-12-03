@@ -4,88 +4,88 @@
   "at": 0.66,
   "end": 6.077,
   "t": 3.37,
-  "cizim": 53.2,
-  "birlestir": 721.3
+  "cizim": 41.2,
+  "birlestir": 572
  },
  {
   "id": "P02",
   "at": 6.077,
   "end": 10.969,
   "t": 8.52,
-  "cizim": 40.5,
-  "birlestir": 559.8
+  "cizim": 47,
+  "birlestir": 502.6
  },
  {
   "id": "P03",
   "at": 10.969,
   "end": 17.437,
   "t": 14.2,
-  "cizim": 2.9,
-  "birlestir": 542.4
+  "cizim": 1.9,
+  "birlestir": 466.5
  },
  {
   "id": "P04",
   "at": 17.437,
   "end": 26.64,
   "t": 22.04,
-  "cizim": 20.6,
-  "birlestir": 568.2
+  "cizim": 13.8,
+  "birlestir": 467.5
  },
  {
   "id": "P05",
   "at": 26.64,
   "end": 34.64,
   "t": 30.64,
-  "cizim": 33,
-  "birlestir": 573.9
+  "cizim": 26.7,
+  "birlestir": 489.1
  },
  {
   "id": "P06",
   "at": 34.64,
   "end": 42.48,
   "t": 38.56,
-  "cizim": 26.3,
-  "birlestir": 563.2
+  "cizim": 23.6,
+  "birlestir": 514.5
  },
  {
   "id": "P07",
   "at": 42.48,
   "end": 54.149,
   "t": 48.31,
-  "cizim": 43.2,
-  "birlestir": 547.3
+  "cizim": 38.3,
+  "birlestir": 485.8
  },
  {
   "id": "P08",
   "at": 54.149,
   "end": 63.02,
   "t": 58.58,
-  "cizim": 35.5,
-  "birlestir": 631.2
+  "cizim": 21.9,
+  "birlestir": 487.2
  },
  {
   "id": "P09",
   "at": 63.02,
   "end": 70.449,
   "t": 66.73,
-  "cizim": 44.5,
-  "birlestir": 562.1
+  "cizim": 40.9,
+  "birlestir": 508.1
  },
  {
   "id": "P10",
   "at": 70.449,
   "end": 81.214,
   "t": 75.83,
-  "cizim": 34.2,
-  "birlestir": 625.3
+  "cizim": 23.9,
+  "birlestir": 487
  },
  {
   "id": "P11",
   "at": 81.214,
   "end": 88.06,
   "t": 84.64,
-  "cizim": 15.1,
-  "birlestir": 602.4
+  "cizim": 11.2,
+  "birlestir": 470.6
  },
  {
   "id": "P12",
@@ -93,262 +93,262 @@
   "end": 94.849,
   "t": 91.45,
   "cizim": 8.3,
-  "birlestir": 557.2
+  "birlestir": 487.1
  },
  {
   "id": "P13",
   "at": 94.849,
   "end": 101.96,
   "t": 98.4,
-  "cizim": 8.5,
-  "birlestir": 581.1
+  "cizim": 6.1,
+  "birlestir": 489.7
  },
  {
   "id": "P14",
   "at": 101.96,
   "end": 109.32,
   "t": 105.64,
-  "cizim": 19,
-  "birlestir": 568.7
+  "cizim": 15.6,
+  "birlestir": 485.7
  },
  {
   "id": "P15",
   "at": 109.32,
   "end": 118.36,
   "t": 113.84,
-  "cizim": 51.5,
-  "birlestir": 549.3
+  "cizim": 44,
+  "birlestir": 499
  },
  {
   "id": "P16",
   "at": 118.36,
   "end": 128.2,
   "t": 123.28,
-  "cizim": 5.9,
-  "birlestir": 495.8
+  "cizim": 6,
+  "birlestir": 481.4
  },
  {
   "id": "P17",
   "at": 128.2,
   "end": 134.817,
   "t": 131.51,
-  "cizim": 29.6,
-  "birlestir": 532.9
+  "cizim": 26.9,
+  "birlestir": 467.1
  },
  {
   "id": "P18",
   "at": 134.817,
   "end": 143.14,
   "t": 138.98,
-  "cizim": 19.5,
-  "birlestir": 518.4
+  "cizim": 15.4,
+  "birlestir": 498.5
  },
  {
   "id": "P19",
   "at": 143.14,
   "end": 153.38,
   "t": 148.26,
-  "cizim": 25.7,
-  "birlestir": 566.4
+  "cizim": 23.3,
+  "birlestir": 486.6
  },
  {
   "id": "P20",
   "at": 153.38,
   "end": 160.34,
   "t": 156.86,
-  "cizim": 3,
-  "birlestir": 502.5
+  "cizim": 2.8,
+  "birlestir": 493.6
  },
  {
   "id": "P21",
   "at": 160.34,
   "end": 166.66,
   "t": 163.5,
-  "cizim": 15.7,
-  "birlestir": 641.3
+  "cizim": 13.9,
+  "birlestir": 478.9
  },
  {
   "id": "P22",
   "at": 166.66,
   "end": 169.6,
   "t": 168.13,
-  "cizim": 27.6,
-  "birlestir": 509
+  "cizim": 25.2,
+  "birlestir": 484.4
  },
  {
   "id": "P23",
   "at": 169.6,
   "end": 178.56,
   "t": 174.08,
-  "cizim": 16.5,
-  "birlestir": 528
+  "cizim": 28.3,
+  "birlestir": 460.6
  },
  {
   "id": "P24",
   "at": 178.56,
   "end": 186.377,
   "t": 182.47,
-  "cizim": 24.5,
-  "birlestir": 535.6
+  "cizim": 19.7,
+  "birlestir": 532.3
  },
  {
   "id": "P25",
   "at": 186.377,
   "end": 193.509,
   "t": 189.94,
-  "cizim": 24.6,
-  "birlestir": 577
+  "cizim": 22.6,
+  "birlestir": 477.6
  },
  {
   "id": "P26",
   "at": 193.509,
   "end": 197.109,
   "t": 195.31,
-  "cizim": 34.1,
-  "birlestir": 559.4
+  "cizim": 22.7,
+  "birlestir": 471.7
  },
  {
   "id": "P27",
   "at": 197.109,
   "end": 210.069,
   "t": 203.59,
-  "cizim": 22.2,
-  "birlestir": 517.2
+  "cizim": 20.6,
+  "birlestir": 470.3
  },
  {
   "id": "P28",
   "at": 210.069,
   "end": 216.54,
   "t": 213.3,
-  "cizim": 18.9,
-  "birlestir": 598.6
+  "cizim": 13.1,
+  "birlestir": 485.2
  },
  {
   "id": "P29",
   "at": 216.54,
   "end": 221.26,
   "t": 218.9,
-  "cizim": 6.7,
-  "birlestir": 614
+  "cizim": 9.4,
+  "birlestir": 526.7
  },
  {
   "id": "P30",
   "at": 221.26,
   "end": 227.66,
   "t": 224.46,
-  "cizim": 14.6,
-  "birlestir": 554.4
+  "cizim": 15.2,
+  "birlestir": 473
  },
  {
   "id": "P31",
   "at": 227.66,
   "end": 235.546,
   "t": 231.6,
-  "cizim": 29.2,
-  "birlestir": 579.8
+  "cizim": 20,
+  "birlestir": 458.5
  },
  {
   "id": "P32",
   "at": 235.546,
   "end": 238.54,
   "t": 237.04,
-  "cizim": 36.4,
-  "birlestir": 636.6
+  "cizim": 22.7,
+  "birlestir": 480.7
  },
  {
   "id": "P33",
   "at": 238.54,
   "end": 241.98,
   "t": 240.26,
-  "cizim": 27.9,
-  "birlestir": 594.7
+  "cizim": 25.2,
+  "birlestir": 480.4
  },
  {
   "id": "P34",
   "at": 241.98,
   "end": 254.28,
   "t": 248.13,
-  "cizim": 10.7,
-  "birlestir": 644.3
+  "cizim": 7.7,
+  "birlestir": 469.6
  },
  {
   "id": "P35",
   "at": 254.28,
   "end": 258.76,
   "t": 256.52,
-  "cizim": 16.8,
-  "birlestir": 542.1
+  "cizim": 42.7,
+  "birlestir": 481.5
  },
  {
   "id": "P36",
   "at": 258.76,
   "end": 264.92,
   "t": 261.84,
-  "cizim": 44.2,
-  "birlestir": 654.8
+  "cizim": 30.9,
+  "birlestir": 512.4
  },
  {
   "id": "P37",
   "at": 264.92,
   "end": 273.38,
   "t": 269.15,
-  "cizim": 28.7,
-  "birlestir": 522.5
+  "cizim": 21,
+  "birlestir": 480.4
  },
  {
   "id": "P38",
   "at": 273.38,
   "end": 279.929,
   "t": 276.65,
-  "cizim": 10.7,
-  "birlestir": 506.1
+  "cizim": 9.3,
+  "birlestir": 473.4
  },
  {
   "id": "P39",
   "at": 279.929,
   "end": 291.369,
   "t": 285.65,
-  "cizim": 6,
-  "birlestir": 544.5
+  "cizim": 5.4,
+  "birlestir": 466.3
  },
  {
   "id": "P40",
   "at": 291.369,
   "end": 306.32,
   "t": 298.84,
-  "cizim": 24,
-  "birlestir": 500.3
+  "cizim": 15.7,
+  "birlestir": 466.5
  },
  {
   "id": "P41",
   "at": 306.32,
   "end": 313.6,
   "t": 309.96,
-  "cizim": 18.5,
-  "birlestir": 580.3
+  "cizim": 16.8,
+  "birlestir": 476.6
  },
  {
   "id": "P42",
   "at": 313.6,
   "end": 321.257,
   "t": 317.43,
-  "cizim": 31,
-  "birlestir": 521.3
+  "cizim": 21.8,
+  "birlestir": 484.2
  },
  {
   "id": "P43",
   "at": 321.257,
   "end": 325.12,
   "t": 323.19,
-  "cizim": 32,
-  "birlestir": 511.6
+  "cizim": 29,
+  "birlestir": 477.9
  },
  {
   "id": "P44",
   "at": 325.12,
   "end": 351.58,
   "t": 338.35,
-  "cizim": 25,
-  "birlestir": 558.3
+  "cizim": 18.5,
+  "birlestir": 475.8
  }
 ]

@@ -539,15 +539,19 @@ plan('P34', 'G06', (L, st) => {
 });
 
 // ================= H: Çöl =================
-// P35 H01 A (tur 2, ayrı kompozisyon): kamera yerde, beşiğin dibinde; önde eski kılıç kını (kabzasız), beşik arkada yumuşak/flu
+// P35 H01 A (tur 3): beşiğin üst kenarına yakın plan; Paul'ün büyük koyu eli kenarda (avuç aşağı, parmaklar ayrı, kenara dayalı: dua/kutsama pozu değil);
+// arkada iki battaniye kabarığı. "babasının"da el kenarı hafifçe kavrar. Kın kaldırıldı (yerde uzun koyu biçim yılan/solucan okunuyordu).
 plan('P35', 'H01', (L, st) => {
-  const t = st.lt, z = 1 + .06 * eio(st.p);
+  const t = st.lt, z = 1 + .05 * eio(st.p);
   cam(L, 960, 540, z);
-  oda(L, t, { zy: 640, duvar: .62 });
-  DE.besikYan(L, 1260, 640, 900, t, { am: .35, flu: true });   // arka plan: soluk ve ıslak (flu)
-  const kn = K(st.t, W('H01', 'babasının'), 1.2);
-  INK.mass(L.cw, DE.rect(-200, 820, 2400, 400), .35, 4, 7, [0, 820, 0, 1080, .4, 1]);   // önde zemin
-  DE.kin(L, lerp(-120, 300, eio(kn)), 940, 1300, { kalin: 2.4, ton: .72 });   // "babasının"da kadraja kayar, sonra durur; kamera kına yakın
+  oda(L, t, { zy: 2000, duvar: .6 });
+  const ust = 600;
+  DE.kabarik(L, 820, ust + 6, 380, 230, t, 80); DE.kabarik(L, 1500, ust + 6, 340, 200, t + 1.1, 90);
+  DE.sil(L, DE.rect(-200, ust, 2400, 700), 1); INK.mass(L.cw, DE.rect(-200, ust, 2400, 700), .62, 2, 81);
+  DC.S(L, [[-200, ust], [2200, ust]], { w: 18, tone: .92, dry: .4, prof: 'even', seed: 82 });
+  for (const yy of [ust + 170, ust + 330]) DC.S(L, [[-200, yy], [2200, yy + 3]], { w: 4, tone: .8, dry: .8, prof: 'even', seed: 83 + yy });
+  const kv = K(st.t, W('H01', 'babasının'), 1);
+  DE.elKenar(L, 700, ust, 1.3, kv);   // avuç aşağı, parmaklar kenarın önünden sarkar; "babasının"da kavrar
   return ICERI;
 });
 // P36 H02 G: koridor tamamen açılır: uçsuz çöl, tek dik figür yürür (K3 klibi), mavi yok

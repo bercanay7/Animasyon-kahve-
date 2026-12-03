@@ -117,3 +117,21 @@ Sapmaların hepsi kabul edildi (P04, P15, P31/P35 sepet, P34, P08, P17). Bu turd
 - P35'te kın küçük boyda kütük ya da sopa gibi okunabilir.
 - P21/P32'deki parlak pencere, başın yanında bir "düşünce balonu" gibi okunabilir. Hale okumasını kaldırdığını düşünüyorum, ama Fable gözüyle bakılmalı.
 - P17'deki ilmekli eğri imza ya da kurdele gibi; harf çağrışımı görmedim.
+
+## Tur 3 (başkanın bakışı, 3 Aralık; P21/P32 kabul edildi)
+1. **P35 (engelleyiciydi):** kın tamamen kaldırıldı; yerdeki uzun, koyu, sivrilen biçim yılan ya da solucan okunuyordu.
+   - Yeni P35 (A ölçek): beşiğin üst kenarına yakın plan.
+   - Paul'ün büyük koyu eli (`DE.elKenar`): yen sol üstten çapraz iniyor, elin sırtı kenarın üstünde yassı (avuç aşağı). Dört ayrık parmak kenarın önünden sarkıyor, başparmak kısa. Dua ya da kutsama pozu yok.
+   - Arkada iki battaniye kabarığı.
+   - "babasının"da parmaklar kısalıp içe kıvrılıyor: el kenarı hafifçe kavrıyor.
+2. **P31:** beşik tek parça, düz yan panelli, alçak ahşap (`DE.besikYan`). Parmaklık ve dikme yok; yalnız iki yatay doku çizgisi ve kısa ayaklar var.
+   - Bebekler, üst kenardan taşan iki yumuşak battaniye kabarığı (`DE.kabarik`): açık-orta ton, üç kıvrım çizgisi, sert kontur yok, aralarında küçük boşluk. Nefesle hafifçe kabarıyorlar.
+   - Mavi kız yanda kaldı.
+3. Kareler ve `ozet.png` yenilendi. Tam boyda ve 168×94'te baktım:
+   - P35 küçük boyda "kenarı tutan el" okunuyor;
+   - P31 "beşik ve iki battaniye" okunuyor;
+   - çit, kafes, taş, yılan okuması görmedim.
+
+**Tur 3'te açık kalanlar:**
+- P35'in kavrama hareketi küçük, yalnız parmak boyu değişiyor; sözcüğe bağlı eylem ince.
+- Mavi kız çizilirken (baş, sonra gövde) bir an soru işareti gibi duruyor. Tamamlanınca insan konturu.

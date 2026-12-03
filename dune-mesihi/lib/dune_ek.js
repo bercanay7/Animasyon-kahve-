@@ -94,6 +94,19 @@ const DE = (() => {
     return T;
   }
 
+  // Kenara dayanan el (önden-yandan): yen sol üstten çapraz iner, elin sırtı kenarın üstünde yatay ve yassı (avuç aşağı),
+  // dört ayrı parmak kenarın önünden aşağı sarkar, başparmak kısa. kav: 0..1 parmaklar kenarı biraz daha kavrar (kısalır, içe kıvrılır).
+  function elKenar(L, x, ry, s = 1, kav = 0, X = {}) {
+    const am = X.am ?? 1, P = ([u, v]) => [x + u * s, ry + v * s];
+    mass(L.cw, [[-700, -420], [-420, -470], [-40, -70], [-150, -20]].map(P), .9 * am, 3 * s, 41);   // yen
+    mass(L.cw, DC.yumusat([[-170, -46], [-60, -84], [120, -78], [200, -50], [210, -6], [-150, -4]], 4).map(P), .9 * am, 1 * s, 42);   // elin sırtı, kenarın üstünde
+    for (let k = 0; k < 4; k++) {   // parmaklar: ayrık, kenarın önünden aşağı
+      const fx = -60 + k * 72, boy = (118 - Math.abs(k - 1.3) * 14) * (1 - .2 * kav);
+      S(L, [[fx, -14], [fx + 8, boy * .5], [fx + 4 - 10 * kav, boy]].map(P), { w: 40 * s, tone: .9, dry: .08, wet: .5, prof: 'robe', seed: 45 + k, am });
+    }
+    S(L, [[-150, -14], [-170, 40], [-150, 70 * (1 - .2 * kav)]].map(P), { w: 42 * s, tone: .9, dry: .08, wet: .5, prof: 'robe', seed: 49, am });   // başparmak
+  }
+
   // ---------- Gezegen dairesi: tek kontur + kararan dolgu (eş merkezli halka yok) ----------
   function gezegen(L, x, y, r, k = 0, sd = 1) {
     const c = []; for (let i = 0; i <= 28; i++) { const q = i / 28 * Math.PI * 2; c.push([x + Math.cos(q) * r, y + Math.sin(q) * r]); }   // tam daire (iki yay göz biçimi veriyordu)
@@ -123,19 +136,24 @@ const DE = (() => {
   }
   // Yandan beşik (tur 2): alçak, uzun, düz kenarlı; kısa ayaklar ve dikme çubuklar; içindeki iki küçük yuvarlak kütle yalnız üst kenardan görünür (yüz yok, açık ton baş yok).
   // flu: ıslak katmana soluk çizilir (arka plan).
+  // Yandan beşik (tur 3): tek parça, düz yan panelli alçak ahşap beşik; parmaklık ve dikme yok (çit/kafes okunmasın), yalnız iki yatay doku çizgisi ve kısa ayaklar.
+  // Bebekler: üst kenardan taşan iki yumuşak battaniye kabarığı, açık-orta ton, kıvrım çizgili; sert kontur yok (taş okunmasın), aralarında küçük boşluk.
+  function kabarik(L, cx, taban, rx, ry, t, sd, am = 1) {
+    const nf = 1 + .04 * Math.sin(t * 2.2 + sd), g = [];
+    for (let i = 0; i <= 16; i++) { const q = Math.PI + i / 16 * Math.PI; g.push([cx + Math.cos(q) * rx, taban + Math.sin(q) * ry * nf * (1 + .08 * Math.sin(i * 1.7 + sd))]); }
+    mass(L.cw, [...g, [cx + rx, taban + 20], [cx - rx, taban + 20]], .3 * am, 3, sd);
+    for (let k = 0; k < 3; k++) S(L, INK.qpts(cx - rx * .6 + k * rx * .45, taban - ry * .15, cx - rx * .5 + k * rx * .45, taban - ry * .6 * nf, cx - rx * .3 + k * rx * .45, taban - ry * .75 * nf, 6), { w: 3, tone: .45, dry: .7, prof: 'tip', seed: sd + 10 + k, am });
+  }
   function besikYan(L, x, y, w, t = 0, X = {}) {
-    // alçak, düz kenarlı yan görünüş; iki ucu biraz yüksek (baş ve ayak tahtası), kısa ayaklar; içte battaniye kabarıklığı ve iki küçük yuvarlak kütle (yalnız tepeleri)
-    const am = X.am ?? 1, h = w * .28, ust = y - h - 40, cw = L.cw, nf = 2 * Math.sin(t * 2.2);
-    mass(cw, DC.yumusat([[x - w * .42, ust + 4], [x - w * .3, ust - 22 - nf], [x - w * .08, ust - 14], [x + w * .12, ust - 26 + nf], [x + w * .36, ust - 12], [x + w * .44, ust + 4]], 4), .42 * am, 2, 79);   // battaniye
-    [[x - w * .24, 44], [x + w * .1, 50]].forEach(([kx, r], i) => INK.blot(cw, kx, ust - 16 - (i ? nf : -nf), r * w / 760, .7 * am, 0, .8, 80 + i));
-    if (!X.flu) sil(L, rect(x - w / 2, ust, w, h), 1);
-    mass(cw, rect(x - w / 2, ust, w, h), .72 * am, 2, 81);
-    for (const sx of [-1, 1]) mass(cw, rect(x + sx * w / 2 - (sx > 0 ? 26 : 0), ust - 50, 26, h + 50), .8 * am, 1, 85 + sx);   // uç tahtaları
-    if (!X.flu) {
-      S(L, [[x - w / 2 - 8, ust], [x + w / 2 + 8, ust]], { w: 10, tone: .95, dry: .4, prof: 'even', seed: 82, am });
-      for (let k = 1; k < 8; k++) S(L, [[x - w / 2 + k * w / 8, ust + 10], [x - w / 2 + k * w / 8, ust + h - 10]], { w: 4, tone: .9, dry: .6, prof: 'even', seed: 83 + k, am });
-      for (const sx of [-.47, .47]) S(L, [[x + sx * w, ust + h], [x + sx * w, y]], { w: 12, tone: .95, dry: .3, prof: 'even', seed: 95 + sx * 10, am });
-    }
+    const am = X.am ?? 1, h = w * .26, ust = y - h - 40, cw = L.cw;
+    kabarik(L, x - w * .2, ust + 6, w * .2, w * .13, t, 80, am);
+    kabarik(L, x + w * .2, ust + 6, w * .19, w * .115, t + 1.1, 90, am);
+    sil(L, rect(x - w / 2, ust, w, h), 1);
+    mass(cw, rect(x - w / 2, ust, w, h), .62 * am, 1.5, 81);
+    S(L, [[x - w / 2 - 6, ust], [x + w / 2 + 6, ust]], { w: 9, tone: .9, dry: .4, prof: 'even', seed: 82, am });
+    for (const f of [.38, .7]) S(L, [[x - w / 2 + 20, ust + h * f], [x + w / 2 - 20, ust + h * f + 2]], { w: 3, tone: .8, dry: .8, prof: 'even', seed: 83 + f * 10, am });   // iki yatay ahşap çizgisi
+    for (const sx of [-.44, .44]) S(L, [[x + sx * w, ust + h], [x + sx * w, y]], { w: 14, tone: .9, dry: .3, prof: 'even', seed: 95 + sx * 10, am });   // kısa ayaklar
+    return { ust };
   }
 
   // ---------- Kılıç kını: kapalı, eğri, yatay; bebeklerden ayrı, beşiğin kenarında ----------
@@ -164,6 +182,6 @@ const DE = (() => {
     mass(L.cw, [[x - 40 * s, y], [x + 40 * s, y], [x + 32 * s, y - 16 * s], [x + 14 * s, y - 26 * s], [x + 10 * s, y - 70 * s], [x + 20 * s, y - 78 * s], [x - 20 * s, y - 78 * s], [x - 10 * s, y - 70 * s], [x - 14 * s, y - 26 * s], [x - 32 * s, y - 16 * s]], .95 * am, .5 * s, 91);
     blot(L.cw, x, y - 98 * s, 21 * s, .96 * am, 0, 1, 92);
   }
-  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, kin, satirlar, satranc, piyon };
+  return { yol2D, rect, delikli, isik, sil, saray, ev, kapi, masa, kitap, sayfa, el, gezegen, besik, besikYan, kabarik, elKenar, kin, satirlar, satranc, piyon };
 })();
 window.DE = DE;
