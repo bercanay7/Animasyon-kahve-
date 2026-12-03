@@ -20,117 +20,97 @@ def b(h, bolum, alt, kaynak, isaret=None, tts=None, **k):
     d.update(k); S.append(d)
 
 K = 'Kanca'
-b('A', K, 'Aristoteles Atina\'dan Khalkis\'e kaçtığında ölmesine bir yıl vardı. O yıl yazdırdığı son metin, kendi kitabıyla çelişiyordu.',
-  'Kaçış 323, ölüm 322 (DL V.10). Vasiyet DL V.11–16; kitap POL I.4–5. Görüntü: elde açılan vasiyet rulosu (kapak B vaadi 0:00–0:05).',
+b('A', K, 'Aristoteles hayatının sonunda Atina\'dan Khalkis\'e kaçtı. Sürgünde yazdırdığı vasiyet bazı kölelerini azat ediyordu; oysa Politika adlı kitabı köleliği doğal sayıyordu.',
+  'DL V.5 (kaçış), V.11–16 (vasiyet), POL I.5 1255a1–2. Kapak B vaadi ilk cümlede (Fable öneri 3); Politika kancada ekilir. "Bir yıl" çıktı: DL Khalkis\'e gidişi ve ölümü aynı yıla koyar (114.3), "323/322" modern tarihleme (Fable E7). Görüntü: elde açılan vasiyet rulosu.',
   'T merak (D1)')
 b('A', K, 'Kaçtığı suçlama, yetmiş altı yıl önce Sokrates\'i öldüren suçlamaydı: tanrılara saygısızlık.',
-  '399 → 323 = 76. DL V.5 δίκην ἀσεβείας. Görüntü: beyaz zeminli lekythos çizgisiyle Sokrates\'in kâsesi (kapak A vaadi ~0:06).')
-b('A', K, 'Geç bir Roma yazarının anlattığına göre, neden gittiğini soran birine şöyle cevap verdi: Atinalıların felsefeye karşı ikinci kez suç işlemesini istemiyorum.',
-  'AEL III.36 "οὐ βούλεται Ἀθηναίους δὶς ἐξαμαρτεῖν ἐς φιλοσοφίαν" (fiil "istemiyor"; mektup değil, soruya cevap). Bölümün tek çekincesi burada. Aelianus ~MS 200 (kaynak p). Kapak A yazısı burada.',
+  '399 → 323 = 76 (modern tarihleme). DL V.5 δίκην ἀσεβείας. Görüntü: lekythos çizgisiyle Sokrates\'in kâsesi (kapak A).')
+b('A', K, 'Neden gittiğini soran birine, bir anlatıya göre şöyle dedi: Atinalıların felsefeye karşı ikinci kez suç işlemesini istemiyorum.',
+  'AEL III.36 "οὐ βούλεται Ἀθηναίους δὶς ἐξαμαρτεῖν ἐς φιλοσοφίαν" (Aelianus ~MS 170–235, kaynak p; açıklamada adı). Çekince kısaltıldı (Fable öneri 3).',
   'T merak (D3)')
-b('A', K, 'Sokrates kalmıştı. Aristoteles gitti.', 'Başlığın aynası (DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα).')
-b('A', K, 'Ben bu hikâyede kaçan adama bakıyorum.', 'Kurye "ben" 1 (göz ilanı; kullanıcının okuması).')
+b('A', K, 'Sokrates kalmıştı. Aristoteles gitti.', 'Başlığın aynası.')
+b('A', K, 'Ben bu hikâyede kaçan adama bakıyorum.', 'Kurye "ben" 1 (kullanıcının okuması).')
 
 B = 'Okul'
-b('B', B, 'Atina, MÖ 323. Bir ulak haber getiriyor: İskender öldü.',
-  'Kimlik (yer, yıl) + hikâye 0:30\'da başlar (köprü sıfır). DIOD XVIII.8–9 (kaynak n).',
-  tts='Atina, milattan önce üç yüz yirmi üç. Bir ulak haber getiriyor: İskender öldü.')
-b('B', B, 'Aristoteles on üç yıldır bu şehirde bir okul yönetiyor: Lykeion.', 'DL V.10 (Lykeion\'da 13 yıl; IDDIALAR j).')
-b('B', B, 'Dersleri yürüyerek veriyor. Okulu bu yüzden bir başka adla da anılacak: Peripatos, yani gezinti yolu.',
-  'DL V.2 "ἀνακάμπτοντα τοῖς μαθηταῖς συμφιλοσοφεῖν· ὅθεν περιπατητικὸν" (Lykeion\'daki gezinti yolunda öğrencileriyle gidip gelerek). Görüntü: yürüyen figürler araclar/hareket ile; siluetler değmez.')
-b('B', B, 'Öğrencileriyle birlikte yüz elli sekiz şehrin anayasasını toplatıyor, hayvanları kesip inceliyor, tiyatro oyunlarının kayıtlarını tutuyor.',
-  'DL V.27 eser listesi "Πολιτεῖαι πόλεων δυοῖν δεούσαιν ρξʼ" (158); hayvan araştırmaları ve Didaskaliai aynı listede (K2 satır no). Somut olay: masa, rulolar, kesik balık (kan yok).')
-b('B', B, 'İnsanların nasıl yönetileceğini sorduğu kitap, Politika, bu yıllara tarihlenir.',
-  'Modern tarihleme (Lykeion dönemi; K2\'de bir modern kaynakla, ör. Ross ya da Barnes giriş). Politika ilk perdede ekilir (tempo A bayrağı).')
+b('B', B, 'Atina, MÖ 323. Bir ulak haber getiriyor: İskender öldü.', 'Kimlik + hikâye ~0:30 (köprü sıfır). DIOD XVIII.8.', tts='Atina, milattan önce üç yüz yirmi üç. Bir ulak haber getiriyor: İskender öldü.')
+b('B', B, 'Aristoteles on üç yıldır bu şehirde bir okul yönetiyor: Lykeion.', 'DL V.10 (Lykeion\'da 13 yıl).')
+b('B', B, 'Dersleri öğrencileriyle yürüyerek veriyor. Okulu bu yüzden bir başka adla da anılacak: Peripatos, yani gezinti yolu.',
+  'DL V.2 "ἀνακάμπτοντα τοῖς μαθηταῖς συμφιλοσοφεῖν· ὅθεν περιπατητικὸν". Görüntü: araclar/hareket; siluetler değmez.')
+b('B', B, 'Öğrencileriyle yüz elli sekiz şehrin anayasasını derliyor.',
+  'DL V.27 eser listesi "Πολιτεῖαι πόλεων δυοῖν δεούσαιν ρξʼ" (158). Lykeion dönemine bağlanması modern; Fable B04–B05: hayvan ve Politika tarihlemesi çıktı. Görüntü: rulolar, masa.')
 b('B', B, 'Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina\'daki felsefe okullarına maaşlı hocalar atayacak. Biri bu okul olacak.',
-  'Seri dikişi, yılsız. DIO 72.31.3 ("her bilgi dalında", yıllık maaş); PHI VS II.2 (566) Peripatos\'u sayar.')
-b('B', B, 'Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.', 'DIOD XVIII.8–10 (Lamia Savaşı; kaynak n).')
-b('B', B, 'Aristoteles de Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.', 'DL V.1 (kaynak o).')
-b('B', B, 'Eleusis gizemlerinin başrahibi, onu tanrılara saygısızlıkla suçluyor.',
-  'DL V.5 hierophant Eurymedon (ad verilmez; Favorinus\'un Demophilos\'u açıklamada).')
-b('B', B, 'Kanıt bir şiir. Aristoteles\'in kendi yazdığı bir şiir.', 'DL V.5 (ilahi + Delfi yazıtı). Bedelin kalem olduğu ilk an.')
-b('B', B, 'Bir şiir nasıl suç olur? Bunun için yirmi yıl geriye gitmek gerekiyor.', 'Merak D2; cevap C09. 348/7 → 323 ≈ 25 yıl; "yirmi yıl" yuvarlak, K2\'de "yirmi yıldan fazla" mı denetle.', 'T merak (D2)')
+  'Seri dikişi, yılsız. DIO 72.31.3; PHI VS II.2 (566) Peripatos\'u sayar. Okunuş önceki bölümle aynı (Markus).')
+b('B', B, 'Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.', 'DIOD XVIII.8–10 (Lamia Savaşı).')
+b('B', B, 'Aristoteles ise Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.', 'DL V.1.')
+b('B', B, 'Eleusis gizemlerinin başrahibi onu tanrılara saygısızlıkla suçluyor.', 'DL V.5 hierophant Eurymedon (adsız; Athenaios\'ta davayı Demophilos açar, açıklamada).')
+b('B', B, 'Kanıt bir şiir. Aristoteles\'in kendi yazdığı bir şiir.', 'DL V.5.')
+b('B', B, 'Bir şiir nasıl suç olur? Bunun için Aristoteles\'in gençliğine dönmek gerekiyor.', 'Merak D2 (cevap C09). İki "yirmi yıl" ayrıldı (Fable).', 'T merak (D2)')
 
 C = 'Dost'
-b('C', C, 'Aristoteles on yedi yaşında Atina\'ya gelmiş, Platon\'un okulunda yirmi yıl kalmıştı.', 'DL V.9 (17 yaş, 20 yıl).')
-b('C', C, 'Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus\'un hükümdarı Hermias.',
-  'DL V.3, V.9 (Platon\'un ölümünden sonra Hermias, 3 yıl). Tek mekân: Hermias\'ın sarayı.')
-b('C', C, 'Hermias da bir zamanlar Atina\'da, Platon\'un yanında felsefe dinlemişti. Bir anlatıya göre daha önce bir bankacının kölesiydi; efendisini öldürüp onun yerine geçmişti.',
-  'DL V.3 (Demetrios: "δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα"); V.11 Theokritos epigramı "Εὐβούλου ἅμα δούλου". Strabon XIII.1.57 "τραπεζίτου τινὸς οἰκέτης" (adsız bir bankacının kölesi) ve Atina\'da Platon\'u dinlemesi (kaynak q); efendiyi öldürme DL V.3. İki kaynağın birleşimi, "bir anlatıya göre" ile. Doruğa ekim (E11). Simge: efendinin ölümü gösterilmez.')
-b('C', C, 'Aristoteles üç yıl onun yanında kaldı ve Hermias\'ın yakınlarından genç bir kadınla evlendi.',
-  'DL V.3–4 (kızı ya da yeğeni; Aristippos\'un cariye anlatısı girmez). Pythias adı burada verilmez (kaynak j).')
-b('C', C, 'Sonra Hermias Perslerin eline düştü ve öldürüldü.',
-  'Strabon XIII.1.57, DIOD XVI.52 (kaynak k). Görüntü: boş taht, gölge; ölüm gösterilmez (haç, darağacı taraması).')
-b('C', C, 'Aristoteles ölen dostu için bir ilahi yazdı. Ama ilahi Hermias\'a değil, Erdem\'e sesleniyor.',
-  'DL V.7–8 (Ἀρετά, kişileştirilmiş; Hermias "Atarneus\'un yetiştirmesi").')
-b('C', C, '"Erdem, insan soyuna çok emek çektiren, hayatın en güzel avı."',
-  'DL V.7 "ἀρετά, πολύμοχθε γένει βροτείῳ, θήραμα κάλλιστον βίῳ" (kendi çevirimiz).',
-  tts='İlahi şöyle açılıyor: Erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.')
-b('C', C, 'Dizelerin sonunda Hermias, Erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor.',
-  'DL V.8 (Herakles, Dioskurlar, Akhilleus, Aias ile; "ἀελίου χήρωσεν αὐγάς").')
-b('C', C, 'Delfi\'de Hermias\'ın heykeline de bir yazıt yazdı.', 'DL V.5–6 (ἐπίγραμμα ἐπὶ τοῦ ἐν Δελφοῖς ἀνδριάντος).')
-b('C', C, 'Suçlayanlara göre bu bir yas şiiri değildi: bir ölümlüye, tanrılara söylenen türden bir ilahi yazmıştı.',
-  'ATH XV 696a–697b (kaynak l: Demophilos\'un suçlaması, her gün ortak sofrada Hermias\'a paian söylemek; Athenaios şiirin skolion olduğunu savunur). Merak D2\'nin cevabı. Yorum yok, bugünle karşılaştırma yok.',
-  'T cevap (D2)')
-b('C', C, 'Hermias\'tan birkaç yıl sonra Makedon kralı onu sarayına çağırdı: oğlu İskender\'e hocalık etsin diye.',
-  'DL V.9 (Philippos\'un sarayı, 109.2). İskender\'in tek sahnesi; Seneca–Neron aynası kurulmaz (merkez).')
-b('C', C, 'Sonra Atina\'ya döndü ve okulunu kurdu.', 'DL V.10 (111.2, Lykeion).')
+b('C', C, 'Aristoteles on yedi yaşında Atina\'ya gelmiş, Platon\'un okulunda yirmi yıl kalmıştı.', 'DL V.9.')
+b('C', C, 'Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus\'un hükümdarı Hermias.', 'DL V.3, V.9. Tek mekân: Hermias\'ın sarayı.')
+b('C', C, 'Bir anlatıya göre Hermias bir zamanlar bir bankacının kölesiydi; efendisini öldürüp yerine geçmişti.',
+  'Strabon XIII.1.57 "τραπεζίτου τινὸς οἰκέτης"; DL V.3 (Demetrios: "δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα"). İki anlatının birleşimi: "bir anlatıya göre" (Fable E2). Platon\'u dinleme cümlesi çıktı. Doruğa ekim (E10). Efendinin ölümü gösterilmez.')
+b('C', C, 'Aristoteles üç yıl onun yanında kaldı ve Hermias\'ın yakınlarından genç bir kadınla evlendi.', 'DL V.3–4, V.9; Strabon 13.1.57 (yeğeni). Pythias adı verilmez.')
+b('C', C, 'Sonra Makedon kralı onu sarayına çağırdı: oğlu İskender\'e hocalık etsin diye.',
+  'DL V.9 (109.2). İskender\'in tek sahnesi. Fable E1: Hermias\'ın ölümünden önceye alındı.')
+b('C', C, 'Oradayken haber geldi: Hermias bir hileyle Perslerin eline düşmüş ve öldürülmüştü.',
+  'Strabon XIII.1.57 (hile, krala gönderilme, κρεμασθεὶς ἀπώλετο); DIOD XVI.52.5–7 (hile). Modern tarihleme ~341, Aristoteles Makedonya\'da. Görüntü: boş taht, gölge; asılma gösterilmez (haç, darağacı taraması).')
+b('C', C, 'Aristoteles ölen dostu için bir şiir yazdı. Şiir Hermias\'a değil, erdemin kendisine sesleniyor.',
+  'DL V.7–8. Anlatıcı "şiir" der, "ilahi" yalnız suçlayanların ağzında (Fable öneri 1).')
+b('C', C, '"Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı."',
+  'DL V.7 "ἀρετά, πολύμοχθε γένει βροτείῳ, θήραμα κάλλιστον βίῳ".', tts='Şiir şöyle açılıyor: Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.')
+b('C', C, 'Dizelerin sonunda Hermias, erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor.', 'DL V.8.')
+b('C', C, 'Delfi\'de Hermias\'ın heykeline de bir yazıt yazdı.', 'DL V.5–6.')
+b('C', C, 'Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün sofrada söyletiyordu.',
+  'ATH XV 696a–697b (Demophilos: her gün ortak sofrada Hermias\'a paian; Athenaios şiirin skolion olduğunu savunur). Yorum yok.', 'T cevap (D2)')
+b('C', C, 'Sonra Atina\'ya döndü ve okulunu kurdu.', 'DL V.10 (111.2).')
 
 D = 'Kaçış'
 b('D', D, 'Şimdi, on üç yıl sonra, suçlama yazılmış.', 'DL V.5.')
-b('D', D, 'Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabilirdi; kaldı ve zehri içti.',
-  'Sokrates bölümü (Kriton 45a–c; Phaidon 117c). Görüntü: lekythos çizgisinde Sokrates, kâse.')
+b('D', D, 'Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabilirdi; kaldı ve zehri içti.', 'Sokrates bölümü (Kriton, Phaidon). Görüntü: lekythos, kâse.')
 b('D', D, 'Aristoteles\'in önünde de aynı iki yol var.', 'Merak D4.', 'T merak (D4)')
 b('D', D, 'Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi.',
-  'DL V.9 (Favorinus: "λόγον δικανικὸν ὑπὲρ ἑαυτοῦ συγγράψαι … ἐπ\' αὐτῇ ταύτῃ τῇ δίκῃ"); V.5 ὑπεξῆλθεν (gizlice ayrıldı). Sokrates aynası örtük: o savunmasını yazmadan söyledi, bu yazdı ve söylemeden gitti (anlatımda söylenmez; görüntü: masada bırakılan rulo).')
-b('D', D, 'Okulunu öğrencilerine, kitaplarını raflarına bırakıyor ve Atina\'dan ayrılıyor. Euboia adasına, Khalkis\'e gidiyor.',
-  'DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okulu Theophrastos devraldı (DL V.36). Görüntü: kapıdan çıkan figür (kapak A).',
-  'BEDEL')
-b('D', D, 'Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.',
-  'Kurye "ben" 2 (bedel anında yargı; kullanıcının okuması, merkezin düzeltmesi "aklını").', 'BEDEL (yargı)')
-b('D', D, 'Neden gittiğini soran birine verdiği cevap buydu: Atinalılar felsefeye karşı ikinci kez suç işlemesin.',
-  'AEL III.36 (çekince A03\'te). Fiil istek kipi ("istemiyor").', 'TEPKİ')
-b('D', D, 'İlki, Sokrates\'in ölümüydü.', 'AEL III.36 "τὸ περὶ Σωκράτην πάθος αἰνιττόμενος".', 'T cevap (D3)')
+  'DL V.9 (Favorinus: λόγον δικανικὸν ὑπὲρ ἑαυτοῦ); V.5 ὑπεξῆλθεν. Görüntü: masada bırakılan rulo.')
+b('D', D, 'Okulunu öğrencilerine, kitaplarını raflarına bırakıyor ve Atina\'dan ayrılıyor. Eğriboz adasına, Khalkis\'e gidiyor.',
+  'DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos\'a (DL V.36). Euboia → Eğriboz (tts "ev boya" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).', 'BEDEL')
+b('D', D, 'Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.', 'Kurye "ben" 2.', 'BEDEL (yargı)')
+b('D', D, 'Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates\'in ölümüydü.',
+  'AEL III.36 "τὸ περὶ Σωκράτην πάθος αἰνιττόμενος". Kancanın tekrarı kısaltıldı (Fable öneri 5).', 'TEPKİ · T cevap (D3)')
 
 E = 'Vasiyet'
-b('E', E, 'Khalkis. Bir yıl geçmeden Aristoteles hastalanıyor ve vasiyetini yazdırıyor.', 'DL V.10 (νόσῳ); V.11 vasiyet.', 'T cevap (D1) giriş')
-b('E', E, 'Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti.',
-  'DL V.16 "ὥσπερ αὐτὴ προσέταξεν". Pythias adı verilmez.')
-b('E', E, 'Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı.',
-  'DL V.13–14 (Herpyllis, adsız; σπουδαία περὶ ἐμὲ ἐγένετο).')
-b('E', E, 'Sonra köleleri.', 'DL V.14–15.')
-b('E', E, 'Birinin hemen azat edilmesini istiyor. Üçünün ve birinin çocuğunun, kızı evlendiğinde.',
-  'DL V.14 Ambrakis; V.15 Tykhon, Philon, Olympios ve çocuğu (ὅταν ἡ παῖς ἐκδοθῇ).')
-b('E', E, 'Ve şunu yazdırıyor: bana hizmet edenlerden hiçbiri satılmasın; yaşa gelince, hak ettiklerince azat edilsinler.',
-  'DL V.15 "μὴ πωλεῖν … ὅταν δ\' ἐν ἡλικίᾳ γένωνται, ἐλευθέρους ἀφεῖναι κατ\' ἀξίαν".', 'T cevap (D1)')
-b('E', E, 'Hepsini değil. Aynı vasiyet, kimi köleleri mirasçılarına bırakıyor.',
-  'DL V.13–15 (Herpyllis\'e hizmetçiler ve köle çocuk, Thale\'ye, Simon\'a). Vasiyet aklamaz (merkez).', 'olgu')
-b('E', E, 'Bu vasiyeti yazdıran el, yıllar önce Politika adlı kitabında şunu yazmıştı:',
-  'POL I. "Politika": arama ve tanıklık kapısı.')
-b('E', E, '"İnsan olduğu hâlde doğası gereği kendisinin değil başkasının olan, işte o doğası gereği köledir."',
-  'POL I.4 1254a14–15 "ὁ γὰρ μὴ αὑτοῦ φύσει ἀλλ\' ἄλλου ἄνθρωπος ὤν, οὗτος φύσει δοῦλός ἐστιν" (kendi çevirimiz; kısa alıntı).',
-  tts='İnsan olduğu hâlde doğası gereği kendisinin değil başkasının olan, işte o doğası gereği köledir.')
-b('E', E, 'Erdemin kahramanı diye andığı dostu ise bir anlatıya göre bir zamanlar köleydi.',
-  'C03 ekimi (DL V.3). Olgu; yorum yok, sonraki cümle dönüş.', 'olgu')
-b('E', E, 'Ama aynı kitabın sonlarına doğru bir cümle daha var: bütün kölelerin önüne ödül olarak özgürlüğü koymanın neden daha iyi olduğunu, sonra anlatacağız.',
-  'POL VII.10 1330a32–33 "διότι βέλτιον πᾶσι τοῖς δούλοις ἆθλον προκεῖσθαι τὴν ἐλευθερίαν, ὕστερον ἐροῦμεν".', 'DÖNÜŞ')
-b('E', E, 'Anlatmadı. Elimizdeki kitapta o açıklama yok.', 'IDDIALAR f (VII–VIII tarandı; eser 1342b\'de yarım biter).')
-b('E', E, 'Bir okumaya göre vasiyet, o yazılmamış sayfa.', 'İşaretli okuma (merkez K1).', 'M (işaretli okuma)')
-b('E', E, 'Bu vasiyeti bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, filozofların hayatlarını yazarken onu kelimesi kelimesine kopyaladı. Hermias\'ın ilahisi de onun sayesinde elimizde.',
-  'Okuyucu sahnesi: masada kopyalayan derleyici (kaynak p, MS 3. yy tahmini). DL V.11–16, V.7–8.', 'OKUYUCU')
+b('E', E, 'Khalkis. Aristoteles vasiyetini yazdırıyor.', 'DL V.11. Vasiyet tarihi ve hastalık kaynakta yok (Fable E7); hastalık G01\'de ölüm nedeni olarak.')
+b('E', E, 'Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.',
+  'Okuyucu sahnesi dönüşten önceye alındı (Fable öneri 2). DL V.11 "περιετύχομεν, οὕτω πως ἐχούσαις" ("aşağı yukarı şöyle"); "kelimesi kelimesine" çıktı. Diogenes ~MS 3. yy (modern tahmin). İlahi de onda (DL V.7–8).', 'OKUYUCU')
+b('E', E, 'Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti.', 'DL V.16.')
+b('E', E, 'Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı.', 'DL V.13–14.')
+b('E', E, 'Sonra kölelerine geliyor. Birinin hemen azat edilmesini istiyor; üç kişinin ve birinin çocuğunun da kızı evlendiğinde.',
+  'DL V.14 Ambrakis; V.15 Tykhon, Philon, Olympios ve çocuğu. İlk duyuş için yeniden yazıldı (Fable E05).')
+b('E', E, 'Ve şunu yazdırıyor: bana hizmet eden kölelerden hiçbiri satılmasın, yanlarında çalışmaya devam etsinler; yaşa gelince de hak ettiklerince azat edilsinler.',
+  'DL V.15 "μὴ πωλεῖν δὲ τῶν παίδων μηδένα τῶν ἐμὲ θεραπευόντων, ἀλλὰ χρῆσθαι αὐτοῖς· ὅταν δ\' ἐν ἡλικίᾳ γένωνται, ἐλευθέρους ἀφεῖναι κατ\' ἀξίαν" (tam alıntı; Fable E4).', 'T cevap (D1)')
+b('E', E, 'Hepsini değil. Aynı vasiyet kimi köleleri mirasçılarına bırakıyor, birine de yeni bir köle alınmasını istiyor.', 'DL V.13–15 (Simon\'a köle). Vasiyet aklamaz.', 'olgu')
+b('E', E, 'Aynı el, Politika\'da şunu yazmıştı:', 'POL I.')
+b('E', E, '"Kimi insanlar doğası gereği özgürdür, kimileri köle; bunlar için kölelik hem yararlı hem adildir."',
+  'POL I.5 1255a1–2 "εἰσὶ φύσει τινὲς οἱ μὲν ἐλεύθεροι οἱ δὲ δοῦλοι, … οἷς καὶ συμφέρει τὸ δουλεύειν καὶ δίκαιόν ἐστιν" (Fable öneri 4a: ilk duyuşta anlaşılır, yumuşatmaz).',
+  tts='Kimi insanlar doğası gereği özgürdür, kimileri köle; bunlar için kölelik hem yararlı hem adildir.')
+b('E', E, 'Erdemin kahramanı diye andığı dostu ise bir anlatıya göre bir zamanlar köleydi.', 'C03 ekimi.', 'olgu')
+b('E', E, 'Kitap kimin köle olduğunu söylemiyor; vasiyet de neden azat ettiğini.', 'Fable öneri 4b: çelişkinin iki yanı olgu olarak dengelenir.')
+b('E', E, 'Ama Politika\'nın sonlarına doğru bir cümle daha var: bütün kölelerin önüne ödül olarak özgürlüğü koymanın neden daha iyi olduğunu, sonra anlatacağız.',
+  'POL VII.10 1330a32–33.', 'DÖNÜŞ')
+b('E', E, 'O açıklama elimizdeki kitapta yok. Kitap yarım bitiyor.', 'IDDIALAR f (Fable E5: "anlatmadı" bilinmiyor; Oikonomika I.5 sahte eser, girmez).')
+b('E', E, 'Bir okumaya göre vasiyetteki o "hak ettiklerince", kitaptaki ödülün ta kendisi; vasiyet, yazılmamış o sayfa.',
+  'İşaretli okuma, kelime bağıyla dayandırılır ve sınırlanır (κατ\' ἀξίαν ↔ ἆθλον; Fable öneri 4c).', 'M (işaretli okuma)',
+  tts='Bir okumaya göre vasiyetteki o hak ettiklerince sözü, kitaptaki ödülün ta kendisi; vasiyet, yazılmamış o sayfa.')
 
 G = 'Ayna'
-b('G', G, 'Aristoteles MÖ 322\'de Khalkis\'te hastalıktan öldü. Altmış üç yaşındaydı.',
-  'DL V.10 (Apollodoros: 63, νόσῳ). Eumelos\'un akonit anlatısı girmez. Görüntü: yatan figür, düz ağız.',
-  tts='Aristoteles milattan önce üç yüz yirmi ikide Halkis\'te hastalıktan öldü. Altmış üç yaşındaydı.')
-b('G', G, 'Sokrates kaldı ve yaptığı, başkasının kaleminde kitap oldu. Aristoteles gitti ve son kitabı, yaptığı oldu.',
-  'Ayna (merkez K1: iki cümle, sorudan önce). Seneca\'nın kalıpları kullanılmaz (ters ayna).', 'AYNA')
-b('G', G, 'Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?', 'Son soru (merkez K1; koşul kalıbı).', 'SON SORU')
-b('G', G, 'Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.',
-  'Bitiş ekranı: büyük öğe "Filozofların bedeli" listesi, ikinci öğe Sokrates. "ekranda" son 20 sn içinde (seslendirmeden sonra ölçülür).', 'BİTİŞ')
+b('G', G, 'Aristoteles Khalkis\'te hastalıktan öldü. Altmış üç yaşındaydı.', 'DL V.10 (Apollodoros). Eumelos girmez. Görüntü: düz ağız.')
+b('G', G, 'Sokrates hiç yazmadı. Kaldı. Onu öğrencisi Platon yazdı.', 'Ayna, dört kısa cümleye açıldı (Fable öneri 5).', 'AYNA')
+b('G', G, 'Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının söylemediğini yaptı.', 'Ayna 2.', 'AYNA')
+b('G', G, 'Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?', 'Son soru (merkez K1).', 'SON SORU')
+b('G', G, 'Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.', 'Bitiş ekranı. "ekranda" son 20 sn içinde (ölçülecek). Sıra merkezin kararı; Fable soru sona önerdi.', 'BİTİŞ')
 
 json.dump({'voice': 'Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)',
-           'revizyon': 'rev1 (3 Aralık 2026): K1 kararlarıyla ilk taslak; Fable okuması bekliyor',
+           'revizyon': 'rev2 (3 Aralık 2026): Fable senaryo okuması (fable/senaryo_okumasi.md) ve kaynak ikinci turu işlendi: Hermias arkı kronolojiye göre yeniden sıralandı, vasiyet alıntısı tamamlandı, Politika alıntısı 1255a1–2, okuyucu sahnesi vasiyetin önüne, ayna dört kısa cümle; rev1 K1 taslağı',
            'not': 'Kısaltmalar üretecin başında. İskelet: Kişōtenketsu (kanca sondan açılır). Alıntılar özgünden bizim Türkçemiz.',
            'segments': S}, open(os.path.join(ROOT, 'senaryo.json'), 'w'), ensure_ascii=False, indent=1)
 w = sum(len(s['alt'].split()) for s in S)
