@@ -16,3 +16,7 @@ A03 (Aelianus), C03 (Hermias köleliği), D04 (savunma konuşması, Favorinus), 
 
 ## Girmeyenler
 Eumelos'un akonit anlatısı (DL V.6); "armut üstüne armut" dizesi; Aristippos'un cariye anlatısı; kitapların hendekteki yolculuğu (Strabon XIII.1.54; kullanıcı geri çevirdi); Oikonomika I.5 (sahte eser); Durant sözü.
+
+## Merkezin K2 notu (3 Aralık) üzerine satır gösterimi
+- **C03 "efendisini öldürüp":** DL V.3, Demetrios'tan: "δοῦλον Εὐβούλου … Βιθυνὸν ὄντα καὶ τὸν δεσπότην ἀνελόντα" (`diogenes_laertios_V_1-35_grc.txt` satır 14). Strabon XIII.1.57 öldürmeyi söylemez (bankacının kölesi, sonra hükümdar). Cümle iki anlatının birleşimi olarak "bir anlatıya göre" ile kalır.
+- **C11 "her gün ortak sofralarda":** Athenaios XV 696a–b: "ὡς ἀσεβοῦντος καὶ ᾄδοντος ἐν τοῖς συσσιτίοις ὁσημέραι εἰς τὸν Ἑρμείαν παιᾶνα" (`athenaios_XV_696a-697b_grc.txt` satır 6): "dinsizlik ettiği ve ortak sofralarda her gün Hermias'a paian söylediği için". Fiil "söylüyordu" (kendisi söylüyor); taslaktaki "söyletiyordu" düzeltildi. Diogenes'te bu ayrıntı yok.

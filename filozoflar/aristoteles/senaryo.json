@@ -184,8 +184,8 @@
   {
    "id": "C11",
    "bolum": "Dost",
-   "tts": "[calmly] Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün sofrada söyletiyordu.",
-   "alt": "Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün sofrada söyletiyordu.",
+   "tts": "[calmly] Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu.",
+   "alt": "Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu.",
    "kaynak": "ATH XV 696a–697b (Demophilos: her gün ortak sofrada Hermias'a paian; Athenaios şiirin skolion olduğunu savunur). Yorum yok.",
    "isaret": "T cevap (D2)"
   },
@@ -228,8 +228,8 @@
   {
    "id": "D05",
    "bolum": "Kaçış",
-   "tts": "[calmly] Okulunu öğrencilerine, kitaplarını raflarına bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Halkis'e gidiyor.",
-   "alt": "Okulunu öğrencilerine, kitaplarını raflarına bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Khalkis'e gidiyor.",
+   "tts": "[calmly] Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Halkis'e gidiyor.",
+   "alt": "Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Eğriboz adasına, Khalkis'e gidiyor.",
    "kaynak": "DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos'a (DL V.36). Euboia → Eğriboz (tts \"ev boya\" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).",
    "isaret": "BEDEL"
   },
@@ -371,8 +371,8 @@
   {
    "id": "G03",
    "bolum": "Ayna",
-   "tts": "[calmly] Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının söylemediğini yaptı.",
-   "alt": "Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının söylemediğini yaptı.",
+   "tts": "[calmly] Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı.",
+   "alt": "Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı.",
    "kaynak": "Ayna 2.",
    "isaret": "AYNA"
   },

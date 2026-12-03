@@ -62,7 +62,7 @@ b('C', C, '"Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.
   'DL V.7 "ἀρετά, πολύμοχθε γένει βροτείῳ, θήραμα κάλλιστον βίῳ".', tts='Şiir şöyle açılıyor: Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.')
 b('C', C, 'Dizelerin sonunda Hermias, erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor.', 'DL V.8.')
 b('C', C, 'Delfi\'de Hermias\'ın heykeline de bir yazıt yazdı.', 'DL V.5–6.')
-b('C', C, 'Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün sofrada söyletiyordu.',
+b('C', C, 'Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu.',
   'ATH XV 696a–697b (Demophilos: her gün ortak sofrada Hermias\'a paian; Athenaios şiirin skolion olduğunu savunur). Yorum yok.', 'T cevap (D2)')
 b('C', C, 'Sonra Atina\'ya döndü ve okulunu kurdu.', 'DL V.10 (111.2).')
 
@@ -72,7 +72,7 @@ b('D', D, 'Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabi
 b('D', D, 'Aristoteles\'in önünde de aynı iki yol var.', 'Merak D4.', 'T merak (D4)')
 b('D', D, 'Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi.',
   'DL V.9 (Favorinus: λόγον δικανικὸν ὑπὲρ ἑαυτοῦ); V.5 ὑπεξῆλθεν. Görüntü: masada bırakılan rulo.')
-b('D', D, 'Okulunu öğrencilerine, kitaplarını raflarına bırakıyor ve Atina\'dan ayrılıyor. Eğriboz adasına, Khalkis\'e gidiyor.',
+b('D', D, 'Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina\'dan ayrılıyor. Eğriboz adasına, Khalkis\'e gidiyor.',
   'DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos\'a (DL V.36). Euboia → Eğriboz (tts "ev boya" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).', 'BEDEL')
 b('D', D, 'Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.', 'Kurye "ben" 2.', 'BEDEL (yargı)')
 b('D', D, 'Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates\'in ölümüydü.',
@@ -105,7 +105,7 @@ b('E', E, 'Bir okumaya göre vasiyetteki o "hak ettiklerince", kitaptaki ödül�
 G = 'Ayna'
 b('G', G, 'Aristoteles Khalkis\'te hastalıktan öldü. Altmış üç yaşındaydı.', 'DL V.10 (Apollodoros). Eumelos girmez. Görüntü: düz ağız.')
 b('G', G, 'Sokrates hiç yazmadı. Kaldı. Onu öğrencisi Platon yazdı.', 'Ayna, dört kısa cümleye açıldı (Fable öneri 5).', 'AYNA')
-b('G', G, 'Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının söylemediğini yaptı.', 'Ayna 2.', 'AYNA')
+b('G', G, 'Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı.', 'Ayna 2.', 'AYNA')
 b('G', G, 'Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?', 'Son soru (merkez K1).', 'SON SORU')
 b('G', G, 'Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.', 'Bitiş ekranı. "ekranda" son 20 sn içinde (ölçülecek). Sıra merkezin kararı; Fable soru sona önerdi.', 'BİTİŞ')
 
