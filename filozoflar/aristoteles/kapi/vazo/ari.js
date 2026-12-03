@@ -134,8 +134,9 @@ function papyrusSheet(ctx, open) {
   const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#F8EDCF'); g.addColorStop(1, SK.papyrus);
   ctx.fillStyle = g; ctx.fill(); ctx.strokeStyle = SK.sepia; ctx.lineWidth = 3; ctx.stroke();
   ctx.strokeStyle = 'rgba(160,130,80,.16)'; ctx.lineWidth = 1.2; for (let k = 0; k < 8; k++) { const y = -h / 2 + 14 + k * (h - 28) / 7; ctx.beginPath(); ctx.moveTo(30, y); ctx.lineTo(w - 10, y + 2); ctx.stroke(); }
-  // yazı: DL V.15'in özgün dizisi (μὴ πωλεῖν δὲ τῶν παίδων μηδένα τῶν ἐμὲ θεραπευόντων, ἀλλὰ χρῆσθαι αὐτοῖς), dipinto harfleri
-  const lines = ['ΜΗΠΩΛΕΙΝΔΕΤΩΝΠΑΙΔΩΝ', 'ΜΗΔΕΝΑΤΩΝΕΜΕΘΕΡΑ', 'ΠΕΥΟΝΤΩΝΑΛΛΑΧΡΗ', 'ΣΘΑΙΑΥΤΟΙΣ']; // bitişik yazı (scriptio continua), kesintisiz alıntı
+  // tur 3: kapak 'AZAT' diyor; rulo da azat satırı: DL V.14 (kaynak/diogenes_laertios_V_1-35_grc.txt, satır 79'dan kopyalandı, aksanlar düşürüldü):
+  // εἶναι δὲ καὶ Ἀμβρακίδα ἐλευθέραν καὶ δοῦναι αὐτῇ, ὅταν ἡ παῖς ἐκδοθῇ, πεντακοσίας δραχμὰς. Bitişik yazı (scriptio continua), kesintisiz.
+  const lines = ['ΕΙΝΑΙΔΕΚΑΙΑΜΒΡΑΚΙΔΑ', 'ΕΛΕΥΘΕΡΑΝΚΑΙΔΟΥΝΑΙ', 'ΑΥΤΗΟΤΑΝΗΠΑΙΣΕΚΔΟ', 'ΘΗΠΕΝΤΑΚΟΣΙΑΣΔΡΑΧΜΑΣ'];
   ctx.save(); ctx.beginPath(); ctx.rect(36, -h / 2, w - 50, h); ctx.clip();
   lines.forEach((s, i) => dipinto(ctx, s, 58, -h / 2 + 34 + i * 42, 23, { col: 'rgba(58,36,22,.8)', align: 'left', w: .1, seed: 3 + i }));
   ctx.restore();
@@ -158,20 +159,26 @@ function seal(ctx, x, y, r) {
   ctx.fillStyle = SK.sealD; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; ctx.beginPath(); ctx.arc(Math.cos(a) * r * .4, Math.sin(a) * r * .4, r * .06, 0, TAU); ctx.fill(); }
   ctx.restore();
 }
-// kuryenin eli: koyu siluet, soldan yatay gelen ön kol; avuç silindirin arkasında, dört parmak önünde yatay şeritler
+// kuryenin eli: kırmızı figür kili + koyu kontur, kuryenin koyu lacivert-gri yeni; soldan yatay gelen ön kol; avuç silindirin arkasında, dört parmak önünde yatay şeritler
 function courierHand(ctx, k = 1) {
   const c = sheetPt(-5, 30); // silindirin alt yarısı
   ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(KP.tilt); ctx.scale(k, k);
-  const D = '#1E1612', E = 'rgba(150,110,85,.5)';
-  // tur 2: kol çerçevenin SOL kenarından, hafif yukarıdan yatay girer (alttan yükselen 'yerden çıkan el' okunmasın)
-  ctx.fillStyle = '#2A1F19'; ctx.beginPath(); ctx.moveTo(-1100, -150); ctx.lineTo(-560, -70); ctx.lineTo(-560, 62); ctx.lineTo(-1100, -10); ctx.closePath(); ctx.fill(); // kolluk (kadraj dışına)
-  ctx.fillStyle = D; ctx.beginPath(); spline(ctx, [[-600, -64], [-300, -32], [-120, -20], [-60, 4], [-50, 70], [-120, 84], [-320, 70], [-600, 56]], true, .6); ctx.fill(); // ön kol ve bilek
-  ctx.beginPath(); spline(ctx, [[-96, 6], [-60, -40], [-30, -46], [-30, 74], [-70, 90], [-104, 62]], true, .7); ctx.fill(); // avuç (silindirin solunda/arkasında)
-  // dört parmak: silindirin önünden sağa doğru kıvrılır (yatay, hafif aşağı eğik şeritler; uçları silindirin sağ kenarında yuvarlak)
-  // parmaklar: silindirin önünde yan yana dört kısa, kalın, yuvarlak uçlu boğum; uçlar silindirin sağ kenarında arkaya döner (pençe gibi uzamaz)
+  // tur 3 (engelleyici düzeltme): düz siyah çıplak kol kalktı ("KÖLE DEDİ." altında siyah uzuv ırk temelli köleliğe gönderme okunabilirdi).
+  // El serinin kırmızı figür ten tonunda (kil, koyu dış kontur); kol kuryenin giysisi: koyu lacivert-gri yün yen ve manşet. Kol yine soldan, yatay girer.
+  const SL = '#3B4352', SLD = '#262C38', CL = SK.clay, INK = SK.ink;
+  const fs = (fill, lw = 3) => { ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = INK; ctx.lineWidth = lw / k; ctx.stroke(); };
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  // yen: sol kenardan bileğe, hafif genişleyen kumaş; kıvrım çizgileri
+  ctx.beginPath(); spline(ctx, [[-1100, -150], [-700, -96], [-250, -50], [-150, -40], [-150, 92], [-260, 98], [-700, 86], [-1100, 40]], true, .5); fs(SL);
+  ctx.strokeStyle = 'rgba(160,175,195,.35)'; ctx.lineWidth = 2.5 / k; for (const [x0, y0, x1, y1] of [[-900, -100, -560, -40], [-760, 70, -420, 40], [-520, -60, -300, -20], [-430, 76, -250, 60]]) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + 10, x1, y1); ctx.stroke(); }
+  // bilek (kil) yenin altından çıkar, avuç silindirin solunda/arkasında
+  ctx.beginPath(); spline(ctx, [[-170, -28], [-120, -26], [-70, -40], [-32, -46], [-30, 76], [-72, 92], [-120, 84], [-170, 80]], true, .6); fs(CL);
+  // manşet: bileğin üstünde koyu kumaş bandı
+  ctx.beginPath(); ctx.roundRect(-196, -48, 56, 146, 14); fs(SLD);
+  // parmaklar: silindirin önünde dört kısa, kalın, yuvarlak uçlu boğum (kil, koyu kontur); uçlar silindirin sağ kenarında arkaya döner
   for (let i = 0; i < 4; i++) { const y = -40 + i * 23, L = 46 - Math.abs(i - 1.2) * 3;
-    ctx.beginPath(); ctx.moveTo(-40, y - 11); ctx.quadraticCurveTo(-40 + L * .6, y - 13, -40 + L, y - 7); ctx.quadraticCurveTo(-40 + L + 7, y + 1, -40 + L - 1, y + 10); ctx.quadraticCurveTo(-40 + L * .5, y + 13, -40, y + 12); ctx.closePath(); ctx.fill(); }
-  ctx.strokeStyle = E; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { const y = -40 + i * 23 + 11.5; ctx.beginPath(); ctx.moveTo(-26, y); ctx.quadraticCurveTo(-8, y + 1, 4 - i * 2, y); ctx.stroke(); } // parmak araları (kenar ışığı)
+    ctx.beginPath(); ctx.moveTo(-40, y - 11); ctx.quadraticCurveTo(-40 + L * .6, y - 13, -40 + L, y - 7); ctx.quadraticCurveTo(-40 + L + 7, y + 1, -40 + L - 1, y + 10); ctx.quadraticCurveTo(-40 + L * .5, y + 13, -40, y + 12); ctx.closePath(); fs(CL, 2.6); }
+  ctx.strokeStyle = INK; ctx.lineWidth = 1.8 / k; for (let i = 0; i < 4; i++) { const y = -40 + i * 23; ctx.beginPath(); ctx.moveTo(-40 + 30 - i * 2, y - 4); ctx.lineTo(-40 + 33 - i * 2, y + 4); ctx.stroke(); } // boğum çizgisi
   ctx.restore();
 }
 // büst: Lysippos tipi ¾ (kendi çizimimiz); beyaz zeminli lekythos çizgisi, bastırılmış (zeminden bir ton açık, soluk sepya)
@@ -231,9 +238,9 @@ function sceneG(ctx, t) {
   ctx.strokeStyle = 'rgba(122,58,34,.4)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, G_FL - 2); ctx.lineTo(2400, G_FL - 2); ctx.stroke();
   const rs = rng(31); ctx.fillStyle = 'rgba(122,58,34,.2)'; for (let k = 0; k < 70; k++) { ctx.beginPath(); ctx.ellipse(-200 + rs() * 2400, G_FL + 30 + rs() * 320, 4 + rs() * 6, 2 + rs() * 2, 0, 0, TAU); ctx.fill(); }
   // stoanın önünde küçük topluluk: 'Lykeion'da yürümeye başlar (önde yaşlı adam, arkasında iki genç); siluetler değmez
-  // tur 2 (saf okunmasın): derinlik (biri geride ve yukarıda, %92; biri önde), eşit olmayan aralık, bakışlar farklı (Aristoteles geriye, öğrencilere; biri ona bakar, biri yere)
+  // tur 2 (saf okunmasın): derinlik (biri geride ve yukarıda, %92; biri önde). Tur 3: geride olan stoa basamağının üstünde, diğer ikisi önündeki zeminde (kimse havada değil), eşit olmayan aralık, bakışlar farklı (Aristoteles geriye, öğrencilere; biri ona bakar, biri yere)
   const s = 2.25, gy = G_FL - 12;
-  [[lkOgr(1), 2, 1110, -36, .92, { head: .32, neck: .1 }], [LK_ARI, 0, 1450, 0, 1, { headBack: 1, headBackA: .1 }], [lkOgr(0), 1, 1300, 14, 1.04, { head: -.08 }]].forEach(([lk, i, x0, dy, k, pp]) => {
+  [[lkOgr(1), 2, 1110, 0, .92, { head: .32, neck: .1 }], [LK_ARI, 0, 1450, 20, 1, { headBack: 1, headBackA: .1 }], [lkOgr(0), 1, 1300, 34, 1.04, { head: -.08 }]].forEach(([lk, i, x0, dy, k, pp]) => {
     const yk = yurur({ t0: P.t0 - 1 - i * .37, t1: P.t1 + 1, x0, dir: 1, s: s * k, go: t2 => ramp(t2, tL - .2 + i * .12, tL + .5 + i * .12, E.lin) });
     figure(ctx, walkerFig(yk(t), gy + dy, s * k, 1, { sty: STY_ARI, lk, seed: 40 + i, idle: .5, hold: i === 1 ? { N: rollHold } : null, p: pp }));
   });
@@ -263,9 +270,10 @@ function sceneO(ctx, t) {
   camAt(ctx, lerp(960, 990, E.sine(u)), lerp(560, 570, E.sine(u)), lerp(1.0, 1.05, E.sine(u)));
   skyLight(ctx, 960);
   ctx.fillStyle = '#DCC09A'; ctx.beginPath(); spline(ctx, [[-300, 700], [300, 676], [800, 690], [1300, 668], [1800, 684], [2300, 672]], false, .8); ctx.lineTo(2300, 900); ctx.lineTo(-300, 900); ctx.closePath(); ctx.fill();
-  stoa(ctx, -300, 2300, O_FL - 40, 660, 84, 12);
-  ctx.fillStyle = '#D6B286'; ctx.fillRect(-400, O_FL - 18, 2800, 600);
-  ctx.strokeStyle = 'rgba(122,58,34,.45)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, O_FL - 18); ctx.lineTo(2400, O_FL - 18); ctx.stroke();
+  // tur 3: stoanın basamağı (stylobat) arka düzlem: üstü O_FL − 84; geride yürüyen öğrenci (dy −44) tam onun üstüne basar, havada kalmaz. Önde açık zemin O_FL − 60'tan başlar
+  stoa(ctx, -300, 2300, O_FL - 84, 640, 84, 12);
+  ctx.fillStyle = '#D6B286'; ctx.fillRect(-400, O_FL - 60, 2800, 600);
+  ctx.strokeStyle = 'rgba(122,58,34,.45)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(-400, O_FL - 60); ctx.lineTo(2400, O_FL - 60); ctx.stroke();
   ctx.fillStyle = 'rgba(122,58,34,.15)'; const rs = rng(17); for (let k = 0; k < 50; k++) { ctx.beginPath(); ctx.ellipse(-200 + rs() * 2400, O_FL + 10 + rs() * 200, 5 + rs() * 7, 2 + rs() * 2, 0, 0, TAU); ctx.fill(); }
   for (const w of O_CACHE.w.slice().sort((a, b) => a.dy - b.dy)) { // geride olan önce çizilir
     const leg2 = t >= w.tTurn, st = leg2 ? w.y2(t) : w.y1(t), dir = leg2 ? -1 : 1;

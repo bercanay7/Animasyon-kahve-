@@ -177,3 +177,31 @@ Kareler yeniden üretildi: G1, G2, O1, O2, O3, Y1, Y2, K1, K1b, K2, K3. Y3_azat'
   - En parlak %0,5'lik pikseller değişmedi: yaprak, x 815–1346, y 669–762.
   - Rozet bölgesi değişmedi: ortalama 173, std 9,1, nesne yok.
   - Büyük harf yüksekliği %19,4.
+
+## Tur 3 (yönetmenin üç düzeltmesi, 3 Aralık)
+**Yeniden üretilenler:**
+- kareler K1, K1b, K2, K3, G1, G2, O1, O2, O3;
+- kapak yazılı ve yazısız (1920 ve 1280) ile `kapak_B_168.png`;
+- orta klip, aynı ad ve aynı aralıkla (15,0 sn, BT.709, sesli, 0,61 sn/kare/işçi).
+
+| # | Düzeltme | Yapılan |
+|---|---|---|
+| 1 (engelleyici) | Kapak ve K: soldan giren düz siyah çıplak kol, "KÖLE DEDİ." altında ırk temelli köleliğe gönderme okunabilirdi | Saf siyah uzuv kaldırıldı. **El** serinin kırmızı figür kili `#C9703F`; koyu dış kontur var, parmaklarda boğum çizgisi. **Kol** kuryenin giysisi: koyu lacivert-gri yün yen `#3B4352` (kıvrım çizgili) ve bilekte daha koyu manşet `#262C38`. Kol yine çerçevenin sol kenarından yatay girer. El ruloyu aynı biçimde tutar: avuç silindirin arkasında, dört parmak önünde. Dua ya da yemin eli değil, açık avuç yok. Kapakta L < 35 olan pikseller yalnız ince kontur çizgileri. |
+| 2 | Kapak "AZAT" diyor, rulo "satılmasın" diyordu | Kapak ve K rulosu artık DL V.14'ün azat satırı. Metin `kaynak/diogenes_laertios_V_1-35_grc.txt` satır 79'dan programla kesildi, aksan ve imler düşürüldü, büyük harf ve bitişik yazıldı: εἶναι δὲ καὶ Ἀμβρακίδα ἐλευθέραν καὶ δοῦναι αὐτῇ, ὅταν ἡ παῖς ἐκδοθῇ, πεντακοσίας δραχμάς → `ΕΙΝΑΙΔΕΚΑΙΑΜΒΡΑΚΙΔΑ / ΕΛΕΥΘΕΡΑΝΚΑΙΔΟΥΝΑΙ / ΑΥΤΗΟΤΑΝΗΠΑΙΣΕΚΔΟ / ΘΗΠΕΝΤΑΚΟΣΙΑΣΔΡΑΧΜΑΣ`. Birleşik dizinin kaynaktan çıkan diziyle aynı olduğu kodla denetlendi. Y planının rulosu DL V.15 ("satılmasın") olarak kaldı. |
+| 3 | O1: geride yürüyen öğrencinin ayakları zeminden ~55 px yukarıda, havadaydı | **Seçim: ayak zemine iner.** Stoanın basamağı (stylobat) arka bir yürüme düzlemi oldu: üstü O_FL − 84. Geride yürüyen öğrenci (y −44, %92) tam onun üstüne basıyor. Aristoteles ve öndeki öğrenci basamağın önündeki açık zeminde (O_FL − 60'tan başlıyor). G'de de aynı ilke: geride olan stoa basamağının üstünde (y 0), Aristoteles (+20) ve öndeki (+34) önündeki zeminde. Kimse havada değil. Siluet boşluğu yeniden ölçüldü: en küçük **40 px** (t = 55,1). |
+
+### Tur 3 bakışı
+- **Kapak 1280 ve 168 px:**
+  - Soldan uzanan koyu mavi-gri yen, kil renkli el, kırmızı mühürlü belge okunuyor.
+  - Siyah uzuv yok; yen kumaş olarak okunuyor (kıvrım çizgisi, manşet).
+  - Ortalama parlaklık yazılı 157, yazısız 168.
+  - En parlak %0,5 yine yaprakta (x 817–1345, y 669–765).
+  - Rozet bölgesi değişmedi (ortalama 173, std 9,1).
+- **O1 ve G1:** Üç figürün de ayağı bir yüzeyde: geride olan basamakta, ikisi zeminde. Derinlik ve bakış farkı korunuyor.
+- **Kare başına çizim (mb=4):** hepsi ≤ 1,2 sn.
+
+  | Plan | Süre |
+  |---|---|
+  | K | 0,09–0,11 sn |
+  | G | 0,24–0,27 sn |
+  | O | 0,40–0,51 sn |
