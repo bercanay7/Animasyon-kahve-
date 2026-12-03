@@ -53,7 +53,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - 13–16 Aralık: "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (Camus köprüsü: sonucu bildiği hâlde kalan adam).
      - **16 Aralık'ta Epiktetos yayına girince büyük alan Epiktetos olur**, Sisifos ikinci öğeye iner. Anlatım "ekranda" derken Epiktetos'u vaat ediyor; ilk üç günün uyumsuzluğu kaçınılmaz.
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
-4. **Görünürlük:** Planla → 26.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 13.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".

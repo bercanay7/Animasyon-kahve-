@@ -45,7 +45,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - 22–25 Aralık: "Belirli video: Seneca" (serinin bir önceki bölümü).
      - **25 Aralık'ta Aristoteles yayına girince video öğesi Aristoteles olur.** Anlatım "ekranda" derken Aristoteles'i vaat ediyor; ilk üç günün uyumsuzluğu kaçınılmaz.
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
-4. **Görünürlük:** Planla → 19.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 22.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".
