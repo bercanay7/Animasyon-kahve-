@@ -64,3 +64,10 @@ Metinler `kaynak/`, iddia iddia hüküm `kaynak/IDDIALAR.md`. Plana etkisi:
 - Yer adı sınırı (Marcus dersi: bölüm başına en çok iki yeni yer adı): B'de Eleusis çıktı ("Atina'nın en kıdemli rahiplerinden biri"; hierophant açıklamada), D'de "Eğriboz adası" çıktı (Khalkis kancada ekili). Kalan yeni yer adları: B Lykeion (+ Peripatos okul adı), C Atarneus ve Delfi.
 - Seslendirmeden sonra: build_vo WORDS ile Wd() normalizasyonu (â/î/û) tek tek sınanacak.
 - K3: `filozoflar/epiktetos/lib/vazo/figure.js` (lk.smooth, noBand, noInner) değerlendirilecek; ölüm sahnesinde (Khalkis) yeşil örtü = sanduka ve konturlu yastık = hale uyarısı; kalabalık (Lykeion yürüyüşü) set sahibine beden somut tarif edilir.
+
+### Seslendirme (3 Aralık, kullanıcı onayıyla)
+- Emrullah (`DpEiQMnL9WxMsymCsjPY`), eleven_v4, akış `KZOXdaZIDpPUwQsEntsk`; 6 bölüm × 2 çekim, oturumlar `vo/indirme.json`.
+- Gerçek kredi: **10.288** (tahmin 10.194; etiketli karakter ≈ kredi, Sokrates'teki %10 sapma bu kez yok).
+- İndirme bu ortamda çalıştı (Epiktetos'taki engel yok); 12 dosya `vo/s0X_a|b.mp3`. Süreler: s00 32,2/33,3 · s01 57,8/57,3 · s02 75,1/74,4 · s03 42,0/41,8 · s04 97,1/97,0 · s05 27,0/26,7 sn; toplam ~5:31 + bitiş kuyruğu.
+- "ekranda" s05'in son sözcüğü (çekimin 26,2–27,0 sn'si): bitiş ekranı kuyruğu 20 sn ise `süre − 20 ≤ ekranda` sağlanır; kurguda ölçülecek.
+- Sıradaki: çekim seçimi (kulak + kelime zamanları), hizalama (`build_vo`/`hizala_cumle`), Wd() normalizasyon denetimi, sonra K3 üslup kapısı.
