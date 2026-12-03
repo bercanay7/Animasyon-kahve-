@@ -12,12 +12,12 @@ Bu dosya iki iş görür:
 
 1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus.
    - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
-2. **Duygusal olan değil düşünsel olan.** Aileyi, aşkı, gözyaşını merkeze koymaz. Melodramı, kurban psikolojisini ve romantizmi sezince geri çevirir.
+2. **Duygusal olan değil düşünsel olan.** Aileyi, aşkı, gözyaşını merkeze koymaz. Melodramı, kurban psikolojisini ve romantizmi sezince geri çevirir. Nüans (Kiklop, 3 Aralık): ters yöndeki ahlak dersi de klişedir ("canavar aslında biziz"), kahramana fazla empatiyle kurulan romantik trajedi de.
    - Sokrates: "geride bıraktığını düşündüğü şey ailesi değil… düşünsel bir miras."
    - Seneca: Paulina'yı göz yapmak "melodram, kurban psikolojisi"; "iyi ölüm her şeyi temize çıkarır mı" klişe.
    - Marcus: "affetmeyi ödül saymak" romantik.
    - Aristoteles (Gemini gerekçesi): "ölümüne ilke" romantizmini, klişe kahramanlığı ve siyah-beyaz ahlakçılığı da sevmez. Sınırını kabul eden insanın gri alanını daha gerçek bulur: kaçış, pragmatizm ile hayatta kalma içgüdüsünün rasyonel birleşimi. **Sonuç:** Sokrates'in kalışı bile yüceltilmez; bedel ödeyen kahraman değil, karar veren insandır.
-3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar.
+3. **Güç ilişkisinin iki ucu.** Zalimle yanındakini birlikte görür; asıl soru yanındakinin payıdır. Cesaret ile ortaklık arasındaki çizgiyi sorar. İkinci yüzü (Kiklop, 3 Aralık; dış kaynak Gemini): "yol arkadaşlığı". Liderin yanındakilere borcu, asimetrik sorumluluk: kararı veren yaşar, bedeli tayfa öder. Sınır: gerekçenin dili lideri mahkûm etmeye kayabilir; bedel olayla tam ağırlıkla verilir, hüküm izleyicide kalır (kaynakta yas da var, *Od.* 9.565–566).
    - Epiktetos: rahatsız eden "zalime ihtiyacımız."
    - Seneca: "sistemin içinde kalıp onu düzeltebileceğine inanan aydının bu inancı ne zaman ortaklığa döner?"
 4. **Göz kişinin kendi kalemindedir: yazı, miras, defter.** Başkalarının anlatısından çok kişinin geride bıraktığı metne bakar. Serinin ipi ("yazı") başkanın değil, kullanıcının okumalarından çıktı.
@@ -40,7 +40,7 @@ Bu dosya iki iş görür:
    - Kendi sorusu (Aristoteles): "Bu ikiyüzlülük mü, yoksa teorinin gerçek hayat karşısındaki çaresizliği mi?" Sevdiği ironi şu: sistem kuran adam kendi soğuk mantığına insani bir refleksle yenilir.
 11. **Bakış karar veren öznede.** "Bir nesnenin yolculuğu" bakışını sever (22 Kasım), ama onun için ikincildir. İlgisi metinlerin ya da nesnelerin kaderinde değil, karar veren insanın psikolojik ve ahlaki kırılma anındadır. Aristoteles'te mahzen ve Sulla "bir arşiv tesadüfü" kaldı; göz kaçmaya karar veren adama gitti. Bölümler arası aynayı (Sokrates kaldı, Aristoteles kaçtı) kendiliğinden kurar: seriyi bir bütün olarak düşünür.
 
-12. **Açık soru: Karl Popper.** Gemini, kullanıcının Popper'a ilgisinden söz ediyor; bizde kayıtlı değil. Kullanıcıya bir kez sorulur. Doğruysa "bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) ve konu havuzuyla bağı yazılır.
+12. **Karl Popper (doğrulandı, 3 Aralık).** Kullanıcı sorulunca "evet, ilgimi çekiyor" dedi (ilk duyum: Gemini). "Bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) bağlı: yanlışlanabilirlik, kesinlik iddiasına kuşku. Konu havuzunda yeri: bilim insanlarının bedeli ya da "Modern Prometheuslar" serisinin okuyucusu; Odysseia'da yeri dar.
 
 ## Usul (her yeni bölümde)
 
@@ -59,6 +59,7 @@ Bu dosya iki iş görür:
 | 2 Ara | Seneca | göz Paulina | göz Seneca'nın kendi kalemi; rahatsız eden zorbanın yanındaki aydın, cesaret mi ortaklık mı; raftaki öğüt (dış kaynak: Gemini) | tutmadı | melodram karşıtlığı; güç ilişkisinin yanındaki; tüketim tavrı |
 | 3 Ara | Marcus Aurelius | göz defter ve onu okuyan biz | aynı; ek: affetmeyi ödül saymak romantik, tarihsel dedektiflik istemez, tüketim notu (dış kaynak: Gemini) | kısmen | romantizm karşıtlığı; kaynak çekişmesine sabırsızlık |
 | 3 Ara | Aristoteles | göz kitaplar (mahzen); rahatsız eden uydurma Durant sözü | göz kaçan Aristoteles, Sokrates'in aynası (o kaldı, bu kaçtı; korkaklık mı, ders mi, hüküm açık); rahatsız eden yazı ile eylem çelişkisi (köleliği doğal sayan *Politika* ile köleleri azat eden vasiyet). Seçeneklerden seçti; gerekçeyi sonra Gemini'den getirdi (dış kaynak) | tutmadı | göz karar veren öznede, nesnede değil (eğilim 11); kahramanlık romantizmine de karşı (eğilim 2); söz–eylem makası (eğilim 10); sığ alıntı onu güldürür, rahatsız etmez (eğilim 5 nüansı) |
+| 3 Ara | Seri 2: Odysseia, Kiklop | seri Odysseia; göz adını haykıran Odysseus; rahatsız eden ad bırakma isteği (gurur) | seri ve göz aynı; rahatsız eden "bedeli yanındakiler öder". Seçeneklerden seçti; gerekçeyi Gemini'den getirdi (dış kaynak): eşitlikçi, yol arkadaşlığına değer veren biri için egosuna yanındakileri kurban eden lider en yakıcı çatışma; "canavar aslında biziz" ters köşesi klişe; kurnazlık övgüsü siyah-beyaz | kısmen | rahatsızlığı kişinin içine (ad, gurur) koydum, kullanıcı güç ilişkisine koydu: kararı lider verir, bedeli tayfa öder (eğilim 3). Göz ile rahatsız eden ayrı kişide olabiliyor (Seneca'da da) |
 
 Toplam: 1 tuttu, 2 kısmen, 2 tutmadı. Eşik henüz yok.
 
