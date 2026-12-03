@@ -148,3 +148,28 @@ Her plan için en az bir tam boy kare (1920) incelendi. Düzeltilen her plana ye
   | P045 | 0,99 |
 
 - `iskelet_uret.py --denetle`: 54/54 plan, eksik yok.
+
+## Tur 3: "kalça hizasında uzun yuvarlak nesne" (fallik) taraması (3 Aralık)
+P036–P054'te elde ya da kucakta yatay rulo, sopa veya çubuk taşıyan her figür tarandı.
+
+| Plan | Durum | Yapılan |
+|---|---|---|
+| P053 | **Bulgu:** sağdaki Aristoteles kapalı ruloyu (`rollHold`) yanda, kalça hizasında yatay tutuyordu | Rulo göğüs hizasında, kolun önünde eğik, üst ucu omza doğru (`chestRoll`, el IK ile göğüste). Tam boyda yeniden bakıldı (0,3 ve 0,9) |
+| P052 | Gövde kadrajda yok, ama uzun yatay rulo iki el arasında bel hizası okunabilir | Rulo eğik (−0,2 → −0,28 rad), kâtip tarafı yukarıda; eller uçlarda eğimi izler; 'sayfa'da rulo yukarı çekilir. Yeniden bakıldı (0,3 ve 0,9) |
+| P051 | Platon'un kucağındaki açık rulo dar, yatay bir şeritti (iki silindirli ince çubuk gibi) | Açık yaprak yükseltildi (54 px) ve izleyiciye eğik; sayfa okunuyor. Yeniden bakıldı |
+| P038, P041 | Aristoteles ruloyu göğsünün önünde iki eliyle tutuyor (K3) | Temiz |
+| P037 | Kapalı rulo masada yatıyor (elde değil), açılınca göğüs hizasında | Temiz |
+| P043, P044, P047 | İnce kalem, yazı hizasında | Temiz |
+| P039, P042, P040 | Kucakta tablet (yassı) ve sepet (yuvarlak) | Temiz |
+| P045 | Sopa, mızrak ve değnek yok (Tur 2) | Temiz |
+| P046, P049 | Rulolar masada ya da kuryenin elinde, gövde yok | Temiz |
+
+- **Ölçüm** (mb=4):
+
+  | Plan | sn |
+  |---|---|
+  | P053 | 0,44 |
+  | P052 | 0,21 |
+  | P051 | 0,53 |
+
+- Önerim: `kanal/HASSASIYET.md`'deki Epiktetos K4 maddesine "elde ya da kucakta yatay kapalı rulo" da eklensin.

@@ -83,8 +83,9 @@
       fP.ik.hN = [tip[0] + 14, tip[1] - 30 - 14 * look]; fP.ik.hF = [rc[0] - 52, rc[1] + 4];
       const prev = fP.preArm;
       fP.preArm = (G, J2) => { prev && prev(G, J2); const g = G.g; g.save(); g.setTransform(Wm);
-        G.part(c => c.rect(rc[0] - 60, rc[1] - 16, 120, 30), { fill: '#F2E6CC', cutW: 1.6 / sP / G.LWK });
-        for (const dx of [-66, 66]) G.part(c => c.roundRect(rc[0] + dx - 8, rc[1] - 22, 16, 42, 7), { fill: '#D9C49A', cutW: 1.6 / sP / G.LWK });
+        // Tur 3: açık yaprak geniş ve yüksek (sayfa okunur; kucakta yatay ince silindir fallik okunmasın), izleyiciye eğik
+        G.part(c => { c.moveTo(rc[0] - 60, rc[1] - 34); c.lineTo(rc[0] + 60, rc[1] - 40); c.lineTo(rc[0] + 60, rc[1] + 14); c.lineTo(rc[0] - 60, rc[1] + 18); c.closePath(); }, { fill: '#F2E6CC', cutW: 1.6 / sP / G.LWK });
+        for (const dx of [-66, 66]) G.part(c => c.roundRect(rc[0] + dx - 8, rc[1] - 44, 16, 64, 7), { fill: '#D9C49A', cutW: 1.6 / sP / G.LWK });
         if (G.pass === 'fig') { g.strokeStyle = 'rgba(74,48,32,.7)'; g.lineWidth = 1.4; const n = 3 + Math.floor(wr * 1.6); for (let i = 0; i < Math.min(n, 9); i++) { const yy = rc[1] - 10 + (i % 3) * 8, xx = rc[0] + 48 - Math.floor(i / 3) * 34; g.beginPath(); g.moveTo(xx, yy); g.lineTo(xx - 26, yy); g.stroke(); } // yazı izleri (okunur harf değil)
           g.strokeStyle = '#4A3020'; g.lineWidth = 2.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(tip[0], tip[1]); g.lineTo(tip[0] + 22, tip[1] - 40 - 14 * look); g.stroke(); }
         g.restore(); }; }

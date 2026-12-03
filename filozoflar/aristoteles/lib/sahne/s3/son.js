@@ -54,9 +54,13 @@
     ctx.fillStyle = '#D6B286'; ctx.fillRect(o.x - 1200, o.fl, 2400, 600);
     ctx.strokeStyle = 'rgba(122,58,34,.45)'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(o.x - 1200, o.fl); ctx.lineTo(o.x + 1200, o.fl); ctx.stroke();
     const s = o.s;
-    figure(ctx, { x: o.x, y: o.fl - 45 * s + .5 * s, s, dir: 1, sty: STY_ARI, lk: LK_ARI, seed: 41, idle: .5, hold: { N: rollHold },
+    // Tur 3 (simge: kalça hizasında yatay rulo fallik okunur): rulo göğüs hizasında, kolun önünde eğik, üst ucu yukarı (omuza doğru)
+    const chestRoll = (G, J) => { const w = J.AN.wr, a = -1.15, L = 15, H = 2.8, c = Math.cos(a), sn = Math.sin(a), P = (u, v) => [w[0] + u * c - v * sn, w[1] + u * sn + v * c];
+      G.part(x => { const q = [P(-L * .35, -H / 2), P(L * .65, -H / 2), P(L * .65, H / 2), P(-L * .35, H / 2)]; x.moveTo(...q[0]); for (const k of q.slice(1)) x.lineTo(...k); x.closePath(); }, { fill: SK.papyrus, cutW: .3 });
+      G.paint(x => { const a1 = P(-L * .35, 0), b1 = P(L * .65, 0); x.moveTo(...a1); x.lineTo(...b1); }, SK.papyrusD, .2, false); };
+    figure(ctx, { x: o.x, y: o.fl - 45 * s + .5 * s, s, dir: 1, sty: STY_ARI, lk: LK_ARI, seed: 41, idle: .5, extra: chestRoll,
       p: { shN: .1, elN: .5, shF: -.05, elF: .2, handN: 'fist', mouthFlat: true, head: .02, headBack: o.back, headBackA: .1 },
-      ik: { fN: [o.x + 4 * s, o.fl - 2, 0], fF: [o.x - 5 * s, o.fl - 2, 0] } });
+      ik: { fN: [o.x + 4 * s, o.fl - 2, 0], fF: [o.x - 5 * s, o.fl - 2, 0], hN: [o.x + 7 * s, o.fl - 45 * s - 17 * s] } });
   }
   // P053 · geniş · G04 · İkiye bölünmüş kare: lekythos ve kırmızı figür, ortada boş zemin
   //   G04@hatırlasınlar: iki yarı yavaş birbirine yaklaşır (ortadaki boş zemin daralır, kapanmaz).

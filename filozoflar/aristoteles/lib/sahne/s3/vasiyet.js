@@ -340,13 +340,15 @@
     ctx.strokeStyle = 'rgba(14,9,7,.35)'; ctx.lineWidth = 2.4; for (let k = 0; k < 9; k++) { const x = -60 + k * 240; ctx.beginPath(); ctx.moveTo(x, 850); ctx.quadraticCurveTo(x + 20, 960, x - 6, 1100); ctx.stroke(); }
     // rulo: uzatılır (sol → orta), kâtibin eline geçer, 'sayfa'da kâtibe doğru çekilir, 'yaptı'da kâtibin iki elinde durur
     const give = ramp(t, st.at, tG - .5, E.io2), pull = ramp(t, tS - .2, tS + .9, E.io2), settle = ramp(t, tY, tY + .8, E.io2);
-    const RW = 560, rx = lerp(700, 900, give) + 160 * pull, ry = lerp(560, 540, give) + 14 * settle, ra = -.03 + .03 * pull;
+    // Tur 3 (simge: yatay uzun rulo fallik okunabilir): rulo eğik tutulur, kâtip tarafı yukarıda (uç yukarı); eller rulonun uçlarında eğimi izler
+    const RW = 560, rx = lerp(700, 900, give) + 160 * pull, ry = lerp(560, 540, give) + 14 * settle - 30 * pull, ra = -.2 - .08 * pull;
+    const ex = Math.cos(ra) * (RW / 2 - 30), ey = Math.sin(ra) * (RW / 2 - 30);
     const kGrip = ramp(t, tG - .9, tG - .3, E.io2);
     // kâtibin eli (sağdan, aynalı; kil, yen kahverengi): rulonun sağ ucunu kavrar
-    el(ctx, rx + RW / 2 - 30 + lerp(260, 0, kGrip), ry + 4, .02, 1.3, { sleeve: '#9A5230', open: 1 - kGrip, mirror: true });
+    el(ctx, rx + ex + lerp(260, 0, kGrip), ry + ey + 4, ra, 1.3, { sleeve: '#9A5230', open: 1 - kGrip, mirror: true });
     rulo(ctx, rx, ry, ra, RW, .6 + .4 * pull);
     // Aristoteles'in eli (soldan; yaşlı, himation koyu kahve): rulonun sol ucunu tutar; 'Gitti'de açılır ve sola çekilir
     const rel = ramp(t, tG - .05, tG + .35, E.io2), out = ramp(t, tG + .25, tG + 1.4, E.in2);
-    el(ctx, rx - RW / 2 + 30 - 1000 * out, ry + 4 + 30 * out, -.02 + .06 * out, 1.3, { sleeve: '#5E2C18', open: rel, old: true });
+    el(ctx, rx - ex - 1000 * out, ry - ey + 4 + 30 * out, ra + .06 * out, 1.3, { sleeve: '#5E2C18', open: rel, old: true });
   });
 })();
