@@ -8,6 +8,7 @@ OKU = {"Paul'ün": "Pol'ün", "Paul'e": "Pol'e", "Paul'le": "Pol'le", "Paul'ü":
        "John Campbell": "Con Kembıl", "Campbell": "Kembıl", "Ganima": "Ganima", "Frankenstein": "Frankenştayn",
        "Victor": "Viktor", "Atreides": "Atreydis", "Dune'u": "Dün'ü", "Dune": "Dün"}
 def oku(t):
+    t = t.replace("1969", "bin dokuz yüz altmış dokuz").replace("1980'de", "bin dokuz yüz seksende")
     for k in sorted(OKU, key=len, reverse=True):
         t = re.sub(r'(?<![\wÇĞİÖŞÜçğıöşü])' + re.escape(k) + r'(?![\wÇĞİÖŞÜçğıöşü])', OKU[k], t)
     return t
@@ -58,8 +59,8 @@ s("F05", F, "Ama Paul gözsüz yürüyor, odadakileri tanıyor, bir sonraki adı
 s("F06", F, "Bence kitabın en korkunç anı bu: gözlerini kaybeden adam, hapsini kaybetmiyor.", "Kurye 'ben' 2 (yargı, bedel anı).", "BEDEL; M yorum (işaretli)")
 
 G = "Görünün sonu"
-s("G01", G, "Doğum günü geliyor. Paul dışarıda bekliyor. Ne olacağını biliyor.", "K7, K15. Paul doğum odasında değil (Fable 1).")
-s("G02", G, "Bir asker koşarak geliyor: Doğum, efendim. Paul ondan önce söylüyor: Öldü. Sesini duydum.", "Fable 1 (✔ başkan 'It was the birth, m'Lord, Tandis husked'); Paul 'Is dead… I heard her call' (Fable, beş baskı).", "bedel")
+s("G01", G, "Doğum vakti geliyor. Paul dışarıda bekliyor. Ne olacağını biliyor.", "K7, K15. Paul doğum odasında değil (Fable 1).")
+s("G02", G, "Bir asker geliyor: Doğum, efendim. Paul ondan önce söylüyor: Öldü. Sesini duydum.", "Fable 1 (✔ başkan 'It was the birth, m'Lord, Tandis husked'); Paul 'Is dead… I heard her call' (Fable, beş baskı).", "bedel")
 s("G03", G, "İçeri giriyor. İki bebek var. Kitap onun aklından şunu geçiriyor: Görü yalnızca bir kız göstermişti.", "K7 B75 s. 240–241 'Two babies! The vision had contained but one' / 'only a daughter' (✔ başkan). M3'ün cevabı.")
 s("G04", G, "Paul'ün göremediği tek şey, kendi oğluydu.", "Başlığın karşılığı (Leto). Fable 10 yan notu: 'tek şey' başlık için kalır.", "başlık")
 s("G05", G, "Görü onu en gerekli yerde yarı yolda bırakmıştı.", "'ilk kez' çıktı (Fable 10).")

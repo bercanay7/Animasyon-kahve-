@@ -1,0 +1,13 @@
+{"flow_id": "Q4ho3ZAtEiKWW6Zd6eC4", "model": "eleven_v4", "voice_id": "DpEiQMnL9WxMsymCsjPY",
+ "cekimler": {
+  "s00": {"node": "6aUuIfmJF80DMXjzaj3f", "session": ["tscj4tXNFuGdbas9UndG", "NWvppM6uYl2JrJcShSZf"], "kredi": 784},
+  "s01": {"node": "1HkWRHGkOleIi3OlfY4B", "session": ["46gFM8kk2Z8YDtcoT45B", "pDlyeWRS0t7dzImcMcEw"], "kredi": 1040},
+  "s02": {"node": "H0uPqdB3DOfSuAdyrSyz", "session": ["leGreQ6ZXG97evdZZhU1", "KCfVEf7n3pvOGaG4HjQs"], "kredi": 1392},
+  "s03": {"node": "9jTSfOaFNm6Kp02g5sSM", "session": ["0o2NfAPVxwcSiPSLERAR", "umPSeivxGGYo3BzUaSU8"], "kredi": 1002},
+  "s04": {"node": "3y2WCMM0vGOIXIlzORRc", "session": ["YkEImRN1jXk0kAjafJWs", "5nQo8iOK4DhC9dmeLw7W"], "kredi": 746},
+  "s05": {"node": "tTBkQRn0UrH53aiMdBh8", "session": ["ULjHtDCC8vpn6XcAwHBm", "ElzEjXRicDoXH3rJKnbc"], "kredi": 1354},
+  "s06": {"node": "pizBp3sHcuEfK7dPPeKV", "session": ["6g80j6tFa2plql41J2eP", "tzXzodvzTPRlBx9hTshi"], "kredi": 1112},
+  "s07": {"node": "YqZQFuvyomUIGMdbvPX6", "session": ["Jm4uuN6sIRW7aRA2EqSV", "E5Er4k13xupWkNFvFZQq"], "kredi": 546},
+  "s08": {"node": "SCbIxNT72GMj2RoiWWkL", "session": ["J0LbvT3NeflzYHaIphv5", "hMLW07QPbdkP8ZIUhUny"], "kredi": 998},
+  "s09": {"node": "rdmVh8qylZVSXPYw0nMm", "session": ["wO91gimenlUnWS8a9TUt", "UxSXpHTpGx7pW6Sjw02r"], "kredi": 802}},
+ "toplam_kredi": 9776}

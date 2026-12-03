@@ -22,7 +22,7 @@
   {
    "id": "A03",
    "bolum": "Kanca",
-   "tts": "[calmly] Frenk Hörbırt'ın 1969 romanı Dün Mesihi; kitabın sonu bu videoda anlatılıyor.",
+   "tts": "[calmly] Frenk Hörbırt'ın bin dokuz yüz altmış dokuz romanı Dün Mesihi; kitabın sonu bu videoda anlatılıyor.",
    "alt": "Frank Herbert'in 1969 romanı Dune Mesihi; kitabın sonu bu videoda anlatılıyor.",
    "kaynak": "K11. Kimlik + sürpriz uyarısı tek cümle, 'ben'siz; soru öncesine alındı ki soru doğrudan hikâyeye bağlansın (Fable 11). Film bilgisi ekrandaki küçük notta ve açıklamada."
   },
@@ -216,15 +216,15 @@
   {
    "id": "G01",
    "bolum": "Görünün sonu",
-   "tts": "[calmly] Doğum günü geliyor. Pol dışarıda bekliyor. Ne olacağını biliyor.",
-   "alt": "Doğum günü geliyor. Paul dışarıda bekliyor. Ne olacağını biliyor.",
+   "tts": "[calmly] Doğum vakti geliyor. Pol dışarıda bekliyor. Ne olacağını biliyor.",
+   "alt": "Doğum vakti geliyor. Paul dışarıda bekliyor. Ne olacağını biliyor.",
    "kaynak": "K7, K15. Paul doğum odasında değil (Fable 1)."
   },
   {
    "id": "G02",
    "bolum": "Görünün sonu",
-   "tts": "[calmly] Bir asker koşarak geliyor: Doğum, efendim. Pol ondan önce söylüyor: Öldü. Sesini duydum.",
-   "alt": "Bir asker koşarak geliyor: Doğum, efendim. Paul ondan önce söylüyor: Öldü. Sesini duydum.",
+   "tts": "[calmly] Bir asker geliyor: Doğum, efendim. Pol ondan önce söylüyor: Öldü. Sesini duydum.",
+   "alt": "Bir asker geliyor: Doğum, efendim. Paul ondan önce söylüyor: Öldü. Sesini duydum.",
    "kaynak": "Fable 1 (✔ başkan 'It was the birth, m'Lord, Tandis husked'); Paul 'Is dead… I heard her call' (Fable, beş baskı).",
    "isaret": "bedel"
   },
@@ -298,7 +298,7 @@
   {
    "id": "I03",
    "bolum": "İki okur",
-   "tts": "[calmly] Hörbırt ise yıllar sonra, 1980'de, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
+   "tts": "[calmly] Hörbırt ise yıllar sonra, bin dokuz yüz seksende, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
    "alt": "Herbert ise yıllar sonra, 1980'de, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
    "kaynak": "H2 'Dune Messiah performs a classic inversion of the theme' + H1 (Omni, Temmuz 1980, s. 72 ve 74; iki cümle birleşik aktarım). Fable 4–5: 'on bir yıl' ve kaynaksız düşünce çıktı. I05 çıktı (Fable 14)."
   },
