@@ -173,3 +173,22 @@ P036–P054'te elde ya da kucakta yatay rulo, sopa veya çubuk taşıyan her fig
   | P051 | 0,53 |
 
 - Önerim: `kanal/HASSASIYET.md`'deki Epiktetos K4 maddesine "elde ya da kucakta yatay kapalı rulo" da eklensin.
+
+## Tur 4: Fable okuması ve yeni zaman çizelgesi (3 Aralık)
+- **Zaman çizelgesi:** E02 çıktı, P037 filmde yok. `derleyici.js` olduğu gibi duruyor, film yüklemiyor. Planlar kelimeye bağlı olduğu için kendiliğinden kaydı.
+  - Her planın yeni aralığı ölçüldü: P036 230,6–234,4 … P054 351,2–374,8.
+  - `WD_EKSIK` boş, sayfa hatası yok, `iskelet_uret --denetle` temiz, `alt_bant` temiz.
+  - Bitiş: 'ekranda' 355,9'da; DUR − 20 = 354,8. Son 20 sn'nin içinde.
+- **Düzeltmeler** (hepsine tam boyda bakıldı):
+
+| # | Plan | Yapılan |
+|---|---|---|
+| 1 (durdurucu) | P045 | Kalkandaki kiremit renkli hilal arması kaldırıldı; iç yüz düz koyu. Sorguçlar kırmızı değil, koyu (`STY_SIIR.red = #3A2418`). "Ay" okunmuyor |
+| 2 | P047 | 'ödül' + 0,5 sn'den 'anlatacağız'a dek sütundan kopulur: kapıya yakın kare (`S3.kapiKare`), eşikteki azatlı genç (P041'in genci) geri bakar ve dışarı iki adım atar. 'anlatacağız'da yine sütun ve kalem. ΑΘΛΟΝ'un parlaması ilk 0,5 sn'de görünür |
+| 2 | P049 | 'ödülün' + 0,45'ten + 2,0 sn'ye dek oda karesi: kâtip yazar, kapı kapalı. Sonra iki rulo; 'sayfa' olayı yerinde |
+| 3 | P041 (Y) | Kapı `door()`'un kopyası `kapi()` oldu. Genç 'azat'ta eşikte geri bakar, sonra sokağın derinine iki adım atar: her adımda küçülür ve yükselir, yani uzaklaşır. Ardından kanat kapanmaya başlar (azat + 1,45). P042 yarı kapalı kanatla açılır, 'değil'de tam kapanır |
+| 4 | P040 | Ambrakis'in adımı belirgin: avlunun derininden iki tam adım ('hemen' − 0,15 → + 1,25; ayaklar kalkar), gövde öne eğilir |
+| 5 | P053 | Sol yarıda Sokrates'in yanında, alçak kaide üstünde Platon'un açık rulosu ve kamış kalemi (Sokrates'in elinde değil). Sağ yarıda Aristoteles'in elinde vasiyet rulosu, göğüs hizasında, eğik, kırmızı mühürlü |
+
+- **Yan hata (yakalandı, düzeltildi):** Yeni `kapi()`'de `closeT = Infinity` iken kanat genişliği NaN oluyordu. Bu yüzden P038, P039 ve P049'un oda karesinde kapı açık görünüyordu. `isFinite` denetimi eklendi; P038 ve P049 karelerine yeniden bakıldı, kapı kapalı.
+- **Kare süresi** (mb=4): en ağır P045 0,85 sn, P038 0,83 sn; hepsi ≤ 1,2.

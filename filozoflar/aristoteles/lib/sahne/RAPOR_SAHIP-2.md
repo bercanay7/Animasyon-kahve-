@@ -218,3 +218,14 @@ Kalça hizasında öne uzanan çubuk kalmadı. Dik rulo yumruğun altında, çen
 **Yeniden bakıldı (tam boy):** P019 0,4 · P023 0,9 · P024 0,6 · P025 0,9 · P033 0,3 · P035 0,2 / 0,6 / 0,95.
 
 **Ölçüm (mb=4):** P019 0,58–0,72 · P023 0,49–0,64 · P024 0,48–0,61 · P025 0,77 · P033 0,25 · P035 0,23–0,37 sn.
+
+## Tur 5 (koordinatör: P023/P024 Erdem'in saçı başörtüsü okunuyordu)
+Erdem'in saçı yeniden çizildi:
+- **Renk:** koyu kestane (`#4A2818`), tenden belirgin ayrı. Motorun saç kütlesi de, topuzu dahil, aynı kestaneye boyanıyor.
+- **Alın ve kulak:** alındaki saç çizgisi görünüyor, alın açık; tepede ortadan ayrık çizgisi var. Kulak açık (kil, ince kontur).
+- **Akış:** saç yüzü çerçevelemiyor. Tepeden arkaya ve sırta akıyor, kenarı dalgalı, açık tel çizgileri var; omuzun önüne düşmüyor.
+- **Kenar:** saçın kendi dış kenar çizgisi yok. Yalnız bütün figürü saran altın-okra siluet konturu kalıyor; o da bütün bedende aynı.
+
+**Yeniden bakıldı (tam boy):** P023 0,9, P024 0,6. Örtü ya da başörtüsü okunmuyor.
+
+**Ölçüm (mb=4):** P023 0,68 sn, P024 0,53 sn.
