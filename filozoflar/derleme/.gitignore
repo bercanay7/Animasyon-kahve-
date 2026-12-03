@@ -1,0 +1,7 @@
+# ara parçalar ve render çıktıları depoya girmez
+.parts*/
+is/
+teslim/
+*.wav
+*.mp4
+*rakip_akis*

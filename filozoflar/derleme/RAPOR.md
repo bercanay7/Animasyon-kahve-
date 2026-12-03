@@ -1,0 +1,102 @@
+# Derleme: "Filozofların bedeli" beş bölüm tek video (RAPOR)
+
+Video sohbeti: `session_01DiDBPD6wmLgr4ner5CHKhA`, dal `filozof-derleme`, yazdığı tek yer `filozoflar/derleme/`.
+Plan: `filozoflar/DERLEME.md` (kurgu kuralları 1–10). Yayın 4 Ocak 2027 pazartesi 18:00, teslim en geç 2 Ocak. Kredi harcanmaz.
+
+---
+
+## K1 Paketleme ve kurgu planı (3 Aralık)
+
+### Talep kontrolü (`araclar/talep/talep.py`, 3 Aralık)
+| Sorgu | İlk 10 medyan | Son 12 ay (sayı / medyan) | Not |
+|---|---|---|---|
+| filozofların hayatı | 364 B | 3 / 186 B | 4'ü Entelgraf (uzun belgesel). **Niyet tam bizim biçimimiz:** derli toplu, uzun anlatım |
+| filozofların hayat hikayeleri | 364 B | 3 / 186 B | aynı raf; öneriler "filozofların ilginç hikayeleri", "filozof hikayeleri" |
+| sokrates platon aristoteles | 292 B | 3 / 3,6 B | yeni videolar düşük: eski raf doygun |
+| sokrates hikayesi (kontrol) | 292 B | 4 / 187 B | 1. bölümün kapısı |
+| felsefe tarihi | 229 B | 1 / 186 B | niyet ders/sesli kitap ("felsefe tarihi 1", "ilahiyat"): yarı uyumlu |
+| antik yunan filozofları | 132 B | 1 / 16 B | niyet ders özeti; iki bölümümüz Roma'da |
+| stoacılık / stoacı filozoflar | 18 B | 13–15 / 23–54 B | **kirli:** ilk 10'un 10'u "Stoacı Filozof" kanalı, içerik "50 yaşından sonra bu 10 şeyi bırak" türü öğüt. Niyet bize uymuyor; yalnız etiket ve damga adı |
+| stoacılık nedir | 82 B | 3 / 101 B | Epiktetos damgası için ikincil ifade |
+| filozofların bedeli (seri adı) | 48 B | 1 / 72 B | öneri yok; ad kapı değil |
+| felsefe belgeseli | 160 B | 3 / 6,6 B | yeni olana yer yok |
+| sisifos (kanal kontrol satırı) | 71 B | 3 / 71 B | |
+İngilizce yankı ("stoic philosophers"): ilk 10 medyan 275 B; Türkçede bu raf öğüt kanallarına kaymış.
+
+**Okuma:** ana kelime **"filozofların hayatı"** (açıklamanın ilk cümlesi, dosya adı `filozoflarin-hayati.mp4`). Başlıkta tanıdık kapı "Filozoflar" önde. "Stoacılık" başlığa girmez (arama niyeti öğüt; CLAUDE.md 1c, Narkissos/Elizabeth dersi), etiket ve Epiktetos–Seneca–Marcus damgalarında kalır.
+
+### Başlık adayları (≤ 45 karakter; art arda kalıp: Lale 31 Aralık "X: … alır mısın?", Stanford "X: … olur muydun?" → "X: sana soru" kalıbı kullanılmaz)
+| # | Aday | Kar. | Elenme / not |
+|---|---|---|---|
+| 1 | **Filozoflar Fikirleri İçin Ne Ödedi?** | 35 | **seçilen.** Kapı önde, tek nefes, cevabı yarı tahmin ettiriyor (bir bedel) ama ele vermiyor (ne?), bağlamsız anlaşılıyor; serinin sorusunun üçüncü kişiden hâli |
+| 2 | Düşüncen Sana Neye Mal Olur? Beş Filozof | 39 | serinin sorusu, ama kapı sonda ve "X? Y" Lale/Stanford'a yakın |
+| 3 | Beş Filozof, Beş Bedel | 22 | liste; soru sormuyor |
+| 4 | Filozofların Hayatı: Düşünmenin Bedeli | 38 | ana kelime tam, ama "X: …" kalıbı ve soru yok |
+| 5 | Sokrates Kaldı, Aristoteles Kaçtı: 5 Filozof | 44 | Aristoteles başlığının tekrarı (25 Aralık) |
+| 6 | Bir Fikir İçin Ne Kadar Ödersin? | 32 | kapı yok |
+| 7 | Antik Filozoflar Düşünceleri İçin Ne Ödedi? | 43 | 1'in uzunu; "antik" kapıyı arkaya itiyor |
+| 8 | Filozofların Hayatı: Zehir, Sürgün, Kölelik | 43 | Marcus'un bedeli listede yok; "kölelik" Aristoteles'te yanlış vaat |
+| 9 | Fikri Yüzünden Ölen, Kaçan, Susan Filozoflar | 44 | üç fiil, tek nefes değil |
+| 10 | Filozoflar Neden Kaçmadı? | 25 | Aristoteles kaçtı: yanlış |
+| 11 | Sokrates'ten Aristoteles'e Filozofların Bedeli | 47 | uzun, seri adı kapı değil |
+| 12 | Filozoflar Düşündükleri İçin Neyi Kaybetti? | 43 | 1'in ağır hâli |
+
+### İki kapak taslağı (iki ayrı vaat; kapak sistemi aynen: yazı sol üst, figür sağ, Bebas fildişi, tek vurgu)
+Başlık "Filozoflar… Ne Ödedi?" diye sorar; kapak merak açar, başlığın sözcüklerini tekrar etmez.
+- **A, seçim zıtlığı: "BİRİ KALDI. BİRİ KAÇTI."** Vurgu "KALDI." kâsenin turuncusu (#E07E40, Sokrates kapağıyla aynı nesne rengi). Figür: Sokrates ¾, elinde mat pişmiş toprak kâse; filmin ilk karelerinden (A01, 0:00–0:05), Sokrates kapağının P070 karesinden **farklı** bir kare (akışta iki kapak aynı görünmesin). Vaat 0:00–0:06'da: "Kaçabilirdi. Kaçmadı." "Biri kaçtı"nın cevabı 36:52'de Aristoteles; merak videonun boyunca açık kalır (serinin labirent yapısı: ilk bölüm kalır, son bölüm kaçar).
+- **B, bedel kataloğu: "İLKİ ZEHİRDİ"** Vurgu "ZEHİRDİ" aynı turuncu. Figür yok, yalnız kanıt nesnesi: kâse yakın planı, uzatılan el (menüde "kanıt nesnesi"). "İlki" bir dizi vaat eder (başlığın "ne ödedi?" sorusuna ilk cevap, öbür dördü merak). Vaat 0:00–0:05: "eline zehir dolu bir kâse veriliyor".
+- İkisi de ilk beş saniyede karşılanıyor (aynı kanca). İkisi ayrı vaat: A bir seçim çatışması, B bir bedel listesi. Test ayrıca insanlı kapak / insansız nesne kapağını sınar (Marcus MA2 ile aynı soru, ikinci veri).
+- Kapaklar K3'te gerçek film karesinden kurulur; test seti (küçültmeler, odak, rakip akış "filozofların hayatı"), simge ve kelime taraması K3'te. Kelime taraması şimdiden: "ZEHİRDİ" + kâse = içme vaadi değil, kaynaktaki olay; özendirme yok (Sokrates'te anlatı ayrıntısız). Rakip akış beklentisi: "filozofların hayatı" rafı mermer büst ve yağlıboya tablo.
+
+### Açılış (DERLEME kural 4)
+- **Seçilen (varsayılan): Sokrates'in kancasıyla doğrudan açılış.** 0:00.57 "Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı." İki kapağın vaadi ilk 6 sn'de karşılanıyor, hikâye köprüsüz başlıyor (CLAUDE.md: kancadan hikâyeye köprü sıfır cümle).
+- **Önerilen ek (merkezin kararı): kancadan sonra tek bir seri levhası.** Sokrates'in kancası 0:39'da bitiyor, hikâye 0:41,5'te başlıyor; arada 2,3 sn boşluk var. Buraya 3 sn'lik "FİLOZOFLARIN BEDELİ · beş bölüm · 1 Sokrates" levhası. Gerekçe: 43 dakikalık derlemede izleyici yapıyı ilk dakikada öğrenir; TV izleyicisi (hedef kitle) için bölüm sayısı bir sözdür. Bedeli hikâyenin 3 sn gecikmesi. Müziğin o anda doğal bir kesiği yoksa (K2'de kulakla ve dalga biçimiyle bakılır) levha konmaz, ilk levha 2. bölümden önce olur.
+- **Reddedilen: beş bedel anından sessiz ya da sesli dizi (~10–15 sn).** Sesli dizi mevcut seslendirmeden kurulabilirdi (Epiktetos "Kıracaksın", Seneca "gönderen, o öğrenci", Marcus "Sakın Sezarlaşma", Aristoteles "ikinci kez suç işletmeyeceğim") ve kredisizdir; ama hikâyenin başlangıcını ~0:55'e iter (tavsiye ~0:45), bağlamsız dört parça ilk 15 sn'de soyut okunur ve Sokrates'in kancası zaten iki kapağı karşılıyor. Merkez isterse K2'de denenir.
+
+### "Ekranda" kesim noktaları (DERLEME kural 2; zamanlar bölümün `timeline.js`'inden)
+Kural: "ekranda" cümlesi ve bitiş ekranı kuyruğu gerçek duraklamada kesilir; son soru kalır. Soru bittikten sonra ~2 sn müzik nefesi bırakılır, levhanın ilk saniyesinde söner.
+| Bölüm | Kalan son cümle | Çıkan | Kesim (sn, bölüm içi) | Bölümün derlemedeki süresi |
+|---|---|---|---|---|
+| 1 Sokrates | F19 "Senden geriye ne kalacak, ve onu kim taşıyacak?" (729,4–732,6) | **F18** "Epiktetos'un hikâyesi bir sonraki bölümde, ekranda." (725,1–728,6) **ortadan** çıkar: F17 (Epiktetos'un el kitabı, köprü olarak kalır) → F19. Ek: 724,4–729,0 arası kesilir, ses 0,3 sn çapraz geçiş | 0–724,4 + 729,0–734,6 | ≈ 730 sn |
+| 2 Epiktetos | H07 "…öfkeni nereye koyarsın?" (519,0–522,9) | H08 "Nero'nun öğretmeni Seneca'nın hikâyesi ekranda. Ölüm emrini ona öğrencisi gönderdi." | 0–524,9 | ≈ 525 sn |
+| 3 Seneca | H07 "Peki sen? … hangi gün ortağı olursun?" (484,3–488,7) | H08 (Marcus köprüsü + "Seri, ekranda.") | 0–490,7 | ≈ 491 sn |
+| 4 Marcus | G11 "Kimse okumasın diye yazdığın satırları…" (441,8–447,2) | G12 (Aristoteles köprüsü + "Seri, ekranda.") | 0–449,2 | ≈ 449 sn |
+| 5 Aristoteles | G04 "Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?" (345,0–349,3) | G05 "Seri burada başa dönüyor… Sokrates, ekranda." **yalnız sesi** | 0–374,8 (tam) | ≈ 375 sn |
+- **Aristoteles'in kuyruğu derlemenin bitiş ekranı olur.** Son karede solda taburede Sokrates, ortası ve sağı boş (zaten bitiş ekranı için kurulmuş). G05'in sesi anlatım izinde susturulur, müzik kalır; ezme (ducking) anlatım izinden geldiği için müzik o boşlukta kısılmaz (K2'de score.py'nin ezmesi denetlenir; anlatıma bağlıysa susturulmuş anlatım izi müziği de açar). Böylece G04'ten sonra 25,5 sn sessiz son kare + müzik: bitiş ekranı son 20 sn (≈ 42:47–43:07) içinde anlatım yok.
+- Epiktetos, Seneca ve Marcus'un köprü cümleleri bir sonraki bölümün adını veriyordu; derlemede o işi levha yapıyor. Sokrates'in F17'si "ekranda" demeden Epiktetos'u getirdiği için kalıyor.
+- Kesimden sonra görüntü: kesik anlarındaki planlar K2'de karede denetlenir (Sokrates F18 sırasında bitiş ekranı planı P100 başlıyor olabilir: iki boş dikdörtgen F19'da görünüyorsa kesim F19'dan sonra 2 sn yerine soru biter bitmez yapılır).
+
+### Levhalar (DERLEME kural 3; ≤ 8 sn, toplam süre 43 dk'nın %1'i)
+Krem zemin (serinin açık zemini, `#F3EAD7` yakını), lacivert `#101B33` Bebas Neue; ilk saniyede yavaş yaklaşma (%100 → %103) ve yazının yükselişi, hareketsiz kare yok. Önceki bölümün müziği levhanın ilk saniyesinde söner, son yarım saniyede sessizlik; yeni bölüm kendi kancasıyla açılır. Alt bant (y > 880) boş. Yeni çizim yok, yalnız yazı.
+| Levha | Süre | Üst satır (küçük) | Ad (büyük) | Soru (yayın başlığından) |
+|---|---|---|---|---|
+| (1, öneri) | 3 sn | FİLOZOFLARIN BEDELİ · BEŞ BÖLÜM | 1 · SOKRATES | (yok: kanca soruyu sordu) |
+| 2 | 3,5 sn | 2 / 5 | EPİKTETOS | Bacağını efendisi mi kırdı? |
+| 3 | 3,5 sn | 3 / 5 | SENECA | Neron'u neden bırakamadı? |
+| 4 | 3,5 sn | 4 / 5 | MARCUS AURELIUS | Kimseye açmadığı defterde ne vardı? |
+| 5 | 3,5 sn | 5 / 5 | ARİSTOTELES | Sokrates kalmıştı. O neden kaçtı? |
+(Sokrates başlığından türeyen soru "Geriye ne kaldı?" levhaya değil damgaya gider; Marcus'un başlığı soru değildi, soru ondan türedi.)
+
+### Bölüm damgaları (tahmini; K3'te ölçülen kesimlerle kesinleşir)
+Ana beş damga ikincil arama ifadeleriyle; bölümlerin kendi iç damgaları kaydırılıp altlarına eklenir (YouTube her damgada ≥ 10 sn ister, sorun yok).
+```
+0:00 Sokrates neden kaçmadı? (Sokrates hikayesi)
+12:17 Epiktetos'un bacağı: köleden filozofa
+21:06 Seneca ve Neron: zorbanın hocası
+29:20 Marcus Aurelius'un defteri: Kendime Düşünceler
+36:52 Aristoteles neden Atina'dan kaçtı?
+```
+Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + isteğe bağlı açılış levhası 3 sn).
+
+### Kurgu düzeni ve teknik plan (K2'de sınanır)
+- Her bölüm kendi klasörünün bir kopyasından render edilir (kopya `filozoflar/derleme/is/<bölüm>/`, `.gitignore`'da): bölüm klasörlerine hiçbir dosya yazılmaz (`build_vo.py`, `score.py`, `mix_ffmpeg.py` ve `render.js` kendi klasörlerine yazıyor).
+- Ses her bölümde yeniden kurulur: `build_vo.py` → `score.py` (müzik + efekt) → `mix_ffmpeg.py` (−14 LUFS). Görüntü `NOAUDIO=1` ve `ARALIK=0-<kesim>` ile, yalnız gereken saniyeler.
+- Sokrates'e kendi teslimindeki gölge eğrisi uygulanır (`curves=all='0/0 0.06/0.085 0.2/0.27 0.45/0.53 0.75/0.8 1/1'`, Fable son okuma doğrulaması). Diğer bölümlerin teslimleri renk işlemsizdi.
+- Birleşim: bölüm parçaları + levhalar tek akışta yeniden kodlanır (CRF 18, BT.709, AAC 256k, `tur`); ses tek iz olarak birleştirilip iki geçişli loudnorm (−14 LUFS) ve gerçek tepe sınırlayıcı (−1 dBTP). Teslim dosyasında yeniden ölçülür (Aristoteles ve Seneca dersi: AAC tepeyi yükseltiyor).
+- Altyazı: beş SRT, kesimlere göre kaydırılıp birleştirilir; Sokrates F18 ve diğerlerinin "ekranda" satırları çıkar; her damgadan sonraki ilk satır denetlenir.
+- Bitiş ekranı (DERLEME kural 5): büyük öğe ikinci serinin ilk bölümü (7 Ocak; derleme 4 Ocak'ta çıktığı için ilk üç gün yayında değil → o günlerde kanalın en güçlü videosu Sisifos), ikinci öğe "Filozofların bedeli" listesi. Anlatımda "ekranda" yok, kelime sınırı sorunu doğmaz.
+
+### Merkeze sorular
+1. Açılışta kancadan sonraki seri levhası (3 sn) konsun mu? Varsayılanım: K2'de müzik uygunsa evet.
+2. Bitiş ekranının büyük öğesi 4–7 Ocak arası Sisifos mu, Aristoteles mi (seriyi bitiren bölüm, aynı izleyici)? Varsayılanım Sisifos (DERLEME kural 5: "kanalın en güçlü videosu").
+3. Bölüm `yayin.md`'lerinde planlama tarihleri tutarsız: Sokrates "Planla → 26.12.2026", Epiktetos "13.12", Seneca "18.12", Marcus "19.12" yazıyor; üst bölümlerde doğru tarihler (13, 16, 19, 22 Aralık) var. Merkezin düzeltmesi için not; derlemeyi etkilemiyor.
