@@ -20,3 +20,6 @@ Kısa tutuldu: K4'te yazılan dört ders ve ölçümde neye bakılacağı. Ayrı
 - MA3: "Okunmayan mektuplar" (3:40–5:00) eğrinin en düz bölgesi mi? 4:20–4:40'ta düşüş varsa ret yanlıştı: kaynak tartışması bedelden sonra tek cümleye iner.
 - Ortak düşüş adayları 1:02–1:19 (P014 düzeltildi) ve 6:23–6:35 ("Peki ya defter?", Commodus'tan sonra hikâye bitmiş gibi): eğride görünüyor mu?
 - Arama: "Marcus Aurelius kimdir" ve "Kendime Düşünceler" 7 günde aramadan kaç görüntüleme?
+
+## K4'ten sonra: açılış yaması (4 Aralık)
+Gılgamış'ın 48. saati kimlikten önce gelen kapalı alıntının kaybettirdiğini gösterince Marcus'un 0:05'teki "O boyaya boyanma"sı yayından önce "İmparator moruna boyanma" ile değiştirildi (278 kredi, kullanıcı onayı). Bölümler tek klip olduğu için Mary Stuart'ın cümle yaması aracı uymadı; yerleştirme elle yapıldı: düzey ve 24 bant tını komşu cümlelerle ölçüldü (özgün çekimin kendi cümleleri arasındaki farktan küçük), A03 öncesi nefes için bölüm kuyruğundan pay alındı, sonraki bölümler kaymadı. Görüntüde yalnız 0–48 sn yeniden render edildi ve eski teslimin 48 sn anahtar karesine eklendi (3,5 dk; tam render 34 dk). Ders: render parça önbelleği (`.parts/`) yayın gününe kadar silinmemeli; teslim kopyası anahtar karesinden birleştirmeye elverişli olduğu için kısa yamalar tam render istemiyor. Sınanacak: MA1 (0:30 ≥ %62) artık bu açılışı ölçüyor.

@@ -1,9 +1,9 @@
 == 1. music.wav düzey eğrisi (saniye saniye RMS)
 tam bant: medyan -17.8 dBFS | -60 dB üstü saniye 474/474 | -40 dB üstü 470
-300 Hz üstü: medyan -26.2 dBFS | -60 dB üstü saniye 473/474
+300 Hz üstü: medyan -26.3 dBFS | -60 dB üstü saniye 473/474
 bölüm bölüm (music.wav, saniye RMS; tam bant medyan | 300 Hz üstü medyan | -60 dB üstü saniye):
   A Kanca     0:00–0:35   -16.8 |  -24.5 |  35/35
-  B Çocuk     0:35–1:19   -17.2 |  -26.1 |  44/44
+  B Çocuk     0:35–1:19   -17.2 |  -26.2 |  44/44
   C Ordugâh   1:19–2:55   -17.2 |  -26.1 |  96/96
   D İhanet    2:55–3:40   -17.5 |  -26.1 |  45/45
   E Bedel     3:40–5:12   -18.3 |  -27.1 |  92/92
@@ -14,17 +14,17 @@ bölüm bölüm (music.wav, saniye RMS; tam bant medyan | 300 Hz üstü medyan |
   son soru G11 7:21–7:28: medyan -40.5 dBFS (temiz: müzik -12 dB kısılı)
   F08 sonrası sessizlik (5:56, 50 ms dilimler, -60 dB altı): 9 dilim = 0.45 sn
   en sessiz 10 sn aralıklar: 3:44–3:54 -23.1 dB, 3:54–4:04 -20.4 dB, 6:31–6:41 -20.6 dB, 7:01–7:11 -21.1 dB, 7:20–7:30 -24.7 dB
-efekt.wav: -60 dB üstü saniye 252/474 (seyrek olmalı)
+efekt.wav: -60 dB üstü saniye 254/474 (seyrek olmalı)
 
 == 2. telefon bandı (300 Hz-8 kHz), tonlu müzik miksteki kazancıyla
-kazançlar anlatım/müzik/efekt: [2.3137 0.1826 0.2719] | artık/miks dB: -17.9
+kazançlar anlatım/müzik/efekt: [2.3142 0.1828 0.2736] | artık/miks dB: -17.9
 tüm müzik (doku dahil): medyan -41.0 dBFS
 TONLU müzik: medyan -41.0 | konuşmada -41.1 | konuşma dışı -40.3
 konuşmada tonlu müzik − anlatım: medyan -19.7 dB, en kötü %10: -25.9
-kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -17.8 dBFS | aralarda (konuşmasız saniyeler) -17.8 dBFS | fark -0.0 dB
-kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -26.3 dBFS | aralarda -25.6 dBFS | fark 0.8 dB  (konuşmasız saniye: 39)
+kısma denetimi (music.wav tam bant, saniye RMS): konuşmada medyan -17.8 dBFS | aralarda (konuşmasız saniyeler) -17.6 dBFS | fark 0.1 dB
+kısma denetimi (music.wav 300 Hz üstü): konuşmada medyan -26.4 dBFS | aralarda -25.6 dBFS | fark 0.8 dB  (konuşmasız saniye: 40)
 konuşmada müzik (miksteki kazancıyla, tam bant) − anlatım: medyan -15.1 dB
-tonlu müziğin telefonda duyulduğu saniye: 400/474 (%84)
+tonlu müziğin telefonda duyulduğu saniye: 399/474 (%84)
 
 == 3. telefonda tonlu müziğin duyulmadığı ≥5 sn aralıklar
 2 aralık, toplam 21 sn

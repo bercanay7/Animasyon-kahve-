@@ -20,11 +20,11 @@
 |---|---|---|---|---|---|---|---|
 | P001 | 0:00.3 | SAHİP-1 | CADIR | orta | İlk kare (kapı C1): çadırda Marcus küçük masada papirüse yazıyor; kandil tek sıcak odak; kapı aralığında ırmak | A01@Kandil: kandil parlar; A01@yazıyor: kalem iner, satır başlar | Kollar bükük; kandil başın önünde (hale değil) |
 | P002 | 0:05.5 | SAHİP-1 | DEFTER | yakın | Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır | A02@Sakın: ikinci satır başlar; A02@Sezarlaşma: kalem durur (0,45 sn); A02@İmparator: üçüncü satır |  |
-| P003 | 0:10.5 | SAHİP-1 | CADIR | geniş | Çadır, geri çekilmiş (kapı C2): Marcus başını kaldırır; kapı kanatları rüzgârla şişer | A03@Marcus: baş kalkar; A03@ihanet: kapı kanatları şişer, alev eğilir |  |
-| P004 | 0:16.0 | SAHİP-1 | MANGAL | ayrıntı | Mangal (kapı E): mühürlü demet korların üstünde | A03@okumadan: duman yükselir; A03@yok: alev tutuşur | Kitap yakma okunmasın; el yok |
-| P005 | 0:19.0 | SAHİP-1 | MANGAL | yakın | Alev demeti sarar; mühürler (kırmızı balmumu yok: koyu kordon düğümleri) kararır | A04@Adlarını: kordon düğümü alevde kararır, açılmaz; A04@istemeyecek: kamera alevden yukarı kalkar, duman | Mühür kan damlası gibi okunmasın: kırmızı yok |
-| P006 | 0:21.5 | SAHİP-1 | DEFTER | ayrıntı | Defterin kenarı, kandil; papirüs yavaşça sarılır | A05@defterine: kalem bırakılır; A05@okuyan: papirüs sarılır, kandil kısılır |  |
-| P007 | 0:28.2 | SAHİP-1 | YOLCULUK | orta | Bugün: masada açık bir kitap (sayfa başında ΤΑ ΕΙΣ ΕΑΥΤΟΝ), bir okurun eli sayfayı çevirir (koyu siluet, yüz kadraj dışı) | A06@Kendime: sayfa çevrilir; A06@nasıl: kamera sayfadan kalkar, sayfadaki Yunanca satırlar papirüs çizgisine döner | Telifli kapak ve çeviri metni yok |
+| P003 | 0:10.6 | SAHİP-1 | CADIR | geniş | Çadır, geri çekilmiş (kapı C2): Marcus başını kaldırır; kapı kanatları rüzgârla şişer | A03@Marcus: baş kalkar; A03@ihanet: kapı kanatları şişer, alev eğilir |  |
+| P004 | 0:16.1 | SAHİP-1 | MANGAL | ayrıntı | Mangal (kapı E): mühürlü demet korların üstünde | A03@okumadan: duman yükselir; A03@yok: alev tutuşur | Kitap yakma okunmasın; el yok |
+| P005 | 0:19.1 | SAHİP-1 | MANGAL | yakın | Alev demeti sarar; mühürler (kırmızı balmumu yok: koyu kordon düğümleri) kararır | A04@Adlarını: kordon düğümü alevde kararır, açılmaz; A04@istemeyecek: kamera alevden yukarı kalkar, duman | Mühür kan damlası gibi okunmasın: kırmızı yok |
+| P006 | 0:21.6 | SAHİP-1 | DEFTER | ayrıntı | Defterin kenarı, kandil; papirüs yavaşça sarılır | A05@defterine: kalem bırakılır; A05@okuyan: papirüs sarılır, kandil kısılır |  |
+| P007 | 0:28.3 | SAHİP-1 | YOLCULUK | orta | Bugün: masada açık bir kitap (sayfa başında ΤΑ ΕΙΣ ΕΑΥΤΟΝ), bir okurun eli sayfayı çevirir (koyu siluet, yüz kadraj dışı) | A06@Kendime: sayfa çevrilir; A06@nasıl: kamera sayfadan kalkar, sayfadaki Yunanca satırlar papirüs çizgisine döner | Telifli kapak ve çeviri metni yok |
 | P008 | 0:35.8 | SAHİP-1 | ROMA | geniş | Roma, Caelius tepesinde bir ev (fresk duvar panosu): avlu, sütunlar; içeride bir oda | B01@çocuk: kamera odaya girer; B01@pelerini: çocuk kaba pelerini omzuna alır |  |
 | P009 | 0:42.1 | SAHİP-1 | ROMA | orta | Oda: on bir yaşında çocuk yerde, pelerine sarılı, yatar; yanında rulolar | B01@yatıyor: çocuk yere uzanır, pelerini çeker | Yerde yatan figür ölü okunmasın: başı kalkık, gözü açık, rulo elinde |
 | P010 | 0:43.3 | SAHİP-1 | ROMA | yakın | Anne kapıda (sıcak tenli kadın figürü), elinde post | B02@yalvarınca: anne eğilir; B02@post: küçük yatağa post serilir, çocuk oturur | Figürler değmez |
@@ -97,7 +97,7 @@
 
 ## 5 sn'yi aşan eylemsiz aralıklar (sahip sözcüğe bağlı ara eylem ekler)
 
-- P007: en uzun boşluk 5.0 sn (plan 7.6 sn)
+- P007: en uzun boşluk 5.0 sn (plan 7.5 sn)
 - P014: en uzun boşluk 6.3 sn (plan 9.3 sn)
 - P049: en uzun boşluk 7.9 sn (plan 8.7 sn)
 - P050: en uzun boşluk 5.1 sn (plan 8.9 sn)
