@@ -177,6 +177,11 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 |---|---|---|---|
 | KH1 | Huniden çıkan Aristoteles kapakları (a) 48. saatte TO ≥ %2,0 getirir (kanal medyanı %1,8, Dorian %1,5) ve (b) üçlü testte kazanan kapak ≥ %45 pay alır (üç kapakta eşit dağılım %33; belirgin galip, elemenin gerçek bir fark seçtiğini gösterir). İkisi de tutmazsa huninin maliyeti boşa gitmiştir, iki taslağa dönülür. | Aristoteles 48. saat TO; kapak testi payları (test bitiminde) | |
 
+## Otorite yüzü (4 Aralık 2026; Sokrates 13 Aralık ve Marcus 22 Aralık kapak testleri; `analiz/2026-12-04-otorite-yuzu.md`)
+| # | Tahmin | Ölçüm | Sonuç |
+|---|---|---|---|
+| OY1 | Gönderinin iddiası doğruysa büst kapağı C, iki testte de aynı yazılı A'dan yüksek izlenme süresi payı alır. Başkanın beklentisi: Sokrates'te C > A (yüz tanınıyor), Marcus'ta fark ±5 puan içinde (yüz daha az tanınıyor). İkisinde de C ≤ A ise "tanınan yüz" kapak tavsiyesine girmez. | YouTube "Test ve karşılaştır" payları (test bitiminde) | |
+
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)
 - **Mary Stuart (45. saat, 22 Kasım):** M1 ve M3 tuttu, M2 tutmadı. Tempo aracının M işareti inceltilir: "göre" sözcüğü değil, olaydan kopuk açıklama kaybettiriyor (1:12–1:36 arma ve meşruiyet: 24 sn'de −11; 17:38–18:03 "Neden kırmızı?" yorumu: −7). Ayrıntı `2026-11-22-mary-stuart-45saat.md`.
