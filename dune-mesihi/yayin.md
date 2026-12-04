@@ -31,6 +31,16 @@ Bölümler
 5:04 Kitabı reddeden editör: Herbert'in uyarısı
 5:39 Kapanış
 
+Bu videoda doğruladıklarımız ve düzelttiklerimiz
+Anlatılan her tarih, sayı ve alıntı kaynağında arandı. Yolda bulduklarımız:
+- Görü Paul'e yalnız bir kız göstermişti; eksik kalan oğul Leto'ydu ("The vision had contained only a daughter."). İlk taslağımız bunu ters yazıyordu, kitaptan düzelttik.
+- "Altmış bir milyar" hesabını Paul, Korba'ya değil Stilgar'a anlatıyor.
+- "Artık özgürüm" sözünü ilk aramada bulamadık ve anlatımdan çıkardık; sonra kitapta bulduk: Paul'ü çölün kenarına götüren Tandis aktarıyor. Söz geri girdi.
+- "Süper kahramanlar insanlık için felakettir" cümlesi Omni dergisinin Temmuz 1980 sayısında, 72. sayfada; sayfanın kendisinden okuduk.
+- Campbell'ın 1968 mektubu iki ayrı kitapta küçük sözcük farklarıyla aktarılıyor; mektubun aslını göremediğimiz için anlatımda tırnaksız verdik.
+- Herbert'e atfedilen iki söz kullanılmadı: "Beware of heroes" birincil kaynakta bulunamadı; "Dune serisini şunun için yazdım…" diye başlayan sözün özgün bir kaynağı yok. Karizmatik liderlerin "alnına uyarı etiketi" sözü ise gerçek, ama sık sanıldığı gibi "Dune Genesis"te değil: UPI söyleşisi, William C. Trott, "Leader of the Dunes", 6 Aralık 1984.
+Bir yanlış görürseniz yorumda yazın; kaynağına bakar, düzeltmeyi sabit yoruma ekleriz.
+
 Kaynaklar ve künye
 - Frank Herbert, Dune Messiah (New York: Putnam, 1969; önce Galaxy dergisinde, Temmuz–Kasım 1969). Kitaptan aktarılan cümleler İngilizce özgünden bizim çevirimizdir. Türkçesi: Dune Mesihi, çev. Dost Körpe, İthaki Yayınları.
 - Frank Herbert, "Dune Genesis", Omni, Temmuz 1980 ("süper kahramanlar insanlık için felakettir"; "Dune Mesihi temanın klasik bir tersine çevrilişidir").
