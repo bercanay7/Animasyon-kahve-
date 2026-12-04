@@ -14,6 +14,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 | `teslim/filozoflarin-hayati-telefon.mp4` | Telefonda izlemek için küçük kopya (88 MiB; 720p H.265 CRF 30, AAC 96k). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "BİRİ KALDI. BİRİ KAÇTI." (vurgu "KALDI.", kâsenin turuncusu #E07E40). Sokrates'e kâse uzatılıyor (Sokrates bölümü P070, 8:12; aynalı). Vaat 0:00–0:06 ("Kaçabilirdi. Kaçmadı."); "biri kaçtı"nın cevabı 36:42'de Aristoteles |
 | `kapak/B.jpg` | Kapak B, "İLKİ ZEHİRDİ" (vurgu "ZEHİRDİ"). Yalnız kâse ve uzatan el (aynı kare, yakın kırpım). Vaat 0:00–0:05 ("eline zehir dolu bir kâse veriliyor") |
+| `kapak/C.jpg` | Kapak C, A ile aynı yazı ("BİRİ KALDI. BİRİ KAÇTI."), görüntü beş filozofun gerçek portresi yan yana (kullanıcının önerisi). Sokrates kartı kâsenin turuncusunda (vurgu). Epiktetos kartı 1715 gravürü (tasavvur; antik portresi yok), Seneca Berlin ikili hermesi. Künyeler açıklamada; kaynaklar `kapak/buste/KAYNAK.md` |
 | `filozoflarin-hayati.tr.srt` | Türkçe altyazı (beş bölümün SRT'si kesimlere göre kaydırılıp birleştirildi; "ekranda" satırları çıktı) |
 | `youtube.md` | Başlık, açıklama (bölüm damgaları, bölüm bağlantıları, kaynaklar, not, yapım), etiketler, sabit yorum |
 | `kapak/test_A.jpg`, `kapak/test_B.jpg` | Kapak test sayfaları (tam boy, 246, 168, 120 px, gri). Yeniden üretmek: `python3 kapak/yap.py` |
@@ -23,7 +24,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 2. **Ayrıntılar:**
    - Başlık: `Filozoflar Fikirleri İçin Ne Ödedi?`
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı. **Köşeli parantezli beş adresi ve liste adresini** bölümlerin YouTube adresleriyle değiştir (Studio → İçerik → video → bağlantıyı kopyala).
-   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci olarak `kapak/B.jpg`. Test sürerken başlık değiştirilmez.
+   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci `kapak/B.jpg`, üçüncü `kapak/C.jpg`. Test sürerken başlık değiştirilmez.
    - Oynatma listesi: **"Filozofların bedeli"** (en sona, derleme olarak) ve "Mitoloji ve Felsefe".
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (`youtube.md`), video dili Türkçe, kategori Eğitim.
