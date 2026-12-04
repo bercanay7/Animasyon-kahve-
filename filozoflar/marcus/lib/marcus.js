@@ -364,8 +364,8 @@ const MY_M = new DOMMatrix().translate(MY_PL.ox, MY_PL.oy).scale(1, MY_PL.sy).ro
 const myPl = (x, y) => { const q = MY_M.transformPoint(new DOMPoint(x, y)); return [q.x, q.y]; };
 const MY_LH = 30, MY_LS = .26, MY_DY = 54, MY_X0 = 640, MY_Y0 = 70;
 function myTimes() {
-  // 'sen'den 'Sakın'ın sonuna: ΟΡΑ ΜΗ · 'Sakın' sonundan 'Sezarlaşma' sonuna: ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ ('Sezarlaşma'da kalem durur) · 'boyaya'dan 'boyanma' sonuna: ΜΗ ΒΑΦΗΙΣ
-  return [[Wd('A02', 'sen'), Wd('A02', 'Sakın', 0, true)], [Wd('A02', 'Sakın', 0, true) + .05, Wd('A02', 'Sezarlaşma', 0, true)], [Wd('A02', 'boyaya'), Wd('A02', 'boyanma', 0, true)]];
+  // 'sen'den 'Sakın'ın sonuna: ΟΡΑ ΜΗ · 'Sakın' sonundan 'Sezarlaşma' sonuna: ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ ('Sezarlaşma'da kalem durur) · 'İmparator'dan 'boyanma' sonuna (4 Aralık yaması; eskisi 'boyaya'): ΜΗ ΒΑΦΗΙΣ
+  return [[Wd('A02', 'sen'), Wd('A02', 'Sakın', 0, true)], [Wd('A02', 'Sakın', 0, true) + .05, Wd('A02', 'Sezarlaşma', 0, true)], [Wd('A02', 'imparator'), Wd('A02', 'boyanma', 0, true)]];
 }
 function myWrite(t) {
   const T = myTimes(), prog = T.map(([a, b]) => clamp((t - a) / (b - a)));

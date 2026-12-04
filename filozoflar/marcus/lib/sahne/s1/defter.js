@@ -23,7 +23,7 @@
   }
   const hand = (ctx, tip, lift, t, k = .95) => { const w = W_(tip); MAR.fistPen(ctx, [w[0], w[1] - 16 * lift], PEN_A + .04 * Math.sin(t * 1.3), k); };
 
-  // P002 · yakın · A02 · Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır. A02@Sakın ikinci satır · A02@Sezarlaşma kalem durur · A02@boyaya üçüncü satır
+  // P002 · yakın · A02 · Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır. A02@Sakın ikinci satır · A02@Sezarlaşma kalem durur · A02@İmparator üçüncü satır
   plan('P002', (ctx, st) => { MAR.sceneY(ctx, st.t, st.p, st.at); });
 
   // P006 · ayrıntı · A05 · Defterin kenarı, kandil; papirüs yavaşça sarılır.
