@@ -19,7 +19,7 @@
 | Plan | Zaman | Sahip | Set | Ölçek | Ne | Eylemler | Hassasiyet |
 |---|---|---|---|---|---|---|---|
 | P001 | 0:00.3 | SAHİP-1 | CADIR | orta | İlk kare (kapı C1): çadırda Marcus küçük masada papirüse yazıyor; kandil tek sıcak odak; kapı aralığında ırmak | A01@Kandil: kandil parlar; A01@yazıyor: kalem iner, satır başlar | Kollar bükük; kandil başın önünde (hale değil) |
-| P002 | 0:05.5 | SAHİP-1 | DEFTER | yakın | Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır | A02@Sakın: ikinci satır başlar; A02@Sezarlaşma: kalem durur (0,45 sn); A02@boyaya: üçüncü satır |  |
+| P002 | 0:05.5 | SAHİP-1 | DEFTER | yakın | Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır | A02@Sakın: ikinci satır başlar; A02@Sezarlaşma: kalem durur (0,45 sn); A02@İmparator: üçüncü satır |  |
 | P003 | 0:10.5 | SAHİP-1 | CADIR | geniş | Çadır, geri çekilmiş (kapı C2): Marcus başını kaldırır; kapı kanatları rüzgârla şişer | A03@Marcus: baş kalkar; A03@ihanet: kapı kanatları şişer, alev eğilir |  |
 | P004 | 0:16.0 | SAHİP-1 | MANGAL | ayrıntı | Mangal (kapı E): mühürlü demet korların üstünde | A03@okumadan: duman yükselir; A03@yok: alev tutuşur | Kitap yakma okunmasın; el yok |
 | P005 | 0:19.0 | SAHİP-1 | MANGAL | yakın | Alev demeti sarar; mühürler (kırmızı balmumu yok: koyu kordon düğümleri) kararır | A04@Adlarını: kordon düğümü alevde kararır, açılmaz; A04@istemeyecek: kamera alevden yukarı kalkar, duman | Mühür kan damlası gibi okunmasın: kırmızı yok |

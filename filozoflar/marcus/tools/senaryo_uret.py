@@ -21,9 +21,9 @@ def b(i, bolum, alt, kaynak, isaret=None, tts=None, **k):
 K = 'Kanca'
 b('A', K, 'Tuna kıyısında bir çadır. Kandil ışığında bir adam kendine yazıyor.',
   'İşaretli canlandırma (çadır, kandil, gece kaynakta yok; DOGRULAMA 19). Kapak A vaadi 0:00–0:04 (Fable Ö1).')
-b('A', K, 'Kendine "sen" diyor: "Sakın Sezarlaşma. O boyaya boyanma."',
+b('A', K, 'Kendine "sen" diyor: "Sakın Sezarlaşma. İmparator moruna boyanma."',
   'KD VI.30 "ὅρα μὴ ἀποκαισαρωθῇς, μὴ βαφῇς" (leopold 00404). "Sakın": tts\'te ad ile emir ayrışsın (Fable E7).',
-  tts='Kendine sen diyor: Sakın Sezarlaşma. O boyaya boyanma.')
+  tts='Kendine sen diyor: Sakın Sezarlaşma. İmparator moruna boyanma.')
 b('A', K, 'Bu adam Roma İmparatoru Marcus Aurelius. Ve bir gün, kendisine ihanet edenlerin mektuplarını okumadan yok ettirecek.',
   'Kimlik + kapak B vaadi (~0:12; Fable Ö1). DIO 72.29.2 "διέφθειρε μηδὲν ἀναγνούς" (dio 00761); fiil "yok etti" (DOGRULAMA 1).', 'T merak (D2)')
 b('A', K, 'Adlarını bile öğrenmek istemeyecek.', 'DIO 72.29.2 "ἵνα μηδ᾽ ὄνομά τινων τῶν ἐπιβούλων μάθῃ" (dio 00762). Kapak B yazısı burada.')

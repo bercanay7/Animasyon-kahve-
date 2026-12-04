@@ -1241,7 +1241,7 @@ def card(t, notes='G1 D2 G2', vel=0.5):
 DEFTER = [(0, .40), (3, .40), (2, .60), (-2, .55), (0, 1.8)]           # Re Fa Mi Do Re: kendine döner
 DEFTER_YARIM = [(0, .45), (3, .45), (2, .70), (-2, 2.6)]                 # Re Fa Mi Do: Re'ye dönmez (G08)
 DEFTER_BAS = [(0, .40), (3, .40), (2, .9)]                               # Re Fa Mi: kalem durur (A02 "Sezarlaşma")
-DEFTER_SON = [(-2, .55), (0, 1.8)]                                       # Do Re: satır biter (A02 "boyaya")
+DEFTER_SON = [(-2, .55), (0, 1.8)]                                       # Do Re: satır biter (A02 "İmparator"; 4 Aralık yaması)
 DEFTER_SORU = [(0, .55), (3, 2.2)]                                       # Re Fa: "Peki ya defter?" (G01)
 GUNES = [(0, .9), (5, .9), (7, .9), (12, 2.6)]                           # La3 Re4 Mi4 La4: yükselen
 
@@ -1432,7 +1432,7 @@ def a_kanca():
     tel(W('A01', 'tuna'), 'A2', vel=.14, t60=3.5, bright=.3)
     defter(W('A01', 'yazıyor') - .05, 'tam', vel=.19)                         # A01 'yazıyor': kalem iner
     defter(W('A02', 'sakın') - .05, 'bas', vel=.15, beat=.95)                # kalem 'Sezarlaşma'da durur
-    defter(W('A02', 'boyaya') - .05, 'son', vel=.15)                         # satır biter
+    defter(W('A02', 'imparator') - .05, 'son', vel=.15)                         # satır biter
     tel(W('A03', MK) , 'D3', vel=.14)
     tel(W('A03', 'imparatoru'), 'A3', vel=.1, pan=.25)
     muhur(W('A03', 'mektuplarını') - .05, Se('A04') + 1.2, vel=.13, gain=.032)  # okunmayan mektuplar
@@ -1785,7 +1785,7 @@ def efektler():
     mangal(W('A03', 'okumadan') - .6, W('A03', 'yok') + .2, vel=.04, alev=False)
     mangal(W('A03', 'yok'), Se('A04') + 1.5, vel=.06)
     # kalem (kamış kalem papirüste) ve papirüs
-    for k, w, d in [('A01', 'yazıyor', 1.8), ('A02', 'sakın', 1.0), ('A02', 'boyaya', 1.2), ('B04', 'unutmuyor', 2.0),
+    for k, w, d in [('A01', 'yazıyor', 1.8), ('A02', 'sakın', 1.0), ('A02', 'imparator', 1.2), ('B04', 'unutmuyor', 2.0),
                     ('C08', 'sonunda', 2.4), ('C15', 'öperken', 2.0), ('E13', 'sayfa', 2.0), ('G08', 'oyalanma', 2.4),
                     ('C06', 'dio', 1.0), ('D05', 'kalemiyle', 1.2), ('E07', 'nedenini', 1.0), ('E10', 'senatoya', 1.4),
                     ('G04', 'mektup', 1.4)]:

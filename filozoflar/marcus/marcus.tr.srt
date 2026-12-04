@@ -3,16 +3,16 @@
 Tuna kıyısında bir çadır.
 
 2
-00:00:02,660 --> 00:00:05,449
+00:00:02,660 --> 00:00:05,400
 Kandil ışığında bir adam kendine yazıyor.
 
 3
-00:00:05,529 --> 00:00:08,580
+00:00:05,480 --> 00:00:08,340
 Kendine "sen" diyor: "Sakın Sezarlaşma.
 
 4
-00:00:08,660 --> 00:00:10,210
-O boyaya boyanma."
+00:00:08,420 --> 00:00:10,477
+İmparator moruna boyanma."
 
 5
 00:00:10,477 --> 00:00:13,780

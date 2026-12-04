@@ -37,7 +37,7 @@ def FADE(d=.6): return {'type': 'fade', 'dur': d, 'end': True}
 P = [
  # ── A · Kanca (kapak A 0:00–0:04 çadır + kendine; kapak B ~0:12 mangal) ──
  ('A01-0.3', 'CADIR', 'orta', "İlk kare (kapı C1): çadırda Marcus küçük masada papirüse yazıyor; kandil tek sıcak odak; kapı aralığında ırmak", [('A01@Kandil', "kandil parlar"), ('A01@yazıyor', "kalem iner, satır başlar")], CUT, "", "Kollar bükük; kandil başın önünde (hale değil)"),
- ('A02', 'DEFTER', 'yakın', "Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır", [('A02@Sakın', "ikinci satır başlar"), ('A02@Sezarlaşma', "kalem durur (0,45 sn)"), ('A02@boyaya', "üçüncü satır")], CUT, "", ""),
+ ('A02', 'DEFTER', 'yakın', "Defter (kapı Y): ΟΡΑ ΜΗ / ΑΠΟΚΑΙΣΑΡΩΘΗΙΣ / ΜΗ ΒΑΦΗΙΣ satır satır", [('A02@Sakın', "ikinci satır başlar"), ('A02@Sezarlaşma', "kalem durur (0,45 sn)"), ('A02@İmparator', "üçüncü satır")], CUT, "", ""),
  ('A03', 'CADIR', 'geniş', "Çadır, geri çekilmiş (kapı C2): Marcus başını kaldırır; kapı kanatları rüzgârla şişer", [('A03@Marcus', "baş kalkar"), ('A03@ihanet', "kapı kanatları şişer, alev eğilir")], CUT, "", ""),
  ('A03@mektuplarını-0.3', 'MANGAL', 'ayrıntı', "Mangal (kapı E): mühürlü demet korların üstünde", [('A03@okumadan', "duman yükselir"), ('A03@yok', "alev tutuşur")], CUT, "", "Kitap yakma okunmasın; el yok"),
  ('A04', 'MANGAL', 'yakın', "Alev demeti sarar; mühürler (kırmızı balmumu yok: koyu kordon düğümleri) kararır", [('A04@Adlarını', "kordon düğümü alevde kararır, açılmaz"), ('A04@istemeyecek', "kamera alevden yukarı kalkar, duman")], CUT, "", "Mühür kan damlası gibi okunmasın: kırmızı yok"),
