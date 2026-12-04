@@ -27,4 +27,4 @@ Kaynak: kullanıcının getirdiği bir X gönderisi ("authoritative face" kapakl
 - Araç: `filozoflar/buste_kapak.py` (iki ton + tohumlu gren, tek renk zemin, Bebas yazı).
 - Kaynak fotoğraflar kamu malı (Commons; `araclar/ASSETS.md`).
 - Tahmin: `analiz/tahminler.md` OY1.
-- **Marcus C iptal (4 Aralık):** Glyptothek büstünün kamu malı fotoğrafı Commons'tan ("robot policy" 429, üç deneme) ve Smithsonian'dan (istek sınırı) alınamadı; Met, Art Institute ve Cleveland'da sakallı olgun Marcus büstü yok. Deneme yalnız Sokrates'te.
+- **Marcus C (4 Aralık):** önce iptal edildi (Commons "robot policy" 429, Smithsonian istek sınırı; Met, Art Institute ve Cleveland'da sakallı olgun Marcus büstü yok). Kullanıcı büstün görselini gönderince Commons aynı gün yanıt verdi; C üretildi (`filozoflar/marcus/kapak/C.jpg`, foto Bibi Saint-Pol 2007, kamu malı). Fon mozaik olduğu için eşik yerine GrabCut maskesi kullanıldı. Deneme iki videoda: Sokrates (yüz tanınır) ve Marcus (yarı tanınır).

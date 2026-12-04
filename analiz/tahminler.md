@@ -178,10 +178,10 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 |---|---|---|---|
 | KH1 | Huniden çıkan Aristoteles kapakları (a) 48. saatte TO ≥ %2,0 getirir (kanal medyanı %1,8, Dorian %1,5) ve (b) üçlü testte kazanan kapak ≥ %45 pay alır (üç kapakta eşit dağılım %33; belirgin galip, elemenin gerçek bir fark seçtiğini gösterir). İkisi de tutmazsa huninin maliyeti boşa gitmiştir, iki taslağa dönülür. | Aristoteles 48. saat TO; kapak testi payları (test bitiminde) | |
 
-## Otorite yüzü (4 Aralık 2026; Sokrates 13 Aralık kapak testi (Marcus C iptal); `analiz/2026-12-04-otorite-yuzu.md`)
+## Otorite yüzü (4 Aralık 2026; Sokrates 13 Aralık ve Marcus 22 Aralık kapak testleri; `analiz/2026-12-04-otorite-yuzu.md`)
 | # | Tahmin | Ölçüm | Sonuç |
 |---|---|---|---|
-| OY1 | Gönderinin iddiası doğruysa büst kapağı C, aynı yazılı A'dan yüksek izlenme süresi payı alır. Başkanın beklentisi: Sokrates'te C > A (yüz tanınıyor). C ≤ A ise "tanınan yüz" kapak tavsiyesine girmez; C > A ise ikinci seride bir videoda daha sınanır (tek video kural yapmaz). *4 Aralık: Marcus C iptal (Commons, Smithsonian istek sınırı; büst fotoğrafı alınamadı); deneme yalnız Sokrates.* | YouTube "Test ve karşılaştır" payları (test bitiminde) | |
+| OY1 | Gönderinin iddiası doğruysa büst kapağı C, aynı yazılı A'dan yüksek izlenme süresi payı alır. Başkanın beklentisi: Sokrates'te C > A (yüz tanınıyor); Marcus'ta fark ±5 puan içinde (yüz yarı tanınıyor, rakip akış zaten büst dolu). İkisinde de C ≤ A ise "tanınan yüz" kapak tavsiyesine girmez; ikisinde de C > A ise ikinci seride bir videoda daha sınanır; ayrışırsa tanınırlık ayrımı (Sokrates ↔ Marcus) not edilir. *4 Aralık: Marcus C önce iptal edildi (fotoğraf alınamadı), aynı gün fotoğraf alınınca üretildi; deneme iki videoda.* | YouTube "Test ve karşılaştır" payları (test bitiminde) | |
 
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)

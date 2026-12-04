@@ -21,7 +21,7 @@ AYAR = {
         yazi='KAÇABİLİRDİ.<br><span style="color:#E07E40">KAÇMADI.</span>', boy=300),
     'marcus': dict(
         # Glyptothek München; foto Bibi Saint-Pol 2007, kamu malı
-        esik=None, kesim=0.80, yukseklik=1300, x=1020, y=-60, ayna=False,
+        esik=None, kesim=0.77, yukseklik=1180, x=990, y=10, ayna=False,
         zemin=(92, 34, 26), golge=(50, 18, 14), isik=(243, 234, 215),
         yazi='<span style="color:#E2B04F">KENDİNE</span><br>YAZDI', boy=300),
 }
@@ -40,11 +40,18 @@ def zemin(ad):
     s = a['yukseklik'] / im.height
     im = im.resize((int(im.width * s), a['yukseklik']), Image.LANCZOS)
     L = np.asarray(im.convert('L')).astype(float)
-    # maske: koyu fon ↔ açık mermer; eşik + yumuşatma
-    esik = a['esik'] if a['esik'] is not None else np.percentile(L, 35)
-    m = Image.fromarray(((L > esik) * 255).astype('uint8'))
-    m = m.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
-    m = m.filter(ImageFilter.GaussianBlur(3))
+    if os.path.exists(f'{K}/kaynak_maske.png'):
+        # karmaşık fon (Marcus: mozaik): GrabCut maskesi önceden üretilir (kaynak_maske.png, aynı kırpma)
+        m = Image.open(f'{K}/kaynak_maske.png').convert('L')
+        if a['ayna']: m = m.transpose(Image.FLIP_LEFT_RIGHT)
+        m = m.crop((0, 0, m.width, int(m.height * a['kesim']))).resize(im.size, Image.LANCZOS)
+        m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(2))
+    else:
+        # maske: koyu fon ↔ açık mermer; eşik + yumuşatma
+        esik = a['esik'] if a['esik'] is not None else np.percentile(L, 35)
+        m = Image.fromarray(((L > esik) * 255).astype('uint8'))
+        m = m.filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5))
+        m = m.filter(ImageFilter.GaussianBlur(3))
     M = np.asarray(m).astype(float) / 255
     yy = np.arange(M.shape[0])[:, None] / M.shape[0]
     M = M * np.clip((1 - yy) / 0.12, 0, 1)                                # alt kenarda erime

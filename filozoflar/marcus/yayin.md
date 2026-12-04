@@ -14,9 +14,10 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 | `teslim/marcus-telefon.mp4` | Telefonda izlemek için küçük kopya (41 MB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "KENDİNE YAZDI" (vurgu "KENDİNE", kandilin okra ışığı). Marcus'un koyu kahve baş silueti, içinde kandil ışığında çadırda yazan figür (filmin ilk karesi). Vaat filmde: 0:00–0:08 (A01–A02, "Kandil ışığında bir adam kendine yazıyor") |
 | `kapak/B.jpg` | Kapak B, "ADLARINI BİLMEK İSTEMEDİ" (vurgu "İSTEMEDİ", alevin turuncusu). Mangalda mühürlü, bağlı tomar demeti, tek renk alev. Vaat filmde: 0:10–0:22 (A03–A04) ve 3:40–5:00 ("Okunmayan mektuplar"; alev Ammianus'un anlatısı) |
+| `kapak/C.jpg` | Kapak C (deneme, 4 Aralık), A ile aynı yazı "KENDİNE YAZDI", görüntü baş silueti yerine **gerçek büst**: Glyptothek München (Marcus Aurelius büstü, Roma), foto Bibi Saint-Pol 2007, kamu malı; iki ton + gren, koyu kırmızı zemin. A ile C arasındaki tek fark görüntü: "tanınan yüz satar" iddiasının ikinci sınaması (`analiz/2026-12-04-otorite-yuzu.md`, tahmin OY1). Üretim: `python3 filozoflar/buste_kapak.py marcus` (fon mozaik olduğu için maske önceden: `kapak/kaynak_maske.png`, boyun yanındaki fon lekeleri elle çıkarıldı). Odak: ilk tepe yazı ("KENDİNE"nin İ'si), ikinci 0,92 "YAZDI"; büst yüzü yazının ardından. Süre rozeti bölgesinde yalnız toga kıvrımı. Simge taraması: omuzdaki yuvarlak toga tokası küçük boyda nötr; hale, haç, bayrak okuması yok |
 | `marcus.tr.srt` | Türkçe altyazı (135 satır) |
 | `youtube.md` | Başlık, açıklama (bölümler, kaynaklar, not, yapım), etiketler, sabit yorum, paylaşım cümlesi |
-| `kapak/test_A.jpg`, `kapak/test_B.jpg` | Kapak test sayfaları (tam boy, 246, 168, 120 px, gri değer) |
+| `kapak/test_A.jpg`, `kapak/test_B.jpg`, `kapak/test_C.jpg` | Kapak test sayfaları (tam boy, 246, 168, 120 px, gri değer) |
 
 **Kapak testi notu (3 Aralık):**
 - **Yazı:** ikisinde de sol üstte, 2 satır, Bebas 300 px (1080 ölçeğinde). B üç kelime ve ilk satır geniş; figür (mangal) sağ altta, yazıdan ≥ 70 px uzakta.
@@ -30,7 +31,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 2. **Ayrıntılar:**
    - Başlık: `Marcus Aurelius'un Kimseye Açmadığı Defter`
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı (0:00 bölüm damgalarıyla).
-   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci olarak `kapak/B.jpg`. Test sürerken başlık değiştirilmez.
+   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile `kapak/B.jpg` ve `kapak/C.jpg` (üç kapak). Test sürerken başlık değiştirilmez. Sonuçta üç kapağın izlenme süresi payı `analiz/tahminler.md` OY1'e yazılır.
    - Oynatma listesi: **"Filozofların bedeli"**. Ayrıca "Mitoloji ve Felsefe".
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (`youtube.md`), video dili Türkçe, kategori Eğitim.

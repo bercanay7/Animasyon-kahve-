@@ -20,7 +20,7 @@ Videolar depoda yok (`*.mp4` git dışı). Kullanıcının bilgisayarında, tele
 | 2 | Sokrates | **13 Aralık** | `sokrates-hikayesi.mp4` | `filozoflar/sokrates/kapak/A.jpg`, `B.jpg`, `C.jpg` | `sokrates.tr.srt` | `filozoflar/sokrates/youtube.md` + `yayin.md` |
 | 3 | Epiktetos | **16 Aralık** | `epiktetos-kimdir.mp4` | `filozoflar/epiktetos/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/epiktetos/youtube.md` + `yayin.md` |
 | 4 | Seneca | **19 Aralık** | `seneca-kimdir.mp4` | `filozoflar/seneca/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/seneca/youtube.md` + `yayin.md` |
-| 5 | Marcus Aurelius | **22 Aralık** | `marcus-aurelius-kimdir.mp4` (**4 Aralık yamalı yeni dosya**; eskisi yüklenmez) | `filozoflar/marcus/kapak/A.jpg`, `B.jpg` | `marcus.tr.srt` (yeni) | `filozoflar/marcus/youtube.md` + `yayin.md` |
+| 5 | Marcus Aurelius | **22 Aralık** | `marcus-aurelius-kimdir.mp4` (**4 Aralık yamalı yeni dosya**; eskisi yüklenmez) | `filozoflar/marcus/kapak/A.jpg`, `B.jpg`, `C.jpg` | `marcus.tr.srt` (yeni) | `filozoflar/marcus/youtube.md` + `yayin.md` |
 | 6 | Aristoteles | **25 Aralık** | `aristoteles-kimdir.mp4` | `filozoflar/aristoteles/kapak/adaylar/B_azat.jpg`, `A_ikinci.jpg`, `H_okul.jpg` | klasördeki `.tr.srt` | `filozoflar/aristoteles/youtube.md` + `yayin.md` |
 | 7 | Stanford Hapishane Deneyi | **28 Aralık** | `stanford_youtube.mp4` | `stanford/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `stanford/youtube.md` + `yayin.md` |
 | 8 | Lale Çılgınlığı | **31 Aralık** | `lale-cilginligi_youtube.mp4` | `lale-cilginligi/kapak/kapak_a.jpg`, `kapak_b.jpg` | klasördeki `.tr.srt` | `lale-cilginligi/youtube.md` + `yayin.md` |
