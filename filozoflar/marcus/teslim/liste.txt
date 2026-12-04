@@ -1,2 +1,0 @@
-file 'bas_v.mp4'
-file 'kuyruk.mp4'
