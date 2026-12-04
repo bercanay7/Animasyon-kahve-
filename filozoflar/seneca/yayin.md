@@ -42,7 +42,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - **Büyük öğe: oynatma listesi "Filozofların bedeli"** (o gün yayında olmayan bölümü vaat etmez; merkezin seri kuralı).
      - **İkinci öğe: Epiktetos** (bir önceki bölüm). **22 Aralık'ta Marcus Aurelius yayına girince ikinci öğe Marcus olur.**
      - "Abone ol" düğmesi sağ alta.
-4. **Görünürlük:** Planla → 18.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 19.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".

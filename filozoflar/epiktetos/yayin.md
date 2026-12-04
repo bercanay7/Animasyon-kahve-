@@ -51,7 +51,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
        - Kandil ve kapı örtülmez. Seneca öğeye bakıyor.
    - **Video öğesi:** Seneca videosu. Seneca 19 Aralık'ta yayına girene kadar ilk üç gün "Belirli video: Sokrates" kullanılır (serinin ilk bölümü). 19 Aralık'ta Seneca'ya çevrilir.
    - **İkinci öğe:** "Filozofların bedeli" oynatma listesi. "Abone ol" düğmesi sağ alta konur.
-4. **Görünürlük:** Planla → 13.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 16.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum". 19 Aralık'tan sonra son cümleye Seneca videosunun adresi eklenir.

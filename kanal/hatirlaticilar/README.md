@@ -6,3 +6,6 @@ Her dosya bir ölçüm görevidir. Zamanlanmış görev (hatırlatıcı) ana Zam
 Neden böyle (27 Kasım 2026): hatırlatıcının kendi açtığı oturuma (create_new_session_on_fire) depo bağlanmıyor; okuyabiliyor ama main'e gönderemiyor (git proxy 403; Mary Stuart 7. gün yaması elle taşındı). create_session ile açılan ve depo kaynağı verilen oturum okuyup yazabiliyor (27 Kasım sınaması). Depo büyük: yeni oturumun açılması ~4 dk.
 
 Yeni video için: buraya `NN-video-48.md` ve `NN-video-7.md` ekle, ana oturumdan aynı düzende hatırlatıcı kur.
+
+## Yayın günü bağlantı hatırlatıcıları (4 Aralık, merkez)
+Her yayın günü 18:30 İstanbul'da merkeze gelir (send_later): bir önceki videonun bitiş ekranı ve sabit yorumu yeni videoya, oynatma listesi, kapak testi açık mı. Günler: 9, 13, 16, 19, 22, 25, 28, 31 Aralık; 4 ve 7 Ocak. Aynı gün Aristoteles 7. gün ölçümü 1 Ocak 12:00'den 18:00'e alındı (diğerleriyle aynı saat).

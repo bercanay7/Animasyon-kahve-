@@ -1,11 +1,11 @@
 # Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
 00:00.00  A01   KANDİL (ped)                       Re4 La4
 00:04.41  A01   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
-00:07.01  A02   DEFTER/bas                         Re4 Fa4 Mi4
-00:08.77  A02   DEFTER/son                         Do4 Re4
-00:16.25  A03   MÜHÜR                              La2 Mi3 Re4
-00:21.16  A05   KANDİL (ped)                       Re4 La4
-00:33.73  A06   SORU (beşli + Mi5)                 Re3 La3 Mi5
+00:06.77  A02   DEFTER/bas                         Re4 Fa4 Mi4
+00:08.37  A02   DEFTER/son                         Do4 Re4
+00:16.40  A03   MÜHÜR                              La2 Mi3 Re4
+00:21.31  A05   KANDİL (ped)                       Re4 La4
+00:33.88  A06   SORU (beşli + Mi5)                 Re3 La3 Mi5
 00:56.48  B04   KANDİL (ped)                       Re4 La4
 00:57.45  B04   DEFTER/tam                         Re4 Fa4 Mi4 Do4 Re4
 01:51.82  C06   KANDİL (ped)                       Re4 La4

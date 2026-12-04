@@ -45,9 +45,9 @@ Yazıldı: 22 Kasım 2026, senaryo rev2 (seslendirmeden önce). Zamanlar seslend
 **Zamanlar (seslendirmeden sonra, 23 Kasım; tahminler değişmedi):** A05 0:32,1, B01 0:42,3 (hikâye başı), B03 sonu 1:05,0; D04 3:38,7 – D13 sonu 4:51,8; E09 6:23,2; H04 sonu 10:01,0; H05 10:02,5 – H10 sonu 10:51,1.
 | # | Tahmin | Nasıl sınanır | Sonuç |
 |---|---|---|---|
-| G1 | Kanca kurala uygun: kanca sorusundan (A05) sonraki ilk cümle hikâye (B01), kimlik kancanın içinde. Kancanın kendisi iki somut sahne (bitki/yılan, ölü dost) ve bir alıntı (surlar). 0:30 (48. saat) ≥ %65 ve kanca sonu → B03 arasında ≥ 3 puanlık düşüş yok. | 0:30; A05–B03 aralığı | |
-| G2 | Yatağın başı (D04–D13: Şamaş'ın sözü, kalbin durması, gelin gibi örtme, "burnundan kurt düşene kadar") filmin en iyi tutan bölümü: ya Studio "Önemli an" bu aralıkta ya da bölümde dakika başına kayıp gövde ortalamasının yarısından az. | Studio işaretleri; dakika başına kayıp | |
-| G3 | Hikâye H04'te (surun içi) bitiyor; ardından ~50 sn kuyruk (destanın açılışı, sandık ve tablet, Hattuşa, "yabancı sensin", soru). Kuyruk somut nesne ve olaylarla kurulduğu için dik değil: H05–H10 dakika başına kayıp < 1,5 × gövde ortalaması (Narkissos N2'deki soyut kuyruğun tersi). İkinci yarıda ilk kez adı geçen Urşanabi (E09; rolü kancada ekildi) düşüş getirmez (≤ 3 puan). | H05–H10 ve E09 çevresi | |
+| G1 | Kanca kurala uygun: kanca sorusundan (A05) sonraki ilk cümle hikâye (B01), kimlik kancanın içinde. Kancanın kendisi iki somut sahne (bitki/yılan, ölü dost) ve bir alıntı (surlar). 0:30 (48. saat) ≥ %65 ve kanca sonu → B03 arasında ≥ 3 puanlık düşüş yok. | 0:30; A05–B03 aralığı | **Tutmadı.** 0:30 %57 (Studio %59, standart altı). Köprü tuttu (0:36 %55 → 0:51 %60); kayıp kancanın içinde, 0:19–0:28 alıntı ve bilmece (66 → 58). |
+| G2 | Yatağın başı (D04–D13: Şamaş'ın sözü, kalbin durması, gelin gibi örtme, "burnundan kurt düşene kadar") filmin en iyi tutan bölümü: ya Studio "Önemli an" bu aralıkta ya da bölümde dakika başına kayıp gövde ortalamasının yarısından az. | Studio işaretleri; dakika başına kayıp | **Yarım.** Önemli an ~4:06'da (kalbin durması) başlıyor ve eğri oradan düz; ama Şamaş'ın konuşması 3:38–4:18 −6 (gövde 1,3 puan/dk). |
+| G3 | Hikâye H04'te (surun içi) bitiyor; ardından ~50 sn kuyruk (destanın açılışı, sandık ve tablet, Hattuşa, "yabancı sensin", soru). Kuyruk somut nesne ve olaylarla kurulduğu için dik değil: H05–H10 dakika başına kayıp < 1,5 × gövde ortalaması (Narkissos N2'deki soyut kuyruğun tersi). İkinci yarıda ilk kez adı geçen Urşanabi (E09; rolü kancada ekildi) düşüş getirmez (≤ 3 puan). | H05–H10 ve E09 çevresi | **Tuttu.** Kuyruk 10:02–10:50 %45'te düz; düşüş yalnız bitiş ekranında. Urşanabi çevresi −3 (sınırda). |
 
 ## Frankenstein (11:04; yayın 6 Aralık 2026 18:00 (kullanıcı, 27 Kasım: şerit denemesi için Lale'yle yer değiştirdi); 48. saat = 8 Aralık 18:00, 7. gün = 13 Aralık; 23 Kasım yazıldı, render'dan önce)
 **Zamanlar (seslendirmeden sonra):** A05 0:34,3, B01 0:44,6 (hikâye başı); kör adam E02–E04 6:02–6:22; F03 7:18; G02 8:33 (halka); H01 9:10 – H10 sonu 10:37.
@@ -98,6 +98,7 @@ Yeni değişken: senaryodan önce kanca araştırması (`stanford/arastirma/`). 
 - **Düzen:** aynı şeritte dört video art arda: Narkissos (24 Kas) → Dorian Gray (28 Kas) → Gılgamış (2 Ara) → Frankenstein (6 Ara); Lale 10 Aralık'a kaydı. Her birinin bitiş ekranında anlatımın adını verdiği video kalır, ikinci öğe şeritteki bir önceki ya da sonraki video olur; Sisifos ve Prometheus'un bitiş ekranları Narkissos'a bağlanır.
 - **Tahmin Ş1:** Gılgamış ve Frankenstein 48 saatte **≥ 4 B** gösterim alır (son dört videoda 2,2–2,8 B) ve Gelişmiş mod → Önerilen videolar listesinde şeritteki kendi videolarımızdan en az biri ilk 5'te çıkar.
 - **Ara işaret (Dorian, 48. saat, 30 Kasım):** 3,9 B gösterim (son dört videonun en yükseği), ama önerilen kaynaklarının ilk beşinde kanalın videosu yok (ilgisiz eğlence videoları); ek gösterim ana sayfadan (%64), TO %1,5. Şeridin izi henüz yok; Ş1'in sınavı Gılgamış ve Frankenstein.
+- **Gılgamış, 48. saat (4 Aralık): Ş1 tutmadı.** 1,8 B (son videoların en düşüğü), TO %3,0; önerilen kaynaklarında Narkissos/Dorian yok (ilk kez konuya yakın yabancı videolar: Drakula, Nurbanu Sultan). Sınavın ikinci yarısı Frankenstein.
 - **Tahmin Ş2:** kanal genelinde bitiş ekranı payı (son 28 gün) 13 Aralık'ta %0,1'in üstünde, ≥ %0,5.
 - **Tutmazsa:** ana şüpheli yapı değil, kapak ve başlığın ana sayfadaki rekabeti (marka analizi, `2026-11-27-marka-analizi-prompt.md`). Lale (şerit dışı, 10 Ara) karşılaştırma için kullanılır.
 - **Takvim değişikliği (3 Aralık):** Lale tampona alındı; 10 Aralık'ta Sokrates çıkıyor. Sokrates mit şeridinin dışında ama yeni bir şeridin (filozoflar) ilk bölümü; karşılaştırma ölçüsü olarak Lale'nin yerini o alır. Ş1 ve Ş2 değişmez. Aynı gün seri içinde üç günlük aralığa geçildi (Epiktetos 13, Seneca 16, Marcus 19, Aristoteles 22 Aralık): bölümlerin 7. gün pencereleri birbirine biner, kanal medyanıyla karşılaştırmada not edilir.
@@ -177,6 +178,11 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 |---|---|---|---|
 | KH1 | Huniden çıkan Aristoteles kapakları (a) 48. saatte TO ≥ %2,0 getirir (kanal medyanı %1,8, Dorian %1,5) ve (b) üçlü testte kazanan kapak ≥ %45 pay alır (üç kapakta eşit dağılım %33; belirgin galip, elemenin gerçek bir fark seçtiğini gösterir). İkisi de tutmazsa huninin maliyeti boşa gitmiştir, iki taslağa dönülür. | Aristoteles 48. saat TO; kapak testi payları (test bitiminde) | |
 
+## Otorite yüzü (4 Aralık 2026; Sokrates 13 Aralık ve Marcus 22 Aralık kapak testleri; `analiz/2026-12-04-otorite-yuzu.md`)
+| # | Tahmin | Ölçüm | Sonuç |
+|---|---|---|---|
+| OY1 | Gönderinin iddiası doğruysa büst kapağı C, aynı yazılı A'dan yüksek izlenme süresi payı alır. Başkanın beklentisi: Sokrates'te C > A (yüz tanınıyor); Marcus'ta fark ±5 puan içinde (yüz yarı tanınıyor, rakip akış zaten büst dolu). İkisinde de C ≤ A ise "tanınan yüz" kapak tavsiyesine girmez; ikisinde de C > A ise ikinci seride bir videoda daha sınanır; ayrışırsa tanınırlık ayrımı (Sokrates ↔ Marcus) not edilir. *4 Aralık: Marcus C önce iptal edildi (fotoğraf alınamadı), aynı gün fotoğraf alınınca üretildi; deneme iki videoda.* | YouTube "Test ve karşılaştır" payları (test bitiminde) | |
+
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)
 - **Mary Stuart (45. saat, 22 Kasım):** M1 ve M3 tuttu, M2 tutmadı. Tempo aracının M işareti inceltilir: "göre" sözcüğü değil, olaydan kopuk açıklama kaybettiriyor (1:12–1:36 arma ve meşruiyet: 24 sn'de −11; 17:38–18:03 "Neden kırmızı?" yorumu: −7). Ayrıntı `2026-11-22-mary-stuart-45saat.md`.
@@ -189,3 +195,18 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | AR1 | 0:30'da elde tutma ≥ seri medyanı (Sokrates–Marcus'un 0:30 değerlerinin medyanı); kanca sondan açılıyor ve ilk 15 sn'de iki kapağın vaadi (vasiyet, kâse) görünüyor | önceki dört kanca şimdiki zamanda sahneyle açıldı; sondan açılış bu bölümde ilk kez | Studio elde tutma, `araclar/analiz/elde_tutma.py` | |
 | AR2 | Ortalama izleme yüzdesi seri medyanının ≥ 5 puan üstünde; film 6:14,8 (seride en kısa; tahmin yazılırken 6:26) | "uzunluk tutmayı bozmaz" kuralına karşı sınama: kısalık tek başına yüzdeyi yükseltir mi, yoksa yüzde süreye bağlı değil mi? Yüzde yükselip izlenme süresi düşerse kısalık kazanç değil | Studio ortalama izleme %, ortalama izlenme süresi | |
 | AR3 | Bitiş ekranındaki Sokrates öğesine tıklama, serinin önceki bölümlerindeki "sıradaki bölüm" öğelerinin medyanının üstünde | son bölüm başa dönüyor; başlık Sokrates'i adıyla anıyor | Studio bitiş ekranı öğe tıklama oranı | |
+
+## Dune Mesihi (yayın 9 Aralık 18:00; 48. saat 11 Aralık, 7. gün 16 Aralık; film vizyonu 18 Aralık sonrası ek ölçüm; kaynak `dune-mesihi/tahminler.md`)
+
+- **DM1 (film dalgası, arama):** 7. günde arama trafiği payı kanal medyanının (~%5–8, eski videolarda 7 günde aramadan 5–11 görüntüleme) üstünde olur: **≥ %15**. Gerekçe: "dune mesihi özet" niyeti tam bizim anlatımımız ve film öncesi ilgi artıyor. 18–25 Aralık arası arama payı 7. günün de üstüne çıkar (ikinci ölçüm).
+- **DM2 (tutma, kanca):** 0:30'da kalan ≥ %65 (medyan %61). Gerekçe: ilk iki cümle iki kapağın vaadini 5 sn içinde karşılıyor, kimlik + sürpriz uyarısı tek cümle, hikâye ~0:25'te başlıyor.
+- **DM3 (somut olay):** en büyük içerik kaybı (eğride ±3 puanı aşan ilk düşüş) "İki okur" bölümünde (I01–I03, Campbell ve Herbert), hikâye bitip yorum başlayınca olur; C bölümündeki sayılar (altmış bir milyar) ise düz ya da yükselen kalır. Tutmazsa: okuyucu sahnesi mektup nesnesiyle olay gibi tutuyor demektir. *Ek (4 Aralık):* başlığın soru haritası (`analiz/2026-12-04-senaryo-cercevesi.md`) da aynı yeri, I bölümünü (5:05–5:38, başlığın sorusu değil) gösteriyor; DM3 tutarsa harita yöntemine bir kanıt.
+- **DM4 (kaynak bloğu, gözlem; tahmin değil):** açıklamadaki "doğruladıklarımız ve düzelttiklerimiz" bloğu. 7. günde: kaynak, doğruluk ya da düzeltme sözü geçen yorum sayısı ve izleyicinin bildirdiği yanlış (varsa). Karşılaştırma yok, kayıt.
+
+## Derleme: Filozofların bedeli (yayın 4 Ocak 2027 18:00; 48. saat 6 Ocak, 7. gün 11 Ocak; kaynak `filozoflar/derleme/tahminler.md`)
+
+| # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
+|---|---|---|---|---|
+| DR1 (DERLEME kural 10) | Derlemenin **TV payı**, beş bölümün TV paylarının ortalamasından yüksek | 7. gün, izlenme süresi içinde TV yüzdesi | uzun ve sakin derleme TV oturumuna gidiyor (Mary Stuart %32 bulgusu ikinci kez); her seri sonunda derleme varsayılan olur | TV payı uzunluktan değil konudan geliyor; derleme tek başına TV'yi çekmiyor |
+| DR2 (DERLEME kural 10) | Derlemenin **gösterim başına izlenme süresi** (TO × ortalama izleme süresi), serinin en iyi bölümününkinden yüksek | 7. gün; TO ve ortalama izleme süresi (dakika) | 43 dakikalık süre, düşük ortalama izleme yüzdesine rağmen gösterim başına daha çok dakika getiriyor | derleme bölümleri emiyor ama gösterim havuzuna katkısı bölümlerden fazla değil |
+| DR3 (kapak) | Kapak A ("BİRİ KALDI. BİRİ KAÇTI.", insanlı) B'yi ("İLKİ ZEHİRDİ", yalnız nesne) izlenme süresi payında ≥ %55 ile geçer | "Test ve karşılaştır" sonucu | insanlı kapak + seçim çatışması; Marcus MA2 ile birlikte "insansız nesne kapağı zayıf" dersi | nesne kapağı en az eşit: kanıt nesnesi kalıbı güçlenir |

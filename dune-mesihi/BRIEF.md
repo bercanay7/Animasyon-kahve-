@@ -25,13 +25,13 @@ Kullanıcının önerisi (3 Aralık): gündemdeki *Dune* dalgası değerlendiril
   - Kullanıcının son okuması (Kiklop, 3 Aralık; `OKUMA_SESI.md` eğilim 3 "yol arkadaşlığı"): kararı lider verir, bedeli yanındakiler öder. *Dune Mesihi* bunun en büyük ölçekli hâli.
   - Herbert'in sözleri **doğrulanacak**; kaynağıyla, ezberden değil. Adaylar:
     - "Dune Genesis" (*Omni*, Temmuz 1980);
-    - karizmatik liderlerin alnına "sağlığa zararlı olabilir" etiketi;
+    - karizmatik liderlerin alnına "sağlığa zararlı olabilir" etiketi; **(video sohbeti düzeltmesi, K1: Dune Genesis'te değil; UPI, Trott, "Leader of the Dunes", 6 Aralık 1984)**
     - süper kahramanlar insanlık için felakettir.
 - **Kitaptaki bedel adayları** (kaynakta, sayfa ya da bölümle doğrulanacak):
-  - Paul'ün adına yürüyen savaşın bilançosu (kitapta Paul'ün kendi ağzından sayılar);
+  - Paul'ün adına yürüyen savaşın bilançosu (kitapta Paul'ün kendi ağzından sayılar; **K1 düzeltmesi: Stilgar'a söylenir, Korba değil**);
   - kâhinliğin tuzağı: geleceği gören adamın kaçamaması;
   - körleşmesi ve Fremen geleneğiyle çöle yürüyüşü;
-  - Chani'nin ölümü;
+  - Chani'nin ölümü (**K1 düzeltmesi: görüde eksik olan çocuk oğul Leto; görü yalnız bir kız göstermişti**);
   - Stilgar'ın dosttan müride dönüşmesi.
   - Bunların hepsi değil, birkaçı. Sadelik: tek kahraman, tek karşıt, tek mekân.
 - **Okuma:** `OKUMA_SESI.md` usulü.

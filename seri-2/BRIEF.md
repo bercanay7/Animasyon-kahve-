@@ -41,6 +41,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
      - bilim insanlarının bedeli;
      - yazdığı için yargılananlar;
      - kendi hayatını yazan karar anları.
+   - **Kullanıcının getirdiği kaynaktan aday (4 Aralık):** "Deneyin arkasındaki insan" (Muzafer Şerif ve Robbers Cave önde; Tajfel, Kahneman–Tversky, Aronson). Ayrıca ikinci seride denenecek iki yöntem: kaynağı görünür kılmak ve izleyiciyi topluluk anketiyle seçime ortak etmek. Ayrıntı ve talep: `analiz/2026-12-04-bilissel-yanilgilar.md`.
+   - **Senaryo yöntemi önerisi (4 Aralık, merkez):** başlığın soru haritası seslendirmeden önce, kanca gövdeden sonra yazılır ve güvenilirliği bir kaynak nesnesiyle kurar. Bkz. `analiz/2026-12-04-senaryo-cercevesi.md`. Yönetim farkları (madde 6) içinde tartılır.
    - Dinî yargıya bağlı bedel anları riskli ("dinî karşılaştırma yapılmaz"). Hypatia, Bruno ve Spinoza bu yüzden ilk seriden çıkarıldı.
 2. **Her aday için ölçü:**
    - talep (`araclar/talep/talep.py`, niyetli sorgularla, tek kanal uyarısına bakarak);
