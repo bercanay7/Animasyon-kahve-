@@ -68,3 +68,10 @@ Bu video bir deneyin yarısıydı (`analiz/2026-11-23-deney-yon-promptu.md`): ot
 - Kulakla son onay kullanıcıda (`yayin.md` → "Kulakla bakılacaklar").
 - Shorts yapılmadı (adaylar `youtube.md`).
 - Yayın: 2 Aralık 2026 18:00 (kullanıcı, 23 Kasım: Lale'den önce; ilk karar 6 Aralık'tı). Sonuçlar 48. saat (4 Aralık) ve 7. gün (9 Aralık) verisiyle `analiz/tahminler.md` (G1–G3) ve deney tablosuna (`analiz/2026-11-23-deney-yon-promptu.md`) yazılır.
+
+## 48. saat dersleri (4 Aralık 2026; `analiz/2026-12-04-gilgamis-48saat.md`, tarama `analiz/2026-12-04-gilgamis-dersleri-tarama.md`)
+- Kancada bağlamsız alıntı ("Çık şu surlara…") ve üst üste iki soru, kahramanın adı 0:36'da: 0:14–0:28 arasında −17 puan; 0:30 %57 (G1 tutmadı). Aday kural.
+- Şamaş ve Siduri'nin uzun konuşmaları birer −6; olay sahneleri düz. Uzun alıntılanmış öğüt, soyut açıklama gibi davranıyor.
+- Somut kuyruk (surun içi, sandık, tablet) 0 puan/dk (G3 tuttu).
+- Kancayı geçen izleyici kalıyor: gövde 1,3 puan/dk, Studio ikinci yarının tamamını "Önemli an" sayıyor.
+

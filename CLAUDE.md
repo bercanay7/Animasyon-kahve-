@@ -162,6 +162,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Hikâye bitince izleyici gider** (3 video).
   - İksir, abone çağrısı ve bitiş ekranına yönlendirme hikâyenin son anının içinde verilir.
   - İfşadan sonra yorum kısa tutulur.
+  - Hikâyeden sonra gerçek dünyaya geçiş somut bir sahneyle kurulursa tutar, kavram tarihiyle kurulursa düşürür (3 video: Dorian ve Gılgamış kuyruğu 0 puan/dk; Narkissos'un kavram tarihi gövdenin 2,4 katı).
   - Anlatım "… ekranda" diyorsa o kelime bitiş ekranının (son 20 sn) içinde olur; seslendirmeden sonra `süre − 20 ≤ "ekranda"` ölçülür (Sokrates'te 7 sn dışarıda kaldı, film kesildi).
 - **Bakışın senaryo ilkeleri (kullanıcının kararı, 28 Kasım; `kanal/BAKIS.md`; katman: ilke):**
   - Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur; fikre atlamak için hikâye aceleyle geçilmez.
