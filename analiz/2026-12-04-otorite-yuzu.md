@@ -28,3 +28,5 @@ Kaynak: kullanıcının getirdiği bir X gönderisi ("authoritative face" kapakl
 - Kaynak fotoğraflar kamu malı (Commons; `araclar/ASSETS.md`).
 - Tahmin: `analiz/tahminler.md` OY1.
 - **Marcus C (4 Aralık):** önce iptal edildi (Commons "robot policy" 429, Smithsonian istek sınırı; Met, Art Institute ve Cleveland'da sakallı olgun Marcus büstü yok). Kullanıcı büstün görselini gönderince Commons aynı gün yanıt verdi; C üretildi (`filozoflar/marcus/kapak/C.jpg`, foto Bibi Saint-Pol 2007, kamu malı). Fon mozaik olduğu için eşik yerine GrabCut maskesi kullanıldı. Deneme iki videoda: Sokrates (yüz tanınır) ve Marcus (yarı tanınır).
+
+- **Kullanıcının gözü (4 Aralık):** "gerçek kapaklar çok daha klas ve güzel oldu." Kayıt: zevk verisi, test sonucunun yerine geçmez. OY1 iki videoda C > A derse büst kapak ikinci serinin varsayılan adayı olur (yüzü belgeli kişilerde); ayrışırsa tanınırlık ayrımı uygulanır.
