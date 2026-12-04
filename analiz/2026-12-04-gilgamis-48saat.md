@@ -1,6 +1,6 @@
 # Gılgamış, 48. saat (4 Aralık 2026, 18:02; kullanıcının telefon ekran görüntüleri)
 
-"Gılgamış: Öleceğini Bile Bile…" (11:17; yayın 2 Aralık 18:00). Ekranlar ana oturuma geldi, analiz orada yapıldı. Kapak testi ekranı yok.
+"Gılgamış: Öleceğini Bile Bile…" (11:17; yayın 2 Aralık 18:00). Ekranlar ana oturuma geldi, analiz orada yapıldı. **Kapak testi 48. saatte sonuçlanmadı** (kullanıcı, 4 Aralık); 7. günde okunur.
 
 ## Ham veri
 - **Gösterim 1,8 B · TO %3,0** · ortalama izleme **4:33 (%40,3)** · gerçek zamanlı (48 sa) görüntüleme **125**.
@@ -38,5 +38,5 @@ Not: Önemli an ekranında gölgeli bant ızgara çizgisini örttüğü için ar
 3. **TV %28,3:** uzun ve sakin anlatım yine TV'de izleniyor (Mary Stuart %31,6).
 
 ## Karar (başkan, 48. saat)
-- **Paketleme değişmez.** TO %3,0; kapak testi sonucu gelince eklenir.
+- **Paketleme değişmez.** TO %3,0; kapak testi 48. saatte sürüyordu, 7. günde (9 Aralık) okunur.
 - Ders (tek video, kural değil): kancada bağlamsız alıntı. Frankenstein ve Sokrates kancasında aynı şey varsa işaretlenir; ikinci videoda görülürse senaryo kurallarına girer.
