@@ -63,6 +63,8 @@ Kaynaklar (kamu malı antik metinler; alıntılar Yunanca ve Latince özgün met
 
 Not: Anekdotların çoğu olaydan yüzyıllar sonra yazıldı; videoda "bir anlatıya göre" denen yerler tek bir kaynağa dayanır, kaynakların ayrıldığı yerlerde (Epiktetos'un bacağı, Marcus'un mektupları) anlatılar yan yana verilir. Bakışlar, yürüyüşler ve sessizlikler gibi ara sahneler kaynakla çelişmeyen canlandırmadır; tırnak içindeki sözler kaynakların aktarımıdır. Sokrates'in ve Seneca'nın ölümü kaynağın diliyle, ayrıntısız anlatılır. Epiktetos bölümünde imparatorun adı "Nero" diye geçer, sonraki bölümlerde Türkçedeki yaygın biçimiyle "Neron".
 
+Kapak görselleri: Sokrates büstü (Louvre, foto Eric Gaba, kamu malı); Epiktetos, M. Burghers'in gravürü (1715, Wellcome Collection), antik portresi olmadığı için sonradan yapılmış bir tasavvur; Seneca, Antikensammlung Berlin (foto Calidius, CC BY-SA 3.0); Marcus Aurelius büstü (Glyptothek München, foto Bibi Saint-Pol, kamu malı); Aristoteles büstü (Palazzo Altemps, foto Jastrow, kamu malı).
+
 Yapım: Zaman Kuryesi. Animasyon kodla çizildi (kırmızı figürlü ve beyaz zeminli Yunan vazosu, Roma freski). Müzik ve efektler her bölüm için özgün sentez. Anlatım yapay zekâ sesiyle (ElevenLabs, "Emrullah").
 
 #Felsefe #FilozoflarınBedeli #Sokrates

@@ -22,7 +22,7 @@ Videolar depoda yok (`*.mp4` git dışı). Kullanıcının bilgisayarında, tele
 | 4 | Seneca | **19 Aralık** | `seneca-kimdir.mp4` | `filozoflar/seneca/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/seneca/youtube.md` + `yayin.md` |
 | 5 | Marcus Aurelius | **22 Aralık** | `marcus-aurelius-kimdir.mp4` (**4 Aralık yamalı yeni dosya**; eskisi yüklenmez) | `filozoflar/marcus/kapak/A.jpg`, `B.jpg`, `C.jpg` | `marcus.tr.srt` (yeni) | `filozoflar/marcus/youtube.md` + `yayin.md` |
 | 6 | Aristoteles | **25 Aralık** | `aristoteles-kimdir.mp4` | `filozoflar/aristoteles/kapak/adaylar/B_azat.jpg`, `A_ikinci.jpg`, `H_okul.jpg` | klasördeki `.tr.srt` | `filozoflar/aristoteles/youtube.md` + `yayin.md` |
-| 7 | Filozofların bedeli: derleme | **28 Aralık** | `filozoflarin-hayati.mp4` | `filozoflar/derleme/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/derleme/youtube.md` + `yayin.md` |
+| 7 | Filozofların bedeli: derleme | **28 Aralık** | `filozoflarin-hayati.mp4` | `filozoflar/derleme/kapak/A.jpg`, `B.jpg`, `C.jpg` | klasördeki `.tr.srt` | `filozoflar/derleme/youtube.md` + `yayin.md` |
 | 8 | Stanford Hapishane Deneyi | **31 Aralık** | `stanford_youtube.mp4` | `stanford/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `stanford/youtube.md` + `yayin.md` |
 | 9 | Lale Çılgınlığı | **4 Ocak 2027** | `lale-cilginligi_youtube.mp4` | `lale-cilginligi/kapak/kapak_a.jpg`, `kapak_b.jpg` | klasördeki `.tr.srt` | `lale-cilginligi/youtube.md` + `yayin.md` |
 

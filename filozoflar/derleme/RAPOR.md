@@ -210,3 +210,12 @@ Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + is
   3. *Anlatım izini susturup müziği yeniden üretmek:* müziğin kısması anlatım izinden okunduğu için bir cümleyi sesten çıkarmak kredisiz ve temiz (Aristoteles kapanışı, Seneca ve Marcus nefesi).
   4. *Uzun videoda 400 MiB sınırı:* 40 dakikayı aşan teslimde H.265 iki geçiş; AAC sonrası tepe yine ölçülür.
 - **Dal:** `main`'e birleştirmeye hazır. Teslim kopyaları ve ara dosyalar (`is/`, `teslim/`) `.gitignore`'da.
+
+---
+
+## Ek: Kapak C (4 Aralık, kullanıcının önerisi)
+- **İstek:** "Hepsinin büstünü yan yana koyduğumuz bir kapak". Başkanın tartımı: beş büst birebir olmaz (doğru bilgi): Epiktetos'un antik portresi yok, yaygın "Seneca" bronzu büyük olasılıkla Seneca değil. Kullanıcı Epiktetos için tasavvur görseli önerdi; kabul (açıklamada "tasavvur" notu). Seneca için Berlin ikili hermesi (adı yazılı) kullanıldı.
+- **Kapak:** A ile aynı yazı, beş dikey kart (Sokrates, Epiktetos, Seneca, Marcus, Aristoteles; serinin sırası), iki ton + gren (`filozoflar/buste_kapak.py` dili). Vurgu: Sokrates kartı kâsenin turuncusunda ("KALDI." ile aynı renk). Araç `kapak/buste/yap_c.py`, kaynaklar ve lisanslar `kapak/buste/KAYNAK.md` (Seneca fotoğrafı CC BY-SA 3.0; Epiktetos taramasının lisansı doğrulanamadı, atıf verildi).
+- **Test:** parlaklık 27 (rakip medyan 34), kontrast 20 (23), doygunluk %42 (%26); odak tek tepe yazıda. Rakip akışta en yakın rakibe 16 birim: "Antik Yunan Felsefesi" ve "Üç Büyük Filozof" kapakları aynı biçimde (yan yana büstler). Bilinen risk, DR4 ölçüyor. Üçlü "Test ve karşılaştır" (A, B, C).
+- **Simge:** Epiktetos'un koltuk değneği T başı kırpım dışında; Seneca kartında arkadaki çıplak heykel çıkarıldı.
+- **Merkeze:** `araclar/ASSETS.md`'ye üç yeni kaynak (KAYNAK.md), `analiz/tahminler.md`'ye DR4; OY1 denemesinin üçüncü videosu sayılabilir.
