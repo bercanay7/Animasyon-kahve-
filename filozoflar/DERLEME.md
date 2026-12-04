@@ -9,9 +9,9 @@ Kullanıcının önerisi (3 Aralık): seri bitince beş bölüm tek parça hâli
 - **Risk:** derleme, bölümlerin izlenmesini bir miktar emebilir. Bu yüzden her bölümün 7. gün ölçümü alındıktan sonra yayınlanır. Kanalın kendi videolarından derleme "yeniden kullanılmış içerik" sayılmaz. Yine de açıklamanın ilk satırı bunun serinin beş bölümü olduğunu söyler, yeni bir video gibi sunulmaz.
 
 ## Tarih
-**4 Ocak 2027 pazartesi 18:00** (3 Aralık: kullanıcının kararıyla her şey üç gün kaydı; önce 1 Ocak). Resmî tatil kaçtı ama Aristoteles'in 7. gün ölçümü (1 Ocak) derlemeden önce alınır.
+**28 Aralık 2026 pazartesi 18:00** (4 Aralık, kullanıcının önerisi, başkanın kararı: seri biter bitmez ve ilk haftası yılbaşı tatilinde; önce 4 Ocak, ondan önce 1 Ocak). Bedel: Marcus (29 Aralık) ve Aristoteles'in (1 Ocak) 7. gün pencereleri derlemeyle örtüşür; o iki ölçümde not edilir. Aristoteles'in 48. saati (27 Aralık) derlemeden önce alınır.
 
-Takvim (3 Aralık, kullanıcının kararı): 9 Aralık *Dune Mesihi*, seri 13, 16, 19, 22 Aralık (Marcus), 25 Aralık Aristoteles, 28 Aralık Stanford, 31 Aralık Lale, 4 Ocak derleme, 7 Ocak ikinci seri.
+Takvim (3 Aralık, kullanıcının kararı): 9 Aralık *Dune Mesihi*, seri 13, 16, 19, 22 Aralık (Marcus), 25 Aralık Aristoteles, 28 Aralık derleme, 31 Aralık Stanford, 4 Ocak Lale, 7 Ocak ikinci seri (4 Aralık güncellemesi).
 
 ## Kurgu kuralları
 1. **Kaynak.** Her bölüm depodaki kendi hattından yeniden render edilir (`filozoflar/<bölüm>/render.js`, `vo/`, `audio/`). Teslim mp4'leri depoda yok; render için gerekmez. Ses düzeyi beş bölümde aynı olmalı: −14 LUFS, −1 dBTP, birleşimde yeniden ölçülür.

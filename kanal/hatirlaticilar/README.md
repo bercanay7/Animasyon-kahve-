@@ -8,4 +8,4 @@ Neden böyle (27 Kasım 2026): hatırlatıcının kendi açtığı oturuma (crea
 Yeni video için: buraya `NN-video-48.md` ve `NN-video-7.md` ekle, ana oturumdan aynı düzende hatırlatıcı kur.
 
 ## Yayın günü bağlantı hatırlatıcıları (4 Aralık, merkez)
-Her yayın günü 18:30 İstanbul'da merkeze gelir (send_later): bir önceki videonun bitiş ekranı ve sabit yorumu yeni videoya, oynatma listesi, kapak testi açık mı. Günler: 9, 13, 16, 19, 22, 25, 28, 31 Aralık; 4 ve 7 Ocak. Aynı gün Aristoteles 7. gün ölçümü 1 Ocak 12:00'den 18:00'e alındı (diğerleriyle aynı saat).
+Her yayın günü 18:30 İstanbul'da merkeze gelir (send_later): bir önceki videonun bitiş ekranı ve sabit yorumu yeni videoya, oynatma listesi, kapak testi açık mı. Günler: 9, 13, 16, 19, 22, 25 Aralık, 28 Aralık (derleme), 31 Aralık (Stanford), 4 Ocak (Lale), 7 Ocak (seri 2). 4 Aralık: derleme 28 Aralık'a alındı; derleme, Stanford ve Lale ölçüm hatırlatıcıları kaydırıldı. Aynı gün Aristoteles 7. gün ölçümü 1 Ocak 12:00'den 18:00'e alındı (diğerleriyle aynı saat).

@@ -3,7 +3,7 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. YouTube'un kendi zamanlaması kullanıldığı için yükleme bittikten sonra bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **YENİ TARİH (3 Aralık, kullanıcının kararı): 31 Aralık 2026 perşembe 18:00.** Ölçüm: 48. saat 2 Ocak 18:00, 7. gün 7 Ocak. Stanford'un 48. saat ölçümü (30 Aralık) bu video yayına girmeden alınır. Bitiş ekranı video öğesi: Stanford (bir önceki video); 4 Ocak'ta derleme yayına girince "En yeni video". Aşağıdaki eski tarihler geçersiz.
+- **YENİ TARİH (4 Aralık): 4 Ocak 2027 pazartesi 18:00** (derleme 28 Aralık'a alındı; önce 31 Aralık). Ölçüm: 48. saat 6 Ocak 18:00, 7. gün 11 Ocak. Stanford'un 48. saat ölçümü (2 Ocak) bu video yayına girmeden alınır. Bitiş ekranı video öğesi: Stanford (bir önceki video); 7 Ocak'ta ikinci serinin ilk bölümü yayına girince "En yeni video". Aşağıdaki eski tarihler geçersiz.
 - **Uzun video:** **10 Aralık 2026 Perşembe, 18:00** (kullanıcının kararı, 27 Kasım: şerit denemesi için Frankenstein 6 Aralık'a alındı, Lale onun yerine geçti; önceki karar 23 Kasım, 6 Aralık: dört günde bir: Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Lale Çılgınlığı 6 Aralık, sonraki video 10 Aralık).
 - **Ölçüm:** 48. saat 12 Aralık 18:00; 7. gün 17 Aralık (14 Aralık'taki videoyla üst üste biner; bilerek okunur). Frankenstein'ın 48. saat ölçümü (8 Aralık) bu video yayına girmeden alınır.
 - **Shorts (isteğe bağlı):** 13 Aralık (48. saat ölçümünden sonra; eski 8–9 Aralık tarihi 6 Aralık takvimindendi); aday kesitler `youtube.md`.

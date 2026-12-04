@@ -3,8 +3,8 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **Uzun video:** **4 Ocak 2027 pazartesi, 18:00.**
-- Önce: Aristoteles'in 7. gün ölçümü (1 Ocak) ve Lale Çılgınlığı'nın (31 Aralık) 48. saat ölçümü (2 Ocak 18:00) alınır.
+- **Uzun video:** **28 Aralık 2026 pazartesi, 18:00** (4 Aralık; önce 4 Ocak). Ölçüm: 48. saat 30 Aralık 18:00, 7. gün 4 Ocak.
+- Önce: Aristoteles'in 48. saat ölçümü (27 Aralık 18:00) alınır. Marcus ve Aristoteles'in 7. gün pencereleri derlemeyle örtüşür.
 - **Ölçüm:** 48. saat 6 Ocak 18:00, 7. gün 11 Ocak. Tahminler `tahminler.md` (DR1–DR3); merkez `analiz/tahminler.md`'ye taşır.
 
 ## Dosyalar
@@ -34,7 +34,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
    - **Bitiş ekranı: son 20 saniye, 42:41'den sona.** Anlatım 42:35'te biter (Aristoteles'in son sorusu: "Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?"); son 25 sn yalnız müzik. Anlatımda "ekranda" yok.
      - Son kare: açık krem zemin; sol altta (x %12–28, y %44–81) taburede oturan Sokrates, ayağının dibinde kâse. Ortası ve sağı boş.
      - **Büyük öğe ortaya-sağa, küçük öğe onun altına.** "Abone ol" sağ alta. Sokrates figürü solda kalır, örtülmez.
-   - **Büyük öğe:** 4–7 Ocak "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (merkezin kararı). 7 Ocak'ta ikinci serinin ilk bölümüne çevrilir (merkezin işi, panoda).
+   - **Büyük öğe:** 28 Aralık–7 Ocak "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (merkezin kararı). 7 Ocak'ta ikinci serinin ilk bölümüne çevrilir (merkezin işi, panoda).
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
 4. **Görünürlük:** Planla → 04.01.2027, 18:00 (GMT+3) → **Planla**.
 

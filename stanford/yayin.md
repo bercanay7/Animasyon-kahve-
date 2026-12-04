@@ -3,7 +3,7 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptığı için yükleme bitince bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **TARİH BELİRSİZ (3 Aralık, kullanıcının kararı):** video tamponda; seri sonrası yol merkezde planlanıyor. Aşağıdaki tarihler geçersiz; yeni tarih verilince bu satır güncellenir.
+- **YENİ TARİH (4 Aralık): 31 Aralık 2026 perşembe 18:00** (3 Aralık'ta 28 Aralık; derleme o yuvaya alındı). Ölçüm: 48. saat 2 Ocak 18:00, 7. gün 7 Ocak. Derlemenin 48. saat ölçümü (30 Aralık) bu video yayına girmeden alınır. Aşağıdaki eski tarihler geçersiz.
 - **Uzun video (öneri):** 18 Aralık 2026 Cuma, 18:00. Dört günde bir düzeninin sıradaki yuvası (Çernobil'in Çayı 14 Aralık). Takvim kullanıcının; video başka güne alınırsa yalnız bu satırla ölçüm günleri değişir.
 - **Ölçüm:** 48. saat 20 Aralık 18:00, 7. gün 25 Aralık. Çernobil'in 48. saat ölçümü (16 Aralık) bu video yayına girmeden alınır.
 

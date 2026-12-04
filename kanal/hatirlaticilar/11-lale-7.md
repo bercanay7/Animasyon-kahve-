@@ -2,7 +2,7 @@
 
 Zaman Kuryesi YouTube kanalının ölçüm görevi (kullanıcının isteği; hatırlatıcıdan açıldı). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), analiz/tahminler.md (L1–L3), Lale'nin 48. saat analizi, analiz/2026-11-23-deney-yon-promptu.md, kanal/OLCUTLER_GECMIS.md. Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
-GÖREV: Lale Çılgınlığı'nın 7. günü (yayın 31 Aralık; derleme 4 Ocak'ta, ikinci serinin ilk bölümü 7 Ocak'ta çıktı).
+GÖREV: Lale Çılgınlığı'nın 7. günü (yayın 4 Ocak 2027; ikinci serinin ilk bölümü 7 Ocak'ta çıktı, pencere örtüşüyor).
 1. İste: kapak testi, Genel Bakış, Erişim, Etkileşim, Kitle.
 2. L1–L3'ü yeniden kontrol et; deney tablosunun Lale 7. gün satırı; deneyin (ayrıntılı prompt mu, yalnız yön mü) ilk çift sonucunu açıkça söyle.
 3. Lale analizine "7. gün", kanal/OLCUTLER_GECMIS.md, tablolar.

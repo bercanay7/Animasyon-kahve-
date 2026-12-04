@@ -2,7 +2,7 @@
 
 Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; "Filozofların bedeli" serisinin merkez sohbeti açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), filozoflar/DERLEME.md, filozoflar/derleme/yayin.md ve RAPOR.md, analiz/tahminler.md (derleme DR1–DR3, beş bölümün tahminleri, şerit Ş1–Ş2), kanal/OLCUTLER_GECMIS.md ve beş bölümün 7. gün analizleri (analiz/). Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
-GÖREV: derlemenin 48. saati (yayın 4 Ocak 2027 pazartesi 18:00; 43:00,7; tarih değiştiyse sor). İkinci serinin ilk bölümü 7 Ocak'ta çıkıyor; bu ölçüm ondan önce alınır.
+GÖREV: derlemenin 48. saati (yayın 28 Aralık 2026 pazartesi 18:00; 43:00,7; tarih değiştiyse sor). Stanford 31 Aralık'ta çıkıyor; bu ölçüm ondan önce alınır.
 1. İste: Genel Bakış, Erişim (TO, gösterim, trafik kaynakları), Etkileşim (elde tutma eğrisi, ortalama izleme süresi dakika), Kitle (cihaz türü: TV payı), kapak testi (A/B).
 2. Eğriyi elde_tutma.py ile oku (filozoflar/derleme altındaki birleşik SRT). Hangi bölüm damgasında en çok kayıp var; levhalarda düşüş var mı?
 3. DR1–DR3'ün ilk okuması (kesin sonuç 7. günde). Derleme bölümlerin izlenmesini emiyor mu: beş bölümün son 48 saatteki görüntülemeleri.

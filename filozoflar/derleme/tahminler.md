@@ -1,6 +1,6 @@
 # Derleme: tahminler (yayından önce yazıldı, 3 Aralık; merkez `analiz/tahminler.md`'ye taşır)
 
-Yayın 4 Ocak 2027 18:00. Ölçüm: 48. saat 6 Ocak 18:00, 7. gün 11 Ocak. Karşılaştırma bölümlerin kendi 7. gün değerleriyle (Studio: Kitle → Cihaz türü; Erişim → Gösterimler ve izlenme süresi).
+Yayın 28 Aralık 2026 18:00 (4 Aralık; önce 4 Ocak). Ölçüm: 48. saat 30 Aralık 18:00, 7. gün 4 Ocak. Bölümlerin 7. gün değerleri (Aristoteles 1 Ocak) derlemenin 7. gününden önce gelir. Karşılaştırma bölümlerin kendi 7. gün değerleriyle (Studio: Kitle → Cihaz türü; Erişim → Gösterimler ve izlenme süresi).
 
 | # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
 |---|---|---|---|---|

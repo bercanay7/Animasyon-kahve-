@@ -36,7 +36,7 @@ Videolar depoda değil (teslim kopyaları kullanıcıya gönderildi; kalıcı ye
      - Son kare: açık krem zemin; sol altta (x %12–28, y %44–81) taburede oturan Sokrates (beyaz zeminli lekythos çizgisi), ayağının dibinde kâse. Karenin orta ve sağı boş.
      - **Büyük öğe (oynatma listesi "Filozofların bedeli") ortaya-sağa, küçük öğe (Sokrates videosu) onun altına ya da sağına.** "Abone ol" düğmesi sağ alta. Sokrates figürü solda kalır, örtülmez.
    - **İkinci öğe:** "Belirli video: Sokrates" (son başa döner; anlatım bunu adıyla vaat ediyor).
-   - Serinin ardından bağlantı merkezden gelecek (Stanford 26 Aralık'ta çıkmıyor; tampon tarihsiz).
+   - Serinin ardından bağlantı merkezden gelecek (28 Aralık'ta derleme çıkar; Aristoteles'in bitiş ekranının ikinci öğesi o gün derleme olabilir, merkez bağlar).
 4. **Görünürlük:** Planla → 25.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
