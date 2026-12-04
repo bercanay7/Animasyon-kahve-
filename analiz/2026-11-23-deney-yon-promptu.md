@@ -33,7 +33,7 @@
 | Kullanıcının üretim sırasındaki düzeltme sayısı | | |
 | Atlanan kanal kuralı (başkanın ya da Fable'ın yakaladığı) | | |
 | Kullanıcının kendi notu (1–10, "videoyu beğendin mi") | | |
-| 48. saat: 0:30'da kalan, ortalama izlenme %, TO | | |
+| 48. saat: 0:30'da kalan, ortalama izlenme %, TO | | %57 (Studio %59) · %40,3 · %3,0 |
 | Yayın (sıra 23 Kasım'da değişti) | 10 Aralık (27 Kasım: Frankenstein'la yer değiştirdi) | 2 Aralık (Dorian'dan sonra) |
 | 7. gün: aynı ölçüler | | |
 
