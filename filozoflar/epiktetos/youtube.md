@@ -51,6 +51,6 @@ Yapım:
 epiktetos, epiktetos kimdir, epiktetos'un hayatı, epiktetos hikayesi, stoacılık nedir, stoacılık, stoacı felsefe, epaphroditos, neron, nero, kölelikten filozofluğa, enkheiridion, düşünceler ve sohbetler, hierapolis, pamukkale, seneca, filozofların bedeli, zaman kuryesi
 
 ## Sabit yorum
-Herkesin anlattığı "kıracaksın" sahnesini Epiktetos'un kendisi hiç anlatmamış. Bilinen ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri. Epiktetos'un bacağı için kurduğu tek cümle şu: "Tek bir bacak yüzünden mi dünyaya kızacaksın?" Bu cümleden hemen önce Sokrates'i anıyor: "Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu." Başına gelen kötülüğün bir suçlusu yoksa öfkeni nereye koyarsın? Yaz. Sıradaki bölüm Seneca: ölüm emrini öğrencisi Neron gönderdi. 16 Aralık'ta.
+Herkesin anlattığı "kıracaksın" sahnesini Epiktetos'un kendisi hiç anlatmamış. Bilinen ilk anlatan, ölümünden yarım yüzyıl sonra yazan biri. Epiktetos'un bacağı için kurduğu tek cümle şu: "Tek bir bacak yüzünden mi dünyaya kızacaksın?" Bu cümleden hemen önce Sokrates'i anıyor: "Sokrates hapiste değildi, çünkü orada isteyerek kalıyordu." Başına gelen kötülüğün bir suçlusu yoksa öfkeni nereye koyarsın? Yaz. Sıradaki bölüm Seneca: ölüm emrini öğrencisi Neron gönderdi. 19 Aralık'ta.
 
 (Merkez, Sokrates videosunun sabit yorumuna I.12.23 cümlesini ve bu videonun adresini ekler. Bu metin bu videonun tarafıdır.)
