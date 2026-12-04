@@ -3,3 +3,4 @@ vo/*.wav
 audio/*.wav
 .parts*/
 teslim/*.mp4
+vo/yama/*.wav
