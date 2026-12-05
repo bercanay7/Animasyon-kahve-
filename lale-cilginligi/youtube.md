@@ -45,6 +45,7 @@ Görseller (kamu malı)
 - Floraes Mallewagen (1637), Crispijn van de Passe II'ye atfedilir: Rijksmuseum, RP-P-OB-77.710 (CC0). Yalnız iki ayrıntı: "Comparity der Bloemisten tot Harlem" köşe resmi ve yere düşmüş, adları yazılı laleler.
 - Semper Augustus lalesi, anonim suluboya (1640 öncesi): Norton Simon Müzesi (Wikimedia Commons, kamu malı).
 - Belgelerdeki Osmanlıca adlar ve fiyatlar Latin harfli aktarımdır (Aktepe'nin yayımladığı listeden); belgenin kendisi gösterilmedi.
+- Kapak görseli: Jacob Marrel, "Four Tulips" (1635–45, suluboya), The Metropolitan Museum of Art (kamu malı).
 
 Yapım
 - Anlatım: yapay zekâ sesi (ElevenLabs, "Emrullah").

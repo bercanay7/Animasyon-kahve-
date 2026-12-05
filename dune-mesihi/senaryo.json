@@ -1,0 +1,336 @@
+{
+ "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile)",
+ "revizyon": "rev4 (3 Aralık 2026): kullanıcının kararıyla mesih/kutsal savaş/cihad kitabın sözü olarak; rev3: Fable senaryo okuması (fable/senaryo_okumasi.md, 5 engelleyici) işlendi; rev2 kaynak ikinci turu",
+ "not": "İskelet Harmon. Alıntılar İngilizce özgünden kendi Türkçemiz. 'Mesih', 'kutsal savaş' ve 'cihad' (bir kez, D02, kitabın sözü olarak) kullanıcının kararıyla; Hitler adı yok; ölü sayısıyla 'cihad' aynı cümlede yok.",
+ "segments": [
+  {
+   "id": "A01",
+   "bolum": "Kanca",
+   "tts": "[calmly] Bu adam kör. Ama hâlâ görüyor: kendi adına ölecek insanları.",
+   "alt": "Bu adam kör. Ama hâlâ görüyor: kendi adına ölecek insanları.",
+   "kaynak": "K4–K5. Kapak B'nin vaadi ilk cümlede; kısaltıldı ki A02 ilk 5 sn'ye girsin (Fable 13).",
+   "isaret": "T merak M1"
+  },
+  {
+   "id": "A02",
+   "bolum": "Kanca",
+   "tts": "[calmly] Her şeyi önceden gördü, yine de kaçamadı. Bir tek şeyi görmedi.",
+   "alt": "Her şeyi önceden gördü, yine de kaçamadı. Bir tek şeyi görmedi.",
+   "kaynak": "K3, K7. Kapak A ve başlığın vaadi.",
+   "isaret": "T merak M2, M3"
+  },
+  {
+   "id": "A03",
+   "bolum": "Kanca",
+   "tts": "[calmly] Frenk Hörbırt'ın bin dokuz yüz altmış dokuz romanı Dün Mesihi; kitabın sonu bu videoda anlatılıyor.",
+   "alt": "Frank Herbert'in 1969 romanı Dune Mesihi; kitabın sonu bu videoda anlatılıyor.",
+   "kaynak": "K11. Kimlik + sürpriz uyarısı tek cümle, 'ben'siz; soru öncesine alındı ki soru doğrudan hikâyeye bağlansın (Fable 11). Film bilgisi ekrandaki küçük notta ve açıklamada."
+  },
+  {
+   "id": "A04",
+   "bolum": "Kanca",
+   "tts": "[calmly] Ben bu hikâyede geleceği bilen bir adama bakıyorum, ve bir soruya: Sonunu bildiğin bir yolu yürürsen, o yolu sen mi seçmiş olursun?",
+   "alt": "Ben bu hikâyede geleceği bilen bir adama bakıyorum, ve bir soruya: Sonunu bildiğin bir yolu yürürsen, o yolu sen mi seçmiş olursun?",
+   "kaynak": "Kurye 'ben' 1. Kullanıcının okuması.",
+   "isaret": "T merak M4"
+  },
+  {
+   "id": "B01",
+   "bolum": "İmparator",
+   "tts": "[calmly] Pol Atreydis yıllar önce çölde bir kaçaktı. Fremen denen çöl halkı onu saklamış, onunla birlikte savaşmıştı.",
+   "alt": "Paul Atreides yıllar önce çölde bir kaçaktı. Fremen denen çöl halkı onu saklamış, onunla birlikte savaşmıştı.",
+   "kaynak": "Dune (1965). K12: sayı yok.",
+   "isaret": "A yeni ad: Fremen"
+  },
+  {
+   "id": "B02",
+   "bolum": "İmparator",
+   "tts": "[calmly] Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
+   "alt": "Şimdi bilinen evrenin imparatoru; Fremenler için de bir mesih. Çöl gezegeninde, taştan bir sarayda yaşıyor.",
+   "kaynak": "Kitabın genel durumu."
+  },
+  {
+   "id": "B03",
+   "bolum": "İmparator",
+   "tts": "[calmly] Yanında iki kişi var. Biri Çani: çölde tanıyıp sevdiği Fremen kadın. Öteki Stilgar: onu ilk günden koruyan çöl reisi, şimdi sarayın en yakın adamı.",
+   "alt": "Yanında iki kişi var. Biri Chani: çölde tanıyıp sevdiği Fremen kadın. Öteki Stilgar: onu ilk günden koruyan çöl reisi, şimdi sarayın en yakın adamı.",
+   "kaynak": "Kişiler (Fable 12: Stilgar'ın bugünkü yeri ekildi).",
+   "isaret": "A yeni ad: Chani, Stilgar"
+  },
+  {
+   "id": "B04",
+   "bolum": "İmparator",
+   "tts": "[calmly] Bir de imparatoriçesi var: yenilen eski imparatorun kızı. Pol onunla yalnızca bir antlaşma için evlendi; çocukları yok.",
+   "alt": "Bir de imparatoriçesi var: yenilen eski imparatorun kızı. Paul onunla yalnızca bir antlaşma için evlendi; çocukları yok.",
+   "kaynak": "Irulan (adsız): Dune'un sonu (Shaddam IV'ün kızı, siyasi evlilik). Fable 12'nin 'vâris istiyor' önerisi birincil satırla doğrulanamadı: yerine olgu (evlilik antlaşma, çocuk yok)."
+  },
+  {
+   "id": "C01",
+   "bolum": "Hesap",
+   "tts": "[calmly] Pol'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor.",
+   "alt": "Paul'ün adına bir kutsal savaş yürüyor. Onun adını taşıyan Fremen orduları gezegenden gezegene ilerliyor.",
+   "kaynak": "Arka plan. 'Kutsal savaş' kullanıcının kararıyla, kitabın dünyasında (merkez, 3 Aralık)."
+  },
+  {
+   "id": "C02",
+   "bolum": "Hesap",
+   "tts": "[calmly] Bir gün Pol, Stilgar'a eski tarih kayıtlarını okutuyor. Eski bir fatihin adını anıyor. Stilgar soruyor: O da imparatorluk askerlerinden miydi, efendim?",
+   "alt": "Bir gün Paul, Stilgar'a eski tarih kayıtlarını okutuyor. Eski bir fatihin adını anıyor. Stilgar soruyor: O da imparatorluk askerlerinden miydi, efendim?",
+   "kaynak": "K2 (✔ başkan sırası; Fable 3): Cengiz Han için 'Was he of the Sardaukar, m'Lord?' Ad yok."
+  },
+  {
+   "id": "C03",
+   "bolum": "Hesap",
+   "tts": "[calmly] Pol ona milyonlarla ölçülen ölüleri sayıyor. Stilgar: Pek etkileyici sayılar değil, efendim.",
+   "alt": "Paul ona milyonlarla ölçülen ölüleri sayıyor. Stilgar: Pek etkileyici sayılar değil, efendim.",
+   "kaynak": "K2: 'Not very impressive statistics, m'Lord.' (✔ başkan, B87). İkinci ad (Hitler) ve 'altı milyon' söylenmez (merkez, durdurucu)."
+  },
+  {
+   "id": "C04",
+   "bolum": "Hesap",
+   "tts": "[calmly] Sonra Pol kendi hesabını yapıyor: En temkinli tahminle altmış bir milyar insan öldürdüm.",
+   "alt": "Sonra Paul kendi hesabını yapıyor: En temkinli tahminle altmış bir milyar insan öldürdüm.",
+   "kaynak": "K1 B87 s. 135–136 'at a conservative estimate, I've killed sixty-one billion'. Sayı ayrı cümle (Fable 7).",
+   "isaret": "bedelin sayısı"
+  },
+  {
+   "id": "C05",
+   "bolum": "Hesap",
+   "tts": "[calmly] Doksan gezegende canlı bırakmadım. Beş yüz gezegenin direncini kırdım. Kırk inancın mensuplarını yok ettim.",
+   "alt": "Doksan gezegende canlı bırakmadım. Beş yüz gezegenin direncini kırdım. Kırk inancın mensuplarını yok ettim.",
+   "kaynak": "K1: 'sterilized ninety planets, completely demoralized five hundred others', 'wiped out the followers of forty religions' (sterilized → canlı bırakmadım; 'bütün' çıktı: Fable 7, 15). Görüntüde gerçek din simgesi yok."
+  },
+  {
+   "id": "C06",
+   "bolum": "Hesap",
+   "tts": "[calmly] Bir zamanlar çölde Pol'le yan yana yürüyen adam bu sayıları dinliyor ve ona yine efendim diyor.",
+   "alt": "Bir zamanlar çölde Paul'le yan yana yürüyen adam bu sayıları dinliyor ve ona yine efendim diyor.",
+   "kaynak": "K9 ('superstitious awe'). Olaydan sonra tek çıkarım; 'yalnızca' yok (Fable 12)."
+  },
+  {
+   "id": "D01",
+   "bolum": "Koridor",
+   "tts": "[calmly] Peki neden durdurmuyor? Pol geleceği görüyor; tek bir geleceği değil, önündeki bütün yolları. Kitap buna görü diyor.",
+   "alt": "Peki neden durdurmuyor? Paul geleceği görüyor; tek bir geleceği değil, önündeki bütün yolları. Kitap buna görü diyor.",
+   "kaynak": "Kehanet. 'görü' kelimesi kurulur (Fable 12).",
+   "isaret": "T merak M2 tekrar"
+  },
+  {
+   "id": "D02",
+   "bolum": "Koridor",
+   "tts": "[calmly] Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti.",
+   "alt": "Bir gün her şeyi bırakıp kaçmayı düşünüyor. Sonra kendine bunun faydasız olduğunu söylüyor: Kitabın deyişiyle cihad, onun hayaletinin peşinden gelecekti.",
+   "kaynak": "K3 B87 s. 45–46 'It was a useless thought, and he knew it. The Jihad would follow his ghost.' Paul'ün düşüncesi olarak işaretli (Fable 8)."
+  },
+  {
+   "id": "D03",
+   "bolum": "Koridor",
+   "tts": "[calmly] Ona göre adı ondan büyümüştü. Ölse de kaybolsa da, savaş onun adıyla yürüyecekti.",
+   "alt": "Ona göre adı ondan büyümüştü. Ölse de kaybolsa da, savaş onun adıyla yürüyecekti.",
+   "kaynak": "K3 'His name would remain behind…' (aktarım; 'ona göre' Fable 8)."
+  },
+  {
+   "id": "D04",
+   "bolum": "Koridor",
+   "tts": "[calmly] Benim gözümde bu bir dar geçit: gördüğü bütün yollar sonunda aynı yere çıkıyor, ve Pol o geçidin içinde yürüyor.",
+   "alt": "Benim gözümde bu bir dar geçit: gördüğü bütün yollar sonunda aynı yere çıkıyor, ve Paul o geçidin içinde yürüyor.",
+   "kaynak": "Kuryenin imgesi, işaretli (Fable 8; kitapta karşılığı yok). Görüntü kuralı 'dar koridor'. 'ben' sayımına girmez (yorum işareti), ama kısa.",
+   "isaret": "M imge (işaretli)"
+  },
+  {
+   "id": "E01",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Bir gün Çani soruyor: Çöle, kendi halkımızın arasına dönecek miyiz? Pol evet diyor, ve içinden geçiriyor: Bedelini ödemeliyim.",
+   "alt": "Bir gün Chani soruyor: Çöle, kendi halkımızın arasına dönecek miyiz? Paul evet diyor, ve içinden geçiriyor: Bedelini ödemeliyim.",
+   "kaynak": "K15 (✔ başkan 'Will we go back to the Sietch?' Chani pressed. 'Yes,' he whispered; 'I must pay the price' Fable dört baskı). Kitabın sırası: hamilelikten önce (Fable 2).",
+   "isaret": "TEPKİ 1 (kabul)"
+  },
+  {
+   "id": "E02",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Yıllardır imparatoriçe, Çani'nin yemeğine gizlice bir ilaç katıyor: Çani'nin çocuğu olmasın diye.",
+   "alt": "Yıllardır imparatoriçe, Chani'nin yemeğine gizlice bir ilaç katıyor: Chani'nin çocuğu olmasın diye.",
+   "kaynak": "K6 B75 s. 17–18, B87 s. 193."
+  },
+  {
+   "id": "E03",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Sonunda Çani hamile kalıyor. Pol'ün görüsü doğacak çocuğu da gösteriyor: bir kız.",
+   "alt": "Sonunda Chani hamile kalıyor. Paul'ün görüsü doğacak çocuğu da gösteriyor: bir kız.",
+   "kaynak": "K6; K7 ('contained only a daughter'). M3 ekilir.",
+   "isaret": "T merak M3"
+  },
+  {
+   "id": "E04",
+   "bolum": "Çocuk",
+   "tts": "[calmly] Ve Çani'nin doğumda öleceğini.",
+   "alt": "Ve Chani'nin doğumda öleceğini.",
+   "kaynak": "K15: 'This was the way the vision went. Chani is dead.' (ölüm görüde vardı).",
+   "isaret": "bedel ekilir"
+  },
+  {
+   "id": "F01",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Bir gece Pol eski bir askerinin evine çağrılıyor. Görüsünde o evi görmüş, orada ne olacağını biliyor. Yine de gidiyor.",
+   "alt": "Bir gece Paul eski bir askerinin evine çağrılıyor. Görüsünde o evi görmüş, orada ne olacağını biliyor. Yine de gidiyor.",
+   "kaynak": "K14 B87 'Otheym's house, Fate's house' (✔ başkan). Otheym adsız (Fable 12)."
+  },
+  {
+   "id": "F02",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Patlama oluyor. Pol'ün içinden şu geçiyor: Olması gerektiği gibi oldu. Biri bağırıyor: Taş yakıcı!",
+   "alt": "Patlama oluyor. Paul'ün içinden şu geçiyor: Olması gerektiği gibi oldu. Biri bağırıyor: Taş yakıcı!",
+   "kaynak": "K14 'It went the way it must. Stone burner! someone screamed.' (✔ başkan)."
+  },
+  {
+   "id": "F03",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Taş yakıcı, patladığı yerdekilerin gözlerini yakan bir silah. Pol kör oluyor; yanındaki askerler de.",
+   "alt": "Taş yakıcı, patladığı yerdekilerin gözlerini yakan bir silah. Paul kör oluyor; yanındaki askerler de.",
+   "kaynak": "K4.",
+   "isaret": "bedel"
+  },
+  {
+   "id": "F04",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Fremen yasası açık: Kör bir adam çöle bırakılır.",
+   "alt": "Fremen yasası açık: Kör bir adam çöle bırakılır.",
+   "kaynak": "K5 'a blind man should be abandoned in the desert' (✔ başkan).",
+   "isaret": "bedel"
+  },
+  {
+   "id": "F05",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Ama Pol gözsüz yürüyor, odadakileri tanıyor, bir sonraki adımı biliyor. Görü sürüyor. Ve şöyle diyor: Körlerin çöle bırakılması yasası yalnızca körler içindir. Ben kör değilim.",
+   "alt": "Ama Paul gözsüz yürüyor, odadakileri tanıyor, bir sonraki adımı biliyor. Görü sürüyor. Ve şöyle diyor: Körlerin çöle bırakılması yasası yalnızca körler içindir. Ben kör değilim.",
+   "kaynak": "K5b 'Muad'dib's blind-sight' (B87); 'applies only to the blind. I am not blind.' (✔ başkan, Fable). M1'in cevabı olay (Fable 14). Yapay göz cümlesi çıktı: birincil satır yok (Fable)."
+  },
+  {
+   "id": "F06",
+   "bolum": "Taş yakıcı",
+   "tts": "[calmly] Bence kitabın en korkunç anı bu: gözlerini kaybeden adam, hapsini kaybetmiyor.",
+   "alt": "Bence kitabın en korkunç anı bu: gözlerini kaybeden adam, hapsini kaybetmiyor.",
+   "kaynak": "Kurye 'ben' 2 (yargı, bedel anı).",
+   "isaret": "BEDEL; M yorum (işaretli)"
+  },
+  {
+   "id": "G01",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Doğum vakti geliyor. Pol dışarıda bekliyor. Ne olacağını biliyor.",
+   "alt": "Doğum vakti geliyor. Paul dışarıda bekliyor. Ne olacağını biliyor.",
+   "kaynak": "K7, K15. Paul doğum odasında değil (Fable 1)."
+  },
+  {
+   "id": "G02",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Bir asker geliyor: Doğum, efendim. Pol ondan önce söylüyor: Öldü. Sesini duydum.",
+   "alt": "Bir asker geliyor: Doğum, efendim. Paul ondan önce söylüyor: Öldü. Sesini duydum.",
+   "kaynak": "Fable 1 (✔ başkan 'It was the birth, m'Lord, Tandis husked'); Paul 'Is dead… I heard her call' (Fable, beş baskı).",
+   "isaret": "bedel"
+  },
+  {
+   "id": "G03",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] İçeri giriyor. İki bebek var. Kitap onun aklından şunu geçiriyor: Görü yalnızca bir kız göstermişti.",
+   "alt": "İçeri giriyor. İki bebek var. Kitap onun aklından şunu geçiriyor: Görü yalnızca bir kız göstermişti.",
+   "kaynak": "K7 B75 s. 240–241 'Two babies! The vision had contained but one' / 'only a daughter' (✔ başkan). M3'ün cevabı."
+  },
+  {
+   "id": "G04",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Pol'ün göremediği tek şey, kendi oğluydu.",
+   "alt": "Paul'ün göremediği tek şey, kendi oğluydu.",
+   "kaynak": "Başlığın karşılığı (Leto). Fable 10 yan notu: 'tek şey' başlık için kalır.",
+   "isaret": "başlık"
+  },
+  {
+   "id": "G05",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Görü onu en gerekli yerde yarı yolda bırakmıştı.",
+   "alt": "Görü onu en gerekli yerde yarı yolda bırakmıştı.",
+   "kaynak": "'ilk kez' çıktı (Fable 10)."
+  },
+  {
+   "id": "G06",
+   "bolum": "Görünün sonu",
+   "tts": "[calmly] Ve kendine şunu söylüyor: Başka yol yoktu. Bu ölüm Çani için daha çabuktu, daha merhametliydi; düşmanları çocuklarını rehin alacak, onu bir kafeste sergileyecekti.",
+   "alt": "Ve kendine şunu söylüyor: Başka yol yoktu. Bu ölüm Chani için daha çabuktu, daha merhametliydi; düşmanları çocuklarını rehin alacak, onu bir kafeste sergileyecekti.",
+   "kaynak": "K16 (✔ başkan 'held our children hostage, displayed you in a cage'; Fable beş baskı: önce 'There was no other way', sonra 'quicker… and kinder'). Paul'ün kendi gerekçesi olarak (Fable 8).",
+   "isaret": "M (okumanın kanıtı)"
+  },
+  {
+   "id": "H01",
+   "bolum": "Çöl",
+   "tts": "[calmly] Pol iki çocuğuna ad veriyor; oğluna kendi babasının adını.",
+   "alt": "Paul iki çocuğuna ad veriyor; oğluna kendi babasının adını.",
+   "kaynak": "K7 'Let my son be called Leto for my father'."
+  },
+  {
+   "id": "H02",
+   "bolum": "Çöl",
+   "tts": "[calmly] Sonra Fremen yasasına uyuyor: körler çöle gider. Pol tek başına çöle yürüyor.",
+   "alt": "Sonra Fremen yasasına uyuyor: körler çöle gider. Paul tek başına çöle yürüyor.",
+   "kaynak": "K8 (özet: yürüyüş; 'kör değilim' ile çelişmesin diye 'kör bir adam olarak' çıktı: Fable 10).",
+   "isaret": "TEPKİ"
+  },
+  {
+   "id": "H03",
+   "bolum": "Çöl",
+   "tts": "[calmly] Onu çölün kenarına kadar götüren asker dönüyor ve Pol'ün arkasından seslendiği sözü aktarıyor: Artık özgürüm.",
+   "alt": "Onu çölün kenarına kadar götüren asker dönüyor ve Paul'ün arkasından seslendiği sözü aktarıyor: Artık özgürüm.",
+   "kaynak": "K8: 'When he left me, he called back. Now I am free were his words' (✔ başkan, Tandis aktarıyor; Fable 9).",
+   "isaret": "TEPKİ (söz)"
+  },
+  {
+   "id": "I01",
+   "bolum": "İki okur",
+   "tts": "[calmly] Hörbırt bu kitabı yazdığında, Dün'ü ilk yayımlayan derginin editörü Con Kembıl onu reddetti.",
+   "alt": "Herbert bu kitabı yazdığında, Dune'u ilk yayımlayan derginin editörü John Campbell onu reddetti.",
+   "kaynak": "H4b. Okuyucu sahnesi: mektup."
+  },
+  {
+   "id": "I02",
+   "bolum": "İki okur",
+   "tts": "[calmly] Mektubunda Pol'ü, kendi iradesine karşı, acımasız ve yıkıcı bir kaderin elinde çaresiz bir piyon olarak görüyordu. Okurlar kahraman istiyordu, anti-kahraman değil.",
+   "alt": "Mektubunda Paul'ü, kendi iradesine karşı, acımasız ve yıkıcı bir kaderin elinde çaresiz bir piyon olarak görüyordu. Okurlar kahraman istiyordu, anti-kahraman değil.",
+   "kaynak": "H4b: Campbell, 12 Ağustos 1968 (The Road to Dune, 2005; O'Reilly, Frank Herbert, 1981). Tırnaksız aktarım."
+  },
+  {
+   "id": "I03",
+   "bolum": "İki okur",
+   "tts": "[calmly] Hörbırt ise yıllar sonra, bin dokuz yüz seksende, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
+   "alt": "Herbert ise yıllar sonra, 1980'de, bu kitabın ilk kitabın temasını bilerek tersine çevirdiğini yazdı: Süper kahramanlar insanlık için bir felakettir; yaptıkları hatalar pek çoğumuzu felakete sürükler.",
+   "kaynak": "H2 'Dune Messiah performs a classic inversion of the theme' + H1 (Omni, Temmuz 1980, s. 72 ve 74; iki cümle birleşik aktarım). Fable 4–5: 'on bir yıl' ve kaynaksız düşünce çıktı. I05 çıktı (Fable 14)."
+  },
+  {
+   "id": "J01",
+   "bolum": "Kapanış",
+   "tts": "[calmly] Pol çöle yürüdü ve özgür olduğunu söyledi. Bu adımı da önceden görmüş müydü? Kitap bunu söylemiyor.",
+   "alt": "Paul çöle yürüdü ve özgür olduğunu söyledi. Bu adımı da önceden görmüş müydü? Kitap bunu söylemiyor.",
+   "kaynak": "Olay kapanır, hüküm açık (Fable 9: 'kitap söylemiyor' yalnız görü için).",
+   "isaret": "M4 cevabı (olay)"
+  },
+  {
+   "id": "J02",
+   "bolum": "Kapanış",
+   "tts": "[calmly] Bir okumaya göre o yürüyüş, görünün göstermediği ilk adımdı. Bir başkasına göre koridorun son metresi.",
+   "alt": "Bir okumaya göre o yürüyüş, görünün göstermediği ilk adımdı. Bir başkasına göre koridorun son metresi.",
+   "kaynak": "İşaretli okuma (iki yön).",
+   "isaret": "M yorum"
+  },
+  {
+   "id": "J03",
+   "bolum": "Kapanış",
+   "tts": "[calmly] Sonunu bildiğin bir yolu yürürsen, onu sen mi seçmiş olursun?",
+   "alt": "Sonunu bildiğin bir yolu yürürsen, onu sen mi seçmiş olursun?",
+   "kaynak": "A04'ün sorusu aynı sözcüklerle (Fable 14: son başa döner)."
+  },
+  {
+   "id": "J04",
+   "bolum": "Kapanış",
+   "tts": "[calmly] Yarattığı şey kendinden büyüyen bir adam daha var: Viktor Frankenştayn. Onun hikâyesi şimdi ekranda.",
+   "alt": "Yarattığı şey kendinden büyüyen bir adam daha var: Victor Frankenstein. Onun hikâyesi şimdi ekranda.",
+   "kaynak": "Bitiş ekranı Frankenstein (merkez); D03 'adı ondan büyümüştü' ile bağ (Fable 14). 'ekranda' son 20 sn içinde ölçülecek."
+  }
+ ]
+}

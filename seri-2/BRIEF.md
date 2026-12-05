@@ -14,8 +14,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
 - `filozoflar/DERLEME.md`: seri sonrası takvim
 
 ## Takvim
-- Takvim (3 Aralık): Dune 9 Aralık, seri 13–25 Aralık (Sokrates 13, Epiktetos 16, Seneca 19, Marcus 22, Aristoteles 25), Stanford 28, Lale 31 Aralık, derleme 4 Ocak.
-- Yeni serinin ilk bölümü **7 Ocak 2027 perşembe 18:00** (3 Aralık: kullanıcının kararıyla her şey üç gün kaydı). Öncesi: 28 Aralık Stanford, 31 Aralık Lale, 4 Ocak derleme.
+- Takvim (3 Aralık): Dune 9 Aralık, seri 13–25 Aralık (Sokrates 13, Epiktetos 16, Seneca 19, Marcus 22, Aristoteles 25), derleme 28 Aralık, Stanford 31 Aralık, Lale 4 Ocak (4 Aralık güncellemesi).
+- Yeni serinin ilk bölümü **7 Ocak 2027 perşembe 18:00** (3 Aralık: kullanıcının kararıyla her şey üç gün kaydı). Öncesi: 28 Aralık derleme, 31 Aralık Stanford, 4 Ocak Lale.
 - **Ritim: üç günde bir** (kullanıcının önerisi, 3 Aralık; merkez kabul etti). Gerekçe: üç gün, her bölümün 48. saat ölçümünü bir sonrakinden önce alır ve ilk seride kredi ve kapılar bu hıza yetti. Bölüm başına seslendirme ~14–15 bin kredi; üç günde bir ayda ~10 video, ~150 bin kredi demek. Planın bu kotaya ve kapı takvimine sığdığını göster; sığmıyorsa nerede sıkıştığını yaz. Ritim, ilk serinin 48. saat verisiyle yeniden sınanır.
 - **Veri günleri:**
   - Dune 48. saat: 11 Aralık
@@ -41,6 +41,8 @@ Kullanıcının isteği (3 Aralık): "Filozofların bedeli" bittikten sonrası i
      - bilim insanlarının bedeli;
      - yazdığı için yargılananlar;
      - kendi hayatını yazan karar anları.
+   - **Kullanıcının getirdiği kaynaktan aday (4 Aralık):** "Deneyin arkasındaki insan" (Muzafer Şerif ve Robbers Cave önde; Tajfel, Kahneman–Tversky, Aronson). Ayrıca ikinci seride denenecek iki yöntem: kaynağı görünür kılmak ve izleyiciyi topluluk anketiyle seçime ortak etmek. Ayrıntı ve talep: `analiz/2026-12-04-bilissel-yanilgilar.md`.
+   - **Senaryo yöntemi önerisi (4 Aralık, merkez):** başlığın soru haritası seslendirmeden önce, kanca gövdeden sonra yazılır ve güvenilirliği bir kaynak nesnesiyle kurar. Bkz. `analiz/2026-12-04-senaryo-cercevesi.md`. Yönetim farkları (madde 6) içinde tartılır.
    - Dinî yargıya bağlı bedel anları riskli ("dinî karşılaştırma yapılmaz"). Hypatia, Bruno ve Spinoza bu yüzden ilk seriden çıkarıldı.
 2. **Her aday için ölçü:**
    - talep (`araclar/talep/talep.py`, niyetli sorgularla, tek kanal uyarısına bakarak);

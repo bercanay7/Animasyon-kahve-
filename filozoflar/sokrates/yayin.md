@@ -15,9 +15,10 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 | `teslim/sokrates-telefon.mp4` | Telefonda izlemek için küçük kopya (55 MB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "KAÇABİLİRDİ. KAÇMADI." (vurgu "KAÇMADI.", kâsenin turuncusu #E07E40: görüntüdeki tek sıcak nesne). Filmin P070 karesi (kâse yakın planı), aynalı: yazı sol üstte, Sokrates sağda, yüzü yazıya dönük. Vaat filmde: kâse 0:00'da ilk karede, "Kaçabilirdi. Kaçmadı." A01'de 0:01–0:06 |
 | `kapak/B.jpg` | Kapak B, "BU ADAM ORADA YOKTU" (vurgu "YOKTU", kırmızı #D2352B) ve ayak ucundaki Platon'a giden küçük kırmızı ok. David, *Sokrates'in Ölümü* (1787, Met 31.45, kamu malı). Vaat filmde: A02 0:07–0:14 ("o gün orada değildi… yatağın ucunda oturuyor"), F13 11:17–11:27 |
+| `kapak/C.jpg` | Kapak C (deneme, 4 Aralık), A ile aynı yazı "KAÇABİLİRDİ. KAÇMADI.", görüntü filmin vazo figürü yerine **gerçek büst**: Louvre Ma 59 (Roma kopyası, Lysippos tipi), foto Eric Gaba 2005, kamu malı; iki ton + gren, lacivert zemin. A ile C arasındaki tek fark görüntü: "tanınan yüz satar" iddiasının sınaması (`analiz/2026-12-04-otorite-yuzu.md`, tahmin OY1). Üretim: `python3 filozoflar/buste_kapak.py sokrates`. Odak: ilk tepe "KAÇMADI.", ikinci 0,68 (A'da 0,97) |
 | `sokrates.tr.srt` | Türkçe altyazı (200 satır; çıkarılan B05 yok) |
 | `youtube.md` | Başlık, açıklama (bölümler, kaynaklar, not, yapım), etiketler, sabit yorum |
-| `kapak/test_A.jpg`, `kapak/test_B.jpg` | Kapak test sayfaları (tam boy, 336, 168, 120 px). Kapakları yeniden üretmek: `python3 kapak/yap.py` |
+| `kapak/test_A.jpg`, `kapak/test_B.jpg`, `kapak/test_C.jpg` | Kapak test sayfaları (tam boy, 336, 168, 120 px). Kapakları yeniden üretmek: `python3 kapak/yap.py` |
 
 **Kapak testi notu (4 Aralık):**
 - **Yazı:** iki kapakta da sol üstte, 2 satır, Bebas 300/250 px (1080 ölçeğinde). A'da yazı ile figür arasında boşluk ≥ 30 px. Bunun için figür %72'ye küçültüldü ve sağ alta yaslandı; ilk taslakta "KAÇMADI." kâsenin üstüne biniyordu.
@@ -38,7 +39,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 2. **Ayrıntılar:**
    - Başlık: `Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?`
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı (ilk satır 0:00 bölüm damgalarıyla).
-   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci olarak `kapak/B.jpg`. Test sürerken başlık değiştirilmez.
+   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile `kapak/B.jpg` ve `kapak/C.jpg` (üç kapak). Test sürerken başlık değiştirilmez. Sonuçta üç kapağın izlenme süresi payı `analiz/tahminler.md` OY1'e yazılır.
    - Oynatma listesi: **"Filozofların bedeli"** (yeni liste; açıklaması: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır."). Ayrıca "Mitoloji ve Felsefe".
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (`youtube.md`), video dili Türkçe, kategori Eğitim.
@@ -53,7 +54,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
      - 13–16 Aralık: "Belirli video: Sisifos'u Neden Mutlu Hayal Etmeliyiz?" (Camus köprüsü: sonucu bildiği hâlde kalan adam).
      - **16 Aralık'ta Epiktetos yayına girince büyük alan Epiktetos olur**, Sisifos ikinci öğeye iner. Anlatım "ekranda" derken Epiktetos'u vaat ediyor; ilk üç günün uyumsuzluğu kaçınılmaz.
    - **İkinci öğe:** oynatma listesi "Filozofların bedeli".
-4. **Görünürlük:** Planla → 26.12.2026, 18:00 (GMT+3) → **Planla**.
+4. **Görünürlük:** Planla → 13.12.2026, 18:00 (GMT+3) → **Planla**.
 
 ## 2. Yayından sonra
 - **Sabit yorum:** `youtube.md` → "Sabit yorum".

@@ -1,0 +1,34 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:29.09  A04   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
+00:30.74  A04   PERİPATOS/3 (lir)                  La3 Mi4 Re4
+00:32.41  A05   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+00:54.72  B03   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+01:07.07  B05   PERİPATOS/3 (lir)                  La4 Mi5 Re5
+01:31.82  B09   ARETA/3 (lir)                      La4 Si4 Do5
+02:19.93  C06   AULOS                              Mi4 Fa4 Fa4 Mi4
+02:26.02  C07   ARETA/3 (lir)                      La4 Si4 Do5
+02:30.57  C08   AULOS                              La3 La3 Mi3
+02:32.99  C08   ARETA/2 (lir)                      Si4 Do5 Re5
+02:36.22  C08   ARETA/3 (lir)                      Do5 Re5 Mi5
+02:53.14  C11   ARETA/Frig (aulos)                 Mi4 Fa4 Sol4
+02:53.14  C11   AULOS                              Mi4 Fa4 Sol4
+02:58.79  C12   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+03:10.76  D02   MÜZİK YAP (Sokrates)/3 (lir)       Mi3 La3 Sol3
+03:11.94  D02   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
+03:15.96  D03   İKİ YOL                            Mi4 La4
+03:28.25  D05   PERİPATOS (lir)                    La3 Mi4 Re4 Do4 Si3 Do4 La3
+03:28.65  D05   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+03:39.28  D06   PERİPATOS/3 (lir)                  La4 Mi5 Re5
+04:26.44  E06   PERİPATOS (lir)                    La4 Mi5 Re5 Do5 Si4 Do5 La4
+04:48.56  E10   ARETA/3 (lir)                      La4 Si4 Do5
+05:06.72  E12   PERİPATOS/6 (lir)                  La4 Mi5 Re5 Do5 Si4 Do5
+05:07.77  E12   YARIM (La gelmez)                  Do5
+05:21.86  E14   PERİPATOS/eksik La                 La4
+05:33.24  G02   YERİNDE (Sokrates)                 Mi3 Si3 Mi4
+05:34.96  G02   PLATON (Sokrates)                  Mi4 La4
+05:39.05  G03   PERİPATOS/3 (lir)                  La3 Mi4 Re4
+05:49.45  G04   İKİ YOL                            Mi4 La4
+05:51.72  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
+05:57.54  G05   MÜZİK YAP (Sokrates) (lir)         Mi4 La4 Sol4 Fa4 Mi4
+06:05.33  G05   PERİPATOS/6 (lir)                  La3 Mi4 Re4 Do4 Si3 Do4
+06:09.83  G05   İKİ YOL                            Mi4 La4

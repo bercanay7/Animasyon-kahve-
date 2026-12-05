@@ -1,0 +1,125 @@
+{
+ "_not": "Derlemenin kurgu listesi (EDL). Zamanlar bölümün kendi zaman çizelgesinde (sn); birleştirmede kareye (30 fps) yuvarlanır. Bitişik parçalar sesi kesintisiz taşır, ortadan kesimde 20 ms yumuşatma. 'son_sonme': parçanın son N sn'sinde ses söner. 'levha' parçaları sessiz ara levhalar; 'ust_levha': parçanın görüntüsünün üstüne bindirilen saydam levha. 'sessiz': bölümün anlatım izinde susturulan aralıklar (sessizlestir.py), altyazıdan da çıkar. 'devam_sonme': ara levhanın altında önceki bölümün (anlatımı susturulmuş) müziği sürer ve N sn'de söner; sonrası sessiz.",
+ "bolumler": {
+  "sokrates": {
+   "srt": "sokrates/sokrates.tr.srt",
+   "renk": "curves=all='0/0 0.06/0.085 0.2/0.27 0.45/0.53 0.75/0.8 1/1'"
+  },
+  "epiktetos": {
+   "srt": "epiktetos/epiktetos.tr.srt",
+   "sessiz": [
+    [
+     524.9,
+     531.4
+    ]
+   ],
+   "_sessiz": "H08 (525,21–530,98): levhanın altında müzik nefesi sürsün diye susturulur"
+  },
+  "seneca": {
+   "srt": "seneca/seneca.tr.srt",
+   "sessiz": [
+    [
+     488.95,
+     502.6
+    ]
+   ],
+   "_sessiz": "H08 (489,16–502,28) yalnız 0,42 sn sonra başlıyor: anlatım izinde susturulur ki son sorudan sonra müzik nefesi kalsın"
+  },
+  "marcus": {
+   "srt": "marcus/marcus.tr.srt",
+   "sessiz": [
+    [
+     447.45,
+     456.6
+    ]
+   ],
+   "_sessiz": "G12 (447,68–456,24) 0,46 sn sonra başlıyor: aynı gerekçe"
+  },
+  "aristoteles": {
+   "srt": "aristoteles/aristoteles.tr.srt",
+   "sessiz": [
+    [
+     350.6,
+     357.2
+    ]
+   ],
+   "_sessiz": "G05 (351,19–356,64) anlatım izinde susturulur (sessizlestir.py), altyazıdan çıkar; görüntü ve müzik kalır"
+  }
+ },
+ "parcalar": [
+  {
+   "bolum": "sokrates",
+   "a": 0,
+   "b": 41.4,
+   "damga": "Sokrates neden kaçmadı? (Sokrates hikayesi)"
+  },
+  {
+   "bolum": "sokrates",
+   "a": 41.4,
+   "b": 44.4,
+   "ust_levha": 1,
+   "_not": "seri levhası (merkez K1 notu): Sokrates'in ilk hikâye planının (B01, 41,5) üstünde, saydam, 3 sn; ses ve hikâye kesintisiz"
+  },
+  {
+   "bolum": "sokrates",
+   "a": 44.4,
+   "b": 725.0,
+   "_not2": "725,0: F17 ile F19 arasında 1,26 sn nefes (F18 725,14'te başlıyordu)"
+  },
+  {
+   "bolum": "sokrates",
+   "a": 729.4333,
+   "b": 734.6,
+   "_not": "F18 'ekranda' çıktı (724,4–729,43); P099 bitiş ekranı planı da onunla gitti. P100 (F19) derleme kopyasında bitiş ekranı çerçevesiz yeniden çizildi (is/sokrates/lib/sahne/s3/son.js, ?derleme=1; video_son.mp4 = 729,4–734,6)",
+   "video": "video_son.mp4",
+   "v0": 729.4
+  },
+  {
+   "levha": 2,
+   "sure": 3.5,
+   "damga": "Epiktetos'un bacağı: köleden filozofa",
+   "devam_sonme": 2.4
+  },
+  {
+   "bolum": "epiktetos",
+   "a": 0,
+   "b": 524.94
+  },
+  {
+   "levha": 3,
+   "sure": 3.5,
+   "damga": "Seneca ve Neron: zorbanın hocası",
+   "devam_sonme": 2.4
+  },
+  {
+   "bolum": "seneca",
+   "a": 0,
+   "b": 489.1333,
+   "_not": "H07 (soru) 488,74'te biter; H08'in planı (P073, bitiş ekranı) 489,17'de başlar: kesim plan sınırında, müzik nefesi levhanın altında"
+  },
+  {
+   "levha": 4,
+   "sure": 3.5,
+   "damga": "Marcus Aurelius'un defteri: Kendime Düşünceler",
+   "devam_sonme": 2.4
+  },
+  {
+   "bolum": "marcus",
+   "a": 0,
+   "b": 447.6667,
+   "_not": "G11 447,22'de biter; G12'nin planı (P076, Atina resmi = bitiş ekranı) 447,70'te başlar: kesim plan sınırında"
+  },
+  {
+   "levha": 5,
+   "sure": 3.5,
+   "damga": "Aristoteles neden Atina'dan kaçtı?",
+   "devam_sonme": 2.4
+  },
+  {
+   "bolum": "aristoteles",
+   "a": 0,
+   "b": 374.835,
+   "_not": "G05 'ekranda' yalnız anlatım izinde susturuldu (is/aristoteles/vo/vo.wav), kuyruk bitiş ekranı"
+  }
+ ]
+}

@@ -1,0 +1,397 @@
+{
+ "voice": "Emrullah (voice_id seslendirmeden önce creative_list_voices ile bulunacak)",
+ "revizyon": "rev2 (3 Aralık 2026): Fable senaryo okuması (fable/senaryo_okumasi.md) ve kaynak ikinci turu işlendi: Hermias arkı kronolojiye göre yeniden sıralandı, vasiyet alıntısı tamamlandı, Politika alıntısı 1255a1–2, okuyucu sahnesi vasiyetin önüne, ayna dört kısa cümle; rev1 K1 taslağı",
+ "not": "Kısaltmalar üretecin başında. İskelet: Kişōtenketsu (kanca sondan açılır). Alıntılar özgünden bizim Türkçemiz.",
+ "segments": [
+  {
+   "id": "A01",
+   "bolum": "Kanca",
+   "tts": "[calmly] Aristoteles hayatının sonunda Atina'dan Halkis'e kaçtı. Sürgünde yazdırdığı vasiyet bazı kölelerini azat ediyordu; oysa Politika adlı kitabı köleliği doğal sayıyordu.",
+   "alt": "Aristoteles hayatının sonunda Atina'dan Khalkis'e kaçtı. Sürgünde yazdırdığı vasiyet bazı kölelerini azat ediyordu; oysa Politika adlı kitabı köleliği doğal sayıyordu.",
+   "kaynak": "DL V.5 (kaçış), V.11–16 (vasiyet), POL I.5 1255a1–2. Kapak B vaadi ilk cümlede (Fable öneri 3); Politika kancada ekilir. \"Bir yıl\" çıktı: DL Khalkis'e gidişi ve ölümü aynı yıla koyar (114.3), \"323/322\" modern tarihleme (Fable E7). Görüntü: elde açılan vasiyet rulosu.",
+   "isaret": "T merak (D1)"
+  },
+  {
+   "id": "A02",
+   "bolum": "Kanca",
+   "tts": "[calmly] Kaçtığı suçlama, yetmiş altı yıl önce Sokrates'i öldüren suçlamaydı: tanrılara saygısızlık.",
+   "alt": "Kaçtığı suçlama, yetmiş altı yıl önce Sokrates'i öldüren suçlamaydı: tanrılara saygısızlık.",
+   "kaynak": "399 → 323 = 76 (modern tarihleme). DL V.5 δίκην ἀσεβείας. Görüntü: lekythos çizgisiyle Sokrates'in kâsesi (kapak A)."
+  },
+  {
+   "id": "A03",
+   "bolum": "Kanca",
+   "tts": "[calmly] Neden gittiğini soran birine, bir anlatıya göre şöyle dedi: Atinalıların felsefeye karşı ikinci kez suç işlemesini istemiyorum.",
+   "alt": "Neden gittiğini soran birine, bir anlatıya göre şöyle dedi: Atinalıların felsefeye karşı ikinci kez suç işlemesini istemiyorum.",
+   "kaynak": "AEL III.36 \"οὐ βούλεται Ἀθηναίους δὶς ἐξαμαρτεῖν ἐς φιλοσοφίαν\" (Aelianus ~MS 170–235, kaynak p; açıklamada adı). Çekince kısaltıldı (Fable öneri 3).",
+   "isaret": "T merak (D3)"
+  },
+  {
+   "id": "A04",
+   "bolum": "Kanca",
+   "tts": "[calmly] Sokrates kalmıştı. Aristoteles gitti.",
+   "alt": "Sokrates kalmıştı. Aristoteles gitti.",
+   "kaynak": "Başlığın aynası."
+  },
+  {
+   "id": "A05",
+   "bolum": "Kanca",
+   "tts": "[calmly] Ben bu hikâyede kaçan adama bakıyorum.",
+   "alt": "Ben bu hikâyede kaçan adama bakıyorum.",
+   "kaynak": "Kurye \"ben\" 1 (kullanıcının okuması)."
+  },
+  {
+   "id": "B01",
+   "bolum": "Okul",
+   "tts": "[calmly] Atina, milattan önce üç yüz yirmi üç. Bir ulak haber getiriyor: İskender öldü.",
+   "alt": "Atina, MÖ 323. Bir ulak haber getiriyor: İskender öldü.",
+   "kaynak": "Kimlik + hikâye ~0:30 (köprü sıfır). DIOD XVIII.8."
+  },
+  {
+   "id": "B02",
+   "bolum": "Okul",
+   "tts": "[calmly] Aristoteles on üç yıldır bu şehirde bir okul yönetiyor: Likeyon.",
+   "alt": "Aristoteles on üç yıldır bu şehirde bir okul yönetiyor: Lykeion.",
+   "kaynak": "DL V.10 (Lykeion'da 13 yıl)."
+  },
+  {
+   "id": "B03",
+   "bolum": "Okul",
+   "tts": "[calmly] Dersleri öğrencileriyle yürüyerek veriyor. Okulu bu yüzden bir başka adla da anılacak: Peripatos, yani gezinti yolu.",
+   "alt": "Dersleri öğrencileriyle yürüyerek veriyor. Okulu bu yüzden bir başka adla da anılacak: Peripatos, yani gezinti yolu.",
+   "kaynak": "DL V.2 \"ἀνακάμπτοντα τοῖς μαθηταῖς συμφιλοσοφεῖν· ὅθεν περιπατητικὸν\". Görüntü: araclar/hareket; siluetler değmez."
+  },
+  {
+   "id": "B04",
+   "bolum": "Okul",
+   "tts": "[calmly] Öğrencileriyle yüz elli sekiz şehrin anayasasını derliyor.",
+   "alt": "Öğrencileriyle yüz elli sekiz şehrin anayasasını derliyor.",
+   "kaynak": "DL V.27 eser listesi \"Πολιτεῖαι πόλεων δυοῖν δεούσαιν ρξʼ\" (158). Lykeion dönemine bağlanması modern; Fable B04–B05: hayvan ve Politika tarihlemesi çıktı. Görüntü: rulolar, masa."
+  },
+  {
+   "id": "B05",
+   "bolum": "Okul",
+   "tts": "[calmly] Beş yüz yıl sonra bir Roma imparatoru, Markus Aurelius, Atina'daki felsefe okullarına maaşlı hocalar atayacak. Biri bu okul olacak.",
+   "alt": "Beş yüz yıl sonra bir Roma imparatoru, Marcus Aurelius, Atina'daki felsefe okullarına maaşlı hocalar atayacak. Biri bu okul olacak.",
+   "kaynak": "Seri dikişi, yılsız. DIO 72.31.3; PHI VS II.2 (566) Peripatos'u sayar. Okunuş önceki bölümle aynı (Markus)."
+  },
+  {
+   "id": "B06",
+   "bolum": "Okul",
+   "tts": "[calmly] Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.",
+   "alt": "Ama şimdi İskender öldü ve Atina, Makedonlara karşı savaşa hazırlanıyor.",
+   "kaynak": "DIOD XVIII.8–10 (Lamia Savaşı)."
+  },
+  {
+   "id": "B07",
+   "bolum": "Okul",
+   "tts": "[calmly] Aristoteles ise Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.",
+   "alt": "Aristoteles ise Makedon sarayına yakın biri: babası Makedon kralının hekimiydi.",
+   "kaynak": "DL V.1."
+  },
+  {
+   "id": "B08",
+   "bolum": "Okul",
+   "tts": "[calmly] Atina'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor.",
+   "alt": "Atina'nın en kıdemli rahiplerinden biri onu tanrılara saygısızlıkla suçluyor.",
+   "kaynak": "DL V.5 hierophant Eurymedon (adsız; Athenaios'ta davayı Demophilos açar, açıklamada)."
+  },
+  {
+   "id": "B09",
+   "bolum": "Okul",
+   "tts": "[calmly] Kanıt bir şiir. Aristoteles'in kendi yazdığı bir şiir.",
+   "alt": "Kanıt bir şiir. Aristoteles'in kendi yazdığı bir şiir.",
+   "kaynak": "DL V.5."
+  },
+  {
+   "id": "B10",
+   "bolum": "Okul",
+   "tts": "[calmly] Bir şiir nasıl suç olur? Bunun için Aristoteles'in gençliğine dönmek gerekiyor.",
+   "alt": "Bir şiir nasıl suç olur? Bunun için Aristoteles'in gençliğine dönmek gerekiyor.",
+   "kaynak": "Merak D2 (cevap C09). İki \"yirmi yıl\" ayrıldı (Fable).",
+   "isaret": "T merak (D2)"
+  },
+  {
+   "id": "C01",
+   "bolum": "Dost",
+   "tts": "[calmly] Aristoteles on yedi yaşında Atina'ya gelmiş, Platon'un okulunda yirmi yıl kalmıştı.",
+   "alt": "Aristoteles on yedi yaşında Atina'ya gelmiş, Platon'un okulunda yirmi yıl kalmıştı.",
+   "kaynak": "DL V.9."
+  },
+  {
+   "id": "C02",
+   "bolum": "Dost",
+   "tts": "[calmly] Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus'un hükümdarı Hermias.",
+   "alt": "Platon ölünce şehirden ayrıldı ve bir dostunun yanına gitti: Ege kıyısında, Atarneus'un hükümdarı Hermias.",
+   "kaynak": "DL V.3, V.9. Tek mekân: Hermias'ın sarayı."
+  },
+  {
+   "id": "C03",
+   "bolum": "Dost",
+   "tts": "[calmly] Bir anlatıya göre Hermias bir zamanlar bir bankacının kölesiydi; efendisini öldürüp yerine geçmişti.",
+   "alt": "Bir anlatıya göre Hermias bir zamanlar bir bankacının kölesiydi; efendisini öldürüp yerine geçmişti.",
+   "kaynak": "Strabon XIII.1.57 \"τραπεζίτου τινὸς οἰκέτης\"; DL V.3 (Demetrios: \"δοῦλον Εὐβούλου … τὸν δεσπότην ἀνελόντα\"). İki anlatının birleşimi: \"bir anlatıya göre\" (Fable E2). Platon'u dinleme cümlesi çıktı. Doruğa ekim (E10). Efendinin ölümü gösterilmez."
+  },
+  {
+   "id": "C04",
+   "bolum": "Dost",
+   "tts": "[calmly] Aristoteles üç yıl onun yanında kaldı ve Hermias'ın yakınlarından genç bir kadınla evlendi.",
+   "alt": "Aristoteles üç yıl onun yanında kaldı ve Hermias'ın yakınlarından genç bir kadınla evlendi.",
+   "kaynak": "DL V.3–4, V.9; Strabon 13.1.57 (yeğeni). Pythias adı verilmez."
+  },
+  {
+   "id": "C05",
+   "bolum": "Dost",
+   "tts": "[calmly] Sonra Makedon kralı onu sarayına çağırdı: oğlu İskender'e hocalık etsin diye.",
+   "alt": "Sonra Makedon kralı onu sarayına çağırdı: oğlu İskender'e hocalık etsin diye.",
+   "kaynak": "DL V.9 (109.2). İskender'in tek sahnesi. Fable E1: Hermias'ın ölümünden önceye alındı."
+  },
+  {
+   "id": "C06",
+   "bolum": "Dost",
+   "tts": "[calmly] Oradayken haber geldi: Hermias bir hileyle Perslerin eline düşmüş ve öldürülmüştü.",
+   "alt": "Oradayken haber geldi: Hermias bir hileyle Perslerin eline düşmüş ve öldürülmüştü.",
+   "kaynak": "Strabon XIII.1.57 (hile, krala gönderilme, κρεμασθεὶς ἀπώλετο); DIOD XVI.52.5–7 (hile). Modern tarihleme ~341, Aristoteles Makedonya'da. Görüntü: boş taht, gölge; asılma gösterilmez (haç, darağacı taraması)."
+  },
+  {
+   "id": "C07",
+   "bolum": "Dost",
+   "tts": "[calmly] Aristoteles ölen dostu için bir şiir yazdı. Şiir Hermias'a değil, erdemin kendisine sesleniyor.",
+   "alt": "Aristoteles ölen dostu için bir şiir yazdı. Şiir Hermias'a değil, erdemin kendisine sesleniyor.",
+   "kaynak": "DL V.7–8. Anlatıcı \"şiir\" der, \"ilahi\" yalnız suçlayanların ağzında (Fable öneri 1)."
+  },
+  {
+   "id": "C08",
+   "bolum": "Dost",
+   "tts": "[calmly] Şiir şöyle açılıyor: Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.",
+   "alt": "\"Ey erdem, insan soyuna çok emek çektiren, hayatın en güzel avı.\"",
+   "kaynak": "DL V.7 \"ἀρετά, πολύμοχθε γένει βροτείῳ, θήραμα κάλλιστον βίῳ\"."
+  },
+  {
+   "id": "C09",
+   "bolum": "Dost",
+   "tts": "[calmly] Dizelerin sonunda Hermias, erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor.",
+   "alt": "Dizelerin sonunda Hermias, erdem uğruna güneşin ışığını bırakan kahramanların yanına konuyor.",
+   "kaynak": "DL V.8."
+  },
+  {
+   "id": "C10",
+   "bolum": "Dost",
+   "tts": "[calmly] Delfi'de Hermias'ın heykeline de bir yazıt yazdı.",
+   "alt": "Delfi'de Hermias'ın heykeline de bir yazıt yazdı.",
+   "kaynak": "DL V.5–6."
+  },
+  {
+   "id": "C11",
+   "bolum": "Dost",
+   "tts": "[calmly] Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu.",
+   "alt": "Suçlayanlara göre bu bir yas şiiri değildi: Aristoteles bir ölümlüye, tanrılara söylenen türden bir ilahi yazmış, onu her gün ortak sofralarda söylüyordu.",
+   "kaynak": "ATH XV 696a–697b (Demophilos: her gün ortak sofrada Hermias'a paian; Athenaios şiirin skolion olduğunu savunur). Yorum yok.",
+   "isaret": "T cevap (D2)"
+  },
+  {
+   "id": "C12",
+   "bolum": "Dost",
+   "tts": "[calmly] Sonra Atina'ya döndü ve okulunu kurdu.",
+   "alt": "Sonra Atina'ya döndü ve okulunu kurdu.",
+   "kaynak": "DL V.10 (111.2)."
+  },
+  {
+   "id": "D01",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Şimdi, on üç yıl sonra, suçlama yazılmış.",
+   "alt": "Şimdi, on üç yıl sonra, suçlama yazılmış.",
+   "kaynak": "DL V.5."
+  },
+  {
+   "id": "D02",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabilirdi; kaldı ve zehri içti.",
+   "alt": "Aynı şehirde, aynı suçlamayla Sokrates yargılanmıştı. Kaçabilirdi; kaldı ve zehri içti.",
+   "kaynak": "Sokrates bölümü (Kriton, Phaidon). Görüntü: lekythos, kâse."
+  },
+  {
+   "id": "D03",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Aristoteles'in önünde de aynı iki yol var.",
+   "alt": "Aristoteles'in önünde de aynı iki yol var.",
+   "kaynak": "Merak D4.",
+   "isaret": "T merak (D4)"
+  },
+  {
+   "id": "D04",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi.",
+   "alt": "Bir anlatıya göre bu dava için kendini savunan bir konuşma bile yazdı. Ama yargılanmayı beklemedi.",
+   "kaynak": "DL V.9 (Favorinus: λόγον δικανικὸν ὑπὲρ ἑαυτοῦ); V.5 ὑπεξῆλθεν. Görüntü: masada bırakılan rulo."
+  },
+  {
+   "id": "D05",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Halkis'e gidiyor.",
+   "alt": "Okulunu öğrencilerine, kitaplarını okulun duvarları arasında bırakıyor ve Atina'dan ayrılıyor. Khalkis'e gidiyor.",
+   "kaynak": "DL V.5 ὑπεξῆλθεν εἰς Χαλκίδα; okul Theophrastos'a (DL V.36). Euboia → Eğriboz (tts \"ev boya\" duyuluyordu, Fable). Görüntü: kapıdan çıkan figür (kapak A).",
+   "isaret": "BEDEL"
+  },
+  {
+   "id": "D06",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.",
+   "alt": "Ben bu kaçışta ne korkaklık görüyorum ne kahramanlık. Ölmeyi bir ilke saymayan bir adamın aklını görüyorum.",
+   "kaynak": "Kurye \"ben\" 2.",
+   "isaret": "BEDEL (yargı)"
+  },
+  {
+   "id": "D07",
+   "bolum": "Kaçış",
+   "tts": "[calmly] Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates'in ölümüydü.",
+   "alt": "Filmin başındaki o söz buraya ait: ikinci kez olmasın. İlki, Sokrates'in ölümüydü.",
+   "kaynak": "AEL III.36 \"τὸ περὶ Σωκράτην πάθος αἰνιττόμενος\". Kancanın tekrarı kısaltıldı (Fable öneri 5).",
+   "isaret": "TEPKİ · T cevap (D3)"
+  },
+  {
+   "id": "E01",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Halkis. Aristoteles vasiyetini yazdırıyor.",
+   "alt": "Khalkis. Aristoteles vasiyetini yazdırıyor.",
+   "kaynak": "DL V.11. Vasiyet tarihi ve hastalık kaynakta yok (Fable E7); hastalık G01'de ölüm nedeni olarak."
+  },
+  {
+   "id": "E02",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.",
+   "alt": "Bu metni bize beş yüz yıldan fazla sonra bir derleyici taşıdı: Diogenes Laertios, vasiyete rastladığını söyler ve filozofların hayatlarını anlattığı kitabına geçirir.",
+   "kaynak": "Okuyucu sahnesi dönüşten önceye alındı (Fable öneri 2). DL V.11 \"περιετύχομεν, οὕτω πως ἐχούσαις\" (\"aşağı yukarı şöyle\"); \"kelimesi kelimesine\" çıktı. Diogenes ~MS 3. yy (modern tahmin). İlahi de onda (DL V.7–8).",
+   "isaret": "OKUYUCU",
+   "cikar": true
+  },
+  {
+   "id": "E03",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti.",
+   "alt": "Önce ölmüş karısı: kemikleri, kendisi nereye gömülürse oraya konsun; çünkü karısı da bunu istemişti.",
+   "kaynak": "DL V.16."
+  },
+  {
+   "id": "E04",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı.",
+   "alt": "Son yıllarını paylaştığı kadına bir ev ve para bırakıyor. Gerekçesi tek cümle: bana karşı iyi davrandı.",
+   "kaynak": "DL V.13–14."
+  },
+  {
+   "id": "E05",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Sonra kölelerine geliyor. Birinin hemen azat edilmesini istiyor; üç kişinin ve birinin çocuğunun da kızı evlendiğinde.",
+   "alt": "Sonra kölelerine geliyor. Birinin hemen azat edilmesini istiyor; üç kişinin ve birinin çocuğunun da kızı evlendiğinde.",
+   "kaynak": "DL V.14 Ambrakis; V.15 Tykhon, Philon, Olympios ve çocuğu. İlk duyuş için yeniden yazıldı (Fable E05)."
+  },
+  {
+   "id": "E06",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Ve şunu yazdırıyor: bana hizmet eden kölelerden hiçbiri satılmasın, yanlarında çalışmaya devam etsinler; yaşa gelince de hak ettiklerince azat edilsinler.",
+   "alt": "Ve şunu yazdırıyor: bana hizmet eden kölelerden hiçbiri satılmasın, yanlarında çalışmaya devam etsinler; yaşa gelince de hak ettiklerince azat edilsinler.",
+   "kaynak": "DL V.15 \"μὴ πωλεῖν δὲ τῶν παίδων μηδένα τῶν ἐμὲ θεραπευόντων, ἀλλὰ χρῆσθαι αὐτοῖς· ὅταν δ' ἐν ἡλικίᾳ γένωνται, ἐλευθέρους ἀφεῖναι κατ' ἀξίαν\" (tam alıntı; Fable E4).",
+   "isaret": "T cevap (D1)"
+  },
+  {
+   "id": "E07",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Hepsini değil. Aynı vasiyet kimi köleleri mirasçılarına bırakıyor, birine de yeni bir köle alınmasını istiyor.",
+   "alt": "Hepsini değil. Aynı vasiyet kimi köleleri mirasçılarına bırakıyor, birine de yeni bir köle alınmasını istiyor.",
+   "kaynak": "DL V.13–15 (Simon'a köle). Vasiyet aklamaz.",
+   "isaret": "olgu"
+  },
+  {
+   "id": "E08",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Aynı el, Politika'da şunu yazmıştı:",
+   "alt": "Aynı el, Politika'da şunu yazmıştı:",
+   "kaynak": "POL I."
+  },
+  {
+   "id": "E09",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Kimi insanlar doğası gereği özgürdür, kimileri köle; bunlar için kölelik hem yararlı hem adildir.",
+   "alt": "\"Kimi insanlar doğası gereği özgürdür, kimileri köle; bunlar için kölelik hem yararlı hem adildir.\"",
+   "kaynak": "POL I.5 1255a1–2 \"εἰσὶ φύσει τινὲς οἱ μὲν ἐλεύθεροι οἱ δὲ δοῦλοι, … οἷς καὶ συμφέρει τὸ δουλεύειν καὶ δίκαιόν ἐστιν\" (Fable öneri 4a: ilk duyuşta anlaşılır, yumuşatmaz)."
+  },
+  {
+   "id": "E10",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Erdemin kahramanı diye andığı dostu ise bir anlatıya göre bir zamanlar köleydi.",
+   "alt": "Erdemin kahramanı diye andığı dostu ise bir anlatıya göre bir zamanlar köleydi.",
+   "kaynak": "C03 ekimi.",
+   "isaret": "olgu"
+  },
+  {
+   "id": "E11",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Kitap kimin köle olduğunu söylemiyor; vasiyet de neden azat ettiğini.",
+   "alt": "Kitap kimin köle olduğunu söylemiyor; vasiyet de neden azat ettiğini.",
+   "kaynak": "Fable öneri 4b: çelişkinin iki yanı olgu olarak dengelenir."
+  },
+  {
+   "id": "E12",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Ama Politika'nın sonlarına doğru bir cümle daha var: bütün kölelerin önüne ödül olarak özgürlüğü koymanın neden daha iyi olduğunu, sonra anlatacağız.",
+   "alt": "Ama Politika'nın sonlarına doğru bir cümle daha var: bütün kölelerin önüne ödül olarak özgürlüğü koymanın neden daha iyi olduğunu, sonra anlatacağız.",
+   "kaynak": "POL VII.10 1330a32–33.",
+   "isaret": "DÖNÜŞ"
+  },
+  {
+   "id": "E13",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] O açıklama elimizdeki kitapta yok. Kitap yarım bitiyor.",
+   "alt": "O açıklama elimizdeki kitapta yok. Kitap yarım bitiyor.",
+   "kaynak": "IDDIALAR f (Fable E5: \"anlatmadı\" bilinmiyor; Oikonomika I.5 sahte eser, girmez)."
+  },
+  {
+   "id": "E14",
+   "bolum": "Vasiyet",
+   "tts": "[calmly] Bir okumaya göre vasiyetteki o hak ettiklerince sözü, kitaptaki ödülün ta kendisi; vasiyet, yazılmamış o sayfa.",
+   "alt": "Bir okumaya göre vasiyetteki o \"hak ettiklerince\", kitaptaki ödülün ta kendisi; vasiyet, yazılmamış o sayfa.",
+   "kaynak": "İşaretli okuma, kelime bağıyla dayandırılır ve sınırlanır (κατ' ἀξίαν ↔ ἆθλον; Fable öneri 4c).",
+   "isaret": "M (işaretli okuma)"
+  },
+  {
+   "id": "G01",
+   "bolum": "Ayna",
+   "tts": "[calmly] Aristoteles Halkis'te hastalıktan öldü. Altmış üç yaşındaydı.",
+   "alt": "Aristoteles Khalkis'te hastalıktan öldü. Altmış üç yaşındaydı.",
+   "kaynak": "DL V.10 (Apollodoros). Eumelos girmez. Görüntü: düz ağız."
+  },
+  {
+   "id": "G02",
+   "bolum": "Ayna",
+   "tts": "[calmly] Sokrates hiç yazmadı. Kaldı. Onu öğrencisi Platon yazdı.",
+   "alt": "Sokrates hiç yazmadı. Kaldı. Onu öğrencisi Platon yazdı.",
+   "kaynak": "Ayna, dört kısa cümleye açıldı (Fable öneri 5).",
+   "isaret": "AYNA"
+  },
+  {
+   "id": "G03",
+   "bolum": "Ayna",
+   "tts": "[calmly] Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı.",
+   "alt": "Aristoteles çok yazdı. Gitti. Son yazdırdığı sayfa ise kitabının anlatmadığını yaptı.",
+   "kaynak": "Ayna 2.",
+   "isaret": "AYNA"
+  },
+  {
+   "id": "G04",
+   "bolum": "Ayna",
+   "tts": "[calmly] Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?",
+   "alt": "Yazdığın ile en son yaptığın çelişse, seni hangisiyle hatırlasınlar?",
+   "kaynak": "Son soru (merkez K1).",
+   "isaret": "SON SORU"
+  },
+  {
+   "id": "G05",
+   "bolum": "Ayna",
+   "tts": "[calmly] Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.",
+   "alt": "Seri burada başa dönüyor. Bütün bölümler ve kalan adam, Sokrates, ekranda.",
+   "kaynak": "Bitiş ekranı. \"ekranda\" son 20 sn içinde (ölçülecek). Sıra merkezin kararı; Fable soru sona önerdi.",
+   "isaret": "BİTİŞ"
+  }
+ ]
+}

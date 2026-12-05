@@ -40,6 +40,6 @@ sokrates, sokrates'in hikayesi, sokrates'in ölümü, sokrates neden kaçmadı, 
 ("baldıran" yalnız arama kapısı: anlatım ve açıklama "zehir" diyor, çünkü *Phaidon* zehrin adını vermiyor.)
 
 ## Sabit yorum
-Sokrates hiç kitap yazmadı; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazdı. Serinin sorusu bu: düşüncen sana neye mal olur? Sokrates hayatıyla ödedi; Platon ödemeyi yazarak sürdürdü. Senden geriye ne kalacak, ve onu kim taşıyacak? Yaz. Sıradaki bölüm Epiktetos: bir anlatıya göre efendisi bacağını bükerken "kıracaksın" diye uyaran bir köle. 30 Aralık'ta.
+Sokrates hiç kitap yazmadı; bildiğimiz her şeyi, öldüğü gün odada bile olmayan Platon yazdı. Serinin sorusu bu: düşüncen sana neye mal olur? Sokrates hayatıyla ödedi; Platon ödemeyi yazarak sürdürdü. Senden geriye ne kalacak, ve onu kim taşıyacak? Yaz. Sıradaki bölüm Epiktetos: bir anlatıya göre efendisi bacağını bükerken "kıracaksın" diye uyaran bir köle. 16 Aralık'ta.
 
 (16 Aralık'tan sonra son cümleye Epiktetos videosunun adresi eklenir.)

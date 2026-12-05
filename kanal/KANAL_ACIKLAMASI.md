@@ -1,6 +1,6 @@
 # Kanal açıklaması (28 Kasım 2026)
 
-Kaynak: `kanal/BAKIS.md`. Kullanıcının kararı: açıklama yeniden yazılır, banner ("geçmişe gider, bir soruyla döner") kalır.
+Kaynak: `kanal/BAKIS.md`. 4 Aralık güncellemesi: takvim üç günde bir, "Filozofların bedeli" listesi eklendi. Kullanıcının kararı: açıklama yeniden yazılır, banner ("geçmişe gider, bir soruyla döner") kalır.
 Ses: birinci tekil kurye, videolardaki anlatıcıyla aynı. İlk cümle arama önizlemesinde görünür; içinde aranan kelimeler (mit, tarih, kitap, film) ve bakış var.
 Örnekler gerçekten yaptığımız okumalardır: Sisifos (Camus), Prometheus (Azra Erhat), Kayıp Cennet (Şeytan'ın gözünden).
 
@@ -20,8 +20,9 @@ Oynatma listeleri:
 • Tarihin Dönüm Noktaları
 • Kitapların Sorduğu Sorular
 • Ekrandaki Felsefe
+• Filozofların bedeli
 
-Dört günde bir yeni video, 18:00. Her videoda Türkçe altyazı var.
+Üç günde bir yeni video, 18:00. Her videoda Türkçe altyazı var.
 ```
 
 ## Tarayıcı ajanına prompt (Sonnet, Studio)

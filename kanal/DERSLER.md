@@ -212,3 +212,16 @@ Kaynak: Linus (@linus5x), filmlerini Claude'a çizdiren biri; X'te 5 maddelik li
 - **Açılan merak bir okumayla kapanır:** "tartışılıyor" ile bitmez; en az bir işaretli okuma ("bir okumaya göre").
 - **Hikâye bittikten sonra yeni ad** (bitişte Epiktetos) düşürür: sıradaki bölümün adı filmin içinde önceden ekilir.
 - **Kapak filmin kendi karesinden:** kesip yapıştırma maskeyi deldi; bütün kareye tek gölge eğrisi işe yaradı.
+
+
+## Derleme dersleri (3 Aralık 2026; Filozofların bedeli, beş bölüm tek video; ayrıntı `filozoflar/derleme/RAPOR.md`)
+1. *Derleme hattı:* bölüm klasörünün kopyası + `ARALIK` render + `birlestir.py` (kurgu listesi JSON) yeni çizim ve kredi olmadan ~4 saatte (render) + ~1,5 saatte (birleşim ve teslim) 43 dakikalık video çıkarıyor. Sonraki serinin derlemesi bu klasörden kurulabilir.
+2. *Köprü cümleleri derlemenin düşmanı:* bölüm sonundaki "sıradaki bölüm ekranda" cümleleri son sorudan 0,4 sn sonra başlıyor ve kendi bitiş ekranı planını getiriyor. Sonraki seride köprü cümlesi son sorudan ≥ 1,5 sn sonra ve kendi planında olsun; bölümün son planı bitiş ekranı çerçevesi çizmesin (Sokrates P100'de olduğu gibi), çerçeve ayrı bir katman olsun.
+3. *Anlatım izini susturup müziği yeniden üretmek:* müziğin kısması anlatım izinden okunduğu için bir cümleyi sesten çıkarmak kredisiz ve temiz (Aristoteles kapanışı, Seneca ve Marcus nefesi).
+4. *Uzun videoda 400 MiB sınırı:* 40 dakikayı aşan teslimde H.265 iki geçiş; AAC sonrası tepe yine ölçülür.
+
+## Gılgamış (2 Aralık 2026; 48. saat dersleri)
+- **Aday kural (tek video):** kancada kimlikten önce bağlamsız alıntı ve üst üste iki soru kaybettirir (0:14–0:28 −17). İkinci videoda görülürse senaryo kurallarına girer. Sıradaki açılışların taraması: `analiz/2026-12-04-gilgamis-dersleri-tarama.md` (en benzeri Marcus).
+- Uzun öğüt konuşması (tanrı, bilge) gövdede düşürür; olay sahneleri tutar.
+- Somut kuyruk tutar: üçüncü video (Dorian, Narkissos'un tersi); CLAUDE.md'ye girdi.
+

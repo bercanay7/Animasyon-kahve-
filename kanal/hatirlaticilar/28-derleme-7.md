@@ -1,0 +1,9 @@
+# Filozofların bedeli derlemesi 7. gün ölçümü
+
+Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; "Filozofların bedeli" serisinin merkez sohbeti açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), filozoflar/DERLEME.md, filozoflar/derleme/yayin.md ve RAPOR.md, analiz/tahminler.md (derleme DR1–DR3, beş bölümün tahminleri, şerit Ş1–Ş2), kanal/OLCUTLER_GECMIS.md ve beş bölümün 7. gün analizleri (analiz/). Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
+
+GÖREV: derlemenin 7. günü (yayın 28 Aralık; 48. saat notu analiz/ altında). Stanford 31 Aralık'ta çıktı, yılbaşı tatili pencerenin içinde; TV payını ayrıca oku.
+1. İste: Genel Bakış, Erişim, Etkileşim, Kitle (cihaz türü), kapak testi sonucu.
+2. DR1 (TV payı > beş bölümün ortalaması), DR2 (gösterim başına izlenme süresi > serinin en iyi bölümü), DR3 (kapak A ≥ %55). Tahminler tablosunu doldur.
+3. Karar: her seri sonunda derleme varsayılan olsun mu? Gerekçeyi sayılarla merkeze yaz.
+4. Analiz dosyası, kanal/OLCUTLER_GECMIS.md.

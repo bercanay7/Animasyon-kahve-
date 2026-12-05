@@ -28,8 +28,8 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".
-  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** **9 Aralık *Dune Mesihi*** (seri dışı, seriden önce; film 18 Aralık'ta vizyonda; 10 Aralık Regaip Kandili olduğu için bir gün önce; `dune-mesihi/BRIEF.md`), sonra seri: Sokrates 13 Aralık, Epiktetos 16, Seneca 19, Marcus Aurelius 22, Aristoteles 25 Aralık (kullanıcının kararı, 3 Aralık: seri üç gün kaydı, Dune araya değil öne). **Seri sonrası üç günde bir sürer (kullanıcının kararı, 3 Aralık: her şey üç gün kaydı):** 28 Aralık Stanford, 31 Aralık Lale Çılgınlığı, 4 Ocak beş bölümün derlemesi (`filozoflar/DERLEME.md`), 7 Ocak ikinci serinin ilk bölümü, ardından üç günde bir (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
-  - **Tampon (bitmiş, tarihi belirsiz; kullanıcının kararı, 3 Aralık):** Çernobil (Stanford 28, Lale 31 Aralık'a alındı). Seri sonrası yol merkezde kullanıcıyla planlanıyor; tarihler orada verilir. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır.
+  - **Seri içinde üç günde bir (kullanıcının önerisi, başkanın kararı):** **9 Aralık *Dune Mesihi*** (seri dışı, seriden önce; film 18 Aralık'ta vizyonda; 10 Aralık Regaip Kandili olduğu için bir gün önce; `dune-mesihi/BRIEF.md`), sonra seri: Sokrates 13 Aralık, Epiktetos 16, Seneca 19, Marcus Aurelius 22, Aristoteles 25 Aralık (kullanıcının kararı, 3 Aralık: seri üç gün kaydı, Dune araya değil öne). **Seri sonrası üç günde bir sürer (kullanıcının kararı, 3 Aralık: her şey üç gün kaydı):** 28 Aralık beş bölümün derlemesi (`filozoflar/DERLEME.md`) (kullanıcının önerisi, başkanın kararı, 4 Aralık: derleme seri biter bitmez ve yılbaşı tatili haftasına; DERLEME.md'nin ilk niyeti tatildi), 31 Aralık Stanford, 4 Ocak Lale Çılgınlığı, 7 Ocak ikinci serinin ilk bölümü, ardından üç günde bir (planlama `seri-2/BRIEF.md`). 72 saat, her bölümün 48 saatlik deneme penceresini bir sonraki bölümden önce kapatır.
+  - **Tampon (bitmiş, tarihi belirsiz; kullanıcının kararı, 3 Aralık):** Çernobil (Stanford 31 Aralık, Lale 4 Ocak'a alındı). Seri sonrası yol merkezde kullanıcıyla planlanıyor; tarihler orada verilir. Seri bir bölüm kayarsa boşluk tampondan değil seriyi üç gün kaydırarak kapanır.
   - Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**. Kanalın sesidir, değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur, ezberden yazılmaz.
 - **Kredi harcayan üretim** (ElevenLabs, Abracadabrax): yalnız kullanıcı açıkça istediğinde.
@@ -162,6 +162,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Hikâye bitince izleyici gider** (3 video).
   - İksir, abone çağrısı ve bitiş ekranına yönlendirme hikâyenin son anının içinde verilir.
   - İfşadan sonra yorum kısa tutulur.
+  - Hikâyeden sonra gerçek dünyaya geçiş somut bir sahneyle kurulursa tutar, kavram tarihiyle kurulursa düşürür (3 video: Dorian ve Gılgamış kuyruğu 0 puan/dk; Narkissos'un kavram tarihi gövdenin 2,4 katı).
   - Anlatım "… ekranda" diyorsa o kelime bitiş ekranının (son 20 sn) içinde olur; seslendirmeden sonra `süre − 20 ≤ "ekranda"` ölçülür (Sokrates'te 7 sn dışarıda kaldı, film kesildi).
 - **Bakışın senaryo ilkeleri (kullanıcının kararı, 28 Kasım; `kanal/BAKIS.md`; katman: ilke):**
   - Hikâye fikrin taşıyıcısıdır: önce iyi anlatılır, okuma onun üstüne kurulur; fikre atlamak için hikâye aceleyle geçilmez.
@@ -204,7 +205,7 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
   - Esnemeyen: 5816, bayrak, telif ihtarı, olgu uydurmak, gerçek kişiye tırnak içinde söz, dinî karşılaştırma.
 - **Simge taraması:** kodla çizilen masum şekil küçük boyda başka bir şey okunabilir (namaz safı, haç, selam, kan, hale, darağacı…). Her video tam boy karede `kanal/HASSASIYET.md` listesiyle taranır; yeni yakalanan simge oraya eklenir.
 - **Düzeltme yeni simge üretebilir:** düzeltilen her plan tam boy karede yeniden bakılır (Lale).
-- **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur (Milton kararı). Tanrı figürle çizilmez, ışıkla gösterilir.
+- **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur (Milton kararı). Tanrı figürle çizilmez, ışıkla gösterilir. Kurgunun kendi dinî terimleri (Dune'da cihad, mesih, kutsal savaş) kurgunun dünyasında kitabın sözü olarak kullanılabilir; gerçek bir dinle, kişiyle ya da olayla kıyas yok, başlık ve kapakta yok (kullanıcının kararı, 3 Aralık).
 - **Kapak yazısı da taranır.** Türkçe kelime tuzaklarına dikkat: "dönme" argo okunur, "ŞEYTAN AĞLADI" vaaz gibi okunur.
 - **Atatürk:** 5816 ve saygı kuralları; ona söz ya da düşünce uydurulmaz. **Türk bayrağı** 2893'e göre çizilir: `cumhuriyet/lib/act6.js` → `a6_flagImg`.
 - **Film videoları:** fikir kendi animasyonumuzla anlatılır. Film görüntüsü yalnız yorumlanan sahnenin birkaç saniyelik alıntısı olarak, künyeyle; filmin sesi ve müziği yok. Oyuncuya benzeyen gerçekçi çizim ve telifli karakter tasarımı kopyası yok.
@@ -233,7 +234,7 @@ Ayrıntı ve kompozisyon menüsü (2 Aralık: "100 kapak biçimi" listesinden do
 
 ## Ölçüt çizgisi
 - **Karşılaştırma:** yeni video tek bir videoyla değil, kanal medyanlarıyla ve aynı yaştaki veriyle karşılaştırılır (`analiz/2026-11-17-kanal-ortalamasi.md`).
-  - Medyanlar: TO %1,8, ortalama izlenme %39,8, 0:10'da ≈ %77, 0:30'da %61.
+  - **Kanal çizgisi (5 Aralık, kullanıcının isteği): son 5 uzun videonun 7. gün medyanı** (`analiz/2026-12-05-kanal-cizgisi.md`; her 7. gün ölçümünde güncellenir). Bugün: TO %2,8, ortalama izlenme %37,8, 0:30'da %63, gösterim 3,1 B; 48. saatte TO %2,8, gösterim 2,2 B. Yanında genel çizgi: bütün uzun videoların aynı yaştaki TO medyanı %1,9 (uzun vadeli ilerleme için; karar son 5 ile). Eski çizgi (TO %1,8, ömür boyu, 17 Kasım) arşiv.
   - İlk 48 saatin 0:30 değeri sadık kitleden şişer.
 - **Göz atma testi** 2. gün gelir ya da hiç gelmez; 48. saat karar noktasıdır.
   - Düşük TO'da 2–3 gün yeni dalga gelmezse paketleme yenilenir; yayından sonra kapak ve başlık düzeltmek ölü videoyu diriltebilir (Cumhuriyet).
