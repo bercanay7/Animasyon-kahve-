@@ -17,3 +17,9 @@ Kullanıcının paylaştığı "Claude Code ile video" depoları incelendi (alt 
 3. **Çok düzlemli 2.5D paralaks:** katman katsayıları 0.35 / 0.7 / 1.4 (aralarında ≥2 kat), uzak katman solgun ve sisli, hareket bir noktada durur. Bulanıklık tam ekrana uygulanmaz (SwiftShader notu).
 
 Zaten elimizde olanlar: kayık baskı (`kafka`), halation (`mary-stuart/lib/film.js`). Shotcraft parametreleri sahte malzemeyle ayarlanmış; gerçek karede yeniden sınanır.
+
+## Gerçek ses efekti kütüphanesi: Sonniss GDC bundle (aday, 5 Aralık 2026; kullanıcının getirdiği gönderi)
+- Ne: Sonniss'in her yıl ücretsiz verdiği profesyonel ses efekti paketleri (WAV, sinema/oyun kalitesi; yıllara göre onlarca GB).
+- Lisans (ikinci el kaynaklara göre; **kullanmadan önce `lisans-kontrol` ile resmi lisans sayfası okunur**): ticari kullanım serbest, künye gerekmez, süresiz. Yasak: sesleri değiştirmeden yeniden yayımlamak, kendi malın gibi satmak, (2024'ten beri) yapay zekâ eğitimi.
+- Bizde nasıl: ham dosyalar **depoya girmez** (yeniden dağıtım yasağı + disk); yalnız kullanılan birkaç dosya video klasörünün ses ara dosyalarına, `.gitignore`'la. `araclar/ASSETS.md`'ye yıl, paket ve dosya adı yazılır.
+- Nerede denenir: sentez efektlerin zayıf kaldığı gerçek doku sesleri (deniz, rüzgâr, kalabalık, ayak, ahşap, metal). İlk aday: ikinci seri (Odysseia seçilirse deniz ve gemi), üslup kapısında sentez ile kör karşılaştırma.
