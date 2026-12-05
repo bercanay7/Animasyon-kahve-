@@ -34,6 +34,8 @@ Son güncelleme: 4 Aralık 2026 (Dune 9 Aralık; seri 13–25 Aralık; derleme 2
 
 | Talep aracına outlier satırı (Hook Kütüphanesi araştırmasından; 5 Aralık) | `araclar/talep/talep.py`, `analiz/2026-12-05-hook-kutuphanesi.md` | main | bitti; dış bilgi (kullanıcı, 5 Aralık): iş akışına ve ölçüte girmez, `--outlier` ile isteğe bağlı | birleşti (5 Aralık) |
 
+| Şerit kararı (kullanıcının 5 Aralık sorusu: "YouTube niye bizi göstermiyor?") | `analiz/tahminler.md` Ş1–Ş2, filozof bölümlerinin 48. saat notları | main | bekliyor | **21 Aralık** (Seneca'nın 48. saatinden sonra, hatırlatıcı kurulu): seri bölümden bölüme gösterim, önerilende kendi videolarımız ve abone payıyla kanalı besliyor mu? Besliyorsa Stanford/Lale yerine seri-2'yi derlemenin hemen ardına almak tartılır |
+
 | Van Gogh | yok | — | **depoda kaydı yok** (başka bir sohbette konuşulmuş olabilir); 3 Aralık: tarihsiz ertelendi | konu yeniden açılınca talep kontrolüyle başlar |
 
 ## Yayında (ölçüm bekleyen)
