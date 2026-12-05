@@ -9,3 +9,6 @@ Yeni video için: buraya `NN-video-48.md` ve `NN-video-7.md` ekle, ana oturumdan
 
 ## Yayın günü bağlantı hatırlatıcıları (4 Aralık, merkez)
 Her yayın günü 18:30 İstanbul'da merkeze gelir (send_later): bir önceki videonun bitiş ekranı ve sabit yorumu yeni videoya, oynatma listesi, kapak testi açık mı. Günler: 9, 13, 16, 19, 22, 25 Aralık, 28 Aralık (derleme), 31 Aralık (Stanford), 4 Ocak (Lale), 7 Ocak (seri 2). 4 Aralık: derleme 28 Aralık'a alındı; derleme, Stanford ve Lale ölçüm hatırlatıcıları kaydırıldı. Aynı gün Aristoteles 7. gün ölçümü 1 Ocak 12:00'den 18:00'e alındı (diğerleriyle aynı saat).
+
+## Yeni izleyici ölçüsü (5 Aralık, kullanıcının gözlemi)
+Kullanıcı: "abone olmayanlar %50 ama yeni izleyiciler %20; YouTube dışarı açmıyor." Bundan sonra her 48. saat ve 7. gün ölçümünde kullanıcıdan **Analytics → Kitle → "Yeni ve geri gelen izleyiciler"** ekran görüntüsü de istenir; ölçüm notuna "yeni izleyici sayısı ve payı" satırı yazılır. Kanalın dışarı açılıp açılmadığının asıl ölçüsü bu (abone olmayan payı değil: geri gelen abone olmayanlar da oraya giriyor). Dune (9 Aralık) ve filozof bölümleri bu satırla karşılaştırılır; 21 Aralık şerit kararı da bu satırı okur.
