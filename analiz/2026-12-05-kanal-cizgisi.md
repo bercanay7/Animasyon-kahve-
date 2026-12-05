@@ -27,3 +27,8 @@ TO: Ran %3,0 · Mary %2,3 · Narkissos %2,8 · Dorian %1,5 · Gılgamış %3,0 �
 - Kapak/başlık artık **%2,8'e** göre okunur: %2,8 altı "kanalın şu anki düzeyinin altı", üstü "üstü". Dorian'ın %2,0'ı eski çizgiyle "iyi", yeni çizgiyle "zayıf" çıkar; doğrusu bu.
 - Gösterimin medyanı 3,1 B: darboğaz hâlâ gösterim, TO değil (CLAUDE.md teşhisi).
 - Uyarı: beş video küçük örneklem; ±0,3 puanlık TO farkı gürültü sayılır.
+
+## Genel çizgi (kullanıcının sorusu üzerine, 5 Aralık)
+Bütün uzun videolar, **aynı yaşta** (7. gün; Milton 5., İkaros 3. gün, Kafka ve Gılgamış 48. saat): İkaros %0,8 · Orfeus %1,0 · Abdülhamid %1,5 · Milton %1,6 · Medici %1,7 · Prometheus %1,9 · Kafka %1,9 · Dorian %2,0 · Sisifos %2,2 · Mary %2,4 · Ran %2,8 · Narkissos %2,9 · Gılgamış %3,0 → **TO medyanı %1,9** (13 video; Şarlken ve Cumhuriyet'in 7. gün verisi yok).
+- Eski %1,8'in asıl kusuru pencere değil, ömür boyu ile ilk haftanın karışmasıydı; aynı yaşa çekilince bütün kanal %1,9 veriyor.
+- İki çizgi birlikte yazılır: **genel %1,9** ("kanalın tarihinde nerede?") ve **son 5 %2,8** ("şu anki düzeyimize göre nerede?"). Paketleme kararı son 5'le verilir; genel çizgi uzun vadeli ilerlemeyi gösterir (genel ile son 5 arasındaki fark, talep kontrolünden beri paketin ne kadar iyileştiği).
