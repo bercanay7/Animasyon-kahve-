@@ -32,6 +32,8 @@ Son güncelleme: 4 Aralık 2026 (Dune 9 Aralık; seri 13–25 Aralık; derleme 2
 | Doğrulama düzeni (3 Aralık; "10 kat hırs" yazısından) | `kanal/IMKANSIZ.md`, `kanal/KURAL_DENETIMI.md`, `kanal/KAPAK_SISTEMI.md` → Kapak hunisi | main | kuruldu | Aristoteles kapağında huni (KH1); her 48. saat ölçümü `KURAL_DENETIMI.md` sinyal satırını doldurur; genel kural kontrolü 10 Ocak 2027; İMKANSIZ yeniden deneme 3 Mart 2027 |
 | Kapak biçimi testi K1–K3 (kanıt nesnesi mi, eylem mi?) | `analiz/tahminler.md` | main (3 Aralık birleşti) | tahmin yazıldı (2 Aralık) | Frankenstein ve Sokrates (SK3) testleriyle doldurulur; Çernobil ve Stanford tampona alındı, K1–K2 onlar yayınlanınca |
 
+| Talep aracına outlier satırı (Hook Kütüphanesi araştırmasından; 5 Aralık) | `araclar/talep/talep.py`, `analiz/2026-12-05-hook-kutuphanesi.md` | `claude/research-opportunities-4sva22` | bitti; dış bilgi (kullanıcı, 5 Aralık): iş akışına ve ölçüte girmez, `--outlier` ile isteğe bağlı | `main`'e birleşir (kullanıcının izniyle) |
+
 | Van Gogh | yok | — | **depoda kaydı yok** (başka bir sohbette konuşulmuş olabilir); 3 Aralık: tarihsiz ertelendi | konu yeniden açılınca talep kontrolüyle başlar |
 
 ## Yayında (ölçüm bekleyen)
