@@ -46,6 +46,8 @@ Görseller (kamu malı)
 - Semper Augustus lalesi, anonim suluboya (1640 öncesi): Norton Simon Müzesi (Wikimedia Commons, kamu malı).
 - Belgelerdeki Osmanlıca adlar ve fiyatlar Latin harfli aktarımdır (Aktepe'nin yayımladığı listeden); belgenin kendisi gösterilmedi.
 
+Kapak görseli: Jacob Marrel, "Four Tulips" (1635–45, suluboya), The Metropolitan Museum of Art, kamu malı.
+
 Yapım
 - Anlatım: yapay zekâ sesi (ElevenLabs, "Emrullah").
 - Animasyon: kodla çizildi; gravür üslubu ve elle boyanmış laleler (kanalın kendi motoru).
