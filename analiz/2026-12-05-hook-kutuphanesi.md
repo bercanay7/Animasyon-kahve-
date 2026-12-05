@@ -9,8 +9,8 @@ Kaynak: kullanıcının getirdiği X gönderisi. Depo herkese açık, CC BY 4.0 
 ## Alınanlar
 | Fikir | Kaynak | Kanalda bugün | Karar |
 |---|---|---|---|
-| **Outlier puanı**: izlenme ÷ kanalın ortanca izlenmesi. Konunun mu kanalın mı taşıdığını ayırır. | [K6] | `talep.py` ilk 10'un mutlak izlenmesini ve son 12 ayın doygunluğunu ölçüyor; 3 milyon aboneli kanalın 200 B'si ile 2 B aboneli kanalın 200 B'si aynı sayılıyor. | **Yapıldı (5 Aralık):** `talep.py` outlier satırı, aşağıda. Payda kaynağın tanımı (kanal ortancası); abone sayısı yalnız "küçük kanal" ayrımı için. |
-| **Başlık aileleri** ad olarak: Gizli gerçek, Büyük kırılma (bedel), Tek izleyiciye konuş (kimlik), Sırala-kıyasla, Uyarı, Kestirme, Senin yerine denedim. | [K5] | "Art arda iki videoda aynı kalıp kullanılmaz" tavsiyesi var ama kalıpların adı yok; denetlenemiyor. | **Alındı (yöntem):** 10 başlık adayı listesinde her adayın yanına ailesi yazılır. Kanala uyan üç aile: Gizli gerçek ("…Kimseye Açmadığı Defter"), Büyük kırılma ("Tarihin Dönüm Noktaları" şeridi), Tek izleyiciye konuş ("Gardiyan Olsan Zalim Olur muydun?"). |
+| **Outlier puanı**: izlenme ÷ kanalın ortanca izlenmesi. Konunun mu kanalın mı taşıdığını ayırır. | [K6] | `talep.py` ilk 10'un mutlak izlenmesini ve son 12 ayın doygunluğunu ölçüyor; 3 milyon aboneli kanalın 200 B'si ile 2 B aboneli kanalın 200 B'si aynı sayılıyor. | **Bilgi aracı (5 Aralık):** `talep.py --outlier`, aşağıda; iş akışına girmez. Payda kaynağın tanımı (kanal ortancası); abone sayısı yalnız "küçük kanal" ayrımı için. |
+| **Başlık aileleri** ad olarak: Gizli gerçek, Büyük kırılma (bedel), Tek izleyiciye konuş (kimlik), Sırala-kıyasla, Uyarı, Kestirme, Senin yerine denedim. | [K5] | "Art arda iki videoda aynı kalıp kullanılmaz" tavsiyesi var ama kalıpların adı yok; denetlenemiyor. | **Bilgi:** başlık adaylarını düşünürken işe yarayabilecek bir sözlük; yöntem değil. Kanala uyan üç aile: Gizli gerçek ("…Kimseye Açmadığı Defter"), Büyük kırılma ("Tarihin Dönüm Noktaları" şeridi), Tek izleyiciye konuş ("Gardiyan Olsan Zalim Olur muydun?"). |
 | "Kalıbı değil mekanizmayı öğren; kalıpların raf ömrü var." | [K10], [K4] | Aynı ruh: tavsiye katmanı, `KURAL_DENETIMI.md`. | Doğrulanmış yön. |
 | "Bedel ve risk zaferden çok tıklanıyor; içerik bedeli gerçekten göstermeli." | [K2] | Kanalın imzası ("yolculuk nerede kırıldı?"). | Doğrulanmış yön. |
 | Türkçe başlık 55 karakterden çabuk doluyor. | [K7] | Bizim sınır 45 (mobil kesim). | Bizimki daha sıkı; değişiklik yok. |
@@ -27,7 +27,7 @@ Kaynak: kullanıcının getirdiği X gönderisi. Depo herkese açık, CC BY 4.0 
 - **"Kanıtı sona saklama" (Kanıt → Vaat → Plan, [K2]):** kanıt (bu anlatıyı neden dinleyeyim) ile cevap (merakın sonu) ayrı şeyler; cevap yine sona saklanır. Kanıt kısmı 4 Aralık'ta zaten alındı (kaynağı ekranda göstermek).
 
 ## Outlier satırı yazıldı (5 Aralık, kullanıcının "Devam"ı)
-`python3 araclar/talep/talep.py "sorgu" …` artık her sorgunun altına bir outlier satırı basıyor. Bu satır ilk 10'daki her videonun izlenmesini o kanalın son ~30 uzun videosunun ortancasına bölüyor ve şunları veriyor: ortanca kat, ≥3x video sayısı, bunlardan kaçı < 100 B aboneli kanalda, en güçlü küçük kanal. Sorgu başına ~5 sn ekliyor; `--hizli` ile atlanıyor.
+`python3 araclar/talep/talep.py --outlier "sorgu" …` verilirse her sorgunun altına bir outlier satırı basılıyor (bayraksız çalıştırmada araç eskisi gibi). Bu satır ilk 10'daki her videonun izlenmesini o kanalın son ~30 uzun videosunun ortancasına bölüyor ve şunları veriyor: ortanca kat, ≥3x video sayısı, bunlardan kaçı < 100 B aboneli kanalda, en güçlü küçük kanal. Sorgu başına ~5 sn ekliyor.
 
 **Kalibrasyon (yayınlanmış ve hazır konularımız, 5 Aralık ölçümü):**
 | Konu | İlk 10 medyanı | Outlier ortancası | Küçük kanalda ≥3x | Bizim sonuç |
@@ -45,10 +45,10 @@ Kaynak: kullanıcının getirdiği X gönderisi. Depo herkese açık, CC BY 4.0 
 
 Okuma:
 - Araç doğru şeyi yakalıyor: Sisifos'ta ilk 10'daki en güçlü küçük kanal biziz (64,5x).
-- 48. saatle ilişki yok: en yüksek outlier Gılgamış'ta, en düşük gösterim de onda. Bu, 27 Kasım teşhisini doğruluyor: 48. saat konuyla değil havuzla belirleniyor. Outlier konunun uzun vadede taşıyıp taşımadığını söyleyebilir. Tahmin O1 (`analiz/tahminler.md`) bunu Lale'nin 30. gününde sınıyor.
+- 48. saatle ilişki yok: en yüksek outlier Gılgamış'ta, en düşük gösterim de onda. Bu, 27 Kasım teşhisini doğruluyor: 48. saat konuyla değil havuzla belirleniyor. Outlier en fazla konunun uzun vadede taşıyıp taşımadığına dair bir ipucu.
 - İlk 10 medyanı ile outlier ayrışıyor (5 Aralık'ta yazdığım tahmin tuttu). Robbers Cave'de medyan 90 B, ama küçük kanaldaki tek başarı ölü bir İngilizce üniversite kanalı. Lale'de ikisi de zayıf. Yani Lale'yi "Türkçede boşluk" ölçütüyle seçmek, bu konunun küçük kanalı taşıdığına dair bir kanıt değildi.
 - Kirlenme talep satırıyla aynı yerden geliyor. "DİKKAT" uyarısı çıkan ya da öneri listesi konu dışına kayan sorguda outlier satırına da güvenilmez.
 - Tek değere bakılmaz: son videoları az izlenen kanalda tek video binlerce kat çıkabiliyor. Karar ortancaya ve küçük kanal sayısına bakılarak verilir.
 
-## Sıradaki adım
-Seri-2 kısa listesinde (seçim önerisi en geç 19 Aralık) her aday bu satırla ölçülür. O1, 3 Şubat 2027'de doldurulur.
+## Durum (kullanıcının kararı, 5 Aralık)
+Bu not dış bilgidir, kural ya da ölçüt değildir. Outlier satırı ve başlık aileleri iş akışına, `CLAUDE.md`'ye ve tahminlere girmez; konu ya da başlık düşünülürken işe yarayacaksa açılıp bakılır.

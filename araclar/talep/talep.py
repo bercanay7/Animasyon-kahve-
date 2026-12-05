@@ -11,7 +11,7 @@ Outlier satırı (5 Aralık 2026; [K6] "izlenme ÷ kanal ortancası", `analiz/20
 ilk 10'daki her videonun izlenmesi, kanalının son ~30 uzun videosunun izlenme ortancasına bölünür.
 Okuma: ortanca ≥ 3x ve küçük kanalda (< 100 B abone) ≥ 3x video varsa konu kanalı taşıyor; ilk 10 medyanı yüksek ama
 ortanca ~1x ise izlenmeyi büyük kanallar getirmiş. Ölü kanalda (son videoları düşük) tek video binlerce kat çıkabilir: tek değere değil ortancaya bak.
-Sorgu başına ~10 istek ekler (~5 sn); atlamak için --hizli.
+İsteğe bağlı: yalnız --outlier verilirse çalışır (sorgu başına ~10 istek, ~5 sn). Dış bir fikirden gelen bilgi satırıdır; iş akışının ölçütü değil (kullanıcı, 5 Aralık).
 Kirlilik uyarısı (Sokrates K1 bulgusu): ilk 10'un 3 ya da fazlası aynı kanaldansa yazılır ("sokrates" = Socrates Dergi).
 """
 import urllib.request, urllib.parse, json, sys, time, re
@@ -92,8 +92,8 @@ def outlier_satiri(hep):
     etiket='en güçlü küçük kanal' if kucuk else 'en güçlü'
     return (f"outlier (ilk 10, {len(puan)} ölçüldü): ortanca {ort:.1f}x | ≥3x {len(guclu)} video, "
             f"bunların küçük kanalda (<100 B abone) {len(kucuk)} | {etiket} {en[0]:.1f}x ({en[2][:24]}, {en[1]:,} izl., kanal ortancası {en[3]:,}, {ab})")
-HIZLI='--hizli' in sys.argv
-for q in [a for a in sys.argv[1:] if a!='--hizli']:
+OUTLIER='--outlier' in sys.argv
+for q in [a for a in sys.argv[1:] if a!='--outlier']:
     try: s=oner(q)
     except Exception as e: s=['HATA '+str(e)[:40]]
     try: hep=ara(q)
@@ -112,5 +112,5 @@ for q in [a for a in sys.argv[1:] if a!='--hizli']:
     if adet>=3: print(f"{'':22s} DİKKAT: ilk 10'un {adet}'i aynı kanaldan ({kanal}); arama başka bir şeyle kirlenmiş olabilir")
     if yeni: print(f"{'':22s} son 12 ay: {len(yeni)} video, medyan {yeni[len(yeni)//2]:>9,}, 1.000 altı {sum(n<1000 for n in yeni)}")
     else: print(f"{'':22s} son 12 ay: yeni video yok")
-    if not HIZLI: print(f"{'':22s} {outlier_satiri(hep)}")
+    if OUTLIER: print(f"{'':22s} {outlier_satiri(hep)}")
     time.sleep(0.6)
