@@ -36,3 +36,8 @@ Sokrates `session_01DiDBPBTQ2ahgEiFsDXxE9m` · Epiktetos `session_01DiDBP9n9qRLq
 - **19 Ara'ya kadar:** seri-2 seçim önerisi kullanıcıya (seri-2 sohbeti; Sokrates 15, Epiktetos 18 Aralık verisiyle).
 - **21 Ara:** şerit kararı.
 - Kapak testleri bitince OY1 ve DR4 satırları (`analiz/tahminler.md`).
+
+## Yeni merkezin kararları (5 Aralık, devirden sonra)
+- Dış paylaşım denemesi yok (kullanıcı).
+- Kanal çizgisi: son 5 videonun 7. gün medyanı (TO %2,8) + genel çizgi (aynı yaşta bütün videolar, TO %1,9) (`analiz/2026-12-05-kanal-cizgisi.md`).
+- **İkinci seriye "tek film" ölçüsü (kullanıcının önerisi, merkezin kararı):** seri bölüm bölüm üretilip üç günde bir yayınlanır, ama konu baştan tek bir 40–50 dakikalık film olarak da ayakta durur (tek kahraman/tek yolculuk, bölümler perde); film sürümü seri bitince yayınlanır. Yalnız-uzun video (seri yok) şimdilik yok: tek paket testi, ~70 bin kredi tek seferde, takvimde haftalarca boşluk. Yeniden bakış 4 Ocak (derleme 7. günü, DR1–DR2). Seri-2 sohbetine BRIEF eki olarak gönderildi.
