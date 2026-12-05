@@ -12,7 +12,7 @@ Son güncelleme: 4 Aralık 2026 (Dune 9 Aralık; seri 13–25 Aralık; derleme 2
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
 |---|---|---|---|---|
-| Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat alındı (`analiz/2026-11-30-dorian-48saat.md`): 3,9 B gösterim ama TO %1,5, 0:30 %53; D3 tuttu (somut kuyruk dümdüz). kapak testi A %40 / B %59 (sürüyor). 7. gün 5 Aralık |
+| Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat ve **7. gün alındı** (`analiz/2026-11-30-dorian-48saat.md`): 7. günde 5,1 B gösterim, TO %2,0, 365 görüntüleme (4/10), 0:30 %56; D2, D3 tuttu, D1 tutmadı. Kapak testi kesin kazanansız bitti (A %45 / B %54, YouTube A'yı gösteriyor) → **kullanıcı kapağı elle B'ye çevirecek**. Şeridin izi yok |
 | Gılgamış | `gilgamis/` | main | teslim | yayın 2 Aralık 18:00; 48. saat 4 Aralık |
 | Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **yayın 4 Ocak 2027 pazartesi 18:00** (4 Aralık: derleme 28 Aralık'a alındı, Lale bir yuva kaydı; önce 31 Aralık); hatırlatıcılar 6 Ocak (48. saat) ve 11 Ocak (7. gün). Bitiş ekranı video öğesi: Stanford |
 | Frankenstein | `frankenstein/` | main | teslim | yayın 6 Aralık 18:00 (kullanıcı, 27 Kasım; şerit denemesi); 48. saat 8 Aralık |
