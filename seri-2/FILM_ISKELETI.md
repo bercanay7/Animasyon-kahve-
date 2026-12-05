@@ -38,10 +38,10 @@ Her bölüm senaryosunda ilk 1–4 cümle `"film": "kes"` ya da `"film": "tut"` 
 - **Müzik:** her bölümün müziği kendi tonunda yazılır, ama perde sonlarında ortak bir motif (bedduanın motifi) çalar. Filmde perdeleri bağlayan ses budur. Seri sohbetinin ses kararı; K0'da müzik sahibine not.
 
 ## Takvim ve kredi
-- Film, 5. bölümün 48. saat ölçümünden sonra yayınlanır: İthaka 19 Ocak, ölçüm 21 Ocak 18:00, film öneri **22 Ocak 2027 cuma 20:00**. Saat, TV oturumu ve önceki videonun ölçümü için derleme düzeninden; kesin tarih merkezin.
+- Film, 5. bölümün 48. saat ölçümünden sonra yayınlanır: İthaka 19 Ocak, ölçüm 21 Ocak 18:00, film öneri **22 Ocak 2027 cuma 18:00** (merkez: yayın saati 18:00 kalır, Ocak sonunda yeniden bakılır; `analiz/2026-12-05-yayin-saati.md`). Kesin tarih merkezin.
 - **Yeni seslendirme yok:** kanca 1. bölümde kaydedilir, levhalar yazıdır. Ek kredi 0. Kanca bölüm 1'de kullanılmazsa tek cümlelik ek kayıt yaklaşık 300–400 kredi tutar (Kiklop seslendirmesinin içinde).
 - İş: kesim, levhalar, ortak müzik motifi, birleşik SRT, kapak, yükleme paketi. Yeni çizim yok; derlemedeki gibi ~1 sohbet.
 
 ## Ölçü ve tahmin (4 Ocak verisinden sonra)
 - Filozoflar derlemesi (28 Aralık) DR1 ve DR2'yi tutarsa (TV payı bölümlerin ortalamasından yüksek; gösterim başına izlenme en iyi bölümden yüksek) film sürümü kesinleşir.
-- Tutmazsa film yine yapılır (maliyeti düşük), ama "derleme değil film" farkı sınanır. Önerilen tahmin F1: Odysseia filminin ortalama izleme yüzdesi Filozoflar derlemesininkinden en az 3 puan yüksek, çünkü tek omurga. Yayından önce `analiz/tahminler.md`'ye merkez yazar.
+- Tutmazsa film yine yapılır (maliyeti düşük), ama "derleme değil film" farkı sınanır. Tahmin F1 (merkez yazdı, `analiz/tahminler.md`; Odysseia seçilirse geçerli): Odysseia filminin ortalama izleme yüzdesi Filozoflar derlemesininkinden en az 3 puan yüksek, çünkü tek omurga.

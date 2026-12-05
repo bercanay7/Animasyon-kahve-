@@ -87,11 +87,33 @@ Seri bölüm bölüm üretilip üç günde bir yayınlanır; konu baştan tek bi
 |---|---|---|---|---|
 | **A Odysseia** | **evet:** tek adam, tek yolculuk (Truva'dan İthaka'ya). Bölümlerin "asıl kahramanı" değişse de (tayfa, Akhilleus, Eurylokhos, Penelope) yay Odysseus'un | **evet, kaynağın kendisi bağlıyor:** Polyphemos'un bedduası (9.532–535) bütün filmin omurgası; her bölüm onun bir parçasını gerçekleştirir. Teiresias'ın uyarısı (11.104–115) Helios'u önceden kurar | az: her bölümde "Truva'dan dönen İthaka kralı" türü 1–2 kimlik cümlesi; filmde kesilir | **güçlü:** tek film ölçüsü A'yı güçlendiriyor |
 | A′ karma mit | hayır: beş ayrı mit | hayır (antoloji) | her bölüm baştan kurulur | zayıf |
-| B Karar anları | hayır: beş ayrı kişi; Zweig yalnız çerçeve | zayıf: dönemler arası bağ yok | her bölümde yeni dünya, yeni ad, yeni yıl | zayıf. Varyant B′ "Dostoyevski" (tek hayat: idam, Sibirya, kumar, *Suç ve Ceza*) tek film olur, ama ayrı bir aday ve ölçülmedi |
-| C Modern Prometheuslar | hayır: antoloji | zayıf | her bölüm yeni bilim insanı | zayıf. Varyant C′ "Oppenheimer" (tek yay: Los Alamos, Trinity, Hiroşima, 1954 duruşması) tek film olur; telif ve siyaset yükü ağır, 2023 filminin gölgesi büyük |
+| B Karar anları | hayır: beş ayrı kişi; Zweig yalnız çerçeve | zayıf: dönemler arası bağ yok | her bölümde yeni dünya, yeni ad, yeni yıl | zayıf. **Ölçülmüş yön B′ "Dostoyevski"** tek film olur (aşağıda) |
+| C Modern Prometheuslar | hayır: antoloji | zayıf | her bölüm yeni bilim insanı | zayıf. Ölçülmemiş yön C′ "Oppenheimer" (tek yay: Los Alamos, Trinity, Hiroşima, 1954 duruşması) tek film olabilir; telif ve siyaset yükü ağır, 2023 filminin gölgesi büyük |
 | D psikoloji deneyleri | hayır | hayır | her deney yeni düzen | zayıf |
 
 Okuma: ölçü, karma mit serisinden Odysseia'ya geçişi ikinci kez gerekçelendiriyor. Öteki adaylar ancak tek kişiye daraltılırsa (B′, C′) film olur; o zaman da seri olarak birbirine bağlı bölümler değil, bir hayatın kronolojisi olurlar.
+
+### Ölçülmüş yön B′: Dostoyevski (5 Aralık; merkezin isteği, kullanıcının bekleyen önerisi)
+Tek hayat, beş perde. Her perdede kendi kalemi var.
+
+| Perde | Bedel anı | Kendi kalemi | Kapı (ilk 10 / son 12 ay) |
+|---|---|---|---|
+| 1 | 22 Aralık 1849: yasak bir mektubu okuduğu için idam meydanı, son anda gelen af | aynı akşam kardeşine yazdığı mektup | "dostoyevski kimdir" 113 B / 23 B; "dostoyevski hayatı" 113 B / 66 B |
+| 2 | Omsk'ta dört yıl kürek | *Ölü Bir Evden Anılar* | "dostoyevski sibirya" 57 B / 29 B (karışık) |
+| 3 | kumar borcu; *Kumarbaz*'ı 26 günde bir stenografa yazdırır. **Asıl kahraman Anna Snitkina:** stenograf, sonra eşi, borçları o çözer | Anna'nın anıları (Anna 1918'de öldü: kamu malı) | "dostoyevski kumar" 22 B / 0,9 B |
+| 4 | *Suç ve Ceza*: borç içinde yazılan suç romanı | roman | "suç ve ceza özet" 48 B / 0,2 B (özet niyeti, doygun) |
+| 5 | 1880 Puşkin konuşması, 1881 ölüm; *Karamazov* | konuşma, roman | "karamazov kardeşler" 54 B / 41 B |
+
+- **Lehine:**
+  - Talep Odysseus'a yakın.
+  - Tek film ölçüsünü geçer.
+  - Kullanıcının eğilimleri: kendi kalemi, karar veren özne, psikoloji. Freud'un "Dostoyevski ve baba katli" (1928) okuyucu olabilir; Freud 1939'da öldü, kamu malı.
+  - Gravür motoru (`milton/lib`) 19. yüzyıla uygun.
+- **Aleyhine:**
+  - **İç veri:** kanalda kitap videoları dar kalıyor (Milton 5,8 B, Kafka 2,4 B, Dorian 0,04 dk/gösterim), mit havuz açtı.
+  - **Hassasiyet:** Dostoyevski'nin 1876–77 *Yazarın Günlüğü*'ndeki Türk karşıtı yazıları Türk kitlede bilinen bir kapı ("Dostoyevski Türklerden nefret ediyordu" 895 B). Hikâye anlatılırsa bu yok sayılamaz; olgu olarak verilmesi gerekir. Ortodoks inancı eserin merkezinde: dinî karşılaştırma riski.
+  - *Suç ve Ceza* ve *Kumarbaz* aramaları özet niyetli ve doygun.
+- **Sonuç:** A'dan sonra ikinci. Kullanıcının bekleyen önerisi (Zweig/Dostoyevski) en iyi bu biçimde karşılanır: üçüncü seri adayı ya da tekil bir film.
 Film iskeleti: `seri-2/FILM_ISKELETI.md`.
 
 ## Veri günlerinde ne değişir (seçim 19 Aralık)
