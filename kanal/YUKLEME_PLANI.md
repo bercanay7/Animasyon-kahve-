@@ -29,7 +29,7 @@ Videolar depoda yok (`*.mp4` git dışı). Kullanıcının bilgisayarında, tele
 Her video için adımlar (Studio → Oluştur → Video yükle):
 1. Dosyayı seç. Yükleme sürerken başlığı ve açıklamayı `youtube.md`'den (yoksa `yayin.md` "Açıklama") **aynen** yapıştır. Açıklamadaki `(bağlantı)` ya da köşeli parantezli yer tutucular, hedef video henüz yayımlanmamışsa olduğu gibi kalır; yayın günü düzeltilir.
 2. Küçük resim: tablodaki ilk kapak. Ardından "Test ve karşılaştır" ile öteki kapaklar.
-3. Oynatma listesi ve ayarlar `yayin.md`'deki gibi: dil Türkçe, kategori Eğitim, çocuklara yönelik değil, etiketler, Türkçe altyazı dosyası.
+3. Oynatma listesi ve ayarlar `yayin.md`'deki gibi: dil Türkçe, kategori Eğitim, çocuklara yönelik değil, etiketler, Türkçe altyazı dosyası. "Otomatik önemli anlar" (otomatik bölümler) kapalı: bölüm damgalarımızı açıklamaya kendimiz yazıyoruz. "Abonelere bildir" **açık kalır** (5 Aralık).
 4. Bitiş ekranı ve kartlar: `yayin.md`'de tarif varsa yalnız **zaten yayımlanmış** videolara bağlanır. Planlanmış videoya bağlantı yayın gününe kalır.
 5. Görünürlük: **Planla**, tablodaki tarih, 18:00. Kaydet. Raporla.
 

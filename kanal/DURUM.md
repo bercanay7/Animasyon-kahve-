@@ -7,7 +7,7 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 - Video teslim edilince dalı `main`'e birleştirilir; satırda dal sütunu `main` olur.
 - Biten ya da yayına giren iş "Arşiv"e iner; tablo kısa kalır.
 
-Son güncelleme: 4 Aralık 2026 (Dune 9 Aralık; seri 13–25 Aralık; derleme 28 Aralık, Stanford 31 Aralık, Lale 4 Ocak, ikinci seri 7 Ocak).
+Son güncelleme: 5 Aralık 2026 — **merkez yeni sohbete devredildi, devir notu `kanal/MERKEZ_DEVIR.md`** (Dune 9 Aralık; seri 13–25 Aralık; derleme 28 Aralık, Stanford 31 Aralık, Lale 4 Ocak, ikinci seri 7 Ocak).
 
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
