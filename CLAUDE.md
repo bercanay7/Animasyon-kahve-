@@ -65,7 +65,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 
 ## İş akışı
 1. **Konu ve talep kontrolü** (`uretim_plani.md`, senaryodan önce):
-   - (a) Türk izleyici bu adı tanıyor mu? `python3 araclar/talep/talep.py "sorgu" …` (otomatik tamamlama + ilk 10 izlenme + son 12 ayın videoları: doygunluk). Kontrol satırı olarak kanalın eski konuları da aranır. Ne ölçtüğü: tanıdık ad başlıkta tıklamayı taşır; arama trafiği getirmez (trafiğin ~%80'i ana sayfa).
+   - (a) Türk izleyici bu adı tanıyor mu? `python3 araclar/talep/talep.py "sorgu" …` (otomatik tamamlama + ilk 10 izlenme + son 12 ayın videoları: doygunluk + outlier: konu küçük kanalı taşıyor mu). Kontrol satırı olarak kanalın eski konuları da aranır. Ne ölçtüğü: tanıdık ad başlıkta tıklamayı taşır; arama trafiği getirmez (trafiğin ~%80'i ana sayfa).
    - Türkçede boşluk, dünyada yankı: `araclar/talep/iki_dil.py "tr|en"`.
    - (b) Başlık ve kapak izleyiciye kendi hayatından bir soru soruyor mu?
    - (c) **Arama niyeti (28 Kasım):** bu kelimeyi arayan kişi bizim anlatımımızı mı istiyor? "Narsisizm" arayan psikoloji testi, "I. Elizabeth" arayan tarih özeti istiyordu; iki video da aramadan 5–7 görüntüleme aldı. Niyete uyan uzun kuyruklu ifade seçilir ("Narkissos efsanesi", "Pandora'nın kutusu nedir", "panik kelimesinin kökeni").
