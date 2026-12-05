@@ -212,3 +212,9 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | DR2 (DERLEME kural 10) | Derlemenin **gösterim başına izlenme süresi** (TO × ortalama izleme süresi), serinin en iyi bölümününkinden yüksek | 7. gün; TO ve ortalama izleme süresi (dakika) | 43 dakikalık süre, düşük ortalama izleme yüzdesine rağmen gösterim başına daha çok dakika getiriyor | derleme bölümleri emiyor ama gösterim havuzuna katkısı bölümlerden fazla değil |
 | DR3 (kapak) | Kapak A ("BİRİ KALDI. BİRİ KAÇTI.", insanlı) B'yi ("İLKİ ZEHİRDİ", yalnız nesne) izlenme süresi payında ≥ %55 ile geçer | "Test ve karşılaştır" sonucu | insanlı kapak + seçim çatışması; Marcus MA2 ile birlikte "insansız nesne kapağı zayıf" dersi | nesne kapağı en az eşit: kanıt nesnesi kalıbı güçlenir |
 | DR4 (kapak C, 4 Aralık) | Üçlü testte C (beş gerçek portre, A ile aynı yazı) A'dan yüksek izlenme süresi payı alır mı? Başkanın beklentisi: C ≤ A. "Filozofların hayatı" aramasında rakiplerin ikisi aynı biçimde (yan yana büstler), C renkte ayrışmıyor (en yakın rakibe 16 birim); ama ana sayfa trafiğinde (%80) tanınan yüzler ve "beş" vaadi işe yarayabilir | "Test ve karşılaştır" payları | merkezin OY1 denemesiyle birlikte okunur: üç videoda C > A ise gerçek portre kapak varsayılan aday olur | portre dizisi derlemede de film figürünü geçemiyor |
+
+## İkinci seri, film sürümü (5 Aralık, merkez; "tek film" ölçüsü; seri Odysseia seçilirse geçerli, seçim 19 Aralık)
+
+| # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
+|---|---|---|---|---|
+| F1 | Baştan film olarak kurulan ikinci seri sürümünün **ortalama izleme yüzdesi**, Filozoflar derlemesininkinden **en az 3 puan** yüksek | 7. gün, ortalama izleme %; derlemenin 7. gün değeriyle | tek kahraman + perde yapısı uzun videoda tutmayı taşır; "derleme değil film" varsayılan olur, yalnız-uzun video yeniden tartılır | fark yapı değil uzunluktan; film sürümü derleme gibi düşük maliyetli ek olarak kalır |
