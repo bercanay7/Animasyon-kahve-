@@ -25,10 +25,12 @@ Odysseus kahraman değil, hayatta kalan biri: yalan söyler, saklar, kaçar, dö
 | # | Bölüm | Bedel anı (kaynakta) | Asıl kahraman / göz | Okuyucu | Tanıdık kapı (ilk 10 / son 12 ay) | Ana kaynak (kamu malı) |
 |---|---|---|---|---|---|---|
 | 1 | **Kiklop** | Kurtulmuşken gemiden adını haykırır; Polyphemos babası Poseidon'a beddua eder: "eve dönerse geç, kötü, adamlarını yitirmiş dönsün" (*Od.* 9.502–535) | Odysseus'un kararı, bedelini tayfa öder (eğilim 3) | Adorno ve Horkheimer: "Kimse" adıyla kendini silerek kurtulmak (telifli, fikir ve kısa alıntı) | "odysseus ve kiklop" 69 B / 69 B; "odysseus kimdir" 135 B / 96 B | Homeros, *Odysseia* IX |
-| 2 | **Sirenler** | Kendini direğe bağlatır; tayfanın kulağında balmumu: o duyar ama yapamaz, onlar yapar ama duymaz (*Od.* 12.37–54, 158–200) | dinleme hakkı yalnız liderde: güç ilişkisinin iki ucu (eğilim 3) | Adorno ve Horkheimer (kulağı tıkalı kürekçiler ile bağlı efendi); Elster, ön-taahhüt (psikoloji, eğilim 9) | "sirenler odysseus" 36 B / 97 B (film müziğiyle karışık) | *Od.* XII; Siren Vazosu (British Museum, MÖ ~480) |
-| 3 | **Helios'un sığırları** | Odysseus Skylla'yı tayfadan saklar, altı adam ölür (12.223–259); aç tayfa yemin bozar, Eurylokhos: "açlıktan ölmek en acısı; dalgada bir anda ölmeyi yeğlerim" (12.340–351); hepsi ölür | **Eurylokhos** (kaybeden) | Homeros'un kendi açılışı tayfayı suçlar: "kendi körlükleriyle öldüler" (1.6–9). Biz saklanan Skylla'yı yanına koyarız: arşivle bozmak | zayıf ("helios sığırları" ölçülemedi, kirli); kapı Odysseus'un adı | *Od.* I, XII |
-| 4 | **Akhilleus, ölüler ülkesinde** | Şan için kısa hayatı seçmiş adam (*İlyada* 9.410–416) ölüler ülkesinde: "ölülere kral olmaktansa yoksul birinin yanında ırgat olmayı yeğlerim" (*Od.* 11.488–491) | **Akhilleus** | **Milton'ın Şeytanı'nın tam tersi** ("cehennemde kral" / "toprakta ırgat"); Sokrates kalışını Akhilleus'la savunur (*Savunma* 28c–d) | "akhilleus" ilk 10 2 M (Madeline Miller romanıyla karışık; yeni video yok) | *Od.* XI; *İlyada* IX; Platon |
+| 2 | **Ölüler ülkesi: Akhilleus** | Teiresias kehaneti tekrarlar ve uyarır: Helios'un sığırlarına dokunursanız yoldaşların ölür (11.100–137). Şan için kısa hayatı seçmiş adam (*İlyada* 9.410–416) ölüler ülkesinde: "ölülere kral olmaktansa yoksul birinin yanında ırgat olmayı yeğlerim" (*Od.* 11.488–491) | **Akhilleus** | **Milton'ın Şeytanı'nın tam tersi** ("cehennemde kral" / "toprakta ırgat"); Sokrates kalışını Akhilleus'la savunur (*Savunma* 28c–d) | "akhilleus" ilk 10 2 M (Madeline Miller romanıyla karışık; yeni video yok) | *Od.* XI; *İlyada* IX; Platon |
+| 3 | **Sirenler** | Kendini direğe bağlatır; tayfanın kulağında balmumu: o duyar ama yapamaz, onlar yapar ama duymaz (*Od.* 12.37–54, 158–200) | dinleme hakkı yalnız liderde: güç ilişkisinin iki ucu (eğilim 3) | Adorno ve Horkheimer (kulağı tıkalı kürekçiler ile bağlı efendi); Elster, ön-taahhüt (psikoloji, eğilim 9) | "sirenler odysseus" 36 B / 97 B (film müziğiyle karışık) | *Od.* XII; Siren Vazosu (British Museum, MÖ ~480) |
+| 4 | **Helios'un sığırları** | Odysseus Skylla'yı tayfadan saklar, altı adam ölür (12.223–259); aç tayfa yemin bozar, Eurylokhos: "açlıktan ölmek en acısı; dalgada bir anda ölmeyi yeğlerim" (12.340–351); hepsi ölür | **Eurylokhos** (kaybeden) | Homeros'un kendi açılışı tayfayı suçlar: "kendi körlükleriyle öldüler" (1.6–9). Biz saklanan Skylla'yı yanına koyarız: arşivle bozmak | zayıf ("helios sığırları" ölçülemedi, kirli); kapı Odysseus'un adı | *Od.* I, XII |
 | 5 | **İthaka** | Yirmi yıl sonra eve döner; tanıyan ilk canlı köpek Argos ölür (17.290–327); Penelope onu yatak sırrıyla sınar (23.173–230); Teiresias'ın kehaneti: yine gidecek (11.119–137) | **Penelope**: kurnazlıkta onun dengi; gündüz dokuyup gece söken (2.93–110) | Platon, *Devlet* X 620c–d (Er miti): Odysseus'un ruhu hırstan arınmış, sıradan bir adamın hayatını seçer. Kavafis, "İthaka" (1911; Kavafis 1933'te öldü, kamu malı) | "penelope ve odysseus" 46 B / 25 B | *Od.* II, XVII, XXIII; Platon |
+
+**Sıra destanın kendi sırası (5 Aralık, tek film ölçüsüyle düzeltildi):** IX Kiklop → XI ölüler ülkesi → XII Sirenler → XII Helios → XIII–XXIII İthaka. İlk sıra Akhilleus'u Helios'tan sonraya koyuyordu; destanda ölüler ülkesi Sirenlerden önce ve Teiresias'ın uyarısı Helios bölümünün merakını kuruyor.
 
 **Süzgeç:** beş bölümün hepsi üç soruya "evet". Asıl kahraman dördünde Odysseus değil (tayfa, Eurylokhos, Akhilleus, Penelope).
 
@@ -78,6 +80,20 @@ Aleyhine:
 - Turing seçilirse kendine zarar ve kimlik konusu ayrı titizlik ister.
 - Seri bugünün siyasetine en yakın aday.
 
+## Tek film ölçüsü (merkezin BRIEF eki, 5 Aralık)
+Seri bölüm bölüm üretilip üç günde bir yayınlanır; konu baştan tek bir 40–50 dakikalık film olarak da ayakta durmalı. Film sürümü seri biter bitmez yayınlanır (derleme düzeni). Ölçünün verisi 4 Ocak'ta (Filozoflar derlemesinin 7. günü: DR1 TV payı, DR2 gösterim başına izlenme); seçimden sonra gelir.
+
+| Aday | Tek kahraman / tek yay | Bölüm sonu bir sonrakine merak bağlıyor mu | Filmde tekrar edecek açılış ve kimlik | Sonuç |
+|---|---|---|---|---|
+| **A Odysseia** | **evet:** tek adam, tek yolculuk (Truva'dan İthaka'ya). Bölümlerin "asıl kahramanı" değişse de (tayfa, Akhilleus, Eurylokhos, Penelope) yay Odysseus'un | **evet, kaynağın kendisi bağlıyor:** Polyphemos'un bedduası (9.532–535) bütün filmin omurgası; her bölüm onun bir parçasını gerçekleştirir. Teiresias'ın uyarısı (11.104–115) Helios'u önceden kurar | az: her bölümde "Truva'dan dönen İthaka kralı" türü 1–2 kimlik cümlesi; filmde kesilir | **güçlü:** tek film ölçüsü A'yı güçlendiriyor |
+| A′ karma mit | hayır: beş ayrı mit | hayır (antoloji) | her bölüm baştan kurulur | zayıf |
+| B Karar anları | hayır: beş ayrı kişi; Zweig yalnız çerçeve | zayıf: dönemler arası bağ yok | her bölümde yeni dünya, yeni ad, yeni yıl | zayıf. Varyant B′ "Dostoyevski" (tek hayat: idam, Sibirya, kumar, *Suç ve Ceza*) tek film olur, ama ayrı bir aday ve ölçülmedi |
+| C Modern Prometheuslar | hayır: antoloji | zayıf | her bölüm yeni bilim insanı | zayıf. Varyant C′ "Oppenheimer" (tek yay: Los Alamos, Trinity, Hiroşima, 1954 duruşması) tek film olur; telif ve siyaset yükü ağır, 2023 filminin gölgesi büyük |
+| D psikoloji deneyleri | hayır | hayır | her deney yeni düzen | zayıf |
+
+Okuma: ölçü, karma mit serisinden Odysseia'ya geçişi ikinci kez gerekçelendiriyor. Öteki adaylar ancak tek kişiye daraltılırsa (B′, C′) film olur; o zaman da seri olarak birbirine bağlı bölümler değil, bir hayatın kronolojisi olurlar.
+Film iskeleti: `seri-2/FILM_ISKELETI.md`.
+
 ## Veri günlerinde ne değişir (seçim 19 Aralık)
 - **11 Aralık, Dune Mesihi 48. saat** (seri dışı, kitap/film): tür sınaması, aşağıdaki tabloda.
 - **15 Aralık, Sokrates 48. saat:** filozof serisinin ilk bölümü medyanı geçtiyse "antik dünya + vazo + bedel" biçimi tuttu demektir: A güçlenir (aynı motor, aynı kitle). Geçmediyse sorun biçimde mi konuda mı, ona bakılır; C ve B ayrı dünyalar olarak öne çıkar.
@@ -105,7 +121,7 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 | Abone kazancı ve trafik kaynakları | her ölçümde | göz atma payı yükseliyor | yalnız aboneler izliyor (Medici, Milton örüntüsü) |
 
 ## Ritim: üç günde bir (merkezin kararı, kullanıcının önerisi, 3 Aralık)
-İlk bölüm **7 Ocak 2027 perşembe 18:00** (takvimin son hâli, merkez, 3 Aralık; kullanıcı her şeyi üç gün kaydırdı: Stanford 28 Aralık, Lale 31 Aralık, derleme 4 Ocak). Bölümler: **7, 10, 13, 16, 19 Ocak.**
+İlk bölüm **7 Ocak 2027 perşembe 18:00** (takvim, `kanal/MERKEZ_DEVIR.md` 5 Aralık: derleme 28 Aralık, Stanford 31 Aralık, Lale 4 Ocak). Bölümler: **7, 10, 13, 16, 19 Ocak.**
 
 **Düzenin temeli: bir bölüm önde.** Bölüm N yayına girdiğinde bölüm N+1 teslim edilmiş olur. İlk serideki K4 sıkışmasının ilacı ritim değil bu tampon.
 
@@ -114,12 +130,12 @@ Okuma: bu kanalda gösterim havuzu açan tek tür antik mit (Sisifos, Prometheus
 |---|---|---|---|---|---|
 | Seri motoru + beş okuma | 19–23 Ara (deniz ilkelleri 13 Aralık'tan) | | | | |
 | 1 Kiklop | | 24 Ara | 27 Ara | 2 Oca | 7 Oca |
-| 2 Sirenler | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
-| 3 Helios | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
-| 4 Akhilleus | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
+| 2 Ölüler ülkesi | | 26 Ara | 30 Ara | 4 Oca | 10 Oca |
+| 3 Sirenler | | 29 Ara | 2 Oca | 7 Oca | 13 Oca |
+| 4 Helios | | 1 Oca | 5 Oca | 10 Oca | 16 Oca |
 | 5 İthaka | | 4 Oca | 8 Oca | 13 Oca | 19 Oca |
 
-Her bölüm sohbetinde K1'den teslime ~8–9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Üç günlük kayma K0 ile Kiklop K1'inin çakışmasını çözdü: seçim 19 Aralık, seri motoru ve beş okuma 19–23 Aralık, Kiklop K1 24 Aralık. Kalan sıkışma K0 haftası: Aristoteles'in son kapıları (yayın 25 Aralık) ve Stanford (28 Aralık) aynı haftada. **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
+Her bölüm sohbetinde K1'den teslime ~8–9 gün var; ilk serinin bölümleri dört kapıyı 1–4 günde geçti. Üç günlük kayma K0 ile Kiklop K1'inin çakışmasını çözdü: seçim 19 Aralık, seri motoru ve beş okuma 19–23 Aralık, Kiklop K1 24 Aralık. Kalan sıkışma K0 haftası: Aristoteles (yayın 25 Aralık) ve derleme (28 Aralık) aynı haftada. (Aristoteles ve derleme teslim edildi; 5 Aralık panosu.) **Önlem (merkez onayladı, 3 Aralık):** deniz ilkelleri (dalga, kürekli gemi, direk) 13 Aralık'tan sonra, seçimi beklemeden `seri-2/motor/` altında başlar. Kredisiz iş; A seçilmezse dalga ve gemi kanalın başka işlerinde kullanılır.
 
 **Kayma:** bir bölüm kayarsa sonraki her şey üç gün öteye geçer, kapı takvimi de aynı aralıkla kayar.
 

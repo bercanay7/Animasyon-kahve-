@@ -19,7 +19,7 @@
 - **Kancaya aday:** "Bir adam adını söylediği için on yıl eve dönemedi" ya da adın kendisi: "Adım Kimse." Kapağın vaadi ilk 5 saniyede.
 - **Seri dikişi:**
   - Sokrates (*Savunma* 41c) ölümden sonra Odysseus'u ve Sisifos'u sorgulamak istediğini söyler. Bu, ilk seriden gelen izleyicinin kapısıdır: kancada değil, kapanışta ya da sabit yorumda.
-  - Bitiş ekranı: büyük öğe 2. bölüm (Sirenler; yayında değilse oynatma listesi), ikinci öğe Sokrates.
+  - Bitiş ekranı: büyük öğe 2. bölüm (Ölüler ülkesi; yayında değilse oynatma listesi), ikinci öğe Sokrates.
 - **Tanıdık kapı:** "odysseus kimdir" 135 B / 96 B (15 yeni video, yükseliyor); "odysseus ve kiklop" 69 B / 69 B; "polifemos" aramaları İngilizce ve müzikalle kirli. "Tepegöz" ölçüldü (3 Aralık): ilk 10'un 6'sı Minecraft parodisi, "tepegöz hikayesi" 37 B / 2 B, çocuk ve oyun kitlesi. Arama niyeti bizim anlatımımız değil; başlıkta "Kiklop" ve "Odysseus".
 - **Kaynaklar (kamu malı, satır numarasıyla, Yunancadan kendi Türkçemiz):** Homeros, *Odysseia* IX (Murray 1919 ve Butcher–Lang 1879 yalnız karşılaştırma için); *Od.* I.68–75 (Poseidon'un öfkesi); XI.100–137 (Teiresias: "başkasının gemisinde"); Euripides, *Kyklops* (isteğe bağlı). Erhat ile Kadir'in çevirisi telifli: en çok birkaç dize, künyeyle.
 - **Üslup:** seri motoru (vazo, açık zemin, kırmızı figür; `YONETIM_FARKLARI.md` §2). Tanınan dönem nesnesi: Eleusis amforası (MÖ ~670), Polyphemos'un kör edilmesi; kamu malı fotoğraf, lisans kontrolü. Mekân tek: mağara. Gemi yalnız kapanışta.
@@ -32,6 +32,10 @@
 - **Tepegöz:** Dede Korkut ile karşılaştırma milliyetçi ya da "kim kimden aldı" tartışmasına kayabilir. Ya hiç girmez ya tek cümle olgu olarak girer ("aynı masal tipi Dede Korkut'ta Tepegöz'dür").
 - **Telif:** Nolan'ın *The Odyssey* filmi (2026) ve *EPIC: The Musical*: görüntü, müzik ve tasarım yok. Polyphemos tasarımı vazodan gelir.
 - **Karikatür birleşimi:** tek göz büyük ve beyaz çizilirse karikatür okunur. Kiklop'un gözü küçük, sıcak tonda ve vazo dilinde olur.
+
+## Film sürümü için (merkezin tek film ölçüsü, 5 Aralık; `seri-2/FILM_ISKELETI.md`)
+- Bölümün kancası film için de yazılır: filmin tek kancası bu bölümün kancası olmayabilir (iskelette Phaiak kıyısı). Bu bölümün kimlik cümleleri (Odysseus kim, Truva) tek bloğa toplanır, filmde kesilebilsin.
+- Son cümle bedduanın kendisi ya da onun gerçekleşmeye başladığı an olur (filmin omurgası). "Ekranda" cümlesi ondan sonra ayrı bir nefeste, gerçek duraklamayla gelir; filmde kesilir (derleme dersi).
 
 ## Önceki seriden devralınanlar
 `seri-2/YONETIM_FARKLARI.md` "Brife aktarılacak bölüm dersleri". Bu bölüme özgü olanlar:
