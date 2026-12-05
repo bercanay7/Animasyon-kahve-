@@ -12,3 +12,6 @@ Her yayın günü 18:30 İstanbul'da merkeze gelir (send_later): bir önceki vid
 
 ## Yeni izleyici ölçüsü (5 Aralık, kullanıcının gözlemi)
 Kullanıcı: "abone olmayanlar %50 ama yeni izleyiciler %20; YouTube dışarı açmıyor." Bundan sonra her 48. saat ve 7. gün ölçümünde kullanıcıdan **Analytics → Kitle → "Yeni ve geri gelen izleyiciler"** ekran görüntüsü de istenir; ölçüm notuna "yeni izleyici sayısı ve payı" satırı yazılır. Kanalın dışarı açılıp açılmadığının asıl ölçüsü bu (abone olmayan payı değil: geri gelen abone olmayanlar da oraya giriyor). Dune (9 Aralık) ve filozof bölümleri bu satırla karşılaştırılır; 21 Aralık şerit kararı da bu satırı okur.
+
+## Kanal çizgisi (5 Aralık)
+Her 7. gün ölçümü `analiz/2026-12-05-kanal-cizgisi.md` tablosuna satırını ekler, en eski satırı çıkarır, medyanı yeniden yazar; 48. saat notu videoyu 48. saat çizgisiyle karşılaştırır. Kapak ve başlık %1,8'le değil bu çizgiyle okunur.

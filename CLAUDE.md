@@ -234,7 +234,7 @@ Ayrıntı ve kompozisyon menüsü (2 Aralık: "100 kapak biçimi" listesinden do
 
 ## Ölçüt çizgisi
 - **Karşılaştırma:** yeni video tek bir videoyla değil, kanal medyanlarıyla ve aynı yaştaki veriyle karşılaştırılır (`analiz/2026-11-17-kanal-ortalamasi.md`).
-  - Medyanlar: TO %1,8, ortalama izlenme %39,8, 0:10'da ≈ %77, 0:30'da %61.
+  - **Kanal çizgisi (5 Aralık, kullanıcının isteği): son 5 uzun videonun 7. gün medyanı** (`analiz/2026-12-05-kanal-cizgisi.md`; her 7. gün ölçümünde güncellenir). Bugün: TO %2,8, ortalama izlenme %37,8, 0:30'da %63, gösterim 3,1 B; 48. saatte TO %2,8, gösterim 2,2 B. Eski çizgi (TO %1,8, ömür boyu, 17 Kasım) arşiv.
   - İlk 48 saatin 0:30 değeri sadık kitleden şişer.
 - **Göz atma testi** 2. gün gelir ya da hiç gelmez; 48. saat karar noktasıdır.
   - Düşük TO'da 2–3 gün yeni dalga gelmezse paketleme yenilenir; yayından sonra kapak ve başlık düzeltmek ölü videoyu diriltebilir (Cumhuriyet).
