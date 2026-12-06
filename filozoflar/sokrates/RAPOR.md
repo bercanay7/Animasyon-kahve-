@@ -148,3 +148,42 @@ Ayrıntı: `yayin.md` (yükleme adımları), `youtube.md` (başlık, açıklama,
 - **Simge listesine öneriler:** "kutsal kâse / kupa" (K3), "kulak çizgisi yatan başta gülümseme", "dik rulo + kol = haç".
 - **Tahminler:** `tahminler.md` (SK1–SK3), birleştirmede `analiz/tahminler.md`'ye.
 - **`kanal/DURUM.md`:** ortak dosya, pano güncellemesi merkezde. Bu bölümün durumu: K4 hazır, yayın 26 Aralık 18:00.
+
+## Sokrates Shorts'u (6 Aralık; merkezin işi, kredisiz)
+Gılgamış "Yedi Ekmek" kalıbının yinelemesi (S3: izlemeye devam eden %60,5). Dosyalar `shorts-sart/sokrates/`: `kurgu.js`, `zaman.js`, `sahneler.js`, `core_dikey.js`, `index.html`, `audio/score.py`, `yayin.md`, SRT. Video `sokrates_sart.mp4` depoya girmez; kullanıcıya gönderildi.
+
+**Kurgu (38,4 sn; filmin kendi seslendirmesinden altı kesit, hepsi duraklamada kesildi, kelime bölünmedi)**
+- **Açılış:** A01, ilk karede kâse verenin elinde. Kanca yazısı "SOKRATES'E ZEHİR VERİLDİ. / KAÇABİLİRDİ. / KAÇMADI.", ilk karede tam. İlk söz 0,17 sn'de.
+- **Akış:** D11 (Kriton'un planı) → D14 (yasaların sorusu) → E16'nın ikinci yarısı ("Bir saat kazanmak için…") → E19 (içiş) → E25 (son söz) → 1,6 sn kuyruk.
+- **Döngü:** kuyruk boş kâseyle biter, ilk karedeki kâseye bağlanır. Müzik son 0,8 sn'de söner, ilk 20 ms'de açılır.
+- **Açılış yapısı:** bedelle (sonuçla) açılış. Gılgamış şartla açılıyordu. Bu bilinçli bir fark: README'nin açılış sırası "sonraki Shorts ihlalle ya da sonuçla açılır" diyor. Kalıbın öbür üç bileşeni aynen: yeniden çizim, ilk saniyede en güçlü kare, tanınan ad.
+
+**Görüntü:** dokuz plan, dikey için yeniden kuruldu; filmin vazo motoru dikey çekirdekle (1080×1920) kullanıldı, kırpma yok.
+- **Filmden gövdesiyle alınanlar** (kamera dikeye kuruldu): P070 kâse, P071 arkadan içiş, P077 son söz. Kelime çapaları Shorts zamanına taşındı.
+- **Dikey için yazılanlar:**
+  - Kriton kapıda kese açar, "para"da sikkeler parlar;
+  - Tesalya yolu: tepeye kıvrılan gece yolu, fenerli dağınık dostlar;
+  - yasaların gölgesi: duvarı dolduran revak, "bozarsa"da sütun eğilir, "şehir"de kent silueti;
+  - pencerede batan güneş;
+  - yatak: örtü yüzden iner, Kriton başucunda;
+  - boş kâse.
+- **Ölçek sırası:** yakın, orta, geniş, yakın, orta, yakın, orta, yakın, ayrıntı.
+- **Hassasiyet (tam boy kare):**
+  - Revakın ilk hâlinde üçgen alınlık vardı, tapınak okunuyordu (dinî çağrışım) → düz saçak.
+  - Boş kâsenin dibindeki halka büyük boyda hedef tahtası gibiydi → halkasız iç.
+  - Kriton'un dizleri yastığa değiyordu → ayrıldı.
+  - Ölüm üslupla verildi: arkadan içiş, örtülü beden, profil. Gerçekçi beden yok.
+
+**Ses:** müzik bu Shorts için yazıldı (filmin müzik motoru ve motifleri: tek tel, kulaktaki aulos, yerinde beşlisi, inen dörtlü, ana motif). Sikke efekti var. Miks −14,2 LUFS, tepe −1,5 dBFS. Müzik 38 saniyenin 38'inde duyuluyor; telefon bandında (300 Hz üstü) her saniye var.
+
+**Yayın:** 15 Aralık salı 20:00. Başlık "Sokrates Kaçabilirdi. Neden Kaçmadı?" (35 karakter; Gılgamış'ın "…İçin Tek Şart" kalıbı yok). İlgili video Sokrates. Ayrıntı `shorts-sart/sokrates/yayin.md`.
+
+**Tahmin (merkez `analiz/tahminler.md`'ye taşır):**
+| # | Tahmin | Ölçü | Neden | Tutmazsa ne öğreniriz |
+|---|---|---|---|---|
+| S6 | Sokrates Shorts'unda izlemeye devam eden **≥ %55**, 20. ve 48. saatte | Studio → Shorts → "İzlemeye devam eden / Kaydıran" | Gılgamış kalıbı (yeniden çizim, ilk saniyede en güçlü kare, tanınan ad) yineleniyor; tek fark açılış yapısı (şart yerine bedel) ve süre (34,5 → 38,4 sn) | %55'in altındaysa Gılgamış'ın %60,5'i ya mitin şart yapısından ya da tek ölçümden geliyordu. Sonraki Shorts şartla açılıp yeniden sınanır |
+
+**Merkeze (ortak dosyalar):** `shorts-sart/README.md` tablosuna satır önerisi:
+`| sokrates/ | "Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı." (bedel; açılış sonuçla) | "Kâseyi dudaklarına götürdü ve sakin sakin içti." (0:25) | 38,4 sn | dikey için yeniden kurulan vazo planları; filmin P070/P071/P077'si dikey kamerayla, öbürleri dikey için yazıldı |`
+`shorts-sart/yayin.md`'ye Sokrates bölümü (`shorts-sart/sokrates/yayin.md`'den).
+**Dal:** bu oturumun izinli dalı `filozof-sokrates` (main'e birleşmişti; main'e ileri sarıldı, Shorts commit'leri onun üstünde). Merkezin istediği `filozof-sokrates-shorts` dalı açılmadı: oturumun git kuralı başka dala push izni vermiyor.
