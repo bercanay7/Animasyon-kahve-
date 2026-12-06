@@ -2,7 +2,7 @@
 
 Gılgamış "Yedi Ekmek" kalıbının yinelemesi (merkez, 6 Aralık; `analiz/tahminler.md` S3: izlemeye devam eden %60,5). Kalıp: dikey için yeniden çizilmiş planlar, ilk saniyede en güçlü kare, tek cümlelik şart ya da bedel, tanınan ad. Yükleme YouTube Studio'da elle: **Oluştur → Video yükle** (dikey ve 60 sn'den kısa olduğu için Shorts sayılır).
 
-- **Dosya:** `shorts-sart/sokrates/sokrates_sart.mp4` (38,4 sn, 1080×1920, 30 fps, H.264, −14,2 LUFS). Depoya girmez; kullanıcıya gönderildi. Yüklemeden önce adı: `sokrates-kacabilirdi-neden-kacmadi.mp4`.
+- **Dosya:** `shorts-sart/sokrates/sokrates_sart.mp4` (38,4 sn, 1080×1920, 30 fps, H.264 CRF 18, 15,4 MB, −14,4 LUFS, tepe −1,2 dBTP). Depoya girmez; kullanıcıya gönderildi. Yüklemeden önce adı: `sokrates-kacabilirdi-neden-kacmadi.mp4`.
 - **Yayın:** 15 Aralık 2026 salı, 20:00. Sokrates uzun videosunun 48. saati (15 Aralık 18:00) alındıktan sonra.
 - **Başlık (35 karakter):** `Sokrates Kaçabilirdi. Neden Kaçmadı?`
   - Gılgamış'ın "…İçin Tek Şart" kalıbı tekrar edilmedi.
