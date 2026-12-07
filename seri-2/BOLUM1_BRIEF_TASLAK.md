@@ -37,6 +37,12 @@
 - Bölümün kancası film için de yazılır: filmin tek kancası bu bölümün kancası olmayabilir (iskelette Phaiak kıyısı). Bu bölümün kimlik cümleleri (Odysseus kim, Truva) tek bloğa toplanır, filmde kesilebilsin.
 - Son cümle bedduanın kendisi ya da onun gerçekleşmeye başladığı an olur (filmin omurgası). "Ekranda" cümlesi ondan sonra ayrı bir nefeste, gerçek duraklamayla gelir; filmde kesilir (derleme dersi).
 
+## Kurye imza figürü (merkezin BRIEF eki, 7 Aralık; `kanal/MERKEZ_DEVIR.md`)
+- Bitiş ekranında (son 20 sn) kanal tanıtımındaki kurye silueti mektubu teslim eder: şapka, palto, çanta, mektup (`kurye/BENIOKU.md`, dal `claude/3d-puppet-drawing-shader-4ca4y8`). Karikatür maskot değil: koyu siluet, yüz ayrıntısı yok, karikatür birleşimi yok.
+- Vazo motorunda kurye de vazo dilinde çizilir (açık zeminde koyu siluet, aynı kontur). Dönem dışı figür olduğu bilerek görünür: kurye zamanlar arasında gidip gelir. Mektubu kime teslim ettiği bölümün son sorusuna bağlanır (Kiklop'ta: kıyıdaki yalnız adama ya da boş kürek sırasına; K1 karar verir). Bitiş ekranının iki boş öğe alanı açık kalır.
+- Simge taraması: uzatılan el ve mektup selam ya da dua okunmasın; çanta askısı göğüste çapraz bant (haç) gibi durmasın.
+- **Kapak hunisine bir kuryeli aday girer** (kapak sistemi ve eleme aynı; Odysseia'da deneme). Tek odak kuralı yüzünden kurye ile Odysseus aynı kapakta yarışmaz: kuryeli aday ya kuryeyi odak yapar ya hiç koymaz.
+
 ## Önceki seriden devralınanlar
 `seri-2/YONETIM_FARKLARI.md` "Brife aktarılacak bölüm dersleri". Bu bölüme özgü olanlar:
 - **Adıyla anılanlar:** Odysseus, Polyphemos, Poseidon. Tayfa adsız kalır: altı adamın adı kaynakta da yok, bu bilerek kullanılır. Adorno ve Horkheimer tek sahne.

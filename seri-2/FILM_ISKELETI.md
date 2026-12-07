@@ -37,6 +37,9 @@ Her bölüm senaryosunda ilk 1–4 cümle `"film": "kes"` ya da `"film": "tut"` 
 - **Perde levhası:** 3–4 sn, perde numarası ve bedduanın o perdede kapanan maddesi ("YOLDAŞSIZ"). Levha ≤ 8 sn ve sessizlikte. Bu, ekranda bölüm adlarından daha güçlü bir ip olur.
 - **Müzik:** her bölümün müziği kendi tonunda yazılır, ama perde sonlarında ortak bir motif (bedduanın motifi) çalar. Filmde perdeleri bağlayan ses budur. Seri sohbetinin ses kararı; K0'da müzik sahibine not.
 
+## Kurye (merkezin BRIEF eki, 7 Aralık)
+Bölümlerde kurye her bitiş ekranında mektubu teslim eder. Filmde bitiş ekranları kesildiği için kurye yalnız bir kez görünür: **filmin son 20 saniyesinde**, Er miti sorusundan sonra. Perde geçişlerinde kurye yok, levha yeter. Teslimi bölüm sohbetleri ayrı plan olarak çizer, böylece filmde tek bir planla kullanılır.
+
 ## Takvim ve kredi
 - Film, 5. bölümün 48. saat ölçümünden sonra yayınlanır: İthaka 19 Ocak, ölçüm 21 Ocak 18:00, film öneri **22 Ocak 2027 cuma 18:00** (merkez: yayın saati 18:00 kalır, Ocak sonunda yeniden bakılır; `analiz/2026-12-05-yayin-saati.md`). Kesin tarih merkezin.
 - **Yeni seslendirme yok:** kanca 1. bölümde kaydedilir, levhalar yazıdır. Ek kredi 0. Kanca bölüm 1'de kullanılmazsa tek cümlelik ek kayıt yaklaşık 300–400 kredi tutar (Kiklop seslendirmesinin içinde).
