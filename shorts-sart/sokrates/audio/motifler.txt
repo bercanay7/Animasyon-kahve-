@@ -1,0 +1,7 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:14.04  D14   AULOS                              Mi4 Fa4 Mi4 Fa4 Mi4
+00:23.79  E16   YERİNDE                            Mi3 Si3 Mi4
+00:29.41  E25   İNEN DÖRTLÜ                        La3
+00:30.34  E25   İNEN DÖRTLÜ                        Sol3
+00:32.38  E25   İNEN DÖRTLÜ                        Fa3
+00:36.70  E25   MÜZİK YAP (lir)                    Mi3 La3 Sol3 Fa3 Mi3

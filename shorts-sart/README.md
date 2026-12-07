@@ -8,6 +8,7 @@ Yön: kullanıcının yön metni (`analiz/2026-11-24-shorts-yon-prompt.md`, Fabl
 |---|---|---|---|---|
 | `narkissos/` | “Oğlum uzun yaşayacak mı?” → “Kendini tanımazsa.” (kâhin Tiresias) | “O benim.” (0:12) | 28,1 sn | filmin vazo planları, dikey mercekle; yüz ve yansıması üst üste |
 | `gilgamis/` | “Haydi: altı gün yedi gece uyumadan dur.” (Utnapiştim) | “uyku hemen bir sis gibi üstüne çöktü” (0:05) | 34,5 sn | dikey için yazılmış kil kabartma planları; yedi ekmek tablet satırları gibi üst üste |
+| `sokrates/` | “Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı.” (bedel; açılış sonuçla) | “Kâseyi dudaklarına götürdü ve sakin sakin içti.” (0:25) | 38,4 sn | dikey için yeniden kurulan vazo planları; filmin P070/P071/P077'si dikey kamerayla, öbürleri dikey için yazıldı |
 
 ## Hat (komutlar depo kökünden)
 ```bash

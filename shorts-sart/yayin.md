@@ -37,6 +37,7 @@ Altyazı videoya yakılı; SRT dosyaları yine de hazır (`*_sart.tr.srt`). **SR
 | **28 Kasım, 20:00** | **Prometheus/Pandora:** "Zeus'tan armağan alma." | Dorian 18:00'de; Shorts ondan iki saat sonra, ayrı akış |
 | **29 Kasım, 20:00** | **İkaros:** "Ortadan uç." | |
 | **30 Kasım, 20:00** | **Eko:** "Yalnız son sözleri tekrarlar." | Dorian 48. saati 18:00'de alınır |
+| **15 Aralık, 20:00** | **Sokrates: "Kaçabilirdi. Kaçmadı."** (Gılgamış kalıbının yinelemesi, S6) | Sokrates'in 48. saati 18:00'de alınır; ayrıntı aşağıda ve `shorts-sart/sokrates/yayin.md` |
 | **4 Aralık, 20:00** | **Gılgamış şart Shorts'u** | Gılgamış uzun videosu 2 Aralık; 48. saati 4 Aralık 18:00. Frankenstein (6 Aralık) öncesi |
 
 Neden iki Narkissos Shorts'u: aynı mit, aynı çizim hattı, aynı sahneler; değişen yalnız ilk cümle ("Bugün kendine kaç kez baktın?" sorusu ↔ "Kendini tanımazsa" şartı). Serinin cevaplaması gereken soru ("kalıp mı tuttu, kanal mı?") en temiz böyle ölçülür. Tahminler `analiz/tahminler.md` (S2, S3).
@@ -170,3 +171,9 @@ Ortak alanlar: **İlgili video** o mitin uzun videosu · **Oynatma listesi** Mit
 - **Etiketler:** `Sisifos, Sisyphus, Thanatos, ölüm, Ölümü zincirleyen adam, Sisifos efsanesi, Zeus, Ares, Yunan mitolojisi, mitoloji, Zaman Kuryesi`
 - **Sabit yorum:** `Kimsenin ölmediği bir dünya iyi bir dünya olur muydu?`
 - **Not:** 27 Kasım'daki Sisifos Shorts'undan altı gün sonra ve tamamen farklı sahnelerle (Narkissos dersi: aynı filmden bir gün arayla ikinci Shorts neredeyse hiç gösterilmedi).
+
+
+---
+
+## Sokrates: "Kaçabilirdi. Kaçmadı." (15 Aralık, 20:00)
+Adım adım paket: `shorts-sart/sokrates/yayin.md` (dosya, başlık "Sokrates Kaçabilirdi. Neden Kaçmadı?", açıklama, etiketler, ilgili video Sokrates, sabit yorum; SRT yüklenmez). Ölçüm 20. ve 48. saat, S6.
