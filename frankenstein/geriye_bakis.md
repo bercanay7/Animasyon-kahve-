@@ -70,3 +70,8 @@ Kullanıcı müziği birkaç sahnede dinleyebilmişti; son dosya saniye saniye �
 - **İstenmemiş iki boşluk** dolduruldu: kancada 0:21–0:23 (A03, "kaçan adamın adıyla") ve sudaki yüz 5:30–5:32 (D11).
 - Ses görüntüden bağımsız olduğu için yeniden render gerekmedi: video akışı kopyalandı, ses tek parça AAC olarak yeniden kodlandı (parça parça kodlamanın birleşim yerleri de böylece ortadan kalktı). Telefon kopyasında −0,5 dB pay (AAC 128k tepeyi −0,84'e taşıyordu).
 - **Ders:** müzik denetimi tam bantta değil, telefon bandında da (>300 Hz) yapılır; "−60 dB üstü saniye" sayısı telefonda duyulmayan müziği gizler.
+
+## 48. saat (8 Aralık 2026)
+- 3,5 B gösterim, TO %1,4, 0:30 %48, ortalama %30,4. F1 ve F2 tutmadı, F3 tuttu. Ayrıntı `analiz/2026-12-08-frankenstein-48saat.md`.
+- Kanca kaybı soru çiftinde değil, ondan önceki somut sahnede (0:10–0:25). Yaratığın anlatısı gövdeden iyi tutmadı; kör adamın diyaloğu "Düşüş". Mary bölümü (kuyruk) tuttu.
+- Paket: gösterim geldi, tıklanmadı. Test durduruldu (A kaldı), başlık "Frankenstein: Canavarın Adı Neden Yok?" oldu.

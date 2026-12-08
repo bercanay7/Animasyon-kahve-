@@ -49,6 +49,7 @@
 - **Alt ajanlar:** Fable'ın seslendirme öncesi senaryo okuması (6 engelleyici) ve ayrı bir okuyucunun yazısız kare okuması (9 engelleyici). İkisi de denetim; yön vermedi.
 - **Başkanın seçtikleri ve yönün yetmediği yerler:** `frankenstein/geriye_bakis.md`.
 - **Ölçüler** (Lale ve Gılgamış tablosuyla aynı): kullanıcının üretim sırasındaki düzeltmesi 0 (geriye bakış yazılırken); atlanan kanal kuralı: yok bulundu (kullanıcının fikrini sorma adımı yön metniyle karşılandı, Gılgamış'taki gibi); 48. saat ve 7. gün `analiz/tahminler.md` F1–F3.
+- **48. saat (8 Aralık):** 0:30 %48 (Studio %46) · ortalama %30,4 · TO %1,4. F1 ve F2 tutmadı, F3 tuttu (`analiz/2026-12-08-frankenstein-48saat.md`). İki yön videosu (Gılgamış %57, Frankenstein %48) kancada kanalın medyanının altında, kuyrukta üstünde.
 
 ## Ek: Çernobil'in çayı, üçüncü yön videosu (24 Kasım 2026)
 - **Yön:** kullanıcının yazdığı yön (bu oturumun ilk mesajı; malzeme `analiz/2026-11-24-cernobil-yon-notlari.md`). Tek yön, sonradan yön yok.

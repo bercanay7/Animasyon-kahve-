@@ -224,4 +224,11 @@ Kaynak: Linus (@linus5x), filmlerini Claude'a çizdiren biri; X'te 5 maddelik li
 - **Aday kural (tek video):** kancada kimlikten önce bağlamsız alıntı ve üst üste iki soru kaybettirir (0:14–0:28 −17). İkinci videoda görülürse senaryo kurallarına girer. Sıradaki açılışların taraması: `analiz/2026-12-04-gilgamis-dersleri-tarama.md` (en benzeri Marcus).
 - Uzun öğüt konuşması (tanrı, bilge) gövdede düşürür; olay sahneleri tutar.
 - Somut kuyruk tutar: üçüncü video (Dorian, Narkissos'un tersi); CLAUDE.md'ye girdi.
+- **Aday kuralın ikinci sınavı (Frankenstein, 8 Aralık): kurala girmedi.** 0:10–0:30 −23 (eşik karşılandı) ama kayıp sorulardan önce, somut sahnede (1,2 puan/sn; soru çiftinde 0,5). Eşik her kancada karşılanıyor, ayırt etmiyor. Tek video dersi olarak kalır.
+
+## Frankenstein (6 Aralık 2026; 48. saat dersleri)
+- Somut kuyruk dördüncü videoda da tuttu (yazarın bölümü: afiş, yazarsız kapak, günlük; %29 → %32).
+- Uzun diyalog sahnesi gövdede düşürdü (kör ihtiyar, Studio "Düşüş"); Gılgamış'taki tanrı nutkuyla aynı yön. İki video, küçük örnek: aday.
+- Son üç videonun 0:30'u (%56, %57, %48) önceki üçün (%63–70) altında; neden açık (ilk cümle uzunluğu? göz atma payı?). Merkezde ilk 10 sn karşılaştırması önerildi.
+- Gösterim gelip TO yarıya düşerse (gösterim 1,6×, TO %1,4) sorun paket: başlık yenilendi.
 
