@@ -187,6 +187,7 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | # | Tahmin | Ölçüm | Sonuç |
 |---|---|---|---|
 | OY1 | Gönderinin iddiası doğruysa büst kapağı C, aynı yazılı A'dan yüksek izlenme süresi payı alır. Başkanın beklentisi: Sokrates'te C > A (yüz tanınıyor); Marcus'ta fark ±5 puan içinde (yüz yarı tanınıyor, rakip akış zaten büst dolu). İkisinde de C ≤ A ise "tanınan yüz" kapak tavsiyesine girmez; ikisinde de C > A ise ikinci seride bir videoda daha sınanır; ayrışırsa tanınırlık ayrımı (Sokrates ↔ Marcus) not edilir. *4 Aralık: Marcus C önce iptal edildi (fotoğraf alınamadı), aynı gün fotoğraf alınınca üretildi. Derleme sohbeti de kullanıcının önerisiyle bir C yaptı (beş portre yan yana; DR4): deneme üç videoda, ama derleme C'si tek yüz değil dizi olduğu için ayrı okunur. 5 Aralık: Lale'ye de C (gerçek 1635–45 lale kitabı sayfası; yüz değil dönem nesnesi): "gerçek görsel" sorusunun yüzsüz sınaması.* | YouTube "Test ve karşılaştır" payları (test bitiminde) | |
+|  | *8 Aralık:* Sokrates'te C yerine C2 test ediliyor (aynı yazı ve büst; zemin David'in duvarı, tek odak). OY1 sorusu (büst ve tanınan yüz vs. vazo figürü) değişmez; C2'nin zemini ve kurgusu da kazanırsa ayrılamaz, not düşülür. | | | |
 
 ## Sonuçlar
 (48. saat ve 7. gün verisi geldikçe doldurulur. Üç tahminden ikisi tutmazsa araç ve kurallar gözden geçirilir.)
