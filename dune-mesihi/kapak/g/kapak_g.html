@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B;src:url(../../fonts/BebasNeue-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:B;src:url(../../fonts/BebasNeue-latin.woff2) format('woff2')}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(../../fonts/CormorantGaramond-italic-500-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:C;font-style:italic;font-weight:500;src:url(../../fonts/CormorantGaramond-italic-500-latin.woff2) format('woff2')}
+@font-face{font-family:C;font-weight:600;src:url(../../fonts/CormorantGaramond-normal-600-latin-ext.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF}
+@font-face{font-family:C;font-weight:600;src:url(../../fonts/CormorantGaramond-normal-600-latin.woff2) format('woff2')}
+body{margin:0}.k{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+.k img{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.big{position:absolute;left:50px;top:150px;font-family:B;font-size:800px;line-height:.82;letter-spacing:6px;color:#e9dcc0;text-shadow:0 10px 50px rgba(0,0,0,.55)}
+.small{position:absolute;left:70px;top:842px;font-family:C;font-style:italic;font-weight:500;font-size:132px;line-height:1;color:#f3ead7;text-shadow:0 4px 24px rgba(0,0,0,.8)}
+.small b{font-weight:500;color:rgb(64,132,206)}
+.blue{position:absolute;left:0;top:0;width:1920px;height:1080px}
+</style></head><body>
+<div class="k" id="k"><img src="zemin.jpg"><div class="big">KÖR.</div><canvas class="blue" id="bl" width="1920" height="1080"></canvas><img src="bas.png"><div class="small">ama hâlâ <b>görüyor.</b></div></div>
+<script>
+// başın içinde, ufuk hizasında ince mavi görü çizgisi (tek renkli nesne = vurgu rengi)
+const c=document.getElementById('bl').getContext('2d'), im=new Image(); im.src='bas.png';
+im.onload=()=>{c.strokeStyle='rgb(64,132,206)';c.lineWidth=9;c.lineCap='round';
+const g=c.createLinearGradient(380,0,1180,0);g.addColorStop(0,'rgba(64,132,206,0)');g.addColorStop(.6,'rgba(64,132,206,.85)');g.addColorStop(1,'rgba(90,160,230,1)');c.strokeStyle=g;c.lineWidth=5;c.beginPath();c.moveTo(380,834);c.bezierCurveTo(640,822,900,832,1180,816);c.stroke();
+window.OK=1;};
+</script></body></html>

@@ -57,3 +57,10 @@ Test ve karşılaştır için önerim: **A, F, B**. Üçü üç ayrı vaat (kaç
 - A'nın oval riski: Fable "hale okuması zayıf, açık kafatası riski"; merkez 168×94'te bakıp oval büyütme ve yumuşak kenar önermişti (uygulandı). Fable'ın "parlak alanı göz hizasında keskin banda indir" önerisi reddedildi: K3'te o biçim göz bağı okunmuştu.
 - F'nin vaadi ("başka yol yoktu", G06) ilk 5 sn'de söz olarak değil; A02 "her şeyi önceden gördü, yine de kaçamadı" aynı vaadi taşıyor. Sapma notu `uretim_plani.md`'de.
 - Elenen: C (başlıkla cevabı ele veriyor, bebek ölümü okuması), E (altın renk filmde yok, sayı sansasyonu, doygun açı), D (yedek; ışığa yürüyen figür ölüm klişesi).
+
+## G (8 Aralık, merkez; kullanıcının "daha modern kapak" isteği): derinlik yazısı + yazı çifti
+- **Yazı:** dev **KÖR.** (Bebas, kum fildişi) Paul'ün ¾ başının (P12'nin `bas34`'ü) **arkasında**; yalnız nokta burnun arkasına girer. Altında Cormorant Garamond italik "ama hâlâ **görüyor.**" (görüyor mavi). Kanalda ilk yazı çifti denemesi (büyük grotesk + küçük serif).
+- **Görüntü:** filmin motoru: gök, alçak kumul ufku, ufukta soldan sönerek gelen ince mavi görü çizgisi. Baş maskesi aynı sahnenin başlı ve başsız iki çekiminin farkından (`?k=G&bas=0`); yapay zekâ ya da dış görsel yok.
+- **Küçük boy:** 168×94 ve 120×68'de KÖR. ve baş net; serif satır 120'de okunmaz (TV/masaüstü için ikincil). Odak haritası 5 tepe (1. tepe mavi kelimede); dev kelime görsel ağırlığı taşıyor. Rozet bölgesi %0,4.
+- **Simge:** ilk denemede mavi çizgi başın içinden boğaz hizasında geçiyordu (kesik/boğma okuması) → ufka, başın dışına alındı. Göz bağı okuması yok.
+- **Karar:** testte **B'nin yerine G** (aynı vaat: "KÖR. AMA HÂLÂ GÖRÜYOR."). A ve F kalır.
