@@ -63,4 +63,5 @@ Test ve karşılaştır için önerim: **A, F, B**. Üçü üç ayrı vaat (kaç
 - **Görüntü:** filmin motoru: gök, alçak kumul ufku, ufukta soldan sönerek gelen ince mavi görü çizgisi. Baş maskesi aynı sahnenin başlı ve başsız iki çekiminin farkından (`?k=G&bas=0`); yapay zekâ ya da dış görsel yok.
 - **Küçük boy:** 168×94 ve 120×68'de KÖR. ve baş net; serif satır 120'de okunmaz (TV/masaüstü için ikincil). Odak haritası 5 tepe (1. tepe mavi kelimede); dev kelime görsel ağırlığı taşıyor. Rozet bölgesi %0,4.
 - **Simge:** ilk denemede mavi çizgi başın içinden boğaz hizasında geçiyordu (kesik/boğma okuması) → ufka, başın dışına alındı. Göz bağı okuması yok.
+- **G v2 (8 Aralık, kullanıcı: "ucuz ve basit"):** gri zemin yerine gece laciverti + ufukta soğuk ışık, kum koyu; başa yüz tarafında mavi kenar ışığı ve arkasında yumuşak mavi hale; KÖR. kum dokulu fildişi; ince film greni. Ders: düz siyah siluet + düz gri zemin ucuz okunuyor; kenar ışığı ve renkli gece derinliği veriyor. Ö noktaları `background-clip:text` ile satır yüksekliğinde kesiliyordu (line-height ≥ 1).
 - **Karar:** testte **B'nin yerine G** (aynı vaat: "KÖR. AMA HÂLÂ GÖRÜYOR."). A ve F kalır.
