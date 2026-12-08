@@ -47,3 +47,9 @@ Kullanıcı onayladı. Fikir şu: kapak çizmek ucuzladı ama tartışmak ucuzla
 3. **Üç kapak seçilir:** başkan ve Fable ayrı ayrı sıralar, gerekçesiyle. Fable'ın bulgusu yine iddiadır.
 4. **YouTube "Test ve karşılaştır"**: üç kapakla (YouTube üçe izin veriyor).
 - Bu bir **sapmadır** ("iki kapak taslağı" varsayılanından). Sınanabilir tahmini `analiz/tahminler.md` → KH1. Tutarsa varsayılan "huni" olur, tutmazsa iki taslağa dönülür.
+
+## Yeni biçim adayı: derinlik yazısı (8 Aralık 2026; kullanıcının getirdiği afiş örneklerinden)
+Kamu malı tablo ya da büst + dev yazı **figürün arkasında** (figür maskeyle yazının önüne alınır); isteğe göre gri + tek kırmızı vurgu.
+- **Yapılabilir:** David *Sokrates'in Ölümü* ile deneme yapıldı (maske `rembg`, `isnet-general-use`; kodu MIT; model lisansı ve araç `lisans-kontrol` ile üretimden önce kaydedilir; araç yalnız maske çıkarır, görsel kamu malı).
+- **Denemenin dersleri:** (1) yazının en çok üçte biri örtülür; Türkçe harfin ayırt edici parçası (Ç çengeli, İ noktası, Ğ şapkası) asla figürün arkasında kalmaz (denemede "KAÇMADI" "KACMADI" okundu); (2) kalabalık tablo küçük boyda tek odağı bozar; en iyi aday tek figür ya da büst (Sokrates C kapağı, Marcus büstü); (3) maskenin yarı saydam kenarları yazıyı hayalet gibi gösterir, maske eşiklenir.
+- **Kapak hunisinde bir aday olarak girer** (ikinci seriden; Odysseia'da kamu malı vazo resmi ya da gravür). Kural 1–6 ve test seti aynen geçerli.
