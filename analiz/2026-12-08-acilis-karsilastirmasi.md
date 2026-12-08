@@ -1,0 +1,32 @@
+# Açılış karşılaştırması: ilk cümle ve 0:30 (8 Aralık 2026; kullanıcının isteği: var olan 7. gün verisiyle başla, gelenler eklenir)
+
+Soru: son üç videonun 0:30'u (Dorian %56, Gılgamış %57, Frankenstein %48) öncekilerin (%63–70) altında. Neden?
+
+## Tablo
+Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), ilk cümle `senaryo.json`, süre `timeline.js` (A01).
+| Video | Veri | İlk cümle (A01'in ilk cümlesi) | Kelime | A01 süresi | 0:10 | 0:30 | 0:10→0:30 kayıp | Abone izlenme payı |
+|---|---|---|---|---|---|---|---|---|
+| Ran | 7. gün | "Bir kale yanıyor." | 3 | 7,3 sn (üç kısa cümle) | 81 | **63** | −18 | %55 (67. sa) |
+| Mary Stuart | 7. gün (0:10 45. sa) | "Bir kraliçe idam edilmek üzere." | 5 | 6,0 sn (üç kısa cümle) | 88 | **70** | −18 | %44,9 |
+| Narkissos | 7. gün | "Bugün bir camda kendine kaç kez baktın?" | 7 | 2,4 sn | 79 | **66,5** | −12 | %57,9 |
+| Dorian Gray | 7. gün | "Yaptığın her şey yüzüne değil de bir tabloya yazılsaydı… ve o tabloyu kimse görmeseydi, ne yapardın?" | 18 | 7,5 sn (tek cümle) | 78 | **56** | −22 | %56,8 |
+| Gılgamış | 48. saat (7. gün 9 Ara) | "Dört bin yıllık bir destanda bir kral, ölüme karşı aradığını buldu, eline aldı… ve bir yılana kaptırdı." | 17 | 7,6 sn (tek cümle) | 79 | **57** | −22 | %53,8 |
+| Frankenstein | 48. saat (7. gün 13 Ara) | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 10,9 sn (tek cümle) | 71 | **48** | −23 | %74,0 |
+
+## Okuma
+- **Ayıran tek şey ilk cümlenin uzunluğu ve biçimi.** Tutan üçünün ilk cümlesi 3–7 kelime, ≤ 2,5 sn'de biten tek bir görüntü ya da soru ("Bir kale yanıyor."). Düşen üçünün ilk cümlesi 17–30 kelime, 7,5–11 sn süren, araya "…" ya da iki nokta giren tek bir uzun cümle; izleyici neye baktığını cümle bitene kadar bilmiyor.
+- Kayıp ikisinde de var: 0:10'a kadar (Frankenstein 71) ve 0:10–0:30 arasında (tutanlarda −12/−18, düşenlerde −22/−23).
+- **Elenen açıklamalar:** abone payı (Frankenstein'ınki en yüksek, %74; abone ağırlığı tutmayı yükseltmeli, tersi oldu); konu (mit, kitap, tarih iki grupta da var); video süresi (Mary 20 dk, Narkissos 9 dk; ikisi de tuttu).
+- **Ayrılamayanlar:** trafik kaynağı (Dorian'ın önerilen kaynakları ilgisiz eğlenceydi), kapak vaadinin karşılanma saniyesi, kancadaki bağlamsız alıntı (Gılgamış). Örnek 3'e 3; iki değer 48. saatten.
+- Dış çalışmayla uyumlu (`2026-12-07-tutan-hikaye-anatomisi.md`): ortalama cümle boyu ayırmıyordu, ama kanca "ilk iki cümlede çelişki" ve kurulumsuz.
+
+## Sıradakiler zaten kısa açılıyor (sınama seti)
+İlk cümle kelime sayısı: Dune 3 ("Bu adam kör.") · Sokrates 7 · Epiktetos 8 · Seneca 3 · Marcus 4 · Aristoteles 6 · Stanford 7 · Lale 6 · Çernobil 3. Hepsi tutan grubun aralığında; A01 süresi Aristoteles (11,6 sn) ve Stanford (12,5 sn) uzun (ilk cümle kısa, arkası uzun).
+- **Tahmin AÇ1** (`analiz/tahminler.md`): Dune ve dört filozof bölümünün 7. gün 0:30 medyanı ≥ %60.
+
+## Tavsiye (kanca, bundan sonra)
+İlk cümle ≤ 8 kelime ve ≤ 3 sn: tek görüntü ya da tek soru. Uzun bilgi ikinci cümleye. "…" ve iki noktayla uzayan kanca cümlesi yok. (Tavsiye; 3'e 3 veri, AÇ1 ve 7. gün eklemeleriyle güçlenir ya da düşer.)
+
+## Eklenecek
+- 9 Aralık: Gılgamış 7. gün satırı.
+- 13 Aralık: Frankenstein 7. gün satırı (hatırlatıcı 21:30).

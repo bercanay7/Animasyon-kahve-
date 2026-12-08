@@ -222,3 +222,9 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
 |---|---|---|---|---|
 | F1 | Baştan film olarak kurulan ikinci seri sürümünün **ortalama izleme yüzdesi**, Filozoflar derlemesininkinden **en az 3 puan** yüksek | 7. gün, ortalama izleme %; derlemenin 7. gün değeriyle | tek kahraman + perde yapısı uzun videoda tutmayı taşır; "derleme değil film" varsayılan olur, yalnız-uzun video yeniden tartılır | fark yapı değil uzunluktan; film sürümü derleme gibi düşük maliyetli ek olarak kalır |
+
+## Açılış: ilk cümle (8 Aralık, merkez; `analiz/2026-12-08-acilis-karsilastirmasi.md`)
+
+| # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
+|---|---|---|---|---|
+| AÇ1 | İlk cümlesi ≤ 8 kelime olan Dune, Sokrates, Epiktetos, Seneca ve Marcus'un 7. gün 0:30 medyanı **≥ %60** | her birinin 7. gün eğrisi (`elde_tutma.py`) | kısa ilk cümle kanca kuralı olur (CLAUDE.md açılış tavsiyesine) | ilk cümle ayırmıyor; düşüşün nedeni trafik ya da konu, 0:30 analizi trafik kaynağına döner |
