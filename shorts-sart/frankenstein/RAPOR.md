@@ -148,7 +148,9 @@ Toplam süre 34,46 sn. Ses filmin `vo.wav`'ından gerçek duraklamalarda kesildi
 - Müzik 34/34 saniyede −60 dB'nin üstünde; medyan −38 dB.
 - Telefon bandı (> 300 Hz) her saniyede toplamın en çok ~10 dB altında, en düşük −36 dBFS (müzik dosyasında). Yani telefonda müzik duyuluyor; bu filmin 24 Kasım dersi.
 
-**Miks:** −14,2 LUFS, tepe −1,3 dBTP.
+**Miks:** −14,2 LUFS, tepe −1,3 dBFS; teslim dosyasında (AAC) −14,3 LUFS, −1,2 dBFS.
+
+**Son render (8 Aralık):** 34,47 sn, 1080×1920, 15,4 MiB. Donma taraması (`cumhuriyet/tools/donma.py`, 1 sn ara): durgun aralık yok. Son kare ilk karenin görüntüsü (yazısız); döngü karşılaştırması yapıldı.
 
 ## Hassasiyet ve bağımsız okuma
 
