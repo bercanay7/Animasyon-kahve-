@@ -54,3 +54,14 @@ Kamu malı tablo ya da büst + dev yazı **figürün arkasında** (figür maskey
 - **Denemenin dersleri:** (1) yazının en çok üçte biri örtülür; Türkçe harfin ayırt edici parçası (Ç çengeli, İ noktası, Ğ şapkası) asla figürün arkasında kalmaz (denemede "KAÇMADI" "KACMADI" okundu); (2) kalabalık tablo küçük boyda tek odağı bozar; en iyi aday tek figür ya da büst (Sokrates C kapağı, Marcus büstü); (3) maskenin yarı saydam kenarları yazıyı hayalet gibi gösterir, maske eşiklenir.
 - **Büst sürümü (8 Aralık, Sokrates C yazısıyla, ölçüt örneği):** büst sağda, dev vurgu kelimesi solda; büstün arkasına yalnız noktalama girer (üç turda bulundu: kelimenin ortasını örtmek "KA..DI", son harfi örtmek "KAÇMAD" okutuyor). Yayındaki testte kullanılmadı.
 - **Kapak hunisinde bir aday olarak girer** (ikinci seriden; Odysseia'da kamu malı vazo resmi ya da gravür). Kural 1–6 ve test seti aynen geçerli.
+
+## Yerleşim menüsü: Vane kapak kataloğundan (8 Aralık 2026; kullanıcının getirdiği skill)
+Kaynak: github.com/VaneAi888/vane-gpt-image-skills, `skills/versatile-cover-designer/references/style-catalog.md` (MIT). Skill bir görsel üretim modeline fotoğraf düzenletiyor; **o yolu kullanmıyoruz** (görüntü kendi çizimimiz ya da kamu malı eser). Yalnız yerleşim fikirleri alındı, metin depoya kopyalanmadı; uygulanan yerleşim bizim kodumuz.
+Kapak hunisine aday olarak (16:9'a uyarlanır; kural 1–6, Türkçe harf ve küçük boy testi aynen):
+- **Heykel/büst arkasında dev işaret** (katalog 26 ve SCULPT örneği): dev harf ya da "?" büstün arkasında, okunacak yazı ayrı ve açıkta. Sokrates büst v2'de denendi.
+- **Dikey dar başlık** (17, 35): kenarda dikey tek kelime; yanında figür. Uzun Türkçe kelimede küçük boyda zayıf, kısa kelimeyle.
+- **Çapraz bölme çizgisi** (07, 94): kareyi bölen ince çizgi ya da renk bandı; iki an karşı karşıya (öncesi/sonrası).
+- **Büyük renk alanı + küçük görüntü** (12): tek renk zemin, küçük ama keskin nesne (Gılgamış ekmeği, Sokrates kâsesi).
+- **Yarı saydam dev harfler bütün karenin üstünde** (45): yalnız arka plan dokusu olarak; okunacak yazı ayrıca.
+- **Oyuk/kesik dev harf içinden görüntü** (75): harfin içinden tablo görünür (bkz. "1917", "ROMAN" örnekleri).
+Gerçek kişi + tanınan gerçek eser + bu yerleşimler: kullanıcının beğendiği "klas" C kapaklarının devamı.
