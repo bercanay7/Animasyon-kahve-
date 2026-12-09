@@ -2,20 +2,14 @@
 
 Hepsinin tek sayfada görünümü: `marka-rehberi.png`.
 
-**Fikir:** Bir portreyi canlı kılan yer gözdür; gözü canlı kılan da içindeki küçük ışık noktası. Logo, gravür tekniğiyle çizilmiş tek bir göz:
-- iris lifleri,
-- göz akında kapağın düşürdüğü gölge,
-- bebekteki ışık.
-
-Hepsi siyah ve gri. Yazı karakteri Bodoni Moda. Mevcut siteye ya da eski logoya bağlı değil, sıfırdan çizildi.
+**Fikir:** İki isim, beşer harf. ERDEM ve MELİH alt alta tam bir blok kuruyor. Tek renkli öğe İ'nin noktası; kırmızı, iki satırın arasına oturuyor: iğnenin bıraktığı mürekkep damlası. Aynı nokta simgede de var (EM.).
 
 | Klasör | Ne |
 |---|---|
-| `svg/` | vektör: dikey logo, yatay logo, yalnız göz, yalnız yazı. Her biri açık, koyu, siyah-şeffaf ve beyaz-şeffaf. Yazılar şekle çevrildi, font gerekmez. |
-| `png/` | aynı dosyalar 2 kat çözünürlükte. `instagram-profil.png` 1080×1080, daire kırpmaya göre. |
-| `favicon/` | site sekmesi: `favicon.ico` (16/32/48), `favicon-180.png` (iPhone), `favicon.svg`. Küçük boyda çizgiler kaybolduğu için favicon gözün sade hâli. |
-| `kaynak/` | üretici: `python3 kaynak/build3.py CIKTI` (fonttools, uharfbuzz, Playwright gerekir). |
+| `svg/`, `png/` | `logo-*` blok (ana logo), `logo-tek-satir-*`, `simge-*` (EM.). Her biri açık, koyu, siyah-şeffaf, beyaz-şeffaf, tek renk siyah, tek renk beyaz (damga ve baskı için). Yazılar şekle çevrildi. |
+| `png/instagram-profil-em.png` | Instagram profili (önerilen), `instagram-profil.png` blok sürümü |
+| `favicon/` | site sekmesi: `.ico`, 180 px iPhone, SVG |
+| `kaynak/` | üretici: `python3 kaynak/build4.py CIKTI` |
 
-Renkler: mürekkep #121212 · kâğıt #EFEBE4 · gece #0E0E0E · kemik #ECE8E1.
-
-Bodoni Moda, SIL Open Font License altındadır. Logoda kullanılması ve şekle çevrilmesi serbesttir.
+Renkler: siyah #111111 · kemik #EEEAE3 · kırmızı #E2361F (yalnız nokta).
+Yazı: Archivo (SIL Open Font License; logoda kullanmak serbest).
