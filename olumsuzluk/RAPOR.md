@@ -1,0 +1,57 @@
+# Ölümsüzlük: kapı raporu
+
+Dal `olumsuzluk` · video sohbeti, 9 Aralık 2026 · yayın tarihi merkezde (19 Aralık'tan sonra). Ayrıntı: `uretim_plani.md`, kaynak `kaynak/DOGRULAMA.md`.
+
+## K1 Paketleme + kaynak denetimi (9 Aralık)
+
+### Kaynak (durdurucu maddeler: doğru bilgi)
+- **Čapek'in Çekçe özgün metni depoda** (`kaynak/capek_vec_makropulos.txt`; Prag Belediye Kütüphanesi'nin 2018 baskısı, kütüphanenin notu: metin telife bağlı değil). Her replik bir satır; atıf `capek:SATIR`. Anlatımdaki Čapek cümleleri buradan kendi Türkçemizle.
+- **Williams 1973** okundu (*Problems of the Self*, CUP, s. 82–100; 1972 Berkeley dersi). Telifli; fikir + künyeli kısa alıntı. Depoda kopyası yok.
+- **Brif düzeltmeleri:**
+  1. **Formülü yakan Kristina** (capek:1459–1465). Elina parşömeni odadaki herkese uzatır, kimse almaz (Gregor, Hauk, avukat, katip, Prus: capek:1444–1457), son olarak Kristina'ya verir. Elina'nın tek sözü "Bırakın onu!" Brifteki uyarı doğru.
+  2. **İmparatorun emri, babasının eli:** Rudolf zehirden korkar, "önce kızında dene" der; Elina 16 yaşında (capek:1245). **"İçti" denmez**: metin "bende denedi" diyor, ne olduğunu Elina söylemez. Görüntüde şişe yok; tarif bir parşömen.
+  3. **337 doğru** (1585 doğum: capek:1178; "üç yüz otuz yedi": capek:1182, 1255). **Williams 342 diyor ve "ölür" diyor**: ikisi de Janáček operasından. **Oyunda Elina sahnede ölmez**; oyun "Hahaha, ölümsüzlüğün sonu!" ile biter (capek:1484). Anlatım: "formülü bıraktı, yaşlanmayı kabul etti; oyun ölümünü göstermez."
+  4. Williams'ın tezi: ölümsüzlük anlamsız olurdu, "bir anlamda ölüm hayata anlamını verir"; ama ölüm yine de (başka şeyler eşitse) kötülüktür (s. 82). Kategorik arzu (s. 86), iki şart (s. 91), "hep ya çok erken ya çok geç", *felix opportunitate mortis* (s. 100). Williams ölümü övmüyor; anlatım iki yarıyı birlikte verir.
+- **Kaynaktan çıkan iki sahne kullanıcının okumasını taşıyor:** (a) "duygusal anestezi" = 18 yaşındaki Janek onun yüzünden kendini öldürür, Elina haberi dinlerken saçını tarar (capek:936–940); (b) "ölümden kaçış" = hiçbir şey hissetmeyen kadın formülü yenilemeye "ölümden korkunç korktuğu" için gelmiş (capek:1438).
+
+### Okuma
+- Kullanıcının (brif; dış kaynak Gemini). Başkan yerine yazmadı; kaynağın iki sahnesiyle zenginleştirdi (`uretim_plani.md` §2).
+- **Okuma sesi için fark (günlüğe, merkez yazar):** kullanıcının okuması kaynakla çatışmıyor; iki noktada kaynak onu sahneyle doğruluyor. Düzeltilen yalnız kelime ("içti" → "denendi") ve brifteki "iksiri yakan kadın". Bedel cümlesi ("her şey telafi edilebiliyorsa hiçbir kararın ağırlığı kalmaz") metinde yok; Elina'nın en yakın sözü "şarkı söylemek susmakla aynı" (capek:1428). Kullanıcının cümlesi anlatımda kuryenin okuması olarak ("bence").
+
+### Talep ve doygunluk
+"ölümsüz salyangoz" öneri 6, son 12 ayda 3 video (medyan 551): boş, niyet bizimle aynı (düşünce deneyinin anlamı) → **kapı**. "ölümsüz olmak" öneri 8, medyan 105 B ("ölümsüz olmak isteyen adam"); "ölümsüzlük" öneri 14 (bilim niyeti) → ikincil, açıklama ve bölüm damgaları. "ölümsüzlük laneti" ve "sonsuza kadar yaşamak" ölü. "makropulos" kirli: başlıkta ve kapakta yok.
+
+### Başlık (12 aday, `uretim_plani.md` §3)
+- **Seçilen: "Ölümsüz Salyangoz: Sonsuza Dek Kim Olurdun?"** (43). Kapı önde; izleyiciye kullanıcının sorusunu kendi diliyle soruyor; cevap yarı tahmin, olay saklı.
+- **Yedek: "Ölümsüz Olmak İster miydin? Kimse İstemedi"** (42). Cevap bir olay (formül odada dolaşır). Seçilenin kalıbı Frankenstein'ın "Ad: soru?"su; yayın sırasında komşusu aynı kalıpsa yedek.
+
+### Kapak (üç ayrı vaat; huni K4'te genişler)
+Vurgu rengi kehribar (mum alevi, yanan parşömen, salyangoz izi). Kapak yazısı başlık kelimelerini tekrar etmez.
+- **A "337 YIL. / HİÇBİR ŞEY."** · aynada saç tarayan Elina ¾, kayıtsız yüz; arkada dev soluk "337" (derinlik yazısı / Vane 26). Vaat A03 + D.
+- **B "BİR GÜN / DOKUNACAK."** · büyük koyu alan, küçük keskin salyangoz, kehribar iz, izin ucunda tek topuk (Vane 12). Vaat A01–A02 (ilk 5 sn) + J.
+- **C "KİMSE / İSTEMEDİ."** · parşömen uzatan el, geri çekilen beş siluet, ucunda alev (çapraz bölme, Vane 07). Vaat G.
+- Durdurma üçlüleri ve hassasiyet notları planda (ayna = hale, tarak = silah, alev + el = yemin; kafatası ve haç yok).
+
+### İskelet: Kişōtenketsu + düşünce deneyi (önceki Dune: Harmon)
+Kahraman izleyici ("sen"), göz Elina. A Kanca (salyangoz; A01 "Bir salyangoz seni kovalıyor." 4 kelime; "ben" 1; kimlik Čapek 1922) · B Prag 1601 (imparatorun emri, 16 yaş; **kırılma: seçmedi**) · C Üç yüz yıl (E. M. adları, Emilia Marty, zarf) · **D Saç tarama (bedel; "ben" 2)** · E Adı olmayan şey ("şarkı söylemek susmakla aynı"; kuryenin okuması) · **F Dönüş: "ölümden korkunç korkuyorum"** · **G Formül elden ele, Kristina yakar (tepki: bırakmak)** · H Okuyucu Williams (Berkeley 1972, "ruhun ölümlülüğü"; kategorik arzu; "ölme şansı olduğu için şanslı") · I Čapek'in önsözü (avutmak için yazdı) · J Kapanış (evrenin sonunda salyangoz; soru açık; "Gılgamış, ekranda"). ~64 cümle, ~7–8 dk + 20 sn. Merak döngüleri M0–M3 planda.
+- **Duygu eğrisi:** soğuk düz → D dip → F kırılma (ilk insani an) → G hafifleme → J açık.
+- **Paylaşım cümlesi:** "Čapek'in ölümsüz kadını 337 yılın sonunda hiçbir şey hissetmiyordu; bir tek ölümden hâlâ korkuyordu. Formülü uzattığında odadakilerden kimse almadı." "X değildi, Y idi": "Ölümsüzlük ölüm korkusunu almadı; korku dışındaki her şeyi aldı."
+- **Bedel ve tepki:** bedel D + E; tepki F → G.
+
+### Hassasiyet (K1'de görülen)
+- Janek'in intiharı: kaynakta var ve bedelin kendisi; yumuşatılmaz, yöntem yok, görüntüde silah/kan yok, güzellenmez. Açıklamada destek hattı notu gerekip gerekmediği K2'de merkezle.
+- II. Rudolf gerçek kişi: sözleri Čapek'in kurmacası, "oyunda" diye işaretlenir.
+- Değişim sahnesinin haç/kafatası/İncil dekoru ve Elina'nın dinî ünlemleri kullanılmaz; "kokain" ünlemi kullanılmaz.
+- Janáček prodüksiyonlarının kayıtları ve müziği kullanılmaz; salyangoz deneyinin anonim metni alınmaz.
+
+### Üslup ön seçimi (K3'te kapı)
+Sessiz film (`mary-stuart`): 1922 Prag sahnesiyle aynı çağ, ara yazı kartları Elina'nın sözlerine, tek renk kehribar. Yedek mürekkep (`ran`). Yeni motor yok.
+
+### Merkeze sorular
+1. Başlık "Ad: soru?" kalıbında; yayın tarihindeki komşu videoya göre yedek ("Kimse İstemedi") mi?
+2. Yalom adı anlatımda geçsin mi (künyeli tek cümle), yoksa fikir yalnız kuryenin okuması olarak mı kalsın? Önerim: ad yok, fikir var (eğilim 13 henüz tek veri; okuyucu Williams'ta kalsın).
+3. İntihar sahnesi için açıklamaya destek hattı notu: kanal politikası var mı?
+4. Ses kararı (Emrullah mı klon mu) K2 kredi hesabından önce gerekiyor.
+
+### Kapı engelleyici sayısı
+K1: 0 (brif düzeltmeleri 3, hepsi kaynakta çözüldü).
