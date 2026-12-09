@@ -6,9 +6,8 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.varLib.instancer import instantiateVariableFont
 import io
-import os
-FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts/')
-SP=FD
+FD=__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'fonts')+'/'
+SP='/tmp/claude-0/s/249136054852/scratchpad/'
 _cache={}
 def font(name, axes=None):
     key=(name,tuple(sorted((axes or {}).items())))
