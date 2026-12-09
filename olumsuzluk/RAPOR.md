@@ -94,3 +94,22 @@ K2 Fable 7 (hepsi kaynakta doğrulandı).
 - **Gerçek kredi: 13.147** (bildirilen 13.026, sınır ~13.500; fark etiket karakterleri).
 - 18/18 çekim tamam, hata yok; dosyalar bu ortamda indirildi (`vo/sNN_a|b.mp3`). Süreler a: 23,4 · 48,2 · 48,1 · 56,8 · 51,2 · 27,1 · 88,2 · 58,6 · 38,1 sn (toplam ~7:19 + 20 sn bitiş).
 - Kelime zamanları `vo/kelimeler.json` (ElevenLabs); **s06 (Formül) kelime zamanı vermedi**: o bölüm cümle düzeyinde hizalanacak (`narkissos/tools/hizala_cumle.py`). Çekim seçimi ve kulak kontrolü sonra (K4 öncesi).
+
+## K3 Üslup (9 Aralık)
+- **Motor:** sessiz film (`mary-stuart` kopyası `kapi/lib/`: sessiz.bundle.js LemoLab MIT, film.js, main.js değişmeden; boya.js'te tek renk kırmızı → **kehribar** `rgb(205,128,38)`). Yeni: `kapi/lib/kapi_sahneler.js` (1920'ler kadını `elina()`, eklem dairesi yön düzeltmeli `uzuv()`), `kapi/tools/klip_cek.js`. Yeni motor yok.
+- **Kapı kareleri** (`kapi/kareler/`, `kapi.html?render=1&v=…`):
+  - **G manzara (B01):** Prag sarayı 1600'ler: uzun saray, gotik katedral (iki batı kulesi + kademeli ana kule, haçsız), yuvarlak zindan kulesi (hekimin kulesi), tek kehribar pencere; nehir, bulut kayması.
+  - **O orta (Ö13 ekme):** avukat bürosu (I. perde yönergesi, capek:10: yüksek dosya rafı + merdiven): kâtip merdivende, avukat masada, yaşlı soylu bastonla eğik, Gregor dik, Elina kapıda karşı ışıkta (1920'ler: kesik saç, düşük bel, diz altı elbise). G'deki dört figür ilk perdede görüntüyle ekilir.
+  - **Y yakın (D05, kapak A kaynağı):** Elina arkadan, kalkık kol, elde açık dişli tarak; dikdörtgen aynada ¾ yansıması; kehribar lamba; arkada kapıda bulanık Prus, elinde mektup.
+  - **A ayrıntı (G11):** parşömen mum alevinde, alt kenarda kehribar kor bandı + kararma; eller koyu kollarla köşelerden (zemin koyu, kollar gölgede).
+  - **K kart:** "Şarkı söylemek, / susmakla aynı." — ELİNA (Cormorant + Cinzel; Türkçe harfler tam).
+  - **S hareket, 15 sn (A01–A02):** koyu taş zemin, büyük salyangoz (sarmal kabuk, kıpırdayan boynuzlar) soldan ilerler, ardında kehribar iz; sağda bir insan bacağı ve çıplak ayak (beden yok), kamera yavaş yaklaşır; 15 sn boyunca donuk an yok. Şerit `kapi/kareler/S_serit.png`, mp4 scratchpad'de.
+- **Ölçüm:** kare başı ~600 ms (çizim + Redraw + film baskısı, yazılımsal WebGL); film 15 kare/sn güncellenir. ~7:40 film ≈ 6.900 kare → tek işçi ~70 dk, 4 işçi ~20 dk.
+- **Başkanın tur bulguları (düzeldi):**
+  - G tur 1: üç sivri kule **fabrika bacası** okunuyordu (hassasiyet: baca okuması kaldırılmalı) → nef + gotik kuleler + kademeli başlık; tur 2'de kale/katedral okunuyor.
+  - O tur 1: Elina baştan ayağa koyu koni (Dune'daki "örtülü kadın" riski) → 1920'ler elbisesi orta ton + konturlu; figürler masaya oturmuş gibiydi → önü kapalı masa, avukat arkasında.
+  - Y tur 1: okunmuyordu (dev koyu koni) → yeniden çizildi; eklemlerde açık daire (sıfır sarım deliği) → `uzuv` yönü düzeldi; yansımadaki göz açık tondaydı (karikatür riski) → koyu ve küçük.
+  - A tur 1: eller boru, kor boncuk dizisi → kor bandı + kararma, koyu zemin.
+  - S tur 1: zemin açık, salyangoz küçük, ayak "L" çorap, hareket görünmez → yeniden çizildi; tur 2'de bacak direk gibiydi → baldır biçimi, kadraj dışına uzar.
+- **Hassasiyet (tam boy + 168×94):** hale yok (ayna dikdörtgen, baş merkezde değil), haç yok (kuleler haçsız), baca okuması giderildi, tarak silah okunmuyor (açık dişli), darağacı/ilmik yok (merdiven rafa dayalı), kan/yara yok; Janek'in ölümü bu karelerde yok (gövdede kapı + mektup ile). Açık: S'deki sarmal küçük boyda "hipnoz sarmalı" okunabilir (zararsız); Y kapak olarak kullanılırsa 168×94'te tarak + kalkık kol bakılır (K4 hunisi).
+- **Açık (gövdeye):** figürler orta planda manken gibi (boya.js erkek figürü); yakın planda yüz yok, kimlik siluet ve saçtan. Kapak C notu (Fable Ö18): alev uzatan elin ucunda değil, Kristina tarafında.
