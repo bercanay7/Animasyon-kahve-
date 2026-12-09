@@ -1,0 +1,16 @@
+# Motiflerin çaldığı anlar (audio/score.py üretir; zaman = film saniyesi)
+00:11.93  A03   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:21.30  C01   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:23.70  C01   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:26.10  C02   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:28.50  C02   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:30.90  C02   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:33.30  C02   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:35.70  C02   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+01:42.78  C04   ELİNA                              La5 Do6 Mi6 Re6 Do6 Si5 La5
+02:55.07  D05   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+03:05.05  D06   ELİNA                              La4 Do5 Mi5 Re5 Do5 Si4 La4
+05:50.04  G12   ELİNA/son3                         La4 Do5 Mi5 Re5 Do5 Si4 Do5
+07:04.51  H05   ELİNA                              La5 Do6 Mi6 Re6 Do6 Si5 La5
+07:55.18  J04   ELİNA/son0                         Do5 Mib5 Sol5 Fa5 Mib5 Re5 Do5
+08:15.88  J06   ELİNA/son3                         La4 Do5 Mi5 Re5 Do5 Si4 Do5

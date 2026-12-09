@@ -230,3 +230,11 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | # | Tahmin | Ölçü | Tutarsa | Tutmazsa |
 |---|---|---|---|---|
 | AÇ1 | İlk cümlesi ≤ 8 kelime olan Dune, Sokrates, Epiktetos, Seneca ve Marcus'un 7. gün 0:30 medyanı **≥ %60** | her birinin 7. gün eğrisi (`elde_tutma.py`) | kısa ilk cümle kanca kuralı olur (CLAUDE.md açılış tavsiyesine) | ilk cümle ayırmıyor; düşüşün nedeni trafik ya da konu, 0:30 analizi trafik kaynağına döner |
+
+## Ölümsüzlük (salyangoz / Makropulos; yazıldı 9 Aralık, yayın tarihi merkezde; kaynak `olumsuzluk/tahminler.md`)
+
+| Kod | Tahmin | Gerekçe | Ölçüm | Sonuç |
+|---|---|---|---|---|
+| ÖL1 | 7. gün 0:30 elde tutma ≥ %60 | İlk cümle 4 kelime ("Bir salyangoz seni kovalıyor."), kural + istisna ikinci cümlede; aranan kapıyla açılış (AÇ1 ile aynı yön) | 7. gün eğrisi | |
+| ÖL2 | 7. günde YouTube arama trafiği payı ≥ %10 ve en çok arama terimi "ölümsüz salyangoz" ailesinden | Niyet uyumu: arayan tam bu düşünce deneyinin anlamını arıyor; son 12 ayda 3 video (boş). Önceki iki videoda tanıdık ad aramadan 7–11 görüntüleme getirdi; burada niyet de uyuyor | Studio → trafik kaynakları → YouTube araması | |
+| ÖL3 | Gövdedeki en büyük düşüş H bölümünün başında (Williams, "1972, Berkeley"): bölüm başına göre ≥ 3 puan | Hikâye G13–G14'te kapanıyor; "hikâye bitince izleyici gider" (3 video). Okuyucu sahnesi kısa (8 cümle) tutuldu ama yine de kuyruk | 7. gün eğrisi, H01 saniyesi seslendirmeden sonra yazılır | |

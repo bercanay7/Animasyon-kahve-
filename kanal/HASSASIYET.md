@@ -30,3 +30,9 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **İple sarkan fener ya da kıvrık direk:** darağacı okunur.
 - **Yüzüstü yaslanan figür:** ceset okunur. Roma ziyafet duruşunda figür dirseğe dayanır, gövde yarı dik durur.
 - **Bilek yakın planı:** damar kesme sahnesinde yöntem tarifi okunur. Buhar ve el yeterli; yakın plan yok.
+
+## Ölümsüzlük K4 (9 Aralık, Fable izleyici okumasının yakaladığı)
+- **Başa kalkık kol + ince koyu nesne (tarak, kalem, çubuk):** geniş planda "şakakta silah" okunur; intihar anlatılan cümlenin yakınında kesin yasak. Yakın planda temiz olan nesne geniş planda siluete döner: simge taraması her ölçekte ayrı yapılır.
+- **Yatak + mumlar + diz çökmüş figür:** dinî başucu ritüeli okunur; tek gece lambası yeter.
+- **Boncuk dizisi etol/kolye:** tespih okunur.
+- **Başın arkasında yuvarlak ışık ya da gölge:** hale okunur.
