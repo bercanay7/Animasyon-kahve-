@@ -15,6 +15,35 @@
   - Ölümsüz salyangoz: internette dolaşan anonim bir düşünce deneyi; sonunu bir izleyicimiz anlattı.
 - İkincil arama ifadeleri (bölüm damgaları): ölümsüzlük neden lanet, ölümsüz olmak, Makropulos Olayı, Bernard Williams ölümsüzlük.
 
+## Açıklama (taslak)
+Ölümsüz salyangoz düşünce deneyini Karel Čapek'in 1922 tarihli oyunu *Makropulos Olayı* ile okuyoruz: 337 yaşındaki bir kadın, ve ölümsüzlüğün ondan aldığı şey. Ölümsüz olmak bir lütuf mu, bir lanet mi? Elina Makropulos'un hikâyesi ve filozof Bernard Williams'ın cevabı.
+
+Bu videoda bir intihar anlatılıyor. Kendini tehlikede hissediyorsan 112'yi ara.
+
+Bölümler:
+0:00 Ölümsüz salyangoz
+0:27 Prag, 1601: "Önce kızında dene"
+1:21 337 yıl, altı ad
+2:14 Aynanın önünde
+3:18 Adı olmayan şey
+4:15 Neden geri geldi?
+4:47 Formül elden ele
+6:29 Bernard Williams: ölümsüzlük neden lanet?
+7:32 Salyangozun sonu
+
+(Bölüm adlarında "intihar" yok: merkez kararı. Damgalar `timeline.js`'den; render sonrası değişmez.)
+
+## Etiketler
+ölümsüz salyangoz, ölümsüzlük, ölümsüz olmak, ölümsüz olmak mümkün mü, Makropulos Olayı, Karel Čapek, Bernard Williams, Elina Makropulos, felsefe, düşünce deneyi, ölüm korkusu, Zaman Kuryesi
+
+## Dosyalar
+- Video: `teslim/olumsuz_salyangoz.mp4` (yüklenen dosyanın adı ana kelime: "olumsuz_salyangoz").
+- Altyazı: `olumsuzluk.tr.srt` (Türkçe, 130 altyazı).
+- Kapak testi (Test ve karşılaştır): `kapak/kapak_A.jpg` (337 YIL. HİÇBİR ŞEY.), `kapak_B.jpg` (BİR GÜN DOKUNACAK.), `kapak_C.jpg` (KİMSE İSTEMEDİ.); yedek `kapak_F.jpg`. Test sürerken başlık değiştirilmez.
+
+## Sabit yorum
+"Čapek oyununa 'komedi' dedi; ölümsüz kadının hikâyesini insanları avutmak için yazdığını söyledi. Sence 337. yılında ne kalırdı? Ölümsüzlüğü elinden kaçıran kralın hikâyesi: Gılgamış (bitiş ekranında)."
+
 ## Bitiş ekranı
 - Gılgamış (anlatımda adı veriliyor: "Gılgamış, ekranda"); ikinci öğe şerit komşusu ya da oynatma listesi (merkez).
 - `süre − 20 ≤ "ekranda"`; "ekranda"dan sonra kuyruk ≤ 19 sn (seslendirmeden sonra ölçülür).

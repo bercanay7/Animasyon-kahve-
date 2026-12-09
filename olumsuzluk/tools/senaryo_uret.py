@@ -95,7 +95,7 @@ s("G12", G, "Onun gibi olmak isteyen tek kişi, onun gibi olmanın tarifini yak�
 s("G13", G, "Erkekler ayağa fırlıyor: Yakma! Alın elinden! Prus onları durduruyor: Bırakın yapsın.", "capek:1466–1470.")
 s("G14", G, "Parşömen yanmak istemiyor; yavaş yavaş kararıyor. Yaşlı soylu yalvarıyor: Bir parçacık olsun bırakın!", "capek:1471–1474.")
 s("G15", G, "Yaşlı avukat yanan kâğıda bakıyor: Ölüm korkumuzu ancak gençlik böyle yakabilir.", "capek:1481 ('Jen mládí může tak nádherně spálit… náš strach před smrtí'); 'güzel' bilerek çıktı, tırnaksız kısaltma; kapanıştan buraya taşındı (Fable E3).")
-s("G16", G, "Ve Elina gülüyor: Hahaha, ölümsüzlüğün sonu!", "capek:1484. tts'de kahkaha yok (Fable Ö12).", "cevap M0", tts="Ve Elina gülüyor: Ölümsüzlüğün sonu!")
+s("G16", G, "Ve Elina gülüyor: Ölümsüzlüğün sonu!", "capek:1484 ('Hahaha, konec nesmrtelnosti!'). Kahkaha seste ve altyazıda yok, görüntüde (Fable Ö12).", "cevap M0")
 s("G17", G, "Perde iniyor. Oyun onun ölümünü göstermiyor; ama artık yaşlanacağını biliyoruz.", "capek:1485; 1233. 'Öldü' denmez (DOGRULAMA O4).")
 
 H = "Okuyucu"

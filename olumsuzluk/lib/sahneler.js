@@ -147,7 +147,7 @@ function otel(G, st, o = {}) { const g = G.g, k = o.kam || [720, 560, 1, 1.05];
   return { look: { sepia: .22, strength: .34 } }; }
 
 // ayna yakın planı (D05; kapak A kaynağı): Elina arkadan, kalkık kol, tarak; aynada ¾ yansıma; o.tara (tarama hareketi), o.goz (yansımada göz), o.egik
-function ayna(G, st, o = {}) { const g = G.g, t = st.t, k = (o.tara ?? 1) * Math.sin(t * 2.2) * 14; if (o.yakin) G.kamera(1010 - st.p * 20, 400, o.yakin + st.p * .08); else G.kamera(720 - st.p * 30, 540, (o.z0 ?? 1.03) + st.p * .05);
+function ayna(G, st, o = {}) { const g = G.g, t = st.t, k = (o.tara ?? 1) * Math.sin(t * 2.2) * 14; if (o.yakin) G.kamera((o.yakinX ?? 1010) - st.p * 20, 400, o.yakin + st.p * .08); else G.kamera(720 - st.p * 30, 540, (o.z0 ?? 1.03) + st.p * .05);
   G.zemin(.3);
   const lam = [1060, 760]; { const lg = g.createRadialGradient(lam[0], lam[1] - 80, 10, lam[0], lam[1] - 80, 760); lg.addColorStop(0, G.gri(1, .5)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080); }
   const ay = [760, 120, 520, 560]; g.fillStyle = G.gri(.16); g.fillRect(ay[0] - 24, ay[1] - 24, ay[2] + 48, ay[3] + 48); g.fillStyle = G.gri(.74); g.fillRect(...ay);
@@ -179,7 +179,7 @@ function ayna(G, st, o = {}) { const g = G.g, t = st.t, k = (o.tara ?? 1) * Math
   return { look: { sepia: .22, strength: .34 } }; }
 
 // parşömen: o.yan (0..1 yanma), o.mum, o.eller ('ust' köşelerden başparmak), o.satir (yazılma ilerlemesi), o.acil (katlı→açık)
-function parsomen(G, st, o = {}) { const g = G.g, t = st.t, u = o.yan ?? 0; G.kamera(720, 560 - st.p * 20, (o.z0 ?? 1.05) + st.p * .06);
+function parsomen(G, st, o = {}) { const g = G.g, t = st.t, u = o.yan ?? 0; G.kamera(o.kamX ?? 720, 560 - st.p * 20, (o.z0 ?? 1.05) + st.p * .06);
   G.zemin(o.zemin ?? .06);
   const mx = 720, my = 980; if (o.mum !== false) { const mh = o.mumH ?? 260; G.mum(mx, my, mh, t, { w: 60, r: 560 }); G.kirmizi(G.pathOf([[mx, my - mh], [mx + 26, my - mh - 40], [mx + Math.sin(t * 9) * 4, my - mh - 120], [mx - 26, my - mh - 40]], true, .9), .85); }
   else { const lg = g.createRadialGradient(720, 470, 40, 720, 470, 700); lg.addColorStop(0, G.gri(1, .5)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080); }
@@ -303,10 +303,6 @@ function initSahne() {
   P('P30', W('D07', 'karşımda'), (G, st) => ayna(G, st, { tara: 0.35, z0: 1.12 }), 'Y');
   // E Adı olmayan şey
   P('P31', S('E01'), (G, st) => parsomen(G, st, { mum: false, acil: lerp(.15, 1, eio(clamp(st.lt / 2.5))), rot: -.04 }), 'A');
-  P('P32x', -1, (G, st) => { const g = G.g; G.kamera(720, 560, 1.1 + st.p * .06); G.zemin(.36); const lg = g.createRadialGradient(720, 500, 20, 720, 500, 700); lg.addColorStop(0, G.gri(1, .35)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080);
-    const tit = Math.sin(st.t * 18) * 3; g.fillStyle = G.gri(.08); for (const sd of [-1, 1]) { g.fill(uzuv(G, [720 + sd * 520, 1100], [720 + sd * 120, 640 + tit], 150, 100)); g.fill(G.pathOf([[720 + sd * 60, 600 + tit], [720 + sd * 190, 590 + tit], [720 + sd * 200, 660 + tit], [720 + sd * 70, 680 + tit]], true, .7)); }   // uzatılan iki el, titrer
-    const so = acS(st, W('E02', 'buz'), 1.5); if (so > 0) { g.strokeStyle = G.gri(.95, so * .8); g.lineWidth = 3; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, x = 720 + Math.cos(a) * 240, y = 630 + Math.sin(a) * 120; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * 30 * so, y + Math.sin(a) * 30 * so); g.stroke(); } }   // soğuk: buz iğneleri
-    return { look: { sepia: .2, strength: .34 } }; }, 'Y');
   P('P32', S('E02'), (G, st) => ayna(G, st, { tara: 0, yakin: 1.7, kiragi: acS(st, W('E02', 'dokunun'), 3) }), 'Y');
   P('P33', S('E03'), (G, st) => buro(G, st, { koyu: true, kisiler: G2 => { MASA(G2); const d = acS(st, S('E03') + 1.2, 1.4), u = acS(st, W('E03', 'uyandığında'), 1.5);
     adam(G2, { x: 900, y: 838, s: 360, f: -1, poz: 'otur', kol: 'yaz', t: st.t, v: .1 }); adam(G2, { x: 660, y: 842, s: 340, f: 1, lean: .16, kol: 'onde', baston: true, t: st.t, v: .16 });
