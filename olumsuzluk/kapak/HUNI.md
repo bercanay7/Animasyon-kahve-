@@ -8,7 +8,7 @@ Dosyalar: `kapak_A|B|C|F.jpg` · `levha.png` (tam boy, 246×138, 168×94, 120×6
 
 | Aday | Yazı (vurgu) | Görüntü | Küçük boy | Odak (`odak.py`: sayı, 2./1., rozet) | Vaat → senaryo | Durdurma üçlüsü | Risk |
 |---|---|---|---|---|---|---|---|
-| **A** | 337 YIL. / **HİÇBİR ŞEY.** | aynada ¾ yansıma, kalkık kol + tarak; önde arkadan baş; kehribar lamba | 120×68'de yazı ve yüz okunur; Ş/Ç/İ seçilir | 2, 0,69, %1,1 (en temiz tek odak) | A03 (~9 sn) + D05–D07 | ✓ sayı / ✓ çelişki / ✓ yüz | Öndeki kol + tarak "ŞEY"e yakın; tarak silah okunmuyor (açık diş). |
+| **A** | 337 YIL. / **HİÇBİR ŞEY.** | (yeni motor, 9 Aralık) aynadaki profil yansıma: taç bandı, tarak, koyu incelen kol, etol; yüz yazıdan ≥30 px uzakta; kehribar nesne karede yok (lamba dışarıda) | 120×68'de yazı ve yüz okunur; Ş/Ç/İ seçilir | 2, 0,69, %1,1 (en temiz tek odak) | A03 (~9 sn) + D05–D07 | ✓ sayı / ✓ çelişki / ✓ yüz | Öndeki kol + tarak "ŞEY"e yakın; tarak silah okunmuyor (açık diş). |
 | **B** | BİR GÜN / **DOKUNACAK.** | koyu taş zemin, sarmal kabuklu salyangoz, kehribar iz, sağda bacak ve çıplak ayak | 120'de salyangoz + iz seçilir | 7, 0,84, %0 | **ilk 5 sn** (A01–A02) + J01–J03 | ✓ nesne / ✓ tehdit / ✓ boşluk | Sarmal küçük boyda "hipnoz" okunabilir (zararsız). |
 | **C** | KİMSE / **İSTEMEDİ.** | büroda geri çekilen üç erkek (biri bastonlu), sağda parşömen uzatan Elina; kehribar parşömen | 120'de figürler küçük; yazı okunur | 7, 0,96, %2,2 (dağınık) | G05–G09 (~5:04) | ✓ / ~ (parşömen küçük) / ✓ | Odak dağınık; vaat geç (5. dk). |
 | **F** | ÖLÜMDEN / **KORKUYORDU.** | aynadaki yüz, yakın | okunur | 3, 0,96, %1,6 | F02 (~4:24) | ✓ / ✓ / ✓ | A ile aynı görüntü dili: test üçlüsünde ikisi birden olmaz. |
@@ -18,3 +18,6 @@ Dosyalar: `kapak_A|B|C|F.jpg` · `levha.png` (tam boy, 246×138, 168×94, 120×6
 - Fable ayrı sıralama yapacak (K4 izleyici okumasıyla birlikte); bulgusu iddia.
 - Rakip akış (`rakip_akis.py`) bu ortamda çalıştırılmadı (YouTube kapakları ağdan); K4 açığı.
 - Kelime ve simge taraması: "ölüm" yalnız F'de ("ÖLÜMDEN"), sansasyon değil olay; hale yok (ayna dikdörtgen), haç yok, silah okuması yok.
+
+
+**Yeni motorla yeniden çekim (9 Aralık):** A, B, C, F yeni kostüm kütüphanesi ve Y v3 aynasıyla yeniden üretildi. A ve F'de kamera yansıma profilini sağa alacak biçimde kaydırıldı (`yakinX` 230/280); A'da kehribar lamba artık karede değil, vurgu rengi yalnız yazıda: Test'te B ve C bu kuralı tutuyor, A sapma (neden: profil yüz + tarak, lamba eklenince odak bölünüyor). `levha.png` eski figürlerle; küçük boy okuması yeni karede yinelenmeli.
