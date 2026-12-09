@@ -2,7 +2,7 @@ import re
 s=open('../v9/rehber9.html').read()
 s=s.replace('src="o/','src="out/').replace('out/_r-logo-dikey.svg','out/logo-dikey-koyu.svg').replace('out/_r-monogram-yalin.svg','out/monogram-yalin-koyu.svg')
 s=re.sub(r'<div class="k"><div class="et">NE DEĞİŞTİ</div>.*?</div></div>\n',
-'''<div class="k"><div class="et">FİKİR</div><p>Sıfırdan kurulan yeni işaret, mevcut logonun klasik Roma harfini ve basamaklı dizilişini koruyor ama kendi bağını kuruyor: E'nin orta kolu uzayıp M'nin sol üst tırnağı oluyor (pirinçle gösterilen köprü), M'nin sol bacağı E'nin alt kolunun üstünden geçiyor. İki ad tek çizgide buluşuyor. Üstteki süs zambak değil iğne yıldızı: ortada baklava, uçları dövme iğnesi gibi incelen çizgiler.</p>
+'''<div class="k"><div class="et">FİKİR</div><p>Sıfırdan kurulan yeni işaret, mevcut logonun klasik Roma harfini ve basamaklı dizilişini koruyor ama kendi bağını kuruyor: E'nin orta kolu uzayıp M'nin sol üst tırnağı oluyor (pirinçle gösterilen köprü), M'nin sol bacağı E'nin alt kolunun üstünden geçiyor. İki ad tek çizgide buluşuyor. E'nin ayağından çıkan kuyruk iki harfin altından geçip M'nin sağ ayağının altında iğne ucuyla bitiyor. Üstteki süs zambak değil iğne yıldızı: ortada baklava, uçları dövme iğnesi gibi incelen çizgiler.</p>
 <div style="display:flex;gap:40px;margin-top:50px;align-items:flex-end"><div><img src="out/_kurgu.svg" width="620"><small>KURGU: E'NİN KOLU = M'NİN TIRNAĞI</small></div><div><img src="out/monogram-koyu.svg" width="460"><small>YENİ İŞARET</small></div></div></div>
 ''',s,flags=re.S)
 s=s.replace('Süslü işaret 120 px ve üstünde; daha küçükte süssüz EM (sekme simgesi, filigran).',

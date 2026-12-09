@@ -2,11 +2,12 @@
 from shapely import affinity
 from shapely.ops import unary_union
 from isaret10 import mark
+from kuyruk3 import alt_kivrim
 from sus import ornament
 from geo import to_path
 import json
 S=1000
-g,_=mark('CormorantG-600')
+g=alt_kivrim()   # E + M + alt kıvrım
 x0,y0,x1,y1=g.bounds; w=x1-x0
 o=ornament('a',L=0.47*w)
 ob=o.bounds; o=affinity.translate(o,(x0+x1)/2,-0.13-ob[3])
