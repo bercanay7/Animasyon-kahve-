@@ -321,7 +321,7 @@ function initSahne() {
   P('P19', S('C06'), (G, st) => profil(G, st, { sac: 'janek', giysi: .02, yaka: true }), 'Y');
   P('P20', S('C07'), (G, st) => { const g = G.g; G.kamera(720, 560 - st.p * 30, 1.1 + st.p * .1); G.zemin(.2); const lg = g.createRadialGradient(720, 520, 20, 720, 520, 600); lg.addColorStop(0, G.gri(1, .45)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080);
     g.save(); g.translate(720, 540); g.rotate(-.06); g.fillStyle = G.gri(.82); g.fillRect(-300, -170, 600, 340); g.strokeStyle = G.gri(.45); g.lineWidth = 4; g.beginPath(); g.moveTo(-300, -170); g.lineTo(0, 30); g.lineTo(300, -170); g.stroke();
-    G.muhur(0, 30, 46, { renk: false, seed: 7 }); g.fillStyle = G.gri(.25); g.font = 'italic 500 34px "Cormorant Garamond"'; g.textAlign = 'center'; g.fillText('Do rukou mého syna Ferdinanda', 0, 120); g.restore();
+    G.muhur(0, 30, 46, { renk: false, seed: 7 }); g.fillStyle = G.gri(.25); g.restore();   // Fable: çevirisiz Çekçe satır kaldırıldı
     return { look: { sepia: .22, strength: .32 } }; }, 'A');
   P('P21', S('C08'), (G, st) => { const g = G.g; G.kamera(720 - st.p * 40, 560, 1.02); G.zemin(.5); g.fillStyle = G.gri(.38); g.fillRect(-200, 820, 1900, 400);
     g.fillStyle = G.gri(.16); g.fillRect(860, 380, 360, 440); g.fillStyle = G.gri(.24); g.fillRect(880, 400, 320, 400); g.fillStyle = G.gri(.5); g.fill(G.ell([1040, 600], 40, 40)); g.fillStyle = G.gri(.16); g.fill(G.ell([1040, 600], 24, 24));
@@ -342,8 +342,8 @@ function initSahne() {
     return { look: { sepia: .22, strength: .36 }, karart: acS(st, W('D03', 'kendini'), 2) * .35 }; }, 'G');
   P('P26', S('D04'), (G, st) => otel(G, st, { kam: [600, 560, 1.15, 1.2], ic: G2 => { const s = Math.sin(st.t * 6) * .01; adam(G2, { x: 520, kim: 'prus', y: 840, s: 520, f: 1, kol: 'yanak', lean: .08 + s, mektup: true, t: st.t, v: .1 }); } }), 'O');
   P('P27', S('D05'), (G, st) => ayna(G, st, {}), 'Y');
-  P('P28', S('D06'), (G, st) => otel(G, st, { ic: G2 => { const b = acS(st, W('D06', 'bağırıyor'), .5); adam(G2, { x: 360, kim: 'prus', y: 840, s: 480, f: 1, kol: b > .5 ? [1.0, .7] : 'yan', t: st.t, v: .1 });
-    kadin(G2, { x: 860, y: 840, s: 430, f: -1, kol: -2.75, kol2: -2.2 + Math.sin(st.t * 2.2) * .25, sac: 'diva', elbise: .55, v: .1 }); } }), 'O');
+  P('P28', S('D06'), (G, st) => otel(G, st, { ic: G2 => { const b = acS(st, W('D06', 'bağırıyor'), .5); adam(G2, { x: 360, kim: 'prus', y: 840, s: 480, f: 1, kol: 'yan', lean: b * .06, t: st.t, v: .1 });   // Fable E1: kalkık kol + koyu tarak 'şakakta silah' okunuyordu; kollar indi
+    kadin(G2, { x: 860, y: 840, s: 430, f: -1, kol: -.25, kol2: -.15 + Math.sin(st.t * 1.5) * .05, sac: 'diva', elbise: .55, v: .1 }); } }), 'O');
   KART('P29', W('D07', 'üç') - .3, [Lq('337 yıl,', W('D07', 'üç')), Lq('ve hiçbir şey.', W('D07', 'hiçbir')), { text: '', size: 30 }, Ls('KURYE', W('D07', 'hiçbir') + .8)]);
   P('P30', W('D07', 'karşımda'), (G, st) => otel(G, st, { kam: [720, 560, .96, .99], ic: G2 => { adam(G2, { x: 330, kim: 'prus', y: 840, s: 440, f: 1, kol: 'yan', lean: -.04, t: st.t, v: .1 }); kadin(G2, { x: 980, y: 840, s: 400, f: 1, kol: -.2, kol2: -.1, sac: 'diva', elbise: .55, v: .1 }); } }), 'G');   // merkez notu: ayna yerine geniş; Elina sırtı dönük, kıpırtısız
   // E Adı olmayan şey
@@ -402,15 +402,16 @@ function initSahne() {
   const salon = (G, st, o = {}) => { const g = G.g, k = o.kam || [720, 540, 1, 1.05]; G.kamera(lerp(k[0], k[0] + (o.kx ?? 0), eio(st.p)), k[1], lerp(k[2], k[3], eio(st.p)));
     G.zemin(.44); for (let i = -2; i < 16; i++) { const x = i * 120, pg = g.createLinearGradient(x, 0, x + 120, 0); pg.addColorStop(0, G.gri(.5)); pg.addColorStop(1, G.gri(.38)); g.fillStyle = pg; g.fillRect(x, 0, 118, 720); }   // 1970'ler ahşap panel
     g.fillStyle = G.gri(.3); g.fillRect(280, 140, 880, 400); g.fillStyle = G.gri(.14); g.fillRect(300, 160, 840, 360); g.fillStyle = G.gri(.9, .85); g.font = 'italic 500 46px "Cormorant Garamond"'; g.textAlign = 'center';
-    if (o.yazi) { g.font = 'italic 600 58px "Cormorant Garamond"'; g.fillText(o.yazi, 720, 340); }   // merkez notu: tahtada Türkçesi, İngilizcesi küçük künye
-    if (o.ing) { g.fillStyle = G.gri(.9, .5); g.font = 'italic 500 28px "Cormorant Garamond"'; g.fillText(o.ing, 720, 420); }
+    if (o.yazi) { g.font = 'italic 600 58px "Cormorant Garamond"'; g.fillText(o.yazi, 720, o.yeni ? 300 : 340); if (o.ciz) { const w = g.measureText(o.yazi).width; g.strokeStyle = G.gri(.92, .9); g.lineWidth = 6; g.beginPath(); g.moveTo(720 - w / 2 - 10, 286); g.lineTo(720 - w / 2 - 10 + (w + 20) * o.ciz, 280); g.stroke(); }
+      if (o.yeni) { g.globalAlpha = o.yeniA ?? 1; g.fillText(o.yeni, 640, 390); g.globalAlpha = 1; } }   // Fable: tahtadaki değişim görünür tebeşir eylemi   // merkez notu: tahtada Türkçesi, İngilizcesi küçük künye
+    if (o.ing) { g.fillStyle = G.gri(.9, .5); g.font = 'italic 500 28px "Cormorant Garamond"'; g.fillText(o.ing, 720, o.yeni ? 460 : 420); }
     g.fillStyle = G.gri(.3); g.fillRect(-200, 720, 1900, 500); g.fillStyle = G.gri(.18); g.fillRect(640, 560, 160, 200); g.fill(G.polyP([[620, 560], [820, 560], [800, 530], [640, 530]]));   // kürsü
     if (o.konusmaci) { ISIK = [900, 0]; } if (o.konusmaci) adam(G, { x: 900, kim: 'gregor', y: 730, s: 380, f: -1, kol: o.kol || 'onde', t: st.t, v: .1 });
     if (o.seyirci) { g.fillStyle = G.gri(.06); for (let r = 0; r < 3; r++) for (let i = 0; i < 16; i++) { const x = -40 + i * 100 + (r % 2) * 50, y = 860 + r * 80, s = 1 + r * .2; g.fill(G.ell([x, y], 36 * s, 42 * s)); g.fill(G.ell([x, y + 64 * s], 64 * s, 52 * s)); } }
     ISIK = null; KOSTUM.sertIsik(G, 760, 380, 1100, { orta: .86, koyu: .42 });
     return { look: { sepia: .16, strength: .3 } }; };
   P('P62', S('H01'), (G, st) => salon(G, st, { yazi: 'Ruhun Ölümsüzlüğü', ing: 'The Immortality of the Soul', seyirci: true, kam: [720, 560, 1.06, 1] }), 'G');
-  P('P63', S('H02'), (G, st) => salon(G, st, { yazi: st.t > W('H02', 'ruhun') ? 'Ruhun Ölümlülüğü' : 'Ruhun Ölümsüzlüğü', ing: st.t > W('H02', 'ruhun') ? 'the mortality of the soul' : 'The Immortality of the Soul', konusmaci: true, kam: [800, 520, 1.25, 1.3], kol: st.t > W('H02', 'ruhun') ? 'isaret' : 'onde' }), 'O');
+  P('P63', S('H02'), (G, st) => salon(G, st, { yazi: 'Ruhun Ölümsüzlüğü', ciz: acS(st, W('H02', 'ruhun') - .3, .7), yeni: st.t > W('H02', 'ruhun') + .3 ? 'Ruhun Ölümlülüğü' : null, yeniA: acS(st, W('H02', 'ruhun') + .3, .8), ing: st.t > W('H02', 'ruhun') + .3 ? 'the mortality of the soul' : 'The Immortality of the Soul', konusmaci: true, kam: [800, 520, 1.25, 1.3], kol: st.t > W('H02', 'ruhun') ? 'isaret' : 'onde' }), 'O');
   P('P64', S('H03'), (G, st) => { const g = G.g; G.kamera(720, 560, 1.05 + st.p * .06); G.zemin(.3); const lg = g.createLinearGradient(1440, 0, 300, 700); lg.addColorStop(0, G.gri(1, .6)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080);   // sabah ışığı
     g.fillStyle = G.gri(.72); g.fill(G.pathOf([[100, 760], [1300, 740], [1340, 900], [80, 920]], true, .4)); g.fillStyle = G.gri(.82); g.fill(G.ell([300, 720], 160, 50));   // yatak, yastık
     g.fillStyle = G.gri(.14); g.fill(G.ell([1120, 560], 90, 90)); g.fillStyle = G.gri(.88); g.fill(G.ell([1120, 560], 74, 74)); g.strokeStyle = G.gri(.1); g.lineWidth = 8; const a = st.t * .5;
@@ -436,10 +437,10 @@ function initSahne() {
   P('P72', S('J03'), (G, st) => salyangoz(G, st, { u: .95 + st.p * .05, x0: 700, yol: 60, ayak: true, durur: st.p, kam: [1000, 760, 1.3, 1.36], kx: 0 }), 'Y');
   P('P73', S('J04'), (G, st) => { const g = G.g; G.kamera(720, 540 - st.p * 40, 1.06 + st.p * .08); G.zemin(.24); const lg = g.createRadialGradient(720, 460, 20, 720, 460, 700); lg.addColorStop(0, G.gri(1, .5)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(0, 0, 1440, 1080);
     g.save(); g.translate(720, 520); g.rotate(-.03); g.fillStyle = G.gri(.9); g.fillRect(-380, -420, 760, 840); g.fillStyle = G.gri(.18); g.font = '600 40px Cinzel'; g.textAlign = 'center'; g.fillText('PŘEDMLUVA', 0, -330);
-    g.font = 'italic 500 34px "Cormorant Garamond"'; g.textAlign = 'left'; const sat = ['Tato nová komedie začala mne', 'zaměstnávati asi před třemi nebo', 'čtyřmi roky, tedy ještě před RUR…', '', '…V této komedii jsem měl naopak', 'úmysl říci lidem něco útěšného', 'a optimistického.'];
+    g.fillStyle = G.gri(.5); g.font = 'italic 500 34px "Cormorant Garamond"'; g.textAlign = 'left'; const sat = ['Tato nová komedie začala mne', 'zaměstnávati asi před třemi nebo', 'čtyřmi roky, tedy ještě před RUR…', '', '…V této komedii jsem měl naopak', 'úmysl říci lidem něco útěšného', 'a optimistického.'];
     sat.forEach((l, i) => g.fillText(l, -320, -240 + i * 56)); const u1 = acS(st, W('J04', 'komedi'), .8), u2 = acS(st, W('J04', 'avutucu'), .8); g.fillStyle = G.gri(.2); g.fillRect(-150, -226, 160 * u1, 4); g.fillRect(-20, 82, 250 * u2, 4);
-    g.font = 'italic 500 30px "Cormorant Garamond"'; g.fillText('K. Č.', 240, 360);
-    g.fillStyle = G.gri(.38); g.font = 'italic 600 30px "Cormorant Garamond"'; const tr = acS(st, W('J04', 'avutucu'), 1); g.globalAlpha = tr; g.fillText('“İnsanlara avutucu ve iyimser', -320, 200); g.fillText('bir şey söylemek istedim.”', -320, 244); g.globalAlpha = 1;   // merkez notu: Türkçesi sayfada (kendi çevirimiz, capek önsöz)
+    g.font = 'italic 500 30px "Cormorant Garamond"'; g.fillText('K. Č.', 240, 300);   // Fable: alt banttan yukarı
+    g.fillStyle = G.gri(.1); g.font = 'italic 700 40px "Cormorant Garamond"'; const tr = acS(st, S('J04') + .4, 1); g.globalAlpha = tr; g.fillText('“İnsanlara avutucu ve iyimser', -320, 176); g.fillText('bir şey söylemek istedim.”', -320, 228);   // Fable: Türkçe büyük ve erken g.globalAlpha = 1;   // merkez notu: Türkçesi sayfada (kendi çevirimiz, capek önsöz)
     g.restore();
     return { look: { sepia: .22, strength: .3 } }; }, 'A');
   KART('P74', S('J05') - .1, [Lq('Sonun olmadığı bir yerde,', S('J05')), Lq('sen kim olurdun?', W('J05', 'sen')), { text: '', size: 30 }, Ls('ZAMAN KURYESİ', W('J05', 'sen') + 1)]);
