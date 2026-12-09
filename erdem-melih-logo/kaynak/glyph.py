@@ -7,9 +7,8 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.varLib.instancer import instantiateVariableFont
 import io
 import os
-HERE=os.path.dirname(os.path.abspath(__file__))
-FD=os.path.join(HERE,'../../gunluk-shorts/medici-uzun-dosya/fonts/')
-SP=os.path.join(HERE,'fonts/')
+FD=os.path.join(os.path.dirname(os.path.abspath(__file__)),'fonts/')
+SP=FD
 _cache={}
 def font(name, axes=None):
     key=(name,tuple(sorted((axes or {}).items())))

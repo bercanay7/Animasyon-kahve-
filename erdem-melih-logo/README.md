@@ -1,18 +1,21 @@
 # Erdem Melih Tattoo Studio: logo
 
-Black & grey realizm stüdyosu için logo (erdemmelihstudio.com). Bütün dosyaların tek sayfada görünümü: `marka-rehberi.png`.
+Hepsinin tek sayfada görünümü: `marka-rehberi.png`.
 
-**Fikir:** realizm gölgelemesinin ilk çalışması olan küre. Işık sol üstten geliyor, gölge yalnız noktalarla (dotwork) işlenmiş, gölge tarafının kenarında yansıyan ışık var. Monogram EM, isim Cormorant Garamond SemiBold, alt satır Archivo. Renkler sitenin kendi renkleri.
+**Fikir:** Bir portreyi canlı kılan yer gözdür; gözü canlı kılan da içindeki küçük ışık noktası. Logo, gravür tekniğiyle çizilmiş tek bir göz:
+- iris lifleri,
+- göz akında kapağın düşürdüğü gölge,
+- bebekteki ışık.
 
-Koyu sürümde noktalar ışığı, açık sürümde gölgeyi çizer. İki sürümde de ışık aynı yerden gelir.
+Hepsi siyah ve gri. Yazı karakteri Bodoni Moda. Mevcut siteye ya da eski logoya bağlı değil, sıfırdan çizildi.
 
 | Klasör | Ne |
 |---|---|
-| `svg/` | vektör: amblem, dikey logo, yatay logo, yalnız yazı. Her biri koyu, açık, siyah-şeffaf ve beyaz-şeffaf. Yazılar yola çevrildi, font gerekmez. |
-| `png/` | aynı dosyalar 2 kat çözünürlükte; `instagram-profil.png` 1080×1080, daire kırpmaya göre |
-| `favicon/` | site sekmesi için: `favicon.ico` (16/32/48), `favicon-180.png` (iPhone), `favicon.svg`. Küçükte noktalar griye döndüğü için favicon yalnız halka ve monogramdır. |
-| `kaynak/` | üretici: `python3 kaynak/build.py CIKTI` (fonttools, uharfbuzz, Pillow, Playwright gerekir). Noktalar tohumlu üretilir, her seferinde aynı çıkar. |
+| `svg/` | vektör: dikey logo, yatay logo, yalnız göz, yalnız yazı. Her biri açık, koyu, siyah-şeffaf ve beyaz-şeffaf. Yazılar şekle çevrildi, font gerekmez. |
+| `png/` | aynı dosyalar 2 kat çözünürlükte. `instagram-profil.png` 1080×1080, daire kırpmaya göre. |
+| `favicon/` | site sekmesi: `favicon.ico` (16/32/48), `favicon-180.png` (iPhone), `favicon.svg`. Küçük boyda çizgiler kaybolduğu için favicon gözün sade hâli. |
+| `kaynak/` | üretici: `python3 kaynak/build3.py CIKTI` (fonttools, uharfbuzz, Playwright gerekir). |
 
-Renkler: zemin #0B0B0C · fildişi #E6E3DD · pirinç #B8956A (yalnız halka ve çizgi) · açık zemin #F3F0EA.
+Renkler: mürekkep #121212 · kâğıt #EFEBE4 · gece #0E0E0E · kemik #ECE8E1.
 
-Fontlar SIL Open Font License altındadır (Cormorant Garamond, Archivo). Logoda kullanılmaları ve yola çevrilmeleri serbesttir.
+Bodoni Moda, SIL Open Font License altındadır. Logoda kullanılması ve şekle çevrilmesi serbesttir.
