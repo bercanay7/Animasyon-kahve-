@@ -2,14 +2,13 @@
 
 Hepsinin tek sayfada görünümü: `marka-rehberi.png`.
 
-**Fikir:** İki isim, beşer harf. ERDEM ve MELİH alt alta tam bir blok kuruyor. Tek renkli öğe İ'nin noktası; kırmızı, iki satırın arasına oturuyor: iğnenin bıraktığı mürekkep damlası. Aynı nokta simgede de var (EM.).
+**Fikir:** Harfler bu logo için tek tek çizildi, hazır font değil: kalın dikeyler, kıl inceliğinde yataylar. Tek ayrıntı her şeyi taşıyor: M'nin ortası taban çizgisinin altına iner, iğne ucu gibi sivrilir. İsimde iki kez, EM monogramında bir kez görünür. Renk yok; siyah (#111111) ve kemik (#EFECE6).
 
 | Klasör | Ne |
 |---|---|
-| `svg/`, `png/` | `logo-*` blok (ana logo), `logo-tek-satir-*`, `simge-*` (EM.). Her biri açık, koyu, siyah-şeffaf, beyaz-şeffaf, tek renk siyah, tek renk beyaz (damga ve baskı için). Yazılar şekle çevrildi. |
-| `png/instagram-profil-em.png` | Instagram profili (önerilen), `instagram-profil.png` blok sürümü |
-| `favicon/` | site sekmesi: `.ico`, 180 px iPhone, SVG |
-| `kaynak/` | üretici: `python3 kaynak/build4.py CIKTI` |
+| `svg/`, `png/` | `logo-*` tek satır ana logo, `logo-dikey-*` monogram + isim, `monogram-*` EM. Her biri açık, koyu, siyah-şeffaf, beyaz-şeffaf. |
+| `png/instagram-profil.png` | 1080×1080, daire kırpmaya göre |
+| `favicon/` | site sekmesi: `.ico`, 180 px iPhone, SVG (küçük boy için kalın kesim) |
+| `kaynak/` | `harf.py` harflerin geometrisi; üretici `python3 kaynak/build5.py CIKTI` |
 
-Renkler: siyah #111111 · kemik #EEEAE3 · kırmızı #E2361F (yalnız nokta).
-Yazı: Archivo (SIL Open Font License; logoda kullanmak serbest).
+Alt satır yazısı Tenor Sans (SIL Open Font License).
