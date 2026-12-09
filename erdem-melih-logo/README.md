@@ -24,3 +24,6 @@ Yönler 1–8 git geçmişinde, karşılaştırmalar `yonler/`. Kullanıcı: sı
 
 ## Yeni işaret (ikinci seçenek, 9 Aralık)
 Mevcut tarzda sıfırdan çizilen yeni EM işareti `yeni/` klasöründe, kendi rehberi ve bütün dosyalarıyla (`yeni/README.md`). Bu klasördeki temizlenmiş mevcut logo yerinde duruyor; ikisinden biri seçilecek.
+
+## Dövme sürümü (üçüncü seçenek, 9 Aralık)
+Yeni işaretin dövmeyle bağdaştırılmış sürümü `dovme/` klasöründe: M'nin kalın çaprazı dış çizgi ve siyah-gri nokta gölgesiyle, süsün iğnesinden mürekkep damlası (`dovme/README.md`).

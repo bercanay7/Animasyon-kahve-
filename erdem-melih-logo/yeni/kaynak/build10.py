@@ -5,7 +5,8 @@ from glyph import text_path
 OUT=sys.argv[1]; os.makedirs(OUT,exist_ok=True)
 F=lambda n: os.path.join(HERE,'fonts',n+'.ttf')
 import json
-src=open(os.path.join(HERE,'isaret10.svg')).read(); INFO=json.load(open(os.path.join(HERE,'isaret10.json')))
+ISR=os.environ.get('ISARET','isaret10')   # isaret10 (yeni) ya da isaret_dovme (dövme sürümü)
+src=open(os.path.join(HERE,ISR+'.svg')).read(); INFO=json.load(open(os.path.join(HERE,ISR+'.json')))
 D=re.search(r' d="([^"]+)"',src).group(1)
 BX0,BY0,BX1,BY1=INFO['box']                 # işaretin sınırları (süs dahil)
 LY0=INFO['letters_top']                      # harflerin üst sınırı (süs hariç)
