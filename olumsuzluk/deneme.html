@@ -1,0 +1,17 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Ölümsüzlük: deneme</title>
+<link rel="stylesheet" href="fonts.css"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="lib/sessiz.bundle.js"></script><script src="timeline.js"></script><script src="lib/boya.js"></script><script src="lib/film.js"></script>
+<script src="lib/kostum.js"></script><script src="lib/sahneler.js"></script>
+<script>
+window.sahne_Y = (G, st) => ayna(G, st, { prusGolge: clamp((st.t - 6) / 4) });
+window.sahne_O = (G, st) => buro(G, st, { kisiler: G2 => { adam(G2, { x: 560, y: 840, s: 380, f: 1, kol: 'yan', dosya: true, t: st.t }); adam(G2, { x: 700, y: 842, s: 340, f: 1, kol: 'onde', baston: true, t: st.t });
+    adam(G2, { x: 820, y: 840, s: 370, f: 1, kol: 'yan', kim: 'avukat', t: st.t }); adam(G2, { x: 940, y: 840, s: 400, f: 1, kol: 'yan', kim: 'gregor', t: st.t }); adam(G2, { x: 1060, y: 840, s: 420, f: 1, kol: 'onde', kim: 'prus', t: st.t });
+    kadin(G2, { x: 1290, y: 840, s: 440, f: -1, kol: -1.4 - Math.sin(st.t) * .2, kol2: -1.6 }); } });
+window.initSahne = () => { const v = new URLSearchParams(location.search).get('v') || 'dizi';
+  if (v === 'dizi') plan('D', -100, (G, st) => { const g = G.g; G.kamera(720, 540, 1); G.zemin(.62); g.fillStyle = G.gri(.45); g.fillRect(0, 820, 1440, 300);
+    const L = [1300, 300]; ['elina', 'kristina', 'prus', 'gregor', 'janek', 'hauk', 'avukat', 'katip'].forEach((k, i) => KOSTUM.figur(G, { kim: k, x: 110 + i * 165, y: 840, s: 460, f: i % 2 ? -1 : 1, t: st.t, golge: { tip: 'zemin', isik: L, a: .45 } }));
+    return { look: { sepia: .2, strength: .3 } }; });
+  else plan('X', -100, window['sahne_' + v]); };
+</script>
+<script src="lib/main.js"></script></body></html>

@@ -69,12 +69,18 @@ function renderFrameTo(g, t) {
     mask = MC;
   }
   const look = { ...LOOK0, ...(sh.look || {}), ...(o.look || {}) };
-  const dev = FP.render(src, { frame, strength: look.strength, sepia: look.sepia, scratches: look.scratches ?? .45, crank: look.crank ?? 1, exposure: o.exposure ?? 1, halation: o.kart ? 1.4 : 1 }, mask);
+  const dev = FP.render(src, { frame, strength: look.strength, sepia: look.sepia, scratches: 0, crank: look.crank ?? 1, exposure: o.exposure ?? 1, halation: o.kart ? 1.4 : 1 }, mask);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   const perde = o.perde ?? 1;
   SFC.theatre(g, 1920, 1080, GATE, Math.max(.3, FP.mean), 1);
   g.save(); g.beginPath(); g.roundRect(GATE.x, GATE.y, GATE.w, GATE.h, 22); g.clip();
-  g.drawImage(dev, GATE.x, GATE.y);
+  // motor yükseltmesi (9 Aralık): kare kayması (gate weave) tohumlu, kare başına; sessiz film elle çevrilen projektör
+  const hs = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+  const kq15 = Math.floor(t * FILM_FPS + 1e-6), wx = (hs(kq15) - .5) * 2.4 * (look.weave ?? 1), wy = (hs(kq15 + 91) - .5) * 3.2 * (look.weave ?? 1);
+  g.drawImage(dev, GATE.x + wx, GATE.y + wy);
+  // tek karelik çizik: her film karesinde ayrı zar; çizik yalnız o karede (üç kare duran çizik yok)
+  if (hs(kq15 * 7 + 3) < (look.cizik ?? .16)) { const cx = GATE.x + 60 + hs(kq15 * 13) * (FW - 120), ac = hs(kq15 * 5) < .7; g.save(); g.globalAlpha = .28 + hs(kq15 * 3) * .3; g.strokeStyle = ac ? '#efe8da' : '#1a1612'; g.lineWidth = .8 + hs(kq15 * 17) * 1.4;
+    g.beginPath(); const y0 = GATE.y + hs(kq15 * 19) * 300; g.moveTo(cx, y0); g.bezierCurveTo(cx + 3, y0 + 300, cx - 2, y0 + 600, cx + (hs(kq15 * 23) - .5) * 8, y0 + 500 + hs(kq15 * 29) * 500); g.stroke(); g.restore(); }
   if (o.ust && !window.SHORTS_UST_YOK) { g.save(); g.translate(GATE.x, GATE.y); try { o.ust(g, sta); } catch (e) { console.log('[ust ' + sh.id + '] ' + e.message); } g.restore(); }
   SFP.damage(g, GATE.x, GATE.y, FW, FH, frame, look.strength);
   if (o.iris != null && o.iris < 1) SFC.iris(g, 1920, 1080, GATE.x + (o.irisX ?? 720), GATE.y + (o.irisY ?? 540), o.iris * 900, 4);
