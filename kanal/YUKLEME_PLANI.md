@@ -16,8 +16,8 @@ Videolar depoda yok (`*.mp4` git dışı). Kullanıcının bilgisayarında, tele
 ## Sıra
 | # | Video | Planla (18:00) | Yüklenecek video | Kapaklar (ilk = küçük resim; sonrakiler testte) | Altyazı | Metinler |
 |---|---|---|---|---|---|---|
-| 1 | Dune Mesihi | **9 Aralık 2026** | `dune_mesihi_ozet.mp4` | `dune-mesihi/kapak/` (yayin.md §6: A, B, F) | `dune-mesihi/dune_mesihi.tr.srt` | `dune-mesihi/yayin.md` §2–5 |
-| 2 | Sokrates | **13 Aralık** | `sokrates-hikayesi.mp4` | `filozoflar/sokrates/kapak/A.jpg`, `B.jpg`, `C.jpg` | `sokrates.tr.srt` | `filozoflar/sokrates/youtube.md` + `yayin.md` |
+| 1 | Dune Mesihi | **9 Aralık 2026** | `dune_mesihi_ozet.mp4` | `dune-mesihi/kapak/` (yayin.md §6: A, F, **G** — 8 Aralık: B yerine G) | `dune-mesihi/dune_mesihi.tr.srt` | `dune-mesihi/yayin.md` §2–5 |
+| 2 | Sokrates | **13 Aralık** | `sokrates-hikayesi.mp4` | `filozoflar/sokrates/kapak/A.jpg`, `B.jpg`, **`C2.jpg`** (8 Aralık: C yerine) | `sokrates.tr.srt` | `filozoflar/sokrates/youtube.md` + `yayin.md` |
 | 3 | Epiktetos | **16 Aralık** | `epiktetos-kimdir.mp4` | `filozoflar/epiktetos/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/epiktetos/youtube.md` + `yayin.md` |
 | 4 | Seneca | **19 Aralık** | `seneca-kimdir.mp4` | `filozoflar/seneca/kapak/A.jpg`, `B.jpg` | klasördeki `.tr.srt` | `filozoflar/seneca/youtube.md` + `yayin.md` |
 | 5 | Marcus Aurelius | **22 Aralık** | `marcus-aurelius-kimdir.mp4` (**4 Aralık yamalı yeni dosya**; eskisi yüklenmez) | `filozoflar/marcus/kapak/A.jpg`, `B.jpg`, `C.jpg` | `marcus.tr.srt` (yeni) | `filozoflar/marcus/youtube.md` + `yayin.md` |
