@@ -25,7 +25,8 @@ Baloo 2 800 (başlık, yuvarlak), Patrick Hand 400 (el yazısı). Her `@font-fac
 - Gölge = aynı şeklin 8 px kaydırılmış koyu kopyası (flat, blur yok).
 - 16:9'da güvenli alan: kenarlardan %5 içeride.
 
-## Renk (kanal videoları; tavsiye, 9 Aralık; bir renk yazısından süzüldü, arayüze özgü kısımlar alınmadı)
+## Renk (kanal videoları; dışarıdan bilgi, tavsiye, 9 Aralık)
+Kaynak: kullanıcının paylaştığı bir arayüz tasarımcısının renk yazısı. Bizim yayın verimizden değil; sınanmamış dış görüştür, daha iyi bir iş gerektirirse bırakılır. Arayüze özgü kısımlar (buton durumları, tıklanabilir renk, karanlık mod) alınmadı.
 Zaten bizde olanlar: tek vurgu rengi (Dorian'da yalnız tablo, Lale'de yalnız laleler renkli), kapakta gri değer testi, rakip akışta yerinde bakma. Yeni dört tavsiye:
 - **Gölge ve gri renkli olur:** saf siyah gölge ve nötr gri yerine sahnenin baskın renginden biraz katılmış koyu ton (sıcak sahnede sıcak gri, soğukta soğuk). Yukarıdaki "koyu kopya" gölge Navitas'tan kalma; kanal motorlarında bu tercih edilir.
 - **Ekran yazısında kontrast ölçülür:** künye ve levha yazısı zeminine karşı ≥ 4,5:1 (izleyicinin yarısı telefonda). Gözle değil ölçümle, `alt_bant.js` gibi.
