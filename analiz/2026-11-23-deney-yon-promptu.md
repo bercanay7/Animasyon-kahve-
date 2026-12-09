@@ -35,7 +35,7 @@
 | Kullanıcının kendi notu (1–10, "videoyu beğendin mi") | | |
 | 48. saat: 0:30'da kalan, ortalama izlenme %, TO | | %57 (Studio %59) · %40,3 · %3,0 |
 | Yayın (sıra 23 Kasım'da değişti) | 10 Aralık (27 Kasım: Frankenstein'la yer değiştirdi) | 2 Aralık (Dorian'dan sonra) |
-| 7. gün: aynı ölçüler | | |
+| 7. gün: aynı ölçüler | | %62 (Studio %65, "standart") · %40,5 · %3,2 (gösterim 3,2 B; 9 Aralık) |
 
 **Ortam (23 Kasım):**
 - İki oturum da sadeleştirmeden önce açıldı, ikisi de eski CLAUDE.md'yle (93 KB) çalışıyor. Ortam sabit; değişen yalnız ilk metin.
