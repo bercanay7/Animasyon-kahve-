@@ -88,3 +88,9 @@ K1: 0 (brif düzeltmeleri 3, hepsi kaynakta çözüldü).
 
 ### Kapı engelleyici sayısı
 K2 Fable 7 (hepsi kaynakta doğrulandı).
+
+## Seslendirme (9 Aralık; kullanıcının bu sohbetteki onayıyla: "Onaylıyorum, başlat")
+- Emrullah (`DpEiQMnL9WxMsymCsjPY`, `creative_list_voices` ile), eleven_v4, akış `CGtzFaIwtnLrzzy07CI5`; 9 bölüm × 2 çekim; oturumlar `vo/indirme.json`. Her çağrı bir kez, tekrar yok.
+- **Gerçek kredi: 13.147** (bildirilen 13.026, sınır ~13.500; fark etiket karakterleri).
+- 18/18 çekim tamam, hata yok; dosyalar bu ortamda indirildi (`vo/sNN_a|b.mp3`). Süreler a: 23,4 · 48,2 · 48,1 · 56,8 · 51,2 · 27,1 · 88,2 · 58,6 · 38,1 sn (toplam ~7:19 + 20 sn bitiş).
+- Kelime zamanları `vo/kelimeler.json` (ElevenLabs); **s06 (Formül) kelime zamanı vermedi**: o bölüm cümle düzeyinde hizalanacak (`narkissos/tools/hizala_cumle.py`). Çekim seçimi ve kulak kontrolü sonra (K4 öncesi).

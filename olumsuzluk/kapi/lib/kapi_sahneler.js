@@ -114,21 +114,23 @@ function sahneA(G, st) { const g = G.g, t = st.t, u = clamp(st.lt / 12); G.kamer
   return { look: { sepia: .2, strength: .32 } }; }
 
 // ── S: salyangoz (A01–A02), 15 sn: karanlık taş zemin, salyangoz soldan sağa, ardında kehribar iz; sağda çıplak bir topuk; kamera yavaş yaklaşır ──
-function sahneS(G, st) { const g = G.g, t = st.t, u = st.lt / 15; G.kamera(760 + u * 120, 640, 1.0 + u * .18);
-  G.zemin(.16); const q = G.rng(5); g.fillStyle = G.gri(.24, .7); for (let i = 0; i < 40; i++) { g.beginPath(); g.ellipse(q() * 1700 - 100, 500 + q() * 700, 60 + q() * 160, 8 + q() * 14, 0, 0, TAU); g.fill(); }
-  const lg = g.createRadialGradient(1100, 300, 40, 1100, 300, 1100); lg.addColorStop(0, G.gri(1, .38)); lg.addColorStop(1, G.gri(1, 0)); g.fillStyle = lg; g.fillRect(-200, -200, 1900, 1500);
-  const sx = 260 + u * 380, sy = 800;
-  const iz = new Path2D(); iz.moveTo(-200, sy + 6); for (let x = -200; x <= sx - 40; x += 20) iz.lineTo(x, sy + 6 + Math.sin(x * .013) * 6); for (let x = sx - 40; x >= -200; x -= 20) iz.lineTo(x, sy + 20 + Math.sin(x * .013) * 6); iz.closePath();
-  g.fillStyle = G.gri(.7, .8); g.fill(iz); G.kirmiziT(iz, .85);
-  const ct = Math.sin(t * 2.4) * .12;                                                               // gövde ve boynuzlar
-  g.fillStyle = G.gri(.32); g.fill(G.pathOf([[sx - 70, sy + 20], [sx + 40, sy + 18], [sx + 82, sy + 8], [sx + 94, sy - 18], [sx + 70, sy - 26], [sx + 20, sy - 10], [sx - 60, sy + 4]], true, .6));
-  g.strokeStyle = G.gri(.3); g.lineWidth = 6; g.lineCap = 'round'; for (const [a, l] of [[-1.15 + ct, 60], [-.75 - ct, 52]]) { g.beginPath(); g.moveTo(sx + 84, sy - 18); g.lineTo(sx + 84 + Math.cos(a) * l, sy - 18 + Math.sin(a) * l); g.stroke(); }
-  const kx = sx - 18, ky = sy - 50; g.fillStyle = G.gri(.18); g.fill(G.ell([kx, ky], 66, 60));         // kabuk: sarmal
-  g.strokeStyle = G.gri(.55); g.lineWidth = 6; g.beginPath(); for (let a = 0; a < 5.5 * Math.PI; a += .1) { const rr = 58 * Math.exp(-a * .17), x = kx + Math.cos(a + 1.2) * rr, y = ky + Math.sin(a + 1.2) * rr * .92; a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
-  // topuk: sağda, yalnız bir ayak ve bilek (beden yok); salyangoz yaklaşırken parmaklar hafifçe kıpırdar
-  const fx = 1160, fy = 820; g.fillStyle = G.gri(.1);
-  g.fill(G.pathOf([[fx - 80, fy], [fx + 160, fy + 4], [fx + 190, fy - 18], [fx + 150, fy - 40], [fx + 30, fy - 60], [fx - 20, fy - 120], [fx - 30, fy - 400], [fx - 90, fy - 400], [fx - 95, fy - 110], [fx - 100, fy - 30]], true, .5));
-  g.fillStyle = G.gri(.2); for (let i = 0; i < 4; i++) g.fill(G.ell([fx + 150 + i * 10, fy - 14 - i * 3 + Math.sin(t * 1.5 + i) * 1.5], 12, 9));
+function sahneS(G, st) { const g = G.g, t = st.t, u = st.lt / 15; G.kamera(720 + u * 160, 600, 1.0 + u * .12);
+  const yer = g.createLinearGradient(0, 380, 0, 1080); yer.addColorStop(0, G.gri(.42)); yer.addColorStop(.25, G.gri(.24)); yer.addColorStop(1, G.gri(.1)); g.fillStyle = yer; g.fillRect(-300, -300, 2200, 1700);
+  g.fillStyle = G.gri(.55); g.fillRect(-300, -300, 2200, 680);                                   // uzak duvar
+  const q = G.rng(5); for (let i = 0; i < 46; i++) { const y = 420 + Math.pow(q(), .7) * 640, k = (y - 380) / 700; g.fillStyle = G.gri(.07, .8); g.beginPath(); g.ellipse(q() * 1900 - 200, y, (14 + q() * 40) * k * 2, (4 + q() * 8) * k * 2, 0, 0, TAU); g.fill(); }   // çakıllar
+  const sx = 150 + u * 400, sy = 860, b = Math.sin(t * 3) * 4;
+  const iz = new Path2D(); iz.moveTo(-300, sy - 4); for (let x = -300; x <= sx - 90; x += 20) iz.lineTo(x, sy - 4 + Math.sin(x * .011) * 5); for (let x = sx - 90; x >= -300; x -= 20) iz.lineTo(x, sy + 22 + Math.sin(x * .011) * 5); iz.closePath();
+  g.fillStyle = G.gri(.75); g.fill(iz); G.kirmiziT(iz, .9);                                          // kehribar iz
+  const ct = Math.sin(t * 2.4) * .14;
+  g.fillStyle = G.gri(.3); g.fill(G.pathOf([[sx - 130, sy + 22], [sx + 80 + b, sy + 22], [sx + 160 + b, sy + 8], [sx + 184 + b, sy - 30], [sx + 150 + b, sy - 52], [sx + 90, sy - 30], [sx - 40, sy - 10], [sx - 120, sy + 8]], true, .6));   // gövde
+  g.strokeStyle = G.gri(.3); g.lineWidth = 12; g.lineCap = 'round'; for (const [a, l] of [[-1.2 + ct, 110], [-.8 - ct, 95]]) { g.beginPath(); g.moveTo(sx + 168 + b, sy - 40); g.lineTo(sx + 168 + b + Math.cos(a) * l, sy - 40 + Math.sin(a) * l); g.stroke(); g.fillStyle = G.gri(.3); g.fill(G.ell([sx + 168 + b + Math.cos(a) * l, sy - 40 + Math.sin(a) * l], 10, 10)); }
+  const kx = sx - 10, ky = sy - 110; g.fillStyle = G.gri(.16); g.fill(G.ell([kx, ky], 125, 112));    // kabuk
+  g.strokeStyle = G.gri(.5); g.lineWidth = 10; g.beginPath(); for (let a = 0; a < 5.2 * Math.PI; a += .08) { const rr = 112 * Math.exp(-a * .17), x = kx + Math.cos(a + 1.4) * rr, y = ky + Math.sin(a + 1.4) * rr * .92; a ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  // bir insan ayağı (yandan): baldır yukarıdan iner, topuk salyangoza dönük, parmaklar sağda; beden yok
+  const fx = 1260, fy = 900, F = (x, y) => [fx + x, fy + y]; g.fillStyle = G.gri(.09);
+  g.fill(G.pathOf([[-90, -1400], [90, -1400], [100, -620], [70, -330], [64, -230], [70, -160], [110, -110], [200, -70], [290, -44], [330, -22], [334, 0], [40, 2], [-30, 0], [-62, -26], [-66, -90], [-56, -180], [-60, -330], [-110, -620]].map(p => F(...p)), true, .55));
+  g.fillStyle = G.gri(.14); for (let i = 0; i < 4; i++) g.fill(G.ell(F(300 + i * 12, -8 - i * 6 + Math.sin(t * 1.4 + i) * 2), 16, 11));
+  const yak = clamp(u * 1.4); g.fillStyle = G.gri(0, .35 * yak); g.beginPath(); g.ellipse(fx + 140, fy + 8, 230, 16, 0, 0, TAU); g.fill();   // ayak gölgesi
   return { look: { sepia: .22, strength: .34 } }; }
 
 const SAHNE = { G: sahneG, O: sahneO, Y: sahneY, A: sahneA, S: sahneS };
