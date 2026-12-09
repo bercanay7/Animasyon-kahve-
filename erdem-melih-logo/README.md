@@ -1,22 +1,23 @@
-# Erdem Melih Tattoo Studio: imza logosu
+# Erdem Melih Tattoo Studio: logo (mevcut logonun temizlenmiş hali)
 
 Hepsinin tek sayfada görünümü: `marka-rehberi.png`.
 
-**Fikir:** Logo sanatçının imzası, bir ressamın tablonun köşesine attığı gibi. İmzanın altındaki çizgi sağa doğru incelir ve iğne ucu gibi sivrilerek biter. Yanında stüdyonun mevcut klasik EM monogramı durur: imza kişiyi, monogram stüdyoyu taşır. Siyah (#0E0E0E) ve kemik (#EFEBE3).
+**Ne yapıldı:** Stüdyonun mevcut logosu (iç içe EM, üstte süsleme; `kaynak/eski-isaret.svg`) korundu. Elle çizilip otomatik izlenmiş eski çizimin dalgalı kenarları düzeltildi, serif uçları keskinleştirildi, süsleme tam simetrik yapıldı (`kaynak/once-sonra/`). Yanına aynı Roma harfi karakterinde isim ve alt satır eklendi. Renkler sitenin değişkenleri: zemin #0B0B0C, kemik #E6E3DD, pirinç #B8956A.
 
 | Dosya | Ne |
 |---|---|
-| `imza-*` | imza + çizgi + TATTOO STUDIO (ana logo) |
-| `imza-yalin-*` | yalnız imza ve çizgi (fotoğraf köşesi, filigran) |
-| `imza-kucuk-*` | küçük boy kesimi: kıl çizgiler kalınlaştırılmış (kartvizit, e-posta imzası) |
-| `monogram-imza-*` | mevcut EM monogramı + imza yan yana (tabela, web sitesi başlığı) |
-| `monogram-*`, `instagram-profil`, `favicon/` | mevcut EM monogramı (sitedeki `header_mark.svg`, değiştirilmedi) |
+| `logo-dikey-*` | ana düzen: işaret, altında ERDEM MELİH ve TATTOO STUDIO |
+| `logo-yatay-*` | işaret solda, isim sağda (site başlığı, tabela, kartvizit) |
+| `isim-*` | yalnız isim ve alt satır |
+| `monogram-*` | süslü işaret |
+| `monogram-yalin-*` | süssüz EM (120 px altı, filigran) |
+| `instagram-profil`, `instagram-profil-pirinc`, `favicon/` | profil resmi ve site sekmesi |
 
-Her biri açık, koyu, siyah-şeffaf, beyaz-şeffaf; `svg/` ve `png/` içinde.
+Renk sürümleri: açık, koyu, pirinç (siyah zeminde), siyah-şeffaf, beyaz-şeffaf; `svg/` ve `png/` içinde.
 
-**Yazılar:** İmza Mrs Saint Delafield (Alejandro Paul), alt satır Cormorant SC; ikisi de SIL Open Font License, logoda kullanımı serbest. İmza çizgisi logoya özel çizildi. Üretici: `python3 kaynak/build8.py CIKTI` (fonttools, uharfbuzz).
+**Yazılar:** isim Cinzel, alt satır Cormorant SC (sitenin Cormorant'ıyla aynı aile); ikisi de SIL Open Font License.
 
-**Kullanım:** çevrede en az bir "E" yüksekliği boşluk. İmza ≥ 400 px / 60 mm; daha küçükte küçük kesim; 150 px altında yalnız monogram. İmza esnetilmez, eğilmez, renk ya da gölge almaz.
+**Yeniden üretmek:** `kaynak/duzle.py` eski işareti 4 kat büyüklükte okuyup (`alpha.npy`: `eski-isaret.svg`'nin 2940×3608 alfa kanalı) potrace (potracer) ile izler ve konturları köşeler sabit kalacak şekilde düzler → `isaret.svg`. `python3 kaynak/build9.py CIKTI` bütün düzenleri üretir.
 
 ## Geçmiş
-Yönler 1–7 git geçmişinde; karşılaştırmalar `yonler/`. Beşinci yön berber logosu gibi okundu; yedinci (Outfit, iğne uçlu M) sade ama stüdyonun estetik algısına uymadı. Kullanıcı: "imza vari olsa; mevcut logo onların estetik algısına uyuyor". Sekizinci yön bu yüzden mevcut monogramı koruyup yanına imza koyar. Alternatif imza yazıları (Herr Von Muellerhoff, Pinyon Script): `yonler/yon8-imza-secenekleri.png`.
+Yönler 1–8 git geçmişinde, karşılaştırmalar `yonler/`. Kullanıcı: sıfırdan yönler stüdyonun estetik algısına uymadı; imza yalnız bir öneriydi; iş mevcut logodan yürümeli. Dokuzuncu yön bu yüzden mevcut işareti yeniden çizmez, temizler.
