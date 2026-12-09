@@ -133,3 +133,9 @@ K2 Fable 7 (hepsi kaynakta doğrulandı).
 
 ### Kapı engelleyici sayısı
 K4 Fable 1 (E1, doğrulandı, düzeldi).
+
+### Teslim ölçümleri
+- YouTube: `teslim/olumsuz-salyangoz-olumsuzluk.mp4`, 1920×1080 30 fps H.264 iki geçişli 5,8 Mb/sn, **388 MB (370 MiB)**, 8:34, BT.709, ses dili tur; **−14,3 LUFS, tepe −1,3 dBFS**.
+- Telefon: `teslim/olumsuzluk_telefon.mp4`, H.265 CRF 30 hvc1, **71 MB**, BT.709, ses kopya.
+- Usta: 529 MB (CRF 18), depoya girmez. `.parts/` silindi.
+- SRT: `olumsuzluk.tr.srt` (130 satır). Kapaklar: `kapak/kapak_B|C|F.jpg`.
