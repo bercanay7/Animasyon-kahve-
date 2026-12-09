@@ -21,3 +21,6 @@ Renk sürümleri: açık, koyu, pirinç (siyah zeminde), siyah-şeffaf, beyaz-ş
 
 ## Geçmiş
 Yönler 1–8 git geçmişinde, karşılaştırmalar `yonler/`. Kullanıcı: sıfırdan yönler stüdyonun estetik algısına uymadı; imza yalnız bir öneriydi; iş mevcut logodan yürümeli. Dokuzuncu yön bu yüzden mevcut işareti yeniden çizmez, temizler.
+
+## Yeni işaret (ikinci seçenek, 9 Aralık)
+Mevcut tarzda sıfırdan çizilen yeni EM işareti `yeni/` klasöründe, kendi rehberi ve bütün dosyalarıyla (`yeni/README.md`). Bu klasördeki temizlenmiş mevcut logo yerinde duruyor; ikisinden biri seçilecek.
