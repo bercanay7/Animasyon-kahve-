@@ -55,3 +55,36 @@ Sessiz film (`mary-stuart`): 1922 Prag sahnesiyle aynı çağ, ara yazı kartlar
 
 ### Kapı engelleyici sayısı
 K1: 0 (brif düzeltmeleri 3, hepsi kaynakta çözüldü).
+
+### Merkezin K1 kararı (9 Aralık): GEÇTİ
+- [Tavsiye] Başlık kalır; yedek yayın tarihinde komşuya göre. İkisi `yayin.md`'de.
+- [Tavsiye] Yalom: ad yok, fikir kuryenin okuması; okuyucu Williams.
+- [Durdurucu] İntihar: açıklamaya destek notu ("Bu videoda bir intihar anlatılıyor. Kendini tehlikede hissediyorsan 112'yi ara."); yöntem, silah, kan, güzelleme yok; bölüm damgasında "intihar" yok. → `yayin.md`'ye yazıldı.
+- Ses: kullanıcının klon denemesi bekleniyor; kredi iki sesle.
+
+## K2 Senaryo (9 Aralık)
+- **Senaryo rev2:** `senaryo.json` (üreteç `tools/senaryo_uret.py`), 70 segment, 851 kelime, tts 6.513 karakter. Tahmini ~8:40 + 20 sn bitiş. Kanca A · Prag B · Üç yüz yıl C · Saç tarama D (bedel) · Adı olmayan E · Dönüş F · Formül G (tepki) · Okuyucu H · Kapanış J (Čapek'in önsözü kapanışın içinde).
+- **Kaynak:** her cümle `capek:SATIR` ya da Williams sayfasıyla (`kaynak/DOGRULAMA.md`, K2 ekleri dahil).
+- **Fable senaryo okuması** (`fable/senaryo_okumasi.md`; soru haritası + tutan hikâye soruları): 7 engelleyici, hepsi kaynakta doğrulandı ve kabul edildi:
+  1. E1 Čapek oyunu Shaw'a "cevap olarak" yazmadı; önsöz "benzerlik tamamen tesadüf" diyor (capek:6). DOGRULAMA'daki hata da düzeldi. Yerine: "trajedi demedi, komedi dedi; altmış yıllık bir hayat yeterli ve epeyce iyi."
+  2. E2 D01 replikleri ters kişideydi ("Bu gece"yi Elina söylüyor, capek:866–867).
+  3. E3 Kapanış sırası ölümü güzelleme okunabiliyordu ("sen kaçmayı bırakırsın" + "gençlik güzel yakabilir"): salyangozun sonu üçüncü kişide, avukatın sözü G15'e taşındı ("güzel"siz), son söz Čapek'in "altmış yıl yeterli"si.
+  4. E4 Williams'ın *felix opportunitate mortis*'i EM'in aksine bizim için (başkan W s. 100'de okudu). Anlatımdan çıktı (intihar anlatılan filmde "ölme şansı" yanlış okunur); açıklamada künyeyle.
+  5. E5 II. Rudolf: "oyunda" işareti cümlelerin içinde; emri Elina'nın aktarımı.
+  6. E6 D07 "karşımda bir kötü yok" (aklama) → "öfkeleniyorum… 337 yıl, ve hiçbir şey… donmuş biri var."
+  7. E7 F04 "her duygusunu" → "neredeyse her şeyi" (Pepi için ağlar, capek:1223).
+- **Öneriler (20):** kabul 17. Janek'in Elina'ya tutulması ekildi; anlatıcı hep "Elina"; "sen" ve salyangoz gövdede (C03, E02 "Dokunun", F05); "Ben artık istemiyorum" + "bu sefer kendisi seçiyor" (M0'ın cevabı); "onun gibi olmak isteyen tek kişi…" paylaşım cümlesi; "kategorik arzu" terimi anlatımdan çıktı, fikir "Yarın seni yataktan ne kaldırıyor?" sorusuyla; "öbür dünyayı değil"; bayılmanın nedeni; "ilk kez" çıktı; tts'de "Hahaha" yok; "oğlanını" → "sevdiğin çocuğu".
+  - Kısmen: Ö2 kuyruk ~110 sn'ye indi (H 7 cümle + J), 60 sn'ye inmedi: okuyucu sahnesi başlığın cevabını (H06) taşıyor.
+  - Ertelendi (K3): Ö13 G'deki dört figür (torun, soylu, avukat, kâtip) ilk yarıda görüntüyle ekilir; Ö18 kapak C'de alev uzatan elin ucunda değil, Kristina tarafında.
+  - Reddedildi: Ö19 A03+A04 birleşmesi (kapak A'nın 337'si ilk 6 sn'de kalsın).
+- **J05 sorusu:** kullanıcının "acının ve sonun olmadığı yerde" sorusunun "acı" yarısı çıktı (film acısız bir dünya kurmadı). Merkeze bilgi.
+- **tempo_kontrol:** art arda soyut yok, ilk iki dakikada soyut yok, köprü yok. İkinci yarıda yeni ad yalnız Williams ve Berkeley (okuyucu, bilerek). Kurye "ben": A05, D07 (iki); "bence": B07, E08, F04 (işaretli yorum).
+- **tts_alt_denetim:** 16 fark, hepsi bilerek (Çapek, Vilyıms, Börkli, Emilya Marti, Yanek, Elyan Makgregor, Öjenya; G16 tts kahkahasız).
+- **Hassasiyet:** intihar yöntemsiz, görüntüde silah/kan yok; destek notu `yayin.md`'de; "ölme şansı" çıktı; Rudolf işaretli; dinî dekor, kokain ünlemi, tüketim köprüsü yok; "ruhun ölümlülüğü" ahiret itirazı okunmasın diye "öbür dünyayı değil".
+- **Kapak vaadi:** B ilk 5 sn (A01–A02, "hiç durmaz"); A ~6 sn (337) + D05–D07 ("hiçbir şey" sözü artık senaryoda); C G06–G09 + A05'te ipucu ("elindekini kime uzattığına").
+- **Tahminler:** `tahminler.md` ÖL1–ÖL3.
+- **Kredi hesabı:** tts 6.513 karakter × 2 çekim = **13.026**; Dune sapmasıyla en çok ~13.500. Klon seste karakter sayısı aynı (birim fiyat planına göre; kullanıcı Studio'da bakar). Kalan kredi: `account_get_usage` bağlayıcı izin hatası (Dune'daki gibi); kullanıcıya sorulacak. Onay çağrıdan hemen önce bu sohbette.
+- **Durum:** seslendirmeden önce duruldu (merkezin talimatı). Ses kararı kullanıcının klon kaydından sonra.
+
+### Kapı engelleyici sayısı
+K2 Fable 7 (hepsi kaynakta doğrulandı).

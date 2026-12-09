@@ -30,7 +30,7 @@ Türkçe çeviriler telifli olabilir; anlatımdaki her Čapek cümlesi Çekçe �
 - **Ters köşe (kullanıcının "rahatsız eden"i):** Prus: "Öyleyse neden geldiniz formül için? Neden bir kez daha yaşamak istiyorsunuz?" Elina: "Çünkü ölümden korkunç korkuyorum." Prus: "Ölümsüzler bundan da kurtulamıyor mu?" Elina: "Kurtulamıyor." (capek:1437–1440). → Hiçbir şey hissetmeyen kadın tek bir şeyi hâlâ hissediyor: ölüm korkusu. Kullanıcının Yalom okumasıyla (ölümden kaçış, ertelemek için yapaylığa sığınmak) birebir.
 - **Kimse istemedi:** Gregor "Ben de istemem"; Hauk "Acıtır mı?… İstemem"; Kolenatý "Hiç işim olmaz"; Vítek geri çekilir; Prus "Evet" (korkuyor) (capek:1445–1457). Erkekler yanarken pişman: Hauk "Bir parçacık olsun bırakın!"; Kolenatý "Sonsuza dek yaşayabilirdik. Çok teşekkürler!"; Gregor "Hem hüzünlü hem nasıl hafif"; Kolenatý: "Yalnız gençlik ölüm korkumuzu böyle güzel yakabilir" (capek:1471–1481). Parşömen yavaş yanar ("yanmak istemiyor", capek:1471).
 - **Yan çizgi (kullanılmayabilir):** Hauk tarifi on yıllık dozlara bölüp satmayı önerir, Kolenatý "yıl toptancılığı" diye alay eder (capek:1353–1355). Kullanıcı tüketim köprüsünü istemedi; kullanılmaz ya da en çok görüntüde bir an.
-- **Yazarın önsözü:** Čapek oyunu Shaw'un *Methuselah'a Dönüş*'üne (uzun ömür = gelecekteki cennet) karşı yazdığını, karamsar sanılmasını reddettiğini, "insanlara avutucu ve iyimser bir şey söylemek" istediğini yazar (capek:6). → paylaşılacak "X değildi, Y idi" adayı: "Bu oyun karamsar değil; Čapek avutmak için yazdığını söylüyor."
+- **Yazarın önsözü (capek:6; K2'de düzeltildi, Fable E1):** konu Čapek'i "üç dört yıl önce, RUR'dan da önce" meşgul etmeye başlamış; aynı kış Shaw'un *Methuselah'a Dönüş*'ü çıkmış, Čapek onu "yalnız özetinden" biliyor ve "bu konu benzerliği tamamen tesadüf" diyor. Shaw'un tezinin iyimser, kendisininkinin karamsar sayılacağını öngörüp reddediyor: "Bu komedide tersine insanlara avutucu ve iyimser bir şey söylemek istedim"; "altmış yıllık (ortalama) bir hayatı yeterli ve epeyce iyi saymak" karamsarlık değil. Oyuna "komedi" diyor. **Shaw'a "cevap olarak yazdı" denmez.**
 
 ## Williams 1973 (telifli; fikir + künyeli kısa alıntı)
 - **Bağlam (sahne olabilir):** Berkeley, 1972; "ruhun ölümsüzlüğü ya da benzeri manevi bir konu" üzerine ders dizisi. Williams: "Benim benzeri manevi konum, denebilir ki, ruhun ölümlülüğü" ve konusu ölümsüz olup olmadığımız değil, "olmadığımızın ne iyi bir şey olduğu" (W s. 82).
@@ -38,8 +38,8 @@ Türkçe çeviriler telifli olabilir; anlatımdaki her Čapek cümlesi Çekçe �
 - **EM'in hali:** "sonu gelmeyen hayatı bir can sıkıntısı, kayıtsızlık ve soğukluk haline varmış" (W s. 82). Sorunu yaşı değil, o yaşta "çok uzun süre" kalması: 42 yaşındaki bir insan için olabilecek ve anlam taşıyabilecek her şey onun başına çoktan gelmişti (W s. 90). **Tedium = usanç, can sıkıntısı.**
 - **Kategorik arzu** (W s. 86): yaşıyor olmana bağlı olmayan, tersine seni yaşamaya iten istek. Koşullu arzular ("yaşıyorsam şunu isterim") yaşama sebebi veremez; kategorik arzular verir: "bazı arzuların tamamen kategorik olması ve varoluşunun kendisinin onlar için gerekli bir şey olarak istenmesi." Bir cümlelik Türkçe: *seni yarına taşıyan istek; yarın olacağın için istediğin değil, istediğin için yarını istemen.*
 - **İki şart** (W s. 91): sonsuza dek yaşayan açıkça **ben** olmalıyım; ve o hal, bugün yaşamak isteme sebeplerimle bağlı kalmalı. EM gibi aynı karakterle sonsuza dek yaşarsan kategorik arzular tükenir ("kendimden fazlasıyla bıkmış olurdum"); karakterin değişirse yaşayan artık sen değilsin (W s. 100).
-- **Sonuç** (W s. 100): ölüm hep ya çok erken ya çok geç; EM çok geç olabileceğini hatırlatıyor. Şanslıysan ikilem bir şey yaparak değil, "yaşamaya devam etmenin dehşeti görünmeden kısa süre önce ölerek" çözülür. Kapanış: *felix opportunitate mortis*, Williams'ın bilerek "yanlış çevirisiyle": "ölme fırsatını bulduğu için şanslı."
-  - Kısa alıntı adayı (künyeyle): "lucky in having the chance to die" → "ölme şansı olduğu için şanslı".
+- **Sonuç** (W s. 100; K2'de basılı sayfada okundu: 'it is possible to be, in contrast to EM, felix opportunitate mortis'): ölüm hep ya çok erken ya çok geç; EM çok geç olabileceğini hatırlatıyor. Şanslıysan ikilem bir şey yaparak değil, "yaşamaya devam etmenin dehşeti görünmeden kısa süre önce ölerek" çözülür. Kapanış: *felix opportunitate mortis*, Williams'ın bilerek "yanlış çevirisiyle": "ölme fırsatını bulduğu için şanslı."
+  - Şans EM'e **karşıt olarak** bizim için (Fable E4). İntihar anlatılan bir filmde 'ölme şansı' yanlış okunur: anlatımda yok, açıklamada künyeyle.
 - **Williams'ın oyunu operadan okuduğu:** 342 ve "ölür" (W s. 82). Anlatımda Williams'a Elina'nın sayısı söyletilmez.
 
 ## Açık (K2'den önce)
@@ -47,3 +47,12 @@ Türkçe çeviriler telifli olabilir; anlatımdaki her Čapek cümlesi Çekçe �
 - Yalom: kullanıcının okumasında. Anlatıma girecekse kitap ve sayfa (ör. *Staring at the Sun*, 2008; telifli, fikir + kısa alıntı); girmezse "bir psikoterapistin deyişiyle" bile denmez, fikir kuryenin okuması olarak verilir.
 - Salyangoz düşünce deneyi: internette dolaşan anonim sürüm; özgün metin alınmaz, yıl ve kaynak söylenmez ("internette dolaşan bir düşünce deneyi"). İzleyicinin sonu (evren biter, adam dokunur) @rkserif'in yorumundan; anlatımda "bir izleyicimizin anlattığı son" diye anılabilir.
 - Gılgamış (kanalda): bitiş ekranı ve tek cümle köprü.
+
+## K2 ekleri (9 Aralık)
+- **Prömiyer:** Kasım 1922, Prag. Burrell 1925 girişi "National Theater" diyor; Fable Vinohrady Tiyatrosu diyor. Anlatım yalnız "Prag'da"; tiyatro adı açıklamaya yazılacaksa sınanır.
+- **Şehir:** oyun metni şehrin adını anmaz (Fable Ö7). Anlatımda yalnız Rudolf'un sarayı (tarihsel olgu) ve prömiyer için "Prag".
+- **Janek Elina'ya tutulur:** capek:688 ("co se ten Janek tak omámil"), 931, 939 ("Janek vás miloval!").
+- **Bayılmanın nedeni:** avukatların sorgusu (capek:1281–1291: "Vy jste ji otrávil? – Jen trochu", "Otrava").
+- **Elina'nın tek duygusu ölüm korkusu değil:** Pepi için ağlar (capek:1223), "o korkunç yalnızlık" (capek:1436) → anlatımda "neredeyse her şey" (Fable E7).
+- **"Ben artık istemiyorum"** (capek:1444 "Já to už nechci"): formülü bırakış cümlesi.
+- **Kristina "Teşekkür ederim"** (capek:1459) der, sonra sessizce yakar (capek:1465).

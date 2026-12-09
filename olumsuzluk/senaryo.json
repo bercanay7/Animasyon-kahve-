@@ -1,6 +1,6 @@
 {
  "voice": "Emrullah ya da kullanıcının klonu (karar kullanıcının kaydından sonra; voice_id creative_list_voices ile)",
- "revizyon": "rev1 (9 Aralık 2026): K2 taslağı, Fable öncesi",
+ "revizyon": "rev2 (9 Aralık 2026): Fable senaryo okuması işlendi (fable/senaryo_okumasi.md; 7 engelleyici, hepsi kabul); rev1 K2 taslağı",
  "not": "İskelet Kişōtenketsu + düşünce deneyi. Čapek alıntıları Çekçe özgünden kendi Türkçemiz (capek:SATIR). Williams fikir + künyeli kısa alıntı. Janek'in ölümünde yöntem yok. 'Öldü' denmez: oyun Elina'nın ölümünü göstermez.",
  "segments": [
   {
@@ -14,16 +14,16 @@
   {
    "id": "A02",
    "bolum": "Kanca",
-   "tts": "[calmly] Dokunursa ölürsün. Dokunmazsa hiç ölmezsin.",
-   "alt": "Dokunursa ölürsün. Dokunmazsa hiç ölmezsin.",
-   "kaynak": "Deneyin kuralı + istisna (tutan hikâye: çelişki ilk iki cümlede)."
+   "tts": "[calmly] Dokunursa ölürsün. Dokunmazsa hiç ölmezsin. Ve o hiç durmaz.",
+   "alt": "Dokunursa ölürsün. Dokunmazsa hiç ölmezsin. Ve o hiç durmaz.",
+   "kaynak": "Deneyin kuralı + istisna; 'hiç durmaz' kapak B'nin 'dokunacak'ını söze döker (Fable Ö19)."
   },
   {
    "id": "A03",
    "bolum": "Kanca",
-   "tts": "[calmly] Bu oyunu üç yüz otuz yedi yıl oynamış bir kadın var.",
-   "alt": "Bu oyunu 337 yıl oynamış bir kadın var.",
-   "kaynak": "capek:1182, 1255 (337). Kapak A'nın vaadi (~7 sn).",
+   "tts": "[calmly] Bu oyunu üç yüz otuz yedi yaşına kadar oynamış bir kadın var.",
+   "alt": "Bu oyunu 337 yaşına kadar oynamış bir kadın var.",
+   "kaynak": "capek:1182, 1255 (337 = yaşı; Fable Ö6). Kapak A'nın vaadi (~6 sn).",
    "isaret": "T merak M0"
   },
   {
@@ -31,45 +31,45 @@
    "bolum": "Kanca",
    "tts": "[calmly] Karel Çapek'in bin dokuz yüz yirmi ikide Prag'da sahnelenen oyunu: Makropulos Olayı.",
    "alt": "Karel Čapek'in 1922'de Prag'da sahnelenen oyunu: Makropulos Olayı.",
-   "kaynak": "Kimlik tek cümle, 'ben'siz. Prömiyer 1922 Prag (capek:6 önsöz; Burrell 1925 girişi: Prag Ulusal Tiyatrosu, Kasım 1922).",
+   "kaynak": "Kimlik tek cümle, 'ben'siz. Prömiyer Kasım 1922, Prag (tiyatro adı anlatımda yok; Burrell 1925 'Ulusal Tiyatro' diyor, Fable Vinohrady diyor: açıklamaya yazılacaksa sınanır).",
    "isaret": "A yeni ad: Čapek"
   },
   {
    "id": "A05",
    "bolum": "Kanca",
-   "tts": "[calmly] Ben bu hikâyede salyangoza değil, o kadına bakıyorum; ve sonunda ne yaptığına.",
-   "alt": "Ben bu hikâyede salyangoza değil, o kadına bakıyorum; ve sonunda ne yaptığına.",
-   "kaynak": "Kurye 'ben' 1. M0 sorulur, cevabı G'de.",
+   "tts": "[calmly] Ben bu hikâyede salyangoza değil, o kadına bakıyorum; ve sonunda elindekini kime uzattığına.",
+   "alt": "Ben bu hikâyede salyangoza değil, o kadına bakıyorum; ve sonunda elindekini kime uzattığına.",
+   "kaynak": "Kurye 'ben' 1. M0 sorulur (kapak C'ye ipucu: Fable Ö18/§6); cevabı G'de.",
    "isaret": "T merak M0"
   },
   {
    "id": "B01",
    "bolum": "Prag",
-   "tts": "[calmly] Prag sarayı, bin altı yüzlerin başı. Oyunda İmparator İkinci Rudolf yaşlanıyor ve gençliğini geri istiyor.",
-   "alt": "Prag sarayı, 1600'lerin başı. Oyunda İmparator İkinci Rudolf yaşlanıyor ve gençliğini geri istiyor.",
-   "kaynak": "capek:1245 ('když začal stárnout… hledal elixír života'). Gerçek kişi; 'oyunda' işaretli (kurmaca).",
+   "tts": "[calmly] Prag sarayı, bin altı yüzlerin başı. Çapek'in oyununda İmparator İkinci Rudolf yaşlanıyor ve gençliğini geri istiyor.",
+   "alt": "Prag sarayı, 1600'lerin başı. Čapek'in oyununda İmparator İkinci Rudolf yaşlanıyor ve gençliğini geri istiyor.",
+   "kaynak": "capek:1245. Gerçek kişi; işaret cümlenin içinde (Fable E5).",
    "isaret": "A yeni ad: Rudolf"
   },
   {
    "id": "B02",
    "bolum": "Prag",
-   "tts": "[calmly] Saray hekimi Hiyeronimus Makropulos ona bir tarif yazıyor: insanı üç yüz yıl genç tutacak bir tarif.",
-   "alt": "Saray hekimi Hieronymus Makropulos ona bir tarif yazıyor: insanı üç yüz yıl genç tutacak bir tarif.",
-   "kaynak": "capek:1186 (hekim), 1245 ('aby zůstal tři sta let mlád')."
+   "tts": "[calmly] Saray hekimi Makropulos ona bir tarif yazıyor: insanı üç yüz yıl genç tutacak bir tarif.",
+   "alt": "Saray hekimi Makropulos ona bir tarif yazıyor: insanı üç yüz yıl genç tutacak bir tarif.",
+   "kaynak": "capek:1186, 1245 ('aby zůstal tři sta let mlád'). 'Hieronymus' çıktı (Fable Ö4)."
   },
   {
    "id": "B03",
    "bolum": "Prag",
-   "tts": "[calmly] Ama imparator zehirlenmekten korkuyor ve emrediyor: Önce kızında dene.",
-   "alt": "Ama imparator zehirlenmekten korkuyor ve emrediyor: Önce kızında dene.",
-   "kaynak": "capek:1245 ('se bál, že by ho to kouzlo otrávilo, a poručil: Zkus to nejdříve na své dceři')."
+   "tts": "[calmly] Ama oyundaki imparator zehirlenmekten korkuyor. Kızı yıllar sonra onun emrini şöyle anlatacak: Önce kızında dene.",
+   "alt": "Ama oyundaki imparator zehirlenmekten korkuyor. Kızı yıllar sonra onun emrini şöyle anlatacak: Önce kızında dene.",
+   "kaynak": "capek:1245 ('se bál… a poručil: Zkus to nejdříve na své dceři'). Söz Elina'nın aktarımı (Fable E5)."
   },
   {
    "id": "B04",
    "bolum": "Prag",
    "tts": "[calmly] Kızı on altı yaşında. Adı Elina.",
    "alt": "Kızı on altı yaşında. Adı Elina.",
-   "kaynak": "capek:1245 ('mně bylo šestnáct let'), 1162.",
+   "kaynak": "capek:1245, 1162.",
    "isaret": "A yeni ad: Elina"
   },
   {
@@ -77,136 +77,137 @@
    "bolum": "Prag",
    "tts": "[calmly] Babası tarifi onun üzerinde deniyor. Elina bir hafta ateşler içinde yatıyor, sonra iyileşiyor.",
    "alt": "Babası tarifi onun üzerinde deniyor. Elina bir hafta ateşler içinde yatıyor, sonra iyileşiyor.",
-   "kaynak": "capek:1245 ('otec na mně zkusil'), 1247 ('týden… v horečce, ale uzdravila jsem se'). 'İçti' denmez (DOGRULAMA O2)."
+   "kaynak": "capek:1245, 1247. 'İçti' denmez (DOGRULAMA O2)."
   },
   {
    "id": "B06",
    "bolum": "Prag",
-   "tts": "[calmly] İmparator sonuca inanmıyor ve hekimi dolandırıcı diye kuleye attırıyor. Elina babasının yazılarını alıp kaçıyor.",
-   "alt": "İmparator sonuca inanmıyor ve hekimi dolandırıcı diye kuleye attırıyor. Elina babasının yazılarını alıp kaçıyor.",
-   "kaynak": "capek:1249."
+   "tts": "[calmly] Çapek'in imparatoru sonuca inanmıyor ve hekimi dolandırıcı diye kuleye attırıyor. Elina babasının yazılarını alıp kaçıyor.",
+   "alt": "Čapek'in imparatoru sonuca inanmıyor ve hekimi dolandırıcı diye kuleye attırıyor. Elina babasının yazılarını alıp kaçıyor.",
+   "kaynak": "capek:1249 (Fable E5)."
   },
   {
    "id": "B07",
    "bolum": "Prag",
-   "tts": "[calmly] Bence yolculuk burada kırılıyor: ölümsüzlüğü Elina seçmedi, başkası onun yerine seçti.",
-   "alt": "Bence yolculuk burada kırılıyor: ölümsüzlüğü Elina seçmedi, başkası onun yerine seçti.",
-   "kaynak": "Kullanıcının okuması ('başkasının iradesiyle'). Kuryenin yorumu, işaretli; olaydan sonra tek cümle.",
+   "tts": "[calmly] Bence her şey burada kırılıyor: ölümsüzlüğü Elina seçmedi; onun yerine bir imparator seçti.",
+   "alt": "Bence her şey burada kırılıyor: ölümsüzlüğü Elina seçmedi; onun yerine bir imparator seçti.",
+   "kaynak": "Kullanıcının okuması. 'Yolculuk' kanalın iç dili, çıktı (Fable Ö19). İşaretli tek çıkarım.",
    "isaret": "kırılma; M yorum (işaretli)"
   },
   {
    "id": "C01",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] Sonra yaşamaya devam ediyor, ama hep aynı adla değil. Kendi sözüyle: Aranızda insan üç yüz yıl yaşayamaz.",
-   "alt": "Sonra yaşamaya devam ediyor, ama hep aynı adla değil. Kendi sözüyle: Aranızda insan üç yüz yıl yaşayamaz.",
-   "kaynak": "capek:1203 ('Mezi vámi nemůže člověk zůstat naživu tři sta let')."
+   "tts": "[calmly] Sonra yaşamaya devam ediyor; ama hep başka bir adla.",
+   "alt": "Sonra yaşamaya devam ediyor; ama hep başka bir adla.",
+   "kaynak": "capek:1189–1203."
   },
   {
    "id": "C02",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] Elina Makropulos, Elyan Makgregor, Öjenya Montez… Ad değişiyor, baş harfler hep aynı kalıyor: E, M.",
-   "alt": "Elina Makropulos, Ellian MacGregor, Eugenia Montez… Ad değişiyor, baş harfler hep aynı kalıyor: E. M.",
-   "kaynak": "capek:1189–1203 (adlar), 1083 (E. M. mühürü). Ekranda ad kartları.",
+   "tts": "[calmly] Elina Makropulos, Elyan Makgregor, Öjenya Montez… Ad değişiyor, baş harfler hep aynı kalıyor: E, M. Aranızda üç yüz yıl aynı adla yaşanmaz, diyor.",
+   "alt": "Elina Makropulos, Ellian MacGregor, Eugenia Montez… Ad değişiyor, baş harfler hep aynı kalıyor: E. M. Aranızda üç yüz yıl aynı adla yaşanmaz, diyor.",
+   "kaynak": "capek:1083 (E. M. mühürü), 1189–1203; son cümle capek:1203'ün dolaylı aktarımı, tırnaksız (Fable Ö11). Ekranda ad kartları.",
    "isaret": "A yeni ad (bilerek, görsel liste)"
   },
   {
    "id": "C03",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] bin dokuz yüz yirmi ikide adı Emilya Marti: ünlü bir şarkıcı. Prag'da sahneden en az elli kez selama çıkıyor.",
-   "alt": "1922'de adı Emilia Marty: ünlü bir şarkıcı. Prag'da sahneden en az elli kez selama çıkıyor.",
-   "kaynak": "capek:432 (temizlikçi: 'nejmíň padesátkrát děkovat'), 1259 (Emilia Marty, 12 yıldır).",
-   "isaret": "A yeni ad: Emilia"
+   "tts": "[calmly] Sen kaçıncı adında kendin olmayı bırakırdın?",
+   "alt": "Sen kaçıncı adında kendin olmayı bırakırdın?",
+   "kaynak": "Başlığın sorusu gövdede (Fable Ö3).",
+   "isaret": "T 'sen'"
   },
   {
    "id": "C04",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] Kulisin arkasında genç bir şarkıcı, Kristina, sevgilisine fısıldıyor: Onun gibi bir kadın olmak istiyorum.",
-   "alt": "Kulisin arkasında genç bir şarkıcı, Kristina, sevgilisine fısıldıyor: Onun gibi bir kadın olmak istiyorum.",
-   "kaynak": "capek:440, 448 ('ta Marty je ohromná'), 462 ('chtěla být taková dáma, jako je ona'). Doruğu taşıyacak kişi ilk yarıda ekilir.",
-   "isaret": "A yeni ad: Kristina"
+   "tts": "[calmly] bin dokuz yüz yirmi ikide afişlerdeki adı Emilya Marti: ünlü bir şarkıcı. Sahneden en az elli kez selama çıkıyor.",
+   "alt": "1922'de afişlerdeki adı Emilia Marty: ünlü bir şarkıcı. Sahneden en az elli kez selama çıkıyor.",
+   "kaynak": "capek:432 ('nejmíň padesátkrát děkovat'), 1259. Sahne adı bir kez; anlatıcı hep 'Elina' (Fable Ö4). Şehir adı oyunda yok (Fable Ö7).",
+   "isaret": "A sahne adı"
   },
   {
    "id": "C05",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] Sevgilisinin adı Yanek. On sekiz yaşında.",
-   "alt": "Sevgilisinin adı Janek. On sekiz yaşında.",
-   "kaynak": "capek:482 (bir yıldır), 933 ('Osmnáct let').",
-   "isaret": "A yeni ad: Janek"
+   "tts": "[calmly] Boş sahnede genç bir şarkıcı, Kristina, sevgilisine fısıldıyor: Onun gibi bir kadın olmak istiyorum.",
+   "alt": "Boş sahnede genç bir şarkıcı, Kristina, sevgilisine fısıldıyor: Onun gibi bir kadın olmak istiyorum.",
+   "kaynak": "capek:431, 440, 448, 462 ('taková dáma, jako je ona'). Doruğu taşıyacak kişi ilk yarıda ekilir.",
+   "isaret": "A yeni ad: Kristina"
   },
   {
    "id": "C06",
    "bolum": "Üç yüz yıl",
-   "tts": "[calmly] Ama Emilya Prag'a şarkı için gelmedi. Bir zarf için geldi.",
-   "alt": "Ama Emilia Prag'a şarkı için gelmedi. Bir zarf için geldi.",
-   "kaynak": "capek:1231 ('Já chtěla dostat tu věc'). Yüz yıllık miras davası anlatılmaz (sadelik).",
-   "isaret": "T merak M1"
+   "tts": "[calmly] Sevgilisinin adı Yanek. On sekiz yaşında. Ve o gün Yanek de Elina'ya tutuluyor.",
+   "alt": "Sevgilisinin adı Janek. On sekiz yaşında. Ve o gün Janek de Elina'ya tutuluyor.",
+   "kaynak": "capek:482, 688 ('co se ten Janek tak omámil'), 931, 933 (Fable Ö1).",
+   "isaret": "A yeni ad: Janek"
   },
   {
    "id": "C07",
    "bolum": "Üç yüz yıl",
+   "tts": "[calmly] Ama Elina bu şehre şarkı için gelmedi. Bir zarf için geldi.",
+   "alt": "Ama Elina bu şehre şarkı için gelmedi. Bir zarf için geldi.",
+   "kaynak": "capek:1231 ('Já chtěla dostat tu věc').",
+   "isaret": "T merak M1"
+  },
+  {
+   "id": "C08",
+   "bolum": "Üç yüz yıl",
    "tts": "[calmly] Zarf, Yanek'in babası Prus'un kasasında duruyor.",
    "alt": "Zarf, Janek'in babası Prus'un kasasında duruyor.",
-   "kaynak": "capek:858 ('Je v pokladně'), 848 (obálka).",
+   "kaynak": "capek:847 (obálka), 858 ('Je v pokladně').",
    "isaret": "A yeni ad: Prus"
   },
   {
    "id": "D01",
    "bolum": "Saç tarama",
-   "tts": "[calmly] Emilya önce Yanek'ten zarfı babasından çalmasını istiyor. Gölgeden babası çıkıyor: Zarfı ben getiririm. Ne zaman? Bu gece.",
-   "alt": "Emilia önce Janek'ten zarfı babasından çalmasını istiyor. Gölgeden babası çıkıyor: Zarfı ben getiririm. Ne zaman? Bu gece.",
-   "kaynak": "capek:847–868."
+   "tts": "[calmly] Elina önce Yanek'ten zarfı babasının kasasından çalmasını istiyor. Gölgeden babası çıkıyor. Elina ona dönüyor: Zarfı siz getirin. Prus: Ne zaman? Elina: Bu gece.",
+   "alt": "Elina önce Janek'ten zarfı babasının kasasından çalmasını istiyor. Gölgeden babası çıkıyor. Elina ona dönüyor: Zarfı siz getirin. Prus: Ne zaman? Elina: Bu gece.",
+   "kaynak": "capek:847–868 (Fable E2: replikler doğru kişide)."
   },
   {
    "id": "D02",
    "bolum": "Saç tarama",
-   "tts": "[calmly] Sabah Prus zarfı vermiş. Ona şöyle diyor: Buz gibiydiniz; sanki ölü birini tutuyordum.",
-   "alt": "Sabah Prus zarfı vermiş. Ona şöyle diyor: Buz gibiydiniz; sanki ölü birini tutuyordum.",
+   "tts": "[calmly] Sabah Prus zarfı vermiş. Ona şöyle diyor: Buz gibiydiniz; sanki ölü bir kadını tutuyordum.",
+   "alt": "Sabah Prus zarfı vermiş. Ona şöyle diyor: Buz gibiydiniz; sanki ölü bir kadını tutuyordum.",
    "kaynak": "capek:876 ('Studená jako led. Jako bych držel mrtvou')."
   },
   {
    "id": "D03",
    "bolum": "Saç tarama",
-   "tts": "[calmly] O sırada kapıya bir haber geliyor.",
-   "alt": "O sırada kapıya bir haber geliyor.",
-   "kaynak": "capek:887–906 (uşak, mektup)."
-  },
-  {
-   "id": "D04",
-   "bolum": "Saç tarama",
-   "tts": "[calmly] Yanek, babasının o kadının kapısına gittiğini görmüş. İki saat kapıda beklemiş, sonra eve dönmüş ve kendini öldürmüş.",
-   "alt": "Janek, babasının o kadının kapısına gittiğini görmüş. İki saat kapıda beklemiş, sonra eve dönmüş ve kendini öldürmüş.",
-   "kaynak": "capek:910, 935 ('dvě hodiny čekal u vrat… pak jde domů'). Yöntem söylenmez (merkez, durdurucu: dram ölçüsü).",
+   "tts": "[calmly] Kapıya bir haber geliyor. Yanek, babasının Elina'nın oteline girdiğini görmüş. İki saat kapıda beklemiş, sonra eve dönmüş ve kendini öldürmüş.",
+   "alt": "Kapıya bir haber geliyor. Janek, babasının Elina'nın oteline girdiğini görmüş. İki saat kapıda beklemiş, sonra eve dönmüş ve kendini öldürmüş.",
+   "kaynak": "capek:870 (otel), 887–910, 935 ('dvě hodiny čekal u vrat'). Yöntem söylenmez (merkez, durdurucu). Eski D03 köprüsü katıldı (Fable Ö19).",
    "isaret": "BEDEL (olay)"
   },
   {
-   "id": "D05",
+   "id": "D04",
    "bolum": "Saç tarama",
    "tts": "[calmly] Prus oğlunun son mektubunu okuyor ve ağlıyor: On sekiz yaşındaydı.",
    "alt": "Prus oğlunun son mektubunu okuyor ve ağlıyor: On sekiz yaşındaydı.",
    "kaynak": "capek:926–937."
   },
   {
+   "id": "D05",
+   "bolum": "Saç tarama",
+   "tts": "[calmly] Elina o sırada aynanın karşısında saçını tarıyor.",
+   "alt": "Elina o sırada aynanın karşısında saçını tarıyor.",
+   "kaynak": "capek:936 ('vezme hřeben a češe se'), 902.",
+   "isaret": "BEDEL"
+  },
+  {
    "id": "D06",
    "bolum": "Saç tarama",
-   "tts": "[calmly] Emilya o sırada aynanın karşısında saçını tarıyor.",
-   "alt": "Emilia o sırada aynanın karşısında saçını tarıyor.",
-   "kaynak": "capek:936 ('vezme hřeben a češe se'), 902 (tuvalet masası).",
+   "tts": "[calmly] Zavallıcık, diyor. Prus bağırıyor: Sizin için öldü! Elina: Öyle çok kişi kendini öldürüyor ki.",
+   "alt": "Zavallıcık, diyor. Prus bağırıyor: Sizin için öldü! Elina: Öyle çok kişi kendini öldürüyor ki.",
+   "kaynak": "capek:936, 939–940.",
    "isaret": "BEDEL"
   },
   {
    "id": "D07",
    "bolum": "Saç tarama",
-   "tts": "[calmly] Zavallıcık, diyor. Prus bağırıyor: Sizin için öldü! Emilya: Öyle çok kişi kendini öldürüyor ki.",
-   "alt": "Zavallıcık, diyor. Prus bağırıyor: Sizin için öldü! Emilia: Öyle çok kişi kendini öldürüyor ki.",
-   "kaynak": "capek:936, 939–940 ('Bah, tolik se jich zabíjí!').",
-   "isaret": "BEDEL"
-  },
-  {
-   "id": "D08",
-   "bolum": "Saç tarama",
-   "tts": "[calmly] Ben bu sahnede ona öfkelenmek istiyorum. Ama karşımda bir kötü yok; donmuş biri var.",
-   "alt": "Ben bu sahnede ona öfkelenmek istiyorum. Ama karşımda bir kötü yok; donmuş biri var.",
-   "kaynak": "Kurye 'ben' 2 (bedel anı). Kullanıcının 'duygusal anestezi'si; romantize etmeden, aklamadan ('kötüyü anlamak aklamak değildir').",
+   "tts": "[calmly] Ben bu sahnede ona öfkeleniyorum. Sonra bakıyorum: üç yüz otuz yedi yıl, ve hiçbir şey. Karşımda öfkemi duyacak biri yok; donmuş biri var.",
+   "alt": "Ben bu sahnede ona öfkeleniyorum. Sonra bakıyorum: 337 yıl, ve hiçbir şey. Karşımda öfkemi duyacak biri yok; donmuş biri var.",
+   "kaynak": "Kurye 'ben' 2 (bedel anı). Aklama hükmü yok (Fable E6); kapak A'nın sözü ('hiçbir şey') bir kez.",
    "isaret": "BEDEL; M yorum (işaretli)"
   },
   {
@@ -214,29 +215,29 @@
    "bolum": "Adı olmayan",
    "tts": "[calmly] Zarfın içinden babasının tarifi çıkıyor: Yunanca yazılmış eski bir parşömen.",
    "alt": "Zarfın içinden babasının tarifi çıkıyor: Yunanca yazılmış eski bir parşömen.",
-   "kaynak": "capek:1227, 1231 ('řeckou věc'), 1444 ('Egó Hierónymos Makropúlos…'), 1472 ('Je to pergamen'). M1'in cevabı.",
+   "kaynak": "capek:1227, 1231 ('řeckou věc'), 1444, 1472 ('pergamen'). M1'in cevabı.",
    "isaret": "cevap M1"
   },
   {
    "id": "E02",
    "bolum": "Adı olmayan",
-   "tts": "[calmly] Çünkü etkisi bitiyor. Emilya yaşlanmaya başlamış: Dokunun, diyor, nasıl buz kesiyorum.",
-   "alt": "Çünkü etkisi bitiyor. Emilia yaşlanmaya başlamış: Dokunun, diyor, nasıl buz kesiyorum.",
-   "kaynak": "capek:1233 ('Protože stárnu… jak ledovatím')."
+   "tts": "[calmly] Ona şimdi lazım, çünkü etkisi bitiyor. Üç yüz yıl kaçtığı şey ona yetişmiş: Dokunun, diyor, nasıl buz kesiyorum.",
+   "alt": "Ona şimdi lazım, çünkü etkisi bitiyor. Üç yüz yıl kaçtığı şey ona yetişmiş: Dokunun, diyor, nasıl buz kesiyorum.",
+   "kaynak": "capek:1233 ('Protože stárnu… jak ledovatím'). 'Dokunun' kancanın fiili (Fable Ö3)."
   },
   {
    "id": "E03",
    "bolum": "Adı olmayan",
-   "tts": "[calmly] Herkesin önünde bayılıyor. Uyandığında, başında soğuk bezlerle, odaya bir gölge gibi giriyor.",
-   "alt": "Herkesin önünde bayılıyor. Uyandığında, başında soğuk bezlerle, odaya bir gölge gibi giriyor.",
-   "kaynak": "capek:1281 (bayılma; avukat onu sarhoş edip sorgulamıştır: capek:1283–1290), 1412 ('vejde jako stín, s hlavou ovázanou obklady')."
+   "tts": "[calmly] Avukatların sorgusunda bayılıyor. Uyandığında, başında soğuk bezlerle, odaya bir gölge gibi giriyor.",
+   "alt": "Avukatların sorgusunda bayılıyor. Uyandığında, başında soğuk bezlerle, odaya bir gölge gibi giriyor.",
+   "kaynak": "capek:1281–1291 (sorgu ve bayılma; Fable Ö8), 1412. Sahte itiraf dekoru anlatılmaz."
   },
   {
    "id": "E04",
    "bolum": "Adı olmayan",
-   "tts": "[calmly] Ve ilk kez kendi derdini anlatmaya çalışıyor: Can sıkıntısı… hayır, o da değil. Sizin dilinizde bunun adı yok.",
-   "alt": "Ve ilk kez kendi derdini anlatmaya çalışıyor: Can sıkıntısı… hayır, o da değil. Sizin dilinizde bunun adı yok.",
-   "kaynak": "capek:1418.",
+   "tts": "[calmly] Ve derdini anlatmaya çalışıyor: Can sıkıntısı… hayır, o da değil. Sizin dilinizde bunun adı yok.",
+   "alt": "Ve derdini anlatmaya çalışıyor: Can sıkıntısı… hayır, o da değil. Sizin dilinizde bunun adı yok.",
+   "kaynak": "capek:1418. 'İlk kez' çıktı (capek:831; Fable Ö9).",
    "isaret": "M alıntı"
   },
   {
@@ -252,22 +253,22 @@
    "bolum": "Adı olmayan",
    "tts": "[calmly] Şarkı söylemek, susmakla aynı. Her şey aynı.",
    "alt": "Şarkı söylemek, susmakla aynı. Her şey aynı.",
-   "kaynak": "capek:1428 ('Zpívat je to samé jako mlčet. Všecko je stejné.').",
+   "kaynak": "capek:1428.",
    "isaret": "M alıntı (somut: şarkı)"
   },
   {
    "id": "E07",
    "bolum": "Adı olmayan",
-   "tts": "[calmly] Odadakilere dönüyor: Sizin için her şeyin bir değeri var, çünkü yakında öleceksiniz.",
-   "alt": "Odadakilere dönüyor: Sizin için her şeyin bir değeri var, çünkü yakında öleceksiniz.",
-   "kaynak": "capek:1432 ('Pro vás má všecko nějakou cenu… že brzo umřete')."
+   "tts": "[calmly] Odadakilere dönüyor: Siz her ölümü ne çok büyütüyorsunuz. Sizin için her şeyin bir değeri var, çünkü yakında öleceksiniz.",
+   "alt": "Odadakilere dönüyor: Siz her ölümü ne çok büyütüyorsunuz. Sizin için her şeyin bir değeri var, çünkü yakında öleceksiniz.",
+   "kaynak": "capek:1422 ('A vy se tolik naděláte s každou pitomou smrtí'), 1432 (Fable Ö10)."
   },
   {
    "id": "E08",
    "bolum": "Adı olmayan",
-   "tts": "[calmly] Bence kaybettiği şey zaman değil, ağırlık: her şey yeniden yapılabiliyorsa hiçbir şeyin bedeli yok. Yanek'in ölümünün bile.",
-   "alt": "Bence kaybettiği şey zaman değil, ağırlık: her şey yeniden yapılabiliyorsa hiçbir şeyin bedeli yok. Janek'in ölümünün bile.",
-   "kaynak": "Kullanıcının bedel cümlesi, kuryenin okuması (metinde kelimesi kelimesine yok: DOGRULAMA). Olaya (Janek) bağlı.",
+   "tts": "[calmly] Bence kaybettiği şey zaman değil, ağırlık: Yanek'in ölümü bile ona bir şey tartmıyor.",
+   "alt": "Bence kaybettiği şey zaman değil, ağırlık: Janek'in ölümü bile ona bir şey tartmıyor.",
+   "kaynak": "Kullanıcının bedel okuması, kuryenin yorumu; olaya bağlı (Fable Ö10).",
    "isaret": "BEDEL adı; M yorum (işaretli)"
   },
   {
@@ -281,40 +282,39 @@
   {
    "id": "F02",
    "bolum": "Dönüş",
-   "tts": "[calmly] Emilya bir süre susuyor. Sonra: Çünkü ölümden korkunç korkuyorum.",
-   "alt": "Emilia bir süre susuyor. Sonra: Çünkü ölümden korkunç korkuyorum.",
-   "kaynak": "capek:1438 ('– – Protože se strašně bojím smrti').",
+   "tts": "[calmly] Elina bir süre susuyor. Sonra: Çünkü ölümden çok korkuyorum.",
+   "alt": "Elina bir süre susuyor. Sonra: Çünkü ölümden çok korkuyorum.",
+   "kaynak": "capek:1438 ('strašně'; Fable Ö12).",
    "isaret": "cevap M2; DÖNÜŞ"
   },
   {
    "id": "F03",
    "bolum": "Dönüş",
-   "tts": "[calmly] Prus: Ölümsüzler bundan da mı kurtulamıyor? Emilya: Kurtulamıyor.",
-   "alt": "Prus: Ölümsüzler bundan da mı kurtulamıyor? Emilia: Kurtulamıyor.",
+   "tts": "[calmly] Prus: Ölümsüzler bundan da mı kurtulamıyor? Elina: Kurtulamıyor.",
+   "alt": "Prus: Ölümsüzler bundan da mı kurtulamıyor? Elina: Kurtulamıyor.",
    "kaynak": "capek:1439–1440."
   },
   {
    "id": "F04",
    "bolum": "Dönüş",
-   "tts": "[calmly] Üç yüz yıl onun her duygusunu almış. Bir tek ölüm korkusunu bırakmış.",
-   "alt": "Üç yüz yıl onun her duygusunu almış. Bir tek ölüm korkusunu bırakmış.",
-   "kaynak": "Olay sonrası tek çıkarım (kullanıcının okuması: ölümden kaçış). 'X değildi, Y idi' paylaşım adayı.",
-   "isaret": "paylaşım; M (olaydan sonra tek)"
+   "tts": "[calmly] Bence üç yüz yıl ondan neredeyse her şeyi almış; bir tek ölüm korkusunu bırakmış.",
+   "alt": "Bence üç yüz yıl ondan neredeyse her şeyi almış; bir tek ölüm korkusunu bırakmış.",
+   "kaynak": "Kullanıcının okuması (ölümden kaçış). 'Neredeyse': capek:1223, 1436 (Fable E7).",
+   "isaret": "paylaşım; M yorum (işaretli)"
   },
   {
    "id": "F05",
    "bolum": "Dönüş",
-   "tts": "[calmly] Bence ölümsüzlük ona ölümden kurtuluşu getirmemiş; yalnızca kaçışı ertelemiş.",
-   "alt": "Bence ölümsüzlük ona ölümden kurtuluşu getirmemiş; yalnızca kaçışı ertelemiş.",
-   "kaynak": "Kullanıcının Yalom okuması, ad yok (merkez kararı). İşaretli.",
-   "isaret": "M yorum (işaretli)"
+   "tts": "[calmly] Salyangoz hâlâ arkasında.",
+   "alt": "Salyangoz hâlâ arkasında.",
+   "kaynak": "Kancanın imgesi gövdede (Fable Ö3); eski F05 (ikinci çıkarım) çıktı."
   },
   {
    "id": "G01",
    "bolum": "Formül",
-   "tts": "[calmly] Emilya köşedeki kıza dönüyor: Kristina, benden tiksiniyor musun?",
-   "alt": "Emilia köşedeki kıza dönüyor: Kristina, benden tiksiniyor musun?",
-   "kaynak": "capek:1442 ('Kristinko, že si mě ošklivíš?'). Ondan önce: 'Çocuklar benden korkuyor.'",
+   "tts": "[calmly] Elina köşedeki kıza dönüyor: Kristina, benden tiksiniyor musun?",
+   "alt": "Elina köşedeki kıza dönüyor: Kristina, benden tiksiniyor musun?",
+   "kaynak": "capek:1442.",
    "isaret": "TEPKİ başlar"
   },
   {
@@ -322,212 +322,207 @@
    "bolum": "Formül",
    "tts": "[calmly] Kristina: Hayır. Size çok acıyorum.",
    "alt": "Kristina: Hayır. Size çok acıyorum.",
-   "kaynak": "capek:1443 ('Je mi vás hrozně líto!')."
+   "kaynak": "capek:1443."
   },
   {
    "id": "G03",
    "bolum": "Formül",
    "tts": "[calmly] Acıyor musun? Kıskanmıyor musun bile?",
    "alt": "Acıyor musun? Kıskanmıyor musun bile?",
-   "kaynak": "capek:1444 ('Líto?… Ty ani nezávidíš?')."
+   "kaynak": "capek:1444."
   },
   {
    "id": "G04",
    "bolum": "Formül",
-   "tts": "[calmly] Emilya ürperiyor. Göğsünden katlanmış parşömeni çıkarıyor ve uzatıyor.",
-   "alt": "Emilia ürperiyor. Göğsünden katlanmış parşömeni çıkarıyor ve uzatıyor.",
-   "kaynak": "capek:1444 ('Zachvěje se a vyjme ze záňadří složenou listinu').",
+   "tts": "[calmly] Elina ürperiyor. Göğsünden katlanmış parşömeni çıkarıyor.",
+   "alt": "Elina ürperiyor. Göğsünden katlanmış parşömeni çıkarıyor.",
+   "kaynak": "capek:1444.",
    "isaret": "TEPKİ"
   },
   {
    "id": "G05",
    "bolum": "Formül",
-   "tts": "[calmly] Önce torununun torununa: Ben de istemem.",
-   "alt": "Önce torununun torununa: Ben de istemem.",
-   "kaynak": "capek:1197 (praprababička), 1444–1445."
+   "tts": "[calmly] İlk seferinde onun yerine bir imparator seçmişti. Bu sefer kendisi seçiyor: Ben artık istemiyorum.",
+   "alt": "İlk seferinde onun yerine bir imparator seçmişti. Bu sefer kendisi seçiyor: Ben artık istemiyorum.",
+   "kaynak": "capek:1245 ↔ 1444 ('Já to už nechci'). M0'ın asıl cevabı; paylaşım cümlesi (Fable Ö5, Ö15).",
+   "isaret": "cevap M0; paylaşım"
   },
   {
    "id": "G06",
    "bolum": "Formül",
-   "tts": "[calmly] Elli yıl önce ona âşık olmuş yaşlı bir soyluya. Soylu soruyor: Acıtır mı? Acıtır. O zaman istemem.",
-   "alt": "Elli yıl önce ona âşık olmuş yaşlı bir soyluya. Soylu soruyor: Acıtır mı? Acıtır. O zaman istemem.",
-   "kaynak": "capek:601–649 (Hauk, Eugenia, elli yıl), 1447–1451."
+   "tts": "[calmly] Parşömeni uzatıyor. Torununun torunu istemiyor.",
+   "alt": "Parşömeni uzatıyor. Torununun torunu istemiyor.",
+   "kaynak": "capek:1197 ('praprababička nebo co'), 1444–1445."
   },
   {
    "id": "G07",
+   "bolum": "Formül",
+   "tts": "[calmly] Elli yıl önce ona âşık olmuş yaşlı bir soylu soruyor: Acıtır mı? Acıtır. O zaman istemem.",
+   "alt": "Elli yıl önce ona âşık olmuş yaşlı bir soylu soruyor: Acıtır mı? Acıtır. O zaman istemem.",
+   "kaynak": "capek:603, 639, 1447–1451."
+  },
+  {
+   "id": "G08",
    "bolum": "Formül",
    "tts": "[calmly] Avukat istemiyor. Kâtibi geri çekiliyor. Prus'a soruyor: Üç yüz yıl yaşamaktan siz de mi korkuyorsunuz? Evet.",
    "alt": "Avukat istemiyor. Kâtibi geri çekiliyor. Prus'a soruyor: Üç yüz yıl yaşamaktan siz de mi korkuyorsunuz? Evet.",
    "kaynak": "capek:1452–1457."
   },
   {
-   "id": "G08",
+   "id": "G09",
    "bolum": "Formül",
    "tts": "[calmly] Kimse istemiyor mu?",
    "alt": "Kimse istemiyor mu?",
-   "kaynak": "capek:1458 ('Bože, nikdo to tedy nechce?').",
+   "kaynak": "capek:1458.",
    "isaret": "T merak M3"
-  },
-  {
-   "id": "G09",
-   "bolum": "Formül",
-   "tts": "[calmly] Sonra Kristina'ya uzatıyor: Senin oğlanını aldım. Al bunu. Üç yüz yıl yaşarsın, benim gibi şarkı söylersin.",
-   "alt": "Sonra Kristina'ya uzatıyor: Senin oğlanını aldım. Al bunu. Üç yüz yıl yaşarsın, benim gibi şarkı söylersin.",
-   "kaynak": "capek:1458 ('vzala jsem ti hocha; vem si to… budeš žít tři sta let. Budeš zpívat jako Emilia Marty')."
   },
   {
    "id": "G10",
    "bolum": "Formül",
-   "tts": "[calmly] Kristina alıyor. Ve tek söz etmeden yanan mumun alevine tutuyor.",
-   "alt": "Kristina alıyor. Ve tek söz etmeden yanan mumun alevine tutuyor.",
-   "kaynak": "capek:1459, 1465 ('Kristina mlčky dá listinu nad hořící svíčku'). Yakan Kristina (DOGRULAMA O1).",
-   "isaret": "cevap M3; TEPKİ"
+   "tts": "[calmly] Sonra Kristina'ya uzatıyor: Sevdiğin çocuğu elinden aldım. Al bunu. Üç yüz yıl yaşarsın, benim gibi şarkı söylersin.",
+   "alt": "Sonra Kristina'ya uzatıyor: Sevdiğin çocuğu elinden aldım. Al bunu. Üç yüz yıl yaşarsın, benim gibi şarkı söylersin.",
+   "kaynak": "capek:1458 ('vzala jsem ti hocha'; Fable Ö12: 'oğlanını' seste 'oğlunu')."
   },
   {
    "id": "G11",
+   "bolum": "Formül",
+   "tts": "[calmly] Kristina alıyor: Teşekkür ederim. Ve tek söz etmeden yanan mumun alevine tutuyor.",
+   "alt": "Kristina alıyor: Teşekkür ederim. Ve tek söz etmeden yanan mumun alevine tutuyor.",
+   "kaynak": "capek:1459, 1465 (Fable Ö14). Yakan Kristina (DOGRULAMA O1).",
+   "isaret": "cevap M3; TEPKİ"
+  },
+  {
+   "id": "G12",
+   "bolum": "Formül",
+   "tts": "[calmly] Onun gibi olmak isteyen tek kişi, onun gibi olmanın tarifini yakıyor.",
+   "alt": "Onun gibi olmak isteyen tek kişi, onun gibi olmanın tarifini yakıyor.",
+   "kaynak": "C05 (capek:462) ↔ G11 (capek:1465). Paylaşım cümlesi (Fable Ö15). Olaydan sonra tek çıkarım.",
+   "isaret": "paylaşım"
+  },
+  {
+   "id": "G13",
    "bolum": "Formül",
    "tts": "[calmly] Erkekler ayağa fırlıyor: Yakma! Alın elinden! Prus onları durduruyor: Bırakın yapsın.",
    "alt": "Erkekler ayağa fırlıyor: Yakma! Alın elinden! Prus onları durduruyor: Bırakın yapsın.",
    "kaynak": "capek:1466–1470."
   },
   {
-   "id": "G12",
+   "id": "G14",
    "bolum": "Formül",
    "tts": "[calmly] Parşömen yanmak istemiyor; yavaş yavaş kararıyor. Yaşlı soylu yalvarıyor: Bir parçacık olsun bırakın!",
    "alt": "Parşömen yanmak istemiyor; yavaş yavaş kararıyor. Yaşlı soylu yalvarıyor: Bir parçacık olsun bırakın!",
    "kaynak": "capek:1471–1474."
   },
   {
-   "id": "G13",
+   "id": "G15",
    "bolum": "Formül",
-   "tts": "[calmly] Ve Emilya gülüyor: Hahaha, ölümsüzlüğün sonu!",
-   "alt": "Ve Emilia gülüyor: Hahaha, ölümsüzlüğün sonu!",
-   "kaynak": "capek:1484. Oyunun son repliği.",
+   "tts": "[calmly] Yaşlı avukat yanan kâğıda bakıyor: Ölüm korkumuzu ancak gençlik böyle yakabilir.",
+   "alt": "Yaşlı avukat yanan kâğıda bakıyor: Ölüm korkumuzu ancak gençlik böyle yakabilir.",
+   "kaynak": "capek:1481 ('Jen mládí může tak nádherně spálit… náš strach před smrtí'); 'güzel' bilerek çıktı, tırnaksız kısaltma; kapanıştan buraya taşındı (Fable E3)."
+  },
+  {
+   "id": "G16",
+   "bolum": "Formül",
+   "tts": "[calmly] Ve Elina gülüyor: Ölümsüzlüğün sonu!",
+   "alt": "Ve Elina gülüyor: Hahaha, ölümsüzlüğün sonu!",
+   "kaynak": "capek:1484. tts'de kahkaha yok (Fable Ö12).",
    "isaret": "cevap M0"
   },
   {
-   "id": "G14",
+   "id": "G17",
    "bolum": "Formül",
    "tts": "[calmly] Perde iniyor. Oyun onun ölümünü göstermiyor; ama artık yaşlanacağını biliyoruz.",
    "alt": "Perde iniyor. Oyun onun ölümünü göstermiyor; ama artık yaşlanacağını biliyoruz.",
-   "kaynak": "capek:1485; 1233 ('stárnu'). 'Öldü' denmez (DOGRULAMA O4; Williams'ın 'ölür'ü operadan)."
+   "kaynak": "capek:1485; 1233. 'Öldü' denmez (DOGRULAMA O4)."
   },
   {
    "id": "H01",
    "bolum": "Okuyucu",
    "tts": "[calmly] Elli yıl sonra, bin dokuz yüz yetmiş iki, Börkli. Ruhun ölümsüzlüğü üzerine bir konferans dizisi.",
    "alt": "Elli yıl sonra, 1972, Berkeley. Ruhun ölümsüzlüğü üzerine bir konferans dizisi.",
-   "kaynak": "W s. 82 (1972 dersi, Kaliforniya Üniversitesi, Berkeley; Foerster dizisi). 'Elli yıl' = 1922→1972."
+   "kaynak": "W s. 82 (1972 dersi). Canlandırma notu açıklamaya."
   },
   {
    "id": "H02",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Kürsüye İngiliz filozof Börnırd Vilyıms çıkıyor ve konusunu söylüyor: ruhun ölümlülüğü.",
-   "alt": "Kürsüye İngiliz filozof Bernard Williams çıkıyor ve konusunu söylüyor: ruhun ölümlülüğü.",
-   "kaynak": "W s. 82 ('My kindred spiritual subject is, one might say, the mortality of the soul').",
+   "tts": "[calmly] İngiliz filozof Börnırd Vilyıms konusunu söylüyor: ruhun ölümlülüğü. Öbür dünyayı değil, bu dünyada hiç bitmeyen bir ömrü konuşacak.",
+   "alt": "İngiliz filozof Bernard Williams konusunu söylüyor: ruhun ölümlülüğü. Öbür dünyayı değil, bu dünyada hiç bitmeyen bir ömrü konuşacak.",
+   "kaynak": "W s. 82. 'Öbür dünyayı değil' (Fable Ö16: ahiret itirazı okunmasın).",
    "isaret": "A yeni ad: Williams (okuyucu, bilerek)"
   },
   {
    "id": "H03",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Örneği Elina Makropulos.",
-   "alt": "Örneği Elina Makropulos.",
-   "kaynak": "W s. 82."
+   "tts": "[calmly] Örneği Elina Makropulos. Ve sana bir soru soruyor: Yarın seni yataktan ne kaldırıyor?",
+   "alt": "Örneği Elina Makropulos. Ve sana bir soru soruyor: Yarın seni yataktan ne kaldırıyor?",
+   "kaynak": "W s. 86 (kategorik arzu; terim anlatımda yok, açıklamada: Fable Ö2). Soru biçimi bizim.",
+   "isaret": "T 'sen'"
   },
   {
    "id": "H04",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Vilyıms'a göre insanı yarına taşıyan istekler var: bir kitabı bitirmek, birini yeniden görmek. Yaşayacağın için istediğin şeyler değil, yaşamak istemeni sağlayan şeyler. Bunlara kategorik arzu diyor.",
-   "alt": "Williams'a göre insanı yarına taşıyan istekler var: bir kitabı bitirmek, birini yeniden görmek. Yaşayacağın için istediğin şeyler değil, yaşamak istemeni sağlayan şeyler. Bunlara kategorik arzu diyor.",
-   "kaynak": "W s. 86 ('categorical desire': yaşıyor olmaya bağlı olmayan, yaşamayı isteten). Terim: ne olduğu ve ne olmadığı tek cümlede.",
-   "isaret": "M kavram (tanımlı)"
+   "tts": "[calmly] Bitirmek istediğin bir kitap, yeniden görmek istediğin biri. Yaşadığın için istediğin şeyler değil, seni yaşamaya isteten şeyler.",
+   "alt": "Bitirmek istediğin bir kitap, yeniden görmek istediğin biri. Yaşadığın için istediğin şeyler değil, seni yaşamaya isteten şeyler.",
+   "kaynak": "W s. 86 (örnekler bizim; Williams'a mal edilmez: Fable 4.4).",
+   "isaret": "M (somut örnekle)"
   },
   {
    "id": "H05",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Elina'da o istekler tükenmişti: Vilyıms'a göre bir insanın başına gelebilecek, ona anlamlı gelebilecek her şey çoktan gelmişti.",
-   "alt": "Elina'da o istekler tükenmişti: Williams'a göre bir insanın başına gelebilecek, ona anlamlı gelebilecek her şey çoktan gelmişti.",
+   "tts": "[calmly] Vilyıms'a göre Elina'da o istekler bitmişti: başına gelebilecek her şey çoktan gelmişti.",
+   "alt": "Williams'a göre Elina'da o istekler bitmişti: başına gelebilecek her şey çoktan gelmişti.",
    "kaynak": "W s. 90."
   },
   {
    "id": "H06",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Sonsuza dek aynı kişi kalırsan, Elina gibi kendinden bıkarsın; başka biri olursan, sonsuza dek yaşayan artık sen değilsin.",
-   "alt": "Sonsuza dek aynı kişi kalırsan, Elina gibi kendinden bıkarsın; başka biri olursan, sonsuza dek yaşayan artık sen değilsin.",
-   "kaynak": "W s. 91, 100 (iki şart).",
+   "tts": "[calmly] Sen sonsuza dek aynı kişi kalırsan, Elina gibi kendinden bıkarsın; başka biri olursan, sonsuza dek yaşayan artık sen değilsin.",
+   "alt": "Sen sonsuza dek aynı kişi kalırsan, Elina gibi kendinden bıkarsın; başka biri olursan, sonsuza dek yaşayan artık sen değilsin.",
+   "kaynak": "W s. 91, 100 (iki şart). Başlığın cevabı ('sen' önde: Fable 4.4).",
    "isaret": "M (Elina'ya bağlı)"
   },
   {
    "id": "H07",
    "bolum": "Okuyucu",
-   "tts": "[calmly] Ama Vilyıms ölümü övmüyor: ölüm hâlâ kötü bir şey. Yalnız hep ya çok erken geliyor, ya çok geç.",
-   "alt": "Ama Williams ölümü övmüyor: ölüm hâlâ kötü bir şey. Yalnız hep ya çok erken geliyor, ya çok geç.",
-   "kaynak": "W s. 82 ('death is reasonably regarded as an evil'), 100 ('either too early or too late')."
-  },
-  {
-   "id": "H08",
-   "bolum": "Okuyucu",
-   "tts": "[calmly] Elina için çok geç gelmişti. Vilyıms yazısını Latince bir sözle bitiriyor ve onu bilerek yanlış çeviriyor: ölme şansı olduğu için şanslı.",
-   "alt": "Elina için çok geç gelmişti. Williams yazısını Latince bir sözle bitiriyor ve onu bilerek yanlış çeviriyor: ölme şansı olduğu için şanslı.",
-   "kaynak": "W s. 100 ('felix opportunitate mortis… lucky in having the chance to die'). Künyeli kısa alıntı (açıklamaya)."
-  },
-  {
-   "id": "I01",
-   "bolum": "Čapek",
-   "tts": "[calmly] Peki Çapek bu oyunu umutsuz bir oyun olarak mı yazdı?",
-   "alt": "Peki Čapek bu oyunu umutsuz bir oyun olarak mı yazdı?",
-   "kaynak": "capek:6 (önsöz).",
-   "isaret": "T merak"
-  },
-  {
-   "id": "I02",
-   "bolum": "Čapek",
-   "tts": "[calmly] Önsözünde tersini söylüyor: uzun ömrü gelecekteki bir cennet gibi anlatan bir başka oyuna cevap olarak yazmış, ve insanlara avutucu bir şey söylemek istemiş.",
-   "alt": "Önsözünde tersini söylüyor: uzun ömrü gelecekteki bir cennet gibi anlatan bir başka oyuna cevap olarak yazmış, ve insanlara avutucu bir şey söylemek istemiş.",
-   "kaynak": "capek:6 (Shaw'un uzun ömür tezi; 'říci lidem něco útěšného a optimistického'). Shaw adı verilmez (ikinci yarıda yeni ad yok).",
-   "isaret": "paylaşım (X değildi, Y idi)"
-  },
-  {
-   "id": "I03",
-   "bolum": "Čapek",
-   "tts": "[calmly] Altmış yıllık bir hayatın hiç de kötü olmadığını.",
-   "alt": "Altmış yıllık bir hayatın hiç de kötü olmadığını.",
-   "kaynak": "capek:6 ('prohlásit šedesátiletý (průměrně) život za přiměřený a dosti dobrý')."
+   "tts": "[calmly] Ama Vilyıms ölümü övmüyor: ölüm hâlâ kötü bir şey. Yalnız hep ya çok erken geliyor, ya çok geç. Elina için çok geç gelmişti.",
+   "alt": "Ama Williams ölümü övmüyor: ölüm hâlâ kötü bir şey. Yalnız hep ya çok erken geliyor, ya çok geç. Elina için çok geç gelmişti.",
+   "kaynak": "W s. 82, 100. 'Felix opportunitate mortis' anlatımdan çıktı: Williams'ta EM'in aksine bizim için ve intihar anlatılan bir filmde 'ölme şansı' yanlış okunur (Fable E4; başkan W s. 100'de doğruladı). Açıklamaya künyeyle."
   },
   {
    "id": "J01",
    "bolum": "Kapanış",
-   "tts": "[calmly] Salyangoza dönelim. Bir izleyicimiz bu deneyin başka bir sonunu anlattı.",
-   "alt": "Salyangoza dönelim. Bir izleyicimiz bu deneyin başka bir sonunu anlattı.",
-   "kaynak": "@rkserif, Dune yorumu (kanal/IZLEYICI_ISTEKLERI.md). Kapanış kancadaki imgeye döner."
+   "tts": "[calmly] Salyangoz hâlâ peşinde. Bir izleyicimiz bu deneyin sonunu şöyle anlattı.",
+   "alt": "Salyangoz hâlâ peşinde. Bir izleyicimiz bu deneyin sonunu şöyle anlattı.",
+   "kaynak": "@rkserif (kanal/IZLEYICI_ISTEKLERI.md). Boş köprü düzeldi (Fable Ö19)."
   },
   {
    "id": "J02",
    "bolum": "Kapanış",
-   "tts": "[calmly] Evren biter. Yıldızlar birer birer söner. Geriye sen ve salyangoz kalırsın.",
-   "alt": "Evren biter. Yıldızlar birer birer söner. Geriye sen ve salyangoz kalırsın.",
-   "kaynak": "İzleyicinin anlattığı son (kendi cümlemiz)."
+   "tts": "[calmly] Onun anlattığı sonda evren biter. Yıldızlar birer birer söner. Geriye bir adam ve bir salyangoz kalır.",
+   "alt": "Onun anlattığı sonda evren biter. Yıldızlar birer birer söner. Geriye bir adam ve bir salyangoz kalır.",
+   "kaynak": "İzleyicinin sonu, üçüncü kişi (Fable E3)."
   },
   {
    "id": "J03",
    "bolum": "Kapanış",
-   "tts": "[calmly] Ve sen kaçmayı bırakırsın.",
-   "alt": "Ve sen kaçmayı bırakırsın.",
-   "kaynak": "İzleyicinin sonu."
+   "tts": "[calmly] Ve adam, kaçacak hiçbir şey kalmadığında, durur.",
+   "alt": "Ve adam, kaçacak hiçbir şey kalmadığında, durur.",
+   "kaynak": "Fable E3: 'sen kaçmayı bırakırsın' çıktı."
   },
   {
    "id": "J04",
    "bolum": "Kapanış",
-   "tts": "[calmly] Oyundaki yaşlı avukatın sözü aklımda: Ölüm korkumuzu ancak gençlik böyle güzel yakabilir.",
-   "alt": "Oyundaki yaşlı avukatın sözü aklımda: Ölüm korkumuzu ancak gençlik böyle güzel yakabilir.",
-   "kaynak": "capek:1481 ('Jen mládí může tak nádherně spálit… náš strach před smrtí')."
+   "tts": "[calmly] Çapek bu oyuna trajedi demedi; komedi dedi. Önsözünde insanlara avutucu bir şey söylemek istediğini yazıyor: altmış yıllık bir hayat yeterli, ve epeyce iyi.",
+   "alt": "Čapek bu oyuna trajedi demedi; komedi dedi. Önsözünde insanlara avutucu bir şey söylemek istediğini yazıyor: altmış yıllık bir hayat yeterli, ve epeyce iyi.",
+   "kaynak": "capek:6 ('Tato nová komedie'; 'říci lidem něco útěšného a optimistického'; 'šedesátiletý (průměrně) život za přiměřený a dosti dobrý'). Shaw'a 'cevap' değil (Fable E1). Kapanışın son sözü hayattan yana (Fable E3).",
+   "isaret": "paylaşım (X değildi, Y idi)"
   },
   {
    "id": "J05",
    "bolum": "Kapanış",
-   "tts": "[calmly] Acının ve sonun olmadığı bir yerde, sen kim olurdun?",
-   "alt": "Acının ve sonun olmadığı bir yerde, sen kim olurdun?",
-   "kaynak": "Kullanıcının sorusu; hüküm açık. Başlığın sorusu ('Sonsuza Dek Kim Olurdun?').",
+   "tts": "[calmly] Sonun olmadığı bir yerde, sen kim olurdun?",
+   "alt": "Sonun olmadığı bir yerde, sen kim olurdun?",
+   "kaynak": "Kullanıcının sorusu; 'acı' yarısı çıktı, film acısız bir dünya kurmadı (Fable Ö17). Başlığın sorusu. Hüküm açık.",
    "isaret": "soru (açık)"
   },
   {
@@ -535,7 +530,7 @@
    "bolum": "Kapanış",
    "tts": "[calmly] Ölümsüzlüğü elinden kaçıran bir kralın hikâyesi de var: Gılgamış, ekranda.",
    "alt": "Ölümsüzlüğü elinden kaçıran bir kralın hikâyesi de var: Gılgamış, ekranda.",
-   "kaynak": "Bitiş ekranı. süre − 20 ≤ 'ekranda' seslendirmeden sonra ölçülür."
+   "kaynak": "Bitiş ekranı. 'ekranda'dan sonra kuyruk ≤ 19 sn (Fable Ö20)."
   }
  ]
 }
