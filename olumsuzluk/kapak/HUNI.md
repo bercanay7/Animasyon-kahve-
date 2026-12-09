@@ -21,3 +21,5 @@ Dosyalar: `kapak_A|B|C|F.jpg` · `levha.png` (tam boy, 246×138, 168×94, 120×6
 
 
 **Yeni motorla yeniden çekim (9 Aralık):** A, B, C, F yeni kostüm kütüphanesi ve Y v3 aynasıyla yeniden üretildi. A ve F'de kamera yansıma profilini sağa alacak biçimde kaydırıldı (`yakinX` 230/280); A'da kehribar lamba artık karede değil, vurgu rengi yalnız yazıda: Test'te B ve C bu kuralı tutuyor, A sapma (neden: profil yüz + tarak, lamba eklenince odak bölünüyor). `levha.png` eski figürlerle; küçük boy okuması yeni karede yinelenmeli.
+
+**K4 sonrası test üçlüsü: B, C, F** (başkanın kararı, Fable K4 sıralaması B > C > A). A çıktı: 168×94'te kalkık kol + tarak belirsiz okunuyor (filmde aynı duruş 'şakakta silah' okunup düzeltildi), vurgu renginin görüntüde karşılığı yok. F aynı aynanın taraksız, yüzü öne alan hâli; vaadi F02'de (~4:24) karşılanıyor.

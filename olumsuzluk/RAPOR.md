@@ -113,3 +113,23 @@ K2 Fable 7 (hepsi kaynakta doğrulandı).
   - S tur 1: zemin açık, salyangoz küçük, ayak "L" çorap, hareket görünmez → yeniden çizildi; tur 2'de bacak direk gibiydi → baldır biçimi, kadraj dışına uzar.
 - **Hassasiyet (tam boy + 168×94):** hale yok (ayna dikdörtgen, baş merkezde değil), haç yok (kuleler haçsız), baca okuması giderildi, tarak silah okunmuyor (açık dişli), darağacı/ilmik yok (merdiven rafa dayalı), kan/yara yok; Janek'in ölümü bu karelerde yok (gövdede kapı + mektup ile). Açık: S'deki sarmal küçük boyda "hipnoz sarmalı" okunabilir (zararsız); Y kapak olarak kullanılırsa 168×94'te tarak + kalkık kol bakılır (K4 hunisi).
 - **Açık (gövdeye):** figürler orta planda manken gibi (boya.js erkek figürü); yakın planda yüz yok, kimlik siluet ve saçtan. Kapak C notu (Fable Ö18): alev uzatan elin ucunda değil, Kristina tarafında.
+
+## Motor yükseltmesi ve gövde (9 Aralık; merkezin onayıyla, kendi kopyamızda `lib/`)
+- Kostüm/siluet kütüphanesi `lib/kostum.js` (kimlikler: Elina diva siluet her planda, Kristina, Prus, Gregor, Janek, Hauk, avukat, kâtip), tek kaynaklı sert ışık + uzun gölge (D ve F'de zorunlu), motor düzeyinde film dokusu (gren, titreme, kapı salınımı, tek kare çizik; tohumlu), yarı ton boyalı dekor (tiyatro, büro, otel, salon). Ayrıntı: `lib/MOTOR_NOTLARI.md`.
+- Y v3 (aynanın kendisi, profil yansıma, kapıda küçük Prus) merkezce onaylandı; boyun notu (%15 kısa, ince) uygulandı.
+- Merkezin kurgu notları (hepsi uygulandı): ayna 9 → 5 (P16 E. M. levhalı bavul, P30 geniş otel, P35 sahnede selam, P53 masada parşömen); P11 mumlar → tek gece lambası (başucu ritüeli okunmasın); tahtada Türkçe, İngilizcesi küçük künye; önsözün Türkçesi sayfada.
+
+## K4 Teslim (9 Aralık)
+### Kurgu özeti
+- `kurgu/ozet0–3.jpg` (68 plan), `kurgu/kareler/` tam boy. `ozet.js` kural denetimi: ardışık aynı ölçek yok, kart ≤ 8 sn.
+- **Donma:** `cumhuriyet/tools/donma.py` usta dosyada, eşik 2,6 (fark medyanı 3,38; film greni tabanı yükseltiyor), en az 5 sn: **durgun aralık yok.** Fable'ın notu: 8:10–8:34 son plan (perde) bitiş ekranı bölgesi; perde yavaş kapanıyor, bilerek.
+
+### Fable izleyici okuması (`fable/izleyici_raporlari.md`, `fable/izleyici_sentezi.md`)
+- **E1 (engelleyici, doğrulandı tam boy karede, 2:56–3:04, P28):** geniş otel planında Elina'nın başa kaldırdığı kol + koyu tarak, "kendini öldürmüş" cümlesiyle birlikte "şakakta silah" okunuyordu. **Düzeldi:** kollar indi, Prus'un uzanan kolu kalktı; parça 7 yeniden çekildi, usta dosyada bakıldı. Ders: K3'te tarak yakın planda (açık dişli) temizdi; aynı duruş geniş planda küçük boyda silaha dönüştü. Simge taraması duruşu her ölçekte görmeli.
+- Ortak düşüşler (üç kişilik): (1) 6:28–6:47 Berkeley geçişi: tahtadaki değişim artık kelimeye bağlı tebeşir eylemi (eski satır çizilir, yenisi altına yazılır); (2) 0:27–0:36 ve 1:03–1:11 aynı saray: açık, render sonrası pahalı; (3) 1:26–1:42 adlar + bavul 16 sn insansız: açık; (4) 7:52–8:03 önsöz: Türkçe büyük ve plan başında, Çekçe soluk; "K. Č." alt banttan yukarı.
+- Diğer: çevirisiz Çekçe zarf satırı ("Do rukou…", anlatımda Ferdinand yok) kaldırıldı. İntihar anlatımı geçti (yöntem, silah, kan, güzelleme yok). Bilgi hatası bulunmadı. Hafif simge notları (imparator gölgesinin asası, tabut gibi dekor, pelerin kanat) bakıldı; geçilen.
+- **Kapak:** Fable B > C > A; A testten çıktı (küçük boyda kalkık kol + tarak, kehribar karşılığı yok). **Test üçlüsü B, C, F.**
+- Yeniden çekilen parçalar: 5, 7, 16, 19 (`ONLY=`).
+
+### Kapı engelleyici sayısı
+K4 Fable 1 (E1, doğrulandı, düzeldi).

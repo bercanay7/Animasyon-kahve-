@@ -39,7 +39,7 @@ Bölümler:
 ## Dosyalar
 - Video: `teslim/olumsuz_salyangoz.mp4` (yüklenen dosyanın adı ana kelime: "olumsuz_salyangoz").
 - Altyazı: `olumsuzluk.tr.srt` (Türkçe, 130 altyazı).
-- Kapak testi (Test ve karşılaştır): `kapak/kapak_A.jpg` (337 YIL. HİÇBİR ŞEY.), `kapak_B.jpg` (BİR GÜN DOKUNACAK.), `kapak_C.jpg` (KİMSE İSTEMEDİ.); yedek `kapak_F.jpg`. Test sürerken başlık değiştirilmez.
+- Kapak testi (Test ve karşılaştır): `kapak/kapak_B.jpg` (BİR GÜN DOKUNACAK.), `kapak_C.jpg` (KİMSE İSTEMEDİ.), `kapak_F.jpg` (ÖLÜMDEN KORKUYORDU.); A testten çıktı (Fable K4: küçük boyda kalkık kol + tarak belirsiz, görüntüde kehribar karşılığı yok). Test sürerken başlık değiştirilmez.
 
 ## Sabit yorum
 "Čapek oyununa 'komedi' dedi; ölümsüz kadının hikâyesini insanları avutmak için yazdığını söyledi. Sence 337. yılında ne kalırdı? Ölümsüzlüğü elinden kaçıran kralın hikâyesi: Gılgamış (bitiş ekranında)."
