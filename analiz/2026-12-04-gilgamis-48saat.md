@@ -89,5 +89,7 @@ Gösterim 3,2 B (medyan 3,1 B → yeni medyan **3,2 B**, tam ortada) · **TO %3,
 - Ders 2 (uzun öğüt) aday kural listesinden "zayıfladı" notuyla düşer; ikinci videoda görülmeden yeniden açılmaz.
 - Gecikmiş göz atma dalgası (3. gün) `kanal/OLCUTLER_GECMIS.md`'ye işlenir: 48. saat karar noktası olarak kalır, ama TO iyi videoda paketleme 48. saatte değiştirilmeden önce 3. günü beklemenin bir gerekçesi daha.
 
-## Açık
-- **Kapak testi sonucu** (Studio → video → "Test ve karşılaştır"): kullanıcıdan istendi.
+## Kapak testi (9 Aralık, kullanıcı)
+- **Sonuç: eşit.** A "BİR AN / ELİNDEYDİ" (bitki ve yılan) ile B "7 GECE / GÖMMEDİ" (yatak başı) arasında izlenme süresi payında fark yok. Studio başlığındaki küçük resim A: YouTube A'yı gösteriyor.
+- **Karar: A kalır**, elle değişiklik yok. Gerekçe: fark yok, A filmin ilk karesiyle aynı ve vaadi ilk 5 sn'de karşılanıyor; TO %3,2 iki kapağın ortak sonucu, kapak seçimine gerekçe olmaz.
+- Kanalda ikinci kesin kazanansız test (Dorian %45/%54 ve elle B'ye çevrildi). Gözlem (tek veri değil, iki): aynı fikrin iki sahnesi küçük kitlede (~100–150 izleyici) ayrışmıyor; testte ayrışma için vaatler daha uzak olmalı (CLAUDE.md'deki "iki ayrı vaat" tavsiyesi). Ders olarak `kanal/KAPAK_DERSLERI.md`'ye üçüncü eşitlikte işlenir.
