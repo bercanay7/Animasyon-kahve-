@@ -27,3 +27,9 @@ Kaynak taslak: "Zaman Kuryesi: uzman analizi ve uyku derlemesi taslağı" (kulla
 - Montaj: kancalar, abone çağrıları, bitiş ekranları çıkarılır; müzik bir kademe kısılır; Prometheus'un son dakikalarında ateş tek ışık; −14 LUFS yerine uyku için daha düşük hedef tartılır (TV ve kulaklık).
 - Telif: Camus ve Azra Erhat alıntıları künyesiyle açıklamaya.
 - Yayın: dokümanın önerisi gibi tek video olarak ölçülür, ikinci serinin ilk iki bölümünden sonra (10 Ocak sonrası), gece saatinde. Tarih 19 Aralık seri-2 kararında verilir. Risk: uyku izleyicisi kanalın kitle sinyalini başka yöne çekebilir.
+
+## Animasyon ve montaj altyapısı (10 Aralık)
+Ayrıntı: `RAPOR.md`. Geçişler `gecis.html` + `lib/` (sade gece siluet motoru), sesler `tools/ses.py`, montaj `tools/montaj.py` + `kesim.json` (taslak, kaynak mp4 gelince doğrulanır).
+- Sapma: G0'da figür kayayı itmiyor, yokuştan inip elini kayaya koyuyor (yukarı itmek için kayanın öbür yanına ani dönüş gerekirdi; iniş Camus'nün "dönüş yolu").
+- Sapma: Kapak B yazısı "TEK SINAV: UYUMAMAK" ("UYUMAMASI GEREKİYORDU" figürle aynı karede %18 harf yüksekliğine sığmıyordu).
+- Sapma: geçiş figürleri çoğunlukla geniş planda küçük (uyku için sakin plan); ardışık plan ölçeği kuralı geçişlerde aranmadı.

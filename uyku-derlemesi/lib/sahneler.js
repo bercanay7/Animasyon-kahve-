@@ -112,10 +112,10 @@
     ctx.restore();
   }
   const DENIZ_UFUK = 760;
-  function deniz(ctx, t, pan, ayX, ayY, o = {}) {
+  function deniz(ctx, t, pan, ayX, ayY, o = {}, ayR = 40) {
     G.gok(ctx, { ufukY: DENIZ_UFUK, pan, t, isik: { x: ayX, y: ayY, r: 950, a: .9 }, yildiz: 1 });
     ctx.save(); ctx.translate(0, pan);
-    G.ay(ctx, ayX, ayY, 40, 1);
+    G.ay(ctx, ayX, ayY, ayR, 1);
     const g = ctx.createLinearGradient(0, DENIZ_UFUK, 0, H + 300);
     g.addColorStop(0, '#13234a'); g.addColorStop(.2, '#0a1532'); g.addColorStop(1, '#03070f');
     ctx.fillStyle = g; ctx.fillRect(0, DENIZ_UFUK, W, H + 600);
@@ -220,7 +220,7 @@
     const denizYakin = ctx => {
       const t = denizYakin.t;
       ctx.save(); kamera(ctx, 960, 700, 1.0 + .03 * ease(t / 7));
-      deniz(ctx, t, -380, 1500, 420, {
+      deniz(ctx, t, -380, 1633, 619, {           // ay, pınar sahnesindeki ayla aynı ekran yerinde ve boyda (geçişte iki ay görünmesin)
         icerik: c => {
           // düşüşün halkaları: yassı, ince, sönen (hedef tahtası okunmasın: en çok üç halka, düşük alfa)
           const kap = ramp(t, Wd0 - .5, Wd0 + 2.6);
@@ -236,7 +236,7 @@
             c.fillStyle = `rgba(222,214,196,${.55 * (1 - .5 * ramp(t, 5, 7))})`; c.beginPath(); c.ellipse(0, 0, 13, 3.2, 0, 0, 7); c.fill(); c.restore();
           }
         },
-      });
+      }, 53);
       ctx.restore();
     };
     const pinarS = ctx => {
@@ -283,10 +283,14 @@
     G.insan(ctx, p, { onceYakinKol: c => { const e = p.kollar[1][2]; c.save(); c.translate(e[0] + 1, e[1] + 2); c.rotate(-.12); lir(c); c.restore(); } });
     ctx.restore();
   }
+  // soluk figür: önce ayrı katmana opak çizilir, sonra tek alfayla basılır (saydam uzuvlar üst üste binip boncuk gibi görünmesin)
   function evridikiCiz(ctx, X, Y, p, a) {
-    ctx.save(); G.yerlestir(ctx, X, Y, 1, ORF_O * .97);
-    G.insan(ctx, p, { renk: `rgba(150,170,206,${.17 * a})`, uzakRenk: `rgba(130,150,190,${.12 * a})`, etek: true });
-    ctx.restore();
+    if (a <= 0.002) return;
+    const k = tuval('hayalet'), c = k.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+    c.setTransform(ctx.getTransform()); G.yerlestir(c, X, Y, 1, ORF_O * .97);
+    G.insan(c, p, { renk: '#9aaed2', uzakRenk: '#7d92ba', etek: true });
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= .16 * a; ctx.drawImage(k, 0, 0); ctx.restore();
   }
   const ORF_KOL = [[.25, .2], [.55, 1.75]];           // yakın kol lirle göğüs önünde
 
@@ -497,13 +501,13 @@
     ctx.save(); ctx.scale(S, S);
     if (tip === 'A') {
       ctx.save(); kamera(ctx, 1450, 700, 1.25, 120, 40);
-      dag(ctx, 9, { ax: 1450, ay: 700, s: 62, yer: [1450, 722], isik: 1, guc: .95, koz: 1, kivilcim: .6, yildiz: 1 });
+      dag(ctx, 9, { ax: 1450, ay: 700, s: 76, yer: [1450, 722], isik: 1, guc: 1, koz: 1, kivilcim: .6, yildiz: 1 });
       ctx.restore();
     } else {
       ctx.save(); kamera(ctx, 1450, 760, 1.0, 0, -40);
-      col(ctx, 3, .55);
-      uyuyan(ctx, 1150, 790, 4.4, 2);
-      ekmekler(ctx, 1150, 790, 4.4, 99, 0, .1, 1.25);
+      col(ctx, 3, .28);
+      uyuyan(ctx, 1010, 800, 5.4, 2);
+      ekmekler(ctx, 1010, 800, 5.4, 99, 0, .1, 1.25);
       ctx.restore();
     }
     ctx.restore();
