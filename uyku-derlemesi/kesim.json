@@ -1,0 +1,66 @@
+{
+  "not": "TASLAK (10 Aralık). Saniyeler yayımlanan videonun zamanıdır; kaynak: her projenin timeline.js'i (window.CUES; senaryo.json cümle kimlikleriyle) ve youtube.md bölüm damgaları. Yayımlanan sürelerle timeline.js DUR değeri eşleşiyor (uretim_plani.md: Sisifos 7:05, İkaros 5:55, Narkissos 8:52, Gılgamış 11:18, Prometheus 23:56), yani videonun başında ek giriş yok. Bunlar kaynak mp4 gelince doğrulanacak İDDİALARDIR: her kesim noktasında kareye ve sese bakılır (tools/montaj.py --dogrula). Kesimler cümle arasındaki sessizliğin ortasına konur. Kural: kanca hikâyenin ilk sahnesiyse kalır; hikâye dışı soru, tanıtım, yorum ve abone çağrısı ile bitiş ekranı çıkar.",
+  "sira": ["G0", "sisifos", "G1", "ikaros", "G2", "narkissos", "G3", "orfeus", "G4", "gilgamis", "G5", "prometheus", "G6"],
+  "yumusak_gecis": 1.2,
+  "ic_kesim_yumusak": 0.6,
+  "videolar": {
+    "sisifos": {
+      "sure": 424.97,
+      "baslangic": 35.0,
+      "bitis": 405.3,
+      "cikar": [],
+      "srt": "sisifos/sisifos.tr.srt",
+      "kaynak": "sisifos/timeline.js CUES + senaryo.json; youtube.md '0:35 I. Korint'in kurnaz kralı'",
+      "gerekce": "0–35,0 çıkar: A01–A05 hikâyenin özeti (ilk sahne değil), A06 izleyiciye soru ('Peki tanrılar ona neden...'); A06 biter 33,57, B01 başlar 36,13. Son: H03 'Senin kayan ne?' biter 404,39; H04 ('yorumlarda anlat... görüşmek üzere', 406,23–410,69) ve bitiş ekranı (404,97–424,97) çıkar. H01–H03 kapanış düşüncesi kalır (uyku için yumuşak son)."
+    },
+    "ikaros": {
+      "sure": 354.61,
+      "baslangic": 0.0,
+      "bitis": 320.1,
+      "cikar": [],
+      "srt": "ikaros/ikaros.tr.srt",
+      "kaynak": "ikaros/timeline.js CUES + senaryo.json; youtube.md '0:00 İki uyarı'",
+      "gerekce": "Kanca kalır: A01–A03 ('İkaros'a babası, uçmadan önce iki uyarı yaptı') hikâyenin kendi ilk sahnesi; 'unutulan uyarı' G05'te ödeniyor. Son: G08 biter 319,38; G09 ('Peki sen... Yorumlarda yaz', 320,80–328,02), H01 ('Bu video, yorumlarda İkaros'u isteyenler için... abone ol', 330,05–344,85) ve bitiş ekranı çıkar."
+    },
+    "narkissos": {
+      "sure": 531.9,
+      "baslangic": 32.9,
+      "bitis": 496.0,
+      "cikar": [],
+      "srt": "narkissos/narkissos.tr.srt",
+      "kaynak": "narkissos/timeline.js CUES + senaryo.json; youtube.md '0:33 Kehanet'",
+      "gerekce": "0–32,9 çıkar: A01 izleyiciye soru ('Bugün bir camda kendine kaç kez baktın?'), A02–A03 özet, A04–A05 soru; A05 biter 31,89, B01 başlar 33,98. Son: F10 biter 495,25; F11 ('Yarın yine bir camda... Cevabını yorumlara yaz', 496,73) ve F12 (Sisifos'a yönlendirme + abone, –519,24) ve bitiş ekranı çıkar.",
+      "acik": "F05 (433,23) 'başta sorduğumuz soruya' der; kanca çıkınca bu gönderme boşa düşer. Seçenek: baslangic 0 (kanca kalır, +33 sn) ya da F05'i dinleyip kabul etmek. Başkanın kararı."
+    },
+    "orfeus": {
+      "sure": null,
+      "baslangic": 0.0,
+      "bitis": null,
+      "cikar": [],
+      "srt": null,
+      "kaynak": "Orfeus'un senaryosu, zaman çizelgesi ve SRT'si depoda yok (orfeus/ yalnız kapak dosyaları). Kaynak mp4 ve SRT gelince doldurulur.",
+      "gerekce": "Doldurulacak: kanca sonu, yorum/abone çağrısı başlangıcı, bitiş ekranı başlangıcı (yaklaşık süre − 20). bitis null kalırsa montaj videonun tamamını alır ve uyarı yazar."
+    },
+    "gilgamis": {
+      "sure": 677.35,
+      "baslangic": 41.0,
+      "bitis": 641.2,
+      "cikar": [],
+      "srt": "gilgamis/gilgamis.tr.srt",
+      "kaynak": "gilgamis/timeline.js CUES + senaryo.json; youtube.md '0:40 I. Yabani adam'",
+      "gerekce": "0–41,0 çıkar: A01–A03 özet, A04 soru, A05 izleyiciye hitap ('Sen de bir gün öleceğini biliyorsun'); A05 biter 39,82, B01 başlar 42,31. Son: H09 biter 640,37; H10 ('...Cevabını yorumlara yaz', 642,02–651,09), H11 (abone + Sisifos 'ekranda', 652,27–661,07) ve bitiş ekranı çıkar.",
+      "acik": "H09 'o yabancının yerine geçti' A03'teki 'yabancı'ya döner; H01 'kayıkçıya' dediği için yine anlaşılır. Kulakla doğrulanacak."
+    },
+    "prometheus": {
+      "sure": 1435.12,
+      "baslangic": 0.0,
+      "bitis": 1404.9,
+      "cikar": [],
+      "srt": "prometheus/prometheus.tr.srt",
+      "kaynak": "prometheus/timeline.js CUES + senaryo.json; youtube.md '0:43 I. Erhat'ın sorusu'",
+      "gerekce": "Kanca kalır: A01–A04 zincirdeki Titan ve kartal hikâyenin ilk sahnesi; A06 Azra Erhat'ı tanıtıyor ve B04 'Erhat'a göre' onsuz boşa düşer. Son: M00 (çevirmenlerin dileği) biter 1404,18; M02 ('Peki sen olsan?... Yorumlarda yaz', 1405,54–1411,64), M03 (Sisifos 'ekranda' + abone, 1412,98–1421,64) ve bitiş ekranı çıkar.",
+      "kararma": {"son_saniye": 240, "hedef_karanlik": 0.6},
+      "acik": "G5'in son cümlesi ('insanlara ateşi getiren titan') ile A01 ('ateşi... insanlara veren bir Titan') yakın; tekrar kulağa kötü gelirse baslangic 27,0 (A06'dan) ya da G5 metni düzeltilir (yeni okuma, kredi onayı)."
+    }
+  }
+}
