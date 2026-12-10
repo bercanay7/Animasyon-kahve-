@@ -5,19 +5,9 @@
 Ön koşul: Dune Mesihi'nin 48. saat ekran görüntüleri 17:30'da alınır; bu planlı yüklemeyi etkilemez.
 
 ## Dosyalar
-Video dosyaları GitHub'ın 100 MB dosya sınırı yüzünden `main`'de değil, ayrı bir dalda: **`teslim-olumsuzluk`**.
+- **Video:** kullanıcının elindeki bitmiş YouTube kopyası (8:34, ~388 MB; 9 Aralık teslimi). Depoda video yok.
 
-```bash
-git fetch origin teslim-olumsuzluk
-git checkout origin/teslim-olumsuzluk -- teslim/
-```
-
-| Ne | Yol (`teslim-olumsuzluk` dalında) | Not |
-|---|---|---|
-| **YouTube kopyası (yüklenecek)** | `teslim/olumsuz_salyangoz.mp4.part-aa` … `-ae` | H.264, ~388 MB, parçalara bölündü. Birleştir: `cat teslim/olumsuz_salyangoz.mp4.part-* > olumsuz_salyangoz.mp4`, sonra `sha256sum -c teslim/olumsuz_salyangoz.mp4.sha256` |
-| Yedek (küçük) | `teslim/olumsuzluk_telefon.mp4` | H.265, ~71 MB, tek dosya. Yalnız büyük dosya birleşmezse yüklenir |
-
-Bu dosyalar `main`'de (yol depo köküne göre):
+Depoda, `main`'de (yol depo köküne göre):
 - Altyazı: `olumsuzluk/olumsuzluk.tr.srt` (Türkçe)
 - Küçük resim: `olumsuzluk/kapak/kapak_B.jpg`
 - Kapak testi ("Test ve karşılaştır"): `kapak_B.jpg`, `kapak_C.jpg`, `kapak_F.jpg` (aynı klasör). A kullanılmaz.
