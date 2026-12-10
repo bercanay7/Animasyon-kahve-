@@ -1,5 +1,10 @@
 # Ölümsüzlük: yayın paketi (taslak, K2; K4'te tamamlanır)
 
+## Yayın
+**11 Aralık 2026 cuma, 18:00** (10 Aralık, kullanıcının önerisi, merkezin kararı). Planla ile yüklenir; "Abonelere bildir" açık. Ön koşul: Dune'un 48. saati 17:30'da alınır. 48. saat 13 Aralık 17:30 (Sokrates 18:00'den önce), 7. gün 18 Aralık.
+Oynatma listesi: **Kitapların Sorduğu Sorular** (Čapek'in oyunu).
+Başlık asıl haliyle kalır: komşular Dune ("Ad: ifade") ve Sokrates (iki cümle), "Ad: soru?" kalıbında değil.
+
 ## Başlık
 - **Asıl:** Ölümsüz Salyangoz: Sonsuza Dek Kim Olurdun?
 - **Yedek** (yayın sırasındaki komşu video da "Ad: soru?" kalıbındaysa; merkez karar verir): Ölümsüz Olmak İster miydin? Kimse İstemedi
@@ -45,5 +50,5 @@ Bölümler:
 "Čapek oyununa 'komedi' dedi; ölümsüz kadının hikâyesini insanları avutmak için yazdığını söyledi. Sence 337. yılında ne kalırdı? Ölümsüzlüğü elinden kaçıran kralın hikâyesi: Gılgamış (bitiş ekranında)."
 
 ## Bitiş ekranı
-- Gılgamış (anlatımda adı veriliyor: "Gılgamış, ekranda"); ikinci öğe şerit komşusu ya da oynatma listesi (merkez).
+- Gılgamış (anlatımda adı veriliyor: "Gılgamış, ekranda"); ikinci öğe yayın günü "Kitapların Sorduğu Sorular" listesi, **13 Aralık'tan Sokrates** (merkez, 10 Aralık).
 - `süre − 20 ≤ "ekranda"`; "ekranda"dan sonra kuyruk ≤ 19 sn (seslendirmeden sonra ölçülür).

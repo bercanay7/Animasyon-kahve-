@@ -37,7 +37,7 @@ Altyazı videoya yakılı; SRT dosyaları yine de hazır (`*_sart.tr.srt`). **SR
 | **28 Kasım, 20:00** | **Prometheus/Pandora:** "Zeus'tan armağan alma." | Dorian 18:00'de; Shorts ondan iki saat sonra, ayrı akış |
 | **29 Kasım, 20:00** | **İkaros:** "Ortadan uç." | |
 | **30 Kasım, 20:00** | **Eko:** "Yalnız son sözleri tekrarlar." | Dorian 48. saati 18:00'de alınır |
-| **11 Aralık, 20:00 (cuma)** | **Frankenstein: "Taş, Sopa, Kurşun"** (ihlal açılışı, 7 adım; S7) | Dune'un 48. saati 18:00'de alınır; paket `shorts-sart/frankenstein/yayin.md` |
+| **12 Aralık, 20:00 (cumartesi)** | **Frankenstein: "Taş, Sopa, Kurşun"** (ihlal açılışı, 7 adım; S7) | 10 Aralık'ta 11'inden kaydı (11 Aralık 18:00'de Ölümsüzlük uzun videosu çıkıyor); paket `shorts-sart/frankenstein/yayin.md` |
 | **15 Aralık, 20:00** | **Sokrates: "Kaçabilirdi. Kaçmadı."** (Gılgamış kalıbının yinelemesi, S6) | Sokrates'in 48. saati 18:00'de alınır; ayrıntı aşağıda ve `shorts-sart/sokrates/yayin.md` |
 | **4 Aralık, 20:00** | **Gılgamış şart Shorts'u** | Gılgamış uzun videosu 2 Aralık; 48. saati 4 Aralık 18:00. Frankenstein (6 Aralık) öncesi |
 

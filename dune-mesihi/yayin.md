@@ -80,4 +80,4 @@ dune mesihi, dune mesihi özet, dune mesihi inceleme, dune mesihi sonu, frank he
 - Patlama ve kulak çınlaması abartısız mı?
 
 ## 8. Ölçüm
-48. saat 11 Aralık, 7. gün 16 Aralık; film çıkınca (18–25 Aralık) arama trafiği ek ölçümü (tahmin DM1). Tahminler `tahminler.md`.
+48. saat 11 Aralık **17:30** (Ölümsüzlük 18:00'de çıkıyor, ondan önce), 7. gün 16 Aralık; film çıkınca (18–25 Aralık) arama trafiği ek ölçümü (tahmin DM1). Tahminler `tahminler.md`.
