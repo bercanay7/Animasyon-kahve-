@@ -39,6 +39,7 @@ Altyazı videoya yakılı; SRT dosyaları yine de hazır (`*_sart.tr.srt`). **SR
 | **30 Kasım, 20:00** | **Eko:** "Yalnız son sözleri tekrarlar." | Dorian 48. saati 18:00'de alınır |
 | **12 Aralık, 20:00 (cumartesi)** | **Frankenstein: "Taş, Sopa, Kurşun"** (ihlal açılışı, 7 adım; S7) | 10 Aralık'ta 11'inden kaydı (11 Aralık 18:00'de Ölümsüzlük uzun videosu çıkıyor); paket `shorts-sart/frankenstein/yayin.md` |
 | **15 Aralık, 20:00** | **Sokrates: "Kaçabilirdi. Kaçmadı."** (Gılgamış kalıbının yinelemesi, S6) | Sokrates'in 48. saati 18:00'de alınır; ayrıntı aşağıda ve `shorts-sart/sokrates/yayin.md` |
+| **21 Aralık, 20:00 (pazartesi)** | **Marcus: "Marcus Aurelius Bunu Hiç Söylemedi"** (uzun videodan bir gün önce; yanlış alıntı açılışı) | Seneca'nın 48. saati 18:00'de alınır; paket `shorts-sart/marcus/yayin.md`; "İlgili video" 22 Aralık 18:00'den sonra eklenir |
 | **4 Aralık, 20:00** | **Gılgamış şart Shorts'u** | Gılgamış uzun videosu 2 Aralık; 48. saati 4 Aralık 18:00. Frankenstein (6 Aralık) öncesi |
 
 Neden iki Narkissos Shorts'u: aynı mit, aynı çizim hattı, aynı sahneler; değişen yalnız ilk cümle ("Bugün kendine kaç kez baktın?" sorusu ↔ "Kendini tanımazsa" şartı). Serinin cevaplaması gereken soru ("kalıp mı tuttu, kanal mı?") en temiz böyle ölçülür. Tahminler `analiz/tahminler.md` (S2, S3).
