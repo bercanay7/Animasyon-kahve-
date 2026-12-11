@@ -11,6 +11,7 @@ Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), il
 | Narkissos | 7. gün | "Bugün bir camda kendine kaç kez baktın?" | 7 | 2,4 sn | 79 | **66,5** | −12 | %57,9 |
 | Dorian Gray | 7. gün | "Yaptığın her şey yüzüne değil de bir tabloya yazılsaydı… ve o tabloyu kimse görmeseydi, ne yapardın?" | 18 | 7,5 sn (tek cümle) | 78 | **56** | −22 | %56,8 |
 | Gılgamış | 48. saat (7. gün 9 Ara) | "Dört bin yıllık bir destanda bir kral, ölüme karşı aradığını buldu, eline aldı… ve bir yılana kaptırdı." | 17 | 7,6 sn (tek cümle) | 79 | **57** | −22 | %53,8 |
+| Dune Mesihi | 48. saat (11 Ara; 7. gün 16 Ara) | "Bu adam kör." | 3 | 4,7 sn (iki cümle; ikincisi iki noktalı) | 70 | **57** | −13 | %42,7 |
 | Frankenstein | 48. saat (7. gün 13 Ara) | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 10,9 sn (tek cümle) | 71 | **48** | −23 | %74,0 |
 
 ## Okuma
@@ -27,6 +28,12 @@ Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), il
 ## Tavsiye (kanca, bundan sonra)
 İlk cümle ≤ 8 kelime ve ≤ 3 sn: tek görüntü ya da tek soru. Uzun bilgi ikinci cümleye. "…" ve iki noktayla uzayan kanca cümlesi yok. (Tavsiye; 3'e 3 veri, AÇ1 ve 7. gün eklemeleriyle güçlenir ya da düşer.)
 
+## Dune Mesihi 48. saat (11 Aralık)
+- Kısa ilk cümle **ilk 10 saniyeyi kurtarmadı**: 0:10'da %70, düşen grubun düzeyi. Kayıp ilk 6 saniyede (−25), ikinci cümlede: "Ama hâlâ görüyor: kendi adına ölecek insanları." 0:10 → 0:30 ise −13, tutan grubun aralığında.
+- Ayıramadıklarımız: izleyicinin yarısı Türkiye dışından (%49,6 Türkiye), abone payı en düşük (%42,7), göz atma %64,6. Dorian'da bu bileşim 48. saati kötümser göstermişti. Hüküm 7. gün satırıyla (16 Aralık).
+- Tavsiyeye ek (aday): kısa ilk cümle yetmiyor; **ilk iki cümle** kısa ve iki noktasız olmalı.
+
 ## Eklenecek
 - 9 Aralık: Gılgamış 7. gün satırı.
 - 13 Aralık: Frankenstein 7. gün satırı (hatırlatıcı 21:30).
+- 16 Aralık: Dune 7. gün satırı (48. saat satırı 11 Aralık'ta eklendi).
