@@ -33,3 +33,9 @@ Ayrıntı: `RAPOR.md`. Geçişler `gecis.html` + `lib/` (sade gece siluet motoru
 - Sapma: G0'da figür kayayı itmiyor, yokuştan inip elini kayaya koyuyor (yukarı itmek için kayanın öbür yanına ani dönüş gerekirdi; iniş Camus'nün "dönüş yolu").
 - Sapma: Kapak B yazısı "TEK SINAV: UYUMAMAK" ("UYUMAMASI GEREKİYORDU" figürle aynı karede %18 harf yüksekliğine sığmıyordu).
 - Sapma: geçiş figürleri çoğunlukla geniş planda küçük (uyku için sakin plan); ardışık plan ölçeği kuralı geçişlerde aranmadı.
+
+## Merkez düzeltmeleri (11 Aralık)
+- İkaros kaynağı kullanıcıda yoktu: depodaki hattan yeniden kuruldu (build_vo → score.py → mix_ffmpeg → render); süre 354,61 sn ve −14,30 LUFS yayımlanan sürümle aynı. Dosya depoya girmez.
+- G1: kanatlı figürler küçük boyda kuş okunuyordu → büyütüldü, kadraja alındı.
+- Kapak B: yatan figür küçük boyda koyu yığın/ceset okunuyordu → oturduğu yerde uyuklayan figür; ekmekler yanında.
+- Kesimler doğrulandı: kararma kesimde biter, 1,2 sn önce başlar; bitişler son cümleye binmesin diye kaydırıldı (`kesim.json` not). Narkissos nergisle biter (kavram tarihi çıktı). Orfeus'un altyazısı videoya gömülü, birleşik SRT'de o bölüm boş.

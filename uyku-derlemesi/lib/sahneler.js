@@ -506,7 +506,8 @@
     } else {
       ctx.save(); kamera(ctx, 1450, 760, 1.0, 0, -40);
       col(ctx, 3, .28);
-      uyuyan(ctx, 1010, 800, 5.4, 2);
+      // 11 Ara (merkez): yatan figür küçük boyda koyu yığın/ceset okunuyordu → oturduğu yerde uyuklayan figür (başı düşmüş)
+      ctx.save(); G.yerlestir(ctx, 1330, 812, 1, 5.0); G.insan(ctx, oturan(2, 1)); ctx.restore();
       ekmekler(ctx, 1010, 800, 5.4, 99, 0, .1, 1.25);
       ctx.restore();
     }
