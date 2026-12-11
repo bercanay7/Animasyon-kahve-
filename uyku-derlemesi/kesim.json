@@ -1,5 +1,5 @@
 {
-  "not": "TASLAK (10 Aralık). Saniyeler yayımlanan videonun zamanıdır; kaynak: her projenin timeline.js'i (window.CUES; senaryo.json cümle kimlikleriyle) ve youtube.md bölüm damgaları. Yayımlanan sürelerle timeline.js DUR değeri eşleşiyor (uretim_plani.md: Sisifos 7:05, İkaros 5:55, Narkissos 8:52, Gılgamış 11:18, Prometheus 23:56), yani videonun başında ek giriş yok. Bunlar kaynak mp4 gelince doğrulanacak İDDİALARDIR: her kesim noktasında kareye ve sese bakılır (tools/montaj.py --dogrula). Kesimler cümle arasındaki sessizliğin ortasına konur. Kural: kanca hikâyenin ilk sahnesiyse kalır; hikâye dışı soru, tanıtım, yorum ve abone çağrısı ile bitiş ekranı çıkar.",
+  "not": "TASLAK (10 Aralık). Saniyeler yayımlanan videonun zamanıdır; kaynak: her projenin timeline.js'i (window.CUES; senaryo.json cümle kimlikleriyle) ve youtube.md bölüm damgaları. Yayımlanan sürelerle timeline.js DUR değeri eşleşiyor (uretim_plani.md: Sisifos 7:05, İkaros 5:55, Narkissos 8:52, Gılgamış 11:18, Prometheus 23:56), yani videonun başında ek giriş yok. Bunlar kaynak mp4 gelince doğrulanacak İDDİALARDIR: her kesim noktasında kareye ve sese bakılır (tools/montaj.py --dogrula). Kesimler cümle arasındaki sessizliğin ortasına konur. Kural: kanca hikâyenin ilk sahnesiyse kalır; hikâye dışı soru, tanıtım, yorum ve abone çağrısı ile bitiş ekranı çıkar. | MERKEZ (11 Aralık, doğrulama): kararma kesimde biter ve 1,2 sn önce başlar; bitişler son cümle sonu + ~0,15 + 1,2 sn'ye, başlangıçlar giriş kararması ilk cümleye binmesin diye öne alındı (timeline.js boşlukları). Orfeus: gömülü altyazı 248,9'da biter, soru 250,4'te başlar → 250,2.",
   "sira": [
     "G0",
     "sisifos",
@@ -20,8 +20,8 @@
   "videolar": {
     "sisifos": {
       "sure": 424.97,
-      "baslangic": 35.0,
-      "bitis": 405.3,
+      "baslangic": 34.8,
+      "bitis": 405.8,
       "cikar": [],
       "srt": "sisifos/sisifos.tr.srt",
       "kaynak": "sisifos/timeline.js CUES + senaryo.json; youtube.md '0:35 I. Korint'in kurnaz kralı'",
@@ -30,7 +30,7 @@
     "ikaros": {
       "sure": 354.61,
       "baslangic": 0.0,
-      "bitis": 320.1,
+      "bitis": 320.7,
       "cikar": [],
       "srt": "ikaros/ikaros.tr.srt",
       "kaynak": "ikaros/timeline.js CUES + senaryo.json; youtube.md '0:00 İki uyarı'",
@@ -38,8 +38,8 @@
     },
     "narkissos": {
       "sure": 531.9,
-      "baslangic": 32.9,
-      "bitis": 382.7,
+      "baslangic": 32.7,
+      "bitis": 382.9,
       "cikar": [],
       "srt": "narkissos/narkissos.tr.srt",
       "kaynak": "narkissos/timeline.js CUES + senaryo.json; youtube.md '0:33 Kehanet'",
@@ -48,7 +48,7 @@
     "orfeus": {
       "sure": 259.8,
       "baslangic": 0.0,
-      "bitis": 250.3,
+      "bitis": 250.2,
       "cikar": [],
       "srt": null,
       "kaynak": "Kullanıcının dosyası ORPHEUS.mp4 (259,8 sn, H.264 usta). Karelerden: 0–32 kanca (Meriç'te akan baş ve lir; 'Ama biz hikâyeyi başından anlatalım' başlık kartı), 246,3 nehirde baş (kapanış), ~251 'Sen olsaydın, dönüp bakar mıydın?' sorusu, ~254 künye kartı.",
@@ -57,7 +57,7 @@
     "gilgamis": {
       "sure": 677.35,
       "baslangic": 41.0,
-      "bitis": 641.2,
+      "bitis": 641.8,
       "cikar": [],
       "srt": "gilgamis/gilgamis.tr.srt",
       "kaynak": "gilgamis/timeline.js CUES + senaryo.json; youtube.md '0:40 I. Yabani adam'",
@@ -67,7 +67,7 @@
     "prometheus": {
       "sure": 1435.12,
       "baslangic": 0.0,
-      "bitis": 1404.9,
+      "bitis": 1405.45,
       "cikar": [],
       "srt": "prometheus/prometheus.tr.srt",
       "kaynak": "prometheus/timeline.js CUES + senaryo.json; youtube.md '0:43 I. Erhat'ın sorusu'",
