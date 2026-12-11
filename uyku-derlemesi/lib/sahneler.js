@@ -152,8 +152,8 @@
         icerik: c => {
           const u = clamp((t - (Wbaba - 1.6)) / (D - Wbaba + 1.6), 0, 1);
           const gel = ramp(t, Wbaba - 1.6, Wbaba + .2);
-          kanatli(c, lerp(80, 780, u), 400 + 10 * Math.sin(t * .7), 2.2, t, 0, gel);           // baba
-          kanatli(c, lerp(-170, 480, u) + 30 * Math.sin(t * .4), 280 + 14 * Math.sin(t * .6 + 1), 1.6, t, 1.3, gel); // oğul: daha yüksekte
+          kanatli(c, lerp(180, 900, u), 590 + 10 * Math.sin(t * .7), 3.8, t, 0, gel);           // baba (11 Ara: büyütüldü, küçük boyda kuş okunuyordu)
+          kanatli(c, lerp(-120, 560, u) + 30 * Math.sin(t * .4), 420 + 14 * Math.sin(t * .6 + 1), 2.9, t, 1.3, gel); // oğul: daha yüksekte
         },
       });
     };
