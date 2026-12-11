@@ -229,7 +229,7 @@
     ctx.fillStyle = mixCol('#7A5030', '#F4BC6A', br * fl); ctx.beginPath(); ctx.moveTo(x + w * .36, y); ctx.lineTo(x + w * .5, y - h * .58); ctx.lineTo(x + w * .64, y); ctx.closePath(); ctx.fill();
     ctx.fillStyle = `rgba(255,230,170,${(.6 * br * fl).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(x + w * .45, y); ctx.lineTo(x + w * .5, y - h * .34); ctx.lineTo(x + w * .55, y); ctx.closePath(); ctx.fill();
     // ışık zemine düşer
-    ctx.fillStyle = `rgba(244,188,106,${(.28 * br).toFixed(3)})`; ctx.beginPath(); ctx.moveTo(x + w * .36, y); ctx.lineTo(x + w * .64, y); ctx.lineTo(x + w * .9, y + 90); ctx.lineTo(x + w * .1, y + 90); ctx.closePath(); ctx.fill();
+    ctx.save(); ctx.translate(x + w * .5, y + 30); ctx.scale(1, .22); glow(ctx, 0, 0, w * .75, `rgba(244,188,106,${(.35 * br).toFixed(3)})`); ctx.restore();
   }
   // ── P05 · geniş · S06 · şafak öncesi Tuna kıyısı: tek ışıklı çadır ekranın ortasında; kamera çadıra yaklaşır ──
   KAYIT(KS(5), 'P05', 'geniş', 'Şafak öncesi Tuna kıyısı: çadırda kandil', (ctx, st) => {
@@ -244,7 +244,8 @@
     MAR.pennant(ctx, 800, 1262, 250, t, '#6A2A22');
     buyukCadir(ctx, t, 330, 1270, 330, 390, 1);
     ctx.strokeStyle = '#1E1A14'; ctx.lineWidth = 5; ctx.lineCap = 'round';
-    for (let x = -40; x < 1120; x += 34) { const h = 40 + 40 * hash(x * .7); ctx.beginPath(); ctx.moveTo(x, 1720); ctx.quadraticCurveTo(x + 6, 1720 - h * .6, x + 12 + Math.sin(t * 1.2 + x) * 4, 1720 - h); ctx.stroke(); }
+    { const r = rng(88); for (let i = 0; i < 26; i++) { const x = r() * 1200 - 60, y = 1640 + r() * 220, h = 26 + r() * 46, sg = r() < .5 ? -1 : 1; // dağınık ot tutamları (dizi değil: çit okunmasın)
+      for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(x + k * 6, y); ctx.quadraticCurveTo(x + k * 10, y - h * .6, x + k * 22 + sg * 8 + Math.sin(t * 1.2 + i) * 3, y - h * (1 - .2 * Math.abs(k))); ctx.stroke(); } } }
   });
 
   // ───────────────────────────── çadır içi (dikey) ─────────────────────────────
@@ -291,7 +292,9 @@
   const toW = q => O.toW(PM, q);
   function defter(ctx, t, rollX, o = {}) {
     ctx.fillStyle = '#9A7650'; ctx.fillRect(-600, -600, 2300, 3200);
-    O.papyrusN(ctx, PM, { w: PW, h: PH, lines: LINES.map(L => ({ ...L, p: 1 })), rollX, old: [] });
+    // satırlar rulonun önünde biter: görünen genişlik (rollX - x - 24) kadar harf (dipX ile ikili arama); rulonun ardına taşmaz
+    const kes = L => { const room = rollX - L.x - 24; if (room <= 0) return 0; if (MAR.dipX(L.s, L.h, 1, .26) <= room) return 1; let a = 0, b = 1; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (MAR.dipX(L.s, L.h, m, .26) <= room) a = m; else b = m; } return a; };
+    O.papyrusN(ctx, PM, { w: PW, h: PH, lines: LINES.map(L => ({ ...L, p: kes(L) })).filter(L => L.p > 0), rollX, old: [] });
     const lp = toW([PW - 60, -90]);
     ctx.save(); ctx.globalCompositeOperation = 'soft-light'; glow(ctx, lp[0] - 80, lp[1] + 160, 900, `rgba(255,214,150,${(.7 * (o.br ?? 1)).toFixed(3)})`); ctx.restore();
     MAR.oilLamp(ctx, lp[0] - 60, lp[1] - 10, 1.5, t, { br: o.br ?? 1, R: 300 });
@@ -389,10 +392,10 @@
     ctx.fillStyle = mixCol('#3E3024', '#6A5038', k);
     for (let x = -40; x < 1120; x += 15) { const yb = ufuk + 214, hh = 36 + noise1(x * .2, 9) * 5; ctx.beginPath(); ctx.moveTo(x - 6, yb); ctx.lineTo(x - 6, yb - hh); ctx.lineTo(x, yb - hh - 8); ctx.lineTo(x + 6, yb - hh); ctx.lineTo(x + 6, yb); ctx.closePath(); ctx.fill(); }
     [[-20, 900, 86, 62], [560, 880, 70, 52], [930, 920, 96, 70]].forEach(([x, y, w, h]) => MAR.rTent(ctx, x, y, w, h, .3 - .3 * k));
-    MAR.pennant(ctx, 720, 930, 150, t, '#9A3426');
+    MAR.pennant(ctx, 50, 905, 140, t, '#9A3426'); // başlardan uzakta (sol arka)
     // arka sağ: at tımarı (at durur; seyis yanında, el atın böğründe)
-    { O.horse(ctx, 900, 1000, 1.6, -1, 0, 0, { col: '#4A3426' }); const br = Math.sin(t * 3);
-      const f = O.stand(ctx, 830, 1006, 2.2, 1, O.LK.MAN1, { seed: 35, torso: .08, hN: [13 + 3 * br, 22], hF: [6, 26] }); figure(ctx, f); }
+    { O.horse(ctx, 880, 1000, 1.4, 1, 0, 0, { col: '#4A3426' }); const br = Math.sin(t * 3); // at sağa bakar, başı görünür (seyis önünde, boynunu fırçalar)
+      const f = O.stand(ctx, 975, 1008, 2.0, -1, O.LK.MAN1, { seed: 35, torso: .08, hN: [12 + 3 * br, 22], hF: [6, 26] }); figure(ctx, f); }
     // arka orta: kazan karıştıran (kollar aşağıda, çubuk kazana iner); küçük ateş taşların arasında; duman yukarı, başlardan uzak
     { const x = 500, fl = 975, stir = Math.sin(t * 2.6);
       MAR.flame(ctx, x - 62, fl - 4, 30, t, .8, 5); ctx.fillStyle = '#5A4A3A'; for (const dx of [-90, -62, -34]) { ctx.beginPath(); ctx.ellipse(x + dx, fl - 2, 12, 7, 0, 0, TAU); ctx.fill(); }
