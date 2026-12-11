@@ -1,0 +1,9 @@
+[
+ {"id": "G0", "yer": "açılış", "tts": "[softly] Bu gece hiçbir yere yetişmen gerekmiyor. Altı eski hikâye var; biri bitince öbürü başlayacak. Gözlerin kapanırsa sorun değil, hikâyeler seni bekler. İlki, kayasını her gün yeniden iten bir adam."},
+ {"id": "G1", "yer": "Sisifos → İkaros", "tts": "[softly] Sisifos'un kayası yine aşağı yuvarlandı. Bu gece onu kimse itmiyor; bırakalım orada dursun. Şimdi denizin üstüne bakalım: bir baba ve oğlu, balmumundan kanatlarla uçuyor."},
+ {"id": "G2", "yer": "İkaros → Narkissos", "tts": "[softly] İkaros denize düştü, dalgalar yavaşça kapandı. Başka bir yerde, durgun bir pınarın başında, bir genç suya eğildi. Bu kez su bir yüz gösteriyor."},
+ {"id": "G3", "yer": "Narkissos → Orfeus", "tts": "[softly] Narkissos sudaki yüzden gözünü alamadı. Şimdi bakmaması gereken bir adama geçiyoruz. Orfeus karanlıktan yukarı yürüyor; arkasına dönmemeli."},
+ {"id": "G4", "yer": "Orfeus → Gılgamış", "tts": "[softly] Orfeus arkasına baktı, Evridiki karanlıkta kayboldu. Şimdi en eski hikâyeye gidiyoruz, kil bir tablete. Gılgamış ölümsüzlüğü arıyor. Ona verilen sınav ise yalnızca uyanık kalmak."},
+ {"id": "G5", "yer": "Gılgamış → Prometheus", "tts": "[softly] Gılgamış uyanık kalamadı. Uyudu, her gün başucuna bir ekmek kondu. Belki başına gelen en insanca şey buydu. Son hikâye en uzunu: insanlara ateşi getiren titan."},
+ {"id": "G6", "yer": "kapanış", "tts": "[softly] Ateş yanmaya devam ediyor. Hikâyeler burada bitiyor. Sen uyuyabilirsin. İyi geceler."}
+]
