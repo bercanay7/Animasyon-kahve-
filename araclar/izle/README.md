@@ -21,6 +21,8 @@ araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini 4 Neon (High)"]
 | Baştan sona 0,6 sn ses kayması | kaçırdı ("1 kare/sn ile emin değilim") | kaçırdı |
 | (konulmamış) altyazıda AURELİUS, TYWİN LANNİSTER | **buldu**; merkez ve Fable kaçırmıştı | kaçırdı |
 
+| (konulmamış) 10 sn imza ile altyazı üst üste | **buldu** | — |
+
 Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un işi değil: o, bizim ölçümümüzde kalır (kelime zamanları, `alt_bant.js`, sessizlik taraması).
 
 ## Tuzaklar
