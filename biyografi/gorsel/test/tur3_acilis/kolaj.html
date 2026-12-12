@@ -15,5 +15,7 @@
 <script>
 kurCekim(document.getElementById('c'));
 (async () => { for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"', '700 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
+  window.GORSEL = { gok: '../../varlik/gok_gravur.jpg', harita: '../../varlik/harita_yunanistan.jpg', yazi: '../../varlik/yazi_ornegi.jpg', mozaik: '../../varlik/mozaik_zemin.jpg', tas: '../../varlik/mozaik_tas_altin.jpg' };
+  await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
   window.READY = true; if (!new URLSearchParams(location.search).has('render')) { const t0 = performance.now() / 1000; const loop = () => { renderAt((performance.now() / 1000 - t0) % DUR); requestAnimationFrame(loop); }; loop(); } })();
 </script></body></html>

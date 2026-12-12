@@ -86,7 +86,7 @@ function filmCiz(ctx, t) {
 const NOTEXT = typeof location !== 'undefined' && new URLSearchParams(location.search).has('notext');
 const YAZI = { font: px => `400 ${px}px "Bebas Neue"`, renk: '#efe6d2', panel: 'rgba(20,16,12,.0)', ymax: 880 };
 function etiket(ctx, s, x, y, a = 1, o = {}) {
-  if (NOTEXT || !s || a <= 0) return;
+  if (NOTEXT || !s || a <= 0) return; if (!o.font) s = String(s).toLocaleUpperCase('tr');   // Bebas yalnız büyük harf: Türkçe büyük harf dönüşümü (ş → Ş, i → İ)
   const px = o.px || 56; ctx.save(); ctx.globalAlpha = clamp(a); ctx.font = o.font || YAZI.font(px); ctx.textAlign = o.align || 'left'; ctx.textBaseline = 'middle';
   if (o.ls != null) ctx.letterSpacing = o.ls + 'px'; else ctx.letterSpacing = '4px';
   y = Math.min(y, YAZI.ymax - px / 2);

@@ -49,15 +49,21 @@ plan('Z2', 'C02@elina-0.3', 'orta', (R, st) => {
 
 // Z3 ayrıntı: üç belge; E ve M damgası; "üç"te geri çekilme
 plan('Z3', 'C02@e-0.45', 'ayrinti', (R, st) => {
-  R.kat(0, .5, 0); R.ton(YOL.rect(-1500, -1500, 5000, 4000), .3, 1, { kenar: false });
-  R.kat(1, 1, .7); const r = rng(21); for (let i = 0; i < 46; i++) { const a = r() * TAU, d = 700 + r() * 900, x = 960 + Math.cos(a) * d * 1.3, y = 540 + Math.sin(a) * d * .8, rr = (r() - .5) * .8;
-    R.ton(YOL.poly([[-210, -150], [210, -150], [210, 150], [-210, 150]].map(([px, py]) => [x + px * Math.cos(rr) - py * Math.sin(rr), y + px * Math.sin(rr) + py * Math.cos(rr)])), .78 + r() * .14); }
+  // v3 (Tur 7): krem palet; koyu ceviz masa (tramlı damar); arşivde gerçek kamu malı parçalar (1620 yazı örneği, 16. yy harita); masa lambası ışık havuzu;
+  // kâğıtlar katman gölgesiyle masadan kalkık; ön planda koyu hokka ve tüy kalem (çerçeve); kehribar mühür mumu
+  const t = st.t; R.palet('krem'); R.havuz(560, 300, 980, { kar: .55, isi: .2, renk: '255,220,160' });
+  R.kat(0, .5, 0); R.dolgu(YOL.rect(-1500, -1500, 5000, 4000), 'rgb(58,40,28)'); for (let i = 0; i < 40; i++) R.cizgi(YOL.sp([[-1500, -1400 + i * 110], [0, -1380 + i * 110 + Math.sin(i) * 30], [1500, -1400 + i * 110 + Math.cos(i * 1.3) * 40], [3500, -1390 + i * 110]], false, .8), 3, .12, .35);
+  const rot = (x, y, rr, w, h) => YOL.poly([[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([px, py]) => [x + px * Math.cos(rr) - py * Math.sin(rr), y + px * Math.sin(rr) + py * Math.cos(rr)]));
+  R.kat(1, 1, .7); const r = rng(21); for (let i = 0; i < 40; i++) { const a = r() * TAU, d = 700 + r() * 900, x = 960 + Math.cos(a) * d * 1.3, y = 540 + Math.sin(a) * d * .8, rr = (r() - .5) * .8;
+    const P = rot(x, y, rr, 420, 300); R.ton(P, .78 + r() * .14); if (i % 5 === 0) R.resim(i % 2 ? 'yazi' : 'harita', null, P, [x - 260, y - 190, 520, 380], { mod: 'multiply', a: .85 }); else if (i % 3 === 0) SET.yaziSatir(R, x - 160, y - 80, 320, 4, .45, i, 34); }
   R.kat(2, 1, 1);
+  { const P = rot(300, 760, .18, 640, 470); R.ton(P, .9); R.resim('harita', null, P, [-40, 520, 680, 480], { mod: 'multiply' }); }       // gerçek harita parçası
+  { const P = rot(1560, 300, -.14, 600, 440); R.ton(P, .92); R.resim('yazi', null, P, [1250, 80, 620, 460], { mod: 'multiply' }); }       // gerçek yazı örneği (1620)
   for (const [ad, x, y, rr] of [['Elina Makropulos', 640, 420, -.12], ['Ellian MacGregor', 1240, 400, .09], ['Eugenia Montez', 960, 700, -.03]]) {
-    R.ton(YOL.poly([[-280, -180], [280, -180], [280, 180], [-280, 180]].map(([px, py]) => [x + px * Math.cos(rr) - py * Math.sin(rr), y + px * Math.sin(rr) + py * Math.cos(rr)])), .93);
-    SET.yaziSatir(R, x - 210, y - 110, 420, 4, .45, ad.length, 30); R.yazi(ad, x, y + 90, 50, .15, { font: 'italic 600 50px "Cormorant Garamond"', rot: rr }); }
+    R.ton(rot(x, y, rr, 560, 360), .94, 1, { kw: 8 }); SET.yaziSatir(R, x - 210, y - 110, 420, 4, .45, ad.length, 30); R.yazi(ad, x, y + 90, 50, .15, { font: 'italic 600 50px "Cormorant Garamond"', rot: rr }); }
   R.kat(3, 1, 0); for (const [h, ad, x] of [['E', 'E', 820], ['M', 'M', 1100]]) { const u = EY(st, ad, .18, E.out2); if (u <= 0) continue; const s = lerp(1.5, 1, u);
     R.yazi(h, x, 560, 300 * s, 0, { font: `700 ${Math.round(300 * s)}px "Cormorant Garamond"`, vurgu: true }); }
+  R.kat(4, 1.3, .9); BIZ.cerceve(R, 'kitap', t);
 }, { eylem: [{ at: 'C02@e', ad: 'E', roiW: [700, 420, 240, 280] }, { at: 'C02@m', ad: 'M', roiW: [980, 420, 240, 280] }, { at: 'C02@üç', ad: 'geri', roi: [0, 0, 1920, 1080], kamera: true }],
   kam: [['lt:0', { x: 960, y: 560, z: 1.12 }], ['C02@üç', { x: 960, y: 560, z: 1.14 }], ['C02@diyor', { x: 960, y: 560, z: .45 }, E.out3]] });
 

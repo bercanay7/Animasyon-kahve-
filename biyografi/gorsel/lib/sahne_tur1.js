@@ -26,7 +26,7 @@ plan('P1', 0, 'genis', (R, st) => {
   R.kat(4, 1.35, .9); R.ton(YOL.sp([[-200, 1120], [120, 900], [300, 960], [520, 1080], [600, 1300], [-200, 1300]]), .1);   // ön plan kaya/çalı
 }, { eylem: [{ at: 'B06@hekimi', ad: 'yuru', roiW: [990, 560, 400, 200], p: .8 }, { at: 'B06@kuleye', ad: 'pencere', roiW: [1366, 270, 108, 160], p: .8 }, { at: 'B06@attırıyor', ad: 'kapi', roiW: [1370, 640, 100, 100], p: .8 }],
   kam: [[0, { x: 1080, y: 520, z: 1.0 }], ['B06@kuleye', { x: 1260, y: 460, z: 1.16 }], ['B06@Elina', { x: 1320, y: 440, z: 1.22 }]],
-  ust: (g, st) => etiket(g, 'PRAG, 1601', 120, 140, clamp(st.lt / .4) * clamp((3.6 - st.lt) / .4), { px: 60, golge: 'rgba(0,0,0,.6)' }) });
+  ust: (g, st) => etiket(g, 'PRAG · 1601', 120, 140, clamp(st.lt / .4) * clamp((3.6 - st.lt) / .4), { px: 60, golge: 'rgba(0,0,0,.6)' }) });   // Tur 7: bütün filmde tek biçim 'PRAG · 1601'
 
 // ── P2 orta: Elina babasının yazılarını alır ve kaçar ──
 plan('P2', 'B06@Elina-0.3', 'orta', (R, st) => {

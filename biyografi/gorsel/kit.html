@@ -9,12 +9,13 @@
 // Karakter kiti sayfası: ?v=yas (yaş dizisi) | erkek | donem | yuru (yürüyüş/koşu fazları). renderAt(t): t yürüyüş zamanı.
 const cv = document.getElementById('c'), g = cv.getContext('2d'), Q = new URLSearchParams(location.search), V = Q.get('v') || 'yas';
 function zemin() { g.fillStyle = '#e9dfc8'; g.fillRect(0, 0, 1920, 1080); g.fillStyle = '#d9cdb2'; g.fillRect(0, 900, 1920, 180); }
-function yazi(s, x, y, px = 34) { g.save(); g.font = `400 ${px}px "Bebas Neue"`; g.fillStyle = '#3a2f25'; g.textAlign = 'center'; g.fillText(s, x, y); g.restore(); }
+function yazi(s, x, y, px = 34) { s = String(s).toLocaleUpperCase('tr'); g.save();   // Bebas Neue: küçük harfli Türkçe karakter (ş) büyük harfe düşmüyordu ("YAş")
+   g.font = `400 ${px}px "Bebas Neue"`; g.fillStyle = '#3a2f25'; g.textAlign = 'center'; g.fillText(s, x, y); g.restore(); }
 window.renderAt = t => {
   zemin();
   if (V === 'yas' || V === 'erkek') {
     const cins = V === 'erkek' ? 'e' : 'k', yaslar = [0, .15, .3, .45, .6, .8, 1], ad = ['7', '12', '17', '25', '40', '60', '75'];
-    yaslar.forEach((y, i) => { const x = 170 + i * 263; KISI.ciz(g, { x, y: 900, boy: 640, yas: y, cins, f: 1, imza: cins === 'k' ? 'toka' : 'bros', donem: y < .2 ? 'cocuk' : (cins === 'e' ? 'cubbe' : '1600'), kolO: [.25 + y * .2, .4 + y * .4] }); yazi('yaş ~' + ad[i], x, 970); });
+    yaslar.forEach((y, i) => { const x = 170 + i * 263; KISI.ciz(g, { x, y: 900, boy: 640, yas: y, cins, f: 1, imza: cins === 'k' ? 'toka' : 'bros', donem: y < .2 ? 'cocuk' : (cins === 'e' ? 'cubbe' : '1600'), kolO: [.25 + y * .2, .4 + y * .4] }); yazi(('yaş ~' + ad[i]).toLocaleUpperCase('tr'), x, 970); });
   } else if (V === 'donem') {
     [['cocuk', .1], ['1600', .3], ['1816', .4], ['1870', .55], ['1920', .5], ['1600', .9]].forEach(([d, y], i) => { const x = 200 + i * 300; KISI.ciz(g, { x, y: 900, boy: 640, yas: y, cins: 'k', donem: d, imza: 'toka', kolO: [.3, .6] }); yazi(d + ' · ' + y, x, 970); });
   } else if (V === 'tur2') {

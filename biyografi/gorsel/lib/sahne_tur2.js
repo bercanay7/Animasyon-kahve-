@@ -21,7 +21,7 @@ plan('Q1', 0, 'genis', (R, st) => {
   // pencere sırası soldan sağa yanar (sarayı)
   const t0 = E_(st, 'pencere'); for (let i = 0; i < 16; i++) { R.ton(YOL.rect(410 + i * 46, k.zy - 220, 14, 26), .08, 1, { kenar: false }); const a = E.out3(clamp((t - t0 - i * .035) / .2)); if (a > 0) R.vurgu(YOL.rect(410 + i * 46, k.zy - 220, 14, 26), a); }   // karanlıktan ışığa (Tur 2 bulgu 1)
   R.kat(4, 1.3, .9); R.ton(YOL.sp([[-200, 1140], [160, 930], [360, 990], [560, 1110], [640, 1300], [-200, 1300]]), .12);
-  R.kat(5, 0, .6); BSET.damga(R, "PRAG · 1600'LER", 360, 170, t, E_(st, 'damga'), { px: 76 });
+  R.kat(5, 0, .6); BSET.damga(R, 'PRAG · 1601', 300, 170, t, E_(st, 'damga'), { px: 76 });
 }, { eylem: [{ at: 'B01@sarayı', ad: 'pencere', roiW: [400, 470, 760, 60], p: .8 }, { at: 'B01@bin', ad: 'damga', roi: [100, 90, 520, 160] }],
   kam: [[0, { x: 900, y: 500, z: 1.0 }], ['B01@imparator', { x: 960, y: 470, z: 1.1 }]] });
 
@@ -74,7 +74,8 @@ plan('Q4', 'B02@yazıyor-0.25', 'ayrinti', (R, st) => {
 // ── Q5 orta: imparator zehirden korkar; kapıda kızı belirir; "önce" şişeyi kızın yönüne iter ──
 plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  R.kat(0, .5, 0); BSET.sarayIc(R, t, { hali: true });
+  R.havuz(460, 420, 820, { kar: .5, isi: .22, renk: '255,214,150' });   // v3: tek ışık havuzu (soldaki pencere); figür gölgeleri sağa düşer
+  R.kat(0, .5, 0); BSET.sarayIc(R, t, { pencereler: [340], harita: [1420, 170, 300, 210] });
   // arka kapı: kızı'da aralanır, ışık kaması; eşikte küçük Elina (toka)
   const DX = 1080, DW = 250; const kp = EY(s2, 'kapi', .5); R.ton(YOL.rect(DX - 30, 270, DW + 60, 620), .3); R.ton(YOL.rect(DX, 300, DW, 580), .16, 1);
   if (kp > 0) { R.ton(YOL.poly([[DX, 300], [DX + DW * kp, 300], [DX + DW * kp, 880], [DX, 880]]), .86, 1, { kenar: false });
@@ -84,8 +85,9 @@ plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   const it = EY(s2, 'it', .55, E.out2), fx = lerp(680, 920, it);
   R.acik(YOL.P(q => { q.moveTo(fx - 26, 640); q.quadraticCurveTo(fx - 34, 590, fx - 10, 576); q.lineTo(fx - 8, 548); q.lineTo(fx + 8, 548); q.lineTo(fx + 10, 576); q.quadraticCurveTo(fx + 34, 590, fx + 26, 640); q.closePath(); }), 3);
   const k = EY(s2, 'kork', .3);
-  R.kisi({ ...RUDOLF, yas: .97, x: 380, y: 900, boy: 620, f: 1, poz: 'otur', egim: -.16 * k + .1 * it, kolO: [lerp(lerp(.6, 1.0, k), .85, it), lerp(lerp(.9, 1.5, k), .4, it)], kolA: [.4, 1.1], basEgim: -.1 * k });
+  R.kisi({ ...RUDOLF, yas: .97, x: 380, y: 900, boy: 620, f: 1, poz: 'otur', egim: -.16 * k + .1 * it, kolO: [lerp(lerp(.6, .75, k), .85, it), lerp(lerp(.9, 2.1, k), .4, it)], kolA: [.4, 1.1], basEgim: -.1 * k });
   R.kisi({ ...HEKIM, x: 1540, y: 900, boy: 620, f: -1, kolO: [.15, .5], kolA: [.1, .4] });
+  R.kat(4, 1.4, .8); BIZ.cerceve(R, 'perde', t);   // v3: koyu ön plan çerçevesi
 }, { eylem: [{ at: 'B03@korkuyor', ad: 'kork', roiW: [380, 330, 300, 300] }, { at: 'B03@kızı', ad: 'kapi', roiW: [1060, 300, 300, 580], p: .5 }, { at: 'B03@önce', ad: 'it', roiW: [620, 520, 360, 140] }],
   kam: [['lt:0', { x: 900, y: 560, z: 1.04 }], [once('B03@korkuyor'), { x: 760, y: 560, z: 1.1 }], [once('B03@kızı'), { x: 860, y: 560, z: 1.08 }], [once('B03@önce'), { x: 820, y: 600, z: 1.14 }]] });
 

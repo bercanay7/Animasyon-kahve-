@@ -5,33 +5,37 @@
 'use strict';
 const fT = t => (RESSAM && RESSAM.pozT ? RESSAM.pozT(t) : t);
 const once = (at, d = .35) => at + '-' + d;
-const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'pelerin', baston: false };
+const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'pelerin', baston: false };   // v3: Bizans diademi
 
-// R1 geniş: şehir yanıyor (ilk kare alev); "yanıyor"da alev büyür; "kale"de damga
+// R1 geniş: şehir yanıyor (ilk kare alev). v3 (Tur 7): gece paleti, gravür gök (kamu malı Hollar taraması, çarpma), ışık havuzu yangında,
+// ikinci sıcak ton alev + kıvılcım, düzensiz duman sütunları, kalın Konstantin sütunu (minare okuması kalktı), koyu teras ön planı.
 plan('R1', 0, 'genis', (R, st) => {
-  const t = st.t, b = .55 + .45 * EY(st, 'alev', .4);
-  R.kat(0, .2, 0); R.tonGrad(YOL.rect(-500, -500, 3000, 1500), .03, .2, -100, 760); BSET.belge(R, -300, -200, 2600, 800, { a: .1, tohum: 5, v: .6 });
-  R.kat(1, .35, .3); for (const [x, s, k] of [[420, 1.1, 1], [1100, 1.4, 2], [1500, .9, 3]]) BIZ.duman(R, x, 560, s * b, t, k);
-  R.kat(2, .7, .8); BIZ.sehir(R, t, {});
-  for (const [x, s, k] of [[330, .9, 4], [800, 1.2, 5], [1180, 1.5, 6], [1720, .8, 7]]) { R.isik(x, 560, 380 * s * b, .7 * b); BIZ.alev(R, x, 590, s * b, t, k, .97); }
-  R.kat(3, 1.3, .9); R.ton(YOL.sp([[-300, 1110], [300, 900], [700, 960], [1100, 1080], [1300, 1300], [-300, 1300]]), .1);
-  R.kat(5, 0, .6); BSET.damga(R, 'KONSTANTİNOPOLİS · 532', 620, 170, t, E_(st, 'damga'), { px: 96, v: .9 });
-}, { eylem: [{ at: 'A01@kale', ad: 'damga', roi: [100, 80, 760, 160] }, { at: 'A01@yanıyor', ad: 'alev', roiW: [1000, 300, 400, 320], p: .7 }],
-  kam: [[0, { x: 1000, y: 520, z: 1.06 }], ['A01@içinden', { x: 960, y: 520, z: 1.12 }]] });
+  const t = st.t, b = .6 + .4 * EY(st, 'alev', .4);
+  R.palet('gece'); R.havuz(1150, 600, 760 * (1 + .04 * Math.sin(t * 9)), { kar: .5, isi: .28 + .1 * b, renk: '255,150,70' });
+  // gök: yukarıda gece, ufukta yangının turuncusu (arkadan ışık: şehir siluet okunur)
+  R.kat(0, .15, 0); R.dolgu(YOL.rect(-600, -600, 3200, 1400), g => { const gr = g.createLinearGradient(0, -100, 0, 720); gr.addColorStop(0, 'rgb(16,15,22)'); gr.addColorStop(.55, 'rgb(74,42,32)'); gr.addColorStop(.85, `rgb(${Math.round(170 + 40 * b)},${Math.round(84 + 20 * b)},40)`); gr.addColorStop(1, 'rgb(220,120,52)'); return gr; });
+  R.resim('gok', [0, 0, 1600, 760], YOL.rect(-600, -600, 3200, 1330), [-600, -620, 3200, 1500], { mod: 'multiply', a: .5 });
+  R.kat(1, .35, .3); for (const [x, s, k] of [[380, 1.1, 1], [1120, 1.5, 2], [1620, 1.0, 3]]) BIZ.duman(R, x, 600, s * (.8 + .2 * b), t, k);
+  R.kat(2, .7, .8); BIZ.sehir(R, t, { sutunX: 1440, sutunH: 380, hipX: 1540, siluet: true });   // sütun sağda: damga ile çakışmasın
+  R.kat(3, .7, 0); for (const [x, s, k] of [[300, .8, 4], [1070, 1.35 * b, 6], [1250, 1.0 * b, 7], [1760, .7, 8]]) BIZ.alev(R, x, 590, s, t, k);
+  R.kat(4, 1.2, .6); BIZ.su(R, t, 740, [[1150, 1.4], [320, .8], [1760, .7]]);
+  R.kat(5, 0, .6); BSET.damga(R, 'KONSTANTİNOPOLİS · 532', 640, 170, t, E_(st, 'damga'), { px: 96, v: .9 });
+}, { eylem: [{ at: 'A01@kale', ad: 'damga', roi: [100, 80, 1080, 180] }, { at: 'A01@yanıyor', ad: 'alev', roiW: [960, 330, 420, 330], p: .7 }],
+  kam: [[0, { x: 1000, y: 540, z: 1.06 }], ['A01@içinden', { x: 980, y: 530, z: 1.12 }]] });
 
 // R2 orta: yaşlı imparator kapıdan çıkar; "kılıcı"nda boş elini açar; "adamları"nda iki yandaki muhafız kesikleri düşer; "kimse"de kamera geri çekilir
 plan('R2', 'A01@içinden-0.15', 'orta', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  R.kat(0, .4, 0); R.tonGrad(YOL.rect(-800, -600, 3600, 1800), .05, .22, -100, 800);
-  for (const [x, k] of [[300, 1], [1600, 2]]) { BIZ.duman(R, x, 500, 1.2, t, k); R.isik(x, 520, 420, .6); BIZ.alev(R, x, 560, 1.1, t, k + 3, .97); }
+  R.palet('gece'); R.havuz(960, 560, 620, { kar: .6, isi: .3, renk: '255,150,70' });
+  R.kat(0, .4, 0); R.tonGrad(YOL.rect(-800, -600, 3600, 1800), .05, .22, -100, 800); R.resim('gok', [0, 0, 1600, 760], YOL.rect(-800, -600, 3600, 1100), [-800, -620, 3600, 1600], { mod: 'multiply', a: .45 });
+  for (const [x, k] of [[300, 1], [1600, 2]]) { BIZ.duman(R, x, 500, 1.2, t, k); BIZ.alev(R, x, 600, 1.0, t, k + 3); }
   R.kat(1, .8, .8); BIZ.kapi(R, 960, 900, 380, 580); R.ton(YOL.rect(-800, 900, 3600, 700), .28);
-  // muhafızlar: kesik kâğıt; adamları'nda sayfadan KALDIRILIR (büyür, gölgesi uzar, yukarı çekilip çıkar). Devrilen beden ölüm okunuyordu (Tur 3 bulgu 3)
-  const d = EY(s2, 'adam', .5, E.in2);
-  for (const [x, f] of [[640, 1], [1280, -1]]) { if (d >= 1) continue; R.kat(f > 0 ? 3 : 4, 1, .8 + d * 2.5); const k = KISI.yap({ cins: 'e', yas: .45, donem: '532', x: 0, y: 0, boy: 470, f, kolO: [.2, .4] });
-    const m = new DOMMatrix().translate(x, 900 - d * 900).scale(1 + d * .25).rotate(f * d * 8); BSET.parca(R, { koyu: KISI.donustur(k.koyu, m), acik: KISI.donustur(k.acik, m), vurgu: KISI.donustur(k.vurgu, m), boy: 470 }); }
+  // muhafızlar: adamları'nda kesik kâğıt sayfanın dışına YANA çekilir (ayaklar zeminde kalır; Tur 7: kaldırma "asılı figür" okunuyordu)
+  const d = EY(s2, 'adam', .55, E.in2);
+  R.kat(3, 1, 1); for (const [x, f] of [[640, 1], [1280, -1]]) { if (d >= 1) continue; R.kisi({ cins: 'e', yas: .45, donem: '532', x: x - f * d * 900, y: 900, boy: 470, f, kolO: [.15, .35], kolA: [.1, .3] }); }
   R.kat(2, 1, 1);
   const t0 = E_(st, 'cik'), u = Math.max(0, ft - t0), x = 960 - u * 70, el = EY(s2, 'kilic', .35);
-  R.kisi({ ...IMP, yas: .9, x, y: 900 + Math.min(1, u) * 30, boy: 600 + Math.min(1, u * .5) * 60, f: -1, poz: ft > t0 ? 'yuru' : 'dur', surun: true, faz: u * 1.1, go: clamp(u / .4), kolO: [lerp(.15, .55, el), lerp(.3, .55, el)], kolA: [.1, .3] });   // boş el bel hizasında açılır (omuz hizasında düz kol: selam okuması)
+  R.kisi({ ...IMP, yas: .9, x, y: 900 + Math.min(1, u) * 30, boy: 600 + Math.min(1, u * .5) * 60, f: -1, poz: ft > t0 ? 'yuru' : 'dur', surun: true, faz: u * 1.1, go: clamp(u / .4), kolO: [lerp(-.08, .12, el), .45], kolA: [lerp(-.1, .1, el), .4] });   // v3: kollar aşağıda, bedenden biraz açılır (boş eller); öne uzanan kol yok (selam riski)
 }, { eylem: [{ at: 'A01@çıkıyor', ad: 'cik', roiW: [780, 300, 360, 640] }, { at: 'A01@kılıcı', ad: 'kilic', roiW: [620, 500, 300, 260] }, { at: 'A01@adamları', ad: 'adam', roiW: [500, 400, 300, 600], p: .8 }, { at: 'A01@kimse', ad: 'geri', roi: [0, 0, 1920, 1080], kamera: true }],
   kam: [['lt:0', { x: 960, y: 560, z: 1.12 }], [once('A01@kimse', .05), { x: 900, y: 560, z: 1.16 }], ['A01@kimse+0.7', { x: 900, y: 520, z: .82 }], ['A02', { x: 900, y: 520, z: .8 }]] });
 
