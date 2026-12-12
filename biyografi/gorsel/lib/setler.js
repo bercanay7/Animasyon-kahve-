@@ -30,10 +30,16 @@ const BSET = (() => {
     R.ton(P.rect(-400, 540, 2800, 330), .3, 1, { tram: .25 }); for (let i = 0; i < 12; i++) { R.ton(P.rect(-180 + i * 200, 576, 168, 250), .36, 1, { kw: 4 }); R.ton(P.rect(-164 + i * 200, 592, 136, 218), .32, 1, { kenar: false, tram: .2 }); }
     R.ton(P.rect(-400, 530, 2800, 18), .24);
     for (const x of (o.pencereler || [340, 1360])) { const kem = P.P(q => { q.moveTo(x, 540); q.lineTo(x, 230); q.arc(x + 100, 230, 100, Math.PI, 0); q.lineTo(x + 200, 540); q.closePath(); });
-      R.ton(kem, .86); R.klipYol(kem); for (let k = -6; k < 8; k++) { R.cizgi(P.poly([[x + k * 40, 540], [x + k * 40 + 320, 220]], false), 2.5, .35, .8); R.cizgi(P.poly([[x + k * 40 + 200, 540], [x + k * 40 - 120, 220]], false), 2.5, .35, .8); } R.klipBitir();
+      if (o.manzara) { R.klipYol(kem); R.dolgu(P.rect(x, 120, 200, 420), g => { const gr = g.createLinearGradient(0, 130, 0, 540); gr.addColorStop(0, 'rgb(170,186,196)'); gr.addColorStop(.7, 'rgb(222,218,202)'); gr.addColorStop(1, 'rgb(236,224,196)'); return gr; });   // v5 (Tur 10): pencereden serin gök (sıcak iç mekâna karşı)
+        for (const [yy, v, h] of [[390, .64, 30], [430, .5, 44]]) { const r2 = rng(yy); R.ton(P.P(q => { q.moveTo(x - 10, 560); let xx = x - 10; while (xx < x + 220) { const w = 18 + r2() * 26, hh = h * (.5 + r2() * .6); q.lineTo(xx, yy - hh); q.lineTo(xx + w * .5, yy - hh - w * .3); q.lineTo(xx + w, yy - hh); xx += w; } q.lineTo(x + 220, 560); q.closePath(); }), v, 1, { kenar: false }); }   // uzak çatılar (iki kademe, sivri kule yok)
+        R.klipBitir(); } else R.ton(kem, .86);
+      R.klipYol(kem); for (let k = -6; k < 8; k++) { R.cizgi(P.poly([[x + k * 40, 540], [x + k * 40 + 320, 220]], false), 2.5, .35, .8); R.cizgi(P.poly([[x + k * 40 + 200, 540], [x + k * 40 - 120, 220]], false), 2.5, .35, .8); } R.klipBitir();
       R.ton(P.P(q => { q.rect(x - 40, 120, 280, 440); q.moveTo(x, 540); q.lineTo(x + 200, 540); q.lineTo(x + 200, 230); q.arc(x + 100, 230, 100, 0, Math.PI, true); q.lineTo(x, 540); q.closePath(); }), .26, 1, { kw: 5 });   // pencere kemeri (kafesi saran kâğıt)
       R.dolgu(P.poly([[x, 540], [x + 200, 540], [x + 560, 1100], [x + 120, 1100]]), 'rgba(255,232,180,.16)'); }   // döşemeye düşen ışık kaması
-    R.ton(P.rect(-400, 860, 2800, 600), .3, 1, { kenar: false }); for (let i = -12; i < 14; i++) R.cizgi(P.poly([[960 + i * 70, 860], [960 + i * 150, 1300]], false), 2, .2, .6);
+    R.ton(P.rect(-400, 860, 2800, 600), .3, 1, { kenar: false });
+    if (o.doseme) for (let j = 0; j < 7; j++) for (let i = -14; i < 15; i++) if ((i + j) % 2) { const y0 = 860 + j * j * 7 + j * 22, y1 = 860 + (j + 1) * (j + 1) * 7 + (j + 1) * 22, k0 = 1 + j * .55, k1 = 1 + (j + 1) * .55;
+      R.ton(P.poly([[960 + i * 70 * k0, y0], [960 + (i + 1) * 70 * k0, y0], [960 + (i + 1) * 70 * k1, y1], [960 + i * 70 * k1, y1]]), .38, 1, { kenar: false }); }   // v5: dama taş döşeme, perspektifte
+    for (let i = -12; i < 14; i++) R.cizgi(P.poly([[960 + i * 70, 860], [960 + i * 150, 1300]], false), 2, .2, .6);
     for (let k = 0; k < 4; k++) R.cizgi(P.poly([[-400, 880 + k * k * 26], [2400, 880 + k * k * 26]], false), 2, .22, .5);
     for (let i = 0; i < 8; i++) R.ton(P.rect(-300 + i * 340, -60, 56, 110), .16, 1, { tram: .3 }); R.ton(P.rect(-400, 34, 2800, 30), .18);   // kiriş tavan
     if (o.harita) { const [x, y, w, h] = o.harita; R.ton(P.rect(x - 22, y - 22, w + 44, h + 44), .2); R.ton(P.rect(x, y, w, h), .9, 1, { kenar: false }); R.resim('harita', null, P.rect(x, y, w, h), [x, y, w, h], { mod: 'multiply' }); }
@@ -47,6 +53,13 @@ const BSET = (() => {
       R.ton(P.rect(fx - kal, fy + sh, sw + 2 * kal, kal * .3), v - .04, 1, { kenar: false }); }
     for (let i = -3; i <= 3; i++) R.cizgi(P.poly([[cx + i * w * .04, ufuk + h * .12], [cx + i * w * .5, y + h + 10]], false), 1.6, .4, .35);   // döşeme çizgileri ufka koşar
     R.klipBitir(); }
+  // v5 (Tur 10): duvar örtüsü: gerçek 16. yy kadifesi (Met 227208, kamu malı; madalyonsuz kırpım), üstte çubuk, altta saçak, kıvrım gölgeleri; ışık soldan
+  function kadife(R, x, y, w, h, t = 0) { const yol = P.P(q => { q.moveTo(x, y); q.lineTo(x + w, y); for (let i = 6; i >= 0; i--) q.lineTo(x + w * i / 6, y + h + (i % 2 ? 10 : 0)); q.closePath(); });
+    R.ton(yol, .3, 1, { kw: 3 }); const th = w * 577 / 640; for (let yy = y; yy < y + h + 12; yy += th) R.resim('kadife', null, yol, [x, yy, w, th], { a: .85 });   // görsel en boy oranı korunur, gerekirse alta ikinci boy
+    R.dolgu(yol, g => { const gr = g.createLinearGradient(x, 0, x + w, 0); for (let i = 0; i <= 6; i++) { gr.addColorStop(i / 6, `rgba(20,8,6,${i % 2 ? .05 : .32})`); } return gr; });   // kıvrımlar
+    R.dolgu(yol, g => { const gr = g.createLinearGradient(x, 0, x + w, 0); gr.addColorStop(0, 'rgba(255,220,170,.18)'); gr.addColorStop(1, 'rgba(0,0,0,.25)'); return gr; });   // soldan ışık
+    R.koyu({ l: [P.rect(x - 24, y - 16, w + 48, 16), P.ell(x - 28, y - 8, 12, 12), P.ell(x + w + 28, y - 8, 12, 12)] }, { pay: 3, payA: .5 });   // çubuk
+    for (let i = 0; i < w / 9; i++) R.cizgi(P.poly([[x + 4 + i * 9, y + h + (Math.floor(i * 9 / (w / 6)) % 2 ? 10 : 0)], [x + 4 + i * 9 + Math.sin(t + i) * 1.5, y + h + 26]], false), 2, .7, .8); }
   // taht: yüksek sırtlık (düz, hilal/haç yok), oturak, iki yan kol
   function taht(R, x, y, s = 1) { R.ton(P.poly([[x - 140 * s, y], [x - 140 * s, y - 560 * s], [x - 100 * s, y - 600 * s], [x + 20 * s, y - 600 * s], [x + 40 * s, y - 560 * s], [x + 40 * s, y]]), .2);
     R.ton(P.rect(x - 150 * s, y - 280 * s, 330 * s, 50 * s), .16); R.ton(P.rect(x + 150 * s, y - 280 * s, 26 * s, 280 * s), .16); }
@@ -60,7 +73,7 @@ const BSET = (() => {
   // yorgan kalçadan ayak ucuna kadar örter ve yatak eteğiyle yere iner (yorgan altındaki bacak görünmez)
   function yorgan(R, x, y, w = 640, kab = 0) { R.ton(P.sp([[x - w / 2 - 10, y - 60 - kab * 30], [x - w / 2 + 240, y - 120 - kab * 20], [x + w / 2 - 40, y - 96], [x + w / 2 + 14, y - 50], [x + w / 2 + 10, y + 40], [x - w / 2 - 20, y + 40]], true, .7), .74);
     R.ton(P.rect(x - w / 2 - 20, y + 30, w + 30, 60), .62); }   // kısa etek, ayaklar görünür (yere inen etek sanduka okundu)
-  return { parca, belge, damga, enfilad, gok, sarayIc, taht, masa, pencere, yatak, yorgan };
+  return { parca, belge, damga, enfilad, kadife, gok, sarayIc, taht, masa, pencere, yatak, yorgan };
 })();
 
 // Tur 1 setleri (sahne_tur1.js'ten taşındı): bulutlar, Prag tepesi, oda, masa, mum, el yazısı satırı, çağ zeminleri
