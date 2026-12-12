@@ -28,6 +28,13 @@ araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini 4 Neon (High)"]
 
 Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un işi değil: o, bizim ölçümümüzde kalır (kelime zamanları, `alt_bant.js`, sessizlik taraması).
 
+## Uzun döngüden dersler (Marcus Shorts, 6 tur, 12 Aralık)
+- İsabet: ~24 olgusal iddianın ~20'si karede doğrulandı (~%85). Yanıldığı yer küçük ayrıntı (harf, noktalama) ve kenarda ya da yatık metin.
+- İstem diyalog olarak yazılır: önceki turda neyin kabul, neyin ret edildiği gerekçesiyle verilir; "kalmadıysa 'kalmadı' de" cümlesi uydurma öneriyi keser.
+- Neon "hazır" deyince son tarama Carbon'la yapılır: Neon'un kendi bulduğu çerçeve çizgisi sorununu sonradan "kalmadı" diye geçti, Carbon yakaladı.
+- Yavaşlatma senkronda büyük sapmayı doğru yerde buluyor (TYWIN, 0,25–0,33 sn), tek sözcükte ±0,1 sn gürültülü: bulunan sapma ses dalgasıyla doğrulanıp yalnız orada düzeltilir.
+- Kod da verilirse (Sisifos deneyi) videoda görünmeyen kusuru koddan buluyor: `neon_cizim/RAPOR.md`.
+
 ## Tuzaklar
 - Neon'a serbest bırakılırsa ffmpeg ile kare çıkarma yoluna giriyor ve yavaşlıyor (43 sn'lik Shorts 14 dk'da bitmedi). Betik bu yüzden `read_file` dışındaki yolu yasaklıyor.
 - YouTube bağlantısından izleyemiyor, yalnız sayfa metnini okuyor. Yayınlanmış videolar için mp4 gerekir.
