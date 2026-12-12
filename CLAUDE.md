@@ -42,6 +42,9 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 ## Çalışma düzeni (kullanıcının kararları)
 - **Başkan:** ana oturum yönetmendir. Kararları kendisi verir, kullanıcıya her adımda sormaz. Reddettiği öneriyi gerekçesiyle yazar.
 - **Seri yönetimi (3 Aralık):** "Filozofların bedeli" serisinde merkez sohbet serinin sahibi ve yönetmenidir; her bölüm ayrı bir video sohbetinde, dört kapıyla ve iki Fable okumasıyla üretilir (`filozoflar/YONETIM.md`). Kullanıcıda kalan: kredi onayı ve yükleme.
+- **Döngü ve dağıtım (kullanıcının kuralı, 12 Aralık; her iş için):** taslak → sert eleştiri → yeniden yazım; görüntüde render → izle → düzelt, iyileşme durana kadar. Merkez ve ana sohbet işin organizatörüdür: işi parçalara bölüp alt ajanlara ya da sohbetlere dağıtır, sonucu birbiriyle denetleyip geliştirir.
+  - Model ve çaba seçimi merkezde: zor, yaratıcı ya da kritik iş (senaryo doruğu, sahne yönetimi, son kontrol) Fable ya da Opus, yüksek çaba; rutin iş (dosya düzeni, basit dönüşüm) düşük çaba. Fable kullanım limitini hızlı tükettiği için yalnız fark yaratacağı yerde. Seçimler `kanal/MODEL_SECIMI.md`'ye kısaca yazılır.
+  - Kredi harcayan üretim ve yayın yine kullanıcıya sorulur.
 - **Kurul ve puanlama yok (19 Kasım).**
 - **Alt ajanlar başkanın takdirinde (23 Kasım):** işi hızlandırmak ya da derinleştirmek için gerektiğinde açılır. "Var" ya da "yok" diye bir kural yok; ihtiyaç ölçüdür.
   - Açılırsa:
