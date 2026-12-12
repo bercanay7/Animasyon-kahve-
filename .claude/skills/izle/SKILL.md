@@ -16,7 +16,7 @@ Ayrıntı ve kalibrasyon: `araclar/izle/README.md`.
 5. Doğrulanan bulgu üretim listesine; yeni simge `kanal/HASSASIYET.md`'ye; Neon'un isabeti ve kaçırdığı `araclar/izle/README.md` tablosuna.
 
 Sınırlar:
-- Saniye altı kaymayı göremez (1 kare/sn); o ölçüm bizim araçlarımızda kalır.
+- Normal hızda saniye altı kaymayı göremez (1 kare/sn). Senkron için kesit 4 kat yavaşlatılır: `araclar/izle/yavas.sh` + `istem_kayma.txt` (0,6 sn kaymayı 0,56–0,58 diye ölçtü).
 - YouTube bağlantısını izleyemez.
 - Kredi harcamaz (kullanıcının Pro aboneliği), ama yavaştır: 43 sn ≈ 3 dk.
 - Neon'un bulgusu Fable'ınki gibi iddiadır; onun yerine değil yanına konur.
