@@ -11,3 +11,6 @@ Kural: zor, yaratıcı ya da kritik iş → Fable ya da Opus, yüksek çaba; rut
 | 12 Ara | Biyografi görsel dilinin bağımsız sert okuması (6 tur sonrası) | Fable | serinin bütün bölümlerini bağlayacak dil kararı: kritik, tek sefer; yapanlardan bağımsız göz |
 | 12 Ara | Biyografi görsel dil Tur 7+ (malzeme/ışık, kit v2, derinlik) | Opus (aynı ajan sürdürülüyor) | yapım işi; her tur sonunda merkez yan yana kareye bakar, son dil için Fable ikinci okuma |
 | 12 Ara | Theodora yapımı (ön sınamalar, animatik, render döngüsü) | ayrı yapım sohbeti, Opus; kör eleştiriler Opus yüksek; Fable en çok üç kez (kanca okuması, G–H doruğu, son okuma) | `merkez_talimati.md` §4 tablosu merkezce kabul edildi |
+| 12 Ara | Antigravity Neon/Carbon kullanım araştırması (web, Reddit) | genel ajan (varsayılan) | araştırma, kritik değil; iddialar kaynaklı |
+| 12 Ara | Marcus Shorts: Neon ile karşılıklı düzeltme döngüsü (en çok 6 tur) | Opus ajan + Gemini 4 Neon | Neon izler ve önerir, Opus doğrular ve uygular; seslendirme değişmez |
+| 12 Ara | Neon referans analizi (Sisifos) ve Neon'a çizim yazdırma deneyi | Opus ajan + Gemini 4 Neon | kullanıcının merakı; çıktı yalnız rapor ve deney kodu |
