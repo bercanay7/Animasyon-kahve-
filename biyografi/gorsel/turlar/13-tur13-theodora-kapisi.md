@@ -111,3 +111,10 @@ Tarih: 12 Aralık 2026. İstek: `turlar/13-fable-ikinci-okuma.md`. Hüküm merke
 - 0,5 sn arayla ortalama kare farkı: en düşük 0,25. T2'nin sonu en sakin yer; kamera yaklaşması sürüyor, kare donmuyor.
 - Kesmeler 5,4 ve 10,0 sn'de.
 - Render 336 ms/kare (tek işçi eşdeğeri).
+
+## Merkezin hükmü (12 Aralık)
+- **Üslup kapısı geçti, yapıma başlanabilir; üç kuralla.** Geniş ve orta plan (532 açılış, 532 kapı, konsey) dilin güçlü yeri. Bizans odası bilerek sade ve tek doygun renk Theodora'da duruyor; Marcus'un sıcak tek odağı kadar zengin değil, ama telefon boyunda okunuyor.
+  1. **Theodora'nın yakın planı baştan yapılmaz.** Yüzsüz siluetin arka kafası boş bir kütle okunuyor (`theodora_*_8.0`). Yakın planda kişi nesneyle verilir: mantonun kıvrımı, diadem (yastıkta ya da gölgede), duvara düşen gölge, yaka incileri. Baş yalnız orta planda.
+  2. **Oturan erkek figürü yeniden bakılır:** konseydeki Justinianus tahttan kayıyor gibi (bacak çaprazı). Yapımda oturuş planı tam boy taranır.
+  3. **Yaka incileri** (siyah bant + beyaz noktalar) küçük boyda düğme ya da göz dizisi okunabilir; sayı azaltılır, vurgu tonunda verilir. Diadem bandı başın içinde; hale okunmuyor (merkez 480'de baktı).
+- **Vurgu rengi önerisi: mor** (kullanıcının kararı bekleniyor). Gerekçe: odada tek doygun leke olarak ayrışıyor; açılıştaki yangının turuncusundan ayrı durduğu için Theodora ile yangın ayrı iki renk olur. Kehribar yangınla aynı aileye düşüyor, kişiyi yangının içinde kaybettiriyor.
