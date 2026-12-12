@@ -89,9 +89,11 @@ pa('P007b', 24.6, 'ayrinti', (R, st) => { const t = st.t, d = ey(st, 'olenlere',
   R.havuz(900, 760, 600, { kar: .3, isi: .1, renk: '255,226,180' });
   HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
   KAGIT.kaldir(R, ORTA.paths, ORTA.taban, 1, { ...IZ, izP: 1, izYol: ORTA.iz });
-  R.kat(2, 1, .8); R.koyu(YOL.poly([[860, 768], [966, 752], [968, 757], [862, 773]]), { pay: 2, payA: .4 }); R.ton(YOL.poly([[866, 767], [910, 760], [916, 790], [870, 798]]), .72, 1, { kw: 2 });   // yatık flama sopası (yedek)
+  { const u = E.out2(clamp((st.t - E_(st, 'olenlere') + .1) / .7)), a = lerp(-.55, -1.48, u), L = 230, bx = 760, by = 765, tx = bx + Math.sin(a) * L * -1, ty = by - Math.cos(a) * L;
+    R.kat(2, 1, .8); R.koyu(YOL.poly([[bx - 6, by], [bx + 6, by], [tx + 6, ty], [tx - 6, ty]]), { pay: 3, payA: .45 });
+    const kv = u * 18; R.ton(YOL.sp([[tx, ty], [tx + 110 * (1 - u * .35), ty + 10 + kv], [tx + 120 * (1 - u * .45), ty + 70 + kv * 1.6], [tx + 8, ty + 62 + u * 10]], true, .7), .74, 1, { kw: 3 }); }   // Neon 2: tek okunur nesne (düşen flama)
   R.kat(5, 1, 0); HIPO.dumanPerde(R, t * .4, 690, 780, 1 - d, 9);
-}, { olenlere: [1.5, [820, 680, 160, 110]] }, [[0, { x: 900, y: 720, z: 2.6 }], [3, { x: 900, y: 725, z: 2.85 }]]);
+}, { olenlere: [1.5, [720, 600, 220, 200]] }, [[0, { x: 990, y: 735, z: 2.6 }], [3, { x: 990, y: 740, z: 2.85 }]]);
 
 // P008 (27,6-31,3) yakın, nesne: iskele ucu, pruva, direk, eğik serende sarılı yelken; `gemiye`de bağ çözülür; `biner`de iskele dalgayla kalkıp iner; sonda 0,6 sn sessizlik
 pa('P008', 27.6, 'yakin', (R, st) => { const t = st.t, g = ey(st, 'gemiye', .5), b = ey(st, 'biner', .7, E.lin), bk = Math.sin(b * Math.PI);
@@ -101,18 +103,19 @@ pa('P008', 27.6, 'yakin', (R, st) => { const t = st.t, g = ey(st, 'gemiye', .5),
   R.sis(.45, '190,170,140');
   R.kat(2, .6, 0); R.tonGrad(YOL.rect(-800, 760, 3600, 800), .5, .38, 760, 1100);
   R.kat(3, .62, .3); for (const [gx, gs] of [[300, 60], [560, 70], [760, 55]]) GEMI.ciz(R, gx, 790, gs, t, { pay: 2 }); R.sis(.35, '190,170,140'); for (let i = 0; i < 10; i++) R.ates(YOL.ell(400 + Math.sin(t * 2 + i) * 14, 780 + i * 20 + i * i, Math.max(6, 60 - i * 4), 2.6), .5, { a: Math.max(0, .7 - i * .06) });
-  R.kat(4, 1, .8); GEMI.ciz(R, 1180, 1030, 290, t, { f: 1, gevsek: g, iskele: 1, iskeleKalk: bk, iskeleX: -60, iskeleL: 190 });
-}, { gemiye: [1.5, [880, 0, 900, 420]], biner: [2.1, [960, 760, 620, 320]] }, [[0, { x: 1000, y: 560, z: 1.0 }], [3.7, { x: 1040, y: 580, z: 1.05 }]]);
+  R.kat(4, 1, .8); GEMI.ciz(R, 1480, 1030, 290, t, { f: 1, gevsek: g, iskele: 1, iskeleKalk: bk, iskeleX: -60, iskeleL: 190 });
+}, { gemiye: [1.5, [1100, 0, 820, 420]], biner: [2.1, [1260, 760, 620, 320]] }, [[0, { x: 1000, y: 560, z: 1.0 }], [3.7, { x: 1040, y: 580, z: 1.05 }]]);
 
 // ═══ B. Kumda üç kız ═══
 // P009 (sayfa çevrilir 30,85-31,3; 31,3-34,3) geniş, tepeden: tribün dolu ama soluk; boş kum; üç küçük oturan figür; `yıl`da gölgeler uzar; `önce`de kamera onlara iter
-const UC = [[1060, 742], [1118, 760], [1150, 738]];
+const UC = [[1056, 730], [1150, 752], [1205, 744]];
 const KIZ = { cins: 'k', yas: 0, donem: 'cocuk' };
 pa('P009', 30.85, 'genis', (R, st) => { const t = st.t, g = ey(st, 'yil', .8);
   R.havuz(1100, 700, 900, { kar: .3, isi: .12, renk: '255,230,190' }); R.kenarIsik({ katlar: [4], d: 2, r: 900, a: .7, x: 700, y: 400 });
   HIPO.tepe(R, t, { tribun: 'soluk' });
   R.kat(4, .62, .4); const gr = R.g(); gr.save(); gr.fillStyle = 'rgba(40,26,14,.55)'; for (const [x, y] of UC) { const L = 64 * (.3 + 2.4 * g); gr.beginPath(); gr.ellipse(x + L * .55, y + 4, L * .62, 6.4, .12, 0, TAU); gr.fill(); } gr.restore();
-  for (const [x, y] of UC) R.kisi({ ...KIZ, x, y, boy: 110, f: x < 1110 ? 1 : -1, poz: 'otur', golge: false });
+  R.ton(YOL.rect(1030, 728, 52, 16), .5, 1, { kw: 2 });   // alçak taş
+  R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); R.kisi({ ...KIZ, x: 1150, y: 752 + .3 * 110 * .6, boy: 110, f: -1, poz: 'yatak', egim: .14, golge: false }); R.kisi({ ...KIZ, x: 1205, y: 744, boy: 116, f: 1, poz: 'dur', golge: false });   // Neon 2 (kritik): yan yana diz çökme okunmasın
 }, { yil: [1.25, [1040, 720, 260, 60]], once: [2.55, [980, 640, 300, 200]] },
   [[0, { x: 900, y: 560, z: .95 }], [.9, { x: 960, y: 620, z: 1.0 }], [2.2, { x: 1000, y: 660, z: 1.06 }], [2.55, { x: 1105, y: 730, z: 1.9 }, E.out3], [3.45, { x: 1105, y: 735, z: 2.2 }]], { type: 'zaman', dur: .45 });
 // P010 (34,3-39,1) orta, kum düzeyi: üç kız kumda oturuyor (bacaklar kumun önünde), çelenk kuşakları; dolu ama soluk tribün; `üç`te alçak güneş, `kız`da çelenkler ışık alır
