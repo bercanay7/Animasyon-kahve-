@@ -10,3 +10,4 @@ Kural: zor, yaratıcı ya da kritik iş → Fable ya da Opus, yüksek çaba; rut
 | 12 Ara | Antigravity kurulum belgesi okuma | web-fetch ajanı | rutin okuma |
 | 12 Ara | Biyografi görsel dilinin bağımsız sert okuması (6 tur sonrası) | Fable | serinin bütün bölümlerini bağlayacak dil kararı: kritik, tek sefer; yapanlardan bağımsız göz |
 | 12 Ara | Biyografi görsel dil Tur 7+ (malzeme/ışık, kit v2, derinlik) | Opus (aynı ajan sürdürülüyor) | yapım işi; her tur sonunda merkez yan yana kareye bakar, son dil için Fable ikinci okuma |
+| 12 Ara | Theodora yapımı (ön sınamalar, animatik, render döngüsü) | ayrı yapım sohbeti, Opus; kör eleştiriler Opus yüksek; Fable en çok üç kez (kanca okuması, G–H doruğu, son okuma) | `merkez_talimati.md` §4 tablosu merkezce kabul edildi |
