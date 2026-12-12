@@ -46,3 +46,7 @@ Değer katmaz: çizim kodu yazmak ya da ölçüm (bunlar burada belirlenimci ve 
 ## 6. Render ve ses kesimi
 - `tools/render.js` (olumsuzluk render'ından uyarlama): 4 işçi, 6 sn parça, H.264 CRF 18 + AAC, BT.709, ses dili `tur`; parçalar karalama klasöründe ve iş bitince silinir.
 - `tools/ses_kes.py`: projenin kendi `build_vo.py`'si karalama kopyasında çalışır, zaman çizelgesi depodakiyle bayt bayt karşılaştırılır, aralık kesilir; kredi yok.
+
+## 7. Kitaplık seçenekleri (simge tuzakları; Theodora yapım turu 04, 12 Aralık)
+- **Kalabalık, kubbe altında ya da iç mekânda:** `KALABALIK.serit(R, { …, dagink: true })` kullanılır (dağınık öbekler, düzensiz boşluk). Düz şerit aynı yöne dönük baş-omuz sırası kurar; iç mekânda saf ya da cemaat okunur. Varsayılan bilerek değişmedi (dış mekân, isyan, tribün).
+- **Konstantin sütunu:** `BIZ.sehir` artık kalın gövdeli (`o.sutunW`, varsayılan 124 px) ve iki halkalı. İnce gövde ve tepede heykel minare ya da baca okunuyordu. Gerekirse tepe kadraj dışında kırpılır.
