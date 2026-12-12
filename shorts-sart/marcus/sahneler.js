@@ -16,6 +16,10 @@
   const YABANCI_AD = new Set(['marcus', 'aurelius', 'tywin', 'lannister', 'game', 'of', 'thrones']);
   const trBuyuk = s => String(s).replace(/[A-Za-zÇĞİIÖŞÜçğıiöşüâîû]+/g, w => YABANCI_AD.has(w.toLocaleLowerCase('tr').replace(/i̇/g, 'i')) ? w.replace(/İ/g, 'I').replace(/ı/g, 'i').toUpperCase() : w.toLocaleUpperCase('tr'));
   SZ.WORDS.forEach(w => { const b = trBuyuk(w.d); if (b !== w.d.toLocaleUpperCase('tr')) w.d = b; });
+  // Kelime zamanı düzeltmesi (tur 4): zaman.py'nin kestirimi 'Tywin'i 7,25'e koyuyordu; seste 'Thrones'ta'dan sonra 7,30–7,48 kapanma (sessizlik), 'Ty' patlaması 7,49.
+  // Neon'un 4 kat yavaş ölçümü de (7,43 / 7,88 / 8,45) ve hece payı (Ty-win 2, Lan-nis-ter-ın 4, rep-li-ği 3; 7,49–8,91) aynı yeri veriyor. Yalnız bu üç sözcük; ötekilerde enerji kanıtı belirsiz.
+  { const D = { thronesta: [null, 7.30], tywin: [7.49, 7.81], lannisterın: [7.81, 8.44], repliği: [8.44, null] };
+    SZ.WORDS.forEach(w => { const d = w.id === 'S03' && D[w.w]; if (d) { if (d[0] != null) w.s = d[0]; if (d[1] != null) w.e = d[1]; } }); }
   const TR = trBuyuk;
 
   // ───────────────────────────── duvar yazısı (kazıma) ─────────────────────────────
@@ -360,7 +364,7 @@
     const t = st.t, tP = W('S09', 'para'), tS = W('S09', 'şöhret'), tY = W('S09', 'yemek'), tU = W('S09', 'uyku');
     const d1 = ramp(t, tS - .3, tS + .7, E.io2), d2 = ramp(t, tY - .3, tY + .8, E.io2);
     baseT(ctx); ctx.fillStyle = FR.red; ctx.fillRect(-600, -600, 2300, 3200); MAR.brushRect(ctx, -200, -400, 1480, 2600, FR.red, 31, { dens: .35 });
-    const cy = lerp(lerp(585, 1320, d1), 945, d2), z = lerp(1.22, .99, d2) + .03 * ramp(t, tU - .2, st.end, E.sine);
+    const cy = lerp(lerp(520, 1250, d1), 945, d2) /* Carbon, tur 4: altyazı (y 1372) panoların alt çerçeve çizgilerinin içinden geçiyordu ve 1320'de üst panodaki figürün başı kesiliyordu → üst pano 585→520, alt pano 1320→1250: altyazı panonun içinde, çizgiler altında */, z = lerp(1.22, .99, d2) + .03 * ramp(t, tU - .2, st.end, E.sine);
     camAt(ctx, 540 + 8 * Math.sin(t * .4), cy, z);
     const gece = ramp(t, tU - .2, tU + .8, E.io2);
     // üst pano: sikke sayan (masada; tabak kenara itilmiş, el sürülmemiş); pencere solda, kandil sağda (başın arkasında değil)
