@@ -46,3 +46,8 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Beyaz, sivri alev lekesi:** koyu zeminde diş ya da hayalet okunabilir (merkezin gözü, 532 sınaması); alev vurgu tonunda ya da sıcak gri çizilir.
 - **Şerefeli ince kule + sivri tepe:** minare okunur; 532 Konstantinopolis'inde hem dönem hatası hem hassasiyet. Antik sütun kalın gövde ve tepesinde heykelle çizilir (Fable, 12 Aralık).
 - **Yazı tipinde Türkçe büyük harf eksikliği:** "YAŞ" → "YAş" (font büyük Ş içermiyor). Her yeni yazı tipinde Ş, Ğ, İ, Ç, Ö, Ü büyük harfle basılıp bakılır (merkez, 12 Aralık).
+- (Biyografi Tur 7–12, 12 Aralık) **Köşeli düz tepe + nokta sırası:** "Frankenstein başı" / cıvata okunur; diadem yakın planında **üç beyaz taş** "beyaz göz" okunur. Diadem taşları vurgu renginde, yakın plan baş az kullanılır.
+- **Kalabalık + koni alev + binaya dönük sıra:** mum alayı ya da nöbet okunabilir; isyanda meşaleler eğik ve düzensiz, sopa ve taşla karışık.
+- **Kumaş deseninde madalyon (dikey sap + halka):** halkalı haç okunur; desenli dokular kırpılırken bakılır.
+- **Dikey giysi çizgisi + kemer:** haç okunabilir; giysi iç kesiklerinde dikey ve yatay çizgi göğüste kesişmez.
+- **Film şeridi gibi korkuluk** ve **dinî giysi (kazul) kumaşı:** malzeme olarak bile alınmaz.
