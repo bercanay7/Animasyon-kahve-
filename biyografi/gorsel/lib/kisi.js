@@ -1,0 +1,218 @@
+// kisi.js: biyografi karakter kiti (parametrik koyu siluet rig'i). Biyografi görsel dil çalışması, 12 Aralık 2026.
+// Bir kişiyi çocuk → genç → yetişkin → yaşlı gösterir; yaş SÜREKLİ bir sayıdır (0..1), aradaki her değer çizilebilir (yaş geçişi = yas'ı zamanla değiştirmek).
+// Yüz yok (gerçek kişiye benzeyen yüz yok); kimlik siluetten gelir: boy oranı, duruş, saç kütlesi, giysi dönemi ve TEK İMZA NESNESİ (vurgu rengi).
+// Çıktı katmanları (Path2D, dünya koordinatı): koyu (siluet), acik (kâğıt renkli nesne: mektup, tomar), vurgu (imza nesnesi). Motor bağımsız:
+// her motor kendi boyasıyla doldurur (kolaj: kâğıt kesik + gölge; baskı: çizgi plakası; sessiz film: ton).
+// Yerel birim: kişinin KENDİ boyu = 1 (ayak y = 0, baş tepesi y = -1), +x bakış yönü. o.boy: yetişkin boyu (px); yaş boyu küçültür.
+//
+// KISI.yap(o) → { koyu, acik, vurgu, el: [x,y] (öndeki el), bas: [x,y] (baş merkezi), boy (px) }
+//   o: { x, y, boy, f (±1), yas (0 çocuk ~7 · .3 genç ~17 · .6 yetişkin ~40 · 1 yaşlı ~75), cins 'k'|'e', donem '1600'|'1816'|'1870'|'1920'|'cubbe'|'cocuk',
+//        sac (zorla: 'uzun'|'topuz'|'kisa'|'bob'), sapka ('tac'|'fotr'|'bere'|null), poz: 'dur'|'yuru'|'kos'|'otur', faz (yürüyüş fazı, döngü), go (0..1 yürüme karışımı),
+//        kolO / kolA: [omuz, dirsek] (0 = aşağı, + öne kalkar; dirsek + öne bükülür), egim (ek öne eğilme, radyan), basEgim, imza: 'toka'|'bros'|'sal'|'kitap'|null,
+//        elde: 'tomar'|'mektup'|'kitap'|null (öndeki elde, açık katman), ruzgar (saç/etek savrulması -1..1) }
+// Hassasiyet (kanal/HASSASIYET.md): düz kalkık kol yok (dirsek sınırı), beyaz göz yok (göz çizilmez), göğüste beyaz dikdörtgen yok,
+// başın arkasında açık yuvarlak yok (imza nesnesi başın ARKASINDA değil yanında ve küçük), saç kütlesi başı sarmaz (ense açık), kırmızı saç bandı yok.
+'use strict';
+const KISI = (() => {
+  const TAU = Math.PI * 2;
+  const L = (a, b, u) => a + (b - a) * u;
+  const C = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  // yaş tablosu: yas anahtarları [0, .3, .6, 1]
+  const YK = [0, .3, .6, 1];
+  const YT = {
+    boyK:   [.60, .965, 1.0, .95],   // boy çarpanı
+    basR:   [.088, .066, .062, .063],// baş yarı yüksekliği (kendi boyuna göre)
+    omuz:   [.098, .1, .112, .106],  // omuz yarı genişliği
+    boyun:  [.012, .026, .022, .014],
+    bel:    [.07, .058, .07, .08],
+    kambur: [0, 0, .03, .2],         // üst sırt öne eğilmesi (radyan)
+    basOne: [0, 0, .004, .05],       // baş öne uzanması
+    kalcaY: [-.47, -.5, -.5, -.485],
+    uzuvK:  [.82, 1, 1, .96],        // kol/bacak kalınlık çarpanı (oran; çocuk ince)
+  };
+  function yt(k, yas) { const a = YT[k]; yas = C(yas); for (let i = 1; i < YK.length; i++) if (yas <= YK[i]) { const u = (yas - YK[i - 1]) / (YK[i] - YK[i - 1]); const s = u * u * (3 - 2 * u); return L(a[i - 1], a[i], s); } return a[a.length - 1]; }
+  // saç parametreleri yaşa göre (sürekli: geçişte biçim büyür/küçülür, sıçramaz)
+  function sacP(yas, cins, zorla) {
+    if (cins === 'e') return { kapak: L(1, .35, C((yas - .55) / .4)), kuyruk: 0, topuz: 0, sakal: C((yas - .5) / .3) * .8, bob: 0 };
+    const P = {
+      bob: { kapak: 1, kuyruk: .32, topuz: 0, bob: 1 }, uzun: { kapak: 1, kuyruk: 1, topuz: 0, bob: 0 },
+      topuz: { kapak: 1, kuyruk: 0, topuz: 1, bob: 0 }, kisa: { kapak: 1, kuyruk: .28, topuz: 0, bob: .7 } };
+    if (zorla) return { ...P[zorla], sakal: 0 };
+    // çocuk: küt (bob) · genç: uzun açık saç · yetişkin: topuz · yaşlı: küçük topuz
+    const k = [[0, P.bob], [.22, P.bob], [.32, P.uzun], [.46, P.uzun], [.6, P.topuz], [1, { ...P.topuz, topuz: .72 }]];
+    for (let i = 1; i < k.length; i++) if (yas <= k[i][0]) { const u = C((yas - k[i - 1][0]) / (k[i][0] - k[i - 1][0])), a = k[i - 1][1], b = k[i][1]; const o = { sakal: 0 }; for (const n in a) o[n] = L(a[n], b[n], u); return o; }
+    return { ...P.topuz, topuz: .72, sakal: 0 };
+  }
+  // Catmull-Rom kapalı/açık yol
+  function sp(P, pts, closed = true, k = .85) {
+    const n = pts.length; const Q = i => closed ? pts[(i + n) % n] : pts[C(i, 0, n - 1)];
+    P.moveTo(pts[0][0], pts[0][1]); const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) { const p0 = Q(i - 1), p1 = Q(i), p2 = Q(i + 1), p3 = Q(i + 2);
+      P.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6 * k, p1[1] + (p2[1] - p0[1]) / 6 * k, p2[0] - (p3[0] - p1[0]) / 6 * k, p2[1] - (p3[1] - p1[1]) / 6 * k, p2[0], p2[1]); }
+    if (closed) P.closePath();
+  }
+  // konik uzuv (yuvarlak uçlu)
+  function uzuv(P, a, b, w0, w1) {   // tek yönlü çokgen (yarım daire uçlar noktalarla): delik açmaz
+    const dx = b[0] - a[0], dy = b[1] - a[1], th = Math.atan2(dy, dx), q = new Path2D(), N = 8;
+    for (let i = 0; i <= N; i++) { const u = th - Math.PI / 2 + Math.PI * i / N; const x = b[0] + Math.cos(u) * w1 / 2, y = b[1] + Math.sin(u) * w1 / 2; i ? q.lineTo(x, y) : q.moveTo(x, y); }
+    for (let i = 0; i <= N; i++) { const u = th + Math.PI / 2 + Math.PI * i / N; q.lineTo(a[0] + Math.cos(u) * w0 / 2, a[1] + Math.sin(u) * w0 / 2); }
+    q.closePath(); P.addPath(q);
+  }
+  const ell = (P, c, rx, ry, a = 0) => { const q = new Path2D(); q.ellipse(c[0], c[1], rx, ry, a, 0, TAU); P.addPath(q); };
+  // parça listesi: her parça ayrı doldurulur (tek Path2D'de ters yönlü alt yollar 'nonzero' ile delik açıyordu: kol ve elde beyaz boşluk)
+  class Parca { constructor() { this.l = []; } addPath(p) { this.l.push(p); } }
+  const doldur = (g, P) => { for (const p of P.l) g.fill(p); };
+  const rotA = (p, o, a) => { const c = Math.cos(a), s = Math.sin(a), x = p[0] - o[0], y = p[1] - o[1]; return [o[0] + x * c - y * s, o[1] + x * s + y * c]; };
+
+  function yap(o) {
+    const yas = o.yas ?? .45, cins = o.cins || 'k', f = o.f || 1, donem = o.donem || (yas < .2 ? 'cocuk' : '1600');
+    const S = (o.boy || 400) * yt('boyK', yas), X = o.x || 0, Y = o.y || 0;
+    const T = p => [X + p[0] * S * f, Y + p[1] * S];
+    const koyu = new Parca(), acik = new Parca(), vurgu = new Parca();
+    const add = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts.map(T), cl, k); P.addPath(q); };
+    const addW = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts, cl, k); P.addPath(q); };   // dünya noktaları (bp çıktısı)
+    const uk = yt('uzuvK', yas), basR = yt('basR', yas), omuz = yt('omuz', yas) * (cins === 'e' ? 1.12 : 1), bel = yt('bel', yas), boyun = yt('boyun', yas);
+    const poz = o.poz || 'dur', otur = poz === 'otur';
+    const kos = poz === 'kos';
+    const kalcaY0 = yt('kalcaY', yas);
+    // ── bacaklar: HAREKET (araclar/hareket) yürüyüş çözücüsü varsa ondan; yoksa duruş ──
+    // HAREKET uzayı: ayak y=120, kalça x=40, boy ≈ 95 birim → yerel = ((x-40)/95, (y-120)/95)
+    let ayak = [[-.03, 0], [.035, 0]], diz = [[-.025, -.25], [.03, -.25]], kalca = [0, kalcaY0], bob = 0;
+    if ((poz === 'yuru' || kos) && typeof HAREKET !== 'undefined') {
+      const g = kos ? HAREKET.yuruyus({ tip: 'kos', uyluk: 23, baldir: 23 }) : HAREKET.yuruyus({ tip: o.surun ? 'surun' : 'yuru' });
+      const pz = g.poz(o.faz || 0, o.go ?? 1), hk = p => [(p[0] - 40) / 95 * (-kalcaY0 / .5), (p[1] - 120) / 95 * (-kalcaY0 / .5)];
+      kalca = hk(pz.kalca); bob = kalca[1] - kalcaY0; kalca = [kalca[0], kalcaY0 + bob];
+      ayak = pz.ayaklar.map(a => hk(a.bilek)); diz = pz.ayaklar.map(a => hk(a.diz));
+      if (pz.on === 0) { ayak.reverse(); diz.reverse(); }   // [arka, ön]
+    }
+    if (otur) { kalca = [0, -.3]; diz = [[.2, -.31], [.22, -.3]]; ayak = [[.2, -.02], [.24, 0]]; }
+    // ── gövde ekseni: kalçadan omza; eğilme (kambur + egim + koşu) ──
+    const egim = yt('kambur', yas) + (o.egim || 0) + (kos ? .2 : 0) + (otur ? .05 : 0);
+    const H0 = kalca, gov = p => rotA([H0[0] + p[0], H0[1] + p[1]], H0, egim);
+    const govdeBoy = (1 + kalcaY0) - 2 * basR - boyun;          // kalçadan omuz çizgisine
+    const om = -govdeBoy, belY = -govdeBoy * .42;
+    const imparator = donem === '1816';
+    // üst gövde (korse / ceket): omuz kavisli, bel daralır; kutu değil
+    const govdeP = [[-omuz * .96, om + .028], [-omuz * .62, om + .004], [0, om - .004], [omuz * .62, om + .004], [omuz * .98, om + .03],
+      [omuz * .9, om + .1], [bel * 1.05, imparator ? belY * 1.55 : belY], [bel * .95, 0], [-bel * .95, 0], [-bel * 1.05, imparator ? belY * 1.55 : belY], [-omuz * .92, om + .1]];
+    add(koyu, govdeP.map(gov));
+    // boyun ve baş
+    const bo = gov([.01, om - boyun * .2]), basC0 = gov([.012 + yt('basOne', yas), om - boyun - basR * .92]);
+    const basC = [basC0[0] + yt('basOne', yas) * .6, basC0[1] + yt('basOne', yas) * .5];
+    const bEg = (o.basEgim || 0) + egim * .4;
+    uzuv(koyu, T(bo), T([basC[0] - .004, basC[1] + basR * .5]), basR * .62 * S, basR * .56 * S);
+    // baş: hafif yumurta, profilde burun ve çene çıkıntısı (küçük); göz YOK
+    const bp = (x, y) => T(rotA([basC[0] + x * basR, basC[1] + y * basR], basC, bEg));
+    { const q = new Path2D(); const cocuk = yas < .2;
+      const pts = [[0, -1], [.6, -.86], [.84, -.42], [.86, -.08], [cocuk ? .93 : 1.0, .08], [.86, .22], [.84, .44], [.66, .76], [.2, 1.0], [-.34, .9], [-.74, .56], [-.88, .02], [-.72, -.62]];
+      sp(q, pts.map(([x, y]) => bp(x, y)), true, .8); koyu.addPath(q); }
+    // saç
+    const sc = sacP(yas, cins, o.sac), rz = o.ruzgar || 0;
+    { // kapak: başın üst-arka yarısı; alın açık bırakılır (profil okunur)
+      const k = sc.kapak;
+      if (k > .02) addW(koyu, [[.5, -1.08 + (1 - k) * .1], [.86, -.62], [.62, -.66], [.1, -.8], [-.5, -.5], [-.9, .05 + (1 - k) * .2], [-1.02, -.4], [-.72, -.94]].map(([x, y]) => bp(x, y)), true, .9);
+      if (sc.bob > .02) { const b = sc.bob;   // küt saç: tepeden enseye ve çene hizasına tek kütle + kısa perçem
+        addW(koyu, [[-.1, -1.1], [-.85, -.86], [-1.1, -.2], [-1.06, .4 + .25 * b], [-.72, .7 + .2 * b], [-.42, .55], [-.5, 0], [-.2, -.6]].map(([x, y]) => bp(x, y)));
+        addW(koyu, [[.1, -1.05], [.7, -.74], [.72, -.46], [.3, -.62], [-.1, -.7]].map(([x, y]) => bp(x, y))); }
+      if (sc.kuyruk > .02) { // uzun saç: başın arkasından geniş tek kütle hâlinde sırta iner (kol gibi ince kıvrım değil); uç rüzgârla savrulur
+        const K = sc.kuyruk, uz = 1.2 + K * 2.2, r2 = rz + .1;
+        addW(koyu, [[-.2, -1.08], [-.95, -.8], [-1.22, -.1], [-1.3 - r2 * .2, .9], [-1.38 - r2 * .9, uz * .82], [-1.1 - r2 * 1.3, uz], [-.6 - r2 * .8, uz * .9], [-.32, uz * .6], [-.12, 1.2], [-.08, .5], [-.2, -.3]].map(([x, y]) => bp(x, y)), true, .8);
+      }
+      if (sc.topuz > .02) { const r = .38 * sc.topuz; ell(koyu, bp(-.86, -.32), r * basR * S, r * basR * S * .92); }
+      if (sc.sakal > .02) { const s = sc.sakal; addW(koyu, [[.7, .4], [.82, .78 + .3 * s], [.4, 1.12 + .35 * s], [-.1, 1.0 + .2 * s], [-.2, .7], [.3, .55]].map(([x, y]) => bp(x, y))); }
+    }
+    // şapka / taç
+    if (o.sapka === 'tac') { const q = new Path2D(); const pts = [[-.66, -.86], [-.7, -1.34], [-.42, -1.12], [-.18, -1.42], [.06, -1.12], [.3, -1.4], [.48, -1.1], [.7, -1.3], [.66, -.84]].map(([x, y]) => bp(x, y)); q.moveTo(...pts[0]); for (const p of pts.slice(1)) q.lineTo(...p); q.closePath(); koyu.addPath(q); }
+    if (o.sapka === 'fotr') addW(koyu, [[-1.3, -.7], [1.4, -.74], [1.2, -.62], [.72, -.84], [.66, -1.4], [-.1, -1.5], [-.74, -1.34], [-.8, -.84], [-1.2, -.6]].map(([x, y]) => bp(x, y)), true, .6);
+    if (o.sapka === 'bere') addW(koyu, [[-.95, -.62], [-.9, -1.1], [-.2, -1.32], [.7, -1.12], [.92, -.74], [.2, -.86]].map(([x, y]) => bp(x, y)));
+    // ── giysinin alt kısmı (etek / pantolon) ──
+    const hem = (yas < .2 ? -.12 : 0);
+    const ayakO = ayak[1], ayakA = ayak[0];
+    const yuru = poz === 'yuru' || kos;
+    if (cins === 'k' && donem !== '1920') {
+      // uzun etek: bel → etek ucu; uç ayakların öne/arkaya açılmasını izler; dönemle biçim değişir
+      const gen = donem === '1600' ? .21 : donem === '1816' ? .13 : donem === '1870' ? .16 : donem === 'cocuk' ? .17 : .2;
+      const bY = imparator ? belY * 1.55 : belY;
+      const onU = Math.max(gen, (ayakO[0] - kalca[0]) + .06), arU = Math.max(gen * (donem === '1870' ? 1.25 : 1), -(ayakA[0] - kalca[0]) + .06);
+      const sv = rz * .05 + (kos ? -.06 : 0);
+      const uY = Math.min(-.01, hem - .01);
+      // bel noktaları gövdeyle birlikte eğilir (gov), etek ucu yerde (mutlak y)
+      const wL = gov([-bel * 1.02, bY]), wR = gov([bel * 1.02, bY]), hx = kalca[0], kY = kalca[1];
+      const mid = (u, x) => [hx + x, L(wR[1], uY, u)];
+      const P = [wL, wR,
+        mid(.3, onU * (donem === '1600' ? .6 : .5)), mid(.65, onU * (donem === '1600' ? .86 : .97) + sv * .3), [hx + onU + sv, uY], [hx + onU * .4, uY + .008], [hx - arU * .4, uY + .008], [hx - arU + sv, uY],
+        mid(.65, -arU * (donem === '1600' ? .86 : .96) + sv * .3), mid(.3, -arU * (donem === '1600' ? .6 : donem === '1870' ? .95 : .5))];
+      add(koyu, P, true, .7);
+      if (hem < -.02) for (const k of [0, 1]) uzuv(koyu, T([kalca[0] + (k ? .02 : -.02), uY]), T(ayak[k]), .036 * S, .03 * S);
+      // ayak uçları etek ucundan görünür
+      for (const a of [ayakA, ayakO]) if (a[1] > hem - .04) add(koyu, [[a[0] - .02, a[1] - .012], [a[0] + .05, a[1] - .01], [a[0] + .056, a[1]], [a[0] - .02, a[1]]], true, .4);
+    }
+    if (cins === 'e' || donem === '1920') {
+      // bacaklar ayrı yol: kalça → diz → bilek; ayakkabı
+      const w0 = .062 * uk, w1 = .04 * uk;
+      for (const k of [0, 1]) {
+        const h = [kalca[0] + (k ? .015 : -.015), kalca[1] - .01];
+        uzuv(koyu, T(h), T(diz[k]), w0 * S * (cins === 'e' ? 1 : .8), w1 * S);
+        uzuv(koyu, T(diz[k]), T(ayak[k]), w1 * S, .028 * S * uk);
+        add(koyu, [[ayak[k][0] - .025, ayak[k][1] - .02], [ayak[k][0] + .055, ayak[k][1] - .012], [ayak[k][0] + .06, ayak[k][1]], [ayak[k][0] - .028, ayak[k][1]]], true, .4);
+      }
+      if (cins === 'k') { // 1920 elbise: düşük bel, diz altı
+        addW(koyu, [gov([-bel * 1.05, belY * .6]), gov([bel * 1.05, belY * .6]), [kalca[0] + .16, -.2], [kalca[0] + .02, -.19], [kalca[0] - .15, -.2]].map(T), true, .6);
+      } else if (donem === '1600') { // kısa pelerin + şişkin pantolon
+        add(koyu, [[-bel * 1.1, 0], [bel * 1.1, 0], [.1, .12], [-.1, .12]].map(([x, y]) => [kalca[0] + x, kalca[1] + y]), true, .8);
+      } else if (donem === 'cubbe') {
+        addW(koyu, [gov([-bel * 1.05, belY]), gov([bel * 1.05, belY]), [kalca[0] + .15, -.2], [kalca[0] + .19, -.01], [kalca[0] - .18, -.01], [kalca[0] - .16, -.2]].map(T), true, .7);
+      } else if (donem === '1816') { // frak kuyruğu
+        add(koyu, [[-bel, belY * .3], [bel * .4, 0], [-.05, .2], [-.12, .22]].map(([x, y]) => [kalca[0] + x, kalca[1] + y]), true, .7);
+      }
+    }
+    // ── kollar: ayrı yol (üst kol + ön kol + el), arka kol önce ──
+    const kolU = .17, onU = .155, wU = .05 * uk * (cins === 'e' ? 1.1 : 1), wO = .038 * uk, elR = .019 * (yas < .2 ? 1.15 : 1);
+    let kolO = o.kolO || [.12, .1], kolA = o.kolA || [-.05, .08];
+    if (kos) { const ph = Math.sin((o.faz || 0) * TAU); kolO = [.5 + ph * .7, 1.5]; kolA = [.5 - ph * .7, 1.5]; }
+    else if (poz === 'yuru' && !o.kolO) { const ph = Math.sin((o.faz || 0) * TAU) * (o.go ?? 1); kolO = [.1 + ph * .32, .25]; kolA = [.05 - ph * .32, .25]; }
+    const kol = ([a, d], yan) => {
+      d = C(d, .08, 2.6);   // dirsek hep biraz bükük (düz kalkık kol yok)
+      const sh = gov([yan * omuz * .6 + .01, om + .045]);
+      const el1 = [sh[0] + Math.sin(a + egim) * kolU, sh[1] + Math.cos(a + egim) * kolU];
+      const el2 = [el1[0] + Math.sin(a + d + egim) * onU, el1[1] + Math.cos(a + d + egim) * onU];
+      return { sh, dir: el1, el: el2, ang: a + d + egim };
+    };
+    const KA = kol(kolA, -1), KO = kol(kolO, 1);
+    const kolCiz = (k, P) => { uzuv(P, T(k.sh), T(k.dir), wU * S, wO * S * 1.05); uzuv(P, T(k.dir), T(k.el), wO * S, wO * S * .9); ell(P, T([k.el[0] + Math.sin(k.ang) * elR * .7, k.el[1] + Math.cos(k.ang) * elR * .7]), elR * S * .85, elR * S * 1.15, -k.ang * f); };
+    kolCiz(KA, koyu); kolCiz(KO, koyu);
+    if (donem === '1816' && cins === 'k') for (const s of [-1, 1]) ell(koyu, T(gov([s * omuz * .62, om + .05])), .045 * S, .04 * S);   // kabarık kısa kol
+    if (donem === '1600') { // tırtıl yaka (koyu, açık değil: beyaz yaka/hale okunmasın)
+      const q = new Path2D(); const c = T(gov([.01, om - boyun * .3])); q.ellipse(c[0], c[1], basR * S * 1.05, basR * S * .36, 0, 0, TAU); koyu.addPath(q); }
+    // yaşlı: baston (öndeki elden yere; o.baston === false ile kapanır)
+    if ((o.baston ?? yas > .82) && !kos && !o.elde) { const e = T([KO.el[0] + .01, KO.el[1] + .01]), y0 = Y; const q = new Path2D(); q.moveTo(e[0] - .006 * S, e[1] - .02 * S); q.lineTo(e[0] + .1 * S * f, y0); q.lineTo(e[0] + .113 * S * f, y0); q.lineTo(e[0] + .008 * S, e[1] - .02 * S); q.closePath(); koyu.addPath(q);
+      const h = new Path2D(); h.ellipse(e[0], e[1] - .02 * S, .02 * S, .012 * S, 0, 0, TAU); koyu.addPath(h); }
+    // ── elde nesne (açık katman: kâğıt rengi, koyu kenar) ──
+    const elP = [KO.el[0] + Math.sin(KO.ang) * elR, KO.el[1] + Math.cos(KO.ang) * elR];
+    if (o.elde === 'tomar') { // sarılı kâğıt tomarı: kapsül + bağ (tabak/yumurta okunmasın diye uzun ve ince)
+      const c = T(elP), Lt = .11 * S, r = .017 * S, ang = (KO.ang * f) - Math.PI / 2 * f + (f > 0 ? -.4 : .4); const q = new Path2D();
+      const ux = Math.cos(ang), uy = Math.sin(ang), nx = -uy, ny = ux, a0 = [c[0] - ux * Lt * .5, c[1] - uy * Lt * .5], a1 = [c[0] + ux * Lt * .5, c[1] + uy * Lt * .5];
+      q.moveTo(a0[0] + nx * r, a0[1] + ny * r); q.lineTo(a1[0] + nx * r, a1[1] + ny * r); q.ellipse(a1[0], a1[1], r * .45, r, ang, -Math.PI / 2, Math.PI / 2); q.lineTo(a0[0] - nx * r, a0[1] - ny * r); q.ellipse(a0[0], a0[1], r * .45, r, ang, Math.PI / 2, Math.PI * 1.5); q.closePath(); acik.addPath(q);
+      const b = new Path2D(); b.moveTo(c[0] + nx * r * 1.05 + ux * r * .6, c[1] + ny * r * 1.05 + uy * r * .6); b.lineTo(c[0] - nx * r * 1.05 + ux * r * .6, c[1] - ny * r * 1.05 + uy * r * .6); b.lineTo(c[0] - nx * r * 1.05 + ux * r * 1.3, c[1] - ny * r * 1.05 + uy * r * 1.3); b.lineTo(c[0] + nx * r * 1.05 + ux * r * 1.3, c[1] + ny * r * 1.05 + uy * r * 1.3); b.closePath(); koyu.addPath(b); }
+    if (o.elde === 'mektup') { const c = T(elP), w = .07 * S, h = .05 * S; const q = new Path2D(); q.rect(c[0] - w * (f > 0 ? .2 : .8), c[1] - h * .9, w, h); acik.addPath(q); }
+    if (o.elde === 'kitap') { const c = T(elP), w = .075 * S, h = .1 * S; const q = new Path2D(); q.rect(c[0] - w * .5, c[1] - h * .8, w, h); koyu.addPath(q); }
+    // ── imza nesnesi (vurgu) ──
+    if (o.imza === 'toka') { // saçta toka: başın yanında (arkasında değil), küçük fiyonk
+      const c = bp(sc.topuz > .3 ? -.7 : -.62, sc.topuz > .3 ? -.62 : -.5), r = basR * S * .3;
+      const q = new Path2D(); q.moveTo(c[0], c[1]); q.lineTo(c[0] - r * 1.3 * f, c[1] - r * .9); q.lineTo(c[0] - r * 1.2 * f, c[1] + r * .8); q.closePath();
+      q.moveTo(c[0], c[1]); q.lineTo(c[0] + r * .9 * f, c[1] - r * .9); q.lineTo(c[0] + r * 1.0 * f, c[1] + r * .7); q.closePath(); vurgu.addPath(q); ell(vurgu, c, r * .38, r * .38);
+    }
+    if (o.imza === 'bros') { const c = T(gov([omuz * .45, om + .07])); ell(vurgu, c, basR * S * .28, basR * S * .34); }
+    if (o.imza === 'sal') { const P = new Path2D(); sp(P, [[-omuz * 1.05, om + .02], [0, om - .01], [omuz * 1.05, om + .03], [omuz * .7, om + .16], [0, om + .22], [-omuz * .8, om + .16]].map(p => T(gov(p))), true, .8); vurgu.addPath(P); }
+    return { koyu, acik, vurgu, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
+  }
+  // kolay çizim: g'ye koyu + açık + vurgu (renkler o.renk)
+  function ciz(g, o, r = {}) {
+    const k = yap(o);
+    g.save(); g.fillStyle = r.koyu || '#16120f'; doldur(g, k.koyu);
+    if (r.acik !== false) { g.fillStyle = r.acik || '#efe6d2'; doldur(g, k.acik); g.strokeStyle = r.koyu || '#16120f'; g.lineWidth = Math.max(1.5, k.boy * .006); for (const p of k.acik.l) g.stroke(p); }
+    if (r.vurgu !== false) { g.fillStyle = r.vurgu || '#d08a2a'; doldur(g, k.vurgu); }
+    g.restore(); return k;
+  }
+  return { yap, ciz, yt, sacP, doldur };
+})();
