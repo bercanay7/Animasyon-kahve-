@@ -51,3 +51,7 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Kumaş deseninde madalyon (dikey sap + halka):** halkalı haç okunur; desenli dokular kırpılırken bakılır.
 - **Dikey giysi çizgisi + kemer:** haç okunabilir; giysi iç kesiklerinde dikey ve yatay çizgi göğüste kesişmez.
 - **Film şeridi gibi korkuluk** ve **dinî giysi (kazul) kumaşı:** malzeme olarak bile alınmaz.
+- (Theodora yapım turu 02, kanca animatiği, 12 Aralık) **Yan yana, aynı yöne dönük, diz çökmüş ya da çömelmiş küçük figürler (çocuk oturuşu dahil):** namaz oturuşu ya da infaz bekleyen tutsak okunur. Yönler ve oturuşlar farklı, aralık eşit olmaz.
+- **Kalabalık başlarının üstünde tek siyah küp:** Kâbe çağrışımı. Kare koyu kütle kalabalığa dönük merkezde durmaz; ayrıntı itmesinde kadraja ne girdiği ayrıca bakılır.
+- **Kuşbakışı uzun yatay set + ortasında tek dikey sivri anıt (spina ve dikilitaş):** Latin haçı ya da kılıç okunur; altında figür varsa "haç altında" okunur. Anıt setin ucuna kayar.
+- **Koyu omuz bandı + omuz uçlarında nokta sırası:** apolet okunur (dönem hatası).
