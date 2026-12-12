@@ -22,3 +22,13 @@ Tarih: 12 Aralık 2026.
 
 ## Durum
 Merkezin kararıyla sessiz kanca bu turla kapanıyor. Bundan sonraki okuma sesli animatikte; Hipodrom geçişi ve kümeler oraya kaldı.
+
+## Neon okuması 4 (v8): sessiz kanca kapandı (merkez, 12 Aralık)
+Kritik simge bulgusu yok: saf, minare, Kâbe ve haç okumaları kapandı. Sesli animatik turunda yapılacaklar:
+- **Üç kızdan Theodora olanın üstünde çok küçük mor ayrıntı** (saç kurdelesi ya da çelenk bağı, yarı değerin altında; merkez kararı).
+  - Hangi kız: P019a'da "ortanca kız ayakta" ve adın anı onunla. P010'daki **ayakta duran kız** Theodora olur; P009 kuşbakışında da ayaktaki.
+  - **Çelişki notu:** cekim.md Sabit 2 "Çocuklukta ve sahne yıllarında VURGU yok" diyor. Merkez kararı bu kuralı P009–P010 için açıyor; Sabit 2'ye istisna satırı yazılacak. P019a'daki "VURGU yok" da aynı istisnayla gözden geçirilecek (merkeze soruldu).
+- **P007b:** kümeler ya tümüyle kadrajda ya tümüyle dışarıda; ortadaki leke ya kalkar ya duman katmanına döner. Sesli animatikte de okunmazsa P007a dumanına kesilir.
+- **18 sn, Theodora'nın dönüşü:** bugün yön tek karede değişiyor (f çevirme), ara poz yok. 2–3 ara poz ya da omuz dönüşü eklenecek.
+- **Pencere gemileri:** yelkene hafif şişkinlik.
+- **Donukluk iddiaları:** ölçüm geçerli (eylemsiz en uzun aralık 3,6 sn). Gerekirse merkez kesiti yavaşlatıp Neon'a gösterecek.
