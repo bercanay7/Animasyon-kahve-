@@ -7,6 +7,6 @@ window.KURGU = {
  "kesit": [{"ad": "S01 Aslan, koyunların fikrini umursamaz."}, {"ad": "S02 Marcus Aurelius bunu hiç söylemedi."}, {"ad": "S03 Bu, Game of Thrones'ta Tywin Lannister'ın repliği."}, {"ad": "S04 Şu da onun değil: Sabah kalkınca, yaşamanın ne büyük bir ayrıcalık olduğunu düşün."}, {"ad": "S05 Bu da 1914'te, bir Amerikan dergisinde çıktı."}, {"ad": "S06 Gerçek sabah notu şu:"}, {"ad": "S07 Kalkmak zor geliyorsa, şunu aklında tut: Bir insanın işine kalkıyorum."}, {"ad": "S08 Devamı daha az bilinir:"}, {"ad": "S09 Para düşkünü parası için, şöhret meraklısı şöhreti için ne yemek ister ne uyku."}, {"ad": "S10 Sana ise insanlar için yapılan işler daha mı ucuz geliyor?"}, {"ad": "S11 Kendine yazdığı deftere, bir de söylemediği sözleri ekledik."}],
  "altyazi": {"y": 1372, "px": 96, "bas": 3.0},
  "yazilar": [{"t0": 10.98, "t1": 15.5, "satir": [], "altyok": 15.5}],
- "kapanis": {"satir": [["YARIN:", "vurgu", 92], ["KİMSEYE AÇMADIĞI DEFTER", "krem", 92]], "t0": 41.62, "y": 318, "ara": 0.98},
+ "kapanis": {"satir": [["YARIN:", "vurgu", 80], ["KİMSEYE AÇMADIĞI DEFTER", "krem", 80]], "t0": 40.4, "y": 272, "ara": 0.98},
  "renk": {"krem": "#F3EAD7", "vurgu": "#E2553A", "golge": "rgba(12,6,4,.9)"}
 };

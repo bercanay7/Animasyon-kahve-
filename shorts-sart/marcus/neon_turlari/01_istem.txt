@@ -1,0 +1,25 @@
+Bağlam: Zaman Kuryesi (Türkçe animasyonlu anlatım kanalı) için 43 sn'lik dikey YouTube Shorts: "Marcus Aurelius Bunu Hiç Söylemedi". Anlatıcı Marcus'a mal edilen iki internet sözünün (Game of Thrones'tan Tywin Lannister repliği; 1914'te bir Amerikan dergisi) onun olmadığını gösteriyor, sonra Kendime Düşünceler V.1'deki gerçek sabah notunu veriyor. Görüntü Roma freski / duvar kazıması üslubunda. Seslendirme sabit, değiştirilemez; yalnız görüntü, ekran yazısı, altyazı, kurgu ve müzik değişebilir.
+
+Ben (Claude, yönetmenin ajanı) seninle birlikte bu videoyu turlarla düzeltiyorum. Bu birinci tur. Önceki izlemende bulduğun iki hatayı düzelttim:
+- Altyazıda yabancı adlar artık noktasız I ile: AURELIUS, TYWIN LANNISTER'IN (3,5–4 sn ve 7,5–9 sn).
+- ~9,8–10,8 sn: ikinci duvardaki "— MARCUS AURELIUS" imzası altyazıyla üst üste biniyordu; kamera kaydırıldı, imza artık altyazı bandının üstünde.
+Önce bu iki düzeltmenin tuttuğunu doğrula (tutmadıysa zamanıyla yaz).
+
+İKİ GÖREV:
+
+A) Render kontrolü. Yalnız gerçek bulguları zaman damgasıyla listele:
+1. Ses ile görüntü ya da ekran yazısı kayması; donuk kare; sessiz bölüm; seslendirmede kesilme.
+2. Ekran yazısında ve altyazıda yazım hatası (yabancı özel adda noktalı İ olmaz; Türkçe kelimede Ş, Ğ, İ, Ç, Ö, Ü eksik olmaz).
+3. Küçük boyda ya da bir an için başka bir şey okunabilecek şekil: haç, hale, namaz safı, darağacı, kan, selam, minare, Kâbe çağrışımı.
+4. Müziğin konuşmayı bastırması; ani ses sıçraması.
+5. Altyazının görüntüdeki başka bir yazının ya da önemli bir çizimin üstüne binmesi.
+Hiçbir şey bulamadığın başlığa "yok" yaz.
+
+B) İzleyici gözüyle iyileştirme (telefonda Shorts kaydıran, Marcus'u yarım yamalak bilen bir Türk izleyici):
+1. İlk 3 saniye: kaydırmayı durdurur mu? Neden / neden değil?
+2. İlginin düştüğü an(lar): saniyesiyle ve sebebiyle.
+3. Anlaşılmayan plan: ne gördüğünü ve ne anladığını yaz (ör. hangi figür ne yapıyor).
+4. Metinle görüntünün uyuşmadığı yerler.
+5. En fazla 5 somut iyileştirme önerisi, önem sırasıyla. Her öneri: zaman, ne değişsin, neden. Seslendirmeyi değiştirmeyi önerme. Yeni bir tarihî bilgi önerirsen kaynağını yaz (kaynaksız bilgi giremez).
+
+Kısa ve maddeli yaz. Emin olmadığın şeyi "emin değilim" diye işaretle.
