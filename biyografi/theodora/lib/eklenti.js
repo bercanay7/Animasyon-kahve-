@@ -68,7 +68,7 @@ const HIPO = (() => {
     R.ton(P.rect(sx0, sy - 13, sx1 - sx0, 26), .52, 1, { kw: 3 }); R.ton(P.rect(sx0, sy - 13, sx1 - sx0, 8), .62, 1, { kenar: false });
     const ox = o.dikX ?? (sx0 + 70), oh = o.dikH ?? 150;
     R.ton(P.poly([[ox + 8, sy + 2], [ox + 200, sy + 46], [ox + 210, sy + 34], [ox + 20, sy - 6]]), kum - .22, .55, { kenar: false });   // gölge (güneş solda üstte)
-    K_(2, .6, .8); R.koyu({ l: [P.rect(ox - 20, sy - 30, 40, 22), P.poly([[ox - 13, sy - 30], [ox - 7, sy - 30 - oh], [ox, sy - 42 - oh], [ox + 7, sy - 30 - oh], [ox + 13, sy - 30]])] }, { pay: 3, payA: .4 });
+    K_(2, .6, .8); R.koyu({ l: [P.rect(ox - 30, sy - 34, 60, 26), P.poly([[ox - 20, sy - 34], [ox - 14, sy - 34 - oh * .8], [ox, sy - 46 - oh * .8], [ox + 14, sy - 34 - oh * .8], [ox + 20, sy - 34]])] }, { pay: 3, payA: .4 });   // Neon 1: küt, kalın
     R.kat(1, o.p1 ? 1 : .55); R.ton(P.ell(sx1 - 160, sy, 90, 16), .7, 1, { kw: 3 }); R.ton(P.ell(sx1 - 160, sy, 70, 10), .8, 1, { kenar: false });   // alçak oval havuz (spinada; dikey anıt değil)
     // kathisma (imparator locası): arka tribünün ortasında dolu taş blok + çatı (kemerli; haç ve hale yok)
     const kx = o.locaX ?? g.cx + 60, ky = g.cy - g.b - 40;
@@ -190,7 +190,7 @@ function yanginY(R, x0, x1, y, h, t, tohum = 1, A = 1) { const r = rng(tohum), n
     dis.push(YOL.sp([[cx - w, y + 40], [cx - w * .95, y - hh * .45], [cx - w * .55 + yat * .4 + sw, y - hh * .85], [cx + yat * .7 + sw, y - hh], [cx + w * .55 + yat * .6 + sw, y - hh * .82], [cx + w * .95, y - hh * .4], [cx + w, y + 40]], true, 1.0));
     if (k % 2 === 0) ic.push(YOL.sp([[cx - w * .5, y + 40], [cx - w * .3, y - hh * .4], [cx + yat * .4 + sw * .6, y - hh * .58], [cx + w * .3, y - hh * .38], [cx + w * .5, y + 40]], true, 1.0)); }
   const kutu = [x0 - 60, y - h * 1.1, x1 - x0 + 120, h * 1.1 + 40];
-  R.ates({ l: dis }, .45, { kutu, a: A }); R.ates({ l: ic }, .9, { kutu: [kutu[0], y - h * .6, kutu[2], h * .6 + 40], a: A });
+  for (const q of dis) R.ton(q, .78, A, { kenar: false }); R.ates({ l: dis }, .45, { kutu, a: .38 * A }); R.ates({ l: ic }, .9, { kutu: [kutu[0], y - h * .6, kutu[2], h * .6 + 40], a: .55 * A });   // Neon 1: doygun turuncu morla yarışıyordu
   const rk = rng(tohum + 9); for (let i = 0; i < 14; i++) { const u = ((t * (.3 + rk() * .3) + rk()) % 1), kx = x0 + rk() * (x1 - x0) + u * u * 120, ky = y - h * .6 - u * 300; R.ates(YOL.ell(kx, ky, 3 * (1 - u * .6), 3 * (1 - u * .6)), 1, { a: (1 - u) * A }); } }
 const SEHIR532 = (() => { const P = YOL;
   // o.cok: ortadaki yapının çatı kirişi içe çöker (0..1); o.zy ufuk; o.sil (siyah kâğıt) ; o.olcek
@@ -235,15 +235,17 @@ function theo(R, o, v = 0, taki = false) { const k = KISI.yap({ ...THEO, ...o, s
   R.koyu(k.koyu); if (k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042));
   const vl = k.vurgu.l, tas = (taki || o.bant) ? vl[0] : null; R.vurgu({ l: tas ? vl.slice(1) : vl });
   if (k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.4, k.boy * .0036)); R.IC_RENK = e; }
-  if (taki) { R.acik({ l: [k.ustAcik.l[0]] }, Math.max(1.5, k.boy * .003)); R.VURGU = V_TAM; R.vurgu({ l: [tas, k.ustAcik.l[2], k.ustAcik.l[4], k.ustAcik.l[6]].filter(Boolean) }); }
-  else if (o.bant) R.acik({ l: [k.ustAcik.l[0]] }, Math.max(1.5, k.boy * .003));
+  if (taki) { R.ton(k.ustAcik.l[0], .58, 1, { kenar: false }); R.VURGU = V_TAM; R.vurgu({ l: [tas, k.ustAcik.l[2], k.ustAcik.l[4], k.ustAcik.l[6]].filter(Boolean) }); }
+  else if (o.bant) R.ton(k.ustAcik.l[0], .5, 1, { kenar: false });
   R.VURGU = eski; return k; }
 // Jüstinyen: koyu, doygunluksuz VURGU tonlu chlamys (merkez kararı 1), yanda yamuk tablion (bel-kalça), koyu taşlı diadem
 function just(R, o, isik = 0) { const k = KISI.yap({ ...JUST, ...o });
+  const otur = o.poz === 'otur', S0 = k.boy;
   R.koyu(k.koyu, { renk: 'rgb(33,30,29)' }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .004));
   if (k.ustAcik.l.length) R.ton(k.ustAcik.l[0], .42, 1, { kenar: false });   // diadem bandı koyu (ışığa çıkmaz)
   const f = o.f || 1, S = k.boy, x = o.x + f * S * .05, y = o.y - S * (o.poz === 'otur' ? .36 : .46);
   R.ton(YOL.poly([[x, y], [x + f * S * .07, y + S * .01], [x + f * S * .065, y + S * .1], [x + f * S * .005, y + S * .085]]), lerp(.44, .62, isik), 1, { kw: 2 });   // tablion: yanda yamuk pano
+  if (otur && o.oturak !== false) { const f = o.f || 1, hy = o.y - S0 * .3; R.ton(YOL.rect(Math.min(o.x - f * S0 * .1, o.x + f * S0 * .1), hy + 4, S0 * .2, o.y - hy - 4), .46, 1, { kw: 3 }); R.ton(YOL.rect(Math.min(o.x - f * S0 * .1, o.x + f * S0 * .1) - 6, hy - 4, S0 * .2 + 12, 12), .56, 1, { kw: 2 }); R.ton(YOL.rect(o.x + f * S0 * .12 - S0 * .1, o.y - 6, S0 * .3, 14), .4, 1, { kw: 2 }); }   // oturak önü + basamak
   return k; }
 // pencere: yanan şehir (solmuş) + limanda üç küçük gemi; sis; x0..x1, y0..y1 dünya
 function pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y0, kl = YOL.P(q => { q.moveTo(x0, y1); q.lineTo(x0, y0 + w / 2); q.arc(x0 + w / 2, y0 + w / 2, w / 2, Math.PI, 0); q.lineTo(x1, y1); q.closePath(); });
