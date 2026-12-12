@@ -14,9 +14,9 @@ Soru: mevcut motorları olduğu gibi mi kullanalım, üstlerine eklenti mi yazal
 ### Nerede yavaş (bu turda ölçüldü, 4 işçi, SwiftShader, 1920×1080)
 | Hat | ms/kare (tek işçi eşdeğeri) | Not |
 |---|---|---|
-| Kolaj (aday A, Canvas 2B, 6 katman + gölge + kesim payı) | ÖLÇÜM_A | WebGL yok |
-| Baskı (aday C, `cernobil/lib/baski.js`) | ÖLÇÜM_C | 3 plaka dokuya yüklenir, tek gölgelendirici |
-| Sessiz film (aday B, `olumsuzluk` bundle) | ÖLÇÜM_B | Redraw + FilmPost iki WebGL geçişi + `getImageData` (GPU durması); 15 kare/sn güncellendiği için yarı kare çizilir |
+| Kolaj (aday A, Canvas 2B, 6 katman + gölge + kesim payı) | 867 (Tur 1) → **196–237** (Tur 2+: kirli tuval, çizimde kesim payı, düşük çözünürlüklü gölge) | WebGL yok; 36 sn = 16–19 MB |
+| Baskı (aday C, `cernobil/lib/baski.js`) | 376 | 36 sn = 117 MB (tram kodlayıcıyı şişirir); 3 plaka dokuya yüklenir, tek gölgelendirici |
+| Sessiz film (aday B, `olumsuzluk` bundle) | 760 | 36 sn = 77 MB; Redraw + FilmPost iki WebGL geçişi + `getImageData` (GPU durması); 15 kare/sn güncellendiği için yarı kare çizilir |
 
 ### Nerede tekrar ediyor
 - Depoda **24 `film.js`** (çekim sistemi), **19 `render.js`**, **11 `donma.py` / `alt_bant.js`** kopyası var; her video bir öncekini kopyalayıp küçük farkla değiştiriyor (`S/Wd/A` çapaları, `normTransitions`, geçişler). Bir düzeltme (ör. Lale'nin `softBand`, Ölümsüzlük'ün kare kayması) ötekilere elle taşınıyor.
@@ -38,8 +38,14 @@ Soru: mevcut motorları olduğu gibi mi kullanalım, üstlerine eklenti mi yazal
 | **(3) Sıfırdan yeni motor** (ör. `kanal/motorlar/manken-cizim.md`: 3B manken + çizim gölgelendiricisi) | Yüz/el/beden zayıflığını kökten çözme şansı; gerçek kamera | Büyük: model lisansı (CC0), iskelet, IK, gölgelendirici, SwiftShader'da hız; haftalar | Yüz ve el gerçekçileşirse "gerçek kişiye benzeyen yüz" ve "oyuncuya benzeyen çizim" çizgisine yaklaşır; hız riski; bir ay stok hedefini yer |
 
 ## 4. Öneri
-**(2): eklenti yolu.** Gerekçe: biyografinin istediği iki şey (yaş ve dönem) motorun değil figürün sorunu; figür rigi motor bağımsız yazılabildi ve üç motorda çalıştı. Sıfırdan motor bugün gerekli değil: biyografi dilinin zor kısmı yüz değil kimlik (siluet + imza nesnesi + dönem), ve yüzsüz siluet zaten kanalın kuralı. 3B manken, kalabalık ya da yakın plan beden hareketi bir bölümde gerçekten tıkandığında (ör. Hipodrom kalabalığı) ayrı bir karar olarak yeniden açılmalı.
+**(2): eklenti yolu.** Kanıt (6 tur): aynı sahne üç motorda basılabildi; seçilen kolaj ressamı 90 satırlık bir eklenti ve en hızlı hat oldu (≈200 ms/kare); karakter kiti yaş, dönem, oturma, yatma ve el için tek parametre setiyle çalıştı; senkron %60'tan %86–94'e çıktı. Gerekçe: biyografinin istediği iki şey (yaş ve dönem) motorun değil figürün sorunu; figür rigi motor bağımsız yazılabildi ve üç motorda çalıştı. Sıfırdan motor bugün gerekli değil: biyografi dilinin zor kısmı yüz değil kimlik (siluet + imza nesnesi + dönem), ve yüzsüz siluet zaten kanalın kuralı. 3B manken, kalabalık ya da yakın plan beden hareketi bir bölümde gerçekten tıkandığında (ör. Hipodrom kalabalığı) ayrı bir karar olarak yeniden açılmalı.
 
 Ortak çekim sistemi ve ölçüm araçlarının (24 kopya) tek bir ortak kitaplığa toplanması da büyük kazanç getirir, ama bu "mevcut motorların kapsamlı değişikliği" sayılır: **yapılmadı, kullanıcının kararına bırakıldı.** Önerilen sıra: önce biyografi serisinde `biyografi/gorsel/lib/` kitaplığı kullanılır; iki bölüm sorunsuz çıkarsa öteki videolar için ortak kitaplığa taşınması tartılır.
 
-Ölçümler ve tur ayrıntısı: `turlar/`, `KARAR.md`.
+## 5. En büyük kalite farkını yaratan eklentiler (ölçülen etkiyle)
+1. **Piksel senkron ölçümü + eylem listesi** (`tools/senkron.js`): yavaş başlayan eğri, kadraj dışından gelen nesne, kameranın örttüğü eylem, üst üste binen eylem gibi hataları sayıyla buldu; senkron %60 → %86–94.
+2. **Karakter rigi** (`lib/kisi.js`): yaş geçişi (1,3 sn'de sürekli), dönem kostümü, imza nesnesi katmanı (`arka`/`vurgu`); imza nesnesinin boyu 480'de 24 px'ten 721–754 px'e çıktı.
+3. **Kolaj ressamı v2** (`lib/motor_kolaj.js`): kâğıt kenarı ve katman gölgesi kolaj kimliğini verdi; 4,2 kat hız.
+4. **Kamera modülü** (eğrili anahtar kare + paralaks): eylemden önce duran kamera; "kamera eylemi örtüyor" bulgusunu kapattı.
+
+Ölçümler ve tur ayrıntısı: `turlar/`, `KARAR.md`, araç karşılaştırması `ARACLAR.md`.

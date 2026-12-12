@@ -231,12 +231,14 @@ const KISI = (() => {
     const koyu = new Parca(), acik = new Parca(), s = o.s || 200, a = o.a || 0, kav = o.kav ?? .7, c = Math.cos(a), sn = Math.sin(a);
     const R2 = ([x, y]) => [o.x + x * s * c - y * s * sn, o.y + x * s * sn + y * s * c];   // yerel: +x ön kol yönü (bilekten dirseğe), el -x tarafında
     const sp2 = (pts, k = .8) => { const q = new Path2D(); sp(q, pts.map(R2), true, k); koyu.addPath(q); };
-    sp2([[.1, -.13], [1.1, -.16], [1.2, .18], [.1, .15]], .5);                                     // ön kol ve yen
-    sp2([[.14, -.14], [-.06, -.2], [-.3, -.18], [-.48, -.06], [-.52, .08], [-.4, .17], [-.1, .2], [.14, .15]], .85);   // el sırtı (yumruk değil, yarı kapalı)
-    sp2([[-.18, -.17], [-.4, -.3], [-.56, -.3], [-.5, -.2], [-.3, -.1]], .8);                       // başparmak (kalemi tutar)
+    // Tur 6: bilek daralır, el bilekten geniş (sopa okunmasın): ön kol 1.1 boyunda incelen, avuç + kıvrık parmak kütlesi + başparmak
+    sp2([[.08, -.07], [.5, -.11], [1.15, -.16], [1.2, .17], [.5, .11], [.08, .07]], .6);                    // ön kol: dirsekte geniş, bilekte ince
+    sp2([[.12, -.08], [-.05, -.17], [-.28, -.2], [-.46, -.13], [-.53, .02], [-.47, .16], [-.25, .21], [-.02, .17], [.12, .08]], .9);   // avuç (bilekten geniş)
+    sp2([[-.4, -.14], [-.58, -.1], [-.64, .04], [-.58, .16], [-.44, .17]], .9);                              // kıvrık parmak kütlesi
+    sp2([[-.06, -.15], [-.22, -.34], [-.36, -.38], [-.34, -.27], [-.2, -.1]], .8);                           // başparmak
     if (o.tut === 'kalem') { const u = new Path2D(); sp(u, [[-.47, -.2], [-.64, .34], [-.6, .36], [-.43, -.18]].map(R2), true, .3); koyu.addPath(u);   // ince kalem gövdesi (koyu)
       const q = new Path2D(); sp(q, [[-.5, -.2], [-.12, -.8], [.1, -1.05], [0, -.66], [-.42, -.14]].map(R2), true, .8); acik.addPath(q); }      // tüy
-    return { koyu, acik, vurgu: new Parca(), uc: R2([-.61, .36]), boy: s };
+    return { koyu, acik, vurgu: new Parca(), arka: new Parca(), uc: R2([-.61, .36]), boy: s };
   }
   // yol dönüşümü: Parca'yı DOMMatrix ile taşı/döndür (uzanan, eğilen figür)
   function donustur(P, m) { const Q = new Parca(); for (const p of P.l) { const q = new Path2D(); q.addPath(p, m); Q.addPath(q); } return Q; }

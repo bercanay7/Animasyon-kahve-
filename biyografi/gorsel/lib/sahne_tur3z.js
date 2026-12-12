@@ -34,7 +34,7 @@ plan('Z2', 'C02@elina-0.3', 'orta', (R, st) => {
     R.kat(1 + i, .5, 1); R.klip(xb); SET.cag(R, CAG2[i][1], xb - (kay % 480)); SET.cag(R, CAG2[i][1], xb + 1920 - (kay % 480)); R.klipBitir(); }
   R.kat(4, 1, 1); R.kisi({ ...ELINA, donem: CAG2[k][2], x: 900, y: 940, boy: 700, f: -1, poz: 'yuru', surun: true, faz: ft * 1.1, elde: 'tomar' });
   for (let i = 0; i < CAG2.length; i++) if (CAG2[i][4]) yilDamga(R, CAG2[i][4], t, ts[i], (ts[i + 1] ?? ts[i] + 2.6) - .1);
-}, { eylem: [{ at: 'C02@elyan', ad: 'ad2', roiW: [1200, 0, 700, 860], p: .5 }, { at: 'C02@öjenya', ad: 'ad3', roiW: [1200, 0, 700, 860], p: .5 }, { at: 'C02@baş', ad: 'harf', roi: [100, 100, 900, 140] }],
+}, { eylem: [{ at: 'C02@elyan', ad: 'ad2', roiW: [1200, 0, 700, 860], p: .5 }, { at: 'C02@öjenya', ad: 'ad3', roiW: [1200, 0, 700, 860], p: .5 }, { at: 'C02@baş', ad: 'harf', roi: [100, 272, 820, 116] }],
   kam: [['lt:0', { x: 960, y: 540, z: 1.04 }], ['C02@aynı', { x: 940, y: 520, z: 1.1 }]],
   ust: (g, st) => {
     const t = st.t; let k = 0; CAG2.forEach((c, i) => { if (t >= A(c[0]) - .05) k = i; });
@@ -42,7 +42,7 @@ plan('Z2', 'C02@elina-0.3', 'orta', (R, st) => {
     const [ad, soyad] = c[3].split(' '), px = 66, x = 120, y = 330;   // damganın altında
     g.save(); g.font = YAZI.font(px); g.letterSpacing = '6px'; g.textBaseline = 'middle'; g.globalAlpha = a;
     { const w = g.measureText(c[3]).width * 1.12 + 60; g.fillStyle = 'rgba(28,22,17,.92)'; g.fillRect(x - 24, y - 48, w, 104); }   // koyu kâğıt şerit: kayan zeminde okunur (Tur 3 bulgu 6)
-    let xx = x; const parca = (s, vur) => { const sc = vur ? 1 + .35 * harf : 1; g.save(); g.translate(xx, y); g.scale(sc, sc); g.fillStyle = vur && harf > 0 ? 'rgb(232,150,40)' : '#efe6d2'; g.fillText(s, 0, 0); g.restore(); xx += g.measureText(s).width * sc; };
+    let xx = x; const parca = (s, vur) => { const sc = vur ? 1 + .35 * harf : 1; g.save(); g.translate(xx, y); g.scale(sc, sc); g.fillStyle = vur ? (harf > 0 ? 'rgb(240,160,48)' : '#efe6d2') : `rgba(239,230,210,${1 - .78 * harf})`; g.fillText(s, 0, 0); g.restore(); xx += g.measureText(s).width * sc; };   // Tur 6: ad söner, baş harfler kalır (parlaklık olayı)
     parca(ad[0], true); parca(ad.slice(1) + ' ', false); parca(soyad[0], true); parca(soyad.slice(1), false);
     if (harf > 0) { g.fillStyle = 'rgb(232,150,40)'; g.fillRect(x, y + 46, (xx - x) * harf, 8); }   // baş harfler: altı çizilir (parlaklık olayı)
     g.restore(); } });
