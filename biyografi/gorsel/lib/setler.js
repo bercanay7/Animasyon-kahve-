@@ -183,9 +183,9 @@ const BIZ = (() => {
     for (let j = 0; j < 2; j++) for (let i = 0; i < 12; i++) if (!sil || (i + j) % 2) pencere(kemer(hx + 16 + i * 50, zy - 18 - j * 72, 30, 40), .42 - j * .08);
     { const ox = hx + 148; kutle(P.P(q => { q.rect(ox, zy - 196, 72, 40); q.moveTo(ox + 10, zy - 196); q.lineTo(ox + 22, zy - 420); q.lineTo(ox + 36, zy - 446); q.lineTo(ox + 50, zy - 420); q.lineTo(ox + 62, zy - 196); q.closePath(); }), .1); }
     // Konstantin sütunu (kalın porfir gövde, bronz halkalar, kaide, başlık, heykel; ışın tacı yok)
-    const cx = o.sutunX ?? 820, ch = o.sutunH ?? 430, cw = 74;
-    kutle(P.P(q => { q.rect(cx - 62, zy - 70, 124, 90); q.rect(cx - cw / 2, zy - 70 - ch, cw, ch); q.moveTo(cx - 56, zy - 70 - ch); q.lineTo(cx + 56, zy - 70 - ch); q.lineTo(cx + 44, zy - 92 - ch); q.lineTo(cx - 44, zy - 92 - ch); q.closePath(); }), .1, .25);
-    if (!sil) for (let k = 1; k < 8; k++) R.ton(P.rect(cx - cw / 2 - 4, zy - 70 - k * ch / 8 - 5, cw + 8, 10), .26, 1, { kenar: false });
+    const cx = o.sutunX ?? 820, ch = o.sutunH ?? 430, cw = o.sutunW ?? 124;   // v6 (Theodora tur 04): gövde kalın (74 px'te halkalı ince gövde + tepede heykel minare/baca okunuyordu)
+    kutle(P.P(q => { q.rect(cx - cw * 1.0, zy - 70, cw * 2.0, 90); q.rect(cx - cw / 2, zy - 70 - ch, cw, ch); q.moveTo(cx - cw * .76, zy - 70 - ch); q.lineTo(cx + cw * .76, zy - 70 - ch); q.lineTo(cx + cw * .6, zy - 92 - ch); q.lineTo(cx - cw * .6, zy - 92 - ch); q.closePath(); }), .1, .25);
+    if (!sil) for (const k of [3, 6]) R.ton(P.rect(cx - cw / 2 - 4, zy - 70 - k * ch / 8 - 5, cw + 8, 10), .26, 1, { kenar: false });
     R.koyu({ l: [P.sp([[cx - 12, zy - 92 - ch], [cx - 16, zy - 150 - ch], [cx - 8, zy - 176 - ch], [cx, zy - 190 - ch], [cx + 9, zy - 176 - ch], [cx + 16, zy - 150 - ch], [cx + 12, zy - 92 - ch]], true, .7),
       P.ell(cx, zy - 196 - ch, 9, 11)] }, sil ? { pay: 4, payA: .35 } : {});   // heykel: asasız (başı açık figür + uzun asa = ölüm meleği okuması, HASSASIYET)
   }
@@ -236,11 +236,13 @@ const SAHNE = (() => {
 // yönler ve başlıklar değişir; meşale/sopa direği kısa ve eğik tutulur (uzun asa + kukuleta = ölüm meleği). Değmeyen siluet kuralı şeritte geçersiz: şerit tek kütle.
 const KALABALIK = (() => {
   const P = YOL;
+  // v6: o.dagink = dağınık öbekler (kubbe altı ve iç mekânda KULLAN: düz şerit aynı yöne dönük baş-omuz sırası, saf/cemaat okunuyor; Theodora tur 04).
   // serit(R, { y (zemin), x0, x1, s (baş yarıçapı px), tohum, t, akis (px/sn, şerit sağa/sola akar), dalga (0..1 coşku: başlar kalkar iner), mesale (oran), sis, ton (uzak: ton boyası) })
   function serit(R, o) {
     const r = rng(o.tohum || 1), s = o.s || 18, x0 = o.x0 ?? -200, x1 = o.x1 ?? 2120, x0_ = x0, x1_ = x1, t = o.t || 0, kay = ((o.akis || 0) * t) % 1;
     const parcalar = [], mesaleler = []; let egm = 0, yaB = 0; const yol = { addPath: p => { if (!egm) { parcalar.push(p); return; } const q = new Path2D(); q.addPath(p, new DOMMatrix([1, 0, -egm, 1, egm * yaB, 0])); parcalar.push(q); } };   // v5: öne eğilme (koşan/iten isyancı): figür tabanından makaslanır   // her parça ayrı doldurulur (nonzero: ters yönlü alt yol delik açıyordu)
-    let x = o.akis ? x0 - 400 + o.akis * t : x0;   // v5: şerit sarmadan akar (sarma deseni sıçratıyordu); kısa planlar için
+    let x = o.akis ? x0 - 400 + o.akis * t : x0;
+    const r2 = rng((o.tohum || 1) + 977); let gk = 2 + Math.floor(r2() * 4); if (o.dagink && o.yj == null) o = { ...o, yj: 1.6 };   // v6 (Theodora tur 04): dağınık öbek kipi   // v5: şerit sarmadan akar (sarma deseni sıçratıyordu); kısa planlar için
     while (x < x1) {
       const h = s * (5.2 + r() * 1.6), w = s * (1.6 + r() * .5), dal = (o.dalga || 0) * s * .9 * Math.max(0, Math.sin(t * (5 + r() * 3) + r() * 9)), yb = o.y - dal;
       const yj = (o.yj || 0) * s * (r() - .5); const bx = x + (r() - .5) * s * .4, by = yb - h + yj, f = r() < .5 ? -1 : 1;
@@ -251,6 +253,7 @@ const KALABALIK = (() => {
       r();   // v5 (Tur 13): siperli/keçe başlık kalktı (kasket: grev/1917 okuması); tohum sırası korunur
       if (r() < (o.mesale || 0)) { const ex = bx + f * w * .8, ey = by + s * 1.8, tx = ex + f * s * .9, ty = ey - s * 3.4; yol.addPath(P.poly([[ex - s * .14, ey], [ex + s * .14, ey], [tx + s * .12, ty], [tx - s * .12, ty]])); mesaleler.push([tx + egm * (yaB - ty), ty]); }   // kısa eğik meşale direği (kol kalkık değil)
       x += w * (1.1 + r() * .9);
+      if (o.dagink) { if (--gk <= 0) { x += s * (3 + r2() * 7); gk = 2 + Math.floor(r2() * 4); } }   // v6: öbekler arası boşluk (eşit aralıklı sıra kurmaz)
     }
     if (o.ton != null) for (const p of parcalar) R.ton(p, o.ton, 1, { kenar: false }); else R.koyu({ l: parcalar }, { pay: Math.max(2, s * .18), payA: o.payA ?? .5, renk: o.renk });
     // meşale alevi: rüzgârla yana yatan üç düzensiz dil (koni/mum okunmasın: HASSASIYET, mum alayı)

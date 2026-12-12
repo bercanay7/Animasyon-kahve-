@@ -54,7 +54,7 @@ pp('P114', 5, 'genis', (R, st) => { const t = st.t, g = ey(st, 'gunu', 1.0, E.io
   for (let i = 0; i < 5; i++) R.ton(YOL.P(q => { const x = 120 + i * 400; q.moveTo(x, 700); q.lineTo(x, 600); q.arc(x + 40, 600, 40, Math.PI, 0); q.lineTo(x + 80, 700); q.closePath(); }), .86, 1, { kw: 2 });
   R.ton(YOL.rect(-800, 860, 3600, 600), .44, 1, { kenar: false });
   const gg = R.g(); gg.save(); gg.globalAlpha = .22 + .2 * d; gg.fillStyle = 'rgb(255,240,206)'; gg.beginPath(); gg.moveTo(1640, 640); gg.lineTo(1720, 640); gg.lineTo(900 - 300 * d, 1000); gg.lineTo(700 - 300 * d, 1000); gg.closePath(); gg.fill(); gg.restore();
-  R.kat(2, 1, .7); for (const [x0, x1, y, tt] of [[200, 520, 960, 3], [700, 980, 990, 5], [1200, 1560, 950, 8]]) KALABALIK.serit(R, { y, x0: x0 + g * 80, x1: x1 + g * 80, s: 22, tohum: tt, t, yj: 1.2 });
+  R.kat(2, 1, .7); for (const [x0, x1, y, tt] of [[200, 520, 960, 3], [700, 980, 990, 5], [1200, 1560, 950, 8]]) KALABALIK.serit(R, { y, x0: x0 + g * 80, x1: x1 + g * 80, s: 22, tohum: tt, t, dagink: true });
 }, { gunu: [1.2, [200, 800, 1400, 260]], duranlarin: [3.2, [700, 640, 1000, 360]] }, [[0, { x: 960, y: 560, z: 1 }], [5, { x: 960, y: 560, z: 1.04 }]]);
 // 16a P086: doruk; Theodora diz üstü orta, 3/4; `kefendir`de ters durak: vela ve manto kenarı durur, oda bir kademe kararır, yalnız omuz hattı ve manto kenarının çapraz yayı aydınlık
 pp('P086', 5, 'orta', (R, st) => { const t = st.t, k = ey(st, 'kefendir', .35), tt = k > 0 ? E_(st, 'kefendir') : t;

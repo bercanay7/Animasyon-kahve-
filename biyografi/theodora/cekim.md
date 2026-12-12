@@ -14,6 +14,45 @@ Senaryo: `senaryo_SON.md` (değiştirilmedi; senaryo cümleleri, zaman modeli, p
 
 Süre modeli (r6 ile aynı): sözcük başına 60/94 sn + her cümle sonunda 0,35 sn, senaryonun `tts` alanından (sayılar okunduğu gibi). Planlı sessizlikler modelin içinde: büyük sıçramalardan önce 0,6 sn (A09, D10, I01, J09 ve K01'in ardından; P009, P045, P112, P134, P141a'nın sayfa çevirmesi) ve iki doruktan sonra 1,25 sn (G10 ve K03'ün ardından; P086 ve P142 `kefendir`). Anlatım 13:09,1 (789,08 sn) + son karede 5,0 sn bitiş kartı beklemesi: film **13:14,1** (794,08 sn). Kesin süreler seslendirmenin sözcük zamanlarından yeniden hesaplanır (Açık soru 4).
 
+## Yapımdan gelen değişiklikler (merkez onayı, 12 Aralık; ayrıntı `yapim_turlari/`)
+Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
+- **Sabit 4, iz (tur 01):** iz figürün değil, figürün değdiği tabanın biçiminde (Sabit 4'teki madde).
+- **P125 (tur 01, Ön sınama 19 yedeği):**
+  - `kaybolmuş`ta nişteki kandil söner, figür karanlığa gömülür;
+  - `yerine`de kandil yeniden yanar.
+  - Gölge kâğıdı yok.
+- **P115 (tur 01 ve 04, Ön sınama 20 ve 25 yedeği):**
+  - noktalı boşluk yok, kümenin aralarında yalnız kum dokusu;
+  - figürler omuz altından kırpılır (baş kadraj dışında).
+- **P007b (tur 05):** izin yanında kumda yatık, desensiz kısa flama sopası (Ön sınama 20 yedeği; dik değil, tümsek yok). Ayrıntı kadrajında spina ve kaide yok.
+- **P007a, P009 (tur 02-03):**
+  - dikilitaş spinanın ucunda;
+  - spinada kare koyu kaide yok, yerine alçak oval havuz;
+  - P009'da üç kız spinadan uzakta;
+  - P007a'da şehrin yangınının dumanı arenaya akar.
+- **P010 (tur 03-05):**
+  - iki kız kumda bacakları önde uzanmış oturur, biri ayakta;
+  - yönler farklı, aralık eşit değil;
+  - topuk üstünde oturuş yok (diz çökme, namaz oturuşu, teşhir okuması).
+- **P003-P006 penceresi (tur 03, 05):**
+  - gök, ufuk, açık tonlu çatı silueti;
+  - yangın binaların arkasında küçük ve VURGU'nun altında;
+  - pencerede duman yok (başın arkasında hale okunuyordu).
+- **Theodora yakası:** koyu omuz bandı yok (apolet okunuyordu); yalnız üç inci VURGU tonunda.
+- **Jüstinyen'in chlamys'i (merkez kararı, tur 02 bulgu 7):** neredeyse nötr koyu, doygunluk ≈ 0. Ekranda tek renk yalnız Theodora'da. Anlatımda mor giysiden söz eden planlarda Jüstinyen kadrajda olmaz: P082 (G07 "Bu mordan…") ve P139 (J12). Bu iki planın Görsel sütununda Jüstinyen yok; render'da denetlenir.
+- **P112 (tur 04, Ön sınama 26 yedeği):** iskele yerine kubbe eteğinde yapım örtüsü kâğıdı. `otuz`da örtü aşağı kayıp çıkar.
+- **P114 (tur 04, Ön sınama 27 yedeği):** kalabalık dağınık küçük öbekler (`KALABALIK.serit` `dagink` kipi), ışık şeridi döşemeye.
+- **P142 (tur 04, Ön sınama 16 yedeği):**
+  - uzun dikey pelerin kıvrımı yok; yalnız pelerinin kenarı kadrajın yanında durur;
+  - kalkan düz yüzlü, açık bordürlü (kara disk okunmasın).
+- **P087 (tur 04, Ön sınama 5 yedeği):** `cesaret`te kalkış yerine Jüstinyen tahtın önüne bir adım. Oturuş geçti; kapak A'daki "tahtta Jüstinyen" kalır.
+- **P073 (tur 04, Ön sınama 1 yedeği):**
+  - sütunun tepesi (başlık ve heykel) kadrajın üst kenarında kesilir; kalın gövde ve kaide kalır.
+  - Ortak kitaplıkta sütun kalınlaştı, halkalar ikiye indi.
+- **P103 (tur 04, Ön sınama 25 yedeği):**
+  - omuz altından kırpılır, baş kadraj dışında;
+  - iki kenardaki mızrak uçları içe eğilir ama kesişmez.
+
 ## Sayım (Python, bu dosyanın tablolarından)
 
 Bu tur Python ile bu dosyanın plan tablolarından yeniden sayıldı: Başlangıç ve Süre sütunları, Kamera sütunundaki "yavaşla / durak x → `sözcük` y" çapaları (y = plan başından saniye), P150'nin sessiz olayı; ekran yazısı çapaları dışarıda. Tablo değerleri bir ondalıklıdır; süre değerleri (en uzun plan, 3 sn altı) değişmediği için r6'nın model değerleri korundu. Pencereler 0'dan 5 sn adımla, sonu filmin içinde kalan 10 sn'lik pencereler (157 pencere; r6 son yarım pencereyi de sayıp 158 yazıyordu).
