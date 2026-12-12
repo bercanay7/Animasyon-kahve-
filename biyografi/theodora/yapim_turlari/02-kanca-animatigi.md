@@ -61,3 +61,6 @@ Durma ölçütü sağlanmadı: üç kritik bulgu var. Sıradaki tur:
 - 1, 2, 4, 5, 6, 7, 8, 9 ve 11 düzeltilip yeniden render edilir;
 - ayrı bir kör okuyucu (Opus, önceki turları görmez) yeniden okur.
 3 ve 10 sesli animatikte bakılacak.
+
+## Merkezden görsel yön (kullanıcının okuması, 12 Aralık)
+Konsey dorukları (G05–G11) romantik cesaret anı gibi parlatılmaz: Theodora ışıkta durur, ama kamera onu aşağıdan bakışla ya da zafer jestiyle kahramanlaştırmaz. H10–H11'de sayı, odadaki cesaretten daha ağır durur. Bu yön P086 ve P081 sınamalarında (Ön sınama 7 ve 16) ölçüt olarak eklendi.

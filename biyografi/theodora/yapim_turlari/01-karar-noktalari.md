@@ -77,3 +77,6 @@ Kareler: `yapim_turlari/kareler/01/` (`karar_480.jpg` 480 px'te 12 an; `asil_yed
 ## Ölçüm
 - Render 12 plan, plan başına 1 kare + eylem anları (`gorsel/tools/planlar.js`).
 - Bu sınamada mp4 ve senkron ölçümü yok: sınama kareyle yapıldı. Senkron ölçümü animatikte.
+
+## Merkezin hükmü (12 Aralık)
+Sabit 4 değişikliği, P125 ve P115 yedekleri onaylandı; `cekim.md` Sabit 4 güncellendi. Not: üç oturan kadın siluetinin gövdesi çan ya da çuval gibi kapanıyor; oturuş pozuna Ön sınama 7'de tam boy ve 480'de ayrıca bakılacak (diz çıkıntısı ya da etek kıvrımı; secde ya da diz çökme okunmasın).
