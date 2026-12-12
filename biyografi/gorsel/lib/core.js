@@ -106,3 +106,8 @@ function sub(a, b) { return [a[0] - b[0], a[1] - b[1]]; }
 function scl(a, k) { return [a[0] * k, a[1] * k]; }
 function len(a) { return Math.hypot(a[0], a[1]); }
 const makeCanvas = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// Türkçe büyük harf, yabancı ad istisnasıyla (merkez, 12 Aralık; Neon kalibrasyonu: AURELİUS / TYWİN LANNİSTER hatası).
+// toLocaleUpperCase('tr') yabancı (Latince/Yunanca yazımlı) adlara noktalı İ koyar. Listedeki sözcükler noktasız I ile büyütülür.
+// Türkçe yazımlar (Jüstinyen, Hipodrom, Konstantinopolis, Nika isyanı → senaryonun kendi yazımı) Türkçe kuralla kalır; listeye yalnız yabancı yazım girer.
+const YABANCI_AD = new Set(['justinianus', 'iustinianus', 'prokopios', 'procopius', 'belisarius', 'nika', 'hippodrom', 'hippodromos', 'hypatios', 'aurelius', 'marcus', 'tywin', 'lannister', 'theodosius', 'malalas', 'lydos', 'diodoros', 'basileus', 'chlamys', 'tablion', 'kathisma', 'spina', 'circus']);
+function trBuyuk(s) { return String(s).replace(/[A-Za-zÇĞİIÖŞÜçğıiöşüâîû]+/g, w => YABANCI_AD.has(w.toLocaleLowerCase('tr').replace(/i̇/g, 'i')) ? w.replace(/İ/g, 'I').replace(/ı/g, 'i').toUpperCase() : w.toLocaleUpperCase('tr')); }

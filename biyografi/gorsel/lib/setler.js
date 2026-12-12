@@ -13,7 +13,7 @@ const BSET = (() => {
       const pts = []; let xx = x + 30 + r() * 40; const son = x + w - 40 - r() * w * .3; while (xx < son) { pts.push([xx, yy - 10 + Math.sin(xx * .07 + yy) * 7 + (r() - .5) * 6]); xx += 10 + r() * 8; } if (pts.length > 2) R.cizgi(P.sp(pts, false, .6), 2.2, o.v ?? .3, a); } }
   // damga: yer/yıl (ör. "PRAG · 1600'LER"). t: plan içi ilerleme; vurma anı ta (mutlak). Basılırken büyükten oturur (0,18 sn), mürekkep düzensiz, hafif eğik.
   function damga(R, s, x, y, t, ta, o = {}) {
-    s = String(s).toLocaleUpperCase('tr');   // Tur 7: Türkçe büyük harf (Bebas)
+    s = trBuyuk(s);   // Tur 7: Türkçe büyük harf (Bebas); yabancı ad istisnası core.js YABANCI_AD
     const u = clamp((t - ta) / .18); if (u <= 0) return; const sc = lerp(1.35, 1, E.out2(u)), px = o.px || 64, rot = o.rot ?? -.05, v = o.v ?? .12;
     const w = s.length * px * .52 + px * 1.2, h = px * 1.55;
     const kx = x, ky = y; const R2 = ([a, b]) => [kx + (a * Math.cos(rot) - b * Math.sin(rot)) * sc, ky + (a * Math.sin(rot) + b * Math.cos(rot)) * sc];
