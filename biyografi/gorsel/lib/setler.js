@@ -4,7 +4,7 @@
 const BSET = (() => {
   const P = YOL;
   // kişi parçalarını çiz (dönüştürülmüş figür için)
-  function parca(R, k) { if (k.arka && k.arka.l.length) (R.vurguAlt || R.vurgu)(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, (k.boy || 400) * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); }
+  function parca(R, k) { if (k.arka && k.arka.l.length) (R.vurguAlt || R.vurgu)(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length && R.ic) R.ic(k.ic, Math.max(1.6, (k.boy || 400) * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, (k.boy || 400) * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); }
   // belge zemini: silik satırlar + el yazısı karalaması (okunmaz; uydurma metin yok). a: görünürlük
   function belge(R, x, y, w, h, o = {}) { const r = rng(o.tohum || 3), lh = o.lh || 46, a = o.a ?? .22;
     for (let yy = y + lh; yy < y + h; yy += lh) { R.cizgi(P.poly([[x, yy], [x + w, yy]], false), 1.5, o.v ?? .3, a * .6);

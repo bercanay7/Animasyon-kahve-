@@ -42,17 +42,20 @@ plan('R2', 'A01@içinden-0.15', 'orta', (R, st) => {
 // R3 ayrıntı: mor yastıkta taç; "eliyle"de yaşlı eller kaldırır, "oğullarına"da sağdan gelen genç ellere geçer
 plan('R3', 'A02-0.4', 'ayrinti', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), .74, 1, { kenar: false }); BSET.belge(R, -200, -100, 2400, 1200, { a: .14, tohum: 21, v: .3 });   // açık kâğıt: siyah taç okunur (Tur 3 bulgu 8)
-  R.kat(1, 1, 1); R.vurgu(YOL.P(q => q.roundRect(640, 690, 640, 120, 40)));   // mor yastık (kalın, köşeli: leke değil)
+  R.palet('altin'); R.havuz(780, 380, 900, { kar: .5, isi: .25, renk: '255,214,150' });   // v2: saray ışığı
+  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), .74, 1, { kenar: false }); for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) R.resim('mozaik', null, YOL.rect(-400, -400, 2800, 1800), [-400 + i * 360 - (j % 2) * 120, -400 + j * 282, 362, 284], { mod: 'multiply', a: .5 });   // mozaik taşları gerçek ölçekte döşenir   // gerçek mozaik taş dokusu (kamu malı), açık zemin: siyah taç okunur
+  R.ton(YOL.P(q => q.roundRect(560, 640, 800, 220, 24)), .2, 1, { tram: .3 });   // koyu kadife masa örtüsü
+  R.kat(1, 1, 1); R.vurgu(YOL.P(q => q.roundRect(640, 690, 640, 120, 40))); R.ic({ l: [YOL.P(q => q.roundRect(660, 706, 600, 88, 30)), YOL.poly([[680, 750], [1240, 750]], false)] }, 2.4);   // mor yastık + dikiş kesiği
   const kal = EY(s2, 'kaldir', .45), ver = EY(s2, 'ver', .6, E.out2);
   const tx = 960 + ver * 520, ty = 640 - kal * 120 - ver * 20;
-  R.kat(2, 1, .9);   // 6. yy taç: kavisli mücevherli kuşak, üstte inci sırası, iki yanda uzun sarkan inci dizileri (pendilia); haç yok, kutu değil
-  R.koyu({ l: [YOL.P(q => { q.moveTo(tx - 160, ty - 40); q.quadraticCurveTo(tx, ty - 10, tx + 160, ty - 40); q.lineTo(tx + 150, ty - 120); q.quadraticCurveTo(tx, ty - 92, tx - 150, ty - 120); q.closePath(); })] });
-  for (let i = 0; i < 9; i++) { const u = i / 8, x = tx - 150 + 300 * u, y = ty - 120 + Math.sin(u * Math.PI) * 28; R.koyu({ l: [YOL.ell(x, y - 14, 15, 15)] }); }
-  for (const dx of [-70, 0, 70]) R.acik(YOL.ell(tx + dx, ty - 68 + (dx ? 4 : 8), 16, 20), 3);
-  for (const sx of [-158, 158]) for (let k = 0; k < 2; k++) R.koyu({ l: [YOL.ell(tx + sx, ty - 20 + k * 30, 12, 14)] });   // kısa (2 inci): uzun boncuk dizisi tespih okunur (HASSASIYET)
-  // yaşlı eller (soldan), genç eller (sağdan, oğullarına'da girer)
-  if (ver < .95) { const a = KISI.el({ x: tx - 250, y: ty + 70, s: 200, a: Math.PI + .2 }); BSET.parca(R, a); }
-  if (ver > 0) { const b = KISI.el({ x: lerp(2200, tx + 300, E.out3(clamp(ver * 1.4))), y: ty + 70, s: 200, a: -.15 }); BSET.parca(R, b); }
+  // v2 (Tur 8): diadem halka olarak (3/4 görünüş: dış elips − iç elips), dikdörtgen ve oval taşlar, üst kenarda küçük inci; kısa sarkan inciler.
+  // El yok: soldan yaşlı imparatorun yeni (mor şeritli), sağdan genç yen girer; diadem yen ağızları arasında
+  R.kat(2, 1, .9);
+  R.koyu({ l: [YOL.P(q => { q.ellipse(tx, ty - 40, 170, 70, 0, 0, TAU); q.ellipse(tx, ty - 52, 140, 48, 0, 0, TAU, true); })] });
+  for (let i = 0; i < 9; i++) { const u = Math.PI * (.05 + i * .9 / 8), x = tx - Math.cos(u) * 155, y = ty - 40 + Math.sin(u) * 62; R.acik(i % 2 ? YOL.ell(x, y, 11, 13) : YOL.rect(x - 10, y - 12, 20, 24), 2.5); }
+  for (let i = 0; i < 16; i++) { const u = Math.PI * (1.04 + i * .92 / 15), x = tx + Math.cos(u) * 168, y = ty - 40 + Math.sin(u) * 70; R.koyu({ l: [YOL.ell(x, y - 6, 6, 6)] }, { pay: 4 }); }
+  for (const sx of [-166, 166]) for (let k = 0; k < 2; k++) R.koyu({ l: [YOL.ell(tx + sx, ty - 18 + k * 28, 11, 13)] }, { pay: 5 });
+  if (ver < .95) BSET.parca(R, KISI.yen({ x: tx - 196, y: ty - 10, s: 120, a: Math.PI + .12, kenar: 1 }));
+  if (ver > 0) BSET.parca(R, KISI.yen({ x: lerp(2300, tx + 196, E.out3(clamp(ver * 1.4))), y: ty - 10, s: 110, a: -.1 }));
 }, { eylem: [{ at: 'A02@kurduğu', ad: 'yaklas', roi: [0, 0, 1920, 1080], kamera: true }, { at: 'A02@eliyle', ad: 'kaldir', roiW: [720, 380, 480, 360] }, { at: 'A02@oğullarına', ad: 'ver', roiW: [1150, 300, 600, 500] }],
   kam: [['lt:0', { x: 960, y: 640, z: 1.0 }], ['A02@kurduğu', { x: 960, y: 630, z: 1.05 }, E.lin], [once('A02@eliyle'), { x: 1000, y: 600, z: 1.18 }], ['A02@oğullarına+0.8', { x: 1200, y: 600, z: 1.12 }]] });

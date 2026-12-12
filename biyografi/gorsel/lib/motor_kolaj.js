@@ -90,7 +90,9 @@ const KOLAJ = (() => {
       if (R._isik && o.golge !== false && !(o.poz === 'yatak' || o.poz === 'otur')) {   // düşen gölge: ayaktan, ışığın ters yönüne, yere yatık (tek kaynak)
         const fx = o.x, fy = o.y, s = clamp((fx - R._isik[0]) / 900, -1.4, 1.4), m = new DOMMatrix([1, 0, -s * .9, -.22, s * .9 * fy, fy * 1.22]);
         const l = L[kat], g = l.ton.g; l.kirli.ton = 1; g.save(); g.globalAlpha = .34; g.fillStyle = 'rgb(16,10,6)'; for (const p of k.koyu.l) { const q = new Path2D(); q.addPath(p, m); g.fill(q); } g.restore(); }
-      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
+      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); return k; },
+    // iç kesik çizgiler (kazıma gibi): siyah kâğıdın üstünde sıcak açık ince çizgi
+    ic(P, w = 2) { const l = L[kat]; l.kirli.ust = 1; const g = l.ust.g; g.save(); g.strokeStyle = R.IC_RENK || 'rgba(212,186,140,.78)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; for (const p of (P.l || [P])) g.stroke(p); g.restore(); },
     yazi(s, x, y, px, v = 0, o = {}) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.globalAlpha = o.a ?? 1; g.fillStyle = o.vurgu ? R.VURGU : renk(v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },
     // kare bitişi: katmanlar arkadan öne; her katman: ton (+doku) → siyah kâğıt (kesim payı + doku) → üst; altına gölge
     bitir(ctx) {

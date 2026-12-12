@@ -67,7 +67,11 @@ plan('Q4', 'B02@yazıyor-0.25', 'ayrinti', (R, st) => {
     R.yazi('M', mx, my + 4, 70 * sc, .12, { font: `700 ${Math.round(70 * sc)}px "Cormorant Garamond"` }); }
   // el + tüy kalem: kalem ucu yazının ucunda; mühür anında el kalkar
   R.kat(2, 1.1, .9); const kalk = EY({ ...st, t: ft }, 'muhur', .4) * 240;
-  const e = KISI.el({ x: uc[0] + 150, y: uc[1] - 40 - kalk, s: 230, a: -.35, tut: 'kalem' }); BSET.parca(R, e);
+  // v2 (Tur 8): el gösterilmez: tüy kalem (ucu yazının ucunda), elin kâğıda düşen yumuşak gölgesi, kadrajın üst kenarından giren yen
+  const kx0 = uc[0], ky0 = uc[1] - kalk; R.dolgu(YOL.ell(kx0 + 120, ky0 + 40, 150, 70, -.4), 'rgba(30,20,12,.22)');
+  R.koyu({ l: [YOL.poly([[kx0, ky0], [kx0 + 8, ky0 - 6], [kx0 + 180, ky0 - 260], [kx0 + 170, ky0 - 268]])] }, { pay: 4 });
+  R.acik(YOL.sp([[kx0 + 60, ky0 - 90], [kx0 + 200, ky0 - 330], [kx0 + 250, ky0 - 400], [kx0 + 214, ky0 - 290], [kx0 + 90, ky0 - 80]], true, .85), 3);
+  BSET.parca(R, KISI.yen({ x: kx0 + 330, y: ky0 - 300, s: 150, a: -.95 }));
 }, { eylem: [{ at: 'B02@yazıyor', ad: 'yaz', roiW: [520, 260, 400, 220] }, { at: 'B02@üç', ad: 'satir', roiW: [520, 300, 900, 200] }, { at: 'B02@tarif#1', ad: 'muhur', roiW: [1120, 760, 260, 260] }],
   kam: [['lt:0', { x: 900, y: 420, z: 1.18 }], [once('B02@tarif#1'), { x: 1080, y: 640, z: 1.12 }], ['B03', { x: 1060, y: 620, z: 1.1 }]] });
 
