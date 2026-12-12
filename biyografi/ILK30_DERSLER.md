@@ -15,13 +15,13 @@ Kaynak: `analiz/2026-12-08-acilis-karsilastirmasi.md` (tablo), her videonun 48. 
 | Dorian Gray | "Yaptığın her şey yüzüne değil de bir tabloya yazılsaydı… ne yapardın?" | 18 | 83→78 | 53–56 | kimlik cümlesi "Oscar Wilde bu soruyu 1890'da bir romanda sordu" 7 sn'de −17; kapak B'nin vaadi ancak 0:44'te |
 | Frankenstein (48 sa) | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 71 | **48** | 0:00–0:45 −57; somut sahne bile 1,2 puan/sn kaybettirdi |
 
-## Tutanların ortak yanı
+## Tutanların ortak yanı (kaynak: bizim verimiz)
 1. **Olayın ortasında başlıyor, bedel anına yakın.** Mary: idam sabahı. Ran: yanan kale. İzleyici ilk saniyede neye baktığını biliyor; ilk kare ilk cümlenin nesnesi (kale, kraliçe, cam).
 2. **İlk cümle kısa, tek fikir:** 3–7 kelime, ≤ 2,5 sn. Arkasındaki cümleler de kısa (Mary ve Ran: "üç kısa cümle").
 3. **Soru açılışı ancak izleyicinin kendi hayatından ve kısaysa tutuyor** (Narkissos, 7 kelime, 2,4 sn). Uzun varsayımlı soru tutmuyor (Dorian, 18 kelime, 7,5 sn).
 4. **Kimlik bilgisi tek kısa cümle ve kancadan sonra** kaybettirmiyor: Ran "Bu, Akira Kurosawa'nın Ran'ı. Japoncada kargaşa demek. Yıl 1985." düz geçti.
 
-## Kaybettirenler
+## Kaybettirenler (kaynak: bizim verimiz)
 1. **Uzun ilk ya da ikinci cümle** (17–30 kelime; "…" ya da iki noktayla uzayan). Kısa ilk cümle tek başına yetmiyor: Dune'da ikinci cümle ("Ama hâlâ görüyor: kendi adına ölecek insanları.") ilk 6 sn'de −25.
 2. **Meta giriş: hikâyeye yazar ya da eser üzerinden girmek** = ders kitabı sinyali. "Oscar Wilde bu soruyu 1890'da bir romanda sordu" (−17 / 7 sn), "On sekiz yaşında bir kızın yazdığı bir sahne:" (Frankenstein).
 3. **Bağlamsız alıntı ya da bilmece kancada** ("surlara çık, tuğlalarına bak": izleyici neye işaret edildiğini bilmiyor).
@@ -30,14 +30,33 @@ Kaynak: `analiz/2026-12-08-acilis-karsilastirmasi.md` (tablo), her videonun 48. 
 6. **Kanca ile hikâye arasında köprü cümlesi** (kaynak karşılaştırması, "şunu ekledi", "biz göreceğiz"): Ran, İkaros, Kafka, Dorian'da aynı sızıntı.
 
 ## Kurallar (tavsiye katmanı; Theodora'da uygulanır, 7. gün verileriyle güçlenir ya da düşer)
-1. **İlk iki cümle** ≤ 8 kelime ve ≤ 3 sn; ikisi de tek fikir; "…" ve iki nokta yok.
-2. **Olayın ortasında, bedel anının kıyısında başla.** İlk kare ilk cümlenin nesnesi; ilk saniyeden hareket; tek odak.
-3. **Meta giriş yok.** Yazar, kaynak, "tarihçiler der ki" kancada değil, ilgili sahnenin yanında.
-4. **Kimlik (ad, yer, yıl) kancanın içinde tek kısa cümle** olabilir; kanca sorusundan sonraki cümle hikâyenin ilk cümlesidir (köprü sıfır).
-5. **İlk 60 saniyede en çok iki yeni ad,** her biri görüntüsüyle (yüz değil siluet/nesne). Doruğu taşıyacak üçüncü ad ilk perdede ama ikinci dakikada.
-6. **Kapak vaadi ≤ 10 sn'de** karşılanır (iki kapak taslağının ikisi de).
-7. **Soru ile açılacaksa:** izleyicinin hayatından, ≤ 8 kelime, cevabı sona saklı; yoksa olayla aç.
-8. **Hikâye en geç 0:45'te** başlamış olur (ideal: ilk cümle zaten hikâye).
+Her kuralın kaynağı parantezde. Sekizinin de kaynağı bizim verimiz; internet yalnız 6. kuralı destekliyor.
+1. **İlk iki cümle** ≤ 8 kelime ve ≤ 3 sn; ikisi de tek fikir; "…" ve iki nokta yok. *(bizim verimiz: 7 video; ikinci cümle Dune'dan, tek video)*
+2. **Olayın ortasında, bedel anının kıyısında başla.** İlk kare ilk cümlenin nesnesi; ilk saniyeden hareket; tek odak. *(bizim verimiz: Mary, Ran)*
+3. **Meta giriş yok.** Yazar, kaynak, "tarihçiler der ki" kancada değil, ilgili sahnenin yanında. *(bizim verimiz: Dorian, Frankenstein, Ran/İkaros/Kafka köprüleri)*
+4. **Kimlik (ad, yer, yıl) kancanın içinde tek kısa cümle** olabilir; kanca sorusundan sonraki cümle hikâyenin ilk cümlesidir (köprü sıfır). *(bizim verimiz: Ran; köprü kuralı 4 video)*
+5. **İlk 60 saniyede en çok iki yeni ad,** her biri görüntüsüyle (yüz değil siluet/nesne). Doruğu taşıyacak üçüncü ad ilk perdede ama ikinci dakikada. *(bizim verimiz: Dune, Medici; Ran ve Medici "doruğu taşıyanlar ilk perdede")*
+6. **Kapak vaadi ≤ 10 sn'de** karşılanır (iki kapak taslağının ikisi de). *(bizim verimiz: Dorian, tek video; internet: YouTube'un kendi önerisi ve bütün rehberler aynı şeyi söylüyor)*
+7. **Soru ile açılacaksa:** izleyicinin hayatından, ≤ 8 kelime, cevabı sona saklı; yoksa olayla aç. *(bizim verimiz: Narkissos tutan, Dorian düşen; 2 video)*
+8. **Hikâye en geç 0:45'te** başlamış olur (ideal: ilk cümle zaten hikâye). *(bizim verimiz: Ran, Gılgamış, Frankenstein)*
+
+## Verimizin yetmediği yerler ve internet (12 Aralık araması)
+**Boşluklar (bizim verimizde hiç ya da tek örnekle denenmemiş açılış tipleri):**
+- **Sondan başlamak (ileri sıçrama: önce son sahne, sonra "başa dönelim"):** yalnız Orfeus'ta var (Meriç'te akan baş), onun ölçümü `analiz/` altında yok. Theodora'da doğal aday (532'deki konuşma → dansçı kız).
+- **Biyografi açılışı (bir kişinin hayatını anlatan video):** ölçülmüş biyografi yok; Mary Stuart en yakını (idam sabahı = sondan başlama + bedel anı, kanalın en iyi açılışı %70).
+- **Çocukluktan başlamak (kronolojik biyografi):** hiç denenmedi.
+- **İkinci cümle kuralı:** tek video (Dune).
+
+**İnternetten gelenler (kaynak: internet; güvenilirlik düşük):**
+- Bağımsız ve ciddi bir veri çalışması bulunamadı; bulunanlar içerik üretici blogları ve satıcı yazıları, rakamları birbiriyle çelişiyor (30 sn'de ortalama kayıp "%20–30" diyen de var "%40'tan fazla" diyen de; veri kümesi adı vermiyorlar). Bu yüzden internet rakamları kural olarak alınmadı.
+- YouTube'un kendi tanımı: Studio'daki "Giriş" değeri, 30 saniyeden sonra hâlâ izleyenlerin payı; YouTube'un önerisi girişin başlık ve kapağın vaadini karşılaması. → 6. kuralı destekliyor (bizim verimizle çelişki yok).
+- Üretici rehberlerinin eşikleri: "30 sn'de %50 altı giriş sorunu, %70 üstü güçlü" (tek kaynak, verisiz). Bizim çizgimiz %63, tutan videolarımız %63–70: aynı bant, çelişki yok.
+- "Sondan başlama (flash-forward) açılışı tutmayı en çok artıran tür" iddiası: tek bir pazarlama yazısı, verisiz; başka bir rehber "soğuk açılışın kanıtlanmış bir etkisi yok" diyor. → Kural yapılmadı; bizim Mary Stuart verisi (idam sabahından başlamak) yönü destekliyor ama tek video.
+- İstenen kanalların (Biographics, Oversimplified, Kings and Generals, TED-Ed) açılışlarına dair yayımlanmış analiz bulunamadı; videolarını indirip ölçemiyoruz (YouTube indirme bot doğrulamasına takılıyor).
+
+**Boşluğu kendi verimizle kapatma önerisi:** Theodora sondan başlayan açılışla (532 konuşması → "başa dönelim") kurulursa, yayından önce `analiz/tahminler.md`'ye tahmin yazılır: "7. gün 0:30 ≥ %63 (kanal çizgisi)". Biyografi serisinin ilk iki bölümü iki farklı açılış tipiyle (sondan başlama / bedel anının kıyısı) kurulursa iki tip kendi verimizle karşılaştırılmış olur.
+
+Kaynaklar (internet): [YouTube Help, retention key moments](https://support.google.com/youtube/answer/9314415), [vidIQ](https://vidiq.com/blog/post/increase-audience-retention-youtube/), [teleprompter.com](https://www.teleprompter.com/blog/youtube-audience-retention), [socialrails](https://socialrails.com/blog/youtube-audience-retention-complete-guide), [retentionyt cold open](https://retentionyt.com/cold-open-youtube), [creatoressentials cold open](https://www.creatoressentials.com/glossary/cold-open/).
 
 ## Theodora için örnekler (senaryo tarafı doğrular; olgular kaynakla sınanacak)
 Bağlam (doğrulanacak): Ocak 532, Konstantinopolis, Nika isyanı; şehir ve eski Ayasofya yanıyor; Jüstinyen kaçmayı düşünüyor; Prokopios'a göre (*Savaşlar* I.24) Theodora kalmayı savunan bir konuşma yapıyor ("hükümdarlık güzel bir kefendir" anlamında söz; Prokopios'un aktardığı biçimiyle, olduğu gibi gerçek söz olduğu tartışmalı: "Prokopios'a göre" diye verilir); Belisarius Hipodrom'da isyanı bastırıyor.
