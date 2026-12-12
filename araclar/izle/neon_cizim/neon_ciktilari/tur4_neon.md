@@ -1,0 +1,21 @@
+### ADIM A — Karşılaştırmalı Eleştiri (`NEON v4` vs. `BİZİM`)
+
+- **Figür ve oranlar:** `BİZİM` figürde gövde-kalça-tunik geçişi çok daha derli toplu ve inandırıcı; `v4`'te kalça arkasında bel kemerinin gerisinde büyük, şişkin bir siyah kütle oluşuyor. Öte yandan `v4`'te bacak kasları ve baldır-bilek daralması daha atletik ve net okunuyor.
+- **Siluet okunurluğu:** `BİZİM` başı koyu siluet olarak temiz bıraktığı ve profil (alın-burun-sivri sakal) kayanın açık krem zemini önünde durduğu için küçük ölçekte bile anında okunuyor. `v4`'te ise başın üzerindeki kalın turuncu alın şeritleri, dikey sakal çizgileri ve yüzün önüne binen eller yüzünden baş kaplan desenli maske/kask gibi dağılıyor.
+- **Poz ve temas:** `v4`'te omuz-baş yaslanması ve bükük dirsekler `v3`'e göre belirgin iyileşmiş olsa da eller yüz/burun hizasına fazla çıktığı için profili örtüyor; `BİZİM` figürde eller çene altı/göğüs hizasında kayanın alt-sol eğrisine basıyor ve yüzü açık bırakıyor.
+- **Hareket ve ağırlık:** `v4`'te 0.0 px ayak kayması, 5.6–6.8 sn aralığındaki duraksama, kayanın geri kayması, gövde çökmesi ve taş tozu/çakıl kopması ağırlık hissini daha güçlü veriyor. `BİZİM` planda ise hareket daha tekdüze (6.6 sn boyunca belirgin bir geri kayma/zorlanma kırılması yok, sonra son karede donuyor) ve başlangıçta önceki plandan kalan silik bindirme/hayalet geçiş (`00:00` karesinde) görünüyor.
+- **Kaya:** `v4`'teki köşeli, düz yüzlü çokgen kaya formu ve çatlaklar taş hissini iyi veriyor; `BİZİM` kaya biraz daha yumuşak/patatesimsi konturlu olsa da alt-sol kavisli gravür taraması kayanın hacmini daha organik sarıyor ve figür profiliyle çatışmıyor.
+- **Kamera:** `v4`'ün son 3 saniyedeki belirgin yakınlaşması (zoom-in) ve zorlanma anındaki kısa sarsıntı dramatik gerilimi ciddi ölçüde artırıyor. `BİZİM` plan neredeyse sabit geniş planda kaldığı için figür tüm plan boyunca küçük kalıyor ve yüz/efor yakınlaşmadan uzak kalıyor.
+- **Doku ve ışık:** Her ikisinde de sıcak kızıl gökyüzü, büyük fildişi Ay, kâğıt/gren dokusu ve koyu tepe silueti uyumlu; `v4`'ün tepe sırtındaki sıcak kenar ışığı ve derinlikli arka dağ katmanları atmosferi daha zengin kılıyor, `BİZİM` taraf ise figür içi kazıma çizgilerinde daha ölçülü ve göz yormayan bir denge tutturuyor.
+
+---
+
+### ADIM C — [sahne.html](file:///tmp/claude-0/neon_cizim/tur4/sahne.html) Değişiklik Özeti
+
+1. **Temiz koyu baş silueti ve sivri sakal:** `traceHeadPath` yeniden yontularak alın–kaş–düz Yunan burnu–dudak–sivri sakal profili keskinleştirildi; `drawGreekHead` içindeki çift alın bandı ve 4 dikey sakal şeridi tamamen kaldırıldı.
+2. **Başta yalnız 4 uzun saç çizgisi ve küçük sıcak göz:** Kaplan desenli kask görünümüne yol açan yoğun kazımalar yerine yalnız 4 uzun, ince sıcak kil tonlu saç çizgisi (`rgba(186,104,58,0.78)`) ve daha küçük, sıcak tonlu arkaik göz bırakıldı; omuz-baş arası kesintisiz boyun silueti eklendi.
+3. **Yüz profilinin kayanın kremi önünde okunurluğu:** Kafa konumu kaya konturundan `[3.5, 6.0]` px geride tutularak arka kafa/saç gökyüzünde, alın–burun–sivri sakal profili ise kaya sınırına takılmadan doğrudan kayanın açık krem zemini önünde okunacak biçimde hizalandı; kaya gölge taramasının üst sınırı profili temiz bırakmak için 4 px aşağı alındı.
+4. **Ellerin çene altına / omuz hizasına indirilmesi:** `psiNear` ve `psiFar` açıları aşağı çekilerek (`π - 0.45` ve `π - 0.35`) eller ve parmaklar yüzün önünden çenenin altına/omuz hizasına indirildi; `traceHandPath` parmak boyu hafifçe toparlandı.
+5. **Kalça arkası şişliğinin giderilmesi:** `traceTorsoPath` arka kalça çıkıntısı (`-13.5` → `-7.5`), `computeTunicGeom` içindeki `gluteCtrl`/`gluteMid` kontrol noktaları ve `LEG_WF`/`LEG_WB` kalça kökü kalınlıkları daraltılarak arkadaki büyük yuvarlak siyah kütle kaldırıldı.
+6. **Kısa ve hafif pilili tunik:** Tunik boyu `30.0` → `25.5` px'e kısaltıldı, bel kemeri kalçaya biraz daha yaklaştırıldı (`waistS = 11.5`) ve 5 ince pili çizgisi arkada boş siyah tümsek bırakmayacak biçimde tüm tunik genişliğine yayıldı.
+7. **Korunan sistemler:** Ayak kilidi ve bacak IK (`computeFootState`, `HIP_OFFSET_BEHIND`, `sHip`, `legNearIK`/`legFarIK` — 0.0 px ayak kayması), kaya geometrisi, kamera yaklaşması, zorlanma/geri kayma/titreme, tepe kenar ışığı ve kâğıt/gren dokusu bozulmadan korundu.

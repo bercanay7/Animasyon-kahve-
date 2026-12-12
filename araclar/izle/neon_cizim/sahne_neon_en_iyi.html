@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sisifos — Antik Yunan Siyah Figürlü Animasyon</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #080403;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    max-width: calc(100vh * 16 / 9);
+    max-height: calc(100vw * 9 / 16);
+    background: #0d0604;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+(() => {
+  'use strict';
+
+  const W = 1920;
+  const H = 1080;
+  const DURATION = 9.0;
+
+  const canvas = document.getElementById('c');
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  // =========================================================================
+  // 1. TOHUMLU RASTGELELİK VE MATEMATİK YARDIMCILARI (Deterministik)
+  // =========================================================================
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function hash1(n) {
+    const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+    return s - Math.floor(s);
+  }
+
+  function clamp(v, lo, hi) {
+    return v < lo ? lo : v > hi ? hi : v;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function smoothstep(t) {
+    const x = clamp(t, 0, 1);
+    return x * x * (3 - 2 * x);
+  }
+
+  function smootherstep(t) {
+    const x = clamp(t, 0, 1);
+    return x * x * x * (x * (x * 6 - 15) + 10);
+  }
+
+  // =========================================================================
+  // 2. TEPE EĞRİSİ VE YAY UZUNLUĞU PARAMETRİZASYONU
+  // =========================================================================
+  const HILL_CREST_X = 1365;
+
+  function hillY(x) {
+    const sig = 1 / (1 + Math.exp(-(x - 1380) / 145));
+    const w = 710 - 335 * sig;
+    const d = (x - HILL_CREST_X) / w;
+    return 876 - 500 * Math.exp(-d * d);
+  }
+
+  function hillSlope(x) {
+    const eps = 0.5;
+    return (hillY(x + eps) - hillY(x - eps)) / (2 * eps);
+  }
+
+  // Yay uzunluğu tablosu: x ∈ [-200, 2200]
+  const HILL_X_MIN = -200;
+  const HILL_X_MAX = 2200;
+  const HILL_SAMPLES = 2400;
+  const hillTableX = new Float64Array(HILL_SAMPLES + 1);
+  const hillTableY = new Float64Array(HILL_SAMPLES + 1);
+  const hillTableS = new Float64Array(HILL_SAMPLES + 1);
+
+  {
+    let accS = 0;
+    let prevX = HILL_X_MIN;
+    let prevY = hillY(prevX);
+    hillTableX[0] = prevX;
+    hillTableY[0] = prevY;
+    hillTableS[0] = 0;
+    const dx = (HILL_X_MAX - HILL_X_MIN) / HILL_SAMPLES;
+    for (let i = 1; i <= HILL_SAMPLES; i++) {
+      const x = HILL_X_MIN + i * dx;
+      const y = hillY(x);
+      accS += Math.hypot(x - prevX, y - prevY);
+      hillTableX[i] = x;
+      hillTableY[i] = y;
+      hillTableS[i] = accS;
+      prevX = x;
+      prevY = y;
+    }
+  }
+
+  function arcLengthAtX(targetX) {
+    const t = clamp((targetX - HILL_X_MIN) / (HILL_X_MAX - HILL_X_MIN), 0, 1) * HILL_SAMPLES;
+    const i = Math.min(Math.floor(t), HILL_SAMPLES - 1);
+    const f = t - i;
+    return lerp(hillTableS[i], hillTableS[i + 1], f);
+  }
+
+  function sampleHillAtS(s) {
+    const maxS = hillTableS[HILL_SAMPLES];
+    const cs = clamp(s, 0, maxS);
+    let lo = 0;
+    let hi = HILL_SAMPLES;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >> 1;
+      if (hillTableS[mid] <= cs) lo = mid;
+      else hi = mid;
+    }
+    const s0 = hillTableS[lo];
+    const s1 = hillTableS[hi];
+    const f = s1 > s0 ? (cs - s0) / (s1 - s0) : 0;
+    const x = lerp(hillTableX[lo], hillTableX[hi], f);
+    const y = hillY(x);
+    const dydx = hillSlope(x);
+    const invLen = 1 / Math.hypot(1, dydx);
+    const tx = invLen;
+    const ty = dydx * invLen;
+    const nx = ty;
+    const ny = -tx;
+    const angle = Math.atan2(ty, tx);
+    return { x, y, tx, ty, nx, ny, angle };
+  }
+
+  // =========================================================================
+  // 3. ZAMAN ÇİZELGESİ, ZORLANMA ANINDA GERİ KAYMA VE HAREKET EĞRİSİ
+  // =========================================================================
+  const S_BOULDER_START = arcLengthAtX(925);
+  // Kaya yarıçapı %17 küçültüldü (71 -> 59): ayakta/itişte figür oranıyla dengeli
+  const BOULDER_R = 59;
+  const STRIDE_LEN = 42;
+
+  // Yürüyüş ilerleme hızı v(t): t ∈ [5.68, 6.56] arası TAM SIFIR (ayaklar çift destekte kilitli)
+  function rawVelocity(t) {
+    const base = 42.0;
+    const pulse = 1 + 0.14 * Math.sin(t * 5.1 - 0.6);
+    let stallFactor = 1.0;
+    if (t > 5.20 && t < 7.22) {
+      if (t < 5.68) {
+        stallFactor = 1 - smootherstep((t - 5.20) / (5.68 - 5.20));
+      } else if (t <= 6.56) {
+        stallFactor = 0.0;
+      } else {
+        const rec = smootherstep((t - 6.56) / (7.22 - 6.56));
+        stallFactor = rec * (1.0 + 0.22 * Math.sin(rec * Math.PI));
+      }
+    }
+    return base * pulse * stallFactor;
+  }
+
+  const MOTION_SAMPLES = 1800;
+  const motionU = new Float64Array(MOTION_SAMPLES + 1);
+  const motionV = new Float64Array(MOTION_SAMPLES + 1);
+
+  {
+    const dt = DURATION / MOTION_SAMPLES;
+    let acc = 0;
+    motionU[0] = 0;
+    motionV[0] = rawVelocity(0);
+    for (let i = 1; i <= MOTION_SAMPLES; i++) {
+      const t0 = (i - 1) * dt;
+      const t1 = i * dt;
+      const tm = 0.5 * (t0 + t1);
+      const v0 = rawVelocity(t0);
+      const vm = rawVelocity(tm);
+      const v1 = rawVelocity(t1);
+      acc += (dt / 6) * (v0 + 4 * vm + v1);
+      motionU[i] = acc;
+      motionV[i] = v1;
+    }
+  }
+
+  // t=5.68..6.56 duraksama platosunda yakın bacak uzun arka itiş bacağı (f=0.57),
+  // uzak bacak ön bükük destek bacağı (f=0.07) olacak şekilde hizala (ikisi de tam basışta)
+  const uAt6Raw = motionU[Math.round((6.0 / DURATION) * MOTION_SAMPLES)];
+  const TARGET_U_AT_6 = 5.14 * STRIDE_LEN; // ≈ 215.88 px -> near f=0.57, far f=0.07
+  const MOTION_SCALE = TARGET_U_AT_6 / uAt6Raw;
+
+  function sampleMotion(t) {
+    const ct = clamp(t, 0, DURATION);
+    const pos = (ct / DURATION) * MOTION_SAMPLES;
+    const i = Math.min(Math.floor(pos), MOTION_SAMPLES - 1);
+    const f = pos - i;
+    const uWalk = lerp(motionU[i], motionU[i + 1], f) * MOTION_SCALE;
+    const vWalk = lerp(motionV[i], motionV[i + 1], f) * MOTION_SCALE;
+
+    // Kaya geri kayma (recoil): t=5.70..6.02 arası 8.5 px geri kayar ve durur, 6.02..6.32 tutulur, 6.32..6.72 yeniden itilir
+    const RECOIL_MAX = 8.5;
+    let recoil = 0;
+    if (ct > 5.70 && ct < 6.72) {
+      if (ct < 6.02) {
+        const tau = (ct - 5.70) / 0.32;
+        recoil = RECOIL_MAX * Math.pow(smoothstep(tau), 0.85);
+      } else if (ct <= 6.32) {
+        recoil = RECOIL_MAX;
+      } else {
+        const tau = (ct - 6.32) / 0.40;
+        recoil = RECOIL_MAX * (1 - smootherstep(tau));
+      }
+    }
+
+    // Gövde çökmesi ve baş düşmesi profili (0..1)
+    let collapse = 0;
+    if (ct > 5.60 && ct < 6.84) {
+      if (ct < 6.04) {
+        collapse = smoothstep((ct - 5.60) / 0.44);
+      } else if (ct <= 6.34) {
+        collapse = 1.0;
+      } else {
+        collapse = 1.0 - smootherstep((ct - 6.34) / 0.50);
+      }
+    }
+
+    // Kas titremesi / zorlanma şiddeti (0..1)
+    let strain = 0;
+    if (ct > 5.52 && ct < 6.82) {
+      if (ct < 5.96) {
+        strain = smoothstep((ct - 5.52) / 0.44);
+      } else if (ct <= 6.40) {
+        strain = 1.0;
+      } else {
+        strain = 1.0 - smoothstep((ct - 6.40) / 0.42);
+      }
+    }
+
+    // Kayanın ani tutulup durduğu anda (t=5.98..6.32) ~0.34 sn sönümlü kamera sarsıntısı (t'nin saf fonksiyonu)
+    let shakeX = 0;
+    let shakeY = 0;
+    if (ct >= 5.98 && ct <= 6.32) {
+      const dtS = ct - 5.98;
+      const rise = Math.sin(clamp(dtS / 0.035, 0, 1) * Math.PI * 0.5);
+      const decay = Math.exp(-dtS * 11.2);
+      const env = rise * decay;
+      shakeX = env * (Math.sin(dtS * 92.0) * 4.4 + Math.cos(dtS * 147.0) * 2.1);
+      shakeY = env * (Math.cos(dtS * 84.0) * 5.0 + Math.sin(dtS * 134.0) * 2.4);
+    }
+
+    return { uWalk, vWalk, recoil, collapse, strain, shakeX, shakeY };
+  }
+
+  // =========================================================================
+  // 4. KAYA GEOMETRİSİ (10 köşeli düzensiz çokgenin yumuşatılmışı: düz yüzler + yumuşak köşeler)
+  // =========================================================================
+  const TWO_PI = Math.PI * 2;
+  const BOULDER_POLY_VERTS = [
+    { deg:   8, r: 1.11, c: 0.24 }, // Sağ-alt çıkıntılı taş köşesi
+    { deg:  48, r: 1.03, c: 0.27 }, // Alt-sağ düz yüz bitişi
+    { deg:  86, r: 0.96, c: 0.25 }, // Alt düz taban faseti
+    { deg: 126, r: 1.08, c: 0.23 }, // Sol-alt köşe
+    { deg: 162, r: 1.06, c: 0.28 }, // Sol-arka itiş yüzü alt köşesi
+    { deg: 204, r: 0.99, c: 0.26 }, // Sol-arka düz yüz üst köşesi
+    { deg: 238, r: 1.13, c: 0.22 }, // Sol-üst belirgin taş omzu
+    { deg: 276, r: 1.02, c: 0.27 }, // Üst düz faset
+    { deg: 312, r: 1.09, c: 0.23 }, // Sağ-üst köşe
+    { deg: 342, r: 0.95, c: 0.26 }  // Sağ-yan hafif kırık düz yüz
+  ];
+
+  const boulderPtsArr = [];
+  {
+    const nv = BOULDER_POLY_VERTS.length;
+    const vx = new Float64Array(nv);
+    const vy = new Float64Array(nv);
+    let cx = 0;
+    let cy = 0;
+    for (let i = 0; i < nv; i++) {
+      const a = (BOULDER_POLY_VERTS[i].deg * Math.PI) / 180;
+      const rr = BOULDER_POLY_VERTS[i].r * BOULDER_R;
+      vx[i] = rr * Math.cos(a);
+      vy[i] = rr * Math.sin(a);
+      cx += vx[i];
+      cy += vy[i];
+    }
+    cx /= nv;
+    cy /= nv;
+    for (let i = 0; i < nv; i++) {
+      vx[i] -= cx;
+      vy[i] -= cy;
+    }
+
+    // Her köşeyi yumuşatılmış kavisle, köşeler arasını ise düz taş yüzleriyle örnekle
+    const inX = new Float64Array(nv);
+    const inY = new Float64Array(nv);
+    const outX = new Float64Array(nv);
+    const outY = new Float64Array(nv);
+    for (let i = 0; i < nv; i++) {
+      const prev = (i - 1 + nv) % nv;
+      const next = (i + 1) % nv;
+      const c = BOULDER_POLY_VERTS[i].c;
+      inX[i] = lerp(vx[i], vx[prev], c);
+      inY[i] = lerp(vy[i], vy[prev], c);
+      outX[i] = lerp(vx[i], vx[next], c);
+      outY[i] = lerp(vy[i], vy[next], c);
+    }
+
+    const CORNER_STEPS = 4;
+    for (let i = 0; i < nv; i++) {
+      const next = (i + 1) % nv;
+      for (let s = 0; s <= CORNER_STEPS; s++) {
+        const u = s / CORNER_STEPS;
+        const mu = 1 - u;
+        const px = mu * mu * inX[i] + 2 * mu * u * vx[i] + u * u * outX[i];
+        const py = mu * mu * inY[i] + 2 * mu * u * vy[i] + u * u * outY[i];
+        boulderPtsArr.push(px, py);
+      }
+      // Düz yüz boyunca 2 ara nokta
+      boulderPtsArr.push(lerp(outX[i], inX[next], 0.34), lerp(outY[i], inY[next], 0.34));
+      boulderPtsArr.push(lerp(outX[i], inX[next], 0.68), lerp(outY[i], inY[next], 0.68));
+    }
+  }
+
+  const BOULDER_PTS = boulderPtsArr.length >> 1;
+  const boulderLocalX = new Float64Array(BOULDER_PTS);
+  const boulderLocalY = new Float64Array(BOULDER_PTS);
+  for (let i = 0; i < BOULDER_PTS; i++) {
+    boulderLocalX[i] = boulderPtsArr[i * 2];
+    boulderLocalY[i] = boulderPtsArr[i * 2 + 1];
+  }
+
+  // Çokgenin tam açısal yarıçap tablosu (ellerin ve başın düz yüzlere tam oturması için)
+  const BOULDER_RAD_SAMPLES = 256;
+  const BOULDER_RAD_LUT = new Float64Array(BOULDER_RAD_SAMPLES);
+  for (let k = 0; k < BOULDER_RAD_SAMPLES; k++) {
+    const phi = (k / BOULDER_RAD_SAMPLES) * TWO_PI;
+    const dx = Math.cos(phi);
+    const dy = Math.sin(phi);
+    let hitR = BOULDER_R;
+    for (let i = 0; i < BOULDER_PTS; i++) {
+      const j = (i + 1) % BOULDER_PTS;
+      const x0 = boulderLocalX[i];
+      const y0 = boulderLocalY[i];
+      const sx = boulderLocalX[j] - x0;
+      const sy = boulderLocalY[j] - y0;
+      const denom = dx * sy - dy * sx;
+      if (Math.abs(denom) > 1e-9) {
+        const tRay = (x0 * sy - y0 * sx) / denom;
+        const uSeg = (x0 * dy - y0 * dx) / denom;
+        if (tRay > 0 && uSeg >= -1e-5 && uSeg <= 1 + 1e-5) {
+          hitR = tRay;
+          break;
+        }
+      }
+    }
+    BOULDER_RAD_LUT[k] = hitR;
+  }
+
+  function boulderRadiusAt(phi) {
+    const norm = ((phi % TWO_PI) + TWO_PI) % TWO_PI;
+    const idxF = (norm / TWO_PI) * BOULDER_RAD_SAMPLES;
+    const i0 = Math.floor(idxF) % BOULDER_RAD_SAMPLES;
+    const i1 = (i0 + 1) % BOULDER_RAD_SAMPLES;
+    return lerp(BOULDER_RAD_LUT[i0], BOULDER_RAD_LUT[i1], idxF - Math.floor(idxF));
+  }
+
+  function boulderSupportHeight(theta, slopeAngle) {
+    let maxD = 0;
+    const rot = theta - slopeAngle;
+    const cosR = Math.cos(rot);
+    const sinR = Math.sin(rot);
+    for (let i = 0; i < BOULDER_PTS; i++) {
+      const d = boulderLocalX[i] * sinR + boulderLocalY[i] * cosR;
+      if (d > maxD) maxD = d;
+    }
+    return maxD;
+  }
+
+  // Asimetrik, farklı boyda düzensiz taş mineral yamaları (yuvarlak göz/surat lekeleri YOK)
+  const boulderPatches = [
+    {
+      alpha: 0.11,
+      pts: [[-0.86, -0.34], [-0.46, -0.58], [-0.10, -0.44], [-0.30, -0.18], [-0.74, -0.12]]
+    },
+    {
+      alpha: 0.09,
+      pts: [[0.18, -0.62], [0.68, -0.42], [0.78, -0.08], [0.36, -0.16], [0.06, -0.38]]
+    },
+    {
+      alpha: 0.12,
+      pts: [[-0.78, 0.24], [-0.22, 0.10], [0.16, 0.36], [-0.14, 0.68], [-0.66, 0.56]]
+    },
+    {
+      alpha: 0.08,
+      pts: [[0.32, 0.22], [0.84, 0.14], [0.72, 0.54], [0.28, 0.48]]
+    }
+  ];
+
+  // İnce, organik taş çatlakları ve kılcal yarıklar
+  const boulderCracks = [
+    { w: 1.15, pts: [[-0.90, -0.22], [-0.62, -0.14], [-0.42, -0.24], [-0.26, -0.18]] },
+    { w: 0.80, pts: [[-0.62, -0.14], [-0.50, 0.04], [-0.44, 0.14]] },
+    { w: 1.05, pts: [[0.86, 0.18], [0.60, 0.30], [0.38, 0.26], [0.24, 0.38]] },
+    { w: 0.75, pts: [[0.60, 0.30], [0.54, 0.46]] },
+    { w: 0.90, pts: [[-0.24, -0.82], [-0.16, -0.58], [-0.04, -0.48]] },
+    { w: 0.80, pts: [[-0.48, 0.78], [-0.36, 0.56], [-0.26, 0.48]] },
+    { w: 0.70, pts: [[0.24, -0.12], [0.38, -0.04], [0.46, -0.10]] }
+  ];
+
+  // Küçük köşeli taş pürüz çizikleri
+  const boulderTicks = [
+    [-0.14, -0.32, -0.06, -0.28],
+    [0.12, -0.46, 0.20, -0.42],
+    [0.42, -0.30, 0.50, -0.25],
+    [-0.58, 0.32, -0.48, 0.36],
+    [0.14, 0.14, 0.22, 0.18],
+    [0.52, 0.02, 0.60, -0.02],
+    [-0.08, 0.58, 0.02, 0.54],
+    [0.34, 0.54, 0.42, 0.49]
+  ];
+
+  // =========================================================================
+  // 5. STATİK SAHNE VERİLERİ VE ÖNBELLEK DOKULAR (HIZLI ÇİZİM İÇİN)
+  // =========================================================================
+  const rng = mulberry32(20261212);
+
+  // Yıldızlar
+  const STARS = [];
+  for (let i = 0; i < 95; i++) {
+    STARS.push({
+      x: rng() * W,
+      y: rng() * (H * 0.72),
+      r: 0.7 + Math.pow(rng(), 2.2) * 1.85,
+      alpha: 0.18 + rng() * 0.60,
+      phase: rng() * Math.PI * 2,
+      speed: 0.7 + rng() * 1.8
+    });
+  }
+
+  // Ön-hesaplanmış uzak sıradağ poligonları
+  const FAR_MTN_PTS = [];
+  for (let x = -300; x <= 2300; x += 24) {
+    const y = 668
+      + Math.sin(x * 0.0038 + 0.9) * 26
+      + Math.sin(x * 0.0085 - 0.5) * 14
+      + Math.cos(x * 0.0017) * 22;
+    FAR_MTN_PTS.push(x, y);
+  }
+
+  const MID_MTN_PTS = [];
+  for (let x = -300; x <= 2300; x += 22) {
+    const y = 746
+      + Math.sin(x * 0.0046 - 1.3) * 32
+      + Math.cos(x * 0.0105 + 0.7) * 12
+      - Math.exp(-Math.pow((x - 240) / 360, 2)) * 42;
+    MID_MTN_PTS.push(x, y);
+  }
+
+  // Ön-hesaplanmış ana tepe eğrisi noktaları
+  const HILL_POLY_PTS = [];
+  for (let x = -220; x <= 2220; x += 10) {
+    HILL_POLY_PTS.push(x, hillY(x));
+  }
+
+  // Ön-hesaplanmış tepe içi jeolojik tabaka (strata) çizgileri
+  const STRATA_LINES = [];
+  {
+    const sRng = mulberry32(90421);
+    const offsets = [26, 58, 94, 134, 178, 226, 278, 336];
+    for (let i = 0; i < offsets.length; i++) {
+      const offset = offsets[i];
+      const amp1 = 3.5 + sRng() * 4.2;
+      const freq1 = 0.0045 + sRng() * 0.0024;
+      const phase1 = sRng() * Math.PI * 2;
+      const amp2 = 1.6 + sRng() * 2.2;
+      const freq2 = 0.011 + sRng() * 0.005;
+      const phase2 = sRng() * Math.PI * 2;
+      const pts = [];
+      for (let x = -200; x <= 2200; x += 20) {
+        const wave = Math.sin(x * freq1 + phase1) * amp1 + Math.sin(x * freq2 + phase2) * amp2;
+        pts.push(x, hillY(x) + offset + wave);
+      }
+      STRATA_LINES.push({
+        pts,
+        alpha: Math.max(0.08, 0.34 - i * 0.034),
+        width: 1.25 - i * 0.05
+      });
+    }
+  }
+
+  // Tepe yüzeyindeki küçük çakıllar
+  const PEBBLES = [];
+  {
+    const pRng = mulberry32(77113);
+    for (let x = -120; x <= 2080; x += 26 + pRng() * 46) {
+      const s = arcLengthAtX(x);
+      const pt = sampleHillAtS(s);
+      PEBBLES.push({
+        x: pt.x,
+        y: pt.y,
+        angle: pt.angle,
+        rx: 2.0 + pRng() * 4.6,
+        ry: 1.2 + pRng() * 2.4,
+        flat: pRng() > 0.45
+      });
+    }
+  }
+
+  // Önbellekli Ay diski dokusu (620x620)
+  const MOON_R = 278;
+  const moonCanvas = document.createElement('canvas');
+  moonCanvas.width = 620;
+  moonCanvas.height = 620;
+  {
+    const mctx = moonCanvas.getContext('2d');
+    const cx = 310;
+    const cy = 310;
+    mctx.save();
+    mctx.beginPath();
+    mctx.arc(cx, cy, MOON_R, 0, Math.PI * 2);
+    mctx.clip();
+
+    const mg = mctx.createRadialGradient(cx - 75, cy - 85, 30, cx + 35, cy + 40, MOON_R * 1.25);
+    mg.addColorStop(0, '#E4D8BB');
+    mg.addColorStop(0.62, '#D8CAA8');
+    mg.addColorStop(1, '#C3B491');
+    mctx.fillStyle = mg;
+    mctx.fillRect(0, 0, 620, 620);
+
+    const mRng = mulberry32(4419);
+    mctx.lineWidth = 1;
+    for (let y = 20; y < 600; y += 2) {
+      const a = 0.018 + mRng() * 0.024;
+      mctx.strokeStyle = mRng() > 0.5
+        ? `rgba(255,248,230,${a.toFixed(3)})`
+        : `rgba(92,70,48,${(a * 0.85).toFixed(3)})`;
+      mctx.beginPath();
+      mctx.moveTo(20, y);
+      mctx.lineTo(600, y + (mRng() - 0.5) * 1.5);
+      mctx.stroke();
+    }
+
+    for (let i = 0; i < 14; i++) {
+      const bx = cx + (mRng() - 0.5) * MOON_R * 1.3;
+      const by = cy + (mRng() - 0.5) * MOON_R * 1.3;
+      const br = 35 + mRng() * 95;
+      const bg = mctx.createRadialGradient(bx, by, 4, bx, by, br);
+      bg.addColorStop(0, 'rgba(135,112,82,0.045)');
+      bg.addColorStop(1, 'rgba(135,112,82,0)');
+      mctx.fillStyle = bg;
+      mctx.beginPath();
+      mctx.arc(bx, by, br, 0, Math.PI * 2);
+      mctx.fill();
+    }
+    mctx.restore();
+  }
+
+  // Önbellekli kâğıt/kil dokusu (512x512)
+  const paperCanvas = document.createElement('canvas');
+  paperCanvas.width = 512;
+  paperCanvas.height = 512;
+  {
+    const pctx = paperCanvas.getContext('2d');
+    const pImg = pctx.createImageData(512, 512);
+    const data = pImg.data;
+    const tRng = mulberry32(314159);
+    for (let y = 0; y < 512; y++) {
+      const rowFib = (hash1(y * 0.37) - 0.5) * 18;
+      for (let x = 0; x < 512; x++) {
+        const idx = (y * 512 + x) * 4;
+        const n = (tRng() - 0.5) * 48 + rowFib;
+        const bright = n > 0;
+        data[idx] = bright ? 236 : 24;
+        data[idx + 1] = bright ? 214 : 12;
+        data[idx + 2] = bright ? 182 : 8;
+        data[idx + 3] = clamp(Math.floor(Math.abs(n) * 0.52), 0, 24);
+      }
+    }
+    pctx.putImageData(pImg, 0, 0);
+  }
+  const paperPattern = ctx.createPattern(paperCanvas, 'repeat');
+
+  // Önbellekli 6 adet film greni karosu (256x256)
+  const GRAIN_TILES = [];
+  for (let g = 0; g < 6; g++) {
+    const gc = document.createElement('canvas');
+    gc.width = 256;
+    gc.height = 256;
+    const gctx = gc.getContext('2d');
+    const gImg = gctx.createImageData(256, 256);
+    const d = gImg.data;
+    const gRng = mulberry32(88001 + g * 9973);
+    for (let i = 0; i < d.length; i += 4) {
+      const v = gRng() > 0.5 ? 238 : 18;
+      d[i] = v;
+      d[i + 1] = v > 128 ? 222 : 12;
+      d[i + 2] = v > 128 ? 198 : 8;
+      d[i + 3] = Math.floor(6 + gRng() * 14);
+    }
+    gctx.putImageData(gImg, 0, 0);
+    GRAIN_TILES.push(ctx.createPattern(gc, 'repeat'));
+  }
+
+  // Önbellekli vinyet (960x540 -> 1920x1080 hızlı ölçekleme)
+  const vigCanvas = document.createElement('canvas');
+  vigCanvas.width = 960;
+  vigCanvas.height = 540;
+  {
+    const vctx = vigCanvas.getContext('2d');
+    const vig = vctx.createRadialGradient(480, 260, 185, 480, 270, 635);
+    vig.addColorStop(0.0, 'rgba(0, 0, 0, 0)');
+    vig.addColorStop(0.58, 'rgba(14, 5, 3, 0.15)');
+    vig.addColorStop(0.84, 'rgba(10, 4, 2, 0.46)');
+    vig.addColorStop(1.0, 'rgba(5, 2, 1, 0.74)');
+    vctx.fillStyle = vig;
+    vctx.fillRect(0, 0, 960, 540);
+  }
+
+  // =========================================================================
+  // 6. TERS KİNEMATİK (2-KEMİK IK) VE SIFIR KAYMALI YÜRÜME DÖNGÜSÜ
+  // =========================================================================
+  function solve2BoneIK(rx, ry, tx, ty, L1, L2, bendSign) {
+    const dx = tx - rx;
+    const dy = ty - ry;
+    const rawDist = Math.hypot(dx, dy);
+    const minDist = Math.abs(L1 - L2) + 2.0;
+    const maxDist = L1 + L2 - 1.5;
+    const d = clamp(rawDist, minDist, maxDist);
+
+    const ux = rawDist > 1e-5 ? dx / rawDist : 1;
+    const uy = rawDist > 1e-5 ? dy / rawDist : 0;
+
+    const cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1);
+    const sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
+
+    const px = -uy * bendSign;
+    const py = ux * bendSign;
+
+    const jx = rx + (ux * cosA + px * sinA) * L1;
+    const jy = ry + (uy * cosA + py * sinA) * L1;
+    const ex = rx + ux * d;
+    const ey = ry + uy * d;
+    return { jx, jy, ex, ey };
+  }
+
+  const STANCE_FRAC = 0.62;
+  // Ön ayak kalça hizasında dizden bükük, arka ayak uzun itiş diyagonali oluşturacak biçimde konumlanır
+  const FOOT_BIAS = -41.0;
+
+  function computeFootState(uWalk, sHipBase0, halfCycleOffset) {
+    const p = uWalk / STRIDE_LEN + halfCycleOffset;
+    const k = Math.floor(p * 0.5);
+    const f = p * 0.5 - k; // [0, 1)
+
+    const sCycle0 = sHipBase0 + (2 * k + STANCE_FRAC - halfCycleOffset) * STRIDE_LEN + FOOT_BIAS;
+    const sCycle1 = sCycle0 + 2 * STRIDE_LEN;
+
+    let sFoot, lift, swingTau, isSwinging;
+    if (f <= STANCE_FRAC) {
+      // BASIŞ FAZI: dünya yay uzunluğu s sabit -> 0.0 px kayma!
+      sFoot = sCycle0;
+      lift = 0;
+      swingTau = 0;
+      isSwinging = false;
+    } else {
+      swingTau = (f - STANCE_FRAC) / (1 - STANCE_FRAC);
+      const easeS = smootherstep(swingTau);
+      sFoot = lerp(sCycle0, sCycle1, easeS);
+      lift = 16.0 * Math.pow(Math.sin(Math.PI * swingTau), 1.15);
+      isSwinging = true;
+    }
+
+    const pt = sampleHillAtS(sFoot);
+    const ankleH = 8.2 + lift;
+    const ax = pt.x + pt.nx * ankleH;
+    const ay = pt.y + pt.ny * ankleH;
+    const toePitch = isSwinging ? Math.sin(Math.PI * swingTau) * 0.22 : 0;
+
+    return {
+      s: sFoot,
+      groundX: pt.x,
+      groundY: pt.y,
+      ankleX: ax,
+      ankleY: ay,
+      angle: pt.angle + toePitch,
+      lift,
+      isSwinging,
+      swingTau
+    };
+  }
+
+  // =========================================================================
+  // 7. ÇİZİM FONKSİYONLARI — KATMAN KATMAN
+  // =========================================================================
+
+  // Katman 1: Gökyüzü, yıldızlar ve Ay
+  function drawSkyAndMoon(t, camX, camY, zoom) {
+    const horizonShift = (540 - camY) * 0.22 * zoom;
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H);
+    skyGrad.addColorStop(0.0, '#1B0A06');
+    skyGrad.addColorStop(0.26, '#36120A');
+    skyGrad.addColorStop(0.55, '#591F11');
+    skyGrad.addColorStop(clamp(0.76 + (horizonShift / H) * 0.1, 0.62, 0.88), '#7D3018');
+    skyGrad.addColorStop(1.0, '#46170C');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    const emberGrad = ctx.createRadialGradient(
+      W * 0.36, H * 0.66, 60,
+      W * 0.42, H * 0.62, W * 0.65
+    );
+    emberGrad.addColorStop(0, 'rgba(168, 68, 32, 0.28)');
+    emberGrad.addColorStop(0.55, 'rgba(116, 40, 18, 0.12)');
+    emberGrad.addColorStop(1, 'rgba(20, 8, 5, 0)');
+    ctx.fillStyle = emberGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Yıldızlar
+    const starZoom = 1 + (zoom - 1) * 0.14;
+    const starOffX = (960 - camX) * 0.08;
+    const starOffY = (540 - camY) * 0.08;
+    ctx.save();
+    ctx.translate(W * 0.5 + starOffX, H * 0.5 + starOffY);
+    ctx.scale(starZoom, starZoom);
+    ctx.translate(-W * 0.5, -H * 0.5);
+
+    for (let i = 0; i < STARS.length; i++) {
+      const st = STARS[i];
+      const tw = 0.78 + 0.22 * Math.sin(t * st.speed + st.phase);
+      const a = st.alpha * tw;
+      ctx.fillStyle = `rgba(235, 218, 186, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+
+    // Ay (sağ üstte büyük fildişi disk)
+    const moonZoom = 1 + (zoom - 1) * 0.22;
+    const mx = 1522 + (960 - camX) * 0.20;
+    const my = 122 + (540 - camY) * 0.18;
+
+    ctx.save();
+    ctx.translate(mx, my);
+    ctx.scale(moonZoom, moonZoom);
+
+    const halo = ctx.createRadialGradient(0, 0, MOON_R * 0.85, 0, 0, MOON_R * 1.48);
+    halo.addColorStop(0, 'rgba(224, 206, 170, 0.11)');
+    halo.addColorStop(0.5, 'rgba(180, 120, 74, 0.045)');
+    halo.addColorStop(1, 'rgba(180, 120, 74, 0)');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(0, 0, MOON_R * 1.48, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.drawImage(moonCanvas, -310, -310);
+    ctx.restore();
+  }
+
+  // Katman 2: İki kat uzak sıradağ
+  function drawDistantMountains(camX, camY, zoom) {
+    // Uzak sıradağ
+    {
+      const pz = 1 + (zoom - 1) * 0.30;
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.5);
+      ctx.scale(pz, pz);
+      ctx.translate(-lerp(960, camX, 0.26), -lerp(540, camY, 0.26));
+
+      ctx.beginPath();
+      ctx.moveTo(-300, H + 300);
+      for (let i = 0; i < FAR_MTN_PTS.length; i += 2) {
+        ctx.lineTo(FAR_MTN_PTS[i], FAR_MTN_PTS[i + 1]);
+      }
+      ctx.lineTo(2300, H + 300);
+      ctx.closePath();
+
+      const gFar = ctx.createLinearGradient(0, 610, 0, 960);
+      gFar.addColorStop(0, '#4E1D11');
+      gFar.addColorStop(0.5, '#3B150C');
+      gFar.addColorStop(1, '#220B07');
+      ctx.fillStyle = gFar;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Orta-uzak sıradağ
+    {
+      const pz = 1 + (zoom - 1) * 0.54;
+      ctx.save();
+      ctx.translate(W * 0.5, H * 0.5);
+      ctx.scale(pz, pz);
+      ctx.translate(-lerp(960, camX, 0.52), -lerp(540, camY, 0.52));
+
+      ctx.beginPath();
+      ctx.moveTo(-300, H + 300);
+      for (let i = 0; i < MID_MTN_PTS.length; i += 2) {
+        ctx.lineTo(MID_MTN_PTS[i], MID_MTN_PTS[i + 1]);
+      }
+      ctx.lineTo(2300, H + 300);
+      ctx.closePath();
+
+      const gMid = ctx.createLinearGradient(0, 660, 0, 1020);
+      gMid.addColorStop(0, '#36130B');
+      gMid.addColorStop(0.55, '#260D07');
+      gMid.addColorStop(1, '#140604');
+      ctx.fillStyle = gMid;
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  // Katman 3: Ana tepe gövdesi, zarif tabaka çizgileri, çakıllar ve sıcak kenar ışığı
+  function drawMainHill() {
+    ctx.beginPath();
+    ctx.moveTo(-220, H + 360);
+    for (let i = 0; i < HILL_POLY_PTS.length; i += 2) {
+      ctx.lineTo(HILL_POLY_PTS[i], HILL_POLY_PTS[i + 1]);
+    }
+    ctx.lineTo(2220, H + 360);
+    ctx.closePath();
+
+    const hillGrad = ctx.createLinearGradient(0, 360, 0, 1120);
+    hillGrad.addColorStop(0, '#140A07');
+    hillGrad.addColorStop(0.32, '#0D0705');
+    hillGrad.addColorStop(1, '#070302');
+    ctx.fillStyle = hillGrad;
+    ctx.fill();
+
+    // Tepe içine kırpılarak yumuşak jeolojik tabaka çizgileri
+    ctx.save();
+    ctx.clip();
+    for (let i = 0; i < STRATA_LINES.length; i++) {
+      const st = STRATA_LINES[i];
+      const pts = st.pts;
+      ctx.beginPath();
+      ctx.moveTo(pts[0], pts[1]);
+      for (let j = 2; j < pts.length; j += 2) {
+        ctx.lineTo(pts[j], pts[j + 1]);
+      }
+      ctx.strokeStyle = `rgba(124, 54, 28, ${st.alpha.toFixed(3)})`;
+      ctx.lineWidth = st.width;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Yüzeydeki küçük çakıllar
+    for (let i = 0; i < PEBBLES.length; i++) {
+      const pb = PEBBLES[i];
+      ctx.save();
+      ctx.translate(pb.x, pb.y);
+      ctx.rotate(pb.angle);
+      ctx.fillStyle = '#150B08';
+      ctx.beginPath();
+      if (pb.flat) {
+        ctx.ellipse(0, -pb.ry * 0.45, pb.rx, pb.ry, 0, Math.PI, 0);
+        ctx.closePath();
+      } else {
+        ctx.ellipse(0, -pb.ry * 0.55, pb.rx, pb.ry, 0, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(182, 92, 48, 0.62)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.ellipse(0, -pb.ry * 0.5, pb.rx, pb.ry, 0, Math.PI * 1.15, Math.PI * 1.85);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Tepe sırtında yumuşak sıcak kenar ışığı halesi + keskin kenar çizgisi
+    ctx.beginPath();
+    ctx.moveTo(HILL_POLY_PTS[0], HILL_POLY_PTS[1]);
+    for (let i = 2; i < HILL_POLY_PTS.length; i += 2) {
+      ctx.lineTo(HILL_POLY_PTS[i], HILL_POLY_PTS[i + 1]);
+    }
+    ctx.strokeStyle = 'rgba(192, 92, 46, 0.24)';
+    ctx.lineWidth = 6.5;
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(210, 112, 60, 0.88)';
+    ctx.lineWidth = 2.4;
+    ctx.stroke();
+  }
+
+  // Figürün ayaklarının altında kesintisiz devam eden sıcak tepe kenar çizgisi
+  function drawHillRimUnderFeet(sMin, sMax) {
+    ctx.save();
+    ctx.beginPath();
+    const steps = 28;
+    for (let i = 0; i <= steps; i++) {
+      const s = lerp(sMin, sMax, i / steps);
+      const pt = sampleHillAtS(s);
+      const px = pt.x - pt.nx * 1.2;
+      const py = pt.y - pt.ny * 1.2;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.strokeStyle = 'rgba(222, 122, 66, 0.72)';
+    ctx.lineWidth = 1.9;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Katman 4: Dev kaya (figürle orantılı, asimetrik taş formu + düz paralel gölge taraması)
+  function drawBoulder(cx, cy, theta, slopeAngle) {
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    function buildBoulderPath() {
+      ctx.beginPath();
+      const cosT = Math.cos(theta);
+      const sinT = Math.sin(theta);
+      for (let i = 0; i < BOULDER_PTS; i++) {
+        const lx = boulderLocalX[i];
+        const ly = boulderLocalY[i];
+        const wx = lx * cosT - ly * sinT;
+        const wy = lx * sinT + ly * cosT;
+        if (i === 0) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.closePath();
+    }
+
+    // Taban taş gradyanı (sağ-üstten ay ışığı, sol-altta sıcak gölge)
+    buildBoulderPath();
+    const rockGrad = ctx.createRadialGradient(
+      BOULDER_R * 0.31, -BOULDER_R * 0.36, BOULDER_R * 0.14,
+      -BOULDER_R * 0.20, BOULDER_R * 0.25, BOULDER_R * 1.38
+    );
+    rockGrad.addColorStop(0.0, '#EFE4C7');
+    rockGrad.addColorStop(0.50, '#E3D4B0');
+    rockGrad.addColorStop(0.82, '#CBB790');
+    rockGrad.addColorStop(1.0, '#B09871');
+    ctx.fillStyle = rockGrad;
+    ctx.fill();
+
+    // Kaya içine kırparak dönen yüzey detayları ve sabit gölge taraması
+    ctx.save();
+    buildBoulderPath();
+    ctx.clip();
+
+    // 4a. Kaya ile dönen asimetrik mineral yamaları ve ince çatlaklar
+    ctx.save();
+    ctx.rotate(theta);
+
+    for (let i = 0; i < boulderPatches.length; i++) {
+      const p = boulderPatches[i];
+      const pts = p.pts;
+      ctx.fillStyle = `rgba(164, 140, 104, ${p.alpha})`;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0] * BOULDER_R, pts[0][1] * BOULDER_R);
+      for (let j = 1; j < pts.length; j++) {
+        const prev = pts[j - 1];
+        const cur = pts[j];
+        const mx = (prev[0] + cur[0]) * 0.5 * BOULDER_R;
+        const my = (prev[1] + cur[1]) * 0.5 * BOULDER_R;
+        ctx.quadraticCurveTo(prev[0] * BOULDER_R, prev[1] * BOULDER_R, mx, my);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // İnce, organik taş çatlakları
+    ctx.strokeStyle = 'rgba(34, 22, 15, 0.78)';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let i = 0; i < boulderCracks.length; i++) {
+      const cr = boulderCracks[i];
+      ctx.lineWidth = cr.w;
+      ctx.beginPath();
+      for (let j = 0; j < cr.pts.length; j++) {
+        const px = cr.pts[j][0] * BOULDER_R;
+        const py = cr.pts[j][1] * BOULDER_R;
+        if (j === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    }
+
+    // Küçük köşeli taş çizikleri
+    ctx.strokeStyle = 'rgba(54, 36, 24, 0.48)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let i = 0; i < boulderTicks.length; i++) {
+      const tk = boulderTicks[i];
+      ctx.moveTo(tk[0] * BOULDER_R, tk[1] * BOULDER_R);
+      ctx.lineTo(tk[2] * BOULDER_R, tk[3] * BOULDER_R);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 4b. Gölge tarafı (sol-alt): yumuşak gölge tonu + DÜZ PARALEL gravür taramaları
+    ctx.save();
+    ctx.rotate(slopeAngle * 0.42 + 0.18);
+
+    const shGrad = ctx.createLinearGradient(-BOULDER_R * 0.8, BOULDER_R * 0.9, BOULDER_R * 0.4, -BOULDER_R * 0.5);
+    shGrad.addColorStop(0.0, 'rgba(68, 48, 30, 0.30)');
+    shGrad.addColorStop(0.45, 'rgba(92, 66, 42, 0.13)');
+    shGrad.addColorStop(0.75, 'rgba(92, 66, 42, 0)');
+    ctx.fillStyle = shGrad;
+    ctx.fillRect(-BOULDER_R * 1.3, -BOULDER_R * 1.3, BOULDER_R * 2.6, BOULDER_R * 2.6);
+
+    ctx.strokeStyle = 'rgba(28, 19, 13, 0.64)';
+    ctx.lineCap = 'round';
+    const HATCH_COUNT = 14;
+    for (let i = 0; i < HATCH_COUNT; i++) {
+      const f = i / (HATCH_COUNT - 1);
+      const y = lerp(BOULDER_R * 0.21, BOULDER_R * 0.94, f);
+      const jitter = (hash1(i * 17.3) - 0.5) * 7.5;
+      const xStart = -BOULDER_R * 1.12;
+      const xEnd = lerp(-BOULDER_R * 0.36, BOULDER_R * 0.68, Math.pow(f, 0.85)) + jitter;
+
+      ctx.lineWidth = 0.82 + f * 0.30;
+      const hasGap = (i % 3 === 1) && (xEnd - xStart > 42);
+      if (hasGap) {
+        const gapPos = lerp(xStart + 24, xEnd - 12, 0.58 + (hash1(i * 9.1) - 0.5) * 0.2);
+        ctx.beginPath();
+        ctx.moveTo(xStart, y);
+        ctx.lineTo(gapPos - 4.0, y);
+        ctx.moveTo(gapPos + 4.0, y);
+        ctx.lineTo(xEnd, y);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(xStart, y);
+        ctx.lineTo(xEnd, y);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    ctx.restore(); // clip sonu
+
+    // Kayanın koyu vazo konturu
+    buildBoulderPath();
+    ctx.strokeStyle = '#17100C';
+    ctx.lineWidth = 2.7;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 8. SİSİFOS — ANTİK YUNAN SİYAH FİGÜR VAZO ÜSLUBU
+  //    Tam dış kontur YOK:
+  //    (a) Parçaların örtüştüğü yerlerde 1.5–2 px kil renkli kazıma ayırma boşluğu
+  //    (b) Yalnız ay tarafındaki (sağ-üst) kısa kenarlarda ve tepeye inen alt bacaklarda
+  //        ince, zarif sıcak kenar ışığı
+  // =========================================================================
+  const FIG_FILL = '#130C09';
+  const FIG_FAR_FILL = '#0E0906';
+  const CLAY_SEP = '#B65A30';     // Örtüşen uzuvlar arasındaki kil renkli kazıma boşluğu
+  const ENGRAVE = '#C4683B';      // Siyah figür içi kazıma çizgileri
+  const ENGRAVE_DIM = '#944B2A';
+  const RIM_MOON = 'rgba(218, 126, 70, 0.50)';      // Ay tarafı (sağ-üst) kısa kenar ışığı
+  const RIM_SHIN_NEAR = 'rgba(212, 118, 62, 0.54)'; // Tepeye inen alt bacak / ayak ayrımı
+  const RIM_SHIN_FAR = 'rgba(174, 92, 48, 0.38)';
+  const BELT_COLOR = '#943520';
+
+  // Örtüşen iki siyah parça arasında yalnız kesişim sınırında 1.5–2 px kil renkli ayırma boşluğu çizer
+  function drawOverlapSeparation(traceUnderFn, traceOverFn, strokeWidth) {
+    ctx.save();
+    traceUnderFn();
+    ctx.clip();
+    traceOverFn();
+    ctx.strokeStyle = CLAY_SEP;
+    ctx.lineWidth = strokeWidth; // yarısı üstteki siyah dolguyla kapanır -> ~1.6-1.8 px kil boşluğu
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // İki kemikli uzuv için kalınlık profilli geometri hesaplayıcı
+  function computeSculptedLimbGeom(ax, ay, jx, jy, bx, by, tSamples, wFront, wBack, clampInnerCrease) {
+    const n = tSamples.length;
+    const sx = new Float64Array(n);
+    const sy = new Float64Array(n);
+
+    const preX = lerp(ax, jx, 0.84);
+    const preY = lerp(ay, jy, 0.84);
+    const postX = lerp(jx, bx, 0.16);
+    const postY = lerp(jy, by, 0.16);
+
+    for (let i = 0; i < n; i++) {
+      const s = tSamples[i];
+      if (s < 0.84) {
+        sx[i] = lerp(ax, jx, s);
+        sy[i] = lerp(ay, jy, s);
+      } else if (s <= 1.16) {
+        const u = (s - 0.84) / 0.32;
+        const mu = 1 - u;
+        sx[i] = mu * mu * preX + 2 * mu * u * jx + u * u * postX;
+        sy[i] = mu * mu * preY + 2 * mu * u * jy + u * u * postY;
+      } else {
+        const u = s - 1.0;
+        sx[i] = lerp(jx, bx, u);
+        sy[i] = lerp(jy, by, u);
+      }
+    }
+
+    const fx = new Float64Array(n);
+    const fy = new Float64Array(n);
+    const rbx = new Float64Array(n);
+    const rby = new Float64Array(n);
+
+    for (let i = 0; i < n; i++) {
+      const i0 = i === 0 ? 0 : i - 1;
+      const i1 = i === n - 1 ? n - 1 : i + 1;
+      const dx = sx[i1] - sx[i0];
+      const dy = sy[i1] - sy[i0];
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = dy / len;
+      const ny = -dx / len;
+      fx[i] = sx[i] + nx * wFront[i];
+      fy[i] = sy[i] + ny * wFront[i];
+      rbx[i] = sx[i] - nx * wBack[i];
+      rby[i] = sy[i] - ny * wBack[i];
+    }
+
+    // Keskin bükülen dirsek iç kıvrımında kendini kesmeyi önleyen açıortay kilidi
+    if (clampInnerCrease) {
+      const u1x = ax - jx;
+      const u1y = ay - jy;
+      const len1 = Math.hypot(u1x, u1y) || 1;
+      const u2x = bx - jx;
+      const u2y = by - jy;
+      const len2 = Math.hypot(u2x, u2y) || 1;
+      const n1x = u1x / len1;
+      const n1y = u1y / len1;
+      const n2x = u2x / len2;
+      const n2y = u2y / len2;
+      const cross = n1x * n2y - n1y * n2x;
+      if (cross > 0.12) {
+        const bxSum = n1x + n2x;
+        const bySum = n1y + n2y;
+        const bLen = Math.hypot(bxSum, bySum);
+        if (bLen > 1e-4) {
+          const bisX = bxSum / bLen;
+          const bisY = bySum / bLen;
+          const bPerpX = -bisY;
+          const bPerpY = bisX;
+          const sinHalf = Math.max(0.28, Math.abs(n1x * bisY - n1y * bisX));
+          const midIdx = n >> 1;
+          const creaseDist = Math.min(wFront[midIdx] / sinHalf, Math.min(len1, len2) * 0.44);
+          const creaseX = jx + bisX * creaseDist;
+          const creaseY = jy + bisY * creaseDist;
+          for (let i = 1; i < n - 1; i++) {
+            const s = tSamples[i];
+            const side = (fx[i] - jx) * bPerpX + (fy[i] - jy) * bPerpY;
+            if ((s < 1.0 && side > 0) || (s > 1.0 && side < 0) || Math.abs(s - 1.0) < 1e-3) {
+              fx[i] = creaseX;
+              fy[i] = creaseY;
+            }
+          }
+        }
+      }
+    }
+
+    const rootDx = sx[1] - sx[0];
+    const rootDy = sy[1] - sy[0];
+    const rootLen = Math.hypot(rootDx, rootDy) || 1;
+    const capX = sx[0] - (rootDx / rootLen) * (0.40 * (wFront[0] + wBack[0]));
+    const capY = sy[0] - (rootDy / rootLen) * (0.40 * (wFront[0] + wBack[0]));
+
+    return { n, sx, sy, fx, fy, rbx, rby, capX, capY };
+  }
+
+  function traceLimbFromGeom(g) {
+    const { n, fx, fy, rbx, rby, capX, capY } = g;
+    ctx.beginPath();
+    ctx.moveTo(fx[0], fy[0]);
+    for (let i = 1; i < n - 1; i++) {
+      const mx = 0.5 * (fx[i] + fx[i + 1]);
+      const my = 0.5 * (fy[i] + fy[i + 1]);
+      ctx.quadraticCurveTo(fx[i], fy[i], mx, my);
+    }
+    ctx.lineTo(fx[n - 1], fy[n - 1]);
+    ctx.lineTo(rbx[n - 1], rby[n - 1]);
+    for (let i = n - 2; i >= 1; i--) {
+      const mx = 0.5 * (rbx[i] + rbx[i - 1]);
+      const my = 0.5 * (rby[i] + rby[i - 1]);
+      ctx.quadraticCurveTo(rbx[i], rby[i], mx, my);
+    }
+    ctx.lineTo(rbx[0], rby[0]);
+    ctx.quadraticCurveTo(capX, capY, fx[0], fy[0]);
+    ctx.closePath();
+  }
+
+  function strokeLimbSideSegment(xs, ys, iStart, iEnd) {
+    ctx.beginPath();
+    ctx.moveTo(xs[iStart], ys[iStart]);
+    for (let i = iStart + 1; i < iEnd; i++) {
+      const mx = 0.5 * (xs[i] + xs[i + 1]);
+      const my = 0.5 * (ys[i] + ys[i + 1]);
+      ctx.quadraticCurveTo(xs[i], ys[i], mx, my);
+    }
+    ctx.lineTo(xs[iEnd], ys[iEnd]);
+    ctx.stroke();
+  }
+
+  // Atletik Antik Yunan bacağı profili (kaslı uyluk, belirgin baldır, ince bilek; kalça kökü derli toplu)
+  const LEG_S = [0.00, 0.25, 0.50, 0.74, 0.90, 1.00, 1.12, 1.28, 1.44, 1.66, 1.84, 2.00];
+  const LEG_WF = [10.2, 11.4, 11.4, 10.0, 8.2, 7.6, 6.8, 6.2, 5.7, 4.9, 4.3, 4.0];
+  const LEG_WB = [9.8, 10.8, 10.6, 9.0, 7.0, 6.2, 8.6, 12.6, 13.0, 9.0, 5.4, 4.2];
+
+  // Atletik Antik Yunan kolu profili (omuzda kaslı, bükük dirsekte temiz kıvrım, bileğe doğru incelen)
+  const ARM_S = [0.00, 0.28, 0.58, 0.84, 1.00, 1.18, 1.44, 1.74, 2.00];
+  const ARM_WT = [9.8, 9.2, 8.0, 6.2, 5.4, 6.2, 5.6, 4.5, 3.6];
+  const ARM_WB = [9.4, 8.8, 7.8, 6.8, 7.6, 6.6, 5.4, 4.4, 3.5];
+
+  function traceFootPath(ankleX, ankleY, footAngle) {
+    ctx.save();
+    ctx.translate(ankleX, ankleY);
+    ctx.rotate(footAngle);
+    ctx.beginPath();
+    ctx.moveTo(-4.3, -1.6);
+    ctx.quadraticCurveTo(-8.2, 3.8, -5.8, 7.8); // Topuk
+    ctx.lineTo(16.8, 7.8);                      // Düz taban
+    ctx.quadraticCurveTo(22.0, 7.4, 21.0, 3.8); // Parmak ucu
+    ctx.quadraticCurveTo(13.2, 0.8, 4.5, -2.2); // Ayak sırtı
+    ctx.closePath();
+    ctx.restore();
+  }
+
+  function drawGreekLeg(geom, hipX, hipY, kneeX, kneeY, ankleX, ankleY, footAngle, isNear) {
+    const fill = isNear ? FIG_FILL : FIG_FAR_FILL;
+    const lineCol = isNear ? ENGRAVE : ENGRAVE_DIM;
+    const lowerRim = isNear ? RIM_SHIN_NEAR : RIM_SHIN_FAR;
+
+    // 1) Saf siyah bacak silueti (tüm çevreyi saran dış kontur YOK)
+    traceLimbFromGeom(geom);
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    // 2) Bütünleşik profil ayak (tam kontur YOK)
+    traceFootPath(ankleX, ankleY, footAngle);
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    // 3) Yalnız tepe ile birleşen alt bacak (baldır altı -> bilek) ve ayak üstünde ince, kısa sıcak kenar ışığı
+    ctx.strokeStyle = lowerRim;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = isNear ? 1.05 : 0.85;
+    // Alt kaval ön kenarı (ay tarafı + tepeye yakın)
+    strokeLimbSideSegment(geom.fx, geom.fy, 7, 11);
+    // Aşil / alt bilek arka kenarı (tepeyle birleşim ayrımı)
+    strokeLimbSideSegment(geom.rbx, geom.rby, 8, 11);
+
+    // Ayak sırtı ve parmak ucu kısa sıcak kenar vurgusu (taban zaten tepe kenar ışığıyla ayrılır)
+    ctx.save();
+    ctx.translate(ankleX, ankleY);
+    ctx.rotate(footAngle);
+    ctx.strokeStyle = lowerRim;
+    ctx.lineWidth = isNear ? 1.0 : 0.82;
+    ctx.beginPath();
+    ctx.moveTo(4.6, -2.0);
+    ctx.quadraticCurveTo(13.2, 0.8, 21.0, 3.8);
+    ctx.quadraticCurveTo(21.8, 6.2, 18.6, 7.4);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(-4.4, -0.6);
+    ctx.quadraticCurveTo(-7.8, 3.6, -6.2, 7.4);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4) Siyah figür vazo üslubu ince iç kas kazıma çizgileri
+    const sdX = ankleX - kneeX;
+    const sdY = ankleY - kneeY;
+    const sLen = Math.hypot(sdX, sdY) || 1;
+    const snx = sdY / sLen;
+    const sny = -sdX / sLen;
+
+    ctx.strokeStyle = lineCol;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = isNear ? 1.05 : 0.85;
+
+    // Baldır kası iç kazıma kavisi
+    ctx.beginPath();
+    ctx.moveTo(lerp(kneeX, ankleX, 0.20) - snx * 2.0, lerp(kneeY, ankleY, 0.20) - sny * 2.0);
+    ctx.quadraticCurveTo(
+      lerp(kneeX, ankleX, 0.43) - snx * 8.4,
+      lerp(kneeY, ankleY, 0.43) - sny * 8.4,
+      lerp(kneeX, ankleX, 0.70) - snx * 2.2,
+      lerp(kneeY, ankleY, 0.70) - sny * 2.2
+    );
+    ctx.stroke();
+
+    // Diz kapağı ince kısa kazıma çizgisi
+    const tdX = kneeX - hipX;
+    const tdY = kneeY - hipY;
+    const tLen = Math.hypot(tdX, tdY) || 1;
+    const tnx = tdY / tLen;
+    const tny = -tdX / tLen;
+    ctx.lineWidth = isNear ? 0.9 : 0.75;
+    ctx.beginPath();
+    ctx.moveTo(kneeX + tnx * 3.8 - (tdX / tLen) * 4.6, kneeY + tny * 3.8 - (tdY / tLen) * 4.6);
+    ctx.quadraticCurveTo(
+      kneeX + (tnx + snx) * 2.0,
+      kneeY + (tny + sny) * 2.0,
+      kneeX + snx * 2.6 + (sdX / sLen) * 5.8,
+      kneeY + sny * 2.6 + (sdY / sLen) * 5.8
+    );
+    ctx.stroke();
+  }
+
+  function traceHandPath(handX, handY, pushAngle) {
+    ctx.save();
+    ctx.translate(handX, handY);
+    ctx.rotate(pushAngle);
+    ctx.beginPath();
+    ctx.moveTo(-3.4, -3.0);
+    ctx.quadraticCurveTo(1.6, -7.2, 4.8, -8.8);
+    ctx.quadraticCurveTo(6.6, -5.0, 5.2, 0.8);
+    ctx.quadraticCurveTo(3.8, 5.2, 0.0, 4.6);
+    ctx.lineTo(-3.6, 2.6);
+    ctx.closePath();
+    ctx.restore();
+  }
+
+  function drawGreekArm(geom, elX, elY, handX, handY, pushAngle, isNear) {
+    const fill = isNear ? FIG_FILL : FIG_FAR_FILL;
+    const lineCol = isNear ? ENGRAVE : ENGRAVE_DIM;
+
+    // 1) Saf siyah kol ve el silueti (tüm çevreyi saran kontur YOK)
+    traceLimbFromGeom(geom);
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    traceHandPath(handX, handY, pushAngle);
+    ctx.fillStyle = fill;
+    ctx.fill();
+
+    // 2) Yalnız yakın kolun üst/omuz kenarında kısa, ince sıcak kenar ışığı
+    if (isNear) {
+      ctx.strokeStyle = RIM_MOON;
+      ctx.lineWidth = 0.95;
+      ctx.lineCap = 'round';
+      strokeLimbSideSegment(geom.fx, geom.fy, 0, 2);
+    }
+
+    // 3) Avuç içi parmak kazıma çizgileri
+    ctx.save();
+    ctx.translate(handX, handY);
+    ctx.rotate(pushAngle);
+    ctx.strokeStyle = lineCol;
+    ctx.lineWidth = 0.8;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(1.6, -5.0);
+    ctx.lineTo(4.6, -6.8);
+    ctx.moveTo(1.8, -1.8);
+    ctx.lineTo(5.0, -3.2);
+    ctx.stroke();
+    ctx.restore();
+
+    // 4) İnce önkol kas kazıma çizgisi
+    const fdx = handX - elX;
+    const fdy = handY - elY;
+    const fLen = Math.hypot(fdx, fdy) || 1;
+    const fnx = fdy / fLen;
+    const fny = -fdx / fLen;
+
+    ctx.strokeStyle = lineCol;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = isNear ? 0.95 : 0.78;
+    ctx.beginPath();
+    ctx.moveTo(lerp(elX, handX, 0.14) + fnx * 1.9, lerp(elY, handY, 0.14) + fny * 1.9);
+    ctx.quadraticCurveTo(
+      lerp(elX, handX, 0.44) + fnx * 2.8,
+      lerp(elY, handY, 0.44) + fny * 2.8,
+      lerp(elX, handX, 0.72) + fnx * 1.0,
+      lerp(elY, handY, 0.72) + fny * 1.0
+    );
+    ctx.stroke();
+  }
+
+  function traceTorsoPath(hipX, hipY, angle, len) {
+    ctx.save();
+    ctx.translate(hipX, hipY);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(-7.5, -1.5);
+    ctx.bezierCurveTo(-7.5, -8.6, 1.0, -10.4, 12.0, -9.2);
+    ctx.bezierCurveTo(23.0, -8.0, len * 0.62, -15.4, len + 2.0, -14.2);
+    ctx.quadraticCurveTo(len + 12.6, -12.4, len + 13.8, -2.6);
+    ctx.bezierCurveTo(len + 14.5, 8.6, len * 0.72, 16.4, len * 0.50, 13.2);
+    ctx.bezierCurveTo(len * 0.34, 10.6, len * 0.22, 8.8, 10.5, 9.6);
+    ctx.bezierCurveTo(2.0, 10.8, -7.5, 7.2, -7.5, -1.5);
+    ctx.closePath();
+    ctx.restore();
+  }
+
+  function drawGreekTorso(hipX, hipY, angle, len) {
+    // 1) Saf siyah gövde silueti (tam kontur YOK)
+    traceTorsoPath(hipX, hipY, angle, len);
+    ctx.fillStyle = FIG_FILL;
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(hipX, hipY);
+    ctx.rotate(angle);
+
+    // 2) Yalnız sırtın üst / omuz tepesi kenarında kısa, ince ay kenar ışığı
+    ctx.strokeStyle = RIM_MOON;
+    ctx.lineWidth = 1.05;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(len * 0.36, -10.8);
+    ctx.bezierCurveTo(len * 0.62, -15.6, len * 0.88, -15.2, len + 8.5, -12.8);
+    ctx.stroke();
+
+    // 3) Üst gövdede Antik Yunan kazıma ayrıntıları (göğüs kası kavisi + 3 süsleme noktası)
+    ctx.strokeStyle = ENGRAVE;
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 1.05;
+    ctx.beginPath();
+    ctx.moveTo(len - 3.5, 11.4);
+    ctx.quadraticCurveTo(len + 5.0, 4.8, len + 2.8, -5.2);
+    ctx.stroke();
+
+    ctx.lineWidth = 0.88;
+    const dots = [
+      { x: len * 0.48, y: -2.0, r: 1.45 },
+      { x: len * 0.60, y: 0.6, r: 1.45 },
+      { x: len * 0.71, y: 2.9, r: 1.35 }
+    ];
+    for (let i = 0; i < dots.length; i++) {
+      ctx.beginPath();
+      ctx.arc(dots[i].x, dots[i].y, dots[i].r, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Kısa Antik Yunan tuniği geometrisi (derli toplu kalça, hafif pilili kısa etek)
+  function computeTunicGeom(hipX, hipY, shX, shY, kneeNearX, kneeNearY, kneeFarX, kneeFarY, strideSwing) {
+    const dx = shX - hipX;
+    const dy = shY - hipY;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len;
+    const uy = dy / len;
+    const bx = uy;   // sırt yönü
+    const by = -ux;
+    const fx = -uy;  // karın yönü
+    const fy = ux;
+
+    const waistS = 11.5;
+    const waistBackX = hipX + ux * waistS + bx * 9.4;
+    const waistBackY = hipY + uy * waistS + by * 9.4;
+    const waistFrontX = hipX + ux * (waistS + 1.5) + fx * 9.6;
+    const waistFrontY = hipY + uy * (waistS + 1.5) + fy * 9.6;
+
+    // Kalça arkası şişliği giderildi: atletik, dar ve kısa kalça eğrisi
+    const gluteCtrlX = hipX - ux * 7.2 + bx * 6.8;
+    const gluteCtrlY = hipY - uy * 7.2 + by * 6.8;
+    const gluteMidX = hipX - ux * 7.8 + fx * 5.2;
+    const gluteMidY = hipY - uy * 7.8 + fy * 5.2;
+
+    // İki uyluk eksenine göre pürüzsüz (C∞) açılan kısa etek ucu
+    const nDx = kneeNearX - hipX;
+    const nDy = kneeNearY - hipY;
+    const nLen = Math.hypot(nDx, nDy) || 1;
+    const fDx = kneeFarX - hipX;
+    const fDy = kneeFarY - hipY;
+    const fLen = Math.hypot(fDx, fDy) || 1;
+
+    const avgUx = (nDx / nLen) + (fDx / fLen);
+    const avgUy = (nDy / nLen) + (fDy / fLen);
+    const avgLen = Math.hypot(avgUx, avgUy) || 1;
+    const kux = avgUx / avgLen;
+    const kuy = avgUy / avgLen;
+    const kpx = kuy;
+    const kpy = -kux;
+
+    const tunicLen = 25.5;
+    const pNearPerp = ((nDx / nLen) * kpx + (nDy / nLen) * kpy) * tunicLen;
+    const pFarPerp = ((fDx / fLen) * kpx + (fDy / fLen) * kpy) * tunicLen;
+    const halfSpread = 0.5 * Math.hypot(pNearPerp - pFarPerp, 3.6);
+
+    const hemCenterX = hipX + kux * tunicLen;
+    const hemCenterY = hipY + kuy * tunicLen;
+
+    const hemBackX = hemCenterX - kpx * (9.2 + halfSpread * 0.85) + strideSwing * 1.2;
+    const hemBackY = hemCenterY - kpy * (9.2 + halfSpread * 0.85) + 1.2;
+    const hemFrontX = hemCenterX + kpx * (10.2 + halfSpread * 0.85) + strideSwing * 1.0;
+    const hemFrontY = hemCenterY + kpy * (10.2 + halfSpread * 0.85) - 0.6;
+    const hemMidX = 0.5 * (hemBackX + hemFrontX) + kux * 2.0;
+    const hemMidY = 0.5 * (hemBackY + hemFrontY) + kuy * 2.0;
+
+    return {
+      ux, uy,
+      waistBackX, waistBackY, waistFrontX, waistFrontY,
+      gluteCtrlX, gluteCtrlY, gluteMidX, gluteMidY,
+      hemBackX, hemBackY, hemFrontX, hemFrontY, hemMidX, hemMidY
+    };
+  }
+
+  function traceTunicPath(tg) {
+    ctx.beginPath();
+    ctx.moveTo(tg.waistBackX, tg.waistBackY);
+    ctx.quadraticCurveTo(tg.gluteCtrlX, tg.gluteCtrlY, tg.gluteMidX, tg.gluteMidY);
+    ctx.quadraticCurveTo(
+      lerp(tg.gluteMidX, tg.hemBackX, 0.50),
+      lerp(tg.gluteMidY, tg.hemBackY, 0.50),
+      tg.hemBackX,
+      tg.hemBackY
+    );
+    ctx.quadraticCurveTo(tg.hemMidX, tg.hemMidY, tg.hemFrontX, tg.hemFrontY);
+    ctx.quadraticCurveTo(
+      lerp(tg.hemFrontX, tg.waistFrontX, 0.52) + 1.2,
+      lerp(tg.hemFrontY, tg.waistFrontY, 0.52) + 0.8,
+      tg.waistFrontX,
+      tg.waistFrontY
+    );
+    ctx.closePath();
+  }
+
+  function drawGreekTunicAndBelt(tg) {
+    // 1) Saf siyah tunik dolgusu (dış kontur YOK; uyluklarla ayrım kil kazıma boşluğuyla yapılır)
+    traceTunicPath(tg);
+    ctx.fillStyle = FIG_FILL;
+    ctx.fill();
+
+    // 2) Tunik içi ince, hafif pilili kazıma çizgileri
+    ctx.strokeStyle = ENGRAVE;
+    ctx.lineWidth = 0.88;
+    ctx.lineCap = 'round';
+    const pleatCount = 5;
+    for (let i = 0; i < pleatCount; i++) {
+      const pf = i / (pleatCount - 1);
+      const tx = lerp(tg.waistBackX, tg.waistFrontX, 0.08 + pf * 0.78);
+      const ty = lerp(tg.waistBackY, tg.waistFrontY, 0.08 + pf * 0.78);
+      const ex = lerp(tg.hemBackX, tg.hemFrontX, 0.08 + pf * 0.80);
+      const ey = lerp(tg.hemBackY, tg.hemFrontY, 0.08 + pf * 0.80);
+      const cx = lerp(tx, ex, 0.45) - (1 - pf) * 2.2;
+      const cy = lerp(ty, ey, 0.45) + 0.9;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.quadraticCurveTo(cx, cy, ex, ey);
+      ctx.stroke();
+    }
+
+    // Etek ucu ince süsleme kazıma şeridi
+    ctx.lineWidth = 0.85;
+    ctx.beginPath();
+    ctx.moveTo(lerp(tg.hemBackX, tg.waistBackX, 0.10), lerp(tg.hemBackY, tg.waistBackY, 0.10));
+    ctx.quadraticCurveTo(
+      tg.hemMidX,
+      tg.hemMidY - 2.0,
+      lerp(tg.hemFrontX, tg.waistFrontX, 0.10),
+      lerp(tg.hemFrontY, tg.waistFrontY, 0.10)
+    );
+    ctx.stroke();
+
+    // 3) Klasik koyu terrakota bel kemeri
+    const beltW = 4.0;
+    ctx.beginPath();
+    ctx.moveTo(tg.waistBackX - tg.ux * beltW * 0.5, tg.waistBackY - tg.uy * beltW * 0.5);
+    ctx.lineTo(tg.waistBackX + tg.ux * beltW * 0.5, tg.waistBackY + tg.uy * beltW * 0.5);
+    ctx.lineTo(tg.waistFrontX + tg.ux * beltW * 0.5, tg.waistFrontY + tg.uy * beltW * 0.5);
+    ctx.lineTo(tg.waistFrontX - tg.ux * beltW * 0.5, tg.waistFrontY - tg.uy * beltW * 0.5);
+    ctx.closePath();
+    ctx.fillStyle = BELT_COLOR;
+    ctx.fill();
+    ctx.strokeStyle = ENGRAVE;
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+  }
+
+  function traceHairPath(headX, headY, headAngle, hairSway) {
+    ctx.save();
+    ctx.translate(headX, headY);
+    ctx.rotate(headAngle);
+    ctx.beginPath();
+    ctx.moveTo(-4.8, -12.6);
+    ctx.quadraticCurveTo(-15.0, -10.8, -22.8 + hairSway * 0.4, -1.6);
+    ctx.quadraticCurveTo(-28.4 + hairSway, 6.0, -30.6 + hairSway * 1.05, 12.2);
+    ctx.lineTo(-20.4 + hairSway * 0.65, 13.4);
+    ctx.quadraticCurveTo(-14.0, 6.8, -8.0, 3.8);
+    ctx.closePath();
+    ctx.restore();
+  }
+
+  function traceHeadPath(headX, headY, headAngle) {
+    ctx.save();
+    ctx.translate(headX, headY);
+    ctx.rotate(headAngle);
+    ctx.beginPath();
+    ctx.moveTo(-10.2, -11.4);                       // Arka tepe / topuz dibi
+    ctx.quadraticCurveTo(2.4, -15.6, 10.8, -8.8);   // Tepe -> Alın
+    ctx.lineTo(12.2, -6.4);                         // Kaş çıkıntısı
+    ctx.lineTo(17.2, -1.6);                         // Düz klasik Yunan burnu ucu
+    ctx.lineTo(12.6, 0.4);                          // Burun altı girintisi
+    ctx.lineTo(14.0, 2.4);                          // Üst dudak
+    ctx.lineTo(12.4, 3.6);                          // Ağız
+    ctx.lineTo(13.6, 4.9);                          // Alt dudak
+    ctx.quadraticCurveTo(13.6, 11.4, 11.6, 17.6);   // Sivri Antik Yunan sakalı
+    ctx.quadraticCurveTo(4.2, 16.0, -1.6, 10.8);    // Çene altı dönüşü
+    ctx.lineTo(-6.8, 8.2);                          // Boğaz
+    ctx.lineTo(-11.2, 3.8);                         // Ense
+    ctx.closePath();
+    ctx.restore();
+  }
+
+  function drawGreekHead(headX, headY, headAngle, hairSway, shX, shY, torsoAngle) {
+    // 0) Omuz-baş arası kesintisiz boyun silueti
+    {
+      const cosH = Math.cos(headAngle);
+      const sinH = Math.sin(headAngle);
+      const cosT = Math.cos(torsoAngle);
+      const sinT = Math.sin(torsoAngle);
+      const nBackBaseX = shX + cosT * 2.0 + sinT * 9.5;
+      const nBackBaseY = shY + sinT * 2.0 - cosT * 9.5;
+      const nFrontBaseX = shX + cosT * 9.5 - sinT * 5.0;
+      const nFrontBaseY = shY + sinT * 9.5 + cosT * 5.0;
+      const nBackTopX = headX + cosH * (-10.0) - sinH * (2.5);
+      const nBackTopY = headY + sinH * (-10.0) + cosH * (2.5);
+      const nFrontTopX = headX + cosH * (-2.0) - sinH * (9.5);
+      const nFrontTopY = headY + sinH * (-2.0) + cosH * (9.5);
+      ctx.beginPath();
+      ctx.moveTo(nBackBaseX, nBackBaseY);
+      ctx.lineTo(nBackTopX, nBackTopY);
+      ctx.lineTo(nFrontTopX, nFrontTopY);
+      ctx.lineTo(nFrontBaseX, nFrontBaseY);
+      ctx.closePath();
+      ctx.fillStyle = FIG_FILL;
+      ctx.fill();
+    }
+
+    // 1) Ense saçı + arkaik topuz (saf koyu siluet)
+    traceHairPath(headX, headY, headAngle, hairSway);
+    ctx.fillStyle = FIG_FILL;
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(headX, headY);
+    ctx.rotate(headAngle);
+    ctx.beginPath();
+    ctx.ellipse(-9.2, -13.2, 4.2, 2.9, -0.35, 0, Math.PI * 2);
+    ctx.fillStyle = FIG_FILL;
+    ctx.fill();
+    ctx.restore();
+
+    // 2) Net koyu kafa profili ve sivri sakal (yüzde şerit yok, profil kayanın kremi önünde net)
+    traceHeadPath(headX, headY, headAngle);
+    ctx.fillStyle = FIG_FILL;
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(headX, headY);
+    ctx.rotate(headAngle);
+
+    // 3) Yalnız tepe üstünde (ay tarafı) kısa, ince sıcak kenar ışığı
+    ctx.strokeStyle = 'rgba(218, 126, 70, 0.42)';
+    ctx.lineWidth = 0.85;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(-5.6, -12.6);
+    ctx.quadraticCurveTo(2.4, -15.3, 10.2, -9.0);
+    ctx.stroke();
+
+    // 4) Küçük ve sıcak tonlu arkaik göz
+    ctx.strokeStyle = '#C97B48';
+    ctx.lineWidth = 0.72;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(5.8, -4.4);
+    ctx.quadraticCurveTo(8.1, -6.0, 10.2, -4.3);
+    ctx.quadraticCurveTo(8.0, -2.9, 5.8, -4.4);
+    ctx.stroke();
+    ctx.fillStyle = '#D98E58';
+    ctx.beginPath();
+    ctx.arc(8.1, -4.4, 0.82, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 5) Yalnız 4 uzun, ince kazıma saç çizgisi (kaplan şeridi/maske yok)
+    ctx.strokeStyle = 'rgba(186, 104, 58, 0.78)';
+    ctx.lineWidth = 0.82;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      const f = i / 3;
+      const x0 = lerp(-7.8, -1.8, f);
+      const y0 = lerp(-10.2, -3.4, f);
+      const x1 = lerp(-28.2 + hairSway * 1.0, -18.8 + hairSway * 0.58, f);
+      const y1 = lerp(9.4, 11.8, f);
+      const cx = lerp(x0, x1, 0.48) - 2.6;
+      const cy = lerp(y0, y1, 0.48) - 1.6;
+      ctx.beginPath();
+      ctx.moveTo(x0, y0);
+      ctx.quadraticCurveTo(cx, cy, x1, y1);
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Katman 5: Toz ve kopan küçük çakıl parçacıkları
+  function drawDustAndGravel(t, boulderPt, boulderV, strain, recoil, footNear, footFar) {
+    const recoilBoost = clamp(recoil / 8.5, 0, 1);
+    const activity = clamp(boulderV / 36, 0, 1) + strain * 0.95 + recoilBoost * 0.65;
+    if (activity > 0.05) {
+      const count = 16;
+      for (let i = 0; i < count; i++) {
+        const period = 1.05 + hash1(i * 19.3) * 1.0;
+        const localT = (t + hash1(i * 7.7) * period) % period;
+        const life = localT / period;
+
+        const speedDown = 20 + hash1(i * 31.1) * 38 + recoilBoost * 16;
+        const distDown = speedDown * localT;
+        const arcUp = (5 + hash1(i * 43.7) * 11) * Math.sin(Math.min(1, life * 1.4) * Math.PI);
+        const settle = Math.max(0, life - 0.55) * 14;
+
+        const px = boulderPt.x - boulderPt.tx * (10 + distDown) + boulderPt.nx * (arcUp - settle * 0.15);
+        const py = boulderPt.y - boulderPt.ty * (10 + distDown) + boulderPt.ny * (arcUp - settle * 0.15) + settle * 0.25;
+
+        const fade = Math.sin(life * Math.PI) * clamp(activity, 0, 1.15);
+        if (fade < 0.04) continue;
+
+        const r = 1.1 + hash1(i * 59.2) * 1.8;
+        ctx.fillStyle = i % 3 === 0
+          ? `rgba(222, 198, 156, ${(fade * 0.56).toFixed(3)})`
+          : `rgba(192, 102, 56, ${(fade * 0.54).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(px, py, r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Zorlanma anında yere kilitlenen ayakların dibinde küçük gerginlik tozları
+    const feet = [footNear, footFar];
+    for (let f = 0; f < 2; f++) {
+      const ft = feet[f];
+      if (!ft.isSwinging && strain > 0.15) {
+        for (let j = 0; j < 4; j++) {
+          const ph = (t * 2.7 + f * 1.7 + j * 0.65) % 1;
+          const a = Math.sin(ph * Math.PI) * strain * 0.48;
+          const px = ft.groundX - (5 + ph * 20 + j * 4);
+          const py = ft.groundY + (2 + ph * 8) - Math.sin(ph * Math.PI) * 6.5;
+          ctx.fillStyle = `rgba(198, 108, 60, ${a.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(px, py, 1.25 + j * 0.32, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+  }
+
+  // Katman 6: Hızlı kâğıt/kil dokusu, film greni ve önbellekli vinyet
+  function drawPostFX(t) {
+    ctx.save();
+    ctx.globalAlpha = 0.48;
+    ctx.fillStyle = paperPattern;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
+
+    const grainFrame = Math.floor(t * 16);
+    const tile = GRAIN_TILES[((grainFrame % GRAIN_TILES.length) + GRAIN_TILES.length) % GRAIN_TILES.length];
+    const gx = Math.floor(hash1(grainFrame * 13.7) * 256);
+    const gy = Math.floor(hash1(grainFrame * 29.3) * 256);
+
+    ctx.save();
+    ctx.globalAlpha = 0.36;
+    ctx.translate(gx, gy);
+    ctx.fillStyle = tile;
+    ctx.fillRect(-gx, -gy, W, H);
+    ctx.restore();
+
+    ctx.drawImage(vigCanvas, 0, 0, W, H);
+  }
+
+  // =========================================================================
+  // 9. ANA KARE ÇİZİM FONKSİYONU — window.renderFrame(t)
+  // =========================================================================
+  function renderFrame(tRaw) {
+    const t = clamp(Number.isFinite(tRaw) ? tRaw : 0, 0, DURATION);
+    const tn = t / DURATION;
+
+    // 1) İlerleme, geri kayma, çökme, zorlanma ve kamera sarsıntısı
+    const { uWalk, vWalk, recoil, collapse, strain, shakeX, shakeY } = sampleMotion(t);
+    const uBoulder = uWalk - recoil;
+    const sBoulder = S_BOULDER_START + uBoulder;
+
+    // Kas gerginliği titremesi (deterministik)
+    const tremorA = Math.sin(t * 56.0) * 0.65 + Math.sin(t * 91.0 + 1.2) * 0.35;
+    const tremorB = Math.cos(t * 69.0 + 0.5) * 0.60 + Math.sin(t * 107.0) * 0.40;
+    const bodyTremorX = strain * tremorA * 2.5;
+    const bodyTremorY = strain * tremorB * 2.0;
+    const rockTremor = strain * tremorA * 0.85;
+
+    // 2) Kayanın tepe üzerindeki konumu ve yuvarlanma/geri dönme açısı
+    const boulderGround = sampleHillAtS(sBoulder);
+    const thetaBase = -0.35 + uBoulder / BOULDER_R;
+    const theta = thetaBase + rockTremor * 0.01;
+    const supportH = boulderSupportHeight(theta, boulderGround.angle);
+    const boulderCX = boulderGround.x + boulderGround.nx * (supportH - 1.4) + boulderGround.tx * rockTremor;
+    const boulderCY = boulderGround.y + boulderGround.ny * (supportH - 1.4) + boulderGround.ty * rockTremor;
+
+    // 3) Kamera: İlk kare sabit, son 3 saniyede belirgin yaklaşma (figür sonunda ~%22-24 ekran yüksekliği) + zorlanma sarsıntısı
+    const camBaseEase = 0.28 * tn + 0.72 * smootherstep(tn);
+    const latePush = smootherstep((t - 5.4) / 3.6);
+    const zoom = lerp(1.12, 1.48, camBaseEase) + 0.84 * latePush;
+    const trackWeight = clamp(camBaseEase * 0.74 + latePush * 0.26, 0, 1);
+    const trackX = lerp(1035, boulderCX - 46, trackWeight);
+    const trackY = lerp(512, boulderCY + 48, trackWeight);
+    const camX = trackX + shakeX;
+    const camY = trackY + shakeY;
+
+    // 4) Sisifos iskeleti ve ters kinematik çözümü
+    // Omuz ve baş kayaya yakınlaşır; kuvvet omuzdan gelir, dirsekler bükük, eller baş/yüz hizasında kayaya basar
+    const HIP_OFFSET_BEHIND = 136;
+    const sHipBase0 = S_BOULDER_START - HIP_OFFSET_BEHIND;
+    // Ayaklar YALNIZ uWalk'a bağlıdır: basış fazında ve t∈[5.68, 6.56] platosunda 0.0 px kayma!
+    const footNear = computeFootState(uWalk, sHipBase0, 0.0);
+    const footFar = computeFootState(uWalk, sHipBase0, 1.0);
+
+    // Kalça: yükseltilmiş atletik itiş pozunda; geri kaymada ağırlığı emerek hafifçe geriler ve çöker
+    const sHip = S_BOULDER_START + uWalk - recoil * 0.55 - HIP_OFFSET_BEHIND;
+    const hipGround = sampleHillAtS(sHip);
+
+    const stepPhase = (uWalk / STRIDE_LEN) * Math.PI;
+    const gaitBob = Math.abs(Math.sin(stepPhase)) * 3.0;
+    const collapseDrop = collapse * 7.2;
+
+    const hipHeight = 77.5 - gaitBob - collapseDrop;
+    const hipX = hipGround.x + hipGround.nx * hipHeight + bodyTremorX * 0.65;
+    const hipY = hipGround.y + hipGround.ny * hipHeight + bodyTremorY * 0.65;
+
+    // Omuz: gövde kayaya doğru eğilerek ağırlığı omuzdan verir; zorlanma anında daha da kapanır
+    const baseTorsoAngle = clamp(hipGround.angle + 0.14, -0.44, -0.22);
+    const torsoAngle = baseTorsoAngle + collapse * 0.10 + strain * tremorA * 0.018;
+    const TORSO_LEN = 61.5;
+    const shX = hipX + Math.cos(torsoAngle) * TORSO_LEN + bodyTremorX * 0.55;
+    const shY = hipY + Math.sin(torsoAngle) * TORSO_LEN + collapse * 2.0 + bodyTremorY * 0.55;
+
+    // Kafa: omuzla birlikte kayaya yaslı; alın-burun-sakal profili kayanın kremi önünde net okunur
+    const headBaseDir = torsoAngle - 0.44 + collapse * 0.24;
+    const headDist = 22.0;
+    let headX = shX + Math.cos(headBaseDir) * headDist + bodyTremorX * 0.45;
+    let headY = shY + Math.sin(headBaseDir) * headDist + collapse * 3.4 + bodyTremorY * 0.45;
+
+    // Kafa merkezi kaya konturundan [3.5, 6.0] px geride tutulur:
+    // arka kafa/saç gökyüzünde, alın-burun-sivri sakal profili ise kayanın açık kremi önünde okunur
+    {
+      const hdx = headX - boulderCX;
+      const hdy = headY - boulderCY;
+      const hDist = Math.hypot(hdx, hdy) || 1;
+      const hAng = Math.atan2(hdy, hdx);
+      const rBoulder = boulderRadiusAt(hAng - theta);
+      const minClear = rBoulder + 3.5;
+      const maxClear = rBoulder + 6.0;
+      if (hDist < minClear) {
+        const push = minClear - hDist;
+        headX += (hdx / hDist) * push;
+        headY += (hdy / hDist) * push;
+      } else if (hDist > maxClear) {
+        const pull = Math.min(hDist - maxClear, 7.0);
+        headX -= (hdx / hDist) * pull;
+        headY -= (hdy / hDist) * pull;
+      }
+    }
+
+    const headAngle = hipGround.angle + 0.48 + collapse * 0.24 + strain * tremorA * 0.03;
+
+    // Eller çenenin altında / omuz hizasında kayanın alt-sol eğrisine basar (yüz profilini kapatmaz)
+    const psiNear = Math.PI - 0.45 - collapse * 0.06;
+    const dirNearAngle = psiNear + boulderGround.angle;
+    const rNear = boulderRadiusAt(dirNearAngle - theta);
+    const handNearX = boulderCX + Math.cos(dirNearAngle) * (rNear - 1.0);
+    const handNearY = boulderCY + Math.sin(dirNearAngle) * (rNear - 1.0);
+
+    const psiFar = Math.PI - 0.35 - collapse * 0.06;
+    const dirFarAngle = psiFar + boulderGround.angle;
+    const rFar = boulderRadiusAt(dirFarAngle - theta);
+    const handFarX = boulderCX + Math.cos(dirFarAngle) * (rFar - 0.8);
+    const handFarY = boulderCY + Math.sin(dirFarAngle) * (rFar - 0.8);
+
+    // 2-kemikli bacak IK (L1+L2=108 > max rawDist ≈ 97 -> her karede hedef bileğe tam ulaşır, 0.0 px kayma!)
+    const L_THIGH = 55.0;
+    const L_SHIN = 53.0;
+    const hipFarX = hipX + hipGround.tx * 2.5;
+    const hipFarY = hipY + hipGround.ty * 2.5;
+    const legNearIK = solve2BoneIK(hipX, hipY, footNear.ankleX, footNear.ankleY, L_THIGH, L_SHIN, -1);
+    const legFarIK = solve2BoneIK(hipFarX, hipFarY, footFar.ankleX, footFar.ankleY, L_THIGH, L_SHIN, -1);
+
+    // 2-kemikli kol IK (dirsekler göğüs altında keskin V biçiminde bükülü, önkollar baş yanında kayaya bastırır)
+    const L_UPPER_ARM = 31.0;
+    const L_FOREARM = 29.5;
+    const shNearX = shX - 3.0;
+    const shNearY = shY + 3.5;
+    const shFarX = shX + 0.5;
+    const shFarY = shY - 1.5;
+    const armNearIK = solve2BoneIK(shNearX, shNearY, handNearX, handNearY, L_UPPER_ARM, L_FOREARM, 1);
+    const armFarIK = solve2BoneIK(shFarX, shFarY, handFarX, handFarY, L_UPPER_ARM, L_FOREARM, 1);
+
+    const strideSwing = Math.sin(stepPhase) * clamp(vWalk / 35, 0, 1);
+    const hairSway = strideSwing * 2.2 + collapse * 3.5 + strain * tremorB * 1.6;
+
+    // Figür parçalarının önbellek geometrileri (örtüşen kil ayırma çizgileri + çizim için)
+    const farLegGeom = computeSculptedLimbGeom(
+      hipFarX, hipFarY, legFarIK.jx, legFarIK.jy, legFarIK.ex, legFarIK.ey,
+      LEG_S, LEG_WF, LEG_WB, false
+    );
+    const nearLegGeom = computeSculptedLimbGeom(
+      hipX, hipY, legNearIK.jx, legNearIK.jy, legNearIK.ex, legNearIK.ey,
+      LEG_S, LEG_WF, LEG_WB, false
+    );
+    const farArmGeom = computeSculptedLimbGeom(
+      shFarX, shFarY, armFarIK.jx, armFarIK.jy, armFarIK.ex, armFarIK.ey,
+      ARM_S, ARM_WT, ARM_WB, true
+    );
+    const nearArmGeom = computeSculptedLimbGeom(
+      shNearX, shNearY, armNearIK.jx, armNearIK.jy, armNearIK.ex, armNearIK.ey,
+      ARM_S, ARM_WT, ARM_WB, true
+    );
+    const torsoDX = shX - hipX;
+    const torsoDY = shY - hipY;
+    const torsoDrawLen = Math.hypot(torsoDX, torsoDY) || 1;
+    const torsoDrawAngle = Math.atan2(torsoDY, torsoDX);
+    const tunicGeom = computeTunicGeom(
+      hipX, hipY, shX, shY,
+      legNearIK.jx, legNearIK.jy, legFarIK.jx, legFarIK.jy,
+      strideSwing
+    );
+
+    const traceFarLeg = () => traceLimbFromGeom(farLegGeom);
+    const traceNearLeg = () => traceLimbFromGeom(nearLegGeom);
+    const traceFarFoot = () => traceFootPath(legFarIK.ex, legFarIK.ey, footFar.angle);
+    const traceNearFoot = () => traceFootPath(legNearIK.ex, legNearIK.ey, footNear.angle);
+    const traceFarArm = () => traceLimbFromGeom(farArmGeom);
+    const traceNearArm = () => traceLimbFromGeom(nearArmGeom);
+    const traceFarHand = () => traceHandPath(armFarIK.ex, armFarIK.ey, dirFarAngle + Math.PI);
+    const traceNearHand = () => traceHandPath(armNearIK.ex, armNearIK.ey, dirNearAngle + Math.PI);
+    const traceTorso = () => traceTorsoPath(hipX, hipY, torsoDrawAngle, torsoDrawLen);
+    const traceTunic = () => traceTunicPath(tunicGeom);
+    const traceHair = () => traceHairPath(headX, headY, headAngle, hairSway);
+    const traceHead = () => traceHeadPath(headX, headY, headAngle);
+
+    // =========================================================================
+    // SAHNEYİ KATMAN KATMAN ÇİZ
+    // =========================================================================
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+
+    // 1. Gökyüzü, yıldızlar ve Ay
+    drawSkyAndMoon(t, camX, camY, zoom);
+
+    // 2. Uzak sıradağlar
+    drawDistantMountains(camX, camY, zoom);
+
+    // 3..5. Dünya uzayı
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.5);
+    ctx.scale(zoom, zoom);
+    ctx.translate(-camX, -camY);
+
+    // 3. Ana tepe
+    drawMainHill();
+
+    // 4. Dev kaya
+    drawBoulder(boulderCX, boulderCY, theta, boulderGround.angle);
+
+    // 5. Sisifos — doğru katman sırası:
+    //    uzak kol -> uzak bacak -> yakın bacak -> gövde -> tunik (kalça ve üst uylukları örter) -> kafa -> yakın kol
+    //    Yalnız parçaların örtüştüğü sınırlarda 1.5–2 px kil renkli kazıma ayırma boşluğu!
+    drawGreekArm(
+      farArmGeom, armFarIK.jx, armFarIK.jy, armFarIK.ex, armFarIK.ey,
+      dirFarAngle + Math.PI, false
+    );
+    drawGreekLeg(
+      farLegGeom, hipFarX, hipFarY, legFarIK.jx, legFarIK.jy, legFarIK.ex, legFarIK.ey,
+      footFar.angle, false
+    );
+
+    // Yakın bacak uzak bacağı kestiği yerde kil renkli kazıma ayırma
+    drawOverlapSeparation(traceFarLeg, traceNearLeg, 3.4);
+    drawOverlapSeparation(traceFarFoot, traceNearFoot, 3.0);
+    drawOverlapSeparation(traceFarLeg, traceNearFoot, 3.0);
+    drawGreekLeg(
+      nearLegGeom, hipX, hipY, legNearIK.jx, legNearIK.jy, legNearIK.ex, legNearIK.ey,
+      footNear.angle, true
+    );
+
+    // Gövde uzak kolla örtüştüğü yerde kil ayırma
+    drawOverlapSeparation(traceFarArm, traceTorso, 3.2);
+    drawGreekTorso(hipX, hipY, torsoDrawAngle, torsoDrawLen);
+
+    // Kısa tunik iki bacağın üst uyluklarını örter; örtüşen etek sınırında kil ayırma
+    drawOverlapSeparation(traceFarLeg, traceTunic, 3.4);
+    drawOverlapSeparation(traceNearLeg, traceTunic, 3.4);
+    drawGreekTunicAndBelt(tunicGeom);
+
+    // Kafa ve saç gövde/uzak kol/uzak el ile örtüştüğü yerde kil ayırma
+    drawOverlapSeparation(traceTorso, traceHair, 2.6);
+    drawOverlapSeparation(traceTorso, traceHead, 2.4);
+    drawOverlapSeparation(traceFarArm, traceHead, 2.4);
+    drawOverlapSeparation(traceFarHand, traceHead, 2.4);
+    drawGreekHead(headX, headY, headAngle, hairSway, shX, shY, torsoDrawAngle);
+
+    // Yakın kol ve el gövde/uzak kol/kafa ile örtüştüğü yerde kil ayırma
+    drawOverlapSeparation(traceTorso, traceNearArm, 3.4);
+    drawOverlapSeparation(traceFarArm, traceNearArm, 3.0);
+    drawOverlapSeparation(traceHead, traceNearArm, 2.4);
+    drawOverlapSeparation(traceHead, traceNearHand, 2.4);
+    drawOverlapSeparation(traceFarHand, traceNearHand, 2.8);
+    drawGreekArm(
+      nearArmGeom, armNearIK.jx, armNearIK.jy, armNearIK.ex, armNearIK.ey,
+      dirNearAngle + Math.PI, true
+    );
+
+    // 5b. Ayakların altında kesintisiz devam eden sıcak tepe kenar çizgisi
+    const sFootLo = Math.min(footNear.s, footFar.s) - 34;
+    const sFootHi = Math.max(footNear.s, footFar.s) + 42;
+    drawHillRimUnderFeet(sFootLo, sFootHi);
+
+    // 5c. Toz ve kopan küçük çakıllar
+    drawDustAndGravel(t, boulderGround, vWalk, strain, recoil, footNear, footFar);
+
+    ctx.restore();
+
+    // 6. Kâğıt dokusu, film greni ve vinyet
+    drawPostFX(t);
+  }
+
+  window.renderFrame = renderFrame;
+
+  // =========================================================================
+  // 10. OYNATMA MODU (?render=1 ise döngü başlatılmaz)
+  // =========================================================================
+  const params = new URLSearchParams(window.location.search);
+  const isRenderMode = params.get('render') === '1';
+
+  if (!isRenderMode) {
+    let startTs = null;
+    function loop(ts) {
+      if (startTs === null) startTs = ts;
+      const elapsed = ((ts - startTs) / 1000) % DURATION;
+      renderFrame(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
