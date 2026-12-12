@@ -168,14 +168,16 @@
   // ── P01 · orta · S01 · ilk kare: duvarda kazınmış yazı + imza + çocukça aslan; kamera yavaşça iner ──
   KAYIT(0, 'P01', 'orta', 'Roma duvarı: ASLAN, KOYUNLARIN FİKRİNİ UMURSAMAZ — MARCUS AURELIUS', (ctx, st) => {
     const t = st.t, u = ramp(t, 0, KS(1), E.lin);
-    baseT(ctx); camAt(ctx, CAM_A[0], lerp(CAM_A[1], 858, E.sine(u)), lerp(CAM_A[2], 1.16, E.sine(u)));
+    // Neon turu 2: ilk 2 sn durağan → kamera imzaya doğru belirgin iner (830→900, 1,12→1,2); ilk kare aynı kalır
+    baseT(ctx); camAt(ctx, CAM_A[0], lerp(CAM_A[1], 900, E.sine(u)), lerp(CAM_A[2], 1.2, E.sine(u)));
     duvar1(ctx, t);
   });
   // ── P02 · yakın · S02 → S03 · kamera imzaya iter; 'söylemedi'de kırmızı çizgi imzanın üstünden çekilir; 'Game'de altına kırmızı boyayla GAME OF THRONES, 2011 ──
   KAYIT(KS(1), 'P02', 'yakın', 'İmza kırmızı çizgiyle çizilir; altına GAME OF THRONES, 2011', (ctx, st) => {
     const t = st.t, tS = W('S02', 'söylemedi'), tG = W('S03', 'game'), tR = W('S03', 'repliği');
     const push = ramp(t, st.at - .1, tS + .2, E.io2), back = ramp(t, tG - .4, tR + .6, E.io2);
-    baseT(ctx); camAt(ctx, 540, lerp(lerp(860, 1095, push), 1110, back), lerp(lerp(1.16, 1.34, push), 1.22, back));
+    // Neon turu 2: 1,34'e itişte aslan ekranın üstünden kesiliyordu → aslan tepesi ekranda ≥ 200 kalacak kadar (1,2 / 1,17)
+    baseT(ctx); camAt(ctx, 540, lerp(lerp(900, 1000, push), 1010, back), lerp(lerp(1.2, 1.22, push), 1.17, back));
     duvar1(ctx, t, { cizgi: ramp(t, tS, tS + .42, E.out2), got: ramp(t, tG - .05, tG + 1.15, E.lin) });
   });
 
@@ -195,7 +197,9 @@
     });
     kazi(ctx, lines, 13);
     kazi(ctx, [{ s: D1_IMZA, x: 540, y: D2.imzaY, px: D2.imzaPx }], 43);
-    if (o.cizgi > 0) { ctx.font = KZ.font(D2.imzaPx); const w = ctx.measureText(D1_IMZA).width * KZ.sx * 1.06; kirmiziCizgi(ctx, 540 - w / 2 - 20, 540 + w / 2 + 24, D2.imzaY - D2.imzaPx * .32, o.cizgi, 9); }
+    ctx.font = KZ.font(D2.imzaPx); const w = ctx.measureText(D1_IMZA).width * KZ.sx * 1.06;
+    if (o.soru > 0) kirmiziYazi(ctx, '?', 540 + w / 2 + 44, D2.imzaY + 8, 90, o.soru, 23); // kendi taramam (tur 2): 'Şu da onun değil'de duvar boştu → ilk duvardaki soru işareti burada boyanır
+    if (o.cizgi > 0) kirmiziCizgi(ctx, 540 - w / 2 - 20, 540 + w / 2 + (o.soru > 0 ? 72 : 24), D2.imzaY - D2.imzaPx * .32, o.cizgi, 9);
     if (o.yil > 0) kirmiziYazi(ctx, '1914,', 540, D2.imzaY + 104, 96, o.yil, 11);
     if (o.dergi > 0) kirmiziYazi(ctx, "ABD'DE BİR DERGİ", 540, D2.imzaY + 200, 96, o.dergi, 12);
   }
@@ -204,13 +208,14 @@
     const t = st.t, u = st.p;
     // kamera duvarın alt yarısına yakın (900→940): imza ekranda y ≈ 1220–1253'te, altyazı bandının (1300–1390) üstünde kalır (Neon, 12 Aralık: imza ile 'ŞU DA ONUN DEĞİL.' üst üsteydi)
     baseT(ctx); camAt(ctx, 540, lerp(900, 940, E.sine(u)), lerp(1.1, 1.15, E.sine(u)));
-    duvar2(ctx, t, { gunes: ramp(t, st.at + .05, W('S04', 'sabah') - .1, E.io2) });
+    duvar2(ctx, t, { gunes: ramp(t, st.at + .05, W('S04', 'sabah') - .1, E.io2), soru: ramp(t, W('S04', 'değil') - .05, W('S04', 'değil') + .3, E.lin) });
   });
   // ── P04 · yakın · S05 · imzaya kesme: 'Bu da'da kırmızı çizgi; '1914'te' kırmızı boyayla 1914, 'Amerikan'da ABD'DE BİR DERGİ ──
   KAYIT(KS(4), 'P04', 'yakın', "İkinci imza çizilir; 1914, ABD'DE BİR DERGİ", (ctx, st) => {
     const t = st.t, u = st.p, t19 = W('S05', '1914'), tA = W('S05', 'amerikan');
-    baseT(ctx); camAt(ctx, 540, lerp(1160, 1200, E.sine(u)), lerp(1.32, 1.27, E.sine(u)));
-    duvar2(ctx, t, { tam: true, cizgi: ramp(t, st.at + .05, st.at + .47, E.out2), yil: ramp(t, t19 - .05, t19 + .35, E.lin), dergi: ramp(t, tA - .3, tA + .4, E.lin) }); // Neon turu 1: dergi yazısı ~1 sn okunuyordu → 'Amerikan'dan önce başlar, 0,7 sn'de biter
+    // Neon turu 2: güneş ekranın üstünden yarım kesiliyordu → kamera aşağı (güneş üst kenarın dışında kalır; yazı ve 1914 altyazının üstünde)
+    baseT(ctx); camAt(ctx, 540, lerp(1215, 1245, E.sine(u)), lerp(1.32, 1.27, E.sine(u)));
+    duvar2(ctx, t, { tam: true, soru: 1, cizgi: ramp(t, st.at + .05, st.at + .47, E.out2), yil: ramp(t, t19 - .05, t19 + .35, E.lin), dergi: ramp(t, tA - .3, tA + .4, E.lin) }); // Neon turu 1: dergi yazısı ~1 sn okunuyordu → 'Amerikan'dan önce başlar, 0,7 sn'de biter
   });
 
   // ───────────────────────────── Tuna, şafak öncesi (dış) ─────────────────────────────
@@ -348,7 +353,7 @@
   }
   function sikkeler(c, x, y, say) { // sikke yığınları (soluk okra-gümüş); 'say' ile en sağdaki yığın büyür
     for (let k = 0; k < 4; k++) { const h = 3 + ((k * 7) % 5) + (k === 3 ? Math.floor(say * 6) : 0);
-      for (let i = 0; i < h; i++) { c.fillStyle = i % 2 ? '#BFA878' : '#D8C496'; c.beginPath(); c.ellipse(x + k * 40, y - i * 7, 17, 6, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(80,60,30,.6)'; c.lineWidth = 1; c.stroke(); } }
+      for (let i = 0; i < h; i++) { c.fillStyle = i % 2 ? '#B8862A' : '#E3AE3C'; /* Neon turu 2: soluk sikke fincan/mum okunuyordu → altın */ c.beginPath(); c.ellipse(x + k * 40, y - i * 7, 17, 6, 0, 0, TAU); c.fill(); c.strokeStyle = 'rgba(80,60,30,.6)'; c.lineWidth = 1; c.stroke(); } }
   }
   // ── P08 · orta · S09 · iki pano üst üste: 'Para' üstte sikke sayan, 'şöhret'te kamera alttaki panoya iner (boş basamaklara bakan), 'yemek'te ikisi birden: el sürülmemiş tabaklar, 'uyku'da gece koyulaşır, kandil yanar ──
   KAYIT(KS(8), 'P08', 'orta', 'İki pano: sikke sayan ve alkış bekleyen; el sürülmemiş tabaklar', (ctx, st) => {
@@ -436,13 +441,21 @@
   KAYIT(KS(10), 'P10', 'ayrıntı', 'Defter sarılır, kandil kısılır', (ctx, st) => {
     const t = st.t, u = st.p, tK = W('S11', 'kendine'), roll = ramp(t, tK - .1, W('S11', 'söylemediği') - .1, E.io2);
     const c = toW([lerp(560, 240, roll), 330]);
-    baseT(ctx); camAt(ctx, c[0] - 20, c[1] + 40, lerp(1.7, 1.8, E.sine(u)));
+    baseT(ctx); camAt(ctx, c[0] - 20, c[1] + 90, lerp(1.7, 1.8, E.sine(u))); // Neon turu 2: altyazı son Yunanca satıra değiyordu → +40 yerine +90
     defter(ctx, t, lerp(PW, 110, roll), { br: 1 - .4 * roll });
   });
+  // Neon turu 2: kapanış yazısı (sart.js, KURGU.kapanis) duvarın frizi ve çerçeve çizgisiyle çakışıyordu → arkasına yumuşak koyu bant (ekran koordinatında)
+  const KAP = window.KURGU.kapanis;
+  const kapBant = (ctx, st) => { const a = E.out3(clamp((st.t - KAP.t0) / .35)); if (a <= 0) return;
+    ctx.save(); ctx.setTransform(RS, 0, 0, RS, 0, 0); ctx.globalAlpha = a; // üstten inen koyu geçiş (leke değil: ekranın tepesi kararır)
+    const g = ctx.createLinearGradient(0, 0, 0, KAP.y + 150); g.addColorStop(0, 'rgba(14,8,6,.82)'); g.addColorStop(.62, 'rgba(14,8,6,.62)'); g.addColorStop(1, 'rgba(14,8,6,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, KAP.y + 150); ctx.restore(); };
+  SHOTS[SHOTS.length - 1].over = kapBant;
   // ── P11 · orta · S11 'söylemediği' → son · duvar 1'e dönüş (döngü): imza çizgisiz, kamera ilk karenin kadrajına (CAM_A) varır ──
   KAYIT(W('S11', 'söylemediği'), 'P11', 'orta', 'Duvar 1 (döngü): son kare ilk kare', (ctx, st) => {
     const t = st.t, u = ramp(t, st.at, SZ.DUR, E.out2);
     baseT(ctx); camAt(ctx, CAM_A[0], lerp(900, CAM_A[1], u), lerp(1.22, CAM_A[2], u));
     duvar1(ctx, t);
   });
+  SHOTS[SHOTS.length - 1].over = kapBant;
 })();
