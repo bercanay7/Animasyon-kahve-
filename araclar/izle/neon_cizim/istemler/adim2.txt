@@ -1,0 +1,25 @@
+GÖREV: Tek dosyalık bir HTML/Canvas 2D animasyon sahnesi yaz. Yanıtın Türkçe olsun; kod yorumları Türkçe olabilir.
+
+Bu klasördeki ref/ altında bir animasyon filminden 8 referans kare var (ref_1..ref_5: geniş plan, ref_6..ref_8: yakın plan). Önce hepsini read_file ile görsel olarak aç ve incele. Bu filmin aynı planını kendin, sıfırdan, kodla çiz: GENİŞ PLAN, Sisifos dev kayayı dik bir tepeye doğru itiyor (ref_1..ref_5 gibi).
+
+Üslup notu (kısa):
+- Antik Yunan siyah figürlü vazo resmi. Figür koyu siluet (#17100C civarı), içinde kil renginde (#C8693D) ince "kazıma" çizgileri (kas, kemer, saç, sakal ayrıntısı). Profilden görünür, sakallı, uzun saçlı, kısa giysili.
+- Kaya krem/fildişi (#E4D3AE civarı), koyu kontur, birkaç çatlak, bir yanında ince yatay gölge çizgileri.
+- Gök: üstte çok koyu kahve, ufka doğru kor/terrakota gradyanı; birkaç sönük yıldız; büyük soluk ay/ışık diski sağ üstte.
+- Tepe: neredeyse siyah, yumuşak S eğrisi, kenarında ince sıcak ışık çizgisi, içinde yatay tabaka çizgileri, yüzeyde küçük çakıllar. Arkada iki kat uzak sıradağ (paralaks).
+- Kâğıt/kil dokusu, hafif film greni ve vinyet.
+
+Hareket:
+- Süre 9 saniye. Kamera ilk kareden yavaş yaklaşır (dolly-in) ve hafifçe kayayı takip eder; donuk an yok.
+- Figür kayayı yokuş yukarı yavaşça iter: gövde öne eğik, kollar kayada, bacaklar adım adım ilerler. AYAKLAR ZEMİNDE KAYMAMALI: basan ayak yere sabit kalır, yalnız havadaki ayak ilerler (yürüme döngüsü). Kaya ilerledikçe kendi ekseninde dönmeli (yuvarlanma: dönüş açısı = ilerleme / yarıçap).
+- Saniye 6 civarında küçük bir zorlanma anı: kaya bir an durur, figürün gövdesi titrer, sonra yeniden ilerler.
+
+Teknik sözleşme (zorunlu):
+- Tek dosya: sahne.html. Dış kütüphane, dış dosya, font, görsel YOK.
+- <canvas id="c" width="1920" height="1080">.
+- window.renderFrame(t) global fonksiyonu: t saniye (0..9), o anın karesini SIFIRDAN çizer. Aynı t her zaman aynı pikselleri vermeli.
+- Math.random YASAK. Tohumlu gürültü/hash kullan (ör. mulberry32 ya da sin-hash). Dokular gerekiyorsa açılışta tohumlu üretilip önbelleğe alınabilir.
+- Sayfa ?render=1 ile açılırsa kendi animasyon döngüsünü başlatmasın; parametresiz açılırsa requestAnimationFrame ile oynatsın.
+- Bir kare 1920x1080'de 200 ms'den kısa sürede çizilsin.
+
+Dosyayı bu klasöre sahne.html olarak yaz. Sonra kısa bir açıklama ver: katmanlar, figürü nasıl kurdun (iskelet/kinematik), ayak kaymasını nasıl önledin, neyi bilerek basitleştirdin. Komut çalıştırman gerekmiyor; tarayıcıda ben çalıştıracağım.

@@ -1,0 +1,20 @@
+Türkçe yanıtla. Bu klasörde:
+- sahne.html: senin önceki sürümün.
+- yanyana_v3.mp4: solda bizim filmimizin aynı planı (6.6 sn, sonra son kare durur), sağda senin sahnen (9 sn). read_file ile görüntü olarak aç ve izle.
+- yakin_v3.jpg: senin figürünün altı yakın kırpımı (farklı anlar).
+- bizim_yakin.png: bizim figürün yakın kırpımı.
+- referans_yakin.jpg: bizim filmden yakın plan itiş karesi.
+
+ADIM A: Kendi sahneni bizimkiyle karşılaştırarak eleştir (kısa madde listesi): figür, siluet okunurluğu, poz, hareket, kaya, kamera, doku. Hangisinin neyi daha iyi yaptığını açıkça söyle; bizimkinin de zayıf yanını yaz.
+
+ADIM B: Benim eleştirim (ölçüm ve kareye bakarak):
+Ölçüm: belirlenimci, hata yok, ayak kayması 0.0 px. v2'ye göre yine ilerleme: turuncu kontur gitti, arka bacak itiş bacağı oldu, tunik pilili, kaya oranı doğru. Bu tur küçük ama görünür sorunlar (yakin_v3.jpg, bizim_yakin.png ve referans_yakin.jpg'ye bak):
+1. KOLLAR DÜZ ÇUBUK: ön kol omuzdan kayaya neredeyse yatay, dirsek kilitli bir çizgi; "itme" değil "dayanma" okunuyor. Referansta omuz ve baş kayaya yaslanmış, dirsekler bükük, eller baş hizasında kayaya bastırıyor (kuvvet omuzdan gelir). Omzu kayaya daha yakın al, dirsekleri büküp elleri yüz/baş yanında kayaya koy.
+2. KAYA YUMURTA GİBİ PÜRÜZSÜZ: siluet fazla yuvarlak ve düzgün; taş değil yumurta ya da ekmek somunu okunabiliyor. Konturda birkaç düz yüz ve köşe (8–12 köşeli düzensiz çokgenin yumuşatılmışı) olsun; gölge taraması yine düz paralel kalsın.
+3. KAMERA HAREKETİ ZAYIF: 9 saniyede kadraj çok az değişiyor; son karede figür hâlâ ekran yüksekliğinin ~%12'si. Yaklaşmayı son 3 saniyede biraz daha belirgin yap (figür sonunda ekranın ~%20–25'i), ama ilk kare aynı kalsın.
+4. Gerisi kalsın.
+
+
+ADIM C: sahne.html'i düzelt ve AYNI DOSYAYA yaz (tam dosya). Teknik sözleşme aynen geçerli: tek dosya, canvas#c 1920x1080, window.renderFrame(t) t=0..9, Math.random yok, ?render=1 ile döngü yok, kare < 200 ms. Ayak kaymasının sıfır kalmasını bozma (basış fazında bilek dünya konumu sabit, IK hedefe ulaşıyor: ölçtük, sıfır). Komut çalıştırman gerekmiyor.
+
+Son olarak ne değiştirdiğini 5–8 maddede yaz.

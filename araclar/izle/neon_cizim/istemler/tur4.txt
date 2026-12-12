@@ -1,0 +1,20 @@
+Türkçe yanıtla. Bu klasörde:
+- sahne.html: senin önceki sürümün.
+- yanyana_v4.mp4: solda bizim filmimizin aynı planı (6.6 sn, sonra son kare durur), sağda senin sahnen (9 sn). read_file ile görüntü olarak aç ve izle.
+- yakin_v4.jpg: senin figürünün altı yakın kırpımı (farklı anlar).
+- bas_v4.png: senin figürünün başı ve kaya teması, büyütülmüş (son kare).
+- bizim_yakin.png: bizim figürün yakın kırpımı.
+- referans_yakin.jpg: bizim filmden yakın plan itiş karesi.
+
+ADIM A: Kendi sahneni bizimkiyle karşılaştırarak eleştir (kısa madde listesi): figür, siluet okunurluğu, poz, hareket, kaya, kamera, doku. Hangisinin neyi daha iyi yaptığını açıkça söyle; bizimkinin de zayıf yanını yaz.
+
+ADIM B: Benim eleştirim (ölçüm ve kareye bakarak):
+Ölçüm: belirlenimci, hata yok, ayak kayması 0.0 px. v3'e göre ilerleme: dirsekler bükük, omuz ve baş kayaya yaslı, kaya köşeli taş, son 3 sn'de kamera yaklaşması güçlü. Son tur; yalnız şunlar (bas_v4.png ve yakin_v4.jpg):
+1. BAŞ OKUNMUYOR: başın her yeri turuncu kazıma şeritleriyle dolu; eller yüzün önünde. Küçük boyda kaplan desenli kask ya da maske gibi okunuyor; profil (alın-burun-sakal çizgisi) görünmüyor. Bizim figürde (bizim_yakin.png) baş koyu siluettir; profil çizgisi kayanın açık zemini önünde net okunur; saç birkaç uzun kazıma çizgisi, sakal sivri. Öneri: yüz profilini kayadan küçük bir açıklıkla ayır (alın-burun-sakal siluet olarak kayanın kreminin önünde dursun), elleri çenenin altına/omuz hizasına indir, baştaki kazıma çizgilerini 3–5 uzun saç çizgisine indir, göz küçük ve sıcak tonlu kalsın.
+2. KALÇA ARKASI ŞİŞ: son saniyelerde (yakın planda) kalçanın arkasında büyük yuvarlak siyah bir kütle var; kambur ya da şişkin kalça gibi okunuyor. Kalça hacmini küçült; tunik kalçanın üstünde kısa ve hafif pilili kalsın.
+3. Gerisi kalsın (ayak kilidi, kaya, kamera, zorlanma, doku, kenar ışığı).
+
+
+ADIM C: sahne.html'i düzelt ve AYNI DOSYAYA yaz (tam dosya). Teknik sözleşme aynen geçerli: tek dosya, canvas#c 1920x1080, window.renderFrame(t) t=0..9, Math.random yok, ?render=1 ile döngü yok, kare < 200 ms. Ayak kaymasının sıfır kalmasını bozma (basış fazında bilek dünya konumu sabit, IK hedefe ulaşıyor: ölçtük, sıfır). Komut çalıştırman gerekmiyor.
+
+Son olarak ne değiştirdiğini 5–8 maddede yaz.
