@@ -1,0 +1,863 @@
+{
+  "voice": "Emrullah (ElevenLabs; voice_id creative_list_voices ile bulunur)",
+  "revizyon": "tur5-SON",
+  "segments": [
+    {
+      "id": "A01",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Şehir beş gündür yanıyor.",
+      "alt": "Şehir beş gündür yanıyor.",
+      "kaynak": "K04, K06"
+    },
+    {
+      "id": "A02",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "İmparatorun gemileri hazır.",
+      "alt": "İmparatorun gemileri hazır.",
+      "kaynak": "K12"
+    },
+    {
+      "id": "A03",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Sarayda kaçış konuşuluyor.",
+      "alt": "Sarayda kaçış konuşuluyor.",
+      "kaynak": "K08"
+    },
+    {
+      "id": "A04",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Bir kadın söz alıyor.",
+      "alt": "Bir kadın söz alıyor.",
+      "kaynak": "K08"
+    },
+    {
+      "id": "A05",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "İmparatorun karısı. Eskiden sahne oyuncusuydu.",
+      "alt": "İmparatorun karısı. Eskiden sahne oyuncusuydu.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "A06",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Adı Teodora. Yıl beş yüz otuz iki.",
+      "alt": "Adı Theodora. Yıl 532.",
+      "kaynak": "K01"
+    },
+    {
+      "id": "A07",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Gün bitmeden Hipodrom'da on binlerce kişi ölecek.",
+      "alt": "Gün bitmeden Hipodrom'da on binlerce kişi ölecek.",
+      "kaynak": "K10, K11"
+    },
+    {
+      "id": "A08",
+      "bolum": "Gemiler",
+      "soru": null,
+      "tts": "Ben o gün ölenlere bakıyorum.",
+      "alt": "Ben o gün ölenlere bakıyorum.",
+      "kaynak": ""
+    },
+    {
+      "id": "A09",
+      "bolum": "Gemiler",
+      "soru": "Sen olsan gemiye biner miydin?",
+      "tts": "[curious] Sen olsan gemiye biner miydin?",
+      "alt": "Sen olsan gemiye biner miydin?",
+      "kaynak": ""
+    },
+    {
+      "id": "B01",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Otuz yıl kadar önce. Aynı Hipodrom'un kumunda üç küçük kız oturuyor.",
+      "alt": "Otuz yıl kadar önce. Aynı Hipodrom'un kumunda üç küçük kız oturuyor.",
+      "kaynak": "K16"
+    },
+    {
+      "id": "B02",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Başlarında ve ellerinde çelenkler var. Yalvaranlar gibi yere oturtulmuşlar.",
+      "alt": "Başlarında ve ellerinde çelenkler var. Yalvaranlar gibi yere oturtulmuşlar.",
+      "kaynak": "K57"
+    },
+    {
+      "id": "B03",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Babaları ölmüş. Hipodrom'da ayı bakıcısıydı.",
+      "alt": "Babaları ölmüş. Hipodrom'da ayı bakıcısıydı.",
+      "kaynak": "K16"
+    },
+    {
+      "id": "B04",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Anneleri yeniden evlenip işi kurtarmaya çalışmış. İş rüşvetle başkasına gitmiş.",
+      "alt": "Anneleri yeniden evlenip işi kurtarmaya çalışmış. İş rüşvetle başkasına gitmiş.",
+      "kaynak": "K16"
+    },
+    {
+      "id": "B05",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Bu şehirde herkes bir araba yarışı takımı tutar. Yeşiller ya da Maviler.",
+      "alt": "Bu şehirde herkes bir araba yarışı takımı tutar. Yeşiller ya da Maviler.",
+      "kaynak": ""
+    },
+    {
+      "id": "B06",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Babaları Yeşillerin adamıydı. Yeşiller kızlara bakıp geçiyor.",
+      "alt": "Babaları Yeşillerin adamıydı. Yeşiller kızlara bakıp geçiyor.",
+      "kaynak": ""
+    },
+    {
+      "id": "B07",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Öbür takım, Maviler, aileye iş veriyor. Onların da ayı bakıcısı yeni ölmüş.",
+      "alt": "Öbür takım, Maviler, aileye iş veriyor. Onların da ayı bakıcısı yeni ölmüş.",
+      "kaynak": "K57"
+    },
+    {
+      "id": "B08",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Ortanca kızın adı Teodora.",
+      "alt": "Ortanca kızın adı Theodora.",
+      "kaynak": "K16"
+    },
+    {
+      "id": "B09",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Bu sahneyi tek bir tarihçi yazıyor: Prokopyos. Teodora'nın çağdaşı. Ve ondan nefret ediyor.",
+      "alt": "Bu sahneyi tek bir tarihçi yazıyor: Prokopios. Theodora'nın çağdaşı. Ve ondan nefret ediyor.",
+      "kaynak": "K31, K32"
+    },
+    {
+      "id": "B10",
+      "bolum": "Kumda üç kız",
+      "soru": null,
+      "tts": "Prokopyos bu taraftarlığa \"ruhun hastalığı\" diyor.",
+      "alt": "Prokopios bu taraftarlığa \"ruhun hastalığı\" diyor.",
+      "kaynak": "K55"
+    },
+    {
+      "id": "C01",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "Kızlar büyüyünce Hipodrom'un dünyasında, sahnede çalışmaya başlıyor.",
+      "alt": "Kızlar büyüyünce Hipodrom'un dünyasında, sahnede çalışmaya başlıyor.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "C02",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "Teodora komedyen oluyor. Taklit yapıyor, seyirciyi güldürüyor.",
+      "alt": "Theodora komedyen oluyor. Taklit yapıyor, seyirciyi güldürüyor.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "C03",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "O dönemde sahne kadını demek, kötü şöhret demek.",
+      "alt": "O dönemde sahne kadını demek, kötü şöhret demek.",
+      "kaynak": "K19"
+    },
+    {
+      "id": "C04",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "Prokopyos bu yılları bir kitapta anlatıyor. O kitabı hiç yayımlamayacak.",
+      "alt": "Prokopios bu yılları bir kitapta anlatıyor. O kitabı hiç yayımlamayacak.",
+      "kaynak": "K32"
+    },
+    {
+      "id": "C05",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "Prokopyos'a göre genç Teodora bir valinin peşinden Libya'ya gidiyor. Kavga ediyorlar. Teodora yolda kalıyor.",
+      "alt": "Prokopios'a göre genç Theodora bir valinin peşinden Libya'ya gidiyor. Kavga ediyorlar. Theodora yolda kalıyor.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "C06",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "İskenderiye üzerinden, parasız, başkente geri dönüyor.",
+      "alt": "İskenderiye üzerinden, parasız, başkente geri dönüyor.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "C07",
+      "bolum": "Sahne",
+      "soru": null,
+      "tts": "Ve orada Jüstinyen'le tanışıyor. Henüz imparator değil. İmparatorun yeğeni.",
+      "alt": "Ve orada Jüstinyen'le tanışıyor. Henüz imparator değil. İmparatorun yeğeni.",
+      "kaynak": "K21"
+    },
+    {
+      "id": "D01",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "İmparator olan amcası da bir zamanlar yoksul bir köylüydü. Prokopyos'a göre köyünden bir torba ekmekle çıkmış.",
+      "alt": "İmparator olan amcası da bir zamanlar yoksul bir köylüydü. Prokopios'a göre köyünden bir torba ekmekle çıkmış.",
+      "kaynak": "K54"
+    },
+    {
+      "id": "D02",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Başkente gelmiş, orduya girmiş, saray muhafızlarının komutanı olmuş. Günün birinde Hipodrom'da imparator ilan edilmiş.",
+      "alt": "Başkente gelmiş, orduya girmiş, saray muhafızlarının komutanı olmuş. Günün birinde Hipodrom'da imparator ilan edilmiş.",
+      "kaynak": "K54"
+    },
+    {
+      "id": "D03",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Çocuğu olmayan amca, yeğenini başkente getirtip okutmuş. Tahtın varisi o.",
+      "alt": "Çocuğu olmayan amca, yeğenini başkente getirtip okutmuş. Tahtın varisi o.",
+      "kaynak": "K58"
+    },
+    {
+      "id": "D04",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Yani bu sarayda dipten gelen tek kişi Teodora değil.",
+      "alt": "Yani bu sarayda dipten gelen tek kişi Theodora değil.",
+      "kaynak": ""
+    },
+    {
+      "id": "D05",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Jüstinyen'in Teodora'ya büyük bir tutkusu var, diyor Prokopyos. Ama yasa yolu kapatıyor: senatör rütbesindeki bir adam bir sahne kadınıyla evlenemez.",
+      "alt": "Jüstinyen'in Theodora'ya büyük bir tutkusu var, diyor Prokopios. Ama yasa yolu kapatıyor: senatör rütbesindeki bir adam bir sahne kadınıyla evlenemez.",
+      "kaynak": "K19"
+    },
+    {
+      "id": "D06",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Onun anlattığına göre amcanın karısı, yani imparatoriçe de bu evliliğe karşı.",
+      "alt": "Onun anlattığına göre amcanın karısı, yani imparatoriçe de bu evliliğe karşı.",
+      "kaynak": "K20"
+    },
+    {
+      "id": "D07",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Sonra iki engel de kalkıyor. İmparatoriçe ölüyor ve yasa değişiyor: sahneyi bırakan bir kadın artık bir senatörle evlenebilir.",
+      "alt": "Sonra iki engel de kalkıyor. İmparatoriçe ölüyor ve yasa değişiyor: sahneyi bırakan bir kadın artık bir senatörle evlenebilir.",
+      "kaynak": "K19, K20"
+    },
+    {
+      "id": "D08",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Prokopyos'a göre yasa Jüstinyen'in isteğiyle çıktı.",
+      "alt": "Prokopios'a göre yasa Jüstinyen'in isteğiyle çıktı.",
+      "kaynak": "K19"
+    },
+    {
+      "id": "D09",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Yaklaşık beş yüz yirmi beşte evleniyorlar. Bir Nisan beş yüz yirmi yedide ikisi birlikte taç giyiyor.",
+      "alt": "Yaklaşık 525'te evleniyorlar. 1 Nisan 527'de ikisi birlikte taç giyiyor.",
+      "kaynak": "K21, K22"
+    },
+    {
+      "id": "D10",
+      "bolum": "Jüstinyen",
+      "soru": null,
+      "tts": "Kumda oturan kız artık imparatoriçe. Hipodrom'daki imparator locası kocasının.",
+      "alt": "Kumda oturan kız artık imparatoriçe. Hipodrom'daki imparator locası kocasının.",
+      "kaynak": "K35"
+    },
+    {
+      "id": "E01",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Ocak beş yüz otuz iki. Bir idam.",
+      "alt": "Ocak 532. Bir idam.",
+      "kaynak": "K02"
+    },
+    {
+      "id": "E02",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Yedi suçlu mahkûm edilmiş. Dördünün başı kesiliyor, üçü asılıyor.",
+      "alt": "Yedi suçlu mahkûm edilmiş. Dördünün başı kesiliyor, üçü asılıyor.",
+      "kaynak": "K02"
+    },
+    {
+      "id": "E03",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Darağacı çöküyor. İki adam yere düşüyor ve yaşıyor.",
+      "alt": "Darağacı çöküyor. İki adam yere düşüyor ve yaşıyor.",
+      "kaynak": "K02"
+    },
+    {
+      "id": "E04",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Biri Mavi, biri Yeşil.",
+      "alt": "Biri Mavi, biri Yeşil.",
+      "kaynak": "K02"
+    },
+    {
+      "id": "E05",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Keşişler ikisini kayıkla Haliç'in karşı kıyısına geçiriyor, bir kilisede saklıyor. Askerler kiliseyi kuşatıyor.",
+      "alt": "Keşişler ikisini kayıkla Haliç'in karşı kıyısına geçiriyor, bir kilisede saklıyor. Askerler kiliseyi kuşatıyor.",
+      "kaynak": "K02"
+    },
+    {
+      "id": "E06",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "On üç Ocak, salı. Yarış günü. Hipodrom yüz bin kişi alıyor.",
+      "alt": "13 Ocak, salı. Yarış günü. Hipodrom yüz bin kişi alıyor.",
+      "kaynak": "K01, K03, K34"
+    },
+    {
+      "id": "E07",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "İki tribün de imparatora aynı şeyi bağırıyor: affet.",
+      "alt": "İki tribün de imparatora aynı şeyi bağırıyor: affet.",
+      "kaynak": "K03"
+    },
+    {
+      "id": "E08",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Yarışlar birbiri ardına geçiyor. İmparator cevap vermiyor.",
+      "alt": "Yarışlar birbiri ardına geçiyor. İmparator cevap vermiyor.",
+      "kaynak": "K03"
+    },
+    {
+      "id": "E09",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Yirmi ikinci yarışta, birbirinden nefret eden iki tribün tek bir kelime bağırıyor: \"Nika!\" Yani: yen!",
+      "alt": "Yirmi ikinci yarışta, birbirinden nefret eden iki tribün tek bir kelime bağırıyor: \"Nika!\" Yani: yen!",
+      "kaynak": "K03"
+    },
+    {
+      "id": "E10",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "O gece kalabalık sarayın tunç kapısını, senato binasını ve eski Ayasofya'yı ateşe veriyor.",
+      "alt": "O gece kalabalık sarayın tunç kapısını, senato binasını ve eski Ayasofya'yı ateşe veriyor.",
+      "kaynak": "K04"
+    },
+    {
+      "id": "E11",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Kiliseden geriye kömürleşmiş bir yıkıntı kalıyor.",
+      "alt": "Kiliseden geriye kömürleşmiş bir yıkıntı kalıyor.",
+      "kaynak": "K04"
+    },
+    {
+      "id": "E12",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Kalabalık üç adamın gitmesini istiyor. Biri o idamı emreden şehir valisi. Jüstinyen üçünü de görevden alıyor. Yetmiyor.",
+      "alt": "Kalabalık üç adamın gitmesini istiyor. Biri o idamı emreden şehir valisi. Jüstinyen üçünü de görevden alıyor. Yetmiyor.",
+      "kaynak": "K05"
+    },
+    {
+      "id": "E13",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Doğu cephesinden yeni dönmüş genç bir general, Belizaryus, adamlarıyla kalabalığa saldırıyor. Öfke büyüyor.",
+      "alt": "Doğu cephesinden yeni dönmüş genç bir general, Belisarius, adamlarıyla kalabalığa saldırıyor. Öfke büyüyor.",
+      "kaynak": "K06"
+    },
+    {
+      "id": "E14",
+      "bolum": "İsyan",
+      "soru": null,
+      "tts": "Sonraki günlerde kalabalık kendine bir imparator arıyor. Bulamadığı adamın evini yakıyor.",
+      "alt": "Sonraki günlerde kalabalık kendine bir imparator arıyor. Bulamadığı adamın evini yakıyor.",
+      "kaynak": "K06"
+    },
+    {
+      "id": "F01",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "On sekiz Ocak, pazar sabahı.",
+      "alt": "18 Ocak, pazar sabahı.",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F02",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Jüstinyen Hipodrom'daki locasına çıkıyor. Elinde İncil.",
+      "alt": "Jüstinyen Hipodrom'daki locasına çıkıyor. Elinde İncil.",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F03",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Kalabalığa yemin ediyor: kimseyi cezalandırmayacak, herkes affedilecek.",
+      "alt": "Kalabalığa yemin ediyor: kimseyi cezalandırmayacak, herkes affedilecek.",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F04",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Kalabalık ona başka bir adla cevap veriyor: \"Hipatyos!\"",
+      "alt": "Kalabalık ona başka bir adla cevap veriyor: \"Hypatios!\"",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F05",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Hipatyos eski bir imparatorun yeğeni. Bir gece önce Jüstinyen onu saraydan göndermişti.",
+      "alt": "Hypatios eski bir imparatorun yeğeni. Bir gece önce Jüstinyen onu saraydan göndermişti.",
+      "kaynak": "K06"
+    },
+    {
+      "id": "F06",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Kalabalık onu evinden alıyor. Prokopyos'a göre karısı ona sarılıyor, bırakmamaya çalışıyor.",
+      "alt": "Kalabalık onu evinden alıyor. Prokopios'a göre karısı ona sarılıyor, bırakmamaya çalışıyor.",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F07",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Taç yok. Başına altın bir gerdanlık geçiriyorlar.",
+      "alt": "Taç yok. Başına altın bir gerdanlık geçiriyorlar.",
+      "kaynak": "K07"
+    },
+    {
+      "id": "F08",
+      "bolum": "İncil ve gerdanlık",
+      "soru": null,
+      "tts": "Ve onu Hipodrom'daki imparator locasına oturtuyorlar. Az önce Jüstinyen'in yemin ettiği yere.",
+      "alt": "Ve onu Hipodrom'daki imparator locasına oturtuyorlar. Az önce Jüstinyen'in yemin ettiği yere.",
+      "kaynak": "K07, K35"
+    },
+    {
+      "id": "G01",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Sarayda imparator ve yakınları toplanıyor. Locayla aralarında yalnızca bir geçit var.",
+      "alt": "Sarayda imparator ve yakınları toplanıyor. Locayla aralarında yalnızca bir geçit var.",
+      "kaynak": "K08, K35"
+    },
+    {
+      "id": "G02",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Limanda gemiler bekliyor. Kimi kalalım diyor, kimi gidelim.",
+      "alt": "Limanda gemiler bekliyor. Kimi kalalım diyor, kimi gidelim.",
+      "kaynak": "K08"
+    },
+    {
+      "id": "G03",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Ve bir kadın söz alıyor.",
+      "alt": "Ve bir kadın söz alıyor.",
+      "kaynak": "K12"
+    },
+    {
+      "id": "G04",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Sözlerini bize Prokopyos aktarıyor. Büyük ihtimalle o odada değildi.",
+      "alt": "Sözlerini bize Prokopios aktarıyor. Büyük ihtimalle o odada değildi.",
+      "kaynak": "K14, K15"
+    },
+    {
+      "id": "G05",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "[firmly] \"Şu an, kurtuluş getirse bile, kaçmanın zamanı değil.\"",
+      "alt": "\"Şu an, kurtuluş getirse bile, kaçmanın zamanı değil.\"",
+      "kaynak": ""
+    },
+    {
+      "id": "G06",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "\"Doğan her insan bir gün ölür. Ama hükümdar olmuş biri için kaçak olmak dayanılmazdır.\"",
+      "alt": "\"Doğan her insan bir gün ölür. Ama hükümdar olmuş biri için kaçak olmak dayanılmazdır.\"",
+      "kaynak": ""
+    },
+    {
+      "id": "G07",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "\"Bu mordan hiç ayrılmayayım. Bana imparatoriçe demeyecekleri günü görmeyeyim.\"",
+      "alt": "\"Bu mordan hiç ayrılmayayım. Bana imparatoriçe demeyecekleri günü görmeyeyim.\"",
+      "kaynak": "K12"
+    },
+    {
+      "id": "G08",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "\"Kurtulmak istiyorsan, imparator, bu zor değil. Paramız çok. İşte deniz, işte gemiler.\"",
+      "alt": "\"Kurtulmak istiyorsan, imparator, bu zor değil. Paramız çok. İşte deniz, işte gemiler.\"",
+      "kaynak": "K12"
+    },
+    {
+      "id": "G09",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "\"Ama bir düşün: kurtulduktan sonra, o kurtuluşu seve seve ölüme değişmek istemeyecek misin?\"",
+      "alt": "\"Ama bir düşün: kurtulduktan sonra, o kurtuluşu seve seve ölüme değişmek istemeyecek misin?\"",
+      "kaynak": ""
+    },
+    {
+      "id": "G10",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "[thoughtful] \"Bana gelince, eski bir söze katılıyorum: hükümdarlık güzel bir kefendir.\"",
+      "alt": "\"Bana gelince, eski bir söze katılıyorum: hükümdarlık güzel bir kefendir.\"",
+      "kaynak": "K12, K44"
+    },
+    {
+      "id": "G11",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Prokopyos'a göre bu sözlerden sonra odadakiler cesaret buluyor. Artık kaçışı değil, saldırıyı konuşuyorlar.",
+      "alt": "Prokopios'a göre bu sözlerden sonra odadakiler cesaret buluyor. Artık kaçışı değil, saldırıyı konuşuyorlar.",
+      "kaynak": ""
+    },
+    {
+      "id": "G12",
+      "bolum": "Konsey",
+      "soru": null,
+      "tts": "Bir kronikçiye göre o sırada saraydan bir hadım Mavilerin önde gelenlerine altın dağıtıyor. Beş günlük ittifak çatlıyor.",
+      "alt": "Bir kronikçiye göre o sırada saraydan bir hadım Mavilerin önde gelenlerine altın dağıtıyor. Beş günlük ittifak çatlıyor.",
+      "kaynak": "K09"
+    },
+    {
+      "id": "H01",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Sarayın muhafızları kimin kazanacağını bekliyor. Kimseye katılmıyorlar.",
+      "alt": "Sarayın muhafızları kimin kazanacağını bekliyor. Kimseye katılmıyorlar.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H02",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "İmparatorun elinde iki komutan ve onların adamları var. Biri Belizaryus.",
+      "alt": "İmparatorun elinde iki komutan ve onların adamları var. Biri Belisarius.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H03",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Belizaryus locaya, Hipatyos'a gitmek istiyor. Yolda bir kapı.",
+      "alt": "Belisarius locaya, Hypatios'a gitmek istiyor. Yolda bir kapı.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H04",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Kapıdaki askerlere açın diyor. Askerler duymazdan geliyor.",
+      "alt": "Kapıdaki askerlere açın diyor. Askerler duymazdan geliyor.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H05",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Belizaryus geri dönüyor ve imparatora söylüyor: gün kaybedildi.",
+      "alt": "Belisarius geri dönüyor ve imparatora söylüyor: gün kaybedildi.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H06",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Jüstinyen onu başka yoldan gönderiyor. Belizaryus günlerdir yanan binaların yıkıntıları arasından, kül ve molozun üstünden geçiyor.",
+      "alt": "Jüstinyen onu başka yoldan gönderiyor. Belisarius günlerdir yanan binaların yıkıntıları arasından, kül ve molozun üstünden geçiyor.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H07",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Hipodrom'a ulaşıyor. Locaya giden küçük kapı kapalı. Kılıcını çekiyor ve kalabalığın üstüne yürüyor.",
+      "alt": "Hipodrom'a ulaşıyor. Locaya giden küçük kapı kapalı. Kılıcını çekiyor ve kalabalığın üstüne yürüyor.",
+      "kaynak": "K51"
+    },
+    {
+      "id": "H08",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Bunu gören ikinci komutan başka bir kapıdan giriyor. Kapının adı \"Ölüm Kapısı\".",
+      "alt": "Bunu gören ikinci komutan başka bir kapıdan giriyor. Kapının adı \"Ölüm Kapısı\".",
+      "kaynak": "K10, K51"
+    },
+    {
+      "id": "H09",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Aynı anda Jüstinyen'in iki kuzeni Hipatyos'u tahttan çekip indiriyor.",
+      "alt": "Aynı anda Jüstinyen'in iki kuzeni Hypatios'u tahttan çekip indiriyor.",
+      "kaynak": "K51, K58"
+    },
+    {
+      "id": "H10",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Kalabalık iki birliğin arasında sıkışıyor. Prokopyos'a göre o gün otuz binden fazla kişi ölüyor. Başka kaynaklar daha fazlasını yazar; hiçbiri sayım değil.",
+      "alt": "Kalabalık iki birliğin arasında sıkışıyor. Prokopios'a göre o gün otuz binden fazla kişi ölüyor. Başka kaynaklar daha fazlasını yazar; hiçbiri sayım değil.",
+      "kaynak": "K10, K11"
+    },
+    {
+      "id": "H11",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "[softly] Ben o odadaki cesarete değil, bu sayıya bakıyorum. Şehrin belki onda biri.",
+      "alt": "Ben o odadaki cesarete değil, bu sayıya bakıyorum. Şehrin belki onda biri.",
+      "kaynak": "K11"
+    },
+    {
+      "id": "H12",
+      "bolum": "Hipodrom",
+      "soru": null,
+      "tts": "Ertesi gün Hipatyos ve kardeşi öldürülüyor, cesetleri denize atılıyor.",
+      "alt": "Ertesi gün Hypatios ve kardeşi öldürülüyor, cesetleri denize atılıyor.",
+      "kaynak": "K11"
+    },
+    {
+      "id": "I01",
+      "bolum": "Otuz beş gün sonra",
+      "soru": null,
+      "tts": "İsyandan otuz beş gün sonra, Jüstinyen yanan kilisenin yerinde yeni bir inşaat başlatıyor. Beş yıl on ay sürüyor.",
+      "alt": "İsyandan otuz beş gün sonra, Jüstinyen yanan kilisenin yerinde yeni bir inşaat başlatıyor. Beş yıl on ay sürüyor.",
+      "kaynak": "K23"
+    },
+    {
+      "id": "I02",
+      "bolum": "Otuz beş gün sonra",
+      "soru": null,
+      "tts": "Yirmi yedi Aralık beş yüz otuz yedide açılan bu bina, bugün İstanbul'da gördüğün Ayasofya.",
+      "alt": "27 Aralık 537'de açılan bu bina, bugün İstanbul'da gördüğün Ayasofya.",
+      "kaynak": "K23"
+    },
+    {
+      "id": "I03",
+      "bolum": "Otuz beş gün sonra",
+      "soru": null,
+      "tts": "Açılış günü içeride duranların bir kısmı, büyük ihtimalle, altı yıl kadar önce Hipodrom'da birini kaybetmişti.",
+      "alt": "Açılış günü içeride duranların bir kısmı, büyük ihtimalle, altı yıl kadar önce Hipodrom'da birini kaybetmişti.",
+      "kaynak": "K11, K23"
+    },
+    {
+      "id": "J01",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Teodora on altı yıl daha yaşıyor. İsyandan üç yıl sonra memurlar göreve başlarken iki kişiye sadakat yemini ediyor: \"Efendilerimiz Jüstinyen ve karısı Teodora.\"",
+      "alt": "Theodora on altı yıl daha yaşıyor. İsyandan üç yıl sonra memurlar göreve başlarken iki kişiye sadakat yemini ediyor: \"Efendilerimiz Jüstinyen ve karısı Theodora.\"",
+      "kaynak": "K28, K56"
+    },
+    {
+      "id": "J02",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Prokopyos üç kitap yazıyor. İkisi herkes için: savaşların tarihi ve imparatorun yaptırdığı binalar. İkisinde de Teodora övülüyor.",
+      "alt": "Prokopios üç kitap yazıyor. İkisi herkes için: savaşların tarihi ve imparatorun yaptırdığı binalar. İkisinde de Theodora övülüyor.",
+      "kaynak": "K31, K25"
+    },
+    {
+      "id": "J03",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Üçüncüsünü yayımlamıyor. Kumdaki üç kızı bize anlatan da o kitap.",
+      "alt": "Üçüncüsünü yayımlamıyor. Kumdaki üç kızı bize anlatan da o kitap.",
+      "kaynak": "K32"
+    },
+    {
+      "id": "J04",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "O kitapta şunu yazıyor: ona ve çevresindeki birçok kişiye göre bu ikisi insan değil, gerçek birer iblisti.",
+      "alt": "O kitapta şunu yazıyor: ona ve çevresindeki birçok kişiye göre bu ikisi insan değil, gerçek birer iblisti.",
+      "kaynak": "K52"
+    },
+    {
+      "id": "J05",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Bir tanıktan duyduğunu anlatıyor: gece geç saatte imparator tahtından kalkıp dolaşırken başı bir anda kaybolmuş. Sonra yerine gelmiş.",
+      "alt": "Bir tanıktan duyduğunu anlatıyor: gece geç saatte imparator tahtından kalkıp dolaşırken başı bir anda kaybolmuş. Sonra yerine gelmiş.",
+      "kaynak": "K53"
+    },
+    {
+      "id": "J06",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Bunu kendisinin görmediğini de yazıyor.",
+      "alt": "Bunu kendisinin görmediğini de yazıyor.",
+      "kaynak": "K53"
+    },
+    {
+      "id": "J07",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Sahne yılları için yazdıkları cinsel suçlamalarla dolu. Birçok tarihçi bunları abartılı bir taşlama sayıyor.",
+      "alt": "Sahne yılları için yazdıkları cinsel suçlamalarla dolu. Birçok tarihçi bunları abartılı bir taşlama sayıyor.",
+      "kaynak": "K17"
+    },
+    {
+      "id": "J08",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Aynı adam aynı olayı iki kez anlatıyor. Teodora Boğaz'ın Asya kıyısındaki bir sarayı manastıra çevirmiş: fuhuştan çıkarılan kadınlar için.",
+      "alt": "Aynı adam aynı olayı iki kez anlatıyor. Theodora Boğaz'ın Asya kıyısındaki bir sarayı manastıra çevirmiş: fuhuştan çıkarılan kadınlar için.",
+      "kaynak": "K25"
+    },
+    {
+      "id": "J09",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Binalar kitabında bu bir kurtuluş. Gizli kitapta beş yüzden fazla kadın oraya zorla kapatılmış, bazıları geceleyin yüksekten atlamış.",
+      "alt": "Binalar kitabında bu bir kurtuluş. Gizli kitapta beş yüzden fazla kadın oraya zorla kapatılmış, bazıları geceleyin yüksekten atlamış.",
+      "kaynak": "K25"
+    },
+    {
+      "id": "J10",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Gizli kitap bin yıldan uzun süre yalnız el yazması olarak kalıyor. İlk baskı bin altı yüz yirmi üçte.",
+      "alt": "Gizli kitap bin yıldan uzun süre yalnız el yazması olarak kalıyor. İlk baskı 1623'te.",
+      "kaynak": "K32"
+    },
+    {
+      "id": "J11",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "O günden beri Teodora'yı en çok iki portreden tanıyoruz: kahraman ve iblis. İkisini de aynı adam çizdi.",
+      "alt": "O günden beri Theodora'yı en çok iki portreden tanıyoruz: kahraman ve iblis. İkisini de aynı adam çizdi.",
+      "kaynak": "K31"
+    },
+    {
+      "id": "J12",
+      "bolum": "Gizli kitap",
+      "soru": null,
+      "tts": "Bugün bildiğimiz yüzü bile bir mozaik. Ravenna'da, hiç gitmediği bir şehirde. Başında taç, sırtında mor.",
+      "alt": "Bugün bildiğimiz yüzü bile bir mozaik. Ravenna'da, hiç gitmediği bir şehirde. Başında taç, sırtında mor.",
+      "kaynak": "K29"
+    },
+    {
+      "id": "K01",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "O meşhur cümle de belki onun değil.",
+      "alt": "O meşhur cümle de belki onun değil.",
+      "kaynak": "K14"
+    },
+    {
+      "id": "K02",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "Teodora'dan dokuz yüz yıl önce, Sicilya'da bir tiran kuşatılmış. O da kaçmayı düşünüyor.",
+      "alt": "Theodora'dan dokuz yüz yıl önce, Sicilya'da bir tiran kuşatılmış. O da kaçmayı düşünüyor.",
+      "kaynak": "K13"
+    },
+    {
+      "id": "K03",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "[thoughtful] Bir dostu ona şunu söylüyor: \"Tiranlık güzel bir kefendir.\"",
+      "alt": "Bir dostu ona şunu söylüyor: \"Tiranlık güzel bir kefendir.\"",
+      "kaynak": "K13"
+    },
+    {
+      "id": "K04",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "Prokopyos'un yazdığı sözde tek kelime farklı: tiranlık yerine hükümdarlık.",
+      "alt": "Prokopios'un yazdığı sözde tek kelime farklı: tiranlık yerine hükümdarlık.",
+      "kaynak": "K14"
+    },
+    {
+      "id": "K05",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "Sözün aslını bilen bir okur, Teodora'yı kuşatılmış bir tiranla yan yana görebilir. Bazı tarihçiler bunu övgü değil, ince bir iğne sayıyor.",
+      "alt": "Sözün aslını bilen bir okur, Theodora'yı kuşatılmış bir tiranla yan yana görebilir. Bazı tarihçiler bunu övgü değil, ince bir iğne sayıyor.",
+      "kaynak": "K14"
+    },
+    {
+      "id": "K06",
+      "bolum": "Kefen",
+      "soru": null,
+      "tts": "Kendi yazdığı tek bir satır elimizde yok.",
+      "alt": "Kendi yazdığı tek bir satır elimizde yok.",
+      "kaynak": ""
+    },
+    {
+      "id": "L01",
+      "bolum": "Kapanış",
+      "soru": null,
+      "tts": "Bildiğimiz şu: imparatorun gemileri limanda kaldı.",
+      "alt": "Bildiğimiz şu: imparatorun gemileri limanda kaldı.",
+      "kaynak": "K08"
+    },
+    {
+      "id": "L02",
+      "bolum": "Kapanış",
+      "soru": null,
+      "tts": "Kumda oturan kız kaldı. O gün ölenler de aynı kumdaydı.",
+      "alt": "Kumda oturan kız kaldı. O gün ölenler de aynı kumdaydı.",
+      "kaynak": "K16, K10, K11"
+    },
+    {
+      "id": "L03",
+      "bolum": "Kapanış",
+      "soru": null,
+      "tts": "O kum bugün Sultanahmet Meydanı'nın iki metre altında.",
+      "alt": "O kum bugün Sultanahmet Meydanı'nın iki metre altında.",
+      "kaynak": "K34"
+    },
+    {
+      "id": "L04",
+      "bolum": "Kapanış",
+      "soru": "Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?",
+      "tts": "[softly] Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?",
+      "alt": "Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?",
+      "kaynak": ""
+    }
+  ],
+  "not": "Kaynak kimlikleri (K01-K58) theodora/kaynak.md'de, çekim listesi theodora/cekim.md'de."
+}
