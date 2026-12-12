@@ -218,7 +218,8 @@
   KAYIT(KS(4), 'P04', 'yakın', "İkinci imza çizilir; 1914, ABD'DE BİR DERGİ", (ctx, st) => {
     const t = st.t, u = st.p, t19 = W('S05', '1914'), tA = W('S05', 'amerikan');
     // Neon turu 2: güneş ekranın üstünden yarım kesiliyordu → kamera aşağı (güneş üst kenarın dışında kalır; yazı ve 1914 altyazının üstünde)
-    baseT(ctx); camAt(ctx, 540, lerp(1215, 1245, E.sine(u)), lerp(1.32, 1.27, E.sine(u)));
+    // Neon, tur 5: kamera inerken panonun alt çerçevesi plan sonunda altyazıya (y 1282) yükseliyordu ('ÇIKTI.') → dikeyde sabit, hareket yakınlaşma ve yana kayma
+    baseT(ctx); camAt(ctx, lerp(532, 548, E.sine(u)), 1215, lerp(1.32, 1.29, E.sine(u)));
     duvar2(ctx, t, { tam: true, soru: 1, cizgi: ramp(t, st.at + .05, st.at + .47, E.out2), yil: ramp(t, t19 - .05, t19 + .35, E.lin), dergi: ramp(t, tA - .3, tA + .4, E.lin) }); // Neon turu 1: dergi yazısı ~1 sn okunuyordu → 'Amerikan'dan önce başlar, 0,7 sn'de biter
   });
 
@@ -362,7 +363,7 @@
   // ── P08 · orta · S09 · iki pano üst üste: 'Para' üstte sikke sayan, 'şöhret'te kamera alttaki panoya iner (boş basamaklara bakan), 'yemek'te ikisi birden: el sürülmemiş tabaklar, 'uyku'da gece koyulaşır, kandil yanar ──
   KAYIT(KS(8), 'P08', 'orta', 'İki pano: sikke sayan ve alkış bekleyen; el sürülmemiş tabaklar', (ctx, st) => {
     const t = st.t, tP = W('S09', 'para'), tS = W('S09', 'şöhret'), tY = W('S09', 'yemek'), tU = W('S09', 'uyku');
-    const d1 = ramp(t, tS - .3, tS + .7, E.io2), d2 = ramp(t, tY - .3, tY + .8, E.io2);
+    const d1 = ramp(t, tS - .2, tS + .4, E.io2) /* Neon, tur 4: 1 sn'lik kayışta 'İÇİN,' pano arası şeritten geçiyordu → 0,6 sn */, d2 = ramp(t, tY - .3, tY + .8, E.io2);
     baseT(ctx); ctx.fillStyle = FR.red; ctx.fillRect(-600, -600, 2300, 3200); MAR.brushRect(ctx, -200, -400, 1480, 2600, FR.red, 31, { dens: .35 });
     const cy = lerp(lerp(520, 1250, d1), 945, d2) /* Carbon, tur 4: altyazı (y 1372) panoların alt çerçeve çizgilerinin içinden geçiyordu ve 1320'de üst panodaki figürün başı kesiliyordu → üst pano 585→520, alt pano 1320→1250: altyazı panonun içinde, çizgiler altında */, z = lerp(1.22, .99, d2) + .03 * ramp(t, tU - .2, st.end, E.sine);
     camAt(ctx, 540 + 8 * Math.sin(t * .4), cy, z);
