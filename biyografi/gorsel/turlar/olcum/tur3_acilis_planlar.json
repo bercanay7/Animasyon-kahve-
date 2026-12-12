@@ -1,0 +1,140 @@
+{
+ "DUR": 15.07,
+ "shots": [
+  {
+   "id": "R1",
+   "at": 0,
+   "end": 1.4,
+   "olcek": "genis",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "damga",
+     "at": "A01@kale",
+     "t": 0.72,
+     "roi": [
+      100,
+      80,
+      760,
+      160
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "alev",
+     "at": "A01@yanıyor",
+     "t": 0.99,
+     "roi": [
+      997,
+      297,
+      430,
+      344
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "at": 1.4,
+   "end": 8.85,
+   "olcek": "orta",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "cik",
+     "at": "A01@çıkıyor",
+     "t": 3.22,
+     "roi": [
+      767,
+      247,
+      405,
+      720
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "kilic",
+     "at": "A01@kılıcı",
+     "t": 3.79,
+     "roi": [
+      596,
+      472,
+      340,
+      294
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "adam",
+     "at": "A01@adamları",
+     "t": 5.4,
+     "roi": [
+      492,
+      364,
+      338,
+      675
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "geri",
+     "at": "A01@kimse",
+     "t": 7.04,
+     "roi": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "sabitKam": false
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "at": 8.85,
+   "end": 15.07,
+   "olcek": "ayrinti",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "yaklas",
+     "at": "A02@kurduğu",
+     "t": 10.18,
+     "roi": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "sabitKam": false
+    },
+    {
+     "ad": "kaldir",
+     "at": "A02@eliyle",
+     "t": 12.68,
+     "roi": [
+      619,
+      281,
+      565,
+      424
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "ver",
+     "at": "A02@oğullarına",
+     "t": 13.06,
+     "roi": [
+      1033,
+      194,
+      692,
+      577
+     ],
+     "sabitKam": true
+    }
+   ]
+  }
+ ]
+}
