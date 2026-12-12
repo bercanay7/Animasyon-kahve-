@@ -161,3 +161,63 @@ const SAYFA = (() => {
   function masa(R, x, y, w, h, v = .2) { R.ton(P.P(q => { q.rect(-1600, -1200, 5200, 3600); q.moveTo(x, y); q.lineTo(x, y + h); q.lineTo(x + w, y + h); q.lineTo(x + w, y); q.closePath(); }), v, 1, { kw: 6 }); }
   return { zemin, kodeksKenar, kalem, satir, masa };
 })();
+
+// ── GEMI: tek direkli, alçak bordalı, EĞİK latin seren (yatay seren yok: direk + yatay seren haç okunur; C6 #23). Yelken serende sarılı. ──
+// o: { s ölçek, f yön (pruva yönü ±1), gevsek 0..1 (sarılı yelkenin bağı çözülür, bez bir kademe sarkar), iskele 0..1 (iskele tahtası iner) , iskeleKalk 0..1 }
+const GEMI = (() => { const P = YOL;
+  function ciz(R, x, y, s, t, o = {}) { const f = o.f ?? 1, X = v => x + v * s / 100 * f, sal = Math.sin(t * 1.1 + x) * 3 * s / 100;
+    const govde = P.sp([[X(-260), y - 40 * s / 100 + sal], [X(-200), y + 26 * s / 100], [X(180), y + 26 * s / 100], [X(300), y - 70 * s / 100 + sal], [X(250), y - 60 * s / 100 + sal], [X(-250), y - 52 * s / 100 + sal]], true, .6);
+    const dx = X(-20), dTop = y - 520 * s / 100, direk = P.poly([[dx - 7 * s / 100, y - 50 * s / 100], [dx + 7 * s / 100, y - 50 * s / 100], [dx + 5 * s / 100, dTop], [dx - 5 * s / 100, dTop]]);
+    // eğik seren: kıçtan (alçak) pruvaya (yüksek); eğim ~32°
+    const s0 = [X(-230), y - 160 * s / 100], s1 = [X(250), y - 560 * s / 100], kal = 9 * s / 100, n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * kal, ny = n[1] / nl * kal;
+    const seren = P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
+    const g = o.gevsek || 0, yel = []; for (let i = 0; i <= 10; i++) { const u = i / 10, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); yel.push([px, py + (14 + 10 * Math.sin(u * 9)) * s / 100]); }
+    for (let i = 10; i >= 0; i--) { const u = i / 10, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); yel.push([px - nx * 0, py + (40 + g * 70 * Math.sin(u * Math.PI) + 8 * Math.sin(u * 7 + t * 2) * g) * s / 100]); }
+    R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
+    R.ton(P.sp(yel, true, .7), o.yelkenV ?? .62, 1, { kw: 3 });
+    for (let k = 1; k < 4; k++) { const u = k / 4; R.cizgi(P.poly([[lerp(s0[0], s1[0], u), lerp(s0[1], s1[1], u) + 12 * s / 100], [lerp(s0[0], s1[0], u), lerp(s0[1], s1[1], u) + (38 + g * 60) * s / 100]], false), 2.4 * s / 100, .3, .8 * (1 - g)); }   // yelken bağları (çözülünce kalkar)
+    // iskele tahtası: pruvanın yanından kıyıya iner (tek kalın tahta; çubuk yok)
+    if (o.iskele != null) { const ix = X(o.iskeleX ?? 120), iy = y - 40 * s / 100, a = lerp(1.15, -.16, o.iskele) + (o.iskeleKalk || 0) * .3, L = (o.iskeleL ?? 320) * s / 100;   // a: yataydan yukarı açı (kalkık → kıyıya inmiş)
+      const ex = ix + Math.cos(a) * L * f, ey = iy - Math.sin(a) * L; R.ton(P.poly([[ix, iy - 8 * s / 100], [ex, ey - 8 * s / 100], [ex, ey + 8 * s / 100], [ix, iy + 8 * s / 100]]), .32, 1, { kw: 3 }); return [ex, ey]; }
+    return null; }
+  return { ciz };
+})();
+// ── ŞEHİR 532, gündüz (P001-P002): düz ve kırma çatılı yapılar; kubbe yok, sütun yok; eski bazilikanın kömürleşmiş, tüten yıkıntısı (alev yok) ──
+// yumuşak yangın (Sabit 2: yuvarlak dilli, sivri uzun dil yok): BIZ.yangin'in dil yüksekliği kısılır, uçlar geniş yuvarlak
+function yanginY(R, x0, x1, y, h, t, tohum = 1, A = 1) { const r = rng(tohum), n = Math.max(3, Math.round((x1 - x0) / 110)), dis = [], ic = [];
+  for (let k = 0; k < n; k++) { const u = (k + .5) / n, cx = x0 + (x1 - x0) * u + (r() - .5) * 30, hh = h * (.45 + .55 * Math.sin(Math.PI * u) * (.6 + r() * .5)) * (1 + .1 * Math.sin(t * (3 + r() * 2) + k * 2.1)), w = (x1 - x0) / n * (.75 + r() * .4), yat = hh * (.12 + .06 * Math.sin(t * 1.5 + k)), sw = Math.sin(t * 2.6 + k) * 8;
+    dis.push(YOL.sp([[cx - w, y + 40], [cx - w * .95, y - hh * .45], [cx - w * .55 + yat * .4 + sw, y - hh * .85], [cx + yat * .7 + sw, y - hh], [cx + w * .55 + yat * .6 + sw, y - hh * .82], [cx + w * .95, y - hh * .4], [cx + w, y + 40]], true, 1.0));
+    if (k % 2 === 0) ic.push(YOL.sp([[cx - w * .5, y + 40], [cx - w * .3, y - hh * .4], [cx + yat * .4 + sw * .6, y - hh * .58], [cx + w * .3, y - hh * .38], [cx + w * .5, y + 40]], true, 1.0)); }
+  const kutu = [x0 - 60, y - h * 1.1, x1 - x0 + 120, h * 1.1 + 40];
+  R.ates({ l: dis }, .45, { kutu, a: A }); R.ates({ l: ic }, .9, { kutu: [kutu[0], y - h * .6, kutu[2], h * .6 + 40], a: A });
+  const rk = rng(tohum + 9); for (let i = 0; i < 14; i++) { const u = ((t * (.3 + rk() * .3) + rk()) % 1), kx = x0 + rk() * (x1 - x0) + u * u * 120, ky = y - h * .6 - u * 300; R.ates(YOL.ell(kx, ky, 3 * (1 - u * .6), 3 * (1 - u * .6)), 1, { a: (1 - u) * A }); } }
+const SEHIR532 = (() => { const P = YOL;
+  // o.cok: ortadaki yapının çatı kirişi içe çöker (0..1); o.zy ufuk; o.sil (siyah kâğıt) ; o.olcek
+  function ciz(R, t, o = {}) { const zy = o.zy ?? 720, r = rng(o.tohum || 21), cok = o.cok || 0, Y = [];
+    // yangın binaların ARKASINDA (alt yüzü binaların arkasında kalır)
+    R.kat(o.katA ?? 1, o.pA ?? .5, 0);
+    for (const [x0, x1, h, tt] of (o.yanginlar || [[-300, 340, 230, 1], [700, 1240, 280, 2], [1460, 2200, 200, 3]])) yanginY(R, x0, x1, zy - 150, h, t, tt);
+    R.kat(o.katB ?? 2, o.pB ?? .65, .6);
+    const kutle = [];
+    // yapılar: [x, w, h, çatı: 'kirma'|'duz', pencere]
+    const Y0 = o.yapilar || [[-260, 380, 230, 'duz'], [150, 300, 170, 'kirma'], [980, 380, 250, 'kirma', 'orta'], [1400, 300, 190, 'duz'], [1720, 420, 220, 'kirma']];
+    for (const [x, w, h, cati, rol] of Y0) { const top = zy - h; let q;
+      if (cati === 'kirma') { const sirt = rol === 'orta' ? lerp(0, 60, cok) : 0; q = P.poly([[x, zy + 30], [x, top], [x + w * .5 - 30, top - w * .14 + sirt], [x + w * .5 + 30, top - w * .14 + sirt * 1.4], [x + w, top], [x + w, zy + 30]]); }
+      else q = P.poly([[x, zy + 30], [x, top], [x + w, top], [x + w, zy + 30]]);
+      kutle.push(q); Y.push({ x, w, h, top, rol }); }
+    // eski bazilika: kömürleşmiş, kubbesiz, çatısı yok olmuş uzun gövde; kırık duvar ağzı (alçak, eni boyundan geniş); tüter
+    const bx = o.bazX ?? 520, bw = o.bazW ?? 380; kutle.push(P.poly([[bx, zy + 30], [bx, zy - 150], [bx + 40, zy - 170], [bx + 90, zy - 120], [bx + 150, zy - 160], [bx + 210, zy - 110], [bx + 280, zy - 150], [bx + bw, zy - 100], [bx + bw, zy + 30]]));
+    R.koyu({ l: kutle }, { pay: 4, payA: .35 });
+    // yatık, paralel kömür kirişler (kesişmez: haç yok)
+    for (let i = 0; i < 3; i++) R.cizgi(P.poly([[bx + 60 + i * 90, zy - 100 - i * 6], [bx + 140 + i * 90, zy - 128 - i * 6]], false), 7, .08, 1);
+    // pencereler: ateş ışığı (yanan yapılarda), bazilikada yok
+    for (const b of Y) { const n = Math.floor(b.w / 70); for (let i = 0; i < n; i++) if (r() < .7) { const wx = b.x + 30 + i * 70, wy = b.top + 50; R.ates(P.P(q => { q.moveTo(wx, wy + 60); q.lineTo(wx, wy + 16); q.arc(wx + 14, wy + 16, 14, Math.PI, 0); q.lineTo(wx + 28, wy + 60); q.closePath(); }), .5 + .25 * Math.sin(t * 3 + i + b.x), { a: .9 }); } }
+    for (const b of Y.filter(b => b.rol !== 'orta').slice(0, 3)) BIZ.pencereAlev(R, b.x + 44, b.top + 66, 30, t, b.x);
+    // çöküş: kıvılcım bulutu (orta yapının sırtından)
+    const orta = Y.find(b => b.rol === 'orta'); if (orta && cok > 0) { const rk = rng(5); for (let i = 0; i < 40; i++) { const u = clamp(cok * 1.3 - rk() * .3), a = -Math.PI / 2 + (rk() - .5) * 1.8, d = u * (120 + rk() * 260); if (u <= 0) continue;
+        R.ates(P.ell(orta.x + orta.w / 2 + Math.cos(a) * d, orta.top - orta.w * .12 + Math.sin(a) * d - u * 80, 4 * (1 - u * .5), 4 * (1 - u * .5)), 1, { a: 1 - u * .8 }); } }
+    // duman: bazilika yıkıntısından ve yanan yapılardan (alçak, yatık)
+    R.kat(o.katC ?? 3, o.pC ?? .7, 0); BIZ.duman(R, bx + bw * .45, zy - 120, .8, t, 4); BIZ.duman(R, 1180, zy - 260, .9, t, 6);
+    return Y; }
+  return { ciz };
+})();
