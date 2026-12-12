@@ -32,3 +32,10 @@ Kritik simge bulgusu yok: saf, minare, Kâbe ve haç okumaları kapandı. Sesli 
 - **18 sn, Theodora'nın dönüşü:** bugün yön tek karede değişiyor (f çevirme), ara poz yok. 2–3 ara poz ya da omuz dönüşü eklenecek.
 - **Pencere gemileri:** yelkene hafif şişkinlik.
 - **Donukluk iddiaları:** ölçüm geçerli (eylemsiz en uzun aralık 3,6 sn). Gerekirse merkez kesiti yavaşlatıp Neon'a gösterecek.
+
+### Merkezin kararı (12 Aralık, kurdele)
+- Ortanca, ayaktaki kız Theodora; P009 ve P010'da da o.
+- P019a'da kurdele görünür. Sabit 2'ye istisna satırı yazıldı.
+- **Benim kararım: kurdele sahne yıllarında da kalır.** P043 `taç`ta mantonun yarı değeri gelince söner.
+  - Gerekçe: morun yayı (kurdele → yarı değer → tam değer) kesintisiz okunur. Kurdele kaybolsaydı izleyici sahne yıllarında bağı kaybederdi.
+  - Kurdele küçük ve saçta kalır; giysiye yayılmaz, cinsel ima taşıyan bir giysi ayrıntısı olmaz.
