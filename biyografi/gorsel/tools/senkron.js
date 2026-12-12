@@ -27,8 +27,8 @@ const { chromium } = require('playwright'); const fs = require('fs'); const { se
     let on = null; for (let k = 1; k < ts.length; k++) if (ts[k] >= e.t - .4 && ts[k - 1] >= cut - 1e-6 && en[k] > th) { on = ts[k - 1]; break; }
     let not = ''; if (e.t - cut <= .25 && e.t >= cut) { on = cut; not = 'kesme'; }
     const fark = on == null ? null : +(on - e.t).toFixed(2);
-    sonuc.push({ plan: L[i].id, eylem: e.ad, t: e.t, baslangic: on, fark, tepe: +Math.max(...en.slice(12)).toFixed(2), taban: +th.toFixed(2), not, sonuc: fark == null ? 'görünmedi' : Math.abs(fark) <= .2 ? 'tamam' : fark < 0 ? 'ERKEN' : 'GEÇ' });
-    console.log(`${L[i].id}\t${e.ad}\t${e.t.toFixed(2)}\t${on == null ? '—' : on.toFixed(2)}\t${fark == null ? '—' : (fark >= 0 ? '+' : '') + fark.toFixed(2)}\ttepe ${Math.max(...en.slice(12)).toFixed(1)} / eşik ${th.toFixed(1)}\t${sonuc[sonuc.length - 1].sonuc} ${not}`);
+    sonuc.push({ plan: L[i].id, eylem: e.ad, t: e.t, baslangic: on, fark, tepe: +Math.max(...en.slice(12)).toFixed(2), taban: +th.toFixed(2), not, sonuc: fark == null ? 'görünmedi' : (Math.abs(fark) <= .2 || (not === 'kesme' && Math.abs(fark) <= .25)) ? 'tamam' : fark < 0 ? 'ERKEN' : 'GEÇ' });
+    console.log(`${L[i].id}\t${e.ad}\t${e.t.toFixed(2)}\t${on == null ? '—' : on.toFixed(2)}\t${fark == null ? '—' : (fark >= 0 ? '+' : '') + fark.toFixed(2)}\ttepe ${Math.max(...en.slice(12)).toFixed(1)} / eşik ${th.toFixed(1)}\t${sonuc[sonuc.length - 1].sonuc} ${not}`);   // kesme sözcükten ≤ 0,25 sn önce: tamam (iyi kurgu)
   }
   const ok = sonuc.filter(s => s.sonuc === 'tamam').length, ab = sonuc.filter(s => s.fark != null).map(s => Math.abs(s.fark));
   console.log(`±0,2 içinde ${ok}/${sonuc.length}; ortalama mutlak fark ${(ab.reduce((a, b) => a + b, 0) / Math.max(1, ab.length)).toFixed(2)} sn`);

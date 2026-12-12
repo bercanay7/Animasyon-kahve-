@@ -6,8 +6,8 @@
 const KOLAJ = (() => {
   const NK = 6;                                    // katman sayısı (0 arka zemin .. 5 ön)
   const mkL = () => { const c = makeCanvas(DW, DH); return { c, g: c.getContext('2d') }; };
-  const L = Array.from({ length: NK }, () => ({ ton: mkL(), siyah: mkL(), ust: mkL(), kullan: false, p: 1, golge: 1 }));
-  const tmp = mkL();
+  const L = Array.from({ length: NK }, () => ({ ton: mkL(), kenar: mkL(), siyah: mkL(), ust: mkL(), kullan: false, p: 1, golge: 1, kirli: {} }));
+  const KUC = makeCanvas(480, 270), kx = KUC.getContext('2d'), KUC2 = makeCanvas(480, 270), kx2 = KUC2.getContext('2d');   // düşük çözünürlüklü gölge
   const PAL = [[27, 22, 17], [74, 60, 46], [128, 108, 84], [176, 156, 124], [214, 198, 166], [238, 228, 205]];
   const renk = (v, a = 1) => { v = clamp(v) * (PAL.length - 1); const i = Math.min(PAL.length - 2, Math.floor(v)), u = v - i, c = PAL[i].map((x, k) => Math.round(lerp(x, PAL[i + 1][k], u))); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; };
   const VURGU = 'rgb(200,128,40)', KAGIT = 'rgb(238,228,205)', SIYAH = 'rgb(24,19,15)';
@@ -22,41 +22,44 @@ const KOLAJ = (() => {
   let cam = { x: W / 2, y: H / 2, z: 1 }, kat = 0, st0 = null;
   const R = {
     ad: 'kolaj', VURGU, renk,
-    basla(st, c) { cam = c; st0 = st; for (const l of L) { for (const q of [l.ton, l.siyah, l.ust]) { q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kullan = false; l.p = 1; l.golge = 1; } R.kat(0, 1); },
+    // v2 (Tur 2): yalnız önceki karede boyanan tuvaller temizlenir (kirli bayrağı)
+    basla(st, c) { cam = c; st0 = st; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; } R.kat(0, 1); },
     // katman seç: p paralaks payı, golge 0..1 (katmanın altındaki gölge gücü)
     kat(k, p = 1, golge) { kat = k; const l = L[k]; l.kullan = true; l.p = p; if (golge != null) l.golge = golge;
-      for (const q of [l.ton, l.siyah, l.ust]) { baseT(q.g); katDonusum(q.g, cam, p); } },
+      for (const q of [l.ton, l.kenar, l.siyah, l.ust]) { baseT(q.g); katDonusum(q.g, cam, p); } },
+    KENAR: true,   // kâğıt kenarı: her ton parçasının dışında ince açık kesim kenarı (kolaj kimliği)
     g: () => L[kat].ton.g,
     // ekran x ≥ xb bölgesine kırp (sağdan silme geçişi)
-    klip(xb) { const l = L[kat]; for (const q of [l.ton, l.siyah, l.ust]) { q.g.save(); baseT(q.g); q.g.beginPath(); q.g.rect(xb, -20, W - xb + 40, H + 40); q.g.clip(); katDonusum(q.g, cam, l.p); } },
-    klipBitir() { const l = L[kat]; for (const q of [l.ton, l.siyah, l.ust]) q.g.restore(); },
-    ton(P, v, a = 1) { const g = L[kat].ton.g; g.fillStyle = renk(v, a); g.fill(P); },
-    tonGrad(P, v0, v1, y0, y1) { const g = L[kat].ton.g, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, renk(v0)); gr.addColorStop(1, renk(v1)); g.fillStyle = gr; g.fill(P); },
-    koyu(P) { const g = L[kat].siyah.g; g.fillStyle = SIYAH; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); },
-    vurgu(P, a = 1) { const g = L[kat].ust.g; g.save(); g.globalAlpha = a; g.fillStyle = VURGU; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); g.restore(); },
-    acik(P, w = 3) { const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
-    cizgi(P, w = 3, v = 0, a = 1) { const g = L[kat].ton.g; g.save(); g.globalAlpha = a; g.strokeStyle = renk(v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
-    isik(x, y, r, a = .5) { const g = L[kat].ton.g, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,236,196,${a})`); gr.addColorStop(1, 'rgba(255,236,196,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); },
+    klip(xb) { const l = L[kat]; for (const q of [l.ton, l.kenar, l.siyah, l.ust]) { q.g.save(); baseT(q.g); q.g.beginPath(); q.g.rect(xb, -20, W - xb + 40, H + 40); q.g.clip(); katDonusum(q.g, cam, l.p); } },
+    klipBitir() { const l = L[kat]; for (const q of [l.ton, l.kenar, l.siyah, l.ust]) q.g.restore(); },
+    ton(P, v, a = 1, o = {}) { const l = L[kat], g = l.ton.g; l.kirli.ton = 1;
+      if (R.KENAR && o.kenar !== false && a > .9) { g.save(); g.strokeStyle = 'rgba(240,230,208,.85)'; g.lineWidth = (o.kw || 3.2) / cam.z; g.lineJoin = 'round'; g.stroke(P); g.restore(); }
+      g.fillStyle = renk(v, a); g.fill(P); },
+    tonGrad(P, v0, v1, y0, y1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, renk(v0)); gr.addColorStop(1, renk(v1)); g.fillStyle = gr; g.fill(P); },
+    // siyah kâğıt: dolgu siyah tuvale, kesim payı (fildişi kalın kontur) kenar tuvaline; birleşince yalnız dış kontur kalır
+    koyu(P) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = SIYAH; k.strokeStyle = 'rgb(232,222,198)'; k.lineWidth = 6.4; k.lineJoin = 'round';
+      for (const p of (P.l || [P])) { k.stroke(p); g.fill(p); } },
+    vurgu(P, a = 1) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.globalAlpha = a; g.fillStyle = R.VURGU; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); g.restore(); },
+    acik(P, w = 3) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
+    cizgi(P, w = 3, v = 0, a = 1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.globalAlpha = a; g.strokeStyle = renk(v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
+    isik(x, y, r, a = .5) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,236,196,${a})`); gr.addColorStop(1, 'rgba(255,236,196,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); },
     kisi(o) { const k = KISI.yap(o); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
-    yazi(s, x, y, px, v = 0, o = {}) { const g = L[kat].ton.g; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.fillStyle = o.vurgu ? VURGU : renk(v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },
+    yazi(s, x, y, px, v = 0, o = {}) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.globalAlpha = o.a ?? 1; g.fillStyle = o.vurgu ? R.VURGU : renk(v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },
     // kare bitişi: katmanlar arkadan öne; her katman: ton (+doku) → siyah kâğıt (kesim payı + doku) → üst; altına gölge
     bitir(ctx) {
-      const D = doku();
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-      for (const l of L) { if (!l.kullan) continue;
-        // ton katmanına doku
-        { const mx = tmp.g; mx.setTransform(1, 0, 0, 1, 0, 0); mx.globalCompositeOperation = 'source-over'; mx.clearRect(0, 0, DW, DH); mx.drawImage(D, 0, 0, DW, DH);
-          mx.globalCompositeOperation = 'destination-in'; mx.drawImage(l.ton.c, 0, 0); mx.globalCompositeOperation = 'source-over';
-          const tg = l.ton.g; tg.save(); tg.setTransform(1, 0, 0, 1, 0, 0); tg.globalCompositeOperation = 'multiply'; tg.drawImage(tmp.c, 0, 0); tg.restore(); }
-        // siyah kâğıt: kesim payı (dış kontur genişletme: 8 yönde kaydırılmış fildişi kopya), sonra siyah
-        const sg = l.siyah.g; const tx = tmp.g; tx.setTransform(1, 0, 0, 1, 0, 0); tx.clearRect(0, 0, DW, DH);
-        const pay = 3.2 * RS; for (let k = 0; k < 8; k++) { const a = k / 8 * TAU; tx.drawImage(l.siyah.c, Math.cos(a) * pay, Math.sin(a) * pay); }
-        tx.globalCompositeOperation = 'source-in'; tx.fillStyle = 'rgb(232,222,198)'; tx.fillRect(0, 0, DW, DH); tx.globalCompositeOperation = 'source-over'; tx.drawImage(l.siyah.c, 0, 0);
-        // gölge: tüm katman (ton + siyah + üst) birlikte, aşağı sağa
-        if (l.golge > 0) { ctx.save(); ctx.shadowColor = `rgba(20,12,6,${.55 * l.golge})`; ctx.shadowBlur = 14 * RS; ctx.shadowOffsetX = 5 * RS; ctx.shadowOffsetY = 7 * RS; ctx.drawImage(l.ton.c, 0, 0); ctx.drawImage(tmp.c, 0, 0); ctx.restore(); }
-        else { ctx.drawImage(l.ton.c, 0, 0); ctx.drawImage(tmp.c, 0, 0); }
-        ctx.drawImage(l.ust.c, 0, 0);
+      for (const l of L) { if (!l.kullan) continue; const kir = l.kirli;
+        const parca = [kir.ton && l.ton.c, kir.kenar && l.kenar.c, kir.siyah && l.siyah.c].filter(Boolean);
+        // gölge: katmanın küçük kopyası → koyu renk → bulanık → büyütülüp kaydırılarak altına (tam boy gölge bulanıklığı çok pahalıydı)
+        if (l.golge > 0 && parca.length) { kx.setTransform(1, 0, 0, 1, 0, 0); kx.globalCompositeOperation = 'source-over'; kx.clearRect(0, 0, 480, 270); for (const c of parca) kx.drawImage(c, 0, 0, 480, 270);
+          kx.globalCompositeOperation = 'source-in'; kx.fillStyle = 'rgb(20,12,6)'; kx.fillRect(0, 0, 480, 270); kx.globalCompositeOperation = 'source-over';
+          kx2.clearRect(0, 0, 480, 270); kx2.filter = 'blur(3px)'; kx2.drawImage(KUC, 0, 0); kx2.filter = 'none';
+          ctx.globalAlpha = .55 * l.golge; ctx.drawImage(KUC2, 5 * RS, 7 * RS, DW, DH); ctx.globalAlpha = 1; }
+        for (const c of parca) ctx.drawImage(c, 0, 0);
+        if (kir.ust) ctx.drawImage(l.ust.c, 0, 0);
       }
+      // kâğıt dokusu bir kez, bütün kareye (çarpma)
+      ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .9; ctx.drawImage(doku(), 0, 0, DW, DH); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       ctx.restore();
     },
     // son işlem: hafif vinyet + kâğıt lekesi (ekrana sabit), sıcak ton
