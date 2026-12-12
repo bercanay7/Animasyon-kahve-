@@ -12,3 +12,4 @@ CLAUDE.md'den taşındı (27 Kasım 2026). Bir motoru ya da aracı yeniden kulla
   - Canvas `filter: blur` pahalıdır; düşük çözünürlüklü tuvale çizilip büyütülür.
   - Sessiz film 15 kare/sn.
 - **Render önbelleği:** `.parts*/` kod ve ayar özetini (`KEY`) saklar; şüphede klasör elle silinir.
+- **Plan içi kesme + hareket bulanıklığı (Neon'un kod okuması, 12 Aralık, Sisifos):** bir `shot()` içinde birden çok kesme varsa bulanıklığın ara kareleri kesmenin iki yanından alınır; kesme karesinde iki plan saydam üst üste biner (Sisifos 4:40.93: "3. GÜN" + "100. YIL", iki ay, iki kaya). Çözüm: her kesme ayrı `shot()`; ya da kesme anında mb=1. Denetim: kesme anlarındaki kareler tam boy açılıp bakılır (`araclar/izle/neon_cizim/kareler/dogrulama_ic_kesme_harman.jpg`). Aynı mekânda saydam geçiş de çift pozlama okunur (0:37).
