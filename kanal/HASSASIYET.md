@@ -36,3 +36,11 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Yatak + mumlar + diz çökmüş figür:** dinî başucu ritüeli okunur; tek gece lambası yeter.
 - **Boncuk dizisi etol/kolye:** tespih okunur.
 - **Başın arkasında yuvarlak ışık ya da gölge:** hale okunur.
+
+## Biyografi görsel dil turları (12 Aralık, `biyografi/gorsel/KARAR.md` §5)
+- **Devrilen insan siluetleri:** ölüm okunur (isyan, kalabalık sahnesi).
+- **Yere inen yatak örtüsü:** sanduka okunur.
+- **Uzun inci dizisi:** tespih okunur (Ölümsüzlük'teki boncuk etolle aynı aile).
+- **Yaprağı dökülmüş ağacın tepesinde kalan top:** "direkte baş" okunur.
+- **Doğru bilgi, 532:** Nika isyanında bugünkü kubbeli Ayasofya yok (yanan eski bazilika; bugünkü yapı 537'de bitti). 532 siluetinde büyük kubbe çizilmez.
+- **Beyaz, sivri alev lekesi:** koyu zeminde diş ya da hayalet okunabilir (merkezin gözü, 532 sınaması); alev vurgu tonunda ya da sıcak gri çizilir.
