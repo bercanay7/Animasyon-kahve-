@@ -55,3 +55,10 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Kalabalık başlarının üstünde tek siyah küp:** Kâbe çağrışımı. Kare koyu kütle kalabalığa dönük merkezde durmaz; ayrıntı itmesinde kadraja ne girdiği ayrıca bakılır.
 - **Kuşbakışı uzun yatay set + ortasında tek dikey sivri anıt (spina ve dikilitaş):** Latin haçı ya da kılıç okunur; altında figür varsa "haç altında" okunur. Anıt setin ucuna kayar.
 - **Koyu omuz bandı + omuz uçlarında nokta sırası:** apolet okunur (dönem hatası).
+- (Theodora yapım turları 04–05, 12 Aralık) **Kubbe altında aynı yöne dönük baş-omuz sıraları:** saf ya da cemaat (bilinen simge; `KALABALIK.serit`'in varsayılan biçimi bunu üretiyor, kubbe altında dağınık öbek kullanılır).
+- **Duvarda kenarsız koyu yuvarlak kalkan:** kara güneş ya da delik okunur; kalkan açık bordürle çizilir.
+- **Tavandan inen uzun koyu kumaş + durgunluk:** asılı beden ya da kefen okunabilir.
+- **Kesişen eğik iskele ya da mızrak çubukları:** çapraz (X) ve barikat okunur.
+- **Başın arkasına düşen yuvarlak duman ya da bulut (pencere kemeri içinde):** hale okunur; pencere içeriği başın arkasında yuvarlak açık kütle kurmaz.
+- **Topuk üstünde oturan çocuk (bacaklar gövdenin altında):** diz çökme, namaz oturuşu ya da teşhir okunur; kumda oturan figürün bacakları önde görünür.
+- **Halkalı ince yüksek sütun + tepede heykel** (`BIZ.sehir` sütunu) hâlâ minare ya da baca okunuyor: tepe kadraj dışında kalır ya da gövde kalınlaşır.
