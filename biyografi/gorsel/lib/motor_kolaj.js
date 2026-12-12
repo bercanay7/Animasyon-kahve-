@@ -43,7 +43,9 @@ const KOLAJ = (() => {
     acik(P, w = 3) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
     cizgi(P, w = 3, v = 0, a = 1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.globalAlpha = a; g.strokeStyle = renk(v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
     isik(x, y, r, a = .5) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,236,196,${a})`); gr.addColorStop(1, 'rgba(255,236,196,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); },
-    kisi(o) { const k = KISI.yap(o); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
+    // vurguAlt: siyah kâğıdın ALTINDA kalan vurgu (pelerin gövdenin arkasında), kesim payıyla
+    vurguAlt(P) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = R.VURGU; k.strokeStyle = 'rgb(232,222,198)'; k.lineWidth = 6.4; for (const p of (P.l || [P])) { k.stroke(p); g.fill(p); } },
+    kisi(o) { const k = KISI.yap(o); if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
     yazi(s, x, y, px, v = 0, o = {}) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.globalAlpha = o.a ?? 1; g.fillStyle = o.vurgu ? R.VURGU : renk(v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },
     // kare bitişi: katmanlar arkadan öne; her katman: ton (+doku) → siyah kâğıt (kesim payı + doku) → üst; altına gölge
     bitir(ctx) {

@@ -25,7 +25,7 @@ const SESSIZ = (() => {
     cizgi(P, w = 3, v = 0, a = 1) { tg.save(); tg.globalAlpha = a; tg.strokeStyle = gri(v); tg.lineWidth = w; tg.lineCap = 'round'; tg.lineJoin = 'round'; tg.stroke(P); tg.restore(); },
     isik(x, y, r, a = .5) { const gr = tg.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); tg.fillStyle = gr; tg.fillRect(x - r, y - r, 2 * r, 2 * r); },
     _ort(P) { rg.save(); rg.globalCompositeOperation = 'destination-out'; rg.fill(P); rg.restore(); },
-    kisi(o) { const k = KISI.yap(o); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
+    kisi(o) { const k = KISI.yap(o); if (k.arka && k.arka.l.length) R.vurgu(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
     yazi(s, x, y, px, v = 0, o = {}) { const g = tg; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.fillStyle = gri(o.vurgu ? .5 : v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
       if (o.rot) { g.translate(x, y); g.rotate(o.rot); } else g.translate(x, y); g.fillText(s, 0, 0); if (o.vurgu) { renkVar = true; rg.save(); rg.setTransform(g.getTransform()); rg.font = g.font; rg.textAlign = g.textAlign; rg.textBaseline = 'middle'; rg.fillStyle = AMBER; rg.fillText(s, 0, 0); rg.restore(); } g.restore(); },
     klip(xb) { her(g => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect(xb + OX, -20, W - xb + 40, H + 40); g.clip(); katDonusum(g, cam, p, OX); }); },

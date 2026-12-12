@@ -73,7 +73,8 @@ try:
         if not os.path.exists(f): continue
         a = np.asarray(Image.open(f).convert('RGB')).astype(np.float32); r, gg, b = a[..., 0], a[..., 1], a[..., 2]
         mx = a.max(-1); mn = a.min(-1); sat = (mx - mn) / np.maximum(mx, 1)
-        amber = (sat > .45) & (r > gg) & (gg > b) & (r > 120)
+        vr = [float(x) for x in opt.get('vurgu', '200,128,40').split(',')]
+        amber = (sat > .35) & (np.sqrt((r - vr[0]) ** 2 + (gg - vr[1]) ** 2 + (b - vr[2]) ** 2) < 70)   # vurgu rengine yakın pikseller (--vurgu=r,g,b)
         gray = .299 * r + .587 * gg + .114 * b
         pr(f"- {s['id']}: vurgu {int(amber.sum())} px · kontrast (gri std) {gray.std():.1f}")
 except ImportError: pass

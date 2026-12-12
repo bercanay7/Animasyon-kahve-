@@ -68,7 +68,7 @@ const KISI = (() => {
     const yas = o.yas ?? .45, cins = o.cins || 'k', f = o.f || 1, donem = o.donem || (yas < .2 ? 'cocuk' : '1600');
     const S = (o.boy || 400) * yt('boyK', yas), X = o.x || 0, Y = o.y || 0;
     const T = p => [X + p[0] * S * f, Y + p[1] * S];
-    const koyu = new Parca(), acik = new Parca(), vurgu = new Parca();
+    const koyu = new Parca(), acik = new Parca(), vurgu = new Parca(), arka = new Parca();   // arka: gövdenin ARKASINDA kalan vurgu (pelerin)
     const add = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts.map(T), cl, k); P.addPath(q); };
     const addW = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts, cl, k); P.addPath(q); };   // dünya noktaları (bp çıktısı)
     const uk = yt('uzuvK', yas), basR = yt('basR', yas), omuz = yt('omuz', yas) * (cins === 'e' ? 1.12 : 1), bel = yt('bel', yas), boyun = yt('boyun', yas);
@@ -218,9 +218,9 @@ const KISI = (() => {
     }
     if (o.imza === 'bros') { const c = T(gov([omuz * .45, om + .07])); ell(vurgu, c, basR * S * .28, basR * S * .34); }
     if (o.imza === 'pelerin') { // omuzdan yere uzun pelerin (imparatorluk moru gibi tek renk), sırtta; ön omuzda iğne
-      const P = new Path2D(); sp(P, [gov([omuz * .55, om + .01]), gov([-omuz * 1.08, om + .03]), [kalca[0] - .2 - rz * .06, -.01], [kalca[0] - .02, -.01], gov([-omuz * .1, om * .45])].map(T), true, .6); vurgu.addPath(P); }
+      const P = new Path2D(); sp(P, [gov([omuz * .7, om + .01]), gov([-omuz * 1.15, om + .03]), [kalca[0] - .24 - rz * .06, -.01], [kalca[0] + .1, -.01], gov([omuz * .3, om * .45])].map(T), true, .6); arka.addPath(P); }
     if (o.imza === 'sal') { const P = new Path2D(); sp(P, [[-omuz * 1.05, om + .02], [0, om - .01], [omuz * 1.05, om + .03], [omuz * .7, om + .16], [0, om + .22], [-omuz * .8, om + .16]].map(p => T(gov(p))), true, .8); vurgu.addPath(P); }
-    return { koyu, acik, vurgu, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
+    return { koyu, acik, vurgu, arka, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
   }
   // yakın plan el (Tur 2): ön kol yeni + el (başparmak ayrı) + isteğe bağlı kalem/tüy. o: {x, y (bilek), s (el boyu px), a (ön kolun geldiği yön, radyan: 0 = sağdan), kav (0 açık .. 1 kapalı), tut: 'kalem'|null}
   // Hassasiyet: parmaklar ayrı ayrı çizilmez (kukla ve uygunsuz şekil riski); el tek kütle + başparmak.
@@ -240,7 +240,7 @@ const KISI = (() => {
   // kolay çizim: g'ye koyu + açık + vurgu (renkler o.renk)
   function ciz(g, o, r = {}) {
     const k = yap(o);
-    g.save(); g.fillStyle = r.koyu || '#16120f'; doldur(g, k.koyu);
+    g.save(); if (k.arka.l.length) { g.fillStyle = r.vurgu || '#d08a2a'; doldur(g, k.arka); } g.fillStyle = r.koyu || '#16120f'; doldur(g, k.koyu);
     if (r.acik !== false) { g.fillStyle = r.acik || '#efe6d2'; doldur(g, k.acik); g.strokeStyle = r.koyu || '#16120f'; g.lineWidth = Math.max(1.5, k.boy * .006); for (const p of k.acik.l) g.stroke(p); }
     if (r.vurgu !== false) { g.fillStyle = r.vurgu || '#d08a2a'; doldur(g, k.vurgu); }
     g.restore(); return k;

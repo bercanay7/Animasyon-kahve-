@@ -19,7 +19,7 @@ const BASKIR = (() => {
     cizgi(P, w = 3, v = 0, a = 1) { const g = v < .2 ? BASKI.l : BASKI.k; g.save(); g.globalAlpha = a; g.strokeStyle = v < .2 ? '#000' : BASKI.ton(1 - v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
     isik(x, y, r, a = .5) { const g = BASKI.k, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,255,255,${a})`); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); },
     _ort(P) { BASKI.c.save(); BASKI.c.fillStyle = '#000'; BASKI.c.fill(P); BASKI.c.restore(); },   // önündeki nesne renk plakasını örter
-    kisi(o) { const k = KISI.yap(o); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
+    kisi(o) { const k = KISI.yap(o); if (k.arka && k.arka.l.length) R.vurgu(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); return k; },
     yazi(s, x, y, px, v = 0, o = {}) { const g = o.vurgu ? BASKI.c : (v < .3 ? BASKI.l : BASKI.k); g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.fillStyle = o.vurgu ? BASKI.cay(1, VT) : (v < .3 ? '#000' : BASKI.ton(1 - v)); g.textAlign = o.align || 'center'; g.textBaseline = 'middle';
       if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },
     klip(xb) { tumu(g => { g.save(); baseT(g); g.beginPath(); g.rect(xb, -20, W - xb + 40, H + 40); g.clip(); katDonusum(g, cam, p); }); },

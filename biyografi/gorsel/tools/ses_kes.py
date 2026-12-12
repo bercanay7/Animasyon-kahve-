@@ -1,17 +1,17 @@
 """Deneme sesi: depodaki hazır Emrullah seslendirmesinden (olumsuzluk/) bir aralık keser. KREDİ HARCAMAZ, yeni ses üretmez.
 olumsuzluk/tools/build_vo.py'yi karalama klasöründe (olumsuzluk dosyalarının kopyasında) çalıştırır, vo.wav'ın timeline.js ile
 aynı olduğunu doğrular, [ilk cümle başı - ON, son cümle sonu + SON] aralığını keser ve aralığa kaydırılmış timeline.js yazar.
-Kullanım: python3 tools/ses_kes.py <ad> <ilk_id> <son_id> [--on=0.4] [--son=0.6] [--kara=/karalama/klasoru]
+Kullanım: python3 tools/ses_kes.py <ad> <ilk_id> <son_id> [--on=0.4] [--son=0.6] [--kara=/karalama/klasoru] [--proje=olumsuzluk|ran|...]
 Çıktı: test/<ad>/ses.wav (depoya girmez), test/<ad>/timeline.js (CUES, WORDS, DUR, T0: olumsuzluk filmindeki başlangıç)"""
 import json, os, re, shutil, subprocess, sys, glob
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(os.path.dirname(HERE))
-SRC = os.path.join(REPO, 'olumsuzluk')
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 opt = dict(a[2:].split('=', 1) for a in sys.argv[1:] if a.startswith('--'))
 ad, i0, i1 = args
 ON, SON = float(opt.get('on', .4)), float(opt.get('son', .6))
-KARA = opt.get('kara', os.environ.get('KARA', '/tmp/biyo_ses'))
+PROJE = opt.get('proje', 'olumsuzluk'); SRC = os.path.join(REPO, PROJE)
+KARA = opt.get('kara', os.environ.get('KARA', '/tmp/biyo_ses')) + ('' if PROJE == 'olumsuzluk' else '_' + PROJE)
 wav = os.path.join(KARA, 'vo', 'vo.wav')
 if not os.path.exists(wav):
     os.makedirs(os.path.join(KARA, 'vo'), exist_ok=True); os.makedirs(os.path.join(KARA, 'tools'), exist_ok=True)
@@ -34,6 +34,6 @@ words = [{**w, 's': round(w['s'] - T0, 3), 'e': round(w['e'] - T0, 3)} for w in 
 out = os.path.join(HERE, 'test', ad); os.makedirs(out, exist_ok=True)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-ss', str(T0), '-t', str(T1 - T0), '-i', wav, '-af', 'afade=t=in:d=0.05,areverse,afade=t=in:d=0.25,areverse', '-ar', '48000', '-ac', '2', os.path.join(out, 'ses.wav')], check=True)
 open(os.path.join(out, 'timeline.js'), 'w').write(
-    f'// tools/ses_kes.py: olumsuzluk {i0}–{i1} aralığı ({T0}–{T1} sn), sıfıra kaydırıldı. Kaynak: olumsuzluk/timeline.js\n'
+    f'// tools/ses_kes.py: {PROJE} {i0}–{i1} aralığı ({T0}–{T1} sn), sıfıra kaydırıldı. Kaynak: {PROJE}/timeline.js\n'
     f'window.T0 = {T0};\nwindow.CUES = {json.dumps(cues)};\nwindow.WORDS = {json.dumps(words, ensure_ascii=False)};\nwindow.DUR = {round(T1 - T0, 3)};\n')
 print(f'{ad}: {i0}–{i1}, {T0}–{T1} sn ({T1 - T0:.2f} sn), {len(sec)} cümle, {len(words)} kelime')

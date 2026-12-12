@@ -1,0 +1,251 @@
+{
+ "DUR": 30.731,
+ "shots": [
+  {
+   "id": "Z1",
+   "at": 0,
+   "end": 5.098,
+   "olcek": "genis",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "yuru",
+     "at": "C01@yaşamaya",
+     "t": 0.811,
+     "roi": [
+      840,
+      736,
+      241,
+      351
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "kose",
+     "at": "C01@başka",
+     "t": 3.531,
+     "roi": [
+      1640,
+      800,
+      280,
+      280
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Z2",
+   "at": 5.098,
+   "end": 12.811,
+   "olcek": "orta",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "ad2",
+     "at": "C02@elyan",
+     "t": 6.861,
+     "roi": [
+      1206,
+      -11,
+      715,
+      879
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "ad3",
+     "at": "C02@öjenya",
+     "t": 8.301,
+     "roi": [
+      1212,
+      -13,
+      722,
+      887
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "harf",
+     "at": "C02@baş",
+     "t": 11.101,
+     "roi": [
+      100,
+      100,
+      900,
+      140
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Z3",
+   "at": 12.811,
+   "end": 18.321,
+   "olcek": "ayrinti",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "E",
+     "at": "C02@e",
+     "t": 13.261,
+     "roi": [
+      669,
+      383,
+      269,
+      314
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "M",
+     "at": "C02@m",
+     "t": 13.901,
+     "roi": [
+      982,
+      383,
+      269,
+      314
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "geri",
+     "at": "C02@üç",
+     "t": 15.261,
+     "roi": [
+      0,
+      0,
+      1920,
+      1080
+     ],
+     "sabitKam": false
+    }
+   ]
+  },
+  {
+   "id": "Z4",
+   "at": 18.321,
+   "end": 21.53,
+   "olcek": "yakin",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "kac",
+     "at": "C03@kaçıncı",
+     "t": 18.991,
+     "roi": [
+      1006,
+      139,
+      504,
+      202
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "egil",
+     "at": "C03@bırakırdın",
+     "t": 20.404,
+     "roi": [
+      494,
+      52,
+      445,
+      467
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Z5",
+   "at": 21.53,
+   "end": 25.671,
+   "olcek": "genis",
+   "tr": "zaman",
+   "eylem": [
+    {
+     "ad": "yil",
+     "at": "C04@bin",
+     "t": 22.28,
+     "roi": [
+      60,
+      90,
+      700,
+      220
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "afis",
+     "at": "C04@afişlerdeki",
+     "t": 23.611,
+     "roi": [
+      728,
+      162,
+      504,
+      715
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "ad",
+     "at": "C04@emilya",
+     "t": 24.691,
+     "roi": [
+      700,
+      496,
+      530,
+      243
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Z6",
+   "at": 25.671,
+   "end": 30.731,
+   "olcek": "orta",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "one",
+     "at": "C04@sahneden",
+     "t": 27.331,
+     "roi": [
+      809,
+      281,
+      303,
+      649
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "perde",
+     "at": "C04@elli",
+     "t": 28.371,
+     "roi": [
+      88,
+      80,
+      436,
+      763
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "selam",
+     "at": "C04@selama",
+     "t": 28.931,
+     "roi": [
+      806,
+      276,
+      307,
+      439
+     ],
+     "sabitKam": true
+    }
+   ]
+  }
+ ]
+}

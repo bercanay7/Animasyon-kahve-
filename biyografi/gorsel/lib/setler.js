@@ -4,7 +4,7 @@
 const BSET = (() => {
   const P = YOL;
   // kişi parçalarını çiz (dönüştürülmüş figür için)
-  function parca(R, k) { R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, (k.boy || 400) * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); }
+  function parca(R, k) { if (k.arka && k.arka.l.length) (R.vurguAlt || R.vurgu)(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, (k.boy || 400) * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); }
   // belge zemini: silik satırlar + el yazısı karalaması (okunmaz; uydurma metin yok). a: görünürlük
   function belge(R, x, y, w, h, o = {}) { const r = rng(o.tohum || 3), lh = o.lh || 46, a = o.a ?? .22;
     for (let yy = y + lh; yy < y + h; yy += lh) { R.cizgi(P.poly([[x, yy], [x + w, yy]], false), 1.5, o.v ?? .3, a * .6);
@@ -94,4 +94,59 @@ const SET = (() => {
     R.ton(P.rect(x0, zy, 1920, 400), .3);
   }
   return { bulutlar, prag, oda, masa, mum, yaziSatir, cag };
+})();
+
+// ── Tur 3: 6. yüzyıl Konstantinopolis (Theodora sınaması) ve 1920'ler sahnesi ──
+// Doğru bilgi: 532'de bugünkü kubbeli Ayasofya YOK (537'de tamamlandı; eskisi ahşap çatılı bazilikaydı ve Nika isyanında yandı).
+// Bu yüzden siluette büyük kubbe çizilmez: Hipodrom (kavisli uç, kemerler, Theodosius dikilitaşı, 390), bazilika çatıları, Konstantin sütunu.
+// Hassasiyet: binalarda haç yok; alevler biçim oluşturmaz (yüz, el, hilal); duman koyu ama kan rengi değil (tek vurgu rengi dışında renk yok).
+const BIZ = (() => {
+  const P = YOL;
+  // alev: açık kâğıttan kesilmiş dil (vurgu değil, ton .92); t ile kıpırdar; tohumlu
+  function alev(R, x, y, s, t, tohum = 1, v = .93) {
+    const r = rng(tohum), n = 3 + Math.floor(r() * 2);
+    for (let i = 0; i < n; i++) { const dx = (i - (n - 1) / 2) * 34 * s, h = (110 + r() * 90) * s * (1 + .18 * Math.sin(t * (6 + r() * 4) + i * 2)), sw = Math.sin(t * 5 + i + tohum) * 14 * s;
+      R.ton(P.sp([[x + dx - 26 * s, y], [x + dx - 18 * s, y - h * .45], [x + dx + sw, y - h], [x + dx + 16 * s, y - h * .5], [x + dx + 26 * s, y]], true, .9), v - i % 2 * .05); }
+  }
+  // duman sütunu: koyu kâğıt şeritleri yukarı akar
+  function duman(R, x, y, s, t, tohum = 2) { const r = rng(tohum); for (let i = 0; i < 6; i++) { const u = ((t * .18 + i / 6 + r() * .1) % 1), yy = y - u * 620 * s, ww = (80 + u * 220) * s, xx = x + Math.sin(u * 4 + i) * 40 * s + u * 120 * s;
+    R.ton(P.ell(xx, yy, ww, ww * .45), .22 + u * .12, 1 - u * .6, { kenar: u < .7 }); } }
+  // şehir: Hipodrom (sağda, kavisli uç + kemer sırası), dikilitaş, bazilikalar (yanan), sütun; deniz şeridi
+  function sehir(R, t, o = {}) {
+    const zy = o.zy ?? 720;
+    R.ton(P.rect(-400, zy - 10, 2800, 40), .36);   // deniz/sur hattı
+    // bazilika çatıları (üçgen alınlık + uzun gövde)
+    for (const [x, w, h] of [[180, 380, 150], [640, 300, 120], [1020, 420, 170]]) { R.ton(P.rect(x, zy - h, w, h), .22); R.ton(P.poly([[x - 16, zy - h], [x + w / 2, zy - h - 70], [x + w + 16, zy - h]]), .18);
+      for (let i = 0; i < Math.floor(w / 46); i++) R.ton(P.P(q => { const xx = x + 20 + i * 46; q.moveTo(xx, zy - h + 90); q.lineTo(xx, zy - h + 50); q.arc(xx + 12, zy - h + 50, 12, Math.PI, 0); q.lineTo(xx + 24, zy - h + 90); q.closePath(); }), .5); }
+    // Hipodrom: uzun kemerli duvar + sağda kavisli uç (sphendone)
+    const hx = 1440; R.ton(P.rect(hx, zy - 150, 560, 150), .26); for (let i = 0; i < 11; i++) R.ton(P.P(q => { const xx = hx + 18 + i * 50; q.moveTo(xx, zy - 20); q.lineTo(xx, zy - 100); q.arc(xx + 16, zy - 100, 16, Math.PI, 0); q.lineTo(xx + 32, zy - 20); q.closePath(); }), .56);
+    // dikilitaş (Theodosius, 390) ve sütun
+    R.ton(P.poly([[1598, zy - 150], [1606, zy - 360], [1614, zy - 392], [1622, zy - 360], [1630, zy - 150]]), .16);   // dikilitaş: ince, sivri uçlu (baca okunmasın)
+    R.ton(P.rect(898, zy - 360, 34, 360), .2); R.ton(P.poly([[884, zy - 360], [946, zy - 360], [936, zy - 380], [894, zy - 380]]), .2);   // sütun + başlık
+    R.ton(P.sp([[905, zy - 380], [903, zy - 420], [912, zy - 440], [922, zy - 420], [926, zy - 380]], true, .8), .16);   // tepede heykel (küçük dik siluet; kol kalkık değil)
+  }
+  // 532 saray kapısı: kemerli geçit; iki yanda muhafız yeri
+  function kapi(R, x, y, w = 360, h = 560) { R.ton(P.rect(x - w / 2 - 120, y - h - 140, w + 240, h + 140), .34); R.ton(P.P(q => { q.moveTo(x - w / 2, y); q.lineTo(x - w / 2, y - h + w / 2); q.arc(x, y - h + w / 2, w / 2, Math.PI, 0); q.lineTo(x + w / 2, y); q.closePath(); }), .1); }
+  return { alev, duman, sehir, kapi };
+})();
+// 1920'ler sahne ve afiş
+const SAHNE = (() => {
+  const P = YOL;
+  function sahne(R, t, perde = 0) {   // perde: 0 açık .. 1 kapalı
+    R.ton(P.rect(-400, -400, 2800, 1800), .14, 1, { kenar: false });
+    R.ton(P.rect(160, 80, 1600, 760), .3);                           // sahne boşluğu (arka perde)
+    R.ton(P.rect(-400, 840, 2800, 60), .5);                          // sahne kenarı
+    for (let i = 0; i < 16; i++) R.ton(P.ell(220 + i * 100, 862, 26, 10), .92, 1, { kenar: false });   // ışık sırası (rampa)
+    const w = 820 * perde; R.ton(P.rect(160, 40, w, 820), .22); R.ton(P.rect(1760 - w, 40, w, 820), .22);   // perde kanatları
+    for (let i = 0; i < 8; i++) { R.cizgi(P.poly([[160 + w * i / 8, 40], [160 + w * i / 8, 860]], false), 3, .14); R.cizgi(P.poly([[1760 - w * i / 8, 40], [1760 - w * i / 8, 860]], false), 3, .14); }
+    R.ton(P.rect(100, 0, 1720, 70), .18);                            // üst saçak
+  }
+  function afis(R, x, y, w, h, ad, u, o = {}) {   // u: yapıştırılma ilerlemesi (0..1); ad yazısı o.adU ile belirir
+    if (u <= 0) return; const sc = lerp(1.12, 1, E.out3(u)), rot = o.rot ?? -.03;
+    const c = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([a, b]) => [x + (a * Math.cos(rot) - b * Math.sin(rot)) * sc, y + (a * Math.sin(rot) + b * Math.cos(rot)) * sc]);
+    R.ton(P.poly(c), .9); R.ton(P.poly([[c[0][0] + 30, c[0][1] + 30], [c[1][0] - 30, c[1][1] + 30], [c[1][0] - 30, c[1][1] + h * .45], [c[0][0] + 30, c[0][1] + h * .45]]), .25);
+    R.yazi('OPERA', x, y - h * .32, 54 * sc, .85, { font: `400 ${Math.round(54 * sc)}px "Bebas Neue"`, rot });
+    if ((o.adU ?? 1) > 0) R.yazi(ad, x, y + h * .14, 92 * sc, .1, { font: `400 ${Math.round(92 * sc)}px "Bebas Neue"`, rot, a: o.adU ?? 1 });
+  }
+  return { sahne, afis };
 })();
