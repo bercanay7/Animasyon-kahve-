@@ -35,7 +35,7 @@ pa('P003', 5.0, 'genis', (R, st) => { const t = st.t, k = ey(st, 'kacis', .5), b
   const tx = lerp(P3.tx0, P3.tx1, b);
   R.havuz(lerp(1300, 1050, ka), 470, lerp(520, 980, ka), { kar: .62, isi: .18, renk: '255,222,170', kat: 2, parla: { x: tx - 20, y: 470, r: 110, a: .45 * b } }); R.kenarIsik({ katlar: [3], d: 4, r: 900, a: .2 + .7 * b, x: 1250, y: 300 });
   R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 });
-  pencere(R, t, 1060, 230, 1440, 780, { kat: 1, p: .6 });
+  pencere(R, t, 1060, 230, 1440, 780, { kat: 1, p: .6, atesA: .32 });
   R.kat(2, .85, .5); BIZANS.sutun(R, 1000, 905, 190, 110); BIZANS.sutun(R, 1500, 905, 190, 110); BIZANS.perde(R, 1560, 1900, 200, 900, t, { bag: 1620, v: .66 });
   // taht ve Jüstinyen (derinde, küçük), iki danışman
   const JS = 420, oy = 870 - .3 * JS * KISI.yt('boyK', JUST.yas) + 10; BIZANS.taht(R, P3.jx, 900, .75, oy, 1);
@@ -51,7 +51,7 @@ pa('P003', 5.0, 'genis', (R, st) => { const t = st.t, k = ey(st, 'kacis', .5), b
 // P005 (11,8-14,0) geniş: iki sütunun arasından; vela panoları iki yanı örter; pencere önünde küçük, arkadan ışıklı Theodora; `sahne`de velalar perde gibi açılır
 pa('P005', 11.8, 'genis', (R, st) => { const t = st.t, s = ey(st, 'sahne', .6);
   R.havuz(960, 760, lerp(420, 900, s), { kar: .7, isi: .22, renk: '255,226,180', kat: 3 }); R.kenarIsik({ katlar: [3], d: 5, r: 700, a: 1, x: 960, y: 380 });
-  R.kat(0, .5, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 }); pencere(R, t, 760, 160, 1160, 860, { kat: 1, p: .5, sis: .55 });
+  R.kat(0, .5, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 }); pencere(R, t, 760, 160, 1160, 860, { kat: 1, p: .5, sis: .55, gemi: false });   // gemi direği küçük figürün başının arkasında mızrak gibi kesişiyordu
   R.kat(2, .7, 0); const g = R.g(); g.save(); g.globalAlpha = .35 * s; g.fillStyle = 'rgb(255,236,200)'; g.beginPath(); g.moveTo(760, 900); g.lineTo(1160, 900); g.lineTo(1500, 1200); g.lineTo(420, 1200); g.closePath(); g.fill(); g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0);
   R.kat(3, .8, .6); theo(R, { x: 1010, y: 900, boy: 400, f: -1, ruzgar: .1 * Math.sin(t) }, 0, false);
   // vela panoları (iki yan): `sahne`de iki yana açılır

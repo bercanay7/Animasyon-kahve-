@@ -33,7 +33,7 @@ const KAGIT = (() => {
     if (u >= 1) return;
     const a = E.out2(clamp(u / .35)), b = E.in2(clamp((u - .3) / .7)), sc = 1 + .28 * a + .5 * b, ty = -b * (o.cik ?? 1100), gx = (o.golgeX ?? 34) * (a + b * 2), gy = (o.golgeY ?? 48) * (a + b * 2);
     const m = new DOMMatrix([sc, 0, 0, sc, bx - bx * sc, by - by * sc + ty]);
-    R.kat(o.golgeKat ?? (o.izKat ?? 1), o.izP ?? 1, 0); const g = R.g(); g.save(); g.globalAlpha = .38 * (1 - b * .8); g.fillStyle = 'rgb(18,11,6)'; g.filter = `blur(${4 + 14 * (a + b)}px)`;
+    R.kat(o.golgeKat ?? (o.izKat ?? 1), o.izP ?? 1, 0); const g = R.g(); g.save(); g.globalAlpha = .32 * (1 - b * .8); g.fillStyle = 'rgb(18,11,6)'; g.filter = `blur(${2 + 5 * (a + b)}px)`;   // tur 05: büyük bulanık gölge patlama/çatışma okunuyordu
     for (const p of paths) g.fill(yolMat(p, new DOMMatrix([sc, 0, 0, sc, bx - bx * sc + gx, by - by * sc + ty * .35 + gy]))); g.restore();
     R.kat(o.ustKat ?? 6, 1, .6); const sol = o.solar ? 1 - E.in2(clamp((u - .45) / .55)) : 1; if (sol <= .01) return; const g2 = R.g(); R.koyu({ l: paths.map(p => yolMat(p, m)) }, { pay: o.pay ?? 4, payA: .45 * sol, renk: sol < 1 ? `rgba(24,19,15,${sol})` : undefined });
   }
@@ -169,7 +169,8 @@ const GEMI = (() => { const P = YOL;
     const govde = P.sp([[X(-260), y - 40 * s / 100 + sal], [X(-200), y + 26 * s / 100], [X(180), y + 26 * s / 100], [X(300), y - 70 * s / 100 + sal], [X(250), y - 60 * s / 100 + sal], [X(-250), y - 52 * s / 100 + sal]], true, .6);
     const dx = X(-20), dTop = y - 520 * s / 100, direk = P.poly([[dx - 7 * s / 100, y - 50 * s / 100], [dx + 7 * s / 100, y - 50 * s / 100], [dx + 5 * s / 100, dTop], [dx - 5 * s / 100, dTop]]);
     // eğik seren: kıçtan (alçak) pruvaya (yüksek); eğim ~32°
-    const s0 = [X(-230), y - 160 * s / 100], s1 = [X(250), y - 560 * s / 100], kal = 9 * s / 100, n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * kal, ny = n[1] / nl * kal;
+    const s0 = [X(-230), y - 345 * s / 100], s1 = [X(250), y - 745 * s / 100],   // seren direğe tepesinden asılır (tur 04/05: ortadan kesişme çapraz okunuyordu)
+    kal = 9 * s / 100, n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * kal, ny = n[1] / nl * kal;
     const seren = P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
     const g = o.gevsek || 0, yel = []; for (let i = 0; i <= 10; i++) { const u = i / 10, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); yel.push([px, py + (14 + 10 * Math.sin(u * 9)) * s / 100]); }
     for (let i = 10; i >= 0; i--) { const u = i / 10, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); yel.push([px - nx * 0, py + (40 + g * 70 * Math.sin(u * Math.PI) + 8 * Math.sin(u * 7 + t * 2) * g) * s / 100]); }
@@ -253,6 +254,6 @@ function pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y0,
   R.tonGrad(YOL.rect(x0 - 50, zy + h * .06, w + 100, h), .56, .68, zy, y1);
   if (o.gemi !== false) for (const [gx, gs] of [[x0 + w * .25, .16], [x0 + w * .5, .2], [x0 + w * .74, .17]]) GEMI.ciz(R, gx, zy + h * .2, w * gs / 1.0 * .5, t, { pay: 2, f: -1 });
   if (o.duman) BIZ.duman(R, x0 + w * .85, zy, .35, t, 7);
-  R.klipBitir(); R.sis(o.sis ?? .62, '214,200,176');
+  R.klipBitir(); R.cizgi(kl, o.pervaz ?? 16, .3, 1);   // pervaz: pencere çerçevesi (tur 05: kadın dışarıda gibi okunuyordu) R.sis(o.sis ?? .62, '214,200,176');
   R.kat(o.katCer ?? 1, o.p ?? .9, 0); }
 
