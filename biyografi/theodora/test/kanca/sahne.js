@@ -89,6 +89,7 @@ pa('P007b', 24.6, 'ayrinti', (R, st) => { const t = st.t, d = ey(st, 'olenlere',
   R.havuz(900, 760, 600, { kar: .3, isi: .1, renk: '255,226,180' });
   HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
   KAGIT.kaldir(R, ORTA.paths, ORTA.taban, 1, { ...IZ, izP: 1, izYol: ORTA.iz });
+  R.kat(2, 1, .8); R.koyu(YOL.poly([[860, 768], [966, 752], [968, 757], [862, 773]]), { pay: 2, payA: .4 }); R.ton(YOL.poly([[862, 768], [884, 765], [887, 782], [864, 786]]), .5, 1, { kw: 1.5 });   // yatık flama sopası (yedek)
   R.kat(5, 1, 0); HIPO.dumanPerde(R, t * .4, 690, 780, 1 - d, 9);
 }, { olenlere: [1.5, [820, 680, 160, 110]] }, [[0, { x: 900, y: 735, z: 4.6 }], [3, { x: 900, y: 735, z: 5.0 }]]);
 
@@ -119,8 +120,8 @@ function celenk(R, k, a) { const [bx, by] = k.bas, r = k.boy * .066, q = []; for
 pa('P010', 34.3, 'orta', (R, st) => { const t = st.t, u = ey(st, 'uc', .6), k2 = ey(st, 'kiz', .5);
   R.havuz(700, 520, 1100, { kar: lerp(.62, .35, u), isi: lerp(.05, .2, u), renk: '255,214,160' }); R.kenarIsik({ katlar: [2], d: 5, r: 1500, a: lerp(.1, .95, u), x: -200, y: 560 });
   HIPO.kumDuzey(R, t, { tribun: 'soluk', zy: 600 });
-  R.kat(2, 1, .8); const ks = [[620, 965, 1, .1, 'otur', 600], [1010, 990, -1, -.12, 'otur', 640], [1310, 1000, 1, -.04, 'dur', 640]].map(([x, y, f, be, poz, b]) => R.kisi({ ...KIZ, x, y, boy: b, f, poz, egim: poz === 'otur' ? -.08 * f : 0, basEgim: be + .04 * Math.sin(t * 1.3 + x), ruzgar: .12 * Math.sin(t * 1.7 + x), golge: false }));   // biri sağa, biri sola dönük oturur, üçüncüsü ayakta yana bakar (aynı yöne dönük yan yana diz çökme okunmasın)
+  R.kat(2, 1, .8); const ks = [[620, 892 + .3 * 600 * .6, -1, .06, 'yatak', 600, 0], [1130, 900 + .3 * 640 * .6, -1, -.1, 'yatak', 640, .12], [1380, 1000, 1, -.04, 'dur', 640, 0]].map(([x, y, f, be, poz, b, eg]) => R.kisi({ ...KIZ, x, y, boy: b, f, poz, egim: eg, basEgim: be + .05 * Math.sin(t * 1.3 + x), ruzgar: .15 * Math.sin(t * 1.9 + x), golge: false }));   // oturanların bacakları kumda önde uzanır (topuk üstünde diz çökme / namaz oturuşu okunmasın: tur 02 ve 03 okumaları)
   R.kat(3, 1, 0); for (const p of ks) { const [bx, by] = p.bas, r = p.boy * .066; const q = []; for (let i = 0; i < 9; i++) { const v = i / 8; q.push(YOL.ell(bx + (v - .5) * r * 1.9, by - r * .55 + Math.pow(Math.abs(v - .5), 1.5) * r * .8, r * .3, r * .16, (v - .5) * 1.4)); } for (const e of q) R.ton(e, lerp(.3, .86, k2), 1, { kenar: false }); }
   R.kat(4, 1.05, .5); R.ton(YOL.sp([[-400, 900], [300, 885], [900, 895], [1500, 882], [2400, 896], [2400, 1400], [-400, 1400]], true, .8), .72, 1, { kw: 4 });   // ön kum (bacaklar kumun önündeki tümseğin arkasında değil: düz kum şeridi)
-  R.kat(5, 1.1, 0); HIPO.kumTozu(R, t, 760, 980, .5);
+  R.kat(5, 1.1, 0); HIPO.kumTozu(R, t, 700, 1000, .9); HIPO.kumTozu(R, t * 1.4 + 3, 820, 1040, .7);
 }, { uc: [2.1, [460, 520, 1000, 420]], kiz: [3.4, [460, 420, 1000, 200]] }, [[0, { x: 960, y: 600, z: 1 }], [4.8, { x: 960, y: 610, z: 1.06 }]]);
