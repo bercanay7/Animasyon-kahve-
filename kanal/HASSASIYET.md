@@ -65,3 +65,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Neon okuması, Theodora kancası, 12 Aralık) **Gövdesi görünmeyen ince direk + eğik seren, yangın önünde:** darağacı okunur; tekne gövdesi ya da yelken görünür.
 - **Oturağı görünmeyen oturan figür (ayaklar boşlukta):** havada asılı beden okunur; oturak ve ayak basacak yer çizilir.
 - **Yere yatık düz siyah kama bacaklı, aynı yöne bakan oturan çocuklar:** hâlâ diz çökmüş sıra okunur; pozlar gerçekten farklı olur.
+- (Theodora yapım turu 08, 12 Aralık) **Üst üste binen halka kenarlı izler:** olimpiyat halkaları okunur.
+- **Kumda yatay uzanan bacak + dik gövde (küçük boy):** secde ya da devrilmiş beden okunur; oturan çocuk dizleri karnında çizilir.
+- **Eşit aralıklı, tek yöne dönük, aynı boy baş-omuz sıraları (tribün dahil):** küçük boyda namaz safı okunur; boy, aralık ve omuz açısı değişir, basamak çizgisi görünür.
