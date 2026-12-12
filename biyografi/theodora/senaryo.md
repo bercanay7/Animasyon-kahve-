@@ -123,7 +123,7 @@ J11 O günden beri Theodora'yı en çok iki portreden tanıyoruz: kahraman ve ib
 J12 Bugün bildiğimiz yüzü bile bir mozaik. Ravenna'da, hiç gitmediği bir şehirde. Başında taç, sırtında mor. (K29)
 
 ## K. Kefen
-K01 O meşhur cümle de belki onun değil. (K14)
+K01 Bugün güçlü bir kadının sözü diye paylaşılan o meşhur cümle de belki onun değil. (K14; kullanıcının okuması, 12 Aralık: sözün slogana dönmesi)
 K02 Theodora'dan dokuz yüz yıl önce, Sicilya'da bir tiran kuşatılmış. O da kaçmayı düşünüyor. (K13)
 K03 Bir dostu ona şunu söylüyor: "Tiranlık güzel bir kefendir." (K13, Diodoros 14.8.5)
 K04 Prokopios'un yazdığı sözde tek kelime farklı: tiranlık yerine hükümdarlık. (K14)
