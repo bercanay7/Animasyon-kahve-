@@ -49,7 +49,7 @@ Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
 - **P073 (tur 04, Ön sınama 1 yedeği):**
   - sütunun tepesi (başlık ve heykel) kadrajın üst kenarında kesilir; kalın gövde ve kaide kalır.
   - Ortak kitaplıkta sütun kalınlaştı, halkalar ikiye indi.
-- **Yabancı adların büyük harfi (merkez, 12 Aralık; Neon kalibrasyonu):** ekran yazısı ve damga `trBuyuk()` ile büyütülür (`gorsel/lib/core.js`, `YABANCI_AD` listesi). Yabancı yazımlı adlar noktasız I alır: JUSTINIANUS, PROKOPIOS, BELISARIUS, NIKA, HIPPODROM. Türkçe yazımlar Türkçe kuralla kalır: KONSTANTİNOPOLİS, HİPODROM, YEŞİLLER, GİZLİ KİTAP. Ön sınama 13'teki "NİKA!" bu yüzden **NIKA!** olur.
+- **Yabancı adların büyük harfi (merkez, 12 Aralık; Neon kalibrasyonu):** ekran yazısı ve damga `trBuyuk()` ile büyütülür (`gorsel/lib/core.js`, `YABANCI_AD` listesi). Yalnız Latin yazımıyla kalan adlar noktasız I alır: JUSTINIANUS, PROKOPIOS, BELISARIUS. Türkçede yerleşmiş yazımlar Türkçe kuralla büyür: **NİKA!** (merkez kararı), HİPODROM, KONSTANTİNOPOLİS, YEŞİLLER, GİZLİ KİTAP.
 - **P103 (tur 04, Ön sınama 25 yedeği):**
   - omuz altından kırpılır, baş kadraj dışında;
   - iki kenardaki mızrak uçları içe eğilir ama kesişmez.
