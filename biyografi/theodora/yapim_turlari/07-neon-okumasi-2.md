@@ -31,3 +31,13 @@ Tarih: 12 Aralık 2026.
 
 ## Ölçüm, v7
 - Senkron ±0,2 sn içinde 10/13 eylem (eski plan listesiyle). Eylemsiz en uzun aralık 3,6 sn. Donma yok.
+
+## Ek (merkez kararı, P003): pencere yangını sıcak gri; yarı değer manto yeniden ayarlandı
+- **Pencere yangını:** `pencere()` artık yangını yalnız sıcak gri kâğıtla çiziyor (`griAtes`, varsayılan açık). Ateş tonu ve kıvılcım yok. P003, P005 ve P006 pencerelerini kapsıyor.
+- **Ölçüm bulgusu:** v7'deki 0,18'lik "turuncu" yangın değildi.
+  - En doygun noktalar karenin en üst sırasında: altın mozaik friz ve sepya oda zemini (≈ 0,18–0,19).
+  - Asıl sorun yarı değer mantonun (0,09) odanın kendi zemininden soluk olmasıydı.
+- **Yarı değer:** rgb(62,42,68) → rgb(92,50,110).
+  - P003'te mor 0,20, oda 0,19 (7 ve 10 sn).
+  - P006'da tam değer 0,31; 15. saniyedeki sıçrama korunuyor (0,20 → 0,31).
+  - Mor, 15. saniyeye kadar kadrajdaki en doygun öğe. Fark küçük; Neon ya da kör okuma "mor ikinci planda" derse yarı değer bir kademe daha açılır.

@@ -185,12 +185,12 @@ const GEMI = (() => { const P = YOL;
 })();
 // ── ŞEHİR 532, gündüz (P001-P002): düz ve kırma çatılı yapılar; kubbe yok, sütun yok; eski bazilikanın kömürleşmiş, tüten yıkıntısı (alev yok) ──
 // yumuşak yangın (Sabit 2: yuvarlak dilli, sivri uzun dil yok): BIZ.yangin'in dil yüksekliği kısılır, uçlar geniş yuvarlak
-function yanginY(R, x0, x1, y, h, t, tohum = 1, A = 1) { const r = rng(tohum), n = Math.max(3, Math.round((x1 - x0) / 110)), dis = [], ic = [];
+function yanginY(R, x0, x1, y, h, t, tohum = 1, A = 1, gri = false) { const r = rng(tohum), n = Math.max(3, Math.round((x1 - x0) / 110)), dis = [], ic = [];
   for (let k = 0; k < n; k++) { const u = (k + .5) / n, cx = x0 + (x1 - x0) * u + (r() - .5) * 30, hh = h * (.5 + .9 * Math.sin(Math.PI * u) * (.5 + r() * .7)) * (1 + .14 * Math.sin(t * (3 + r() * 2) + k * 2.1)), w = (x1 - x0) / n * (.5 + r() * .3), yat = hh * (.22 + .1 * Math.sin(t * 1.5 + k)), sw = Math.sin(t * 2.6 + k) * 8;
     dis.push(YOL.sp([[cx - w, y + 40], [cx - w * .95, y - hh * .45], [cx - w * .55 + yat * .4 + sw, y - hh * .85], [cx + yat * .7 + sw, y - hh], [cx + w * .55 + yat * .6 + sw, y - hh * .82], [cx + w * .95, y - hh * .4], [cx + w, y + 40]], true, 1.0));
     if (k % 2 === 0) ic.push(YOL.sp([[cx - w * .5, y + 40], [cx - w * .3, y - hh * .4], [cx + yat * .4 + sw * .6, y - hh * .58], [cx + w * .3, y - hh * .38], [cx + w * .5, y + 40]], true, 1.0)); }
   const kutu = [x0 - 60, y - h * 1.1, x1 - x0 + 120, h * 1.1 + 40];
-  for (const q of dis) R.ton(q, .78, A, { kenar: false }); R.ates({ l: dis }, .3, { kutu, a: .24 * A }); R.ates({ l: ic }, .6, { kutu: [kutu[0], y - h * .6, kutu[2], h * .6 + 40], a: .34 * A });   // Neon 2: ölçüm p98 S·V ≤ ~.25 (mor tam .35)   // Neon 1: doygun turuncu morla yarışıyordu
+  for (const q of dis) R.ton(q, .78, A, { kenar: false }); if (gri) { for (const q of ic) R.ton(q, .86, A, { kenar: false }); return; } R.ates({ l: dis }, .3, { kutu, a: .24 * A }); R.ates({ l: ic }, .6, { kutu: [kutu[0], y - h * .6, kutu[2], h * .6 + 40], a: .34 * A });   // Neon 2: ölçüm p98 S·V ≤ ~.25 (mor tam .35)   // Neon 1: doygun turuncu morla yarışıyordu
   const rk = rng(tohum + 9); for (let i = 0; i < 14; i++) { const u = ((t * (.3 + rk() * .3) + rk()) % 1), kx = x0 + rk() * (x1 - x0) + u * u * 120, ky = y - h * .6 - u * 300; R.ates(YOL.ell(kx, ky, 3 * (1 - u * .6), 3 * (1 - u * .6)), 1, { a: (1 - u) * A }); } }
 const SEHIR532 = (() => { const P = YOL;
   // o.cok: ortadaki yapının çatı kirişi içe çöker (0..1); o.zy ufuk; o.sil (siyah kâğıt) ; o.olcek
@@ -224,8 +224,8 @@ const SEHIR532 = (() => { const P = YOL;
 })();
 
 // ── Kişiler (kanca ve sınamalarda ortak): Theodora (VURGU yarı/tam, takılar), Jüstinyen (koyu chlamys + yamuk tablion), pencere (solmuş yanan şehir) ──
-const V_TAM = 'rgb(124,58,150)', V_YARI = 'rgb(62,42,68)';   // VURGU tam / yarı değer (doymaz; P003-P006 açılışı)
-const vMix = u => { const a = [62, 42, 68], b = [124, 58, 150]; return `rgb(${a.map((x, i) => Math.round(lerp(x, b[i], u))).join(',')})`; };
+const V_TAM = 'rgb(124,58,150)', V_YARI = 'rgb(92,50,110)';   // yarı değer: tam değerin ~yarısı doygunluk·parlaklık, ama sepya oda zemininin (≈.18) üstünde (merkez, P003)   // VURGU tam / yarı değer (doymaz; P003-P006 açılışı)
+const vMix = u => { const a = [92, 50, 110], b = [124, 58, 150]; return `rgb(${a.map((x, i) => Math.round(lerp(x, b[i], u))).join(',')})`; };
 const THEO = { cins: 'k', yas: .5, donem: '532', imza: 'manto', sac: 'topuz' };
 const JUST = { cins: 'e', yas: .62, donem: '532', sapka: 'tac532' };
 const DAN = { cins: 'e', yas: .7, donem: '532' };
@@ -251,7 +251,7 @@ function just(R, o, isik = 0) { const k = KISI.yap({ ...JUST, ...o });
 function pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y0, kl = YOL.P(q => { q.moveTo(x0, y1); q.lineTo(x0, y0 + w / 2); q.arc(x0 + w / 2, y0 + w / 2, w / 2, Math.PI, 0); q.lineTo(x1, y1); q.closePath(); });
   R.kat(o.kat ?? 1, o.p ?? .9, 0); R.klipYol(kl);
   R.tonGrad(YOL.rect(x0 - 50, y0 - 50, w + 100, h + 100), .5, .72, y0, y1);
-  const zy = y0 + h * .62; for (const [a, b, hh, tt] of [[x0 + w * .02, x0 + w * .3, h * .2, 4], [x0 + w * .6, x0 + w * .85, h * .15, 5]]) yanginY(R, a, b, zy - h * .04, hh, t, tt, o.atesA ?? .5);
+  const zy = y0 + h * .62; for (const [a, b, hh, tt] of [[x0 + w * .02, x0 + w * .3, h * .2, 4], [x0 + w * .6, x0 + w * .85, h * .15, 5]]) yanginY(R, a, b, zy - h * .04, hh, t, tt, o.atesA ?? .5, o.griAtes !== false);   // merkez kararı: pencere yangını sıcak gri (yarı değer morun altında)
   { const r = rng(3); R.ton(YOL.P(q => { q.moveTo(x0 - 60, zy + h * .08); let x = x0 - 60; while (x < x1 + 60) { const bw = w * (.08 + r() * .12), bh = h * (.05 + r() * .12); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .12); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(x1 + 60, zy + h * .08); q.closePath(); }), .36, 1, { kw: 2 }); }
   R.tonGrad(YOL.rect(x0 - 50, zy + h * .06, w + 100, h), .56, .68, zy, y1);
   if (o.gemi !== false) for (const [gx, gs] of [[x0 + w * .25, .16], [x0 + w * .5, .2], [x0 + w * .74, .17]]) GEMI.ciz(R, gx, zy + h * .2, w * gs / 1.0 * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 });
