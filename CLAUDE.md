@@ -45,6 +45,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. Bu yüzden içinde yalnız **bug�
 - **Döngü ve dağıtım (kullanıcının kuralı, 12 Aralık; her iş için):** taslak → sert eleştiri → yeniden yazım; görüntüde render → izle → düzelt, iyileşme durana kadar. Merkez ve ana sohbet işin organizatörüdür: işi parçalara bölüp alt ajanlara ya da sohbetlere dağıtır, sonucu birbiriyle denetleyip geliştirir.
   - Model ve çaba seçimi merkezde: zor, yaratıcı ya da kritik iş (senaryo doruğu, sahne yönetimi, son kontrol) Fable ya da Opus, yüksek çaba; rutin iş (dosya düzeni, basit dönüşüm) düşük çaba. Fable kullanım limitini hızlı tükettiği için yalnız fark yaratacağı yerde. Seçimler `kanal/MODEL_SECIMI.md`'ye kısaca yazılır.
   - Kredi harcayan üretim ve yayın yine kullanıcıya sorulur.
+- **Antigravity ile izleme (kullanıcının isteği, 12 Aralık):** video, ses ve görsel işlerinin her denetim kapısında (animatik, render, teslim, kapak, miks) video Gemini 4 Neon ya da Carbon'a görüntü ve sesiyle izletilir: `izle` becerisi, `araclar/izle/`. Flash yok. Bulgular iddiadır, karede doğrulanır.
 - **Kurul ve puanlama yok (19 Kasım).**
 - **Alt ajanlar başkanın takdirinde (23 Kasım):** işi hızlandırmak ya da derinleştirmek için gerektiğinde açılır. "Var" ya da "yok" diye bir kural yok; ihtiyaç ölçüdür.
   - Açılırsa:
