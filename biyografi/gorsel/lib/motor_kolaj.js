@@ -89,7 +89,7 @@ const KOLAJ = (() => {
     resim(ad, kaynak, P, hedef, o = {}) { const im = GOR[ad]; if (!im) return; const l = L[kat]; l.kirli.ton = 1; const g = l.ton.g; g.save(); g.beginPath(); g.clip(P); g.globalAlpha = o.a ?? 1; g.globalCompositeOperation = o.mod || 'source-over';
       if (o.filtre) g.filter = o.filtre; const [sx, sy, sw, sh] = kaynak || [0, 0, im.width, im.height], [dx, dy, dw, dh] = hedef; g.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh); g.restore(); },
     // plan başına tek ışık havuzu (dünya koordinatı, p = 1): dışı kararır, içi ısınır; figür gölgeleri bu ışıktan düşer
-    havuz(x, y, r, o = {}) { R._havuz = { x, y, r, kar: o.kar ?? .55, isi: o.isi ?? .35, renk: o.renk || '255,196,120', kat: o.kat }; R._isik = [x, y]; },
+    havuz(x, y, r, o = {}) { R._havuz = { x, y, r, kar: o.kar ?? .55, isi: o.isi ?? .35, renk: o.renk || '255,196,120', kat: o.kat, parla: o.parla, huzme: o.huzme, t: o.t || 0 }; R._isik = [x, y]; },
     // koyu ön plan çerçevesi (ekrana yakın, yüksek paralaks): bitir'de en üste
     cerceve(fn) { R._cerceve = fn; },
     kisi(o) { const k = KISI.yap(o);
@@ -107,7 +107,17 @@ const KOLAJ = (() => {
       const havuzUygula = () => {      const hv = R._havuz; if (hv) { const zk = cam.z, sx = (W / 2 + (hv.x - cam.x) * zk) * RS, sy = (H / 2 + (hv.y - cam.y) * zk) * RS, sr = hv.r * zk * RS;
         let gr = ctx.createRadialGradient(sx, sy, sr * .35, sx, sy, sr * 1.6); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(12,8,6,${hv.kar})`);
         ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH);
-        ctx.globalCompositeOperation = 'screen'; gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr); gr.addColorStop(0, `rgba(${hv.renk},${hv.isi})`); gr.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH); ctx.globalCompositeOperation = 'source-over'; }
+        ctx.globalCompositeOperation = 'screen'; gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr); gr.addColorStop(0, `rgba(${hv.renk},${hv.isi})`); gr.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH);
+        const W2S = (x, y) => [(W / 2 + (x - cam.x) * zk) * RS, (H / 2 + (y - cam.y) * zk) * RS];
+        // v6 (Tur 12): hüzme: ışık kaynağından süzülen hacimli ışık (ekran kipinde, uca doğru söner) + içinde ağır süzülen toz zerreleri (tohumlu)
+        if (hv.huzme) { const [a, b, c, d] = hv.huzme.map(p => W2S(p[0], p[1])); ctx.save(); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.lineTo(...c); ctx.lineTo(...d); ctx.closePath(); ctx.clip();
+          const g2 = ctx.createLinearGradient((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (c[0] + d[0]) / 2, (c[1] + d[1]) / 2); g2.addColorStop(0, `rgba(${hv.renk},.26)`); g2.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = g2; ctx.fillRect(0, 0, DW, DH);
+          const r = rng(91); ctx.fillStyle = `rgba(${hv.renk},.75)`; for (let i = 0; i < 70; i++) { const u = r(), v = r(), sp = .02 + r() * .03, ph = r() * 6.28, uu = (u + hv.t * sp) % 1, vv = v + .03 * Math.sin(hv.t * .7 + ph);
+            const x = a[0] + (d[0] - a[0]) * uu + (b[0] - a[0]) * vv, y = a[1] + (d[1] - a[1]) * uu + (b[1] - a[1]) * vv; ctx.beginPath(); ctx.arc(x, y, (1 + r() * 1.6) * RS, 0, 6.283); ctx.fill(); }
+          ctx.restore(); }
+        // v6: parıltı: kaynağın kendisi parlar (kandil alevi, pencere): küçük, yoğun, ekran kipinde
+        if (hv.parla) { const [px, py] = W2S(hv.parla.x, hv.parla.y), pr = hv.parla.r * zk * RS; const g3 = ctx.createRadialGradient(px, py, 0, px, py, pr); g3.addColorStop(0, `rgba(${hv.renk},${hv.parla.a ?? .55})`); g3.addColorStop(.4, `rgba(${hv.renk},${(hv.parla.a ?? .55) * .35})`); g3.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = g3; ctx.fillRect(0, 0, DW, DH); }
+        ctx.globalCompositeOperation = 'source-over'; }
       };
       for (const [li, l] of L.entries()) { if (!l.kullan) { if (R._havuz && R._havuz.kat === li) havuzUygula(); continue; } const kir = l.kirli;
         const parca = [kir.ton && l.ton.c, kir.kenar && l.kenar.c, kir.siyah && l.siyah.c].filter(Boolean);

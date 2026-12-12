@@ -243,11 +243,5 @@ const KALABALIK = (() => {
         R.ates(P.sp([[mx + dx - s * .45, my + s * .1], [mx + dx - s * .3 + yat * .3, my - hh * .5], [mx + dx + yat, my - hh], [mx + dx + s * .1 + yat * .4, my - hh * .45], [mx + dx + s * .45, my + s * .1]], true, 1.15), .75, { kutu: [mx - s * 1.5, my - s * 3, s * 4, s * 3.2] }); } }
     return mesaleler;
   }
-  // Hipodrom içi: kademeli tribünler (kemer + basamak), sağda kathisma (imparator locası, sütunlu balkon), spina'da dikilitaş ve bükülü sütun, kum pist
-  function hipodrom(R, t, o = {}) {
-    const zy = o.zy ?? 880;
-    for (let k = 0; k < 5; k++) { const y = 200 + k * 110; R.ton(YOL.rect(-400, y, 2800, 70), .3 + k * .05, 1, { tram: .2 }); R.ton(YOL.rect(-400, y + 70, 2800, 40), .2 + k * .05, 1, { kenar: false }); }
-    R.ton(YOL.rect(-400, zy - 120, 2800, 600), .62, 1, { kenar: false });   // kum
-  }
-  return { serit, hipodrom };
+  return { serit };
 })();

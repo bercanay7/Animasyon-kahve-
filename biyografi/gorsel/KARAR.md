@@ -1,6 +1,43 @@
-# Karar: biyografi serisinin görsel dili (12 Aralık; 6 tur)
+# Karar: biyografi serisinin görsel dili (12 Aralık; 12 tur)
 
-**Seçilen dil: arşiv kolajı.** Her kare masaya yapıştırılmış kesik kâğıtlardan kurulur: sıcak arşiv paleti, her parçada ince açık kesim kenarı ve katman gölgesi, siyah kâğıttan kesilmiş koyu siluet figür (birleşik dış konturda fildişi kesim payı), tek vurgu rengi (film başına bir renk; giysi boyunda bir imza nesnesinde), belge zemini (silik okunmaz el yazısı), yer ve yıl için damga. Turların kaydı: `turlar/01`–`06`. Motor önerisi: `MOTOR_SECENEKLERI.md`. Araçlar: `ARACLAR.md`.
+**Seçilen dil: arşiv kolajı.** Her kare masaya yapıştırılmış kesik kâğıtlardan kurulur: sıcak arşiv paleti, her parçada ince açık kesim kenarı ve katman gölgesi, siyah kâğıttan kesilmiş koyu siluet figür (birleşik dış konturda fildişi kesim payı), tek vurgu rengi (film başına bir renk; giysi boyunda bir imza nesnesinde), belge zemini (silik okunmaz el yazısı), yer ve yıl için damga. Turların kaydı: `turlar/01`–`12` (Tur 7'den sonrası merkezin ve Fable'ın zenginlik okumasıyla: `turlar/07-fable-ve-merkez-okumasi.md`). Motor önerisi: `MOTOR_SECENEKLERI.md`. Araçlar: `ARACLAR.md`.
+
+## 0. Tur 7–12: zenginlik katmanı (merkezin yeniden açtığı çalışma)
+Başlangıç bulgusu (Fable ve merkez): dil Marcus ve Ölümsüzlük karelerinden belirgin yoksul. Ölçüt üç sabit kare oldu (532 açılış, saray içi, belge), her turda iki başvuruyla yan yana (`tools/zenginlik.py`). Son durum (`kareler/tur12/zenginlik_tur12.jpg`):
+
+| kare | Ölümsüzlük P23 | Marcus C1_2 |
+|---|---|---|
+| 532 açılış | daha zengin | denk |
+| saray içi | daha zengin | denk (bizde katman, doku, derinlik; onda tek sıcak odak ve karakterli figür) |
+| belge | denk | (karşılaştırılabilir değil: yakın plan) |
+
+Dilin yeni parçaları (her biri ilgili turun dosyasında):
+- **Malzeme (Tur 7):**
+  - kalın lifli kesim payı (figürde 11 px, mimaride ince ve soluk);
+  - kâğıt lifi ve tram dokusu;
+  - gerçek kamu malı malzeme: Met CC0, `VARLIKLAR.md`. Gravür gök, harita, el yazısı, mozaik taşı, 16. yy kadife.
+- **Işık (Tur 7, 11, 12):**
+  - plan başına tek ışık havuzu ve koyu ön plan çerçevesi;
+  - figür gölgesi ışığın tersine düşer; zemin değeri sahneye göre değişir;
+  - ateş için ikinci sıcak ton (`R.ates`);
+  - siyah kâğıdın ışığa bakan kenarı yanar (`R.kenarIsik`);
+  - kaynak parlar, hüzme ve toz (`havuz({ parla, huzme, kat })`). Havuz figür katmanından önce kesilebilir: figür koyu kalır.
+- **Kit v2 (Tur 8):**
+  - iç kesik çizgiler (kıvrım, yaka, kemer, yen, saç teli);
+  - **el yok: yen (kol ağzı), gölge ya da kalem ucu**;
+  - ayak etek içinde;
+  - yaşla değişen etek ve başlık;
+  - Bizans diademi + geniş mücevher yaka (`tac532`, `yaka`). Diadem bandı başın yuvarlağının içinde, taşlar vurgu renginde.
+- **Derinlik ve kalabalık (Tur 9):**
+  - 8 katman, `R.sis` ile atmosferik açılma;
+  - `KALABALIK.serit`: kesik kâğıt şeritten kademeli kalabalık. Baş dalgası, profil burunları, eğik sopa, rüzgârla yatan meşale;
+  - `BIZ.uzak` ufuk, `BSET.enfilad` iç içe odalar.
+- **Renk (Tur 10):**
+  - sıcak iç mekâna karşı tek serin alan (pencere göğü);
+  - gerçek kumaş (kadife) ikinci renk;
+  - dama döşeme.
+- **Duruş (Tur 12):** zenginlik hedefi tuttu, getiri azaldı, fazlası tek odağı bozuyor. Kalan fark figür işçiliği; bkz. Açık kalanlar.
+- Render 290 ms/kare dolayında (Tur 7 ölçümü). Senkron 532 açılışta 7/9 ±0,2 sn (`turlar/olcum/tur9_acilis_senkron.json`).
 
 ## Neden bu dil (Tur 1'de üç aday, aynı ses ve aynı sahne)
 - **Küçük boyda en okunur:** 480 genişlikte figür/zemin ayrımı ve vurgu alanı en yüksek (P2: kolaj 61 px, sessiz film 45, baskı 30; son dille 721 px).
@@ -30,7 +67,7 @@
 - **Dönem kostümü** `donem`: `532` (kadın sütun elbise; erkek tunik + chlamys), `1600`, `1816`, `1870`, `1920`, `cubbe` (erkek, baldırda biter: kadın elbisesi okunmasın), `cocuk`. Başlık `sapka`: `tac`, `tac532` (kısa sarkan inciler), `fotr`, `bere`.
 - **Poz:** `dur`, `yuru`, `kos` (`araclar/hareket` çözücüsü, ayak kaymaz), `otur`, `yatak` (bacaklar yorgan altında düz, üst gövde `egim` ile yastığa); kollar `kolO`/`kolA` = [omuz, dirsek], dirsek hep biraz bükük.
 - **İmza nesnesi** `imza`: **giysi boyunda olmalı** (Tur 3–4 ölçümü): `atki` (omuz + bele inen uçlar), `pelerin` (gövdenin ARKASINDA, `arka` katmanı), `sal`; küçük nesne (`toka`, `bros`) yalnız yakın planda ikinci işaret. Ad ilk geçtiğinde siluet + imza nesnesi (yazı levhası değil); imza sözcükte karanlıktan ışığa çıkar.
-- **Yakın plan el** `KISI.el`: ön kol + avuç + kıvrık parmak kütlesi + başparmak (+ tüy kalem). Kod için zayıf: kadraj kenarında küçük tut, nesneyi (kalem, taç) açık zeminde büyük ver.
+- **El gösterilmez (Tur 8):** `KISI.yen` (kol ağzı; nesne yen ağızları arasında), gölge ya da kalem ucu. `KISI.el` yalnız arşiv için duruyor (yakın planda kaba).
 - **Gerçek kişiye benzeyen yüz yok:** yüz çizilmez; profilde küçük burun/çene çıkıntısı; göz yok.
 - Kit sayfaları: `kareler/tur2/kit_kadin_yas.jpg`, `kareler/tur2/kit_erkek_otur_532_el.jpg` (canlı: `kit.html?v=yas|erkek|donem|yuru|tur2`).
 
@@ -61,11 +98,25 @@
 - Yaprağı dökülen ağacın tepesinde kalan küçük top: direkte baş.
 - Omuz hizasında öne uzanan düz kol (tomara, boş el): selam; kol bel/masa hizasında bükük.
 - 532 için doğru bilgi: bugünkü kubbeli Ayasofya 537'de bitti; 532 siluetinde büyük kubbe çizilmez (Hipodrom, dikilitaş, bazilika çatıları).
+- (Tur 7–12)
+  - **İnce uzun sütun + tepede küçük kütle minare okunur:** Konstantin sütunu kalın porfir gövde, kaide ve heykel.
+  - **Başı açık heykel + uzun asa ölüm meleği okunur:** asa yok.
+  - **Bebas büyük harf yazıdır:** küçük "ş" küçük kalıyordu ("YAş"). Etiket ve damgada `toLocaleUpperCase('tr')`.
+  - **Beyaz sivri alev dişi diş ya da bıçak okunur:** alev iki sıcak tonlu, yuvarlak dilli.
+  - **Önde sık dikey korkuluk film şeridi okunur:** ön çerçeve çatı sırtı ya da kalabalık.
+  - **Dikey giysi çizgisi + kemer haç okunur.**
+  - **Köşeli düz tepe + nokta sırası ("Frankenstein başı", cıvata) okunur;** üç beyaz taş da "beyaz göz" okunur. Taç ve bant başın yuvarlağı içinde, taşlar renkli.
+  - **Kalabalık + koni alev + binaya dönük sıra mum alayı ya da nöbet okunur:** alev yatık ve düzensiz, başlar farklı yönlere, sıra düzensiz, eğilme yok.
+  - **Kadife madalyonu (dikey sap + halka) halkalı haç okunur:** kırpım dışı.
+  - **Kazul (rahip giysisi) kumaşları malzeme olarak bile alınmaz.**
 
 ## 6. Açık kalanlar
 - **Theodora'nın vurgu rengi:** imparatorluk moru (pelerin) mi, ilk karedeki yangının kehribarı mı? Tek renk kuralı ikisini birden taşımaz. Mor seçilirse alev açık kâğıt + ışık halesiyle verilir (Tur 3a: okunuyor ama zayıf). Karar senaryo tarafının (ilk kare ateş mi, kadın mı?).
-- **El yakın planı** hâlâ kaba; kadraj çözümüyle yaşanacak. Gerçek çözüm 3B manken yolu (`kanal/motorlar/manken-cizim.md`), ayrı karar.
-- **Kalabalık** (Hipodrom, Nika isyanı) bu turlarda sınanmadı: kitte tek tek figür var; sıra/yığın düzeni ve "namaz safı" taraması gerekir.
+- **Figür işçiliği (Marcus'a karşı kalan tek fark):** figüre yüz ayrıntısı ya da renkli giysi vermek dilin kendisini değiştirir. Dil şu an koyu siluet, göz yok, el yok. Merkezin ya da kullanıcının kararı; önerim:
+  - siluet kalsın;
+  - yalnız ana kişinin giysisinde vurgu rengi kumaş (gerçek malzeme dokusuyla) denensin.
+  - El ve yüz için gerçek çözüm 3B manken yolu (`kanal/motorlar/manken-cizim.md`), ayrı karar.
+- **Kalabalık** Tur 9'da kuruldu (Nika: yanan şehrin önünde üç kademe). Hipodromun içi (tribün + kathisma) ve kalabalığın içinden tek figüre iniş henüz sınanmadı.
 - **Kadın 6. yy kostümü** yalnız kit sayfasında denendi (sahnede erkek imparator); Theodora'nın oturma/ayakta konuşma pozları ilk bölümde sınanmalı.
 - **Fable izleyici okuması ve sessiz okuma testi** yapılmadı (bu çalışmada ajan açılmadı); kareleri plan listesini görmemiş biri okumalı.
 - **Ses modeli karşılaştırması** (eleven_v4 / v3 / multilingual_v2) kredi ister: `ARACLAR.md`.

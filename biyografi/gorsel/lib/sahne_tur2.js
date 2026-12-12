@@ -78,7 +78,7 @@ plan('Q4', 'B02@yazıyor-0.25', 'ayrinti', (R, st) => {
 // ── Q5 orta: imparator zehirden korkar; kapıda kızı belirir; "önce" şişeyi kızın yönüne iter ──
 plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  R.havuz(460, 420, 820, { kar: .5, isi: .22, renk: '255,214,150' });
+  R.havuz(460, 420, 820, { kar: .55, isi: .26, renk: '255,214,150', t, kat: 0, parla: { x: 440, y: 300, r: 260, a: .5 }, huzme: [[340, 200], [540, 200], [1060, 900], [560, 900]] });   // v6 (Tur 12): pencere parlar, hüzme döşemeye iner, içinde toz
   R.kenarIsik({ katlar: [1], d: 5, r: 1500, renk: '255,224,170', a: .9 });   // v5 (Tur 11): pencereye bakan kenarlar   // v3: tek ışık havuzu (soldaki pencere); figür gölgeleri sağa düşer
   R.kat(0, .5, 0); BSET.sarayIc(R, t, { pencereler: [340], harita: [1420, 170, 300, 210], manzara: true, doseme: true }); BSET.kadife(R, 690, 110, 330, 380, t); R.sis(.1, '236,214,170');   // v5 (Tur 10): serin pencere, dama döşeme, kadife duvar örtüsü   // v4: arka duvar hafif açılır (figürlerden ayrılır)
   // arka kapı: kızı'da aralanır, ışık kaması; eşikte küçük Elina (toka)

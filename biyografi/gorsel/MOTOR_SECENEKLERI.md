@@ -48,4 +48,14 @@ Ortak çekim sistemi ve ölçüm araçlarının (24 kopya) tek bir ortak kitapl�
 3. **Kolaj ressamı v2** (`lib/motor_kolaj.js`): kâğıt kenarı ve katman gölgesi kolaj kimliğini verdi; 4,2 kat hız.
 4. **Kamera modülü** (eğrili anahtar kare + paralaks): eylemden önce duran kamera; "kamera eylemi örtüyor" bulgusunu kapattı.
 
+5. **Zenginlik eklentileri (Tur 7–12, aynı ressam sözleşmesi içinde, motor değiştirmeden):**
+   - atmosferik sis;
+   - katmana göre kesilen ışık havuzu;
+   - ışık kenarı;
+   - hüzme ve parıltı;
+   - kademeli kalabalık şeridi;
+   - gerçek kamu malı malzeme (`R.resim`).
+   
+   Yan yana karşılaştırmada üç karenin üçü Marcus ve Ölümsüzlük başvurularından en az biriyle denk ya da daha zengin; başlangıçta üçü de yoksuldu. Öneri (2) değişmedi. Tur 9'da kalabalık kesik kâğıt şeritle 2B'de çözüldü; 3B manken gerekmedi.
+
 Ölçümler ve tur ayrıntısı: `turlar/`, `KARAR.md`, araç karşılaştırması `ARACLAR.md`.
