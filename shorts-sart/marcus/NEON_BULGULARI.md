@@ -10,4 +10,4 @@ Doğrulanmadı ya da bizim sorunumuz değil:
 - 27 sn Yunanca parşömen altyazının arkasında ama üst üste binmiyor: değişiklik yok.
 - Kalibrasyon kopyasındaki son cümle kesilmesi, bozuk kopyayı üretirken sesi kaydırmamızdan.
 
-Durum: düzeltme ve yeniden render kullanıcının onayını bekliyor (yayın 21 Aralık).
+Durum (12 Aralık): ikisi de düzeltildi; ardından Neon'la altı turluk düzeltme döngüsü (ve Carbon ikinci göz, karaoke senkronu ölçümü): `neon_turlari/01.md`–`06.md`.
