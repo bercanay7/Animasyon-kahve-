@@ -75,3 +75,9 @@ Toplam: 1 tuttu, 2 kısmen, 2 tutmadı. Eşik henüz yok.
 - **Bedel:** kaçış. Sokrates kalıp öldü; Aristoteles kaçtı, bir yıl sonra sürgünde öldü. Kaçış korkaklık değil bir seçimdi, ama bedelsiz değildi: okulunu, şehrini, kitaplarını geride bıraktı. (Eğilim 1: değer düşüncenin kendisi; romantizm yok, eğilim 2.)
 - **Rahatsız eden:** bugün en çok paylaşılan Aristoteles sözü ("Mükemmellik bir eylem değil, alışkanlıktır") onun değil; Will Durant'ın 1926'daki özeti. Eğilim 5'in Seneca'dan ve Marcus'tan farklı bir yüzü: burada sorun koparılmak değil uydurulmak.
 - **Başkanın kendi uyarısı:** Aristoteles de bir hükümdarın (İskender) hocasıydı. Seneca–Neron okumasına (eğilim 3) çok yakın; seride tekrar olur, ana okuma yapılmaz, en çok bir cümle.
+
+### Theodora (12 Aralık): başkanın tahmini (sormadan önce)
+- **Göz:** Theodora, ama "kahraman imparatoriçe" değil: yalnız düşmanının (Prokopios) kaleminden tanıdığımız kadın. (Eğilim 5: bir insanın bağlamından koparılması; Aristoteles'teki Durant sözüne yakın.)
+- **Bedel:** "kalmak" kararının faturası Hipodrom'daki otuz bin kişiye kesiliyor; Theodora'nın onuru başkalarının hayatıyla ödeniyor. (Eğilim 1'in tersi yüzü: değer için ödenen bedel bu kez ödeyenin değil.)
+- **Rahatsız eden:** "hükümdarlık güzel bir kefendir" sözünün bugün güçlü kadın sloganı gibi paylaşılması; söz büyük ihtimalle o odada bile duyulmadı. (Eğilim 5 + 6: izleyiciyi alkışlayan seyirci yapmamak.)
+- Senaryonun bugünkü bakışı (ana sohbet yazdı, kullanıcıya sorulmadan): göz o gün ölenler ("ben o odadaki cesarete değil, bu sayıya bakıyorum"), okuyucu Prokopios.
