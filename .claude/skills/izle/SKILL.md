@@ -1,0 +1,20 @@
+---
+name: izle
+description: Bir videoyu (render, animatik, teslim kopyası) Gemini 4 Neon'a Antigravity CLI üzerinden görüntü ve sesiyle birlikte izletip render kontrolü ya da izleyici okuması almak. Render sonrası denetimde, sesli animatik okumasında, Fable okumasının yanında ikinci göz olarak kullan. Deneme aşamasında; zorunlu değil.
+---
+
+# izle (deneme, 12 Aralık)
+
+Ayrıntı ve kalibrasyon: `araclar/izle/README.md`.
+
+1. Giriş kontrolü: `HOME=/tmp/claude-0/agy/agy_home /tmp/claude-0/agy/agy_bin/agy login --status`. Yoksa README "Kurulum". Giriş kodu kullanıcıdan gelir; şifre ya da kalıcı anahtar sohbete yazdırılmaz.
+2. İstem dosyası seçilir ya da yazılır (render için `araclar/izle/istem_render.txt`).
+3. Çalıştır (uzun sürer; arka planda): `araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md`
+4. Çıktıdaki her bulgu doğrulanır: kare (`ffmpeg -ss T -i V -frames:v 1`) ya da ses. Bulgu iddiadır.
+5. Doğrulanan bulgu üretim listesine; yeni simge `kanal/HASSASIYET.md`'ye; Neon'un isabeti ve kaçırdığı `araclar/izle/README.md` tablosuna.
+
+Sınırlar:
+- Saniye altı kaymayı göremez (1 kare/sn); o ölçüm bizim araçlarımızda kalır.
+- YouTube bağlantısını izleyemez.
+- Kredi harcamaz (kullanıcının Pro aboneliği), ama yavaştır: 43 sn ≈ 3 dk.
+- "Her video, ses ve görsel işte zorunlu" diye bir kural yok (kullanıcının kararı, 12 Aralık). Fark yarattığı yerde kullanılır.

@@ -1,0 +1,36 @@
+# izle: videoyu Gemini 4 Neon'a izletmek (12 Aralık, deneme)
+
+Kullanıcının isteği: render kontrolünü kare kesmeden, videoyu bir izleyici gibi görüp duyan bir modelle yapmak.
+
+Yol: Antigravity CLI (`agy`, Google) + kullanıcının Google AI Pro girişi + **Gemini 4 Neon**. Video `read_file` ile çok kipli girdi olarak açılır: görüntü saniyede 1 kare, ses baştan sona.
+
+## Kullanım
+```
+araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini 4 Neon (High)"]
+```
+- Hazır istem: `istem_render.txt` (render kontrolü).
+- Yeni görev için istem dosyası yazılır: izleyici okuması, kanca okuması, bir sahnede ne anlaşıldığı vb.
+- Süre: 43 sn'lik Shorts ≈ 3 dk. Uzun videoda `IZLE_SURE` (sn) büyütülür.
+- Çıktı **iddiadır**: her bulgu karede (`ffmpeg -ss … -frames:v 1`) ya da ses düzeyinde doğrulanır.
+
+## Ne yakalar, ne kaçırır (kalibrasyon, Marcus Shorts'un bilerek bozulmuş kopyası)
+| Konulan hata | Neon (read_file) | Gemini 3.6 Flash (API, ücretsiz) |
+|---|---|---|
+| 20–23 sn donuk kare | buldu (20–22) | kaçırdı |
+| 30–32,5 sn sessizlik | buldu (30–32), kesilen kelimeyi de yazdı | kaçırdı |
+| Baştan sona 0,6 sn ses kayması | kaçırdı ("1 kare/sn ile emin değilim") | kaçırdı |
+| (konulmamış) altyazıda AURELİUS, TYWİN LANNİSTER | **buldu**; merkez ve Fable kaçırmıştı | kaçırdı |
+
+Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un işi değil: o, bizim ölçümümüzde kalır (kelime zamanları, `alt_bant.js`, sessizlik taraması).
+
+## Tuzaklar
+- Neon'a serbest bırakılırsa ffmpeg ile kare çıkarma yoluna giriyor ve yavaşlıyor (43 sn'lik Shorts 14 dk'da bitmedi). Betik bu yüzden `read_file` dışındaki yolu yasaklıyor.
+- YouTube bağlantısından izleyemiyor, yalnız sayfa metnini okuyor. Yayınlanmış videolar için mp4 gerekir.
+- Ücretsiz API anahtarında Neon ve Carbon'un kotası 0. API yolu (`generativelanguage.googleapis.com`, ağ sırrı Default ortamda) yalnız Flash'la çalışıyor; Pro üyelik API'ye geçmiyor.
+- Komutlar `--sandbox` içinde çalışıyor; izin listesi `agy_home/.gemini/antigravity-cli/settings.json`.
+
+## Kurulum (kap yeniden başlarsa)
+1. Resmî betik okunur ve kurulur (ikili SHA512 ile doğrulanıyor): `https://antigravity.google/cli/install.sh`, `--dir /tmp/claude-0/agy/agy_bin`.
+2. **Giriş:** `HOME=/tmp/claude-0/agy/agy_home agy login --no-browser`. Basılan bağlantı kullanıcıya verilir. Kullanıcının getirdiği tek kullanımlık kod beklenen sürecin girdisine yazılır (FIFO). Kod PKCE'li olduğu için doğrulayıcı olmadan işe yaramaz; şifre ya da kalıcı anahtar sohbete hiç yazdırılmaz.
+3. `agy login --status` → "Google AI Pro" görülmeli.
+- Giriş bilgisi depoya girmez (`/tmp/claude-0/agy/agy_home`).

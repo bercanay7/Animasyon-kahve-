@@ -1,0 +1,7 @@
+Görev: render kontrolü (Zaman Kuryesi kanalı, Türkçe animasyonlu anlatım). Yalnız gerçek bulguları zaman damgasıyla listele:
+1. Ses ile görüntü ya da ekran yazısı kayması; donuk kare; sessiz bölüm; seslendirmede kesilme ya da yanlış telaffuz.
+2. Ekran yazısında ve altyazıda yazım hatası. Türkçe büyük harf tuzağı: yabancı özel adlarda noktalı İ olmaz (AURELIUS, TYWIN); Türkçe kelimede Ş, Ğ, İ, Ç, Ö, Ü eksik olmaz.
+3. Küçük boyda ya da bir an için başka bir şey okunabilecek şekil: haç, hale, namaz safı, darağacı, kan, Kâbe çağrışımı, selam, minare.
+4. Müziğin konuşmayı bastırması; ani ses sıçraması.
+5. Alt bantta (altyazı yeri) ekran yazısı.
+Her madde: zaman, sorun, önerilen düzeltme. Hiçbir şey bulamadığın başlığa "yok" yaz.
