@@ -68,7 +68,7 @@ const KISI = (() => {
     const yas = o.yas ?? .45, cins = o.cins || 'k', f = o.f || 1, donem = o.donem || (yas < .2 ? 'cocuk' : '1600');
     const S = (o.boy || 400) * yt('boyK', yas), X = o.x || 0, Y = o.y || 0;
     const T = p => [X + p[0] * S * f, Y + p[1] * S];
-    const koyu = new Parca(), acik = new Parca(), vurgu = new Parca(), arka = new Parca(), ic = new Parca();   // ic (v2): siluetin üstüne açık iç kesik çizgiler (kıvrım, yaka, kemer, yen, saç teli)
+    const koyu = new Parca(), acik = new Parca(), vurgu = new Parca(), arka = new Parca(), ic = new Parca(), ic2 = new Parca(), ust = new Parca(), ustAcik = new Parca();   // ic2 (v5): vurgu kumaş üstünde koyu kıvrım; ic (v2): siluetin üstüne açık iç kesik çizgiler (kıvrım, yaka, kemer, yen, saç teli)
     const cizI = pts => { const q = new Path2D(); sp(q, pts.map(T), false, .8); ic.addPath(q); }, cizW = pts => { const q = new Path2D(); sp(q, pts, false, .8); ic.addPath(q); };   // arka: gövdenin ARKASINDA kalan vurgu (pelerin)
     const add = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts.map(T), cl, k); P.addPath(q); };
     const addW = (P, pts, cl = true, k = .85) => { const q = new Path2D(); sp(q, pts, cl, k); P.addPath(q); };   // dünya noktaları (bp çıktısı)
@@ -123,22 +123,20 @@ const KISI = (() => {
         addW(koyu, [[-.2, -1.08], [-.95, -.8], [-1.22, -.1], [-1.3 - r2 * .2, .9], [-1.38 - r2 * .9, uz * .82], [-1.1 - r2 * 1.3, uz], [-.6 - r2 * .8, uz * .9], [-.32, uz * .6], [-.12, 1.2], [-.08, .5], [-.2, -.3]].map(([x, y]) => bp(x, y)), true, .8);
       }
       if (sc.topuz > .02) { const r = .38 * sc.topuz; ell(koyu, bp(-.86, -.32), r * basR * S, r * basR * S * .92); if (r > .2) cizW([[-.62, -.6], [-.86, -.66], [-1.08, -.4]].map(([x, y]) => bp(x, y))); }
-      if (sc.kapak > .5) cizW([[.4, -.96], [-.1, -.86], [-.6, -.56], [-.82, -.1]].map(([x, y]) => bp(x, y)));   // v2: saç teli kesiği
+      if (sc.kapak > .5 && o.sapka !== 'tac532') cizW([[.4, -.96], [-.1, -.86], [-.6, -.56], [-.82, -.1]].map(([x, y]) => bp(x, y)));   // v2: saç teli kesiği
       if (sc.sakal > .3) { cizW([[.6, .5], [.5, .86], [.2, 1.0]].map(([x, y]) => bp(x, y))); }
       if (sc.sakal > .02) { const s = sc.sakal; addW(koyu, [[.7, .4], [.82, .78 + .3 * s], [.4, 1.12 + .35 * s], [-.1, 1.0 + .2 * s], [-.2, .7], [.3, .55]].map(([x, y]) => bp(x, y))); }
     }
     if (cins === 'k' && yas > .82 && !o.sapka && !o.sac) { addW(koyu, [[-.2, -1.06], [-.9, -.84], [-1.08, -.3], [-.9, -.12], [-.5, -.5], [.1, -.86]].map(([x, y]) => bp(x, y)), true, .8); cizW([[.1, -.86], [-.5, -.5], [-.9, -.12]].map(([x, y]) => bp(x, y))); }   // v2: yaşlı kadın: başın arkasında küçük başlık (yüz, kulak, ense açık: başörtüsü okunmasın)
     // şapka / taç
-    if (o.sapka === 'tac532') { // v3 (Tur 7): Bizans diademi: alın bandı biçiminde, dikdörtgen ve yuvarlak taş sırası (açık), üstte inci dizisi; şakaktan kısa sarkan inci (2); sivri diş yok
-      addW(koyu, [[-1.0, -.1], [-.9, -.44], [-.3, -.6], [.4, -.58], [.86, -.4], [.98, -.08], [.2, -.22], [-.4, -.22]].map(([x, y]) => bp(x, y)), true, .5);   // v4 (Tur 9): başı saran alın bandı başın yuvarlağının içinde (köşeli düz tepe 'Frankenstein başı' okunuyordu)
-      for (let i = 0; i < 3; i++) { const u = i / 2, c = bp(-.4 + u * .9, -.4 + Math.abs(u - .5) * .1);   // v4: üç taş, aralıklı, vurgu renginde (beyaz noktalar 'cıvata' ya da 'beyaz göz' okunuyordu: karikatür kuralı)
-        const q = new Path2D(); if (i !== 1) q.ellipse(c[0], c[1], basR * S * .08, basR * S * .1, 0, 0, TAU); else q.rect(c[0] - basR * S * .09, c[1] - basR * S * .11, basR * S * .18, basR * S * .22); vurgu.addPath(q); }
-      cizW([[-.86, -.42], [-.3, -.58], [.4, -.56], [.84, -.38]].map(([x, y]) => bp(x, y))); cizW([[-.92, -.14], [-.4, -.24], [.2, -.24], [.92, -.1]].map(([x, y]) => bp(x, y)));   // bandın iki kenarı iç kesik
-      for (let i = 0; i < 7; i++) ell(koyu, bp(-.6 + i * .2, -.6 + Math.abs(i - 3) * .035), basR * S * .05, basR * S * .05);   // bant üstünde küçük inci sırası (diş okunmasın)
-      for (const sx of [-.86, .8]) for (let k = 0; k < 2; k++) ell(koyu, bp(sx, -.05 + k * .28), basR * S * .1, basR * S * .12); }
+    if (o.sapka === 'tac532') { // v5b (Tur 13): stemma ALNIN ÜSTÜNDE, başın tepesini saran AÇIK (altın/inci kâğıdı) bant: göz bağı / vizör okunmasın, koyu başta okunur.
+      // Tek merkez taş (vurgu); üç taş 'üç göz' okunuyordu. Bant tepeyi izler (köşeli düz tepe yok). Kulak yanında kısa iki inci (pendilia; tespih okunmasın diye 2).
+      const band = new Path2D(); sp(band, [[-.9, -.6], [-.88, -.82], [-.45, -1.04], [.2, -1.06], [.66, -.9], [.76, -.66], [.62, -.6], [.5, -.78], [.15, -.9], [-.4, -.86], [-.74, -.7], [-.76, -.54]].map(([x, y]) => bp(x, y)), true, .7); ustAcik.addPath(band);
+      { const c = bp(.24, -.97), q = new Path2D(); q.rect(c[0] - basR * S * .09, c[1] - basR * S * .08, basR * S * .18, basR * S * .16); vurgu.addPath(q); }
+      for (let k2 = 0; k2 < 2; k2++) ell(koyu, bp(-.34, .92 + k2 * .24), basR * S * .09, basR * S * .1); }   // pendilia başın altında, boyun yanında koyu (başın üstünde açık nokta 'göz' okunuyordu)
     // v3: geniş mücevher yaka (6. yy imparatorluk giysisi): omuzları saran koyu bant + açık taş sırası
-    if (o.yaka) { addW(koyu, [gov([-omuz * 1.05, om + .02]), gov([0, om - .02]), gov([omuz * 1.05, om + .02]), gov([omuz * .9, om + .1]), gov([0, om + .12]), gov([-omuz * .9, om + .1])].map(T), true, .8);
-      for (let i = 0; i < 7; i++) { const u = i / 6, c = T(gov([lerp(-omuz * .85, omuz * .85, u), om + .07 + Math.sin(u * Math.PI) * .03])); const q = new Path2D(); q.ellipse(c[0], c[1], S * .009, S * .011, 0, 0, TAU); acik.addPath(q); } }
+    if (o.yaka) { const YK2 = o.imza === 'manto' ? ust : koyu; addW(YK2, [gov([-omuz * .9, om + .028]), gov([0, om - .01]), gov([omuz * .9, om + .028]), gov([omuz * .82, om + .058]), gov([0, om + .044]), gov([-omuz * .82, om + .058])].map(T), true, .8);   // v5b: yaka dar şerit (yakın planda bütün omzu kaplıyordu)
+      for (let i = 0; i < 7; i++) { const u = i / 6, c = T(gov([lerp(-omuz * .72, omuz * .72, u), om + .03 + Math.sin(u * Math.PI) * .012])); const q = new Path2D(); q.ellipse(c[0], c[1], S * .0042, S * .0048, 0, 0, TAU); (o.imza === 'manto' ? ustAcik : acik).addPath(q); } }
     if (o.sapka === 'tac') { // v3: Rudolf'un taç biçimi (sade): taç halkası + iki yarım kubbe (mitra) + ortada kemer; sivri masal dişi yok, haç yok
       addW(koyu, [[-.84, -.62], [-.86, -.98], [.8, -1.0], [.8, -.6], [0, -.7]].map(([x, y]) => bp(x, y)), true, .4);
       for (const sx of [-.42, .38]) { const q = new Path2D(); const c = bp(sx, -1.0); q.ellipse(c[0], c[1], basR * S * .38, basR * S * .36, 0, Math.PI, TAU); koyu.addPath(q); }
@@ -179,7 +177,10 @@ const KISI = (() => {
     if (cins === 'e' || donem === '1920') {
       // bacaklar ayrı yol: kalça → diz → bilek; ayakkabı
       const w0 = .062 * uk, w1 = .04 * uk;
+      const uzunTunik = donem === '532';   // v5 (Tur 13): 532 erkek: tunik baldıra iner, bacak yalnız kalın çizme olarak görünür (çöp bacak / çubuk ayak okunuyordu)
       for (const k of [0, 1]) {
+        if (uzunTunik) { const a = ayak[k], d = diz[k]; if (otur) uzuv(koyu, T(d), T(a), .05 * S * uk, .042 * S * uk); else uzuv(koyu, T([L(d[0], a[0], .55), -.1]), T(a), .046 * S * uk, .04 * S * uk);
+          add(koyu, [[a[0] - .022, a[1] - .022], [a[0] + .045, a[1] - .014], [a[0] + .058, a[1] - .003], [a[0] + .054, a[1]], [a[0] - .026, a[1]]], true, .5); continue; }
         if (donem === 'cubbe' && otur) { add(koyu, [[.24, -.03], [.34, -.025], [.35, 0], [.24, 0]], true, .4); continue; }   // ayakta cübbe baldırda biter: bacaklar görünür (erkek okunur)
         const h = [kalca[0] + (k ? .015 : -.015), kalca[1] - .01];
         uzuv(koyu, T(h), T(diz[k]), w0 * S * (cins === 'e' ? 1 : .8), w1 * S);
@@ -198,8 +199,11 @@ const KISI = (() => {
       if (donem === 'cubbe' && !otur) { for (const s of [-1, 1]) cizI([gov([s * omuz * .3, belY * .2]), [kalca[0] + s * .07 + (s > 0 ? ayakO[0] - kalca[0] : ayakA[0] - kalca[0]) * .2, -.16]]); cizI([gov([-omuz * .8, belY * .25]), gov([omuz * .8, belY * .22])]); }   // v2: iki çapraz kıvrım + kuşak (dikey orta çizgi YOK: kaftan + şerit + kuşak = haç)
       if (false) {
       } else if (donem === '532') { // tunik (diz altı) + omuzdan iğneyle tutturulmuş uzun pelerin (chlamys), arkadan baldıra iner
-        addW(koyu, [gov([-omuz * .9, om + .06]), gov([omuz * .9, om + .06]), gov([bel * 1.1, 0]), [kalca[0] + .14, -.16], [kalca[0] - .14, -.16], gov([-bel * 1.1, 0])].map(T), true, .5);
-        addW(koyu, [gov([omuz * .7, om + .02]), gov([-omuz * 1.1, om + .04]), [kalca[0] - .2 - rz * .05, -.1], [kalca[0] - .08, -.08], gov([omuz * .2, om * .5])].map(T), true, .6);
+        if (otur) addW(koyu, [gov([-omuz * .9, om + .06]), gov([omuz * .9, om + .06]), gov([bel * 1.1, 0]), [diz[1][0] + .04, -.34], [diz[1][0] + .05, -.2], [diz[1][0] - .04, -.17], [kalca[0] - .1, -.26]].map(T), true, .5);   // oturan: tunik dize ve baldıra dökülür
+        else { const onT = Math.max(.12, ayakO[0] - kalca[0] + .05), arT = Math.max(.12, kalca[0] - ayakA[0] + .05);
+          addW(koyu, [gov([-omuz * .9, om + .06]), gov([omuz * .9, om + .06]), gov([bel * 1.1, 0]), [kalca[0] + onT, -.085], [kalca[0] + onT * .3, -.078], [kalca[0] - arT * .3, -.078], [kalca[0] - arT, -.085], gov([-bel * 1.1, 0])].map(T), true, .5);
+          cizI([[kalca[0] - arT * .9, -.1], [kalca[0], -.094], [kalca[0] + onT * .9, -.1]]); }   // etek ucu şeridi (clavus/segmentum yerine sade)
+        if (!(o.kolPelerin ?? true)) addW(koyu, [gov([omuz * .7, om + .02]), gov([-omuz * 1.1, om + .04]), [kalca[0] - .2 - rz * .05, -.04], [kalca[0] - .08, -.03], gov([omuz * .2, om * .5])].map(T), true, .6);   // eski arka pelerin (kollar açıkken)
       } else if (donem === '1816') { // frak kuyruğu
         add(koyu, [[-bel, belY * .3], [bel * .4, 0], [-.05, .2], [-.12, .22]].map(([x, y]) => [kalca[0] + x, kalca[1] + y]), true, .7);
       }
@@ -223,7 +227,24 @@ const KISI = (() => {
       if (o.el) { uzuv(P, T(k.dir), T(k.el), wO * S, wO * S * .9); ell(P, T([k.el[0] + Math.sin(k.ang) * elR * .7, k.el[1] + Math.cos(k.ang) * elR * .7]), elR * S * .85, elR * S * 1.15, -k.ang * f); return; }
       const ex = [k.el[0] + Math.sin(k.ang) * elR * 1.2, k.el[1] + Math.cos(k.ang) * elR * 1.2]; uzuv(P, T(k.dir), T(ex), wO * S, wO * S * 1.55);   // yen: bileğe doğru genişler
       const nx = Math.cos(k.ang), ny = -Math.sin(k.ang), yw = wO * .7; if (on) cizI([[k.el[0] + nx * yw, k.el[1] + ny * yw], [k.el[0] - nx * yw, k.el[1] - ny * yw]]); };
-    kolCiz(KA, koyu, false); kolCiz(KO, koyu);   // arkadaki kolun yen kesiği gövdenin üstüne düşmesin
+    // v5 (Tur 13): 532'de kollar pelerin/manto altında (o.kolPelerin, 532'de varsayılan): sosis kol ve el ele tutuşma okuması kalkar.
+    // o.kolCik (0..1): öndeki ön kol pelerin kenarından çıkar (konuşma jesti; yalnız yen görünür, bel-göğüs hizasında)
+    const gizli = o.kolPelerin ?? (donem === '532' && poz !== 'kos');
+    if (!gizli) { kolCiz(KA, koyu, false); kolCiz(KO, koyu); }   // arkadaki kolun yen kesiği gövdenin üstüne düşmesin
+    else {
+      const manto = o.imza === 'manto', P = manto ? vurgu : koyu, r1 = rz * .05;
+      // v5b: pelerin sırtı ve omuzları örter; ön kenarı omuzdan bele dik iner (öndeki kol içinde), sonra çaprazlama arkaya: elbisenin/tuniğin önü görünür (dikdörtgen levha okunmasın)
+      const dz = otur ? -.29 : (cins === 'k' ? -.1 : -.12);
+      addW(P, [gov([-omuz * 1.16, om + .04]), gov([-omuz * .2, om - .006]), gov([omuz * .98, om + .028]), gov([omuz * 1.08, om + .1]), gov([omuz * 1.02, belY * .9]), gov([cins === 'e' ? bel * 1.1 : omuz * .7, belY * .3]),
+        [kalca[0] + (otur ? .1 : cins === 'e' ? .06 : .02), otur ? -.3 : -.3], [kalca[0] - .1 - r1, dz], [kalca[0] - .2 - r1 * 1.4, dz + .01], gov([-omuz * 1.2, belY * .4])].map(T), true, .6);
+      const fold = manto ? (pts => { const q = new Path2D(); sp(q, pts.map(T), false, .8); ic2.addPath(q); }) : cizI;
+      fold([gov([omuz * .7, om + .05]), gov([-omuz * .1, belY * .6]), [kalca[0] - .16 - r1, dz + .03]]);
+      fold([gov([omuz * .2, om + .04]), gov([-omuz * .6, belY * .4]), [kalca[0] - .19 - r1, dz + .03]]);
+      fold([gov([omuz * .9, om + .12]), gov([omuz * .5, belY * .7]), [kalca[0] - .04, -.34]]);
+      if (manto) { const q = new Path2D(); sp(q, [gov([omuz * .98, belY * .85]), gov([omuz * .66, belY * .25]), [kalca[0] + .02, -.29], [kalca[0] - .1, dz - .01]].map(T), false, .8); ic.addPath(q); }   // işlemeli kenar (açık kesik; bordür)
+      if (o.kolCik) { const u = C(o.kolCik), sh = gov([omuz * .95, belY * .75]), a = L(.25, .85, u), e = [sh[0] + Math.sin(a) * .08, sh[1] + Math.cos(a) * .08];
+        uzuv(ust, T(sh), T(e), .046 * S * uk, .056 * S * uk); const nx = Math.cos(a), ny = -Math.sin(a); cizI([[e[0] + nx * .022, e[1] + ny * .022], [e[0] - nx * .022, e[1] - ny * .022]]); }
+    }
     if (donem === '1816' && cins === 'k') for (const s of [-1, 1]) ell(koyu, T(gov([s * omuz * .62, om + .05])), .045 * S, .04 * S);   // kabarık kısa kol
     if (donem === '1600') { // tırtıl yaka (koyu, açık değil: beyaz yaka/hale okunmasın)
       const q = new Path2D(); const c = T(gov([.01, om - boyun * .3])); q.ellipse(c[0], c[1], basR * S * 1.05, basR * S * .36, 0, 0, TAU); koyu.addPath(q); }
@@ -252,7 +273,7 @@ const KISI = (() => {
       const P = new Path2D(); sp(P, [gov([-omuz * 1.02, om + .035]), gov([0, om - .012]), gov([omuz * 1.02, om + .035]), gov([omuz * .8, om + .1]), gov([0, om + .07]), gov([-omuz * .8, om + .1])].map(T), true, .8); vurgu.addPath(P);
       for (const s of [.18, .42]) { const Q = new Path2D(); sp(Q, [gov([omuz * s, om + .05]), gov([omuz * (s + .2), om + .05]), gov([omuz * (s + .16) + rz * .02, belY + .03]), gov([omuz * (s - .02) + rz * .02, belY + .04])].map(T), true, .5); vurgu.addPath(Q); } }
     if (o.imza === 'sal') { const P = new Path2D(); sp(P, [[-omuz * 1.05, om + .02], [0, om - .01], [omuz * 1.05, om + .03], [omuz * .7, om + .16], [0, om + .22], [-omuz * .8, om + .16]].map(p => T(gov(p))), true, .8); vurgu.addPath(P); }
-    return { koyu, acik, vurgu, arka, ic, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
+    return { koyu, acik, vurgu, arka, ic, ic2, ust, ustAcik, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
   }
   // yakın plan el (Tur 2): ön kol yeni + el (başparmak ayrı) + isteğe bağlı kalem/tüy. o: {x, y (bilek), s (el boyu px), a (ön kolun geldiği yön, radyan: 0 = sağdan), kav (0 açık .. 1 kapalı), tut: 'kalem'|null}
   // Hassasiyet: parmaklar ayrı ayrı çizilmez (kukla ve uygunsuz şekil riski); el tek kütle + başparmak.

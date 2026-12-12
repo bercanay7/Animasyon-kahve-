@@ -4,7 +4,7 @@
 // Ton eşlemesi: v (0 mürekkep .. 1 kâğıt) → sıcak arşiv paleti; tek vurgu rengi kehribar.
 'use strict';
 const KOLAJ = (() => {
-  const NK = 8;                                    // katman sayısı (0 arka zemin .. 7 ön); v4: derinlik için 8
+  const NK = 9;                                    // katman sayısı (0 arka zemin .. 7 ön); v4: derinlik için 8
   const mkL = () => { const c = makeCanvas(DW, DH); return { c, g: c.getContext('2d') }; };
   const L = Array.from({ length: NK }, () => ({ ton: mkL(), kenar: mkL(), siyah: mkL(), ust: mkL(), kullan: false, p: 1, golge: 1, kirli: {} }));
   let KI = null;   // ışık kenarı için tam boy geçici tuval (ilk kullanımda)
@@ -47,7 +47,7 @@ const KOLAJ = (() => {
   const R = {
     ad: 'kolaj', VURGU, renk,
     // v2 (Tur 2): yalnız önceki karede boyanan tuvaller temizlenir (kirli bayrağı)
-    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; R._kenarIsik = null; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; l.sis = 0; } R.kat(0, 1); },
+    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; R._kenarIsik = null; R.PAY_W = 11; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; l.sis = 0; } R.kat(0, 1); },
     // katman seç: p paralaks payı, golge 0..1 (katmanın altındaki gölge gücü)
     // v5 (Tur 11): ışık kenarı: siyah kâğıdın ışığa bakan kenarına ince sıcak çizgi (kesik kâğıdın arkadan aydınlanması). Işık noktası havuzun merkezi (ya da o.x/o.y);
     // kalınlık d px (ışığa uzaklıkla büyür), r yarıçapında söner. katlar: hangi katmanların siyahına uygulanır.
@@ -69,8 +69,10 @@ const KOLAJ = (() => {
       if (o.tram) { g.save(); g.globalAlpha = o.tram; g.fillStyle = desenler(g).tram; g.fill(P); g.restore(); } },   // baskı tramı (gölgeli parça)
     tonGrad(P, v0, v1, y0, y1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, renk(v0)); gr.addColorStop(1, renk(v1)); g.fillStyle = gr; g.fill(P); },
     // siyah kâğıt: dolgu siyah tuvale, kesim payı (fildişi kalın kontur) kenar tuvaline; birleşince yalnız dış kontur kalır
-    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = o.renk || SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = o.pay ?? 11; k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
+    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = o.renk || SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = o.pay ?? R.PAY_W ?? 11; k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
       for (const p of (P.l || [P])) { if (k.lineWidth > 0) k.stroke(p); g.fill(p); } k.restore(); },
+    // v5 (Tur 13): üst tuvale koyu kâğıt (vurgu kumaşın ÜSTÜNE gelen yaka, fibula): siyah tuval her zaman üst tuvalin altında kalıyordu
+    ustKoyu(P) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.fillStyle = SIYAH; g.strokeStyle = 'rgba(214,190,146,.7)'; g.lineWidth = 2; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } g.restore(); },
     vurgu(P, a = 1) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.globalAlpha = a; g.fillStyle = R.VURGU; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); g.restore(); },
     acik(P, w = 3) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
     cizgi(P, w = 3, v = 0, a = 1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.globalAlpha = a; g.strokeStyle = renk(v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
@@ -96,7 +98,9 @@ const KOLAJ = (() => {
       if (R._isik && o.golge !== false && !(o.poz === 'yatak' || o.poz === 'otur')) {   // düşen gölge: ayaktan, ışığın ters yönüne, yere yatık (tek kaynak)
         const fx = o.x, fy = o.y, s = clamp((fx - R._isik[0]) / 900, -1.4, 1.4), m = new DOMMatrix([1, 0, -s * .9, -.22, s * .9 * fy, fy * 1.22]);
         const l = L[kat], g = l.ton.g; l.kirli.ton = 1; g.save(); g.globalAlpha = .34; g.fillStyle = 'rgb(16,10,6)'; for (const p of k.koyu.l) { const q = new Path2D(); q.addPath(p, m); g.fill(q); } g.restore(); }
-      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); return k; },
+      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu);   // v5: BSET.parca ile aynı sıra (iç kesik vurgu kumaşın altında)
+      if (k.ust && k.ust.l.length) R.ustKoyu(k.ust); if (k.ustAcik && k.ustAcik.l.length) R.acik(k.ustAcik, Math.max(1.5, k.boy * .003));
+      if (k.ic2 && k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.4, k.boy * .0036)); R.IC_RENK = e; } return k; },
     // iç kesik çizgiler (kazıma gibi): siyah kâğıdın üstünde sıcak açık ince çizgi
     ic(P, w = 2) { const l = L[kat]; l.kirli.ust = 1; const g = l.ust.g; g.save(); g.strokeStyle = R.IC_RENK || 'rgba(212,186,140,.78)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; for (const p of (P.l || [P])) g.stroke(p); g.restore(); },
     yazi(s, x, y, px, v = 0, o = {}) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.font = o.font || `600 ${px}px "Cormorant Garamond"`; g.globalAlpha = o.a ?? 1; g.fillStyle = o.vurgu ? R.VURGU : renk(v); g.textAlign = o.align || 'center'; g.textBaseline = 'middle'; if (o.rot) { g.translate(x, y); g.rotate(o.rot); g.fillText(s, 0, 0); } else g.fillText(s, x, y); g.restore(); },

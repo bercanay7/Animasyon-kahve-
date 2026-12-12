@@ -83,7 +83,7 @@ plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   R.kat(0, .5, 0); BSET.sarayIc(R, t, { pencereler: [340], harita: [1420, 170, 300, 210], manzara: true, doseme: true }); BSET.kadife(R, 690, 110, 330, 380, t); R.sis(.1, '236,214,170');   // v5 (Tur 10): serin pencere, dama döşeme, kadife duvar örtüsü   // v4: arka duvar hafif açılır (figürlerden ayrılır)
   // arka kapı: kızı'da aralanır, ışık kaması; eşikte küçük Elina (toka)
   const DX = 1080, DW = 250; const kp = EY(s2, 'kapi', .5); R.ton(YOL.rect(DX - 30, 270, DW + 60, 620), .3); R.ton(YOL.rect(DX, 300, DW, 580), .16, 1);
-  if (kp > 0) { R.klipYol(YOL.rect(DX, 300, DW * kp, 580)); BSET.enfilad(R, DX, 300, DW, 580, { n: 4, son: .9 }); R.klipBitir();   // v4 (Tur 9): açılan kapıdan iç içe odalar (derinlik)
+  if (kp > 0) { R.ton(YOL.poly([[DX, 300], [DX + DW * kp, 300], [DX + DW * kp, 880], [DX, 880]]), .78, 1, { kenar: false });   // v5 (Tur 13): enfilad 'ayna tüneli' okunuyordu, kalktı: düz ışıklı kapı
     R.kisi({ ...ELINA, x: DX + DW * .45, y: 880, boy: 470, f: -1, kolO: [.1, .3] }); R.ton(YOL.poly([[DX + DW * kp, 300], [DX + DW * kp + 36, 318], [DX + DW * kp + 36, 896], [DX + DW * kp, 880]]), .24); }
   R.kat(1, 1, 1); BSET.taht(R, 380, 900, .95); R.ton(YOL.rect(600, 640, 360, 22), .22); R.ton(YOL.rect(764, 662, 34, 238), .22);   // küçük masa (kapının önünde değil)
   // şişe: önce'de masanın kapı tarafına kayar
