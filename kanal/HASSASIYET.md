@@ -62,3 +62,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Başın arkasına düşen yuvarlak duman ya da bulut (pencere kemeri içinde):** hale okunur; pencere içeriği başın arkasında yuvarlak açık kütle kurmaz.
 - **Topuk üstünde oturan çocuk (bacaklar gövdenin altında):** diz çökme, namaz oturuşu ya da teşhir okunur; kumda oturan figürün bacakları önde görünür.
 - **Halkalı ince yüksek sütun + tepede heykel** (`BIZ.sehir` sütunu) hâlâ minare ya da baca okunuyor: tepe kadraj dışında kalır ya da gövde kalınlaşır.
+- (Neon okuması, Theodora kancası, 12 Aralık) **Gövdesi görünmeyen ince direk + eğik seren, yangın önünde:** darağacı okunur; tekne gövdesi ya da yelken görünür.
+- **Oturağı görünmeyen oturan figür (ayaklar boşlukta):** havada asılı beden okunur; oturak ve ayak basacak yer çizilir.
+- **Yere yatık düz siyah kama bacaklı, aynı yöne bakan oturan çocuklar:** hâlâ diz çökmüş sıra okunur; pozlar gerçekten farklı olur.
