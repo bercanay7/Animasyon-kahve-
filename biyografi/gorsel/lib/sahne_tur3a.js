@@ -11,15 +11,21 @@ const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'pelerin', baston:
 // ikinci sıcak ton alev + kıvılcım, düzensiz duman sütunları, kalın Konstantin sütunu (minare okuması kalktı), koyu teras ön planı.
 plan('R1', 0, 'genis', (R, st) => {
   const t = st.t, b = .6 + .4 * EY(st, 'alev', .4);
-  R.palet('gece'); R.havuz(1150, 600, 760 * (1 + .04 * Math.sin(t * 9)), { kar: .5, isi: .28 + .1 * b, renk: '255,150,70' });
+  R.palet('gece'); R.havuz(1150, 600, 760 * (1 + .04 * Math.sin(t * 9)), { kar: .5, isi: .28 + .1 * b, renk: '255,150,70', kat: 4 });   // v4: havuz meydana kadar; kalabalık kademeleri karanlıkta kalır
   // gök: yukarıda gece, ufukta yangının turuncusu (arkadan ışık: şehir siluet okunur)
   R.kat(0, .15, 0); R.dolgu(YOL.rect(-600, -600, 3200, 1400), g => { const gr = g.createLinearGradient(0, -100, 0, 720); gr.addColorStop(0, 'rgb(16,15,22)'); gr.addColorStop(.55, 'rgb(74,42,32)'); gr.addColorStop(.85, `rgb(${Math.round(170 + 40 * b)},${Math.round(84 + 20 * b)},40)`); gr.addColorStop(1, 'rgb(220,120,52)'); return gr; });
   R.resim('gok', [0, 0, 1600, 760], YOL.rect(-600, -600, 3200, 1330), [-600, -620, 3200, 1500], { mod: 'multiply', a: .5 });
-  R.kat(1, .35, .3); for (const [x, s, k] of [[380, 1.1, 1], [1120, 1.5, 2], [1620, 1.0, 3]]) BIZ.duman(R, x, 600, s * (.8 + .2 * b), t, k);
-  R.kat(2, .7, .8); BIZ.sehir(R, t, { sutunX: 1440, sutunH: 380, hipX: 1540, siluet: true });   // sütun sağda: damga ile çakışmasın
-  R.kat(3, .7, 0); for (const [x, s, k] of [[300, .8, 4], [1070, 1.35 * b, 6], [1250, 1.0 * b, 7], [1760, .7, 8]]) BIZ.alev(R, x, 590, s, t, k);
-  R.kat(4, 1.2, .6); BIZ.su(R, t, 740, [[1150, 1.4], [320, .8], [1760, .7]]);
-  R.kat(5, 0, .6); BSET.damga(R, 'KONSTANTİNOPOLİS · 532', 640, 170, t, E_(st, 'damga'), { px: 96, v: .9 });
+  // v4 (Tur 9): dört derinlik katmanı + atmosferik açılma: uzak tepe kubbeleri (yangın sisi), duman, ana şehir, alev; önde Nika kalabalığı (iki kademe), su, çatı sırtı çerçevesi
+  R.kat(1, .25, 0); BIZ.uzak(R, t, 650); R.sis(.62, '150,78,44');
+  R.kat(2, .35, .3); for (const [x, s, k] of [[380, 1.1, 1], [1120, 1.5, 2], [1620, 1.0, 3]]) BIZ.duman(R, x, 600, s * (.8 + .2 * b), t, k);
+  R.kat(3, .7, .8); BIZ.sehir(R, t, { sutunX: 1440, sutunH: 380, hipX: 1540, siluet: true });   // sütun sağda: damga ile çakışmasın
+  for (const [x, s, k] of [[300, .8, 4], [1070, 1.35 * b, 6], [1250, 1.0 * b, 7], [1760, .7, 8]]) BIZ.alev(R, x, 590, s, t, k);
+  // zemin: yangının aydınlattığı meydan (sahneye bağlı zemin değeri: ufukta sıcak, öne doğru kararır)
+  R.kat(4, .9, .4); R.dolgu(YOL.rect(-600, 716, 3200, 700), g => { const gr = g.createLinearGradient(0, 716, 0, 1080); gr.addColorStop(0, `rgb(${Math.round(150 + 30 * b)},78,38)`); gr.addColorStop(.5, 'rgb(92,48,28)'); gr.addColorStop(1, 'rgb(34,20,16)'); return gr; });
+  KALABALIK.serit(R, { y: 790, s: 11, tohum: 11, t, dalga: .5, mesale: .1, sopa: .12, yj: 2.5, alt: 6, payA: .3 });   // uzak kademe: meydanda Nika kalabalığı
+  R.kat(5, 1.05, .6); KALABALIK.serit(R, { y: 900, s: 17, tohum: 12, t, dalga: .8, mesale: .1, sopa: .14, yj: 4, alt: 8, payA: .35, renk: 'rgb(30,18,13)' });   // orta kademe
+  R.kat(6, 1.35, 0); KALABALIK.serit(R, { y: 1070, s: 30, x0: -300, x1: 2200, tohum: 13, t, dalga: 1, mesale: .08, sopa: .1, yj: 3, alt: 4, payA: .25, renk: 'rgb(12,8,7)' });   // ön kademe: çerçeve
+  R.kat(7, 0, .6); BSET.damga(R, 'KONSTANTİNOPOLİS · 532', 640, 170, t, E_(st, 'damga'), { px: 96, v: .9 });
 }, { eylem: [{ at: 'A01@kale', ad: 'damga', roi: [100, 80, 1080, 180] }, { at: 'A01@yanıyor', ad: 'alev', roiW: [960, 330, 420, 330], p: .7 }],
   kam: [[0, { x: 1000, y: 540, z: 1.06 }], ['A01@içinden', { x: 980, y: 530, z: 1.12 }]] });
 

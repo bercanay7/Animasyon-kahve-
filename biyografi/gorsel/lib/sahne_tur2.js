@@ -79,10 +79,10 @@ plan('Q4', 'B02@yazıyor-0.25', 'ayrinti', (R, st) => {
 plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
   R.havuz(460, 420, 820, { kar: .5, isi: .22, renk: '255,214,150' });   // v3: tek ışık havuzu (soldaki pencere); figür gölgeleri sağa düşer
-  R.kat(0, .5, 0); BSET.sarayIc(R, t, { pencereler: [340], harita: [1420, 170, 300, 210] });
+  R.kat(0, .5, 0); BSET.sarayIc(R, t, { pencereler: [340], harita: [1420, 170, 300, 210] }); R.sis(.1, '236,214,170');   // v4: arka duvar hafif açılır (figürlerden ayrılır)
   // arka kapı: kızı'da aralanır, ışık kaması; eşikte küçük Elina (toka)
   const DX = 1080, DW = 250; const kp = EY(s2, 'kapi', .5); R.ton(YOL.rect(DX - 30, 270, DW + 60, 620), .3); R.ton(YOL.rect(DX, 300, DW, 580), .16, 1);
-  if (kp > 0) { R.ton(YOL.poly([[DX, 300], [DX + DW * kp, 300], [DX + DW * kp, 880], [DX, 880]]), .86, 1, { kenar: false });
+  if (kp > 0) { R.klipYol(YOL.rect(DX, 300, DW * kp, 580)); BSET.enfilad(R, DX, 300, DW, 580, { n: 4, son: .9 }); R.klipBitir();   // v4 (Tur 9): açılan kapıdan iç içe odalar (derinlik)
     R.kisi({ ...ELINA, x: DX + DW * .45, y: 880, boy: 470, f: -1, kolO: [.1, .3] }); R.ton(YOL.poly([[DX + DW * kp, 300], [DX + DW * kp + 36, 318], [DX + DW * kp + 36, 896], [DX + DW * kp, 880]]), .24); }
   R.kat(1, 1, 1); BSET.taht(R, 380, 900, .95); R.ton(YOL.rect(600, 640, 360, 22), .22); R.ton(YOL.rect(764, 662, 34, 238), .22);   // küçük masa (kapının önünde değil)
   // şişe: önce'de masanın kapı tarafına kayar
@@ -90,7 +90,8 @@ plan('Q5', 'B03-0.3', 'orta', (R, st) => {
   R.acik(YOL.P(q => { q.moveTo(fx - 26, 640); q.quadraticCurveTo(fx - 34, 590, fx - 10, 576); q.lineTo(fx - 8, 548); q.lineTo(fx + 8, 548); q.lineTo(fx + 10, 576); q.quadraticCurveTo(fx + 34, 590, fx + 26, 640); q.closePath(); }), 3);
   const k = EY(s2, 'kork', .3);
   R.kisi({ ...RUDOLF, yas: .97, x: 380, y: 900, boy: 620, f: 1, poz: 'otur', egim: -.16 * k + .1 * it, kolO: [lerp(lerp(.6, .75, k), .85, it), lerp(lerp(.9, 2.1, k), .4, it)], kolA: [.4, 1.1], basEgim: -.1 * k });
-  R.kisi({ ...HEKIM, x: 1540, y: 900, boy: 620, f: -1, kolO: [.15, .5], kolA: [.1, .4] });
+  R.kisi({ ...HEKIM, x: 1540, y: 900, boy: 620, f: -1, kolO: [-.12, .5], kolA: [-.05, .4] });   // v4: kol gövdeye yakın (öne uzanan kol: selam/işaret riski)
+  R.kat(3, 1.22, .7); R.koyu({ l: [YOL.rect(1560, -200, 200, 1400), YOL.rect(1535, -200, 250, 100), YOL.rect(1540, 940, 250, 260)] }, { pay: 4, payA: .4 });   // v4 (Tur 9): sağ ön sütun (orta derinlik katmanı)
   R.kat(4, 1.4, .8); BIZ.cerceve(R, 'perde', t);   // v3: koyu ön plan çerçevesi
 }, { eylem: [{ at: 'B03@korkuyor', ad: 'kork', roiW: [380, 330, 300, 300] }, { at: 'B03@kızı', ad: 'kapi', roiW: [1060, 300, 300, 580], p: .5 }, { at: 'B03@önce', ad: 'it', roiW: [620, 520, 360, 140] }],
   kam: [['lt:0', { x: 900, y: 560, z: 1.04 }], [once('B03@korkuyor'), { x: 760, y: 560, z: 1.1 }], [once('B03@kızı'), { x: 860, y: 560, z: 1.08 }], [once('B03@önce'), { x: 820, y: 600, z: 1.14 }]] });

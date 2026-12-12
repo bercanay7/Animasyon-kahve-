@@ -130,10 +130,12 @@ const KISI = (() => {
     if (cins === 'k' && yas > .82 && !o.sapka && !o.sac) { addW(koyu, [[-.2, -1.06], [-.9, -.84], [-1.08, -.3], [-.9, -.12], [-.5, -.5], [.1, -.86]].map(([x, y]) => bp(x, y)), true, .8); cizW([[.1, -.86], [-.5, -.5], [-.9, -.12]].map(([x, y]) => bp(x, y))); }   // v2: yaşlı kadın: başın arkasında küçük başlık (yüz, kulak, ense açık: başörtüsü okunmasın)
     // şapka / taç
     if (o.sapka === 'tac532') { // v3 (Tur 7): Bizans diademi: alın bandı biçiminde, dikdörtgen ve yuvarlak taş sırası (açık), üstte inci dizisi; şakaktan kısa sarkan inci (2); sivri diş yok
-      addW(koyu, [[-.9, -.42], [-.92, -.76], [-.3, -.92], [.4, -.88], [.84, -.7], [.82, -.4], [.2, -.5], [-.4, -.5]].map(([x, y]) => bp(x, y)), true, .5);   // başı saran alın bandı
-      for (let i = 0; i < 5; i++) { const u = i / 4, c = bp(-.7 + u * 1.4, -.66 + Math.abs(u - .5) * .08); const q = new Path2D(); if (i % 2) q.ellipse(c[0], c[1], basR * S * .1, basR * S * .13, 0, 0, TAU); else q.rect(c[0] - basR * S * .09, c[1] - basR * S * .12, basR * S * .18, basR * S * .24); acik.addPath(q); }
-      for (let i = 0; i < 9; i++) ell(koyu, bp(-.82 + i * .2, -.9 + Math.abs(i - 4) * .025), basR * S * .05, basR * S * .05);   // bant üstünde küçük inci sırası (diş okunmasın)
-      for (const sx of [-.82, .74]) for (let k = 0; k < 2; k++) ell(koyu, bp(sx, -.3 + k * .3), basR * S * .1, basR * S * .12); }
+      addW(koyu, [[-1.0, -.1], [-.9, -.44], [-.3, -.6], [.4, -.58], [.86, -.4], [.98, -.08], [.2, -.22], [-.4, -.22]].map(([x, y]) => bp(x, y)), true, .5);   // v4 (Tur 9): başı saran alın bandı başın yuvarlağının içinde (köşeli düz tepe 'Frankenstein başı' okunuyordu)
+      for (let i = 0; i < 3; i++) { const u = i / 2, c = bp(-.4 + u * .9, -.4 + Math.abs(u - .5) * .1);   // v4: üç taş, aralıklı, vurgu renginde (beyaz noktalar 'cıvata' ya da 'beyaz göz' okunuyordu: karikatür kuralı)
+        const q = new Path2D(); if (i !== 1) q.ellipse(c[0], c[1], basR * S * .08, basR * S * .1, 0, 0, TAU); else q.rect(c[0] - basR * S * .09, c[1] - basR * S * .11, basR * S * .18, basR * S * .22); vurgu.addPath(q); }
+      cizW([[-.86, -.42], [-.3, -.58], [.4, -.56], [.84, -.38]].map(([x, y]) => bp(x, y))); cizW([[-.92, -.14], [-.4, -.24], [.2, -.24], [.92, -.1]].map(([x, y]) => bp(x, y)));   // bandın iki kenarı iç kesik
+      for (let i = 0; i < 7; i++) ell(koyu, bp(-.6 + i * .2, -.6 + Math.abs(i - 3) * .035), basR * S * .05, basR * S * .05);   // bant üstünde küçük inci sırası (diş okunmasın)
+      for (const sx of [-.86, .8]) for (let k = 0; k < 2; k++) ell(koyu, bp(sx, -.05 + k * .28), basR * S * .1, basR * S * .12); }
     // v3: geniş mücevher yaka (6. yy imparatorluk giysisi): omuzları saran koyu bant + açık taş sırası
     if (o.yaka) { addW(koyu, [gov([-omuz * 1.05, om + .02]), gov([0, om - .02]), gov([omuz * 1.05, om + .02]), gov([omuz * .9, om + .1]), gov([0, om + .12]), gov([-omuz * .9, om + .1])].map(T), true, .8);
       for (let i = 0; i < 7; i++) { const u = i / 6, c = T(gov([lerp(-omuz * .85, omuz * .85, u), om + .07 + Math.sin(u * Math.PI) * .03])); const q = new Path2D(); q.ellipse(c[0], c[1], S * .009, S * .011, 0, 0, TAU); acik.addPath(q); } }

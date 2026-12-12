@@ -4,7 +4,7 @@
 // Ton eşlemesi: v (0 mürekkep .. 1 kâğıt) → sıcak arşiv paleti; tek vurgu rengi kehribar.
 'use strict';
 const KOLAJ = (() => {
-  const NK = 6;                                    // katman sayısı (0 arka zemin .. 5 ön)
+  const NK = 8;                                    // katman sayısı (0 arka zemin .. 7 ön); v4: derinlik için 8
   const mkL = () => { const c = makeCanvas(DW, DH); return { c, g: c.getContext('2d') }; };
   const L = Array.from({ length: NK }, () => ({ ton: mkL(), kenar: mkL(), siyah: mkL(), ust: mkL(), kullan: false, p: 1, golge: 1, kirli: {} }));
   const KUC = makeCanvas(480, 270), kx = KUC.getContext('2d'), KUC2 = makeCanvas(480, 270), kx2 = KUC2.getContext('2d');   // düşük çözünürlüklü gölge
@@ -46,8 +46,10 @@ const KOLAJ = (() => {
   const R = {
     ad: 'kolaj', VURGU, renk,
     // v2 (Tur 2): yalnız önceki karede boyanan tuvaller temizlenir (kirli bayrağı)
-    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; } R.kat(0, 1); },
+    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; l.sis = 0; } R.kat(0, 1); },
     // katman seç: p paralaks payı, golge 0..1 (katmanın altındaki gölge gücü)
+    // v4 (Tur 9): atmosferik açılma: katmanın bütün boyası uzak hava rengine çekilir (sis 0..1). R.sis(a, 'r,g,b') o anki katmana.
+    sis(a, renk = '150,130,110') { L[kat].sis = a; L[kat].sisRenk = renk; },
     kat(k, p = 1, golge) { kat = k; const l = L[k]; l.kullan = true; l.p = p; if (golge != null) l.golge = golge;
       for (const q of [l.ton, l.kenar, l.siyah, l.ust]) { baseT(q.g); katDonusum(q.g, cam, p); } },
     KENAR: true,   // kâğıt kenarı: her ton parçasının dışında ince açık kesim kenarı (kolaj kimliği)
@@ -63,7 +65,7 @@ const KOLAJ = (() => {
       if (o.tram) { g.save(); g.globalAlpha = o.tram; g.fillStyle = desenler(g).tram; g.fill(P); g.restore(); } },   // baskı tramı (gölgeli parça)
     tonGrad(P, v0, v1, y0, y1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, renk(v0)); gr.addColorStop(1, renk(v1)); g.fillStyle = gr; g.fill(P); },
     // siyah kâğıt: dolgu siyah tuvale, kesim payı (fildişi kalın kontur) kenar tuvaline; birleşince yalnız dış kontur kalır
-    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = o.pay ?? 11; k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
+    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = o.renk || SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = o.pay ?? 11; k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
       for (const p of (P.l || [P])) { if (k.lineWidth > 0) k.stroke(p); g.fill(p); } k.restore(); },
     vurgu(P, a = 1) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.globalAlpha = a; g.fillStyle = R.VURGU; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); g.restore(); },
     acik(P, w = 3) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
@@ -83,7 +85,7 @@ const KOLAJ = (() => {
     resim(ad, kaynak, P, hedef, o = {}) { const im = GOR[ad]; if (!im) return; const l = L[kat]; l.kirli.ton = 1; const g = l.ton.g; g.save(); g.beginPath(); g.clip(P); g.globalAlpha = o.a ?? 1; g.globalCompositeOperation = o.mod || 'source-over';
       if (o.filtre) g.filter = o.filtre; const [sx, sy, sw, sh] = kaynak || [0, 0, im.width, im.height], [dx, dy, dw, dh] = hedef; g.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh); g.restore(); },
     // plan başına tek ışık havuzu (dünya koordinatı, p = 1): dışı kararır, içi ısınır; figür gölgeleri bu ışıktan düşer
-    havuz(x, y, r, o = {}) { R._havuz = { x, y, r, kar: o.kar ?? .55, isi: o.isi ?? .35, renk: o.renk || '255,196,120' }; R._isik = [x, y]; },
+    havuz(x, y, r, o = {}) { R._havuz = { x, y, r, kar: o.kar ?? .55, isi: o.isi ?? .35, renk: o.renk || '255,196,120', kat: o.kat }; R._isik = [x, y]; },
     // koyu ön plan çerçevesi (ekrana yakın, yüksek paralaks): bitir'de en üste
     cerceve(fn) { R._cerceve = fn; },
     kisi(o) { const k = KISI.yap(o);
@@ -97,8 +99,15 @@ const KOLAJ = (() => {
     // kare bitişi: katmanlar arkadan öne; her katman: ton (+doku) → siyah kâğıt (kesim payı + doku) → üst; altına gölge
     bitir(ctx) {
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-      for (const l of L) { if (!l.kullan) continue; const kir = l.kirli;
+      // ışık havuzu: dışı kararır (çarpma), içi ısınır (ekran); dünya → ekran (p = 1). v4: havuz.kat verilirse o katmandan sonra uygulanır (ön plan karanlık kalır)
+      const havuzUygula = () => {      const hv = R._havuz; if (hv) { const zk = cam.z, sx = (W / 2 + (hv.x - cam.x) * zk) * RS, sy = (H / 2 + (hv.y - cam.y) * zk) * RS, sr = hv.r * zk * RS;
+        let gr = ctx.createRadialGradient(sx, sy, sr * .35, sx, sy, sr * 1.6); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(12,8,6,${hv.kar})`);
+        ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH);
+        ctx.globalCompositeOperation = 'screen'; gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr); gr.addColorStop(0, `rgba(${hv.renk},${hv.isi})`); gr.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH); ctx.globalCompositeOperation = 'source-over'; }
+      };
+      for (const [li, l] of L.entries()) { if (!l.kullan) { if (R._havuz && R._havuz.kat === li) havuzUygula(); continue; } const kir = l.kirli;
         const parca = [kir.ton && l.ton.c, kir.kenar && l.kenar.c, kir.siyah && l.siyah.c].filter(Boolean);
+        if (l.sis > 0) for (const q of [l.ton, l.kenar, l.siyah, l.ust]) { const g = q.g; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop'; g.fillStyle = `rgba(${l.sisRenk},${l.sis})`; g.fillRect(0, 0, DW, DH); g.restore(); }   // atmosferik açılma
         // gölge: katmanın küçük kopyası → koyu renk → bulanık → büyütülüp kaydırılarak altına (tam boy gölge bulanıklığı çok pahalıydı)
         if (l.golge > 0 && parca.length) { kx.setTransform(1, 0, 0, 1, 0, 0); kx.globalCompositeOperation = 'source-over'; kx.clearRect(0, 0, 480, 270); for (const c of parca) kx.drawImage(c, 0, 0, 480, 270);
           kx.globalCompositeOperation = 'source-in'; kx.fillStyle = 'rgb(20,12,6)'; kx.fillRect(0, 0, 480, 270); kx.globalCompositeOperation = 'source-over';
@@ -106,12 +115,9 @@ const KOLAJ = (() => {
           ctx.globalAlpha = Math.min(1, .55 * l.golge); ctx.drawImage(KUC2, 5 * RS, 7 * RS, DW, DH); ctx.globalAlpha = 1; }
         for (const c of parca) ctx.drawImage(c, 0, 0);
         if (kir.ust) ctx.drawImage(l.ust.c, 0, 0);
+        if (R._havuz && R._havuz.kat === li) havuzUygula();
       }
-      // ışık havuzu: dışı kararır (çarpma), içi ısınır (ekran); dünya → ekran (p = 1)
-      const hv = R._havuz; if (hv) { const zk = cam.z, sx = (W / 2 + (hv.x - cam.x) * zk) * RS, sy = (H / 2 + (hv.y - cam.y) * zk) * RS, sr = hv.r * zk * RS;
-        let gr = ctx.createRadialGradient(sx, sy, sr * .35, sx, sy, sr * 1.6); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, `rgba(12,8,6,${hv.kar})`);
-        ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH);
-        ctx.globalCompositeOperation = 'screen'; gr = ctx.createRadialGradient(sx, sy, 0, sx, sy, sr); gr.addColorStop(0, `rgba(${hv.renk},${hv.isi})`); gr.addColorStop(1, `rgba(${hv.renk},0)`); ctx.fillStyle = gr; ctx.fillRect(0, 0, DW, DH); ctx.globalCompositeOperation = 'source-over'; }
+      if (!R._havuz || R._havuz.kat == null) havuzUygula();
       // kâğıt dokusu bir kez, bütün kareye (çarpma)
       ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = .9; ctx.drawImage(doku(), 0, 0, DW, DH); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
       ctx.restore();
