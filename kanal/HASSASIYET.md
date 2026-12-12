@@ -44,3 +44,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Yaprağı dökülmüş ağacın tepesinde kalan top:** "direkte baş" okunur.
 - **Doğru bilgi, 532:** Nika isyanında bugünkü kubbeli Ayasofya yok (yanan eski bazilika; bugünkü yapı 537'de bitti). 532 siluetinde büyük kubbe çizilmez.
 - **Beyaz, sivri alev lekesi:** koyu zeminde diş ya da hayalet okunabilir (merkezin gözü, 532 sınaması); alev vurgu tonunda ya da sıcak gri çizilir.
+- **Şerefeli ince kule + sivri tepe:** minare okunur; 532 Konstantinopolis'inde hem dönem hatası hem hassasiyet. Antik sütun kalın gövde ve tepesinde heykelle çizilir (Fable, 12 Aralık).
+- **Yazı tipinde Türkçe büyük harf eksikliği:** "YAŞ" → "YAş" (font büyük Ş içermiyor). Her yeni yazı tipinde Ş, Ğ, İ, Ç, Ö, Ü büyük harfle basılıp bakılır (merkez, 12 Aralık).
