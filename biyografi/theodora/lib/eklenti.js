@@ -8,6 +8,7 @@ function kucukFigur(x, y, s, r, o = {}) {
   q.addPath(P.sp([[x - w, y], [x - w * .95, by + s * 2.6], [x - w * .55, by + s * 1.7], [x - s * .35, by + s * 1.45], [x + s * .35, by + s * 1.45], [x + w * .55, by + s * 1.7], [x + w * .95, by + s * 2.6], [x + w, y]], true, .8));
   q.addPath(P.ell(x + f * s * .12, by + s * .6, s * .78, s * .92));
   if (r() < .45) { const nx = x + f * s * .82, ny = by + s * .62; q.addPath(P.poly([[nx - f * s * .1, ny - s * .2], [nx + f * s * .18, ny + s * .05], [nx - f * s * .1, ny + s * .18]])); }
+  if (o.kol && r() < o.kol) { const ka = f * (.45 + r() * .5), sx = x + f * w * .7, sy = by + s * 2.2, L = s * (2.2 + r()); q.addPath(P.poly([[sx - s * .18, sy], [sx + s * .18, sy], [sx + Math.sin(ka) * L + s * .14, sy - Math.cos(ka) * L], [sx + Math.sin(ka) * L - s * .14, sy - Math.cos(ka) * L]])); }   // Neon 3: seyrek eğik kol (saf düzenini bozar)
   return { P: q, x, y, h, w };
 }
 // yol boyunca figür sırası (eğik tribün sıraları, kavis): pts dünya polyline; aralık düzensiz (eş aralıklı özdeş dizi yok: köle pazarı okuması)
@@ -16,7 +17,7 @@ function figurSirasi(pts, s, tohum = 1, o = {}) {
   for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(d); top += d; }
   let d = r() * s * 2;
   while (d < top) { let k = 0, a = d; while (k < L.length - 1 && a > L[k]) { a -= L[k]; k++; } const t = L[k] ? a / L[k] : 0, x = lerp(pts[k][0], pts[k + 1][0], t), y = lerp(pts[k][1], pts[k + 1][1], t);
-    if (!o.bosluk || r() > o.bosluk) out.push(kucukFigur(x + (r() - .5) * s * .4, y + (r() - .5) * s * (o.yj ?? .5), s * (.9 + r() * .2), r, o)); else r();
+    if (!o.bosluk || r() > o.bosluk) out.push(kucukFigur(x + (r() - .5) * s * .6, y + (r() - .5) * s * (o.yj ?? .5), s * (.75 + r() * .5), r, o)); else r();
     d += s * (o.sik ?? 2.4) * (.75 + r() * .6); }
   return out;
 }
@@ -29,7 +30,8 @@ const KAGIT = (() => {
   function kaldir(R, paths, taban, u, o = {}) {
     const [bx, by] = taban, vIz = o.vIz ?? .82;
     if (u > 0 && o.iz !== false) { R.kat(o.izKat ?? 1, o.izP ?? 1, 0); R.ton(paths[0], vIz, 0, { kenar: false }); const g = R.g(); g.save(); g.filter = `blur(${o.izBlur ?? 3}px)`; g.fillStyle = R.renk(vIz, o.izA ?? .7);
-      if (o.izKlip) { g.beginPath(); g.rect(...o.izKlip); g.clip(); } for (const p of (o.izYol || paths)) g.fill(p); g.restore(); }
+      if (o.izKlip) { g.beginPath(); g.rect(...o.izKlip); g.clip(); } for (const p of (o.izYol || paths)) g.fill(p); g.restore();
+      if (o.izKenar) { const g2 = R.g(); g2.save(); g2.strokeStyle = R.renk(o.izKenar, .7); g2.lineWidth = 2.2; for (const p of (o.izYol || paths)) g2.stroke(p); g2.restore(); } }
     if (u >= 1) return;
     const a = E.out2(clamp(u / .35)), b = E.in2(clamp((u - .3) / .7)), sc = 1 + .28 * a + .5 * b, ty = -b * (o.cik ?? 1100), gx = (o.golgeX ?? 34) * (a + b * 2), gy = (o.golgeY ?? 48) * (a + b * 2);
     const m = new DOMMatrix([sc, 0, 0, sc, bx - bx * sc, by - by * sc + ty]);
@@ -50,7 +52,7 @@ const HIPO = (() => {
   const G = { cx: 900, cy: 600, a: 640, b: 220, tw: 150 };
   function uYol(dx = 0, dy = 0, g = G) { const { cx, cy, a, b } = g, x0 = cx - a - dx, xe = cx + a - b * 1.2; return P.P(q => { q.moveTo(x0, cy - b - dy); q.lineTo(xe, cy - b - dy); q.ellipse(xe, cy, b * 1.25 + dx * .7, b + dy, 0, -Math.PI / 2, Math.PI / 2); q.lineTo(x0, cy + b + dy); q.closePath(); }); }
   // tribün sırası yolu (polyline), k: kaçıncı sıra dışarı. yan: 'arka' (üst uzun kenar) | 'on' (alt) | 'kavis'
-  function siraPts(k, yan, g = G) { const { cx, cy, a, b, tw } = g, d = 18 + k * 22, dy = 12 + k * 15, xe = cx + a - b * 1.2, x0 = cx - a + 30;
+  function siraPts(k, yan, g = G) { const { cx, cy, a, b, tw } = g, d = 18 + k * 22, dy = 12 + k * 19, xe = cx + a - b * 1.2, x0 = cx - a + 30;
     if (yan === 'arka') return [[x0, cy - b - dy], [xe, cy - b - dy]];
     if (yan === 'on') return [[x0, cy + b + dy + k * 8], [xe, cy + b + dy + k * 8]];
     const pts = []; for (let i = 0; i <= 18; i++) { const an = -Math.PI / 2 + i / 18 * Math.PI; pts.push([xe + Math.cos(an) * (b * 1.25 + d * .9), cy + Math.sin(an) * (b + dy) + (an > 0 ? k * 8 * Math.sin(an) : 0)]); } return pts; }
@@ -68,7 +70,7 @@ const HIPO = (() => {
     R.ton(P.rect(sx0, sy - 13, sx1 - sx0, 26), .52, 1, { kw: 3 }); R.ton(P.rect(sx0, sy - 13, sx1 - sx0, 8), .62, 1, { kenar: false });
     const ox = o.dikX ?? (sx0 + 70), oh = o.dikH ?? 150;
     // (dikilitaşın kumdaki uzun gölgesi kalktı: yakın kadrajda eğik çubuk okunuyordu; Neon 2)
-    K_(2, .6, .8); R.ton(P.rect(ox - 30, sy - 34, 60, 26), .3, 1, { kw: 3 }); R.ton(P.poly([[ox - 20, sy - 34], [ox - 14, sy - 34 - oh * .8], [ox, sy - 46 - oh * .8], [ox + 14, sy - 34 - oh * .8], [ox + 20, sy - 34]]), .34, 1, { kw: 3 });   // Neon 2: taş tonu (simsiyah dikilitaş + diz çöken sıra 'cami' çağrışımı)   // Neon 1: küt, kalın
+    K_(2, .6, .8); R.ton(P.rect(ox - 30, sy - 34, 60, 26), .3, 1, { kw: 3 }); R.ton(P.poly([[ox - 22, sy - 34], [ox - 18, sy - 34 - oh * .55], [ox - 8, sy - 40 - oh * .55], [ox + 8, sy - 40 - oh * .55], [ox + 18, sy - 34 - oh * .55], [ox + 22, sy - 34]]), .34, 1, { kw: 3 });   // Neon 3: küt dörtgen tepe (minare okunmasın)   // Neon 2: taş tonu (simsiyah dikilitaş + diz çöken sıra 'cami' çağrışımı)   // Neon 1: küt, kalın
     R.kat(1, o.p1 ? 1 : .55); R.ton(P.ell(sx1 - 160, sy, 90, 16), .7, 1, { kw: 3 }); R.ton(P.ell(sx1 - 160, sy, 70, 10), .8, 1, { kenar: false });   // alçak oval havuz (spinada; dikey anıt değil)
     // kathisma (imparator locası): arka tribünün ortasında dolu taş blok + çatı (kemerli; haç ve hale yok)
     const kx = o.locaX ?? g.cx + 60, ky = g.cy - g.b - 40;
@@ -78,8 +80,9 @@ const HIPO = (() => {
     K_(kat, .6, o.tribun === 'soluk' ? 0 : .5);
     const fig = [], s0 = o.figS ?? 7;
     for (let k = 0; k < 6; k++) for (const yan of ['arka', 'kavis', 'on']) { if (k >= 4 && (o.ekSira ?? 1) < (k === 4 ? .1 : .55)) continue;
-      for (const F of figurSirasi(siraPts(k, yan, g), s0 * (yan === 'on' ? 1.15 + k * .06 : 1 - k * .03), 100 + k * 7 + (yan === 'arka' ? 0 : yan === 'on' ? 50 : 90), { sik: 2.3, yj: .3, bas: true, bosluk: .12 })) { if (yan === 'arka' && Math.abs(F.x - kx) < 90) continue; fig.push(F); } }
+      for (const F of figurSirasi(siraPts(k, yan, g), s0 * (yan === 'on' ? 1.15 + k * .06 : 1 - k * .03), 100 + k * 7 + (yan === 'arka' ? 0 : yan === 'on' ? 50 : 90), { sik: 2.0 + ((k * 7 + 3) % 4) * .3, yj: 1.1, bas: true, bosluk: .26, kol: .05 })) { if (yan === 'arka' && Math.abs(F.x - kx) < 90) continue; fig.push(F); } }
     // ön tribünün baş dokusu kumun önünde kalır, arka tribün arkasında (sıra: arka önce)
+    for (let k = 0; k < 6; k++) for (const yan of ['arka', 'kavis', 'on']) { const pts = siraPts(k, yan, g); R.cizgi(P.poly(pts.map(([x, y]) => [x, y + 3]), false), 3, .62, .8); }   // basamak çizgisi (Neon 3)
     if (o.tribun === 'soluk') { for (const F of fig) R.ton(F.P, .4, 1, { kenar: false }); R.sis(.42, '214,198,170'); }
     else { for (const F of fig) R.ton(F.P, o.tribunV ?? .2, 1, { kenar: false }); }
   }
@@ -255,7 +258,18 @@ function pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y0,
   { const r = rng(3); R.ton(YOL.P(q => { q.moveTo(x0 - 60, zy + h * .08); let x = x0 - 60; while (x < x1 + 60) { const bw = w * (.08 + r() * .12), bh = h * (.05 + r() * .12); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .12); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(x1 + 60, zy + h * .08); q.closePath(); }), .36, 1, { kw: 2 }); }
   R.tonGrad(YOL.rect(x0 - 50, zy + h * .06, w + 100, h), .56, .68, zy, y1);
   if (o.gemi !== false) for (const [gx, gs] of [[x0 + w * .25, .16], [x0 + w * .5, .2], [x0 + w * .74, .17]]) GEMI.ciz(R, gx, zy + h * .2, w * gs / 1.0 * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 });
-  if (o.duman) BIZ.duman(R, x0 + w * .85, zy, .35, t, 7);
+  if (o.duman) BIZ.duman(R, x0 + w * (o.dumanX ?? .85), zy, .35, t, 7);
   R.klipBitir(); R.cizgi(kl, o.pervaz ?? 16, .3, 1);   // pervaz: pencere çerçevesi (tur 05: kadın dışarıda gibi okunuyordu) R.sis(o.sis ?? .62, '214,200,176');
   R.kat(o.katCer ?? 1, o.p ?? .9, 0); }
 
+
+// ── dizleri karnında oturan çocuk (Neon 3: kumda uzanan bacak küçük boyda secde ya da devrilmiş beden okunuyordu). x, y: oturduğu yer; s: boy; f yön ──
+function dizKarin(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s * f, Y = v => y - v * s, P = YOL, q = [];
+  q.push(P.sp([[X(-.16), Y(0)], [X(-.2), Y(.22)], [X(-.14), Y(.46)], [X(-.02), Y(.54)], [X(.1), Y(.5)], [X(.24), Y(.44)], [X(.3), Y(.3)], [X(.28), Y(.04)], [X(.2), Y(0)]], true, .8));   // gövde + dizler + kollar tek kütle
+  const bx = X(-.03 + .02 * Math.sin(t * 1.2)), by = Y(.66); q.push(P.ell(bx, by, s * .085, s * .095));   // baş
+  q.push(P.sp([[bx - f * s * .07, by - s * .07], [bx - f * s * .12, by + s * .05], [bx - f * s * .1, by + s * .16], [bx - f * s * .03, by + s * .1]], true, .8));   // küt saç
+  q.push(P.sp([[X(.22), Y(.02)], [X(.36), Y(.0)], [X(.37), Y(.05)], [X(.24), Y(.07)]], true, .8));   // ayak ucu (etekten çıkan)
+  R.koyu({ l: q }, { pay: o.pay ?? 5 }); const lw = Math.max(1.8, s * .012);
+  R.ic(P.sp([[X(-.02), Y(.36)], [X(.12), Y(.27)], [X(.26), Y(.24)], [X(.3), Y(.3)]], false, .8), lw); R.ic(P.sp([[X(.06), Y(.5)], [X(.22), Y(.44)], [X(.29), Y(.32)]], false, .8), lw * .8); R.ic(P.sp([[X(.2), Y(.12)], [X(.27), Y(.04)]], false, .8), lw * .6);   // kollar dizlerin çevresinde, diz kıvrımı
+  return { bas: [bx, by], boy: s * 1.4 }; }
+function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.fillStyle = 'rgba(40,26,14,.35)'; g.filter = 'blur(3px)'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill(); g.restore(); }

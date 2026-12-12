@@ -31,16 +31,16 @@ pa('P002', 2.7, 'orta', (R, st) => { const t = st.t, h = ey(st, 'hazir', .5);
 
 // P003 (5,0-11,8) geniş → orta: konsey odası, kapak A
 const P3 = { jx: 560, tx0: 1470, tx1: 1380 };
-pa('P003', 5.0, 'genis', (R, st) => { const t = st.t, k = ey(st, 'kacis', .5), b = ey(st, 'bir', .8, E.out2), s = ey(st, 'soz', .3), al = ey(st, 'aliyor', .5), ka = ey(st, 'karisi', .8);
+pa('P003', 5.0, 'genis', (R, st) => { const t = st.t, k = ey(st, 'kacis', .5), b = ey(st, 'bir', .8, E.out2), s = ey(st, 'soz', .3), al = ey(st, 'aliyor', .9, E.io2), ka = ey(st, 'karisi', .8);
   const tx = lerp(P3.tx0, P3.tx1, b);
   R.havuz(lerp(1300, 1050, ka), 470, lerp(520, 980, ka), { kar: .62, isi: .18, renk: '255,222,170', kat: 2, parla: { x: tx - 20, y: 470, r: 110, a: .45 * b } }); R.kenarIsik({ katlar: [3], d: 4, r: 900, a: .2 + .7 * b, x: 1250, y: 300 });
   R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 });
-  pencere(R, t, 1060, 230, 1440, 780, { kat: 1, p: .6, atesA: .32 });
+  pencere(R, t, 1060, 230, 1440, 780, { kat: 1, p: .6, atesA: .32, duman: true, dumanX: .12 });
   R.kat(2, .85, .5); BIZANS.sutun(R, 1000, 905, 190, 110); BIZANS.sutun(R, 1500, 905, 190, 110); BIZANS.perde(R, 1560, 1900, 200, 900, t, { bag: 1620, v: .66 });
   // taht ve Jüstinyen (derinde, küçük), iki danışman
   const JS = 420, oy = 870 - .3 * JS * KISI.yt('boyK', JUST.yas) + 10; BIZANS.taht(R, P3.jx, 900, .75, oy, 1);
   R.kat(3, .85, .7); just(R, { x: P3.jx, y: 870, boy: JS, f: 1, poz: 'otur', basEgim: s > .5 ? -.06 : .06 }, ka);
-  for (const [x, i] of [[360, 0], [790, 1]]) R.kisi({ ...DAN, yas: .6 + i * .15, x: x + s * 30 + (i ? al * 50 : 0), y: 900, boy: 440 - i * 16, f: s > .5 ? 1 : (i ? -1 : 1), basEgim: .05, golge: false });
+  for (const [x, i] of [[360, 0], [790, 1]]) R.kisi({ ...DAN, yas: .6 + i * .15, x: x + s * 30 + (i ? al * 130 : 0), y: 900, boy: 440 - i * 16, f: s > .5 ? 1 : (i ? -1 : 1), basEgim: .05, golge: false });
   // alçak sehpa: kapalı sandık + katlı harita (üst kıvrımı `kaçış`ta ışık alır)
   R.kat(4, 1, .8); R.ton(YOL.rect(820, 930, 300, 18), .4, 1, { kw: 3 }); R.ton(YOL.rect(840, 948, 14, 70), .34, 1, { kenar: false }); R.ton(YOL.rect(1086, 948, 14, 70), .34, 1, { kenar: false });
   R.ton(YOL.rect(850, 872, 110, 58), .3, 1, { kw: 3 }); R.ton(YOL.poly([[990, 930], [1100, 930], [1092, 912], [998, 912]]), .62, 1, { kw: 3 }); R.ton(YOL.poly([[998, 912], [1092, 912], [1086, 904], [1004, 904]]), lerp(.6, .8, k), 1, { kenar: false });
@@ -85,15 +85,14 @@ pa('P007a', 19.2, 'genis', (R, st) => { const t = st.t, h = ey(st, 'hipodrom', .
 }, { hipodrom: [1.5, [300, 380, 1300, 460]], binlerce: [2.8, [400, 260, 1200, 120]], olecek: [4.0, [800, 600, 200, 160]] },
   [[0, { x: 900, y: 520, z: .9 }], [1.1, { x: 900, y: 540, z: .96 }], [3.7, { x: 900, y: 580, z: 1.04 }], [5.4, { x: 900, y: 590, z: 1.06 }]]);
 // P007b (24,6-27,6) ayrıntı: aynı kadraj içeri itilmiş; `ölenlere`de duman şeridi çekilir, iz açılır
-pa('P007b', 24.6, 'ayrinti', (R, st) => { const t = st.t, d = ey(st, 'olenlere', .8);
-  R.havuz(900, 760, 600, { kar: .3, isi: .1, renk: '255,226,180' });
+pa('P007b', 24.6, 'orta', (R, st) => { const t = st.t, d = ey(st, 'olenlere', 1.0, E.io2), ac = clamp((st.t - st.at - .2) / .9);
+  R.havuz(900, 720, 520, { kar: .28, isi: .08, renk: '255,226,180' });
   HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
-  KAGIT.kaldir(R, ORTA.paths, ORTA.taban, 1, { ...IZ, izP: 1, izYol: ORTA.iz });
-  { const u = E.out2(clamp((st.t - E_(st, 'olenlere') + .1) / .7)), a = lerp(-.55, -1.48, u), L = 230, bx = 760, by = 765, tx = bx + Math.sin(a) * L * -1, ty = by - Math.cos(a) * L;
-    R.kat(2, 1, .8); R.koyu(YOL.poly([[bx - 6, by], [bx + 6, by], [tx + 6, ty], [tx - 6, ty]]), { pay: 3, payA: .45 });
-    const kv = u * 18; R.ton(YOL.sp([[tx, ty], [tx + 110 * (1 - u * .35), ty + 10 + kv], [tx + 120 * (1 - u * .45), ty + 70 + kv * 1.6], [tx + 8, ty + 62 + u * 10]], true, .7), .74, 1, { kw: 3 }); }   // Neon 2: tek okunur nesne (düşen flama)
-  R.kat(5, 1, 0); HIPO.dumanPerde(R, t * .4, 690, 780, 1 - d, 9);
-}, { olenlere: [1.5, [720, 600, 220, 200]] }, [[0, { x: 990, y: 735, z: 2.6 }], [3, { x: 990, y: 740, z: 2.85 }]]);
+  R.kat(4, 1, .7); for (const K of KUMELER) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });   // bağlam: öteki kümeler yerinde, yalnız biri iz
+  KAGIT.kaldir(R, ORTA.paths, ORTA.taban, 1, { ...IZ, izP: 1, izYol: ORTA.iz, vIz: .97, izA: 1, izBlur: 2 });   // halka kenarı kalktı (üst üste halkalar olimpiyat halkası okunuyordu)
+  R.kat(5, 1, 0); HIPO.dumanPerde(R, t * .4, 680, 790, 1 - ac, 9);   // açılışta duman çekilir, iz belirir
+  if (d > 0) { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.globalAlpha = .85 * d; g.fillStyle = R.renk(.74); g.filter = 'blur(6px)'; g.beginPath(); g.moveTo(780 + (1 - d) * 300, 660); g.bezierCurveTo(860, 690, 940, 700, 1040, 680); g.lineTo(1040, 800); g.lineTo(780 + (1 - d) * 300, 800); g.closePath(); g.fill(); g.restore(); HIPO.kumTozu(R, t, 670, 800, .8 * d); }   // `ölenlere`: rüzgârla gelen kum izleri örter
+}, { olenlere: [1.5, [800, 650, 220, 150]] }, [[0, { x: 900, y: 680, z: 1.9 }], [3, { x: 900, y: 690, z: 2.05 }]]);
 
 // P008 (27,6-31,3) yakın, nesne: iskele ucu, pruva, direk, eğik serende sarılı yelken; `gemiye`de bağ çözülür; `biner`de iskele dalgayla kalkıp iner; sonda 0,6 sn sessizlik
 pa('P008', 27.6, 'yakin', (R, st) => { const t = st.t, g = ey(st, 'gemiye', .5), b = ey(st, 'biner', .7, E.lin), bk = Math.sin(b * Math.PI);
@@ -115,7 +114,7 @@ pa('P009', 30.85, 'genis', (R, st) => { const t = st.t, g = ey(st, 'yil', .8);
   HIPO.tepe(R, t, { tribun: 'soluk' });
   R.kat(4, .62, .4); const gr = R.g(); gr.save(); gr.fillStyle = 'rgba(40,26,14,.55)'; for (const [x, y] of UC) { const L = 64 * (.3 + 2.4 * g); gr.beginPath(); gr.ellipse(x + L * .55, y + 4, L * .62, 6.4, .12, 0, TAU); gr.fill(); } gr.restore();
   R.ton(YOL.rect(1030, 728, 52, 16), .5, 1, { kw: 2 });   // alçak taş
-  R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); R.kisi({ ...KIZ, x: 1150, y: 752 + .3 * 110 * .6, boy: 110, f: -1, poz: 'yatak', egim: .14, golge: false }); R.kisi({ ...KIZ, x: 1205, y: 744, boy: 116, f: 1, poz: 'dur', golge: false });   // Neon 2 (kritik): yan yana diz çökme okunmasın
+  R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); temasGolge(R, 1056, 734, 26, 5); temasGolge(R, 1150, 754, 24, 5); temasGolge(R, 1205, 746, 14, 4); dizKarin(R, 1150, 754, 70, -1, t, { pay: 2 }); R.kisi({ ...KIZ, x: 1205, y: 744, boy: 116, f: 1, poz: 'dur', golge: false });   // Neon 2 (kritik): yan yana diz çökme okunmasın
 }, { yil: [1.25, [1040, 720, 260, 60]], once: [2.55, [980, 640, 300, 200]] },
   [[0, { x: 900, y: 560, z: .95 }], [.9, { x: 960, y: 620, z: 1.0 }], [2.2, { x: 1000, y: 660, z: 1.06 }], [2.55, { x: 1105, y: 730, z: 1.9 }, E.out3], [3.45, { x: 1105, y: 735, z: 2.2 }]], { type: 'zaman', dur: .45 });
 // P010 (34,3-39,1) orta, kum düzeyi: üç kız kumda oturuyor (bacaklar kumun önünde), çelenk kuşakları; dolu ama soluk tribün; `üç`te alçak güneş, `kız`da çelenkler ışık alır
@@ -126,7 +125,7 @@ pa('P010', 34.3, 'orta', (R, st) => { const t = st.t, u = ey(st, 'uc', .6), k2 =
   HIPO.kumDuzey(R, t, { tribun: 'soluk', zy: 600 });
   R.kat(2, 1, .8); R.ton(YOL.rect(520, 905, 260, 95), .5, 1, { kw: 3 }); R.ton(YOL.rect(510, 896, 280, 16), .6, 1, { kw: 2 });   // alçak taş (spina kenarı)
   const ks = [R.kisi({ ...KIZ, x: 630, y: 905 + .3 * 560 * .6, boy: 560, f: 1, poz: 'otur', basEgim: .1 + .08 * Math.sin(t * 1.1), ruzgar: .15 * Math.sin(t * 1.9), golge: false }),
-    R.kisi({ ...KIZ, x: 1150, y: 900 + .3 * 620 * .6, boy: 620, f: -1, poz: 'yatak', egim: .14, basEgim: -.1 + .1 * Math.sin(t * .8 + 1), ruzgar: .15 * Math.sin(t * 1.7 + 2), golge: false }),
+    (temasGolge(R, 630, 1004, 140, 16), temasGolge(R, 1150, 1004, 150, 16), temasGolge(R, 1420, 1004, 90, 12), dizKarin(R, 1150, 1002, 400, -1, t)),
     R.kisi({ ...KIZ, x: 1420, y: 1000, boy: 640, f: Math.sin(t * .5) > .3 ? -1 : 1, poz: 'dur', basEgim: .06 * Math.sin(t * 1.3), ruzgar: .18 * Math.sin(t * 2.1), golge: false })];   // Neon 1 bulgu 4: üç ayrı duruş, sürekli kıpırtı
   R.kat(3, 1, 0); for (const p of ks) { const [bx, by] = p.bas, r = p.boy * .066; const q = []; for (let i = 0; i < 9; i++) { const v = i / 8; q.push(YOL.ell(bx + (v - .5) * r * 1.9, by - r * .55 + Math.pow(Math.abs(v - .5), 1.5) * r * .8, r * .3, r * .16, (v - .5) * 1.4)); } for (const e of q) R.ton(e, lerp(.3, .86, k2), 1, { kenar: false }); }
   // (ön kum şeridi kalktı: taşı ve bacakları örtüp diz çökme okutuyordu; Neon 1)
