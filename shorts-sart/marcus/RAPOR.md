@@ -49,6 +49,9 @@ Bulunup düzeltilenler:
 - **P10:** sarılan rulonun ardına satırlar taşıyordu (masada yazı): satırlar rulonun önünde kesilir.
 Kontrol edilip temiz bulunanlar: hale yok (kandiller masa hizasında ve başın önünde-yanında; güneş çizimi yalnız başsız duvarda; ay yok); kalkık kol + ince koyu nesne yok (kazan çubuğu aşağı iner); sıra hâlinde asker yok (P09'da yalnız üç işçi, farklı yönler; palisat filmin kendi çiti); diz çöküş, secde yok; karikatür göz yok (göz küçük, sıcak); kırmızı yalnız boya düzeltmesi ve küçük sancak (kan lekesi okunmuyor); Game of Thrones yalnız yazı olarak (görsel, arma, logo, müzik yok); kapak yazısında kelime tuzağı yok.
 
+## Neon döngüsü (12 Aralık)
+Altı tur, kayıt `neon_turlari/`. Görüntüde değişenler: altyazıda yabancı adlar noktasız I (AURELIUS, TYWIN); duvar 1 yeniden düzen (aslan yazının üstünde, imza altyazı bandının üstünde); ilk karede imzanın yanında kırmızı "?" (ikinci duvarda 'değil'de boyanır; 'söylemedi' ve 'Bu da'daki çizgiler onun da üstünden); P01'de belirgin kamera inişi; P02/P03/P04 kadrajları (aslan ve güneş kesilmiyor, imza ve altyazı çakışmıyor; S05'te altyazı y 1282); künye "KENDİME DÜŞÜNCELER / V. KİTAP, İLK NOT"; şöhret meraklısına altın defne, sikkeler altın; P08'de altyazı panonun içinde, kayış 0,6 sn; ordugâhta Marcus davacıya 'Sana'dan bakar; P10 kamerası; kapanış 40,4'te, küçük, tepede koyu geçişle; TYWIN / LANNISTER'IN / REPLİĞİ vurgusu sese göre 0,24 sn geç (ses dalgasıyla doğrulandı). Kapak A yeni ilk kareyle yeniden üretildi.
+
 ## Açık kalanlar
 - **Bağımsız okuma yapılmadı** (README dersi): yazısız kareler plan listesini görmemiş birine okutulmalı. Tarama yalnız benim gözümle; kareler `kareler/` ve `node shorts-sart/tools/kare.js shorts-sart/marcus <klasör> --her=1 --yazisiz` ile hazır.
 - **Kulak denetimi:** müzik ve miks yalnız ölçümle denetlendi; telefon hoparlöründe bir kez dinlenmeli.
