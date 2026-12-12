@@ -1,0 +1,156 @@
+[
+ {
+  "plan": "P1",
+  "eylem": "yuru",
+  "t": 3.04,
+  "baslangic": 3.04,
+  "fark": 0,
+  "tepe": 16.1,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P1",
+  "eylem": "pencere",
+  "t": 4.32,
+  "baslangic": 4.32,
+  "fark": 0,
+  "tepe": 19.21,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P2",
+  "eylem": "al",
+  "t": 7.44,
+  "baslangic": 7.44,
+  "fark": 0,
+  "tepe": 12.77,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P2",
+  "eylem": "kac",
+  "t": 7.76,
+  "baslangic": 7.4267,
+  "fark": -0.33,
+  "tepe": 20.31,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "ERKEN"
+ },
+ {
+  "plan": "P3",
+  "eylem": "kir",
+  "t": 10.29,
+  "baslangic": 10.29,
+  "fark": 0,
+  "tepe": 8.3,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P3",
+  "eylem": "tac",
+  "t": 14.61,
+  "baslangic": 14.61,
+  "fark": 0,
+  "tepe": 29.87,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P4",
+  "eylem": "yuru",
+  "t": 18.61,
+  "baslangic": 18.61,
+  "fark": 0,
+  "tepe": 8.09,
+  "taban": 2.11,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P4",
+  "eylem": "mevsim",
+  "t": 21.33,
+  "baslangic": 21.33,
+  "fark": 0,
+  "tepe": 37.13,
+  "taban": 1.75,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P5",
+  "eylem": "ad2",
+  "t": 24.66,
+  "baslangic": 24.5933,
+  "fark": -0.07,
+  "tepe": 26.79,
+  "taban": 5.82,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P5",
+  "eylem": "ad3",
+  "t": 26.1,
+  "baslangic": 26.0333,
+  "fark": -0.07,
+  "tepe": 23.88,
+  "taban": 5.3,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P5",
+  "eylem": "harf",
+  "t": 28.9,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 4.64,
+  "taban": 5.9,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "P6",
+  "eylem": "E",
+  "t": 31.06,
+  "baslangic": 31.06,
+  "fark": 0,
+  "tepe": 11.53,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P6",
+  "eylem": "M",
+  "t": 31.7,
+  "baslangic": 31.7,
+  "fark": 0,
+  "tepe": 19.74,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "P6",
+  "eylem": "geri",
+  "t": 33.06,
+  "baslangic": 33.06,
+  "fark": 0,
+  "tepe": 12.98,
+  "taban": 1.6,
+  "not": "",
+  "sonuc": "tamam"
+ }
+]

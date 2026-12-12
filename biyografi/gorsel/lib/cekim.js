@@ -44,7 +44,8 @@ function kamera(st) {
   if (window.KAM_SABIT) return window.KAM_SABIT;
   const sh = st.sh;
   if (!sh.kam) return { x: W / 2, y: H / 2, z: 1 + .05 * E.sine(st.p), r: 0 };
-  const ks = sh.kam.map(([at, v]) => [typeof at === 'string' && at.startsWith('lt:') ? sh.at + +at.slice(3) : A(at), { x: W / 2, y: H / 2, z: 1, r: 0, ...v }]);
+  // anahtar kare: [at, {x,y,z,r}, eğri?] (Tur 4: eğri verilebilir; varsayılan io3 yavaş başlar, eylem olan kamera hareketinde out3 verilir)
+  const ks = sh.kam.map(([at, v, e]) => [typeof at === 'string' && at.startsWith('lt:') ? sh.at + +at.slice(3) : A(at), { x: W / 2, y: H / 2, z: 1, r: 0, ...v }, e]);
   return kf(st.t, ks);
 }
 // katman dönüşümü: paralaks payı p (0 = ekrana sabit, 1 = kamerayla tam). Uzak zemin p ≈ .3, figür 1, ön plan 1.3.

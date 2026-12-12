@@ -1,0 +1,101 @@
+[
+ {
+  "plan": "R1",
+  "eylem": "damga",
+  "t": 0.72,
+  "baslangic": 0.72,
+  "fark": 0,
+  "tepe": 37.55,
+  "taban": 2.01,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R1",
+  "eylem": "alev",
+  "t": 0.99,
+  "baslangic": 0.99,
+  "fark": 0,
+  "tepe": 87.27,
+  "taban": 2.94,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R2",
+  "eylem": "cik",
+  "t": 3.22,
+  "baslangic": 3.22,
+  "fark": 0,
+  "tepe": 8.63,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R2",
+  "eylem": "kilic",
+  "t": 3.79,
+  "baslangic": 3.8567,
+  "fark": 0.07,
+  "tepe": 10.16,
+  "taban": 9.45,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R2",
+  "eylem": "adam",
+  "t": 5.4,
+  "baslangic": 5.4,
+  "fark": 0,
+  "tepe": 21.21,
+  "taban": 13.01,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R2",
+  "eylem": "geri",
+  "t": 7.04,
+  "baslangic": 7.1733,
+  "fark": 0.13,
+  "tepe": 6.03,
+  "taban": 3.23,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R3",
+  "eylem": "yaklas",
+  "t": 10.18,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 1.42,
+  "taban": 1.98,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "R3",
+  "eylem": "kaldir",
+  "t": 12.68,
+  "baslangic": 12.68,
+  "fark": 0,
+  "tepe": 37.92,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "R3",
+  "eylem": "ver",
+  "t": 13.06,
+  "baslangic": 13.1267,
+  "fark": 0.07,
+  "tepe": 20.24,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ }
+]

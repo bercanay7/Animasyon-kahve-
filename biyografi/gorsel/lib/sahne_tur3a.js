@@ -25,10 +25,10 @@ plan('R2', 'A01@içinden-0.15', 'orta', (R, st) => {
   R.kat(0, .4, 0); R.tonGrad(YOL.rect(-800, -600, 3600, 1800), .05, .22, -100, 800);
   for (const [x, k] of [[300, 1], [1600, 2]]) { BIZ.duman(R, x, 500, 1.2, t, k); R.isik(x, 520, 420, .6); BIZ.alev(R, x, 560, 1.1, t, k + 3, .97); }
   R.kat(1, .8, .8); BIZ.kapi(R, 960, 900, 380, 580); R.ton(YOL.rect(-800, 900, 3600, 700), .28);
-  // muhafızlar: kesik kâğıt; adamları'nda öne devrilip kadrajdan düşer (kâğıt parçası gibi)
-  const d = EY(s2, 'adam', .55, E.in2);
-  for (const [x, f] of [[640, 1], [1280, -1]]) { if (d >= 1) continue; const k = KISI.yap({ cins: 'e', yas: .45, donem: '532', x: 0, y: 0, boy: 470, f, kolO: [.2, .4] });
-    const m = new DOMMatrix().translate(x + f * d * 60, 900 + d * 420).rotate(f * d * 70); BSET.parca(R, { koyu: KISI.donustur(k.koyu, m), acik: KISI.donustur(k.acik, m), vurgu: KISI.donustur(k.vurgu, m), boy: 470 }); }
+  // muhafızlar: kesik kâğıt; adamları'nda sayfadan KALDIRILIR (büyür, gölgesi uzar, yukarı çekilip çıkar). Devrilen beden ölüm okunuyordu (Tur 3 bulgu 3)
+  const d = EY(s2, 'adam', .5, E.in2);
+  for (const [x, f] of [[640, 1], [1280, -1]]) { if (d >= 1) continue; R.kat(f > 0 ? 3 : 4, 1, .8 + d * 2.5); const k = KISI.yap({ cins: 'e', yas: .45, donem: '532', x: 0, y: 0, boy: 470, f, kolO: [.2, .4] });
+    const m = new DOMMatrix().translate(x, 900 - d * 900).scale(1 + d * .25).rotate(f * d * 8); BSET.parca(R, { koyu: KISI.donustur(k.koyu, m), acik: KISI.donustur(k.acik, m), vurgu: KISI.donustur(k.vurgu, m), boy: 470 }); }
   R.kat(2, 1, 1);
   const t0 = E_(st, 'cik'), u = Math.max(0, ft - t0), x = 960 - u * 70, el = EY(s2, 'kilic', .35);
   R.kisi({ ...IMP, yas: .9, x, y: 900 + Math.min(1, u) * 30, boy: 600 + Math.min(1, u * .5) * 60, f: -1, poz: ft > t0 ? 'yuru' : 'dur', surun: true, faz: u * 1.1, go: clamp(u / .4), kolO: [lerp(.15, .55, el), lerp(.3, .55, el)], kolA: [.1, .3] });   // boş el bel hizasında açılır (omuz hizasında düz kol: selam okuması)
@@ -38,7 +38,7 @@ plan('R2', 'A01@içinden-0.15', 'orta', (R, st) => {
 // R3 ayrıntı: mor yastıkta taç; "eliyle"de yaşlı eller kaldırır, "oğullarına"da sağdan gelen genç ellere geçer
 plan('R3', 'A02-0.4', 'ayrinti', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), .3, 1, { kenar: false }); BSET.belge(R, -200, -100, 2400, 1200, { a: .1, tohum: 21, v: .6 });
+  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), .74, 1, { kenar: false }); BSET.belge(R, -200, -100, 2400, 1200, { a: .14, tohum: 21, v: .3 });   // açık kâğıt: siyah taç okunur (Tur 3 bulgu 8)
   R.kat(1, 1, 1); R.vurgu(YOL.P(q => q.roundRect(640, 690, 640, 120, 40)));   // mor yastık (kalın, köşeli: leke değil)
   const kal = EY(s2, 'kaldir', .45), ver = EY(s2, 'ver', .6, E.out2);
   const tx = 960 + ver * 520, ty = 640 - kal * 120 - ver * 20;
@@ -51,4 +51,4 @@ plan('R3', 'A02-0.4', 'ayrinti', (R, st) => {
   if (ver < .95) { const a = KISI.el({ x: tx - 250, y: ty + 70, s: 200, a: Math.PI + .2 }); BSET.parca(R, a); }
   if (ver > 0) { const b = KISI.el({ x: lerp(2200, tx + 300, E.out3(clamp(ver * 1.4))), y: ty + 70, s: 200, a: -.15 }); BSET.parca(R, b); }
 }, { eylem: [{ at: 'A02@kurduğu', ad: 'yaklas', roi: [0, 0, 1920, 1080], kamera: true }, { at: 'A02@eliyle', ad: 'kaldir', roiW: [720, 380, 480, 360] }, { at: 'A02@oğullarına', ad: 'ver', roiW: [1150, 300, 600, 500] }],
-  kam: [['lt:0', { x: 960, y: 640, z: 1.0 }], ['A02@kurduğu', { x: 960, y: 640, z: 1.0 }], [once('A02@eliyle'), { x: 1000, y: 600, z: 1.18 }], ['A02@oğullarına+0.8', { x: 1200, y: 600, z: 1.12 }]] });
+  kam: [['lt:0', { x: 960, y: 640, z: 1.0 }], ['A02@kurduğu', { x: 960, y: 630, z: 1.05 }, E.lin], [once('A02@eliyle'), { x: 1000, y: 600, z: 1.18 }], ['A02@oğullarına+0.8', { x: 1200, y: 600, z: 1.12 }]] });

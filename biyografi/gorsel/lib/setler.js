@@ -41,7 +41,7 @@ const BSET = (() => {
   function yatak(R, x, y, w = 640) { R.ton(P.rect(x - w / 2 - 30, y - 330, 40, 430), .18); R.ton(P.rect(x - w / 2, y - 60, w, 80), .3); R.ton(P.rect(x - w / 2, y + 20, 30, 80), .18); R.ton(P.rect(x + w / 2 - 30, y + 20, 30, 80), .18); }
   // yorgan kalçadan ayak ucuna kadar örter ve yatak eteğiyle yere iner (yorgan altındaki bacak görünmez)
   function yorgan(R, x, y, w = 640, kab = 0) { R.ton(P.sp([[x - w / 2 - 10, y - 60 - kab * 30], [x - w / 2 + 240, y - 120 - kab * 20], [x + w / 2 - 40, y - 96], [x + w / 2 + 14, y - 50], [x + w / 2 + 10, y + 40], [x - w / 2 - 20, y + 40]], true, .7), .74);
-    R.ton(P.rect(x - w / 2 - 20, y + 30, w + 30, 300), .62); }
+    R.ton(P.rect(x - w / 2 - 20, y + 30, w + 30, 60), .62); }   // kısa etek, ayaklar görünür (yere inen etek sanduka okundu)
   return { parca, belge, damga, gok, sarayIc, taht, masa, pencere, yatak, yorgan };
 })();
 
@@ -110,7 +110,7 @@ const BIZ = (() => {
   }
   // duman sütunu: koyu kâğıt şeritleri yukarı akar
   function duman(R, x, y, s, t, tohum = 2) { const r = rng(tohum); for (let i = 0; i < 6; i++) { const u = ((t * .18 + i / 6 + r() * .1) % 1), yy = y - u * 620 * s, ww = (80 + u * 220) * s, xx = x + Math.sin(u * 4 + i) * 40 * s + u * 120 * s;
-    R.ton(P.ell(xx, yy, ww, ww * .45), .22 + u * .12, 1 - u * .6, { kenar: u < .7 }); } }
+    const rr = rng(tohum * 7 + i); R.ton(P.sp(Array.from({ length: 9 }, (_, j) => { const a = j / 9 * TAU, q = .7 + rr() * .5; return [xx + Math.cos(a) * ww * q, yy + Math.sin(a) * ww * .45 * q]; }), true, .9), .22 + u * .12, 1 - u * .6, { kenar: u < .7 }); } }   // düzensiz bulut (yumurta yığını okunmasın)
   // şehir: Hipodrom (sağda, kavisli uç + kemer sırası), dikilitaş, bazilikalar (yanan), sütun; deniz şeridi
   function sehir(R, t, o = {}) {
     const zy = o.zy ?? 720;

@@ -19,7 +19,7 @@ plan('Q1', 0, 'genis', (R, st) => {
   R.kat(1, .45, .4); R.ton(YOL.sp([[-400, 700], [100, 560], [500, 620], [900, 540], [1400, 600], [1900, 520], [2400, 610], [2400, 900], [-400, 900]]), .42);
   R.kat(2, .8, .8); const k = SET.prag(R, {});
   // pencere sırası soldan sağa yanar (sarayı)
-  const t0 = E_(st, 'pencere'); for (let i = 0; i < 16; i++) { const a = E.out3(clamp((t - t0 - i * .035) / .2)); if (a > 0) R.vurgu(YOL.rect(410 + i * 46, k.zy - 220, 14, 26), a); }
+  const t0 = E_(st, 'pencere'); for (let i = 0; i < 16; i++) { R.ton(YOL.rect(410 + i * 46, k.zy - 220, 14, 26), .08, 1, { kenar: false }); const a = E.out3(clamp((t - t0 - i * .035) / .2)); if (a > 0) R.vurgu(YOL.rect(410 + i * 46, k.zy - 220, 14, 26), a); }   // karanlıktan ışığa (Tur 2 bulgu 1)
   R.kat(4, 1.3, .9); R.ton(YOL.sp([[-200, 1140], [160, 930], [360, 990], [560, 1110], [640, 1300], [-200, 1300]]), .12);
   R.kat(5, 0, .6); BSET.damga(R, "PRAG · 1600'LER", 360, 170, t, E_(st, 'damga'), { px: 76 });
 }, { eylem: [{ at: 'B01@sarayı', ad: 'pencere', roiW: [400, 470, 760, 60], p: .8 }, { at: 'B01@bin', ad: 'damga', roi: [100, 90, 520, 160] }],
@@ -103,9 +103,9 @@ plan('Q6', 'B04-0.3', 'yakin', (R, st) => {
 plan('Q7', 'B05-0.3', 'genis', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
   const th = E_(st, 'hafta'), ti = E_(st, 'iyi'), gunU = clamp((t - th) / (ti - th - .05));
-  const gece = t < th ? .15 : t > ti ? .05 : .5 - .5 * Math.cos(gunU * 7 * TAU);   // 7 gün
-  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), lerp(.62, .34, gece), 1, { kenar: false }); BSET.belge(R, -200, -100, 2400, 1000, { a: .1, tohum: 17, lh: 64 });
-  BSET.pencere(R, 260, 200, 300, 400, gece); R.ton(YOL.rect(-400, 880, 2800, 600), lerp(.42, .26, gece));
+  const gece = t < th ? .15 : t > ti ? .05 : .5 - .5 * Math.cos(gunU * 4 * TAU);   // gün/gece YALNIZ pencerede, ~1,8 döngü/sn (Tur 2 bulgu 2: tüm kare titremesi)
+  R.kat(0, .5, 0); R.ton(YOL.rect(-400, -400, 2800, 1800), .56, 1, { kenar: false }); BSET.belge(R, -200, -100, 2400, 1000, { a: .1, tohum: 17, lh: 64 });
+  BSET.pencere(R, 260, 200, 300, 400, gece); R.ton(YOL.rect(-400, 880, 2800, 600), .4);
   R.kat(1, 1, 1); BSET.yatak(R, 1240, 860, 700);
   // Elina yarı oturur (uzanan beden değil); iyileşiyor'da doğrulur
   const dog = EY(s2, 'iyi', .5), yat = EY(s2, 'yat', .4);

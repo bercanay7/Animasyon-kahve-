@@ -56,7 +56,7 @@ const KOLAJ = (() => {
         if (l.golge > 0 && parca.length) { kx.setTransform(1, 0, 0, 1, 0, 0); kx.globalCompositeOperation = 'source-over'; kx.clearRect(0, 0, 480, 270); for (const c of parca) kx.drawImage(c, 0, 0, 480, 270);
           kx.globalCompositeOperation = 'source-in'; kx.fillStyle = 'rgb(20,12,6)'; kx.fillRect(0, 0, 480, 270); kx.globalCompositeOperation = 'source-over';
           kx2.clearRect(0, 0, 480, 270); kx2.filter = 'blur(3px)'; kx2.drawImage(KUC, 0, 0); kx2.filter = 'none';
-          ctx.globalAlpha = .55 * l.golge; ctx.drawImage(KUC2, 5 * RS, 7 * RS, DW, DH); ctx.globalAlpha = 1; }
+          ctx.globalAlpha = Math.min(1, .55 * l.golge); ctx.drawImage(KUC2, 5 * RS, 7 * RS, DW, DH); ctx.globalAlpha = 1; }
         for (const c of parca) ctx.drawImage(c, 0, 0);
         if (kir.ust) ctx.drawImage(l.ust.c, 0, 0);
       }

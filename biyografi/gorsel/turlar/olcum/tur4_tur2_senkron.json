@@ -1,0 +1,200 @@
+[
+ {
+  "plan": "Q1",
+  "eylem": "pencere",
+  "t": 0.72,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 1.27,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "Q1",
+  "eylem": "damga",
+  "t": 1.52,
+  "baslangic": 1.52,
+  "fark": 0,
+  "tepe": 17.69,
+  "taban": 1.56,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q2",
+  "eylem": "yaslan",
+  "t": 6.08,
+  "baslangic": 6.08,
+  "fark": 0,
+  "tepe": 6.89,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q2",
+  "eylem": "golge",
+  "t": 7.2,
+  "baslangic": 7.2,
+  "fark": 0,
+  "tepe": 11.72,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q2",
+  "eylem": "uzan",
+  "t": 7.84,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 5.61,
+  "taban": 6.38,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "Q3",
+  "eylem": "hekim",
+  "t": 9.89,
+  "baslangic": 9.89,
+  "fark": 0,
+  "tepe": 10.57,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q4",
+  "eylem": "yaz",
+  "t": 11.77,
+  "baslangic": 11.52,
+  "fark": -0.25,
+  "tepe": 21.33,
+  "taban": 1.5,
+  "not": "kesme",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q4",
+  "eylem": "satir",
+  "t": 13.41,
+  "baslangic": 13.7433,
+  "fark": 0.33,
+  "tepe": 39.36,
+  "taban": 28.45,
+  "not": "",
+  "sonuc": "GEÇ"
+ },
+ {
+  "plan": "Q4",
+  "eylem": "muhur",
+  "t": 15.05,
+  "baslangic": 15.05,
+  "fark": 0,
+  "tepe": 25.84,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q5",
+  "eylem": "kork",
+  "t": 18.58,
+  "baslangic": 18.58,
+  "fark": 0,
+  "tepe": 15.92,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q5",
+  "eylem": "kapi",
+  "t": 19.78,
+  "baslangic": 19.78,
+  "fark": 0,
+  "tepe": 26.03,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q5",
+  "eylem": "it",
+  "t": 23.46,
+  "baslangic": 23.46,
+  "fark": 0,
+  "tepe": 16.46,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q6",
+  "eylem": "bas",
+  "t": 25.91,
+  "baslangic": 25.9767,
+  "fark": 0.07,
+  "tepe": 2.2,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q6",
+  "eylem": "adi",
+  "t": 27.59,
+  "baslangic": 27.6567,
+  "fark": 0.07,
+  "tepe": 1.91,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q7",
+  "eylem": "ver",
+  "t": 30.52,
+  "baslangic": 30.52,
+  "fark": 0,
+  "tepe": 11.31,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q7",
+  "eylem": "hafta",
+  "t": 32.12,
+  "baslangic": 32.0533,
+  "fark": -0.07,
+  "tepe": 42.54,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q7",
+  "eylem": "yat",
+  "t": 33.24,
+  "baslangic": 33.24,
+  "fark": 0,
+  "tepe": 8.67,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Q7",
+  "eylem": "iyi",
+  "t": 34.4,
+  "baslangic": 34.4,
+  "fark": 0,
+  "tepe": 34.52,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ }
+]

@@ -219,6 +219,9 @@ const KISI = (() => {
     if (o.imza === 'bros') { const c = T(gov([omuz * .45, om + .07])); ell(vurgu, c, basR * S * .28, basR * S * .34); }
     if (o.imza === 'pelerin') { // omuzdan yere uzun pelerin (imparatorluk moru gibi tek renk), sırtta; ön omuzda iğne
       const P = new Path2D(); sp(P, [gov([omuz * .7, om + .01]), gov([-omuz * 1.15, om + .03]), [kalca[0] - .24 - rz * .06, -.01], [kalca[0] + .1, -.01], gov([omuz * .3, om * .45])].map(T), true, .6); arka.addPath(P); }
+    if (o.imza === 'atki') { // omuzları saran atkı + önden bele inen iki uç (Tur 4: imza nesnesi giysi boyunda; 480'de okunur)
+      const P = new Path2D(); sp(P, [gov([-omuz * 1.02, om + .035]), gov([0, om - .012]), gov([omuz * 1.02, om + .035]), gov([omuz * .8, om + .1]), gov([0, om + .07]), gov([-omuz * .8, om + .1])].map(T), true, .8); vurgu.addPath(P);
+      for (const s of [.18, .42]) { const Q = new Path2D(); sp(Q, [gov([omuz * s, om + .05]), gov([omuz * (s + .2), om + .05]), gov([omuz * (s + .16) + rz * .02, belY + .03]), gov([omuz * (s - .02) + rz * .02, belY + .04])].map(T), true, .5); vurgu.addPath(Q); } }
     if (o.imza === 'sal') { const P = new Path2D(); sp(P, [[-omuz * 1.05, om + .02], [0, om - .01], [omuz * 1.05, om + .03], [omuz * .7, om + .16], [0, om + .22], [-omuz * .8, om + .16]].map(p => T(gov(p))), true, .8); vurgu.addPath(P); }
     return { koyu, acik, vurgu, arka, el: T(elP), bas: T(basC), boy: S, omuz: T(gov([0, om])) };
   }

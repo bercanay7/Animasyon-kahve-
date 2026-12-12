@@ -5,7 +5,7 @@
 'use strict';
 const fT = t => (RESSAM && RESSAM.pozT ? RESSAM.pozT(t) : t);
 const once = (at, d = .35) => at + '-' + d;
-const ELINA = { cins: 'k', yas: .32, imza: 'toka' };
+const ELINA = { cins: 'k', yas: .32, imza: 'atki' };   // Tur 4: imza nesnesi giysi boyunda (atkı)
 // yıl damgası (üst katman, ekrana sabit): s yazı, ta vurma anı, tb kalkış anı
 function yilDamga(R, s, t, ta, tb, o = {}) { if (t < ta || t > tb + .3) return; R.kat(5, 0, .5); const sön = clamp((tb + .3 - t) / .3);
   BSET.damga(R, s, o.x ?? 330, o.y ?? 190, t, ta, { px: o.px || 112, v: .1, rot: o.rot ?? -.06 }); if (sön < 1) R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }
@@ -40,7 +40,8 @@ plan('Z2', 'C02@elina-0.3', 'orta', (R, st) => {
     const t = st.t; let k = 0; CAG2.forEach((c, i) => { if (t >= A(c[0]) - .05) k = i; });
     const c = CAG2[k], a = clamp((t - A(c[0]) + .05) / .2), harf = E.out3(clamp((t - A('C02@baş')) / .25));
     const [ad, soyad] = c[3].split(' '), px = 66, x = 120, y = 330;   // damganın altında
-    g.save(); g.font = YAZI.font(px); g.letterSpacing = '6px'; g.textBaseline = 'middle'; g.globalAlpha = a; g.shadowColor = 'rgba(0,0,0,.7)'; g.shadowBlur = 14;
+    g.save(); g.font = YAZI.font(px); g.letterSpacing = '6px'; g.textBaseline = 'middle'; g.globalAlpha = a;
+    { const w = g.measureText(c[3]).width * 1.12 + 60; g.fillStyle = 'rgba(28,22,17,.92)'; g.fillRect(x - 24, y - 48, w, 104); }   // koyu kâğıt şerit: kayan zeminde okunur (Tur 3 bulgu 6)
     let xx = x; const parca = (s, vur) => { const sc = vur ? 1 + .35 * harf : 1; g.save(); g.translate(xx, y); g.scale(sc, sc); g.fillStyle = vur && harf > 0 ? 'rgb(232,150,40)' : '#efe6d2'; g.fillText(s, 0, 0); g.restore(); xx += g.measureText(s).width * sc; };
     parca(ad[0], true); parca(ad.slice(1) + ' ', false); parca(soyad[0], true); parca(soyad.slice(1), false);
     if (harf > 0) { g.fillStyle = 'rgb(232,150,40)'; g.fillRect(x, y + 46, (xx - x) * harf, 8); }   // baş harfler: altı çizilir (parlaklık olayı)
@@ -58,7 +59,7 @@ plan('Z3', 'C02@e-0.45', 'ayrinti', (R, st) => {
   R.kat(3, 1, 0); for (const [h, ad, x] of [['E', 'E', 820], ['M', 'M', 1100]]) { const u = EY(st, ad, .18, E.out2); if (u <= 0) continue; const s = lerp(1.5, 1, u);
     R.yazi(h, x, 560, 300 * s, 0, { font: `700 ${Math.round(300 * s)}px "Cormorant Garamond"`, vurgu: true }); }
 }, { eylem: [{ at: 'C02@e', ad: 'E', roiW: [700, 420, 240, 280] }, { at: 'C02@m', ad: 'M', roiW: [980, 420, 240, 280] }, { at: 'C02@üç', ad: 'geri', roi: [0, 0, 1920, 1080], kamera: true }],
-  kam: [['lt:0', { x: 960, y: 560, z: 1.12 }], ['C02@üç', { x: 960, y: 560, z: 1.12 }], ['C02@diyor', { x: 960, y: 560, z: .45, }, E.out3]] });
+  kam: [['lt:0', { x: 960, y: 560, z: 1.12 }], ['C02@üç', { x: 960, y: 560, z: 1.14 }], ['C02@diyor', { x: 960, y: 560, z: .45 }, E.out3]] });
 
 // Z4 yakın: "Sen kaçıncı adında kendin olmayı bırakırdın?" Elina'nın profili; arkadaki panoya ad etiketleri üst üste yapıştırılır; sonda başını eğer
 plan('Z4', 'C03-0.35', 'yakin', (R, st) => {
@@ -87,7 +88,7 @@ plan('Z5', 'C04-0.75', 'genis', (R, st) => {
 // Z6 orta: sahne; "sahneden"de öne çıkar, "elli"de perde iki kez kapanıp açılır (tekrar), "selama"da eğilir (kol kalkmaz)
 plan('Z6', 'C04@ünlü-0.3', 'orta', (R, st) => {
   const t = st.t, ft = fT(t), s2 = { ...st, t: ft };
-  const tp = E_(st, 'perde'), pu = t - tp, perde = pu > 0 && pu < 1.2 ? Math.max(0, Math.sin(pu / 1.2 * 2 * Math.PI)) * .92 : 0;
+  const tp = E_(st, 'perde'), pu = t - tp, perde = pu > 0 && pu < .5 ? Math.sin(pu / .5 * Math.PI) * .32 : 0;   // kısa ve yarım: eğilmeyi örtmez (Tur 3 bulgu 5)
   R.kat(0, .6, 0); SAHNE.sahne(R, t, 0);
   R.kat(1, 1, 1); const on = EY(s2, 'one', .5), eg = EY(s2, 'selam', .3) * (1 - EY({ ...s2, t: ft - .7 }, 'selam', .3));
   R.kisi({ ...ELINA, donem: '1920', x: 960, y: 840 + on * 20, boy: 560 + on * 30, f: -1, egim: .5 * eg, basEgim: .25 * eg, kolO: [.1, .2], kolA: [.05, .2] });
