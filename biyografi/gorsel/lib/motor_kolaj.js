@@ -7,6 +7,7 @@ const KOLAJ = (() => {
   const NK = 8;                                    // katman sayısı (0 arka zemin .. 7 ön); v4: derinlik için 8
   const mkL = () => { const c = makeCanvas(DW, DH); return { c, g: c.getContext('2d') }; };
   const L = Array.from({ length: NK }, () => ({ ton: mkL(), kenar: mkL(), siyah: mkL(), ust: mkL(), kullan: false, p: 1, golge: 1, kirli: {} }));
+  let KI = null;   // ışık kenarı için tam boy geçici tuval (ilk kullanımda)
   const KUC = makeCanvas(480, 270), kx = KUC.getContext('2d'), KUC2 = makeCanvas(480, 270), kx2 = KUC2.getContext('2d');   // düşük çözünürlüklü gölge
   // v3 (Tur 7): sahneye göre zemin değeri: palet ailesi (v 0 mürekkep .. 1 kâğıt). Gece serin ve koyu, saray altın, belge krem.
   const PALS = {
@@ -46,8 +47,11 @@ const KOLAJ = (() => {
   const R = {
     ad: 'kolaj', VURGU, renk,
     // v2 (Tur 2): yalnız önceki karede boyanan tuvaller temizlenir (kirli bayrağı)
-    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; l.sis = 0; } R.kat(0, 1); },
+    basla(st, c) { cam = c; st0 = st; PAL = PALS.sepya; R.KENAR_A = .5; R.PAY_A = 1; R._havuz = null; R._isik = null; R._cerceve = null; R._kenarIsik = null; for (const l of L) { for (const n in l.kirli) { const q = l[n]; q.g.setTransform(1, 0, 0, 1, 0, 0); q.g.clearRect(0, 0, DW, DH); q.g.globalAlpha = 1; } l.kirli = {}; l.kullan = false; l.p = 1; l.golge = 1; l.sis = 0; } R.kat(0, 1); },
     // katman seç: p paralaks payı, golge 0..1 (katmanın altındaki gölge gücü)
+    // v5 (Tur 11): ışık kenarı: siyah kâğıdın ışığa bakan kenarına ince sıcak çizgi (kesik kâğıdın arkadan aydınlanması). Işık noktası havuzun merkezi (ya da o.x/o.y);
+    // kalınlık d px (ışığa uzaklıkla büyür), r yarıçapında söner. katlar: hangi katmanların siyahına uygulanır.
+    kenarIsik(o = {}) { R._kenarIsik = { renk: o.renk || '255,190,110', d: o.d ?? 5, r: o.r ?? 900, a: o.a ?? .9, katlar: o.katlar || [1, 2, 3], x: o.x, y: o.y }; },
     // v4 (Tur 9): atmosferik açılma: katmanın bütün boyası uzak hava rengine çekilir (sis 0..1). R.sis(a, 'r,g,b') o anki katmana.
     sis(a, renk = '150,130,110') { L[kat].sis = a; L[kat].sisRenk = renk; },
     kat(k, p = 1, golge) { kat = k; const l = L[k]; l.kullan = true; l.p = p; if (golge != null) l.golge = golge;
@@ -114,6 +118,16 @@ const KOLAJ = (() => {
           kx2.clearRect(0, 0, 480, 270); kx2.filter = 'blur(3px)'; kx2.drawImage(KUC, 0, 0); kx2.filter = 'none';
           ctx.globalAlpha = Math.min(1, .55 * l.golge); ctx.drawImage(KUC2, 5 * RS, 7 * RS, DW, DH); ctx.globalAlpha = 1; }
         for (const c of parca) ctx.drawImage(c, 0, 0);
+        const ki = R._kenarIsik; if (ki && kir.siyah && ki.katlar.includes(li)) {   // ışık kenarı: maske − (ışığa doğru kaydırılmış maske); ışık noktasına göre ölçekleme ile her piksel ışığa doğru kayar
+          const wx = ki.x ?? (R._havuz && R._havuz.x), wy = ki.y ?? (R._havuz && R._havuz.y);
+          if (wx != null) { if (!KI) KI = makeCanvas(DW, DH); const g = KI.getContext('2d'), zk = cam.z * (1 + (l.p - 1) * 0), Lx = (W / 2 + (wx - cam.x) * zk) * RS, Ly = (H / 2 + (wy - cam.y) * zk) * RS;
+            g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, DW, DH); g.drawImage(l.siyah.c, 0, 0);
+            g.globalCompositeOperation = 'destination-out';   // sabit kalınlık: tuval 6 dikey şeride bölünür, her şeritte kayma yönü şeridin ortasından ışığa (uzaklıkla kalınlaşmaz)
+            for (let s = 0; s < 6; s++) { const x0 = DW * s / 6, bx = x0 + DW / 12, by = DH * .7, dx = Lx - bx, dy = Ly - by, n = Math.hypot(dx, dy) || 1, ux = dx / n * ki.d * RS, uy = dy / n * ki.d * RS;
+              g.save(); g.beginPath(); g.rect(x0, 0, DW / 6 + 1, DH); g.clip(); g.drawImage(l.siyah.c, -ux, -uy); g.restore(); }
+            g.globalCompositeOperation = 'source-in'; g.fillStyle = `rgb(${ki.renk})`; g.fillRect(0, 0, DW, DH);
+            g.globalCompositeOperation = 'destination-in'; const gr = g.createRadialGradient(Lx, Ly, 0, Lx, Ly, ki.r * zk * RS); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, DW, DH);
+            g.globalCompositeOperation = 'source-over'; ctx.globalAlpha = ki.a; ctx.drawImage(KI, 0, 0); ctx.globalAlpha = 1; } }
         if (kir.ust) ctx.drawImage(l.ust.c, 0, 0);
         if (R._havuz && R._havuz.kat === li) havuzUygula();
       }

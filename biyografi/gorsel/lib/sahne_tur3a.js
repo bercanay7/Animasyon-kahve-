@@ -12,6 +12,7 @@ const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'pelerin', baston:
 plan('R1', 0, 'genis', (R, st) => {
   const t = st.t, b = .6 + .4 * EY(st, 'alev', .4);
   R.palet('gece'); R.havuz(1150, 600, 760 * (1 + .04 * Math.sin(t * 9)), { kar: .5, isi: .28 + .1 * b, renk: '255,150,70', kat: 4 });   // v4: havuz meydana kadar; kalabalık kademeleri karanlıkta kalır
+  R.kenarIsik({ katlar: [3, 4, 5, 6], d: 6, r: 1500, renk: '255,150,70', a: .95 });   // v5 (Tur 11): yangına bakan kenarlar (başların tepesi, bina kenarları) ateşle çizilir
   // gök: yukarıda gece, ufukta yangının turuncusu (arkadan ışık: şehir siluet okunur)
   R.kat(0, .15, 0); R.dolgu(YOL.rect(-600, -600, 3200, 1400), g => { const gr = g.createLinearGradient(0, -100, 0, 720); gr.addColorStop(0, 'rgb(16,15,22)'); gr.addColorStop(.55, 'rgb(74,42,32)'); gr.addColorStop(.85, `rgb(${Math.round(170 + 40 * b)},${Math.round(84 + 20 * b)},40)`); gr.addColorStop(1, 'rgb(220,120,52)'); return gr; });
   R.resim('gok', [0, 0, 1600, 760], YOL.rect(-600, -600, 3200, 1330), [-600, -620, 3200, 1500], { mod: 'multiply', a: .5 });
