@@ -83,3 +83,7 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Tepesi tutamaklı kubbeli kese:** kapaklı servis tabağı ya da çan okunur; para kesesi boğazı bağlı ve yanında sikke.
 - (Theodora B–D v3, Neon, 13 Aralık) **Ölüm izinin üstünde duvarda tek boş çengel:** asılı ip / darağacı okunur. Ölüm sahnesinde asılabilir nesne (çengel, halka, ip) çizilmez. Bir düzeltmenin yerine konan nesne yeni simge üretebilir.
 - **Küçük figüre bitişik uzun eğik ince çizgi:** sopa, mızrak ya da olta okunur.
+- (Theodora E–F v1, Neon, 13 Aralık) **Ses ya da bağırış için eşmerkezli yaylar:** Wi-Fi simgesi okunur (dönem dışı, gülünç). Bağırış kalabalık hareketiyle ya da yazıyla verilir.
+- **Ortadan simetrik kırılan yatay kalas + iki paralel direk:** büyük "M" harfi okunur; kırılma asimetrik.
+- **Çift çemberli düz daire (tek başına):** kalkan değil ayna ya da büyüteç okunur; bordür, umbo ve kayışla kalkan olur.
+- **İç içe ters yamuk mühür:** saksı ya da kova okunur; mühür düzensiz kenarlı yuvarlak balmumu.
