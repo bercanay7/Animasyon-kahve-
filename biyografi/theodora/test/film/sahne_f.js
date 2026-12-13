@@ -320,7 +320,7 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
      Önce halka göğüs hizasında iki yen arasında DİK tutulur (yandan görülen dar dik halka); `gerdanlık`ta kollar dirsekten bükülerek kalkar, halka arkadan alın hizasına gelir,
      başın arka kenarından öne geçerken söner ve alın bandı belirir; sonra kollar yanlara iner. Başın üstünde ya da arkasında yatay halka hiçbir karede yok. */
   const g = E.out3(clamp((t - G) / .45)), dn = kc, kal = g * (1 - dn);   // kal: kolların kalkışı (0 göğüste tutuş, 1 alın hizası); dn: iniş
-  const kO = [lerp(-.15, lerp(1.3, .14, dn), g), lerp(2.5, lerp(.85, .12, dn), g)], kAk = [kO[0] - .1, kO[1] + .12];   // dinlenme: göğüste tutuş (dirsek kırık); kalkış: üst kol omuz hizasına yakın öne, ön kol hafif yukarı (dik kalkık kol yok); iniş: yanlara
+  const kO = [lerp(-.15, lerp(1.3, 1.02, dn), g), lerp(2.5, lerp(.85, .3, dn), g)], kAk = [lerp(kO[0] - .1, .12, dn), lerp(kO[1] + .12, .1, dn)];   // takıştan sonra: öndeki yen Hypatios'un omzunda kalır (sırta inip itme okunmasın), arkadaki kol yana iner   // dinlenme: göğüste tutuş (dirsek kırık); kalkış: üst kol omuz hizasına yakın öne, ön kol hafif yukarı (dik kalkık kol yok); iniş: yanlara
   const AO = { ...DAN, yas: .55, x: 1408, y: zy, boy: hb * 1.02, f: -1, poz: 'dur', basEgim: .03 * Math.sin(t * 1.1), kolPelerin: false, kolO: kO, kolA: kAk };
   const kA = F_kisi(R, AO, { pay: 2 });
   // Hypatios (başı açık); halka başa geçince okre bant

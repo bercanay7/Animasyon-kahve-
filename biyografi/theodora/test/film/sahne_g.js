@@ -47,14 +47,14 @@ function G_pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y
 function G_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v => x + v * k * f, Y = v => y + v * k, sal = Math.sin(t * 1.1 + x * .01) * 2.5 * k, yl = clamp(o.yelken || 0);
   if (o.su !== false) { R.ton(G_P.sp([[X(-330), Y(18)], [X(380), Y(16)], [X(390), Y(34)], [X(-340), Y(36)]], true, .5), o.suV ?? .72, .9, { kenar: false });
     for (let i = 0; i < 3; i++) R.cizgi(G_P.poly([[X(-300 + i * 230 + Math.sin(t + i) * 10), Y(44 + i * 6)], [X(-210 + i * 230 + Math.sin(t + i) * 10), Y(44 + i * 6)]], false), Math.max(1.4, 3 * k), o.suV != null ? o.suV - .1 : .62, .8); }
-  const govde = G_P.sp([[X(-245), Y(-46 + sal)], [X(-232), Y(-8)], [X(-160), Y(24)], [X(140), Y(26)], [X(250), Y(-20)], [X(312), Y(-104 + sal)], [X(268), Y(-70 + sal)], [X(-200), Y(-52 + sal)]], true, .55);
+  const govde = G_P.sp([[X(-262), Y(-92 + sal)], [X(-236), Y(-40)], [X(-170), Y(30)], [X(120), Y(42)], [X(250), Y(-10)], [X(330), Y(-150 + sal)], [X(352), Y(-178 + sal)], [X(322), Y(-168 + sal)], [X(268), Y(-66 + sal)], [X(-190), Y(-58 + sal)], [X(-236), Y(-70 + sal)]], true, .5);   /* pruva yüksek kıvrık, kıç alçak; derin gövde */
   const mx = X(-20), mt = Y(-430 + sal), direk = G_P.poly([[mx - 6 * k, Y(-50)], [mx + 6 * k, Y(-50)], [mx + 4 * k, mt], [mx - 4 * k, mt]]);
-  const s0 = [X(-170), Y(-352 + sal)], s1 = [X(300), Y(-600 + sal)], kal = 7 * k, dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L * kal, ny = dx / L * kal;
+  const s0 = [X(-110), Y(-390 + sal)], s1 = [X(320), Y(-610 + sal)], kal = 7 * k, dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L * kal, ny = dx / L * kal;
   const seren = G_P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
-  R.cizgi(G_P.poly([[mx, mt], [X(306), Y(-100 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); R.cizgi(G_P.poly([[mx, mt], [X(-236), Y(-48 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9);   // iki halat
+  R.cizgi(G_P.poly([[mx, mt], [X(336), Y(-160 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); R.cizgi(G_P.poly([[X(320), Y(-604 + sal)], [X(250), Y(-30 + sal)]], false), Math.max(1, 1.8 * k), .2, .8);   // iki halat, ikisi de pruva tarafında (kıçta halat yok: simetri bozulur)
   if (yl > .02) { const sk = [X(lerp(60, 150, yl)), Y(-78 + sal)], b = 60 * yl; R.ton(G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6), o.v ?? .7, 1, { kw: 3 }); }   // açık latin yelken (üçgen, şişkin)
   R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
-  { const n = 9; for (let i = 0; i < n; i++) { const u = (i + .5) / n, cx = lerp(s0[0], s1[0], u), cy = lerp(s0[1], s1[1], u) + 9 * k, r = (14 - Math.abs(u - .45) * 12) * k * (1 - yl * .7); if (r > 1) R.ton(G_P.ell(cx, cy, r * 1.7, r, Math.atan2(dy, dx)), o.v ?? .7, 1, { kw: 2 }); } }   // serende sarılı yelken kütlesi (topak topak)
+  { const n = 9, q = []; for (let i = 0; i < n; i++) { const u = (i + .5) / n, cx = lerp(s0[0], s1[0], u), cy = lerp(s0[1], s1[1], u) + 9 * k, r = (26 - Math.abs(u - .45) * 20) * k * (1 - yl * .7); if (r > 1) q.push(G_P.ell(cx, cy + 4 * k, r * 1.6, r, Math.atan2(dy, dx))); } if (q.length) R.acik({ l: q }, Math.max(1, 2 * k)); }   /* sarılı yelken: açık kâğıt topaklar, siyah serenin ÜSTÜNDE (üst tuval) */   // serende sarılı yelken kütlesi (topak topak)
   if (o.iskele != null) { const ix = X(o.iskeleX ?? 120), iy = Y(-40), a = lerp(1.15, -.16, o.iskele), Li = (o.iskeleL ?? 320) * k, ex = ix + Math.cos(a) * Li * f, ey = iy - Math.sin(a) * Li; R.ton(G_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), .32, 1, { kw: 3 }); return [ex, ey]; }
   return null; }
 // ── konsey odası (P003'ün seti, tek dünya): oda zy 900, pencere 1060-1440 × 230-780, sütunlar 1000 ve 1500, vela 1560-1900, taht 560 ──
@@ -329,20 +329,23 @@ pf('P088', (R, st) => { const t = st.t, lt = t - st.at, kc = ey(st, 'kacisi', .6
   R.kat(0, .5, 0); R.ton(G_P.rect(-800, -600, 3600, 2400), .26, 1, { kenar: false }); for (let i = 0; i < 8; i++) R.cizgi(G_P.poly([[-800, 100 + i * 130], [2800, 110 + i * 130]], false), 2, .2, .5);
   // harita kâğıdı (açık): deniz ton, yarımada, kara surlar yok; Hipodrom U'su ve saray blokları
   R.kat(1, .8, .5); const hk = G_P.poly([[300, 150], [1640, 170], [1660, 930], [280, 912]]); R.ton(hk, .86, 1, { kw: 5 });
-  R.klipYol(hk); R.ton(G_P.rect(200, 100, 1600, 900), .6, 1, { kenar: false });
-  const yar = (() => { const r = rng(23), b = [[1720, 240], [1420, 250], [1180, 300], [960, 330], [800, 400], [700, 470], [650, 560], [690, 660], [800, 740], [1000, 800], [1240, 830], [1480, 850], [1720, 860]], q = []; for (let i = 0; i < b.length - 1; i++) for (let j = 0; j < 3; j++) { const u = j / 3; q.push([lerp(b[i][0], b[i + 1][0], u) + (r() - .5) * 18, lerp(b[i][1], b[i + 1][1], u) + (r() - .5) * 18]); } q.push(b[b.length - 1]); return G_P.poly(q); })();
-  R.ton(yar, .74, 1, { kw: 3 });
-  R.cizgi(G_P.P(q => { q.moveTo(980, 560); q.lineTo(1280, 560); q.ellipse(1280, 610, 60, 50, 0, -Math.PI / 2, Math.PI / 2); q.lineTo(980, 660); }), 6, .4, .9);   // Hipodrom U'su
-  R.cizgi(G_P.poly([[1010, 610], [1250, 610]], false), 4, .5, .8);   // spina
-  for (const [x, y, w, h] of [[1040, 700, 120, 60], [1180, 712, 90, 50], [1300, 690, 70, 70]]) R.ton(G_P.rect(x, y, w, h), .62, 1, { kw: 2 });   // saray blokları
-  for (let i = 0; i < 6; i++) R.cizgi(G_P.sp([[330 + i * 40, 300 + i * 90], [420 + i * 40, 290 + i * 90], [510 + i * 40, 305 + i * 90]], false, .8), 2, .62, .6);   // deniz dalgacıkları
+  R.klipYol(hk); R.ton(G_P.rect(200, 100, 1600, 900), .56, 1, { kenar: false });   // deniz (Marmara, Haliç, Boğaz): koyu
+  { const r = rng(88); for (let i = 0; i < 46; i++) { const x = 320 + r() * 1300, y = 170 + r() * 740; R.cizgi(G_P.sp([[x, y], [x + 16, y - 4], [x + 32, y]], false, .8), 1.8, .46, .5); } }
+  // v2 (Neon): H'nin P107 haritasıyla aynı yön: kara surları batıda (solda), yarımadanın ucu doğuda (sağda); üstte Haliç ve karşı kıyı, sağda Boğaz ve Asya kıyısı
+  R.ton(G_P.sp([[1000, 150], [1660, 150], [1660, 290], [1450, 320], [1250, 270], [1100, 215]], true, .6), .74, 1, { kw: 3 });   // karşı kıyı
+  R.ton(G_P.sp([[1575, 400], [1680, 380], [1680, 950], [1560, 950], [1590, 700]], true, .6), .74, 1, { kw: 3 });   // Asya kıyısı
+  const yar = G_P.sp([[280, 250], [520, 270], [760, 320], [1000, 345], [1200, 385], [1380, 420], [1490, 480], [1460, 545], [1300, 615], [1060, 685], [780, 735], [520, 775], [280, 780]], true, .5);
+  R.ton(yar, .8, 1, { kw: 4 });
+  R.cizgi(G_P.sp([[340, 258], [322, 420], [330, 600], [345, 776]], false, .7), 16, .3, 1); for (let i = 0; i < 6; i++) { const u = i / 5, y = lerp(270, 760, u), x = 332 + 8 * Math.sin(u * 3); R.ton(G_P.rect(x - 15, y - 15, 30, 30), .3, 1, { kw: 2 }); }   // kara surları: kalın kuleli bant
+  R.ton(G_P.P(q => { q.moveTo(1080, 500); q.lineTo(1250, 500); q.arc(1250, 540, 40, -Math.PI / 2, Math.PI / 2); q.lineTo(1080, 580); q.closePath(); }), .5, 1, { kw: 3 }); R.ton(G_P.rect(1105, 536, 150, 8), .36, 1, { kenar: false });   // Hipodrom (doğu ucunda) + spina
+  for (const [x, y, w, h] of [[1170, 600, 70, 40], [1260, 590, 60, 46]]) R.ton(G_P.rect(x, y, w, h), .62, 1, { kw: 2 });   // saray blokları
   R.klipBitir();
   // kesikler (kâğıttan; masaya düşen küçük gölgeyle)
-  R.kat(3, 1, .7); { const gx = lerp(1180, 520, kc), gy = lerp(840, 760, kc); G_gemi(R, gx, gy, 34, t, { f: -1, pay: 3, su: false }); }
-  E_belisarius(R, { x: lerp(1480, 1080, sd), y: lerp(880, 640, sd), boy: 190, f: -1, t });
-  G_konik(R, { x: lerp(1560, 1170, clamp(sd * 1.1 - .08)), y: lerp(890, 650, clamp(sd * 1.1 - .08)), boy: 184, f: -1 });
+  R.kat(3, 1, .7); { const gx = lerp(1250, 520, kc), gy = lerp(760, 870, kc); G_gemi(R, gx, gy, 34, t, { f: -1, pay: 3, su: false }); }
+  E_belisarius(R, { x: lerp(1560, 1140, sd), y: lerp(1000, 590, sd), boy: 190, f: -1, t });
+  G_konik(R, { x: lerp(1640, 1220, clamp(sd * 1.1 - .08)), y: lerp(1010, 600, clamp(sd * 1.1 - .08)), boy: 184, f: -1 });
   G_kayit(R, ka);
-}, { kacisi: [500, 700, 760, 200], saldiriyi: [980, 480, 560, 300] },
+}, { kacisi: [800, 640, 560, 220], saldiriyi: [1080, 380, 560, 360] },
   [[0, { x: 960, y: 540, z: 1.04 }], ['@kacisi-0.3', { x: 962, y: 540, z: 1.05 }], ['@saldiriyi-0.35', { x: 966, y: 540, z: 1.07 }], [1, { x: 970, y: 540, z: 1.1 }]]);
 
 // ═══ P089 (368,40; 3,12 sn) orta: saray dehlizi; başı açık, uzun cübbeli hadım (sakalsız, belde kese yok), göğüs hizasında yen ağızları arasında tek kese. Yan nişte kandil, ışığı dalgalanıyor,
@@ -391,6 +394,10 @@ pf('P090', (R, st) => { const t = st.t, al = ey(st, 'altin', .5, E.out2), B = E_
   // Mavi küme (koyu, düz uçlu koyu flamalar; çizgi yok)
   R.kat(3, .9, .6); F_kume(R, { y: 900, x0: 820, x1: 2200, s: 34, tohum: 140, t, dalga: lerp(.15, 1.4, bd), burun: .6, hedef: 560 });
   for (const [x, L, a] of [[1120, 250, -.34], [1450, 270, -.24], [1780, 240, -.38]]) E_flama(R, x, 760, L, a, 'koyu', t, 1, { faz: x * .01, w: 5 });   /* direkler aynı yöne eğik: kesişme yok */
-  R.kat(5, 1, .8); { const k = D_kisi(R, { ...G_HAD, x: 520, y: 1040, boy: 720, f: 1, basEgim: .04 }), [ex, ey2] = G_keseYer(k, 1); G_kese(R, ex, ey2, 60, al); }
+  R.kat(5, 1, .8); { const k = D_kisi(R, { ...G_HAD, x: 520, y: 1040, boy: 720, f: 1, basEgim: .04 }), [ex, ey2] = G_keseYer(k, 1); G_kese(R, ex, ey2, 60, al);
+    // v2 (üç izleyici: "hiçbir şey el değiştirmiyor"): `dağıtıyor`da üç sikke keseden öndeki Mavi figürlere geçer (yay çizerek; el yok), konduğu yerde okre parıltı kalır
+    const D = ((window.WORDS || []).find(w => w.s > st.F.bas && w.s < st.F.bas + st.F.sure && katla(w.w).startsWith('dagit')) || { s: E_(st, 'altin') + .4 }).s;
+    for (const [i, [tx, ty]] of [[900, 790], [1000, 772], [1110, 792]].entries()) { const u = clamp((fT(t) - D - i * .1) / .45); if (u <= 0) continue; const e = E.out2(u), x = lerp(ex + 10, tx, e), y = lerp(ey2 - 30, ty, e) - 150 * Math.sin(e * Math.PI), rx = 13 * (u < 1 ? .35 + .65 * Math.abs(Math.cos(u * 9 + i)) : 1);
+      R.okre(G_P.ell(x, y, rx * 1.4, 18)); if (u >= 1) G_ust(R, G_P.ell(x - 4, y - 4, 6, 4), 'rgb(240,220,170)', .9); } }
 }, { altin: [440, 480, 300, 260], bes: [1100, 600, 700, 300], catliyor: [820, 200, 280, 280] },
   [[0, { x: 980, y: 560, z: 1.1 }], ['@altin-0.35', { x: 975, y: 560, z: 1.08 }], ['@bes-0.35', { x: 968, y: 558, z: 1.05 }], ['@catliyor-0.4', { x: 962, y: 556, z: 1.03 }], ['@catliyor', { x: 961, y: 556, z: 1.028 }, E.lin], [1, { x: 958, y: 555, z: 1.01 }]]);
