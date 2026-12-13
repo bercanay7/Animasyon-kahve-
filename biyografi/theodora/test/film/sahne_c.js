@@ -246,14 +246,14 @@ pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinde
   R.havuz(1700, 620, 1700, { kar: .3, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t);
   R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, ince uzun üç kat; tepesinde ilk kareden yanan ateş
-  { const fl = Math.sin(t * 9) * 2, ty = 790, ab = .55 + .45 * u; R.ates(P.sp([[1544, ty], [1547 + fl, ty - 16], [1556 + fl, ty - 26], [1565 + fl, ty - 16], [1568, ty]], true, 1), .6 + .3 * u, { kutu: [1538, ty - 32, 36, 34], a: 1 });
-    for (const sg of [-1, 1]) R.cizgi(P.poly([[1556 + sg * 22, ty - 12], [1556 + sg * (54 + 40 * u), ty - 14]], false), 3, .96, .45 * ab);   // iki yana kısa ışık çizgisi
+  { const fl = Math.sin(t * 9) * 2, ty = 790, ab = .55 + .45 * u; R.ates(P.sp([[1542, ty], [1543 + fl, ty - 12], [1552 + fl, ty - 20], [1564 + fl * 1.5, ty - 22], [1572 + fl, ty - 14], [1570, ty]], true, 1.1), .6 + .3 * u, { kutu: [1536, ty - 28, 42, 30], a: 1 });   // Neon v3: yana kıvrılan, yuvarlak dilli alev (sivri koni yok)
+    for (const sg of [-1, 1]) for (const dy of [-1, 1]) R.cizgi(P.poly([[1556 + sg * 24, ty - 14 + dy * 8], [1556 + sg * (46 + 24 * u), ty - 14 + dy * (20 + 8 * u)]], false), 3, 1, .8 * ab);   // kısa ışık çizgileri: her yanda iki eğik ışın (tek yatay çizgi kuleyle haç kuruyordu)   // iki yana kısa ışık çizgisi
     R.isik(1556, ty - 12, 150 + 60 * u, .35 * ab); }
-  R.kat(6, 1, .6); C_HAR.etiket(R, 'İskenderiye', 1556, 720, 50); C_HAR.etiket(R, 'Libya', 900, 930, 50); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 54, clamp(lt - .6));
+  R.kat(6, 1, .6); C_HAR.etiket(R, 'İskenderiye', 1556, 720, 50); C_HAR.etiket(R, 'Libya', 1010, 935, 50); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 54, clamp(lt - .6));
   // figür: kıyı boyunca yürür (yerinde adım; harita kamerayla akar)
   const fu = clamp(lt / 1.0), r3 = C_yolNokta(C_ROTA3, Math.max(0, d - .015)), [fx, fy] = d > 0 ? r3.p : C_yolNokta(C_ROTA2, fu).p;   // Neon v2: figür rota ucuyla ilerler, sonunda başkentte
   R.kat(4, 1, 0); C_kesik(R, [[1600, 1014], ...C_yolNokta(C_ROTA2, fu).parca], 3, .28, .6, [8, 10]);
-  if (d > 0) { const r3 = C_yolNokta(C_ROTA3, d); C_kesik(R, r3.parca, 4, .2, .9, [14, 10]); if (d < 1) { R.kat(7, 1, .7); SAYFA.kalem(R, r3.p[0], r3.p[1], { L: 300, a: -.9 }); } }
+  if (d > 0) { const r3 = C_yolNokta(C_ROTA3, d); C_kesik(R, r3.parca, 4, .2, .9, [14, 10]); }   // Neon v3: kalem yok; rotanın ucu figürün kendisi
   R.kat(5, 1, .7); C_kiz(R, { x: fx, y: fy, boy: 78, f: 1, yas: .3, poz: 'yuru', faz: lt * 1.4, go: 1, pay: 2 }, 1, true);
   // başkent silueti (kubbesiz): yol başkente varırken yapıştırılır
   { const a = dc; if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }

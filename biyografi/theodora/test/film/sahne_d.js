@@ -185,7 +185,7 @@ pf('P035', (R, st) => { const t = st.t, s = ey(st, 'sarayda', .6), gl = ey(st, '
   const kz = KISI.yap({ ...KIZ, x: 1380, y: 925, boy: 640, f: -1, ruzgar: .2 * Math.sin(t * 1.3) + .5 * th }); R.koyu(kz.koyu); if (kz.ic.l.length) R.ic(kz.ic, 2.2);
   { const [ox, oy] = kz.omuz, L = lerp(40, 230, th), sw = Math.sin(t * 4) * 12 * th;   // atkı: omuzdan rüzgâra açılır (açık ton, mor değil; çocuklukta VURGU yok)
     R.ton(YOL.sp([[ox - 50, oy - 6], [ox + 46, oy - 4], [ox + 44, oy + 30], [ox + 40 + L * .5, oy + 40 + L * .45 + sw], [ox + 50 + L * .8, oy + 80 + L * .6 + sw * 1.4], [ox + 30 + L * .6, oy + 90 + L * .62 + sw], [ox + 34 + L * .3, oy + 60 + L * .4], [ox + 24, oy + 64], [ox - 46, oy + 30]], true, .7), .7, 1, { kw: 3 }); }   // aşağı-yana dalgalanır (omuz hizasında yatay uzanmaz: kol okunmasın)
-  kurdele(R, kz, -1);   // kurdele (Sabit 2 istisnası; ortak boy, Neon v2)
+  kurdele(R, kz, -1, 1.6);   // kurdele (Sabit 2 istisnası; ortak boy, Neon v2)
 }, { sarayda: [0, 0, 1920, 320], gelen: [0, 700, 940, 380], theodora: [1380, 340, 360, 220] },
   [[0, { x: 960, y: 560, z: 1 }], [1, { x: 960, y: 570, z: 1.04 }]]);
 

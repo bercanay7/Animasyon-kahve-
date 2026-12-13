@@ -323,5 +323,5 @@ function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 
 
 // ── kurdele (merkez kararı, 12 Aralık; Sabit 2 istisnası): çocuk ve sahne yıllarında Theodora'nın tek moru: saçta küçük kurdele, yarı değerin altında ──
 const V_KURDELE = 'rgb(88,52,104)';   // yarı değerin (92,50,110) hemen altında; koyu saçta okunsun diye başın dışına taşar
-function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = Math.max(k.boy * .066, 12) /* merkez: küçük ölçekte birkaç piksel büyük */, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
+function kurdele(R, k, f = 1, m = 1) { const [bx, by] = k.bas, r = m * Math.max(k.boy * .066, 12) /* merkez: küçük ölçekte birkaç piksel büyük */, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
   R.vurgu({ l: [P.ell(bx - f * r * 1.02, by - r * .5, r * .34, r * .22, f * .5), P.ell(bx - f * r * 1.22, by - r * .2, r * .24, r * .14, f * 1.1), P.ell(bx - f * r * .84, by - r * .72, r * .2, r * .13, -f * .4)] }); R.VURGU = eski; }
