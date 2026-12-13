@@ -197,8 +197,7 @@ function I_govde(R, x, yO, w, f, pr, kus, t, i) { const W = w * (1 - .3 * pr), X
   return { koyu: { l: q } }; }   // aralardaki boşluklar (x, y0, y1, en): yırtık kenarlı dikey kâğıt parçası
 const I_bosYol = ([x, y0, y1, w], tohum) => { const r = rng(tohum), L = [], Rr = []; for (let i = 0; i <= 12; i++) { const y = lerp(y0, y1, i / 12); L.push([x - w / 2 + (r() - .5) * 26, y]); Rr.push([x + w / 2 + (r() - .5) * 26, y]); } return I_P.poly([...L, ...Rr.reverse()]); };
 function I_ic537(R, t, o = {}) { const { zy, dx, dyy, drx, dry } = I_IC;
-  R.palet('altin');
-  R.kat(0, .4, 0); R.ton(I_P.rect(-1400, -1200, 4800, 3800), .3, 1, { kenar: false });
+  R.kat(0, .4, 0); R.ton(I_P.rect(-1400, -1200, 4800, 3800), .34, 1, { kenar: false });   /* sepya kâğıt (P112-P113 ile aynı aile; altın palet kalktı) */
   // kubbe (içten): basık yarım elips, açık; eteğinde ayrık küçük pencereler (sürekli halka değil)
   R.kat(1, .6, .4); R.tonGrad(I_P.P(q => { q.ellipse(dx, dyy, drx, dry, 0, Math.PI, 0); q.closePath(); }), .56, .44, dyy - dry, dyy); R.ton(I_P.rect(dx - drx - 20, dyy - 4, 2 * drx + 40, 22), .26, 1, { kenar: false });
   for (let i = 0; i < 18; i++) { const an = Math.PI + (i + .5) / 18 * Math.PI, x = dx + Math.cos(an) * drx * .96, y = dyy + Math.sin(an) * dry * .2 - 14; R.ton(I_P.P(q => { q.moveTo(x - 13, y + 22); q.lineTo(x - 13, y - 4); q.arc(x, y - 4, 13, Math.PI, 0); q.lineTo(x + 13, y + 22); q.closePath(); }), .9, 1, { kenar: false }); }
@@ -212,18 +211,22 @@ function I_ic537(R, t, o = {}) { const { zy, dx, dyy, drx, dry } = I_IC;
   for (let k = 1; k < 16; k++) R.cizgi(I_P.poly([[-1400, zy + k * k * 6 + k * 14], [3400, zy + k * k * 6 + k * 14]], false), 1.4, .44, .5); for (let i = -20; i < 24; i++) R.cizgi(I_P.poly([[dx + i * 70, zy], [dx + i * 300, 2400]], false), 1.3, .44, .4);
 }
 // dağınık öbekler: [x, y (zemin), en, baş yarıçapı]; derinlikte farklı satırlarda, eşit aralıksız (sıra ve saf kurmaz)
-const I_OBEK = [[130, 830, 150, 11], [420, 812, 120, 10], [700, 846, 170, 12], [1240, 818, 130, 10], [1530, 838, 160, 11], [1810, 816, 110, 10], [270, 900, 190, 14], [880, 930, 150, 15], [1360, 896, 200, 14], [1700, 940, 170, 15], [560, 990, 210, 17], [1120, 1010, 160, 18]];
+// Merkez düzeltmesi (hassasiyet): alçak baş-omuz öbekleri secde/saf okunuyordu. Yerine ayakta, tam boy, yüzsüz küçük gruplar (7 grup, 2-3 kişi);
+// her figür farklı yöne (f ±1, baş eğimi farklı), gruplar arası geniş boşluk, hizalı sıra yok; eğilen, diz çöken yok. [x, zemin y, boy, [dx, f, cins] …]
+const I_OBEK = [[180, 836, 150, [[0, 1, 'e'], [46, -1, 'k']]], [640, 820, 138, [[0, -1, 'e'], [40, -1, 'k'], [-44, 1, 'e']]], [1300, 828, 144, [[0, 1, 'k'], [52, 1, 'e']]], [1700, 846, 156, [[0, -1, 'e'], [-48, 1, 'k']]],
+  [420, 930, 184, [[0, 1, 'k'], [-60, -1, 'e'], [58, -1, 'e']]], [1060, 960, 196, [[0, -1, 'e'], [66, 1, 'k']]], [1520, 1000, 210, [[0, 1, 'e'], [-70, -1, 'k']]]];
 // P114 (469,71; 7,84 sn) geniş → yakın. Kesmede BUGÜN sayfası sola kayıp çekilir (geri kayma). `günü`nde öbekler kubbe altına doğru kayar (alt);
 // `duranların`da sol penceredeki ışık şeridi kümenin üstüne uzanır. Kamera kümenin içine iner (omuz altı). `ihtimalle`de iki aralık gölgeye çekilir (noktalı boşluk yok);
 // `kadar`da ışık şeridi figürlerin omuzlarına kayar, aralıklara değmez; `Hipodrom'da` aralıkların içi kum dokusuyla dolar (yarım ölçek); `kaybetmişti`de ışık geri çekilir, kum kalır.
-pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .45, E.out2), du = ey(st, 'duranlarin', .4), ih = ey(st, 'ihtimalle', .45), ka = ey(st, 'kadar', .5), hp = ey(st, 'hipodromda', .55), kb = ey(st, 'kaybetmisti', .5, E.in2), { zy } = I_IC;
-  R.havuz(820, 760, 1700, { kar: .42, isi: .12, renk: '255,224,170' });
+pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .35, E.out2), du = ey(st, 'duranlarin', .3), ih = ey(st, 'ihtimalle', .45), ka = ey(st, 'kadar', .5), hp = ey(st, 'hipodromda', .55), kb = ey(st, 'kaybetmisti', .5, E.in2), { zy } = I_IC;
+  R.havuz(820, 760, 1700, { kar: .38, isi: .1, renk: '255,232,196' });
   I_ic537(R, t);
   // ışık şeritleri (sol duvardaki pencerelerden, yatık): biri `duranların`da kümeye dek uzanır
   R.kat(3, 1, 0); for (const [wy, L0, L1, a] of [[610, 360, 360, .7], [640, 300, 1180, 1]]) { const L = lerp(L0, L1, wy === 640 ? du : 0), x0 = 200, x1 = x0 + L, dyb = L * .36;
     I_huzme(R, [[x0, wy - 30], [x1, wy - 30 + dyb], [x1, wy + 40 + dyb * 1.3], [x0, wy + 40]], a * (wy === 640 ? 1.6 : 1)); }
   // dağınık öbekler: sol yarı sağa, sağ yarı sola kayar (`günü`)
-  R.kat(4, 1, .6); I_OBEK.forEach(([x, y, w, s], i) => { const d = (x < 960 ? 1 : -1) * (130 - (y - 800) * .4) * gu; F_kume(R, { y, x0: x - w / 2 + d, x1: x + w / 2 + d, s, tohum: 1141 + i, t, yj: 1.2, burun: .6, dalga: .08 }); });
+  R.kat(4, 1, .6); I_OBEK.forEach(([x, y, boy, uy], i) => { const yon = x < 960 ? 1 : -1, D = (110 - (y - 820) * .3), d = yon * D * gu, yurur = gu > 0 && gu < 1;
+    uy.forEach(([dx, f0, cins], j) => { const f = yurur && j === 0 ? yon : f0; const k = KISI.yap({ cins, yas: .35 + ((i * 3 + j) % 5) * .1, donem: '532', x: x + dx + d, y: y + j * 6, boy: boy * (1 - j * .04), f, poz: yurur ? 'yuru' : 'dur', faz: Math.abs(d) / (boy * .68) + j * .4, go: yurur ? 1 : 0, ruzgar: .06 * Math.sin(t + i + j), basEgim: .06 * Math.sin(t * .7 + i * 2 + j) - .03 }); R.koyu(k.koyu, { pay: 2, payA: .4 }); });   /* iç çizgi yok: küçük boyda çizgili doku okunuyordu */ });   /* ayakta; yürüyen yalnız öndeki, ötekiler kendi yönünde */
   // ışık kümenin üstünde (sıcak, yarı saydam): `duranların`dan sonra
   R.kat(5, 1, 0); if (du > 0) I_huzme(R, [[760, 820], [1480, 820 + 160], [1480, 1010], [760, 960]], du * 1.5);
   // ışık zerreleri (dönen toz)
