@@ -196,14 +196,14 @@ pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .
   R.kat(3, 1, .6); E_daragaci(R, x + sars, y, s, t, { kir: ck, kisa: du, ipW: 5, ipAci: i => .06 * (1 - ck) * Math.sin(t * 1.6 + i * 1.3) + (i ? -1 : 1) * .55 * duE * Math.cos(dd * 6) });   /* `düşüyor`da ip uçları boşalıp yukarı seker ve savrulur */
   const ta = ck > 0 ? clamp(tz * 3) * (1 - .85 * clamp((t - Y) / 1.8)) : 0; E_toz(R, x - 200, y + 50, 1200, 460, ta, tz, t, 47, .8);
   // iki adam: kalas kırılınca iskelenin önünde (tozun içinde); `İki`de koyu gölge olarak seçilir, `yaşıyor`da sola yürüyerek tozdan çıkar (iskele ve darağacı kadrajdan çıkar)
-  const dy_ = t - Y, dw_ = dy_ - .5, yol = dw_ > 0 ? 330 * Math.min(dw_, .6) + (dw_ > .6 ? 330 * .15 * E.out2(clamp((dw_ - .6) / .3)) : 0) : 0, go = dw_ > 0 ? E.out3(clamp(dw_ / .2)) * (1 - E.io2(clamp((dw_ - .6) / .3))) : 0, kalk = dy_ > 0 ? E.out3(clamp(dy_ / .5)) : 0,   /* `yaşıyor`da yerden doğrulur (0,5 sn), sonra yürür; Mavi'den önce durur */ ga = clamp(ik * .9 + ya * .1) * (ck > 0 ? 1 : 0);
+  const dy_ = t - Y, dw_ = dy_ - .5, yol = dw_ > 0 ? 330 * Math.min(dw_, .45) + (dw_ > .45 ? 330 * .15 * E.out2(clamp((dw_ - .45) / .3)) : 0) : 0, go = dw_ > 0 ? E.out3(clamp(dw_ / .2)) * (1 - E.io2(clamp((dw_ - .45) / .3))) : 0, kalk = dy_ > 0 ? E.out3(clamp(dy_ / .5)) : 0,   /* `yaşıyor`da yerden doğrulur (0,5 sn), sonra yürür; Mavi'den önce durur */ ga = clamp(ik * .9 + ya * .1) * (ck > 0 ? 1 : 0);
   if (ga > 0) { R.kat(4, 1, .7 * ga); const eg = lerp(.85, 0, kalk), sy = lerp(.66, 1, kalk), otur = kalk < .45, A = { ...E_ER, yas: .6, x: x - 560 - yol, y: y + 60, boy: 280, f: -1, poz: otur ? 'otur' : go > .05 ? 'yuru' : 'dur', faz: yol / 200, go, egim: otur ? .1 : eg * .5 }, B = { ...E_ER, yas: .26, x: x - 430 - yol * 1.02, y: y + 66, boy: 330, f: otur ? 1 : -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 230 + .5, go, egim: lerp(.5, 0, kalk) };   /* ara poz: biri yerde oturur, öteki darağacına dönük yarı eğik (yan yana aynı eğilme yok: saf okunmasın); doğrulup sola yürürler */   /* iki ayrı siluet: Mavi yaşlıca, kısa, sakallı; Yeşil genç, uzun */
     const rk = ga < 1 ? `rgba(24,19,15,${ga.toFixed(3)})` : undefined, kA = E_kisiB(R, A, { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined }, otur ? 1 : lerp(.8, 1, kalk)), kB = E_kisiB(R, B, { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined }, lerp(.82, 1, kalk)); E_omuzSerit(R, kA, -1, 'koyu', mv, 2.2); E_omuzSerit(R, kB, -1, 'acik', ye, 2.2); }
   // toz (ön: yerden ince, figürlerin dizine dek; `yaşıyor`dan sonra çekilir)
   R.kat(5, 1, 0); E_toz(R, x - 400, y + 120, 600, 50, ta * .5, tz, t + 3, 48, .76);   /* ön toz yalnız yerde (bacakları örtüp hayalet okutmasın) */
   R.kat(6, 1.1, 0); HIPO.kumTozu(R, t, y - 40, y + 260, .4);
-}, { cokuyor: [820, 220, 340, 120], iki: [420, 560, 360, 320], dusuyor: [860, 290, 240, 190], yasiyor: [380, 560, 480, 320], mavi: [150, 590, 100, 90], yesil: [270, 555, 105, 95] },
-  [[0, { x: 960, y: 540, z: 1.0 }], ['@yasiyor+0.1', { x: 930, y: 560, z: 1.08 }, E.lin], ['@mavi-0.8', { x: 250, y: 700, z: 1.86 }, E.io2], [1, { x: 235, y: 702, z: 1.9 }, E.lin]]);
+}, { cokuyor: [820, 220, 340, 120], iki: [420, 560, 360, 320], dusuyor: [1180, 320, 170, 270], yasiyor: [380, 560, 480, 320], mavi: [200, 590, 100, 90], yesil: [320, 555, 105, 95] },
+  [[0, { x: 960, y: 540, z: 1.0 }], ['@yasiyor+0.1', { x: 930, y: 560, z: 1.08 }, E.lin], ['@mavi-0.95', { x: 290, y: 700, z: 1.86 }, E.io2], [1, { x: 280, y: 702, z: 1.9 }, E.lin]]);
 
 // P048 (200,63; 3,2 sn) geniş: gündüz Haliç; su akıyor; sağda karşı kıyı (alçak rıhtım) ve bazilika (kubbesiz, haçsız) sis içinde. Kayıkta iki keşiş ve iki adam (omuz şeritleri).
 // `kayıkla`da kayık soldaki kıyıdan ayrılıp karşıya kayar; `kıyısına`da burnu karşı kıyıya değer, bazilikanın kapısına ışık düşer
@@ -379,11 +379,11 @@ pf('P057', (R, st) => { const t = st.t, lt = t - st.at, K = E_(st, 'kalabalik'),
   /* saray pencereleri yalnız ateş ışığıyla (okre) yanar */
   R.kat(3, .75, .5); R.ton(E_P.rect(-1000, zy + 30, 4800, 600), .14, 1, { kenar: false });
   // taşlar: kalabalıktan kapıya yay
-  R.kat(4, .9, 0); for (let i = 0; i < 22; i++) { const u = clamp((t - K - (i % 4) * .03) / .7); if (u <= 0 || u >= 1) continue; const x0 = 400 + i * 26, y0 = 700, x1 = 280 + (i % 12) * 14, y1 = 560 + (i % 5) * 24; R.ton(E_P.ell(lerp(x0, x1, u), lerp(y0, y1, u) - Math.sin(u * Math.PI) * 220, 26, 22), .66, 1, { kw: 3 }); }   /* taşlar ateş ışığı almış açık kâğıt (gecede görünsün) */
+  R.kat(4, .9, 0); for (let i = 0; i < 22; i++) { const u = clamp((t - K - (i % 4) * .03) / .7); if (u <= 0 || u >= 1) continue; const x0 = 400 + i * 26, y0 = 700, x1 = 280 + (i % 12) * 14, y1 = 560 + (i % 5) * 24; R.ton(E_P.ell(lerp(x0, x1, u), lerp(y0, y1, u) - Math.sin(u * Math.PI) * 220, 32, 27), .66, 1, { kw: 3 }); }   /* taşlar ateş ışığı almış açık kâğıt (gecede görünsün) */
   // kalabalık: orta kademe saraya doğru eğik (sabit), meşaleler yatık, başlar farklı yönlerde
   R.kat(5, .95, .6); E_serit(R, { y: 900, x0: -800, x1: 3400, s: 20, tohum: 574, t, mesale: .2, sopa: .2, egim: -.18, dagink: true });
   R.kat(6, 1.1, .7); E_serit(R, { y: 1060, x0: -800, x1: 3400, s: 34, tohum: 575, t, mesale: .12, sopa: .25, dagink: true });
-}, { kalabalik: [280, 380, 600, 500], tunc: [0, 120, 700, 460], binasini: [860, 140, 560, 280], ayasofya: [[1720, 310, 960, 200], '4.8'] },
+}, { kalabalik: [380, 470, 600, 300], tunc: [0, 120, 700, 460], binasini: [860, 140, 560, 280], ayasofya: [[1720, 310, 960, 200], '4.8'] },
   [[0, { x: 900, y: 560, z: 1.0 }], ['@tunc+0.25', { x: 830, y: 540, z: 1.05 }, E.lin], ['@binasini-0.55', { x: 1786, y: 560, z: 1.325 }, E.io2], ['@binasini', { x: 1790, y: 560, z: 1.327 }, E.lin], [1, { x: 1890, y: 560, z: 1.38 }, E.lin]],
   { ust: (ctx, st) => { const a0 = clamp(1 - (st.t - st.at) / .7); if (a0 > 0) { ctx.save(); ctx.translate(960, 200); etiket(ctx, 'Nika!', 0, 0, a0, { px: 180, align: 'center', golge: 'rgba(0,0,0,.65)', ls: 10 }); ctx.restore(); }   /* merkez: NİKA! P057'ye 0,7 sn taşar, gece şehrin üstünde söner (P056 ile aynı konum ve biçim; çatıların üstünde) */
     const F = FILMI.P057, e0 = F.bas + F.capa.find(c => katla(c[0]) === 'eski')[1], a = clamp((st.t - e0) / .2) * clamp((e0 + 2.4 - st.t) / .25); etiket(ctx, 'Eski Ayasofya', 1280, 150, a, { px: 72, align: 'center', golge: 'rgba(0,0,0,.7)' }); } });
