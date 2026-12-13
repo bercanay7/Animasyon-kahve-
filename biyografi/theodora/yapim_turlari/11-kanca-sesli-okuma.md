@@ -51,3 +51,14 @@ Tarih: 13 Aralık 2026. Neon, sesli kancayı (v2, 31,9 sn) 1 kare/sn okudu; merk
 
 ## Kareler
 `kareler/11/`: kontrol kareleri ve iz yakını.
+
+## Eleştiri (merkezin düzeni, 13 Aralık: benim gördüğüm / Neon'un gördüğü / ikimizin kaçırdığı)
+- **Neon'un gördüğü:** yukarıdaki 8 madde.
+- **Benim gördüğüm (v3, sonraki tura):**
+  - P010: yana bacaklı kızın bacakları tek kaba blok, ayak ucu yok. Orta planda "yerde yatan kütle" okunabilir; ayak ve etek kenarı ayrılmalı.
+  - P007b: açılış karesinde üst sıradaki kümeler kadrajın üst kenarında kesik. Kamera 30 px aşağı başlamalı.
+  - P001: en sıcak alan hâlâ alevin iç kısmı (p98 0,27). Mor P003'te 0,20. Neon "ikinci vurgu" dediyse alev de krem kenara çekilmeli; ölçüt alevin morun altında kalması.
+  - P003: `söz` adımı ile `Bir`deki ışığa çıkış 0,5 sn arayla; iki ayrı hareket mi tek mi okunuyor, Neon'a sorulacak.
+- **İkimizin kaçırdığı (şüphe, doğrulanmadı):**
+  - P009 kuşbakışında kızlar ~35 px. Üç ayrı oturuş küçük boyda ayırt edilmiyor olabilir; 246 px küçültmede bakılacak.
+  - P007b'de tabanına yatan küme "devrilme" ya da "çökme" okunabilir. Ölüm dili Sabit 4'te "kaldırma"; bu yeni dil filmin geri kalanıyla tutarlı mı (P012, P018 kaldırma kullanıyor)? Merkeze soru.
