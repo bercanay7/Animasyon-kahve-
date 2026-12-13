@@ -53,6 +53,19 @@ Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
 - **P103 (tur 04, Ön sınama 25 yedeği):**
   - omuz altından kırpılır, baş kadraj dışında;
   - iki kenardaki mızrak uçları içe eğilir ama kesişmez.
+- **Kanca, sesli animatik Neon okuması (merkez kararları, 13 Aralık; `yapim_turlari/11-kanca-sesli-okuma.md`):**
+  - **Üç kız oturur.** "Oturuyor… yalvaranlar gibi oturtulmuşlar" boyunca (P009, P010) üç ayrı oturuş, sıra yok: taşta, dizler karnında, yana bacaklı. Önceki "ayaktaki kız" kararının yerine geçer.
+    - Theodora yana bacaklı olan; kurdele onda.
+    - **P019a:** "adı Theodora"da oturduğu yerden ayağa kalkar; ad anı bir eylem olur.
+  - **P007a:** `ölecek`te kaldırma yok. Kümenin gölgesi kuma uzar; bulanık dağılma kalktı.
+  - **P007b:** kamera tek kümeye yaklaşır. `ölenlere`de küme tabanına yatar ve yerinde tek parça açık taban izi kalır; yanındaki kümeler dolu. Kum örtüsü kalktı.
+  - **P005:** kesme `sahne` sözcüğünde, 0,25 sn önce.
+  - **P003:** `söz`de Theodora yarım adım öne çıkar, başlar ona döner.
+  - **P009:** sayfa çevrilirken sol üstte küçük damga "OTUZ YIL ÖNCE"; 532 damgasıyla simetrik, kesin yıl yok.
+  - **Dikilitaş:** kalın gövde, taş tonu, küçük sivri piramidyon, iki kademeli geniş kaide; kuşbakışında kısa.
+  - **Tribün:** basamak kenarı kalın (koyu gölge + açık kâğıt kenarı); sıralar kavis boyunca kırık parçalı.
+  - **Pencere ve su yansımaları okre** (`okre()`: krem ton + zayıf ateş). Ateş katmanı ~%35 kısıldı.
+  - **Ret (merkez):** kadının sözünü kancada sezdirmek. Merak bilerek açık bırakılıyor; cevap G'de.
 
 ## Yapımdan gelen değişiklikler: zaman (merkez onayı, 13 Aralık; araç `tools/birlestir.py`, kararlar `tools/birlesim.json`, rapor `zaman/rapor.md`)
 
