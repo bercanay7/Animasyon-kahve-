@@ -64,8 +64,9 @@ const C_HAR = (() => { const P = YOL;
   // kâğıt etiket (yer adı; Türkçe büyük harf, Bebas): sayfaya yapıştırılmış açık şerit
   function etiket(R, ad, x, y, px = 52, a = 1) { if (a <= 0) return; const s = trBuyuk(ad), g = R.g(); g.save(); g.font = `400 ${px}px "Bebas Neue"`; g.letterSpacing = '3px'; const w = g.measureText(s).width + px * .8; g.restore();
     R.ton(P.poly([[x - w / 2, y - px * .62], [x + w / 2, y - px * .66], [x + w / 2 + 3, y + px * .6], [x - w / 2 - 2, y + px * .64]]), .93, a, { kw: 3 }); R.yazi(s, x, y + px * .04, px, .14, { font: `400 ${px}px "Bebas Neue"`, a }); }
-  function fener(x, y, s = 1) { return [P.rect(x - 20 * s, y - 52 * s, 40 * s, 52 * s), P.rect(x - 13 * s, y - 92 * s, 26 * s, 41 * s), P.rect(x - 8 * s, y - 120 * s, 16 * s, 29 * s)]; }   // Neon v2: ince uzun üç kat (1 : .65 : .4; boy ≈ 3 × en), düz tepe, şerefe yok
-  return { ciz, baskent, fener, deniz, etiket };
+  function fener(x, y, s = 1) { return [P.rect(x - 32 * s, y - 34 * s, 64 * s, 34 * s), P.rect(x - 23 * s, y - 60 * s, 46 * s, 27 * s), P.rect(x - 15 * s, y - 80 * s, 30 * s, 21 * s)]; }   /* Neon film v1: kısa ve geniş üç kat (boy ≈ 1,25 × en; ince uzun kule küçük boyda minare ya da mum okunuyordu), düz tepe, sivri uç ve şerefe yok */
+  const FENER_TEPE = 80;   /* fener(…, s) tepesi: y - 80 s (alev buraya oturur) */
+  return { ciz, baskent, fener, deniz, etiket, FENER_TEPE };
 })();
 
 // ═══ C. Sahne ═══
@@ -245,9 +246,16 @@ const C_ROTA2 = [[1640, 1012], [1760, 1000], [1900, 1016]], C_ROTA3 = [[1900, 10
 pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .4), d = E.io2(clamp((lt - 1.0) / 2.5)), dc = ey(st, 'donuyor', .5), P = YOL;   // Neon v1: rota 2,5 sn (1,0 → 3,5), başkent `dönüyor`da
   R.havuz(1700, 620, 1700, { kar: .3, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t);
-  R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, ince uzun üç kat; tepesinde ilk kareden yanan ateş
-  { const fl = Math.sin(t * 9) * 2, ty = 790, ab = .55 + .45 * u; R.ates(P.sp([[1542, ty], [1543 + fl, ty - 12], [1552 + fl, ty - 20], [1564 + fl * 1.5, ty - 22], [1572 + fl, ty - 14], [1570, ty]], true, 1.1), .6 + .3 * u, { kutu: [1536, ty - 28, 42, 30], a: 1 });   // Neon v3: yana kıvrılan, yuvarlak dilli alev (sivri koni yok)
-    for (const sg of [-1, 1]) for (const dy of [-1]) R.cizgi(P.poly([[1556 + sg * 24, ty - 14 + dy * 8], [1556 + sg * (46 + 24 * u), ty - 14 + dy * (20 + 8 * u)]], false), 3, 1, .8 * ab);   // kısa ışık çizgileri: her yanda tek, yukarı eğik ışın (yatay çizgi kuleyle haç, dört ışın yıldız kuruyordu)   // iki yana kısa ışık çizgisi
+  R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, kısa ve geniş üç kat; tepesinde ilk kareden yanan ateş
+  { const fl = Math.sin(t * 9) * 2, ty = 970 - C_HAR.FENER_TEPE * 1.5 + 2, ab = .55 + .45 * u;
+    /* ışık huzmeleri (Neon film v1: küçük boyda minare ya da mum okunuyordu): alevden iki yana ikişer ince, uca doğru açılan kama; biri hafif yukarı, biri hafif aşağı denize;
+       yavaşça salınır (dönen fener), `üzerinden`de uzar ve parlar. Kule tepesinden yatay düz çubuk yok (haç okunmasın); kamalar alevin yanından başlar */
+    { const g = R.g(); R.ton(P.rect(0, 0, 1, 1), .5, 0);
+      for (const [bl, wk, rgb, al] of [[5, 1.9, '250,190,90', .45], [1, 1, '255,206,110', .9]]) { g.save(); g.filter = `blur(${bl}px)`;   /* önce geniş sıcak hale, sonra ince parlak öz (açık haritada okunsun) */
+        for (const sg of [-1, 1]) for (const [a0, L0] of [[-.3, 260], [.1, 210]]) { const a = a0 + .05 * Math.sin(t * .9 + sg * 1.3), L = L0 * (.75 + .25 * u), x0 = 1556 + sg * 16, y0 = ty - 12, ex = x0 + sg * Math.cos(a) * L, ey2 = y0 + Math.sin(a) * L, w = (6 + 5 * u) * wk, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
+          const gr = g.createLinearGradient(x0, y0, ex, ey2); gr.addColorStop(0, `rgba(${rgb},${al * ab})`); gr.addColorStop(.7, `rgba(${rgb},${.35 * al * ab})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr;
+          g.beginPath(); g.moveTo(x0, y0 - 1.5); g.lineTo(ex + nx, ey2 + ny * sg); g.lineTo(ex - nx, ey2 - ny * sg); g.lineTo(x0, y0 + 1.5); g.closePath(); g.fill(); }
+        g.restore(); } } R.ates(P.sp([[1542, ty], [1543 + fl, ty - 12], [1552 + fl, ty - 20], [1564 + fl * 1.5, ty - 22], [1572 + fl, ty - 14], [1570, ty]], true, 1.1), .6 + .3 * u, { kutu: [1536, ty - 28, 42, 30], a: 1 });   // Neon v3: yana kıvrılan, yuvarlak dilli alev (sivri koni yok)
     R.isik(1556, ty - 12, 150 + 60 * u, .35 * ab); }
   R.kat(6, 1, .6); C_HAR.etiket(R, 'İskenderiye', 1556, 720, 50); C_HAR.etiket(R, 'Libya', 1010, 935, 50); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 54, clamp(lt - .6));
   // figür: kıyı boyunca yürür (yerinde adım; harita kamerayla akar)

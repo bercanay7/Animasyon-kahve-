@@ -14,6 +14,9 @@ function B_elCelenk(R, [x, y], w, a) { R.kat(3, 1, 0); for (let i = 0; i < 12; i
 }   /* eller kalktı: çelenk uçlarında kopuk boncuk okunuyordu (Neon v4); çelenk kucakta, eli örter */
 /* ayı kafesin içinde kalsın (Neon v4: baş çerçeveden taşıyordu): x'i kafes iç sınırına kıstır */
 const B_ayiX = (x, kx, kw, s) => clamp(x, kx + s * .9 + 20, kx + kw - s * .9 - 20);
+// etiket arkası (Neon film v1: YEŞİLLER/MAVİLER kalabalığın üstünde karışıyordu): yazıdan biraz geniş, yumuşak kenarlı, yarı saydam koyu şerit (ekran katmanı; y > 880 bandına girmez)
+function B_etiketZemin(ctx, s, x, y, a, px) { if (a <= 0) return; ctx.save(); ctx.font = YAZI.font(px); ctx.letterSpacing = '4px'; const w = ctx.measureText(trBuyuk(s)).width + px * 1.3, h = px * 1.25;
+  ctx.globalAlpha = clamp(a); ctx.filter = `blur(${Math.round(px * .22)}px)`; ctx.fillStyle = 'rgba(26,18,12,.5)'; ctx.beginPath(); ctx.roundRect(x - w / 2, Math.min(y, 880 - h) - h / 2, w, h, h * .4); ctx.fill(); ctx.restore(); }
 const B_ER = { cins: 'e', yas: .5, donem: '532' }, B_KAD = { cins: 'k', yas: .5, donem: '532' };
 // üç oturan kız (P010 ile aynı düzen). x0: ortadaki kızın x'i, y: kum hizası, s: ölçek (1 = P010 boyu), cel: çelenk ışığı 0..1. Döner: [taşta, dizKarın, Theodora]
 function B_kizlar(R, t, x0, y, s, o = {}) {
@@ -91,6 +94,7 @@ pf('P014', (R, st) => { const t = st.t, he = ey(st, 'herkes', .7), tu = ey(st, '
 }, { herkes: [0, 0, 1920, 600], tutar: [100, 300, 1700, 400], yesiller: [0, 300, 860, 500], maviler: [1100, 300, 820, 500], yesillerin: [140, 500, 600, 420] },
   [[0, { x: 960, y: 200, z: 1.0 }], ['@tutar-0.4', { x: 960, y: 420, z: 1.0 }, E.io2], ['@yesiller+0.2', { x: 960, y: 600, z: 1.08 }, E.io2], [1, { x: 960, y: 610, z: 1.14 }]],
   { ust: (ctx, st) => { const a1 = clamp((st.t - E_(st, 'yesiller')) / .25) * clamp((E_(st, 'yesiller') + 2.6 - st.t) / .25), a2 = clamp((st.t - E_(st, 'maviler')) / .25) * clamp((E_(st, 'maviler') + 2.4 - st.t) / .25);
+    B_etiketZemin(ctx, 'Yeşiller', 380, 200, a1, 64); B_etiketZemin(ctx, 'Maviler', 1500, 200, a2, 64);
     etiket(ctx, 'Yeşiller', 380, 200, a1, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); etiket(ctx, 'Maviler', 1500, 200, a2, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); } });
 
 // P016 (geniş → orta → geniş; P016 + P017 + P018): arena kenarı boyunca tek yanal kayma (dünya 0-5600).

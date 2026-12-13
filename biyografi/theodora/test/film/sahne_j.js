@@ -92,7 +92,7 @@ function J_leke(R, cx, cy, r0, u, tohum = 5) { if (u <= 0) return; const P = J_P
   R.ton(P.sp(pts, true, .9), .08, .92, { kenar: false }); for (let i = 0; i < 7; i++) { const a = r() * TAU, d = R0 * (1.05 + r() * .35); R.ton(P.ell(cx + Math.cos(a) * d * 1.2, cy + Math.sin(a) * d * .9, (6 + r() * 16) * u, (5 + r() * 12) * u), .08, .9, { kenar: false }); } }
 // kenar notu: kısa, eğik, okunmaz satırlar (u: düşüş ilerlemesi)
 function J_kenarNot(R, x, y, u, tohum = 3) { if (u <= 0) return; const r = rng(tohum), d = (1 - E.out2(u)) * -40;
-  for (let k = 0; k < 4; k++) { const pts = [], w = 70 + r() * 60, yy = y + k * 38 + d, sl = -.18 - r() * .1; for (let xx = 0; xx < w; xx += 6) pts.push([x + xx, yy + xx * sl + Math.sin(xx * .3 + k) * 3]); R.cizgi(J_P.sp(pts, false, .6), 2.6, .14, .9 * clamp(u * 2)); } }
+  for (let k = 0; k < 5; k++) { const pts = [], w = 80 + r() * 60, yy = y + k * 30 + d, sl = -.18 - r() * .1; for (let xx = 0; xx < w; xx += 6) pts.push([x + xx, yy + xx * sl + Math.sin(xx * .3 + k) * 3]); R.cizgi(J_P.sp(pts, false, .6), 4, .08, clamp(u * 3)); } }
 
 // ═══ P116 (477,55; 6,56 sn) orta → geniş (P116 + P117): Theodora pencerenin önünde (diz üstü; diadem, uzun VURGU manto, geniş yaka); perde kıpırdar. `yıl`da orta pencerede uzak 537 kubbesi ışık alır;
 // kamera salona geri çekilir; `üç`te üç yüksek pencere birlikte ışık alır, salon aydınlanır; `memurlar`da memurlar küme hâlinde soldan yürüyerek girer (sıra değil); `göreve` (çapa atıldı) küme durur, kuşaklar ışık alır ═══
@@ -120,7 +120,7 @@ pf('P118', (R, st) => { const t = st.t, lt = t - st.at, ye = clamp((t - E_(st, '
   // satırlar (okunmaz): yemin metni; ad yerleri orta satırda iki koyu sözcük öbeği
   R.kat(3, 1, 0); for (let k = 0; k < 9; k++) { if (k === 4) continue; SAYFA.satir(R, 330, 300 + k * 70, 1180 - (k * 137 % 260), 1, .32); }
   SAYFA.satir(R, 330, 230, 1180, ye, .14);   // akan yazı (üst)
-  { const g = R.g(), px = 64, yy = 586, F = `600 ${px}px "Cormorant Garamond"`; g.save(); g.font = F; g.letterSpacing = '0px';
+  { const g = R.g(), px = 50, yy = 586, F = `600 ${px}px "Cormorant Garamond"`; g.save(); g.font = F; g.letterSpacing = '0px';
     const par = [trBuyuk('Efendilerimiz '), trBuyuk('Jüstinyen'), trBuyuk(' ve karısı '), trBuyuk('Theodora')], ws = par.map(p => g.measureText(p).width); g.restore();
     let x = 965 - ws.reduce((a, b) => a + b, 0) / 2; const xs = ws.map(w => { const a = x; x += w; return a; }), isk = [0, ju, 0, th];
     for (let k = 0; k < 4; k++) { const a = isk[k], cx = xs[k] + ws[k] / 2; if (a > .01) { R.isik(cx, yy, ws[k] * .8, .55 * a); R.dolgu(J_P.ell(cx, yy, ws[k] * .62, 40), `rgba(255,236,190,${(.55 * a).toFixed(3)})`); }
@@ -301,12 +301,12 @@ pf('P128', (R, st) => { const t = st.t, ta = ey(st, 'tarihci', .3, E.out2), ab =
   // kodeks açık (ortada): sol koyu sayfa (lekeli), sağ sayfa; `abartılı`da koyu sayfa ışıkta solar
   R.kat(3, 1, .8); const cx = 960, cy = 620; R.ton(P.poly([[cx - 400, cy - 250], [cx + 400, cy - 250], [cx + 416, cy + 260], [cx - 416, cy + 260]]), .14, 1, { kw: 3 });
   R.ton(P.sp([[cx - 390, cy - 236], [cx - 200, cy - 250], [cx - 4, cy - 230], [cx - 4, cy + 244], [cx - 200, cy + 230], [cx - 392, cy + 244]], true, .3), lerp(.28, .62, ab), 1, { kw: 2 });
-  R.ton(P.sp([[cx + 4, cy - 230], [cx + 200, cy - 250], [cx + 390, cy - 236], [cx + 392, cy + 244], [cx + 200, cy + 230], [cx + 4, cy + 244]], true, .3), lerp(.4, .7, ab), 1, { kw: 2 });
+  R.ton(P.sp([[cx + 4, cy - 230], [cx + 200, cy - 250], [cx + 390, cy - 236], [cx + 392, cy + 244], [cx + 200, cy + 230], [cx + 4, cy + 244]], true, .3), .66, 1, { kw: 2 });   /* sağ sayfa sabit (solan yalnız sol koyu sayfa) */
   { const r = rng(4); for (let i = 0; i < 6; i++) R.ton(P.ell(cx - 340 + r() * 300, cy - 180 + r() * 380, 14 + r() * 26, 10 + r() * 16, r()), lerp(.16, .46, ab), .7, { kenar: false }); }
   for (let i = 0; i < 9; i++) SAYFA.satir(R, cx - 360, cy - 170 + i * 44, 300, 1, lerp(.12, .3, ab));
   J_sahneMini(R, t, cx + 40, cy - 200, 320); J_leke(R, cx + 200, cy - 100, 112, 1, 7);   /* P126'nın lekeli sahnesi (süreklilik) */
-  for (let i = 0; i < 4; i++) SAYFA.satir(R, cx + 40, cy + 40 + i * 44, 170 - i * 20, 1, lerp(.12, .3, ab));
-  J_kenarNot(R, cx + 250, cy + 40, tl, 9);   /* `taşlama`: kenar notları düşer */
+  for (let i = 0; i < 4; i++) SAYFA.satir(R, cx + 40, cy + 40 + i * 44, 170 - i * 20, 1, .26);
+  J_kenarNot(R, cx + 236, cy + 30, ey(st, 'taslama', .3, E.out3), 9);   /* `taşlama`: kenar notları düşer */
   // not fişleri (sağ): modern okunmaz yazı (düz ince satırlar); `taşlama`da bir satırın altı çizilir
   R.kat(4, 1, .7); for (const [i, [x, y, a]] of [[1440, 420, -.06], [1500, 640, .05]].entries()) { const c = Math.cos(a), s = Math.sin(a), Q = (u, v) => [x + u * c - v * s, y + u * s + v * c];
     R.ton(P.poly([Q(0, 0), Q(330, 0), Q(330, 200), Q(0, 200)]), .88, 1, { kw: 2 }); for (let k = 0; k < 6; k++) R.cizgi(P.poly([Q(24, 36 + k * 28), Q(300 - (k * 37 % 80), 36 + k * 28)], false), 2, .45, .7);
