@@ -18,3 +18,9 @@ Karar merkezde. Bu dosya ölçümlerden çıkan teşhis ve önerilen yol.
 4. **Kanca kapısı:** ilk cümle ≤ 3 sn, ilk 10 saniye seslendirmeden önce ayrıca okunur; hedef 0:30 ≥ %60.
 5. **Emeği topla:** uzun video tek ana ürün. Yan işler (derlemeler, uyku, mektuplar, Shorts) ana video takvimini geciktirmiyorsa sürer, geciktiriyorsa durur.
 6. **Beklenti:** küçük kanalda büyüme dalgalı gelir; amaç her videoya "Sisifos olma" şansı vermek: güçlü paket, sağlam kanca, kesilmeyen dalga.
+
+## Merkezin kararı (13 Aralık)
+1. **Yamyamlık:** sınama onaylandı; takvim kararı sınamadan sonra. Seri (13–25 Aralık, üç günde bir) değişmez (bölümler hazır; seri içi bağ ayrı bir deney). **Ölçüt:** son 6 videoda sonraki video çıktığı günün ertesinde günlük gösterim, önceki iki günün ortalamasına göre **≥ %50** düşüyorsa ve aynı yaştaki, araya video girmemiş dönemlerde böyle düşüş yoksa yamyamlık güçlenir (doğal sönmeden ayırt edilir). Veri: Gelişmiş mod, her video için ilk 10 günün günlük gösterimi (tarayıcı ajanı promptu kullanıcıya verildi). Sonuç 25 Aralık'tan önce gelirse 28 Aralık sonrası takvim (derleme, Stanford, Lale) ona göre yeniden kurulur.
+2. **Paket:** onay. Başlık izleyicinin kendi hayatından soru sorar; seri 2 ve sonrasında uygulanır. Yayındaki videolarda yalnız TO ≤ %1,5 olanlar yenilenir.
+3. **Kanca kapısı:** zaten tavsiye (ilk cümle ≤ 8 kelime, ≤ 3 sn); ek kural yok.
+4. **Emek uzun videoda:** onay; Shorts yalnız dikey ve konuya bağlı.
