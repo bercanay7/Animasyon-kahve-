@@ -9,7 +9,6 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 12 Ara | Theodora'yı Neon ve Carbon'la sürekli turlarla üret ("istediğiniz kadar tur yapın") | yapılıyor | Görüntü ve ses kilitli; son render + Carbon teslim taraması sürüyor; kapak, SRT, yayin.md yapımda |
 | 13 Ara | Ölümsüzlük kapak testi sonucu | bekliyor | Studio henüz oran göstermiyor; 18 Aralık 7. gün ölçümünde |
 | 12 Ara | Marcus Shorts yeni dosyayla değiştirilsin; "için/içın", "Aurelius/Orelyus" kulakla dinlensin | bekliyor | Kullanıcıda (yükleme ve dinleme); yayın 21 Aralık 20:00 |
 | 12 Ara | Uyku derlemesinin yayın tarihi | bekliyor | Kullanıcının kararı; öneri 10 Ocak sonrası, 22:00 |
@@ -19,6 +18,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Biten ve reddedilen (son 2 hafta)
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 12 Ara | Theodora'yı Neon ve Carbon'la sürekli turlarla üret | bitti | Teslim 13 Aralık; main'e birleşti; dosyalar kullanıcıya gönderildi |
 | 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 5 Ocak salı 18:00; Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
 | 13 Ara | Çok prompt modeli karıştırıyor mu; çözüm | bitti | İstek defteri, ön ekler, CLAUDE.md sadeleştirmesi (38 → 15,7 KB; ayrıntılar `kanal/` altında aynen) |
 | 13 Ara | Verileri ve ortalamayı güncelle; dersleri çıkar | bitti | 48. saat çizgisi son 5'e kaydı; `kanal/DERSLER.md` 8 ders |
