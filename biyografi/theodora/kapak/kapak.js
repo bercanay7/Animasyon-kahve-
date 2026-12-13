@@ -38,14 +38,15 @@ const KAM_B = { x: 1240, y: 650, z: 1.75, r: 0 };
 // ekran → dünya (KAM_B): yerleşimi ekranda düşünmek için
 const BW = (sx, sy) => [KAM_B.x + (sx - 960) / KAM_B.z, KAM_B.y + (sy - 540) / KAM_B.z];
 function izYatan(R, sx, sy, L, aci, tohum) { const [x, y] = BW(sx, sy), boy = L / KAM_B.z;
-  // v4: iz, beden biçiminde kâğıttan kesilip alınmış boşluk: zeminden AÇIK dolgu, ince koyu kesik kenar (KAGIT.yat iz dili). Pantolonlu yürüyüş siluetinin
-  // dış hattı kullanılır (532 tuniği yatınca boş elbise / kefen kalıbı okunuyordu): bacak ayrımı, baş ve omuz net; giysi ayrıntısı boşlukta görünmez
-  const k = KISI.yap({ cins: 'e', yas: .5 + tohum * .06, donem: '1920', sapka: null, x: 0, y: 0, boy, f: 1, poz: 'yuru', faz: .22 + tohum * .3, go: 1, ruzgar: 0 });   // kollar gövde boyunca (kalkık kol selam ya da el sallama okunuyordu)
+  // v5 (merkez kararı b): filmin iz dili: koyu çöküntü, kontursuz, yumuşak kenar; dolgu kumun .82'si (.74 × .82 ≈ .61; H_IZV ile aynı aile).
+  // Siluet 532 tuniği; yürüyüş adımı küçük: etek ucu hafif yarık, iki ayak ucu seçilir (kefen ya da kalıp okunmasın). Açık dolgu + kontur (v4) tebeşir/olay yeri okunuyordu
+  const k = KISI.yap({ cins: 'e', yas: .5 + tohum * .06, donem: '532', x: 0, y: 0, boy, f: 1, poz: 'yuru', faz: .25, go: .55, ruzgar: 0 });
   const m = new DOMMatrix().translate(x, y).scale(1, .84).rotate(aci).rotate(-90).translate(0, boy / 2);
   const P = new Path2D(); for (const q of k.koyu.l) P.addPath(yolMat(q, m));
-  const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-  g.strokeStyle = 'rgb(40,29,20)'; g.lineWidth = 5 / KAM_B.z * 1.2; g.stroke(P);   // önce kontur sonra dolgu: yalnız birleşik dış hat kalır
-  g.fillStyle = R.renk(.9); g.fill(P); g.restore(); }   // iç çizgi yok (uzuvların iç kenarları iskelet ya da tebeşir çizimi okunuyordu)
+  const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save();
+  // kumun kendi tonunu .82'ye indirir (siyahı %18 örtme: sonuç = .82 × kum); motorun düz tonu dokulu kumdan açık çıkıyordu
+  g.filter = 'blur(3px)'; g.save(); g.translate(0, -4); g.fillStyle = 'rgba(20,13,8,.12)'; g.fill(P); g.restore();   // üst kenarda yumuşak gölge payı (çöküntü derinliği)
+  g.filter = 'blur(1.5px)'; g.fillStyle = 'rgba(20,13,8,.18)'; g.fill(P); g.restore(); }
 function kapakB(R, st) { const t = 2;
   R.havuz(1180, 640, 360, { kar: .88, isi: .04, renk: '255,226,186', kat: 4 });
   R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
