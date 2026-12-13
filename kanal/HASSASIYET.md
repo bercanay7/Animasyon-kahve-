@@ -68,3 +68,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora yapım turu 08, 12 Aralık) **Üst üste binen halka kenarlı izler:** olimpiyat halkaları okunur.
 - **Kumda yatay uzanan bacak + dik gövde (küçük boy):** secde ya da devrilmiş beden okunur; oturan çocuk dizleri karnında çizilir.
 - **Eşit aralıklı, tek yöne dönük, aynı boy baş-omuz sıraları (tribün dahil):** küçük boyda namaz safı okunur; boy, aralık ve omuz açısı değişir, basamak çizgisi görünür.
+- (Theodora tur 09, Hipodrom 3B denemesi, 13 Aralık) **Kuşbakışında kadraj daralıp kavisli uçlar çıkınca kalan düz, paralel tribün sıraları:** saf okunur; tribünün kavsi ya da basamak kenarı kadrajda kalır.
+- **Alınlığı kalkmış loca + merdiven tepesinde koyu düz kenarlı blok:** küçük boyda koyu kutu okunabilir (Kâbe ailesi).
