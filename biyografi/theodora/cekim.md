@@ -17,6 +17,7 @@ Süre modeli (r6 ile aynı): sözcük başına 60/94 sn + her cümle sonunda 0,3
 ## Yapımdan gelen değişiklikler (merkez onayı, 12 Aralık; ayrıntı `yapim_turlari/`)
 Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
 - **Sabit 4, iz (tur 01):** iz figürün değil, figürün değdiği tabanın biçiminde (Sabit 4'teki madde).
+- **Ses yayı yok (merkez kararı, 13 Aralık; tur 17; bütün film):** bağırışı gösteren halkalar küçük boyda Wi-Fi simgesi okunuyordu, dönem dışı ve gülünç. Bağırış kalabalığın kalkan kolları, sopa ve flama sallanması, gerekirse 0,3 sn hafif kadraj sarsıntısıyla verilir. Ekran yazısı gereken bağırışlar (NİKA!, HİPATYOS!) yazıyla.
 - **Sabit 4, ölüm dili (merkez kararı, 13 Aralık; tur 11):** kaldırma yerine yatma: kâğıt tabanına yatar, yerinde tek parça açık iz kalır. Ayrıntı Sabit 4'te.
 - **P125 (tur 01, Ön sınama 19 yedeği):**
   - `kaybolmuş`ta nişteki kandil söner, figür karanlığa gömülür;

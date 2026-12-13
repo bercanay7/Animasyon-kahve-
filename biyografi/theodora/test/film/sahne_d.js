@@ -121,7 +121,7 @@ pf('P032', (R, st) => { const t = st.t, lt = t - st.at, G = E_(st, 'gelmis') - s
   R.ton(YOL.rect(-800, zy, 3600, 700), .66, 1, { kenar: false }); for (let i = 0; i < 16; i++) { const x = ((i * 260 - S0) % 4160 + 4160) % 4160 - 1000; R.cizgi(YOL.poly([[x, zy + 40 + (i % 3) * 50], [x + 120, zy + 40 + (i % 3) * 50]], false), 3, .5, .6); }
   const KO = { cins: 'e', yas: .32, donem: '532', x: fx, y: zy + 8, boy: 340, f: 1, poz: hiz > .05 ? 'yuru' : 'dur', faz: S0 / 270, go: hiz, kolPelerin: km < .5, egim: -.03 * km }, k0p = KISI.yap(KO), [ox, oy] = k0p.omuz, S = k0p.boy;
   R.kat(2, 1, .6); if (gi < 1) D_bohca(R, ox - S * .12 - gi * 300, oy + S * .08 + gi * gi * 160, S * .22, -.35 - gi);
-  if (gi > 0) D_kalkan(R, lerp(fx + 900, ox - S * .21, gi), oy + S * .24, S * .15);
+  /* sırttaki kalkan kalktı: çift çemberli disk ayna ya da büyüteç okunuyordu (Neon v5); duvardaki kalkan yeter */
   R.kat(3, 1, .8); const k = D_kisi(R, KO); if (km >= .5) D_ust(R, YOL.ell(ox + S * .05, oy + S * .03, S * .018, S * .018), R.renk(.85));
   if (km > 0) D_migfer(R, lerp(k.bas[0] + 620, k.bas[0], km), k.bas[1] - S * .025, S * .072);
 
@@ -139,7 +139,7 @@ pf('P033', (R, st) => { const t = st.t, im = ey(st, 'imparator', .4), il = ey(st
   R.ton(YOL.P(q => { q.moveTo(680, 140); q.lineTo(960, 40); q.lineTo(1240, 140); q.closePath(); }), .3, 1, { kw: 3 });
   D_kisi(R, { cins: 'e', yas: .66, donem: '532', sapka: 'tac532', x: 960, y: 940, boy: 640, f: -1, basEgim: .03 * Math.sin(t * .8) }, { bantA: lerp(.35, 1, im), tasA: im, tas: .14 });
   R.kat(4, 1.05, .9); R.ton(YOL.rect(640, 820, 640, 600), .42, 1, { kw: 5 }); R.ton(YOL.rect(640, 820, 640, 24), .58, 1, { kenar: false });   // dolu taş parapet (diz hizası: bel üstü büyük erkek yok)
-  R.kat(5, .7, 0); for (const [x, y, s] of [[300, 330, 1], [1620, 360, 1.1], [380, 620, .9], [1540, 640, 1]]) D_halka(R, x, y, ilU, s);   // ses halkası
+  /* ses halkası kalktı (merkez kararı, 13 Aralık: Wi-Fi simgesi okunuyordu; bütün film); bağırış baş dalgasıyla */
 }, { imparator: [890, 230, 140, 110], ilan: [0, 300, 1920, 500] },
   [[0, { x: 960, y: 660, z: 1.02 }], ['@imparator', { x: 960, y: 560, z: 1.05 }, E.out3], ['@ilan', { x: 960, y: 550, z: 1.05 }], [1, { x: 960, y: 520, z: 1.03 }]]);
 
@@ -245,7 +245,7 @@ pf('P039', (R, st) => { const t = st.t, lt = t - st.at, en = ey(st, 'engel', .6)
   R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 }); { const g = R.g(); g.save(); g.globalAlpha = .14; g.fillStyle = 'rgb(255,240,210)'; const sx = 300 + lt * 70; g.beginPath(); g.moveTo(sx, 170); g.lineTo(sx + 200, 170); g.lineTo(sx + 520, 1200); g.lineTo(sx + 320, 1200); g.closePath(); g.fill(); g.restore(); }   // kayan ışık şeridi
   R.kat(2, .85, .6); BIZANS.sutun(R, 960, 905, 180, 100);
   const kx = 1250, kw = 300, kh = 560; D_kapi(R, kx, 900, kw, kh, 0, .5); D_tablionK(R, kx + 95, 900 - kh * .52, .68, 1); D_sacak(R, kx + 215, 900 - kh * .78, .6, 1);   // P037-P040 sürekliliği: aynı ton, aynı iki kalıp
-  for (const [sx, sy, w, dx] of [[kx + kw - 120, 900 - kh * .62, 84, -50], [kx + kw - 190, 900 - kh * .3, 60, 40]]) { const yy = lerp(sy, 916 + (dx > 0 ? 10 : 0), ys), xx = sx + dx * ys, a = ys * (dx > 0 ? .05 : .02); D_surgu(R, xx, yy, w, a); }
+  for (const [sx, sy, w, dx] of [[kx + kw - 120, 900 - kh * .45, 126, -50], [kx + kw - 76, 900 - kh * .2, 82, 40]])   /* P037-P038 ile aynı yükseklik, ikisi de kasaya değer (Neon v5) */ { const yy = lerp(sy, 916 + (dx > 0 ? 10 : 0), ys), xx = sx + dx * ys, a = ys * (dx > 0 ? .05 : .02); D_surgu(R, xx, yy, w, a); }
   R.kat(3, 1, .8);
   const k = KISI.yap({ cins: 'k', yas: .74, donem: '532', sapka: 'tac532', sac: 'topuz', x, y, boy, f: 1 }), dv = lerp(.18, 1, en);
   if (ol <= 0) D_kisi(R, { cins: 'k', yas: .74, donem: '532', sapka: 'tac532', sac: 'topuz', x, y, boy, f: 1 }, { bant: lerp(.3, .62, en), tas: .14 });
@@ -279,7 +279,8 @@ pf('P041', (R, st) => { const t = st.t, ys = clamp((t - E_(st, 'yasa')) / 1.0), 
   R.havuz(960, 520, 1200, { kar: .3, isi: .12, renk: '255,226,180' }); D_sayfa(R, { tohum: 17, v: .8 });
   R.kat(1, 1, .6); R.ton(YOL.rect(520, 180, 880, 660), .9, 1, { kw: 5 }); R.ton(YOL.rect(548, 208, 824, 604), .86, 1, { kenar: false }); BSET.belge(R, 580, 250, 760, 420, { a: .45, lh: 40, tohum: 22 });   // yasa levhası (okunmaz)
   R.kat(4, 1, .8); SAYFA.satir(R, 600, 250, 700, ys, .12);
-  if (ist > 0) { const sc = lerp(1.4, 1, ist), cx = 960, cy = 720; R.ton(YOL.poly([[-70, -60], [70, -50], [62, 62], [-62, 52]].map(([a, b]) => [cx + a * sc, cy + b * sc])), .2, 1, { kw: 3 }); R.ton(YOL.poly([[-46, -36], [46, -30], [40, 38], [-40, 32]].map(([a, b]) => [cx + a * sc, cy + b * sc])), .36, 1, { kenar: false }); }   // yamuk mühür (koyu; kırmızı yok)
+  if (ist > 0) { const sc = lerp(1.4, 1, ist), cx = 960, cy = 720, r = rng(41), dis = [], ic = []; for (let k = 0; k < 22; k++) { const a = k / 22 * TAU, q = 1 + (r() - .5) * .22; dis.push([cx + Math.cos(a) * 64 * q * sc, cy + Math.sin(a) * 60 * q * sc]); ic.push([cx + Math.cos(a) * 40 * sc, cy + Math.sin(a) * 38 * sc]); }
+    R.ton(YOL.sp(dis, true, .8), .2, 1, { kw: 3 }); R.ton(YOL.sp(ic, true, .9), .3, 1, { kenar: false }); }   /* yuvarlak balmumu mühür, kenarı düzensiz (yamuk mühür saksı ya da kova okunuyordu; Neon v5); kırmızı yok */
   R.kat(6, 1, .9); const kxu = ys0 > 0 ? 600 + 700 * ys + (ys >= 1 ? (t - E_(st, 'yasa') - 1) * 120 : 0) : lerp(1500, 600, clamp((t - st.at) / (E_(st, 'yasa') - st.at)) ** .7), kyu = ys0 > 0 ? 246 - (ys >= 1 ? Math.min(160, (t - E_(st, 'yasa') - 1) * 300) : 0) : 120;
   SAYFA.kalem(R, kxu, kyu, { L: 380, a: -.95 });
   D_kodeks(R, t, { tohum: 19 });
@@ -353,4 +354,4 @@ pf('P044', (R, st) => { const t = st.t, kz = ey(st, 'kiz', .5, E.out2), im = ey(
       R.ton(YOL.poly([[cx - 110, cy + 60], [cx + 90, cy + 52], [cx + 104, cy + 92], [cx + 50, cy + 102], [cx - 104, cy + 96]]), .94, 1, { kw: 3 }); BSET.belge(R, cx - 100, cy + 58, 196, 40, { a: .6, lh: 13, tohum: 5 });   // kodeks sayfası parçası
       temasGolge(R, cx - 10, cy + 70, 70, 8); kurdele(R, dizKalkik(R, cx - 40, cy + 70, 190, 1, t, { pay: 3 }), 1); R.sis(.22, '214,198,170'); R.klipBitir(); }
 }, { kiz: [190, 670, 580, 380], imparatorice: [1180, 40, 240, 290], locasi: [790, 380, 340, 260] },
-  [[0, { x: 900, y: 640, z: 1.0 }], ['@kiz', { x: 880, y: 650, z: 1.0 }], ['@imparatorice-0.6', { x: 1000, y: 470, z: 1.06 }], ['@imparatorice', { x: 1010, y: 450, z: 1.08 }, E.out3], ['@locasi-0.4', { x: 1030, y: 420, z: 1.3 }], ['@locasi', { x: 1032, y: 418, z: 1.32 }, E.out3], [1, { x: 1034, y: 416, z: 1.35 }]]);
+  [[0, { x: 940, y: 540, z: 1.0 }], ['@kiz', { x: 945, y: 540, z: 1.0 }], ['@imparatorice', { x: 975, y: 530, z: 1.03 }, E.out3], ['@locasi', { x: 990, y: 525, z: 1.06 }, E.out3], [1, { x: 995, y: 525, z: 1.07 }]]   /* Neon v5: imparatoriçenin başı ve çocuk plan boyunca kadrajda */);
