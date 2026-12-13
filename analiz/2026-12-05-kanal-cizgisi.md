@@ -56,3 +56,20 @@ Gılgamış satırı 48. saat değerinden 7. gün değerine çevrildi (1,8 B →
 - **Bu yüzden 48. saatte TO tek başına yanıltıcı.** Kanal çizgisi %2,8 ile okununca son dört video "zayıf" çıkıyor, oysa görüntülemeleri önceki dönemden fazla. Paket kararı için üç gösterge birlikte okunur: TO (çizgiye göre), görüntüleme (medyan 161) ve gösterim başına izlenme (medyan 0,047 dk). Paketleme yenileme eşiği (TO ≤ %1,5) değişmiyor; Dune ve Frankenstein bu eşikteydi.
 - **Gılgamış tersi:** yüksek TO, dar gösterim, en yüksek gösterim başına izlenme (0,137 dk). Tanıdık ad + kısa sorulu başlık dar kitlede çok tıklatıyor; geniş kitleye açılmıyor.
 - Genel çizgi (bütün videolar, 7. gün TO medyanı %1,9) değişmedi.
+
+## Güncelleme (13 Aralık, Frankenstein 7. gün)
+7. gün çizgisinde Ran çıktı, Frankenstein girdi.
+
+| Video (7. gün) | Yayın | Gösterim | TO | Ort. % | 0:30 | Görüntüleme |
+|---|---|---|---|---|---|---|
+| Mary Stuart | 20 Kas | 3,0 B | %2,4 | %36,6 | %70 | 225 |
+| Narkissos | 24 Kas | 3,1 B | %2,9 | %48,8 | %66,5 | ~186 |
+| Dorian Gray | 28 Kas | 5,1 B | %2,0 | %37,4 | %56 | 365 |
+| Gılgamış | 2 Ara | 3,2 B | %3,2 | %40,5 | %62 | ~121 |
+| Frankenstein | 6 Ara | 4,9 B | %1,6 | %33,7 | %51 (Studio) | 410 |
+| **Medyan** | | **3,2 B** | **%2,4** | **%37,4** | **%62** | **225** |
+| *Önceki (Ran'lı)* | | *3,2 B* | *%2,8* | *%37,8* | *%63* | |
+
+- TO çizgisi %2,8 → **%2,4**: gösterimi geniş videolar (Dorian, Frankenstein) girdikçe düşüyor; 48. saatteki "gösterim ile TO yer değiştirdi" örüntüsü 7. güne de geçiyor. Dune (16 Ara) ve Ölümsüzlük (18 Ara) girince 7. gün çizgisi de yeni dönemi gösterecek.
+- Frankenstein 7. günde görüntülemede pencerenin en yükseği (410), TO'da en düşüğü (%1,6): TO tek başına okunmaz, görüntüleme ve gösterim başına izlenme (0,060 dk) yanında okunur.
+- Genel çizgi (bütün videolar, 7. gün TO medyanı): Frankenstein %1,6 eklendi, 14 videoda medyan **%1,9** (değişmedi).

@@ -96,7 +96,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 
 ## Ölçüt çizgisi (ayrıntı `kanal/OLCUT_CIZGISI.md`)
 - Yeni video tek videoyla değil, **son 5 uzun videonun aynı yaştaki medyanıyla** karşılaştırılır (`analiz/2026-12-05-kanal-cizgisi.md`).
-  - **7. gün:** TO %2,8, ortalama izlenme %37,8, 0:30 %63, gösterim 3,2 B (pencere 18 Aralık'a dek yenilenir).
+  - **7. gün (13 Aralık, Mary–Frankenstein):** TO %2,4, ortalama izlenme %37,4, 0:30 %62, gösterim 3,2 B, görüntüleme 225 (pencere 18 Aralık'a dek yenilenir).
   - **48. saat (13 Aralık, Dorian–Ölümsüzlük):** TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161. Gösterim arttıkça TO düşüyor, görüntüleme sabit: 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur.
   - Genel çizgi (bütün videolar, 7. gün TO medyanı) %1,9.
 - Paketleme yenileme eşiği: TO ≤ %1,5. Test sürerken başlık değiştirilmez. İlk 48 saatin 0:30'u abone payı yüksekse şişer. Göz atma testi 2. gün gelir ya da hiç gelmez; 48. saat karar noktası.

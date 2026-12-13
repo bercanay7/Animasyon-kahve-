@@ -60,3 +60,35 @@ Not: bu ekranlarda grafik görevin notundaki kırpmadan aşağıda (y 1310–179
   - Aday 3'ün zayıf yanı izleyiciye kendi hayatından soru sormaması (K ✗). Ama eski başlık bu soruyu sordu ve tıklatmadı; ad merakı Frankenstein'ı tanıyan geniş kitleye ("canavarın adı Frankenstein değil mi?") daha kolay açılır.
 - Sınanabilir tahmin: başlık değişikliğinden sonraki 48 saatte TO ≥ %2,0. 13 Aralık 7. gün ölçümünde okunur (değişiklik saati not edilir).
 - Bitiş ekranı: Dune (9 Aralık) yüklenince Frankenstein'ın bitiş ekranına eklenir (`kanal/DURUM.md`).
+
+---
+
+# 7. gün (13 Aralık 2026, 19:18; "İlk 7 gün ve 1 saat"; kullanıcının telefon ekranları)
+Başlık artık "Frankenstein: Canavarın Adı Neden Yok?", kapak A "ELİNİ UZATTI". Pencereye Dune (9 Ara) ve Ölümsüzlük (11 Ara) girdi; Sokrates bugün 18:00'de çıktı.
+
+## Ham veri
+- **Gösterim 4,9 B · TO %1,6** · ortalama izleme **3:43 (%33,7)** · görüntüleme **410** ("normalden 20 daha fazla", yeşil; son 10 videoda 3/10) · izlenme süresi 7,5 sa.
+- Gösterim eğrisi: 48. saatten sonra ~3,6 → ~4,5 B'lik üçüncü itiş (~3.–4. gün), sonra düz. Görüntüleme eğrisi aynı aralıkta ~200 → ~400 (beklenen bandın üstüne çıktı).
+- Keşif (görüntüleme): göz atma **%84,6** · önerilen **%7,6** · kanal sayfaları %2,9 · diğer YouTube %1,7 · diğer %3,2. Genel Bakış: YouTube önerileri 335, abonelik akışı 40, kanal sayfaları 12, diğer YouTube 7, diğer 13. Harici: Google Search %100 (birkaç görüntüleme). Arama terimi: "bayıldı" %25 (alakasız).
+- **Önerilen kaynakları:** Kerem Aktürkoğlu kariyeri %9,7 · "SONUÇLANDI 😅" (KYK davası) %6,4 · Örümcek Adam derlemesi %6,4 · Oğuzhan Uğur %6,4 · Çömleğe 23 Nişane %3,2. **Kendi videomuz yok**; konuyla ilgisiz genel Türkçe gündem/eğlence.
+- Kitle: Türkiye %42,0 · altyazı yok %56,3 · **Türkçe altyazı %42,0** · İngilizce %1,5 · abonelerden izlenme süresi **%55,3** (48. saatte %74) · yeni izleyici %46,6, sıradan %53,4 · telefon %56,6 · tablet %18,8 · **bilgisayar %18,2** · **TV %6,4** (birlikte izleme 1,75). Yaş, cinsiyet: veri yok.
+- **Kapak testi:** "Test tamamlandı. Tümü iyi performans gösterdi." A "ELİNİ UZATTI" **%54** · B "18 YAŞINDA YAZDI" %45. A gösteriliyor. (48. saatte A %61 / B %38 iken durdurma kararı verilmişti; test Studio'da kendi süresini tamamlamış görünüyor, sonuç: berabere.)
+- Studio: "0:30 civarında **%51**, standart değerin altında".
+
+## Eğri (`elde_tutma.py`, Genel Bakış → Giriş ekranı, `--kirp 200,1150,1100,1700`, 1170×2532)
+Araç 0:30'da %53,4, Studio %51: araç ~2 puan yüksek okuyor (48. saatte de öyleydi). Örnek ~410 görüntüleme, ~150 aktif izleyici: **bir kişi ≈ 0,7 puan**; ±3 puanın altı yok sayılır.
+- 0:03 %89 · 0:10 %69 · 0:20 %58 · **0:30 %53 (Studio %51)** · 0:45 %46 · 1:00 %44 · 2:00 %41 · 3:00 %39 · 4:00 %40 · 5:00 %36 · 6:00 %36 · 7:00 %32 · 8:00 %31 · 9:00 %29 · 9:30 %33 · 10:00 %30 · 10:30 %27 · 11:00 %16.
+- Gövde 1:00 → 9:07 (%44 → %29): **1,8 puan/dk** (48. saatte 1,5). Yeni kitle gövdede daha hızlı gidiyor; Gılgamış'ın 7. günündeki aynı kayma (1,3 → 2,5).
+
+## Tahminler (7. gün okuması)
+- **F1 tutmadı (kesin).** 0:30 %51 (ölçüt ≥ %65). 48. saatte eşikte tutan köprü de artık tutmuyor: A05 → B03 (0:34–1:08) %51 → %44 (**−7**, ölçüt < 3). B07 (1:34–1:48) düz (%42 → %44). Kayıp hâlâ ilk 30 saniyede: 0:03–0:30 −36.
+- **F2 tutmadı (kesin).** D01–F05 (4:05–7:45) %39 → %31: **2,2 puan/dk**, gövdeden (1,8) hızlı; ölçüt gövdenin yarısıydı. Kör ihtiyar (6:02–6:30) yine düşüşte (%36 → %33).
+- **F3 tuttu.** H01–H10 (9:10–10:37) %30 → %27 (~−3 / 87 sn ≈ 2,1 puan/dk = 1,2 × gövde; ölçüt < 1,5 ×). 9:17–9:25'teki afiş/yazarsız kapak yükselişi (+3) 7. günde de duruyor. Somut kuyruk tutar: dördüncü video, iki ölçümde.
+- **K3 (kapak biçimi):** berabere bitti (A %54 / B %45, Studio "tümü iyi"). 48. saatteki %61 farkı yeni kitleyle eridi. Kanal dersi yine: iki kapak berabere biter; yön A'da.
+- **Başlık değişikliği tahmini (TO ≥ %2,0, değişiklikten sonraki 48 saat):** değişiklik saati bilinmiyor (kullanıcıya soruldu). Kaba hesap: 48. saatte 3,5 B × %1,4 ≈ 49 tıklama; 7. günde 4,9 B × %1,6 ≈ 78. Sonraki 1,4 B gösterimin TO'su ≈ **%2,1** (yuvarlama payıyla %1,6–2,7). **Yönü doğru, eşik belirsiz; muhtemelen tuttu.** Görüntüleme 192 → 410 (+218, beş günde): ilk 48 saatten fazlası başlık değişikliğinden sonra geldi; abone payı %74 → %55 düştü, yeni izleyici %47.
+
+## Okuma
+1. **Paketin ikinci hâli ilkinden iyi.** Yeni başlıkla gelen 1,4 B gösterim ~%2 tıklattı (ilk 3,5 B %1,4). Görüntüleme kanalın son 10 videosunda 3. sırada; "normalden fazla" ilk kez yeşil. Çizginin TO'sunu (%2,8) yakalamadı ama gösterim başına izlenme 0,047 → 0,060 dk.
+2. **Tıklayan yeni kitle kancada da gövdede de daha hızlı gidiyor:** 0:30 %51, gövde 1,8 puan/dk. Gılgamış'ın 7. gününde de aynısı: göz atmanın getirdiği abone olmayan kitle tutmada aboneden zayıf. Ortalama izleme yine de %30,4 → %33,7 yükseldi (kuyruk ve gövde ortası).
+3. **TV %6,4, bilgisayar %18,2:** TV dersi bu videoda yok; tablet ve bilgisayar yüksek.
+4. **Önerilen kaynakları 7. günde de ilgisiz,** önerilen trafiği %13 → %7,6 düştü: video öneri ağında değil, ana sayfada yaşıyor.
