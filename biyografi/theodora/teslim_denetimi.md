@@ -11,7 +11,8 @@ video: yok
 | erken_soyut | UYARI | ilk iki dakikada soyut adaylar: C03 (1:27), C05 (1:36), D01 (1:55) (başkan 'olaya bağlı mı' diye bakar) |
 | baslik_uzunluk | GEÇTİ | seçilen: «532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi» 44 (≤ 45) |
 | baslik_aday | GEÇTİ | yayin.md'de 16 aday (öneri ≥ 10; adaylar uretim_plani.md'de olabilir) |
-| kelime_tuzagi | GEÇTİ | 25 metin (başlık 16, kapak yazısı 9), 2 desen |
+| kapak_baslik_tekrar | GEÇTİ | kapak yazıları başlıkla ortak kök taşımıyor |
+| kelime_tuzagi | GEÇTİ | 18 metin (başlık 16, kapak yazısı 2), 2 desen |
 | video_bicim | ATLANDI | YouTube kopyası yok (--video ya da denetim.json 'video'; teslim dosyası depoda durmaz) |
 | video_renk | ATLANDI | YouTube kopyası yok (--video ya da denetim.json 'video'; teslim dosyası depoda durmaz) |
 | ses_dili | ATLANDI | YouTube kopyası yok (--video ya da denetim.json 'video'; teslim dosyası depoda durmaz) |
@@ -26,5 +27,5 @@ video: yok
 | kapak kapak_B.jpg | GEÇTİ | 1280×720 JPG, 0.08 MB |
 | alt_bant | GEÇTİ | elle ölçüm: Carbon teslim taramasının alt bant iddiası y ölçümüyle yanlış (836 ve ≈850; sınır 880), geriye_bakis.md. Projede tam film alt_bant.js yok. |
 
-**Sonuç: GEÇTİ** · GEÇTİ 14 · UYARI 2 · ATLANDI 5
+**Sonuç: GEÇTİ** · GEÇTİ 15 · UYARI 2 · ATLANDI 5
 ATLANDI olanlar girdi verilince yeniden çalıştırılır; teslimden önce hepsi koşmuş olmalı.

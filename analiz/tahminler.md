@@ -141,6 +141,7 @@ Kapaklara dokunulmadı; testler zaten kurulu. Ölçü: "Test ve karşılaştır"
 | K1 | **Çernobil:** A "BAKAN İÇTİ" (eylem, figür) B "58 BİN TON NEREYE?"yi (nesne, sayı) geçer. Dış iddia B'yi söyler. Rakip akış testinde de A ayrışıyor, B renk olarak en yakın rakibe 16 birim | test sonucu, 14 Aralık'tan sonra | |
 | K2 | **Stanford:** A "RASTGELE SEÇİLDİ" (kişi, eylem) B "BANTTA NE İSTENDİ?"yi (kanıt nesnesi, soru) geçer. Dış iddianın en temiz sınandığı test: B tam bir kanıt kapağı | test sonucu, 18 Aralık'tan sonra | |
 | K3 | **Frankenstein:** B "18 YAŞINDA YAZDI" (yetki işareti: yazarın yaşı) A "ELİNİ UZATTI"yı geçmez. Burada iki açıklama da eylem içeriyor; dış iddia B'yi söyler | test sonucu, 6 Aralık'tan sonra | 48. saat: A %61, B %38, sonuçlanmadı; TO < %2 kuralıyla test durduruldu, A kaldı. **7. gün: "tümü iyi", A %54 / B %45, berabere;** yön tahminle aynı, kesin değil |
+| K4 | **Sıcak ışık odağı** (14 Aralık; Studio asistanının kapak değerlendirmesinden, `analiz/2026-12-14-studio-asistani-kapak.md`): odakta tek sıcak ışık kaynağı (alev, kandil, ışık düşen nesne) olan kapak, aynı videonun böyle bir odağı olmayan kapağını "Test ve karşılaştır"da geçer. İlk sınama: sıradaki kapak hunisinde (seri-2 ilk bölüm) bir sıcak odaklı, bir odaksız aday aynı yazıyla teste girer | ilk test sonucu, 7 Ocak sonrası | |
 
 Hüküm: üçünden ikisi dış iddia yönünde çıkarsa "kanıt nesnesi" kapak sistemine bir seçenek olarak girer ve iç gözlem kural olmaz. İkisi iç gözlem yönünde çıkarsa iç gözlem kapak yazısı kuralına girer (üçüncü video koşulu karşılanır).
 

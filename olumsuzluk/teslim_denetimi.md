@@ -11,6 +11,7 @@ video: yok
 | erken_soyut | GEÇTİ | ilk iki dakikada soyut adaylar: yok (başkan 'olaya bağlı mı' diye bakar) |
 | baslik_uzunluk | GEÇTİ | seçilen: «Ölümsüz Salyangoz: Sonsuza Dek Kim Olurdun?» 43 (≤ 45) |
 | baslik_aday | UYARI | yayin.md'de 2 aday (öneri ≥ 10; adaylar uretim_plani.md'de olabilir) |
+| kapak_baslik_tekrar | GEÇTİ | kapak yazıları başlıkla ortak kök taşımıyor |
 | kelime_tuzagi | GEÇTİ | 5 metin (başlık 2, kapak yazısı 3), 2 desen |
 | video_bicim | ATLANDI | YouTube kopyası yok (--video ya da denetim.json 'video'; teslim dosyası depoda durmaz) |
 | video_renk | ATLANDI | YouTube kopyası yok (--video ya da denetim.json 'video'; teslim dosyası depoda durmaz) |
@@ -28,5 +29,5 @@ video: yok
 | kapak kapak_F.jpg | GEÇTİ | 1280×720 JPG, 0.18 MB |
 | alt_bant | GEÇTİ | elle ölçüm: Fable E4 (önsöz imzası 'K. Č.' y≈935) düzeltildi: imza alt banttan yukarı alındı (RAPOR.md K4). Projede tam film alt_bant.js yok. |
 
-**Sonuç: KALDI** · GEÇTİ 14 · KALDI 2 · UYARI 2 · ATLANDI 5
+**Sonuç: KALDI** · GEÇTİ 15 · KALDI 2 · UYARI 2 · ATLANDI 5
 ATLANDI olanlar girdi verilince yeniden çalıştırılır; teslimden önce hepsi koşmuş olmalı.

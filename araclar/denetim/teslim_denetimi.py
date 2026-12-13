@@ -201,6 +201,12 @@ def baslik_kapak(r, klasor, ayar):
                f"yayin.md'de {n} aday (öneri ≥ {BASLIK_ADAY}; adaylar uretim_plani.md'de olabilir)" +
                (f"; > {BASLIK_KAR} karakter: {len(uzun_aday)}" if uzun_aday else ""))
     yazilar = ayar.get("kapak_yazilari") or kapak_yazilarini_cikar(md)
+    # kapak yazısı başlığı tekrar etmez (KAPAK_SISTEMI kural 5; İkaros "İKİ UYARI VARDI" / "…Öteki Uyarı Neydi?" TO %1,08)
+    if secilen and yazilar:
+        def kokler(t): return {tr_kucuk(w)[:5] for w in kelimeler(t) if len(w) >= 4}
+        ort = [f"«{y}» ~ «{b}»: {', '.join(sorted(kokler(y) & kokler(b)))}" for y in yazilar for b in secilen[:1] if kokler(y) & kokler(b)]
+        r.ekle("kapak_baslik_tekrar", "UYARI" if ort else "GEÇTİ",
+               ("kapak yazısı başlıkla ortak kök taşıyor (yeni merak açmıyor olabilir): " + "; ".join(ort)) if ort else "kapak yazıları başlıkla ortak kök taşımıyor")
     metinler = secilen + adaylar + yazilar
     T = tuzaklar()
     if not T:
