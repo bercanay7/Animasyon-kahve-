@@ -51,3 +51,37 @@ Tarih: 13 Aralık 2026. Merkez E–F'yi paralel onayladı ("ortak kurallar oturd
     - P064 ve P065'te hiçbir eylem görünmüyor.
   - E ajanına senkron turu verildi (hedef ≥ %70).
   - "Ardışık aynı ölçek" (P048, P074) ölçüm aracının birleşik ve çok ölçekli planı yanlış saymasından olabilir; bakılacak.
+
+## Neon E–F v1 ve B–D v5 okumaları → E–F v2, B–D v6 (13 Aralık)
+- **Ortak karar (merkez):** ses yayı yok, bütün film (cekim.md Sabitler). Wi-Fi simgesi okunuyordu. D'deki (P033), E'deki ve F'deki halkalar kalktı. Bağırış kalkan kollar, sopa ve flama sallanması, baş dalgası ve hafif kadraj sarsıntısıyla veriliyor; yazılı bağırışlar NİKA! ve HİPATYOS!.
+- **B–D v5 (D, benim):**
+  - P039 sürgüleri P037–P038 ile aynı yükseklikte, kasaya değiyor.
+  - P041 mühür yuvarlak balmumu, kenarı düzensiz; yamuk mühür saksı okunuyordu.
+  - P032 sırttaki çift çemberli disk kalktı (ayna okunuyordu).
+  - P044 kamera imparatoriçeyi ve çocuğu plan boyunca kadrajda tutuyor.
+- **E (alt ajan):**
+  - **Senkron:** 10/49'dan 45/49'a. Sözcükten önce kayan kamera adımları kalktı; eylemler `out2`/`out3` ve kısa süreyle başlıyor; ölçüm bölgeleri daraltıldı.
+  - **NİKA!** P057'ye 0,7 sn taşıyor (merkez kararı).
+  - **Darağacı çöküşü asimetrik:** sol yarı yere düşüyor, sağ direk devriliyor; "M" kalktı. Ara denemede düşen yarı direği kesip haç kurmuştu, düzeltildi.
+  - Üç ip, beden yok; yarım saniyelik doğrulma ara pozu.
+  - Mavi ve Yeşil iki ayrı siluet, bantlar büyük.
+  - Belisarius'ta kemerin içi açıldı, P064'te en önde.
+  - Yıkıntı: kırık uçlu paralel kalaslar, devrik yarım kemer, kül.
+  - **P053 (sapma, merkezin isteği):** Jüstinyen'in başı ve profili kadrajda. cekim.md'deki "yüzsüz erkek bel üstü baş büyük gösterilmez" kuralı bu planda geçersiz.
+  - Kare: `kareler/16/e_cokus.jpg`.
+- **F (alt ajan):**
+  - HİPATYOS! yazısı P070'e 0,45 sn taşıyor.
+  - P075'te tahtta bantlı Hipatyos; yemin kitabı aynı yerde silik. Silik Jüstinyen katmanı hayalet okunabileceği için konmadı.
+  - İncil net kitap; sarılan kol açık konturla ayrılıyor, geri çekme var.
+  - Oturuşta sırt dik; eski imparator gölgesi net; sütun okunur.
+- **P073 gerdanlık (benim düzeltmem):** ajanın sürümünde halka yukarıdan iniyor, bir an başın üstünde yatay duruyordu: açık hale okuması. Yukarıdan inen iki kalın kol da makas gibiydi. Gerdanlık artık soldaki adamın tek koluyla yandan, alın hizasında, kenarından görülen ince burma bant olarak gelip başa geçiyor; sonda alında okre bant kalıyor. Kare: `kareler/16/gerdanlik.jpg`.
+
+## Ölçüm
+- **B–D v6:** senkron 46/67, donma yok, eylemsiz en uzun aralık 2,68 sn.
+- **E–F v2:** senkron 55/65 (v1 18/49), ortalama mutlak fark 0,11 sn, donma yok, eylemsiz en uzun aralık 2,20 sn.
+
+## Eleştiri
+- **Benim gördüğüm:**
+  - P047 çöküş sonrası sağdaki devrik direkte asılı kalan tek ip "7" biçimi küçük bir darağacı gibi duruyor. Darağacının kendisi ve kaynaklı, yine de sorulmalı.
+  - P073'te kol adamın bedeninin solundan çıkıyor, tuhaf.
+- **Ders:** alt ajan kendi riskini doğru işaretledi (gerdanlık hale), ama karede çözmeden teslim etti. Riskli işaretlenen her an karede açılıp bakılmalı; "merkezin kararına bağlı" deyip bırakılmamalı.
