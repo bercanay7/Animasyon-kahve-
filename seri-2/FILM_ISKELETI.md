@@ -8,7 +8,7 @@ Film bu dört şartın bir bir gerçekleşmesidir. İzleyici bedduayı 1. perden
 
 ## Tek kanca
 **Kıyıya vuran adam:** bir adam çıplak ve yalnız, tuz içinde bir kıyıya vurur (V.453–VI). "On iki gemiyle yola çıktı (*Od.* 9.159; *İlyada* 2.637). Eve tek başına döndü."
-Merak sorusu: **neden yalnız?** Cevabı bir olaylar dizisi; son perdede tamamlanır.
+Merak sorusu: **neden yalnız?** Kanca cümleleri ≤ 8 kelime, ilk 30 sn'de ad listesi yok (merkezin açılış tavsiyesi, 13 Aralık; yazımı Kiklop brifinde). Cevabı bir olaylar dizisi; son perdede tamamlanır.
 - Kanca ayrıca kaydedilmez: **1. bölümün kancası filmin kancasıdır.** Bölüm 1 de aynı soruyla açılır ve onu Kiklop'ta ilk kez bir olayla cevaplar (beddua). Filmin kredisiz kurulmasının şartı bu. Kiklop brifine öneri olarak yazıldı; K1'de karar verilir.
 - Destanda da Odysseus maceralarını Phaiak sarayında kendisi anlatır (IX–XII). Film bu çerçeveyi gizli bir labirent olarak kullanır: kıyıda açılır, Phaiakların gemisiyle ("başkasının gemisi") İthaka'ya varınca kapanır. Anlatıcının kendisi bilinen bir yalancı; bu, kullanıcının "kendi kalemi" eğilimine bir cümlelik göz kırpışı olur. Ana okuma yapılmaz.
 
