@@ -31,7 +31,7 @@ function G_pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y
   { const r = rng(3); R.ton(G_P.P(q => { q.moveTo(x0 - 60, zy + h * .08); let x = x0 - 60; while (x < x1 + 60) { const bw = w * (.08 + r() * .12), bh = h * (.05 + r() * .12); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .12); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(x1 + 60, zy + h * .08); q.closePath(); }), .36, 1, { kw: 2 }); }
   const gI = o.gIsik || 0; R.tonGrad(G_P.rect(x0 - 50, zy + h * .06, w + 100, h), .56 + .08 * gI, .68, zy, y1);
   if (gI > 0) { for (let i = 0; i < 9; i++) okre(R, G_P.ell(x0 + w * (.15 + i * .09) + Math.sin(t * 2 + i) * 6, zy + h * (.24 + (i % 3) * .05), w * .05, 3), gI); R.isik(x0 + w * .5, zy, w * .7, .6 * gI); }
-  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) G_gemi(R, gx, zy + h * (i === 1 ? .24 : .2), w * gs * .5, t, { pay: 2, f: -1, v: lerp(.6, .86, gI), yelken: o.gev ? o.gev[i] : 0, suV: .6 + .12 * gI });
+  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) G_gemi(R, gx, zy + h * (i === 1 ? .24 : .2), w * gs * .5, t, { pay: 2, f: -1, v: lerp(.6, .86, gI), yelken: o.gev ? o.gev[i] : 1, suV: .6 + .12 * gI });
   if (o.duman) BIZ.duman(R, x0 + w * (o.dumanX ?? .85), zy, .35, t, 7);
   R.klipBitir(); R.cizgi(kl, o.pervaz ?? 16, .3, 1);
   const v = o.vela || 0; if (v > .005) { const yon = o.velaYon ?? 1, ru = o.velaRuz ?? 1, kenX = yon > 0 ? x1 + 40 : x0 - 40, xl = yon > 0 ? x1 + 30 - (w + 60) * v : x0 - 30 + (w + 60) * v, sw = Math.sin(t * .9) * 8 * ru, pts = [[kenX, y0 - 20], [xl + sw * .3, y0 - 20]];
@@ -52,8 +52,9 @@ function G_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v 
   const s0 = [X(-110), Y(-390 + sal)], s1 = [X(320), Y(-610 + sal)], kal = 7 * k, dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L * kal, ny = dx / L * kal;
   const seren = G_P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
   R.cizgi(G_P.poly([[mx, mt], [X(336), Y(-160 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); R.cizgi(G_P.poly([[X(320), Y(-604 + sal)], [X(250), Y(-30 + sal)]], false), Math.max(1, 1.8 * k), .2, .8);   // iki halat, ikisi de pruva tarafında (kıçta halat yok: simetri bozulur)
-  if (yl > .02) { const sk = [X(lerp(60, 150, yl)), Y(-78 + sal)], b = 60 * yl; R.ton(G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6), o.v ?? .7, 1, { kw: 3 }); }   // açık latin yelken (üçgen, şişkin)
+  let yelkenYol = null; if (yl > .02) { const sk = [X(lerp(60, 150, yl)), Y(-78 + sal)], b = 60 * yl; yelkenYol = G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6); }
   R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
+  if (yelkenYol) R.acik(yelkenYol, Math.max(1.2, 2.6 * k));   /* v3: dolu üçgen latin yelken, kâğıttan açık, koyu kenarlı (üst tuval): küçük boyda da yelkenli okunur */
   { const ux = dx / L, uy = dy / L, px = -uy, py = ux, up = [], dn = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, r = (6 + 20 * Math.sin(u * Math.PI) * (1 - .25 * u)) * k * (1 - yl * .75), cx = s0[0] + dx * u, cy = s0[1] + dy * u; up.push([cx - px * r * .5, cy - py * r * .5]); dn.push([cx + px * r * 1.3, cy + py * r * 1.3]); }   /* sarılı yelken: tek iğ biçimli kumaş kütlesi serenin altında (boncuk dizisi değil) */
     R.acik(G_P.sp([...up, ...dn.reverse()], true, .6), Math.max(1, 2 * k)); for (const u of [.3, .55, .78]) { const cx = s0[0] + dx * u, cy = s0[1] + dy * u, r = (6 + 20 * Math.sin(u * Math.PI)) * k * (1 - yl * .75); R.ic(G_P.poly([[cx - px * r * .5, cy - py * r * .5], [cx + px * r * 1.3 + ux * 3 * k, cy + py * r * 1.3 + uy * 3 * k]], false), Math.max(1, 1.6 * k)); } }
   if (o.iskele != null) { const ix = X(o.iskeleX ?? 120), iy = Y(-40), a = lerp(1.15, -.16, o.iskele), Li = (o.iskeleL ?? 320) * k, ex = ix + Math.cos(a) * Li * f, ey = iy - Math.sin(a) * Li; R.ton(G_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), .32, 1, { kw: 3 }); return [ex, ey]; }
@@ -148,7 +149,7 @@ const G_DN = [{ x: 720, s: 290, yas: .62, boy: 440 }, { x: 785, s: 425, yas: .76
 pf('P077', (R, st) => { const t = st.t, lt = t - st.at, be = ey(st, 'bekliyor', .5, E.out2), ka = ey(st, 'kalalim', 1.0, E.out2), gi = ey(st, 'gidelim', .9, E.out2), kd = ey(st, 'kadin', .8, E.out2), K = E_(st, 'kadin') - st.at;
   const tx = lerp(1660, 1550, kd), don = lt > K + .45;   /* v2: baş pencere kemerinin dışında, sütunun önünde (hale/niş okunmasın) */
   R.havuz(lerp(1300, 1420, kd), 470, lerp(640, 780, kd), { kar: .6, isi: .14, renk: '255,222,176', kat: 6, parla: { x: tx - 60, y: 600, r: 100, a: .3 * kd } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .2 + .45 * kd, x: 1250, y: 330 });
-  G_oda(R, t, { pen: { gev: [0, be, 0], gIsik: .5 * be } });
+  G_oda(R, t, { pen: { gev: [1, lerp(.45, 1, be), 1], gIsik: .5 * be } });
   R.kat(3, .85, .7); D_just(R, { x: G_K.jx, y: 870, boy: G_K.JS, f: 1, poz: 'otur', basEgim: .05 });
   for (const [i, d] of G_DN.entries()) { const u = d.s != null ? clamp(ka * 1.1 - i * .08) : clamp(gi * 1.1 - (i - 2) * .07), w = G_yuru(d.x, d.s ?? d.g, u, d.boy);
     G_dan(R, { yas: d.yas, ...w, y: 900, boy: d.boy, f: d.s != null ? (u > 0 && !don ? -1 : (don ? 1 : 1)) : 1 }); }
@@ -342,7 +343,7 @@ pf('P088', (R, st) => { const t = st.t, lt = t - st.at, kc = ey(st, 'kacisi', .6
   for (const [x, y, w, h] of [[1170, 600, 70, 40], [1260, 590, 60, 46]]) R.ton(G_P.rect(x, y, w, h), .62, 1, { kw: 2 });   // saray blokları
   R.klipBitir();
   // kesikler (kâğıttan; masaya düşen küçük gölgeyle)
-  R.kat(3, 1, .7); { const gx = lerp(1250, 520, kc), gy = lerp(760, 870, kc); G_gemi(R, gx, gy, 34, t, { f: -1, pay: 3, su: false }); }
+  R.kat(3, 1, .7); { const gx = lerp(1250, 520, kc), gy = lerp(760, 870, kc); G_gemi(R, gx, gy, 34, t, { f: -1, pay: 3, su: false, yelken: 1 }); }
   E_belisarius(R, { x: lerp(1560, 1140, sd), y: lerp(1000, 590, sd), boy: 190, f: -1, t });
   G_konik(R, { x: lerp(1640, 1220, clamp(sd * 1.1 - .08)), y: lerp(1010, 600, clamp(sd * 1.1 - .08)), boy: 184, f: -1 });
   G_kayit(R, ka);

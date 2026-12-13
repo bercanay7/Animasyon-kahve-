@@ -305,9 +305,13 @@ pf('P102', (R, st) => { const t = st.t, lt = fT(t) - st.at, ju = ey(st, 'justiny
   if (dB > 0 && dus < 420) { const kb = KISI.yap({ ...F_HYP, x: HX, y: HY, boy: B, f: 1, poz: 'otur', egim: -.14, basEgim: .06 }), r = B * .0625, c = Math.cos(.06), sn = Math.sin(.06), X = -.06 * r, Yb = -.56 * r;
     H_bant(R, kb.bas[0] + X * c - Yb * sn + 10 * dB, kb.bas[1] + X * sn + Yb * c + dus, r, .35, dB * 2.5); }   /* bant alından aşağı düşer (düz burma; yatay halka değil), korkuluğun ardında kaybolur */
   // iki kuzen: biri soldan, biri sağdan gölgeden çıkar (`Jüstinyen'in`), yanına yürür (`kuzeni`), `çekip`te kollarından tutar (yen ağızları onun kollarında; el yok), `indiriyor`da onunla birlikte eğilir
-  const kz = [[lx - 150, lx - 38, 0, 1], [lx + 168, lx + 104, .12, -1]].map(([x0, x1, d, f]) => { const u = E.out2(clamp((Ku - d) / .9)), x = lerp(x0 + f * 18 * ju, x1, u) - (f > 0 ? 30 : 60) * inu, yuru = u > 0 && u < 1;
-    const k = D_kisi(R, { ...E_ER, yas: .4, x, y: lf + 22 * inu, boy: B * .98, f, poz: yuru ? 'yuru' : 'dur', faz: H_faz(Math.abs(x - x0), B) + d * 3, go: yuru ? 1 : 0, egim: .2 * ck + .3 * inu, basEgim: .1 * ck + .15 * inu, ruzgar: .1 * Math.sin(t + d * 9) }); return [k, f]; });
-  if (ck > 0) for (const [k, f] of kz) { const [ox, oy] = k.omuz, mx = kh.omuz[0] - f * B * .03, my = kh.omuz[1] + B * .07, L = Math.hypot(ox - mx, oy - my) * ck, a = Math.atan2(oy - my, ox - mx); if (L > 6) F_yen(R, mx + (ox - mx) * (1 - ck), my + (oy - my) * (1 - ck), B * .045, L, a); }
+  // v3 (hassasiyet): `indiriyor`dan sonra iki kuzen simetrik eğilmez (ortada birleşen başlar sivri kemer, rükû/secde okunuyordu):
+  // soldaki doğrulur ve aşağı bakar (gövde dik, baş eğik); sağdaki tek yen ağzıyla korkuluğa uzanır; başlar arasında boşluk kalır
+  const kz = [[lx - 150, lx - 38, 0, 1], [lx + 168, lx + 104, .12, -1]].map(([x0, x1, d, f], i) => { const u = E.out2(clamp((Ku - d) / .9)), x = lerp(x0 + f * 18 * ju, x1, u) - (i ? 18 : 16) * inu, yuru = u > 0 && u < 1;
+    const eg = i ? .2 * ck + .2 * inu : lerp(.2 * ck, -.03, inu), be = i ? .1 * ck + .06 * inu : .1 * ck + .34 * inu;
+    const k = D_kisi(R, { ...E_ER, yas: .4, x, y: lf + (i ? 8 : 0) * inu, boy: B * .98, f, poz: yuru ? 'yuru' : 'dur', faz: H_faz(Math.abs(x - x0), B) + d * 3, go: yuru ? 1 : 0, egim: eg, basEgim: be, ruzgar: .1 * Math.sin(t + d * 9) }); return [k, f, i]; });
+  if (ck > 0) for (const [k, f, i] of kz) { const [ox, oy] = k.omuz, tx = i ? lerp(kh.omuz[0] - f * B * .03, lx + 52, inu) : kh.omuz[0] - f * B * .03, ty = i ? lerp(kh.omuz[1] + B * .07, F_H.lp + 4, inu) : kh.omuz[1] + B * .07, c = i ? ck : ck * (1 - clamp(inu / .35));
+    if (c <= .02) continue; const L = Math.hypot(ox - tx, oy - ty) * c, a = Math.atan2(oy - ty, ox - tx); if (L > 6) F_yen(R, tx + (ox - tx) * (1 - c), ty + (oy - ty) * (1 - c), B * .045, L, a); }
   R.klipBitir();
   E_dol(R, H_P.rect(lx - 145, 240, 120, lf - 240), 'rgb(14,10,8)', .6 * (1 - ju), 0); E_dol(R, H_P.rect(lx + 25, 240, 120, lf - 240), 'rgb(14,10,8)', .5 * (1 - ju), 0);   /* loca içinin gölgesi (çıkınca kalkar) */
   F_parapet(R, t);
