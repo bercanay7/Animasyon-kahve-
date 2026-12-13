@@ -41,3 +41,13 @@ Tarih: 13 Aralık 2026. Merkez E–F'yi paralel onayladı ("ortak kurallar oturd
   - **P075:** büyük koyu gölge, üstüne eğilen figür okunabilir.
   - **P063:** Belisarius'un kabzası küçük boyda "Z".
 - **Merkez kararı gereken:** P056 NİKA! yazısına çapadan kesmeye yalnız 1,67 sn kalıyor (cekim.md 2,4 sn istiyor). Yazı sonraki plana taşsın mı?
+
+## Ölçüm
+- **B–D v5:** senkron 44/67, donma yok, eylemsiz en uzun aralık 2,68 sn.
+- **E–F v1:** senkron 18/49 (zayıf), donma yok, eylemsiz en uzun aralık 2,20 sn. Ortalama plan 4,73 sn, 10 sn'de 6,0 eylem.
+  - **E'de sistematik:**
+    - eylemlerin çoğu sözcükten 0,4–0,9 sn sonra görünür oluyor (yavaş başlayan eğri);
+    - ERKEN'ler −0,49'da toplanıyor (eylem bölgesinde süren kamera hareketi);
+    - P064 ve P065'te hiçbir eylem görünmüyor.
+  - E ajanına senkron turu verildi (hedef ≥ %70).
+  - "Ardışık aynı ölçek" (P048, P074) ölçüm aracının birleşik ve çok ölçekli planı yanlış saymasından olabilir; bakılacak.
