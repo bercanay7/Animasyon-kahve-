@@ -202,7 +202,7 @@ pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = e
   R.kat(5, 1, .6); F_kitap(R, kx, by, kw, kh, .85);
   F_kumeAlt(R, t, { dalga: lerp(.7, .05, af), kalk: cz, sopa: .3, sopaU: lerp(1, .15, af) });
 }, { yemin: [700, 340, 460, 340], cezalandirmayacak: [0, 860, 1920, 220], affedilecek: [0, 760, 1920, 320] },
-  [[0, { x: 940, y: 480, z: 1.14 }], ['@yemin-0.35', { x: 942, y: 484, z: 1.16 }], ['@yemin', { x: 942, y: 485, z: 1.162 }, E.out3], ['@cezalandirmayacak', { x: 950, y: 505, z: 1.18 }], ['@affedilecek-0.6', { x: 954, y: 518, z: 1.22 }, E.lin], ['@affedilecek', { x: 955, y: 520, z: 1.225 }, E.lin], [1, { x: 958, y: 524, z: 1.26 }, E.lin]]);
+  [[0, { x: 940, y: 480, z: 1.14 }], ['@yemin-0.35', { x: 942, y: 484, z: 1.16 }], ['@yemin', { x: 942, y: 485, z: 1.162 }, E.out3], ['@cezalandirmayacak', { x: 950, y: 510, z: 1.17 }], ['@cezalandirmayacak+0.5', { x: 951, y: 512, z: 1.172 }, E.out3], ['@affedilecek-0.6', { x: 954, y: 518, z: 1.2 }, E.io2], ['@affedilecek', { x: 955, y: 520, z: 1.202 }, E.lin], [1, { x: 958, y: 524, z: 1.235 }, E.lin]]   /* yemin sonrası donukluk (merkez v5): sözcükler arasında yavaş itme */);
 
 // P069 (277,74; 4,58 sn) geniş: tribünler (P066'nın dünyası); duman kalkıyor. `başka`da tribünün üstündeki duman perdesi yarılır, arka tribündeki küme görünür;
 // `cevap`ta bütün kümelerde başlar locadan yana döner, eğik sopalar yeniden kalkar; `Hypatios`ta iki tribünden açık yaylı ses halkaları dalga dalga locaya ilerler

@@ -218,7 +218,7 @@ pf('P098', (R, st) => { const t = st.t, lt = fT(t) - st.at, ul = ey(st, 'ulasiyo
   R.kat(1, .7, .4); R.ton(H_P.rect(700, 120, 2600, zy - 120), .46, 1, { kw: 3 }); for (let k = 0; k < 4; k++) R.cizgi(H_P.poly([[700, 170 + k * 60], [3300, 170 + k * 60]], false), 4, .3, .7);
   { const fig = []; for (let k = 0; k < 4; k++) for (const F of figurSirasi([[720, 160 + k * 60], [3300, 160 + k * 60]], 9 + k, 980 + k, { sik: 2.3, yj: .9, bas: true, bosluk: .2 })) fig.push(F); R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 }); }
   R.ton(H_P.rect(900, 420, 2400, zy - 420), .52, 1, { kw: 4 }); for (let k = 0; k < 6; k++) R.cizgi(H_P.poly([[900, 470 + k * 76], [3300, 470 + k * 76]], false), 1.5, .44, .4);
-  { const lo = E.out3(clamp(L / .4)); D_kapi(R, kx, zy, kw, kh, 0, lerp(.26, .5, lo), .12); if (lo > 0) E_dol(R, H_P.rect(kx, zy - kh, kw, kh), 'rgba(255,214,150,.35)', lo, 0); }   /* `Locaya`da loca kapısı yandan ışık alır */
+  { const lo = E.out3(clamp(L / .4)); D_kapi(R, kx, zy, kw, kh, 0, lerp(.26, .5, lo), .12); if (lo > 0) E_dol(R, H_P.rect(kx, zy - kh, kw, kh), 'rgba(238,228,206,.35)', lo, 0); }   /* `Locaya`da loca kapısı yandan ışık alır */
   // revak: kalın ayaklar + yuvarlak kemerler (sol), içi gölge
   R.kat(2, .9, .5); R.ton(H_P.P(q => { q.rect(-900, 260, 1700, zy - 240); for (const x of [-560, -160, 240]) H_kemerDelik(q, x, zy + 20, 320, 360); }), .38, 1, { kw: 4 });
   R.ton(H_P.rect(-1200, zy, 4400, 600), .6, 1, { kenar: false }); for (let i = -10; i < 20; i++) R.cizgi(H_P.poly([[i * 160, zy], [i * 160 - 260, 1400]], false), 1.4, .48, .35);
