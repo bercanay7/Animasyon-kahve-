@@ -67,3 +67,12 @@ Tarih: 13 Aralık 2026. Neon, sesli kancayı (v2, 31,9 sn) 1 kare/sn okudu; merk
 - **P010 yana bacaklı kız:** ayak ucu etekten ayrı parça, diz ve bilek iç çizgisi eklendi.
 - **P007b:** kamera 30 px aşağı başlıyor; üst sıradaki kümeler artık kesik değil.
 - **P001:** ışık havuzunun sıcaklığı 0,18 → 0,10. Turuncu p98 0,263 (v3'te 0,271), doygun alan 45 B → 24 B piksel. Morun (0,20) altına inmedi; Neon'un v3 okumasına göre karar.
+
+## Ölüm dili: yatma (merkez kararı, 13 Aralık)
+- **Karar:** kaldırma bütün filmde kalktı; yerine yatma.
+- **Araç:** `KAGIT.yat(R, paths, taban, u, {iz, izKat, ustKat, yan})`.
+  - Kâğıt tabanı sabit kalarak dikey ölçeği 1'den 0'a iner (`E.in2`): net, saydamsız.
+  - İz tek parça, açık kâğıt tonunda ve kenarlı; yatmanın ilk %70'inde belirir.
+  - `yan` seçeneği yandan bakışta hafif eğilme verir (tam boy figürler, P012).
+- **Kancada:** P007b `ölenlere`de 0,5 sn. Kare: `kareler/11/yatma.jpg` (0,15 sn arayla dört an).
+- **cekim.md:** Sabit 4 yeniden yazıldı (biçim, yasaklar, renk, süre, plan listesi); plan satırlarındaki "kaldırılır" ölüm anında "yatar" okunur.

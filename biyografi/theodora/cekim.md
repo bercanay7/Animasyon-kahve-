@@ -17,6 +17,7 @@ Süre modeli (r6 ile aynı): sözcük başına 60/94 sn + her cümle sonunda 0,3
 ## Yapımdan gelen değişiklikler (merkez onayı, 12 Aralık; ayrıntı `yapim_turlari/`)
 Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
 - **Sabit 4, iz (tur 01):** iz figürün değil, figürün değdiği tabanın biçiminde (Sabit 4'teki madde).
+- **Sabit 4, ölüm dili (merkez kararı, 13 Aralık; tur 11):** kaldırma yerine yatma: kâğıt tabanına yatar, yerinde tek parça açık iz kalır. Ayrıntı Sabit 4'te.
 - **P125 (tur 01, Ön sınama 19 yedeği):**
   - `kaybolmuş`ta nişteki kandil söner, figür karanlığa gömülür;
   - `yerine`de kandil yeniden yanar.
@@ -271,7 +272,18 @@ r6'nın sabitleri yalnız C6 bulgularının dokunduğu yerde değişti; her değ
 - **Kitaplar:** gizli kodeks hep koyu, lekeli, iple bağlı; yayımlanmış iki kitap açık, temiz; İncil kapalı, geniş, açık renk, geometrik süslü kapaklı, haçsız, hiç açılmaz (P067-P068); Novella 8 belge (P118); 1623 baskısı düzgün dikdörtgen blok.
 
 **4. Kâğıt dil bilgisi.**
-- **Kaldırma yalnız ölüm içindir ve kancada öğretilir:** kâğıt dikey kaldırılır, büyür, gölgesi uzar, yukarı çekilip çıkar. İlk kez P007a `ölecek` (tepeden, tek küme), tam boy ilk kez P012 (baba, `ölmüş`te: C5 #11); sonra P039, P104 (üç dalga, her biri ~0,65 sn, aralar ≥ 0,6 sn; C4 #22), P107 (kalabalık şeridinde her onuncu figür, tek dalga; C5 #15), P108.
+- **Yatma yalnız ölüm içindir ve kancada öğretilir (merkez kararı, 13 Aralık; eski dil "kaldırma" kalktı, iki okumada bulanık gölgesi patlama/çatışma okundu):**
+  - **Biçim:** kâğıt parça (tek figür ya da küme) tabanına doğru yatar ve yerinde tek parça açık iz kalır. Net, saydamsız, bulanıksız.
+  - **Yasak:** beden ayrıntısı, kol ve bacak dağılması; yığın kurmak (yatanlar üst üste gelmez).
+  - **Renk:** kan rengi, kırmızı ya da koyu leke yok; iz açık kâğıt tonunda.
+  - **Süre:** yatma anı sözcüğe bağlı, 0,4–0,6 sn; ani düşüş yok, yavaş da değil. Araç `KAGIT.yat`.
+  - **Planlar:**
+    - İlk kez P007b `ölenlere` (tepeden, tek küme; P007a `ölecek`te yalnız gölge uzar).
+    - Tam boy ilk kez P012 (baba, `ölmüş`; C5 #11).
+    - Sonra P039 ve P108.
+    - P104: üç dalga, her biri yatma süresinde, aralar ≥ 0,6 sn (C4 #22). Yumuşatılmaz: çok küme yatar, iz alanı büyür; ama her biri ayrı iz, aralarında kum. Ölçek sayıyı taşır, ayrıntı değil.
+    - P107: kalabalık şeridinde her onuncu figür, tek dalga (C5 #15).
+  - **Okuma notu:** plan satırlarında ve sınama maddelerinde geçen "kaldırılır" ölüm anında "yatar" diye okunur.
 - **İz (yapım turu 01, merkez onayı 12 Aralık):** kaldırılan kâğıdın altında kalmış, solmamış açık leke, **figürün değil, figürün kuma ya da döşemeye değdiği tabanın biçiminde**: tepeden kümenin ayak izi dağılımı, yandan taban genişliğinde yatık, kenarı düzensiz leke (insan biçimi yok, yatan siluet yok). Figür biçimli iz ayakta hayalet okunuyordu (`yapim_turlari/01-karar-noktalari.md`). Etkilenen planlar: P007a-b, P012, P018, P039, P104, P106-P108, P148. **P115:** boşluk yok, kümenin aralarında yalnız kum dokusu (Ön sınama 20 yedeği). **P125:** gölge kâğıdı yerine kandil söner, figür karanlığa gömülür, `yerine`de kandil yeniden yanar (Ön sınama 19 yedeği). Yapıştırılan kâğıt delik bırakmaz, iz bırakır. Yalnız anlatım ölümden söz ettiğinde: P007a-b (iz P007b'de açılır), P012, P018, P039, P104, P106, P107, P108, P148. **P115'te kesin olmayan ölüm için noktalı kenarlı boşluk kum tonundadır, beyaz değil, ışık şeridinin dışında kalır** (C4 #17). P133'te figür yok, kepenk çarpar.
 - Gölge ölüm dili değildir; ölüme giden yol izle anlatılır (P085: dalga ayak izlerini siler).
 - **Söylentide baş kazınmaz** (C4 #18): baş bölgesine koyu bir gölge kâğıdı kayar, sonra çekilir (P125); sınama düşerse kandil söner, bütün figür karanlığa gömülür (Ön sınama 19; C5 #8). Kesik kenar ve başsız beden okunmaz.

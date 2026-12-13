@@ -96,13 +96,12 @@ pa('P007a', 19.2, 'genis', (R, st) => { const t = st.t, h = ey(st, 'hipodrom', .
 }, { hipodrom: [1.5, [300, 380, 1300, 460]], binlerce: [2.8, [400, 260, 1200, 120]], olecek: [4.0, [900, 680, 460, 140]] },
   [[0, { x: 900, y: 520, z: .9 }], [1.1, { x: 900, y: 540, z: .96 }], [3.7, { x: 900, y: 580, z: 1.04 }], [5.4, { x: 900, y: 590, z: 1.06 }]]);
 // P007b (24,6-27,6) ayrıntı: aynı kadraj içeri itilmiş; `ölenlere`de duman şeridi çekilir, iz açılır
-pa('P007b', 24.6, 'orta', (R, st) => { const t = st.t, d = ey(st, 'olenlere', 1.1, E.lin);
+pa('P007b', 24.6, 'orta', (R, st) => { const t = st.t, d = ey(st, 'olenlere', .5, E.lin);   // yatma 0,5 sn (Sabit 4)
   R.havuz(900, 720, 520, { kar: .28, isi: .08, renk: '255,226,180' });
   HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
   R.kat(4, 1, .7); for (const K of KUMELER) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });   // bağlam: öteki kümeler dolu, yalnız biri iz
   // Neon sesli: `ölenlere`de tek okunur kayıp. Küme kâğıdı tabanına doğru yatar (net, saydamsız) ve yerinde açık iz kalır; bulanık kaldırma ve kum örtüsü kalktı
-  if (d > 0) { R.kat(1, 1, 0); R.ton(ORTA_IZ, .94, E.out2(clamp(d * 1.4)), { kw: 2 }); }   // tek parça taban izi (üst üste halkalar olimpiyat halkası okunuyordu, tur 05)
-  if (d < 1) { const sy = 1 - E.in2(d), [bx, by] = ORTA.taban, m = new DOMMatrix([1, 0, 0, sy, 0, by - by * sy]); R.kat(4, 1, .7); R.koyu({ l: ORTA.paths.map(q => yolMat(q, m)) }, { pay: 2, payA: .4 }); }
+  KAGIT.yat(R, ORTA.paths, ORTA.taban, d, { iz: ORTA_IZ, izKat: 1, ustKat: 4 });   // Sabit 4 (13 Aralık): yatma ve tek parça iz
 }, { olenlere: [1.5, [800, 650, 220, 150]] }, [[0, { x: 900, y: 690, z: 1.3 }], [1.2, { x: 900, y: 715, z: 1.75 }, E.io2], [3, { x: 900, y: 718, z: 1.9 }]]);
 
 // P008 (27,6-31,3) yakın, nesne: iskele ucu, pruva, direk, eğik serende sarılı yelken; `gemiye`de bağ çözülür; `biner`de iskele dalgayla kalkıp iner; sonda 0,6 sn sessizlik

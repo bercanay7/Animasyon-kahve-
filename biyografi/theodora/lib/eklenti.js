@@ -41,7 +41,13 @@ const KAGIT = (() => {
   }
   // noktalı kenarlı boşluk (P115: kesin olmayan ölüm): kum tonunda, beyaz değil
   function bosluk(R, P, v, a = 1) { R.ton(P, v, a, { kenar: false }); const g = R.g(); g.save(); g.globalAlpha = a; g.setLineDash([6, 9]); g.lineWidth = 3; g.strokeStyle = 'rgba(70,52,34,.7)'; g.stroke(P); g.restore(); }
-  return { kaldir, bosluk };
+  // YATMA (merkez kararı, 13 Aralık; Sabit 4: bütün filmin ölüm dili). u: 0..1 (sözcüğe bağlı, 0,4-0,6 sn). Kâğıt tabanına doğru yatar (dikey ölçek 1 → 0, taban sabit),
+  // net ve saydamsız; iz (tek parça, açık kâğıt tonu) altta belirir. o.iz: iz yolu (tek Path2D; tabanIz); o.izKat/o.ustKat katmanlar; o.vIz iz tonu; o.yan: yandan bakışta hafif yana yatış (radyan)
+  function yat(R, paths, taban, u, o = {}) { const [bx, by] = taban;
+    if (u > 0 && o.iz) { R.kat(o.izKat ?? 1, o.izP ?? 1, 0); R.ton(o.iz, o.vIz ?? .94, E.out2(clamp(u * 1.4)), { kw: 2 }); }
+    if (u >= 1) return; const k = E.in2(u), sy = 1 - k, sk = (o.yan ?? 0) * k, m = new DOMMatrix([1, 0, sk, sy, -sk * by, by - by * sy]);
+    R.kat(o.ustKat ?? 4, o.ustP ?? 1, .7); R.koyu({ l: paths.map(q => yolMat(q, m)) }, { pay: o.pay ?? 2, payA: .4 }); }
+  return { kaldir, bosluk, yat };
 })();
 
 // ── HIPO: Hipodrom ──
