@@ -89,3 +89,4 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **İç içe ters yamuk mühür:** saksı ya da kova okunur; mühür düzensiz kenarlı yuvarlak balmumu.
 - (Theodora E–F v2, Neon, 13 Aralık) **Yıkıntıda düz çizgili ayrık kalas ve direkler:** harf ya da rakam okunur ("L7", "M"). Yıkıntı kısa, üst üste düzensiz parçalar + toz; direkte asılı kalan ip küçük darağacı okunur.
 - **Uzatılan kol düz dikdörtgen çubuk olunca:** kiriş ya da "T" profili okunur; kol omuzdan yukarı çıkıp eğriyle iner.
+- (Theodora E–F v3, Neon, 13 Aralık) **Dirseksiz, sabit kalınlıkta, küt uçlu uzun kol yayı:** hortum ya da boru okunur. Kol iki parçalı (dirsek, incelen önkol) ve kısa; uzanan nesneye yakın durulur.
