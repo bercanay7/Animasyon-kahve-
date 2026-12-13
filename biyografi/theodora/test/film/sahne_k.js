@@ -71,7 +71,9 @@ function K_avlu(R, t, o = {}) { const s = o.s ?? 1, ox = o.ox ?? 0, oy = o.oy ??
       for (const [a, b] of xa) R.cizgi(K_yap(K_P.poly([[X(a + 4), Y(yy)], [X(b - 4), Y(yy)]], false), cx, cy, sc), 1.4 * s, .38, .55 * A); }
     if (ek > 0) R.ton(K_yap(K_P.rect(X(120), Y(top), 1680 * s, 58 * ek * s), cx, cy, sc), .44, A, { kw: Math.max(2, 3 * s) });   // yeni kat (üst)
     R.ton(K_yap(K_P.rect(X(110), Y(top - 12), 1700 * s, 14 * s), cx, cy, sc), .62, A, { kenar: false });   // harpuşta
-    R.ton(K_yap(K_P.P(q => { q.moveTo(X(K.x), Y(712)); q.lineTo(X(K.x), Y(K.ust + K.w / 2)); q.arc(X(K.x + K.w / 2), Y(K.ust + K.w / 2), K.w / 2 * s, Math.PI, 0); q.lineTo(X(K.x + K.w), Y(712)); q.closePath(); }), cx, cy, sc), .07, A, { kenar: false });   // kapı ağzı (karanlık)
+    R.ton(K_yap(K_P.P(q => { q.moveTo(X(K.x), Y(712)); q.lineTo(X(K.x), Y(K.ust + K.w / 2)); q.arc(X(K.x + K.w / 2), Y(K.ust + K.w / 2), K.w / 2 * s, Math.PI, 0); q.lineTo(X(K.x + K.w), Y(712)); q.closePath(); }), cx, cy, sc), lerp(.07, .8, o.kapiIsik || 0), A, { kenar: false });   // kapı ağzı (karanlık; Binalar'da içten açık okre)
+    if ((o.kapiIsik || 0) > 0) { const ki = o.kapiIsik; R.ates(K_yap(K_P.P(q => { q.moveTo(X(K.x + 8), Y(712)); q.lineTo(X(K.x + 8), Y(K.ust + K.w / 2)); q.arc(X(K.x + K.w / 2), Y(K.ust + K.w / 2), (K.w / 2 - 8) * s, Math.PI, 0); q.lineTo(X(K.x + K.w - 8), Y(712)); q.closePath(); }), cx, cy, sc), .5, { a: .35 * ki });
+      K_dol(R, K_yap(K_P.poly([[X(K.x), Y(712)], [X(K.x + K.w), Y(712)], [X(K.x + K.w + 110), Y(800)], [X(K.x - 90), Y(800)]]), cx, cy, sc), 'rgba(255,224,160,1)', .45 * ki, 3); }   // eşiğe düşen ışık
     const kp = o.kapi ?? 0, kw = lerp(26, K.w, kp);   // tek kanat: açıkken menteşede dar şerit, kapanınca ağzı örter
     R.ton(K_yap(K_P.poly([[X(K.x), Y(K.ust + 40)], [X(K.x + kw), Y(K.ust + 40 + (1 - kp) * 10)], [X(K.x + kw), Y(712 - (1 - kp) * 6)], [X(K.x), Y(712)]]), cx, cy, sc), lerp(.3, .36, kp), A, { kw: Math.max(1.5, 2 * s) });
     for (let i = 1; i < 4; i++) { const xx = K.x + kw * i / 4; R.cizgi(K_yap(K_P.poly([[X(xx), Y(K.ust + 46)], [X(xx), Y(706)]], false), cx, cy, sc), 1.2 * s, .22, .6 * A * kp); }   // kanat tahtaları (dikey; sürgü yok)
@@ -137,17 +139,17 @@ pf('P130', (R, st) => { const t = st.t, ki = K_u(st, E_(st, 'kiyisindaki'), 1.3,
 
 // ═══ P131 (542,81; 6,27 sn) geniş → orta (P131 + P132): aynı iki sayfa; yalnız fark. BİNALAR etiketi `kitabında`; `bu` (çapa atıldı) sağ resim bir kademe kararır (sözcüksüz, yavaş);
 // `kurtuluş`ta sol avluya ışık dolar, kapı açık (sol); 2,35-3,05 sn sağ sayfaya itme; GİZLİ KİTAP `kitapta`; `beş`te avluda kadınlar sıklaşır (yeni kâğıtlar yapışır; orta);
-// `kadın`da kapının kanadı kapanır (sağ); `zorla`da avlu duvarı bir kat yükselir (üst). Kadınlar P130'daki yürüyüşü sürdürür (kapıya doğru) ═══
-pf('P131', (R, st) => { const t = st.t, B = K_B('P131'), lt = fT(t) - B, ku = ey(st, 'kurtulus', .5, E.out3), bs = ey(st, 'bes', .4, E.out2), kd = ey(st, 'kadin', .35, E.out3), zo = ey(st, 'zorla', .4, E.out3), kar = E.io2(clamp((lt - .35) / 1.1));
+// `kadın`da avlu duvarı bir kat yükselir (üst); `kapatılmış`ta kapının kanadı kapanır (sağ; merkez v6). Binalar'da kapı içten sıcak ışıkla açık, ışık eşiğe düşer (`kurtuluş`). Kadınlar P130'daki yürüyüşü sürdürür ═══
+pf('P131', (R, st) => { const t = st.t, B = K_B('P131'), lt = fT(t) - B, ku = ey(st, 'kurtulus', .5, E.out3), bs = ey(st, 'bes', .4, E.out2), kd = ey(st, 'kapatilmis', .35, E.out3), zo = ey(st, 'kadin', .4, E.out3), kar = E.io2(clamp((lt - .35) / 1.1));
   R.palet('krem'); R.havuz(960, 520, 1600, { kar: .3, isi: .08, renk: '255,230,190' });
   K_sayfalar(R, t);
   const kad1 = K_kadGir(fT(t) - K_soz('P130', 'kadınlar')), kad2 = [...kad1, ...K_KAD2.map((k, i) => ({ ...k, sc: D_yap(clamp(bs * 1.4 - i * .12)), a: clamp((bs * 1.4 - i * .12) * 3), yeni: 1 }))];
-  K_avlu(R, t, { ...K_SOL, kat: 2, klip: K_P.rect(70, 300, 840, 470), p: [1, 1, 1, 1, 1], sarayIsik: .5 + .4 * ku, duvar: 1, kapi: 0, kad: kad1 });
+  K_avlu(R, t, { ...K_SOL, kat: 2, klip: K_P.rect(70, 300, 840, 470), p: [1, 1, 1, 1, 1], sarayIsik: .5 + .4 * ku, duvar: 1, kapi: 0, kapiIsik: ku, kad: kad1 });
   K_avlu(R, t, { ...K_SAG, kat: 2, klip: K_P.rect(1060, 300, 810, 470), p: [1, 1, 1, 1, 1], sarayIsik: .35, duvar: 1, kapi: kd, ek: zo, kad: kad2 });
   R.kat(7, 1, 0); K_dol(R, K_P.rect(70, 300, 840, 470), 'rgba(255,236,200,1)', .26 * ku); R.isik(420, 520, 380, .3 * ku);   // `kurtuluş`: sol avluya ışık dolar
   K_dol(R, K_P.rect(1060, 300, 810, 470), 'rgba(26,18,12,1)', .1 + .16 * kar);   // `bu`: sağ avlu bir kademe kararır
   R.cizgi(K_P.rect(70, 300, 840, 470), 3, .3, .8); R.cizgi(K_P.rect(1060, 300, 810, 470), 3, .12, .8);
-}, { kurtulus: [90, 320, 800, 430], bes: [1270, 540, 470, 170], kadin: [1240, 530, 100, 100], zorla: [1100, 455, 700, 70] },
+}, { kurtulus: [90, 320, 800, 430], bes: [1270, 540, 470, 170], kadin: [1100, 455, 700, 70], kapatilmis: [1240, 530, 100, 100] },
   [[0, { x: 960, y: 540, z: 1.0 }], [K_k('P131', 2.35), { x: 975, y: 541, z: 1.025 }, E.lin], [K_k('P131', 3.05), { x: 1430, y: 545, z: 2.0 }, E.io2], [1, { x: 1440, y: 547, z: 2.05 }, E.lin]],
   { ust: (ctx, st) => { const F = FILMI.P131, k1 = K_soz('P131', 'kitabında'), k2 = K_soz('P131', 'kitapta');
     if (st.t >= k1 && st.t < k1 + 2.05) etiket(ctx, 'Binalar', 480, 200, clamp((st.t - k1) / .2) * clamp((k1 + 2.05 - st.t) / .25), { px: 84, align: 'center', renk: 'rgb(48,36,26)' });
@@ -343,7 +345,7 @@ function K_tiran(R, o) { const f = o.f || 1, t = o.t || 0, rz = o.ruz ?? 1, k0 =
   return D_kisi(R, { cins: 'e', yas: .55, donem: '532', sac: 'kisa', x: o.x, y: o.y, boy: o.boy, f, poz: o.poz, faz: o.faz, go: o.go, ruzgar: .3 * rz * Math.sin(t * 2.3), basEgim: o.bE ?? .04 }, { renk: o.renk, payA: o.payA }); }
 // düz yüzlü yuvarlak kalkan, açık bordürlü (halka tarama, hilal yok). isik 0..1; o.golge: soldan sağa gölge sınırı (0..1)
 function K_kalkan(R, x, y, r, isik = 1, o = {}) { const P = K_P, dis = P.ell(x, y, r, r * 1.03), ac = o.acik || 0;
-  if (o.koyu) { R.koyu(dis, { payA: .25 }); K_ust(R, P.ell(x, y, r * .3, r * .3), 'rgb(44,34,26)'); return; }   // koyu dolu disk (P094 çözümü): açık bordür ve parlak halka yok, umbo koyu
+  if (o.koyu) { R.koyu(dis, { payA: .25, renk: K_rgb([24, 19, 15], [62, 49, 37], isik * (o.isikAc ?? 0)) }); K_ust(R, P.ell(x, y, r * .3, r * .3), K_rgb([16, 12, 9], [40, 32, 24], isik * (o.isikAc ?? 0))); return; }   /* umbo diskten koyu: açık nokta kalmaz */   // koyu dolu disk (P094 çözümü): açık bordür ve parlak halka yok, umbo koyu
   R.koyu(dis, { payA: .6 }); K_ust(R, P.ell(x, y, r * .94, r * .97), R.renk(lerp(.46, .66, isik) + .08 * ac)); K_ust(R, P.ell(x, y, r * .86, r * .89), R.renk(lerp(.3, .44, isik) + .14 * ac - (r < 60 ? .12 : 0)));   // küçük kalkanın yüzü koyu (ince halka okunmasın)
   K_ust(R, P.ell(x, y, r * .2, r * .2), R.renk(lerp(.16, .3, isik))); K_ust(R, P.ell(x - r * .06, y - r * .06, r * .08, r * .06), R.renk(.7), .6 * isik);   // umbo (göbek): düz çift çemberli daire (ayna) okunmasın
   if (r > 60) K_ust(R, P.ell(x - r * .34, y - r * .36, r * .16, r * .09, -.6), R.renk(.8), .45 * isik);   // parıltı yalnız büyük kalkanda (küçükte cam halka okunuyordu)
@@ -404,7 +406,7 @@ pf('P143', (R, st) => { const t = st.t, ya = ey(st, 'yazdigi', .45, E.out3), te 
   if (te > 0) { R.kat(3, 1, 0); for (const y of [340, 690]) K_dol(R, P.sp([[K_SOZX[0] - 30, y - 34], [K_SOZX[1] + 30, y - 34], [K_SOZX[1] + 40, y], [K_SOZX[1] + 30, y + 34], [K_SOZX[0] - 30, y + 34], [K_SOZX[0] - 40, y]], true, .7), 'rgba(255,238,196,1)', .7 * te * (1 - .5 * (y < 500 ? ti : hu)), 3); }
 }, { yazdigi: [270, 600, 600, 180], tek: [850, 290, 260, 450], tiranlik: [860, 300, 230, 80], hukumdarlik: [860, 650, 230, 80] },
   [[0, { x: 960, y: 520, z: 1.02 }], [1, { x: 966, y: 516, z: 1.07 }, E.lin]],
-  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 170, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 850, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
+  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 170, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 810, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
 
 // ── okurun masası (KODEKS-MASA bugün kipi; P128'in masası): duvar, pencere (kayıtsız düz cam), masa, lamba (kısa kalın gövde + koni abajur; kol yok), not fişleri, açık kitap.
 // Kitabın iki sayfası P144b'nin sahnesidir: solda tiran, sağda Theodora; iki kâğıt kesik `yana`da oluğun üstünde birleşir. o: { lamba, ku sur yapışması, ti kalkan ışığı, ya birleşme } ──
@@ -425,7 +427,7 @@ function K_okur(R, t, o = {}) { const P = K_P, la = o.lamba || 0;
   R.klipYol(kr); R.tonGrad(P.rect(960, 466, 400, 360), .84, .7, 466, 826); theo(R, { x: 1124 + dr, y: 900, boy: 430, f: -1, poz: 'dur', ruzgar: .1 * Math.sin(t * .8) }, 1, true); R.klipBitir();
   R.kat(4, 1, .6); const sur = (x0, A, sc) => { const q = K_P.P(p => { p.moveTo(x0, 826); p.lineTo(x0, 736); for (let x = x0; x < x0 + 270; x += 38) { p.lineTo(x, 718); p.lineTo(x + 22, 718); p.lineTo(x + 22, 736); p.lineTo(Math.min(x + 38, x0 + 270), 736); } p.lineTo(x0 + 270, 826); p.closePath(); }); R.ton(K_yap(q, x0 + 135, 780, sc), .46, A, { kw: 2 }); };
   sur(664 + dl, 1, 1); if ((o.ku || 0) > 0) sur(986 + dr, clamp(o.ku * 3), D_yap(o.ku));   // sur kesiği (dişler geniş ve alçak)
-  K_kalkan(R, 880 + dl, 704, 34, o.ti || 0);
+  K_kalkan(R, 880 + dl, 704, 34, o.ti || 0, { koyu: 1, isikAc: 1 });   // `tiranla`: koyu disk bir kademe aydınlanır (halka yok)
   R.kat(5, 1, .8); { const sh = P.poly([[350, 470], [510, 470], [478, 372], [382, 372]]); R.ton(P.ell(430, 640, 88, 20), .2, 1, { kw: 2 }); R.ton(P.rect(416, 468, 28, 172), .22, 1, { kw: 2 }); R.ton(sh, lerp(.3, .82, la), 1, { kw: 3 });
     if (la > 0) K_ust(R, P.ell(430, 470, 78, 8), 'rgb(255,236,196)', .8 * la); }   // lamba (kısa kalın gövde, koni abajur)
 }
@@ -451,7 +453,7 @@ pf('P145', (R, st) => { const t = st.t, th = ey(st, 'tarihciler', .5, E.out3), o
   R.klipYol(kl); R.tonGrad(P.rect(360, 140, 604, 820), .86, .72, 140, 960); K_tiran(R, { x: 640, y: 1000, boy: 330, f: 1, poz: 'dur', t, ruz: .5 }); R.klipBitir();
   R.klipYol(kr); R.tonGrad(P.rect(956, 140, 604, 820), .86, .72, 140, 960); theo(R, { x: 1300, y: 1000, boy: 330, f: -1, poz: 'dur', ruzgar: .08 * Math.sin(t * .8) }, .6 + .4 * ov, true); R.klipBitir();
   R.kat(3, 1, .6); for (const x0 of [360, 956]) { const q = P.P(p => { p.moveTo(x0, 960); p.lineTo(x0, 836); for (let x = x0; x < x0 + 604; x += 70) { p.lineTo(x, 806); p.lineTo(x + 40, 806); p.lineTo(x + 40, 836); p.lineTo(Math.min(x + 70, x0 + 604), 836); } p.lineTo(x0 + 604, 960); p.closePath(); }); R.ton(q, .46, 1, { kw: 2 }); }
-  K_kalkan(R, 760, 790, 30, .8);
+  K_kalkan(R, 760, 790, 30, .8, { koyu: 1 });
   
   if (ic > 0) { const dx = .83, dy = -.56, L = 330, tx = 968 + (1 - ic) * 260 * dx, ty = 312 + (1 - ic) * 260 * dy, ex = tx + L * dx, ey = ty + L * dy, nx = -dy, ny = dx, Q = (s, w) => [tx + s * dx + nx * w, ty + s * dy + ny * w];   /* düz, sivri, delikli iğne; ucu birleşme kenarına batar (kesişme yok: kenarda durur) */
     R.kat(4, 1, 0); K_dol(R, P.poly([Q(0, 0), Q(70, 5), Q(L - 8, 5), Q(L, 0), Q(L - 8, -5), Q(70, -5)].map(([x, y]) => [x + 10, y + 12])), 'rgb(30,20,12)', .35, 3);   // gölge

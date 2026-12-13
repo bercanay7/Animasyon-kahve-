@@ -100,8 +100,8 @@ function E_mizrak(R, x, y, L, a, o = {}) { const sx = Math.sin(a), cx = Math.cos
 // u 0..1: kuşak omuzdan kalçaya doğru uzayarak yapışır (ilk 0,1 sn'de görünür); b en çarpanı (uzak figürde kalınlaşır)
 function E_omuzSerit(R, k, f, ton, u, b = 1, isik = 0) { if (u <= 0) return; const [ox, oy] = k.omuz, S = k.boy, a0 = [ox + f * S * .07, oy + S * .006], a1e = [ox - f * S * .13, oy + S * .27], L = E.out2(clamp(u * 1.4)), a1 = [lerp(a0[0], a1e[0], .25 + .75 * L), lerp(a0[1], a1e[1], .25 + .75 * L)];
   const w = S * .017 * b, n = [-(a1[1] - a0[1]), a1[0] - a0[0]], nl = Math.hypot(...n) || 1, nx = n[0] / nl * w, ny = n[1] / nl * w, P = E_P.poly([[a0[0] + nx, a0[1] + ny], [a1[0] + nx, a1[1] + ny], [a1[0] - nx, a1[1] - ny], [a0[0] - nx, a0[1] - ny]]);
-  D_ust(R, P, R.renk(clamp((ton === 'koyu' ? .46 : .86) + .14 * isik)), clamp(u * 4));   /* Mavi orta gri (koyu siluet üstünde seçilsin; Neon v3), Yeşil krem; isik: sözcükte hafif aydınlanma */
-  const kw = Math.max(1.6, S * .0045 * Math.min(b, 1.6)); for (const sg of [1, -1]) R.ic(E_P.poly([[a0[0] + sg * nx, a0[1] + sg * ny], [a1[0] + sg * nx, a1[1] + sg * ny]], false), kw); }
+  D_ust(R, P, R.renk(clamp((ton === 'koyu' ? .24 : .86) + .12 * isik)), clamp(u * 4));   /* v11 (merkez): Mavi koyu gri-kahve (takım tonu ~.24), Yeşil krem; isik: sözcükte hafif aydınlanma */
+  const kw = Math.max(1.6, S * .0045 * Math.min(b, 1.6)); R.ic(P, kw); }   /* ince açık kontur (dört kenar): koyu kuşak koyu giysi üstünde seçilir */
 // sıradan erkek, dikey basık (yerden doğrulma ara pozu): sy 0..1 boy (taban sabit), egim öne eğilme
 function E_kisiB(R, o, m = {}, sy = 1) { const k = KISI.yap(o), M = new DOMMatrix([1, 0, 0, sy, 0, o.y - o.y * sy]), T = P => ({ l: P.l.map(q => yolMat(q, M)) });
   R.koyu(T(k.koyu), { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(T(k.ic), Math.max(1.4, k.boy * .004));
@@ -194,7 +194,8 @@ pf('P046', (R, st) => { const t = st.t, lt = t - st.at, mh = ey(st, 'mahkum', .3
     if (v < 1) { const sy = 1 - u, m = new DOMMatrix([1, 0, 0, sy, 0, c.taban[1] - c.taban[1] * sy]); R.kat(3, 1, .7); R.koyu({ l: [yolMat(c.P, m)] }, { pay: 2, payA: .4 }); } });
   // mühür (Neon/Fable v9: çentiklerin altındaki kızıl-kahve düzensiz yumru kelle ya da kan pıhtısı okunuyordu): kâğıdın SOL ÜST köşesinde düzgün yuvarlak mum mühür,
   // koyu gri-kahve (kızıl değil), içinde düz, bir ton açık basma yüzü (halka tarama, simge yok). Çentiklerin altında hiçbir koyu leke yok
-  if (mh > 0) { R.kat(4, 1, .6); const sc = D_yap(mh), cx = 590, cy = 300; R.koyu(E_P.ell(cx, cy, 44 * sc, 44 * sc), { pay: 3, payA: .5, renk: 'rgb(58,52,47)' }); D_ust(R, E_P.ell(cx, cy, 30 * sc, 30 * sc), 'rgb(84,77,70)', clamp(mh * 2)); }
+  if (mh > 0) { R.kat(4, 1, .6); const sc = D_yap(mh), cx = 590, cy = 300, r = rng(46), dis = []; for (let k = 0; k < 40; k++) { const an = k / 40 * TAU, q = 1 + .055 * Math.sin(an * 5 + .7) + .035 * Math.sin(an * 8 + 2.1) + (r() - .5) * .02; dis.push([cx + Math.cos(an) * 46 * q * sc, cy + Math.sin(an) * 43 * q * sc]); }
+    R.ton(E_P.sp(dis, true, .9), .22, 1, { kw: 3 }); }   /* v11: dalgalı kenarlı balmumu (P039'daki mühür biçimi), iç halka yok: delik ya da düğme okunmasın; koyu gri-kahve, kızıl değil */
 }, { mahkum: [520, 230, 140, 140], dordunun: [690, 600, 300, 170], ucu: [1026, 600, 250, 170] },
   [[0, { x: 950, y: 620, z: 1.14 }], [1, { x: 955, y: 650, z: 1.3 }, E.lin]]);
 
