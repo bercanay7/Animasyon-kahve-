@@ -92,3 +92,24 @@ Araç 0:30'da %53,4, Studio %51: araç ~2 puan yüksek okuyor (48. saatte de öy
 2. **Tıklayan yeni kitle kancada da gövdede de daha hızlı gidiyor:** 0:30 %51, gövde 1,8 puan/dk. Gılgamış'ın 7. gününde de aynısı: göz atmanın getirdiği abone olmayan kitle tutmada aboneden zayıf. Ortalama izleme yine de %30,4 → %33,7 yükseldi (kuyruk ve gövde ortası).
 3. **TV %6,4, bilgisayar %18,2:** TV dersi bu videoda yok; tablet ve bilgisayar yüksek.
 4. **Önerilen kaynakları 7. günde de ilgisiz,** önerilen trafiği %13 → %7,6 düştü: video öneri ağında değil, ana sayfada yaşıyor.
+
+## Şerit denemesi: Ş2 ve bütün hüküm (13 Aralık, kanal Analytics, son 28 gün = 15 Kas – 12 Ara)
+- Kanal geneli: bitiş ekranları **%0,3** (43 görüntüleme), oynatma listeleri %0,3 (55); Shorts akışı %56,9. Yalnız videolar: bitiş ekranı %0,7, liste %0,8, göz atma %64,8 (TO %3,4), önerilen %16,6 (TO %1,5; gösterimin %63'ü), arama %5,5 (TO %7,7), kanal sayfaları %6,7 (TO %5,2).
+- **Ş2 tutmadı** (ölçüt kanal geneli ≥ %0,5). Üç kat arttı ama günde ~1,5 görüntüleme.
+- **Hüküm: şerit denemesi kapandı; bağ kurmak gösterim darboğazını açmıyor.** Sıradaki şüpheli paketin rekabeti; en büyük gösterim yüzeyi olan önerilen panelinde TO %1,5. Ayrıntı `analiz/tahminler.md` → Şerit denemesi.
+- **90 gün (14 Eyl – 12 Ara; uzun videolar fiilen ~20 Ekim'den):** bitiş ekranı kanal geneli %0,1 (75; videolarda %0,2), oynatma listeleri %0,3. 75 bitiş ekranı görüntülemesinin 43'ü son 28 günde: şerit bitiş ekranlarını kullandırdı, ama ölçek küçük. Videolarda önerilen gösterimin %64'ü (270 B / 425 B), TO %1,5; **ama izlenme süresinin en büyük kaynağı** (550 sa; göz atma 424 sa): önerilenden gelen izleyici görüntüleme başına ~5 dk izliyor, göz atmadan gelen ~0,9 dk. Önerilende her tıklama göz atmadakinin ~5 katı izlenme demek; o yüzeydeki TO kanalın en büyük kaldıracı.
+- **Bitiş ekranı öğeleri (28 gün):** 1.481 gösterim, 44 tıklama, **TO %3,0** (uzun videolarda %3,5–5,4; Kral Lear %1,4; Frankenstein 75'te 0, beklenen ~2, gürültü). Bitiş ekranı görüntülemelerinin %37'si Sisifos'tan (eski kapı). **Darboğaz öğenin tıklatması değil, sona varan izleyicinin azlığı:** uzun videolarda 6.507 görüntülemeye 1.481 öğe gösterimi (~%23; kuyruk %15–27 ile uyumlu). Bitiş ekranı ancak sona kalan izleyiciyi taşır; tutma artmadan bu kanal büyümez. Hüküm değişmez: bitiş ekranları kalır, emek konmaz.
+
+## Düzeltme: Frankenstein günlük TO (13 Aralık, Studio Gelişmiş mod, tarayıcı ajanı)
+| Gün | Gösterim | TO | Görüntüleme |
+|---|---|---|---|
+| 6 Ara | 1.581 | %1,5 | 72 |
+| 7 Ara | 1.706 | %1,5 | 82 |
+| 8 Ara | 808 | %1,5 | 137 |
+| 9 Ara | 578 | %1,9 | 103 |
+| 10 Ara | 86 | %3,5 | 7 |
+| 11 Ara | 103 | %2,9 | 7 |
+| 12 Ara | 79 | %0 | 1 |
+- Başlık değişikliğinin kaydı Studio'da yok; değişiklik 8 Aralık akşamı (48. saat kararından sonra) olmalı. 9–12 Aralık: 846 gösterim, ~17 tıklama → **TO ≈ %2,0**; önceki üç gün sabit %1,5.
+- **Yukarıdaki "~1,4 B gösterim ~%2,1" kaba hesabı yanlıştı:** 48. saatten sonra gelen gösterim ~0,9–1,4 B ve çoğu 8 Aralık'ın içinde, eski TO'yla. Görüntülemenin büyük kısmı (8–9 Ara, 240) başlık değişikliğinden önce ya da hemen o sırada, 2.–3. günün itişiyle geldi; "izlenmenin yarıdan fazlası değişiklikten sonra" iddiası geri alınır.
+- **Başlık tahmini (TO ≥ %2,0, değişiklikten sonraki 48 saat): eşikte** (9 Ara %1,9, 10 Ara %3,5 küçük örnek; birlikte ≈ %2,0). Yön doğru, etki küçük; gösterim o sırada sönüyordu (9 Ara 578 → 10 Ara 86), başlık yeni bir dalga getirmedi. Tek videoda, kural değil.

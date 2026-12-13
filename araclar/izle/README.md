@@ -52,3 +52,6 @@ Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un i
 - Aynı bulgu üç turda tekrar ederse çözüm değil yöntem değiştirilir (iz: oval → yırtık kenar → figür siluetinin boşluğu).
 - Kamera itmesi ya da figür hareketiyle görünür olan nesneyi "aniden beliriyor" sanıyor; yazı ile figür arasındaki mesafeyi (damga başa taşıyor) yanlış ölçebiliyor. Kanca v9'da iki bulgunun ikisi de böyle çıktı. Konum ve belirme iddiaları kare dizisiyle doğrulanır.
 - Döngü sayacı: kanca v8 ve v9 art arda iki temiz tur (doğrulanmış yeni bulgu yok) → kapandı. Dokuz tur, ~40 doğrulanmış bulgu (yarıdan fazlası simge ya da söz–görüntü).
+
+## Eval seti (13 Aralık)
+Cevabı bilinen 10 kısa klip (yanlış iddialar, doğru bulgu, konulan hata): `eval/README.md`. Model ya da istem değişince koşulur; isabet ve yanlış alarm `eval/sonuclar.md`'ye.

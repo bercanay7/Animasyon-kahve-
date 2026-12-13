@@ -108,3 +108,8 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Basamaklı koyu kule + tepesinde alev (deniz feneri):** küçük boyda minare ya da mum okunabilir; alevden yana ince ışık huzmeleri fener yapar.
 - (Theodora ilk miks, Neon + Carbon, 13 Aralık; SES) **Sentez kalabalık sesi tonal formant + müzikle aynı perde merkezi + uzun salon yankısı:** koro, ayin ya da yakarış çağrışımı yapar (özellikle "affet" gibi bir sözcükle). Kalabalık gürültü ağırlıklı, dağınık zamanlı, sert ataklı, kısa açık hava yankılı olur.
 - **Perdeli kısmi tonları uzun çınlayan metal darbe (tunç kapı):** çan ya da gong duyulur. Boğuk gövde darbesi + sürtünme.
+
+## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
+Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
+- `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
+- `şeytan ağladı` — vaaz gibi okunur (`kanal/HUKUK.md`)
