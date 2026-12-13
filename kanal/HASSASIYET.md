@@ -78,3 +78,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora B–D v1, Neon, 13 Aralık) **Yatay çizgili flama + kenara binen koyu üçgen kütle:** küçük boyda gerçek bir ülke bayrağı okunur (Arap ülkeleri şeması, ABD şeritleri). Bayrak kuralı: dönem ya da takım flamalarında yatay şerit ve köşe üçgeni yok; düz kumaş + tek basit işaret.
 - **Alt zeminde keskin zikzak yırtık:** şimşek ya da deprem çatlağı okunur; yırtığa lif ve beyaz kenar verilir.
 - **Açık oval iz (küçük boy):** su birikintisi ya da bulut okunur; kayıp izi figürün kendi siluetinin kesilip alınmış boşluğu olarak çizilir.
+- (Theodora B–D v2 ve kanca v7, Neon, 13 Aralık) **Koyu zemin önünde başı saran kalın parlak beyaz kâğıt konturu:** aziz halesi okunur; bütün gövdeyi saranı "parıltı/aura" okunur. Koyu zeminde kontur ince ve sıcak gri; diadem başın içinde ayrı okre bant.
+- **Basamaklı, eni boyuna yakın siyah kule (fener):** piramit ya da ziggurat okunur; fener ince, uzun, katları belirgin daralan, tepesi yanık.
+- **Tepesi tutamaklı kubbeli kese:** kapaklı servis tabağı ya da çan okunur; para kesesi boğazı bağlı ve yanında sikke.
