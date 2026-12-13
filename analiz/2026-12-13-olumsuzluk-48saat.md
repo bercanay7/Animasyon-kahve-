@@ -10,7 +10,7 @@
 - **Önerilen kaynakları:** "Her Şeyi Hesaplayıp Hiçbir Şe…" (düşünce/felsefe videosu) %10,5 · Attack on Titan özeti %5,3 · Netflix *Pride & Prejudice* yorumu %5,3 · "Frege ve mantıkçılık" %5,3 · Brawl Stars "Ruby and Rey" %5,3. Kendi videomuz yok; üçü konuya yakın (felsefe, edebiyat uyarlaması).
 - Kitle: abonelerden izlenme süresi **%74,8** (Frankenstein %74 ile en yüksek grup) · telefon %46,6 · bilgisayar %24,0 · tablet %14,9 · TV %14,5 · altyazı yok %19,8, Türkçe altyazı %10,6, İngilizce %0,4 (kalan pay gösterilmiyor; Türkiye satırı da %19,8, düşük hacimde Studio yalnız bir kısmını gösteriyor) · yaş ve cinsiyet: veri yok.
 - Studio: "0:30 civarında **%69**, standart değerin üzerinde"; "Önemli an" bölgesi ~2:45–8:15 ("normalden daha uzun süre ekranda").
-- **Kapak testi (B, C, F):** ekranda yok; kullanıcıdan istendi.
+- **Kapak testi (B, C, F):** sürüyor; Studio henüz sonuç da oran da göstermiyor (kullanıcı, 13 Aralık). Az veride Studio payları göstermiyor; 7. günde yeniden bakılır.
 
 ## Eğri (`elde_tutma.py`, Düşüş ekranı, 8:34; `ekran/olumsuzluk-48/egri.json`)
 ~82 aktif izleyici; bir kişi ≈ 1,2 puan, ±3 puanın altı yok sayılır. **Araç 0:30'da %68,6, Studio %69.**
