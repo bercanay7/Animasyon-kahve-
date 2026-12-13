@@ -217,16 +217,16 @@ pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .
   R.kat(4, 1, .7 * ga); if (t >= C) { const ya2 = clamp((t - C - .25) / .5) * (1 - .4 * clamp((t - Y - 1.2) / 1.5)); E_toz(R, x + 40, y - s * .27, 640, 110, ya2 * .62, 1, t + 5, 470, .74); }   /* yığının önünde alçak toz perdesi (figürlerin katında, onların ardında): kalaslar tozun ardında kalır */
   if (ga > 0) { const diz = kalk < .5, k2 = diz ? 0 : (kalk - .5) * 2, k1 = diz ? kalk * 2 : 1, cok = t < Y ? du : 1 - k1;   /* Neon v6: dimdik belirip sonra çömeliyorlardı. Şimdi tozda belirdiklerinde tek dizde (ön diz kalkık, arka diz yerde);
        `düşüyor`da gövde öne çöker, öndeki yen yere dayanır; `yaşıyor`da doğrulup ayağa kalkarlar */
+    if (t >= D && t < D + .8) { const dd2 = t - D; E_toz(R, x - 470, y + 40, 560, 140, .9 * clamp(dd2 / .06) * (1 - clamp(dd2 / .8)), .5 + dd2, t, 4747, .84); }   /* `düşüyor`da dizlerin ARDINDA kısa toz (figürü örtmez) */
     const rk = ga < 1 ? `rgba(24,19,15,${ga.toFixed(3)})` : undefined, mm = { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined };
     let kA, kB;
     if (diz) { kA = E_diz(R, { ...E_ER, yas: .6, x: x - 600, y: y + 60, boy: 280, f: -1, egim: lerp(.06, .58, cok), basEgim: .14 * cok }, mm, cok);
       kB = E_diz(R, { ...E_ER, yas: .26, x: x - 370, y: y + 40, boy: 320, f: -1, egim: lerp(.08, .16, cok), basEgim: lerp(-.05, -.28, cok), elX: .1 }, mm, cok); }   /* ikisi aynı yöne ama farklı: A öne çöker, eli önde yerde; B dik kalır, yen yanında yere iner, baş yukarı (sıra okunmasın) */   /* ikisi aynı yöne (ayna simetri yok), farklı eğim ve kol */
     else { const A = { ...E_ER, yas: .6, x: x - 590 - yol, y: y + 60, boy: 280, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 200, go, egim: lerp(.25, 0, k2) }, B = { ...E_ER, yas: .26, x: x - 410 - yol * 1.02, y: y + 66, boy: 330, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 230 + .5, go, egim: lerp(.2, 0, k2) };   /* iki ayrı siluet: Mavi yaşlıca, kısa; Yeşil genç, uzun */
       kA = E_kisiB(R, A, mm, lerp(.84, 1, k2)); kB = E_kisiB(R, B, mm, lerp(.86, 1, k2)); }
-    if (t >= D && t < D + .8) { const dd2 = t - D; E_toz(R, x - 470, y + 74, 520, 110, .9 * clamp(dd2 / .06) * (1 - clamp(dd2 / .8)), .5 + dd2, t, 4747, .84); }   /* `düşüyor`da dizlerin dibinde kısa toz */
     const pl = w => { const d = t - E_(st, w); return d > 0 ? clamp(d / .1) * Math.exp(-d * 1.6) : 0; }; E_omuzSerit(R, kA, -1, 'koyu', mv, 1.6, pl('mavi')); E_omuzSerit(R, kB, -1, 'acik', ye, 1.3, pl('yesil'));   /* sözcükte kuşak belirir ve kısa bir an aydınlanır */ }
   // toz (ön: yerden ince, figürlerin dizine dek; `yaşıyor`dan sonra çekilir)
-  R.kat(5, 1, 0); E_toz(R, x - 400, y + 120, 600, 50, ta * .5, tz, t + 3, 48, .76);   /* ön toz yalnız yerde (bacakları örtüp hayalet okutmasın) */
+  R.kat(5, 1, 0); E_toz(R, x - 400, y + 175, 600, 30, ta * .3, tz, t + 3, 48, .76);   /* Neon v7: ön toz yalnız figürlerin ayak dibini hafifçe örter (bacaklar soluk hayalet okunuyordu) */   /* ön toz yalnız yerde (bacakları örtüp hayalet okutmasın) */
   R.kat(6, 1.1, 0); HIPO.kumTozu(R, t, y - 40, y + 260, .4);
 }, { cokuyor: [820, 220, 340, 120], iki: [420, 560, 360, 320], dusuyor: [300, 690, 400, 200], yasiyor: [380, 560, 480, 320], mavi: [200, 590, 100, 90], yesil: [320, 555, 105, 95] },
   [[0, { x: 960, y: 540, z: 1.0 }], ['@yasiyor+0.1', { x: 930, y: 560, z: 1.08 }, E.lin], ['@mavi-0.95', { x: 290, y: 700, z: 1.86 }, E.io2], [1, { x: 280, y: 702, z: 1.9 }, E.lin]]);
@@ -299,13 +299,9 @@ pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, 
   const ag = E_kemer(ax - aw / 2, ay, aw, au); R.ton(ag, .78, 1, { kw: 3 }); R.klipYol(ag); R.ton(E_P.rect(ax - aw, au - 20, aw * 2, 260), .58, 1, { kenar: false }); { const fig = []; for (let k = 0; k < 4; k++) for (const F of figurSirasi([[ax - aw, au + 20 + k * 40], [ax + aw, au + 20 + k * 40]], 8, 60 + k, { sik: 2, yj: .4, bas: true })) fig.push(F); for (const F of fig) R.ton(F.P, .44, 1, { kenar: false }); }
   R.ton(E_P.rect(ax - aw, au + 200, aw * 2, 400), .76, 1, { kenar: false });
   // iki araba geçer (tekerlek: düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok)
-  // iki araba geçer (Neon v6: kadrajın altında kesilen köşeli kasa koyu leke okunuyordu). Araba küçük ve kemerin içindeki kumda, tamamı kadrajda:
-  // tekerlek (düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok), yuvarlak önlü alçak kasa, içinde öne eğik arabacı. Ok çizilmez (top namlusu okunuyordu)
-  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.35 - i * .35), sc = .62, xx = lerp(ax - aw + 10, ax + aw + 60, u), yy = au + 336;   /* kamera geri çekilmeden kemeri geçer; tamamı kadrajda */ if (u <= 0 || u >= 1) continue;
-    E_toz(R, xx - 150 * sc, yy, 380 * sc, 90, .6 * (1 - u * .3), .6, t, 50 + i, .82);
-    D_kisi(R, { ...E_ER, x: xx - 18 * sc, y: yy - 92 * sc, boy: 210 * sc, f: 1, egim: .32 });   /* arabacı: kasanın içinde, öne eğik */
-    R.koyu({ l: [E_P.ell(xx - 10 * sc, yy - 48 * sc, 48 * sc, 48 * sc), E_P.sp([[xx - 62 * sc, yy - 60 * sc], [xx - 60 * sc, yy - 112 * sc], [xx + 30 * sc, yy - 128 * sc], [xx + 78 * sc, yy - 96 * sc], [xx + 74 * sc, yy - 56 * sc]], true, .7)] }, { pay: 2, payA: .4 });
-    const an = t * 2 * TAU, wx = xx - 10 * sc, wy = yy - 48 * sc; D_ust(R, E_P.ell(wx + Math.cos(an) * 26 * sc, wy + Math.sin(an) * 26 * sc, 5, 5), R.renk(.6)); }
+  // `günü`nde kemerin altından kum tozu geçer (Neon v7: kemer kenarında kesilen araba okunmuyordu; araba çizilmez, yalnız geçen arabaların kaldırdığı iki toz dalgası)
+  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.35 - i * .35); if (u <= 0 || u >= 1) continue; const xx = lerp(ax - aw - 40, ax + aw + 120, E.out2(u)), yy = au + 345;
+    E_toz(R, xx - 60, yy, 420, 150, .85 * Math.sin(Math.PI * u), .5 + u * .6, t, 50 + i, .6); }
   R.klipBitir(); R.cizgi(ag, 12, .34, 1);
   // saçak: kemerin üstünde, direksiz; sarılı rulo soldan sağa açılır, üç sarkma (yatay bant; dikey çıta yok)
   R.kat(3, 1, .6); { const x0 = ax - 260, x1 = ax + 260, yb = au - 70, xr = lerp(x0 + 30, x1, sa), sw = Math.sin(t * 2.4) * 6 * sa;
