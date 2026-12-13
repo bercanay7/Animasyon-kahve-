@@ -19,7 +19,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Biten ve reddedilen (son 2 hafta)
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 5 Ocak pazartesi 18:00; Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
+| 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 5 Ocak salı 18:00; Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
 | 13 Ara | Çok prompt modeli karıştırıyor mu; çözüm | bitti | İstek defteri, ön ekler, CLAUDE.md sadeleştirmesi (38 → 15,7 KB; ayrıntılar `kanal/` altında aynen) |
 | 13 Ara | Verileri ve ortalamayı güncelle; dersleri çıkar | bitti | 48. saat çizgisi son 5'e kaydı; `kanal/DERSLER.md` 8 ders |
 | 13 Ara | Ölümsüzlük 48. saat ölçümü | bitti | `analiz/2026-12-13-olumsuzluk-48saat.md`; paket değişmez |
