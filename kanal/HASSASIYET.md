@@ -104,3 +104,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Serenden sarkan koyu yaprak biçimli sarılı yelken:** kopuk yaprak ya da kanat okunur; sarılı yelken seren boyunca ince rulo olur.
 - (Theodora I–L v2, Neon + merkez, 13 Aralık) **Ucu düz kalın kesilmiş kısa kol (el ya da yen kıvrımı yok):** kesik kol / kütük okunur. El çizilmiyorsa yen ağzı aşağı sarkan üçgen kıvrımla biter.
 - **Aynı açıda yakın iki paralel seren (iki gemi):** çift çizgi, ray ya da kaymış gölge okunur; direkle kesişince çizgi yığını olur. Açı ya da konum farkı verilir.
+- (Theodora tam film v1, Fable + merkez, 13 Aralık) **İdam ya da ölüm sayımının hemen altında koyu kızıl düzensiz yumru (mühür):** kelle ya da kan pıhtısı okunur. Mühür kâğıdın kenarına, tonu kahve ya da gri.
+- **Basamaklı koyu kule + tepesinde alev (deniz feneri):** küçük boyda minare ya da mum okunabilir; alevden yana ince ışık huzmeleri fener yapar.
