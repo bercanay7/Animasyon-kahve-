@@ -90,3 +90,10 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora E–F v2, Neon, 13 Aralık) **Yıkıntıda düz çizgili ayrık kalas ve direkler:** harf ya da rakam okunur ("L7", "M"). Yıkıntı kısa, üst üste düzensiz parçalar + toz; direkte asılı kalan ip küçük darağacı okunur.
 - **Uzatılan kol düz dikdörtgen çubuk olunca:** kiriş ya da "T" profili okunur; kol omuzdan yukarı çıkıp eğriyle iner.
 - (Theodora E–F v3, Neon, 13 Aralık) **Dirseksiz, sabit kalınlıkta, küt uçlu uzun kol yayı:** hortum ya da boru okunur. Kol iki parçalı (dirsek, incelen önkol) ve kısa; uzanan nesneye yakın durulur.
+- (Theodora G–H v1, Neon + Fable + merkez, 13 Aralık) **Ortada dik direk + eğik çıplak seren + altta asılı gövde (yelkensiz gemi):** terazi ya da tahterevalli okunur. Sarılı yelken, halat, su çizgisi ve pruva–kıç farkı gemi yapar.
+- **Kemerli ışıklı pencerenin tam içinde duran baş:** ikon nişi ya da hale okunur. Baş kemer eğrisinin dışında, düz duvar ya da sütun önünde durur.
+- **Uçtan uca dikey ince çizgi + ona bağlı uzun açık şekil (harita, sur kenarı):** direğe takılı dev bayrak ya da flama okunur. Haritada kara ile su tonla ayrılır, sur kalın ve kuleli bir banttır.
+- **İçi boş iki halka + ortada nokta (kalkan, gövdesiz):** gözlük ya da tekerlek okunur. Kalkan içi koyu dolu olur, arkasında taşıyanın omzu görünür.
+- **Göz hizasından geçen açık yatay bant (miğfer):** gözü bağlı figür okunur. Bant alının üstünde ya da koyu tonda olur.
+- **Ölüm anında yerde yassı siyah leke (siluetsiz yatma):** insan okunmaz; tek renkte kan gölü de okunabilir. Yatan figürün baş–omuz konturu seçilir.
+- **Katliam sırasında dolu ve kıpırtısız tribün:** "seyirlik katliam" okunur; kalabalık olayın içindeyse boşalma tribüne de yayılır.
