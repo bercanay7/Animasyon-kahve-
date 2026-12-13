@@ -46,6 +46,8 @@
 - Bitiş ekranında (son 20 sn) kanal tanıtımındaki kurye silueti mektubu teslim eder: şapka, palto, çanta, mektup (`kurye/BENIOKU.md`, dal `claude/3d-puppet-drawing-shader-4ca4y8`). Karikatür maskot değil: koyu siluet, yüz ayrıntısı yok, karikatür birleşimi yok.
 - Vazo motorunda kurye de vazo dilinde çizilir (açık zeminde koyu siluet, aynı kontur). Dönem dışı figür olduğu bilerek görünür: kurye zamanlar arasında gidip gelir. Mektubu kime teslim ettiği bölümün son sorusuna bağlanır (Kiklop'ta: kıyıdaki yalnız adama ya da boş kürek sırasına; K1 karar verir). Bitiş ekranının iki boş öğe alanı açık kalır.
 - Simge taraması: uzatılan el ve mektup selam ya da dua okunmasın; çanta askısı göğüste çapraz bant (haç) gibi durmasın.
+- **Kapak sınaması K4 (merkez, 14 Aralık; `analiz/tahminler.md` K4, `analiz/2026-12-14-studio-asistani-kapak.md`):** hunide aynı yazıyla iki aday teste girer: biri **odakta tek sıcak ışık kaynaklı**, öteki odaksız. Kiklop'ta doğal sıcak odak: mağaradaki ateşte kızdırılan kazık ucu ya da ocağın közü (kanalın en yüksek üç TO'su Prometheus, Gılgamış, Narkissos'ta bu tür odak var). Kuryeli aday bunlardan ayrı bir vaat olarak kalır. Kazık + göz birleşimi küçük boyda simge taramasından geçer; ışık kazığın ucunda, gözde değil.
+- **Teslimden önce** `araclar/denetim/teslim_denetimi.py` geçer (kapak yazısı başlıkla ortak kök taşıyorsa uyarır; IS_AKISI 13. adım).
 - **Kapak hunisine bir kuryeli aday girer** (kapak sistemi ve eleme aynı; Odysseia'da deneme). Tek odak kuralı yüzünden kurye ile Odysseus aynı kapakta yarışmaz: kuryeli aday ya kuryeyi odak yapar ya hiç koymaz.
 
 ## Önceki seriden devralınanlar
