@@ -347,7 +347,7 @@ pf('P141', (R, st) => { const t = st.t, yz = ey(st, 'yuz', 1.3, E.out2), ti = ey
   R.kat(4, 1, .6); K_surOn(R, t);
   { const x = lerp(1440, 1566, kc), w = G_yuru(1440, 1566, kc, 92), y = 430; K_kalkan(R, 1412, 418, 12, ti); K_tiran(R, { x, y, boy: 92, f: 1, poz: w.poz, faz: w.faz, go: w.go, t, ruz: 1, flap: true }); }
   { const kx = 1740, ky = 590 + Math.sin(t * 1.4) * 3, a = Math.sin(t * 1.1) * .08; R.koyu(yolMat(P.sp([[kx - 40, ky - 8], [kx + 40, ky - 8], [kx + 30, ky + 6], [kx - 30, ky + 6]], true, .6), new DOMMatrix().translate(kx, ky).rotate(a * 57.3).translate(-kx, -ky)), { pay: 2, payA: .4 }); }   // tek kayık (direksiz)
-  R.kat(5, 1.15, .3); for (const [x, y, s, f, dx, dy] of K_GEM) GEMI.ciz(R, x + dx * yz, y + dy * yz, s, t, { f, pay: 2, yelkenV: .7, gevsek: .9 }); R.sis(.3, '200,184,156');
+  R.kat(5, 1.15, .3); for (const [x, y, s, f, dx, dy] of K_GEM) G_gemi(R, x + dx * yz, y + dy * yz, s * .9, t, { f, pay: 2, yelken: 1, su: false })   /* gemi birleştirmesi: tek çizim G_gemi */; R.sis(.3, '200,184,156');
 }, { yuz: [100, 520, 1100, 520], tiran: [1380, 320, 160, 130], kacmayi: [1420, 320, 220, 120] },
   [[0, { x: 960, y: 560, z: 1.0 }], [K_k('P141', 3.1), { x: 1006, y: 540, z: 1.06 }, E.lin], [K_k('P141', 3.7), { x: 1480, y: 450, z: 3.3 }, E.io2], ['@kacmayi', { x: 1482, y: 450, z: 3.31 }, E.lin], [1, { x: 1530, y: 452, z: 3.38 }, E.lin]],
   { tr: { type: 'zaman', dur: .6 }, ust: (ctx, st) => { const s0 = K_soz('P141', 'yıl'); K_damga(ctx, ['Sicilya', 'MÖ 403 dolayı'], 330, 150, st.t, s0, s0 + 2.0); /* sol üst açık gök (gemiler sol altta, tiran sağda); `yıl`da basılır, itme kuleyi yazının altına getirmeden söner */ } });

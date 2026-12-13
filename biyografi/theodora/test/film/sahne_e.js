@@ -106,6 +106,14 @@ function E_omuzSerit(R, k, f, ton, u, b = 1, isik = 0) { if (u <= 0) return; con
 function E_kisiB(R, o, m = {}, sy = 1) { const k = KISI.yap(o), M = new DOMMatrix([1, 0, 0, sy, 0, o.y - o.y * sy]), T = P => ({ l: P.l.map(q => yolMat(q, M)) });
   R.koyu(T(k.koyu), { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(T(k.ic), Math.max(1.4, k.boy * .004));
   return { ...k, omuz: [k.omuz[0], o.y - (o.y - k.omuz[1]) * sy], bas: [k.bas[0], o.y - (o.y - k.bas[1]) * sy] }; }
+// tek dizde çöküş (P047; hassasiyet: teşehhüd/secde okunmasın): ön bacak dizi KALKIK (KISI 'otur': uyluk öne, baldır dik, ayak yerde), arka diz yerde ve baldırı geriye yatık
+// (kalça topuğa oturmaz, iki diz yan yana yerde değil); el (u 0..1): öndeki kol omuzdan öne inip yen ağzıyla yere dayanır (el çizilmez). Tek siluet; döner: KISI kişisi
+function E_diz(R, o, m = {}, el = 0) { const k = KISI.yap({ ...o, poz: 'otur' }), S = k.boy, f = o.f || 1, X = o.x, Y = o.y, ek = [];
+  const H = [X - f * S * .03, Y - S * .27], Kn = [X - f * S * .2, Y - S * .03], Ft = [X - f * S * .4, Y - S * .035], w = S * .05;
+  ek.push(E_P.sp([[H[0] - f * w, H[1] - w * .4], [H[0] + f * w * .6, H[1] + w * .3], [Kn[0] + f * w * .3, Kn[1] + w * .6], [Ft[0], Ft[1] + w * .55], [Ft[0] - f * w * .2, Ft[1] - w * .2], [Kn[0], Kn[1] - w * .7]], true, .5));   // arka bacak: kalçadan yerdeki dize, baldır geriye yatık
+  if (el > 0) { const [ox, oy] = k.omuz, sh = [ox + f * S * .03, oy + S * .03], asa = [sh[0] + f * S * .06, sh[1] + S * .3], G = [X + f * S * .33, Y - S * .01], e = [lerp(asa[0], G[0], el), lerp(asa[1], G[1], el)], mid = [lerp(sh[0], e[0], .5) + f * S * .03 * el, lerp(sh[1], e[1], .5) - S * .02];
+    const aw = S * .028; ek.push(E_P.sp([[sh[0] - aw, sh[1]], [mid[0] - aw, mid[1]], [e[0] - aw * 1.4, e[1]], [e[0] + aw * 1.4, e[1]], [mid[0] + aw, mid[1]], [sh[0] + aw, sh[1]]], true, .5)); }   // kol: yen ağzı yere dayanır
+  R.koyu({ l: [...k.koyu.l, ...ek] }, { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, S * .004)); return k; }
 // genç general Belisarius (merkez: doruğu taşıyacak; sonraki bölümler de bunu kullanır). Siluet + TEK imza: tüylü miğfer (sorguç). Kılıç omuz askısında:
 // tek çapraz askı sağ omuzdan karşı kalçaya iner, kemer yok, askı hiçbir çizgiyle kesişmez (göğüs kıvrım kesiği çizilmez); kın pelerin altında, yalnız kısa kabza bel hizasında (çaprazsız).
 // o: KISI.yap seçenekleri (x, y, boy, f, poz, faz, go) + isik 0..1 (miğfer kenarı, tüy ve askı ışık alır), tuy 0..1 (tüy rüzgârla açılır), kilic 0..1 (P099: kılıç askıya paralel çapraz yükselir)
@@ -205,10 +213,18 @@ pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .
   const ta = ck > 0 ? clamp(tz * 3) * (1 - .85 * clamp((t - Y) / 1.8)) : 0; E_toz(R, x - 200, y + 50, 1200, 460, ta, tz, t, 47, .8);
   // iki adam: tozun içinde; `İki`de koyu gölge olarak seçilir (ayakta, yarı eğik), `düşüyor`da yere çöker (biri oturur, öteki dizüstü eğik: yan yana aynı poz yok),
   // `yaşıyor`da doğrulur ve sola yürüyerek tozdan çıkar
-  const dy_ = t - Y, dw_ = dy_ - .4, yol = dw_ > 0 ? 400 * Math.min(dw_, .35) + (dw_ > .35 ? 400 * .12 * E.out2(clamp((dw_ - .35) / .2)) : 0) : 0, go = dw_ > 0 ? E.out3(clamp(dw_ / .15)) * (1 - E.io2(clamp((dw_ - .35) / .2))) : 0, kalk = dy_ > 0 ? E.out3(clamp(dy_ / .4)) : 1 - du,   /* yürüyüş `Mavi`den ~0,75 sn önce biter (ölçüm tabanı sakin kalsın) */   /* `düşüyor`da çöker, `yaşıyor`da yerden doğrulur (0,5 sn), sonra yürür; Mavi'den önce durur */ ga = clamp(ik * .9 + ya * .1) * (ck > 0 ? 1 : 0);
+  const dy_ = t - Y, dw_ = dy_ - .4, yol = dw_ > 0 ? 400 * Math.min(dw_, .35) + (dw_ > .35 ? 400 * .12 * E.out2(clamp((dw_ - .35) / .2)) : 0) : 0, go = dw_ > 0 ? E.out3(clamp(dw_ / .15)) * (1 - E.io2(clamp((dw_ - .35) / .2))) : 0, kalk = dy_ > 0 ? E.out3(clamp(dy_ / .4)) : 0,   /* yürüyüş `Mavi`den ~0,75 sn önce biter (ölçüm tabanı sakin kalsın) */   /* `düşüyor`da çöker, `yaşıyor`da yerden doğrulur (0,5 sn), sonra yürür; Mavi'den önce durur */ ga = clamp(ik * .9 + ya * .1) * (ck > 0 ? 1 : 0);
   R.kat(4, 1, .7 * ga); if (t >= C) { const ya2 = clamp((t - C - .25) / .5) * (1 - .4 * clamp((t - Y - 1.2) / 1.5)); E_toz(R, x + 40, y - s * .27, 640, 110, ya2 * .62, 1, t + 5, 470, .74); }   /* yığının önünde alçak toz perdesi (figürlerin katında, onların ardında): kalaslar tozun ardında kalır */
-  if (ga > 0) { const eg = lerp(.85, 0, kalk), otur = kalk < .45, A = { ...E_ER, yas: .6, x: x - 560 - yol, y: y + 60, boy: 280, f: -1, poz: otur ? 'otur' : go > .05 ? 'yuru' : 'dur', faz: yol / 200, go, egim: otur ? .1 : eg * .5 }, B = { ...E_ER, yas: .26, x: x - 430 - yol * 1.02, y: y + 66, boy: 330, f: otur ? 1 : -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 230 + .5, go, egim: lerp(.32, 0, kalk) };   /* iki ayrı siluet: Mavi yaşlıca, kısa; Yeşil genç, uzun */
-    const rk = ga < 1 ? `rgba(24,19,15,${ga.toFixed(3)})` : undefined, kA = E_kisiB(R, A, { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined }, otur ? 1 : lerp(.8, 1, kalk)), kB = E_kisiB(R, B, { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined }, lerp(.82, 1, kalk)); const pl = w => { const d = t - E_(st, w); return d > 0 ? clamp(d / .1) * Math.exp(-d * 1.6) : 0; }; E_omuzSerit(R, kA, -1, 'koyu', mv, 1.6, pl('mavi')); E_omuzSerit(R, kB, -1, 'acik', ye, 1.3, pl('yesil'));   /* sözcükte kuşak belirir ve kısa bir an aydınlanır */ }
+  if (ga > 0) { const diz = kalk < .5, k2 = diz ? 0 : (kalk - .5) * 2, k1 = diz ? kalk * 2 : 1, cok = t < Y ? du : 1 - k1;   /* Neon v6: dimdik belirip sonra çömeliyorlardı. Şimdi tozda belirdiklerinde tek dizde (ön diz kalkık, arka diz yerde);
+       `düşüyor`da gövde öne çöker, öndeki yen yere dayanır; `yaşıyor`da doğrulup ayağa kalkarlar */
+    const rk = ga < 1 ? `rgba(24,19,15,${ga.toFixed(3)})` : undefined, mm = { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined };
+    let kA, kB;
+    if (diz) { kA = E_diz(R, { ...E_ER, yas: .6, x: x - 600, y: y + 60, boy: 280, f: -1, egim: lerp(.12, .48, cok), basEgim: .1 * cok }, mm, cok);
+      kB = E_diz(R, { ...E_ER, yas: .26, x: x - 380, y: y + 70, boy: 330, f: -1, egim: lerp(.2, .36, cok), basEgim: -.08 }, mm, .7 * cok); }   /* ikisi aynı yöne (ayna simetri yok), farklı eğim ve kol */
+    else { const A = { ...E_ER, yas: .6, x: x - 590 - yol, y: y + 60, boy: 280, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 200, go, egim: lerp(.25, 0, k2) }, B = { ...E_ER, yas: .26, x: x - 410 - yol * 1.02, y: y + 66, boy: 330, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 230 + .5, go, egim: lerp(.2, 0, k2) };   /* iki ayrı siluet: Mavi yaşlıca, kısa; Yeşil genç, uzun */
+      kA = E_kisiB(R, A, mm, lerp(.84, 1, k2)); kB = E_kisiB(R, B, mm, lerp(.86, 1, k2)); }
+    if (t >= D && t < D + .8) { const dd2 = t - D; E_toz(R, x - 480, y + 70, 360, 70, .7 * clamp(dd2 / .08) * (1 - clamp(dd2 / .8)), .4 + dd2, t, 4747, .8); }   /* `düşüyor`da dizlerin dibinde kısa toz */
+    const pl = w => { const d = t - E_(st, w); return d > 0 ? clamp(d / .1) * Math.exp(-d * 1.6) : 0; }; E_omuzSerit(R, kA, -1, 'koyu', mv, 1.6, pl('mavi')); E_omuzSerit(R, kB, -1, 'acik', ye, 1.3, pl('yesil'));   /* sözcükte kuşak belirir ve kısa bir an aydınlanır */ }
   // toz (ön: yerden ince, figürlerin dizine dek; `yaşıyor`dan sonra çekilir)
   R.kat(5, 1, 0); E_toz(R, x - 400, y + 120, 600, 50, ta * .5, tz, t + 3, 48, .76);   /* ön toz yalnız yerde (bacakları örtüp hayalet okutmasın) */
   R.kat(6, 1.1, 0); HIPO.kumTozu(R, t, y - 40, y + 260, .4);
@@ -268,7 +284,7 @@ pf('P049', (R, st) => { const t = st.t, lt = t - st.at, S = E_(st, 'sakliyor'), 
 // P050 (208,62; 5,21 sn) yakın → geniş (P050+P051): sabah, Hipodrom girişinin kemeri; kemerin üstünde direksiz sarılı saçak (bayrak + direk yerine: darağacı ve bayrak okunmasın).
 // `salı`da saçak rüzgârla açılır; `günü`nde kemerin altından iki arabanın tekerleği ve kum tozu geçer; 2,6 sn'de kemerden tribünlere vinç; `yüz`de iki tribün tepeye kadar dolar
 const E_P50 = { ax: 960, ay: 940, aw: 300, au: 520 };
-pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, E.out2), gu = clamp((t - E_(st, 'gunu')) / 1.3), yz = t - E_(st, 'yuz'), { ax, ay, aw, au } = E_P50;
+pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, E.out2), gu = clamp((t - E_(st, 'gunu')) / .75), yz = t - E_(st, 'yuz'), { ax, ay, aw, au } = E_P50;
   R.havuz(960, 200, 1700, { kar: .3, isi: .12, renk: '255,232,196' }); R.kenarIsik({ katlar: [3], d: 3, r: 1500, a: .5, x: 300, y: -300 });
   R.kat(0, .5, 0); R.tonGrad(E_P.rect(-1200, -1400, 4400, 1100), .66, .82, -1300, -500);
   // iki tribün (sol ve sağ blok), basamaklı; seyrek başlar, `yüz`de alttan tepeye sıra sıra dolar
@@ -285,7 +301,7 @@ pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, 
   // iki araba geçer (tekerlek: düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok)
   // iki araba geçer (Neon v6: kadrajın altında kesilen köşeli kasa koyu leke okunuyordu). Araba küçük ve kemerin içindeki kumda, tamamı kadrajda:
   // tekerlek (düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok), yuvarlak önlü alçak kasa, içinde öne eğik arabacı. Ok çizilmez (top namlusu okunuyordu)
-  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.25 - i * .25), sc = .62, xx = lerp(ax - aw - 60, ax + aw + 160, u), yy = au + 352; if (u <= 0 || u >= 1) continue;
+  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.35 - i * .35), sc = .62, xx = lerp(ax - aw + 10, ax + aw + 60, u), yy = au + 336;   /* kamera geri çekilmeden kemeri geçer; tamamı kadrajda */ if (u <= 0 || u >= 1) continue;
     E_toz(R, xx - 150 * sc, yy, 380 * sc, 90, .6 * (1 - u * .3), .6, t, 50 + i, .82);
     D_kisi(R, { ...E_ER, x: xx - 18 * sc, y: yy - 92 * sc, boy: 210 * sc, f: 1, egim: .32 });   /* arabacı: kasanın içinde, öne eğik */
     R.koyu({ l: [E_P.ell(xx - 10 * sc, yy - 48 * sc, 48 * sc, 48 * sc), E_P.sp([[xx - 62 * sc, yy - 60 * sc], [xx - 60 * sc, yy - 112 * sc], [xx + 30 * sc, yy - 128 * sc], [xx + 78 * sc, yy - 96 * sc], [xx + 74 * sc, yy - 56 * sc]], true, .7)] }, { pay: 2, payA: .4 });

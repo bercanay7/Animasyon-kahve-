@@ -232,7 +232,7 @@ pf('P098', (R, st) => { const t = st.t, lt = fT(t) - st.at, ul = ey(st, 'ulasiyo
   R.kat(4, 1, .7); for (const [x0, x1, f] of [[kx - 90, kx + 30, -1], [kx + kw + 90, kx + 112, -1]]) H_asker(R, { x: lerp(x0, x1, ka), y: zy + 10, boy: 360, f, poz: 'dur', mig: false, kalkan: true, ruzgar: .15 * Math.sin(t * 1.5 + x0) });
   // akan duman; `Locaya`da kapının önünden bir şerit geçer
   /* v3: `Locaya`daki yarı saydam duman şeridi kalktı (kama biçimli açık leke okunmuyordu); yerine loca kapısı ışık alır */
-}, { ulasiyor: [260, 280, 560, 640], locaya: [980, 520, 760, 380], kucuk: [1080, 360, 700, 600] },
+}, { ulasiyor: [260, 280, 560, 640], locaya: [1340, 540, 300, 460], kucuk: [1080, 360, 700, 600] },
   [[0, { x: 960, y: 560, z: 1.0 }], ['@kucuk', { x: 990, y: 565, z: 1.02 }, E.lin], ['@kucuk+0.55', { x: 1430, y: 700, z: 1.42 }, E.out3], [1, { x: 1440, y: 704, z: 1.46 }, E.lin]]);
 
 // ═══ P099: Belisarius arkadan, bel ile miğfer arası (yakın) ═══

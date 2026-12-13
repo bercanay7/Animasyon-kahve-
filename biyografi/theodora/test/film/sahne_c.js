@@ -201,7 +201,7 @@ pf('P026', (R, st) => { const t = st.t, g = ey(st, 'genc', .4), l = ey(st, 'liby
   C_HAR.ciz(R, t, { isikKiyi: l });
   const { p: [sx, sy] } = C_yolNokta(C_ROTA1, v);
   if (v > 0) { R.kat(3, 1, 0); C_kesik(R, C_yolNokta(C_ROTA1, v).parca, 3, .3, .55, [8, 10]); }   // geminin arkasında silik iz
-  R.kat(4, 1, .7); GEMI.ciz(R, sx, sy, 24, t, { f: -1, pay: 2, gevsek: .55, yelkenV: .8 });
+  R.kat(4, 1, .7); G_gemi(R, sx, sy, 22, t, { f: -1, pay: 2, yelken: 1, su: false })   /* gemi birleştirmesi: tek çizim G_gemi */;
   // figür pruvada (seren orada yüksekte; kıçta alçak serenin altında durması darağacı okutur)
   R.kat(6, 1, .6); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 50); C_HAR.etiket(R, 'Libya', 430, 720, 50);   // Neon v1: yer adları
   const fx = sx - 41, fy = sy - 12; R.kat(5, 1, .7); C_kiz(R, { x: fx, y: fy, boy: 60, f: -1, yas: .3, pay: 2 }, 1, true); if (g > 0) R.isik(fx, fy - 30, 110, .5 * g * (1 - .6 * v));
@@ -228,7 +228,7 @@ pf('P027', (R, st) => { const t = st.t, e = ey(st, 'ediyorlar', .5, E.out3), yo 
     for (let i = 0; i < L.length; i += 2) { const q = r(); R.cizgi(P.poly([LB[i], [LB[i][0] - 6 - 10 * q, LB[i][1] + 5]], false), 1.4, .97, .8); R.cizgi(P.poly([RB[i], [RB[i][0] + 6 + 10 * r(), RB[i][1] - 4]], false), 1.4, .97, .8); } }
   // gemi (sağda kıyıda); `yolda`da açılır
   const gu = clamp((yo - .32) / .68), gx = 1560 + 520 * E.in2(gu), gy = 716 - 70 * gu, gs = 120 * (1 - .45 * gu);
-  R.kat(4, 1, .7); GEMI.ciz(R, gx, gy, gs, t, { f: 1, gevsek: .35 + .65 * gu, yelkenV: .8, pay: 3 });
+  R.kat(4, 1, .7); G_gemi(R, gx, gy, gs * .9, t, { f: 1, yelken: .55 + .45 * gu, pay: 3, suV: .62 })   /* gemi birleştirmesi: tek çizim G_gemi */;
   // vali: `ediyorlar`da sağa kayar, sırtını döner; `yolda`da gemiye geçer (küçülür: uzaklaşma)
   const vg = clamp(yo / .32), vx = lerp(1080 + 150 * e, gx + 175 * gs / 100, E.io2(vg)), vy = lerp(965, gy - 48 * gs / 100, E.io2(vg)), vb = lerp(560, 300 * gs / 120, E.io2(vg));
   R.kat(5, 1, .8); R.kisi({ cins: 'e', yas: .55, donem: '532', x: vx, y: vy, boy: vb, f: e > .5 ? 1 : -1, poz: vg > 0 && vg < 1 ? 'yuru' : 'dur', faz: vg * .8, go: Math.sin(vg * Math.PI), golge: false });
