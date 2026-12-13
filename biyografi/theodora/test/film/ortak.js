@@ -14,7 +14,8 @@ function pf(id, ciz, ey = {}, kam, o = {}) {
   for (const [ad, v] of Object.entries(ey)) {
     const roi = Array.isArray(v[0]) ? v[0] : v, elle = Array.isArray(v[0]) ? v[1] : undefined; let s;
     if (elle !== undefined) s = +elle;
-    else { const k = katla(ad), c = F.capa.find(([w]) => katla(w).startsWith(k.slice(0, 4)) || k.startsWith(katla(w).slice(0, 4)));
+    else { const k = katla(ad), ort = w => { const a = katla(w); let i = 0; while (i < a.length && i < k.length && a[i] === k[i]) i++; return i; };   // en uzun ortak önek (ilk 4 harf çakışması: kitapta/kitabı)
+      const c = F.capa.find(([w]) => katla(w) === k) || F.capa.filter(([w]) => ort(w) >= 4).sort((x, y) => ort(y[0]) - ort(x[0]))[0];
       if (c) s = c[1]; else { const w = (window.WORDS || []).find(x => x.s >= F.bas && x.s < F.bas + F.sure && katla(x.w).startsWith(k.slice(0, 4))); if (w) s = w.s - F.bas; } }
     if (s === undefined) { console.log('çapa yok ' + id + '@' + ad); s = F.sure / 2; }
     T[ad] = { s: s + off, roi }; }
