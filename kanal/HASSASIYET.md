@@ -81,3 +81,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora B–D v2 ve kanca v7, Neon, 13 Aralık) **Koyu zemin önünde başı saran kalın parlak beyaz kâğıt konturu:** aziz halesi okunur; bütün gövdeyi saranı "parıltı/aura" okunur. Koyu zeminde kontur ince ve sıcak gri; diadem başın içinde ayrı okre bant.
 - **Basamaklı, eni boyuna yakın siyah kule (fener):** piramit ya da ziggurat okunur; fener ince, uzun, katları belirgin daralan, tepesi yanık.
 - **Tepesi tutamaklı kubbeli kese:** kapaklı servis tabağı ya da çan okunur; para kesesi boğazı bağlı ve yanında sikke.
+- (Theodora B–D v3, Neon, 13 Aralık) **Ölüm izinin üstünde duvarda tek boş çengel:** asılı ip / darağacı okunur. Ölüm sahnesinde asılabilir nesne (çengel, halka, ip) çizilmez. Bir düzeltmenin yerine konan nesne yeni simge üretebilir.
+- **Küçük figüre bitişik uzun eğik ince çizgi:** sopa, mızrak ya da olta okunur.
