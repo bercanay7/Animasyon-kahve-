@@ -14,6 +14,11 @@ const H_bas = (paths, by, sy, sk = 0, dx = 0, dy = 0) => paths.map(q => yolMat(q
 // iz (KAGIT.yat'ın iz diliyle aynı: kalın koyu kontur + zeminden açık dolgu; yalnız birleşik dış hat)
 function H_iz(R, paths, A = 1, o = {}) { if (A <= .003) return; const g = R.g(); R.ton(H_P.rect(0, 0, 1, 1), .5, 0); g.save(); g.globalAlpha = A; g.strokeStyle = 'rgb(46,34,24)'; g.lineWidth = o.lw ?? 4; g.lineJoin = 'round';
   for (const q of paths) g.stroke(q); g.fillStyle = R.renk(o.v ?? .82); for (const q of paths) g.fill(q); g.restore(); }
+// iz = çöküntü (merkez, 13 Aralık düzeltmesi): kümenin kendi siluet boşluğu, kumdan ~%20 koyu düz dolgu, kontursuz; üst kenarında ince gölge payı (d px).
+// Beyaz ya da krem iç yok (beyaz dolgu + koyu kontur küçük boyda bulut ve koyun okunuyordu). v: dolgu tonu, A görünürlük
+function H_cukur(R, paths, A = 1, v = .6, d = 3) { if (A <= .003) return; const g = R.g(); R.ton(H_P.rect(0, 0, 1, 1), .5, 0); const P = new Path2D(); for (const q of paths) P.addPath(q);
+  g.save(); g.globalAlpha = A; g.clip(P); g.fillStyle = R.renk(v - .14); g.fill(P); g.translate(0, d); g.fillStyle = R.renk(v); g.fill(P); g.restore(); }
+const H_IZV = .6;   /* kum .74 → iz .60 (~%19 koyu); gölge payı .46 */
 // muhafız miğferi (D_migfer'in yön alan kopyası: ense siperi başın arkasında; sorguç yok, tüylü miğfer yalnız Belisarius)
 function H_migfer(R, x, y, r, f = 1) { const X = u => x + f * u * r, Y = v => y + v * r, pts = [[-1.05, .15], [-1.05, -.1]];
   for (let i = 0; i <= 12; i++) { const a = Math.PI - i / 12 * Math.PI; pts.push([Math.cos(a) * 1.05, -.1 - Math.sin(a) * .9]); }
@@ -313,7 +318,7 @@ const H_KUM = (() => { const ek = [[535, 575, 5, 501], [725, 572, 6, 502], [915,
 pf('P104', (R, st) => { const t = st.t, w = ['gore', 'gun', 'binden'].map(a => E_(st, a));
   R.havuz(760, 420, 1100, { kar: .38, isi: .1, renk: '255,226,180' }); R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
   HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
-  H_KUM.forEach((K, i) => { const dl = K.x < 700 ? 0 : K.x < 1110 ? 1 : 2, u = clamp((fT(t) - w[dl] - ((i * 37) % 7) * .012) / .46); KAGIT.yat(R, K.paths, K.taban, u, { izKat: 1, ustKat: 4 }); });
+  H_KUM.forEach((K, i) => { const dl = K.x < 700 ? 0 : K.x < 1110 ? 1 : 2, u = clamp((fT(t) - w[dl] - ((i * 37) % 7) * .012) / .46); KAGIT.yat(R, K.paths, K.taban, u, { izKat: 1, ustKat: 4, vIz: H_IZV, izCizgi: .2 }); if (u > 0) { R.kat(1, 1, 0); H_cukur(R, K.paths, E.out2(clamp(u * 1.4)), H_IZV, 2.5); } });   /* iz: koyu çöküntü (yatan kâğıt kat 4'te üstünde kalır) */
   R.kat(5, 1, 0); HIPO.kumTozu(R, t * .5, 420, 800, .25);
 }, { gore: [180, 330, 560, 520], gun: [700, 330, 520, 520], binden: [1180, 330, 620, 520] },
   [[0, { x: 900, y: 570, z: .98 }], [1, { x: 900, y: 596, z: 1.05 }, E.lin]]);
@@ -323,7 +328,7 @@ pf('P104', (R, st) => { const t = st.t, w = ['gore', 'gun', 'binden'].map(a => E
 // (kaynaklar: çapa atıldı) sol üst çeyrekte izlerden uzak tek fiş yapışır: üç sayı tek satırda, kaynak adsız; `sayım`da kumdan bir toz şeridi fişin alt kenarına dek akar (fiş okunur kalır);
 // fiş plan sonunda kalkar. H10'dan sonraki sessizlikte kamera tek ize iter (P106: kayıt yok): `cesarete`de izin üstüne yandan pencerenin dikdörtgen ışığı düşer, sonra çekilir; yalnız iz kalır
 const H_KD = { zy: 430 };
-const H_IZLER = (() => { const r = rng(105), out = [], sat = [[505, 6.2, [1000, 1220, 1440, 1660, 1880], 4], [575, 7.4, [880, 1110, 1340, 1580, 1800], 5], [665, 9, [120, 380, 900, 1160, 1420, 1690], 6], [775, 11, [-40, 260, 560, 860, 1500, 1800], 7], [900, 14, [100, 450, 800, 1180, 1560], 7], [1030, 17, [-80, 330, 1500, 1900], 8]];
+const H_IZLER = (() => { const r = rng(105), out = [], sat = [[600, 8, [960, 1380, 1760], 5], [720, 10.5, [180, 760, 1560], 6], [900, 14, [380, 1180, 1700], 7], [1040, 17, [-60, 760], 7]];   /* az iz, seyrek (kamera tek ize iter) */
   for (const [y, s, xs, n] of sat) for (const x0 of xs) { const x = x0 + (r() - .5) * 60, yy = y + (r() - .5) * 14, K = HIPO.kume(x, yy, n + Math.floor(r() * 3), s, 700 + out.length), c = .72 + (yy - H_KD.zy) / 620 * .2; out.push({ paths: H_bas(K.paths, K.taban[1], c), x, y: yy, s }); }
   return out; })();
 const H_HEDEF = H_IZLER.find(z => Math.abs(z.x - 1180) < 60 && Math.abs(z.y - 900) < 20) || H_IZLER[0];
@@ -331,7 +336,7 @@ pf('P105', (R, st) => { const t = st.t, lt = fT(t) - st.at, KY = H_soz(st, 'kayn
   R.havuz(900, 520, 1500, { kar: .34, isi: .1, renk: '255,228,186' });
   HIPO.kumDuzey(R, t, { zy, tribun: 'soluk', p1: true });
   // izler (perspektifte basık siluet boşlukları; uzakta ince kontur)
-  R.kat(2, 1, 0); for (const z of H_IZLER) H_iz(R, z.paths, 1, { lw: Math.max(1.6, z.s * .32), v: .84 });
+  R.kat(2, 1, 0); for (const z of H_IZLER) H_cukur(R, z.paths, 1, H_IZV, Math.max(1.2, z.s * .22));
   HIPO.kumTozu(R, t * .7, zy + 40, 1080, .4);
   // tek fiş (sol üst çeyrek, izlerden uzak): yapışır; `sayım`da toz şeridi alt kenarına akar; sonunda sola kayıp çıkar
   if (ky > 0 && fk < 1) { R.kat(3, 1, .6); const sc = lerp(1.16, 1, ky), cx = 560 - 1500 * fk * fk, cy = 556, fw = 600 * sc, fh = 118 * sc, a = -.025;
@@ -369,7 +374,7 @@ pf('P107', (R, st) => { const t = st.t, bk = clamp((fT(t) - E_(st, 'bakiyorum'))
   H_harita(R);
   const xs = lerp(-140, 2060, E.out2(bk)); R.kat(3, 1, .6);
   H_SERIT.forEach((F, i) => { if (F.x > xs) return; const u = i % 10 === 6 ? clamp((fT(t) - O + .04) / .5) : 0;
-    if (u > 0) KAGIT.yat(R, [F.P], [F.x, F.y], u, { izTaban: true, iz: HIPO.tabanIz(F.x, F.y - 3, F.w * 1.05, 8, i), izKat: 2, ustKat: 3, vIz: .98, yan: .15 }); else { R.kat(3, 1, .6); R.koyu(F.P, { pay: 2, payA: .4 }); } });
+    if (u > 0) KAGIT.yat(R, [F.P], [F.x, F.y], u, { izTaban: true, iz: HIPO.tabanIz(F.x, F.y - 3, F.w * 1.05, 8, i), izKat: 2, ustKat: 3, vIz: .7, yan: .15 }); else { R.kat(3, 1, .6); R.koyu(F.P, { pay: 2, payA: .4 }); } });
   R.kat(5, 1, 0); HIPO.kumTozu(R, t * .3, 760, 860, .18);
 }, { bakiyorum: [0, 700, 1920, 180], onda: [0, 700, 1920, 180] },
   [[0, { x: 960, y: 540, z: 1.0 }], [1, { x: 962, y: 552, z: 1.035 }, E.lin]]);
@@ -397,7 +402,7 @@ pf('P108', (R, st) => { const t = st.t, lt = fT(t) - st.at, H = fT(t) - E_(st, '
   // iki figür: `öldürülüyor`da yatar (taban izi); sonra iki düz kâğıt parça, `atılıyor`da kenardan denize kayar
   H_IKI.forEach(({ x, y, boy, f, yas }, i) => { const iz = HIPO.tabanIz(x + f * 6, y + 2, boy * .13, 12, 31 + i);
     if (ol <= 0) { R.kat(4, 1, .7); F_hypatios(R, { x, y, boy, f, yas, poz: 'dur', ruzgar: .12 * Math.sin(t * 1.2 + i), basEgim: .04 * Math.sin(t * .7 + i * 2) }); return; }
-    const K = KISI.yap({ ...F_HYP, x, y, boy, f, yas }); KAGIT.yat(R, K.koyu.l, [x, y], ol, { izTaban: true, iz, izKat: 3, ustKat: 4, vIz: .9, yan: .2 * f });
+    const K = KISI.yap({ ...F_HYP, x, y, boy, f, yas }); KAGIT.yat(R, K.koyu.l, [x, y], ol, { izTaban: true, iz, izKat: 3, ustKat: 4, vIz: .54, yan: .2 * f });
     if (ol >= 1) { const u = E.in2(clamp((A - i * .08) / .55)), dy = -(y - ky + 24) * u, dx = (i ? 40 : -30) * u; R.kat(4, 1, .6); R.klipYol(H_P.rect(-1200, ky + 2, 4400, 900));
       R.koyu({ l: H_bas(K.koyu.l, y, .06, .04 * f, dx, dy) }, { pay: 2, payA: .4 }); R.klipBitir(); } });
 }, { hypatios: [360, 460, 1200, 300], olduruluyor: [640, 360, 640, 600], atiliyor: [640, 520, 700, 420] },
