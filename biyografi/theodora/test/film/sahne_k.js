@@ -282,11 +282,11 @@ const K_MOZ = (() => { let D = null;
   }
   return { kur, ciz };
 })();
-pf('P138', (R, st) => { const t = st.t, B = K_B('P138'), lt = t - B, D = K_MOZ.kur(), yz = ey(st, 'yuzu', .5, E.out3), mo = ey(st, 'mozaik', .3, E.out3), se = ey(st, 'sehirde', .5, E.out3), tc = ey(st, 'tac', .35, E.out3), si = ey(st, 'sirtinda', .5, E.out3), gc = E.io2(clamp((lt - 2.85) / 1.1));
+pf('P138', (R, st) => { const t = st.t, B = K_B('P138'), lt = t - B, D = K_MOZ.kur(), yz = ey(st, 'yuzu', .32, E.out3), mo = ey(st, 'mozaik', .3, E.out3), se = ey(st, 'sehirde', .5, E.out3), tc = ey(st, 'tac', .35, E.out3), si = ey(st, 'sirtinda', .5, E.out3), gc = E.io2(clamp((lt - 2.85) / 1.1));
   const { ox, oy } = D, hx = lerp(lerp(ox + 90, ox + 20, yz) + 24 * Math.sin(t * .7), 980, gc), hy = lerp(lerp(oy + 250, oy - 40, yz), 600, gc);
   R.havuz(hx, hy, lerp(380, 1150, gc), { kar: lerp(.4, .34, gc), isi: lerp(.32, .16, gc), renk: '255,222,176' });
   K_MOZ.ciz(R, { yk: .45 + .55 * yz, oturt: mo, altin: se, tac: tc, manto: .12 + .88 * si });
-}, (() => { const D = K_MOZ.kur(), { ox, oy } = D, [bx, by] = D.bas, b = D.bos || { cx: ox, cy: oy }; return { yuzu: [ox - 170, oy - 10, 360, 160], mozaik: [b.cx - 30, b.cy - 34, 70, 70], sehirde: [330, 780, 330, 320], tac: [bx - 100, by - 100, 200, 90], sirtinda: [ox - 220, oy + 160, 440, 520] }; })(),
+}, (() => { const D = K_MOZ.kur(), { ox, oy } = D, [bx, by] = D.bas, b = D.bos || { cx: ox, cy: oy }; return { yuzu: [ox - 170, oy - 10, 360, 160], mozaik: [b.cx - 50, b.cy - 80, 150, 140], sehirde: [330, 780, 330, 320], tac: [bx - 100, by - 100, 200, 90], sirtinda: [ox - 220, oy + 160, 440, 520] }; })(),
   (() => { const { ox, oy } = K_MOZ.kur(); return [[0, { x: ox + 40, y: oy + 212, z: 2.6 }], [K_k('P138', 2.85), { x: ox + 34, y: oy + 205, z: 2.9 }, E.lin], [K_k('P138', 3.42), { x: 975, y: oy + 430, z: 1.55 }, E.io2], [K_k('P138', 3.95), { x: 980, y: 545, z: 1.02 }, E.io2], [1, { x: 978, y: 548, z: 1.0 }, E.lin]]; })());
 
 // ═══ P140 (576,46; 6,27 sn) yakın: Savaşlar sayfası (temiz açık sayfa, nesne): yastık üstünde diadem kesiği (açık bant, tek merkezi mor taş, iki kısa koyu pendilia); altında silik bir satır.
