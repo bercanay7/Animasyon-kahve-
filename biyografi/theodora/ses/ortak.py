@@ -85,7 +85,12 @@ def yanki(x, sure=2.4, tau=.55, kuru=.85, islak=.3, seed=7, on=.025):
 def oku(p):
     with wave.open(str(p)) as w:
         sr = w.getframerate(); ch = w.getnchannels(); sw = w.getsampwidth(); d = w.readframes(w.getnframes())
-    x = np.frombuffer(d, dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float32) / (32768. if sw == 2 else 2 ** 31)
+    if sw == 3:
+        b = np.frombuffer(d, np.uint8).reshape(-1, 3).astype(np.int32)
+        v = b[:, 0] | (b[:, 1] << 8) | (b[:, 2] << 16); v = np.where(v >= 1 << 23, v - (1 << 24), v)
+        x = v.astype(np.float32) / (1 << 23)
+    else:
+        x = np.frombuffer(d, dtype={2: np.int16, 4: np.int32}[sw]).astype(np.float32) / (32768. if sw == 2 else 2 ** 31)
     x = x.reshape(-1, ch)
     assert sr == SR, sr
     return x
