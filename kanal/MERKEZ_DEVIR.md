@@ -1,6 +1,6 @@
 # Merkez devri (13 Aralık 2026)
 
-Kullanıcının kararı (13 Aralık, "olur"): merkez sohbet defalarca özetlendi, yeni sohbette sürer. **Eski merkez: `session_01DiDBP9eXwb1RxGfLs8Jw9m`** (boşta; ona iş gönderilmez). Yeni merkez bu dosyayı ilk iş okur. Önceki devir notu: `kanal/arsiv/MERKEZ_DEVIR_2026-12-05.md` (5 Aralık kararları hâlâ geçerli; oradaki takvim eskidir).
+Kullanıcının kararı (13 Aralık, "olur"): merkez sohbet defalarca özetlendi, yeni sohbette sürer. **Eski merkez: `session_01DiDBP9eXwb1RxGfLs8Jw9m`** (boşta; ona iş gönderilmez). **Yeni merkez: `session_01DiDBPC3jX6wY4PK4ERwZ8e`** ("Zaman Kuryesi: merkez (13 Aralık devri)"). Yeni merkez bu dosyayı ilk iş okur. Önceki devir notu: `kanal/arsiv/MERKEZ_DEVIR_2026-12-05.md` (5 Aralık kararları hâlâ geçerli; oradaki takvim eskidir).
 
 **Yeni düzen (kullanıcının onayı, 13 Aralık):** merkez her büyük videonun teslimi ya da yaklaşık bir hafta sonra yenilenir. Bağlam kısa kalır; her şey dosyada durduğu için devir ucuzdur. Devirde: bu dosya yeniden yazılır, eskisi `kanal/arsiv/`'e gider, zamanlanmış görevler yeni merkeze taşınır, eskiler kapatılır (silinmez).
 
@@ -18,7 +18,7 @@ Merkez başkandır: takvim, seri ve video sohbetlerinin yönetimi, ölçüm ve k
 Sokrates 13 Ara (yayında) · Epiktetos 16 · Seneca 19 · Marcus 22 (Marcus Shorts 21 Ara 20:00) · Aristoteles 25 · derleme 28 · Stanford 31 Ara · Lale 2 Oca · **Theodora 5 Oca salı** · seri-2 ilk bölüm 7 Oca.
 
 ## Zamanlanmış görevler
-- **Yeni merkeze taşındı (13 Aralık):** filozof bölümleri, derleme, Dune, Ölümsüzlük, Theodora 48. saat/7. gün ölçümleri; 18 Aralık Dune vizyon talep ölçümü; yayın günü bağlantıları (16, 19, 22, 25, 28, 31 Ara; 2, 5, 7 Oca); 21 Aralık şerit kararı. **5 Ocak Theodora bağlantısı yeni eklendi** (Lale'nin bitiş ekranına Theodora; Theodora listeye).
+- **Yeni merkeze taşındı (13 Aralık; 27 görev yeni merkeze bağlı, eski merkezdeki 26 kopya kapatıldı, silinmedi):** filozof bölümleri, derleme, Dune, Ölümsüzlük, Theodora 48. saat/7. gün ölçümleri; 18 Aralık Dune vizyon talep ölçümü; yayın günü bağlantıları (16, 19, 22, 25, 28, 31 Ara; 2, 5, 7 Oca); 21 Aralık şerit kararı. **5 Ocak Theodora bağlantısı yeni eklendi** (Lale'nin bitiş ekranına Theodora; Theodora listeye).
 - Eski bir merkezde (`session_01DiDBPAhJQvYEstPHa6BVuB`) kendi başına çalışanlar: Stanford 48/7 (2, 7 Oca), Lale 48/7 (4, 9 Oca). Yeni ölçüm sohbeti açarlar; sonuç depoya yazılır.
 - Kullanıcının kişisel görevleri (sabah özeti, günlük araştırma, Marcus Shorts sabit yorum hatırlatması) başka bir sohbete bağlı; dokunulmaz.
 
