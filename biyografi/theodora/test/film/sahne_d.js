@@ -80,10 +80,10 @@ function D_cift(R, t, o = {}) { const { x, y, w, h } = D_CF, gr = o.gir ?? 1; if
   D_just(R, { x: X(140), y: zy, boy: 196, f: 1, sapka: null, basEgim: .03 * Math.sin(t * .8 + 1), ruzgar: .15 * Math.sin(t * 1.1) }, { isik: o.isik ?? .4 });
   D_theo(R, { x: X(268), y: zy, boy: 184 * (1 + .006 * Math.sin(t * 1.6)), f: (o.don ?? 0) > .5 ? 1 : -1, ruzgar: .14 * Math.sin(t * 1.3 + 2), basEgim: .03 * Math.sin(t * .9) }, { kurd: 1 });
   R.klipBitir(); R.cizgi(kart, 5, .3, .85); }
-// imparatoriçe Euphemia (merkez, Fable 13 Aralık: silueti Theodora'nınkiyle neredeyse aynıydı): yukarı genişleyen, düz tepeli yüksek taç (modius; diş, haç ve tepe süsü yok; okre bant tacın kenarı)
+// imparatoriçe Euphemia (merkez, Fable 13 Aralık: silueti Theodora'nınkiyle neredeyse aynıydı): yukarı açılan, üç yuvarlak dilimli taç (sivri diş, haç ve tepe süsü yok; okre bant tacın kenarı)
 // + omuzdan eteğe genişleyen kaskatı uzun pelerin; dik duruş, çene hafif kalkık. Mor yok (mor yalnız Theodora). Döner { k, l }: l pelerin + gövde + taç (KAGIT.yat'a da verilir)
 function D_euphYap(o) { const q = { cins: 'k', yas: .74, donem: '532', sapka: 'tac532', sac: 'topuz', basEgim: -.04, ...o }, k = KISI.yap(q), S = k.boy, r = KISI.yt('basR', q.yas) * S, [bx, by] = k.bas, [ox, oy] = k.omuz, f = q.f || 1, P = YOL;
-  const tac = P.poly([[bx - .8 * r, by - .52 * r], [bx + .8 * r, by - .52 * r], [bx + 1.0 * r, by - 1.78 * r], [bx + .34 * r, by - 1.7 * r], [bx - .34 * r, by - 1.7 * r], [bx - 1.0 * r, by - 1.78 * r]]);
+  const tac = P.P(q => { const X = v => bx + v * r, Y = v => by + v * r; q.moveTo(X(-.8), Y(-.52)); q.lineTo(X(.8), Y(-.52)); q.lineTo(X(1.08), Y(-1.3)); q.quadraticCurveTo(X(.74), Y(-1.66), X(.36), Y(-1.32)); q.quadraticCurveTo(X(0), Y(-1.72), X(-.36), Y(-1.32)); q.quadraticCurveTo(X(-.74), Y(-1.66), X(-1.08), Y(-1.3)); q.closePath(); });   /* üç yuvarlak dilimli, yukarı açılan taç (silindir şapka ya da fes okunmasın; sivri diş yok) */
   const pel = P.poly([[ox - f * .02 * S - .12 * S, oy + .004 * S], [ox - f * .02 * S + .12 * S, oy + .004 * S], [ox + .165 * S, q.y - .012 * S], [ox - .165 * S, q.y - .012 * S]]);
   return { k, l: [pel, ...k.koyu.l, tac] }; }
 function D_euph(R, o, m = {}) { const { k, l } = D_euphYap(o); R.koyu({ l }, { renk: m.renk, payA: m.payA }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .004));
@@ -247,7 +247,7 @@ pf('P037', (R, st) => { const t = st.t, k = ey(st, 'kapatiyor', .6, E.io2), r1 =
 pf('P038', (R, st) => { const t = st.t, lt = t - st.at, ka = ey(st, 'karisi', .35), im = ey(st, 'imparatorice', .4), bu = ey(st, 'bu', .5, E.lin), kr = ey(st, 'karsi', .3);
   R.havuz(lerp(700, 960, im), 520, 1200, { kar: .3, isi: .12, renk: '255,226,180', parla: { x: 560, y: 300, r: 120, a: .3 * im } });
   D_sayfa(R, { tohum: 11 }); R.kat(1, .95, .3); BSET.belge(R, 200, 120, 1600, 860, { a: .3, tohum: 6 }); R.ton(YOL.rect(250, 860, 1450, 10), .5, 1, { kenar: false });
-  // sol yarı: imparatoriçe Euphemia (yaşlıca kadın, tam boy kesik); başörtüsü yok, yüksek düz tepeli taç (bandı alın hattında okre), taşı koyu
+  // sol yarı: imparatoriçe Euphemia (yaşlıca kadın, tam boy kesik); başörtüsü yok, yukarı açılan dilimli taç (bandı alın hattında okre), taşı koyu
   R.kat(3, 1, .8); if (ka > 0) D_euph(R, { x: 560, y: 860 + (1 - ka) * 30, boy: lerp(720, 640, E.out2(ka)), f: 1, basEgim: -.02 - .06 * im }, { bantA: lerp(.35, 1, im) * ka, tas: .14, tasA: im * ka, payA: ka });   /* D_euph: yüksek taç + kaskatı pelerin (Theodora'dan ayrılsın); `imparatoriçe`de çenesi kalkar */
   // sağ yarı: P037 kapısı (küçük kesik) + birinci sürgü (titrer) + ikinci sürgü
   R.kat(2, 1, .7); const kx = 1150, ky = 860, kw = 300, kh = 520; D_kapi(R, kx, ky, kw, kh, 0, .5); D_tablionK(R, kx + 95, ky - kh * .52, .68, 1); D_sacak(R, kx + 215, ky - kh * .78, .6, 1);
