@@ -213,7 +213,7 @@ pf('P098', (R, st) => { const t = st.t, lt = fT(t) - st.at, ul = ey(st, 'ulasiyo
   R.kat(1, .7, .4); R.ton(H_P.rect(700, 120, 2600, zy - 120), .46, 1, { kw: 3 }); for (let k = 0; k < 4; k++) R.cizgi(H_P.poly([[700, 170 + k * 60], [3300, 170 + k * 60]], false), 4, .3, .7);
   { const fig = []; for (let k = 0; k < 4; k++) for (const F of figurSirasi([[720, 160 + k * 60], [3300, 160 + k * 60]], 9 + k, 980 + k, { sik: 2.3, yj: .9, bas: true, bosluk: .2 })) fig.push(F); R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 }); }
   R.ton(H_P.rect(900, 420, 2400, zy - 420), .52, 1, { kw: 4 }); for (let k = 0; k < 6; k++) R.cizgi(H_P.poly([[900, 470 + k * 76], [3300, 470 + k * 76]], false), 1.5, .44, .4);
-  D_kapi(R, kx, zy, kw, kh, 0, .3, .12);
+  { const lo = E.out3(clamp(L / .4)); D_kapi(R, kx, zy, kw, kh, 0, lerp(.26, .5, lo), .12); if (lo > 0) E_dol(R, H_P.rect(kx, zy - kh, kw, kh), 'rgba(255,214,150,.35)', lo, 0); }   /* `Locaya`da loca kapısı yandan ışık alır */
   // revak: kalın ayaklar + yuvarlak kemerler (sol), içi gölge
   R.kat(2, .9, .5); R.ton(H_P.P(q => { q.rect(-900, 260, 1700, zy - 240); for (const x of [-560, -160, 240]) H_kemerDelik(q, x, zy + 20, 320, 360); }), .38, 1, { kw: 4 });
   R.ton(H_P.rect(-1200, zy, 4400, 600), .6, 1, { kenar: false }); for (let i = -10; i < 20; i++) R.cizgi(H_P.poly([[i * 160, zy], [i * 160 - 260, 1400]], false), 1.4, .48, .35);
@@ -225,7 +225,7 @@ pf('P098', (R, st) => { const t = st.t, lt = fT(t) - st.at, ul = ey(st, 'ulasiyo
   // Hypatios'un adamları: kapının önünde, kalkanlar `kapalı`da yan yana kapanır
   R.kat(4, 1, .7); for (const [x0, x1, f] of [[kx - 90, kx + 40, 1], [kx + kw + 90, kx + kw - 40, -1]]) H_asker(R, { x: lerp(x0, x1, ka), y: zy + 10, boy: 360, f, poz: 'dur', mig: false, kalkan: true, ruzgar: .15 * Math.sin(t * 1.5 + x0) });
   // akan duman; `Locaya`da kapının önünden bir şerit geçer
-  R.kat(5, 1, 0); if (L > 0 && L < 1.4) { const u = L / 1.4, cx = lerp(1150, 2100, E.out2(u)); R.ton(H_P.sp(Array.from({ length: 12 }, (_, j) => { const an = j / 12 * TAU, q = .8 + .2 * Math.sin(j * 2.3); return [cx + Math.cos(an) * 360 * q, 700 + Math.sin(an) * 110 * q]; }), true, .9), .64, .85 * Math.min(1, u * 8) * (1 - clamp((u - .7) / .3)), { kenar: false }); }
+  /* v3: `Locaya`daki yarı saydam duman şeridi kalktı (kama biçimli açık leke okunmuyordu); yerine loca kapısı ışık alır */
 }, { ulasiyor: [260, 280, 560, 640], locaya: [980, 520, 760, 380], kucuk: [1080, 360, 700, 600] },
   [[0, { x: 960, y: 560, z: 1.0 }], ['@kucuk', { x: 990, y: 565, z: 1.02 }, E.lin], ['@kucuk+0.55', { x: 1430, y: 700, z: 1.42 }, E.out3], [1, { x: 1440, y: 704, z: 1.46 }, E.lin]]);
 
@@ -436,15 +436,15 @@ pf('P108', (R, st) => { const t = st.t, lt = fT(t) - st.at, H = fT(t) - E_(st, '
   const kopuk = (d, x0, x1, tohum, h0 = 140) => { if (d <= 0 || d > 1.6) return; const r = rng(tohum); for (let k = 0; k < 3; k++) { const cx = lerp(x0, x1, (k + .5) / 3) + (r() - .5) * 120, hh = h0 * (.7 + r() * .5) * Math.sin(Math.PI * clamp(d / 1.4)), a = 1 - clamp((d - .7) / .9);
       if (hh < 2) continue; const pts = []; for (let j = 0; j <= 12; j++) { const u = j / 12, rr = .85 + .15 * Math.sin(j * 1.3 + k); pts.push([cx + (u - .5) * 300 * (1 + .3 * d), ky + 8 - hh * Math.pow(Math.sin(Math.PI * u), .45) * rr * .7]); }
       R.ton(H_P.sp(pts, true, .8), .93, .9 * a, { kenar: false }); for (let i = 0; i < 6; i++) R.ton(H_P.ell(cx + (r() - .5) * 220, ky - hh * (.6 + r() * .6) - d * 30, 6 + r() * 8, 5 + r() * 6), .94, .8 * a, { kenar: false }); } };   /* sıçrama: dalga kenara vurur, düzensiz köpük kalkar ve iner */
-  R.kat(3, 1, 0); kopuk(Dz, 560, 1500, 108, 200);   /* v2: sıçrama yalnız `denize`de (önceden `Hypatios`ta başlayıp `öldürülüyor`a taşıyordu) */
+  R.kat(3, 1, 0); kopuk(Dz * 1.9, 560, 1500, 108, 200);   /* v2: sıçrama yalnız `denize`de (önceden `Hypatios`ta başlayıp `öldürülüyor`a taşıyordu) */
   // iki figür: `Hypatios`ta duvarın gölgesinden yarım adım ışığa; `öldürülüyor`da yatar (KAGIT.yat dili: kâğıt tabanına yatar, taşta taban izi kalır;
   // v2: yatan kâğıt yerde siluet olarak kalır, baş ve omuz konturu seçilir); `atılıyor`da dalga rıhtımın üstüne yayılır, çekilince yalnız izler kalır
-  const sel = clamp((Dz - .22) / .45), cek = clamp((Dz - .95) / .75), selY = ky + 4 + (Math.max(...H_IKI.map(o => o.y)) + 30 - ky) * E.out2(sel) * (1 - E.in2(cek));
+  const sel = clamp((Dz - .02) / .25), cek = clamp((Dz - .27) / .45),   /* v3: `denize`de örter, 0,45 sn'de çekilir; izler kesmeden önce ≥ 0,8 sn sakin */ selY = ky + 4 + (Math.max(...H_IKI.map(o => o.y)) + 30 - ky) * E.out2(sel) * (1 - E.in2(cek));
   H_IKI.forEach(({ x: x0, y, boy, f, yas }, i) => { const x = x0 + f * 22 * hy, iz = HIPO.tabanIz(x + f * 6, y + 2, boy * .13, 12, 31 + i);
     if (ol <= 0) { R.kat(4, 1, .7); F_hypatios(R, { x, y, boy, f, yas, poz: hy > 0 && hy < 1 ? 'yuru' : 'dur', go: hy > 0 && hy < 1 ? 1 : 0, faz: hy * .5, isik: lerp(.4, 1, hy), ruzgar: .12 * Math.sin(t * 1.2 + i), basEgim: .04 * Math.sin(t * .7 + i * 2) }); return; }
     const K = KISI.yap({ ...F_HYP, x, y, boy, f, yas }), k = E.io2(ol), M = new DOMMatrix().translate(x, y).scale(1, lerp(1, .7, k)).rotate(-f * 88 * k).translate(-x, -y);
     R.kat(3, 1, 0); R.ton(iz, .54, E.out2(clamp(ol * 1.4)), { kw: 2 });   /* taban izi (taştan koyu) */
-    if (Dz < .6) { R.kat(4, 1, 0); R.koyu({ l: K.koyu.l.map(q => yolMat(q, M)) }, { pay: 3, payA: .55 }); } });   /* yatan siluet; dalga üstünü örtünce kalkar (süzülme ve gölge yok) */
+    if (Dz < .2) { R.kat(4, 1, 0); R.koyu({ l: K.koyu.l.map(q => yolMat(q, M)) }, { pay: 3, payA: .55 }); } });   /* yatan siluet; dalga üstünü örtünce kalkar (süzülme ve gölge yok) */
   // rıhtıma yayılan dalga (opak köpük örtüsü): `atılıyor`da kenardan yayılır, çekilir
   if (sel > 0 && cek < 1) { R.kat(5, 1, 0); const pts = []; for (let j = 0; j <= 24; j++) { const u = j / 24, xx = lerp(300, 1700, u); pts.push([xx, selY + Math.sin(u * 17 + t * 3) * 10 - Math.sin(Math.PI * u) * 20]); }
     R.ton(H_P.sp([[300, ky - 6], [1700, ky - 6], ...pts.reverse()], true, .6), .9, .95, { kenar: false }); R.cizgi(H_P.sp(pts, false, .7), 4, .96, .9); }
