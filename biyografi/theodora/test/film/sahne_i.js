@@ -55,7 +55,7 @@ function I_kizak(R, u) { const { rx0, rx1, ry0, ry1, tx1, ty } = I_YK, a0 = Math
   const k = clamp(u * 1.08), x = lerp(rx1 - 80, tx1 - 130, E.in2(k)), y = k < .86 ? lerp(ry0 + 4, ry1 - 6, E.in2(k / .86)) : lerp(ry1 - 6, ty - 34, E.out2((k - .86) / .14)), a = k < .86 ? a0 : lerp(a0, 0, E.out2((k - .86) / .14)), otur = u >= 1 ? 0 : 0;
   R.kat(4, 1, .6); const c = Math.cos(a), s = Math.sin(a);
   R.ton(I_blok(x, y, 230, 18, a), .22, 1, { kw: 2 });   // kızak (alçak, koyu ahşap)
-  R.ton(I_blok(x, y - 16 * c, 200, 92, a), .82, 1, { kw: 4 }); R.cizgi(I_blok(x, y - 16 * c, 200, 92, a), 3, .3, .8); R.cizgi(I_P.poly([[x - 90 * c + 16 * s, y - 16 * c - 90 * s - 40], [x + 90 * c + 16 * s, y - 16 * c + 90 * s - 40]], false), 2, .48, .6);
+  R.ton(I_blok(x, y - 16 * c, 210, 84, a), .5, 1, { kw: 4 }); R.ton(I_blok(x + s * 64, y - 16 * c - 64 * c, 210, 20, a), .66, 1, { kenar: false }); for (const d of [-40, 30]) R.cizgi(I_P.poly([[x + d * c + s * 20, y - 16 * c + d * s - 20 * c], [x + d * c + s * 58 + 6, y - 16 * c + d * s - 58 * c]], false), 1.6, .38, .6);   /* kesme taş: üst yüz açık, yontu izleri */ R.cizgi(I_P.poly([[x - 90 * c + 16 * s, y - 16 * c - 90 * s - 40], [x + 90 * c + 16 * s, y - 16 * c + 90 * s - 40]], false), 2, .48, .6);
   return [x, y]; }
 // P109 (454,29; 6,40 sn) geniş → orta. Yıkıntının yeri, açık gök, kül tozu (duman yok). `otuz`da duvar parçasının gölgesi yerde yay çizerek döner (gün ölçeği, ≤ 2 döngü/sn; ~1,3 sn).
 // Kamera Jüstinyen'e iter (orta). `yanan`da kömürleşmiş kirişin yanına gelip durur: ayağının dibinden kül kalkar. `yeni`de temelin üstüne ölçü ipi gerilir (alt orta).

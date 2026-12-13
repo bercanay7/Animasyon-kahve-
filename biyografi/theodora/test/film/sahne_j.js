@@ -73,6 +73,21 @@ function J_serit(R, sx, a = .12, y0 = 160, y1 = 1200) { const g = R.g(); R.ton(J
 function J_kusak(R, k, f, a) { if (a <= .01) return; const S = k.boy, oy = k.omuz[1], bx = k.bas[0], x1 = bx + f * S * .05, y1 = oy + S * .01, x2 = bx - f * S * .06, y2 = oy + S * .3, d = S * .008;
   D_ust(R, J_P.poly([[x1 - d, y1], [x1 + d, y1 + d * .4], [x2 + d, y2], [x2 - d, y2 - d * .4]]), J_OKRE, a); }
 
+// gemi (P120; G–H okuması: terazi okunmasın): asimetrik gövde (pruva kalkık, sivri; kıç küt), su çizgisi, dik direk, kıça yakın alçak / pruvaya yüksek eğik seren (direğe üst üçte birinden, ortadan değil),
+// serende kalın koyu sarılı yelken kütlesi; k (0..1): yelken açılıp rüzgârla kabarır (üçgen latin yelken); direkten pruva ve kıça iki halat
+function J_gemi(R, x, y, s, t, f = 1, k = 0) { const P = J_P, X = v => x + v * s * f, Y = v => y - v * s, sal = Math.sin(t * 1.1) * 2 * s;
+  const govde = P.sp([[X(-92), Y(30) + sal], [X(-90), Y(6)], [X(-60), Y(-6)], [X(60), Y(-6)], [X(104), Y(18)], [X(130), Y(58) + sal], [X(116), Y(52) + sal], [X(80), Y(30) + sal], [X(-86), Y(34) + sal]], true, .5);
+  const dx = X(-8), dTop = Y(250), direk = P.poly([[dx - 3 * s, Y(30)], [dx + 3 * s, Y(30)], [dx + 2 * s, dTop], [dx - 2 * s, dTop]]);
+  const s0 = [X(-120), Y(170)], s1 = [X(124), Y(345)], kl = 4 * s, n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * kl, ny = n[1] / nl * kl;
+  const seren = P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
+  R.cizgi(P.poly([[dx, dTop + 4 * s], [X(128), Y(56)]], false), 1.6 * s, .26, .8); R.cizgi(P.poly([[dx, dTop + 4 * s], [X(-90), Y(30)]], false), 1.6 * s, .26, .8);   /* halatlar */
+  const kE = E.out2(clamp(k)), bel = Y(36);
+  if (kE > .02) { const sw = Math.sin(t * 1.6) * 4 * s, gb = (20 + 22 * kE) * s; R.ton(P.sp([[s0[0], s0[1]], [lerp(s0[0], s1[0], .5) + gb * .5 * f + sw, lerp(s0[1], s1[1], .5) + gb], [s1[0], s1[1]], [lerp(X(-60), X(110), .55) + gb * .8 * f + sw, lerp(bel, Y(170), 1 - kE)]], true, .5), .66, kE, { kw: 2 }); }   /* açılan latin yelken */
+  R.koyu({ l: [govde, direk, seren] }, { pay: 3, payA: .4 });
+  if (kE < .98) { const q = []; for (let i = 0; i <= 8; i++) { const u = .06 + i / 8 * .82; q.push([lerp(s0[0], s1[0], u), lerp(s0[1], s1[1], u) + (14 + 12 * Math.sin(u * Math.PI)) * s]); } for (let i = 8; i >= 0; i--) { const u = .06 + i / 8 * .82; q.push([lerp(s0[0], s1[0], u), lerp(s0[1], s1[1], u) - 5 * s]); }
+    R.ton(P.sp(q, true, .5), .2, 1 - kE, { kw: 2 }); }   /* sarılı yelken kütlesi (kalın, koyu) */
+  R.cizgi(P.sp([[X(-110), y + 4 * s], [X(0), y + 1 * s], [X(140), y + 4 * s]], false, .6), 2.2 * s, .3, .7); R.cizgi(P.poly([[X(-80), y + 12 * s], [X(60), y + 12 * s]], false), 1.4 * s, .44, .5); }   /* su çizgisi */
+
 // ═══ P116 (477,55; 6,56 sn) orta → geniş (P116 + P117): Theodora pencerenin önünde (diz üstü; diadem, uzun VURGU manto, geniş yaka); perde kıpırdar. `yıl`da orta pencerede uzak 537 kubbesi ışık alır;
 // kamera salona geri çekilir; `üç`te üç yüksek pencere birlikte ışık alır, salon aydınlanır; `memurlar`da memurlar küme hâlinde soldan yürüyerek girer (sıra değil); `göreve` (çapa atıldı) küme durur, kuşaklar ışık alır ═══
 const J_PEN = [[470, 650], [870, 1050], [1270, 1450]], J_PY = [210, 730];
@@ -124,7 +139,7 @@ pf('P119', (R, st) => { const t = st.t, lt = t - st.at, uc = ey(st, 'uc', .5, E.
 
 // ═══ P120 (493,94; 6,41 sn) geniş: gündüz başkent, ortada 537 kubbesi, limanda gemiler, saray penceresi boş. `tarihi`nde limandaki yelkenler kabarır (alt); `binalar`da kubbe ve çevresi ışık alır (orta);
 // `İkisinde` karenin iki yanından iki temiz cilt kenarı girer, şehri çerçeveler; `övülüyor`da sağ cildin sayfasında küçük, ayakta VURGU mantolu portre kesiği ışık alır (yüzsüz) ═══
-pf('P120', (R, st) => { const t = st.t, ta = ey(st, 'tarihi', .45, E.out2), bi = ey(st, 'binalar', .5, E.out2), ik = ey(st, 'ikisinde', .32, E.out3), ov = ey(st, 'ovuluyor', .45, E.out2), P = J_P;
+pf('P120', (R, st) => { const t = st.t, ta = ey(st, 'tarihi', .5, E.lin), bi = ey(st, 'binalar', .5, E.out2), ik = ey(st, 'ikisinde', .32, E.out3), ov = ey(st, 'ovuluyor', .45, E.out2), P = J_P;
   R.havuz(lerp(900, 980, bi), 380, 1700, { kar: .22, isi: .08, renk: '255,232,196' });
   R.kat(0, .3, 0); R.tonGrad(P.rect(-700, -500, 3300, 1300), .66, .84, -100, 640);
   R.kat(1, .5, .3); E_catilar(R, -400, 2400, 560, 31, { v: .58, h: 40 }); R.sis(.25, '220,206,180');
@@ -137,7 +152,7 @@ pf('P120', (R, st) => { const t = st.t, ta = ey(st, 'tarihi', .45, E.out2), bi =
   // liman: su + gemiler (yelken kabarır)
   R.kat(3, .9, .5); R.tonGrad(P.rect(-700, 660, 3300, 700), .5, .36, 660, 1080); R.ton(P.rect(-700, 652, 3300, 14), .3, 1, { kenar: false });
   for (let i = 0; i < 14; i++) { const x = (i * 173 + t * 20) % 2200 - 140, y = 720 + (i % 4) * 70; R.cizgi(P.sp([[x - 30, y], [x - 10, y - 6], [x + 10, y], [x + 30, y - 6]], false, .8), 2, .62, .5); }
-  for (const [gx, gy, gs, gf] of [[460, 780, 26, 1], [800, 840, 34, -1], [1380, 810, 30, 1]]) GEMI.ciz(R, gx, gy, gs, t, { pay: 3, f: gf, gevsek: lerp(.05, 1, ta), yelkenV: lerp(.56, .72, ta) });
+  for (const [gx, gy, gs, gf, ph] of [[460, 790, .8, 1, 0], [820, 850, 1.05, -1, .4], [1380, 820, .9, 1, .8]]) J_gemi(R, gx, gy, gs, t + ph, gf, ta);
   // iki temiz cilt kenarı (Savaşlar, Binalar): iki yandan girer, şehri çerçeveler (ekrana sabit)
   R.kat(6, 0, .8); const dx = (1 - ik) * 420;
   for (const [x0, yon] of [[-dx, -1], [1920 - 330 + dx, 1]]) { if (ik <= 0) break; const w = 330, kx = yon < 0 ? x0 + w : x0;
@@ -146,7 +161,7 @@ pf('P120', (R, st) => { const t = st.t, ta = ey(st, 'tarihi', .45, E.out2), bi =
   if (ik > 0) { const x0 = 1920 - 330 + dx, cx = x0 + 165; R.kat(7, 0, .6); R.ton(P.rect(cx - 90, 330, 180, 360), lerp(.8, .9, ov), 1, { kw: 2 });
     theo(R, { x: cx, y: 670, boy: 320, f: -1, poz: 'dur' }, lerp(.2, 1, ov), true); if (ov > 0) R.isik(cx, 470, 220, .45 * ov);
     J_dol(R, P.rect(cx - 92, 328, 184, 364), 'rgb(70,54,38)', 0, .62 * (1 - ov)); }
-}, { tarihi: [660, 560, 300, 320], binalar: [780, 380, 380, 220], ikisinde: [0, 0, 1920, 1080], ovuluyor: [1660, 330, 200, 360] },
+}, { tarihi: [700, 540, 300, 320], binalar: [780, 380, 380, 220], ikisinde: [0, 0, 1920, 1080], ovuluyor: [1660, 330, 200, 360] },
   [[0, { x: 960, y: 600, z: 1.06 }], ['@binalar-0.6', { x: 960, y: 560, z: 1.07 }, E.lin], ['@ikisinde-0.5', { x: 960, y: 548, z: 1.08 }, E.lin], [1, { x: 960, y: 530, z: 1.08 }, E.lin]]);
 
 // ═══ P121 (500,35; 4,83 sn) ayrıntı: koyu ipli kodeks (P025'teki), mum ışığı. `yayımlamıyor`da ip bir kez daha sıkılır (sol); `kızı`nda ip çözülür, kapak açılır: sayfada üç kızın kâğıt kesikleri (P020 düzeni; orta);
@@ -207,16 +222,18 @@ pf('P124', (R, st) => { const t = st.t, lt = t - st.at, du = ey(st, 'duydugunu',
   R.kat(0, .8, 0); SAYFA.zemin(R, -200, -200, 2320, 1480, 1, { v: .84, tohum: 41 });
   R.kat(1, .9, .3); for (let i = 0; i < 11; i++) SAYFA.satir(R, 1260, 180 + i * 62, 340 - (i * 57 % 140), 1, .32);
   // kemer aralığı: kesik kemer çerçevesi (koyu), içi sayfa
-  R.kat(2, 1, .7); const ax = 500, ay = 260, aw = 660, ah = 640;
-  R.koyu(J_P.P(q => { q.rect(ax - 60, ay - 50, aw + 120, ah + 70); q.moveTo(ax, ay + ah); q.lineTo(ax + aw, ay + ah); q.lineTo(ax + aw, ay + aw / 2); q.arc(ax + aw / 2, ay + aw / 2, aw / 2, 0, Math.PI, true); q.closePath(); }), { pay: 4, payA: .4 });
-  R.tonGrad(J_P.P(q => { q.moveTo(ax, ay + ah); q.lineTo(ax + aw, ay + ah); q.lineTo(ax + aw, ay + aw / 2); q.arc(ax + aw / 2, ay + aw / 2, aw / 2, 0, Math.PI, true); q.closePath(); }), .36, .7, ay, ay + ah * .8); R.ton(J_P.rect(ax, ay + ah - 20, aw, 20), .4, 1, { kenar: false });   /* kemer içi üstte koyu: başın üstünde açık yay okunmasın */
-  // tanık: `duyduğunu`da başını sağa (sesin yönüne) çevirir, yarım adım
-  R.kat(3, 1, .8); { const don = du > .5; D_kisi(R, { ...DAN, yas: .66, x: ax + aw * .3 + 16 * du, y: ay + ah - 20, boy: 380, f: don ? 1 : -1, poz: 'dur', basEgim: don ? -.06 : .1 }, { pay: 4 }); }
+  R.kat(2, 1, .7); const ax = 420, ay = 260, aw = 560, ah = 640, kemer = J_P.P(q => { q.moveTo(ax, ay + ah); q.lineTo(ax + aw, ay + ah); q.lineTo(ax + aw, ay + aw / 2); q.arc(ax + aw / 2, ay + aw / 2, aw / 2, 0, Math.PI, true); q.closePath(); });
+  R.ton(J_P.P(q => { q.rect(ax - 60, ay - 50, aw + 480, ah + 70); }), .5, 1, { kw: 4 }); R.cizgi(J_P.poly([[ax - 60, ay + ah - 260], [ax + aw + 420, ay + ah - 260]], false), 3, .38, .6);   /* duvar (taş tonu, açık) */
+  R.ton(kemer, .14, 1, { kw: 4 }); R.cizgi(kemer, 10, .34, .9);   /* kemer aralığı içi koyu: başın arkasında açık yay yok */
+  R.ton(J_P.rect(ax - 60, ay + ah - 20, aw + 480, 40), .4, 1, { kenar: false });
+  /* tanık: kemerin sağında, duvarın önünde, gövdesinin yarısı kemer sövesinin arkasında; aralıktan içeri bakar, `duyduğunu`da başını sesin yönüne (sağa) çevirir */
+  R.kat(3, 1, .8); { const don = du > .5; D_kisi(R, { ...DAN, yas: .66, x: ax + aw + 70 + 22 * du, y: ay + ah - 20, boy: 380, f: don ? 1 : -1, poz: 'dur', basEgim: don ? -.06 : .1 }, { pay: 4 }); }
+  R.kat(4, 1, .8); R.ton(J_P.rect(ax + aw - 6, ay + aw / 2 - 40, 58, ah - aw / 2 + 20), .42, 1, { kw: 3 });   /* kemer sövesi (önde): tanığın arka yarısını örter */
   // kalem gölgesi kayıyor (sağ üstten)
   R.kat(5, 1, 0); { const sx = 1500 - lt * 90; J_dol(R, J_P.poly([[sx, -100], [sx + 50, -90], [sx - 360, 700], [sx - 390, 690]]), 'rgb(40,28,18)', 20, .22); }
   if (ge > 0) { R.kat(6, 1.02, .6); const yy = lerp(-760, 0, ge); R.ton(J_P.sp([[-300, yy - 300], [2200, yy - 300], [2200, yy + 520], [1400, yy + 570], [600, yy + 540], [-300, yy + 580]], true, .7), .12, .62, { kw: 4 }); }   // gölge kâğıdı (gece)
   J_kayit(R, t, 1, { tohum: 14 });
-}, { duydugunu: [620, 500, 180, 150], gece: [300, 40, 1400, 260] },
+}, { duydugunu: [1000, 460, 200, 170], gece: [300, 40, 1400, 260] },
   [[0, { x: 900, y: 540, z: 1.0 }], [1, { x: 880, y: 520, z: 1.07 }, E.lin]]);
 
 // ═══ P125 (517,13; 5,98 sn) geniş: kayıt sürer. Kodeks kenarı çerçeve; gece saray koridoru, solda taht, sağda duvar nişinde kandil; tahtta oturan imparator. `kalkıp`ta kalkıp koridorda yürür (orta);
