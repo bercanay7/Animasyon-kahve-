@@ -243,20 +243,20 @@ pf('P027', (R, st) => { const t = st.t, e = ey(st, 'ediyorlar', .5, E.out3), yo 
 // P028 (104,70; 4,41 sn) geniş, [K: Gizli] (plan sonunda kalkar: P029'da yok): harita; İskenderiye'de alçak, kalın, basamaklı fener kesiği; figür kıyı boyunca yürür, harita akar.
 // `üzerinden` fener ışık alır (sol); `dönüyor` kalem ucu yol çizgisini Doğu Akdeniz kıyısı boyunca başkente çeker, kubbesiz başkent silueti belirir (üst)
 const C_ROTA2 = [[1640, 1012], [1760, 1000], [1900, 1016]], C_ROTA3 = [[1900, 1016], [2150, 1006], [2275, 900], [2295, 760], [2315, 640], [2350, 550], [2420, 505], [2300, 440], [1950, 440], [1700, 400], [1450, 420], [1300, 380], [1255, 260], [1300, 160], [1420, 100], [1478, 60]];
-pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .4), d = E.io2(clamp((lt - 1.0) / 2.5)), dc = ey(st, 'donuyor', .5), P = YOL;   // Neon v1: rota 2,5 sn (1,0 → 3,5), başkent `dönüyor`da
+pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .25, E.out3), d = E.io2(clamp((lt - 1.0) / 2.5)), dc = ey(st, 'donuyor', .5), P = YOL;   // Neon v1: rota 2,5 sn (1,0 → 3,5), başkent `dönüyor`da
   R.havuz(1700, 620, 1700, { kar: .3, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t);
   R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, kısa ve geniş üç kat; tepesinde ilk kareden yanan ateş
-  { const fl = Math.sin(t * 9) * 2, ty = 970 - C_HAR.FENER_TEPE * 1.5 + 2, ab = .55 + .45 * u;
+  { const fl = Math.sin(t * 9) * 2, ty = 970 - C_HAR.FENER_TEPE * 1.5 + 2, ab = .3 + .7 * u;
     /* ışık huzmeleri (Neon film v1: küçük boyda minare ya da mum okunuyordu): alevden iki yana ikişer ince, uca doğru açılan kama; biri hafif yukarı, biri hafif aşağı denize;
        yavaşça salınır (dönen fener), `üzerinden`de uzar ve parlar. Kule tepesinden yatay düz çubuk yok (haç okunmasın); kamalar alevin yanından başlar */
     { const g = R.g(); R.ton(P.rect(0, 0, 1, 1), .5, 0);
       for (const [bl, wk, rgb, al] of [[5, 1.9, '250,190,90', .45], [1, 1, '255,206,110', .9]]) { g.save(); g.filter = `blur(${bl}px)`;   /* önce geniş sıcak hale, sonra ince parlak öz (açık haritada okunsun) */
-        for (const sg of [-1, 1]) for (const [a0, L0] of [[-.3, 260], [.1, 210]]) { const a = a0 + .05 * Math.sin(t * .9 + sg * 1.3), L = L0 * (.75 + .25 * u), x0 = 1556 + sg * 16, y0 = ty - 12, ex = x0 + sg * Math.cos(a) * L, ey2 = y0 + Math.sin(a) * L, w = (6 + 5 * u) * wk, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
+        for (const sg of [-1, 1]) for (const [a0, L0] of [[-.3, 260], [.1, 210]]) { const a = a0 + .05 * Math.sin(t * .9 + sg * 1.3), L = L0 * (.5 + .5 * u), x0 = 1556 + sg * 16, y0 = ty - 12, ex = x0 + sg * Math.cos(a) * L, ey2 = y0 + Math.sin(a) * L, w = (6 + 5 * u) * wk, nx = -Math.sin(a) * w, ny = Math.cos(a) * w;
           const gr = g.createLinearGradient(x0, y0, ex, ey2); gr.addColorStop(0, `rgba(${rgb},${al * ab})`); gr.addColorStop(.7, `rgba(${rgb},${.35 * al * ab})`); gr.addColorStop(1, `rgba(${rgb},0)`); g.fillStyle = gr;
           g.beginPath(); g.moveTo(x0, y0 - 1.5); g.lineTo(ex + nx, ey2 + ny * sg); g.lineTo(ex - nx, ey2 - ny * sg); g.lineTo(x0, y0 + 1.5); g.closePath(); g.fill(); }
         g.restore(); } } R.ates(P.sp([[1542, ty], [1543 + fl, ty - 12], [1552 + fl, ty - 20], [1564 + fl * 1.5, ty - 22], [1572 + fl, ty - 14], [1570, ty]], true, 1.1), .6 + .3 * u, { kutu: [1536, ty - 28, 42, 30], a: 1 });   // Neon v3: yana kıvrılan, yuvarlak dilli alev (sivri koni yok)
-    R.isik(1556, ty - 12, 150 + 60 * u, .35 * ab); }
+    R.isik(1556, ty - 12, 150 + 90 * u, .3 + .3 * u); }
   R.kat(6, 1, .6); C_HAR.etiket(R, 'İskenderiye', 1556, 720, 50); C_HAR.etiket(R, 'Libya', 1010, 935, 50); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 54, clamp(lt - .6));
   // figür: kıyı boyunca yürür (yerinde adım; harita kamerayla akar)
   const fu = clamp(lt / 1.0), r3 = C_yolNokta(C_ROTA3, Math.max(0, d - .015)), [fx, fy] = d > 0 ? r3.p : C_yolNokta(C_ROTA2, fu).p;   // Neon v2: figür rota ucuyla ilerler, sonunda başkentte
@@ -266,8 +266,8 @@ pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinde
   // başkent silueti (kubbesiz): yol başkente varırken yapıştırılır
   { const a = dc; if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }
   C_kayit(R, t);
-}, { uzerinden: [1490, 820, 140, 160], donuyor: [1360, -40, 220, 120] },
-  [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden', { x: 1690, y: 805, z: 1.08 }, E.out3], ['@donuyor', { x: 1745, y: 510, z: .75 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
+}, { uzerinden: [1400, 770, 320, 90], donuyor: [1360, -40, 220, 120] },
+  [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden-0.5', { x: 1690, y: 805, z: 1.08 }, E.io2], ['@donuyor', { x: 1745, y: 510, z: .75 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
 
 // P029 (109,11; 5,90 sn) orta, kayıt yok: saray avlusuna açılan oda, ışık şeridi baştan kayar. Theodora solda (kısa manto, kurdele); sağda gölgede Jüstinyen (yas .6, koyu chlamys, yanda yamuk tablion; taç yok: henüz imparator değil).
 // `Jüstinyen'le` bir adım öne, ışık şeridine (ad ilk geçtiğinde imza, etiket yok); `tanışıyor` Theodora ona döner (sol); `imparator` arka duvara boş tahtın gölgesi düşer (üst); `yeğeni` tahtın gölgesine yaşlı imparatorun oturan gölgesi oturur
