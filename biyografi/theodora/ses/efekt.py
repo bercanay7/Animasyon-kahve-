@@ -22,12 +22,19 @@ def yavas(n, hz=.2, derin=.5):   # yavaş rastgele genlik
     return 1 - derin + derin * x
 
 # ───────────────────────── ortam üreticileri (uzun) ─────────────────────────
+def oyuk(x, lo, hi, db):
+    """lo–hi bandını db kadar çukurlaştır (yumuşak kenarlı)"""
+    X = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); c = np.sqrt(lo * hi); w = np.log2(hi / lo) / 2
+    m = 1 - (1 - 10 ** (db / 20)) * np.exp(-(np.log2(np.maximum(f, 1) / c) / w) ** 4)
+    return np.fft.irfft(X * m, len(x))
 def alev(d, g=1.0):
-    n = int(d * SR); s = bant(kahve(n), 30, 260) * .5 * yavas(n, .6, .5)           # gürleme
-    s += bant(pembe(n), 300, 3000) * .06 * yavas(n, 2, .7)                         # yalım hışırtısı
-    for _ in range(int(d * 14)):                                                   # çıtırtı
-        i = rng.integers(0, max(1, n - 2000)); L = rng.integers(60, 600)
-        s[i:i + L] += bant(rng.standard_normal(L), 1200, 7000) * np.exp(-np.arange(L) / (L / 5)) * rng.uniform(.05, .35)
+    """v2: hava çekişi (150–500 Hz) önde, 200–350 Hz anlatım bölgesi −6 dB oyuk; çıtırtı seyrek, alçak, plak pıtırtısı değil"""
+    n = int(d * SR); s = bant(kahve(n), 30, 160) * .35 * yavas(n, .6, .5)          # gürleme
+    s += oyuk(bant(pembe(n), 150, 520), 200, 350, -6) * .45 * yavas(n, 1.2, .6)    # hava çekişi
+    s += bant(pembe(n), 600, 2500) * .025 * yavas(n, 2, .7)                        # yalım hışırtısı
+    for _ in range(int(d * 4)):                                                    # çıtırtı (seyrek)
+        i = rng.integers(0, max(1, n - 3000)); L = rng.integers(400, 1500)
+        s[i:i + L] += bant(rng.standard_normal(L), 500, 3000) * np.exp(-np.arange(L) / (L / 4)) * rng.uniform(.04, .15)
     return s * g
 def kalabalik(d, g=1.0, uzak=0.0, yogun=1.0):
     """uğultu: çok sayıda hece akışı (3-6 Hz genlik) bant gürültüsünde; uzak → alçak geçiren"""
@@ -43,14 +50,14 @@ def ruzgar(d, g=1.0, soguk=False):
     for f, q in ((350, 2), (700, 4), (1400, 6)) if not soguk else ((500, 3), (1100, 6), (2300, 9)):
         s += rezon(pembe(n), f * rng.uniform(.8, 1.2), q) * yavas(n, .15, .8)
     return s / (np.std(s) + 1e-9) * .05 * g
-def dalga(d, g=1.0, per=7.0):
+def dalga(d, g=1.0, per=7.0, kopuk=1.0):
     n = int(d * SR); t = np.arange(n) / SR; s = np.zeros(n); t0 = rng.uniform(0, per)
     env = np.zeros(n)
     while t0 < d:
         L = per * rng.uniform(.8, 1.2); m = (t >= t0) & (t < t0 + L)
         u = (t[m] - t0) / L; env[m] += np.sin(np.pi * u) ** 2 * (u < .55) + (u >= .55) * np.exp(-(u - .55) * 6) * .9
         t0 += L * rng.uniform(.75, 1.0)
-    s = bant(pembe(n), 80, 900) * (.3 + env) * .07 + bant(rng.standard_normal(n), 1500, 9000) * env ** 2 * .03
+    s = bant(pembe(n), 80, 900) * (.3 + env) * .07 + bant(rng.standard_normal(n), 1500, 9000) * env ** 2 * .03 * kopuk
     return s * g
 def oda(d, g=1.0):
     n = int(d * SR); return (bant(kahve(n), 40, 400) * .03 + bant(pembe(n), 200, 2000) * .006) * g
@@ -98,11 +105,15 @@ def surgu(v=.5):
 def metal(v=.5, f=520, d=1.2):
     t = T(d); s = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * (4 + 3 * r)) for a, r in ((1, 1), (.6, 2.76), (.45, 5.4), (.3, 8.93)))
     return (s + bant(rng.standard_normal(len(t)), 2000, 9000) * np.exp(-t * 80) * .6) * v * .4
-def tunc_kapi(v=.6):
-    # kısa tunç tınısı (çabuk söner: çan çağrışımı olmasın), üstünde ağır kanat gümbürtüsü
-    t = T(3.0); s = sum(a * np.sin(2 * np.pi * 95 * r * t + r) * np.exp(-t * (5 + 2 * r)) for a, r in ((1, 1), (.5, 1.47), (.4, 2.09), (.3, 2.56), (.2, 3.9)))
-    k = kapi(.6); k = np.pad(k, (0, max(0, len(t) - len(k))))[:len(t)]
-    return (s * .35 + k) * v
+def tunc_kapi(v=.6, sure=1.9):
+    """v2: çınlayan kısmi yok. 80–300 Hz boğuk gövde darbesi + kapı açılırken ağır taş-metal sürtünmesi (sure sn)"""
+    t = T(sure + .6); n = len(t)
+    darbe = bant(rng.standard_normal(n), 60, 300) * np.exp(-t * 9) * 1.2 + np.sin(2 * np.pi * np.cumsum(70 * (1 + .4 * np.exp(-t * 20))) / SR) * np.exp(-t * 10) * .6
+    am = np.interp(t, np.linspace(0, sure + .6, 40), np.clip(rng.normal(.7, .3, 40), .15, 1.2))
+    e = np.clip(t / .25, 0, 1) * np.clip((sure - t) / .3 + 1, 0, 1) * (t < sure + .3)
+    surt = (bant(rng.standard_normal(n), 120, 900) * .7 + bant(rng.standard_normal(n), 900, 2500) * .15) * am * e * .45
+    gurle = bant(kahve(n), 30, 140) * e * .3
+    return (darbe + surt + gurle) * v
 def sikke(v=.4, n=3):
     out = np.zeros(int(.8 * SR))
     for i in range(n):
@@ -153,58 +164,64 @@ def kumas(v=.3):
     t = T(.8); return bant(rng.standard_normal(len(t)), 400, 5000, -2) * np.sin(np.pi * t / .8) ** 2 * .3 * v
 def cekic(t0, n=5, ara=.42, v=.4):
     for i in range(n): olay.put(metal(1, 1900, .25) * .5 + vurus(180, .6, .25, 1), t0 + i * ara, .15, v)
-def ayi(v=.3):   # alçak hırıltı (uzak)
-    t = T(1.4); f0 = 70 + 15 * np.sin(2 * np.pi * .8 * t); s = np.zeros(len(t)); ph = 2 * np.pi * np.cumsum(f0) / SR
-    for k in range(1, 20): s += np.sin(k * ph) / k * (1 + np.exp(-((k * 70 - 500) / 200) ** 2))
-    s = s * (.6 + .4 * rng.standard_normal(len(t)) * 0 + .4 * yavas(len(t), 8, .8)) * np.sin(np.pi * t / 1.4) ** 2
-    return bant(s, 60, 2500) * .25 * v
+def ayi(v=.3):
+    """v2: nefesli hırıltı: gürültü ağırlıklı (göğüs ve ağız rezonansı), altında düzensiz, pürüzlü alçak titreşim"""
+    t = T(1.4); n = len(t); env = np.sin(np.pi * t / 1.4) ** 1.5
+    nefes = rezon(rng.standard_normal(n), 420, 2.5) * .6 + rezon(rng.standard_normal(n), 1100, 3) * .3
+    puruz = np.clip(rng.standard_normal(n // 600 + 2), 0, None); puruz = np.interp(np.arange(n) / 600, np.arange(len(puruz)), puruz)
+    f0 = 62 * (1 + .12 * np.interp(t, np.linspace(0, 1.4, 12), rng.standard_normal(12))); ph = 2 * np.pi * np.cumsum(f0) / SR
+    tit = sum(np.sin(k * ph + rng.random() * 6) / k for k in range(1, 8)) * .35
+    s = (nefes * (.5 + .5 * puruz) + tit * puruz) * env
+    return bant(s, 70, 2200) * .3 * v
 
 # ───────────── kalabalık bağırışı (formant sentezi; her ses ayrı) ─────────────
-FORM = {'a': (800, 1250, 2600), 'i': (320, 2300, 3000), 'e': (520, 1800, 2600), 'o': (500, 900, 2500), 'u': (350, 850, 2400), 'ı': (380, 1500, 2500), 'n': (260, 1500, 2700)}
+FORM = {'a': (780, 1250, 2500), 'i': (330, 2200, 2900), 'e': (530, 1750, 2500), 'o': (520, 920, 2400), 'u': (360, 860, 2300), 'n': (280, 1400, 2500)}
+FRIK = {'f': (1500, 7000), 's': (3500, 9000), 'h': (500, 4000), 'k': (1500, 4000), 't': (2500, 7000), 'p': (500, 2500)}
+def zarf_form(f, fr, gen=(110, 150, 220)):
+    return sum(a / (1 + ((f - fc) / g) ** 2) for fc, g, a in zip(fr, gen, (1, .7, .4)))
 def ses_tek(heceler, f0, sure_k=1.0, bogaz=.7):
-    """heceler: [(tür, süre)] tür: ünlü/ 'n' / 'k','t','p' patlama / 'f','s','h' sürtünme. döner: sinyal"""
-    toplam = sum(d for _, d in heceler) * sure_k + .25; n = int(toplam * SR); t = np.arange(n) / SR
-    F = np.zeros((3, n)); A = np.zeros(n); Nz = np.zeros(n); Nf = np.zeros(n); pos = 0.0; son = FORM['a']
+    """v2: bağıran tek ses. Uyarım çoğunlukla gürültü (soluk), altında pürüzlü ve titrek perdeli ses (−10 dB);
+    perde sonda düşer, atak 5 ms; ünlüler kısa. Formantlar FFT ile ses ses uygulanır."""
+    toplam = sum(d for _, d in heceler) * sure_k + .12; n = int(toplam * SR); t = np.arange(n) / SR
+    # perde: titrek (±6 %), sonda düşer; kısa süreli "kırılma"
+    kt = np.arange(0, toplam + .1, .015); fz = f0 * (1 + .06 * np.interp(t, kt, rng.standard_normal(len(kt))))
+    fz *= 1 - .28 * np.clip((t / toplam - .5) / .5, 0, 1) ** 1.3
+    ph = 2 * np.pi * np.cumsum(fz) / SR
+    harm = sum(np.sin(h * ph + rng.random() * 6) / h ** .7 for h in range(1, int(3500 / f0) + 1))
+    fr = rng.uniform(35, 70)   # boğaz pürüzü: düzensiz 35–70 Hz kesik genlik
+    fry = 1 + .5 * np.sign(np.sin(2 * np.pi * np.cumsum(fr * (1 + .25 * np.interp(t, kt, rng.standard_normal(len(kt))))) / SR)) * rng.uniform(.3, 1)
+    gur = rng.standard_normal(n)
+    uy = gur * (1 + .4 * (fry - 1)) + harm * .32 * bogaz * fry / np.sqrt(len(range(1, int(3500 / f0) + 1)))
+    UY = np.fft.rfft(uy); GU = np.fft.rfft(gur); f = np.fft.rfftfreq(n, 1 / SR)
+    out = np.zeros(n); pos = 0.0; son = 'a'; X = int(.012 * SR)
     for tur, d in heceler:
-        d *= sure_k; a, b = int(pos * SR), int((pos + d) * SR)
+        d *= sure_k; a, b = int(pos * SR), min(n, int((pos + d) * SR)); pos += d
+        w = np.zeros(n); w[a:b] = 1; w[max(0, a - X):a] = np.linspace(0, 1, a - max(0, a - X)); w[b:b + X] = np.linspace(1, 0, len(w[b:b + X]))
         if tur in FORM:
-            fr = FORM[tur]; m = int(.04 * SR)
-            for j in range(3):
-                F[j, a:b] = fr[j] * rng.uniform(.92, 1.08)
-                F[j, a:min(b, a + m)] = np.linspace(son[j], F[j, a], min(b, a + m) - a)
-            A[a:b] = (.35 if tur == 'n' else 1.0); son = fr
+            m = zarf_form(f, FORM[tur] if tur != 'n' else FORM['n']) * (.35 if tur == 'n' else 1.0); son = tur
+            out += np.fft.irfft(UY * m, n) * w
         else:
-            for j in range(3): F[j, a:b] = son[j]
-            if tur in 'ktp': Nz[a + int(d * SR * .6):b] = 1.4; Nf[a:b] = {'k': 2200, 't': 4000, 'p': 900}[tur]
-            else: Nz[a:b] = .55; Nf[a:b] = {'f': 3500, 's': 6000, 'h': 1500}[tur]; A[a:b] = .08 if tur == 'h' else 0
-        pos += d
-    k = int(.03 * SR); A = np.convolve(A, np.ones(k) / k, 'same'); Nz = np.convolve(Nz, np.ones(k // 3) / (k // 3), 'same')
-    # bağırış perdesi: yükselip düşer, pürüzlü
-    kontur = 1 + .18 * np.sin(np.pi * np.clip(t / (toplam - .25), 0, 1)) - .1 * np.clip(t / toplam, 0, 1)
-    kt = np.arange(0, toplam + .1, .02); fz = f0 * kontur * (1 + .012 * np.interp(t, kt, rng.standard_normal(len(kt))))
-    ph = 2 * np.pi * np.cumsum(fz) / SR; s = np.zeros(n)
-    for h in range(1, 40):
-        fh = fz * h
-        if f0 * h > 4000: break
-        g = sum(1 / (1 + ((fh - F[j]) / (60 + .08 * F[j])) ** 2) * (1, .7, .35)[j] for j in range(3))
-        s += np.sin(h * ph) * g / h ** .6
-    s *= A
-    nz = rng.standard_normal(n)
-    asp = bant(nz, 400, 5000) * A * .12 * bogaz                     # bağırışın soluğu
-    fric = rezon(nz, 3000, 1.5) * Nz * .35
-    return ((s / 6 + asp + fric) * zarf(n, .01, .08)).astype(np.float32)
-def bagiris(heceler, t0, kisi=120, v=.5, dagilim=.06, pan=0., genis=.9, kadin=.2):
-    """kalabalık aynı sözcüğü bağırır: her ses ayrı perde (uyum yok), ayrı gecikme, ayrı hız"""
+            lo, hi = FRIK[tur]; m = ((f > lo) & (f < hi)) * 1.0
+            sig = np.fft.irfft(GU * m, n)
+            if tur in 'ktp':   # kapanma (sessiz) + patlama
+                w2 = np.zeros(n); pa = a + int((b - a) * .55); w2[pa:pa + int(.03 * SR)] = np.exp(-np.arange(len(w2[pa:pa + int(.03 * SR)])) / (.008 * SR)); out += sig * w2 * 1.6
+            else:
+                out += sig * w * (.55 if tur != 'h' else .4)
+    e = np.minimum(1, t / .005) * np.minimum(1, (toplam - t) / .06)
+    return (out * e * .12).astype(np.float32)
+def bagiris(heceler, t0, kisi=120, v=.5, dagilim=.08, pan=0., genis=.9, kadin=.2, f_ust=1.0):
+    """kalabalık bağırır: her ses ±50–120 ms dağınık, perdesi 190–420 Hz arasında rastgele (müziğin re'sine oturmaz)"""
     for i in range(kisi):
-        f0 = rng.uniform(210, 340) if rng.random() < kadin else rng.uniform(120, 230)
-        s = ses_tek(heceler, f0, rng.uniform(.88, 1.15), rng.uniform(.5, 1))
-        bag.put(s, t0 + abs(rng.normal(0, dagilim)) - .02, np.clip(pan + rng.uniform(-genis, genis), -1, 1), v * rng.uniform(.4, 1) / np.sqrt(kisi) * 3)
+        f0 = rng.uniform(260, 420) if rng.random() < kadin else rng.uniform(170, 290)
+        f0 *= f_ust
+        s = ses_tek(heceler, f0, rng.uniform(.85, 1.2), rng.uniform(.4, 1))
+        gec = np.clip(rng.normal(0, dagilim), -.12, .12)
+        bag.put(s, t0 + gec, np.clip(pan + rng.uniform(-genis, genis), -1, 1), v * rng.uniform(.4, 1) / np.sqrt(kisi) * 3)
 
-NIKA = [('n', .07), ('i', .16), ('k', .07), ('a', .42)]
-AFFET = [('a', .2), ('f', .12), ('e', .2), ('t', .09)]
-HIPATIOS = [('h', .06), ('i', .12), ('p', .06), ('a', .16), ('t', .06), ('i', .1), ('o', .18), ('s', .14)]
+NIKA = [('n', .05), ('i', .13), ('k', .06), ('a', .26)]
+AFFET = [('a', .09), ('f', .08), ('e', .11), ('t', .05)]   # kısa, kopuk haykırış
+HIPATIOS = [('h', .05), ('i', .09), ('p', .05), ('a', .11), ('t', .05), ('i', .08), ('o', .13), ('s', .09)]
 HEY = [('h', .05), ('e', .22), ('i', .12)]
-HA = [('h', .05), ('a', .09)] * 4
 
 # ════════════════ yerleşim ════════════════
 D = FILM_SURE
@@ -215,7 +232,7 @@ olay.put(vurus(48, 1.0, 2.5, .2) + np.pad(vurus(110, .3, .5, .3), (0, int(2.0 * 
 yatak_koy(dalga, P('P002'), P('P003') + .4, 1.0, fi=.3); olay.put(halat(.35), P('P002') + .4, -.3)
 yatak_koy(kalabalik, P('P003'), P('P007a'), .55, uzak=.9)                            # duvar arkasından
 olay.put(kumas(.35), W('A03', 'kaçış'), .2)
-bagiris(HA, P('P005') + .5, kisi=4, v=.12, dagilim=.15, pan=.5, genis=.2)            # uzaktan tek kısa kahkaha
+yatak_koy(kalabalik, P('P005') + .2, P('P006'), .35, uzak=.95, fi=.4, fo=.4, pan=.4)          # v2: kahkaha yerine odanın dışından boğuk uğultu
 olay.put(vurus(65, .6, .6, .7), W('A06', 'yıl'))                                      # damga
 yatak_koy(kalabalik, P('P007a'), W('A08', 'ben'), 1.0, uzak=.5, yogun=1.5)
 olay.put(kagit_kaldir(.6), W('A07', 'ölecek'))
@@ -229,7 +246,7 @@ for a, b in SAYFA_SUS: olay.put(sayfa(.7), a + .05, .1)
 yatak_koy(ruzgar, P('P009'), P('P011'), .9)
 yatak_koy(kalabalik, P('P011'), P('P012'), .3, uzak=.9)
 olay.put(kagit_kaldir(.55), W('B03', 'ölmüş'))
-olay.put(ayi(.5), W('B03', 'ayı'), -.3); olay.put(adimlar(5, .55, .25), P('P013') + .3, .2)
+olay.put(adimlar(5, .55, .25), P('P013') + .3, .2)
 olay.put(sikke(.4), W('B04', 'rüşvetle'), .2)
 yatak_koy(kalabalik, P('P014'), P('P016'), .9, uzak=.35, yogun=1.5)
 olay.put(nal(P('P016') - P('P014'), v=.35), P('P014'), -.2)
@@ -237,11 +254,12 @@ bagiris(HEY, W('B05', 'yeşiller'), kisi=50, v=.3, dagilim=.08, pan=-.6, genis=.
 bagiris(HEY, W('B05', 'maviler') + .05, kisi=50, v=.3, dagilim=.08, pan=.6, genis=.35)
 yatak_koy(kalabalik, P('P016'), P('P019a'), .45, uzak=.75)                           # uğultu soğur
 olay.put(metal(.35, 1500, .4), P('P016:2') + .3, .3)                                   # P018 boş kancanın tıkırtısı
+olay.put(ayi(.35), W('B07', 'ayı') - .05, -.3)                                          # v2: kafes planında, `ayı bakıcısı` sözüyle
 olay.put(kalem(1.2, .9), W('B09', 'tarihçi'), .15)
 olay.put(damla(.35), P('P020') + .4, .2)
 yatak_koy(kalabalik, P('P021'), P('P022'), .45, uzak=.95)                             # boğuk
 # C · SAHNE
-bagiris(HA, P('P023') + .8, kisi=6, v=.12, dagilim=.12, pan=-.4, genis=.3)
+yatak_koy(kalabalik, P('P023') + .3, P('P024') - .55, .45, uzak=.8, fi=.6, fo=.25, pan=-.3)   # v2: kahkaha yerine boğuk salon uğultusu; ≈1:26,6'da biter
 yatak_koy(kent, P('P024'), P('P025'), .8); olay.put(adimlar(6, .5, .22), P('P024') + .2, -.2)
 olay.put(sayfa(.4), P('P025') + .3); olay.put(vurus(120, .45, .4, .8), W('C04', 'yayımlamayacak'), 0); olay.put(halat(.2), W('C04', 'yayımlamayacak') + .5)
 yatak_koy(ruzgar, P('P026'), P('P027'), .8); olay.put(kalem(1.0, .6), P('P026') + 1.0)
@@ -261,21 +279,22 @@ olay.put(vurus(65, .55, .6, .7), W('D09', 'taç'))                              
 yatak_koy(kalabalik, P('P044'), E('D10'), .4, uzak=.85, fo=.25)
 # E · İSYAN
 yatak_koy(ruzgar, P('P045'), P('P050'), 1.1, soguk=True)
-olay.put(vurus(150, .6, .4, 1.2), W('E03', 'çöküyor'), -.1); olay.put(vurus(90, .4, .5, .8), W('E03', 'düşüyor'), .1)
+olay.put(vurus(150, .42, .4, 1.2), W('E03', 'çöküyor'), -.1); olay.put(vurus(90, .28, .5, .8), W('E03', 'düşüyor'), .1)   # v2: −3 dB
 olay.put(adimlar(4, .6, .2), P('P047') + 3.5)
 yatak_koy(dalga, P('P048'), P('P049'), .5, per=3); olay.put(kumas(.25), P('P048') + .4)
 olay.put(metal(.35, 600, .6), W('E05', 'kuşatıyor'), .3); olay.put(metal(.25, 720, .5), W('E05', 'kuşatıyor') + .3, -.3)
 yatak_koy(kalabalik, P('P050'), P('P050:1'), .6, uzak=.6)
 olay.put(yelken(.3), P('P050') + .3, .3); olay.put(nal(2.0, v=.25), P('P050') + .4)
 yatak_koy(kalabalik, P('P050:1'), P('P055'), 1.1, uzak=.3, yogun=2)                    # kalabalık yükselir
-bagiris(AFFET, P('P052') + .3, kisi=60, v=.32, dagilim=.07, pan=-.6, genis=.3)        # iki koro: "affet" (iki tribün)
-bagiris(AFFET, P('P052') + 1.25, kisi=60, v=.32, dagilim=.07, pan=.6, genis=.3)
-bagiris(AFFET, W('E07', 'affet') - .05, kisi=90, v=.4, dagilim=.06, genis=.9)
+# v2: "affet" kısa, kopuk haykırışlar: iki tribün düzensiz aralıklarla, küçük öbekler; uzun ünlü yok
+for k in range(7):
+    bagiris(AFFET, P('P052') + .3 + k * .52 + rng.uniform(-.12, .12), kisi=int(rng.uniform(14, 24)), v=.24, dagilim=.09, pan=(-.6, .6)[k % 2], genis=.3)
+bagiris(AFFET, W('E07', 'affet') - .05, kisi=70, v=.36, dagilim=.09, genis=.9)
 olay.put(nal(P('P053:1') - P('P053'), bpm=210, v=.3), P('P053'))
 for k, t in enumerate(np.linspace(P('P053') + .4, P('P053:1') - .3, 5)): olay.put(kazima(.35, .9), t, .3)   # çentik kazıma
 olay.put(kazima(.6, 1.1), P('P053:1') + .1, .3)
 yatak_koy(kalabalik, P('P055'), W('E09', 'nika') + .2, .5, uzak=.7)                    # gerilim, sessizleşme
-bagiris(NIKA, W('E09', 'nika') - .12, kisi=220, v=.75, dagilim=.05, genis=1.0, kadin=.15)   # TEK BÜYÜK "NİKA!"
+bagiris(NIKA, W('E09', 'nika') - .1, kisi=200, v=.75, dagilim=.08, genis=1.0, kadin=.15)   # TEK BÜYÜK "NİKA!"
 yatak_koy(kalabalik, W('E09', 'nika') + .3, P('P059'), 1.4, uzak=.2, yogun=2.5, fi=.2)
 yatak_koy(alev, P('P057'), P('P060'), 1.0, fi=1.0)
 olay.put(vurus(40, 1.0, 2.0, 1.5), P('P057:1') + .7, 0); olay.put(alev(2.5, 1.5), P('P057:1') + .8)   # çatı çöküşü
@@ -288,7 +307,7 @@ olay.put(kapi(.7), P('P065') + .3); yatak_koy(alev, W('E14', 'evini') - .3, P('P
 # F · İNCİL VE GERDANLIK
 yatak_koy(kalabalik, P('P066'), P('P068'), .45, uzak=.6)
 yatak_koy(kalabalik, P('P068'), P('P069'), .25, uzak=.8)                               # uğultu düşer
-bagiris(HIPATIOS, W('F04', 'hipatyos') - .05, kisi=110, v=.45, dagilim=.07, genis=.9)
+bagiris(HIPATIOS, W('F04', 'hipatyos') - .05, kisi=110, v=.45, dagilim=.09, genis=.9)
 yatak_koy(kandil, P('P070'), P('P071'), 1.0); olay.put(adimlar(4, .7, .15), P('P071') + .4, -.4)
 yatak_koy(kalabalik, P('P072'), P('P074'), .5, uzak=.6)
 olay.put(kagit_yirt(.6), W('F06', 'bırakmamaya'), .1)
@@ -296,7 +315,7 @@ olay.put(metal(.3, 2600, .8), W('F07', 'gerdanlık'), .2)
 yatak_koy(kalabalik, P('P074'), P('P075'), 1.2, uzak=.3, yogun=2, fo=.05)
 bagiris(HEY, P('P074') + .5, kisi=60, v=.3, dagilim=.12, genis=1.0)                  # zafer sesi
 # G · KONSEY
-yatak_koy(kalabalik, P('P076'), P('P077'), .4, uzak=.92)
+yatak_koy(kalabalik, P('P076'), W('G03', 'kadın'), .53, uzak=.92, fo=1.5)            # v2: +2,5 dB, P078'e kadar asılı
 yatak_koy(ruzgar, P('P077'), P('P080'), .7)
 olay.put(adimlar(4, .6, .2), P('P079') + .3); olay.put(kapi(.45), Pson('P079') - .6)
 yatak_koy(kandil, P('P081'), P('P082'), .8)
@@ -311,7 +330,8 @@ yatak_koy(ruzgar, P('P091'), P('P094'), .7); olay.put(metal(.2, 700, .5), P('P09
 olay.put(metal(.2, 820, .5), P('P092') + .6, -.3); olay.put(yelken(.3), P('P092') + 1.5, .3)
 olay.put(adimlar(6, .5, .22), P('P093') + .2); yatak_koy(kalabalik, P('P093'), P('P094'), .3, uzak=.9)
 for i in range(3): olay.put(kapi(.45), W('H04', 'açın') - .9 + i * .3)               # kapıya vuruş; sessizlik
-olay.put(tunc_kapi(.5), P('P095:1'))                                                    # P096 tunç kapı tınısı
+olay.put(tunc_kapi(.55), P('P095:1'))                                                   # P096 tunç kapı: darbe + 6:42,3–6:44,2 sürtünme
+yatak_koy(ruzgar, P('P097') - .3, P('P098'), 1.1, fi=1.2, fo=.6, soguk=True); yatak_koy(alev, P('P097'), P('P098'), .7, fi=1.5, fo=.6)   # v2
 olay.put(adimlar(8, .55, .2, tas=True), P('P097') + .3); olay.put(bant(rng.standard_normal(int(1.2 * SR)), 200, 3000) * np.exp(-T(1.2) * 3) * .08, W('H06', 'kül'))
 olay.put(vurus(130, .7, .5, 1.2) + np.pad(metal(.3, 480, .3), (0, int(.2 * SR)))[:int(.5 * SR)], P('P098') + .3)   # kalkan
 olay.put(metal(.4, 1400, 1.0), W('H07', 'çekiyor'), .2)
@@ -337,8 +357,7 @@ olay.put(kalem(1.0, .5), P('P118') + .3); yatak_koy(kalabalik, W('J01', 'jüstin
 yatak_koy(kandil, P('P119'), P('P120'), .7); olay.put(sayfa(.3), P('P119') + 1.5)
 yatak_koy(kalabalik, P('P120'), P('P121'), .25, uzak=.9)
 olay.put(halat(.2), P('P121') + .3); olay.put(kagit_kay(.4), P('P121') + 1.5)
-for t0 in (P('P122') + .3, P('P124') + .2):                                             # fısıltı
-    for i in range(3): olay.put(bant(rezon(rng.standard_normal(int(1.2 * SR)), rng.uniform(1500, 2800), 2), 800, 6000) * np.sin(np.pi * T(1.2) / 1.2) ** 2 * .04, t0 + i * .4, rng.uniform(-.6, .6))
+# v2: fısıltı kaldırıldı (P122, P124)
 olay.put(kagit_kay(.6), W('J05', 'kalkıp')); yatak_koy(kandil, P('P125'), P('P126'), .7)
 olay.put(tik(.3, 1500, .03), P('P126') + .3); olay.put(kalem(1.2, .5), P('P126:1') + .2)
 yatak_koy(oda, P('P128'), P('P129'), 1.0); yatak_koy(kent, P('P128'), P('P129'), .3)
@@ -359,29 +378,52 @@ olay.put(kazima(1.3, .7), P('P146') + .2)                                       
 yatak_koy(dalga, P('P147'), P('P148'), .8)
 yatak_koy(ruzgar, P('P148'), P('P149'), .7)
 yatak_koy(kent, P('P149'), P('P150a'), .7)
-yatak_koy(dalga, P('P150a'), D, .9, fo=.02)
+yatak_koy(dalga, P('P150a'), D, .67, fi=2.5, fo=.02, kopuk=.35)                      # v2: tiz köpük yumuşak, −2,5 dB
 olay.put(fener_yak(.5), P('P150b') - .2, -.2)                                            # fener yanması (yalnız P150)
 yatak_koy(kandil, P('P150b'), D, .9, fo=.02)
 
 # ── karıştır: yankı, sessizlik maskeleri, sonda kararma ──
 Ly = yatak.L.copy(); Ry = yatak.R.copy()
 Lo = yanki(olay.L, 1.4, .3, .85, .22, seed=21); Ro = yanki(olay.R, 1.4, .3, .85, .22, seed=22)
-Lb = yanki(bag.L, 3.5, .9, .6, .5, seed=31, on=.06); Rb = yanki(bag.R, 3.5, .9, .6, .5, seed=32, on=.06)
+# v2: bağırışlara katedral kuyruğu yok: kısa açık hava yankısı + taş tribünden iki geri sekme (110 ve 235 ms, tizi kırpılmış)
+def tribun(x, seed):
+    y = yanki(x, .6, .12, 1.0, .16, seed=seed, on=.01)
+    for gec, g, hi in ((.11, .35, 3500), (.235, .18, 2500)):
+        i = int(gec * SR); e = np.zeros_like(y); e[i:] = x[:-i]
+        y += (bant(e, 150, hi) * g).astype(np.float32) if len(e) < (1 << 22) else 0
+    return y
+def tribun_b(x, seed):   # uzun izde bloklarla (bant FFT'si için)
+    out = np.zeros_like(x); B = 1 << 21; pad = int(.5 * SR)
+    nz = np.flatnonzero(np.abs(x) > 1e-7)
+    if len(nz) == 0: return out
+    for s0 in range((nz[0] // B) * B, nz[-1] + 1, B):
+        a0 = max(0, s0 - pad); seg = x[a0:s0 + B]
+        if not np.any(seg): continue
+        y = tribun(seg, seed); out[s0:s0 + B] = y[s0 - a0:s0 - a0 + len(out[s0:s0 + B])]
+    return out
+Lb = tribun_b(bag.L, 31); Rb = tribun_b(bag.R, 32)
+# v2: NİKA! kuyruğu "yani yen"i örtmesin: `yani`de 0,3 sn içinde −9 dB, 1–3 kHz'te −6 dB çukur
+ty = W('E09', 'yani') - .03; ia, ib = int((ty - .1) * SR), int((ty + 3.0) * SR)
+g = np.ones(ib - ia, np.float32); tt = np.arange(ib - ia) / SR - .1
+g = np.where(tt < 0, 1, np.where(tt < .3, 10 ** (-9 * (tt / .3) / 20), 10 ** (-9 / 20))).astype(np.float32)
+cf = np.clip((tt + .05) / .15, 0, 1)
+for X in (Lb, Rb):
+    seg = X[ia:ib].copy(); X[ia:ib] = (seg * (1 - cf) + oyuk(seg, 1000, 3000, -6) * cf) * g
 def maske(araliklar, fi=.08, fo=.05):
     m = np.ones(N, np.float32)
     for a, b in araliklar:
         ia, ib = int(a * SR), int(b * SR); f1 = int(fi * SR); f2 = int(fo * SR)
         m[ia:ib] = 0; m[max(0, ia - f1):ia] *= np.linspace(1, 0, ia - max(0, ia - f1)); m[ib:ib + f2] *= np.linspace(0, 1, min(f2, N - ib))
     return m
-sus = [(a, b - .005) for _, a, b in SESSIZ]
-my = maske(sus + SAYFA_SUS + [(P('P104') + .1, P('P105') + .3)], .25)   # ortam: kefen sessizlikleri, sayfa çevirmeleri, P104 sonrası
-mo = maske(sus, .08, .005)
-son = np.ones(N, np.float32); g0 = int((FILM_SURE - 1.0) * SR); son[g0:] = np.linspace(1, 0, N - g0) ** 2
+sus = [(a + .3, b - .005) for _, a, b in SESSIZ]   # v2: `kefendir`den sonra 0,3 sn doğal sönüş, sonra sessizlik (oda tonu miks.py'de)
+my = maske(sus + SAYFA_SUS + [(P('P104') + .1, P('P105') + .3)], .3)   # ortam: kefen sessizlikleri, sayfa çevirmeleri, P104 sonrası
+mo = maske(sus, .3, .005)
+son = np.ones(N, np.float32); g0 = int((FILM_SURE - 1.0) * SR); son[g0:] = 10 ** (-60 * np.linspace(0, 1, N - g0) / 20)   # v2: üstel kararma
 L = (Ly * my + (Lo + Lb) * mo) * son; R = (Ry * my + (Ro + Rb) * mo) * son
 pk = max(np.abs(L).max(), np.abs(R).max()); L /= pk / .8; R /= pk / .8
 yaz(CIKTI / 'efekt.wav', L, R)
 x = (L + R) / 2; db = saniye_db(x)
 print('efekt.wav %.2f sn; düzey medyan %.1f dBFS; −60 dB üstü saniye %d / %d' % (N / SR, np.median(db), (db > -60).sum(), len(db)))
 for ad, a, b in SESSIZ:
-    seg = x[int(a * SR):int((b - .01) * SR)]; print('  %s: efekt tepe %.1f dBFS' % (ad, 20 * np.log10(np.abs(seg).max() + 1e-12)))
+    seg = x[int((a + .3) * SR):int((b - .01) * SR)]; print('  %s: sönüşten sonra efekt tepe %.1f dBFS' % (ad, 20 * np.log10(np.abs(seg).max() + 1e-12)))
 open(CIKTI / 'efekt_duzey.txt', 'w').write('\n'.join('%d %.1f' % (i, v) for i, v in enumerate(db)))

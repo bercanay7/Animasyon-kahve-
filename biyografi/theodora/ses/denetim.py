@@ -49,9 +49,16 @@ NOK = [
     ('P056 Nika! korosu (efekt)', W('E09', 'nika') - .1, W('E09', 'nika') + 1.1),
     ('P056 sonrası müzik girer, 2 sn', W('E09', 'yen', son=True) + .3, W('E09', 'yen', son=True) + 2.3),
 ]
+NOK += [('NİKA! kuyruğu 229,4–230,8 (efekt / anlatım)', 229.4, 230.8),
+        ('`yani yen` üstü (efekt / anlatım)', W('E09', 'yani'), W('E09', 'yen', son=True)),
+        ('`yani`den 0,3 sn sonra → +1 sn (kuyruk)', W('E09', 'yani') + .3, W('E09', 'yani') + 1.3)]
 for ad, a, b in SESSIZ:
-    NOK.append((ad + ' + 1,25 sn tam sessizlik (%s–%s)' % (mmss(a), mmss(a + 1.25)), a + .005, a + 1.25))
-    NOK.append((ad + ' sözcük sonu → kesme (%s–%s)' % (mmss(a), mmss(b)), a + .005, b - .01))
+    NOK.append((ad + ' sözcük sonu → +0,3 sn (müziğin sönüşü)', a + .005, a + .3))
+    NOK.append((ad + ' sönüşten kesmeye (%s–%s): oda tonu' % (mmss(a + .35), mmss(b)), a + .35, b - .01))
+    NOK.append((ad + ' sözcük sonu + 1,25 sn (%s–%s)' % (mmss(a), mmss(a + 1.25)), a + .005, a + 1.25))
+NOK += [('P096 tunç kapı 6:42,3–6:44,2', P('P095:1'), P('P095:1') + 1.9),
+        ('6:43–6:48 köprü (müzik)', 403.0, 408.0),
+        ('5:08–5:19 duvar arkası uğultu', 308.0, 319.0)]
 NOK += [
     ('P087 kesmesi derin vuruş, ilk 1 sn', P('P087'), P('P087') + 1),
     ('P104 uğultu kesildikten sonra (müzik)', P('P104') + .1, P('P105')),

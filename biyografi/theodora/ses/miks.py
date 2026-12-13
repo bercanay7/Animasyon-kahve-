@@ -48,7 +48,7 @@ gm = 10 ** (((vI - A['FARK_M']) - mI) / 20); ge = 10 ** (((vI - A['FARK_E']) - e
 dm = 10 ** (-A['KISMA_M'] * konus_s / 20); de = 10 ** (-A['KISMA_E'] * konus_s / 20)
 # öne çıkan kalabalık bağırışları: efekt kısması kalkar, kazanç eklenir (yumuşak kenarlı pencere)
 from ortak import W as Ws
-ONE = [('Nika!', Ws('E09', 'nika') - .25, Ws('E09', 'nika') + 1.6, A['ONE_NIKA_DB']),
+ONE = [('Nika!', Ws('E09', 'nika') - .25, Ws('E09', 'yani') - .2, A['ONE_NIKA_DB']),   # v2: `yani`den önce biter (efekt.py ayrıca çeker)
        ('affet', Ws('E07', 'affet') - .25, Ws('E07', 'affet') + 1.2, A['ONE_KORO_DB']),
        ('Hypatios!', Ws('F04', 'hipatyos') - .25, Ws('F04', 'hipatyos') + 1.5, A['ONE_KORO_DB'])]
 for ad, a, b, db in ONE:
@@ -84,7 +84,18 @@ for tur in range(3):   # kazanç → sınırlayıcı → yeniden ölç (sınırl
     kz *= 10 ** ((A['HEDEF_LUFS'] - I0) / 20)
     L, R, sure_lim, en_derin = sinirla(L0 * kz, R0 * kz, A['SINIR_DB'])
     I1, _ = lufs_dizi(L, R, 'son')
-    if abs(I1 - A['HEDEF_LUFS']) < .1: break
+    if abs(I1 - A['HEDEF_LUFS']) < .05: break
+# v2: kefen sessizliklerinde dijital sıfır yok: −55 dBFS oda tonu (sözcük sonundan kesmeye; müziğin 0,3 sn sönüşüyle açılır)
+oda = np.zeros((2, N), np.float32); rngo = np.random.default_rng(55)
+for ad, a, b in SESSIZ:
+    n = int((b - a) * SR); ia = int(a * SR)
+    for c in range(2):
+        X = np.fft.rfft(rngo.standard_normal(n)); f = np.fft.rfftfreq(n, 1 / SR)
+        X *= 1 / np.sqrt(np.maximum(f, 30)) * np.exp(-(f / 900) ** 2) * (f > 35); x = np.fft.irfft(X, n)
+        x *= 10 ** (A['ODA_TONU_DB'] / 20) / np.sqrt(np.mean(x ** 2))
+        e = np.minimum(1, np.arange(n) / (.25 * SR)) * np.minimum(1, (n - np.arange(n)) / (.03 * SR))
+        oda[c, ia:ia + n] = x * e
+L = L + oda[0]; R = R + oda[1]
 yaz(CIKTI / 'miks.wav', L, R)
 # denetim için miksteki izler (aynı kazanç, kısma ve sınırlayıcıyla; 24 bit): anlatım, müzik, efekt
 for ad, a, b in (('iz_anlatim', v, v), ('iz_muzik', mL * gm * dm, mR * gm * dm), ('iz_efekt', eL * ge * de, eR * ge * de)):

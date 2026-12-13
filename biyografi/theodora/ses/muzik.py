@@ -20,7 +20,7 @@ KESIK = [
     (E('I01') + .02, P('P112')),                 # P111 sonu sessizlik
     (E('J09') + .02, P('P134')),                 # P133 sonu sessizlik
     (E('K01') + .02, P('P141')),                 # P140 sonu sessizlik
-] + [(a, b) for _, a, b in SESSIZ]               # P086, P142: `kefendir` → kesme
+] + [(a + .3, b) for _, a, b in SESSIZ]          # P086, P142: `kefendir` → 0,3 sn doğal sönüş → kesme (v2)
 KESIK.sort()
 
 class KesIz(Iz):
@@ -52,7 +52,7 @@ def tel(m, d, v=.5, atak=.8, birak=1.2, parlak=1.0):
     for k in range(1, 60):
         fk = f0 * k
         if fk > 5000: break
-        a = govde(fk) / k ** (1.25 / parlak) * (1 + .15 * np.sin(2 * np.pi * (.13 + .02 * k) * t + k))
+        a = govde(fk) / k ** (1.25 / parlak) * (1 + .06 * np.sin(2 * np.pi * (.13 + .02 * k) * t + k))
         s += a * np.sin(k * ph + rng.random() * 6)
     yay = bant(rng.standard_normal(n), f0 * 2, 3500) * .015
     e = np.minimum(1, t / atak) * np.where(t > d, np.exp(-np.maximum(0, t - d) / (birak / 3)), 1)
@@ -136,9 +136,12 @@ def dron(notalar, t0, t1, v=.4, atak=1.0, birak=1.5, pan=0., parlak=1.0, katman=
     for k, n in enumerate(notalar.split()):
         m = midi(n); p = pan + (k - .5) * .25
         iz.put(tel(m, d, v, atak, birak, parlak), t0, p)
-        if katman and k == 0:   # yalnız kök notaya: bir oktav (yaylı) + iki oktav (sinüs) üst katman
-            iz.put(tel(m + 12, d, v * .55, atak * 1.3, birak, parlak * 1.2), t0, -p)
-            iz.put(ust(m + 24, d, v * 1.3, atak * 1.5, birak), t0, p * .5)
+        if katman and k == 0: katmanla(n, t0, t1, v, atak, birak, p, parlak)
+def katmanla(n, t0, t1, v, atak=1.0, birak=1.5, p=0., parlak=1.0):
+    """kök notaya bir oktav (yaylı) + iki oktav (sinüs) üst katman: telefon bandı için"""
+    m = midi(n); d = max(.1, t1 - t0)
+    iz.put(tel(m + 12, d, v * .55, atak * 1.3, birak, parlak * 1.2), t0, -p)
+    iz.put(ust(m + 24, d, v * 1.3, atak * 1.5, birak), t0, p * .5)
 def nabiz(t0, t1, bpm=60, v=.4, desen=(1, 0, 0, 0), f=78):
     """seyrek def: desendeki 1'ler vuruş"""
     t = t0; b = 60 / bpm; k = 0
@@ -187,14 +190,15 @@ nota('D4', P('P026') + .4, 2.5, .2); nota('E4', P('P028') + .3, 2.5, .2)
 dron('G2 D3', P('P029'), P('P030'), .22, atak=1.5); nota('G3+B3+D4', W('C07', 'jüstinyen'), 3, .26, cal='li')
 
 # D · JÜSTİNYEN. sade dron, P034 `varisi` ve P035 tek nota, P036 ısınır, P042 tema girer, P043 tam; P044 sonu 0,6 sn sessizlik
-dron('G2', P('P030'), P('P036'), .15, atak=2)
+dron('G2', P('P030'), P('P036'), .15, atak=2, katman=False)
+katmanla('G2', P('P030'), 125.0, .15, 2, 1.5); katmanla('G2', 132.0, P('P036'), .15, 2, 1.5)   # v2: 2:05–2:12 yalnız çıplak dron
 nota('D4', W('D03', 'varisi'), 2.5, .3); nota('B3', P('P035') + .3, 2.5, .28)
 dron('G2 D3', P('P036'), P('P039'), .22, atak=2.5); dizi([('B3', 2), ('D4', 2), ('C4', 1), ('B3', 1), ('A3', 3)], P('P036') + .5, bpm=50, v=.26, cal='li', t1=P('P038'))
 dron('D2 A2', P('P039'), P('P042'), .18, atak=2)
 t42 = P('P042'); t44e = E('D10') + .05
-dron('D2 A2 D3', t42, t44e, .26, atak=1.0, birak=.3)
-ostinato('D3 A3 D4 A3', t42, t44e, bpm=66, v=.26)
-dizi(TEMA, t42 + .4, bpm=66, v=.4, pan=.15, cal='li', t1=t44e)
+dron('D2 A2 D3', t42, t44e, .32, atak=1.0, birak=.3)                 # v2: dron baskın
+ostinato('D3 A3 D4 A3', t42, t44e, bpm=66, v=.2)                     # v2: −2 dB, daha az tatlı
+dizi(TEMA, t42 + .4, bpm=66, v=.32, pan=.15, cal='li', t1=t44e)
 nabiz(P('P043'), t44e, bpm=66, v=.32, desen=(1, 0, 0, 0, .6, 0, 0, 0))
 
 # E · İSYAN. P045 müzik kesik (yalnız soğuk rüzgâr, efekt); P046 def tek tek; P050-P055 gerilim; P056 Nika!'dan sonra müzik girer
@@ -227,10 +231,10 @@ nota('E4+A4', W('F07', 'gerdanlık'), 2.5, .24)
 # G · KONSEY. P077 rüzgâr; P078 (`kadın`, G03) P003'ün teli döner; P080-P086 tek tel; P086 `kefendir` → 1,25 sn tam sessizlik; P087 kesmesinde derin vuruş
 t78 = W('G03', 'kadın')
 t_kef = SESSIZ[0][1]
-dron('D2', t78, t_kef, .5, atak=1.4, birak=.08)
-iz.put(tel(midi('A2'), t_kef - P('P081'), .26, atak=2.5, birak=.08), P('P081'), .2)
-iz.put(tel(midi('D3'), t_kef - P('P083'), .2, atak=2.5, birak=.08, parlak=1.3), P('P083'), -.2)
-iz.put(tel(midi('Eb3'), t_kef - P('P085'), .14, atak=3, birak=.08, parlak=1.3), P('P085'), .3)
+dron('D2', t78, t_kef, .5, atak=1.4, birak=.3)
+iz.put(tel(midi('A2'), t_kef - P('P081'), .26, atak=2.5, birak=.3), P('P081'), .2)
+iz.put(tel(midi('D3'), t_kef - P('P083'), .2, atak=2.5, birak=.3, parlak=1.3), P('P083'), -.2)
+iz.put(tel(midi('Eb3'), t_kef - P('P085'), .14, atak=3, birak=.3, parlak=1.3), P('P085'), .3)
 nota('D4', W('G06', 'ölür'), 2.5, .22, cal='li')
 t87 = P('P087')
 iz.put(derin(.95, 44, 5.0), t87, 0)                                             # tek derin vuruş P087'nin kesmesinde
@@ -241,6 +245,7 @@ nota('A3+D4', W('G12', 'altın'), 2, .22)
 dron('D2 A2', P('P091'), W('H04', 'açın') + .3, .2, atak=2, birak=.4)
 nabiz(P('P091'), P('P094'), bpm=60, v=.28, desen=(1, 0, 0, .5))
 nota('Eb4', P('P095') + .2, 3, .3, cal='li'); nota('D3', W('H05', 'kaybedildi'), 3, .3, cal='te')
+dron('D2', W('H05', 'kaybedildi') + .5, P('P097') + 3, .08, atak=1.5, birak=2)   # v2: −8 dB'lik re köprüsü (6:41–6:48)
 dron('D2 Eb3', P('P097'), P('P104'), .2, atak=3, birak=.25)
 nabiz(P('P098'), P('P100'), bpm=72, v=.3, desen=(1, 0, .5, 0))
 iz.put(defv(.8, 60), P('P100:1'), 0)                                            # P101 tek vuruş
@@ -257,8 +262,8 @@ dron('D2 A2', P('P109'), E('I01') + .02, .2, atak=2, birak=.08)
 # J · GİZLİ KİTAP. P112 tema yeniden; P116 alçak; P120 tam; P123 dron alçalır; P131 açık; P132 kararır; P133 sonu sessizlik; P136 iki nota; P139 alçak; P140 tek nota
 t112 = P('P112')
 dron('D2 A2', t112 + .1, P('P116'), .22, atak=1.2)
-ostinato('D3 A3 D4 A3', t112 + .1, P('P116'), bpm=60, v=.24)
-dizi(TEMA, t112 + .5, bpm=60, v=.36, pan=.15, cal='li', t1=P('P116'))
+ostinato('D3 A3 D4 A3', t112 + .1, P('P116'), bpm=60, v=.18)        # v2: Ayasofya kabarması %25 ölçülü
+dizi(TEMA, t112 + .5, bpm=60, v=.27, pan=.15, cal='li', t1=P('P116'))
 nota('D4', P('P114:1') + .1, 2.5, .26)                                          # P115 tek nota
 dron('D2', P('P116'), P('P120'), .17, atak=2)
 dizi(TEMA_A, P('P116') + .4, bpm=54, v=.24, pan=.1, cal='ps', t1=P('P120'))
@@ -268,14 +273,14 @@ nabiz(P('P120'), P('P121'), bpm=66, v=.26, desen=(1, 0, 0, 0))
 dron('D2 A2', P('P121'), P('P123'), .16, atak=2)
 dron('C2 G2', P('P123'), P('P128'), .18, atak=2)                                # dron alçalır
 nota('Eb4', W('J04', 'iblisti'), 2.5, .24, cal='li')
-dron('D2', P('P128'), P('P131'), .18, atak=2)
-nota('A3', P('P129') + .3, 2.5, .2); nota('D4', P('P130') + 1.0, 2.5, .2); nota('F4', P('P130') + 4.0, 2.5, .18)
+dron('D2', P('P128'), P('P131'), .18, atak=2, katman=False); katmanla('D2', 537.0, P('P131'), .18, 2, 1.5)   # v2: 8:49–8:57 yalnız çıplak dron
+nota('D4', P('P130') + 1.0, 2.5, .2); nota('F4', P('P130') + 4.0, 2.5, .18)
 dron('D2 A2', P('P131'), E('J09') + .02, .2, atak=1.5, birak=.08)
 dizi(TEMA_A, P('P131') + .2, bpm=66, v=.34, pan=.1, cal='li', t1=P('P131:1'))
 dizi(TEMA_FRIG[12:], P('P131:1') + .1, bpm=56, v=.3, pan=.1, cal='li', t1=E('J09'))
 iz.put(derin(.4, 58, 2.0), P('P135') + .3, 0)                                    # pres vuruşu müzikte de
 nota('D4', P('P136') + .2, 2.5, .3); nota('A4', P('P136') + 2.4, 2.5, .3)        # P136 iki nota (kahraman / iblis)
-dron('D2', P('P134') + .2, P('P138:1'), .18, atak=2)
+dron('D2', P('P134') + .2, P('P138:1'), .18, atak=2, katman=False); katmanla('D2', 559.5, P('P138:1'), .18, 2, 1.5)   # v2: 9:13–9:19 çıplak
 dron('D2 A2', P('P138:1'), E('K01') + .02, .17, atak=2, birak=.08)
 dizi(TEMA_A, P('P138:1') + .3, bpm=52, v=.24, pan=.1, cal='ps', t1=P('P140'))
 nota('A3', P('P140') + .2, 3, .28, cal='li')                                     # P140 tek nota
@@ -283,8 +288,8 @@ nota('A3', P('P140') + .2, 3, .28, cal='li')                                    
 # K · KEFEN. P142 tek tel; `kefendir` → 1,25 sn sessizlik; kesmede (P143) yumuşak tek vuruş
 t_kef2 = SESSIZ[1][1]
 dron('D2', P('P141') + .3, P('P142'), .12, atak=2, birak=.3)
-dron('D2', P('P142'), t_kef2, .45, atak=1.2, birak=.08)
-iz.put(tel(midi('A2'), t_kef2 - W('K03', 'tiranlık'), .2, atak=1.5, birak=.08), W('K03', 'tiranlık'), .2)
+dron('D2', P('P142'), t_kef2, .45, atak=1.2, birak=.3)
+iz.put(tel(midi('A2'), t_kef2 - W('K03', 'tiranlık'), .2, atak=1.5, birak=.3), W('K03', 'tiranlık'), .2)
 t143 = P('P143')
 iz.put(derin(.5, 50, 3.5), t143, 0)                                             # P086'dakinden hafif
 dron('D2 A2', t143 + .8, P('P146'), .2, atak=2)
@@ -298,7 +303,7 @@ dron('D2 A2 D3', t147, P('P148') + 1, .24, atak=.8)
 ostinato('D3 A3 D4 A3', t147, P('P148') + .5, bpm=60, v=.24)
 dizi(TEMA_A, t147 + .3, bpm=60, v=.38, pan=.15, cal='li', t1=P('P148') + .8)
 nota('D4', P('P148') + .3, 3, .3, cal='li')                                       # P148 tek nota
-dron('D2 A2', P('P148') + .5, FILM_SURE, .16, atak=2, birak=.05)
+dron('D2 A2', P('P148') + .5, FILM_SURE, .2, atak=2, birak=.05)
 dizi(TEMA_B[-4:], P('P150a') + .3, bpm=48, v=.22, pan=.1, cal='ps')               # son kadans: mi bemol → re
 nota('D3+A3', W('L04', 'miydin', son=True) + .4, 6, .18)
 
@@ -312,7 +317,7 @@ for a, b in KESIK + [(FILM_SURE, FILM_SURE)]:
             f = min(len(y), int(.08 * SR)); y[len(y) - f:] *= np.linspace(1, 0, f)          # kesikte 80 ms sönüş
             dst[i0:i1] = y
     bas = b
-son = np.ones(N, np.float32); g0 = int((FILM_SURE - 1.0) * SR); son[g0:] = np.linspace(1, 0, N - g0) ** 2
+son = np.ones(N, np.float32); g0 = int((FILM_SURE - 1.0) * SR); son[g0:] = 10 ** (-60 * np.linspace(0, 1, N - g0) / 20)   # v2: üstel kararma
 L *= son; R *= son
 pk = max(np.abs(L).max(), np.abs(R).max()); L /= pk / .7; R /= pk / .7
 yaz(CIKTI / 'muzik.wav', L, R)
@@ -321,6 +326,6 @@ x = (L + R) / 2; db = saniye_db(x); sec = len(db)
 print('muzik.wav %.2f sn, 48 kHz stereo' % (N / SR))
 print('düzey: medyan %.1f dBFS; −60 dB üstü saniye %d / %d' % (np.median(db), (db > -60).sum(), sec))
 for ad, a, b in SESSIZ:
-    seg = x[int(a * SR):int(b * SR)]
-    print('  %s: %s–%s (%.2f sn) müzik tepe %.1f dBFS' % (ad, mmss(a), mmss(b), b - a, 20 * np.log10(np.abs(seg).max() + 1e-12)))
+    seg = x[int((a + .3) * SR):int((b - .01) * SR)]
+    print('  %s: %s–%s; 0,3 sn sönüşten sonra müzik tepe %.1f dBFS' % (ad, mmss(a), mmss(b), 20 * np.log10(np.abs(seg).max() + 1e-12)))
 open(CIKTI / 'muzik_duzey.txt', 'w').write('\n'.join('%d %.1f' % (i, v) for i, v in enumerate(db)))
