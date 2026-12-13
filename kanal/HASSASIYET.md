@@ -99,3 +99,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Katliam sırasında dolu ve kıpırtısız tribün:** "seyirlik katliam" okunur; kalabalık olayın içindeyse boşalma tribüne de yayılır.
 - (Theodora G–H v2, merkez, 13 Aralık) **İki figürün aynı anda simetrik öne eğilişi, başlar ortada birleşerek sivri kemer çizer:** rükû/secde ya da birleşmiş dua elleri okunur. Simetri bozulur: biri doğrulur, öteki tek kolla uzanır.
 - **Yelken yüzeyi dolmamış gemi (eğik seren + ince şerit):** yeniden çizimden sonra bile terazi okunmaya devam eder; yelken dolu ve opak olur.
+- (Theodora I–L v1, Neon + merkez, 13 Aralık) **Boyundan kesik büyük koyu gövdeler (tam kadraj, yas cümlesinde):** başsız beden okunur. Ya başlar dahil küçük ölçek ya da nesne yakını (mum, el, boş yer).
+- **Karartmayla gösterilen "kaybolma" anı:** ekran tümüyle kararınca olay okunmaz; ışık kaynağı ve duvar yarı tonda kalır, karartma ≤ 1,2 sn.
+- **Serenden sarkan koyu yaprak biçimli sarılı yelken:** kopuk yaprak ya da kanat okunur; sarılı yelken seren boyunca ince rulo olur.
