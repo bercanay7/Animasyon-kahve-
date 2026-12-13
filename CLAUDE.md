@@ -99,7 +99,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
   - **7. gün (13 Aralık, Mary–Frankenstein):** TO %2,4, ortalama izlenme %37,4, 0:30 %62, gösterim 3,2 B, görüntüleme 225 (pencere 18 Aralık'a dek yenilenir).
   - **48. saat (13 Aralık, Dorian–Ölümsüzlük):** TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161. Gösterim arttıkça TO düşüyor, görüntüleme sabit: 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur.
   - Genel çizgi (bütün videolar, 7. gün TO medyanı) %1,9.
-- Paketleme yenileme eşiği: TO ≤ %1,5. Test sürerken başlık değiştirilmez. İlk 48 saatin 0:30'u abone payı yüksekse şişer. Göz atma testi 2. gün gelir ya da hiç gelmez; 48. saat karar noktası.
+- Paketleme yenileme eşiği: TO ≤ %1,5. Test sürerken başlık değiştirilmez. İlk 48 saatin 0:30'u abone payı yüksekse şişer; gövde eğimi de 48. saatte iyimser: 7. günde gelen yeni kitle gövdede daha hızlı gider (Gılgamış 1,3 → 2,5, Frankenstein 1,5 → 1,8 puan/dk), gövde tahmini 7. günde hükme bağlanır. Göz atma testi 2. gün gelir ya da hiç gelmez; 48. saat karar noktası.
 - Hesaplar: gösterim başına izlenme = TO × ortalama izleme. Elde tutma eğrisi `araclar/analiz/elde_tutma.py`; ±3 puanın altı yok sayılır. Trafiğin ~%80'i ana sayfa; arama trafiği tanıdık adla da gelmiyor.
 
 ## Teknik (ayrıntı `kanal/TEKNIK.md`)
