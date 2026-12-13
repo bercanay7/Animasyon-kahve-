@@ -64,8 +64,9 @@ const C_HAR = (() => { const P = YOL;
   // kâğıt etiket (yer adı; Türkçe büyük harf, Bebas): sayfaya yapıştırılmış açık şerit
   function etiket(R, ad, x, y, px = 52, a = 1) { if (a <= 0) return; const s = trBuyuk(ad), g = R.g(); g.save(); g.font = `400 ${px}px "Bebas Neue"`; g.letterSpacing = '3px'; const w = g.measureText(s).width + px * .8; g.restore();
     R.ton(P.poly([[x - w / 2, y - px * .62], [x + w / 2, y - px * .66], [x + w / 2 + 3, y + px * .6], [x - w / 2 - 2, y + px * .64]]), .93, a, { kw: 3 }); R.yazi(s, x, y + px * .04, px, .14, { font: `400 ${px}px "Bebas Neue"`, a }); }
-  function fener(x, y, s = 1) { return [P.rect(x - 32 * s, y - 34 * s, 64 * s, 34 * s), P.rect(x - 23 * s, y - 60 * s, 46 * s, 27 * s), P.rect(x - 15 * s, y - 80 * s, 30 * s, 21 * s)]; }   /* Neon film v1: kısa ve geniş üç kat (boy ≈ 1,25 × en; ince uzun kule küçük boyda minare ya da mum okunuyordu), düz tepe, sivri uç ve şerefe yok */
-  const FENER_TEPE = 80;   /* fener(…, s) tepesi: y - 80 s (alev buraya oturur) */
+  function fener(x, y, s = 1) { const T = (w0, w1, y0, y1) => P.poly([[x - w0 * s, y - y0 * s], [x + w0 * s, y - y0 * s], [x + w1 * s, y - y1 * s], [x - w1 * s, y - y1 * s]]);
+    return [T(22, 18, 0, 56), T(23, 23, 54, 60), T(14, 11, 60, 98), T(15, 15, 96, 101), T(9, 7, 101, 126)]; }   /* v9 (merkez): Pharos ince ve uzun; üç kademe yukarı doğru incelir (kare, sekizgen, silindir), aralarında dar çıkıntı; boy ≈ taban eninin 3 katı; düz tepe, sivri uç yok */
+  const FENER_TEPE = 126;   /* fener(…, s) tepesi: y - 126 s (alev buraya oturur) */
   return { ciz, baskent, fener, deniz, etiket, FENER_TEPE };
 })();
 
@@ -246,7 +247,7 @@ const C_ROTA2 = [[1640, 1012], [1760, 1000], [1900, 1016]], C_ROTA3 = [[1900, 10
 pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .25, E.out3), d = E.io2(clamp((lt - 1.0) / 2.5)), dc = ey(st, 'donuyor', .5), P = YOL;   // Neon v1: rota 2,5 sn (1,0 → 3,5), başkent `dönüyor`da
   R.havuz(1700, 620, 1700, { kar: .3, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t);
-  R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, kısa ve geniş üç kat; tepesinde ilk kareden yanan ateş
+  R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, ince uzun, yukarı incelen üç kademe; tepesinde ilk kareden yanan ateş
   { const fl = Math.sin(t * 9) * 2, ty = 970 - C_HAR.FENER_TEPE * 1.5 + 2, ab = .3 + .7 * u;
     /* ışık huzmeleri (Neon film v1: küçük boyda minare ya da mum okunuyordu): alevden iki yana ikişer ince, uca doğru açılan kama; biri hafif yukarı, biri hafif aşağı denize;
        yavaşça salınır (dönen fener), `üzerinden`de uzar ve parlar. Kule tepesinden yatay düz çubuk yok (haç okunmasın); kamalar alevin yanından başlar */
@@ -266,7 +267,7 @@ pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinde
   // başkent silueti (kubbesiz): yol başkente varırken yapıştırılır
   { const a = dc; if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }
   C_kayit(R, t);
-}, { uzerinden: [1400, 770, 320, 90], donuyor: [1360, -40, 220, 120] },
+}, { uzerinden: [1400, 700, 320, 90], donuyor: [1360, -40, 220, 120] },
   [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden-0.5', { x: 1690, y: 805, z: 1.08 }, E.io2], ['@donuyor', { x: 1745, y: 510, z: .75 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
 
 // P029 (109,11; 5,90 sn) orta, kayıt yok: saray avlusuna açılan oda, ışık şeridi baştan kayar. Theodora solda (kısa manto, kurdele); sağda gölgede Jüstinyen (yas .6, koyu chlamys, yanda yamuk tablion; taç yok: henüz imparator değil).

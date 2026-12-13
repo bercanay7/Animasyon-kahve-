@@ -164,7 +164,7 @@ pf('P033', (R, st) => { const t = st.t, im = ey(st, 'imparator', .4), ad = ey(st
   R.kat(4, 1.05, .9); F_parapet(R, t, { lx, lf, s: LS, kat: false });   /* dolu taş parapet + asılı örtü (P052, F/G/H ile aynı) */
   /* ses halkası kalktı (merkez kararı, 13 Aralık: Wi-Fi simgesi okunuyordu; bütün film); bağırış ayağa kalkış ve baş dalgasıyla */
   D_cift(R, t, { don: clamp((t - E_(st, 'ilan')) / .25), isik: .4 + .4 * im });
-}, { imparator: [1070, 390, 160, 130], ilan: [1700, 200, 200, 560] },
+}, { imparator: [1070, 390, 160, 130], ilan: [1680, 200, 180, 560] },
   [[0, { x: 960, y: 600, z: 1.02 }], ['@imparator-0.5', { x: 960, y: 565, z: 1.045 }, E.io2], [1, { x: 960, y: 540, z: 1.05 }]]);
 
 // P034 (132,26; 5,8 sn) geniş: BİZANS oda, muhafız köşesi: miğfer ve kalkan duvarda göğüs hizasında kancada (amca yok); sehpada kapalı kalın kitap; toz ışığı. `yeğenini`de karşı kapıdan delikanlı girer (yas .3, küçük tablion); `okutmuş`ta kitap açılır; `varisi`nde arka duvara boş tahtın gölgesi düşer ve ona uzanır
