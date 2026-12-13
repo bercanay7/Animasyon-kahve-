@@ -98,8 +98,10 @@ const KOLAJ = (() => {
       if (R._isik && o.golge !== false && !(o.poz === 'yatak' || o.poz === 'otur')) {   // düşen gölge: ayaktan, ışığın ters yönüne, yere yatık (tek kaynak)
         const fx = o.x, fy = o.y, s = clamp((fx - R._isik[0]) / 900, -1.4, 1.4), m = new DOMMatrix([1, 0, -s * .9, -.22, s * .9 * fy, fy * 1.22]);
         const l = L[kat], g = l.ton.g; l.kirli.ton = 1; g.save(); g.globalAlpha = .34; g.fillStyle = 'rgb(16,10,6)'; for (const p of k.koyu.l) { const q = new Path2D(); q.addPath(p, m); g.fill(q); } g.restore(); }
-      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu);   // v5: BSET.parca ile aynı sıra (iç kesik vurgu kumaşın altında)
-      if (k.ust && k.ust.l.length) R.ustKoyu(k.ust); if (k.ustAcik && k.ustAcik.l.length) R.acik(k.ustAcik, Math.max(1.5, k.boy * .003));
+      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005));
+      const tasKoyu = o.sapka === 'tac532' && o.vurgu !== true && k.vurgu.l.length ? k.vurgu.l[0] : null;   // v7 (Theodora, 13 Aralık): taç taşı yalnız vurgu: true figürde VURGU; ötekinde koyu taş (vurgu rengi bölümün kahramanına ait)
+      if (k.vurgu.l.length) R.vurgu(tasKoyu ? { l: k.vurgu.l.slice(1) } : k.vurgu);   // v5: BSET.parca ile aynı sıra (iç kesik vurgu kumaşın altında)
+      if (k.ust && k.ust.l.length) R.ustKoyu(k.ust); if (k.ustAcik && k.ustAcik.l.length) R.acik(k.ustAcik, Math.max(1.5, k.boy * .003)); if (tasKoyu) R.ustKoyu({ l: [tasKoyu] });
       if (k.ic2 && k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.4, k.boy * .0036)); R.IC_RENK = e; } return k; },
     // iç kesik çizgiler (kazıma gibi): siyah kâğıdın üstünde sıcak açık ince çizgi
     ic(P, w = 2) { const l = L[kat]; l.kirli.ust = 1; const g = l.ust.g; g.save(); g.strokeStyle = R.IC_RENK || 'rgba(212,186,140,.78)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; for (const p of (P.l || [P])) g.stroke(p); g.restore(); },

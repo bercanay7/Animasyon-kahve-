@@ -243,7 +243,7 @@ const SEHIR532 = (() => { const P = YOL;
 // ── Kişiler (kanca ve sınamalarda ortak): Theodora (VURGU yarı/tam, takılar), Jüstinyen (koyu chlamys + yamuk tablion), pencere (solmuş yanan şehir) ──
 const V_TAM = 'rgb(124,58,150)', V_YARI = 'rgb(92,50,110)';   // yarı değer: tam değerin ~yarısı doygunluk·parlaklık, ama sepya oda zemininin (≈.18) üstünde (merkez, P003)   // VURGU tam / yarı değer (doymaz; P003-P006 açılışı)
 const vMix = u => { const a = [92, 50, 110], b = [124, 58, 150]; return `rgb(${a.map((x, i) => Math.round(lerp(x, b[i], u))).join(',')})`; };
-const THEO = { cins: 'k', yas: .5, donem: '532', imza: 'manto', sac: 'topuz' };
+const THEO = { cins: 'k', yas: .5, donem: '532', imza: 'manto', sac: 'topuz', vurgu: true };   // vurgu: bölümün kahramanı (R.kisi taç taşı)
 const JUST = { cins: 'e', yas: .62, donem: '532', sapka: 'tac532' };
 const DAN = { cins: 'e', yas: .7, donem: '532' };
 // Theodora: v (0 yarı .. 1 tam değer manto), taki (yaka + diadem görünür); yaka incileri seyrek (3) ve VURGU tonunda (Tur 13 kural 3)

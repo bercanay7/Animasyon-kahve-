@@ -5,7 +5,7 @@
 'use strict';
 const fT = t => (RESSAM && RESSAM.pozT ? RESSAM.pozT(t) : t);
 const once = (at, d = .35) => at + '-' + d;
-const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'manto', yaka: true, baston: false };   // v5 (Tur 13): mor manto, kollar içinde   // v3: Bizans diademi
+const IMP = { cins: 'e', donem: '532', sapka: 'tac532', imza: 'manto', yaka: true, baston: false, vurgu: true };   // v5 (Tur 13): mor manto, kollar içinde   // v3: Bizans diademi
 
 // R1 geniş: şehir yanıyor (ilk kare alev). v3 (Tur 7): gece paleti, gravür gök (kamu malı Hollar taraması, çarpma), ışık havuzu yangında,
 // ikinci sıcak ton alev + kıvılcım, düzensiz duman sütunları, kalın Konstantin sütunu (minare okuması kalktı), koyu teras ön planı.
