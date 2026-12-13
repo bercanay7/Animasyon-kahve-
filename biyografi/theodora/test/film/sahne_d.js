@@ -34,7 +34,9 @@ function D_just(R, o, m = {}) { const k = D_kisi(R, { ...JUST, ...o }, { renk: '
 function D_kapi(R, x, y, w, h, acik = 0, v = .44, ic = .12) { R.ton(YOL.P(q => { q.moveTo(x - 24, y - h - 24); q.lineTo(x + w + 24, y - h - 24); q.lineTo(x + w + 24, y); q.lineTo(x - 24, y); q.closePath(); q.moveTo(x, y - h); q.lineTo(x, y); q.lineTo(x + w, y); q.lineTo(x + w, y - h); q.closePath(); }), .24, 1, { kw: 3 }); if (ic != null) R.ton(YOL.rect(x, y - h, w, h), ic, 1, { kenar: false });   // kasa: ortası delik (ardındaki salon görünsün)
   const ww = w * (1 - .82 * acik); R.ton(YOL.poly([[x, y - h], [x + ww, y - h + h * .04 * acik], [x + ww, y - h * .04 * acik], [x, y]]), v, 1, { kw: 3 }); return ww; }
 // kısa yatay sürgü (kanat yüzünde; kenarı ve kasa aralığını geçmez)
-const D_surgu = (R, x, y, w, a = 0, v = .2) => R.ton(YOL.poly([[x, y], [x + w * Math.cos(a), y + w * Math.sin(a)], [x + w * Math.cos(a) - 16 * Math.sin(a), y + w * Math.sin(a) + 16 * Math.cos(a)], [x - 16 * Math.sin(a), y + 16 * Math.cos(a)]]), v, 1, { kw: 2 });
+const D_surgu = (R, x, y, w, a = 0, v = .2) => { const c = Math.cos(a), sn = Math.sin(a), P = (u, d) => [x + u * c - d * sn, y + u * sn + d * c];
+  R.ton(YOL.poly([P(0, 0), P(w, 0), P(w, 16), P(0, 16)]), v, 1, { kw: 2 });
+  for (const u of [4, w - 10]) R.ton(YOL.poly([P(u, -3), P(u + 6, -3), P(u + 6, 19), P(u, 19)]), .3, 1, { kw: 1.5 }); };   /* yuva: ince, alçak kelepçe (iri blok halter okunuyordu) */   /* merkez (Neon v4): sürgü kasaya bağlı, iki ucunda yuva (kanat ortasında serbest çubuk eksi işareti okunuyordu) */
 // yamuk tablion kalıbı ve perde saçağı kalıbı (kapı kanadına yapıştırılan kesikler); u yapışma (0..1: büyükten oturur)
 function D_tablionK(R, cx, cy, s, u, v = .6) { if (u <= 0) return; const sc = lerp(1.25, 1, E.out2(u)), q = [[-60, -62], [60, -52], [52, 62], [-52, 52]].map(([a, b]) => [cx + a * s * sc, cy + b * s * sc]); R.ton(YOL.poly(q), v, clamp(u * 3), { kw: 2 });
   for (let i = 0; i < 3; i++) R.cizgi(YOL.poly([[cx - 40 * s, cy - 30 * s + i * 30 * s], [cx + 38 * s, cy - 22 * s + i * 30 * s]], false), 2, v - .2, .5 * clamp(u * 3)); }
@@ -213,7 +215,7 @@ pf('P037', (R, st) => { const t = st.t, k = ey(st, 'kapatiyor', .6, E.io2), r1 =
   R.kat(1, .8, .5); D_just(R, { x: 400, y: 980, boy: 600, f: 1, sapka: null }, { isik: .3 }); D_theo(R, { x: 1520, y: 980, boy: 600, f: -1, ruzgar: .1 * Math.sin(t * .9) }, { kurd: 1 });
   R.kat(2, 1, .8); D_kapi(R, x, y, w, h, 1 - k, .5);
   if (k > .99) { D_tablionK(R, x + 140, y - h * .52, 1, r1); D_sacak(R, x + 320, y - h * .78, .9, s1);
-    if (e1 > 0) D_surgu(R, x + w - 130 + 50 * (1 - e1), y - h * .45, 96); }
+    if (e1 > 0) D_surgu(R, x + w - 120 + 50 * (1 - e1), y - h * .45, 132); }
 }, { kapatiyor: [740, 220, 440, 760], rutbesindeki: [800, 520, 160, 160], sahne: [960, 300, 220, 90], evlenemez: [1000, 560, 180, 60] },
   [[0, { x: 960, y: 560, z: 1 }], ['@kapatiyor', { x: 960, y: 560, z: 1.02 }], ['@rutbesindeki-0.35', { x: 960, y: 590, z: 1.14 }], ['@rutbesindeki', { x: 962, y: 590, z: 1.15 }, E.out3], ['@sahne', { x: 966, y: 590, z: 1.17 }, E.out3], ['@evlenemez', { x: 970, y: 590, z: 1.18 }, E.out3], [1, { x: 972, y: 590, z: 1.19 }]]);
 
@@ -226,8 +228,8 @@ pf('P038', (R, st) => { const t = st.t, lt = t - st.at, ka = ey(st, 'karisi', .3
   R.kat(3, 1, .8); if (ka > 0) { const g = R.g(); D_kisi(R, { cins: 'k', yas: .74, donem: '532', sapka: 'tac532', sac: 'topuz', x: 560, y: 860 + (1 - ka) * 30, boy: lerp(720, 640, E.out2(ka)), f: 1 }, { bantA: lerp(.35, 1, im) * ka, tas: .14, tasA: im * ka, payA: ka }); }
   // sağ yarı: P037 kapısı (küçük kesik) + birinci sürgü (titrer) + ikinci sürgü
   R.kat(2, 1, .7); const kx = 1150, ky = 860, kw = 300, kh = 520; D_kapi(R, kx, ky, kw, kh, 0, .5); D_tablionK(R, kx + 95, ky - kh * .52, .68, 1); D_sacak(R, kx + 215, ky - kh * .78, .6, 1);
-  D_surgu(R, kx + kw - 92 + Math.sin(bu * 40) * 6 * (1 - bu), ky - kh * .45 + Math.cos(bu * 33) * 3 * (1 - bu), 66, 0);
-  if (kr > 0) D_surgu(R, kx + kw - 150 + 40 * (1 - kr), ky - kh * .2, 46, 0);
+  D_surgu(R, kx + kw - 86 + Math.sin(bu * 40) * 6 * (1 - bu), ky - kh * .45 + Math.cos(bu * 33) * 3 * (1 - bu), 92, 0);
+  if (kr > 0) D_surgu(R, kx + kw - 70 + 40 * (1 - kr), ky - kh * .2, 76, 0);
   // kalem ucu: sayfanın üstünde baştan akan satır
   R.kat(6, 1, .9); const u = clamp(lt / 5.2), sx = 300, sy = 170; SAYFA.satir(R, sx, sy, 1300, u, .16); SAYFA.kalem(R, sx + 1300 * u, sy - 4, { L: 380, a: -.95 });
   D_kodeks(R, t, { tohum: 15 });

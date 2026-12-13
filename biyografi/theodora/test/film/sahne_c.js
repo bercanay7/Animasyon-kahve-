@@ -196,7 +196,7 @@ function C_kesik(R, pts, w = 4, v = .2, a = .9, dash = [16, 12]) { if (pts.lengt
 // P026 (96,56; 4,75 sn) geniş, [K: Gizli] Prokopios'a göre: kodeks sayfasında harita (yazı yok), kâğıt kesiği gemi ve kısa mantolu küçük figür, dalgalar baştan kıpırdar.
 // `genç` figür ışık alır (başkentte, sağ üst); `valinin` gemi figürle kıyıdan ayrılır, harita üstünde kayar (~1,05 sn; orta); `Libya'ya` burun Libya kıyısına değer, kıyı ışık alır (sol alt)
 const C_ROTA1 = [[1432, 86], [1270, 102], [1110, 134], [1068, 250], [1010, 420], [870, 530], [740, 600], [640, 700], [590, 770]];
-pf('P026', (R, st) => { const t = st.t, g = ey(st, 'genc', .4), v = ey(st, 'valinin', 1.05, E.io2), l = ey(st, 'libyaya', .5);
+pf('P026', (R, st) => { const t = st.t, g = ey(st, 'genc', .4), l = ey(st, 'libyaya', .5), v0 = clamp((st.t - st.at) / Math.max(.5, E_(st, 'valinin') - st.at)), v = .18 * E.out2(v0) + .82 * ey(st, 'valinin', 1.05, E.io2);   /* merkez (Neon v4): gemi ilk kareden yavaşça kıpırdar, `valinin`de hızlanır */
   R.havuz(1000, 430, 1500, { kar: .32, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t, { isikKiyi: l });
   const { p: [sx, sy] } = C_yolNokta(C_ROTA1, v);

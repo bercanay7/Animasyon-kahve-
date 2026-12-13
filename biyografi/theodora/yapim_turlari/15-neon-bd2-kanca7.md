@@ -58,3 +58,23 @@ Tarih: 13 Aralık 2026. Merkez her bulguyu karede doğruladı.
   - B–D v4: senkron 46/67, donma yok, eylemsiz en uzun aralık 2,68 sn.
   - Kanca v9: donma yok, eylemsiz en uzun aralık 2,08 sn.
 - **Ders:** bir simgeyi kaldırırken yerine konan şekil yeni simge üretebilir (CLAUDE.md "Düzeltme yeni simge üretebilir"). Çengel bunun örneği. Boş bırakmak çoğu zaman en güvenli düzeltme.
+
+## KANCA KAPANDI (v9, 13 Aralık)
+- **Durma ölçütü:** v8 ve v9 art arda iki temiz tur; doğrulanmış yeni bulgu yok.
+- **Neon'un v9'daki iki yanılgısı (merkez karede doğruladı):**
+  - "Sütun aniden beliriyor": sütun 7,2 ve 8,4 sn'de yerinde. Kadın yarım adım sola gidince ve kamera itince görünür oluyor.
+  - "Damga başa taşıyor": 15,9 sn'de damganın alt çizgisi başın belirgin üstünde.
+  - Ders: Neon, kamera ya da figür hareketiyle açılan nesneyi "beliriyor" sanıyor. Hareketli kamerada sayım ve belirme iddiaları karede doğrulanmadan iş açmaz.
+
+## B–D v4 → v5 (Neon v4 okuması)
+- **Tutanlar:** sekiz düzeltmenin yedisi; fener temiz ("haç ya da yıldız kurmuyor").
+- **Küçük bulgular ve yapılanlar:**
+  1. **Kafes kilidi (P013):** çerçevenin üstüne oturdu.
+  2. **Kapı sürgüleri (D):**
+     - Sayı zaten tutarlıydı: P037'de bir, P038'de iki, P039'da iki düşüyor.
+     - Kanat ortasındaki serbest çubuk eksi işareti okunuyordu. Sürgü artık kasaya uzanıyor, iki ucunda ince kelepçe var.
+     - İlk denemede iri yuvalar halter okundu; inceltildi.
+  3. **Çelenk uçlarındaki siyah noktalar:** el elipsleriydi, kalktı; çelenk kucakta.
+  4. **Ayı kafesten taşıyordu:** x'i kafes iç sınırına kıstırıldı (`B_ayiX`; P012, P013, P014, P016).
+  5. **Libya teknesi (P026, C):** ilk kareden yavaşça kıpırdıyor (%18), `valinin`de hızlanıyor.
+  6. **P044'teki çocukta kurdele yokluğu bilinçli,** dokunulmadı.
