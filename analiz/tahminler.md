@@ -240,3 +240,12 @@ Sapma: iki taslak yerine 8–10 kapak, ucuz eleme, üç kapaklı test (`kanal/KA
 | ÖL2 | 7. günde YouTube arama trafiği payı ≥ %10 ve en çok arama terimi "ölümsüz salyangoz" ailesinden | Niyet uyumu: arayan tam bu düşünce deneyinin anlamını arıyor; son 12 ayda 3 video (boş). Önceki iki videoda tanıdık ad aramadan 7–11 görüntüleme getirdi; burada niyet de uyuyor | Studio → trafik kaynakları → YouTube araması | |
 | ÖL3 | Gövdedeki en büyük düşüş H bölümünün başında (Williams, "1972, Berkeley"): bölüm başına göre ≥ 3 puan | Hikâye G13–G14'te kapanıyor; "hikâye bitince izleyici gider" (3 video). Okuyucu sahnesi kısa (8 cümle) tutuldu ama yine de kuyruk | 7. gün eğrisi, H01 saniyesi seslendirmeden sonra yazılır | |
 - **48. saat ara değerleri (13 Aralık; `analiz/2026-12-13-olumsuzluk-48saat.md`):** ÖL1 yolunda (0:30 %69, abone payı %74,8 şişirebilir). ÖL2 şimdilik tutmuyor (arama %3,0, 7 görüntüleme, terim verisi yok). ÖL3 sınırda (H başında −3, gürültü içinde); gövdenin asıl düşüşü Janek'in intiharı haberinde (2:28–2:41, −9). AÇ1 için Ölümsüzlük 48. saat 0:30 %69. Hüküm 18 Aralık (7. gün).
+
+## Theodora (biyografi 1; yazıldı 13 Aralık, yayından önce; yayın tarihi kullanıcıda)
+Başlık "532'de Ayasofya Yandı. Gemiye Biner miydin?"; ilk cümle "Şehir beş gündür yanıyor." (4 kelime); 10:44; kapak testi A/B. Çizgiler: 48. saat (13 Aralık) TO %1,5, gösterim 3,5 B, görüntüleme 161, 0:30 %57; 7. gün 0:30 %63.
+| Kod | Tahmin | Gerekçe | Ölçüm | Sonuç |
+|---|---|---|---|---|
+| TH1 | 48. saatte görüntüleme ≥ 161 **ve** TO ≥ %1,8 | "Ayasofya" tanıdık kapı (ilk 10 medyanı 429 B) + filmin kendi sorusu; Ölümsüzlük (237, %1,8) çizgisi | Studio genel bakış, erişim | |
+| TH2 | 7. gün 0:30 ≥ %63 | İlk cümle 4 kelime, tek görüntü; ikinci cümle de kısa (kanca tavsiyesi, 5 videoda kısa medyan %66,5) | 7. gün eğrisi (`elde_tutma.py`) | |
+| TH3 | 7:34 (olayın bitişi) ile 9:05 arası kayıp, 3:00–7:30 gövde eğiminin (puan/dk) ≥ 1,5 katı | Fable son okuması: iki izleyici 8:04–9:02'de ayrılıyor (olay bitti, kaynak eleştirisi başlıyor); görüntü düzeltildi ama yapı aynı | 7. gün eğrisi | |
+| TH4 (kapak) | Kapak testinde kazanan kol ≥ %55 izlenme süresi payı | İki ayrı vaat (A: söz/iktidar, B: bedel); kanal dersi: aynı fikrin iki yazılışı berabere biter | Test ve karşılaştır | |
