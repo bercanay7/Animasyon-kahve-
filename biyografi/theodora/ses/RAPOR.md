@@ -1,4 +1,4 @@
-# Theodora: müzik, efekt ve miks (v2, 13 Aralık)
+# Theodora: müzik, efekt ve miks (v2 + NİKA +3 dB; SES KİLİTLİ, 13 Aralık)
 
 Film 644,0 sn. Seslendirme `vo/vo.wav` (637,15 sn) olduğu gibi; sona 6,85 sn sessizlik eklendi. Zamanlar `zaman/film.json` (plan başları, birleşmiş planlar için geçişler) ve `timeline.js` (sözcükler).
 
@@ -170,3 +170,25 @@ Reddedilen yok; 5:50–5:58 konuşma yükselişine dokunulmadı.
 - Sınırlayıcı anlatım tepelerinde 4,7 dB'e kadar iniyor; LRA 3,8.
 - Render'da `miks.wav` yeniden `loudnorm`dan geçirilmemeli.
 - Commit yapılmadı.
+
+## Son ayar ve kilit (13 Aralık)
+Neon ve Carbon v2'yi dinledi; 8 maddenin 8'i tuttu, koro, ayin ya da dua çağrışımı kalkmış. Merkezin kararıyla yalnız tek değişiklik yapıldı: `miks_ayar.json` → `ONE_NIKA_DB` 12 → **15** (+3 dB). Bu ayar yalnız `yani`den 0,2 sn önce biten NİKA! penceresini etkiler. `muzik.py` ve `efekt.py` yeniden çalıştırılmadı; yalnız `miks.py` ve `denetim.py` çalıştı. Bundan sonra ses kilitli.
+
+**Son ölçümler**
+- miks.wav: **−14,00 LUFS, −1,50 dBTP**, LRA 3,8 LU; sınırlayıcı en derin 4,7 dB; telefon bandı 474/644 sn (%73).
+- 3:48,8–3:49,5 atak: efekt −25,5 dB.
+- "nika" sözcüğü: efekt −20,4 dB, anlatım −13,8 dB.
+- NİKA! penceresi 229,4–230,8 sn: efekt −20,0 dB, anlatım −17,5 dB. Efekt anlatımın 2,5 dB altında; v2'de 5,2 dB altındaydı.
+- **`yani yen` üstü (229,99–230,42): efekt −30,3 dB, anlatım −16,3 dB → fark 14,0 dB.** Koşul (en az 8 dB) karşılanıyor; v2 ile aynı.
+
+**sha256**
+- `miks.wav`: `f1aaf72c0b948ae5e3b4422efd5095fb61d5764fafb4db17931ccde5a3e121bf`
+- Girdiler (numpy 2.5.3 ile üretildi):
+  - `muzik.wav`: `3a624b0d21745f7d998b5620c6911479a2e02e6063debe1927ca2218cd28eb51`
+  - `efekt.wav`: `52a17caa81202d6debaa06cb636f108623239a303689243a5164dba114ee9d97`
+
+**Belirlenimcilik**
+- Bütün rastgelelik tohumlu (`default_rng`: müzik 532, efekt 1453, oda tonu 55; yankılar sabit tohumlu). Saat ya da ağ girdisi yok.
+- `miks.py` bu makinede iki kez art arda çalıştırıldı; iki çıktı bayt bayt aynı (sha256 yukarıda).
+- Sıra: `muzik.py` → `efekt.py` → `miks.py`. `miks.py`, `muzik.wav` ve `efekt.wav`'ı okur; o yüzden önce bu iki dosyanın sha256'sı karşılaştırılır.
+- Uyarı: kayan noktalı FFT sonuçları başka bir makinede, başka numpy sürümünde ya da başka bir CPU'da en son bitte değişebilir. 16 bit nicemlemede bu ender olarak birkaç örneği değiştirir. sha256 tutmazsa önce `muzik.wav`/`efekt.wav` hash'lerine bakılmalı, sonra ölçümlerle (LUFS, dBTP, düzeyler) karşılaştırılmalı.
