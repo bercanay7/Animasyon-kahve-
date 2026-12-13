@@ -35,3 +35,24 @@ Bütün uzun videolar, **aynı yaşta** (7. gün; Milton 5., İkaros 3. gün, Ka
 
 ## Güncelleme (9 Aralık, Gılgamış 7. gün)
 Gılgamış satırı 48. saat değerinden 7. gün değerine çevrildi (1,8 B → 3,2 B; TO %3,0 → %3,2). Medyan: gösterim **3,1 → 3,2 B**; TO %2,8, ortalama %37,8, 0:30 %63 değişmedi. Pencere aynı beş video: Frankenstein'ın 7. günü (13 Aralık) gelince Ran çıkar. Genel çizgi %1,9 değişmedi.
+
+## Güncelleme (13 Aralık, 48. saat çizgisi; kullanıcının isteği: "verilerimizi ve ortalamayı güncelleyelim")
+48. saat çizgisi de son 5 videoya kaydırıldı. Ran, Mary Stuart ve Narkissos çıktı; Frankenstein, Dune ve Ölümsüzlük girdi.
+
+| Video (48. saat) | Yayın | Gösterim | TO | Ort. % | 0:30 | Görüntüleme | Gösterim başına izlenme (TO × ort. dk) |
+|---|---|---|---|---|---|---|---|
+| Dorian Gray | 28 Kas | 3,9 B | %1,5 | %33,8 | %53 | 161 | 0,042 dk |
+| Gılgamış | 2 Ara | 1,8 B | %3,0 | %40,3 | %57 | 125 | 0,137 dk |
+| Frankenstein | 6 Ara | 3,5 B | %1,4 | %30,4 | %48 | 192 | 0,047 dk |
+| Dune Mesihi | 9 Ara | 5,4 B | %1,4 | %39,8 | %57 | 161 | 0,036 dk |
+| Ölümsüzlük | 11 Ara | 2,8 B | %1,8 | %36,7 | %69 | 237 | 0,056 dk |
+| **Medyan** | | **3,5 B** | **%1,5** | **%36,7** | **%57** | **161** | **0,047 dk** |
+| *Önceki 48. saat çizgisi (Ran, Mary, Narkissos, Dorian, Gılgamış)* | | *2,2 B* | *%2,8* | | | *~150* | |
+
+**7. gün çizgisi değişmedi** (TO %2,8, ort. %37,8, 0:30 %63, gösterim 3,2 B): yeni videoların 7. gün değeri henüz yok. Frankenstein'ın 7. günü bugün (13 Aralık), Dune'unki 16, Ölümsüzlük'ünki 18 Aralık; her biri gelince en eski satır (Ran, Mary, Narkissos) çıkar. 48. saat ile 7. gün çizgisi artık ayrı pencerelerde; geçiş 18 Aralık'ta tamamlanır.
+
+### Okuma
+- **Gösterim ile TO yer değiştirdi:** 48. saat gösterim medyanı 2,2 → 3,5 B (+%60), TO medyanı %2,8 → %1,5 (yarıya yakın). Görüntüleme ise yerinde: ~150 → 161. YouTube yeni videolara daha geniş bir ana sayfa denemesi veriyor; genişleyen kitle daha az tıklıyor; sonuç aynı sayıda izleyici. Beşte dört video (Gılgamış hariç) bu örüntüde.
+- **Bu yüzden 48. saatte TO tek başına yanıltıcı.** Kanal çizgisi %2,8 ile okununca son dört video "zayıf" çıkıyor, oysa görüntülemeleri önceki dönemden fazla. Paket kararı için üç gösterge birlikte okunur: TO (çizgiye göre), görüntüleme (medyan 161) ve gösterim başına izlenme (medyan 0,047 dk). Paketleme yenileme eşiği (TO ≤ %1,5) değişmiyor; Dune ve Frankenstein bu eşikteydi.
+- **Gılgamış tersi:** yüksek TO, dar gösterim, en yüksek gösterim başına izlenme (0,137 dk). Tanıdık ad + kısa sorulu başlık dar kitlede çok tıklatıyor; geniş kitleye açılmıyor.
+- Genel çizgi (bütün videolar, 7. gün TO medyanı %1,9) değişmedi.
