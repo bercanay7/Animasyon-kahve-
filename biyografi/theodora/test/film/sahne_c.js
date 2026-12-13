@@ -3,25 +3,30 @@
 // Sabit 3 (yüz yok, el yok; giysi kaymaz), Sabit 4-5 (Gizli Tarih kaydı: belge zemini + kodeks kenarı), Sabit 7 (P024 gündüz, cinsel ima yok).
 'use strict';
 // ── ortak (yalnız bu bölüm) ──
-const C_MANTO = [74, 58, 46], C_ATKI = [198, 182, 150];   // kısa sahne mantosu koyu ve doygunluksuz (VURGU değil); çocuk atkısı açık kâğıt
+const C_MANTO = [56, 44, 36], C_ATKI = [198, 182, 150];   // kısa sahne mantosu koyu ve doygunluksuz (VURGU değil); çocuk atkısı açık kâğıt
 const C_rgb = (a, b, u) => `rgb(${a.map((x, i) => Math.round(lerp(x, b[i], clamp(u)))).join(',')})`;
 // genç kız (sahne yılları): koyu kâğıt siluet; imza atkı (u 0) → kısa manto (u 1); kurd: saçta kurdele (Theodora, P043'e kadar)
 function C_kiz(R, o, u = 1, kurd = false) {
   const yas = o.yas ?? .3, cocuk = o.donem ? o.donem === 'cocuk' : u < .5, imza = 'imza' in o ? o.imza : (u < .5 ? 'atki' : 'manto');
   const k = KISI.yap({ cins: 'k', ...o, yas, donem: cocuk ? 'cocuk' : '532', sac: cocuk ? undefined : 'topuz', imza });
   R.koyu(k.koyu, { pay: o.pay }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .0042));
+  // kısa manto: kalçaya iner; ön kenar bele dek dikey, sonra arkaya çapraz (kemer ve yatay çizgi yok): eğik kırpma
+  const f = o.f || 1, S = k.boy, X = o.x, Y = o.y, kirp = imza === 'manto' && !o.uzun;
+  if (kirp) R.klipYol(YOL.poly([[X + f * S, Y - S * 2], [X + f * S, Y - S * .6], [X + f * S * .06, Y - S * .5], [X - f * S, Y - S * .3], [X - f * S, Y - S * 2]]));
   if (k.vurgu.l.length) { const e = R.VURGU; R.VURGU = imza === 'atki' ? C_rgb(C_ATKI, C_ATKI, 0) : C_rgb(C_MANTO, C_MANTO, 0); R.vurgu(k.vurgu); R.VURGU = e; }
   if (k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.2, k.boy * .0036)); R.IC_RENK = e; }
-  if (kurd) kurdele(R, k, o.f || 1);
+  if (kirp) R.klipBitir();
+  if (kurd) kurdele(R, k, f);
   return k; }
 // katmanın ton tuvaline serbest dolgu (gölge, ışık hüzmesi): kirli bayrağı R.ton(..., 0) ile kalkar
 function C_dol(R, paths, renk, blur = 0) { R.ton(YOL.rect(0, 0, 1, 1), .5, 0); const g = R.g(); g.save(); g.fillStyle = renk; if (blur) g.filter = `blur(${blur}px)`; for (const p of (paths.l || paths)) g.fill(p); g.restore(); }
 const C_mat = (P, m) => { const q = new Path2D(); q.addPath(P, m); return q; };
 // ayı silueti (HIPO.ayi geometrisi; yol olarak: gölge için)
-function C_ayi(x, y, s, f, faz = 0) { const P = YOL, q = [];
-  q.push(P.sp([[x - .55 * s * f, y - .3 * s], [x - .5 * s * f, y - .62 * s], [x - .1 * s * f, y - .7 * s], [x + .3 * s * f, y - .66 * s], [x + .5 * s * f, y - .55 * s], [x + .78 * s * f, y - .6 * s], [x + .86 * s * f, y - .5 * s], [x + .8 * s * f, y - .4 * s], [x + .5 * s * f, y - .3 * s]], true, .8));
-  q.push(P.ell(x + .74 * s * f, y - .66 * s, .05 * s, .05 * s));
-  for (const [lx, ph] of [[-.45, 0], [-.3, .5], [.25, .5], [.4, 0]]) { const sw = Math.sin(faz * TAU + ph * TAU) * .08 * s; q.push(P.poly([[x + lx * s * f - .07 * s, y - .35 * s], [x + lx * s * f + .07 * s, y - .35 * s], [x + lx * s * f + .07 * s + sw, y], [x + lx * s * f - .09 * s + sw, y]])); }
+function C_ayi(x, y, s, f, faz = 0) { const P = YOL, q = [], X = v => x + v * s * f, Y = v => y - v * s;
+  q.push(P.sp([[X(-.62), Y(.34)], [X(-.66), Y(.52)], [X(-.52), Y(.68)], [X(-.22), Y(.74)], [X(.08), Y(.82)], [X(.3), Y(.76)], [X(.46), Y(.64)], [X(.52), Y(.46)], [X(.36), Y(.32)], [X(0), Y(.3)], [X(-.36), Y(.32)]], true, .8));   // gövde + omuz kamburu
+  q.push(P.sp([[X(.4), Y(.7)], [X(.56), Y(.76)], [X(.72), Y(.7)], [X(.92), Y(.6)], [X(.94), Y(.52)], [X(.74), Y(.48)], [X(.5), Y(.5)]], true, .8));   // baş + burun
+  q.push(P.ell(X(.6), Y(.79), .055 * s, .05 * s));   // kulak
+  for (const [lx, ph] of [[-.5, 0], [-.3, .5], [.18, .5], [.36, 0]]) { const sw = Math.sin(faz * TAU + ph * TAU) * .06 * s; q.push(P.sp([[X(lx - .08), Y(.4)], [X(lx + .08), Y(.4)], [X(lx + .08) + sw, Y(.02)], [X(lx + .1) + sw, Y(0)], [X(lx - .09) + sw, Y(0)]], true, .5)); }
   return q; }
 // yırtık kâğıt kesiği (afiş; yazı yok: yalnız silik fırça izleri)
 function C_yirtik(x, y, w, h, tohum) { const r = rng(tohum), pts = [];
@@ -76,10 +81,10 @@ pf('P022', (R, st) => { const t = st.t, b = ey(st, 'buyuyunce', 1.2, E.io2), s =
     R.ton(P.rect(-900 + dx, 600, 3800, 14), .3, 1, { kenar: false }); }
   // üç kız: Komito (büyük, sol), Theodora (orta), Anastasia (küçük, sağ); yaş geçişi birlikte; sahnede kardeşler arka kademede, dağınık
   const bt = b, KZ = [{ x: lerp(600, 700, s), y: lerp(960, 885, s), boy: 760 * lerp(1, .8, s), f: 1, y0: .07, y1: .36 }, { x: lerp(1330, 1250, s), y: lerp(960, 905, s), boy: 700 * lerp(1, .84, s), f: -1, y0: 0, y1: .24 }];
-  R.kat(3, 1, .8); for (const z of KZ) { temasGolge(R, z.x, z.y + 2, z.boy * .09, 9); C_kiz(R, { x: z.x, y: z.y, boy: z.boy, f: z.f, yas: lerp(z.y0, z.y1, bt), imza: null, ruzgar: .15 * Math.sin(t * 1.3 + z.x) }, bt); }
+  R.kat(3, 1, .8); for (const z of KZ) { temasGolge(R, z.x, z.y + 2, z.boy * .09, 9); C_kiz(R, { x: z.x, y: z.y, boy: z.boy, f: z.f, yas: lerp(z.y0, z.y1, bt), imza: bt < .5 ? null : 'manto', ruzgar: .15 * Math.sin(t * 1.3 + z.x) }, bt); }
   R.kat(4, 1, .85); temasGolge(R, 960, 962, 70, 10); C_kiz(R, { x: 960, y: 960, boy: 780, f: 1, yas: lerp(0, .3, bt), basEgim: .03 * Math.sin(t * .9), ruzgar: .2 * Math.sin(t * 1.1) }, bt, true);
   // `başlıyor`: yan kanattan ışık hüzmesi + hüzmede toz
-  if (l > 0) { R.kat(6, 1, 0); const hz = YOL.poly([[1500, -200], [1980, -200], [1260, 1000], [560, 1000]]); C_dol(R, [hz], `rgba(255,232,190,${.2 * l})`, 6);
+  if (l > 0) { R.kat(2, .8, .9); const hz = YOL.poly([[1500, -200], [1980, -200], [1260, 1000], [560, 1000]]); C_dol(R, [hz], `rgba(255,232,190,${.2 * l})`, 6);
     const r = rng(23); for (let i = 0; i < 40; i++) { const u = r(), v = r(), yy = lerp(-150, 980, (u + t * .03 * (1 + r())) % 1), xx = lerp(lerp(1500, 560, (yy + 200) / 1200), lerp(1980, 1260, (yy + 200) / 1200), v); R.isik(xx, yy, 5, .5 * l); } }
 }, { buyuyunce: [440, 180, 1040, 820], sahnede: [0, 120, 1920, 900], basliyor: [1100, 0, 820, 700] },
   [[0, { x: 960, y: 560, z: 1 }], ['@buyuyunce', { x: 960, y: 556, z: 1.015 }, E.out3], ['@sahnede', { x: 966, y: 550, z: 1.04 }], [1, { x: 990, y: 545, z: 1.07 }]]);
@@ -94,15 +99,14 @@ pf('P023', (R, st) => { const t = st.t, k = ey(st, 'komedyen', .6), tk = ey(st, 
   const pdx = Math.sin(t * .9) * 10, arka = P.rect(300, 110, 1320, 700); R.ton(arka, .42, 1, { kw: 3 });
   for (let i = 0; i < 22; i++) { const x = 330 + i * 60; R.cizgi(P.sp([[x, 116], [x + pdx * Math.sin(i), 460], [x - pdx * .6, 800]], false, .8), 3, .32, .6); }
   // gölge: ışık soldan, gölge arka perdede sağa düşer; `Taklit`te insan gölgesi çöker, ayı gölgesi yükselir (dört ayak)
-  { R.kat(1, .6, 0); R.klipYol(arka); const gx = TX + 280, gy = TY - 10, th = KISI.yap({ cins: 'k', yas: .3, donem: '532', sac: 'topuz', imza: 'manto', x: TX, y: TY, boy: 400, f: 1, ruzgar: ruz });
+  { R.kat(1, .6, 0); R.klipYol(arka); const gx = TX + 250, gy = TY - 30, th = KISI.yap({ cins: 'k', yas: .3, donem: '532', sac: 'topuz', imza: 'manto', x: TX, y: TY, boy: 400, f: 1, ruzgar: ruz });
     const sh = 1 - tk; if (sh > 0) { const m = new DOMMatrix([1.35, 0, -.08, 1.35 * sh, gx - TX * 1.35 + .08 * TY, gy - TY * 1.35 * sh]); C_dol(R, [...th.koyu.l, ...th.vurgu.l].map(p => C_mat(p, m)), 'rgba(22,14,8,.62)', 3); }
-    if (tk > 0) { const ay = C_ayi(gx + 20, gy, 400, 1, tk >= 1 ? fT(t) * .5 : 0), m = new DOMMatrix([1, 0, 0, tk, 0, gy - gy * tk]); C_dol(R, ay.map(p => C_mat(p, m)), 'rgba(22,14,8,.62)', 3); }
+    if (tk > 0) { const ay = C_ayi(gx + 70, gy, 380, 1, tk >= 1 ? fT(t) * .5 : 0), m = new DOMMatrix([1, 0, 0, tk, 0, gy - gy * tk]); C_dol(R, ay.map(p => C_mat(p, m)), 'rgba(22,14,8,.62)', 3); }
     R.klipBitir(); }
   // döşeme ve rampa
   R.kat(2, .8, .6); R.ton(P.rect(-800, 800, 3600, 600), .44, 1, { kw: 4 }); for (let i = 0; i < 4; i++) R.cizgi(P.poly([[-800, 812 + i * 22], [2800, 812 + i * 22]], false), 2, .32, .6);
   // kardeşler (arka kademede, perde gölgesinde) ve Theodora
-  R.kat(3, .85, .7); C_kiz(R, { x: 600, y: 780, boy: 330, f: 1, yas: .36, ruzgar: .1 * Math.sin(t * 1.2) }, 1); C_kiz(R, { x: 1260, y: 784, boy: 300, f: -1, yas: .24, ruzgar: .1 * Math.sin(t * 1.5 + 2) }, 1);
-  { const g = .55 * k; if (g > 0) { C_dol(R, [P.rect(470, 300, 280, 520), P.rect(1130, 300, 260, 520)], `rgba(14,9,6,${g})`, 18); } }
+  R.kat(3, .85, .7); C_kiz(R, { x: 520, y: 776, boy: 330, f: 1, yas: .36, ruzgar: .1 * Math.sin(t * 1.2) }, 1); C_kiz(R, { x: 700, y: 768, boy: 300, f: -1, yas: .24, ruzgar: .1 * Math.sin(t * 1.5 + 2) }, 1);
   R.kat(4, .85, .8); temasGolge(R, TX, TY + 2, 40, 6); C_kiz(R, { x: TX, y: TY, boy: 400, f: 1, yas: .3, ruzgar: ruz, basEgim: .04 * Math.sin(t * 1.1) - .08 * Math.sin(Math.PI * sv) }, 1, true);
   // ön perde: iki kanat, `komedyen`de açılır
   R.kat(5, .9, .8); const w = lerp(330, 150, k);
