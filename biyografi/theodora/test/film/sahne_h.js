@@ -430,7 +430,7 @@ pf('P108', (R, st) => { const t = st.t, lt = fT(t) - st.at, H = fT(t) - E_(st, '
   for (let k = 1; k < 6; k++) R.cizgi(H_P.poly([[-1200, ky + k * k * 9 + k * 18], [3200, ky + k * k * 9 + k * 18]], false), 1.5, .54, .5); for (let i = -14; i < 22; i++) R.cizgi(H_P.poly([[960 + i * 120, ky], [960 + i * 300, 1400]], false), 1.5, .54, .4);
   // dalga vuruşu (köpük): `Hypatios`ta ve `atılıyor`dan sonra
   const kopuk = (d, x0, x1, tohum, h0 = 140) => { if (d <= 0 || d > 1.6) return; const r = rng(tohum); for (let k = 0; k < 3; k++) { const cx = lerp(x0, x1, (k + .5) / 3) + (r() - .5) * 120, hh = h0 * (.7 + r() * .5) * Math.sin(Math.PI * clamp(d / 1.4)), a = 1 - clamp((d - .7) / .9);
-      if (hh < 2) continue; const pts = []; for (let j = 0; j <= 12; j++) { const u = j / 12, rr = .85 + .15 * Math.sin(j * 1.3 + k); pts.push([cx + (u - .5) * 240 * (1 + .3 * d), ky + 8 - hh * Math.sin(Math.PI * u) * rr]); }
+      if (hh < 2) continue; const pts = []; for (let j = 0; j <= 12; j++) { const u = j / 12, rr = .85 + .15 * Math.sin(j * 1.3 + k); pts.push([cx + (u - .5) * 300 * (1 + .3 * d), ky + 8 - hh * Math.pow(Math.sin(Math.PI * u), .45) * rr * .7]); }
       R.ton(H_P.sp(pts, true, .8), .93, .9 * a, { kenar: false }); for (let i = 0; i < 6; i++) R.ton(H_P.ell(cx + (r() - .5) * 220, ky - hh * (.6 + r() * .6) - d * 30, 6 + r() * 8, 5 + r() * 6), .94, .8 * a, { kenar: false }); } };   /* sıçrama: dalga kenara vurur, düzensiz köpük kalkar ve iner */
   R.kat(3, 1, 0); kopuk(Dz, 560, 1500, 108, 200);   /* v2: sıçrama yalnız `denize`de (önceden `Hypatios`ta başlayıp `öldürülüyor`a taşıyordu) */
   // iki figür: `Hypatios`ta duvarın gölgesinden yarım adım ışığa; `öldürülüyor`da yatar (KAGIT.yat dili: kâğıt tabanına yatar, taşta taban izi kalır;
@@ -438,7 +438,7 @@ pf('P108', (R, st) => { const t = st.t, lt = fT(t) - st.at, H = fT(t) - E_(st, '
   const sel = clamp((Dz - .22) / .45), cek = clamp((Dz - .95) / .75), selY = ky + 4 + (Math.max(...H_IKI.map(o => o.y)) + 30 - ky) * E.out2(sel) * (1 - E.in2(cek));
   H_IKI.forEach(({ x: x0, y, boy, f, yas }, i) => { const x = x0 + f * 22 * hy, iz = HIPO.tabanIz(x + f * 6, y + 2, boy * .13, 12, 31 + i);
     if (ol <= 0) { R.kat(4, 1, .7); F_hypatios(R, { x, y, boy, f, yas, poz: hy > 0 && hy < 1 ? 'yuru' : 'dur', go: hy > 0 && hy < 1 ? 1 : 0, faz: hy * .5, isik: lerp(.4, 1, hy), ruzgar: .12 * Math.sin(t * 1.2 + i), basEgim: .04 * Math.sin(t * .7 + i * 2) }); return; }
-    const K = KISI.yap({ ...F_HYP, x, y, boy, f, yas }), k = E.io2(ol), M = new DOMMatrix().translate(x, y).scale(1, lerp(1, .46, k)).rotate(-f * 88 * k).translate(-x, -y);
+    const K = KISI.yap({ ...F_HYP, x, y, boy, f, yas }), k = E.io2(ol), M = new DOMMatrix().translate(x, y).scale(1, lerp(1, .7, k)).rotate(-f * 88 * k).translate(-x, -y);
     R.kat(3, 1, 0); R.ton(iz, .54, E.out2(clamp(ol * 1.4)), { kw: 2 });   /* taban izi (taştan koyu) */
     if (Dz < .6) { R.kat(4, 1, 0); R.koyu({ l: K.koyu.l.map(q => yolMat(q, M)) }, { pay: 3, payA: .55 }); } });   /* yatan siluet; dalga üstünü örtünce kalkar (süzülme ve gölge yok) */
   // rıhtıma yayılan dalga (opak köpük örtüsü): `atılıyor`da kenardan yayılır, çekilir
