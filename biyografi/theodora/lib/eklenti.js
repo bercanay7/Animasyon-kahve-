@@ -273,3 +273,8 @@ function dizKarin(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s *
   R.ic(P.sp([[X(-.02), Y(.36)], [X(.12), Y(.27)], [X(.26), Y(.24)], [X(.3), Y(.3)]], false, .8), lw); R.ic(P.sp([[X(.06), Y(.5)], [X(.22), Y(.44)], [X(.29), Y(.32)]], false, .8), lw * .8); R.ic(P.sp([[X(.2), Y(.12)], [X(.27), Y(.04)]], false, .8), lw * .6);   // kollar dizlerin çevresinde, diz kıvrımı
   return { bas: [bx, by], boy: s * 1.4 }; }
 function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.fillStyle = 'rgba(40,26,14,.35)'; g.filter = 'blur(3px)'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill(); g.restore(); }
+
+// ── kurdele (merkez kararı, 12 Aralık; Sabit 2 istisnası): çocuk ve sahne yıllarında Theodora'nın tek moru: saçta küçük kurdele, yarı değerin altında ──
+const V_KURDELE = 'rgb(88,52,104)';   // yarı değerin (92,50,110) hemen altında; koyu saçta okunsun diye başın dışına taşar
+function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = k.boy * .066, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
+  R.vurgu({ l: [P.ell(bx - f * r * 1.02, by - r * .5, r * .34, r * .22, f * .5), P.ell(bx - f * r * 1.22, by - r * .2, r * .24, r * .14, f * 1.1), P.ell(bx - f * r * .84, by - r * .72, r * .2, r * .13, -f * .4)] }); R.VURGU = eski; }

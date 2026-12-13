@@ -88,6 +88,7 @@ for k, p in enumerate(out):
     for c in p['capa']: c['rel'] = round(c['g'] - p['bas'], 3)
 os.makedirs('zaman', exist_ok=True)
 json.dump({'DUR': DUR, 'model_anlatim': round(MODEL_SON, 2), 'planlar': out}, open('zaman/planlar.json', 'w'), ensure_ascii=False, indent=1)
+open('zaman/planlar.js', 'w').write('// tools/zamanla.py: plan başları ve çapalar (gerçek sözcük zamanları)\nwindow.ZAMAN = ' + json.dumps({p['id']: {'bas': p['bas'], 'sure': p['sure'], 'msure': p['msure'], 'capa': [[c['w'], c['rel']] for c in p['capa']]} for p in out}, ensure_ascii=False) + ';\n')
 # 5) rapor
 anl = DUR - json.load(open('vo/plan.json')).get('sonra', 0)
 print(f'model anlatım {MODEL_SON:.2f} sn (cekim.md: 789,08) · gerçek anlatım {anl:.2f} sn ({(anl / MODEL_SON - 1) * 100:+.1f}%) · film {DUR:.2f} sn')
