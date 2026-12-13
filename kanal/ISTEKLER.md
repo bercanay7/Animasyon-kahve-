@@ -20,9 +20,9 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Biten ve reddedilen (son 2 hafta)
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 13 Ara | Merkezi yeni sohbete aktar | bitti | Yeni merkez `session_01DiDBPC3jX6wY4PK4ERwZ8e`; 27 zamanlanmış görev taşındı (5 Ocak Theodora bağlantısı yeni); merkez her büyük videodan ya da ~1 haftadan sonra yenilenir |
+| 13 Ara | Merkezi yeni sohbete aktar | bitti | Yeni merkez `session_01DiDBPC3jX6wY4PK4ERwZ8e`; 27 zamanlanmış görev taşındı (4 Ocak Theodora bağlantısı yeni); merkez her büyük videodan ya da ~1 haftadan sonra yenilenir |
 | 12 Ara | Theodora'yı Neon ve Carbon'la sürekli turlarla üret | bitti | Teslim 13 Aralık; main'e birleşti; dosyalar kullanıcıya gönderildi |
-| 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 5 Ocak salı 18:00; Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
+| 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 4 Ocak pazartesi 18:00 (önce 5 Ocak salı; kullanıcı aynı gün 4 Ocak'ı seçti); Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
 | 13 Ara | Çok prompt modeli karıştırıyor mu; çözüm | bitti | İstek defteri, ön ekler, CLAUDE.md sadeleştirmesi (38 → 15,7 KB; ayrıntılar `kanal/` altında aynen) |
 | 13 Ara | Verileri ve ortalamayı güncelle; dersleri çıkar | bitti | 48. saat çizgisi son 5'e kaydı; `kanal/DERSLER.md` 8 ders |
 | 13 Ara | Ölümsüzlük 48. saat ölçümü | bitti | `analiz/2026-12-13-olumsuzluk-48saat.md`; paket değişmez |

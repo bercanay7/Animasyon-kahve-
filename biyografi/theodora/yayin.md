@@ -3,10 +3,10 @@
 13 Aralık 2026. Film 10:44,0 (644,0 sn); görüntü ve ses kilitli. Yükleme YouTube Studio'da bilgisayardan yapılır.
 
 ## Zamanlama (Europe/Istanbul)
-- **Yayın tarihi: 5 Ocak 2027 salı, 18:00** (kullanıcının kararı, 13 Aralık; merkez mesajı "pazartesi" diyordu, 5 Ocak 2027 takvimde salı; Lale 2 Ocak'tan 72 saat sonra, ikinci seri 7 Ocak'ta).
+- **Yayın tarihi: 4 Ocak 2027 pazartesi, 18:00** (kullanıcının kararı, 13 Aralık; önce 5 Ocak salı seçilmişti; Lale 2 Ocak'tan 48 saat sonra, Lale'nin 48. saati yayından önce alınır; ikinci seri 7 Ocak'ta, 72 saat sonra).
 - **Oynatma listesi:** Tarihin Dönüm Noktaları ("Biyografiler" listesi ikinci bölüm çıkınca açılır).
-- **Ölçüm:** 48. saat **7 Ocak 17:30** (ikinci seriden önce), 7. gün **12 Ocak**. Hatırlatıcıları merkez kurar.
-- **Bağlantı:** 5 Ocak'ta Lale'nin bitiş ekranına ve sabit yorumuna Theodora eklenir.
+- **Ölçüm:** 48. saat **6 Ocak 17:30**, 7. gün **11 Ocak**. Hatırlatıcıları merkez kurar.
+- **Bağlantı:** 4 Ocak'ta Lale'nin bitiş ekranına ve sabit yorumuna Theodora eklenir.
 - Not (öneri değil, hatırlatma): `biyografi/ADAYLAR.md` Theodora için Ocak'ı yazıyor (Nika isyanının yıl dönümü 13–18 Ocak; 2027 Jüstinyen tahtının 1500. yılı). Tarih verilince 48. saat ve 7. gün ölçüm hatırlatıcıları kurulur; önceki videonun 48. saat ölçümü bu video yayına girmeden alınır.
 
 ## Dosyalar

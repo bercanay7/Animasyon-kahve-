@@ -15,15 +15,15 @@ Kullanıcının kararı (13 Aralık, "olur"): merkez sohbet defalarca özetlendi
 Merkez başkandır: takvim, seri ve video sohbetlerinin yönetimi, ölçüm ve karar. Kullanıcıda kalan: kredi onayı ve YouTube'a yükleme. `main`'de çalışılır; her iş parçasından sonra commit + push.
 
 ## Takvim (hepsi 18:00 İstanbul; ayrıntı `kanal/TAKVIM.md`)
-Sokrates 13 Ara (yayında) · Epiktetos 16 · Seneca 19 · Marcus 22 (Marcus Shorts 21 Ara 20:00) · Aristoteles 25 · derleme 28 · Stanford 31 Ara · Lale 2 Oca · **Theodora 5 Oca salı** · seri-2 ilk bölüm 7 Oca.
+Sokrates 13 Ara (yayında) · Epiktetos 16 · Seneca 19 · Marcus 22 (Marcus Shorts 21 Ara 20:00) · Aristoteles 25 · derleme 28 · Stanford 31 Ara · Lale 2 Oca · **Theodora 4 Oca pazartesi** · seri-2 ilk bölüm 7 Oca.
 
 ## Zamanlanmış görevler
-- **Yeni merkeze taşındı (13 Aralık; 27 görev yeni merkeze bağlı, eski merkezdeki 26 kopya kapatıldı, silinmedi):** filozof bölümleri, derleme, Dune, Ölümsüzlük, Theodora 48. saat/7. gün ölçümleri; 18 Aralık Dune vizyon talep ölçümü; yayın günü bağlantıları (16, 19, 22, 25, 28, 31 Ara; 2, 5, 7 Oca); 21 Aralık şerit kararı. **5 Ocak Theodora bağlantısı yeni eklendi** (Lale'nin bitiş ekranına Theodora; Theodora listeye).
+- **Yeni merkeze taşındı (13 Aralık; 27 görev yeni merkeze bağlı, eski merkezdeki 26 kopya kapatıldı, silinmedi):** filozof bölümleri, derleme, Dune, Ölümsüzlük, Theodora 48. saat/7. gün ölçümleri; 18 Aralık Dune vizyon talep ölçümü; yayın günü bağlantıları (16, 19, 22, 25, 28, 31 Ara; 2, 4, 7 Oca); 21 Aralık şerit kararı. **4 Ocak Theodora bağlantısı yeni eklendi** (Lale'nin bitiş ekranına Theodora; Theodora listeye).
 - Eski bir merkezde (`session_01DiDBPAhJQvYEstPHa6BVuB`) kendi başına çalışanlar: Stanford 48/7 (2, 7 Oca), Lale 48/7 (4, 9 Oca). Yeni ölçüm sohbeti açarlar; sonuç depoya yazılır.
 - Kullanıcının kişisel görevleri (sabah özeti, günlük araştırma, Marcus Shorts sabit yorum hatırlatması) başka bir sohbete bağlı; dokunulmaz.
 
 ## Açık konular (13 Aralık)
-1. **Theodora tarihi:** 5 Ocak'ı yanlışlıkla "pazartesi" diye önermiştim, salı. Kullanıcıya 4 Ocak pazartesi seçeneği söylendi; cevap gelmedi, 5 Ocak salı geçerli.
+1. **Theodora tarihi: 4 Ocak pazartesi 18:00** (kullanıcı 13 Aralık'ta 5 Ocak salı yerine 4 Ocak'ı seçti; eski merkez dosyaları ve hatırlatıcıları kaydırdı).
 2. **İlk iş (ISTEKLER, "kural yerine test"):** yazıda duran, ölçülebilir kuralları tek denetim betiğine toplamak (ilk cümle ≤ 8 kelime ve ≤ 3 sn, başlık ≤ 45 karakter, kapak ve başlıkta tuzak kelimeler `kanal/HASSASIYET.md`, −14 LUFS / −1 dBTP, 1920×1080 30 fps BT.709 ve ses dili etiketi, SRT'nin sese oturması, alt bant y ≤ 880). Var olan betikler kullanılır (`araclar/analiz/tempo_kontrol.py`, `tts_alt_denetim.py`, `lale-cilginligi/tools/alt_bant.js`). Teslim kapısı: betik geçmeden teslim yok. Ardından Neon/Carbon için cevabı bilinen kısa kliplerden "eval seti" (bilinen yanlış iddia: Theodora P125 "başsız gövde", 4 kez, hep yanlış).
 3. **Biyografi 2'nin başında:** `biyografi/theodora/` içindeki `G_gemi` ve `H_cukur` → `biyografi/gorsel/lib/`.
 4. **Açılış karşılaştırması** (`analiz/2026-12-08-acilis-karsilastirmasi.md`): Dune (16 Ara) ve Ölümsüzlük (18 Ara) 7. gün satırları eklenecek; 7. gün kanal çizgisi de güncellenir.
