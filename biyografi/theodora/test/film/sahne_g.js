@@ -31,7 +31,7 @@ function G_pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y
   { const r = rng(3); R.ton(G_P.P(q => { q.moveTo(x0 - 60, zy + h * .08); let x = x0 - 60; while (x < x1 + 60) { const bw = w * (.08 + r() * .12), bh = h * (.05 + r() * .12); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .12); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(x1 + 60, zy + h * .08); q.closePath(); }), .36, 1, { kw: 2 }); }
   const gI = o.gIsik || 0; R.tonGrad(G_P.rect(x0 - 50, zy + h * .06, w + 100, h), .56 + .08 * gI, .68, zy, y1);
   if (gI > 0) { for (let i = 0; i < 9; i++) okre(R, G_P.ell(x0 + w * (.15 + i * .09) + Math.sin(t * 2 + i) * 6, zy + h * (.24 + (i % 3) * .05), w * .05, 3), gI); R.isik(x0 + w * .5, zy, w * .7, .6 * gI); }
-  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) GEMI.ciz(R, gx, zy + h * (i === 1 ? .24 : .2), w * gs * .5, t, { pay: 2, f: -1, yelkenV: lerp(.42, .74, gI), gevsek: o.gev ? o.gev[i] : .6 });
+  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) G_gemi(R, gx, zy + h * (i === 1 ? .24 : .2), w * gs * .5, t, { pay: 2, f: -1, v: lerp(.6, .86, gI), yelken: o.gev ? o.gev[i] : 0, suV: .6 + .12 * gI });
   if (o.duman) BIZ.duman(R, x0 + w * (o.dumanX ?? .85), zy, .35, t, 7);
   R.klipBitir(); R.cizgi(kl, o.pervaz ?? 16, .3, 1);
   const v = o.vela || 0; if (v > .005) { const yon = o.velaYon ?? 1, ru = o.velaRuz ?? 1, kenX = yon > 0 ? x1 + 40 : x0 - 40, xl = yon > 0 ? x1 + 30 - (w + 60) * v : x0 - 30 + (w + 60) * v, sw = Math.sin(t * .9) * 8 * ru, pts = [[kenX, y0 - 20], [xl + sw * .3, y0 - 20]];
@@ -40,6 +40,23 @@ function G_pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y
     for (let k = 1; k < 4; k++) { const xx = lerp(xl, kenX, k / 4); R.cizgi(G_P.sp([[xx, y0 - 10], [xx + sw * .5 + 6, y0 + h * .5], [xx + sw * .2, y1 + 10]], false, .8), 3, (o.velaV ?? .44) - .1, .6); } R.klipBitir(); }
 }
 
+
+// ── gemi (G v2; Neon/Fable: GEMİ kitinin dik direk + çıplak eğik seren + asılı gövdesi terazi okunuyordu). Pruva yüksek ve sivri, kıç alçak ve yuvarlak (asimetrik);
+// gövde altında su çizgisi; seren direğin tepesinden pruvaya uzun, kıça kısa (ortada simetrik değil); yelken serende SARILI kütle (o.yelken > 0: üçgen latin yelken açılır, şişer);
+// iki halat (pruva ve kıç ayağı: direkle üçgen kurar, haç değil). o.f pruva yönü, o.iskele 0..1 iskele tahtası iner (P085). Döner: iskele ucu
+function G_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v => x + v * k * f, Y = v => y + v * k, sal = Math.sin(t * 1.1 + x * .01) * 2.5 * k, yl = clamp(o.yelken || 0);
+  if (o.su !== false) { R.ton(G_P.sp([[X(-330), Y(18)], [X(380), Y(16)], [X(390), Y(34)], [X(-340), Y(36)]], true, .5), o.suV ?? .72, .9, { kenar: false });
+    for (let i = 0; i < 3; i++) R.cizgi(G_P.poly([[X(-300 + i * 230 + Math.sin(t + i) * 10), Y(44 + i * 6)], [X(-210 + i * 230 + Math.sin(t + i) * 10), Y(44 + i * 6)]], false), Math.max(1.4, 3 * k), o.suV != null ? o.suV - .1 : .62, .8); }
+  const govde = G_P.sp([[X(-245), Y(-46 + sal)], [X(-232), Y(-8)], [X(-160), Y(24)], [X(140), Y(26)], [X(250), Y(-20)], [X(312), Y(-104 + sal)], [X(268), Y(-70 + sal)], [X(-200), Y(-52 + sal)]], true, .55);
+  const mx = X(-20), mt = Y(-430 + sal), direk = G_P.poly([[mx - 6 * k, Y(-50)], [mx + 6 * k, Y(-50)], [mx + 4 * k, mt], [mx - 4 * k, mt]]);
+  const s0 = [X(-170), Y(-352 + sal)], s1 = [X(300), Y(-600 + sal)], kal = 7 * k, dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L * kal, ny = dx / L * kal;
+  const seren = G_P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
+  R.cizgi(G_P.poly([[mx, mt], [X(306), Y(-100 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); R.cizgi(G_P.poly([[mx, mt], [X(-236), Y(-48 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9);   // iki halat
+  if (yl > .02) { const sk = [X(lerp(60, 150, yl)), Y(-78 + sal)], b = 60 * yl; R.ton(G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6), o.v ?? .7, 1, { kw: 3 }); }   // açık latin yelken (üçgen, şişkin)
+  R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
+  { const n = 9; for (let i = 0; i < n; i++) { const u = (i + .5) / n, cx = lerp(s0[0], s1[0], u), cy = lerp(s0[1], s1[1], u) + 9 * k, r = (14 - Math.abs(u - .45) * 12) * k * (1 - yl * .7); if (r > 1) R.ton(G_P.ell(cx, cy, r * 1.7, r, Math.atan2(dy, dx)), o.v ?? .7, 1, { kw: 2 }); } }   // serende sarılı yelken kütlesi (topak topak)
+  if (o.iskele != null) { const ix = X(o.iskeleX ?? 120), iy = Y(-40), a = lerp(1.15, -.16, o.iskele), Li = (o.iskeleL ?? 320) * k, ex = ix + Math.cos(a) * Li * f, ey = iy - Math.sin(a) * Li; R.ton(G_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), .32, 1, { kw: 3 }); return [ex, ey]; }
+  return null; }
 // ── konsey odası (P003'ün seti, tek dünya): oda zy 900, pencere 1060-1440 × 230-780, sütunlar 1000 ve 1500, vela 1560-1900, taht 560 ──
 const G_K = { jx: 560, JS: 420, zy: 900 };
 function G_oda(R, t, o = {}) {
@@ -128,16 +145,16 @@ pf('P076', (R, st) => { const t = st.t, tp = ey(st, 'toplaniyor', 1.0, E.out2), 
 // `gidelim`de üçü pencereye yürür; kamera geri çekilir (genişe); `kadın`da Theodora gölgeden pencere ışığına bir adım (P003 kafiyesi); başlar ona döner (kamera itmesinin içinde, `söz` çapası atıldı) ═══
 const G_DN = [{ x: 720, s: 290, yas: .62, boy: 440 }, { x: 785, s: 425, yas: .76, boy: 424 }, { x: 850, g: 1000, yas: .66, boy: 446 }, { x: 915, g: 1070, yas: .82, boy: 420 }, { x: 975, g: 1140, yas: .58, boy: 436 }];
 pf('P077', (R, st) => { const t = st.t, lt = t - st.at, be = ey(st, 'bekliyor', .5, E.out2), ka = ey(st, 'kalalim', 1.0, E.out2), gi = ey(st, 'gidelim', .9, E.out2), kd = ey(st, 'kadin', .8, E.out2), K = E_(st, 'kadin') - st.at;
-  const tx = lerp(1480, 1380, kd), don = lt > K + .45;
-  R.havuz(lerp(1250, 1300, kd), 470, lerp(640, 760, kd), { kar: .6, isi: .14, renk: '255,222,176', kat: 6, parla: { x: tx - 20, y: 480, r: 100, a: .3 * kd } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .2 + .45 * kd, x: 1250, y: 330 });
-  G_oda(R, t, { pen: { gev: [.6, lerp(.4, 1.7, be), .6], gIsik: .5 * be } });
+  const tx = lerp(1660, 1550, kd), don = lt > K + .45;   /* v2: baş pencere kemerinin dışında, sütunun önünde (hale/niş okunmasın) */
+  R.havuz(lerp(1300, 1420, kd), 470, lerp(640, 780, kd), { kar: .6, isi: .14, renk: '255,222,176', kat: 6, parla: { x: tx - 60, y: 600, r: 100, a: .3 * kd } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .2 + .45 * kd, x: 1250, y: 330 });
+  G_oda(R, t, { pen: { gev: [0, be, 0], gIsik: .5 * be } });
   R.kat(3, .85, .7); D_just(R, { x: G_K.jx, y: 870, boy: G_K.JS, f: 1, poz: 'otur', basEgim: .05 });
   for (const [i, d] of G_DN.entries()) { const u = d.s != null ? clamp(ka * 1.1 - i * .08) : clamp(gi * 1.1 - (i - 2) * .07), w = G_yuru(d.x, d.s ?? d.g, u, d.boy);
     G_dan(R, { yas: d.yas, ...w, y: 900, boy: d.boy, f: d.s != null ? (u > 0 && !don ? -1 : (don ? 1 : 1)) : 1 }); }
   G_sehpa(R, t);
   R.kat(5, 1, .9); G_theo(R, { x: tx, y: 905, boy: 640, f: -1, poz: kd > 0 && kd < 1 ? 'yuru' : 'dur', faz: kd * .5, go: Math.sin(kd * Math.PI), t, v: kd });
-}, { bekliyor: [1150, 380, 220, 280], kalalim: [300, 420, 520, 500], gidelim: [820, 420, 400, 500], kadin: [1270, 250, 320, 680] },
-  [[0, { x: 900, y: 556, z: 1.26 }], ['@gidelim', { x: 925, y: 552, z: 1.3 }, E.lin], ['@kadin-0.55', { x: 1010, y: 540, z: 1.0 }], ['@kadin', { x: 1014, y: 540, z: 1.005 }, E.lin], [1, { x: 1250, y: 500, z: 1.52 }]]);
+}, { bekliyor: [1150, 440, 220, 260], kalalim: [240, 420, 520, 500], gidelim: [820, 420, 400, 500], kadin: [1450, 250, 320, 680] },
+  [[0, { x: 900, y: 556, z: 1.26 }], ['@gidelim', { x: 925, y: 552, z: 1.3 }, E.lin], ['@kadin-0.55', { x: 1040, y: 540, z: 1.0 }], ['@kadin', { x: 1044, y: 540, z: 1.005 }, E.lin], [1, { x: 1420, y: 500, z: 1.52 }]]);
 
 // ═══ P079 (320,37; 5,12 sn) geniş: kesit. [K: Savaşlar] figür olarak girer: `Prokopios`ta kesitin dışında, sağ kenar payında kâtip ışığa çıkar (tahta + kalem);
 // `ihtimalle`de kenar payında bir adım daha dışa; kamera geçidin kapısına iter; `odada`da tek kanatlı kapı kapanır, kâtip dışarıda kalır ═══
@@ -173,13 +190,13 @@ pf('P080', (R, st) => { const t = st.t, ku = ey(st, 'kurtulus', .5, E.out2), ka 
 // ═══ P081 (329,53; 3,22 sn) orta: Jüstinyen tahtta (oturan erkek tam boy), danışmanlar ayakta, Theodora tahtın önünde ayakta, ona dönük; sehpada mum.
 // `insan`da mum alevi yana yatar (alt orta); `ölür`de tahtın solundaki danışmanlardan birinin başı ona döner (sol). [K: Savaşlar] ═══
 pf('P081', (R, st) => { const t = st.t, in_ = ey(st, 'insan', .35, E.out2), ol = ey(st, 'olur', .2, E.out2);
-  R.havuz(1100, 480, 760, { kar: .55, isi: .12, renk: '255,222,176', kat: 6, parla: { x: 1150, y: 480, r: 90, a: .22 } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .45, x: 1250, y: 330 });
+  R.havuz(950, 480, 820, { kar: .55, isi: .12, renk: '255,222,176', kat: 6, parla: { x: 880, y: 560, r: 90, a: .2 } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .45, x: 1250, y: 330 });
   G_oda(R, t, { pen: {} });
   R.kat(3, .85, .7); D_just(R, { x: G_K.jx, y: 870, boy: G_K.JS, f: 1, poz: 'otur', basEgim: .06 });
   G_dan(R, { yas: .62, x: 290, y: 900, boy: 440, f: ol > .5 ? 1 : -1 }); G_dan(R, { yas: .76, x: 425, y: 900, boy: 424, f: 1 });
-  G_dan(R, { yas: .66, x: 1000, y: 900, boy: 446, f: 1 }); G_dan(R, { yas: .58, x: 1060, y: 900, boy: 436, f: 1 });
+  G_dan(R, { yas: .66, x: 1120, y: 900, boy: 446, f: -1 }); G_dan(R, { yas: .58, x: 1190, y: 900, boy: 436, f: -1 });
   G_sehpa(R, t, { mumYat: -1.25 * in_, mumIsik: 1 - .6 * in_ });
-  R.kat(5, 1, .9); G_theo(R, { x: 1200, y: 905, boy: 640, f: -1, t, basEgim: .02 });
+  R.kat(5, 1, .9); G_theo(R, { x: 860, y: 905, boy: 640, f: -1, t, basEgim: .02 });   /* v2: baş duvar panosunun önünde, kemerin dışında */
   G_kayit(R, 1);
 }, { insan: [935, 800, 80, 90], olur: [280, 420, 140, 140] },
   [[0, { x: 900, y: 560, z: 1.18 }], ['@insan-0.35', { x: 912, y: 560, z: 1.185 }], ['@olur', { x: 926, y: 560, z: 1.19 }, E.lin], [1, { x: 940, y: 560, z: 1.2 }]]);
@@ -218,12 +235,12 @@ pf('P082', (R, st) => { const t = st.t, lt = t - st.at, kc = ey(st, 'kacak', .8,
 // ═══ P083 (337,66; 6,11 sn) geniş → orta (P083a + P083b): sağda Theodora ayakta sabit (küçük ölçek; adım yok), solda tahtta Jüstinyen; pencere ışığı aralarında kayıyor.
 // `görmeyeyim`de pencerenin velası kapanır, liman görünmez (arka); kamera Jüstinyen'e iter (diz üstü orta); `imparator`da Jüstinyen'in başı kalkıp pencereye döner (üst). [K: Savaşlar] ═══
 pf('P083', (R, st) => { const t = st.t, lt = t - st.at, gm = ey(st, 'gormeyeyim', .7, E.out2), ip = ey(st, 'imparator', .35, E.out2), lx = lerp(900, 1150, clamp(lt / 3));
-  R.havuz(lx, 480, 820, { kar: .55, isi: .12, renk: '255,222,176', kat: 6, parla: { x: 1330, y: 470, r: 80, a: .2 } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .4 - .15 * gm, x: 1250, y: 330 });
+  R.havuz(lx, 480, 820, { kar: .55, isi: .12, renk: '255,222,176', kat: 6, parla: { x: 1540, y: 600, r: 80, a: .2 } }); R.kenarIsik({ katlar: [3, 5], d: 3, r: 900, a: .4 - .15 * gm, x: 1250, y: 330 });
   G_oda(R, t, { pen: { vela: gm, velaRuz: 1 - gm * .7, velaYon: -1 } });
   R.kat(3, .85, .7); D_just(R, { x: G_K.jx, y: 870, boy: G_K.JS, f: 1, poz: 'otur', egim: lerp(.3, -.02, ip), basEgim: lerp(.36, -.14, ip) });   /* çökük oturuştan doğrulur, baş pencereye kalkar */
   for (const [x, yas, boy] of [[760, .7, 430], [840, .6, 446], [915, .8, 420]]) G_dan(R, { yas, x, y: 900, boy, f: 1 });
   G_sehpa(R, t, { sandikIsik: clamp((lt - 4.6) / 1.2) * .6 });
-  R.kat(5, 1, .9); G_theo(R, { x: 1330, y: 905, boy: 600, f: -1, t });
+  R.kat(5, 1, .9); G_theo(R, { x: 1560, y: 905, boy: 600, f: -1, t });   /* v2: kemerin dışında */
   G_kayit(R, 1);
 }, { gormeyeyim: [1060, 230, 380, 300], imparator: [480, 430, 180, 230] },
   [[0, { x: 960, y: 540, z: 1.0 }], ['@gormeyeyim', { x: 975, y: 540, z: 1.02 }, E.lin], [3.15 / 6.11, { x: 980, y: 540, z: 1.025 }], [3.62 / 6.11, { x: 660, y: 660, z: 1.85 }], ['@imparator', { x: 661, y: 660, z: 1.855 }, E.lin], [1, { x: 668, y: 662, z: 1.9 }]]   /* itme sözcükten ~0,9 sn önce biter */);
@@ -264,7 +281,7 @@ pf('P085', (R, st) => { const t = st.t, lt = t - st.at, S0 = E_(st, 'sonra') - s
   R.sis(.3, '238,230,210');
   // gemi: açık denizden kıyıya; `sonra`da burun kumsala değer
   R.kat(3, .9, .4); const gx = lt < S0 ? lerp(1260, 1200, lt / Math.max(.1, S0)) : lerp(1200, 980, so);
-  GEMI.ciz(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5, { f: -1, gevsek: lerp(1.1, 0, ku), pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, yelkenV: .26 });
+  G_gemi(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5, { f: -1, yelken: 1 - ku, pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, v: .5, suV: .62 });
   if (lt > S0 + .25) { const w = G_yuru(760, -160, fu, 150); D_just(R, { ...w, y: 885 - fu * 70, boy: 150, f: -1, sapka: null }); }
   R.sis(.24, '238,230,210');
   G_kayit(R, 1);
@@ -279,7 +296,7 @@ pf('P086', (R, st) => { const t = st.t, lt = t - st.at, K = E_(st, 'kefendir'), 
   R.havuz(lerp(820, 880, ve) + 30 * k2, 420, lerp(760, 600, k) - 70 * k2, { kar: lerp(.5, .74, k) + .06 * k2, isi: lerp(.12, .07, k), renk, kat: 6 });
   R.kenarIsik({ katlar: [3], d: lerp(3, 4, k), r: lerp(1000, 760, k), a: lerp(.5, .85, k), x: 420, y: 620, renk });
   R.kat(0, .5, 0); BIZANS.oda(R, tt, { zy: 1320, tohum: 4 });
-  G_pencere(R, tt, 230, 60, 720, 1060, { kat: 1, p: .55, vela: lerp(.8, .25, ve), velaRuz: 1, pervaz: 18, gemi: false });
+  G_pencere(R, tt, 230, 60, 720, 1060, { kat: 1, p: .55, vela: lerp(.8, .25, ve), velaRuz: 1, pervaz: 18 });
   // toz zerreleri (pencere ışığında; durakta da sürer: en küçük canlılık)
   R.kat(2, .7, 0); { const r = rng(31); for (let i = 0; i < 26; i++) { const u = (r() + t * (.012 + r() * .01)) % 1, x = 300 + r() * 520 + Math.sin(t * .4 + i) * 14, y = lerp(980, 160, u); R.ton(G_P.ell(x, y, 3.2, 3.2), .95, .75 * Math.sin(u * Math.PI), { kenar: false }); } }
   R.kat(3, 1, .9); G_dan(R, { yas: .66, x: lerp(300, 170, so), y: 1560, boy: 1100, f: 1, poz: so > 0 && so < 1 ? 'yuru' : 'dur', faz: -so * .3, go: Math.sin(so * Math.PI) * .6, basEgim: .06 });
@@ -297,7 +314,7 @@ pf('P087', (R, st) => { const t = st.t, sz = ey(st, 'sozlerden', 1.0, E.out2), c
   for (const [i, [a, b, yas, boy]] of [[1080, 800, .62, 440], [1140, 870, .76, 424], [1200, 940, .66, 446], [1250, 1010, .82, 420]].entries()) { const w = G_yuru(a, b, clamp(sz * 1.1 - i * .06), boy); G_dan(R, { yas, ...w, y: 900, boy, f: w.poz === 'yuru' ? -1 : (sz > .5 ? -1 : 1) }); }
   { const w = G_yuru(640, 720, ce, 440); D_just(R, { ...w, y: 905, boy: 440, f: 1 }); }
   G_sehpa(R, t);
-  R.kat(5, 1, .9); G_theo(R, { x: 1390, y: 905, boy: 600, f: -1, t });
+  R.kat(5, 1, .9); G_theo(R, { x: 1580, y: 905, boy: 600, f: -1, t });   /* v2: kemerin dışında */
   G_kayit(R, 1);
 }, { sozlerden: [740, 420, 560, 500], cesaret: [560, 380, 260, 540] },
   [[0, { x: 960, y: 540, z: 1.04 }], ['@sozlerden-0.35', { x: 958, y: 540, z: 1.03 }], ['@cesaret-0.5', { x: 952, y: 542, z: 1.0 }], ['@cesaret', { x: 951, y: 542, z: .998 }, E.lin], [1, { x: 948, y: 543, z: .985 }]]);
@@ -321,7 +338,7 @@ pf('P088', (R, st) => { const t = st.t, lt = t - st.at, kc = ey(st, 'kacisi', .6
   for (let i = 0; i < 6; i++) R.cizgi(G_P.sp([[330 + i * 40, 300 + i * 90], [420 + i * 40, 290 + i * 90], [510 + i * 40, 305 + i * 90]], false, .8), 2, .62, .6);   // deniz dalgacıkları
   R.klipBitir();
   // kesikler (kâğıttan; masaya düşen küçük gölgeyle)
-  R.kat(3, 1, .7); { const gx = lerp(1180, 520, kc), gy = lerp(840, 760, kc); GEMI.ciz(R, gx, gy, 34, t, { f: -1, gevsek: .3, pay: 3 }); }
+  R.kat(3, 1, .7); { const gx = lerp(1180, 520, kc), gy = lerp(840, 760, kc); G_gemi(R, gx, gy, 34, t, { f: -1, pay: 3, su: false }); }
   E_belisarius(R, { x: lerp(1480, 1080, sd), y: lerp(880, 640, sd), boy: 190, f: -1, t });
   G_konik(R, { x: lerp(1560, 1170, clamp(sd * 1.1 - .08)), y: lerp(890, 650, clamp(sd * 1.1 - .08)), boy: 184, f: -1 });
   G_kayit(R, ka);
@@ -373,7 +390,7 @@ pf('P090', (R, st) => { const t = st.t, al = ey(st, 'altin', .5, E.out2), B = E_
   R.sis(.18, '214,200,176');
   // Mavi küme (koyu, düz uçlu koyu flamalar; çizgi yok)
   R.kat(3, .9, .6); F_kume(R, { y: 900, x0: 820, x1: 2200, s: 34, tohum: 140, t, dalga: lerp(.15, 1.4, bd), burun: .6, hedef: 560 });
-  for (const [x, L, a] of [[1120, 250, -.34], [1450, 270, -.24], [1780, 240, -.38]]) E_flama(R, x, 760, L, a, 'koyu', t, 1, { faz: x * .01 });   /* direkler aynı yöne eğik: kesişme yok */
+  for (const [x, L, a] of [[1120, 250, -.34], [1450, 270, -.24], [1780, 240, -.38]]) E_flama(R, x, 760, L, a, 'koyu', t, 1, { faz: x * .01, w: 5 });   /* direkler aynı yöne eğik: kesişme yok */
   R.kat(5, 1, .8); { const k = D_kisi(R, { ...G_HAD, x: 520, y: 1040, boy: 720, f: 1, basEgim: .04 }), [ex, ey2] = G_keseYer(k, 1); G_kese(R, ex, ey2, 60, al); }
 }, { altin: [440, 480, 300, 260], bes: [1100, 600, 700, 300], catliyor: [820, 200, 280, 280] },
   [[0, { x: 980, y: 560, z: 1.1 }], ['@altin-0.35', { x: 975, y: 560, z: 1.08 }], ['@bes-0.35', { x: 968, y: 558, z: 1.05 }], ['@catliyor-0.4', { x: 962, y: 556, z: 1.03 }], ['@catliyor', { x: 961, y: 556, z: 1.028 }, E.lin], [1, { x: 958, y: 555, z: 1.01 }]]);

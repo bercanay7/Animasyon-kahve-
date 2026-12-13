@@ -24,11 +24,25 @@ function F_halka(R, x, y, u, s = 1, tx = x, ty = y) { if (u <= 0 || u >= 1) retu
     R.cizgi(YOL.P(q => q.ellipse(cx, cy, (60 + 240 * v) * s, (24 + 90 * v) * s, 0, Math.PI * 1.12, Math.PI * 1.88)), 12 * s, 1, 1 - v * .8); } }
 
 // ── Hypatios (H bölümünde de kullanılır): yaşlıca soylu (yas .8), uzun cübbe, başı açık, kısa AÇIK tonlu saç (kulak ve ense açık).
-// o: KISI seçenekleri + isik (0 karanlık .. 1 ışıkta: iç kesik ve saç tonu), bant (0..1 burma bant görünürlüğü), bantDx/bantDy (bandın başa göre kayması: P073 yatay kayış),
+// o: KISI seçenekleri + otur:'koltuk' (oturakta dik oturuş; oturak: false ile oturak çizilmez, oturakO: F_oturak seçenekleri) + isik (0 karanlık .. 1 ışıkta: iç kesik ve saç tonu), bant (0..1 burma bant görünürlüğü), bantDx/bantDy (bandın başa göre kayması: P073 yatay kayış),
 // ek (aynı kâğıda birleşen ek yollar: P072 tek kesik siluet), renk/payA. Ayırt edici nesne: P073'ten sonra alın çizgisinde açık, sıcak tonlu BURMA bant (okre, doygunluksuz; taş ve pendilia yok: Jüstinyen'in diademinden ayrılır).
 const F_HYP = { cins: 'e', yas: .8, donem: '532', sac: 'kisa', baston: false };
+// oturak (taht / tabure; H P102 de kullanır, ad ve imza sabit): F_oturak(R, { x, y, boy, f, yuk, arka, v, kenar }) → { ust }
+//   x, y: oturanın ayak tabanı (KISI x, y: aynı değerler); boy: oturanın boyu (ölçek); f: oturanın bakış yönü (±1); yuk: oturak yüksekliği / boy (varsayılan .29: KISI 'otur' kalça hizası)
+//   arka: arkalık (0 yok .. 1 omuz hizası; varsayılan .7); v: taş tonu (varsayılan .5); kenar: ön kenar ışığı (varsayılan .72). Dolu kaide (bacaklı masa değil: Π/darağacı okunmasın) + minder.
+//   Oturanın uyluğu yatay, baldırı dik, ayağı yerde (KISI 'otur'). Figürden ÖNCE çizilir; döner: { ust: oturağın üst yüzü y }.
+function F_oturak(R, o = {}) { const S = o.boy || 220, f = o.f || 1, x = o.x, y = o.y, ust = y - S * (o.yuk ?? .29), v = o.v ?? .5, a = o.arka ?? .7;
+  const xb = x - f * S * .15, xo = x + f * S * .08, x0 = Math.min(xb, xo), x1 = Math.max(xb, xo);
+  if (a > 0) { const ax = x - f * S * .17, aw = S * .07, top = ust - S * .34 * a; R.ton(YOL.P(q => { q.moveTo(ax - aw / 2, ust); q.lineTo(ax - aw / 2, top + aw / 2); q.quadraticCurveTo(ax - aw / 2, top, ax, top); q.quadraticCurveTo(ax + aw / 2, top, ax + aw / 2, top + aw / 2); q.lineTo(ax + aw / 2, ust); q.closePath(); }), v - .06, 1, { kw: Math.max(2, S * .008) }); }   // arkalık: yuvarlak tepeli dolu levha
+  R.ton(YOL.rect(x0, ust + S * .03, x1 - x0, y - ust - S * .03), v, 1, { kw: Math.max(2, S * .008) });   // dolu kaide (yan yüz)
+  R.ton(YOL.rect(x0 + S * .015, ust + S * .07, x1 - x0 - S * .03, y - ust - S * .1), v - .07, 1, { kenar: false });   // yan yüzde gömme pano (kaide okunur)
+  R.ton(YOL.rect(x0 - S * .01, ust, x1 - x0 + S * .02, S * .035), o.kenar ?? .72, 1, { kw: Math.max(1.5, S * .006) });   // oturak tablası (açık ön kenar)
+  R.ton(YOL.sp([[x0, ust + 1], [x0 + S * .02, ust - S * .022], [x1 - S * .02, ust - S * .026], [x1, ust + 1]], true, .6), v + .12, 1, { kenar: false });   // minder
+  return { ust }; }
 function F_hypatios(R, o = {}) {
-  const O = { ...F_HYP, ...o }, k = KISI.yap(O), isik = o.isik ?? 1;
+  const O = { ...F_HYP, ...o }; delete O.otur; delete O.oturakO;
+  if (o.otur === 'koltuk') { O.poz = 'otur'; if (o.egim == null) O.egim = -.14; if (o.oturak !== false) F_oturak(R, { x: o.x, y: o.y, boy: o.boy, f: O.f || 1, ...(o.oturakO || {}) }); }   // oturan Hypatios: dik sırt, oturak altında (teşehhüd yan oturuşu okunmasın)
+  const k = KISI.yap(O), isik = o.isik ?? 1;
   R.koyu(o.ek ? { l: [...k.koyu.l, ...o.ek] } : k.koyu, { renk: o.renk, payA: o.payA, pay: o.pay });
   if (k.ic.l.length && isik > .05) { const e = R.IC_RENK; R.IC_RENK = `rgba(212,186,140,${(.78 * isik).toFixed(3)})`; R.ic(k.ic, Math.max(1.4, k.boy * .004)); R.IC_RENK = e; }
   const [bx, by] = k.bas, r = k.boy * .0625, f = O.f || 1, eg = (O.basEgim || 0) * f, B = (x, y) => { const c = Math.cos(eg), s = Math.sin(eg), X = f * x * r, Y = y * r; return [bx + X * c - Y * s, by + X * s + Y * c]; };
@@ -331,7 +345,7 @@ pf('P074', (R, st) => { const t = st.t, lt = t - st.at, H = E_(st, 'hipodromdaki
     F_hypatios(R, { x: px, y: lf, boy: F_H.boy, f: 1, poz: yuru ? 'yuru' : 'dur', faz: (px - lx) / 170, go: yuru ? 1 : 0, bant: 1, bantKal: true }); }
   else { F_kisi(R, { ...DAN, yas: .5, x: lx - 90, y: lf, boy: F_H.boy * .98, f: 1 });
     const g = R.g(), sc = lerp(1.18, 1, ot), ox = lx + 40, oy = lf - 26; g.save(); g.translate(ox, oy); g.scale(sc, sc); g.translate(-ox, -oy);   // kâğıt "yapıştırılır": büyükten oturur
-    F_hypatios(R, { x: lx + 34, y: lf - 26, boy: F_H.boy, f: 1, poz: 'otur', egim: -.24, basEgim: .1, bant: 1, bantKal: true }); g.restore(); }
+    F_hypatios(R, { x: lx + 34, y: lf - 70, boy: F_H.boy, f: 1, otur: 'koltuk', oturakO: { arka: .8 }, basEgim: .06, bant: 1, bantKal: true }); g.restore(); }   /* Neon (hassasiyet): oturak görünmüyordu, yerde yan oturuş okunuyordu; oturak yüksek (parapetin üstünde görünür), sırt dik */
   F_parapet(R, t);
   F_kum(R, t, { duman: .35, kume: { dalga: .45, sopa: .25, sopaU: 1, hedef: lx } });
 }, { hipodromdaki: [1400, 160, 700, 440], oturtuyorlar: [1100, 260, 200, 220] },

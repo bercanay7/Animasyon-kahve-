@@ -239,3 +239,128 @@ pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .6, E.out2), du = ey
 }, { gunu: [100, 800, 1720, 200], duranlarin: [700, 640, 700, 340], ihtimalle: [1200, 1300, 580, 600], kadar: [700, 1262, 1200, 200], hipodromda: [1200, 1700, 580, 260], kaybetmisti: [700, 1262, 1200, 200] },
   [[0, { x: 960, y: 560, z: 1.0 }], ['@duranlarin+0.3', { x: 962, y: 590, z: 1.04 }, E.lin], ['@ihtimalle-0.5', { x: 1310, y: 1600, z: 1.6 }, E.io2], [1, { x: 1316, y: 1606, z: 1.65 }, E.lin]],
   { tr: { type: 'I_geri', dur: .4 } });
+
+// ═══════════ L. KAPANIŞ ═══════════
+// ═══ LİMAN (P147, P150a, P150b): P002 ve P008'in dünyası (kanca kafiyesi); sabahta yangın ve duman yok, gecede yangın yok ═══
+// gök + uzak şehir (alçak çatılar; kubbe ve kule yok) + deniz; o.gece: gece paleti, pencereler (o.pen: yanan pencere oranı 0..1, tek tek)
+function L_liman(R, t, o = {}) { const zy = o.zy ?? 580, gece = !!o.gece;
+  if (gece) R.palet('gece');
+  R.kat(0, .2, 0); R.tonGrad(I_P.rect(-1600, -900, 5200, 1700), gece ? .1 : .7, gece ? .24 : .86, -200, zy); if (!gece) R.resim('gok', null, I_P.rect(-1600, -900, 5200, 1600), [-1600, -700, 5200, 1500], { mod: 'multiply', a: .25 });
+  R.kat(1, .35, 0); { const r = rng(147), dam = []; R.ton(I_P.P(q => { q.moveTo(-1600, zy + 60); let x = -1600; while (x < 3600) { const bw = 60 + r() * 120, bh = 20 + r() * 60; q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .14); q.lineTo(x + bw, zy - bh); dam.push([x, bw, zy - bh]); x += bw; } q.lineTo(3600, zy + 60); q.closePath(); }), gece ? .07 : .42, 1, { kw: 2 });
+    if (gece) { const rr = rng(1470); let k = 0; for (const [x, bw, top] of dam) { if (x < -700 || x > 2700) continue; const n = Math.floor(bw / 40); for (let i = 0; i < n; i++) { if (rr() > .55) continue; const wx = x + 14 + i * 40, wy = top + 14 + rr() * 16, sira = (k++ * 7) % 23 / 23; const a = clamp(((o.pen || 0) - sira) * 8); if (a > 0) okre(R, I_P.rect(wx, wy, 12, 16), .9 * a); } } }
+    if (!gece) R.sis(.3, '226,214,190'); }
+  R.kat(2, .6, 0); R.tonGrad(I_P.rect(-1600, zy, 5200, 1100), gece ? .16 : .56, gece ? .08 : .4, zy, zy + 600);
+  for (let i = 0; i < 16; i++) { const yy = zy + 20 + i * i * 2.6 + i * 8, ph = t * (.7 + i * .05) + i; R.cizgi(I_P.sp(Array.from({ length: 34 }, (_, j) => [-1600 + j * 160, yy + Math.sin(j * 1.3 + ph) * (2 + i * .4)]), false, .8), 1.2 + i * .14, gece ? .26 : .7, gece ? .35 : .45); }   // dalga kıpırtısı
+}
+// pruva feneri (filmde tek yer; direğe sabit, gövdeye oturur, sarkmaz): kısa dikme güverteye oturur, üstünde kutu fener. x, y güverte noktası; s ölçek; yan 0..1 (alev)
+function L_fener(R, x, y, s, yan, t) { const h = 62 * s, bw = 30 * s, bh = 40 * s;
+  R.koyu(I_P.poly([[x - 5 * s, y + 4], [x + 5 * s, y + 4], [x + 4 * s, y - h], [x - 4 * s, y - h]]), { pay: 2, payA: .4 });   // dikme (gövdeye oturur)
+  R.koyu(I_P.poly([[x - bw / 2 - 3 * s, y - h], [x + bw / 2 + 3 * s, y - h], [x + bw / 2, y - h - bh], [x + bw * .3, y - h - bh - 9 * s], [x - bw * .3, y - h - bh - 9 * s], [x - bw / 2, y - h - bh]]), { pay: 2, payA: .45 });   // kutu (dikmeye oturur; ip yok)
+  const cam = I_P.rect(x - bw * .36, y - h - bh * .88, bw * .72, bh * .76); R.ton(cam, lerp(.12, .9, yan), 1, { kenar: false });
+  if (yan > 0) { const fl = 1 + .12 * Math.sin(t * 11) + .07 * Math.sin(t * 17.3); R.ates(I_P.sp([[x - bw * .2, y - h - bh * .18], [x - bw * .1, y - h - bh * .5 * fl], [x, y - h - bh * .76 * fl], [x + bw * .12, y - h - bh * .48 * fl], [x + bw * .2, y - h - bh * .18]], true, .9), .8, { a: yan }); R.isik(x, y - h - bh / 2, 170 * s, .42 * yan); } }
+// bağlama halatı: (ax, ay) güverte → (bx, by) baba; ger 0 (gevşek) .. 1 (gergin)
+function L_halat(R, ax, ay, bx, by, ger, v = .18) { const sag = lerp(46, 3, ger); R.cizgi(I_P.sp([[ax, ay], [(ax + bx) / 2, (ay + by) / 2 + sag], [bx, by]], false, .8), 4, v, 1); }
+// P147 (613,01; 4,50 sn) geniş: P002'nin limanı genişte, sabah; üç gemi bağlı, iskele inik, dalgalar kıpırdıyor. `gemileri`nde üç geminin sarılı yelkenleri rüzgârla bir kez kabarır (üst).
+// `kaldı`da halatlar gerilir, gemiler yerinde kalır (alt). Yangın ve duman yok.
+pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G > 0 ? Math.sin(Math.PI * clamp(G / .9)) : 0, ka = ey(st, 'kaldi', .35, E.out2), itme = G > .1 ? Math.sin(Math.PI * clamp((G - .1) / 1.1)) * (1 - ka) : 0;
+  R.havuz(1300, 460, 1500, { kar: .28, isi: .14, renk: '255,226,180' });
+  L_liman(R, t, { zy: 580 });
+  R.kat(2, .6, 0); for (const [x, s2] of [[300, .8], [1200, .9]]) for (let i = 0; i < 10; i++) okre(R, I_P.ell(x + Math.sin(t * 2 + i) * 14, 620 + i * 22 + i * i, Math.max(6, (70 - i * 4) * s2), 2.6), Math.max(0, .55 - i * .05));
+  R.kat(3, .75, .5); GEMI.ciz(R, 380 + 4 * itme, 640, 80, t, { f: 1, gevsek: gk * .8 }); GEMI.ciz(R, 820 + 5 * itme, 650, 95, t, { f: 1, gevsek: gk * .8 });
+  R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .4, 1, { kw: 5 }); R.ton(I_P.rect(1180, 900, 1420, 16), .52, 1, { kenar: false });   // taş rıhtım
+  for (const bx of [1760, 1990]) R.ton(I_P.poly([[bx - 16, 912], [bx + 16, 912], [bx + 12, 884], [bx - 12, 884]]), .2, 1, { kw: 2 });   // alçak babalar
+  R.kat(5, 1, .7); GEMI.ciz(R, 1040 + 9 * itme, 840, 210, t, { f: 1, iskele: 1, iskeleX: 130, iskeleL: 260, gevsek: gk });
+  // halatlar (pruvadan ve kıçtan rıhtım babalarına): `kaldı`da gerilir
+  R.kat(5, 1, 0); L_halat(R, 1600 + 9 * itme, 712, 1760, 888, ka); L_halat(R, 1470 + 9 * itme, 726, 1990, 890, ka);
+}, { gemileri: [300, 0, 1500, 560], kaldi: [1460, 690, 560, 230] },
+  [[0, { x: 940, y: 560, z: 1.0 }], [1, { x: 1020, y: 556, z: 1.03 }, E.lin]]);
+
+// ═══ HİPODROM, TEPEDEN (P148): kanca P009'un aynası ═══
+// P009 kızlara iterek bitmişti ({1105, 735, z 2,0}); burada aynı yerden başlar ve P007a'nın tepe kadrajına geri çekilir.
+// P148 (617,51; 4,68 sn) orta → geniş: Hipodrom kumu, kum tozu akıyor. `kız`da ortanca kızın kâğıdı uzakta, ışığın dışında, bir kademe soluk belirir (atkı; altında yırtık kodeks sayfası parçası);
+// sağ üstte "OTUZ YIL ÖNCE" damgası (P009'daki sol üst damganın aynası). (kaldı: çapa atıldı) atkının ucu rüzgârla kalkar. Kamera yukarı vinçle tepeye çıkar.
+// `ölenler`de kumun her yanında izler belirir (P104'ün izleri, aynı yerde: çöküntü tonu). `aynı`da kızın kâğıdı ve izler aynı ışığa girer.
+const L_KIZ = [1150, 752];
+pf('P148', (R, st) => { const t = st.t, kz = ey(st, 'kiz', .4, E.out2), kl = ey(st, 'kald', .5, E.out2), K = clamp((fT(t) - H_soz(st, 'kaldı')) / .5), Ol = fT(t) - E_(st, 'olenler'), ay = ey(st, 'ayni', .6, E.out2), [kx, ky] = L_KIZ;
+  R.havuz(lerp(760, 900, ay), lerp(520, 600, ay), lerp(520, 1250, ay), { kar: lerp(.5, .24, ay), isi: .1, renk: '255,228,186' });
+  HIPO.tepe(R, t, { tribun: 'dolu', tribunV: .3, ekSira: 0, p1: true });
+  // izler: P104'ün kümeleriyle aynı yerde (çöküntü; beyaz yok); `ölenler`de dağınık sırayla belirir
+  R.kat(1, 1, 0); if (Ol > 0) H_KUM.forEach((Kk, i) => { const A = E.out2(clamp((Ol - ((i * 37) % 11) * .03) / .35)); if (A > 0) H_cukur(R, Kk.paths, A, H_IZV, 2.5); });
+  // ortanca kız (Theodora, çocuk): yana bacaklı değil dizi kalkık (P009 ile aynı oturuş), kurdele; bir kademe soluk (ayrı katman + sis); altında yırtık kodeks parçası
+  if (kz > 0) { R.kat(6, 1, .3); const sc = lerp(1.2, 1, kz), m = new DOMMatrix([sc, 0, 0, sc, kx - kx * sc, ky - ky * sc]);
+    R.ton(yolMat(C_yirtik(kx + 14, ky + 14, 74, 40, 148), m), .88, 1, { kw: 2 }); for (let i = 0; i < 3; i++) R.cizgi(yolMat(I_P.poly([[kx - 18, ky + 4 + i * 9], [kx + 44, ky + 6 + i * 9]], false), m), 1.6, .45, .6);
+    const g = R.g(); const k = (() => { R.ton(I_P.rect(0, 0, 1, 1), .5, 0); return dizKalkik(R, kx - 32 + (1 - sc) * 0, ky, 72 * sc, 1, t, { pay: 2 }); })(); kurdele(R, k, 1);
+    // atkı: boyundan yana düşen kısa kâğıt şerit; (kaldı) ucu rüzgârla kalkar
+    const [bx, by] = k.bas, u = K, a = lerp(.35, -.9, E.out2(u)) + .08 * Math.sin(t * 3), L = 22; R.ton(I_P.poly([[bx - 4, by + 8], [bx + 4, by + 9], [bx + 4 + Math.cos(a) * L, by + 9 + Math.sin(a) * L], [bx - 2 + Math.cos(a) * L, by + 7 + Math.sin(a) * L]]), .62, 1, { kw: 1 });
+    R.sis(.3, '214,198,170'); }
+  R.kat(7, 1, 0); HIPO.kumTozu(R, t * .6, 520, 860, .35);
+}, { kiz: [1090, 700, 140, 110], olenler: [200, 400, 1400, 480], ayni: [400, 380, 1100, 520] },
+  [[0, { x: 1130, y: 736, z: 2.0 }], ['@kiz+0.15', { x: 1128, y: 735, z: 1.98 }], ['@olenler-0.5', { x: 900, y: 560, z: .97 }, E.io2], [1, { x: 900, y: 566, z: 1.0 }, E.lin]],
+  { ust: (ctx, st) => { const T = E_(st, 'kiz'); I_damga(ctx, 'Otuz yıl önce', 1670, 120, st.t, T, T + 2.2, { px: 64, rot: .04, sc0: 1.25 }); } });
+
+// ═══ SULTANAHMET KESİTİ (P149) ═══
+// Kesit: üstte gök; yüzey çizgisinde yürüyen küçük figürler; altında 532 kum katmanı (dikilitaş kaidesiyle), daha altta toprak. Kâğıt yırtığı kesit kenarı.
+// `bugün`de kum katmanı dikilitaşla birlikte aşağı çekilir, üstüne bugünkü zemin katmanı yapışır (dolgu + döşeme; ağaçlar; cami ve alem yok). Yürüyenler yüzeyde kalır.
+// `iki`de iki katmanın arasına ışık şeridi düşer (ölçü). (altında: çapa atıldı) kum katmanında dikilitaşın eski kaidesi ışık alır. Figür ya da gömülü beden yok.
+const L_KS = { yz: 560, D: 190, ox: 1060 };
+function L_dikilitas(R, x, yb, v = .5) { const P = I_P; R.ton(P.rect(x - 92, yb - 70, 184, 70), v - .08, 1, { kw: 3 }); R.ton(P.rect(x - 70, yb - 120, 140, 50), v - .04, 1, { kw: 3 });   // iki kademeli geniş kaide
+  R.ton(P.poly([[x - 40, yb - 120], [x - 30, yb - 450], [x + 30, yb - 450], [x + 40, yb - 120]]), v, 1, { kw: 3 }); R.ton(P.poly([[x + 12, yb - 120], [x + 12, yb - 450], [x + 30, yb - 450], [x + 40, yb - 120]]), v - .1, 1, { kenar: false });   // kalın gövde, gölgeli yüz
+  R.ton(P.poly([[x - 31, yb - 450], [x, yb - 486], [x + 31, yb - 450]]), v + .06, 1, { kw: 3 }); }   // küçük piramidyon
+pf('P149', (R, st) => { const t = st.t, lt = fT(t) - st.at, bg = ey(st, 'bugun', .55, E.out3), ik = ey(st, 'iki', .4, E.out2), al = clamp((fT(t) - H_soz(st, 'altında')) / .5), { yz, D, ox } = L_KS, dy = D * bg;
+  R.palet('krem'); R.havuz(960, 420, 1500, { kar: .26, isi: .1, renk: '255,232,196' });
+  R.kat(0, .4, 0); R.tonGrad(I_P.rect(-1200, -900, 4400, 1500), .74, .88, -100, yz);
+  R.kat(1, .8, 0); { const r = rng(149); for (let i = 0; i < 4; i++) { const x = ((r() * 2400 + t * 14) % 2600) - 400, y = 120 + r() * 160; R.ton(I_P.sp(Array.from({ length: 10 }, (_, j) => { const a = j / 10 * TAU; return [x + Math.cos(a) * (130 + r() * 50), y + Math.sin(a) * (22 + r() * 8)]; }), true, .9), .93, .6, { kenar: false }); } }
+  // derin toprak (sabit)
+  R.kat(2, 1, .5); R.ton(I_P.rect(-1200, yz + 260 + dy, 4400, 1200), .3, 1, { kw: 3 }); { const r = rng(1490); for (let i = 0; i < 40; i++) R.ton(I_P.ell(-600 + r() * 3200, yz + 300 + dy + r() * 500, 8 + r() * 18, 6 + r() * 10), .24, 1, { kenar: false }); }
+  // 532 kum katmanı (yırtık üst kenar), dikilitaş kaidesiyle birlikte `bugün`de aşağı çekilir
+  R.kat(3, 1, .5); { const r = rng(1491), pts = [[-1200, yz + dy]]; for (let x = -1200; x <= 3200; x += 80) pts.push([x, yz + dy + (r() - .5) * 8]); pts.push([3200, yz + 270 + dy], [-1200, yz + 270 + dy]); R.ton(I_P.poly(pts), .74, 1, { kw: 4 });
+    for (let i = 0; i < 40; i++) { const x = -800 + r() * 3200, y = yz + dy + 20 + r() * 220, L = 30 + r() * 70; R.cizgi(I_P.poly([[x, y], [x + L, y + 1]], false), 1.4, .62, .5); } }
+  L_dikilitas(R, ox, yz + dy, .5);
+  // kaide `altında` ışık alır (kum katmanının içinde)
+  if (al > 0) E_dol(R, I_P.ell(ox, yz + dy - 60, 170, 80), 'rgba(255,234,190,.55)', al, 14);
+  // bugünkü zemin katmanı: dolgu (koyu, çakıllı) + döşeme şeridi; yukarıdan iner, yapışır (dikilitaşın gövdesi içinden geçer)
+  if (bg > 0) { R.kat(4, 1, .6); const yy = yz - 30 * (1 - bg), a = clamp(bg * 3);
+    const dol = I_P.P(q => { q.rect(-1200, yy, 4400, dy); }); R.ton(dol, .46, a, { kw: 4 }); { const r = rng(1492); for (let i = 0; i < 60; i++) R.ton(I_P.ell(-800 + r() * 3200, yy + 20 + r() * Math.max(1, dy - 40), 6 + r() * 12, 4 + r() * 7), .38, a, { kenar: false }); }
+    R.ton(I_P.rect(-1200, yy - 4, 4400, 22), .64, a, { kw: 3 }); for (let x = -1180; x < 3200; x += 70) R.cizgi(I_P.poly([[x, yy - 2], [x, yy + 16]], false), 1.5, .5, .6 * a);
+    R.kat(4, 1, .6); L_dikilitas(R, ox, yz + dy, .5); R.klipYol(I_P.rect(-1200, -900, 4400, yy + 900)); L_dikilitas(R, ox, yz + dy, .5); R.klipBitir();
+    // kaide bugünkü zeminin altında: dolgunun içinde görünür kalır (kesit); `altında` ışığı yukarıda
+    if (al > 0) E_dol(R, I_P.ell(ox, yz + dy - 60, 170, 80), 'rgba(255,234,190,.55)', al, 14);
+    // ağaçlar (yuvarlak taçlı, kısa gövde; ince uzun kule yok)
+    R.kat(5, 1, .6); for (const [x, s] of [[360, 1], [620, .82], [1520, .95], [1800, .85]]) { const sc = lerp(1.25, 1, bg), h = 120 * s * sc; R.ton(I_P.rect(x - 9 * s, yy - h, 18 * s, h), .28, a, { kw: 2 });
+      R.ton(I_P.sp(Array.from({ length: 12 }, (_, j) => { const an = j / 12 * TAU, k = .85 + .15 * Math.sin(j * 2.3 + x); return [x + Math.cos(an) * 95 * s * sc * k, yy - h - 60 * s * sc + Math.sin(an) * 70 * s * sc * k]; }), true, .9), .32 + .03 * Math.sin(t + x), a, { kw: 3 }); } }
+  // `iki`de iki katmanın arasına ışık şeridi (ölçü): soldan sağa açılır
+  if (ik > 0) { R.kat(6, 1, 0); const xe = lerp(-200, 2200, ik); E_dol(R, I_P.rect(-200, yz + dy - 6, xe + 200, 12), 'rgba(255,240,200,.9)', 1, 3); E_dol(R, I_P.rect(-200, yz + dy - 22, xe + 200, 44), 'rgba(255,232,186,.3)', 1, 10); }
+  // yüzeyde yürüyen küçük figürler (yüzey hep yz; yürüyüş araclar/hareket ile, ayak kaymaz)
+  R.kat(7, 1, .6); for (const [x0, v, f, boy, i] of [[180, 62, 1, 118, 0], [880, -54, -1, 112, 1], [1500, 48, 1, 122, 2], [1720, -60, -1, 108, 3]]) { const x = x0 + v * lt;
+    D_kisi(R, { cins: i % 2 ? 'k' : 'e', yas: .45 + i * .08, donem: bg > .5 ? '1920' : '532', x, y: yz, boy, f, poz: 'yuru', faz: Math.abs(v * lt) / (boy * .68) + i * .3, go: 1 }, { pay: 2 }); }
+}, { bugun: [0, 380, 1920, 460], iki: [0, L_KS.yz + L_KS.D - 40, 1920, 80] },
+  [[0, { x: 960, y: 560, z: 1.0 }], [1, { x: 980, y: 580, z: 1.06 }, E.lin]]);
+
+// ═══ GECE LİMANI: KAPANIŞ SORUSU (P150a) ve BİTİŞ EKRANI (P150b) ═══
+// P150a (627,35; 4,52 sn) yakın: P008'in kadrajı, gece: iskele tahtasının ucu, öndeki geminin pruvası ve feneri (direğe sabit, gövdeye oturur). Kamera çok yavaş geri çekilir; su baştan kıpırdar.
+// `başkaları`nda arkadaki şehrin pencereleri tek tek yanar; (gemiye: çapa atıldı) fener yanar; gemi kalkmaz. `biner`de iskele tahtası dalgayla bir kez kalkıp iner (alt).
+const L_P150 = { gx: 1480, gy: 1030, gs: 290 };
+pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .9, E.lin), gm = clamp((fT(t) - H_soz(st, 'gemiye')) / .35), bn = ey(st, 'biner', .7, E.lin), { gx, gy, gs } = L_P150, fx = gx + 150 * gs / 100, fy = gy - 56 * gs / 100;
+  R.havuz(fx, fy - 80, lerp(900, 1300, gm), { kar: .5, isi: .06 + .12 * gm, renk: '255,206,140', parla: gm > 0 ? { x: fx, y: fy - 80, r: 120, a: .5 * gm } : undefined });
+  L_liman(R, t, { zy: 720, gece: true, pen: B });
+  R.kat(3, .62, .3); for (const [x, s] of [[300, 60], [560, 70], [760, 55]]) GEMI.ciz(R, x, 790, s, t, { pay: 2, yelkenV: .2 }); R.sis(.2, '40,44,56');
+  // fenerin suya ışığı (yalnız yanınca)
+  R.kat(2, .6, 0); if (gm > 0) for (let i = 0; i < 10; i++) okre(R, I_P.ell(fx * .6 + 300 + Math.sin(t * 2 + i) * 12, 800 + i * 18 + i * i, Math.max(5, 40 - i * 3), 2.4), gm * Math.max(0, .6 - i * .05));
+  R.kat(4, 1, .8); GEMI.ciz(R, gx, gy, gs, t, { f: 1, iskele: 1, iskeleKalk: Math.sin(bn * Math.PI), iskeleX: -60, iskeleL: 190, yelkenV: .22 });
+  R.kat(5, 1, .4); L_fener(R, fx, fy, 1.4, gm, t);
+}, { baskalari: [600, 520, 900, 220], biner: [1280, 860, 640, 220] },
+  [[0, { x: 1500, y: 800, z: 1.25 }], [1, { x: 1300, y: 700, z: 1.06 }, E.lin]]);
+
+// P150b (631,87; 5,28 sn) geniş, bitiş ekranı: gece limanı genişte (P002'nin kadrajı); üç gemi, öndekinin feneri yanık; şehirde pencereler; su kıpırdar.
+// Bitiş kartları için gökte iki yan alan boş (sol ve sağ üst yarı); y > 880 bandına yazı yok. Sözcüksüz eylem 2,6 sn'de: son geminin fenerinin ışığı suya düşer.
+pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.6) / .6), fx = 1040 + 150 * 2.1, fy = 840 - 56 * 2.1;
+  R.havuz(fx, fy - 40, 1000, { kar: .45, isi: .12, renk: '255,206,140', parla: { x: fx, y: fy - 58, r: 70, a: .45 } });
+  L_liman(R, t, { zy: 580, gece: true, pen: 1 });
+  R.kat(3, .75, .5); GEMI.ciz(R, 380, 640, 80, t, { f: 1, yelkenV: .2 }); GEMI.ciz(R, 820, 650, 95, t, { f: 1, yelkenV: .2 });
+  R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .14, 1, { kw: 3 }); R.ton(I_P.rect(1180, 900, 1420, 16), .2, 1, { kenar: false });
+  R.kat(5, 1, .7); GEMI.ciz(R, 1040, 840, 210, t, { f: 1, iskele: 1, iskeleX: 130, iskeleL: 260, yelkenV: .2 });
+  R.kat(5, 1, .4); L_fener(R, fx, fy, 1.0, 1, t);
+  // 2,6 sn: fenerin ışığı suya düşer (gövdenin önünde, dalgayla kırılan dikey yansıma)
+  R.kat(6, 1, 0); if (su > 0) for (let i = 0; i < 9; i++) okre(R, I_P.ell(fx - 30 + Math.sin(t * 2.2 + i) * 10, 905 + i * 16, Math.max(5, (36 - i * 3) * E.out2(su)), 2.4), Math.max(0, .75 - i * .07));
+}, { fener: [[1250, 860, 220, 200], 2.6] },
+  [[0, { x: 1000, y: 560, z: 1.0 }], [1, { x: 1000, y: 560, z: 1.02 }, E.lin]]);
