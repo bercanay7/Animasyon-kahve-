@@ -1,0 +1,8 @@
+# Theodora 48. saat ölçümü
+
+Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; merkez sohbet açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), biyografi/theodora/yayin.md, biyografi/theodora/MERKEZ_KARARLARI.md, analiz/tahminler.md (TH1–TH4, AÇ1), analiz/2026-12-05-kanal-cizgisi.md (13 Aralık 48. saat çizgisi: TO %1,5, gösterim 3,5 B, görüntüleme 161, 0:30 %57), kanal/OLCUTLER_GECMIS.md, kanal/DERSLER.md (son beş videonun 48. saat dersleri). Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
+
+GÖREV: Theodora'nın (biyografi 1, 10:44) 48. saati (yayın 5 Ocak salı 18:00). İkinci seri 7 Ocak 18:00'de çıkıyor; bu ölçüm ondan önce (17:30) alınır.
+1. İste: Genel Bakış, Erişim (TO, gösterim, trafik kaynakları; YouTube araması ve aranan terimler), Etkileşim (elde tutma eğrisi), Kitle (abone payı, cihaz, altyazı dili), kapak testi (A, B; Studio az veride oran göstermeyebilir).
+2. Eğriyi araclar/analiz/elde_tutma.py ile oku (biyografi/theodora/yayin/theodora.tr.srt). Çizgiyle aynı yaşta karşılaştır; 48. saatte TO'yu görüntüleme ve gösterim başına izlenmeyle birlikte oku (CLAUDE.md ölçüt çizgisi). 0:30 değeri analiz/2026-12-08-acilis-karsilastirmasi.md tablosuna 48. saat satırı (ilk cümle "Şehir beş gündür yanıyor.", 4 kelime). TH3 için 7:34–9:05 kaybını 3:00–7:30 gövde eğimiyle karşılaştır.
+3. Analiz dosyası, kanal/OLCUTLER_GECMIS.md, tahminler tablosu (ara değer), 48. saat çizgisini son 5'e göre güncelle; düşük TO'da (≤ %1,5) paketleme yenileme önerisi (test durdurulur, yedek başlık yayin.md'de).

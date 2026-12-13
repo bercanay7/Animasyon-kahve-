@@ -1,0 +1,591 @@
+1
+00:00:00,480 --> 00:00:02,590
+Bir salyangoz seni kovalıyor.
+
+2
+00:00:03,010 --> 00:00:06,450
+Dokunursa ölürsün.
+Dokunmazsa hiç ölmezsin.
+
+3
+00:00:06,530 --> 00:00:08,480
+Ve o hiç durmaz.
+
+4
+00:00:09,339 --> 00:00:12,940
+Bu oyunu 337 yaşına kadar oynamış
+bir kadın var.
+
+5
+00:00:13,459 --> 00:00:19,260
+Karel Čapek'in 1922'de Prag'da
+sahnelenen oyunu: Makropulos Olayı.
+
+6
+00:00:19,737 --> 00:00:23,280
+Ben bu hikâyede salyangoza değil,
+o kadına bakıyorum;
+
+7
+00:00:23,280 --> 00:00:26,350
+ve sonunda elindekini kime uzattığına.
+
+8
+00:00:27,850 --> 00:00:30,650
+Prag sarayı, 1600'lerin başı.
+
+9
+00:00:30,730 --> 00:00:36,600
+Čapek'in oyununda İmparator İkinci Rudolf
+yaşlanıyor ve gençliğini geri istiyor.
+
+10
+00:00:37,020 --> 00:00:40,220
+Saray hekimi Makropulos
+ona bir tarif yazıyor:
+
+11
+00:00:40,220 --> 00:00:43,410
+insanı üç yüz yıl genç tutacak bir tarif.
+
+12
+00:00:43,779 --> 00:00:47,150
+Ama oyundaki imparator
+zehirlenmekten korkuyor.
+
+13
+00:00:47,230 --> 00:00:52,580
+Kızı yıllar sonra onun emrini
+şöyle anlatacak: Önce kızında dene.
+
+14
+00:00:52,960 --> 00:00:54,560
+Kızı on altı yaşında.
+
+15
+00:00:54,640 --> 00:00:55,990
+Adı Elina.
+
+16
+00:00:56,410 --> 00:00:58,850
+Babası tarifi onun üzerinde deniyor.
+
+17
+00:00:58,930 --> 00:01:02,960
+Elina bir hafta ateşler içinde yatıyor,
+sonra iyileşiyor.
+
+18
+00:01:03,300 --> 00:01:05,780
+Čapek'in imparatoru sonuca inanmıyor
+
+19
+00:01:05,780 --> 00:01:08,580
+ve hekimi dolandırıcı
+diye kuleye attırıyor.
+
+20
+00:01:08,660 --> 00:01:11,690
+Elina babasının yazılarını alıp kaçıyor.
+
+21
+00:01:12,230 --> 00:01:14,230
+Bence her şey burada kırılıyor:
+
+22
+00:01:14,230 --> 00:01:19,060
+ölümsüzlüğü Elina seçmedi;
+onun yerine bir imparator seçti.
+
+23
+00:01:21,099 --> 00:01:25,620
+Sonra yaşamaya devam ediyor;
+ama hep başka bir adla.
+
+24
+00:01:26,097 --> 00:01:30,520
+Elina Makropulos,
+Ellian MacGregor, Eugenia Montez…
+
+25
+00:01:30,600 --> 00:01:33,960
+Ad değişiyor,
+baş harfler hep aynı kalıyor:
+
+26
+00:01:33,960 --> 00:01:38,950
+E. M. Aranızda üç yüz yıl
+aynı adla yaşanmaz, diyor.
+
+27
+00:01:39,370 --> 00:01:42,120
+Sen kaçıncı adında
+kendin olmayı bırakırdın?
+
+28
+00:01:42,979 --> 00:01:47,950
+1922'de afişlerdeki adı Emilia Marty:
+ünlü bir şarkıcı.
+
+29
+00:01:48,030 --> 00:01:50,980
+Sahneden en az elli kez selama çıkıyor.
+
+30
+00:01:51,349 --> 00:01:55,630
+Boş sahnede genç bir şarkıcı,
+Kristina, sevgilisine fısıldıyor:
+
+31
+00:01:55,760 --> 00:01:58,070
+Onun gibi bir kadın olmak istiyorum.
+
+32
+00:01:58,450 --> 00:01:59,970
+Sevgilisinin adı Janek.
+
+33
+00:02:00,050 --> 00:02:01,330
+On sekiz yaşında.
+
+34
+00:02:01,410 --> 00:02:04,480
+Ve o gün Janek de Elina'ya tutuluyor.
+
+35
+00:02:04,820 --> 00:02:07,460
+Ama Elina bu şehre şarkı için gelmedi.
+
+36
+00:02:07,540 --> 00:02:09,170
+Bir zarf için geldi.
+
+37
+00:02:09,510 --> 00:02:13,140
+Zarf, Janek'in babası
+Prus'un kasasında duruyor.
+
+38
+00:02:14,640 --> 00:02:19,150
+Elina önce Janek'ten zarfı
+babasının kasasından çalmasını istiyor.
+
+39
+00:02:19,280 --> 00:02:21,040
+Gölgeden babası çıkıyor.
+
+40
+00:02:21,120 --> 00:02:24,000
+Elina ona dönüyor: Zarfı siz getirin.
+
+41
+00:02:24,080 --> 00:02:25,680
+Prus: Ne zaman?
+
+42
+00:02:25,760 --> 00:02:27,390
+Elina: Bu gece.
+
+43
+00:02:28,210 --> 00:02:30,210
+Sabah Prus zarfı vermiş.
+
+44
+00:02:30,290 --> 00:02:35,040
+Ona şöyle diyor: Buz gibiydiniz;
+sanki ölü bir kadını tutuyordum.
+
+45
+00:02:35,820 --> 00:02:37,410
+Kapıya bir haber geliyor.
+
+46
+00:02:37,540 --> 00:02:40,980
+Janek, babasının Elina'nın oteline
+girdiğini görmüş.
+
+47
+00:02:41,060 --> 00:02:45,810
+İki saat kapıda beklemiş,
+sonra eve dönmüş ve kendini öldürmüş.
+
+48
+00:02:47,237 --> 00:02:52,250
+Prus oğlunun son mektubunu okuyor
+ve ağlıyor: On sekiz yaşındaydı.
+
+49
+00:02:52,967 --> 00:02:56,540
+Elina o sırada aynanın karşısında
+saçını tarıyor.
+
+50
+00:02:57,399 --> 00:03:01,840
+Zavallıcık, diyor.
+Prus bağırıyor: Sizin için öldü!
+
+51
+00:03:01,970 --> 00:03:05,200
+Elina: Öyle çok kişi kendini öldürüyor ki.
+
+52
+00:03:06,570 --> 00:03:08,840
+Ben bu sahnede ona öfkeleniyorum.
+
+53
+00:03:08,970 --> 00:03:12,920
+Sonra bakıyorum: 337 yıl, ve hiçbir şey.
+
+54
+00:03:13,210 --> 00:03:16,840
+Karşımda öfkemi duyacak biri yok;
+donmuş biri var.
+
+55
+00:03:18,970 --> 00:03:24,320
+Zarfın içinden babasının tarifi çıkıyor:
+Yunanca yazılmış eski bir parşömen.
+
+56
+00:03:24,757 --> 00:03:27,500
+Ona şimdi lazım, çünkü etkisi bitiyor.
+
+57
+00:03:27,580 --> 00:03:33,010
+Üç yüz yıl kaçtığı şey ona yetişmiş:
+Dokunun, diyor, nasıl buz kesiyorum.
+
+58
+00:03:33,447 --> 00:03:35,630
+Avukatların sorgusunda bayılıyor.
+
+59
+00:03:35,710 --> 00:03:40,460
+Uyandığında, başında soğuk bezlerle,
+odaya bir gölge gibi giriyor.
+
+60
+00:03:41,017 --> 00:03:44,480
+Ve derdini anlatmaya çalışıyor:
+Can sıkıntısı…
+
+61
+00:03:44,560 --> 00:03:46,000
+hayır, o da değil.
+
+62
+00:03:46,080 --> 00:03:48,070
+Sizin dilinizde bunun adı yok.
+
+63
+00:03:48,450 --> 00:03:51,170
+Yüz, yüz otuz yıl dayanılıyor, diyor.
+
+64
+00:03:51,250 --> 00:03:54,000
+Sonra insanın içinde ruh ölüyor.
+
+65
+00:03:54,340 --> 00:03:56,740
+Şarkı söylemek, susmakla aynı.
+
+66
+00:03:56,820 --> 00:03:58,290
+Her şey aynı.
+
+67
+00:03:59,020 --> 00:04:03,020
+Odadakilere dönüyor:
+Siz her ölümü ne çok büyütüyorsunuz.
+
+68
+00:04:03,100 --> 00:04:07,210
+Sizin için her şeyin bir değeri var,
+çünkü yakında öleceksiniz.
+
+69
+00:04:07,380 --> 00:04:10,710
+Bence kaybettiği şey zaman değil, ağırlık:
+
+70
+00:04:10,710 --> 00:04:13,580
+Janek'in ölümü bile ona bir şey tartmıyor.
+
+71
+00:04:15,080 --> 00:04:19,080
+Peki her şey bu kadar boşsa,
+neden geri geldi?
+
+72
+00:04:19,160 --> 00:04:23,350
+Prus da bunu soruyor:
+Neden bir kez daha yaşamak istiyorsunuz?
+
+73
+00:04:23,827 --> 00:04:25,530
+Elina bir süre susuyor.
+
+74
+00:04:25,610 --> 00:04:29,200
+Sonra: Çünkü ölümden çok korkuyorum.
+
+75
+00:04:30,530 --> 00:04:33,730
+Prus: Ölümsüzler bundan
+da mı kurtulamıyor?
+
+76
+00:04:33,810 --> 00:04:35,880
+Elina: Kurtulamıyor.
+
+77
+00:04:36,249 --> 00:04:39,860
+Bence üç yüz yıl ondan
+neredeyse her şeyi almış;
+
+78
+00:04:39,860 --> 00:04:42,130
+bir tek ölüm korkusunu bırakmış.
+
+79
+00:04:42,900 --> 00:04:45,250
+Salyangoz hâlâ arkasında.
+
+80
+00:04:47,530 --> 00:04:52,237
+Elina köşedeki kıza dönüyor:
+Kristina, benden tiksiniyor musun?
+
+81
+00:04:52,650 --> 00:04:55,631
+Kristina: Hayır. Size çok acıyorum.
+
+82
+00:04:56,085 --> 00:04:58,788
+Acıyor musun? Kıskanmıyor musun bile?
+
+83
+00:04:59,535 --> 00:05:03,693
+Elina ürperiyor.
+Göğsünden katlanmış parşömeni çıkarıyor.
+
+84
+00:05:04,145 --> 00:05:07,116
+İlk seferinde onun yerine
+bir imparator seçmişti.
+
+85
+00:05:07,196 --> 00:05:10,416
+Bu sefer kendisi seçiyor:
+Ben artık istemiyorum.
+
+86
+00:05:11,625 --> 00:05:15,210
+Parşömeni uzatıyor.
+Torununun torunu istemiyor.
+
+87
+00:05:15,665 --> 00:05:20,330
+Elli yıl önce ona âşık olmuş yaşlı
+bir soylu soruyor: Acıtır mı?
+
+88
+00:05:20,410 --> 00:05:22,486
+Acıtır. O zaman istemem.
+
+89
+00:05:22,925 --> 00:05:25,836
+Avukat istemiyor. Kâtibi geri çekiliyor.
+
+90
+00:05:25,916 --> 00:05:30,432
+Prus'a soruyor: Üç yüz yıl
+yaşamaktan siz de mi korkuyorsunuz?
+
+91
+00:05:30,512 --> 00:05:31,512
+Evet.
+
+92
+00:05:31,640 --> 00:05:33,154
+Kimse istemiyor mu?
+
+93
+00:05:34,080 --> 00:05:37,948
+Sonra Kristina'ya uzatıyor:
+Sevdiğin çocuğu elinden aldım.
+
+94
+00:05:38,028 --> 00:05:42,150
+Al bunu. Üç yüz yıl yaşarsın,
+benim gibi şarkı söylersin.
+
+95
+00:05:42,600 --> 00:05:44,925
+Kristina alıyor: Teşekkür ederim.
+
+96
+00:05:45,005 --> 00:05:48,655
+Ve tek söz etmeden yanan
+mumun alevine tutuyor.
+
+97
+00:05:50,240 --> 00:05:54,778
+Onun gibi olmak isteyen tek kişi,
+onun gibi olmanın tarifini yakıyor.
+
+98
+00:05:55,650 --> 00:05:57,736
+Erkekler ayağa fırlıyor: Yakma!
+
+99
+00:05:57,816 --> 00:06:01,739
+Alın elinden! Prus onları durduruyor:
+Bırakın yapsın.
+
+100
+00:06:02,160 --> 00:06:05,680
+Parşömen yanmak istemiyor;
+yavaş yavaş kararıyor.
+
+101
+00:06:05,760 --> 00:06:09,758
+Yaşlı soylu yalvarıyor:
+Bir parçacık olsun bırakın!
+
+102
+00:06:10,195 --> 00:06:15,855
+Yaşlı avukat yanan kâğıda bakıyor: Ölüm
+korkumuzu ancak gençlik böyle yakabilir.
+
+103
+00:06:16,755 --> 00:06:20,052
+Ve Elina gülüyor: Ölümsüzlüğün sonu!
+
+104
+00:06:21,415 --> 00:06:27,372
+Perde iniyor. Oyun onun ölümünü göstermiyor;
+ama artık yaşlanacağını biliyoruz.
+
+105
+00:06:29,750 --> 00:06:32,630
+Elli yıl sonra, 1972, Berkeley.
+
+106
+00:06:32,710 --> 00:06:36,580
+Ruhun ölümsüzlüğü üzerine
+bir konferans dizisi.
+
+107
+00:06:37,789 --> 00:06:42,760
+İngiliz filozof Bernard Williams
+konusunu söylüyor: ruhun ölümlülüğü.
+
+108
+00:06:42,840 --> 00:06:47,550
+Öbür dünyayı değil, bu dünyada
+hiç bitmeyen bir ömrü konuşacak.
+
+109
+00:06:47,930 --> 00:06:50,010
+Örneği Elina Makropulos.
+
+110
+00:06:50,090 --> 00:06:54,360
+Ve sana bir soru soruyor:
+Yarın seni yataktan ne kaldırıyor?
+
+111
+00:06:55,187 --> 00:06:58,970
+Bitirmek istediğin bir kitap,
+yeniden görmek istediğin biri.
+
+112
+00:06:59,050 --> 00:07:03,720
+Yaşadığın için istediğin şeyler değil,
+seni yaşamaya isteten şeyler.
+
+113
+00:07:04,209 --> 00:07:07,540
+Williams'a göre Elina'da
+o istekler bitmişti:
+
+114
+00:07:07,540 --> 00:07:10,770
+başına gelebilecek
+her şey çoktan gelmişti.
+
+115
+00:07:11,276 --> 00:07:15,710
+Sen sonsuza dek aynı kişi kalırsan,
+Elina gibi kendinden bıkarsın;
+
+116
+00:07:15,710 --> 00:07:19,900
+başka biri olursan,
+sonsuza dek yaşayan artık sen değilsin.
+
+117
+00:07:20,939 --> 00:07:24,870
+Ama Williams ölümü övmüyor:
+ölüm hâlâ kötü bir şey.
+
+118
+00:07:24,950 --> 00:07:28,660
+Yalnız hep ya çok erken geliyor,
+ya çok geç.
+
+119
+00:07:28,790 --> 00:07:31,300
+Elina için çok geç gelmişti.
+
+120
+00:07:32,880 --> 00:07:34,830
+Salyangoz hâlâ peşinde.
+
+121
+00:07:35,040 --> 00:07:38,430
+Bir izleyicimiz bu deneyin
+sonunu şöyle anlattı.
+
+122
+00:07:38,850 --> 00:07:41,490
+Onun anlattığı sonda evren biter.
+
+123
+00:07:41,570 --> 00:07:43,890
+Yıldızlar birer birer söner.
+
+124
+00:07:43,970 --> 00:07:46,960
+Geriye bir adam ve bir salyangoz kalır.
+
+125
+00:07:47,369 --> 00:07:51,450
+Ve adam,
+kaçacak hiçbir şey kalmadığında, durur.
+
+126
+00:07:52,849 --> 00:07:56,250
+Čapek bu oyuna trajedi demedi;
+komedi dedi.
+
+127
+00:07:56,460 --> 00:08:00,650
+Önsözünde insanlara avutucu bir şey
+söylemek istediğini yazıyor:
+
+128
+00:08:00,860 --> 00:08:04,330
+altmış yıllık bir hayat yeterli,
+ve epeyce iyi.
+
+129
+00:08:05,540 --> 00:08:08,690
+Sonun olmadığı bir yerde, sen kim olurdun?
+
+130
+00:08:10,249 --> 00:08:15,730
+Ölümsüzlüğü elinden kaçıran bir kralın
+hikâyesi de var: Gılgamış, ekranda.
+

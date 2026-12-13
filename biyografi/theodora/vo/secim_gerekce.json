@@ -1,0 +1,31 @@
+{
+ "_not": "Çekim seçimi (merkez, 13 Aralık). Kaynak: Gemini 4 Neon her bölümün A ve B çekimini art arda dinledi (vo/secim_neon/). 'eşit' çıkanlarda A (zaman çizelgesi zaten A ile kuruldu). Neon'un iddiaları kulakla doğrulanmadı; kulakla dinlenecekler: s01_a 'Prokoplos' (B seçildi), H11 [softly] düzey düşüşü (miksajda eşitlenir).",
+ "gerekce": {
+  "s00": "B'de ~0:30 belirgin nefes; A temiz, soru tonlaması doğal",
+  "s01": "A'da son cümlede 'Prokopyos' → 'Prokoplos' okunmuş",
+  "s02": "A'da duyulur nefes yok, daha akıcı",
+  "s03": "eşit",
+  "s04": "A'da 'affet' öncesi sert nefes ve tını kırılması",
+  "s05": "B 'Hipatyos!' ünlemini daha doğal oturtuyor",
+  "s06": "B soru cümlesinde doğru tonlama, temiz 'bir'",
+  "s07": "eşit (iki çekimde de H11 [softly] düzey düşüşü, beklenen)",
+  "s08": "B'de 'İstanbul'da' kalın I ile ('Istanbul'da')",
+  "s09": "B'de 'yayımlamıyor'da ses bozulması ve nefesler",
+  "s10": "eşit",
+  "s11": "eşit"
+ },
+ "secim": {
+  "s00": "a",
+  "s01": "b",
+  "s02": "a",
+  "s03": "a",
+  "s04": "b",
+  "s05": "b",
+  "s06": "b",
+  "s07": "a",
+  "s08": "a",
+  "s09": "a",
+  "s10": "a",
+  "s11": "a"
+ }
+}

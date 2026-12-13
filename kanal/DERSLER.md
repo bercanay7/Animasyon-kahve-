@@ -224,4 +224,28 @@ Kaynak: Linus (@linus5x), filmlerini Claude'a çizdiren biri; X'te 5 maddelik li
 - **Aday kural (tek video):** kancada kimlikten önce bağlamsız alıntı ve üst üste iki soru kaybettirir (0:14–0:28 −17). İkinci videoda görülürse senaryo kurallarına girer. Sıradaki açılışların taraması: `analiz/2026-12-04-gilgamis-dersleri-tarama.md` (en benzeri Marcus).
 - Uzun öğüt konuşması (tanrı, bilge) gövdede düşürür; olay sahneleri tutar.
 - Somut kuyruk tutar: üçüncü video (Dorian, Narkissos'un tersi); CLAUDE.md'ye girdi.
+- **Aday kuralın ikinci sınavı (Frankenstein, 8 Aralık): kurala girmedi.** 0:10–0:30 −23 (eşik karşılandı) ama kayıp sorulardan önce, somut sahnede (1,2 puan/sn; soru çiftinde 0,5). Eşik her kancada karşılanıyor, ayırt etmiyor. Tek video dersi olarak kalır.
 
+## Frankenstein (6 Aralık 2026; 48. saat dersleri)
+- Somut kuyruk dördüncü videoda da tuttu (yazarın bölümü: afiş, yazarsız kapak, günlük; %29 → %32).
+- Uzun diyalog sahnesi gövdede düşürdü (kör ihtiyar, Studio "Düşüş"); Gılgamış'taki tanrı nutkuyla aynı yön. İki video, küçük örnek: aday.
+- Son üç videonun 0:30'u (%56, %57, %48) önceki üçün (%63–70) altında; neden açık (ilk cümle uzunluğu? göz atma payı?). Merkezde ilk 10 sn karşılaştırması önerildi.
+- Gösterim gelip TO yarıya düşerse (gösterim 1,6×, TO %1,4) sorun paket: başlık yenilendi.
+
+
+## Son beş videonun 48. saatinden (13 Aralık 2026; Dorian, Gılgamış, Frankenstein, Dune, Ölümsüzlük; ayrıntı `analiz/2026-12-05-kanal-cizgisi.md` 13 Aralık güncellemesi)
+1. **Gösterim ile TO yer değiştiriyor, görüntüleme sabit.** 48. saat gösterim medyanı 2,2 → 3,5 B, TO %2,8 → %1,5, görüntüleme ~150 → 161. Dört videoda aynı. 48. saatte TO tek başına okunmaz; görüntüleme ve gösterim başına izlenme (TO × ortalama dk) yanında yazılır.
+2. **Kısa ilk cümle 0:30'u taşıyor, ikinci cümle de sayılıyor.** İlk cümlesi ≤ 8 kelime olanlar: Ran 63 · Mary 70 · Narkissos 66,5 · Ölümsüzlük 69 · Dune 57. Uzun olanlar: Dorian 53 · Gılgamış 57 · Frankenstein 48. Dune istisna: ilk cümle 3 kelime ama ikincisi uzun ve iki noktalı, arkasından tanıtım listesi (−21). Medyan: kısa %66,5, uzun %53. (Tavsiye güçlendi; 5'e 3.)
+3. **48. saatin 0:30'u abone payı yüksekse şişer.** Frankenstein %74 ve Ölümsüzlük %74,8 abone izlenme payıyla ölçüldü; kanca hükmü 7. günde verilir.
+4. **Arama trafiği tanıdık ad ve niyet uyumuyla da gelmiyor (48. saat).** Gılgamış %3,7 · Dune %3,7 (film gündemi) · Ölümsüzlük %3,0 (izleyicinin aradığı kalıp "ölümsüz salyangoz"). Arama, video bulunduktan sonra birikir mi, 7. gün ve 28. gün söyleyecek; şimdilik trafik ana sayfa.
+5. **Hikâyeden sonra kısa, somut okuyucu sahnesi kaybettirmiyor.** Dorian'ın mahkeme kuyruğu 0 puan/dk, Dune "İki okur" +4, Ölümsüzlük Williams bölümü −3 (gürültü içinde). Kavram tarihi kuyruğu düşürür (Narkissos 2,1 × gövde). Üç videoda tuttu.
+6. **Hikâyenin sonu kayıpsız geçiyor; kayıp ortada.** Ölümsüzlük 3:00–6:30 düz (−2), Gılgamış ve Frankenstein'da Studio "önemli an" bütün ikinci yarı. Kayıplar hep ilk üç dakikada: tanıtım listesi (Dune −21), ad listesi (Ölümsüzlük −7), ve bir kez ölümün haber cümlesiyle gelmesi (Ölümsüzlük, Janek'in intiharı −9; tek video).
+7. **Önerilen kaynakları ilk kez konuya yaklaştı:** Ölümsüzlük'ün kaynakları felsefe ("Frege ve mantıkçılık", bir düşünce videosu) ve edebiyat uyarlaması; Gılgamış'ınkiler tarih/efsane. Kendi videolarımız hâlâ yok (Ş1 çürük kaldı).
+8. **İzleyici isteğinden gelen video 48 saatte dönemin en çok izleneni (237).** İzleyici teşekkür etti ve ikinci istek gönderdi. Tek örnek; istek videoları sürdürülür, bir sonraki (Şahmeran) aynı ölçüyle bakılır.
+
+## Theodora (biyografi 1; 13 Aralık 2026; ayrıntı `biyografi/theodora/geriye_bakis.md`)
+Birden çok videoda doğrulananlar:
+1. **Yabancı ad büyük harfte noktasız I** (`trBuyuk` + `YABANCI_AD` listesi): AURELIUS (Marcus) ve HYPATIOS (Theodora). Yazım listeden yönetilir, kaynaktaki harften değil.
+2. **Düzeltme yeni okuma üretir; kapaklar dahil.** Lale'deki simge, Theodora kapak B v4'te tebeşir konturu (olay yeri). Düzeltilen her plan ve kapak tam boy karede yeniden bakılır.
+3. **Dış okuyucunun bulgusu iddiadır** (Fable: Dorian, Mary Stuart, Lale; Neon ve Carbon: Theodora). 1 kare/sn okuyucunun hareket bulgusu 5 fps kare ve ölçümle sınanır; yanlış çıkan bulgunun cevabı kayda yazılır (Theodora P125 "başsız gövde" dört kez geldi, dördünde de yanlış).
+Tek videoluk (ikinci videoda görülmeden kural olmaz): tekrar eden nesne ilk gün tek yardımcıda ve ortak kitaplıkta (gemi); kapak filmin iz ve ölüm dilinden çizilir; Bebas'ta Türkçe çengelli iki satırda satır aralığı ≥ .98; ad okunuşları seslendirmeden sonra tek tek dinlenir; sentez kalabalık sesi tonal ve yankılı olunca koro/ayin okunur (`kanal/HASSASIYET.md`).

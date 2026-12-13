@@ -12,3 +12,20 @@ CLAUDE.md'den taşındı (27 Kasım 2026). Bir motoru ya da aracı yeniden kulla
   - Canvas `filter: blur` pahalıdır; düşük çözünürlüklü tuvale çizilip büyütülür.
   - Sessiz film 15 kare/sn.
 - **Render önbelleği:** `.parts*/` kod ve ayar özetini (`KEY`) saklar; şüphede klasör elle silinir.
+- **Plan içi kesme + hareket bulanıklığı (Neon'un kod okuması, 12 Aralık, Sisifos):** bir `shot()` içinde birden çok kesme varsa bulanıklığın ara kareleri kesmenin iki yanından alınır; kesme karesinde iki plan saydam üst üste biner (Sisifos 4:40.93: "3. GÜN" + "100. YIL", iki ay, iki kaya). Çözüm: her kesme ayrı `shot()`; ya da kesme anında mb=1. Denetim: kesme anlarındaki kareler tam boy açılıp bakılır (`araclar/izle/neon_cizim/kareler/dogrulama_ic_kesme_harman.jpg`). Aynı mekânda saydam geçiş de çift pozlama okunur (0:37).
+
+> CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme; kullanıcının onayı). Aşağıdaki bölüm aynen; CLAUDE.md'de kısa özeti ve bu dosyaya işaret var. Eski tam metin: `kanal/arsiv/CLAUDE_2026-12-13.md`.
+
+## Teknik notlar ve tuzaklar
+Projeye özel tuzaklar (SwiftShader, motor ayrıntıları, ses sentezi, kurulumsuz araçlar): `kanal/TEKNIK.md`.
+- **Playwright:** `require('playwright')` her yerden çalışır. `NODE_PATH` ayarlanmaz (bozuyor), `playwright install` çalıştırılmaz.
+- **Süreçler:** PID ile durdurulur, `pkill -f` kullanılmaz. Uzun render ve miks arka planda, uzun `timeout` ile.
+  - İki iş aynı çekirdekleri paylaşırken öncelikli olan için ötekine `kill -STOP` / `-CONT`.
+- **Ara parçalar ve render önbelleği** (`.parts*/`) iş bitince silinir; disk payı sınırlı.
+  - Bitmiş video depoya girmez (`.gitignore`: `*.mp4`; 27 Kasım'da çıkarılanlar ve geri alma: `kanal/arsiv/cikarilan_videolar_2026-11-27.md`). Teslim kopyasının kalıcı yeri kullanıcının Drive arşivi.
+- **file:// görselleri WebGL tuvalini kirletir:** render ve kare araçları yerel http sunucusuyla çalışır (`dorian-gray/tools/sunucu.js`).
+- **Belirlenimcilik:** `Math.random` yerine tohumlu gürültü; işçiler arası aynı kare.
+- **Sözdizimi denetimi:** `node -e "new Function(require('fs').readFileSync('dosya.js','utf8'))"`. Render işçileri sayfayı başta yükler; ortadaki değişiklik yalnız sonraki render'a geçer (gerekirse `ONLY=` ile parça).
+- **Yeni videoda `film.js` Lale'den alınır.** Milton ve Dorian'ın `txt()`'si sola hizalı künyenin panelini kaydırıyordu; düzeltme `softBand`.
+- **Fontlar:** `sisifos/fonts.css`, `orfeus/fonts.css` (Türkçe karakterli woff2 depoda).
+

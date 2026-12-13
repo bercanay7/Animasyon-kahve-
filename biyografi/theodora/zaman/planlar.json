@@ -1,0 +1,4706 @@
+{
+ "DUR": 637.15,
+ "model_anlatim": 766.24,
+ "planlar": [
+  {
+   "id": "P001",
+   "satir": "A01",
+   "m0": 0.0,
+   "msure": 2.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yanıyor",
+     "g": 1.76,
+     "mrel": 1.9,
+     "sozcuk": "yanıyor",
+     "rel": 1.76
+    }
+   ],
+   "bas": 0.0,
+   "m_ilk": "şehir",
+   "sure": 2.859
+  },
+  {
+   "id": "P002",
+   "satir": "A02",
+   "m0": 2.7,
+   "msure": 2.3,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "hazır",
+     "g": 4.11,
+     "mrel": 1.5,
+     "sozcuk": "hazır",
+     "rel": 1.251
+    }
+   ],
+   "bas": 2.859,
+   "m_ilk": "imparatorun",
+   "sure": 2.281
+  },
+  {
+   "id": "P003",
+   "satir": "A03+A04+A05a",
+   "m0": 5.0,
+   "msure": 6.8,
+   "olcek": "geniş → orta",
+   "capa": [
+    {
+     "w": "kaçış",
+     "g": 5.82,
+     "mrel": 0.8,
+     "sozcuk": "kaçış",
+     "rel": 0.68
+    },
+    {
+     "w": "Bir",
+     "g": 7.69,
+     "mrel": 2.5,
+     "sozcuk": "bir",
+     "rel": 2.55
+    },
+    {
+     "w": "söz",
+     "g": 8.17,
+     "mrel": 3.7,
+     "sozcuk": "söz",
+     "rel": 3.03
+    },
+    {
+     "w": "karısı",
+     "g": 10.2,
+     "mrel": 6.0,
+     "sozcuk": "karısı",
+     "rel": 5.06
+    }
+   ],
+   "bas": 5.14,
+   "m_ilk": "sarayda",
+   "sure": 5.74
+  },
+  {
+   "id": "P005",
+   "satir": "A05b",
+   "m0": 11.8,
+   "msure": 2.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "sahne",
+     "g": 11.64,
+     "mrel": 0.8,
+     "sozcuk": "sahne",
+     "rel": 0.76
+    }
+   ],
+   "bas": 10.88,
+   "m_ilk": "eskiden",
+   "sure": 2.407
+  },
+  {
+   "id": "P006",
+   "satir": "A06",
+   "m0": 14.0,
+   "msure": 5.2,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Theodora",
+     "g": 13.67,
+     "mrel": 0.8,
+     "sozcuk": "teodora",
+     "rel": 0.383
+    },
+    {
+     "w": "iki",
+     "g": 15.75,
+     "mrel": 4.4,
+     "sozcuk": "iki",
+     "rel": 2.463
+    }
+   ],
+   "bas": 13.287,
+   "m_ilk": "adı",
+   "sure": 3.333
+  },
+  {
+   "id": "P007a",
+   "satir": "A07+A08 (1/2)",
+   "m0": 19.2,
+   "msure": 5.4,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Hipodrom'da",
+     "g": 17.7,
+     "mrel": 1.5,
+     "sozcuk": "hipodromda",
+     "rel": 1.08
+    },
+    {
+     "w": "binlerce",
+     "g": 18.66,
+     "mrel": 2.8,
+     "sozcuk": "binlerce",
+     "rel": 2.04
+    },
+    {
+     "w": "ölecek",
+     "g": 19.54,
+     "mrel": 4.0,
+     "sozcuk": "ölecek",
+     "rel": 2.92
+    }
+   ],
+   "bas": 16.62,
+   "m_ilk": "gün",
+   "sure": 4.51
+  },
+  {
+   "id": "P007b",
+   "satir": "A08 (2/2)",
+   "m0": 24.6,
+   "msure": 3.0,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "ölenlere",
+     "g": 21.65,
+     "mrel": 1.5,
+     "sozcuk": "ölenlere",
+     "rel": 0.52
+    }
+   ],
+   "bas": 21.13,
+   "m_ilk": "o",
+   "sure": 2.11
+  },
+  {
+   "id": "P008",
+   "satir": "A09",
+   "m0": 27.6,
+   "msure": 3.7,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "gemiye",
+     "g": 24.08,
+     "mrel": 1.5,
+     "sozcuk": "gemiye",
+     "rel": 0.84
+    },
+    {
+     "w": "biner",
+     "g": 24.4,
+     "mrel": 2.1,
+     "sozcuk": "biner",
+     "rel": 1.16
+    }
+   ],
+   "bas": 23.24,
+   "m_ilk": "sen",
+   "sure": 2.44
+  },
+  {
+   "id": "P009",
+   "satir": "B01a",
+   "m0": 31.3,
+   "msure": 3.0,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yıl",
+     "g": 26.2,
+     "mrel": 0.8,
+     "sozcuk": "yıl",
+     "rel": 0.52
+    },
+    {
+     "w": "önce",
+     "g": 26.68,
+     "mrel": 2.1,
+     "sozcuk": "önce",
+     "rel": 1.0
+    }
+   ],
+   "bas": 25.68,
+   "m_ilk": "otuz",
+   "sure": 1.76
+  },
+  {
+   "id": "P010",
+   "satir": "B01b",
+   "m0": 34.3,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "üç",
+     "g": 29.32,
+     "mrel": 2.1,
+     "sozcuk": "üç",
+     "rel": 1.88
+    },
+    {
+     "w": "kız",
+     "g": 29.88,
+     "mrel": 3.4,
+     "sozcuk": "kız",
+     "rel": 2.44
+    }
+   ],
+   "bas": 27.44,
+   "m_ilk": "aynı",
+   "sure": 4.007
+  },
+  {
+   "id": "P011a",
+   "satir": "B02a",
+   "m0": 39.1,
+   "msure": 3.5,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "çelenkler",
+     "g": 32.95,
+     "mrel": 2.1,
+     "sozcuk": "çelenkler",
+     "rel": 1.503
+    }
+   ],
+   "bas": 31.447,
+   "m_ilk": "başlarında",
+   "sure": 2.663
+  },
+  {
+   "id": "P011b",
+   "satir": "B02b",
+   "m0": 42.6,
+   "msure": 2.9,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yere",
+     "g": 35.27,
+     "mrel": 1.5,
+     "sozcuk": "yere",
+     "rel": 1.16
+    }
+   ],
+   "bas": 34.11,
+   "m_ilk": "yalvaranlar",
+   "sure": 2.979
+  },
+  {
+   "id": "P012",
+   "satir": "B03",
+   "m0": 45.5,
+   "msure": 3.9,
+   "olcek": "orta → geniş",
+   "capa": [
+    {
+     "w": "ölmüş",
+     "g": 37.78,
+     "mrel": 0.8,
+     "sozcuk": "ölmüş",
+     "rel": 0.691
+    },
+    {
+     "w": "ayı",
+     "g": 39.54,
+     "mrel": 2.5,
+     "sozcuk": "ayı",
+     "rel": 2.451
+    }
+   ],
+   "bas": 37.089,
+   "m_ilk": "babaları",
+   "sure": 4.167
+  },
+  {
+   "id": "P013a",
+   "satir": "B04a",
+   "m0": 49.4,
+   "msure": 4.2,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "evlenip",
+     "g": 42.29,
+     "mrel": 1.5,
+     "sozcuk": "evlenip",
+     "rel": 1.034
+    },
+    {
+     "w": "kurtarmaya",
+     "g": 43.01,
+     "mrel": 2.8,
+     "sozcuk": "kurtarmaya",
+     "rel": 1.754
+    }
+   ],
+   "bas": 41.256,
+   "m_ilk": "anneleri",
+   "sure": 3.234
+  },
+  {
+   "id": "P013b",
+   "satir": "B04b",
+   "m0": 53.6,
+   "msure": 2.9,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "rüşvetle",
+     "g": 45.01,
+     "mrel": 0.8,
+     "sozcuk": "rüşvetle",
+     "rel": 0.52
+    },
+    {
+     "w": "gitmiş",
+     "g": 46.13,
+     "mrel": 2.1,
+     "sozcuk": "gitmiş",
+     "rel": 1.64
+    }
+   ],
+   "bas": 44.49,
+   "m_ilk": "iş",
+   "sure": 2.67
+  },
+  {
+   "id": "P014",
+   "satir": "B05a",
+   "m0": 56.5,
+   "msure": 3.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "şehirde",
+     "g": 47.44,
+     "mrel": 0.8,
+     "sozcuk": "şehirde",
+     "rel": 0.28
+    },
+    {
+     "w": "herkes",
+     "g": 48.0,
+     "mrel": 1.5,
+     "sozcuk": "herkes",
+     "rel": 0.84
+    }
+   ],
+   "bas": 47.16,
+   "m_ilk": "bu",
+   "sure": 1.68
+  },
+  {
+   "id": "P015",
+   "satir": "B05b+B06a",
+   "m0": 59.7,
+   "msure": 7.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "tutar",
+     "g": 49.68,
+     "mrel": 1.5,
+     "sozcuk": "tutar",
+     "rel": 0.84
+    },
+    {
+     "w": "Yeşiller",
+     "g": 50.48,
+     "mrel": 2.5,
+     "sozcuk": "yeşiller",
+     "rel": 1.64
+    },
+    {
+     "w": "Maviler",
+     "g": 51.44,
+     "mrel": 4.4,
+     "sozcuk": "maviler",
+     "rel": 2.6
+    },
+    {
+     "w": "Yeşillerin",
+     "g": 53.31,
+     "mrel": 6.0,
+     "sozcuk": "yeşillerin",
+     "rel": 4.47
+    }
+   ],
+   "bas": 48.84,
+   "m_ilk": "yarışı",
+   "sure": 5.95
+  },
+  {
+   "id": "P016",
+   "satir": "B06b",
+   "m0": 67.1,
+   "msure": 2.9,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "kızlara",
+     "g": 55.55,
+     "mrel": 0.8,
+     "sozcuk": "kızlara",
+     "rel": 0.76
+    },
+    {
+     "w": "geçiyor",
+     "g": 56.27,
+     "mrel": 2.1,
+     "sozcuk": "geçiyor",
+     "rel": 1.48
+    }
+   ],
+   "bas": 54.79,
+   "m_ilk": "yeşiller",
+   "sure": 2.499
+  },
+  {
+   "id": "P017",
+   "satir": "B07a",
+   "m0": 70.0,
+   "msure": 4.2,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Maviler",
+     "g": 58.3,
+     "mrel": 1.5,
+     "sozcuk": "maviler",
+     "rel": 1.011
+    },
+    {
+     "w": "iş",
+     "g": 59.5,
+     "mrel": 2.8,
+     "sozcuk": "iş",
+     "rel": 2.211
+    }
+   ],
+   "bas": 57.289,
+   "m_ilk": "öbür",
+   "sure": 3.051
+  },
+  {
+   "id": "P018",
+   "satir": "B07b",
+   "m0": 74.2,
+   "msure": 4.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "ayı",
+     "g": 61.1,
+     "mrel": 1.5,
+     "sozcuk": "ayı",
+     "rel": 0.76
+    },
+    {
+     "w": "ölmüş",
+     "g": 62.06,
+     "mrel": 3.4,
+     "sozcuk": "ölmüş",
+     "rel": 1.72
+    }
+   ],
+   "bas": 60.34,
+   "m_ilk": "onların",
+   "sure": 2.807
+  },
+  {
+   "id": "P019a",
+   "satir": "B08",
+   "m0": 78.4,
+   "msure": 2.9,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kızın",
+     "g": 63.69,
+     "mrel": 0.8,
+     "sozcuk": "kızın",
+     "rel": 0.543
+    },
+    {
+     "w": "Theodora",
+     "g": 64.33,
+     "mrel": 2.1,
+     "sozcuk": "teodora",
+     "rel": 1.183
+    }
+   ],
+   "bas": 63.147,
+   "m_ilk": "ortanca",
+   "sure": 2.362
+  },
+  {
+   "id": "P019b",
+   "satir": "B09a",
+   "m0": 81.3,
+   "msure": 4.8,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "sahneyi",
+     "g": 65.8,
+     "mrel": 0.8,
+     "sozcuk": "sahneyi",
+     "rel": 0.291
+    },
+    {
+     "w": "tarihçi",
+     "g": 66.68,
+     "mrel": 2.8,
+     "sozcuk": "tarihçi",
+     "rel": 1.171
+    },
+    {
+     "w": "Prokopios",
+     "g": 68.04,
+     "mrel": 4.0,
+     "sozcuk": "prokopyos",
+     "rel": 2.531
+    }
+   ],
+   "bas": 65.509,
+   "m_ilk": "bu",
+   "sure": 3.451
+  },
+  {
+   "id": "P020",
+   "satir": "B09b",
+   "m0": 86.1,
+   "msure": 4.5,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "çağdaşı",
+     "g": 69.8,
+     "mrel": 0.8,
+     "sozcuk": "çağdaşı",
+     "rel": 0.84
+    },
+    {
+     "w": "nefret",
+     "g": 71.32,
+     "mrel": 3.1,
+     "sozcuk": "nefret",
+     "rel": 2.36
+    }
+   ],
+   "bas": 68.96,
+   "m_ilk": "teodoranın",
+   "sure": 3.63
+  },
+  {
+   "id": "P021",
+   "satir": "B10",
+   "m0": 90.6,
+   "msure": 4.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "taraftarlığa",
+     "g": 73.67,
+     "mrel": 1.5,
+     "sozcuk": "taraftarlığa",
+     "rel": 1.08
+    },
+    {
+     "w": "hastalığı",
+     "g": 75.11,
+     "mrel": 2.8,
+     "sozcuk": "hastalığı",
+     "rel": 2.52
+    }
+   ],
+   "bas": 72.59,
+   "m_ilk": "prokopyos",
+   "sure": 4.28
+  },
+  {
+   "id": "P022",
+   "satir": "C01",
+   "m0": 94.8,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "büyüyünce",
+     "g": 77.55,
+     "mrel": 0.8,
+     "sozcuk": "büyüyünce",
+     "rel": 0.68
+    },
+    {
+     "w": "sahnede",
+     "g": 80.11,
+     "mrel": 2.8,
+     "sozcuk": "sahnede",
+     "rel": 3.24
+    },
+    {
+     "w": "başlıyor",
+     "g": 81.07,
+     "mrel": 4.0,
+     "sozcuk": "başlıyor",
+     "rel": 4.2
+    }
+   ],
+   "bas": 76.87,
+   "m_ilk": "kızlar",
+   "sure": 5.527
+  },
+  {
+   "id": "P023",
+   "satir": "C02",
+   "m0": 99.6,
+   "msure": 5.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "komedyen",
+     "g": 83.02,
+     "mrel": 0.8,
+     "sozcuk": "komedyen",
+     "rel": 0.623
+    },
+    {
+     "w": "Taklit",
+     "g": 84.3,
+     "mrel": 2.5,
+     "sozcuk": "taklit",
+     "rel": 1.903
+    },
+    {
+     "w": "güldürüyor",
+     "g": 85.98,
+     "mrel": 4.4,
+     "sozcuk": "güldürüyor",
+     "rel": 3.583
+    }
+   ],
+   "bas": 82.397,
+   "m_ilk": "teodora",
+   "sure": 4.762
+  },
+  {
+   "id": "P024",
+   "satir": "C03",
+   "m0": 104.8,
+   "msure": 5.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "sahne",
+     "g": 88.01,
+     "mrel": 1.5,
+     "sozcuk": "sahne",
+     "rel": 0.851
+    },
+    {
+     "w": "kötü",
+     "g": 89.29,
+     "mrel": 3.4,
+     "sozcuk": "kötü",
+     "rel": 2.131
+    },
+    {
+     "w": "demek",
+     "g": 90.01,
+     "mrel": 4.7,
+     "sozcuk": "demek",
+     "rel": 2.851
+    }
+   ],
+   "bas": 87.159,
+   "m_ilk": "o",
+   "sure": 3.938
+  },
+  {
+   "id": "P025",
+   "satir": "C04",
+   "m0": 110.2,
+   "msure": 7.1,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "kitapta",
+     "g": 92.68,
+     "mrel": 2.8,
+     "sozcuk": "kitapta",
+     "rel": 1.583
+    },
+    {
+     "w": "anlatıyor",
+     "g": 93.08,
+     "mrel": 3.4,
+     "sozcuk": "anlatıyor",
+     "rel": 1.983
+    },
+    {
+     "w": "kitabı",
+     "g": 94.2,
+     "mrel": 5.0,
+     "sozcuk": "kitabı",
+     "rel": 3.103
+    },
+    {
+     "w": "yayımlamayacak",
+     "g": 94.96,
+     "mrel": 6.3,
+     "sozcuk": "yayımlamayacak",
+     "rel": 3.863
+    }
+   ],
+   "bas": 91.097,
+   "m_ilk": "prokopyos",
+   "sure": 5.459
+  },
+  {
+   "id": "P026",
+   "satir": "C05a",
+   "m0": 117.3,
+   "msure": 6.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "genç",
+     "g": 97.83,
+     "mrel": 1.5,
+     "sozcuk": "genç",
+     "rel": 1.274
+    },
+    {
+     "w": "valinin",
+     "g": 99.03,
+     "mrel": 3.4,
+     "sozcuk": "valinin",
+     "rel": 2.474
+    },
+    {
+     "w": "Libya'ya",
+     "g": 100.15,
+     "mrel": 4.7,
+     "sozcuk": "libyaya",
+     "rel": 3.594
+    }
+   ],
+   "bas": 96.556,
+   "m_ilk": "prokopyosa",
+   "sure": 4.754
+  },
+  {
+   "id": "P027",
+   "satir": "C05b",
+   "m0": 123.4,
+   "msure": 3.9,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "ediyorlar",
+     "g": 101.83,
+     "mrel": 0.8,
+     "sozcuk": "ediyorlar",
+     "rel": 0.52
+    },
+    {
+     "w": "yolda",
+     "g": 103.35,
+     "mrel": 2.5,
+     "sozcuk": "yolda",
+     "rel": 2.04
+    }
+   ],
+   "bas": 101.31,
+   "m_ilk": "kavga",
+   "sure": 3.39
+  },
+  {
+   "id": "P028",
+   "satir": "C06",
+   "m0": 127.3,
+   "msure": 4.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "üzerinden",
+     "g": 105.58,
+     "mrel": 0.8,
+     "sozcuk": "üzerinden",
+     "rel": 0.88
+    },
+    {
+     "w": "dönüyor",
+     "g": 108.02,
+     "mrel": 3.4,
+     "sozcuk": "dönüyor",
+     "rel": 3.32
+    }
+   ],
+   "bas": 104.7,
+   "m_ilk": "iskenderiye",
+   "sure": 4.407
+  },
+  {
+   "id": "P029",
+   "satir": "C07",
+   "m0": 131.5,
+   "msure": 6.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Jüstinyen'le",
+     "g": 110.05,
+     "mrel": 1.5,
+     "sozcuk": "jüstinyenle",
+     "rel": 0.943
+    },
+    {
+     "w": "tanışıyor",
+     "g": 110.77,
+     "mrel": 2.1,
+     "sozcuk": "tanışıyor",
+     "rel": 1.663
+    },
+    {
+     "w": "imparator",
+     "g": 112.13,
+     "mrel": 3.7,
+     "sozcuk": "imparator",
+     "rel": 3.023
+    },
+    {
+     "w": "yeğeni",
+     "g": 113.97,
+     "mrel": 6.0,
+     "sozcuk": "yeğeni",
+     "rel": 4.863
+    }
+   ],
+   "bas": 109.107,
+   "m_ilk": "ve",
+   "sure": 5.903
+  },
+  {
+   "id": "P030",
+   "satir": "D01a",
+   "m0": 138.3,
+   "msure": 6.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "amcası",
+     "g": 116.09,
+     "mrel": 1.5,
+     "sozcuk": "amcası",
+     "rel": 1.08
+    },
+    {
+     "w": "zamanlar",
+     "g": 117.237,
+     "mrel": 3.4,
+     "sozcuk": "zamanlar",
+     "rel": 2.227
+    },
+    {
+     "w": "köylüydü",
+     "g": 118.25,
+     "mrel": 5.3,
+     "sozcuk": "köylüydü",
+     "rel": 3.24
+    }
+   ],
+   "bas": 115.01,
+   "m_ilk": "imparator",
+   "sure": 4.16
+  },
+  {
+   "id": "P031",
+   "satir": "D01b",
+   "m0": 144.4,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "köyünden",
+     "g": 120.57,
+     "mrel": 1.5,
+     "sozcuk": "köyünden",
+     "rel": 1.4
+    },
+    {
+     "w": "torba",
+     "g": 121.29,
+     "mrel": 2.8,
+     "sozcuk": "torba",
+     "rel": 2.12
+    },
+    {
+     "w": "çıkmış",
+     "g": 122.13,
+     "mrel": 4.0,
+     "sozcuk": "çıkmış",
+     "rel": 2.96
+    }
+   ],
+   "bas": 119.17,
+   "m_ilk": "prokopyosa",
+   "sure": 4.03
+  },
+  {
+   "id": "P032",
+   "satir": "D02a",
+   "m0": 149.2,
+   "msure": 5.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "gelmiş",
+     "g": 124.0,
+     "mrel": 0.8,
+     "sozcuk": "gelmiş",
+     "rel": 0.8
+    },
+    {
+     "w": "girmiş",
+     "g": 125.08,
+     "mrel": 2.1,
+     "sozcuk": "girmiş",
+     "rel": 1.88
+    },
+    {
+     "w": "komutanı",
+     "g": 127.0,
+     "mrel": 4.0,
+     "sozcuk": "komutanı",
+     "rel": 3.8
+    }
+   ],
+   "bas": 123.2,
+   "m_ilk": "başkente",
+   "sure": 5.04
+  },
+  {
+   "id": "P033",
+   "satir": "D02b",
+   "m0": 154.7,
+   "msure": 4.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "imparator",
+     "g": 130.2,
+     "mrel": 2.1,
+     "sozcuk": "imparator",
+     "rel": 1.96
+    },
+    {
+     "w": "ilan",
+     "g": 130.92,
+     "mrel": 2.8,
+     "sozcuk": "ilan",
+     "rel": 2.68
+    }
+   ],
+   "bas": 128.24,
+   "m_ilk": "günün",
+   "sure": 4.019
+  },
+  {
+   "id": "P034",
+   "satir": "D03",
+   "m0": 158.8,
+   "msure": 7.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yeğenini",
+     "g": 133.91,
+     "mrel": 2.1,
+     "sozcuk": "yeğenini",
+     "rel": 1.651
+    },
+    {
+     "w": "okutmuş",
+     "g": 135.43,
+     "mrel": 4.0,
+     "sozcuk": "okutmuş",
+     "rel": 3.171
+    },
+    {
+     "w": "varisi",
+     "g": 136.91,
+     "mrel": 5.7,
+     "sozcuk": "varisi",
+     "rel": 4.651
+    }
+   ],
+   "bas": 132.259,
+   "m_ilk": "çocuğu",
+   "sure": 5.801
+  },
+  {
+   "id": "P035",
+   "satir": "D04",
+   "m0": 165.9,
+   "msure": 6.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "sarayda",
+     "g": 138.98,
+     "mrel": 1.5,
+     "sozcuk": "sarayda",
+     "rel": 0.92
+    },
+    {
+     "w": "gelen",
+     "g": 139.86,
+     "mrel": 2.8,
+     "sozcuk": "gelen",
+     "rel": 1.8
+    },
+    {
+     "w": "Theodora",
+     "g": 140.74,
+     "mrel": 4.7,
+     "sozcuk": "teodora",
+     "rel": 2.68
+    },
+    {
+     "w": "değil",
+     "g": 141.3,
+     "mrel": 5.3,
+     "sozcuk": "değil",
+     "rel": 3.24
+    }
+   ],
+   "bas": 138.06,
+   "m_ilk": "yani",
+   "sure": 4.259
+  },
+  {
+   "id": "P036",
+   "satir": "D05a",
+   "m0": 172.0,
+   "msure": 5.5,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "Theodora'ya",
+     "g": 143.17,
+     "mrel": 0.8,
+     "sozcuk": "teodoraya",
+     "rel": 0.851
+    },
+    {
+     "w": "tutkusu",
+     "g": 144.33,
+     "mrel": 2.8,
+     "sozcuk": "tutkusu",
+     "rel": 2.011
+    },
+    {
+     "w": "Prokopios",
+     "g": 145.57,
+     "mrel": 4.7,
+     "sozcuk": "prokopyos",
+     "rel": 3.251
+    }
+   ],
+   "bas": 142.319,
+   "m_ilk": "jüstinyenin",
+   "sure": 4.171
+  },
+  {
+   "id": "P037",
+   "satir": "D05b",
+   "m0": 177.5,
+   "msure": 8.0,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kapatıyor",
+     "g": 147.597,
+     "mrel": 2.1,
+     "sozcuk": "kapatıyor",
+     "rel": 1.107
+    },
+    {
+     "w": "rütbesindeki",
+     "g": 148.97,
+     "mrel": 3.4,
+     "sozcuk": "rütbesindeki",
+     "rel": 2.48
+    },
+    {
+     "w": "sahne",
+     "g": 150.45,
+     "mrel": 5.9,
+     "sozcuk": "sahne",
+     "rel": 3.96
+    },
+    {
+     "w": "evlenemez",
+     "g": 151.33,
+     "mrel": 7.2,
+     "sozcuk": "evlenemez",
+     "rel": 4.84
+    }
+   ],
+   "bas": 146.49,
+   "m_ilk": "ama",
+   "sure": 6.019
+  },
+  {
+   "id": "P038",
+   "satir": "D06",
+   "m0": 185.5,
+   "msure": 7.4,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "karısı",
+     "g": 154.4,
+     "mrel": 2.8,
+     "sozcuk": "karısı",
+     "rel": 1.891
+    },
+    {
+     "w": "imparatoriçe",
+     "g": 155.44,
+     "mrel": 4.0,
+     "sozcuk": "imparatoriçe",
+     "rel": 2.931
+    },
+    {
+     "w": "bu",
+     "g": 156.4,
+     "mrel": 5.3,
+     "sozcuk": "bu",
+     "rel": 3.891
+    },
+    {
+     "w": "karşı",
+     "g": 157.04,
+     "mrel": 6.6,
+     "sozcuk": "karşı",
+     "rel": 4.531
+    }
+   ],
+   "bas": 152.509,
+   "m_ilk": "onun",
+   "sure": 5.561
+  },
+  {
+   "id": "P039",
+   "satir": "D07a",
+   "m0": 192.9,
+   "msure": 6.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "engel",
+     "g": 158.99,
+     "mrel": 1.5,
+     "sozcuk": "engel",
+     "rel": 0.92
+    },
+    {
+     "w": "ölüyor",
+     "g": 161.31,
+     "mrel": 4.4,
+     "sozcuk": "ölüyor",
+     "rel": 3.24
+    },
+    {
+     "w": "yasa",
+     "g": 162.11,
+     "mrel": 5.7,
+     "sozcuk": "yasa",
+     "rel": 4.04
+    }
+   ],
+   "bas": 158.07,
+   "m_ilk": "sonra",
+   "sure": 5.24
+  },
+  {
+   "id": "P040",
+   "satir": "D07b",
+   "m0": 199.6,
+   "msure": 5.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "bırakan",
+     "g": 163.91,
+     "mrel": 0.8,
+     "sozcuk": "bırakan",
+     "rel": 0.6
+    },
+    {
+     "w": "kadın",
+     "g": 164.43,
+     "mrel": 2.1,
+     "sozcuk": "kadın",
+     "rel": 1.12
+    },
+    {
+     "w": "senatörle",
+     "g": 165.55,
+     "mrel": 4.0,
+     "sozcuk": "senatörle",
+     "rel": 2.24
+    },
+    {
+     "w": "evlenebilir",
+     "g": 166.11,
+     "mrel": 4.7,
+     "sozcuk": "evlenebilir",
+     "rel": 2.8
+    }
+   ],
+   "bas": 163.31,
+   "m_ilk": "sahneyi",
+   "sure": 4.036
+  },
+  {
+   "id": "P041",
+   "satir": "D08",
+   "m0": 205.0,
+   "msure": 4.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yasa",
+     "g": 168.54,
+     "mrel": 1.5,
+     "sozcuk": "yasa",
+     "rel": 1.194
+    },
+    {
+     "w": "isteğiyle",
+     "g": 169.66,
+     "mrel": 2.8,
+     "sozcuk": "isteğiyle",
+     "rel": 2.314
+    }
+   ],
+   "bas": 167.346,
+   "m_ilk": "prokopyosa",
+   "sure": 3.813
+  },
+  {
+   "id": "P042",
+   "satir": "D09a",
+   "m0": 209.2,
+   "msure": 4.2,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "beş",
+     "g": 171.85,
+     "mrel": 0.8,
+     "sozcuk": "beş",
+     "rel": 0.691
+    },
+    {
+     "w": "evleniyorlar",
+     "g": 172.89,
+     "mrel": 3.4,
+     "sozcuk": "evleniyorlar",
+     "rel": 1.731
+    }
+   ],
+   "bas": 171.159,
+   "m_ilk": "yaklaşık",
+   "sure": 2.651
+  },
+  {
+   "id": "P043",
+   "satir": "D09b",
+   "m0": 213.4,
+   "msure": 6.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Nisan",
+     "g": 174.17,
+     "mrel": 0.8,
+     "sozcuk": "nisan",
+     "rel": 0.36
+    },
+    {
+     "w": "yirmi",
+     "g": 175.05,
+     "mrel": 2.8,
+     "sozcuk": "yirmi",
+     "rel": 1.24
+    },
+    {
+     "w": "ikisi",
+     "g": 175.93,
+     "mrel": 4.0,
+     "sozcuk": "ikisi",
+     "rel": 2.12
+    },
+    {
+     "w": "taç",
+     "g": 176.89,
+     "mrel": 5.3,
+     "sozcuk": "taç",
+     "rel": 3.08
+    }
+   ],
+   "bas": 173.81,
+   "m_ilk": "bir",
+   "sure": 4.339
+  },
+  {
+   "id": "P044",
+   "satir": "D10",
+   "m0": 220.1,
+   "msure": 6.7,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kız",
+     "g": 179.08,
+     "mrel": 1.5,
+     "sozcuk": "kız",
+     "rel": 0.931
+    },
+    {
+     "w": "imparatoriçe",
+     "g": 180.2,
+     "mrel": 2.8,
+     "sozcuk": "imparatoriçe",
+     "rel": 2.051
+    },
+    {
+     "w": "locası",
+     "g": 182.88,
+     "mrel": 5.0,
+     "sozcuk": "locası",
+     "rel": 4.731
+    }
+   ],
+   "bas": 178.149,
+   "m_ilk": "kumda",
+   "sure": 6.551
+  },
+  {
+   "id": "P045",
+   "satir": "E01",
+   "m0": 226.8,
+   "msure": 5.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yüz",
+     "g": 185.37,
+     "mrel": 1.5,
+     "sozcuk": "yüz",
+     "rel": 0.67
+    },
+    {
+     "w": "idam",
+     "g": 186.95,
+     "mrel": 4.4,
+     "sozcuk": "idam",
+     "rel": 2.25
+    }
+   ],
+   "bas": 184.7,
+   "m_ilk": "ocak",
+   "sure": 3.48
+  },
+  {
+   "id": "P046",
+   "satir": "E02",
+   "m0": 232.0,
+   "msure": 6.4,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "mahkûm",
+     "g": 189.0,
+     "mrel": 1.5,
+     "sozcuk": "mahkum",
+     "rel": 0.82
+    },
+    {
+     "w": "Dördünün",
+     "g": 190.38,
+     "mrel": 3.1,
+     "sozcuk": "dördünün",
+     "rel": 2.2
+    },
+    {
+     "w": "üçü",
+     "g": 191.73,
+     "mrel": 5.0,
+     "sozcuk": "üçü",
+     "rel": 3.55
+    }
+   ],
+   "bas": 188.18,
+   "m_ilk": "yedi",
+   "sure": 5.44
+  },
+  {
+   "id": "P047",
+   "satir": "E03+E04",
+   "m0": 238.4,
+   "msure": 8.8,
+   "olcek": "geniş → orta",
+   "capa": [
+    {
+     "w": "çöküyor",
+     "g": 194.25,
+     "mrel": 0.8,
+     "sozcuk": "çöküyor",
+     "rel": 0.63
+    },
+    {
+     "w": "İki",
+     "g": 195.33,
+     "mrel": 1.8,
+     "sozcuk": "iki",
+     "rel": 1.71
+    },
+    {
+     "w": "düşüyor",
+     "g": 196.1,
+     "mrel": 3.7,
+     "sozcuk": "düşüyor",
+     "rel": 2.48
+    },
+    {
+     "w": "yaşıyor",
+     "g": 196.84,
+     "mrel": 5.0,
+     "sozcuk": "yaşıyor",
+     "rel": 3.22
+    },
+    {
+     "w": "Mavi",
+     "g": 198.55,
+     "mrel": 6.6,
+     "sozcuk": "mavi",
+     "rel": 4.93
+    },
+    {
+     "w": "Yeşil",
+     "g": 199.45,
+     "mrel": 7.9,
+     "sozcuk": "yeşil",
+     "rel": 5.83
+    }
+   ],
+   "bas": 193.62,
+   "m_ilk": "darağacı",
+   "sure": 7.01
+  },
+  {
+   "id": "P048",
+   "satir": "E05a",
+   "m0": 247.2,
+   "msure": 4.4,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "kayıkla",
+     "g": 201.73,
+     "mrel": 1.5,
+     "sozcuk": "kayıkla",
+     "rel": 1.1
+    },
+    {
+     "w": "kıyısına",
+     "g": 202.93,
+     "mrel": 3.4,
+     "sozcuk": "kıyısına",
+     "rel": 2.3
+    }
+   ],
+   "bas": 200.63,
+   "m_ilk": "keşişler",
+   "sure": 3.2
+  },
+  {
+   "id": "P049",
+   "satir": "E05b",
+   "m0": 251.6,
+   "msure": 4.6,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "saklıyor",
+     "g": 205.01,
+     "mrel": 1.5,
+     "sozcuk": "saklıyor",
+     "rel": 1.18
+    },
+    {
+     "w": "kuşatıyor",
+     "g": 207.21,
+     "mrel": 3.7,
+     "sozcuk": "kuşatıyor",
+     "rel": 3.38
+    }
+   ],
+   "bas": 203.83,
+   "m_ilk": "bir",
+   "sure": 4.79
+  },
+  {
+   "id": "P050",
+   "satir": "E06a",
+   "m0": 256.2,
+   "msure": 4.5,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "salı",
+     "g": 209.5,
+     "mrel": 2.1,
+     "sozcuk": "salı",
+     "rel": 0.88
+    },
+    {
+     "w": "günü",
+     "g": 210.55,
+     "mrel": 3.7,
+     "sozcuk": "günü",
+     "rel": 1.93
+    }
+   ],
+   "bas": 208.62,
+   "m_ilk": "on",
+   "sure": 2.6
+  },
+  {
+   "id": "P051",
+   "satir": "E06b",
+   "m0": 260.7,
+   "msure": 3.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yüz",
+     "g": 211.93,
+     "mrel": 0.8,
+     "sozcuk": "yüz",
+     "rel": 0.71
+    },
+    {
+     "w": "kişi",
+     "g": 212.41,
+     "mrel": 2.1,
+     "sozcuk": "kişi",
+     "rel": 1.19
+    }
+   ],
+   "bas": 211.22,
+   "m_ilk": "hipodrom",
+   "sure": 2.61
+  },
+  {
+   "id": "P052",
+   "satir": "E07",
+   "m0": 264.2,
+   "msure": 5.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "imparatora",
+     "g": 214.84,
+     "mrel": 2.1,
+     "sozcuk": "imparatora",
+     "rel": 1.01
+    },
+    {
+     "w": "aynı",
+     "g": 215.47,
+     "mrel": 2.8,
+     "sozcuk": "aynı",
+     "rel": 1.64
+    },
+    {
+     "w": "affet",
+     "g": 217.29,
+     "mrel": 4.7,
+     "sozcuk": "affet",
+     "rel": 3.46
+    }
+   ],
+   "bas": 213.83,
+   "m_ilk": "iki",
+   "sure": 4.54
+  },
+  {
+   "id": "P053",
+   "satir": "E08",
+   "m0": 269.7,
+   "msure": 5.1,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "birbiri",
+     "g": 219.02,
+     "mrel": 0.8,
+     "sozcuk": "birbiri",
+     "rel": 0.65
+    },
+    {
+     "w": "geçiyor",
+     "g": 219.8,
+     "mrel": 2.1,
+     "sozcuk": "geçiyor",
+     "rel": 1.43
+    },
+    {
+     "w": "cevap",
+     "g": 221.34,
+     "mrel": 3.7,
+     "sozcuk": "cevap",
+     "rel": 2.97
+    }
+   ],
+   "bas": 218.37,
+   "m_ilk": "yarışlar",
+   "sure": 4.51
+  },
+  {
+   "id": "P054",
+   "satir": "E09a",
+   "m0": 274.8,
+   "msure": 2.0,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "ikinci",
+     "g": 223.42,
+     "mrel": 0.8,
+     "sozcuk": "ikinci",
+     "rel": 0.54
+    }
+   ],
+   "bas": 222.88,
+   "m_ilk": "yirmi",
+   "sure": 1.47
+  },
+  {
+   "id": "P055",
+   "satir": "E09b",
+   "m0": 276.8,
+   "msure": 5.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "nefret",
+     "g": 225.22,
+     "mrel": 0.8,
+     "sozcuk": "nefret",
+     "rel": 0.87
+    },
+    {
+     "w": "tek",
+     "g": 226.8,
+     "mrel": 3.4,
+     "sozcuk": "tek",
+     "rel": 2.45
+    }
+   ],
+   "bas": 224.35,
+   "m_ilk": "birbirinden",
+   "sure": 3.21
+  },
+  {
+   "id": "P056",
+   "satir": "E09c",
+   "m0": 281.9,
+   "msure": 3.2,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Nika",
+     "g": 229.32,
+     "mrel": 0.8,
+     "sozcuk": "nika",
+     "rel": 1.76
+    },
+    {
+     "w": "yen",
+     "g": 230.21,
+     "mrel": 2.5,
+     "sozcuk": "yen",
+     "rel": 2.65
+    }
+   ],
+   "bas": 227.56,
+   "m_ilk": "bağırıyor",
+   "sure": 3.43
+  },
+  {
+   "id": "P057",
+   "satir": "E10a",
+   "m0": 285.1,
+   "msure": 3.9,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "kalabalık",
+     "g": 231.61,
+     "mrel": 1.5,
+     "sozcuk": "kalabalık",
+     "rel": 0.62
+    },
+    {
+     "w": "tunç",
+     "g": 232.68,
+     "mrel": 2.8,
+     "sozcuk": "tunç",
+     "rel": 1.69
+    }
+   ],
+   "bas": 230.99,
+   "m_ilk": "o",
+   "sure": 2.72
+  },
+  {
+   "id": "P058",
+   "satir": "E10b",
+   "m0": 289.0,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "binasını",
+     "g": 234.32,
+     "mrel": 0.8,
+     "sozcuk": "binasını",
+     "rel": 0.61
+    },
+    {
+     "w": "eski",
+     "g": 235.2,
+     "mrel": 2.1,
+     "sozcuk": "eski",
+     "rel": 1.49
+    },
+    {
+     "w": "Ayasofya'yı",
+     "g": 235.59,
+     "mrel": 2.8,
+     "sozcuk": "ayasofyayı",
+     "rel": 1.88
+    }
+   ],
+   "bas": 233.71,
+   "m_ilk": "senato",
+   "sure": 4.14
+  },
+  {
+   "id": "P059",
+   "satir": "E11",
+   "m0": 293.8,
+   "msure": 4.1,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "kömürleşmiş",
+     "g": 238.91,
+     "mrel": 1.5,
+     "sozcuk": "kömürleşmiş",
+     "rel": 1.06
+    },
+    {
+     "w": "yıkıntı",
+     "g": 239.81,
+     "mrel": 2.8,
+     "sozcuk": "yıkıntı",
+     "rel": 1.96
+    }
+   ],
+   "bas": 237.85,
+   "m_ilk": "kiliseden",
+   "sure": 3.56
+  },
+  {
+   "id": "P060",
+   "satir": "E12a",
+   "m0": 297.9,
+   "msure": 3.6,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "üç",
+     "g": 242.09,
+     "mrel": 0.8,
+     "sozcuk": "üç",
+     "rel": 0.68
+    },
+    {
+     "w": "gitmesini",
+     "g": 242.67,
+     "mrel": 2.1,
+     "sozcuk": "gitmesini",
+     "rel": 1.26
+    }
+   ],
+   "bas": 241.41,
+   "m_ilk": "kalabalık",
+   "sure": 2.58
+  },
+  {
+   "id": "P061",
+   "satir": "E12b",
+   "m0": 301.5,
+   "msure": 4.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "idamı",
+     "g": 244.7,
+     "mrel": 1.5,
+     "sozcuk": "idamı",
+     "rel": 0.71
+    },
+    {
+     "w": "valisi",
+     "g": 245.95,
+     "mrel": 3.4,
+     "sozcuk": "valisi",
+     "rel": 1.96
+    }
+   ],
+   "bas": 243.99,
+   "m_ilk": "biri",
+   "sure": 2.91
+  },
+  {
+   "id": "P062",
+   "satir": "E12c",
+   "m0": 305.7,
+   "msure": 4.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "görevden",
+     "g": 248.17,
+     "mrel": 2.1,
+     "sozcuk": "görevden",
+     "rel": 1.27
+    },
+    {
+     "w": "Yetmiyor",
+     "g": 249.56,
+     "mrel": 3.7,
+     "sozcuk": "yetmiyor",
+     "rel": 2.66
+    }
+   ],
+   "bas": 246.9,
+   "m_ilk": "jüstinyen",
+   "sure": 3.74
+  },
+  {
+   "id": "P063",
+   "satir": "E13a",
+   "m0": 310.2,
+   "msure": 5.7,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "dönmüş",
+     "g": 251.96,
+     "mrel": 2.1,
+     "sozcuk": "dönmüş",
+     "rel": 1.32
+    },
+    {
+     "w": "general",
+     "g": 252.82,
+     "mrel": 4.0,
+     "sozcuk": "general",
+     "rel": 2.18
+    },
+    {
+     "w": "Belisarius",
+     "g": 253.37,
+     "mrel": 4.7,
+     "sozcuk": "belizaryus",
+     "rel": 2.73
+    }
+   ],
+   "bas": 250.64,
+   "m_ilk": "doğu",
+   "sure": 4.29
+  },
+  {
+   "id": "P064",
+   "satir": "E13b",
+   "m0": 315.9,
+   "msure": 3.3,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "saldırıyor",
+     "g": 255.69,
+     "mrel": 0.8,
+     "sozcuk": "saldırıyor",
+     "rel": 0.76
+    },
+    {
+     "w": "Öfke",
+     "g": 256.84,
+     "mrel": 1.8,
+     "sozcuk": "öfke",
+     "rel": 1.91
+    }
+   ],
+   "bas": 254.93,
+   "m_ilk": "kalabalığa",
+   "sure": 3.35
+  },
+  {
+   "id": "P065",
+   "satir": "E14",
+   "m0": 319.2,
+   "msure": 7.7,
+   "olcek": "orta → yakın",
+   "capa": [
+    {
+     "w": "kendine",
+     "g": 259.86,
+     "mrel": 2.1,
+     "sozcuk": "kendine",
+     "rel": 1.58
+    },
+    {
+     "w": "arıyor",
+     "g": 261.07,
+     "mrel": 4.0,
+     "sozcuk": "arıyor",
+     "rel": 2.79
+    },
+    {
+     "w": "evini",
+     "g": 262.89,
+     "mrel": 6.3,
+     "sozcuk": "evini",
+     "rel": 4.61
+    }
+   ],
+   "bas": 258.28,
+   "m_ilk": "sonraki",
+   "sure": 6.27
+  },
+  {
+   "id": "P066",
+   "satir": "F01",
+   "m0": 326.9,
+   "msure": 3.6,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "sekiz",
+     "g": 264.91,
+     "mrel": 0.8,
+     "sozcuk": "sekiz",
+     "rel": 0.36
+    },
+    {
+     "w": "pazar",
+     "g": 265.87,
+     "mrel": 2.1,
+     "sozcuk": "pazar",
+     "rel": 1.32
+    }
+   ],
+   "bas": 264.55,
+   "m_ilk": "on",
+   "sure": 2.83
+  },
+  {
+   "id": "P067",
+   "satir": "F02",
+   "m0": 330.5,
+   "msure": 4.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "çıkıyor",
+     "g": 269.38,
+     "mrel": 2.1,
+     "sozcuk": "çıkıyor",
+     "rel": 2.0
+    },
+    {
+     "w": "İncil",
+     "g": 270.7,
+     "mrel": 3.7,
+     "sozcuk": "incil",
+     "rel": 3.32
+    }
+   ],
+   "bas": 267.38,
+   "m_ilk": "jüstinyen",
+   "sure": 4.487
+  },
+  {
+   "id": "P068",
+   "satir": "F03",
+   "m0": 335.0,
+   "msure": 4.8,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yemin",
+     "g": 272.57,
+     "mrel": 0.8,
+     "sozcuk": "yemin",
+     "rel": 0.703
+    },
+    {
+     "w": "cezalandırmayacak",
+     "g": 274.33,
+     "mrel": 2.8,
+     "sozcuk": "cezalandırmayacak",
+     "rel": 2.463
+    },
+    {
+     "w": "affedilecek",
+     "g": 276.25,
+     "mrel": 4.0,
+     "sozcuk": "affedilecek",
+     "rel": 4.383
+    }
+   ],
+   "bas": 271.867,
+   "m_ilk": "kalabalığa",
+   "sure": 5.877
+  },
+  {
+   "id": "P069",
+   "satir": "F04",
+   "m0": 339.8,
+   "msure": 5.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "başka",
+     "g": 278.84,
+     "mrel": 1.5,
+     "sozcuk": "başka",
+     "rel": 1.096
+    },
+    {
+     "w": "cevap",
+     "g": 279.64,
+     "mrel": 3.4,
+     "sozcuk": "cevap",
+     "rel": 1.896
+    },
+    {
+     "w": "Hypatios",
+     "g": 280.76,
+     "mrel": 4.7,
+     "sozcuk": "hipatyos",
+     "rel": 3.016
+    }
+   ],
+   "bas": 277.744,
+   "m_ilk": "kalabalık",
+   "sure": 4.583
+  },
+  {
+   "id": "P070",
+   "satir": "F05a",
+   "m0": 345.3,
+   "msure": 3.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "eski",
+     "g": 283.19,
+     "mrel": 0.8,
+     "sozcuk": "eski",
+     "rel": 0.863
+    },
+    {
+     "w": "imparatorun",
+     "g": 283.67,
+     "mrel": 2.1,
+     "sozcuk": "imparatorun",
+     "rel": 1.343
+    }
+   ],
+   "bas": 282.327,
+   "m_ilk": "hipatyos",
+   "sure": 2.743
+  },
+  {
+   "id": "P071",
+   "satir": "F05b",
+   "m0": 348.8,
+   "msure": 4.8,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Jüstinyen",
+     "g": 286.31,
+     "mrel": 2.1,
+     "sozcuk": "jüstinyen",
+     "rel": 1.24
+    },
+    {
+     "w": "göndermişti",
+     "g": 287.67,
+     "mrel": 4.0,
+     "sozcuk": "göndermişti",
+     "rel": 2.6
+    }
+   ],
+   "bas": 285.07,
+   "m_ilk": "bir",
+   "sure": 3.95
+  },
+  {
+   "id": "P072",
+   "satir": "F06",
+   "m0": 353.6,
+   "msure": 7.7,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "evinden",
+     "g": 290.1,
+     "mrel": 1.5,
+     "sozcuk": "evinden",
+     "rel": 1.08
+    },
+    {
+     "w": "Prokopios'a",
+     "g": 291.38,
+     "mrel": 3.1,
+     "sozcuk": "prokopyosa",
+     "rel": 2.36
+    },
+    {
+     "w": "karısı",
+     "g": 292.58,
+     "mrel": 4.4,
+     "sozcuk": "karısı",
+     "rel": 3.56
+    },
+    {
+     "w": "bırakmamaya",
+     "g": 294.1,
+     "mrel": 6.3,
+     "sozcuk": "bırakmamaya",
+     "rel": 5.08
+    }
+   ],
+   "bas": 289.02,
+   "m_ilk": "kalabalık",
+   "sure": 6.967
+  },
+  {
+   "id": "P073",
+   "satir": "F07",
+   "m0": 361.3,
+   "msure": 5.2,
+   "olcek": "geniş → orta",
+   "capa": [
+    {
+     "w": "yok",
+     "g": 296.37,
+     "mrel": 0.8,
+     "sozcuk": "yok",
+     "rel": 0.383
+    },
+    {
+     "w": "Başına",
+     "g": 297.09,
+     "mrel": 1.8,
+     "sozcuk": "başına",
+     "rel": 1.103
+    },
+    {
+     "w": "gerdanlık",
+     "g": 298.13,
+     "mrel": 3.7,
+     "sozcuk": "gerdanlık",
+     "rel": 2.143
+    }
+   ],
+   "bas": 295.987,
+   "m_ilk": "taç",
+   "sure": 4.03
+  },
+  {
+   "id": "P074",
+   "satir": "F08a",
+   "m0": 366.5,
+   "msure": 4.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Hipodrom'daki",
+     "g": 300.8,
+     "mrel": 1.5,
+     "sozcuk": "hipodromdaki",
+     "rel": 0.783
+    },
+    {
+     "w": "oturtuyorlar",
+     "g": 302.8,
+     "mrel": 3.4,
+     "sozcuk": "oturtuyorlar",
+     "rel": 2.783
+    }
+   ],
+   "bas": 300.017,
+   "m_ilk": "ve",
+   "sure": 3.783
+  },
+  {
+   "id": "P075",
+   "satir": "F08b",
+   "m0": 370.7,
+   "msure": 4.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "Jüstinyen'in",
+     "g": 304.56,
+     "mrel": 1.5,
+     "sozcuk": "jüstinyenin",
+     "rel": 0.76
+    },
+    {
+     "w": "yere",
+     "g": 306.04,
+     "mrel": 3.4,
+     "sozcuk": "yere",
+     "rel": 2.24
+    }
+   ],
+   "bas": 303.8,
+   "m_ilk": "az",
+   "sure": 3.488
+  },
+  {
+   "id": "P076",
+   "satir": "G01",
+   "m0": 374.9,
+   "msure": 7.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "toplanıyor",
+     "g": 309.32,
+     "mrel": 2.8,
+     "sozcuk": "toplanıyor",
+     "rel": 2.032
+    },
+    {
+     "w": "Locayla",
+     "g": 310.4,
+     "mrel": 3.7,
+     "sozcuk": "locayla",
+     "rel": 3.112
+    },
+    {
+     "w": "geçit",
+     "g": 312.4,
+     "mrel": 6.3,
+     "sozcuk": "geçit",
+     "rel": 5.112
+    }
+   ],
+   "bas": 307.288,
+   "m_ilk": "sarayda",
+   "sure": 6.508
+  },
+  {
+   "id": "P077",
+   "satir": "G02",
+   "m0": 382.6,
+   "msure": 5.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "bekliyor",
+     "g": 314.79,
+     "mrel": 1.5,
+     "sozcuk": "bekliyor",
+     "rel": 0.994
+    },
+    {
+     "w": "kalalım",
+     "g": 315.87,
+     "mrel": 3.1,
+     "sozcuk": "kalalım",
+     "rel": 2.074
+    },
+    {
+     "w": "gidelim",
+     "g": 317.15,
+     "mrel": 5.0,
+     "sozcuk": "gidelim",
+     "rel": 3.354
+    }
+   ],
+   "bas": 313.796,
+   "m_ilk": "limanda",
+   "sure": 4.441
+  },
+  {
+   "id": "P078",
+   "satir": "G03",
+   "m0": 388.4,
+   "msure": 3.5,
+   "olcek": "geniş → orta",
+   "capa": [
+    {
+     "w": "kadın",
+     "g": 318.78,
+     "mrel": 1.5,
+     "sozcuk": "kadın",
+     "rel": 0.543
+    },
+    {
+     "w": "söz",
+     "g": 319.1,
+     "mrel": 2.1,
+     "sozcuk": "söz",
+     "rel": 0.863
+    }
+   ],
+   "bas": 318.237,
+   "m_ilk": "ve",
+   "sure": 2.133
+  },
+  {
+   "id": "P079",
+   "satir": "G04",
+   "m0": 391.9,
+   "msure": 6.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Prokopios",
+     "g": 321.37,
+     "mrel": 1.5,
+     "sozcuk": "prokopyos",
+     "rel": 1.0
+    },
+    {
+     "w": "ihtimalle",
+     "g": 323.183,
+     "mrel": 3.7,
+     "sozcuk": "ihtimalle",
+     "rel": 2.813
+    },
+    {
+     "w": "odada",
+     "g": 324.01,
+     "mrel": 5.0,
+     "sozcuk": "odada",
+     "rel": 3.64
+    }
+   ],
+   "bas": 320.37,
+   "m_ilk": "sözlerini",
+   "sure": 5.123
+  },
+  {
+   "id": "P080",
+   "satir": "G05",
+   "m0": 398.4,
+   "msure": 5.4,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "kurtuluş",
+     "g": 326.2,
+     "mrel": 1.5,
+     "sozcuk": "kurtuluş",
+     "rel": 0.707
+    },
+    {
+     "w": "kaçmanın",
+     "g": 327.56,
+     "mrel": 3.4,
+     "sozcuk": "kaçmanın",
+     "rel": 2.067
+    },
+    {
+     "w": "değil",
+     "g": 328.52,
+     "mrel": 4.7,
+     "sozcuk": "değil",
+     "rel": 3.027
+    }
+   ],
+   "bas": 325.493,
+   "m_ilk": "şu",
+   "sure": 4.034
+  },
+  {
+   "id": "P081",
+   "satir": "G06a",
+   "m0": 403.8,
+   "msure": 6.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "insan",
+     "g": 330.35,
+     "mrel": 1.5,
+     "sozcuk": "insan",
+     "rel": 0.823
+    },
+    {
+     "w": "ölür",
+     "g": 331.19,
+     "mrel": 3.4,
+     "sozcuk": "ölür",
+     "rel": 1.663
+    },
+    {
+     "w": "hükümdar",
+     "g": 332.11,
+     "mrel": 5.0,
+     "sozcuk": "hükümdar",
+     "rel": 2.583
+    }
+   ],
+   "bas": 329.527,
+   "m_ilk": "doğan",
+   "sure": 3.223
+  },
+  {
+   "id": "P082",
+   "satir": "G06b+G07a",
+   "m0": 409.9,
+   "msure": 6.5,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "kaçak",
+     "g": 333.59,
+     "mrel": 1.5,
+     "sozcuk": "kaçak",
+     "rel": 0.84
+    },
+    {
+     "w": "Bu",
+     "g": 335.929,
+     "mrel": 3.7,
+     "sozcuk": "bu",
+     "rel": 3.179
+    },
+    {
+     "w": "ayrılmayayım",
+     "g": 336.82,
+     "mrel": 5.7,
+     "sozcuk": "ayrılmayayım",
+     "rel": 4.07
+    }
+   ],
+   "bas": 332.75,
+   "m_ilk": "biri",
+   "sure": 4.91
+  },
+  {
+   "id": "P083a",
+   "satir": "G07b",
+   "m0": 416.4,
+   "msure": 3.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "imparatoriçe",
+     "g": 338.1,
+     "mrel": 0.8,
+     "sozcuk": "imparatoriçe",
+     "rel": 0.44
+    },
+    {
+     "w": "görmeyeyim",
+     "g": 339.78,
+     "mrel": 2.8,
+     "sozcuk": "görmeyeyim",
+     "rel": 2.12
+    }
+   ],
+   "bas": 337.66,
+   "m_ilk": "bana",
+   "sure": 3.21
+  },
+  {
+   "id": "P083b",
+   "satir": "G08a",
+   "m0": 419.9,
+   "msure": 4.2,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "imparator",
+     "g": 342.21,
+     "mrel": 1.5,
+     "sozcuk": "imparator",
+     "rel": 1.34
+    },
+    {
+     "w": "zor",
+     "g": 343.13,
+     "mrel": 2.8,
+     "sozcuk": "zor",
+     "rel": 2.26
+    }
+   ],
+   "bas": 340.87,
+   "m_ilk": "kurtulmak",
+   "sure": 2.9
+  },
+  {
+   "id": "P084",
+   "satir": "G08b+G09a",
+   "m0": 424.1,
+   "msure": 6.5,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "çok",
+     "g": 344.37,
+     "mrel": 0.8,
+     "sozcuk": "çok",
+     "rel": 0.6
+    },
+    {
+     "w": "deniz",
+     "g": 345.33,
+     "mrel": 2.5,
+     "sozcuk": "deniz",
+     "rel": 1.56
+    },
+    {
+     "w": "gemiler",
+     "g": 346.29,
+     "mrel": 3.7,
+     "sozcuk": "gemiler",
+     "rel": 2.52
+    }
+   ],
+   "bas": 343.77,
+   "m_ilk": "paramız",
+   "sure": 4.67
+  },
+  {
+   "id": "P085",
+   "satir": "G09b",
+   "m0": 430.6,
+   "msure": 6.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "sonra",
+     "g": 349.36,
+     "mrel": 0.8,
+     "sozcuk": "sonra",
+     "rel": 0.92
+    },
+    {
+     "w": "kurtuluşu",
+     "g": 350.24,
+     "mrel": 2.1,
+     "sozcuk": "kurtuluşu",
+     "rel": 1.8
+    },
+    {
+     "w": "ölüme",
+     "g": 351.52,
+     "mrel": 4.0,
+     "sozcuk": "ölüme",
+     "rel": 3.08
+    }
+   ],
+   "bas": 348.44,
+   "m_ilk": "kurtulduktan",
+   "sure": 5.377
+  },
+  {
+   "id": "P086",
+   "satir": "G10",
+   "m0": 437.3,
+   "msure": 7.6,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "gelince",
+     "g": 354.19,
+     "mrel": 0.8,
+     "sozcuk": "gelince",
+     "rel": 0.373
+    },
+    {
+     "w": "söze",
+     "g": 355.55,
+     "mrel": 2.8,
+     "sozcuk": "söze",
+     "rel": 1.733
+    },
+    {
+     "w": "kefendir",
+     "g": 358.27,
+     "mrel": 5.9,
+     "sozcuk": "kefendir",
+     "rel": 4.453
+    }
+   ],
+   "bas": 353.817,
+   "m_ilk": "bana",
+   "sure": 6.85
+  },
+  {
+   "id": "P087",
+   "satir": "G11a",
+   "m0": 444.9,
+   "msure": 5.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "sözlerden",
+     "g": 362.01,
+     "mrel": 2.1,
+     "sozcuk": "sözlerden",
+     "rel": 1.343
+    },
+    {
+     "w": "cesaret",
+     "g": 363.81,
+     "mrel": 4.0,
+     "sozcuk": "cesaret",
+     "rel": 3.143
+    }
+   ],
+   "bas": 360.667,
+   "m_ilk": "prokopyosa",
+   "sure": 4.263
+  },
+  {
+   "id": "P088",
+   "satir": "G11b",
+   "m0": 450.4,
+   "msure": 3.5,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "kaçışı",
+     "g": 365.53,
+     "mrel": 0.8,
+     "sozcuk": "kaçışı",
+     "rel": 0.6
+    },
+    {
+     "w": "saldırıyı",
+     "g": 366.57,
+     "mrel": 2.1,
+     "sozcuk": "saldırıyı",
+     "rel": 1.64
+    }
+   ],
+   "bas": 364.93,
+   "m_ilk": "artık",
+   "sure": 3.47
+  },
+  {
+   "id": "P089",
+   "satir": "G12a",
+   "m0": 453.9,
+   "msure": 5.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kronikçiye",
+     "g": 368.76,
+     "mrel": 0.8,
+     "sozcuk": "kronikçiye",
+     "rel": 0.36
+    },
+    {
+     "w": "saraydan",
+     "g": 370.44,
+     "mrel": 3.4,
+     "sozcuk": "saraydan",
+     "rel": 2.04
+    }
+   ],
+   "bas": 368.4,
+   "m_ilk": "bir",
+   "sure": 3.12
+  },
+  {
+   "id": "P090",
+   "satir": "G12b",
+   "m0": 459.0,
+   "msure": 6.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "altın",
+     "g": 373.32,
+     "mrel": 2.1,
+     "sozcuk": "altın",
+     "rel": 1.8
+    },
+    {
+     "w": "Beş",
+     "g": 374.76,
+     "mrel": 3.7,
+     "sozcuk": "beş",
+     "rel": 3.24
+    },
+    {
+     "w": "çatlıyor",
+     "g": 376.04,
+     "mrel": 5.7,
+     "sozcuk": "çatlıyor",
+     "rel": 4.52
+    }
+   ],
+   "bas": 371.52,
+   "m_ilk": "mavilerin",
+   "sure": 5.8
+  },
+  {
+   "id": "P091",
+   "satir": "H01",
+   "m0": 465.5,
+   "msure": 5.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "muhafızları",
+     "g": 377.92,
+     "mrel": 0.8,
+     "sozcuk": "muhafızları",
+     "rel": 0.6
+    },
+    {
+     "w": "bekliyor",
+     "g": 379.72,
+     "mrel": 2.8,
+     "sozcuk": "bekliyor",
+     "rel": 2.4
+    },
+    {
+     "w": "katılmıyorlar",
+     "g": 381.04,
+     "mrel": 4.4,
+     "sozcuk": "katılmıyorlar",
+     "rel": 3.72
+    }
+   ],
+   "bas": 377.32,
+   "m_ilk": "sarayın",
+   "sure": 5.15
+  },
+  {
+   "id": "P092",
+   "satir": "H02",
+   "m0": 470.6,
+   "msure": 7.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "komutan",
+     "g": 383.95,
+     "mrel": 2.1,
+     "sozcuk": "komutan",
+     "rel": 1.48
+    },
+    {
+     "w": "adamları",
+     "g": 385.31,
+     "mrel": 4.0,
+     "sozcuk": "adamları",
+     "rel": 2.84
+    },
+    {
+     "w": "Belisarius",
+     "g": 386.67,
+     "mrel": 6.3,
+     "sozcuk": "belizaryus",
+     "rel": 4.2
+    }
+   ],
+   "bas": 382.47,
+   "m_ilk": "imparatorun",
+   "sure": 5.687
+  },
+  {
+   "id": "P093",
+   "satir": "H03",
+   "m0": 477.7,
+   "msure": 5.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Hypatios'a",
+     "g": 389.66,
+     "mrel": 1.5,
+     "sozcuk": "hipatyosa",
+     "rel": 1.503
+    },
+    {
+     "w": "istiyor",
+     "g": 390.54,
+     "mrel": 2.8,
+     "sozcuk": "istiyor",
+     "rel": 2.383
+    },
+    {
+     "w": "kapı",
+     "g": 391.98,
+     "mrel": 5.0,
+     "sozcuk": "kapı",
+     "rel": 3.823
+    }
+   ],
+   "bas": 388.157,
+   "m_ilk": "belizaryus",
+   "sure": 4.682
+  },
+  {
+   "id": "P094",
+   "satir": "H04",
+   "m0": 483.5,
+   "msure": 5.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "açın",
+     "g": 394.09,
+     "mrel": 1.5,
+     "sozcuk": "açın",
+     "rel": 1.251
+    },
+    {
+     "w": "duymazdan",
+     "g": 395.85,
+     "mrel": 3.7,
+     "sozcuk": "duymazdan",
+     "rel": 3.011
+    }
+   ],
+   "bas": 392.839,
+   "m_ilk": "kapıdaki",
+   "sure": 4.658
+  },
+  {
+   "id": "P095",
+   "satir": "H05",
+   "m0": 488.7,
+   "msure": 5.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "dönüyor",
+     "g": 398.52,
+     "mrel": 1.5,
+     "sozcuk": "dönüyor",
+     "rel": 1.023
+    },
+    {
+     "w": "imparatora",
+     "g": 399.24,
+     "mrel": 2.8,
+     "sozcuk": "imparatora",
+     "rel": 1.743
+    },
+    {
+     "w": "kaybedildi",
+     "g": 401.08,
+     "mrel": 4.7,
+     "sozcuk": "kaybedildi",
+     "rel": 3.583
+    }
+   ],
+   "bas": 397.497,
+   "m_ilk": "belizaryus",
+   "sure": 4.842
+  },
+  {
+   "id": "P096",
+   "satir": "H06a",
+   "m0": 494.1,
+   "msure": 3.6,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yoldan",
+     "g": 403.75,
+     "mrel": 2.1,
+     "sozcuk": "yoldan",
+     "rel": 1.411
+    }
+   ],
+   "bas": 402.339,
+   "m_ilk": "jüstinyen",
+   "sure": 2.651
+  },
+  {
+   "id": "P097",
+   "satir": "H06b",
+   "m0": 497.7,
+   "msure": 7.4,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yanan",
+     "g": 406.63,
+     "mrel": 1.5,
+     "sozcuk": "yanan",
+     "rel": 1.64
+    },
+    {
+     "w": "yıkıntıları",
+     "g": 407.483,
+     "mrel": 2.8,
+     "sozcuk": "yıkıntıları",
+     "rel": 2.493
+    },
+    {
+     "w": "kül",
+     "g": 409.03,
+     "mrel": 4.0,
+     "sozcuk": "kül",
+     "rel": 4.04
+    },
+    {
+     "w": "molozun",
+     "g": 409.59,
+     "mrel": 5.3,
+     "sozcuk": "molozun",
+     "rel": 4.6
+    }
+   ],
+   "bas": 404.99,
+   "m_ilk": "belizaryus",
+   "sure": 6.59
+  },
+  {
+   "id": "P098",
+   "satir": "H07a",
+   "m0": 505.1,
+   "msure": 5.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "ulaşıyor",
+     "g": 412.34,
+     "mrel": 0.8,
+     "sozcuk": "ulaşıyor",
+     "rel": 0.76
+    },
+    {
+     "w": "Locaya",
+     "g": 413.38,
+     "mrel": 1.8,
+     "sozcuk": "locaya",
+     "rel": 1.8
+    },
+    {
+     "w": "küçük",
+     "g": 414.1,
+     "mrel": 3.1,
+     "sozcuk": "küçük",
+     "rel": 2.52
+    },
+    {
+     "w": "kapalı",
+     "g": 414.74,
+     "mrel": 4.4,
+     "sozcuk": "kapalı",
+     "rel": 3.16
+    }
+   ],
+   "bas": 411.58,
+   "m_ilk": "hipodroma",
+   "sure": 3.84
+  },
+  {
+   "id": "P099",
+   "satir": "H07b",
+   "m0": 510.2,
+   "msure": 4.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "çekiyor",
+     "g": 416.14,
+     "mrel": 0.8,
+     "sozcuk": "çekiyor",
+     "rel": 0.72
+    },
+    {
+     "w": "kalabalığın",
+     "g": 416.98,
+     "mrel": 2.1,
+     "sozcuk": "kalabalığın",
+     "rel": 1.56
+    },
+    {
+     "w": "yürüyor",
+     "g": 418.02,
+     "mrel": 3.4,
+     "sozcuk": "yürüyor",
+     "rel": 2.6
+    }
+   ],
+   "bas": 415.42,
+   "m_ilk": "kılıcını",
+   "sure": 3.55
+  },
+  {
+   "id": "P100",
+   "satir": "H08a",
+   "m0": 514.4,
+   "msure": 5.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "gören",
+     "g": 419.37,
+     "mrel": 0.8,
+     "sozcuk": "gören",
+     "rel": 0.4
+    },
+    {
+     "w": "komutan",
+     "g": 420.05,
+     "mrel": 2.1,
+     "sozcuk": "komutan",
+     "rel": 1.08
+    },
+    {
+     "w": "giriyor",
+     "g": 421.49,
+     "mrel": 4.7,
+     "sozcuk": "giriyor",
+     "rel": 2.52
+    }
+   ],
+   "bas": 418.97,
+   "m_ilk": "bunu",
+   "sure": 3.2
+  },
+  {
+   "id": "P101",
+   "satir": "H08b",
+   "m0": 519.9,
+   "msure": 2.9,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "Kapısı",
+     "g": 423.73,
+     "mrel": 2.1,
+     "sozcuk": "kapısı",
+     "rel": 1.56
+    }
+   ],
+   "bas": 422.17,
+   "m_ilk": "kapının",
+   "sure": 2.59
+  },
+  {
+   "id": "P102",
+   "satir": "H09",
+   "m0": 522.8,
+   "msure": 6.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Jüstinyen'in",
+     "g": 425.68,
+     "mrel": 1.5,
+     "sozcuk": "jüstinyenin",
+     "rel": 0.92
+    },
+    {
+     "w": "kuzeni",
+     "g": 426.64,
+     "mrel": 2.8,
+     "sozcuk": "kuzeni",
+     "rel": 1.88
+    },
+    {
+     "w": "tahttan",
+     "g": 427.92,
+     "mrel": 4.0,
+     "sozcuk": "tahttan",
+     "rel": 3.16
+    },
+    {
+     "w": "indiriyor",
+     "g": 428.76,
+     "mrel": 5.3,
+     "sozcuk": "indiriyor",
+     "rel": 4.0
+    }
+   ],
+   "bas": 424.76,
+   "m_ilk": "aynı",
+   "sure": 5.127
+  },
+  {
+   "id": "P103",
+   "satir": "H10a",
+   "m0": 528.9,
+   "msure": 3.5,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "iki",
+     "g": 430.67,
+     "mrel": 0.8,
+     "sozcuk": "iki",
+     "rel": 0.783
+    },
+    {
+     "w": "sıkışıyor",
+     "g": 431.83,
+     "mrel": 2.8,
+     "sozcuk": "sıkışıyor",
+     "rel": 1.943
+    }
+   ],
+   "bas": 429.887,
+   "m_ilk": "kalabalık",
+   "sure": 2.743
+  },
+  {
+   "id": "P104",
+   "satir": "H10b",
+   "m0": 532.4,
+   "msure": 6.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "göre",
+     "g": 433.51,
+     "mrel": 0.8,
+     "sozcuk": "göre",
+     "rel": 0.88
+    },
+    {
+     "w": "gün",
+     "g": 434.11,
+     "mrel": 2.1,
+     "sozcuk": "gün",
+     "rel": 1.48
+    },
+    {
+     "w": "binden",
+     "g": 434.83,
+     "mrel": 3.4,
+     "sozcuk": "binden",
+     "rel": 2.2
+    }
+   ],
+   "bas": 432.63,
+   "m_ilk": "prokopyosa",
+   "sure": 4.08
+  },
+  {
+   "id": "P105",
+   "satir": "H10c",
+   "m0": 538.5,
+   "msure": 5.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kaynaklar",
+     "g": 437.19,
+     "mrel": 0.8,
+     "sozcuk": "kaynaklar",
+     "rel": 0.48
+    },
+    {
+     "w": "sayım",
+     "g": 439.79,
+     "mrel": 4.0,
+     "sozcuk": "sayım",
+     "rel": 3.08
+    }
+   ],
+   "bas": 436.71,
+   "m_ilk": "başka",
+   "sure": 5.26
+  },
+  {
+   "id": "P106",
+   "satir": "H11a",
+   "m0": 544.0,
+   "msure": 3.1,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "cesarete",
+     "g": 443.21,
+     "mrel": 2.1,
+     "sozcuk": "cesarete",
+     "rel": 1.24
+    }
+   ],
+   "bas": 441.97,
+   "m_ilk": "ben",
+   "sure": 2.28
+  },
+  {
+   "id": "P107",
+   "satir": "H11b",
+   "m0": 547.1,
+   "msure": 5.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "bakıyorum",
+     "g": 445.01,
+     "mrel": 1.5,
+     "sozcuk": "bakıyorum",
+     "rel": 0.76
+    },
+    {
+     "w": "onda",
+     "g": 447.01,
+     "mrel": 3.7,
+     "sozcuk": "onda",
+     "rel": 2.76
+    }
+   ],
+   "bas": 444.25,
+   "m_ilk": "bu",
+   "sure": 4.857
+  },
+  {
+   "id": "P108",
+   "satir": "H12",
+   "m0": 552.3,
+   "msure": 6.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Hypatios",
+     "g": 449.97,
+     "mrel": 1.5,
+     "sozcuk": "hipatyos",
+     "rel": 0.863
+    },
+    {
+     "w": "öldürülüyor",
+     "g": 451.17,
+     "mrel": 3.4,
+     "sozcuk": "öldürülüyor",
+     "rel": 2.063
+    },
+    {
+     "w": "atılıyor",
+     "g": 453.17,
+     "mrel": 5.3,
+     "sozcuk": "atılıyor",
+     "rel": 4.063
+    }
+   ],
+   "bas": 449.107,
+   "m_ilk": "ertesi",
+   "sure": 5.183
+  },
+  {
+   "id": "P109",
+   "satir": "I01a",
+   "m0": 558.4,
+   "msure": 3.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "otuz",
+     "g": 455.13,
+     "mrel": 0.8,
+     "sozcuk": "otuz",
+     "rel": 0.84
+    }
+   ],
+   "bas": 454.29,
+   "m_ilk": "isyandan",
+   "sure": 2.16
+  },
+  {
+   "id": "P110",
+   "satir": "I01b",
+   "m0": 561.6,
+   "msure": 5.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "yanan",
+     "g": 457.37,
+     "mrel": 0.8,
+     "sozcuk": "yanan",
+     "rel": 0.92
+    },
+    {
+     "w": "yeni",
+     "g": 458.81,
+     "mrel": 2.8,
+     "sozcuk": "yeni",
+     "rel": 2.36
+    },
+    {
+     "w": "inşaat",
+     "g": 459.21,
+     "mrel": 4.0,
+     "sozcuk": "inşaat",
+     "rel": 2.76
+    }
+   ],
+   "bas": 456.45,
+   "m_ilk": "jüstinyen",
+   "sure": 4.24
+  },
+  {
+   "id": "P111",
+   "satir": "I01c",
+   "m0": 567.1,
+   "msure": 3.7,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yıl",
+     "g": 461.21,
+     "mrel": 0.8,
+     "sozcuk": "yıl",
+     "rel": 0.52
+    },
+    {
+     "w": "sürüyor",
+     "g": 461.97,
+     "mrel": 2.8,
+     "sozcuk": "sürüyor",
+     "rel": 1.28
+    }
+   ],
+   "bas": 460.69,
+   "m_ilk": "beş",
+   "sure": 2.68
+  },
+  {
+   "id": "P112",
+   "satir": "I02a",
+   "m0": 570.8,
+   "msure": 5.8,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "Aralık",
+     "g": 464.05,
+     "mrel": 1.5,
+     "sozcuk": "aralık",
+     "rel": 0.68
+    },
+    {
+     "w": "beş",
+     "g": 464.45,
+     "mrel": 2.1,
+     "sozcuk": "beş",
+     "rel": 1.08
+    },
+    {
+     "w": "otuz",
+     "g": 464.77,
+     "mrel": 3.4,
+     "sozcuk": "otuz",
+     "rel": 1.4
+    },
+    {
+     "w": "açılan",
+     "g": 465.37,
+     "mrel": 4.7,
+     "sozcuk": "açılan",
+     "rel": 2.0
+    }
+   ],
+   "bas": 463.37,
+   "m_ilk": "yirmi",
+   "sure": 2.36
+  },
+  {
+   "id": "P113",
+   "satir": "I02b",
+   "m0": 576.6,
+   "msure": 3.5,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "bugün",
+     "g": 466.61,
+     "mrel": 0.8,
+     "sozcuk": "bugün",
+     "rel": 0.88
+    },
+    {
+     "w": "Ayasofya",
+     "g": 468.37,
+     "mrel": 2.8,
+     "sozcuk": "ayasofya",
+     "rel": 2.64
+    }
+   ],
+   "bas": 465.73,
+   "m_ilk": "bina",
+   "sure": 3.979
+  },
+  {
+   "id": "P114",
+   "satir": "I03a",
+   "m0": 580.1,
+   "msure": 3.9,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "günü",
+     "g": 470.32,
+     "mrel": 0.8,
+     "sozcuk": "günü",
+     "rel": 0.611
+    },
+    {
+     "w": "duranların",
+     "g": 471.2,
+     "mrel": 2.1,
+     "sozcuk": "duranların",
+     "rel": 1.491
+    }
+   ],
+   "bas": 469.709,
+   "m_ilk": "açılış",
+   "sure": 2.651
+  },
+  {
+   "id": "P115",
+   "satir": "I03b",
+   "m0": 584.0,
+   "msure": 6.1,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "ihtimalle",
+     "g": 472.853,
+     "mrel": 0.8,
+     "sozcuk": "ihtimalle",
+     "rel": 0.493
+    },
+    {
+     "w": "kadar",
+     "g": 474.0,
+     "mrel": 2.8,
+     "sozcuk": "kadar",
+     "rel": 1.64
+    },
+    {
+     "w": "Hipodrom'da",
+     "g": 474.8,
+     "mrel": 4.0,
+     "sozcuk": "hipodromda",
+     "rel": 2.44
+    },
+    {
+     "w": "kaybetmişti",
+     "g": 475.76,
+     "mrel": 5.3,
+     "sozcuk": "kaybetmişti",
+     "rel": 3.4
+    }
+   ],
+   "bas": 472.36,
+   "m_ilk": "büyük",
+   "sure": 5.19
+  },
+  {
+   "id": "P116",
+   "satir": "J01a",
+   "m0": 590.1,
+   "msure": 4.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "yıl",
+     "g": 478.77,
+     "mrel": 2.1,
+     "sozcuk": "yıl",
+     "rel": 1.22
+    }
+   ],
+   "bas": 477.55,
+   "m_ilk": "teodora",
+   "sure": 2.75
+  },
+  {
+   "id": "P117",
+   "satir": "J01b",
+   "m0": 594.2,
+   "msure": 5.8,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "üç",
+     "g": 480.99,
+     "mrel": 0.8,
+     "sozcuk": "üç",
+     "rel": 0.69
+    },
+    {
+     "w": "memurlar",
+     "g": 481.84,
+     "mrel": 2.8,
+     "sozcuk": "memurlar",
+     "rel": 1.54
+    },
+    {
+     "w": "göreve",
+     "g": 482.33,
+     "mrel": 3.4,
+     "sozcuk": "göreve",
+     "rel": 2.03
+    }
+   ],
+   "bas": 480.3,
+   "m_ilk": "isyandan",
+   "sure": 3.81
+  },
+  {
+   "id": "P118",
+   "satir": "J01c",
+   "m0": 600.0,
+   "msure": 5.4,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yemini",
+     "g": 484.75,
+     "mrel": 0.8,
+     "sozcuk": "yemini",
+     "rel": 0.64
+    },
+    {
+     "w": "Jüstinyen",
+     "g": 487.31,
+     "mrel": 2.8,
+     "sozcuk": "jüstinyen",
+     "rel": 3.2
+    },
+    {
+     "w": "Theodora",
+     "g": 488.87,
+     "mrel": 4.7,
+     "sozcuk": "teodora",
+     "rel": 4.76
+    }
+   ],
+   "bas": 484.11,
+   "m_ilk": "sadakat",
+   "sure": 5.98
+  },
+  {
+   "id": "P119",
+   "satir": "J02a",
+   "m0": 605.4,
+   "msure": 4.9,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "üç",
+     "g": 490.83,
+     "mrel": 0.8,
+     "sozcuk": "üç",
+     "rel": 0.74
+    },
+    {
+     "w": "yazıyor",
+     "g": 491.4,
+     "mrel": 2.1,
+     "sozcuk": "yazıyor",
+     "rel": 1.31
+    },
+    {
+     "w": "herkes",
+     "g": 492.86,
+     "mrel": 3.7,
+     "sozcuk": "herkes",
+     "rel": 2.77
+    }
+   ],
+   "bas": 490.09,
+   "m_ilk": "prokopyos",
+   "sure": 3.85
+  },
+  {
+   "id": "P120",
+   "satir": "J02b+c",
+   "m0": 610.3,
+   "msure": 7.0,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "tarihi",
+     "g": 494.7,
+     "mrel": 0.8,
+     "sozcuk": "tarihi",
+     "rel": 0.76
+    },
+    {
+     "w": "binalar",
+     "g": 496.81,
+     "mrel": 3.4,
+     "sozcuk": "binalar",
+     "rel": 2.87
+    },
+    {
+     "w": "İkisinde",
+     "g": 497.98,
+     "mrel": 4.4,
+     "sozcuk": "ikisinde",
+     "rel": 4.04
+    },
+    {
+     "w": "övülüyor",
+     "g": 499.08,
+     "mrel": 6.3,
+     "sozcuk": "övülüyor",
+     "rel": 5.14
+    }
+   ],
+   "bas": 493.94,
+   "m_ilk": "savaşların",
+   "sure": 6.41
+  },
+  {
+   "id": "P121",
+   "satir": "J03",
+   "m0": 617.3,
+   "msure": 7.1,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "yayımlamıyor",
+     "g": 501.07,
+     "mrel": 0.8,
+     "sozcuk": "yayımlamıyor",
+     "rel": 0.72
+    },
+    {
+     "w": "kızı",
+     "g": 502.89,
+     "mrel": 3.1,
+     "sozcuk": "kızı",
+     "rel": 2.54
+    },
+    {
+     "w": "anlatan",
+     "g": 503.38,
+     "mrel": 4.4,
+     "sozcuk": "anlatan",
+     "rel": 3.03
+    },
+    {
+     "w": "kitap",
+     "g": 503.98,
+     "mrel": 6.3,
+     "sozcuk": "kitap",
+     "rel": 3.63
+    }
+   ],
+   "bas": 500.35,
+   "m_ilk": "üçüncüsünü",
+   "sure": 4.83
+  },
+  {
+   "id": "P122",
+   "satir": "J04a",
+   "m0": 624.4,
+   "msure": 6.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kitapta",
+     "g": 505.52,
+     "mrel": 0.8,
+     "sozcuk": "kitapta",
+     "rel": 0.34
+    },
+    {
+     "w": "ona",
+     "g": 507.36,
+     "mrel": 2.8,
+     "sozcuk": "ona",
+     "rel": 2.18
+    },
+    {
+     "w": "birçok",
+     "g": 508.44,
+     "mrel": 4.7,
+     "sozcuk": "birçok",
+     "rel": 3.26
+    }
+   ],
+   "bas": 505.18,
+   "m_ilk": "o",
+   "sure": 4.13
+  },
+  {
+   "id": "P123",
+   "satir": "J04b",
+   "m0": 630.8,
+   "msure": 4.8,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "insan",
+     "g": 510.37,
+     "mrel": 1.5,
+     "sozcuk": "insan",
+     "rel": 1.06
+    },
+    {
+     "w": "iblisti",
+     "g": 512.35,
+     "mrel": 4.0,
+     "sozcuk": "iblisti",
+     "rel": 3.04
+    }
+   ],
+   "bas": 509.31,
+   "m_ilk": "bu",
+   "sure": 4.33
+  },
+  {
+   "id": "P124",
+   "satir": "J05a",
+   "m0": 635.6,
+   "msure": 4.5,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "duyduğunu",
+     "g": 514.52,
+     "mrel": 1.5,
+     "sozcuk": "duyduğunu",
+     "rel": 0.88
+    },
+    {
+     "w": "gece",
+     "g": 516.29,
+     "mrel": 2.8,
+     "sozcuk": "gece",
+     "rel": 2.65
+    }
+   ],
+   "bas": 513.64,
+   "m_ilk": "bir",
+   "sure": 3.49
+  },
+  {
+   "id": "P125",
+   "satir": "J05b",
+   "m0": 640.1,
+   "msure": 7.7,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "kalkıp",
+     "g": 518.34,
+     "mrel": 1.5,
+     "sozcuk": "kalkıp",
+     "rel": 1.21
+    },
+    {
+     "w": "başı",
+     "g": 519.67,
+     "mrel": 2.8,
+     "sozcuk": "başı",
+     "rel": 2.54
+    },
+    {
+     "w": "kaybolmuş",
+     "g": 520.4,
+     "mrel": 4.7,
+     "sozcuk": "kaybolmuş",
+     "rel": 3.27
+    },
+    {
+     "w": "yerine",
+     "g": 521.8,
+     "mrel": 6.3,
+     "sozcuk": "yerine",
+     "rel": 4.67
+    }
+   ],
+   "bas": 517.13,
+   "m_ilk": "imparator",
+   "sure": 5.98
+  },
+  {
+   "id": "P126",
+   "satir": "J06",
+   "m0": 647.8,
+   "msure": 3.6,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "görmediğini",
+     "g": 524.09,
+     "mrel": 1.5,
+     "sozcuk": "görmediğini",
+     "rel": 0.98
+    }
+   ],
+   "bas": 523.11,
+   "m_ilk": "bunu",
+   "sure": 2.75
+  },
+  {
+   "id": "P127",
+   "satir": "J07a",
+   "m0": 651.4,
+   "msure": 4.8,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "yılları",
+     "g": 526.37,
+     "mrel": 0.8,
+     "sozcuk": "yılları",
+     "rel": 0.51
+    },
+    {
+     "w": "suçlamalarla",
+     "g": 528.02,
+     "mrel": 3.4,
+     "sozcuk": "suçlamalarla",
+     "rel": 2.16
+    }
+   ],
+   "bas": 525.86,
+   "m_ilk": "sahne",
+   "sure": 3.59
+  },
+  {
+   "id": "P128",
+   "satir": "J07b",
+   "m0": 656.2,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "tarihçi",
+     "g": 530.05,
+     "mrel": 0.8,
+     "sozcuk": "tarihçi",
+     "rel": 0.6
+    },
+    {
+     "w": "abartılı",
+     "g": 530.89,
+     "mrel": 2.1,
+     "sozcuk": "abartılı",
+     "rel": 1.44
+    },
+    {
+     "w": "taşlama",
+     "g": 531.6,
+     "mrel": 3.4,
+     "sozcuk": "taşlama",
+     "rel": 2.15
+    }
+   ],
+   "bas": 529.45,
+   "m_ilk": "birçok",
+   "sure": 3.67
+  },
+  {
+   "id": "P129",
+   "satir": "J08a",
+   "m0": 661.0,
+   "msure": 4.8,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "olayı",
+     "g": 534.28,
+     "mrel": 2.1,
+     "sozcuk": "olayı",
+     "rel": 1.16
+    },
+    {
+     "w": "kez",
+     "g": 534.83,
+     "mrel": 3.4,
+     "sozcuk": "kez",
+     "rel": 1.71
+    }
+   ],
+   "bas": 533.12,
+   "m_ilk": "aynı",
+   "sure": 3.09
+  },
+  {
+   "id": "P130",
+   "satir": "J08b",
+   "m0": 665.8,
+   "msure": 8.0,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kıyısındaki",
+     "g": 537.56,
+     "mrel": 2.1,
+     "sozcuk": "kıyısındaki",
+     "rel": 1.35
+    },
+    {
+     "w": "manastıra",
+     "g": 538.82,
+     "mrel": 4.0,
+     "sozcuk": "manastıra",
+     "rel": 2.61
+    },
+    {
+     "w": "kadınlar",
+     "g": 541.35,
+     "mrel": 6.6,
+     "sozcuk": "kadınlar",
+     "rel": 5.14
+    }
+   ],
+   "bas": 536.21,
+   "m_ilk": "teodora",
+   "sure": 6.6
+  },
+  {
+   "id": "P131",
+   "satir": "J09a",
+   "m0": 673.8,
+   "msure": 3.6,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "kitabında",
+     "g": 543.4,
+     "mrel": 0.8,
+     "sozcuk": "kitabında",
+     "rel": 0.59
+    },
+    {
+     "w": "bu",
+     "g": 543.95,
+     "mrel": 1.5,
+     "sozcuk": "bu",
+     "rel": 1.14
+    },
+    {
+     "w": "kurtuluş",
+     "g": 544.32,
+     "mrel": 2.8,
+     "sozcuk": "kurtuluş",
+     "rel": 1.51
+    }
+   ],
+   "bas": 542.81,
+   "m_ilk": "binalar",
+   "sure": 2.5
+  },
+  {
+   "id": "P132",
+   "satir": "J09b",
+   "m0": 677.4,
+   "msure": 5.7,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kitapta",
+     "g": 545.81,
+     "mrel": 0.8,
+     "sozcuk": "kitapta",
+     "rel": 0.5
+    },
+    {
+     "w": "beş",
+     "g": 546.37,
+     "mrel": 1.5,
+     "sozcuk": "beş",
+     "rel": 1.06
+    },
+    {
+     "w": "kadın",
+     "g": 547.52,
+     "mrel": 3.4,
+     "sozcuk": "kadın",
+     "rel": 2.21
+    },
+    {
+     "w": "zorla",
+     "g": 548.21,
+     "mrel": 4.7,
+     "sozcuk": "zorla",
+     "rel": 2.9
+    }
+   ],
+   "bas": 545.31,
+   "m_ilk": "gizli",
+   "sure": 3.77
+  },
+  {
+   "id": "P133",
+   "satir": "J09c",
+   "m0": 683.1,
+   "msure": 3.2,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "geceleyin",
+     "g": 550.17,
+     "mrel": 0.8,
+     "sozcuk": "geceleyin",
+     "rel": 1.09
+    },
+    {
+     "w": "atlamış",
+     "g": 551.19,
+     "mrel": 2.1,
+     "sozcuk": "atlamış",
+     "rel": 2.11
+    }
+   ],
+   "bas": 549.08,
+   "m_ilk": "bazıları",
+   "sure": 3.6
+  },
+  {
+   "id": "P134",
+   "satir": "J10a",
+   "m0": 686.3,
+   "msure": 4.4,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "bin",
+     "g": 553.78,
+     "mrel": 1.5,
+     "sozcuk": "bin",
+     "rel": 1.1
+    },
+    {
+     "w": "süre",
+     "g": 554.66,
+     "mrel": 3.4,
+     "sozcuk": "süre",
+     "rel": 1.98
+    }
+   ],
+   "bas": 552.68,
+   "m_ilk": "gizli",
+   "sure": 2.43
+  },
+  {
+   "id": "P135",
+   "satir": "J10b",
+   "m0": 690.7,
+   "msure": 7.7,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "yazması",
+     "g": 555.48,
+     "mrel": 0.8,
+     "sozcuk": "yazması",
+     "rel": 0.37
+    },
+    {
+     "w": "baskı",
+     "g": 557.77,
+     "mrel": 3.7,
+     "sozcuk": "baskı",
+     "rel": 2.66
+    },
+    {
+     "w": "altı",
+     "g": 558.31,
+     "mrel": 5.0,
+     "sozcuk": "altı",
+     "rel": 3.2
+    },
+    {
+     "w": "yirmi",
+     "g": 558.74,
+     "mrel": 6.3,
+     "sozcuk": "yirmi",
+     "rel": 3.63
+    }
+   ],
+   "bas": 555.11,
+   "m_ilk": "el",
+   "sure": 4.83
+  },
+  {
+   "id": "P136",
+   "satir": "J11a",
+   "m0": 698.4,
+   "msure": 8.1,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "Theodora'yı",
+     "g": 560.87,
+     "mrel": 2.1,
+     "sozcuk": "teodorayı",
+     "rel": 0.93
+    },
+    {
+     "w": "portreden",
+     "g": 562.23,
+     "mrel": 4.7,
+     "sozcuk": "portreden",
+     "rel": 2.29
+    },
+    {
+     "w": "kahraman",
+     "g": 564.05,
+     "mrel": 5.9,
+     "sozcuk": "kahraman",
+     "rel": 4.11
+    },
+    {
+     "w": "iblis",
+     "g": 564.85,
+     "mrel": 7.2,
+     "sozcuk": "iblis",
+     "rel": 4.91
+    }
+   ],
+   "bas": 559.94,
+   "m_ilk": "o",
+   "sure": 5.64
+  },
+  {
+   "id": "P137",
+   "satir": "J11b",
+   "m0": 706.5,
+   "msure": 3.5,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "aynı",
+     "g": 566.34,
+     "mrel": 1.5,
+     "sozcuk": "aynı",
+     "rel": 0.76
+    },
+    {
+     "w": "çizdi",
+     "g": 566.89,
+     "mrel": 2.8,
+     "sozcuk": "çizdi",
+     "rel": 1.31
+    }
+   ],
+   "bas": 565.58,
+   "m_ilk": "ikisini",
+   "sure": 2.31
+  },
+  {
+   "id": "P138",
+   "satir": "J12a",
+   "m0": 710.0,
+   "msure": 4.2,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "yüzü",
+     "g": 568.99,
+     "mrel": 1.5,
+     "sozcuk": "yüzü",
+     "rel": 1.1
+    },
+    {
+     "w": "mozaik",
+     "g": 569.77,
+     "mrel": 3.4,
+     "sozcuk": "mozaik",
+     "rel": 1.88
+    }
+   ],
+   "bas": 567.89,
+   "m_ilk": "bugün",
+   "sure": 2.85
+  },
+  {
+   "id": "P139",
+   "satir": "J12b",
+   "m0": 714.2,
+   "msure": 6.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "şehirde",
+     "g": 572.72,
+     "mrel": 2.8,
+     "sozcuk": "şehirde",
+     "rel": 1.98
+    },
+    {
+     "w": "taç",
+     "g": 574.12,
+     "mrel": 4.4,
+     "sozcuk": "taç",
+     "rel": 3.38
+    },
+    {
+     "w": "sırtında",
+     "g": 574.86,
+     "mrel": 5.0,
+     "sozcuk": "sırtında",
+     "rel": 4.12
+    }
+   ],
+   "bas": 570.74,
+   "m_ilk": "ravennada",
+   "sure": 5.72
+  },
+  {
+   "id": "P140",
+   "satir": "K01",
+   "m0": 720.6,
+   "msure": 5.1,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "meşhur",
+     "g": 579.54,
+     "mrel": 0.8,
+     "sozcuk": "meşhur",
+     "rel": 3.08
+    },
+    {
+     "w": "belki",
+     "g": 580.82,
+     "mrel": 2.8,
+     "sozcuk": "belki",
+     "rel": 4.36
+    }
+   ],
+   "bas": 576.46,
+   "m_ilk": "bugün",
+   "sure": 6.269
+  },
+  {
+   "id": "P141a",
+   "satir": "K02 (1/2)",
+   "m0": 725.7,
+   "msure": 6.1,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "yüz",
+     "g": 583.9,
+     "mrel": 1.5,
+     "sozcuk": "yüz",
+     "rel": 1.171
+    },
+    {
+     "w": "Sicilya'da",
+     "g": 584.94,
+     "mrel": 3.4,
+     "sozcuk": "sicilyada",
+     "rel": 2.211
+    },
+    {
+     "w": "tiran",
+     "g": 585.66,
+     "mrel": 4.7,
+     "sozcuk": "tiran",
+     "rel": 2.931
+    }
+   ],
+   "bas": 582.729,
+   "m_ilk": "teodoradan",
+   "sure": 4.091
+  },
+  {
+   "id": "P141b",
+   "satir": "K02 (2/2)",
+   "m0": 731.8,
+   "msure": 2.9,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kaçmayı",
+     "g": 587.26,
+     "mrel": 1.5,
+     "sozcuk": "kaçmayı",
+     "rel": 0.44
+    }
+   ],
+   "bas": 586.82,
+   "m_ilk": "o",
+   "sure": 1.95
+  },
+  {
+   "id": "P142",
+   "satir": "K03",
+   "m0": 734.7,
+   "msure": 7.0,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "dostu",
+     "g": 589.09,
+     "mrel": 0.8,
+     "sozcuk": "dostu",
+     "rel": 0.32
+    },
+    {
+     "w": "söylüyor",
+     "g": 590.01,
+     "mrel": 2.8,
+     "sozcuk": "söylüyor",
+     "rel": 1.24
+    },
+    {
+     "w": "kefendir",
+     "g": 592.17,
+     "mrel": 5.3,
+     "sozcuk": "kefendir",
+     "rel": 3.4
+    }
+   ],
+   "bas": 588.77,
+   "m_ilk": "bir",
+   "sure": 5.717
+  },
+  {
+   "id": "P143",
+   "satir": "K04",
+   "m0": 741.7,
+   "msure": 6.1,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "yazdığı",
+     "g": 595.31,
+     "mrel": 0.8,
+     "sozcuk": "yazdığı",
+     "rel": 0.823
+    },
+    {
+     "w": "tek",
+     "g": 596.31,
+     "mrel": 2.1,
+     "sozcuk": "tek",
+     "rel": 1.823
+    },
+    {
+     "w": "tiranlık",
+     "g": 597.857,
+     "mrel": 4.0,
+     "sozcuk": "tiranlık",
+     "rel": 3.37
+    },
+    {
+     "w": "hükümdarlık",
+     "g": 598.87,
+     "mrel": 5.3,
+     "sozcuk": "hükümdarlık",
+     "rel": 4.383
+    }
+   ],
+   "bas": 594.487,
+   "m_ilk": "prokopyosun",
+   "sure": 5.733
+  },
+  {
+   "id": "P144a",
+   "satir": "K05a (1/2)",
+   "m0": 747.8,
+   "msure": 3.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "aslını",
+     "g": 600.74,
+     "mrel": 0.8,
+     "sozcuk": "aslını",
+     "rel": 0.52
+    }
+   ],
+   "bas": 600.22,
+   "m_ilk": "sözün",
+   "sure": 1.84
+  },
+  {
+   "id": "P144b",
+   "satir": "K05a (2/2)",
+   "m0": 751.0,
+   "msure": 4.8,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "kuşatılmış",
+     "g": 602.82,
+     "mrel": 0.8,
+     "sozcuk": "kuşatılmış",
+     "rel": 0.76
+    },
+    {
+     "w": "tiranla",
+     "g": 603.54,
+     "mrel": 2.1,
+     "sozcuk": "tiranla",
+     "rel": 1.48
+    },
+    {
+     "w": "yan",
+     "g": 604.02,
+     "mrel": 2.8,
+     "sozcuk": "yan",
+     "rel": 1.96
+    }
+   ],
+   "bas": 602.06,
+   "m_ilk": "teodorayı",
+   "sure": 3.28
+  },
+  {
+   "id": "P145",
+   "satir": "K05b",
+   "m0": 755.8,
+   "msure": 6.1,
+   "olcek": "yakın",
+   "capa": [
+    {
+     "w": "tarihçiler",
+     "g": 605.86,
+     "mrel": 0.8,
+     "sozcuk": "tarihçiler",
+     "rel": 0.52
+    },
+    {
+     "w": "övgü",
+     "g": 607.06,
+     "mrel": 2.1,
+     "sozcuk": "övgü",
+     "rel": 1.72
+    },
+    {
+     "w": "ince",
+     "g": 608.1,
+     "mrel": 3.4,
+     "sozcuk": "ince",
+     "rel": 2.76
+    },
+    {
+     "w": "iğne",
+     "g": 608.5,
+     "mrel": 4.7,
+     "sozcuk": "iğne",
+     "rel": 3.16
+    }
+   ],
+   "bas": 605.34,
+   "m_ilk": "bazı",
+   "sure": 4.51
+  },
+  {
+   "id": "P146",
+   "satir": "K06",
+   "m0": 761.9,
+   "msure": 4.8,
+   "olcek": "ayrıntı",
+   "capa": [
+    {
+     "w": "tek",
+     "g": 610.93,
+     "mrel": 1.5,
+     "sozcuk": "tek",
+     "rel": 1.08
+    },
+    {
+     "w": "satır",
+     "g": 611.37,
+     "mrel": 2.8,
+     "sozcuk": "satır",
+     "rel": 1.52
+    },
+    {
+     "w": "yok",
+     "g": 612.13,
+     "mrel": 4.0,
+     "sozcuk": "yok",
+     "rel": 2.28
+    }
+   ],
+   "bas": 609.85,
+   "m_ilk": "kendi",
+   "sure": 3.16
+  },
+  {
+   "id": "P147",
+   "satir": "L01",
+   "m0": 766.7,
+   "msure": 4.2,
+   "olcek": "geniş",
+   "capa": [
+    {
+     "w": "gemileri",
+     "g": 615.29,
+     "mrel": 2.1,
+     "sozcuk": "gemileri",
+     "rel": 2.28
+    },
+    {
+     "w": "kaldı",
+     "g": 616.37,
+     "mrel": 3.4,
+     "sozcuk": "kaldı",
+     "rel": 3.36
+    }
+   ],
+   "bas": 613.01,
+   "m_ilk": "bildiğimiz",
+   "sure": 4.499
+  },
+  {
+   "id": "P148",
+   "satir": "L02",
+   "m0": 770.9,
+   "msure": 7.1,
+   "olcek": "orta → geniş",
+   "capa": [
+    {
+     "w": "kız",
+     "g": 618.44,
+     "mrel": 1.5,
+     "sozcuk": "kız",
+     "rel": 0.931
+    },
+    {
+     "w": "kaldı",
+     "g": 618.68,
+     "mrel": 2.1,
+     "sozcuk": "kaldı",
+     "rel": 1.171
+    },
+    {
+     "w": "ölenler",
+     "g": 619.92,
+     "mrel": 4.4,
+     "sozcuk": "ölenler",
+     "rel": 2.411
+    },
+    {
+     "w": "aynı",
+     "g": 620.76,
+     "mrel": 5.7,
+     "sozcuk": "aynı",
+     "rel": 3.251
+    }
+   ],
+   "bas": 617.509,
+   "m_ilk": "kumda",
+   "sure": 4.681
+  },
+  {
+   "id": "P149",
+   "satir": "L03",
+   "m0": 778.0,
+   "msure": 5.4,
+   "olcek": "orta",
+   "capa": [
+    {
+     "w": "bugün",
+     "g": 623.11,
+     "mrel": 1.5,
+     "sozcuk": "bugün",
+     "rel": 0.92
+    },
+    {
+     "w": "iki",
+     "g": 624.87,
+     "mrel": 3.4,
+     "sozcuk": "iki",
+     "rel": 2.68
+    },
+    {
+     "w": "altında",
+     "g": 625.43,
+     "mrel": 4.6,
+     "sozcuk": "altında",
+     "rel": 3.24
+    }
+   ],
+   "bas": 622.19,
+   "m_ilk": "o",
+   "sure": 5.16
+  },
+  {
+   "id": "P150",
+   "satir": "L04",
+   "m0": 783.4,
+   "msure": 10.7,
+   "olcek": "yakın → geniş",
+   "capa": [
+    {
+     "w": "başkaları",
+     "g": 628.51,
+     "mrel": 1.5,
+     "sozcuk": "başkaları",
+     "rel": 1.16
+    },
+    {
+     "w": "gemiye",
+     "g": 630.47,
+     "mrel": 3.4,
+     "sozcuk": "gemiye",
+     "rel": 3.12
+    },
+    {
+     "w": "biner",
+     "g": 630.83,
+     "mrel": 4.0,
+     "sozcuk": "biner",
+     "rel": 3.48
+    }
+   ],
+   "bas": 627.35,
+   "m_ilk": "kalmanın",
+   "sure": 9.8
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "_not": "Plan birleştirme (merkez onayı, 13 Aralık). Koşullar: yalnız aynı mekân ve zaman; ardışık aynı ölçek yok (birleşen plan içinde ölçek değişimi); ilk saniyeden hareket, eylemsiz ≤ 4 sn, 9 sn üstü yok; anlam taşıyan çapalar korunur. 'olcek' birleşen planın başlangıç → bitiş ölçeği; 'gerekce' tek satır.",
+ "koru": [
+  "kefendir",
+  "ölenlere",
+  "sayım",
+  "sayıya",
+  "onda",
+  "Nika",
+  "Theodora",
+  "Theodora'yı",
+  "taç",
+  "ölmüş",
+  "yüzü",
+  "kadın",
+  "affet",
+  "Kapısı",
+  "cesarete",
+  "biner"
+ ],
+ "gruplar": [
+  {
+   "ids": [
+    "P011a",
+    "P011b"
+   ],
+   "yeni": "P011",
+   "olcek": "yakın → geniş",
+   "gerekce": "aynı kum, aynı an: çelenk yakınından `yere`de kızların arkasına geri çekilme"
+  },
+  {
+   "ids": [
+    "P013a",
+    "P013b"
+   ],
+   "yeni": "P013",
+   "olcek": "orta → yakın",
+   "gerekce": "kafesin önü, aynı an: `rüşvetle`de göğüs hizasına itme"
+  },
+  {
+   "ids": [
+    "P014",
+    "P015"
+   ],
+   "yeni": "P014",
+   "olcek": "geniş → orta",
+   "gerekce": "aynı tribün: loca arkasından tribün dibine iniş (P014 tek başına 1,7 sn)"
+  },
+  {
+   "ids": [
+    "P016",
+    "P017",
+    "P018"
+   ],
+   "yeni": "P016",
+   "olcek": "geniş → orta → geniş",
+   "gerekce": "tek yanal kayma: sağa giden Yeşil sırayı izleyip tribün dibindeki Maviye, oradan Mavilerin kafesine (P017 ve P018 zaten yanal kayma)"
+  },
+  {
+   "ids": [
+    "P050",
+    "P051"
+   ],
+   "yeni": "P050",
+   "olcek": "yakın → geniş",
+   "gerekce": "aynı sabah, Hipodrom girişi: kemerden `yüz`de tribünlere vinç"
+  },
+  {
+   "ids": [
+    "P053",
+    "P054"
+   ],
+   "yeni": "P053",
+   "olcek": "yakın → ayrıntı",
+   "gerekce": "aynı parapet: `ikinci`de çentiğe itme (P054 tek başına 1,5 sn)"
+  },
+  {
+   "ids": [
+    "P057",
+    "P058"
+   ],
+   "yeni": "P057",
+   "olcek": "geniş → orta",
+   "gerekce": "aynı gece, aynı meydan: üç binadan bazilika cephesine kayma"
+  },
+  {
+   "ids": [
+    "P060",
+    "P061"
+   ],
+   "yeni": "P060",
+   "olcek": "orta → yakın",
+   "gerekce": "aynı salon, aynı an: üç memurdan valinin göğüs hizasına itme; P062 ayrı kalır (üçü birden 9,2 sn)"
+  },
+  {
+   "ids": [
+    "P066",
+    "P067"
+   ],
+   "yeni": "P066",
+   "olcek": "geniş → orta",
+   "gerekce": "aynı sabah Hipodrom: tribünden loca merdivenine iniş"
+  },
+  {
+   "ids": [
+    "P077",
+    "P078"
+   ],
+   "yeni": "P077",
+   "olcek": "orta → geniş → orta",
+   "gerekce": "konsey odası (P003'ün seti): kafiye adımı kesmeyle değil kamerayla, `kadın`da öne çıkış"
+  },
+  {
+   "ids": [
+    "P083a",
+    "P083b"
+   ],
+   "yeni": "P083",
+   "olcek": "geniş → orta",
+   "gerekce": "aynı oda: Theodora'dan Jüstinyen'e itme"
+  },
+  {
+   "ids": [
+    "P095",
+    "P096"
+   ],
+   "yeni": "P095",
+   "olcek": "orta → yakın",
+   "gerekce": "aynı saray odası: Belisarius'tan Jüstinyen'in omzu ve tunç kapıya kayma"
+  },
+  {
+   "ids": [
+    "P100",
+    "P101"
+   ],
+   "yeni": "P100",
+   "olcek": "geniş → ayrıntı",
+   "gerekce": "Hipodromun öbür ucu, aynı an: `Kapısı`nda kemere itme"
+  },
+  {
+   "ids": [
+    "P102",
+    "P103"
+   ],
+   "yeni": "P102",
+   "olcek": "orta → yakın",
+   "gerekce": "locadan parapetin üstünden aşağıdaki sıkışan kümeye iniş (aynı an); P103+P104 bakış değişimi (yerden tepeye) 2B'de kamerayla kurulamaz"
+  },
+  {
+   "ids": [
+    "P105",
+    "P106"
+   ],
+   "yeni": "P105",
+   "olcek": "orta → ayrıntı",
+   "gerekce": "aynı eksen, aynı kum: H10'dan sonraki 0,9 sn sessizlikte tek ize itme"
+  },
+  {
+   "ids": [
+    "P109",
+    "P110"
+   ],
+   "yeni": "P109",
+   "olcek": "geniş → orta",
+   "gerekce": "aynı yıkıntı, aynı gün; P111'i de almak 9,1 sn"
+  },
+  {
+   "ids": [
+    "P114",
+    "P115"
+   ],
+   "yeni": "P114",
+   "olcek": "geniş → yakın",
+   "gerekce": "537 açılış günü: kubbe altından kümenin içine iniş"
+  },
+  {
+   "ids": [
+    "P116",
+    "P117"
+   ],
+   "yeni": "P116",
+   "olcek": "orta → geniş",
+   "gerekce": "aynı oda: Theodora'dan salona geri çekilme"
+  },
+  {
+   "ids": [
+    "P126",
+    "P127"
+   ],
+   "yeni": "P126",
+   "olcek": "ayrıntı → yakın",
+   "gerekce": "aynı kodeks sayfası, kayıt sürüyor: kalem ucundan sayfaya geri çekilme"
+  },
+  {
+   "ids": [
+    "P131",
+    "P132"
+   ],
+   "yeni": "P131",
+   "olcek": "geniş → orta",
+   "gerekce": "P132 zaten P131'in sağ yarısına itme"
+  },
+  {
+   "ids": [
+    "P136",
+    "P137"
+   ],
+   "yeni": "P136",
+   "olcek": "orta → geniş",
+   "gerekce": "P137 zaten P136'dan geri çekilme"
+  },
+  {
+   "ids": [
+    "P138",
+    "P139"
+   ],
+   "yeni": "P138",
+   "olcek": "ayrıntı → orta",
+   "gerekce": "P139 zaten mozaikten geri çekilme"
+  },
+  {
+   "ids": [
+    "P141a",
+    "P141b"
+   ],
+   "yeni": "P141",
+   "olcek": "geniş → orta",
+   "gerekce": "tek cümle (K02), aynı sur: yanal takip"
+  },
+  {
+   "ids": [
+    "P144a",
+    "P144b"
+   ],
+   "yeni": "P144",
+   "olcek": "geniş → orta",
+   "gerekce": "P144a zaten sayfaya itme ile biter"
+  }
+ ],
+ "bol": [
+  {
+   "id": "P150",
+   "kelime": "biner",
+   "sonra": 0.8,
+   "yeni": [
+    "P150a",
+    "P150b"
+   ],
+   "olcek": [
+    "yakın",
+    "geniş"
+   ],
+   "gerekce": "9,8 sn: soru (iskele yakını) ve bitiş ekranı (gece liman, geniş) ayrı plan"
+  }
+ ],
+ "kalan_kisa": {
+  "P019a": "ad anı ve kurdele (C4 #4: adın anı tek başına); komşular tribün (P018) ve Gizli Tarih kaydı (P019b, C4 #4 ayrı plan)",
+  "P042": "komşular SAYFA (P041) ve 1 NİSAN 527 damgası (P043: zaman sıçraması)",
+  "P070": "HYPATİOS-EV; komşular Hipodrom (P069) ve saray avlusu (P071): mekân sıçraması",
+  "P111": "P109+P110+P111 9,1 sn; arkası P112 sayfa çevrilmesi (537 damgası)",
+  "P112": "iki zaman sıçraması arasında: önde sayfa çevrilir (27 ARALIK 537), arkada BUGÜN sayfası",
+  "P134": "önde sayfa çevrilir (bin yıl), arkada 1623 damgası"
+ }
+}

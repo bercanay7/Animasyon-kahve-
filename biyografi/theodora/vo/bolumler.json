@@ -1,0 +1,205 @@
+[
+ {
+  "ad": "Gemiler",
+  "ids": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "A08",
+   "A09"
+  ],
+  "metin": "[calmly] Şehir beş gündür yanıyor. [calmly] İmparatorun gemileri hazır. [calmly] Sarayda kaçış konuşuluyor. [calmly] Bir kadın söz alıyor. [calmly] İmparatorun karısı. Eskiden sahne oyuncusuydu. [calmly] Adı Teodora. Yıl beş yüz otuz iki. [calmly] Gün bitmeden Hipodrom'da on binlerce kişi ölecek. [calmly] Ben o gün ölenlere bakıyorum. [curious] Sen olsan gemiye biner miydin?",
+  "onek": "s00",
+  "karakter": 295
+ },
+ {
+  "ad": "Kumda üç kız",
+  "ids": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10"
+  ],
+  "metin": "[calmly] Otuz yıl kadar önce. Aynı Hipodrom'un kumunda üç küçük kız oturuyor. [calmly] Başlarında ve ellerinde çelenkler var. Yalvaranlar gibi yere oturtulmuşlar. [calmly] Babaları ölmüş. Hipodrom'da ayı bakıcısıydı. [calmly] Anneleri yeniden evlenip işi kurtarmaya çalışmış. İş rüşvetle başkasına gitmiş. [calmly] Bu şehirde herkes bir araba yarışı takımı tutar. Yeşiller ya da Maviler. [calmly] Babaları Yeşillerin adamıydı. Yeşiller kızlara bakıp geçiyor. [calmly] Öbür takım, Maviler, aileye iş veriyor. Onların da ayı bakıcısı yeni ölmüş. [calmly] Ortanca kızın adı Teodora. [calmly] Bu sahneyi tek bir tarihçi yazıyor: Prokopyos. Teodora'nın çağdaşı. Ve ondan nefret ediyor. [calmly] Prokopyos bu taraftarlığa \"ruhun hastalığı\" diyor.",
+  "onek": "s01",
+  "karakter": 650
+ },
+ {
+  "ad": "Sahne",
+  "ids": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07"
+  ],
+  "metin": "[calmly] Kızlar büyüyünce Hipodrom'un dünyasında, sahnede çalışmaya başlıyor. [calmly] Teodora komedyen oluyor. Taklit yapıyor, seyirciyi güldürüyor. [calmly] O dönemde sahne kadını demek, kötü şöhret demek. [calmly] Prokopyos bu yılları bir kitapta anlatıyor. O kitabı hiç yayımlamayacak. [calmly] Prokopyos'a göre genç Teodora bir valinin peşinden Libya'ya gidiyor. Kavga ediyorlar. Teodora yolda kalıyor. [calmly] İskenderiye üzerinden, parasız, başkente geri dönüyor. [calmly] Ve orada Jüstinyen'le tanışıyor. Henüz imparator değil. İmparatorun yeğeni.",
+  "onek": "s02",
+  "karakter": 493
+ },
+ {
+  "ad": "Jüstinyen",
+  "ids": [
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D08",
+   "D09",
+   "D10"
+  ],
+  "metin": "[calmly] İmparator olan amcası da bir zamanlar yoksul bir köylüydü. Prokopyos'a göre köyünden bir torba ekmekle çıkmış. [calmly] Başkente gelmiş, orduya girmiş, saray muhafızlarının komutanı olmuş. Günün birinde Hipodrom'da imparator ilan edilmiş. [calmly] Çocuğu olmayan amca, yeğenini başkente getirtip okutmuş. Tahtın varisi o. [calmly] Yani bu sarayda dipten gelen tek kişi Teodora değil. [calmly] Jüstinyen'in Teodora'ya büyük bir tutkusu var, diyor Prokopyos. Ama yasa yolu kapatıyor: senatör rütbesindeki bir adam bir sahne kadınıyla evlenemez. [calmly] Onun anlattığına göre amcanın karısı, yani imparatoriçe de bu evliliğe karşı. [calmly] Sonra iki engel de kalkıyor. İmparatoriçe ölüyor ve yasa değişiyor: sahneyi bırakan bir kadın artık bir senatörle evlenebilir. [calmly] Prokopyos'a göre yasa Jüstinyen'in isteğiyle çıktı. [calmly] Yaklaşık beş yüz yirmi beşte evleniyorlar. Bir Nisan beş yüz yirmi yedide ikisi birlikte taç giyiyor. [calmly] Kumda oturan kız artık imparatoriçe. Hipodrom'daki imparator locası kocasının.",
+  "onek": "s03",
+  "karakter": 944
+ },
+ {
+  "ad": "İsyan",
+  "ids": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E07",
+   "E08",
+   "E09",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14"
+  ],
+  "metin": "[calmly] Ocak beş yüz otuz iki. Bir idam. [calmly] Yedi suçlu mahkûm edilmiş. Dördünün başı kesiliyor, üçü asılıyor. [calmly] Darağacı çöküyor. İki adam yere düşüyor ve yaşıyor. [calmly] Biri Mavi, biri Yeşil. [calmly] Keşişler ikisini kayıkla Haliç'in karşı kıyısına geçiriyor, bir kilisede saklıyor. Askerler kiliseyi kuşatıyor. [calmly] On üç Ocak, salı. Yarış günü. Hipodrom yüz bin kişi alıyor. [calmly] İki tribün de imparatora aynı şeyi bağırıyor: affet. [calmly] Yarışlar birbiri ardına geçiyor. İmparator cevap vermiyor. [calmly] Yirmi ikinci yarışta, birbirinden nefret eden iki tribün tek bir kelime bağırıyor: \"Nika!\" Yani: yen! [calmly] O gece kalabalık sarayın tunç kapısını, senato binasını ve eski Ayasofya'yı ateşe veriyor. [calmly] Kiliseden geriye kömürleşmiş bir yıkıntı kalıyor. [calmly] Kalabalık üç adamın gitmesini istiyor. Biri o idamı emreden şehir valisi. Jüstinyen üçünü de görevden alıyor. Yetmiyor. [calmly] Doğu cephesinden yeni dönmüş genç bir general, Belizaryus, adamlarıyla kalabalığa saldırıyor. Öfke büyüyor. [calmly] Sonraki günlerde kalabalık kendine bir imparator arıyor. Bulamadığı adamın evini yakıyor.",
+  "onek": "s04",
+  "karakter": 1018
+ },
+ {
+  "ad": "İncil ve gerdanlık",
+  "ids": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08"
+  ],
+  "metin": "[calmly] On sekiz Ocak, pazar sabahı. [calmly] Jüstinyen Hipodrom'daki locasına çıkıyor. Elinde İncil. [calmly] Kalabalığa yemin ediyor: kimseyi cezalandırmayacak, herkes affedilecek. [calmly] Kalabalık ona başka bir adla cevap veriyor: \"Hipatyos!\" [calmly] Hipatyos eski bir imparatorun yeğeni. Bir gece önce Jüstinyen onu saraydan göndermişti. [calmly] Kalabalık onu evinden alıyor. Prokopyos'a göre karısı ona sarılıyor, bırakmamaya çalışıyor. [calmly] Taç yok. Başına altın bir gerdanlık geçiriyorlar. [calmly] Ve onu Hipodrom'daki imparator locasına oturtuyorlar. Az önce Jüstinyen'in yemin ettiği yere.",
+  "onek": "s05",
+  "karakter": 536
+ },
+ {
+  "ad": "Konsey",
+  "ids": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05",
+   "G06",
+   "G07",
+   "G08",
+   "G09",
+   "G10",
+   "G11",
+   "G12"
+  ],
+  "metin": "[calmly] Sarayda imparator ve yakınları toplanıyor. Locayla aralarında yalnızca bir geçit var. [calmly] Limanda gemiler bekliyor. Kimi kalalım diyor, kimi gidelim. [calmly] Ve bir kadın söz alıyor. [calmly] Sözlerini bize Prokopyos aktarıyor. Büyük ihtimalle o odada değildi. [firmly] \"Şu an, kurtuluş getirse bile, kaçmanın zamanı değil.\" [calmly] \"Doğan her insan bir gün ölür. Ama hükümdar olmuş biri için kaçak olmak dayanılmazdır.\" [calmly] \"Bu mordan hiç ayrılmayayım. Bana imparatoriçe demeyecekleri günü görmeyeyim.\" [calmly] \"Kurtulmak istiyorsan, imparator, bu zor değil. Paramız çok. İşte deniz, işte gemiler.\" [calmly] \"Ama bir düşün: kurtulduktan sonra, o kurtuluşu seve seve ölüme değişmek istemeyecek misin?\" [thoughtful] \"Bana gelince, eski bir söze katılıyorum: hükümdarlık güzel bir kefendir.\" [calmly] Prokopyos'a göre bu sözlerden sonra odadakiler cesaret buluyor. Artık kaçışı değil, saldırıyı konuşuyorlar. [calmly] Bir kronikçiye göre o sırada saraydan bir hadım Mavilerin önde gelenlerine altın dağıtıyor. Beş günlük ittifak çatlıyor.",
+  "onek": "s06",
+  "karakter": 946
+ },
+ {
+  "ad": "Hipodrom",
+  "ids": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "H10",
+   "H11",
+   "H12"
+  ],
+  "metin": "[calmly] Sarayın muhafızları kimin kazanacağını bekliyor. Kimseye katılmıyorlar. [calmly] İmparatorun elinde iki komutan ve onların adamları var. Biri Belizaryus. [calmly] Belizaryus locaya, Hipatyos'a gitmek istiyor. Yolda bir kapı. [calmly] Kapıdaki askerlere açın diyor. Askerler duymazdan geliyor. [calmly] Belizaryus geri dönüyor ve imparatora söylüyor: gün kaybedildi. [calmly] Jüstinyen onu başka yoldan gönderiyor. Belizaryus günlerdir yanan binaların yıkıntıları arasından, kül ve molozun üstünden geçiyor. [calmly] Hipodrom'a ulaşıyor. Locaya giden küçük kapı kapalı. Kılıcını çekiyor ve kalabalığın üstüne yürüyor. [calmly] Bunu gören ikinci komutan başka bir kapıdan giriyor. Kapının adı \"Ölüm Kapısı\". [calmly] Aynı anda Jüstinyen'in iki kuzeni Hipatyos'u tahttan çekip indiriyor. [calmly] Kalabalık iki birliğin arasında sıkışıyor. Prokopyos'a göre o gün otuz binden fazla kişi ölüyor. Başka kaynaklar daha fazlasını yazar; hiçbiri sayım değil. [softly] Ben o odadaki cesarete değil, bu sayıya bakıyorum. Şehrin belki onda biri. [calmly] Ertesi gün Hipatyos ve kardeşi öldürülüyor, cesetleri denize atılıyor.",
+  "onek": "s07",
+  "karakter": 1014
+ },
+ {
+  "ad": "Otuz beş gün sonra",
+  "ids": [
+   "I01",
+   "I02",
+   "I03"
+  ],
+  "metin": "[calmly] İsyandan otuz beş gün sonra, Jüstinyen yanan kilisenin yerinde yeni bir inşaat başlatıyor. Beş yıl on ay sürüyor. [calmly] Yirmi yedi Aralık beş yüz otuz yedide açılan bu bina, bugün İstanbul'da gördüğün Ayasofya. [calmly] Açılış günü içeride duranların bir kısmı, büyük ihtimalle, altı yıl kadar önce Hipodrom'da birini kaybetmişti.",
+  "onek": "s08",
+  "karakter": 315
+ },
+ {
+  "ad": "Gizli kitap",
+  "ids": [
+   "J01",
+   "J02",
+   "J03",
+   "J04",
+   "J05",
+   "J06",
+   "J07",
+   "J08",
+   "J09",
+   "J10",
+   "J11",
+   "J12"
+  ],
+  "metin": "[calmly] Teodora on altı yıl daha yaşıyor. İsyandan üç yıl sonra memurlar göreve başlarken iki kişiye sadakat yemini ediyor: \"Efendilerimiz Jüstinyen ve karısı Teodora.\" [calmly] Prokopyos üç kitap yazıyor. İkisi herkes için: savaşların tarihi ve imparatorun yaptırdığı binalar. İkisinde de Teodora övülüyor. [calmly] Üçüncüsünü yayımlamıyor. Kumdaki üç kızı bize anlatan da o kitap. [calmly] O kitapta şunu yazıyor: ona ve çevresindeki birçok kişiye göre bu ikisi insan değil, gerçek birer iblisti. [calmly] Bir tanıktan duyduğunu anlatıyor: gece geç saatte imparator tahtından kalkıp dolaşırken başı bir anda kaybolmuş. Sonra yerine gelmiş. [calmly] Bunu kendisinin görmediğini de yazıyor. [calmly] Sahne yılları için yazdıkları cinsel suçlamalarla dolu. Birçok tarihçi bunları abartılı bir taşlama sayıyor. [calmly] Aynı adam aynı olayı iki kez anlatıyor. Teodora Boğaz'ın Asya kıyısındaki bir sarayı manastıra çevirmiş: fuhuştan çıkarılan kadınlar için. [calmly] Binalar kitabında bu bir kurtuluş. Gizli kitapta beş yüzden fazla kadın oraya zorla kapatılmış, bazıları geceleyin yüksekten atlamış. [calmly] Gizli kitap bin yıldan uzun süre yalnız el yazması olarak kalıyor. İlk baskı bin altı yüz yirmi üçte. [calmly] O günden beri Teodora'yı en çok iki portreden tanıyoruz: kahraman ve iblis. İkisini de aynı adam çizdi. [calmly] Bugün bildiğimiz yüzü bile bir mozaik. Ravenna'da, hiç gitmediği bir şehirde. Başında taç, sırtında mor.",
+  "onek": "s09",
+  "karakter": 1330
+ },
+ {
+  "ad": "Kefen",
+  "ids": [
+   "K01",
+   "K02",
+   "K03",
+   "K04",
+   "K05",
+   "K06"
+  ],
+  "metin": "[calmly] Bugün güçlü bir kadının sözü diye paylaşılan o meşhur cümle de belki onun değil. [calmly] Teodora'dan dokuz yüz yıl önce, Sicilya'da bir tiran kuşatılmış. O da kaçmayı düşünüyor. [thoughtful] Bir dostu ona şunu söylüyor: \"Tiranlık güzel bir kefendir.\" [calmly] Prokopyos'un yazdığı sözde tek kelime farklı: tiranlık yerine hükümdarlık. [calmly] Sözün aslını bilen bir okur, Teodora'yı kuşatılmış bir tiranla yan yana görebilir. Bazı tarihçiler bunu övgü değil, ince bir iğne sayıyor. [calmly] Kendi yazdığı tek bir satır elimizde yok.",
+  "onek": "s10",
+  "karakter": 485
+ },
+ {
+  "ad": "Kapanış",
+  "ids": [
+   "L01",
+   "L02",
+   "L03",
+   "L04"
+  ],
+  "metin": "[calmly] Bildiğimiz şu: imparatorun gemileri limanda kaldı. [calmly] Kumda oturan kız kaldı. O gün ölenler de aynı kumdaydı. [calmly] O kum bugün Sultanahmet Meydanı'nın iki metre altında. [softly] Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?",
+  "onek": "s11",
+  "karakter": 226
+ }
+]

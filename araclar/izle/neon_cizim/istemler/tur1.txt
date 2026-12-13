@@ -1,0 +1,20 @@
+Türkçe yanıtla. Bu klasörde:
+- sahne.html: senin önceki sürümün.
+- yanyana_v1.mp4: solda bizim filmimizin aynı planı (6.6 sn, sonra son kare durur), sağda senin sahnen (9 sn). read_file ile görüntü olarak aç ve izle.
+- yakin_v1.jpg: figür yakın kırpımı, solda bizim, sağda senin.
+
+ADIM A: Kendi sahneni bizimkiyle karşılaştırarak eleştir (kısa madde listesi): figür, siluet okunurluğu, poz, hareket, kaya, kamera, doku. Hangisinin neyi daha iyi yaptığını açıkça söyle; bizimkinin de zayıf yanını yaz.
+
+ADIM B: Benim eleştirim (ölçüm ve kareye bakarak):
+Ölçüm: belirlenimci (aynı t aynı piksel), hata yok, kare ~250 ms (PNG kodlaması dahil), basış fazında ayak kayması 0.0 px, IK her karede hedefe ulaşıyor. Bunlar çok iyi; koru.
+1. GÖVDE "MASA" GİBİ: sırt neredeyse yatay, kalça yüksek, baş omuz hizasının altında. Siluet küçük boyda dört ayaklı bir hayvan ya da masa gibi okunuyor. İtişte ağırlık öne verilir: sırt kalçadan omuza doğru yokuş yukarı ~30–40° yükselsin, omuz ve baş kayaya yaslansın (referansta baş kayanın yanında, omuz kayaya dayalı), kalça daha alçak. Gövde kutu ya da yamuk olmasın: göğüs kafesi, bel incelmesi, kalça yuvarlaklığı olan organik yol.
+2. UZUVLAR ÇÖP GİBİ: kollar ve bacaklar ince, eşit kalınlıkta ve eklem yerlerinde halkalı; robot/örümcek okunuyor. Siyah figür vazo resminde baldır ve uyluk kaslı, kalın; üst kol omuzda kalın, bileğe incelir. Uzuvları kalınlık profilli (uzunluk boyunca değişen genişlik) kapalı yolla çiz; eklem halkası çizme.
+3. ETEK ARKAYA SİVRİ ÜÇGEN: tunik kalçanın arkasında kanat ya da kuyruk gibi sivri çıkıyor. Kısa tunik kalçayı saran, alt kenarı dizin üstünde biten, hafif pilili bir parça olsun.
+4. KAYA YÜZ GİBİ OKUNABİLİR (simge taraması): iki yuvarlak gri leke yan yana + altlarında yay biçimli tarama, kayayı kafatası/surat gibi gösterebiliyor (özellikle 9. sn). Yuvarlak lekeleri kaldır ya da düzensiz, farklı boyda, simetrik olmayan lekeler yap; tarama gölge tarafında düz paralel çizgiler olsun (yay değil).
+5. ZORLANMA ANI (6. sn) GÖRÜNMÜYOR: 5.7–6.5 sn arası kare farkı çok küçük; titreme 1–2 px. Anı okunur yap: kaya bir an hafifçe geri kaysın (5–10 px) ve dursun, gövde öne çöksün, baş öne düşsün, sonra yeniden yüklenip ilerlesin. Kamera bu anda 0.3 sn'lik küçük bir sarsıntı alabilir (t'nin saf fonksiyonu, sönümlü).
+6. FİGÜR KÜÇÜK VE KARANLIKTA: geniş planda figür ekran yüksekliğinin ~%10'u; siyah bacaklar siyah tepeye karışıyor. Figürün tepe çizgisinin üstünde kalan kısmı gökle kontrast yapıyor, iyi; ama ayaklar ve baldırlar tepeye gömülüyor. Kenar ışığını (tepenin sıcak kenar çizgisi) figürün ayağının altında da sürdür ve figüre ince bir sıcak arka ışık (rim) kontur ver ki bacaklar tepeden ayrılsın.
+
+
+ADIM C: sahne.html'i düzelt ve AYNI DOSYAYA yaz (tam dosya). Teknik sözleşme aynen geçerli: tek dosya, canvas#c 1920x1080, window.renderFrame(t) t=0..9, Math.random yok, ?render=1 ile döngü yok, kare < 200 ms. Ayak kaymasının sıfır kalmasını bozma (basış fazında bilek dünya konumu sabit, IK hedefe ulaşıyor: ölçtük, sıfır). Komut çalıştırman gerekmiyor.
+
+Son olarak ne değiştirdiğini 5–8 maddede yaz.

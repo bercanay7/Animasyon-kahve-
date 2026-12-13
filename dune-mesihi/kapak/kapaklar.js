@@ -111,3 +111,18 @@ KP.F = L => {
   return NIGHT;
 };
 window.KP = KP;
+
+// G (8 Aralık, merkez): "derinlik yazısı" denemesi. Dev ¾ baş (P12'nin başı) sağda, alçak kumul ufku; yazı kapak.html'de değil
+// kapak_g.html'de, başın ARKASINA dizilir. ?bas=0 başsız zemini verir; iki çekimin farkı başın maskesi olur.
+KP.G = L => {
+  cam(L, 960, 540, 1);
+  DC.gok(L, .9, .55);
+  DC.kumul(L, { y: 860, amp: 34, f: .004, ph: 1.6, skew: 40, tone: .74, g0: .7, g1: 1.1, lee: .25, lw: 3, ltone: .55, seed: 33, fall: 260 });
+  DC.kumul(L, { y: 980, amp: 60, f: .0026, ph: .4, skew: 60, tone: .86, g0: .7, g1: 1.15, lee: .4, lw: 3.5, ltone: .7, seed: 35, fall: 300 });
+  if (new URLSearchParams(location.search).get('bas') !== '0') {
+    const H = DC.bas34(L, 1470, 660, 880);
+    DC.S(L, [[.36, .62], [.70, .74], [.86, .92]].map(H.P), { w: 20, tone: .95, dry: .3, prof: 'robe', seed: 41 });
+  }
+  window.KAPAK_YAZI = null;
+  return NIGHT;
+};

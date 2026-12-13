@@ -1,0 +1,178 @@
+[
+ {
+  "plan": "Z1",
+  "eylem": "yuru",
+  "t": 0.811,
+  "baslangic": 0.811,
+  "fark": 0,
+  "tepe": 6.09,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z1",
+  "eylem": "kose",
+  "t": 3.531,
+  "baslangic": 3.531,
+  "fark": 0,
+  "tepe": 14.78,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z2",
+  "eylem": "ad2",
+  "t": 6.861,
+  "baslangic": 6.7943,
+  "fark": -0.07,
+  "tepe": 26.59,
+  "taban": 5.75,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z2",
+  "eylem": "ad3",
+  "t": 8.301,
+  "baslangic": 8.2343,
+  "fark": -0.07,
+  "tepe": 23.52,
+  "taban": 4.87,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z2",
+  "eylem": "harf",
+  "t": 11.101,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 4.79,
+  "taban": 5.91,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "Z3",
+  "eylem": "E",
+  "t": 13.261,
+  "baslangic": 13.261,
+  "fark": 0,
+  "tepe": 11.54,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z3",
+  "eylem": "M",
+  "t": 13.901,
+  "baslangic": 13.901,
+  "fark": 0,
+  "tepe": 19.75,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z3",
+  "eylem": "geri",
+  "t": 15.261,
+  "baslangic": 15.5277,
+  "fark": 0.27,
+  "tepe": 7.9,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "GEÇ"
+ },
+ {
+  "plan": "Z4",
+  "eylem": "kac",
+  "t": 18.991,
+  "baslangic": 18.991,
+  "fark": 0,
+  "tepe": 32.91,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z4",
+  "eylem": "egil",
+  "t": 20.404,
+  "baslangic": 20.404,
+  "fark": 0,
+  "tepe": 3.95,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z5",
+  "eylem": "yil",
+  "t": 22.28,
+  "baslangic": null,
+  "fark": null,
+  "tepe": 8.39,
+  "taban": 65.54,
+  "not": "",
+  "sonuc": "görünmedi"
+ },
+ {
+  "plan": "Z5",
+  "eylem": "afis",
+  "t": 23.611,
+  "baslangic": 23.611,
+  "fark": 0,
+  "tepe": 65.67,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z5",
+  "eylem": "ad",
+  "t": 24.691,
+  "baslangic": 24.691,
+  "fark": 0,
+  "tepe": 12.4,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z6",
+  "eylem": "one",
+  "t": 27.331,
+  "baslangic": 27.3977,
+  "fark": 0.07,
+  "tepe": 4.57,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z6",
+  "eylem": "perde",
+  "t": 28.371,
+  "baslangic": 28.371,
+  "fark": 0,
+  "tepe": 10.08,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "tamam"
+ },
+ {
+  "plan": "Z6",
+  "eylem": "selam",
+  "t": 28.931,
+  "baslangic": 28.531,
+  "fark": -0.4,
+  "tepe": 20.33,
+  "taban": 1.5,
+  "not": "",
+  "sonuc": "ERKEN"
+ }
+]

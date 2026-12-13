@@ -69,6 +69,7 @@ dune mesihi, dune mesihi özet, dune mesihi inceleme, dune mesihi sonu, frank he
 
 ## 6. Kapak testi ("Test ve karşılaştır")
 - Üç kapak: `kapak/` altındaki huni sonucundan seçilenler (bkz. `kapak/HUNI.md`). Test sürerken başlık değiştirilmez.
+- **8 Aralık: B yerine `kapak/kapak_G.jpg`** (aynı vaat, modern yerleşim; `HUNI.md` G). Test: A, F, G. Studio'ya B yüklendiyse G ile değiştirilir.
 
 ## 7. Kulakla bakılacaklar (kullanıcı)
 - Çekim seçimi (`vo/secim.json`): kısa çekimler; bir bölüm kötü okunmuşsa öteki çekimle değiştirilir (yalnız o dosya ve build_vo).
@@ -79,4 +80,4 @@ dune mesihi, dune mesihi özet, dune mesihi inceleme, dune mesihi sonu, frank he
 - Patlama ve kulak çınlaması abartısız mı?
 
 ## 8. Ölçüm
-48. saat 11 Aralık, 7. gün 16 Aralık; film çıkınca (18–25 Aralık) arama trafiği ek ölçümü (tahmin DM1). Tahminler `tahminler.md`.
+48. saat 11 Aralık **17:30** (Ölümsüzlük 18:00'de çıkıyor, ondan önce), 7. gün 16 Aralık; film çıkınca (18–25 Aralık) arama trafiği ek ölçümü (tahmin DM1). Tahminler `tahminler.md`.

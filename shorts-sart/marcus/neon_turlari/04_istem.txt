@@ -1,0 +1,15 @@
+Bağlam: Zaman Kuryesi (Türkçe animasyonlu anlatım) için 43 sn'lik dikey YouTube Shorts "Marcus Aurelius Bunu Hiç Söylemedi". Roma freski üslubu. Seslendirme sabit.
+
+Bu DÖRDÜNCÜ tur. Üçüncü turda sen "yayına hazır, kalan sorun yok" dedin. Ardından ikinci göz olarak Gemini 4 Carbon aynı videoyu taradı ve senin (ve benim) kaçırdığımız bir şey buldu: 16–18 sn'de altyazı panonun alt çerçeve çizgilerinin üstüne düşüyordu, çizgiler harflerin içinden geçiyordu (sen ikinci turda bunu söylemiştin, ben "okunurluğu bozmuyor" diye reddetmiştim; tam boy karede yanıldığım görüldü). Aynı sorun 29–32 sn'de iki pano sahnesinde de vardı.
+
+Yaptıklarım:
+- 15,5–19,4 sn: altyazı bu planda daha yukarıda (y 1282), çerçeve çizgilerinin üstünde.
+- 28,6–34 sn: kamera üst panoda daha aşağı, alt panoda daha yukarı bakıyor: altyazı panonun içine düşüyor, çerçeve çizgileri altında kalıyor; üst panodaki para düşkününün başı artık kadrajdan kesilmiyor (Carbon'un bulgusu).
+- 7,2–8,9 sn: TYWIN / LANNISTER'IN / REPLİĞİ karaoke vurgusu ~0,24 sn geç başlıyor (senin 4 kat yavaş ölçümün ve ses dalgasındaki T kapanması aynı yeri gösterdi; eski kestirim erkendi).
+
+Reddettiklerim (Carbon'dan): "Sanaysa" diye okunan yerde altyazıyı SANAYSA yapmak (yazım biçimi "Sana ise" doğru; altyazı okunuşu değil yazımı verir); seslendirmeyi yeniden üretmek (sabit); parşömen yakın planında sol sütunun kenardan kesilmesi (kamera bilerek ikinci sütuna, "devamı"na kayıyor).
+
+GÖREV:
+A) Yukarıdaki üç değişikliği tek tek kontrol et (tuttu / tutmadı, zamanıyla). Sonra yalnız YENİ hata: altyazının çizgi, yazı ya da önemli çizimle çakışması; kadrajdan kesilen önemli öğe; yazım hatası (yabancı adda noktalı İ olmaz); küçük boyda başka şey okunabilecek şekil (haç, hale, namaz safı, darağacı, kan, selam, minare); donuk kare, sessizlik. Bulamadığın başlığa "yok".
+B) Kalan EN ÖNEMLİ en fazla 2 sorun; yoksa "kalmadı". Zorlama öneri istemiyorum.
+Kısa yaz; emin olmadığını işaretle.

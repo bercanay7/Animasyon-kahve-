@@ -1,0 +1,20 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Tur 5: Tur 1 sesi, son dil</title>
+<link rel="stylesheet" href="../../../../stanford/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../lib/core.js"></script>
+<script src="../../../../araclar/hareket/hareket.js"></script>
+<script src="../../lib/kisi.js"></script>
+<script src="timeline.js"></script>
+<script src="../../lib/cekim.js"></script>
+<script src="../../lib/motor_kolaj.js"></script>
+<script>RESSAM = KOLAJ;</script>
+<script src="../../lib/setler.js"></script>
+<script src="../../lib/sahne_tur5.js"></script>
+<script>
+kurCekim(document.getElementById('c'));
+(async () => { for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"', '700 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
+  window.GORSEL = { gok: '../../varlik/gok_gravur.jpg', harita: '../../varlik/harita_yunanistan.jpg', yazi: '../../varlik/yazi_ornegi.jpg', mozaik: '../../varlik/mozaik_zemin.jpg', tas: '../../varlik/mozaik_tas_altin.jpg', kadife: '../../varlik/kadife_16yy.jpg' };
+  await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
+  window.READY = true; if (!new URLSearchParams(location.search).has('render')) { const t0 = performance.now() / 1000; const loop = () => { renderAt((performance.now() / 1000 - t0) % DUR); requestAnimationFrame(loop); }; loop(); } })();
+</script></body></html>

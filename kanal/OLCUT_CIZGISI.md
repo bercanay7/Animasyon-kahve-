@@ -1,0 +1,19 @@
+# Ölçüt çizgisi ve teşhis (ayrıntı)
+
+> CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme; kullanıcının onayı). Metin aynen; CLAUDE.md'de kısa özeti ve bu dosyaya işaret var. Eski tam metin: `kanal/arsiv/CLAUDE_2026-12-13.md`.
+
+## Ölçüt çizgisi
+- **Karşılaştırma:** yeni video tek bir videoyla değil, kanal medyanlarıyla ve aynı yaştaki veriyle karşılaştırılır (`analiz/2026-11-17-kanal-ortalamasi.md`).
+  - **Kanal çizgisi (5 Aralık, kullanıcının isteği): son 5 uzun videonun 7. gün medyanı** (`analiz/2026-12-05-kanal-cizgisi.md`; her 7. gün ölçümünde güncellenir). Bugün: TO %2,8, ortalama izlenme %37,8, 0:30'da %63, gösterim 3,2 B (7. gün). 48. saat çizgisi (13 Aralık, son 5: Dorian–Ölümsüzlük): TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161; gösterim arttıkça TO düşüyor, görüntüleme sabit, bu yüzden 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur. Yanında genel çizgi: bütün uzun videoların aynı yaştaki TO medyanı %1,9 (uzun vadeli ilerleme için; karar son 5 ile). Eski çizgi (TO %1,8, ömür boyu, 17 Kasım) arşiv.
+  - İlk 48 saatin 0:30 değeri sadık kitleden şişer.
+- **Göz atma testi** 2. gün gelir ya da hiç gelmez; 48. saat karar noktasıdır.
+  - Düşük TO'da 2–3 gün yeni dalga gelmezse paketleme yenilenir; yayından sonra kapak ve başlık düzeltmek ölü videoyu diriltebilir (Cumhuriyet).
+  - TO iyi ama gösterim yoksa sorun paketleme değil gösterim havuzudur.
+- **Hesaplar:** gösterim başına izlenme süresi = TO × ortalama izleme. Görüntüleme/gösterim TO değildir. Abone sayısı Studio gelişmiş moddan alınır.
+- **Okuma araçları:** elde tutma eğrisi Studio ekran görüntüsünden `araclar/analiz/elde_tutma.py` ile okunur. Eğri ~100–400 izleyicilik; ±3 puanın altındaki fark yok sayılır.
+- **Teşhis (27 Kasım):** kanalda geniş kitleye açılan tek video Sisifos oldu; onun havuzu söndükçe kanalın toplam gösterimi düşüyor, yeni videoların denemesi ise sabit (48 saatte 2–3 B).
+  - Talep kontrolü TO'yu medyanın üstüne taşıyor, ama arama trafiği getirmiyor: "narsisizm" (Narkissos) ve "I. Elizabeth" (Mary Stuart) kapıları 7 günde aramadan 11 ve 7 görüntüleme getirdi (iki videoda doğrulandı, 1 Aralık): tanıdık ad tıklamayı taşır, aramayı arama niyeti taşır. Trafiğin ~%80'i ana sayfa.
+  - Kalan açıklamalar: videolar birbirini beslemiyor (bitiş ekranı payı %0,1) ve kitle kimliği dağınık. Şerit denemesi ikisini sınıyor (`analiz/tahminler.md` Ş1–Ş2, sonuç 13 Aralık).
+  - **Kanal denetimi (26 Kasım): ceza yok.** İhtar, kısıtlama, özgün olmayan içerik uyarısı yok; "değiştirilmiş içerik" ayarı gösterimi açıklamıyor. Kanalın haftalık gösterimi Sisifos'tan sonra her hafta yarıya yakın düşüyor (158 B → 64 B → 34 B); yeni videolar bu havuzda 48 saatte 2–3 B alıyor. Ayrıntı: `analiz/2026-11-26-narkissos-48saat.md`.
+  - Video video kayıt: `kanal/OLCUTLER_GECMIS.md` ve `analiz/`.
+

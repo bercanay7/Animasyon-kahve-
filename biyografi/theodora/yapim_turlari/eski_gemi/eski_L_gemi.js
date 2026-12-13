@@ -1,0 +1,11 @@
+function L_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v => x + v * k * f, sal = Math.sin(t * 1.1 + x) * 3 * k, g = o.g || 0;
+  const govde = I_P.sp([[X(-260), y - 40 * k + sal], [X(-200), y + 26 * k], [X(180), y + 26 * k], [X(300), y - 70 * k + sal], [X(250), y - 60 * k + sal], [X(-250), y - 52 * k + sal]], true, .6);
+  const s0 = [X(-210), y - 250 * k], s1 = [X(230), y - 520 * k], dx = X(-20), um = (-20 + 210) / 440, dTop = lerp(s0[1], s1[1], um) + 8 * k;
+  const direk = I_P.poly([[dx - 7 * k, y - 50 * k], [dx + 7 * k, y - 50 * k], [dx + 5 * k, dTop], [dx - 5 * k, dTop]]);
+  const n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * f, ny = Math.abs(n[1] / nl), w = 6 * k, seren = I_P.poly([[s0[0] - nx * w, s0[1] - ny * w], [s1[0] - nx * w, s1[1] - ny * w], [s1[0] + nx * w, s1[1] + ny * w], [s0[0] + nx * w, s0[1] + ny * w]]);
+  R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
+  const ust = [], alt = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u), th = (22 + 28 * g * Math.sin(Math.PI * u) + 4 * g * Math.sin(u * 9 + t * 3)) * k * (1 - .35 * Math.abs(u - .5)); ust.push([px + nx * w * .6, py + w * .6]); alt.push([px + nx * (w + th), py + w + th]); }
+  R.ton(I_P.sp([...ust, ...alt.reverse()], true, .6), o.v ?? .62, 1, { kw: 3 });   // sarılı yelken rulosu
+  for (let i = 1; i < 5; i++) { const u = i / 5, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); R.cizgi(I_P.poly([[px + nx * w * .6, py + w * .6], [px + nx * (w + 15 * k), py + w + 15 * k]], false), 2.2 * k, .28, .8 * (1 - g)); }   // bağlar (kabarınca gevşer)
+  if (o.iskele) { const ix = X(o.iskele.x ?? 130), iy = y - 40 * k, a = (o.iskele.a ?? -.16) + (o.iskele.kalk || 0) * .3, L = (o.iskele.L ?? 260) * k, ex = ix + Math.cos(a) * L * f, ey = iy - Math.sin(a) * L; R.ton(I_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), o.iskeleV ?? .32, 1, { kw: 3 }); }
+  return { X, dek: v => [X(v), y - (52 + (v + 250) / 500 * 8) * k + sal] }; }

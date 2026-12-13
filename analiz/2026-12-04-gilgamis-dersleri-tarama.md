@@ -29,3 +29,8 @@ Kaynak: `analiz/2026-12-04-gilgamis-48saat.md` (48. saat, ~125 izleyici; tek vid
 - **Marcus kancası düzeltilmeli** (yayına henüz girmedi; seri 13–25 Aralık). Öneri filozoflar serisinin sahibi sohbete iletilir: alıntıdan önce kimlik ya da "boya"nın ne olduğu. Ses yaması `mary-stuart/tools/yama_vo.py` ile tek cümle; kredi onayı gerekir.
 - Frankenstein yarın çıkıyor; dokunulmaz. 48. saatte (8 Aralık) 0:25–0:45 aralığı ayrıca okunur.
 - Ders 2 (uzun öğüt konuşması) için filozof bölümleri riskli: Stoacı sözler çok. Her bölümün 48. saatinde uzun alıntıların çevresi ayrıca okunur.
+
+## 7. gün notu (9 Aralık)
+- Ders 1 (kancada bağlamsız alıntı) duruyor: 7. günde de kancanın en dik yeri alıntı ve bilmece (0:14 %80 → 0:28 %63).
+- Ders 2 (uzun öğüt konuşması) zayıfladı: büyük örnekte Şamaş −6 → −2, Siduri −4. Aday listesinden düşer; ikinci bir videoda görülmeden yeniden açılmaz.
+- 48. saatteki 7:39–9:00 "nesne sahnesi yükselişi" gürültüymüş (7. günde düz).

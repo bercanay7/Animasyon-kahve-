@@ -1,0 +1,10 @@
+# Tur 1: ne değişti, neden (R1 eleştirisi Fable, yazım Opus)
+
+- Açılış eleştirmenin 10 satırına göre kuruldu: "saray kuşatılmış / kaçmak üzere / ayağa kalkıyor" kaynakta yoktu, çıkarıldı; kapak vaadi (sahne oyuncusu → imparatoriçe) 5. satıra, ~9. saniyeye çekildi; soyut "bedel" yerine "akşam olmadan on binlerce kişi ölecek"; ilk 60 sn'de tek özel ad (Theodora), Konstantinopolis ekran yazısına indi.
+- B bölümü sahneyle başlıyor (kumda oturan üç kız); "diz çökme" yerine kaynağın fiili "kuma oturuyor"; takım açıklaması sahnenin içine, Prokopios ikinci dakikaya ve "Theodora'dan nefret eden bir tarihçi" diye dürüstçe tanıtılıyor.
+- Kaynağa aykırı satırlar çıkarıldı ya da düzeltildi: G02 (iki yönde görüş), G11 (oda susuyor uydurmasıydı → Wars I.24.38), H02-H03 (Hypatios Yeşil iddiası çıkarıldı; Narses yalnız "bir kronikçiye göre" ve "Prokopios yazmıyor"), J08 (bölüm başlığı çevirmenin; asıl cümle SH 12), J09 (kitap kaybolmadı, basılmadı), C05 ("bildiğimiz" değil, "ona göre"). Kendi taslağımdaki "meydan bir an susuyor" da aynı nedenle silindi.
+- Tek soru: "gemiye biner miydin"; kapanışta aynı soru ağırlaşıyor (bedeli başkası ödeyecekse). "Ben" iki kez: kancada ve ölü sayısından sonra.
+- Eklenen olay sahneleri: darağacı ve kayık (K02), Jüstinyen'in İncil'i (K07), Belisarius'un açılmayan kapısı ve yıkıntılardan geçişi (K51, metinden doğrulandı), Gizli Tarih iddiaları ima düzeyinde (iblis K52, başsız imparator K53, tanrıça gibi eğilme K33, sahne yılları tek cümle), Dionysios sahnesi (K13), Kapadokyalı Ioannes tuzağı ve Antonina (K27, Belisarius bölümüne köprü), Novella 8 yemini (K56, metinden doğrulandı), Ravenna mozaiği (K29), Iustinus'un torba ekmekle gelişi ve Hipodrom'da imparator ilanı (K54).
+- Kullanıcının sorusu ("Ayasofya'yı bunlar mı yaptırdı?") I01'de doğrudan cevaplanıyor.
+- Kaynak dosyasına K51-K56 eklendi (Wars I.24.39-53, SH 12 iki pasaj, Justin I, Wars I.24.6, Novella 8).
+- Uzunluk: ~1.300 kelime ≈ 14 dk. Eleştirmen 1.750 istedi; kaynaklı somut sahne bitince dolgu yapılmadı. Sonraki tur bunu yeniden tartacak.

@@ -9,6 +9,7 @@ Yön: kullanıcının yön metni (`analiz/2026-11-24-shorts-yon-prompt.md`, Fabl
 | `narkissos/` | “Oğlum uzun yaşayacak mı?” → “Kendini tanımazsa.” (kâhin Tiresias) | “O benim.” (0:12) | 28,1 sn | filmin vazo planları, dikey mercekle; yüz ve yansıması üst üste |
 | `gilgamis/` | “Haydi: altı gün yedi gece uyumadan dur.” (Utnapiştim) | “uyku hemen bir sis gibi üstüne çöktü” (0:05) | 34,5 sn | dikey için yazılmış kil kabartma planları; yedi ekmek tablet satırları gibi üst üste |
 | `sokrates/` | “Sokrates'in eline zehir dolu bir kâse veriliyor. Kaçabilirdi. Kaçmadı.” (bedel; açılış sonuçla) | “Kâseyi dudaklarına götürdü ve sakin sakin içti.” (0:25) | 38,4 sn | dikey için yeniden kurulan vazo planları; filmin P070/P071/P077'si dikey kamerayla, öbürleri dikey için yazıldı |
+| `frankenstein/` | “Victor odadan kaçtı. Yaratığa ne bir ad verdi, ne bir söz söyledi.” (ihlal; açılış ihlalle) | kıvrım: “Elimi kaldırmadım.” (0:15) | 34,5 sn | dikey için yazılmış sihirli fener planları (filmin fener motoru 1080×1920 çekirdekle); 7 adım yapısı; son kare ilk kare |
 
 ## Hat (komutlar depo kökünden)
 ```bash
@@ -39,3 +40,8 @@ Kaynak fikir: Instagram "trial reels" sistemi (aynı gövde, çok sayıda açıl
 - **Her Shorts'tan önce 20 açılış adayı** yazılır (Fable ya da başkan); yapısı en farklı 3–5'i kalır (aynı cümlenin yazılışları değil: şartla, ihlalle, sonuçla, soruyla, sayıyla açılış). Ses önce filmin kaydından aranır; yoksa tek açılış cümlesi kullanıcı onayıyla seslendirilir.
 - **Yayına tek açılış çıkar.** Öğrenme Shorts'lar arası sırayla olur: her yeni Shorts bir açılış yapısını sınar, sonuç `analiz/tahminler.md`'ye yazılır. Karar oranla verilir (izlemeye devam eden, 20. ve 48. saat), görüntülemeyle değil; ~1 B izleyicide birkaç puanlık fark yok sayılır.
 - **Sıra:** soru (Narkissos, 24 Kasım) → şart (Narkissos 26 Kasım, Gılgamış 4 Aralık) → sonraki Shorts ihlalle ya da sonuçla açılır (ör. Gılgamış kaydında hazır: "Gılgamış oturdu ve uyku hemen bir sis gibi üstüne çöktü." / "Ölümü yenmeye gelen adam, bir uykuyu yenememişti.").
+
+## Yapı adayı: tutan kıssanın 7 adımı (7 Aralık; `analiz/2026-12-07-tutan-hikaye-anatomisi.md`)
+Kanca (çelişki, 1–2 cümle) → sahne (kim, nerede, ne istiyor; çatışma en geç 2. cümlede) → sayılı tırmanma (3 adım) → kıvrım (somut ayrıntı) → "X değildi, Y idi" düzeltmesi → ders imgeyle (en çok 2 örnek) → kapanış kancadaki kelimeye döner. Instagram kıssalarından (45–65 sn, 205 video); bizde sınanmadı. Sonraki Shorts bu sırayla kurulup S serisiyle karşılaştırılır.
+
+- **Bağımsız okuma (8 Aralık, Frankenstein'dan ders):** plan listesini görmemiş biri tam boy kareleri okur; en güçlü hassasiyet bulgusu (nehirde "çocuğa zarar" okuması) yalnız böyle görüldü. Her Shorts'ta yapılır.
