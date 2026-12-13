@@ -3,7 +3,10 @@
 13 Aralık 2026. Film 10:44,0 (644,0 sn); görüntü ve ses kilitli. Yükleme YouTube Studio'da bilgisayardan yapılır.
 
 ## Zamanlama (Europe/Istanbul)
-- **Yayın tarihi:** _(boş: merkez kullanıcıyla konuşacak)_
+- **Yayın tarihi: 5 Ocak 2027 salı, 18:00** (kullanıcının kararı, 13 Aralık; merkez mesajı "pazartesi" diyordu, 5 Ocak 2027 takvimde salı; Lale 2 Ocak'tan 72 saat sonra, ikinci seri 7 Ocak'ta).
+- **Oynatma listesi:** Tarihin Dönüm Noktaları ("Biyografiler" listesi ikinci bölüm çıkınca açılır).
+- **Ölçüm:** 48. saat **7 Ocak 17:30** (ikinci seriden önce), 7. gün **12 Ocak**. Hatırlatıcıları merkez kurar.
+- **Bağlantı:** 5 Ocak'ta Lale'nin bitiş ekranına ve sabit yorumuna Theodora eklenir.
 - Not (öneri değil, hatırlatma): `biyografi/ADAYLAR.md` Theodora için Ocak'ı yazıyor (Nika isyanının yıl dönümü 13–18 Ocak; 2027 Jüstinyen tahtının 1500. yılı). Tarih verilince 48. saat ve 7. gün ölçüm hatırlatıcıları kurulur; önceki videonun 48. saat ölçümü bu video yayına girmeden alınır.
 
 ## Dosyalar
@@ -18,9 +21,21 @@ Kapak dosyalarının son hâli ve test seti (küçültmeler, `odak.py`, rakip ak
 
 ## 1. Başlık
 
-**Seçilen (43 karakter):** `532'de Ayasofya Yandı. Gemiye Biner miydin?`
+**Seçilen (44 karakter, 13 Aralık, merkez yönlendirmesiyle):** `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`
 
-**Yedek (40):** `Ayasofya'yı Yakan İsyanda Kaçmayan Kadın`. Yalnız şu iki durumda: (a) yayın sırasında hemen önceki uzun videonun başlığı da kişisel "…mıydın? / …mısın?" sorusuyla bitiyorsa (aşağıda D6); (b) 48. saatte TO < %2 ve kapak A öndeyse yeniden paketleme. Yedekle kapak B "KAÇIŞ HAZIR" kullanılmaz ("kaç-" kökü tekrar eder); B'nin "GEMİLER HAZIR" sürümü ya da A kullanılır.
+Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes Alıyorsa Alır mısın?") "ad + sen-sorusu" kalıbında; ilk seçim de aynı kalıptaydı. Tavsiye gereği soru biçiminden çıkıldı.
+- **Kapı:** "Ayasofya" ikinci sözcükte, önde; "532'de" başlığı bugünkü haber ya da siyaset okumasından ayırır.
+- **Bakış:** filmin sorusu bedel. Başlık kararı söylemez, bedelin nereye düştüğünü söyler; "kim kaldı, neden Hipodrom?" merakını açar, cevabı (konsey, Theodora, kefen) saklar. "Kahraman imparatoriçe" övgüsü yok.
+- **Olgu:** eski Ayasofya 13–14 Ocak 532'de yandı; Hipodrom katliamı 18 Ocak (K04, K08). İkisi aynı ayaklanmanın iki ucu; "yandı … ödedi" sırası doğru.
+- **Kapakla:** A "SÖZ ONDA" ve B "O KALDI." ile ortak sözcük yok; kapak kimin kaldığını/sözün kimde olduğunu sorar, başlık bedeli söyler (kapak merak açar, başlık tamamlar).
+
+**Bu turda elenen soru olmayan adaylar (tek satır):**
+- `532'de Ayasofya Yandı, Saray Kaçmadı` (36): merkezin örneği; iyi, ama B "O KALDI." ile aynı şeyi (kalış) iki kez söyler, kapak merakı söner.
+- `Ayasofya Yandı, Saray Kaldı, Hipodrom Ödedi` (43): "Kaldı" kapak B ile aynı sözcük.
+- `532'de Ayasofya Yandı, Saray Kalmayı Seçti` (42): kararı ele verir, bedeli saklar; kahraman okumasına yakın.
+- `Ayasofya'yı Yakan İsyanda Kaçmayan Kadın` (40): kahraman-kadın övgüsüne yakın; "kadın" tek kapı.
+
+**Yedek (43):** `532'de Ayasofya Yandı. Gemiye Biner miydin?` (ilk seçim; soru kalıbı art arda gelmediği bir tarihte ya da 48. saatte TO < %2 ise yeniden paketleme için). Yedekle kapak A.
 
 ### Adaylar ve eleme
 Ölçütler (CLAUDE.md iş akışı 3): **H** kendi hayatından soru · **N** tek nefeste okunur · **T** cevabı yarı tahmin ettirir, ele vermez · **K** tanıdık kapı içinde ve önde · **B** bağlamsız anlaşılır · **≤45**. Karakter sayısı Python `len()`. Talep verisi `MERKEZ_KARARLARI.md` (12 Aralık): "ayasofya" ilk 10 medyanı 429 B (tek büyük kapı), "theodora" arama başka şeyle dolu, "nika isyanı" küçük ama niyete tam uyan uzun kuyruk.
@@ -112,7 +127,7 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 ## 4. Yükleme adımları
 1. Dosya adını `nika-isyani-ayasofya-532-theodora.mp4` yap (ana arama ifadesi önde), **Oluştur → Video yükle**.
 2. **Ayrıntılar:**
-   - Başlık: `532'de Ayasofya Yandı. Gemiye Biner miydin?` (D6 kontrolünden sonra; yukarıda).
+   - Başlık: `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi` (§1).
    - Açıklama: §2'deki kod bloğunun tamamı (ilk damga 0:00).
    - Küçük resim: `kapak/kapak_A.jpg`. **Test ve karşılaştır** ile ikinci `kapak/kapak_B.jpg`. Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
    - Oynatma listesi: **"Tarihin Dönüm Noktaları"**. (Biyografi serisi için ayrı liste açılırsa ona da eklenir; kullanıcının kararı.)
@@ -129,10 +144,12 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 - **Son kare (P150b, geniş, 10:31,9'dan):** gece limanı. Gemiler kıyıda, yelkenler sarılı; 10:34 civarında son gemi fenerinin ışığı suya düşer (P150b'nin tek sözcüksüz eylemi). Ekranda yazı yok. **Sağ üst çeyrek boş ve koyu (gece göğü):** iki öğe orada, üst üste; fenerin ışığını ve gemileri kapatmasın.
 - **Öğe 1, belirli video: "Aristoteles Kaçtı. Sokrates Kalmıştı."** Anlatım bir video adı vermiyor; bu yüzden filmin son sorusunun aynası seçildi: biri kaçtı, biri kaldı. Theodora'nın "kaçmanın zamanı değil"i ile Sokrates'in kalışı aynı soruyu soruyor. (Seçenek: aynı şeritten komşu video, Lale Çılgınlığı. Merkez seçer.)
 - **Öğe 2, oynatma listesi: "Tarihin Dönüm Noktaları".**
+- **Karar (kullanıcı ve merkez, 13 Aralık):** büyük öğe "Aristoteles Kaçtı. Sokrates Kalmıştı." (25 Aralık'ta yayında), ikinci öğe Tarihin Dönüm Noktaları listesi.
 - "Abone ol" öğesi eklenirse sağ üstün altına, gemilerin üstüne binmeyecek yere; alt üçte bir altyazının ve rıhtımın yeri.
 - Yükleme günü: bir önceki uzun videonun bitiş ekranına ve sabit yorumuna bu video eklenir (kanal kuralı).
 
 ## 6. Sabit yorum
+**Karar (13 Aralık):** sabit yorum Aristoteles videosuna bağlanır (son satıra bağlantı: "Aynı soruyu Aristoteles ve Sokrates için sorduk: …").
 ```
 Prokopios'a göre konseyde kaçış konuşulurken bir kadın "kaçmanın zamanı değil" dedi; gemiler limanda kaldı. Aynı gün Hipodrom'da, onun hesabıyla otuz binden fazla kişi öldü. Sen o odada olsan ne derdin: gidelim mi, kalalım mı? Hayatında, kalmanın bedelini başkasının ödediği bir karar verdin mi? Yaz.
 
