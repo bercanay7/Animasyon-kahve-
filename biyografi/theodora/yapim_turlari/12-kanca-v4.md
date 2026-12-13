@@ -45,3 +45,14 @@ Tarih: 13 Aralık 2026. Neon v3'ü okudu, merkez karede doğruladı. Neon'a gör
   1. **Süreklilik:** P007a'da yalnız üst sıra ve ortadaki küme vardı; P007b'de alt sırada yeni kümeler beliriyordu. P007a artık bütün kümeleri çiziyor, alt sıra genişte de dolu.
   2. **Spinadaki oval havuz** izle aynı açık tondaydı. Havuz koyu su tonu oldu (.40/.32), iz krem kaldı. Kare: `kareler/12/v5.jpg`.
 - **Durma ölçütü (merkez):** v5 ve v6 temiz geçerse kanca kapanır.
+
+## Neon v5 okuması → v6 (13 Aralık)
+- **Tutan:** havuz. Neon: "delik değil, spina üstünde mimari bir oyuk gibi doğal". Simge, renk, donuk an ve söz–görüntüde yeni bulgu yok.
+- **İki süreklilik bulgusu (merkez doğruladı):**
+  1. **Kümeler P007a → P007b arasında zıplıyordu.**
+     - Neden: P007a kümeleri `R.kat(4, .62)` paralaksıyla, kumu ise `.55` ile çiziyordu; P007b ikisini de 1 ile. Kamera değişince kümeler kum üstünde kayıyordu.
+     - Çözüm: P007a da `p1: true` ve kümeler `p 1`. Tek dünya koordinatı.
+     - Üst sıranın gri tonu sabit .55'lik ikinci duman perdesinden geliyordu; artık plan başından 1–4 sn içinde çekiliyor, kesmede ton sıçraması yok.
+     - Kareler: `kareler/12/v6_sureklilik.jpg`, 20,9 ve 21,3 sn aynı kümeler.
+  2. **P009 kuşbakışında tribün boştu.** Kaynağa göre kızlar halkın önüne çıkarılıyor; artık seyrek (ek sıra yok) ve soluk (.30) ama görünür kalabalık var. Kare: `kareler/12/v6_tribun.jpg`.
+- **Durma sayacı (merkez):** sıfırlandı; v6 ve v7 temiz geçmeli.

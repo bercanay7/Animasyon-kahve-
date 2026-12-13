@@ -88,10 +88,10 @@ const ORTA = HIPO.kume(900, 730, 7, 10.5, 777), ORTA_IZ = HIPO.tabanIz(900, 742,
 const IZ = { solar: true, cik: 380, izKat: 1, izP: .55, ustKat: 6, vIz: .88, izA: .9, izBlur: 2, pay: 2 };
 pa('P007a', 19.2, 'genis', (R, st) => { const t = st.t, h = ey(st, 'hipodrom', .8), b = ey(st, 'binlerce', .6), o = ey(st, 'olecek', .9, E.out2);
   R.havuz(760, 420, 1100, { kar: .35, isi: .12, renk: '255,226,180' }); R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
-  HIPO.tepe(R, t, { tribun: 'dolu', ekSira: b });
-  R.kat(4, .62, .7); for (const K of KUMELER) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });   // Neon v4: süreklilik, P007b ile aynı kümeler (alt sıra genişte de dolu)
+  HIPO.tepe(R, t, { tribun: 'dolu', ekSira: b, p1: true });   // Neon v5: tek dünya koordinatı (paralaks farkı kümeleri planlar arasında kaydırıyordu)
+  R.kat(4, 1, .7); for (const K of KUMELER) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });   // Neon v4: süreklilik, P007b ile aynı kümeler (alt sıra genişte de dolu)
   R.kat(4, .62, .7); R.koyu({ l: ORTA.paths }, { pay: 2, payA: .4 });
-  R.kat(5, .7, 0); HIPO.dumanPerde(R, t, 380, 820, 1 - h * .85); HIPO.dumanPerde(R, t * 1.3 + 4, 300, 560, .55, 17);   // şehrin yangınından arenaya akan duman (merkez kararı, tur 02 bulgu 3)
+  R.kat(5, 1, 0); HIPO.dumanPerde(R, t, 380, 820, 1 - h * .85); HIPO.dumanPerde(R, t * 1.3 + 4, 300, 560, .55 * (1 - .9 * clamp((st.t - st.at - 1) / 3)), 17);   // üst duman kamera yaklaştıkça çekilir (ton kesmede sıçramasın)   // şehrin yangınından arenaya akan duman (merkez kararı, tur 02 bulgu 3)
 }, { hipodrom: [1.5, [300, 380, 1300, 460]], binlerce: [2.8, [400, 260, 1200, 120]], olecek: [4.0, [900, 680, 460, 140]] },
   [[0, { x: 900, y: 520, z: .9 }], [1.1, { x: 900, y: 540, z: .96 }], [3.7, { x: 900, y: 580, z: 1.02 }], [4.0, { x: 900, y: 600, z: 1.04 }], [5.4, { x: 900, y: 660, z: 1.18 }, E.io2]]);
 // P007b (24,6-27,6) ayrıntı: aynı kadraj içeri itilmiş; `ölenlere`de duman şeridi çekilir, iz açılır
@@ -120,7 +120,7 @@ const UC = [[1056, 730], [1150, 752], [1205, 744]];
 const KIZ = { cins: 'k', yas: 0, donem: 'cocuk' };
 pa('P009', 30.85, 'genis', (R, st) => { const t = st.t, g = ey(st, 'otuz', .8);   // sesli: `yıl` ile `önce` 0,48 sn; gölge `otuz`da
   R.havuz(1100, 700, 900, { kar: .3, isi: .12, renk: '255,230,190' }); R.kenarIsik({ katlar: [4], d: 2, r: 900, a: .7, x: 700, y: 400 });
-  HIPO.tepe(R, t, { tribun: 'soluk' });
+  HIPO.tepe(R, t, { tribun: 'dolu', tribunV: .3, ekSira: 0 });   // Neon v5: kızlar halkın önüne çıkarıldı; kalabalık seyrek ve soluk ama görünür
   R.kat(4, .62, .4); const gr = R.g(); gr.save(); gr.fillStyle = 'rgba(40,26,14,.55)'; for (const [x, y] of UC) { const L = 64 * (.3 + 2.4 * g); gr.beginPath(); gr.ellipse(x + L * .55, y + 4, L * .62, 6.4, .12, 0, TAU); gr.fill(); } gr.restore();
   R.ton(YOL.rect(1030, 728, 52, 16), .5, 1, { kw: 2 });   // alçak taş
   R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); temasGolge(R, 1056, 734, 26, 5); temasGolge(R, 1150, 754, 24, 5); temasGolge(R, 1215, 747, 24, 5); dizKarin(R, 1150, 754, 70, -1, t, { pay: 2 }); kurdele(R, dizKalkik(R, 1205, 746, 72, 1, t, { pay: 2 }), 1);   // merkez (Neon sesli): üçü de oturur; Theodora yana bacaklı, kurdele onda   // Neon 2 (kritik): yan yana diz çökme okunmasın
