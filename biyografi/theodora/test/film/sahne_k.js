@@ -277,12 +277,12 @@ const K_MOZ = (() => { let D = null;
       if (Kv['inci' + b]) K_ust(R, Kv['inci' + b], K_rgb(mul([96, 88, 76], f), mul([232, 222, 200], f), o.yk ?? .5));
       if (Kv['bant' + b]) K_ust(R, Kv['bant' + b], K_rgb(mul([78, 62, 38], f), mul([118, 94, 58], f), o.tac || 0));   // bant soluk kalır (başın üstünde parlak yay yok); yalnız taşlar ışık alır
       if (Kv['tas' + b]) K_ust(R, Kv['tas' + b], K_rgb(mul([50, 30, 58], f), mul([124, 58, 150], f), o.tac || 0)); }
-    const bs = D.bos, ot = o.oturt || 0; if (bs && ot > 0) { const sc = lerp(3.4, 1, E.out2(ot)), dx = 40 * (1 - ot), dy = -46 * (1 - ot), M = new DOMMatrix().translate(bs.cx + dx, bs.cy + dy).scale(sc).translate(-bs.cx, -bs.cy), q = new Path2D();
-      q.moveTo(...bs.rc[0]); for (const c of bs.rc.slice(1)) q.lineTo(...c); q.closePath(); R.kat(2, 1, .9); K_ust(R, yolMat(q, M), K_rgb(K_rgb([60, 36, 70], [124, 58, 150], o.manto || 0).match(/\d+/g).map(Number), [168, 100, 196], 1 - E.in2(ot)), clamp(ot * 4)); }   // yerine oturan manto taşı (oturunca parlaklığı söner)
+    const bs = D.bos, ot = o.oturt || 0; if (bs && ot > 0) { const sc = lerp(4.6, 1, E.out2(ot)), dx = 30 * (1 - ot), dy = -36 * (1 - ot), M = new DOMMatrix().translate(bs.cx + dx, bs.cy + dy).scale(sc).translate(-bs.cx, -bs.cy), q = new Path2D();
+      q.moveTo(...bs.rc[0]); for (const c of bs.rc.slice(1)) q.lineTo(...c); q.closePath(); R.kat(2, 1, .9); K_ust(R, yolMat(q, M), K_rgb(K_rgb([60, 36, 70], [124, 58, 150], o.manto || 0).match(/\d+/g).map(Number), [226, 204, 232], 1 - E.in2(ot)), clamp(ot * 6)); if (ot < 1) R.isik(bs.cx, bs.cy, 60, .55 * (1 - ot)); }   // yerine oturan manto taşı (oturunca parlaklığı söner)
   }
   return { kur, ciz };
 })();
-pf('P138', (R, st) => { const t = st.t, B = K_B('P138'), lt = t - B, D = K_MOZ.kur(), yz = ey(st, 'yuzu', .32, E.out3), mo = ey(st, 'mozaik', .3, E.out3), se = ey(st, 'sehirde', .5, E.out3), tc = ey(st, 'tac', .35, E.out3), si = ey(st, 'sirtinda', .5, E.out3), gc = E.io2(clamp((lt - 2.85) / 1.1));
+pf('P138', (R, st) => { const t = st.t, B = K_B('P138'), lt = t - B, D = K_MOZ.kur(), yz = ey(st, 'yuzu', .32, E.out3), mo = ey(st, 'mozaik', .45, E.out2), se = ey(st, 'sehirde', .5, E.out3), tc = ey(st, 'tac', .35, E.out3), si = ey(st, 'sirtinda', .5, E.out3), gc = E.io2(clamp((lt - 2.85) / 1.1));
   const { ox, oy } = D, hx = lerp(lerp(ox + 90, ox + 20, yz) + 24 * Math.sin(t * .7), 980, gc), hy = lerp(lerp(oy + 250, oy - 40, yz), 600, gc);
   R.havuz(hx, hy, lerp(380, 1150, gc), { kar: lerp(.4, .34, gc), isi: lerp(.32, .16, gc), renk: '255,222,176' });
   K_MOZ.ciz(R, { yk: .45 + .55 * yz, oturt: mo, altin: se, tac: tc, manto: .12 + .88 * si });

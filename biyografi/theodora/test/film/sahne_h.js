@@ -327,7 +327,7 @@ pf('P102', (R, st) => { const t = st.t, lt = fT(t) - st.at, ju = ey(st, 'justiny
     const q = [H_P.sp([[x - w, y + s * 3], [x - w * .95, by + s * 2.6], [x - w * .55, by + s * 1.7], [x - s * .35, by + s * 1.45], [x + s * .35, by + s * 1.45], [x + w * .55, by + s * 1.7], [x + w * .95, by + s * 2.6], [x + w, y + s * 3]], true, .8), H_P.ell(hx, by + s * .6, s * .78, s * .92)];
     if (sopa != null) { const a = Math.sign(sopa) * Math.max(.4, Math.abs(sopa)), sx = x - f * w * .7, sy = by + s * 2.2, L = s * 3.6; q.push(H_P.poly([[sx - s * .12, sy], [sx + s * .12, sy], [sx + Math.sin(a) * L + s * .1, sy - Math.cos(a) * L], [sx + Math.sin(a) * L - s * .1, sy - Math.cos(a) * L]])); }
     return q; }) }, { pay: 4, payA: .55 });
-  for (const [bx, sg, i] of [[650, 1, 0], [610, 1, 1], [700, 1, 2], [1710, -1, 0], [1750, -1, 1], [1660, -1, 2]]) { const a = sg * lerp(.06 + i * .03, .38 + i * .05, E.out3(clamp((fT(t) - E_(st, 'iki') - i * .05) / .45))); H_mizrak(R, bx, 2100, 640 + i * 30, a, { w: 5, uL: 44, uw: 9 }); }
+  for (const [bx, sg, i] of [[650, 1, 0], [610, 1, 1], [700, 1, 2], [1710, -1, 0], [1750, -1, 1], [1660, -1, 2]]) { const a = sg * lerp(.06 + i * .03, .38 + i * .05, E.out3(clamp((fT(t) - E_(st, 'iki') - i * .05) / .45))); H_mizrak(R, bx, 2100, 770 + i * 25, a, { w: 5, uL: 44, uw: 9, pay: 4 }); }
 }, { justinyenin: [990, 230, 150, 250], kuzeni: [990, 230, 240, 250], tahttan: [1175, 270, 90, 120], indiriyor: [1100, 250, 230, 230], iki: [430, 1360, 1550, 420], sikisiyor: [600, 1450, 1200, 450] },
   [[0, { x: 1120, y: 360, z: 1.6 }], ['@indiriyor+0.72', { x: 1124, y: 366, z: 1.62 }, E.lin], ['@iki-0.55', { x: 1180, y: 1640, z: 1.72 }, E.io2], [1, { x: 1180, y: 1648, z: 1.76 }, E.lin]]);
 

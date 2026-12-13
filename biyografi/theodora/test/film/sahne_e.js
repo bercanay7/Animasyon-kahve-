@@ -294,7 +294,7 @@ pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, 
 }, { sali: [700, 340, 560, 160], gunu: [800, 780, 360, 170], yuz: [-300, -650, 1000, 900] },
   [[0, { x: 960, y: 640, z: 2.1 }], ['@sali', { x: 960, y: 625, z: 2.14 }, E.lin], ['@gunu+0.15', { x: 960, y: 640, z: 2.18 }, E.lin], ['@gunu+0.7', { x: 960, y: 170, z: .75 }, E.io2], [1, { x: 960, y: 130, z: .72 }, E.lin]]);
 
-// P052 (213,83; 4,54 sn) orta: iki tribün locaya dönük; flamalar eğik direklerde, alçakta. `imparatora`da loca örtüsü açılır, Jüstinyen (diadem, koyu chlamys, yanda yamuk tablion) ışığa çıkar;
+// P052 (213,83; 4,54 sn) orta: iki tribün locaya dönük (loca F_locaGovde: kemerli, merdivenli, örtülü; Neon v5: üçgen alınlıklı ayrı loca kalktı); flamalar eğik direklerde, alçakta. `imparatora`da loca örtüsü açılır, Jüstinyen (diadem, koyu chlamys, yanda yamuk tablion) ışığa çıkar;
 // `aynı`da iki tribünün flamaları aynı anda kalkar; `affet`te iki tribünde baş dalgası ayrı fazlarla locaya doğru geçer, açık yaylardan ses halkaları ilerler (eğilme yok)
 const E_LOCA = { x: 960, y: 470 };
 pf('P052', (R, st) => { const t = st.t, im = ey(st, 'imparatora', .6, E.io2), ay = ey(st, 'ayni', .45, E.out3), af = t - E_(st, 'affet'), lx = E_LOCA.x, ly = E_LOCA.y;
@@ -303,11 +303,12 @@ pf('P052', (R, st) => { const t = st.t, im = ey(st, 'imparatora', .6, E.io2), ay
   // karşı tribün (loca bu tribünün ortasında): soluk baş dokusu
   R.kat(1, .6, .3); R.ton(E_P.rect(-800, 120, 3600, 1400), .46, 1, { kenar: false }); for (let k = 0; k < 6; k++) R.ton(E_P.rect(-800, 150 + k * 60, 3600, 6), .38, 1, { kenar: false });
   { const fig = []; for (let k = 0; k < 6; k++) for (const F of figurSirasi([[-700, 190 + k * 60], [2700, 190 + k * 60]], 9 + k * .5, 520 + k, { sik: 2, yj: .4, bas: true, bosluk: .2 })) if (Math.abs(F.x - lx) > 250) fig.push(F); for (const F of fig) R.ton(F.P, .34, 1, { kenar: false }); } R.sis(.25, '220,206,180');
-  // loca: dolu taş blok + alçak alınlık; içi koyu; örtü iki yana açılır; parapet dolu taş
-  R.kat(2, .75, .5); R.ton(E_P.rect(lx - 230, ly - 330, 460, 330), .32, 1, { kw: 4 }); R.ton(E_P.poly([[lx - 260, ly - 330], [lx, ly - 390], [lx + 260, ly - 330]]), .36, 1, { kw: 3 }); R.ton(E_P.rect(lx - 180, ly - 280, 360, 230), lerp(.12, .42, im), 1, { kenar: false });
-  if (im > 0) D_just(R, { x: lx + 10, y: ly + 20, boy: 300, f: 1, basEgim: .03 * Math.sin(t * .9) }, { bant: lerp(.3, .62, im), tas: .14, isik: im });
+  // loca: TEK LOCA SETİ (F_locaGovde: kemerli üst, sol merdiven, taş blok; F/G/H'deki locayla aynı, ölçek 1,3). İçi `imparatora`da aydınlanır, örtü iki yana açılır;
+  // Jüstinyen tahtın SOLUNDA, sağa dönük (F_H dünyasındaki yeri: P066, P068, P069 ile aynı taraf ve yön)
+  const LS = 1.3; R.kat(2, .75, .5); F_locaGovde(R, { lx, lf: ly, s: LS, icV: lerp(.12, .42, im) }); F_taht(R, LS, lx + 40 * LS, ly);
+  if (im > 0) D_just(R, { x: lx - 70 * LS, y: ly, boy: F_H.boy * LS, f: 1, basEgim: .03 * Math.sin(t * .9) }, { bant: lerp(.3, .62, im), tas: .14, isik: im });
   for (const sg of [-1, 1]) { const a2 = im * 150, x0 = lx + sg * (a2 + 2), x1 = lx + sg * 182; if (Math.abs(x1 - x0) > 4) R.ton(E_P.poly([[x0, ly - 278], [x1, ly - 278], [x1, ly - 50], [x0 + sg * 6 * Math.sin(t * 1.3), ly - 50]]), .54, 1, { kw: 2 }); }
-  R.kat(3, .75, .5); R.ton(E_P.rect(lx - 250, ly - 70, 500, 100), .46, 1, { kw: 4 }); R.ton(E_P.rect(lx - 250, ly - 70, 500, 14), .6, 1, { kenar: false });   /* parapet figürün önünde (üst katman) */
+  R.kat(3, .75, .5); F_parapet(R, t, { lx, lf: ly, s: LS, kat: false });   /* parapet ve asılı örtü figürün önünde (üst katman) */
   // iki tribün önde (sol Yeşiller, sağ Maviler): kümeler; flamalar `aynı`da kalkar; `affet`te baş dalgası dıştan locaya doğru (iki yanda ayrı faz)
   const env = af > 0 ? E.out3(clamp(af / .15)) * clamp(1 - (af - .9) / .7) : 0, dalSol = x => env * (.55 + .45 * Math.sin(x * .012 - af * 7)), dalSag = x => env * (.55 + .45 * Math.sin(-x * .012 - af * 7 + 2));   /* `affet`te baş dalgası ilk karede, iki tribünde ayrı fazla locaya doğru */
   [[640, 22, 4], [790, 30, 5], [970, 40, 6]].forEach(([y, sz, kk], j) => { R.kat(kk, .85 + j * .1, .6);
