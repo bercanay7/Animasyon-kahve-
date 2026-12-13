@@ -405,8 +405,8 @@ pf('P143', (R, st) => { const t = st.t, ya = ey(st, 'yazdigi', .45, E.out3), te 
   R.ton(P.rect(270, 600, 1380, 180), lerp(.6, .93, ya), 1, { kw: 4 }); K_satirSoz(R, 330, 1600, 690, .2, .9, 7); K_sozYer(R, 690, .24, hu, 9);
   if (te > 0) { R.kat(3, 1, 0); for (const y of [340, 690]) K_dol(R, P.sp([[K_SOZX[0] - 30, y - 34], [K_SOZX[1] + 30, y - 34], [K_SOZX[1] + 40, y], [K_SOZX[1] + 30, y + 34], [K_SOZX[0] - 30, y + 34], [K_SOZX[0] - 40, y]], true, .7), 'rgba(255,238,196,1)', .7 * te * (1 - .5 * (y < 500 ? ti : hu)), 3); }
 }, { yazdigi: [270, 600, 600, 180], tek: [850, 290, 260, 450], tiranlik: [860, 300, 230, 80], hukumdarlik: [860, 650, 230, 80] },
-  [[0, { x: 960, y: 520, z: 1.02 }], [1, { x: 966, y: 516, z: 1.07 }, E.lin]],
-  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 170, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 810, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
+  [[0, { x: 960, y: 584, z: 1.02 }], [1, { x: 966, y: 577, z: 1.07 }, E.lin]],   /* iki şerit birlikte ekranda ~40 px yukarı (v7): alt yazı şeridin altında boşlukla */
+  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 108, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 816, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
 
 // ── okurun masası (KODEKS-MASA bugün kipi; P128'in masası): duvar, pencere (kayıtsız düz cam), masa, lamba (kısa kalın gövde + koni abajur; kol yok), not fişleri, açık kitap.
 // Kitabın iki sayfası P144b'nin sahnesidir: solda tiran, sağda Theodora; iki kâğıt kesik `yana`da oluğun üstünde birleşir. o: { lamba, ku sur yapışması, ti kalkan ışığı, ya birleşme } ──

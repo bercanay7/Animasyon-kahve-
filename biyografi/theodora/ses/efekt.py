@@ -99,7 +99,8 @@ def metal(v=.5, f=520, d=1.2):
     t = T(d); s = sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * (4 + 3 * r)) for a, r in ((1, 1), (.6, 2.76), (.45, 5.4), (.3, 8.93)))
     return (s + bant(rng.standard_normal(len(t)), 2000, 9000) * np.exp(-t * 80) * .6) * v * .4
 def tunc_kapi(v=.6):
-    t = T(3.0); s = sum(a * np.sin(2 * np.pi * 95 * r * t + r) * np.exp(-t * (1.2 + .5 * r)) for a, r in ((1, 1), (.5, 1.47), (.4, 2.09), (.3, 2.56), (.2, 3.9)))
+    # kısa tunç tınısı (çabuk söner: çan çağrışımı olmasın), üstünde ağır kanat gümbürtüsü
+    t = T(3.0); s = sum(a * np.sin(2 * np.pi * 95 * r * t + r) * np.exp(-t * (5 + 2 * r)) for a, r in ((1, 1), (.5, 1.47), (.4, 2.09), (.3, 2.56), (.2, 3.9)))
     k = kapi(.6); k = np.pad(k, (0, max(0, len(t) - len(k))))[:len(t)]
     return (s * .35 + k) * v
 def sikke(v=.4, n=3):

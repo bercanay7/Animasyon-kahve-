@@ -262,7 +262,7 @@ pf('P038', (R, st) => { const t = st.t, lt = t - st.at, ka = ey(st, 'karisi', .3
 // P039 (158,07; 5,24 sn) geniş: BİZANS oda; sağda iki kısa sürgülü tek kanatlı kapı, solda ayakta imparatoriçe: iki engel aynı karede; ışık şeridi baştan kayıyor. `engel`de kapı ve imparatoriçe koyudan açığa çıkar;
 // `ölüyor`da imparatoriçenin kâğıdı tabanına yatar (KAGIT.yat, 0,5 sn; Sabit 4), yerinde tek parça açık taban izi; `yasa`da iki sürgü kanattan döşemeye düşer, paralel ve yatık kalır (çaprazlanmaz)
 const D_EU = { x: 520, y: 900, boy: 380 };
-const D_EU_IZ = HIPO.tabanIz(D_EU.x + 10, D_EU.y - 2, 70, 11, 23);
+const D_EU_IZ = HIPO.tabanIz(D_EU.x - 130, D_EU.y - 2, 110, 11, 23);   /* v10: iz yatan gövdenin altında (ayak ucundan sağa taşan krem çubuk kalktı) */
 pf('P039', (R, st) => { const t = st.t, lt = t - st.at, en = ey(st, 'engel', .6), ol = ey(st, 'oluyor', .5, E.lin), ys = ey(st, 'yasa', .5, E.in2), { x, y, boy } = D_EU;
   R.havuz(960, 520, lerp(560, 1300, en), { kar: lerp(.72, .4, en), isi: .14, renk: '255,224,176' }); R.kenarIsik({ katlar: [3], d: 3, r: 1200, a: .3 + .5 * en, x: 960, y: 260 });
   R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 900, tohum: 9 }); { const g = R.g(); g.save(); g.globalAlpha = .14; g.fillStyle = 'rgb(255,240,210)'; const sx = 300 + lt * 70; g.beginPath(); g.moveTo(sx, 170); g.lineTo(sx + 200, 170); g.lineTo(sx + 520, 1200); g.lineTo(sx + 320, 1200); g.closePath(); g.fill(); g.restore(); }   // kayan ışık şeridi
@@ -274,7 +274,7 @@ pf('P039', (R, st) => { const t = st.t, lt = t - st.at, en = ey(st, 'engel', .6)
   if (ol <= 0) D_euph(R, EU, { tas: .14 });
   else {   /* v9 (merkez): dikey çökme yok (taç kulp, pelerin çan okunuyordu); P108'in devrilme dili: bütün gövde taç ve pelerinle birlikte ayak ucundan yana döner, yerde siluet kalır; taban izi */
     const kk = E.out2(ol), M = new DOMMatrix().translate(x, y).scale(1, lerp(1, .7, kk)).rotate(-88 * kk).translate(-x, -y);
-    R.kat(1, 1, 0); R.ton(D_EU_IZ, .9, E.out2(clamp(ol * 1.4)), { kw: 2 });
+    R.kat(1, 1, 0); R.ton(D_EU_IZ, .9, E.out2(clamp((ol - .6) / .4)), { kw: 2 });   /* iz gövde üstüne inerken belirir */
     R.kat(3, 1, .7); R.koyu({ l: kl.map(q => yolMat(q, M)) }, { pay: 3, payA: .55 }); D_okre(R, yolMat(k.ustAcik.l[0], M), 1, true); }
 }, { engel: [300, 300, 1400, 640], oluyor: [400, 440, 260, 480], yasa: [1300, 420, 300, 520] },
   [[0, { x: 960, y: 560, z: 1 }], ['@engel', { x: 960, y: 560, z: 1.03 }], ['@oluyor-0.35', { x: 900, y: 580, z: 1.07 }], ['@oluyor', { x: 898, y: 580, z: 1.075 }, E.out3], ['@yasa', { x: 920, y: 580, z: 1.08 }], [1, { x: 930, y: 578, z: 1.09 }]]);
