@@ -87,3 +87,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Ortadan simetrik kırılan yatay kalas + iki paralel direk:** büyük "M" harfi okunur; kırılma asimetrik.
 - **Çift çemberli düz daire (tek başına):** kalkan değil ayna ya da büyüteç okunur; bordür, umbo ve kayışla kalkan olur.
 - **İç içe ters yamuk mühür:** saksı ya da kova okunur; mühür düzensiz kenarlı yuvarlak balmumu.
+- (Theodora E–F v2, Neon, 13 Aralık) **Yıkıntıda düz çizgili ayrık kalas ve direkler:** harf ya da rakam okunur ("L7", "M"). Yıkıntı kısa, üst üste düzensiz parçalar + toz; direkte asılı kalan ip küçük darağacı okunur.
+- **Uzatılan kol düz dikdörtgen çubuk olunca:** kiriş ya da "T" profili okunur; kol omuzdan yukarı çıkıp eğriyle iner.
