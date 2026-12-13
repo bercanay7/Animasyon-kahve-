@@ -13,6 +13,7 @@ Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), il
 | Gılgamış | 48. saat (7. gün 9 Ara) | "Dört bin yıllık bir destanda bir kral, ölüme karşı aradığını buldu, eline aldı… ve bir yılana kaptırdı." | 17 | 7,6 sn (tek cümle) | 79 | **57** | −22 | %53,8 |
 | Dune Mesihi | 48. saat (11 Ara; 7. gün 16 Ara) | "Bu adam kör." | 3 | 4,7 sn (iki cümle; ikincisi iki noktalı) | 70 | **57** | −13 | %42,7 |
 | Frankenstein | 48. saat (7. gün 13 Ara) | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 10,9 sn (tek cümle) | 71 | **48** | −23 | %74,0 |
+| Ölümsüzlük | 48. saat (13 Ara; 7. gün 18 Ara) | "Bir salyangoz seni kovalıyor." | 4 | ~2 sn (iki kısa cümle izliyor) | 84,5 | **69** | −16 | %74,8 |
 
 ## Okuma
 - **Ayıran tek şey ilk cümlenin uzunluğu ve biçimi.** Tutan üçünün ilk cümlesi 3–7 kelime, ≤ 2,5 sn'de biten tek bir görüntü ya da soru ("Bir kale yanıyor."). Düşen üçünün ilk cümlesi 17–30 kelime, 7,5–11 sn süren, araya "…" ya da iki nokta giren tek bir uzun cümle; izleyici neye baktığını cümle bitene kadar bilmiyor.
