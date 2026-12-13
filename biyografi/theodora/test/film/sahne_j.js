@@ -241,7 +241,7 @@ pf('P124', (R, st) => { const t = st.t, lt = t - st.at, du = ey(st, 'duydugunu',
 // (hale yok: yatay halka ya da yay yok); `yerine`de kandil yeniden yanar, figür bütün görünür ═══
 const J_TX = 430, J_KX = 1420;
 pf('P125', (R, st) => { const t = st.t, lt = t - st.at, ka = ey(st, 'kalkip', .35, E.out2), K = E_(st, 'kalkip') - st.at, ba = ey(st, 'basi', .4, E.out2), kb = ey(st, 'kaybolmus', .45, E.out2), ye = ey(st, 'yerine', .4, E.out2);
-  const KB = E_(st, 'kaybolmus') - st.at, son = kb * (1 - ey(st, 'yerine', .3, E.out2)), oda = kb * (1 - E.io2(clamp((lt - KB - .8) / .4))), yat = ba * (1 - kb) * 1.15 + ye * .1, P = J_P;
+  const KB = E_(st, 'kaybolmus') - st.at, son = ey(st, 'kaybolmus', .3, E.out2) * (1 - ey(st, 'yerine', .3, E.out2)), oda = kb * (1 - E.io2(clamp((lt - KB - .8) / .4))), yat = ba * (1 - kb) * 1.15 + ye * .1, P = J_P;
   R.palet('gece'); R.havuz(J_KX, 420, lerp(1500, 1150, oda), { kar: lerp(.5, .66, oda), isi: .2, renk: '255,190,110' });
   R.kat(0, .8, 0); BIZANS.oda(R, t, { zy: 880, tohum: 17 });
   // koridor: sağa doğru kararan kesim (kandilin ötesi)
@@ -254,12 +254,13 @@ pf('P125', (R, st) => { const t = st.t, lt = t - st.at, ka = ey(st, 'kalkip', .3
   // taht (solda) + boş tahtta dik ışık yarığı (yalnız karanlıkta)
   R.kat(2, .9, .6); const S = 400, oy = 880 - .3 * S * KISI.yt('boyK', JUST.yas) + 10; BIZANS.taht(R, J_TX, 880, .62, oy, 1);
   // imparator: tahtta oturur; `kalkıp`ta kalkar ve sağa yürür
-  R.kat(3, 1, .7); { const u = clamp((lt - K - .25) / (E_(st, 'yerine') - st.at - K + .2)), w = G_yuru(J_TX + 40, 1180, u, S);
+  R.kat(3, 1, .7 * (1 - son)); { const u = clamp((lt - K - .25) / (E_(st, 'yerine') - st.at - K + .2)), w = G_yuru(J_TX + 40, 1180, u, S);
     if (ka < .5) D_just(R, { x: J_TX, y: 868 - 30 * ka, boy: S, f: 1, poz: 'otur', basEgim: .05 });
     else D_just(R, { x: w.x, y: 880, boy: S, f: 1, poz: w.poz, faz: w.faz, go: w.go, basEgim: .06 }); }
+  if (son > .01) R.sis(.93 * son, '66,61,60');   /* figür bütün olarak söner: siluet, iç çizgi ve kesim payı birlikte koridorun tonuna çekilir (~0,1 görünürlük); baş ayrı değil */
   // karanlık: kandil sönünce bütün koridor (figür dahil) karanlığa gömülür
   R.kat(5, 1, 0); J_dol(R, P.rect(-400, -300, 2700, 1700), 'rgb(8,6,8)', 0, .3 * oda);   /* oda yalnız yarım ton kararır (en çok ~1,2 sn); kandil ve duvar görünür */
-  { const u = clamp((lt - K - .25) / (E_(st, 'yerine') - st.at - K + .2)), fx = G_yuru(J_TX + 40, 1180, u, S).x; J_dol(R, P.sp([[fx - 170, 400], [fx + 150, 380], [fx + 190, 640], [fx + 150, 930], [fx - 180, 940], [fx - 210, 650]], true, .7), 'rgb(22,18,20)', 40, .97 * son); }   /* figür koridorun gölgesine karışır: bütün beden birden (baş ayrı değil); başın yerinde ışık yok */
+  { const u = clamp((lt - K - .25) / (E_(st, 'yerine') - st.at - K + .2)), fx = G_yuru(J_TX + 40, 1180, u, S).x, g = R.g(); if (son > .01) { R.ton(P.rect(0, 0, 1, 1), .5, 0); g.save(); const gr = g.createRadialGradient(fx, 640, 60, fx, 640, 620); gr.addColorStop(0, `rgba(10,8,10,${(.28 * son).toFixed(3)})`); gr.addColorStop(1, 'rgba(10,8,10,0)'); g.fillStyle = gr; g.fillRect(fx - 640, 0, 1280, 1300); g.restore(); } }   /* figürün çevresinde duvar ışığı geniş, yumuşak düşer (ayrı şekil yok) */
   R.kat(6, .9, 0); if (son > .02) { J_dol(R, P.rect(J_TX - 90, oy - 250, 130, 380), 'rgba(214,190,150,1)', 24, .22 * son);   /* boş taht soluk ışıkta (ışık sütunu yok) */ }
   J_kayit(R, t, 1, { tohum: 15 });
 }, { kalkip: [340, 520, 300, 380], basi: [1360, 440, 140, 140], kaybolmus: [650, 400, 340, 520], yerine: [940, 420, 300, 480] },

@@ -183,7 +183,7 @@ const I_IC = { zy: 780, dx: 960, dyy: 470, drx: 600, dry: 300 };
 // yakın küme (iniş): omuz altından kırpılır (baş kadraj dışında), farklı yönlere bakar, aralar eşit değil. [x, ayak y, boy, f, yaş, cins]
 // yakın küme (merkez v3: omuz altı gövde başsız beden okunuyordu): diz üstü ölçek, başlar kadrajda, sırttan/yandan yüzsüz figürler; aralar boşluklu. [x, ayak y, boy, yön, cins]
 const I_YAK = [[830, 2090, 640, 1, 'e'], [1110, 2110, 620, -1, 'k'], [1570, 2085, 650, 1, 'k'], [1950, 2100, 630, -1, 'e']];
-const I_BOS = [[1340, 1440, 2160, 170], [1770, 1430, 2160, 160]];   /* boş kalan yerler (yırtık kenarlı dikey kâğıt; figür biçimi değil) */
+const I_BOS = [[1340, 1150, 2160, 170], [1770, 1150, 2160, 160]];   /* boş kalan yerler (yırtık kenarlı dikey kâğıt; figür biçimi değil) */
 const I_bosYol = ([x, y0, y1, w], tohum) => { const r = rng(tohum), L = [], Rr = []; for (let i = 0; i <= 12; i++) { const y = lerp(y0, y1, i / 12); L.push([x - w / 2 + (r() - .5) * 26, y]); Rr.push([x + w / 2 + (r() - .5) * 26, y]); } return I_P.poly([...L, ...Rr.reverse()]); };
 function I_ic537(R, t, o = {}) { const { zy, dx, dyy, drx, dry } = I_IC;
   R.kat(0, .4, 0); R.ton(I_P.rect(-1400, -1200, 4800, 3800), .34, 1, { kenar: false });   /* sepya kâğıt (P112-P113 ile aynı aile; altın palet kalktı) */
@@ -221,13 +221,13 @@ pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .35, E.out2), du = e
   // ışık zerreleri (dönen toz)
   R.kat(5, 1, 0); { const r = rng(1145); for (let i = 0; i < 40; i++) { const u = (r() + t * (.03 + r() * .03)) % 1, x = 220 + u * 1100, y = 600 + u * 360 + Math.sin(t * .8 + i) * 24 + r() * 80; R.ton(I_P.ell(x, y, 2.6, 2.6), .95, .7, { kenar: false }); } }
   // yakın küme: aralıklar (önce döşeme; `ihtimalle`de gölgeye çekilir; `Hipodrom'da` kum tonu ve dokusu aşağıdan yukarı dolar)
-  R.kat(6, 1, 0); I_BOS.forEach((b, i) => { const P = I_bosYol(b, 1150 + i); if (ih > 0) R.ton(P, .3, .85 * ih, { kenar: false });
+  R.kat(6, 1, 0); I_BOS.forEach((b, i) => { const P = I_bosYol(b, 1150 + i); if (ih > 0) R.ton(P, .4, .6 * ih, { kenar: false });
     if (hp > 0) { const ust = lerp(b[2], b[1], hp); R.klipYol(I_P.rect(b[0] - 120, ust, 240, b[2] - ust + 40)); R.ton(P, .74, 1, { kenar: false }); const r = rng(1160 + i); for (let k = 0; k < 22; k++) { const y = lerp(b[1], b[2], r()), x = b[0] + (r() - .5) * b[3] * .8, L = 14 + r() * 26; R.cizgi(I_P.poly([[x - L / 2, y], [x + L / 2, y + 1]], false), 1.6, .62, .6); } R.klipBitir(); } });
   // yakın figürler (omuz altı kadraj; yüzsüz; baş kadraj dışında kalır)
   R.kat(7, 1, .7); const fig = I_YAK.map(([x, y, boy, f, cins], i) => { const k = KISI.yap({ cins, yas: .4 + i * .1, donem: '532', x, y, boy, f, poz: 'dur', ruzgar: .08 * Math.sin(t * .9 + i * 1.3), basEgim: .05 * Math.sin(t * .6 + i * 1.7) + (i % 2 ? .04 : -.03) }); R.koyu(k.koyu, { pay: 3, payA: .45 }); return k; });   /* iç çizgi yok */
   // `kadar`da ışık şeridi figürlerin omuzlarına kayar (yalnız figürlerin içinde; aralıklara değmez); `kaybetmişti`de geri çekilir
   const ls = ka * (1 - kb); if (ls > 0) { const U = new Path2D(); for (const k of fig) for (const q of k.koyu.l) U.addPath(q); R.klipYol(U); const off = -900 * (1 - E.out3(ka)) - 900 * kb;
-    const gr = I_GR.createLinearGradient(0, 1460, 0, 1760); gr.addColorStop(0, 'rgba(232,190,124,.62)'); gr.addColorStop(1, 'rgba(232,190,124,0)'); D_ust(R, I_P.poly([[200 + off, 1400], [2400 + off, 1400], [2400 + off, 1700], [200 + off, 1780]]), gr, ls); R.klipBitir(); }   /* yumuşak alt kenar (degrade) */
+    const gr = I_GR.createLinearGradient(0, 1570, 0, 1830); gr.addColorStop(0, 'rgba(232,190,124,0)'); gr.addColorStop(.3, 'rgba(232,190,124,.55)'); gr.addColorStop(1, 'rgba(232,190,124,0)'); D_ust(R, I_P.poly([[200 + off, 1570], [2400 + off, 1570], [2400 + off, 1760], [200 + off, 1840]]), gr, ls);   /* yalnız omuz-sırt; baş ışık almaz (hale okunmasın) */ R.klipBitir(); }   /* yumuşak alt kenar (degrade) */
 }, { gunu: [100, 800, 1720, 200], duranlarin: [700, 640, 700, 340], ihtimalle: [1240, 1440, 620, 500], kadar: [740, 1440, 1240, 300], hipodromda: [1240, 1700, 620, 240], kaybetmisti: [740, 1440, 1240, 300] },
   [[0, { x: 960, y: 560, z: 1.0 }], ['@duranlarin+0.2', { x: 962, y: 590, z: 1.04 }, E.lin], ['@ihtimalle-0.8', { x: 1310, y: 1600, z: 1.6 }, E.io2], [1, { x: 1316, y: 1606, z: 1.65 }, E.lin]],
   { tr: { type: 'I_geri', dur: .4 } });
@@ -259,10 +259,10 @@ pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G >
   R.havuz(1300, 460, 1500, { kar: .28, isi: .14, renk: '255,226,180' });
   L_liman(R, t, { zy: 580 });
   R.kat(2, .6, 0); for (const [x, s2] of [[300, .8], [1200, .9]]) for (let i = 0; i < 10; i++) okre(R, I_P.ell(x + Math.sin(t * 2 + i) * 14, 620 + i * 22 + i * i, Math.max(6, (70 - i * 4) * s2), 2.6), Math.max(0, .55 - i * .05));
-  R.kat(3, .75, .5); L_gemi(R, 380 + 4 * itme, 640, 80, t, { g: gk, v: .5 }); L_gemi(R, 820 + 5 * itme, 650, 95, t, { g: gk, v: .5 });
+  R.kat(3, .75, .5); L_gemi(R, 380 + 4 * itme, 640, 80, t, { g: gk, v: .36 }); L_gemi(R, 820 + 5 * itme, 650, 95, t, { g: gk, v: .36 });
   R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .4, 1, { kw: 5 }); R.ton(I_P.rect(1180, 900, 1420, 16), .52, 1, { kenar: false });   // taş rıhtım
   for (const bx of [1760, 1990]) R.ton(I_P.poly([[bx - 16, 912], [bx + 16, 912], [bx + 12, 884], [bx - 12, 884]]), .2, 1, { kw: 2 });   // alçak babalar
-  R.kat(5, 1, .7); const G1 = L_gemi(R, 1040 + 9 * itme, 860, 150, t, { g: gk, v: .5, iskele: { x: 130, L: 300 } });
+  R.kat(5, 1, .7); const G1 = L_gemi(R, 1040 + 9 * itme, 860, 150, t, { g: gk, v: .36, iskele: { x: 130, L: 300 } });
   // halatlar (pruvadan ve kıçtan rıhtım babalarına): `kaldı`da gerilir
   R.kat(5, 1, 0); { const [ax, ay] = G1.dek(250), [bx, by] = G1.dek(170); L_halat(R, ax, ay, 1760, 888, ka); L_halat(R, bx, by, 1990, 890, ka); }
 }, { gemileri: [180, 40, 900, 380], kaldi: [1460, 690, 560, 230] },
@@ -276,7 +276,7 @@ function L_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v 
   const direk = I_P.poly([[dx - 7 * k, y - 50 * k], [dx + 7 * k, y - 50 * k], [dx + 5 * k, dTop], [dx - 5 * k, dTop]]);
   const n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * f, ny = Math.abs(n[1] / nl), w = 6 * k, seren = I_P.poly([[s0[0] - nx * w, s0[1] - ny * w], [s1[0] - nx * w, s1[1] - ny * w], [s1[0] + nx * w, s1[1] + ny * w], [s0[0] + nx * w, s0[1] + ny * w]]);
   R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
-  const ust = [], alt = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u), th = (13 + 10 * g * Math.sin(Math.PI * u) + 2 * g * Math.sin(u * 9 + t * 3)) * k * (1 - .35 * Math.abs(u - .5)); ust.push([px + nx * w * .6, py + w * .6]); alt.push([px + nx * (w + th), py + w + th]); }
+  const ust = [], alt = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u), th = (22 + 16 * g * Math.sin(Math.PI * u) + 3 * g * Math.sin(u * 9 + t * 3)) * k * (1 - .35 * Math.abs(u - .5)); ust.push([px + nx * w * .6, py + w * .6]); alt.push([px + nx * (w + th), py + w + th]); }
   R.ton(I_P.sp([...ust, ...alt.reverse()], true, .6), o.v ?? .62, 1, { kw: 3 });   // sarılı yelken rulosu
   for (let i = 1; i < 5; i++) { const u = i / 5, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); R.cizgi(I_P.poly([[px + nx * w * .6, py + w * .6], [px + nx * (w + 15 * k), py + w + 15 * k]], false), 2.2 * k, .28, .8 * (1 - g)); }   // bağlar (kabarınca gevşer)
   if (o.iskele) { const ix = X(o.iskele.x ?? 130), iy = y - 40 * k, a = (o.iskele.a ?? -.16) + (o.iskele.kalk || 0) * .3, L = (o.iskele.L ?? 260) * k, ex = ix + Math.cos(a) * L * f, ey = iy - Math.sin(a) * L; R.ton(I_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), o.iskeleV ?? .32, 1, { kw: 3 }); }
@@ -365,15 +365,15 @@ pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .45, E.lin), gm
 
 // P150b (631,87; 5,28 sn) geniş, bitiş ekranı: gece limanı genişte (P002'nin kadrajı); üç gemi, öndekinin feneri yanık; şehirde pencereler; su kıpırdar.
 // Bitiş kartları için gökte iki yan alan boş (sol ve sağ üst yarı); y > 880 bandına yazı yok. Sözcüksüz eylem 2,6 sn'de: son geminin fenerinin ışığı suya düşer.
-pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.6) / .3), fx = 1040 + 150 * 1.5, fy = 840 - 56 * 1.5;
+pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.6) / .3), fx = 880 + 150 * 1.5, fy = 840 - 56 * 1.5;
   R.havuz(fx, fy - 40, 1000, { kar: .45, isi: .12, renk: '255,206,140', parla: { x: fx, y: fy - 58, r: 70, a: .45 } });
   L_liman(R, t, { zy: 580, gece: true, pen: 1, bulutX1: 1150 });   /* sağ üst çeyrek bitiş kartlarına boş ve sakin */
-  R.kat(3, .75, .5); L_gemi(R, 380, 640, 80, t, { v: .3 }); L_gemi(R, 820, 650, 95, t, { v: .3 });
+  R.kat(3, .75, .5); L_gemi(R, 360, 640, 80, t, { v: .3 }); L_gemi(R, 760, 650, 95, t, { v: .3 });
   R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .26, 1, { kw: 3 }); R.ton(I_P.rect(1180, 900, 1420, 16), .36, 1, { kenar: false });
-  R.kat(5, 1, .7); L_gemi(R, 1040, 840, 150, t, { v: .3, iskele: { x: 130, L: 300 }, iskeleV: .3 });
+  R.kat(5, 1, .7); L_gemi(R, 880, 840, 150, t, { v: .3, iskele: { x: 130, L: 300 }, iskeleV: .3 });   /* sağ üst çeyrek kartlara boş: seren ucu x ≈ 1225 */
   R.kat(5, 1, .4); L_fener(R, fx, fy, 1.0, 1, t);
   // 2,6 sn: fenerin ışığı suya düşer (gövdenin önünde, dalgayla kırılan dikey yansıma)
   R.kat(6, 1, 0); if (su > 0) for (let i = 0; i < 9; i++) okre(R, I_P.ell(fx - 30 + Math.sin(t * 2.2 + i) * 10, 905 + i * 16, Math.max(6, (52 - i * 3) * E.out2(su)), 3.4), Math.max(0, .95 - i * .07));
-}, { fener: [[1150, 860, 220, 200], 2.6] },
+}, { fener: [[990, 860, 220, 200], 2.6] },
   [[0, { x: 1000, y: 560, z: 1.0 }], [2.4, { x: 980, y: 560, z: 1.1 }, E.lin]],   /* anahtar plan süresinin 2,4 katında: DUR uzayınca kamera çok yavaş sürer */
-  { ust: (ctx, st) => { const k = clamp((st.t - (st.at + st.d - 1)) / 1); if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(0,0,0,${E.io2(k)})`; ctx.fillRect(0, 0, DW, DH); ctx.restore(); } });   /* son 1 sn yavaş kararma (st.d: planın gerçek süresi) */
+  { ust: (ctx, st) => { const B0 = +(new URLSearchParams(location.search).get('bas') || 0), son = st.end > st.at ? st.end : B0 + window.DUR, k = clamp((st.t - (son - 1)) / 1);   /* kısmi render'da DUR göreli: mutlak sona çevrilir */ if (k <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(0,0,0,${E.io2(k)})`; ctx.fillRect(0, 0, DW, DH); ctx.restore(); } });   /* son 1 sn yavaş kararma (st.d: planın gerçek süresi) */

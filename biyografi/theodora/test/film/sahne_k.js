@@ -360,7 +360,7 @@ pf('P142', (R, st) => { const t = st.t, B = K_B('P142'), lt = fT(t) - B, so = ey
   { const r = rng(17); for (let j = 0; j < 4; j++) { const y = 566 + j * 130; for (let i = 0; i < 9; i++) { const x = -700 + i * 330 + (j % 2) * 165; R.ton(P.rect(x + 5, y + 5, 320, 120), .46 + (r() - .5) * .08, 1, { kw: 3 }); } } }
   // dost (solda; yüzsüz profil, omuz ve yen ağzı; ilk saniyeden yarım adım içeri eğilir)
   R.kat(2, 1, .7); { const k = KISI.yap({ cins: 'e', yas: .66, donem: '532', sac: 'kisa', x: lerp(360, 470, ds), y: 1760, boy: 1560, f: 1, basEgim: lerp(.02, .1, so) }); R.koyu(k.koyu, { payA: .5 }); if (k.ic.l.length) R.ic(k.ic, 5);
-    const [ox, oy] = k.omuz, mx = ox + k.boy * .1, my = oy + k.boy * .2; F_yen(R, mx, my, 120, 260, lerp(1.0, .32, so), { payA: .5 }); }   // yen ağzı göğüs hizasında tirana döner (düz kalkık kol yok)
+    const [ox, oy] = k.omuz, mx = ox + k.boy * .1, my = oy + k.boy * .2; F_yen(R, mx, my, 96, 165, lerp(1.0, .32, so), { payA: .5 }); }   // yen ağzı göğüs hizasında tirana döner (düz kalkık kol yok)
   // tiran (sağda, kadraj kenarında; gölgede; pelerin rüzgârda, `kefendir`de durur ve eteği iner)
   R.kat(3, 1.05, .6); { const k = KISI.yap({ cins: 'e', yas: .55, donem: '532', sac: 'kisa', x: 1640, y: 1800, boy: 1600, f: -1, basEgim: .04 }); R.koyu(k.koyu, { payA: .4, renk: 'rgb(18,13,10)' });
     const am = 1 - ke, dr = 70 * ke, pts = [[2200, 360], [1830, 360]]; for (let i = 0; i <= 10; i++) { const u = i / 10, y = 380 + u * (560 + dr); pts.push([1800 + 30 * u + am * (30 * Math.sin(tt * 4.6 + u * 6) + 14 * Math.sin(tt * 7.3 + u * 11)) - 40 * ke * u, y]); } pts.push([2200, 940 + dr + 40]);
@@ -387,7 +387,7 @@ pf('P143', (R, st) => { const t = st.t, ya = ey(st, 'yazdigi', .45, E.out3), te 
   if (te > 0) { R.kat(3, 1, 0); for (const y of [340, 690]) K_dol(R, P.sp([[K_SOZX[0] - 30, y - 34], [K_SOZX[1] + 30, y - 34], [K_SOZX[1] + 40, y], [K_SOZX[1] + 30, y + 34], [K_SOZX[0] - 30, y + 34], [K_SOZX[0] - 40, y]], true, .7), 'rgba(255,238,196,1)', .7 * te * (1 - .5 * (y < 500 ? ti : hu)), 3); }
 }, { yazdigi: [270, 600, 600, 180], tek: [850, 290, 260, 450], tiranlik: [860, 300, 230, 80], hukumdarlik: [860, 650, 230, 80] },
   [[0, { x: 960, y: 520, z: 1.02 }], [1, { x: 966, y: 516, z: 1.07 }, E.lin]],
-  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 170, st.t, s1, F.bas + F.sure + 2); K_alinti(ctx, 'hükümdarlık', 975, 850, st.t, s2, F.bas + F.sure + 2); } });
+  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 170, st.t, s1, F.bas + F.sure + 2); K_alinti(ctx, 'hükümdarlık', 975, 850, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
 
 // ── okurun masası (KODEKS-MASA bugün kipi; P128'in masası): duvar, pencere (kayıtsız düz cam), masa, lamba (kısa kalın gövde + koni abajur; kol yok), not fişleri, açık kitap.
 // Kitabın iki sayfası P144b'nin sahnesidir: solda tiran, sağda Theodora; iki kâğıt kesik `yana`da oluğun üstünde birleşir. o: { lamba, ku sur yapışması, ti kalkan ışığı, ya birleşme } ──
@@ -420,7 +420,7 @@ pf('P144', (R, st) => { const t = st.t, as = ey(st, 'aslini', .4, E.out3), ku = 
   K_okur(R, t, { lamba: as, ku, ti, ya });
 }, { aslini: [330, 360, 960, 500], kusatilmis: [980, 700, 280, 140], tiranla: [830, 660, 100, 90], yana: [900, 460, 120, 370] },
   [[0, { x: 960, y: 540, z: 1.0 }], ['@aslini', { x: 962, y: 545, z: 1.03 }, E.lin], [K_k('P144', .95), { x: 965, y: 551, z: 1.055 }, E.lin], [K_k('P144', 1.85), { x: 960, y: 646, z: 2.5 }, E.io2], [1, { x: 960, y: 648, z: 2.58 }, E.lin]],
-  { ust: (ctx, st) => { const F = FILMI.P144, e = F.bas + 1.5; if (st.t > e) return; const a = clamp((e - st.t) / .3); etiket(ctx, 'tiranlık', 975, 170, a, { font: 'italic 600 80px "Cormorant Garamond"', align: 'center', ls: 1, px: 80, golge: 'rgba(0,0,0,.7)' }); etiket(ctx, 'hükümdarlık', 975, 850, clamp(1 - (st.t - F.bas) / .3), { font: 'italic 600 80px "Cormorant Garamond"', align: 'center', ls: 1, px: 80, golge: 'rgba(0,0,0,.7)' }); } });
+  { ust: (ctx, st) => { const F = FILMI.P144, e = F.bas + 1.5; if (st.t > e) return; const a = clamp((e - st.t) / .3); etiket(ctx, 'tiranlık', 975, 170, a, { font: 'italic 600 80px "Cormorant Garamond"', align: 'center', ls: 1, px: 80, golge: 'rgba(0,0,0,.7)' }); etiket(ctx, 'hükümdarlık', 975, 850, 0, { font: 'italic 600 80px "Cormorant Garamond"', align: 'center', ls: 1, px: 80, golge: 'rgba(0,0,0,.7)' }); } });
 
 // ═══ P145 (605,34; 4,51 sn) yakın: nesne yakını: birleşik kâğıt (P144'ün iki yarısı), aradaki birleşme kenarı; ışık kayıyor. Yarılardaki kesikler küçük (Theodora kadrajın üçte birinden küçük).
 // `tarihçiler`de kâğıdın sol kenarı koyudan ışığa çıkar (sol); `övgü`de Theodora'nın yarısına ışık düşer (sağ); `ince`de birleşme kenarından içeri ince bir yırtık ilerler (orta);
