@@ -374,7 +374,7 @@ pf('P075', (R, st) => { const t = st.t, ju = ey(st, 'justinyenin', .4), ye = ey(
   R.kat(2, .8, .4); { const x = F_LY.tx; R.ton(YOL.rect(x - 165, 60, 330, py), .3, 1, { kw: 2 }); R.ton(YOL.rect(x - 141, 90, 282, py), .36, 1, { kenar: false }); }   // tahtın düz tepeli arkalığı: P068'deki yerde (loca sağı; yön sürekliliği)
   R.kat(3, 1, .7); F_hypatios(R, { x: F_LY.tx - 40, y: py + 470, boy: 1000, f: 1, poz: 'otur', egim: -.24, basEgim: .08 + .02 * Math.sin(t * .9), bant: 1, pay: 3 });
   F_locaOn(R, t, { ortuB: ju * (1 - ye * .8), ortuV: lerp(.7, .52, ye) });
-  { const a = .24 * ju * (1 - ye); if (a > .005) { R.kat(5, 1, 0); F_kitap(R, kx, py, kw, kh, .9, a); } }   // yemin yerinin izi: P068'de kitabın konduğu yer, silik (söner)
+  { const a = .24 * ju * (1 - ye); if (a > .005) { R.kat(5, 1, 0); F_kodeks(R, kx - 40, py, 150, 205, .9, a); } }   /* P068'deki dik kodeksle aynı yer, oran ve biçim (v10) */   // yemin yerinin izi: P068'de kitabın konduğu yer, silik (söner)
   F_kumeAlt(R, t, { dalga: .2, sopa: .2, sopaU: .5 });
 }, { justinyenin: [640, 300, 640, 500], yere: [640, 300, 640, 500] },
   [[0, { x: 1044, y: 520, z: 1.12 }], ['@justinyenin-0.35', { x: 1044, y: 524, z: 1.14 }], ['@justinyenin', { x: 1044, y: 525, z: 1.142 }, E.out3], ['@yere', { x: 1044, y: 530, z: 1.16 }, E.out3], [1, { x: 1044, y: 532, z: 1.17 }]]);
