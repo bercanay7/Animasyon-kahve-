@@ -40,3 +40,21 @@ Tarih: 13 Aralık 2026. Merkez her bulguyu karede doğruladı.
   - Fener minare riski.
   - İnce kesim payıyla açık zemindeki figürlerin kenarı belirsizleşebilir. Kâğıt kesik dilinin okunurluğu Neon'a sorulmalı.
 - **Ortak değişikliğin etkisi:** kesim payı inceliği bütün biyografi bölümlerine geçti. Başka bölümler render edildiğinde gözden geçirilmeli.
+
+## Neon v3 okuması → B–D v4, kanca v9 (13 Aralık)
+- **Kanca v8:** temiz tur (1/2). Merkez: diademin 13–14 sn'de belirmesi P006'nın kasıtlı ışığa çıkışı, bulgu değil. Kanca değişmedi; v9 aynı içerik, ortak okuma için yeniden render edildi.
+- **B–D v3:** on düzeltmenin yedisi tam tuttu. Yeni bulgular ve yapılanlar:
+  1. **Simge (öncelik):** P016'da boş duvardaki ince çengel ölüm izinin üstünde "asılı ip / darağacı" okunuyordu. Siyah dikdörtgenin yerine koyduğum düzeltme yeni simge üretmişti. Kaldırıldı; duvar boş.
+  2. **P013:** anahtar gidince havada kalan dikey parça artık kafes çerçevesine bitişik kilit.
+  3. **P016:** Yeşil flamalar elden inen uzun direkte.
+  4. **P016:** Mavi figürün belindeki "gri dikdörtgen" kendi flamasıydı; direk koyu gövdede kayboluyordu, kısa bez bele yapışık görünüyordu. Direk uzadı, bez baş hizasının üstüne çıktı.
+  5. **P028 (C):** kalem kalktı; rotanın ucu figürün kendisi.
+  6. **Kurdele (öncelik):** `kurdele()` ölçek parametresi aldı. P035 1,6 kat (D), P019b ve P020 1,5 kat. P044'teki çocukta yokluk bilinçli.
+  7. **Sikkeler:** seçilmiyordu, kalktı; kese tek başına okunuyor.
+  8. **Fener alevi (C):** yuvarlak dilli, yana kıvrılan alev.
+     - Yatay ışık çizgisi kuleyle haç kurdu, dört ışın yıldız oldu; ikisi de bırakıldı.
+     - Kalan: her yanda tek, yukarı eğik kısa ışın.
+- **Ölçüm:**
+  - B–D v4: senkron 46/67, donma yok, eylemsiz en uzun aralık 2,68 sn.
+  - Kanca v9: donma yok, eylemsiz en uzun aralık 2,08 sn.
+- **Ders:** bir simgeyi kaldırırken yerine konan şekil yeni simge üretebilir (CLAUDE.md "Düzeltme yeni simge üretebilir"). Çengel bunun örneği. Boş bırakmak çoğu zaman en güvenli düzeltme.
