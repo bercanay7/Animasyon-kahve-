@@ -267,7 +267,7 @@ pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinde
   // başkent silueti (kubbesiz): yol başkente varırken yapıştırılır
   { const a = dc; if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }
   C_kayit(R, t);
-}, { uzerinden: [1400, 700, 320, 90], donuyor: [1360, -40, 220, 120] },
+}, { uzerinden: [1590, 690, 200, 110], donuyor: [1360, -40, 220, 120] },
   [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden-0.5', { x: 1690, y: 805, z: 1.08 }, E.io2], ['@donuyor', { x: 1745, y: 510, z: .75 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
 
 // P029 (109,11; 5,90 sn) orta, kayıt yok: saray avlusuna açılan oda, ışık şeridi baştan kayar. Theodora solda (kısa manto, kurdele); sağda gölgede Jüstinyen (yas .6, koyu chlamys, yanda yamuk tablion; taç yok: henüz imparator değil).
