@@ -42,7 +42,7 @@ function H_kalkan(R, x, y, r) { R.koyu(H_P.ell(x, y, r, r), { payA: .6 }); D_ust
 const H_faz = (dx, boy) => dx / (boy * .68);
 // kıvılcım / kül parçacıkları (tohumlu): yükselen ates noktaları; a görünürlük
 function H_kivilcim(R, x0, x1, y0, h, d, a, tohum = 1) { if (a <= .01 || d < 0) return; const r = rng(tohum);
-  for (let i = 0; i < 22; i++) { const x = x0 + r() * (x1 - x0), sp = .6 + r() * .8, u = clamp(d * sp / 1.6), yy = y0 - u * h * (.6 + r() * .6), xx = x + Math.sin(d * 3 + i) * 14 + u * 40, s = 4 * (1 - u * .6) + r() * 2;
+  for (let i = 0; i < 40; i++) { const x = x0 + r() * (x1 - x0), sp = .6 + r() * .8, u = clamp(d * sp / 1.6), yy = y0 - u * h * (.6 + r() * .6), xx = x + Math.sin(d * 3 + i) * 14 + u * 40, s = 9 * (1 - u * .5) + r() * 4;
     if (u < 1) R.ates(H_P.ell(xx, yy, s, s), .9, { a: a * (1 - u) }); } }
 // düşen kül tozu (yavaş, sürekli): açık kısa çizgiler
 function H_kul(R, t, x0, x1, y0, y1, a = .5, tohum = 3) { const r = rng(tohum); for (let i = 0; i < 40; i++) { const x = x0 + r() * (x1 - x0), sp = 30 + r() * 40, y = y0 + ((t * sp + r() * (y1 - y0)) % (y1 - y0)), dr = Math.sin(t * .9 + i) * 10;
@@ -80,12 +80,12 @@ pf('P092', (R, st) => { const t = st.t, lt = t - st.at, km = ey(st, 'komutan', 1
   // birlikler (arka, duvarın dibinde): iki küme; flamalar kümelerin içinden yükselir, bez başların üstünde
   R.kat(2, .9, .5);   /* flama yok: direk + üstte yatay bez küçük boyda darağacı okunuyordu */
   for (const [x0, x1, th, sg] of [[-260, 650, 921, -1], [1230, 2200, 922, 1]]) { E_serit(R, { y: zy + 4, x0, x1, s: 17, tohum: th, t, dalga: .12, dagink: true, yj: 1.2 }); E_serit(R, { y: zy + 46, x0: x0 + 40, x1: x1 - 60, s: 21, tohum: th + 7, t, dalga: .12, dagink: true, yj: 1.4 });
-    for (let i = 0; i < 9; i++) { const u = E.out3(clamp((ad - i * .03) / .35)), L = 210 * u; if (L > 4) E_mizrak(R, x0 + 60 + i * (x1 - x0 - 120) / 8 + (i % 2) * 30, zy + 10 - (i % 3) * 14, L * 1.15, sg * (.26 + (i % 3) * .06), { w: 3 }); } }
+    for (let i = 0; i < 9; i++) { const u = E.out3(clamp((ad - i * .03) / .35)), L = 210 * u; if (L > 4) E_mizrak(R, x0 + 60 + i * (x1 - x0 - 120) / 8 + (i % 2) * 30, zy + 10 - (i % 3) * 14, L * 1.25, sg * (.26 + (i % 3) * .06), { w: 6 }); } }
   // iki komutan: öne (kameraya doğru) ve birbirine doğru yürür
   R.kat(3, 1, .7); const w = km, yuru = w > 0 && w < 1, by = lerp(990, 1070, w), bb = lerp(330, 372, w);
   H_asker(R, { x: lerp(1205, 1120, w), y: by + 8, boy: bb * .98, f: -1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(85 * w, bb), go: yuru ? 1 : 0, mig: 'konik', kalkan: true, ruzgar: .2 * Math.sin(t * 1.3) });
-  E_belisarius(R, { x: lerp(735, 830, w), y: by, boy: bb, f: 1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(95 * w, bb), go: yuru ? 1 : 0, isik: lerp(.15, 1, be), tuy: lerp(.15, 1, be), t });
-}, { komutan: [680, 640, 600, 440], adamlari: [-200, 640, 2400, 280], belisarius: [770, 630, 150, 140] },
+  E_belisarius(R, { x: lerp(735, 830, w) + 26 * be, y: by, boy: bb, f: 1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(95 * w, bb), go: yuru ? 1 : 0, isik: lerp(.15, 1, be), tuy: lerp(.15, 1, be), t });
+}, { komutan: [680, 640, 600, 440], adamlari: [1240, 640, 960, 220], belisarius: [770, 630, 150, 140] },
   [[0, { x: 900, y: 560, z: .82 }], [1, { x: 1050, y: 560, z: .84 }, E.lin]]);
 
 // ═══ GEÇİT (P093) ═══
@@ -124,12 +124,12 @@ pf('P094', (R, st) => { const t = st.t, lt = t - st.at, A = fT(t) - E_(st, 'acin
   R.kat(0, .8, 0); R.ton(H_P.rect(-800, -600, 3600, 2400), .34, 1, { kenar: false }); for (let k = 0; k < 14; k++) R.cizgi(H_P.poly([[-800, k * 90 - 40], [3000, k * 90 - 40]], false), 1.6, .26, .5);
   // kasa (ortası delik) + kanat: `açın`da sarsıntı (sönümlü)
   R.kat(1, 1, .4); R.ton(H_P.P(q => { q.rect(x - 40, y - h - 40, w + 80, h + 80); q.rect(x, y - h, w, h); }), .24, 1, { kw: 4 });
-  const sar = A > 0 ? Math.sin(A * 42) * 11 * Math.exp(-A * 5.5) : 0; R.ton(H_P.rect(x + sar, y - h + sar * .3, w, h), .36, 1, { kw: 3 });
+  const sar = A > 0 ? Math.sin(A * 42 + .6) * 20 * Math.exp(-A * 5) : 0; R.ton(H_P.rect(x + sar, y - h + sar * .3, w, h), .36, 1, { kw: 3 });
   for (let i = 0; i < 3; i++) R.ton(H_P.rect(x + 70 + sar, y - h + 70 + i * 300, w - 140, 250), .4, 1, { kw: 2 });   /* üç yatay pano (tek kanat; orta dikiş yok, haç okunmaz) */
   D_surgu(R, x + w - 140 + sar, y - h * .43, 200, 0, .2);   /* sürgü kasaya bağlı: kanadın sağ kenarından kasaya geçer, uçlarında kelepçe */
   // dökülen toz (üst kenardan)
   R.kat(2, 1, 0); if (A > 0) { const r = rng(94); for (let i = 0; i < 34; i++) { const px = x + 40 + r() * (w - 80), d = A - r() * .15; if (d <= 0) continue; const py = y - h + 6 + 420 * d * d + 60 * d, a = clamp(1 - d / 1.3);
-    if (a > 0) R.ton(H_P.ell(px + Math.sin(d * 4 + i) * 8, py, 3 + r() * 3, 4 + r() * 3), .82, a * .9, { kenar: false }); } }
+    if (a > 0) R.ton(H_P.ell(px + Math.sin(d * 4 + i) * 8, py, 6 + r() * 5, 7 + r() * 5), .84, a, { kenar: false }); } }
   // mızrak uçları (alttan, eğik) ve iki kalkan
   R.kat(3, 1, .7); H_kalkan(R, 790, 1000, 165); H_kalkan(R, 1190, 1022, 160);
   R.kat(4, 1, .6); [[640, -.2], [990, -.14], [1330, -.24]].forEach(([bx, a0], i) => { const a = lerp(a0, .3 + i * .03, E.out3(clamp((fT(t) - E_(st, 'duymazdan') - i * .05) / .45))); E_mizrak(R, bx, 1560, 1150, a, { w: 6 }); });   /* mızraklar kalkanların önünden kadraj altına iner (sap kalkanda bitmez: lolipop okunuyordu) */
@@ -155,9 +155,9 @@ pf('P095', (R, st) => { const t = st.t, lt = fT(t) - st.at, D = E_(st, 'donuyor'
   R.kat(3, 1, .7); const jf = im >= 0 ? -1 : 1;
   D_just(R, { x: jx, y: zy, boy: 640, f: jf, basEgim: .03 * Math.sin(t * .7), ruzgar: .06 * Math.sin(t * .9) }, { isik: .5 });
   const bx = lt < D ? 230 + 440 * lt : 230 + 440 * D + 66 * (1 - Math.pow(1 - clamp((lt - D) / .3), 2)), yuru = lt < D + .28;
-  E_belisarius(R, { x: bx, y: zy + 4, boy: 610, f: 1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(bx - 230, 610), go: yuru ? 1 : 0, isik: .75, tuy: lerp(1, 0, kb), basEgim: lerp(0, .12, kb), t });
+  E_belisarius(R, { x: bx, y: zy + 4, boy: 610, f: 1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(bx - 230, 610), go: yuru ? 1 : 0, isik: lerp(.85, .3, kb), tuy: lerp(1, 0, kb), basEgim: lerp(0, .16, kb), t });
   R.kat(5, 1, 0); H_kul(R, t, 900, 2100, -100, 980, .3 + .4 * clamp((lt - 4) / 1.5), 95);
-}, { donuyor: [500, 300, 400, 700], imparatora: [1060, 280, 260, 400], kaybedildi: [640, 230, 260, 220], yoldan: [1500, 200, 380, 760] },
+}, { donuyor: [500, 300, 400, 700], imparatora: [1060, 280, 260, 400], kaybedildi: [670, 280, 150, 130], yoldan: [1500, 200, 380, 760] },
   [[0, { x: 960, y: 560, z: 1.0 }], ['@kaybedildi+0.6', { x: 990, y: 575, z: 1.05 }, E.lin], ['@kaybedildi+1.9', { x: 1450, y: 660, z: 2.1 }, E.io2], [1, { x: 1478, y: 664, z: 2.17 }, E.lin]]);
 
 // ═══ YIKINTI (P097) ═══
@@ -284,7 +284,7 @@ pf('P102', (R, st) => { const t = st.t, lt = fT(t) - st.at, ju = ey(st, 'justiny
   R.kat(2, 1, .4); F_tribun(R);
   R.kat(3, 1, .7); F_taht(R);
   // Hypatios (bantlı): `tahttan`da bant söner ve düşer; `indiriyor`da kâğıdı aşağı ve yana kayar
-  const dB = fT(t) - TA - .18, dus = dB > 0 ? 900 * dB * dB : 0;
+  const dB = fT(t) - TA - .02, dus = dB > 0 ? 60 * dB + 900 * dB * dB : 0;
   R.klipYol(H_P.rect(-2000, -2000, 6000, 2000 + lf + 8)); F_hypatios(R, { x: lx + 34 - 90 * in_, y: lf - 26 + 300 * in_ * in_ + 40 * in_, boy: F_H.boy, f: 1, poz: 'otur', egim: -.24 - .2 * in_, basEgim: .1, bant: dB > 0 ? 0 : 1, bantA: lerp(1, .35, ta) }); R.klipBitir();
   if (dB > 0 && dus < 420) { const kb = KISI.yap({ ...F_HYP, x: lx + 34, y: lf - 26, boy: F_H.boy, f: 1, poz: 'otur', egim: -.24, basEgim: .1 }), r = F_H.boy * .0625, c = Math.cos(.1), s = Math.sin(.1), X = -.06 * r, Yb = -.56 * r;
     H_bant(R, kb.bas[0] + X * c - Yb * s + 10 * dB, kb.bas[1] + X * s + Yb * c + dus, r, .35, dB * 2.5); }   /* bant alnından düşer (yatay halka değil: düz burma, aşağı; parapetin ardında kaybolur) */
@@ -301,7 +301,7 @@ pf('P102', (R, st) => { const t = st.t, lt = fT(t) - st.at, ju = ey(st, 'justiny
     if (sopa != null) { const a = Math.sign(sopa) * Math.max(.4, Math.abs(sopa)), sx = x - f * w * .7, sy = by + s * 2.2, L = s * 3.6; q.push(H_P.poly([[sx - s * .12, sy], [sx + s * .12, sy], [sx + Math.sin(a) * L + s * .1, sy - Math.cos(a) * L], [sx + Math.sin(a) * L - s * .1, sy - Math.cos(a) * L]])); }
     return q; }) }, { pay: 4, payA: .55 });
   for (const [bx, sg, i] of [[470, 1, 0], [430, 1, 1], [520, 1, 2], [1890, -1, 0], [1930, -1, 1], [1840, -1, 2]]) { const a = sg * lerp(.06 + i * .03, .38 + i * .05, E.out3(clamp((fT(t) - E_(st, 'iki') - i * .05) / .45))); E_mizrak(R, bx, 2100, 640 + i * 30, a, { w: 7 }); }
-}, { justinyenin: [990, 230, 150, 250], kuzeni: [990, 230, 240, 250], tahttan: [1160, 250, 120, 110], indiriyor: [1100, 250, 230, 230], iki: [430, 1360, 1550, 420], sikisiyor: [600, 1450, 1200, 450] },
+}, { justinyenin: [990, 230, 150, 250], kuzeni: [990, 230, 240, 250], tahttan: [1175, 270, 90, 120], indiriyor: [1100, 250, 230, 230], iki: [430, 1360, 1550, 420], sikisiyor: [600, 1450, 1200, 450] },
   [[0, { x: 1120, y: 360, z: 1.6 }], ['@indiriyor+0.5', { x: 1124, y: 362, z: 1.62 }, E.lin], ['@iki-0.55', { x: 1180, y: 1640, z: 1.72 }, E.io2], [1, { x: 1180, y: 1648, z: 1.76 }, E.lin]]);
 
 // ═══ KATLİAM: TEPEDEN (P104), kancanın motif kadrajı (P007a-b ile aynı dünya; KUMELER ve ORTA aynı) ═══
@@ -393,7 +393,7 @@ pf('P108', (R, st) => { const t = st.t, lt = fT(t) - st.at, H = fT(t) - E_(st, '
   const kopuk = (d, x0, x1, tohum, h0 = 140) => { if (d <= 0 || d > 1.6) return; const r = rng(tohum); for (let k = 0; k < 3; k++) { const cx = lerp(x0, x1, (k + .5) / 3) + (r() - .5) * 120, hh = h0 * (.7 + r() * .5) * Math.sin(Math.PI * clamp(d / 1.4)), a = 1 - clamp((d - .7) / .9);
       if (hh < 2) continue; const pts = []; for (let j = 0; j <= 12; j++) { const u = j / 12, rr = .85 + .15 * Math.sin(j * 1.3 + k); pts.push([cx + (u - .5) * 240 * (1 + .3 * d), ky + 8 - hh * Math.sin(Math.PI * u) * rr]); }
       R.ton(H_P.sp(pts, true, .8), .93, .9 * a, { kenar: false }); for (let i = 0; i < 6; i++) R.ton(H_P.ell(cx + (r() - .5) * 220, ky - hh * (.6 + r() * .6) - d * 30, 6 + r() * 8, 5 + r() * 6), .94, .8 * a, { kenar: false }); } };   /* sıçrama: dalga kenara vurur, düzensiz köpük kalkar ve iner */
-  R.kat(3, 1, 0); kopuk(H, 380, 1500, 108); kopuk(A - .4, 740, 1260, 208, 170);
+  R.kat(3, 1, 0); kopuk(H, 380, 1500, 108, 210); kopuk(A - .4, 740, 1260, 208, 170);
   // iki figür: `öldürülüyor`da yatar (taban izi); sonra iki düz kâğıt parça, `atılıyor`da kenardan denize kayar
   H_IKI.forEach(({ x, y, boy, f, yas }, i) => { const iz = HIPO.tabanIz(x + f * 6, y + 2, boy * .13, 12, 31 + i);
     if (ol <= 0) { R.kat(4, 1, .7); F_hypatios(R, { x, y, boy, f, yas, poz: 'dur', ruzgar: .12 * Math.sin(t * 1.2 + i), basEgim: .04 * Math.sin(t * .7 + i * 2) }); return; }
