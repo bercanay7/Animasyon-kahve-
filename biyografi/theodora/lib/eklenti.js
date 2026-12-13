@@ -79,7 +79,7 @@ const HIPO = (() => {
     K_(2, .6, .8); { const kh = oh * .5; R.ton(P.rect(ox - 34, sy - 30, 68, 22), .3, 1, { kw: 3 }); R.ton(P.rect(ox - 26, sy - 40, 52, 12), .36, 1, { kw: 2 });   // geniş, iki kademeli kaide
       R.ton(P.poly([[ox - 17, sy - 40], [ox - 12, sy - 40 - kh], [ox + 12, sy - 40 - kh], [ox + 17, sy - 40]]), .34, 1, { kw: 3 }); R.ton(P.poly([[ox + 4, sy - 40], [ox + 6, sy - 40 - kh], [ox + 12, sy - 40 - kh], [ox + 17, sy - 40]]), .27, 1, { kenar: false });   // kalın gövde (taş tonu, gölgeli yüz)
       R.ton(P.poly([[ox - 13, sy - 40 - kh], [ox, sy - 40 - kh - 20], [ox + 13, sy - 40 - kh]]), .4, 1, { kw: 3 }); }   // küçük ama belirgin piramidyon (Neon sesli kanca: küt tepe mezar taşı, sivri uzun tepe minare okunuyordu; Theodosius dikilitaşı gibi orta yol)
-    R.kat(1, o.p1 ? 1 : .55); R.ton(P.ell(sx1 - 160, sy, 90, 16), .7, 1, { kw: 3 }); R.ton(P.ell(sx1 - 160, sy, 70, 10), .8, 1, { kenar: false });   // alçak oval havuz (spinada; dikey anıt değil)
+    R.kat(1, o.p1 ? 1 : .55); R.ton(P.ell(sx1 - 160, sy, 90, 16), .4, 1, { kw: 3 }); R.ton(P.ell(sx1 - 160, sy, 70, 10), .32, 1, { kenar: false });   // Neon v4: koyu su tonu (açık havuz yırtık izle karışıyordu; iz krem, havuz koyu)   // alçak oval havuz (spinada; dikey anıt değil)
     // kathisma (imparator locası): arka tribünün ortasında dolu taş blok + çatı (kemerli; haç ve hale yok)
     const kx = o.locaX ?? g.cx + 60, ky = g.cy - g.b - 40;
     K_(1, .55); R.ton(P.rect(kx - 70, ky - 120, 140, 104), .36, 1, { kw: 3 }); R.ton(P.poly([[kx - 82, ky - 120], [kx, ky - 158], [kx + 82, ky - 120]]), .3, 1, { kw: 3 }); R.ton(P.rect(kx - 70, ky - 34, 140, 22), .56, 1, { kenar: false });

@@ -38,3 +38,10 @@ Tarih: 13 Aralık 2026. Neon v3'ü okudu, merkez karede doğruladı. Neon'a gör
   - P010'da dizi kalkık kızın eli ve dizi orta planda net, ama ayak ucu küçük.
 - **Neon'un gördüğü:** yukarıdaki 6 madde.
 - **İkimizin kaçırdığı (şüphe):** P007a'da artık `ölecek`te görünür bir olay yok, yalnız itme var. Söz "ölecek" diyor, görüntü bekliyor. Bu bir sonraki okumada "boşta" bulunabilir.
+
+## Neon v4 okuması → v5 (13 Aralık)
+- **Tutanlar:** beş değişikliğin beşi de tuttu. Neon: "namaz oturuşu çağrışımı tamamen kaybolmuş". Simge, donuk an ve ikinci renkte yeni bulgu yok.
+- **İki yeni bulgu (merkez karede doğruladı):**
+  1. **Süreklilik:** P007a'da yalnız üst sıra ve ortadaki küme vardı; P007b'de alt sırada yeni kümeler beliriyordu. P007a artık bütün kümeleri çiziyor, alt sıra genişte de dolu.
+  2. **Spinadaki oval havuz** izle aynı açık tondaydı. Havuz koyu su tonu oldu (.40/.32), iz krem kaldı. Kare: `kareler/12/v5.jpg`.
+- **Durma ölçütü (merkez):** v5 ve v6 temiz geçerse kanca kapanır.

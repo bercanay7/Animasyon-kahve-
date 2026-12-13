@@ -28,6 +28,6 @@ kurCekim(document.getElementById('c'));
   const q = new URLSearchParams(location.search), B = +(q.get('bas') || 0), S = +(q.get('son') || window.DUR);
   const asil = window.renderAt, asilL = window.shotList; window.renderAt = t => asil(t + B); window.DUR = S - B;
   // ölçüm araçları (planlar.js, olc.py) video zamanını görür: aralıktaki planlar, zamanlar B kadar geri
-  window.shotList = () => asilL().filter(s => s.end > B && s.at < S).map(s => ({ ...s, at: +(s.at - B).toFixed(3), end: +(Math.min(s.end, S) - B).toFixed(3), eylem: s.eylem.map(e => ({ ...e, at: e.at - B, t: +(e.t - B).toFixed(3) })) }));
+  window.shotList = () => asilL().map(s => s.end <= s.at ? { ...s, end: S } : s).filter(s => s.end > B && s.at < S).map(s => ({ ...s, at: +(s.at - B).toFixed(3), end: +(Math.min(s.end, S) - B).toFixed(3), eylem: s.eylem.map(e => ({ ...e, at: e.at - B, t: +(e.t - B).toFixed(3) })) }));
   window.READY = true; if (!q.has('render')) { const t0 = performance.now() / 1000; const loop = () => { renderAt((performance.now() / 1000 - t0) % window.DUR); requestAnimationFrame(loop); }; loop(); } })();
 </script></body></html>

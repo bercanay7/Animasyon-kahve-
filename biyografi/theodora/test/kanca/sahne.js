@@ -89,7 +89,7 @@ const IZ = { solar: true, cik: 380, izKat: 1, izP: .55, ustKat: 6, vIz: .88, izA
 pa('P007a', 19.2, 'genis', (R, st) => { const t = st.t, h = ey(st, 'hipodrom', .8), b = ey(st, 'binlerce', .6), o = ey(st, 'olecek', .9, E.out2);
   R.havuz(760, 420, 1100, { kar: .35, isi: .12, renk: '255,226,180' }); R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
   HIPO.tepe(R, t, { tribun: 'dolu', ekSira: b });
-  R.kat(4, .62, .7); for (const K of KUMELER.slice(0, 5)) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });
+  R.kat(4, .62, .7); for (const K of KUMELER) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });   // Neon v4: süreklilik, P007b ile aynı kümeler (alt sıra genişte de dolu)
   R.kat(4, .62, .7); R.koyu({ l: ORTA.paths }, { pay: 2, payA: .4 });
   R.kat(5, .7, 0); HIPO.dumanPerde(R, t, 380, 820, 1 - h * .85); HIPO.dumanPerde(R, t * 1.3 + 4, 300, 560, .55, 17);   // şehrin yangınından arenaya akan duman (merkez kararı, tur 02 bulgu 3)
 }, { hipodrom: [1.5, [300, 380, 1300, 460]], binlerce: [2.8, [400, 260, 1200, 120]], olecek: [4.0, [900, 680, 460, 140]] },
