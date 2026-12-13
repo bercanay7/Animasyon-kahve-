@@ -1,4 +1,6 @@
 // Tam film animatiği: ortak yardımcı (13 Aralık). Planlar zaman/film.js'ten (window.FILM: birleşmiş liste, gerçek sözcük zamanları).
+/* Bitiş beklemesi (merkez kararı, 13 Aralık): kapanış sorusu 631,63'te biter; son kare sorudan sonra ≥ 12 sn kalır (bitiş ekranı). Ses çizelgesi değişmez, yalnız film sonu uzar. */
+window.DUR = Math.max(window.DUR, 644.0);
 // Kanca (P001-P010) ../kanca/sahne.js'ten gelir (pa(), ZAMAN). Oradaki küresel adlar burada da geçerli: ey, fT, katla, KIZ, KUMELER, ORTA, ORTA_IZ, IZ, celenk.
 // pf(id, çiz, {eylem adı: roi [x, y, w, h]}, kam, o)
 //   eylem adı: FILM'deki çapa sözcüğüyle eşlenir (ilk 4 harf, Türkçe katlanmış); çapada yoksa plan aralığındaki WORDS'ten (seyreltilmiş çapalar kamera hareketinin içinde kalır).
