@@ -1,0 +1,13 @@
+{
+ "FARK_M": 8.5,
+ "FARK_E": 13.0,
+ "KISMA_M": 4.5,
+ "KISMA_E": 6.0,
+ "HEDEF_LUFS": -14.0,
+ "SINIR_DB": -1.5,
+ "SIKISTIR_ESIK": -24.0,
+ "SIKISTIR_ORAN": 3.0,
+ "ONE_NIKA_DB": 15.0,
+ "ONE_KORO_DB": 3.0,
+ "ODA_TONU_DB": -55.0
+}

@@ -24,8 +24,8 @@ const KOLAJ = (() => {
   function desenler(g) {
     if (!LIF) { const c = makeCanvas(256, 256), x = c.getContext('2d'), id = x.createImageData(256, 256), r = rng(31);
       for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) { const n = noise2(i / 9, j / 9, 11) * .6 + noise2(i / 2.5, j / 2.5, 12) * .4; const k = (j * 256 + i) * 4;
-        id.data[k] = 236; id.data[k + 1] = 226; id.data[k + 2] = 202; id.data[k + 3] = Math.round(clamp(.25 + n * 1.1) * 255); }
-      x.putImageData(id, 0, 0); x.strokeStyle = 'rgba(250,244,228,.9)'; x.lineWidth = 1.2; for (let i = 0; i < 70; i++) { const a = r() * TAU, x0 = r() * 256, y0 = r() * 256, l = 6 + r() * 18; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + Math.cos(a + .4) * l * .5, y0 + Math.sin(a + .4) * l * .5, x0 + Math.cos(a) * l, y0 + Math.sin(a) * l); x.stroke(); }
+        id.data[k] = 206; id.data[k + 1] = 192; id.data[k + 2] = 168; id.data[k + 3] = Math.round(clamp(.2 + n * .9) * .82 * 255); }   /* v8 (Theodora, 13 Aralık; HASSASIYET): kesim payı sıcak gri, parlak fildişi değil (koyu zemin önünde baş çevresi hale okunuyordu) */
+      x.putImageData(id, 0, 0); x.strokeStyle = 'rgba(222,208,184,.6)'; x.lineWidth = 1.2; for (let i = 0; i < 70; i++) { const a = r() * TAU, x0 = r() * 256, y0 = r() * 256, l = 6 + r() * 18; x.beginPath(); x.moveTo(x0, y0); x.quadraticCurveTo(x0 + Math.cos(a + .4) * l * .5, y0 + Math.sin(a + .4) * l * .5, x0 + Math.cos(a) * l, y0 + Math.sin(a) * l); x.stroke(); }
       LIF = c; }
     if (!TRAM) { const c = makeCanvas(14, 14), x = c.getContext('2d'); x.fillStyle = 'rgba(20,12,6,.55)'; x.beginPath(); x.arc(3.5, 3.5, 2.3, 0, TAU); x.arc(10.5, 10.5, 2.3, 0, TAU); x.fill(); TRAM = c; }
     return { lif: g.createPattern(LIF, 'repeat'), tram: g.createPattern(TRAM, 'repeat') };
@@ -69,11 +69,13 @@ const KOLAJ = (() => {
       if (o.tram) { g.save(); g.globalAlpha = o.tram; g.fillStyle = desenler(g).tram; g.fill(P); g.restore(); } },   // baskı tramı (gölgeli parça)
     tonGrad(P, v0, v1, y0, y1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createLinearGradient(0, y0, 0, y1); gr.addColorStop(0, renk(v0)); gr.addColorStop(1, renk(v1)); g.fillStyle = gr; g.fill(P); },
     // siyah kâğıt: dolgu siyah tuvale, kesim payı (fildişi kalın kontur) kenar tuvaline; birleşince yalnız dış kontur kalır
-    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = o.renk || SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = o.pay ?? R.PAY_W ?? 11; k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
+    koyu(P, o = {}) { const l = L[kat]; l.kirli.siyah = l.kirli.kenar = 1; const g = l.siyah.g, k = l.kenar.g; g.fillStyle = o.renk || SIYAH; k.save(); k.strokeStyle = desenler(k).lif; k.lineWidth = Math.min(o.pay ?? R.PAY_W ?? 6, 7); /* v8: ince kesim payı (en çok 7 px; görünür yarısı 3,5) */ k.globalAlpha = o.payA ?? R.PAY_A ?? 1; k.lineJoin = 'round';   // v3: kalın lifli kesim payı (figür); mimaride ince ve soluk
       for (const p of (P.l || [P])) { if (k.lineWidth > 0) k.stroke(p); g.fill(p); } k.restore(); },
     // v5 (Tur 13): üst tuvale koyu kâğıt (vurgu kumaşın ÜSTÜNE gelen yaka, fibula): siyah tuval her zaman üst tuvalin altında kalıyordu
     ustKoyu(P) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.fillStyle = SIYAH; g.strokeStyle = 'rgba(214,190,146,.7)'; g.lineWidth = 2; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } g.restore(); },
     vurgu(P, a = 1) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.globalAlpha = a; g.fillStyle = R.VURGU; if (P.l) for (const p of P.l) g.fill(p); else g.fill(P); g.restore(); },
+    // okre: diadem bandı (v8): başın içinde, alın hattında sıcak altın tonlu ayrı bant; ince koyu kenar
+    okre(P, w = 1.6) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.save(); g.fillStyle = 'rgb(172,136,76)'; g.strokeStyle = 'rgba(40,26,14,.8)'; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } g.restore(); },
     acik(P, w = 3) { L[kat].kirli.ust = 1; const g = L[kat].ust.g; g.fillStyle = KAGIT; g.strokeStyle = SIYAH; g.lineWidth = w; for (const p of (P.l || [P])) { g.fill(p); g.stroke(p); } },
     cizgi(P, w = 3, v = 0, a = 1) { L[kat].kirli.ton = 1; const g = L[kat].ton.g; g.save(); g.globalAlpha = a; g.strokeStyle = renk(v); g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(P); g.restore(); },
     isik(x, y, r, a = .5) { L[kat].kirli.ton = 1; const g = L[kat].ton.g, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(255,236,196,${a})`); gr.addColorStop(1, 'rgba(255,236,196,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); },
@@ -98,8 +100,10 @@ const KOLAJ = (() => {
       if (R._isik && o.golge !== false && !(o.poz === 'yatak' || o.poz === 'otur')) {   // düşen gölge: ayaktan, ışığın ters yönüne, yere yatık (tek kaynak)
         const fx = o.x, fy = o.y, s = clamp((fx - R._isik[0]) / 900, -1.4, 1.4), m = new DOMMatrix([1, 0, -s * .9, -.22, s * .9 * fy, fy * 1.22]);
         const l = L[kat], g = l.ton.g; l.kirli.ton = 1; g.save(); g.globalAlpha = .34; g.fillStyle = 'rgb(16,10,6)'; for (const p of k.koyu.l) { const q = new Path2D(); q.addPath(p, m); g.fill(q); } g.restore(); }
-      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005)); if (k.vurgu.l.length) R.vurgu(k.vurgu);   // v5: BSET.parca ile aynı sıra (iç kesik vurgu kumaşın altında)
-      if (k.ust && k.ust.l.length) R.ustKoyu(k.ust); if (k.ustAcik && k.ustAcik.l.length) R.acik(k.ustAcik, Math.max(1.5, k.boy * .003));
+      if (k.arka.l.length) R.vurguAlt(k.arka); R.koyu(k.koyu); if (k.ic && k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042)); if (k.acik.l.length) R.acik(k.acik, Math.max(2, k.boy * .005));
+      const tasKoyu = o.sapka === 'tac532' && o.vurgu !== true && k.vurgu.l.length ? k.vurgu.l[0] : null;   // v7 (Theodora, 13 Aralık): taç taşı yalnız vurgu: true figürde VURGU; ötekinde koyu taş (vurgu rengi bölümün kahramanına ait)
+      if (k.vurgu.l.length) R.vurgu(tasKoyu ? { l: k.vurgu.l.slice(1) } : k.vurgu);   // v5: BSET.parca ile aynı sıra (iç kesik vurgu kumaşın altında)
+      if (k.ust && k.ust.l.length) R.ustKoyu(k.ust); if (k.ustAcik && k.ustAcik.l.length) { if (o.sapka === 'tac532') { R.okre(k.ustAcik.l[0]); if (k.ustAcik.l.length > 1) R.acik({ l: k.ustAcik.l.slice(1) }, Math.max(1.5, k.boy * .003)); } else R.acik(k.ustAcik, Math.max(1.5, k.boy * .003)); } if (tasKoyu) R.ustKoyu({ l: [tasKoyu] });
       if (k.ic2 && k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.4, k.boy * .0036)); R.IC_RENK = e; } return k; },
     // iç kesik çizgiler (kazıma gibi): siyah kâğıdın üstünde sıcak açık ince çizgi
     ic(P, w = 2) { const l = L[kat]; l.kirli.ust = 1; const g = l.ust.g; g.save(); g.strokeStyle = R.IC_RENK || 'rgba(212,186,140,.78)'; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round'; for (const p of (P.l || [P])) g.stroke(p); g.restore(); },

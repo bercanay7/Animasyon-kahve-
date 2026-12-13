@@ -1,0 +1,24 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Theodora kancası: sessiz animatik P001-P010</title>
+<link rel="stylesheet" href="../../../../stanford/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../gorsel/lib/core.js"></script>
+<script src="../../../../araclar/hareket/hareket.js"></script>
+<script src="../../../gorsel/lib/kisi.js"></script>
+<script>window.T0 = 0; window.CUES = {}; window.WORDS = []; window.DUR = 60;</script>
+<script src="../../../gorsel/lib/cekim.js"></script>
+<script src="../../../gorsel/lib/motor_kolaj.js"></script>
+<script>RESSAM = KOLAJ;</script>
+<script src="../../../gorsel/lib/setler.js"></script>
+<script>KOLAJ.VURGU = "rgb(124,58,150)";</script>
+<script src="../../lib/eklenti.js"></script>
+
+<script src="sahne.js"></script>
+<script>
+kurCekim(document.getElementById('c'));
+(async () => { for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
+  const V = '../../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
+  await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
+  window.DUR = 39.4;
+  window.READY = true; if (!new URLSearchParams(location.search).has('render')) { const t0 = performance.now() / 1000; const loop = () => { renderAt((performance.now() / 1000 - t0) % DUR); requestAnimationFrame(loop); }; loop(); } })();
+</script></body></html>

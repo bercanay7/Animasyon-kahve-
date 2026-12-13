@@ -46,3 +46,11 @@ Değer katmaz: çizim kodu yazmak ya da ölçüm (bunlar burada belirlenimci ve 
 ## 6. Render ve ses kesimi
 - `tools/render.js` (olumsuzluk render'ından uyarlama): 4 işçi, 6 sn parça, H.264 CRF 18 + AAC, BT.709, ses dili `tur`; parçalar karalama klasöründe ve iş bitince silinir.
 - `tools/ses_kes.py`: projenin kendi `build_vo.py`'si karalama kopyasında çalışır, zaman çizelgesi depodakiyle bayt bayt karşılaştırılır, aralık kesilir; kredi yok.
+
+## 7. Kitaplık seçenekleri (simge tuzakları; Theodora yapım turu 04, 12 Aralık)
+- **Kalabalık, kubbe altında ya da iç mekânda:** `KALABALIK.serit(R, { …, dagink: true })` kullanılır (dağınık öbekler, düzensiz boşluk). Düz şerit aynı yöne dönük baş-omuz sırası kurar; iç mekânda saf ya da cemaat okunur. Varsayılan bilerek değişmedi (dış mekân, isyan, tribün).
+- **Konstantin sütunu:** `BIZ.sehir` artık kalın gövdeli (`o.sutunW`, varsayılan 124 px) ve iki halkalı. İnce gövde ve tepede heykel minare ya da baca okunuyordu. Gerekirse tepe kadraj dışında kırpılır.
+- **`R.kisi` taç taşı (motor_kolaj v7; merkez kararı, 13 Aralık):** `sapka: 'tac532'` taşı yalnız figürde `vurgu: true` varsa VURGU rengiyle boyanır; yoksa koyu taş. Vurgu rengi bölümün kahramanına aittir; her bölümde yalnız kahraman `vurgu: true` taşır (Theodora'da `THEO`). Eski prototipler (`sahne_tur13`, `sahne_tur3a`) bayrağı aldı.
+- **Kesim payı ve diadem (motor_kolaj v8, kisi.js; merkez kararı, 13 Aralık; Theodora tur 15):**
+  - Kâğıt kesim payı ince (en çok 7 px) ve sıcak gri (206,192,168; saydamlık ≤ .82); parlak fildişi değil. Koyu zemin önünde kalın beyaz kontur baş çevresinde hale okunuyordu. Baş çevresinde kontur kalınlaşmaz.
+  - `tac532` diademi başın içinde, alın hattında ayrı bir okre bant (`R.okre`); taş bandın üstünde, yalnız `vurgu: true` figürde VURGU.

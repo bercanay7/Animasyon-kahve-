@@ -5,7 +5,7 @@
 // Kurallar: tek doygun renk = Theodora'nın mantosu (vurgu); tek parlak nokta Theodora'da (havuz.parla); oda doygunluksuz; kesim payı ince (R.PAY_W), mimaride kenar yok.
 'use strict';
 const fT = t => (RESSAM && RESSAM.pozT ? RESSAM.pozT(t) : t);
-const THEO = { cins: 'k', yas: .5, donem: '532', sapka: 'tac532', imza: 'manto', yaka: true, sac: 'topuz' };
+const THEO = { cins: 'k', yas: .5, donem: '532', sapka: 'tac532', imza: 'manto', yaka: true, sac: 'topuz', vurgu: true };
 const JUST = { cins: 'e', yas: .62, donem: '532', sapka: 'tac532', baston: false };
 const DAN = { cins: 'e', yas: .7, donem: '532', baston: false };
 
