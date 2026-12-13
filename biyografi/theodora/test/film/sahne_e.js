@@ -192,10 +192,10 @@ pf('P046', (R, st) => { const t = st.t, lt = t - st.at, mh = ey(st, 'mahkum', .3
   E_CENTIK.forEach((c, i) => { const T0 = E_(st, i < 4 ? 'dordunun' : 'ucu'), v = clamp((t - T0) / .45), u = E.out3(v);   /* yatma 0,45 sn; ilk evresi hızlı (sözcükle görünür başlar) */
     if (v > 0) KAGIT.yat(R, [c.P], c.taban, 1, { izKat: 1, vIz: .93, izCizgi: 1.2 });
     if (v < 1) { const sy = 1 - u, m = new DOMMatrix([1, 0, 0, sy, 0, c.taban[1] - c.taban[1] * sy]); R.kat(3, 1, .7); R.koyu({ l: [yolMat(c.P, m)] }, { pay: 2, payA: .4 }); } });
-  // mühür: düz koyu mum, kenarı düzensiz, ortasında merkezsiz basma izi (halka tarama yok)
-  if (mh > 0) { R.kat(4, 1, .6); const sc = D_yap(mh), cx = 960, cy = 850, r = rng(46), q = Array.from({ length: 16 }, (_, j) => { const an = j / 16 * TAU, k = .86 + r() * .22; return [cx + Math.cos(an) * 46 * k * sc, cy + Math.sin(an) * 40 * k * sc]; });
-    R.koyu(E_P.sp(q, true, .9), { pay: 3, payA: .5, renk: 'rgb(46,30,24)' }); D_ust(R, E_P.ell(cx - 8 * sc, cy - 6 * sc, 18 * sc, 13 * sc, .4), 'rgb(70,48,38)', clamp(mh * 2)); }
-}, { mahkum: [880, 780, 160, 140], dordunun: [690, 600, 300, 170], ucu: [1026, 600, 250, 170] },
+  // mühür (Neon/Fable v9: çentiklerin altındaki kızıl-kahve düzensiz yumru kelle ya da kan pıhtısı okunuyordu): kâğıdın SOL ÜST köşesinde düzgün yuvarlak mum mühür,
+  // koyu gri-kahve (kızıl değil), içinde düz, bir ton açık basma yüzü (halka tarama, simge yok). Çentiklerin altında hiçbir koyu leke yok
+  if (mh > 0) { R.kat(4, 1, .6); const sc = D_yap(mh), cx = 590, cy = 300; R.koyu(E_P.ell(cx, cy, 44 * sc, 44 * sc), { pay: 3, payA: .5, renk: 'rgb(58,52,47)' }); D_ust(R, E_P.ell(cx, cy, 30 * sc, 30 * sc), 'rgb(84,77,70)', clamp(mh * 2)); }
+}, { mahkum: [520, 230, 140, 140], dordunun: [690, 600, 300, 170], ucu: [1026, 600, 250, 170] },
   [[0, { x: 950, y: 620, z: 1.14 }], [1, { x: 955, y: 650, z: 1.3 }, E.lin]]);
 
 // P047 (193,62; 7,01 sn) geniş → orta: darağacı (Π) yakından; rüzgâr kalastaki ipleri sallıyor, ip uçları iskele eteğinin ardında.

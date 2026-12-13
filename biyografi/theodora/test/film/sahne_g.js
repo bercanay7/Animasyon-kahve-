@@ -377,11 +377,11 @@ pf('P089', (R, st) => { const t = st.t, sr = ey(st, 'saraydan', 1.0, E.out2), fl
 
 // ═══ P090 (371,52; 5,80 sn) geniş: önde hadım ve düz koyu flamalı Mavi figürler; arkada örgü desenli tribün kâğıdı (açık ve koyu iki şerit birbirine örülmüş: ittifak).
 // `altın`da kesenin ağzı açılır, sikkelerin okre ışığı Mavi figürlerin üstüne vurur (ön); `Beş`te Mavi kümede baş dalgası geçer (orta); `çatlıyor`da örgünün ortasından bir yırtık iner, şeritler ayrılır (üst). [K: kronikçi] ═══
-function G_orgu(R, t, y0, h, ay) {   // iki şeritli burma örgü (açık ve koyu şerit birbirine sarılı: ittifak). Zikzak yok (şimşek okunmasın). ay: ayrılma 0..1 (şeritler açılır, düzleşir)
-  const cy = y0 + h / 2, A = h * .3 * (1 - ay * .85), k = TAU / 300, w = h * .3, P = (sg, x0, x1) => { const q = []; for (let x = x0; x <= x1; x += 12) q.push([x, cy + sg * (A * Math.sin(x * k + t * .15) - ay * h * .5)]); return G_P.poly(q, false); };
-  R.cizgi(P(-1, -300, 2300), w + 6, .3, 1); R.cizgi(P(-1, -300, 2300), w, .2, 1);   // koyu şerit
-  R.cizgi(P(1, -300, 2300), w + 6, .3, 1); R.cizgi(P(1, -300, 2300), w, .84, 1);   // açık şerit
-  for (let n = -2; n < 18; n++) { const x0 = n * 300 - 75, x1 = x0 + 150; R.cizgi(P(-1, x0, x1), w + 6, .3, 1); R.cizgi(P(-1, x0, x1), w, .2, 1); } }   // her yarım turda koyu şerit üste: örgü
+function G_orgu(R, t, y0, h, ay) {   // v5: iki takımın kolu birbirine sarılı kalın burma (DNA sarmalı değil: genlik küçük, kollar kalın, kesişmede bağ ya da basamak çizgisi yok).
+  // Mavi kol koyu (Mavilerin koyu flama tonu .24), Yeşil kol açık krem (Yeşillerin açık flama tonu .8). ay: ayrılma 0..1 (kollar açılır, düzleşir; `çatlıyor`)
+  const cy = y0 + h / 2, A = h * .16 * (1 - ay * .85), k = TAU / 260, w = h * .46, P = (sg, x0, x1) => { const q = []; for (let x = x0; x <= x1; x += 10) q.push([x, cy + sg * (A * Math.sin(x * k + t * .15) - ay * h * .55)]); return G_P.poly(q, false); };
+  R.cizgi(P(-1, -300, 2300), w + 5, .16, 1); R.cizgi(P(-1, -300, 2300), w, .24, 1);   // Mavi kol (koyu)
+  R.cizgi(P(1, -300, 2300), w + 5, .5, 1); R.cizgi(P(1, -300, 2300), w, .8, 1); }   // Yeşil kol (açık krem); tek kat üstte, ara bağ yok
 pf('P090', (R, st) => { const t = st.t, al = ey(st, 'altin', .5, E.out2), B = E_(st, 'bes'), bd = t > B ? Math.exp(-(t - B) * 1.6) * clamp((t - B) / .12) : 0, ca = ey(st, 'catliyor', .7, E.out2);
   R.havuz(820, 560, 1200, { kar: .45, isi: .1, renk: '255,222,170', kat: 6, parla: { x: 560, y: 610, r: 140, a: .45 * al } });
   R.kenarIsik({ katlar: [3], d: 3, r: 820, a: .8 * al, x: 560, y: 620, renk: '226,184,110' });
