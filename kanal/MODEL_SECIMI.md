@@ -16,3 +16,4 @@ Kural: zor, yaratıcı ya da kritik iş → Fable ya da Opus, yüksek çaba; rut
 | 12 Ara | Neon referans analizi (Sisifos) ve Neon'a çizim yazdırma deneyi | Opus ajan + Gemini 4 Neon | kullanıcının merakı; çıktı yalnız rapor ve deney kodu |
 | 13 Ara | Theodora seslendirme çekim seçimi (a/b, 12 bölüm) | Gemini 4 Neon (sesi duyuyor; izle.sh) | merkez ve yapım sohbeti sesi dinleyemiyor; özel ad okunuşu ve doruklar için Neon kulağı, karar merkezde |
 | 13 Aralık | Theodora G–H izleyici okuması (3 kişi) | Fable | Doruk ve katliam bölümü; Neon'un göremediği izleyici düşüşü. 10 bulgu tuttu, 3 iddia reddedildi (mor gizleme, darağacı, ad künyesi). Filmdeki Fable kullanımı: 2/3 |
+| 13 Aralık | Theodora tam film son izleyici okuması (3 kişi) | Fable | Filmdeki 3. ve son Fable kullanımı; Neon'la aynı en zayıf yeri buldu (8:04–9:02), ayrıca P046 kızıl mühür hassasiyeti |
