@@ -1,7 +1,7 @@
-# Theodora kapakları: rapor (v3, son tur, 13 Aralık 2026)
+# Theodora kapakları: rapor (v4, 13 Aralık 2026; A v3'te kilitlendi)
 
 **Dosyalar:**
-- Kapaklar: `kapak_A.jpg` (0,11 MB) ve `kapak_B.jpg` (0,08 MB), ikisi de 1280×720.
+- Kapaklar: `kapak_A.jpg` (0,11 MB) ve `kapak_B.jpg` (0,10 MB), ikisi de 1280×720.
 - `kapak.html`: film kitaplıklarını film.html ile aynı sırada yükler (yalnız okunur).
 - `kapak.js`: `kapakA` ve `kapakB` çizimleri, yazı.
 - `kapak_bas.js`: Playwright ve `gorsel/tools/sunucu.js` ile 1920×1080 PNG basar, yazılı ve yazısız.
@@ -18,6 +18,7 @@ Test kareleri depoya girmedi: `/tmp/claude-0/s/844321680690/scratchpad/kapak/tes
 - **v1:** iki kapak görselde aynı fikrin iki yazılışıydı (Neon, `yapim_turlari/kapak1_neon.md`).
 - **v2:** A düzeltildi, B "bedel" vaadiyle baştan yapıldı.
 - **v3** (Neon v2, `yapim_turlari/kapak2_neon.md`): iki ayrı vaat var; A açık ara tıklatır. Haç, hale, minare ve kan yok. Bu turda A'ya son rötuş yapıldı, B'nin hassasiyet bulguları giderildi.
+- **v4** (Neon v3, `yapim_turlari/kapak3_neon.md`): A kilitli, dokunulmadı. B'de yazı ve izler değişti (aşağıda).
 - **Satır aralığı:** `ara = px * .98` merkezin ayarı; korundu.
 
 ## Kapak A "SÖZ ONDA" (vurgu ONDA): iktidar ve karar
@@ -35,30 +36,34 @@ Test kareleri depoya girmedi: `/tmp/claude-0/s/844321680690/scratchpad/kapak/tes
    - Ufkun hemen üstüne turuncu yangın parıltısı eklendi (`rgba(255,140-150,40-50)` degrade; kırmızı yok).
    - Duman üç sütuna çıktı. Gün batımı değil, yanan şehir okunuyor.
 
-## Kapak B "O / KALDI" (vurgu KALDI): bedel
-**Vaat:** o kaldı; kalmanın bedelini kumdaki izler ödedi. Başlık "Bedeli Hipodrom Ödedi" diyor, kapak kalanı ve bedelin izini yan yana koyuyor.
+## Kapak B "SARAY / KALDI" (vurgu KALDI): bedel
+**Vaat:** saray kaldı, bedeli kumdaki izler ödedi. Başlıkla birleşince karşıtlık kuruluyor: "Saray kaldı, Hipodrom ödedi". Ortak sözcük yok.
 
 **Görsel:**
 - Hipodrom tepeden, ıssız kum (`HIPO.tepe`, tribün boş). Kamera yakın (z 1,75); dikilitaş kadraj dışında.
 - Arenaya duman düşmüş (`HIPO.dumanPerde`, P007a dili).
-- **İzler (v3):** dik baş-omuz kümeleri cemaat okunuyordu, kaldırıldı. Yerine yere yatmış beden biçiminde üç büyük iz var:
-  - `KISI.yap` siluetinin 90° yatırılmış boşluğu, `H_cukur` çöküntüsü; alçak ve geniş, baş ve omuz yatay.
-  - Üçü ayrı açıda (8°, −14°, 22°); sıra ya da saf yok.
-  - Bacaklar ve kol ayrık, sarılı örtü (kefen, mumya) okunmasın diye.
-  - Kan, yığın ya da tümsek yok.
-- **Theodora (v3):** sağ üstte büyük dikdörtgen pencere (kemer yok).
-  - Profilde, öne eğik, başı aşağıda, sola dönük; bakış çizgisi izlere düşüyor.
-  - Önünde bakış payı bırakıldı, pencerenin sağ yarısında.
-  - Pencerenin içi düz duvar değil: sağ arkada kandil ışığı, kenarlarda karanlık, sağda vela kıvrımı.
-  - Mor karedeki tek renk.
-- **Yazı (v3):**
-  - Nokta kaldırıldı. İki satır, "O" ve "KALDI"; harf boyu A ile aynı (330 px, kare %21,5–21,7).
-  - Tek başına Bebas O'su dar, küçük boyda "0 KALDI" (sıfır) okunuyordu. O yatayda 1,38 kat genişletildi; 120 px'te harf olarak okunuyor.
-  - Yazı alanı ekrana sabit koyu degradeyle kararır.
 
-**Filmde karşılandığı yer:**
-- Kancada P007a-b (0:19–0:27).
-- P104 (7:12 civarı), P148 (10:17 civarı).
+**İzler (v4):** beden biçiminde kâğıttan kesilip alınmış boşluk (filmin `KAGIT.yat` iz dili).
+- Zeminden açık dolgu (ton .9, kum ~.74), ince koyu kesik kenar.
+- Yalnız birleşik dış hat çizildi, iç çizgi yok. İç çizgiler v4'ün ilk denemesinde iskelet ya da tebeşir çizimi okunuyordu.
+- Siluet `KISI.yap`'ın pantolonlu yürüyüş duruşu (1920 kiti), 90° yatırılmış. Seçim nedeni:
+  - bacak ayrımı, baş ve omuz net çıkıyor;
+  - 532 tuniği yatınca "boş elbise / kefen kalıbı" okunuyordu, tırtıklı etek ucu da onunla birlikte gitti;
+  - boşlukta giysi ayrıntısı görünmez.
+- Kollar gövde boyunca. Kalkık kol ilk denemede selam ya da el sallama okunuyordu.
+- Üç iz büyütüldü, ayrı açılarda; birbirine değmiyor, sıra yok. Kan, yığın, tümsek yok.
+
+**Theodora (v3'ten):**
+- Büyük dikdörtgen pencere, kemer yok.
+- Profilde, öne eğik, başı aşağıda, sola dönük; bakış izlere düşüyor.
+- Pencerenin içinde kandil ışığı ve perde kıvrımı var. Mor karedeki tek renk.
+
+**Yazı (v4):**
+- "SARAY" (fildişi) ve "KALDI" (mor), iki satır, 330 px; A ile aynı harf boyu.
+- O genişletmesi kaldırıldı.
+- Bebas'ın Y'sinde kuyruk yok. Satırlar arasında gölge dahil ~89 px boşluk ölçüldü (yazılı ve yazısız karenin farkından): SARAY y 66–304, KALDI y 393–624.
+
+**Filmde karşılandığı yer:** kancada P007a-b (0:19–0:27), P104 (7:12 civarı), P148 (10:17 civarı).
 
 ## Sistem
 - Yazı sol üstte, figür ya da odak sağda. Bebas Neue 330 px, iki satır. Büyük harfler `trBuyuk` ile basıldı; kapakta ad yok.
@@ -67,13 +72,13 @@ Test kareleri depoya girmedi: `/tmp/claude-0/s/844321680690/scratchpad/kapak/tes
 ## Test sonuçları (`araclar/kapak/test_seti.py`, `odak.py`; başlık 13:05 süreyle akış taklidinde)
 | Ölçüm | A | B |
 |---|---|---|
-| Dosya | 1280×720, 0,12 MB | 1280×720, 0,08 MB |
-| Harf yüksekliği | kare %21,5 | kare %21,7 |
-| Yazı/zemin farkı | +134 | +110 |
-| Odak | 1. tepe Theodora'nın başı (x%63 y%28); 2. tepe pencerede yangın parıltısı (2./1. 1,00) | 1. tepe penceredeki Theodora (x%78 y%28); öteki tepeler yazı |
-| Yazı hariç en parlak bölge | x%58 y%40: başın yanı | x%86 y%31: pencerenin içi (kandil) |
-| Süre rozeti (x 1440-1874, y 829-1034) | boş (0 yazı pikseli, odak %0) | boş (0 yazı pikseli, odak %0,2) |
-| 246 / 168 / 120 px | yazı, mor siluet ve tahtta Jüstinyen okunuyor | yazı, pencerede mor Theodora ve yatan insan izleri okunuyor |
+| Dosya | 1280×720, 0,12 MB | 1280×720, 0,10 MB |
+| Harf yüksekliği | kare %21,5 | kare %21,5 |
+| Yazı/zemin farkı | +134 | +143 |
+| Odak | 1. tepe Theodora'nın başı (x%63 y%28); 2. tepe pencerede yangın parıltısı (2./1. 1,00) | 1. tepe penceredeki Theodora (x%78 y%29); öteki tepeler yazı ve izler |
+| Yazı hariç en parlak bölge | x%58 y%40: başın yanı | x%42 y%65: açık izler (pencere içi ikinci) |
+| Süre rozeti (x 1440-1874, y 829-1034) | boş (0 yazı pikseli, odak %0) | boş (0 yazı pikseli, odak %0) |
+| 246 / 168 / 120 px | yazı, mor siluet ve tahtta Jüstinyen okunuyor | yazı ve pencerede mor Theodora okunuyor; 246 ve 168'de yatan insan izi seçiliyor, 120'de açık soluk biçimler |
 | Gri değer, koyu ve açık mobil akış | okunuyor | okunuyor |
 
 ## Hassasiyet taraması (`kanal/HASSASIYET.md`, tam boy)
@@ -82,17 +87,19 @@ Test kareleri depoya girmedi: `/tmp/claude-0/s/844321680690/scratchpad/kapak/tes
 - **Haç:** yok. B'de pencerede kayıt yok, izlerde kollar düz açılmıyor.
 - **Kan:** yok. A'daki yangın turuncu-kehribar; B'de izler kum tonunda koyu çöküntü.
 - **Cemaat ve saf:** B'de dik küme yok. Üç iz ayrı açılarda; kalabalık ya da sıra okunmuyor.
-- **Ceset, kefen, mumya, mezar:** izler bedenin kendisi değil, boşluğu (filmin ölüm dili). Bacaklar ayrık, sarılı örtü yok; tümsek ya da sopa yok.
+- **Ceset, kefen, mumya, mezar:** izler bedenin kendisi değil, açık kâğıt boşluğu (filmin ölüm dili). Bacaklar ayrık, sarılı örtü yok, etek kalıbı yok; tümsek ya da sopa yok.
+- **Selam:** kollar gövde boyunca; kalkık kol yok.
 - **Minare:** dikilitaş kadraj dışında; A'nın ufkunda kubbe ve kule yok.
-- **Yazı:** "SÖZ ONDA" ve "O KALDI" argo, vaaz ya da cinsel okuma taşımıyor. "0 KALDI" (sıfır) okuması genişletilmiş O ile giderildi.
+- **Yazı:** "SÖZ ONDA" ve "SARAY KALDI" argo, vaaz ya da cinsel okuma taşımıyor. "0 KALDI" (sıfır) okuması yazı değişince ortadan kalktı.
 - **Doğru bilgi:**
   - "O kaldı" olgu: Theodora şehirden ayrılmadı.
   - Hipodrom'da ölenlerin sayısı kapakta yok; üç iz sembolik.
   - A, konseydeki sözü iddia etmiyor; çekince filmde G04'te.
 
 ## Riskler
-- **A'da yangın parıltısı ikinci odak.** Odak aracında başla eşit güçte (2./1. 1,00). İstenen yangın kontrastının bedeli; göz yine önce mor siluete ve başa gidiyor.
-- **B'deki izler yatan insan biçimi**, yani ölümün doğrudan imgesi. Ölçülü (boşluk, kansız) ama A'dan ağır. Neon'un 120 px'te yeniden bakması önerilir.
-- **B'de Theodora'nın bakışı:** pencere içeriden görülüyor; aşağı eğik profil "dışarıya bakıyor" okunsun diye önünde boşluk bırakıldı. Mekân mantığı tam değil: dışarıdan bakan biri onun önünü görürdü.
-- **"O" yatayda genişletildi;** Bebas'ın kendi O'su değil.
-- **Kapak filmin karesinden birebir alınmadı;** filmin setlerinden yeniden kuruldu.
+- **A'da yangın parıltısı ikinci odak.** Odak aracında başla eşit güçte (2./1. 1,00); göz yine önce mor siluete gidiyor. A kilitli.
+- **B'de yazı hariç en parlak bölge izler**, pencere değil. Izlerin okunsun diye zeminden açık olması istendi. Odak aracının 1. tepesi yine Theodora'da. İzler .82'ye indirilirse pencere en parlak olur, ama 120 px'te izler daha da solar.
+- **B'de izler 120 px'te soluk açık biçimler.** 246 ve 168'de yatan insan izi açık seçik okunuyor. Konturları tebeşir çizimine yakın; ölçülü, kansız.
+- **İz siluetinin kaynağı 1920 kitinin pantolonlu duruşu.** Boşlukta giysi ayrıntısı görünmüyor; dönem okuması beklenmez, ama kaynağı bu.
+- **B'de mekân mantığı tam değil:** pencere dışarıdan görülüyor; aşağı eğik profil "dışarı bakıyor" okumasını taşıyor.
+- **Kapaklar filmin karesinden birebir alınmadı;** filmin setlerinden yeniden kuruldu.

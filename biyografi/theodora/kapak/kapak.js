@@ -31,21 +31,26 @@ function kapakA(R, st) { const t = 3.2;
   R.kat(4, 1, .9); theo(R, { x: 1215, y: 1520, boy: 1260, f: -1, basEgim: .03, ruzgar: .12 }, 1, true);
 }
 
-// ── B "O KALDI" (v3, yeni vaat: BEDEL). Hipodrom tepeden, ıssız kum; dik küme yok (cemaat okunuyordu): yere yatmış beden biçiminde, alçak ve geniş
+// ── B "SARAY / KALDI" (v4; v3: "O KALDI", yeni vaat: BEDEL). Hipodrom tepeden, ıssız kum; dik küme yok (cemaat okunuyordu): yere yatmış beden biçiminde, alçak ve geniş
 //    az sayıda büyük iz (KISI siluetinin yatırılmış boşluğu, H_cukur çöküntüsü; farklı açılarda, sıra yok). Kan ve yığın yok; dikilitaş kadraj dışında.
 //    Sağ üstte saray duvarı, büyük dikdörtgen pencere (kemer yok); içinde mor mantolu Theodora profilde, başı aşağıda: bakışı izlere düşer. Mor tek renk ──
 const KAM_B = { x: 1240, y: 650, z: 1.75, r: 0 };
 // ekran → dünya (KAM_B): yerleşimi ekranda düşünmek için
 const BW = (sx, sy) => [KAM_B.x + (sx - 960) / KAM_B.z, KAM_B.y + (sy - 540) / KAM_B.z];
 function izYatan(R, sx, sy, L, aci, tohum) { const [x, y] = BW(sx, sy), boy = L / KAM_B.z;
-  const k = KISI.yap({ cins: 'e', yas: .45 + tohum * .08, donem: '532', x: 0, y: 0, boy, f: 1, poz: 'yuru', faz: .2 + tohum * .27, go: 1, kolO: [.5 + tohum * .2, .4], ruzgar: 0 });   // bacaklar ve kol ayrık: sarılı örtü (kefen, mumya) okunmasın
-  const m = new DOMMatrix().translate(x, y).scale(1, .82).rotate(aci).rotate(-90).translate(0, boy / 2);   // baş-ayak ekseni yatay; tepeden eğik bakış: dikeyde hafif basık
-  H_cukur(R, k.koyu.l.map(q => yolMat(q, m)), 1, .5, 3); }
+  // v4: iz, beden biçiminde kâğıttan kesilip alınmış boşluk: zeminden AÇIK dolgu, ince koyu kesik kenar (KAGIT.yat iz dili). Pantolonlu yürüyüş siluetinin
+  // dış hattı kullanılır (532 tuniği yatınca boş elbise / kefen kalıbı okunuyordu): bacak ayrımı, baş ve omuz net; giysi ayrıntısı boşlukta görünmez
+  const k = KISI.yap({ cins: 'e', yas: .5 + tohum * .06, donem: '1920', sapka: null, x: 0, y: 0, boy, f: 1, poz: 'yuru', faz: .22 + tohum * .3, go: 1, ruzgar: 0 });   // kollar gövde boyunca (kalkık kol selam ya da el sallama okunuyordu)
+  const m = new DOMMatrix().translate(x, y).scale(1, .84).rotate(aci).rotate(-90).translate(0, boy / 2);
+  const P = new Path2D(); for (const q of k.koyu.l) P.addPath(yolMat(q, m));
+  const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  g.strokeStyle = 'rgb(40,29,20)'; g.lineWidth = 5 / KAM_B.z * 1.2; g.stroke(P);   // önce kontur sonra dolgu: yalnız birleşik dış hat kalır
+  g.fillStyle = R.renk(.9); g.fill(P); g.restore(); }   // iç çizgi yok (uzuvların iç kenarları iskelet ya da tebeşir çizimi okunuyordu)
 function kapakB(R, st) { const t = 2;
   R.havuz(1180, 640, 360, { kar: .88, isi: .04, renk: '255,226,186', kat: 4 });
   R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
   HIPO.tepe(R, t, { tribun: 'yok', p1: true });   // tribün boş
-  R.kat(1, 1, 0); izYatan(R, 360, 760, 380, 8, 1); izYatan(R, 820, 700, 420, -14, 2); izYatan(R, 1110, 830, 360, 22, 3);   // üç iz, üç ayrı açı (sıra ya da saf değil)
+  R.kat(1, 1, 0); izYatan(R, 300, 800, 470, 6, 1); izYatan(R, 900, 690, 500, -12, 2); izYatan(R, 1100, 900, 440, 18, 3);   // birbirine değmez   // v4: büyütüldü   // üç iz, üç ayrı açı (sıra ya da saf değil)
   R.kat(5, 1, 0); HIPO.dumanPerde(R, t, 380, 760, .35, 21);   // şehrin yangınından arenaya düşen duman (P007a dili)
   // saray duvarı (ekrana sabit kâğıt, sağ üst; yırtık alt kenar) + büyük dikdörtgen pencere
   R.kat(5, 0, .9); const r = rng(77), alt = []; for (let x = 1920; x >= 1300; x -= 30) alt.push([x, 760 + (r() - .5) * 16 - (1920 - x) * .06]);
@@ -67,12 +72,11 @@ function yazi(ctx, satirlar, px = 330, tek = false) {   // tek: bütün sözcük
   const cap = px * .7, ara = px * .98; let y = 70 + cap, x = 78;
   for (const [s, vurgu] of satirlar) { const S = trBuyuk(s);
     ctx.shadowColor = 'rgba(0,0,0,.65)'; ctx.shadowBlur = 26; ctx.fillStyle = vurgu ? MOR_YAZI : FILDISI;
-    if (S === 'O') { ctx.save(); ctx.translate(x, y); ctx.scale(1.38, 1); ctx.fillText(S, 0, 0); ctx.restore(); }   // tek başına Bebas O'su dar: küçük boyda sıfır ("0 KALDI") okunuyordu; yatayda genişletilir
-    else ctx.fillText(S, x, y);
+    ctx.fillText(S, x, y);
     if (tek) x += ctx.measureText(S + ' ').width; else y += ara; }
   ctx.restore(); }
 
-const KAPAK = { A: { ciz: kapakA, yazi: [['SÖZ', false], ['ONDA', true]] }, B: { ciz: kapakB, kam: KAM_B, yazi: [['O', false], ['KALDI', true]] } };
+const KAPAK = { A: { ciz: kapakA, yazi: [['SÖZ', false], ['ONDA', true]] }, B: { ciz: kapakB, kam: KAM_B, yazi: [['SARAY', false], ['KALDI', true]] } };
 (async () => {
   const cv = document.getElementById('c'); kurCekim(cv);
   for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
