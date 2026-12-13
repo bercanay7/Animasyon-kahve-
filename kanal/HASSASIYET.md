@@ -70,3 +70,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Eşit aralıklı, tek yöne dönük, aynı boy baş-omuz sıraları (tribün dahil):** küçük boyda namaz safı okunur; boy, aralık ve omuz açısı değişir, basamak çizgisi görünür.
 - (Theodora tur 09, Hipodrom 3B denemesi, 13 Aralık) **Kuşbakışında kadraj daralıp kavisli uçlar çıkınca kalan düz, paralel tribün sıraları:** saf okunur; tribünün kavsi ya da basamak kenarı kadrajda kalır.
 - **Alınlığı kalkmış loca + merdiven tepesinde koyu düz kenarlı blok:** küçük boyda koyu kutu okunabilir (Kâbe ailesi).
+- (Theodora sesli kanca, Neon, 13 Aralık) **Dikilitaş iki uç arasında:** sivri ince tepe minare, küt yuvarlak tepe mezar taşı okunuyor. Kalın gövde + küçük ama belirgin piramidyon + geniş kaide (Theodosius dikilitaşı) orta yol.
+- **Büzülmüş, ayrımsız yuvarlak siyah oturan figür (uzak plan):** secde ya da çuval/taş yığını okunur; baş, omuz, diz kâğıt konturla ayrılır.
+- **Söz–görüntü çelişkisi de hassasiyettir:** anlatım "oturuyor" derken ayaktaki figür izleyiciye yalan söylüyor gibi okunur (doğru bilgi); simge düzeltmesi kaynakla çelişmemeli.
