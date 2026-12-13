@@ -92,3 +92,8 @@ Araç 0:30'da %53,4, Studio %51: araç ~2 puan yüksek okuyor (48. saatte de öy
 2. **Tıklayan yeni kitle kancada da gövdede de daha hızlı gidiyor:** 0:30 %51, gövde 1,8 puan/dk. Gılgamış'ın 7. gününde de aynısı: göz atmanın getirdiği abone olmayan kitle tutmada aboneden zayıf. Ortalama izleme yine de %30,4 → %33,7 yükseldi (kuyruk ve gövde ortası).
 3. **TV %6,4, bilgisayar %18,2:** TV dersi bu videoda yok; tablet ve bilgisayar yüksek.
 4. **Önerilen kaynakları 7. günde de ilgisiz,** önerilen trafiği %13 → %7,6 düştü: video öneri ağında değil, ana sayfada yaşıyor.
+
+## Şerit denemesi: Ş2 ve bütün hüküm (13 Aralık, kanal Analytics, son 28 gün = 15 Kas – 12 Ara)
+- Kanal geneli: bitiş ekranları **%0,3** (43 görüntüleme), oynatma listeleri %0,3 (55); Shorts akışı %56,9. Yalnız videolar: bitiş ekranı %0,7, liste %0,8, göz atma %64,8 (TO %3,4), önerilen %16,6 (TO %1,5; gösterimin %63'ü), arama %5,5 (TO %7,7), kanal sayfaları %6,7 (TO %5,2).
+- **Ş2 tutmadı** (ölçüt kanal geneli ≥ %0,5). Üç kat arttı ama günde ~1,5 görüntüleme.
+- **Hüküm: şerit denemesi kapandı; bağ kurmak gösterim darboğazını açmıyor.** Sıradaki şüpheli paketin rekabeti; en büyük gösterim yüzeyi olan önerilen panelinde TO %1,5. Ayrıntı `analiz/tahminler.md` → Şerit denemesi.
