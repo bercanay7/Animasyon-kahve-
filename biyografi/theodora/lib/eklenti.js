@@ -283,12 +283,13 @@ function dizKarin(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s *
 // ── yana bacaklı oturan çocuk (merkez, Neon sesli kanca: üç ayrı oturuş). Gövde dik, iki bacak bir yana katlı ve yerde; karşı el yere dayalı; baş, omuz ve diz kâğıt konturla ayrı ──
 function yanBacak(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s * f, Y = v => y - v * s, P = YOL, q = [];
   q.push(P.sp([[X(-.12), Y(0)], [X(-.13), Y(.2)], [X(-.1), Y(.42)], [X(-.04), Y(.5)], [X(.06), Y(.5)], [X(.11), Y(.42)], [X(.12), Y(.2)], [X(.13), Y(0)]], true, .8));   // gövde (dik)
-  q.push(P.sp([[X(.06), Y(0)], [X(.1), Y(.1)], [X(.3), Y(.11)], [X(.44), Y(.07)], [X(.5), Y(.03)], [X(.46), Y(0)]], true, .8));   // yana katlı bacaklar (yerde, alçak)
+  q.push(P.sp([[X(.06), Y(0)], [X(.1), Y(.11)], [X(.26), Y(.13)], [X(.36), Y(.1)], [X(.4), Y(.05)], [X(.36), Y(0)]], true, .8));   // yana katlı bacaklar (yerde, alçak; etek kenarı)
+  q.push(P.sp([[X(.35), Y(.005)], [X(.47), Y(.02)], [X(.5), Y(.05)], [X(.46), Y(.07)], [X(.38), Y(.05)]], true, .8));   // ayak ucu (etekten çıkan; tek blok 'yerde yatan kütle' okunmasın)
   q.push(P.poly([[X(-.1), Y(.4)], [X(-.2), Y(.2)], [X(-.24), Y(.01)], [X(-.19), Y(0)], [X(-.15), Y(.2)], [X(-.06), Y(.36)]]));   // yere dayalı kol
   const bx = X(.0 + .015 * Math.sin(t * 1.1)), by = Y(.62); q.push(P.ell(bx, by, s * .085, s * .095));
   q.push(P.sp([[bx - f * s * .07, by - s * .07], [bx - f * s * .12, by + s * .05], [bx - f * s * .1, by + s * .16], [bx - f * s * .03, by + s * .1]], true, .8));   // küt saç
   R.koyu({ l: q }, { pay: o.pay ?? 5 }); const lw = Math.max(1.8, s * .012);
-  R.ic(P.sp([[X(.1), Y(.08)], [X(.28), Y(.06)], [X(.4), Y(.04)]], false, .8), lw * .8); R.ic(P.sp([[X(-.06), Y(.47)], [X(.08), Y(.47)]], false, .8), lw * .7);   // diz kıvrımı, omuz
+  R.ic(P.sp([[X(.1), Y(.08)], [X(.24), Y(.07)], [X(.35), Y(.03)]], false, .8), lw * .8); R.ic(P.sp([[X(.36), Y(.0)], [X(.38), Y(.06)]], false, .8), lw * .7); R.ic(P.sp([[X(-.06), Y(.47)], [X(.08), Y(.47)]], false, .8), lw * .7);   // diz kıvrımı, omuz
   return { bas: [bx, by], boy: s * 1.4 }; }
 function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.fillStyle = 'rgba(40,26,14,.35)'; g.filter = 'blur(3px)'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill(); g.restore(); }
 

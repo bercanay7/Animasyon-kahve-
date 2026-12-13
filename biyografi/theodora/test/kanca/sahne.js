@@ -18,7 +18,7 @@ const ey = (st, ad, d = .5, e) => EY({ ...st, t: fT(st.t) }, ad, d, e);
 // ═══ A. Gemiler, kanca ═══
 // P001 (0,0-2,7) geniş: gündüz, dumanla kararmış gök; yangın binaların arkasında; eski bazilikanın tüten yıkıntısı; iki alçak kalabalık kademesi (meşale yok); `yanıyor`da ortadaki yapının çatı kirişi içe çöker
 pa('P001', 0, 'genis', (R, st) => { const t = st.t, c = ey(st, 'yaniyor', .45);
-  R.havuz(1100, 420, 1300, { kar: .4, isi: .18, renk: '255,190,110', kat: 3 }); R.kenarIsik({ katlar: [2, 4, 5], d: 4, r: 1500, a: .85, x: 1100, y: 380 });
+  R.havuz(1100, 420, 1300, { kar: .4, isi: .1, renk: '255,200,140', kat: 3 }); R.kenarIsik({ katlar: [2, 4, 5], d: 4, r: 1500, a: .85, x: 1100, y: 380 });
   R.kat(0, .2, 0); R.tonGrad(YOL.rect(-800, -600, 3600, 1600), .2, .42, -100, 720); R.resim('gok', null, YOL.rect(-800, -600, 3600, 1400), [-800, -400, 3600, 1300], { mod: 'multiply', a: .35 });
   BIZ.duman(R, 300, 600, 1.4, t, 11); BIZ.duman(R, 1500, 560, 1.6, t, 12);
   SEHIR532.ciz(R, t, { zy: 720, cok: c });
@@ -103,7 +103,7 @@ pa('P007b', 24.6, 'orta', (R, st) => { const t = st.t, d = ey(st, 'olenlere', 1.
   // Neon sesli: `ölenlere`de tek okunur kayıp. Küme kâğıdı tabanına doğru yatar (net, saydamsız) ve yerinde açık iz kalır; bulanık kaldırma ve kum örtüsü kalktı
   if (d > 0) { R.kat(1, 1, 0); R.ton(ORTA_IZ, .94, E.out2(clamp(d * 1.4)), { kw: 2 }); }   // tek parça taban izi (üst üste halkalar olimpiyat halkası okunuyordu, tur 05)
   if (d < 1) { const sy = 1 - E.in2(d), [bx, by] = ORTA.taban, m = new DOMMatrix([1, 0, 0, sy, 0, by - by * sy]); R.kat(4, 1, .7); R.koyu({ l: ORTA.paths.map(q => yolMat(q, m)) }, { pay: 2, payA: .4 }); }
-}, { olenlere: [1.5, [800, 650, 220, 150]] }, [[0, { x: 900, y: 660, z: 1.3 }], [1.2, { x: 900, y: 700, z: 1.75 }, E.io2], [3, { x: 900, y: 705, z: 1.9 }]]);
+}, { olenlere: [1.5, [800, 650, 220, 150]] }, [[0, { x: 900, y: 690, z: 1.3 }], [1.2, { x: 900, y: 715, z: 1.75 }, E.io2], [3, { x: 900, y: 718, z: 1.9 }]]);
 
 // P008 (27,6-31,3) yakın, nesne: iskele ucu, pruva, direk, eğik serende sarılı yelken; `gemiye`de bağ çözülür; `biner`de iskele dalgayla kalkıp iner; sonda 0,6 sn sessizlik
 pa('P008', 27.6, 'yakin', (R, st) => { const t = st.t, g = ey(st, 'gemiye', .5), b = window.ZAMAN ? 0 : ey(st, 'biner', .7, E.lin), bk = Math.sin(b * Math.PI);   // sesli: `gemiye biner` 0,3 sn arayla; tek eylem (yelken)

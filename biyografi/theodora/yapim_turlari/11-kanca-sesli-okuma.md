@@ -62,3 +62,8 @@ Tarih: 13 Aralık 2026. Neon, sesli kancayı (v2, 31,9 sn) 1 kare/sn okudu; merk
 - **İkimizin kaçırdığı (şüphe, doğrulanmadı):**
   - P009 kuşbakışında kızlar ~35 px. Üç ayrı oturuş küçük boyda ayırt edilmiyor olabilir; 246 px küçültmede bakılacak.
   - P007b'de tabanına yatan küme "devrilme" ya da "çökme" okunabilir. Ölüm dili Sabit 4'te "kaldırma"; bu yeni dil filmin geri kalanıyla tutarlı mı (P012, P018 kaldırma kullanıyor)? Merkeze soru.
+
+## Kendi bulgularımdan düzeltilenler (v3 sonrası, render bir sonraki turla)
+- **P010 yana bacaklı kız:** ayak ucu etekten ayrı parça, diz ve bilek iç çizgisi eklendi.
+- **P007b:** kamera 30 px aşağı başlıyor; üst sıradaki kümeler artık kesik değil.
+- **P001:** ışık havuzunun sıcaklığı 0,18 → 0,10. Turuncu p98 0,263 (v3'te 0,271), doygun alan 45 B → 24 B piksel. Morun (0,20) altına inmedi; Neon'un v3 okumasına göre karar.
