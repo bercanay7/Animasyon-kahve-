@@ -50,3 +50,5 @@ Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un i
 ## Theodora turlarından (13 Aralık)
 - Neon hareketli kamerada (itme, paralaks) küme ya da figür **sayımında** yanılıyor: kanca v6'da "kümeler zıplıyor" dedi, kareler aynı yerde. Sayım ve konum iddiaları her zaman kare dizisiyle doğrulanır.
 - Aynı bulgu üç turda tekrar ederse çözüm değil yöntem değiştirilir (iz: oval → yırtık kenar → figür siluetinin boşluğu).
+- Kamera itmesi ya da figür hareketiyle görünür olan nesneyi "aniden beliriyor" sanıyor; yazı ile figür arasındaki mesafeyi (damga başa taşıyor) yanlış ölçebiliyor. Kanca v9'da iki bulgunun ikisi de böyle çıktı. Konum ve belirme iddiaları kare dizisiyle doğrulanır.
+- Döngü sayacı: kanca v8 ve v9 art arda iki temiz tur (doğrulanmış yeni bulgu yok) → kapandı. Dokuz tur, ~40 doğrulanmış bulgu (yarıdan fazlası simge ya da söz–görüntü).
