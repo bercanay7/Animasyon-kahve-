@@ -255,7 +255,7 @@ function L_fener(R, x, y, s, yan, t) { const h = 62 * s, bw = 30 * s, bh = 40 * 
 function L_halat(R, ax, ay, bx, by, ger, v = .18) { const sag = lerp(46, 3, ger); R.cizgi(I_P.sp([[ax, ay], [(ax + bx) / 2, (ay + by) / 2 + sag], [bx, by]], false, .8), 4, v, 1); }
 // P147 (613,01; 4,50 sn) geniş: P002'nin limanı genişte, sabah; üç gemi bağlı, iskele inik, dalgalar kıpırdıyor. `gemileri`nde üç geminin sarılı yelkenleri rüzgârla bir kez kabarır (üst).
 // `kaldı`da halatlar gerilir, gemiler yerinde kalır (alt). Yangın ve duman yok.
-pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G > 0 ? (G < .25 ? E.out2(G / .25) : 1 - E.in2(clamp((G - .25) / .8))) : 0, ka = ey(st, 'kaldi', .35, E.out2), itme = G > .1 ? Math.sin(Math.PI * clamp((G - .1) / 1.1)) * (1 - ka) : 0;
+pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G > 0 ? (G < .25 ? E.out2(G / .25) : 1 - E.in2(clamp((G - .25) / .6))) : 0, ka = ey(st, 'kaldi', .35, E.out2), itme = G > .1 ? Math.sin(Math.PI * clamp((G - .1) / 1.1)) * (1 - ka) : 0;
   R.havuz(1300, 460, 1500, { kar: .28, isi: .14, renk: '255,226,180' });
   L_liman(R, t, { zy: 580 });
   R.kat(2, .6, 0); for (const [x, s2] of [[300, .8], [1200, .9]]) for (let i = 0; i < 10; i++) okre(R, I_P.ell(x + Math.sin(t * 2 + i) * 14, 620 + i * 22 + i * i, Math.max(6, (70 - i * 4) * s2), 2.6), Math.max(0, .55 - i * .05));
@@ -265,7 +265,7 @@ pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G >
   R.kat(5, 1, .7); const G1 = L_gemi(R, 1040 + 9 * itme, 860, 150, t, { g: gk, v: .36, iskele: { x: 130, L: 300 } });
   // halatlar (pruvadan ve kıçtan rıhtım babalarına): `kaldı`da gerilir
   R.kat(5, 1, 0); { const [ax, ay] = G1.dek(250), [bx, by] = G1.dek(170); L_halat(R, ax, ay, 1760, 888, ka); L_halat(R, bx, by, 1990, 890, ka); }
-}, { gemileri: [160, 200, 900, 420], kaldi: [1460, 690, 560, 230] },
+}, { gemileri: [200, 150, 860, 330], kaldi: [1460, 690, 560, 230] },
   [[0, { x: 940, y: 560, z: 1.0 }], [1, { x: 1020, y: 556, z: 1.03 }, E.lin]]);
 
 // gemi (Sabit 10; merkez v3): alçak bordalı gövde, direk serenin altında biter (kesişme yok), eğik seren; sarılı yelken serenin altında ince rulo (kadraj içinde, yaprak parçası yok).
@@ -276,7 +276,7 @@ function L_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v 
   const direk = I_P.poly([[dx - 7 * k, y - 50 * k], [dx + 7 * k, y - 50 * k], [dx + 5 * k, dTop], [dx - 5 * k, dTop]]);
   const n = [-(s1[1] - s0[1]), s1[0] - s0[0]], nl = Math.hypot(...n), nx = n[0] / nl * f, ny = Math.abs(n[1] / nl), w = 6 * k, seren = I_P.poly([[s0[0] - nx * w, s0[1] - ny * w], [s1[0] - nx * w, s1[1] - ny * w], [s1[0] + nx * w, s1[1] + ny * w], [s0[0] + nx * w, s0[1] + ny * w]]);
   R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
-  const ust = [], alt = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u), th = (22 + 34 * g * Math.sin(Math.PI * u) + 4 * g * Math.sin(u * 9 + t * 3)) * k * (1 - .35 * Math.abs(u - .5)); ust.push([px + nx * w * .6, py + w * .6]); alt.push([px + nx * (w + th), py + w + th]); }
+  const ust = [], alt = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u), th = (22 + 28 * g * Math.sin(Math.PI * u) + 4 * g * Math.sin(u * 9 + t * 3)) * k * (1 - .35 * Math.abs(u - .5)); ust.push([px + nx * w * .6, py + w * .6]); alt.push([px + nx * (w + th), py + w + th]); }
   R.ton(I_P.sp([...ust, ...alt.reverse()], true, .6), o.v ?? .62, 1, { kw: 3 });   // sarılı yelken rulosu
   for (let i = 1; i < 5; i++) { const u = i / 5, px = lerp(s0[0], s1[0], u), py = lerp(s0[1], s1[1], u); R.cizgi(I_P.poly([[px + nx * w * .6, py + w * .6], [px + nx * (w + 15 * k), py + w + 15 * k]], false), 2.2 * k, .28, .8 * (1 - g)); }   // bağlar (kabarınca gevşer)
   if (o.iskele) { const ix = X(o.iskele.x ?? 130), iy = y - 40 * k, a = (o.iskele.a ?? -.16) + (o.iskele.kalk || 0) * .3, L = (o.iskele.L ?? 260) * k, ex = ix + Math.cos(a) * L * f, ey = iy - Math.sin(a) * L; R.ton(I_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), o.iskeleV ?? .32, 1, { kw: 3 }); }
