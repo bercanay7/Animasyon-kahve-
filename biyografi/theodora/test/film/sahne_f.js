@@ -101,6 +101,17 @@ function F_kitap(R, cx, y, w, h, isik = 1, al = 1) { const x = cx - w / 2, v = l
   const c = w * .17, d = v - .26;   // köşe süsleri: dört köşede küçük kademeli üçgen (geometrik; ortada hiçbir şey yok)
   for (const [ax, ay, sx, sy] of [[x + w * .09, y - h, 1, 1], [x + w, y - h, -1, 1], [x + w * .09, y, 1, -1], [x + w, y, -1, -1]]) {
     R.ton(YOL.poly([[ax, ay], [ax + sx * c, ay], [ax, ay + sy * c]]), d, al, { kenar: false }); R.ton(YOL.poly([[ax + sx * c * .18, ay + sy * c * .18], [ax + sx * c * .58, ay + sy * c * .18], [ax + sx * c * .18, ay + sy * c * .58]]), v - .08, al, { kenar: false }); } }
+// kodeks (İncil; Neon/Fable v9: beyaz köşebentli kare kutu ya da peçete okunuyordu): dik duran, kapağı bize dönük kalın kitap, hafif üç çeyrek:
+// koyu deri kapak, solda yuvarlatılmış sırt, sağda ve üstte açık SAYFA BLOĞU (kalınlık), kapakta ince iç çerçeve ve dört küçük köşe tunç parçası. Haç ve simge yok, çapraz çizgi yok.
+// cx, y (alt kenar), w × h, isik 0..1, al saydamlık (F_kitap ile aynı imza; P075'in silik izi F_kitap'ta kalır)
+function F_kodeks(R, cx, y, w, h, isik = 1, al = 1) { const x = cx - w / 2, d = w * .13, e = d * .45, v = lerp(.1, .2, isik), kw = Math.max(1.5, w * .012);
+  R.ton(YOL.poly([[x + w * .06, y - h], [x + w * .06 + d, y - h - e], [x + w + d, y - h - e], [x + w, y - h]]), .84, al, { kw });   // üst: sayfa kenarları (kalınlık)
+  R.ton(YOL.poly([[x + w, y - h], [x + w + d, y - h - e], [x + w + d, y - e], [x + w, y]]), .9, al, { kw });   // sağ: sayfa bloğu
+  R.ton(YOL.rect(x + w + d * .82, y - h - e * .3, Math.max(1, d * .1), h - e * .2), .97, al, { kenar: false });   // sayfa bloğunda tek açık dikey parıltı (çapraz yok)
+  R.ton(YOL.rect(x, y - h, w, h), v, al, { kw: Math.max(2, w * .016) });   // koyu deri kapak
+  R.ton(YOL.P(q => { q.moveTo(x + w * .11, y - h); q.lineTo(x, y - h + h * .02); q.quadraticCurveTo(x - w * .04, y - h / 2, x, y - h * .02); q.lineTo(x + w * .11, y); q.closePath(); }), v - .08, al, { kw });   // sırt (yuvarlak, gölgeli)
+  R.cizgi(YOL.poly([[x + w * .2, y - h * .86], [x + w * .9, y - h * .86], [x + w * .9, y - h * .14], [x + w * .2, y - h * .14], [x + w * .2, y - h * .86]], false), Math.max(1.2, w * .01), v + .14, al);   // iç çerçeve (yalnız kenar; ortası boş)
+  const c = w * .1; for (const [ax, ay, sx, sy] of [[x + w * .11, y - h, 1, 1], [x + w, y - h, -1, 1], [x + w * .11, y, 1, -1], [x + w, y, -1, -1]]) F_ust(R, YOL.poly([[ax, ay], [ax + sx * c, ay], [ax, ay + sy * c]]), F_OKRE, .55 * al); }   // köşe tunçları (küçük, koyu)
 // asılı örtü (loca parapetinde): düz kumaş, kenarında DÜZ DALGA bordür (madalyon ve kesişen çizgi yok); bord 0..1 bordürün ışığı; v kumaş tonu
 function F_ortu(R, x0, x1, y0, y1, t, v = .7, bord = 0) { const n = 14, kv = (x1 - x0) * .012;
   const P = YOL.P(q => { q.moveTo(x0 - kv, y0); q.lineTo(x1 + kv, y0); for (let i = n; i >= 0; i--) { const u = i / n; q.lineTo(lerp(x1, x0, 1 - u) + Math.sin(t * .8 + u * 9) * kv * .4, y1 + Math.sin(u * TAU * 2.5) * (y1 - y0) * .025); } q.closePath(); });
@@ -169,7 +180,7 @@ pf('P066', (R, st) => { const t = st.t, lt = t - st.at, pz = ey(st, 'pazar', .8,
   const yuru = w > 0 && w < 1, JO = { x: jx, y: jy, boy: F_H.boy, f: 1, poz: yuru ? 'yuru' : 'dur', faz: E.io2(w) * Lt / 170, go: yuru ? 1 : 0, basEgim: .02 * Math.sin(t * .8) };
   const k = F_just(R, JO, { bantA: lerp(.35, 1, ju), isik: ju * .5 });
   { const bx = k.omuz[0] + F_H.boy * .09, by = k.omuz[1] + F_H.boy * .2;   // kitap göğüs hizasında, gövdenin önünde (Neon v1: kalkan/bohça okunuyordu: baştan açık, net dikdörtgen, sayfa bloğu görünür; yalnız altta tek kısa yen)
-    R.kat(4, 1, .6); F_kitap(R, bx, by, 54, 40, lerp(.55, 1, ic)); F_yen(R, bx - 24, by + 2, 10, 30, 2.4); }
+    R.kat(4, 1, .6); F_kodeks(R, bx, by, 36, 48, lerp(.55, 1, ic)); F_yen(R, bx - 24, by + 2, 10, 30, 2.4); }
   F_parapet(R, t);
   F_kum(R, t, { gunes: pz, duman: .9, kume: { dalga: .25 } });
   R.kat(8, 1.3, .5); F_kume(R, { y: 1010, x0: -900, x1: 2900, s: 21, tohum: 99, t, dagink: true, burun: 0, renk: 'rgb(30,24,19)' });   // ön çerçeve: bizim tribündeki başların arkası + dolu taş kenar (alçak açı; kamera inince çıkar)
@@ -192,14 +203,14 @@ function F_locaOn(R, t, o = {}) { const { py, x0, x1, ox0, ox1 } = F_LY;
   F_ortu(R, ox0, ox1, py + 26, py + 250, t, o.ortuV ?? .7, o.ortuB ?? 0); }
 // aşağıdaki küme (yakın kadrajın altında, sırtı bize: başlar locaya dönük)
 function F_kumeAlt(R, t, o = {}) { R.kat(6, 1.1, .5); for (const [y, s, th, x0, x1] of [[1130, 44, 71, -300, 2200], [1260, 58, 72, -400, 2300]]) F_kume(R, { y, x0, x1, s, tohum: th, t, burun: 0, yj: 1.2, ...o }); }
-pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = ey(st, 'cezalandirmayacak', .3, E.out3), af = ey(st, 'affedilecek', .7, E.io2), { py, kx, kw, kh, jx } = F_LY;
+pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = ey(st, 'cezalandirmayacak', .3, E.out3), af = ey(st, 'affedilecek', .7, E.io2), { py, kx, jx } = F_LY;
   R.havuz(kx - 120, 380, 1100, { kar: .45, isi: .12 + .06 * ym, renk: '255,228,184' }); R.kenarIsik({ katlar: [3], d: 4, r: 900, a: .5, x: 300, y: 200 });
   F_locaYakin(R, t, { taht: true });
   R.kat(3, 1, .7); const S = 1300, k = D_just(R, { x: jx, y: py + 930, boy: S, f: 1, basEgim: lerp(0, .1, ym) + .01 * Math.sin(t * .9), egim: .01 * Math.sin(t * .7) }, { bant: 1, tas: .14, isik: .3 });   // profil + diadem (okre bant, koyu taş)
-  const by0 = py - 70, by = lerp(by0, py, ym), yx = lerp(0, 18, ym);   // kitabın alt kenarı: yen ağızları arasından parapete iner; yenler kitapla birlikte biraz alçalır
+  const kw = 150, kh = 205, by0 = py - 70, by = lerp(by0, py, ym), yx = lerp(0, 18, ym);   /* kodeks dik (en < boy): kutu okunmasın */   // kitabın alt kenarı: yen ağızları arasından parapete iner; yenler kitapla birlikte biraz alçalır
   F_yen(R, kx + kw / 2 - 6, by - kh * .3, 54, 260, 2.75, { pay: 3 }); F_yen(R, kx - kw / 2 - 2, by - kh * .4, 60, 140, 2.6, { pay: 3 });   // iki kol soldan (gövdeden) gelir; uzak kolun yeni kitabın ardında, yalnız ağzı sağ kenarda   // iki kol sağdan (gövdeden) gelir, yen ağızları kitabın iki yanında
   F_locaOn(R, t);
-  R.kat(5, 1, .6); F_kitap(R, kx, by, kw, kh, .85);
+  R.kat(5, 1, .6); F_kodeks(R, kx, by, kw, kh, .85);
   F_kumeAlt(R, t, { dalga: lerp(lerp(.45, .7, cz), .05, af), kalk: 1.5 * cz, sopa: .3, sopaU: lerp(lerp(.6, 1, cz), .15, af) });   /* `cezalandırmayacak`ta başlar kalkar, sopalar yükselir, dalga artar */
 }, { yemin: [700, 340, 460, 340], cezalandirmayacak: [0, 860, 1920, 220], affedilecek: [0, 760, 1920, 320] },
   [[0, { x: 940, y: 480, z: 1.14 }], ['@yemin-0.35', { x: 942, y: 484, z: 1.16 }], ['@yemin', { x: 942, y: 485, z: 1.162 }, E.out3], ['@cezalandirmayacak', { x: 950, y: 510, z: 1.17 }], ['@cezalandirmayacak+0.5', { x: 951, y: 512, z: 1.172 }, E.out3], ['@affedilecek-0.6', { x: 954, y: 518, z: 1.2 }, E.io2], ['@affedilecek', { x: 955, y: 520, z: 1.202 }, E.lin], [1, { x: 958, y: 524, z: 1.235 }, E.lin]]   /* yemin sonrası donukluk (merkez v5): sözcükler arasında yavaş itme */);
@@ -214,7 +225,7 @@ pf('P069', (R, st) => { const t = st.t, lt = t - st.at, bs = ey(st, 'baska', .7,
   F_kume(R, { y: 430, x0: 180, x1: 640, s: 13, tohum: 81, t, yj: .9, dagink: true, hedef: lx, don: cv, sopa: .3, sopaU: lerp(.35, 1, cv), sopaYat: cv, sopaHedef: -.6, dalga: .3 * cv + .5 * hy, kol: .45, kolU: hy, salla: hy });
   R.kat(3, 1, .7); F_taht(R);
   { const gc = ey(st, 'hypatios', .6, E.io2), A = 1 - .75 * gc; F_just(R, { x: lx - 70 - 34 * gc, y: lf, boy: F_H.boy, f: 1, basEgim: .02 * Math.sin(t * .9) - .06 * gc }, { renk: `rgba(33,30,29,${A.toFixed(3)})`, payA: A, bantA: A, tasA: A, icA: A, isik: .3 * A }); }   /* Neon v5: loca boş kalmasın; Jüstinyen yemin yerinde, `Hypatios`ta geriye, karanlığa çekilir */
-  F_parapet(R, t); F_kitap(R, lx - 22, F_H.lp, 30, 22, .8);   /* kitap parapette (P068'de konduğu yer) */
+  F_parapet(R, t); F_kodeks(R, lx - 22, F_H.lp, 20, 27, .8);   /* kitap parapette (P068'de konduğu yer) */
   // duman perdesi (saydam toz): tribünün sol yarısında; `başka`da ikiye yarılır (iki yarı yana kayar), genel duman yükselerek incelir
   R.kat(5, 1, 0); { const r = rng(12); for (const sg of [-1, 1]) { const ox = sg < 0 ? -bs * 400 : bs * 130, cx = 410 + sg * 150 + ox; for (let i = 0; i < 4; i++) { const cy = 230 + i * 95 - lt * 14, rw = 230 + r() * 80, rh = 70 + r() * 30;
       E_dol(R, YOL.sp(Array.from({ length: 12 }, (_, j) => { const an = j / 12 * TAU, q = .75 + r() * .4; return [cx + Math.cos(an) * rw * q, cy + Math.sin(an) * rh * q]; }), true, .9), 'rgb(190,178,160)', .62 * (1 - bs * (sg < 0 ? .7 : .95)), 26); } } }   /* Neon: opak bej, parmaklı leke okunuyordu; şimdi saydam, yumuşak kenarlı gri toz-duman (tribün ardından seçilir) */

@@ -94,41 +94,54 @@ const K_GIRIS = [{ x0: 1180, y0: 912, x1: 700, y1: 760, g: 0, yas: .45 }, { x0: 
 function K_kadGir(d) { const out = []; for (const k of K_GIRIS) { if (d < k.g) continue; const u = clamp((d - k.g) / 2.6), y = lerp(k.y0, k.y1, u), boy = K_dboy(y), w = G_yuru(k.x0, k.x1, u, boy);   /* kapıya doğru: sağ önden sola ve derine */
     out.push({ x: w.x, y, boy, f: -1, poz: 'yuru', faz: w.faz, go: 1, yas: k.yas }); } return out; }
 
-// ═══ P129 (533,12; 3,09 sn) geniş: Boğaz'ın Asya kıyısı; açık deniz, koyu kıyı, kıyıda saray kâğıdı; dalga kıpırdıyor. `olayı`nda saray alçak yan güneşle ışık alır (orta);
-// `kez` (çapa atıldı, 0,55 sn sonra) sarayın yansıması suya düşer: aynı yapı iki kez (alt; ışığın devamı, sözcüksüz) ═══
-pf('P129', (R, st) => { const t = st.t, ol = ey(st, 'olayi', .45, E.out3), yn = K_u(st, E_(st, 'olayi') + .5, .7, E.out2), zy = 650, SX = 1086, SS = .4, SY = zy - 712 * SS;
-  R.havuz(lerp(1150, 1400, ol), 560, lerp(760, 1000, ol), { kar: .42, isi: .06 + .16 * ol, renk: '255,212,150' }); R.kenarIsik({ katlar: [3], d: 3, r: 700, a: .5 * ol, x: 900, y: 520 });
-  R.kat(0, .2, 0); R.tonGrad(K_P.rect(-900, -600, 3800, 1170), .76, .62, -200, 560); R.resim('gok', null, K_P.rect(-900, -600, 3800, 1170), [-900, -500, 3800, 1100], { mod: 'multiply', a: .22 });
-  R.kat(1, .45, 0); R.ton(K_P.sp([[620, 600], [860, 560], [1180, 532], [1520, 512], [1900, 522], [2300, 506], [2900, 540], [2900, 620], [620, 620]], true, .6), .5, 1, { kw: 3 }); R.sis(.28, '206,188,156');   // Asya tepeleri (uzak)
-  R.kat(2, .8, .2); K_deniz(R, t, 560, 1080, { v0: .6, v1: .36, n: 34, okre: [1380, 0, 500, 100, .4 + .6 * ol], tohum: 4 });
-  if (yn > 0) { const g = R.g(), M = new DOMMatrix([1, 0, 0, -1, 0, 2 * zy]), Pr = { l: [K_sarayYol(SX, SY, SS)] };   // ters saray (dalgalı dilimler)
-    R.ton(K_P.rect(0, 0, 1, 1), .5, 0); for (let i = 0; i < 12; i++) { const y0 = zy + 10 + i * 13, dx = Math.sin(t * 2.2 + i * 1.3) * (3 + i * 1.4); g.save(); g.beginPath(); g.rect(1000, y0, 900, 11); g.clip(); g.translate(dx, 0); g.globalAlpha = .42 * yn * (1 - i / 14); g.fillStyle = 'rgb(58,44,32)'; for (const p of Pr.l) g.fill(yolMat(p, M)); g.restore(); }
-    for (let i = 0; i < 7; i++) okre(R, K_P.ell(1300 + i * 60 + Math.sin(t * 1.8 + i) * 10, zy + 30 + i * 16, 46 - i * 3, 2.2), .7 * yn * ol); }
-  R.kat(3, 1, .5); R.ton(K_P.sp([[640, 662], [720, 622], [880, 600], [1060, 590], [1300, 588], [1600, 576], [1900, 580], [2200, 560], [2900, 570], [2900, 672], [640, 672]], true, .6), .17, 1, { kw: 3 });   // koyu kıyı (Asya)
-  K_saray(R, SX, SY, SS, .2 + .8 * ol);
-}, { olayi: [1140, 480, 640, 175] },
-  [[0, { x: 900, y: 560, z: 1.0 }], [1, { x: 1060, y: 556, z: 1.05 }, E.lin]]);
-
-// ═══ P130 (536,21; 6,60 sn) orta: sarayın avlusu (P129'un sarayı, yakında). `kıyısındaki`nde avlunun önünde dalga kıyıya vurur (alt); `manastıra`da sarayın üstüne avlu duvarı kesiği
-// yapıştırılır (haçsız, kubbesiz; tek kanatlı kapı açık); `kadınlar`da kapıdan avluya dağınık, farklı boylarda kadınlar yürüyerek girer (omuz hattı, topuz; orta) ═══
-pf('P130', (R, st) => { const t = st.t, ki = K_u(st, E_(st, 'kiyisindaki'), 1.3, E.lin), ma = ey(st, 'manastira', .35, E.out2), kd = fT(t) - E_(st, 'kadinlar');
-  R.havuz(640, 420, 1500, { kar: .38, isi: .14, renk: '255,214,160' }); R.kenarIsik({ katlar: [3], d: 3, r: 1200, a: .4, x: 300, y: 300 });
-  K_avlu(R, t, { sarayIsik: .7, duvar: ma, kapi: 0, dalga: ki, kad: kd >= 0 ? K_kadGir(kd) : [] });
-}, { kiyisindaki: [150, 860, 950, 220], manastira: [300, 450, 700, 270], kadinlar: [1000, 520, 500, 420] },
-  [[0, { x: 960, y: 560, z: 1.0 }], [1, { x: 985, y: 585, z: 1.07 }, E.lin]]);
-
-// ═══ P131 (542,81; 6,27 sn) geniş → orta (P131 + P132): ikiye bölünmüş kare: sol yarı temiz açık sayfa (Binalar), sağ yarı koyu lekeli ipli kodeks sayfası; iki yarıda aynı avlu (P130).
-// BİNALAR etiketi `kitabında`; `bu` (çapa atıldı) sağ yarı bir kademe kararır (sözcüksüz, yavaş); `kurtuluş`ta sol avluya ışık dolar (sol); 2,35-3,05 sn sağ yarıya itme;
-// GİZLİ KİTAP `kitapta`; `beş`te avluda kadınlar sıklaşır (yeni kâğıtlar yapışır; orta); `kadın`da kapının kanadı kapanır (sağ); `zorla`da avlu duvarı bir kat yükselir (üst) ═══
-const K_SAG = { ox: 1048, oy: 297, s: .45 }, K_SOL = { ox: 58, oy: 297, s: .45 };
-pf('P131', (R, st) => { const t = st.t, B = K_B('P131'), lt = fT(t) - B, ku = ey(st, 'kurtulus', .5, E.out3), bs = ey(st, 'bes', .4, E.out2), kd = ey(st, 'kadin', .35, E.out3), zo = ey(st, 'zorla', .4, E.out3), kar = E.io2(clamp((lt - .35) / 1.1));
-  R.palet('krem'); R.havuz(960, 520, 1600, { kar: .3, isi: .08, renk: '255,230,190' });
+// ── iki kitap, iki sayfa (P129-P131 tek dünya): solda temiz açık sayfa (Binalar), sağda koyu, lekeli, ipli kodeks sayfası (Gizli Tarih). Resimler: sol 70-910 × 300-770, sağ 1060-1870 × 300-770 ──
+const K_SOL = { ox: 58, oy: 297, s: .45 }, K_SAG = { ox: 1048, oy: 297, s: .45 }, K_RSOL = [70, 300, 840, 470], K_RSAG = [1060, 300, 810, 470];
+function K_sayfalar(R, t, o = {}) { const sg = o.sag ?? 1;
   R.kat(0, 1, 0); R.ton(K_P.rect(-900, -600, 3800, 2400), .2, 1, { kenar: false }); for (let i = 0; i < 12; i++) R.cizgi(K_P.sp([[-900, i * 130 - 200], [960, i * 130 - 186], [2900, i * 130 - 206]], false, .7), 3, .14, .5);   // masa
   R.kat(1, 1, .7); R.ton(K_P.rect(30, 40, 920, 1000), .93, 1, { kw: 5 }); for (let i = 0; i < 4; i++) SAYFA.satir(R, 120, 120 + i * 38, 700 - i * 90, 1, .62);   // sol: temiz sayfa
-  R.ton(K_P.rect(970, 40, 920, 1000), .52, 1, { kw: 5 }); { const r = rng(15); for (let i = 0; i < 14; i++) R.ton(K_P.ell(1080 + r() * 780, 70 + r() * 940, 20 + r() * 50, 14 + r() * 34, r()), .34, .6, { kenar: false }); }   // sağ: kodeks sayfası, lekeler
-  for (let i = 0; i < 4; i++) SAYFA.satir(R, 1110, 120 + i * 38, 680 - i * 80, 1, .2);
-  SAYFA.kodeksKenar(R, 1040, 40, 1000, t, { w: 70, tohum: 14 });
-  const kad1 = K_KAD.map(k => ({ ...k })), kad2 = [...kad1, ...K_KAD2.map((k, i) => ({ ...k, sc: D_yap(clamp(bs * 1.4 - i * .12)), a: clamp((bs * 1.4 - i * .12) * 3), yeni: 1 }))];
+  if (sg <= 0) return; const M = new DOMMatrix().translate(1430, 540).scale(D_yap(sg)).translate(-1430, -540), T = q => yolMat(q, M), A = clamp(sg * 3);
+  R.ton(T(K_P.rect(970, 40, 920, 1000)), .52, A, { kw: 5 }); { const r = rng(15); for (let i = 0; i < 14; i++) R.ton(T(K_P.ell(1080 + r() * 780, 70 + r() * 940, 20 + r() * 50, 14 + r() * 34, r())), .34, .6 * A, { kenar: false }); }   // sağ: kodeks sayfası, lekeler
+  if (sg >= 1) { for (let i = 0; i < 4; i++) SAYFA.satir(R, 1110, 120 + i * 38, 680 - i * 80, 1, .2); SAYFA.kodeksKenar(R, 1040, 40, 1000, t, { w: 70, tohum: 14 }); } }
+function K_cerceve(R, sag = 1) { R.cizgi(K_P.rect(...K_RSOL), 3, .3, .8); if (sag >= 1) R.cizgi(K_P.rect(...K_RSAG), 3, .12, .8); }
+// Asya kıyısı ve saray (P129'un resmi; tasarım 1920×1080, s ölçekli, klipli)
+function K_asya(R, t, o = {}) { const s = o.s, ox = o.ox, oy = o.oy, X = v => ox + v * s, Y = v => oy + v * s, M = pts => pts.map(([x, y]) => [X(x), Y(y)]), cl = o.klip, k0 = o.kat ?? 2, ol = o.ol || 0, yn = o.yn || 0, zy = 650, SS = .4, SX = 1086, SY = zy - 712 * SS;
+  const L = k => { R.kat(k0 + k, 1, k ? .3 : 0); R.klipYol(cl); }, Bt = () => R.klipBitir();
+  L(0); R.tonGrad(K_P.rect(X(-200), Y(-200), 2400 * s, 900 * s), .76, .62, Y(0), Y(560)); R.ton(K_P.poly(M([[620, 600], [860, 560], [1180, 532], [1520, 512], [1900, 522], [2300, 506], [2300, 620], [620, 620]])), .52, 1, { kenar: false });
+  K_deniz(R, t, Y(560), Y(1080), { x0: X(-200), x1: X(2200), v0: .6, v1: .36, n: 24, s, tohum: 4 }); Bt();
+  if (yn > 0) { L(1); const g = R.g(), Mr = new DOMMatrix([1, 0, 0, -1, 0, 2 * Y(zy)]), Pr = K_sarayYol(X(SX), Y(SY), SS * s); R.ton(K_P.rect(0, 0, 1, 1), .5, 0);
+    for (let i = 0; i < 10; i++) { const y0 = Y(zy + 10 + i * 13), dx = Math.sin(t * 2.2 + i * 1.3) * (3 + i * 1.4) * s; g.save(); g.beginPath(); g.rect(X(1000), y0, 900 * s, 11 * s); g.clip(); g.translate(dx, 0); g.globalAlpha = .42 * yn * (1 - i / 12); g.fillStyle = 'rgb(58,44,32)'; g.fill(yolMat(Pr, Mr)); g.restore(); } Bt(); }
+  L(2); R.ton(K_P.sp(M([[640, 662], [720, 622], [880, 600], [1060, 590], [1300, 588], [1600, 576], [1900, 580], [2200, 560], [2300, 570], [2300, 672], [640, 672]]), true, .6), .17, 1, { kw: 2 });   // koyu kıyı
+  K_saray(R, X(SX), Y(SY), SS * s, .2 + .8 * ol); Bt(); }
+
+// ═══ P129 (533,12; 3,09 sn) geniş: Boğaz'ın Asya kıyısı, kıyıda saray; kamera temiz sayfanın (Binalar) resmine yakın açılır, dalga kıpırdıyor. `olayı`nda saray alçak yan güneşle ışık alır;
+// `iki`de (`iki kez`) kamera geri çekilir ve yanına ikinci sayfa (Gizli kitabın koyu kodeks sayfası) yapışır: aynı saray iki sayfada aynı anda; ardından yansımalar suya düşer ═══
+pf('P129', (R, st) => { const t = st.t, ol = ey(st, 'olayi', .45, E.out3), ik = ey(st, 'iki', .35, E.out2), yn = K_u(st, E_(st, 'iki') + .25, .6, E.out2);
+  R.palet('krem'); R.havuz(lerp(560, 960, ik), 520, lerp(900, 1600, ik), { kar: .32, isi: .1, renk: '255,226,180' });
+  K_sayfalar(R, t, { sag: ik });
+  K_asya(R, t, { ...K_SOL, klip: K_P.rect(...K_RSOL), kat: 2, ol, yn });
+  if (ik > 0) { K_asya(R, t, { ...K_SAG, klip: K_P.rect(...K_RSAG), kat: 2, ol, yn }); R.kat(7, 1, 0); K_dol(R, K_P.rect(...K_RSAG), 'rgba(26,18,12,1)', .14 * clamp(ik * 3)); }
+  R.kat(7, 1, 0); K_cerceve(R, ik);
+}, { olayi: [360, 480, 360, 160], iki: [80, 305, 300, 130] },
+  [[0, { x: 480, y: 540, z: 2.12 }], ['@iki', { x: 490, y: 540, z: 2.16 }, E.lin], ['@iki+0.45', { x: 960, y: 540, z: 1.0 }, E.out3], [1, { x: 960, y: 540, z: 1.005 }, E.lin]]);
+
+// ═══ P130 (536,21; 6,60 sn) geniş (iki sayfa): iki resimde aynı avlu, aynı anda. `kıyısındaki`nde iki resimde dalga kıyıya vurur (alt); `manastıra`da iki resimde sarayın üstüne avlu duvarı kesiği yapışır
+// (haçsız, kubbesiz; tek kanatlı kapı açık); `kadınlar`da kadınlar sağ önden kapıya doğru yürür (iki resimde aynı). Fark P131'de: Binalar'da açık kapı ve ışık, Gizli kitapta kapanan kapı ve karanlık ═══
+pf('P130', (R, st) => { const t = st.t, ki = K_u(st, E_(st, 'kiyisindaki'), 1.3, E.lin), ma = ey(st, 'manastira', .35, E.out2), kd = fT(t) - E_(st, 'kadinlar'), kad = kd >= 0 ? K_kadGir(kd) : [];
+  R.palet('krem'); R.havuz(960, 520, 1600, { kar: .3, isi: .08, renk: '255,230,190' });
+  K_sayfalar(R, t);
+  K_avlu(R, t, { ...K_SOL, kat: 2, klip: K_P.rect(...K_RSOL), p: [1, 1, 1, 1, 1], sarayIsik: .6, duvar: ma, kapi: 0, dalga: ki, kad });
+  K_avlu(R, t, { ...K_SAG, kat: 2, klip: K_P.rect(...K_RSAG), p: [1, 1, 1, 1, 1], sarayIsik: .45, duvar: ma, kapi: 0, dalga: ki, kad });
+  R.kat(7, 1, 0); K_dol(R, K_P.rect(...K_RSAG), 'rgba(26,18,12,1)', .14); K_cerceve(R);
+}, { kiyisindaki: [120, 680, 440, 110], manastira: [190, 495, 320, 125], kadinlar: [500, 520, 240, 200] },
+  [[0, { x: 960, y: 540, z: 1.005 }], [1, { x: 960, y: 540, z: 1.03 }, E.lin]]);
+
+// ═══ P131 (542,81; 6,27 sn) geniş → orta (P131 + P132): aynı iki sayfa; yalnız fark. BİNALAR etiketi `kitabında`; `bu` (çapa atıldı) sağ resim bir kademe kararır (sözcüksüz, yavaş);
+// `kurtuluş`ta sol avluya ışık dolar, kapı açık (sol); 2,35-3,05 sn sağ sayfaya itme; GİZLİ KİTAP `kitapta`; `beş`te avluda kadınlar sıklaşır (yeni kâğıtlar yapışır; orta);
+// `kadın`da kapının kanadı kapanır (sağ); `zorla`da avlu duvarı bir kat yükselir (üst). Kadınlar P130'daki yürüyüşü sürdürür (kapıya doğru) ═══
+pf('P131', (R, st) => { const t = st.t, B = K_B('P131'), lt = fT(t) - B, ku = ey(st, 'kurtulus', .5, E.out3), bs = ey(st, 'bes', .4, E.out2), kd = ey(st, 'kadin', .35, E.out3), zo = ey(st, 'zorla', .4, E.out3), kar = E.io2(clamp((lt - .35) / 1.1));
+  R.palet('krem'); R.havuz(960, 520, 1600, { kar: .3, isi: .08, renk: '255,230,190' });
+  K_sayfalar(R, t);
+  const kad1 = K_kadGir(fT(t) - K_soz('P130', 'kadınlar')), kad2 = [...kad1, ...K_KAD2.map((k, i) => ({ ...k, sc: D_yap(clamp(bs * 1.4 - i * .12)), a: clamp((bs * 1.4 - i * .12) * 3), yeni: 1 }))];
   K_avlu(R, t, { ...K_SOL, kat: 2, klip: K_P.rect(70, 300, 840, 470), p: [1, 1, 1, 1, 1], sarayIsik: .5 + .4 * ku, duvar: 1, kapi: 0, kad: kad1 });
   K_avlu(R, t, { ...K_SAG, kat: 2, klip: K_P.rect(1060, 300, 810, 470), p: [1, 1, 1, 1, 1], sarayIsik: .35, duvar: 1, kapi: kd, ek: zo, kad: kad2 });
   R.kat(7, 1, 0); K_dol(R, K_P.rect(70, 300, 840, 470), 'rgba(255,236,200,1)', .26 * ku); R.isik(420, 520, 380, .3 * ku);   // `kurtuluş`: sol avluya ışık dolar
@@ -330,6 +343,7 @@ function K_tiran(R, o) { const f = o.f || 1, t = o.t || 0, rz = o.ruz ?? 1, k0 =
   return D_kisi(R, { cins: 'e', yas: .55, donem: '532', sac: 'kisa', x: o.x, y: o.y, boy: o.boy, f, poz: o.poz, faz: o.faz, go: o.go, ruzgar: .3 * rz * Math.sin(t * 2.3), basEgim: o.bE ?? .04 }, { renk: o.renk, payA: o.payA }); }
 // düz yüzlü yuvarlak kalkan, açık bordürlü (halka tarama, hilal yok). isik 0..1; o.golge: soldan sağa gölge sınırı (0..1)
 function K_kalkan(R, x, y, r, isik = 1, o = {}) { const P = K_P, dis = P.ell(x, y, r, r * 1.03), ac = o.acik || 0;
+  if (o.koyu) { R.koyu(dis, { payA: .25 }); K_ust(R, P.ell(x, y, r * .3, r * .3), 'rgb(44,34,26)'); return; }   // koyu dolu disk (P094 çözümü): açık bordür ve parlak halka yok, umbo koyu
   R.koyu(dis, { payA: .6 }); K_ust(R, P.ell(x, y, r * .94, r * .97), R.renk(lerp(.46, .66, isik) + .08 * ac)); K_ust(R, P.ell(x, y, r * .86, r * .89), R.renk(lerp(.3, .44, isik) + .14 * ac - (r < 60 ? .12 : 0)));   // küçük kalkanın yüzü koyu (ince halka okunmasın)
   K_ust(R, P.ell(x, y, r * .2, r * .2), R.renk(lerp(.16, .3, isik))); K_ust(R, P.ell(x - r * .06, y - r * .06, r * .08, r * .06), R.renk(.7), .6 * isik);   // umbo (göbek): düz çift çemberli daire (ayna) okunmasın
   if (r > 60) K_ust(R, P.ell(x - r * .34, y - r * .36, r * .16, r * .09, -.6), R.renk(.8), .45 * isik);   // parıltı yalnız büyük kalkanda (küçükte cam halka okunuyordu)
@@ -345,7 +359,7 @@ pf('P141', (R, st) => { const t = st.t, yz = ey(st, 'yuz', 1.3, E.out2), ti = ey
   R.kat(2, .75, .2); K_deniz(R, t, 520, 1200, { v0: .6, v1: .38, n: 36, tohum: 9 });
   R.kat(3, 1, .5); K_sur(R, t);
   R.kat(4, 1, .6); K_surOn(R, t);
-  { const x = lerp(1440, 1566, kc), w = G_yuru(1440, 1566, kc, 92), y = 430; K_kalkan(R, 1412, 418, 12, ti); K_tiran(R, { x, y, boy: 92, f: 1, poz: w.poz, faz: w.faz, go: w.go, t, ruz: 1, flap: true }); }
+  { const x = lerp(1440, 1566, kc), w = G_yuru(1440, 1566, kc, 92), y = 430; K_kalkan(R, 1412, 418, 12, ti, { koyu: 1 }); K_tiran(R, { x, y, boy: 92, f: 1, poz: w.poz, faz: w.faz, go: w.go, t, ruz: 1, flap: true }); }
   { const kx = 1740, ky = 590 + Math.sin(t * 1.4) * 3, a = Math.sin(t * 1.1) * .08; R.koyu(yolMat(P.sp([[kx - 40, ky - 8], [kx + 40, ky - 8], [kx + 30, ky + 6], [kx - 30, ky + 6]], true, .6), new DOMMatrix().translate(kx, ky).rotate(a * 57.3).translate(-kx, -ky)), { pay: 2, payA: .4 }); }   // tek kayık (direksiz)
   R.kat(5, 1.15, .3); for (const [x, y, s, f, dx, dy] of K_GEM) G_gemi(R, x + dx * yz, y + dy * yz, s * .9, t, { f, pay: 2, yelken: 1, su: false })   /* gemi birleştirmesi: tek çizim G_gemi */; R.sis(.3, '200,184,156');
 }, { yuz: [100, 520, 1100, 520], tiran: [1380, 320, 160, 130], kacmayi: [1420, 320, 220, 120] },

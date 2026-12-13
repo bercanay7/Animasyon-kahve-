@@ -110,28 +110,40 @@ pf('P111', (R, st) => { const t = st.t, lt = fT(t) - st.at, Yl = fT(t) - E_(st, 
   [[0, { x: 960, y: 580, z: 1.02 }], [1, { x: 966, y: 520, z: 1.05 }, E.lin]]);
 
 // ═══ AYASOFYA 537 (P112) ve BUGÜN (P113) ═══
-// 537 silueti: basık kubbe, haçsız, alemsiz, payandasız; sade duvarlar; iki yanda alçak yarım kubbe kütlesi. Kubbe eteğinde küçük pencereler (sayı verilmez).
-const I_AY = { cx: 960, zy: 860, dy: 452, rx: 360, ry: 118 };
-function I_ay537(R, t, o = {}) { const { cx, zy, dy, rx, ry } = I_AY;
-  R.kat(0, .3, 0); R.tonGrad(I_P.rect(-1200, -900, 4400, 1900), .78, .9, -100, zy); R.resim('gok', null, I_P.rect(-1200, -900, 4400, 1900), [-1200, -700, 4400, 1700], { mod: 'multiply', a: .2 });
-  // uzak, alçak şehir (kubbesiz)
-  R.kat(1, .6, 0); { const r = rng(537); R.ton(I_P.P(q => { q.moveTo(-1200, zy + 40); let x = -1200; while (x < 3200) { const bw = 70 + r() * 150, bh = 20 + r() * 46; q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .13); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(3200, zy + 40); q.closePath(); }), .56, 1, { kw: 2 }); R.sis(.4, '230,218,194'); }
-  // bina: uzun gövde + yükselen orta kütle + iki alçak yarım kubbe + basık kubbe (tek kâğıt, koyu)
+// Merkez v4: üç izleyici binayı tanımadı. Ortak profil (yan cephe): ana kubbe + eteğinde pencere sırası; iki yanda basamaklı yarım kubbeler (büyük yarım kubbe + alçak eksedra);
+// orta kütlenin iki yanında kalın dış payandalar (eğik tepeli, kule değil). Minare yok (537 için kesin karar; bugünkü binada kenarlar kadrajdan taşar, köşeler kırpılmış okunur), haç ve alem yok.
+// Kubbe ayrıntısı iki dönemde aynı (558 çöküşü, 562 yenilenmesi görüntüde oynanmaz). o.bugun: açık sıva tonu, payandalar daha iri; o.pen eteğin pencereleri (0 koyu .. 1 açık); o.gun kubbede güneş
+const I_AY = { cx: 960, zy: 860, dy: 452, rx: 300, ry: 128 };
+const I_PAY = [];
+function I_ayProfil(R, t, o = {}) { const { cx, zy, dy, rx, ry } = I_AY, B = !!o.bugun, v = B ? .44 : .36, vk = v - .14, P = I_P;
   R.kat(2, 1, .6); const q = [];
-  q.push(I_P.rect(cx - 560, zy - 250, 1120, 270)); q.push(I_P.rect(cx - 300, dy, 600, zy - dy));
-  for (const sg of [-1, 1]) q.push(I_P.P(p => { p.moveTo(cx + sg * 300, zy - 250); p.ellipse(cx + sg * 300, zy - 250, 210, 92, 0, sg > 0 ? -Math.PI / 2 : Math.PI, sg > 0 ? 0 : -Math.PI / 2, false); p.lineTo(cx + sg * 300, zy - 250); p.closePath(); }));
-  q.push(I_P.rect(cx - 370, dy - 30, 740, 34));   // kubbe eteği (alçak kuşak)
-  q.push(I_P.P(p => { p.ellipse(cx, dy - 26, rx, ry, 0, Math.PI, 0); p.closePath(); }));
-  for (const p of q) R.ton(p, .36, 1, { kw: 3 }); for (const p of q) R.ton(p, .36, 1, { kenar: false });
-  R.ton(I_P.P(p => { p.ellipse(cx - 60, dy - 40, rx * .7, ry * .7, -.05, Math.PI * 1.05, Math.PI * 1.6); p.lineTo(cx - 60, dy - 40); p.closePath(); }), .44, .6, { kenar: false });   // kubbede hafif ışık
-  // sade duvarda alçak kemerli pencere sıraları (koyu)
-  for (let i = 0; i < 9; i++) { const x = cx - 500 + i * 125; R.ton(I_P.P(p => { p.moveTo(x, zy - 60); p.lineTo(x, zy - 120); p.arc(x + 20, zy - 120, 20, Math.PI, 0); p.lineTo(x + 40, zy - 60); p.closePath(); }), .2, 1, { kenar: false }); }
-  for (let i = 0; i < 5; i++) { const x = cx - 250 + i * 110; R.ton(I_P.P(p => { p.moveTo(x, dy + 150); p.lineTo(x, dy + 90); p.arc(x + 24, dy + 90, 24, Math.PI, 0); p.lineTo(x + 48, dy + 150); p.closePath(); }), .2, 1, { kenar: false }); }
-  // kubbe eteğindeki küçük pencereler: o.pen 0 (koyu) .. 1 (açık)
-  for (let i = 0; i < 18; i++) { const x = cx - 350 + 14 + i * 38.5, v = lerp(.16, .9, clamp((o.pen || 0) * 1.6 - i * .03)); R.ton(I_P.P(p => { p.moveTo(x, dy - 2); p.lineTo(x, dy - 18); p.arc(x + 8, dy - 18, 8, Math.PI, 0); p.lineTo(x + 16, dy - 2); p.closePath(); }), v, 1, { kenar: false }); }
-  // ön: alçak çatılar ve deniz kıyısı kâğıdı
-  R.kat(3, 1.1, .5); { const r = rng(538); R.koyu(I_P.P(p => { p.moveTo(-1200, 1300); p.lineTo(-1200, 960); let x = -1200; while (x < 3200) { const bw = 120 + r() * 180, bh = 10 + r() * 50; p.lineTo(x, 960 - bh); if (r() < .6) p.lineTo(x + bw * .5, 960 - bh - bw * .16); p.lineTo(x + bw, 960 - bh); x += bw; } p.lineTo(3200, 1300); p.closePath(); }), { pay: 3, payA: .35 }); }
-}
+  q.push(P.rect(cx - 1000, zy - 170, 2000, 200));                                   // alçak yan kanatlar (narteks, galeriler): bugünkü binada kadrajın iki kenarından taşar
+  q.push(P.rect(cx - 330, dy + 18, 660, zy - dy));                                   // orta kare kütle (kubbeyi taşıyan)
+  for (const sg of [-1, 1]) {
+    q.push(P.P(p => { p.moveTo(cx + sg * 330, zy - 170); p.lineTo(cx + sg * 330, dy + 30); p.ellipse(cx + sg * 330, zy - 170, 250, zy - 170 - dy - 30, 0, sg > 0 ? -Math.PI / 2 : -Math.PI / 2, sg > 0 ? 0 : -Math.PI, sg < 0); p.closePath(); }));   // büyük yarım kubbe
+    q.push(P.P(p => { const ex = cx + sg * 600; p.moveTo(ex - 110, zy - 170); p.ellipse(ex, zy - 170, 110, 70, 0, Math.PI, 0); p.closePath(); }));                   // alçak eksedra yarım kubbesi
+    for (const [bx, bw, bt] of B ? [[352, 96, -10], [470, 76, 130]] : [[352, 86, 0]]) { const x0 = cx + sg * bx - bw / 2, yi = dy + bt, yo = dy + bt + bw * .9; R.kat(2, 1, .6); I_PAY.push(P.poly([[x0, zy], [x0, sg > 0 ? yi : yo], [x0 + bw, sg > 0 ? yo : yi], [x0 + bw, zy]])); }   // dış payandalar: kalın, tepesi dışa doğru eğik (sivri tepe yok: kule okunmasın)
+  }
+  q.push(P.rect(cx - rx - 14, dy - 30, 2 * rx + 28, 48));                             // kubbe eteği (pencere kuşağı)
+  const kub = P.P(p => { p.ellipse(cx, dy - 28, rx, ry, 0, Math.PI, 0); p.closePath(); }); q.push(kub);
+  for (const p of q) R.ton(p, v, 1, { kw: 3 }); for (const p of q) R.ton(p, v, 1, { kenar: false }); for (const p of I_PAY.splice(0)) { R.ton(p, v - .1, 1, { kw: 3 }); R.cizgi(p, 2, v - .2, .5); }   /* payandalar kütleden bir ton koyu, ayrı kâğıt */
+  if (B) { R.klipYol(kub); for (let i = -7; i <= 7; i++) { const u = i / 8; R.cizgi(P.sp([[cx + u * rx * .08, dy - 28 - ry], [cx + u * rx * .7, dy - 28 - ry * .6], [cx + u * rx, dy - 28]], false, .9), 2, v - .1, .7); } R.klipBitir(); }   // kurşun dilimleri
+  // yarım kubbelerde gölgeli yüz, kubbede ışık
+  R.ton(P.P(p => { p.ellipse(cx - 50, dy - 40, rx * .7, ry * .7, -.05, Math.PI * 1.05, Math.PI * 1.6); p.lineTo(cx - 50, dy - 40); p.closePath(); }), v + .08, .6, { kenar: false });
+  if ((o.gun || 0) > 0) { R.klipYol(kub); E_dol(R, P.ell(cx - 60, dy - 90, rx * lerp(.3, 1, o.gun), ry * lerp(.4, 1, o.gun)), `rgba(255,236,196,${.6 * o.gun})`, 1, 24); R.klipBitir(); }
+  // pencereler: orta kütlede büyük kemer altı iki sıra (timpan), kanatlarda alçak sıra; koyu
+  const pen = (x, y, w, h) => R.ton(P.P(p => { p.moveTo(x, y + h); p.lineTo(x, y + w / 2); p.arc(x + w / 2, y + w / 2, w / 2, Math.PI, 0); p.lineTo(x + w, y + h); p.closePath(); }), vk, 1, { kenar: false });
+  for (let i = 0; i < 7; i++) pen(cx - 250 + i * 72, dy + 70, 34, 56); for (let i = 0; i < 5; i++) pen(cx - 190 + i * 84, dy + 170, 40, 70);
+  for (let i = 0; i < 14; i++) { const x = cx - 960 + i * 140; if (Math.abs(x + 20 - cx) < 420) continue; pen(x, zy - 120, 34, 60); }
+  // kubbe eteğindeki küçük pencereler (sayı verilmez); aralarında küçük ayaklar
+  for (let i = 0; i < 20; i++) { const x = cx - rx + 4 + i * (2 * rx - 8) / 20, vv = B ? .82 : lerp(.16, .9, clamp((o.pen || 0) * 1.6 - i * .03)); R.ton(I_P.P(p => { p.moveTo(x + 4, dy + 4); p.lineTo(x + 4, dy - 17); p.arc(x + 11, dy - 17, 7, Math.PI, 0); p.lineTo(x + 18, dy + 4); p.closePath(); }), vv, 1, { kenar: false }); }
+  // ön: alçak çatılar
+  R.kat(3, 1.1, .5); { const r = rng(538); R.koyu(P.P(p => { p.moveTo(-1200, 1300); p.lineTo(-1200, 960); let x = -1200; while (x < 3200) { const bw = 120 + r() * 180, bh = 10 + r() * 50; p.lineTo(x, 960 - bh); if (r() < .6) p.lineTo(x + bw * .5, 960 - bh - bw * .16); p.lineTo(x + bw, 960 - bh); x += bw; } p.lineTo(3200, 1300); p.closePath(); }), { pay: 3, payA: .35 }); }
+  return kub; }
+function I_ay537(R, t, o = {}) { const { zy } = I_AY;
+  R.kat(0, .3, 0); R.tonGrad(I_P.rect(-1200, -900, 4400, 1900), .78, .9, -100, zy); R.resim('gok', null, I_P.rect(-1200, -900, 4400, 1900), [-1200, -700, 4400, 1700], { mod: 'multiply', a: .2 });
+  R.kat(1, .6, 0); { const r = rng(537); R.ton(I_P.P(q => { q.moveTo(-1200, zy + 40); let x = -1200; while (x < 3200) { const bw = 70 + r() * 150, bh = 20 + r() * 46; q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .13); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(3200, zy + 40); q.closePath(); }), .56, 1, { kw: 2 }); R.sis(.4, '230,218,194'); }
+  return I_ayProfil(R, t, o); }
 // kuş (kâğıt kesik, kanat çırpma ≤ 2/sn): x, y, s, faz
 function I_kus(R, x, y, s, faz) { const k = Math.sin(faz * TAU) * .6; R.koyu(I_P.P(q => { q.moveTo(x - s, y - s * .25 * k - s * .1); q.quadraticCurveTo(x - s * .4, y - s * .45 * k - s * .2, x, y); q.quadraticCurveTo(x + s * .4, y - s * .45 * k - s * .2, x + s, y - s * .25 * k - s * .1); q.quadraticCurveTo(x + s * .4, y - s * .1 * k + s * .05, x, y + s * .16); q.quadraticCurveTo(x - s * .4, y - s * .1 * k + s * .05, x - s, y - s * .25 * k - s * .1); q.closePath(); }), { pay: 2, payA: .3 }); }
 // P112 (463,37; 2,36 sn) geniş: sayfa çevrilir (büyük sıçrama). 537 silueti; kuşlar kubbenin önünden geçer. `Aralık`ta damga (sol üst).
@@ -140,41 +152,30 @@ pf('P112', (R, st) => { const t = st.t, lt = fT(t) - st.at, ot = clamp((fT(t) - 
   R.havuz(960, 360, 1500, { kar: .22, isi: .1, renk: '255,238,206' });
   I_ay537(R, t, { pen: ac });
   // yapım örtüsü kâğıdı (düz, çizgisiz): eteği örter; `otuz`da aşağı kayar, kubbenin ardına düşüp çıkar
-  if (ot < 1) { const yy = dy - 56 + 300 * E.in2(ot), a = 1 - clamp((ot - .55) / .45); R.kat(2, 1, .7); R.ton(I_P.poly([[cx - rx - 40, yy], [cx + rx + 40, yy + 6], [cx + rx + 34, yy + 66], [cx - rx - 34, yy + 60]]), .84, a, { kw: 3 }); }
+  if (ot < 1) { const yy = dy - 56 + 300 * E.in2(ot), a = 1 - clamp((ot - .55) / .45); R.kat(2, 1, .7); R.ton(I_P.poly([[cx - rx - 30, yy], [cx + rx + 30, yy + 6], [cx + rx + 26, yy + 60], [cx - rx - 26, yy + 54]]), .84, a, { kw: 3 }); }
   // kuşlar: kubbenin önünden soldan sağa
   R.kat(4, 1, 0); for (let i = 0; i < 5; i++) { const x = 380 + (lt + .3) * 300 + i * 70 - (i % 2) * 30, y = 300 + Math.sin(i * 1.7) * 40 + i * 8; I_kus(R, x, y, 26 - i * 2, lt * 1.8 + i * .3); }
 }, { aralik: [180, 60, 620, 200], otuz: [I_AY.cx - 360, I_AY.dy - 70, 720, 140] },
   [[0, { x: 960, y: 540, z: 1.0 }], [1, { x: 960, y: 520, z: 1.06 }, E.lin]],
   { tr: { type: 'zaman', dur: .45 }, ust: (ctx, st) => { const T = E_(st, 'aralik'); I_damga(ctx, '27 Aralık 537', 470, 150, st.t, T, T + 3.0, { koyu: true, px: 104 }); } });
 
-// bugünkü kubbe (yakın, kırpılmış): yüksek kubbe, eteğinde pencere sırası ve aralarında küçük destek ayakları, kurşun kaplama dilimleri.
-// Tepesi kadrajın üst kenarının dışında (alem görünmez); minare kadrajda yok. Altında yalnız koyu çatı kütlesi.
-const I_BG = { cx: 980, cy: 860, rx: 860, ry: 960, ey: 860 };
-function I_bugunKubbe(R, t, o = {}) { const { cx, cy, rx, ry, ey } = I_BG;
+// bugünkü bina (merkez v4): bütün profil uzaktan, aynı açıdan; açık sıva tonu, iri payandalar, kurşun dilimli kubbe. Yan kanatlar kadrajın iki kenarından taşar:
+// minarelerin durduğu köşeler kadraj dışında (kırpma okunur). Bulut gölgesi bina üstünde kayar.
+function I_bugun(R, t, o = {}) { const { zy } = I_AY;
   R.palet('krem');
-  R.kat(0, .3, 0); R.tonGrad(I_P.rect(-1200, -900, 4400, 2200), .72, .88, -200, 900); R.resim('gok', null, I_P.rect(-1200, -900, 4400, 2200), [-1200, -800, 4400, 2000], { mod: 'multiply', a: .18 });
-  { const r = rng(2026); for (let i = 0; i < 5; i++) { const x = ((r() * 2600 + t * (16 + r() * 10)) % 2800) - 600, y = 60 + r() * 300; R.ton(I_P.sp(Array.from({ length: 10 }, (_, j) => { const a = j / 10 * TAU; return [x + Math.cos(a) * (140 + r() * 60), y + Math.sin(a) * (24 + r() * 10)]; }), true, .9), .92, .55, { kenar: false }); } }
-  // kubbe (kurşun: açık gri kâğıt), dilimler
-  R.kat(2, 1, .6); const kub = I_P.P(q => { q.ellipse(cx, cy, rx, ry, 0, Math.PI, 0); q.closePath(); });
-  R.ton(kub, .44, 1, { kw: 4 });
-  R.klipYol(kub); for (let i = -9; i <= 9; i++) { const u = i / 10, px = cx + u * rx; R.cizgi(I_P.sp([[cx + u * rx * .05, cy - ry - 20], [cx + u * rx * .62, cy - ry * .72], [px, cy]], false, .9), 2.6, .32, .8); }
-  // bulut gölgesi kayar (yumuşak)
-  { const bx = -500 + ((t * 70) % 2600); E_dol(R, I_P.ell(bx, cy - ry * .45, 420, 160, -.1), 'rgba(40,30,22,.16)', 1, 30); }
-  // `Ayasofya`da güneş kubbeye vurur: sıcak ışık soldan sağa açılır
-  if ((o.gun || 0) > 0) E_dol(R, I_P.ell(cx - rx * .2, cy - ry * .62, rx * lerp(.25, .8, o.gun), ry * lerp(.2, .5, o.gun), -.3), `rgba(255,236,196,${.62 * o.gun})`, 1, 30);
-  R.klipBitir();
-  // etekte pencere sırası + destek ayakları (kubbenin parçası; payanda kulesi değil)
-  R.kat(3, 1, .6); R.ton(I_P.rect(cx - rx - 30, ey - 6, 2 * rx + 60, 120), .5, 1, { kw: 3 });
-  for (let i = 0; i < 22; i++) { const x = cx - rx + 10 + i * (2 * rx - 20) / 22; R.ton(I_P.P(q => { q.moveTo(x + 6, ey + 96); q.lineTo(x + 6, ey + 40); q.arc(x + 22, ey + 40, 16, Math.PI, 0); q.lineTo(x + 38, ey + 96); q.closePath(); }), .2, 1, { kenar: false }); R.ton(I_P.rect(x - 8, ey + 4, 14, 106), .44, 1, { kw: 2 }); }
-  R.kat(4, 1.1, .5); R.koyu(I_P.rect(-1200, ey + 110, 4400, 900), { pay: 3, payA: .35 });
-}
+  R.kat(0, .3, 0); R.tonGrad(I_P.rect(-1200, -900, 4400, 2200), .74, .9, -200, zy); R.resim('gok', null, I_P.rect(-1200, -900, 4400, 2200), [-1200, -800, 4400, 2000], { mod: 'multiply', a: .16 });
+  { const r = rng(2026); for (let i = 0; i < 5; i++) { const x = ((r() * 2600 + t * (16 + r() * 10)) % 2800) - 600, y = 60 + r() * 260; R.ton(I_P.sp(Array.from({ length: 10 }, (_, j) => { const a = j / 10 * TAU; return [x + Math.cos(a) * (140 + r() * 60), y + Math.sin(a) * (24 + r() * 10)]; }), true, .9), .93, .55, { kenar: false }); } }
+  R.kat(1, .6, 0); R.ton(I_P.rect(-1200, zy - 30, 4400, 80), .6, 1, { kenar: false }); R.sis(.3, '230,220,200');   // uzak ağaç ve çatı şeridi (alçak)
+  const kub = I_ayProfil(R, t, { ...o, bugun: true });
+  R.kat(2, 1, 0); { const bx = -600 + ((t * 80) % 2800); E_dol(R, I_P.ell(bx, 640, 380, 200, -.1), 'rgba(40,30,22,.14)', 1, 30); }   // bulut gölgesi
+  return kub; }
 // P113 (465,73; 3,98 sn) orta: kesmede yeni sayfa sağdan kayar (küçük sıçrama). Bugünkü kubbe yakın kırpılmış; bulut gölgesi kayıyor. `bugün`de damga. `Ayasofya`da kubbeye güneş vurur (üst).
 pf('P113', (R, st) => { const t = st.t, g = ey(st, 'ayasofya', .55, E.out2);
-  R.havuz(900, 260, 1500, { kar: .24, isi: .08 + .14 * g, renk: '255,236,200' });
-  I_bugunKubbe(R, t, { gun: g });
-}, { bugun: [130, 60, 520, 200], ayasofya: [500, 120, 700, 460] },
-  [[0, { x: 960, y: 560, z: 1.0 }], [1, { x: 970, y: 540, z: 1.05 }, E.lin]],
-  { tr: { type: 'zaman', dur: .4 }, ust: (ctx, st) => { const T = E_(st, 'bugun'); I_damga(ctx, 'Bugün', 330, 150, st.t, T, T + 2.7, { koyu: true }); } });
+  R.havuz(900, 360, 1600, { kar: .2, isi: .06 + .1 * g, renk: '255,236,200' });
+  I_bugun(R, t, { gun: g });
+}, { bugun: [700, 40, 520, 190], ayasofya: [I_AY.cx - 320, I_AY.dy - 170, 640, 160] },
+  [[0, { x: 960, y: 560, z: 1.02 }], [1, { x: 966, y: 552, z: 1.06 }, E.lin]],
+  { tr: { type: 'zaman', dur: .4 }, ust: (ctx, st) => { const T = E_(st, 'bugun'); I_damga(ctx, 'Bugün', 960, 130, st.t, T, T + 2.7, { koyu: true }); } });   /* bütün binanın üstünde, ortada (yalnız kubbeye değil) */
 
 // ═══ AYASOFYA 537 İÇİ (P114 = P114 + P115): kubbe altından kümenin içine iniş ═══
 // İç: basık kubbe (içten), eteğinde ayrık küçük pencereler; sol duvarın pencerelerinden yatık ışık şeritleri (yukarıdan ışık sütunu yok); döşeme.
@@ -183,8 +184,9 @@ const I_IC = { zy: 780, dx: 960, dyy: 470, drx: 600, dry: 300 };
 // yakın küme (iniş): omuz altından kırpılır (baş kadraj dışında), farklı yönlere bakar, aralar eşit değil. [x, ayak y, boy, f, yaş, cins]
 // yakın küme (merkez v3: omuz altı gövde başsız beden okunuyordu): diz üstü ölçek, başlar kadrajda, sırttan/yandan yüzsüz figürler; aralar boşluklu. [x, ayak y, boy, yön, cins]
 const I_YAK = [[830, 2090, 640, 1, 'e'], [1110, 2110, 620, -1, 'k'], [1570, 2085, 650, 1, 'k'], [1950, 2100, 630, -1, 'e']];
-const I_BOS = [[1340, 1150, 2160, 170], [1770, 1150, 2160, 160]];   /* boş kalan yerler (yırtık kenarlı dikey kâğıt; figür biçimi değil) */
-const I_bosYol = ([x, y0, y1, w], tohum) => { const r = rng(tohum), L = [], Rr = []; for (let i = 0; i <= 12; i++) { const y = lerp(y0, y1, i / 12); L.push([x - w / 2 + (r() - .5) * 26, y]); Rr.push([x + w / 2 + (r() - .5) * 26, y]); } return I_P.poly([...L, ...Rr.reverse()]); };
+const I_IZV = .3;   /* boşluk izi tonu: zeminden koyu (açık iz hayalet okunur) */
+const I_BOS = [[1345, 2098, 630, 1, 'e'], [1772, 2104, 600, -1, 'k']];   /* merkez v4: boş kalan yer = insan biçimli boşluk izi (filmin iz dili: baş-omuz konturu, çöküntü tonu), kum onun içine dolar */
+const I_bosYol_eski = ([x, y0, y1, w], tohum) => { const r = rng(tohum), L = [], Rr = []; for (let i = 0; i <= 12; i++) { const y = lerp(y0, y1, i / 12); L.push([x - w / 2 + (r() - .5) * 26, y]); Rr.push([x + w / 2 + (r() - .5) * 26, y]); } return I_P.poly([...L, ...Rr.reverse()]); };
 function I_ic537(R, t, o = {}) { const { zy, dx, dyy, drx, dry } = I_IC;
   R.kat(0, .4, 0); R.ton(I_P.rect(-1400, -1200, 4800, 3800), .34, 1, { kenar: false });   /* sepya kâğıt (P112-P113 ile aynı aile; altın palet kalktı) */
   // kubbe (içten): basık yarım elips, açık; eteğinde ayrık küçük pencereler (sürekli halka değil)
@@ -221,8 +223,10 @@ pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .35, E.out2), du = e
   // ışık zerreleri (dönen toz)
   R.kat(5, 1, 0); { const r = rng(1145); for (let i = 0; i < 40; i++) { const u = (r() + t * (.03 + r() * .03)) % 1, x = 220 + u * 1100, y = 600 + u * 360 + Math.sin(t * .8 + i) * 24 + r() * 80; R.ton(I_P.ell(x, y, 2.6, 2.6), .95, .7, { kenar: false }); } }
   // yakın küme: aralıklar (önce döşeme; `ihtimalle`de gölgeye çekilir; `Hipodrom'da` kum tonu ve dokusu aşağıdan yukarı dolar)
-  R.kat(6, 1, 0); I_BOS.forEach((b, i) => { const P = I_bosYol(b, 1150 + i); if (ih > 0) R.ton(P, .4, .6 * ih, { kenar: false });
-    if (hp > 0) { const ust = lerp(b[2], b[1], hp); R.klipYol(I_P.rect(b[0] - 120, ust, 240, b[2] - ust + 40)); R.ton(P, .74, 1, { kenar: false }); const r = rng(1160 + i); for (let k = 0; k < 22; k++) { const y = lerp(b[1], b[2], r()), x = b[0] + (r() - .5) * b[3] * .8, L = 14 + r() * 26; R.cizgi(I_P.poly([[x - L / 2, y], [x + L / 2, y + 1]], false), 1.6, .62, .6); } R.klipBitir(); } });
+  R.kat(6, 1, 0); I_BOS.forEach(([x, y, boy, f, cins], i) => { const K = KISI.yap({ cins, yas: .5, donem: '532', x, y, boy, f, poz: 'dur' }), Pz = K.koyu.l;
+    if (ih > 0) H_cukur(R, Pz, E.out2(ih), I_IZV, 3);   /* iz: zeminden koyu düz dolgu, kontursuz; üst kenarda ince gölge (H_cukur) */
+    if (hp > 0) { const ust = lerp(y + 20, y - boy - 20, hp), U = new Path2D(); for (const q of Pz) U.addPath(q); R.klipYol(U); R.klipYol(I_P.rect(x - 400, ust, 800, y - ust + 40)); R.ton(I_P.rect(x - 400, y - boy - 40, 800, boy + 80), I_IZV + .1, 1, { kenar: false });
+      const r = rng(1160 + i); for (let k = 0; k < 40; k++) { const yy = y - r() * boy, xx = x + (r() - .5) * boy * .3, L = 14 + r() * 26; R.cizgi(I_P.poly([[xx - L / 2, yy], [xx + L / 2, yy + 1]], false), 2, I_IZV + .22, .7); } R.klipBitir(); R.klipBitir(); } });
   // yakın figürler (omuz altı kadraj; yüzsüz; baş kadraj dışında kalır)
   R.kat(7, 1, .7); const fig = I_YAK.map(([x, y, boy, f, cins], i) => { const k = KISI.yap({ cins, yas: .4 + i * .1, donem: '532', x, y, boy, f, poz: 'dur', ruzgar: .08 * Math.sin(t * .9 + i * 1.3), basEgim: .05 * Math.sin(t * .6 + i * 1.7) + (i % 2 ? .04 : -.03) }); R.koyu(k.koyu, { pay: 3, payA: .45 }); return k; });   /* iç çizgi yok */
   // `kadar`da ışık şeridi figürlerin omuzlarına kayar (yalnız figürlerin içinde; aralıklara değmez); `kaybetmişti`de geri çekilir
@@ -297,7 +301,7 @@ pf('P148', (R, st) => { const t = st.t, kz = ey(st, 'kiz', .4, E.out2), kl = ey(
   R.kat(7, 1, 0); HIPO.kumTozu(R, t * .6, 520, 860, .35);
 }, { kiz: [1090, 700, 140, 110], olenler: [200, 400, 1400, 480], ayni: [400, 380, 1100, 520] },
   [[0, { x: 1130, y: 736, z: 2.0 }], ['@kiz+0.05', { x: 1128, y: 735, z: 1.98 }], ['@olenler-0.8', { x: 900, y: 560, z: .97 }, E.io2], [1, { x: 900, y: 566, z: 1.0 }, E.lin]],
-  { ust: (ctx, st) => { const T = E_(st, 'kiz'); I_damga(ctx, 'Otuz yıl önce', 1670, 120, st.t, T, T + 2.2, { px: 64, rot: .04, sc0: 1.25 }); } });
+  { ust: (ctx, st) => { const T = E_(st, 'kiz'); I_damga(ctx, 'Otuz yıl önce', 1670, 120, st.t, T, H_soz(st, 'gün') + .1, { px: 64, rot: .04, sc0: 1.25 }); } });   /* merkez v4: `O gün` sözünde söner */
 
 // ═══ SULTANAHMET KESİTİ (P149) ═══
 // Kesit: üstte gök; yüzey çizgisinde yürüyen küçük figürler; altında 532 kum katmanı (dikilitaş kaidesiyle), daha altta toprak. Kâğıt yırtığı kesit kenarı.
