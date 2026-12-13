@@ -14,10 +14,10 @@
 |---|---|
 | `teslim/…mp4` _(render ajanından)_ | YouTube'a yüklenecek dosya. 1920×1080, 30 fps, H.264 + AAC, BT.709, ses dili etiketi Türkçe |
 | `kapak/kapak_A.jpg` | Kapak A, "SÖZ ONDA" (vurgu "ONDA", mor): konsey odası, sağda mor mantolu Theodora, solda tahtta Jüstinyen ve ona dönük iki danışman. Vaat filmde: mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`) |
-| `kapak/kapak_B.jpg` | Kapak B, "KAÇIŞ HAZIR" (vurgu "HAZIR"): limanda iskelesi inmiş gemi, ufukta duman ve yangın. Vaat filmde: gemiler 0:02,9, `hazır` 0:04,1 |
+| `kapak/kapak_B.jpg` | Kapak B v5, "SARAY / KALDI" (vurgu "KALDI", mor): tepeden ıssız Hipodrom kumu ve üç kontursuz koyu beden izi; sağda pencerede mor Theodora izlere bakıyor. Vaat filmde: `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7 |
 | `yayin/theodora.tr.srt` | Türkçe altyazı (172 öbek; denetim aşağıda) |
 
-Kapak dosyalarının son hâli ve test seti (küçültmeler, `odak.py`, rakip akış "ayasofya") kapak ajanından gelir; bu tablo o sonuca göre güncellenir.
+**Kapak kilidi (13 Aralık, merkez):** A ve B kilitli (B v5, Neon: "yayına uygun, engelleyici yok"). Test seti ve ölçümler `kapak/KAPAK_RAPOR.md`, kareler `yapim_turlari/kareler/kapak_v5/`.
 
 ## 1. Başlık
 
@@ -27,7 +27,7 @@ Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes A
 - **Kapı:** "Ayasofya" ikinci sözcükte, önde; "532'de" başlığı bugünkü haber ya da siyaset okumasından ayırır.
 - **Bakış:** filmin sorusu bedel. Başlık kararı söylemez, bedelin nereye düştüğünü söyler; "kim kaldı, neden Hipodrom?" merakını açar, cevabı (konsey, Theodora, kefen) saklar. "Kahraman imparatoriçe" övgüsü yok.
 - **Olgu:** eski Ayasofya 13–14 Ocak 532'de yandı; Hipodrom katliamı 18 Ocak (K04, K08). İkisi aynı ayaklanmanın iki ucu; "yandı … ödedi" sırası doğru.
-- **Kapakla:** A "SÖZ ONDA" ve B "O KALDI." ile ortak sözcük yok; kapak kimin kaldığını/sözün kimde olduğunu sorar, başlık bedeli söyler (kapak merak açar, başlık tamamlar).
+- **Kapakla:** A "SÖZ ONDA" ve B "SARAY / KALDI" ile ortak sözcük yok; kapak kimin kaldığını/sözün kimde olduğunu sorar, başlık bedeli söyler (kapak merak açar, başlık tamamlar).
 
 **Bu turda elenen soru olmayan adaylar (tek satır):**
 - `532'de Ayasofya Yandı, Saray Kaçmadı` (36): merkezin örneği; iyi, ama B "O KALDI." ile aynı şeyi (kalış) iki kez söyler, kapak merakı söner.
@@ -66,8 +66,8 @@ Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes A
 
 ### Kapak yazısıyla çakışma (kapak ajanına)
 - Seçilen başlık + **A "SÖZ ONDA"**: ortak sözcük yok. ✓
-- Seçilen başlık + **B "KAÇIŞ HAZIR"**: ortak sözcük yok. ✓ (B'nin "GEMİLER HAZIR" sürümü bu başlıkla **kullanılmaz**: "Gemiye" ile aynı kök.)
-- Yedek başlık "…Kaçmayan Kadın" + B "KAÇIŞ HAZIR": **çakışır** ("kaç-"). Yedekle A ya da "GEMİLER HAZIR".
+- Seçilen başlık + **B "SARAY / KALDI"**: ortak sözcük yok; birlikte "Saray kaldı, Hipodrom ödedi" karşıtlığını kurar. ✓
+- Yedek başlık "…Gemiye Biner miydin?" + B: ortak sözcük yok. ✓ (Eski B sürümleri "KAÇIŞ HAZIR" ve "GEMİLER HAZIR" kullanılmıyor.)
 
 ## 2. Açıklama (Studio'ya olduğu gibi yapıştırılır)
 
@@ -163,8 +163,8 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - Ekrandaki bağırış "HYPATIOS!" (merkez kararı: büyük harfte yabancı ad, noktasız I); anlatımda okunuş "Hipatyos". Yazım sorusu gelirse bu.
 
 ## 7. Kapak testi
-- **Test ve karşılaştır:** A "SÖZ ONDA" (kişi, mor) / B "KAÇIŞ HAZIR" (nesne ve olay, ateş). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
-- Vaatlerin ödendiği an (gerçek seslendirme): B gemiler 0:02,9, `hazır` 0:04,1; A mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`); ikisi de ≤ 10 sn.
+- **Test ve karşılaştır (kilit 13 Aralık; başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`):** A `kapak/kapak_A.jpg` "SÖZ ONDA" (iktidar ve karar: konsey odası, mor Theodora) / B `kapak/kapak_B.jpg` v5 "SARAY / KALDI" (bedel: Hipodrom kumundaki izler, pencerede Theodora). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
+- Vaatlerin ödendiği an (gerçek seslendirme): B `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7; A mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`). B'nin "saray" vaadi 0:05,3'te, bedel (Hipodrom) 0:17,7'de karşılanıyor.
 - **48. saat kuralı** (`baslik_kapak.md` §6): TO < %2 ise test durur, önde olan kapak kalır; A öndeyse başlık yedek 2'ye (kapak A ile), B öndeyse 3 numaraya ("Maviler ve Yeşiller Aynı Kelimeyi Bağırdı") döner. TO ≥ %2 ise paket değişmez.
 - **Tahminler** (merkez yayından önce `analiz/tahminler.md`'ye yazar; öneri): 48. saat TO ≥ %2,8 (son 5 çizgisi); kapak testinde bir kolun payı ≥ %60; 7. gün 0:30 ≥ %63.
 
@@ -181,7 +181,7 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - [ ] Hemen önceki uzun videonun başlık kalıbı kontrol edildi (D6); başlık 1 ya da yedek 2 seçildi.
 - [ ] Video dili ve **ses dili etiketi Türkçe** (dosyada ve Studio'da).
 - [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 4:40 (Hypatios!) ve 10:31 (son soru) bakıldı.
-- [ ] Kapak A küçük resim, "Test ve karşılaştır"da B ikinci; başlık + kapak yazısı sözcük tekrarı yok (B için "KAÇIŞ HAZIR" sürümü).
+- [ ] Kapak A küçük resim, "Test ve karşılaştır"da B ikinci; başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
 - [ ] Bitiş ekranı 10:31,6–10:44,0; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
 - [ ] Açıklamadaki "Kanalda ayrıca" satırına adres yapıştırıldı.
 - [ ] Oynatma listesi "Tarihin Dönüm Noktaları".
