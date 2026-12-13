@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 13 Ara | "Bu videolar gerçekten izlenmiyor; şu andan itibaren ne yapmalıyız?" (ölçüm sohbeti, Frankenstein 7. gün) | yapılıyor | yön önerisi `analiz/2026-12-13-yol-haritasi.md`; karar merkezde; önce yamyamlık verisi (Duete) |
 | 13 Ara | Ölümsüzlük kapak testi sonucu | bekliyor | Studio henüz oran göstermiyor; 18 Aralık 7. gün ölçümünde |
 | 12 Ara | Marcus Shorts yeni dosyayla değiştirilsin; "için/içın", "Aurelius/Orelyus" kulakla dinlensin | bekliyor | Kullanıcıda (yükleme ve dinleme); yayın 21 Aralık 20:00 |
 | 12 Ara | Uyku derlemesinin yayın tarihi | bekliyor | Kullanıcının kararı; öneri 10 Ocak sonrası, 22:00 |
