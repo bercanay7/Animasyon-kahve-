@@ -10,13 +10,13 @@ const F_ust = (R, P, css, a = 1) => { if (a <= 0.003) return; const e = R.VURGU;
 const F_OKRE = 'rgb(172,136,76)';
 function F_okre(R, P, a = 1) { if (a >= .99) R.okre(P); else F_ust(R, P, F_OKRE, a); }
 // mor taşımayan kişi: taç taşı koyu, bant okre (ortak kural v8)
-function F_kisi(R, o, m = {}) { const k = KISI.yap(o); R.koyu(k.koyu, { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .004));
+function F_kisi(R, o, m = {}) { const k = KISI.yap(o); R.koyu(k.koyu, { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length && (m.icA ?? 1) > .01) { const e = R.IC_RENK; if (m.icA != null) R.IC_RENK = `rgba(212,186,140,${(.78 * clamp(m.icA)).toFixed(3)})`; R.ic(k.ic, Math.max(1.4, k.boy * .004)); R.IC_RENK = e; }   // m.icA: iç kesiklerin görünürlüğü (karanlıktaki figürde çizgiler figürle birlikte söner)
   if (o.sapka === 'tac532') { F_okre(R, k.ustAcik.l[0], m.bantA ?? 1); if (k.vurgu.l[0]) F_ust(R, k.vurgu.l[0], R.renk(m.tas ?? .14), m.tasA ?? 1); }
   return k; }
 // Jüstinyen: neredeyse nötr koyu chlamys + yanda yamuk tablion (Sabit 2; D_just ile aynı)
 function F_just(R, o, m = {}) { const k = F_kisi(R, { ...JUST, ...o }, { renk: 'rgb(33,30,29)', tas: .2, ...m });
   const f = o.f || 1, S = k.boy, otur = o.poz === 'otur', x = o.x - f * S * .015, y = o.y - S * (otur ? .36 : .44);
-  F_ust(R, YOL.poly([[x, y], [x + f * S * .07, y + S * .01], [x + f * S * .065, y + S * .1], [x + f * S * .005, y + S * .085]]), R.renk(lerp(.4, .6, m.isik || 0)));
+  F_ust(R, YOL.poly([[x, y], [x + f * S * .07, y + S * .01], [x + f * S * .065, y + S * .1], [x + f * S * .005, y + S * .085]]), R.renk(lerp(.4, .6, m.isik || 0)), m.icA ?? 1);
   return k; }
 // ses halkası: açık yaylar; merkez hedefe (loca) doğru ilerler (dalga dalga)
 function F_halka(R, x, y, u, s = 1, tx = x, ty = y) { if (u <= 0 || u >= 1) return;
@@ -252,7 +252,7 @@ pf('P071', (R, st) => { const t = st.t, lt = t - st.at, ju = ey(st, 'justinyen',
   R.ton(YOL.P(q => { q.moveTo(wx0, wy1); q.lineTo(wx0, wy0 + 110); q.arc((wx0 + wx1) / 2, wy0 + 110, 110, Math.PI, 0); q.lineTo(wx1, wy1); q.closePath(); }), lerp(.12, .78, ju), 1, { kenar: false });
   if (ju > 0) R.isik((wx0 + wx1) / 2, wy0 + 160, 300, .3 * ju);
   R.kat(2, .85, .4); R.klipYol(YOL.P(q => { q.moveTo(wx0, wy1); q.lineTo(wx0, wy0 + 110); q.arc((wx0 + wx1) / 2, wy0 + 110, 110, Math.PI, 0); q.lineTo(wx1, wy1); q.closePath(); }));
-  F_just(R, { x: 1338, y: 515, boy: 330, f: -1, basEgim: -.04 }, { renk: `rgba(24,20,18,${ju})`, payA: ju, bantA: ju, tasA: ju, isik: ju * .5 }); R.klipBitir();
+  F_just(R, { x: 1338, y: 515, boy: 330, f: -1, basEgim: -.04 }, { renk: `rgba(24,20,18,${ju})`, payA: ju, bantA: ju, tasA: ju, isik: ju * .5, icA: ju }); R.klipBitir();
   R.ton(YOL.rect(wx0 - 30, wy1, wx1 - wx0 + 60, 24), .3, 1, { kw: 3 });   // pencere eşiği
   // avlu döşemesi + ışık havuzu (taşta açık leke; yürüdükçe ardında daralır)
   R.kat(1, .85, .4); R.ton(YOL.rect(-800, 960, 3600, 700), .38, 1, { kenar: false }); for (let i = 0; i < 7; i++) R.cizgi(YOL.poly([[-800, 980 + i * 26], [2800, 980 + i * 26]], false), 2, .3, .45);
