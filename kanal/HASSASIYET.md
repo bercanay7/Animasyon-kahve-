@@ -106,3 +106,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Aynı açıda yakın iki paralel seren (iki gemi):** çift çizgi, ray ya da kaymış gölge okunur; direkle kesişince çizgi yığını olur. Açı ya da konum farkı verilir.
 - (Theodora tam film v1, Fable + merkez, 13 Aralık) **İdam ya da ölüm sayımının hemen altında koyu kızıl düzensiz yumru (mühür):** kelle ya da kan pıhtısı okunur. Mühür kâğıdın kenarına, tonu kahve ya da gri.
 - **Basamaklı koyu kule + tepesinde alev (deniz feneri):** küçük boyda minare ya da mum okunabilir; alevden yana ince ışık huzmeleri fener yapar.
+- (Theodora ilk miks, Neon + Carbon, 13 Aralık; SES) **Sentez kalabalık sesi tonal formant + müzikle aynı perde merkezi + uzun salon yankısı:** koro, ayin ya da yakarış çağrışımı yapar (özellikle "affet" gibi bir sözcükle). Kalabalık gürültü ağırlıklı, dağınık zamanlı, sert ataklı, kısa açık hava yankılı olur.
+- **Perdeli kısmi tonları uzun çınlayan metal darbe (tunç kapı):** çan ya da gong duyulur. Boğuk gövde darbesi + sürtünme.
