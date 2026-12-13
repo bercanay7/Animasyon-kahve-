@@ -97,3 +97,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Göz hizasından geçen açık yatay bant (miğfer):** gözü bağlı figür okunur. Bant alının üstünde ya da koyu tonda olur.
 - **Ölüm anında yerde yassı siyah leke (siluetsiz yatma):** insan okunmaz; tek renkte kan gölü de okunabilir. Yatan figürün baş–omuz konturu seçilir.
 - **Katliam sırasında dolu ve kıpırtısız tribün:** "seyirlik katliam" okunur; kalabalık olayın içindeyse boşalma tribüne de yayılır.
+- (Theodora G–H v2, merkez, 13 Aralık) **İki figürün aynı anda simetrik öne eğilişi, başlar ortada birleşerek sivri kemer çizer:** rükû/secde ya da birleşmiş dua elleri okunur. Simetri bozulur: biri doğrulur, öteki tek kolla uzanır.
+- **Yelken yüzeyi dolmamış gemi (eğik seren + ince şerit):** yeniden çizimden sonra bile terazi okunmaya devam eder; yelken dolu ve opak olur.
