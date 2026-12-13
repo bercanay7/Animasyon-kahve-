@@ -14,11 +14,12 @@ const { chromium } = require('playwright'); const fs = require('fs'); const { se
   for (let i = 0; i < L.length; i++) for (const e of L[i].eylem) {
     if (!e.roi) continue;
     const ts = []; for (let k = -12; k <= 12; k++) ts.push(+(e.t + k / 15).toFixed(4));
-    const fr = await p.evaluate(({ i, e, ts }) => {
-      window.KAM_SABIT = e.sabitKam ? window.kamAt(i, e.t) : null;
+    const fr = await p.evaluate(({ i, e, ts, id }) => {
+      /* ?bas= ile kısmi aralıkta: indeks plan kimliğinden, zaman tam filmden */
+      window.KAM_SABIT = e.sabitKam ? window.kamAt(SHOTS.findIndex(s => s.id === id), e.t + (+new URLSearchParams(location.search).get('bas') || 0)) : null;
       const [x, y, w, h] = e.roi, sw = Math.max(4, Math.round(w / 4)), sh = Math.max(4, Math.round(h / 4)), c = document.createElement('canvas'); c.width = sw; c.height = sh; const g = c.getContext('2d', { willReadFrequently: true });
       const r = []; for (const t of ts) { const cv = window.renderAt(t); g.clearRect(0, 0, sw, sh); g.drawImage(cv, x, y, w, h, 0, 0, sw, sh); const d = g.getImageData(0, 0, sw, sh).data, a = new Array(sw * sh); for (let k = 0; k < a.length; k++) a[k] = .299 * d[k * 4] + .587 * d[k * 4 + 1] + .114 * d[k * 4 + 2]; r.push(a); }
-      window.KAM_SABIT = null; return r; }, { i, e, ts });
+      window.KAM_SABIT = null; return r; }, { i, e, ts, id: L[i].id });
     const en = [0]; for (let k = 1; k < fr.length; k++) { let s = 0; for (let j = 0; j < fr[k].length; j++) s += Math.abs(fr[k][j] - fr[k - 1][j]); en.push(s / fr[k].length); }
     const cut = L[i].at; const tb0 = Math.max(e.t - .8, cut + .04), base = [];
     ts.forEach((t, k) => { if (k > 0 && t >= tb0 && t <= e.t - .2 && ts[k - 1] >= cut) base.push(en[k]); });
