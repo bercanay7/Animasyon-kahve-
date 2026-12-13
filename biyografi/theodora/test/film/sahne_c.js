@@ -61,8 +61,11 @@ const C_HAR = (() => { const P = YOL;
   function baskent(x, y, s = 1) { const q = [], r = rng(4); let xx = x - 52 * s; while (xx < x + 52 * s) { const w = (10 + r() * 12) * s, h = (10 + r() * 18) * s; q.push(r() < .5 ? P.poly([[xx, y], [xx, y - h], [xx + w / 2, y - h - w * .3], [xx + w, y - h], [xx + w, y]]) : P.rect(xx, y - h, w, h)); xx += w + 2 * s; }
     q.push(P.rect(x - 56 * s, y - 6 * s, 112 * s, 8 * s)); return q; }
   // İskenderiye feneri (Pharos): alçak, kalın, üç basamak (ince kule ya da minare okunmasın: Ön sınama 1)
-  function fener(x, y, s = 1) { return [P.rect(x - 36 * s, y - 24 * s, 72 * s, 24 * s), P.rect(x - 26 * s, y - 44 * s, 52 * s, 21 * s), P.rect(x - 17 * s, y - 60 * s, 34 * s, 17 * s)]; }
-  return { ciz, baskent, fener, deniz };
+  // kâğıt etiket (yer adı; Türkçe büyük harf, Bebas): sayfaya yapıştırılmış açık şerit
+  function etiket(R, ad, x, y, px = 52, a = 1) { if (a <= 0) return; const s = trBuyuk(ad), g = R.g(); g.save(); g.font = `400 ${px}px "Bebas Neue"`; g.letterSpacing = '3px'; const w = g.measureText(s).width + px * .8; g.restore();
+    R.ton(P.poly([[x - w / 2, y - px * .62], [x + w / 2, y - px * .66], [x + w / 2 + 3, y + px * .6], [x - w / 2 - 2, y + px * .64]]), .93, a, { kw: 3 }); R.yazi(s, x, y + px * .04, px, .14, { font: `400 ${px}px "Bebas Neue"`, a }); }
+  function fener(x, y, s = 1) { return [P.rect(x - 30 * s, y - 30 * s, 60 * s, 30 * s), P.rect(x - 20 * s, y - 56 * s, 40 * s, 27 * s), P.rect(x - 13 * s, y - 76 * s, 26 * s, 21 * s), P.rect(x - 16 * s, y - 80 * s, 32 * s, 5 * s)]; }   // Neon v1: üç kademeli kule + fener sahanlığı (piramit okunmasın; kademeler yine kalın)
+  return { ciz, baskent, fener, deniz, etiket };
 })();
 
 // ═══ C. Sahne ═══
@@ -108,7 +111,8 @@ pf('P023', (R, st) => { const t = st.t, k = ey(st, 'komedyen', .6), tk = ey(st, 
   R.kat(2, .8, .6); R.ton(P.rect(-800, 800, 3600, 600), .44, 1, { kw: 4 }); for (let i = 0; i < 4; i++) R.cizgi(P.poly([[-800, 812 + i * 22], [2800, 812 + i * 22]], false), 2, .32, .6);
   // kardeşler (arka kademede, perde gölgesinde) ve Theodora
   R.kat(3, .85, .7); C_kiz(R, { x: 520, y: 776, boy: 330, f: 1, yas: .36, ruzgar: .1 * Math.sin(t * 1.2) }, 1); C_kiz(R, { x: 700, y: 768, boy: 300, f: -1, yas: .24, ruzgar: .1 * Math.sin(t * 1.5 + 2) }, 1);
-  R.kat(4, .85, .8); temasGolge(R, TX, TY + 2, 40, 6); C_kiz(R, { x: TX, y: TY, boy: 400, f: 1, yas: .3, ruzgar: ruz, basEgim: .04 * Math.sin(t * 1.1) - .08 * Math.sin(Math.PI * sv) }, 1, true);
+  R.kat(4, .85, .8); temasGolge(R, TX, TY + 2, 40, 6); const egl = Math.sin(Math.PI * clamp((fT(t) - E_(st, 'gulduruyor')) / .9));   // Neon v1: `güldürüyor`da eğilip doğrulur (kollar manto altında)
+  C_kiz(R, { x: TX, y: TY, boy: 400, f: 1, yas: .3, egim: .4 * egl, ruzgar: ruz + .9 * egl, basEgim: .04 * Math.sin(t * 1.1) - .08 * Math.sin(Math.PI * sv) }, 1, true);
   // ön perde: iki kanat, `komedyen`de açılır
   R.kat(5, .9, .8); const w = lerp(330, 150, k);
   for (const [x0, sg] of [[300, 1], [1620, -1]]) { const sw = Math.sin(t * 1.1 + x0) * 8, xi = x0 + sg * w; R.ton(P.sp([[x0 - sg * 40, 60], [xi, 60], [xi + sw, 420], [xi - sg * 20 + sw * 1.5, 820], [x0 - sg * 40, 820]], true, .5), .3, 1, { kw: 3 });
@@ -117,7 +121,7 @@ pf('P023', (R, st) => { const t = st.t, k = ey(st, 'komedyen', .6), tk = ey(st, 
   // sahne ağzı (koyu çerçeve)
   R.kat(6, 1, .6); R.koyu(P.P(q => { q.rect(-800, -600, 3600, 2400); q.moveTo(250, 30); q.lineTo(250, 860); q.lineTo(1670, 860); q.lineTo(1670, 30); q.closePath(); }), { pay: 4, payA: .3 });
   // seyirci: iki şerit, `güldürüyor`da baş dalgası
-  const dal = Math.sin(Math.PI * gu) * .9;
+  const dal = gu > 0 ? .9 - .25 * clamp((t - E_(st, 'gulduruyor') - 1.4) / 1.2) : .08;   // Neon v1: ritmik baş dalgası (şeridin kendi salınımı), `güldürüyor`dan sonra sürer
   R.kat(7, 1.12, .7); KALABALIK.serit(R, { y: 1000, x0: -300, x1: 2200, s: 22, tohum: 231, t: fT(t), dalga: dal, yj: .5 });
   R.kat(8, 1.25, .8); KALABALIK.serit(R, { y: 1110, x0: -300, x1: 2200, s: 32, tohum: 232, t: fT(t) + .4, dalga: dal * .9, yj: .4 });
 }, { komedyen: [560, 60, 800, 760], taklit: [1050, 150, 520, 660], gulduruyor: [0, 880, 1920, 200] },
@@ -146,9 +150,9 @@ pf('P024', (R, st) => { const t = st.t, lt = fT(t) - st.at, sa = ey(st, 'sahne',
   const TS = 640, faz = lt * .9, tx = 600 + 75 * lt;
   R.kat(4, 1, .8); C_kiz(R, { x: tx, y: 905, boy: TS, f: 1, yas: .3, poz: 'yuru', faz, go: 1, ruzgar: .2 * Math.sin(t * 2) }, 1, true);
   // iki saygın kadın: karşıdan, yan yana; `kötü`de ayrılır (biri yolun dışına, biri öne), başlar kalkar
-  R.kat(5, 1, .8); const wf = lt * .85, wx = 1840 - 95 * lt;
+  R.kat(5, 1, .8); const kz = E_(st, 'kotu') - st.at, wf = lt * .85, wx = 1840 - 95 * Math.min(lt, kz) + 120 * Math.max(0, lt - kz - .35), wfy = kt > .5 ? 1 : -1;   // Neon v1: `kötü`de sırt dönüp uzaklaşırlar
   for (const [i, dy0, boy, yas] of [[0, -36, 540, .62], [1, 26, 620, .5]]) { const y = 905 + dy0 + (i ? 1 : -1) * 60 * kt, x = wx + (i ? -70 : 110) + (i ? -1 : 1) * 110 * kt, b2 = boy * (1 + (i ? .05 : -.06) * kt);
-    temasGolge(R, x, y + 2, b2 * .08, 8); R.kisi({ cins: 'k', yas, donem: '532', sac: 'topuz', x, y, boy: b2, f: -1, poz: 'yuru', faz: wf + i * .37, go: 1, basEgim: -.1 * kt + .02 * Math.sin(t * 2 + i), golge: false }); }
+    temasGolge(R, x, y + 2, b2 * .08, 8); R.kisi({ cins: 'k', yas, donem: '532', sac: 'topuz', x, y, boy: b2, f: wfy, poz: 'yuru', faz: wf + i * .37, go: 1, basEgim: -.1 * kt + .02 * Math.sin(t * 2 + i), golge: false }); }
 }, { sahne: [480, 120, 300, 170], kotu: [1150, 500, 600, 500], demek: [160, 420, 280, 600] },
   [[0, { x: 900, y: 540, z: 1.0 }], [1, { x: 1060, y: 545, z: 1.04 }, E.lin]]);
 
@@ -199,6 +203,7 @@ pf('P026', (R, st) => { const t = st.t, g = ey(st, 'genc', .4), v = ey(st, 'vali
   if (v > 0) { R.kat(3, 1, 0); C_kesik(R, C_yolNokta(C_ROTA1, v).parca, 3, .3, .55, [8, 10]); }   // geminin arkasında silik iz
   R.kat(4, 1, .7); GEMI.ciz(R, sx, sy, 24, t, { f: -1, pay: 2, gevsek: .55, yelkenV: .8 });
   // figür pruvada (seren orada yüksekte; kıçta alçak serenin altında durması darağacı okutur)
+  R.kat(6, 1, .6); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 50); C_HAR.etiket(R, 'Libya', 430, 720, 50);   // Neon v1: yer adları
   const fx = sx - 41, fy = sy - 12; R.kat(5, 1, .7); C_kiz(R, { x: fx, y: fy, boy: 60, f: -1, yas: .3, pay: 2 }, 1, true); if (g > 0) R.isik(fx, fy - 30, 110, .5 * g * (1 - .6 * v));
   R.kenarIsik({ katlar: [4, 5], d: 2.5, r: 260, a: .95 * g, x: fx + 100, y: fy - 140 });
   C_kayit(R, t);
@@ -216,8 +221,11 @@ pf('P027', (R, st) => { const t = st.t, e = ey(st, 'ediyorlar', .5, E.out3), yo 
   R.kat(2, 1, .5); R.ton(P.sp([...kiyi, [2700, 1700], [-700, 1700]], true, .5), .7, 1, { kw: 4 }); R.cizgi(P.sp(kiyi, false, .5), 3, .36, .75);
   { const r = rng(9); for (let i = 0; i < 30; i++) { const x = -300 + r() * 2400, y = 800 + r() * 300; R.cizgi(P.poly([[x, y], [x + 40 + r() * 70, y + 1]], false), 2, .6, .5); } }   // kum
   // yırtık: kara kâğıdında açılan düzensiz çatlak (iki figürün arası)
-  if (e > 0) { const r = rng(41), L = [], Rr = []; for (let i = 0; i <= 12; i++) { const y = 738 + i * 50, j = (r() - .5) * 34, w = (8 + r() * 14) * e + 24 * e; L.push([960 + j - w, y]); Rr.push([960 + j + w, y]); }
-    R.kat(3, 1, .7); const yr = P.poly([...L, ...Rr.reverse()]); R.ton(yr, .2, 1, { kenar: false }); R.cizgi(P.poly(L, false), 5, .92, .8); R.cizgi(P.poly(Rr, false), 5, .92, .8); }
+  if (e > 0) { const r = rng(41), L = [], Rr = [], LB = [], RB = [];   // Neon v1: şimşek/çatlak okunmasın: sayfanın üst kenarından inen kâğıt yırtığı, iki kenarda açık lifli şerit
+    for (let y = -640; y <= 1340; y += 22) { const j = (noise1(y / 110, 3) - .5) * 46 + (r() - .5) * 7, w = (12 + r() * 6) * e, b = (7 + r() * 9) * e; L.push([960 + j - w, y]); Rr.push([960 + j + w, y]); LB.push([960 + j - w - b, y]); RB.push([960 + j + w + b, y]); }
+    R.kat(3, 1, .7); R.ton(P.poly([...L, ...[...Rr].reverse()]), .18, 1, { kenar: false });
+    R.ton(P.poly([...LB, ...[...L].reverse()]), .95, 1, { kenar: false }); R.ton(P.poly([...Rr, ...[...RB].reverse()]), .95, 1, { kenar: false });
+    for (let i = 0; i < L.length; i += 2) { const q = r(); R.cizgi(P.poly([LB[i], [LB[i][0] - 6 - 10 * q, LB[i][1] + 5]], false), 1.4, .97, .8); R.cizgi(P.poly([RB[i], [RB[i][0] + 6 + 10 * r(), RB[i][1] - 4]], false), 1.4, .97, .8); } }
   // gemi (sağda kıyıda); `yolda`da açılır
   const gu = clamp((yo - .32) / .68), gx = 1560 + 520 * E.in2(gu), gy = 716 - 70 * gu, gs = 120 * (1 - .45 * gu);
   R.kat(4, 1, .7); GEMI.ciz(R, gx, gy, gs, t, { f: 1, gevsek: .35 + .65 * gu, yelkenV: .8, pay: 3 });
@@ -234,20 +242,22 @@ pf('P027', (R, st) => { const t = st.t, e = ey(st, 'ediyorlar', .5, E.out3), yo 
 // P028 (104,70; 4,41 sn) geniş, [K: Gizli] (plan sonunda kalkar: P029'da yok): harita; İskenderiye'de alçak, kalın, basamaklı fener kesiği; figür kıyı boyunca yürür, harita akar.
 // `üzerinden` fener ışık alır (sol); `dönüyor` kalem ucu yol çizgisini Doğu Akdeniz kıyısı boyunca başkente çeker, kubbesiz başkent silueti belirir (üst)
 const C_ROTA2 = [[1640, 1012], [1760, 1000], [1900, 1016]], C_ROTA3 = [[1900, 1016], [2150, 1006], [2275, 900], [2295, 760], [2315, 640], [2350, 550], [2420, 505], [2300, 440], [1950, 440], [1700, 400], [1450, 420], [1300, 380], [1255, 260], [1300, 160], [1420, 100], [1478, 60]];
-pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .4), d = ey(st, 'donuyor', .8, E.io2), P = YOL;
+pf('P028', (R, st) => { const t = st.t, lt = fT(t) - st.at, u = ey(st, 'uzerinden', .4), d = E.io2(clamp((lt - 1.0) / 2.5)), dc = ey(st, 'donuyor', .5), P = YOL;   // Neon v1: rota 2,5 sn (1,0 → 3,5), başkent `dönüyor`da
   R.havuz(1700, 620, 1700, { kar: .3, isi: .12, renk: '255,226,180' });
   C_HAR.ciz(R, t);
-  R.kat(3, 1, .6); for (const q of C_HAR.fener(1556, 966, 1.1)) R.ton(q, lerp(.3, .86, u), 1, { kw: 3 }); if (u > 0) R.isik(1556, 930, 160, .45 * u);
+  R.kat(3, 1, .6); R.koyu({ l: C_HAR.fener(1556, 970, 1.5) }, { pay: 3, payA: .5 });   // fener (Pharos): koyu, kalın, basamaklı; tepesinde ateş
+  if (u > 0) { const fl = Math.sin(t * 9) * 2; R.ates(P.sp([[1542, 850], [1546 + fl, 834], [1556 + fl, 824], [1566 + fl, 834], [1570, 850]], true, 1), .8, { kutu: [1536, 818, 40, 34], a: u }); R.isik(1556, 836, 190, .5 * u); }
+  R.kat(6, 1, .6); C_HAR.etiket(R, 'İskenderiye', 1556, 770, 50); C_HAR.etiket(R, 'Libya', 900, 930, 50); C_HAR.etiket(R, 'Konstantinopolis', 1700, 40, 54, clamp(lt - .6));
   // figür: kıyı boyunca yürür (yerinde adım; harita kamerayla akar)
   const fu = clamp(lt / 3.2), { p: [fx, fy] } = C_yolNokta(C_ROTA2, fu);
   R.kat(4, 1, 0); C_kesik(R, [[1600, 1014], ...C_yolNokta(C_ROTA2, fu).parca], 3, .28, .6, [8, 10]);
   if (d > 0) { const r3 = C_yolNokta(C_ROTA3, d); C_kesik(R, r3.parca, 4, .2, .9, [14, 10]); if (d < 1) { R.kat(7, 1, .7); SAYFA.kalem(R, r3.p[0], r3.p[1], { L: 300, a: -.9 }); } }
   R.kat(5, 1, .7); C_kiz(R, { x: fx, y: fy, boy: 78, f: 1, yas: .3, poz: 'yuru', faz: lt * 1.1, go: 1, pay: 2 }, 1, true);
   // başkent silueti (kubbesiz): yol başkente varırken yapıştırılır
-  { const a = clamp((d - .8) / .2); if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }
+  { const a = dc; if (a > 0) { R.kat(6, 1, .7); const sc = lerp(1.25, 1, E.out3(a)), m = new DOMMatrix([sc, 0, 0, sc, 1462 * (1 - sc), 44 * (1 - sc)]); R.koyu({ l: C_HAR.baskent(1462, 44, 1.2).map(q => C_mat(q, m)) }, { pay: 3, payA: .5 * a, renk: `rgba(24,19,15,${a})` }); R.isik(1462, 20, 120, .35 * a); } }
   C_kayit(R, t);
-}, { uzerinden: [1490, 880, 140, 110], donuyor: [1850, 480, 560, 560] },
-  [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden', { x: 1700, y: 815, z: 1.1 }, E.out3], ['@donuyor-0.3', { x: 1770, y: 800, z: 1.08 }], ['@donuyor+0.85', { x: 1740, y: 500, z: .74 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
+}, { uzerinden: [1490, 820, 140, 160], donuyor: [1360, -40, 220, 120] },
+  [[0, { x: 1640, y: 820, z: 1.12 }], ['@uzerinden', { x: 1690, y: 805, z: 1.08 }, E.out3], ['@donuyor', { x: 1745, y: 510, z: .75 }, E.io2], [1, { x: 1730, y: 495, z: .73 }]]);
 
 // P029 (109,11; 5,90 sn) orta, kayıt yok: saray avlusuna açılan oda, ışık şeridi baştan kayar. Theodora solda (kısa manto, kurdele); sağda gölgede Jüstinyen (yas .6, koyu chlamys, yanda yamuk tablion; taç yok: henüz imparator değil).
 // `Jüstinyen'le` bir adım öne, ışık şeridine (ad ilk geçtiğinde imza, etiket yok); `tanışıyor` Theodora ona döner (sol); `imparator` arka duvara boş tahtın gölgesi düşer (üst); `yeğeni` tahtın gölgesine yaşlı imparatorun oturan gölgesi oturur
@@ -265,9 +275,10 @@ pf('P029', (R, st) => { const t = st.t, j = ey(st, 'justinyenle', .6, E.io2), ta
     C_dol(R, [P.rect(tx - 205, ty - 440, 74, 300), P.rect(tx - 215, ty - 452, 94, 18), P.rect(tx - 215, ty - 160, 320, 26), P.rect(tx - 205, ty - 134, 24, 134), P.rect(tx + 70, ty - 134, 24, 134), P.rect(tx + 110, ty - 36, 140, 36)], gA, 3);   // düz tepeli taht + ayak taburesi
     if (ye > 0) { const k = KISI.yap({ cins: 'e', yas: .86, donem: '532', sapka: 'tac532', poz: 'otur', x: tx - 40, y: ty - 6 - 46 * (1 - ye), boy: 560, f: 1 }); C_dol(R, k.koyu.l, `rgba(26,16,10,${.55 * ye})`, 3); } }
   // Jüstinyen: gölgeden ışık şeridine bir adım
-  R.kat(3, .9, .8); const jx = lerp(1440, 1250, j); temasGolge(R, jx, 907, 70, 9); just(R, { x: jx, y: 905, boy: 790, f: -1, sapka: null, poz: j > 0 && j < 1 ? 'yuru' : 'dur', faz: j * .5, go: Math.sin(j * Math.PI) }, j);
+  R.kat(3, .9, .8); const jx = lerp(1440, 1250, j); temasGolge(R, jx, 907, 70, 9); just(R, { x: jx, y: 905, boy: 790, f: -1, sapka: null, poz: j > 0 && j < 1 ? 'yuru' : 'dur', faz: j * .5, go: Math.sin(j * Math.PI), basEgim: -.12 * im * (1 - .6 * ye) }, j);
   { const a = .6 * (1 - j); if (a > .01) { R.kat(5, .9, 0); C_dol(R, [P.rect(1180, 80, 800, 900)], `rgba(12,8,6,${a})`, 40); } }   // gölge örtüsü (adımla çekilir)
   // Theodora: önce açıklığa bakar, `tanışıyor`da ona döner
-  R.kat(4, 1, .85); temasGolge(R, 640, 912, 66, 9); C_kiz(R, { x: 640, y: 910, boy: 760, f: ta > .5 ? 1 : -1, yas: .3, basEgim: .03 * Math.sin(t * .8), ruzgar: .12 * Math.sin(t * 1.1) }, 1, true);
+  const ad = ey(st, 'tanisiyor', .7, E.io2), tx = 640 + 70 * ad;   // Neon v1: dönüp yarım adım ona doğru
+  R.kat(4, 1, .85); temasGolge(R, tx, 912, 66, 9); C_kiz(R, { x: tx, y: 910, boy: 760, f: ta > .5 ? 1 : -1, yas: .3, poz: ad > 0 && ad < 1 ? 'yuru' : 'dur', faz: ad * .5, go: Math.sin(ad * Math.PI), basEgim: .03 * Math.sin(t * .8) + .1 * ye, ruzgar: .12 * Math.sin(t * 1.1) }, 1, true);
 }, { justinyenle: [1100, 120, 500, 820], tanisiyor: [520, 150, 260, 300], imparator: [740, 420, 520, 460], yegeni: [760, 480, 420, 400] },
   [[0, { x: 960, y: 545, z: 1.0 }], ['@justinyenle', { x: 980, y: 540, z: 1.02 }, E.out3], ['@imparator', { x: 975, y: 530, z: 1.045 }], [1, { x: 970, y: 525, z: 1.07 }]]);

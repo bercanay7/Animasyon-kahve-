@@ -44,7 +44,11 @@ const KAGIT = (() => {
   // YATMA (merkez kararı, 13 Aralık; Sabit 4: bütün filmin ölüm dili). u: 0..1 (sözcüğe bağlı, 0,4-0,6 sn). Kâğıt tabanına doğru yatar (dikey ölçek 1 → 0, taban sabit),
   // net ve saydamsız; iz (tek parça, açık kâğıt tonu) altta belirir. o.iz: iz yolu (tek Path2D; tabanIz); o.izKat/o.ustKat katmanlar; o.vIz iz tonu; o.yan: yandan bakışta hafif yana yatış (radyan)
   function yat(R, paths, taban, u, o = {}) { const [bx, by] = taban;
-    if (u > 0 && o.iz) { R.kat(o.izKat ?? 1, o.izP ?? 1, 0); R.ton(o.iz, o.vIz ?? .94, E.out2(clamp(u * 1.4)), { kw: 2 }); }
+    // iz (merkez, 13 Aralık; üçüncü tekrarda yöntem değişti: oval ya da yırtık leke küçük boyda su birikintisi okunuyordu): kümenin kendi siluetinin kâğıttan kesilip alınmış boşluğu.
+    // Baş-omuz dış hattı aynen, içi açık kâğıt, kenarı ince koyu çizgi. o.izTaban: eski taban izi (yandan tek figür; ayakta hayalet okunmasın diye)
+    if (u > 0) { const A = E.out2(clamp(u * 1.4)); R.kat(o.izKat ?? 1, o.izP ?? 1, 0);
+      if (o.izTaban && o.iz) R.ton(o.iz, o.vIz ?? .94, A, { kw: 2 });
+      else { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.globalAlpha = A; g.strokeStyle = 'rgb(46,34,24)'; g.lineWidth = 2 * (o.izCizgi ?? 2); g.lineJoin = 'round'; for (const q of paths) g.stroke(q); g.fillStyle = R.renk(o.vIz ?? .82); for (const q of paths) g.fill(q); g.restore(); } }   /* önce kalın kontur, sonra dolgu: yalnız birleşik dış hat kalır (iç çizgiler karalama okunuyordu); zeminden bir ton açık */
     if (u >= 1) return; const k = E.io2(u), sy = 1 - k, sk = (o.yan ?? 0) * k, m = new DOMMatrix([1, 0, sk, sy, -sk * by, by - by * sy]);
     R.kat(o.ustKat ?? 4, o.ustP ?? 1, .7); R.koyu({ l: paths.map(q => yolMat(q, m)) }, { pay: o.pay ?? 2, payA: .4 }); }
   return { kaldir, bosluk, yat };
@@ -128,21 +132,26 @@ const HIPO = (() => {
   // flama (eğik sopa + bez): desen 'cizgili' (Yeşiller: açık, üç kalın şerit) | 'duz' (Maviler: koyu, desensiz). a: sopa açısı (dikeyden, ≥ .3 eğik)
   function flama(R, x, y, L, a, desen, t, u = 1, o = {}) { const tx = x + Math.sin(a) * L, ty = y - Math.cos(a) * L, fw = L * .55 * u, fh = L * .34, dal = Math.sin(t * 3 + x) * fh * .12;
     R.koyu(P.poly([[x - 3, y], [x + 3, y], [tx + 3, ty], [tx - 3, ty]]), { pay: 2, payA: .4 }); if (u <= 0) return;
-    const yon = o.yon ?? 1, p0 = [tx, ty], p1 = [tx + yon * fw, ty + dal], p2 = [tx + yon * fw, ty + fh + dal], p3 = [tx, ty + fh];
-    const bez = desen === 'cizgili' && o.kirlangic ? P.poly([p0, p1, [tx + yon * fw * .72, ty + fh * .5 + dal], p2, p3]) : P.poly([p0, p1, p2, p3]);
-    if (desen === 'duz') { R.ton(bez, .16, 1, { kw: 3 }); return; }
-    R.ton(bez, .86, 1, { kw: 3 }); const g = R.g(); g.save(); g.clip(bez); g.fillStyle = R.renk(.3); for (let k = 0; k < 3; k++) { const yy = ty + fh * (.12 + k * .3) + dal * .5; g.beginPath(); g.moveTo(tx - 5, yy); g.lineTo(tx + yon * fw + 5, yy + dal * .5); g.lineTo(tx + yon * fw + 5, yy + dal * .5 + fh * .14); g.lineTo(tx - 5, yy + fh * .14); g.closePath(); g.fill(); } g.restore(); }
+    // merkez (Neon B–D v1, 13 Aralık; bayrak kuralı esnemez): çizgili flama küçük boyda ülke bayrağı okunuyordu. Çizgi yok, çerçevesiz düz kumaş, uçları dalgalı;
+    // Yeşiller açık tonlu kırlangıç kuyruğu, Maviler koyu tonlu düz uç (ton ve biçim farkı, renk yok)
+    const yon = o.yon ?? 1, n = 8, ust = [], alt = [];
+    for (let i = 0; i <= n; i++) { const v = i / n, w = Math.sin(t * 3 + x + v * 4) * fh * .09 * v; ust.push([tx + yon * fw * v, ty + w + dal * v]); alt.push([tx + yon * fw * v, ty + fh * (1 - .12 * v) + w + dal * v]); }
+    const uc = desen === 'cizgili' ? [[tx + yon * fw * .78, ty + fh * .47 + dal]] : [];
+    R.ton(P.sp([...ust, ...uc, ...alt.reverse()], true, .5), desen === 'duz' ? .22 : .8, 1, { kenar: false }); }
   // araba (quadriga, küçük): kutu + tekerlek + iki at kütlesi; f yön; faz bacak döngüsü (≤ 2/sn)
   function araba(R, x, y, s, f, faz, desen) { const q = []; q.push(P.rect(x - s * .5, y - s * .55, s, s * .5)); q.push(P.ell(x - s * .1 * f, y - s * .12, s * .28, s * .28));
     for (let k = 0; k < 2; k++) { const ax = x + f * s * (1.1 + k * .2), ay = y - s * .55 - k * s * .1, b = Math.sin(faz * TAU + k) * .25; q.push(P.sp([[ax - s * .5 * f, ay - s * .1], [ax + s * .3 * f, ay - s * .25], [ax + s * .55 * f, ay - s * .65], [ax + s * .75 * f, ay - s * .55], [ax + s * .5 * f, ay], [ax - s * .5 * f, ay + s * .1]], true, .8));
       for (const lb of [-.35, .3]) q.push(P.poly([[ax + lb * s * f, ay], [ax + (lb + b * (lb > 0 ? 1 : -1)) * s * f, ay + s * .45], [ax + (lb + .06 + b * (lb > 0 ? 1 : -1)) * s * f, ay + s * .45], [ax + (lb + .1) * s * f, ay]])); }
     R.koyu({ l: q }, { pay: 2, payA: .4 }); const g = R.g(); if (desen === 'cizgili') R.ton(P.rect(x - s * .44, y - s * .48, s * .88, s * .1), .86, 1, { kenar: false }); }
   // ayı (yan profil, dört ayak; faz yürüyüş); boy s
-  function ayi(R, x, y, s, f, faz) { const b = Math.sin(faz * TAU) * .08, q = [];
-    q.push(P.sp([[x - .55 * s * f, y - .3 * s], [x - .5 * s * f, y - .62 * s], [x - .1 * s * f, y - .7 * s], [x + .3 * s * f, y - .66 * s], [x + .5 * s * f, y - .55 * s], [x + .78 * s * f, y - .6 * s], [x + .86 * s * f, y - .5 * s], [x + .8 * s * f, y - .4 * s], [x + .5 * s * f, y - .3 * s]], true, .8));
-    q.push(P.ell(x + .74 * s * f, y - .66 * s, .05 * s, .05 * s));
-    for (const [lx, ph] of [[-.45, 0], [-.3, .5], [.25, .5], [.4, 0]]) { const sw = Math.sin(faz * TAU + ph * TAU) * .08 * s; q.push(P.poly([[x + lx * s * f - .07 * s, y - .35 * s], [x + lx * s * f + .07 * s, y - .35 * s], [x + lx * s * f + .07 * s + sw, y], [x + lx * s * f - .09 * s + sw, y]])); }
-    R.koyu({ l: q }, { pay: 4, payA: .5 }); }
+  // ayı (merkez, Neon B–D v1: eski siluette burun kopuktu): C bölümünün çift kulaklı gölge siluetiyle aynı geometri
+  function ayiYol(x, y, s, f, faz = 0) { const q = [], X = v => x + v * s * f, Y = v => y - v * s;
+    q.push(P.sp([[X(-.62), Y(.34)], [X(-.66), Y(.52)], [X(-.52), Y(.68)], [X(-.22), Y(.74)], [X(.08), Y(.82)], [X(.3), Y(.76)], [X(.46), Y(.64)], [X(.52), Y(.46)], [X(.36), Y(.32)], [X(0), Y(.3)], [X(-.36), Y(.32)]], true, .8));
+    q.push(P.ell(X(.62), Y(.6), .17 * s, .15 * s)); q.push(P.sp([[X(.7), Y(.66)], [X(.9), Y(.58)], [X(.97), Y(.52)], [X(.92), Y(.47)], [X(.7), Y(.5)]], true, .7));
+    q.push(P.ell(X(.55), Y(.76), .06 * s, .055 * s)); q.push(P.ell(X(.68), Y(.75), .05 * s, .05 * s));
+    for (const [lx, ph] of [[-.5, 0], [-.3, .5], [.18, .5], [.36, 0]]) { const sw = Math.sin(faz * TAU + ph * TAU) * .06 * s; q.push(P.sp([[X(lx - .08), Y(.4)], [X(lx + .08), Y(.4)], [X(lx + .08) + sw, Y(.02)], [X(lx + .1) + sw, Y(0)], [X(lx - .09) + sw, Y(0)]], true, .5)); }
+    return q; }
+  function ayi(R, x, y, s, f, faz) { R.koyu({ l: ayiYol(x, y, s * .9, f, faz) }, { pay: 4, payA: .5 }); }
   // baklava örgü kafes (dikey çubuk yok: film şeridi okunmaz)
   function kafes(R, x, y, w, h, v = .26) { const g = R.g(); R.ton(P.rect(x - 14, y - h - 14, w + 28, 18), v, 1, { kw: 3 }); R.ton(P.rect(x - 14, y - 4, w + 28, 18), v, 1, { kw: 3 });
     g.save(); g.beginPath(); g.rect(x, y - h, w, h); g.clip(); g.strokeStyle = R.renk(v); g.lineWidth = 6; const d = 70; for (let k = -h; k < w + h; k += d) { g.beginPath(); g.moveTo(x + k, y - h); g.lineTo(x + k + h, y); g.stroke(); g.beginPath(); g.moveTo(x + k + h, y - h); g.lineTo(x + k, y); g.stroke(); } g.restore();
@@ -151,7 +160,7 @@ const HIPO = (() => {
   function parapet(R, y, v = .22) { R.ton(P.P(q => { q.rect(-400, y, 2800, 800); }), v, 1, { kw: 5 }); R.ton(P.rect(-400, y, 2800, 26), v + .14, 1, { kenar: false }); }
   // sayaç çentik dizisi (eğik)
   function centik(R, x, y, n, h = 60) { for (let i = 0; i < n; i++) { const xx = x + i * 22 + Math.floor(i / 7) * 26; R.cizgi(P.poly([[xx, y], [xx + 14, y - h]], false), 5, .18, .9); } }
-  return { G, tepe, kume, tabanIz, dumanPerde, kumDuzey, kumTozu, flama, araba, ayi, kafes, parapet, centik, uYol, siraPts };
+  return { G, tepe, kume, tabanIz, ayiYol, dumanPerde, kumDuzey, kumTozu, flama, araba, ayi, kafes, parapet, centik, uYol, siraPts };
 })();
 
 // ── SAYFA: belge zemini + kodeks kenarı + kalem ucu + gölge kâğıdı (Sabit 4-5) ──
@@ -314,5 +323,5 @@ function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 
 
 // ── kurdele (merkez kararı, 12 Aralık; Sabit 2 istisnası): çocuk ve sahne yıllarında Theodora'nın tek moru: saçta küçük kurdele, yarı değerin altında ──
 const V_KURDELE = 'rgb(88,52,104)';   // yarı değerin (92,50,110) hemen altında; koyu saçta okunsun diye başın dışına taşar
-function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = k.boy * .066, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
+function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = Math.max(k.boy * .066, 9) /* merkez: küçük ölçekte birkaç piksel büyük */, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
   R.vurgu({ l: [P.ell(bx - f * r * 1.02, by - r * .5, r * .34, r * .22, f * .5), P.ell(bx - f * r * 1.22, by - r * .2, r * .24, r * .14, f * 1.1), P.ell(bx - f * r * .84, by - r * .72, r * .2, r * .13, -f * .4)] }); R.VURGU = eski; }
