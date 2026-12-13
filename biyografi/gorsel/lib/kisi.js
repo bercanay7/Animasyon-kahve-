@@ -131,8 +131,8 @@ const KISI = (() => {
     // şapka / taç
     if (o.sapka === 'tac532') { // v5b (Tur 13): stemma ALNIN ÜSTÜNDE, başın tepesini saran AÇIK (altın/inci kâğıdı) bant: göz bağı / vizör okunmasın, koyu başta okunur.
       // Tek merkez taş (vurgu); üç taş 'üç göz' okunuyordu. Bant tepeyi izler (köşeli düz tepe yok). Kulak yanında kısa iki inci (pendilia; tespih okunmasın diye 2).
-      const band = new Path2D(); sp(band, [[-.9, -.6], [-.88, -.82], [-.45, -1.04], [.2, -1.06], [.66, -.9], [.76, -.66], [.62, -.6], [.5, -.78], [.15, -.9], [-.4, -.86], [-.74, -.7], [-.76, -.54]].map(([x, y]) => bp(x, y)), true, .7); ustAcik.addPath(band);
-      { const c = bp(.24, -.97), q = new Path2D(); q.rect(c[0] - basR * S * .09, c[1] - basR * S * .08, basR * S * .18, basR * S * .16); vurgu.addPath(q); }
+      const band = new Path2D(); sp(band, [[-.8, -.36], [-.78, -.56], [-.4, -.7], [.2, -.72], [.6, -.62], [.72, -.46], [.6, -.4], [.2, -.5], [-.4, -.48], [-.74, -.3]].map(([x, y]) => bp(x, y)), true, .7); ustAcik.addPath(band);   // v8 (Theodora, 13 Aralık): bant başın İÇİNDE, alın hattında (tepeyi saran bant küçük boyda hale okunuyordu); okre R.okre ile
+      { const c = bp(.24, -.6), q = new Path2D(); q.rect(c[0] - basR * S * .09, c[1] - basR * S * .08, basR * S * .18, basR * S * .16); vurgu.addPath(q); }
       for (let k2 = 0; k2 < 2; k2++) ell(koyu, bp(-.34, .92 + k2 * .24), basR * S * .09, basR * S * .1); }   // pendilia başın altında, boyun yanında koyu (başın üstünde açık nokta 'göz' okunuyordu)
     // v3: geniş mücevher yaka (6. yy imparatorluk giysisi): omuzları saran koyu bant + açık taş sırası
     if (o.yaka) { const YK2 = o.imza === 'manto' ? ust : koyu; addW(YK2, [gov([-omuz * .9, om + .028]), gov([0, om - .01]), gov([omuz * .9, om + .028]), gov([omuz * .82, om + .058]), gov([0, om + .044]), gov([-omuz * .82, om + .058])].map(T), true, .8);   // v5b: yaka dar şerit (yakın planda bütün omzu kaplıyordu)

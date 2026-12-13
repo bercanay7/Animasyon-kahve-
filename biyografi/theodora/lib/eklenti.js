@@ -261,14 +261,14 @@ function theo(R, o, v = 0, taki = false) { const k = KISI.yap({ ...THEO, ...o, s
   R.koyu(k.koyu); if (k.ic.l.length) R.ic(k.ic, Math.max(1.6, k.boy * .0042));
   const vl = k.vurgu.l, tas = (taki || o.bant) ? vl[0] : null; R.vurgu({ l: tas ? vl.slice(1) : vl });
   if (k.ic2.l.length) { const e = R.IC_RENK; R.IC_RENK = 'rgba(30,16,12,.55)'; R.ic(k.ic2, Math.max(1.4, k.boy * .0036)); R.IC_RENK = e; }
-  if (taki) { R.ton(k.ustAcik.l[0], .58, 1, { kenar: false }); R.VURGU = V_TAM; R.vurgu({ l: [tas, k.ustAcik.l[2], k.ustAcik.l[4], k.ustAcik.l[6]].filter(Boolean) }); }
-  else if (o.bant) R.ton(k.ustAcik.l[0], .5, 1, { kenar: false });
+  if (taki) { R.okre(k.ustAcik.l[0]); R.VURGU = V_TAM; R.vurgu({ l: [tas, k.ustAcik.l[2], k.ustAcik.l[4], k.ustAcik.l[6]].filter(Boolean) }); }
+  else if (o.bant) R.okre(k.ustAcik.l[0]);
   R.VURGU = eski; return k; }
 // Jüstinyen: koyu, doygunluksuz VURGU tonlu chlamys (merkez kararı 1), yanda yamuk tablion (bel-kalça), koyu taşlı diadem
 function just(R, o, isik = 0) { const k = KISI.yap({ ...JUST, ...o });
   const otur = o.poz === 'otur', S0 = k.boy;
   R.koyu(k.koyu, { renk: 'rgb(33,30,29)' }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .004));
-  if (k.ustAcik.l.length) R.ton(k.ustAcik.l[0], .42, 1, { kenar: false });   // diadem bandı koyu (ışığa çıkmaz)
+  if (k.ustAcik.l.length) { R.okre(k.ustAcik.l[0]); if (k.vurgu.l[0]) R.ustKoyu(k.vurgu.l[0]); }   /* diadem: alın hattında okre bant, taş koyu (ortak kural, 13 Aralık) */
   const f = o.f || 1, S = k.boy, x = o.x + f * S * .05, y = o.y - S * (o.poz === 'otur' ? .36 : .46);
   R.ton(YOL.poly([[x, y], [x + f * S * .07, y + S * .01], [x + f * S * .065, y + S * .1], [x + f * S * .005, y + S * .085]]), lerp(.44, .62, isik), 1, { kw: 2 });   // tablion: yanda yamuk pano
   if (otur && o.oturak !== false) { const f = o.f || 1, hy = o.y - S0 * .3; R.ton(YOL.rect(Math.min(o.x - f * S0 * .1, o.x + f * S0 * .1), hy + 4, S0 * .2, o.y - hy - 4), .46, 1, { kw: 3 }); R.ton(YOL.rect(Math.min(o.x - f * S0 * .1, o.x + f * S0 * .1) - 6, hy - 4, S0 * .2 + 12, 12), .56, 1, { kw: 2 }); R.ton(YOL.rect(o.x + f * S0 * .12 - S0 * .1, o.y - 6, S0 * .3, 14), .4, 1, { kw: 2 }); }   // oturak önü + basamak
@@ -323,5 +323,5 @@ function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 
 
 // ── kurdele (merkez kararı, 12 Aralık; Sabit 2 istisnası): çocuk ve sahne yıllarında Theodora'nın tek moru: saçta küçük kurdele, yarı değerin altında ──
 const V_KURDELE = 'rgb(88,52,104)';   // yarı değerin (92,50,110) hemen altında; koyu saçta okunsun diye başın dışına taşar
-function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = Math.max(k.boy * .066, 9) /* merkez: küçük ölçekte birkaç piksel büyük */, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
+function kurdele(R, k, f = 1) { const [bx, by] = k.bas, r = Math.max(k.boy * .066, 12) /* merkez: küçük ölçekte birkaç piksel büyük */, P = YOL, eski = R.VURGU; R.VURGU = V_KURDELE;
   R.vurgu({ l: [P.ell(bx - f * r * 1.02, by - r * .5, r * .34, r * .22, f * .5), P.ell(bx - f * r * 1.22, by - r * .2, r * .24, r * .14, f * 1.1), P.ell(bx - f * r * .84, by - r * .72, r * .2, r * .13, -f * .4)] }); R.VURGU = eski; }
