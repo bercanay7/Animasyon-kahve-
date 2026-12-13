@@ -73,3 +73,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora sesli kanca, Neon, 13 Aralık) **Dikilitaş iki uç arasında:** sivri ince tepe minare, küt yuvarlak tepe mezar taşı okunuyor. Kalın gövde + küçük ama belirgin piramidyon + geniş kaide (Theodosius dikilitaşı) orta yol.
 - **Büzülmüş, ayrımsız yuvarlak siyah oturan figür (uzak plan):** secde ya da çuval/taş yığını okunur; baş, omuz, diz kâğıt konturla ayrılır.
 - **Söz–görüntü çelişkisi de hassasiyettir:** anlatım "oturuyor" derken ayaktaki figür izleyiciye yalan söylüyor gibi okunur (doğru bilgi); simge düzeltmesi kaynakla çelişmemeli.
+- (Theodora kanca v3, Neon, 13 Aralık) **Dik gövde + arkaya yatay uzanan bükük bacaklar (yana oturuş siluette):** diz çökmüş / namaz oturuşu (teşehhüd) okunur. Oturan figürde bacaklar öne uzanır, bir diz kalkık olabilir.
+- **Tek bir figürden çıkıp tek karede kaybolan uzun siyah gölge:** zeminde çatlak okunur; gölge ya hepsine tutarlı uygulanır ya hiç.
