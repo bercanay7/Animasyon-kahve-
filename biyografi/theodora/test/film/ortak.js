@@ -7,6 +7,9 @@
 //   o: { tr: geçiş, ust: (ctx, st) => yazı katmanı }. Planın süresi ve bilgisi çizimde st.F ile okunur (F.sure, F.olcek, F.gecisler).
 'use strict';
 const OLCEK = { 'geniş': 'genis', 'orta': 'orta', 'yakın': 'yakin', 'ayrıntı': 'ayrinti', 'ters açı': 'ters' };
+// sınır kaydırma (merkez kararı, Neon B–D v6): P043 `taç`tan sonra kesmeye ≥ 1,5 sn kalsın; P044'ün başından 0,3 sn alınır
+const KAYDIR = { P044: .3 };
+(() => { const L = window.FILM || []; for (let i = 1; i < L.length; i++) { const d = KAYDIR[L[i].id]; if (!d) continue; const a = L[i - 1], b = L[i]; a.sure = +(a.sure + d).toFixed(3); b.bas = +(b.bas + d).toFixed(3); b.sure = +(b.sure - d).toFixed(3); b.capa = b.capa.map(([w, r, k]) => [w, +(r - d).toFixed(3), k]); } })();
 const FILMI = Object.fromEntries((window.FILM || []).map(f => [f.id, f]));
 function pf(id, ciz, ey = {}, kam, o = {}) {
   const F = FILMI[id]; if (!F) { console.log('FILM\'de yok: ' + id); return; }

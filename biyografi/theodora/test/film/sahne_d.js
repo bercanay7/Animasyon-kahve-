@@ -23,7 +23,7 @@ function D_theo(R, o, m = {}) {
   return k; }
 // mor taşımayan kişi (erkek ya da imparatoriçe Euphemia): R.kisi taç taşını VURGU ile boyuyordu (mor yalnız Theodora). m.bant bant tonu, m.tas taş tonu (koyu)
 function D_kisi(R, o, m = {}) { const k = KISI.yap(o); R.koyu(k.koyu, { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, k.boy * .004));
-  if (o.sapka === 'tac532') { D_okre(R, k.ustAcik.l[0], m.bantA ?? 1); if (k.vurgu.l[0]) D_ust(R, k.vurgu.l[0], R.renk(m.tas ?? .14), m.tasA ?? 1); }   // ortak kural v8: okre bant alın hattında, taş koyu
+  if (o.sapka === 'tac532') { D_okre(R, k.ustAcik.l[0], m.bantA ?? 1, m.kal ?? k.boy < 320); if (k.vurgu.l[0]) D_ust(R, k.vurgu.l[0], R.renk(m.tas ?? .14), m.tasA ?? 1); }   // ortak kural v8: okre bant alın hattında, taş koyu
   return k; }
 // Jüstinyen: neredeyse nötr koyu chlamys + yanda yamuk tablion (üst tuvalde: siyah kâğıdın altında kalmasın). m.bant bant tonu, m.isik tablionun ışığı, m.tabK tablion boyu (delikanlıda küçük)
 function D_just(R, o, m = {}) { const k = D_kisi(R, { ...JUST, ...o }, { renk: 'rgb(33,30,29)', bant: .42, tas: .2, ...m });
@@ -124,6 +124,7 @@ pf('P032', (R, st) => { const t = st.t, lt = t - st.at, G = E_(st, 'gelmis') - s
   /* sırttaki kalkan kalktı: çift çemberli disk ayna ya da büyüteç okunuyordu (Neon v5); duvardaki kalkan yeter */
   R.kat(3, 1, .8); const k = D_kisi(R, KO); if (km >= .5) D_ust(R, YOL.ell(ox + S * .05, oy + S * .03, S * .018, S * .018), R.renk(.85));
   if (km > 0) D_migfer(R, lerp(k.bas[0] + 620, k.bas[0], km), k.bas[1] - S * .025, S * .072);
+  if (km > 0) { R.kat(2, 1, .6); for (const [dx, i] of [[-S * .42, 0], [S * .42, 1]]) { const gx = fx + dx + (1 - km) * (i ? 260 : -260); D_kisi(R, { cins: 'e', yas: .4 + i * .1, donem: '532', x: gx, y: zy + 4, boy: S * .92, f: 1 }, { payA: .5 }); R.ton(YOL.poly([[gx + S * .1, zy - S * 1.05], [gx + S * .115, zy - S * 1.05], [gx + S * .14, zy + 4], [gx + S * .125, zy + 4]]), .2, 1, { kenar: false }); } }   /* `komutanı`nda iki mızraklı muhafız hizaya girer (Neon v6: rütbe geçişi zayıftı); mızrak eğik, yatay kol yok */
 
 }, { gelmis: [690, 420, 260, 460], girmis: [700, 560, 200, 160], komutani: [700, 440, 260, 200] },
   [[0, { x: 900, y: 560, z: 1 }], ['@komutani', { x: 880, y: 600, z: 1.1 }], [1, { x: 875, y: 610, z: 1.14 }]]);
@@ -150,8 +151,7 @@ pf('P034', (R, st) => { const t = st.t, y = ey(st, 'yegenini', .9, E.io2), o = e
   R.ton(YOL.P(q => { q.moveTo(1460, 905); q.lineTo(1460, 520); q.arc(1560, 520, 100, Math.PI, 0); q.lineTo(1660, 905); q.closePath(); }), .1, 1, { kw: 3 });   // karşı duvardaki kapı (mimari; açık geçit)
   // tahtın gölgesi (`varisi`): sol arkadan duvara düşer, delikanlıya doğru uzar
   if (v > 0) { R.kat(1, .6, 0); const g = R.g(); g.save(); g.translate(lerp(900, 1230, v), 0); g.scale(lerp(.35, 1.2, v), 1); g.translate(-1060, 0); D_golge(R, D_tahtGolge(1060, 905, 1.05), .4 * clamp(v * 2)); g.restore(); }
-  R.kat(2, .85, .6); R.ton(YOL.rect(300, 640, 200, 14), .3, 1, { kw: 2 }); R.ton(YOL.poly([[320, 654], [340, 654], [330, 690]]), .3, 1, { kenar: false }); R.ton(YOL.poly([[460, 654], [480, 654], [470, 690]]), .3, 1, { kenar: false }); D_migfer(R, 430, 618, 34);   // raf üstünde miğfer
-  D_kalkan(R, 236, 680, 62);   // duvarda kalkan (göğüs hizası; düz yüzlü, açık bordür)
+  R.kat(2, .85, .6); R.ton(YOL.rect(300, 640, 200, 14), .3, 1, { kw: 2 }); R.ton(YOL.poly([[320, 654], [340, 654], [330, 690]]), .3, 1, { kenar: false }); R.ton(YOL.poly([[460, 654], [480, 654], [470, 690]]), .3, 1, { kenar: false }); for (const [i, w, h, v] of [[0, 150, 16, .26], [1, 136, 14, .5], [2, 144, 18, .22], [3, 120, 12, .55]]) R.ton(YOL.rect(330 + (i % 2) * 8, 640 - 16 - i * 17 - h + 16, w, h), v, 1, { kw: 2 });   /* raf üstünde kodeks yığını (Neon v6: raftaki yarım küre ve duvardaki halka okunmuyordu; kaldırıldı) */
   R.ton(YOL.rect(820, 780, 220, 16), .38, 1, { kw: 3 }); R.ton(YOL.rect(836, 796, 12, 110), .3, 1, { kenar: false }); R.ton(YOL.rect(1012, 796, 12, 110), .3, 1, { kenar: false });   // alçak sehpa
   { const cx = 930, cy = 780; if (o <= 0) { R.ton(YOL.rect(cx - 70, cy - 34, 140, 34), .18, 1, { kw: 3 }); R.ton(YOL.rect(cx - 64, cy - 40, 128, 8), .7, 1, { kenar: false }); }
     else { R.ton(YOL.poly([[cx - 2, cy - 8], [cx - 150 * o, cy - 6], [cx - 150 * o, cy + 2], [cx, cy]]), .18, 1, { kw: 3 }); R.ton(YOL.poly([[cx + 2, cy - 8], [cx + 150 * o, cy - 6], [cx + 150 * o, cy + 2], [cx, cy]]), .18, 1, { kw: 3 });

@@ -144,7 +144,7 @@ pf('P019b', (R, st) => { const t = st.t, s = ey(st, 'sahneyi', .8), k = ey(st, '
   R.kisi({ ...KIZ, x: 660, y: 905 + .3 * 420 * .6, boy: 420, f: 1, poz: 'otur', golge: false, oturak: false }); dizKarin(R, 1260, 990, 300, -1, t);
   B_kizDur(R, { x: 960, y: 990, boy: 600, f: -1, poz: 'dur', ruzgar: .1 * Math.sin(t * 2), kurd: 1.5 });   // ortada   // Theodora ayakta (P019a'da kalktı)
   R.kat(5, 1, .9); SAYFA.masa(R, 0, 0, 1920, 1080); SAYFA.kodeksKenar(R, 0, 0, 1080, t, { w: 260 });
-  R.kat(6, 1, .9); SAYFA.satir(R, 1380, 120, 420, p, .16); if (p > 0) SAYFA.kalem(R, 1380 + 420 * p, 118, { L: 380, a: -.95 });
+  R.kat(6, 1, .9); SAYFA.satir(R, 300, 640, 420, p, .14); if (p > 0) SAYFA.kalem(R, 300 + 420 * p, 636, { L: 420, a: -.9 });   /* satır P020'deki yerinde başlar (Neon v6: kesmede sağ üstten sol üste atlıyordu) */
 }, { sahneyi: [200, 200, 1500, 700], tarihci: [0, 0, 260, 1080], prokopios: [1360, 40, 460, 140] },
   [[0, { x: 960, y: 560, z: 1.15 }], ['@sahneyi', { x: 960, y: 560, z: 1.12 }], ['@tarihci', { x: 860, y: 540, z: .86 }, E.out3], [1, { x: 860, y: 540, z: .82 }]]);
 
@@ -153,10 +153,10 @@ pf('P020', (R, st) => { const t = st.t, c = ey(st, 'cagdasi', 1.0, E.lin), n = e
   R.havuz(900, 480, 1200, { kar: .45, isi: .12, renk: '255,222,170' });
   R.kat(0, .5, 0); SAYFA.zemin(R, 140, 60, 1640, 960, 1, { v: .84 });
   R.kat(1, .6, .3); for (let i = 0; i < 9; i++) SAYFA.satir(R, 260, 160 + i * 56, 380 + (i * 97 % 260), 1, .3);   // okunmaz eski satırlar
-  R.kat(2, .8, .6); R.kisi({ ...KIZ, x: 900, y: 760 + .3 * 300 * .6, boy: 300, f: 1, poz: 'otur', golge: false, oturak: false }); dizKarin(R, 1320, 822, 210, -1, t); { const kk = R.kisi({ ...KIZ, x: 1110, y: 822, boy: 420, f: -1, poz: 'dur', golge: false }); kurdele(R, kk, -1, 1.5); }   // ortada; kesikte de kurdele (merkez)   // kesikler (mor yok: sayfadaki kesik)
+  R.kat(2, .8, .6); R.kisi({ ...KIZ, x: 900, y: 760 + .3 * 300 * .6, boy: 300, f: 1, poz: 'otur', golge: false, oturak: false }); dizKarin(R, 1320, 822, 210, -1, t); B_kizDur(R, { x: 1110, y: 822, boy: 420, f: -1, poz: 'dur', kurd: 1.5 });   /* P019b ile aynı kesik: düz koyu etek (Neon v6: kesmede pilili çizgiye geçiyordu) */   // ortada; kesikte de kurdele (merkez)   // kesikler (mor yok: sayfadaki kesik)
   R.kat(3, 1, .8); SAYFA.kodeksKenar(R, 140, 60, 960, t, { w: 140 });
   // `çağdaşı`: kısa satır, ortanca kızın kesiğinin hizasında durur
-  R.kat(4, 1, .9); SAYFA.satir(R, 300, 640, 820 * c, 1, .14); if (c > 0 && c < 1) SAYFA.kalem(R, 300 + 820 * c, 636, { L: 420, a: -.9 }); else if (c >= 1 && n <= 0) SAYFA.kalem(R, 1120, 636 - 20 * Math.sin(t * 2), { L: 420, a: -.9 });   /* satır ve damla ortadaki Theodora'nın hizasında (Neon v2) */
+  R.kat(4, 1, .9); SAYFA.satir(R, 300, 640, 420 + 400 * c, 1, .14); if (c < 1) SAYFA.kalem(R, 300 + 420 + 400 * c, 636, { L: 420, a: -.9 });   /* P019b'nin yazdığı satırdan sürer */ else if (c >= 1 && n <= 0) SAYFA.kalem(R, 1120, 636 - 20 * Math.sin(t * 2), { L: 420, a: -.9 });   /* satır ve damla ortadaki Theodora'nın hizasında (Neon v2) */
   if (n > 0) { const r = 10 + 70 * E.out2(n); R.ton(YOL.ell(1120 - 40 * n, 700 + 120 * clamp(n * 2), r, r * .8), .14, .9, { kenar: false }); for (let i = 0; i < 5; i++) R.ton(YOL.ell(1120 + Math.cos(i * 1.3) * r * 1.3, 820 + Math.sin(i * 1.3) * r * .7, r * .25, r * .18), .16, .8 * n, { kenar: false }); }   // mürekkep damlası (siyah; kırmızı yok)
 }, { cagdasi: [260, 560, 1100, 160], nefret: [1200, 620, 360, 320] },
   [[0, { x: 900, y: 600, z: 1.1 }], [1, { x: 980, y: 620, z: 1.22 }]]);
