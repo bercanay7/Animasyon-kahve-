@@ -10,9 +10,9 @@ Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), il
 | Mary Stuart | 7. gün (0:10 45. sa) | "Bir kraliçe idam edilmek üzere." | 5 | 6,0 sn (üç kısa cümle) | 88 | **70** | −18 | %44,9 |
 | Narkissos | 7. gün | "Bugün bir camda kendine kaç kez baktın?" | 7 | 2,4 sn | 79 | **66,5** | −12 | %57,9 |
 | Dorian Gray | 7. gün | "Yaptığın her şey yüzüne değil de bir tabloya yazılsaydı… ve o tabloyu kimse görmeseydi, ne yapardın?" | 18 | 7,5 sn (tek cümle) | 78 | **56** | −22 | %56,8 |
-| Gılgamış | 48. saat (7. gün 9 Ara) | "Dört bin yıllık bir destanda bir kral, ölüme karşı aradığını buldu, eline aldı… ve bir yılana kaptırdı." | 17 | 7,6 sn (tek cümle) | 79 | **57** | −22 | %53,8 |
+| Gılgamış | **7. gün (9 Ara)**; 48. saatte 0:10 79 · 0:30 57 · abone %53,8 | "Dört bin yıllık bir destanda bir kral, ölüme karşı aradığını buldu, eline aldı… ve bir yılana kaptırdı." | 17 | 7,6 sn (tek cümle) | 85 | **62** (Studio 65) | −23 | %48,8 |
 | Dune Mesihi | 48. saat (11 Ara; 7. gün 16 Ara) | "Bu adam kör." | 3 | 4,7 sn (iki cümle; ikincisi iki noktalı) | 70 | **57** | −13 | %42,7 |
-| Frankenstein | 48. saat (7. gün 13 Ara) | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 10,9 sn (tek cümle) | 71 | **48** | −23 | %74,0 |
+| Frankenstein | **7. gün (13 Ara)**; 48. saatte 0:10 71 · 0:30 48 · abone %74,0 | "On sekiz yaşında bir kızın yazdığı bir sahne: bir yaratık, … ona elini uzatıyor." | ~30 | 10,9 sn (tek cümle) | 69 | **53** (Studio 51) | −16 | %55,3 |
 | Ölümsüzlük | 48. saat (13 Ara; 7. gün 18 Ara) | "Bir salyangoz seni kovalıyor." | 4 | ~2 sn (iki kısa cümle izliyor) | 84,5 | **69** | −16 | %74,8 |
 
 ## Okuma
@@ -38,3 +38,12 @@ Kaynak: her videonun `analiz/` 48. saat/7. gün notu (eğri `elde_tutma.py`), il
 - 9 Aralık: Gılgamış 7. gün satırı.
 - 13 Aralık: Frankenstein 7. gün satırı (hatırlatıcı 21:30).
 - 16 Aralık: Dune 7. gün satırı (48. saat satırı 11 Aralık'ta eklendi).
+
+## 7. gün güncellemesi (13 Aralık; hatırlatıcıdan)
+Gılgamış ve Frankenstein satırları 7. gün değeriyle yenilendi. Dune ve Ölümsüzlük satırları hâlâ 48. saat (7. günleri 16 ve 18 Aralık).
+- **Kısa ilk cümle (≤ 8 kelime):** Ran 63 · Mary 70 · Narkissos 66,5 (7. gün) · Ölümsüzlük 69 · Dune 57 (48. saat) → **medyan 66,5**.
+- **Uzun ilk cümle (17–30 kelime):** Dorian 56 · Gılgamış **62** · Frankenstein **53** (üçü 7. gün) → **medyan 56**.
+- **Hâlâ ayırıyor, fark daraldı:** 13,5 puandan ~10 puana. Gılgamış 7. günde 57 → 62 çıktı: sonradan gelen göz atma kitlesi kancada sadık kitleden daha az düştü (tek video; "48. saat 0:30'u şişer" notunun tersi). Frankenstein 48 → 53, yine en düşük.
+- **İstisna Dune (kısa ilk cümle, 57):** ilk cümle 3 kelime, ikinci cümle uzun ve iki noktalı, arkasından tanıtım listesi. Ölçülen şey ilk cümle değil, **ilk 10 saniyenin tamamı**: kısa ilk cümle + kısa ikinci cümle + somut görüntü + liste yok.
+- 0:10 → 0:30 kaybı artık ayırmıyor (Frankenstein 7. günde −16, tutan grubun aralığında); ayıran 0:10'a kadarki kayıp (Frankenstein 69, Dune 70; tutanlarda 79–88).
+- **Tavsiye (değişmedi, güçlendi; 8 videonun 6'sı uyuyor):** ilk cümle ≤ 8 kelime ve ≤ 3 sn, tek somut görüntü ya da tek soru; ikinci cümle de kısa; ilk 30 saniyede ad ya da tanıtım listesi ve bağlamsız alıntı yok.
