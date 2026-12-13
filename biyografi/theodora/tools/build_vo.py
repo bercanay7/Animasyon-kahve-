@@ -6,6 +6,8 @@ eksik = []
 SR = 48000
 d = json.load(open('senaryo.json'))
 sel = json.load(open('vo/secim.json'))
+# merkez biçimi (13 Aralık): {"s01": "b"} → s01_b.mp3
+sel = {k: (f'{k}_{v}.mp3' if isinstance(v, str) and len(v) == 1 else v) for k, v in sel.items()}
 plan = json.load(open('vo/plan.json'))  # boşluklar: {"once": sn (ilk segmentten önce), "gap": {id: sn sonra}, "secGap": sn}
 MERGE = {k: v for k, v in json.load(open('tools/merge.json')).items() if not k.startswith('_')}
 
@@ -148,6 +150,15 @@ for onek, bolum, segs, bolum_sonu in secs:
         else: ESKI_RMS[s['id']] = srms(clip)
         CLIP[s['id']] = (clip, bounds[k][0] - c0, bounds[k][1] - c0 + shift[idx_[-1]],
                          [{'id': s['id'], 'w': ref[i], 'd': disp[i] if i < len(disp) else ref[i], 's': st[i] - c0 + shift[i], 'e': en[i] - c0 + shift[i]} for i in idx_])
+# düzey eşitleme (plan 'esitle': [id]): [softly] cümlesi bölümün öteki cümlelerinin medyan sesli RMS'ine çekilir (en çok +9 dB)
+def _srms(c, thr_=None):
+    hop_ = int(.01 * SR); r = np.sqrt(np.convolve(c ** 2, np.ones(hop_ * 3) / (hop_ * 3), 'same'))[::hop_]
+    t_ = thr_ or max(1e-4, np.percentile(r, 20) * 2.2); v = r[r > t_]; return float(np.sqrt(np.mean(v ** 2))) if len(v) else 1e-9
+for sid in plan.get('esitle', []):
+    bol_ids = next(ids for _, ids in SIRA0 if sid in ids)
+    komsu = [_srms(CLIP[q][0]) for q in bol_ids if q != sid]
+    clip, cs, ce, ws_ = CLIP[sid]; g_ = min(10 ** (9 / 20), float(np.median(komsu)) / _srms(clip))
+    CLIP[sid] = (clip * g_, cs, ce, ws_); print('eşitlendi', sid, 'düzey %+.1f dB' % (20 * np.log10(g_)))
 # kırpma (rev3: F04'ün ilk cümlesi eski çekimden gerçek duraklamada atılır; altyazı sözcükleri yeni alt'tan)
 for sid, kel in KIRP.items():
     clip, cs, ce, ws_ = CLIP[sid]

@@ -58,3 +58,16 @@ Tarih: 13 Aralık 2026. Seslendirme merkezden geldi (commit 4b917ae3; 12 bölüm
   - `vo/secim.json` gelince `build_vo.py` ve `zamanla.py` yeniden çalışacak; yalnız değişen bölümler hizalanacak.
   - Plan birleştirme cevabından sonra tam film animatiği kurulacak.
   - three.js Hipodrom kararından sonra P007a-b, P009, P104 ve P148 3B'ye taşınacak.
+
+## Çekim seçimi ve planlı sessizlikler (merkez, 13 Aralık)
+- **Çekim seçimi:** `vo/secim.json` merkezden geldi; B'ye geçenler s01, s04, s05 ve s06.
+  - `build_vo.py` artık `"s01": "b"` biçimini okuyor.
+  - Dört bölümün kelime zamanları zaten vardı. s04_b cümle hizalamasıyla, ötekiler ElevenLabs kelimeleriyle.
+  - Kanca (s00) A'da kaldı; P011a başı 31,45 sn (0,05 sn erken).
+- **Planlı sessizlikler (toplam):**
+  - H10 0,9; H11 1,2; G10 ve K03 1,5; L03 1,0.
+  - I03 1,0: bölüm sonu olduğu için `plan.json`'da 0,75 + secGap.
+  - F08 0,8: aynı nedenle 0,55 + secGap.
+  - Bu boşluklarda görüntü donmayacak: ışık, duman ya da kum sürecek.
+- **Düzey:** H11 `[softly]` cümlesi bölümün medyan sesli düzeyine çekildi (+5,5 dB; `plan.json` `esitle`, tavan +9 dB). L04 `[softly]` düşüşü yalnız 1,4 dB: kapanış sorusu yumuşak kalsın diye eşitlenmedi.
+- **Süre:** film 637,15 sn (10:37), anlatım 632,15 sn.

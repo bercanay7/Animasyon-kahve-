@@ -45,3 +45,18 @@ Tarih: 13 Aralık 2026. Kullanıcı izni ve merkez kararı: three.js yalnız ger
 - Geçerse P007a-b, P009, P104 ve P148 3B'ye geçer.
   - P009 ve P010'daki üç kız da 3B konumdan izdüşürülecek.
   - Dikilitaşın kuşbakışı sorunu bu planlarda kendiliğinden kapanır.
+
+## Karar (merkez ve Neon, 13 Aralık): Hipodrom 3B denendi, 2B seçildi
+- **Neon (TERCİH: İLK):**
+  - 2B, Hipodrom'un biçimini tek bakışta okutuyor ve kolaja sadık.
+  - 3B'de kamera yaklaştıkça U biçimi kayboluyor. Kavisli uçlar kadrajdan çıkınca düz tribün sıraları küçük boyda yine "saf" okunuyor.
+  - 9–11 sn'de tutarsızlıklar var:
+    - bir kümenin yerinde beyaz leke beliriyor, bulanık koyu bir leke kümeye dönüşüyor;
+    - dikilitaş sola yatık;
+    - loca alınlığı kalkınca merdiven tepesinde koyu bir kutu kalıyor.
+- **Merkez:**
+  - Mimari düz boyalı ve soluk, kümeler kolajın koyu siluetleri; iki dil yan yana duruyor.
+  - Kuşbakışının ilk anı U biçimini göstermeli.
+- **Sonuç:**
+  - `lib/hipo3b.js`, vendor ve ASSETS kaydı dalda kalıyor; kubbe (P113) ikinci aday olarak animatikten sonra.
+  - HASSASIYET satırını merkez taşıyor: "kuşbakışında kadraj daralınca düz tribün sıraları saf okunur".
