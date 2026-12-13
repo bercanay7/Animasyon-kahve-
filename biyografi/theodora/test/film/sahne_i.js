@@ -78,7 +78,7 @@ pf('P109', (R, st) => { const t = st.t, lt = fT(t) - st.at, O = fT(t) - E_(st, '
   // kül tozu: rüzgârla yatay sürüklenir (duman değil)
   R.kat(6, 1.1, 0); HIPO.kumTozu(R, t, 760, 1060, .55); HIPO.kumTozu(R, t * 1.3 + 7, 620, 760, .3);
 }, { otuz: [880, 700, 640, 160], yanan: [400, 780, 380, 180], yeni: [I_YK.tx0, I_YK.ty - 80, I_YK.tx1 - I_YK.tx0, 70] },
-  [[0, { x: 960, y: 540, z: 1.0 }], ['@otuz+0.6', { x: 950, y: 548, z: 1.04 }, E.lin], ['@yanan-1.3', { x: 940, y: 552, z: 1.05 }], ['@yanan-0.5', { x: 640, y: 660, z: 1.5 }, E.io2], ['@yeni-1.25', { x: 660, y: 664, z: 1.52 }, E.lin], ['@yeni-0.65', { x: 1120, y: 668, z: 1.5 }, E.io2], [1, { x: 1150, y: 670, z: 1.53 }, E.lin]]);
+  [[0, { x: 960, y: 540, z: 1.0 }], ['@otuz+0.6', { x: 950, y: 548, z: 1.04 }, E.lin], ['@yanan-1.3', { x: 940, y: 552, z: 1.05 }], ['@yanan-0.5', { x: 880, y: 660, z: 1.5 }, E.io2], ['@yeni+0.5', { x: 900, y: 664, z: 1.51 }, E.lin], [1, { x: 1060, y: 670, z: 1.53 }, E.io2]]);
 
 // ═══ İSKELE VE PENCERE (P111), nesne yakını ═══
 // P111 (460,69; 2,68 sn) yakın: taş duvar, kemerli pencere ve iskele. `yıl`da iskele kâğıt kâğıt yükselir (her kat eğik dikmeli; dik + yatay kesişme yok), pencerede güneş döner (≤ 2 döngü/sn; duvar sabit).
@@ -248,10 +248,10 @@ function L_liman(R, t, o = {}) { const zy = o.zy ?? 580, gece = !!o.gece;
   R.kat(0, .2, 0); R.tonGrad(I_P.rect(-1600, -900, 5200, 1700), gece ? .14 : .7, gece ? .4 : .86, -200, zy); if (!gece) R.resim('gok', null, I_P.rect(-1600, -900, 5200, 1600), [-1600, -700, 5200, 1500], { mod: 'multiply', a: .25 });
   if (gece) { R.kat(0, .2, 0); const r = rng(1500); for (let i = 0; i < 5; i++) { const x = ((r() * 2800 + t * (22 + r() * 14)) % 3200) - 800, y = 60 + r() * 300; R.ton(I_P.sp(Array.from({ length: 10 }, (_, j) => { const a = j / 10 * TAU; return [x + Math.cos(a) * (170 + r() * 60), y + Math.sin(a) * (26 + r() * 10)]; }), true, .9), .36, .5, { kenar: false }); } }   /* gece bulutları: ağır kayar */
   R.kat(1, .35, 0); { const r = rng(147), dam = []; R.ton(I_P.P(q => { q.moveTo(-1600, zy + 60); let x = -1600; while (x < 3600) { const bw = 60 + r() * 120, bh = (20 + r() * 60) * (o.yuk || 1); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .14); q.lineTo(x + bw, zy - bh); dam.push([x, bw, zy - bh]); x += bw; } q.lineTo(3600, zy + 60); q.closePath(); }), gece ? .1 : .42, 1, { kw: 2 });
-    if (gece) { const rr = rng(1470); let k = 0; for (const [x, bw, top] of dam) { if (x < -700 || x > 2700) continue; const n = Math.floor(bw / 40); for (let i = 0; i < n; i++) { if (rr() > .55) continue; const wx = x + 14 + i * 40, wy = top + 8 + rr() * Math.max(1, zy - top - 40), sira = (k++ * 7) % 23 / 23; const a = clamp(((o.pen || 0) - sira) * 8); if (a > 0) { okre(R, I_P.rect(wx, wy, 16, 22), a); R.isik(wx + 8, wy + 11, 26, .35 * a); } } } }
+    if (gece) { const rr = rng(1470); let k = 0; for (const [x, bw, top] of dam) { if (x < -700 || x > 2700) continue; const n = Math.floor(bw / 40); for (let i = 0; i < n; i++) { if (rr() > .8) continue; const wx = x + 14 + i * 40, wy = top + 8 + rr() * Math.max(1, zy - top - 40), sira = (k++ * 7) % 23 / 23; const a = clamp(((o.pen || 0) - sira) * 8); if (a > 0) { okre(R, I_P.rect(wx, wy, 18, 24), a); R.isik(wx + 9, wy + 12, 40, .5 * a); } } } }
     if (!gece) R.sis(.3, '226,214,190'); }
   R.kat(2, .6, 0); R.tonGrad(I_P.rect(-1600, zy, 5200, 1100), gece ? .34 : .56, gece ? .22 : .4, zy, zy + 600);
-  for (let i = 0; i < 16; i++) { const yy = zy + 20 + i * i * 2.6 + i * 8, ph = t * (.7 + i * .05) + i; R.cizgi(I_P.sp(Array.from({ length: 34 }, (_, j) => [-1600 + j * 160, yy + Math.sin(j * 1.3 + ph) * (2 + i * .4)]), false, .8), 1.2 + i * .14, gece ? .55 : .7, gece ? .6 : .45); }   // dalga kıpırtısı
+  for (let i = 0; i < 16; i++) { const yy = zy + 20 + i * i * 2.6 + i * 8, ph = t * (gece ? 1.3 + i * .08 : .7 + i * .05) + i; R.cizgi(I_P.sp(Array.from({ length: 34 }, (_, j) => [-1600 + j * 160, yy + Math.sin(j * 1.3 + ph) * (2 + i * .4)]), false, .8), 1.2 + i * .14, gece ? .55 : .7, gece ? .6 : .45); }   // dalga kıpırtısı
 }
 // pruva feneri (filmde tek yer; direğe sabit, gövdeye oturur, sarkmaz): kısa dikme güverteye oturur, üstünde kutu fener. x, y güverte noktası; s ölçek; yan 0..1 (alev)
 function L_fener(R, x, y, s, yan, t) { const h = 62 * s, bw = 30 * s, bh = 40 * s;
@@ -341,7 +341,7 @@ pf('P149', (R, st) => { const t = st.t, lt = fT(t) - st.at, bg = ey(st, 'bugun',
 // P150a (627,35; 4,52 sn) yakın: P008'in kadrajı, gece: iskele tahtasının ucu, öndeki geminin pruvası ve feneri (direğe sabit, gövdeye oturur). Kamera çok yavaş geri çekilir; su baştan kıpırdar.
 // `başkaları`nda arkadaki şehrin pencereleri tek tek yanar; (gemiye: çapa atıldı) fener yanar; gemi kalkmaz. `biner`de iskele tahtası dalgayla bir kez kalkıp iner (alt).
 const L_P150 = { gx: 1480, gy: 1030, gs: 290 };
-pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .6, E.lin), gm = clamp((fT(t) - H_soz(st, 'gemiye')) / .35), bn = ey(st, 'biner', .7, E.lin), { gx, gy, gs } = L_P150, fx = gx + 150 * gs / 100, fy = gy - 56 * gs / 100;
+pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .45, E.lin), gm = clamp((fT(t) - H_soz(st, 'gemiye')) / .35), bn = ey(st, 'biner', .7, E.lin), { gx, gy, gs } = L_P150, fx = gx + 150 * gs / 100, fy = gy - 56 * gs / 100;
   R.havuz(1100, 700, 1300, { kar: .45, isi: .06, renk: '255,206,140' });   /* sabit havuz: fenerin ışığı yalnız yerel (biner ölçümünü bozmasın) */
   L_liman(R, t, { zy: 720, gece: true, pen: B, yuk: 2.2 });
   R.kat(3, .62, .3); for (const [x, s] of [[300, 60], [560, 70], [760, 55]]) GEMI.ciz(R, x, 790, s, t, { pay: 2, yelkenV: .2 }); R.sis(.2, '40,44,56');
@@ -369,4 +369,4 @@ pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.
   // 2,6 sn: fenerin ışığı suya düşer (gövdenin önünde, dalgayla kırılan dikey yansıma)
   R.kat(6, 1, 0); if (su > 0) for (let i = 0; i < 9; i++) okre(R, I_P.ell(fx - 30 + Math.sin(t * 2.2 + i) * 10, 905 + i * 16, Math.max(6, (52 - i * 3) * E.out2(su)), 3.4), Math.max(0, .95 - i * .07));
 }, { fener: [[1250, 860, 220, 200], 2.6] },
-  [[0, { x: 1000, y: 560, z: 1.0 }], [1, { x: 1010, y: 556, z: 1.05 }, E.lin]]);
+  [[0, { x: 1000, y: 560, z: 1.0 }], [1, { x: 1020, y: 552, z: 1.08 }, E.lin]]);
