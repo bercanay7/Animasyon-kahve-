@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 14 Ara | Gemini'nin yaptığı kapakları eski videolarda denemek (kullanıcı) | yapılıyor | Merkez önerisi: yüklemeden önce kapakları buraya gönder (hassasiyet, Türkçe harf, küçük boy taraması); eski kapak testin bir kolu olarak kalsın (Gemini kapağı mı bizimki mi, öğrenilir). Sırası: önce İkaros (TO %1,08, gösterim hâlâ akıyor). Dokunulmayanlar: Sisifos; testi süren Dune (16 Ara'ya dek) ve Ölümsüzlük (18 Ara'ya dek); henüz yayınlanmayan videolar |
 | 13 Ara | "Bu videolar gerçekten izlenmiyor; şu andan itibaren ne yapmalıyız?" (ölçüm sohbeti, Frankenstein 7. gün) | yapılıyor | merkez kararı yazıldı (`analiz/2026-12-13-yol-haritasi.md`): paket, emek onaylandı; takvim yamyamlık sınamasından sonra (kullanıcıdan Duete verisi bekleniyor) |
 | 13 Ara | Ölümsüzlük kapak testi sonucu | bekliyor | Studio henüz oran göstermiyor; 18 Aralık 7. gün ölçümünde |
 | 12 Ara | Marcus Shorts yeni dosyayla değiştirilsin; "için/içın", "Aurelius/Orelyus" kulakla dinlensin | bekliyor | Kullanıcıda (yükleme ve dinleme); yayın 21 Aralık 20:00 |
