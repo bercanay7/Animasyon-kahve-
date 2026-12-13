@@ -32,3 +32,7 @@ Devir: ana sohbetten merkeze (`merkez_talimati.md`). Kullanıcı kararı: vurgu 
 1. Kullanıcıya kredi sorusu (12 bölüm × 2 çekim ≈ 16.500 kredi; hesap aşağıda, kalan kredi bağlayıcıdan okunamıyor).
 2. Kredisiz: ön sınamalar (karar noktaları 3, 19, 20 önce), kancanın sessiz animatiği.
 3. Rakip akış testi kapak taslakları çizilince ("ayasofya" araması).
+
+## Süre (13 Aralık)
+- Gerçek okuma 628,7 sn (~14 karakter/sn, kanalın olağan hızı); yazım modeli 789 sn varsaymıştı. Film ~10:34 + planlı sessizlikler (~20–30 sn).
+- Kullanıcıya 20–30 dk için iki yol soruldu (iki bölüm + derleme; ya da genişletme). **Kullanıcının kararı: şimdiki hâliyle kalsın** (~11 dk). İkinci bölüm ya da derleme sonra düşünülür.
