@@ -111,7 +111,7 @@ function E_kisiB(R, o, m = {}, sy = 1) { const k = KISI.yap(o), M = new DOMMatri
 function E_diz(R, o, m = {}, el = 0) { const k = KISI.yap({ ...o, poz: 'otur' }), S = k.boy, f = o.f || 1, X = o.x, Y = o.y, ek = [];
   const H = [X - f * S * .03, Y - S * .27], Kn = [X - f * S * .2, Y - S * .03], Ft = [X - f * S * .4, Y - S * .035], w = S * .05;
   ek.push(E_P.sp([[H[0] - f * w, H[1] - w * .4], [H[0] + f * w * .6, H[1] + w * .3], [Kn[0] + f * w * .3, Kn[1] + w * .6], [Ft[0], Ft[1] + w * .55], [Ft[0] - f * w * .2, Ft[1] - w * .2], [Kn[0], Kn[1] - w * .7]], true, .5));   // arka bacak: kalçadan yerdeki dize, baldır geriye yatık
-  if (el > 0) { const [ox, oy] = k.omuz, sh = [ox + f * S * .03, oy + S * .03], asa = [sh[0] + f * S * .06, sh[1] + S * .3], G = [X + f * S * .33, Y - S * .01], e = [lerp(asa[0], G[0], el), lerp(asa[1], G[1], el)], mid = [lerp(sh[0], e[0], .5) + f * S * .03 * el, lerp(sh[1], e[1], .5) - S * .02];
+  if (el > 0) { const [ox, oy] = k.omuz, sh = [ox + f * S * .03, oy + S * .03], asa = [sh[0] + f * S * .06, sh[1] + S * .3], G = [X + f * S * (o.elX ?? .33), Y - S * .01], e = [lerp(asa[0], G[0], el), lerp(asa[1], G[1], el)], mid = [lerp(sh[0], e[0], .5) + f * S * .03 * el, lerp(sh[1], e[1], .5) - S * .02];
     const aw = S * .028; ek.push(E_P.sp([[sh[0] - aw, sh[1]], [mid[0] - aw, mid[1]], [e[0] - aw * 1.4, e[1]], [e[0] + aw * 1.4, e[1]], [mid[0] + aw, mid[1]], [sh[0] + aw, sh[1]]], true, .5)); }   // kol: yen ağzı yere dayanır
   R.koyu({ l: [...k.koyu.l, ...ek] }, { renk: m.renk, payA: m.payA, pay: m.pay }); if (k.ic.l.length) R.ic(k.ic, Math.max(1.4, S * .004)); return k; }
 // genç general Belisarius (merkez: doruğu taşıyacak; sonraki bölümler de bunu kullanır). Siluet + TEK imza: tüylü miğfer (sorguç). Kılıç omuz askısında:
@@ -202,7 +202,7 @@ pf('P046', (R, st) => { const t = st.t, lt = t - st.at, mh = ey(st, 'mahkum', .3
 // `çöküyor`da kalas ortadan kırılır, toz kalkar; `İki`de tozun içinde iki koyu gölge seçilir; `düşüyor`da kırık kalastan sarkan iki düz ip ucu boşta sallanır (beden çizilmez);
 // `yaşıyor`da iki adam ayakta tozdan yürüyerek çıkar; kamera onları izleyip orta ölçeğe gelir; `Mavi`de soldakinin omzuna koyu şerit, `Yeşil`de sağdakine açık şerit yapıştırılır
 const E_P47 = { x: 980, y: 800, s: 560 };
-pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .5, E.in2), ik = ey(st, 'iki', .5), D = E_(st, 'dusuyor'), dd = t - D, duE = dd > 0 ? E.out3(clamp(dd / .15)) * Math.exp(-dd * .7) : 0, du = ey(st, 'dusuyor', .2, E.out3), ya = ey(st, 'yasiyor', .4), mv = ey(st, 'mavi', .2, E.out3), ye = ey(st, 'yesil', .2, E.out3), { x, y, s } = E_P47;
+pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .5, E.in2), ik = ey(st, 'iki', .22, E.out2), D = E_(st, 'dusuyor'), dd = t - D, duE = dd > 0 ? E.out3(clamp(dd / .15)) * Math.exp(-dd * .7) : 0, du = ey(st, 'dusuyor', .2, E.out3), ya = ey(st, 'yasiyor', .4), mv = ey(st, 'mavi', .2, E.out3), ye = ey(st, 'yesil', .2, E.out3), { x, y, s } = E_P47;
   const C = E_(st, 'cokuyor'), Y = E_(st, 'yasiyor'), tz = clamp((t - C) / 1.6), sars = ck > 0 && ck < 1 ? Math.sin(t * 60) * 6 * (1 - ck) : 0;
   R.havuz(900, 360, 1600, { kar: .26, isi: .08, renk: '255,240,220' }); R.kenarIsik({ katlar: [3, 4], d: 3, r: 1500, a: .5, x: 400, y: 0 });
   R.kat(0, .2, 0); R.tonGrad(E_P.rect(-1200, -600, 4000, 1600), .62, .84, -100, 760);
@@ -219,16 +219,16 @@ pf('P047', (R, st) => { const t = st.t, lt = t - st.at, ck = ey(st, 'cokuyor', .
        `düşüyor`da gövde öne çöker, öndeki yen yere dayanır; `yaşıyor`da doğrulup ayağa kalkarlar */
     const rk = ga < 1 ? `rgba(24,19,15,${ga.toFixed(3)})` : undefined, mm = { renk: rk, payA: ga * ga, pay: ga < 1 ? 1 : undefined };
     let kA, kB;
-    if (diz) { kA = E_diz(R, { ...E_ER, yas: .6, x: x - 600, y: y + 60, boy: 280, f: -1, egim: lerp(.12, .48, cok), basEgim: .1 * cok }, mm, cok);
-      kB = E_diz(R, { ...E_ER, yas: .26, x: x - 380, y: y + 70, boy: 330, f: -1, egim: lerp(.2, .36, cok), basEgim: -.08 }, mm, .7 * cok); }   /* ikisi aynı yöne (ayna simetri yok), farklı eğim ve kol */
+    if (diz) { kA = E_diz(R, { ...E_ER, yas: .6, x: x - 600, y: y + 60, boy: 280, f: -1, egim: lerp(.06, .58, cok), basEgim: .14 * cok }, mm, cok);
+      kB = E_diz(R, { ...E_ER, yas: .26, x: x - 370, y: y + 40, boy: 320, f: -1, egim: lerp(.08, .16, cok), basEgim: lerp(-.05, -.28, cok), elX: .1 }, mm, cok); }   /* ikisi aynı yöne ama farklı: A öne çöker, eli önde yerde; B dik kalır, yen yanında yere iner, baş yukarı (sıra okunmasın) */   /* ikisi aynı yöne (ayna simetri yok), farklı eğim ve kol */
     else { const A = { ...E_ER, yas: .6, x: x - 590 - yol, y: y + 60, boy: 280, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 200, go, egim: lerp(.25, 0, k2) }, B = { ...E_ER, yas: .26, x: x - 410 - yol * 1.02, y: y + 66, boy: 330, f: -1, poz: go > .05 ? 'yuru' : 'dur', faz: yol / 230 + .5, go, egim: lerp(.2, 0, k2) };   /* iki ayrı siluet: Mavi yaşlıca, kısa; Yeşil genç, uzun */
       kA = E_kisiB(R, A, mm, lerp(.84, 1, k2)); kB = E_kisiB(R, B, mm, lerp(.86, 1, k2)); }
-    if (t >= D && t < D + .8) { const dd2 = t - D; E_toz(R, x - 480, y + 70, 360, 70, .7 * clamp(dd2 / .08) * (1 - clamp(dd2 / .8)), .4 + dd2, t, 4747, .8); }   /* `düşüyor`da dizlerin dibinde kısa toz */
+    if (t >= D && t < D + .8) { const dd2 = t - D; E_toz(R, x - 470, y + 74, 520, 110, .9 * clamp(dd2 / .06) * (1 - clamp(dd2 / .8)), .5 + dd2, t, 4747, .84); }   /* `düşüyor`da dizlerin dibinde kısa toz */
     const pl = w => { const d = t - E_(st, w); return d > 0 ? clamp(d / .1) * Math.exp(-d * 1.6) : 0; }; E_omuzSerit(R, kA, -1, 'koyu', mv, 1.6, pl('mavi')); E_omuzSerit(R, kB, -1, 'acik', ye, 1.3, pl('yesil'));   /* sözcükte kuşak belirir ve kısa bir an aydınlanır */ }
   // toz (ön: yerden ince, figürlerin dizine dek; `yaşıyor`dan sonra çekilir)
   R.kat(5, 1, 0); E_toz(R, x - 400, y + 120, 600, 50, ta * .5, tz, t + 3, 48, .76);   /* ön toz yalnız yerde (bacakları örtüp hayalet okutmasın) */
   R.kat(6, 1.1, 0); HIPO.kumTozu(R, t, y - 40, y + 260, .4);
-}, { cokuyor: [820, 220, 340, 120], iki: [420, 560, 360, 320], dusuyor: [380, 560, 420, 320], yasiyor: [380, 560, 480, 320], mavi: [200, 590, 100, 90], yesil: [320, 555, 105, 95] },
+}, { cokuyor: [820, 220, 340, 120], iki: [420, 560, 360, 320], dusuyor: [300, 690, 400, 200], yasiyor: [380, 560, 480, 320], mavi: [200, 590, 100, 90], yesil: [320, 555, 105, 95] },
   [[0, { x: 960, y: 540, z: 1.0 }], ['@yasiyor+0.1', { x: 930, y: 560, z: 1.08 }, E.lin], ['@mavi-0.95', { x: 290, y: 700, z: 1.86 }, E.io2], [1, { x: 280, y: 702, z: 1.9 }, E.lin]]);
 
 // P048 (200,63; 3,2 sn) geniş: gündüz Haliç; su akıyor; sağda karşı kıyı (alçak rıhtım) ve bazilika (kubbesiz, haçsız) sis içinde. Kayıkta iki keşiş ve iki adam (omuz şeritleri).

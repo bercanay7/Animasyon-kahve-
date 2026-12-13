@@ -259,7 +259,7 @@ pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G >
   R.havuz(1300, 460, 1500, { kar: .28, isi: .14, renk: '255,226,180' });
   L_liman(R, t, { zy: 580 });
   R.kat(2, .6, 0); for (const [x, s2] of [[300, .8], [1200, .9]]) for (let i = 0; i < 10; i++) okre(R, I_P.ell(x + Math.sin(t * 2 + i) * 14, 620 + i * 22 + i * i, Math.max(6, (70 - i * 4) * s2), 2.6), Math.max(0, .55 - i * .05));
-  R.kat(3, .75, .5); L_gemi(R, 380 + 4 * itme, 640, 80, t, { g: gk, v: .36 }); L_gemi(R, 820 + 5 * itme, 650, 95, t, { g: gk, v: .36 });
+  R.kat(3, .75, .5); L_gemi(R, 380 + 4 * itme, 640, 80, t, { g: gk, v: .36 }); L_gemi(R, 820 + 5 * itme, 650, 95, t, { g: gk, v: .36, serenDy: -120 });
   R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .4, 1, { kw: 5 }); R.ton(I_P.rect(1180, 900, 1420, 16), .52, 1, { kenar: false });   // taş rıhtım
   for (const bx of [1760, 1990]) R.ton(I_P.poly([[bx - 16, 912], [bx + 16, 912], [bx + 12, 884], [bx - 12, 884]]), .2, 1, { kw: 2 });   // alçak babalar
   R.kat(5, 1, .7); const G1 = L_gemi(R, 1040 + 9 * itme, 860, 150, t, { g: gk, v: .36, iskele: { x: 130, L: 300 } });
@@ -273,7 +273,7 @@ pf('P147', (R, st) => { const t = st.t, G = fT(t) - E_(st, 'gemileri'), gk = G >
 function L_gemi(R, x, y, s, t, o = {}) {   /* gemi birleştirmesi (13 Aralık): tek çizim G_gemi (sahne_g.js); sarılı kip, kabarmada yelken bir kez iner. Eski L_gemi: yapim_turlari/eski_gemi/ */
   const f = o.f ?? 1, k = s * .82 / 100, X = v => x + v * k * f, sal = Math.sin(t * 1.1 + x * .01) * 2.5 * k, gece = (o.v ?? .62) < .34;
   const is = o.iskele ? { iskele: clamp(1 - (o.iskele.kalk || 0) * .23), iskeleX: o.iskele.x ?? 130, iskeleL: o.iskele.L ?? 260 } : {};
-  G_gemi(R, x, y, s * .82, t, { f, pay: o.pay ?? 3, su: false, yelken: .3 * (o.g || 0), ...(gece ? { rulo: 'rgb(84,80,86)', yelkenRenk: 'rgb(96,92,98)' } : {}), ...is });
+  G_gemi(R, x, y, s * .82, t, { f, pay: o.pay ?? 3, su: false, yelken: .3 * (o.g || 0), serenDy: o.serenDy || 0, ...(gece ? { rulo: 'rgb(84,80,86)', yelkenRenk: 'rgb(96,92,98)' } : {}), ...is });
   return { X, dek: v => [X(v), y + (-58 + sal / k) * k] }; }
 
 // ═══ HİPODROM, TEPEDEN (P148): kanca P009'un aynası ═══
@@ -362,7 +362,7 @@ pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .45, E.lin), gm
 pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.6) / .3), fx = 880 + 150 * 1.5, fy = 840 - 56 * 1.5;
   R.havuz(fx, fy - 40, 1000, { kar: .45, isi: .12, renk: '255,206,140', parla: { x: fx, y: fy - 58, r: 70, a: .45 } });
   L_liman(R, t, { zy: 580, gece: true, pen: 1, bulutX1: 1150, kirp: true });   /* sağ üst çeyrek bitiş kartlarına boş ve sakin */
-  R.kat(3, .75, .5); L_gemi(R, 360, 640, 80, t, { v: .3 }); L_gemi(R, 760, 650, 95, t, { v: .3 });
+  R.kat(3, .75, .5); L_gemi(R, 230, 640, 80, t, { v: .3 }); L_gemi(R, 480, 655, 95, t, { v: .3, serenDy: 120 });
   R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .26, 1, { kw: 3 }); R.ton(I_P.rect(1180, 900, 1420, 16), .36, 1, { kenar: false });
   // su: ay ışığı değil, şehir ışığının kırıntıları; kısa açık çizgiler dalgayla kayar (her uzunlukta canlı, donma yok)
   R.kat(2, .6, 0); { const r = rng(1502); for (let i = 0; i < 70; i++) { const y = 600 + r() * 440, sp = 18 + r() * 30, x = ((r() * 2600 + t * sp) % 2600) - 400, L = 20 + r() * 50, a = .25 + .25 * Math.sin(t * (1.5 + r() * 2) + i); if (x > 1250 && y < 640) continue; R.cizgi(I_P.poly([[x, y], [x + L, y]], false), 3, .78, a * 1.5); } }
