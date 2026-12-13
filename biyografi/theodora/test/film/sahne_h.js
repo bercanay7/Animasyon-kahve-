@@ -218,17 +218,18 @@ pf('P098', (R, st) => { const t = st.t, lt = fT(t) - st.at, ul = ey(st, 'ulasiyo
   R.kat(1, .7, .4); R.ton(H_P.rect(700, 120, 2600, zy - 120), .46, 1, { kw: 3 }); for (let k = 0; k < 4; k++) R.cizgi(H_P.poly([[700, 170 + k * 60], [3300, 170 + k * 60]], false), 4, .3, .7);
   { const fig = []; for (let k = 0; k < 4; k++) for (const F of figurSirasi([[720, 160 + k * 60], [3300, 160 + k * 60]], 9 + k, 980 + k, { sik: 2.3, yj: .9, bas: true, bosluk: .2 })) fig.push(F); R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 }); }
   R.ton(H_P.rect(900, 420, 2400, zy - 420), .52, 1, { kw: 4 }); for (let k = 0; k < 6; k++) R.cizgi(H_P.poly([[900, 470 + k * 76], [3300, 470 + k * 76]], false), 1.5, .44, .4);
-  { const lo = E.out3(clamp(L / .4)); D_kapi(R, kx, zy, kw, kh, 0, .24, .12); if (lo > 0) { E_dol(R, H_P.P(q => { q.rect(kx - 24, zy - kh - 24, kw + 48, kh + 24); q.moveTo(kx, zy - kh); q.lineTo(kx, zy); q.lineTo(kx + kw, zy); q.lineTo(kx + kw, zy - kh); q.closePath(); }), 'rgba(238,228,206,.5)', lo, 0); E_dol(R, H_P.poly([[kx - 60, zy], [kx + kw + 60, zy], [kx + kw + 140, zy + 90], [kx - 140, zy + 90]]), 'rgba(238,228,206,.4)', lo, 0); } }   /* v4: `Locaya`da ışık yalnız pervaza ve kapının önündeki zemine; kapı yüzü koyu panel kalır (açık iç = açılan kapı okunuyordu) */
+  { const lo = E.out3(clamp(L / .4)); D_kapi(R, kx, zy, kw, kh, 0, .24, .12); if (lo > 0) { E_dol(R, H_P.P(q => { q.rect(kx - 24, zy - kh - 24, kw + 48, kh + 24); q.moveTo(kx, zy - kh); q.lineTo(kx, zy); q.lineTo(kx + kw, zy); q.lineTo(kx + kw, zy - kh); q.closePath(); }), 'rgba(238,228,206,.5)', lo, 0); } }   /* v4: `Locaya`da ışık yalnız pervaza ve kapının önündeki zemine; kapı yüzü koyu panel kalır (açık iç = açılan kapı okunuyordu) */
   // revak: kalın ayaklar + yuvarlak kemerler (sol), içi gölge
   R.kat(2, .9, .5); R.ton(H_P.P(q => { q.rect(-900, 260, 1700, zy - 240); for (const x of [-560, -160, 240]) H_kemerDelik(q, x, zy + 20, 320, 360); }), .38, 1, { kw: 4 });
   R.ton(H_P.rect(-1200, zy, 4400, 600), .6, 1, { kenar: false }); for (let i = -10; i < 20; i++) R.cizgi(H_P.poly([[i * 160, zy], [i * 160 - 260, 1400]], false), 1.4, .48, .35);
+  { const lo = E.out3(clamp(L / .4)); if (lo > 0) E_dol(R, H_P.poly([[kx - 60, zy], [kx + kw + 60, zy], [kx + kw + 140, zy + 90], [kx - 140, zy + 90]]), 'rgba(238,228,206,.4)', lo, 0); }   /* kapının önündeki zemine ışık */
   R.kat(2, .9, 0); HIPO.dumanPerde(R, t, 300, 700, .3, 13);   /* akan duman figürlerin arkasında */
   // Belisarius: kemerin içinden ışığa adım
   R.kat(3, 1, .7); const bx = lerp(400, 600, ul), yuru = ul > 0 && ul < 1;
   H_belisarius(R, { x: bx, y: zy + 8, boy: 540, f: 1, poz: yuru ? 'yuru' : 'dur', faz: H_faz(bx - 400, 540), go: yuru ? 1 : 0, isik: lerp(.1, .85, ul), tuy: lerp(.3, 1, ul), t });
   E_dol(R, H_P.P(q => { q.moveTo(240, zy + 20); q.lineTo(240, 520); q.arc(400, 520, 160, Math.PI, 0); q.lineTo(560, zy + 20); q.closePath(); }), 'rgb(16,12,9)', .55 * (1 - ul), 0);   /* kemer gölgesi (çıkınca kalkar) */
   // Hypatios'un adamları: kapının önünde, kalkanlar `kapalı`da yan yana kapanır
-  R.kat(4, 1, .7); for (const [x0, x1, f] of [[kx - 90, kx + 40, 1], [kx + kw + 90, kx + kw - 40, -1]]) H_asker(R, { x: lerp(x0, x1, ka), y: zy + 10, boy: 360, f, poz: 'dur', mig: false, kalkan: true, ruzgar: .15 * Math.sin(t * 1.5 + x0) });
+  R.kat(4, 1, .7); for (const [x0, x1, f] of [[kx - 90, kx + 30, -1], [kx + kw + 90, kx + 112, -1]]) H_asker(R, { x: lerp(x0, x1, ka), y: zy + 10, boy: 360, f, poz: 'dur', mig: false, kalkan: true, ruzgar: .15 * Math.sin(t * 1.5 + x0) });
   // akan duman; `Locaya`da kapının önünden bir şerit geçer
   /* v3: `Locaya`daki yarı saydam duman şeridi kalktı (kama biçimli açık leke okunmuyordu); yerine loca kapısı ışık alır */
 }, { ulasiyor: [260, 280, 560, 640], locaya: [980, 520, 760, 380], kucuk: [1080, 360, 700, 600] },

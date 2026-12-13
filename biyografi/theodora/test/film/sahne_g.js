@@ -31,7 +31,7 @@ function G_pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y
   { const r = rng(3); R.ton(G_P.P(q => { q.moveTo(x0 - 60, zy + h * .08); let x = x0 - 60; while (x < x1 + 60) { const bw = w * (.08 + r() * .12), bh = h * (.05 + r() * .12); q.lineTo(x, zy - bh); if (r() < .5) q.lineTo(x + bw * .5, zy - bh - bw * .12); q.lineTo(x + bw, zy - bh); x += bw; } q.lineTo(x1 + 60, zy + h * .08); q.closePath(); }), .36, 1, { kw: 2 }); }
   const gI = o.gIsik || 0; R.tonGrad(G_P.rect(x0 - 50, zy + h * .06, w + 100, h), .56 + .08 * gI, .68, zy, y1);
   if (gI > 0) { for (let i = 0; i < 9; i++) okre(R, G_P.ell(x0 + w * (.15 + i * .09) + Math.sin(t * 2 + i) * 6, zy + h * (.24 + (i % 3) * .05), w * .05, 3), gI); R.isik(x0 + w * .5, zy, w * .7, .6 * gI); }
-  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) G_gemi(R, gx, zy + h * (i === 1 ? .24 : .2), w * gs * .5, t, { pay: 2, f: -1, v: lerp(.6, .86, gI), yelken: o.gev ? o.gev[i] : 1, suV: .6 + .12 * gI });
+  if (o.gemi !== false) for (const [i, gx, gs] of [[0, x0 + w * .22, .15], [1, x0 + w * .5, .24], [2, x0 + w * .77, .16]]) G_gemi(R, gx + (o.gemiDx || 0) * w, zy + h * (i === 1 ? .24 : .2), w * gs * .5 * (o.gemiS ?? 1), t, { pay: 2, f: -1, v: lerp(.6, .86, gI), yelken: o.gev ? o.gev[i] : 1, suV: .6 + .12 * gI });
   if (o.duman) BIZ.duman(R, x0 + w * (o.dumanX ?? .85), zy, .35, t, 7);
   R.klipBitir(); R.cizgi(kl, o.pervaz ?? 16, .3, 1);
   const v = o.vela || 0; if (v > .005) { const yon = o.velaYon ?? 1, ru = o.velaRuz ?? 1, kenX = yon > 0 ? x1 + 40 : x0 - 40, xl = yon > 0 ? x1 + 30 - (w + 60) * v : x0 - 30 + (w + 60) * v, sw = Math.sin(t * .9) * 8 * ru, pts = [[kenX, y0 - 20], [xl + sw * .3, y0 - 20]];
@@ -51,12 +51,12 @@ function G_gemi(R, x, y, s, t, o = {}) { const f = o.f ?? 1, k = s / 100, X = v 
   const mx = X(-20), mt = Y(-430 + sal), direk = G_P.poly([[mx - 6 * k, Y(-50)], [mx + 6 * k, Y(-50)], [mx + 4 * k, mt], [mx - 4 * k, mt]]);
   const s0 = [X(-110), Y(-390 + sal)], s1 = [X(320), Y(-610 + sal)], kal = 7 * k, dx = s1[0] - s0[0], dy = s1[1] - s0[1], L = Math.hypot(dx, dy), nx = -dy / L * kal, ny = dx / L * kal;
   const seren = G_P.poly([[s0[0] + nx, s0[1] + ny], [s1[0] + nx, s1[1] + ny], [s1[0] - nx, s1[1] - ny], [s0[0] - nx, s0[1] - ny]]);
-  R.cizgi(G_P.poly([[mx, mt], [X(336), Y(-160 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); R.cizgi(G_P.poly([[X(320), Y(-604 + sal)], [X(250), Y(-30 + sal)]], false), Math.max(1, 1.8 * k), .2, .8);   // iki halat, ikisi de pruva tarafında (kıçta halat yok: simetri bozulur)
-  let yelkenYol = null; if (yl > .02) { const sk = [X(lerp(60, 150, yl)), Y(-78 + sal)], b = 60 * yl; yelkenYol = G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6); }
+  R.cizgi(G_P.poly([[mx, mt], [X(336), Y(-160 + sal)]], false), Math.max(1.2, 2.4 * k), .2, .9); if (yl > .3) R.cizgi(G_P.poly([[X(320), Y(-604 + sal)], [X(250), Y(-30 + sal)]], false), Math.max(1, 1.8 * k), .2, .8 * clamp((yl - .3) / .3));   /* ikinci halat yalnız yelken açıkken (sarılıyken seren-halat-direk üçgeni halka okunuyordu) */   // iki halat, ikisi de pruva tarafında (kıçta halat yok: simetri bozulur)
+  let yelkenYol = null; if (yl > .02) { const ym = [lerp(s0[0], s1[0], .45), lerp(s0[1], s1[1], .45) + 20 * k], sk0 = [X(lerp(60, 150, yl)), Y(-78 + sal)], sy = E.out2(yl), sk = [lerp(ym[0], sk0[0], sy), lerp(ym[1], sk0[1], sy)], b = 60 * yl;   /* v4: yelken inerken köşesi serene çekilir, dolu kalır; boş kontur yok */ yelkenYol = G_P.sp([s0, [lerp(s0[0], s1[0], .5) + f * b * k * .3, lerp(s0[1], s1[1], .5) + b * k], s1, [lerp(s1[0], sk[0], .5) + f * b * k * .8, lerp(s1[1], sk[1], .5)], sk, [lerp(sk[0], s0[0], .5), lerp(sk[1], s0[1], .5) + b * k * .2]], true, .6); }
   R.koyu({ l: [govde, direk, seren] }, { pay: o.pay ?? 3, payA: .4 });
   if (yelkenYol) { G_ust(R, yelkenYol, o.yelkenRenk || 'rgb(206,192,162)'); const e = R.IC_RENK; R.IC_RENK = 'rgba(34,24,14,.85)'; R.ic(yelkenYol, Math.max(1.2, 2.6 * k)); R.IC_RENK = e; }   /* v3: dolu üçgen latin yelken, kâğıttan açık, koyu kenarlı (üst tuval): küçük boyda da yelkenli okunur */
   { const ux = dx / L, uy = dy / L, px = -uy, py = ux, up = [], dn = []; for (let i = 0; i <= 12; i++) { const u = .04 + i / 12 * .9, r = (6 + 20 * Math.sin(u * Math.PI) * (1 - .25 * u)) * k * (1 - yl * .75), cx = s0[0] + dx * u, cy = s0[1] + dy * u; up.push([cx - px * r * .5, cy - py * r * .5]); dn.push([cx + px * r * 1.3, cy + py * r * 1.3]); }   /* sarılı yelken: tek iğ biçimli kumaş kütlesi serenin altında (boncuk dizisi değil) */
-    R.acik(G_P.sp([...up, ...dn.reverse()], true, .6), Math.max(1, 2 * k)); for (const u of [.3, .55, .78]) { const cx = s0[0] + dx * u, cy = s0[1] + dy * u, r = (6 + 20 * Math.sin(u * Math.PI)) * k * (1 - yl * .75); R.ic(G_P.poly([[cx - px * r * .5, cy - py * r * .5], [cx + px * r * 1.3 + ux * 3 * k, cy + py * r * 1.3 + uy * 3 * k]], false), Math.max(1, 1.6 * k)); } }
+    { const rul = G_P.sp([...up, ...dn.reverse()], true, .6); G_ust(R, rul, o.rulo || 'rgb(168,150,118)'); const e = R.IC_RENK; R.IC_RENK = 'rgba(34,24,14,.85)'; R.ic(rul, Math.max(1, 2 * k)); R.IC_RENK = e; }   /* v4: sarılı rulo dolu ve opak (açık kâğıtta içi boş badem okunuyordu) */ for (const u of [.3, .55, .78]) { const cx = s0[0] + dx * u, cy = s0[1] + dy * u, r = (6 + 20 * Math.sin(u * Math.PI)) * k * (1 - yl * .75); R.ic(G_P.poly([[cx - px * r * .5, cy - py * r * .5], [cx + px * r * 1.3 + ux * 3 * k, cy + py * r * 1.3 + uy * 3 * k]], false), Math.max(1, 1.6 * k)); } }
   if (o.iskele != null) { const ix = X(o.iskeleX ?? 120), iy = Y(-40), a = lerp(1.15, -.16, o.iskele), Li = (o.iskeleL ?? 320) * k, ex = ix + Math.cos(a) * Li * f, ey = iy - Math.sin(a) * Li; R.ton(G_P.poly([[ix, iy - 8 * k], [ex, ey - 8 * k], [ex, ey + 8 * k], [ix, iy + 8 * k]]), .32, 1, { kw: 3 }); return [ex, ey]; }
   return null; }
 // ── konsey odası (P003'ün seti, tek dünya): oda zy 900, pencere 1060-1440 × 230-780, sütunlar 1000 ve 1500, vela 1560-1900, taht 560 ──
@@ -283,7 +283,7 @@ pf('P085', (R, st) => { const t = st.t, lt = t - st.at, S0 = E_(st, 'sonra') - s
   R.sis(.3, '238,230,210');
   // gemi: açık denizden kıyıya; `sonra`da burun kumsala değer
   R.kat(3, .9, .4); const gx = lt < S0 ? lerp(1260, 1200, lt / Math.max(.1, S0)) : lerp(1200, 980, so);
-  G_gemi(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5, { f: -1, yelken: 1 - ku, pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, v: .5, suV: .62 });
+  G_gemi(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5, { f: -1, yelken: 1 - ku, pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, v: .5, suV: .62, yelkenRenk: 'rgb(184,166,134)' });
   if (lt > S0 + .25) { const w = G_yuru(760, -160, fu, 150); D_just(R, { ...w, y: 885 - fu * 70, boy: 150, f: -1, sapka: null }); }
   R.sis(.24, '238,230,210');
   G_kayit(R, 1);
@@ -298,7 +298,7 @@ pf('P086', (R, st) => { const t = st.t, lt = t - st.at, K = E_(st, 'kefendir'), 
   R.havuz(lerp(820, 880, ve) + 30 * k2, 420, lerp(760, 600, k) - 70 * k2, { kar: lerp(.5, .74, k) + .06 * k2, isi: lerp(.12, .07, k), renk, kat: 6 });
   R.kenarIsik({ katlar: [3], d: lerp(3, 4, k), r: lerp(1000, 760, k), a: lerp(.5, .85, k), x: 420, y: 620, renk });
   R.kat(0, .5, 0); BIZANS.oda(R, tt, { zy: 1320, tohum: 4 });
-  G_pencere(R, tt, 230, 60, 720, 1060, { kat: 1, p: .55, vela: lerp(.8, .25, ve), velaRuz: 1, pervaz: 18 });
+  G_pencere(R, tt, 230, 60, 720, 1060, { kat: 1, p: .55, vela: lerp(.8, .25, ve), velaRuz: 1, pervaz: 18, gemiDx: .3, gemiS: .6 }); R.kat(1, .55); R.sis(.42, '214,200,176');   /* v4: gemiler uzaklık tonunda ve sağa kayık: danışmanın siluetine değmez */
   // toz zerreleri (pencere ışığında; durakta da sürer: en küçük canlılık)
   R.kat(2, .7, 0); { const r = rng(31); for (let i = 0; i < 26; i++) { const u = (r() + t * (.012 + r() * .01)) % 1, x = 300 + r() * 520 + Math.sin(t * .4 + i) * 14, y = lerp(980, 160, u); R.ton(G_P.ell(x, y, 3.2, 3.2), .95, .75 * Math.sin(u * Math.PI), { kenar: false }); } }
   R.kat(3, 1, .9); G_dan(R, { yas: .66, x: lerp(300, 170, so), y: 1560, boy: 1100, f: 1, poz: so > 0 && so < 1 ? 'yuru' : 'dur', faz: -so * .3, go: Math.sin(so * Math.PI) * .6, basEgim: .06 });
