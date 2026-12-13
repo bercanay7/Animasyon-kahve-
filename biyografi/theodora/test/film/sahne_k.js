@@ -260,7 +260,7 @@ const K_MOZ = (() => { let D = null;
       else if (ici(k.ust, cx, cy)) ad = rr < .34 ? 'yakaV' : 'yaka'; else if (ici(manto, cx, cy)) ad = 'manto'; else if (ici(k.koyu, cx, cy)) ad = 'kara';
       else ad = (cy > 780 && (cx < 650 || cx > 1310)) ? 'altin' : 'zemin';
       const q = () => (r() - .5) * 1.9, x0 = x + 1 + dx, y0 = y + 1 + (r() - .5) * 1.4, rc = [[x0 + q(), y0 + q()], [x0 + w + q(), y0 + q()], [x0 + w + q(), y0 + h + q()], [x0 + q(), y0 + h + q()]], tp = (P2, c) => { P2.moveTo(...c[0]); P2.lineTo(...c[1]); P2.lineTo(...c[2]); P2.lineTo(...c[3]); P2.closePath(); };
-      if (ad === 'yakaV') { const d = Math.hypot(cx - ox - 40, cy - oy - 34); if (d < bd) { if (bos) tp(kova['yakaV' + bos.b] = kova['yakaV' + bos.b] || new Path2D(), bos.rc); bd = d; bos = { rc, b, cx, cy, w, h }; continue; } }
+      if (ad === 'manto') { const d = Math.hypot(cx - ox - 30, cy - oy - 200); if (d < bd) { if (bos) tp(kova['manto' + bos.b] = kova['manto' + bos.b] || new Path2D(), bos.rc); bd = d; bos = { rc, b, cx, cy, w, h }; continue; } }
       tp(kova[ad + b] = kova[ad + b] || new Path2D(), rc); }
     return (D = { k, kova, bos, ox, oy, bas: k.bas }); }
   // o: { yk yaka ışığı, oturt 0..1 (taş yerine), altin, tac, manto }
@@ -278,7 +278,7 @@ const K_MOZ = (() => { let D = null;
       if (Kv['bant' + b]) K_ust(R, Kv['bant' + b], K_rgb(mul([78, 62, 38], f), mul([118, 94, 58], f), o.tac || 0));   // bant soluk kalır (başın üstünde parlak yay yok); yalnız taşlar ışık alır
       if (Kv['tas' + b]) K_ust(R, Kv['tas' + b], K_rgb(mul([50, 30, 58], f), mul([124, 58, 150], f), o.tac || 0)); }
     const bs = D.bos, ot = o.oturt || 0; if (bs && ot > 0) { const sc = lerp(3.4, 1, E.out2(ot)), dx = 40 * (1 - ot), dy = -46 * (1 - ot), M = new DOMMatrix().translate(bs.cx + dx, bs.cy + dy).scale(sc).translate(-bs.cx, -bs.cy), q = new Path2D();
-      q.moveTo(...bs.rc[0]); for (const c of bs.rc.slice(1)) q.lineTo(...c); q.closePath(); R.kat(2, 1, .9); K_ust(R, yolMat(q, M), K_rgb([124, 58, 150], [150, 84, 176], 1 - ot), clamp(ot * 4)); }   // yerine oturan taş (oturunca parlaklığı söner)
+      q.moveTo(...bs.rc[0]); for (const c of bs.rc.slice(1)) q.lineTo(...c); q.closePath(); R.kat(2, 1, .9); K_ust(R, yolMat(q, M), K_rgb(K_rgb([60, 36, 70], [124, 58, 150], o.manto || 0).match(/\d+/g).map(Number), [168, 100, 196], 1 - E.in2(ot)), clamp(ot * 4)); }   // yerine oturan manto taşı (oturunca parlaklığı söner)
   }
   return { kur, ciz };
 })();
