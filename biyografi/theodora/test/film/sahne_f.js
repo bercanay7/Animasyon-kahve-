@@ -199,7 +199,7 @@ pf('P069', (R, st) => { const t = st.t, lt = t - st.at, bs = ey(st, 'baska', .7,
   R.kat(3, 1, .7); F_taht(R); F_parapet(R, t);
   // duman perdesi (saydam toz): tribünün sol yarısında; `başka`da ikiye yarılır (iki yarı yana kayar), genel duman yükselerek incelir
   R.kat(5, 1, 0); { const r = rng(12); for (const sg of [-1, 1]) { const ox = sg < 0 ? -bs * 400 : bs * 130, cx = 410 + sg * 150 + ox; for (let i = 0; i < 4; i++) { const cy = 230 + i * 95 - lt * 14, rw = 230 + r() * 80, rh = 70 + r() * 30;
-      E_dol(R, YOL.sp(Array.from({ length: 12 }, (_, j) => { const an = j / 12 * TAU, q = .75 + r() * .4; return [cx + Math.cos(an) * rw * q, cy + Math.sin(an) * rh * q]; }), true, .9), 'rgb(190,178,160)', .5 * (1 - bs * (sg < 0 ? .45 : .8)), 26); } } }   /* Neon: opak bej, parmaklı leke okunuyordu; şimdi saydam, yumuşak kenarlı gri toz-duman (tribün ardından seçilir) */
+      E_dol(R, YOL.sp(Array.from({ length: 12 }, (_, j) => { const an = j / 12 * TAU, q = .75 + r() * .4; return [cx + Math.cos(an) * rw * q, cy + Math.sin(an) * rh * q]; }), true, .9), 'rgb(190,178,160)', .62 * (1 - bs * (sg < 0 ? .7 : .95)), 26); } } }   /* Neon: opak bej, parmaklı leke okunuyordu; şimdi saydam, yumuşak kenarlı gri toz-duman (tribün ardından seçilir) */
   F_kum(R, t, { duman: lerp(.8, .4, clamp(lt / 4)), kume: { hedef: lx, don: cv, sopa: .4, sopaU: lerp(.35, 1, cv), sopaYat: cv * .6, sopaHedef: .7, kol: .45, kolU: hy, salla: hy, dalga: .5 * hy } });   /* merkez (Neon v1): ses yayı yok (Wi-Fi simgesi okunuyordu); bağırış kalkan kollar, sallanan sopalar, 0,3 sn sarsıntı ve HİPATYOS! yazısıyla */
 }, { baska: [200, 160, 700, 440], cevap: [0, 380, 1920, 500], hypatios: [0, 360, 1920, 560] },
   [[0, { x: 1000, y: 440, z: 1.22 }], ['@baska-0.35', { x: 960, y: 430, z: 1.16 }], ['@baska', { x: 958, y: 430, z: 1.155 }, E.out3], ['@cevap', { x: 950, y: 432, z: 1.12 }], ['@hypatios', { x: 940, y: 436, z: 1.07 }], ['@hypatios+0.07', { x: 949, y: 431, z: 1.072 }, E.lin], ['@hypatios+0.15', { x: 933, y: 440, z: 1.07 }, E.lin], ['@hypatios+0.23', { x: 945, y: 433, z: 1.068 }, E.lin], ['@hypatios+0.31', { x: 938, y: 437, z: 1.066 }, E.lin], [1, { x: 935, y: 438, z: 1.02 }]],
@@ -282,7 +282,7 @@ pf('P072', (R, st) => { const t = st.t, ev = ey(st, 'evinden', .9, E.io2), pr = 
 // Neon v1 (merkez): gerdanlık bölümün kilit olgusu, yakında net olsun. Genişte sütun (solunda boşluk); kamera kaidenin dibindeki Hypatios'a yakına iter (bel üstü). (`yok` çapası atıldı: boş yastık kamera hareketinin içinde ışık alır.)
 // `Başına`da iki figür Hypatios'a bir adım yaklaşır; `gerdanlık`ta iki kol silueti (el yok, yen ağzı) yukarıdan okre burma halkayı başına indirir; halka alın çizgisine oturur, okre bant kalır; kollar çekilir
 const F_FOR = { zy: 960, cx: 700, cw: 330, kx0: 330, kx1: 1070, ky: 640, sx1: 1180, sy: 900, hx: 1300, hb: 300 };
-pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .2) / .5)), ba = ey(st, 'basina', .55, E.io2), G = E_(st, 'gerdanlik'), gIs = ey(st, 'gerdanlik', .15), gk = E.io3(clamp((t - G - .1) / .45)), kc = E.io2(clamp((t - G - .8) / .5)), { zy, cx, cw, kx0, kx1, ky, sx1, sy, hx, hb } = F_FOR;
+pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .2) / .5)), ba = ey(st, 'basina', .25, E.out3), G = E_(st, 'gerdanlik'), gIs = ey(st, 'gerdanlik', .15), gk = E.io3(clamp((t - G - .1) / .45)), kc = E.io2(clamp((t - G - .8) / .5)), { zy, cx, cw, kx0, kx1, ky, sx1, sy, hx, hb } = F_FOR;
   R.havuz(lerp(820, 1300, clamp((lt - .6) / 1.4)), lerp(620, 700, clamp(lt / 2)), lerp(1400, 700, clamp((lt - .6) / 1.4)), { kar: .36, isi: .14, renk: '255,226,180' }); R.kenarIsik({ katlar: [3], d: 3, r: 1200, a: .6, x: 300, y: 300 });
   R.kat(0, .4, 0); R.tonGrad(YOL.rect(-1400, -1800, 4800, 2400), .58, .76, -900, 500);   /* duman yok: sütunun yanında duman baca okunur (Sabit 7) */
   // forumun revakları (alçak kemer dizisi, düz damlı; kule yok, kubbe yok)
@@ -308,7 +308,7 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
      Gerdanlık önce göğüs hizasında yende tutulan KAPALI halka (kolye, dik asılı: hale değil); `gerdanlık`ta kol kalkıp yay çizerek Hypatios'un yüzünün önüne iner, halka yandan alın hizasına gelir,
      son 0,15 sn'de alın bandına döner. Halka hiçbir an başın üstünde ya da arkasında değil (merkezi hep alın çizgisinin altında ve yüzün önünde). */
   { const S = kA.boy, [ox, oy] = kA.omuz, s0 = [ox + S * .04, oy + S * .03], Y0 = [A.x + S * .2, A.y - S * .56], Y1 = [hbx - r * 1.7, hby - r * .8];
-    const g = E.out3(clamp((t - G) / .55)), back = kc, up = Math.sin(Math.PI * clamp(g)) * (1 - back);   // g: kalkış ve iniş; back: geri çekiliş
+    const g = E.out3(clamp((t - G) / .45)), back = kc, up = Math.sin(Math.PI * clamp(g)) * (1 - back);   // g: kalkış ve iniş; back: geri çekiliş
     const gy = g * (1 - back), Y = [lerp(Y0[0], Y1[0], gy), lerp(Y0[1], Y1[1], gy) - up * S * .12], C = [lerp(s0[0], Y[0], .45), Math.min(s0[1], Y[1]) - S * lerp(.02, .16, Math.max(gy, up))];   // kontrol noktası omuzun üstünde: kol yukarı kalkıp aşağı iner
     const n = 14, w0 = S * .036, w1 = S * .05, L = [], Rr = []; let dir = [1, 0];
     for (let i = 0; i <= n; i++) { const u = i / n, x = (1 - u) * (1 - u) * s0[0] + 2 * u * (1 - u) * C[0] + u * u * Y[0], y = (1 - u) * (1 - u) * s0[1] + 2 * u * (1 - u) * C[1] + u * u * Y[1], dx = 2 * (1 - u) * (C[0] - s0[0]) + 2 * u * (Y[0] - C[0]), dy = 2 * (1 - u) * (C[1] - s0[1]) + 2 * u * (Y[1] - C[1]), dl = Math.hypot(dx, dy) || 1, w = lerp(w0, w1, u * u) / 2;
@@ -319,8 +319,8 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
       const hal = YOL.P(q => { q.ellipse(cx, cy, rx, ry, 0, 0, TAU); q.ellipse(cx, cy, Math.max(1, rx - th), Math.max(1, ry - th), 0, TAU, 0, true); });
       F_okre(R, hal, aH); for (let i = 0; i < 10; i++) { const an = i / 10 * TAU, px = cx + Math.cos(an) * (rx - th * .5), py = cy + Math.sin(an) * (ry - th * .5); F_ust(R, YOL.ell(px, py, th * .32, th * .18, an + 1.2), 'rgb(104,78,40)', .9 * aH); } } }
   R.kat(6, 1.15, .5); F_kume(R, { y: 1090, x0: -1400, x1: 380, s: 30, tohum: 105, t, dagink: true, sopa: .15, dalga: .15, burun: .4 }); F_kume(R, { y: 1100, x0: 1820, x1: 3200, s: 30, tohum: 106, t, dagink: true, sopa: .15, dalga: .15 });
-}, { basina: [960, 500, 500, 420], gerdanlik: [620, 260, 520, 440] },
-  [[0, { x: 860, y: 520, z: .94 }], [.16, { x: 880, y: 530, z: .97 }], ['@basina-0.35', { x: 1170, y: 700, z: 1.8 }], ['@basina', { x: 1200, y: 705, z: 1.95 }, E.out3], ['@gerdanlik-0.4', { x: 1250, y: 712, z: 3.6 }], ['@gerdanlik', { x: 1252, y: 713, z: 3.62 }, E.out3], [1, { x: 1258, y: 716, z: 3.72 }]]);
+}, { basina: [960, 500, 500, 420], gerdanlik: [1140, 600, 170, 150] },
+  [[0, { x: 860, y: 520, z: .94 }], [.16, { x: 880, y: 530, z: .97 }], ['@basina-0.35', { x: 1170, y: 700, z: 1.8 }], ['@basina', { x: 1200, y: 705, z: 1.95 }, E.out3], ['@gerdanlik-0.95', { x: 1250, y: 712, z: 3.6 }], ['@gerdanlik', { x: 1251, y: 712, z: 3.61 }, E.lin], [1, { x: 1258, y: 716, z: 3.72 }]]);
 
 // P074 (300,02; 3,78 sn) geniş: Hipodrom, loca geniş (P066'nın dünyası); kümeler sallanıyor. Alın çizgisinde açık burma bantla Hypatios locaya yürütülür.
 // Gerdanlık sürekliliği (Neon): bant P074 boyunca başta, uzak ölçekte kalın (bantKal; 480'de seçilsin). `Hipodrom'daki`nde tribün kümelerinde baş dalgası geçer (sağdan); `oturtuyorlar`da kâğıdı tahtın üstüne oturur pozda yapıştırılır (oturan erkek: Ön sınama 5)
