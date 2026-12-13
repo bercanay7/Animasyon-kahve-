@@ -298,7 +298,7 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
   R.ton(YOL.rect(kx0 - 80, sy, sx1 - kx0 + 80, zy - sy), .56, 1, { kw: 3 }); R.ton(YOL.rect(kx0 - 80, sy, sx1 - kx0 + 80, 10), .66, 1, { kenar: false });   // basamak
   // boş yastık (basamakta, alçak tabure üstünde): yan ışık alır, taç yok
   R.ton(YOL.rect(470, 868, 150, 32), .34, 1, { kw: 2 }); R.ton(YOL.ell(545, 862, 86, 18), lerp(.36, .74, yk), 1, { kw: 2 }); if (yk > 0) F_ust(R, YOL.ell(520, 856, 40, 6), 'rgb(236,220,190)', .6 * yk);
-  // iki figür (soylu erkekler): B basamakta, A Hypatios'un hemen ARKASINDA (sağında, aynı yöne bakar). `Başına`da ikisi de bir adım yaklaşır
+  // iki figür (soylu erkekler): B basamakta, `Başına`da Hypatios'a bir adım yaklaşır; A baştan Hypatios'un hemen ARKASINDA (sağında, aynı yöne bakar), yerinde (gerdanlık ölçüm bölgesi sakin kalsın)
   const B = { ...DAN, yas: .66, x: lerp(920, 990, ba), y: sy, boy: hb * 1.0, f: 1, poz: ba > 0 && ba < 1 ? 'yuru' : 'dur', faz: ba * .5 + .3, go: Math.sin(ba * Math.PI) };
   F_kisi(R, B, { pay: 2 });
   const hk = KISI.yap({ ...F_HYP, x: hx, y: zy, boy: hb, f: -1 }), r = hk.boy * .0625, [hbx, hby] = hk.bas, gm = clamp((t - G - .5) / .18), otur = t >= G + .68;
@@ -307,7 +307,7 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
      başın arka kenarından öne geçerken söner ve alın bandı belirir; sonra kollar yanlara iner. Başın üstünde ya da arkasında yatay halka hiçbir karede yok. */
   const g = E.out3(clamp((t - G) / .45)), dn = kc, kal = g * (1 - dn);   // kal: kolların kalkışı (0 göğüste tutuş, 1 alın hizası); dn: iniş
   const kO = [lerp(-.15, lerp(1.3, .14, dn), g), lerp(2.5, lerp(.85, .12, dn), g)], kAk = [kO[0] - .1, kO[1] + .12];   // dinlenme: göğüste tutuş (dirsek kırık); kalkış: üst kol omuz hizasına yakın öne, ön kol hafif yukarı (dik kalkık kol yok); iniş: yanlara
-  const AO = { ...DAN, yas: .55, x: lerp(1460, 1408, ba), y: zy, boy: hb * 1.02, f: -1, poz: ba > 0 && ba < 1 ? 'yuru' : 'dur', faz: ba * .5, go: Math.sin(ba * Math.PI), kolPelerin: false, kolO: kO, kolA: kAk };
+  const AO = { ...DAN, yas: .55, x: 1408, y: zy, boy: hb * 1.02, f: -1, poz: 'dur', basEgim: .03 * Math.sin(t * 1.1), kolPelerin: false, kolO: kO, kolA: kAk };
   const kA = F_kisi(R, AO, { pay: 2 });
   // Hypatios (başı açık); halka başa geçince okre bant
   F_hypatios(R, { x: hx, y: zy, boy: hb, f: -1, isik: 1, pay: 2, basEgim: .03 * Math.sin(t * .9) + .04 * clamp((t - G) / .3) * (1 - kc * .6), bant: otur ? 1 : E.io2(gm) });
@@ -316,7 +316,7 @@ pf('P073', (R, st) => { const t = st.t, lt = t - st.at, yk = E.io2(clamp((lt - .
     const hal = YOL.P(q => { q.ellipse(cx, cy, rx, ry, 0, 0, TAU); q.ellipse(cx, cy, Math.max(1, rx - th), Math.max(1, ry - th), 0, TAU, 0, true); });
     F_okre(R, hal, aH); for (let i = 0; i < 8; i++) { const an = i / 8 * TAU, px = cx + Math.cos(an) * (rx - th * .5), py = cy + Math.sin(an) * (ry - th * .5); F_ust(R, YOL.ell(px, py, th * .4, th * .2, an + 1.2), 'rgb(104,78,40)', .9 * aH); } }
   R.kat(6, 1.15, .5); F_kume(R, { y: 1090, x0: -1400, x1: 380, s: 30, tohum: 105, t, dagink: true, sopa: .15, dalga: .15, burun: .4 }); F_kume(R, { y: 1100, x0: 1820, x1: 3200, s: 30, tohum: 106, t, dagink: true, sopa: .15, dalga: .15 });
-}, { basina: [960, 500, 560, 420], gerdanlik: [1300, 610, 180, 160] },
+}, { basina: [960, 500, 560, 420], gerdanlik: [1300, 640, 130, 100] },
   [[0, { x: 860, y: 520, z: .94 }], [.16, { x: 880, y: 530, z: .97 }], ['@basina-0.35', { x: 1220, y: 700, z: 1.8 }], ['@basina', { x: 1250, y: 705, z: 1.95 }, E.out3], ['@gerdanlik-0.95', { x: 1345, y: 712, z: 3.3 }], ['@gerdanlik', { x: 1346, y: 712, z: 3.31 }, E.lin], [1, { x: 1350, y: 714, z: 3.4 }]]);
 
 // P074 (300,02; 3,78 sn) geniş: Hipodrom, loca geniş (P066'nın dünyası); kümeler sallanıyor. Alın çizgisinde açık burma bantla Hypatios locaya yürütülür.
