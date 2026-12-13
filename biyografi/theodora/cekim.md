@@ -54,6 +54,112 @@ Bu bölüm plan satırlarından önce gelir. Çelişkide burası geçerlidir.
   - omuz altından kırpılır, baş kadraj dışında;
   - iki kenardaki mızrak uçları içe eğilir ama kesişmez.
 
+## Yapımdan gelen değişiklikler: zaman (merkez onayı, 13 Aralık; araç `tools/birlestir.py`, kararlar `tools/birlesim.json`, rapor `zaman/rapor.md`)
+
+Gerçek seslendirmeyle (çekim seçimi `vo/secim.json`, planlı sessizlikler `vo/plan.json`) film 637,15 sn. Aşağıdaki plan listesi tabloları model zamanında kalır; animatik `zaman/film.js`'ten (gerçek zaman, birleşmiş liste) kurulur.
+- **Sonuç:** 156 → 132 plan.
+  - Ortalama 4,83 sn, kanca dışında 4,96 sn; 9 sn üstü plan yok; ardışık aynı ölçek yok.
+  - Çapa 359, yani 10 sn'de 5,6.
+  - Kanca (P001–P010) değişmedi.
+- **Koşullar (merkez):**
+  - yalnız aynı mekân ve zaman birleşir;
+  - ölçek değişimi birleşen planın içinde, kelimeye bağlı itme ya da çekmeyle;
+  - ilk saniyeden hareket; eylemsiz en çok 4 sn;
+  - korunan çapalar: kefendir, ölenlere, sayım, sayıya, onda, Nika, Theodora, Theodora'yı, taç, ölmüş, yüzü, kadın, affet, Kapısı, cesarete, biner.
+- **Planlı sessizliklerde görüntü donmaz:** ışık, duman ya da kum sürer.
+
+### Birleşen planlar
+
+- **P011** = P011a + P011b (5.64 sn, yakın → geniş): aynı kum, aynı an: çelenk yakınından `yere`de kızların arkasına geri çekilme.
+- **P013** = P013a + P013b (5.90 sn, orta → yakın): kafesin önü, aynı an: `rüşvetle`de göğüs hizasına itme.
+- **P014** = P014 + P015 (7.63 sn, geniş → orta): aynı tribün: loca arkasından tribün dibine iniş (P014 tek başına 1,7 sn).
+- **P016** = P016 + P017 + P018 (8.36 sn, geniş → orta → geniş): tek yanal kayma: sağa giden Yeşil sırayı izleyip tribün dibindeki Maviye, oradan Mavilerin kafesine (P017 ve P018 zaten yanal kayma).
+- **P050** = P050 + P051 (5.21 sn, yakın → geniş): aynı sabah, Hipodrom girişi: kemerden `yüz`de tribünlere vinç.
+- **P053** = P053 + P054 (5.98 sn, yakın → ayrıntı): aynı parapet: `ikinci`de çentiğe itme (P054 tek başına 1,5 sn).
+- **P057** = P057 + P058 (6.86 sn, geniş → orta): aynı gece, aynı meydan: üç binadan bazilika cephesine kayma.
+- **P060** = P060 + P061 (5.49 sn, orta → yakın): aynı salon, aynı an: üç memurdan valinin göğüs hizasına itme; P062 ayrı kalır (üçü birden 9,2 sn).
+- **P066** = P066 + P067 (7.32 sn, geniş → orta): aynı sabah Hipodrom: tribünden loca merdivenine iniş.
+- **P077** = P077 + P078 (6.57 sn, orta → geniş → orta): konsey odası (P003'ün seti): kafiye adımı kesmeyle değil kamerayla, `kadın`da öne çıkış.
+- **P083** = P083a + P083b (6.11 sn, geniş → orta): aynı oda: Theodora'dan Jüstinyen'e itme.
+- **P095** = P095 + P096 (7.49 sn, orta → yakın): aynı saray odası: Belisarius'tan Jüstinyen'in omzu ve tunç kapıya kayma.
+- **P100** = P100 + P101 (5.79 sn, geniş → ayrıntı): Hipodromun öbür ucu, aynı an: `Kapısı`nda kemere itme.
+- **P102** = P102 + P103 (7.87 sn, orta → yakın): locadan parapetin üstünden aşağıdaki sıkışan kümeye iniş (aynı an); P103+P104 bakış değişimi (yerden tepeye) 2B'de kamerayla kurulamaz.
+- **P105** = P105 + P106 (7.54 sn, orta → ayrıntı): aynı eksen, aynı kum: H10'dan sonraki 0,9 sn sessizlikte tek ize itme.
+- **P109** = P109 + P110 (6.40 sn, geniş → orta): aynı yıkıntı, aynı gün; P111'i de almak 9,1 sn.
+- **P114** = P114 + P115 (7.84 sn, geniş → yakın): 537 açılış günü: kubbe altından kümenin içine iniş.
+- **P116** = P116 + P117 (6.56 sn, orta → geniş): aynı oda: Theodora'dan salona geri çekilme.
+- **P126** = P126 + P127 (6.34 sn, ayrıntı → yakın): aynı kodeks sayfası, kayıt sürüyor: kalem ucundan sayfaya geri çekilme.
+- **P131** = P131 + P132 (6.27 sn, geniş → orta): P132 zaten P131'in sağ yarısına itme.
+- **P136** = P136 + P137 (7.95 sn, orta → geniş): P137 zaten P136'dan geri çekilme.
+- **P138** = P138 + P139 (8.57 sn, ayrıntı → orta): P139 zaten mozaikten geri çekilme.
+- **P141** = P141a + P141b (6.04 sn, geniş → orta): tek cümle (K02), aynı sur: yanal takip.
+- **P144** = P144a + P144b (5.12 sn, geniş → orta): P144a zaten sayfaya itme ile biter.
+
+### Bölünen plan
+
+- **P150** → P150a (yakın, 4.52 sn) + P150b (geniş, bitiş ekranı, 5.28 sn); kesme `biner`in 0,8 sn sonrası: 9,8 sn: soru (iskele yakını) ve bitiş ekranı (gece liman, geniş) ayrı plan. P150b'de sözcüksüz eylem 2,6 sn'de (gece limanda son gemi fenerinin ışığı suya düşer), eylemsiz 4 sn'yi aşmasın diye.
+
+### 3 sn altında kalan planlar
+
+Hepsinin gerekçesi birleşme koşullarından birine dayanıyor.
+
+- **P019a** (2.36 sn): ad anı ve kurdele (C4 #4: adın anı tek başına); komşular tribün (P018) ve Gizli Tarih kaydı (P019b, C4 #4 ayrı plan).
+- **P042** (2.65 sn): komşular SAYFA (P041) ve 1 NİSAN 527 damgası (P043: zaman sıçraması).
+- **P070** (2.74 sn): HYPATİOS-EV; komşular Hipodrom (P069) ve saray avlusu (P071): mekân sıçraması.
+- **P111** (2.68 sn): P109+P110+P111 9,1 sn; arkası P112 sayfa çevrilmesi (537 damgası).
+- **P112** (2.36 sn): iki zaman sıçraması arasında: önde sayfa çevrilir (27 ARALIK 537), arkada BUGÜN sayfası.
+- **P134** (2.43 sn): önde sayfa çevrilir (bin yıl), arkada 1623 damgası.
+
+### Atılan çapalar
+
+Kural: ilk çapa ≥ 0,5 sn, çapa arası ≥ 0,6 sn, son çapa ile kesme arası ≥ 0,7 sn. Eylem atılmaz, kelimeye bağlanmadan kamera hareketinin içinde kalır; korunan sözcük atılmaz.
+
+- P014 `şehirde` (@0.28): ilk çapa 0.28.
+- P019b `sahneyi` (@0.29): ilk çapa 0.29.
+- P025 `anlatıyor` (@1.98): çapa arası 0.40 (kitapta–anlatıyor).
+- P035 `değil` (@3.24): çapa arası 0.56 (Theodora–değil).
+- P040 `bırakan` (@0.60): çapa arası 0.52 (bırakan–kadın).
+- P040 `evlenebilir` (@2.80): çapa arası 0.56 (senatörle–evlenebilir).
+- P043 `Nisan` (@0.36): ilk çapa 0.36.
+- P050 `kişi` (@3.79): çapa arası 0.48 (yüz–kişi).
+- P057 `Ayasofya'yı` (@4.60): çapa arası 0.39 (eski–Ayasofya'yı).
+- P060 `gitmesini` (@1.26): çapa arası 0.58 (üç–gitmesini).
+- P063 `Belisarius` (@2.73): çapa arası 0.55 (general–Belisarius).
+- P066 `sekiz` (@0.36): ilk çapa 0.36.
+- P070 `imparatorun` (@1.34): çapa arası 0.48 (eski–imparatorun).
+- P073 `yok` (@0.38): ilk çapa 0.38.
+- P077 `söz` (@5.30): çapa arası 0.32 (kadın–söz).
+- P081 `hükümdar` (@2.58): kesmeye 0.64.
+- P083 `imparatoriçe` (@0.44): ilk çapa 0.44.
+- P083 `zor` (@5.47): kesmeye 0.64.
+- P086 `gelince` (@0.37): ilk çapa 0.37.
+- P089 `kronikçiye` (@0.36): ilk çapa 0.36.
+- P097 `molozun` (@4.60): çapa arası 0.56 (kül–molozun).
+- P098 `kapalı` (@3.16): kesmeye 0.68.
+- P100 `gören` (@0.40): ilk çapa 0.40.
+- P105 `kaynaklar` (@0.48): ilk çapa 0.48.
+- P109 `inşaat` (@4.92): çapa arası 0.40 (yeni–inşaat).
+- P112 `beş` (@1.08): çapa arası 0.40 (Aralık–beş).
+- P112 `açılan` (@2.00): kesmeye 0.36.
+- P116 `göreve` (@4.78): çapa arası 0.49 (memurlar–göreve).
+- P119 `yazıyor` (@1.31): çapa arası 0.57 (üç–yazıyor).
+- P121 `anlatan` (@3.03): çapa arası 0.49 (kızı–anlatan).
+- P122 `kitapta` (@0.34): ilk çapa 0.34.
+- P129 `kez` (@1.71): çapa arası 0.55 (olayı–kez).
+- P131 `bu` (@1.14): çapa arası 0.55 (kitabında–bu).
+- P131 `beş` (@3.56): çapa arası 0.56 (kitapta–beş).
+- P134 `süre` (@1.98): kesmeye 0.45.
+- P135 `yazması` (@0.37): ilk çapa 0.37.
+- P135 `altı` (@3.20): çapa arası 0.54 (baskı–altı).
+- P136 `çizdi` (@6.95): çapa arası 0.55 (aynı–çizdi).
+- P142 `dostu` (@0.32): ilk çapa 0.32.
+- P144 `yan` (@3.80): çapa arası 0.48 (tiranla–yan).
+- P145 `iğne` (@3.16): çapa arası 0.40 (ince–iğne).
+- P146 `satır` (@1.52): çapa arası 0.44 (tek–satır).
+- P148 `kaldı` (@1.17): çapa arası 0.24 (kız–kaldı).
+- P149 `altında` (@3.24): çapa arası 0.56 (iki–altında).
+- P150a `gemiye` (@3.12): çapa arası 0.36 (gemiye–biner).
+
 ## Sayım (Python, bu dosyanın tablolarından)
 
 Bu tur Python ile bu dosyanın plan tablolarından yeniden sayıldı: Başlangıç ve Süre sütunları, Kamera sütunundaki "yavaşla / durak x → `sözcük` y" çapaları (y = plan başından saniye), P150'nin sessiz olayı; ekran yazısı çapaları dışarıda. Tablo değerleri bir ondalıklıdır; süre değerleri (en uzun plan, 3 sn altı) değişmediği için r6'nın model değerleri korundu. Pencereler 0'dan 5 sn adımla, sonu filmin içinde kalan 10 sn'lik pencereler (157 pencere; r6 son yarım pencereyi de sayıp 158 yazıyordu).

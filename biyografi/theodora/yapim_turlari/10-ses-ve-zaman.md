@@ -71,3 +71,21 @@ Tarih: 13 Aralık 2026. Seslendirme merkezden geldi (commit 4b917ae3; 12 bölüm
   - Bu boşluklarda görüntü donmayacak: ışık, duman ya da kum sürecek.
 - **Düzey:** H11 `[softly]` cümlesi bölümün medyan sesli düzeyine çekildi (+5,5 dB; `plan.json` `esitle`, tavan +9 dB). L04 `[softly]` düşüşü yalnız 1,4 dB: kapanış sorusu yumuşak kalsın diye eşitlenmedi.
 - **Süre:** film 637,15 sn (10:37), anlatım 632,15 sn.
+
+## Plan birleştirme (merkez onayı, 13 Aralık)
+- **Hat:**
+  - `tools/birlestir.py` `zaman/planlar.json`'u ve `tools/birlesim.json`'daki kararları okuyor, birleşmiş listeyi `zaman/film.json` ve `zaman/film.js`'e (`window.FILM`) yazıyor; rapor `zaman/rapor.md`'de.
+  - `zaman/planlar.json` cekim.md'nin planlarını ham hâliyle tutmaya devam ediyor; kanca sayfası onu kullanıyor.
+- **Sonuç:**
+  - 156 → 132 plan. 24 birleşme, P150 bölündü.
+  - Ortalama 4,83 sn, kanca dışında 4,96 sn; 9 sn üstü plan yok; ardışık aynı ölçek yok.
+  - Çapa 359 (10 sn'de 5,6); 45 çapa seyreltildi.
+- **3 sn altında kalan 6 plan:**
+  - P019a: ad anı ve kurdele.
+  - P042, P070, P111, P112, P134: mekân ya da zaman sıçramasıyla çevrili.
+  - Hepsinin gerekçesi cekim.md'de.
+- **İki teknik ret:**
+  - P103+P104 birleşmedi: yerden tepeye bakış değişimi 2B'de kamerayla kurulamıyor. P103 locadan aşağı inişle P102'ye katıldı.
+  - P109+P110+P111 birleşmedi: toplamı 9,1 sn.
+- **Bitiş kartı:** P150b'de eylemsiz 5,3 sn kalıyordu. Sözcüksüz bir eylem eklendi: 2,6 sn'de fener ışığı suya düşüyor.
+- **cekim.md:** "Yapımdan gelen değişiklikler: zaman" bölümü her birleşmeyi ve atılan her çapayı tek satırla yazıyor.
