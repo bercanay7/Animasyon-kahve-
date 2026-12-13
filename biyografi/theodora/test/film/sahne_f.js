@@ -192,7 +192,7 @@ function F_locaOn(R, t, o = {}) { const { py, x0, x1, ox0, ox1 } = F_LY;
   F_ortu(R, ox0, ox1, py + 26, py + 250, t, o.ortuV ?? .7, o.ortuB ?? 0); }
 // aşağıdaki küme (yakın kadrajın altında, sırtı bize: başlar locaya dönük)
 function F_kumeAlt(R, t, o = {}) { R.kat(6, 1.1, .5); for (const [y, s, th, x0, x1] of [[1130, 44, 71, -300, 2200], [1260, 58, 72, -400, 2300]]) F_kume(R, { y, x0, x1, s, tohum: th, t, burun: 0, yj: 1.2, ...o }); }
-pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = ey(st, 'cezalandirmayacak', .5), af = ey(st, 'affedilecek', .7, E.io2), { py, kx, kw, kh, jx } = F_LY;
+pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = ey(st, 'cezalandirmayacak', .3, E.out3), af = ey(st, 'affedilecek', .7, E.io2), { py, kx, kw, kh, jx } = F_LY;
   R.havuz(kx - 120, 380, 1100, { kar: .45, isi: .12 + .06 * ym, renk: '255,228,184' }); R.kenarIsik({ katlar: [3], d: 4, r: 900, a: .5, x: 300, y: 200 });
   F_locaYakin(R, t, { taht: true });
   R.kat(3, 1, .7); const S = 1300, k = D_just(R, { x: jx, y: py + 930, boy: S, f: 1, basEgim: lerp(0, .1, ym) + .01 * Math.sin(t * .9), egim: .01 * Math.sin(t * .7) }, { bant: 1, tas: .14, isik: .3 });   // profil + diadem (okre bant, koyu taş)
@@ -200,7 +200,7 @@ pf('P068', (R, st) => { const t = st.t, ym = ey(st, 'yemin', .5, E.out3), cz = e
   F_yen(R, kx + kw / 2 - 6, by - kh * .3, 54, 260, 2.75, { pay: 3 }); F_yen(R, kx - kw / 2 - 2, by - kh * .4, 60, 140, 2.6, { pay: 3 });   // iki kol soldan (gövdeden) gelir; uzak kolun yeni kitabın ardında, yalnız ağzı sağ kenarda   // iki kol sağdan (gövdeden) gelir, yen ağızları kitabın iki yanında
   F_locaOn(R, t);
   R.kat(5, 1, .6); F_kitap(R, kx, by, kw, kh, .85);
-  F_kumeAlt(R, t, { dalga: lerp(.7, .05, af), kalk: cz, sopa: .3, sopaU: lerp(1, .15, af) });
+  F_kumeAlt(R, t, { dalga: lerp(lerp(.45, .7, cz), .05, af), kalk: 1.5 * cz, sopa: .3, sopaU: lerp(lerp(.6, 1, cz), .15, af) });   /* `cezalandırmayacak`ta başlar kalkar, sopalar yükselir, dalga artar */
 }, { yemin: [700, 340, 460, 340], cezalandirmayacak: [0, 860, 1920, 220], affedilecek: [0, 760, 1920, 320] },
   [[0, { x: 940, y: 480, z: 1.14 }], ['@yemin-0.35', { x: 942, y: 484, z: 1.16 }], ['@yemin', { x: 942, y: 485, z: 1.162 }, E.out3], ['@cezalandirmayacak', { x: 950, y: 510, z: 1.17 }], ['@cezalandirmayacak+0.5', { x: 951, y: 512, z: 1.172 }, E.out3], ['@affedilecek-0.6', { x: 954, y: 518, z: 1.2 }, E.io2], ['@affedilecek', { x: 955, y: 520, z: 1.202 }, E.lin], [1, { x: 958, y: 524, z: 1.235 }, E.lin]]   /* yemin sonrası donukluk (merkez v5): sözcükler arasında yavaş itme */);
 
