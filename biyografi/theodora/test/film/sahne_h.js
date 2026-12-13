@@ -328,9 +328,21 @@ pf('P102', (R, st) => { const t = st.t, lt = fT(t) - st.at, ju = ey(st, 'justiny
 const H_KUM = (() => { const ek = [[535, 575, 5, 501], [725, 572, 6, 502], [915, 578, 5, 503], [1105, 571, 6, 504], [1295, 576, 5, 505], [345, 640, 5, 506], [1430, 600, 6, 507],
     [535, 812, 5, 508], [765, 808, 6, 509], [1040, 812, 5, 510], [1300, 806, 6, 511], [470, 660, 4, 512], [1300, 660, 4, 513]].map(([x, y, n, th]) => ({ ...HIPO.kume(x, y, n, 9.2, th), x }));
   return [...KUMELER, { ...ORTA, x: 900 }, ...ek]; })();
+// tribün kalabalığı (HIPO.tepe 'dolu' ile aynı üretim; v2: katliamda tribünler de dalgalarla ize döner, arena öbekleri tek başına kalmaz)
+const H_TRIB = (() => { const g = HIPO.G, kx = g.cx + 60, fig = [];
+  for (let k = 0; k < 6; k++) for (const yan of ['arka', 'kavis', 'on']) for (const F of figurSirasi(HIPO.siraPts(k, yan, g), 7 * (yan === 'on' ? 1.15 + k * .06 : 1 - k * .03), 100 + k * 7 + (yan === 'arka' ? 0 : yan === 'on' ? 50 : 90), { sik: 2.0 + ((k * 7 + 3) % 4) * .3, yj: 1.1, bas: true, bosluk: .26, kol: .05 })) { if (yan === 'arka' && Math.abs(F.x - kx) < 90) continue; fig.push(F); }
+  return fig; })();
+function H_tribunTepe(R, t, w) { const g = HIPO.G; R.kat(3, 1, .5);
+  H_TRIB.forEach((F, i) => { const dl = F.x < 700 ? 0 : F.x < 1110 ? 1 : 2, u = clamp((fT(t) - w[dl] - (i % 9) * .01) / .46);
+    if (u <= 0) { R.ton(F.P, .2, 1, { kenar: false }); return; }
+    H_cukur(R, [F.P], E.out2(clamp(u * 1.4)), .4, 1.2); if (u < 1) { const sy = 1 - E.io2(u); R.ton(yolMat(F.P, new DOMMatrix([1, 0, 0, sy, 0, F.y - F.y * sy])), .2, 1, { kenar: false }); } });
+  for (let k = 0; k < 6; k++) for (const yan of ['arka', 'kavis', 'on']) { const pts = HIPO.siraPts(k, yan, g), rr = rng(300 + k * 3 + yan.length), parca = []; let cur = []; const dense = [];   /* basamak kenarları (HIPO.tepe ile aynı) */
+    for (let i = 0; i < pts.length - 1; i++) { const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 40)); for (let j = 0; j < n; j++) dense.push([lerp(x0, x1, j / n), lerp(y0, y1, j / n)]); } dense.push(pts[pts.length - 1]);
+    for (const [x, y] of dense) { if (rr() < .09 && cur.length > 2) { parca.push(cur); cur = []; continue; } cur.push([x, y + 3 + (rr() - .5) * 3]); } if (cur.length > 1) parca.push(cur);
+    for (const c of parca) { R.cizgi(H_P.poly(c.map(([x, y]) => [x, y + 2]), false), 5.5, .2, .75); R.cizgi(H_P.poly(c.map(([x, y]) => [x, y - 2]), false), 2, .82, .7); } } }
 pf('P104', (R, st) => { const t = st.t, w = ['gore', 'gun', 'binden'].map(a => E_(st, a));
   R.havuz(760, 420, 1100, { kar: .38, isi: .1, renk: '255,226,180' }); R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
-  HIPO.tepe(R, t, { tribun: 'dolu', p1: true });
+  HIPO.tepe(R, t, { tribun: 'yok', p1: true }); H_tribunTepe(R, t, w);
   H_KUM.forEach((K, i) => { const dl = K.x < 700 ? 0 : K.x < 1110 ? 1 : 2, u = clamp((fT(t) - w[dl] - ((i * 37) % 7) * .012) / .46); KAGIT.yat(R, K.paths, K.taban, u, { izKat: 1, ustKat: 4, vIz: H_IZV, izCizgi: .2 }); if (u > 0) { R.kat(1, 1, 0); H_cukur(R, K.paths, E.out2(clamp(u * 1.4)), H_IZV, 2.5); } });   /* iz: koyu çöküntü (yatan kâğıt kat 4'te üstünde kalır) */
   R.kat(5, 1, 0); HIPO.kumTozu(R, t * .5, 420, 800, .25);
 }, { gore: [180, 330, 560, 520], gun: [700, 330, 520, 520], binden: [1180, 330, 620, 520] },
@@ -367,24 +379,33 @@ pf('P105', (R, st) => { const t = st.t, lt = fT(t) - st.at, KY = H_soz(st, 'kayn
 // `bakıyorum`da şerit harita boyunca soldan sağa uzar ve bütün şehri kat eder (~1,0 sn); `onda`da şeritteki her onuncu figür yatar (tek dalga), yerinde taban izi kalır.
 // H11'den sonraki 1,2 sn sessizlikte yalnız çok yavaş kamera ve kum tozu: hareket en aza iner ama donmaz.
 const H_SERIT = figurSirasi([[-120, 842], [2040, 842]], 14.5, 4407, { sik: 2.7, yj: 1.8 });
-function H_harita(R) {
+// v2: yarımadanın ucu doğuya (sağa); kara (koyu) ile su (açık) tonla ayrı; kara surları kalın ve kuleli bant, sur ötesinde de kara sürer (direk + bez okunmasın)
+const H_HARITA = { kara: [[90, 50], [1640, 50], [1615, 190], [1650, 300], [1655, 395], [1540, 470], [1260, 545], [960, 600], [700, 640], [420, 680], [90, 700]],
+  halic: [[1660, 225], [1480, 205], [1200, 178], [930, 168], [740, 182], [640, 202], [740, 222], [960, 238], [1240, 272], [1470, 300], [1660, 318]],
+  sehir: [[630, 210], [740, 222], [960, 238], [1240, 272], [1470, 300], [1650, 318], [1655, 395], [1540, 470], [1260, 545], [960, 600], [700, 640], [575, 652], [585, 480], [600, 330]],
+  asya: [[1730, 50], [1830, 50], [1830, 740], [1700, 740], [1690, 560], [1745, 420], [1705, 250], [1735, 120]],
+  sur: [[630, 206], [600, 330], [585, 480], [572, 655]] };
+function H_harita(R) { const M = H_HARITA;
   R.kat(0, .5, 0); R.ton(H_P.rect(-800, -600, 3600, 2400), .86, 1, { kenar: false });
-  // deniz (Marmara, Haliç, Boğaz): ince dalga çizgileri
-  R.ton(H_P.rect(90, 50, 1740, 690), .9, 1, { kw: 4 }); { const r = rng(107); for (let i = 0; i < 70; i++) { const x = 120 + r() * 1680, y = 70 + r() * 650; R.cizgi(H_P.sp([[x, y], [x + 14, y - 4], [x + 28, y]], false, .8), 1.4, .7, .45); } }
-  // karşı kıyı (Galata) ve yarımada
-  R.ton(H_P.sp([[1000, 50], [1830, 50], [1830, 190], [1600, 220], [1350, 170], [1150, 120]], true, .6), .6, 1, { kw: 3 });
-  const yar = H_P.sp([[300, 150], [520, 170], [760, 230], [1000, 250], [1240, 300], [1460, 330], [1640, 400], [1600, 470], [1380, 540], [1080, 600], [760, 640], [480, 670], [330, 660], [310, 420]], true, .5);
-  R.ton(yar, .56, 1, { kw: 4 }); R.cizgi(H_P.sp([[300, 150], [520, 170], [760, 230], [1000, 250], [1240, 300], [1460, 330], [1640, 400], [1600, 470], [1380, 540], [1080, 600], [760, 640], [480, 670], [330, 660]], false, .5), 3, .5, .6);   // deniz surları (ince)
-  R.klipYol(yar); { const r = rng(207); for (let i = 0; i < 260; i++) { const x = 330 + r() * 1300, y = 170 + r() * 490, w = 10 + r() * 22, h = 8 + r() * 14; R.ton(H_P.rect(x, y, w, h), .44 + r() * .08, .9, { kenar: false }); } } R.klipBitir();   // mahalle dokusu
-  // kara surları (batı): kalın çizgi + kare kuleler
-  R.cizgi(H_P.sp([[300, 140], [270, 300], [282, 480], [320, 680]], false, .7), 8, .3, .9); for (let i = 0; i < 5; i++) { const u = i / 4, x = lerp(296, 312, u) - 20 * Math.sin(u * Math.PI), y = lerp(150, 670, u); R.ton(H_P.rect(x - 9, y - 9, 18, 18), .3, 1, { kenar: false }); }
-  // Hipodrom (doğu ucunda küçük U)
-  R.ton(H_P.P(q => { q.moveTo(1300, 455); q.lineTo(1430, 455); q.arc(1430, 480, 25, -Math.PI / 2, Math.PI / 2); q.lineTo(1300, 505); q.closePath(); }), .5, 1, { kw: 2 }); R.ton(H_P.rect(1320, 477, 100, 6), .4, 1, { kenar: false });
-  R.sis(.12, '236,226,204');
+  R.ton(H_P.rect(90, 50, 1740, 690), .88, 1, { kw: 4 });   // su (Marmara, Haliç, Boğaz)
+  { const r = rng(107); for (let i = 0; i < 90; i++) { const x = 120 + r() * 1680, y = 70 + r() * 650; R.cizgi(H_P.sp([[x, y], [x + 14, y - 4], [x + 28, y]], false, .8), 1.6, .66, .55); } }
+  R.ton(H_P.sp(M.kara, true, .35), .6, 1, { kw: 4 }); R.ton(H_P.sp(M.asya, true, .35), .6, 1, { kw: 4 });   // Avrupa yakası (Trakya + Galata + yarımada), Asya yakası
+  R.ton(H_P.sp(M.halic, true, .5), .88, 1, { kw: 3 }); { const r = rng(117); for (let i = 0; i < 14; i++) { const x = 760 + r() * 860, y = 205 + r() * 50 + (x - 760) * .06; R.cizgi(H_P.sp([[x, y], [x + 12, y - 3], [x + 24, y]], false, .8), 1.4, .66, .5); } }   // Haliç
+  const sehir = H_P.sp(M.sehir, true, .3); R.ton(sehir, .52, 1, { kenar: false });
+  R.klipYol(sehir); { const r = rng(207); for (let i = 0; i < 300; i++) { const x = 600 + r() * 1060, y = 200 + r() * 450, w = 10 + r() * 20, h = 8 + r() * 12; R.ton(H_P.rect(x, y, w, h), .4 + r() * .08, .9, { kenar: false }); } } R.klipBitir();   // mahalle dokusu (sur içinde)
+  // kara surları: kalın bant + kuleler (Haliç'ten Marmara'ya)
+  R.cizgi(H_P.sp(M.sur, false, .6), 26, .3, 1); R.cizgi(H_P.sp(M.sur, false, .6), 10, .44, 1);
+  for (let i = 0; i < 9; i++) { const u = i / 8, k = Math.min(2, Math.floor(u * 3)), v = u * 3 - k, [x0, y0] = M.sur[k], [x1, y1] = M.sur[k + 1], x = lerp(x0, x1, v), y = lerp(y0, y1, v); R.ton(H_P.rect(x - 19, y - 14, 38, 28), .28, 1, { kw: 2 }); }
+  // Hipodrom (doğu ucunda, Marmara yakasında küçük U) ve tek kubbe yok (simge riski)
+  R.ton(H_P.P(q => { q.moveTo(1230, 440); q.lineTo(1340, 440); q.arc(1340, 462, 22, -Math.PI / 2, Math.PI / 2); q.lineTo(1230, 484); q.closePath(); }), .66, 1, { kw: 2 }); R.ton(H_P.rect(1248, 459, 84, 6), .48, 1, { kenar: false });
+  R.sis(.08, '236,226,204');
 }
+// künye şeridi (P105'teki tek fiş; P107'nin sol üstünde kalır, "bu sayıya" denirken sayı ekranda)
+function H_fis(R, cx, cy, sc = 1, a = 1, rot = -.025) { const fw = 600 * sc, fh = 118 * sc, c = Math.cos(rot), s = Math.sin(rot), Q = [[-fw / 2, -fh / 2], [fw / 2, -fh / 2], [fw / 2, fh / 2], [-fw / 2, fh / 2]].map(([u, v]) => [cx + u * c - v * s, cy + u * s + v * c]);
+  R.ton(H_P.poly(Q), .9, a, { kw: 4 }); R.yazi('30.000+  ·  35.000  ·  50.000', cx, cy + 4 * sc, 70 * sc, .14, { font: `400 ${Math.round(70 * sc)}px "Bebas Neue"`, rot, a }); }
 pf('P107', (R, st) => { const t = st.t, bk = clamp((fT(t) - E_(st, 'bakiyorum')) / 1.0), O = E_(st, 'onda');
   R.palet('krem'); R.havuz(960, 480, 1400, { kar: .26, isi: .08, renk: '255,232,196' });
-  H_harita(R);
+  H_harita(R); R.kat(1, 1, .5); H_fis(R, 420, 120, .78);
   const xs = lerp(-140, 2060, E.out2(bk)); R.kat(3, 1, .6);
   H_SERIT.forEach((F, i) => { if (F.x > xs) return; const u = i % 10 === 6 ? clamp((fT(t) - O + .04) / .5) : 0;
     if (u > 0) KAGIT.yat(R, [F.P], [F.x, F.y], u, { izTaban: true, iz: HIPO.tabanIz(F.x, F.y - 3, F.w * 1.05, 8, i), izKat: 2, ustKat: 3, vIz: .7, yan: .15 }); else { R.kat(3, 1, .6); R.koyu(F.P, { pay: 2, payA: .4 }); } });
