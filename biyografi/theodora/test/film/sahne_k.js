@@ -308,7 +308,7 @@ pf('P140', (R, st) => { const t = st.t, me = ey(st, 'meshur', .55, E.out3), be =
     K_ust(R, P.ell(cx - 9, ty - 10, 8, 5, -.5), 'rgb(240,226,236)', .7 * (1 - be) * (.5 + .5 * me)); }
 }, { meshur: [60, 200, 640, 620], belki: [910, 700, 100, 90] },
   [[0, { x: 960, y: 560, z: 1.0 }], [1, { x: 960, y: 590, z: 1.08 }, E.lin]],
-  { ust: (ctx, st) => { const s0 = K_soz('P140', 'sözü'); K_alinti(ctx, 'hükümdarlık güzel bir kefendir', 960, 250, st.t, s0, s0 + 3.9, { koyu: true, px: 84 }); } });
+  { ust: (ctx, st) => { const s0 = K_soz('P140', 'sözü'); K_alinti(ctx, 'Hükümdarlık güzel bir kefendir.', 960, 250, st.t, s0, s0 + 3.9, { koyu: true, px: 84 }); } });
 
 // ── Sicilya: kuşatılmış ada şehri. Kaya taban, sur (geniş alçak dişler; direk yok), kuleler, çatılar; sağ uçta sur denize iner (liman) ──
 function K_sur(R, t, o = {}) { const P = K_P;
@@ -347,7 +347,7 @@ pf('P141', (R, st) => { const t = st.t, yz = ey(st, 'yuz', 1.3, E.out2), ti = ey
   R.kat(5, 1.15, .3); for (const [x, y, s, f, dx, dy] of K_GEM) GEMI.ciz(R, x + dx * yz, y + dy * yz, s, t, { f, pay: 2, yelkenV: .7, gevsek: .9 }); R.sis(.3, '200,184,156');
 }, { yuz: [100, 520, 1100, 520], tiran: [1380, 320, 160, 130], kacmayi: [1420, 320, 220, 120] },
   [[0, { x: 960, y: 560, z: 1.0 }], [K_k('P141', 3.1), { x: 1006, y: 540, z: 1.06 }, E.lin], [K_k('P141', 3.7), { x: 1480, y: 450, z: 3.3 }, E.io2], ['@kacmayi', { x: 1482, y: 450, z: 3.31 }, E.lin], [1, { x: 1530, y: 452, z: 3.38 }, E.lin]],
-  { tr: { type: 'zaman', dur: .6 }, ust: (ctx, st) => { const s0 = K_soz('P141', 'önce'); K_damga(ctx, ['Sicilya', 'MÖ 403 dolayı'], 330, 150, st.t, s0, s0 + 2.0); /* `önce`de basılır (yıl sözü), itme tiranı sol üste getirmeden söner */ } });
+  { tr: { type: 'zaman', dur: .6 }, ust: (ctx, st) => { const s0 = K_soz('P141', 'yıl'); K_damga(ctx, ['Sicilya', 'MÖ 403 dolayı'], 330, 150, st.t, s0, s0 + 2.0); /* sol üst açık gök (gemiler sol altta, tiran sağda); `yıl`da basılır, itme kuleyi yazının altına getirmeden söner */ } });
 
 // ═══ P142 (588,77; 5,72 sn) yakın, doruğun kafiyesi: nesne yakını; sur taşı, tiranın düz yüzlü kalkanı, kadrajın sağ kenarında pelerinin kenarı (rüzgârda; beden ve baş kadraj dışında).
 // İlk saniyeden dostun gölgesi soldan sur taşına düşer ve kalkana doğru uzar (`dostu` çapası atıldı; dost görünmez); `söylüyor`da alçak güneş çekilir, kalkanın yüzü gölgeye girer (orta);
