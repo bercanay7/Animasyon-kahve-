@@ -235,7 +235,7 @@ pf('P069', (R, st) => { const t = st.t, lt = t - st.at, bs = ey(st, 'baska', .7,
   { ust: (ctx, st) => { const N = E_(st, 'hypatios'); if (st.t < N) return; F_yazi(ctx, st.t - N); } });
 
 // HİPATYOS! (NİKA! ile aynı biçim ve konum: üst orta, Bebas 180 px, büyükten oturur; alt banda değil). P069'da `Hypatios`tan başlar, P070'in ilk 0,45 sn'sinde söner (toplam ~2 sn)
-function F_yazi(ctx, d) { const u = clamp(d / .18), a = d < 1.6 ? 1 : clamp(1 - (d - 1.6) / .42); if (a <= 0) return; ctx.save(); ctx.translate(960, 200); const sc = lerp(1.25, 1, E.out2(u)); ctx.scale(sc, sc); etiket(ctx, 'Hipatyos!', 0, 0, u * a, { px: 180, align: 'center', golge: 'rgba(0,0,0,.65)', ls: 10 }); ctx.restore(); }
+function F_yazi(ctx, d) { const u = clamp(d / .18), a = d < 1.6 ? 1 : clamp(1 - (d - 1.6) / .42); if (a <= 0) return; ctx.save(); ctx.translate(960, 200); const sc = lerp(1.25, 1, E.out2(u)); ctx.scale(sc, sc); etiket(ctx, 'Hypatios!', 0, 0, u * a, { px: 180, align: 'center', golge: 'rgba(0,0,0,.65)', ls: 10 }); ctx.restore(); }
 // P070 (282,33; 2,74 sn) orta: HYPATİOS-EV (iki planın birincisi). Yan duvarda nişte kandil (kemer ortasında asılı kandil yok).
 // `eski`de siluet ve cübbe karanlıktan ışığa çıkar (ad ilk geçtiğinde imza; etiket yok); `imparatorun` (çapa atıldı; sözcüksüz 1,5 sn) arkasındaki duvara eski bir imparatorun gölgesi düşer (P029 işareti)
 pf('P070', (R, st) => { const t = st.t, es = ey(st, 'eski', .5), ip = ey(st, 'imparator', .35, E.io2);
