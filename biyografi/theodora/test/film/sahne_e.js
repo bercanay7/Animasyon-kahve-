@@ -283,9 +283,13 @@ pf('P050', (R, st) => { const t = st.t, lt = t - st.at, sa = ey(st, 'sali', .6, 
   const ag = E_kemer(ax - aw / 2, ay, aw, au); R.ton(ag, .78, 1, { kw: 3 }); R.klipYol(ag); R.ton(E_P.rect(ax - aw, au - 20, aw * 2, 260), .58, 1, { kenar: false }); { const fig = []; for (let k = 0; k < 4; k++) for (const F of figurSirasi([[ax - aw, au + 20 + k * 40], [ax + aw, au + 20 + k * 40]], 8, 60 + k, { sik: 2, yj: .4, bas: true })) fig.push(F); for (const F of fig) R.ton(F.P, .44, 1, { kenar: false }); }
   R.ton(E_P.rect(ax - aw, au + 200, aw * 2, 400), .76, 1, { kenar: false });
   // iki araba geçer (tekerlek: düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok)
-  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.25 - i * .25), xx = lerp(ax - aw + 20, ax + aw + 340, u), yy = ay - 6; if (u <= 0 || u >= 1) continue;
-    R.koyu({ l: [E_P.ell(xx, yy - 62, 62, 62), E_P.poly([[xx - 70, yy - 150], [xx + 90, yy - 150], [xx + 120, yy - 92], [xx - 60, yy - 88]])] }, { pay: 2, payA: .4 });   /* araba kasası + tekerlek (atlar kemerin ötesinde geçmiş; ok çizilmez: top namlusu okunuyordu) */
-    const an = t * 2 * TAU, wx = xx, wy = yy - 62; D_ust(R, E_P.ell(wx + Math.cos(an) * 30, wy + Math.sin(an) * 30, 6, 6), R.renk(.6));   /* tekerlek kenar çentiği: ≤ 2 dönüş/sn */ E_toz(R, xx - 160, yy, 420, 120, .7 * (1 - u * .3), .6, t, 50 + i, .82); }
+  // iki araba geçer (Neon v6: kadrajın altında kesilen köşeli kasa koyu leke okunuyordu). Araba küçük ve kemerin içindeki kumda, tamamı kadrajda:
+  // tekerlek (düz disk + kenar çentiği, ≤ 2 dönüş/sn; tel yok), yuvarlak önlü alçak kasa, içinde öne eğik arabacı. Ok çizilmez (top namlusu okunuyordu)
+  if (gu > 0 && gu < 1) for (let i = 0; i < 2; i++) { const u = clamp(gu * 1.25 - i * .25), sc = .62, xx = lerp(ax - aw - 60, ax + aw + 160, u), yy = au + 352; if (u <= 0 || u >= 1) continue;
+    E_toz(R, xx - 150 * sc, yy, 380 * sc, 90, .6 * (1 - u * .3), .6, t, 50 + i, .82);
+    D_kisi(R, { ...E_ER, x: xx - 18 * sc, y: yy - 92 * sc, boy: 210 * sc, f: 1, egim: .32 });   /* arabacı: kasanın içinde, öne eğik */
+    R.koyu({ l: [E_P.ell(xx - 10 * sc, yy - 48 * sc, 48 * sc, 48 * sc), E_P.sp([[xx - 62 * sc, yy - 60 * sc], [xx - 60 * sc, yy - 112 * sc], [xx + 30 * sc, yy - 128 * sc], [xx + 78 * sc, yy - 96 * sc], [xx + 74 * sc, yy - 56 * sc]], true, .7)] }, { pay: 2, payA: .4 });
+    const an = t * 2 * TAU, wx = xx - 10 * sc, wy = yy - 48 * sc; D_ust(R, E_P.ell(wx + Math.cos(an) * 26 * sc, wy + Math.sin(an) * 26 * sc, 5, 5), R.renk(.6)); }
   R.klipBitir(); R.cizgi(ag, 12, .34, 1);
   // saçak: kemerin üstünde, direksiz; sarılı rulo soldan sağa açılır, üç sarkma (yatay bant; dikey çıta yok)
   R.kat(3, 1, .6); { const x0 = ax - 260, x1 = ax + 260, yb = au - 70, xr = lerp(x0 + 30, x1, sa), sw = Math.sin(t * 2.4) * 6 * sa;
