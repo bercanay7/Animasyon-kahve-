@@ -46,3 +46,7 @@ Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un i
 2. **Giriş:** `HOME=/tmp/claude-0/agy/agy_home agy login --no-browser`. Basılan bağlantı kullanıcıya verilir. Kullanıcının getirdiği tek kullanımlık kod beklenen sürecin girdisine yazılır (FIFO). Kod PKCE'li olduğu için doğrulayıcı olmadan işe yaramaz; şifre ya da kalıcı anahtar sohbete hiç yazdırılmaz.
 3. `agy login --status` → "Google AI Pro" görülmeli.
 - Giriş bilgisi depoya girmez (`/tmp/claude-0/agy/agy_home`).
+
+## Theodora turlarından (13 Aralık)
+- Neon hareketli kamerada (itme, paralaks) küme ya da figür **sayımında** yanılıyor: kanca v6'da "kümeler zıplıyor" dedi, kareler aynı yerde. Sayım ve konum iddiaları her zaman kare dizisiyle doğrulanır.
+- Aynı bulgu üç turda tekrar ederse çözüm değil yöntem değiştirilir (iz: oval → yırtık kenar → figür siluetinin boşluğu).

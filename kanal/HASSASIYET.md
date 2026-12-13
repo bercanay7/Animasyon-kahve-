@@ -75,3 +75,6 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Söz–görüntü çelişkisi de hassasiyettir:** anlatım "oturuyor" derken ayaktaki figür izleyiciye yalan söylüyor gibi okunur (doğru bilgi); simge düzeltmesi kaynakla çelişmemeli.
 - (Theodora kanca v3, Neon, 13 Aralık) **Dik gövde + arkaya yatay uzanan bükük bacaklar (yana oturuş siluette):** diz çökmüş / namaz oturuşu (teşehhüd) okunur. Oturan figürde bacaklar öne uzanır, bir diz kalkık olabilir.
 - **Tek bir figürden çıkıp tek karede kaybolan uzun siyah gölge:** zeminde çatlak okunur; gölge ya hepsine tutarlı uygulanır ya hiç.
+- (Theodora B–D v1, Neon, 13 Aralık) **Yatay çizgili flama + kenara binen koyu üçgen kütle:** küçük boyda gerçek bir ülke bayrağı okunur (Arap ülkeleri şeması, ABD şeritleri). Bayrak kuralı: dönem ya da takım flamalarında yatay şerit ve köşe üçgeni yok; düz kumaş + tek basit işaret.
+- **Alt zeminde keskin zikzak yırtık:** şimşek ya da deprem çatlağı okunur; yırtığa lif ve beyaz kenar verilir.
+- **Açık oval iz (küçük boy):** su birikintisi ya da bulut okunur; kayıp izi figürün kendi siluetinin kesilip alınmış boşluğu olarak çizilir.
