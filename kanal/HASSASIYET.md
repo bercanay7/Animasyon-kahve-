@@ -102,3 +102,5 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora I–L v1, Neon + merkez, 13 Aralık) **Boyundan kesik büyük koyu gövdeler (tam kadraj, yas cümlesinde):** başsız beden okunur. Ya başlar dahil küçük ölçek ya da nesne yakını (mum, el, boş yer).
 - **Karartmayla gösterilen "kaybolma" anı:** ekran tümüyle kararınca olay okunmaz; ışık kaynağı ve duvar yarı tonda kalır, karartma ≤ 1,2 sn.
 - **Serenden sarkan koyu yaprak biçimli sarılı yelken:** kopuk yaprak ya da kanat okunur; sarılı yelken seren boyunca ince rulo olur.
+- (Theodora I–L v2, Neon + merkez, 13 Aralık) **Ucu düz kalın kesilmiş kısa kol (el ya da yen kıvrımı yok):** kesik kol / kütük okunur. El çizilmiyorsa yen ağzı aşağı sarkan üçgen kıvrımla biter.
+- **Aynı açıda yakın iki paralel seren (iki gemi):** çift çizgi, ray ya da kaymış gölge okunur; direkle kesişince çizgi yığını olur. Açı ya da konum farkı verilir.
