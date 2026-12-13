@@ -10,7 +10,6 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
 | 13 Ara | "Bu videolar gerçekten izlenmiyor; şu andan itibaren ne yapmalıyız?" (ölçüm sohbeti, Frankenstein 7. gün) | yapılıyor | merkez kararı yazıldı (`analiz/2026-12-13-yol-haritasi.md`): paket, emek onaylandı; takvim yamyamlık sınamasından sonra (kullanıcıdan Duete verisi bekleniyor) |
-| 13 Ara | Ekran görüntüsündeki yapay zekâ alışkanlıkları; "önerilerini de uygulayalım" | yapılıyor (yeni merkez) | Çoğu zaten var. Eksik olan ikisi: "kural yerine test" (yazıda duran kurallar tek denetim betiğine: ilk cümle, başlık uzunluğu, yasak kelimeler, LUFS, BT.709, SRT, alt bant) ve Neon için "eval seti" (cevabı bilinen kısa klipler). Yeni merkezin ilk işi (`kanal/MERKEZ_DEVIR.md` madde 2) |
 | 13 Ara | Ölümsüzlük kapak testi sonucu | bekliyor | Studio henüz oran göstermiyor; 18 Aralık 7. gün ölçümünde |
 | 12 Ara | Marcus Shorts yeni dosyayla değiştirilsin; "için/içın", "Aurelius/Orelyus" kulakla dinlensin | bekliyor | Kullanıcıda (yükleme ve dinleme); yayın 21 Aralık 20:00 |
 | 12 Ara | Uyku derlemesinin yayın tarihi | bekliyor | Kullanıcının kararı; öneri 10 Ocak sonrası, 22:00 |
@@ -21,6 +20,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
 | 13 Ara | Merkezi yeni sohbete aktar | bitti | Yeni merkez `session_01DiDBPC3jX6wY4PK4ERwZ8e`; 27 zamanlanmış görev taşındı (4 Ocak Theodora bağlantısı yeni); merkez her büyük videodan ya da ~1 haftadan sonra yenilenir |
+| 13 Ara | Ekran görüntüsündeki yapay zekâ alışkanlıkları doğru mu; "önerilerini de uygulayalım" | bitti | (a) `araclar/denetim/teslim_denetimi.py`: ölçülebilir kurallar tek betikte, GEÇTİ/KALDI tablosu; IS_AKISI 13. adım ve CLAUDE.md: "betik geçmeden teslim yok". Theodora GEÇTİ; Ölümsüzlük 2 küçük KALDI (SRT #104 satırı 44 karakter, H01 öbeği sesten 0,4 sn önce kapanıyor; video yayında, düzeltilmedi). Teslim mp4'leri konteynerde yok: video/LUFS denetimleri yapay dosyayla sınandı. (b) `araclar/izle/eval/`: 10 vakalık Neon/Carbon eval seti; kaynak mp4'ler (Theodora, Marcus Shorts) gelince ilk koşu |
 | 12 Ara | Theodora'yı Neon ve Carbon'la sürekli turlarla üret | bitti | Teslim 13 Aralık; main'e birleşti; dosyalar kullanıcıya gönderildi |
 | 13 Ara | Theodora yayın tarihi ve oynatma listesi | bitti | 4 Ocak pazartesi 18:00 (önce 5 Ocak salı; kullanıcı aynı gün 4 Ocak'ı seçti); Tarihin Dönüm Noktaları (Biyografiler listesi ikinci bölümde) |
 | 13 Ara | Çok prompt modeli karıştırıyor mu; çözüm | bitti | İstek defteri, ön ekler, CLAUDE.md sadeleştirmesi (38 → 15,7 KB; ayrıntılar `kanal/` altında aynen) |

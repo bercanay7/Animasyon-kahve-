@@ -67,7 +67,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 10. **Render:** 1920×1080, 30 fps, H.264 + AAC, BT.709, ses dili etiketi; `render.js` mutlak yolla.
 11. **Kapak:** 1280×720 JPG < 2 MB, iki kapak "Test ve karşılaştır".
 12. **Shorts:** dikey için kurulur ya da hiç yapılmaz; konu dışı Shorts yapılmaz.
-13. **Yayın paketi ve teslim:** `yayin.md` (başlık, bölüm damgalı açıklama, künye, etiketler, SRT, bitiş ekranı), üç kopya (YouTube yüksek ≤ 400 MiB, telefon H.265, gerekirse ≤ 50 MB parçalar).
+13. **Yayın paketi ve teslim:** `yayin.md` (başlık, bölüm damgalı açıklama, künye, etiketler, SRT, bitiş ekranı), üç kopya (YouTube yüksek ≤ 400 MiB, telefon H.265, gerekirse ≤ 50 MB parçalar). **`araclar/denetim/teslim_denetimi.py` geçmeden teslim yok** (13 Aralık).
 
 ## Tavsiyelerin özü (ayrıntı ve kanıt `kanal/TAVSIYELER.md`)
 - **Açılış:** ilk 5 sn kapağın vaadini karşılar; ilk cümle kısa (≤ 8 kelime, ≤ 3 sn), ikinci cümle de kısa; kancadan hikâyeye köprü sıfır cümle; hikâye en geç ~0:45'te.

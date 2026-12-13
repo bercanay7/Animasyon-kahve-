@@ -85,4 +85,9 @@
       - gerekirse ≤ 50 MB'lık parçalar.
     - Uygulamada 100 MB'ı aşan dosyada indirme düğmesi çıkmayabilir.
     - İnce taramalı gravürde CRF kopyası şişer; 100 MB altı kopya iki geçişli sabit bit hızıyla üretilir (Lale: `-b:v 1150k`, 2 pass).
+    - **Teslim denetimi (13 Aralık, kullanıcının onayı): betik geçmeden teslim yok.** `python3 araclar/denetim/teslim_denetimi.py VIDEO_KLASORU --video YOUTUBE_KOPYASI.mp4 --md teslim_denetimi.md`. Ölçülebilir kuralları tek seferde sınar: ilk ve ikinci cümle, başlık ≤ 45 karakter ve aday sayısı, başlık ve kapak yazısında kelime tuzakları (`kanal/HASSASIYET.md` sonundaki liste), −14 LUFS ve ≤ −1 dBTP, 1920×1080 30 fps H.264+AAC BT.709, ses dili etiketi, ≤ 400 MiB, kapak 1280×720 JPG < 2 MB, SRT (sıra, biçim, okunma hızı, metnin `alt`'a eşitliği, sesle örtüşme), alt bant; `tempo_kontrol.py` ve `tts_alt_denetim.py`'yi de çağırır.
+      - Sonuç KALDI ise teslim yok. UYARI teslimi durdurmaz, bakılır. ATLANDI olan denetim girdisi verilerek yeniden koşulur.
+      - Tavsiyeden gerekçeli sapma klasördeki `denetim.json` → `sapmalar` ile yazılır (SAPMA görünür; neden `uretim_plani.md`'ye de); esnemez denetim (kelime tuzağı) sapmayla geçmez.
+      - Projeye uyarlanmış `tools/alt_bant.js` yoksa alt bant elle ölçülür ve `denetim.json` → `alt_bant`'a kanıtıyla yazılır.
+      - Rapor `teslim_denetimi.md` olarak video klasörüne girer.
 

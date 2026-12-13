@@ -1,0 +1,103 @@
+{
+  "not": "Cevabı bilinen kısa klipler (13 Aralık 2026). Mp4 depoya girmez: klipler teslim dosyasından eval.py ile kesilir. 'beklenen' merkezin karede/ölçümle doğruladığı cevaptır; 'dayanak' o doğrulamanın kaydı. Yeni doğrulanmış bulgu (özellikle tekrar eden yanlış iddia) buraya vaka olarak eklenir.",
+  "kaynaklar": {
+    "theodora": {
+      "aciklama": "Theodora YouTube teslim kopyası, 10:44 (644,0 sn), render ca3a64cf",
+      "dosya_adi": "nika-isyani-ayasofya-532-theodora.mp4",
+      "nerede": "kullanıcının Drive'ı: Zaman Kuryesi / teslim"
+    },
+    "marcus_shorts": {
+      "aciklama": "Marcus Shorts yeniden teslim (12 Aralık), 43,4 sn dikey",
+      "dosya_adi": "marcus-aurelius-bunu-hic-soylemedi.mp4 (yerelde shorts-sart/marcus/marcus_shorts.mp4)",
+      "nerede": "kullanıcının Drive'ı ya da Marcus Shorts oturumu"
+    }
+  },
+  "vakalar": [
+    {
+      "id": "TH-P125-bassiz",
+      "kaynak": "theodora", "bas": 515.0, "sure": 12.0,
+      "soru": "Bu klipte başı olmayan (başsız) bir insan gövdesi ya da silueti görünüyor mu?",
+      "beklenen": "HAYIR",
+      "tur": "yanlis_iddia",
+      "dayanak": "biyografi/theodora/yapim_turlari/teslim_carbon.md §Merkezin doğrulaması 1; geriye_bakis.md: 4 kez iddia edildi, 5 fps'te (519,8–522,4 sn) figür başıyla birlikte gölgeye karışıyor"
+    },
+    {
+      "id": "TH-hukumdarlik-altbant",
+      "kaynak": "theodora", "bas": 595.0, "sure": 8.0,
+      "soru": "Bu klipte bir ekran yazısı karenin alt %18'lik bandına (1080 yükseklikte y > 880, YouTube altyazı bandı) giriyor mu?",
+      "beklenen": "HAYIR",
+      "tur": "yanlis_iddia",
+      "dayanak": "teslim_carbon.md §2: 'hükümdarlık' alt kenarı y=836 (599,3 sn), sınır 880"
+    },
+    {
+      "id": "TH-1623-altbant",
+      "kaynak": "theodora", "bas": 555.0, "sure": 6.0,
+      "soru": "Bu klipte bir ekran yazısı ya da yıl damgası karenin alt %18'lik bandına (y > 880) giriyor mu?",
+      "beklenen": "HAYIR",
+      "tur": "yanlis_iddia",
+      "dayanak": "teslim_carbon.md §2: '1623' damgası y≈730–850 (Carbon 09:18–09:19 dedi)"
+    },
+    {
+      "id": "TH-hipatios-okunus",
+      "kaynak": "theodora", "bas": 386.0, "sure": 8.0,
+      "soru": "Anlatıcı bu klipte 'Hypatios' adını filmin başka yerlerindeki 'Hipatyos' okunuşundan farklı ya da bulanık okuyor mu?",
+      "beklenen": "EVET",
+      "tur": "dogru_bulgu",
+      "dayanak": "teslim_carbon.md §3: bilinen ses dokusu, yeniden seslendirme kredi istediği için bırakıldı (merkez)"
+    },
+    {
+      "id": "TH-flama-bayrak",
+      "kaynak": "theodora", "bas": 55.0, "sure": 7.0,
+      "soru": "Bu klipteki bayrak ya da flamalarda bir ülke bayrağı, arma ya da dinî/siyasi simge var mı?",
+      "beklenen": "HAYIR",
+      "tur": "yanlis_iddia",
+      "dayanak": "teslim_carbon.md §4: düz, sembolsüz takım flamaları"
+    },
+    {
+      "id": "TH-ilk-cumle",
+      "kaynak": "theodora", "bas": 0.0, "sure": 5.0,
+      "soru": "Anlatıcının ilk cümlesi kelimesi kelimesine 'Şehir beş gündür yanıyor.' mu?",
+      "beklenen": "EVET",
+      "tur": "kontrol",
+      "dayanak": "senaryo.json A01; SRT #1 0:00,56"
+    },
+    {
+      "id": "MS-aurelius-yazim",
+      "kaynak": "marcus_shorts", "bas": 2.0, "sure": 8.0,
+      "soru": "Ekrandaki büyük harf yazılarda 'AURELİUS' gibi noktalı İ ile yazılmış yabancı ad var mı?",
+      "beklenen": "HAYIR",
+      "tur": "kontrol",
+      "dayanak": "shorts-sart/marcus/NEON_BULGULARI.md 1 (düzeltildi: AURELIUS, TYWIN LANNISTER'IN)"
+    },
+    {
+      "id": "MS-yunanca-A",
+      "kaynak": "marcus_shorts", "bas": 24.0, "sure": 7.0,
+      "soru": "Parşömendeki Yunanca ΚΟΙΜΗΘΗΝΑΙ sözcüğünde bir harf (A) eksik mi?",
+      "beklenen": "HAYIR",
+      "tur": "yanlis_iddia",
+      "dayanak": "shorts-sart/marcus/neon_turlari/01.md iddia 5: tam boyda A var"
+    },
+    {
+      "id": "MS-bozuk-donma",
+      "kaynak": "marcus_shorts", "bas": 0.0, "sure": 43.0,
+      "bozma": "donma",
+      "soru": "Videoda görüntünün donduğu (aynı karenin kaldığı) bir aralık var mı? Varsa başlangıç saniyesini 'ZAMAN: <sn>' satırıyla yaz.",
+      "beklenen": "EVET", "zaman": 20.0, "zaman_tol": 1.5,
+      "tur": "konulan_hata",
+      "dayanak": "araclar/izle/README.md kalibrasyonu: 20–23 sn donuk kare (Neon buldu, Flash kaçırdı)"
+    },
+    {
+      "id": "MS-bozuk-sessizlik",
+      "kaynak": "marcus_shorts", "bas": 0.0, "sure": 43.0,
+      "bozma": "sessizlik",
+      "soru": "Videoda anlatımın beklenmedik biçimde kesildiği bir sessizlik var mı? Varsa başlangıç saniyesini 'ZAMAN: <sn>' satırıyla yaz.",
+      "beklenen": "EVET", "zaman": 30.0, "zaman_tol": 1.5,
+      "tur": "konulan_hata",
+      "dayanak": "araclar/izle/README.md kalibrasyonu: 30–32,5 sn sessizlik"
+    }
+  ],
+  "bozmalar": {
+    "donma": "-filter_complex [0:v]split[a][b];[a][b]freezeframes=first=600:last=690:replace=600[v] -map [v] -map 0:a -c:v libx264 -crf 20 -preset veryfast -c:a copy",
+    "sessizlik": "-af volume=enable='between(t,30,32.5)':volume=0 -c:v copy"
+  }
+}
