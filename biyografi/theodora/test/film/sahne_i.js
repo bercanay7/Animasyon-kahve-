@@ -60,7 +60,7 @@ function I_kizak(R, u) { const { rx0, rx1, ry0, ry1, tx1, ty } = I_YK, a0 = Math
 // P109 (454,29; 6,40 sn) geniş → orta. Yıkıntının yeri, açık gök, kül tozu (duman yok). `otuz`da duvar parçasının gölgesi yerde yay çizerek döner (gün ölçeği, ≤ 2 döngü/sn; ~1,3 sn).
 // Kamera Jüstinyen'e iter (orta). `yanan`da kömürleşmiş kirişin yanına gelip durur: ayağının dibinden kül kalkar. `yeni`de temelin üstüne ölçü ipi gerilir (alt orta).
 // (inşaat: çapa atıldı) taş blok kızağıyla rampadan kendiliğinden kayıp iner, temelin ucuna oturur (sağ). Vinç, direk, halat yok.
-pf('P109', (R, st) => { const t = st.t, lt = fT(t) - st.at, O = fT(t) - E_(st, 'otuz'), Y = fT(t) - E_(st, 'yanan'), yn = ey(st, 'yeni', .45), IN = H_soz(st, 'inşaat'), ins = clamp((fT(t) - IN) / .9), { wx0, wx1, wy, tx0, tx1, ty, kx } = I_YK;
+pf('P109', (R, st) => { const t = st.t, lt = fT(t) - st.at, O = fT(t) - E_(st, 'otuz'), Y = fT(t) - E_(st, 'yanan'), yn = ey(st, 'yeni', .4, E.out2), IN = H_soz(st, 'inşaat'), ins = clamp((fT(t) - IN) / .9), { wx0, wx1, wy, tx0, tx1, ty, kx } = I_YK;
   // gün döngüsü: `otuz`dan sonra ~1,3 sn, 1,6 döngü/sn (gölge doğudan batıya süpürür; arada kısa karanlık yok, ton nabzı)
   const gd = O > 0 && O < 1.3 ? (O * 1.6) % 1 : O >= 1.3 ? .62 : .3 + .02 * lt, fi = Math.PI * (1 - gd), L = 230, gol = [Math.cos(fi) * L, 18 + Math.sin(fi) * 60], gun = O > 0 && O < 1.3 ? .55 + .45 * Math.sin(Math.PI * gd) : 1;
   R.havuz(1040, 420, 1500, { kar: .26, isi: .08, renk: '255,240,214' });
@@ -69,10 +69,10 @@ pf('P109', (R, st) => { const t = st.t, lt = fT(t) - st.at, O = fT(t) - E_(st, '
   const x0 = -140, x1 = 560, T0 = E_(st, 'yanan') - 1.9, u = clamp((fT(t) - T0) / 1.9), xu = 1 - Math.pow(1 - u, 1.6), x = lerp(x0, x1, xu);
   R.kat(4, 1, .7); D_just(R, { x, y: 940, boy: 430, f: 1, poz: u > 0 && u < 1 ? 'yuru' : 'dur', faz: (x - x0) / (430 * .68), go: u < 1 ? Math.min(1, (1 - u) * 6) : 0, ruzgar: .18 + .1 * Math.sin(t * 1.3), basEgim: Y > .4 ? .08 : .02 });
   // `yanan`da ayağının dibinden ve kirişten kül kalkar
-  R.kat(5, 1, 0); if (Y > 0) E_toz(R, 600, 930, 240, 70, .55 * (1 - clamp((Y - .6) / 1.0)), E.out3(clamp(Y / .5)), t, 109, .8);
+  R.kat(5, 1, 0); if (Y > 0) E_toz(R, 600, 930, 300, 90, .75 * (1 - clamp((Y - .6) / 1.0)), .5 + .5 * E.out3(clamp(Y / .3)), t, 109, .84);
   // `yeni`de ölçü ipi temelin üstünde gerilir (iki alçak kazık; ip yerde, açık)
   R.kat(5, 1, 0); for (const xp of [tx0 + 40, tx1 - 40]) R.ton(I_P.poly([[xp - 5, ty - 34], [xp + 5, ty - 34], [xp + 3, ty - 58], [xp - 3, ty - 58]]), .3, 1, { kw: 2 });
-  if (yn > 0) { const xe = lerp(tx0 + 40, tx1 - 40, yn), sag = 14 * (1 - yn); R.cizgi(I_P.sp([[tx0 + 40, ty - 52], [(tx0 + 40 + xe) / 2, ty - 50 + sag], [xe, ty - 52 + (yn < 1 ? 6 : 0)]], false, .8), 4.5, .9, 1); R.cizgi(I_P.sp([[tx0 + 40, ty - 49], [(tx0 + 40 + xe) / 2, ty - 47 + sag], [xe, ty - 49]], false, .8), 1.5, .3, .6); }
+  if (yn > 0) { const xe = lerp(tx0 + 40, tx1 - 40, yn), sag = 14 * (1 - yn); R.cizgi(I_P.sp([[tx0 + 40, ty - 52], [(tx0 + 40 + xe) / 2, ty - 50 + sag], [xe, ty - 52 + (yn < 1 ? 6 : 0)]], false, .8), 7, .16, 1); }   /* koyu ip (açık temelin üstünde okunur) */
   I_kizak(R, ins);
   if (ins > .86 && ins < 1.4) E_toz(R, tx1 - 130, ty - 20, 400, 90, .5 * (1 - clamp((ins - 1) / .4)), clamp((ins - .86) / .4), t, 119, .8);
   // kül tozu: rüzgârla yatay sürüklenir (duman değil)
@@ -216,20 +216,20 @@ const I_OBEK = [[130, 830, 150, 11], [420, 812, 120, 10], [700, 846, 170, 12], [
 // P114 (469,71; 7,84 sn) geniş → yakın. Kesmede BUGÜN sayfası sola kayıp çekilir (geri kayma). `günü`nde öbekler kubbe altına doğru kayar (alt);
 // `duranların`da sol penceredeki ışık şeridi kümenin üstüne uzanır. Kamera kümenin içine iner (omuz altı). `ihtimalle`de iki aralık gölgeye çekilir (noktalı boşluk yok);
 // `kadar`da ışık şeridi figürlerin omuzlarına kayar, aralıklara değmez; `Hipodrom'da` aralıkların içi kum dokusuyla dolar (yarım ölçek); `kaybetmişti`de ışık geri çekilir, kum kalır.
-pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .6, E.out2), du = ey(st, 'duranlarin', .5), ih = ey(st, 'ihtimalle', .45), ka = ey(st, 'kadar', .5), hp = ey(st, 'hipodromda', .55), kb = ey(st, 'kaybetmisti', .5, E.in2), { zy } = I_IC;
+pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .45, E.out2), du = ey(st, 'duranlarin', .4), ih = ey(st, 'ihtimalle', .45), ka = ey(st, 'kadar', .5), hp = ey(st, 'hipodromda', .55), kb = ey(st, 'kaybetmisti', .5, E.in2), { zy } = I_IC;
   R.havuz(820, 760, 1700, { kar: .42, isi: .12, renk: '255,224,170' });
   I_ic537(R, t);
   // ışık şeritleri (sol duvardaki pencerelerden, yatık): biri `duranların`da kümeye dek uzanır
   R.kat(3, 1, 0); for (const [wy, L0, L1, a] of [[610, 360, 360, .7], [640, 300, 1180, 1]]) { const L = lerp(L0, L1, wy === 640 ? du : 0), x0 = 200, x1 = x0 + L, dyb = L * .36;
-    I_huzme(R, [[x0, wy - 30], [x1, wy - 30 + dyb], [x1, wy + 40 + dyb * 1.3], [x0, wy + 40]], a); }
+    I_huzme(R, [[x0, wy - 30], [x1, wy - 30 + dyb], [x1, wy + 40 + dyb * 1.3], [x0, wy + 40]], a * (wy === 640 ? 1.6 : 1)); }
   // dağınık öbekler: sol yarı sağa, sağ yarı sola kayar (`günü`)
   R.kat(4, 1, .6); I_OBEK.forEach(([x, y, w, s], i) => { const d = (x < 960 ? 1 : -1) * (130 - (y - 800) * .4) * gu; F_kume(R, { y, x0: x - w / 2 + d, x1: x + w / 2 + d, s, tohum: 1141 + i, t, yj: 1.2, burun: .6, dalga: .08 }); });
   // ışık kümenin üstünde (sıcak, yarı saydam): `duranların`dan sonra
-  R.kat(5, 1, 0); if (du > 0) I_huzme(R, [[760, 820], [1480, 820 + 160], [1480, 1010], [760, 960]], du * .7);
+  R.kat(5, 1, 0); if (du > 0) I_huzme(R, [[760, 820], [1480, 820 + 160], [1480, 1010], [760, 960]], du * 1.5);
   // ışık zerreleri (dönen toz)
   R.kat(5, 1, 0); { const r = rng(1145); for (let i = 0; i < 40; i++) { const u = (r() + t * (.03 + r() * .03)) % 1, x = 220 + u * 1100, y = 600 + u * 360 + Math.sin(t * .8 + i) * 24 + r() * 80; R.ton(I_P.ell(x, y, 2.6, 2.6), .95, .7, { kenar: false }); } }
   // yakın küme: aralıklar (önce döşeme; `ihtimalle`de gölgeye çekilir; `Hipodrom'da` kum tonu ve dokusu aşağıdan yukarı dolar)
-  R.kat(6, 1, 0); I_BOS.forEach((b, i) => { const P = I_bosYol(b, 1150 + i); if (ih > 0) R.ton(P, .36, .7 * ih, { kenar: false });
+  R.kat(6, 1, 0); I_BOS.forEach((b, i) => { const P = I_bosYol(b, 1150 + i); if (ih > 0) R.ton(P, .3, .85 * ih, { kenar: false });
     if (hp > 0) { const ust = lerp(b[2], b[1], hp); R.klipYol(I_P.rect(b[0] - 120, ust, 240, b[2] - ust + 40)); R.ton(P, .74, 1, { kenar: false }); const r = rng(1160 + i); for (let k = 0; k < 22; k++) { const y = lerp(b[1], b[2], r()), x = b[0] + (r() - .5) * b[3] * .8, L = 14 + r() * 26; R.cizgi(I_P.poly([[x - L / 2, y], [x + L / 2, y + 1]], false), 1.6, .62, .6); } R.klipBitir(); } });
   // yakın figürler (omuz altı kadraj; yüzsüz; baş kadraj dışında kalır)
   R.kat(7, 1, .7); const fig = I_YAK.map(([x, yO, w, f, pr, kus], i) => I_govde(R, x, yO + 3 * Math.sin(t * 1.1 + i), w, f, pr, kus, t, i));   /* nefes */
@@ -237,7 +237,7 @@ pf('P114', (R, st) => { const t = st.t, gu = ey(st, 'gunu', .6, E.out2), du = ey
   const ls = ka * (1 - kb); if (ls > 0) { const U = new Path2D(); for (const k of fig) for (const q of k.koyu.l) U.addPath(q); R.klipYol(U); const off = -900 * (1 - E.out3(ka)) - 900 * kb;
     const gr = I_GR.createLinearGradient(0, 1250, 0, 1450); gr.addColorStop(0, 'rgba(232,190,124,.62)'); gr.addColorStop(1, 'rgba(232,190,124,0)'); D_ust(R, I_P.poly([[200 + off, 1290], [2400 + off, 1290], [2400 + off, 1440], [200 + off, 1520]]), gr, ls); R.klipBitir(); }   /* yumuşak alt kenar (degrade) */
 }, { gunu: [100, 800, 1720, 200], duranlarin: [700, 640, 700, 340], ihtimalle: [1200, 1300, 580, 600], kadar: [700, 1262, 1200, 200], hipodromda: [1200, 1700, 580, 260], kaybetmisti: [700, 1262, 1200, 200] },
-  [[0, { x: 960, y: 560, z: 1.0 }], ['@duranlarin+0.3', { x: 962, y: 590, z: 1.04 }, E.lin], ['@ihtimalle-0.5', { x: 1310, y: 1600, z: 1.6 }, E.io2], [1, { x: 1316, y: 1606, z: 1.65 }, E.lin]],
+  [[0, { x: 960, y: 560, z: 1.0 }], ['@duranlarin+0.2', { x: 962, y: 590, z: 1.04 }, E.lin], ['@ihtimalle-0.8', { x: 1310, y: 1600, z: 1.6 }, E.io2], [1, { x: 1316, y: 1606, z: 1.65 }, E.lin]],
   { tr: { type: 'I_geri', dur: .4 } });
 
 // ═══════════ L. KAPANIŞ ═══════════

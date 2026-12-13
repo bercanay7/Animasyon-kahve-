@@ -18,7 +18,7 @@ function K_dol(R, P, renk, a = 1, blur = 0) { if (a <= .003) return; const g = R
 const K_kemer = (x, yb, w, ust) => K_P.P(q => { q.moveTo(x, yb); q.lineTo(x, ust + w / 2); q.arc(x + w / 2, ust + w / 2, w / 2, Math.PI, 0); q.lineTo(x + w, yb); q.closePath(); });
 const K_yap = (P, cx, cy, sc) => (sc === 1 ? P : yolMat(P, new DOMMatrix().translate(cx, cy).scale(sc).translate(-cx, -cy)));
 // Gizli Tarih kaydı (Sabit 5): ekrana sabit kodeks kenarı (C_kayit ile aynı); a 0..1 (kalkarken sola kayar)
-function K_kayit(R, t, a = 1) { if (a <= .01) return; R.kat(8, 0, .8); SAYFA.kodeksKenar(R, 118 - (1 - E.in2(a)) * 0 - (1 - a) * 330, -30, 1140, t, { w: 150, tohum: 12 }); }
+function K_kayit(R, t, a = 1) { if (a <= .01) return; R.kat(8, 0, .8); SAYFA.kodeksKenar(R, 118 - (1 - a) * 330, -30, 1140, t, { w: 150, tohum: 12 }); }
 // damga (E_damga biçimi; çok satırlı)
 function K_damga(ctx, satir, x, y, t, t0, t1) { if (t < t0 || t > t1) return; const u = clamp((t - t0) / .18), a = clamp((t1 - t) / .25), sc = lerp(1.3, 1, E.out2(u));
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(-.04); ctx.scale(sc, sc); ctx.font = '400 84px "Bebas Neue"'; ctx.letterSpacing = '4px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
@@ -146,10 +146,10 @@ pf('P133', (R, st) => { const t = st.t, B = K_B('P133'), lt = fT(t) - B, ge = ey
   // kepenk (tek kanat; menteşe pencerenin sol kenarında). φ: π açık (duvara yaslı) .. 0 kapalı; `atlamış`ta çarpar, geri seker
   let fi = Math.PI - .14 + .06 * Math.sin(t * 1.9) + .03 * Math.sin(t * 4.3);
   if (A > 0) { const c = E.in2(clamp(A / .2)); fi = lerp(fi, .12, c); if (A > .2) fi = .12 + .42 * Math.sin(Math.PI * clamp((A - .2) / .55)) * Math.exp(-(A - .2) * 1.2) + .1 * clamp((A - .2) / .5); }
-  { const xe = W.x + W.w * Math.cos(fi) * -1 * -1, dh = (W.alt - W.ust) * .09 * Math.sin(fi), hx = W.x, x2 = W.x + W.w * Math.cos(fi), y0 = W.ust + 20, y1 = W.alt - 4;
+  { const dh = (W.alt - W.ust) * .09 * Math.sin(fi), hx = W.x, x2 = W.x + W.w * Math.cos(fi), y0 = W.ust + 20, y1 = W.alt - 4;
     const kep = P.poly([[hx, y0], [x2, y0 - dh], [x2, y1 + dh], [hx, y1]]); R.kat(2, 1, .7); R.ton(kep, lerp(.36, .44, Math.cos(fi) * .5 + .5), 1, { kw: 3 });
     for (let i = 1; i < 5; i++) { const xx = lerp(hx, x2, i / 5); R.cizgi(P.poly([[xx, y0 - dh * i / 5 + 6], [xx, y1 + dh * i / 5 - 6]], false), 2, .26, .6); }   // dikey tahtalar (kuşak yok: haç olmasın)
-    void xe; }
+  }
   R.kat(6, 1, 0); { const yb = lerp(-420, 1500, ge); R.dolgu(P.rect(-700, -500, 3300, yb + 500), g => { const gr = g.createLinearGradient(0, yb - 260, 0, yb); gr.addColorStop(0, 'rgba(14,16,28,.62)'); gr.addColorStop(1, 'rgba(14,16,28,0)'); return gr; }); R.dolgu(P.rect(-700, -500, 3300, Math.max(0, yb - 260 + 500)), 'rgba(14,16,28,.62)'); }   // gece gölgesi (yukarıdan kayar)
   K_kayit(R, t, ka);
 }, { geceleyin: [300, 0, 1400, 420], atlamis: [520, 360, 680, 460] },

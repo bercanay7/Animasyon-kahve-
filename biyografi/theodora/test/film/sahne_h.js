@@ -17,7 +17,7 @@ function H_iz(R, paths, A = 1, o = {}) { if (A <= .003) return; const g = R.g();
 // iz = çöküntü (merkez, 13 Aralık düzeltmesi): kümenin kendi siluet boşluğu, kumdan ~%20 koyu düz dolgu, kontursuz; üst kenarında ince gölge payı (d px).
 // Beyaz ya da krem iç yok (beyaz dolgu + koyu kontur küçük boyda bulut ve koyun okunuyordu). v: dolgu tonu, A görünürlük
 function H_cukur(R, paths, A = 1, v = .6, d = 3) { if (A <= .003) return; const g = R.g(); R.ton(H_P.rect(0, 0, 1, 1), .5, 0); const P = new Path2D(); for (const q of paths) P.addPath(q);
-  g.save(); g.globalAlpha = A; g.clip(P); g.fillStyle = R.renk(v - .14); g.fill(P); g.translate(0, d); g.fillStyle = R.renk(v); g.fill(P); g.translate(0, -d); g.strokeStyle = 'rgba(46,34,24,.6)'; g.lineWidth = 2 * Math.max(.8, d * .45); g.lineJoin = 'round'; g.stroke(P); g.restore(); }   /* ince iç kontur: baş ve omuz hattı yakında da seçilsin (Neon: çalı/bulut) */
+  g.save(); g.globalAlpha = A; g.strokeStyle = 'rgba(46,34,24,.6)'; g.lineWidth = 2 * Math.max(.8, d * .45); g.lineJoin = 'round'; g.stroke(P); g.fillStyle = R.renk(v - .14); g.fill(P); g.clip(P); g.translate(0, d); g.fillStyle = R.renk(v); g.fill(P); g.restore(); }   /* önce kontur sonra dolgu: yalnız birleşik dış hat kalır (iç daireler çalı okunuyordu) */   /* ince iç kontur: baş ve omuz hattı yakında da seçilsin (Neon: çalı/bulut) */
 const H_IZV = .6;   /* kum .74 → iz .60 (~%19 koyu); gölge payı .46 */
 // Belisarius (E_belisarius + yerel düzeltme, v2): göz hizasındaki açık miğfer kenar bandı yakın planda "gözü bağlı" okunuyordu.
 // Eski bant koyu kâğıtla örtülür; ince açık bant miğfer kubbesinin üst yarısına (alnın üstüne) alınır. sahne_e.js değişmedi.
@@ -383,7 +383,7 @@ const H_SERIT = figurSirasi([[-120, 842], [2040, 842]], 14.5, 4407, { sik: 2.7, 
 const H_HARITA = { kara: [[90, 50], [1640, 50], [1615, 190], [1650, 300], [1655, 395], [1540, 470], [1260, 545], [960, 600], [700, 640], [420, 680], [90, 700]],
   halic: [[1660, 225], [1480, 205], [1200, 178], [930, 168], [740, 182], [640, 202], [740, 222], [960, 238], [1240, 272], [1470, 300], [1660, 318]],
   sehir: [[630, 210], [740, 222], [960, 238], [1240, 272], [1470, 300], [1650, 318], [1655, 395], [1540, 470], [1260, 545], [960, 600], [700, 640], [575, 652], [585, 480], [600, 330]],
-  asya: [[1730, 50], [1830, 50], [1830, 740], [1700, 740], [1690, 560], [1745, 420], [1705, 250], [1735, 120]],
+  asya: [[1745, 50], [1830, 50], [1830, 740], [1560, 740], [1600, 680], [1700, 610], [1720, 520], [1770, 450], [1740, 360], [1760, 260], [1720, 160], [1760, 100]],   /* Asya yakası (Üsküdar–Kadıköy): geniş, girintili kıyı (ince dikey şerit direk okunuyordu) */
   sur: [[630, 206], [600, 330], [585, 480], [572, 655]] };
 function H_harita(R) { const M = H_HARITA;
   R.kat(0, .5, 0); R.ton(H_P.rect(-800, -600, 3600, 2400), .86, 1, { kenar: false });
