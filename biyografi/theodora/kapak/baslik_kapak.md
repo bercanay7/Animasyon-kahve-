@@ -214,3 +214,8 @@ Kapak kareleri ve saniyeleri değişmedi (A P003 ~9,2-9,6 sn, B P002 ~4,3-5,0 sn
 - **VURGU:** P003 `Bir`de yarı değerde yanan manto P005'te ve P006'nın açılışında bu değeri korur, sönmez; P006 `Theodora`da (14,9 sn) yarı değerden tam değere tek açılışla çıkar (C6 İ1).
 - **Kapak A'nın sınaması:** kapak karesi gerçek seslendirmede ≤ 9,5 sn ölçülür (çekim listesi Render 15). Ön sınama 2'nin yeni yedeği, pencerede yanan şehir ve gemiler coğrafyayı sıkıştırırsa gemileri pencereden çıkarır (C6 #30); Ön sınama 5'in yedeği Jüstinyen'i tahtın önünde ayakta gösterir (C6 İ7). İki yedekten biri seçilirse kapak A'nın tarifi (pencerede gemiler / tahtta Jüstinyen) aynı turda güncellenir.
 - **Başlık 1:** "532'de Ayasofya Yandı" vaadi ilk karede adıyla ödenmez (P001'de yıkıntı adsız; ad ~4:51'de, P058). Çekim listesi Açık soru 7 bunu merkeze sorar (başlık 1'den vazgeçmek, P001'e kısa yer etiketi ya da olduğu gibi bırakmak; C6 İ8).
+
+---
+
+## Yapımdan not (13 Aralık 2026, tam film v1 Fable son okuması)
+Üç izleyiciden ikisi (A ve C) "ilk karede mor kadın olsaydı tıklardım" dedi. Kapak taslaklarında Theodora'nın moru tek vurgu rengi olsun (kapak sistemi: vurgu rengi görüntüdeki tek renkli nesneyle aynı). Kaynak: `yapim_turlari/fable_film/izleyici_sentezi.md`.
