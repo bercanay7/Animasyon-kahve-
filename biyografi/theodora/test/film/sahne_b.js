@@ -17,7 +17,7 @@ function B_kizlar(R, t, x0, y, s, o = {}) {
   temasGolge(R, x0 - f * 520 * s, y + 4 * s, 140 * s, 16 * s); temasGolge(R, x0, y + 4 * s, 150 * s, 16 * s); temasGolge(R, x0 + f * 390 * s, y + 4 * s, 170 * s, 14 * s);
   const k1 = R.kisi({ ...KIZ, x: x0 - f * 520 * s, y: y - 95 * s + .3 * 560 * s * .6, boy: 560 * s, f, poz: 'otur', basEgim: .1 + .08 * Math.sin(t * 1.1), ruzgar: .15 * Math.sin(t * 1.9), golge: false, oturak: false });
   const k2 = dizKarin(R, x0, y + 2 * s, 400 * s, -f, t);
-  const k3 = o.theo === false ? null : yanBacak(R, x0 + f * 330 * s, y + 2 * s, 420 * s, f, t); if (k3) kurdele(R, k3, f);
+  const k3 = o.theo === false ? null : dizKalkik(R, x0 + f * 330 * s, y + 2 * s, 420 * s, f, t); if (k3) kurdele(R, k3, f);
   return [k1, k2, k3]; }
 
 // P011 (yakın → geniş): kızların arkasından, baş hizasında üç çelenkli baş; `çelenkler`de çelenkler yandan güneş alır; `yere`de geri çekilip yükselirken tribündeki başlar aşağıya, kızlara döner
@@ -122,7 +122,7 @@ pf('P019a', (R, st) => { const t = st.t, k = ey(st, 'kizin', .6), th = ey(st, 't
   R.havuz(lerp(1300, 960, th), 560, lerp(600, 900, th), { kar: lerp(.65, .4, th), isi: lerp(.04, .2, th), renk: '255,214,160' }); R.kenarIsik({ katlar: [3], d: 6, r: 1300, a: lerp(.15, 1, th), x: -200, y: 600 });
   HIPO.kumDuzey(R, t, { tribun: 'soluk', zy: 520 });
   R.kat(3, 1, .9); const x = 960, y = 1000;
-  if (th < .35) { const u = th / .35, s = yanBacak(R, x, y, 560 * (1 + .1 * u), 1, t); kurdele(R, s, 1); }   // kalkışın ilk evresi: gövde doğrulur
+  if (th < .35) { const u = th / .35, s = dizKalkik(R, x, y, 560 * (1 + .1 * u), 1, t); kurdele(R, s, 1); }   // kalkışın ilk evresi: gövde doğrulur
   else { const u = (th - .35) / .65, boy = 820 * lerp(.74, 1, E.out2(u)); B_kizDur(R, { x, y, boy, f: 1, poz: 'dur', ruzgar: .12 + .2 * k * Math.sin(t * 2.3), basEgim: .04 * Math.sin(t) }); }
   temasGolge(R, x + 40, y + 4, 200, 16);
   R.kat(5, 1.1, 0); HIPO.kumTozu(R, t, 860, 1040, .6 + .4 * k);

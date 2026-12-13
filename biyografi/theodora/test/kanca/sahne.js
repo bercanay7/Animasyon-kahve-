@@ -56,7 +56,7 @@ pa('P003', 5.0, 'genis', (R, st) => { const t = st.t, k = ey(st, 'kacis', .5), b
   R.ton(YOL.rect(850, 872, 110, 58), .3, 1, { kw: 3 }); R.ton(YOL.poly([[990, 930], [1100, 930], [1092, 912], [998, 912]]), .62, 1, { kw: 3 }); R.ton(YOL.poly([[998, 912], [1092, 912], [1086, 904], [1004, 904]]), lerp(.6, .8, k), 1, { kenar: false });
   R.kat(5, 1, .9); theo(R, { x: tx, y: 905, boy: 640, f: -1, poz: (b > 0 && b < 1) || (adim > 0 && adim < 1) ? 'yuru' : 'dur', faz: b * .5 + adim * .5, go: Math.max(Math.sin(b * Math.PI), Math.sin(adim * Math.PI)), ruzgar: .2 * Math.sin(t * .9) }, 0, false);
 }, { kacis: [.8, [990, 890, 120, 50]], bir: [2.5, [1300, 260, 260, 660]], soz: [3.7, [300, 380, 1500, 560]], ...(window.ZAMAN ? {} : { aliyor: [4.3, [700, 380, 220, 520]] }), karisi: [6.0, [400, 380, 400, 520]] },
-  [[0, { x: 960, y: 560, z: .98 }], [3.4, { x: 1130, y: 520, z: 1.3 }], [3.7, { x: 1140, y: 520, z: 1.32 }, E.out3], [6.8, { x: 1140, y: 520, z: 1.33 }]]);
+  [[0, { x: 960, y: 560, z: .98 }], [3.4, { x: 1130, y: 520, z: 1.3 }], [3.7, { x: 1140, y: 520, z: 1.32 }, E.out3], [6.8, { x: 1230, y: 500, z: 1.46 }]]);
 
 // P005 (11,8-14,0) geniş: iki sütunun arasından; vela panoları iki yanı örter; pencere önünde küçük, arkadan ışıklı Theodora; `sahne`de velalar perde gibi açılır
 pa('P005', 11.8, 'genis', (R, st) => { const t = st.t, s = ey(st, 'sahne', .6);
@@ -90,11 +90,10 @@ pa('P007a', 19.2, 'genis', (R, st) => { const t = st.t, h = ey(st, 'hipodrom', .
   R.havuz(760, 420, 1100, { kar: .35, isi: .12, renk: '255,226,180' }); R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
   HIPO.tepe(R, t, { tribun: 'dolu', ekSira: b });
   R.kat(4, .62, .7); for (const K of KUMELER.slice(0, 5)) R.koyu({ l: K.paths }, { pay: 2, payA: .4 });
-  { R.kat(4, .62, .4); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); const gr = R.g(); gr.save(); gr.fillStyle = 'rgba(30,20,12,.55)'; const L = 40 + 320 * o; gr.beginPath(); gr.ellipse(ORTA.taban[0] + L * .5, ORTA.taban[1] - 2, L * .55 + 30, 12, .04, 0, TAU); gr.fill(); gr.restore(); }   // Neon sesli: `ölecek`te bulanık dağılma yerine kümenin gölgesi kuma uzar
   R.kat(4, .62, .7); R.koyu({ l: ORTA.paths }, { pay: 2, payA: .4 });
   R.kat(5, .7, 0); HIPO.dumanPerde(R, t, 380, 820, 1 - h * .85); HIPO.dumanPerde(R, t * 1.3 + 4, 300, 560, .55, 17);   // şehrin yangınından arenaya akan duman (merkez kararı, tur 02 bulgu 3)
 }, { hipodrom: [1.5, [300, 380, 1300, 460]], binlerce: [2.8, [400, 260, 1200, 120]], olecek: [4.0, [900, 680, 460, 140]] },
-  [[0, { x: 900, y: 520, z: .9 }], [1.1, { x: 900, y: 540, z: .96 }], [3.7, { x: 900, y: 580, z: 1.04 }], [5.4, { x: 900, y: 590, z: 1.06 }]]);
+  [[0, { x: 900, y: 520, z: .9 }], [1.1, { x: 900, y: 540, z: .96 }], [3.7, { x: 900, y: 580, z: 1.02 }], [4.0, { x: 900, y: 600, z: 1.04 }], [5.4, { x: 900, y: 660, z: 1.18 }, E.io2]]);
 // P007b (24,6-27,6) ayrıntı: aynı kadraj içeri itilmiş; `ölenlere`de duman şeridi çekilir, iz açılır
 pa('P007b', 24.6, 'orta', (R, st) => { const t = st.t, d = ey(st, 'olenlere', .5, E.lin);   // yatma 0,5 sn (Sabit 4)
   R.havuz(900, 720, 520, { kar: .28, isi: .08, renk: '255,226,180' });
@@ -124,10 +123,10 @@ pa('P009', 30.85, 'genis', (R, st) => { const t = st.t, g = ey(st, 'otuz', .8); 
   HIPO.tepe(R, t, { tribun: 'soluk' });
   R.kat(4, .62, .4); const gr = R.g(); gr.save(); gr.fillStyle = 'rgba(40,26,14,.55)'; for (const [x, y] of UC) { const L = 64 * (.3 + 2.4 * g); gr.beginPath(); gr.ellipse(x + L * .55, y + 4, L * .62, 6.4, .12, 0, TAU); gr.fill(); } gr.restore();
   R.ton(YOL.rect(1030, 728, 52, 16), .5, 1, { kw: 2 });   // alçak taş
-  R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); temasGolge(R, 1056, 734, 26, 5); temasGolge(R, 1150, 754, 24, 5); temasGolge(R, 1215, 747, 24, 5); dizKarin(R, 1150, 754, 70, -1, t, { pay: 2 }); kurdele(R, yanBacak(R, 1205, 746, 72, 1, t, { pay: 2 }), 1);   // merkez (Neon sesli): üçü de oturur; Theodora yana bacaklı, kurdele onda   // Neon 2 (kritik): yan yana diz çökme okunmasın
+  R.kisi({ ...KIZ, x: 1056, y: 730 + .3 * 100 * .6, boy: 100, f: 1, poz: 'otur', golge: false }); temasGolge(R, 1056, 734, 26, 5); temasGolge(R, 1150, 754, 24, 5); temasGolge(R, 1215, 747, 24, 5); dizKarin(R, 1150, 754, 70, -1, t, { pay: 2 }); kurdele(R, dizKalkik(R, 1205, 746, 72, 1, t, { pay: 2 }), 1);   // merkez (Neon sesli): üçü de oturur; Theodora yana bacaklı, kurdele onda   // Neon 2 (kritik): yan yana diz çökme okunmasın
 }, { otuz: [1.25, [1040, 720, 260, 60]], once: [2.55, [980, 640, 300, 200]] },
-  [[0, { x: 900, y: 560, z: .95 }], [.9, { x: 960, y: 620, z: 1.0 }], [2.2, { x: 1000, y: 660, z: 1.06 }], [2.55, { x: 1105, y: 730, z: 1.9 }, E.out3], [3.45, { x: 1105, y: 735, z: 2.2 }]], { type: 'zaman', dur: .45 },
-  (ctx, st) => { const t0 = st.at + .3, t1 = st.at + 2.2; if (st.t < t0 || st.t > t1) return; const u = clamp((st.t - t0) / .15), a = clamp((t1 - st.t) / .25), sc = lerp(1.25, 1, E.out2(u));   // merkez: köşede küçük damga, 532 damgasıyla simetrik (kesin yıl yok)
+  [[0, { x: 900, y: 560, z: .95 }], [.9, { x: 960, y: 620, z: 1.0 }], [3.0, { x: 1000, y: 660, z: 1.07 }], [3.4, { x: 1105, y: 730, z: 1.9 }, E.out3], [3.75, { x: 1105, y: 735, z: 2.0 }]], { type: 'zaman', dur: .45 },
+  (ctx, st) => { const t0 = st.at + .12, t1 = st.at + 2.2; if (st.t < t0 || st.t > t1) return; const u = clamp((st.t - t0) / .15), a = clamp((t1 - st.t) / .25), sc = lerp(1.25, 1, E.out2(u));   // merkez: köşede küçük damga, 532 damgasıyla simetrik (kesin yıl yok)
     ctx.save(); ctx.globalAlpha = a; ctx.translate(250, 120); ctx.rotate(-.04); ctx.scale(sc, sc); const s = 'OTUZ YIL ÖNCE'; ctx.font = '400 64px "Bebas Neue"'; ctx.letterSpacing = '3px'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     const w = ctx.measureText(s).width + 50; ctx.strokeStyle = 'rgba(236,226,204,.92)'; ctx.lineWidth = 3.5; ctx.strokeRect(-w / 2, -48, w, 96); ctx.lineWidth = 1.5; ctx.strokeRect(-w / 2 + 8, -40, w - 16, 80);
     ctx.fillStyle = 'rgba(236,226,204,.95)'; ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 12; ctx.fillText(s, 0, 3); ctx.restore(); });
@@ -140,7 +139,7 @@ pa('P010', 34.3, 'orta', (R, st) => { const t = st.t, u = ey(st, 'uc', .6), k2 =
   R.kat(2, 1, .8); R.ton(YOL.rect(520, 905, 260, 95), .5, 1, { kw: 3 }); R.ton(YOL.rect(510, 896, 280, 16), .6, 1, { kw: 2 });   // alçak taş (spina kenarı)
   const ks = [R.kisi({ ...KIZ, x: 630, y: 905 + .3 * 560 * .6, boy: 560, f: 1, poz: 'otur', basEgim: .1 + .08 * Math.sin(t * 1.1), ruzgar: .15 * Math.sin(t * 1.9), golge: false }),
     (temasGolge(R, 630, 1004, 140, 16), temasGolge(R, 1150, 1004, 150, 16), temasGolge(R, 1540, 1004, 170, 14), dizKarin(R, 1150, 1002, 400, -1, t)),
-    (() => { const k = yanBacak(R, 1470, 1002, 420, 1, t); kurdele(R, k, 1); return k; })()];   // merkez (Neon sesli): "oturuyor… oturtulmuşlar": üçü de oturur; Theodora yana bacaklı, kurdele onda; ayağa P019a'da adıyla kalkar   // Neon 1 bulgu 4: üç ayrı duruş, sürekli kıpırtı
+    (() => { const k = dizKalkik(R, 1470, 1002, 420, 1, t); kurdele(R, k, 1); return k; })()];   // merkez (Neon sesli): "oturuyor… oturtulmuşlar": üçü de oturur; Theodora yana bacaklı, kurdele onda; ayağa P019a'da adıyla kalkar   // Neon 1 bulgu 4: üç ayrı duruş, sürekli kıpırtı
   R.kat(3, 1, 0); for (const p of ks) { const [bx, by] = p.bas, r = p.boy * .066; const q = []; for (let i = 0; i < 9; i++) { const v = i / 8; q.push(YOL.ell(bx + (v - .5) * r * 1.9, by - r * .55 + Math.pow(Math.abs(v - .5), 1.5) * r * .8, r * .3, r * .16, (v - .5) * 1.4)); } for (const e of q) R.ton(e, lerp(.3, .86, k2), 1, { kenar: false }); }
   // (ön kum şeridi kalktı: taşı ve bacakları örtüp diz çökme okutuyordu; Neon 1)
   R.kat(5, 1.1, 0); HIPO.kumTozu(R, t, 700, 1000, .9); HIPO.kumTozu(R, t * 1.4 + 3, 820, 1040, .7);

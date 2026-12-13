@@ -45,7 +45,7 @@ const KAGIT = (() => {
   // net ve saydamsız; iz (tek parça, açık kâğıt tonu) altta belirir. o.iz: iz yolu (tek Path2D; tabanIz); o.izKat/o.ustKat katmanlar; o.vIz iz tonu; o.yan: yandan bakışta hafif yana yatış (radyan)
   function yat(R, paths, taban, u, o = {}) { const [bx, by] = taban;
     if (u > 0 && o.iz) { R.kat(o.izKat ?? 1, o.izP ?? 1, 0); R.ton(o.iz, o.vIz ?? .94, E.out2(clamp(u * 1.4)), { kw: 2 }); }
-    if (u >= 1) return; const k = E.in2(u), sy = 1 - k, sk = (o.yan ?? 0) * k, m = new DOMMatrix([1, 0, sk, sy, -sk * by, by - by * sy]);
+    if (u >= 1) return; const k = E.io2(u), sy = 1 - k, sk = (o.yan ?? 0) * k, m = new DOMMatrix([1, 0, sk, sy, -sk * by, by - by * sy]);
     R.kat(o.ustKat ?? 4, o.ustP ?? 1, .7); R.koyu({ l: paths.map(q => yolMat(q, m)) }, { pay: o.pay ?? 2, payA: .4 }); }
   return { kaldir, bosluk, yat };
 })();
@@ -104,7 +104,7 @@ const HIPO = (() => {
     for (let i = 0; i < n; i++) { const a = r() * TAU, d = Math.sqrt(r()), x = cx + Math.cos(a) * d * s * n * .5, y = cy + Math.sin(a) * d * s * n * .18; const F = kucukFigur(x, y, s * (.9 + r() * .2), r); paths.push(F.P); iz.push(P.ell(x, y - s * .2, F.w * 1.15, s * .75)); }
     return { paths, iz, taban: [cx, cy + s * n * .2] }; }
   // tek figürün taban izi (yandan): figür tabanının genişliğinde yatık, kenarı düzensiz leke (insan biçimi değil)
-  function tabanIz(x, y, w, h, tohum = 3) { const r = rng(tohum), pts = []; for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, q = .82 + r() * .3; pts.push([x + Math.cos(a) * w * q, y + Math.sin(a) * h * q]); } return P.sp(pts, true, .9); }
+  function tabanIz(x, y, w, h, tohum = 3) { const r = rng(tohum), pts = []; for (let i = 0; i < 30; i++) { const a = i / 30 * TAU, q = .86 + r() * .14 + (i % 2 ? -.06 : .04); pts.push([x + Math.cos(a) * w * q, y + Math.sin(a) * h * q]); } return P.poly(pts); }   // yırtık kâğıt kenarı (merkez: bulut/su birikintisi okunmasın)
   // duman perdesi: kumun üstünden yatay akan soluk şeritler; a 0..1 (çekilince 0)
   function dumanPerde(R, t, y0, y1, a, tohum = 3) { if (a <= 0) return; const r = rng(tohum);
     for (let i = 0; i < 7; i++) { const yy = lerp(y0, y1, (i + .5) / 7) + Math.sin(t * .6 + i) * 10, xx = ((t * (30 + r() * 30) + r() * 2000) % 2600) - 600, w = 900 + r() * 700, h = 60 + r() * 60;
@@ -279,8 +279,8 @@ function pencere(R, t, x0, y0, x1, y1, o = {}) { const w = x1 - x0, h = y1 - y0,
 
 // ── dizleri karnında oturan çocuk (Neon 3: kumda uzanan bacak küçük boyda secde ya da devrilmiş beden okunuyordu). x, y: oturduğu yer; s: boy; f yön ──
 function dizKarin(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s * f, Y = v => y - v * s, P = YOL, q = [];
-  q.push(P.sp([[X(-.16), Y(0)], [X(-.2), Y(.22)], [X(-.14), Y(.46)], [X(-.02), Y(.54)], [X(.1), Y(.5)], [X(.24), Y(.44)], [X(.3), Y(.3)], [X(.28), Y(.04)], [X(.2), Y(0)]], true, .8));   // gövde + dizler + kollar tek kütle
-  const bx = X(-.03 + .02 * Math.sin(t * 1.2)), by = Y(.66); q.push(P.ell(bx, by, s * .085, s * .095));   // baş
+  q.push(P.sp([[X(-.12), Y(0)], [X(-.15), Y(.22)], [X(-.1), Y(.44)], [X(-.01), Y(.5)], [X(.09), Y(.47)], [X(.2), Y(.42)], [X(.25), Y(.3)], [X(.24), Y(.04)], [X(.17), Y(0)]], true, .8));   // gövde + dizler + kollar (Neon v3: iri ve kambur okunuyordu; sırt inceldi)
+  const bx = X(-.02 + .02 * Math.sin(t * 1.2)), by = Y(.62); q.push(P.ell(bx, by, s * .095, s * .105));   // baş (çocuk oranı: büyükçe)
   q.push(P.sp([[bx - f * s * .07, by - s * .07], [bx - f * s * .12, by + s * .05], [bx - f * s * .1, by + s * .16], [bx - f * s * .03, by + s * .1]], true, .8));   // küt saç
   q.push(P.sp([[X(.22), Y(.02)], [X(.36), Y(.0)], [X(.37), Y(.05)], [X(.24), Y(.07)]], true, .8));   // ayak ucu (etekten çıkan)
   R.koyu({ l: q }, { pay: o.pay ?? 5 }); const lw = Math.max(1.8, s * .012);
@@ -296,6 +296,19 @@ function yanBacak(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s *
   q.push(P.sp([[bx - f * s * .07, by - s * .07], [bx - f * s * .12, by + s * .05], [bx - f * s * .1, by + s * .16], [bx - f * s * .03, by + s * .1]], true, .8));   // küt saç
   R.koyu({ l: q }, { pay: o.pay ?? 5 }); const lw = Math.max(1.8, s * .012);
   R.ic(P.sp([[X(.1), Y(.08)], [X(.24), Y(.07)], [X(.35), Y(.03)]], false, .8), lw * .8); R.ic(P.sp([[X(.36), Y(.0)], [X(.38), Y(.06)]], false, .8), lw * .7); R.ic(P.sp([[X(-.06), Y(.47)], [X(.08), Y(.47)]], false, .8), lw * .7);   // diz kıvrımı, omuz
+  return { bas: [bx, by], boy: s * 1.4 }; }
+// ── dizi kalkık oturan çocuk (merkez, Neon v3: yana bacaklı oturuş küçük boyda diz çökme / teşehhüd okunuyordu). Bacaklar öne: biri yerde uzanır, öteki dizden kalkık; el dizde; ayak ucu öne/yukarı (taban izleyiciye dönük değil) ──
+function dizKalkik(R, x, y, s, f = 1, t = 0, o = {}) { const X = v => x + v * s * f, Y = v => y - v * s, P = YOL, q = [];
+  q.push(P.sp([[X(-.13), Y(0)], [X(-.15), Y(.2)], [X(-.12), Y(.4)], [X(-.06), Y(.47)], [X(.03), Y(.46)], [X(.07), Y(.38)], [X(.08), Y(.16)], [X(.12), Y(0)]], true, .8));   // gövde (hafif geriye yaslı)
+  q.push(P.sp([[X(.04), Y(0)], [X(.06), Y(.07)], [X(.3), Y(.065)], [X(.46), Y(.05)], [X(.47), Y(.0)]], true, .8));   // yerde uzanan bacak
+  q.push(P.poly([[X(.44), Y(.0)], [X(.47), Y(.11)], [X(.52), Y(.1)], [X(.5), Y(0)]]));   // ayak ucu yukarı-öne
+  q.push(P.sp([[X(.02), Y(.02)], [X(.08), Y(.14)], [X(.22), Y(.3)], [X(.29), Y(.28)], [X(.3), Y(.16)], [X(.32), Y(0)], [X(.22), Y(0)], [X(.21), Y(.17)], [X(.12), Y(.08)]], true, .8));   // kalkık diz (uyluk + baldır)
+  q.push(P.poly([[X(.3), Y(0)], [X(.41), Y(.005)], [X(.41), Y(.04)], [X(.31), Y(.05)]]));   // ikinci ayak (öne)
+  q.push(P.sp([[X(.0), Y(.42)], [X(.12), Y(.36)], [X(.24), Y(.31)], [X(.26), Y(.27)], [X(.2), Y(.27)], [X(.09), Y(.32)], [X(-.02), Y(.36)]], true, .8));   // dize uzanan kol, el dizde
+  const bx = X(-.03 + .012 * Math.sin(t * 1.1)), by = Y(.59); q.push(P.ell(bx, by, s * .09, s * .1));
+  q.push(P.sp([[bx - f * s * .075, by - s * .075], [bx - f * s * .125, by + s * .05], [bx - f * s * .1, by + s * .17], [bx - f * s * .03, by + s * .1]], true, .8));   // küt saç
+  R.koyu({ l: q }, { pay: o.pay ?? 5 }); const lw = Math.max(1.8, s * .012);
+  R.ic(P.sp([[X(.08), Y(.09)], [X(.2), Y(.25)], [X(.27), Y(.28)]], false, .8), lw * .8); R.ic(P.sp([[X(.1), Y(.07)], [X(.3), Y(.06)]], false, .8), lw * .7); R.ic(P.sp([[X(-.08), Y(.45)], [X(.04), Y(.45)]], false, .8), lw * .6);   // diz, uzanan bacak, omuz
   return { bas: [bx, by], boy: s * 1.4 }; }
 function temasGolge(R, x, y, w, h = 10) { const g = R.g(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); g.save(); g.fillStyle = 'rgba(40,26,14,.35)'; g.filter = 'blur(3px)'; g.beginPath(); g.ellipse(x, y, w, h, 0, 0, TAU); g.fill(); g.restore(); }
 
