@@ -109,6 +109,8 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Theodora ilk miks, Neon + Carbon, 13 Aralık; SES) **Sentez kalabalık sesi tonal formant + müzikle aynı perde merkezi + uzun salon yankısı:** koro, ayin ya da yakarış çağrışımı yapar (özellikle "affet" gibi bir sözcükle). Kalabalık gürültü ağırlıklı, dağınık zamanlı, sert ataklı, kısa açık hava yankılı olur.
 - **Perdeli kısmi tonları uzun çınlayan metal darbe (tunç kapı):** çan ya da gong duyulur. Boğuk gövde darbesi + sürtünme.
 
+- (Seri 2 Odysseia üslup denemesi, 14 Aralık) siyah figürde belden sarkan kuşak ucu (hipwrap) küçük boyda kılıç ya da orak okunur; kısa khiton kullanılır. Kumsalda tek başına yatan kürek mızrak/tüfek (pala ile sap ters yönde: dipçik + namlu) okunur; kürek enkazla birlikte ve palası yukarıda. Üst üste üç düz siyah şerit (enkaz) ≡ menü simgesi okunur. Eşit aralıklı ışınlı güneş hale ya da nişangâh okunur; vazo dilinde düz disk. Direk + seren + direğe bağlı adam (Sirenler) çarmıh okunur: seren görünmez ya da baştan çok yukarıda, ipler çapraz.
+
 ## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
 - `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
