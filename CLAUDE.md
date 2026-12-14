@@ -74,7 +74,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 - **Somut olay tutar, soyut açıklama düşürür;** merak sorusunun cevabı bir olaydır. Doruğu taşıyacak kişiler ilk perdede ekilir. Tanıtım ve ad listesi ilk üç dakikada en pahalı kayıptır.
 - **Hikâye bitince izleyici gider:** iksir ve bitiş ekranı son anın içinde; hikâyeden sonra kısa somut okuyucu sahnesi tutar, kavram tarihi düşürür.
 - **Bakışın ilkeleri:** hikâye önce iyi anlatılır; labirent yapıda olabilir, cümlede olmaz; olay kapanır, hüküm açık kalır; kötüyü anlamak aklamak değildir; terim geçtiğinde ne olduğu ve ne olmadığı tek cümle; yorum "bence" ile işaretlenir.
-- **Görüntü:** donuk plan yok; ardışık iki plan aynı ölçekte olmaz; ana figür koyu siluet; ekran yazısı alt banda (y > 880) konmaz (`lale-cilginligi/tools/alt_bant.js`); render'dan önce bütün film her plandan bir kareyle yan yana görülür.
+- **Görüntü:** donuk plan yok; ardışık iki plan aynı ölçekte olmaz; ana figür koyu siluet; ekran yazısı alt banda (y > 880) konmaz (`lale-cilginligi/tools/alt_bant.js`); render'dan önce bütün film her plandan bir kareyle yan yana görülür. Arka plan ve doku olabildiğince Nano Banana levhasıyla zenginleştirilir, figürler motorda kalır (kullanıcı, 15 Aralık; `kanal/BANANA.md`).
 - **Kapak:** `kanal/KAPAK_SISTEMI.md` (yazı solda ve üstte, figür sağda, Bebas fildişi, tek vurgu kelimesi, vurgu rengi görüntüdeki tek renkli nesne); test seti ve rakip akış.
 
 ## Hassasiyet ve hukuk (esnemez; estetik oyla geçilmez)
