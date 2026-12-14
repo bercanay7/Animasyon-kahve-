@@ -116,3 +116,4 @@ Bölüm sohbetine kalan açıklar:
 - Gövde eklemli: göğüs kabarık, omuz kıvrımı, kalça çıkıntısı; khitonda gövde boyunca iki kıvrım. Dizler bükülü, baldırlar arka bacağın ardından dolanır (koçun bacağı yeniden çizilir), ayak önde.
 - Adam karnın ~5 birim altında ve öne kaydırılmış: baş ön bacakların önünde (burun siyah bacağa karışıyordu).
 - Yakın plan sınaması: `kiklop.html?yakin=1` (tek koç, s 11). Kareler: `koc_yakin4.jpg`, `kiklop_4.jpg`.
+- **Beşinci tur (merkez, hassasiyet):** adam yerden yüksekte, karnına yapışık (sırtla zemin arasında gövde kalınlığından fazla boşluk; yerde düz yatan beden ceset okunur). Göz açık, yukarı bakar (badem + üst kenarda bebek). Adımla koçla birlikte salınır (`yuru` fazının iki katı). Merkez bu turla Kiklop K0'ı kapattı. Kare: `koc_yakin5.jpg`.

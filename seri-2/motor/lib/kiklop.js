@@ -85,7 +85,10 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
   // dizler bükülü, baldırlar koçun arka bacağının ardından dolanır, ayak önde. Eller göğüsle karın arasındaki iki yan tutamda.
   // Koyu yuvarlak baş + açık nokta göz birleşimi YOK (top ya da kukla başı okunuyordu): göz kazıma çizgisi.
   if (o.adam) {
-    c.save(); c.translate(7, 5.5); // karnın ~5 birim altında ve öne: baş ön bacakların önünde, burun ve dizler siyaha gömülmesin
+    const sal = Math.sin(TAU * (o.yuru ?? 0) * 2) * .7; // koçla birlikte taşınır: adımla salınır
+    // karnına yapışık, yerden yüksekte (sırtla zemin arasında gövde kalınlığından fazla boşluk: yerde yatan beden okunmasın),
+    // öne kaydırılmış (baş ön bacakların önünde), hafif kavisli (göğüs ve kalça yukarı, bel aşağı değil: asılı)
+    c.save(); c.translate(7, 2.2 + sal); c.rotate(.03 + sal * .01);
     const K = '#C9703F', INK = DZ.ink;
     const ci = (fn, lw = 1.1) => { c.fillStyle = K; c.strokeStyle = INK; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); fn(); c.fill(); c.stroke(); };
     const uzuv = (pts, w) => { // kalın uzuv: mürekkep kontur + kil dolgu
@@ -100,7 +103,7 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     leg(-3, -15, -27, -24, -17, 0, 0, '#B5623A');
     leg(-5, -19, -27.5, -28, -16.5);
     // koçun arka bacağını yeniden çiz: baldırın önünden geçer (sarılı okunur)
-    { c.translate(-7, -5.5); const sw = Math.sin(TAU * ((o.yuru ?? 0) + .5)) * 5; c.strokeStyle = INK; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-22, -34); c.lineTo(-22 + sw * .5 - 5, -17); c.lineTo(-22 + sw + 1, -3); c.stroke(); c.translate(7, 5.5); }
+    { const M = c.getTransform(); c.rotate(-(.03 + sal * .01)); c.translate(-7, -(2.2 + sal)); const sw = Math.sin(TAU * ((o.yuru ?? 0) + .5)) * 5; c.strokeStyle = INK; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath(); c.moveTo(-22, -34); c.lineTo(-22 + sw * .5 - 5, -17); c.lineTo(-22 + sw + 1, -3); c.stroke(); c.setTransform(M); }
     // ayaklar: bacağın önünde, bileği kavrar
     ci(() => { c.ellipse(-31.5, -17.5, 3.2, 1.7, -.5, 0, TAU); }, 1);
     // gövde: göğüs yukarı kabarık, omuz ve kalça çıkıntılı
@@ -122,7 +125,9 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     c.beginPath(); c.moveTo(33, -25.6); c.quadraticCurveTo(29, -27.5, 26, -25); c.quadraticCurveTo(28.5, -21.8, 31.6, -22.6); c.closePath(); c.fill();
     c.strokeStyle = DZ.kaz; c.lineWidth = .6; c.beginPath(); c.moveTo(31.5, -24.8); c.quadraticCurveTo(29.5, -25.4, 28, -24.6); c.stroke(); // sakal: çeneden göğse, kısa
     c.strokeStyle = INK; c.lineWidth = .8; c.lineCap = 'round';
-    c.beginPath(); c.moveTo(35.4, -24.6); c.lineTo(36.9, -24.3); c.stroke();                 // göz: kazıma çizgisi
+    // göz: açık, yukarı bakar (kapalı göz çizgisi uyuyan ya da ölü okunuyordu): badem kontur + üst kenarda bebek
+    c.fillStyle = '#E2B080'; c.beginPath(); c.ellipse(36.2, -24.2, 1.5, .85, .1, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = INK; c.beginPath(); c.arc(36.3, -24.7, .55, 0, TAU); c.fill();
     c.beginPath(); c.moveTo(33.2, -25.9); c.lineTo(33.9, -26.6); c.stroke();                  // dudak
     c.beginPath(); c.moveTo(37.4, -21); c.quadraticCurveTo(36.4, -19.5, 37.6, -18.6); c.stroke(); // kulak
     c.restore();
