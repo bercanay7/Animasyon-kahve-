@@ -56,3 +56,9 @@
 - **Adıyla anılanlar:** Odysseus, Polyphemos, Poseidon. Tayfa adsız kalır: altı adamın adı kaynakta da yok, bu bilerek kullanılır. Adorno ve Horkheimer tek sahne.
 - **Hikâye önce:** izleyicinin çoğu Kiklop'u bilmiyor (Camus dersi). Okuma, mağara iyi anlatıldıktan sonra gelir.
 - **Kapanış:** olay kapanır (kaçış, beddua, kehanet gerçekleşir), hüküm açık kalır: adını haykırmak onu insan yapan an mı, mahveden an mı?
+
+## 11–13 Aralık verisinden eklenenler (14 Aralık)
+- **Ölümler sahneyle gelir, haber cümlesiyle değil.** Ölümsüzlük'te Janek'in ölümü rapor cümlesiyle geldi ve gövdedeki en büyük düşüş (−9) orada oldu. Kiklop'un yediği tayfa (9.288–293) ekranda bir olay olarak verilir, üslupla, kansız yakın plan: dram ölçüsüne göre.
+- **Tanıtım listesi yok.** Dune'da kişileri sahnesiz sayan blok −21 puan / 46 sn kaybettirdi. Tayfa, Polyphemos ve Kikonlar sahnenin içinde tanıtılır.
+- **Başlık hayat sorusu** (merkez, 13 Aralık): eser adı başa yazılmaz. "Odysseus" ve "Kiklop" açıklamanın ilk cümlesine ve etiketlere girer. K1'de ≥ 10 aday olur ve önerilenler sütununda küçük boyda sınanır.
+- **Seri ipine yaslanılmaz:** şerit işlemedi; bölüm kendi başına bir video olarak tutmalı.

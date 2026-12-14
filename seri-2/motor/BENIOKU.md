@@ -109,3 +109,4 @@ Bölüm sohbetine kalan açıklar:
 - Sırtüstü: tepe koçun başına, ense yere, yüz yukarı. Saç tepe ve ensede, burun yukarı, sakal çeneden göğse (öne uzanan sakal gaga okunuyordu).
 - Gövde koçla paralel ve kısa; eller karnın iki ucundaki sarkan yün tutamlarında (göğüs ve böğür), bacaklar arka bacağa sarılı (koçun bacağı baldırın önünden geçer).
 - Kareler: `deneme/kareler/kiklop_3.jpg`, `koc_yakin3.png`.
+- Fırtına planında açık disk yok (ay okunuyordu); `dzDisk` yalnız bilerek ay ya da güneş gereken sakin planda. Merkez deniz_g'yi onayladı (14 Aralık).
