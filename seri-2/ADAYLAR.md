@@ -40,6 +40,8 @@ Odysseus kahraman değil, hayatta kalan biri: yalan söyler, saklar, kaçar, dö
 
 **Çizim:** vazo motoru (`filozoflar/sokrates/lib`, açık zeminde kırmızı figür) birebir. Destanın en ünlü sahneleri antik vazolarda gerçekten var: Siren Vazosu, Eleusis amforasında Polyphemos'un kör edilmesi. Her bölüm tek mekân: mağara, güverte ve direk, ada kıyısı, ölüler ülkesinin çukuru, saray salonu. Zayıf yan deniz ve dalga. Prometheus'ta kartal ve kaya, Sisifos'ta yokuş çözüldüyse dalga da vazo dilinde çözülür: friz deseni dalgası.
 
+**Banana güncellemesi (kullanıcının kararı, 15 Aralık; `kanal/BANANA.md`):** arka plan levhaları ve doku artık Banana'dan, figürler motorda. Bu adaylar tablosu yapay zekâ görsel üretimini hiç hesaba katmıyordu; "çizime uygunluk" ölçüsü yalnız motor maliyetiydi. Yeni durumda mekân maliyeti düşüyor. A'nın zayıf yanı deniz ve dalgaydı, motorda çözüldü; mağara ve kıyı levhayla zenginleşir. **B'nin** aleyhindeki "beş ayrı dönem, beş ayrı görsel dünya" maliyeti de azalıyor, çünkü mekân levhası her dönem için bir kez üretilir. Bu B'yi biraz güçlendirir, ama sıralamayı değiştirmez: B'de figürler (beş dönemin giysisi ve aracı) hâlâ motorda. Kalan sınır kota (pencere başına ~8–10 görsel) ve denetim (tarih, simge, telif).
+
 **Hassasiyet:**
 - Tanrılar mitin içinde, Prometheus'taki gibi edebî bağlamda. Dinî karşılaştırma yok.
 - Kiklop'un yamyamlığı ve gözün oyulması: siluet ve gölge; dram ölçüsü yumuşatma istemez, yakın plan istemez.

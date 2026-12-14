@@ -1,0 +1,54 @@
+# Kiklop: Banana arka plan levhaları (15 Aralık 2026, merkezin isteği; kural `kanal/BANANA.md`)
+
+**Kullanıcının kararı:** Banana arka plana derinlik katıyor, görsellerde olabildiğince kullanılacak. Arka plan levhaları ve doku Banana'dan; hareket eden figürler ve siluetler motorda.
+
+Üretimi merkez abonelikle yapar. Sıra: Kiklop kapakları → Theodora levhaları → Kiklop levhaları.
+
+## Üslupla uzlaşma: "derinlik" nasıl gelir
+Kilitli üslup (`USLUP.md`): düz kil zemin; degrade, vinyet, hale ve bulanıklık yok; siyah figür + kazıma. Banana'nın getireceği derinlik **atmosfer perspektifi değil, üst üste binen düz katmanlar** olmalı:
+- uzak, orta ve yakın katman, her biri tek düz kil tonunda;
+- doku çömlek yüzeyinde (ince pürüz, fırça izi, hafif sır parlaklığı yok), ışık modellemesi yok;
+- kayada ve ağaçta açık kil kazıma çizgileri.
+
+Gerçekçiye kayan levha kullanılmaz (`BANANA.md` sınırı; YouTube'un yapay içerik beyanı da bunu gerektirir). Friz bantları levhaya konmaz, motor çizer (`friezeFrame`). Bu yüzden levhanın üst 46 ve alt 46 pikseli sade bırakılır.
+
+**Her levhada yasak:**
+- yazı ya da yazıya benzeyen leke;
+- figür, hayvan, gemi (hepsi motorda);
+- hale, ışın, ışık konisi;
+- çapraz dal ya da kiriş (haç);
+- simetrik açık kanat;
+- yüze benzeyen kaya (pareidolia);
+- film ya da müzikal dünyası taklidi (2026 *The Odyssey*, *EPIC*).
+
+Denetimin esnemez kısmı `BANANA.md` 3. adım: tarih, simge (168×94 ve tam boy), telif.
+
+## (1) Mekânlar ve (2) her levhanın taşıdığı
+| # | Mekân | Kaynak | Levha taşır | Motorda kalır |
+|---|---|---|---|---|
+| L1 | **Kıyı (kanca ve kurban):** ıssız kumsal, düz ufuk | kanca (`BOLUM1_BRIEF_TASLAK.md`), kurban 9.551–555 | düz kum bandı; uzak dağ silueti (tek koyu kil ton) ve önünde orta tepe katmanı; kıyı çizgisinde ince dalga kazıması; kil dokulu gök | kıyıya çıkan adam, enkaz kalası, deniz bandı (`dzDeniz`), kurban sunağı ve dumanı |
+| L2 | **Açık deniz, sisli gece varış** ("ay görünmüyordu") | 9.142–148 | koyu kil gök; ufukta iki ada silueti (uzak açık, yakın koyu); sis düz yatay şeritlerle, bulanıklık yok | gemi, dalgalar, kürekçiler |
+| L3 | **Kiklopların ülkesi, mağara önü:** yüksek mağara, defneyle gölgeli, taş ağıl duvarı, uzun çam ve meşe | 9.181–186 | yamaç ve kaya katmanları, defne kümeleri ve çam-meşe silueti (kazımalı), ağıl duvarı taşları | Odysseus ve on iki adam, şarap tulumu |
+| L4 | **Mağara içi:** peynir sepetleri, kuzu ve oğlak bölmeleri, süt kapları | 9.218–223 | iç duvar (kil, kazımalı kaya damarları), kaya kemeri, duvar dibinde sepet ve kap sırası (kil üstüne koyu siluet nesneler), bölme çitleri; ağız açıklığı açık kil | Kiklop, adamlar, koçlar, ocak ateşi, kapatan taş, zemin çizgisi |
+| L5 | **Mağara ağzı, dıştan:** kapanmış taş, sabah | 9.240–243, 9.437–445 | kaya yüzü ve ağız çevresi, dışarıda sabah ışığı yalnız düz açık kil tonla | taş, çıkan koçlar ve altındaki adamlar, eşikte oturan kör dev |
+| L6 | **Kaçış: kıyıdan açılan gemi, uzakta kayalık kıyı** | 9.480–542 | kayalık kıyı ve yamaç (L3'ün uzak hâli), düz ufuk, gök | gemi, haykıran Odysseus, kaya fırlatan dev, düşen kaya ve dalga |
+| L7 | **Okuyucu: 1944, Kaliforniya, masa** (Adorno–Horkheimer) | ekskürs (1944/47) | dönem dışı oda: pencere, dışarıda palmiye silueti, kitap rafı (sırtlar yazısız), masa; vazo dilinde düz katmanlar | iki figür (siyah figür + kazıma; gerçek kişi, söz uydurulmaz), kâğıtlar, kurye |
+
+**Levha sayısı ve öncelik:** 7 levha, kota penceresi ~8–10. Önce **L4** (bölümün çoğu mağarada geçiyor), sonra L1 (kanca ve kapanış), L5, L6, L3, L2, L7. Tek pencereye sığmazsa L2 ve L3 motorun düz katmanlarıyla kalır.
+
+**Paralaks:** L4 ve L1'de iki katman (uzak ve orta ayrı görsel) istenirse bir pencerede +2 görsel gerekir. Önerim: önce tek katman. Derinliği motorun ön plan kaya ve kemer siluetleri versin.
+
+**İstem eki (her levhada):** üslup referansı olarak motorun kendi karesi verilir (`motor/deneme/kareler/kiklop_4.jpg` mağara için, `sirenler_4.jpg` deniz için). İstemin özü: "flat layered black-figure vase panel background, matte terracotta clay texture, incised light lines, no figures, no text, no gradients, no lighting, no blur". Türkçe istem dosyası üretimde `seri-2/levha_istem/`'e yazılır, `araclar/ASSETS.md`'ye kaydı düşülür.
+
+## (3) K0 sınama karesi
+**Kare:** L4 mağara içi levhası + motorun Kiklop sahnesi (`motor/deneme/kiklop.html?levha=<L4 yolu>&t=1`). Sahnede eğik başlı dev Kiklop, küçük Odysseus, iki koç (biri altında adamla), ocak ateşi ve yarı kapalı taş var.
+- Levha desteği motorda hazır: `dzLevha` ve `dzMagara({levha})`. Yer tutucu görselle sınandı; taş, zemin ve ocak levhanın üstüne çiziliyor, `applyTexture` en üstte.
+- Yan yana iki kare: motor yalnız (`kiklop_4` düzeni) ve levhalı.
+
+**Bakılacaklar:**
+1. Siyah figür levha dokusu üstünde okunuyor mu: dev, koç ve koçun altındaki adam (rezerve kenar) 1920 ve 246 px'te.
+2. Levha düz mü: geniş alanlarda parlaklık değişimi degrade ya da vinyet üretiyorsa reddedilir. Gözle ve 192×108 ölçümüyle bakılır.
+3. Simge taraması 168×94 ve tam boy; duvar dibindeki sepet ve kap sırasında saf, kafatası ya da yüz okuması var mı.
+4. Üslup birliği: kil dokusu motorun `applyTexture`'ıyla birleşiyor mu, büyütme yumuşaklığı görünüyor mu.
+
+**Geçerse:** Neon'a 15 sn'lik bir render (levhada yavaş kaydırma, figürler hareketli) izletilir; L1 ve L5 aynı yolla üretilir. **Geçmezse:** levha yalnız uzak katman olarak kalır; mağara kemeri ve ön plan yine motor çizer.

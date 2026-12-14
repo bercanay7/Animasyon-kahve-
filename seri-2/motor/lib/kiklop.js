@@ -12,6 +12,8 @@
 function dzMagara(c, t, o = {}) {
   const [ax, ay, arx, ary] = o.agiz || [1480, 640, 260, 330];
   const gy = o.zemin ?? 930;
+  if (o.levha) dzLevha(c, o.levha, t, o.levhaPan); // Banana arka plan levhası (kanal/BANANA.md): iç duvar, kemer, ağız; taş, zemin ve ocak yine motorda
+  else {
   // mağaranın içi: kil zemin (vazo kuralı: figür siyah, zemin kil; koyu zemin siyah figürü yutar)
   c.fillStyle = '#B86A3E'; c.fillRect(-800, -400, W + 1600, H + 800);
   // ağızdan görünen dışarısı: açık kil
@@ -23,6 +25,7 @@ function dzMagara(c, t, o = {}) {
   c.fillStyle = '#1E120D'; c.beginPath(); c.ellipse(ax, ay, arx + 70, ary + 70, 0, 0, TAU); c.fill(); c.restore(); // ağız çevresi kaya halkası
   c.save(); c.lineWidth = 3; c.strokeStyle = DZ.ink; c.beginPath(); c.ellipse(ax, ay, arx, ary, 0, 0, TAU); c.stroke();
   c.strokeStyle = 'rgba(226,176,128,.7)'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { const a = -PI * .9 + i * .25; c.beginPath(); c.arc(ax, ay, arx + 30 + (i % 3) * 12, a, a + .14); c.stroke(); } c.restore();
+  }
   // ağzı kapatan taş: o.tas 0 = açık, 1 = kapalı
   if (o.tas) {
     const tx = lerp(ax + arx * 1.9, ax, o.tas);
@@ -136,4 +139,15 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     c.restore();
   }
   c.restore();
+}
+
+// Banana arka plan levhası (kanal/BANANA.md, kullanıcının kararı 15 Aralık): görüntü figürlerin altına, kadrajı örterek ve
+// yavaş kaydırılarak çizilir (donuk plan yok). Üslup birliği için üstüne ince kil dokusu motorda bindirilir (applyTexture).
+// img: yüklenmiş Image; pan: {x0, x1, y0, y1, z0, z1, T} (kaydırma px ve yakınlaştırma, T saniyede), yoksa çok yavaş sabit sürüklenme.
+function dzLevha(c, img, t, pan = {}) {
+  if (!img || !img.width) return;
+  const T = pan.T ?? 15, u = Math.min(1, Math.max(0, t / T)), e = u * u * (3 - 2 * u);
+  const z = lerp(pan.z0 ?? 1.04, pan.z1 ?? 1.08, e), dx = lerp(pan.x0 ?? 0, pan.x1 ?? -30, e), dy = lerp(pan.y0 ?? 0, pan.y1 ?? 0, e);
+  const k = Math.max(W / img.width, H / img.height) * z, w = img.width * k, h = img.height * k;
+  c.drawImage(img, (W - w) / 2 + dx, (H - h) / 2 + dy, w, h);
 }
