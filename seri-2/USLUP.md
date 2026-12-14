@@ -82,3 +82,8 @@ Bütün bölümlerde aynı. Değişiklik merkez onayıyla yapılır.
 - `lk`: `beard: 'pointed'`, `sadeSakal: true`, `headgear: 'pilos'`, `pilosYuvarlak: true`, `eyeS: .8`, `jaw: false`, `noCurls: true`, `smooth: true`, `anat: true`, `noInner: false`.
 - Çizim: `cutCol: '#C9703F'`, `faceW: .7`, `lineK: 1.3` (geniş plan).
 - Yanında Yunanca ad yazıtı ΟΔΥΣΣΕΥΣ, figürden ayrık.
+
+## Tek teknik kuralı (esnemez; merkez + Carbon, 14 Aralık)
+- Aynı karede bütün insanlar tek teknikle çizilir: **siyah figür + kil kazıma**. Vazo tekniği ten rengi değildir; kişiler kazıma, kontur ve ölçekle ayrılır. Sirenler_2'de kırmızı figür tayfa ile siyah, bağlı Odysseus telefonda "açık tenlilerin teknesinde direğe bağlı siyah adam" okundu (köle ya da linç çağrışımı).
+- Siyah figür siyah hayvanın ya da kütlenin üstüne düşerse açık kil rezerve kenarla ayrılır (koçun altındaki adam). Bu da yetmezse hayvan kil tonuna alınır; insan değiştirilmez.
+- Sirenlerin kadın başları da siyah figür (saç dalgalı, omza dökülür; düz kesik ense ve kalın düz saç sfenks ya da maske okunuyordu).

@@ -24,10 +24,10 @@ function ciz(t) {
     const gx = 700, gy = 478, gs = 2.25;
     // güvertede tayfa: baş ve omuzlar küpeştenin üstünde (gemi bağlamı; tek başına kazığa bağlı adam okunmasın)
     const bobT = Math.sin(t * 1.6) * 2.5 * gs;
-    for (const [kx, fz, bs] of [[-80, 0, 0], [-40, 2.2, -.1], [62, 4.1, .08]]) dzKurekci(ctx, gx + kx * gs, gy - 18 * gs + bobT, gs * .95, t, 0, { faz: fz, bas: bs, kurek: 10 });
+    for (const [kx, fz, bs] of [[-80, 0, 0], [-40, 2.2, -.1], [62, 4.1, .08]]) dzKurekci(ctx, gx + kx * gs, gy - 14 * gs + bobT, gs * 1.15, t, 0, { faz: fz, bas: bs, kurek: 10 });
     dzGemiDirek(ctx, gx, gy, gs, t, { direkH: 260 });
     // direğe bağlı Odysseus: arkası direkte, yüzü Sirenlere; kollar arkada (iki yana açık değil)
-    const bob = Math.sin(t * 1.6) * 2.5 * gs, fs = 3.0, fy = gy + (-24 * gs) + bob, cek = Math.sin(t * 5) * .06;
+    const bob = Math.sin(t * 1.6) * 2.5 * gs, fs = 2.3, fy = gy + (-24 * gs) + bob, cek = Math.sin(t * 5) * .06; // fs: tayfaya yakın ölçek (iri bağlı adam tek başına esir okunuyordu)
     window.FIG_T = t; figure(ctx, { x: gx + 8, y: fy - 48 * fs + 1, s: fs, dir: 1, sty: STY.black, seed: 21, idle: .3, lineK: 1.3, cutCol: '#C9703F', faceW: .7,
       lk: { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true },
       p: { torso: .06 + cek, head: -.12, neck: .1, shN: SH[0], elN: SH[1], shF: SH[2], elF: SH[3], mouthOpen: .5, browUp: .6 } });
