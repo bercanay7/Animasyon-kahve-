@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 14 Ara | "Şu 2. beyini kuralım mı, işimize yarar mı" | bekliyor | Kullanıcı hangi düzeni kastettiğini gösterecek. Merkezin görüşü: depo zaten ikinci beyin; ayrı araç (Notion/Obsidian) bilginin kaynağını ikiye böler. Eksik olabilecek tek parça telefondan hızlı not kutusu |
 | 14 Ara | Gemini'nin yaptığı kapakları eski videolarda (ve Dune'da) denemek (kullanıcı) | yapılıyor | 4 kapak tarandı (168×94 ve 120×68'de hepsi okunuyor, Türkçe harfler doğru, kelime tuzağı yok). KÖR İMPARATOR (Dune): 16 Ara test kararından sonra G'ye karşı yeni test; baş hizasındaki parlak oval hale/nur okunabilir (HASSASIYET, Dune K4), ovali göze ya da ufka indirmek daha güvenli. DÜŞÜŞÜN ASIL SEBEBİ (İkaros): güneşteki eş merkezli halkalar hedef tahtası okunuyor (HASSASIYET), halkasız parıltıyla kullanılabilir. O GÖZYAŞININ SIRRI: kullanılmaz (yüz yüze yakın büyük–küçük iki figür; koyu siluet + top kıvırcık saç karikatür birleşimi; halkalar). ÖZGÜR MÜYDÜ?: temiz; hangi videoya olduğu soruldu. Eski kapak testin bir kolu kalır |
 | 13 Ara | "Bu videolar gerçekten izlenmiyor; şu andan itibaren ne yapmalıyız?" (ölçüm sohbeti, Frankenstein 7. gün) | yapılıyor | merkez kararı yazıldı (`analiz/2026-12-13-yol-haritasi.md`): paket, emek onaylandı; takvim yamyamlık sınamasından sonra (kullanıcıdan Duete verisi bekleniyor) |
 | 13 Ara | Ölümsüzlük kapak testi sonucu | bekliyor | Studio henüz oran göstermiyor; 18 Aralık 7. gün ölçümünde |
