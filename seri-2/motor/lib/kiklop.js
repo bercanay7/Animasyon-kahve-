@@ -44,7 +44,7 @@ function dzMagara(c, t, o = {}) {
 // Kiklop (Polyphemos): dev siyah figür; dalgalı uzun saç (kıvırcık top değil), uzun sakal, alında tek küçük sıcak göz.
 // x, y: leğen (figure() kökü), s ölçek; o.kor: 0..1 körlük (göz kapanır, yerine koyu kazıma), o.p: duruş
 function dzKiklop(c, x, y, s, dir, t, o = {}) {
-  const lk = { hair: 'long', noCurls: true, beard: 'long', eyeY: -8.3, eyeS: .85, blind: (o.kor || 0) > .5, smooth: true, anat: true, noInner: false,
+  const lk = { hair: 'long', dalgaliSac: true, noCurls: true, beard: 'long', eyeY: -8.3, eyeS: .85, blind: (o.kor || 0) > .5, smooth: true, anat: true, noInner: false,
     garment: 'short', khiton: { col: '#3B2116', edge: 1.1 }, jaw: false, noBand: false }; // hipwrap'in sarkan kuşak ucu kılıç okunuyor (14 Aralık)
   const sty = { ...STY.black, eye: '#C9703F' };
   window.FIG_T = t;
@@ -58,17 +58,22 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
   const ph = (o.yuru ?? 0), sw = k => Math.sin(TAU * (ph + k)) * 5;
   c.save(); c.translate(x, y); c.scale(s * dir, s);
   c.fillStyle = DZ.ink; c.strokeStyle = DZ.ink; c.lineCap = 'round';
-  // bacaklar (yürüyüşte ileri-geri)
-  c.lineWidth = 5;
-  for (const [lx, k] of [[-30, 0], [-22, .5], [22, .25], [30, .75]]) { c.beginPath(); c.moveTo(lx, -34); c.lineTo(lx + sw(k) * .6, -16); c.lineTo(lx + sw(k), 0); c.stroke(); }
+  // bacaklar: diz ya da bilek kırığıyla (düz masa ayağı okunmasın), yürüyüşte ileri-geri
+  c.lineWidth = 5; c.lineJoin = 'round';
+  for (const [lx, k, on] of [[-30, 0, -1], [-22, .5, -1], [22, .25, 1], [30, .75, 1]]) { c.beginPath(); c.moveTo(lx, -34); c.lineTo(lx + sw(k) * .5 + on * 5, -17); c.lineTo(lx + sw(k) - on * 1, -3); c.lineTo(lx + sw(k) + 3, 0); c.stroke(); }
   // gövde: yünlü kabarık kontur
   c.beginPath(); spline(c, [[-46, -40], [-38, -62], [-10, -70], [20, -68], [44, -58], [50, -40], [38, -28], [0, -26], [-36, -28]]); c.fill();
-  // baş ve boynuz
+  // baş ve kıvrık boynuz: boynuz başın dışına taşar, içinde kil kazıma sarmalı (siyah üstüne siyah görünmüyordu)
   c.save(); c.translate(46, -58); c.rotate(o.bas || 0);
   c.beginPath(); spline(c, [[-6, -8], [8, -12], [22, -4], [24, 6], [12, 8], [-2, 6]]); c.fill();
-  c.lineWidth = 4.5; c.beginPath(); for (let a = 0; a < TAU * 1.1; a += .2) { const r = 9 - a * 1.1; const px = 4 + Math.cos(a - PI / 2) * r, py = -4 + Math.sin(a - PI / 2) * r; a ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+  c.beginPath(); for (let a = 0; a <= TAU * 1.15; a += .15) { const r = 13 - a * 1.45; const px = 0 + Math.cos(a - PI * .6) * r, py = -2 + Math.sin(a - PI * .6) * r; a ? c.lineTo(px, py) : c.moveTo(px, py); }
+  c.lineWidth = 7.5; c.strokeStyle = DZ.ink; c.stroke();
+  c.beginPath(); for (let a = .3; a <= TAU * 1.05; a += .15) { const r = 12.4 - a * 1.45; const px = 0 + Math.cos(a - PI * .6) * r, py = -2 + Math.sin(a - PI * .6) * r; a > .3 ? c.lineTo(px, py) : c.moveTo(px, py); }
+  c.lineWidth = 1.4; c.strokeStyle = DZ.kaz; c.stroke(); // boynuz halkaları kazıması
+  // (boynuzda enine çentik yok: sarmalla birlikte küçük boyda nişangâh okunuyordu)
   c.fillStyle = '#C9703F'; c.beginPath(); c.arc(15, -2, 1.3, 0, TAU); c.fill(); // göz: küçük, sıcak
   c.restore();
+  c.strokeStyle = DZ.ink;
   // yün: kısa dalgalı tutamlar (yukarı açık yay "gülen yüz" okunuyordu), sıra sıra
   c.strokeStyle = DZ.kaz; c.lineWidth = 1.4;
   for (let r = 0; r < 3; r++) for (let i = 0; i < 7 - (r === 2 ? 1 : 0); i++) {
@@ -76,15 +81,17 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     c.beginPath(); c.moveTo(px, py); c.bezierCurveTo(px + 3, py + 2, px - 3, py + 5, px, py + 7); c.stroke();
   }
   // altında tutunan adam: sırtüstü, yüzü yukarı, eller yünü kavrar (yüzüstü ceset okunmasın)
-  if (o.adam) {
-    c.fillStyle = DZ.ink;
-    c.beginPath(); c.ellipse(0, -18, 30, 6.5, 0, 0, TAU); c.fill();               // gövde, karına yapışık
-    c.beginPath(); c.arc(34, -20, 6, 0, TAU); c.fill();                            // baş
-    c.strokeStyle = DZ.kaz; c.lineWidth = 1.2; c.beginPath(); c.arc(36, -20, 1.4, 0, TAU); c.stroke(); // yukarı bakan göz
-    c.strokeStyle = DZ.ink; c.lineWidth = 3.4;
-    c.beginPath(); c.moveTo(20, -21); c.lineTo(24, -30); c.moveTo(6, -21); c.lineTo(10, -30); c.stroke(); // kollar yukarı: eller yünde
-    c.beginPath(); c.moveTo(-28, -18); c.lineTo(-36, -28); c.stroke();             // ayak koçun arka bacağına dolanır
-    c.fillStyle = DZ.ink; for (const hx of [24, 10]) { c.beginPath(); c.arc(hx, -31, 2.6, 0, TAU); c.fill(); }
+  if (o.adam) { // açık konturla koçtan ayrılır; baş karnın önünden yana dönük, kollar yünü kavrar
+    dzKontur(c, cc => {
+      cc.fillStyle = DZ.ink;
+      cc.beginPath(); cc.ellipse(2, -15, 30, 6, 0, 0, TAU); cc.fill();                       // sırtüstü gövde, karnın altında
+      cc.beginPath(); cc.arc(38, -15, 6.5, 0, TAU); cc.fill();                                // baş, gövdenin önünden taşar
+      cc.strokeStyle = DZ.ink; cc.lineWidth = 3.6; cc.lineCap = 'round';
+      cc.beginPath(); cc.moveTo(22, -18); cc.lineTo(26, -27); cc.moveTo(10, -18); cc.lineTo(12, -27); cc.stroke(); // kollar yukarı
+      cc.beginPath(); cc.moveTo(-26, -15); cc.lineTo(-33, -24); cc.stroke();                  // bacak arka bacağa dolanır
+    }, DZ.kaz, 1.2);
+    c.fillStyle = DZ.kaz; for (const hx of [26, 12]) { c.beginPath(); c.arc(hx, -28, 2.2, 0, TAU); c.fill(); } // yünü kavrayan eller (açık kil: görünür)
+    c.fillStyle = '#C9703F'; c.beginPath(); c.arc(40, -16.5, 1, 0, TAU); c.fill();         // yukarı bakan göz
   }
   c.restore();
 }

@@ -13,7 +13,10 @@ function ciz(t) {
   const gy = dzMagara(ctx, t, { agiz: [1560, 600, 230, 300], tas: .55, ocak: [700, 925, 1.3], ates: 1 });
   dzKoc(ctx, 1080, gy, 3.0, -1, t, { yuru: t * .6, adam: true });
   dzKoc(ctx, 1420, gy, 2.0, -1, t, { yuru: t * .6 + .3 });
-  dzKiklop(ctx, 420, gy - 48 * 7.6, 7.6, 1, t, {});
+  dzKiklop(ctx, 470, gy - 48 * 8.6, 8.6, 1, t, { p: { torso: .22, neck: .5, head: .35 } }); // tavana sığmayan dev: baş eğik
+  window.FIG_T = t; figure(ctx, { x: 860, y: gy - 48 * 2.4 + 1, s: 2.4, dir: -1, sty: STY.black, seed: 21, idle: .6, lineK: 1.3, cutCol: '#C9703F', faceW: .7,
+    lk: { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true },
+    p: { head: -.15, handN: 'flat', handF: 'flat', mouthFlat: true } }); // ölçek için Odysseus (kilitli görünüş), yukarı bakar
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
   applyTexture(ctx, .9);
 }

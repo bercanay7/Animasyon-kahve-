@@ -663,7 +663,10 @@ function drawHead(G, f, J, det) {
       if (lk.old) for (let i = 0; i < 6; i++) G.paint(c => { const u = i / 5; c.moveTo(lerp(1, 5, u), -2.6); c.quadraticCurveTo(lerp(2, 5.6, u), 0, lerp(2.8, 5.1, u), lerp(1.4, 3.2, u)); }, sty.white, .3, false);
     }
     }
-    if (lk.hair === 'long' && !rf) for (let i = 0; i < 4; i++) det(c => { const x = -6.6 + i * 1.0; c.moveTo(x + .3, -5.2); c.bezierCurveTo(x - .6, -2, x + .6, 1.5, x - .2, 5.4); }, .26);
+    if (lk.hair === 'long' && !rf && lk.dalgaliSac) for (let i = 0; i < 4; i++) det(c => { // seri-2 (Kiklop, 14 Aralık): dağınık dalgalı saç; düz paralel çizgiler Mısır başlığı (nemes) okunuyordu
+      const x = -6.8 + i * 1.15 + (i % 2) * .3, L = 9 + (i % 3) * 1.6; c.moveTo(x + .3, -6.2 + (i % 2) * .8);
+      for (let k = 1; k <= 6; k++) c.lineTo(x + Math.sin(k * 1.9 + i) * .75 - k * .08, -6.2 + k * L / 6); }, .3);
+    else if (lk.hair === 'long' && !rf) for (let i = 0; i < 4; i++) det(c => { const x = -6.6 + i * 1.0; c.moveTo(x + .3, -5.2); c.bezierCurveTo(x - .6, -2, x + .6, 1.5, x - .2, 5.4); }, .26);
     if (hb === 'diadem' || hb === 'wreath' || !hb) {
       // saç bandı / taç
       if (hb === 'diadem') {

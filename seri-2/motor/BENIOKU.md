@@ -90,3 +90,10 @@ Bölüm sohbetine kalan açıklar:
 - **Uzun düz çizgili saç:** Mısır başlığı (nemes) gibi okunabilir; dalga kıvrımı artmalı.
 - **Koç altındaki adam:** küçük boyda kızak ya da tahta gibi okunuyor; kol ve baş daha belirgin olmalı.
 - Kiklop'un başı mağara kemerinin lento hizasında değil (kemer üstte, baş altında). Sahne kurulurken korunur.
+
+### Kiklop ikinci tur (merkezin kiklop_ilk notları, 14 Aralık; kareler `kiklop_2.jpg`, `koc_yakin.png`)
+- **Kiklop:** dağınık dalgalı saç (`lk.dalgaliSac`, motor kopyasında yeni; düz çizgiler firavun ya da nemes okunuyordu). Dev ölçek: s 8,6, kadraj yüksekliğini dolduruyor, baş tavana sığmadığı için eğik. Yanında ölçek için küçük Odysseus (kilitli görünüş, s 2,4).
+- **Koç:**
+  - Kıvrık boynuz başın dışına taşıyor, içinde kil sarmal kazıma var. Enine çentikler sarmalla birlikte nişangâh okunduğu için çıktı.
+  - Bacaklarda bilek kırığı var.
+- **Altındaki adam:** açık konturla koçtan ayrılıyor. Baş karnın önünden taşıyor, kollar yukarıda; eller açık kil, yünü kavrıyor. Burun üçgeni kuş gagası okunduğu için çıktı.
