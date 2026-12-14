@@ -110,6 +110,7 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **Perdeli kısmi tonları uzun çınlayan metal darbe (tunç kapı):** çan ya da gong duyulur. Boğuk gövde darbesi + sürtünme.
 
 - (Seri 2 Odysseia üslup denemesi, 14 Aralık) siyah figürde belden sarkan kuşak ucu (hipwrap) küçük boyda kılıç ya da orak okunur; kısa khiton kullanılır. Kumsalda tek başına yatan kürek mızrak/tüfek (pala ile sap ters yönde: dipçik + namlu) okunur; kürek enkazla birlikte ve palası yukarıda. Üst üste üç düz siyah şerit (enkaz) ≡ menü simgesi okunur. Eşit aralıklı ışınlı güneş hale ya da nişangâh okunur; vazo dilinde düz disk. Direk + seren + direğe bağlı adam (Sirenler) çarmıh okunur: seren görünmez ya da baştan çok yukarıda, ipler çapraz.
+- (Seri 2 Kiklop K0, 14 Aralık) spiral + enine çentik (koç boynuzunda) küçük boyda nişangâh okunur; boynuzda yalnız sarmal kazıma. Düz çizgili uzun saç + profil + sakal Mısır firavunu (nemes) okunur; saç dalgalı ve dağınık. Koçun yukarı açık yün yayları gülen yüz okunur. Hayvanın karnı altında siyah, belirsiz insan kütlesi böcek ya da uygunsuz şekil okunabilir; altındaki adam kırmızı figür, profil yüzlü, elleri iki yandaki yünde.
 
 ## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
