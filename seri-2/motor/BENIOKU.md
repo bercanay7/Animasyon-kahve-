@@ -11,6 +11,14 @@
   - tek ışık vurgusu: şimşeğin düştüğü yerde hale, adada güneş halesi;
   - ostrakon kaynak kartı.
 
+- `?v=c` (14 Aralık, merkezin Neon ve Carbon okumasından sonra): B'nin vazo diline çekilmiş hâli.
+  - Bulanıklık yok. Ön plan dalgası ve kayalar keskin konturlu; dalganın içinde kil rengi kazıma çizgisi var.
+  - Geçiş dalgası vazodaki dalga frizinin dev hâli; kazıma yalnız dalganın içine düşüyor.
+  - Hale yok: güneşte düz disk ve çizgisel ışın, şimşek yalnız çizgi.
+  - Ostrakonun kırık kenarı düzensiz; yazı zemine boyanmış gibi (dipinto), daktilo gibi açılmıyor.
+  - Kürek, kırık gövde tahtası ve iki kalasla birlikte enkaz olarak duruyor; parçalar birbirini kesmiyor, haç okunmasın.
+  - Enkaz bütün sürümlerde aynı.
+
 Komutlar (depo kökünden):
 - Video: `node seri-2/motor/deneme/render.js a <çıktı.mp4>` ve `... b <çıktı.mp4>`. Ortam değişkenleri `WORKERS=4 MB=4`; süre 45 sn (a) ve 104 sn (b).
 - Tek kare: `node seri-2/motor/deneme/kare.js b 7.4 <çıktı.jpg>`.
