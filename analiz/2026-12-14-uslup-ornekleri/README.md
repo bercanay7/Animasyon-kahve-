@@ -23,3 +23,11 @@ Kullanıcının Pinterest'ten iki ekran kaydı (videolar depoda yok; bir kare `o
 - **Yeni ve ucuz (motorla kurulur):** ön plan silme geçişi (2), şekilli kâğıt geçiş (3), ışık konisi + hale ile tek vurgu (4, K4 tahminiyle aynı yön), sahne içi tırtıklı yıl kartı (5), iple asılı ay/güneş dioraması (6).
 - **Uygunluk:** ref1'in sahnelemesi mitolojiye (seri-2 Odysseia: gemi, fırtına, dalga geçişi, asılı ay); ref2'nin çerçeve + kolajı tarih ve biyografiye.
 - Sıradaki: 10–15 sn kredisiz deneme (önce Odysseia fırtına → ada, dalga silme geçişiyle), Neon yan yana karşılaştırma.
+
+## Odysseia üslup denemesi: A (yalnız vazo) / B (vazo + katman) (14 Aralık; seri-2-plan, `seri-2/motor/deneme/`)
+Neon ve Carbon yan yana, 2 kat yavaş izledi (`odysseia_deneme_*.md`); kareler `odysseia_a_b.png`. İkisi aynı sonuca vardı, merkez karede doğruladı:
+- **Kimlik:** B "vazo yüzeyi" değil, After Effects tarzı 2.5B masal animasyonu okunuyor. En büyük neden **ön plandaki bulanık dalga ve kayalar** (vazoda lens bulanıklığı yok); ikincisi yumuşak dijital hale/bloom.
+- **Geçiş:** dev dalga iç çizgisi olmadığı için 7,5 sn'de dalga değil düz siyah perde okunuyor; mekân değişimini A'nın yumuşak kararması daha temiz anlatıyor.
+- **Okunurluk:** B'de koyu bulanık ön plan geminin küreklerini yutuyor (6,5–7,0 sn).
+- **Simge:** kumsaldaki tek siyah kürek küçük boyda mızrak/silah okunuyor (A ve B); ostrakon kartı ok tabelası/fiyat etiketi okunuyor.
+- **Tek öneri (ikisi de):** paralaksı koru ama bulanıklığı kaldır; ön plan katmanları ve geçiş dalgası keskin konturlu, iç kıvrımlı vazo motifleri olsun. Hale yerine düz disk ya da çizgisel ışın; ostrakon düzensiz kırık kenarlı, yazı zemine boyanmış (dipinto) gibi; kürek kırık gemi parçalarıyla birlikte ya da elde.
