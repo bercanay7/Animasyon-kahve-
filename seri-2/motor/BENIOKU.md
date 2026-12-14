@@ -21,6 +21,13 @@
 
 - `?v=d`: C'ye ek olarak üstte meander ve altta dil frizi, siyah figür. Figür içi kazıma yoğunluğu motorda henüz yok (K0 işi; `seri-2/USLUP.md`).
 
+- `?v=e` (14 Aralık, Neon ve Carbon'un C okumasından): D'ye ek olarak
+  - bütün siyah kütlelerde (geçiş dalgası, ön dalga, gemi) açık kil kazıma ve ince açık kontur;
+  - güneş ışınsız düz disk;
+  - ostrakon yok, "ODYSSEIA V" aralıklı harflerle doğrudan zemine (dipinto);
+  - enkaz tek kalas ve kürek (palası sağ üstte, sapı sol altta), Odysseus'tan açık tonda, kesişmez;
+  - adada ön plan kayası yok (vazonun tek zemin çizgisi).
+
 Komutlar (depo kökünden):
 - Video: `node seri-2/motor/deneme/render.js a <çıktı.mp4>` ve `... b <çıktı.mp4>`. Ortam değişkenleri `WORKERS=4 MB=4`; süre 45 sn (a) ve 104 sn (b).
 - Tek kare: `node seri-2/motor/deneme/kare.js b 7.4 <çıktı.jpg>`.

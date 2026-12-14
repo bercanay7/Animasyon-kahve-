@@ -2,13 +2,15 @@
 // ?v=a : yalnız vazo dili (tek düzlem, bütün kareye aynı yavaş itme, geçiş kil rengine kısa daralma)
 // ?v=c : B'nin vazo diline çekilmiş hâli: keskin konturlu iç kıvrımlı ön plan dalgası, dev friz dalgası geçişi, düz disk + çizgisel ışın, kırık ostrakon üstünde dipinto
 // ?v=d : C + çizgi yoğunluğu: figür siyah figür (kazımalı), friz çerçevesi
+// ?v=e : D + C okumasının düzeltmeleri (açık kil kazıma ve kontur, ışınsız güneş, zemine dipinto, tek kalas)
 // ?v=b : vazo + sahneleme katmanı (3 katman paralaks, ön plan dalga silmesi, tek ışık vurgusu, ostrakon kaynak kartı)
 // Plan listesi: 0–7 sn fırtına (geniş) · 7–8,2 geçiş · 8,2–15 ada kıyısı (geniş → yakınlaşan). Figürler kırmızı figür (seri motoru).
 'use strict';
 const V = (new URLSearchParams(location.search).get('v') || 'a').toLowerCase();
-const KAT = V === 'b' || V === 'c' || V === 'd';
-const KESKIN = V === 'c' || V === 'd';
-const ZENGIN = V === 'd'; // D (kullanıcının vazo referansları, 14 Aralık): siyah figür + kil rengi kazıma, üstte meander altta dil frizi // C (merkezin notu, 14 Aralık): bulanıklık yok, hale yok; ön plan ve geçiş dalgası keskin konturlu vazo motifi
+const KAT = V === 'b' || V === 'c' || V === 'd' || V === 'e';
+const KESKIN = V === 'c' || V === 'd' || V === 'e';
+const ZENGIN = V === 'd' || V === 'e';
+const DUZ = V === 'e'; // E (Neon + Carbon C okuması, 14 Aralık): siyah kütlelere açık kil kazıma + ince açık kontur; ışınsız disk; ostrakon yok, dipinto zemine; tek kalas enkaz; adada ön kaya yok // D (kullanıcının vazo referansları, 14 Aralık): siyah figür + kil rengi kazıma, üstte meander altta dil frizi // C (merkezin notu, 14 Aralık): bulanıklık yok, hale yok; ön plan ve geçiş dalgası keskin konturlu vazo motifi
 const DUR = 15, T_GEC0 = 7.0, T_GEC1 = 8.2;
 const STY_OD = { ...STY.red, eye: '#3A1E10', contourPx: 2.2 };
 const LK_OD = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_MOD, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true };
@@ -33,12 +35,13 @@ function keskinDalga(c0, x0, x1, y, h, ph, col, kaz) {
   // ayrı tuvalde çizilir: kazıma yalnız dalganın içine düşer (source-atop), sonra çağıranın dönüşümüyle basılır
   if (!DALGA_CV) DALGA_CV = makeCanvas(W, H);
   const c = DALGA_CV.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+  if (DUZ) waveBand(c, x0, x1, y - Math.max(3, h * .012), h, ph, '#E2B080'); // ince açık kontur: gövdeyi zeminden ayırır
   waveBand(c, x0, x1, y, h, ph, col);
   c.save(); c.globalCompositeOperation = 'source-atop';
   c.translate(0, h * .16); c.globalAlpha = .9;
   // kazıma: aynı motif biraz aşağıda, yalnız kenar çizgisi olarak (dolgu yok)
   const w = h * 1.6, off = ((ph * w) % w + w) % w;
-  c.strokeStyle = kaz; c.lineWidth = Math.max(2.4, h * .018); c.lineCap = 'round';
+  c.strokeStyle = DUZ ? 'rgba(226,176,128,.95)' : kaz; c.lineWidth = Math.max(DUZ ? 3 : 2.4, h * .018); c.lineCap = 'round';
   for (let x = x0 - w * 2 + off; x < x1 + w; x += w) {
     c.beginPath(); c.moveTo(x + w * .1, y + h * .9);
     c.bezierCurveTo(x + w * .2, y + h * .35, x + w * .55, y + h * .1, x + w * .56, y + h * .42);
@@ -47,6 +50,13 @@ function keskinDalga(c0, x0, x1, y, h, ph, col, kaz) {
   }
   c.restore();
   c0.drawImage(DALGA_CV, 0, 0);
+}
+
+// İnce açık kontur: siyah kütleyi dört yönde 2 px kaydırılmış açık gölgeyle çerçeveler (bulanıklık yok)
+function konturlu(c, fn, col = '#E2B080', d = 2.2) {
+  if (!DUZ) { fn(c); return; }
+  for (const [dx, dy] of [[d, 0], [-d, 0], [0, d], [0, -d]]) { c.save(); c.shadowColor = col; c.shadowBlur = 0; c.shadowOffsetX = dx; c.shadowOffsetY = dy; fn(c); c.restore(); }
+  fn(c);
 }
 
 // ---------- 1. plan: fırtına ----------
@@ -67,7 +77,7 @@ function firtina(ctx, t) {
     const roll = Math.sin(t * 1.7) * .16 + Math.sin(t * 2.9) * .05, bob = Math.sin(t * 1.7 + .6) * 26;
     sea(c, -300, W + 300, 640, 3, 70, t * 2.2, '#3B1B12', '#2A140E');
     c.save(); c.translate(980, 700 + bob); c.rotate(roll);
-    ship(c, 0, 0, 2.3, t * 2, C.ink, C.clay, '#C9A27A');
+    konturlu(c, cc => ship(cc, 0, 0, 2.3, t * 2, C.ink, DUZ ? '#E2B080' : C.clay, '#C9A27A'));
     c.restore();
     sea(c, -300, W + 300, 760, 3, 90, t * 2.6 + .5, '#2A140E', '#1E0D09');
   });
@@ -90,7 +100,7 @@ function kiyi(ctx, t) {
   katman(ctx, t, .35, push, c => {
     genisZemin(c, '#F1E0C0', '#DDB07E'); // açık zemin (seri kararı: açık zeminde kırmızı figür)
     if (KAT && !KESKIN) { glow(c, 1460, 420, 380, 'rgba(255,226,170,.55)'); }
-    if (KESKIN) { // çizgisel ışın: vazodaki ışın frizi gibi, diskten çıkan kısa düz çizgiler (hale yok)
+    if (KESKIN && !DUZ) { // çizgisel ışın: vazodaki ışın frizi gibi, diskten çıkan kısa düz çizgiler (hale yok)
       c.save(); c.strokeStyle = 'rgba(126,57,32,.7)'; c.lineWidth = 3; c.lineCap = 'round';
       for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * .05; c.beginPath(); c.moveTo(1460 + Math.cos(a) * 92, 420 + Math.sin(a) * 92); c.lineTo(1460 + Math.cos(a) * 128, 420 + Math.sin(a) * 128); c.stroke(); }
       c.restore(); }
@@ -104,6 +114,16 @@ function kiyi(ctx, t) {
     // kum: açık kil kıyı şeridi
     c.fillStyle = '#C99A6E'; c.beginPath(); c.moveTo(-200, 760); c.bezierCurveTo(500, 700, 1200, 720, W + 200, 690); c.lineTo(W + 200, H + 200); c.lineTo(-200, H + 200); c.fill();
     c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(-200, 760); c.bezierCurveTo(500, 700, 1200, 720, W + 200, 690); c.stroke();
+    if (DUZ) { // tek kısa kalas + kürek (palası sağ üstte, sapı sol altta), Odysseus'tan açık tonda, açık kil kazımalı
+      c.save(); c.translate(1260, 850);
+      c.fillStyle = '#8E4826'; c.strokeStyle = C.ink; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(-150, -6); c.lineTo(140, -16); c.lineTo(146, 10); c.lineTo(-146, 20); c.closePath(); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(236,190,140,.85)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-120, 6); c.lineTo(120, -3); c.stroke();
+      c.save(); c.translate(250, -70); c.rotate(-.42); // kalasın sağ ucunun ötesinde, kesişmez c.fillStyle = '#8E4826'; c.strokeStyle = C.ink; c.lineWidth = 2.2;
+      c.beginPath(); c.rect(-150, -5, 160, 10); c.fill(); c.stroke();
+      c.beginPath(); c.ellipse(36, 0, 40, 15, 0, 0, TAU); c.fill(); c.stroke(); c.restore();
+      c.restore();
+    } else {
     // enkaz: kırık gövde tahtası, iki kalas ve kürek; parçalar kesişmez (haç okunmasın), kürek tek başına kalmaz (mızrak/kaşık okunmasın)
     c.save(); c.translate(1180, 840); c.scale(1.9, 1.9); c.fillStyle = C.ink; c.strokeStyle = 'rgba(201,112,63,.6)'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(-170, 6); c.quadraticCurveTo(-60, 34, 90, 10); c.lineTo(96, 24); c.quadraticCurveTo(-60, 52, -176, 18); c.closePath(); c.fill(); // eğri gövde tahtası
@@ -111,18 +131,18 @@ function kiyi(ctx, t) {
     c.fillRect(-120, -22, 190, 12); c.fillRect(-60, 48, 200, 11); // iki kalas, paralel
     c.save(); c.translate(150, 6); c.rotate(.12); c.fillRect(-10, -4, 150, 8); c.beginPath(); c.ellipse(150, 0, 30, 11, 0, 0, TAU); c.fill(); c.restore(); // kürek, gövdeye yaslı
     c.restore();
+    }
     // yalnız adam: kıyıda ayakta, denize bakar (sola); ¾ değil profil, geniş plan
     window.FIG_T = t;
     figure(c, { x: 820, y: 742 - 48 * 3.4 + 2, s: 3.4, dir: -1, sty: ZENGIN ? STY.black : STY_OD, lk: ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD, seed: 21, idle: .6,
       p: { torso: .08, neck: .15, head: .22, hipN: .05, knN: .02, hipF: -.06, knF: .03, handN: 'flat', handF: 'flat', mouthFlat: true } });
   });
-  if (KESKIN) katman(ctx, t, 2.0, push, c => {
+  if (KESKIN && !DUZ) katman(ctx, t, 2.0, push, c => {
     crag(c, [[-200, H + 60], [-120, 930], [80, 900], [260, 960], [330, H + 60]], { seed: 13, fill: '#3B1B12', strata: 3, lobes: 3 });
     crag(c, [[W - 320, H + 60], [W - 240, 950], [W - 40, 910], [W + 200, 940], [W + 200, H + 60]], { seed: 17, fill: '#3B1B12', strata: 3, lobes: 3 });
   });
-  else
   // ön katman (B): bulanık ön plan kayaları köşelerde, hızlı kayar (ince dikey çubuk yok: kazık okunmasın)
-  if (KAT) katman(ctx, t, 2.0, push, c => {
+  if (KAT && !KESKIN) katman(ctx, t, 2.0, push, c => {
     c.save(); c.filter = 'blur(9px)'; c.fillStyle = 'rgba(42,25,18,.9)';
     for (const [x, y, rx, ry] of [[-60, H + 40, 380, 200], [260, H + 90, 260, 150], [W + 40, H + 30, 420, 230], [W - 330, H + 110, 240, 140]]) { c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, TAU); c.fill(); }
     c.restore();
@@ -130,6 +150,13 @@ function kiyi(ctx, t) {
 }
 
 // ---------- ostrakon kaynak kartı (B): kırık çömlek parçası üstünde kaynak ----------
+// Dipinto: yazı doğrudan zemine boyanır, nesne yok; harfler aralıklı (vazo yazıtı gibi), bütün olarak belirir
+function dipinto(ctx, t, t0, t1, yazi, col) {
+  const a = ramp(t, t0, t0 + .6) * (1 - ramp(t, t1 - .6, t1)); if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.font = '400 40px "Bebas Neue"'; ctx.textBaseline = 'middle';
+  let x = 150; for (const ch of yazi) { ctx.fillText(ch, x, 118); x += ctx.measureText(ch).width + (ch === ' ' ? 10 : 9); }
+  ctx.restore();
+}
 function ostrakonC(ctx, t, t0, t1, yazi, seed) {
   const a = ramp(t, t0, t0 + .6) * (1 - ramp(t, t1 - .6, t1));
   if (a <= 0) return;
@@ -187,7 +214,8 @@ function drawScene(ctx, t) {
       ctx.fillStyle = `rgba(36,16,11,${1 - Math.abs(p - .5) * 2})`; ctx.fillRect(0, 0, W, H);
     }
   }
-  if (KESKIN) { ostrakonC(ctx, t, .6, 4.2, 'ODYSSEIA V', 31); ostrakonC(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 37); }
+  if (DUZ) { dipinto(ctx, t, .6, 4.2, 'ODYSSEIA V', t < 7 ? 'rgba(226,176,128,.9)' : C.ink); dipinto(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 'rgba(14,9,7,.85)'); }
+  else if (KESKIN) { ostrakonC(ctx, t, .6, 4.2, 'ODYSSEIA V', 31); ostrakonC(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 37); }
   else if (KAT) { ostrakon(ctx, t, .6, 4.2, 'ODYSSEIA V'); ostrakon(ctx, t, 9.0, 12.6, 'ODYSSEIA VI'); }
   if (ZENGIN) friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
   applyTexture(ctx, .9); applyGrain(ctx, t, .06); applyVignette(ctx, .8);
