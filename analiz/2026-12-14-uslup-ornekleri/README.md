@@ -43,3 +43,12 @@ Neon ve Carbon, A ile yan yana (`odysseia_e_*.md`): **E belirgin biçimde daha i
 - "ODYSSEIA V/VI" kalkmalı (Latin, arayüz etiketi; bulutla çakışıyor); ΟΔΥΣΣΕΥΣ kalır, daha iri, figüre yapışık değil.
 - Ada zemini: degrade, vinyet, bulanık güneş, yarı saydam bulut dijital duruyor → düz dokulu kil zemin.
 - Kalas + kürek küçük boyda hâlâ tüfek/tava okunabiliyor. İnce zikzak şimşek vazo diline uymuyor.
+
+## G sürümü: son tur (14 Aralık)
+Neon ve Carbon (`odysseia_g_*.md`): **büyük ölçüde inandırıcı vazo**; haç, hale, darağacı, ceset yok; kürek kalkınca silah okuması kalktı. Kalanlar:
+- **Baş (ikisi de):** telefonda sakallı profil değil Korint kaskı / maske okunuyor; Carbon "iri beyaz göz" diyor. HASSASIYET'teki seri motoru notu (koyu siluet + bembeyaz göz akı = karikatür birleşimi) burada da geçerli → göz küçük ve sıcak kil tonunda; yüzde alın/yanak kazıması yok, yalnız göz, kulak, sakal kenarı; sakal boyundan ayrık sivri uç; Odysseus'un ikonografik pilos başlığı kask okumasını bilinçli hâle getirir.
+- **Geçiş:** dalga okunuyor ama içi düzenli iki sıra sarmal → duvar kâğıdı. Sarmallar düzensiz boyda ve dalganın akışı boyunca; tepede tek büyük sarmal.
+- **Fırtına zemini** hâlâ yumuşak degrade; **bulut** pofuduk vektör. Düz kil zemin; bulut ya kalkar ya sarmal friz şeridi olur.
+- **Çift uçlu şimşek** küçük boyda mızrak/ok okunabiliyor (Zeus şimşeği zaten silah; düşük risk); kırık zikzak gövde + çatallı uç.
+- **Bölüm için eksik (ikisi de):** ölçek çeşitliliği (yakın plan) ve eklemli beden oyunculuğu → K0 motor işi.
+**Merkezin kararı:** üslup kararlaştı (friz + siyah figür + kazıma + düz kil zemin + Yunanca ad yazıtı + sarmallı dalga geçişi). Yukarıdaki düzeltmeler bölüm üretiminde; baş düzeltmesi bölümden önce zorunlu (hassasiyet).
