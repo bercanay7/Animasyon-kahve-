@@ -49,6 +49,17 @@ function keskinDalga(c0, x0, x1, y, h, ph, col, kaz) {
     c.stroke();
   }
   c.restore();
+  if (DUZ && h >= 300) { // dev dalganın gövdesi: büyük açık kil sarmallar (friz dalgasının dev hâli); çizgi kalınlığı ölçekle büyür, küçük boyda kaybolmaz
+    c.save(); c.globalCompositeOperation = 'source-atop'; c.strokeStyle = 'rgba(226,176,128,.9)'; c.lineWidth = h * .045; c.lineCap = 'round';
+    const R = h * .42, sx = h * 1.6, sy = h * 1.05, off2 = ((ph * sx) % sx + sx) % sx;
+    for (let row = 0, yy = y + h * 1.25; yy < H + 2400 && row < 12; yy += sy, row++)
+      for (let xx = x0 - sx * 2 + off2 + (row % 2) * sx * .5; xx < x1 + sx; xx += sx) {
+        c.beginPath();
+        for (let a = 0; a <= TAU * 1.75; a += .12) { const rr = R * (1 - a / (TAU * 2.05)); const px = xx + Math.cos(a + PI) * rr, py = yy + Math.sin(a + PI) * rr; a ? c.lineTo(px, py) : c.moveTo(px, py); }
+        c.stroke();
+      }
+    c.restore();
+  }
   c0.drawImage(DALGA_CV, 0, 0);
 }
 
@@ -203,12 +214,12 @@ function drawScene(ctx, t) {
       const dark = 'rgba(14,9,7,1)';
       if (p < .5) {
         firtina(ctx, t);
-        const y = lerp(H + 120, -380, E.io3(p * 2));
+        const y = lerp(H + 120, DUZ ? -40 : -380, E.io3(p * 2)); // E: tam örtme yalnız ortada (~0,1 sn)
         if (KESKIN) keskinDalga(ctx, -500, W + 500, y, 420, p * 1.2, dark, 'rgba(201,112,63,.6)');
         else { ctx.save(); ctx.filter = 'blur(5px)'; waveBand(ctx, -500, W + 500, y, 420, p * 1.2, dark); ctx.restore(); }
       } else {
         kiyi(ctx, t);
-        const y = lerp(-380, H + 140, E.io3((p - .5) * 2)); // ters çevrilmiş dalga: perde yukarı kalkar
+        const y = lerp(DUZ ? -40 : -380, H + 140, E.io3((p - .5) * 2)); // ters çevrilmiş dalga: perde yukarı kalkar
         ctx.save(); ctx.translate(W, H); ctx.rotate(PI);
         if (KESKIN) keskinDalga(ctx, -500, W + 500, y, 420, p * 1.2, dark, 'rgba(201,112,63,.6)');
         else { ctx.filter = 'blur(5px)'; waveBand(ctx, -500, W + 500, y, 420, p * 1.2, dark); }

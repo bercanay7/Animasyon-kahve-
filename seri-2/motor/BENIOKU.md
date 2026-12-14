@@ -31,6 +31,8 @@
   - figürün yanında dikey Yunanca ad yazıtı ΟΔΥΣΣΕΥΣ (`dipinto()`; vazo ressamları figürü adıyla yazardı);
   - ada kayası siyah, kil kazımalı.
 
+- **F (14 Aralık, `?v=e`'nin son hâli; merkezin E bakışından):** geçiş dalgasının gövdesinde büyük, açık kil sarmallar var; çizgi kalınlığı ölçekle büyüyor. Tam örtme yalnız geçişin ortasında, yaklaşık 0,1 sn. Karanlık payı (parlaklık < 25) 7,2 sn'de %51, 7,4'te %65, 7,5'te %73 (sarmallarla), 7,6'da %60, 8,0'da %4.
+
 Figür karşılaştırması: `Q='&fig=kirmizi' node deneme/kare.js e 11 x.jpg` kırmızı figür, `&fig=hip` hipwrap.
 - Kırmızı figür açık zeminde zeminle aynı tona düşüyor.
 - Hipwrap'in sarkan kuşak ucu küçük boyda kılıç ya da orak okunuyor.
