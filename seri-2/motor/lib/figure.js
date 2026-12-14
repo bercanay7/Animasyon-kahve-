@@ -650,6 +650,9 @@ function drawHead(G, f, J, det) {
           const x = lerp(1.6, 6.0, i / 3) - r * .2 + (r % 2) * .5, y = -2.0 + r * 2.4 + i * .5;
           det(c => { c.moveTo(x - .7, y); c.arc(x, y, .7, PI, TAU * .95); }, .24);
         }
+      } else if (lk.sadeSakal) {
+        // seri-2 (14 Aralık, kask/maske okumasına karşı): yüzde tel tel sakal çizgisi yok; yalnız sakalı boyundan ayıran alt kenar kazıması
+        det(c => { c.moveTo(4.6, 3.2); c.quadraticCurveTo(2.2, 2.0, -.2, -1.2); }, .34);
       } else {
         const n = lk.beard === 'long' ? 5 : 4;
         for (let i = 0; i < n; i++) {

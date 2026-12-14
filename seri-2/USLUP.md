@@ -48,3 +48,25 @@ Aynı 15 sn'lik sahne iki kez: yalnız vazo dili ve vazo + sahneleme katmanı. N
 - **Kalabalık:** lidere doğru avuç açık kaldırılan kollar toplu selam okunur (Marcus K4). Kollar iner, birkaç kişi göğüs hizasında.
 - **Koçun altındaki tayfa:** yüzüstü yatan adam küçük boyda ceset okunur. Elleri yünü kavrar, yüzü yukarı bakar, gövde koçun karnına yapışık.
 - **Enkaz:** parçalar kesişmez (haç); kürek tek başına durmaz.
+
+## ÜSLUP KARARLAŞTI (merkez, 14 Aralık; G = F2, A ile yan yana, Neon + Carbon: "büyük ölçüde inandırıcı vazo", haç, hale, darağacı, ceset yok)
+- **Friz:** üstte meander, altta dil frizi (`friezeFrame`).
+- **Siyah figür ve kazıma:** motorun hazır kazımaları açık (anat, iç çizgi, bantlar); smooth ve noCurls açık. Kısa khiton.
+- **Zemin:** düz kil; degrade, vinyet ve hale yok. Güneş ya da ay keskin kenarlı düz disk, bulut opak.
+- **Yazı:** yalnız Yunanca ad yazıtı (dipinto), figürden ayrık. Kaynak bilgisi açıklamaya.
+- **Geçiş:** sarmallı dev dalga; tam örtme ~0,1 sn.
+- **Paralaks** kalır, bulanıklık yok. Siyah kütleler açık kil kazımalı ve ince açık konturlu.
+- Deniz ilkeleri `lib/deniz.js`'te.
+
+### Baş (bölümden önce zorunlu, 14 Aralık; yapıldı)
+G'de telefonda "Korint kaskı, maske, iri beyaz göz" okundu (koyu yüz + parlak göz, karikatür birleşimi). Düzeltme:
+- Odysseus'un ikonografik **pilos** başlığı. Kask okumasını bilinçli kılar, onu kalabalıkta ayırır.
+- **Göz** küçük (`eyeS` .8), kazıma kil tonunda (`cutCol` #C9703F; parlak #E39A62 beyaz okunuyordu); yüz çizgisi ince (`faceW` .7).
+- **Sakal:** sivri, yüzde tel tel çizgi yok. Yalnız sakalı boyundan ayıran alt kenar kazıması (motor kopyasında yeni `lk.sadeSakal`).
+- Kareler `motor/deneme/kareler/` (yakın, geniş, 168×94); yakın plan sınaması `Q='&fig=yakin'`.
+
+### Bölüm üretiminde (K0 ile birlikte; merkezin G notları)
+- **Sarmallar:** dalga içinde düzensiz boyda ve akış boyunca dizili, tepede tek büyük sarmal. İki düzenli sıra duvar kâğıdı okunuyor.
+- **Fırtına zemini** düz kil, degrade yok. Pofuduk bulut ya kalkar ya sarmal friz şeridine döner.
+- **Şimşek:** kırık zikzak gövdeli, çatallı uçlu. Şimdiki `bolt` küçük boyda mızrak okunuyor.
+- **Oyunculuk:** yakın plan çeşitliliği ve eklemli beden oyunculuğu; 8–10 dk için ikisi de eksik dedi.
