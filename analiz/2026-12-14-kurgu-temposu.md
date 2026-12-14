@@ -40,3 +40,10 @@ Yöntem: aynı video içinde izleyici sabit; eğrinin 2 sn'lik eğimi o anki kur
 - En az kaybeden Narkissos (−2,1), en çok Mary Stuart ve Sisifos (−13). İçerik teşhisi raporlarda: Mary'de 1:12–1:36 soyut siyaset, Sisifos'ta Camus tanıtımı.
 - Son dakika düşüşü (hikâye bitince ayrılış): Sisifos 36,8 → 16,8, Ran 30,1 → 15,4, Frankenstein 31,6 → 18,4.
 - Saniye ölçeğinde video içi analiz için kart ve eğri görüntüleri gerekli; kullanıcının Duet proje klasöründe.
+
+## 11 videoda video içi analiz (ömür boyu kart eğrileri, 14 Aralık gece)
+Eğriler kartlardan okundu (`analiz/ekran/omur_boyu_2026-12-14/egriler/`; 9 videoda 0:30 kartla ±2 tutuyor, Gılgamış ve Mary'de dik bölgede 3 puan sapma). Pencere = süre/100, 973 pencere, her pencere o videonun gövde ortalamasından farkla; permütasyon testi (dairesel kaydırma).
+- **Gövde boyunca cümle sınıfı (soyut, tanıtım, soru) ve kesme yoğunluğu: okunabilir etki yok** (ρ kesme ≈ 0,04; sınıf farkı < 1 puan/dk). Üç ayrı ölçümde de aynı.
+- **İlk perde (0:30–3:00):** soyut/tanıtım ağırlıklı pencereler olaydan ~3–4 puan/dk daha dik (11 videonun 7'sinde aynı yön; Sisifos hariç p ≈ 0,04–0,10; alt grup sonradan seçildi, güven düşük-orta). En dik anlar teşhislerle örtüşüyor: Ran 0:30 Shakespeare açıklaması, Prometheus 0:30 Azra Erhat tanıtımı, Dorian 0:44 Lord Henry "Ona göre", Mary 1:19 arma.
+- **En güçlü bulgu, hikâye sonrası:** hikâye bittikten sonraki kaybın %72–100'ü **abone çağrısının başından bitişe kadarki son ~25 sn'de** (−10 ile −27 puan); istisna Prometheus. Kavram/okuyucu bloklarının bedeli yalnız ~1–3 puan.
+- **Merkezin kararları:** (1) kesme ve tempo için kural yok; (2) ilk perde dersi yerinde kalır; (3) **abone çağrısı videonun sonundan çıkar:** son cümle hikâyenin/okuyucunun son anı olur, bitiş ekranı o anın içinde açılır; çağrı gerekiyorsa açıklamaya, sabit yoruma ya da hikâyenin ortasındaki tek kısa cümleye taşınır. Tahminler İV3–İV4.
