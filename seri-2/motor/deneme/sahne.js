@@ -110,7 +110,7 @@ function kiyi(ctx, t) {
   // orta: sakin deniz + ada (kaya) + kıyı
   katman(ctx, t, 1, push, c => {
     sea(c, -300, W + 300, 560, 2, 40, u * .5, '#B0643A', '#A24E2B');
-    crag(c, [[-200, 560], [120, 470], [420, 430], [640, 470], [760, 560]], { seed: 7, fill: '#8E4826' });
+    crag(c, [[-200, 560], [120, 470], [420, 430], [640, 470], [760, 560]], DUZ ? { seed: 7, fill: C.ink, strataCol: C.clay, line: C.ink } : { seed: 7, fill: '#8E4826' }); // E: siyah figür kaya, kil kazıma
     // kum: açık kil kıyı şeridi
     c.fillStyle = '#C99A6E'; c.beginPath(); c.moveTo(-200, 760); c.bezierCurveTo(500, 700, 1200, 720, W + 200, 690); c.lineTo(W + 200, H + 200); c.lineTo(-200, H + 200); c.fill();
     c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(-200, 760); c.bezierCurveTo(500, 700, 1200, 720, W + 200, 690); c.stroke();
@@ -134,7 +134,13 @@ function kiyi(ctx, t) {
     }
     // yalnız adam: kıyıda ayakta, denize bakar (sola); ¾ değil profil, geniş plan
     window.FIG_T = t;
-    figure(c, { x: 820, y: 742 - 48 * 3.4 + 2, s: 3.4, dir: -1, sty: ZENGIN ? STY.black : STY_OD, lk: ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD, seed: 21, idle: .6,
+    // E: motorun hazır kazımaları açık (merkez + Neon/Carbon kod önerisi): anat, iç çizgi, etek bandı, hipwrap; smooth ve noCurls kalır
+    const FIGQ = new URLSearchParams(location.search).get('fig');
+    const figS = DUZ ? 5.5 : 3.4, figSty = DUZ ? (FIGQ === 'kirmizi' ? STY_OD : STY.black) : ZENGIN ? STY.black : STY_OD;
+    const figLk = DUZ ? { ...LK_OD, rf: FIGQ === 'kirmizi', smooth: true, noInner: false, anat: true, noBand: false, noHemBand: false, noCurls: true, garment: FIGQ === 'hip' ? 'hipwrap' : 'short', khiton: FIGQ === 'hip' ? null : { col: '#7A3A22', edge: 1.1 } }
+      : ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD;
+    if (DUZ) dipinto(c, 'ΟΔΥΣΣΕΥΣ', 820 + 70, 742 - 48 * figS - 30, 26, { col: C.red, align: 'left', vertical: true }); // vazo ressamının ad yazıtı, figürün yanında
+    figure(c, { x: 820, y: 742 - 48 * figS + 2, s: figS, dir: -1, sty: figSty, lk: figLk, seed: 21, idle: .6,
       p: { torso: .08, neck: .15, head: .22, hipN: .05, knN: .02, hipF: -.06, knF: .03, handN: 'flat', handF: 'flat', mouthFlat: true } });
   });
   if (KESKIN && !DUZ) katman(ctx, t, 2.0, push, c => {
@@ -151,7 +157,7 @@ function kiyi(ctx, t) {
 
 // ---------- ostrakon kaynak kartı (B): kırık çömlek parçası üstünde kaynak ----------
 // Dipinto: yazı doğrudan zemine boyanır, nesne yok; harfler aralıklı (vazo yazıtı gibi), bütün olarak belirir
-function dipinto(ctx, t, t0, t1, yazi, col) {
+function zemineYaz(ctx, t, t0, t1, yazi, col) {
   const a = ramp(t, t0, t0 + .6) * (1 - ramp(t, t1 - .6, t1)); if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.font = '400 40px "Bebas Neue"'; ctx.textBaseline = 'middle';
   let x = 150; for (const ch of yazi) { ctx.fillText(ch, x, 118); x += ctx.measureText(ch).width + (ch === ' ' ? 10 : 9); }
@@ -214,7 +220,7 @@ function drawScene(ctx, t) {
       ctx.fillStyle = `rgba(36,16,11,${1 - Math.abs(p - .5) * 2})`; ctx.fillRect(0, 0, W, H);
     }
   }
-  if (DUZ) { dipinto(ctx, t, .6, 4.2, 'ODYSSEIA V', t < 7 ? 'rgba(226,176,128,.9)' : C.ink); dipinto(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 'rgba(14,9,7,.85)'); }
+  if (DUZ) { zemineYaz(ctx, t, .6, 4.2, 'ODYSSEIA V', t < 7 ? 'rgba(226,176,128,.9)' : C.ink); zemineYaz(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 'rgba(14,9,7,.85)'); }
   else if (KESKIN) { ostrakonC(ctx, t, .6, 4.2, 'ODYSSEIA V', 31); ostrakonC(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 37); }
   else if (KAT) { ostrakon(ctx, t, .6, 4.2, 'ODYSSEIA V'); ostrakon(ctx, t, 9.0, 12.6, 'ODYSSEIA VI'); }
   if (ZENGIN) friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });

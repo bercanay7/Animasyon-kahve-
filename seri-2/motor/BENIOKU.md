@@ -26,7 +26,15 @@
   - güneş ışınsız düz disk;
   - ostrakon yok, "ODYSSEIA V" aralıklı harflerle doğrudan zemine (dipinto);
   - enkaz tek kalas ve kürek (palası sağ üstte, sapı sol altta), Odysseus'tan açık tonda, kesişmez;
-  - adada ön plan kayası yok (vazonun tek zemin çizgisi).
+  - adada ön plan kayası yok (vazonun tek zemin çizgisi);
+  - **figür (merkezin kod önerisi, 14 Aralık):** motorun hazır kazımaları açıldı: `anat`, `noInner: false`, etek ve kenar bandı. `smooth` ve `noCurls` açık kaldı (kukla ve karikatür riski). Ölçek 5,5. Siyah figür, kısa khiton; khitonda kil rengi kıvrım çizgileri var;
+  - figürün yanında dikey Yunanca ad yazıtı ΟΔΥΣΣΕΥΣ (`dipinto()`; vazo ressamları figürü adıyla yazardı);
+  - ada kayası siyah, kil kazımalı.
+
+Figür karşılaştırması: `Q='&fig=kirmizi' node deneme/kare.js e 11 x.jpg` kırmızı figür, `&fig=hip` hipwrap.
+- Kırmızı figür açık zeminde zeminle aynı tona düşüyor.
+- Hipwrap'in sarkan kuşak ucu küçük boyda kılıç ya da orak okunuyor.
+- **Seçim: siyah figür, kısa khiton.**
 
 Komutlar (depo kökünden):
 - Video: `node seri-2/motor/deneme/render.js a <çıktı.mp4>` ve `... b <çıktı.mp4>`. Ortam değişkenleri `WORKERS=4 MB=4`; süre 45 sn (a) ve 104 sn (b).
