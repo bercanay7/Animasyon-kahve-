@@ -1,0 +1,13 @@
+# 3/3: Tüm zamanlar; izlenme saati, beğeni, paylaşım, yorum. Not: Studio uzun videoda eğriyi ~100 noktayla çiziyor; kart ve eğri 0:30'da 1–3 puan ayrışabilir. Kart görüntüleri kullanıcının Duet proje klasöründe.
+video,izlenme_saati,begeni,paylasim,yorum
+sisifos,538.9,519,110,25
+prometheus,372.0,79,9,7
+ikaros,8.5,14,2,1
+narkissos,12.6,15,3,5
+dorian,8.8,14,0,3
+gilgamis,11.7,8,1,2
+frankenstein,7.9,14,2,
+mary_stuart,21.0,9,0,1
+ran,11.0,18,0,0
+dune,6.2,13,0,4
+olumsuzluk,5.6,10,0,3

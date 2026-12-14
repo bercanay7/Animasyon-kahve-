@@ -34,3 +34,9 @@ Yöntem: aynı video içinde izleyici sabit; eğrinin 2 sn'lik eğimi o anki kur
 - **Okunan tek tutarlı şey: ilk perdedeki ad/tanıtım bloğu** (Dune −21, Dorian −9/−12, Ölümsüzlük −6); Dorian'da iki okumada da. Güven orta-düşük (doğal erken düşüşle karışık).
 - Sessizlik ve 6 sn üstü plan zararlı görünmüyor ("etki yok", güven düşük). 48. saat eğrisinin ±5'lik kıpırtıları 7. günde kayboluyor: video içi analiz 48. saat eğrisiyle yapılmaz.
 - **Merkezin kararı:** kurgu için yeni kural yok; mevcut ders ("tanıtım ve ad listesi ilk dakikalarda en pahalı kayıp") güçlendi. Genişletme: 10–11 videonun güncel ömür boyu eğrisi (kesme başına 0,3 puanlık etki ancak birleşik örneklemde ayırt edilir). Tahminler İV1–İV2.
+
+## Ömür boyu eğrilerle sınama (14 Aralık akşam; kullanıcının tarayıcı sohbetinden 11 video, `analiz/ekran/omur_boyu_2026-12-14/`)
+- 0:30→1:00 kaybı ile 30–60 sn plan süresi (ASL) arasında sıra korelasyonu ρ ≈ 0,1: **kesme hızı 30. saniyeden sonraki kaybı açıklamıyor** (en hızlı kurgulu Mary Stuart ve Dorian en büyük kayıplardan). 48. saat sonucuyla aynı; bulgu daha büyük örneklemle (ömür boyu) tekrarlandı.
+- En az kaybeden Narkissos (−2,1), en çok Mary Stuart ve Sisifos (−13). İçerik teşhisi raporlarda: Mary'de 1:12–1:36 soyut siyaset, Sisifos'ta Camus tanıtımı.
+- Son dakika düşüşü (hikâye bitince ayrılış): Sisifos 36,8 → 16,8, Ran 30,1 → 15,4, Frankenstein 31,6 → 18,4.
+- Saniye ölçeğinde video içi analiz için kart ve eğri görüntüleri gerekli; kullanıcının Duet proje klasöründe.
