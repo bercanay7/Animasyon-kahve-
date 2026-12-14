@@ -31,3 +31,7 @@ Neon ve Carbon yan yana, 2 kat yavaş izledi (`odysseia_deneme_*.md`); kareler `
 - **Okunurluk:** B'de koyu bulanık ön plan geminin küreklerini yutuyor (6,5–7,0 sn).
 - **Simge:** kumsaldaki tek siyah kürek küçük boyda mızrak/silah okunuyor (A ve B); ostrakon kartı ok tabelası/fiyat etiketi okunuyor.
 - **Tek öneri (ikisi de):** paralaksı koru ama bulanıklığı kaldır; ön plan katmanları ve geçiş dalgası keskin konturlu, iç kıvrımlı vazo motifleri olsun. Hale yerine düz disk ya da çizgisel ışın; ostrakon düzensiz kırık kenarlı, yazı zemine boyanmış (dipinto) gibi; kürek kırık gemi parçalarıyla birlikte ya da elde.
+
+## C sürümü ve referanslarla kod önerisi (14 Aralık)
+- **C (A ile yan yana, `odysseia_c_*.md`):** üç siyah enkaz şeridi küçük boyda ≡ simgesi ve odaktan koyu; kürek ters yönde tüfek okunuyor; ışınlı güneş masal kitabı / hale; gökte asılı ostrakon etiket/zeplin; geçiş dalgası hâlâ siyah perde. Ortak kural (Carbon, merkez onayı): bütün siyah kütlelere açık kil kazıma + ince açık ayırıcı kontur; yazıt zemine/frize dipinto.
+- **Kod önerisi (`vazo_kod_onerisi_*.md`; kullanıcının vazo referansları + motor kodu):** merkez kodda doğruladı: figür kazıması motorda VAR ama Odysseus'ta kapalı. `deneme/sahne.js` `LK_OD`: `rf: true, smooth: true, noInner: true, noCurls: true, noBand, noHemBand, noBelt`. `friezeFrame`, `palmettes` (style.js), `dipinto` (dipinto.js), `ship`/`waveBand` (env.js) hazır. Dikkat: `smooth` Epiktetos'ta manken/kukla okumasını önlemek için, `noCurls` karikatür saç riski için konmuştu; açılırken bu iki risk yeniden bakılır.
