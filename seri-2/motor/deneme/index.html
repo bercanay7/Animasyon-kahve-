@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Odysseia üslup denemesi</title>
+<link rel="stylesheet" href="../fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;max-width:100vw;height:auto}</style>
+</head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script>
+<script src="../lib/style.js"></script>
+<script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script>
+<script src="../lib/dipinto.js"></script>
+<script src="../lib/walk.js"></script>
+<script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script>
+<script src="../lib/hareket.js"></script>
+<script src="sahne.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+cv.width = DW; cv.height = DH;
+const FPS = 30, acc = makeCanvas(DW, DH), accx = acc.getContext('2d');
+function kareCiz(t) { window.FIG_T = t; baseT(ctx); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); drawScene(ctx, t); }
+// hareket bulanıklığı: 180° obtüratör, mb alt kare; alt kareler geçiş sınırını aşmaz
+function renderAt(t, mb = 1) {
+  if (mb <= 1) { kareCiz(t); return cv; }
+  const dt = 1 / FPS * .5, cuts = [0, T_GEC0, T_GEC1, DUR], lo = cuts.filter(c => c <= t).pop(), hi = (cuts.find(c => c > t) || DUR) - 1e-4;
+  accx.setTransform(1, 0, 0, 1, 0, 0);
+  for (let i = 0; i < mb; i++) { kareCiz(clamp(t + dt * (i / mb - .5), lo, hi)); accx.globalAlpha = 1 / (i + 1); accx.drawImage(cv, 0, 0); }
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(acc, 0, 0); return cv;
+}
+window.renderAt = renderAt; window.READY = false; window.DUR = DUR;
+(async () => {
+  await document.fonts.load('400 44px "Bebas Neue"', 'ODYSSEIA VI');
+  buildTextures(); window.READY = true;
+  const q = new URLSearchParams(location.search); if (q.has('t')) renderAt(+q.get('t'), +q.get('mb') || 1);
+})();
+</script>
+</body></html>

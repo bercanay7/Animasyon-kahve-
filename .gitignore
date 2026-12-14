@@ -11,3 +11,4 @@ olumsuzluk/vo/vo.wav
 # ses ara dosyaları depoya girmez (uyku-derlemesi, 10 Aralık)
 *.wav
 uyku-derlemesi/cikti/
+*.parts/
