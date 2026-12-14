@@ -53,3 +53,15 @@ Bilinen eksikler (deneme için kabul):
 - Ada planı 6,8 sn boyunca yalnız itme ve deniz hareketiyle duruyor. Gerçek bölümde sözcüğe bağlı eylem gerekir.
 - Ada kayası düz bir yığın gibi duruyor.
 - Figür ayakta; destanda Odysseus kıyıya bitkin vurur.
+
+## Deniz ilkelleri (`lib/deniz.js`, K0, 14 Aralık)
+F2 denemesinden damıtıldı. Bölümler bunları çağırır, kopyalamaz. Sınama sayfası `deneme/deniz.html?t=1.3`.
+- `dzKontur(c, fn)`: siyah kütleye ince açık kontur; 4 yönlü 2 px gölge, bulanıklık yok.
+- `dzDalga(c, x0, x1, y, h, ph, o)`: kazımalı dalga bandı. Açık kontur ve tepe kazıması var; h ≥ 300'de gövdede büyük açık sarmallar çıkar (geçiş dalgası).
+- `dzDeniz(c, x0, x1, y, rows, h, t)`: kazımalı deniz satırları.
+- `dzGemi(c, x, y, s, t, { kurekci, dumen })`:
+  - kaplama kazımalı, açık konturlu gemi;
+  - profil kürekçiler: kambur gövde, burunlu baş, küreğe uzanan kol (kardan adam okunmasın);
+  - `kurekci` seri boyunca azalır: tayfanın eksilmesi görünür.
+- `dzSimsek(c, x, y, s, a)`: stilize, çift uçlu, halesiz Zeus şimşeği.
+- `dzDisk(c, x, y, r, col)`: keskin kenarlı düz güneş ya da ay.

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Deniz ilkelleri sınama</title>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script><script src="../lib/style.js"></script><script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script><script src="../lib/walk.js"></script><script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script><script src="../lib/deniz.js"></script>
+<script>
+'use strict';
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
+function ciz(t) {
+  baseT(ctx); ctx.fillStyle = '#5A2A1A'; ctx.fillRect(0, 0, W, H);
+  dzDisk(ctx, 1500, 260, 60, '#E7C9A0');
+  dzSimsek(ctx, 600, 260, 2.2, .2);
+  dzDeniz(ctx, -300, W + 300, 600, 3, 70, t);
+  dzGemi(ctx, 1000, 640, 2.4, t, { kurekci: 4, dumen: true });
+  dzDalga(ctx, -300, W + 300, 900, 160, t * 1.2);
+  friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
+  applyTexture(ctx, .9);
+}
+(async () => { buildTextures(); const t = +(new URLSearchParams(location.search).get('t') || 1); ciz(t); window.READY = true; })();
+</script></body></html>
