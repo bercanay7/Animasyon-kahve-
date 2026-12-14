@@ -149,3 +149,4 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 
 **Durum:** merkez K0'ı kapattı (14 Aralık): üslup, deniz, Kiklop, Sirenler onaylı. Ölüler ülkesi, Helios ve İthaka ilkelleri bölüm sohbetlerinde, bu motorun üstüne yazılır.
 - `dzSarki(c, a, b, t, kv, {n, r})`: şarkının görünür akışı; Siren ağzından bağlı adamın kulağına kavisli sarmal zinciri, zamanla ilerler (kullanıcının referansı). Sınama: `sirenler.html` (`?sarki=0` kapatır). Kare: `sirenler_5.jpg`.
+- `dzSarki` ikinci tur (merkez, hassasiyet): ayrık küçük sarmallar sırası el yazısı satırı okunuyordu (dua ya da büyü metni çağrışımı). Şimdi sürekli kurdele: karşıt evrede örülen iki ince dalgalı çizgi, üstünde 5 büyük sarmal; Odysseus'a yaklaştıkça büyür, en büyüğü yüzün önünde kalır. Tek tek harfe benzer kıvrım yok. Kare: `sirenler_6.jpg`.

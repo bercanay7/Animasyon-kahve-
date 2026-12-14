@@ -131,21 +131,33 @@ function dzKurekci(c, x, y, s, t, i = 0, o = {}) {
   c.restore();
 }
 
-// Şarkının görünür akışı (kullanıcının referansı, linol baskıda telden yükselen sarmal kuş sürüsü; 14 Aralık):
-// kayadan bağlı adamın kulağına uzanan, kil kazımalı küçük sarmallar zinciri. Akış zamanla gemiye doğru ilerler.
-// Kulağı tıkalı tayfaya uzanmaz: sesi yalnız bağlı adam "görür". Hale ya da ışık konisi değil, çizgi süsü.
-// a: başlangıç (Siren ağzı), b: bitiş (Odysseus'un kulağı), kv: eğrinin kavis yüksekliği (px), o.n: sarmal sayısı, o.r: sarmal yarıçapı
+// Şarkının görünür akışı (kullanıcının referansı, linol baskıda telden yükselen sarmal sürü; 14 Aralık):
+// SÜREKLİ KURDELE: birbirine örülen iki ince dalgalı çizgi, üstünde 4–5 büyük sarmal; Odysseus'a yaklaştıkça büyür (akan dalga frizi).
+// Ayrık küçük sarmallar sıra hâlinde el yazısı satırı okunuyordu (dua ya da büyü metni çağrışımı, merkez): tek tek harfe benzer kıvrım YOK.
+// Kulağı tıkalı tayfaya uzanmaz. Hale ya da ışık konisi değil.
+// a: başlangıç (Siren ağzı), b: bitiş (kulak), kv: kavis yüksekliği (px), o.n: büyük sarmal sayısı, o.r: en büyük sarmal yarıçapı, o.g: örgü genliği
 function dzSarki(c, a, b, t, kv = -120, o = {}) {
-  const n = o.n ?? 14, R = o.r ?? 9, cx = (a[0] + b[0]) / 2, cy = Math.min(a[1], b[1]) + kv;
-  const nokta = u => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * cx + u * u * b[0], v * v * a[1] + 2 * v * u * cy + u * u * b[1]]; };
-  c.save(); c.lineCap = 'round';
-  for (let k = 0; k < n; k++) {
-    const u = ((k / n) + t * .12) % 1, [px, py] = nokta(u);
-    const r = R * (.55 + .45 * Math.sin(PI * u)), don = 1.1 + .4 * Math.sin(k * 1.7);
-    c.strokeStyle = 'rgba(233,207,164,' + (.55 + .45 * Math.sin(PI * u)).toFixed(3) + ')'; c.lineWidth = Math.max(2, r * .22);
+  const n = o.n ?? 5, R = o.r ?? 30, G = o.g ?? 9, cx = (a[0] + b[0]) / 2, cy = Math.min(a[1], b[1]) + kv;
+  const P = u => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * cx + u * u * b[0], v * v * a[1] + 2 * v * u * cy + u * u * b[1]]; };
+  const N = u => { const e = .002, p0 = P(Math.max(0, u - e)), p1 = P(Math.min(1, u + e)), dx = p1[0] - p0[0], dy = p1[1] - p0[1], l = Math.hypot(dx, dy) || 1; return [-dy / l, dx / l, dx / l, dy / l]; };
+  const COL = '#E9CFA4';
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  // iki örgü çizgisi: karşıt evrede dalgalanır, genlik uca doğru biraz artar
+  for (const sg of [1, -1]) {
     c.beginPath();
-    for (let q = 0; q <= TAU * don; q += .2) { const rr = r * (1 - q / (TAU * (don + .3))), ang = q + k * .9 + t * 2; const x = px + Math.cos(ang) * rr, y = py + Math.sin(ang) * rr; q ? c.lineTo(x, y) : c.moveTo(x, y); }
-    c.stroke();
+    for (let k = 0; k <= 160; k++) {
+      const u = k / 160, [px, py] = P(u), [nx, ny] = N(u), g = G * (.6 + .6 * u) * Math.sin(u * TAU * 5 - t * 4) * sg;
+      k ? c.lineTo(px + nx * g, py + ny * g) : c.moveTo(px + nx * g, py + ny * g);
+    }
+    c.strokeStyle = COL; c.lineWidth = 3.2; c.stroke();
+  }
+  // büyük sarmallar: kurdelenin üst kenarından kıvrılan dalga tepeleri, akışla ilerler ve uca doğru büyür
+  for (let k = 0; k < n; k++) {
+    const u = (((k + .5) / n + t * .05) % 1) * .82, [px, py] = P(u), [nx, ny, tx, ty] = N(u), r = R * (.35 + .65 * u / .82); // en büyüğü başın önünde, yüzü örtmez
+    const ox = px - nx * r * .9, oy = py - ny * r * .9, ang0 = Math.atan2(ny, nx); // sarmal merkezi kurdelenin üstünde
+    c.beginPath(); c.moveTo(px - tx * r * 1.2, py - ty * r * 1.2); // kurdeleden kalkan sap
+    for (let q = 0; q <= TAU * 1.6; q += .12) { const rr = r * (1 - q / (TAU * 1.9)), ang = ang0 + q; c.lineTo(ox + Math.cos(ang) * rr, oy + Math.sin(ang) * rr); }
+    c.strokeStyle = COL; c.lineWidth = Math.max(2.6, r * .13); c.stroke();
   }
   c.restore();
 }
