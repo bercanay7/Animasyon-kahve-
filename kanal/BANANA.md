@@ -1,6 +1,6 @@
 # Nano Banana ile görsel zenginleştirme (kullanıcının kararı, 15 Aralık 2026)
 
-Kullanıcı: "Banana gerçekten bir derinlik katmış; görsellere olabildiğince kullanalım." İlk deneme: Theodora 4 sahne önce/sonra (`analiz/` dışı, merkezin 14 Aralık turu; ISTEKLER 14 Ara satırı).
+Kullanıcı: "Banana gerçekten bir derinlik katmış; görsellere olabildiğince kullanalım." **Kapsam: sonraki projeler** (kullanıcı, 15 Aralık: "sonraki projeler için tabi"); teslim edilmiş videolar (Theodora dahil) yeniden render edilmez. İlk deneme: Theodora 4 sahne önce/sonra (`analiz/` dışı, merkezin 14 Aralık turu; ISTEKLER 14 Ara satırı).
 
 ## Ne için, ne için değil
 - **Evet:** arka plan levhaları (mimari, şehir, deniz, mağara, oda), doku (kâğıt, kil, taş, ahşap), uzak katmanlar, ışık. Bir mekân bir kez üretilir, o mekândaki bütün planlarda kullanılır.

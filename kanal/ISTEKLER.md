@@ -9,7 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 15 Ara | Banana arka plana derinlik katmış; görsellerde olabildiğince kullanalım (kullanıcı) | yapılıyor | `kanal/BANANA.md` (arka plan ve doku Banana, figür motor). Önce Theodora (4 Ocak'tan önce yeniden render + teslim denetimi), sonra seri-2 Kiklop |
+| 15 Ara | Banana arka plana derinlik katmış; görsellerde olabildiğince kullanalım (kullanıcı) | yapılıyor | `kanal/BANANA.md` (arka plan ve doku Banana, figür motor). Yalnız sonraki projeler (kullanıcı: "sonraki projeler için"); Theodora olduğu gibi kalır. İlk uygulama seri-2 Kiklop |
 | 15 Ara | Studio asistanının "yeni izleyici sorunu" ekranları (kullanıcı) | bitti | `analiz/2026-12-15-studio-asistani-yeni-izleyici.md`; darboğaz önerilen TO %1,58; K5 tahmini; Shorts→uzun geçiş ekranı istendi |
 | 14 Ara | Kapak işine yoğunlaşalım: Gemini "gösterim artıyor, tıklanma düşük" diyor (kullanıcı) | yapılıyor | Kiklop kapak taslakları (Banana) + K4 sıcak odak testi + rakip akış sınaması |
 | 14 Ara | Nano Banana 3 denemesi: Theodora'da görüntü güçlendirme (önce/sonra) ve sıradaki video için kapak taslakları; ADAYLAR.md'deki 'yapay zekâ görsel üretimine bağlı olmamak' kuralı bu deneme için esnetildi (kullanıcı) | yapılıyor | Kullanıcı onayladı ("mümkünse abonelik"): agy image-generator ile abonelikten, ücretsiz. Theodora 4 sahne × 2 bitti, kullanıcıya gösterildi (arka plan mimarisi ve doku zenginleşiyor; çıktı 1344×756, ilk sahnede kubbeli Ayasofya 532 öncesi için yanlış). Kiklop kapağı 3 fikir × 2: abonelik kotası doldu (15 Ara ~06:40 TR açılır, hatırlatıcı kuruldu); ücretli API kapalı (anahtar ücretsiz katmanda, kota 0; ücret oluşmadı) |
