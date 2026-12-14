@@ -1,0 +1,29 @@
+# Kurgu temposu ve elde tutma (14 Aralık 2026)
+
+Soru (kullanıcı): kurguya hiç yoğunlaşmadık. Plan/kesme sıklığı (ASL) 0:30–1:00 kaybını açıklıyor mu? Alt ajan, salt okuma; plan başlangıçları her projenin film.html betikleri çizimsiz yüklenerek çıkarıldı (Narkissos 98/98, Sokrates 100/100 planlar.json ile birebir). Merkez Theodora (6,3 sn) ve açılış tablosundaki 0:10/0:30 sayılarını kaynakta doğruladı.
+
+Sınır: "plan" kesmedir; plan içi kamera ve eylem ölçülmedi. Yaşlar karışık (48. saat, 7. gün, ömür boyu).
+
+| Video | Plan | ASL / medyan | 0–30 ASL (kesme) | 30–60 ASL (kesme) | 0:10 | 0:30 | 1:00 | 0:30→1:00 |
+|---|---|---|---|---|---|---|---|---|
+| Narkissos | 98 | 5,4 / 5,0 | 4,8 (6) | 5,3 (6) | 79 | 66,5 | 62 | −5 |
+| Dorian | 94 | 5,3 / 4,8 | 4,7 (7) | 3,9 (7) | 78 | 56 | 47 | −9 |
+| Gılgamış | 99 | 6,8 / 6,1 | 6,3 (5) | 6,8 (5) | 85 | 62 | 57 | −5 |
+| Frankenstein | 100 | 6,6 / 6,2 | 6,8 (5) | 7,2 (4) | 69 | 53 | 44 | −9 |
+| Dune Mesihi | 44 | 8,8 / 8,2 | 7,5 (5) | 10,1 (3) | 70 | 57 | 44 | −13 |
+| Ölümsüzlük | 76 | 6,8 / 6,4 | 6,2 (5) | 5,3 (5) | 84,5 | 69 | 66 | −3 |
+| Mary Stuart | 220 | 5,7 / 5,5 | 6,2 (4) | 3,9 (8) | 87 | 70 | 60 | −10 |
+| Ran | 63 | 7,7 / 7,5 | 7,5 (4) | 7,2 (5) | 81 | 66 | 61 | −5 |
+| Sisifos | 75 | 5,7 / 5,0 | 4,0 (8) | 5,4 (7) | 79 | 61 | 47 | −14 |
+| Prometheus | 145 | 9,9 / 7,2 | 6,0 (5) | 10,6 (5) | 84 | 72 | 62 | −10 |
+| İkaros | 52 | 6,8 / 6,3 | 5,3 (6) | 5,7 (5) | 66 | 52,5 | 44 | −9 |
+| Theodora (yayında değil) | 132 | 4,8 / 4,7 | 3,1 (9) | 6,3 (5) | – | – | – | – |
+
+Kaynaklar: `analiz/2026-12-08-acilis-karsilastirmasi.md`, video video 48. saat raporları, `analiz/2026-11-17-studio-verileri.md` (Sisifos, Prometheus, İkaros ömür boyu).
+
+## Bulgular
+1. **Kesme sıklığı 0:30'u açıklamıyor.** 0–30 sn ASL ile 0:30: ρ = 0,03. **0:10 ile 0:30: ρ = 0,84.** 0:30'u ilk 10 saniye (ilk cümle, kanca) belirliyor; mevcut ilk cümle kuralını güçlendiriyor.
+2. **Düşüş anlarında plan sistemli olarak uzamıyor.** Düşüşü içerik açıklıyor: tanıtım/ad listesi, soyut açıklama, bağlamsız alıntı (raporlardaki teşhisle aynı). Uzun plan + düşüş birlikte görülenler: Mary 1:12–1:36 (8,2 sn), Frankenstein kancası (7,6), Dune tanıtımı (9,3). Uzun planla dümdüz giden bölümler de var (Dune 1:16–1:58, 8,5 sn).
+3. **0:30'dan sonra yavaşlama + tanıtım birlikte kötü:** Dune (7,5 → 10,1), Prometheus (6,0 → 10,6), Sisifos (4,0 → 5,4) en büyük 0:30→1:00 kayıpları. Yavaşlama oranıyla kayıp ρ ≈ 0,42 (zayıf); karşı örnek Mary (en hızlı 30–60, yine −10).
+
+**Güven düşük** (11 video, karışık yaş, konu etkisi baskın). **Merkezin kararı:** kesme sıklığı için kural yok; teslim denetimine eklenmez. Kurgunun kaldıracı kesmeyi sıklaştırmak değil, ilk 10 saniye ve 0:30 sonrası içeriği. Theodora'nın 30–60 sn yavaşlaması tahminle izlenir (KT1).

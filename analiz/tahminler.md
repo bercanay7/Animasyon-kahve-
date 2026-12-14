@@ -253,3 +253,10 @@ Başlık "532'de Ayasofya Yandı. Gemiye Biner miydin?"; ilk cümle "Şehir beş
 | TH2 | 7. gün 0:30 ≥ %63 | İlk cümle 4 kelime, tek görüntü; ikinci cümle de kısa (kanca tavsiyesi, 5 videoda kısa medyan %66,5) | 7. gün eğrisi (`elde_tutma.py`) | |
 | TH3 | 7:34 (olayın bitişi) ile 9:05 arası kayıp, 3:00–7:30 gövde eğiminin (puan/dk) ≥ 1,5 katı | Fable son okuması: iki izleyici 8:04–9:02'de ayrılıyor (olay bitti, kaynak eleştirisi başlıyor); görüntü düzeltildi ama yapı aynı | 7. gün eğrisi | |
 | TH4 (kapak) | Kapak testinde kazanan kol ≥ %55 izlenme süresi payı | İki ayrı vaat (A: söz/iktidar, B: bedel); kanal dersi: aynı fikrin iki yazılışı berabere biter | Test ve karşılaştır | |
+
+## Kurgu temposu (14 Aralık 2026; `analiz/2026-12-14-kurgu-temposu.md`, yayından önce yazıldı)
+| # | Tahmin | Ne zaman | Sonuç |
+|---|---|---|---|
+| KT1 | **Theodora:** 30–60 sn ASL 6,3 sn (0–30'un iki katı). 7. gün 0:30→1:00 kaybı kanal medyanından (−9) ≥ 3 puan büyük çıkmaz. Çıkarsa, sonraki videoda 30–60 sn ASL ≤ 4,5 sn ve tanıtım cümlesi yok | 11 Ocak (7. gün) | |
+| KT2 | **Kesme nötr:** ilk cümlesi ≤ 8 kelime olan iki sonraki videoda 0–30 sn kesme sayısı 5'ten 8'e çıksa bile 7. gün 0:30 farkı ±3 puan içinde kalır (0:30'u 0:10 belirler) | seri-2 ilk iki bölüm | |
+| KT3 | **Düşüş içerikte:** sonraki üç videoda Studio'nun her "Düşüş" aralığı, kesme sıklığından bağımsız, tanıtım/ad listesi, soyut açıklama ya da bağlamsız alıntı cümlesine denk gelir | üç video sonra | |
