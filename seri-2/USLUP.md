@@ -31,3 +31,20 @@ Aynı 15 sn'lik sahne iki kez: yalnız vazo dili ve vazo + sahneleme katmanı. N
 1. Figür okunurluğu telefonda düştü mü? Katman kalabalığı siluetin önüne geçmemeli.
 2. Dalga silme geçişi mekân değişimini tek bakışta anlatıyor mu?
 3. Vazo dili hâlâ "vazo" mu okunuyor, yoksa genel bir masal animasyonu mu oldu? (Kimlik kaybı en büyük risk.)
+
+## Neon ve Carbon okuması ve kullanıcının vazo referansları (14 Aralık)
+- **B reddedildi** (Neon ve Carbon, merkez karede doğruladı): bulanık ön plan ve yumuşak hale B'yi "2.5B masal" yapıyor; vazoda lens bulanıklığı yok. Dev dalga düz siyah perde gibi duruyor. Tek siyah kürek mızrak ya da kaşık okunuyor, ostrakon tabela okunuyor.
+- **C:** bulanıklık yok. Ön plan ve geçiş dalgası keskin konturlu ve içi kazımalı (friz dalgasının dev hâli). Güneşte çizgisel ışın, ostrakon kırık kenarlı ve dipinto, kürek enkazın içinde.
+- **D** (kullanıcının referanslarından: "zengin vazo" bulanıklık değil **çizgi yoğunluğu**): C'ye ek olarak üstte meander, altta dil frizi (`friezeFrame`) ve siyah figür. Kareye bakışım:
+  - Friz kimliği en çok güçlendiren tek öğe: kare ilk bakışta vazo yüzeyi okunuyor.
+  - Alt friz y ≈ 1040–1080'de, altyazının altında kalıyor; yine de altyazıyla birlikte telefonda bakılacak.
+  - **Figürde kazıma yoğunluğu motorda yok:** siyah figürde yalnız birkaç kontur çiziliyor; kaslar, kumaş kıvrımları ve koç yünü bukleleri yok. Bu bir K0 motor işi: figure.js'e kazıma katmanı eklenecek (kas, khiton kıvrımı, sakal ve saç dalgası). Bölüm başlamadan seri motorunda yapılır.
+- **Karar (seri-2, öneri; merkez onayına):** bölümlerde temel C + D'nin frizi. Siyah figür mü kırmızı figür mü, kazıma katmanı yazılınca iki figürü yan yana görerek karar verilir. Seri zemin kararı (açık zemin) iki durumda da korunur. Paralaks kalır, ama kimliği taşıyan derinlik değil çizgi.
+- **İki katlı friz paneli (kurgu aracı):** aynı karede üst ve alt şerit. Eşzamanlı iki eylemi ya da neden–sonucu gösterir. En güçlü yeri Sirenler: üst şeritte bağlı adam duyar, alt şeritte kulağı tıkalı kürekçiler çeker. Kullanıcının okuması ("bedeli yanındakiler öder") tek karede görünür. Şerit başına figür küçülür, bu yüzden bölüm başına 1–2 kez ve yalnız geniş planda. Telefonda okunurluk kapıda ölçülür.
+
+## Hassasiyet notları (merkez, 14 Aralık; bölüm brifleri ve `kanal/HASSASIYET.md` ile)
+- **Sirenler:** direk + yatay seren + bağlı adam küçük boyda çarmıha geriliş okunur. Seren figürün başından çok yukarıda olur ya da görünmez. İpler gövdeye çapraz sarılır. Kollar iki yana açık olmaz (gövdeye bağlı ya da arkada).
+- **Kiklop:** siyah figür + top gibi kıvırcık saç + iri göz, bilinen karikatür birleşimi. Saç dalgalı ya da düz olur. Tek göz küçük ve kırmızı ya da sıcak tonda olur; bembeyaz iri göz yok.
+- **Kalabalık:** lidere doğru avuç açık kaldırılan kollar toplu selam okunur (Marcus K4). Kollar iner, birkaç kişi göğüs hizasında.
+- **Koçun altındaki tayfa:** yüzüstü yatan adam küçük boyda ceset okunur. Elleri yünü kavrar, yüzü yukarı bakar, gövde koçun karnına yapışık.
+- **Enkaz:** parçalar kesişmez (haç); kürek tek başına durmaz.

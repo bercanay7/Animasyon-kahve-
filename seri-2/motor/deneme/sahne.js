@@ -1,12 +1,14 @@
 // Odysseia üslup denemesi (seri-2/USLUP.md): 15 sn, fırtına → ada. Kredisiz, sessiz.
 // ?v=a : yalnız vazo dili (tek düzlem, bütün kareye aynı yavaş itme, geçiş kil rengine kısa daralma)
 // ?v=c : B'nin vazo diline çekilmiş hâli: keskin konturlu iç kıvrımlı ön plan dalgası, dev friz dalgası geçişi, düz disk + çizgisel ışın, kırık ostrakon üstünde dipinto
+// ?v=d : C + çizgi yoğunluğu: figür siyah figür (kazımalı), friz çerçevesi
 // ?v=b : vazo + sahneleme katmanı (3 katman paralaks, ön plan dalga silmesi, tek ışık vurgusu, ostrakon kaynak kartı)
 // Plan listesi: 0–7 sn fırtına (geniş) · 7–8,2 geçiş · 8,2–15 ada kıyısı (geniş → yakınlaşan). Figürler kırmızı figür (seri motoru).
 'use strict';
 const V = (new URLSearchParams(location.search).get('v') || 'a').toLowerCase();
-const KAT = V === 'b' || V === 'c';
-const KESKIN = V === 'c'; // C (merkezin notu, 14 Aralık): bulanıklık yok, hale yok; ön plan ve geçiş dalgası keskin konturlu vazo motifi
+const KAT = V === 'b' || V === 'c' || V === 'd';
+const KESKIN = V === 'c' || V === 'd';
+const ZENGIN = V === 'd'; // D (kullanıcının vazo referansları, 14 Aralık): siyah figür + kil rengi kazıma, üstte meander altta dil frizi // C (merkezin notu, 14 Aralık): bulanıklık yok, hale yok; ön plan ve geçiş dalgası keskin konturlu vazo motifi
 const DUR = 15, T_GEC0 = 7.0, T_GEC1 = 8.2;
 const STY_OD = { ...STY.red, eye: '#3A1E10', contourPx: 2.2 };
 const LK_OD = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_MOD, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true };
@@ -111,7 +113,7 @@ function kiyi(ctx, t) {
     c.restore();
     // yalnız adam: kıyıda ayakta, denize bakar (sola); ¾ değil profil, geniş plan
     window.FIG_T = t;
-    figure(c, { x: 820, y: 742 - 48 * 3.4 + 2, s: 3.4, dir: -1, sty: STY_OD, lk: LK_OD, seed: 21, idle: .6,
+    figure(c, { x: 820, y: 742 - 48 * 3.4 + 2, s: 3.4, dir: -1, sty: ZENGIN ? STY.black : STY_OD, lk: ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD, seed: 21, idle: .6,
       p: { torso: .08, neck: .15, head: .22, hipN: .05, knN: .02, hipF: -.06, knF: .03, handN: 'flat', handF: 'flat', mouthFlat: true } });
   });
   if (KESKIN) katman(ctx, t, 2.0, push, c => {
@@ -187,6 +189,7 @@ function drawScene(ctx, t) {
   }
   if (KESKIN) { ostrakonC(ctx, t, .6, 4.2, 'ODYSSEIA V', 31); ostrakonC(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 37); }
   else if (KAT) { ostrakon(ctx, t, .6, 4.2, 'ODYSSEIA V'); ostrakon(ctx, t, 9.0, 12.6, 'ODYSSEIA VI'); }
+  if (ZENGIN) friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
   applyTexture(ctx, .9); applyGrain(ctx, t, .06); applyVignette(ctx, .8);
   return {};
 }

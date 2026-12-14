@@ -30,6 +30,7 @@
 - **Üslup:** seri motoru (vazo, açık zemin, kırmızı figür; `YONETIM_FARKLARI.md` §2). Tanınan dönem nesnesi: Eleusis amforası (MÖ ~670), Polyphemos'un kör edilmesi; kamu malı fotoğraf, lisans kontrolü. Mekân tek: mağara. Gemi yalnız kapanışta.
 
 ## Hassasiyet (baştan)
+- **Merkezin 14 Aralık notları (`seri-2/USLUP.md` "Hassasiyet notları"):** Kiklop'ta top gibi kıvırcık saç ve iri beyaz göz yok; saç dalgalı ya da düz, tek göz küçük ve sıcak tonda. Koçun altındaki tayfa yüzüstü değil: elleri yünü kavrar, yüzü yukarı bakar. Kalabalıkta avuç açık kaldırılan kol yok.
 - **Durdurucu (merkez, 3 Aralık):** 2026 *The Odyssey* filmi ve *EPIC: The Musical* telifli. Karakter tasarımı, kostüm ya da görsel dünya taklidi yok, müzikleri yok. Kapakta ya da başlıkta filme gönderme yapılacaksa yalnız adla yapılır. Bütün figürler vazo geleneğinden gelir.
 - **Durdurucu, seri boyunca (5. bölüm):** talip katliamı ve asılan hizmetçiler dram ölçüsüyle verilir: yumuşatılmaz, gerçekçi yakın plan yok (siluet, gölge, vazo dili). İp ve direk birleşimi simge taramasında tam boy karede bakılır.
 - **Yamyamlık ve gözün oyulması:** kaynak anlatıyor, yumuşatılmaz (dram ölçüsü). Görüntüde siluet ve gölge; yakın plan kan ya da yara yok. Kazık + göz yakın planı simge taramasına (darbe yönü, haç).

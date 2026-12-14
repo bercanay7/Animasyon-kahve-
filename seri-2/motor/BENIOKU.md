@@ -19,6 +19,8 @@
   - Kürek, kırık gövde tahtası ve iki kalasla birlikte enkaz olarak duruyor; parçalar birbirini kesmiyor, haç okunmasın.
   - Enkaz bütün sürümlerde aynı.
 
+- `?v=d`: C'ye ek olarak üstte meander ve altta dil frizi, siyah figür. Figür içi kazıma yoğunluğu motorda henüz yok (K0 işi; `seri-2/USLUP.md`).
+
 Komutlar (depo kökünden):
 - Video: `node seri-2/motor/deneme/render.js a <çıktı.mp4>` ve `... b <çıktı.mp4>`. Ortam değişkenleri `WORKERS=4 MB=4`; süre 45 sn (a) ve 104 sn (b).
 - Tek kare: `node seri-2/motor/deneme/kare.js b 7.4 <çıktı.jpg>`.
