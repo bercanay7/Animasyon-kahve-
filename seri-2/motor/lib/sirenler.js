@@ -54,21 +54,22 @@ function dzSiren(c, x, y, s, dir, t, o = {}) {
   // pençeler kayayı kavrar
   c.strokeStyle = INK; c.lineWidth = 2.2;
   for (const lx of [-3, 4]) { c.beginPath(); c.moveTo(lx, -14); c.lineTo(lx + 1, -4); c.lineTo(lx - 3, 0); c.moveTo(lx + 1, -4); c.lineTo(lx + 1, 0); c.moveTo(lx + 1, -4); c.lineTo(lx + 5, 0); c.stroke(); }
-  // kuyruk yelpazesi
-  c.fillStyle = INK; c.beginPath(); c.moveTo(-14, -20); c.lineTo(-34, -26); c.lineTo(-36, -18); c.lineTo(-33, -12); c.lineTo(-12, -14); c.closePath(); c.fill();
-  // gövde
-  c.beginPath(); c.ellipse(0, -22 + nefes * .3, 17, 10, -.1, 0, TAU); c.fill();
-  // kanat: gövdeye katlı, kan kadar kalkar (açık kanat + baş haç okunmasın diye üst sınır)
-  c.save(); c.translate(6, -27); c.rotate(-.15 - kan * .9);
-  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-10, -10, -30, -4); c.lineTo(-36, 2); c.quadraticCurveTo(-18, 6, 0, 4); c.closePath(); c.fill();
-  c.strokeStyle = DZ.kaz; c.lineWidth = 1.1;
-  for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(-8 - k * 6, -3 + k * .6); c.lineTo(-13 - k * 6, 3); c.stroke(); } // tüy çizgileri: eğik, yay değil
+  // kuyruk: dar, uzun
+  c.fillStyle = INK; c.beginPath(); c.moveTo(-10, -20); c.lineTo(-36, -25); c.lineTo(-37, -20); c.lineTo(-10, -15); c.closePath(); c.fill();
+  // gövde: küçük, yumurta (iri gövde hindi ya da tavuk okunuyordu)
+  c.beginPath(); c.ellipse(0, -20 + nefes * .3, 11, 7, -.15, 0, TAU); c.fill();
+  // kanat: uzun ve ince, kuyruğun ötesine uzanır; kan kadar kalkar (yarı açığın üstü yok: haç okunmasın)
+  c.save(); c.translate(7, -25); c.rotate(-.08 - kan * .8);
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-18, -8, -46, -3); c.lineTo(-50, 0); c.quadraticCurveTo(-24, 4, 0, 4); c.closePath(); c.fill();
+  c.strokeStyle = DZ.kaz; c.lineWidth = .9;
+  c.beginPath(); c.moveTo(-2, 1.6); c.quadraticCurveTo(-22, -2, -44, -1); c.stroke(); // tüy sınırı boyuna
+  for (let k = 0; k < 5; k++) { c.beginPath(); c.moveTo(-24 - k * 4.5, -1.6); c.lineTo(-27 - k * 4.5, 2); c.stroke(); } // uç tüyleri
   c.restore();
-  c.strokeStyle = DZ.kaz; c.lineWidth = 1; c.beginPath(); c.moveTo(-10, -16); c.quadraticCurveTo(0, -13, 10, -16); c.stroke(); // karın tüy sınırı
   // boyun ve baş: kırmızı figür
-  const hx = 15, hy = -40 + nefes * .4;
+  const hx = 13, hy = -42 + nefes * .4;
   c.fillStyle = K; c.strokeStyle = INK; c.lineWidth = 1.2;
-  c.beginPath(); c.moveTo(9, -28); c.quadraticCurveTo(12, -34, hx - 2, hy + 4); c.lineTo(hx + 4, hy + 5); c.quadraticCurveTo(17, -32, 16, -27); c.closePath(); c.fill(); c.stroke(); // boyun
+  c.beginPath(); c.moveTo(6, -24); c.quadraticCurveTo(9, -32, hx - 3, hy + 6); c.lineTo(hx + 3, hy + 7); c.quadraticCurveTo(14, -30, 12, -23); c.closePath(); c.fill(); c.stroke(); // boyun: ince, uzun
+  c.save(); c.translate(hx, hy); c.scale(1.6, 1.6); c.translate(-hx, -hy); // baş büyük: kadın başı belirgin
   // saç: uzun, enseden sırta dökülür
   c.fillStyle = INK; c.beginPath(); c.moveTo(hx - 2, hy - 7); c.quadraticCurveTo(hx - 9, hy - 6, hx - 9, hy + 2); c.quadraticCurveTo(hx - 10, hy + 12, hx - 4, hy + 16); c.quadraticCurveTo(hx - 3, hy + 8, hx + 1, hy + 2); c.closePath(); c.fill();
   // yüz profili: alın, burun, dudak, çene
@@ -83,12 +84,13 @@ function dzSiren(c, x, y, s, dir, t, o = {}) {
   c.fillStyle = '#E2B080'; c.strokeStyle = INK; c.lineWidth = .7; c.beginPath(); c.ellipse(hx + 2.8, hy - 2.6, 1.3, .7, 0, 0, TAU); c.fill(); c.stroke();
   c.fillStyle = INK; c.beginPath(); c.arc(hx + 3.2, hy - 2.6, .45, 0, TAU); c.fill();
   c.restore();
+  c.restore();
 }
 
 // Kulağı tıkalı kürekçi (kırmızı figür, oturur, profil). Gövde çekişle öne-arkaya; gözler ileri, başlar eğik.
-// Balmumu: kulakta kil-açık topak, koyu kontur (yüz kil olduğu için açık nokta karikatürü oluşmaz).
-function dzKurekci(c, x, y, s, t, i = 0) {
-  const K = '#C9703F', INK = DZ.ink, ph = Math.sin(t * 3 + i * .12), lean = ph * .32;
+// o.faz: çekiş evresi (kürekçiler aynı anda eğilmesin: saf okunur), o.egim: gövde açısı farkı, o.bas: baş açısı farkı, o.kurek: kürek boyu (yerel).
+function dzKurekci(c, x, y, s, t, i = 0, o = {}) {
+  const K = '#C9703F', INK = DZ.ink, ph = Math.sin(t * 3 + (o.faz ?? i * .12)), lean = ph * .45 + (o.egim || 0);
   c.save(); c.translate(x, y); c.scale(s, s); c.lineCap = 'round'; c.lineJoin = 'round';
   const ci = (fn, lw = 1.1) => { c.fillStyle = K; c.strokeStyle = INK; c.lineWidth = lw; c.beginPath(); fn(); c.fill(); c.stroke(); };
   const uzuv = (pts, w) => { c.beginPath(); pts.forEach(([px, py], k) => k ? c.lineTo(px, py) : c.moveTo(px, py)); c.strokeStyle = INK; c.lineWidth = w + 2.2; c.stroke(); c.strokeStyle = K; c.lineWidth = w; c.stroke(); };
@@ -101,14 +103,13 @@ function dzKurekci(c, x, y, s, t, i = 0) {
   ci(() => { c.moveTo(-5, 0); c.quadraticCurveTo(-8, -14, -3, -26); c.quadraticCurveTo(3, -29, 7, -25); c.quadraticCurveTo(8, -12, 5, 0); c.closePath(); });
   c.fillStyle = INK; c.beginPath(); c.moveTo(-5.5, 0); c.quadraticCurveTo(-7, -6, -6, -9); c.lineTo(6.5, -9); c.quadraticCurveTo(7, -4, 5.5, 0); c.closePath(); c.fill(); // perizoma
   // baş: hafif öne eğik, yüz ileri (sağa), kısa siyah saç, kısa sakal
-  c.save(); c.translate(1.5, -30); c.rotate(.18);
+  c.save(); c.translate(1.5, -30); c.rotate(.18 + (o.bas || 0));
   ci(() => { c.moveTo(-4.5, -4); c.quadraticCurveTo(0, -9, 4.5, -5.5); c.lineTo(6.6, -1.8); c.lineTo(4.8, -1.2); c.lineTo(5, 1.5); c.quadraticCurveTo(3, 5.5, -1, 5); c.quadraticCurveTo(-5, 3, -4.5, -4); });
   c.fillStyle = INK; c.beginPath(); c.moveTo(-5, -3.5); c.quadraticCurveTo(0, -9.5, 4.6, -5.4); c.quadraticCurveTo(0, -6, -2.5, -3); c.quadraticCurveTo(-3, 1, -5, 2.5); c.closePath(); c.fill(); // saç
   c.beginPath(); c.moveTo(4.6, 2); c.quadraticCurveTo(3.5, 6.5, -.5, 6); c.quadraticCurveTo(1.5, 4, 2.4, 1.8); c.closePath(); c.fill(); // sakal
   c.fillStyle = '#E2B080'; c.strokeStyle = INK; c.lineWidth = .6; c.beginPath(); c.ellipse(2.6, -2.6, 1.1, .6, 0, 0, TAU); c.fill(); c.stroke();
   c.fillStyle = INK; c.beginPath(); c.arc(3.1, -2.6, .4, 0, TAU); c.fill(); // göz ileri
-  // balmumu: kulakta koyu konturlu açık topak
-  c.fillStyle = '#B98A3A'; c.lineWidth = .8; c.beginPath(); c.ellipse(-2.6, .6, 1.3, 1.5, 0, 0, TAU); c.fill(); c.stroke(); // kulak yerinde, gözden uzak ve koyu (açık iri topak monokl okunuyordu)
+  // balmumu görüntüde yok (anlatım söyler): kulaktaki topak kulaklık okunuyordu (merkez, 14 Aralık)
   c.restore();
   // kol: omuzdan küreğe uzanır, çekişte dirsek kırılır
   const el = .4 + (ph + 1) * .35;
@@ -116,7 +117,7 @@ function dzKurekci(c, x, y, s, t, i = 0) {
   c.restore();
   // kürek sapı: elden küpeşteye ve suya
   const hxp = -4 + (14 * Math.cos(lean) - 14 * Math.sin(lean)), hyp = -4 + (-14 * Math.cos(lean) - 14 * Math.sin(lean));
-  c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.moveTo(hxp, hyp); c.lineTo(hxp + 40, 30); c.stroke();
+  c.strokeStyle = INK; c.lineWidth = 2.6; c.beginPath(); c.moveTo(hxp, hyp); c.lineTo(hxp + (o.kurek || 40), (o.kurek || 40) * .75); c.stroke();
   ci(() => c.arc(hxp, hyp, 2, 0, TAU), .9); // el
   c.restore();
 }

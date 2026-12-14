@@ -21,21 +21,24 @@ function ciz(t) {
     dzSiren(ctx, 1500, 362, 3.0, -1, t, { sar: .5 + Math.sin(t * 4) * .5, kanat: .3 });
     dzSiren(ctx, 1680, 340, 3.0, -1, t, { sar: .5 + Math.sin(t * 4 + 1.5) * .5, kanat: .45, faz: 1.3 });
     dzDeniz(ctx, -300, W + 300, 470, 2, 50, t);
-    const gx = 720, gy = 470, gs = 1.7;
-    dzGemiDirek(ctx, gx, gy, gs, t, { direkH: 320 });
+    const gx = 700, gy = 478, gs = 2.25;
+    // güvertede tayfa: baş ve omuzlar küpeştenin üstünde (gemi bağlamı; tek başına kazığa bağlı adam okunmasın)
+    const bobT = Math.sin(t * 1.6) * 2.5 * gs;
+    for (const [kx, fz, bs] of [[-80, 0, 0], [-40, 2.2, -.1], [62, 4.1, .08]]) dzKurekci(ctx, gx + kx * gs, gy - 18 * gs + bobT, gs * .95, t, 0, { faz: fz, bas: bs, kurek: 10 });
+    dzGemiDirek(ctx, gx, gy, gs, t, { direkH: 260 });
     // direğe bağlı Odysseus: arkası direkte, yüzü Sirenlere; kollar arkada (iki yana açık değil)
-    const bob = Math.sin(t * 1.6) * 2.5 * gs, fs = 2.7, fy = gy + (-24 * gs) + bob, cek = Math.sin(t * 5) * .06;
+    const bob = Math.sin(t * 1.6) * 2.5 * gs, fs = 3.0, fy = gy + (-24 * gs) + bob, cek = Math.sin(t * 5) * .06;
     window.FIG_T = t; figure(ctx, { x: gx + 8, y: fy - 48 * fs + 1, s: fs, dir: 1, sty: STY.black, seed: 21, idle: .3, lineK: 1.3, cutCol: '#C9703F', faceW: .7,
       lk: { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true },
       p: { torso: .06 + cek, head: -.12, neck: .1, shN: SH[0], elN: SH[1], shF: SH[2], elF: SH[3], mouthOpen: .5, browUp: .6 } });
     dzIpler(ctx, gx + 8, fy, 100 * fs, t);
   });
   serit(ALT[0], ALT[1], () => {
-    // yakın: kürekçiler sıra sıra, kulakta balmumu, gözler ileri; arkada direğin dibi
-    ctx.fillStyle = DZ.ink; ctx.fillRect(1700, ALT[0], 22, 420);
-    for (let i = 0; i < 5; i++) dzKurekci(ctx, 300 + i * 260, 960, 4.2, t, i);
-    ctx.fillStyle = DZ.ink; ctx.fillRect(0, 975, W, 70); // küpeşte
-    ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 992); ctx.lineTo(W, 992); ctx.moveTo(0, 1006); ctx.lineTo(W, 1006); ctx.stroke();
+    // aynı geminin yakın planı: üç kürekçi, evreleri ve açıları farklı; küpeşte, kürek delikleri, kürekler dalgaya girer
+    for (const [kx, fz, eg, bs] of [[430, 0, 0, 0], [930, 2.3, .08, -.12], [1430, 4.4, -.05, .1]]) dzKurekci(ctx, kx, 870, 4.6, t, 0, { faz: fz, egim: eg, bas: bs, kurek: 56 });
+    dzDeniz(ctx, -300, W + 300, 975, 2, 40, t);
+    ctx.fillStyle = DZ.ink; ctx.beginPath(); ctx.moveTo(0, 880); ctx.lineTo(W, 872); ctx.lineTo(W, 950); ctx.quadraticCurveTo(W / 2, 968, 0, 958); ctx.fill(); // küpeşte ve gövde kenarı (kürekler altından suya çıkar)
+    ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(0, 902); ctx.lineTo(W, 894); ctx.moveTo(0, 928); ctx.lineTo(W, 920); ctx.stroke();
   });
   dzBulutFriz(ctx, 0, W, UST[1], ALT[0] - UST[1], 0);
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
