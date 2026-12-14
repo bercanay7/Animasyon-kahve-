@@ -87,3 +87,11 @@ Bütün bölümlerde aynı. Değişiklik merkez onayıyla yapılır.
 - Aynı karede bütün insanlar tek teknikle çizilir: **siyah figür + kil kazıma**. Vazo tekniği ten rengi değildir; kişiler kazıma, kontur ve ölçekle ayrılır. Sirenler_2'de kırmızı figür tayfa ile siyah, bağlı Odysseus telefonda "açık tenlilerin teknesinde direğe bağlı siyah adam" okundu (köle ya da linç çağrışımı).
 - Siyah figür siyah hayvanın ya da kütlenin üstüne düşerse açık kil rezerve kenarla ayrılır (koçun altındaki adam). Bu da yetmezse hayvan kil tonuna alınır; insan değiştirilmez.
 - Sirenlerin kadın başları da siyah figür (saç dalgalı, omza dökülür; düz kesik ense ve kalın düz saç sfenks ya da maske okunuyordu).
+
+## Kullanıcının referanslarından (10 görsel, merkez iletti, 14 Aralık)
+Referanslar üslup kararını değiştirmiyor, doğruluyor: temiz vektör siyah figür, kalın kazıma. Seriye giren dört fikir:
+1. **Sesi görünür kılmak** (linol baskı, telden yükselen sarmal kuş sürüsü): Sirenlerin şarkısı kil kazımalı sarmallar zinciri olarak kayadan bağlı adamın kulağına akar; kulağı tıkalı tayfaya uzanmaz. Motor: `dzSarki` (`motor/lib/sirenler.js`), kare `motor/deneme/kareler/sirenler_5.jpg`. Sesi anlatım değil görüntü verir; iki katlı panelde fark kendiliğinden okunur.
+2. **Ölçek zıtlığı** (diz çökmüş dev ve önünde minicik insan): Kiklop'un dev okunduğu en güçlü kadraj. Kadrajda Kiklop'un yalnız dizi, eli ya da ayağı; Odysseus yanında küçük. Bölüm sohbeti en az bir planı böyle kurar.
+3. **Nesne içinde sahne** (miğfer yüzeyine boyanmış savaş): geçiş ya da bölüm açılışı, bir nesnenin yüzeyindeki frizden sahneye girmek. Nesne miğfer değil (pilos kilitli): **kalkan ya da şarap çanağı (kylix)**. Seri imzası olabilir: her bölüm aynı nesnenin yüzeyinden açılır.
+4. **Kapak adayı** (kumda yarı gömülü tek nesne, uzakta karaya vurmuş gemi): kapak hunisine. Nesne kalas parçası ya da kırık dümen küreği; **kumda tek başına dik duran kürek mızrak okunur** (HASSASIYET), yatık ve kırık çizilir. K4 sıcak odak: ufukta ışık.
+- **Simge:** simetrik açık kanatlı kuş amblem kartalı okunur (HASSASIYET listesinde). Sirenler simetrik dizilmez; ikisi de aynı yanda, kanatları yarı açık ve farklı açıda.

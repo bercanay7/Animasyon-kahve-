@@ -130,3 +130,22 @@ function dzKurekci(c, x, y, s, t, i = 0, o = {}) {
   ci(() => c.arc(hxp, hyp, 2, 0, TAU), .9); // el
   c.restore();
 }
+
+// Şarkının görünür akışı (kullanıcının referansı, linol baskıda telden yükselen sarmal kuş sürüsü; 14 Aralık):
+// kayadan bağlı adamın kulağına uzanan, kil kazımalı küçük sarmallar zinciri. Akış zamanla gemiye doğru ilerler.
+// Kulağı tıkalı tayfaya uzanmaz: sesi yalnız bağlı adam "görür". Hale ya da ışık konisi değil, çizgi süsü.
+// a: başlangıç (Siren ağzı), b: bitiş (Odysseus'un kulağı), kv: eğrinin kavis yüksekliği (px), o.n: sarmal sayısı, o.r: sarmal yarıçapı
+function dzSarki(c, a, b, t, kv = -120, o = {}) {
+  const n = o.n ?? 14, R = o.r ?? 9, cx = (a[0] + b[0]) / 2, cy = Math.min(a[1], b[1]) + kv;
+  const nokta = u => { const v = 1 - u; return [v * v * a[0] + 2 * v * u * cx + u * u * b[0], v * v * a[1] + 2 * v * u * cy + u * u * b[1]]; };
+  c.save(); c.lineCap = 'round';
+  for (let k = 0; k < n; k++) {
+    const u = ((k / n) + t * .12) % 1, [px, py] = nokta(u);
+    const r = R * (.55 + .45 * Math.sin(PI * u)), don = 1.1 + .4 * Math.sin(k * 1.7);
+    c.strokeStyle = 'rgba(233,207,164,' + (.55 + .45 * Math.sin(PI * u)).toFixed(3) + ')'; c.lineWidth = Math.max(2, r * .22);
+    c.beginPath();
+    for (let q = 0; q <= TAU * don; q += .2) { const rr = r * (1 - q / (TAU * (don + .3))), ang = q + k * .9 + t * 2; const x = px + Math.cos(ang) * rr, y = py + Math.sin(ang) * rr; q ? c.lineTo(x, y) : c.moveTo(x, y); }
+    c.stroke();
+  }
+  c.restore();
+}

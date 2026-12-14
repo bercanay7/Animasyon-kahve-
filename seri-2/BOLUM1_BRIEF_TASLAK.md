@@ -62,3 +62,5 @@
 - **Tanıtım listesi yok.** Dune'da kişileri sahnesiz sayan blok −21 puan / 46 sn kaybettirdi. Tayfa, Polyphemos ve Kikonlar sahnenin içinde tanıtılır.
 - **Başlık hayat sorusu** (merkez, 13 Aralık): eser adı başa yazılmaz. "Odysseus" ve "Kiklop" açıklamanın ilk cümlesine ve etiketlere girer. K1'de ≥ 10 aday olur ve önerilenler sütununda küçük boyda sınanır.
 - **Seri ipine yaslanılmaz:** şerit işlemedi; bölüm kendi başına bir video olarak tutmalı.
+- **Ölçek kadrajı (kullanıcının referansı):** en az bir planda Kiklop'un yalnız dizi, eli ya da ayağı kadrajda, Odysseus yanında küçük. Dev, gövdesi gösterilmeden okunur.
+- **Kapak hunisine ek aday:** kumda yarı gömülü kırık kalas ya da dümen küreği (yatık, dik değil: mızrak okunur), uzakta karaya vurmuş gemi, ufukta sıcak ışık. Kancanın "denizden çıkan yalnız adam"ıyla aynı yerde duruyor; K1'de iki vaatli kapak taslağının biri olabilir.

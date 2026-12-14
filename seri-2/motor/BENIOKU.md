@@ -148,3 +148,4 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 **Bağlayıcı kurallar** (USLUP.md): tek teknik (bütün insanlar siyah figür + kazıma, esnemez); seren yok; kollar iki yana açık değil; içi dolu açık nokta göz yok; hale yok; yerde düz yatan beden yok.
 
 **Durum:** merkez K0'ı kapattı (14 Aralık): üslup, deniz, Kiklop, Sirenler onaylı. Ölüler ülkesi, Helios ve İthaka ilkelleri bölüm sohbetlerinde, bu motorun üstüne yazılır.
+- `dzSarki(c, a, b, t, kv, {n, r})`: şarkının görünür akışı; Siren ağzından bağlı adamın kulağına kavisli sarmal zinciri, zamanla ilerler (kullanıcının referansı). Sınama: `sirenler.html` (`?sarki=0` kapatır). Kare: `sirenler_5.jpg`.
