@@ -15,6 +15,8 @@ function dzGemiDirek(c, x, y, s, t, o = {}) {
   const bob = Math.sin(t * 1.6) * 2.5, rl = Math.sin(t * 1.3) * .015; c.translate(0, bob); c.rotate(rl);
   // direk: çerçevenin üstünden taşar (tepesi görünmez)
   c.fillStyle = ink; c.fillRect(-3.5, -(o.direkH || 260), 7, (o.direkH || 260) - 22);
+  // ön ve arka istinga: direği pruva ve kıça bağlar (donanımsız direk kazık okunuyordu); seren yok, haç oluşmaz
+  c.strokeStyle = ink; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, -(o.direkH || 260)); c.lineTo(126, -44); c.moveTo(0, -(o.direkH || 260)); c.lineTo(-110, -56); c.stroke();
   // gövde (env.js ship ile aynı çizgi, yelkensiz)
   c.beginPath(); c.moveTo(-120, -20); c.quadraticCurveTo(-130, -46, -112, -58); c.lineTo(-104, -50);
   c.quadraticCurveTo(-104, -30, -90, -24); c.lineTo(96, -24); c.quadraticCurveTo(116, -26, 128, -46);
@@ -71,10 +73,14 @@ function dzSiren(c, x, y, s, dir, t, o = {}) {
   const hx = 13, hy = -42 + nefes * .4, L = '#C9703F';
   c.fillStyle = INK; c.beginPath(); c.moveTo(5, -24); c.quadraticCurveTo(9, -33, hx - 3, hy + 6); c.lineTo(hx + 3, hy + 7); c.quadraticCurveTo(14, -30, 12, -23); c.closePath(); c.fill(); // boyun
   c.save(); c.translate(hx, hy); c.scale(1.5, 1.5); c.translate(-hx, -hy);
-  // saç: tepeden enseye, dalgalı uçlarla omza ve kanat köküne dökülür
-  c.beginPath(); c.moveTo(hx + 3, hy - 7.5); c.quadraticCurveTo(hx - 6, hy - 9, hx - 7.5, hy - 1);
-  c.quadraticCurveTo(hx - 9, hy + 5, hx - 7, hy + 9); c.quadraticCurveTo(hx - 9.5, hy + 11, hx - 8, hy + 14); c.quadraticCurveTo(hx - 5, hy + 12, hx - 4, hy + 9);
-  c.quadraticCurveTo(hx - 2.5, hy + 5, hx - 1, hy + 2); c.lineTo(hx + 1, hy - 4); c.closePath(); c.fill();
+  // saç: tepede yuvarlak kütle (küt iniş yok), enseden omza ayrı ayrı dalgalı bukleler (nemes okunmasın)
+  c.beginPath(); c.moveTo(hx + 3.5, hy - 7.5); c.quadraticCurveTo(hx - 4, hy - 10, hx - 6.5, hy - 3.5); c.quadraticCurveTo(hx - 6.5, hy + .5, hx - 3.5, hy + 1.5); c.lineTo(hx + 1, hy - 4); c.closePath(); c.fill();
+  c.lineCap = 'round';
+  for (const [bx, by, uz] of [[-5.2, -1, 11], [-3.6, 0, 9.5], [-6.6, -2, 9]]) { // her bukle: kalın siyah dalgalı şerit, kil kenarla ayrılır
+    const yol = () => { c.beginPath(); c.moveTo(hx + bx, hy + by); for (let k = 1; k <= 6; k++) c.lineTo(hx + bx + Math.sin(k * 1.3) * 1.3 - k * .25, hy + by + k * uz / 6); };
+    yol(); c.strokeStyle = '#C9703F'; c.lineWidth = 2.3; c.stroke();
+    yol(); c.strokeStyle = INK; c.lineWidth = 1.5; c.stroke(); // uçta top yok: bukle sonu yılan başı (Medusa) okunmasın
+  }
   // yüz: yumuşak profil (alın, burun, dudak, yuvarlak çene)
   c.beginPath(); c.moveTo(hx - 1.5, hy - 6); c.quadraticCurveTo(hx + 3.5, hy - 8.5, hx + 5.2, hy - 4.2); c.quadraticCurveTo(hx + 6.6, hy - 1.6, hx + 7, hy - .6);
   const ag = (o.sar ?? 0) * 1.4;
@@ -83,8 +89,8 @@ function dzSiren(c, x, y, s, dir, t, o = {}) {
   // kazımalar: saç sınırı ve dalgaları, saç bandı, göz bademi, kulak, ağız
   c.strokeStyle = L; c.lineCap = 'round';
   c.lineWidth = .55; c.beginPath(); c.moveTo(hx + 4.2, hy - 6); c.quadraticCurveTo(hx + .5, hy - 5.8, hx - .5, hy - 1.5); c.quadraticCurveTo(hx - 1, hy + 2, hx - 2.5, hy + 4); c.stroke();
-  c.beginPath(); for (const dx of [-4.5, -6.5]) { c.moveTo(hx + dx + 1, hy - 3); c.quadraticCurveTo(hx + dx - 1, hy + 2, hx + dx + .5, hy + 5); c.quadraticCurveTo(hx + dx + 1.5, hy + 8, hx + dx, hy + 11); } c.stroke();
-  c.lineWidth = .8; c.beginPath(); c.moveTo(hx - 5.5, hy - 5.5); c.quadraticCurveTo(hx - 1, hy - 8.4, hx + 3.6, hy - 7); c.stroke(); // saç bandı
+  c.lineWidth = .45; c.beginPath(); c.moveTo(hx - 5.2, hy - 4.2); c.quadraticCurveTo(hx - 1, hy - 8.6, hx + 3.6, hy - 7.2); c.stroke(); // ince diadem
+  c.beginPath(); c.moveTo(hx - 4.4, hy - 6.2); c.quadraticCurveTo(hx - 5.8, hy - 4, hx - 5, hy - 1.5); c.moveTo(hx - 2, hy - 8); c.quadraticCurveTo(hx - 3.6, hy - 6, hx - 3, hy - 3.6); c.stroke(); // tepe bukle kazıması
   c.lineWidth = .5; c.beginPath(); c.moveTo(hx + 2, hy - 2.7); c.quadraticCurveTo(hx + 3.2, hy - 3.5, hx + 4.3, hy - 2.5); c.quadraticCurveTo(hx + 3.2, hy - 2, hx + 2, hy - 2.7); c.stroke(); // göz
   c.beginPath(); c.moveTo(hx - .2, hy - 1); c.quadraticCurveTo(hx - 1.2, hy + .4, hx, hy + 1.6); c.stroke(); // kulak
   c.beginPath(); c.moveTo(hx + 4.9, hy + 1.8 + ag * .4); c.lineTo(hx + 3.8, hy + 1.9 + ag * .3); c.stroke(); // ağız

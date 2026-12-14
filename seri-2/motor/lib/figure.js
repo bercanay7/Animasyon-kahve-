@@ -398,7 +398,7 @@ function drawBody(G, f, J, tor, tP) {
   drawGarment(G, f, J, tP, det);
   if (f.head34) f.head34(G, J); else drawHead(G, f, J, det); // Aristoteles kapısı: ¾ baş kancası (bas34.js)
   if (f.preArm) f.preArm(G, J); // Sokrates kapısı: yakın koldan önce çizilen eşya (kucaktaki rulo)
-  drawArm(J.AN, true);
+  if (!f.noNearArm) drawArm(J.AN, true); // Odysseia Sirenler: kollar direğin ardında bağlı, hiç görünmez (taşan el kılıç kabzası okunuyordu)
   if (f.extra) f.extra(G, J);
 }
 

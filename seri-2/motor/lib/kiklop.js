@@ -98,7 +98,7 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
       c.strokeStyle = R; c.lineWidth = w + 2.4; c.stroke(); c.strokeStyle = INK; c.lineWidth = w; c.stroke(); };
     // tutunduğu yün tutamları: karnın altından sarkan iki kıvrım
     c.fillStyle = INK;
-    for (const tx of [30, 17]) { c.beginPath(); c.moveTo(tx - 4.5, -34); c.quadraticCurveTo(tx - 3.5, -24, tx, -24.5); c.quadraticCurveTo(tx + 3.5, -24, tx + 4.5, -34); c.fill(); }
+    for (const tx of [36, 8]) { c.beginPath(); c.moveTo(tx - 4.5, -34); c.quadraticCurveTo(tx - 3.5, -24, tx, -24.5); c.quadraticCurveTo(tx + 3.5, -24, tx + 4.5, -34); c.fill(); }
     // uzak bacak: diz yukarı, baldır arka bacağın ardından
     const leg = (hx, kx, ky, ax, ay, fx, fy, col) => { uzuv([[hx, -19], [kx, ky], [ax, ay]], 4.2); if (col) { c.strokeStyle = col; c.lineWidth = 4.2; c.beginPath(); c.moveTo(hx, -19); c.lineTo(kx, ky); c.lineTo(ax, ay); c.stroke(); } };
     leg(-3, -15, -27, -24, -17);
@@ -117,9 +117,10 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     c.strokeStyle = R; c.lineWidth = .7; c.beginPath();
     c.moveTo(7, -21.5); c.quadraticCurveTo(0, -22.8, -6, -20.5); c.moveTo(7, -18); c.quadraticCurveTo(1, -17, -5.5, -17.5); c.stroke(); // kıvrımlar gövde boyunca
     // kollar: dirsek bükülü, eller iki yan tutamda
-    uzuv([[25, -22], [27, -26.5], [29.5, -25.5]], 3.2);
-    uzuv([[21, -22], [17.5, -26], [17, -25]], 3.2);
-    for (const hx of [29.8, 17]) ci(() => c.arc(hx, -25.2, 1.9, 0, TAU), .9);
+    // kollar: yukarı ve iki yana açılır (öne göğüs tutamına, geriye böğür tutamına); göğüste yumruk mumya okunuyordu
+    uzuv([[25, -22], [31, -26], [36, -27.6]], 3.2);
+    uzuv([[19, -22], [13, -27], [8, -27.8]], 3.2);
+    for (const hx of [36, 8]) { ci(() => c.ellipse(hx, -28, 2.4, 1.8, 0, 0, TAU), .9); kz(() => { c.moveTo(hx - 1.6, -29.2); c.lineTo(hx + 1.6, -29.2); }, .4); } // eller yünü kavrar (parmak kazıması)
     // baş: kil profil. Yüz yukarı; burun, dudak, sakal kenarı; kısa siyah saç yalnız tepe ve ensede
     ci(() => { c.moveTo(30, -24); c.quadraticCurveTo(31, -26, 33.5, -25.8); c.lineTo(34.4, -29.6); c.quadraticCurveTo(35.6, -29.4, 36.6, -25.6);   // alın-burun
       c.quadraticCurveTo(40.5, -25, 41.5, -21); c.quadraticCurveTo(42, -16.5, 38, -15); c.quadraticCurveTo(33, -14, 30, -17.5); c.closePath(); });
