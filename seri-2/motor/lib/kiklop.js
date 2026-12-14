@@ -53,7 +53,7 @@ function dzKiklop(c, x, y, s, dir, t, o = {}) {
 }
 
 // Koç: iri yünlü gövde (kil kazımalı bukleler), dört ince bacak, kıvrık boynuz.
-// o.adam: karnının altında tutunan adam (yüzü yukarı, elleri yünde; yüzüstü değil), o.yuru: yürüyüş fazı
+// o.adam: karnının altında tutunan adam (kırmızı figür, sakallı profil yukarı bakar, elleri iki yan tutamda, bacakları arka bacağa sarılı), o.yuru: yürüyüş fazı
 function dzKoc(c, x, y, s, dir, t, o = {}) {
   const ph = (o.yuru ?? 0), sw = k => Math.sin(TAU * (ph + k)) * 5;
   c.save(); c.translate(x, y); c.scale(s * dir, s);
@@ -80,18 +80,35 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
     const px = -38 + i * 12 + (r % 2) * 6, py = -64 + r * 11;
     c.beginPath(); c.moveTo(px, py); c.bezierCurveTo(px + 3, py + 2, px - 3, py + 5, px, py + 7); c.stroke();
   }
-  // altında tutunan adam: sırtüstü, yüzü yukarı, eller yünü kavrar (yüzüstü ceset okunmasın)
-  if (o.adam) { // açık konturla koçtan ayrılır; baş karnın önünden yana dönük, kollar yünü kavrar
-    dzKontur(c, cc => {
-      cc.fillStyle = DZ.ink;
-      cc.beginPath(); cc.ellipse(2, -15, 30, 6, 0, 0, TAU); cc.fill();                       // sırtüstü gövde, karnın altında
-      cc.beginPath(); cc.arc(38, -15, 6.5, 0, TAU); cc.fill();                                // baş, gövdenin önünden taşar
-      cc.strokeStyle = DZ.ink; cc.lineWidth = 3.6; cc.lineCap = 'round';
-      cc.beginPath(); cc.moveTo(22, -18); cc.lineTo(26, -27); cc.moveTo(10, -18); cc.lineTo(12, -27); cc.stroke(); // kollar yukarı
-      cc.beginPath(); cc.moveTo(-26, -15); cc.lineTo(-33, -24); cc.stroke();                  // bacak arka bacağa dolanır
-    }, DZ.kaz, 1.2);
-    c.fillStyle = DZ.kaz; for (const hx of [26, 12]) { c.beginPath(); c.arc(hx, -28, 2.2, 0, TAU); c.fill(); } // yünü kavrayan eller (açık kil: görünür)
-    c.fillStyle = '#C9703F'; c.beginPath(); c.arc(40, -16.5, 1, 0, TAU); c.fill();         // yukarı bakan göz
+  // altında tutunan adam (merkezin notu, 14 Aralık): kırmızı figür, siyah koçtan ayrışır; vazo geleneğindeki gibi net:
+  // gövde koçla paralel ve koçtan kısa, yüz profilde sakallı ve yukarı bakar, eller iki yandaki yün tutamlarında
+  // (karnın ortasında değil), bacaklar koçun arka bacağına sarılı.
+  if (o.adam) {
+    const K = '#C9703F', ci = (fn, lw = 1.3) => { c.fillStyle = K; c.strokeStyle = DZ.ink; c.lineWidth = lw; c.beginPath(); fn(); c.fill(); c.stroke(); };
+    // tutunduğu yün tutamları: karnın iki ucunda aşağı sarkan kıvrımlar (ön göğüs ve arka böğür)
+    c.fillStyle = DZ.ink;
+    for (const tx of [33, -40]) { c.beginPath(); c.moveTo(tx - 5, -29); c.quadraticCurveTo(tx - 4, -21, tx, -22); c.quadraticCurveTo(tx + 4, -21, tx + 5, -29); c.fill(); }
+    // gövde: göğüsten kalçaya, karnın altında yatay (kısa khiton siyah, belinde)
+    ci(() => { c.ellipse(8, -19.5, 17, 5.8, 0, 0, TAU); });
+    c.fillStyle = DZ.ink; c.beginPath(); c.ellipse(-4, -19.5, 7, 6, 0, 0, TAU); c.fill();
+    // bacaklar: kalçadan arka bacaklara, baldır bacağa dolanır; koçun bacağı baldırın önünden geçer (sarılı okunur)
+    ci(() => { c.moveTo(-9, -23); c.lineTo(-18, -26); c.lineTo(-25, -19); c.lineTo(-23, -16.5); c.lineTo(-18, -21); c.lineTo(-9, -16); c.closePath(); }, 1.1);
+    c.strokeStyle = DZ.ink; c.lineWidth = 5; c.beginPath(); c.moveTo(-22, -26); c.lineTo(-22.5, -15); c.stroke();
+    // kollar: biri öne göğüs tutamına, biri geriye böğür tutamına uzanır
+    c.lineCap = 'round';
+    for (const [x0, xm, ym, x1] of [[20, 28, -27, 33], [2, -20, -26, -40]]) {
+      c.strokeStyle = DZ.ink; c.lineWidth = 3.6; c.beginPath(); c.moveTo(x0, -21); c.lineTo(xm, ym); c.lineTo(x1, -24); c.stroke();
+      c.strokeStyle = K; c.lineWidth = 2; c.stroke();
+      ci(() => c.arc(x1, -24.5, 2.1, 0, TAU), 1);   // yünü kavrayan el
+    }
+    // baş: sırtüstü yatan adam; tepe öne (koçun başına), ense yere, yüz yukarı. Saç tepe ve ensede siyah,
+    // burun yukarı, sakal çeneden göğse doğru (öne uzanan sakal gaga ya da balık ağzı okunuyordu).
+    c.fillStyle = DZ.ink; c.beginPath(); c.ellipse(37.8, -17.6, 6.8, 6.2, 0, 0, TAU); c.fill();       // saç
+    ci(() => { c.ellipse(35, -20, 6, 5.4, 0, 0, TAU); });                                               // yüz
+    ci(() => { c.moveTo(33.4, -25.2); c.quadraticCurveTo(34.6, -28.6, 36.6, -25.3); }, 1);             // burun
+    c.fillStyle = DZ.ink; c.beginPath(); c.moveTo(31, -23.5); c.quadraticCurveTo(25, -26.5, 23.5, -23); c.quadraticCurveTo(27, -18.5, 30.5, -18.5); c.closePath(); c.fill(); // sakal göğse
+    c.strokeStyle = DZ.kaz; c.lineWidth = .7; c.beginPath(); c.moveTo(29.5, -22.5); c.quadraticCurveTo(27, -23.5, 25.5, -22.5); c.moveTo(29.5, -20.5); c.quadraticCurveTo(27.5, -21, 26.5, -20); c.stroke();
+    c.fillStyle = DZ.ink; c.beginPath(); c.arc(36.6, -22, 1, 0, TAU); c.fill();                      // göz
   }
   c.restore();
 }

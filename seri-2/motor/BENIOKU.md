@@ -103,3 +103,9 @@ Bölüm sohbetine kalan açıklar:
 - `dzSimsek`: kırık zikzak gövde, iki ucu üç çatallı, koyu tutamak; hale yok.
 - `dzBulutFriz(c, x0, x1, y, h, ph)`: pofuduk bulut yerine gökte koyu sarmal şerit.
 - Fırtına zemini düz kil (`deniz.html`), degrade yok. Kare: `deneme/kareler/deniz_g.jpg` (sol fırtına, sağ geçiş dalgası; `deniz.html?gecis=1`).
+
+## Koçun altındaki adam, üçüncü tur (14 Aralık, merkezin notu)
+- Kırmızı figür (kil `#C9703F`, mürekkep kontur); siyah koçtan ayrışır. Belinde siyah kısa khiton.
+- Sırtüstü: tepe koçun başına, ense yere, yüz yukarı. Saç tepe ve ensede, burun yukarı, sakal çeneden göğse (öne uzanan sakal gaga okunuyordu).
+- Gövde koçla paralel ve kısa; eller karnın iki ucundaki sarkan yün tutamlarında (göğüs ve böğür), bacaklar arka bacağa sarılı (koçun bacağı baldırın önünden geçer).
+- Kareler: `deneme/kareler/kiklop_3.jpg`, `koc_yakin3.png`.
