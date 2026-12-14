@@ -42,4 +42,16 @@ else
   echo "Son 30 günde main'e birleşmemiş dal yok."
 fi
 echo "Videoların aşaması ve hangi dalda olduğu: kanal/DURUM.md (iş parçası bitince güncellenir)."
+
+# Açık istekler (14 Aralık): her oturum kullanıcının bekleyen isteklerini kendiliğinden görür
+# ("prompt değil, bağlam": oturum açan mesaj ne derse desin defter önüne gelir).
+if [ -f kanal/ISTEKLER.md ]; then
+  acik=$(awk '/^## Açık istekler/{f=1;next} /^## /{f=0} f && /^\| [0-9]/' kanal/ISTEKLER.md \
+    | awk -F'|' '{gsub(/^ +| +$/,"",$2);gsub(/^ +| +$/,"",$3);gsub(/^ +| +$/,"",$4); print "- " $2 " · " substr($3,1,90) " → " $4}')
+  if [ -n "$acik" ]; then
+    echo ""
+    echo "## Açık istekler (kanal/ISTEKLER.md; ayrıntı ve notlar orada)"
+    printf '%s\n' "$acik"
+  fi
+fi
 exit 0

@@ -1,6 +1,6 @@
-# YouTube Studio asistanının kapak değerlendirmesi: merkezin tartısı (14 Aralık 2026)
+# YouTube Studio'daki Gemini'nin kapak değerlendirmesi: merkezin tartısı (14 Aralık 2026)
 
-Kaynak: kullanıcının gönderdiği 11 ekran görüntüsü ("Kanal Performans Özeti", son 28 gün). Asistanın bulguları iddiadır; aşağıda her biri kapağın kendisinde (168×94 küçültme, `2026-12-14-kapak-168.png`) ve bizim verimizle tartıldı.
+Kaynak: kullanıcının Gemini ile konuşmasından (YouTube Studio içi), gönderdiği 11 ekran görüntüsü ("Kanal Performans Özeti", son 28 gün). Asistanın bulguları iddiadır; aşağıda her biri kapağın kendisinde (168×94 küçültme, `2026-12-14-kapak-168.png`) ve bizim verimizle tartıldı.
 
 ## Veri (asistanın verdiği, 28 gün)
 - TO: Prometheus %4,02 · Gılgamış %3,41 · Narkissos %3,08 · Dorian %2,13 · Ölümsüzlük %1,71 · Frankenstein %1,60 · Dune %1,26 (6.808 gösterim) · İkaros %1,08 (8.436 gösterim).
