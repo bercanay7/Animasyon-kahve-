@@ -7,3 +7,5 @@ GÖREV: Aristoteles'in 7. günü (yayın 25 Aralık; 48. saat notu analiz/ altı
 2. Eğriyi elde_tutma.py ile oku (filozoflar/aristoteles/aristoteles.tr.srt). AR1–AR3, KH1.
 3. Seri bütünü: beş bölümün yan yana tablosu (TO, ortalama izleme, 0:30, paylaşım), oynatma listesi trafiği, bitiş ekranı payı (Ş1–Ş2 ile karşılaştır). Derlemenin açıklamasına ve bölüm sırasına girecek ders varsa merkeze not.
 4. 48. saatle karşılaştır; kapak testi kesinleştiyse tahminler tablosu. Analiz dosyası, kanal/OLCUTLER_GECMIS.md.
+
+**Kalıcı kayıt (14 Aralık, merkez):** elde tutma eğrisinin ekran görüntüsünü ve `python3 araclar/analiz/elde_tutma.py ... --json` çıktısını depoya kaydet: `analiz/ekran/<video>-<48|7gun>/elde_tutma.png` ve `egri.json`. Ekran görüntüleri yalnız bu sohbette kalırsa kaybolur; video içi kurgu analizi (`analiz/2026-12-14-kurgu-temposu.md`) bu eğrilere dayanır.

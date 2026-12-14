@@ -7,3 +7,5 @@ GÖREV: Epiktetos'un 48. saati (yayın 16 Aralık çarşamba 18:00; 9:06,8; tari
 2. Eğriyi elde_tutma.py ile oku (filozoflar/epiktetos/epiktetos.tr.srt). EP1 (0:30 ≥ %62), EP2 (kapak A "ACIYA GÜLÜMSEDİ" ≥ %55), EP3 ("Peki bacak?" bölümü).
 3. Paylaşım sayısı; önerilen kaynaklarda kanalın kendi videoları. Sokrates'ten (bitiş ekranı, sabit yorum, oynatma listesi) gelen trafik var mı?
 4. Analiz dosyası, kanal/OLCUTLER_GECMIS.md, tahminler tablosu; Marcus ya da Aristoteles'e taşınacak ders varsa merkeze not.
+
+**Kalıcı kayıt (14 Aralık, merkez):** elde tutma eğrisinin ekran görüntüsünü ve `python3 araclar/analiz/elde_tutma.py ... --json` çıktısını depoya kaydet: `analiz/ekran/<video>-<48|7gun>/elde_tutma.png` ve `egri.json`. Ekran görüntüleri yalnız bu sohbette kalırsa kaybolur; video içi kurgu analizi (`analiz/2026-12-14-kurgu-temposu.md`) bu eğrilere dayanır.

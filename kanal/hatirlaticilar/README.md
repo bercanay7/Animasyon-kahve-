@@ -15,3 +15,6 @@ Kullanıcı: "abone olmayanlar %50 ama yeni izleyiciler %20; YouTube dışarı a
 
 ## Kanal çizgisi (5 Aralık)
 Her 7. gün ölçümü `analiz/2026-12-05-kanal-cizgisi.md` tablosuna satırını ekler, en eski satırı çıkarır, medyanı yeniden yazar; 48. saat notu videoyu 48. saat çizgisiyle karşılaştırır. Kapak ve başlık %1,8'le değil bu çizgiyle okunur.
+
+## Eğri kaydı (14 Aralık)
+Her 48. saat ve 7. gün ölçümünde elde tutma ekran görüntüsü ve `elde_tutma.py --json` çıktısı `analiz/ekran/<video>-<48|7gun>/` altına girer. Önceki ölçümlerin görüntüleri ölçüm sohbetlerinde kaldı, depoda yalnız Dorian, Dune, Ölümsüzlük var.
