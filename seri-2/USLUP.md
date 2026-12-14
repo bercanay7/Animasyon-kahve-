@@ -63,6 +63,11 @@ G'de telefonda "Korint kaskı, maske, iri beyaz göz" okundu (koyu yüz + parlak
 - Odysseus'un ikonografik **pilos** başlığı. Kask okumasını bilinçli kılar, onu kalabalıkta ayırır.
 - **Göz** küçük (`eyeS` .8), kazıma kil tonunda (`cutCol` #C9703F; parlak #E39A62 beyaz okunuyordu); yüz çizgisi ince (`faceW` .7).
 - **Sakal:** sivri, yüzde tel tel çizgi yok. Yalnız sakalı boyundan ayıran alt kenar kazıması (motor kopyasında yeni `lk.sadeSakal`).
+- **İkinci tur (merkez, yakın plan):**
+  - Kulaktan çeneye inen yanak çizgisi kalktı; balaklava kenarı okunuyordu (`sadeSakal`'da yok). `jaw` kapalı.
+  - Pilos yumurta biçimli, alt kenarı kaşın çok üstünde (`lk.pilosYuvarlak`); sivri ve yüze inen başlık kukuleta okunuyordu.
+  - Sakal boyundan kısa bir kazımayla ayrılıyor.
+  - Kare: `bas_yakin2.jpg`.
 - Kareler `motor/deneme/kareler/` (yakın, geniş, 168×94); yakın plan sınaması `Q='&fig=yakin'`.
 
 ### Bölüm üretiminde (K0 ile birlikte; merkezin G notları)

@@ -148,7 +148,7 @@ function kiyi(ctx, t) {
     // E: motorun hazır kazımaları açık (merkez + Neon/Carbon kod önerisi): anat, iç çizgi, etek bandı, hipwrap; smooth ve noCurls kalır
     const FIGQ = new URLSearchParams(location.search).get('fig');
     const YAKIN = FIGQ === 'yakin', figS = DUZ ? (YAKIN ? 16 : 5.5) : 3.4, figSty = DUZ ? (FIGQ === 'kirmizi' ? STY_OD : STY.black) : ZENGIN ? STY.black : STY_OD;
-    const figLk = DUZ ? { ...LK_OD, beard: 'pointed', headgear: FIGQ === 'baspilsiz' ? undefined : 'pilos', eyeS: .8, sadeSakal: true, rf: FIGQ === 'kirmizi', smooth: true, noInner: false, anat: true, noBand: false, noHemBand: false, noCurls: true, garment: FIGQ === 'hip' ? 'hipwrap' : 'short', khiton: FIGQ === 'hip' ? null : { col: '#7A3A22', edge: 1.1 } }
+    const figLk = DUZ ? { ...LK_OD, beard: 'pointed', headgear: FIGQ === 'baspilsiz' ? undefined : 'pilos', eyeS: .8, sadeSakal: true, pilosYuvarlak: true, jaw: false, rf: FIGQ === 'kirmizi', smooth: true, noInner: false, anat: true, noBand: false, noHemBand: false, noCurls: true, garment: FIGQ === 'hip' ? 'hipwrap' : 'short', khiton: FIGQ === 'hip' ? null : { col: '#7A3A22', edge: 1.1 } }
       : ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD;
     if (DUZ && !YAKIN) dipinto(c, 'ΟΔΥΣΣΕΥΣ', 820 + 170, 742 - 48 * figS - 10, 38, { col: C.red, align: 'left', vertical: true, w: .12 }); // iri, figürden ~100 px boşlukla // vazo ressamının ad yazıtı, figürün yanında
     if (YAKIN) { c.fillStyle = '#F1E0C0'; c.fillRect(-800, -400, W + 1600, H + 800); } // yakın plan sınaması: düz zemin, yalnız figür

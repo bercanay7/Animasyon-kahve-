@@ -643,7 +643,7 @@ function drawHead(G, f, J, det) {
     else if (p.mouthOpen) G.cut(c => { c.moveTo(5.8, -3.95); c.quadraticCurveTo(5.0, -3.2 - p.mouthOpen * .6, 4.6, -3.7); c.closePath(); }, .3, true);
     // sakal ve saç kazımaları
     if (lk.beard) {
-      det(c => { c.moveTo(-.2, -4.4); c.quadraticCurveTo(2.2, -3.0, 4.6, -3.6); }, .34);
+      if (!lk.sadeSakal) det(c => { c.moveTo(-.2, -4.4); c.quadraticCurveTo(2.2, -3.0, 4.6, -3.6); }, .34); // seri-2: sade sakalda yanak-sakal sınırı yok (yakın planda balaklava kenarı okunuyordu)
       if (lk.beard === 'full') {
         // sıra sıra kıvırcık bukleler (siyah figür Zeus sakalı)
         for (let r = 0; r < 4; r++) for (let i = 0; i < 4 - (r > 2 ? 1 : 0); i++) {
@@ -652,7 +652,7 @@ function drawHead(G, f, J, det) {
         }
       } else if (lk.sadeSakal) {
         // seri-2 (14 Aralık, kask/maske okumasına karşı): yüzde tel tel sakal çizgisi yok; yalnız sakalı boyundan ayıran alt kenar kazıması
-        det(c => { c.moveTo(4.6, 3.2); c.quadraticCurveTo(2.2, 2.0, -.2, -1.2); }, .34);
+        det(c => { c.moveTo(3.6, 2.6); c.quadraticCurveTo(2.6, 1.6, 1.4, -.4); }, .42); // sakalın alt kenarı, çene ucundan boğaza
       } else {
         const n = lk.beard === 'long' ? 5 : 4;
         for (let i = 0; i < n; i++) {
@@ -701,8 +701,13 @@ function drawHead(G, f, J, det) {
     }
     if (hb === 'pilos') {
       // pilos: sivri keçe külah (zanaatkâr başlığı); kenarında ince kırmızı bant
+      if (lk.pilosYuvarlak) { // seri-2 (14 Aralık): yumurta biçimli keçe pilos; alt kenar kaşın çok üstünde (sivri ve yüze inen başlık kukuleta okunuyordu)
+        G.part(c => spline(c, [[5.2, -11.2], [5.0, -14.6], [2.6, -17.8], [-1.2, -18.6], [-4.6, -16.8], [-6.6, -13.6], [-7.0, -10.8], [-1, -12.0]]), {});
+        G.paint(c => { c.moveTo(5.1, -11.3); c.quadraticCurveTo(-1, -12.9, -6.9, -10.9); }, sty.red, .8, false);
+      } else {
       G.part(c => spline(c, [[5.8, -10.2], [3.6, -14.0], [.6, -17.6], [-2.8, -20.2], [-4.4, -17.4], [-6.4, -12.6], [-7.2, -9.6], [-1, -11.0]]), {});
       G.paint(c => { c.moveTo(5.6, -10.4); c.quadraticCurveTo(-1, -12.2, -7.0, -9.8); }, sty.red, .9, false);
+      }
       det(c => { c.moveTo(3.0, -13.0); c.quadraticCurveTo(-1, -14.6, -5.4, -12.2); }, .24);
     }
     if (hb === 'hood') G.part(c => spline(c, [[5.8, -10.6], [4.6, -14.2], [.4, -15.6], [-5, -14.6], [-8.4, -10], [-8.8, -3], [-7.6, 3], [-4.2, 4.2], [-3.4, -2], [-1.6, -7], [2.6, -10.4]]), {});
