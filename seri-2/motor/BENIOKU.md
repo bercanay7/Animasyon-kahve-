@@ -128,3 +128,23 @@ Bölüm sohbetine kalan açıklar:
 - **İkinci tur (merkez, 14 Aralık):** alt şerit aynı geminin yakın planı (küpeşte, gövde kenarı, kürekler altından dalgaya); kürekçi üç, evreleri (`faz`), gövde (`egim`) ve baş (`bas`) açıları farklı. Balmumu görüntüde yok (topak kulaklık okunuyordu; anlatım söyler). Siren zarif oranda: küçük yumurta gövde, uzun ince kanat ve kuyruk, 1,6 kat büyük kadın başı, ince uzun boyun (iri gövde hindi ya da tavuk okunuyordu). Şeritleri bağlayan dikey çubuk çıktı (darağacı direği okunuyordu). Gemi büyüdü (s 2,25), güvertede üç tayfa: tek başına kazığa bağlı adam okunmasın. Kareler: `sirenler_2.jpg`, `sirenler_2_168.png`.
 - **Üçüncü tur (tek teknik, esnemez):** kürekçiler, Siren başları ve koçun altındaki adam siyah figür + kil kazıma (bkz. `USLUP.md` "Tek teknik kuralı"). Kürekçinin uzuvları ve gövdesi kil ayırıcı konturlu, göz kazıma badem. Koçun altındaki adam açık kil rezerve kenarla (`#D99A68`) koçtan ayrılır; göz kazıma badem + halka. Bağlı Odysseus tayfaya yakın ölçekte (fs 2,3), güvertedeki tayfa büyüdü. Kareler: `sirenler_3.jpg`, `koc_yakin6.jpg`.
 - **Dördüncü tur (merkez, Neon + Carbon sonrası; Sirenler K0 kapanışı):** Odysseus'un tuniği siyah, kazımalı bordürlü (kiremit tunik zeminde siliniyordu); kollar hiç görünmez (`figure` için yeni `noNearArm`, mevcut `noFarArm`): taşan el kılıç kabzası okunuyordu. Direğe ön ve arka istinga (`dzGemiDirek`): donanımsız direk kazık okunuyordu, seren yine yok. Siren saçı: tepede yuvarlak kütle, enseden omza üç ayrı dalgalı bukle, ince diadem; uçta top yok (yılan başı okunmasın). Alt şerit bordası kavisli, iki kuşak kazıması, kürek delikleri sırası. Koçun altındaki adam: kollar yukarı ve iki yana, eller göğüs ve böğür tutamlarında (göğüste yumruk mumya okunuyordu). Kareler: `sirenler_4.jpg`, `koc_yakin7.jpg`.
+
+## Lib eklentileri: toplu döküm (K0 kapanışı, 14 Aralık)
+Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib`) dokunulmadı.
+
+**`lib/figure.js` (Aristoteles vazo motorundan kopya, üstüne):**
+- `lk.sadeSakal`: yanak çizgisi yok, sakal ile boyun arasında tek ayırıcı kazıma (kask, balaklava okunuyordu).
+- `lk.pilosYuvarlak`: yumurta biçimli pilos ve kırmızı bant (Odysseus'un kilitli görünüşü).
+- `lk.dalgaliSac`: uzun saçta düz çizgiler yerine dalgalı zikzak kazıma (Kiklop; düz çizgi nemes ya da firavun okunuyordu).
+- `f.noNearArm`: yakın kol çizilmez (`f.noFarArm` zaten vardı). Direğe bağlı Odysseus'ta iki kol da kapalı.
+
+**Yeni dosyalar:**
+- `lib/deniz.js`: `DZ` renkleri; `dzKontur`, `dzDalga` (büyük boyda düzensiz sarmal), `dzDeniz`, `dzGemi` (profil kürekçiler), `dzSimsek` (çatallı zikzak), `dzBulutFriz`, `dzDisk`.
+- `lib/kiklop.js`: `dzMagara`, `dzKiklop`, `dzKoc` (`adam`: altında tutunan siyah figür, rezerve kenarlı).
+- `lib/sirenler.js`: `dzGemiDirek` (yelkensiz, istingalı, serensiz), `dzIpler`, `dzSiren`, `dzKurekci` (siyah figür; `faz`, `egim`, `bas`, `kurek`).
+
+**Sınama sayfaları:** `deneme/deniz.html` (`?gecis=1`), `deneme/kiklop.html` (`?yakin=1`), `deneme/sirenler.html` (`?kol=[...]`); kareler `deneme/kareler/`.
+
+**Bağlayıcı kurallar** (USLUP.md): tek teknik (bütün insanlar siyah figür + kazıma, esnemez); seren yok; kollar iki yana açık değil; içi dolu açık nokta göz yok; hale yok; yerde düz yatan beden yok.
+
+**Durum:** merkez K0'ı kapattı (14 Aralık): üslup, deniz, Kiklop, Sirenler onaylı. Ölüler ülkesi, Helios ve İthaka ilkelleri bölüm sohbetlerinde, bu motorun üstüne yazılır.
