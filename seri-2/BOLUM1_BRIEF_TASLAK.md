@@ -41,10 +41,10 @@
 
 ## Film sürümü için (merkezin tek film ölçüsü, 5 Aralık; `seri-2/FILM_ISKELETI.md`)
 - Bölümün kancası film için de yazılır: filmin tek kancası bu bölümün kancası olmayabilir (iskelette Phaiak kıyısı). Bu bölümün kimlik cümleleri (Odysseus kim, Truva) tek bloğa toplanır, filmde kesilebilsin.
-- Son cümle bedduanın kendisi ya da onun gerçekleşmeye başladığı an olur (filmin omurgası). "Ekranda" cümlesi ondan sonra ayrı bir nefeste, gerçek duraklamayla gelir; filmde kesilir (derleme dersi).
+- Son cümle bedduanın kendisi ya da onun gerçekleşmeye başladığı an olur (filmin omurgası). **Abone ya da "ekranda" çağrısı yok** (merkez, 14 Aralık; `analiz/2026-12-14-kurgu-temposu.md`: 11 videoda hikâye sonrası kaybın %72–100'ü çağrının başladığı andan bitişe kadarki son ~25 sn'de). Bitiş ekranı son anın içinde açılır; çağrı gerekiyorsa açıklamaya ya da sabit yoruma gider.
 
 ## Kurye imza figürü (merkezin BRIEF eki, 7 Aralık; `kanal/MERKEZ_DEVIR.md`)
-- Bitiş ekranında (son 20 sn) kanal tanıtımındaki kurye silueti mektubu teslim eder: şapka, palto, çanta, mektup (`kurye/BENIOKU.md`, dal `claude/3d-puppet-drawing-shader-4ca4y8`). Karikatür maskot değil: koyu siluet, yüz ayrıntısı yok, karikatür birleşimi yok.
+- Bitiş ekranında (son 20 sn) kanal tanıtımındaki kurye silueti mektubu **sessizce** teslim eder (anlatım yok; son anın görüntüsünün parçası, çağrı değil): şapka, palto, çanta, mektup (`kurye/BENIOKU.md`, dal `claude/3d-puppet-drawing-shader-4ca4y8`). Karikatür maskot değil: koyu siluet, yüz ayrıntısı yok, karikatür birleşimi yok.
 - Vazo motorunda kurye de vazo dilinde çizilir (açık zeminde koyu siluet, aynı kontur). Dönem dışı figür olduğu bilerek görünür: kurye zamanlar arasında gidip gelir. Mektubu kime teslim ettiği bölümün son sorusuna bağlanır (Kiklop'ta: kıyıdaki yalnız adama ya da boş kürek sırasına; K1 karar verir). Bitiş ekranının iki boş öğe alanı açık kalır.
 - Simge taraması: uzatılan el ve mektup selam ya da dua okunmasın; çanta askısı göğüste çapraz bant (haç) gibi durmasın.
 - **Kapak sınaması K4 (merkez, 14 Aralık; `analiz/tahminler.md` K4, `analiz/2026-12-14-studio-asistani-kapak.md`):** hunide aynı yazıyla iki aday teste girer: biri **odakta tek sıcak ışık kaynaklı**, öteki odaksız. Kiklop'ta doğal sıcak odak: mağaradaki ateşte kızdırılan kazık ucu ya da ocağın közü (kanalın en yüksek üç TO'su Prometheus, Gılgamış, Narkissos'ta bu tür odak var). Kuryeli aday bunlardan ayrı bir vaat olarak kalır. Kazık + göz birleşimi küçük boyda simge taramasından geçer; ışık kazığın ucunda, gözde değil.
@@ -64,3 +64,4 @@
 - **Seri ipine yaslanılmaz:** şerit işlemedi; bölüm kendi başına bir video olarak tutmalı.
 - **Ölçek kadrajı (kullanıcının referansı):** en az bir planda Kiklop'un yalnız dizi, eli ya da ayağı kadrajda, Odysseus yanında küçük. Dev, gövdesi gösterilmeden okunur.
 - **Kapak hunisine ek aday:** kumda yarı gömülü kırık kalas ya da dümen küreği (yatık, dik değil: mızrak okunur), uzakta karaya vurmuş gemi, ufukta sıcak ışık. Kancanın "denizden çıkan yalnız adam"ıyla aynı yerde duruyor; K1'de iki vaatli kapak taslağının biri olabilir.
+- **Tempo:** kesme sıklığı ve tempo için kural yok; üç ayrı ölçümde etkisi görünmedi (merkez, 14 Aralık). Kesme cümleye ve olaya göre konur.

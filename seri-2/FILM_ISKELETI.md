@@ -31,9 +31,9 @@ Her bölüm senaryosunda ilk 1–4 cümle `"film": "kes"` ya da `"film": "tut"` 
   - kimlik cümleleri ("Odysseus, Truva'dan dönen İthaka kralı");
   - önceki bölümü özetleyen her cümle;
   - bölümün kendi merak sorusu filmin sorusunu tekrar ediyorsa o soru;
-  - "ekranda" cümlesi ve bitiş kuyruğu.
+  - bölümlerin bitiş ekranı kuyruğu (anlatımsız; bölümlerde çağrı cümlesi yok).
 - **Yazım kuralı:** kimlik ve özet cümleleri bölümün başında tek bir blokta toplanır, olay cümlelerinin arasına serpiştirilmez. Tek nefeslik blok, gerçek duraklamada kesilebilir.
-- **Bölüm sonu:** her bölümün son olay cümlesi perde sonu merakıdır (tabloda). "Ekranda" cümlesi ondan sonra ayrı bir nefeste gelir; filmde kesilir. Aynı ders Filozoflar derlemesinde çıktı (DERLEME kural 2).
+- **Bölüm sonu:** her bölümün son olay cümlesi perde sonu merakıdır (tabloda). Bölümlerde "ekranda" ya da abone çağrısı yok (merkez, 14 Aralık); bitiş ekranı son anın içinde açılır, filmde bitiş ekranı görüntüsü kesilir. Kesilecek ayrı bir cümle kalmadığı için birleştirme kolaylaşır.
 - **Perde levhası:** 3–4 sn, perde numarası ve bedduanın o perdede kapanan maddesi ("YOLDAŞSIZ"). Levha ≤ 8 sn ve sessizlikte. Bu, ekranda bölüm adlarından daha güçlü bir ip olur.
 - **Müzik:** her bölümün müziği kendi tonunda yazılır, ama perde sonlarında ortak bir motif (bedduanın motifi) çalar. Filmde perdeleri bağlayan ses budur. Seri sohbetinin ses kararı; K0'da müzik sahibine not.
 

@@ -55,12 +55,12 @@ Ritim üç ya da dört gün olsun, ilk bölüm yayına girdiğinde ikinci bölü
 Epiktetos dersi: brif, kılavuz ve Fable brifindeki plan numaraları elle yazıldı ve kaydı. Plan numaraları ve sahiplik aralıkları `planlar.json`'dan üretilir.
 
 ### 8. Seri içi bağ bölüm başında kurulur
-Bitiş ekranı, sabit yorum ve "Seri, ekranda." kalıbı ilk seride bölüm bölüm keşfedildi (Seneca K2). İkinci seride ilk brifte yazılı olur. Oynatma listesi ilk bölümden önce açılır.
+Bitiş ekranı ve sabit yorum ilk seride bölüm bölüm keşfedildi (Seneca K2). İkinci seride ilk brifte yazılı olur. "Seri, ekranda." kalıbı **kalktı** (merkez, 14 Aralık: hikâye sonrası kaybın çoğu çağrının başladığı andan bitişe; çağrı açıklamaya ya da sabit yoruma gider). Oynatma listesi ilk bölümden önce açılır.
 
 ## Brife aktarılacak bölüm dersleri (her bölüm sohbetine)
 - Adıyla anılan kişi en çok 6–7; bir bölümde ikiden çok yeni yer adı yok (Marcus).
 - Çekince bir kez; açılan merak işaretli bir okumayla kapanır (Sokrates).
-- `tts`'te tırnak yok, okunuş tts'te ("Odiseus" mu "Odisseus" mu: bir okunuş denemesi, Seneca usulü), `süre − 20 ≤ "ekranda"`.
+- `tts`'te tırnak yok, okunuş tts'te ("Odiseus" mu "Odisseus" mu: bir okunuş denemesi, Seneca usulü), bitiş ekranı son olay anının içinde açılır (süre − 20 ≤ son olay cümlesinin başı).
 - `.gitignore` klasör açılırken kurulur (Seneca: imzalı adresler ve parça önbelleği commit'e girdi).
 - Simge taraması, ilk seride listede olmayıp yakalananlar:
   - kalabalık + kürsü;
