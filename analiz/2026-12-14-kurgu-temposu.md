@@ -27,3 +27,10 @@ Kaynaklar: `analiz/2026-12-08-acilis-karsilastirmasi.md`, video video 48. saat r
 3. **0:30'dan sonra yavaşlama + tanıtım birlikte kötü:** Dune (7,5 → 10,1), Prometheus (6,0 → 10,6), Sisifos (4,0 → 5,4) en büyük 0:30→1:00 kayıpları. Yavaşlama oranıyla kayıp ρ ≈ 0,42 (zayıf); karşı örnek Mary (en hızlı 30–60, yine −10).
 
 **Güven düşük** (11 video, karışık yaş, konu etkisi baskın). **Merkezin kararı:** kesme sıklığı için kural yok; teslim denetimine eklenmez. Kurgunun kaldıracı kesmeyi sıklaştırmak değil, ilk 10 saniye ve 0:30 sonrası içeriği. Theodora'nın 30–60 sn yavaşlaması tahminle izlenir (KT1).
+
+## Video içi pilot (14 Aralık; kullanıcının itirazı: rakip kurgusu ile kitle hazırlığı ayrılamaz, kendi verimizle bakalım)
+Yöntem: aynı video içinde izleyici sabit; eğrinin 2 sn'lik eğimi o anki kurgu olayıyla karşılaştırıldı (kesme, ölçek, sessizlik, ekran yazısı, cümle türü: olay/soyut/ad/soru), ilk 30 sn ayrı, permütasyon testi. Veri: Ölümsüzlük 48 sa, Dorian 48 sa ve 7. gün, Dune 48 sa (okumalar Studio'nun 0:30 cümlesini tuttu). Betik `araclar/analiz/video_ici.py`, okunan eğriler `analiz/ekran/pilot/`.
+- **Sonuç: bu izleyici sayısında (80–365) tek tek kurgu olaylarının etkisi okunamıyor.** 2 sn eğim gürültüsü 12–23 puan/dk, sınıf farkları 2–5; kesme başına etki < 1 izleyici. Dorian'ın iki okuması arasında sınıf yönleri ters dönüyor. Kesme ile cümle başı ayrılamıyor (158 cümle başının 155'inde kesme).
+- **Okunan tek tutarlı şey: ilk perdedeki ad/tanıtım bloğu** (Dune −21, Dorian −9/−12, Ölümsüzlük −6); Dorian'da iki okumada da. Güven orta-düşük (doğal erken düşüşle karışık).
+- Sessizlik ve 6 sn üstü plan zararlı görünmüyor ("etki yok", güven düşük). 48. saat eğrisinin ±5'lik kıpırtıları 7. günde kayboluyor: video içi analiz 48. saat eğrisiyle yapılmaz.
+- **Merkezin kararı:** kurgu için yeni kural yok; mevcut ders ("tanıtım ve ad listesi ilk dakikalarda en pahalı kayıp") güçlendi. Genişletme: 10–11 videonun güncel ömür boyu eğrisi (kesme başına 0,3 puanlık etki ancak birleşik örneklemde ayırt edilir). Tahminler İV1–İV2.
