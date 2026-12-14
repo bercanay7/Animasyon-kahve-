@@ -65,3 +65,28 @@ F2 denemesinden damıtıldı. Bölümler bunları çağırır, kopyalamaz. Sına
   - `kurekci` seri boyunca azalır: tayfanın eksilmesi görünür.
 - `dzSimsek(c, x, y, s, a)`: stilize, çift uçlu, halesiz Zeus şimşeği.
 - `dzDisk(c, x, y, r, col)`: keskin kenarlı düz güneş ya da ay.
+
+## Kiklop ilkelleri (`lib/kiklop.js`, K0 ilk tur, 14 Aralık)
+Sınama sayfası `deneme/kiklop.html?t=1.3`, kare `deneme/kareler/kiklop_ilk.jpg`.
+- `dzMagara(c, t, { agiz, tas, ocak, ates, zemin })`:
+  - mağaranın içi kil zemin; koyu zemin siyah figürü yutuyordu;
+  - kadraj kenarında koyu kaya kemeri ve ağzı çevreleyen kaya halkası;
+  - ağızdan açık kil dışarısı görünür;
+  - ağzı kapatan taş (`tas` 0–1);
+  - tek zemin çizgisi;
+  - halesiz ocak ateşi: tek sıcak ışık, kapak K4 adayı.
+- `dzKiklop(c, x, y, s, dir, t, { kor, p, ik })`:
+  - siyah figür; dalgalı uzun saç (kıvırcık top değil), uzun sakal;
+  - alında tek küçük sıcak göz (`eyeY` -8.3, `sty.eye` #C9703F);
+  - `kor` ile göz kapanır;
+  - kısa khiton; hipwrap kuşağı kılıç okunuyordu.
+- `dzKoc(c, x, y, s, dir, t, { yuru, adam, bas })`:
+  - yünlü siyah gövde, kil rengi dalgalı tutamlar (yukarı açık yaylar "gülen yüz" okunuyordu);
+  - kıvrık boynuz, küçük sıcak göz;
+  - `adam`: karnının altında sırtüstü tutunan adam, yüzü yukarı, elleri yünde.
+
+Bölüm sohbetine kalan açıklar:
+- **Kiklop'un boyu:** Odysseus'la yan yana dev okunmalı, bu karede ölçek göstergesi yok.
+- **Uzun düz çizgili saç:** Mısır başlığı (nemes) gibi okunabilir; dalga kıvrımı artmalı.
+- **Koç altındaki adam:** küçük boyda kızak ya da tahta gibi okunuyor; kol ve baş daha belirgin olmalı.
+- Kiklop'un başı mağara kemerinin lento hizasında değil (kemer üstte, baş altında). Sahne kurulurken korunur.
