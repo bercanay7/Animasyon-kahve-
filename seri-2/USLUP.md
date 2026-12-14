@@ -75,3 +75,10 @@ G'de telefonda "Korint kaskı, maske, iri beyaz göz" okundu (koyu yüz + parlak
 - **Fırtına zemini** düz kil, degrade yok. Pofuduk bulut ya kalkar ya sarmal friz şeridine döner.
 - **Şimşek:** kırık zikzak gövdeli, çatallı uçlu. Şimdiki `bolt` küçük boyda mızrak okunuyor.
 - **Oyunculuk:** yakın plan çeşitliliği ve eklemli beden oyunculuğu; 8–10 dk için ikisi de eksik dedi.
+
+### Odysseus'un kilitli görünüşü (merkez onayı, 14 Aralık; `bas_yakin2.jpg`)
+Bütün bölümlerde aynı. Değişiklik merkez onayıyla yapılır.
+- Siyah figür (`STY.black`), kısa khiton.
+- `lk`: `beard: 'pointed'`, `sadeSakal: true`, `headgear: 'pilos'`, `pilosYuvarlak: true`, `eyeS: .8`, `jaw: false`, `noCurls: true`, `smooth: true`, `anat: true`, `noInner: false`.
+- Çizim: `cutCol: '#C9703F'`, `faceW: .7`, `lineK: 1.3` (geniş plan).
+- Yanında Yunanca ad yazıtı ΟΔΥΣΣΕΥΣ, figürden ayrık.
