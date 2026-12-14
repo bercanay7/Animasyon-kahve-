@@ -110,3 +110,9 @@ Bölüm sohbetine kalan açıklar:
 - Gövde koçla paralel ve kısa; eller karnın iki ucundaki sarkan yün tutamlarında (göğüs ve böğür), bacaklar arka bacağa sarılı (koçun bacağı baldırın önünden geçer).
 - Kareler: `deneme/kareler/kiklop_3.jpg`, `koc_yakin3.png`.
 - Fırtına planında açık disk yok (ay okunuyordu); `dzDisk` yalnız bilerek ay ya da güneş gereken sakin planda. Merkez deniz_g'yi onayladı (14 Aralık).
+
+## Koçun altındaki adam, dördüncü tur (14 Aralık, merkezin notu)
+- Baş da kırmızı figür: kil profil, yukarı kalkık burun, dudak, kulak; göz kazıma çizgisi. Siyah olan yalnız kısa saç (tepe, ense), sakal (çeneden göğse) ve khiton. Koyu yuvarlak baş + açık nokta göz birleşimi yok (top ya da kukla başı okunuyordu).
+- Gövde eklemli: göğüs kabarık, omuz kıvrımı, kalça çıkıntısı; khitonda gövde boyunca iki kıvrım. Dizler bükülü, baldırlar arka bacağın ardından dolanır (koçun bacağı yeniden çizilir), ayak önde.
+- Adam karnın ~5 birim altında ve öne kaydırılmış: baş ön bacakların önünde (burun siyah bacağa karışıyordu).
+- Yakın plan sınaması: `kiklop.html?yakin=1` (tek koç, s 11). Kareler: `koc_yakin4.jpg`, `kiklop_4.jpg`.

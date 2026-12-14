@@ -20,5 +20,11 @@ function ciz(t) {
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
   applyTexture(ctx, .9);
 }
-(async () => { buildTextures(); const t = +(new URLSearchParams(location.search).get('t') || 1); ciz(t); window.READY = true; })();
+function cizYakin(t) { // doruk yakın planı: tek koç, altında adam
+  baseT(ctx); ctx.fillStyle = '#B86A3E'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = DZ.ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 900); ctx.lineTo(W, 900); ctx.stroke();
+  dzKoc(ctx, 1000, 900, 11, -1, t, { yuru: t * .6, adam: true });
+  friezeFrame(ctx, { col: '#C9703F', h: 46 }); applyTexture(ctx, .9);
+}
+(async () => { buildTextures(); const q = new URLSearchParams(location.search), t = +(q.get('t') || 1); q.get('yakin') ? cizYakin(t) : ciz(t); window.READY = true; })();
 </script></body></html>
