@@ -35,3 +35,11 @@ Neon ve Carbon yan yana, 2 kat yavaş izledi (`odysseia_deneme_*.md`); kareler `
 ## C sürümü ve referanslarla kod önerisi (14 Aralık)
 - **C (A ile yan yana, `odysseia_c_*.md`):** üç siyah enkaz şeridi küçük boyda ≡ simgesi ve odaktan koyu; kürek ters yönde tüfek okunuyor; ışınlı güneş masal kitabı / hale; gökte asılı ostrakon etiket/zeplin; geçiş dalgası hâlâ siyah perde. Ortak kural (Carbon, merkez onayı): bütün siyah kütlelere açık kil kazıma + ince açık ayırıcı kontur; yazıt zemine/frize dipinto.
 - **Kod önerisi (`vazo_kod_onerisi_*.md`; kullanıcının vazo referansları + motor kodu):** merkez kodda doğruladı: figür kazıması motorda VAR ama Odysseus'ta kapalı. `deneme/sahne.js` `LK_OD`: `rf: true, smooth: true, noInner: true, noCurls: true, noBand, noHemBand, noBelt`. `friezeFrame`, `palmettes` (style.js), `dipinto` (dipinto.js), `ship`/`waveBand` (env.js) hazır. Dikkat: `smooth` Epiktetos'ta manken/kukla okumasını önlemek için, `noCurls` karikatür saç riski için konmuştu; açılırken bu iki risk yeniden bakılır.
+
+## E sürümü (friz + siyah figür + kazıma; 14 Aralık)
+Neon ve Carbon, A ile yan yana (`odysseia_e_*.md`): **E belirgin biçimde daha inandırıcı vazo** (friz, siyah figür, kil kazıma, Yunanca ad yazıtı). Kalanlar (ikisinin ortak gördüğü):
+- Figür ve gemi içindeki ince kazıma telefonda kayboluyor; Odysseus'un başı yuvarlak siyah kütle → kar maskesi / karikatür riski: profil burun ve sakal çıkıntısı, kazıma kalınlığı ölçekle.
+- Geçiş dalgası hâlâ ~0,5 sn düz siyah perde (karenin %85–90'ı).
+- "ODYSSEIA V/VI" kalkmalı (Latin, arayüz etiketi; bulutla çakışıyor); ΟΔΥΣΣΕΥΣ kalır, daha iri, figüre yapışık değil.
+- Ada zemini: degrade, vinyet, bulanık güneş, yarı saydam bulut dijital duruyor → düz dokulu kil zemin.
+- Kalas + kürek küçük boyda hâlâ tüfek/tava okunabiliyor. İnce zikzak şimşek vazo diline uymuyor.
