@@ -16,7 +16,7 @@ const STY_OD = { ...STY.red, eye: '#3A1E10', contourPx: 2.2 };
 const LK_OD = { rf: true, smooth: true, noBand: true, noInner: true, hairPts: HAIR_MOD, noCurls: true, garment: 'short', khiton: { col: '#7A3A22', edge: 1.1 }, noBelt: true, noHemBand: true, jaw: true };
 
 // Geniş zemin: paralaks kayınca kenarda siyah açılmasın diye kadrajın dışına taşar
-function genisZemin(c, top, bot) { const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(-800, -400, W + 1600, H + 800); }
+function genisZemin(c, top, bot) { if (DUZ) bot = top; const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bot); c.fillStyle = g; c.fillRect(-800, -400, W + 1600, H + 800); }
 // Katman çizimi: KAT ise her katman kendi hızında kayar ve itilir; değilse hepsi tek düzlem (aynı dönüşüm).
 function katman(ctx, t, derinlik, push, fn) {
   ctx.save();
@@ -80,7 +80,8 @@ function firtina(ctx, t) {
     for (let i = 0; i < 6; i++) cloud(c, -200 + i * 420 + Math.sin(t * .3 + i) * 30, 170 + (i % 2) * 90, 2.2 + (i % 3) * .4, '#2A140E', 'rgba(150,78,46,.35)', i + 3);
     if (sim > .02) {
       const s = t < 3.5 ? 2.1 : 5.3;
-      lightning(c, 1300 + (s > 3 ? -500 : 0), 60, 1150 + (s > 3 ? -520 : 0), 560, Math.round(s * 10), 6 * sim + 1);
+      if (DUZ) bolt(c, 1230 + (s > 3 ? -510 : 0), 300, 2.6, .18, '#E7B85E', 'rgba(0,0,0,0)'); // stilize Zeus şimşeği, çift uçlu, halesiz
+      else lightning(c, 1300 + (s > 3 ? -500 : 0), 60, 1150 + (s > 3 ? -520 : 0), 560, Math.round(s * 10), 6 * sim + 1);
     }
   });
   // orta katman: deniz + gemi
@@ -115,8 +116,9 @@ function kiyi(ctx, t) {
       c.save(); c.strokeStyle = 'rgba(126,57,32,.7)'; c.lineWidth = 3; c.lineCap = 'round';
       for (let i = 0; i < 16; i++) { const a = i / 16 * TAU + t * .05; c.beginPath(); c.moveTo(1460 + Math.cos(a) * 92, 420 + Math.sin(a) * 92); c.lineTo(1460 + Math.cos(a) * 128, 420 + Math.sin(a) * 128); c.stroke(); }
       c.restore(); }
-    disk(c, 1460, 420, 70, '#F6E2B8', null);
-    cloud(c, 380, 220, 1.6, 'rgba(176,96,58,.55)', 'rgba(150,78,46,.25)', 5);
+    if (DUZ) { c.fillStyle = '#C9703F'; c.strokeStyle = C.ink; c.lineWidth = 3; c.beginPath(); c.arc(1460, 420, 70, 0, TAU); c.fill(); c.stroke(); } // keskin kenarlı düz disk, açık zeminde kil rengi
+    else disk(c, 1460, 420, 70, '#F6E2B8', null);
+    cloud(c, 380, 220, 1.6, DUZ ? '#C98A62' : 'rgba(176,96,58,.55)', DUZ ? 'rgba(126,57,32,.6)' : 'rgba(150,78,46,.25)', 5);
   });
   // orta: sakin deniz + ada (kaya) + kıyı
   katman(ctx, t, 1, push, c => {
@@ -130,9 +132,7 @@ function kiyi(ctx, t) {
       c.fillStyle = '#8E4826'; c.strokeStyle = C.ink; c.lineWidth = 2.4;
       c.beginPath(); c.moveTo(-150, -6); c.lineTo(140, -16); c.lineTo(146, 10); c.lineTo(-146, 20); c.closePath(); c.fill(); c.stroke();
       c.strokeStyle = 'rgba(236,190,140,.85)'; c.lineWidth = 2; c.beginPath(); c.moveTo(-120, 6); c.lineTo(120, -3); c.stroke();
-      c.save(); c.translate(250, -70); c.rotate(-.42); // kalasın sağ ucunun ötesinde, kesişmez c.fillStyle = '#8E4826'; c.strokeStyle = C.ink; c.lineWidth = 2.2;
-      c.beginPath(); c.rect(-150, -5, 160, 10); c.fill(); c.stroke();
-      c.beginPath(); c.ellipse(36, 0, 40, 15, 0, 0, TAU); c.fill(); c.stroke(); c.restore();
+      // kürek yok (küçük boyda tüfek ya da tava okunuyordu): yalnız kazımalı kalas
       c.restore();
     } else {
     // enkaz: kırık gövde tahtası, iki kalas ve kürek; parçalar kesişmez (haç okunmasın), kürek tek başına kalmaz (mızrak/kaşık okunmasın)
@@ -148,10 +148,10 @@ function kiyi(ctx, t) {
     // E: motorun hazır kazımaları açık (merkez + Neon/Carbon kod önerisi): anat, iç çizgi, etek bandı, hipwrap; smooth ve noCurls kalır
     const FIGQ = new URLSearchParams(location.search).get('fig');
     const figS = DUZ ? 5.5 : 3.4, figSty = DUZ ? (FIGQ === 'kirmizi' ? STY_OD : STY.black) : ZENGIN ? STY.black : STY_OD;
-    const figLk = DUZ ? { ...LK_OD, rf: FIGQ === 'kirmizi', smooth: true, noInner: false, anat: true, noBand: false, noHemBand: false, noCurls: true, garment: FIGQ === 'hip' ? 'hipwrap' : 'short', khiton: FIGQ === 'hip' ? null : { col: '#7A3A22', edge: 1.1 } }
+    const figLk = DUZ ? { ...LK_OD, beard: 'pointed', rf: FIGQ === 'kirmizi', smooth: true, noInner: false, anat: true, noBand: false, noHemBand: false, noCurls: true, garment: FIGQ === 'hip' ? 'hipwrap' : 'short', khiton: FIGQ === 'hip' ? null : { col: '#7A3A22', edge: 1.1 } }
       : ZENGIN ? { ...LK_OD, rf: false, noInner: false } : LK_OD;
-    if (DUZ) dipinto(c, 'ΟΔΥΣΣΕΥΣ', 820 + 70, 742 - 48 * figS - 30, 26, { col: C.red, align: 'left', vertical: true }); // vazo ressamının ad yazıtı, figürün yanında
-    figure(c, { x: 820, y: 742 - 48 * figS + 2, s: figS, dir: -1, sty: figSty, lk: figLk, seed: 21, idle: .6,
+    if (DUZ) dipinto(c, 'ΟΔΥΣΣΕΥΣ', 820 + 170, 742 - 48 * figS - 10, 38, { col: C.red, align: 'left', vertical: true, w: .12 }); // iri, figürden ~100 px boşlukla // vazo ressamının ad yazıtı, figürün yanında
+    figure(c, { x: 820, y: 742 - 48 * figS + 2, s: figS, dir: -1, sty: figSty, lk: figLk, seed: 21, idle: .6, ...(DUZ ? { lineK: 1.35, cutCol: '#E39A62' } : {}),
       p: { torso: .08, neck: .15, head: .22, hipN: .05, knN: .02, hipF: -.06, knF: .03, handN: 'flat', handF: 'flat', mouthFlat: true } });
   });
   if (KESKIN && !DUZ) katman(ctx, t, 2.0, push, c => {
@@ -231,10 +231,10 @@ function drawScene(ctx, t) {
       ctx.fillStyle = `rgba(36,16,11,${1 - Math.abs(p - .5) * 2})`; ctx.fillRect(0, 0, W, H);
     }
   }
-  if (DUZ) { zemineYaz(ctx, t, .6, 4.2, 'ODYSSEIA V', t < 7 ? 'rgba(226,176,128,.9)' : C.ink); zemineYaz(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 'rgba(14,9,7,.85)'); }
+  if (DUZ) { /* kaynak bilgisi açıklamaya gider (merkez, 14 Aralık); ekranda yalnız Yunanca ad yazıtı */ }
   else if (KESKIN) { ostrakonC(ctx, t, .6, 4.2, 'ODYSSEIA V', 31); ostrakonC(ctx, t, 9.0, 12.6, 'ODYSSEIA VI', 37); }
   else if (KAT) { ostrakon(ctx, t, .6, 4.2, 'ODYSSEIA V'); ostrakon(ctx, t, 9.0, 12.6, 'ODYSSEIA VI'); }
   if (ZENGIN) friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
-  applyTexture(ctx, .9); applyGrain(ctx, t, .06); applyVignette(ctx, .8);
+  applyTexture(ctx, .9); applyGrain(ctx, t, .06); if (!DUZ) applyVignette(ctx, .8);
   return {};
 }
