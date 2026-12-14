@@ -39,7 +39,7 @@ Aynı 15 sn'lik sahne iki kez: yalnız vazo dili ve vazo + sahneleme katmanı. N
   - Friz kimliği en çok güçlendiren tek öğe: kare ilk bakışta vazo yüzeyi okunuyor.
   - Alt friz y ≈ 1040–1080'de, altyazının altında kalıyor; yine de altyazıyla birlikte telefonda bakılacak.
   - **Figürde kazıma yoğunluğu motorda yok:** siyah figürde yalnız birkaç kontur çiziliyor; kaslar, kumaş kıvrımları ve koç yünü bukleleri yok. Bu bir K0 motor işi: figure.js'e kazıma katmanı eklenecek (kas, khiton kıvrımı, sakal ve saç dalgası). Bölüm başlamadan seri motorunda yapılır.
-- **Karar (seri-2, öneri; merkez onayına):** bölümlerde temel C + D'nin frizi. Siyah figür mü kırmızı figür mü, kazıma katmanı yazılınca iki figürü yan yana görerek karar verilir. Seri zemin kararı (açık zemin) iki durumda da korunur. Paralaks kalır, ama kimliği taşıyan derinlik değil çizgi.
+- **Karar (merkez onayladı, 14 Aralık):** bölümlerde temel C + D'nin frizi. Siyah figür mü kırmızı figür mü, kazıma katmanı yazılınca iki figürü yan yana görerek karar verilir. Seri zemin kararı (açık zemin) iki durumda da korunur. Paralaks kalır, ama kimliği taşıyan derinlik değil çizgi.
 - **İki katlı friz paneli (kurgu aracı):** aynı karede üst ve alt şerit. Eşzamanlı iki eylemi ya da neden–sonucu gösterir. En güçlü yeri Sirenler: üst şeritte bağlı adam duyar, alt şeritte kulağı tıkalı kürekçiler çeker. Kullanıcının okuması ("bedeli yanındakiler öder") tek karede görünür. Şerit başına figür küçülür, bu yüzden bölüm başına 1–2 kez ve yalnız geniş planda. Telefonda okunurluk kapıda ölçülür.
 
 ## Hassasiyet notları (merkez, 14 Aralık; bölüm brifleri ve `kanal/HASSASIYET.md` ile)
