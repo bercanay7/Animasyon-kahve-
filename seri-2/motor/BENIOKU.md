@@ -117,3 +117,11 @@ Bölüm sohbetine kalan açıklar:
 - Adam karnın ~5 birim altında ve öne kaydırılmış: baş ön bacakların önünde (burun siyah bacağa karışıyordu).
 - Yakın plan sınaması: `kiklop.html?yakin=1` (tek koç, s 11). Kareler: `koc_yakin4.jpg`, `kiklop_4.jpg`.
 - **Beşinci tur (merkez, hassasiyet):** adam yerden yüksekte, karnına yapışık (sırtla zemin arasında gövde kalınlığından fazla boşluk; yerde düz yatan beden ceset okunur). Göz açık, yukarı bakar (badem + üst kenarda bebek). Adımla koçla birlikte salınır (`yuru` fazının iki katı). Merkez bu turla Kiklop K0'ı kapattı. Kare: `koc_yakin5.jpg`.
+
+## Sirenler ilkelleri ve iki katlı panel (14 Aralık; `lib/sirenler.js`, `deneme/sirenler.html`)
+- `dzGemiDirek(c, x, y, s, t, {direkH})`: yelkensiz gemi, direk çerçevenin üstünden taşar. **Seren yok** (direk + seren + bağlı adam küçük boyda çarmıh okunur); kaynakla uyumlu: rüzgâr kesildi, yelken indirildi (12.168–171).
+- Direğe bağlı Odysseus: kilitli görünüş; kollar arkada (`p.shN .25, elN -1.2, shF .2, elF -1.2`), iki yana açık kol yok. `dzIpler(c, x, ayakY, boy, t)`: göğüste çapraz X, bel ve dizde gövde genişliğinde aşağı kavisli bantlar; burgu çentikleri ip boyunca eğik.
+- `dzSiren(c, x, y, s, dir, t, {sar, kanat, faz})`: Siren Vazosu'ndaki gibi kadın başlı kuş. Siyah kuş gövdesi, eğik tüy kazımaları, kırmızı figür baş, uzun saç ve saç bandı, şarkıda ağız açılır. Kanat yarı açıktan fazla açılmaz (haç okunmasın), hale yok.
+- `dzKurekci(c, x, y, s, t, i)`: kırmızı figür, oturur, profil; gözler ileri. Balmumu kulakta, gözden uzak ve koyu topak (açık iri topak monokl okunuyordu).
+- Panel: üst şerit 46–520 (bağlı adam duyar, Sirenler kayada), alt şerit 560–1034 (kürekçiler çeker), arada `dzBulutFriz` şeridi. Kareler: `sirenler_1.jpg`, `sirenler_1_336.png`.
+- **Hassasiyet adayı (Neon'a sorulacak):** küçük boyda yan yana oturan, öne eğilen beş özdeş figür namaz safı okunabilir. Önlem: kürek sapı ve küpeşte görünür, çekiş fazları kayık; gerekirse sayıyı üçe indirmek ya da kürekleri çaprazlamak.
