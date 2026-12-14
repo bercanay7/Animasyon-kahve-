@@ -60,7 +60,13 @@
 ## 11–13 Aralık verisinden eklenenler (14 Aralık)
 - **Ölümler sahneyle gelir, haber cümlesiyle değil.** Ölümsüzlük'te Janek'in ölümü rapor cümlesiyle geldi ve gövdedeki en büyük düşüş (−9) orada oldu. Kiklop'un yediği tayfa (9.288–293) ekranda bir olay olarak verilir, üslupla, kansız yakın plan: dram ölçüsüne göre.
 - **Tanıtım listesi yok.** Dune'da kişileri sahnesiz sayan blok −21 puan / 46 sn kaybettirdi. Tayfa, Polyphemos ve Kikonlar sahnenin içinde tanıtılır.
-- **Başlık hayat sorusu** (merkez, 13 Aralık): eser adı başa yazılmaz. "Odysseus" ve "Kiklop" açıklamanın ilk cümlesine ve etiketlere girer. K1'de ≥ 10 aday olur ve önerilenler sütununda küçük boyda sınanır.
+- **Başlık hayat sorusu** (merkez, 13 Aralık): eser adı başa yazılmaz. "Odysseus" ve "Kiklop" açıklamanın ilk cümlesine ve etiketlere girer. K1'de ≥ 10 aday olur.
+- **Tanıdık ad sonda (merkez, 15 Aralık; `analiz/2026-12-15-studio-asistani-yeni-izleyici.md`):** son 28 günde gösterimin %58'i önerilenlerden, oradaki TO %1,58 (göz atma %3,54, arama %4,75). K1'de adayların **en az üçünde tanıdık ad başlığın içinde ve sonda**. Merkezin K5 tahmini bunu sınar: tanıdık ad önerilen TO'yu yükseltir mi. Taslak örnekler (≤ 45 karakter; K1 sayıyı ve sözü yeniden tartar):
+  - "Adını Haykırmak Neye Mal Oldu? Odysseus" (39)
+  - "Kurtulduğu An Neden Bağırdı? Odysseus" (37)
+  - "Kaçarken Neden Adını Söyledi? Kiklop" (36)
+  - "Bedeli Yanındakiler Öder: Odysseus ve Kiklop" (44; hüküm cümlesi, soru değil, karşılaştırma için)
+- **Kapak hunisi önerilen kenar çubuğu boyunda:** 168×94, açık ve koyu temada yan yana sınanır (rakip akış örnekleriyle; `kanal/KAPAK_SISTEMI.md` test seti). Banana kapak taslakları merkezden gelir.
 - **Seri ipine yaslanılmaz:** şerit işlemedi; bölüm kendi başına bir video olarak tutmalı.
 - **Ölçek kadrajı (kullanıcının referansı):** en az bir planda Kiklop'un yalnız dizi, eli ya da ayağı kadrajda, Odysseus yanında küçük. Dev, gövdesi gösterilmeden okunur.
 - **Kapak hunisine ek aday:** kumda yarı gömülü kırık kalas ya da dümen küreği (yatık, dik değil: mızrak okunur), uzakta karaya vurmuş gemi, ufukta sıcak ışık. Kancanın "denizden çıkan yalnız adam"ıyla aynı yerde duruyor; K1'de iki vaatli kapak taslağının biri olabilir.

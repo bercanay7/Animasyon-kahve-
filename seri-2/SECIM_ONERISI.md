@@ -35,6 +35,7 @@ ADAYLAR'daki plan üç günde bir (7, 10, 13, 16, 19 Ocak). Yol haritası, üç 
 Merkezin 13 Aralık kararı: başlık izleyicinin kendi hayatından bir soru sorar, eser cevabın malzemesidir. En iyi TO'lar bu kalıpta: Gılgamış %3,2, Narkissos %2,9. En kötüler eser adıyla: Dune %1,4.
 - Her bölümün K1'inde ≥ 10 başlık adayı olur. Çoğu hayat sorusu ("Kurtulmak için kimi bırakırsın?", "Adını söylemek sana neye mal olur?"). Tanıdık ad ("Odysseus", "Kiklop") arama kapısı olarak açıklamanın ilk cümlesinde ve etiketlerde kalır.
 - Dune'da başlıktan eser adı çıkınca da arama gelmedi (%3,7). Bu yüzden bence ad başlıkta sona ya da kapağa gider, başa değil.
+- **15 Aralık güncellemesi (merkez):** önerilen gösterimin %58'i, TO %1,58. Adayların en az üçünde tanıdık ad başlığın içinde, sonda (K5 tahmini sınar). Kapak hunisi 168×94, açık ve koyu temada.
 - Kapak ve başlık, senaryodan önce önerilenler sütununda küçük boyda sınanır (yol haritası 3; `kanal/KAPAK_SISTEMI.md` test seti).
 
 ## Fable okumasının animatiğe taşınması (YONETIM_FARKLARI.md)
