@@ -9,14 +9,16 @@
 'use strict';
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
 function ciz(t) {
-  baseT(ctx); ctx.fillStyle = '#5A2A1A'; ctx.fillRect(0, 0, W, H);
-  dzDisk(ctx, 1500, 260, 60, '#E7C9A0');
-  dzSimsek(ctx, 600, 260, 2.2, .2);
+  baseT(ctx); ctx.fillStyle = '#5A2A1A'; ctx.fillRect(0, 0, W, H); // fırtına zemini düz kil, degrade yok
+  dzBulutFriz(ctx, -100, W + 100, 70, 90, t * .3);
+  dzDisk(ctx, 1500, 280, 60, '#E7C9A0');
+  dzSimsek(ctx, 600, 330, 1.9, .2);
   dzDeniz(ctx, -300, W + 300, 600, 3, 70, t);
   dzGemi(ctx, 1000, 640, 2.4, t, { kurekci: 4, dumen: true });
   dzDalga(ctx, -300, W + 300, 900, 160, t * 1.2);
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12 });
   applyTexture(ctx, .9);
 }
-(async () => { buildTextures(); const t = +(new URLSearchParams(location.search).get('t') || 1); ciz(t); window.READY = true; })();
+function cizGecis(t) { baseT(ctx); ctx.fillStyle = '#5A2A1A'; ctx.fillRect(0, 0, W, H); dzDalga(ctx, -500, W + 500, 120, 420, .3); friezeFrame(ctx, { col: '#C9703F', h: 46 }); applyTexture(ctx, .9); }
+(async () => { buildTextures(); const q = new URLSearchParams(location.search), t = +(q.get('t') || 1); q.get('gecis') ? cizGecis(t) : ciz(t); window.READY = true; })();
 </script></body></html>

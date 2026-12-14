@@ -33,14 +33,18 @@ function dzDalga(c0, x0, x1, y, h, ph, o = {}) {
   }
   c.restore();
   if (h >= 300 && o.sarmal !== false) {
-    c.save(); c.globalCompositeOperation = 'source-atop'; c.strokeStyle = 'rgba(226,176,128,.9)'; c.lineWidth = h * .045; c.lineCap = 'round';
-    const R = h * .42, sx = h * 1.6, sy = h * 1.05, off2 = ((ph * sx) % sx + sx) % sx;
-    for (let row = 0, yy = y + h * 1.25; yy < H + 2400 && row < 12; yy += sy, row++)
-      for (let xx = x0 - sx * 2 + off2 + (row % 2) * sx * .5; xx < x1 + sx; xx += sx) {
-        c.beginPath();
-        for (let a = 0; a <= TAU * 1.75; a += .12) { const rr = R * (1 - a / (TAU * 2.05)); const px = xx + Math.cos(a + PI) * rr, py = yy + Math.sin(a + PI) * rr; a ? c.lineTo(px, py) : c.moveTo(px, py); }
-        c.stroke();
+    // gövde sarmalları: akış boyunca, düzensiz boyda; her dalga tepesinin altında tek büyük sarmal, gövdede küçükleri
+    // (iki düzenli sıra duvar kâğıdı okunuyordu, merkezin G notu)
+    c.save(); c.globalCompositeOperation = 'source-atop'; c.strokeStyle = 'rgba(226,176,128,.9)'; c.lineCap = 'round';
+    const sx = h * 1.6, off2 = ((ph * sx) % sx + sx) % sx, r = rng(7);
+    const sarmal = (cx, cy, R, lw, don) => { c.lineWidth = lw; c.beginPath(); for (let a = 0; a <= TAU * don; a += .12) { const rr = R * (1 - a / (TAU * (don + .3))); const px = cx + Math.cos(a + PI) * rr, py = cy + Math.sin(a + PI) * rr; a ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); };
+    for (let k = 0, xx = x0 - sx * 2 + off2; xx < x1 + sx; xx += sx, k++) {
+      sarmal(xx + sx * .52, y + h * 1.25, h * .46, h * .05, 1.9); // tepede tek büyük sarmal
+      for (let j = 0; j < 3; j++) { // akış boyunca aşağı ve geriye kayan küçükler
+        const u = (j + 1) / 4, R = h * (.12 + r() * .14);
+        sarmal(xx + sx * (.52 - u * .55) + (r() - .5) * h * .3, y + h * (1.25 + u * 1.9) + (r() - .5) * h * .25, R, Math.max(3, R * .12), 1.2 + r() * .6);
       }
+    }
     c.restore();
   }
   c0.drawImage(_DZ_CV, 0, 0);
@@ -83,7 +87,27 @@ function dzGemi(c, x, y, s, t, o = {}) {
 }
 
 // Stilize Zeus şimşeği: env.js bolt(), halesiz (vazo dilinde hale yok)
-function dzSimsek(c, x, y, s, a) { bolt(c, x, y, s, a, '#E7B85E', 'rgba(0,0,0,0)'); }
+function dzSimsek(c, x, y, s, a) {
+  // Zeus şimşeği: kırık zikzak gövde, iki ucu çatallı (düz çift uç küçük boyda mızrak okunuyordu, merkezin G notu); halesiz, koyu konturlu
+  c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s);
+  const yari = sg => { // tek yarı: merkezden uca zikzak + uçta üç çatal
+    c.beginPath(); c.moveTo(-5, 0); c.lineTo(-7, 18 * sg); c.lineTo(3, 22 * sg); c.lineTo(-2, 44 * sg); c.lineTo(8, 48 * sg); c.lineTo(2, 72 * sg);
+    c.lineTo(-6, 86 * sg); c.lineTo(4, 76 * sg); c.lineTo(6, 92 * sg); c.lineTo(10, 74 * sg); c.lineTo(18, 84 * sg); c.lineTo(12, 66 * sg);
+    c.lineTo(16, 46 * sg); c.lineTo(6, 42 * sg); c.lineTo(11, 20 * sg); c.lineTo(1, 16 * sg); c.lineTo(5, 0); c.closePath(); c.fill(); c.stroke(); };
+  c.fillStyle = '#E7B85E'; c.strokeStyle = DZ.ink; c.lineWidth = 2.4; c.lineJoin = 'miter';
+  yari(-1); yari(1);
+  c.fillStyle = DZ.ink; c.fillRect(-8, -5, 16, 10); // tutamak
+  c.restore();
+}
+// Sarmal friz bulutu: pofuduk bulut yerine gökte düz bir sarmal şerit (vazodaki dalga ya da sarmal frizi gibi)
+function dzBulutFriz(c, x0, x1, y, h, ph, col = '#2A140E', kaz = 'rgba(201,112,63,.7)') {
+  c.save(); c.fillStyle = col; c.fillRect(x0, y, x1 - x0, h);
+  c.strokeStyle = kaz; c.lineWidth = Math.max(2, h * .07); c.lineCap = 'round';
+  const w = h * 1.4, off = ((ph * w) % w + w) % w;
+  for (let x = x0 - w + off; x < x1 + w; x += w) { c.beginPath(); for (let a = 0; a <= TAU * 1.6; a += .15) { const rr = h * .36 * (1 - a / (TAU * 1.9)); const px = x + Math.cos(a + PI) * rr, py = y + h / 2 + Math.sin(a + PI) * rr; a ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); }
+  c.strokeStyle = DZ.ink; c.lineWidth = 3; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.moveTo(x0, y + h); c.lineTo(x1, y + h); c.stroke();
+  c.restore();
+}
 
 // Keskin kenarlı düz disk (güneş/ay): açık zeminde kil, koyu zeminde açık; koyu kontur
 function dzDisk(c, x, y, r, col = DZ.kil) { c.save(); c.fillStyle = col; c.strokeStyle = DZ.ink; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.restore(); }

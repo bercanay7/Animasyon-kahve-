@@ -97,3 +97,9 @@ Bölüm sohbetine kalan açıklar:
   - Kıvrık boynuz başın dışına taşıyor, içinde kil sarmal kazıma var. Enine çentikler sarmalla birlikte nişangâh okunduğu için çıktı.
   - Bacaklarda bilek kırığı var.
 - **Altındaki adam:** açık konturla koçtan ayrılıyor. Baş karnın önünden taşıyor, kollar yukarıda; eller açık kil, yünü kavrıyor. Burun üçgeni kuş gagası okunduğu için çıktı.
+
+## G notları (14 Aralık)
+- `dzDalga` (h ≥ 300): her tepenin altında tek büyük sarmal, gövdede akış boyunca aşağı-geri kayan düzensiz boyda üç küçük sarmal (tohumlu). Düzenli iki sıra duvar kâğıdı okunuyordu.
+- `dzSimsek`: kırık zikzak gövde, iki ucu üç çatallı, koyu tutamak; hale yok.
+- `dzBulutFriz(c, x0, x1, y, h, ph)`: pofuduk bulut yerine gökte koyu sarmal şerit.
+- Fırtına zemini düz kil (`deniz.html`), degrade yok. Kare: `deneme/kareler/deniz_g.jpg` (sol fırtına, sağ geçiş dalgası; `deniz.html?gecis=1`).
