@@ -75,6 +75,11 @@
 - **Kapak ile kanca uyumu (K1'de karar):** kural, ilk 5 sn kapağın vaadini karşılar. Bugünkü kanca ("Denizden bir adam çıktı. Yapayalnız.") B'yi karşılıyor, A'yı karşılamıyor. Test iki kapağı aynı videoya bağladığından, A kazanırsa açılış onun vaadini vermeli. İki yol var:
   1. **Kanca B'de kalır, A'nın vaadi ilk 5 sn'ye tek planla girer.** İlk görüntü karanlıkta kızgın kazık ucu (sessiz, ≤ 2 sn), ardından kıyıdaki adam. Kazık ucu bedelin aracı olarak kancada sorulmuş olur, mağarada cevaplanır.
   2. **A kazanırsa kanca mağaradan açılır:** "Dev uyuyordu." (2 kelime) → kazığın kor ucu → "Ona adının Kimse olduğunu söylemişti." "Adım Kimse" bağlamsız alıntı olmaz, çünkü kimin kime söylediği görüntüde.
-  - **Önerim 1.** Tek açılış iki vaadi de taşır, film kancasıyla (`FILM_ISKELETI.md`) uyumu bozulmaz. Test sürerken açılış değişmez.
+  - **Karar (merkez, 15 Aralık): 1. yol, tek değişiklikle.**
+    - 0:00–1:00: karanlıkta kızgın kazık ucu, **en çok 1 sn**. Müzik yok; sesi kor cızırtısı efekti, o boşluğu ses doldurur. Kayıp 0:10'a kadar oluyor ve "ilk cümle ≤ 3 sn" ölçüsü sessizlikle uzamamalı.
+    - 1,0 sn: ilk kelime başlar, kesme "Denizden" sözünde kıyıdaki adama.
+    - İlk 5 sn böylece iki vaadi de karşılar: A'nın kor ucu, B'nin kıyıdaki adamı. Test sürerken açılış değişmez.
+    - **Döngü kapanışı:** kor uç kancanın içinde bir ileri atlamadır. Aynı görüntü (aynı kadraj, aynı cızırtı) mağarada gerçek yerine geldiğinde (9.375–378, kazığın ateşte kızdırılması) izleyiciyi karşılar. Bölüm sohbeti iki planı aynı kurar ve ikincisinde sesi aynı efektle başlatır.
+    - Film (`FILM_ISKELETI.md`): kancası bölümünkiyle aynı, kor uç dahil.
 - **L4 mağara içi:** L4_a seçildi (doğal kaya); yeniden üretilecek. Kemerler ve nesne sırası orta koyu kile çekilecek, nesne sırası figür boyunun altında ya da figürsüz bölgede kalacak (koç arkasındaki kap sırasıyla birleşiyordu). Sarkıt sırası ağız ve diş okumasına yaklaşabilir; izlenir.
 - **Motor:** levhalı karede friz kendi koyu zeminiyle çiziliyor (`bandBg`), açık levha bandında soluk kalmıyor. Kare: `motor/deneme/kareler/k0_levha_friz.jpg`.
