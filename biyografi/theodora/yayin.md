@@ -17,6 +17,10 @@
 | `kapak/kapak_B.jpg` | Kapak B v5, "SARAY / KALDI" (vurgu "KALDI", mor): tepeden ıssız Hipodrom kumu ve üç kontursuz koyu beden izi; sağda pencerede mor Theodora izlere bakıyor. Vaat filmde: `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7 |
 | `yayin/theodora.tr.srt` | Türkçe altyazı (172 öbek; denetim aşağıda) |
 
+| `kapak/kapak_C.jpg` | **Kapak C (15 Aralık, merkez), "KAÇMADI"** (tek sözcük, fildişi): limanda yelkenli kaçış gemileri, arkada yanan şehir (tek sıcak odak), sağda sırtı dönük mor Theodora şehre bakıyor. Vaat filmde: "Şehir beş gündür yanıyor." 0:00 (P001), "İmparatorun gemileri hazır." 0:02,7 (P002), Theodora 0:13,7. Neden: önerilenlerde TO %1,58 (168×94); "SÖZ ONDA" küçük boyda şifreli, A iki odaklı; C tek odak (odak.py), Neon 168 px okuması ve üç simge düzeltmesi (gemi=haç/darağacı, baş kenar ışığı=hale, alev=selvi) |
+
+**Kapak değişikliği (15 Aralık, merkez):** A ve B arka planı Banana levhasıyla yeniden basıldı (yazı ve vaat aynı). **Test ikilisi C "KAÇMADI" (karar) / B "SARAY / KALDI" (bedel)**; A yedekte. Önceki kilit aşağıda (tarih için).
+
 **Kapak kilidi (13 Aralık, merkez):** A ve B kilitli (B v5, Neon: "yayına uygun, engelleyici yok"). Test seti ve ölçümler `kapak/KAPAK_RAPOR.md`, kareler `yapim_turlari/kareler/kapak_v5/`.
 
 ## 1. Başlık
@@ -129,7 +133,7 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 2. **Ayrıntılar:**
    - Başlık: `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi` (§1).
    - Açıklama: §2'deki kod bloğunun tamamı (ilk damga 0:00).
-   - Küçük resim: `kapak/kapak_A.jpg`. **Test ve karşılaştır** ile ikinci `kapak/kapak_B.jpg`. Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
+   - Küçük resim: `kapak/kapak_C.jpg`. **Test ve karşılaştır** ile ikinci `kapak/kapak_B.jpg` (15 Aralık; A yedek). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
    - Oynatma listesi: **"Tarihin Dönüm Noktaları"**. (Biyografi serisi için ayrı liste açılırsa ona da eklenir; kullanıcının kararı.)
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (§3), **video dili Türkçe**, altyazı sertifikası yok, kategori Eğitim.
@@ -163,9 +167,10 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - Ekrandaki bağırış "HYPATIOS!" (merkez kararı: büyük harfte yabancı ad, noktasız I); anlatımda okunuş "Hipatyos". Yazım sorusu gelirse bu.
 
 ## 7. Kapak testi
-- **Test ve karşılaştır (kilit 13 Aralık; başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`):** A `kapak/kapak_A.jpg` "SÖZ ONDA" (iktidar ve karar: konsey odası, mor Theodora) / B `kapak/kapak_B.jpg` v5 "SARAY / KALDI" (bedel: Hipodrom kumundaki izler, pencerede Theodora). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
+- **Test ve karşılaştır (15 Aralık güncellemesi): C `kapak/kapak_C.jpg` "KAÇMADI" (karar) / B "SARAY / KALDI" (bedel).** Aşağıdaki 13 Aralık kilidinde A yerine C.
+- **Test ve karşılaştır (eski kilit 13 Aralık; başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`):** A `kapak/kapak_A.jpg` "SÖZ ONDA" (iktidar ve karar: konsey odası, mor Theodora) / B `kapak/kapak_B.jpg` v5 "SARAY / KALDI" (bedel: Hipodrom kumundaki izler, pencerede Theodora). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
 - Vaatlerin ödendiği an (gerçek seslendirme): B `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7; A mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`). B'nin "saray" vaadi 0:05,3'te, bedel (Hipodrom) 0:17,7'de karşılanıyor.
-- **48. saat kuralı** (`baslik_kapak.md` §6): TO < %2 ise test durur, önde olan kapak kalır; A öndeyse başlık yedek 2'ye (kapak A ile), B öndeyse 3 numaraya ("Maviler ve Yeşiller Aynı Kelimeyi Bağırdı") döner. TO ≥ %2 ise paket değişmez.
+- **48. saat kuralı** (`baslik_kapak.md` §6): TO < %2 ise test durur, önde olan kapak kalır; C (ya da A) öndeyse başlık yedek 2'ye ("Gemiye Biner miydin?" C ile aynı vaadi taşır), B öndeyse 3 numaraya ("Maviler ve Yeşiller Aynı Kelimeyi Bağırdı") döner. TO ≥ %2 ise paket değişmez.
 - **Tahminler** (merkez yayından önce `analiz/tahminler.md`'ye yazar; öneri): 48. saat TO ≥ %2,8 (son 5 çizgisi); kapak testinde bir kolun payı ≥ %60; 7. gün 0:30 ≥ %63.
 
 ## 8. SRT denetimi (13 Aralık)
@@ -181,7 +186,7 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - [ ] Hemen önceki uzun videonun başlık kalıbı kontrol edildi (D6); başlık 1 ya da yedek 2 seçildi.
 - [ ] Video dili ve **ses dili etiketi Türkçe** (dosyada ve Studio'da).
 - [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 4:40 (Hypatios!) ve 10:31 (son soru) bakıldı.
-- [ ] Kapak A küçük resim, "Test ve karşılaştır"da B ikinci; başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
+- [ ] Kapak C küçük resim, "Test ve karşılaştır"da B ikinci (15 Aralık); başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
 - [ ] Bitiş ekranı 10:31,6–10:44,0; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
 - [ ] Açıklamadaki "Kanalda ayrıca" satırına adres yapıştırıldı.
 - [ ] Oynatma listesi "Tarihin Dönüm Noktaları".
