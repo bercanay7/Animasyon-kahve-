@@ -1,52 +1,53 @@
-# Odysseia: film sürümünün iskeleti (öneri, 5 Aralık 2026)
+# Odysseia: tek videonun iskeleti (15 Aralık 2026; merkezin kararı, kullanıcının önerisi)
 
-Merkezin BRIEF eki (5 Aralık): seri bölüm bölüm üretilir ve üç günde bir yayınlanır, ama konu tek bir 40–50 dakikalık film olarak da ayakta durur. Film, yan yana dikilmiş bölümler değil gerçek bir film olur ve seri bitince yayınlanır (derleme düzeni, `filozoflar/DERLEME.md`). Bu belge filmi baştan, bölümler yazılmadan kurar. Her bölüm sohbeti kendi senaryosunu buna göre işaretler.
+**Karar:** Odysseia seri değil, **tek video**. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. Süre sabit değil, tutmayı sağlayan tempo; hedef **13–16 dk** (merkez), bu iskelette ~14,5 dk.
 
-## Omurga: bir beddua, beş gerçekleşme
-Polyphemos'un Poseidon'a duası (*Od.* 9.528–535): Odysseus eve dönmesin; dönecekse geç dönsün, kötü dönsün, bütün yoldaşlarını yitirmiş, başkasının gemisinde dönsün, evinde dert bulsun.
-Film bu dört şartın bir bir gerçekleşmesidir. İzleyici bedduayı 1. perdenin sonunda duyar ve sonraki her perdede bir maddenin kapandığını görür. Kullanıcının okuması ("bedeli yanındakiler öder") omurgaya kendiliğinden oturuyor: "yoldaşlarını yitirmiş" maddesi filmin en uzun kapanan şartıdır.
+**Gerekçe (veri tablosu, `SECIM_ONERISI.md`):**
+- Bölümler arası bağ gösterime katkı vermedi (Ş1–Ş2 kapandı).
+- Art arda bölümler birbirinin 3.–8. gün dalgasını kesebiliyor (yamyamlık şüphesi, sınama sürüyor).
+- Kanca ("On iki gemiyle yola çıkmıştı. Neden tek başına döndü?") bütün yolculuğun cevabını vaat ediyor; tek videoda kapanır.
 
-## Tek kanca
-**Kıyıya vuran adam:** bir adam çıplak ve yalnız, tuz içinde bir kıyıya vurur (V.453–VI). "On iki gemiyle yola çıktı (*Od.* 9.159; *İlyada* 2.637). Eve tek başına döndü."
-Merak sorusu: **neden yalnız?** Kanca cümleleri ≤ 8 kelime, ilk 30 sn'de ad listesi yok (merkezin açılış tavsiyesi, 13 Aralık; yazımı Kiklop brifinde). Cevabı bir olaylar dizisi; son perdede tamamlanır.
-- Kanca ayrıca kaydedilmez: **1. bölümün kancası filmin kancasıdır.** Bölüm 1 de aynı soruyla açılır ve onu Kiklop'ta ilk kez bir olayla cevaplar (beddua). Filmin kredisiz kurulmasının şartı bu. Kiklop brifine öneri olarak yazıldı; K1'de karar verilir.
-- Destanda da Odysseus maceralarını Phaiak sarayında kendisi anlatır (IX–XII). Film bu çerçeveyi gizli bir labirent olarak kullanır: kıyıda açılır, Phaiakların gemisiyle ("başkasının gemisi") İthaka'ya varınca kapanır. Anlatıcının kendisi bilinen bir yalancı; bu, kullanıcının "kendi kalemi" eğilimine bir cümlelik göz kırpışı olur. Ana okuma yapılmaz.
+Önceki seri ve 40–50 dakikalık film planı bu belgenin yerini aldı. Eski sürüm git geçmişinde (5 Aralık).
 
-## Perdeler
-| Perde | Bölüm | Olay çizgisi | Bedduadan kapanan | Perde sonu: sonrakine bağlanan merak |
+## Omurga: bir beddua, sayılan kayıp
+Polyphemos'un Poseidon'a duası (*Od.* 9.528–535): eve dönmesin; dönecekse geç ve kötü dönsün, bütün yoldaşlarını yitirmiş, başkasının gemisinde dönsün, evinde dert bulsun.
+
+Video bu şartların bir bir kapanmasıdır. Kullanıcının okuması ("bedeli yanındakiler öder") omurgaya kendiliğinden oturur: bedduanın en uzun maddesi yoldaşlar. Kayıp **ad listesi gibi değil, sayılarak** gelir: **12 gemi → 1 gemi → kürekçiler → yalnız.** Ekranda sayı görüntünün kendisidir: on iki gemilik bir friz şeridi, her kayıpta bir gemi siluet olarak söner. Alt banda yazı konmaz.
+
+## Perdeler (~14,5 dk)
+| | Süre | Olay (kaynak) | Bedduadan | Mekân, motor |
 |---|---|---|---|---|
-| I | Kiklop | mağara, altı ölü, "Kimse", kör edilen dev, gemiden haykırılan ad | beddua söylenir | Zeus kurbanı kabul etmez: "gemilerin ve yoldaşlarının yok olmasını düşünüyordu" (9.551–555) |
-| geçiş | (2. bölümün ilk cümleleri) | Laistrygonların limanında on bir gemi batar (10.121–132) | "geç" ve "kötü" başlar | tek gemi kaldı |
-| II | Ölüler ülkesi | Teiresias kehaneti tekrarlar; Akhilleus'un "ırgat olmayı yeğlerim"i | | Teiresias: Helios'un sığırlarına dokunursanız yoldaşların ölür (11.104–115) |
-| III | Sirenler | direğe bağlanan adam, kulağı tıkalı kürekçiler | | Kirke iki tehlike söylemişti; Odysseus birini tayfaya söylemez (12.223–225) |
-| IV | Helios'un sığırları | Skylla altı adamı alır; aç tayfa, Eurylokhos'un oylaması, sığırlar, fırtına; Odysseus bir omurgaya tutunur | **"yoldaşlarını yitirmiş"** | yedi yıl Kalypso'nun adasında (tek cümle); ölümsüzlük teklifi bekliyor |
-| V | İthaka | Kalypso'nun teklifi reddedilir (5.203–224); Phaiak gemisi ("**başkasının gemisinde**"); Argos; talipler ("**evinde dert**"); Penelope'nin yatak sınavı; katliam ve hizmetçiler (dram ölçüsü); Teiresias: yine gidecek | bedduanın bütün şartları | **son:** Er miti. Odysseus'un ruhu sıradan bir hayat seçer (*Devlet* X 620c–d). Hüküm açık |
+| **Kanca** | 0:00–0:30 | 0,0–1,0 sn karanlıkta kızgın kazık ucu, kor cızırtısı. 1,0 sn: "Denizden bir adam çıktı. Yapayalnız." Çıplak, tuz içinde bir kıyıya vurur (Phaiak kıyısı, 5.451–457). "On iki gemiyle yola çıkmıştı." (9.159; *İlyada* 2.637) "Neden tek başına döndü?" Kimlik tek cümle. | | L1, motor |
+| **I. Kiklop** (ana perde, %55–65) | 0:30–9:00 (~8,5 dk) | Ada ve mağara (9.181–186). Merak: tayfa kaçmak ister, Odysseus devi görmek ister (9.224–230). Dev, taş, altı adam (iki akşam, iki sabah, iki akşam; sahneyle, rapor cümlesiyle değil). Şarap ve "Adım Kimse" (9.366). **Kor uç gerçek yerinde** (9.375–378): kancadaki plan, aynı kadraj ve aynı cızırtı (döngü kapanışı). Kör etme (üslupla). "Kimse beni öldürüyor!" (9.403–412). Koçların altında kaçış (9.425–461); kör dev tek eliyle koçların sırtını yoklar (9.441). Gemi: tayfa yalvarır (9.492–499), Odysseus adını, babasını, yurdunu haykırır (9.502–505). **Bedel anı.** Beddua (9.528–535). Kaya, dalga. Kurban, Zeus kabul etmez (9.551–555). | beddua söylenir | L4, L5b, L6; motor K0 |
+| **II. Beddua işler** (hızlanan dizi) | 9:00–12:45 (~3,75 dk) | Her durak tek somut olay ve tek sahne, rapor cümlesi yok; duraklar kısaldıkça tempo artar. **Laistrygonlar:** limanda on bir gemi kayalarla batırılır (10.118–132). Sayaç 12 → 1. **Sirenler:** kimse ölmez; direğe bağlı adam duyar, kulağı tıkalı kürekçiler çeker (12.158–200). Birkaç saniyelik durak; okuyucunun tohumu. **Skylla:** altı adam, Odysseus'un adıyla seslenerek (12.245–259); Odysseus'a göre gördüğü en acıklı şey. **Helios'un sığırları:** aç tayfa, Eurylokhos'un sözü (12.340–351), sığırlar, Zeus'un yıldırımı, gemi dağılır (12.403–419). Odysseus bir omurgaya tutunur, **yalnız** (12.420–425). Kalypso'nun adasında yedi yıl (7.259), tek cümle. Sal Poseidon'un fırtınasında dağılır (5.291–332), denizden bir adam çıkar. | "geç", "kötü", **"bütün yoldaşlarını yitirmiş"** | L2 (gece deniz), Sirenler K0 paneli, motor (Laistrygon kayaları, Skylla, sığırlar, yıldırım) |
+| **III. Kapanış** | 12:45–14:30 (~1,75 dk) | **Döngü kapanır:** kanca kıyısındaki adam. Bütün bu hikâyeyi Phaiak kralına kendisi anlatır (IX–XII); anlatıcı bilinen bir kurnaz, bir cümle. Phaiaklar onu uyurken kendi gemileriyle İthaka'ya bırakır (13.116–124): **"başkasının gemisinde."** Evde talipler: tek cümle, gösterilmez ("evinde dert"). **Okuyucu sahnesi** (kısa, somut): 1944, Kaliforniya, Adorno ve Horkheimer bir masada (L7). Kulağı tıkalı kürekçiler ile bağlı efendi: kurnazlık kendini inkâr ederek hayatta kalmaktır. **Hüküm açık:** adını haykırmak onu insan yapan an mı, yanındakileri öldüren an mı? Son cümle hikâyenin son anı; bitiş ekranı o anın içinde açılır, kurye sessizce teslim eder. | "başkasının gemisinde", "evinde dert" | L1 (kıyı, aynı plan), L7, motor |
 
-Süre: beş bölüm × ~9 dk ≈ 45 dk; kesimlerle ~42 dk.
+**Okuyucu yeri:** kapanışta. Sirenler durağı onu önceden eker; bu yüzden tanıtılmadan anlaşılır.
 
-## Bölüm girişleri filmde nasıl kısalır
-Her bölüm senaryosunda ilk 1–4 cümle `"film": "kes"` ya da `"film": "tut"` diye işaretlenir. Bu, `senaryo.json`'a eklenecek alandır; derleme sohbeti kesimi bununla yapar.
-- **Tut:** bölümün kancası bir olaysa ve perde açılışı olarak çalışıyorsa (ör. II'nin Laistrygon cümlesi, III'ün direk anı). Perde açılışında olay tutar, özet düşürür.
-- **Kes:**
-  - kimlik cümleleri ("Odysseus, Truva'dan dönen İthaka kralı");
-  - önceki bölümü özetleyen her cümle;
-  - bölümün kendi merak sorusu filmin sorusunu tekrar ediyorsa o soru;
-  - bölümlerin bitiş ekranı kuyruğu (anlatımsız; bölümlerde çağrı cümlesi yok).
-- **Yazım kuralı:** kimlik ve özet cümleleri bölümün başında tek bir blokta toplanır, olay cümlelerinin arasına serpiştirilmez. Tek nefeslik blok, gerçek duraklamada kesilebilir.
-- **Bölüm sonu:** her bölümün son olay cümlesi perde sonu merakıdır (tabloda). Bölümlerde "ekranda" ya da abone çağrısı yok (merkez, 14 Aralık); bitiş ekranı son anın içinde açılır, filmde bitiş ekranı görüntüsü kesilir. Kesilecek ayrı bir cümle kalmadığı için birleştirme kolaylaşır.
-- **Perde levhası:** 3–4 sn, perde numarası ve bedduanın o perdede kapanan maddesi ("YOLDAŞSIZ"). Levha ≤ 8 sn ve sessizlikte. Bu, ekranda bölüm adlarından daha güçlü bir ip olur.
-- **Müzik:** her bölümün müziği kendi tonunda yazılır, ama perde sonlarında ortak bir motif (bedduanın motifi) çalar. Filmde perdeleri bağlayan ses budur. Seri sohbetinin ses kararı; K0'da müzik sahibine not.
+## Neden bu oran
+- Kiklop %58'de (~8,5 dk). Bedel anı ve kullanıcının okuması orada; somut olay ve tek mekân tutar.
+- II. perde hızlanır. Merkezin açılış ve kuyruk dersleri: tanıtım listesi düşürür, somut olay tutar. Her durak bir olay ve bir sayı. Ad yalnız olayın içinde: Laistrygon, Skylla, Helios, Eurylokhos. Ölüler ülkesi ve Aiolos çıktı; bir durak daha eklemek kuyruğu uzatır.
+- III kısa. Kanal verisi: hikâye bitince izleyici gidiyor, okuyucu sahnesi kısa ve somutsa tutuyor (`kanal/TAVSIYELER.md`).
 
-## Kurye (merkezin BRIEF eki, 7 Aralık)
-Bölümlerde kurye her bitiş ekranında mektubu teslim eder. Filmde bitiş ekranları kesildiği için kurye yalnız bir kez görünür: **filmin son 20 saniyesinde**, Er miti sorusundan sonra. Perde geçişlerinde kurye yok, levha yeter. Teslimi bölüm sohbetleri ayrı plan olarak çizer, böylece filmde tek bir planla kullanılır.
+## Çıkan perdeler: ileride ayrı video adayı
+- **Ölüler ülkesi** (XI): Akhilleus'un "yeryüzünde ırgat olmayı yeğlerim"i (11.488–491), Teiresias, Odysseus'un annesi. Tek video adayı.
+- **İthaka** (XIII–XXIII): Argos, talipler, Penelope'nin yatak sınavı, katliam ve hizmetçiler (dram ölçüsü). Tek video adayı.
+- **Sirenler:** dikey Shorts adayı. İki katlı panel dikeyde üst-alt şerit olarak kendiliğinden kurulur; kanal kuralı: Shorts dikey için kurulur.
+- **Aiolos'un tulumu** (10.1–55): ev görünürken tayfanın açtığı tulum. Hükmün öteki yüzü (tayfa da hata yapar); ayrı video ya da Shorts adayı.
+
+## Yazım kuralları (bu video için)
+- **Sayaç:** gemi frizi kanca sonunda 12 gemiyle görünür, Laistrygonlarda 1'e iner, Helios'ta söner. Rakam yazısı yok; ekranda sayı gemilerin kendisi. Sayıyı anlatım söyler: "On iki gemi." "Bir gemi." "Kimse."
+- **"Kimse" yankısı:** Polyphemos'a verilen ad sonda gerçek olur: eve "kimse" olarak, yalnız ve tanınmadan döner. Bunu anlatım söylemez, görüntü ve son cümlenin ritmi gösterir. Hüküm açık kalır.
+- **Kesme ve levha:** perde levhası yok (tek video). Geçiş: sarmal dev dalga geçişi (`USLUP.md`).
+- **Müzik:** tek motif (bedduanın motifi), I. perdenin sonunda doğar, II. perdede her kayıpta kısalarak tekrar eder, kapanışta tek çalgıyla.
+
+## Kurye
+Bitiş ekranında (son 20 sn) mektubu sessizce teslim eder: kıyıdaki yalnız adama ya da boş kürek sırasına (K1 karar verir). Anlatım yok, çağrı değil.
 
 ## Takvim ve kredi
-- Film, 5. bölümün 48. saat ölçümünden sonra yayınlanır: İthaka 19 Ocak, ölçüm 21 Ocak 18:00, film öneri **22 Ocak 2027 cuma 18:00** (merkez: yayın saati 18:00 kalır, Ocak sonunda yeniden bakılır; `analiz/2026-12-05-yayin-saati.md`). Kesin tarih merkezin.
-- **Yeni seslendirme yok:** kanca 1. bölümde kaydedilir, levhalar yazıdır. Ek kredi 0. Kanca bölüm 1'de kullanılmazsa tek cümlelik ek kayıt yaklaşık 300–400 kredi tutar (Kiklop seslendirmesinin içinde).
-- İş: kesim, levhalar, ortak müzik motifi, birleşik SRT, kapak, yükleme paketi. Yeni çizim yok; derlemedeki gibi ~1 sohbet.
+`BOLUM1_BRIEF_TASLAK.md` "Üretim takvimi". Kredi ~25 B (iki çekim), aralık 23–28 B.
 
-## Ölçü ve tahmin (4 Ocak verisinden sonra)
-- Filozoflar derlemesi (28 Aralık) DR1 ve DR2'yi tutarsa (TV payı bölümlerin ortalamasından yüksek; gösterim başına izlenme en iyi bölümden yüksek) film sürümü kesinleşir.
-- Tutmazsa film yine yapılır (maliyeti düşük), ama "derleme değil film" farkı sınanır. Tahmin F1 (merkez yazdı, `analiz/tahminler.md`; Odysseia seçilirse geçerli): Odysseia filminin ortalama izleme yüzdesi Filozoflar derlemesininkinden en az 3 puan yüksek, çünkü tek omurga.
-
-- **Kanca eki (merkez, 15 Aralık):** filmin açılışı Kiklop bölümününkiyle aynı. 0,0–1,0 sn karanlıkta kızgın kazık ucu, sesi kor cızırtısı; 1,0 sn'de "Denizden bir adam çıktı." Kor uç I. perdede mağarada gerçek yerinde döner (döngü kapanışı).
+## Tahmin
+F1 (film ile derleme karşılaştırması) bu kararla geçersiz. Yeni tahmin yayından önce `analiz/tahminler.md`'ye, merkezin.
+- **Öneri OD1:** 7. gün ortalama izleme yüzdesi, kanalın 13 dk'yı aşan uzun videolarının medyanından yüksek. Gerekçe: tek omurga, sayılan kayıp.
+- **Öneri OD2:** II. perdenin hızlanan dizisinde eğri, I. perdenin son 2 dakikasından daha yatık (puan/dk).

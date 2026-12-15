@@ -1,11 +1,11 @@
-# Bölüm 1: Kiklop (brif taslağı; seri-2 planlama sohbetinden, 3 Aralık 2026)
+# Odysseia: tek video (brif; seri-2 planlama sohbetinden, 3 Aralık 2026, 15 Aralık'ta tek videoya çevrildi)
 
-**Taslak.** Odysseia serisi seçilirse merkez kesinleştirir. Seçim en geç 19 Aralık'ta; K1 24 Aralık, K2 27 Aralık, teslim 2 Ocak. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+**Tek video kararı (merkez, kullanıcının önerisi, 15 Aralık):** Odysseia seri değil, tek video. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. İskelet ve süre `FILM_ISKELETI.md`'de (~14,5 dk): kanca, **Kiklop ana perde** (%55–65), bedduanın kaybı sayarak hızlanan gerçekleşmesi, kıyıya dönen kapanış. Bu brifte "bölüm" denen yer bu tek videodur; Kiklop'a dair her karar ana perde için geçerli. Biçim: `filozoflar/aristoteles/BRIEF.md`.
 
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 
 ## Karar verilmiş olanlar (seri seçilince)
-- **Seri:** "Odysseia: eve dönüşün bedeli", 1. bölüm. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın 7 Ocak 2027 perşembe 18:00 (takvimin son hâli, 3 Aralık), seri üç günde bir (7–19 Ocak); bu bölüm yayına girdiğinde 2. bölüm teslim edilmiş olur.
+- **Video:** "Odysseia: eve dönüşün bedeli", tek video. Sorusu: **"Hayatta kalmak sana neye mal olur?"** Yayın 7 Ocak 2027 perşembe 18:00.
 - **Bedel anı (kaynakta):**
   - Odysseus on iki adamla mağaraya girer. Tayfa peynirleri ve kuzuları alıp kaçmak ister, Odysseus devi görmek ve konukluk armağanı almak ister (*Od.* 9.224–230).
   - Polyphemos altı adamı yer: ikisi akşam, ikisi sabah, ikisi ertesi akşam.
@@ -15,7 +15,7 @@
   - Polyphemos Poseidon'a dua eder: dönmesin; dönecekse geç, kötü, bütün yoldaşlarını yitirmiş, başkasının gemisinde dönsün ve evinde dert bulsun (9.526–535). Kehanet harfi harfine gerçekleşir.
 - **Okuma (kullanıcının seçimi, 3 Aralık; `seri-2/OKUMA_TAHMINLERI.md`):** göz **adını haykıran Odysseus**. Rahatsız eden: **bedeli yanındakiler öder.** Merak (mağarada kalmak) ve kibir (adını haykırmak) Odysseus'un; altı ölü ve sonra bütün tayfa yanındakilerin. Bedel cümlesi beddua ("bütün yoldaşlarını yitirmiş"), tepki cümlesi Odysseus'un tayfaya bakmadan küreğe dönmesi değil, kaynakta ne yaptığıdır: kurban keser, Zeus kabul etmez (9.551–555). Hüküm açık: lider kahraman mı, sorumlu mu?
 - **Kullanıcının gerekçesi (dış kaynak, 3 Aralık; `OKUMA_TAHMINLERI.md`):** asimetrik sorumluluk ve "yol arkadaşlığına ihanet". Tayfanın iki uyarısı (9.224–230 mağarada, 9.492–499 gemide) sahnelenir: tayfa konuşur, dinlenmez. Hüküm verilmez: Odysseus'un yası da kaynakta (9.565–566). Anlatım onu ne kahraman ne bencil diye mühürler. "Narsisizm" yok, *hybris* kendi bağlamında. Polyphemos'a "ucuz empati" ve "aslında canavar biziz" ters köşesi yok.
-- **Okuyucu:** Adorno ve Horkheimer, *Aydınlanmanın Diyalektiği*, "Odysseus ya da mit ve aydınlanma" ekskürsü (1944/47; telifli: fikir, en çok bir cümle künyeyle). Okuma şu: kurnazlık kendini inkâr ederek hayatta kalmaktır. Kullanıcının okumasına bağlanan yanı: Adorno'da da bedeli ödeyen kulağı tıkalı kürekçiler (Sirenler bölümüne köprü). "Kimse" adı Odysseus'u kurtarır, ama ad ile kendilik arasındaki bu yarılma adını haykırdığı anda kapanır ve bedeli getirir. Okuyucu bir sahne olarak verilir: 1944, sürgündeki iki Alman filozof, Kaliforniya'da bir masada. Soyut ders olarak anlatılmaz.
+- **Okuyucu:** Adorno ve Horkheimer, *Aydınlanmanın Diyalektiği*, "Odysseus ya da mit ve aydınlanma" ekskürsü (1944/47; telifli: fikir, en çok bir cümle künyeyle). Okuma şu: kurnazlık kendini inkâr ederek hayatta kalmaktır. Kullanıcının okumasına bağlanan yanı: Adorno'da da bedeli ödeyen kulağı tıkalı kürekçiler (II. perdedeki Sirenler durağına köprü). "Kimse" adı Odysseus'u kurtarır, ama ad ile kendilik arasındaki bu yarılma adını haykırdığı anda kapanır ve bedeli getirir. Okuyucu bir sahne olarak verilir: 1944, sürgündeki iki Alman filozof, Kaliforniya'da bir masada. Soyut ders olarak anlatılmaz.
 - **Kanca (merkezin açılış tavsiyesi, 13 Aralık; `analiz/2026-12-08-acilis-karsilastirmasi.md` "7. gün güncellemesi"):** 0:30'da kalan izleyici, ilk cümlesi ≤ 8 kelime olan videolarda medyan %66,5, 17–30 kelime olanlarda %56 (8 videonun 6'sı uyuyor). Kayıp 0:10'a kadar oluyor; ayıran şey ilk 10 saniyenin tamamı (Dune'da ilk cümle kısaydı ama ikinci cümle uzundu, arkasından tanıtım listesi geldi: −21).
   - İlk cümle ≤ 8 kelime ve ≤ 3 sn; tek somut görüntü ya da tek soru. İkinci cümle de kısa; iki nokta ve "…" ile uzamaz.
   - İlk 30 sn'de ad ya da tanıtım listesi yok: Odysseus, Polyphemos, yoldaşlar ve Poseidon bir arada sayılmaz. Kimlik bilgisi tek cümle.
@@ -24,24 +24,24 @@
   - **Film kancasıyla uyumlu öneri** (`FILM_ISKELETI.md`): "Denizden bir adam çıktı. Yapayalnız." (2 + 1 kelime, kıyıya vuran çıplak siluet) → "On iki gemiyle yola çıkmıştı." (5) → "Neden tek başına döndü?" (4). Kimlik tek cümle sonra: "Adı Odysseus'tu; Truva'dan evine dönüyordu." Mağara en geç ~0:30'da başlar. Sapma olursa `uretim_plani.md`'ye tek satır.
 - **Seri dikişi:**
   - Sokrates (*Savunma* 41c) ölümden sonra Odysseus'u ve Sisifos'u sorgulamak istediğini söyler. Bu, ilk seriden gelen izleyicinin kapısıdır: kancada değil, kapanışta ya da sabit yorumda.
-  - Bitiş ekranı: büyük öğe 2. bölüm (Ölüler ülkesi; yayında değilse oynatma listesi), ikinci öğe Sokrates.
+  - Bitiş ekranı: büyük öğe Sokrates (*Savunma* 41c'nin dikişi), ikinci öğe "Mitoloji ve Felsefe" oynatma listesi.
 - **Tanıdık kapı:** "odysseus kimdir" 135 B / 96 B (15 yeni video, yükseliyor); "odysseus ve kiklop" 69 B / 69 B; "polifemos" aramaları İngilizce ve müzikalle kirli. "Tepegöz" ölçüldü (3 Aralık): ilk 10'un 6'sı Minecraft parodisi, "tepegöz hikayesi" 37 B / 2 B, çocuk ve oyun kitlesi. Arama niyeti bizim anlatımımız değil; başlıkta "Kiklop" ve "Odysseus".
-- **Kaynaklar (kamu malı, satır numarasıyla, Yunancadan kendi Türkçemiz):** Homeros, *Odysseia* IX (Murray 1919 ve Butcher–Lang 1879 yalnız karşılaştırma için); *Od.* I.68–75 (Poseidon'un öfkesi); XI.100–137 (Teiresias: "başkasının gemisinde"); Euripides, *Kyklops* (isteğe bağlı). Erhat ile Kadir'in çevirisi telifli: en çok birkaç dize, künyeyle.
+- **Kaynaklar (kamu malı, satır numarasıyla, Yunancadan kendi Türkçemiz):** Homeros, *Odysseia* V.282–457 (sal, Phaiak kıyısı), VII.259 (Kalypso, yedi yıl), IX, X.80–132 (Laistrygonlar), XII.158–259 (Sirenler, Skylla), XII.260–425 (Helios), XIII.70–124 (Phaiak gemisi) (Murray 1919 ve Butcher–Lang 1879 yalnız karşılaştırma için); *Od.* I.68–75 (Poseidon'un öfkesi); XI.100–137 (Teiresias: "başkasının gemisinde"); Euripides, *Kyklops* (isteğe bağlı). Erhat ile Kadir'in çevirisi telifli: en çok birkaç dize, künyeyle.
 - **Üslup:** seri motoru `seri-2/motor/` (14 Aralık'ta kilitlendi, `USLUP.md`): siyah figür + kil kazıma; tek teknik, esnemez. Arka plan levhaları Banana'dan (`kanal/BANANA.md`; mekânlar ve sınama karesi `KIKLOP_LEVHALAR.md`). Tanınan dönem nesnesi: Eleusis amforası (MÖ ~670), Polyphemos'un kör edilmesi; kamu malı fotoğraf, lisans kontrolü. Ana mekân mağara; kıyı kancada ve kapanışta, gemi kaçışta (`KIKLOP_LEVHALAR.md` L1–L7).
 
 ## Hassasiyet (baştan)
 - **Merkezin 14 Aralık notları (`seri-2/USLUP.md` "Hassasiyet notları"):** Kiklop'ta top gibi kıvırcık saç ve iri beyaz göz yok; saç dalgalı ya da düz, tek göz küçük ve sıcak tonda. Koçun altındaki tayfa yüzüstü değil: elleri yünü kavrar, yüzü yukarı bakar. Kalabalıkta avuç açık kaldırılan kol yok.
 - **Durdurucu (merkez, 3 Aralık):** 2026 *The Odyssey* filmi ve *EPIC: The Musical* telifli. Karakter tasarımı, kostüm ya da görsel dünya taklidi yok, müzikleri yok. Kapakta ya da başlıkta filme gönderme yapılacaksa yalnız adla yapılır. Bütün figürler vazo geleneğinden gelir.
-- **Durdurucu, seri boyunca (5. bölüm):** talip katliamı ve asılan hizmetçiler dram ölçüsüyle verilir: yumuşatılmaz, gerçekçi yakın plan yok (siluet, gölge, vazo dili). İp ve direk birleşimi simge taramasında tam boy karede bakılır.
+- **İthaka bu videoda tek cümle:** talipler gösterilmez; katliam ve asılan hizmetçiler ileride ayrı video adayı (`FILM_ISKELETI.md`), orada dram ölçüsüyle.
+- **Dizi durakları (II. perde):** Laistrygonların kayalarla gemi batırması, Skylla'nın altı adamı, yıldırımla dağılan gemi: dram ölçüsü, kan ve yara yakın planı yok, üslupla. Skylla çok başlı yaratık: başlar küçük boyda kalabalık el ya da yılan dinî ikonografisi (Medusa) okunmasın, simge taraması. Yıldırım `dzSimsek` (çatallı zikzak).
 - **Yamyamlık ve gözün oyulması:** kaynak anlatıyor, yumuşatılmaz (dram ölçüsü). Görüntüde siluet ve gölge; yakın plan kan ya da yara yok. Kazık + göz yakın planı simge taramasına (darbe yönü, haç).
 - **Tanrılar:** Poseidon mitin içinde, Prometheus'taki Zeus gibi; dinî karşılaştırma yok. Duayı tanrı figürüyle değil denizle göster.
 - **Tepegöz:** Dede Korkut ile karşılaştırma milliyetçi ya da "kim kimden aldı" tartışmasına kayabilir. Ya hiç girmez ya tek cümle olgu olarak girer ("aynı masal tipi Dede Korkut'ta Tepegöz'dür").
 - **Telif:** Nolan'ın *The Odyssey* filmi (2026) ve *EPIC: The Musical*: görüntü, müzik ve tasarım yok. Polyphemos tasarımı vazodan gelir.
 - **Karikatür birleşimi:** tek göz büyük ve beyaz çizilirse karikatür okunur. Kiklop'un gözü küçük, sıcak tonda ve vazo dilinde olur.
 
-## Film sürümü için (merkezin tek film ölçüsü, 5 Aralık; `seri-2/FILM_ISKELETI.md`)
-- Bölümün kancası film için de yazılır: filmin tek kancası bu bölümün kancası olmayabilir (iskelette Phaiak kıyısı). Bu bölümün kimlik cümleleri (Odysseus kim, Truva) tek bloğa toplanır, filmde kesilebilsin.
-- Son cümle bedduanın kendisi ya da onun gerçekleşmeye başladığı an olur (filmin omurgası). **Abone ya da "ekranda" çağrısı yok** (merkez, 14 Aralık; `analiz/2026-12-14-kurgu-temposu.md`: 11 videoda hikâye sonrası kaybın %72–100'ü çağrının başladığı andan bitişe kadarki son ~25 sn'de). Bitiş ekranı son anın içinde açılır; çağrı gerekiyorsa açıklamaya ya da sabit yoruma gider.
+## Bitiş (merkez, 14 Aralık)
+- Son cümle hikâyenin son anı (`FILM_ISKELETI.md` III. perde). **Abone ya da "ekranda" çağrısı yok** (`analiz/2026-12-14-kurgu-temposu.md`: 11 videoda hikâye sonrası kaybın %72–100'ü çağrının başladığı andan bitişe kadarki son ~25 sn'de). Bitiş ekranı son anın içinde açılır; çağrı gerekiyorsa açıklamaya ya da sabit yoruma gider.
 
 ## Kurye imza figürü (merkezin BRIEF eki, 7 Aralık; `kanal/MERKEZ_DEVIR.md`)
 - Bitiş ekranında (son 20 sn) kanal tanıtımındaki kurye silueti mektubu **sessizce** teslim eder (anlatım yok; son anın görüntüsünün parçası, çağrı değil): şapka, palto, çanta, mektup (`kurye/BENIOKU.md`, dal `claude/3d-puppet-drawing-shader-4ca4y8`). Karikatür maskot değil: koyu siluet, yüz ayrıntısı yok, karikatür birleşimi yok.
@@ -65,7 +65,7 @@
   - **(a) Ad özne:** "Odysseus Adını Neden Haykırdı?" (30) · "Odysseus Kurtulduğu An Neden Bağırdı?" (37) · "Kiklop'u Kör Eden Adam Neden Adını Verdi?" (41)
   - **(b) Ad iki noktadan sonra:** "Bedeli Yanındakiler Öder: Odysseus" (34) · "Adını Söylemenin Bedeli: Odysseus" (33)
 - **Kapak hunisi önerilen kenar çubuğu boyunda:** 168×94, açık ve koyu temada yan yana sınanır (rakip akış örnekleriyle; `kanal/KAPAK_SISTEMI.md` test seti). Banana kapak taslakları merkezden gelir.
-- **Seri ipine yaslanılmaz:** şerit işlemedi; bölüm kendi başına bir video olarak tutmalı.
+- **Seri ipine yaslanılmaz:** şerit işlemedi; tek video kararının gerekçelerinden biri.
 - **Ölçek kadrajı (kullanıcının referansı):** en az bir planda Kiklop'un yalnız dizi, eli ya da ayağı kadrajda, Odysseus yanında küçük. Dev, gövdesi gösterilmeden okunur.
 - **Kapak hunisine ek aday:** kumda yarı gömülü kırık kalas ya da dümen küreği (yatık, dik değil: mızrak okunur), uzakta karaya vurmuş gemi, ufukta sıcak ışık. Kancanın "denizden çıkan yalnız adam"ıyla aynı yerde duruyor; K1'de iki vaatli kapak taslağının biri olabilir.
 - **Tempo:** kesme sıklığı ve tempo için kural yok; üç ayrı ölçümde etkisi görünmedi (merkez, 14 Aralık). Kesme cümleye ve olaya göre konur.
@@ -80,6 +80,30 @@
     - 1,0 sn: ilk kelime başlar, kesme "Denizden" sözünde kıyıdaki adama.
     - İlk 5 sn böylece iki vaadi de karşılar: A'nın kor ucu, B'nin kıyıdaki adamı. Test sürerken açılış değişmez.
     - **Döngü kapanışı:** kor uç kancanın içinde bir ileri atlamadır. Aynı görüntü (aynı kadraj, aynı cızırtı) mağarada gerçek yerine geldiğinde (9.375–378, kazığın ateşte kızdırılması) izleyiciyi karşılar. Bölüm sohbeti iki planı aynı kurar ve ikincisinde sesi aynı efektle başlatır.
-    - Film (`FILM_ISKELETI.md`): kancası bölümünkiyle aynı, kor uç dahil.
+    - Tek video olduğu için kanca bir kez kaydedilir; döngü kapanışı I. perdede.
 - **L4 mağara içi:** L4_a seçildi (doğal kaya); yeniden üretilecek. Kemerler ve nesne sırası orta koyu kile çekilecek, nesne sırası figür boyunun altında ya da figürsüz bölgede kalacak (koç arkasındaki kap sırasıyla birleşiyordu). Sarkıt sırası ağız ve diş okumasına yaklaşabilir; izlenir.
 - **Motor:** levhalı karede friz kendi koyu zeminiyle çiziliyor (`bandBg`), açık levha bandında soluk kalmıyor. Kare: `motor/deneme/kareler/k0_levha_friz.jpg`.
+
+## Üretim takvimi (tek video; merkezin 15 Aralık kararı)
+Tarih düzeni: yayın 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet, K2 senaryo + kaynak + Fable okuması + seslendirme, K3 teslim (`YONETIM_FARKLARI.md`). Tek video sohbeti; motor `seri-2/motor/`.
+
+| Tarih | İş | Kapı |
+|---|---|---|
+| 16–19 Ara | II. perde motoru: Laistrygon kayaları ve batan gemiler, Skylla, Helios sığırları, sal, 12 gemilik sayaç frizi. Levhalar hazır (L1, L2, L4, L5b, L6, L7). | K0 eki |
+| 19 Ara | Seçim önerisi (`SECIM_ONERISI.md`), video sohbeti açılır | |
+| 20–21 Ara | **K1:** ≥ 10 başlık (tanıdık ad ilk ~40 karakterde), kapak hunisi (A/A0 K4, B ayrı vaat; 168×94 açık ve koyu), cümle iskeleti, 3 tahmin | K1 |
+| 22–24 Ara | Senaryo (`senaryo.json`; `tempo_kontrol.py`, `tts_alt_denetim.py`), kaynak denetimi (satır numaralı), Fable senaryo okuması | |
+| 25 Ara | **K2:** okunuş denemesi, ardından seslendirme (iki çekim). **Kredi onayı kullanıcıdan, çağrıdan hemen önce.** | K2 |
+| 26–29 Ara | Animatik (sesli), Fable üç kişilikli okuma animatikte, düzeltme | |
+| 29 Ara–1 Oca | Animasyon (`film.js`), müzik (bedduanın motifi), miks | |
+| 2–3 Oca | Render, Neon ve Carbon izleme, hassasiyet taraması (tam boy ve 168 px, ses) | |
+| **4 Oca** | **K3 teslim:** `teslim_denetimi.py`, üç kopya, `yayin.md`, SRT | K3 |
+| 7 Oca 18:00 | Yayın (kullanıcı) | |
+
+- **Çakışma:** takvimde 28 Aralık derleme, 31 Aralık Stanford, **4 Ocak Lale** yayınları var. Lale ile Odysseia arası 3 gün. Yamyamlık kesinleşirse ya Lale kayar ya Odysseia 11 Ocak'a gider. Takvim merkezin.
+- **Tampon:** 26–29 Aralık ile 2–3 Ocak arasında birer gün pay var. Animasyon K0 motorunun üstüne kurulduğu için en büyük risk II. perdenin yeni sahneleri; 16–19 Aralık'ta önden çizilir.
+
+## Kredi tahmini (Emrullah)
+- **Ölçü:** Seneca 7.539 etiketli karakter → 8:40,8 video (~14,5 karakter/sn video süresi); Epiktetos 7.368 → gerçek 14.927 kredi (iki çekim + deneme). Etiketler de ücretleniyor.
+- **Bu video:** ~14,5 dk (870 sn) × ~14,5 = **~12.600 etiketli karakter**. İki çekim **~25.200** + okunuş denemesi (Polyphemos, Laistrygon, Skylla, Eurylokhos, Kalypso, Phaiak, Horkheimer; ~200 karakter, tek çekim) = **~25.400 kredi**. Süre 13–16 dk aralığında **~22.800–28.000**.
+- Ölçüm senaryodan sonra `vo_sections.py` ile yeniden yapılır; kalan kredi ve onay K2'de kullanıcıya bildirilir. Seri planı ~75 B'ydi; tek video ~25 B.
