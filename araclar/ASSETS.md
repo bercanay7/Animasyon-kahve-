@@ -60,4 +60,5 @@
 
 ## Nano Banana levhaları (15 Aralık 2026)
 - Kiklop L4 mağara içi (v2): `seri-2/motor/levha/L4.jpg` (seri-2-plan dalı), istem `analiz/2026-12-15-banana-kiklop/l4v2_istem.txt`, 15 Aralık 2026.
+- Kiklop L1 kıyı ve L5 mağara ağzı, kapak A0: `analiz/2026-12-15-banana-kiklop/` (istemler yanında), 15 Aralık 2026.
 - Google AI Pro aboneliği, Antigravity CLI image-generator. Theodora açılış levhaları `biyografi/theodora/levha/`, Kiklop kapak ve L4 `analiz/2026-12-15-banana-kiklop/`; istemler yanlarında. Kullanım kuralı `kanal/BANANA.md`.

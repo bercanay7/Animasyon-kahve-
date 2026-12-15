@@ -16,3 +16,8 @@
 
 ## Pencere 2: L4 v2 (`L4_v2.jpg`, `k0v2_yanyana.jpg`, `k0v2_246.png`)
 Kemer ve nesneler orta koyu kil tonunda, nesne sırası alçak ve solda. **K0 geçti:** dev, koçlar ve koçun altındaki adam 246 px'te ayrışıyor; katmanlı kemerler derinlik veriyor, degrade yok; sarkıt sırası kalktı; doku motorla birleşiyor. Kalan küçük not: levhanın ağız açıklığı motorun taşının arkasında ince bir açık şerit bırakıyor; motor ağız konumunu levhaya göre ayarlar ya da levhanın ağzı taşın arkasına denk getirilir.
+
+## Pencere 3 (15 Aralık akşam): L1, L5, kapak A'nın odaksız eşi (`pencere3_onizleme.jpg`)
+- **L1 kıyı:** düz kum, düz ufuk, uzak dağ ve orta tepe katmanı, kazımalı kıyı çizgisi; figür ve gemi yok. Kabul.
+- **L5 mağara ağzı dıştan:** orta koyu kil kaya yüzü, kazıma damarları, boş koyu ağız (taş motorda), yanlarda alçak defne çalıları; sabah ışığı yalnız düz açık kil gök. Kabul; çalı dalları küçük boyda haç okumuyor.
+- **Kapak A0 "ADIM KİMSE" odaksız:** A ile aynı kompozisyon, kazık ucu soğuk, ocak ve kor yok (K4 sınaması için eş). Dev tek gözlü.
