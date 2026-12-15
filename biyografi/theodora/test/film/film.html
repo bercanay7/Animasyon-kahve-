@@ -31,6 +31,7 @@
 kurCekim(document.getElementById('c'));
 (async () => { for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
   const V = '../../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
+  if (LEVHA_ACIK) for (const [k, v] of Object.entries(LEVHA_DOSYA)) window.GORSEL['lv_' + k] = '../../levha/' + v;   // Banana açılış levhaları (P001–P014); ?levha=0 eski zemin
   await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
   const q = new URLSearchParams(location.search), B = +(q.get('bas') || 0), S = +(q.get('son') || window.DUR);
   const asil = window.renderAt, asilL = window.shotList; window.renderAt = t => asil(t + B); window.DUR = S - B;

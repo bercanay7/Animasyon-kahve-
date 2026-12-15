@@ -32,9 +32,12 @@ function B_kizlar(R, t, x0, y, s, o = {}) {
 // P011 (yakın → geniş): kızların arkasından, baş hizasında üç çelenkli baş; `çelenkler`de çelenkler yandan güneş alır; `yere`de geri çekilip yükselirken tribündeki başlar aşağıya, kızlara döner
 pf('P011', (R, st) => { const t = st.t, c = clamp((st.t - E_(st, 'celenkler') + .5) / .6), y = ey(st, 'yere', .7);   /* çelenk ışığı sözcükten 0,5 sn önce (Neon v2) */
   R.havuz(700, 560, 1300, { kar: .4, isi: .14, renk: '255,214,160' }); R.kenarIsik({ katlar: [2], d: 5, r: 1500, a: .35 + .6 * c, x: -200, y: 520 });
-  HIPO.kumDuzey(R, t, { tribun: 'yok', zy: 560 });
-  R.kat(0, .3, .3); B_tribun(R, 260, 5, 52, 9, 120, { egim: y, ds: .8 });   // dolu Yeşiller tribünü; `yere`de sıralar bir kâğıt boyu aşağı, kızlara eğilir
-  R.sis(.3, '214,198,170');
+  if (LV_kumDuzey(R, st, t, { tribun: 'yok', zy: 560 }) && LEVHA_ACIK) {   // levha: tribün basamakları; sıralar basamak çizgilerinde, merdivende kimse yok
+    const lo = lvKum(560), ys = lvTribunSira(lo, 6, 132, 20); R.kat(0, .3, 0); const fig = [];
+    ys.forEach((yy, k) => { for (const F of figurSirasi([[-800, yy + y * 8], [2800, yy + y * 8]], 9 + k * .8, 120 + k, { sik: 1.7 + (k % 3) * .35, yj: 1.2, bas: true, bosluk: .3, kol: .05 })) if (!lvMerdivende(lo, F.x)) fig.push(F); });
+    R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 }); }
+  else { R.kat(0, .3, .3); B_tribun(R, 260, 5, 52, 9, 120, { egim: y, ds: .8 });   // dolu Yeşiller tribünü; `yere`de sıralar bir kâğıt boyu aşağı, kızlara eğilir
+  R.sis(.3, '214,198,170'); }
   const ks = B_kizlar(R, t, 980, 1010, 1, { f: 1, elde: c });   // önden (merkez: ellerdeki çelenkler görünsün)
   R.kat(3, 1, 0); for (const k of ks) if (k) B_celenk(R, k, c);
   R.kat(5, 1.1, 0); HIPO.kumTozu(R, t, 640, 900, .8);
@@ -44,7 +47,7 @@ pf('P011', (R, st) => { const t = st.t, c = clamp((st.t - E_(st, 'celenkler') + 
 // P012 (orta → geniş): ayı kafesinin önü; baba tam boy; `ölmüş`te yatar (Sabit 4), taban izi; `ayı`da ayı ize döner
 pf('P012', (R, st) => { const t = st.t, o = ey(st, 'olmus', .5, E.lin), a = ey(st, 'ayi', .5);
   R.havuz(820, 500, 1100, { kar: .45, isi: .14, renk: '255,222,170' }); R.kenarIsik({ katlar: [2, 4], d: 5, r: 1300, a: .8, x: 200, y: 200 });
-  HIPO.kumDuzey(R, t, { tribun: 'soluk', zy: 560 });
+  LV_kumDuzey(R, st, t, { tribun: 'soluk', zy: 560 });
   R.kat(2, 1, .7); HIPO.kafes(R, 980, 930, 620, 420); const bx = 1260 + Math.sin(t * .9) * 160;
   HIPO.ayi(R, B_ayiX(a > 0 ? lerp(bx, 1100, a) : bx, 980, 620, 200), 920, 200, a > .3 ? -1 : (Math.cos(t * .9) > 0 ? 1 : -1), a > 0 ? t * .2 : t * .7);
   R.koyu(YOL.rect(1000, 640, 14, 40), { pay: 2 }); R.koyu({ l: [YOL.ell(1007, 700, 18, 18), YOL.rect(1001, 712, 12, 60), YOL.rect(1001, 760, 26, 10)] }, { pay: 2 });   // kanca + anahtar
@@ -57,7 +60,7 @@ pf('P012', (R, st) => { const t = st.t, o = ey(st, 'olmus', .5, E.lin), a = ey(s
 // itme: kafes kapısının yanı, göğüs hizası: solda seki, kese ve üçüncü adamın yen ağzı; `rüşvetle`de kese gölgeye kayar; `gitmiş`te anahtar kancadan üçüncü adamın askısına
 pf('P013', (R, st) => { const t = st.t, ev = ey(st, 'evlenip', .6), ku = ey(st, 'kurtarmaya', 1.0, E.io2), ru = ey(st, 'rusvetle', .6, E.io2), gi = ey(st, 'gitmis', .6, E.io2);
   R.havuz(lerp(1250, 900, ku), 560, 900, { kar: .5, isi: .14, renk: '255,222,170', parla: { x: 1007, y: 735, r: 60, a: .5 * ku * (1 - gi) } });
-  HIPO.kumDuzey(R, t, { tribun: 'soluk', zy: 520 });
+  LV_kumDuzey(R, st, t, { tribun: 'soluk', zy: 520 });
   R.kat(2, 1, .7); HIPO.kafes(R, 1060, 930, 600, 420); HIPO.ayi(R, B_ayiX(1360 + Math.sin(t * .8) * 140, 1060, 600, 200), 920, 200, Math.cos(t * .8) > 0 ? 1 : -1, t * .7);
   R.koyu(YOL.rect(1052, 690, 22, 30), { pay: 2 });   /* kilit: kafes çerçevesine bitişik (havada kalan dikey parça okunuyordu) */
   // seki, kese, üçüncü adam (solda gölgede; yalnız yen ağzı ve gövde kenarı kadraja girer)
@@ -81,12 +84,15 @@ pf('P014', (R, st) => { const t = st.t, he = ey(st, 'herkes', .7), tu = ey(st, '
   R.kat(0, .25, 0); R.ton(YOL.rect(-800, -900, 3600, 3000), .5, 1, { kenar: false });
   { const r = rng(4); const yol = YOL.P(q => { q.moveTo(-800, -40); let x = -800; while (x < 2800) { const w = 90 + r() * 200, hh = 30 + r() * 90; q.lineTo(x, -40 - hh); if (r() < .5) q.lineTo(x + w * .5, -40 - hh - w * .14); q.lineTo(x + w, -40 - hh); x += w + r() * 30; } q.lineTo(2800, 0); q.lineTo(-800, 0); q.closePath(); });
     R.ton(yol, .3, 1, { kw: 3 }); R.sis(.3, '214,198,170'); }   // şehir siluetinin çatıları; koyu bant mektup kutusu gibi okunuyordu (kubbe ve sütun yok)
-  R.kat(1, .45, 0); R.ton(YOL.rect(-800, 0, 3600, 860), .44, 1, { kenar: false }); for (let k = 0; k < 11; k++) R.ton(YOL.rect(-800, 20 + k * 72, 3600, 9), .34, 1, { kenar: false });
-  R.kat(1, .45, .3); B_tribun(R, 60, 6, 72, 10, 150, { ds: 1 });   // üst tribün (uzak)
+  R.kat(1, .45, 0); R.ton(YOL.rect(-800, 0, 3600, 860), .44, 1, { kenar: false });
+  const lv = LEVHA_ACIK && levha(R, st, 'kum', LV.P014);   // levha: tribün basamakları ve kapılı duvar; üst tribün sıraları basamak çizgilerinde
+  if (lv) { R.kat(1, .45, .3); const ys = lvTribunSira(LV.P014, 6, 128, 20), fig = []; ys.forEach((yy, k) => { for (const F of figurSirasi([[-800, yy], [2800, yy]], 10 + k, 150 + k, { sik: 1.7 + (k % 3) * .35, yj: 1.2, bas: true, bosluk: .3, kol: .05 })) if (!lvMerdivende(LV.P014, F.x)) fig.push(F); }); R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 }); }
+  else { for (let k = 0; k < 11; k++) R.ton(YOL.rect(-800, 20 + k * 72, 3600, 9), .34, 1, { kenar: false });
+  R.kat(1, .45, .3); B_tribun(R, 60, 6, 72, 10, 150, { ds: 1 }); }   // üst tribün (uzak)
   R.sis(.55 - .4 * he, '214,198,170');
   const dal = tu > 0 ? .6 * Math.max(0, 1 - (st.t - E_(st, 'tutar')) / 2.5) : 0;
   R.kat(2, .8, .6); for (let k = 0; k < 3; k++) { KALABALIK.serit(R, { y: 520 + k * 130, x0: -200, x1: 820, s: 16 + k * 4, tohum: 10 + k, t, dalga: dal, sopa: .25, dagink: true }); KALABALIK.serit(R, { y: 520 + k * 130, x0: 1100, x1: 2120, s: 16 + k * 4, tohum: 20 + k, t, dalga: dal, sopa: .25, dagink: true }); }
-  R.kat(1, .8, .3); R.ton(YOL.rect(-800, 830, 3600, 600), .7, 1, { kenar: false });
+  if (!lv) { R.kat(1, .8, .3); R.ton(YOL.rect(-800, 830, 3600, 600), .7, 1, { kenar: false }); }   // arena kumu (levhada var)
   R.kat(3, 1, .7); const r = rng(3);
   for (let i = 0; i < 6; i++) HIPO.flama(R, 60 + i * 130 + r() * 30, 560 + (i % 2) * 60, 180 * (.55 + .45 * y1), -.3 - r() * .2, 'cizgili', t, y1, { yon: -1, kirlangic: true });
   for (let i = 0; i < 6; i++) HIPO.flama(R, 1150 + i * 130 + r() * 30, 560 + (i % 2) * 60, 180 * (.55 + .45 * m1), .3 + r() * .2, 'duz', t, m1);
