@@ -38,23 +38,32 @@ const pk = st => clamp((st.t - st.at) / (st.F ? st.F.sure + (st.F.bas - st.at) :
 // ?levha=0: eski görünüm (motorun kendi zemini). Ayar: { p, kat, x, y, s } → levha pikseli (u, v) dünyada (x + u·s, y + v·s).
 const LEVHA_ACIK = !(typeof location !== 'undefined' && new URLSearchParams(location.search).get('levha') === '0');
 const LEVHA_DOSYA = { sehir: 'sehir.jpg', liman: 'liman.jpg', oda: 'oda.jpg', hipodrom: 'hipodrom.jpg', kum: 'kum.jpg' };
-const LV_M = 360;   // kenar uzatma payı (levha pikseli): kamera levhanın dışını görürse kenar satırı/sütunu dışa uzatılır (boş zemin yok)
+const LV_M = 360;   // kenar payı (1344 tabanında levha pikseli): kamera levhanın dışını görürse kenar aynalanıp koyulaşarak uzar (boş zemin yok)
 const LV_TUVAL = {};
 // uzatılmış levha tuvali (bir kez, belirlenimci). o.ust: [v0, v1] üst kenar yumuşak geçiş (levha pikseli; v0'ın üstü saydam).
 // o.yama: üst kenarda [u0, u1] aralıkları komşu satır parçasıyla doldurulur (Hipodrom kathisması yukarı sütun gibi uzamasın)
 function lvTuval(ad, o = {}) {
   const im = KOLAJ.GOR['lv_' + ad]; if (!im) return null;
-  const key = 'lvx_' + ad + '|' + (o.ust || '') + '|' + (o.yama || '');
+  const key = 'lvx_' + ad + '|' + (o.ust || '') + '|' + (o.yama || '') + '|' + (o.kenar || '');
   if (LV_TUVAL[key]) return key;
-  const w = im.width, h = im.height, M = LV_M, k = 3, c = makeCanvas(w + 2 * M, h + 2 * M), g = c.getContext('2d'), T = makeCanvas(c.width, c.height), q = T.getContext('2d');
-  q.drawImage(im, k, 0, 1, h, 0, M, M, h); q.drawImage(im, w - 1 - k, 0, 1, h, M + w, M, M, h);   // sol, sağ
-  q.drawImage(im, 0, k, w, 1, M, 0, w, M); q.drawImage(im, 0, h - 1 - k, w, 1, M, M + h, w, M);   // üst, alt
-  for (const [sx, sy, dx, dy] of [[k, k, 0, 0], [w - 1 - k, k, M + w, 0], [k, h - 1 - k, 0, M + h], [w - 1 - k, h - 1 - k, M + w, M + h]]) q.drawImage(im, sx, sy, 1, 1, dx, dy, M, M);
-  for (const [u0, u1] of (o.yama || [])) { const d = u1 - u0; q.drawImage(im, u0 - d, k, d, 1, M + u0, 0, d, M); }
-  q.drawImage(im, M, M); g.filter = 'blur(8px)'; g.drawImage(T, 0, 0); g.filter = 'none';   // uzatma payı bulanık (tek satırın gren çizgisi sütun gibi uzamasın)
-  g.drawImage(im, M, M);
-  if (o.ust) { g.globalCompositeOperation = 'destination-in'; const gr = g.createLinearGradient(0, M + o.ust[0], 0, M + o.ust[1]); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; }
-  LV_TUVAL[key] = c; KOLAJ.GOR[key] = c; return key;
+  // Neon açılış okuması (15 Aralık): kenar payı aynalanır (bulanık uzatma şeridi görünüyordu); levha x2 (2688×1512, Lanczos + unsharp) ise f = 2
+  const f = im.width / 1344, w = im.width, h = im.height, M = Math.round(LV_M * f), c = makeCanvas(w + 2 * M, h + 2 * M), g = c.getContext('2d');
+  const ayna = (sx, sy, sw, sh, dx, dy, fx, fy) => { g.save(); g.translate(dx + (fx < 0 ? sw : 0), dy + (fy < 0 ? sh : 0)); g.scale(fx, fy); g.drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh); g.restore(); };
+  ayna(0, 0, M, h, 0, M, -1, 1); ayna(w - M, 0, M, h, M + w, M, -1, 1); ayna(0, 0, w, M, M, 0, 1, -1); ayna(0, h - M, w, M, M, M + h, 1, -1);   // sol, sağ, üst, alt
+  ayna(0, 0, M, M, 0, 0, -1, -1); ayna(w - M, 0, M, M, M + w, 0, -1, -1); ayna(0, h - M, M, M, 0, M + h, -1, -1); ayna(w - M, h - M, M, M, M + w, M + h, -1, -1);
+  for (const [u0, u1] of (o.yama || [])) { const a = u0 * f, d = (u1 - u0) * f; g.drawImage(c, M + a - d, 0, d, M, M + a, 0, d, M); }   // üst payda kathisma ters dönmesin: komşu payla örtülür
+  if (o.kenar === 'duz') {   // Hipodrom: aynalı pay ikinci pist okutuyordu; pay levhanın dış halkasının ortalama tonuyla düz doldurulur, levha kenarı ona 40 px'te erir
+    const t = makeCanvas(w, h), tg = t.getContext('2d'); tg.drawImage(im, 0, 0); const d = tg.getImageData(0, 0, w, h).data, ort = [0, 0, 0]; let n = 0;
+    for (let y = 0; y < h; y += 4) for (let x = 0; x < w; x += 4) if (x < 8 * f || y < 8 * f || x > w - 8 * f || y > h - 8 * f) { const i = (y * w + x) * 4; ort[0] += d[i]; ort[1] += d[i + 1]; ort[2] += d[i + 2]; n++; }
+    const rgb = ort.map(v => Math.round(v / n)).join(','); g.fillStyle = `rgb(${rgb})`; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, M, M);
+    const e = 40 * f; for (const [x0, y0, x1, y1, rx, ry, rw, rh] of [[M + e, 0, M, 0, M, M, e, h], [M + w - e, 0, M + w, 0, M + w - e, M, e, h], [0, M + e, 0, M, M, M, w, e], [0, M + h - e, 0, M + h, M, M + h - e, w, e]]) {
+      const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, `rgba(${rgb},0)`); gr.addColorStop(1, `rgba(${rgb},1)`); g.fillStyle = gr; g.fillRect(rx, ry, rw, rh); } }
+  else g.drawImage(im, M, M);
+  // dış pay dışa doğru koyulaşır (aynalı yapı uzakta okunmasın; vinyetle birleşir)
+  for (const [x0, y0, x1, y1, rx, ry, rw, rh] of [[M, 0, 0, 0, 0, 0, M, c.height], [w + M, 0, c.width, 0, w + M, 0, M, c.height], [0, M, 0, 0, 0, 0, c.width, M], [0, h + M, 0, c.height, 0, h + M, c.width, M]]) {
+    const gr = g.createLinearGradient(x0, y0, x1, y1); gr.addColorStop(0, 'rgba(40,28,18,0)'); gr.addColorStop(1, 'rgba(40,28,18,.55)'); g.fillStyle = gr; g.fillRect(rx, ry, rw, rh); }
+  if (o.ust) { g.globalCompositeOperation = 'destination-in'; const gr = g.createLinearGradient(0, M + o.ust[0] * f, 0, M + o.ust[1] * f); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(0, 0, c.width, c.height); g.globalCompositeOperation = 'source-over'; }
+  c.f = f; c.M = M; LV_TUVAL[key] = c; KOLAJ.GOR[key] = c; return key;
 }
 // levha pikseli → dünya
 const lvXY = (o, u, v) => [o.x + u * o.s, o.y + v * o.s];
@@ -62,14 +71,15 @@ const lvPoly = (o, pts) => YOL.poly(pts.map(([u, v]) => lvXY(o, u, v)));
 // taşma ölçümü (denetim için): kameranın bu katmanda gördüğü dünya dikdörtgeni levhanın kendi sınırını kaç px aşıyor (uzatma payı görünüyor mu)
 window.LV_TASMA = {};
 function lvTasma(st, o, im) { const c = kamera(st), p = o.p ?? 1, zk = 1 + (c.z - 1) * p, xk = W / 2 + (c.x - W / 2) * p, yk = H / 2 + (c.y - H / 2) * p;
-  const g = [xk - W / 2 / zk, yk - H / 2 / zk, xk + W / 2 / zk, yk + H / 2 / zk], b = [o.x, o.y, o.x + im.width * o.s, o.y + im.height * o.s];
+  const f = im.width / 1344, g = [xk - W / 2 / zk, yk - H / 2 / zk, xk + W / 2 / zk, yk + H / 2 / zk], b = [o.x, o.y, o.x + 1344 * o.s, o.y + im.height / f * o.s];
+  window.LV_BUYUTME = window.LV_BUYUTME || {}; window.LV_BUYUTME[st.id] = Math.max(window.LV_BUYUTME[st.id] || 0, +(o.s / f * zk).toFixed(2));   // ekran px / levha px (x2 tabanında)
   const d = [b[0] - g[0], b[1] - g[1], g[2] - b[2], g[3] - b[3]].map(v => Math.max(0, Math.round(v * zk))), e = window.LV_TASMA[st.id] || [0, 0, 0, 0];
   window.LV_TASMA[st.id] = e.map((v, i) => Math.max(v, d[i])); }   // [sol, üst, sağ, alt] ekran px
 // levhayı çiz: false dönerse (levha=0 ya da görsel yok) sahne eski zeminini çizer
 function levha(R, st, ad, o) {
   if (!LEVHA_ACIK) return false; const key = lvTuval(ad, o); if (!key) return false; const im = KOLAJ.GOR['lv_' + ad], c = KOLAJ.GOR[key];
   R.kat(o.kat ?? 0, o.p ?? 1, 0);
-  const dx = o.x - LV_M * o.s, dy = o.y - LV_M * o.s, dw = c.width * o.s, dh = c.height * o.s;
+  const k = o.s / c.f, dx = o.x - c.M * k, dy = o.y - c.M * k, dw = c.width * k, dh = c.height * k;   // ayarlar 1344 tabanında; x2 levha yarı ölçekle çizilir
   R.resim(key, null, YOL.rect(dx, dy, dw, dh), [dx, dy, dw, dh]);
   lvTasma(st, o, im); return true;
 }
@@ -81,7 +91,7 @@ const LV = {
   P003: { p: .6, x: 32, y: -135, s: 1.5 },                            // oda: duvar dibi 690 → 900 (figür tabanı 870–905); pencere ≈ 1037–1465
   P005: { p: .5, x: -339, y: -204, s: 1.6 },                          // oda, pencere ortada (≈ 733–1189)
   P006: { p: .5, x: -90, y: -216, s: 1.895 },                         // oda, pencere yakın (≈ 1180–1720)
-  HIPO: { x: 83.5, y: 197, s: 1.217, yama: [[640, 800]] },            // Hipodrom tepeden: pist, spina, dikilitaş, havuz ve kathisma HIPO.G ile çakışık
+  HIPO: { x: 83.5, y: 197, s: 1.217, kenar: 'duz' },            // Hipodrom tepeden: pist, spina, dikilitaş, havuz ve kathisma HIPO.G ile çakışık
 };
 // ── şehir (P001): yangın ve duman çatı hattının ARKASINDA (gök bölgesine kırpılır); `yanıyor`da orta yapının çatısı içe çöker ──
 const LV_CATI = [[-400, -400], [1744, -400], [1744, 280], [1344, 280], [1250, 280], [1240, 300], [1200, 300], [1200, 290], [1060, 290], [1050, 248], [740, 248], [735, 296], [770, 292], [640, 298], [540, 298], [530, 300], [330, 300], [320, 288], [200, 288], [180, 300], [175, 284], [0, 284], [-400, 284]];
@@ -117,7 +127,8 @@ function LV_pencere(R, t, o, w = {}) { const [x0, y0] = lvXY(o, 670, 130), [x1, 
   const h = y1 - y0; for (const [a, b, hh, tt] of [[-.05, .38, .3, 4], [.3, .62, .22, 6], [.55, 1.02, .34, 5]]) yanginY(R, x0 + ww * a, x0 + ww * b, zy + 8, h * hh, t, tt);
   if (w.duman !== false) { BIZ.duman(R, x0 + ww * (w.dumanX ?? .2), zy, .32, t, 7); BIZ.duman(R, x0 + ww * .78, zy, .28, t, 8); }
   R.klipBitir();
-  if (w.gemi !== false) { R.klipYol(kl); for (const [u, gs] of [[.25, .16], [.5, .2], [.74, .17]]) GEMI.ciz(R, x0 + ww * u, dz, ww * gs * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 }); R.klipBitir(); } }
+  if (w.gemi !== false) { R.klipYol(kl); R.ton(YOL.rect(x0 - 20, dz - 6, ww + 40, y1 - dz + 30), .42, .8, { kenar: false }); for (let i = 0; i < 6; i++) okre(R, YOL.ell(x0 + ww * (.15 + i * .14), dz + 14 + (i % 3) * 18, ww * .05, 1.6), .5);   // Neon: gemi su düzleminde dursun (koyu deniz bandı + yansıma çizgileri)
+    for (const [u, gs] of [[.25, .16], [.5, .2], [.74, .17]]) GEMI.ciz(R, x0 + ww * u, dz, ww * gs * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 }); R.klipBitir(); } }
 // ── Hipodrom tepeden (P007a, P007b, P009): levha pist, tribün basamakları, spina, dikilitaş, havuz, kathisma; motor yalnız tribün kalabalığını çizer (HIPO.tepe'nin kalabalık bölümü) ──
 function LV_tepe(R, st, t, o = {}) {
   const lo = { ...LV.HIPO, p: o.p1 ? 1 : (o.p ?? .6) }; if (!levha(R, st, 'hipodrom', lo)) { HIPO.tepe(R, t, o); return; }
