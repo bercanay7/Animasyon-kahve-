@@ -76,6 +76,33 @@ function kapakB(R, st) { const t = 2;
   R.kat(5, 0, 0); { const g = R.g(); g.save(); const gr = g.createLinearGradient(0, 0, 0, 700); gr.addColorStop(0, 'rgba(16,11,8,.82)'); gr.addColorStop(.75, 'rgba(16,11,8,.55)'); gr.addColorStop(1, 'rgba(16,11,8,0)'); g.fillStyle = gr; g.fillRect(0, 0, 1300, 700); g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }
 }
 
+// ── C "KAÇMADI" (merkez, 15 Aralık; önerilenlerde TO %1,58): karar vaadi, filmin ilk 5 saniyesi (yanan şehir + limanda bekleyen gemiler).
+//    Liman levhası (x2) zemin; gemiler iskelede bekliyor (eğik seren, yelken sarılı); şehir surların ARKASINDA yanıyor (kehribar, kırmızı yok; tek sıcak odak);
+//    sağda rıhtımda Theodora: mor mantolu koyu siluet, sırtı bize, gemilere değil yanan şehre dönük (yüz yok). Kaynak: Prokopios, Savaşlar I.24 (konseyde kaçışa karşı çıkar); tırnak yok ──
+const C_LV = { p: 1, x: -60, y: 20, s: 1920 / 1344 };
+function kapakC(R, st) { const t = 2.6, o = C_LV, yb = lvXY(o, 0, 345)[1];
+  R.havuz(1380, 430, 760, { kar: .8, isi: .3, renk: '255,170,80', kat: 3 });
+  R.kenarIsik({ katlar: [4], d: 7, r: 1200, a: 1, x: 1420, y: 380 });
+  if (!levha(R, st, 'liman', o)) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1500), .2, .44, 0, 1080); }
+  // gök: üstte dumanla kararır, surların üstünde kehribar parıltı (sağda yoğun: figürün arkası)
+  R.kat(1, 1, 0); { const g = R.g(); g.save(); let gr = g.createLinearGradient(0, 0, 0, yb); gr.addColorStop(0, 'rgba(18,12,8,.85)'); gr.addColorStop(.7, 'rgba(30,20,12,.35)'); gr.addColorStop(1, 'rgba(30,20,12,0)'); g.fillStyle = gr; g.fillRect(-100, -100, 2200, yb + 100);
+    gr = g.createRadialGradient(1420, yb, 40, 1420, yb, 760); gr.addColorStop(0, 'rgba(255,160,60,.85)'); gr.addColorStop(.45, 'rgba(240,130,40,.45)'); gr.addColorStop(1, 'rgba(240,130,40,0)'); g.fillStyle = gr; g.fillRect(-100, -100, 2200, yb + 100); g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }
+  R.klipYol(YOL.rect(-200, -200, 2400, yb + 200));
+  for (const [a, b, hh, tt] of [[980, 1340, 240, 2], [1300, 1720, 330, 3], [1680, 2000, 220, 5]]) yanginY(R, a, b, yb + 10, hh, t, tt);
+  { const g = R.g(); g.save(); g.globalCompositeOperation = 'multiply'; g.fillStyle = 'rgb(255,168,84)'; g.fillRect(-200, -200, 2400, yb + 220); g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }   // krem alev dilleri kehribara (kırmızı yok)
+  BIZ.duman(R, 1150, yb, .55, t, 8); BIZ.duman(R, 1560, yb - 20, .7, t, 9); BIZ.duman(R, 1880, yb, .5, t, 10);
+  R.klipBitir();
+  // deniz ve rıhtım bir ton kararır (gece değil, dumanlı gündüz); yangının sudaki yansıması
+  R.kat(2, 1, 0); R.ton(YOL.rect(-200, yb + 60, 2400, 900), .2, .35, { kenar: false }); for (let i = 0; i < 9; i++) okre(R, YOL.ell(1380 + Math.sin(i * 1.7) * 60, yb + 110 + i * 26 + i * i, Math.max(8, 110 - i * 9), 2.6), .8 - i * .07);
+  // kaçış gemileri: iskeleye yanaşmış, yelken sarılı, iskele tahtası kıyıda (bekliyor)
+  R.kat(3, 1, .6); GEMI.ciz(R, 200, 700, 44, t, { f: 1, pay: 2 }); GEMI.ciz(R, 420, 740, 44, t, { f: 1, pay: 2 }); GEMI.ciz(R, 640, 930, 72, t, { f: 1, pay: 2, iskele: 1, iskeleX: 250, iskeleL: 150 });   // seren uçları yazının altında kalır
+  // Theodora: rıhtımda, sırtı bize, sağa (yanan şehre) dönük; tam değer manto, diadem
+  R.kat(4, 1, .9); theo(R, { x: 1290, y: 1230, boy: 1080, f: 1, basEgim: -.04, ruzgar: .2 }, 1, true);   // ayaklar kadraj altında (tek odak: baş ve omuz yangının önünde)
+  R.kat(6, 0, 0); { const g = R.g(); g.save(); const gr = g.createLinearGradient(0, 640, 0, 1080); gr.addColorStop(0, 'rgba(14,10,7,0)'); gr.addColorStop(1, 'rgba(14,10,7,.8)'); g.fillStyle = gr; g.fillRect(-100, 640, 2200, 460); g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }   // alt kenar kararır (ikinci odak olmasın)
+  // yazı alanı (sol üst) karanlık kalır
+  R.kat(5, 0, 0); { const g = R.g(); g.save(); const gr = g.createRadialGradient(380, 120, 60, 380, 120, 980); gr.addColorStop(0, 'rgba(14,10,7,.72)'); gr.addColorStop(.6, 'rgba(14,10,7,.4)'); gr.addColorStop(1, 'rgba(14,10,7,0)'); g.fillStyle = gr; g.fillRect(-100, -100, 2200, 1300);   /* kenarsız: dikey dikiş okunmasın */ g.restore(); R.ton(YOL.rect(0, 0, 1, 1), .5, 0); }
+}
+
 // ── yazı: iki satır, sol üst; vurgu sözcüğü mor ──
 function yazi(ctx, satirlar, px = 330, tek = false) {   // tek: bütün sözcükler aynı satırda
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = `400 ${px}px "Bebas Neue"`; ctx.textBaseline = 'alphabetic'; ctx.letterSpacing = '6px';
@@ -86,12 +113,13 @@ function yazi(ctx, satirlar, px = 330, tek = false) {   // tek: bütün sözcük
     if (tek) x += ctx.measureText(S + ' ').width; else y += ara; }
   ctx.restore(); }
 
-const KAPAK = { A: { ciz: kapakA, yazi: [['SÖZ', false], ['ONDA', true]] }, B: { ciz: kapakB, kam: KAM_B, yazi: [['SARAY', false], ['KALDI', true]] } };
+const KAPAK = { A: { ciz: kapakA, yazi: [['SÖZ', false], ['ONDA', true]] }, B: { ciz: kapakB, kam: KAM_B, yazi: [['SARAY', false], ['KALDI', true]] },
+  C: { ciz: kapakC, yazi: [['KAÇMADI', false]], px: 375 } };
 (async () => {
   const cv = document.getElementById('c'); kurCekim(cv);
   for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
   const V = '../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
-  if (LEVHA_ACIK) { window.GORSEL.lv_oda = '../levha/x2/oda.jpg'; window.GORSEL.lv_hipodrom = '../levha/x2/hipodrom.jpg'; }   // Banana levhaları (film.html:34 gibi); ?levha=0 eski kapak
+  if (LEVHA_ACIK) { window.GORSEL.lv_oda = '../levha/x2/oda.jpg'; window.GORSEL.lv_hipodrom = '../levha/x2/hipodrom.jpg'; window.GORSEL.lv_liman = '../levha/x2/liman.jpg'; }   // Banana levhaları (film.html:34 gibi); ?levha=0 eski kapak
   await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
     window.kapak = (ad, yazili = true) => { const K = KAPAK[ad]; window.KAM_SABIT = K.kam || { x: 960, y: 540, z: 1, r: 0 }; SHOTS.length = 0; plan('KAPAK_' + ad, 0, 'orta', K.ciz); window.DUR = 10;
     const c = window.renderAt(1); if (yazili) yazi(c.getContext('2d'), K.yazi, K.px || 330, K.tek); return c.toDataURL('image/png'); };
