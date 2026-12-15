@@ -18,3 +18,6 @@ Kullanıcı: "Banana gerçekten bir derinlik katmış; görsellere olabildiğinc
 - Kota: abonelikte bir pencerede ~8–10 görsel, sonra ~5 saat bekleme (14 Aralık). Ücretli API anahtarı ücretsiz katmanda (kota 0); hızlanmak için kullanıcı AI Studio'da faturalandırmayı açar (kredi onayı kuralı geçerli).
 - YouTube "değiştirilmiş ya da yapay içerik" beyanı gerçekçi görünen kişi, yer ya da olay için gerekir; üslupla çizilmiş arka plan levhası için gerekmez. Gerçekçiye kayan levha kullanılmaz.
 - Varlık kaydı: `araclar/ASSETS.md`'ye "Nano Banana (Google AI Pro), üretim tarihi, istem dosyası".
+
+## Ders (15 Aralık)
+- Kullanıcı, Banana'nın daha ayrıntılı ve resimli levhasını (Kiklop L3: ağaçlı mağara önü) düz vazo levhasından çok beğendi. Üslup kilidi tavsiyedir: ayrıntılı levha, figür okunurluğu ve komşu planlarla geçiş sınamasından geçerse kullanılır; özellikle kuruluş planlarında (yeni mekâna varış) zenginlik artıdır.

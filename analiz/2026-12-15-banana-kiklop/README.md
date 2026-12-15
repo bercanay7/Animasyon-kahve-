@@ -25,6 +25,6 @@ Kemer ve nesneler orta koyu kil tonunda, nesne sırası alçak ve solda. **K0 ge
 ## Pencere 4 (15 Aralık gece): L5b, L6, L3, L2, L7 (`pencere4_onizleme.jpg`)
 - **L5b mağara ağzı (v2):** ağız dev boyunda (~%70), bitki yalnız solda. Kaya kütlesi bütünüyle yine yuvarlak tepeli; ağzın üstü düzensiz ama kemere yakın. **Kabul, şartla:** HASSASIYET "boş mezar" kuralı (ağız tek başına boş ve taşı açık görünmez) bölümde uygulanır.
 - **L6 kaçış kıyısı:** katmanlı kıyı, düz ufuk, boş deniz. Kabul; su kıyısındaki kayalar siyah (kural orta koyu): motorda bir ton açılır ya da gemi o bölgeye girmez.
-- **L3 mağara önü:** **üslup kayıyor** (ayrıntılı, resimli; ağaçlar gerçekçiye yakın, düz vazo katmanı değil). Ret; L3 motorun düz katmanlarıyla kalır (zaten öncelik sırasında sonda).
+- **L3 mağara önü:** merkez önce üslup kayması diye reddetti; **kullanıcı çok beğendi (15 Aralık), ret geri alındı.** Üslup kilidi tavsiyedir; K0'da figür okunurluğu, komşu planlarla sıçrama ve simgeyle sınanır, gerekirse kuruluş planı olarak kullanılır.
 - **L2 sisli gece:** düz yatay sis bantları, iki ada. Kabul.
 - **L7 okuyucu odası (1944):** **pencere kayıtları artı (+) biçiminde: küçük boyda haç okunur.** Ret ya da yalnız raf + masa bölgesi kırpılarak kullanılır; pencere motorda kayıtsız (tek bölmeli) çizilir. Kitap sırtları yazısız, kişi yok.
