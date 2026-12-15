@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Banana levhası K0 sınaması</title>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script><script src="../lib/style.js"></script><script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script><script src="../lib/walk.js"></script><script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script><script src="../lib/deniz.js"></script><script src="../lib/kiklop.js"></script>
+<script>
+'use strict';
+// K0 düzeni (KIKLOP_LEVHALAR.md): levha + motor figürleri. ?l=L1 kıyı (kanca: denizden çıkan yalnız adam), ?l=L5 mağara ağzı (koçlar çıkar)
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
+const Q = new URLSearchParams(location.search), L = { L1: DZ_L1, L5: DZ_L5 }[Q.get('l') || 'L1'];
+let IMG = null;
+const ODY = { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#1E0D09', edge: 1.4 }, noBelt: true };
+function ciz(t) {
+  baseT(ctx); ctx.fillStyle = '#B86A3E'; ctx.fillRect(0, 0, W, H);
+  const map = dzLevha(ctx, IMG, t, { kirp: L.kirp });
+  if (L === DZ_L1) {
+    const [, yU] = map(0, L.ufuk), [, yK] = map(0, L.kiyi);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, yU, W, yK - yU); ctx.clip(); // dalgalar yalnız levhanın deniz bandında, kumu örtmez
+    dzDeniz(ctx, -300, W + 300, yU + (yK - yU) * .3, 2, (yK - yU) * .3, t, ['#5E2E1A', '#4A2314', '#3B1B12']); ctx.restore();
+    // kıyıya çıkan yalnız adam (kanca): beline kadar sudan, sonra kumda; yanında yatık kırık kalas (dik kürek mızrak okunur)
+    ctx.fillStyle = DZ.ink; ctx.save(); ctx.translate(1180, yK + 40); ctx.rotate(.08); ctx.fillRect(-120, -7, 240, 14); ctx.restore();
+    ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1070, yK + 34); ctx.lineTo(1290, yK + 52); ctx.stroke();
+    window.FIG_T = t; figure(ctx, { x: 760, y: yK + 30 - 48 * 2.6, s: 2.6, dir: 1, sty: STY.black, seed: 21, idle: .5, lineK: 1.3, cutCol: '#C9703F', faceW: .7,
+      lk: { ...ODY, headgear: null }, p: { head: .1, torso: .1 } });
+  } else {
+    // taş yarı açık, ağızdan koçlar çıkar, altında adam; levhanın ağzına hizalı (dzMagara ile aynı ölçü)
+    const [ax, ay, k] = map(L.agiz[0], L.agiz[1]), arx = L.agiz[2] * k * 1.15, ary = L.agiz[3] * k * 1.12, [, gy] = map(0, L.zemin);
+    const tas = +(Q.get('tas') ?? .5), tx = lerp(ax + arx * 1.9, ax, tas);
+    crag(ctx, [[tx - arx * 1.05, gy], [tx - arx * 1.1, ay - ary * .3], [tx - arx * .5, ay - ary * 1.05], [tx + arx * .6, ay - ary * 1.0], [tx + arx * 1.1, ay - ary * .2], [tx + arx * 1.05, gy]],
+      { seed: 33, fill: '#3B2116', strataCol: 'rgba(226,176,128,.6)', strata: 5, lobes: 5, line: DZ.ink, flat: [5] });
+    ctx.strokeStyle = DZ.ink; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(-50, gy); ctx.lineTo(W + 50, gy); ctx.stroke();
+    dzKoc(ctx, ax - 120, gy, 3.2, -1, t, { yuru: t * .6, adam: true });
+    dzKoc(ctx, ax - 420, gy, 2.6, -1, t, { yuru: t * .6 + .4 });
+  }
+  friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' });
+  applyTexture(ctx, .9);
+}
+(async () => { buildTextures(); IMG = new Image(); IMG.src = L.yol; await IMG.decode(); ciz(+(Q.get('t') || 1)); window.READY = true; })();
+</script></body></html>

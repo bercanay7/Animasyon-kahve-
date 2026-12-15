@@ -52,3 +52,12 @@ Denetimin esnemez kısmı `BANANA.md` 3. adım: tarih, simge (168×94 ve tam boy
 4. Üslup birliği: kil dokusu motorun `applyTexture`'ıyla birleşiyor mu, büyütme yumuşaklığı görünüyor mu.
 
 **Geçerse:** Neon'a 15 sn'lik bir render (levhada yavaş kaydırma, figürler hareketli) izletilir; L1 ve L5 aynı yolla üretilir. **Geçmezse:** levha yalnız uzak katman olarak kalır; mağara kemeri ve ön plan yine motor çizer.
+
+## L1 ve L5 bağlandı (15 Aralık)
+- **L1 kıyı:** kırpma yok; ufuk y 378, deniz bandı 378–525, kum 525'ten aşağı. `dzDeniz` levhanın deniz bandına kırpılır, kendi koyu tonlarıyla; dalgalar kumu örtmez. Kıyıdaki adam ve yatık kalas kum çizgisinde okunuyor. Kare `motor/deneme/kareler/k0_L1.jpg`.
+- **L5 mağara ağzı:** üst bant kırpılır. Alt bant zemin şeridi olarak kalır: alt bandı da kırpmak kadrajı yakınlaştırıyor, koçlar alt frizin altında kalıyordu. Taş levhanın koyu ağzına hizalı (964, 452, ±160 × ±205), yarı açıkken koçlar ve altındaki adam ağızdan çıkıyor. Kare `motor/deneme/kareler/k0_L5.jpg`.
+- **Hassasiyet (L5, bölüm sohbetine):**
+  1. **Boş mezar okuması:** koyu kemerli kaya ağzı ve yana yuvarlanmış taş, *yalnız başına* Hristiyan ikonografisindeki boş mezara çok yakın (dinî çağrışım). Önlem: ağız hiçbir planda boş ve taşı açılmış hâlde tek başına gösterilmez; her zaman sürü, dev ya da kaçan adamlarla birlikte ya da taş kapalı. Kaçıştan sonraki boş ağız planı yok.
+  2. **Ölçek:** levhadaki ağız insan kapısı ölçeğinde (ekranda ~620 px yüksek). Motordaki dev (s 8,6) ~860 px; dev bu ağızdan geçemez. Kaynak devin girip çıktığı ağzı ister (9.240–243). Önlem: devle aynı karede L5 kullanılmaz ya da L5 yeniden üretilirken ağız devin boyunda istenir. Koçlu kaçış planında sorun yok.
+  3. **Eşikte oturan kör dev (9.415–419):** kaynakta "kollarını açıp" çıkanları yoklar. İki yana açık kol + kapı eşiği çarmıh okunur. Bölümde dev tek eliyle koçların sırtını yoklar (9.441), kollar iki yana açılmaz.
+- **Yeşillik:** L5'teki iki yan defne neredeyse simetrik; simetrik bitki çerçevesi ikonografik çerçeve okunabilir. Taş ve koçlar sağ yanı örttüğü için sınamada sorun görünmedi. Yeniden üretimde bitki tek yanda istenir.

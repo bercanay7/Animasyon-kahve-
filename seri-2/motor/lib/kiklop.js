@@ -161,3 +161,8 @@ function dzLevha(c, img, t, pan = {}) {
 }
 // L4 mağara içi (Banana L4_v2, merkez 15 Aralık; varsayılan levha): üst bandı kırpılır, ağız görüntüde x 1015–1190, y 312–555.
 const DZ_L4 = { yol: '../levha/L4.jpg', kirp: [0, 75, 1344, 756], agiz: [1102, 450, 92, 128] };
+// L1 kıyı (Banana, 15 Aralık): bant yok; ufuk y 378, deniz bandı y 378–525, kum 525'ten aşağı.
+const DZ_L1 = { yol: '../levha/L1.jpg', kirp: [0, 0, 1344, 756], ufuk: 378, kiyi: 525 };
+// L5 mağara ağzı dıştan (Banana, 15 Aralık): üst bant 0–30 kırpılır; alt bant (650–) zemin şeridi olarak kalır, figürler y 650'ye basar;
+// koyu ağız x 808–1120, y 248–650. Alt bandı da kırpmak kadrajı fazla yakınlaştırıyor, figürler alt frizin altında kalıyordu.
+const DZ_L5 = { yol: '../levha/L5.jpg', kirp: [0, 32, 1344, 756], agiz: [964, 452, 160, 205], zemin: 650 };
