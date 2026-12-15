@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/kiklop_4.jpg with read_file ONLY as style reference. 
+SCENE: A 1940s study room in California (1944), drawn in the same flat black-figure vase panel language: a window with palm tree silhouettes outside, a bookshelf with plain book spines (NO letters or marks on spines), a wooden desk with blank papers, a desk lamp shape (no glow). No people. Flat layered clay tones, incised lines.
