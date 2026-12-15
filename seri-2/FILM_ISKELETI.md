@@ -49,4 +49,4 @@ Bölümlerde kurye her bitiş ekranında mektubu teslim eder. Filmde bitiş ekra
 - Filozoflar derlemesi (28 Aralık) DR1 ve DR2'yi tutarsa (TV payı bölümlerin ortalamasından yüksek; gösterim başına izlenme en iyi bölümden yüksek) film sürümü kesinleşir.
 - Tutmazsa film yine yapılır (maliyeti düşük), ama "derleme değil film" farkı sınanır. Tahmin F1 (merkez yazdı, `analiz/tahminler.md`; Odysseia seçilirse geçerli): Odysseia filminin ortalama izleme yüzdesi Filozoflar derlemesininkinden en az 3 puan yüksek, çünkü tek omurga.
 
-- **Kanca eki (merkez, 15 Aralık):** filmin açılışı Kiklop bölümününkiyle aynı. 0:00–1:00 karanlıkta kızgın kazık ucu, sesi kor cızırtısı; 1,0 sn'de "Denizden bir adam çıktı." Kor uç I. perdede mağarada gerçek yerinde döner (döngü kapanışı).
+- **Kanca eki (merkez, 15 Aralık):** filmin açılışı Kiklop bölümününkiyle aynı. 0,0–1,0 sn karanlıkta kızgın kazık ucu, sesi kor cızırtısı; 1,0 sn'de "Denizden bir adam çıktı." Kor uç I. perdede mağarada gerçek yerinde döner (döngü kapanışı).
