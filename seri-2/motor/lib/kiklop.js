@@ -166,3 +166,32 @@ const DZ_L1 = { yol: '../levha/L1.jpg', kirp: [0, 0, 1344, 756], ufuk: 378, kiyi
 // L5 mağara ağzı dıştan (Banana, 15 Aralık): üst bant 0–30 kırpılır; alt bant (650–) zemin şeridi olarak kalır, figürler y 650'ye basar;
 // koyu ağız x 808–1120, y 248–650. Alt bandı da kırpmak kadrajı fazla yakınlaştırıyor, figürler alt frizin altında kalıyordu.
 const DZ_L5 = { yol: '../levha/L5.jpg', kirp: [0, 32, 1344, 756], agiz: [964, 452, 160, 205], zemin: 650 };
+// Pencere 4 (Banana, merkez 15 Aralık). L5b mağara ağzı v2 (dev boyunda ağız, bitki tek yanda); "boş mezar" kuralı bölümde uygulanır.
+const DZ_L5b = { yol: '../levha/L5b.jpg', kirp: [0, 0, 1344, 756], agiz: [684, 418, 382, 236], zemin: 652 };
+// L6 kaçış kıyısı: ufuk y ~503; sağdaki kıyı kayaları siyah (x > 820): gemi ve figür bu bölgeye girmez (siyah figür siyah kayaya karışır).
+const DZ_L6 = { yol: '../levha/L6.jpg', kirp: [0, 0, 1344, 756], ufuk: 503, serbestX: [0, 800] };
+// L2 sisli gece varışı: üst bant 0–32 ve alt bantlar 723'ten aşağı kırpılır; koyu deniz y ~568'den aşağı.
+const DZ_L2 = { yol: '../levha/L2.jpg', kirp: [0, 32, 1344, 722], deniz: 568 };
+// L7 okuyucu odası (1944): pencere kayıtları artı biçiminde (küçük boyda haç okunur, merkez): pencere motorda duvar rengiyle örtülür
+// ve tek bölmeli yeniden çizilir (dzPencere). Üst bant 0–30 ve alt bant 705'ten aşağı kırpılır; zemin çizgisi y ~647.
+const DZ_L7 = { yol: '../levha/L7.jpg', kirp: [0, 30, 1344, 705], pencere: [939, 111, 1259, 520], duvar: '#B26134', zemin: 647 };
+// Tek bölmeli pencere: çerçeve + tek cam + dışarıda iki palmiye silueti (kayıt yok, haç oluşmaz). map: dzLevha'nın döndürdüğü fonksiyon.
+function dzPencere(c, map, L, t) {
+  const [x0, y0, x1, y1] = L.pencere, [ax, ay, k] = map(x0, y0), [bx, by] = map(x1, y1);
+  c.fillStyle = L.duvar; c.fillRect(ax - 6 * k, ay - 6 * k, bx - ax + 12 * k, by - ay + 12 * k);   // eski pencereyi örter
+  const fx = ax + (bx - ax) * .06, fy = ay + (by - ay) * .04, fw = (bx - ax) * .88, fh = (by - ay) * .92;
+  c.fillStyle = DZ.ink; c.fillRect(fx, fy, fw, fh);                                                // çerçeve
+  const cam = 12 * k; c.fillStyle = '#E9CFA4'; c.fillRect(fx + cam, fy + cam, fw - 2 * cam, fh - 2 * cam); // tek cam
+  c.save(); c.beginPath(); c.rect(fx + cam, fy + cam, fw - 2 * cam, fh - 2 * cam); c.clip();
+  c.fillStyle = DZ.ink; c.strokeStyle = DZ.ink; c.lineCap = 'round';
+  for (const [px, ph, eg] of [[.3, .85, -.06], [.72, .65, .05]]) {                                // palmiye: eğri gövde, tepede yapraklar (yelpaze, simetrik değil)
+    const gx = fx + fw * px, gy = fy + fh, tx = gx + fw * eg * 2, ty = fy + fh * (1 - ph), sw = Math.sin(t * .8 + px * 5) * 2 * k;
+    c.lineWidth = 9 * k; c.beginPath(); c.moveTo(gx, gy); c.quadraticCurveTo(gx + fw * eg, (gy + ty) / 2, tx, ty); c.stroke();
+    for (const [a, L2] of [[-2.7, 1], [-2.2, .8], [-1.6, .9], [-.9, .85], [-.4, 1.05], [.3, .7]]) {
+      const ex = tx + Math.cos(a) * fw * .2 * L2 + sw, ey = ty + Math.sin(a) * fw * .16 * L2 + fw * .05;
+      c.lineWidth = 7 * k; c.beginPath(); c.moveTo(tx, ty); c.quadraticCurveTo((tx + ex) / 2, ty - fw * .05, ex, ey); c.stroke();
+    }
+  }
+  c.restore();
+  c.fillStyle = DZ.ink; c.fillRect(fx - 6 * k, fy + fh - 2 * k, fw + 12 * k, 10 * k);               // pervaz
+}

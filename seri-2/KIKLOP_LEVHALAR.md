@@ -61,3 +61,11 @@ Denetimin esnemez kısmı `BANANA.md` 3. adım: tarih, simge (168×94 ve tam boy
   2. **Ölçek:** levhadaki ağız insan kapısı ölçeğinde (ekranda ~620 px yüksek). Motordaki dev (s 8,6) ~860 px; dev bu ağızdan geçemez. Kaynak devin girip çıktığı ağzı ister (9.240–243). Önlem: devle aynı karede L5 kullanılmaz ya da L5 yeniden üretilirken ağız devin boyunda istenir. Koçlu kaçış planında sorun yok.
   3. **Eşikte oturan kör dev (9.415–419):** kaynakta "kollarını açıp" çıkanları yoklar. İki yana açık kol + kapı eşiği çarmıh okunur. Bölümde dev tek eliyle koçların sırtını yoklar (9.441), kollar iki yana açılmaz.
 - **Yeşillik:** L5'teki iki yan defne neredeyse simetrik; simetrik bitki çerçevesi ikonografik çerçeve okunabilir. Taş ve koçlar sağ yanı örttüğü için sınamada sorun görünmedi. Yeniden üretimde bitki tek yanda istenir.
+
+## Pencere 4 bağlandı (15 Aralık)
+- **L5b** (ağız v2): ağız ekranda ~700 px; dev (s 6,6) ağzın boyunda, ölçek tutuyor. Koyu ağzın ve kayanın önünde siyah dev ve koçlar kayboluyordu; açık kil rezerve kenarla (`dzKontur`) ayrışıyorlar. Boş mezar kuralı: taş yarı açıkken ağzın önünde hep sürü ve dev var. Kaya kütlesinin yuvarlak tepesi (merkezin notu) kadrajda taşla bölündüğü için kemer gibi okunmuyor; tek başına geniş plan kurulmaz.
+- **L6** (kaçış): gemi levhanın sol yarısında (görüntüde x < 800); sağdaki siyah kayalara siyah figür sokulmaz.
+- **L2** (sisli gece): gemi sisin açık şeritlerinde; levhanın koyu deniz bandında siyah gemi kayboluyor.
+- **L7** (okuyucu): artı kayıtlı pencere motorda duvar rengiyle örtülüp tek bölmeli, iki palmiyeli pencereyle yeniden çiziliyor (`dzPencere`); haç okuması kalktı. Raf ve masa levhadan.
+- **L3** reddedildi (merkez): mağara önü motorun düz katmanlarıyla.
+- Kareler: `motor/deneme/kareler/k0_L5b.jpg`, `k0_L6.jpg`, `k0_L2.jpg`, `k0_L7.jpg`, telefon boyu `k0_p4_246.png`.

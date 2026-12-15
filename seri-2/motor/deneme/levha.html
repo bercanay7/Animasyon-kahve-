@@ -9,7 +9,7 @@
 'use strict';
 // K0 düzeni (KIKLOP_LEVHALAR.md): levha + motor figürleri. ?l=L1 kıyı (kanca: denizden çıkan yalnız adam), ?l=L5 mağara ağzı (koçlar çıkar)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
-const Q = new URLSearchParams(location.search), L = { L1: DZ_L1, L5: DZ_L5 }[Q.get('l') || 'L1'];
+const Q = new URLSearchParams(location.search), L = { L1: DZ_L1, L5: DZ_L5, L5b: DZ_L5b, L6: DZ_L6, L2: DZ_L2, L7: DZ_L7 }[Q.get('l') || 'L1'];
 let IMG = null;
 const ODY = { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#1E0D09', edge: 1.4 }, noBelt: true };
 function ciz(t) {
@@ -24,6 +24,25 @@ function ciz(t) {
     ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(1070, yK + 34); ctx.lineTo(1290, yK + 52); ctx.stroke();
     window.FIG_T = t; figure(ctx, { x: 760, y: yK + 30 - 48 * 2.6, s: 2.6, dir: 1, sty: STY.black, seed: 21, idle: .5, lineK: 1.3, cutCol: '#C9703F', faceW: .7,
       lk: { ...ODY, headgear: null }, p: { head: .1, torso: .1 } });
+  } else if (L === DZ_L6) {
+    // kaçış: gemi serbest bölgede (siyah kayalardan uzak), direkte haykıran Odysseus yok, gemi yeter
+    const [gx] = map(420, 0), [, gyU] = map(0, L.ufuk);
+    dzGemi(ctx, gx, gyU + 150, 2.6, t, { kurekci: 4, dumen: true });
+  } else if (L === DZ_L2) {
+    const [gx, gyD] = map(300, 520); // gemi sisin açık şeritlerinde: koyu deniz bandında siyah gemi kayboluyordu
+    dzGemi(ctx, gx, gyD, 2.2, t, { kurekci: 4 });
+  } else if (L === DZ_L7) {
+    dzPencere(ctx, map, L, t);
+  } else if (L === DZ_L5b) {
+    const [ax, ay, k] = map(L.agiz[0], L.agiz[1]), arx = L.agiz[2] * k, ary = L.agiz[3] * k, [, gy] = map(0, L.zemin);
+    const tas = +(Q.get('tas') ?? .55), tx = lerp(ax + arx * 1.9, ax, tas), bx = arx * 1.08, by = ary * 1.08;
+    crag(ctx, [[tx - bx * 1.05, gy], [tx - bx * 1.1, ay - by * .3], [tx - bx * .5, ay - by * 1.05], [tx + bx * .6, ay - by * 1.0], [tx + bx * 1.1, ay - by * .2], [tx + bx * 1.05, gy]],
+      { seed: 33, fill: '#3B2116', strataCol: 'rgba(226,176,128,.6)', strata: 5, lobes: 5, line: DZ.ink, flat: [5] });
+    // ölçek sınaması: ağzın önünde dev (koçlar çıkarken, tek eli koçun sırtında; kollar iki yana açık değil), koçlar ve küçük Odysseus
+    // dev ağzın solunda kaya yüzünün önünde, açık rezerve kenarla (koyu ağız ya da kaya üstünde siyah figür kayboluyordu)
+    dzKontur(ctx, cc => dzKiklop(cc, ax - arx * 1.15, gy - 48 * 6.6, 6.6, 1, t, { kor: 1, p: { torso: .25, neck: .35, head: .25 } }), '#D99A68', 3);
+    dzKontur(ctx, cc => dzKoc(cc, ax - arx * .55, gy, 3.0, -1, t, { yuru: t * .6, adam: true }), '#D99A68', 2.5); // koyu ağız önünde koç siluetleri de rezerve kenarlı
+    dzKontur(ctx, cc => dzKoc(cc, ax - arx * .15, gy, 2.6, -1, t, { yuru: t * .6 + .4 }), '#D99A68', 2.5);
   } else {
     // taş yarı açık, ağızdan koçlar çıkar, altında adam; levhanın ağzına hizalı (dzMagara ile aynı ölçü)
     const [ax, ay, k] = map(L.agiz[0], L.agiz[1]), arx = L.agiz[2] * k * 1.15, ary = L.agiz[3] * k * 1.12, [, gy] = map(0, L.zemin);
