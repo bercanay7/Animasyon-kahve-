@@ -13,3 +13,6 @@
 - L4_a seçildi; L4_b reddedildi (örme taş kemer: Kiklop'un mağarası doğal kaya, yapı değil).
 - 1) Okunurluk: dev okunuyor; **koç, arkasındaki koyu sepet ve kap sırasıyla aynı yükseklikte birleşiyor** (246 px'te belirgin). 2) Düzlük: degrade ve vinyet yok. 3) Simge: liste dışı okuma yok; sarkıt sırası iri ağız ve dişe yaklaşabilir, izlenir. 4) Üslup birliği iyi, doku motorla birleşiyor; üst frizin altı levhada açık kil, friz soluk kalıyor.
 - **Hüküm: yön doğru, bu levha düzeltmeyle geçer.** Siyah figür üslubunda yalnız figürler kara olmalı: kemerler ve nesne sırası orta koyu kil tonuna (siyah değil) çekilir, nesne sırası figür boyunun altında ya da figürsüz bölgede kalır. Bir sonraki pencerede L4 bu istemle yeniden üretilir.
+
+## Pencere 2: L4 v2 (`L4_v2.jpg`, `k0v2_yanyana.jpg`, `k0v2_246.png`)
+Kemer ve nesneler orta koyu kil tonunda, nesne sırası alçak ve solda. **K0 geçti:** dev, koçlar ve koçun altındaki adam 246 px'te ayrışıyor; katmanlı kemerler derinlik veriyor, degrade yok; sarkıt sırası kalktı; doku motorla birleşiyor. Kalan küçük not: levhanın ağız açıklığı motorun taşının arkasında ince bir açık şerit bırakıyor; motor ağız konumunu levhaya göre ayarlar ya da levhanın ağzı taşın arkasına denk getirilir.
