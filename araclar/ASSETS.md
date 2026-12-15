@@ -59,4 +59,5 @@
 | Kitaplık: three.js r160 (0.160.0), `build/three.min.js` (UMD, global `THREE`) | npm `three@0.160.0` (yalıtılmış dizinde incelendi: kurulum betiği ve telemetri yok) | https://github.com/mrdoob/three.js | MIT | lisans metni dosyayla birlikte (`LICENSE`); atıf gerekmez (13 Aralık 2026) | `araclar/vendor/three-0.160.0/`; Theodora Hipodrom kuşbakışı 3B katman üreticisi (merkez kararı: yalnız perspektif isteyen planlar, motor değişmez) |
 
 ## Nano Banana levhaları (15 Aralık 2026)
+- Kiklop L4 mağara içi (v2): `seri-2/motor/levha/L4.jpg` (seri-2-plan dalı), istem `analiz/2026-12-15-banana-kiklop/l4v2_istem.txt`, 15 Aralık 2026.
 - Google AI Pro aboneliği, Antigravity CLI image-generator. Theodora açılış levhaları `biyografi/theodora/levha/`, Kiklop kapak ve L4 `analiz/2026-12-15-banana-kiklop/`; istemler yanlarında. Kullanım kuralı `kanal/BANANA.md`.
