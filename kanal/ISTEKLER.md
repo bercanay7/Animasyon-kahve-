@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 15 Ara | Odysseia seri değil tek video olsun (kullanıcı) | yapılıyor | Merkez kabul etti: şerit sınaması (Ş1–Ş2) bağın gösterime katkı vermediğini, yamyamlık şüphesi art arda bölümlerin birbirini kestiğini söylüyor. Tek video: Kiklop ana perde, bedduanın gerçekleşmesi sayılan kayıplarla hızlanan tek dizi (12 gemi → 1 → yalnız), kanca "neden tek başına döndü?" kapanır. Yayın 7 Ocak; brif ve iskelet seri-2 sohbetinde |
 | 15 Ara | Banana arka plana derinlik katmış; görsellerde olabildiğince kullanalım (kullanıcı) | yapılıyor | `kanal/BANANA.md` (arka plan ve doku Banana, figür motor). Yalnız sonraki projeler (kullanıcı: "sonraki projeler için"); Theodora'yı kullanıcı merkeze bıraktı: açılış (P001–P014, 5 levha) bitti, yeni teslim 15 Aralık'ta gönderildi; kapak A/B levhalı sürüm sırada. Sonra seri-2 Kiklop |
 | 15 Ara | Studio asistanının "yeni izleyici sorunu" ekranları (kullanıcı) | bitti | `analiz/2026-12-15-studio-asistani-yeni-izleyici.md`; darboğaz önerilen TO %1,58; K5 tahmini; Shorts→uzun geçiş ekranı istendi |
 | 14 Ara | Kapak işine yoğunlaşalım: Gemini "gösterim artıyor, tıklanma düşük" diyor (kullanıcı) | yapılıyor | Kiklop kapak taslakları (Banana) + K4 sıcak odak testi + rakip akış sınaması |
