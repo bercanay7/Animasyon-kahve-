@@ -69,3 +69,12 @@
 - **Ölçek kadrajı (kullanıcının referansı):** en az bir planda Kiklop'un yalnız dizi, eli ya da ayağı kadrajda, Odysseus yanında küçük. Dev, gövdesi gösterilmeden okunur.
 - **Kapak hunisine ek aday:** kumda yarı gömülü kırık kalas ya da dümen küreği (yatık, dik değil: mızrak okunur), uzakta karaya vurmuş gemi, ufukta sıcak ışık. Kancanın "denizden çıkan yalnız adam"ıyla aynı yerde duruyor; K1'de iki vaatli kapak taslağının biri olabilir.
 - **Tempo:** kesme sıklığı ve tempo için kural yok; üç ayrı ölçümde etkisi görünmedi (merkez, 14 Aralık). Kesme cümleye ve olaya göre konur.
+
+## Banana sonuçları (merkez, 15 Aralık; `analiz/2026-12-15-banana-kiklop/`)
+- **Kapak adayları (K1'e):** **A "ADIM KİMSE"**: uyuyan dev, kızgın kazık ucu tek sıcak odak (9.366, 9.375–388). **B "YALNIZ DÖNDÜ"**: denizden çıkan tek adam, ufukta batık gemi. C reddedildi (üslup kayıyor, film bu görüntüyü vermiyor). K4 sınaması için A'nın odaksız eşi ayrıca üretilir.
+- **Kapak ile kanca uyumu (K1'de karar):** kural, ilk 5 sn kapağın vaadini karşılar. Bugünkü kanca ("Denizden bir adam çıktı. Yapayalnız.") B'yi karşılıyor, A'yı karşılamıyor. Test iki kapağı aynı videoya bağladığından, A kazanırsa açılış onun vaadini vermeli. İki yol var:
+  1. **Kanca B'de kalır, A'nın vaadi ilk 5 sn'ye tek planla girer.** İlk görüntü karanlıkta kızgın kazık ucu (sessiz, ≤ 2 sn), ardından kıyıdaki adam. Kazık ucu bedelin aracı olarak kancada sorulmuş olur, mağarada cevaplanır.
+  2. **A kazanırsa kanca mağaradan açılır:** "Dev uyuyordu." (2 kelime) → kazığın kor ucu → "Ona adının Kimse olduğunu söylemişti." "Adım Kimse" bağlamsız alıntı olmaz, çünkü kimin kime söylediği görüntüde.
+  - **Önerim 1.** Tek açılış iki vaadi de taşır, film kancasıyla (`FILM_ISKELETI.md`) uyumu bozulmaz. Test sürerken açılış değişmez.
+- **L4 mağara içi:** L4_a seçildi (doğal kaya); yeniden üretilecek. Kemerler ve nesne sırası orta koyu kile çekilecek, nesne sırası figür boyunun altında ya da figürsüz bölgede kalacak (koç arkasındaki kap sırasıyla birleşiyordu). Sarkıt sırası ağız ve diş okumasına yaklaşabilir; izlenir.
+- **Motor:** levhalı karede friz kendi koyu zeminiyle çiziliyor (`bandBg`), açık levha bandında soluk kalmıyor. Kare: `motor/deneme/kareler/k0_levha_friz.jpg`.
