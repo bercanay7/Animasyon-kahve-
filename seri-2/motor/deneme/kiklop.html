@@ -10,7 +10,7 @@
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
 function ciz(t) {
   baseT(ctx);
-  const gy = dzMagara(ctx, t, { agiz: [1560, 600, 230, 300], tas: .55, ocak: [700, 925, 1.3], ates: 1, levha: LEVHA }); // ?levha=yol: Banana levhası
+  const gy = dzMagara(ctx, t, { agiz: [1560, 600, 230, 300], tas: +(Q0.get('tas') ?? .55), ocak: [700, 925, 1.3], ates: 1, levha: LEVHA, levhaBilgi: LEVHA_BILGI }); // varsayılan L4 levhası; ?levha=0 motor yalnız, ?levha=yol başka levha
   dzKoc(ctx, 1080, gy, 3.0, -1, t, { yuru: t * .6, adam: true });
   dzKoc(ctx, 1420, gy, 2.0, -1, t, { yuru: t * .6 + .3 });
   dzKiklop(ctx, 470, gy - 48 * 8.6, 8.6, 1, t, { p: { torso: .22, neck: .5, head: .35 } }); // tavana sığmayan dev: baş eğik
@@ -26,7 +26,8 @@ function cizYakin(t) { // doruk yakın planı: tek koç, altında adam
   dzKoc(ctx, 1000, 900, 11, -1, t, { yuru: t * .6, adam: true });
   friezeFrame(ctx, { col: '#C9703F', h: 46 }); applyTexture(ctx, .9);
 }
-let LEVHA = null;
+let LEVHA = null, LEVHA_BILGI = null; const Q0 = new URLSearchParams(location.search);
 (async () => { buildTextures(); const q = new URLSearchParams(location.search), t = +(q.get('t') || 1);
-  if (q.get('levha')) { LEVHA = new Image(); LEVHA.src = q.get('levha'); await LEVHA.decode().catch(() => { LEVHA = null; }); } q.get('yakin') ? cizYakin(t) : ciz(t); window.READY = true; })();
+  const lv = q.get('levha') ?? DZ_L4.yol; LEVHA_BILGI = lv === DZ_L4.yol ? DZ_L4 : null;
+  if (lv !== '0') { LEVHA = new Image(); LEVHA.src = lv; await LEVHA.decode().catch(() => { LEVHA = null; }); } q.get('yakin') ? cizYakin(t) : ciz(t); window.READY = true; })();
 </script></body></html>

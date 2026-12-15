@@ -150,3 +150,9 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 **Durum:** merkez K0'ı kapattı (14 Aralık): üslup, deniz, Kiklop, Sirenler onaylı. Ölüler ülkesi, Helios ve İthaka ilkelleri bölüm sohbetlerinde, bu motorun üstüne yazılır.
 - `dzSarki(c, a, b, t, kv, {n, r})`: şarkının görünür akışı; Siren ağzından bağlı adamın kulağına kavisli sarmal zinciri, zamanla ilerler (kullanıcının referansı). Sınama: `sirenler.html` (`?sarki=0` kapatır). Kare: `sirenler_5.jpg`.
 - `dzSarki` ikinci tur (merkez, hassasiyet): ayrık küçük sarmallar sırası el yazısı satırı okunuyordu (dua ya da büyü metni çağrışımı). Şimdi sürekli kurdele: karşıt evrede örülen iki ince dalgalı çizgi, üstünde 5 büyük sarmal; Odysseus'a yaklaştıkça büyür, en büyüğü yüzün önünde kalır. Tek tek harfe benzer kıvrım yok. Kare: `sirenler_6.jpg`.
+
+## Banana levhaları (15 Aralık; `kanal/BANANA.md`, `seri-2/KIKLOP_LEVHALAR.md`)
+- `levha/L4.jpg`: mağara içi, Banana L4_v2 (merkez üretti, abonelik, 15 Aralık; kaynak `analiz/2026-12-15-banana-kiklop/`). K0 geçti. `kiklop.html`'nin varsayılan levhası; `?levha=0` yalnız motor, `?levha=<yol>` başka levha, `?tas=0..1` taş.
+- `dzLevha(c, img, t, {kirp, x0, x1, z0, z1, T})`: kadrajı örten yavaş kaydırma; `kirp` görüntünün kullanılan kısmı (L4'te levhanın kendi üst bandı kırpılır). Görüntü koordinatını ekrana çeviren fonksiyon döndürür.
+- `DZ_L4 = {yol, kirp, agiz}`: levhaya bağlı motor öğeleri için. `dzMagara({levha, levhaBilgi})` taşı levhanın ağzına hizalar (ağızdan %12–15 geniş), kaydırmayı izler. Taşın ardında açık şerit kalmaz (merkezin notu).
+- Levhalı karede friz kendi koyu zeminiyle (`friezeFrame({bandBg})`). Kare: `deneme/kareler/k0_L4v2.jpg`.

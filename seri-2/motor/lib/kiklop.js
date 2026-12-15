@@ -10,10 +10,14 @@
 // Mağara içi: koyu kaya çerçeve (kemer), ağız açıklığından dışarının açık kili, zemin çizgisi, ocak.
 // o: { agiz: [cx, cy, rx, ry] ağız açıklığı, tas: 0..1 ağzı kapatan taşın konumu, ocak: [x, y, s], ates: 0..1 }
 function dzMagara(c, t, o = {}) {
-  const [ax, ay, arx, ary] = o.agiz || [1480, 640, 260, 330];
+  let [ax, ay, arx, ary] = o.agiz || [1480, 640, 260, 330];
   const gy = o.zemin ?? 930;
-  if (o.levha) dzLevha(c, o.levha, t, o.levhaPan); // Banana arka plan levhası (kanal/BANANA.md): iç duvar, kemer, ağız; taş, zemin ve ocak yine motorda
-  else {
+  if (o.levha) { // Banana arka plan levhası (kanal/BANANA.md): iç duvar, kemer, ağız; taş, zemin ve ocak yine motorda
+    const L = o.levhaBilgi || {}, map = dzLevha(c, o.levha, t, { ...(o.levhaPan || {}), kirp: L.kirp });
+    if (map && L.agiz) { // taş levhanın kendi ağzını örtsün (taşın ardında açık şerit kalmasın)
+      const [ix, iy, irx, iry] = L.agiz, [px, py, k] = map(ix, iy); ax = px; ay = py; arx = irx * k * 1.15; ary = iry * k * 1.12; // taş ağızdan biraz geniş: köşelerde açık şerit kalmasın
+    }
+  } else {
   // mağaranın içi: kil zemin (vazo kuralı: figür siyah, zemin kil; koyu zemin siyah figürü yutar)
   c.fillStyle = '#B86A3E'; c.fillRect(-800, -400, W + 1600, H + 800);
   // ağızdan görünen dışarısı: açık kil
@@ -143,11 +147,17 @@ function dzKoc(c, x, y, s, dir, t, o = {}) {
 
 // Banana arka plan levhası (kanal/BANANA.md, kullanıcının kararı 15 Aralık): görüntü figürlerin altına, kadrajı örterek ve
 // yavaş kaydırılarak çizilir (donuk plan yok). Üslup birliği için üstüne ince kil dokusu motorda bindirilir (applyTexture).
-// img: yüklenmiş Image; pan: {x0, x1, y0, y1, z0, z1, T} (kaydırma px ve yakınlaştırma, T saniyede), yoksa çok yavaş sabit sürüklenme.
+// img: yüklenmiş Image; pan: {x0, x1, y0, y1, z0, z1, T, kirp:[sx0, sy0, sx1, sy1]} (kaydırma px, yakınlaştırma, T saniyede;
+// kirp: görüntünün kullanılacak kısmı, ör. levhanın kendi üst bandı friz altında açık şerit bırakmasın).
+// Döndürür: görüntü koordinatını ekrana çeviren fonksiyon (ağız gibi levhaya bağlı motor öğeleri için).
 function dzLevha(c, img, t, pan = {}) {
-  if (!img || !img.width) return;
+  if (!img || !img.width) return null;
+  const [sx0, sy0, sx1, sy1] = pan.kirp || [0, 0, img.width, img.height], sw = sx1 - sx0, sh = sy1 - sy0;
   const T = pan.T ?? 15, u = Math.min(1, Math.max(0, t / T)), e = u * u * (3 - 2 * u);
   const z = lerp(pan.z0 ?? 1.04, pan.z1 ?? 1.08, e), dx = lerp(pan.x0 ?? 0, pan.x1 ?? -30, e), dy = lerp(pan.y0 ?? 0, pan.y1 ?? 0, e);
-  const k = Math.max(W / img.width, H / img.height) * z, w = img.width * k, h = img.height * k;
-  c.drawImage(img, (W - w) / 2 + dx, (H - h) / 2 + dy, w, h);
+  const k = Math.max(W / sw, H / sh) * z, w = sw * k, h = sh * k, ox = (W - w) / 2 + dx, oy = (H - h) / 2 + dy;
+  c.drawImage(img, sx0, sy0, sw, sh, ox, oy, w, h);
+  return (ix, iy) => [ox + (ix - sx0) * k, oy + (iy - sy0) * k, k];
 }
+// L4 mağara içi (Banana L4_v2, merkez 15 Aralık; varsayılan levha): üst bandı kırpılır, ağız görüntüde x 1015–1190, y 312–555.
+const DZ_L4 = { yol: '../levha/L4.jpg', kirp: [0, 75, 1344, 756], agiz: [1102, 450, 92, 128] };
