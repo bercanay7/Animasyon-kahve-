@@ -5,12 +5,21 @@
 const FILDISI = '#F3EAD7';
 const MOR_YAZI = 'rgb(176,108,206)';   // VURGU'nun (124,58,150) koyu zeminde okunan açık tonu: aynı renk tonu, daha yüksek değer
 
+// ── Banana levhası (merkez, 15 Aralık): A'da oda.jpg yalnız duvar olarak. Levhanın sütun-pencere-perde düzeni kapağın penceresiyle çakışır ve sütun
+//    başın arkasına düşer; bu yüzden levhanın sütunsuz sol duvar parçası (iki pano, u 95-501) yatayda döşenir: friz, mermer panolar, duvar dibi.
+//    Ölçek 1,5 (x2 tabanında etkin 0,75); duvar dibi (v 690) zy 1010'da. ?levha=0: eski oda ──
+const A_LV = { s: 1.5, x0: -40, y: 1010 - 690 * 1.5, u0: 95, u1: 501 };
+function lvDuvar(R) { const im = LEVHA_ACIK && KOLAJ.GOR.lv_oda; if (!im) return false; const f = im.width / 1344, o = A_LV, tw = (o.u1 - o.u0) * o.s;
+  R.kat(0, .6, 0); for (let x = o.x0; x < 1960; x += tw) R.resim('lv_oda', [o.u0 * f, 0, (o.u1 - o.u0) * f, 756 * f], YOL.rect(x, o.y, tw + 1, 756 * o.s), [x, o.y, tw + 1, 756 * o.s]);
+  R.ton(YOL.rect(-200, o.y + 756 * o.s - 2, 2400, 400), .46, 1, { kenar: false });   // levhanın altında kalan döşeme
+  return true; }
+
 // ── A "SÖZ ONDA" (v2, Neon + merkez): tek net Jüstinyen tahtta, başı Theodora'ya dönük, kenar ışıklı koyu dolu siluet; pencerede kehribar yangın;
 //    Theodora'nın başı mermer panonun önünde (ışıklı kemerin içinde değil: ikon nişi okunmasın) ──
 function kapakA(R, st) { const t = 3.2;
   R.havuz(1180, 520, 620, { kar: .86, isi: .22, renk: '255,214,160', kat: 2,   /* kat 2: taht ve Jüstinyen (kat 3) havuzla kararmaz */ parla: { x: 1330, y: 560, r: 120, a: .35 } });
   R.kenarIsik({ katlar: [3, 4], d: 7, r: 1300, a: 1, x: 1500, y: 420 });
-  R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 1010, tohum: 9 });
+  if (!lvDuvar(R)) { R.kat(0, .6, 0); BIZANS.oda(R, t, { zy: 1010, tohum: 9 }); }   // levha: oda.jpg yalnız duvar ve doku (sütunsuz pano dizisi); pencere, sütun ve ışık kapağın kendisi
   // pencere (sağda, başın ekseninde değil): sıcak gök + kehribar yangın; alt kenarı rozet bölgesinin üstünde biter
   const x0 = 1330, y0 = 110, x1 = 1800, y1 = 800, w = x1 - x0, h = y1 - y0, zy = y0 + h * .62;
   const kl = YOL.P(q => { q.moveTo(x0, y1); q.lineTo(x0, y0 + w / 2); q.arc(x0 + w / 2, y0 + w / 2, w / 2, Math.PI, 0); q.lineTo(x1, y1); q.closePath(); });
@@ -50,7 +59,7 @@ function izYatan(R, sx, sy, L, aci, tohum) { const [x, y] = BW(sx, sy), boy = L 
 function kapakB(R, st) { const t = 2;
   R.havuz(1180, 640, 360, { kar: .88, isi: .04, renk: '255,226,186', kat: 4 });
   R.kenarIsik({ katlar: [2, 4, 6], d: 3, r: 1400, a: .6, x: 300, y: -300 });
-  HIPO.tepe(R, t, { tribun: 'yok', p1: true });   // tribün boş
+  if (typeof LV_tepe === 'function') LV_tepe(R, st, t, { tribun: 'yok', p1: true }); else HIPO.tepe(R, t, { tribun: 'yok', p1: true });   // tribün boş; levha: hipodrom.jpg (x2), ?levha=0 eski set
   R.kat(1, 1, 0); izYatan(R, 300, 800, 470, 6, 1); izYatan(R, 900, 690, 500, -12, 2); izYatan(R, 1100, 900, 440, 18, 3);   // birbirine değmez   // v4: büyütüldü   // üç iz, üç ayrı açı (sıra ya da saf değil)
   R.kat(5, 1, 0); HIPO.dumanPerde(R, t, 380, 760, .35, 21);   // şehrin yangınından arenaya düşen duman (P007a dili)
   // saray duvarı (ekrana sabit kâğıt, sağ üst; yırtık alt kenar) + büyük dikdörtgen pencere
@@ -82,6 +91,7 @@ const KAPAK = { A: { ciz: kapakA, yazi: [['SÖZ', false], ['ONDA', true]] }, B: 
   const cv = document.getElementById('c'); kurCekim(cv);
   for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
   const V = '../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
+  if (LEVHA_ACIK) { window.GORSEL.lv_oda = '../levha/x2/oda.jpg'; window.GORSEL.lv_hipodrom = '../levha/x2/hipodrom.jpg'; }   // Banana levhaları (film.html:34 gibi); ?levha=0 eski kapak
   await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
     window.kapak = (ad, yazili = true) => { const K = KAPAK[ad]; window.KAM_SABIT = K.kam || { x: 960, y: 540, z: 1, r: 0 }; SHOTS.length = 0; plan('KAPAK_' + ad, 0, 'orta', K.ciz); window.DUR = 10;
     const c = window.renderAt(1); if (yazili) yazi(c.getContext('2d'), K.yazi, K.px || 330, K.tek); return c.toDataURL('image/png'); };

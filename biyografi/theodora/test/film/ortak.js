@@ -132,6 +132,7 @@ function LV_pencere(R, t, o, w = {}) { const [x0, y0] = lvXY(o, 670, 130), [x1, 
 // ── Hipodrom tepeden (P007a, P007b, P009): levha pist, tribün basamakları, spina, dikilitaş, havuz, kathisma; motor yalnız tribün kalabalığını çizer (HIPO.tepe'nin kalabalık bölümü) ──
 function LV_tepe(R, st, t, o = {}) {
   const lo = { ...LV.HIPO, p: o.p1 ? 1 : (o.p ?? .6) }; if (!levha(R, st, 'hipodrom', lo)) { HIPO.tepe(R, t, o); return; }
+  if (o.tribun === 'yok') return;   // kapak B: boş tribün
   const g = { ...HIPO.G, ...(o.g || {}) }, kx = o.locaX ?? g.cx + 60;
   R.kat(3, lo.p, o.tribun === 'soluk' ? 0 : .5);
   const fig = [], s0 = o.figS ?? 7;
