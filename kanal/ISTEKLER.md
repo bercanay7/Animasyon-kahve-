@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 15 Ara | Odysseia için kurgu (edit) planı; tek video yarım saat–1 saat olabilir (kullanıcı) | yapılıyor | Ömür boyu veri: ortalama izleme yüzdesi süreden bağımsız ~%40 (Prometheus 23:56 %39,8; Mary 20:50 %39,7; Sisifos 7:05 %39,6) → uzun video izlenme başına ~3× süre. Hedef ~25–30 dk; 1 saat için veri yok, şimdi değil. Kurgu planı seri-2'ye gönderildi (8 madde) |
 | 15 Ara | Odysseia seri değil tek video olsun (kullanıcı) | yapılıyor | Merkez kabul etti: şerit sınaması (Ş1–Ş2) bağın gösterime katkı vermediğini, yamyamlık şüphesi art arda bölümlerin birbirini kestiğini söylüyor. Tek video: Kiklop ana perde, bedduanın gerçekleşmesi sayılan kayıplarla hızlanan tek dizi (12 gemi → 1 → yalnız), kanca "neden tek başına döndü?" kapanır. Yayın 7 Ocak; brif ve iskelet seri-2 sohbetinde |
 | 15 Ara | Banana arka plana derinlik katmış; görsellerde olabildiğince kullanalım (kullanıcı) | yapılıyor | `kanal/BANANA.md` (arka plan ve doku Banana, figür motor). Yalnız sonraki projeler (kullanıcı: "sonraki projeler için"); Theodora'yı kullanıcı merkeze bıraktı: açılış (P001–P014, 5 levha) bitti, yeni teslim 15 Aralık'ta gönderildi; kapak A/B levhalı sürüm sırada. Sonra seri-2 Kiklop |
 | 15 Ara | Studio asistanının "yeni izleyici sorunu" ekranları (kullanıcı) | bitti | `analiz/2026-12-15-studio-asistani-yeni-izleyici.md`; darboğaz önerilen TO %1,58; K5 tahmini; Shorts→uzun geçiş ekranı istendi |
