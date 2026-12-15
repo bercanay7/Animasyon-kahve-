@@ -111,11 +111,13 @@ function LV_limanYangin(R, t, o, ates, dumanlar = []) { const yb = lvXY(o, 0, 34
 // pencere iç ağzı levhada u 670–955, kemer tepesi v 130, eşik v 595; içte şehir çatıları v ≈ 335, deniz v ≈ 450–595
 function LV_pencere(R, t, o, w = {}) { const [x0, y0] = lvXY(o, 670, 130), [x1, y1] = lvXY(o, 955, 595), ww = x1 - x0, zy = lvXY(o, 0, 338)[1], dz = lvXY(o, 0, 520)[1];
   const kl = YOL.P(q => { q.moveTo(x0, y1); q.lineTo(x0, y0 + ww / 2); q.arc(x0 + ww / 2, y0 + ww / 2, ww / 2, Math.PI, 0); q.lineTo(x1, y1); q.closePath(); });
-  R.kat(1, o.p, 0); R.klipYol(kl);
-  for (const [a, b, hh, tt] of [[.0, .32, .16, 4], [.58, .9, .12, 5]]) yanginY(R, x0 + ww * a, x0 + ww * b, zy, (y1 - y0) * hh, t, tt, w.atesA ?? .5, true);
-  if (w.gemi !== false) for (const [u, gs] of [[.25, .16], [.5, .2], [.74, .17]]) GEMI.ciz(R, x0 + ww * u, dz, ww * gs * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 });
-  if (w.duman) BIZ.duman(R, x0 + ww * (w.dumanX ?? .85), zy, .35, t, 7);
-  R.klipBitir(); }
+  // merkez incelemesi (15 Aralık): "konseyde, şehir yanıyor": pencere içindeki levha bir ton koyulur (gök dumanla kararmış), alev opak ve sıcak, çatı hattının ARKASINDAN yükselir
+  R.kat(0, o.p, 0); R.klipYol(kl); R.ton(YOL.rect(x0 - 50, y0 - 50, ww + 100, zy - y0 + 50), .18, .45, { kenar: false }); R.ton(YOL.rect(x0 - 50, zy, ww + 100, y1 - zy + 50), .3, .2, { kenar: false }); R.klipBitir();
+  R.kat(1, o.p, 0); R.klipYol(YOL.P(q => { q.moveTo(x0, zy + 6); q.lineTo(x0, y0 + ww / 2); q.arc(x0 + ww / 2, y0 + ww / 2, ww / 2, Math.PI, 0); q.lineTo(x1, zy + 6); q.closePath(); }));
+  const h = y1 - y0; for (const [a, b, hh, tt] of [[-.05, .38, .3, 4], [.3, .62, .22, 6], [.55, 1.02, .34, 5]]) yanginY(R, x0 + ww * a, x0 + ww * b, zy + 8, h * hh, t, tt);
+  if (w.duman !== false) { BIZ.duman(R, x0 + ww * (w.dumanX ?? .2), zy, .32, t, 7); BIZ.duman(R, x0 + ww * .78, zy, .28, t, 8); }
+  R.klipBitir();
+  if (w.gemi !== false) { R.klipYol(kl); for (const [u, gs] of [[.25, .16], [.5, .2], [.74, .17]]) GEMI.ciz(R, x0 + ww * u, dz, ww * gs * .5, t, { pay: 2, f: -1, yelkenV: .42, gevsek: .6 }); R.klipBitir(); } }
 // ── Hipodrom tepeden (P007a, P007b, P009): levha pist, tribün basamakları, spina, dikilitaş, havuz, kathisma; motor yalnız tribün kalabalığını çizer (HIPO.tepe'nin kalabalık bölümü) ──
 function LV_tepe(R, st, t, o = {}) {
   const lo = { ...LV.HIPO, p: o.p1 ? 1 : (o.p ?? .6) }; if (!levha(R, st, 'hipodrom', lo)) { HIPO.tepe(R, t, o); return; }
@@ -135,10 +137,12 @@ function lvTribunSira(o, n = 6, v0 = 128, dv = 20) { return Array.from({ length:
 const lvMerdivende = (o, x) => LV_MERDIVEN.some(([a, b]) => x > lvXY(o, a, 0)[0] && x < lvXY(o, b, 0)[0]);
 function LV_kumDuzey(R, st, t, o = {}) { const zy = o.zy ?? 640, lo = lvKum(zy); if (!levha(R, st, 'kum', lo)) { HIPO.kumDuzey(R, t, o); return false; }
   R.kat(0, lo.p, 0); R.ton(YOL.rect(-1200, zy + 4, 4400, 2000), .6, .3, { kenar: false });   // kum bir ton koyulur: açık iz (Sabit 4) ve temas gölgeleri eski kum kadar okunsun
+  const sisB = YOL.rect(-1200, -1200, 4400, zy + 1204); R.dolgu(sisB, 'rgba(214,198,170,.45)');   // C6 #1 (merkez incelemesi): tribün bandı kâğıda doğru %45 sis; kemer ve merdiven arka planda
   if (o.tribun === 'yok') return true;
   const fig = [];   // levhayla aynı katman (katman 1 sahnelerde iz katmanı: sis onu da soldururdu); soluk = saydam ton
-  lvTribunSira(lo).forEach((y, k) => { for (const F of figurSirasi([[-700, y], [2700, y]], 7.5 + k * .5, 300 + k, { sik: 2.0, yj: .3, bas: true, bosluk: .2 })) if (!lvMerdivende(lo, F.x)) fig.push(F); });   // baş-omuz sıraları, her basamakta bir sıra
-  if (o.tribun === 'soluk') for (const F of fig) R.ton(F.P, .34, .5, { kenar: false }); else R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 });
+  lvTribunSira(lo).forEach((y, k) => { for (const F of figurSirasi([[-700, y], [2700, y]], 8 + k * .6, 300 + k, { sik: 1.8, yj: .3, bas: true, bosluk: .05 })) if (!lvMerdivende(lo, F.x)) fig.push(F); });   // dolu baş-omuz sıraları, her basamakta bir sıra
+  if (o.tribun === 'soluk') for (const F of fig) R.ton(F.P, .4, .8, { kenar: false });   // dolu ama soluk ve uzak (eski: ton .36 + sis .5 ≈ açık gri-kahve baş)
+  else R.koyu({ l: fig.map(F => F.P) }, { pay: 2, payA: .3 });
   return true; }
 // ── P014 tribün önden: levha (galeri, basamaklar, kapılı duvar, kum) motorun tribün duvarının üstüne; üst kenar şehir siluetine yumuşak geçer ──
 LV.P014 = { kat: 1, p: .45, x: 960 - 672 * 2.4, y: 80, s: 2.4, ust: [0, 40] };
