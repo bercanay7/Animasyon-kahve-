@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 16 Ara | Seneca yeni başlıkla çıksın | bitti | "Neron Hocasına Ölmesini Emretti": `filozoflar/seneca/youtube.md`, `yayin.md`, derleme bölüm listesi; tahmin SE4 (48. saat TO ≥ %2,0). Studio'ya kullanıcı girer (19 Aralık) |
 | 16 Ara | Studio "Önerileri etkileyen unsurlar" ekranları (3 sayfa) | bitti | `analiz/2026-12-16-studio-oneri-unsurlari.md`: kapak tercihi 100'de 1 (popülerlerde 10'a kadar), 7 dk'lık videoda izleme 2:50 (popülerlerde 3:40). İyi üç kapağın başlığı "Ad: sen-sorusu?" kalıbında → Stanford, Lale, Dorian başlık önerileri geri çekildi; tek sınama Seneca |
 | 16 Ara | Theodora için mozaik yüzlü kapak adayını çiz; merkezle de haberleş | bitti | `biyografi/theodora/kapak/mozaik/kapak_M1.jpg` (yüz sağda, yanan şehir solda, "KAÇMADI"); hale kadraj dışı. Açık: lisans dosya sayfası doğrulanmadı (Commons 429), ikona okuması riski, Neon okuması yok. Merkeze durum ve iki soru yazıldı. **Sonuç: M1 düştü** (Neon ve Carbon: hale yayı seçiliyor, ikona/azize okunuyor; dinî bağlam esnemez); ikili K + C kalır |
 | 16 Ara | Soru: başlık ya da kapak değiştirsek canlanır mı? | bitti | Cevap: yayındaki videoda büyük olasılıkla hayır (günlük gösterim ~100'ün altında, sınanacak akış yok; bedava olduğu için yine de yapılır). Yeni videoda TO %1,5 → %2,5 olursa ~160 → ~250 görüntüleme; sıçrama değil. Sisifos'un 18. saat TO'su da %1,6'ydı: onu büyüten paket değil, konu ve tutmaydı |
