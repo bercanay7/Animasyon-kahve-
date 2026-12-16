@@ -45,6 +45,16 @@ Okuma: yalnız F1/F1b'de odak haritasının birinci tepesi görseldeki nesnede; 
 - F2: alevler artık yüzün ve boynun önünde değil. Yüzün altı ve arkası koyu dumana eriyor; yüzün solundaki alevlerin tepesi çene hizasının altında, yalnız sağ arkadaki alevler yüksek. Kenar ışığı (arka-sağ ve çene altı yansıması) duruyor; yüzün önündeki kıvılcımlar da kaldırıldı.
 - F3: Theodora'nın topuzunu ve başının arkasını saran turuncu kenar çizgisi kaldırıldı (hale okuması); kenar ışığı yalnız sırt/omuz hattında.
 
+## F1v2 (F1'in ikinci sürümü; `kapak_F1.jpg`'ye dokunulmadı)
+Neon ve Carbon'un 4. tur ortak üç önerisi uygulandı; yazı aynen "BİR GÜNDE / 30.000+". Üç basım turu. Karşılaştırma: `karsilastir_F1.jpg`.
+- Kapı ve hiyerarşi: kapı genişliği 620 → 840 (%35), kemer tepesi kare yüksekliğinin ~%79'unda, sol kenar x %52,6. İçi tek parça ışık (merkez sarı-beyaz, kenar kızıl); kanatlar ışığı kesen koyu siluet, iç kenarda ince turuncu kontur. Bir iri öncü (kare yüksekliğinin ~%55'i; sorguçlu miğfer, kalkan, pelerin, konik bacak) + kapı ışığında iki küçük asker; gövdeler arasında ışık boşluğu ve ince sıcak kontur var.
+- Mızraklar: havaya bakan mızrak ve X kesişimi yok; üçü de paralel, ~32° ile sağ üstten sol alta. Mavi dış parlama yok; uçlar sıcak fildişi, alt yüzü gölgeli.
+- Sol alt ve kalabalık: solda ~%28'e yükselen baş-omuz yığını, rakamın altında soluk sıcak kenar çizgili basamaklar, arada koyu nefes payı; sağda ön siluet öncünün bileklerini örtüyor; kalkmış kol yok. Rakam daha açık altın (255,216,88), kapı kenarları kızıl.
+- Sapma: rakam 400 → 370 punto (harf yüksekliği %26,1 → %24,2). Kapının sol kenarı %50'nin hemen sağında dururken "+"nın sığması için gerekti; Neon da metni ~%8 daraltmayı önermişti.
+- test_seti.py (v2): 0,22 MB; harf %24,2; yazı/zemin +207 (F1 +187); rozete binen yazı 0; odak 4 tepe, 1. tepe x%56 y%75 (öncünün ayakları ve ışıklı kalabalık kenarı), 2./1. 0,72; rozette odak payı %2,9 (F1 %1,5); yazı hariç en parlak x%69 y%47 (kapının içi).
+- **Simge taraması:** haç yok (X kesişimi gitti). Hale: kalabalık başlarındaki turuncu kenar ışığı tek yanlı ince hilal, tam yay değil; yine de bakılmalı. Eğilen ya da secde duruşlu sıra yok. Miğfer sorgucu Bizans'tan çok antik Yunan/Roma okunabilir (tarihsel doğruluk zayıf, simge değil). Kan, beden yok.
+- **Hangisi daha iyi (dürüst okuma):** 168 koyu, 168 açık ve 120'de v2 daha iyi. F1'de askerler "üç başlı tek leke", v2'de tek bir iri silahlı adam ve arkasında iki kişi olarak 120'de bile ayrışıyor; büyük ışıklı kapı karenin sağ yarısını dolduruyor; mızraklar tek yöne iniyor. v2'nin kaybettikleri: (1) kalabalık F1'deki kadar hareketli değil, üst üste binen yuvarlak başlar yakın bakışta "taş/çakıl yığını" gibi okunabiliyor ve panik okunmuyor; (2) soğuk çelik mavisi gittiği için palet yeniden tek renk ailesine (siyah, turuncu, altın) döndü; (3) odak haritasının birinci tepesi artık askerin gövdesinde değil, ayaklarının dibinde; (4) rozet bölgesine arka askerin bacakları giriyor. Tam boyda F1 daha "canlı", küçük boyda v2 daha okunaklı; akışta kazanacak olan bence v2. Kalabalık bir tur daha isterse yapılacak iş: daha az, daha iri, omuzları seçilen figürler.
+
 ## Sıralamam
 1. **F1**: ölçümde ve gözde en güçlü; simge düzeltmeleri tuttu.
 2. **F3**: bu turun en çok ilerleyen adayı; renk (petrol mavisi, erguvan, altın, kızıl) dördü içinde en zengin.
