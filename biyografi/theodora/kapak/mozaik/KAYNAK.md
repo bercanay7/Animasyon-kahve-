@@ -22,3 +22,6 @@ Kullanıcının isteği: "Theodora için mozaik yüzlü kapak adayını çiz." D
 - Mozaik baskı taraması: 1280'de yarım ton noktaları görünüyor; 168×94'te görünmüyor.
 - Zeminde alev yamasının sağ kenarında (x ≈ 570/1280) hafif parlaklık basamağı var.
 - 168×94 ve 120×68'de yüz ve yazı okunuyor (C ve A ile yan yana bakıldı).
+
+## Merkezin şartları (16 Aralık)
+Halenin hiçbir parçası olmayacak: yay, ışın, **başı çevreleyen düz renk** de dahil. M1'de halka kadraj dışı, ama yüzün çevresindeki altın zemin halenin iç yüzeyidir; bu şarta takılabilir. 168×94'te hale ya da ikona okunuyorsa aday düşer (Neon ve Carbon okuması merkezde). Geçerse kesinleşmiş K + C ikilisine karşı tartılır.

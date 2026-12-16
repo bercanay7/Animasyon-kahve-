@@ -35,3 +35,9 @@ Yeni başlıklı her videoda 48. saat TO'su çizgiyle (%1,5) ve önerilen sütun
 
 ## Sırada (kapak üretimi gerektiren)
 Yabancı testinin 1. maddesinden kalan tek video Theodora: dört kapakta da kim olduğu anlaşılmıyor. Kamu malı Ravenna mozaiğindeki Theodora yüzüyle bir aday (Marcus C ve Sokrates C2 büst kapakları gibi) denenebilir; yayın 4 Ocak, zaman var.
+
+## Merkezin cevabı (16 Aralık) ve güncellenen öneri
+- **Theodora başlığı değişmez** ("532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi" kalıba zaten uyuyor; "Ayasofya" daha tanıdık kapı). Test ikilisi 15 Aralık'ta kesinleşti: K "KAÇIŞ / HAZIRDI" + C "KAÇMADI" (`analiz/2026-12-15-theodora-kapak-yarismasi/`, main'de).
+- **Süren testler:** Sokrates, Epiktetos; Ölümsüzlük 18 Aralık'a dek. Bunlarda başlık değişmez.
+- **Eski videolarda tek değişken:** Frankenstein ve Gılgamış'ta yalnız kapak (merkezin deneyi, 14 gün önce/sonra TO); **Frankenstein başlık önerim geri çekildi.** Dorian, Stanford ve Lale'de yalnız başlık (bu notun önerisi). Kullanıcı Studio'da değiştirdiği günü yazar; ölçüm o tarihten.
+- **Mozaik aday (M):** merkezin şartları: halenin hiçbir parçası (yay, ışın, **başı çevreleyen düz renk**) olmayacak; lisans doğrulanacak; 168×94'te hale ya da ikona okunuyorsa aday düşer. M1'de halka yok ama başın çevresindeki altın zemin halenin içidir: şartın üçüncü kısmına takılabilir. Neon ve Carbon okuması merkezde; geçerse K/C ikilisine karşı tartılır.
