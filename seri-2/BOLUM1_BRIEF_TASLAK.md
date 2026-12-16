@@ -1,6 +1,6 @@
 # Odysseia: tek video (brif; seri-2 planlama sohbetinden, 3 Aralık 2026, 15 Aralık'ta tek videoya çevrildi)
 
-**Tek video kararı (merkez, kullanıcının önerisi, 15 Aralık):** Odysseia seri değil, tek video. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. İskelet, süre ve kurgu planı `FILM_ISKELETI.md`'de. **Süre hedefi ~25–30 dk** (merkezin güncellemesi, 15 Aralık; iskelette ~27 dk): kanca, **Kiklop ana perde** (12 dk), ardından birer gerçek sahne olarak Laistrygonlar, kısa Ölüler ülkesi (Teiresias), Sirenler, Skylla, Helios; kısa İthaka (döngü kapanır), okuyucu sahnesi. Bu brifte "bölüm" denen yer bu tek videodur; Kiklop'a dair her karar ana perde için geçerli. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+**Tek video kararı (merkez, kullanıcının önerisi, 15 Aralık):** Odysseia seri değil, tek video. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. İskelet, süre ve kurgu planı `FILM_ISKELETI.md`'de. **Süre hedefi 22–28 dk** (merkezin güncellemesi, 15 Aralık; iskelette ~27 dk, kesin süre K1'de; dolgu yok): kanca, **Kiklop ana perde** (11 dk), ardından birer gerçek sahne olarak Aiolos'un tulumu, Laistrygonlar, kısa Ölüler ülkesi (Teiresias), Sirenler, Skylla, Helios; kapanışta okuyucu sahnesi ve döngü birlikte. Bu brifte "bölüm" denen yer bu tek videodur; Kiklop'a dair her karar ana perde için geçerli. Biçim: `filozoflar/aristoteles/BRIEF.md`.
 
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 
@@ -90,7 +90,7 @@ Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; 
 
 | Tarih | İş | Kapı |
 |---|---|---|
-| 16–22 Ara | Yeni sahnelerin motoru: Laistrygon limanı ve batan gemiler, ölüler ülkesinin çukuru ve gölgeler, Skylla'nın boğazı, Helios'un adası ve sığırlar, yıldırım ve dağılan gemi, sal, 12 gemilik sayaç frizi. Ek Banana levhaları merkezden istenir (liman, boğaz, Helios adası, ölüler kıyısı). | K0 eki |
+| 16–22 Ara | Yeni sahnelerin motoru: Aiolos'un tulumu ve ufukta İthaka, Laistrygon limanı ve batan gemiler, ölüler ülkesinin çukuru ve gölgeler, Skylla'nın boğazı, Helios'un adası ve sığırlar, yıldırım ve dağılan gemi, sal, 12 gemilik sayaç frizi. Ek Banana levhaları merkezden istenir (liman, boğaz, Helios adası, ölüler kıyısı). | K0 eki |
 | 19 Ara | Seçim önerisi; video sohbeti açılır | |
 | 20–21 Ara | **K1:** ≥ 10 başlık, kapak hunisi (A/A0 K4, B ayrı vaat; 168×94 açık ve koyu), cümle iskeleti, tahminler | K1 |
 | 22–25 Ara | Senaryo (~2.900 kelime; `tempo_kontrol.py`, `tts_alt_denetim.py`), kaynak denetimi (satır numaralı), Fable senaryo okuması | |
@@ -111,6 +111,6 @@ Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; 
 
 ## Kredi tahmini (Emrullah)
 - **Ölçü:** Seneca 7.539 etiketli karakter → 8:40,8 video (~14,5 karakter/sn video süresi); Epiktetos 7.368 → gerçek 14.927 kredi (iki çekim + deneme). Etiketler de ücretleniyor.
-- **Bu video (~27 dk, 1.620 sn):** ~**23.500 etiketli karakter**. İki çekim **~47.000** + okunuş denemesi (Polyphemos, Laistrygon, Teiresias, Perimedes, Eurylokhos, Skylla, Kharybdis, Kalypso, Phaiak, Horkheimer; ~250 karakter, tek çekim) = **~47.200 kredi**. Süre 25–30 dk aralığında **~43.700–52.500**.
+- **Bu video (~27 dk, 1.620 sn):** ~**23.500 etiketli karakter**. İki çekim **~47.000** + okunuş denemesi (Polyphemos, Laistrygon, Teiresias, Perimedes, Eurylokhos, Skylla, Kharybdis, Kalypso, Phaiak, Horkheimer; ~250 karakter, tek çekim) = **~47.200 kredi**. Süre 22–28 dk aralığında **~38.500–49.000**. Harcamadan önce kullanıcı onayı şart.
 - **Kota:** aylık ~150 B. Aralık'ta filozof serisi ~75 B harcadı; 26 Aralık'taki seslendirme Aralık'a düşerse toplam ~122 B olur, başka işlere (Theodora, derleme) ~28 B kalır. Kotanın yenilenme günü hâlâ bilinmiyor; merkez kullanıcıya soracaktı. Sıkışırsa çekim ölçümle seçilir (hızı ölçü içinde olan bölümde ikinci çekim alınmaz, ~%40 tasarruf).
 - Ölçüm senaryodan sonra `vo_sections.py` ile yeniden yapılır; kalan kredi ve onay K2'de kullanıcıya bildirilir.
