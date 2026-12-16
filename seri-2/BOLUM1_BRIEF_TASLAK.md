@@ -86,6 +86,8 @@
 - **Motor:** levhalı karede friz kendi koyu zeminiyle çiziliyor (`bandBg`), açık levha bandında soluk kalmıyor. Kare: `motor/deneme/kareler/k0_levha_friz.jpg`.
 
 ## Üretim takvimi (tek video, ~27 dk; merkezin 15 Aralık kararı ve süre güncellemesi)
+**Merkez (16 Aralık'tan beri): `session_01DiDBPDJzKkjB1nbpMJzG3o`** (`kanal/MERKEZ_DEVIR.md`; kullanıcının kararı). Raporlar ve sorular oraya. 4 Ocak 18:00'de takvimde Theodora var (Lale değil; önceki notlarımda yanlıştı).
+
 Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; K2 senaryo + kaynak + Fable okuması + seslendirme; animatik kapısı; K3 teslim. Motor `seri-2/motor/`.
 
 | Tarih | İş | Kapı |
@@ -106,8 +108,8 @@ Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; 
 - 27 dakika, ilk serinin üç bölümü kadar iş. İlk seride 9 dakikalık bölüm K1'den teslime 1–4 günde çıktı, ama paralel sohbetlerle ve hazır motorla.
 - Hazır olan: üslup, Kiklop ve Sirenler motoru, yedi levha, kanca, kapak adayları. Hazır olmayan: beş yeni sahnenin motoru ve ~17 dakikalık yeni animasyon.
 - Seslendirmeden teslime 9 gün var (26 Ara–4 Oca); animasyona 5 gün düşüyor, günde ~5,5 dk. Tek kolda tutmaz; üç paralel kolla tutar.
-- **Önerim:** 7 Ocak hedef kalsın, 28 Aralık'ta animatik kapısında karar verilsin. Kayarsa **14 Ocak perşembe**: Lale'den (4 Ocak) on gün sonra, yamyamlık şüphesine de uygun. Kaliteden ödün verilmez; karar merkezin.
-- **Çakışma:** 4 Ocak Lale ile 7 Ocak Odysseia arası 3 gün. 14 Ocak bunu da çözer.
+- **Önerim:** 7 Ocak hedef kalsın, 28 Aralık'ta animatik kapısında karar verilsin. Kayarsa **14 Ocak perşembe**: Theodora'dan (4 Ocak) on gün sonra, yamyamlık şüphesine de uygun. Kaliteden ödün verilmez; karar merkezin.
+- **Çakışma:** 4 Ocak Theodora ile 7 Ocak Odysseia arası 3 gün. 14 Ocak bunu da çözer.
 
 ## Kredi tahmini (Emrullah)
 - **Ölçü:** Seneca 7.539 etiketli karakter → 8:40,8 video (~14,5 karakter/sn video süresi); Epiktetos 7.368 → gerçek 14.927 kredi (iki çekim + deneme). Etiketler de ücretleniyor.

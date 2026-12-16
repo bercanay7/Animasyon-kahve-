@@ -21,7 +21,7 @@
 
 ## Değişen 1: ritim (tek video kararından sonra)
 Seri ritmi (üç günde bir 7–19 Ocak ya da haftalık 7 Ocak–4 Şubat) kalktı. Kalan soru Odysseia'dan **sonraki** yuvanın tarihi. Bu, Sokrates ve Epiktetos verisine ve yamyamlık sınamasına bağlı:
-- **Yamyamlık kesinleşirse:** haftada bir uzun video. Odysseia 7 Ocak, sonraki 14 Ocak. Ayrıca 4 Ocak Lale ile 7 Ocak Odysseia arası 3 gün; bu da gözden geçirilir.
+- **Yamyamlık kesinleşirse:** haftada bir uzun video. Odysseia 7 Ocak, sonraki 14 Ocak. Ayrıca 4 Ocak Theodora ile 7 Ocak Odysseia arası 3 gün; bu da gözden geçirilir.
 - **Kesinleşmezse:** takvim üç günde bir kalabilir, ama Odysseia'nın 3.–8. gün dalgasını korumak için sonraki uzun video yine 14 Ocak'tan önce gelmesin. Odysseia kanalın en emekli videosu.
 - **Eşik** (korunuyor): Epiktetos'un 48. saati Sokrates'inkinin %80'inin altındaysa ya da Sokrates'in günlük gösterimi Epiktetos çıkınca düşüyorsa yamyamlık güçlenir.
 - Karar merkezin.
