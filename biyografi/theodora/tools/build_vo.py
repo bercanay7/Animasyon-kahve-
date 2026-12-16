@@ -184,6 +184,13 @@ for sid, kel in KIRP.items():
 SIRA_YOL = os.environ.get('VO_SIRA', 'vo/sira.json')
 SIRA_J = json.load(open(SIRA_YOL)) if os.path.exists(SIRA_YOL) else {'bolumler': SIRA0}
 SIRA = SIRA_J['bolumler']; SIRA_CIKAR = set(SIRA_J.get('cikar', []))
+# yeni cümle için yer (16 Aralık, harman): sira 'yeni': {id: {"alt": metin, "sure": sn}}; çekim gelene dek sessizlik, kelimeler eşit aralıkla
+YENI = SIRA_J.get('yeni', {})
+for sid, y in YENI.items():
+    if sid in CLIP: continue
+    dw = [x for x in y['alt'].replace('…', ' ').split() if norm1(x)]; dur = y['sure']; n_ = len(dw)
+    CLIP[sid] = (np.zeros(int(dur * SR), np.float32), 0, dur, [{'id': sid, 'w': norm1(x), 'd': x, 's': dur * i / n_, 'e': dur * (i + .8) / n_} for i, x in enumerate(dw)])
+    print('YENİ CÜMLE YERİ:', sid, dur, 'sn')
 out = []; t = plan.get('once', 1.0); cues = {}; allwords = []
 out.append(np.zeros(int(t * SR), np.float32))
 for si, (bad, ids) in enumerate(SIRA):
@@ -195,7 +202,7 @@ for si, (bad, ids) in enumerate(SIRA):
         g = SIRA_J.get('gap', {}).get(sid, plan['gap'].get(sid, plan.get('varsayilan', 0.35)))
         if k == len(ids) - 1: g += plan.get('secGap', 1.5)
         out.append(np.zeros(int(g * SR), np.float32)); t += g
-assert len(cues) == len([s for s in d['segments'] if not s.get('cikar') and s['id'] not in SIRA_CIKAR]), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
+assert len(cues) - len(YENI) == len([s for s in d['segments'] if not s.get('cikar') and s['id'] not in SIRA_CIKAR]), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
 assert not (set(cues) & SIRA_CIKAR), 'çıkan cümle sırada'
 t += plan.get('sonra', 0)
 out.append(np.zeros(int(plan.get('sonra', 0) * SR), np.float32))

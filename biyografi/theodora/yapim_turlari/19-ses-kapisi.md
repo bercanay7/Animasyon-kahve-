@@ -70,3 +70,34 @@ Cümle dökümleri `ses_kapisi/dokum_*.md`'de.
 
 ## Merkezin kararı bekleniyor
 Kesin sıra (v2a önerim, v2b yedek); ardından animatik kapısı.
+
+## Ek: harman (16 Aralık, `analiz/2026-12-16-harman.md`)
+
+### (a) yeni cümlesiz: v2a (yukarıda)
+
+### (b) kancada ikinci soru için yer: `vo/sira_v2a_y.json`
+- Süre 9:20,1. Hikâyeye giriş E01 0:33,0, G02 2:47,5, G05 4:08,7. Döküm `ses_kapisi/dokum_v2a_y.md`.
+- Hat: `build_vo.py` sıra dosyasındaki `yeni` alanını okuyor (`{id: {alt, sure}}`). Çekim gelene dek yerine sessizlik koyuyor. Çekim gelince cümle `senaryo.json`'a ve bir çekim bölümüne girer, `yeni` alanı silinir.
+- **Önerdiğim metin (83 karakter):** "O günden kalan bir söz bugün hâlâ onun adıyla paylaşılıyor. Peki gerçekten onun mu?"
+  - Taslaktaki "O gün söylediği söz" sözü Theodora'nın söylediğini önceden kabul ediyor; K14–K15 (Prokopios odada değildi; söz Dionysios'a verilmişti) buna izin vermiyor. "Onun adıyla paylaşılıyor" K01'in kendi iddiası.
+  - Soru biçimi Sisifos'un ikinci sorusu gibi ("bir düşünür ona neden mutlu dedi?"). Cevabı bir olay: K02–K04 (Sicilya'daki tiran ve tek kelime farkı) ve K06 ("Kendi yazdığı tek bir satır elimizde yok"). J perdesi bu sorunun soruşturması oluyor: sözü bize kim yazdı, onu nasıl biri yazdı.
+  - Taslaktaki "Belki onun bile değil" cevabı kancada veriyor; K01'in cümlesini önden harcıyor.
+- **Önerdiğim yer: A06 ile A07 arası** (taslakta A07'den sonra).
+  - A07 "Gün bitmeden … on binlerce kişi ölecek" ile A08 "Ben o gün ölenlere bakıyorum" birbirine bağlı ("o gün ölenler"); araya cümle girince bağ kopar.
+  - A06'dan sonra soru A04'ün "söz alıyor"una yaslanıyor. Kanca da birinci soruyla (A09, izleyicinin sorusu) bitiyor.
+- Yer tutucu süre 6,7 sn (83 karakter / 12,3).
+- Kredi: tek cümle × 2 çekim ≈ 170 karakter. Onay merkezde.
+
+### E ve F perdeleri kapalı olaylar olarak (v2a zamanları)
+| Olay | Cümleler | Süre | Kurulum → dönüş → sonuç | Sonrakine bağ |
+|---|---|---|---|---|
+| 1. İdam | E01–E04, B05, E05 | 28,5 sn (0:25,9–0:54,4) | idam → darağacı çöküyor → iki adam kilisede, kuşatma | E07 "affet": bağ ima; kimi affet, ses söylemiyor |
+| 2. Nika | E06–E11 | 31,9 sn (0:55,3–1:27,3) | af isteği → cevap yok → "Nika!" → yangın, Ayasofya yıkıntı | E12 "Biri o idamı emreden şehir valisi": olay 1'e bağlanıyor ✓ |
+| 3. Geri adım | E12–E14 | 22,2 sn (1:28,1–1:50,3) | üç adam görevden → "Yetmiyor." → Belisarius → "Öfke büyüyor." → imparator arayışı | E14 "Bulamadığı adamın evini yakıyor" → F01: kalabalığın imparatoru bulması (Hypatios) ✓ |
+| 4. Hypatios | F01–F08 | 41,8 sn (1:51,2–2:33,0) | İncil'le yemin → "Hypatios!" → gerdanlık → "Jüstinyen'in yemin ettiği yere" | F08 → G01 "Locayla aralarında yalnızca bir geçit var" ✓ (en iyi bağ) |
+- **Hüküm:** dört olayın dördü de kapanıyor, hepsi 40 sn'nin altında; tempo Sisifos'tan hızlı. Olay 1 ve 2 tek yayda birleşirse 60 sn (idam → affet → Nika → yangın) olur ve 40–60 sn ölçüsüne oturur. Ayrı cümle gerekmiyor.
+- **Eksik bağlar** (yeni cümle istemiyor, animatikte görüntüyle çözülüyor):
+  1. **E07 "affet":** kimin affedileceğini ses söylemiyor. Görüntü kilisedeki iki adama kesmeli (E05'in planı). Bağ görüntüde kurulursa "affet" doğrudan olay 1'in sonucuna dönüyor.
+  2. **E14 "Bulamadığı adam":** adı yok (K06: Probos). Hemen ardından Hypatios geliyor; izleyici o adamın Hypatios olduğunu sanabilir. Görüntüde yanan ev yüzsüz, Hypatios'un evinden ayrı tutulmalı (F06'nın evi başka). Ses yine de "Hypatios onu bulduklarıdır" okumasına açık; bunu Neon'a özellikle sor: "E14'teki adam kim?"
+  3. **E12'nin üç adamı:** "Biri o idamı emreden şehir valisi" bağı güçlü; öteki ikisi adsız ve önemsiz. Sadelik ilkesine uygun.
+- Kaynak dozu (ilke 1): E ve F'de "Prokopios'a göre" bir kez geçiyor (F06); doz düşük. Geri dönüşte iki kez (B09, D05), konseyde G04 ve G11.
