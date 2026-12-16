@@ -29,3 +29,5 @@ Projeye özel tuzaklar (SwiftShader, motor ayrıntıları, ses sentezi, kurulums
 - **Yeni videoda `film.js` Lale'den alınır.** Milton ve Dorian'ın `txt()`'si sola hizalı künyenin panelini kaydırıyordu; düzeltme `softBand`.
 - **Fontlar:** `sisifos/fonts.css`, `orfeus/fonts.css` (Türkçe karakterli woff2 depoda).
 
+
+- **Konuşmasız yerde gürültü (Epiktetos, 16 Aralık):** efekt izine uzun süren gürültü yatağı (alev, rüzgâr, oda) konmaz; en çok birkaç saniye. ffmpeg `loudnorm` çift geçişte de "dynamic" kipe düşebilir ve sessiz kuyruğu yükseltir: son düzey sabit kazanç + sınırlayıcıyla verilir (`filozoflar/epiktetos/audio/mix_ffmpeg.py`). Genel LUFS bunu göstermez; `teslim_denetimi.py` → `konusmasiz_ses` ölçer, bitiş ekranı kuyruğu her teslimde kulakla (Neon) dinlenir.

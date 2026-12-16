@@ -16,10 +16,15 @@ print(f'anlatım {vi:.1f} LUFS, müzik {mi:.1f} LUFS → {g:+.1f} dB; efekt {ei:
 pre = A('audio/_premix.wav')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A('vo/vo.wav'), '-i', A('audio/muzik.wav'), '-i', A('audio/efekt.wav'), '-filter_complex',
   f'[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[1:a]aresample=48000,volume={g:.2f}dB[m];[2:a]aresample=48000,volume={ge:.2f}dB[e];[v][m][e]amix=inputs=3:normalize=0:duration=first[o]', '-map', '[o]', '-c:a', 'pcm_s24le', pre], check=True)
-r = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
-af = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true"
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', af + ',aresample=48000', '-c:a', 'pcm_s16le', A('audio/mix.wav')], check=True)
+# 16 Aralık: loudnorm çift geçişte de "dynamic" kipe düşüyordu ve sessiz kuyruğu ~6 dB kaldırıyordu (bitiş ekranında uğultu).
+# Yerine: sabit kazanç + sınırlayıcı, -14 LUFS'a iki turda oturtulur. Kazanç film boyunca aynı.
+pi, _ = lufs(pre); kaz = -14.0 - pi
+for _ in range(3):
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', f'volume={kaz:.2f}dB,alimiter=limit=-3.2dB:attack=5:release=80:level=false,aresample=48000', '-c:a', 'pcm_s16le', A('audio/mix.wav')], check=True)
+    oi, _ = lufs(A('audio/mix.wav'))
+    if abs(oi + 14.0) < 0.1: break
+    kaz += -14.0 - oi
+print(f'sabit kazanç {kaz:+.2f} dB + sınırlayıcı')
 os.remove(pre)
 I, P = lufs(A('audio/mix.wav')); print(f'mix.wav: {I:.2f} LUFS, tepe {P:.2f} dBFS')
 r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', A('audio/mix.wav'), '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
