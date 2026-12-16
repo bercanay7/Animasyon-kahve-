@@ -16,7 +16,10 @@
 | `kapak/kapak_A.jpg` | Kapak A, "SÖZ ONDA" (vurgu "ONDA", mor): konsey odası, sağda mor mantolu Theodora, solda tahtta Jüstinyen ve ona dönük iki danışman. Vaat filmde: mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`) |
 | `kapak/kapak_B.jpg` | Kapak B v5, "SARAY / KALDI" (vurgu "KALDI", mor): tepeden ıssız Hipodrom kumu ve üç kontursuz koyu beden izi; sağda pencerede mor Theodora izlere bakıyor. Vaat filmde: `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7 |
 | `yayin/theodora.tr.srt` | Türkçe altyazı (yeniden kurgu: 150 öbek, 16 Aralık; denetim §8) |
-| _(kapak)_ | **Yeniden kurgu: kapak kilidi bekleniyor (N1 "GEMİ HAZIRDI" / N2 mozaik yüz "HAYIR DEDİ"; merkez). Aşağıdaki kapak satırları eski teslimin.** |
+| `kapak/test/kapak_1_bir_gunde_30000.jpg` | **Kapak 1 (yeniden kurgu, kilit 16 Aralık; `kapak/test/KILIT.md`): "BİR GÜNDE / 30.000+"**: Hipodrom kapısından giren askerler. Sayı Prokopios'un "otuz binden fazla"sı ("+" bu yüzden; açıklamada kaynak adıyla). Vaat filmde: "Gün bitmeden Hipodrom'da on binlerce kişi ölecek." 0:16,8 (`binlerce` 0:18,7); "otuz binden fazla" H10'da 5:40,6; askerlerin Hipodrom'a girişi H bölümünde (Ölüm Kapısı 5:29,4) |
+| `kapak/test/kapak_2_kacmayi_reddetti.jpg` | **Kapak 2: "KAÇMAYI / REDDETTİ"**: mozaik yüz ve yangın (kamu malı Ravenna mozaiği, hale kadraj dışı). Vaat filmde: konuşma "kaçmanın zamanı değil" 3:53,7; mozaik yüz 7:52 (P138) |
+| `kapak/test/kapak_3_biri_kacacakti.jpg` | **Kapak 3: "BİRİ / KAÇACAKTI"**: Jüstinyen ve Theodora, gemi ve yangın. Vaat filmde: konsey odası, tahtta imparator, pencerede gemi ve yanan şehir 0:05 (P003); konsey 2:34–2:45 ve 3:42 sonrası |
+| _(eski)_ | Aşağıdaki A, B, C, M, K satırları eski teslimin; yeniden kurguda kullanılmıyor (eski M/K testi "KAÇIŞ / HAZIRDI" düştü). |
 
 | `kapak/kapak_C.jpg` | **Kapak C (15 Aralık, merkez), "KAÇMADI"** (tek sözcük, fildişi): limanda yelkenli kaçış gemileri, arkada yanan şehir (tek sıcak odak), sağda sırtı dönük mor Theodora şehre bakıyor. Vaat filmde: "Şehir beş gündür yanıyor." 0:00 (P001), "İmparatorun gemileri hazır." 0:02,7 (P002), Theodora 0:13,7. Neden: önerilenlerde TO %1,58 (168×94); "SÖZ ONDA" küçük boyda şifreli, A iki odaklı; C tek odak (odak.py), Neon 168 px okuması ve üç simge düzeltmesi (gemi=haç/darağacı, baş kenar ışığı=hale, alev=selvi) |
 
@@ -81,7 +84,7 @@ Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes A
 ## 2. Açıklama (Studio'ya olduğu gibi yapıştırılır)
 
 ```
-532'deki Nika isyanında eski Ayasofya yanıp kömürleşmiş bir yıkıntıya dönmüştü; İmparator Jüstinyen'in gemileri kaçış için hazırdı ve sarayda bir kadın söz aldı: İmparatoriçe Theodora. Bu video, Hipodrom'un kumunda yalvaran üç kızdan biri olarak başlayan bir hayatın ve 18 Ocak 532'de o kumda ölenlerin hikâyesi. Theodora'yı bize anlatan tek adam Prokopios: bir kitabında onu kahraman, gizli kitabında iblis yapıyor. Videonun sorusu senin sorun: kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?
+532'deki Nika isyanında eski Ayasofya yanıp kömürleşmiş bir yıkıntıya dönmüştü; İmparator Jüstinyen'in gemileri kaçış için hazırdı ve sarayda bir kadın söz aldı: İmparatoriçe Theodora. Bu video, Hipodrom'un kumunda yalvaran üç kızdan biri olarak başlayan bir hayatın ve 18 Ocak 532'de o kumda ölenlerin hikâyesi; Prokopios'a göre o gün otuz binden fazla kişi öldü. Theodora'yı bize anlatan tek adam Prokopios: bir kitabında onu kahraman, gizli kitabında iblis yapıyor. Videonun sorusu senin sorun: kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?
 
 0:00 532: Gemiler hazır
 0:26 Nika isyanı nasıl başladı?
@@ -137,7 +140,7 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 2. **Ayrıntılar:**
    - Başlık: `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi` (§1).
    - Açıklama: §2'deki kod bloğunun tamamı (ilk damga 0:00).
-   - Küçük resim: _(yeniden kurgu: kapak kilidi bekleniyor; merkez yazar)_. Eski teslimde: `kapak/kapak_M.jpg` (mozaik yüz). **Test ve karşılaştır** ile ikinci `kapak/kapak_K.jpg` (yüzsüz, aynı yazı) (16 Aralık, kullanıcının kararı; C, B, A yedek). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
+   - Küçük resim: `kapak/test/kapak_1_bir_gunde_30000.jpg`. **Test ve karşılaştır** ile üç kapak: 1, `kapak/test/kapak_2_kacmayi_reddetti.jpg` ve `kapak/test/kapak_3_biri_kacacakti.jpg` (16 Aralık kilidi, `kapak/test/KILIT.md`). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
    - Oynatma listesi: **"Tarihin Dönüm Noktaları"**. (Biyografi serisi için ayrı liste açılırsa ona da eklenir; kullanıcının kararı.)
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (§3), **video dili Türkçe**, altyazı sertifikası yok, kategori Eğitim.
@@ -171,6 +174,7 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - Ekrandaki bağırış "HYPATIOS!" (merkez kararı: büyük harfte yabancı ad, noktasız I); anlatımda okunuş "Hipatyos". Yazım sorusu gelirse bu.
 
 ## 7. Kapak testi
+- **Yeniden kurgu (kilit 16 Aralık, `kapak/test/KILIT.md`): üç kapaklı Test ve karşılaştır: 1 "BİR GÜNDE / 30.000+" (askerler) / 2 "KAÇMAYI / REDDETTİ" (mozaik yüz) / 3 "BİRİ / KAÇACAKTI" (Jüstinyen ve Theodora).** Başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`; kapak yazıları başlıkla ortak kök taşımıyor (teslim_denetimi). İlk 5 sn: kapak 3'ün konsey odası ve gemisi 0:05'te; kapak 1'in vaadi kancada 0:16,8 ("on binlerce kişi ölecek"), merkezin kararıyla filmde değişiklik yok. Tahmin TH7 (`analiz/tahminler.md`). Aşağısı eski testlerin kaydı.
 - **Test ve karşılaştır (15 Aralık güncellemesi): C `kapak/kapak_C.jpg` "KAÇMADI" (karar) / B "SARAY / KALDI" (bedel).** Aşağıdaki 13 Aralık kilidinde A yerine C.
 - **Test ve karşılaştır (eski kilit 13 Aralık; başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`):** A `kapak/kapak_A.jpg` "SÖZ ONDA" (iktidar ve karar: konsey odası, mor Theodora) / B `kapak/kapak_B.jpg` v5 "SARAY / KALDI" (bedel: Hipodrom kumundaki izler, pencerede Theodora). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
 - Vaatlerin ödendiği an (gerçek seslendirme): B `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7; A mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`). B'nin "saray" vaadi 0:05,3'te, bedel (Hipodrom) 0:17,7'de karşılanıyor.
@@ -192,7 +196,7 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - [ ] Hemen önceki uzun videonun başlık kalıbı kontrol edildi (D6); başlık 1 ya da yedek 2 seçildi.
 - [ ] Video dili ve **ses dili etiketi Türkçe** (dosyada ve Studio'da).
 - [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 2:07 (Hypatios!) ve 8:57 (son soru) bakıldı.
-- [ ] Kapak M küçük resim, "Test ve karşılaştır"da K ikinci (16 Aralık); başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
+- [ ] Kapak 1 küçük resim; "Test ve karşılaştır"da üç kapak (1, 2, 3; `kapak/test/`); başlık + kapak yazısı sözcük tekrarı yok.
 - [ ] Bitiş ekranı 8:57,7–9:10,1; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
 - [ ] Açıklamadaki "Kanalda ayrıca" satırına adres yapıştırıldı.
 - [ ] Oynatma listesi "Tarihin Dönüm Noktaları".
