@@ -59,3 +59,9 @@ Her kapıda merkeze (session_01DiDBPDJzKkjB1nbpMJzG3o) rapor; ortak karar dosyas
 3. Animatik Neon'a (ilk 4,5 dk, eski açılışla yan yana); kapak kilidi (N1/N2, Neon + Carbon).
 4. **En son seslendirme:** yalnız kilitlenmiş y2 ve y3, ikişer çekim. Ayrı onay sorulmaz; çağrıdan önce karakter × çekim kullanıcıya bildirilir. Çağrıyı merkez yapar.
 5. Zaman hattı gerçek sese oturtulur → tam render → miks → teslim kapısı.
+
+## Durum (16 Aralık, öğleden önce)
+- **Animatik kapısı geçti.** Neon yeni ve eski açılışı ayrı izledi (`yapim_turlari/23-animatik-neon-*.md`): hikâye 3:04 yerine 0:35'te başlıyor, konuşma 3:42–4:28'de karşılanıyor. Yedi görüntü düzeltmesi yapım sohbetinde yapıldı (Prokopios planında kızlar yok, Jüstinyen etiketi locada, kayık flaşı çıktı, "18 OCAK 532" damgası, B05'te ayı kafesi yok).
+- **Seslendirme yapıldı:** Y2 + Y3, iki çekim, 215 kredi, `vo/y/` (Neon: ikisi temiz, küçük farkla y_b).
+- **Kapak kilidi:** kullanıcı F1 + F2 + F3'ü seçti (`kapak/yeni/`, `tabaka4.jpg`). Kapak yazısı "30.000+" Prokopios'un "otuz binden fazla"sı; açıklamada kaynak adıyla.
+- **Kalan:** zaman hattı gerçek sese, tam render, miks, SRT, yayin.md, simge taraması, donuk_kare.py, teslim_denetimi.py; sonra Neon baştan sona, Carbon ikinci tarama.

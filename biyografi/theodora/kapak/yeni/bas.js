@@ -9,7 +9,7 @@ const { serve } = require('../../../gorsel/tools/sunucu');
   const srv = await serve(); const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
   p.on('pageerror', e => console.log('HATA', e.message)); p.on('console', m => { if (/HATA|yok|bozuk|\[|Error/.test(m.text())) console.log(m.text()); });
   await p.goto(`http://127.0.0.1:${srv.address().port}/biyografi/theodora/kapak/yeni/kapak_yeni.html?render=1`);
-  await p.waitForFunction(() => window.READY_N && window.READY_P, null, { timeout: 120000 });
+  await p.waitForFunction(() => window.READY_N && window.READY_P && window.READY_R && window.READY_F, null, { timeout: 120000 });
   for (const ad of adlar) for (const yz of (process.argv[4] === 'yazisiz' ? [true, false] : [true])) {
     const d = await p.evaluate(([a, y]) => window.kapakN(a, y), [ad, yz]);
     fs.writeFileSync(path.join(out, `kapak_${ad}${yz ? '' : '_yazisiz'}_1920.png`), Buffer.from(d.split(',')[1], 'base64')); }

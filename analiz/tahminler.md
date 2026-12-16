@@ -258,6 +258,9 @@ Başlık "532'de Ayasofya Yandı. Gemiye Biner miydin?"; ilk cümle "Şehir beş
 | TH2 | 7. gün 0:30 ≥ %63 | İlk cümle 4 kelime, tek görüntü; ikinci cümle de kısa (kanca tavsiyesi, 5 videoda kısa medyan %66,5) | 7. gün eğrisi (`elde_tutma.py`) | |
 | TH3 | 7:34 (olayın bitişi) ile 9:05 arası kayıp, 3:00–7:30 gövde eğiminin (puan/dk) ≥ 1,5 katı | Fable son okuması: iki izleyici 8:04–9:02'de ayrılıyor (olay bitti, kaynak eleştirisi başlıyor); görüntü düzeltildi ama yapı aynı | 7. gün eğrisi | |
 | TH4 (kapak) | Kapak testinde kazanan kol ≥ %55 izlenme süresi payı | İki ayrı vaat (A: söz/iktidar, B: bedel); kanal dersi: aynı fikrin iki yazılışı berabere biter | Test ve karşılaştır | |
+| TH5 (yeniden kurgu; 16 Aralık, yayından önce) | 7. gün 0:30→3:00 kaybı, son 5 uzun videonun aynı aralıktaki medyanından ≥ 3 puan küçük | İsyan öne alındı: Neon'a göre hikâye 3:04 yerine 0:35'te başlıyor, konuşma 5:07 yerine 3:42'de (`biyografi/theodora/yapim_turlari/23-animatik-neon-*.md`). Tutmazsa: sıra değil konu/kapı | 7. gün eğrisi | |
+| TH6 (geri dönüş) | 7. gün eğrisinde 2:45–3:40 (otuz yıl geriye) eğimi, 0:35–2:45 eğiminin ≤ 1,5 katı | Geri dönüş 53 sn ve "bu kim?" anında; Neon orada ilgi 2/5 verdi. Aşarsa: geri dönüş sonraki işte ≤ 30 sn ya da hiç | 7. gün eğrisi | |
+| TH7 (kapak, 16 Aralık; TH4'ün yerine) | Üç kapaklı testte (1: "BİR GÜNDE / 30.000+" askerler, 2: "KAÇMAYI / REDDETTİ" yüz, 3: "BİRİ / KAÇACAKTI" iki figür) kazanan 1 olur ve payı ≥ %40; 48. saat TO ≥ %2,0 | Üç uzak vaat (olay, yüz, ikilem); Neon ve Carbon ikisi de 1'i birinci koydu. Berabere biterse (hiçbiri ≥ %40): bu kanalda TO'yu kapak biçimi değil konu belirliyor hükmü güçlenir | Test ve karşılaştır; Studio erişim | |
 
 ## Kurgu temposu (14 Aralık 2026; `analiz/2026-12-14-kurgu-temposu.md`, yayından önce yazıldı)
 | # | Tahmin | Ne zaman | Sonuç |
