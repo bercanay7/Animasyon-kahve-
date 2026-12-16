@@ -64,5 +64,6 @@
 - Kiklop pencere 4 (L5b, L6, L2, L7 kullanımda; L3 reddedildi): `analiz/2026-12-15-banana-kiklop/` (istemler yanında), 15 Aralık 2026.
 - Kiklop L8 Laistrygon limanı, L9 Skylla–Kharybdis: `analiz/2026-12-15-banana-kiklop/`, 16 Aralık 2026.
 - Theodora kapak K görseli (Carbon tasarımı, Banana üretimi): `analiz/2026-12-15-theodora-kapak-yarismasi/K_zemin_yazisiz.jpg`, istem `analiz/2026-12-15-theodora-kapak-yarismasi/brif.txt`, 15 Aralık 2026.
+- Theodora kapak M: San Vitale Theodora mozaiği, Commons `File:Mosaic of Theodora - Basilica San Vitale(6th Century).jpg` (Michel Bakni), Public domain, atıf gerekmez; `biyografi/theodora/kapak/mozaik_m/KAYNAK.md`, 16 Aralık 2026.
 - Google AI Pro aboneliği, Antigravity CLI image-generator. Theodora açılış levhaları `biyografi/theodora/levha/`, Kiklop kapak ve L4 `analiz/2026-12-15-banana-kiklop/`; istemler yanlarında. Kullanım kuralı `kanal/BANANA.md`.
 - Theodora kapak M (aday): Ravenna San Vitale mozaiği, Commons `File:Mosaic of Theodora - Basilica San Vitale(6th Century).jpg`, API'ye göre "Public domain"; **dosya sayfası doğrulanmadı** (429), yayından önce bakılır. `biyografi/theodora/kapak/mozaik/KAYNAK.md`, 16 Aralık 2026. **Aday düştü, görsel yayında kullanılmıyor.**

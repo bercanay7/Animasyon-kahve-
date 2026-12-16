@@ -19,6 +19,8 @@
 
 | `kapak/kapak_C.jpg` | **Kapak C (15 Aralık, merkez), "KAÇMADI"** (tek sözcük, fildişi): limanda yelkenli kaçış gemileri, arkada yanan şehir (tek sıcak odak), sağda sırtı dönük mor Theodora şehre bakıyor. Vaat filmde: "Şehir beş gündür yanıyor." 0:00 (P001), "İmparatorun gemileri hazır." 0:02,7 (P002), Theodora 0:13,7. Neden: önerilenlerde TO %1,58 (168×94); "SÖZ ONDA" küçük boyda şifreli, A iki odaklı; C tek odak (odak.py), Neon 168 px okuması ve üç simge düzeltmesi (gemi=haç/darağacı, baş kenar ışığı=hale, alev=selvi) |
 
+**Kapak testi, SON (16 Aralık, kullanıcının kararı): `kapak/kapak_M.jpg` (mozaik yüz, "KAÇIŞ / HAZIRDI") + `kapak/kapak_K.jpg` (yüzsüz siluet, aynı yazı). Tek değişken yüz. C "KAÇMADI" yedek.** Ayrıntı `kapak/mozaik_m/KAYNAK.md`.
+
 **Kapak yarışması (15 Aralık akşam, merkez kararı; `analiz/2026-12-15-theodora-kapak-yarismasi/`):** Claude, Neon ve Carbon birer kapak yaptı, birbirini çürüttü. **Test ve karşılaştır = `kapak/kapak_K.jpg` "KAÇIŞ / HAZIRDI" (küçük resim; Carbon tasarımı, Banana görseli, kehribar vurgu) + `kapak/kapak_C.jpg` "KAÇMADI".** "KAÇIYORDU/KAÇACAKTI" kaynağın ötesinde olduğu için reddedildi. Aşağıdaki C/B satırı bunun yerine geçti.
 
 **Kapak değişikliği (15 Aralık, merkez):** A ve B arka planı Banana levhasıyla yeniden basıldı (yazı ve vaat aynı). **Test ikilisi C "KAÇMADI" (karar) / B "SARAY / KALDI" (bedel)**; A yedekte. Önceki kilit aşağıda (tarih için).
@@ -135,7 +137,7 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 2. **Ayrıntılar:**
    - Başlık: `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi` (§1).
    - Açıklama: §2'deki kod bloğunun tamamı (ilk damga 0:00).
-   - Küçük resim: `kapak/kapak_K.jpg` ("KAÇIŞ / HAZIRDI"). **Test ve karşılaştır** ile ikinci `kapak/kapak_C.jpg` ("KAÇMADI") (15 Aralık akşam; B ve A yedek). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
+   - Küçük resim: `kapak/kapak_M.jpg` (mozaik yüz). **Test ve karşılaştır** ile ikinci `kapak/kapak_K.jpg` (yüzsüz, aynı yazı) (16 Aralık, kullanıcının kararı; C, B, A yedek). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
    - Oynatma listesi: **"Tarihin Dönüm Noktaları"**. (Biyografi serisi için ayrı liste açılırsa ona da eklenir; kullanıcının kararı.)
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (§3), **video dili Türkçe**, altyazı sertifikası yok, kategori Eğitim.
@@ -188,7 +190,7 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - [ ] Hemen önceki uzun videonun başlık kalıbı kontrol edildi (D6); başlık 1 ya da yedek 2 seçildi.
 - [ ] Video dili ve **ses dili etiketi Türkçe** (dosyada ve Studio'da).
 - [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 4:40 (Hypatios!) ve 10:31 (son soru) bakıldı.
-- [ ] Kapak K küçük resim, "Test ve karşılaştır"da C ikinci (15 Aralık akşam); başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
+- [ ] Kapak M küçük resim, "Test ve karşılaştır"da K ikinci (16 Aralık); başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
 - [ ] Bitiş ekranı 10:31,6–10:44,0; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
 - [ ] Açıklamadaki "Kanalda ayrıca" satırına adres yapıştırıldı.
 - [ ] Oynatma listesi "Tarihin Dönüm Noktaları".
