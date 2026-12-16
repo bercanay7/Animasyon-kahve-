@@ -9,6 +9,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Uzun video:** **19 Aralık 2026 cumartesi, 18:00** (3 Aralık son güncelleme: önce 16).
 - **Ölçüm:** 48. saat 21 Aralık 18:00, 7. gün 26 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
 
+> **16 Aralık ses düzeltmesi (Epiktetos dersi):** miks sabit kazanç + sınırlayıcı (loudnorm kuyruğu 4,8 dB yükseltiyordu); F10–F17 buhar yatağı çıktı, hamam buharı 8 dB alçak. Yeni kopyalar kullanıcıya gönderildi, eskilerinin yerine: YouTube 353 MiB (CRF 18), telefon 42 MiB; −14,2 LUFS, −1,9 dBTP; kuyruk 10,8 dB altta; Neon son 176 sn: temiz. Görüntü aynı.
+
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
