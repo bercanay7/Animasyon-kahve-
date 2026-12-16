@@ -117,6 +117,8 @@ Kaynaklar:
 
 Not: Theodora'nın kendi kaleminden bir satır yok; onu en çok Prokopios'tan tanıyoruz. Saraydaki konuşmayı da Prokopios aktarıyor ve büyük olasılıkla o odada değildi; tarihçilerin çoğu konuşmayı onun yazdığı bir retorik parça sayar. Gizli Tarih'teki çocukluk ve sahne yılları tek ve düşmanca bir kaynaktan geliyor; videoda "Prokopios'a göre" diye verildi. Ölü sayısı sayım değil: Prokopios otuz binden fazla der, başka kronikler 35.000–50.000 yazar. Tarihler Jülyen takvimine göre. Video 532'deki olayları ve 537'de açılan binayı anlatıyor; bugünkü yapı hakkında hüküm vermiyor.
 
+Hipodrom'un kapasitesi kaynaklarda yaklaşık 100.000 diye geçer; bu bir tahmindir ve bazı modern tahminler bunun epey altındadır (World History Encyclopedia, "The Hippodrome of Constantinople").
+
 Canlandırma: Bazı ara sahneler kaynakta geçmez ama kaynakla çelişmez: konseyde Theodora'nın ışığa adım atması ve odadakilerin ona dönmesi, limanda bekleyen gemiler, Belisarius'un yıkıntılar arasındaki yürüyüşü, kapanıştaki kumda oturan kız ve gece limanı. Kişilerin yüzü çizilmedi; Ravenna mozaiği fotoğrafla değil kendi kâğıt çizimimizle anıldı.
 
 Yapım: Animasyon kodla çizildi (arşiv kolajı: katmanlı kâğıt, koyu siluet; tek renk Theodora'nın moru). Müzik ve efektler kanal için özgün olarak üretildi. Anlatım: Emrullah (ElevenLabs yapay zekâ sesi).
