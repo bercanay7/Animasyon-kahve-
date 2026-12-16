@@ -10,7 +10,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/marcus-aurelius-kimdir.mp4` | **YouTube'a yüklenecek dosya** (7:54,8; 4 Aralık A02 yaması). 1920×1080, 30 fps, H.264 CRF 18, AAC 256k, Türkçe ses etiketi, BT.709; −14,2 LUFS, gerçek tepe −1,1 dBTP. Dosya adı ana arama ifadesi ("Marcus Aurelius kimdir"). Depoya girmez; teslim kopyası kullanıcının Drive arşivinde |
+| `teslim/marcus-aurelius-kimdir.mp4` | **YouTube'a yüklenecek dosya** (7:54,8; 4 Aralık A02 yaması, 16 Aralık ses düzeltmesi). 1920×1080, 30 fps, H.264 CRF 18, AAC 256k, Türkçe ses etiketi, BT.709; −14,2 LUFS, gerçek tepe −1,9 dBTP; bitiş ekranı kuyruğu anlatımın 12,1 dB altında. Dosya adı ana arama ifadesi ("Marcus Aurelius kimdir"). Depoya girmez; teslim kopyası kullanıcının Drive arşivinde |
 | `teslim/marcus-telefon.mp4` | Telefonda izlemek için küçük kopya (41 MB; H.265 CRF 30, ses YouTube kopyasından). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "KENDİNE YAZDI" (vurgu "KENDİNE", kandilin okra ışığı). Marcus'un koyu kahve baş silueti, içinde kandil ışığında çadırda yazan figür (filmin ilk karesi). Vaat filmde: 0:00–0:08 (A01–A02, "Kandil ışığında bir adam kendine yazıyor") |
 | `kapak/B.jpg` | Kapak B, "ADLARINI BİLMEK İSTEMEDİ" (vurgu "İSTEMEDİ", alevin turuncusu). Mangalda mühürlü, bağlı tomar demeti, tek renk alev. Vaat filmde: 0:10–0:22 (A03–A04) ve 3:40–5:00 ("Okunmayan mektuplar"; alev Ammianus'un anlatısı) |
@@ -68,4 +68,5 @@ Dört bölümde (s00, s01, s03, s05) kelime zamanı ElevenLabs'ten geldi; üçü
 - **F11 (≈6:14–6:21) "pas":** ses matlaşıyor; akortsuzluk gibi mi?
 - **G11 (≈7:22) son soru:** müzik −12 dB kısılı; soru temiz mi?
 - **Seçilen çekimler:** s00 a, s01 b, s02 b, s03 b, s04 b, s05 b, s06 a (`vo/secim.json`).
-- **Müzik:** özgün sentez (`audio/NOTLAR.md`); −14,2 LUFS, tepe −1,5 dBTP (miks); telefon bandında saniyelerin %85'inde duyuluyor.
+- **Müzik:** özgün sentez (`audio/NOTLAR.md`); −14,2 LUFS, tepe −1,9 dBTP (miks); telefon bandında saniyelerin %85'inde duyuluyor.
+- **16 Aralık ses düzeltmesi (Epiktetos yayınındaki "cızırtı ve uğultu"):** kuyruktaki kandil ve rüzgâr yatakları kaldırıldı; 15 sn'den uzun beş efekt yatağı (0:15–0:31, 1:38–1:56, 2:27–2:47, 4:28–4:49, 5:22–5:57) ilk 8 sn'den sonra 8 dB kısılıyor; miks loudnorm yerine sabit kazanç + sınırlayıcı. Bitiş ekranı (7:35'ten sonra) artık neredeyse yalnız müzik: uğultu kaldı mı?
