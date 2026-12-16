@@ -381,6 +381,48 @@ def alt_bant(r, klasor, ayar):
     r.ekle("alt_bant", "ATLANDI", "projede tools/alt_bant.js yok (lale-cilginligi/tools/alt_bant.js kalıbı; film SHOTS/shotState/renderFrame vermeli) ve denetim.json'da elle ölçüm yok")
 
 
+def konusmasiz_ses(r, vid, srt):
+    """Anlatımın olmadığı yerlerde (SRT boşlukları ≥ 2 sn ve son öbekten sonraki kuyruk) ses düzeyi.
+    Epiktetos dersi (16 Aralık): 72 sn'lik alev gürültüsü ve loudnorm'un kaldırdığı kuyruk genel LUFS'tan görünmedi;
+    konuşmasız yerde düzey anlatımın yalnız 5-6 dB altındaydı. Müzik bilerek öne çıkıyorsa denetim.json 'sapmalar'."""
+    if not vid or not srt or not os.path.exists(vid) or not os.path.exists(srt):
+        r.ekle("konusmasiz_ses", "ATLANDI", "video ya da SRT yok"); return
+    try:
+        import numpy as np
+    except ImportError:
+        r.ekle("konusmasiz_ses", "ATLANDI", "numpy yok"); return
+    SR = 16000
+    ham = subprocess.run(["ffmpeg", "-v", "error", "-i", vid, "-map", "0:a:0", "-ac", "1", "-ar", str(SR), "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(ham, "<i2").astype(np.float32) / 32768
+    if len(x) < SR * 10:
+        r.ekle("konusmasiz_ses", "ATLANDI", "ses okunamadı"); return
+    db = lambda a, b: 10 * np.log10(float((x[int(a * SR):int(b * SR)] ** 2).mean()) + 1e-12)
+    ob = srt_oku(srt); sure = len(x) / SR
+    konusma = float(np.median([db(o["s"], o["e"]) for o in ob if o["e"] - o["s"] > 0.5]))
+    bos = [(a["e"] + 0.4, b["s"] - 0.3) for a, b in zip(ob, ob[1:]) if b["s"] - a["e"] >= 2.7]
+    kuyruk = (ob[-1]["e"] + 0.5, sure - 1.0)
+    olc = []          # (fark dB, başlangıç, bitiş, ad)
+    for a, b in bos:
+        olc.append((max(db(t, min(t + 1, b)) for t in np.arange(a, b - 0.5, 0.5)) - konusma, a, b, "boşluk"))
+    if kuyruk[1] - kuyruk[0] >= 3:
+        d = [db(t, t + 1) for t in np.arange(kuyruk[0], kuyruk[1] - 1, 1.0)]
+        olc.append((float(np.median(d)) - konusma, kuyruk[0], kuyruk[1], "kuyruk"))
+    if not olc:
+        r.ekle("konusmasiz_ses", "GEÇTİ", "≥ 2,7 sn konuşmasız yer yok"); return
+    zs = lambda t: f"{int(t // 60)}:{t % 60:04.1f}"
+    k = [o for o in olc if o[3] == "kuyruk"]
+    en = max(olc, key=lambda o: o[0])
+    durum = "GEÇTİ"; not_ = []
+    if k:
+        f = k[0][0]; not_.append(f"kuyruk {zs(k[0][1])}–{zs(k[0][2])}: anlatımın {-f:.1f} dB altında")
+        if f > -8: durum = "KALDI"
+        elif f > -11: durum = "UYARI"
+    if en[3] != "kuyruk":
+        not_.append(f"en yüksek boşluk {zs(en[1])}–{zs(en[2])}: {en[0]:+.1f} dB")
+        if en[0] > 0 and durum == "GEÇTİ": durum = "UYARI"
+    r.ekle("konusmasiz_ses", durum, "; ".join(not_) + " (kuyruk < 8 dB altı kalır, < 11 uyarı: bitiş ekranında gürültü/uğultu mu, kulakla dinle)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("klasor"); ap.add_argument("--video"); ap.add_argument("--md")
@@ -399,6 +441,7 @@ def main():
     sure = video_denetimi(r, vid)
     srt = yol(k, ayar["srt"]) if ayar.get("srt") else next(iter(bul(k, "*.srt") + bul(k, "*/*.srt")), None)
     srt_denetimi(r, srt, satir, zamanli, sure)
+    konusmasiz_ses(r, vid, srt)
     kap = [yol(k, p) for p in ayar["kapaklar"]] if ayar.get("kapaklar") else bul(k, "kapak/kapak_*.jpg")
     kapak_denetimi(r, kap)
     alt_bant(r, k, ayar)
