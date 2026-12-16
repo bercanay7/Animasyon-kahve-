@@ -29,7 +29,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## 1. Yükleme
 1. Dosya adı `seneca-kimdir.mp4` (ana arama ifadesi). **Oluştur → Video yükle**.
 2. **Ayrıntılar:**
-   - Başlık: `Seneca, Neron'u Neden Bırakamadı?`
+   - Başlık: `Neron Hocasına Ölmesini Emretti` (16 Aralık, kullanıcının kararı; önceki: "Seneca, Neron'u Neden Bırakamadı?")
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı.
    - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci olarak `kapak/B.jpg`. Test sürerken başlık değiştirilmez.
    - Oynatma listesi: **"Filozofların bedeli"**; ayrıca "Mitoloji ve Felsefe".
