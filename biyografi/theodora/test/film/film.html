@@ -5,9 +5,10 @@
 <script src="../../../gorsel/lib/core.js"></script>
 <script src="../../../../araclar/hareket/hareket.js"></script>
 <script src="../../../gorsel/lib/kisi.js"></script>
-<script src="../../timeline.js"></script>
-<script src="../../zaman/planlar.js"></script>
-<script src="../../zaman/film.js"></script>
+<script src="../../zaman/eski/timeline.js"></script>
+<script src="../../zaman/eski/planlar.js"></script>
+<script src="../../zaman/eski/film.js"></script>
+<script src="../../zaman/yeni.js"></script>
 <script src="../../../gorsel/lib/cekim.js"></script>
 <script src="../../../gorsel/lib/motor_kolaj.js"></script>
 <script>RESSAM = KOLAJ;</script>
@@ -26,6 +27,7 @@
 <script src="sahne_i.js"></script>
 <script src="sahne_j.js"></script>
 <script src="sahne_k.js"></script>
+<script src="yeniden.js"></script>
 <script>
 // ?bas=SN&son=SN: bölüm render'ı (render.js 0..DUR çizer; sayfa zamanı bas kadar kaydırır). Ses aynı aralıktan kesilir.
 kurCekim(document.getElementById('c'));
@@ -33,6 +35,7 @@ kurCekim(document.getElementById('c'));
   const V = '../../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
   if (LEVHA_ACIK) for (const [k, v] of Object.entries(LEVHA_DOSYA)) window.GORSEL['lv_' + k] = '../../levha/x2/' + v;   // Banana açılış levhaları (P001–P014); ?levha=0 eski zemin
   await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
+  if (window.WARP_KUR) WARP_KUR();   // yeniden kurgu (16 Aralık): yeni sıra → kilitli film zamanı; ?eski=1 kapatır
   const q = new URLSearchParams(location.search), B = +(q.get('bas') || 0), S = +(q.get('son') || window.DUR);
   const asil = window.renderAt, asilL = window.shotList; window.renderAt = t => asil(t + B); window.DUR = S - B;
   // ölçüm araçları (planlar.js, olc.py) video zamanını görür: aralıktaki planlar, zamanlar B kadar geri

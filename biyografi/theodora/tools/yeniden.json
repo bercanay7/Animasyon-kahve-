@@ -1,0 +1,113 @@
+{
+ "_not": "Yeniden kurgu (16 Aralık) için zaman eşlemesi tarifleri (tools/yeniden_diz.py). 'yeni': yeni cümle → eski film pencereleri ('pay' süre oranı; plan ya da cümle başından 'ofs'). 'ekle': yeni sözcükte eski filmin başka bir anı (hız 1). 'etiket': ekran etiketi (yeni zaman, y < 880).",
+ "yeni": {
+  "Y1": [
+   {
+    "plan": "P140",
+    "ofs": 0.0,
+    "pay": 1
+   }
+  ],
+  "Y2": [
+   {
+    "plan": "P023",
+    "ofs": 0.2,
+    "pay": 28
+   },
+   {
+    "plan": "P029",
+    "ofs": 0.0,
+    "pay": 42
+   },
+   {
+    "plan": "P041",
+    "ofs": 0.0,
+    "pay": 22
+   },
+   {
+    "plan": "P037",
+    "ofs": 3.0,
+    "pay": 33
+   },
+   {
+    "plan": "P040",
+    "ofs": 0.0,
+    "pay": 22,
+    "_not": "kapalı kapı (P037) → açık kapı (P040): aynı çerçevede eşleşen kesme, ölçek bilerek aynı"
+   }
+  ],
+  "Y3": [
+   {
+    "plan": "P076",
+    "ofs": 2.0,
+    "pay": 1
+   }
+  ]
+ },
+ "ekle": [
+  {
+   "cue": "E12",
+   "kelime": "jüstinyen",
+   "once": 0.3,
+   "sure": 1.5,
+   "eski": {
+    "plan": "P003",
+    "ofs": 0.5
+   },
+   "_not": "Jüstinyen adı ilk kez: konsey odasında tahtta oturan imparator (kancanın odası); görevden alma eylemi (P062 `görevden`) sonra görünür"
+  },
+  {
+   "cue": "F06",
+   "kelime": "prokopyos",
+   "once": 0.45,
+   "sure": 1.75,
+   "eski": {
+    "plan": "P020",
+    "ofs": 0.2
+   },
+   "_not": "Prokopios'a göre: tarihçinin kalemi (B09'un planı); karısının sarılması (`karısı`) sonra görünür"
+  },
+  {
+   "cue": "E07",
+   "kelime": "affet",
+   "once": 0.1,
+   "sure": 1.25,
+   "eski": {
+    "plan": "P048",
+    "ofs": 0.5
+   },
+   "_not": "affet: kimin? kayıkla kaçırılan iki adam (geniş; P052 orta ile P053 yakın arasında)"
+  },
+  {
+   "cue": "B01",
+   "kelime": "oturuyor",
+   "once": -0.25,
+   "sure": 1.15,
+   "eski": {
+    "plan": "P011",
+    "ofs": 0.0
+   },
+   "_not": "B02 çıktı: kızların çelenkli yakın planı (P011) P010 orta → P012 orta arasında ölçek kırar"
+  }
+ ],
+ "etiket": [
+  {
+   "cue": "E12",
+   "ekle": 0,
+   "metin": "Jüstinyen",
+   "alt": "imparator",
+   "x": 480,
+   "y": 465,
+   "align": "center"
+  },
+  {
+   "cue": "F06",
+   "ekle": 1,
+   "metin": "Prokopios",
+   "alt": "tarihçi, çağdaşı",
+   "x": 250,
+   "y": 640,
+   "align": "left"
+  }
+ ]
+}
