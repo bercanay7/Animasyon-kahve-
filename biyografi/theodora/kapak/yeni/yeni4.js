@@ -80,7 +80,7 @@ function kapakF1(R, st) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1
 function kapakF2(R, st) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1500), .09, .13, 0, 1080);
   R.kat(1, 1, 0); N_boya(R, g => { g.fillStyle = 'rgb(14,10,12)'; g.fillRect(-100, -100, 2200, 1300);
     let gr = g.createRadialGradient(1500, 1150, 60, 1500, 1150, 1100); gr.addColorStop(0, 'rgba(236,70,20,.75)'); gr.addColorStop(.55, 'rgba(180,36,14,.35)'); gr.addColorStop(1, 'rgba(120,20,10,0)'); g.fillStyle = gr; g.fillRect(-100, -100, 2200, 1300);
-    F_alevler(g, 1540, 1980, 1120, 560, 1040, 6, 5, -1); F_alevler(g, 560, 980, 1120, 120, 210, 4, 11, 1); F_alevler(g, -60, 600, 1120, 110, 240, 5, 13, 1);
+    F_alevler(g, 1540, 1980, 1120, 560, 1040, 6, 5, -1); F_alevler(g, 560, 980, 1120, 100, 165, 4, 11, 1); F_alevler(g, -60, 600, 1120, 100, 165, 5, 13, 1);
     F_kivilcim(g, 700, 1900, 60, 900, 46, 3); F_kivilcim(g, 60, 800, 620, 1000, 16, 8); });
 }
 let F2_TUVAL = null;
