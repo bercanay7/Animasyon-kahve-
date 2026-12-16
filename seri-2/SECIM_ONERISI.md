@@ -3,7 +3,7 @@
 **Merkezin kararı (15 Aralık, kullanıcının önerisi):** Odysseia seri değil, **7 Ocak tek video**. 19 Aralık seçimi artık şu: **7 Ocak Odysseia + sonraki yuva.** İskelet `FILM_ISKELETI.md`, brif ve üretim takvimi `BOLUM1_BRIEF_TASLAK.md`.
 
 ## Öneri
-1. **7 Ocak: Odysseia, tek video** (~14,5 dk, teslim 4 Ocak, kredi ~25 B). Kullanıcının okuması alındı; üslup kilitli; levhalar ve K0 motoru hazır. Seri gerekçesiyle aşağıdaki veri tablosu bu kararı destekliyor: bağ katkı vermedi, yamyamlık şüphesi var.
+1. **7 Ocak: Odysseia, tek video** (~27 dk; merkezin süre güncellemesi. Teslim 4 Ocak tamponsuz; karar noktası 28 Aralık, kayarsa 14 Ocak. Kredi ~47 B). Kullanıcının okuması alındı; üslup kilitli; levhalar ve K0 motoru hazır. Seri gerekçesiyle aşağıdaki veri tablosu bu kararı destekliyor: bağ katkı vermedi, yamyamlık şüphesi var.
 2. **Sonraki yuva: B′ Dostoyevski, tek video** (aşağıda tartıldı). Tarihi ritme bağlı. Yamyamlık kesinleşirse haftada bir, ilk boş yuva **14 Ocak**. Kesinleşmezse üç günde bir, **10 Ocak**; bu durumda Odysseia'dan üç gün sonra geldiği için 14 Ocak'ı öneririm.
 3. **Odysseia'dan çıkan perdeler** (Ölüler ülkesi, İthaka; Sirenler Shorts) ayrı video adayı olarak havuzda. Odysseia'nın 7. gün verisine göre tartılır.
 
@@ -14,7 +14,7 @@
 | **Ölümsüzlük 48. saat** (`analiz/2026-12-13-olumsuzluk-48saat.md`) | (tabloda yoktu) | TO %1,8, gösterim 2,8 B, 0:30 %69 (4 kelimelik ilk cümle). Gövdedeki en büyük düşüş (−9) Janek'in ölümünün **haber cümlesiyle** gelmesi. | Kiklop'ta tayfanın ölümleri **sahneyle** gelir, rapor cümlesiyle gelmez. Bölüm brifine işlenir; tek video, kural değil. |
 | **Şerit, Ş1–Ş2** (`analiz/2026-12-13-yol-haritasi.md`, teşhis 6) | önerilenlerde kendi videomuz, bitiş ekranı ≥ %0,5 | **Kapandı, işlemedi:** bağ kurmak gösterime katkı vermedi. | A'nın "sıkı ip" artısı düşer. Her bölüm tek başına bir video olarak tutmalı; destanın sırası yalnız iç düzen. Odysseia'nın bölümleri zaten birer tek olay (göz, kuyu, direk, sığır, yay), bu yüzden kayıp küçük. |
 | **Yol haritası, yamyamlık şüphesi** (aynı dosya, teşhis 3; merkezin kararı) | ADAYLAR'daki yeniden konuşma eşiği | Frankenstein'ın günlük gösterimi Dune çıkınca 578'den 86'ya düştü. Tek açık örnek var; sınama sürüyor (son 6 video, Duete). | Ritim aşağıda. |
-| Sokrates 48. saat (15 Ara) | gösterim ≥ 4 B ya da TO ≥ %2 A'yı güçlendirir; 2–3 B ve TO ≤ %1,8 zayıflatır | *(bekleniyor)* | |
+| **Sokrates 48. saat** (`analiz/2026-12-15-sokrates-48saat.md`) | gösterim ≥ 4 B ya da TO ≥ %2 A'yı güçlendirir; 2–3 B ve TO ≤ %1,8 zayıflatır | Gösterim **3,4 B**, TO **%1,7**, görüntüleme 168: iki eşiğin arasında, zayıf yana yakın. Ama ortalama izleme **%45,6** (son videoların en yükseği), 0:30 %65. Abone payı %63,6. Son 25 sn'de −17,7 puan ("ekranda" çağrısı ve son soru). | **Havuzu açmadı, izleyeni tuttu.** Antik dünya + vazo biçimi gösterim getirmiyor, tutma getiriyor. Sorun tür değil havuz ve paket: seçim dış talebe ve okumaya kalıyor. Uzun tek video kararıyla uyumlu (tutan biçim uzun sürede daha çok izlenme süresi verir). Son: çağrı tümüyle çıkar. |
 | Epiktetos 48. saat (18 Ara) | gösterimi ≥ Sokrates'in %80'i: küçük kapılı bölüm seride taşınıyor | *(bekleniyor)* | Helios bölümünün kapısı bu satıra göre tartılır |
 
 **Uyarı (korunuyor):** iç verinin mit lehine okuması tek olaya dayanıyor (Sisifos 230 B). Son mit ve kitap videoları aynı 2–4 B havuzunda kaldı. Seçimi taşıyan dış talep ve okuma; iç veri çelişmiyor ama kanıtlamıyor da.

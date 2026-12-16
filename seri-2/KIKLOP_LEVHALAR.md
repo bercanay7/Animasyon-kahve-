@@ -69,3 +69,10 @@ Denetimin esnemez kısmı `BANANA.md` 3. adım: tarih, simge (168×94 ve tam boy
 - **L7** (okuyucu): artı kayıtlı pencere motorda duvar rengiyle örtülüp tek bölmeli, iki palmiyeli pencereyle yeniden çiziliyor (`dzPencere`); haç okuması kalktı. Raf ve masa levhadan.
 - **L3** reddedildi (merkez): mağara önü motorun düz katmanlarıyla.
 - Kareler: `motor/deneme/kareler/k0_L5b.jpg`, `k0_L6.jpg`, `k0_L2.jpg`, `k0_L7.jpg`, telefon boyu `k0_p4_246.png`.
+
+## L3 geri alındı ve bağlandı (15–16 Aralık)
+Merkez ret kararını geri aldı: kullanıcı L3'ü (mağara önü, ayrıntılı ağaçlar) çok beğendi; ret gerekçesi (üslup kayması) tavsiyeydi, esnemez kural değil. Bağlantı `DZ_L3` (üst bant ve alt dil frizi kırpılır; figürler açık zeminde). Kareler `motor/deneme/kareler/k0_L3.jpg`, `k0_L3_246.png`, komşu planlarla `k0_L2_L3_L4.jpg`.
+1. **Ayrışma:** Odysseus ve on iki adam açık zeminde 246 px'te ayrışıyor. Taş duvarın ve koyu kayanın önünde siyah figür kayboluyor: figürler duvarın önüne sokulmaz (`serbestX`), `dzKontur` açık kenarı ayrıca yardım ediyor.
+2. **Sıçrama:** var. L3, L2'nin geometrik düzlüğünden ve L4'ün düz katmanlarından belirgin biçimde daha resimli (konturlu, gölgeli ayrıntı). Kesme olarak göze batar; **kuruluş planı** olarak çalışır: uzun, yavaş kaydırma (ağaçlardan mağaraya), figürler küçük ve uzak. Mağara içine sarmal dalga geçişiyle ya da ağza doğru yaklaşan kaydırmayla girilir, sert kesmeyle değil.
+3. **Simge:** çapraz dal ya da yüze benzeyen kaya yok. İki uyarı sınamadan çıktı: eşit aralıklı on üç figür küçük boyda saf ya da idam sırası okunuyor (düzensiz iki küme, farklı derinlik ve açı); öne uzatılmış açık avuç selam ya da dilenme okunuyor (kollar yanda).
+- **Ölçek:** L3'teki mağara uzak ve küçük; dev bu levhada görünmez.

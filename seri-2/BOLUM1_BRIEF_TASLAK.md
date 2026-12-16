@@ -1,6 +1,6 @@
 # Odysseia: tek video (brif; seri-2 planlama sohbetinden, 3 Aralık 2026, 15 Aralık'ta tek videoya çevrildi)
 
-**Tek video kararı (merkez, kullanıcının önerisi, 15 Aralık):** Odysseia seri değil, tek video. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. İskelet ve süre `FILM_ISKELETI.md`'de (~14,5 dk): kanca, **Kiklop ana perde** (%55–65), bedduanın kaybı sayarak hızlanan gerçekleşmesi, kıyıya dönen kapanış. Bu brifte "bölüm" denen yer bu tek videodur; Kiklop'a dair her karar ana perde için geçerli. Biçim: `filozoflar/aristoteles/BRIEF.md`.
+**Tek video kararı (merkez, kullanıcının önerisi, 15 Aralık):** Odysseia seri değil, tek video. Yayın **7 Ocak 2027 perşembe 18:00**, teslim en geç **4 Ocak**. İskelet, süre ve kurgu planı `FILM_ISKELETI.md`'de. **Süre hedefi ~25–30 dk** (merkezin güncellemesi, 15 Aralık; iskelette ~27 dk): kanca, **Kiklop ana perde** (12 dk), ardından birer gerçek sahne olarak Laistrygonlar, kısa Ölüler ülkesi (Teiresias), Sirenler, Skylla, Helios; kısa İthaka (döngü kapanır), okuyucu sahnesi. Bu brifte "bölüm" denen yer bu tek videodur; Kiklop'a dair her karar ana perde için geçerli. Biçim: `filozoflar/aristoteles/BRIEF.md`.
 
 Önce oku: `CLAUDE.md`, `seri-2/ADAYLAR.md` (A), `seri-2/YONETIM_FARKLARI.md`, `kanal/BAKIS.md`, `kanal/OKUMA_SESI.md`, `filozoflar/sokrates/geriye_bakis.md`, `filozoflar/aristoteles/` raporu (vazo motorunun en yeni kopyası), `prometheus/geriye_bakis.md` (mit + vazo + Azra Erhat).
 
@@ -32,8 +32,9 @@
 ## Hassasiyet (baştan)
 - **Merkezin 14 Aralık notları (`seri-2/USLUP.md` "Hassasiyet notları"):** Kiklop'ta top gibi kıvırcık saç ve iri beyaz göz yok; saç dalgalı ya da düz, tek göz küçük ve sıcak tonda. Koçun altındaki tayfa yüzüstü değil: elleri yünü kavrar, yüzü yukarı bakar. Kalabalıkta avuç açık kaldırılan kol yok.
 - **Durdurucu (merkez, 3 Aralık):** 2026 *The Odyssey* filmi ve *EPIC: The Musical* telifli. Karakter tasarımı, kostüm ya da görsel dünya taklidi yok, müzikleri yok. Kapakta ya da başlıkta filme gönderme yapılacaksa yalnız adla yapılır. Bütün figürler vazo geleneğinden gelir.
-- **İthaka bu videoda tek cümle:** talipler gösterilmez; katliam ve asılan hizmetçiler ileride ayrı video adayı (`FILM_ISKELETI.md`), orada dram ölçüsüyle.
-- **Dizi durakları (II. perde):** Laistrygonların kayalarla gemi batırması, Skylla'nın altı adamı, yıldırımla dağılan gemi: dram ölçüsü, kan ve yara yakın planı yok, üslupla. Skylla çok başlı yaratık: başlar küçük boyda kalabalık el ya da yılan dinî ikonografisi (Medusa) okunmasın, simge taraması. Yıldırım `dzSimsek` (çatallı zikzak).
+- **Ölüler ülkesi (kısa perde):** çukur, kurban ve kana üşüşen gölgeler mitin içinde, kitabın sözüyle; dinî karşılaştırma yok. Kan bedelin parçası olarak üslupla gösterilebilir, yakın plan yok. Gölgeler kalabalığı: avuç açık kaldırılan kol yok, saf düzeni yok.
+- **İthaka bu videoda kısa:** talipler gösterilmez; katliam ve asılan hizmetçiler ileride ayrı video adayı (`FILM_ISKELETI.md`), orada dram ölçüsüyle.
+- **Laistrygon, Skylla, Helios sahneleri:** Laistrygonların kayalarla gemi batırması, Skylla'nın altı adamı, yıldırımla dağılan gemi: dram ölçüsü, kan ve yara yakın planı yok, üslupla. Skylla çok başlı yaratık: başlar küçük boyda kalabalık el ya da yılan dinî ikonografisi (Medusa) okunmasın, simge taraması. Yıldırım `dzSimsek` (çatallı zikzak).
 - **Yamyamlık ve gözün oyulması:** kaynak anlatıyor, yumuşatılmaz (dram ölçüsü). Görüntüde siluet ve gölge; yakın plan kan ya da yara yok. Kazık + göz yakın planı simge taramasına (darbe yönü, haç).
 - **Tanrılar:** Poseidon mitin içinde, Prometheus'taki Zeus gibi; dinî karşılaştırma yok. Duayı tanrı figürüyle değil denizle göster.
 - **Tepegöz:** Dede Korkut ile karşılaştırma milliyetçi ya da "kim kimden aldı" tartışmasına kayabilir. Ya hiç girmez ya tek cümle olgu olarak girer ("aynı masal tipi Dede Korkut'ta Tepegöz'dür").
@@ -84,26 +85,32 @@
 - **L4 mağara içi:** L4_a seçildi (doğal kaya); yeniden üretilecek. Kemerler ve nesne sırası orta koyu kile çekilecek, nesne sırası figür boyunun altında ya da figürsüz bölgede kalacak (koç arkasındaki kap sırasıyla birleşiyordu). Sarkıt sırası ağız ve diş okumasına yaklaşabilir; izlenir.
 - **Motor:** levhalı karede friz kendi koyu zeminiyle çiziliyor (`bandBg`), açık levha bandında soluk kalmıyor. Kare: `motor/deneme/kareler/k0_levha_friz.jpg`.
 
-## Üretim takvimi (tek video; merkezin 15 Aralık kararı)
-Tarih düzeni: yayın 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet, K2 senaryo + kaynak + Fable okuması + seslendirme, K3 teslim (`YONETIM_FARKLARI.md`). Tek video sohbeti; motor `seri-2/motor/`.
+## Üretim takvimi (tek video, ~27 dk; merkezin 15 Aralık kararı ve süre güncellemesi)
+Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; K2 senaryo + kaynak + Fable okuması + seslendirme; animatik kapısı; K3 teslim. Motor `seri-2/motor/`.
 
 | Tarih | İş | Kapı |
 |---|---|---|
-| 16–19 Ara | II. perde motoru: Laistrygon kayaları ve batan gemiler, Skylla, Helios sığırları, sal, 12 gemilik sayaç frizi. Levhalar hazır (L1, L2, L4, L5b, L6, L7). | K0 eki |
-| 19 Ara | Seçim önerisi (`SECIM_ONERISI.md`), video sohbeti açılır | |
-| 20–21 Ara | **K1:** ≥ 10 başlık (tanıdık ad ilk ~40 karakterde), kapak hunisi (A/A0 K4, B ayrı vaat; 168×94 açık ve koyu), cümle iskeleti, 3 tahmin | K1 |
-| 22–24 Ara | Senaryo (`senaryo.json`; `tempo_kontrol.py`, `tts_alt_denetim.py`), kaynak denetimi (satır numaralı), Fable senaryo okuması | |
-| 25 Ara | **K2:** okunuş denemesi, ardından seslendirme (iki çekim). **Kredi onayı kullanıcıdan, çağrıdan hemen önce.** | K2 |
-| 26–29 Ara | Animatik (sesli), Fable üç kişilikli okuma animatikte, düzeltme | |
-| 29 Ara–1 Oca | Animasyon (`film.js`), müzik (bedduanın motifi), miks | |
-| 2–3 Oca | Render, Neon ve Carbon izleme, hassasiyet taraması (tam boy ve 168 px, ses) | |
+| 16–22 Ara | Yeni sahnelerin motoru: Laistrygon limanı ve batan gemiler, ölüler ülkesinin çukuru ve gölgeler, Skylla'nın boğazı, Helios'un adası ve sığırlar, yıldırım ve dağılan gemi, sal, 12 gemilik sayaç frizi. Ek Banana levhaları merkezden istenir (liman, boğaz, Helios adası, ölüler kıyısı). | K0 eki |
+| 19 Ara | Seçim önerisi; video sohbeti açılır | |
+| 20–21 Ara | **K1:** ≥ 10 başlık, kapak hunisi (A/A0 K4, B ayrı vaat; 168×94 açık ve koyu), cümle iskeleti, tahminler | K1 |
+| 22–25 Ara | Senaryo (~2.900 kelime; `tempo_kontrol.py`, `tts_alt_denetim.py`), kaynak denetimi (satır numaralı), Fable senaryo okuması | |
+| 26 Ara | **K2:** okunuş denemesi, seslendirme (iki çekim). **Kredi onayı kullanıcıdan, çağrıdan hemen önce.** | K2 |
+| 27–28 Ara | Sesli animatik; Neon izleyici günlüğü ve Fable'ın üç kişilik okuması; ortak düşüş düzeltilir | animatik |
+| **28 Ara** | **Karar noktası:** animatik tam ve okumalar bitmişse 7 Ocak kalır; değilse yayın kayar (merkezin kararı) | |
+| 29 Ara–2 Oca | Animasyon, üç kolda paralel (Kiklop; Laistrygon–Skylla–Helios; ölüler ülkesi, Sirenler, İthaka, okuyucu). Ortak dosyalar (`film.js`, motor) tek elde | |
+| 2–3 Oca | Müzik (bedduanın motifi), miks, render, Neon ve Carbon, hassasiyet taraması (tam boy, 168 px, ses) | |
 | **4 Oca** | **K3 teslim:** `teslim_denetimi.py`, üç kopya, `yayin.md`, SRT | K3 |
 | 7 Oca 18:00 | Yayın (kullanıcı) | |
 
-- **Çakışma:** takvimde 28 Aralık derleme, 31 Aralık Stanford, **4 Ocak Lale** yayınları var. Lale ile Odysseia arası 3 gün. Yamyamlık kesinleşirse ya Lale kayar ya Odysseia 11 Ocak'a gider. Takvim merkezin.
-- **Tampon:** 26–29 Aralık ile 2–3 Ocak arasında birer gün pay var. Animasyon K0 motorunun üstüne kurulduğu için en büyük risk II. perdenin yeni sahneleri; 16–19 Aralık'ta önden çizilir.
+**4 Ocak tutar mı (dürüst hesap):** tutabilir, ama tamponsuz.
+- 27 dakika, ilk serinin üç bölümü kadar iş. İlk seride 9 dakikalık bölüm K1'den teslime 1–4 günde çıktı, ama paralel sohbetlerle ve hazır motorla.
+- Hazır olan: üslup, Kiklop ve Sirenler motoru, yedi levha, kanca, kapak adayları. Hazır olmayan: beş yeni sahnenin motoru ve ~17 dakikalık yeni animasyon.
+- Seslendirmeden teslime 9 gün var (26 Ara–4 Oca); animasyona 5 gün düşüyor, günde ~5,5 dk. Tek kolda tutmaz; üç paralel kolla tutar.
+- **Önerim:** 7 Ocak hedef kalsın, 28 Aralık'ta animatik kapısında karar verilsin. Kayarsa **14 Ocak perşembe**: Lale'den (4 Ocak) on gün sonra, yamyamlık şüphesine de uygun. Kaliteden ödün verilmez; karar merkezin.
+- **Çakışma:** 4 Ocak Lale ile 7 Ocak Odysseia arası 3 gün. 14 Ocak bunu da çözer.
 
 ## Kredi tahmini (Emrullah)
 - **Ölçü:** Seneca 7.539 etiketli karakter → 8:40,8 video (~14,5 karakter/sn video süresi); Epiktetos 7.368 → gerçek 14.927 kredi (iki çekim + deneme). Etiketler de ücretleniyor.
-- **Bu video:** ~14,5 dk (870 sn) × ~14,5 = **~12.600 etiketli karakter**. İki çekim **~25.200** + okunuş denemesi (Polyphemos, Laistrygon, Skylla, Eurylokhos, Kalypso, Phaiak, Horkheimer; ~200 karakter, tek çekim) = **~25.400 kredi**. Süre 13–16 dk aralığında **~22.800–28.000**.
-- Ölçüm senaryodan sonra `vo_sections.py` ile yeniden yapılır; kalan kredi ve onay K2'de kullanıcıya bildirilir. Seri planı ~75 B'ydi; tek video ~25 B.
+- **Bu video (~27 dk, 1.620 sn):** ~**23.500 etiketli karakter**. İki çekim **~47.000** + okunuş denemesi (Polyphemos, Laistrygon, Teiresias, Perimedes, Eurylokhos, Skylla, Kharybdis, Kalypso, Phaiak, Horkheimer; ~250 karakter, tek çekim) = **~47.200 kredi**. Süre 25–30 dk aralığında **~43.700–52.500**.
+- **Kota:** aylık ~150 B. Aralık'ta filozof serisi ~75 B harcadı; 26 Aralık'taki seslendirme Aralık'a düşerse toplam ~122 B olur, başka işlere (Theodora, derleme) ~28 B kalır. Kotanın yenilenme günü hâlâ bilinmiyor; merkez kullanıcıya soracaktı. Sıkışırsa çekim ölçümle seçilir (hızı ölçü içinde olan bölümde ikinci çekim alınmaz, ~%40 tasarruf).
+- Ölçüm senaryodan sonra `vo_sections.py` ile yeniden yapılır; kalan kredi ve onay K2'de kullanıcıya bildirilir.

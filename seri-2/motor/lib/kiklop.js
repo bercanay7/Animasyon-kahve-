@@ -168,6 +168,10 @@ const DZ_L1 = { yol: '../levha/L1.jpg', kirp: [0, 0, 1344, 756], ufuk: 378, kiyi
 const DZ_L5 = { yol: '../levha/L5.jpg', kirp: [0, 32, 1344, 756], agiz: [964, 452, 160, 205], zemin: 650 };
 // Pencere 4 (Banana, merkez 15 Aralık). L5b mağara ağzı v2 (dev boyunda ağız, bitki tek yanda); "boş mezar" kuralı bölümde uygulanır.
 const DZ_L5b = { yol: '../levha/L5b.jpg', kirp: [0, 0, 1344, 756], agiz: [684, 418, 382, 236], zemin: 652 };
+// L3 mağara önü (Banana; merkez önce reddetti, kullanıcı çok beğenince 15 Aralık'ta geri aldı): ayrıntılı ağaçlar ve yamaç.
+// Üst bant 0–34 ve alt dil frizi 716'dan aşağı kırpılır; figürler açık zeminde y ~560–640. Mağara uzakta ve küçük: KURULUŞ planı,
+// dev bu levhada görünmez (ölçek). Ayrıntılı zeminde siyah figür dzKontur rezerve kenarla ayrılır.
+const DZ_L3 = { yol: '../levha/L3.jpg', kirp: [0, 34, 1344, 716], zemin: 610, serbestX: [180, 1000] };
 // L6 kaçış kıyısı: ufuk y ~503; sağdaki kıyı kayaları siyah (x > 820): gemi ve figür bu bölgeye girmez (siyah figür siyah kayaya karışır).
 const DZ_L6 = { yol: '../levha/L6.jpg', kirp: [0, 0, 1344, 756], ufuk: 503, serbestX: [0, 800] };
 // L2 sisli gece varışı: üst bant 0–32 ve alt bantlar 723'ten aşağı kırpılır; koyu deniz y ~568'den aşağı.
