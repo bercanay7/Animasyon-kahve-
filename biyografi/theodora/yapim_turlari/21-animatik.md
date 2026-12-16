@@ -66,4 +66,4 @@ Kilitli filmin verisi `zaman/eski/` altında donduruldu: timeline, planlar, film
   - P002 (0:02,9–0:05,1, orta) figürsüz liman. İskelede iki boş gemi, ön planda büyük boş tekne. Fener tekne gövdesinde ancak ~4,9 sn'de küçük bir ışık olarak yanıyor. Gökyüzü dumanlı gündüz.
   - N1'in vaadi gece, ışıklı yelken ve belirgin fener. İlk 5 sn'de bu kısmen karşılanıyor: boş gemi var, fener geç ve küçük.
   - N1 seçilirse öneri: fener `hazır`da (4,1 sn) yansın ve büyüsün (sıcak hale ≈ 2×). Ön plandaki teknenin yelkeni N1'deki gibi açık tonda olsun. Gece yapmak açılışın "beş gündür yanıyor" dumanlı gündüzünü bozar; önermiyorum.
-  - N2 (mozaik yüz) seçilirse ilk 5 sn'de mozaik yok; vaat filmde J12'de (≈ 7:30) karşılanıyor. Bu, "ilk 5 sn kapağın vaadi" tavsiyesine uymuyor; not.
+  - N2 (mozaik yüz) seçilirse ilk 5 sn'de mozaik yok; vaat filmde J12'de (P138, 7:52) karşılanıyor. Bu, "ilk 5 sn kapağın vaadi" tavsiyesine uymuyor; not.
