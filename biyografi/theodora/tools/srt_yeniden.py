@@ -29,7 +29,9 @@ for ob in obek:
         assert j < len(ow), ('eşleşmedi', ob, t)
         i, w = ow[j]; ilk = ilk or (w['id'], idx[i]); son = (w['id'], idx[i]); j += 1
     if ilk[0] not in nyer: dusen += 1; continue
-    cikti.append([nyer[ilk[0]][ilk[1]]['s'], nyer[son[0]][son[1]]['e'] + .3, ob])
+    sw = nyer[son[0]]; q = son[1]
+    while q + 1 < len(sw) and not sw[q + 1].get('d'): q += 1   # rakamın sesli karşılığı ('532.' = dört sözcük): öbek son sesli sözcükte biter
+    cikti.append([nyer[ilk[0]][ilk[1]]['s'], sw[q]['e'] + .3, ob])
 YENI_OBEK = {'Y2': ["Kız büyüyüp sahneye çıkıyor.", "İmparatorun yeğeni\nJüstinyen'le tanışıyor.", "Ama yasaya göre bir senatör,\nsahne kadınıyla evlenemez.", "Yasa değişiyor."],
              'Y3': ["Yeniden 532.", "Geçidin öbür ucundaki oda."]}
 for sid, obs in YENI_OBEK.items():

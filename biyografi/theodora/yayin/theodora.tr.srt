@@ -20,7 +20,7 @@ Bir kadın söz alıyor.
 Eskiden sahne oyuncusuydu.
 
 6
-00:00:13,487 --> 00:00:15,570
+00:00:13,487 --> 00:00:16,490
 Adı Theodora. Yıl 532.
 
 7
@@ -603,7 +603,7 @@ Gizli kitap bin yıldan uzun süre
 yalnız el yazması olarak kalıyor.
 
 133
-00:07:43,595 --> 00:07:44,705
+00:07:43,595 --> 00:07:45,815
 İlk baskı 1623'te.
 
 134
