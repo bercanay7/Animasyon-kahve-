@@ -88,6 +88,8 @@
 ## Üretim takvimi (tek video, ~27 dk; merkezin 15 Aralık kararı ve süre güncellemesi)
 **Merkez (16 Aralık'tan beri): `session_01DiDBPDJzKkjB1nbpMJzG3o`** (`kanal/MERKEZ_DEVIR.md`; kullanıcının kararı). Raporlar ve sorular oraya. 4 Ocak 18:00'de takvimde Theodora var (Lale değil; önceki notlarımda yanlıştı).
 
+**K1'i bu sohbet yürütür** (merkez, 16 Aralık; ayrı video sohbeti açılmıyor). Takvim aşağıdaki tablo; devir notundaki tarihler eski. K1'e iki sürüm gider: ~27 dk iskelet ve ~16 dk dar sürüm (`FILM_ISKELETI.md`). Kullanıcı ses için kredinin engel olmadığını söyledi (merkezin aktardığı); çağrıdan hemen önce açık onay kuralı yine geçerli.
+
 Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; K2 senaryo + kaynak + Fable okuması + seslendirme; animatik kapısı; K3 teslim. Motor `seri-2/motor/`.
 
 | Tarih | İş | Kapı |

@@ -19,8 +19,8 @@ Video bu şartların bir bir kapanmasıdır. Kullanıcının okuması ("bedeli y
 ## Perdeler (~27 dk)
 | | Süre | Olay (kaynak) | Bedduadan | Perde sonu merakı | Mekân, motor |
 |---|---|---|---|---|---|
-| **Kanca** | 0:00–0:30 | 0,0–1,0 sn karanlıkta kızgın kazık ucu, kor cızırtısı. 1,0 sn: "Denizden bir adam çıktı. Yapayalnız." (Phaiak kıyısı, 5.451–457) "On iki gemiyle yola çıkmıştı." (9.159; *İlyada* 2.637) "Neden tek başına döndü?" Kimlik tek cümle. 0:30'a kadar ad listesi yok. | | neden yalnız? | L1 |
-| **I. Kiklop** (ana perde) | 0:30–11:30 (11 dk) | Sisli gece varışı (9.142–148). Kuruluş: mağaranın önü (9.181–186). Merak: tayfa kaçmak ister, Odysseus devi görmek ister (9.224–230). Dev, taş, altı adam (iki akşam, iki sabah, iki akşam; sahneyle). Şarap ve "Adım Kimse" (9.366). **Kor uç gerçek yerinde** (9.375–378; kancadaki plan, döngü). Kör etme (üslupla). "Kimse beni öldürüyor!" (9.403–412). Koçların altında kaçış (9.425–461); kör dev tek eliyle koçları yoklar (9.441). Gemi: tayfa yalvarır (9.492–499), Odysseus adını haykırır (9.502–505). **Bedel anı.** Beddua (9.528–535). Kurban, Zeus kabul etmez (9.551–555). | beddua söylenir | Zeus "gemilerin ve yoldaşlarının yok olmasını düşünüyordu": nasıl? | L2, L3, L4, L5b, L6; motor K0 |
+| **Kanca** | 0:00–0:12 | 0,0–1,0 sn karanlıkta kızgın kazık ucu, kor cızırtısı. 1,0 sn: kesme Phaiak kıyısına vuran yalnız adama (5.451–457) ve **"On iki gemiyle gitti. Yalnız döndü."** (9.159; *İlyada* 2.637). "Neden?" Üstte sayaç frizi: on iki gemi. Kimlik cümlesi yok, ad yok, Troya özeti yok (K1'de iki sürüm: `BOLUM1_BRIEF_TASLAK.md` "Kanca ince ayarı"). | | neden yalnız? | L1 |
+| **I. Kiklop** (ana perde) | 0:12–11:30 (~11 dk) | **Hikâye 0:12'de başlar.** Sisli gece varışı (9.142–148). Kuruluş: mağaranın önü (9.181–186). Merak: tayfa kaçmak ister, Odysseus devi görmek ister (9.224–230). Dev, taş, altı adam (iki akşam, iki sabah, iki akşam; sahneyle). Şarap ve "Adım Kimse" (9.366). **Kor uç gerçek yerinde** (9.375–378; kancadaki plan, döngü). Kör etme (üslupla). "Kimse beni öldürüyor!" (9.403–412). Koçların altında kaçış (9.425–461); kör dev tek eliyle koçları yoklar (9.441). Gemi: tayfa yalvarır (9.492–499), Odysseus adını haykırır (9.502–505). **Bedel anı.** Beddua (9.528–535). Kurban, Zeus kabul etmez (9.551–555). | beddua söylenir | Zeus "gemilerin ve yoldaşlarının yok olmasını düşünüyordu": nasıl? | L2, L3, L4, L5b, L6; motor K0 |
 | **II. Aiolos'un tulumu** | 11:30–13:30 (2 dk) | Rüzgârların efendisi Aiolos bütün ters rüzgârları bir tuluma bağlar (10.19–26). Dokuz gün; onuncu gün İthaka görünür, kıyıdaki ateşler seçilir (10.28–30). Odysseus dümende uyuyakalır (10.31–33). Tayfa tulumda altın var sanır ve açar (10.34–47). Fırtına onları geri atar (10.47–55); Aiolos ikinci kez yardım etmez: tanrıların lanetlediği adam (10.72–75). "Yanındakiler" okumasının öteki yüzü: bu kez hatayı tayfa yapar. Sayaç hâlâ 12; kaybolan evin kendisi. | "geç" | ev göründü ve kayboldu; lanet işliyor mu? | motor (tulum, ufukta İthaka ve ateşler) |
 | **III. Laistrygonlar** | 13:30–15:30 (2 dk) | Dar ağızlı liman; on bir gemi içeri girer, Odysseus kendi gemisini dışarıda bağlar (10.87–96). Devler kayalarla gemileri parçalar, adamları balık gibi şişler (10.118–124). İp kesilir, tek gemi kaçar (10.125–132). **Sayaç 12 → 1; kesmeler burada sıklaşır.** | "kötü" | tek gemi kaldı; bu da yetecek mi? | motor (liman kayaları, batan gemiler) |
 | **IV. Ölüler ülkesi** (kısa) | 15:30–17:30 (2 dk) | Kirke'nin yol tarifi tek cümle. Çukur, kurban, kana üşüşen gölgeler (11.23–50). Teiresias: Helios'un sığırlarına dokunmazsanız dönersiniz; dokunursanız gemin ve yoldaşların yok olur, sen geç ve kötü, başkasının gemisinde dönersin, evinde dert bulursun (11.104–115). Bedduanın yankısı. | bedduanın şartı konur | "Sığırlara dokunmayın." Dokunacaklar mı? | motor (çukur, gölgeler) |
@@ -28,6 +28,23 @@ Video bu şartların bir bir kapanmasıdır. Kullanıcının okuması ("bedeli y
 | **VI. Skylla** | 19:30–21:00 (1,5 dk) | Dar boğaz; tayfa Kharybdis'e bakarken Skylla altı adamı kapar, adamlar Odysseus'un adını haykırır (12.245–259). | kürekçiler eksilir | altı kişi daha; geriye kalanlar aç | motor (boğaz, Skylla) |
 | **VII. Helios'un sığırları** | 21:00–24:30 (3,5 dk) | Tayfa adaya çıkmak ister, yemin ederler (12.298–303). Bir ay ters rüzgâr (12.325–326), erzak biter. Odysseus dua etmeye gider ve uyur (12.333–338). Eurylokhos: açlıktan ölmektense (12.340–351). Sığırlar kesilir; şişteki etler böğürür (12.395–396). Zeus'un yıldırımı, gemi dağılır (12.403–419). Odysseus bir omurgaya tutunur (12.420–425). **Sayaç söner. Tek uzun, yavaş plan.** | **"bütün yoldaşlarını yitirmiş"** | yalnız; eve nasıl varacak? | motor (ada, sığırlar, yıldırım) |
 | **VIII. Kapanış: okuyucu ve döngü birlikte** | 24:30–27:00 (2,5 dk) | Kalypso'nun adasında yedi yıl (7.259), tek cümle: "geç". Sal Poseidon'un fırtınasında dağılır (5.291–332). **Okuyucu sahnesi burada, hikâyenin içinde** (kısa, somut): 1944, Kaliforniya, Adorno ve Horkheimer bir masada; kulağı tıkalı kürekçiler ile bağlı efendi. Kesme masadan denize: **kanca kıyısı, döngü kapanır.** Bütün hikâyeyi Phaiak kralına kendisi anlatmıştır (IX–XII). Hüküm sorusu açık bırakılır. **Son olay:** Phaiaklar onu uyurken kendi gemileriyle İthaka'ya bırakır (13.116–124), **"başkasının gemisinde"**; evde talipler tek cümle. Son olay cümlesi süre − 20 sn'den önce; bitiş ekranı o anın içinde, kurye sessizce teslim eder. Çağrı yok. | "geç", "başkasının gemisinde", "evinde dert" | | L7, L1 (aynı plan), motor |
+
+## İlk üç dakika (geri sarma denetimi; merkez, 16 Aralık, Theodora dersi)
+Kural: kancadan sonra geri sarma yok; hikâye en geç ~0:45'te; tanıtım ve geçmiş ancak izleyici "bu kim?" diye sorduğu anda ve ≤ 60 sn.
+| Zaman | Ne olur | Ad ya da geçmiş |
+|---|---|---|
+| 0:00–0:12 | kor uç; kıyıdaki adam; "On iki gemiyle gitti. Yalnız döndü. Neden?"; sayaç 12 | yok |
+| 0:12–0:30 | sisli gece: on iki gemi karanlıkta bir adaya yanaşır (olay başladı) | yok; "kaptan" |
+| 0:30–0:50 | mağaranın önü (L3, yavaş kaydırma); kaptan on iki adam seçer | yok |
+| 0:50–1:40 | mağaranın içi: peynirler, kuzular. Tayfa: alıp gidelim. Kaptan: kalalım, sahibini göreyim (9.224–230). İlk çatışma. | yok |
+| 1:40–3:00 | dev gelir, taş ağzı kapatır. Dev sorar: kimsiniz? **"Troya'dan dönen Akhalarız"** (9.252–266): kim oldukları, sorulduğu anda, tek cümle. İlk iki adam (9.287–293). | "bu kim?" sorusu olayın içinde cevaplanır; kaptanın adı yok |
+
+**K1'e işaretler (ilk üç dakikada çıkarılanlar ve dikkat edilecekler):**
+- Kimlik cümlesi ("Adı Odysseus'tu; Truva'dan evine dönüyordu") çıktı. Gerçek ad haykırışta (9.502–505), merkezin eğilimi; K1 iki sürümü yazar.
+- **Troya özeti yok.** Kikonlar ve Lotos yiyenler (9.39–104) bu videoda hiç yok; "on iki gemi" sayısı yeter.
+- **Ad listesi yok:** ilk üç dakikada geçen tek özel ad "Troya" ve "Akhalar", ikisi de devin sorusuna cevap olarak. Polyphemos adı ilk kez öteki Kikloplar ona seslendiğinde (9.403) duyulur; o ana kadar "dev".
+- Sisli gece varışı 18 saniyeyi geçmez; atmosfer planı, olay değil. Uzarsa kesilir ve 0:12'de doğrudan mağaranın önüne girilir.
+- Tek geri dönüş vaadi kancanın kendisi (kıyıdaki adam); hikâye baştan sona ileri akar ve o kıyıya varır.
 
 ## Kurgu planı (merkez, `analiz/2026-12-14-kurgu-temposu.md`)
 1. **Açılış:** kor uç 1 sn, cızırtı; "Denizden" sözünde kesme. İlk iki cümle kısa.
@@ -45,6 +62,26 @@ Video bu şartların bir bir kapanmasıdır. Kullanıcının okuması ("bedeli y
 - Ölüler ülkesi kısa ve işlevsel: Teiresias'ın uyarısı bedduayı tekrarlar ve Helios'un tohumunu eker. Akhilleus ve Odysseus'un annesi bu videoda yok.
 - Aiolos eklendi (merkez): İthaka göründüğü anda tayfanın açtığı tulum, "yanındakiler" okumasının en güçlü karşı olayı. Hükmü açık tutar: bedeli yanındakiler öder, ama hata yalnız onun değil.
 - Kapanış: okuyucu ve döngü aynı anda. İthaka yalnız varış; talipler tek cümle.
+
+## Dar sürüm (~16 dk): K1 için madde listesi (merkezin isteği, 16 Aralık)
+Dış bulgu (`analiz/2026-12-16-1of10-outlier-raporu.md`: tarih videolarında tepe 12–16 dk) ve Studio'nun erken kopuş uyarısı (`analiz/2026-12-16-studio-oneri-unsurlari.md`) karşısında ikinci seçenek. Karar K1'de, merkezin.
+| | 27 dk sürüm | 16 dk sürüm | Ne gider |
+|---|---|---|---|
+| Kanca | 0:12 | 0:12 | aynı |
+| Kiklop | ~11 dk | ~9 dk | sisli gece varışı; üç yeme sahnesinden ikisi tek plana iner (biri tam sahne kalır); kurban ve Zeus tek cümle |
+| Aiolos'un tulumu | 2 dk | **yok** | bütün sahne (ayrı video ya da Shorts adayı) |
+| Laistrygonlar | 2 dk | 1,5 dk | limana giriş kısalır; sayaç 12 → 1 kalır |
+| Ölüler ülkesi | 2 dk | **yok** | bütün sahne. Uyarıyı Helios sahnesinde kaptanın kendisi söyler: "bu adaya çıkmayalım" (12.271–276), olayın içinde |
+| Sirenler | 2 dk | ~0:45 | sahne durağa iner: iki katlı panel ve şarkı kurdelesi kalır, iplerin sıkılması gider |
+| Skylla | 1,5 dk | ~0:30 | ayrı sahne değil, Helios'a giderken tek olay: altı adam |
+| Helios | 3,5 dk | 2,5 dk | bir aylık bekleyiş tek plan; yemin gider; Eurylokhos'un sözü, yıldırım ve yalnız adam kalır |
+| Kapanış (okuyucu + döngü) | 2,5 dk | ~1:45 | Kalypso cümlesi ve talipler cümlesi birleşir; okuyucu sahnesi ve Phaiak gemisi kalır |
+| **Toplam** | **~27 dk** | **~16 dk** | |
+
+- **Dar sürümde kalan ip:** beddua, sayaç (12 → 1 → yalnız), kor uç döngüsü, kıyı döngüsü, okuyucu. Kaybolan: bedduanın Teiresias'taki yankısı ve Aiolos'un karşı olayı (hatanın tayfaya da ait olduğu an). Hüküm dar sürümde daha tek yanlı okunur; bunu Eurylokhos'un Helios'taki sözü dengeler.
+- **Kredi:** ~13.900 etiketli karakter; iki çekim ve okunuş denemesiyle **~28.000** (27 dk sürümde ~47.200).
+- **Takvim:** dar sürümde 4 Ocak teslimi tamponlu tutar; Aiolos ve ölüler ülkesi motoru gerekmez.
+- **Önerim:** senaryo 27 dakikalık iskelete göre yazılsın, sahneler **bağımsız bloklar** olarak (Aiolos ve Ölüler ülkesi çıkarılabilir, perde sonu merakları buna göre iki uçlu). Animatik kapısında (28 Aralık) Neon günlüğü ve Fable okuması bu iki sahnede ortak düşüş gösterirse kesilir. Seslendirme ikisini de içerir; kesilen sahnenin kredisi (~5–6 B) boşa gider, karşılığında karar veriyle verilir.
 
 ## Kısalan ve çıkan perdeler: ileride ayrı video adayı
 - **Ölüler ülkesi:** bu videoda yalnız Teiresias. Akhilleus'un "yeryüzünde ırgat olmayı yeğlerim"i (11.488–491) ve Odysseus'un annesi ayrı video adayı.
