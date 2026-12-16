@@ -1,0 +1,50 @@
+# Theodora kapağı, son tur (16 Aralık 2026): F1–F4
+
+Neon ve Carbon'un 3. tur okuması üzerine dört finalistin düzeltmesi, beş dosya. Kod: `yeni4.js` (yeni3.js'in üstüne biner), basım `bas.js`, tabaka `tabaka4.py`.
+Kredi yok, yeni görsel yok, ortak dosyalara dokunulmadı, commit edilmedi. Üç basım turu; her turda tam boy, 168×94 (koyu ve açık) ve 120×68 gözle bakıldı.
+`araclar/kapak/test_seti.py` (içinde `odak.py`) beşinde de son hâlde koşuldu; başlık "532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi", süre 14:00 (varsayım). Test sayfaları depoya konmadı.
+
+## Ölçüm (test_seti.py + odak.py)
+| Aday | MB | Harf yüksekliği | Yazı/zemin | Rozete binen yazı | Odak 1. tepe | Rozette odak payı | Yazı hariç en parlak |
+|---|---|---|---|---|---|---|---|
+| F1 | 0,21 | %26,1 | +187 | 0 | x%77 y%40 (askerler, kapı) | %1,5 | x%64 y%67 (kumdaki ışık) |
+| F1b | 0,20 | %25,0 | +195 | 0 | x%78 y%39 (askerler, kapı) | %1,9 | x%64 y%67 |
+| F2 | 0,26 | %19,7 | +178 | 0 | x%32 y%39 (YAZI) | %0,1 | x%67 y%57 (yüzün alt yanı) |
+| F3 | 0,18 | %18,3 | +150 | 0 | x%17 y%47 (YAZI) | %0,0 | x%65 y%32 (Theodora'nın tacı) |
+| F4 | 0,16 | %21,5 | +171 | 0 | x%22 y%29 (YAZI) | %0,0 | x%68 y%41 (yelken) |
+
+Okuma: yalnız F1/F1b'de odak haritasının birinci tepesi görseldeki nesnede; F2, F3, F4'te birinci tepe yazıda (F3'te 2./1. oranı 0,87, yani nesne yakın ikinci). F3 ilk ölçümde %16,4 ile %18 eşiğinin altındaydı; yazı büyütülüp %18,3'e çıkarıldı.
+
+## F1 "BİR GÜNDE / 30.000+" ve F1b "ÇIKIŞ / YOKTU"
+- Yapılan: "+" yarı boy ve üst hizalı, rakam küçülmedi (%26). Asker sayısı 5 → 3, farklı boy (400/440/510) ve aralıkta, gövdeler öne eğik, bacaklar adım atmış; iki mızrak kalabalığa doğru yatık, biri havada; sağda sıkışan asker çıktı; arkada farklı açılarda mızraklar. Miğferde tepelik yok. Kapının iki yanında dışa açık ağır kanatlar (tahta, demir kuşak, kabara), üstte ve yanlarda tribün basamakları. Mızrak uçları soğuk çelik mavisi; duvar soğuk taş grisine çekildi (ikinci renk ailesi). Yerdeki paralel şeritler gitti: tek yumuşak ışık havuzu ve bulanık gölge lekeleri. Kalabalık: farklı boy ve yükseklik, eğik gövdeler, yana dönmüş burunlu başlar, başının üstünde dirsekten kırık kollar, mızrakların ucunda boş kum.
+- Küçük boy: 168'de "kapıdan mızraklı adamlar atılıyor, önde kalabalık" okunuyor; çelik uçlar 120'de bile seçiliyor. Kalabalığın dönmüş başları ve kolları 168'de ayrıntı olarak kayboluyor, yalnız düzensiz bir kenar çizgisi kalıyor.
+- **Simge taraması:** piyon/aziz sırası okuması kalmadı (simetri, eşit aralık ve dik duruş yok). Namaz safı/cemaat okuması kalmadı (düz sıra yok, başlar tek yöne bakmıyor). Fırın ağzı/niş/sahne okuması kanatlarla büyük ölçüde gitti; kemer hâlâ ışıklı bir ağız, ama kapı olduğu okunuyor. Haç: sağ üstte iki mızrak çapraz (X) kesişiyor; dik açılı değil, haç okumuyorum ama bakılmalı. Selam: kollar dirsekten kırık ve başın üstünde; düz uzanmış kol yok. Bazı kollar küçük boyda "sopa" gibi okunabilir (silahlı kalabalık yanlış okuması); kaynakla çelişmez ama niyet o değil. Kan, beden yok. Parmaklık okuması yok.
+- Riskler: "30.000+" Prokopios'un "otuz binden fazla"sına sadık ama yine sayı; açıklamada kaynak cümlesi şart. Rozet bölgesinde iki üç kalabalık başı var (odak payı %1,5–1,9), önemli öğe yok. F1b'de rakamın çekimi yok; "ÇIKIŞ YOKTU" görselle çelişmiyor.
+
+## F2 "KAÇMAYI / REDDETTİ"
+- Yapılan: P3a'nın yüzü temel, biraz daha aydınlık (karartma yok, piksel kenar yok, flu top yok). Arkada sağda uzun, altta alçak seçilebilir alev dilleri ve kıvılcımlar; yüzün arka-sağ kenarında ve çene altında kızıl-turuncu yansıma; başlığın koyu taşları erguvan moruna çevrildi (inci ve altın yerinde); REDDETTİ ateş turuncusu.
+- Yapılmayan: omuzda mor. İlk iki turda motorla çizilen erguvan omuz, mozaiğin altında "mor tepe/masa" gibi durdu ve kaldırıldı. Mor yalnız başlıkta.
+- Küçük boy: açık zeminde 168'de yüz kararmıyor; iki satır net. Odak haritasında birinci tepe yazıda, yüz ikinci.
+- **Simge taraması:** ikona/azize okuması AZALDI ama bitmedi. Mor taşlı başlık ve alevler "imparatoriçe, yangın" yönüne çekiyor; yine de cepheden bakan iri gözlü mozaik yüz, Bizans dinî tasvirini tanıyan gözde aynı çağrışımı yapar. Hale kadrajda yok. Yeni risk: yüzün etrafındaki alevler "ateşte yanan kadın / cehennem" okunabilir; dinî karşılaştırma değil ama bakılmalı. Haç, mihrap yok.
+- Kusurlar: alev dilleri kesme kâğıt üslubunda, mozaik fotoğrafıyla iki ayrı doku yan yana; yüzün sol kenarındaki inci dizisi düşey bir hat olarak hâlâ seçiliyor.
+
+## F3 "BİRİ / KAÇACAKTI"
+- Yapılan: Theodora önde ve büyük (baş yarıçapı 138'e karşı 60), erguvan manto, altın taşlı yaka, yüksek altın taç (kırmızı, yeşil, mor taş, inci dizisi, sarkan inciler); Jüstinyen küçük, gövdesi ve kolu gemiye, başı geriye ona dönük, pelerinde tek altın şerit; sağda alev biçimli yangın; ortadaki bıçak çizgisi gitti, sınır yumuşak; iki satır aynı punto (KAÇACAKTI 168'de okunuyor); Theodora rozet bölgesine girmiyor (odak payı %0).
+- Küçük boy: 168'de "taçlı mor kadın, arkasında yangın; küçük taçlı adam gemiye gidiyor" okunuyor. Jüstinyen 120'de koyu leke + taç noktası.
+- Ayrılık/aşk afişi okuması: AZALMADI, biçim değiştirdi. "Boşanma draması" simetrisi gitti, ama "adam gidiyor, kadın kalıyor" artık daha açık bir terk sahnesi. Taçlar ve yangın bunu saray dramına çekiyor; yazı "BİRİ" belirsizliğini koruyor. Carbon'un "İMPARATOR / KAÇACAKTI" önerisi bu okumayı keser; çizilmedi (istek listesinde yoktu), yazı değişimi tek satırlık iş.
+- **Simge taraması:** taçta tepe süsü yok, haç yok. Hale yok (başın arkasındaki turuncu kenar ışığı ince bir hat, daire değil; yine de Theodora'nın topuzundaki ışık halkası bakılmalı). Taç Bizans'tan çok "masal kraliçesi" tacı gibi; ter bandı okuması bitti ama tarihsel doğruluk zayıfladı. Theodora'nın yüzü koyu siluet; ırk/ten okuması doğurabilir, kanalın siluet dili olduğu için bıraktım ama bilinmeli.
+
+## F4 "KAÇAR / MIYDIN?"
+- Yapılan: dikey direkler tamamen gitti; düz lentolu, sağa doğru kadrajdan taşan geniş açıklık ve alçak, dolu taş korkuluk (parmaklık yok). Gemi 44 → 78 ölçek (1,8 kat), yelken açık krem/altın, yanan şehrin önünde; duman üç kıvrımlı kütle.
+- Küçük boy: 168'de ve 120'de gemi net, en parlak nesne yelken. Tehdit (yangın) ve çıkış (gemi) aynı karede okunuyor.
+- **Simge taraması:** parmaklık okuması bitti. Mihrap/niş yok (düz lento). Yeni risk: açıklık "duvara asılı tablo / ekran" gibi de okunabilir (korkuluk pervaz gibi duruyor). Duman kütleleri yakın bakışta "kara ağaç/brokoli" okunabilir. Haç, hale yok.
+- Kusur: sol duvar hâlâ en sakin alan; odak haritasında birinci ve tek tepe yazıda.
+
+## Sıralamam
+1. **F1**: ölçümde ve gözde en güçlü; simge düzeltmeleri tuttu.
+2. **F3**: bu turun en çok ilerleyen adayı; renk (petrol mavisi, erguvan, altın, kızıl) dördü içinde en zengin.
+3. **F2**: yüz isteyen için; ikona riski azaldı ama duruyor.
+4. **F4**: temiz ve okunaklı, ama en az gerilimli.
+Test seti önerim: F1, F3, F2 (üç ayrı vaat: olay, ikilem, yüz).
+
+Dosyalar: `kapak_F1.jpg`, `kapak_F1b.jpg`, `kapak_F2.jpg`, `kapak_F3.jpg`, `kapak_F4.jpg` (1280×720, 0,16–0,26 MB), `tabaka4.jpg`, `akis4.jpg`.
