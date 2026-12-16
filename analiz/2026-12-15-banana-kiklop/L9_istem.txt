@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 12.73-110, 234-243) the strait of Scylla and Charybdis: on the left a towering smooth cliff rising into flat clay clouds with a dark cave opening high up (empty), on the right a lower rocky shore with a large swirling whirlpool drawn as flat concentric spiral incised lines in the sea (NOT a target: an irregular spiral). A narrow passage of sea between them, empty.

@@ -28,3 +28,8 @@ Kemer ve nesneler orta koyu kil tonunda, nesne sırası alçak ve solda. **K0 ge
 - **L3 mağara önü:** merkez önce üslup kayması diye reddetti; **kullanıcı çok beğendi (15 Aralık), ret geri alındı.** Üslup kilidi tavsiyedir; K0'da figür okunurluğu, komşu planlarla sıçrama ve simgeyle sınanır, gerekirse kuruluş planı olarak kullanılır.
 - **L2 sisli gece:** düz yatay sis bantları, iki ada. Kabul.
 - **L7 okuyucu odası (1944):** **pencere kayıtları artı (+) biçiminde: küçük boyda haç okunur.** Ret ya da yalnız raf + masa bölgesi kırpılarak kullanılır; pencere motorda kayıtsız (tek bölmeli) çizilir. Kitap sırtları yazısız, kişi yok.
+
+## Pencere 5 (16 Aralık gece; tek videonun ek mekânları)
+- **L8 Laistrygon limanı:** iki yüksek yar, dar giriş, boş su; kaya orta koyu. Kabul.
+- **L9 Skylla ve Kharybdis:** solda yüksek yar ve mağara, sağda girdap. **Şartlı:** yarlar siyah (figür ve gemiyle yarışır; motorda bir ton açılır) ve girdap sarmalı küçük boyda nişangâh okunabilir (HASSASIYET: spiral). 168 px'te bakılır; okunuyorsa girdap motorda düzensiz çizilir.
+- **L10 Helios adası, L11 ölüler kıyısı:** üretilemedi. Abonelik kotası haftalık sınıra takıldı (yaklaşık 142 saat; ~22 Aralık). İstemler hazır (`L10_istem.txt`, `L11_istem.txt`); ya 22 Aralık'tan sonra üretilir ya motorda kalır.

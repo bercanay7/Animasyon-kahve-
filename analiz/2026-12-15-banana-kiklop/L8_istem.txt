@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 10.87-96) the harbour of the Laestrygonians: a narrow harbour enclosed by two tall sheer cliffs facing each other, a narrow entrance between them, calm flat water inside, high rocky cliff tops (where giants will later stand, drawn by the engine). Cliffs in mid-dark clay with incised lines, not black. Water area empty (ships added later).
