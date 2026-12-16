@@ -79,9 +79,9 @@ Kesin sıra (v2a önerim, v2b yedek); ardından animatik kapısı.
 - Süre 9:20,1. Hikâyeye giriş E01 0:33,0, G02 2:47,5, G05 4:08,7. Döküm `ses_kapisi/dokum_v2a_y.md`.
 - Hat: `build_vo.py` sıra dosyasındaki `yeni` alanını okuyor (`{id: {alt, sure}}`). Çekim gelene dek yerine sessizlik koyuyor. Çekim gelince cümle `senaryo.json`'a ve bir çekim bölümüne girer, `yeni` alanı silinir.
 - **Önerdiğim metin (83 karakter):** "O günden kalan bir söz bugün hâlâ onun adıyla paylaşılıyor. Peki gerçekten onun mu?"
-  - Taslaktaki "O gün söylediği söz" sözü Theodora'nın söylediğini önceden kabul ediyor; K14–K15 (Prokopios odada değildi; söz Dionysios'a verilmişti) buna izin vermiyor. "Onun adıyla paylaşılıyor" K01'in kendi iddiası.
-  - Soru biçimi Sisifos'un ikinci sorusu gibi ("bir düşünür ona neden mutlu dedi?"). Cevabı bir olay: K02–K04 (Sicilya'daki tiran ve tek kelime farkı) ve K06 ("Kendi yazdığı tek bir satır elimizde yok"). J perdesi bu sorunun soruşturması oluyor: sözü bize kim yazdı, onu nasıl biri yazdı.
-  - Taslaktaki "Belki onun bile değil" cevabı kancada veriyor; K01'in cümlesini önden harcıyor.
+  - Taslaktaki "O gün söylediği söz" sözü Theodora'nın söylediğini önceden kabul ediyor; kaynak K15 (Prokopios odada değildi) ve K13 (söz önce Dionysios'a verilmişti) buna izin vermiyor. "Onun adıyla paylaşılıyor" senaryodaki K01 cümlesinin kendi iddiası.
+  - Soru biçimi Sisifos'un ikinci sorusu gibi ("bir düşünür ona neden mutlu dedi?"). Cevabı bir olay: senaryodaki K02–K04 (Sicilya'daki tiran ve tek kelime farkı) ve K06 ("Kendi yazdığı tek bir satır elimizde yok"). J perdesi bu sorunun soruşturması oluyor: sözü bize kim yazdı, onu nasıl biri yazdı.
+  - Taslaktaki "Belki onun bile değil" cevabı kancada veriyor; senaryodaki K01 cümlesini önden harcıyor.
 - **Önerdiğim yer: A06 ile A07 arası** (taslakta A07'den sonra).
   - A07 "Gün bitmeden … on binlerce kişi ölecek" ile A08 "Ben o gün ölenlere bakıyorum" birbirine bağlı ("o gün ölenler"); araya cümle girince bağ kopar.
   - A06'dan sonra soru A04'ün "söz alıyor"una yaslanıyor. Kanca da birinci soruyla (A09, izleyicinin sorusu) bitiyor.
@@ -98,6 +98,6 @@ Kesin sıra (v2a önerim, v2b yedek); ardından animatik kapısı.
 - **Hüküm:** dört olayın dördü de kapanıyor, hepsi 40 sn'nin altında; tempo Sisifos'tan hızlı. Olay 1 ve 2 tek yayda birleşirse 60 sn (idam → affet → Nika → yangın) olur ve 40–60 sn ölçüsüne oturur. Ayrı cümle gerekmiyor.
 - **Eksik bağlar** (yeni cümle istemiyor, animatikte görüntüyle çözülüyor):
   1. **E07 "affet":** kimin affedileceğini ses söylemiyor. Görüntü kilisedeki iki adama kesmeli (E05'in planı). Bağ görüntüde kurulursa "affet" doğrudan olay 1'in sonucuna dönüyor.
-  2. **E14 "Bulamadığı adam":** adı yok (K06: Probos). Hemen ardından Hypatios geliyor; izleyici o adamın Hypatios olduğunu sanabilir. Görüntüde yanan ev yüzsüz, Hypatios'un evinden ayrı tutulmalı (F06'nın evi başka). Ses yine de "Hypatios onu bulduklarıdır" okumasına açık; bunu Neon'a özellikle sor: "E14'teki adam kim?"
+  2. **E14 "Bulamadığı adam":** adı yok (kaynak K06: Probos). Hemen ardından Hypatios geliyor; izleyici o adamın Hypatios olduğunu sanabilir. Görüntüde yanan ev yüzsüz, Hypatios'un evinden ayrı tutulmalı (F06'nın evi başka). Ses yine de "Hypatios onu bulduklarıdır" okumasına açık; bunu Neon'a özellikle sor: "E14'teki adam kim?"
   3. **E12'nin üç adamı:** "Biri o idamı emreden şehir valisi" bağı güçlü; öteki ikisi adsız ve önemsiz. Sadelik ilkesine uygun.
 - Kaynak dozu (ilke 1): E ve F'de "Prokopios'a göre" bir kez geçiyor (F06); doz düşük. Geri dönüşte iki kez (B09, D05), konseyde G04 ve G11.
