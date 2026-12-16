@@ -26,6 +26,10 @@
 - **Yeni cümle gerekiyorsa** (köprü): kullanıcı "ses için kredi harcanabilir" dedi (16 Aralık); yine de karakter × çekim hesabı ve çağrıdan hemen önce açık onay (esnemez). Hedef: yeni cümlesiz çözmek.
 - Kesme yerlerinde Emrullah'ın tonlaması (cümle sonu inişi/çıkışı) yan yana dinlenir.
 
+## Harmandan eklenen (16 Aralık, `analiz/2026-12-16-harman.md`)
+- **Kancada ikinci soru (Sisifos'un yaptığı):** J–K perdesi kancada söz verilmemiş. Ses kapısında iki sürüm: (a) yeni cümlesiz; (b) kancaya tek yeni cümle (taslak: "O gün söylediği söz bugün hâlâ paylaşılıyor. Belki onun bile değil."; yeri A07'den sonra, kesin metin kaynak denetimiyle). (b) için kredi onayı merkezde.
+- E ve F perdeleri 40–60 sn'lik kapalı olaylar olarak dinlenir; olaydan olaya bağlayan cümle eksikse işaretlenir.
+
 ## Aynı render'a girenler
 - Sarkan dört plan (`test/donuk_kare.json`): P085, P123, P130, P140 → planın eylemine bağlı ikinci hareket ya da yavaş kamera kayması (ışık/rüzgâr dolgusu değil). Çok yavaş iki plan (P084, P139) hızlandırılır. Bilinçli üç duruş (P086, P113, P142) kalır.
 - Çıkan cümlelerin planları kalkar; yeni komşuluklarda ölçek ve geçiş yeniden bakılır (ardışık iki plan aynı ölçekte olmaz).
