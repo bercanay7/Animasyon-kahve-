@@ -96,10 +96,11 @@ pf('P014', (R, st) => { const t = st.t, he = ey(st, 'herkes', .7), tu = ey(st, '
   R.kat(3, 1, .7); const r = rng(3);
   for (let i = 0; i < 6; i++) HIPO.flama(R, 60 + i * 130 + r() * 30, 560 + (i % 2) * 60, 180 * (.55 + .45 * y1), -.3 - r() * .2, 'cizgili', t, y1, { yon: -1, kirlangic: true });
   for (let i = 0; i < 6; i++) HIPO.flama(R, 1150 + i * 130 + r() * 30, 560 + (i % 2) * 60, 180 * (.55 + .45 * m1), .3 + r() * .2, 'duz', t, m1);
-  R.kat(4, 1.1, .8); HIPO.kafes(R, 240, 1000, 380, 210); HIPO.ayi(R, B_ayiX(380 + Math.sin(t * .8) * 80, 240, 380, 130), 990, 130, Math.cos(t * .8) > 0 ? 1 : -1, t * .6); HIPO.flama(R, 440, 780, 170, -.3, 'cizgili', t, y2, { yon: -1 });
+  if (!/^B05/.test(window.WARP_AD || '')) { R.kat(4, 1.1, .8); HIPO.kafes(R, 240, 1000, 380, 210); }   /* yeniden kurgu: B05 tek başına (isyanın içinde) kullanılırken ayı kafesi yok (Neon: anlamsız) */
+  R.kat(4, 1.1, .8); if (!/^B05/.test(window.WARP_AD || '')) HIPO.ayi(R, B_ayiX(380 + Math.sin(t * .8) * 80, 240, 380, 130), 990, 130, Math.cos(t * .8) > 0 ? 1 : -1, t * .6); HIPO.flama(R, 440, 780, 170, -.3, 'cizgili', t, y2, { yon: -1 });
 }, { herkes: [0, 0, 1920, 600], tutar: [100, 300, 1700, 400], yesiller: [0, 300, 860, 500], maviler: [1100, 300, 820, 500], yesillerin: [140, 500, 600, 420] },
   [[0, { x: 960, y: 200, z: 1.0 }], ['@tutar-0.4', { x: 960, y: 420, z: 1.0 }, E.io2], ['@yesiller+0.2', { x: 960, y: 600, z: 1.08 }, E.io2], [1, { x: 960, y: 610, z: 1.14 }]],
-  { ust: (ctx, st) => { const a1 = clamp((st.t - E_(st, 'yesiller')) / .25) * clamp((E_(st, 'yesiller') + 2.6 - st.t) / .25), a2 = clamp((st.t - E_(st, 'maviler')) / .25) * clamp((E_(st, 'maviler') + 2.4 - st.t) / .25);
+  { ust: (ctx, st) => { const a1 = clamp((st.t - E_(st, 'yesiller')) / .25) * clamp((E_(st, 'yesiller') + 2.6 - st.t) / .25), M0 = /^B05/.test(window.WARP_AD || '') ? Math.min(E_(st, 'maviler'), window.CUES.B06.s - .2 - 1.6) : E_(st, 'maviler'), a2 = clamp((st.t - M0) / .25) * clamp((M0 + 2.4 - st.t) / .25);   /* yeniden kurgu (Neon): B05 kesmeyle bitiyor, MAVİLER ≥ 1,6 sn görünsün */
     B_etiketZemin(ctx, 'Yeşiller', 380, 200, a1, 64); B_etiketZemin(ctx, 'Maviler', 1500, 200, a2, 64);
     etiket(ctx, 'Yeşiller', 380, 200, a1, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); etiket(ctx, 'Maviler', 1500, 200, a2, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); } });
 
@@ -159,11 +160,11 @@ pf('P019b', (R, st) => { const t = st.t, s = ey(st, 'sahneyi', .8), k = ey(st, '
   [[0, { x: 960, y: 560, z: 1.15 }], ['@sahneyi', { x: 960, y: 560, z: 1.12 }], ['@tarihci', { x: 860, y: 540, z: .86 }, E.out3], [1, { x: 860, y: 540, z: .82 }]]);
 
 // P020 (ayrıntı): kodeks sayfası yakından; belge zemininde üç kızın kesikleri; `çağdaşı`nda kalem sol kenarda kısa satır yazar (ortanca kızın hizasında durur); `nefret`te mürekkep damlası düşer, yayılır
-pf('P020', (R, st) => { const t = st.t, c = ey(st, 'cagdasi', 1.0, E.lin), n = ey(st, 'nefret', .9);
+pf('P020', (R, st) => { const t = st.t, c = ey(st, 'cagdasi', 1.0, E.lin), n = /^ekle F06/.test(window.WARP_AD || '') ? 0 : ey(st, 'nefret', .9);   /* yeniden kurgu: F06'ya araya girerken mürekkep damlası yok (yalnız satırlar ve kalem) */
   R.havuz(900, 480, 1200, { kar: .45, isi: .12, renk: '255,222,170' });
   R.kat(0, .5, 0); SAYFA.zemin(R, 140, 60, 1640, 960, 1, { v: .84 });
   R.kat(1, .6, .3); for (let i = 0; i < 9; i++) SAYFA.satir(R, 260, 160 + i * 56, 380 + (i * 97 % 260), 1, .3);   // okunmaz eski satırlar
-  R.kat(2, .8, .6); R.kisi({ ...KIZ, x: 900, y: 760 + .3 * 300 * .6, boy: 300, f: 1, poz: 'otur', golge: false, oturak: false }); dizKarin(R, 1320, 822, 210, -1, t); B_kizDur(R, { x: 1110, y: 822, boy: 420, f: -1, poz: 'dur', kurd: 1.5 });   /* P019b ile aynı kesik: düz koyu etek (Neon v6: kesmede pilili çizgiye geçiyordu) */   // ortada; kesikte de kurdele (merkez)   // kesikler (mor yok: sayfadaki kesik)
+  if (!/^ekle F06/.test(window.WARP_AD || '')) { R.kat(2, .8, .6); R.kisi({ ...KIZ, x: 900, y: 760 + .3 * 300 * .6, boy: 300, f: 1, poz: 'otur', golge: false, oturak: false }); dizKarin(R, 1320, 822, 210, -1, t); B_kizDur(R, { x: 1110, y: 822, boy: 420, f: -1, poz: 'dur', kurd: 1.5 }); }   /* yeniden kurgu: F06'ya araya girerken kızlar yok (merkez) */ /* P019b ile aynı kesik: düz koyu etek (Neon v6: kesmede pilili çizgiye geçiyordu) */   // ortada; kesikte de kurdele (merkez)   // kesikler (mor yok: sayfadaki kesik)
   R.kat(3, 1, .8); SAYFA.kodeksKenar(R, 140, 60, 960, t, { w: 140 });
   // `çağdaşı`: kısa satır, ortanca kızın kesiğinin hizasında durur
   R.kat(4, 1, .9); SAYFA.satir(R, 300, 640, 420 + 400 * c, 1, .14); if (c < 1) SAYFA.kalem(R, 300 + 420 + 400 * c, 636, { L: 420, a: -.9 });   /* P019b'nin yazdığı satırdan sürer */ else if (c >= 1 && n <= 0) SAYFA.kalem(R, 1120, 636 - 20 * Math.sin(t * 2), { L: 420, a: -.9 });   /* satır ve damla ortadaki Theodora'nın hizasında (Neon v2) */

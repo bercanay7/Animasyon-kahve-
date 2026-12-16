@@ -275,6 +275,14 @@
       "kaynak": "K19"
     },
     {
+      "id": "Y2",
+      "bolum": "Yeni cümleler (yeniden kurgu)",
+      "soru": null,
+      "tts": "Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor.",
+      "alt": "Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor.",
+      "kaynak": "K17, K19, K58"
+    },
+    {
       "id": "D09",
       "bolum": "Jüstinyen",
       "soru": null,
@@ -289,6 +297,14 @@
       "tts": "Kumda oturan kız artık imparatoriçe. Hipodrom'daki imparator locası kocasının.",
       "alt": "Kumda oturan kız artık imparatoriçe. Hipodrom'daki imparator locası kocasının.",
       "kaynak": "K35"
+    },
+    {
+      "id": "Y3",
+      "bolum": "Yeni cümleler (yeniden kurgu)",
+      "soru": null,
+      "tts": "Yeniden beş yüz otuz iki. Geçidin öbür ucundaki oda.",
+      "alt": "Yeniden 532. Geçidin öbür ucundaki oda.",
+      "kaynak": "K08, K35"
     },
     {
       "id": "E01",

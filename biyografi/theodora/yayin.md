@@ -1,6 +1,6 @@
 # Yayın talimatı: Theodora ve Nika isyanı (uzun video, biyografi serisinin ilk bölümü)
 
-13 Aralık 2026. Film 10:44,0 (644,0 sn); görüntü ve ses kilitli. Yükleme YouTube Studio'da bilgisayardan yapılır.
+16 Aralık 2026, **yeniden kurgu** (`YENIDEN_KURGU.md`): film 9:10,1 (550,1 sn). Eski teslim (10:44,0, 13/15 Aralık) yedek. Yükleme YouTube Studio'da bilgisayardan yapılır.
 
 ## Zamanlama (Europe/Istanbul)
 - **Yayın tarihi: 4 Ocak 2027 pazartesi, 18:00** (kullanıcının kararı, 13 Aralık; önce 5 Ocak salı seçilmişti; Lale 2 Ocak'tan 48 saat sonra, Lale'nin 48. saati yayından önce alınır; ikinci seri 7 Ocak'ta, 72 saat sonra).
@@ -15,7 +15,11 @@
 | `teslim/…mp4` _(render ajanından)_ | YouTube'a yüklenecek dosya. 1920×1080, 30 fps, H.264 + AAC, BT.709, ses dili etiketi Türkçe |
 | `kapak/kapak_A.jpg` | Kapak A, "SÖZ ONDA" (vurgu "ONDA", mor): konsey odası, sağda mor mantolu Theodora, solda tahtta Jüstinyen ve ona dönük iki danışman. Vaat filmde: mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`) |
 | `kapak/kapak_B.jpg` | Kapak B v5, "SARAY / KALDI" (vurgu "KALDI", mor): tepeden ıssız Hipodrom kumu ve üç kontursuz koyu beden izi; sağda pencerede mor Theodora izlere bakıyor. Vaat filmde: `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7 |
-| `yayin/theodora.tr.srt` | Türkçe altyazı (172 öbek; denetim aşağıda) |
+| `yayin/theodora.tr.srt` | Türkçe altyazı (yeniden kurgu: 150 öbek, 16 Aralık; denetim §8) |
+| `kapak/test/kapak_1_bir_gunde_30000.jpg` | **Kapak 1 (yeniden kurgu, kilit 16 Aralık; `kapak/test/KILIT.md`): "BİR GÜNDE / 30.000+"**: Hipodrom kapısından giren askerler. Sayı Prokopios'un "otuz binden fazla"sı ("+" bu yüzden; açıklamada kaynak adıyla). Vaat filmde: "Gün bitmeden Hipodrom'da on binlerce kişi ölecek." 0:16,8 (`binlerce` 0:18,7); "otuz binden fazla" H10'da 5:40,6; askerlerin Hipodrom'a girişi H bölümünde (Ölüm Kapısı 5:29,4) |
+| `kapak/test/kapak_2_kacmayi_reddetti.jpg` | **Kapak 2: "KAÇMAYI / REDDETTİ"**: mozaik yüz ve yangın (kamu malı Ravenna mozaiği, hale kadraj dışı). Vaat filmde: konuşma "kaçmanın zamanı değil" 3:53,7; mozaik yüz 7:52 (P138) |
+| `kapak/test/kapak_3_biri_kacacakti.jpg` | **Kapak 3: "BİRİ / KAÇACAKTI"**: Jüstinyen ve Theodora, gemi ve yangın. Vaat filmde: konsey odası, tahtta imparator, pencerede gemi ve yanan şehir 0:05 (P003); konsey 2:34–2:45 ve 3:42 sonrası |
+| _(eski)_ | Aşağıdaki A, B, C, M, K satırları eski teslimin; yeniden kurguda kullanılmıyor (eski M/K testi "KAÇIŞ / HAZIRDI" düştü). |
 
 | `kapak/kapak_C.jpg` | **Kapak C (15 Aralık, merkez), "KAÇMADI"** (tek sözcük, fildişi): limanda yelkenli kaçış gemileri, arkada yanan şehir (tek sıcak odak), sağda sırtı dönük mor Theodora şehre bakıyor. Vaat filmde: "Şehir beş gündür yanıyor." 0:00 (P001), "İmparatorun gemileri hazır." 0:02,7 (P002), Theodora 0:13,7. Neden: önerilenlerde TO %1,58 (168×94); "SÖZ ONDA" küçük boyda şifreli, A iki odaklı; C tek odak (odak.py), Neon 168 px okuması ve üç simge düzeltmesi (gemi=haç/darağacı, baş kenar ışığı=hale, alev=selvi) |
 
@@ -70,7 +74,7 @@ Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes A
 
 **Riskler:**
 - **D6 (art arda aynı kalıp):** Stanford ("Gardiyan Olsan Zalim Olur muydun?", 31 Aralık) ve Lale ("Herkes Alıyorsa Alır mısın?", 2 Ocak) aynı aileden. `baslik_kapak.md` "Kalır mıydın" ile Lale'yi aynı kalıp saymıştı; "Biner miydin" de öyle. Yayın tarihi verilince **hemen önceki uzun videonun başlığı** kontrol edilir; kişisel "…mıydın/…mısın?" ise yedek (2) kullanılır. Araya başka kalıpta bir video giriyorsa (ör. ikinci serinin bölümü) seçilen kalır.
-- Ayasofya adı filmde ilk kez **3:55** (E10 `eski Ayasofya'yı`, 3:55,2–3:56,2; ekranda ESKİ AYASOFYA etiketi). Merkezin 7(b) kararındaki P001 etiketi filmde yok (`test/film/sahne_e.js`: etiket yalnız P058'de). Kancada yanan şehir 0:00'da, adsız. 48. saatte eğri 0:30–3:55 arası bu gözle okunur.
+- Ayasofya adı filmde ilk kez **1:22** (yeniden kurgu; E10 `eski Ayasofya'yı`, ekranda ESKİ AYASOFYA etiketi; eski teslimde 3:55). Merkezin 7(b) kararındaki P001 etiketi filmde yok (`test/film/sahne_e.js`: etiket yalnız P058'de). Kancada yanan şehir 0:00'da, adsız. 48. saatte eğri 0:30–1:22 arası bu gözle okunur.
 
 ### Kapak yazısıyla çakışma (kapak ajanına)
 - Seçilen başlık + **A "SÖZ ONDA"**: ortak sözcük yok. ✓
@@ -80,20 +84,19 @@ Neden değişti: hemen önceki uzun video Lale ("Lale Çılgınlığı: Herkes A
 ## 2. Açıklama (Studio'ya olduğu gibi yapıştırılır)
 
 ```
-532'deki Nika isyanında eski Ayasofya yanıp kömürleşmiş bir yıkıntıya dönmüştü; İmparator Jüstinyen'in gemileri kaçış için hazırdı ve sarayda bir kadın söz aldı: İmparatoriçe Theodora. Bu video, Hipodrom'un kumunda yalvaran üç kızdan biri olarak başlayan bir hayatın ve 18 Ocak 532'de o kumda ölenlerin hikâyesi. Theodora'yı bize anlatan tek adam Prokopios: bir kitabında onu kahraman, gizli kitabında iblis yapıyor. Videonun sorusu senin sorun: kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?
+532'deki Nika isyanında eski Ayasofya yanıp kömürleşmiş bir yıkıntıya dönmüştü; İmparator Jüstinyen'in gemileri kaçış için hazırdı ve sarayda bir kadın söz aldı: İmparatoriçe Theodora. Bu video, Hipodrom'un kumunda yalvaran üç kızdan biri olarak başlayan bir hayatın ve 18 Ocak 532'de o kumda ölenlerin hikâyesi; Prokopios'a göre o gün otuz binden fazla kişi öldü. Theodora'yı bize anlatan tek adam Prokopios: bir kitabında onu kahraman, gizli kitabında iblis yapıyor. Videonun sorusu senin sorun: kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?
 
 0:00 532: Gemiler hazır
-0:25 Theodora'nın çocukluğu: Hipodrom'da üç kız
-1:16 Sahne yılları
-1:55 Jüstinyen ve Theodora'nın evliliği
-3:04 Nika isyanı nasıl başladı?
-4:24 Hypatios imparator ilan ediliyor
-5:07 Theodora'nın konuşması: "Hükümdarlık güzel bir kefendir"
-6:17 Hipodrom katliamı
-7:34 Bugünkü Ayasofya'nın yapımı (532–537)
-7:57 Prokopios'un Gizli Tarih'i
-9:36 Kefen sözünün kökeni
-10:13 Kapanış: Sultanahmet'in altındaki kum
+0:26 Nika isyanı nasıl başladı?
+1:51 Hypatios imparator ilan ediliyor
+2:34 Sarayda konsey: kalmak mı, kaçmak mı?
+2:45 Theodora kimdi? Hipodrom'da üç kız
+3:40 Theodora'nın konuşması: "Hükümdarlık güzel bir kefendir"
+4:43 Hipodrom katliamı
+6:00 Bugünkü Ayasofya'nın yapımı (532–537)
+6:23 Prokopios'un Gizli Tarih'i
+8:02 Kefen sözünün kökeni
+8:39 Kapanış: Sultanahmet'in altındaki kum
 
 Kanalda ayrıca: Aristoteles Kaçtı. Sokrates Kalmıştı. →
 
@@ -114,6 +117,8 @@ Kaynaklar:
 
 Not: Theodora'nın kendi kaleminden bir satır yok; onu en çok Prokopios'tan tanıyoruz. Saraydaki konuşmayı da Prokopios aktarıyor ve büyük olasılıkla o odada değildi; tarihçilerin çoğu konuşmayı onun yazdığı bir retorik parça sayar. Gizli Tarih'teki çocukluk ve sahne yılları tek ve düşmanca bir kaynaktan geliyor; videoda "Prokopios'a göre" diye verildi. Ölü sayısı sayım değil: Prokopios otuz binden fazla der, başka kronikler 35.000–50.000 yazar. Tarihler Jülyen takvimine göre. Video 532'deki olayları ve 537'de açılan binayı anlatıyor; bugünkü yapı hakkında hüküm vermiyor.
 
+Hipodrom'un kapasitesi bir tahmindir; kaynaklarda yaklaşık 100.000 diye geçer.
+
 Canlandırma: Bazı ara sahneler kaynakta geçmez ama kaynakla çelişmez: konseyde Theodora'nın ışığa adım atması ve odadakilerin ona dönmesi, limanda bekleyen gemiler, Belisarius'un yıkıntılar arasındaki yürüyüşü, kapanıştaki kumda oturan kız ve gece limanı. Kişilerin yüzü çizilmedi; Ravenna mozaiği fotoğrafla değil kendi kâğıt çizimimizle anıldı.
 
 Yapım: Animasyon kodla çizildi (arşiv kolajı: katmanlı kâğıt, koyu siluet; tek renk Theodora'nın moru). Müzik ve efektler kanal için özgün olarak üretildi. Anlatım: Emrullah (ElevenLabs yapay zekâ sesi).
@@ -123,7 +128,7 @@ Yapım: Animasyon kodla çizildi (arşiv kolajı: katmanlı kâğıt, koyu silue
 
 Notlar:
 - İlk cümle ana arama ifadesini ("Nika isyanı") ve kapıyı ("Ayasofya") taşır; "Jüstinyen", "İmparatoriçe Theodora", "Hipodrom" ilk paragrafta. Anlatımda "Nika!" 3:49'da, Ayasofya 3:55'te ve 7:48'de geçer.
-- Bölüm damgaları gerçek plan başlarından (`zaman/film.json`), aşağı yuvarlandı; her biri ≥ 10 sn ve ilki 0:00 (YouTube şartı).
+- Bölüm damgaları (yeniden kurgu, 16 Aralık) yeni `timeline.js`'teki bölüm ilk cümlesinin başından 0,2 sn önce (plan kesmesi), aşağı yuvarlandı; her biri ≥ 10 sn ve ilki 0:00 (YouTube şartı).
 - "Kanalda ayrıca" satırının sonuna Aristoteles videosunun adresi yapıştırılır (bitiş ekranı öğesiyle aynı).
 - Hashtag'lerde "#Ayasofya" bilerek yok: başlığın üstünde görünür ve bugünkü tartışmanın akışına bağlar.
 
@@ -137,7 +142,7 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 2. **Ayrıntılar:**
    - Başlık: `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi` (§1).
    - Açıklama: §2'deki kod bloğunun tamamı (ilk damga 0:00).
-   - Küçük resim: `kapak/kapak_M.jpg` (mozaik yüz). **Test ve karşılaştır** ile ikinci `kapak/kapak_K.jpg` (yüzsüz, aynı yazı) (16 Aralık, kullanıcının kararı; C, B, A yedek). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
+   - Küçük resim: `kapak/test/kapak_1_bir_gunde_30000.jpg`. **Test ve karşılaştır** ile üç kapak: 1, `kapak/test/kapak_2_kacmayi_reddetti.jpg` ve `kapak/test/kapak_3_biri_kacacakti.jpg` (16 Aralık kilidi, `kapak/test/KILIT.md`). Test sürerken başlık değiştirilmez; kazananı izlenme süresi payı seçer.
    - Oynatma listesi: **"Tarihin Dönüm Noktaları"**. (Biyografi serisi için ayrı liste açılırsa ona da eklenir; kullanıcının kararı.)
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (§3), **video dili Türkçe**, altyazı sertifikası yok, kategori Eğitim.
@@ -148,8 +153,8 @@ nika isyanı, theodora, imparatoriçe theodora, jüstinyen, ayasofya, eski ayaso
 4. **Görünürlük:** Planla → _(tarih merkezden)_ 18:00 (GMT+3).
 
 ## 5. Bitiş ekranı
-- **Süre:** 10:31,6 → 10:44,0 (12,4 sn). Anlatım L04 "…sen gemiye biner miydin?" 10:31,6'da biter; SRT'nin son öbeği 10:31,9'da kapanır, sonrasında altyazı yok.
-- **Son kare (P150b, geniş, 10:31,9'dan):** gece limanı. Gemiler kıyıda, yelkenler sarılı; 10:34 civarında son gemi fenerinin ışığı suya düşer (P150b'nin tek sözcüksüz eylemi). Ekranda yazı yok. **Sağ üst çeyrek boş ve koyu (gece göğü):** iki öğe orada, üst üste; fenerin ışığını ve gemileri kapatmasın.
+- **Süre (yeniden kurgu):** 8:57,7 → 9:10,1 (12,4 sn). Anlatım L04 "…sen gemiye biner miydin?" 8:57,7'de biter; SRT'nin son öbeği 8:58,0'da kapanır, sonrasında altyazı yok. _(Eski teslim: 10:31,6 → 10:44,0.)_
+- **Son kare (P150b, geniş, 8:58'den; eski teslimde 10:31,9):** gece limanı. Gemiler kıyıda, yelkenler sarılı; 9:00 civarında son gemi fenerinin ışığı suya düşer (P150b'nin tek sözcüksüz eylemi). Ekranda yazı yok. **Sağ üst çeyrek boş ve koyu (gece göğü):** iki öğe orada, üst üste; fenerin ışığını ve gemileri kapatmasın.
 - **Öğe 1, belirli video: "Aristoteles Kaçtı. Sokrates Kalmıştı."** Anlatım bir video adı vermiyor; bu yüzden filmin son sorusunun aynası seçildi: biri kaçtı, biri kaldı. Theodora'nın "kaçmanın zamanı değil"i ile Sokrates'in kalışı aynı soruyu soruyor. (Seçenek: aynı şeritten komşu video, Lale Çılgınlığı. Merkez seçer.)
 - **Öğe 2, oynatma listesi: "Tarihin Dönüm Noktaları".**
 - **Karar (kullanıcı ve merkez, 13 Aralık):** büyük öğe "Aristoteles Kaçtı. Sokrates Kalmıştı." (25 Aralık'ta yayında), ikinci öğe Tarihin Dönüm Noktaları listesi.
@@ -171,13 +176,16 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 - Ekrandaki bağırış "HYPATIOS!" (merkez kararı: büyük harfte yabancı ad, noktasız I); anlatımda okunuş "Hipatyos". Yazım sorusu gelirse bu.
 
 ## 7. Kapak testi
+- **Yeniden kurgu (kilit 16 Aralık, `kapak/test/KILIT.md`): üç kapaklı Test ve karşılaştır: 1 "BİR GÜNDE / 30.000+" (askerler) / 2 "KAÇMAYI / REDDETTİ" (mozaik yüz) / 3 "BİRİ / KAÇACAKTI" (Jüstinyen ve Theodora).** Başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`; kapak yazıları başlıkla ortak kök taşımıyor (teslim_denetimi). İlk 5 sn: kapak 3'ün konsey odası ve gemisi 0:05'te; kapak 1'in vaadi kancada 0:16,8 ("on binlerce kişi ölecek"), merkezin kararıyla filmde değişiklik yok. Tahmin TH7 (`analiz/tahminler.md`). Aşağısı eski testlerin kaydı.
 - **Test ve karşılaştır (15 Aralık güncellemesi): C `kapak/kapak_C.jpg` "KAÇMADI" (karar) / B "SARAY / KALDI" (bedel).** Aşağıdaki 13 Aralık kilidinde A yerine C.
 - **Test ve karşılaştır (eski kilit 13 Aralık; başlık sabit `532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi`):** A `kapak/kapak_A.jpg` "SÖZ ONDA" (iktidar ve karar: konsey odası, mor Theodora) / B `kapak/kapak_B.jpg` v5 "SARAY / KALDI" (bedel: Hipodrom kumundaki izler, pencerede Theodora). İki uzak vaat; Gılgamış ve Dorian'daki aynı sahne eşitliğinden kaçınmak için (`kapak/baslik_kapak.md` §5).
 - Vaatlerin ödendiği an (gerçek seslendirme): B `sarayda` 0:05,3, `Theodora` 0:13,7, `Hipodrom'da` 0:17,7; A mor manto 0:07,7 (`Bir`), danışmanlar dönüyor 0:08,2 (`söz`). B'nin "saray" vaadi 0:05,3'te, bedel (Hipodrom) 0:17,7'de karşılanıyor.
 - **48. saat kuralı** (`baslik_kapak.md` §6): TO < %2 ise test durur, önde olan kapak kalır; C (ya da A) öndeyse başlık yedek 2'ye ("Gemiye Biner miydin?" C ile aynı vaadi taşır), B öndeyse 3 numaraya ("Maviler ve Yeşiller Aynı Kelimeyi Bağırdı") döner. TO ≥ %2 ise paket değişmez.
 - **Tahminler** (merkez yayından önce `analiz/tahminler.md`'ye yazar; öneri): 48. saat TO ≥ %2,8 (son 5 çizgisi); kapak testinde bir kolun payı ≥ %60; 7. gün 0:30 ≥ %63.
 
-## 8. SRT denetimi (13 Aralık)
+## 8. SRT denetimi
+**Yeniden kurgu (16 Aralık, `tools/srt_yeniden.py`):** kilitli 172 öbek sözcük sözcük yeni zamana taşındı; çıkan cümlelerin 28 öbeği düştü, Y2 (4) ve Y3 (2) için 6 öbek yazıldı → **150 öbek**, 0:00,56 → 8:58,03. Kurallar aynı (ilk sözcüğün başı, son sözcük + 0,3 sn, aradaki ≥ 0,05 sn); 42 karakter / 2 satır ihlali yok, 0,5 sn altı öbek yok; en hızlı üç öbek 18,7 / 18,5 / 17,3 kar/sn (eski listedeki aynı üç cümle). "Hypatios!" öbeği 2:07,6'da. Aşağısı eski teslimin denetimi.
+
 - 172 öbek, 0:00,56 → 10:31,88. Metin `senaryo.json` `alt` alanından, zamanlar `timeline.js` WORDS'ten (her öbek ilk sözcüğün `s`'inde başlar, son sözcüğün `e`'sinden 0,3 sn sonra biter; sonraki öbekle arasında ≥ 0,05 sn).
 - Bütün `alt` cümleleri SRT'de, sırası ve yazımı aynı (birleştirilmiş metin `alt` ile birebir eşit). [calmly] vb. etiket yok. Çakışma, sıfır ya da eksi süre yok. Bitiş beklemesinde (10:31,63 sonrası) öbek yok.
 - En uzun satır 42 karakter; her öbek en çok 2 satır.
@@ -189,9 +197,9 @@ Konuşmanın aslı ve "kefen" sözünün kökeni hakkında bizim bulmadığımı
 ## 9. Yayın öncesi kontrol listesi
 - [ ] Hemen önceki uzun videonun başlık kalıbı kontrol edildi (D6); başlık 1 ya da yedek 2 seçildi.
 - [ ] Video dili ve **ses dili etiketi Türkçe** (dosyada ve Studio'da).
-- [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 4:40 (Hypatios!) ve 10:31 (son soru) bakıldı.
-- [ ] Kapak M küçük resim, "Test ve karşılaştır"da K ikinci (16 Aralık); başlık + kapak yazısı sözcük tekrarı yok (B "SARAY / KALDI" v5).
-- [ ] Bitiş ekranı 10:31,6–10:44,0; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
+- [ ] `yayin/theodora.tr.srt` "Zamanlamalı" olarak yüklendi; önizlemede 2:07 (Hypatios!) ve 8:57 (son soru) bakıldı.
+- [ ] Kapak 1 küçük resim; "Test ve karşılaştır"da üç kapak (1, 2, 3; `kapak/test/`); başlık + kapak yazısı sözcük tekrarı yok.
+- [ ] Bitiş ekranı 8:57,7–9:10,1; iki öğe sağ üst çeyrekte; Aristoteles videosu ve "Tarihin Dönüm Noktaları".
 - [ ] Açıklamadaki "Kanalda ayrıca" satırına adres yapıştırıldı.
 - [ ] Oynatma listesi "Tarihin Dönüm Noktaları".
 - [ ] "Değiştirilmiş içerik": Hayır; kategori Eğitim; çocuklara özel değil.

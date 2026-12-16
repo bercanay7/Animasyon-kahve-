@@ -9,5 +9,8 @@
  "SIKISTIR_ORAN": 3.0,
  "ONE_NIKA_DB": 15.0,
  "ONE_KORO_DB": 3.0,
- "ODA_TONU_DB": -55.0
+ "ODA_TONU_DB": -55.0,
+ "VO_KAZANC": {
+  "G05": -2.0
+ }
 }

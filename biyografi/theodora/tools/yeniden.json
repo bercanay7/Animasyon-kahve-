@@ -1,0 +1,108 @@
+{
+ "_not": "Yeniden kurgu (16 Aralık) için zaman eşlemesi tarifleri (tools/yeniden_diz.py). 'yeni': yeni cümle → eski film pencereleri ('pay' süre oranı; plan ya da cümle başından 'ofs'). 'ekle': yeni sözcükte eski filmin başka bir anı (hız 1). 'etiket': ekran etiketi (yeni zaman, y < 880).",
+ "yeni": {
+  "Y2": [
+   {
+    "plan": "P023",
+    "ofs": 0.2,
+    "kelime": "kız"
+   },
+   {
+    "plan": "P029",
+    "ofs": 0.0,
+    "kelime": "imparatorun"
+   },
+   {
+    "plan": "P041",
+    "ofs": 0.0,
+    "kelime": "ama"
+   },
+   {
+    "plan": "P037",
+    "ofs": 3.0,
+    "kelime": "sahne"
+   },
+   {
+    "plan": "P040",
+    "ofs": 0.0,
+    "kelime": "yasa",
+    "_not": "kapalı kapı (P037) → açık kapı (P040): aynı çerçevede eşleşen kesme, ölçek bilerek aynı"
+   }
+  ],
+  "Y3": [
+   {
+    "plan": "P076",
+    "ofs": 2.0,
+    "kelime": "yeniden"
+   }
+  ]
+ },
+ "ekle": [
+  {
+   "cue": "F06",
+   "kelime": "prokopyos",
+   "once": 0.6,
+   "sure": 2.6,
+   "eski": {
+    "plan": "P020",
+    "ofs": 0.2
+   },
+   "_not": "Prokopios'a göre: tarihçinin kalemi ve satırları (B09'un planı P020; kızlar bu kullanımda gizli: test/film/sahne_b.js WARP_AD); Neon: ≥ 2,5 sn"
+  },
+  {
+   "cue": "B01",
+   "kelime": "oturuyor",
+   "once": -0.25,
+   "sure": 1.15,
+   "eski": {
+    "plan": "P011",
+    "ofs": 0.0
+   },
+   "_not": "B02 çıktı: kızların çelenkli yakın planı (P011) P010 orta → P012 orta arasında ölçek kırar"
+  }
+ ],
+ "etiket": [
+  {
+   "cue": "E08",
+   "kelime": "imparator",
+   "sure": 2.0,
+   "metin": "Jüstinyen",
+   "alt": "imparator",
+   "x": 1230,
+   "y": 330,
+   "align": "right",
+   "_not": "merkez (animatik kapısı): etiket imparatorun locada sustuğu yakın planda (P053), figürün solunda"
+  },
+  {
+   "cue": "F06",
+   "ekle": 0,
+   "metin": "Prokopios",
+   "alt": "tarihçi, çağdaşı",
+   "x": 250,
+   "y": 640,
+   "align": "left"
+  },
+  {
+   "cue": "Y3",
+   "kelime": "yeniden",
+   "sure": 2.9,
+   "once": 0.05,
+   "metin": "18 Ocak 532",
+   "tip": "damga",
+   "x": 300,
+   "y": 150,
+   "_not": "527'den 532'ye dönüş: E01'in 'Ocak 532' damgasıyla aynı biçim (E_damga)"
+  },
+  {
+   "cue": "J01",
+   "kelime": "on",
+   "sure": 2.9,
+   "once": 0.15,
+   "metin": "532 – 548",
+   "tip": "damga",
+   "x": 330,
+   "y": 150,
+   "_not": "Neon: 537 ve BUGÜN damgalarından sonra '16 yıl' 537+16 okunabiliyor; doğrusu isyandan 16 yıl, 548 (doğru bilgi)"
+  }
+ ]
+}
