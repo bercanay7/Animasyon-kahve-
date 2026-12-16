@@ -9,6 +9,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Uzun video:** **19 Aralık 2026 cumartesi, 18:00** (3 Aralık son güncelleme: önce 16).
 - **Ölçüm:** 48. saat 21 Aralık 18:00, 7. gün 26 Aralık. Tahminler `tahminler.md` (SE1–SE3). Epiktetos'un 48. saat ölçümü bu video yayına girmeden alınır.
 
+> **16 Aralık ses düzeltmesi (Epiktetos dersi):** miks sabit kazanç + sınırlayıcı (loudnorm kuyruğu 4,8 dB yükseltiyordu); F10–F17 buhar yatağı çıktı, hamam buharı 8 dB alçak. Yeni kopyalar kullanıcıya gönderildi, eskilerinin yerine: YouTube 353 MiB (CRF 18), telefon 42 MiB; −14,2 LUFS, −1,9 dBTP; kuyruk 10,8 dB altta; Neon son 176 sn: temiz. Görüntü aynı.
+
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
@@ -29,7 +31,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## 1. Yükleme
 1. Dosya adı `seneca-kimdir.mp4` (ana arama ifadesi). **Oluştur → Video yükle**.
 2. **Ayrıntılar:**
-   - Başlık: `Seneca, Neron'u Neden Bırakamadı?`
+   - Başlık: `Neron Hocasına Ölmesini Emretti` (16 Aralık, kullanıcının kararı; önceki: "Seneca, Neron'u Neden Bırakamadı?")
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı.
    - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile ikinci olarak `kapak/B.jpg`. Test sürerken başlık değiştirilmez.
    - Oynatma listesi: **"Filozofların bedeli"**; ayrıca "Mitoloji ve Felsefe".

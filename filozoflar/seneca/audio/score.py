@@ -1586,8 +1586,8 @@ def buhar(t0, t1, vel=.05, swell_at=None):
     if swell_at is not None:
         g = .45 + .55 * np.clip((tt - (swell_at - t0)) / 3.0, 0, 1)
     y = np.stack([noise(n, 500, 7000, fs, 2), noise(n, 500, 7000, fs, 2)], 1)
-    y = lp(y, 5000, fs, 1)
-    place(FX, y * (mod * g * env_ar(n, fs, 2.0, 2.5))[:, None], t0, gain=vel)
+    y = lp(y, 3200, fs, 1)
+    place(FX, y * (mod * g * env_ar(n, fs, 2.0, min(4.0, (t1 - t0) / 3)))[:, None], t0, gain=vel)
 
 
 def damlalar(t0, t1, period=1.8, vel=.06):
@@ -1614,8 +1614,9 @@ def efektler():
     kapi(S('F04') - .5, 'ac', vel=.22)                                           # subay kapıda
     footsteps(W('F04', 'subay'), W('F04', 'subay') + 1.2, count=3, vel=.07)
     footsteps(S('F05') - .2, S('F05') + 1.3, count=3, vel=.08)                  # yüzbaşı
-    buhar(S('F10') + .5, S('F17'), vel=.025)                                    # buhar başlar, çok ince
-    buhar(S('F17') - .5, Se('F18') + 2.0, vel=.06, swell_at=W('F18', 'buharına'))
+    # 16 Aralık (Epiktetos dersi; Neon: 'kulak yoran sürekli hışırtı'): F10'dan F17'ye 50 sn'lik ince buhar yatağı çıktı;
+    # buhar yalnız hamam sahnesinde, 8 dB alçak ve daha yumuşak çıkışla.
+    buhar(S('F17') - .5, Se('F18') + 2.0, vel=.024, swell_at=W('F18', 'buharına'))
     damlalar(S('F17'), Se('F18') + 1.0, period=1.7, vel=.07)
     damlalar(S('F10') + 2.0, S('F17'), period=5.5, vel=.025)
     crowd(S('G01') - .2, W('G02', 'halk') - .3, vel=.045, att=.6, rel=1.0)     # söylenti

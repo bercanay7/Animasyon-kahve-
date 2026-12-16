@@ -7,3 +7,5 @@ GÖREV: Marcus Aurelius'un 7. günü (yayın 22 Aralık; 48. saat notu analiz/ a
 2. Eğriyi elde_tutma.py ile oku (filozoflar/marcus/marcus.tr.srt). MA1–MA3.
 3. Seri bütünü: beş bölümün oynatma listesi trafiği ve bitiş ekranı payı (Ş1–Ş2 ile karşılaştır).
 4. 48. saatle karşılaştır; kapak testi kesinleştiyse tahminler tablosu. Analiz dosyası, kanal/OLCUTLER_GECMIS.md.
+
+**Kalıcı kayıt (14 Aralık, merkez):** elde tutma eğrisinin ekran görüntüsünü ve `python3 araclar/analiz/elde_tutma.py ... --json` çıktısını depoya kaydet: `analiz/ekran/<video>-<48|7gun>/elde_tutma.png` ve `egri.json`. Ekran görüntüleri yalnız bu sohbette kalırsa kaybolur; video içi kurgu analizi (`analiz/2026-12-14-kurgu-temposu.md`) bu eğrilere dayanır.

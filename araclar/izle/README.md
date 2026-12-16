@@ -1,0 +1,62 @@
+# izle: videoyu Gemini 4 Neon'a izletmek (12 Aralık, deneme)
+
+Kullanıcının isteği: render kontrolünü kare kesmeden, videoyu bir izleyici gibi görüp duyan bir modelle yapmak.
+
+Yol: Antigravity CLI (`agy`, Google) + kullanıcının Google AI Pro girişi + **Gemini 4 Neon**. Video `read_file` ile çok kipli girdi olarak açılır: görüntü saniyede 1 kare, ses baştan sona.
+
+## Kullanım
+```
+araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini 4 Neon (High)"]
+```
+- Hazır istem: `istem_render.txt` (render kontrolü).
+- Yeni görev için istem dosyası yazılır: izleyici okuması, kanca okuması, bir sahnede ne anlaşıldığı vb.
+- Süre: 43 sn'lik Shorts ≈ 3 dk. Uzun videoda `IZLE_SURE` (sn) büyütülür.
+- Çıktı **iddiadır**: her bulgu karede (`ffmpeg -ss … -frames:v 1`) ya da ses düzeyinde doğrulanır.
+
+## Ne yakalar, ne kaçırır (kalibrasyon, Marcus Shorts'un bilerek bozulmuş kopyası)
+| Konulan hata | Neon (read_file) | Gemini 3.6 Flash (API, ücretsiz) |
+|---|---|---|
+| 20–23 sn donuk kare | buldu (20–22) | kaçırdı |
+| 30–32,5 sn sessizlik | buldu (30–32), kesilen kelimeyi de yazdı | kaçırdı |
+| Baştan sona 0,6 sn ses kayması | normal hızda kaçırdı; **4 kat yavaşlatınca 0,56–0,58 sn ölçtü** | kaçırdı |
+| (konulmamış) altyazıda AURELİUS, TYWİN LANNİSTER | **buldu**; merkez ve Fable kaçırmıştı | kaçırdı |
+| (konulmamış) 10 sn imza ile altyazı üst üste | **buldu** | — |
+
+**Carbon (aynı kopya, aynı istem):** donmayı, sessizliği, İ hatasını, imza çakışmasını buldu; 0,6 sn kaymayı yalnız 29–34 sn'de "altyazı ~0,8–1 sn önde" diye kısmen sezdi. Ama daha çok zayıf iddia getirdi (çadırda kan lekesi, hale, sancakta haç, selam, müzik sıçraması); karede bakılanlar ya çok küçük ya yok. Karar: render kontrolünde **Neon** birinci göz; **Carbon** son teslimde ikinci tarama (kayma ve simge için), iddiaları karede elenir.
+
+**Yavaşlatma (12 Aralık):** aynı bozuk kopyanın ilk 12 sn'si 4 kat yavaşlatılıp (`yavas.sh`, `istem_kayma.txt`) Neon'a verildi: 14 kelimede ses–karaoke farkını ölçtü, "ses yazının 0,56–0,58 sn gerisinde" dedi (konulan 0,6 sn). 1 kare/sn sınırı böyle aşılıyor; senkron kontrolü artık Neon'la da yapılabilir (kesitler 10–15 sn, K=4; 2 kat yavaşlatma 2 kare/sn).
+
+Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un işi değil: o, bizim ölçümümüzde kalır (kelime zamanları, `alt_bant.js`, sessizlik taraması).
+
+## Uzun döngüden dersler (Marcus Shorts, 6 tur, 12 Aralık)
+- İsabet: ~24 olgusal iddianın ~20'si karede doğrulandı (~%85). Yanıldığı yer küçük ayrıntı (harf, noktalama) ve kenarda ya da yatık metin.
+- İstem diyalog olarak yazılır: önceki turda neyin kabul, neyin ret edildiği gerekçesiyle verilir; "kalmadıysa 'kalmadı' de" cümlesi uydurma öneriyi keser.
+- Neon "hazır" deyince son tarama Carbon'la yapılır: Neon'un kendi bulduğu çerçeve çizgisi sorununu sonradan "kalmadı" diye geçti, Carbon yakaladı.
+- Yavaşlatma senkronda büyük sapmayı doğru yerde buluyor (TYWIN, 0,25–0,33 sn), tek sözcükte ±0,1 sn gürültülü: bulunan sapma ses dalgasıyla doğrulanıp yalnız orada düzeltilir.
+- Kod da verilirse (Sisifos deneyi) videoda görünmeyen kusuru koddan buluyor: `neon_cizim/RAPOR.md`.
+
+## Tuzaklar
+- Neon'a serbest bırakılırsa ffmpeg ile kare çıkarma yoluna giriyor ve yavaşlıyor (43 sn'lik Shorts 14 dk'da bitmedi). Betik bu yüzden `read_file` dışındaki yolu yasaklıyor.
+- YouTube bağlantısından izleyemiyor, yalnız sayfa metnini okuyor. Yayınlanmış videolar için mp4 gerekir.
+- Ücretsiz API anahtarında Neon ve Carbon'un kotası 0. API yolu (`generativelanguage.googleapis.com`, ağ sırrı Default ortamda) yalnız Flash'la çalışıyor; Pro üyelik API'ye geçmiyor.
+- Komutlar `--sandbox` içinde çalışıyor; izin listesi `agy_home/.gemini/antigravity-cli/settings.json`.
+
+## Kurulum (kap yeniden başlarsa)
+1. Resmî betik okunur ve kurulur (ikili SHA512 ile doğrulanıyor): `https://antigravity.google/cli/install.sh`, `--dir /tmp/claude-0/agy/agy_bin`.
+2. **Giriş:** `HOME=/tmp/claude-0/agy/agy_home agy login --no-browser`. Basılan bağlantı kullanıcıya verilir. Kullanıcının getirdiği tek kullanımlık kod beklenen sürecin girdisine yazılır (FIFO). Kod PKCE'li olduğu için doğrulayıcı olmadan işe yaramaz; şifre ya da kalıcı anahtar sohbete hiç yazdırılmaz.
+3. `agy login --status` → "Google AI Pro" görülmeli.
+- Giriş bilgisi depoya girmez (`/tmp/claude-0/agy/agy_home`).
+
+## Theodora turlarından (13 Aralık)
+- Neon hareketli kamerada (itme, paralaks) küme ya da figür **sayımında** yanılıyor: kanca v6'da "kümeler zıplıyor" dedi, kareler aynı yerde. Sayım ve konum iddiaları her zaman kare dizisiyle doğrulanır.
+- Aynı bulgu üç turda tekrar ederse çözüm değil yöntem değiştirilir (iz: oval → yırtık kenar → figür siluetinin boşluğu).
+- Kamera itmesi ya da figür hareketiyle görünür olan nesneyi "aniden beliriyor" sanıyor; yazı ile figür arasındaki mesafeyi (damga başa taşıyor) yanlış ölçebiliyor. Kanca v9'da iki bulgunun ikisi de böyle çıktı. Konum ve belirme iddiaları kare dizisiyle doğrulanır.
+- Döngü sayacı: kanca v8 ve v9 art arda iki temiz tur (doğrulanmış yeni bulgu yok) → kapandı. Dokuz tur, ~40 doğrulanmış bulgu (yarıdan fazlası simge ya da söz–görüntü).
+
+## Eval seti (13 Aralık)
+Cevabı bilinen 10 kısa klip (yanlış iddialar, doğru bulgu, konulan hata): `eval/README.md`. Model ya da istem değişince koşulur; isabet ve yanlış alarm `eval/sonuclar.md`'ye.
+
+## Dersler (16 Aralık 2026, Theodora teslim taraması)
+- **Uzun film tek parça gitmez:** 9 dakikalık 720p kopya 24 MB oldu ve Neon "omitted: unavailable" dedi. Film ~190 sn'lik parçalara bölünür (854 px, CRF 30, ses 64k; parça ≈ 4 MB), isteme "filmdeki N. saniyeden başlar, zamanları film zamanına çevir" notu eklenir.
+- **Carbon'un "anlatıcı sesinde bozulma, uzayan hece" bulguları tam 30 saniyenin katlarına düşüyorsa filmde değildir:** parçayı 13 sn kaydırıp yeniden dinlettik, "bozulmalar" yine 0:30, 1:00, 1:30… üstüne, başka kelimelere düştü. Carbon'un ses dilimleme izi. Ses bulgusu ancak kaydırılmış ikinci dinlemede aynı KELİMEDE çıkarsa bulgudur.
+- Carbon simge taramasında Neon'dan sıkı (eğilen memur sırasını o yakaladı); yazı ve damga "bozuk" iddiaları düşük çözünürlük kaynaklı olabilir, tam boy karede bakılır.

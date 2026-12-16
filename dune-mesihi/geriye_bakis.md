@@ -17,3 +17,9 @@ Bir günde K1'den K4'e (takvim 9 Aralık'a çekildi). Ayrıntı RAPOR.md'de; bur
 ## Ölçümde bakılacaklar
 - DM1 arama payı (film dalgası, 18–25 Aralık ikinci ölçüm), DM2 0:30, DM3 "İki okur" düşüşü.
 - Kapak testi: A (çelişki), B (ilk cümle), F (hüküm cümlesi): hangisi?
+
+## 48. saat (11 Aralık; `analiz/2026-12-11-dune-48saat.md`)
+- **Tanıtım listesi kaybettirdi:** 0:30–1:16'da dört kişi ve geçmiş sahnesiz sayıldı (kaçak, Fremenler, Chani, Stilgar, imparatoriçe): −21 puan / 46 sn. İlk sahnede (1:16, Stilgar ve tarih kayıtları) eğri düzleşti. Ders (aday): kişiler ilk perdede ekilsin, ama ilk sahnenin içinde.
+- **Okuyucu sahnesi tuttu:** Campbell'ın mektubu ve Herbert'in denemesi +4. Somut kuyruk tutar; beşinci video.
+- **Kısa ilk cümle yetmedi:** "Bu adam kör." ardından gelen iki noktalı ikinci cümleyle birlikte 0:10'da %70.
+- **"Dune" adı gösterimi açtı (5,4 B), tıklatmadı (%1,4):** ilgisiz, yarısı yabancı bir kitleye gitti.

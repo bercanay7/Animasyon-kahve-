@@ -17,3 +17,15 @@ Kullanıcının paylaştığı "Claude Code ile video" depoları incelendi (alt 
 3. **Çok düzlemli 2.5D paralaks:** katman katsayıları 0.35 / 0.7 / 1.4 (aralarında ≥2 kat), uzak katman solgun ve sisli, hareket bir noktada durur. Bulanıklık tam ekrana uygulanmaz (SwiftShader notu).
 
 Zaten elimizde olanlar: kayık baskı (`kafka`), halation (`mary-stuart/lib/film.js`). Shotcraft parametreleri sahte malzemeyle ayarlanmış; gerçek karede yeniden sınanır.
+
+## Gerçek ses efekti kütüphanesi: Sonniss GDC bundle (aday, 5 Aralık 2026; kullanıcının getirdiği gönderi)
+- Ne: Sonniss'in her yıl ücretsiz verdiği profesyonel ses efekti paketleri (WAV, sinema/oyun kalitesi; yıllara göre onlarca GB).
+- Lisans (ikinci el kaynaklara göre; **kullanmadan önce `lisans-kontrol` ile resmi lisans sayfası okunur**): ticari kullanım serbest, künye gerekmez, süresiz. Yasak: sesleri değiştirmeden yeniden yayımlamak, kendi malın gibi satmak, (2024'ten beri) yapay zekâ eğitimi.
+- Bizde nasıl: ham dosyalar **depoya girmez** (yeniden dağıtım yasağı + disk); yalnız kullanılan birkaç dosya video klasörünün ses ara dosyalarına, `.gitignore`'la. `araclar/ASSETS.md`'ye yıl, paket ve dosya adı yazılır.
+- Nerede denenir: sentez efektlerin zayıf kaldığı gerçek doku sesleri (deniz, rüzgâr, kalabalık, ayak, ahşap, metal). İlk aday: ikinci seri (Odysseia seçilirse deniz ve gemi), üslup kapısında sentez ile kör karşılaştırma.
+
+## Sinema dili başvurusu: Melies "Cinematic Techniques" (5–7 Aralık 2026; kullanıcının getirdiği bağlantı)
+- Ne: https://melies.co/cinematic-techniques. 13 başlık altında 424 teknik: kamera hareketi, çerçeve ve ölçek, açı, ışık, kompozisyon, kurgu, zaman, renk, atmosfer. Her madde 300–500 kelime: tanım, anlatıdaki işlevi, nasıl çalışır, ne zaman kullanılır, benzerleriyle farkı, filmlerden örnek, "sık yapılan hata". Giriş istemiyor.
+- Lisans belirtilmemiş, film örnekleri telifli kare. **Yalnız okunur;** metin ve görsel depoya kopyalanmaz. Yapay zekâ üretim promptları bizim işimize yaramaz.
+- Bizde nasıl: plan listesi yazılırken kelime dağarcığı. Her plana ölçek zaten yazılıyor; buradan kamera hareketi ve ışık adı da seçilir ("dolly zoom", "rim light", "match cut"). Kodla karşılığı olanlar öne alınır: parallax ve dolly (katmanlı 2.5B kamera), rack focus (bulanıklık geçişi), siluet ve kontur ışığı, match cut (biçim eşleştirme), J/L kesme (ses önden ya da arkadan). Önce "sık yapılan hata" bölümü okunur.
+- İlk kullanım: ikinci serinin ilk bölümünün K3 üslup kapısı; plan listesinde en az üç teknik adıyla ve hangi cümleye bağlandığıyla.

@@ -39,7 +39,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 2. **Ayrıntılar:**
    - Başlık: `Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı?`
    - Açıklama: `youtube.md` → "Açıklama" bölümünün tamamı (ilk satır 0:00 bölüm damgalarıyla).
-   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile `kapak/B.jpg` ve `kapak/C.jpg` (üç kapak). Test sürerken başlık değiştirilmez. Sonuçta üç kapağın izlenme süresi payı `analiz/tahminler.md` OY1'e yazılır.
+   - Küçük resim: `kapak/A.jpg`. **Test ve karşılaştır** ile `kapak/B.jpg` ve `kapak/C2.jpg` (üç kapak). **8 Aralık: C yerine C2** (aynı yazı ve büst; zemin David tablosunun duvarı, büstün arkasında silik "?", yazı hiç örtülmüyor; odak haritası tek odak, eski C iki odaklıydı). Studio'ya C yüklendiyse C2 ile değiştirilir. Test sürerken başlık değiştirilmez. Sonuçta üç kapağın izlenme süresi payı `analiz/tahminler.md` OY1'e yazılır.
    - Oynatma listesi: **"Filozofların bedeli"** (yeni liste; açıklaması: "Düşüncen sana neye mal olur? Her bölüm bir filozofun fikrini değil, o fikrin ona çıkardığı faturayı anlatır."). Ayrıca "Mitoloji ve Felsefe".
    - Kitle: "Hayır, çocuklara özel değil".
    - Daha fazla göster: etiketler (`youtube.md`), video dili Türkçe, kategori Eğitim.

@@ -1,0 +1,22 @@
+Türkçe yanıtla. Komut çalıştırma, dosya yazma; yalnız read_file ile oku.
+
+Daha önce bir animasyon kesitini izleyip sahne sahne analiz ve "nasıl kodlanır" tarifi yazdın: adim1_neon.md (bu klasörde). Şimdi gerçek kodu görüyorsun:
+- kod_ozeti.md: gerçek kodun özeti (önce bunu oku).
+- kod/: gerçek dosyalar. tartaros.js (tepe, kaya itme pushScene, adım üreteci gait, kaya kaçışı rockOver, yürüme walkScene), act5.js (ceza bölümü planları F1–F8), act0.js (açılış planları), film.js (çekim sistemi, geçişler, kamera, hareket bulanıklığı), core.js (easing, gürültü), props.js (kaya).
+
+Senin analizini kareyle ve kodla doğruladık. Sonuç:
+- Plan sınırları: 21 planının 17'si doğru. 0:14–0:18 (sen iki plan dedin) tek kesintisiz plan: kamera kayayı izleyerek açılıyor. 0:36–0:43 (iki plan dedin) de tek plan: kamera yukarı kayıp geri iniyor.
+- Kelime bağları (itti 0:50, kaydı 0:51, titredi 0:52, zirveye 0:53 kamera açılması; 100. YIL/1000. YIL) doğru.
+- Paralaks katsayıları (ay 0.15, uzak dağlar 0.3 ve ~0.5), 8 tabaka çizgisi, 14 noktalı tohumlu kaya, dönüş = yol/R, kelime zamanlı cue tablosu (Whisper), alt kare biriktirmeli hareket bulanıklığı: doğru tahmin.
+- Zayıf yan #9 (0:37 çift pozlama) DOĞRULANDI: aynı mekândaki iki plan arasına 0.4 sn saydam geçiş konmuş; iki kaya, iki ay görünüyor.
+- #6 (başlık kartı donuk) DOĞRULANDI: saniyede piksellerin yalnız %0.6'sı değişiyor.
+- #8 (mutlu? cümle bittikten sonra ~2 sn kalıyor, 1942 anlatımda yok) DOĞRULANDI.
+- #1 (0:02–0:03 donuk) YANLIŞ: kamera yaklaşıyor ve sarsıntı sönüyor, saniyede piksellerin %4–5'i değişiyor.
+- #12 (1:13 çift kaya) 30 kare/sn taramada BULUNAMADI; kaya döngüsü hızlı olduğu için 1 kare/sn örneklemede iki farklı konum görmüş olabilirsin.
+- #4 (kaya figürün içinden geçiyor) bilinçli: kodda figür yere kapanır, kollarla başını korur, kaya sırtından sekerek aşar (rockOver: prone, cover, squash). Ama 1 kare/sn'de bunun "içinden geçme" okunması kendi başına bir bulgu olabilir.
+- #11 (tepede figür ~3 sn aynı pozda) kısmen doğru: doğrulduktan sonra yalnız nefes/baş salınımı var.
+
+Senden istenen:
+1) Kod tarifinle gerçek kod arasındaki en önemli 5 farkı yaz: sen nasıl tahmin ettin, gerçekte nasıl, hangisi daha iyi ve neden. Özellikle: adım (gait) üretimi ve ayak kayması, kamera (senin önerdiğin üstel takip ile bizim t'nin saf fonksiyonu olan lerp/ramp), figürün çift geçişli siluet + destination-out kazıma tekniği, hareket bulanıklığı.
+2) Bu kodda gördüğün gerçek zayıflıklar (kod kalitesi, sürdürülebilirlik, performans, görsel sonuç). Satır ya da fonksiyon adıyla.
+3) Somut iyileştirme önerileri: en çok 6 madde, her biri "ne, nerede, beklenen etki". Belirlenimciliği bozan (duruma bağlı, kare sırasına bağlı) öneri verme: her kare t'den bağımsız çizilebilmeli (paralel render işçileri var).

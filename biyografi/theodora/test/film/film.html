@@ -1,0 +1,41 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Theodora: film animatiği</title>
+<link rel="stylesheet" href="../../../../stanford/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../../gorsel/lib/core.js"></script>
+<script src="../../../../araclar/hareket/hareket.js"></script>
+<script src="../../../gorsel/lib/kisi.js"></script>
+<script src="../../timeline.js"></script>
+<script src="../../zaman/planlar.js"></script>
+<script src="../../zaman/film.js"></script>
+<script src="../../../gorsel/lib/cekim.js"></script>
+<script src="../../../gorsel/lib/motor_kolaj.js"></script>
+<script>RESSAM = KOLAJ;</script>
+<script src="../../../gorsel/lib/setler.js"></script>
+<script>KOLAJ.VURGU = "rgb(124,58,150)";</script>
+<script src="../../lib/eklenti.js"></script>
+<script src="../kanca/sahne.js"></script>
+<script src="ortak.js"></script>
+<script src="sahne_b.js"></script>
+<script src="sahne_c.js"></script>
+<script src="sahne_d.js"></script>
+<script src="sahne_e.js"></script>
+<script src="sahne_f.js"></script>
+<script src="sahne_g.js"></script>
+<script src="sahne_h.js"></script>
+<script src="sahne_i.js"></script>
+<script src="sahne_j.js"></script>
+<script src="sahne_k.js"></script>
+<script>
+// ?bas=SN&son=SN: bölüm render'ı (render.js 0..DUR çizer; sayfa zamanı bas kadar kaydırır). Ses aynı aralıktan kesilir.
+kurCekim(document.getElementById('c'));
+(async () => { for (const f of ['400 40px "Bebas Neue"', 'italic 600 40px "Cormorant Garamond"', '600 40px "Cormorant Garamond"']) await document.fonts.load(f, 'AaĞğİıŞşÖöÜüÇç');
+  const V = '../../../gorsel/varlik/'; window.GORSEL = { gok: V + 'gok_gravur.jpg', harita: V + 'harita_yunanistan.jpg', yazi: V + 'yazi_ornegi.jpg', mozaik: V + 'mozaik_zemin.jpg', tas: V + 'mozaik_tas_altin.jpg' };
+  if (LEVHA_ACIK) for (const [k, v] of Object.entries(LEVHA_DOSYA)) window.GORSEL['lv_' + k] = '../../levha/x2/' + v;   // Banana açılış levhaları (P001–P014); ?levha=0 eski zemin
+  await Promise.all(Object.entries(window.GORSEL).map(([k, v]) => KOLAJ.gorselYukle(k, v)));
+  const q = new URLSearchParams(location.search), B = +(q.get('bas') || 0), S = +(q.get('son') || window.DUR);
+  const asil = window.renderAt, asilL = window.shotList; window.renderAt = t => asil(t + B); window.DUR = S - B;
+  // ölçüm araçları (planlar.js, olc.py) video zamanını görür: aralıktaki planlar, zamanlar B kadar geri
+  window.shotList = () => asilL().map(s => s.end <= s.at ? { ...s, end: S } : s).filter(s => s.end > B && s.at < S).map(s => ({ ...s, at: +(s.at - B).toFixed(3), end: +(Math.min(s.end, S) - B).toFixed(3), eylem: s.eylem.map(e => ({ ...e, at: e.at - B, t: +(e.t - B).toFixed(3) })) }));
+  window.READY = true; if (!q.has('render')) { const t0 = performance.now() / 1000; const loop = () => { renderAt((performance.now() / 1000 - t0) % window.DUR); requestAnimationFrame(loop); }; loop(); } })();
+</script></body></html>

@@ -1,0 +1,284 @@
+{
+ "DUR": 35.76,
+ "shots": [
+  {
+   "id": "Q1",
+   "at": 0,
+   "end": 4.26,
+   "olcek": "genis",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "pencere",
+     "at": "B01@sarayı",
+     "t": 0.72,
+     "roi": [
+      447,
+      502,
+      761,
+      60
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "damga",
+     "at": "B01@bin",
+     "t": 1.52,
+     "roi": [
+      100,
+      90,
+      520,
+      160
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q2",
+   "at": 4.26,
+   "end": 9.27,
+   "olcek": "orta",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "yaslan",
+     "at": "B01@yaşlanıyor",
+     "t": 6.08,
+     "roi": [
+      626,
+      268,
+      340,
+      408
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "golge",
+     "at": "B01@gençliğini",
+     "t": 7.2,
+     "roi": [
+      1137,
+      51,
+      478,
+      874
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "uzan",
+     "at": "B01@geri",
+     "t": 7.84,
+     "roi": [
+      715,
+      389,
+      323,
+      280
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q3",
+   "at": 9.27,
+   "end": 11.52,
+   "olcek": "genis",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "hekim",
+     "at": "B02@hekimi",
+     "t": 9.89,
+     "roi": [
+      781,
+      378,
+      301,
+      281
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q4",
+   "at": 11.52,
+   "end": 16.029,
+   "olcek": "ayrinti",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "yaz",
+     "at": "B02@yazıyor",
+     "t": 11.77,
+     "roi": [
+      511,
+      351,
+      472,
+      260
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "satir",
+     "at": "B02@üç",
+     "t": 13.41,
+     "roi": [
+      378,
+      220,
+      1022,
+      227
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "muhur",
+     "at": "B02@tarif#1",
+     "t": 15.05,
+     "roi": [
+      1006,
+      675,
+      291,
+      291
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q5",
+   "at": 16.029,
+   "end": 25.21,
+   "olcek": "orta",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "kork",
+     "at": "B03@korkuyor",
+     "t": 18.58,
+     "roi": [
+      532,
+      287,
+      329,
+      329
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "kapi",
+     "at": "B03@kızı",
+     "t": 19.78,
+     "roi": [
+      1116,
+      280,
+      312,
+      603
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "it",
+     "at": "B03@önce",
+     "t": 23.46,
+     "roi": [
+      732,
+      449,
+      410,
+      160
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q6",
+   "at": 25.21,
+   "end": 28.66,
+   "olcek": "yakin",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "bas",
+     "at": "B04@on",
+     "t": 25.91,
+     "roi": [
+      705,
+      123,
+      425,
+      425
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "adi",
+     "at": "B04@elina",
+     "t": 27.59,
+     "roi": [
+      621,
+      138,
+      318,
+      276
+     ],
+     "sabitKam": true
+    }
+   ]
+  },
+  {
+   "id": "Q7",
+   "at": 28.66,
+   "end": 35.76,
+   "olcek": "genis",
+   "tr": "cut",
+   "eylem": [
+    {
+     "ad": "ver",
+     "at": "B05@deniyor",
+     "t": 30.52,
+     "roi": [
+      719,
+      429,
+      335,
+      291
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "hafta",
+     "at": "B05@hafta",
+     "t": 32.12,
+     "roi": [
+      269,
+      169,
+      330,
+      433
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "yat",
+     "at": "B05@yatıyor",
+     "t": 33.24,
+     "roi": [
+      911,
+      495,
+      313,
+      313
+     ],
+     "sabitKam": true
+    },
+    {
+     "ad": "iyi",
+     "at": "B05@iyileşiyor",
+     "t": 34.4,
+     "roi": [
+      895,
+      477,
+      334,
+      375
+     ],
+     "sabitKam": true
+    }
+   ]
+  }
+ ]
+}

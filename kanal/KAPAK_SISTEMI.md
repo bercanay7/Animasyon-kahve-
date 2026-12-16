@@ -43,7 +43,25 @@ Kapak sistemi gösterim sorununun küçük bir parçasıdır. Tıklama oranı za
 ## Kapak hunisi (3 Aralık 2026; deneme, ilk video Aristoteles)
 Kullanıcı onayladı. Fikir şu: kapak çizmek ucuzladı ama tartışmak ucuzlamadı. İki taslak çizip aralarında karar vermek yerine çok taslak çizilir, ucuz testlerle elenir. Paketleme kanalın asıl darboğazı (Dorian: 3,9 B gösterim, TO %1,5). Trafik az olduğu için gerçek testte en çok 2–3 kapak ayrışır, bu yüzden eleme YouTube'dan önce yapılır.
 1. **8–10 kapak**, her biri ayrı bir vaatle (ayrı kelime, ayrı nesne ya da ayrı an), gerçek film karesinden. Kurallar 1–6 geçerli. Aynı vaadin iki yazılışı ayrı kapak sayılmaz.
-2. **Ucuz eleme**, test setiyle: 168×94 ve 120×68 küçültmede yazı okunuyor mu, odak haritasında (`araclar/kapak/odak.py`) tek odak var mı, rakip akışta (`rakip_akis.py`) ayrışıyor mu, simge ve kelime taraması temiz mi? Geçemeyen kapak elenir; elenme gerekçesi tek satırla `uretim_plani.md`'ye yazılır.
+2. **Ucuz eleme**, test setiyle: 168×94 ve 120×68 küçültmede yazı okunuyor mu, odak haritasında (`araclar/kapak/odak.py`) tek odak var mı, rakip akışta (`rakip_akis.py`) ayrışıyor mu, simge ve kelime taraması temiz mi? Türkçe harfler doğru mu (İ'nin noktası, Ş/Ç çengeli, Ğ şapkası; 120×68'de de seçiliyor mu; 7 Aralık, Avenox kapak defterinden: üretim aracı büyük İ'yi I gibi çizebiliyor)? Geçemeyen kapak elenir; elenme gerekçesi tek satırla `uretim_plani.md`'ye yazılır.
 3. **Üç kapak seçilir:** başkan ve Fable ayrı ayrı sıralar, gerekçesiyle. Fable'ın bulgusu yine iddiadır.
 4. **YouTube "Test ve karşılaştır"**: üç kapakla (YouTube üçe izin veriyor).
 - Bu bir **sapmadır** ("iki kapak taslağı" varsayılanından). Sınanabilir tahmini `analiz/tahminler.md` → KH1. Tutarsa varsayılan "huni" olur, tutmazsa iki taslağa dönülür.
+
+## Yeni biçim adayı: derinlik yazısı (8 Aralık 2026; kullanıcının getirdiği afiş örneklerinden)
+Kamu malı tablo ya da büst + dev yazı **figürün arkasında** (figür maskeyle yazının önüne alınır); isteğe göre gri + tek kırmızı vurgu.
+- **Yapılabilir:** David *Sokrates'in Ölümü* ile deneme yapıldı (maske `rembg`, `isnet-general-use`; kodu MIT; model lisansı ve araç `lisans-kontrol` ile üretimden önce kaydedilir; araç yalnız maske çıkarır, görsel kamu malı).
+- **Denemenin dersleri:** (1) yazının en çok üçte biri örtülür; Türkçe harfin ayırt edici parçası (Ç çengeli, İ noktası, Ğ şapkası) asla figürün arkasında kalmaz (denemede "KAÇMADI" "KACMADI" okundu); (2) kalabalık tablo küçük boyda tek odağı bozar; en iyi aday tek figür ya da büst (Sokrates C kapağı, Marcus büstü); (3) maskenin yarı saydam kenarları yazıyı hayalet gibi gösterir, maske eşiklenir.
+- **Büst sürümü (8 Aralık, Sokrates C yazısıyla, ölçüt örneği):** büst sağda, dev vurgu kelimesi solda; büstün arkasına yalnız noktalama girer (üç turda bulundu: kelimenin ortasını örtmek "KA..DI", son harfi örtmek "KAÇMAD" okutuyor). Yayındaki testte kullanılmadı.
+- **Kapak hunisinde bir aday olarak girer** (ikinci seriden; Odysseia'da kamu malı vazo resmi ya da gravür). Kural 1–6 ve test seti aynen geçerli.
+
+## Yerleşim menüsü: Vane kapak kataloğundan (8 Aralık 2026; kullanıcının getirdiği skill)
+Kaynak: github.com/VaneAi888/vane-gpt-image-skills, `skills/versatile-cover-designer/references/style-catalog.md` (MIT). Skill bir görsel üretim modeline fotoğraf düzenletiyor; **o yolu kullanmıyoruz** (görüntü kendi çizimimiz ya da kamu malı eser). Yalnız yerleşim fikirleri alındı, metin depoya kopyalanmadı; uygulanan yerleşim bizim kodumuz.
+Kapak hunisine aday olarak (16:9'a uyarlanır; kural 1–6, Türkçe harf ve küçük boy testi aynen):
+- **Heykel/büst arkasında dev işaret** (katalog 26 ve SCULPT örneği): dev harf ya da "?" büstün arkasında, okunacak yazı ayrı ve açıkta. Sokrates büst v2'de denendi.
+- **Dikey dar başlık** (17, 35): kenarda dikey tek kelime; yanında figür. Uzun Türkçe kelimede küçük boyda zayıf, kısa kelimeyle.
+- **Çapraz bölme çizgisi** (07, 94): kareyi bölen ince çizgi ya da renk bandı; iki an karşı karşıya (öncesi/sonrası).
+- **Büyük renk alanı + küçük görüntü** (12): tek renk zemin, küçük ama keskin nesne (Gılgamış ekmeği, Sokrates kâsesi).
+- **Yarı saydam dev harfler bütün karenin üstünde** (45): yalnız arka plan dokusu olarak; okunacak yazı ayrıca.
+- **Oyuk/kesik dev harf içinden görüntü** (75): harfin içinden tablo görünür (bkz. "1917", "ROMAN" örnekleri).
+Gerçek kişi + tanınan gerçek eser + bu yerleşimler: kullanıcının beğendiği "klas" C kapaklarının devamı.

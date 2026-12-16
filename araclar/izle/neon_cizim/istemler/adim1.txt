@@ -1,0 +1,29 @@
+GÖREV: Sahne sahne analiz ve "bu nasıl kodlanır" tarifi. Yanıtın tamamı Türkçe.
+
+Bu video, kodla (HTML Canvas 2D, JavaScript) çizilmiş animasyonlu bir YouTube videosunun 75 saniyelik kesitidir. Görsel üslup: antik Yunan siyah figürlü / kırmızı figürlü vazo resmi. İki parçadan oluşur:
+- 0:00–0:36 arası: videonun açılış kancası.
+- 0:36–1:15 arası: 4:07'den başlayan "ceza" bölümü (Tartaros, kaya, tepe). Bu iki parça arasında bir kesme var.
+
+1) PLAN LİSTESİ. Her plan (kesmeden kesmeye) için bir satır/blok yaz:
+   - zaman aralığı (kesit içindeki saniye),
+   - plan ölçeği (geniş/orta/yakın/ayrıntı),
+   - ne çiziliyor (figür, nesne, arka plan, yazı),
+   - katmanlar (arkadan öne: gök/zemin, tepe, figür, kaya, ön plan, doku/vinyet/grain vb.),
+   - kamera hareketi (yaklaşma, kaydırma, takip, sarsıntı; hız ve eğri tahmini),
+   - ışık ve palet (renkleri tahmini HEX ile ver),
+   - anlatıcının hangi KELİMESİNE bağlı bir eylem var (kelimeyi yaz ve eylemi),
+   - neden tutuyor / neden izletiyor (bir cümle).
+
+2) KODLAMA TARİFİ. En güçlü iki plan için (biri "kaya iten figür" planı olsun) bunun Canvas 2D ile nasıl kodlanacağını tarif et:
+   - katman sırası ve her katmanın çizim fonksiyonu (adı ve imzası, ör. drawHill(ctx, cam)),
+   - figür nasıl kurulur (tek path mi, kemik/eklem iskeleti mi, ileri/ters kinematik mi; eklem açıları nasıl hareket eder),
+   - kaya nasıl çizilir ve döner, tepe eğrisi nasıl tanımlanır,
+   - kamera nasıl uygulanır (translate/scale, takip),
+   - doku: kil/seramik doku, çatlak, grain, vinyet nasıl yapılır,
+   - hareket eğrileri (easing fonksiyonları), zamanlama: kelimeye bağlama nasıl yapılır,
+   - hareket bulanıklığı var mı, varsa nasıl.
+   Kısa sözde kod (pseudo-code) parçaları ver.
+
+3) ZAYIF YANLAR. Gördüğün zayıflıklar (donuk an, okunmayan figür, ayak kayması, tekrar eden plan, yazının fazla kalması vb.), saniyesiyle.
+
+Emin olmadığın her şeyi "tahmin" diye işaretle. Uydurma.

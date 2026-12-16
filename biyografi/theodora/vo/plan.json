@@ -1,0 +1,24 @@
+{
+ "_not": "cekim.md modeli: cümle sonu 0,35; sayfa çevirmesi öncesi toplam 0,6 (A09, D10, I01, J09, K01); kefendir sonrası toplam 1,25 (G10, K03); bölüm sonuna secGap eklenir, toplam korunur. sonra: bitiş kartı 5,0 | 13 Aralık merkez: bedel anlarına planlı sessizlik (toplam süreler): H10 0,9; H11 1,2; G10/K03 1,5; I03 1,0 (bölüm sonu: 0,75 + secGap); L03 1,0; F08 0,8 (bölüm sonu: 0,55 + secGap). esitle: [softly] cümlesi bölüm medyan düzeyine.",
+ "once": 0.4,
+ "varsayilan": 0.35,
+ "secGap": 0.25,
+ "sonra": 5.0,
+ "gap": {
+  "A09": 0.35,
+  "D10": 0.35,
+  "I01": 0.6,
+  "J09": 0.6,
+  "K01": 0.6,
+  "G10": 1.5,
+  "K03": 1.5,
+  "H10": 0.9,
+  "H11": 1.2,
+  "I03": 0.75,
+  "L03": 1.0,
+  "F08": 0.55
+ },
+ "esitle": [
+  "H11"
+ ]
+}

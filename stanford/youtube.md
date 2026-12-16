@@ -8,6 +8,8 @@ Stanford: Gardiyan Olsan Zalim Olur muydun?
 ## Açıklama
 Ağustos 1971'de Stanford Üniversitesi'nin bodrumunda yirmi dört öğrenci seçildi ve rastgele gardiyan ya da mahkûm yapıldı. Altı gün sonra deney durduruldu, hikâye de yarım asır boyunca çoğunlukla aynı biçimde anlatıldı: sıradan insanlara üniforma ve güç verilirse gerisini ortam yapar. Deneyin arşivinde on sekiz dakikalık bir ses kaydı var. Kayıtta deneyi yönetenlerden biri, yeterince sert olmayan bir gardiyanı kenara çekip ondan sertlik istiyor. Bu video o kaydın hikâyesi. Bir yanda gardiyan rolünü istenenin çok ötesine taşıyan bir öğrenci var, öbür yanda bu isteğe tekrar tekrar itiraz eden bir başkası. Videonun sorusu senin sorun: gardiyan olsan zalim olur muydun?
 
+Netflix'in 21 Ekim 2026'da yayınladığı altı bölümlük "The New Stanford Prison Experiment" dizisinde gönüllüler yine rastgele gardiyan ve mahkûm yapılıyor; bu video, dizinin esinlendiği 1971'deki asıl deneyi anlatıyor.
+
 0:00 Bodrumda bir bant
 0:35 I. Yazı tura
 2:08 II. Altı gün
@@ -41,7 +43,9 @@ Yapım: Animasyon kodla çizildi. Bodrum yalnız 1971'in kapalı devre monitör�
 #StanfordHapishaneDeneyi #Psikoloji #ZamanKuryesi
 
 ## Etiketler
-stanford hapishane deneyi, stanford deneyi, stanford prison experiment, zimbardo, philip zimbardo, hapishane deneyi, gardiyan ve mahkum deneyi, psikoloji deneyi, sosyal psikoloji, lucifer etkisi, otorite, itaat, 1971, deney sahte miydi, le texier, psikoloji belgeseli, zaman kuryesi
+stanford hapishane deneyi, stanford deneyi, stanford prison experiment, the new stanford prison experiment, netflix stanford deneyi, zimbardo, philip zimbardo, hapishane deneyi, gardiyan ve mahkum deneyi, psikoloji deneyi, sosyal psikoloji, lucifer etkisi, otorite, itaat, 1971, deney sahte miydi, le texier, psikoloji belgeseli, zaman kuryesi
+
+(11 Aralık, kullanıcının onayı: "the new stanford prison experiment" ve "netflix stanford deneyi" etiketleri ve açıklamanın ikinci paragrafı eklendi. Netflix'in aynı adlı altı bölümlük dizisi 21 Ekim 2026'da yayınlandı (Stanford Daily, 20 Ekim 2026; Netflix basın sayfası: gönüllüler rastgele gardiyan ve mahkûm). Diziyi izleyip asıl deneyi arayanlar için.)
 
 ("deney sahte miydi" etiketi talebin reddettiği çerçeveyi çağırıyor; arama kapısı olduğu için tutuldu, başlıkta ve açıklamada bu çerçeve yok.)
 

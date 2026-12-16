@@ -1,0 +1,19 @@
+Türkçe yanıtla. Bu klasörde:
+- sahne.html: senin önceki sürümün.
+- yanyana_v2.mp4: solda bizim filmimizin aynı planı (6.6 sn, sonra son kare durur), sağda senin sahnen (9 sn). read_file ile görüntü olarak aç ve izle.
+- yakin_v2.jpg: figür yakın kırpımı, solda bizim, sağda senin.
+- referans_genis.jpg: bizim filmden geniş plan referans kare.
+
+ADIM A: Kendi sahneni bizimkiyle karşılaştırarak eleştir (kısa madde listesi): figür, siluet okunurluğu, poz, hareket, kaya, kamera, doku. Hangisinin neyi daha iyi yaptığını açıkça söyle; bizimkinin de zayıf yanını yaz.
+
+ADIM B: Benim eleştirim (ölçüm ve kareye bakarak):
+Ölçüm: belirlenimci, hata yok, ayak kayması yine 0.0 px. v1'e göre büyük ilerleme: sırt artık yokuş yukarı diyagonal, uzuvlar kaslı, tunik doğru, kaya yüz okunmuyor, 6. sn'de baş öne düşüyor (okunuyor). Kalan sorunlar:
+1. TÜM FİGÜRÜ SARAN TURUNCU KONTUR: figürün her kenarı (ön yüzü dahil) turuncu çizgiyle çevrili; küçük boyda "çıkartma / kâğıt kesme" gibi okunuyor, vazo resmi gibi değil. Siyah figür vazoda kontur yok; parçalar arasında yalnız ince kil renkli "kazıma boşluğu" var (kolun gövdeyle örtüştüğü yerde, bacakların birbirini kestiği yerde). Öneri: tam kontur yerine (a) uzuvların örtüştüğü yerlerde 1.5–2 px kil renkli ayırma çizgisi, (b) sıcak kenar ışığını yalnız ay tarafındaki (sağ-üst) kenarlarda ve yalnız tepe ile birleşen alt bacaklarda, ince ve kısa tut.
+2. ÇÖMELME AŞIRI: kalça çok alçaldı; iki bacak da derin katlanmış, uyluklar neredeyse yatay, dizler zemine yakın. Diz çökmüş ya da emekleyen biri gibi okunuyor. Referansta (referans_genis.jpg) itişin gücü arka bacaktan gelir: arka bacak neredeyse düz ve uzun bir diyagonal (ayaktan kalçaya), ön bacak dizden bükük. Kalçayı biraz yükselt; arka bacağı itiş bacağı yap.
+3. KAYA FİGÜRE GÖRE ÇOK BÜYÜK: kaya çapı çömelmiş figürün ~1.6 katı; ayakta figür boyu kadar olmalı (referans). Kaya yarıçapını ~%15–20 küçült ya da figürü büyüt.
+4. Gerisi kalsın: ayak kilidi, kamera, zorlanma anı, doku, tepe kenar ışığı.
+
+
+ADIM C: sahne.html'i düzelt ve AYNI DOSYAYA yaz (tam dosya). Teknik sözleşme aynen geçerli: tek dosya, canvas#c 1920x1080, window.renderFrame(t) t=0..9, Math.random yok, ?render=1 ile döngü yok, kare < 200 ms. Ayak kaymasının sıfır kalmasını bozma (basış fazında bilek dünya konumu sabit, IK hedefe ulaşıyor: ölçtük, sıfır). Komut çalıştırman gerekmiyor.
+
+Son olarak ne değiştirdiğini 5–8 maddede yaz.

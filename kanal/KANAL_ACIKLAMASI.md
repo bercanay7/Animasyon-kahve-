@@ -1,4 +1,4 @@
-# Kanal açıklaması (28 Kasım 2026)
+# Kanal açıklaması (28 Kasım 2026; 7 Aralık: yapım cümlesi eklendi, YouTube'un özgün olmayan içerik politikasına karşı şeffaflık)
 
 Kaynak: `kanal/BAKIS.md`. 4 Aralık güncellemesi: takvim üç günde bir, "Filozofların bedeli" listesi eklendi. Kullanıcının kararı: açıklama yeniden yazılır, banner ("geçmişe gider, bir soruyla döner") kalır.
 Ses: birinci tekil kurye, videolardaki anlatıcıyla aynı. İlk cümle arama önizlemesinde görünür; içinde aranan kelimeler (mit, tarih, kitap, film) ve bakış var.
@@ -14,6 +14,8 @@ Ben Zaman Kuryesi'yim. Geçmişe gider, bir soruyla dönerim. Getirdiğim hikây
 Her videoda tek büyük bir soru, bir bedel anı ve çoğu zaman başlıktaki kişiden başka bir kahraman var. Sorunun cevabını veririm; hükmü sana bırakırım.
 
 Bilgi her yerde. Bir başkasının gözü değil.
+
+Her videonun animasyonu o video için çizilir, müziği o video için yazılır. Senaryolar kaynaklardan yazılır; kaynaklar ve yapım notu her videonun açıklamasında.
 
 Oynatma listeleri:
 • Mitoloji ve Felsefe

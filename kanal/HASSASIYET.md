@@ -2,6 +2,7 @@
 
 CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her video tam boy karede bu listeyle taranır; yeni yakalanan simge buraya eklenir (videonun adıyla).
 
+- **Namaz safı okuması esnetildi (kullanıcının kararı, 16 Aralık 2026):** tribün, kalabalık ya da asker sırasının küçük boyda "saf / cemaat" diye okunabilmesi artık tek başına engel değil, tavsiye düzeyinde bir nottur; sahne daha iyi oluyorsa düzenli sıra kalabilir. Engel olmayı sürdüren: sıra hâlinde EĞİLEN ya da secde/rükû duruşundaki figürler, yani görüntünün gerçekten ibadet göstermesi, ve bunun şiddet, alay ya da kıyasla yan yana gelmesi (dinî karşılaştırma kuralı aynen geçerli). Aşağıdaki saf maddeleri (kubbe altı sıralar, eşit aralıklı baş-omuz sıraları, düz tribün sıraları) bu notla birlikte okunur.
 - sıra hâlinde eğilen figürler (namaz safı); baştan ayağa siyah örtülü kadın;
 - dört kollu yıldız (haç); göğsünde alev tutan önden simetrik figür (Kutsal Kalp);
 - siluetin karnındaki küçük figür (hamilelik);
@@ -30,3 +31,92 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - **İple sarkan fener ya da kıvrık direk:** darağacı okunur.
 - **Yüzüstü yaslanan figür:** ceset okunur. Roma ziyafet duruşunda figür dirseğe dayanır, gövde yarı dik durur.
 - **Bilek yakın planı:** damar kesme sahnesinde yöntem tarifi okunur. Buhar ve el yeterli; yakın plan yok.
+
+## Ölümsüzlük K4 (9 Aralık, Fable izleyici okumasının yakaladığı)
+- **Başa kalkık kol + ince koyu nesne (tarak, kalem, çubuk):** geniş planda "şakakta silah" okunur; intihar anlatılan cümlenin yakınında kesin yasak. Yakın planda temiz olan nesne geniş planda siluete döner: simge taraması her ölçekte ayrı yapılır.
+- **Yatak + mumlar + diz çökmüş figür:** dinî başucu ritüeli okunur; tek gece lambası yeter.
+- **Boncuk dizisi etol/kolye:** tespih okunur.
+- **Başın arkasında yuvarlak ışık ya da gölge:** hale okunur.
+
+## Biyografi görsel dil turları (12 Aralık, `biyografi/gorsel/KARAR.md` §5)
+- **Devrilen insan siluetleri:** ölüm okunur (isyan, kalabalık sahnesi).
+- **Yere inen yatak örtüsü:** sanduka okunur.
+- **Uzun inci dizisi:** tespih okunur (Ölümsüzlük'teki boncuk etolle aynı aile).
+- **Yaprağı dökülmüş ağacın tepesinde kalan top:** "direkte baş" okunur.
+- **Doğru bilgi, 532:** Nika isyanında bugünkü kubbeli Ayasofya yok (yanan eski bazilika; bugünkü yapı 537'de bitti). 532 siluetinde büyük kubbe çizilmez.
+- **Beyaz, sivri alev lekesi:** koyu zeminde diş ya da hayalet okunabilir (merkezin gözü, 532 sınaması); alev vurgu tonunda ya da sıcak gri çizilir.
+- **Şerefeli ince kule + sivri tepe:** minare okunur; 532 Konstantinopolis'inde hem dönem hatası hem hassasiyet. Antik sütun kalın gövde ve tepesinde heykelle çizilir (Fable, 12 Aralık).
+- **Yazı tipinde Türkçe büyük harf eksikliği:** "YAŞ" → "YAş" (font büyük Ş içermiyor). Her yeni yazı tipinde Ş, Ğ, İ, Ç, Ö, Ü büyük harfle basılıp bakılır (merkez, 12 Aralık).
+- (Biyografi Tur 7–12, 12 Aralık) **Köşeli düz tepe + nokta sırası:** "Frankenstein başı" / cıvata okunur; diadem yakın planında **üç beyaz taş** "beyaz göz" okunur. Diadem taşları vurgu renginde, yakın plan baş az kullanılır.
+- **Kalabalık + koni alev + binaya dönük sıra:** mum alayı ya da nöbet okunabilir; isyanda meşaleler eğik ve düzensiz, sopa ve taşla karışık.
+- **Kumaş deseninde madalyon (dikey sap + halka):** halkalı haç okunur; desenli dokular kırpılırken bakılır.
+- **Dikey giysi çizgisi + kemer:** haç okunabilir; giysi iç kesiklerinde dikey ve yatay çizgi göğüste kesişmez.
+- **Film şeridi gibi korkuluk** ve **dinî giysi (kazul) kumaşı:** malzeme olarak bile alınmaz.
+- (Theodora yapım turu 02, kanca animatiği, 12 Aralık) **Yan yana, aynı yöne dönük, diz çökmüş ya da çömelmiş küçük figürler (çocuk oturuşu dahil):** namaz oturuşu ya da infaz bekleyen tutsak okunur. Yönler ve oturuşlar farklı, aralık eşit olmaz.
+- **Kalabalık başlarının üstünde tek siyah küp:** Kâbe çağrışımı. Kare koyu kütle kalabalığa dönük merkezde durmaz; ayrıntı itmesinde kadraja ne girdiği ayrıca bakılır.
+- **Kuşbakışı uzun yatay set + ortasında tek dikey sivri anıt (spina ve dikilitaş):** Latin haçı ya da kılıç okunur; altında figür varsa "haç altında" okunur. Anıt setin ucuna kayar.
+- **Koyu omuz bandı + omuz uçlarında nokta sırası:** apolet okunur (dönem hatası).
+- (Theodora yapım turları 04–05, 12 Aralık) **Kubbe altında aynı yöne dönük baş-omuz sıraları:** saf ya da cemaat (bilinen simge; `KALABALIK.serit`'in varsayılan biçimi bunu üretiyor, kubbe altında dağınık öbek kullanılır).
+- **Duvarda kenarsız koyu yuvarlak kalkan:** kara güneş ya da delik okunur; kalkan açık bordürle çizilir.
+- **Tavandan inen uzun koyu kumaş + durgunluk:** asılı beden ya da kefen okunabilir.
+- **Kesişen eğik iskele ya da mızrak çubukları:** çapraz (X) ve barikat okunur.
+- **Başın arkasına düşen yuvarlak duman ya da bulut (pencere kemeri içinde):** hale okunur; pencere içeriği başın arkasında yuvarlak açık kütle kurmaz.
+- **Topuk üstünde oturan çocuk (bacaklar gövdenin altında):** diz çökme, namaz oturuşu ya da teşhir okunur; kumda oturan figürün bacakları önde görünür.
+- **Halkalı ince yüksek sütun + tepede heykel** (`BIZ.sehir` sütunu) hâlâ minare ya da baca okunuyor: tepe kadraj dışında kalır ya da gövde kalınlaşır.
+- (Neon okuması, Theodora kancası, 12 Aralık) **Gövdesi görünmeyen ince direk + eğik seren, yangın önünde:** darağacı okunur; tekne gövdesi ya da yelken görünür.
+- **Oturağı görünmeyen oturan figür (ayaklar boşlukta):** havada asılı beden okunur; oturak ve ayak basacak yer çizilir.
+- **Yere yatık düz siyah kama bacaklı, aynı yöne bakan oturan çocuklar:** hâlâ diz çökmüş sıra okunur; pozlar gerçekten farklı olur.
+- (Theodora yapım turu 08, 12 Aralık) **Üst üste binen halka kenarlı izler:** olimpiyat halkaları okunur.
+- **Kumda yatay uzanan bacak + dik gövde (küçük boy):** secde ya da devrilmiş beden okunur; oturan çocuk dizleri karnında çizilir.
+- **Eşit aralıklı, tek yöne dönük, aynı boy baş-omuz sıraları (tribün dahil):** küçük boyda namaz safı okunur; boy, aralık ve omuz açısı değişir, basamak çizgisi görünür.
+- (Theodora tur 09, Hipodrom 3B denemesi, 13 Aralık) **Kuşbakışında kadraj daralıp kavisli uçlar çıkınca kalan düz, paralel tribün sıraları:** saf okunur; tribünün kavsi ya da basamak kenarı kadrajda kalır.
+- **Alınlığı kalkmış loca + merdiven tepesinde koyu düz kenarlı blok:** küçük boyda koyu kutu okunabilir (Kâbe ailesi).
+- (Theodora sesli kanca, Neon, 13 Aralık) **Dikilitaş iki uç arasında:** sivri ince tepe minare, küt yuvarlak tepe mezar taşı okunuyor. Kalın gövde + küçük ama belirgin piramidyon + geniş kaide (Theodosius dikilitaşı) orta yol.
+- **Büzülmüş, ayrımsız yuvarlak siyah oturan figür (uzak plan):** secde ya da çuval/taş yığını okunur; baş, omuz, diz kâğıt konturla ayrılır.
+- **Söz–görüntü çelişkisi de hassasiyettir:** anlatım "oturuyor" derken ayaktaki figür izleyiciye yalan söylüyor gibi okunur (doğru bilgi); simge düzeltmesi kaynakla çelişmemeli.
+- (Theodora kanca v3, Neon, 13 Aralık) **Dik gövde + arkaya yatay uzanan bükük bacaklar (yana oturuş siluette):** diz çökmüş / namaz oturuşu (teşehhüd) okunur. Oturan figürde bacaklar öne uzanır, bir diz kalkık olabilir.
+- **Tek bir figürden çıkıp tek karede kaybolan uzun siyah gölge:** zeminde çatlak okunur; gölge ya hepsine tutarlı uygulanır ya hiç.
+- (Theodora B–D v1, Neon, 13 Aralık) **Yatay çizgili flama + kenara binen koyu üçgen kütle:** küçük boyda gerçek bir ülke bayrağı okunur (Arap ülkeleri şeması, ABD şeritleri). Bayrak kuralı: dönem ya da takım flamalarında yatay şerit ve köşe üçgeni yok; düz kumaş + tek basit işaret.
+- **Alt zeminde keskin zikzak yırtık:** şimşek ya da deprem çatlağı okunur; yırtığa lif ve beyaz kenar verilir.
+- **Açık oval iz (küçük boy):** su birikintisi ya da bulut okunur; kayıp izi figürün kendi siluetinin kesilip alınmış boşluğu olarak çizilir.
+- (Theodora B–D v2 ve kanca v7, Neon, 13 Aralık) **Koyu zemin önünde başı saran kalın parlak beyaz kâğıt konturu:** aziz halesi okunur; bütün gövdeyi saranı "parıltı/aura" okunur. Koyu zeminde kontur ince ve sıcak gri; diadem başın içinde ayrı okre bant.
+- **Basamaklı, eni boyuna yakın siyah kule (fener):** piramit ya da ziggurat okunur; fener ince, uzun, katları belirgin daralan, tepesi yanık.
+- **Tepesi tutamaklı kubbeli kese:** kapaklı servis tabağı ya da çan okunur; para kesesi boğazı bağlı ve yanında sikke.
+- (Theodora B–D v3, Neon, 13 Aralık) **Ölüm izinin üstünde duvarda tek boş çengel:** asılı ip / darağacı okunur. Ölüm sahnesinde asılabilir nesne (çengel, halka, ip) çizilmez. Bir düzeltmenin yerine konan nesne yeni simge üretebilir.
+- **Küçük figüre bitişik uzun eğik ince çizgi:** sopa, mızrak ya da olta okunur.
+- (Theodora E–F v1, Neon, 13 Aralık) **Ses ya da bağırış için eşmerkezli yaylar:** Wi-Fi simgesi okunur (dönem dışı, gülünç). Bağırış kalabalık hareketiyle ya da yazıyla verilir.
+- **Ortadan simetrik kırılan yatay kalas + iki paralel direk:** büyük "M" harfi okunur; kırılma asimetrik.
+- **Çift çemberli düz daire (tek başına):** kalkan değil ayna ya da büyüteç okunur; bordür, umbo ve kayışla kalkan olur.
+- **İç içe ters yamuk mühür:** saksı ya da kova okunur; mühür düzensiz kenarlı yuvarlak balmumu.
+- (Theodora E–F v2, Neon, 13 Aralık) **Yıkıntıda düz çizgili ayrık kalas ve direkler:** harf ya da rakam okunur ("L7", "M"). Yıkıntı kısa, üst üste düzensiz parçalar + toz; direkte asılı kalan ip küçük darağacı okunur.
+- **Uzatılan kol düz dikdörtgen çubuk olunca:** kiriş ya da "T" profili okunur; kol omuzdan yukarı çıkıp eğriyle iner.
+- (Theodora E–F v3, Neon, 13 Aralık) **Dirseksiz, sabit kalınlıkta, küt uçlu uzun kol yayı:** hortum ya da boru okunur. Kol iki parçalı (dirsek, incelen önkol) ve kısa; uzanan nesneye yakın durulur.
+- (Theodora G–H v1, Neon + Fable + merkez, 13 Aralık) **Ortada dik direk + eğik çıplak seren + altta asılı gövde (yelkensiz gemi):** terazi ya da tahterevalli okunur. Sarılı yelken, halat, su çizgisi ve pruva–kıç farkı gemi yapar.
+- **Kemerli ışıklı pencerenin tam içinde duran baş:** ikon nişi ya da hale okunur. Baş kemer eğrisinin dışında, düz duvar ya da sütun önünde durur.
+- **Uçtan uca dikey ince çizgi + ona bağlı uzun açık şekil (harita, sur kenarı):** direğe takılı dev bayrak ya da flama okunur. Haritada kara ile su tonla ayrılır, sur kalın ve kuleli bir banttır.
+- **İçi boş iki halka + ortada nokta (kalkan, gövdesiz):** gözlük ya da tekerlek okunur. Kalkan içi koyu dolu olur, arkasında taşıyanın omzu görünür.
+- **Göz hizasından geçen açık yatay bant (miğfer):** gözü bağlı figür okunur. Bant alının üstünde ya da koyu tonda olur.
+- **Ölüm anında yerde yassı siyah leke (siluetsiz yatma):** insan okunmaz; tek renkte kan gölü de okunabilir. Yatan figürün baş–omuz konturu seçilir.
+- **Katliam sırasında dolu ve kıpırtısız tribün:** "seyirlik katliam" okunur; kalabalık olayın içindeyse boşalma tribüne de yayılır.
+- (Theodora G–H v2, merkez, 13 Aralık) **İki figürün aynı anda simetrik öne eğilişi, başlar ortada birleşerek sivri kemer çizer:** rükû/secde ya da birleşmiş dua elleri okunur. Simetri bozulur: biri doğrulur, öteki tek kolla uzanır.
+- **Yelken yüzeyi dolmamış gemi (eğik seren + ince şerit):** yeniden çizimden sonra bile terazi okunmaya devam eder; yelken dolu ve opak olur.
+- (Theodora I–L v1, Neon + merkez, 13 Aralık) **Boyundan kesik büyük koyu gövdeler (tam kadraj, yas cümlesinde):** başsız beden okunur. Ya başlar dahil küçük ölçek ya da nesne yakını (mum, el, boş yer).
+- **Karartmayla gösterilen "kaybolma" anı:** ekran tümüyle kararınca olay okunmaz; ışık kaynağı ve duvar yarı tonda kalır, karartma ≤ 1,2 sn.
+- **Serenden sarkan koyu yaprak biçimli sarılı yelken:** kopuk yaprak ya da kanat okunur; sarılı yelken seren boyunca ince rulo olur.
+- (Theodora I–L v2, Neon + merkez, 13 Aralık) **Ucu düz kalın kesilmiş kısa kol (el ya da yen kıvrımı yok):** kesik kol / kütük okunur. El çizilmiyorsa yen ağzı aşağı sarkan üçgen kıvrımla biter.
+- **Aynı açıda yakın iki paralel seren (iki gemi):** çift çizgi, ray ya da kaymış gölge okunur; direkle kesişince çizgi yığını olur. Açı ya da konum farkı verilir.
+- (Theodora tam film v1, Fable + merkez, 13 Aralık) **İdam ya da ölüm sayımının hemen altında koyu kızıl düzensiz yumru (mühür):** kelle ya da kan pıhtısı okunur. Mühür kâğıdın kenarına, tonu kahve ya da gri.
+- **Basamaklı koyu kule + tepesinde alev (deniz feneri):** küçük boyda minare ya da mum okunabilir; alevden yana ince ışık huzmeleri fener yapar.
+- (Theodora ilk miks, Neon + Carbon, 13 Aralık; SES) **Sentez kalabalık sesi tonal formant + müzikle aynı perde merkezi + uzun salon yankısı:** koro, ayin ya da yakarış çağrışımı yapar (özellikle "affet" gibi bir sözcükle). Kalabalık gürültü ağırlıklı, dağınık zamanlı, sert ataklı, kısa açık hava yankılı olur.
+- **Perdeli kısmi tonları uzun çınlayan metal darbe (tunç kapı):** çan ya da gong duyulur. Boğuk gövde darbesi + sürtünme.
+
+- (Seri 2 Odysseia üslup denemesi, 14 Aralık) siyah figürde belden sarkan kuşak ucu (hipwrap) küçük boyda kılıç ya da orak okunur; kısa khiton kullanılır. Kumsalda tek başına yatan kürek mızrak/tüfek (pala ile sap ters yönde: dipçik + namlu) okunur; kürek enkazla birlikte ve palası yukarıda. Üst üste üç düz siyah şerit (enkaz) ≡ menü simgesi okunur. Eşit aralıklı ışınlı güneş hale ya da nişangâh okunur; vazo dilinde düz disk. Direk + seren + direğe bağlı adam (Sirenler) çarmıh okunur: seren görünmez ya da baştan çok yukarıda, ipler çapraz.
+- (Seri 2 Kiklop K0, 14 Aralık) spiral + enine çentik (koç boynuzunda) küçük boyda nişangâh okunur; boynuzda yalnız sarmal kazıma. Düz çizgili uzun saç + profil + sakal Mısır firavunu (nemes) okunur; saç dalgalı ve dağınık. Koçun yukarı açık yün yayları gülen yüz okunur. Hayvanın karnı altında siyah, belirsiz insan kütlesi böcek ya da uygunsuz şekil okunabilir; altındaki adam kırmızı figür, profil yüzlü, elleri iki yandaki yünde.
+- (Seri 2 Kiklop L5, 15 Aralık; seri-2 sohbetinin bulgusu) **boş mezar:** koyu kemerli kaya ağzı + yana yuvarlanmış taş, tek başına Hristiyan ikonografisindeki boş mezara çok yakın. Ağız hiçbir planda boş ve taşı açılmış hâlde tek başına görünmez (sürü, dev ya da kaçanlarla birlikte, ya da taş kapalı). **Kapı eşiğinde iki yana açık kollu figür** çarmıh okunur: kör dev koçları tek eliyle yoklar (9.441). Kaya ağzının iki yanında simetrik bitki de simetri işaretini güçlendirir; bitki tek yanda.
+- (Seri 2 Odysseia L9, 16 Aralık; seri-2 sohbetinin bulgusu) **Kemerli boş niş:** yar ya da duvardaki kemerli oyuk, boş hâliyle mihrap ya da şapel nişi çağrıştırır. Tek başına boş gösterilmez; içinde ya da önünde olay olur (Skylla oradan çıkar).
+- (Seri 2 Sirenler, 14 Aralık; Neon + Carbon) **Aynı karede insanlar tek teknikle çizilir.** Siyah figür Odysseus açık (kırmızı figür) tenli tayfanın arasında direğe bağlıyken küçük boyda 'açık tenlilerin teknesinde bağlı siyah adam' okunur (köle/linç çağrışımı). Vazo tekniği ten rengi değildir; ayrım kazıma, kontur ve ölçekle yapılır, ten tonuyla yapılmaz. Kadın başlı kuşta (Siren) düz kesik ense + kalın düz saç kütlesi Mısır ba kuşu / sfenks / maske okunur.
+
+## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
+Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
+- `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
+- `şeytan ağladı` — vaaz gibi okunur (`kanal/HUKUK.md`)

@@ -1,0 +1,7 @@
+# Kapak M (16 Aralık 2026, kullanıcının kararı): mozaik yüzlü Theodora, "KAÇIŞ / HAZIRDI"
+
+- **Karar:** Kullanıcı "yüz olan kesinlikle çok daha iyi" dedi ve mozaik riskini (küçük boyda ikona okuması) kabul ederek M'nin teste girmesini seçti. Merkezin M1 için verdiği "dinî bağlam esnemez" kararı bu kullanıcı kararıyla kalktı; **hale yine görünmez** (merkez şartı, tutuldu).
+- **Görüntü:** San Vitale mozaiğinden baş, taç, pandantifler ve yaka; el çizimi çokgen maske (`maske2.py`), maskenin dış bandındaki altın taşlar ayıklandı (`kur.py`): halenin altın zemini ve koyu halkası tamamen dışarıda. Zemin K kapağının (Carbon tasarımı, Banana) yanan şehri; mor siluet mozaikle örtüldü, kâğıt kolaj gölgesi (`kur2.py`). Yazı K ile aynı ("KAÇIŞ / HAZIRDI", kehribar vurgu): testte tek değişken yüz.
+- **Neon (16 Aralık):** hale yok (yay, disk, ışın görünmüyor); haç, darağacı, bayrak, yazı benzeri leke yok; küçük boyda en güçlü okuma "ikona/Bizans mozaiği" (kabul edilen risk).
+- **Lisans (doğrulandı, Commons API):** `File:Mosaic of Theodora - Basilica San Vitale(6th Century).jpg`, yükleyen/kaynak Michel Bakni, **Public domain**, atıf gerekmiyor (AttributionRequired: false). 3840 px küçültmesi kullanıldı; kaynak jpg depoda değil.
+- **Doğru bilgi:** mozaik 540'lar civarı (isyandan sonra); kapakta "532'deki yüzü" iddiası yok, Theodora'nın bilinen tek çağdaş tasviri. Filmde J12 "bugün bildiğimiz yüzü bile bir mozaik" diyor.

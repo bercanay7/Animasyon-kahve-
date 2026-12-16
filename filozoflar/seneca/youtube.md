@@ -1,7 +1,9 @@
 # Seneca: YouTube metinleri
 
 ## Başlık
-Seneca, Neron'u Neden Bırakamadı?
+Neron Hocasına Ölmesini Emretti
+
+(16 Aralık, kullanıcının kararı: önceki başlık "Seneca, Neron'u Neden Bırakamadı?". Tek değişkenli başlık sınaması: ifade cümlesi, iki noktasız; tahmin SE4. Başlıkta "Seneca" yok; ad açıklamanın ilk sözcüğünde, dosya adında ve etiketlerde.)
 
 ## Açıklama
 Seneca kimdir? Yoksulluğu öğütleyen kitaplar yazan Stoacı filozof, Roma'nın en zengin adamlarından biri ve imparator Neron'un (Nero) on altı yıllık hocasıydı. İki kez gitmek istedi; Neron onu bırakmadı. MS 65'te ölüm emrini öğrencisi gönderdi. Bu bölümde Seneca'nın ölüm gecesine değil, ondan önceki on altı yıla bakıyoruz: bir filozofun bir zorbanın yanında yazdıklarına.
