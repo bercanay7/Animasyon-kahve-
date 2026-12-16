@@ -1,0 +1,10 @@
+{
+ "video": "teslim/filozoflarin-hayati.mp4",
+ "srt": "filozoflarin-hayati.tr.srt",
+ "kapaklar": ["kapak/A.jpg", "kapak/B.jpg", "kapak/C.jpg"],
+ "sapmalar": {
+  "video_bicim": "YouTube kopyası H.265 iki geçiş: 43 dk ≤ 400 MiB sınırında H.264 ~1,2 Mbps'ye düşüyor (merkezin K2 kararı; uretim_plani.md)",
+  "srt_bicim": "#650 'Suçlayanlara göre bu bir yas şiiri değildi:' 43 karakter: Aristoteles bölümünün yayındaki SRT'sinden; iki satırda 42'ye sığan bir bölme yok, cümle kesilmedi",
+  "ilk_cumle": "derlemenin kendi senaryosu yok; açılış Sokrates bölümünün kancası (Sokrates'te denetlendi)"
+ }
+}

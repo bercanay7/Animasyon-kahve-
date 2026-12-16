@@ -68,14 +68,19 @@ def ses():
     y = np.concatenate([s for s, _ in segs])
     pre = os.path.join(IS, '_derleme_ham.wav')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', pre], input=y.astype(np.float32).tobytes(), check=True)
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
-    af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000")
+    # 16 Aralık: loudnorm (linear=true istense de hedef tepeye sığmayınca "dynamic" kipe düşer ve anlatımsız yerleri
+    # 4–5 dB kaldırır; bölümlerde cızırtı/uğultu dersi). Yerine sabit kazanç + sınırlayıcı: kazanç video boyunca aynı.
+    # Bölüm miksleri zaten −14 LUFS olduğu için kazanç küçüktür; hedefe birkaç turda oturtulur.
+    oku = lambda f: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
     out = os.path.join(IS, 'derleme_ses.wav')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', af, '-c:a', 'pcm_s24le', out], check=True)
+    ham = oku(pre); kaz = -14.0 - ham
+    for _ in range(4):
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', f'volume={kaz:.3f}dB,alimiter=limit=-3.2dB:attack=5:release=80:level=false,aresample=48000', '-c:a', 'pcm_s24le', out], check=True)
+        o = oku(out)
+        if abs(o + 14.0) < 0.05: break
+        kaz += -14.0 - o
     os.remove(pre)
-    print(f"ham: {m['input_i']} LUFS, tepe {m['input_tp']} dBTP -> {out}")
+    print(f"ham: {ham:.2f} LUFS -> sabit kazanç {kaz:+.2f} dB + sınırlayıcı -> {out}")
     print(olc(out)); print(f'süre {len(y) / SR:.3f} sn ({len(y) // SPF} kare)')
 
 def olc(f):
@@ -93,7 +98,8 @@ def srt_oku(p):
         g = list(map(int, m.groups()))
         out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, '\n'.join(L[2:])))
     return out
-ts = lambda s: f'{int(s // 3600):02d}:{int(s % 3600 // 60):02d}:{int(s % 60):02d},{int(round(s % 1 * 1000)) % 1000:03d}'
+def ts(s):  # milisaniyeye önce yuvarla (724,99999 → 12:04,000 hatası, 16 Aralık)
+    m = int(round(s * 1000)); return f'{m // 3600000:02d}:{m % 3600000 // 60000:02d}:{m % 60000 // 1000:02d},{m % 1000:03d}'
 def mmss(s):
     s = int(s); return f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}' if s >= 3600 else f'{s // 60}:{s % 60:02d}'
 
@@ -114,6 +120,14 @@ def srt():
             s2, e2 = max(s, p['a']) + off, min(e, p['b']) + off
             cues.append((s2, e2, txt))
     cues.sort()
+    def sar(t):  # 42 karakteri aşan satır: iki satıra en dengeli sözcük sınırından yeniden bölünür (teslim denetimi srt_bicim)
+        if all(len(x) <= 42 for x in t.split('\n')): return t
+        w = t.replace('\n', ' ').split(); en = None
+        for i in range(1, len(w)):
+            a, b = ' '.join(w[:i]), ' '.join(w[i:])
+            if len(a) <= 42 and len(b) <= 42 and (en is None or abs(len(a) - len(b)) < en[0]): en = (abs(len(a) - len(b)), a + '\n' + b)
+        return en[1] if en else t
+    cues = [(s, e, sar(t)) for s, e, t in cues]
     o = '\n'.join(f'{i}\n{ts(s)} --> {ts(e)}\n{t}\n' for i, (s, e, t) in enumerate(cues, 1))
     open(os.path.join(HERE, 'filozoflarin-hayati.tr.srt'), 'w', encoding='utf-8').write(o)
     print(f'{len(cues)} satır; çıkanlar ({len(cikan)}):'); [print('  ', c) for c in cikan]
