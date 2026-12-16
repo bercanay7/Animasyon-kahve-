@@ -1,0 +1,42 @@
+# Theodora: yeniden kurgu (merkezin kararı, 16 Aralık 2026)
+
+**Karar:** film yeniden dizilir ve bir kez, toplu yeniden render edilir. Eski teslim (15 Aralık, Banana açılışlı) yedek kalır; yeni kurgu kapıları geçemezse o yayımlanır. Yayın 4 Ocak 18:00, değişmez.
+
+**Neden (kullanıcı, 16 Aralık: "sadece animasyon olarak düşünme; hook ya da temel kurgu baştan ayarlanmalı olabilir"; "yeni öğrendiklerimizle bir şeyler yapalım"):**
+- Kanca 0:26'da bitiyor; 0:26–3:05 geri sarma (çocukluk, sahne, amca, evlilik yasası). 532'ye 3:05'te dönülüyor, kapağın vaadi ("KAÇIŞ / HAZIRDI") 5:07'de.
+- Üç bulgumuza aykırı: hikâye en geç ~0:45; tanıtım ve ad listesi ilk üç dakikada en pahalı kayıp; kancadan sonra geri sarılmaz (`analiz/2026-12-16-dis-kaynaklar-kurgu/`).
+- Studio (16 Aralık): 7 dakikalık videoda izleme bizde 2:50, popülerde 3:40 (`analiz/2026-12-16-studio-oneri-unsurlari.md`). Kayıp erken pencerede.
+
+## Yeni sıra (taslak; ses kapısında kesinleşir)
+1. **Kanca:** A01–A09 (aynen).
+2. **İsyan:** E01–E04, **B05** (takımlar; "Biri Mavi, biri Yeşil"den hemen sonra), E05–E14.
+3. **Hypatios:** F01–F08.
+4. **Konsey:** G01–G03 ("Ve bir kadın söz alıyor.").
+5. **Geri dönüş, "bu kadın kim?" cevabı (hedef ≤ 60 sn):** B01, B02, B03, B06, B07, B08, B09, C01, C02, C03, C07, D05, D06, D07, D09, D10.
+6. **Söz ve sonrası:** G04–G12, H, I, J, K, L (aynen).
+
+**Çıkanlar:** B04, B10, C04–C06, D01–D04, D08 (≈ 1:10–1:30 kısalma).
+
+## Sınanacak düğümler (sert eleştiri; ses kapısında tek tek dinlenir)
+- **Jüstinyen adı** ilk kez E12'de geçiyor, tanıtımı (C07) artık sonra. Çözüm adayı: E12'de ekran etiketi "JÜSTİNYEN · imparator" (y < 880).
+- **Prokopios** F06'da tanıtımdan (B09) önce geçiyor. Çözüm adayı: F06'da ekran etiketi "Prokopios · tarihçi, çağdaşı"; olmuyorsa B09 kancadan hemen sonraya denenir.
+- **C07 "Ve orada…"**: C06 çıkınca "orada" sahne dünyasına bağlanıyor; kulağa yanlışsa C07 çıkar, D05 tek başına taşır (o zaman D06'daki "amcanın karısı" da çıkar; D07'nin "iki engel"i sorun olur → D05 + D09 + D10 ile kısa sürüm).
+- **Geri dönüş doruğu kesiyor mu?** G03'ten sonra 60 sn'yi aşarsa kısaltılır: B02, B07, C03 ilk gidecekler.
+- **Göndermeler:** L02 "Kumda oturan kız kaldı", J03 "Kumdaki üç kız", D10 "Kumda oturan kız artık imparatoriçe" yeni sırada B01'den sonra geliyor; J02–J03, C04 olmadan duruyor mu?
+- **Yeni cümle gerekiyorsa** (köprü): kullanıcı "ses için kredi harcanabilir" dedi (16 Aralık); yine de karakter × çekim hesabı ve çağrıdan hemen önce açık onay (esnemez). Hedef: yeni cümlesiz çözmek.
+- Kesme yerlerinde Emrullah'ın tonlaması (cümle sonu inişi/çıkışı) yan yana dinlenir.
+
+## Aynı render'a girenler
+- Sarkan dört plan (`test/donuk_kare.json`): P085, P123, P130, P140 → planın eylemine bağlı ikinci hareket ya da yavaş kamera kayması (ışık/rüzgâr dolgusu değil). Çok yavaş iki plan (P084, P139) hızlandırılır. Bilinçli üç duruş (P086, P113, P142) kalır.
+- Çıkan cümlelerin planları kalkar; yeni komşuluklarda ölçek ve geçiş yeniden bakılır (ardışık iki plan aynı ölçekte olmaz).
+- Müzik ve miks yeni süreye göre yeniden üretilir (numpy, kredisiz); SRT, bölüm damgaları, `yayin.md`, bitiş ekranı süresi.
+
+## Kapılar
+1. **Ses kapısı:** yeni sırayla `vo.wav` (yalnız anlatım) + cümle dökümü → merkez dinler, Neon'a dinletir (yalnız ses; "nerede koptun, kim bu, neden şimdi?"). Düğümler burada çözülür.
+2. **Animatik kapısı:** ilk 4 dakika düşük çözünürlük; eski açılışla yan yana Neon.
+3. **Teslim kapısı:** tam render, Neon + Carbon, simge taraması (düzeltilen her plan yeniden), `donuk_kare.py`, `teslim_denetimi.py` video dosyasıyla.
+Her kapıda merkeze (session_01DiDBPDJzKkjB1nbpMJzG3o) rapor; ortak karar dosyası bu dosya.
+
+## Bilerek yapılmayan
+- J–K (Prokopios'un iki portresi, "kefen" sözünün kaynağı) hikâyeden sonra ~2,5 dk sürüyor; "hikâye bitince izleyici gider" riskini taşıyor ama videonun bakışı orada. Bu turda dokunulmaz; 48. saat eğrisinde bakılır.
+- Başlık ve kapak testi (M/K) değişmez.
