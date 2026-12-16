@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 16 Ara | "Kapağı da baştan yapabilirsiniz" (Theodora; kullanıcı) | yapılıyor | Merkezin okuması: beş kapak da aynı fikir (arkadan mor mantolu kadın + yangın); M'de yüz yangınla yarışıyor. Üç yeni aday alt ajanda (`biyografi/theodora/kapak/yeni/`): figürsüz tek parlak nesne (gemi), sade zeminde yüz + iki kelimelik eylem, serbest. M/K testi yeni adaylar görülene dek yerinde |
 | 16 Ara | "Niye tutmuş tek işimizi örnek almıyoruz? Onu, öğrendiklerimizi, dışarıdan bulduklarımızı harmanlayalım" (kullanıcı) | bitti | `analiz/2026-12-16-harman.md`: Sisifos'un anatomisi, bıraktıklarımız, dokuz ilke (kanca iki soru, geri sarma yok, kapalı olaylar, söz verilmiş son bölüm…); Theodora ve Odysseia'ya uygulama |
 | 16 Ara | "Theodora'ya da yapalım bir şeyler yeni öğrendiklerimizle" (kullanıcı) | yapılıyor | `biyografi/theodora/YENIDEN_KURGU.md`: isyan öne, geri dönüş konseyde ≤ 60 sn, sarkan planlar; iş yapım sohbetinde (session_01DiDBP9jCjwfttg63HbVGw5), ilk kapı ses. Eski teslim yedek |
 | 16 Ara | "Evet birleştir" (merkez ana dala doğrudan yazsın); "sana da Antigravity vereyim" (kullanıcı) | bitti / sırada | Merkez main'e doğrudan push ediyor. Gemini API bu oturumda çalışıyor; Antigravity (agy, Neon/Carbon) girişi kullanıcıdan bekleniyor |
