@@ -9,12 +9,12 @@
 'use strict';
 // K0 düzeni (KIKLOP_LEVHALAR.md): levha + motor figürleri. ?l=L1 kıyı (kanca: denizden çıkan yalnız adam), ?l=L5 mağara ağzı (koçlar çıkar)
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
-const Q = new URLSearchParams(location.search), L = { L1: DZ_L1, L5: DZ_L5, L3: DZ_L3, L5b: DZ_L5b, L6: DZ_L6, L2: DZ_L2, L7: DZ_L7 }[Q.get('l') || 'L1'];
+const Q = new URLSearchParams(location.search), L = { L1: DZ_L1, L5: DZ_L5, L3: DZ_L3, L8: DZ_L8, L9: DZ_L9, L5b: DZ_L5b, L6: DZ_L6, L2: DZ_L2, L7: DZ_L7 }[Q.get('l') || 'L1'];
 let IMG = null;
 const ODY = { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#1E0D09', edge: 1.4 }, noBelt: true };
 function ciz(t) {
   baseT(ctx); ctx.fillStyle = '#B86A3E'; ctx.fillRect(0, 0, W, H);
-  const map = dzLevha(ctx, IMG, t, { kirp: L.kirp });
+  const map = dzLevha(ctx, IMG, t, { kirp: L.kirp, ac: Q.get('ac') === '0' ? null : L.ac });
   if (L === DZ_L1) {
     const [, yU] = map(0, L.ufuk), [, yK] = map(0, L.kiyi);
     ctx.save(); ctx.beginPath(); ctx.rect(0, yU, W, yK - yU); ctx.clip(); // dalgalar yalnız levhanın deniz bandında, kumu örtmez
@@ -38,6 +38,16 @@ function ciz(t) {
         p: { torso: .04 + (i % 4) * .05, head: (i % 3 - 1) * .18, shN: .1 + (i % 3) * .12, shF: -.2 + (i % 4) * .1, handN: 'flat', handF: 'flat' } }); // kollar yanda: öne uzatılmış açık avuç selam ya da dilenme okunuyordu
       kon ? dzKontur(ctx, ciz1, '#E9CFA4', 2) : ciz1(ctx);
     }
+  } else if (L === DZ_L8) {
+    // on bir gemi limanın içinde, sıkışık ve düzensiz; Odysseus'un gemisi dışarıda, önde (10.87–96). Üstte sayaç frizi.
+    const IC = [[520, 600], [575, 575], [610, 615], [655, 560], [690, 595], [730, 570], [760, 612], [800, 585], [640, 640], [705, 648], [560, 650]];
+    for (const [ix, iy] of IC.slice().sort((a, b) => a[1] - b[1])) { const [gx, gy] = map(ix, iy); dzGemi(ctx, gx, gy, .42 + (iy - 560) * .0022, t + ix, { kurekci: 3 }); }
+    const [ox, oy] = map(250, 700); dzGemi(ctx, ox, oy, 1.5, t, { kurekci: 4, dumen: true });
+    dzSayac(ctx, 210, 150, 1500, +(Q.get('kalan') ?? 12), t);
+  } else if (L === DZ_L9) {
+    // gemi yarın dibinden geçer (Skylla'nın yanından, girdaptan uzak: 12.108–110); rezerve kenarla
+    const [gx, gy] = map(640, 590);
+    dzKontur(ctx, cc => dzGemi(cc, gx, gy, 1.7, t, { kurekci: 4, dumen: true }), '#D99A68', 2.5);
   } else if (L === DZ_L6) {
     // kaçış: gemi serbest bölgede (siyah kayalardan uzak), direkte haykıran Odysseus yok, gemi yeter
     const [gx] = map(420, 0), [, gyU] = map(0, L.ufuk);

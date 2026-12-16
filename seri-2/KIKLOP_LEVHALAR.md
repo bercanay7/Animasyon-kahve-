@@ -76,3 +76,8 @@ Merkez ret kararını geri aldı: kullanıcı L3'ü (mağara önü, ayrıntılı
 2. **Sıçrama:** var. L3, L2'nin geometrik düzlüğünden ve L4'ün düz katmanlarından belirgin biçimde daha resimli (konturlu, gölgeli ayrıntı). Kesme olarak göze batar; **kuruluş planı** olarak çalışır: uzun, yavaş kaydırma (ağaçlardan mağaraya), figürler küçük ve uzak. Mağara içine sarmal dalga geçişiyle ya da ağza doğru yaklaşan kaydırmayla girilir, sert kesmeyle değil.
 3. **Simge:** çapraz dal ya da yüze benzeyen kaya yok. İki uyarı sınamadan çıktı: eşit aralıklı on üç figür küçük boyda saf ya da idam sırası okunuyor (düzensiz iki küme, farklı derinlik ve açı); öne uzatılmış açık avuç selam ya da dilenme okunuyor (kollar yanda).
 - **Ölçek:** L3'teki mağara uzak ve küçük; dev bu levhada görünmez.
+
+## L8 ve L9 bağlandı (16 Aralık); L10 ve L11 motorda
+- **L8 Laistrygon limanı:** on bir gemi limanın içinde sıkışık ve düzensiz, Odysseus'un gemisi dışarıda ve önde (10.87–96). Açık suyun üstünde siyah gemiler net. Üstte sayaç frizi (`dzSayac`): 168 px'te bir sıra küçük gemi olarak okunuyor; sönenler ince iz olarak kalıyor.
+- **L9 Skylla–Kharybdis:** yarlar ve deniz siyahtı; motorda bir ton açıldı (`ac: '#55291A'`). Gemi rezerve kenarla ayrışıyor. Girdap 168 px'te soluk bir kıvrım; nişangâh okunmuyor (ton açılınca kontrastı da düştü). **Not:** sol yardaki oyuk kemerli bir niş biçiminde; boş hâliyle tek başına gösterilmez, Skylla oradan çıkarken görünür.
+- **L10 Helios adası ve L11 ölüler kıyısı:** Banana haftalık sınıra takıldı (~22 Aralık). İkisi de motorun düz katmanlarıyla kurulur; kota açılırsa önce kapak işi.

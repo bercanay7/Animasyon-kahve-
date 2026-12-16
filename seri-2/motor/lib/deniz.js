@@ -111,3 +111,20 @@ function dzBulutFriz(c, x0, x1, y, h, ph, col = '#2A140E', kaz = 'rgba(201,112,6
 
 // Keskin kenarlı düz disk (güneş/ay): açık zeminde kil, koyu zeminde açık; koyu kontur
 function dzDisk(c, x, y, r, col = DZ.kil) { c.save(); c.fillStyle = col; c.strokeStyle = DZ.ink; c.lineWidth = 3; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+
+// Sayaç frizi (FILM_ISKELETI: sayılan kayıp, 12 gemi → 1 → yok): on iki küçük gemi silueti bir şeritte. Rakam yazısı yok;
+// sayı gemilerin kendisi. kalan: 0..12 (kesirli olabilir: sönmekte olan gemi solar ve batar). Sönen gemi ince kontur izi olarak kalır.
+function dzSayac(c, x, y, w, kalan, t, o = {}) {
+  const n = o.n ?? 12, ad = w / n, s = ad / 300;
+  c.save(); c.lineJoin = 'round';
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, Math.min(1, kalan - i)), gx = x + ad * (i + .5), gy = y + (1 - a) * ad * .12 + Math.sin(t * 1.4 + i) * 1.2 * a;
+    const govde = () => { c.beginPath(); c.moveTo(-120, -20); c.quadraticCurveTo(-130, -46, -112, -58); c.lineTo(-104, -50); c.quadraticCurveTo(-104, -30, -90, -24); c.lineTo(96, -24);
+      c.quadraticCurveTo(116, -26, 128, -46); c.lineTo(136, -44); c.quadraticCurveTo(130, -10, 108, 4); c.lineTo(-100, 4); c.quadraticCurveTo(-116, -2, -120, -20); c.closePath(); };
+    c.save(); c.translate(gx, gy); c.scale(s, s);
+    govde(); c.strokeStyle = 'rgba(30,13,9,.45)'; c.lineWidth = 5; c.stroke();            // sönmüş geminin izi
+    if (a > 0) { c.globalAlpha = a; govde(); c.fillStyle = DZ.ink; c.fill(); c.fillRect(-4, -110, 8, 90); c.fillStyle = '#C9A27A'; c.fillRect(-52, -106, 104, 52); c.strokeStyle = DZ.ink; c.lineWidth = 4; c.strokeRect(-52, -106, 104, 52); }
+    c.restore();
+  }
+  c.restore();
+}

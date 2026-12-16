@@ -157,6 +157,9 @@ function dzLevha(c, img, t, pan = {}) {
   const z = lerp(pan.z0 ?? 1.04, pan.z1 ?? 1.08, e), dx = lerp(pan.x0 ?? 0, pan.x1 ?? -30, e), dy = lerp(pan.y0 ?? 0, pan.y1 ?? 0, e);
   const k = Math.max(W / sw, H / sh) * z, w = sw * k, h = sh * k, ox = (W - w) / 2 + dx, oy = (H - h) / 2 + dy;
   c.drawImage(img, sx0, sy0, sw, sh, ox, oy, w, h);
+  if (pan.ac) { // pan.ac: koyu levhayı bir ton açar; bu tondan koyu her piksel bu tona çekilir (siyah yar ve deniz siyah figürle yarışmasın), açık çizgiler korunur
+    c.save(); c.globalCompositeOperation = 'lighten'; c.fillStyle = pan.ac; c.fillRect(Math.max(0, ox), Math.max(0, oy), Math.min(W, w), Math.min(H, h)); c.restore();
+  }
   return (ix, iy) => [ox + (ix - sx0) * k, oy + (iy - sy0) * k, k];
 }
 // L4 mağara içi (Banana L4_v2, merkez 15 Aralık; varsayılan levha): üst bandı kırpılır, ağız görüntüde x 1015–1190, y 312–555.
@@ -172,6 +175,11 @@ const DZ_L5b = { yol: '../levha/L5b.jpg', kirp: [0, 0, 1344, 756], agiz: [684, 4
 // Üst bant 0–34 ve alt dil frizi 716'dan aşağı kırpılır; figürler açık zeminde y ~560–640. Mağara uzakta ve küçük: KURULUŞ planı,
 // dev bu levhada görünmez (ölçek). Ayrıntılı zeminde siyah figür dzKontur rezerve kenarla ayrılır.
 const DZ_L3 = { yol: '../levha/L3.jpg', kirp: [0, 34, 1344, 716], zemin: 610, serbestX: [180, 1000] };
+// L8 Laistrygon limanı (Banana, merkez 16 Aralık): iki yar arasında dar ağız; açık su y ~540'tan aşağı, liman içi x 480–870.
+const DZ_L8 = { yol: '../levha/L8.jpg', kirp: [0, 30, 1344, 728], su: 545, agizX: [578, 753], icX: [480, 870] };
+// L9 Skylla–Kharybdis (şartlı kabul): yarlar ve deniz siyah, `ac` ile bir ton açılır. Skylla'nın oyuğu sol yarda (376, 240);
+// girdap sağda (~1130, 590). Oyuk kemerli niş biçiminde: tek başına boş gösterilmez, Skylla oradan çıkarken görünür.
+const DZ_L9 = { yol: '../levha/L9.jpg', kirp: [0, 28, 1344, 676], ac: '#55291A', oyuk: [376, 240], girdap: [1130, 590], su: 520 };
 // L6 kaçış kıyısı: ufuk y ~503; sağdaki kıyı kayaları siyah (x > 820): gemi ve figür bu bölgeye girmez (siyah figür siyah kayaya karışır).
 const DZ_L6 = { yol: '../levha/L6.jpg', kirp: [0, 0, 1344, 756], ufuk: 503, serbestX: [0, 800] };
 // L2 sisli gece varışı: üst bant 0–32 ve alt bantlar 723'ten aşağı kırpılır; koyu deniz y ~568'den aşağı.
