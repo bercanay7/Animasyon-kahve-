@@ -1,0 +1,102 @@
+{
+ "video": "theodora_youtube.mp4 (15 Aralık teslimi, Banana açılışlı)",
+ "fps": 30.0,
+ "sure": 644.0,
+ "esik": 0.6,
+ "en_az": 1.5,
+ "donuk": [
+  {
+   "bas": 346.77,
+   "bit": 348.47,
+   "sn": 1.7,
+   "plan": "P084",
+   "plan_bas": 343.77,
+   "plan_sure": 4.67,
+   "gorsel": "Söz 5. Nesne yakını: sehpada kapalı sandık; arkada pencere ve liman, dalgalar kıpırdıyor. `çok`ta sandığın kapağı kendiliğinden açılır, içindeki motifsiz sikkel",
+   "hukum": "yavaş hareket: gemi çok yavaş kayıyor, dalgalar kıpırtısız; eylem (sandık) bitmiş, plan sürüyor (sarkma)"
+  },
+  {
+   "bas": 352.23,
+   "bit": 353.83,
+   "sn": 1.6,
+   "plan": "P085",
+   "plan_bas": 348.44,
+   "plan_sure": 5.377,
+   "gorsel": "Söz 6. Düşünce imgesi (soluk kâğıt): açık denizde gemi, yelken şişkin. `sonra`da gemi uzak bir kıyıya varır, yanda yamuk tablionlu, diademsiz tek küçük figür kı",
+   "hukum": "sarkma: gemi kıyıya varmış, son 1,6 sn neredeyse durgun"
+  },
+  {
+   "bas": 356.23,
+   "bit": 358.33,
+   "sn": 2.1,
+   "plan": "P086",
+   "plan_bas": 353.817,
+   "plan_sure": 6.85,
+   "gorsel": "Söz doruğu. Theodora ayakta, diz üstü orta plan, 3/4 siluet; VURGU manto, geniş yaka, diadem; arkasında mermer duvar, vela ve manto kenarı baştan rüzgârla kıpır",
+   "hukum": "BİLİNÇLİ: söz doruğu, çekim listesinde planlı 1,25 sn sessizlik (G10 sonrası)"
+  },
+  {
+   "bas": 466.83,
+   "bit": 468.4,
+   "sn": 1.57,
+   "plan": "P113",
+   "plan_bas": 465.73,
+   "plan_sure": 3.979,
+   "gorsel": "Cümle ortası: kesmede yeni sayfa sağdan kayar ve P112'nin sayfasının üstüne biner (canlandırma yok). Bugünkü bina yakın kırpılmış: yalnız kubbe ve onu destekley",
+   "hukum": "BİLİNÇLİ: sayfa geçişi, çekim listesinde \"canlandırma yok\""
+  },
+  {
+   "bas": 510.9,
+   "bit": 512.4,
+   "sn": 1.5,
+   "plan": "P123",
+   "plan_bas": 509.31,
+   "plan_sure": 4.33,
+   "gorsel": "Kayıt sürer. Nesne yakını: duvarda iki kesiğin gölgeleri. `insan`da iki gölge duvarda irileşir (boynuz, kanat yok; yalnız ölçek). `iblisti`de gölgeler kodeksin",
+   "hukum": "sarkma: gölgeler irileştikten sonra sabit"
+  },
+  {
+   "bas": 539.1,
+   "bit": 541.4,
+   "sn": 2.3,
+   "plan": "P130",
+   "plan_bas": 536.21,
+   "plan_sure": 6.6,
+   "gorsel": "Sarayın avlusu. `kıyısındaki`nde avlunun önünde dalga kıyıya vurur (alt). `manastıra`da sarayın üstüne avlu duvarı kesiği yapıştırılır (dönüşüm yapıştırmayla; h",
+   "hukum": "sarkma: avlu sayfası, dalga vurduktan sonra durgun"
+  },
+  {
+   "bas": 573.17,
+   "bit": 574.93,
+   "sn": 1.77,
+   "plan": "P139",
+   "plan_bas": 570.74,
+   "plan_sure": 5.72,
+   "gorsel": "Mozaikten geri çekilme (ayrı Ravenna seti yok, damga yok: yeri anlatım söyler; geri çekilme yaka taşlarının altında, baş kadraj dışında başlar, baş ancak kadraj",
+   "hukum": "yavaş hareket: mozaikten geri çekilme çok yavaş (hücre farkı eşiğin altında)"
+  },
+  {
+   "bas": 576.5,
+   "bit": 578.13,
+   "sn": 1.63,
+   "plan": "P140",
+   "plan_bas": 576.46,
+   "plan_sure": 6.269,
+   "gorsel": "Savaşlar sayfası (temiz açık sayfa, nesne olarak): sayfada yastık üstünde duran diadem kesiği (açık bant, tek merkezi VURGU taş, iki kısa koyu pendilia). Yazı k",
+   "hukum": "sarkma: diadem sayfası plan başında 1,6 sn durgun"
+  },
+  {
+   "bas": 592.43,
+   "bit": 594.0,
+   "sn": 1.57,
+   "plan": "P142",
+   "plan_bas": 588.77,
+   "plan_sure": 5.717,
+   "gorsel": "Doruğun kafiyesi. Nesne yakını (C4 #9): sur taşının üstünde tiranın düz yüzlü kalkanı ve pelerinin kenarı (beden ve baş kadraj dışında); pelerin rüzgârda. `dost",
+   "hukum": "BİLİNÇLİ: doruğun kafiyesi, kefendir sonrası planlı 1,25 sn sessizlik"
+  }
+ ],
+ "takilma": [],
+ "hareket_medyan": 0.937,
+ "not": "Karede bakıldı (16 Aralık, eski merkez). Render hatası ya da takılma yok. 3 bilinçli duruş, 2 çok yavaş hareket, 4 \"eylem bitti, plan sürüyor\" sarkması (1,5–2,1 sn). Düzeltme isterse: sarkan 4 planda (P085, P123, P130, P140) yavaş kamera kayması ya da plan sonunu 1–1,5 sn kısaltmak; yeniden render ~45 dk + miks birleştirme + teslim_denetimi (tarif 15 Aralık teslim yeniden üretiminde, kredisiz)."
+}
