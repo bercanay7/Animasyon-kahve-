@@ -1,4 +1,4 @@
-# Kapak M (aday): mozaik yüzlü Theodora (16 Aralık 2026)
+# Kapak M: mozaik yüzlü Theodora (16 Aralık 2026) — **DÜŞTÜ, kullanılmaz**
 
 Kullanıcının isteği: "Theodora için mozaik yüzlü kapak adayını çiz." Dosya: `kapak_M1.jpg` (1280×720, 0,46 MB), yazı "KAÇMADI".
 
@@ -25,3 +25,6 @@ Kullanıcının isteği: "Theodora için mozaik yüzlü kapak adayını çiz." D
 
 ## Merkezin şartları (16 Aralık)
 Halenin hiçbir parçası olmayacak: yay, ışın, **başı çevreleyen düz renk** de dahil. M1'de halka kadraj dışı, ama yüzün çevresindeki altın zemin halenin iç yüzeyidir; bu şarta takılabilir. 168×94'te hale ya da ikona okunuyorsa aday düşer (Neon ve Carbon okuması merkezde). Geçerse kesinleşmiş K + C ikilisine karşı tartılır.
+
+## Sonuç (16 Aralık, merkez)
+Neon ve Carbon 168×94 ve tam boyda ayrı ayrı baktı (kayıt main'de: `analiz/2026-12-15-theodora-kapak-yarismasi/M1_*.md`). İkisi de: hale yayı sağ omuz üstünde hâlâ seçiliyor; altın mozaik + cepheden bakış "kilise ikonası / azize" okunuyor (Theodora Ortodoks kilisesinde aziz sayılıyor). **Karar: M1 düşer; dinî bağlam esnemez.** Test ikilisi K + C değişmedi. Lisans sorusu kapandı. Kalan not: Carbon yabancı izleyici olarak tıklayacağını söyledi; yüzün çekimi gerçek, mozaik dışı bir çizimle Sokrates C testinin sonucu (OY1) gelince tartılır.
