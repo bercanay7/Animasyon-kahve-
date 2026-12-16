@@ -2,6 +2,7 @@
 
 CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her video tam boy karede bu listeyle taranır; yeni yakalanan simge buraya eklenir (videonun adıyla).
 
+- **Namaz safı okuması esnetildi (kullanıcının kararı, 16 Aralık 2026):** tribün, kalabalık ya da asker sırasının küçük boyda "saf / cemaat" diye okunabilmesi artık tek başına engel değil, tavsiye düzeyinde bir nottur; sahne daha iyi oluyorsa düzenli sıra kalabilir. Engel olmayı sürdüren: sıra hâlinde EĞİLEN ya da secde/rükû duruşundaki figürler, yani görüntünün gerçekten ibadet göstermesi, ve bunun şiddet, alay ya da kıyasla yan yana gelmesi (dinî karşılaştırma kuralı aynen geçerli). Aşağıdaki saf maddeleri (kubbe altı sıralar, eşit aralıklı baş-omuz sıraları, düz tribün sıraları) bu notla birlikte okunur.
 - sıra hâlinde eğilen figürler (namaz safı); baştan ayağa siyah örtülü kadın;
 - dört kollu yıldız (haç); göğsünde alev tutan önden simetrik figür (Kutsal Kalp);
 - siluetin karnındaki küçük figür (hamilelik);
