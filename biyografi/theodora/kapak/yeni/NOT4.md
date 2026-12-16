@@ -19,6 +19,7 @@ Okuma: yalnız F1/F1b'de odak haritasının birinci tepesi görseldeki nesnede; 
 - Yapılan: "+" yarı boy ve üst hizalı, rakam küçülmedi (%26). Asker sayısı 5 → 3, farklı boy (400/440/510) ve aralıkta, gövdeler öne eğik, bacaklar adım atmış; iki mızrak kalabalığa doğru yatık, biri havada; sağda sıkışan asker çıktı; arkada farklı açılarda mızraklar. Miğferde tepelik yok. Kapının iki yanında dışa açık ağır kanatlar (tahta, demir kuşak, kabara), üstte ve yanlarda tribün basamakları. Mızrak uçları soğuk çelik mavisi; duvar soğuk taş grisine çekildi (ikinci renk ailesi). Yerdeki paralel şeritler gitti: tek yumuşak ışık havuzu ve bulanık gölge lekeleri. Kalabalık: farklı boy ve yükseklik, eğik gövdeler, yana dönmüş burunlu başlar, başının üstünde dirsekten kırık kollar, mızrakların ucunda boş kum.
 - Küçük boy: 168'de "kapıdan mızraklı adamlar atılıyor, önde kalabalık" okunuyor; çelik uçlar 120'de bile seçiliyor. Kalabalığın dönmüş başları ve kolları 168'de ayrıntı olarak kayboluyor, yalnız düzensiz bir kenar çizgisi kalıyor.
 - **Simge taraması:** piyon/aziz sırası okuması kalmadı (simetri, eşit aralık ve dik duruş yok). Namaz safı/cemaat okuması kalmadı (düz sıra yok, başlar tek yöne bakmıyor). Fırın ağzı/niş/sahne okuması kanatlarla büyük ölçüde gitti; kemer hâlâ ışıklı bir ağız, ama kapı olduğu okunuyor. Haç: sağ üstte iki mızrak çapraz (X) kesişiyor; dik açılı değil, haç okumuyorum ama bakılmalı. Selam: kollar dirsekten kırık ve başın üstünde; düz uzanmış kol yok. Bazı kollar küçük boyda "sopa" gibi okunabilir (silahlı kalabalık yanlış okuması); kaynakla çelişmez ama niyet o değil. Kan, beden yok. Parmaklık okuması yok.
+- Kural değişikliği sonrası (merkezin iletişi: namaz safı okuması esnetildi, ölçüt dram): F1'e yeniden baktım, DEĞİŞTİRMEDİM. Düzensiz kalabalık 168'de çamura dönmüyor: koyu, girintili çıkıntılı bir baş bandı olarak okunuyor ve askerlerin atılışıyla birlikte tehdit okunuyor. Panik ise 168'de yalnız dolaylı okunuyor (mızrak ucundaki boş kum ve bozuk kenar); dönmüş başlar ve kollar ancak 246 ve üstünde seçiliyor. Düzenli baş sırasına dönmek okunaklılığı az artırır ama "seyirci" eleştirisini geri getirir; bu yüzden düzensiz hâli tuttum. Eğilen ya da secde duruşlu sıra yok: eğik gövdeler dağınık ve kapıdan uzağa yatık, öne kapanan figür yok.
 - Riskler: "30.000+" Prokopios'un "otuz binden fazla"sına sadık ama yine sayı; açıklamada kaynak cümlesi şart. Rozet bölgesinde iki üç kalabalık başı var (odak payı %1,5–1,9), önemli öğe yok. F1b'de rakamın çekimi yok; "ÇIKIŞ YOKTU" görselle çelişmiyor.
 
 ## F2 "KAÇMAYI / REDDETTİ"
@@ -39,6 +40,10 @@ Okuma: yalnız F1/F1b'de odak haritasının birinci tepesi görseldeki nesnede; 
 - Küçük boy: 168'de ve 120'de gemi net, en parlak nesne yelken. Tehdit (yangın) ve çıkış (gemi) aynı karede okunuyor.
 - **Simge taraması:** parmaklık okuması bitti. Mihrap/niş yok (düz lento). Yeni risk: açıklık "duvara asılı tablo / ekran" gibi de okunabilir (korkuluk pervaz gibi duruyor). Duman kütleleri yakın bakışta "kara ağaç/brokoli" okunabilir. Haç, hale yok.
 - Kusur: sol duvar hâlâ en sakin alan; odak haritasında birinci ve tek tepe yazıda.
+
+## Seçimden sonraki iki düzeltme (test üçlüsü F1 + F2 + F3)
+- F2: alevler artık yüzün ve boynun önünde değil. Yüzün altı ve arkası koyu dumana eriyor; yüzün solundaki alevlerin tepesi çene hizasının altında, yalnız sağ arkadaki alevler yüksek. Kenar ışığı (arka-sağ ve çene altı yansıması) duruyor; yüzün önündeki kıvılcımlar da kaldırıldı.
+- F3: Theodora'nın topuzunu ve başının arkasını saran turuncu kenar çizgisi kaldırıldı (hale okuması); kenar ışığı yalnız sırt/omuz hattında.
 
 ## Sıralamam
 1. **F1**: ölçümde ve gözde en güçlü; simge düzeltmeleri tuttu.

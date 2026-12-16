@@ -80,7 +80,7 @@ function kapakF1(R, st) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1
 function kapakF2(R, st) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1500), .09, .13, 0, 1080);
   R.kat(1, 1, 0); N_boya(R, g => { g.fillStyle = 'rgb(14,10,12)'; g.fillRect(-100, -100, 2200, 1300);
     let gr = g.createRadialGradient(1500, 1150, 60, 1500, 1150, 1100); gr.addColorStop(0, 'rgba(236,70,20,.75)'); gr.addColorStop(.55, 'rgba(180,36,14,.35)'); gr.addColorStop(1, 'rgba(120,20,10,0)'); g.fillStyle = gr; g.fillRect(-100, -100, 2200, 1300);
-    F_alevler(g, 1540, 1980, 1120, 560, 1040, 6, 5, -1); F_alevler(g, 560, 1500, 1120, 200, 380, 7, 11, 1); F_alevler(g, -60, 600, 1120, 110, 240, 5, 13, 1);
+    F_alevler(g, 1540, 1980, 1120, 560, 1040, 6, 5, -1); F_alevler(g, 560, 980, 1120, 120, 210, 4, 11, 1); F_alevler(g, -60, 600, 1120, 110, 240, 5, 13, 1);
     F_kivilcim(g, 700, 1900, 60, 900, 46, 3); F_kivilcim(g, 60, 800, 620, 1000, 16, 8); });
 }
 let F2_TUVAL = null;
@@ -100,8 +100,9 @@ function F2_yuz() { if (F2_TUVAL) return F2_TUVAL; const im = KOLAJ.GOR.n_yuz, c
   gr = g.createLinearGradient(W * .1, 0, W * .34, 0); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(.5, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, W * .34, H);
   gr = g.createLinearGradient(W * .6, 0, W * .78, 0); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(W * .6, 0, W * .4, H);
   return F2_TUVAL = c; }
-function F2_son(ctx) { const c = F2_yuz(), k = 2.3, x = 890, y = -450; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(c, x, y, c.width * k, c.height * k);
-  F_kivilcim(ctx, 900, 1250, 700, 1040, 9, 17); const gr = ctx.createRadialGradient(1700, 1130, 60, 1700, 1130, 420); gr.addColorStop(0, 'rgba(8,6,6,.85)'); gr.addColorStop(1, 'rgba(8,6,6,0)'); ctx.fillStyle = gr; ctx.fillRect(1250, 700, 700, 400); ctx.restore(); }
+function F2_son(ctx) { const c = F2_yuz(), k = 2.3, x = 890, y = -450; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high';
+  ctx.save(); ctx.filter = 'blur(40px)'; ctx.fillStyle = 'rgb(12,9,11)'; ctx.beginPath(); ctx.moveTo(960, 1200); ctx.lineTo(1000, 760); ctx.lineTo(1100, 620); ctx.lineTo(1560, 620); ctx.lineTo(1640, 800); ctx.lineTo(1700, 1200); ctx.closePath(); ctx.fill(); ctx.restore(); R_duman(ctx, 980, 1640, 900, 1100, 8, 31, '14,10,12', .8);   /* yüzün ve boynun arkası/altı koyu duman: alev yüzün önüne binmez */ ctx.drawImage(c, x, y, c.width * k, c.height * k);
+  const gr = ctx.createRadialGradient(1700, 1130, 60, 1700, 1130, 420); gr.addColorStop(0, 'rgba(8,6,6,.85)'); gr.addColorStop(1, 'rgba(8,6,6,0)'); ctx.fillStyle = gr; ctx.fillRect(1250, 700, 700, 400); ctx.restore(); }
 
 // ── F3: iki hükümdar. Theodora önde ve büyük (erguvan, taşlı taç), yangının önünde; Jüstinyen küçük, gövdesi gemiye, başı ona dönük ──
 function F3_tac(g, cx, cy, r, f, buyuk) { const h = buyuk ? .62 : .42;   /* altın, taşlı, incili taç; yanlardan inci dizileri (pendilia). Tepede süs yok (haç yok) */
@@ -138,8 +139,7 @@ function kapakF3(R, st) { R.kat(0, 1, 0); R.tonGrad(YOL.rect(-200, -200, 2400, 1
     g.fillStyle = 'rgb(22,14,16)'; g.fillRect(tx - 50, ty + 90, 110, 100);   /* boyun */
     g.beginPath(); g.moveTo(tx - 150, ty + 196); g.quadraticCurveTo(tx, ty + 120, tx + 140, ty + 190); g.quadraticCurveTo(tx + 150, ty + 250, tx + 120, ty + 268); g.quadraticCurveTo(tx, ty + 210, tx - 130, ty + 280); g.closePath(); gr = g.createLinearGradient(tx - 150, 0, tx + 150, 0); gr.addColorStop(0, 'rgb(236,190,80)'); gr.addColorStop(1, 'rgb(255,214,110)'); g.fillStyle = gr; g.fill();   /* altın yaka */
     for (let i = 0; i < 5; i++) { const u = (i + .5) / 5, x = tx - 120 + u * 230, y = ty + 235 - Math.sin(u * Math.PI) * 44; g.fillStyle = ['rgb(200,30,40)', 'rgb(30,150,110)', 'rgb(250,244,226)', 'rgb(30,150,110)', 'rgb(200,30,40)'][i]; g.beginPath(); g.arc(x, y, 13, 0, TAU); g.fill(); }
-    g.fillStyle = 'rgb(255,170,70)'; g.beginPath(); g.arc(tx + 128, ty + 40, 66, 0, TAU); g.fill(); F3_bas(g, tx + 8, ty, tr, -1);   /* arkadan yangın kenar ışığı */
-    g.fillStyle = 'rgb(22,14,16)'; g.beginPath(); g.arc(tx + 120, ty + 40, 64, 0, TAU); g.fill(); F3_bas(g, tx, ty, tr, -1); F3_tac(g, tx, ty, tr, -1, true); });
+        g.fillStyle = 'rgb(22,14,16)'; g.beginPath(); g.arc(tx + 120, ty + 40, 64, 0, TAU); g.fill(); F3_bas(g, tx, ty, tr, -1); F3_tac(g, tx, ty, tr, -1, true); });
   R.kat(7, 0, 0); N_boya(R, g => { let gr = g.createRadialGradient(1700, 1090, 60, 1700, 1090, 420); gr.addColorStop(0, 'rgba(8,6,6,.9)'); gr.addColorStop(1, 'rgba(8,6,6,0)'); g.fillStyle = gr; g.fillRect(1250, 650, 700, 450);
     gr = g.createLinearGradient(0, 980, 0, 1080); gr.addColorStop(0, 'rgba(8,6,6,0)'); gr.addColorStop(1, 'rgba(8,6,6,.6)'); g.fillStyle = gr; g.fillRect(-100, 980, 2200, 120); });
 }
