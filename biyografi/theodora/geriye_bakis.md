@@ -73,3 +73,31 @@ Biyografi serisinin 1. bölümü. Yazım ana sohbette yapıldı (dal `biyografi-
 3. **Dış okuyucunun bulgusu iddiadır:** Dorian, Mary Stuart ve Lale'de Fable doğru bulgu getirmişti. Theodora'da Carbon'un dört bulgusunun dördü karede ve ölçümde düştü. Yeni olan ayrım: 1 fps okuyucunun hareket bulgusu kare hızı yükseltilerek sınanır.
 
 Tek videoluk (taşınmadan önce ikinci bir videoda görülmeli): gemi birleştirme dersi, kapak dilini filmden çekme, Türkçe çengel satır aralığı, ad okunuşlarını seslendirme sonrası tarama.
+
+## Yeniden kurgu (16 Aralık): dersler
+Kanca 0:26'da bittikten sonra 2,5 dk geri sarma vardı; isyan öne alındı, geri dönüş konseyde 53 sn'ye indi (`YENIDEN_KURGU.md`, `yapim_turlari/19`–`24`). Film 10:44 → 9:10.
+- **Zaman eşlemesiyle yeniden kurgu, plan kodu değişmeden.**
+  - Kilitli filmin verisi dondu (`zaman/eski/`). Yeni sıradaki her an, eski filmin karşılık gelen anına eşlendi (`tools/yeniden_diz.py` → `zaman/yeni.js`, `test/film/yeniden.js`).
+  - Konuşma hız 1 eşlendiği için sözcüğe bağlı eylemler yerinde kaldı; yalnız boşluklar gerildi.
+  - Yeni cümlelere ve araya sokulan kısa planlara (etiketli Jüstinyen, Prokopios'un kalemi) eski filmden pencere verildi.
+  - Kesmede geçiş yeni sıradaki önceki kareden yapılıyor. Boşlukta erken başlayan eski geçiş bastırılıyor, yazı katmanı da aynı kurala uyuyor.
+  - `?eski=1` eski teslimi aynen veriyor. Bir sonraki "kurguyu değiştir" isteğinde ilk araç bu.
+- **Ses de aynı eşlemeyle taşındı, yeniden bestelenmedi** (`ses/yeniden_ses.py`).
+  - Kilitli izler eski zamanla bit bit yeniden üretildi.
+  - Müzik sıçrayan eklemde 0,45 sn çapraz geçişle birleşti. Kısa araya girişlerde müzik sıçramıyor; yeni cümlede tek parça sürüyor.
+  - Efekt görüntüyle birebir taşındı.
+  - Ses ve görüntü senkronu kendiliğinden korundu; miks hedefleri aynı çıktı (−14 LUFS, −1,5 dBTP).
+- **Etiket, ad geçen planın üstüne konmaz.** E12'de Jüstinyen yoktu, üç görevli vardı; etiket yanlış kişiyi adlandırırdı. Çözüm adın sahibini gösteren kısa bir araya giriş oldu.
+  - Ama 1–1,5 sn'lik araya giriş "flaş" okundu (Neon). Etiketli araya giriş ≥ 2,5 sn ve bir cümleye bağlı olmalı; değilse etiket kişinin zaten göründüğü plana konur.
+- **Damgalar yan yana konunca hesap yaptırır.** "27 Aralık 537" ve "BUGÜN" damgalarından sonra "on altı yıl daha" 537 + 16 okunuyordu; "532 – 548" damgası eklendi. Yeni sırada her yıl ifadesinin hangi damgadan sonra duyulduğu kontrol edilir.
+- **Neon parça parça izledi** (üç parça). Bulgular yine karede doğrulandı. Reddedilenler:
+  - HYPATIOS yazımı (doğru);
+  - Mavi/Yeşil rengi (karar);
+  - darağacı (hikâye);
+  - "ses patlaması" (düzey olağan).
+- **Carbon'un ses dilimleme izi:** "anlatıcı sesinde bozulma" bulguları dosyada tam 30 sn'nin katlarına düşüyordu. Parça 13 sn kaydırılınca da 30 sn katlarına düştü. Bu, Carbon'un dilimleme izi; filmde yok. Kural: Carbon'un ses bulgusu 30 sn katındaysa kaydırarak sınanır.
+- **Eğilen memur sırası** (P116; Carbon, doğrulandı).
+  - Düzgün sıra artık tek başına engel değil (16 Aralık esnetmesi). Ama "cübbeli sıra + belden eğilen biri" engel.
+  - Eğilme D_kisi'nin `yas` (yaşlı duruşu) değerinden geliyordu. Sıra içindeki figürlerde `yas` ≤ ~0,5; aralık ve derinlik düzensiz.
+  - Yaşlı duruşu tek figürde masum, sırada simge olabilir.
+- Teslim denetimine yeni madde girdi: `konusmasiz_ses` (Epiktetos dersi). Theodora'nın miksinde loudnorm yok (doğrusal kazanç + sınırlayıcı); kuyruk anlatımın 11,4 dB altında, geçti.
