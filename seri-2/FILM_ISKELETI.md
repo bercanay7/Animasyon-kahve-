@@ -63,6 +63,49 @@ Kural: kancadan sonra geri sarma yok; hikâye en geç ~0:45'te; tanıtım ve ge�
 - Aiolos eklendi (merkez): İthaka göründüğü anda tayfanın açtığı tulum, "yanındakiler" okumasının en güçlü karşı olayı. Hükmü açık tutar: bedeli yanındakiler öder, ama hata yalnız onun değil.
 - Kapanış: okuyucu ve döngü aynı anda. İthaka yalnız varış; talipler tek cümle.
 
+## Dokuz ilkeyle okuma (K1 için; `analiz/2026-12-16-harman.md`, kullanıcının isteği)
+Harman: Sisifos'un anatomisi + kendi derslerimiz + dış kaynaklar. Tavsiye, kural değil. İskelet ilke ilke:
+
+| İlke | İskelette durum | K1'e işaret |
+|---|---|---|
+| **1. Kanca bedeli ve bütün yayı gösterir, iki soru bırakır** | "On iki gemiyle gitti. Yalnız döndü." bütün yayı ve bedeli veriyor. Soru tek: "Neden?" | **İkinci soru eksik.** Öneri: "Neden? **Ve bedelini kim ödedi?**" Birincisi hikâyenin sorusu (olaylar cevaplar), ikincisi sonrasının (okuyucu sahnesi ve kullanıcının okuması cevaplar: kulağı tıkalı kürekçiler). Kanca yine ≤ 7 sn. |
+| **2. Geri sarma yok; zemin ≤ 20 sn; ilk kapalı olay ≤ 1:30** | Hikâye 0:12'de; Troya özeti yok. İlk kapalı olay (kal–git kararı → taş kapanır) tabloda 3:00'e kadar yayılıyordu. | **Sıkıştır:** dev 1:15'te gelir, taş 1:30'da kapanır. Sisli gece varışı 18 sn'den 10 sn'ye. |
+| **3. Hikâye 40–60 sn'lik kapalı olaylardan dizilir; tek cümle bağ** | Kiklop tek uzun perde olarak yazılmıştı; adalar 2–3,5 dk'lık sahneler. | **Aşağıdaki oyun tablosu.** Kiklop sekiz oyun, adalar yedi oyun. |
+| **4. Geçmiş, izleyici "bu kim?" diye sorduğunda ve ≤ 60 sn** | Dev sorar, tek cümle cevap (9.252–266). | tamam |
+| **5. Hikâyeden sonraki bölüm kancada söz verilmiş bir sorunun cevabıdır** | Okuyucu sahnesi kancada söz verilmemişti. | İkinci soru bunu çözer. Adorno–Horkheimer "bedelini kim ödedi?"nin cevabı olarak gelir; söz verilmemiş kavram tarihi yok. |
+| **6. Son 20 sn izleyicinin hayatı** | Hüküm sorusu vardı, izleyiciye dönmüyordu. | Son cümle izleyiciye, son görüntünün içinde (kıyıda uyuyan adam). Öneri: "Sen adını haykırdığında küreği kim çekiyor?" K1 üç aday yazar. |
+| **7. Süre hikâyenin taşıdığı kadar** | ~27 dk ve ~16 dk iki sürüm. | Oyun tablosu üçüncü bir sayı veriyor: **~20 dk.** Aşağıda. |
+| **8. Paket: tanıdık ad + izleyiciye soru; kapakta 1–2 kelimelik olay, tek parlak nesne; kapak başlığı tekrarlamaz; iki kapak iki vaat** | Kapak A "ADIM KİMSE" (kor uç), B "YALNIZ DÖNDÜ": ikisi de iki kelimelik olay, iki ayrı vaat. | Başlıkta "yalnız döndü" ve "kimse" geçmez. Başlık adayları: ad özne + soru (brifte). |
+| **9. Kapı biçimden önce** | "odysseus kimdir" 135 B / 96 B, yükseliyor; 2026 filmi. Sisifos'un kapısı Camus ve absürttü, yani izleyicinin hayatına değen bir fikir. | **Dürüst sınır:** Odysseus kapısı ad kapısı, fikir kapısı değil. Dune'da ad gösterim getirdi, tıklama getirmedi. İzleyicinin hayatına değen soru başlıkta ve son cümlede taşınmalı ("bedelini kim ödedi?", liderlik, kibir). |
+
+### Oyun tablosu (ilke 3): her oyun kurulum → hamle → sonuç, 40–75 sn, sonrakine tek cümle bağ
+**Kiklop: sekiz oyun (~9,5 dk)**
+| # | Oyun | Kaynak | Sonuç | Bağ cümlesinin malzemesi |
+|---|---|---|---|---|
+| 1 | **Kal ya da git:** tayfa peynirleri alıp gitmek ister, kaptan sahibini görmek ister | 9.224–230 | dev gelir, taş kapanır | taşı yirmi iki araba yerinden oynatamazdı (9.240–243) |
+| 2 | **Gemi nerede:** dev sorar, kaptan yalan söyler: gemimiz parçalandı | 9.279–286 | dev iki adamı yer | uykusunda onu öldürebilirdi; ama taşı kim kaldıracaktı? (9.299–305) |
+| 3 | **Kazık:** devin gemi direği boyundaki sopası; ucunu sivriltip saklarlar, kura çekerler | 9.319–335 | plan hazır | akşam iki adam daha |
+| 4 | **Şarap ve ad:** üç kâse şarap; "Adım Kimse" | 9.345–367 | devin armağanı: "Kimse'yi en son yiyeceğim" (9.369–370); sızar | ateş hâlâ yanıyordu |
+| 5 | **Kor uç:** kazık ateşte kızar (kancadaki plan), göz | 9.375–397 | dev kör, haykırır | komşuları duydu |
+| 6 | **Kimse:** öteki Kikloplar sorar; "Kimse beni öldürüyor!" | 9.403–412 | giderler; kaptanın yüreği güler (9.413–414) | ama taş hâlâ yerindeydi ve dev eşikte oturuyordu |
+| 7 | **Koçlar:** adamlar koçların karnına bağlanır; dev tek eliyle sırtları yoklar, en büyük koça konuşur | 9.425–461 | dışarıdalar | kurtuldular; gemi açıldı. Bitmişti |
+| 8 | **Ad (bedel anı):** tayfa yalvarır, kaptan adını haykırır | 9.492–505 | kaya, dalga; **beddua** (9.528–535) | Zeus kurbanı kabul etmedi (9.551–555) |
+
+**Adalar: yedi oyun (~7,5 dk)**
+| # | Oyun | Kaynak | Sonuç | Bağ |
+|---|---|---|---|---|
+| 9 | **Tulum (Aiolos):** ters rüzgârlar bağlı; ev görünür; kaptan uyur, tayfa açar | 10.19–55 | geri savrulurlar; Aiolos: lanetlisin | on iki gemi hâlâ tamdı |
+| 10 | **Liman (Laistrygonlar):** on bir gemi içeri, biri dışarıda | 10.87–132 | **12 → 1** | tek gemi; kaptan bir kâhine sormaya gitti |
+| 11 | **Uyarı (ölüler ülkesi):** Teiresias bedduayı tekrarlar | 11.100–115 | şart kondu: sığırlara dokunma | önce bir şarkıyı geçmeleri gerekiyordu |
+| 12 | **Şarkı (Sirenler):** balmumu, ip, kurdele | 12.173–196 | kimse ölmez; o duydu, onlar çekti | öndeki tehlikeyi tayfaya söylemedi (12.223–225) |
+| 13 | **Boğaz (Skylla):** söylenmeyen tehlike | 12.245–259 | altı adam | geriye kalanlar açtı |
+| 14 | **Sığırlar (Helios):** yemin, bir ay rüzgâr, kaptan uyur, Eurylokhos | 12.298–351 | sığırlar kesilir; etler böğürür (12.395–396) | yedinci gün rüzgâr döndü |
+| 15 | **Yıldırım:** gemi dağılır | 12.403–425 | **1 → 0; yalnız** | yedi yıl bir adada; sonra bir sal |
+
+**Süre (ilke 7):** kanca 0:12 + Kiklop ~9,5 dk + adalar ~7,5 dk + kapanış ~2,5 dk = **~20 dk.** Bu, 27 dakikalık iskeletten dolguyu (uzun kurulumlar, bekleyiş planları) atınca ve dar sürümün attığı iki oyunu (tulum, uyarı) tutunca çıkan sayı. Üç seçenek K1'e gider: ~27 dk (sahneler geniş), **~20 dk (on beş oyun; önerim)**, ~16 dk (on üç oyun, adalar kısalmış).
+- **Tekrarlayan desen:** kaptan iki kez uyur (tulum, sığırlar) ve iki kez tayfaya söylemez (Skylla; mağarada kalma kararı). Tayfa iki kez söz dinlemez. Bağ cümleleri bunu sayar, yorumlamaz; hüküm açık kalır.
+- **Kredi (~20 dk):** ~17.400 etiketli karakter; iki çekim ve okunuş denemesiyle **~35.000.**
+
 ## Dar sürüm (~16 dk): K1 için madde listesi (merkezin isteği, 16 Aralık)
 Dış bulgu (`analiz/2026-12-16-1of10-outlier-raporu.md`: tarih videolarında tepe 12–16 dk) ve Studio'nun erken kopuş uyarısı (`analiz/2026-12-16-studio-oneri-unsurlari.md`) karşısında ikinci seçenek. Karar K1'de, merkezin.
 | | 27 dk sürüm | 16 dk sürüm | Ne gider |
