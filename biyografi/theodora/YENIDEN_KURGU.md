@@ -52,3 +52,10 @@ Her kapıda merkeze (session_01DiDBPDJzKkjB1nbpMJzG3o) rapor; ortak karar dosyas
 - **Kanıt:** Sisifos'un 0:30 tutması (%61) tek sorulu Mary Stuart'tan (%70) yüksek değil; iki sorulu kancanın açılışta tuttuğuna dair verimiz yok. Değeri sondaydı, onu G04 karşılıyor.
 - **Risk:** yeni çekimin tınısı 13 Aralık çekimlerinden farklı çıkarsa bunun en pahalı olacağı yer ilk 30 saniye.
 - Sonuç: y1 düştü; yeni cümle yalnız geri dönüşte (y2 tanışma + yasa, y3 dönüş). Sınama: 48. saatte J başlangıcındaki (hikâyenin bittiği an) düşüş son 5 videonun aynı anındaki düşüşten büyükse karar yanlıştı.
+
+## Sıra (kullanıcı, 16 Aralık: "ses en son; önce her şeyin planını yapalım"; "ses için ekstra onay isteme")
+1. Sıra ve yeni cümle metinleri kilitlenir (y2 tanışma + yasa, y3 bugüne dönüş; kaynak denetimli).
+2. Plan listesi ve animatik: yeni cümleler yer tutucu sessizlikle (build_vo `yeni` alanı); etiketler, çıkan planlar, sarkan planlar.
+3. Animatik Neon'a (ilk 4,5 dk, eski açılışla yan yana); kapak kilidi (N1/N2, Neon + Carbon).
+4. **En son seslendirme:** yalnız kilitlenmiş y2 ve y3, ikişer çekim. Ayrı onay sorulmaz; çağrıdan önce karakter × çekim kullanıcıya bildirilir. Çağrıyı merkez yapar.
+5. Zaman hattı gerçek sese oturtulur → tam render → miks → teslim kapısı.
