@@ -47,3 +47,23 @@ Kilitli filmin verisi `zaman/eski/` altında donduruldu: timeline, planlar, film
 ## Bilinen
 - P140 (sarkan plan listesinde) artık iki yerde: Y1 ve K01. Sarkma düzeltmesi ikisine de geçer.
 - Yer tutucu süre tahmin; gerçek çekimle Y2'nin iç kesmeleri cümle sınırlarına oturtulacak (pay oranları değil sözcük zamanları).
+
+## Güncelleme (16 Aralık, merkezin kilidi)
+- **Y1 düştü:** kanca aynen. Film 9:07,8; E01 0:26,1; A09 → E01 arası 0,97 sn.
+  - Bu bölümün yukarıdaki tablosunda Y1'den sonraki bütün zamanlar 6,1 sn erkene kayar. Güncel zamanlar `zaman/yeni_planlar.md`'de.
+- **Plan listesi:** `zaman/yeni_planlar.md`; `tools/yeniden_diz.py` her çalıştığında yeniden yazar.
+  - 123 satır: yeni başlangıç ve bitiş, plan, ölçek, tür (araya / yeni cümle), cekim.md'deki görsel.
+  - Çıkan 17 plan: P013, P021, P022, P024–P028, P030–P036, P038, P039. P039 Euphemia'nın devrilmesiydi (istisna); artık filmde yok.
+- **Yer tutucu planlarında görünenler** (süreye esnek: Y2'nin iç kesmeleri `pay` oranıyla bölünüyor; çekim gelince sözcük zamanlarına bağlanacak):
+  - **Y2:** "Kız büyüyüp sahneye çıkıyor." → P023 (geniş: sahne, seyirci, kız kardeşler; Theodora mor tokayla).
+    - "İmparatorun yeğeni Jüstinyen'le tanışıyor." → P029 (orta: saray duvarı önünde Theodora ve Jüstinyen karşı karşıya).
+    - "Ama yasaya göre bir senatör," → P041 (yakın: yasa metni, kalem satır yazıyor).
+    - "sahne kadınıyla evlenemez." → P037 (orta: aralarında sürgülü kapalı kapı, kapıda yasa levhası).
+    - "Yasa değişiyor." → P040 (orta: kapı açık, sürgü yerde kırık; Theodora eşikte). P037'den P040'a geçiş bilerek aynı çerçeve.
+  - **Y3:** "Yeniden 532. Geçidin öbür ucundaki oda." → P076 (geniş kesit: solda saray odası, tahtta imparator, ortada geçit, sağda locanın arkası ve kalabalık). G01'in planı; ikinci kullanım geri dönüşün bittiğini gösteriyor. G03'ün P077'sine (orta) kesme.
+- **J'nin girişinde G04'e gönderme** (merkez): J01'in sonu → **P079 araya** (6:33,4–6:34,6). G04'ün kesiti; dışında ışığa çıkmış kâtip (Prokopios) → P119: aynı kâtip kesiği masasında, `üç`te üç kitap. G04'teki "Büyük ihtimalle o odada değildi"nin görüntüsü, kitapların başına aynen dönüyor.
+- **Kapak N1 ("GEMİ HAZIRDI") seçilirse, P001–P002:**
+  - P002 (0:02,9–0:05,1, orta) figürsüz liman. İskelede iki boş gemi, ön planda büyük boş tekne. Fener tekne gövdesinde ancak ~4,9 sn'de küçük bir ışık olarak yanıyor. Gökyüzü dumanlı gündüz.
+  - N1'in vaadi gece, ışıklı yelken ve belirgin fener. İlk 5 sn'de bu kısmen karşılanıyor: boş gemi var, fener geç ve küçük.
+  - N1 seçilirse öneri: fener `hazır`da (4,1 sn) yansın ve büyüsün (sıcak hale ≈ 2×). Ön plandaki teknenin yelkeni N1'deki gibi açık tonda olsun. Gece yapmak açılışın "beş gündür yanıyor" dumanlı gündüzünü bozar; önermiyorum.
+  - N2 (mozaik yüz) seçilirse ilk 5 sn'de mozaik yok; vaat filmde J12'de (≈ 7:30) karşılanıyor. Bu, "ilk 5 sn kapağın vaadi" tavsiyesine uymuyor; not.

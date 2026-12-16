@@ -1,5 +1,5 @@
 {
- "_not": "v3 (merkez kararı 16 Aralık): v2a + yeni cümle yerleri Y1 (A06–A07), Y2 (C07k+D05+D07k yerine), Y3 (D10–G03); C02 çıkar; A09 sonrası 0,95 sn",
+ "_not": "v3 (merkez kilidi 16 Aralık): v2a + yeni cümle yerleri Y2 (C07+D05+D07 yerine; C02 çıkar) ve Y3 (D10–G03); Y1 düştü (kanca aynen); A09 sonrası 0,95 sn",
  "cikar": [
   "B02",
   "B04",
@@ -35,7 +35,6 @@
     "A04",
     "A05",
     "A06",
-    "Y1",
     "A07",
     "A08",
     "A09"
@@ -175,10 +174,6 @@
   ]
  ],
  "yeni": {
-  "Y1": {
-   "alt": "O günden kalan bir söz bugün hâlâ onun adıyla paylaşılıyor. Peki gerçekten onun mu?",
-   "sure": 5.6
-  },
   "Y2": {
    "alt": "Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor.",
    "sure": 9.6

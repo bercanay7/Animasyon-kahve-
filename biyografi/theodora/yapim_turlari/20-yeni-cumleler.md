@@ -26,3 +26,30 @@ Sıra: `vo/sira_v3.json`. Yeni cümlelerin yerinde sessizlik var; süre 9:06,8.
 **Kredisiz düzeltmeler:**
 - A09 → E01 boşluğu 0,97 sn.
 - G04 → G05 düzey sıçraması: G05 ([firmly]) sesli RMS −19,1 dB; G04 −22,6, G06 −22,5. Sıçrama +3,5 dB, tepe farkı +1,2 dB. Miks turunda G05 −2 dB civarına çekilir; tırnak açılışının vurgusu kalsın diye tamamı değil. Not.
+
+## Kilit (16 Aralık, merkez): Y1 düştü, Y2a ve Y3a kilitli
+- **Y1 eklenmiyor** (gerekçe `YENIDEN_KURGU.md`). Kanca aynen; `vo/sira_v3.json`'dan Y1 yer tutucusu çıktı. Süre 9:07,8, E01 0:26,1.
+- **Toplam:** 143 + 39 = 182 karakter (`alt`); `tts` ile etiketler dahil aşağıda. × 2 çekim.
+
+| id | `alt` (altyazı, kilitli) | `tts` (seslendirme metni) | `tts` kar. | yer |
+|---|---|---|---|---|
+| Y2 | Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor. | [calmly] Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor. | 152 | B09 ile D09 arası (C02, C07, D05, D07 çıkar) |
+| Y3 | Yeniden 532. Geçidin öbür ucundaki oda. | [calmly] Yeniden beş yüz otuz iki. Geçidin öbür ucundaki oda. | 61 | D10 ile G03 arası |
+Etiketli toplam 213 karakter × 2 = **426**.
+
+### Seslendirme çağrısı için (13 Aralık çekimleriyle aynı)
+- **Model:** `eleven_v4`.
+- **Ses:** Emrullah. 13 Aralık'ta `creative_list_voices`'tan alınan `voice_id`: `DpEiQMnL9WxMsymCsjPY` (`vo/uretim.json`). Kural gereği çağrıdan önce yeniden `creative_list_voices` ile doğrulanır.
+- **Akış:** `MSXVrDotumWvnjRPZOUL`; 12 düğüm, hepsi `eleven_v4`.
+- **Ses ayarları:**
+  - 13 Aralık çağrıları stability, similarity, style ve hız vermedi; düğümlerde (`creative_get_flow`) ayar alanı yok.
+  - Bu yüzden aynısı: ayar parametresi verilmez, sesin varsayılanları kullanılır.
+  - Aynı akışa yeni düğüm olarak eklenirse karşılaştırma kolay olur.
+- **Biçim:** her cümle 13 Aralık'taki gibi `[calmly]` ile başlar (bütün düğümlerin ilk etiketi). Sayılar yazıyla ("beş yüz otuz iki"; 13 Aralık: "On sekiz Ocak").
+  - Okunuş yazımı: `tts`'te "Jüstinyen" (13 Aralık'ta da böyle). "Teodora", "Prokopyos" bu iki cümlede geçmiyor.
+- **Okuma notu:**
+  - İki cümle tek oturumda, tek çağrıda (aynı ses dokusu): `Y2` metni + boş satır + `Y3` metni.
+  - Y3'te "beş yüz otuz iki."den sonra kısa durak (nokta yeter; gerekirse kesmede ≥ 0,4 sn sessizlik eklenir).
+  - Y2 tek nefes ritminde, "Yasa değişiyor." düşen tonla.
+- **Çekim:** 2 çekim = iki ayrı çağrı (`generations_count` varsayılan); her çağrıda iki cümle birlikte. Her çağrı bir kez.
+- **Gelince:** `vo/y/` altına; `senaryo.json`'a Y2 ve Y3 segmentleri, `vo/bolumler.json`'a yeni bölüm; `sira_v3.json`'daki `yeni` alanı silinir. `build_vo.py` + `yeniden_diz.py` yeniden çalışır; Y2'nin iç kesmeleri sözcük zamanlarına oturtulur.

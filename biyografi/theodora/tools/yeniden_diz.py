@@ -77,3 +77,32 @@ for a, b in zip(P, P[1:]):
 for p in P:
     h = (p[3] - p[2]) / (p[1] - p[0])
     if abs(h - 1) > .05: print(f'  hız {h:.2f} {f(p[0])}–{f(p[1])} {p[4]}')
+# plan listesi (yeni zaman): her eski plan, düştüğü her blokta (zaman/yeni_planlar.md)
+FL = sorted(FILM.values(), key=lambda x: x['bas'])
+def ters(blk, t):
+    for p in blk:
+        if p[2] - 1e-6 <= t <= p[3] + 1e-6: return p[0] + (t - p[2]) * (p[1] - p[0]) / max(1e-6, p[3] - p[2])
+bloklar = []; cur = [P[0]]
+for a, b in zip(P, P[1:]):
+    if abs(b[2] - a[3]) > .01: bloklar.append(cur); cur = []
+    cur.append(b)
+bloklar.append(cur)
+CEKIM = {}
+for line in open('cekim.md', encoding='utf-8'):
+    if re.match(r'^\| P\d', line): c = [x.strip() for x in line.strip().strip('|').split('|')]; CEKIM[c[0]] = c[5]
+satir = []; gorulen = {}
+for blk in bloklar:
+    c, d = blk[0][2], blk[-1][3]; ad = {p[4].split(' ')[0].split(':')[0] for p in blk}
+    for k, pl in enumerate(FL):
+        a = max(pl['bas'], c); e = min(FL[k + 1]['bas'] if k + 1 < len(FL) else ESKI_DUR, d)
+        if e - a < .05: continue
+        n0, n1 = ters(blk, a), ters(blk, e); gorulen[pl['id']] = gorulen.get(pl['id'], 0) + 1
+        tur = 'araya' if any(p[4].startswith('ekle') for p in blk) else 'yeni cümle' if any(p[4][:1] == 'Y' for p in blk) else ''
+        satir.append((n0, n1, pl['id'] + ('~%d' % (gorulen[pl['id']] - 1) if gorulen[pl['id']] > 1 else ''), pl['olcek'], tur, '+'.join(pl['kaynak']), (CEKIM.get(pl['kaynak'][0], '') or '')[:110]))
+satir.sort()
+cikan = [p['id'] for p in FL if p['id'] not in gorulen]
+with open('zaman/yeni_planlar.md', 'w') as o:
+    o.write(f'# Yeni plan listesi (tools/yeniden_diz.py; {sys.argv[1] if len(sys.argv) > 1 else "vo/sira_v3.json"})\n\nFilm {f(DUR)}. Plan kimliği kilitli filmdeki (zaman/eski/film.json); `~1` aynı planın ikinci kullanımı. "araya": tools/yeniden.json `ekle`; "yeni cümle": yer tutucu Y2/Y3.\n\n| Yeni baş | Bitiş | Süre | Plan | Ölçek | Tür | Görsel (cekim.md) |\n|---|---|---|---|---|---|---|\n')
+    for n0, n1, pid, ol, tur, kay, gor in satir: o.write(f'| {f(n0)} | {f(n1)} | {n1 - n0:.1f} | {pid} | {ol} | {tur} | {gor} |\n')
+    o.write(f'\n**Çıkan planlar ({len(cikan)}):** ' + ', '.join(cikan) + '\n')
+print('plan listesi:', len(satir), 'satır; çıkan', len(cikan))

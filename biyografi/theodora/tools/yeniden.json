@@ -1,13 +1,6 @@
 {
  "_not": "Yeniden kurgu (16 Aralık) için zaman eşlemesi tarifleri (tools/yeniden_diz.py). 'yeni': yeni cümle → eski film pencereleri ('pay' süre oranı; plan ya da cümle başından 'ofs'). 'ekle': yeni sözcükte eski filmin başka bir anı (hız 1). 'etiket': ekran etiketi (yeni zaman, y < 880).",
  "yeni": {
-  "Y1": [
-   {
-    "plan": "P140",
-    "ofs": 0.0,
-    "pay": 1
-   }
-  ],
   "Y2": [
    {
     "plan": "P023",
@@ -88,6 +81,17 @@
     "ofs": 0.0
    },
    "_not": "B02 çıktı: kızların çelenkli yakın planı (P011) P010 orta → P012 orta arasında ölçek kırar"
+  },
+  {
+   "cue": "J02",
+   "kelime": "prokopyos",
+   "once": 0.7,
+   "sure": 1.15,
+   "eski": {
+    "plan": "P079",
+    "ofs": 1.15
+   },
+   "_not": "merkez: J'nin girişinde G04'e görsel gönderme. G04'ün kesiti, dışında ışığa çıkmış kâtip (Prokopios) → P119'da aynı kâtip kesiği masasında, `üç`te üç kitap"
   }
  ],
  "etiket": [
