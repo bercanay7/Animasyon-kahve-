@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 D = os.path.dirname(os.path.abspath(__file__)); B = 16
 try: F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 22)
 except Exception: F = ImageFont.load_default()
-t = Image.new('RGB', (3 * B + 2 * 640, 40 + 360 + 94 + 4 * B), (236, 236, 236)); d = ImageDraw.Draw(t)
-for i, a in enumerate(['F1', 'F1v2']):
+t = Image.new('RGB', (4 * B + 3 * 640, 40 + 360 + 94 + 4 * B), (236, 236, 236)); d = ImageDraw.Draw(t)
+for i, a in enumerate(['F1', 'F1v2', 'F1v3']):
     im = Image.open(os.path.join(D, f'kapak_{a}.jpg')).convert('RGB'); x = B + i * (640 + B); k = im.resize((168, 94), Image.LANCZOS)
     d.text((x, 8), a, fill=(20, 20, 20), font=F); t.paste(im.resize((640, 360), Image.LANCZOS), (x, 40))
     for j, c in enumerate([(15, 15, 15), (255, 255, 255)]):
