@@ -1,5 +1,5 @@
 {
- "_not": "v3 (merkez kilidi 16 Aralık): v2a + yeni cümle yerleri Y2 (C07+D05+D07 yerine; C02 çıkar) ve Y3 (D10–G03); Y1 düştü (kanca aynen); A09 sonrası 0,95 sn",
+ "_not": "v3 (merkez kilidi 16 Aralık): v2a + yeni cümle yerleri Y2 (C07+D05+D07 yerine; C02 çıkar) ve Y3 (D10–G03); Y1 düştü (kanca aynen); A09 sonrası 0,95 sn; 16 Aralık: Y2 ve Y3 çekimi geldi (vo/y/)",
  "cikar": [
   "B02",
   "B04",
@@ -172,15 +172,5 @@
     "L04"
    ]
   ]
- ],
- "yeni": {
-  "Y2": {
-   "alt": "Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor.",
-   "sure": 9.6
-  },
-  "Y3": {
-   "alt": "Yeniden 532. Geçidin öbür ucundaki oda.",
-   "sure": 2.6
-  }
- }
+ ]
 }

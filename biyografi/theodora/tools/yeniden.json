@@ -5,27 +5,27 @@
    {
     "plan": "P023",
     "ofs": 0.2,
-    "pay": 28
+    "kelime": "kız"
    },
    {
     "plan": "P029",
     "ofs": 0.0,
-    "pay": 42
+    "kelime": "imparatorun"
    },
    {
     "plan": "P041",
     "ofs": 0.0,
-    "pay": 22
+    "kelime": "ama"
    },
    {
     "plan": "P037",
     "ofs": 3.0,
-    "pay": 33
+    "kelime": "sahne"
    },
    {
     "plan": "P040",
     "ofs": 0.0,
-    "pay": 22,
+    "kelime": "yasa",
     "_not": "kapalı kapı (P037) → açık kapı (P040): aynı çerçevede eşleşen kesme, ölçek bilerek aynı"
    }
   ],
@@ -33,7 +33,7 @@
    {
     "plan": "P076",
     "ofs": 2.0,
-    "pay": 1
+    "kelime": "yeniden"
    }
   ]
  },

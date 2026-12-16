@@ -32,11 +32,19 @@ son_yeni = yeni_sira[-1]
 for k, sid in enumerate(yeni_sira):
     n0 = NC[sid]['s'] - L if k else 0.0
     n1 = NC[yeni_sira[k + 1]]['s'] - L if k + 1 < len(yeni_sira) else None
-    if sid in SIRA.get('yeni', {}):
-        tarif = R['yeni'][sid]; top = sum(x['pay'] for x in tarif); t = n0
+    if sid in R['yeni']:   # yeni cümle: tarifteki eski pencereler; sınırlar 'kelime'nin gerçek başlangıcından 0,2 sn önce (yoksa 'pay' oranı)
+        tarif = R['yeni'][sid]; ws = [x for x in NW if x['id'] == sid]
+        if all('kelime' in x for x in tarif):
+            sin = [n0]; j0 = 0
+            for x in tarif[1:]:   # sırayla, bir önceki sınırdan sonra; önce tam eşleşme (sahne ≠ sahneye, yasa ≠ yasaya)
+                j0 = next((j for j in range(j0, len(ws)) if ws[j]['w'] == x['kelime']), None) or next(j for j in range(j0, len(ws)) if ws[j]['w'].startswith(x['kelime']))
+                sin.append(ws[j0]['s'] - L); j0 += 1
+            sin.append(n1)
+        else:
+            top = sum(x['pay'] for x in tarif); sin = [n0]
+            for x in tarif: sin.append(sin[-1] + (n1 - n0) * x['pay'] / top)
         for j, x in enumerate(tarif):
-            d = (n1 - n0) * x['pay'] / top; o0 = kaynak(x)
-            P.append([t, t + d, o0, o0 + d, f"{sid}:{x.get('plan') or x.get('cue')}"]); t += d
+            o0 = kaynak(x); P.append([sin[j], sin[j + 1], o0, o0 + sin[j + 1] - sin[j], f"{sid}:{x.get('plan') or x.get('cue')}"])
         continue
     o0 = OC[sid]['s'] - L if k else 0.0; ne = NC[sid]['e']; oe = OC[sid]['e']
     assert abs((ne - n0) - (oe - o0)) < .02 or k == 0, (sid, ne - n0, oe - o0)
