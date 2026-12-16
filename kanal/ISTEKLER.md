@@ -9,6 +9,9 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 16 Ara | "Niye tutmuş tek işimizi örnek almıyoruz? Onu, öğrendiklerimizi, dışarıdan bulduklarımızı harmanlayalım" (kullanıcı) | bitti | `analiz/2026-12-16-harman.md`: Sisifos'un anatomisi, bıraktıklarımız, dokuz ilke (kanca iki soru, geri sarma yok, kapalı olaylar, söz verilmiş son bölüm…); Theodora ve Odysseia'ya uygulama |
+| 16 Ara | "Theodora'ya da yapalım bir şeyler yeni öğrendiklerimizle" (kullanıcı) | yapılıyor | `biyografi/theodora/YENIDEN_KURGU.md`: isyan öne, geri dönüş konseyde ≤ 60 sn, sarkan planlar; iş yapım sohbetinde (session_01DiDBP9jCjwfttg63HbVGw5), ilk kapı ses. Eski teslim yedek |
+| 16 Ara | "Evet birleştir" (merkez ana dala doğrudan yazsın); "sana da Antigravity vereyim" (kullanıcı) | bitti / sırada | Merkez main'e doğrudan push ediyor. Gemini API bu oturumda çalışıyor; Antigravity (agy, Neon/Carbon) girişi kullanıcıdan bekleniyor |
 | 16 Ara | "Kredi de harcayabiliriz ses için, önemli değil" (kullanıcı; Theodora yeniden kurgu ve seslendirme bağlamında) | yeni merkezde | Maliyet engel değil: Theodora'da yeni hook/köprü cümleleri, Odysseia ~47 B serbest. Kredi kuralı işler: çağrıdan önce hesap + kalan kredi, onay çağrıdan hemen önce |
 | 16 Ara | Theodora "bitti dedik ama yeniden render gerektiren değişiklikler olabilir" (kullanıcı) | yapılıyor | Merkezin önerisi: bir kez, toplu yeniden render (kredi yok). Aday işler: donuk_kare.py'nin 9 aralığından sarkanlar, ilk iki dakikadaki üç soyut cümlenin (1:27, 1:36, 1:55) görüntüsü. Aralık listesi eski merkezden bekleniyor |
 | 16 Ara | Duete Seneca başlığını Studio'da da değiştirsin (kullanıcı) | yapılıyor | Duete'ye erişim yok; kullanıcıya Duete istemi verildi (sohbette). Başlık "Neron Hocasına Ölmesini Emretti"; zamanlama 19 Aralık 18:00 değişmez; doğrulama 19 Aralık yayın günü görevinde |
