@@ -192,3 +192,21 @@ Neon ve Carbon v2'yi dinledi; 8 maddenin 8'i tuttu, koro, ayin ya da dua çağr�
 - `miks.py` bu makinede iki kez art arda çalıştırıldı; iki çıktı bayt bayt aynı (sha256 yukarıda).
 - Sıra: `muzik.py` → `efekt.py` → `miks.py`. `miks.py`, `muzik.wav` ve `efekt.wav`'ı okur; o yüzden önce bu iki dosyanın sha256'sı karşılaştırılır.
 - Uyarı: kayan noktalı FFT sonuçları başka bir makinede, başka numpy sürümünde ya da başka bir CPU'da en son bitte değişebilir. 16 bit nicemlemede bu ender olarak birkaç örneği değiştirir. sha256 tutmazsa önce `muzik.wav`/`efekt.wav` hash'lerine bakılmalı, sonra ölçümlerle (LUFS, dBTP, düzeyler) karşılaştırılmalı.
+
+## Yeniden kurgu (16 Aralık): izler yeni sıraya taşındı, yeniden miks
+- **Yöntem:** müzik ve efekt yeniden bestelenmedi. Kilitli izler, görüntüyle aynı zaman eşlemesiyle yeni sıraya taşındı (`ses/yeniden_ses.py`, `zaman/yeni.js`). Ses ve görüntü aynı eşlemede, senkron korunuyor.
+  - **Kaynak izler:** `ortak.py` artık `SES_TL`, `SES_FILMJSON` ve `SES_SURE` ortam değişkenlerini okuyor. `zaman/eski/` ile çalıştırınca kilitli izler bit bit aynı çıkıyor: muzik `3a624b0d…`, efekt `52a17caa…`.
+  - **Müzik:**
+    - her parça hız 1 ile alınıyor, perde değişmiyor;
+    - eski zamanda > 0,5 sn sıçrayan eklemde 0,45 sn eşit güçlü çapraz geçiş var (10 eklem);
+    - araya sokulan kısa planlarda (Prokopios, P011, J'deki P079) müzik sıçramıyor, çevresiyle sürüyor;
+    - Y2'de beş görüntü penceresi yerine P029'dan (tanışma) tek parça sürüyor.
+  - **Efekt:** görüntüyle birebir (19 eklem, 0,04 sn geçiş). Araya sokulan planın sesi de birlikte geliyor (ör. Prokopios'un kalemi).
+- **Miks** (`SES_CIKTI=… SES_SURE=550.095 python3 ses/miks.py`):
+  - `miks_ayar.json` `VO_KAZANC`: G05 −2,0 dB (merkezin notu; [firmly] cümlesi komşularından +3,5 dB öndeydi).
+  - `ortak.py` `SESSIZ`: kefen pencereleri artık plan yerine sonraki cümleden (`S('G11') − 0,2`, `S('K04') − 0,2`). Kilitli filmde aynı değerler (360,667 ve 594,487).
+- **Sonuç** (550,10 sn): **−14,00 LUFS, −1,50 dBTP**, LRA 4,1 LU; sınırlayıcı en derin −4,7 dB.
+  - Müzik −60 dB üstü 525/550 sn, medyanı −25,4 dB.
+  - Müzik eklemlerinde tık yok: en büyük örnek farkı 0,040, izin 99,99. yüzdeliği 0,036, sıçrama yok.
+  - sha256 `miks.wav` `b7e2bbc71a707745…`.
+- **Dinlenecekler:** 0:26 (kanca → idam), 2:45 (G02 → geri dönüş), 3:15–3:26 (Y2, tek müzik parçası), 3:40 (Y3 → konsey), 6:33 (J'deki P079).

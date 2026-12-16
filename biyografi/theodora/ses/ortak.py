@@ -118,6 +118,6 @@ def mmss(t): return '%d:%04.1f' % (t // 60, t % 60)
 # ── sessizlik pencereleri: müzik ve efekt burada sıfır (yankı kuyruğu dahil) ──
 # kefendir (G10, K03) sonu → kesme; içinde en az 1,25 sn tam sessizlik
 SESSIZ = [
-    ('P086 kefendir', W('G10', 'kefendir', son=True), P('P087')),
-    ('P142 kefendir', W('K03', 'kefendir', son=True), P('P143')),
+    ('P086 kefendir', W('G10', 'kefendir', son=True), S('G11') - .2),   # = P('P087') kilitli filmde (360,667); yeniden kurguda da geçerli
+    ('P142 kefendir', W('K03', 'kefendir', son=True), S('K04') - .2),   # = P('P143') (594,487)
 ]
