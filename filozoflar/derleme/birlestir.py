@@ -98,7 +98,8 @@ def srt_oku(p):
         g = list(map(int, m.groups()))
         out.append((g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000, g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000, '\n'.join(L[2:])))
     return out
-ts = lambda s: f'{int(s // 3600):02d}:{int(s % 3600 // 60):02d}:{int(s % 60):02d},{int(round(s % 1 * 1000)) % 1000:03d}'
+def ts(s):  # milisaniyeye önce yuvarla (724,99999 → 12:04,000 hatası, 16 Aralık)
+    m = int(round(s * 1000)); return f'{m // 3600000:02d}:{m % 3600000 // 60000:02d}:{m % 60000 // 1000:02d},{m % 1000:03d}'
 def mmss(s):
     s = int(s); return f'{s // 3600}:{s % 3600 // 60:02d}:{s % 60:02d}' if s >= 3600 else f'{s // 60}:{s % 60:02d}'
 
@@ -119,6 +120,14 @@ def srt():
             s2, e2 = max(s, p['a']) + off, min(e, p['b']) + off
             cues.append((s2, e2, txt))
     cues.sort()
+    def sar(t):  # 42 karakteri aşan satır: iki satıra en dengeli sözcük sınırından yeniden bölünür (teslim denetimi srt_bicim)
+        if all(len(x) <= 42 for x in t.split('\n')): return t
+        w = t.replace('\n', ' ').split(); en = None
+        for i in range(1, len(w)):
+            a, b = ' '.join(w[:i]), ' '.join(w[i:])
+            if len(a) <= 42 and len(b) <= 42 and (en is None or abs(len(a) - len(b)) < en[0]): en = (abs(len(a) - len(b)), a + '\n' + b)
+        return en[1] if en else t
+    cues = [(s, e, sar(t)) for s, e, t in cues]
     o = '\n'.join(f'{i}\n{ts(s)} --> {ts(e)}\n{t}\n' for i, (s, e, t) in enumerate(cues, 1))
     open(os.path.join(HERE, 'filozoflarin-hayati.tr.srt'), 'w', encoding='utf-8').write(o)
     print(f'{len(cues)} satır; çıkanlar ({len(cikan)}):'); [print('  ', c) for c in cikan]

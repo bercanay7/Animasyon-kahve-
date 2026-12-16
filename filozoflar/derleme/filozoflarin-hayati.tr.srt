@@ -829,8 +829,8 @@ ve gençleşmiş bir Sokrates'e aittir."
 
 182
 00:10:55,215 --> 00:11:00,315
-İşin tuhafı, Platon'un yazdığı
-bir diyalogda Sokrates yazıya hiç güvenmez.
+İşin tuhafı, Platon'un yazdığı bir
+diyalogda Sokrates yazıya hiç güvenmez.
 
 183
 00:11:00,775 --> 00:11:03,835
@@ -909,7 +909,7 @@ Sokrates'in sözleriyle biter:
 ama bana zarar veremezler."
 
 199
-00:12:04,000 --> 00:12:08,542
+00:12:05,000 --> 00:12:08,542
 Senden geriye ne kalacak,
 ve onu kim taşıyacak?
 
@@ -1511,8 +1511,8 @@ Hiciv yazarı ona gülüyor.
 
 329
 00:20:24,817 --> 00:20:30,327
-Kırılan bacak hikâyesini de belki bu yüzden
-seviyoruz: içinde bir zalim var.
+Kırılan bacak hikâyesini de belki bu
+yüzden seviyoruz: içinde bir zalim var.
 
 330
 00:20:30,696 --> 00:20:35,347
@@ -1882,8 +1882,8 @@ karısı Paulina'yı anlatıyor.
 
 409
 00:25:21,190 --> 00:25:26,450
-Ateşlenince kentten hemen ayrılmak istiyor;
-Paulina onu tutmaya çalışıyor.
+Ateşlenince kentten hemen ayrılmak
+istiyor; Paulina onu tutmaya çalışıyor.
 
 410
 00:25:26,590 --> 00:25:30,750
@@ -2850,8 +2850,8 @@ Dersleri öğrencileriyle yürüyerek veriyor.
 
 620
 00:37:37,870 --> 00:37:43,280
-Okulu bu yüzden bir başka adla da anılacak:
-Peripatos, yani gezinti yolu.
+Okulu bu yüzden bir başka adla da
+anılacak: Peripatos, yani gezinti yolu.
 
 621
 00:37:43,860 --> 00:37:47,440

@@ -10,8 +10,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 ## Dosyalar
 | Dosya | Ne için |
 |---|---|
-| `teslim/filozoflarin-hayati.mp4` | **YouTube'a yüklenecek dosya** (43:00,7). 1920×1080, 30 fps, **H.265** iki geçiş (8 bit, hvc1), 1,08 Mbps; AAC 192k, Türkçe ses etiketi, BT.709; **396,5 MiB**; ses −14,5 LUFS, gerçek tepe −1,4 dBTP (teslim dosyasında ölçüldü). Dosya adı ana arama ifadesi. Depoda değil, sohbette gönderildi |
-| `teslim/filozoflarin-hayati-telefon.mp4` | Telefonda izlemek için küçük kopya (88 MiB; 720p H.265 CRF 30, AAC 96k). Müziği telefon hoparlöründe bir kez dinle |
+| `teslim/filozoflarin-hayati.mp4` | **YouTube'a yüklenecek dosya** (43:00,7). 1920×1080, 30 fps, **H.265** iki geçiş (8 bit, hvc1), 1,08 Mbps; AAC 192k, Türkçe ses etiketi, BT.709; **396,4 MiB**; ses −14,1 LUFS, gerçek tepe −1,8 dBTP (teslim dosyasında ölçüldü). **16 Aralık: ses yenilendi** (efekt yatakları çıkmış bölüm sesleri, loudnorm yerine sabit kazanç); görüntü aynı, 3 Aralık kopyasının yerine bu yüklenir. Dosya adı ana arama ifadesi. Depoda değil, sohbette gönderildi |
+| `teslim/filozoflarin-hayati-telefon.mp4` | Telefonda izlemek için küçük kopya (88 MiB; 720p H.265 CRF 30, AAC 96k; −15,1 LUFS, −1,4 dBTP; 16 Aralık sesi). Müziği telefon hoparlöründe bir kez dinle |
 | `kapak/A.jpg` | Kapak A, "BİRİ KALDI. BİRİ KAÇTI." (vurgu "KALDI.", kâsenin turuncusu #E07E40). Sokrates'e kâse uzatılıyor (Sokrates bölümü P070, 8:12; aynalı). Vaat 0:00–0:06 ("Kaçabilirdi. Kaçmadı."); "biri kaçtı"nın cevabı 36:42'de Aristoteles |
 | `kapak/B.jpg` | Kapak B, "İLKİ ZEHİRDİ" (vurgu "ZEHİRDİ"). Yalnız kâse ve uzatan el (aynı kare, yakın kırpım). Vaat 0:00–0:05 ("eline zehir dolu bir kâse veriliyor") |
 | `kapak/C.jpg` | Kapak C, A ile aynı yazı ("BİRİ KALDI. BİRİ KAÇTI."), görüntü beş filozofun gerçek portresi yan yana (kullanıcının önerisi). Sokrates kartı kâsenin turuncusunda (vurgu). Epiktetos kartı 1715 gravürü (tasavvur; antik portresi yok), Seneca Berlin ikili hermesi. Künyeler açıklamada; kaynaklar `kapak/buste/KAYNAK.md`. Merkez notu: süre rozeti Aristoteles kartının sakalının altını örter (yüz açık); kabul edildi |
