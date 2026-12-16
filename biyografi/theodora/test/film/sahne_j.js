@@ -97,7 +97,7 @@ function J_kenarNot(R, x, y, u, tohum = 3) { if (u <= 0) return; const r = rng(t
 // ═══ P116 (477,55; 6,56 sn) orta → geniş (P116 + P117): Theodora pencerenin önünde (diz üstü; diadem, uzun VURGU manto, geniş yaka); perde kıpırdar. `yıl`da orta pencerede uzak 537 kubbesi ışık alır;
 // kamera salona geri çekilir; `üç`te üç yüksek pencere birlikte ışık alır, salon aydınlanır; `memurlar`da memurlar küme hâlinde soldan yürüyerek girer (sıra değil); `göreve` (çapa atıldı) küme durur, kuşaklar ışık alır ═══
 const J_PEN = [[470, 650], [870, 1050], [1270, 1450]], J_PY = [210, 730];
-const J_MEM = [{ a: 60, b: 470, y: 916, boy: 404, yas: .55 }, { a: -60, b: 610, y: 896, boy: 380, yas: .7 }, { a: 150, b: 760, y: 934, boy: 414, yas: .62 }, { a: -150, b: 300, y: 940, boy: 396, yas: .78 }, { a: -10, b: 880, y: 902, boy: 392, yas: .5 }];
+const J_MEM = [{ a: 60, b: 455, y: 948, boy: 418, yas: .45 }, { a: -60, b: 640, y: 884, boy: 368, yas: .5 }, { a: 150, b: 735, y: 930, boy: 410, yas: .4 }, { a: -150, b: 285, y: 906, boy: 384, yas: .45, don: 1 }, { a: -10, b: 905, y: 962, boy: 430, yas: .35 }];   /* Carbon (16 Aralık): düzgün sıra + belden eğilen (yaşlı duruşu) okunuyordu; yaş düşük (dik gövde), derinlik ve aralık düzensiz, soldaki durunca yarım döner */
 pf('P116', (R, st) => { const t = st.t, lt = t - st.at, yi = ey(st, 'yil', .5, E.out2), uc = ey(st, 'uc', .5, E.out2), me = ey(st, 'memurlar', 1.1, E.out2), M = E_(st, 'memurlar') - st.at, gv = E.out2(clamp((lt - (M + .55)) / .4));
   R.havuz(lerp(1100, 960, uc), 460, lerp(820, 1500, uc), { kar: lerp(.62, .3, uc), isi: .12, renk: '255,226,180' }); R.kenarIsik({ katlar: [4], d: 3, r: 900, a: .3 + .3 * uc, x: 960, y: 420 });
   R.kat(0, .7, 0); BIZANS.oda(R, t, { zy: 900, tohum: 11 });
@@ -105,7 +105,7 @@ pf('P116', (R, st) => { const t = st.t, lt = t - st.at, yi = ey(st, 'yil', .5, E
   R.kat(1, .7, 0); J_serit(R, 250 + lt * 60, .1 + .08 * uc); if (uc > 0) for (const [a, b] of J_PEN) R.isik((a + b) / 2, 520, 420, .3 * uc);
   R.kat(2, .85, .5); BIZANS.perde(R, 760, 860, 200, 880, t, { bag: 790, v: .64 }); BIZANS.sutun(R, 1160 + 200, 905, 190, 70, { v: .5 });
   // memurlar: küme (sıra değil), soldan girer; dağınık boylar, farklı adım fazı; `göreve`de durur, omuzdan inen kuşak ışık alır
-  R.kat(3, 1, .7); for (const [i, m] of J_MEM.entries()) { const u = clamp(me * 1.12 - i * .03), w = G_yuru(m.a, m.b, u, m.boy); const k = D_kisi(R, { ...DAN, yas: m.yas, ...w, y: m.y, boy: m.boy, f: 1, basEgim: .04 + .03 * Math.sin(t * 1.3 + i) }, { pay: 4 }); J_kusak(R, k, 1, gv * (.5 + .25 * uc)); }
+  R.kat(3, 1, .7); for (const [i, m] of J_MEM.entries()) { const u = clamp(me * 1.12 - i * .03), w = G_yuru(m.a, m.b, u, m.boy); const k = D_kisi(R, { ...DAN, yas: m.yas, ...w, y: m.y, boy: m.boy, f: m.don && u >= 1 && gv > .5 ? -1 : 1, basEgim: .02 + .02 * Math.sin(t * 1.3 + i) }, { pay: 4 }); J_kusak(R, k, 1, gv * (.5 + .25 * uc)); }
   R.kat(4, 1, .8); theo(R, { x: 1162, y: 905, boy: 640, f: -1, poz: 'dur', ruzgar: .12 * Math.sin(t * .9), basEgim: .04 + .025 * Math.sin(t * .7) }, 1, true);
 }, { yil: [920, 480, 160, 120], uc: [440, 240, 1050, 300], memurlar: [140, 500, 560, 420] },
   [[0, { x: 1080, y: 470, z: 1.48 }], ['@yil', { x: 1072, y: 470, z: 1.52 }, E.lin], [.24, { x: 1068, y: 470, z: 1.54 }, E.lin], [.36, { x: 960, y: 540, z: 1.0 }, E.io2], [1, { x: 960, y: 540, z: 1.03 }, E.lin]]);
