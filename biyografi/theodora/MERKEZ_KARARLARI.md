@@ -44,3 +44,5 @@ Devir: ana sohbetten merkeze (`merkez_talimati.md`). Kullanıcı kararı: vurgu 
 - Kota sırası: önce Kiklop kapakları (K1 24 Aralık), sonra Theodora levhaları. Bitiş: **28 Aralık**'ta yeni teslim kopyası; Neon taraması + `teslim_denetimi.py` geçmezse eski teslim kopyası yayına girer.
 
 - **15 Aralık ilerleme:** levhalar motora girdi (`test/film/ortak.js` levha bölümü, `?levha=0` eski görünüm); Neon iki tur: pencere yangını ve tribün soluğu düzeltildi, 2× keskinleştirilmiş levhalar (`levha/x2/`), etkin büyütme ≤ 1,28. Neon'un çelenk=hale, anahtar=haç iddiaları 246 px'te karede tutmadı. Tam teslim yeniden üretiliyor (kredisiz: VO depoda, müzik ve efekt sentez).
+
+- **16 Aralık, kullanıcının kararı: mozaik yüzlü kapak M teste girer** (5. maddenin kapak için istisnası). Hale görünmez; ikona okuması kabul edilen risk. Test M (yüz) / K (yüzsüz), aynı yazı. `kapak/mozaik_m/KAYNAK.md`.
