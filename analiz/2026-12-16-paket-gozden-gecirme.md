@@ -41,3 +41,6 @@ Yabancı testinin 1. maddesinden kalan tek video Theodora: dört kapakta da kim 
 - **Süren testler:** Sokrates, Epiktetos; Ölümsüzlük 18 Aralık'a dek. Bunlarda başlık değişmez.
 - **Eski videolarda tek değişken:** Frankenstein ve Gılgamış'ta yalnız kapak (merkezin deneyi, 14 gün önce/sonra TO); **Frankenstein başlık önerim geri çekildi.** Dorian, Stanford ve Lale'de yalnız başlık (bu notun önerisi). Kullanıcı Studio'da değiştirdiği günü yazar; ölçüm o tarihten.
 - **Mozaik aday (M):** merkezin şartları: halenin hiçbir parçası (yay, ışın, **başı çevreleyen düz renk**) olmayacak; lisans doğrulanacak; 168×94'te hale ya da ikona okunuyorsa aday düşer. M1'de halka yok ama başın çevresindeki altın zemin halenin içidir: şartın üçüncü kısmına takılabilir. Neon ve Carbon okuması merkezde; geçerse K/C ikilisine karşı tartılır.
+
+## Studio'nun "Önerileri etkileyen unsurlar" ekranları (16 Aralık öğlen) ve düzeltme
+`2026-12-16-studio-oneri-unsurlari.md`. Studio'nun iyi dediği üç kapağın başlığı da "Ad: sen-sorusu?" kalıbında. **Stanford, Lale ve Dorian başlık önerileri geri çekildi.** Kalan tek başlık sınaması Seneca. Marcus'ta birinci aday C (büst) yerine B (yanan defterler) olabilir: iyi üç kapağın ortağı sakin zeminde tek parlak nesne.
