@@ -8,13 +8,13 @@ SR = 48000
 HERE = Path(__file__).resolve().parent; FILM = HERE.parent
 CIKTI = Path(os.environ.get('SES_CIKTI', '/tmp/claude-0/s/844321680690/scratchpad/ses'))
 CIKTI.mkdir(parents=True, exist_ok=True)
-FILM_SURE = 644.0                     # seslendirme 637,15 sn + 6,85 sn bitiş beklemesi
+FILM_SURE = float(os.environ.get('SES_SURE', 644.0))   # kilitli film: seslendirme 637,15 + 6,85 sn bitiş. Yeniden kurgu (16 Aralık): SES_SURE, SES_TL, SES_FILMJSON
 N = int(round(FILM_SURE * SR))
 
-TL = (FILM / 'timeline.js').read_text(encoding='utf-8')
+TL = Path(os.environ.get('SES_TL', FILM / 'timeline.js')).read_text(encoding='utf-8')
 CUES = json.loads(re.search(r'window\.CUES = (\{.*?\});', TL, re.S).group(1))
 WORDS = json.loads(re.search(r'window\.WORDS = (\[.*?\]);', TL, re.S).group(1))
-PLAN = {p['id']: p for p in json.load(open(FILM / 'zaman' / 'film.json'))['planlar']}
+PLAN = {p['id']: p for p in json.load(open(os.environ.get('SES_FILMJSON', FILM / 'zaman' / 'film.json')))['planlar']}
 
 
 def P(pid):
