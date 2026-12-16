@@ -37,3 +37,21 @@ Kullanıcı 14 slayt ve raporun metnini getirdi. Bu not **dış bilgidir**: kura
 
 ## Alınmayanlar (kısa)
 Şok yüzü, çok yüz, birinci tekil başlık, yükleme saatini değiştirmek, camgöbeği zemin. Nedenleri tabloda: türümüzde etkisi yok ya da karışıklık farktan büyük.
+
+## İkinci parti: 10 slayt daha (16 Aralık, aynı gün)
+Tür ayrımlı slaytlar geldi; ilk partideki üç yargıyı inceltiyor.
+
+| Bulgu | Sayı | Bize etkisi |
+|---|---|---|
+| Kapak düzeni: öncesi/sonrası, bölünmüş kare, karşı karşıya | 69 B, 53 B, 51 B; kişisiz sahne 51 B; **tek özne 36 B**; çoğu yazı 26 B | Varsayılanımız (sağda tek figür) sondan ikinci grupta. Menüde zaten duran "çapraz bölme: iki an karşı karşıya" ve "anlatı ve gerçek" biçimleri hunide **öne alınır**. "Derinlik yazısı" (dev yazı) "çoğu yazı" grubuna yakın: yazı karenin çoğunu kaplamamalı |
+| Yazısız kapak, türe göre | eğlence 52 → 68 B; **eğitim 34 → 38 B** | Eğitimde fark %12; ilk partideki 52 B'lik fark büyük ölçüde eğlenceden geliyor. Yazısız aday hunide kalır, beklenti küçük |
+| Yüz büyüklüğü, eğitim | 31–43 B, düz; > %35 yüz yalnız 146 kapak | Yüz kararı doğrulandı |
+| Yüz, türe göre | hikâye ve kurgu +%2; kazanan beş türde tarih yok | Aynı |
+| Yazı rengi | siyah 43, beyaz 42, kırmızı 41, **sarı 35, yeşil 34** | Fildişi ana yazı yerinde. Vurgu rengi için nesne yoksa kullandığımız altın `#E2B04F` sarı grubuna düşüyor; zayıf ve karışık bir işaret, kural değişmez, hunide altın ve kırmızı vurgu yan yana bakılır |
+| Başlık uzunluğu, tarih | tepe 4–5 kelime 81 B, sonra düzenli düşüş; bilim ve eğitim 6–7 kelime 58 B | İlk partideki "≤ 5–6 kelime" yerinde |
+| Başlık uzunluğu, yaşa göre | 25–34 yaş 1–5 kelime; 35–54 yaş 6–7 kelime | 4–7 kelime aralığı bizim kitleye uyuyor |
+| Başlıkta kişi | birinci 55 B, üçüncü 43 B, öznesiz 42 B, **ikinci kişi 36 B** | Yeni: "Sonsuza Dek Kim Olurdun?", "Yaptıkların Sana Döner mi?" ikinci kişi + soru + iki nokta; raporun üç eksisi bir arada. Sınanacak karşılık: kahramanlı üçüncü kişi ifadesi ("Paul'ün Göremediği Tek Şey" gibi) |
+| Süre, genel | 20 dk'da 48 B, bir saate kadar 45–53 B; en düşük 6–8 dk 33 B | — |
+| **Süre, tarih** | tepe **12–16 dk 72 B**; sonra düşüş, 30–45 dk'da küçük ikinci tepe, **60+ en düşük** | "Uzun artık cezasız" genel eğri; tarihte geçerli değil. Olağan bölümlerimiz (11–16 dk) tepenin içinde. Odysseia: 1 saat için "şimdi değil" kararı destekleniyor; 25–30 dk eğrinin çukuruna yakın, 30–45 dk ikinci tepe. Çözünürlük düşük ve kendi verimiz (izleme yüzdesi süreden bağımsız ~%40) daha güçlü kanıt: hedef değişmiyor, ama süreyi senaryo belirler, hedef doldurmak için uzatılmaz |
+
+**Güncellenen çıkarım:** başlık testinde karşıya konacak kalıp "kahramanlı üçüncü kişi ifadesi, 4–6 kelime, iki noktasız"; kapak hunisinde ilk denenecek yeni biçim yazısız kapak değil, **iki anı karşı karşıya koyan bölünmüş kare**.
