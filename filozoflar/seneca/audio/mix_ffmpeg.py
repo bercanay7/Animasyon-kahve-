@@ -12,6 +12,7 @@ def lufs(path, extra=''):
     I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', r)[-1]); P = float(re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r)[-1]); return I, P
 vi, _ = lufs(A('vo/vo.wav')); mi, _ = lufs(A('audio/music.wav')); ei, _ = lufs(A('audio/efekt.wav'))
 g = (vi - GAP) - mi; ge = (vi - GAP_E) - ei
+if os.environ.get('EFEKT_DB'): ge = float(os.environ['EFEKT_DB'])   # efekt izi seyrekleşince LUFS eşlemesi kazancı yükseltmesin
 print(f'anlatım {vi:.1f} LUFS, müzik {mi:.1f} LUFS → {g:+.1f} dB; efekt {ei:.1f} LUFS → {ge:+.1f} dB')
 pre = A('audio/_premix.wav')
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', A('vo/vo.wav'), '-i', A('audio/music.wav'), '-i', A('audio/efekt.wav'), '-filter_complex',
