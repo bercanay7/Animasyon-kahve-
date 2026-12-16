@@ -40,3 +40,18 @@
 - Her plandan bir kare: 121 plan, `zaman/yeni_planlar.md` sırasıyla, plan süresinin %60'ında. Kilitli filmle aynı planlar 13 Aralık taramasından geçmişti.
 - Yeni ya da değişen kareler: Jüstinyen etiketi, Prokopios'un kızsız sayfası, P011'in araya girişi, Y2'nin beş penceresi, Y3 ve "18 OCAK 532", J'deki P079, B05'te kafessiz P014, sarkan altı plan.
 - Yeni bir simge okuması görmedim. Kural değişikliği (16 Aralık) de not edildi: düzenli tribün sırası tek başına bulgu sayılmıyor.
+
+## Neon ve Carbon sonrası son teslim (16 Aralık akşam)
+- **Neon düzeltmeleri** (b517b268, 81e870de, 91b4eada):
+  - J'deki araya giriş çıktı.
+  - "532 – 548" damgası eklendi.
+  - Kısa yazılar ≥ 1,5 sn.
+  - Etiket alt satırları koyu zeminli.
+  - ESKİ AYASOFYA alevden uzağa alındı.
+  - Bitişte gemiler daha belirgin salınıyor.
+  - Hipodrom kapasitesi notu eklendi; K34 güveni B'ye indi.
+- **Carbon düzeltmesi** (cd27a2ae): P116 memurları dik, sıra bozuk; eğilen yok. Tam boyda yeniden tarandı.
+- **Son dosya:** 9:10,10; YouTube 356,3 MiB; telefon H.265 53,2 MiB. Miks sha256 `ccf9ea0a2640518e…`, −14,0 LUFS, −1,3 dBTP.
+  - teslim_denetimi GEÇTİ: 22 geçti, 3 uyarı, 0 kaldı.
+  - `konusmasiz_ses` geçti: kuyruk anlatımın 11,4 dB altında.
+- Kullanıcıya gönderildi: YouTube kopyası, telefon kopyası, üç kapak, SRT.
