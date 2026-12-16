@@ -213,8 +213,10 @@ pf('P123', (R, st) => { const t = st.t, ins = ey(st, 'insan', .5, E.out2), ib = 
   R.havuz(420, 860, 1100, { kar: .52, isi: .2, renk: '255,206,146', parla: { x: 420, y: 860, r: 80, a: .5 } });
   R.kat(0, .8, 0); BIZANS.oda(R, t, { zy: 980, tohum: 13 });
   // gölgeler: aynı siluet, büyür (ölçek) ve kayar; kenarı yumuşak, koyu saydam
-  R.kat(1, .85, 0); const sc = 1.25 + .7 * ins + 1.5 * ib, A = .5 + .15 * ins + .2 * ib;
-  for (const [x, b, J] of [[900, 300, true], [1120, 286, false]]) { const gx = 420 + (x - 420) * (1 + .35 * (sc - 1)), gy = 980 + 40 * (sc - 1);
+  // donuk düzeltmesi (16 Aralık): `insan`dan sonra gölgeler durmaz; `iblisti`ye dek yavaşça büyümeyi sürdürür ve mumla ağır ağır yana salınır (son ölçek aynı: 3,45)
+  const lt = t - st.at, cr = E.io2(clamp((lt - 1.2) / 2.1)), sw = 34 * ins * Math.sin(lt * 1.7) * (1 - ib);
+  R.kat(1, .85, 0); const sc = 1.25 + .7 * ins + .45 * cr + 1.05 * ib, A = .5 + .15 * ins + .2 * ib;
+  for (const [x, b, J] of [[900, 300, true], [1120, 286, false]]) { const gx = 420 + (x - 420) * (1 + .35 * (sc - 1)) + sw, gy = 980 + 40 * (sc - 1);
     const k = KISI.yap(J ? { ...JUST, x: gx, y: gy, boy: b * sc, f: 1, poz: 'dur' } : { ...THEO, sapka: 'tac532', x: gx, y: gy, boy: b * sc, f: -1, poz: 'dur' }); J_dol(R, k.koyu, 'rgb(34,24,16)', 8 + 10 * ib, A); }
   if (ib > 0) J_dol(R, J_P.rect(-300, -300, 2500, 1700), 'rgb(30,22,14)', 0, .4 * ib);
   // iki küçük kesik (altta; sayfaya yapıştırılmış)
@@ -222,7 +224,7 @@ pf('P123', (R, st) => { const t = st.t, ins = ey(st, 'insan', .5, E.out2), ib = 
   R.kat(4, 1.1, .8); J_mum(R, 420, 1080, t, .8);
   J_kayit(R, t, 1);
 }, { insan: [1000, 100, 700, 700], iblisti: [300, 60, 1500, 300] },
-  [[0, { x: 1000, y: 560, z: 1.0 }], [1, { x: 1000, y: 540, z: 1.06 }, E.lin]]);
+  [[0, { x: 1000, y: 560, z: 1.0 }], [1, { x: 1010, y: 530, z: 1.12 }, E.lin]]);
 
 // ═══ P124 (513,64; 3,49 sn) ayrıntı: kayıt sürer. Kodeks sayfasında kemer aralığında küçük tanık kesiği; kalem gölgesi kayıyor. `duyduğunu`da tanık başını sesin yönüne çevirir
 // (ses yayı yok: merkez kararı); `gece`de sayfanın bu bölümüne koyu gölge kâğıdı kayar (üst). Işık sağ üstten (P123'ten ayrı yön) ═══

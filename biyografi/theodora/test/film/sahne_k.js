@@ -128,14 +128,15 @@ pf('P129', (R, st) => { const t = st.t, ol = ey(st, 'olayi', .45, E.out3), ik = 
 
 // ═══ P130 (536,21; 6,60 sn) geniş (iki sayfa): iki resimde aynı avlu, aynı anda. `kıyısındaki`nde iki resimde dalga kıyıya vurur (alt); `manastıra`da iki resimde sarayın üstüne avlu duvarı kesiği yapışır
 // (haçsız, kubbesiz; tek kanatlı kapı açık); `kadınlar`da kadınlar sağ önden kapıya doğru yürür (iki resimde aynı). Fark P131'de: Binalar'da açık kapı ve ışık, Gizli kitapta kapanan kapı ve karanlık ═══
-pf('P130', (R, st) => { const t = st.t, ki = K_u(st, E_(st, 'kiyisindaki'), 1.3, E.lin), ma = ey(st, 'manastira', .35, E.out2), kd = fT(t) - E_(st, 'kadinlar'), kad = kd >= 0 ? K_kadGir(kd) : [];
+// donuk düzeltmesi (16 Aralık): dalganın vuruşu aynı (sırt 0,52 sn'de tepede); vurduktan sonra çekilişi 3,3 sn'ye yayılır (kadınlar girene dek); kamera itip hafifçe geri bırakır
+pf('P130', (R, st) => { const t = st.t, kT = fT(t) - E_(st, 'kiyisindaki'), ki = kT < .52 ? .4 * clamp(kT / .52) : .4 + .6 * clamp((kT - .52) / 3.3), ma = ey(st, 'manastira', .35, E.out2), kd = fT(t) - E_(st, 'kadinlar'), kad = kd >= 0 ? K_kadGir(kd) : [];
   R.palet('krem'); R.havuz(960, 520, 1600, { kar: .3, isi: .08, renk: '255,230,190' });
   K_sayfalar(R, t);
   K_avlu(R, t, { ...K_SOL, kat: 2, klip: K_P.rect(...K_RSOL), p: [1, 1, 1, 1, 1], sarayIsik: .6, duvar: ma, kapi: 0, dalga: ki, kad });
   K_avlu(R, t, { ...K_SAG, kat: 2, klip: K_P.rect(...K_RSAG), p: [1, 1, 1, 1, 1], sarayIsik: .45, duvar: ma, kapi: 0, dalga: ki, kad });
   R.kat(7, 1, 0); K_dol(R, K_P.rect(...K_RSAG), 'rgba(26,18,12,1)', .14); K_cerceve(R);
 }, { kiyisindaki: [120, 680, 440, 110], manastira: [190, 495, 320, 125], kadinlar: [500, 520, 240, 200] },
-  [[0, { x: 960, y: 540, z: 1.005 }], [1, { x: 960, y: 540, z: 1.03 }, E.lin]]);
+  [[0, { x: 960, y: 540, z: 1.005 }], ['@manastira', { x: 960, y: 541, z: 1.035 }, E.lin], ['@kadinlar', { x: 985, y: 552, z: 1.1 }, E.lin], [1, { x: 975, y: 548, z: 1.07 }, E.io2]]);
 
 // ═══ P131 (542,81; 6,27 sn) geniş → orta (P131 + P132): aynı iki sayfa; yalnız fark. BİNALAR etiketi `kitabında`; `bu` (çapa atıldı) sağ resim bir kademe kararır (sözcüksüz, yavaş);
 // `kurtuluş`ta sol avluya ışık dolar, kapı açık (sol); 2,35-3,05 sn sağ sayfaya itme; GİZLİ KİTAP `kitapta`; `beş`te avluda kadınlar sıklaşır (yeni kâğıtlar yapışır; orta);
@@ -304,7 +305,7 @@ pf('P138', (R, st) => { const t = st.t, B = K_B('P138'), lt = t - B, D = K_MOZ.k
   R.havuz(hx, hy, lerp(380, 1150, gc), { kar: lerp(.4, .34, gc), isi: lerp(.32, .16, gc), renk: '255,222,176' });
   K_MOZ.ciz(R, { yk: .45 + .55 * yz, oturt: mo, altin: se, tac: tc, manto: .12 + .88 * si });
 }, (() => { const D = K_MOZ.kur(), { ox, oy } = D, [bx, by] = D.bas, b = D.bos || { cx: ox, cy: oy }; return { yuzu: [ox - 170, oy - 10, 360, 160], mozaik: [b.cx - 50, b.cy - 80, 150, 140], sehirde: [330, 780, 330, 320], tac: [bx - 100, by - 100, 200, 90], sirtinda: [ox - 220, oy + 160, 440, 520] }; })(),
-  (() => { const { ox, oy } = K_MOZ.kur(); return [[0, { x: ox + 40, y: oy + 212, z: 2.6 }], [K_k('P138', 2.85), { x: ox + 34, y: oy + 205, z: 2.9 }, E.lin], [K_k('P138', 3.42), { x: 975, y: oy + 430, z: 1.55 }, E.io2], [K_k('P138', 3.95), { x: 980, y: 545, z: 1.02 }, E.io2], [1, { x: 978, y: 548, z: 1.0 }, E.lin]]; })());
+  (() => { const { ox, oy } = K_MOZ.kur(); return [[0, { x: ox + 40, y: oy + 212, z: 2.6 }], [K_k('P138', 2.85), { x: ox + 34, y: oy + 205, z: 2.9 }, E.lin], [K_k('P138', 3.42), { x: 975, y: oy + 430, z: 1.55 }, E.io2], [K_k('P138', 3.95), { x: 980, y: 545, z: 1.24 }, E.io2], [1, { x: 978, y: 548, z: 1.0 }, E.lin]]; })());   /* donuk düzeltmesi (16 Aralık): geri çekilme plan sonuna dek sürer (1,24 → 1,0) */
 
 // ═══ P140 (576,46; 6,27 sn) yakın: Savaşlar sayfası (temiz açık sayfa, nesne): yastık üstünde diadem kesiği (açık bant, tek merkezi mor taş, iki kısa koyu pendilia); altında silik bir satır.
 // Ekranda sözün kendisi `sözü`nde ("hükümdarlık güzel bir kefendir", 3,9 sn); `meşhur`da sayfa soldan ışık alır (sol); `belki`de mor taş ışıktan koyuya iner, satır solar (orta) ═══
@@ -324,7 +325,7 @@ pf('P140', (R, st) => { const t = st.t, me = ey(st, 'meshur', .55, E.out3), be =
     const ty = cy + ry - h / 2; K_ust(R, P.sp([[cx - 22, ty - 22], [cx + 22, ty - 22], [cx + 27, ty], [cx + 22, ty + 22], [cx - 22, ty + 22], [cx - 27, ty]], true, .6), K_rgb([124, 58, 150], [52, 30, 60], be));   // tek merkezi mor taş
     K_ust(R, P.ell(cx - 9, ty - 10, 8, 5, -.5), 'rgb(240,226,236)', .7 * (1 - be) * (.5 + .5 * me)); }
 }, { meshur: [60, 200, 640, 620], belki: [910, 700, 100, 90] },
-  [[0, { x: 960, y: 560, z: 1.0 }], [1, { x: 960, y: 590, z: 1.08 }, E.lin]],
+  [[0, { x: 900, y: 545, z: 1.0 }], [1.6 / 6.27, { x: 945, y: 568, z: 1.065 }, E.out2], [1, { x: 960, y: 590, z: 1.13 }, E.lin]],   /* donuk düzeltmesi (16 Aralık): ilk kareden yanal kayma + itme (yeni kurguda açılış cümlesi de bu planda) */
   { ust: (ctx, st) => { const s0 = K_soz('P140', 'sözü'); K_alinti(ctx, 'Hükümdarlık güzel bir kefendir.', 960, 250, st.t, s0, s0 + 3.9, { koyu: true, px: 84 }); } });
 
 // ── Sicilya: kuşatılmış ada şehri. Kaya taban, sur (geniş alçak dişler; direk yok), kuleler, çatılar; sağ uçta sur denize iner (liman) ──
