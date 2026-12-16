@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 16 Ara | "Kredi de harcayabiliriz ses için, önemli değil" (kullanıcı; Theodora yeniden kurgu ve seslendirme bağlamında) | yeni merkezde | Maliyet engel değil: Theodora'da yeni hook/köprü cümleleri, Odysseia ~47 B serbest. Kredi kuralı işler: çağrıdan önce hesap + kalan kredi, onay çağrıdan hemen önce |
 | 16 Ara | Theodora "bitti dedik ama yeniden render gerektiren değişiklikler olabilir" (kullanıcı) | yapılıyor | Merkezin önerisi: bir kez, toplu yeniden render (kredi yok). Aday işler: donuk_kare.py'nin 9 aralığından sarkanlar, ilk iki dakikadaki üç soyut cümlenin (1:27, 1:36, 1:55) görüntüsü. Aralık listesi eski merkezden bekleniyor |
 | 16 Ara | Duete Seneca başlığını Studio'da da değiştirsin (kullanıcı) | yapılıyor | Duete'ye erişim yok; kullanıcıya Duete istemi verildi (sohbette). Başlık "Neron Hocasına Ölmesini Emretti"; zamanlama 19 Aralık 18:00 değişmez; doğrulama 19 Aralık yayın günü görevinde |
 | 16 Ara | "Merkez sensin bundan sonra" (kullanıcı) | bitti | Yeni merkez session_01DiDBPDJzKkjB1nbpMJzG3o. `kanal/MERKEZ_DEVIR.md` yeniden yazıldı, dal main'e birleşti, 27 zamanlanmış görev yeni merkeze kuruldu |
