@@ -64,8 +64,8 @@ for e in R.get('ekle', []):
 for e in R.get('etiket', []):
     if 'ekle' in e: t0, t1 = EKLE_AN[e['ekle']][0] + .1, EKLE_AN[e['ekle']][1] - .05   # etiket araya sokulan planın içinde kalır (başka figürün üstüne düşmez)
     else:
-        w = next(x for x in NW if x['id'] == e['cue'] and (x['w'].startswith(e['kelime']) or (x.get('d') or '').lower().startswith(e['kelime']))); t0, t1 = w['s'] - .1, w['s'] + e.get('sure', 2.6)
-    ET.append({'t0': round(t0, 3), 't1': round(t1, 3), 'metin': e['metin'], 'alt': e.get('alt', ''), 'x': e.get('x', 140), 'y': e.get('y', 760), 'align': e.get('align', 'left')})
+        w = next(x for x in NW if x['id'] == e['cue'] and (x['w'].startswith(e['kelime']) or (x.get('d') or '').lower().startswith(e['kelime']))); t0, t1 = w['s'] - e.get('once', .1), w['s'] + e.get('sure', 2.6)
+    ET.append({'t0': round(t0, 3), 't1': round(t1, 3), 'metin': e['metin'], 'alt': e.get('alt', ''), 'x': e.get('x', 140), 'y': e.get('y', 760), 'align': e.get('align', 'left'), 'tip': e.get('tip', 'ad')})
 P = [[round(a, 3), round(b, 3), round(c, 3), round(d, 3), n] for a, b, c, d, n in P if b - a > .001]
 open('zaman/yeni.js', 'w').write('// tools/yeniden_diz.py: yeni sıra → kilitli filmin zamanı (parça: [yeni0, yeni1, eski0, eski1, ad])\nwindow.WARP = ' + json.dumps(P, ensure_ascii=False)
                                  + ';\nwindow.WARP_DUR = ' + str(round(DUR, 3)) + ';\nwindow.WARP_ETIKET = ' + json.dumps(ET, ensure_ascii=False) + ';\n')

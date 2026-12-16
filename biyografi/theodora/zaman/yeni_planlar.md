@@ -19,16 +19,14 @@ Film 9:07.8. Plan kimliği kilitli filmdeki (zaman/eski/film.json); `~1` aynı p
 | 0:47.4 | 0:50.6 | 3.2 | P048 | geniş |  | Gündüz, Haliç (açık su, koyu kıyılar); su baştan akıyor; karşı kıyıda bazilika silueti `R.sis` içinde (haçsız, |
 | 0:50.6 | 0:55.4 | 4.8 | P049 | orta |  | Karşı kıyıda kilise avlusu (bazilika, haçsız); iki keşiş ve iki figür revağa yürüyor. `saklıyor`da dördü revağ |
 | 0:55.4 | 1:00.6 | 5.2 | P050 | yakın → geniş |  | Nesne yakını, sabah: Hipodrom girişinin kemeri, üstünde direkte sarılı bayrak, kemerin altında pist kumu. Sayf |
-| 1:00.6 | 1:04.0 | 3.4 | P052 | orta |  | İki tribün locaya dönük; flamalar eğik sopalarda sallanıyor. `imparatora`da loca örtüsü açılır ve locadaki Jüs |
-| 1:04.0 | 1:05.2 | 1.3 | P048~1 | geniş | araya | Gündüz, Haliç (açık su, koyu kıyılar); su baştan akıyor; karşı kıyıda bazilika silueti `R.sis` içinde (haçsız, |
-| 1:05.2 | 1:11.2 | 5.9 | P053 | yakın → ayrıntı |  | Nesne yakını (C4 #9: erkek bel üstü yerine): locanın dolu taş parapeti ve hemen arkasında Jüstinyen'in koyu ch |
+| 1:00.6 | 1:05.2 | 4.5 | P052 | orta |  | İki tribün locaya dönük; flamalar eğik sopalarda sallanıyor. `imparatora`da loca örtüsü açılır ve locadaki Jüs |
+| 1:05.2 | 1:11.2 | 6.0 | P053 | yakın → ayrıntı |  | Nesne yakını (C4 #9: erkek bel üstü yerine): locanın dolu taş parapeti ve hemen arkasında Jüstinyen'in koyu ch |
 | 1:11.2 | 1:14.4 | 3.2 | P055 | geniş |  | Loca üstünden iki tribün aynı karede (tepeden değil); flamalar sallanıyor. `nefret`te iki tribünün flama desen |
 | 1:14.4 | 1:17.8 | 3.4 | P056 | orta |  | Tribün kümeleri, örgü desenli flamalar. `Nika`da kümeler bir kâğıt boyu öne fırlar, açık yaylardan ses halkala |
 | 1:17.8 | 1:24.7 | 6.9 | P057 | geniş → orta |  | Gece şehir: üç bina aynı karede (soldan sağa sarayın tunç kapısı, senato, ahşap çatılı eski bazilika; kubbesiz |
 | 1:24.7 | 1:28.2 | 3.6 | P059 | ayrıntı |  | Gündüz; açık kül-kâğıt zemin, koyu kömürleşmiş kirişler (yatık ve birbirine paralel düşer, dik açıyla kesişmez |
-| 1:28.2 | 1:33.6 | 5.4 | P060 | orta → yakın |  | BİZANS oda salonu: önde ayakta üç memur (omuzdan inen koyu görev kuşakları), açık kapının ardında kalabalık kı |
-| 1:33.6 | 1:35.1 | 1.5 | P003~1 | geniş → orta | araya | Kapak A'nın karesi; konseyin T3 düzeni (tur 13). BİZANS oda: mermer panolar, mozaik friz, iki sütun arasında y |
-| 1:35.1 | 1:37.4 | 2.3 | P062 | geniş |  | Salon ve arkadaki açık kapıdan kalabalık. `görevden`de üç memur yana kayarak kadrajdan çıkar (ölüm değil: kald |
+| 1:28.2 | 1:33.7 | 5.5 | P060 | orta → yakın |  | BİZANS oda salonu: önde ayakta üç memur (omuzdan inen koyu görev kuşakları), açık kapının ardında kalabalık kı |
+| 1:33.7 | 1:37.4 | 3.7 | P062 | geniş |  | Salon ve arkadaki açık kapıdan kalabalık. `görevden`de üç memur yana kayarak kadrajdan çıkar (ölüm değil: kald |
 | 1:37.4 | 1:41.7 | 4.3 | P063 | orta |  | Şehir içi yol (kent kapısı değil; C4 #24): iki yanda koyu ev cepheleri, ileride sokak kemeri; Belisarius yolda |
 | 1:41.7 | 1:45.1 | 3.3 | P064 | geniş |  | Meydan: solda kalabalık kümesi, sağda Belisarius'un adamlarının şeridi (eğik mızrak kesikleri). `saldırıyor`da |
 | 1:45.1 | 1:51.4 | 6.3 | P065 | orta → yakın |  | Sokak, kalabalık kümesi yürüyor (baş dalgası, eğik sopalar, yatık meşaleler). `kendine`de kümenin başları fark |
@@ -37,9 +35,9 @@ Film 9:07.8. Plan kimliği kilitli filmdeki (zaman/eski/film.json); `~1` aynı p
 | 2:04.5 | 2:09.1 | 4.6 | P069 | geniş |  | Tribünler; duman kalkıyor. `başka`da duman perdesi yarılır, arka tribündeki küme görünür (üst). `cevap`ta bütü |
 | 2:09.1 | 2:11.9 | 2.7 | P070 | orta |  | Hypatios evinde (HYPATİOS-EV'in iki planından birincisi): yaşlıca soylu (yas 0,8), uzun cübbe (baldırda biter) |
 | 2:11.9 | 2:15.8 | 3.9 | P071 | geniş |  | Gece, saray avlusu: Hypatios avlunun ışık havuzunda yürüyor; arka cephede yüksek bir pencere. `Jüstinyen`de pe |
-| 2:15.8 | 2:17.7 | 1.9 | P072 | orta |  | HYPATİOS-EV'in ikinci planı: evin avlusu, meşale ışığı dalgalanıyor. `evinden`de meşaleli küme avluya dolar (y |
-| 2:17.7 | 2:19.5 | 1.8 | P020 | ayrıntı | araya | Kayıt sürer. Kodeks sayfası yakından: belge zemininde üç kızın kesikleri, kenarda lekeler ve ip; tüy kalem ucu |
-| 2:19.5 | 2:22.8 | 3.3 | P072~1 | orta |  | HYPATİOS-EV'in ikinci planı: evin avlusu, meşale ışığı dalgalanıyor. `evinden`de meşaleli küme avluya dolar (y |
+| 2:15.8 | 2:17.6 | 1.8 | P072 | orta |  | HYPATİOS-EV'in ikinci planı: evin avlusu, meşale ışığı dalgalanıyor. `evinden`de meşaleli küme avluya dolar (y |
+| 2:17.6 | 2:20.2 | 2.6 | P020 | ayrıntı | araya | Kayıt sürer. Kodeks sayfası yakından: belge zemininde üç kızın kesikleri, kenarda lekeler ve ip; tüy kalem ucu |
+| 2:20.2 | 2:22.8 | 2.6 | P072~1 | orta |  | HYPATİOS-EV'in ikinci planı: evin avlusu, meşale ışığı dalgalanıyor. `evinden`de meşaleli küme avluya dolar (y |
 | 2:22.8 | 2:26.8 | 4.0 | P073 | geniş → orta |  | Konstantin Forumu (ŞEHİR-532; Konstantin sütununun filmdeki ilk ve tek görünüşü, K07; C5 #7): genişte sütun (k |
 | 2:26.8 | 2:30.6 | 3.8 | P074 | geniş |  | Hipodrom, loca geniş; kümeler sallanıyor. Alın çizgisinde açık burma bantla Hypatios locaya yürütülür (bant 48 |
 | 2:30.6 | 2:34.1 | 3.5 | P075 | yakın |  | Nesne yakını: locanın boş parapeti ve parapete asılı örtü (P068'de kitabın konduğu yer; kitap yok); örtünün ke |

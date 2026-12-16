@@ -67,3 +67,21 @@ Kilitli filmin verisi `zaman/eski/` altında donduruldu: timeline, planlar, film
   - N1'in vaadi gece, ışıklı yelken ve belirgin fener. İlk 5 sn'de bu kısmen karşılanıyor: boş gemi var, fener geç ve küçük.
   - N1 seçilirse öneri: fener `hazır`da (4,1 sn) yansın ve büyüsün (sıcak hale ≈ 2×). Ön plandaki teknenin yelkeni N1'deki gibi açık tonda olsun. Gece yapmak açılışın "beş gündür yanıyor" dumanlı gündüzünü bozar; önermiyorum.
   - N2 (mozaik yüz) seçilirse ilk 5 sn'de mozaik yok; vaat filmde J12'de (P138, 7:52) karşılanıyor. Bu, "ilk 5 sn kapağın vaadi" tavsiyesine uymuyor; not.
+
+## Animatik kapısı düzeltmeleri (16 Aralık; Neon okuması `23-animatik-neon-yeni.md`, merkez)
+1. **PROKOPIOS araya girişi** (2:17,6–2:20,2, 2,6 sn): P020 bu kullanımda kızsız ve mürekkep damlasız; yalnız satırlar, yazan kalem ve etiket kalıyor.
+   - `sahne_b.js` P020: `window.WARP_AD` 'ekle F06' iken kızlar ve damla çizilmiyor. Kilitli filmde değişiklik yok.
+   - Karısının sarılması (`karısı` 2:19,4) araya girişin altında kalıyor; `bırakmamaya`dan (2:20,9) görünüyor.
+2. **JÜSTİNYEN etiketi:** E12'deki saray araya girişi çıktı. Etiket artık E08 "İmparator cevap vermiyor"da (1:07,5–1:09,6).
+   - Plan P053: locada imparatorun yakın planı. Etiket figürün solunda, başka figür yok.
+3. **E07 "affet" kayığı çıktı.**
+4. **Y3 tarih damgası:** "18 OCAK 532", E01'in "OCAK 532" damgasıyla aynı biçim (`E_damga`, 300,150).
+   - Y3'ün ilk sözcüğünde başlıyor, 2,95 sn kalıyor.
+   - Çekim gelince "Yeniden"in gerçek zamanına oturur.
+5. **B05 ayı kafesi:** B05 isyanın içinde kullanılırken P014'te kafes ve ayı çizilmiyor (`sahne_b.js`). B06'nın geri dönüşteki kullanımında aynen var.
+6. **Jüstinyen İncil'le locada (1:59–2:04):** ölçüm aynı ayarla (rs 0,5, 4:30 animatiği).
+   - `donuk_kare.py` bu aralıkta durgunluk bulmadı.
+   - Kendi ölçümüm: en çok değişen hücre 119,4–123,6 arasında 1,9–15,4; yalnız 123,8–124,6'da 0,55–0,79 (0,8 sn, eşiğin altında kısa).
+   - Hareket ekleyecek kadar durgun değil, dokunmadım. Teslim render'ında `donuk_kare.py` yeniden bakar.
+   - Aynı ölçümde 4:20'de 1,67 sn durgunluk var: P086, bilinçli.
+7. **Mavi/yeşil ton: yapılmadı.** Filmin tek rengi mor (Theodora), ve renk anlam taşıyor: mor = Theodora ve iktidar. Kuşağa ve bayrağa mavi ve yeşil girerse renk sistemi bozulur, ikinci ve üçüncü bir vurgu olur. Takımlar B05'te zaten "YEŞİLLER" ve "MAVİLER" levhasıyla adlandırılıyor.

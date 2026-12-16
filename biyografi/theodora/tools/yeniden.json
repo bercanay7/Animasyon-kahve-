@@ -39,37 +39,15 @@
  },
  "ekle": [
   {
-   "cue": "E12",
-   "kelime": "jüstinyen",
-   "once": 0.3,
-   "sure": 1.5,
-   "eski": {
-    "plan": "P003",
-    "ofs": 0.5
-   },
-   "_not": "Jüstinyen adı ilk kez: konsey odasında tahtta oturan imparator (kancanın odası); görevden alma eylemi (P062 `görevden`) sonra görünür"
-  },
-  {
    "cue": "F06",
    "kelime": "prokopyos",
-   "once": 0.45,
-   "sure": 1.75,
+   "once": 0.6,
+   "sure": 2.6,
    "eski": {
     "plan": "P020",
     "ofs": 0.2
    },
-   "_not": "Prokopios'a göre: tarihçinin kalemi (B09'un planı); karısının sarılması (`karısı`) sonra görünür"
-  },
-  {
-   "cue": "E07",
-   "kelime": "affet",
-   "once": 0.1,
-   "sure": 1.25,
-   "eski": {
-    "plan": "P048",
-    "ofs": 0.5
-   },
-   "_not": "affet: kimin? kayıkla kaçırılan iki adam (geniş; P052 orta ile P053 yakın arasında)"
+   "_not": "Prokopios'a göre: tarihçinin kalemi ve satırları (B09'un planı P020; kızlar bu kullanımda gizli: test/film/sahne_b.js WARP_AD); Neon: ≥ 2,5 sn"
   },
   {
    "cue": "B01",
@@ -96,22 +74,35 @@
  ],
  "etiket": [
   {
-   "cue": "E12",
-   "ekle": 0,
+   "cue": "E08",
+   "kelime": "imparator",
+   "sure": 2.0,
    "metin": "Jüstinyen",
    "alt": "imparator",
-   "x": 480,
-   "y": 465,
-   "align": "center"
+   "x": 1230,
+   "y": 330,
+   "align": "right",
+   "_not": "merkez (animatik kapısı): etiket imparatorun locada sustuğu yakın planda (P053), figürün solunda"
   },
   {
    "cue": "F06",
-   "ekle": 1,
+   "ekle": 0,
    "metin": "Prokopios",
    "alt": "tarihçi, çağdaşı",
    "x": 250,
    "y": 640,
    "align": "left"
+  },
+  {
+   "cue": "Y3",
+   "kelime": "yeniden",
+   "sure": 2.9,
+   "once": 0.05,
+   "metin": "18 Ocak 532",
+   "tip": "damga",
+   "x": 300,
+   "y": 150,
+   "_not": "527'den 532'ye dönüş: E01'in 'Ocak 532' damgasıyla aynı biçim (E_damga)"
   }
  ]
 }

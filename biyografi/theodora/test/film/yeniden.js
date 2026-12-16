@@ -43,13 +43,14 @@
       if (T < e.t0 || T > e.t1) continue;
       const a = clamp((T - e.t0) / .25) * clamp((e.t1 - T) / .3);
       ctx.save(); baseT(ctx);
+      if (e.tip === 'damga') { E_damga(ctx, e.metin, e.x, e.y, T, e.t0, e.t1); ctx.restore(); continue; }
       etiket(ctx, e.metin, e.x, e.y, a, { px: 64, align: e.align, golge: 'rgba(0,0,0,.7)' });
       if (e.alt) etiket(ctx, e.alt, e.x + (e.align === 'left' ? 2 : 0), e.y + 56, a, { font: 'italic 600 40px "Cormorant Garamond"', px: 40, ls: 1, align: e.align, golge: 'rgba(0,0,0,.7)' });
       ctx.restore(); }
   }
   window.WARP_KUR = () => {
     const asil = window.renderAt, asilL = window.shotList;
-    window.renderAt = T => { const k = parca(T), t = tau(T, k); window.WARP_AN = { ...B[k], p: P[k] }; const cv = asil(t); window.WARP_AN = null; etiketCiz(cv.getContext('2d'), T); return cv; };
+    window.renderAt = T => { const k = parca(T), t = tau(T, k); window.WARP_AN = { ...B[k], p: P[k] }; window.WARP_AD = P[k][4]; const cv = asil(t); window.WARP_AN = null; window.WARP_AD = null; etiketCiz(cv.getContext('2d'), T); return cv; };
     window.renderFrame = window.renderAt;
     window.DUR = window.WARP_DUR;
     // ölçüm araçları yeni zamanı görür: her eski plan, düştüğü her blokta ayrı bir plan olarak (eylemler de eşlenerek)
