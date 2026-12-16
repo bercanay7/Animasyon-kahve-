@@ -1,0 +1,14 @@
+Bu klasördeki tabaka2.jpg, akis2.jpg ve kapak_P*.jpg dosyalarını YALNIZ read_file ile görsel olarak aç. Komut çalıştırma, dosya yazma.
+
+Bağlam: Türkçe animasyonlu YouTube kanalı "Zaman Kuryesi". Video: Theodora ve 532 Nika isyanı. Şehir yanıyor, kaçış gemisi hazır, imparator Jüstinyen kaçmak üzere; Theodora konseyde kalmayı savunuyor; ardından Hipodrom'da (Prokopios'a göre) otuz binden fazla kişi öldürülüyor. Videonun sorusu: kalmak cesaret miydi, bedelini kim ödedi? Başlık yaklaşık: "Theodora: Ayasofya Yandı, Bedelini Hipodrom Ödedi" (kapak yazısı başlığın kelimelerini tekrarlamaz). Trafiğin %80'i ana sayfa, telefonda; kapak çoğunlukla 168×94 görülür. Kanalın TO'su %1,5–2,4 bandında sıkışmış; yakın kapaklar arası testler berabere bitiyor, bu yüzden birbirinden UZAK vaatler sınanacak. YouTube "Test ve karşılaştır" en çok 3 kapak alır.
+
+Adaylar (tabaka2.jpg etiketli): P1 GEMİYE BİNMEDİ, P1b GEMİ HAZIRDI, P1c KAÇAR MIYDIN? (gemi), P2 KAÇAR MIYDIN? (pencere), P3a KAÇMAYI REDDETTİ, P3b İMPARATORU DURDURDU, P3c KAÇMADI, P10 KAÇ DEDİLER, P8 BİNMEDİ (yüz+gemi), P4 GÜN BİTMEDEN, P5 İKİ İMPARATOR, P6 TAÇ YOKTU (isyancılar Hypatios'u taçsız, altın gerdanlıkla taçlandırıyor), P7 İKİ METRE ALTINDA (Hipodrom bugün zeminin iki metre altında), P9 BİR GÜNDE 30.000.
+
+İstenen (kısa ve sert, övgü yok):
+1) Önce yalnız akis2.jpg'ye bak (168×94): hangi üçü gözü ilk yakalıyor, hangileri kayboluyor? Sonra tam boy.
+2) Her aday için tek satır: tıklatan soru ne (izleyicinin kafasında), en büyük kusur ne, 10 üzerinden puan.
+3) Yanlış okuma taraması, aday aday: dinî simge (ikona, azize, hale, mihrap/niş, minare, mezar taşı), müstehcen ya da gülünç okuma (ör. P4 gölgeleri, "binmek" argosu, "KAÇ DEDİLER" = kaç kişi), marka/logo benzerliği, olgu hatası (ör. "İMPARATORU DURDURDU" kaynağın ötesine geçiyor mu; çıplak "30.000" kesin sayım gibi mi).
+4) Elenmesi gerekenler ve neden.
+5) En iyi 3'lü test seti: üçü birbirinden uzak vaat olmalı; en az biri yüzlü (kanal sahibi yüzü tercih ediyor). Neden bu üçü; hangisinin kazanacağını tahmin et.
+6) Seçtiğin üçünün her biri için EN FAZLA iki somut düzeltme (konum, boyut, renk, kelime).
+7) Karşı görüş: "gemi kapakları oyuncak/logo gibi, yüz kapakları müze afişi gibi; hiçbiri tıklatmaz" diyen birine katılıyor musun? Katılıyorsan eksik olan ne?
