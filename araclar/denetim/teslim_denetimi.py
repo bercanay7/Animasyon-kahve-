@@ -328,7 +328,23 @@ def video_denetimi(r, p):
         i, tp = float(I[-1]), float(TP[-1])
         ok = abs(i - LUFS_HEDEF) <= LUFS_TOL and tp <= TP_TAVAN
         r.ekle("loudness", "GEÇTİ" if ok else "KALDI", f"{i:.1f} LUFS (hedef {LUFS_HEDEF:g} ± {LUFS_TOL}), gerçek tepe {tp:.1f} dBTP (≤ {TP_TAVAN:g})")
+    donuk_denetimi(r, p)
     return float(J["format"].get("duration", 0)) or None
+
+
+def donuk_denetimi(r, p):
+    """Donuk plan ve takılma (araclar/denetim/donuk_kare.py; CLAUDE.md "donuk plan yok"). Bitiş kartı beklemesi (son 5 sn) hoş görülür."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    try:
+        import donuk_kare
+        d = donuk_kare.denetle(p, hosgor=5.0)
+    except Exception as e:
+        return r.ekle("donuk_plan", "ATLANDI", f"donuk_kare çalışmadı: {e}")
+    if d["donuk"] or d["takilma"]:
+        ara = ", ".join(f"{x['bas']:.1f}–{x['bit']:.1f} sn" for x in d["donuk"][:6])
+        r.ekle("donuk_plan", "UYARI", f"{len(d['donuk'])} donuk aralık ({ara}); {len(d['takilma'])} takılma {d['takilma'][:6]}; karede bak")
+    else:
+        r.ekle("donuk_plan", "GEÇTİ", f"≥ 1,5 sn donuk aralık yok, takılma yok (hareket medyanı {d['hareket_medyan']})")
 
 
 # ---------- 6. kapak ----------
