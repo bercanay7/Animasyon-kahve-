@@ -68,14 +68,19 @@ def ses():
     y = np.concatenate([s for s, _ in segs])
     pre = os.path.join(IS, '_derleme_ham.wav')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-c:a', 'pcm_f32le', pre], input=y.astype(np.float32).tobytes(), check=True)
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', pre, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
-    m = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
-    af = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}"
-          f":measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=48000")
+    # 16 Aralık: loudnorm (linear=true istense de hedef tepeye sığmayınca "dynamic" kipe düşer ve anlatımsız yerleri
+    # 4–5 dB kaldırır; bölümlerde cızırtı/uğultu dersi). Yerine sabit kazanç + sınırlayıcı: kazanç video boyunca aynı.
+    # Bölüm miksleri zaten −14 LUFS olduğu için kazanç küçüktür; hedefe birkaç turda oturtulur.
+    oku = lambda f: float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', f, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1])
     out = os.path.join(IS, 'derleme_ses.wav')
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', af, '-c:a', 'pcm_s24le', out], check=True)
+    ham = oku(pre); kaz = -14.0 - ham
+    for _ in range(4):
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', pre, '-af', f'volume={kaz:.3f}dB,alimiter=limit=-3.2dB:attack=5:release=80:level=false,aresample=48000', '-c:a', 'pcm_s24le', out], check=True)
+        o = oku(out)
+        if abs(o + 14.0) < 0.05: break
+        kaz += -14.0 - o
     os.remove(pre)
-    print(f"ham: {m['input_i']} LUFS, tepe {m['input_tp']} dBTP -> {out}")
+    print(f"ham: {ham:.2f} LUFS -> sabit kazanç {kaz:+.2f} dB + sınırlayıcı -> {out}")
     print(olc(out)); print(f'süre {len(y) / SR:.3f} sn ({len(y) // SPF} kare)')
 
 def olc(f):
