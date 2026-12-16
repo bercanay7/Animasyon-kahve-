@@ -114,3 +114,15 @@ Yayın hedefi 7 Ocak, teslim en geç 4 Ocak. Kapılar: K1 paketleme ve iskelet; 
 - **Bu video (~27 dk, 1.620 sn):** ~**23.500 etiketli karakter**. İki çekim **~47.000** + okunuş denemesi (Polyphemos, Laistrygon, Teiresias, Perimedes, Eurylokhos, Skylla, Kharybdis, Kalypso, Phaiak, Horkheimer; ~250 karakter, tek çekim) = **~47.200 kredi**. Süre 22–28 dk aralığında **~38.500–49.000**. Harcamadan önce kullanıcı onayı şart.
 - **Kota:** aylık ~150 B. Aralık'ta filozof serisi ~75 B harcadı; 26 Aralık'taki seslendirme Aralık'a düşerse toplam ~122 B olur, başka işlere (Theodora, derleme) ~28 B kalır. Kotanın yenilenme günü hâlâ bilinmiyor; merkez kullanıcıya soracaktı. Sıkışırsa çekim ölçümle seçilir (hızı ölçü içinde olan bölümde ikinci çekim alınmaz, ~%40 tasarruf).
 - Ölçüm senaryodan sonra `vo_sections.py` ile yeniden yapılır; kalan kredi ve onay K2'de kullanıcıya bildirilir.
+
+## Kanca ince ayarı (merkez, 16 Aralık; `analiz/2026-12-16-dis-kaynaklar-kurgu/`)
+İki kural, K1'de tartılır. Ölçüt: **ilk kelime somut olsun, çelişki 3. saniyeden önce gelsin.**
+1. **Çelişki ilk 2,5 sn'de.** Kor ucun ardından ilk cümle çelişkiyi tek başına taşır. Merkezin önerisi: **"On iki gemiyle gitti. Yalnız döndü."** (iki cümle, ~2,5 sn). İlk somut görüntü kıyıdaki adam kalır.
+   - **Önerim (K1'e):** "Denizden bir adam çıktı" cümlesi çıksın; onu görüntü söylüyor (denizden çıkan yalnız adam). Söz çelişkiyi söyler, görüntü adamı gösterir: 0,0–1,0 sn kor uç ve cızırtı; 1,0 sn'de kesme kıyıya ve "On iki gemiyle gitti. Yalnız döndü." (~3,5 sn'de biter); ardından "Neden?"
+   - Kapak B'nin yazısı ("YALNIZ DÖNDÜ") ilk cümlenin ikinci yarısıyla aynı olur: kapağın vaadi ilk 5 sn'de kelimesi kelimesine karşılanır. `teslim_denetimi.py` başlık–kapak ortak kökünü denetler; başlıkta "yalnız döndü" geçmemeli.
+2. **İkinci cümle geri sarmaz.** "Adı Odysseus'tu; Truva'dan evine dönüyordu" kimlik cümlesi kancanın arkasından kalkar. Ad ilk 30 sn'de geçmez ya da en çok bir kez geçer. Kimlik olayın içine taşınır. Kaynağın verdiği üç yer:
+   - mağarada dev sorar, Odysseus "Troya'dan dönen Akhalarız" der (9.252–266): kim oldukları olayın içinde, ad yok;
+   - "Adım Kimse" (9.366): sahte ad;
+   - gemide haykırış: "Odysseus, Laertes'in oğlu, İthaka'da oturan" (9.502–505): **gerçek ad ilk kez bedel anında duyulur.**
+   - **Önerim (K1'e):** anlatım o ana kadar "kaptan" ya da "adam" der; izleyici adı, tayfa gibi, haykırıldığı anda öğrenir. Ad bedelin kendisi olur. Tanıdık ad kapısı başlıkta ve kapakta durduğu için arama ve öneri kaybı olmaz. Sakıncası: 11 dakika adsız kahraman anlatımı zorlar; K1 iki sürümü de yazar (ad haykırışta / ad mağaraya girerken bir kez), Fable senaryo okumasında karşılaştırılır.
+- **Sirenler Shorts'u yapılırsa:** doruktan sonra en çok 3 kısa cümle; sessiz son yok; son kare ilk kareye döner.
