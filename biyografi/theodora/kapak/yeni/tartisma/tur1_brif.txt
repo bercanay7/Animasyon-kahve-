@@ -1,0 +1,18 @@
+GÖREV: Türkçe YouTube kanalı "Zaman Kuryesi"nin Theodora videosu için kapak tartışması, 1. tur. Sen bağımsız bir kapak yönetmenisin; aynı işi başka bir model ve Claude da yapıyor, sonra birbirinizi çürüteceksiniz. Komut çalıştırma, dosya yazma, görsel üretme YOK; yalnız read_file ile bak ve yaz.
+
+Önce şu dosyaları read_file ile aç: /tmp/claude-0/agy/kapak2/tabaka.jpg (beş kapak yan yana: üstte yeni adaylar N1 "GEMİ HAZIRDI", N2 "HAYIR DEDİ", N3 "KEFENİ SEÇTİ"; altta eski M ve K "KAÇIŞ HAZIRDI"; her birinin altında telefon boyu 168×94 ve 120×68 küçültmeleri), sonra tek tek /tmp/claude-0/agy/kapak2/kapak_N1.jpg, kapak_N2.jpg, kapak_N3.jpg, kapak_C.jpg ("KAÇMADI"), kapak_B.jpg ("SARAY KALDI").
+
+VİDEO (yeni kurgu, ~9 dk): Konstantinopolis, Ocak 532, Nika ayaklanması. Açılış: "Şehir beş gündür yanıyor. İmparatorun gemileri hazır. Sarayda kaçış konuşuluyor. Bir kadın söz alıyor. İmparatorun karısı. Eskiden sahne oyuncusuydu. Adı Theodora. Yıl 532. Gün bitmeden Hipodrom'da on binlerce kişi ölecek. Ben o gün ölenlere bakıyorum. Sen olsan gemiye biner miydin?" Sonra: idam, darağacı çöker, iki adam yaşar; iki düşman tribün aynı kelimeyi bağırır: "Nika!"; şehir yanar; kalabalık yeni bir imparator taçlandırır; konseyde Theodora kaçmaya karşı çıkar ("hükümdarlık güzel bir kefendir"; sözü aktaran tarihçi Prokopios büyük ihtimalle odada değildi); ordu Hipodrom'da ~30 bin kişiyi öldürür; sonra aynı tarihçinin Theodora'yı bir kitabında kahraman, gizli kitabında iblis diye yazdığı anlatılır. Son soru: "Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?"
+Başlık (sabit): "532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi".
+
+SORUN: Kanalın tıklama oranı %1,5–2; izleyici kapağımızı 100 gösterimde 1 kez seçiyor (popüler videolarda 10'a kadar). Gösterimin çoğu ana sayfa ve önerilenler; kapak telefonda 168×94 piksel. Kanalda en iyi tutan üç kapağın ortak yanı: sakin zeminde tek parlak nesne, 1–2 kelime. Kanalın tek büyük videosunun kapağı iki kelimelik inanılmaz bir eylemdi: "ÖLÜMÜ ZİNCİRLEDİ". Kullanıcı yüzlü kapakları seviyor.
+
+KURALLAR (esnemez): doğru bilgi (kaynağın ötesine geçen iddia yok; ölü sayısı kesin olgu gibi yazılmaz; tırnak içinde uydurma söz yok); haç, hale, ikona/azize okuması, bayrak, kan yakın planı yok (Theodora Ortodoks kilisesinde aziz sayılır; mozaik yüzde hale maskeli); 532'de Ayasofya kubbesizdi; kapak yazısı başlıktaki kelimeleri (Ayasofya, yandı, bedel, Hipodrom, ödedi) tekrarlamaz; Türkçe kelime tuzakları (argo, vaaz tonu) yok; sağ alt köşe (süre rozeti) boş.
+TAVSİYE: yazı solda üstte, nesne/figür sağda; tek odak; vaat ilk 5 saniyede karşılanır.
+ÜRETİM SINIRI: yeni görsel üretimi yok. Elimizde: kâğıt kolaj motoru (koyu siluet figürler, mor manto, gemi, yelken, fener, alev, bina, sütun, pencere, taç/diadem, zincir, darağacı YOK), hazır zemin levhaları (yanan şehir, liman, konsey odası, Hipodrom kumu), kamu malı Ravenna mozaiğinden kesilmiş Theodora yüzü. Basit nesneler kodla çizilebilir.
+
+YAZ (Türkçe, kısa, dürüst; övgü yok):
+1) Beş yeni/eski kapağı (N1, N2, N3, M, K) 168×94'te bizi tanımayan izleyici gözüyle sırala; her birine tek cümle gerekçe ve en büyük zaafı. Simge/hassasiyet okuması görüyorsan yaz.
+2) N1 ve N2'yi nasıl iyileştirirdin (somut: yazı, kırpım, renk, nesne)?
+3) KENDİ ÖNERİLERİN: en az 5 yeni kapak fikri, hepsi birbirinden farklı vaat. Her biri için: yazı (1–2 kelime, satır satır, vurgu kelimesi ve rengi), görüntü (tek odak nesnesi, zemin, yerleşim; üretim sınırına uygun), vaadin ne ve videoda hangi anda karşılandığı, olgu riski var mı. En az biri yüzlü, en az biri figürsüz, en az biri öncesi/sonrası (bölünmüş) olsun.
+4) Kendi beş fikrinden hangisi kazanır, neden; hangisi en riskli?
