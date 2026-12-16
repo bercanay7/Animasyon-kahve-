@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 11.13-22) the edge of the world, land of the dead: a dark, misty shore at the end of Ocean, flat dark clay sky with no sun, bare ground, a few leafless poplar and willow silhouettes in mid-dark clay (no crossing branches), a shallow pit area in the ground in the foreground (empty). Gloomy but flat, no glow.

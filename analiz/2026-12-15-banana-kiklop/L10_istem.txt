@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 12.260-266) the island of Helios: a calm green-less pastoral island in flat clay layers, gentle hills and meadow bands, a few low trees, a flat shore with an empty beach, a flat sun-coloured clay sky (NO sun disc, NO rays). Peaceful, empty (cattle added later).

@@ -91,3 +91,5 @@
       - Projeye uyarlanmış `tools/alt_bant.js` yoksa alt bant elle ölçülür ve `denetim.json` → `alt_bant`'a kanıtıyla yazılır.
       - Rapor `teslim_denetimi.md` olarak video klasörüne girer.
 
+
+- **Donuk plan denetimi (16 Aralık):** `araclar/denetim/donuk_kare.py` teslim denetimine bağlandı (UYARI). Ardışık kareler arasında en çok değişen hücre bile eşiğin altında kalırsa ≥ 1,5 sn "donuk aralık", hareket ortasında sıfır fark "takılma" sayılır. Render'dan sonra da tek başına koşturulabilir; "animasyon hiç durmasın" önerisinin ölçüsü. Fikir edit-motoru'ndan (lisanssız depo; kod alınmadı).

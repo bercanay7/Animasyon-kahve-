@@ -68,7 +68,7 @@
 - **SK2 (doruk son gün bölümünde, ≥ 3 puan yukarıda): tutmadı** (+1 puan).
   - En büyük kabarma Platon bölümünün başında: "tutmazsa" satırının yönü, yani okuyucu sahnesi çekiyor.
   - Fark gürültü sınırında; 7. günde yeniden okunur.
-- **SK3 (kapak A ≥ %55): bekliyor.** Test sürüyor; oranlar ekranda yok.
+- **SK3 (kapak A ≥ %55): bekliyor.** Kullanıcı 16 Aralık'ta bildirdi: test sonuçlanmadı (Studio oran göstermiyor). 7. günde (20 Aralık) yeniden.
 
 ## Seri şeridi
 - Önerilen kaynakları listesi ekranlarda yok; kanalın kendi videosu önerilenlerde mi, bilinmiyor.

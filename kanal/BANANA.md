@@ -15,7 +15,7 @@ Kullanıcı: "Banana gerçekten bir derinlik katmış; görsellere olabildiğinc
 6. Render → izle (Neon) → teslim denetimi.
 
 ## Sınırlar
-- Kota: abonelikte bir pencerede ~8–10 görsel, sonra ~5 saat bekleme (14 Aralık). Ücretli API anahtarı ücretsiz katmanda (kota 0); hızlanmak için kullanıcı AI Studio'da faturalandırmayı açar (kredi onayı kuralı geçerli).
+- Kota: abonelikte bir pencerede ~8–10 görsel, sonra ~5 saat bekleme (14 Aralık). **Haftalık sınır da var** (16 Aralık): ~3 günde ~40 görselden sonra 142 saat kilit. Haftalık bütçe planlanır: önce kapak ve en çok planda kullanılacak levha. Ücretli API anahtarı ücretsiz katmanda (kota 0); hızlanmak için kullanıcı AI Studio'da faturalandırmayı açar (kredi onayı kuralı geçerli).
 - YouTube "değiştirilmiş ya da yapay içerik" beyanı gerçekçi görünen kişi, yer ya da olay için gerekir; üslupla çizilmiş arka plan levhası için gerekmez. Gerçekçiye kayan levha kullanılmaz.
 - Varlık kaydı: `araclar/ASSETS.md`'ye "Nano Banana (Google AI Pro), üretim tarihi, istem dosyası".
 
