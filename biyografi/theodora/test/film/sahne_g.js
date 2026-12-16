@@ -253,7 +253,7 @@ pf('P084', (R, st) => { const t = st.t, co = ey(st, 'cok', .5, E.out2), dn = ey(
   R.havuz(lerp(820, 1300, dn), lerp(640, 420, dn), lerp(700, 1100, dn), { kar: .55, isi: .12, renk: '255,224,180', kat: 6, parla: { x: 800, y: 600, r: 160, a: .3 * co } });
   R.kat(0, .4, 0); R.ton(G_P.rect(-800, -600, 3600, 2400), .32, 1, { kenar: false }); for (let i = 0; i < 3; i++) R.ton(G_P.rect(-300 + i * 640, 40, 600, 760), .38, 1, { kenar: false });
   // donuk düzeltmesi (16 Aralık): `gemiler`den sonra pencerede üç gemi rotalarında (sola, pruva yönüne) yol alır; kamera pencereye doğru itmeyi sürdürür
-  G_pencere(R, t, 1120, 60, 1700, 880, { kat: 1, p: .55, vela: 1 - dn, gIsik: gm, pervaz: 20, gemiDx: -.1 * E.io2(clamp((t - E_(st, 'gemiler')) / 2.1)) });
+  G_pencere(R, t, 1120, 60, 1700, 880, { kat: 1, p: .55, vela: 1 - dn, gIsik: gm, pervaz: 20, gemiDx: -.05 * E.io2(clamp((t - E_(st, 'gemiler')) / 2.1)) });
   R.kat(2, .9, .5); R.ton(G_P.rect(-400, 880, 2800, 400), .4, 1, { kw: 4 }); R.ton(G_P.rect(-400, 880, 2800, 18), .52, 1, { kenar: false });   // sehpa yüzü
   // sandık: ön yüz + yatay bantlar + köşe levhaları (dik kayış yok); kapak arka menteşeden kalkar
   R.kat(3, 1, .8); const x0 = 420, x1 = 1180, yt = 640, yb = 900, ky = lerp(0, 330, co), kd = lerp(40, 10, co);
