@@ -37,7 +37,8 @@ if os.path.exists('vo/yama/bolumler.json'):
         sel[b['onek']] = 'yama/' + ysel[b['onek']]; YAMA.append((b['onek'], b['ad'], [byid[i] for i in b['ids']], False))
 secs = [(o, b, [s for s in sg if s.get('cekim_tts', None) != ''], z) for o, b, sg, z in secs] + YAMA
 YAMA_ON = {o for o, _, _, _ in YAMA}
-KIRP = json.load(open('vo/yama/kirp.json')) if os.path.exists('vo/yama/kirp.json') else {}   # {id: kelime}: klip bu kelimeden önceki duraklamada başlar
+KIRP = json.load(open('vo/yama/kirp.json')) if os.path.exists('vo/yama/kirp.json') else {}
+if os.environ.get('VO_SIRA') and os.path.exists(os.environ['VO_SIRA']): KIRP.update(json.load(open(os.environ['VO_SIRA'])).get('kirp', {}))   # {id: kelime}: klip bu kelimeden önceki duraklamada başlar
 ESKI_RMS = {}
 
 CLIP = {}   # id → (klip, cümle başı/sonu klibe göre, [kelimeler klibe göre])
@@ -163,14 +164,26 @@ for sid in plan.get('esitle', []):
 for sid, kel in KIRP.items():
     clip, cs, ce, ws_ = CLIP[sid]
     i = next(k for k, w in enumerate(ws_) if w['w'].startswith(norm1(kel)))
-    cut = (ws_[i - 1]['e'] + ws_[i]['s']) / 2 - .15; c = int(max(0, cut) * SR)
+    cut = (ws_[i - 1]['e'] + ws_[i]['s']) / 2 - .15
+    # yeniden kurgu (16 Aralık): kelime zamanları kayabildiği için kesim, iki kelime arasındaki en sessiz 40 ms'lik pencerenin ortasına alınır
+    lo_, hi_ = max(0., ws_[i - 1]['e'] - .15), ws_[i]['s'] + .05
+    if hi_ - lo_ > .06:
+        st_ = np.arange(lo_, hi_ - .04, .01)
+        en_ = [float(np.sqrt(np.mean(clip[int(t_ * SR):int((t_ + .04) * SR)] ** 2))) for t_ in st_]
+        cut = float(st_[int(np.argmin(en_))]) + .02
+    c = int(max(0, cut) * SR)
     clip = clip[c:].copy(); fl = int(.012 * SR); clip[:fl] *= np.linspace(0, 1, fl); sh = c / SR
     at = [x for x in re.sub(r'\[[^\]]*\]', ' ', byid[sid]['alt']).replace('…', ' ').split() if norm1(x)]
     kal = ws_[i:]
-    CLIP[sid] = (clip, ws_[i]['s'] - sh, ce - sh, [{**w, 's': w['s'] - sh, 'e': w['e'] - sh, 'd': at[k] if k < len(at) else ''} for k, w in enumerate(kal)])
+    # alt güncellenmemişse (yeniden kurgu kırpması) altyazı sözcükleri atılan kelime sayısı kadar kaydırılır
+    o_ = i if len(at) >= len(ws_) else 0
+    CLIP[sid] = (clip, ws_[i]['s'] - sh, ce - sh, [{**w, 's': w['s'] - sh, 'e': w['e'] - sh, 'd': at[k + o_] if k + o_ < len(at) else ''} for k, w in enumerate(kal)])
     print('kırpıldı', sid, 'baş', round(sh, 2), 'sn;', len(ws_) - len(kal), 'kelime atıldı')
 # 2) yeni oynatma sırası (vo/sira.json; yoksa çekim sırası): boşluklar plan.json'dan, bölüm sonuna secGap
-SIRA = json.load(open('vo/sira.json'))['bolumler'] if os.path.exists('vo/sira.json') else SIRA0
+# yeniden kurgu (16 Aralık): VO_SIRA başka bir sıra dosyası verir; 'cikar' listesindeki cümleler filme girmez
+SIRA_YOL = os.environ.get('VO_SIRA', 'vo/sira.json')
+SIRA_J = json.load(open(SIRA_YOL)) if os.path.exists(SIRA_YOL) else {'bolumler': SIRA0}
+SIRA = SIRA_J['bolumler']; SIRA_CIKAR = set(SIRA_J.get('cikar', []))
 out = []; t = plan.get('once', 1.0); cues = {}; allwords = []
 out.append(np.zeros(int(t * SR), np.float32))
 for si, (bad, ids) in enumerate(SIRA):
@@ -179,16 +192,18 @@ for si, (bad, ids) in enumerate(SIRA):
         cues[sid] = {'s': round(t + cs, 3), 'e': round(t + ce, 3), 'sec': si}
         for w in ws_: allwords.append({**w, 's': round(t + w['s'], 3), 'e': round(t + w['e'], 3)})
         out.append(clip); t += len(clip) / SR
-        g = plan['gap'].get(sid, plan.get('varsayilan', 0.35))
+        g = SIRA_J.get('gap', {}).get(sid, plan['gap'].get(sid, plan.get('varsayilan', 0.35)))
         if k == len(ids) - 1: g += plan.get('secGap', 1.5)
         out.append(np.zeros(int(g * SR), np.float32)); t += g
-assert len(cues) == len([s for s in d['segments'] if not s.get('cikar')]), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
+assert len(cues) == len([s for s in d['segments'] if not s.get('cikar') and s['id'] not in SIRA_CIKAR]), ('sırada eksik/fazla cümle', len(cues), len(d['segments']))
+assert not (set(cues) & SIRA_CIKAR), 'çıkan cümle sırada'
 t += plan.get('sonra', 0)
 out.append(np.zeros(int(plan.get('sonra', 0) * SR), np.float32))
 vo = np.concatenate(out)
 import wave
-with wave.open('vo/vo.wav', 'wb') as w:
+VO_OUT = os.environ.get('VO_OUT', 'vo/vo.wav'); TL_OUT = os.environ.get('TL_OUT', 'timeline.js')
+with wave.open(VO_OUT, 'wb') as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
     w.writeframes((np.clip(vo, -1, 1) * 32767).astype(np.int16).tobytes())
-open('timeline.js', 'w').write('// tools/build_vo.py tarafından üretildi\nwindow.CUES = ' + json.dumps(cues) + ';\nwindow.WORDS = ' + json.dumps(allwords, ensure_ascii=False) + ';\nwindow.DUR = ' + str(round(t, 3)) + ';\n')
+open(TL_OUT, 'w').write('// tools/build_vo.py tarafından üretildi\nwindow.CUES = ' + json.dumps(cues) + ';\nwindow.WORDS = ' + json.dumps(allwords, ensure_ascii=False) + ';\nwindow.DUR = ' + str(round(t, 3)) + ';\n')
 print('süre', round(t, 2), 'sn =', f'{int(t // 60)}:{t % 60:04.1f}', '| yer tutucu çekimler:', eksik or 'yok')
