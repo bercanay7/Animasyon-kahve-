@@ -94,9 +94,8 @@ Film 9:10.1. Plan kimliği kilitli filmdeki (zaman/eski/film.json); `~1` aynı p
 | 6:11.8 | 6:15.8 | 4.0 | P113 | orta |  | Cümle ortası: kesmede yeni sayfa sağdan kayar ve P112'nin sayfasının üstüne biner (canlandırma yok). Bugünkü b |
 | 6:15.8 | 6:23.6 | 7.8 | P114 | geniş → yakın |  | Kesmede bugünün sayfası sola kayıp çekilir, altta 537 sayfası kalır (I02b'nin ters hareketi; yeni sayfa açılma |
 | 6:23.6 | 6:30.2 | 6.6 | P116 | orta → geniş |  | Theodora pencerenin önünde, diz üstü orta plan (diadem, uzun VURGU manto, geniş yaka; başı orta planda görünür |
-| 6:30.2 | 6:35.7 | 5.5 | P118 | yakın |  | Belge zemini (Novella 8'in yemin metni, K56; okunmaz satırlar), kâğıt masada; mum ışığı kayıyor. Kayıt yok: be |
-| 6:35.7 | 6:36.8 | 1.1 | P079~1 | geniş | araya | Kesit çizimi (P076); kalabalık şeritleri locanın önünde sallanıyor. **Savaşlar kaydı figür olarak girer** (C4  |
-| 6:36.8 | 6:40.0 | 3.2 | P119 | ayrıntı |  | Açık masa, tüy kalem, mum alevi titriyor; masada gölgede üç kitap. `üç`te üç kitap karanlıktan ışığa çıkar: ik |
+| 6:30.2 | 6:36.2 | 6.0 | P118 | yakın |  | Belge zemini (Novella 8'in yemin metni, K56; okunmaz satırlar), kâğıt masada; mum ışığı kayıyor. Kayıt yok: be |
+| 6:36.2 | 6:40.0 | 3.9 | P119 | ayrıntı |  | Açık masa, tüy kalem, mum alevi titriyor; masada gölgede üç kitap. `üç`te üç kitap karanlıktan ışığa çıkar: ik |
 | 6:40.0 | 6:46.4 | 6.4 | P120 | geniş |  | Kırılma 1: masadan çıkıp şehre. Gündüz başkent genişte, kubbeli 537 binası ortada, limanda gemiler; saray penc |
 | 6:46.4 | 6:51.3 | 4.8 | P121 | ayrıntı |  | Koyu ipli kodeks (P025'teki). Mum ışığı. `yayımlamıyor`da ip bir kez daha sıkılır (sol). `kızı`nda ip çözülür, |
 | 6:51.3 | 6:55.4 | 4.1 | P122 | orta |  | Kırılma 2: kodeks kenarı kadrajın çerçevesi olarak kalır, içinde gerçek set: BİZANS oda, tahtın önünde ayakta  |

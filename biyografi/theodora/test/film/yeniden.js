@@ -44,8 +44,8 @@
       const a = clamp((T - e.t0) / .25) * clamp((e.t1 - T) / .3);
       ctx.save(); baseT(ctx);
       if (e.tip === 'damga') { E_damga(ctx, e.metin, e.x, e.y, T, e.t0, e.t1); ctx.restore(); continue; }
-      etiket(ctx, e.metin, e.x, e.y, a, { px: 64, align: e.align, golge: 'rgba(0,0,0,.7)' });
-      if (e.alt) etiket(ctx, e.alt, e.x + (e.align === 'left' ? 2 : 0), e.y + 56, a, { font: 'italic 600 40px "Cormorant Garamond"', px: 40, ls: 1, align: e.align, golge: 'rgba(0,0,0,.7)' });
+      etiket(ctx, e.metin, e.x, e.y, a, { px: 64, align: e.align, golge: 'rgba(0,0,0,.9)' });
+      if (e.alt) etiket(ctx, e.alt, e.x + (e.align === 'left' ? 2 : 0), e.y + 56, a, { font: 'italic 700 44px "Cormorant Garamond"', px: 44, ls: 1, align: e.align, golge: 'rgba(0,0,0,.95)', zemin: 'rgba(24,17,11,.55)', renk: '#f6eedc' });   /* Neon: telefonda silik; koyu zemin */
       ctx.restore(); }
   }
   window.WARP_KUR = () => {

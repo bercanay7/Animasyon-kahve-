@@ -153,7 +153,7 @@ pf('P131', (R, st) => { const t = st.t, B = K_B('P131'), lt = fT(t) - B, ku = ey
 }, { kurtulus: [90, 320, 800, 430], bes: [1270, 540, 470, 170], kadin: [1100, 455, 700, 70], kapatilmis: [1240, 530, 100, 100] },
   [[0, { x: 960, y: 540, z: 1.0 }], [K_k('P131', 2.35), { x: 975, y: 541, z: 1.025 }, E.lin], [K_k('P131', 3.05), { x: 1430, y: 545, z: 2.0 }, E.io2], [1, { x: 1440, y: 547, z: 2.05 }, E.lin]],
   { ust: (ctx, st) => { const F = FILMI.P131, k1 = K_soz('P131', 'kitabında'), k2 = K_soz('P131', 'kitapta');
-    if (st.t >= k1 && st.t < k1 + 2.05) etiket(ctx, 'Binalar', 480, 200, clamp((st.t - k1) / .2) * clamp((k1 + 2.05 - st.t) / .25), { px: 84, align: 'center', renk: 'rgb(48,36,26)' });
+    const b0 = Math.min(k1, K_soz('P131', 'binalar')), b1 = Math.max(k1 + 2.05, k2 - .05); if (st.t >= b0 && st.t < b1) etiket(ctx, 'Binalar', 480, 200, clamp((st.t - b0) / .2) * clamp((b1 - st.t) / .25), { px: 84, align: 'center', renk: 'rgb(48,36,26)' });
     if (st.t >= k2) etiket(ctx, 'Gizli Kitap', 960, 150, clamp((st.t - k2) / .2) * clamp((F.bas + F.sure - .05 - st.t) / .25), { px: 84, align: 'center', golge: 'rgba(0,0,0,.7)' }); } });
 
 // ═══ P133 (549,08; 3,60 sn) yakın: Gizli kayıt sürer, plan sonunda kalkar. Sağ sayfa: manastır duvarının üstü ve bir pencere, kepenk açık (rüzgârda kıpırdar).
@@ -367,7 +367,7 @@ pf('P141', (R, st) => { const t = st.t, yz = ey(st, 'yuz', 1.3, E.out2), ti = ey
   R.kat(5, 1.15, .3); for (const [x, y, s, f, dx, dy] of K_GEM) G_gemi(R, x + dx * yz, y + dy * yz, s * .9, t, { f, pay: 2, yelken: 1, su: false })   /* gemi birleştirmesi: tek çizim G_gemi */; R.sis(.3, '200,184,156');
 }, { yuz: [100, 520, 1100, 520], tiran: [1380, 320, 160, 130], kacmayi: [1420, 320, 220, 120] },
   [[0, { x: 960, y: 560, z: 1.0 }], [K_k('P141', 3.1), { x: 1006, y: 540, z: 1.06 }, E.lin], [K_k('P141', 3.7), { x: 1480, y: 450, z: 3.3 }, E.io2], ['@kacmayi', { x: 1482, y: 450, z: 3.31 }, E.lin], [1, { x: 1530, y: 452, z: 3.38 }, E.lin]],
-  { tr: { type: 'zaman', dur: .6 }, ust: (ctx, st) => { const s0 = K_soz('P141', 'yıl'); K_damga(ctx, ['Sicilya', 'MÖ 403 dolayı'], 330, 150, st.t, s0, s0 + 2.0); /* sol üst açık gök (gemiler sol altta, tiran sağda); `yıl`da basılır, itme kuleyi yazının altına getirmeden söner */ } });
+  { tr: { type: 'zaman', dur: .6 }, ust: (ctx, st) => { const s0 = K_soz('P141', 'yıl'); K_damga(ctx, ['Sicilya', 'MÖ 403 dolayı'], 330, 150, st.t, s0, s0 + 2.6); /* sol üst açık gök (gemiler sol altta, tiran sağda); `yıl`da basılır, itme kuleyi yazının altına getirmeden söner */ } });
 
 // ═══ P142 (588,77; 5,72 sn) yakın, doruğun kafiyesi: nesne yakını; sur taşı, tiranın düz yüzlü kalkanı, kadrajın sağ kenarında pelerinin kenarı (rüzgârda; beden ve baş kadraj dışında).
 // İlk saniyeden dostun gölgesi soldan sur taşına düşer ve kalkana doğru uzar (`dostu` çapası atıldı; dost görünmez); `söylüyor`da alçak güneş çekilir, kalkanın yüzü gölgeye girer (orta);
@@ -407,7 +407,7 @@ pf('P143', (R, st) => { const t = st.t, ya = ey(st, 'yazdigi', .45, E.out3), te 
   if (te > 0) { R.kat(3, 1, 0); for (const y of [340, 690]) K_dol(R, P.sp([[K_SOZX[0] - 30, y - 34], [K_SOZX[1] + 30, y - 34], [K_SOZX[1] + 40, y], [K_SOZX[1] + 30, y + 34], [K_SOZX[0] - 30, y + 34], [K_SOZX[0] - 40, y]], true, .7), 'rgba(255,238,196,1)', .7 * te * (1 - .5 * (y < 500 ? ti : hu)), 3); }
 }, { yazdigi: [270, 600, 600, 180], tek: [850, 290, 260, 450], tiranlik: [860, 300, 230, 80], hukumdarlik: [860, 650, 230, 80] },
   [[0, { x: 960, y: 584, z: 1.02 }], [1, { x: 966, y: 577, z: 1.07 }, E.lin]],   /* iki şerit birlikte ekranda ~40 px yukarı (v7): alt yazı şeridin altında boşlukla */
-  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 108, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 816, st.t, s2, F.bas + F.sure - .02);   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
+  { ust: (ctx, st) => { const F = FILMI.P143, s1 = K_soz('P143', 'tiranlık'), s2 = K_soz('P143', 'hükümdarlık'); K_alinti(ctx, 'tiranlık', 975, 108, st.t, s1, F.bas + F.sure - .02); K_alinti(ctx, 'hükümdarlık', 975, 816, st.t, Math.min(s2, F.bas + F.sure - 1.75), F.bas + F.sure - .02);   /* yeniden kurgu (Neon): ≥ 1,5 sn okunsun */   /* kitap gelmeden söner (sayfa kenarına binmesin) */ } });
 
 // ── okurun masası (KODEKS-MASA bugün kipi; P128'in masası): duvar, pencere (kayıtsız düz cam), masa, lamba (kısa kalın gövde + koni abajur; kol yok), not fişleri, açık kitap.
 // Kitabın iki sayfası P144b'nin sahnesidir: solda tiran, sağda Theodora; iki kâğıt kesik `yana`da oluğun üstünde birleşir. o: { lamba, ku sur yapışması, ti kalkan ışığı, ya birleşme } ──

@@ -414,7 +414,7 @@ pf('P057', (R, st) => { const t = st.t, lt = t - st.at, K = E_(st, 'kalabalik'),
 }, { kalabalik: [380, 470, 600, 300], tunc: [0, 120, 700, 460], binasini: [860, 140, 560, 280], ayasofya: [[1720, 310, 960, 200], '4.8'] },
   [[0, { x: 900, y: 560, z: 1.0 }], ['@tunc+0.25', { x: 830, y: 540, z: 1.05 }, E.lin], ['@binasini-0.55', { x: 1786, y: 560, z: 1.325 }, E.io2], ['@binasini', { x: 1790, y: 560, z: 1.327 }, E.lin], [1, { x: 1890, y: 560, z: 1.38 }, E.lin]],
   { ust: (ctx, st) => { const a0 = clamp(1 - (st.t - st.at) / .7); if (a0 > 0) { ctx.save(); ctx.translate(960, 200); etiket(ctx, 'Nika!', 0, 0, a0, { px: 180, align: 'center', golge: 'rgba(0,0,0,.65)', ls: 10 }); ctx.restore(); }   /* merkez: NİKA! P057'ye 0,7 sn taşar, gece şehrin üstünde söner (P056 ile aynı konum ve biçim; çatıların üstünde) */
-    const F = FILMI.P057, e0 = F.bas + F.capa.find(c => katla(c[0]) === 'eski')[1], a = clamp((st.t - e0) / .2) * clamp((e0 + 2.4 - st.t) / .25); etiket(ctx, 'Eski Ayasofya', 1280, 150, a, { px: 72, align: 'center', golge: 'rgba(0,0,0,.7)' }); } });
+    const F = FILMI.P057, e0 = F.bas + F.capa.find(c => katla(c[0]) === 'eski')[1], a = clamp((st.t - e0) / .2) * clamp((e0 + 2.4 - st.t) / .25); etiket(ctx, 'Eski Ayasofya', 1280, 390, a, { px: 72, align: 'center', golge: 'rgba(0,0,0,.7)' }); } });
 
 // P059 (237,85; 3,56 sn) ayrıntı: gündüz; açık kül-kâğıt zemin, koyu kömürleşmiş kirişler (yatık, birbirine paralel, dik açıyla kesişmez); ince duman yükseliyor.
 // `kömürleşmiş`te son eğik kiriş kırılıp ötekilerin yanına paralel oturur, duman kalınlaşır; `yıkıntı`da kamera geri çekilir, yıkıntının tamamı görünür (kamera eylemi)

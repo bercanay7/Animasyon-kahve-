@@ -100,7 +100,7 @@ pf('P014', (R, st) => { const t = st.t, he = ey(st, 'herkes', .7), tu = ey(st, '
   R.kat(4, 1.1, .8); if (!/^B05/.test(window.WARP_AD || '')) HIPO.ayi(R, B_ayiX(380 + Math.sin(t * .8) * 80, 240, 380, 130), 990, 130, Math.cos(t * .8) > 0 ? 1 : -1, t * .6); HIPO.flama(R, 440, 780, 170, -.3, 'cizgili', t, y2, { yon: -1 });
 }, { herkes: [0, 0, 1920, 600], tutar: [100, 300, 1700, 400], yesiller: [0, 300, 860, 500], maviler: [1100, 300, 820, 500], yesillerin: [140, 500, 600, 420] },
   [[0, { x: 960, y: 200, z: 1.0 }], ['@tutar-0.4', { x: 960, y: 420, z: 1.0 }, E.io2], ['@yesiller+0.2', { x: 960, y: 600, z: 1.08 }, E.io2], [1, { x: 960, y: 610, z: 1.14 }]],
-  { ust: (ctx, st) => { const a1 = clamp((st.t - E_(st, 'yesiller')) / .25) * clamp((E_(st, 'yesiller') + 2.6 - st.t) / .25), a2 = clamp((st.t - E_(st, 'maviler')) / .25) * clamp((E_(st, 'maviler') + 2.4 - st.t) / .25);
+  { ust: (ctx, st) => { const a1 = clamp((st.t - E_(st, 'yesiller')) / .25) * clamp((E_(st, 'yesiller') + 2.6 - st.t) / .25), M0 = /^B05/.test(window.WARP_AD || '') ? Math.min(E_(st, 'maviler'), window.CUES.B06.s - .2 - 1.6) : E_(st, 'maviler'), a2 = clamp((st.t - M0) / .25) * clamp((M0 + 2.4 - st.t) / .25);   /* yeniden kurgu (Neon): B05 kesmeyle bitiyor, MAVİLER ≥ 1,6 sn görünsün */
     B_etiketZemin(ctx, 'Yeşiller', 380, 200, a1, 64); B_etiketZemin(ctx, 'Maviler', 1500, 200, a2, 64);
     etiket(ctx, 'Yeşiller', 380, 200, a1, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); etiket(ctx, 'Maviler', 1500, 200, a2, { px: 64, align: 'center', golge: 'rgba(0,0,0,.6)' }); } });
 

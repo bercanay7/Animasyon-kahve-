@@ -303,7 +303,7 @@ pf('P148', (R, st) => { const t = st.t, kz = ey(st, 'kiz', .4, E.out2), kl = ey(
   R.kat(7, 1, 0); HIPO.kumTozu(R, t * .6, 520, 860, .35);
 }, { kiz: [1090, 700, 140, 110], olenler: [200, 400, 1400, 480], ayni: [400, 380, 1100, 520] },
   [[0, { x: 1130, y: 736, z: 2.0 }], ['@kiz+0.05', { x: 1128, y: 735, z: 1.98 }], ['@olenler-0.8', { x: 900, y: 560, z: .97 }, E.io2], [1, { x: 900, y: 566, z: 1.0 }, E.lin]],
-  { ust: (ctx, st) => { const T = E_(st, 'kiz'); I_damga(ctx, 'Otuz yıl önce', 1670, 120, st.t, T, H_soz(st, 'gün') + .1, { px: 64, rot: .04, sc0: 1.25 }); } });   /* merkez v4: `O gün` sözünde söner */
+  { ust: (ctx, st) => { const T = Math.min(E_(st, 'kiz'), st.at + .2); I_damga(ctx, 'Otuz yıl önce', 1670, 120, st.t, T, H_soz(st, 'gün') + .1, { px: 64, rot: .04, sc0: 1.25 }); } });   /* merkez v4: `O gün` sözünde söner */
 
 // ═══ SULTANAHMET KESİTİ (P149) ═══
 // Kesit: üstte gök; yüzey çizgisinde yürüyen küçük figürler; altında 532 kum katmanı (dikilitaş kaidesiyle), daha altta toprak. Kâğıt yırtığı kesit kenarı.
@@ -368,14 +368,14 @@ pf('P150a', (R, st) => { const t = st.t, B = ey(st, 'baskalari', .45, E.lin), gm
 pf('P150b', (R, st) => { const t = st.t, lt = fT(t) - st.at, su = clamp((lt - 2.6) / .3), fx = 880 + 150 * 1.5, fy = 840 - 56 * 1.5;
   R.havuz(fx, fy - 40, 1000, { kar: .45, isi: .12, renk: '255,206,140', parla: { x: fx, y: fy - 58, r: 70, a: .45 } });
   L_liman(R, t, { zy: 580, gece: true, pen: 1, bulutX1: 1150, kirp: true });   /* sağ üst çeyrek bitiş kartlarına boş ve sakin */
-  R.kat(3, .75, .5); L_gemi(R, 230, 640, 80, t, { v: .3 }); L_gemi(R, 480, 655, 95, t, { v: .3, serenDy: 120 });
+  R.kat(3, .75, .5); L_gemi(R, 230, 640, 80, t, { v: .55 }); L_gemi(R, 480, 655, 95, t, { v: .55, serenDy: 120 });
   R.kat(4, 1, .6); R.ton(I_P.poly([[1180, 900], [2600, 900], [2600, 1400], [1100, 1400]]), .26, 1, { kw: 3 }); R.ton(I_P.rect(1180, 900, 1420, 16), .36, 1, { kenar: false });
   // su: ay ışığı değil, şehir ışığının kırıntıları; kısa açık çizgiler dalgayla kayar (her uzunlukta canlı, donma yok)
   R.kat(2, .6, 0); { const r = rng(1502); for (let i = 0; i < 70; i++) { const y = 600 + r() * 440, sp = 18 + r() * 30, x = ((r() * 2600 + t * sp) % 2600) - 400, L = 20 + r() * 50, a = .25 + .25 * Math.sin(t * (1.5 + r() * 2) + i); if (x > 1250 && y < 640) continue; R.cizgi(I_P.poly([[x, y], [x + L, y]], false), 3, .78, a * 1.5); } }
   // sessiz olaylar (bitiş beklemesi uzadıkça eylemsiz kalmasın): 6,0 sn halat bir kez gerilir ve gevşer; 9,4 sn iskele dalgayla bir kez kalkıp iner
   const hl = Math.sin(Math.PI * clamp((lt - 6) / .9)), is = Math.sin(Math.PI * clamp((lt - 9.4) / .8));
   R.kat(4, 1, .6); R.ton(I_P.poly([[1400, 904], [1432, 904], [1428, 878], [1404, 878]]), .16, 1, { kw: 2 });   /* alçak baba */
-  R.kat(5, 1, .7); const G2 = L_gemi(R, 880, 840, 150, t, { v: .3, iskele: { x: 130, L: 300, kalk: is * 1.4 }, iskeleV: .42 });   /* sağ üst çeyrek kartlara boş: seren ucu x ≈ 1225 */
+  R.kat(5, 1, .7); const G2 = L_gemi(R, 880, 840, 150, t, { v: .5, iskele: { x: 130, L: 300, kalk: is * 1.4 }, iskeleV: .42 });   /* sağ üst çeyrek kartlara boş: seren ucu x ≈ 1225 */
   { const [ax, ay] = G2.dek(240); L_halat(R, ax, ay, 1416, 882, hl, .5); }
   R.kat(5, 1, .4); L_fener(R, fx, fy, 1.0, 1, t);
   // 2,6 sn: fenerin ışığı suya düşer (gövdenin önünde, dalgayla kırılan dikey yansıma)

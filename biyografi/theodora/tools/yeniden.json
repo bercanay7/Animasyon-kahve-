@@ -59,17 +59,6 @@
     "ofs": 0.0
    },
    "_not": "B02 çıktı: kızların çelenkli yakın planı (P011) P010 orta → P012 orta arasında ölçek kırar"
-  },
-  {
-   "cue": "J02",
-   "kelime": "prokopyos",
-   "once": 0.7,
-   "sure": 1.15,
-   "eski": {
-    "plan": "P079",
-    "ofs": 1.15
-   },
-   "_not": "merkez: J'nin girişinde G04'e görsel gönderme. G04'ün kesiti, dışında ışığa çıkmış kâtip (Prokopios) → P119'da aynı kâtip kesiği masasında, `üç`te üç kitap"
   }
  ],
  "etiket": [
@@ -103,6 +92,17 @@
    "x": 300,
    "y": 150,
    "_not": "527'den 532'ye dönüş: E01'in 'Ocak 532' damgasıyla aynı biçim (E_damga)"
+  },
+  {
+   "cue": "J01",
+   "kelime": "on",
+   "sure": 2.9,
+   "once": 0.15,
+   "metin": "532 – 548",
+   "tip": "damga",
+   "x": 330,
+   "y": 150,
+   "_not": "Neon: 537 ve BUGÜN damgalarından sonra '16 yıl' 537+16 okunabiliyor; doğrusu isyandan 16 yıl, 548 (doğru bilgi)"
   }
  ]
 }
