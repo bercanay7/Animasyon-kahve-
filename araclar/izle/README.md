@@ -55,3 +55,8 @@ Sonuç: Neon seçildi; Flash bu iş için yetersiz. Saniye altı kayma Neon'un i
 
 ## Eval seti (13 Aralık)
 Cevabı bilinen 10 kısa klip (yanlış iddialar, doğru bulgu, konulan hata): `eval/README.md`. Model ya da istem değişince koşulur; isabet ve yanlış alarm `eval/sonuclar.md`'ye.
+
+## Dersler (16 Aralık 2026, Theodora teslim taraması)
+- **Uzun film tek parça gitmez:** 9 dakikalık 720p kopya 24 MB oldu ve Neon "omitted: unavailable" dedi. Film ~190 sn'lik parçalara bölünür (854 px, CRF 30, ses 64k; parça ≈ 4 MB), isteme "filmdeki N. saniyeden başlar, zamanları film zamanına çevir" notu eklenir.
+- **Carbon'un "anlatıcı sesinde bozulma, uzayan hece" bulguları tam 30 saniyenin katlarına düşüyorsa filmde değildir:** parçayı 13 sn kaydırıp yeniden dinlettik, "bozulmalar" yine 0:30, 1:00, 1:30… üstüne, başka kelimelere düştü. Carbon'un ses dilimleme izi. Ses bulgusu ancak kaydırılmış ikinci dinlemede aynı KELİMEDE çıkarsa bulgudur.
+- Carbon simge taramasında Neon'dan sıkı (eğilen memur sırasını o yakaladı); yazı ve damga "bozuk" iddiaları düşük çözünürlük kaynaklı olabilir, tam boy karede bakılır.
