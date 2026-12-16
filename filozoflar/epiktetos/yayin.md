@@ -7,7 +7,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Ölçüm:** 48. saat 18 Aralık 18:00, 7. gün 23 Aralık. Tahminler `tahminler.md`'de (EP1–EP3); merkez birleştirmede `analiz/tahminler.md`'ye taşır.
 - Sokrates'in 48. saat ölçümü (15 Aralık 18:00) bu video yayına girmeden alınır.
 
-> **16 Aralık ses düzeltmesi (yayından sonra; kullanıcı son dakikada cızırtı ve uğultu duydu):** H01'den sona süren alev yatağı çıktı, miks sabit kazanç + sınırlayıcı. Yeni kopyalar kullanıcıya gönderildi: YouTube 377 MiB (iki geçiş 5,5 Mbps), telefon 38 MiB; −14,2 LUFS, −1,8 dBTP; kuyruk anlatımın 13 dB altında; Neon son 82 sn: temiz. Yeniden yükleme kararı kullanıcıda.
+> **16 Aralık ses düzeltmesi (yayından sonra; kullanıcı son dakikada cızırtı ve uğultu duydu):** H01'den sona süren alev yatağı çıktı, miks sabit kazanç + sınırlayıcı. Yeni kopyalar kullanıcıya gönderildi: YouTube 377 MiB (iki geçiş 5,5 Mbps), telefon 38 MiB; −14,2 LUFS, −1,8 dBTP; kuyruk anlatımın 13 dB altında; Neon son 82 sn: temiz. **Yeniden yüklendi (kullanıcı + Duete, 16 Aralık):** yeni video https://youtu.be/wHVDIMJp0E8, 22:35'te (TR) herkese açıldı; eski video (X7mGRMp0Jdg) gizli, iki listeden çıktı, silinmedi. Ayarlar aynı, A/B kapak testi yeni videoda baştan; Sokrates'in bitiş ekranı ve sabit yorumu yeni adrese çevrildi. Ölçümler 22:35'e göre: 48. saat 18 Aralık 22:35, 7. gün 23 Aralık 22:35.
 
 ## Dosyalar
 | Dosya | Ne için |
