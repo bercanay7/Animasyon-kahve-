@@ -106,6 +106,37 @@ Harman: Sisifos'un anatomisi + kendi derslerimiz + dış kaynaklar. Tavsiye, kur
 - **Tekrarlayan desen:** kaptan iki kez uyur (tulum, sığırlar) ve iki kez tayfaya söylemez (Skylla; mağarada kalma kararı). Tayfa iki kez söz dinlemez. Bağ cümleleri bunu sayar, yorumlamaz; hüküm açık kalır.
 - **Kredi (~20 dk):** ~17.400 etiketli karakter; iki çekim ve okunuş denemesiyle **~35.000.**
 
+## Bağ sınaması: "ama" ve "bu yüzden" (merkez, 17 Aralık; kullanıcının gönderdiği slaytlardan; tavsiye)
+Ölçü: her geçiş "ve sonra" yerine "ama" ya da "bu yüzden" ile kurulabiliyor mu? Kurulamayan geçiş zayıf halkadır.
+| Geçiş | Bağ | Durum |
+|---|---|---|
+| 1 → 2 | taş kapandı, **bu yüzden** kaçamazlar; dev sorar | sağlam |
+| 2 → 3 | uykusunda öldürebilirdi, **ama** taşı kim kaldıracak (9.299–305); **bu yüzden** öldürmek değil kör etmek | sağlam (en güçlü bağ) |
+| 3 → 4 | kazık hazır, **ama** dev uyanıkken olmaz; **bu yüzden** şarap | sağlam |
+| 4 → 5 | dev sızdı, **bu yüzden** kor uç | sağlam |
+| 5 → 6 | haykırdı, **bu yüzden** komşular geldi; **ama** "Kimse" | sağlam |
+| 6 → 7 | komşular gitti, **ama** taş yerinde ve dev eşikte; **bu yüzden** koçlar | sağlam |
+| 7 → 8 | kurtuldular, **ama** kaptan susmadı | sağlam (bedel anı) |
+| 8 → 9 | **zayıftı** ("ve sonra Aiolos'a vardılar"). Düzeltme: beddua "eve dönmesin" demişti, **ama** on gün sonra ev göründü (10.28–30). Tulum sahnesi bedduaya karşı bir umut olarak açılır | düzeltildi |
+| 9 → 10 | geri savruldular ve Aiolos kovdu; rüzgâr yok, **bu yüzden** kürek çekmekten bitkin, ilk limana sığındılar (10.76–81) | sağlam |
+| 10 → 11 | **zayıftı** ("ve sonra Kirke gönderdi"). Düzeltme: tek gemi kaldı ve yolu bilen yok, **bu yüzden** yolu bir ölüye sormak zorunda (10.490–495). Kirke tek yan cümle | düzeltildi; yine en ince halka |
+| 11 → 12 | uyarıyı aldı, **ama** dönüş yolu Sirenlerin önünden geçiyor | sağlam |
+| 12 → 13 | şarkıyı geçtiler, **ama** kaptan öndekini söylemedi: söyleseydi kürekleri bırakırlardı (12.223–225); **bu yüzden** altı adam habersiz gitti | sağlam |
+| 13 → 14 | altı adam gitti, tayfa bitkin ve öfkeli; **bu yüzden** Eurylokhos adaya çıkmakta direndi (12.278–293) | sağlam |
+| 14 → 15 | sığırları kestiler, **bu yüzden** Helios Zeus'a şikâyet etti (12.376–388) ve yıldırım | sağlam |
+| 15 → kapanış | **zayıftı** ("yedi yıl bir adada, sonra bir sal"). Düzeltme: yalnız kaldı **ama** ölmedi; yedi yıl sonra eve dönmek istedi, **bu yüzden** sal; **ama** Poseidon onu denizde gördü (5.282–290), **bu yüzden** fırtına ve kıyı. Bedduanın muhatabı sonda kendisi döner | düzeltildi |
+| kıyı → okuyucu | neden-sonuç değil, soru-cevap: kancadaki "bedelini kim ödedi?" burada sorulur, masa cevaplar | **en zayıf halka**; sözü kancada verildiği için duruyor. Animatik okumasında düşüş olursa kısalır |
+
+**Sonuç:** on altı geçişin on ikisi baştan sağlam; üçü neden-sonuç bağıyla düzeltildi; biri (okuyucu) soru-cevapla duruyor. Dar sürümde 9 ve 11 çıkınca 8 → 10 bağı yeniden kurulmalı: beddua edildi, **bu yüzden** ilk sığındıkları liman bir tuzak.
+
+## Paylaşım sınaması (aynı not)
+- **Tek cümle** (izleyicinin arkadaşına anlatacağı): **"Devden kurtulmuştu; giderken adını bağırdı ve bütün adamları bu yüzden öldü."** Sayı uydurulmaz (tayfanın toplam sayısı kaynakta verilmez); "on iki gemi" yeter. Başlıkla aynı kökten gelebilir, kapak yazısıyla aynı olamaz.
+- **Kapanış duygusu hüzün değil, hayret ve öfke:**
+  - hayret: beddua kelimesi kelimesine gerçekleşir (geç, kötü, yoldaşsız, başkasının gemisinde);
+  - öfke: on iki geminin kaptanı eve uyuyarak, başkasının gemisinde varır; kürekçiler yok.
+  - Yas tonu, ağır müzik ve yavaşlayan anlatım yok. Son cümle izleyiciye soru (ilke 6).
+- **Ölçü:** paylaşım sayısı, 48. saat ve 7. gün (merkez okur).
+
 ## Dar sürüm (~16 dk): K1 için madde listesi (merkezin isteği, 16 Aralık)
 Dış bulgu (`analiz/2026-12-16-1of10-outlier-raporu.md`: tarih videolarında tepe 12–16 dk) ve Studio'nun erken kopuş uyarısı (`analiz/2026-12-16-studio-oneri-unsurlari.md`) karşısında ikinci seçenek. Karar K1'de, merkezin.
 | | 27 dk sürüm | 16 dk sürüm | Ne gider |
