@@ -53,3 +53,11 @@ Dosyalar: `kapak_A2.jpg`, `kapak_F2.jpg`, `kapak_D2.jpg`; yan yana `tum2.jpg`; 1
 - **A+:** mağara bir kademe açıldı, kor büyütüldü, kazık koyulaştırıldı. Parlaklık %20 → %30 (rakip medyanı %33), kontrast %14 → %17 (rakip %25). Odak 3 tepe, 2./1. 0,70 → 0,60. Kontrast hâlâ rakiplerin altında.
 - **D+:** dokunulmadı; K3'te haykırış planı ayrı çizilince o plandan kare alınır.
 - **C (otorite yüzü):** lisans araştırması ayrı not olarak eklenecek; lisans netleşmeden görsel indirilmez.
+
+## Üçüncü tur (17 Aralık): D+ ve C, haykırış yakın planı çiziminden
+Yeni çizim `seri-2/motor/lib/haykir.js` (`dzHaykir`, `hyBas`): motorun iskelet figürü yakın planda yetmediği için baş, gövde, kol ve eller elle çizildi; teknik aynı (siyah figür, kil kazıma, rezerve kenar). Filmdeki doruk planı ve iki kapak aynı çizimden.
+- **D+ `kapak_D2.jpg`:** "KURTULDU. **SUSMADI.**" Sağda bağıran kaptan (baş geride, ağız açık, açık el ağzın yanında siper), arkasında yüzü görünen tayfa iki eliyle omzuna ve koluna yapışmış. Odak 5 tepe, ilki yazıda, 2./1. 0,92.
+- **C `kapak_C.jpg`:** "BİR **CÜMLE.** 12 GEMİ." Büyük piloslu profil kadrajın sağ yarısında, arkasında kor. **Bu "otorite yüzü"nün bizim üsluptaki karşılığıdır, gerçek portre testi değildir** (merkezin notu); lisanslı görsel kullanılmadı (`C_lisans.md`). Odak 3 tepe, ilki yüzde (x %65 y %47), 2./1. 0,88; süre rozeti bölgesine pay %8 (gövde sağ alta taşıyor).
+- Dört aday yan yana `tum3.jpg`; 168 px `onizleme3_168.jpg`.
+- **Tarama:** açık el yüzün yanında, ağza dönük (şakakta ya da öne uzanmış değil); ilk çizimde el bilekten kopuktu ve kalkık avuç okunuyordu, bileğe oturtulup yüze yatırıldı. Kavrayan eller omuzda ve kolda (boğazda değil). C'de başın ardındaki kor disk değil, kenarsız ışık; başı tam çevrelemiyor (hale okuması için küçük boyda ayrıca bakılmalı). "BİR CÜMLE. 12 GEMİ.": tuzak yok; "12 gemi" başlıkla ortak, "bir cümle" kancayla.
+- **Sıram:** F+, D+, A+, C. D+ artık kullanıcının "en güçlü an"ını taşıyan aday.
