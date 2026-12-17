@@ -1,0 +1,31 @@
+# Odysseia: kapak adayları (17 Aralık 2026, ilk tur; motor çizimi)
+
+Çizim: `kapak.html?k=A|A0|B|D|E|F` (motor kitaplıklarıyla, 1920×1080), çıktı `node cek.js` → `kapak_*.jpg` (1280×720, < 0,2 MB). Hepsi yan yana `tum.jpg`; 168×94 küçük boy `onizleme_168.jpg`.
+Düzen `kanal/KAPAK_SISTEMI.md`: yazı solda ve üstte, Bebas fildişi, tek vurgu kelimesi görüntüdeki tek parlak nesnenin renginde, figür sağda, sağ alt köşe boş. Başlık: "Odysseus 12 Gemiyle Gitti. Neden Tek Döndü?"
+
+| | Yazı (vurgu) | Vaat | Görüntü | Tek parlak nesne | Kancada karşılığı |
+|---|---|---|---|---|---|
+| **A** | ADIM **KİMSE** | hile: adını saklayan adam | karanlık mağara, uyuklayan dev, küçük adam kazıkla | kor uç | yok (kanca K-B′ sayaçla açılıyor): seçilirse ilk kareye ≤ 1 sn kor uç eklenir |
+| **A0** | ADIM **KİMSE** (altın) | A'nın sıcak odaksız eşi (K4 sınaması) | aynı, kazık soğuk | yok | aynı |
+| **B** | KİM **ÖDEDİ?** | bedel | ufukta batan güneş, önde boş kürek sıraları | güneş | 5. cümle ve boş kürek planı |
+| **D** | **ADINI** BAĞIRDI | neden: haykırış | pruvada bağıran adam, belinden çeken tayfa, kayanın ardında kör dev | yok (vurgu altın) | 3. cümle "Bir cümle yüzünden." ve haykırış planı |
+| **E** | 12 GEMİ. **1 ADAM.** | sayım | sönmüş on iki gemi izi, kıyıda tek adam, güneş | güneş | ilk iki cümle ve sayaç: birebir |
+| **F** | KÖR ETTİ. **YETMEDİ.** | çelişki: zafer yetmedi | kör dev iki eliyle kaya kaldırmış, uzaklaşan gemi | güneş (küçük) | haykırış ve dev planı |
+
+- **C (otorite yüzü, kamu malı vazo):** yapılmadı. Aday kaynak Eleusis amforası (Polyphemos'un kör edilişi) ya da Lakonia kyliksi; müze fotoğrafının lisansı `lisans-kontrol` ile bakılmadan indirilmez. Sıradaki tur.
+
+## Tarama (tam boyda ve 168 px'te baktım)
+| Kapak | Simge | Yazı | Küçük boy |
+|---|---|---|---|
+| A / A0 | ilk çizimde adamın kolları dümdüz öndeydi (selam); kazığı kavrar hâle getirildi. Kazık göze değmiyor. Dev ilk çizimde ayakta ve gözü açıktı; gözü kapalı, başı göğsünde | "ADIM KİMSE": tuzak yok | iki kelime ve kor okunuyor; dev sağ altta kesik, süre rozetine yakın |
+| B | ilk animatikteki T biçimli oturaklar (haç sırası) yok; tahtalar direksiz | "KİM ÖDEDİ?": tuzak yok | yazı ve güneş okunuyor; borda soyut bir bant, "boş kürek" küçük boyda okunmuyor |
+| D | çeken adamın kolları bükük, paralel uzanan kol yok. Kaptanın havadaki kolu yumruk: tek başına yumruk selamı okunabilir, zayıf nokta | "ADINI BAĞIRDI": tuzak yok | yazı yelkenin üstünde; yelken koyulaştırıldı, okunuyor ama kalabalık |
+| E | ilk çizimde güneş başın tam arkasındaydı (hale); güneş ufka, figürden uzağa alındı | rakamla "12" ve "1": tuzak yok | en temiz küçük boy; sönmüş gemi izleri 168 px'te kayboluyor |
+| F | ilk çizimde kaya elden kopuktu ve iki kol göğe açıktı (dua); kaya ellere oturtuldu. İlk yazı "HEPSİ OLDU" vaaz tonunda bulundu, değişti | "KÖR ETTİ. YETMEDİ.": tuzak yok; şiddet sözle, görüntüde yara yok | yazı ve dev okunuyor |
+
+## Kendi sıram
+1. **E** (başlık ve kancayla birebir, en temiz küçük boy; zayıflığı: başlığı tekrar ediyor, kapak yazısı başlığı tekrarlamaz tavsiyesine aykırı).
+2. **F** (eylem ve çelişki, cevabı saklıyor; test gözlemi "eylem ya da bedel söyleyen yazı" ile uyumlu).
+3. **A** (en güçlü tek odak; zayıflığı: kancada karşılığı yok).
+- D'nin görüntüsü en çok şey anlatıyor ama küçük boyda kalabalık; B'nin görüntüsü küçük boyda soyut.
+- Bunlar motor çizimi ilk tur; seçilenler Banana levhası ve yakın kadrajla yeniden yapılır (kota ~22 Aralık). Test seti (`araclar/kapak/odak.py`, `rakip_akis.py`) koşulmadı.
