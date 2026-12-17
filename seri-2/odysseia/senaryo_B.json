@@ -22,25 +22,41 @@
    "id": "K03",
    "bolum": "Kanca",
    "soru": null,
-   "tts": "Neden?",
-   "alt": "Neden?",
-   "kaynak": ""
+   "tts": "Bir cümle yüzünden.",
+   "alt": "Bir cümle yüzünden.",
+   "kaynak": "9.502-505"
   },
   {
    "id": "K04",
    "bolum": "Kanca",
    "soru": null,
-   "tts": "Peki küreği çekenler?",
-   "alt": "Peki küreği çekenler?",
+   "tts": "Hangi cümle?",
+   "alt": "Hangi cümle?",
+   "kaynak": ""
+  },
+  {
+   "id": "K05",
+   "bolum": "Kanca",
+   "soru": null,
+   "tts": "Peki bedelini neden kürektekiler ödedi?",
+   "alt": "Peki bedelini neden kürektekiler ödedi?",
    "kaynak": ""
   },
   {
    "id": "A01",
    "bolum": "1 Kal ya da git",
    "soru": null,
-   "tts": "Gece, sis içinde, on iki gemi bir adaya yanaştı.",
-   "alt": "Gece, sis içinde, on iki gemi bir adaya yanaştı.",
-   "kaynak": "9.142-151"
+   "tts": "Gece. Ay yok; sis gemileri sarmış.",
+   "alt": "Gece. Ay yok; sis gemileri sarmış.",
+   "kaynak": "9.143-145"
+  },
+  {
+   "id": "A01b",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "On iki gemi, kimse karayı görmeden kuma oturdu.",
+   "alt": "On iki gemi, kimse karayı görmeden kuma oturdu.",
+   "kaynak": "9.146-148"
   },
   {
    "id": "A02",

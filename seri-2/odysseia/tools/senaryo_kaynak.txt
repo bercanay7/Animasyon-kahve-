@@ -3,9 +3,11 @@
 # Tırnak içindeki her söz kaynaktan, kendi Türkçemizle. Kaynak: Homeros, Odysseia (kitap.dize). "Kimse" sözcüğü yalnız ad olarak geçer.
 K01|Kanca|9.159|On iki gemiyle gitti.
 K02|Kanca|13.116-119; 12.417-419|Yalnız döndü.
-K03|Kanca||Neden?
-K04|Kanca||Peki küreği çekenler?
-A01|1 Kal ya da git|9.142-151|Gece, sis içinde, on iki gemi bir adaya yanaştı.
+K03|Kanca|9.502-505|Bir cümle yüzünden.
+K04|Kanca||Hangi cümle?
+K05|Kanca||Peki bedelini neden kürektekiler ödedi?
+A01|1 Kal ya da git|9.143-145|Gece. Ay yok; sis gemileri sarmış.
+A01b|1 Kal ya da git|9.146-148|On iki gemi, kimse karayı görmeden kuma oturdu.
 A02|1 Kal ya da git|9.172-180|Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.
 A03|1 Kal ya da git|9.181-186|Kıyıda, defnelerin gölgesinde bir mağara vardı. Ağzı çok yüksekti.
 A04|1 Kal ya da git|9.193-197|Kaptan en iyi on iki adamını seçti. Yanına bir tulum şarap aldı.

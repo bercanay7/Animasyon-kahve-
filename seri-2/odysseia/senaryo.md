@@ -34,7 +34,8 @@ Kaynak dosya `tools/senaryo_kaynak.txt` (ID|oyun|kaynak|metin); `python3 tools/k
   - (a) "Senin kararının bedelini kim ödüyor?" (taslakta; görüntü: boş kürek sıraları)
   - (b) "Senin geminde kaç kürek boş?"
   - (c) "Sen eve vardığında yanında kim kalmış olacak?"
-- **Kanca:** altı aday ve eleme `kanca_adaylari.md`'de; ikinci soru onunla birlikte belirlenir. Senaryoda şimdilik K-A duruyor.
+- **Kanca:** K-B′ (merkez, 17 Aralık; altı aday, iki Neon turu, `kanca_adaylari.md`): "On iki gemiyle gitti. Yalnız döndü. Bir cümle yüzünden. Hangi cümle? Peki bedelini neden kürektekiler ödedi?" K-G ses kapısında ikinci çekim.
+- **İlk hikâye cümlesi** gerilimle: "Gece. Ay yok; sis gemileri sarmış. On iki gemi, kimse karayı görmeden kuma oturdu." (9.143–148). Sayılar: 213 cümle.
 - **Süre:** Aiolos ve Ölüler ülkesi çıkarılabilir blok.
 
 ## Kullanıcının okuması

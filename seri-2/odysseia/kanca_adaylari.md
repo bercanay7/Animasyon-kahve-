@@ -171,3 +171,8 @@ Süreler ~14,5 karakter/sn ile; görüntü mevcut motor ve levhalarla.
 | "On iki gemi" derken 4 gemi; gece okunmuyor | on iki gemi, koyu zemin, hilal ve yıldız |
 - Kareler (saniyede iki): `kanca/kare_B_v2.jpg`, `kare_G_v2.jpg`.
 - **Açık:** yakın planda devin tek gözünün kör olduğu hâlâ zayıf okunuyor (motorun `blind` kazıması küçük); seçilen kancada o plan için göz ayrıca çizilir.
+
+## Karar (merkez, 17 Aralık): kanca K-B′
+- İkinci tur puanları: B′ 5,5/8/6,5 (önce 5/8/6,5), G 4,5/8/6 (önce 4/7,5/6). İyileşme yarım puan: döngü durdu, kaba animatikte üçüncü tur yok. Çıktılar main'de `analiz/2026-12-17-odysseia-kanca/` ("İkinci tur").
+- **K-B′ senaryoya işlendi** (K01–K05). **K-G ses kapısında ikinci çekim** olarak seslendirilir, kullanıcı ve merkez dinleyip kesinleştirir.
+- Kalan altı görüntü bulgusu üretim çizimine taşındı: `seri-2/uretim_plani.md`, 17 Aralık satırı.
