@@ -8,20 +8,20 @@ function _hyBlk(c, fn, lw = 6) { c.beginPath(); fn(); c.closePath(); c.lineJoin 
 function _hyKaz(c, fn, lw = 3.2, col = HY.kaz) { c.beginPath(); fn(); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); }
 // Profil baş (sağa bakar). o.agiz 0..1, o.pilos, o.sakal 'sivri'|'kisa', o.kas (kaş kalkıklığı 0..1)
 function hyBas(c, o = {}) {
-  const a = o.agiz ?? 1, alt = 0, ac = a * .62; // v3: alt çene (sakalla birlikte) menteşeden aşağı döner; ağız dış hattan okunan büyük V, içinden zemin görünür
-  _hyBlk(c, () => { // kafatası + yüz profili (üst dudakta biter; alt kenar ağız köşesinden enseye düz)
+  // v4 (merkez, 17 Aralık): menteşe levhası ve açık dolgu "maske / kukla çenesi" okundu. Ağız siluetin DIŞ HATTINDAN oyulan V:
+  // üst dudak ve burun sabit; alt çene sakalla tek parça olarak ağız köşesi çevresinde aşağı-geri döner; boşluktan zemin görünür (dolgu ve iç kenar yok).
+  const a = o.agiz ?? 1, ac = a * .6, cs = Math.cos(ac), sn = Math.sin(ac), R = (x, y) => [30 + (x - 30) * cs - (y - 58) * sn, 58 + (x - 30) * sn + (y - 58) * cs];
+  const L = (x, y) => { const q = R(x, y); c.lineTo(q[0], q[1]); };
+  _hyBlk(c, () => {
     c.moveTo(-108, -20); c.bezierCurveTo(-120, -110, -50, -150, 20, -140); c.bezierCurveTo(70, -134, 98, -100, 100, -62);
-    c.lineTo(110, -40); c.lineTo(108, -22); c.lineTo(146, 22); c.lineTo(112, 30); c.lineTo(120, 46);
-    c.lineTo(30, 56); c.lineTo(-40, 62); c.bezierCurveTo(-84, 50, -104, 20, -108, -20);
+    c.lineTo(110, -40); c.lineTo(108, -22); c.lineTo(146, 22); c.lineTo(112, 30); c.lineTo(120, 46);   // alın, kaş, burun, üst dudak
+    c.lineTo(30, 57);                                                                                 // ağız köşesi (V'nin dibi)
+    L(114, 60); L(112, 82);                                                                           // alt dudak, çene ucu
+    if (o.sakal === 'kisa') { L(100, 114); L(40, 128); } else { L(150, 152); L(70, 150); }            // sakal
+    const q = R(-20, 110); c.quadraticCurveTo(q[0] - 20, q[1], -60, 66);                              // çene altı → ense
+    c.bezierCurveTo(-90, 46, -104, 20, -108, -20);
   });
-  if (a > .05) { const tx = 30 + 84 * Math.cos(ac), ty = 58 + 84 * Math.sin(ac); c.fillStyle = o.agizRenk || '#D98A52'; c.strokeStyle = HY.kil; c.lineWidth = 5; c.lineJoin = 'round';
-    c.beginPath(); c.moveTo(121, 46); c.lineTo(30, 57); c.lineTo(tx, ty); c.closePath(); c.fill(); c.stroke(); }   // ağız boşluğu: açık renkli büyük V (arkadaki boyun ya da gövde siyahı boşluğu kapatmasın)
-  c.save(); c.translate(30, 58); c.rotate(ac); c.translate(-30, -58);          // alt çene + sakal (başın üstüne çizilir; menteşe ağız köşesinde)
-  _hyBlk(c, () => { c.moveTo(-52, 40); c.lineTo(30, 56); c.lineTo(114, 58); c.lineTo(112, 80);
-    if (o.sakal === 'kisa') { c.lineTo(100, 112); c.bezierCurveTo(60, 130, 0, 120, -52, 84); }
-    else { c.lineTo(150, 152); c.bezierCurveTo(90, 152, 20, 130, -52, 84); } });
-  _hyKaz(c, () => { c.moveTo(60, 74); c.lineTo(88, 122); c.moveTo(36, 80); c.lineTo(58, 126); c.moveTo(12, 80); c.lineTo(26, 114); }, 3);
-  c.restore();
+  _hyKaz(c, () => { for (const [x0, y0, x1, y1] of [[62, 76, 90, 122], [38, 82, 60, 126], [14, 84, 28, 116]]) { const p = R(x0, y0), q = R(x1, y1); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); } }, 3); // sakal kazımaları
   if (o.pilos) { _hyBlk(c, () => { c.moveTo(-122, -40); c.bezierCurveTo(-122, -130, -64, -180, -4, -186); c.bezierCurveTo(56, -180, 98, -130, 108, -70); c.bezierCurveTo(40, -92, -60, -80, -122, -40); });
     _hyKaz(c, () => { c.moveTo(-118, -44); c.bezierCurveTo(-60, -84, 40, -96, 106, -74); }, 9, HY.bant); }
   else _hyKaz(c, () => { for (let i = 0; i < 6; i++) { c.moveTo(-96 + i * 26, -92 - Math.sin(i * 1.3) * 16); c.quadraticCurveTo(-88 + i * 26, -112, -70 + i * 26, -104 - Math.sin(i * 1.3) * 12); } }, 3);
@@ -61,7 +61,7 @@ function dzHaykir(c, x, y, s, t, o = {}) {
     c.save(); c.translate(40, -190); c.rotate(-.1 - cek * .05); c.scale(.82, .82); hyBas(c, { agiz: .6 + cek * .3, sakal: 'kisa', kas: 1 }); c.restore(); c.restore(); }
   c.save(); c.rotate(.2 + .08 * a - cek * .09 + tit);                            // kaptan: gövde öne-dışarı
   _hyGovde(c, 420, 900, -40);
-  _hyBlk(c, () => { c.moveTo(-60, -80); c.lineTo(-20, -235); c.lineTo(100, -215); c.lineTo(120, -80); });
+  _hyBlk(c, () => { c.moveTo(-60, -80); c.lineTo(-30, -235); c.lineTo(50, -225); c.lineTo(90, -80); });
   _hyKaz(c, () => { c.moveTo(40, -110); c.quadraticCurveTo(64, -150, 58, -195); }, 3);
   c.save(); c.translate(70, -240); c.rotate(-.5 - .12 * a + tit * 2); c.scale(1.12, 1.12); hyBas(c, { agiz: .6 + .4 * a, pilos: true, kas: .6 + .4 * a }); c.restore();
   c.restore();
