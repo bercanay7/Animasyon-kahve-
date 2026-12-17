@@ -49,3 +49,5 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 
 ## Laistrygon limanı (motor, 17 Aralık)
 - v1 (`neon_liman_v1.md`): 6,5 / 6 / 5,5. Geçen: 12 gemi ve sayaç okunuyor, devler dev, kaya elde, saf/secde/taşlama yok. Kalan: atış sonrası iki kol boş ve yatay (düz kollu selam satırı, engel); batan gemilerde insan yok (bedel hissedilmiyor); halat ve kesilmesi okunmuyor; sonda ani silinme ve 3+3 donuk simetri; sayaç devlerle aynı bantta.
+- Liman v1b (kare tabakası): düz yatay kollar kalktı; son karede tek gemi sayaçla birlikte.
+- Kirke üslup karesi: figürle kalır (karar `kanal/HASSASIYET.md`); giyim ve duruş geçti; işaret parmağı bıçak/asa okunuyor (düzeltilecek), değnek çıkarılabilir.
