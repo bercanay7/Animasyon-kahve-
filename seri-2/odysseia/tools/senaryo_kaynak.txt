@@ -98,7 +98,7 @@ H12|8 Ad||Bence bütün yolculuğun bedeli bu üç cümlede biçildi.
 H13|8 Ad|9.507-512|Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak.
 H14|8 Ad|9.513-516|O hep iri, güçlü birini beklemişti. Gelen ufak tefek bir adamdı; onu şarapla yenmişti.
 H15|8 Ad|9.517-521|Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.
-H16|8 Ad|9.522-525|Odysseus bir cümle daha etti: o gözü Poseidon bile iyileştiremez.
+H16|8 Ad|9.522-525|Odysseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.
 H17|8 Ad|9.526-527|Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.
 H18|8 Ad|9.528-531|«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.
 H19|8 Ad|9.532-535|Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»
