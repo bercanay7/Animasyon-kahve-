@@ -7,7 +7,9 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 - Video teslim edilince dalı `main`'e birleştirilir; satırda dal sütunu `main` olur.
 - Biten ya da yayına giren iş "Arşiv"e iner; tablo kısa kalır.
 
-Son güncelleme: 5 Aralık 2026 — **merkez yeni sohbete devredildi, devir notu `kanal/MERKEZ_DEVIR.md`** (Dune 9 Aralık; seri 13–25 Aralık; derleme 28 Aralık, Stanford 31 Aralık, Lale 2 Ocak, ikinci seri 7 Ocak).
+**17 Aralık 2026: takvim iki günde bire çekildi ve yalnız 7. gün ölçülüyor (kullanıcının kararı).** Seneca 18, Marcus Shorts 19 (20:00), Marcus 20, Aristoteles 22, derleme 24, Stanford 26, Lale 28, Theodora 30 Aralık; Odysseia 7 Ocak; Çernobil yedekte. Satırlardaki eski tarihler geçersiz, geçerli tablo `kanal/TAKVIM.md`. Şerit kararı 25 Aralık'a alındı (Seneca'nın 7. günü).
+
+Önceki güncelleme: 5 Aralık 2026 — **merkez yeni sohbete devredildi, devir notu `kanal/MERKEZ_DEVIR.md`** (Dune 9 Aralık; seri 13–25 Aralık; derleme 28 Aralık, Stanford 31 Aralık, Lale 2 Ocak, ikinci seri 7 Ocak).
 
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |

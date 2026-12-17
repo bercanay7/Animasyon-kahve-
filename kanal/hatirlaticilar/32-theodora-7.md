@@ -1,5 +1,7 @@
 # Theodora 7. gün ölçümü
 
+> **17 Aralık takvimi (kullanıcının kararı): iki günde bir yayın, yalnız 7. gün ölçülür.** Bu videonun yayını **30 Aralık 18:00**, 7. günü **6 Ocak**. Aşağıdaki eski tarihler geçersiz; 48. saat ölçümü yapılmadı, "48. saatle karşılaştır" adımı atlanır. Komşu videolar iki gün arayla çıktığı için 7 günlük pencereler üst üste biner; karşılaştırmada yaz. Yeni tarihler: `kanal/TAKVIM.md`.
+
 Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; merkez sohbet açar). Bağlam depoda: CLAUDE.md, biyografi/theodora/yayin.md, analiz/tahminler.md (TH1–TH4, AÇ1), analiz/2026-12-05-kanal-cizgisi.md, Theodora'nın 48. saat analizi (analiz/ içinde), kanal/OLCUTLER_GECMIS.md. Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
 GÖREV: Theodora'nın 7. günü (yayın 4 Ocak 18:00; ölçüm 11 Ocak 18:00).

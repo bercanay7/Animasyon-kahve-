@@ -2,6 +2,24 @@
 
 > CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme). Metin aynen. Güncel aşamalar `kanal/DURUM.md`'de.
 
+
+## Geçerli takvim (17 Aralık 2026, kullanıcının kararı: iki günde bir yayın)
+Uzun videolar 18:00. Filozoflar serisinin yeni sesli hâlleri Studio'ya yüklendi, eski kopyalar gizli (Duete'nin bildirimi). Tarihleri Duete Studio'da kaydediyor.
+
+| Tarih | Video | 7. gün ölçümü |
+|---|---|---|
+| 18 Aralık | Seneca | 25 Aralık |
+| 19 Aralık 20:00 | Marcus Shorts'u | |
+| 20 Aralık | Marcus Aurelius | 27 Aralık |
+| 22 Aralık | Aristoteles | 29 Aralık |
+| 24 Aralık | Derleme: Filozofların bedeli | 31 Aralık |
+| 26 Aralık | Stanford | 2 Ocak |
+| 28 Aralık | Lale Çılgınlığı | 4 Ocak |
+| 30 Aralık | Theodora | 6 Ocak |
+| 7 Ocak | Odysseia (değişmedi; teslim 4 Ocak) | 14 Ocak |
+
+Çernobil tarihsiz yedekte. **Ölçüm (aynı gün, kullanıcının kararı): yalnız 7. gün; 48. saat ölçümü kalktı.** "Önceki videonun 48. saati yeni video yayına girmeden alınır" kuralı düştü. Aşağıdaki eski takvim metni tarih kaydı olarak duruyor.
+
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.
   - **Takvim (3 Aralık güncellemesi; kullanıcının önerisi):** dört günde bir uzun video, 18:00. Narkissos 24 Kasım, Dorian Gray 28 Kasım, Gılgamış 2 Aralık, Frankenstein 6 Aralık, ardından "Filozofların bedeli".

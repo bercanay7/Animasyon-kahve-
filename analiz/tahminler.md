@@ -274,3 +274,19 @@ Başlık "532'de Ayasofya Yandı. Gemiye Biner miydin?"; ilk cümle "Şehir beş
 | İV3 | **Abone çağrısı sonda:** bundan sonraki her videoda (7. gün ya da ömür boyu kart eğrisi) hikâye sonundan sonraki kaybın ≥ %70'i abone çağrısının başından bitişe dek; kavram/okuyucu bloğunun eğimi hikâye sonundan önceki 2 dk'dan en çok 2 puan/dk daha dik. Çağrısı sondan çıkarılan ilk videoda son 30 sn kaybı 11 videonun medyanından küçük | ilk çağrısız video | |
 | İV4 | **İlk perde:** 0:30–3:00'te soyut/tanıtım penceresi taşıyan sonraki videoda bu pencereler olay pencerelerinden ≥ 2 puan/dk daha dik; bu aralıkta hiç soyut/tanıtım taşımayan bir videonun 0:30 → 3:00 kaybı 11 videonun medyanından (18,2 puan) az | seri-2 ilk iki bölüm | |
 | İV5 | **Çağrısız son** (15 Aralık; seri-2 çağrı kararı): abone ya da "ekranda" çağrısı olmayan ve son olay cümlesi süre − 20 sn'den önce başlamayan seri-2 bölümünde, son 25 sn'deki kayıp 11 videonun hikâye sonrası kaybının (CTA'dan sona) medyanından az | Odysseia (tek video, 7 Ocak), 7. gün. Not (16 Ara): Sokrates abone çağrısız ama "ekranda"lı sonda −17,7 (medyan 15,9); kuyruk kaybı çağrıdan çok hikâyenin bittiğinin hissedilmesinden | |
+
+
+## 17 Aralık 2026: 48. saat ölçümü kalktı (kullanıcının kararı), bekleyen tahminler 7. güne taşındı
+Takvim iki günde bire çekildi; yalnız 7. gün ölçülüyor. Henüz yayına girmemiş videoların 48. saate bağlı tahminleri 7. günde hükme bağlanır. Eşikler, 48. saat çizgisiyle (TO %1,5, görüntüleme 161) aradaki fark korunarak 7. gün çizgisine (TO %2,4, görüntüleme 225) çevrildi; hepsi yayından önce yazıldı.
+
+| Tahmin | Eski (48. saat) | Yeni (7. gün) |
+|---|---|---|
+| SE4 (Seneca, yeni başlık) | TO ≥ %2,0 | TO ≥ %2,9 |
+| KH1a (Aristoteles kapak hunisi) | TO ≥ %2,0 | TO ≥ %2,9 |
+| TH1 (Theodora) | görüntüleme ≥ 161 ve TO ≥ %1,8 | görüntüleme ≥ 225 ve TO ≥ %2,7 |
+| TH7 (Theodora üç kapak) | 48. saat TO ≥ %2,0 | 7. gün TO ≥ %2,9; kapak payı koşulu aynı |
+
+- Marcus, Aristoteles ve derleme tablolarındaki "Ölçüm (48. saat)" sütunları 7. günde okunur; elde tutma ve 0:30 eşikleri yaşa bağlı olmadığı için aynen kalır. Gösterim ve TO eşiği olan satırlar 7. gün ölçüm sohbetinde 7. gün çizgisiyle karşılaştırılır ve çevrim orada yazılır.
+- Shorts tahminleri (S6, S7 ve sonrası) Shorts'un kendi 48 saatine bağlı; uzun video ölçümünden ayrı, değişmedi.
+- Uyarı: iki günde bir yayında 7 günlük pencereler üst üste biner (bir videonun 7 gününde üç yeni video çıkar); kanal çizgisi dört günde bir yayınla kuruldu. İlk üç videonun 7. günü gelince çizginin hâlâ geçerli olup olmadığına bakılır.
+- Ş1 (şerit): 48 saatlik gösterim yerine 7 günlük gösterimle okunur; karar 25 Aralık.

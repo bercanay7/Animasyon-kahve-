@@ -30,7 +30,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 - **Bakış (kullanıcının cevapları, 28 Kasım; `kanal/BAKIS.md`):** "Bilgi her yerde; bir başkasının gözü değil." Her videoda bir okuyucu; asıl kahraman başkası olabilir; bedel ve bedele verilen tepki; cevaplanmış soru ama açık kalan hüküm. Anlatıcı birinci tekil kurye; "ben" kancada ve bedel anında birer kez.
 - Kanal kullanıcının hobisi: amaç ilgisini çeken fikirleri paylaşmak. Konu ve kaliteden ödün verilmez; kaldıraç paketleme, düzenli yayın, tek soru biçimi.
 - **Kullanıcı:** Türkçe yazar, kararlarını kısa verir ("Üret", "Devam edelim"); işin baştan sona yapılmasını ister. Önerilerini öneri olarak verir, uzman gözüyle tartılmasını bekler ("karar sana ait"). Uymayan öneri gerekçesiyle geri çevrilir; onu memnun etmek için öneri kabul edilmez.
-- **Yayın:** YouTube Studio'da kullanıcı elle yapar. Dosyalar `SendUserFile` ile; her videoya adım adım `yayin.md`. Takvim `kanal/TAKVIM.md`. Önceki videonun 48. saat ölçümü yeni video yayına girmeden alınır.
+- **Yayın:** YouTube Studio'da kullanıcı elle yapar. Dosyalar `SendUserFile` ile; her videoya adım adım `yayin.md`. Takvim `kanal/TAKVIM.md`. **17 Aralık (kullanıcının kararı): iki günde bir yayın; yalnız 7. gün ölçülür, 48. saat ölçümü kalktı.**
 - **Anlatıcı:** ElevenLabs'te **"Emrullah"**; değiştirilmez. `voice_id` her seferinde `creative_list_voices` ile bulunur.
 - **Kredi harcayan üretim** (ElevenLabs, Abracadabrax) **(esnemez):** yalnız kullanıcı açıkça istediğinde. Önce karakter × çekim hesabı ve kalan kredi bildirilir; onay çağrıdan hemen önce açık cümleyle alınır. Aynı çağrı "yeniden dene" diye tekrarlanmaz. Scribe'ın `estimate_only` tahmini ~16 kat düşük (gerçek ≈ 5,5 kredi/sn).
 - **Süre:** sabit sınır yok; tutmayı sağlayan tempo.
@@ -95,6 +95,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 - **Gerçek görseller** öncelikle CC0 ya da kamu malı; kayıt `araclar/ASSETS.md`; dışarıdan eklenen her varlıkta `lisans-kontrol` becerisi. Türkçe çeviriler çoğunlukla telifli: uzun pasaj kamu malı özgün metinden kendi Türkçemizle.
 
 ## Ölçüt çizgisi (ayrıntı `kanal/OLCUT_CIZGISI.md`)
+- **Yalnız 7. gün ölçülür (kullanıcı, 17 Aralık); aşağıdaki 48. saat çizgisi geçmiş kayıt.**
 - Yeni video tek videoyla değil, **son 5 uzun videonun aynı yaştaki medyanıyla** karşılaştırılır (`analiz/2026-12-05-kanal-cizgisi.md`).
   - **7. gün (13 Aralık, Mary–Frankenstein):** TO %2,4, ortalama izlenme %37,4, 0:30 %62, gösterim 3,2 B, görüntüleme 225 (pencere 18 Aralık'a dek yenilenir).
   - **48. saat (13 Aralık, Dorian–Ölümsüzlük):** TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161. Gösterim arttıkça TO düşüyor, görüntüleme sabit: 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur.

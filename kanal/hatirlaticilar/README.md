@@ -18,3 +18,7 @@ Her 7. gün ölçümü `analiz/2026-12-05-kanal-cizgisi.md` tablosuna satırın�
 
 ## Eğri kaydı (14 Aralık)
 Her 48. saat ve 7. gün ölçümünde elde tutma ekran görüntüsü ve `elde_tutma.py --json` çıktısı `analiz/ekran/<video>-<48|7gun>/` altına girer. Önceki ölçümlerin görüntüleri ölçüm sohbetlerinde kaldı, depoda yalnız Dorian, Dune, Ölümsüzlük var.
+
+
+## 17 Aralık: yalnız 7. gün (kullanıcının kararı)
+48. saat ölçümü kalktı; yeni videolara yalnız `NN-video-7.md` yazılır ve tek hatırlatıcı kurulur. Kapatılan 48. saat hatırlatıcıları: Seneca, Marcus, Aristoteles, derleme, Stanford, Lale, Theodora. Epiktetos'un 18 Aralık 22:35'teki 48. saat hatırlatıcısı kullanıcıya sorulana kadar açık. Yayın günü hatırlatıcıları 18:30'da, 7. gün ölçümleri yayından yedi gün sonra 18:00'de merkeze gelir. Stanford ve Lale'nin 7. gün hatırlatıcıları merkeze yeniden kuruldu (eskileri eski merkez oturumuna bağlıydı; Lale'nin eski hatırlatıcısı, 9 Ocak, kapatılamadı).

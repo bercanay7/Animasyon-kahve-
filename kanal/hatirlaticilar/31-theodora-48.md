@@ -1,5 +1,7 @@
 # Theodora 48. saat ölçümü
 
+> **KAPALI (17 Aralık, kullanıcının kararı: "sadece 7. günü tutalım, 48. saat hiçbir şey söylemiyor").** Hatırlatıcısı kapatıldı; bu görev çalıştırılmaz.
+
 Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; merkez sohbet açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), biyografi/theodora/yayin.md, biyografi/theodora/MERKEZ_KARARLARI.md, analiz/tahminler.md (TH1–TH4, AÇ1), analiz/2026-12-05-kanal-cizgisi.md (13 Aralık 48. saat çizgisi: TO %1,5, gösterim 3,5 B, görüntüleme 161, 0:30 %57), kanal/OLCUTLER_GECMIS.md, kanal/DERSLER.md (son beş videonun 48. saat dersleri). Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
 GÖREV: Theodora'nın (biyografi 1, 9:10; 16 Aralık yeniden kurgu teslimi, üç kapaklı test) 48. saati (yayın 4 Ocak pazartesi 18:00; ölçüm 6 Ocak 17:30–18:00). İkinci seri 7 Ocak 18:00'de çıkıyor.

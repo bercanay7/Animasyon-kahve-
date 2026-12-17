@@ -1,5 +1,7 @@
 # Marcus Aurelius 7. gün ölçümü
 
+> **17 Aralık takvimi (kullanıcının kararı): iki günde bir yayın, yalnız 7. gün ölçülür.** Bu videonun yayını **20 Aralık 18:00**, 7. günü **27 Aralık**. Aşağıdaki eski tarihler geçersiz; 48. saat ölçümü yapılmadı, "48. saatle karşılaştır" adımı atlanır. Komşu videolar iki gün arayla çıktığı için 7 günlük pencereler üst üste biner; karşılaştırmada yaz. Yeni tarihler: `kanal/TAKVIM.md`.
+
 Zaman Kuryesi YouTube kanalının ölçüm görevi (hatırlatıcıdan açıldı; "Filozofların bedeli" serisinin merkez sohbeti açar). Bağlam depoda: CLAUDE.md (kendiliğinden yüklenir), filozoflar/YONETIM.md, filozoflar/seri_plani.md, filozoflar/marcus/yayin.md ve geriye_bakis.md, analiz/tahminler.md (Marcus MA1–MA3, Seneca SE1–SE3, önceki bölümlerin tahminleri, kapak biçimi K1–K3, şerit Ş1–Ş2), kanal/OLCUTLER_GECMIS.md. Bunları okumadan yorum yapma. İlk mesajında kullanıcıdan istenecekleri yaz ve bekle; ekran görüntüleri bu sohbete gelecek. Bitince: git pull, Türkçe commit, main'e push; kullanıcıya sade Türkçe özet ve karar.
 
 GÖREV: Marcus Aurelius'un 7. günü (yayın 22 Aralık; 48. saat notu analiz/ altında). Aristoteles 25 Aralık'ta, derleme 28 Aralık'ta çıktı; 7. gün penceresi ikisiyle örtüşüyor (derleme Marcus'u içeriyor: bölümden derlemeye kayma not edilir).
