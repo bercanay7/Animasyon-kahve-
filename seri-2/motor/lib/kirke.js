@@ -19,9 +19,7 @@ function krBas(c, o = {}) { // profil, SOLA bakar
 function dzKirke(c, x, y, s, t, o = {}) {
   const is = o.isaret ?? 1, sal = Math.sin(t * 1.2) * .01;
   c.save(); c.translate(x, y); c.scale(s, s); c.rotate(sal);
-  // değnek: arka elde, dik, ucu yerde
-  _hyKaz(c, () => { c.moveTo(150, -640); c.lineTo(160, 0); }, 16, HY.kil); _hyKaz(c, () => { c.moveTo(150, -640); c.lineTo(160, 0); }, 9, HY.ink);
-  _hyKol(c, [[70, -690], [130, -560], [152, -470]], 64, 48); hyEl(c, 154, -452, 1.6, .8);                                                  // arka kol değneği tutar
+  _hyKol(c, [[80, -690], [120, -560], [96, -440]], 64, 46); hyEl(c, 92, -420, 1.5, .8);                                                    // arka kol yanda (değnek çıkarıldı: senaryoda dönüşüm yok; ince çizgi okunmuyordu)
   // peplos: omuzdan yere düz sütun, etek ucunda hafif açılma; bel kuşağı; kıvrım kazımaları
   _hyBlk(c, () => { c.moveTo(-120, -700); c.bezierCurveTo(-60, -740, 60, -740, 110, -700); c.lineTo(120, -420); c.bezierCurveTo(140, -200, 150, -60, 170, 0); c.lineTo(-170, 0); c.bezierCurveTo(-150, -60, -130, -200, -124, -420); });
   _hyKaz(c, () => { for (let i = 0; i < 8; i++) { const u = i / 7, x0 = -100 + u * 200; c.moveTo(x0, -400); c.quadraticCurveTo(x0 * 1.15, -200, x0 * 1.42, -8); } }, 3.2);
@@ -34,7 +32,7 @@ function dzKirke(c, x, y, s, t, o = {}) {
   // ön kol: ufku gösterir; dirsek bükük, el omuz hizasının ALTINDA, işaret parmağı uzun (açık avuç ya da düz kol değil)
   const ex = -250 - is * 60, ey = -520 - is * 70;
   _hyKol(c, [[-96, -680], [-170, -520], [ex, ey]], 64, 44);
-  c.save(); c.translate(ex, ey); c.rotate(-.25); _hyBlk(c, () => { c.moveTo(20, -22); c.bezierCurveTo(-10, -32, -40, -24, -46, -8); c.lineTo(-120, -14); c.lineTo(-120, 0); c.lineTo(-50, 8); c.bezierCurveTo(-40, 26, -6, 30, 20, 22); }, 5); // yumuk el + uzun işaret parmağı
+  c.save(); c.translate(ex, ey); c.rotate(-.25); _hyBlk(c, () => { c.moveTo(20, -22); c.bezierCurveTo(-10, -32, -40, -24, -46, -8); c.lineTo(-84, -13); c.lineTo(-86, -1); c.lineTo(-50, 8); c.bezierCurveTo(-40, 26, -6, 30, 20, 22); }, 5); // yumuk el + kısa işaret parmağı (uzun koyu parmak küçük boyda bıçak/asa doğrultma okundu)
   _hyKaz(c, () => { c.moveTo(-30, 4); c.lineTo(-8, 8); c.moveTo(-30, 14); c.lineTo(-10, 18); }, 2.6); c.restore();
   c.restore();
 }
