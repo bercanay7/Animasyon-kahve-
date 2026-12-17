@@ -33,8 +33,12 @@
    "karakter": 1802,
    "kredi": 1806,
    "sure": [
-    116.88,
-    115.68
+    116.92,
+    115.72
+   ],
+   "md5": [
+    "2df15ab321",
+    "816798691d"
    ]
   },
   "s00": {
@@ -49,7 +53,15 @@
     "LGjp8mo8p1xCqq4S9ctY"
    ],
    "karakter": 153,
-   "kredi": 152
+   "kredi": 152,
+   "sure": [
+    8.67,
+    8.75
+   ],
+   "md5": [
+    "5ec5ed604c",
+    "0e6950acd0"
+   ]
   },
   "s01": {
    "bolum": "1 Kal ya da git",
@@ -63,7 +75,15 @@
     "VUgb6Btrz1Yd91kzzpq6"
    ],
    "karakter": 907,
-   "kredi": 906
+   "kredi": 906,
+   "sure": [
+    58.04,
+    57.89
+   ],
+   "md5": [
+    "98b60d8084",
+    "9b469e56bb"
+   ]
   },
   "s02": {
    "bolum": "2 Gemi nerede",
@@ -77,7 +97,15 @@
     "ioUHn6I0gHdZRm54Ng7w"
    ],
    "karakter": 892,
-   "kredi": 892
+   "kredi": 892,
+   "sure": [
+    61.31,
+    61.23
+   ],
+   "md5": [
+    "9ad6f17e2a",
+    "64d9d008df"
+   ]
   },
   "s03": {
    "bolum": "3 Kazık",
@@ -91,7 +119,15 @@
     "wIDhh9V4MewNh9dzrMOX"
    ],
    "karakter": 694,
-   "kredi": 694
+   "kredi": 694,
+   "sure": [
+    45.4,
+    45.32
+   ],
+   "md5": [
+    "2369a728ef",
+    "f19752be6f"
+   ]
   },
   "s04": {
    "bolum": "4 Şarap ve ad",
@@ -105,7 +141,15 @@
     "T1RXSOGAR2LFXiXkeOSp"
    ],
    "karakter": 612,
-   "kredi": 612
+   "kredi": 612,
+   "sure": [
+    42.45,
+    40.99
+   ],
+   "md5": [
+    "181199c0f2",
+    "7b48980710"
+   ]
   },
   "s05": {
    "bolum": "5 Kor uç",
@@ -119,7 +163,15 @@
     "EtqHi7iv0vyI75bkk31x"
    ],
    "karakter": 539,
-   "kredi": 538
+   "kredi": 538,
+   "sure": [
+    34.19,
+    34.19
+   ],
+   "md5": [
+    "4cb5128596",
+    "cea4d799fe"
+   ]
   },
   "s06": {
    "bolum": "6 Kimse",
@@ -133,7 +185,15 @@
     "6OOuY4LYppy0asjT92Aw"
    ],
    "karakter": 487,
-   "kredi": 486
+   "kredi": 486,
+   "sure": [
+    32.29,
+    32.13
+   ],
+   "md5": [
+    "7daa8a6dc5",
+    "30f09ec942"
+   ]
   },
   "s07": {
    "bolum": "7 Koçlar",
@@ -147,7 +207,15 @@
     "3RBtLrJR062JSxRlYr1Y"
    ],
    "karakter": 1249,
-   "kredi": 1248
+   "kredi": 1248,
+   "sure": [
+    84.11,
+    83.88
+   ],
+   "md5": [
+    "e98e8c1970",
+    "f75b1b6d02"
+   ]
   },
   "s09": {
    "bolum": "9 Tulum",
@@ -161,7 +229,15 @@
     "jav9ZUNmIyaWDAhiJSxa"
    ],
    "karakter": 1060,
-   "kredi": 1060
+   "kredi": 1060,
+   "sure": [
+    68.75,
+    69.33
+   ],
+   "md5": [
+    "f075c75da7",
+    "5fb884cbc9"
+   ]
   },
   "s10": {
    "bolum": "10 Liman",
@@ -175,7 +251,15 @@
     "QZ3VFjSeIQrEXzfyRRtO"
    ],
    "karakter": 795,
-   "kredi": 794
+   "kredi": 794,
+   "sure": [
+    49.55,
+    50.44
+   ],
+   "md5": [
+    "0c1d541e92",
+    "77c33ea4e7"
+   ]
   },
   "s11": {
    "bolum": "11 Uyarı",
@@ -189,7 +273,15 @@
     "1waV7TuEIWRh6I9VcYqX"
    ],
    "karakter": 394,
-   "kredi": 394
+   "kredi": 394,
+   "sure": [
+    26.2,
+    26.28
+   ],
+   "md5": [
+    "b2d7fa1e4c",
+    "c2bdcbae07"
+   ]
   },
   "s12": {
    "bolum": "12 Şarkı",
@@ -203,7 +295,15 @@
     "Nyglr7dqHxYGyjBCsmlO"
    ],
    "karakter": 762,
-   "kredi": 762
+   "kredi": 762,
+   "sure": [
+    50.6,
+    49.24
+   ],
+   "md5": [
+    "671baf20d1",
+    "1e040b2828"
+   ]
   },
   "s13": {
    "bolum": "13 Boğaz",
@@ -217,7 +317,15 @@
     "N6ndKpSI8PkBDeA9ECIB"
    ],
    "karakter": 855,
-   "kredi": 854
+   "kredi": 854,
+   "sure": [
+    58.2,
+    57.39
+   ],
+   "md5": [
+    "fbcd3ae028",
+    "b365d095a7"
+   ]
   },
   "s14": {
    "bolum": "14 Sığırlar",
@@ -231,7 +339,15 @@
     "TSuaqLYeooJDk5RvLQ41"
    ],
    "karakter": 1042,
-   "kredi": 1042
+   "kredi": 1042,
+   "sure": [
+    67.55,
+    67.47
+   ],
+   "md5": [
+    "d21d952432",
+    "a1e43240c6"
+   ]
   },
   "s15": {
    "bolum": "15 Yıldırım",
@@ -245,7 +361,15 @@
     "SeGlv9c8g65o4DOFy3YJ"
    ],
    "karakter": 689,
-   "kredi": 688
+   "kredi": 688,
+   "sure": [
+    45.17,
+    45.64
+   ],
+   "md5": [
+    "ce04ba7c51",
+    "867bfb7406"
+   ]
   },
   "s16": {
    "bolum": "Kapanış",
@@ -259,7 +383,15 @@
     "Vug9BDwJNWlK0TEHwcKB"
    ],
    "karakter": 944,
-   "kredi": 944
+   "kredi": 944,
+   "sure": [
+    61.0,
+    60.29
+   ],
+   "md5": [
+    "91fc3afe67",
+    "9e26058499"
+   ]
   },
   "s17": {
    "bolum": "Son",
@@ -273,7 +405,15 @@
     "SNQIl2leULoSzUmMFoVd"
    ],
    "karakter": 93,
-   "kredi": 92
+   "kredi": 92,
+   "sure": [
+    5.8,
+    5.8
+   ],
+   "md5": [
+    "18bfadd840",
+    "5dde2d2c09"
+   ]
   },
   "kancaG": {
    "bolum": "Kanca K-G (ikinci aday)",
@@ -287,7 +427,15 @@
     "iPnnG0BYNWjy74hzxwVw"
    ],
    "karakter": 205,
-   "kredi": 206
+   "kredi": 206,
+   "sure": [
+    12.36,
+    12.75
+   ],
+   "md5": [
+    "cc08cf7ea7",
+    "c0bdbc8fc0"
+   ]
   }
  },
  "toplam_kredi": 14371
