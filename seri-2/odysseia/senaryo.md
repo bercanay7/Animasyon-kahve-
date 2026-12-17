@@ -39,7 +39,7 @@ Kaynak dosya `tools/senaryo_kaynak.txt` (ID|oyun|kaynak|metin); `python3 tools/k
 - **Süre:** Aiolos ve Ölüler ülkesi çıkarılabilir blok.
 
 ## Taslak 4 (17 Aralık; Fable senaryo okuması işlendi)
-- 204 cümle, **12.549 karakter**, ~14,4 dk; sessiz planlarla ~15,5–16 dk. İki çekim ~25.100 kredi.
+- Taslak 4b (merkezin kararıyla ölüler ülkesi ve kâhin çıktı): sayılar aşağıdaki kredi hesabında.
 - Okuma ve hükümler: `fable_senaryo_okuma.md`. Önceki taslak: `tools/taslak3.txt`.
 - Omurga netleşti: haykırış (H09–H10) → beddua (H18–H19) → "tek ad onunki, ödeyecek olanlar yoldaşları" (H20c) → "On iki gemi hâlâ tamdı" (H26) → maddeler tek tek düşer (J13, N10, R11, S18, S22) → kanca yankısı (Z00) → Z01.
 - Açık: "kaptan" tekrarlarının kulakla seyreltilmesi; ad okunuşları; Adorno sayfa atfı.

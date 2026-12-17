@@ -70,8 +70,8 @@
    "id": "A03",
    "bolum": "1 Kal ya da git",
    "soru": null,
-   "tts": "Kıyıda yüksek ağızlı bir mağara vardı. Odysseus en iyi on iki adamını seçti; yanına bir tulum şarap aldı.",
-   "alt": "Kıyıda yüksek ağızlı bir mağara vardı. Odysseus en iyi on iki adamını seçti; yanına bir tulum şarap aldı.",
+   "tts": "En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler.",
+   "alt": "En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler.",
    "kaynak": "9.181-186; 9.193-197"
   },
   {
@@ -94,8 +94,8 @@
    "id": "A07",
    "bolum": "1 Kal ya da git",
    "soru": null,
-   "tts": "Odysseus dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.",
-   "alt": "Odysseus dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.",
+   "tts": "Odysseus dinlemedi. Burada kimin yaşadığını görmek istiyordu.",
+   "alt": "Odysseus dinlemedi. Burada kimin yaşadığını görmek istiyordu.",
    "kaynak": "9.228-229"
   },
   {
@@ -105,14 +105,6 @@
    "tts": "Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.",
    "alt": "Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.",
    "kaynak": "9.228"
-  },
-  {
-   "id": "A09",
-   "bolum": "1 Kal ya da git",
-   "soru": null,
-   "tts": "Ateş yaktılar, peynir yediler, beklediler.",
-   "alt": "Ateş yaktılar, peynir yediler, beklediler.",
-   "kaynak": "9.231-233"
   },
   {
    "id": "A10",
@@ -326,16 +318,16 @@
    "id": "C10",
    "bolum": "3 Kazık",
    "soru": null,
-   "tts": "On iki adamla girmişlerdi. Altısı kaldı.",
-   "alt": "On iki adamla girmişlerdi. Altısı kaldı.",
-   "kaynak": "9.195; 9.344"
+   "tts": "Kalmaya Odysseus karar vermişti. On iki adamla girmişlerdi; altısı kaldı.",
+   "alt": "Kalmaya Odysseus karar vermişti. On iki adamla girmişlerdi; altısı kaldı.",
+   "kaynak": "9.195; 9.228; 9.344"
   },
   {
    "id": "D01",
    "bolum": "4 Şarap ve ad",
    "soru": null,
-   "tts": "Kazık hazırdı. Ama dev uyanıktı.",
-   "alt": "Kazık hazırdı. Ama dev uyanıktı.",
+   "tts": "Sırık hazırdı. Ama dev uyanıktı.",
+   "alt": "Sırık hazırdı. Ama dev uyanıktı.",
    "kaynak": ""
   },
   {
@@ -414,8 +406,8 @@
    "id": "E02",
    "bolum": "5 Kor uç",
    "soru": null,
-   "tts": "Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
-   "alt": "Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
+   "tts": "Sırığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
+   "alt": "Sırığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
    "kaynak": "9.375-379"
   },
   {
@@ -731,14 +723,6 @@
    "kaynak": ""
   },
   {
-   "id": "H13",
-   "bolum": "8 Ad",
-   "soru": null,
-   "tts": "Dev inledi: bir kâhin bu adı ona yıllar önce söylemişti.",
-   "alt": "Dev inledi: bir kâhin bu adı ona yıllar önce söylemişti.",
-   "kaynak": "9.507-512"
-  },
-  {
    "id": "H15",
    "bolum": "8 Ad",
    "soru": null,
@@ -798,8 +782,8 @@
    "id": "H20c",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Bedduada tek ad vardı: onunki. Ödeyecek olanlar yoldaşlarıydı.",
-   "alt": "Bedduada tek ad vardı: onunki. Ödeyecek olanlar yoldaşlarıydı.",
+   "tts": "Bedduada tek ad vardı: onunki. Yitirilecek olanlar yoldaşlarıydı.",
+   "alt": "Bedduada tek ad vardı: onunki. Yitirilecek olanlar yoldaşlarıydı.",
    "kaynak": "9.530-534"
   },
   {
@@ -1038,9 +1022,9 @@
    "id": "J12",
    "bolum": "10 Liman",
    "soru": null,
-   "tts": "Tek gemi açık denize çıktı.",
-   "alt": "Tek gemi açık denize çıktı.",
-   "kaynak": "10.130-132"
+   "tts": "Açık denize tek gemi çıktı: dışarıda bağlı olan.",
+   "alt": "Açık denize tek gemi çıktı: dışarıda bağlı olan.",
+   "kaynak": "10.95-96; 10.130-132"
   },
   {
    "id": "J13",
@@ -1064,47 +1048,15 @@
    "soru": null,
    "tts": "Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.",
    "alt": "Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.",
-   "kaynak": "10.135-136"
-  },
-  {
-   "id": "L02",
-   "bolum": "11 Uyarı",
-   "soru": null,
-   "tts": "Ama önce, dedi, bir ölüye soracaksın: kâhin Teiresias'a.",
-   "alt": "Ama önce, dedi, bir ölüye soracaksın: kâhin Teiresias'a.",
-   "kaynak": "10.490-495"
-  },
-  {
-   "id": "L03",
-   "bolum": "11 Uyarı",
-   "soru": null,
-   "tts": "Odysseus dünyanın kıyısında bir çukur kazdı ve adağını sundu. Ölüler üşüştü; sonunda Teiresias geldi ve konuştu.",
-   "alt": "Odysseus dünyanın kıyısında bir çukur kazdı ve adağını sundu. Ölüler üşüştü; sonunda Teiresias geldi ve konuştu.",
-   "kaynak": "11.23-50; 11.90-99"
-  },
-  {
-   "id": "L07",
-   "bolum": "11 Uyarı",
-   "soru": null,
-   "tts": "Poseidon sana öfkeli, dedi; oğlunu kör ettin.",
-   "alt": "Poseidon sana öfkeli, dedi; oğlunu kör ettin.",
-   "kaynak": "11.101-103"
-  },
-  {
-   "id": "L08",
-   "bolum": "11 Uyarı",
-   "soru": null,
-   "tts": "Yine de dönebilirsiniz. Kendine ve adamlarına söz geçirebilirsen.",
-   "alt": "Yine de dönebilirsiniz. Kendine ve adamlarına söz geçirebilirsen.",
-   "kaynak": "11.104-105"
+   "kaynak": "10.135-136; 12.127-141"
   },
   {
    "id": "L09",
    "bolum": "11 Uyarı",
    "soru": null,
-   "tts": "Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.",
-   "alt": "Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.",
-   "kaynak": "11.106-110"
+   "tts": "Yolunuzda bir ada var, dedi. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmazsanız dönersiniz.",
+   "alt": "Yolunuzda bir ada var, dedi. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmazsanız dönersiniz.",
+   "kaynak": "12.127-138"
   },
   {
    "id": "L10",
@@ -1112,15 +1064,15 @@
    "soru": null,
    "tts": "Dokunursanız gemin de yoldaşların da yok olur.",
    "alt": "Dokunursanız gemin de yoldaşların da yok olur.",
-   "kaynak": "11.112-113"
+   "kaynak": "12.139-140"
   },
   {
    "id": "L11",
    "bolum": "11 Uyarı",
    "soru": null,
-   "tts": "Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.",
-   "alt": "Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.",
-   "kaynak": "11.113-115"
+   "tts": "Sen kurtulsan bile geç dönersin, kötü dönersin; bütün yoldaşlarını yitirmiş.",
+   "alt": "Sen kurtulsan bile geç dönersin, kötü dönersin; bütün yoldaşlarını yitirmiş.",
+   "kaynak": "12.140-141"
   },
   {
    "id": "L12",
@@ -1128,7 +1080,7 @@
    "soru": null,
    "tts": "Kiklop'un bedduası. Ama bu kez bir şartı vardı.",
    "alt": "Kiklop'un bedduası. Ama bu kez bir şartı vardı.",
-   "kaynak": "9.534-535; 11.114-115"
+   "kaynak": "9.534; 12.141"
   },
   {
    "id": "M01",

@@ -68,3 +68,16 @@ Taslak 4 (`tools/senaryo_kaynak.txt`; önceki `tools/taslak3.txt`). 204 cümle, 
 | TTS ad okunuşları | **açık** | ses kapısında denenecek (kredi): Eurylokhos, Aiolos, Teiresias, Polyphemos, Skylla, Laertes, Akhalarız |
 | K05 görüntüsü kürekçi göstermeli | kabul | zaten kanca planı (boş kürek sıraları); üretim planında |
 | Adorno sayfa atfı | **açık** | doğrulanmazsa S12 çıkar; S11–S11b–S14 onsuz da duruyor |
+
+
+## Taslak 4b (merkezin kararı, 17 Aralık; mesajlar çapraz geldi)
+| Merkezin istediği | Durum |
+|---|---|
+| Kâhin tümüyle çıksın | yapıldı (H13 de çıktı) |
+| Ölüler ülkesi çıksın; kehanet gerekiyorsa Kirke'nin ağzından | yapıldı: L 9 → 5 cümle; uyarı Kirke'den (12.127–141) |
+| 0:30'da izleyici mağarada ve tehlikede | A03 kısaldı, A09 çıktı: mağaraya giriş ~0:22, yalvarış ~0:27, dev ~0:37. 0:30'da tehlike henüz "dinlemedi" kararı; dev 7 sn sonra. Daha erkeni için kanca kısalmalı ya da A05 çıkmalı (peynir ve kuzu, yalvarışın nedeni) |
+| Karar ile ölen yan yana | C10 "Kalmaya kaptan karar vermişti. On iki adamla girmişlerdi; altısı kaldı."; J12 "Açık denize tek gemi çıktı: dışarıda bağlı olan."; N04 + N10; tulum I07–I08; sığır P09 |
+| "kazık" → sırık | D01, E02 sırık; "kazık" yalnız E04'te |
+| Beddua dört maddelik sayılan liste | **sapma:** ayrı sayım yazmadım (alıntı H19 zaten liste; maddeler yankıyla düşüyor). Merkez isterse H20c'nin yerine sayım konur |
+| "Bence" bir kez, sonda | **sapma:** H20b'de, bedel anında (kanalın kendi ölçüsü: "ben" kancada ve bedel anında). Sonda Z01 soru olarak kalıyor |
+| H20c | "Ödeyecek olanlar" → "Yitirilecek olanlar yoldaşlarıydı" (bedduanın sözü; hüküm değil) |

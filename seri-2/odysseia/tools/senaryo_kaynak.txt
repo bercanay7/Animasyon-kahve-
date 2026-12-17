@@ -9,12 +9,11 @@ K05|Kanca||Peki bedelini neden kürektekiler ödedi?
 A01|1 Kal ya da git|9.143-145|Gece. Ay yok; sis gemileri sarmış.
 A01b|1 Kal ya da git|9.146-148|On iki gemi, karayı gören olmadan kuma oturdu.
 A02|1 Kal ya da git|9.172-180|Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.
-A03|1 Kal ya da git|9.181-186; 9.193-197|Kıyıda yüksek ağızlı bir mağara vardı. Kaptan en iyi on iki adamını seçti; yanına bir tulum şarap aldı.
+A03|1 Kal ya da git|9.181-186; 9.193-197|En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler.
 A05|1 Kal ya da git|9.216-223|Mağara boştu; ama biri yaşıyordu: sepetler peynir, ağıllar kuzu doluydu.
 A06|1 Kal ya da git|9.224-227|Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.
-A07|1 Kal ya da git|9.228-229|Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.
+A07|1 Kal ya da git|9.228-229|Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu.
 A08|1 Kal ya da git|9.228|Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.
-A09|1 Kal ya da git|9.231-233|Ateş yaktılar, peynir yediler, beklediler.
 A10|1 Kal ya da git|9.233-236|Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüyle hepsi dibe kaçıştı.
 A11|1 Kal ya da git|9.187-192; 9.382-383|Bir Kikloptu: tek gözlü bir dev. Bir insandan çok, ormanlı bir dağ doruğuna benziyordu.
 A12|1 Kal ya da git|9.237-240|Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.
@@ -41,8 +40,8 @@ C05|3 Kazık|9.325-328|Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ate�
 C06|3 Kazık|9.329-330|Sivri gövdeyi gübrenin altına sakladılar.
 C07|3 Kazık|9.331-335|Sonra kura çektiler: onu kaptanla birlikte kim kaldıracak? Dört kişi çıktı.
 C08|3 Kazık|9.336-344|Akşam dev döndü. Bu kez koçları da içeri aldı. Sonra iki adam daha.
-C10|3 Kazık|9.195; 9.344|On iki adamla girmişlerdi. Altısı kaldı.
-D01|4 Şarap ve ad||Kazık hazırdı. Ama dev uyanıktı.
+C10|3 Kazık|9.195; 9.228; 9.344|Kalmaya kaptan karar vermişti. On iki adamla girmişlerdi; altısı kaldı.
+D01|4 Şarap ve ad||Sırık hazırdı. Ama dev uyanıktı.
 D02|4 Şarap ve ad|9.345-346|Kaptan bir tas şarapla onun önüne çıktı.
 D03|4 Şarap ve ad|9.347-352|Al, dedi; insan etinin üstüne şarap iç. Gemimizde böyle bir içki vardı.
 D04|4 Şarap ve ad|9.208-211|Koyu, tatlı bir şaraptı; bir ölçüsüne yirmi ölçü su katılırdı. Dev sek içti.
@@ -52,7 +51,7 @@ D07|4 Şarap ve ad|9.364-367|Kaptan cevap verdi: «Adım Kimse. Annem, babam, b�
 D08|4 Şarap ve ad|9.369-370|Dev armağanını söyledi: «Kimse'yi en son yiyeceğim. Ötekileri ondan önce.»
 D09|4 Şarap ve ad|9.371-374|Sonra sırtüstü devrildi. Uyudu.
 E01|5 Kor uç|9.375-376|Ateş hâlâ yanıyordu.
-E02|5 Kor uç|9.375-379|Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.
+E02|5 Kor uç|9.375-379|Sırığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.
 E03|5 Kor uç|9.376-377|Kaptan adamlarına yürek verdi: şimdi korkup geri çekilen olmasın.
 E04|5 Kor uç|9.380-383|Dört adam kazığı kaldırdı ve kor ucu devin tek gözüne dayadı.
 E05|5 Kor uç|9.383-388|Kaptan üstüne abandı ve çevirdi; bir gemi ustası kirişi matkapla nasıl delerse öyle.
@@ -92,7 +91,6 @@ H08|8 Ad|9.500-501|Dinlemedi. Öfkeyle bağırdı:
 H09|8 Ad|9.502-503|«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:
 H10|8 Ad|9.504-505|kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»
 H11|8 Ad||Adını verdi. Babasının adını verdi. Evinin yerini verdi.
-H13|8 Ad|9.507-512|Dev inledi: bir kâhin bu adı ona yıllar önce söylemişti.
 H15|8 Ad|9.517-521|Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.
 H16|8 Ad|9.522-525|Odysseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.
 H17|8 Ad|9.526-527|Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.
@@ -100,7 +98,7 @@ H18|8 Ad|9.528-531|«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmas�
 H19|8 Ad|9.532-535|Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»
 H20|8 Ad|9.536|Poseidon duydu.
 H20b|8 Ad||Bence yolculuğun bedeli o tek cümlede biçildi.
-H20c|8 Ad|9.530-534|Bedduada tek ad vardı: onunki. Ödeyecek olanlar yoldaşlarıydı.
+H20c|8 Ad|9.530-534|Bedduada tek ad vardı: onunki. Yitirilecek olanlar yoldaşlarıydı.
 H21|8 Ad|9.537-542|İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.
 H22|8 Ad|9.543-547|On bir geminin beklediği adaya döndüler.
 H23|8 Ad|9.550-553|Odysseus o büyük koçu Zeus'a adadı.
@@ -130,18 +128,14 @@ J06|10 Liman|10.100-120|Karaya yolladığı üç adamdan biri dönmedi. Kayalık
 J09|10 Liman|10.121-123|Kayalar yağdı. Gemiler çatırdadı, adamlar bağrıştı.
 J10|10 Liman|10.124|Sudakileri balık gibi zıpkınlayıp götürdüler.
 J11|10 Liman|10.126-129|Odysseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.
-J12|10 Liman|10.130-132|Tek gemi açık denize çıktı.
+J12|10 Liman|10.95-96; 10.130-132|Açık denize tek gemi çıktı: dışarıda bağlı olan.
 J13|10 Liman|10.131-132|On iki gemiyle gelmişlerdi. Bir gemi kaldı.
 J14|10 Liman|10.133-134|Yola devam ettiler; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.
-L01|11 Uyarı|10.135-136|Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.
-L02|11 Uyarı|10.490-495|Ama önce, dedi, bir ölüye soracaksın: kâhin Teiresias'a.
-L03|11 Uyarı|11.23-50; 11.90-99|Odysseus dünyanın kıyısında bir çukur kazdı ve adağını sundu. Ölüler üşüştü; sonunda Teiresias geldi ve konuştu.
-L07|11 Uyarı|11.101-103|Poseidon sana öfkeli, dedi; oğlunu kör ettin.
-L08|11 Uyarı|11.104-105|Yine de dönebilirsiniz. Kendine ve adamlarına söz geçirebilirsen.
-L09|11 Uyarı|11.106-110|Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.
-L10|11 Uyarı|11.112-113|Dokunursanız gemin de yoldaşların da yok olur.
-L11|11 Uyarı|11.113-115|Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.
-L12|11 Uyarı|9.534-535; 11.114-115|Kiklop'un bedduası. Ama bu kez bir şartı vardı.
+L01|11 Uyarı|10.135-136; 12.127-141|Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.
+L09|11 Uyarı|12.127-138|Yolunuzda bir ada var, dedi. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmazsanız dönersiniz.
+L10|11 Uyarı|12.139-140|Dokunursanız gemin de yoldaşların da yok olur.
+L11|11 Uyarı|12.140-141|Sen kurtulsan bile geç dönersin, kötü dönersin; bütün yoldaşlarını yitirmiş.
+L12|11 Uyarı|9.534; 12.141|Kiklop'un bedduası. Ama bu kez bir şartı vardı.
 M01|12 Şarkı|12.39-46|Ama eve giden yol Sirenlerin önünden geçiyordu. Şarkılarını duyan evine dönemezdi; kıyıları kemik doluydu.
 M02|12 Şarkı|12.154-164|Odysseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.
 M03|12 Şarkı|12.173-177|Balmumu yoğurdu ve bütün kürekçilerin kulaklarını tıkadı.
