@@ -33,13 +33,13 @@ function dzKorDev(c, x, y, s, t, o = {}) {
   const kx = -60 - Math.sin(PI * kal) * 330 - kal * 70 - at * 620, ky = 150 - kal * 790 - at * 60 + at * at * 420, kr = 210; // kaldırırken yüzün önünden (solundan) dolanır, başın üstünde durur
   const elL = [kx - 150, ky + 130], elR = [kx + 150, ky + 135];                                                 // eller kayanın altında iki yanda
   const lr = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
-  const hL = at > .05 ? lr([-420 - at * 60, -250 + at * 120], [-330, 190], son) : elL, hR = at > .05 ? lr([-250 - at * 40, -330 + at * 160], [-120, 230], son) : elR; // atıştan sonra kollar ileri savrulur, sonra iner (havada kalmaz) // atıştan sonra kollar ileri savrulmuş (düz yukarı değil)
-  _hyKol(c, [[150, 0], [300 - kal * 30, -60 - kal * 230], hR], 130, 84);                                          // arka kol: dirsek dışarıda (yüzü kesmez)                                          // arka kol
+  const hL = at > .05 ? lr([-560 - at * 40, -200 + at * 260], [-380, 210], son) : elL, hR = at > .05 ? lr([-470 - at * 30, -260 + at * 250], [-200, 240], son) : elR; // atıştan sonra kollar ileri savrulur, sonra iner (havada kalmaz) // atıştan sonra kollar ileri savrulmuş (düz yukarı değil)
+  _hyKol(c, [[90, -10], [130 - kal * 10, -120 - kal * 200], hR], 130, 84);                                         // arka kol: dirsek gövdenin ve başın ardında (sırttan taşan çıkıntı kambur/kopuk uzuv okundu)                                          // arka kol: dirsek dışarıda (yüzü kesmez)                                          // arka kol
   _hyGovde(c, 560, 900, 0);
   _hyBlk(c, () => { c.moveTo(-90, -80); c.lineTo(-60, -230); c.lineTo(80, -230); c.lineTo(110, -80); });
   c.save(); c.translate(-10, -260); c.rotate(-.12 + kal * .1 - at * .1); c.scale(1.25, 1.25); kdBas(c, { agiz: o.agiz ?? (.5 + at * .6) }); c.restore();
   if (at < .3) kdKaya(c, kx, ky, kr);                                                                             // elden çıkınca kayayı sahne çizer (ekran uzayında uçuş)
-  _hyKol(c, [[-170, 10], [-360 + kal * 10, -40 - kal * 250], hL], 130, 84);                                       // ön kol (kayanın önünde biter)
+  _hyKol(c, [[-170, 10], at > .05 ? [(-170 + hL[0]) / 2 - 10, (10 + hL[1]) / 2 - 50 * (1 - son)] : [-360 + kal * 10, -40 - kal * 250], hL], 130, 84); // atıştan sonra kol uzun ve açık (dar ters-V yok)                                       // ön kol (kayanın önünde biter)
   hyEl(c, hL[0], hL[1], -1.2, 1.5, at < .05); hyEl(c, hR[0], hR[1], -1.9, 1.5, at < .05);                           // iki el kayada
   c.restore();
 }
