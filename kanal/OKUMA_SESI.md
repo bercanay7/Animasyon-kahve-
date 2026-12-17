@@ -8,7 +8,7 @@ Bu dosya iki iş görür:
 
 `kanal/BAKIS.md` kanalın ilkeleridir (28 Kasım, on soru). Bu dosya o ilkelerin kullanıcının elinde nasıl işlediğidir. Eğilim kural değildir; başkan bir eğilimi bir videoda bilerek dışarıda bırakabilir. Kopya da değildir: amaç kullanıcının yerine yazmak değil, onun ilk cümlesine yakın bir yerden başlamak.
 
-## Eğilimler (6 okumadan ve iki dış gerekçeden; her biri kanıtıyla)
+## Eğilimler (okumalardan ve dış gerekçelerden; her biri kanıtıyla; son ekleme 17 Aralık)
 
 1. **Bedel bir değer için ödenir, değer çoğunlukla özgürlüktür.** Bedel bir kaza değil, kişinin vazgeçmediği bir şeyin faturasıdır: hür düşünce, irade, başı dik durmak. Hep aynı üç örneğe döner: Sisifos (Camus), Milton'ın Şeytanı ("cennette köle olmaktansa cehennemde kral"), Prometheus. Yeni yüzü (Dune, 3 Aralık; dış kaynak Gemini): özgürlüğü dış baskı değil bilgi ya da kader daraltabilir; "seçme illüzyonunun elinden alınması" (kaçamayan kâhin). Göz yükü sırtlayan öznenin zihninde, yan karakterin hayranlığında ya da yazarın niyetinde değil.
    - Sokrates: "özgür iradesinden ve hür düşüncesinden vazgeçeceğine ölmeyi tercih ediyordu."
@@ -44,6 +44,14 @@ Bu dosya iki iş görür:
 15. **İktidar romantizmine kuşku (Theodora, 12 Aralık; dış kaynak).** "Onur" ve "cesaret" anlatısı, bedeli başkalarına ödetiyorsa alkışlanmaz; kriz anındaki büyük söz sonradan epikleştirilmiş bir hayatta kalma hamlesi olabilir. Eğilim 1'in tersi yüzü: değer için ödenen bedel ödeyenin değilse değer şüphelidir. Eğilim 12 (Popper) ile birlikte: tek kaynağa (hele düşman kaynağa) mesafe.
 14. **Kadere karşı irade (Berserk, Guts; 9 Aralık, dış kaynak; ilk kez).** Eğilim 1'in (bedel bir değer için) kurgu tarafı. Henüz tek veri.
 - **Eğilim 5'e nüans (9 Aralık):** tüketim eleştirisi bu okumada "yüzeysel klişe" sayıldı. Kural: tüketim köprüsü yalnız konu gerçekten bir şeyin satılmasıyla ilgiliyse; varoluşsal konularda köprü ölümle yüzleşmenin kendisi.
+
+16. **Kefaret hesabı kapatmaz; hayatta kalmak erdem değildir (Odysseia, 17 Aralık; dış kaynak Gemini).** Eğilim 15'in ikinci verisi, artık eğilim sayılır (Theodora + Odysseia). Üç yüzü:
+   - **Ucuz kefaret:** kişinin kendi çektiği sıkıntı (on yıl denizde) başkalarına ödettiği bedeli silmez. "Cezasını çekti" kapanışı kolaycı gelir.
+   - **Kadere sığınma:** ağırlığı beddua, kehanet ya da tanrıya atan okumayı geri çevirir; "insan kendi seçiminin sonucudur". (Eğilim 14 ile aynı kök.)
+   - **Sorumluluk aşağıya yıkılmaz:** yanındakilerin zaafı olgudur ve gösterilir, ama liderin hatası daha ağır tartılır. (Eğilim 3, yol arkadaşlığı.)
+   - Sevdiği örnekler: *House of Cards*, *Berserk* (güç ve bedel).
+   - **Tahmin ederken:** seçenek cümlesini yumuşak kurma; kullanıcı aynı seçeneği seçer ama "bir tık daha serti"ni ister. Kancada sonucu değil nedeni (karar anını) göster.
+   - **Açık soru (Gemini sordu, kullanıcı cevaplamadı; merkezin varsayımı):** tayfanın payı sıfırlanmaz, liderinki daha ağırdır.
 
 12. **Karl Popper (doğrulandı, 3 Aralık).** Kullanıcı sorulunca "evet, ilgimi çekiyor" dedi (ilk duyum: Gemini). "Bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) bağlı: yanlışlanabilirlik, kesinlik iddiasına kuşku. Konu havuzunda yeri: bilim insanlarının bedeli ya da "Modern Prometheuslar" serisinin okuyucusu; Odysseia'da yeri dar.
 
