@@ -47,3 +47,9 @@ Dosyalar: `kapak_A2.jpg`, `kapak_F2.jpg`, `kapak_D2.jpg`; yan yana `tum2.jpg`; 1
   - F+ ve D+: baskın ton turuncu, aynı tonda 3 rakip; en yakın rakip 40 ve 38 birim.
   - Rakiplerin ortak yanı: büyük gerçekçi yüz ve kapakta "ODYSSEUS" adı. Bizimkilerde ad yok (başlıkta var), yüz küçük.
 - **Sıram:** F+, A+, D+. A+ için bir sonraki adım koru büyütüp zemini açmak (kontrast); D+ için ayrı yakın plan çizimi. Üçü de hâlâ motor çizimi; Banana levhası kota açılınca.
+
+## İkinci tur, rötuş (17 Aralık; merkezin kararı: F+ birinci, A+ ikinci, D+ üretimdeki haykırış planından alınacak)
+- **F+:** zemin düzleştirildi (levha çıktı); bağıran adam sarı yelkenin önünde siluet; devin alnındaki tek göz koyu çukur, üstünde verev koyu kırmızı yarık ve yanağa inen iki iz (üslupla, gerçekçi yara yok; bedelin kendisi olduğu için bilerek). Odak 6 → 5 tepe, 2./1. 0,91: hâlâ tek odak değil (dev ile yazı eşit). Parlaklık %35, kontrast %17.
+- **A+:** mağara bir kademe açıldı, kor büyütüldü, kazık koyulaştırıldı. Parlaklık %20 → %30 (rakip medyanı %33), kontrast %14 → %17 (rakip %25). Odak 3 tepe, 2./1. 0,70 → 0,60. Kontrast hâlâ rakiplerin altında.
+- **D+:** dokunulmadı; K3'te haykırış planı ayrı çizilince o plandan kare alınır.
+- **C (otorite yüzü):** lisans araştırması ayrı not olarak eklenecek; lisans netleşmeden görsel indirilmez.
