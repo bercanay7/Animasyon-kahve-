@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Skylla ve girdap</title><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script><script src="../lib/style.js"></script><script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script><script src="../lib/walk.js"></script><script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script><script src="../lib/deniz.js"></script><script src="../lib/kiklop.js"></script><script src="../lib/skylla.js"></script>
+<script>
+'use strict';
+// Tek geçiş 7,3 sn: gemi boğaza girer → girdap denizi yutar, herkes sağa bakar (12.244) → boyunlar soldan-yukarıdan iner → altı adam kapılır → yukarı çekilir; gemide altı boş yer.
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
+const Q = new URLSearchParams(location.search), sm = (a, b, t) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); }; let IMG;
+function renderAt(t) {
+  baseT(ctx); const L = DZ_L9, map = dzLevha(ctx, IMG, t, { kirp: L.kirp, ac: L.ac, x0: 0, x1: -30, T: 7.3 });
+  const [gdx, gdy] = map(L.girdap[0], L.girdap[1]); dzGirdap(ctx, gdx, gdy, 250 + Math.sin(t * 1.1) * 14, 96, t);
+  const [ox, oy] = map(L.oyuk[0], L.oyuk[1]), [g0] = map(330, 0), [, gy] = map(0, 600), gx = g0 + sm(0, 3, t) * 330 + t * 12, gs = 1.9;
+  const uz = +(Q.get('uz') ?? sm(2.6, 4.0, t)), kap = +(Q.get('kap') ?? sm(3.9, 4.3, t)), cek = +(Q.get('cek') ?? sm(4.4, 6.6, t));
+  dzKontur(ctx, cc => dzGemi(cc, gx, gy, gs, t * 1.4, { kurekci: kap > .5 ? 2 : 4, dumen: true }), '#D99A68', 2.5);
+  const H = [...Array(6).keys()].map(i => [gx + (70 - i * 34) * gs + noise1(i * 3.1, 2) * 14, gy - 52 * gs + noise1(i * 1.7, 5) * 10]);
+  dzSkylla(ctx, [ox, oy], H, t, { uz, kap, cek, kil: '#D99A68' });
+  friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ctx, .9); return cv;
+}
+window.renderAt = renderAt;
+(async () => { buildTextures(); IMG = new Image(); IMG.src = DZ_L9.yol; await IMG.decode(); renderAt(+(Q.get('t') || 3)); window.READY = true; })();
+</script></body></html>
