@@ -4,11 +4,17 @@ Kullanım: python3 tools/kur.py   (seri-2/odysseia içinde)"""
 import json, re, os
 K = os.path.join(os.path.dirname(__file__), 'senaryo_kaynak.txt')
 seg = []
+# Okunuş yazımları (yalnız tts; alt özgün yazımla kalır). DENENMEDİ: ses kapısında kısa deneme çekimiyle kulakla doğrulanacak (17 Aralık).
+OKU = [('Polyphemos', 'Polifemos'), ('Aiolos', 'Ayolos'), ('Teiresias', 'Teyresias'), ('Eurylokhos', 'Evrilokos'), ('Skylla', 'Skilla'),
+       ('Odysseus', 'Odisseus'), ('Akhalarız', 'Akalarız'), ('Laertes', 'Laertes'), ('Kirke', 'Kirke')]
+def oku(t):
+    for a, b in OKU: t = t.replace(a, b)
+    return t
 for l in open(K, encoding='utf8'):
     l = l.rstrip('\n')
     if not l or l.startswith('#'): continue
     i, oyun, kay, metin = l.split('|', 3)
-    seg.append({'id': i, 'bolum': oyun, 'soru': None, 'tts': metin, 'alt': metin, 'kaynak': kay})
+    seg.append({'id': i, 'bolum': oyun, 'soru': None, 'tts': oku(metin), 'alt': metin, 'kaynak': kay})
 def yaz(ad, segs, revizyon, notu):
     json.dump({'voice': 'Emrullah (ElevenLabs; voice_id creative_list_voices ile bulunur)', 'revizyon': revizyon, 'segments': segs, 'not': notu},
               open(ad, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
@@ -18,7 +24,7 @@ EK = [(r'\bKaptanla\b', "Odysseus'la"), (r'\bkaptanla\b', "Odysseus'la"), (r'\bK
 segB = []
 for s in seg:
     t = s['tts']
-    if s['id'] == 'A02': t = 'Sabah kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.'
+    if s['id'] == 'A02': t = 'Kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.'
     else:
         for a, b in EK: t = re.sub(a, b, t)
     segB.append({**s, 'tts': t, 'alt': t})

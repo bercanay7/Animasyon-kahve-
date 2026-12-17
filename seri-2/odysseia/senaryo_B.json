@@ -62,8 +62,8 @@
    "id": "A02",
    "bolum": "1 Kal ya da git",
    "soru": null,
-   "tts": "Sabah kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
-   "alt": "Sabah kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
+   "tts": "Kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
+   "alt": "Kaptanları Odysseus tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
    "kaynak": "9.172-180"
   },
   {
@@ -102,8 +102,8 @@
    "id": "A08",
    "bolum": "1 Kal ya da git",
    "soru": null,
-   "tts": "Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.",
-   "alt": "Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.",
+   "tts": "Dinlese çok daha iyi olurdu; bunu sonra kendisi söyleyecek.",
+   "alt": "Dinlese çok daha iyi olurdu; bunu sonra kendisi söyleyecek.",
    "kaynak": "9.228"
   },
   {
@@ -158,8 +158,8 @@
    "id": "B03",
    "bolum": "2 Gemi nerede",
    "soru": null,
-   "tts": "Odysseus cevap verdi: Troya'dan dönen Akhalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
-   "alt": "Odysseus cevap verdi: Troya'dan dönen Akhalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
+   "tts": "Odysseus cevap verdi: Troya'dan dönen Akalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
+   "alt": "Odysseus cevap verdi: Troya'dan dönen Akalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
    "kaynak": "9.259-262"
   },
   {
@@ -286,8 +286,8 @@
    "id": "C05",
    "bolum": "3 Kazık",
    "soru": null,
-   "tts": "Odysseus ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
-   "alt": "Odysseus ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
+   "tts": "Ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
+   "alt": "Ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
    "kaynak": "9.325-328"
   },
   {
@@ -470,8 +470,8 @@
    "id": "F02",
    "bolum": "6 Kimse",
    "soru": null,
-   "tts": "Kayanın dışından sordular: «Polyphemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?»",
-   "alt": "Kayanın dışından sordular: «Polyphemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?»",
+   "tts": "Kayanın dışından sordular: «Polifemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?»",
+   "alt": "Kayanın dışından sordular: «Polifemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?»",
    "kaynak": "9.403-406"
   },
   {
@@ -670,8 +670,8 @@
    "id": "H05",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "İki kat uzağa vardılar. Odysseus yeniden seslenecek oldu.",
-   "alt": "İki kat uzağa vardılar. Odysseus yeniden seslenecek oldu.",
+   "tts": "İki kat uzağa vardılar. Yeniden seslenecek oldu.",
+   "alt": "İki kat uzağa vardılar. Yeniden seslenecek oldu.",
    "kaynak": "9.491-492"
   },
   {
@@ -710,8 +710,8 @@
    "id": "H10",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»",
-   "alt": "kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»",
+   "tts": "kentler yıkan Odisseus. Laertes'in oğlu. Evi İthaka'da.»",
+   "alt": "kentler yıkan Odisseus. Laertes'in oğlu. Evi İthaka'da.»",
    "kaynak": "9.504-505"
   },
   {
@@ -726,16 +726,16 @@
    "id": "H15",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
-   "alt": "Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
+   "tts": "Dev seslendi: gel Odisseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
+   "alt": "Dev seslendi: gel Odisseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
    "kaynak": "9.517-521"
   },
   {
    "id": "H16",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Odysseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.",
-   "alt": "Odysseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.",
+   "tts": "Odisseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.",
+   "alt": "Odisseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.",
    "kaynak": "9.522-525"
   },
   {
@@ -750,8 +750,8 @@
    "id": "H18",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.",
-   "alt": "«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.",
+   "tts": "«Duy beni, Poseidon. Laertes'in oğlu Odisseus evine varmasın.",
+   "alt": "«Duy beni, Poseidon. Laertes'in oğlu Odisseus evine varmasın.",
    "kaynak": "9.528-531"
   },
   {
@@ -806,8 +806,8 @@
    "id": "H23",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Odysseus o büyük koçu Zeus'a adadı.",
-   "alt": "Odysseus o büyük koçu Zeus'a adadı.",
+   "tts": "Odisseus o büyük koçu Zeus'a adadı.",
+   "alt": "Odisseus o büyük koçu Zeus'a adadı.",
    "kaynak": "9.550-553"
   },
   {
@@ -838,16 +838,16 @@
    "id": "I01",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Beddua \"evine varmasın\" demişti. Ama rüzgârların bekçisi Aiolos onu sevdi; bir ay konuk etti.",
-   "alt": "Beddua \"evine varmasın\" demişti. Ama rüzgârların bekçisi Aiolos onu sevdi; bir ay konuk etti.",
+   "tts": "Beddua \"evine varmasın\" demişti. Ama rüzgârların bekçisi Ayolos onu sevdi; bir ay konuk etti.",
+   "alt": "Beddua \"evine varmasın\" demişti. Ama rüzgârların bekçisi Ayolos onu sevdi; bir ay konuk etti.",
    "kaynak": "9.530; 10.1-2; 10.14"
   },
   {
    "id": "I03",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
-   "alt": "Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
+   "tts": "Ayrılırken Odisseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
+   "alt": "Ayrılırken Odisseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
    "kaynak": "10.19-24"
   },
   {
@@ -862,8 +862,8 @@
    "id": "I05",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Dokuz gün, dokuz gece gittiler. Odysseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.",
-   "alt": "Dokuz gün, dokuz gece gittiler. Odysseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.",
+   "tts": "Dokuz gün, dokuz gece gittiler. Odisseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.",
+   "alt": "Dokuz gün, dokuz gece gittiler. Odisseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.",
    "kaynak": "10.28; 10.32-33"
   },
   {
@@ -878,8 +878,8 @@
    "id": "I07",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Ve Odysseus uyuyakaldı.",
-   "alt": "Ve Odysseus uyuyakaldı.",
+   "tts": "Ve Odisseus uyuyakaldı.",
+   "alt": "Ve Odisseus uyuyakaldı.",
    "kaynak": "10.31"
   },
   {
@@ -918,24 +918,24 @@
    "id": "I12",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Odysseus uyandı. Ölmeyi düşündü. Vazgeçti; başını örtüp güverteye yattı.",
-   "alt": "Odysseus uyandı. Ölmeyi düşündü. Vazgeçti; başını örtüp güverteye yattı.",
+   "tts": "Odisseus uyandı. Ölmeyi düşündü. Vazgeçti; başını örtüp güverteye yattı.",
+   "alt": "Odisseus uyandı. Ölmeyi düşündü. Vazgeçti; başını örtüp güverteye yattı.",
    "kaynak": "10.49-53"
   },
   {
    "id": "I13",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Aiolos'a döndüler ve bir kez daha yardım istediler.",
-   "alt": "Aiolos'a döndüler ve bir kez daha yardım istediler.",
+   "tts": "Ayolos'a döndüler ve bir kez daha yardım istediler.",
+   "alt": "Ayolos'a döndüler ve bir kez daha yardım istediler.",
    "kaynak": "10.59-69"
   },
   {
    "id": "I14",
    "bolum": "9 Tulum",
    "soru": null,
-   "tts": "Aiolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
-   "alt": "Aiolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
+   "tts": "Ayolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
+   "alt": "Ayolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
    "kaynak": "10.72-75"
   },
   {
@@ -974,8 +974,8 @@
    "id": "J04",
    "bolum": "10 Liman",
    "soru": null,
-   "tts": "Odysseus kendi gemisini dışarıda, bir kayaya bağladı.",
-   "alt": "Odysseus kendi gemisini dışarıda, bir kayaya bağladı.",
+   "tts": "Odisseus kendi gemisini dışarıda, bir kayaya bağladı.",
+   "alt": "Odisseus kendi gemisini dışarıda, bir kayaya bağladı.",
    "kaynak": "10.95-96"
   },
   {
@@ -1014,8 +1014,8 @@
    "id": "J11",
    "bolum": "10 Liman",
    "soru": null,
-   "tts": "Odysseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.",
-   "alt": "Odysseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.",
+   "tts": "Odisseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.",
+   "alt": "Odisseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.",
    "kaynak": "10.126-129"
   },
   {
@@ -1094,8 +1094,8 @@
    "id": "M02",
    "bolum": "12 Şarkı",
    "soru": null,
-   "tts": "Odysseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.",
-   "alt": "Odysseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.",
+   "tts": "Odisseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.",
+   "alt": "Odisseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.",
    "kaynak": "12.154-164"
   },
   {
@@ -1126,24 +1126,24 @@
    "id": "M06",
    "bolum": "12 Şarkı",
    "soru": null,
-   "tts": "Sirenler onu adıyla çağırdı: gel, ünlü Odysseus. Yeryüzünde olup biten her şeyi biliriz.",
-   "alt": "Sirenler onu adıyla çağırdı: gel, ünlü Odysseus. Yeryüzünde olup biten her şeyi biliriz.",
+   "tts": "Sirenler onu adıyla çağırdı: gel, ünlü Odisseus. Yeryüzünde olup biten her şeyi biliriz.",
+   "alt": "Sirenler onu adıyla çağırdı: gel, ünlü Odisseus. Yeryüzünde olup biten her şeyi biliriz.",
    "kaynak": "12.184-191"
   },
   {
    "id": "M07",
    "bolum": "12 Şarkı",
    "soru": null,
-   "tts": "Odysseus kaşlarıyla işaret etti: çözün beni.",
-   "alt": "Odysseus kaşlarıyla işaret etti: çözün beni.",
+   "tts": "Odisseus kaşlarıyla işaret etti: çözün beni.",
+   "alt": "Odisseus kaşlarıyla işaret etti: çözün beni.",
    "kaynak": "12.192-194"
   },
   {
    "id": "M08",
    "bolum": "12 Şarkı",
    "soru": null,
-   "tts": "Kürekçiler şarkıyı duymuyordu. Adamlarından Eurylokhos ve biri daha kalktı; ipleri daha da sıktılar.",
-   "alt": "Kürekçiler şarkıyı duymuyordu. Adamlarından Eurylokhos ve biri daha kalktı; ipleri daha da sıktılar.",
+   "tts": "Kürekçiler şarkıyı duymuyordu. Adamlarından Evrilokos ve biri daha kalktı; ipleri daha da sıktılar.",
+   "alt": "Kürekçiler şarkıyı duymuyordu. Adamlarından Evrilokos ve biri daha kalktı; ipleri daha da sıktılar.",
    "kaynak": "12.194-196"
   },
   {
@@ -1166,40 +1166,40 @@
    "id": "N01",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Ama Odysseus bir şeyi daha biliyordu ve onu söylemedi.",
-   "alt": "Ama Odysseus bir şeyi daha biliyordu ve onu söylemedi.",
+   "tts": "Ama Odisseus bir şeyi daha biliyordu ve onu söylemedi.",
+   "alt": "Ama Odisseus bir şeyi daha biliyordu ve onu söylemedi.",
    "kaynak": "12.223-225"
   },
   {
    "id": "N02",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, kayanın oyuğunda, altı başlı Skylla.",
-   "alt": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, kayanın oyuğunda, altı başlı Skylla.",
+   "tts": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, kayanın oyuğunda, altı başlı Skilla.",
+   "alt": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, kayanın oyuğunda, altı başlı Skilla.",
    "kaynak": "12.85-100; 12.234-236"
   },
   {
    "id": "N03",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Kirke açık konuşmuştu: Skylla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
-   "alt": "Kirke açık konuşmuştu: Skylla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
+   "tts": "Kirke açık konuşmuştu: Skilla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
+   "alt": "Kirke açık konuşmuştu: Skilla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
    "kaynak": "12.108-110"
   },
   {
    "id": "N04",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Odysseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.",
-   "alt": "Odysseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.",
+   "tts": "Odisseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.",
+   "alt": "Odisseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.",
    "kaynak": "12.223-225"
   },
   {
    "id": "N05",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Kayalığa baktı, baktı. Skylla'yı göremedi.",
-   "alt": "Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Kayalığa baktı, baktı. Skylla'yı göremedi.",
+   "tts": "Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Kayalığa baktı, baktı. Skilla'yı göremedi.",
+   "alt": "Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Kayalığa baktı, baktı. Skilla'yı göremedi.",
    "kaynak": "12.226-233"
   },
   {
@@ -1214,24 +1214,24 @@
    "id": "N07",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Skylla yukarıdan uzandı ve altı adamı kaptı. En güçlü altısını.",
-   "alt": "Skylla yukarıdan uzandı ve altı adamı kaptı. En güçlü altısını.",
+   "tts": "Skilla yukarıdan uzandı ve altı adamı kaptı. En güçlü altısını.",
+   "alt": "Skilla yukarıdan uzandı ve altı adamı kaptı. En güçlü altısını.",
    "kaynak": "12.245-246"
   },
   {
    "id": "N08",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Havada çırpınırken Odysseus'un adını haykırdılar. Son kez.",
-   "alt": "Havada çırpınırken Odysseus'un adını haykırdılar. Son kez.",
+   "tts": "Havada çırpınırken Odisseus'un adını haykırdılar. Son kez.",
+   "alt": "Havada çırpınırken Odisseus'un adını haykırdılar. Son kez.",
    "kaynak": "12.248-250"
   },
   {
    "id": "N09",
    "bolum": "13 Boğaz",
    "soru": null,
-   "tts": "Odysseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
-   "alt": "Odysseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
+   "tts": "Odisseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
+   "alt": "Odisseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
    "kaynak": "12.258-259"
   },
   {
@@ -1254,24 +1254,24 @@
    "id": "P02",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Odysseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
-   "alt": "Odysseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
+   "tts": "Odisseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
+   "alt": "Odisseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
    "kaynak": "12.266-276"
   },
   {
    "id": "P03",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Eurylokhos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.",
-   "alt": "Eurylokhos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.",
+   "tts": "Evrilokos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.",
+   "alt": "Evrilokos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.",
    "kaynak": "12.278-293"
   },
   {
    "id": "P04",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Ötekiler ona katıldı. Odysseus tek başına kaldı.",
-   "alt": "Ötekiler ona katıldı. Odysseus tek başına kaldı.",
+   "tts": "Ötekiler ona katıldı. Odisseus tek başına kaldı.",
+   "alt": "Ötekiler ona katıldı. Odisseus tek başına kaldı.",
    "kaynak": "12.294-297"
   },
   {
@@ -1294,8 +1294,8 @@
    "id": "P08",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Odysseus tanrılara yakarmak için adanın içine yürüdü.",
-   "alt": "Odysseus tanrılara yakarmak için adanın içine yürüdü.",
+   "tts": "Odisseus tanrılara yakarmak için adanın içine yürüdü.",
+   "alt": "Odisseus tanrılara yakarmak için adanın içine yürüdü.",
    "kaynak": "12.333-337"
   },
   {
@@ -1310,8 +1310,8 @@
    "id": "P10",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Eurylokhos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
-   "alt": "Eurylokhos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
+   "tts": "Evrilokos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
+   "alt": "Evrilokos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
    "kaynak": "12.339-342"
   },
   {
@@ -1334,8 +1334,8 @@
    "id": "P13",
    "bolum": "14 Sığırlar",
    "soru": null,
-   "tts": "Odysseus yağ kokusuyla uyandı. Tanrılara bağırdı: başıma bu gelsin diye uyuttunuz beni.",
-   "alt": "Odysseus yağ kokusuyla uyandı. Tanrılara bağırdı: başıma bu gelsin diye uyuttunuz beni.",
+   "tts": "Odisseus yağ kokusuyla uyandı. Tanrılara bağırdı: başıma bu gelsin diye uyuttunuz beni.",
+   "alt": "Odisseus yağ kokusuyla uyandı. Tanrılara bağırdı: başıma bu gelsin diye uyuttunuz beni.",
    "kaynak": "12.366-373"
   },
   {
@@ -1430,8 +1430,8 @@
    "id": "R10",
    "bolum": "15 Yıldırım",
    "soru": null,
-   "tts": "Odysseus omurgayı direğe bağladı ve ikisine sarıldı.",
-   "alt": "Odysseus omurgayı direğe bağladı ve ikisine sarıldı.",
+   "tts": "Odisseus omurgayı direğe bağladı ve ikisine sarıldı.",
+   "alt": "Odisseus omurgayı direğe bağladı ve ikisine sarıldı.",
    "kaynak": "12.420-425"
   },
   {
@@ -1515,14 +1515,6 @@
    "kaynak": ""
   },
   {
-   "id": "S12",
-   "bolum": "Kapanış",
-   "soru": null,
-   "tts": "Adorno ve Horkheimer Sirenler sahnesinde bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.",
-   "alt": "Adorno ve Horkheimer Sirenler sahnesinde bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.",
-   "kaynak": "Adorno-Horkheimer 1944/1947 (sayfa atfı bekliyor); 12.173-196"
-  },
-  {
    "id": "S14",
    "bolum": "Kapanış",
    "soru": null,
@@ -1542,8 +1534,8 @@
    "id": "S19",
    "bolum": "Kapanış",
    "soru": null,
-   "tts": "Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla.",
-   "alt": "Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla.",
+   "tts": "Odisseus yolda uyudu; ölüme benzeyen derin bir uykuyla.",
+   "alt": "Odisseus yolda uyudu; ölüme benzeyen derin bir uykuyla.",
    "kaynak": "13.79-80"
   },
   {

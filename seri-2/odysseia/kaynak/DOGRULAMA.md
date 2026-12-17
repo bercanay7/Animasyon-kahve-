@@ -26,7 +26,7 @@
 - A01–A01b (yeni açılış): 9.143–145 karanlık gece, gemilerin çevresinde koyu sis, ay bulutların ardında; 9.146–148 adayı gören olmadı, kıyıya yuvarlanan dalgaları da görmediler, gemiler kuma oturana dek. "Kimse karayı görmeden kuma oturdu" bunun kısaltması. "On iki gemi": 9.159.
 - Kanca için önerilen "altı yüz adam" gibi tayfa toplamı kullanılmadı: kaynak toplam vermez (9.60–61 yalnız her gemiden altı adam yitirildiğini söyler).
 
-**Okuyucu (S12–S13):** Theodor W. Adorno ve Max Horkheimer, *Dialektik der Aufklärung* (çoğaltma 1944, Los Angeles; kitap 1947, Amsterdam, Querido). Sirenler okuması "Begriff der Aufklärung" bölümünde. Telifli eser: fikir aktarıldı, alıntı yok. **AÇIK (seslendirmeden önce kapanmalı; merkezin şartı):** sayfa atfı metinden doğrulanmadı. Doğrulanamazsa S12–S13 çıkar, künye açıklamaya gider; S11 ve S14 yerinde kalır.
+**Adorno–Horkheimer (merkezin kararı, 17 Aralık): senaryodan çıktı.** S12 seslendirilmez; künye açıklamaya gider, sayfa atfı doğrulanınca (Theodor W. Adorno ve Max Horkheimer, *Dialektik der Aufklärung*, 1944/1947; Sirenler okuması "Begriff der Aufklärung" bölümünde). Senaryoda gerçek kişiye fikir atfı kalmadı. S11b → S14 doğrudan bağlanıyor.
 
 **Taslak 4'te değişen kaynak ifadeleri (Fable okumasından sonra):**
 - I08 "İçinde ne olduğunu bilmiyorlardı": 10.34–45, tayfa tulumda altın ve gümüş olduğunu sanır, "bakalım içinde ne var" der.
@@ -37,6 +37,8 @@
 - S12 tek cümleye indi; S13 çıktı. Kâhin (H13–H14) tek cümle.
 
 **Taslak 4b (merkezin kararı, 17 Aralık):** ölüler ülkesi çıktı. Helios'un sığırları uyarısı artık Kirke'nin ağzından (12.127–141; Teiresias 11.104–115 ile aynı uyarıyı verir, 12.141 "geç ve kötü dönersin, bütün yoldaşlarını yitirmiş" Kiklop'un 9.534'üyle neredeyse aynı dize). "Başkasının gemisinde, evinde dert" Kirke'nin sözünde yoktur; L11'den çıkarıldı. Kâhin (9.507–512) tümüyle çıktı. C10 "Kalmaya kaptan karar vermişti": 9.224–229. J12 "dışarıda bağlı olan": 10.95–96. A09 çıktı.
+
+**Merkezin kaynak yoklaması (17 Aralık):** A02 "Sabah" gün atlıyordu: gece karaya oturma (9.142–151), ertesi gün keçi adasında av ve şölen (9.152–169), karşıya geçiş ondan sonraki şafak (9.170–180). Zaman sözü çıkarıldı: "Kaptan tek gemiyle karşı kıyıya geçti." Araya giren gün anlatılmıyor, yanlış bir süre de söylenmiyor.
 
 **Açık denetim notları:**
 - A11 "tek gözlü": IX. kitap tek gözü açıkça söylemez, tekil "göz"den (9.383, 9.394, 9.453) ve gelenekten (Hesiodos, *Theogonia* 142–145) anlaşılır.
@@ -55,12 +57,12 @@
 | K05 | Kanca | Peki bedelini neden kürektekiler ödedi? | — |
 | A01 | 1 Kal ya da git | Gece. Ay yok; sis gemileri sarmış. | 9.143-145 |
 | A01b | 1 Kal ya da git | On iki gemi, karayı gören olmadan kuma oturdu. | 9.146-148 |
-| A02 | 1 Kal ya da git | Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi. | 9.172-180 |
+| A02 | 1 Kal ya da git | Kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi. | 9.172-180 |
 | A03 | 1 Kal ya da git | En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler. | 9.181-186; 9.193-197 |
 | A05 | 1 Kal ya da git | Mağara boştu; ama biri yaşıyordu: sepetler peynir, ağıllar kuzu doluydu. | 9.216-223 |
 | A06 | 1 Kal ya da git | Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim. | 9.224-227 |
 | A07 | 1 Kal ya da git | Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu. | 9.228-229 |
-| A08 | 1 Kal ya da git | Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu. | 9.228 |
+| A08 | 1 Kal ya da git | Dinlese çok daha iyi olurdu; bunu sonra kendisi söyleyecek. | 9.228 |
 | A10 | 1 Kal ya da git | Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüyle hepsi dibe kaçıştı. | 9.233-236 |
 | A11 | 1 Kal ya da git | Bir Kikloptu: tek gözlü bir dev. Bir insandan çok, ormanlı bir dağ doruğuna benziyordu. | 9.187-192; 9.382-383 |
 | A12 | 1 Kal ya da git | Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı. | 9.237-240 |
@@ -83,7 +85,7 @@
 | C02 | 3 Kazık | Sürüsünü dışarı çıkardı ve kayayı yerine koydu. | 9.312-314 |
 | C03 | 3 Kazık | Kaptan içeride sekiz adamla kaldı. Öç almanın yolunu arıyordu. | 9.316-317 |
 | C04 | 3 Kazık | Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar. | 9.319-324 |
-| C05 | 3 Kazık | Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler. | 9.325-328 |
+| C05 | 3 Kazık | Ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler. | 9.325-328 |
 | C06 | 3 Kazık | Sivri gövdeyi gübrenin altına sakladılar. | 9.329-330 |
 | C07 | 3 Kazık | Sonra kura çektiler: onu kaptanla birlikte kim kaldıracak? Dört kişi çıktı. | 9.331-335 |
 | C08 | 3 Kazık | Akşam dev döndü. Bu kez koçları da içeri aldı. Sonra iki adam daha. | 9.336-344 |
@@ -131,7 +133,7 @@
 | H02 | 8 Ad | Bir bağırış uzaklığından deve seslendi: yoldaşlarını yediğin adam o kadar da güçsüz değilmiş, Kiklop. Zeus sana ödetti. | 9.473-479 |
 | H03 | 8 Ad | Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi. | 9.481-486 |
 | H04 | 8 Ad | Kaptan gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar. | 9.487-490 |
-| H05 | 8 Ad | İki kat uzağa vardılar. Kaptan yeniden seslenecek oldu. | 9.491-492 |
+| H05 | 8 Ad | İki kat uzağa vardılar. Yeniden seslenecek oldu. | 9.491-492 |
 | H06 | 8 Ad | Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık. | 9.493-496 |
 | H07 | 8 Ad | Sesini bir daha duyarsa, dediler, başımızı da gemiyi de ezer. | 9.497-499 |
 | H08 | 8 Ad | Dinlemedi. Öfkeyle bağırdı: | 9.500-501 |
@@ -237,7 +239,6 @@
 | S10 | Kapanış | Hikâyeyi yalnız ondan biliyoruz. Uyuduğunu da, sustuğunu da, yoldaşlarına yandığını da o anlattı. | 9.1-12.453 |
 | S11 | Kapanış | Peki küreği çekenler? | — |
 | S11b | Kapanış | Onlardan anlatan çıkmadı. | — |
-| S12 | Kapanış | Adorno ve Horkheimer Sirenler sahnesinde bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker. | Adorno-Horkheimer 1944/1947 (sayfa atfı bekliyor); 12.173-196 |
 | S14 | Kapanış | Kimin duyacağına gemide tek kişi karar vermişti. | 12.160 |
 | S18 | Kapanış | Kral ona bir gemi verdi. Başkasının gemisi, başkasının kürekçileri. | 13.19-22; 13.70-76 |
 | S19 | Kapanış | Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla. | 13.79-80 |

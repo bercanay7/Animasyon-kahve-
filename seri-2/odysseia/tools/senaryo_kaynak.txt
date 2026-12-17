@@ -8,12 +8,12 @@ K04|Kanca||Hangi cümle?
 K05|Kanca||Peki bedelini neden kürektekiler ödedi?
 A01|1 Kal ya da git|9.143-145|Gece. Ay yok; sis gemileri sarmış.
 A01b|1 Kal ya da git|9.146-148|On iki gemi, karayı gören olmadan kuma oturdu.
-A02|1 Kal ya da git|9.172-180|Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.
+A02|1 Kal ya da git|9.172-180|Kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.
 A03|1 Kal ya da git|9.181-186; 9.193-197|En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler.
 A05|1 Kal ya da git|9.216-223|Mağara boştu; ama biri yaşıyordu: sepetler peynir, ağıllar kuzu doluydu.
 A06|1 Kal ya da git|9.224-227|Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.
 A07|1 Kal ya da git|9.228-229|Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu.
-A08|1 Kal ya da git|9.228|Yıllar sonra kendisi anlatacak: dinlesem çok daha iyi olurdu.
+A08|1 Kal ya da git|9.228|Dinlese çok daha iyi olurdu; bunu sonra kendisi söyleyecek.
 A10|1 Kal ya da git|9.233-236|Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüyle hepsi dibe kaçıştı.
 A11|1 Kal ya da git|9.187-192; 9.382-383|Bir Kikloptu: tek gözlü bir dev. Bir insandan çok, ormanlı bir dağ doruğuna benziyordu.
 A12|1 Kal ya da git|9.237-240|Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.
@@ -36,7 +36,7 @@ C01|3 Kazık|9.307-311|Sabah dev ateşi yaktı, koyunlarını sağdı. Sonra iki
 C02|3 Kazık|9.312-314|Sürüsünü dışarı çıkardı ve kayayı yerine koydu.
 C03|3 Kazık|9.316-317|Kaptan içeride sekiz adamla kaldı. Öç almanın yolunu arıyordu.
 C04|3 Kazık|9.319-324|Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar.
-C05|3 Kazık|9.325-328|Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.
+C05|3 Kazık|9.325-328|Ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.
 C06|3 Kazık|9.329-330|Sivri gövdeyi gübrenin altına sakladılar.
 C07|3 Kazık|9.331-335|Sonra kura çektiler: onu kaptanla birlikte kim kaldıracak? Dört kişi çıktı.
 C08|3 Kazık|9.336-344|Akşam dev döndü. Bu kez koçları da içeri aldı. Sonra iki adam daha.
@@ -84,7 +84,7 @@ H01|8 Ad|9.473-474|Ama kaptan susmadı.
 H02|8 Ad|9.473-479|Bir bağırış uzaklığından deve seslendi: yoldaşlarını yediğin adam o kadar da güçsüz değilmiş, Kiklop. Zeus sana ödetti.
 H03|8 Ad|9.481-486|Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.
 H04|8 Ad|9.487-490|Kaptan gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar.
-H05|8 Ad|9.491-492|İki kat uzağa vardılar. Kaptan yeniden seslenecek oldu.
+H05|8 Ad|9.491-492|İki kat uzağa vardılar. Yeniden seslenecek oldu.
 H06|8 Ad|9.493-496|Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık.
 H07|8 Ad|9.497-499|Sesini bir daha duyarsa, dediler, başımızı da gemiyi de ezer.
 H08|8 Ad|9.500-501|Dinlemedi. Öfkeyle bağırdı:
@@ -190,7 +190,6 @@ S09|Kapanış|9.19-21|Bu kez "Kimse" demedi. Adını söyledi. Sonra bütün bu 
 S10|Kapanış|9.1-12.453|Hikâyeyi yalnız ondan biliyoruz. Uyuduğunu da, sustuğunu da, yoldaşlarına yandığını da o anlattı.
 S11|Kapanış||Peki küreği çekenler?
 S11b|Kapanış||Onlardan anlatan çıkmadı.
-S12|Kapanış|Adorno-Horkheimer 1944/1947 (sayfa atfı bekliyor); 12.173-196|Adorno ve Horkheimer Sirenler sahnesinde bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.
 S14|Kapanış|12.160|Kimin duyacağına gemide tek kişi karar vermişti.
 S18|Kapanış|13.19-22; 13.70-76|Kral ona bir gemi verdi. Başkasının gemisi, başkasının kürekçileri.
 S19|Kapanış|13.79-80|Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla.
