@@ -41,3 +41,7 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 
 ## Kör dev ve kaya sahnesi (motor, 17 Aralık)
 - v1 (`neon_kordev_v1.md`): 5 / 5,5 / 6. Geçen: kaya elde, dev ölçeği, gemi kurtuldu, jest riski yok. Kalan: gemi bütün sahnede denizden kopuk; sırtta kopuk uzuv gibi çıkıntı; atış sonrası kollar (yüz önünde iki yumruk, ters-V); göz "kanıyor" okunuyor ama "kör" ve "tek göz" okunmuyor; 2–3. sn donuk.
+- Kör dev v2 (kare tabakası): gemi suda, su sütunu, sırt çıkıntısı ve kollar düzeldi; göz/körlük, yay gerilmesi, sakal animasyon haftasında.
+
+## Skylla ve girdap (motor, 17 Aralık)
+- v1 (`neon_skylla_v1.md`): 5 / 6 / 6,5. Boyun %35, yılan %30, dokunaç %25. Kalan: sonda sarkan bedenler asılma okunuyor (HASSASIYET'e girdi); başlar küçük, boyunlar hortum, 5 sayılıyor; alınan adam 4 okunuyor (altı olmalı), kürekler eksilmiyor; iki tehlike arası seçim okunmuyor, girdap pasif.
