@@ -157,7 +157,7 @@ const SAHNE = {
   sir_yaklas: (u, t, d) => { OV.ada = 700 - sm(0, 1, u / d) * 520; OV.bag = 0; OV.sarki = 0; SIR(t); }, sir_anlat: (u, t) => { OV.ada = 180; OV.bag = 0; OV.sarki = 0; SIR(t); },
   baglan: (u, t) => { OV.ada = 120; OV.sarki = 0; SIR(t); }, sirenler: (u, t) => SIR(t), kas: (u, t) => SIR(t), sik: (u, t) => SIR(t),
   geride: (u, t, d) => { const q = sm(0, 1, u / d); OV.ada = -q * 1900; if (q > .25) OV.sarki = 0; SIR(t); },
-  kaptansus: (u, t) => { OV.a = 0; OV.cek = 0; OV.tayfa = 0; HAY(t); }, kirkeyakin: (u, t) => { OV.is = 1; KIR(t); },
+  kaptansus: (u, t) => { OV.a = 0; OV.cek = 0; OV.tayfa = 0; HAY(t); }, kirkeyakin: (u, t) => { OV.is = .25; OV.yuz = 1; KIR(t); },
   pruva: (u, t, d) => { OV.gizli = 1; SKY(1.2 + u / d * 1.3); },
   bogaz: (u, t, d) => { OV.gizli = 1; SKY(u / d * 1.2); }, skylla: (u, t, d, p) => SKY(p.sessiz ? 6.2 + u / d * 1.1 : 2.6 + u / d * 3.6),
   firtina: (u, t, d) => { ctx.fillStyle = '#8E4E2C'; ctx.fillRect(0, 0, W, H); dzBulutFriz(ctx, 0, W, 60, 230, t * .4); if ((t * 1.3) % 1 < .25) dzSimsek(ctx, 700 + noise1(Math.floor(t * 1.3), 3) * 500, 420, 3.2, .4);
@@ -168,7 +168,7 @@ const SAHNE = {
 };
 function taslakDeniz(u, t, n, m) { ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H); gece(.35); dzDeniz(ctx, -300, W + 300, 560, 1, 50, t); // tek gemi karşı kıyıya, on bir geride
   for (let i = 0; i < m; i++) dzGemi(ctx, 1150 + (i % 4) * 190 + noise1(i * 2.1, 3) * 60, 600 + Math.floor(i / 4) * 55, .7, t + i, { kurekci: 3 }); dzDeniz(ctx, -300, W + 300, 760, 1, 60, t * 1.3); dzGemi(ctx, 900 - u * 110, 840, 2.2, t * 1.6, { kurekci: 4, dumen: true }); dzDeniz(ctx, -300, W + 300, 900, 2, 60, t * 1.4 + 2); }
-const KAM = { sir_anlat: [2.0, 700, 330], baglan: [2.0, 720, 330], kas: [3.2, 715, 290], sik: [2.3, 700, 330], kirkeyakin: [1.6, 1380, 540], pruva: [1.5, 560, 560], bogaz: q => q < .5 ? [1.5, 1400, 760] : [1.6, 520, 420], bedduadeniz: [1.45, 560, 740], tayfa: [1.9, 960, 800], koz_ates: [1.9, 1500, 860], koz_sirik: [1.55, 1300, 820], yurek: [1.3, 1150, 760], kaldir: [1, 960, 540], cevir: [1.45, 760, 730], cizirti: [2.1, 520, 640], firlat: [1, 960, 540] }; // sabit kadrajlı planlar: [yakınlık, odak x, y]
+const KAM = { sir_anlat: [2.0, 700, 330], baglan: [2.0, 720, 330], kas: [3.2, 715, 290], sik: [2.3, 700, 330], kirkeyakin: [1.55, 1180, 560], pruva: [1.5, 560, 560], bogaz: q => q < .5 ? [1.5, 1400, 760] : [1.6, 520, 420], bedduadeniz: [1.45, 560, 740], tayfa: [1.9, 960, 800], koz_ates: [1.9, 1500, 860], koz_sirik: [1.55, 1300, 820], yurek: [1.3, 1150, 760], kaldir: [1, 960, 540], cevir: [1.45, 760, 730], cizirti: [2.1, 520, 640], firlat: [1, 960, 540] }; // sabit kadrajlı planlar: [yakınlık, odak x, y]
 const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'haykiris_dev', 'beddua', 'poseidon', 'acilan', 'sir_yaklas', 'geride', 'kaptansus']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
 const ODAK = { sorgu: [[620, 420], [980, 760]], magaraic: [[1050, 780], [420, 820]], kimse: [[1100, 560]], kirke: [[1330, 560], [1640, 620]], sarap: [[760, 600]], uyuyandev: [[850, 780]], esik: [[700, 560]], komsular: [[1500, 560]], adak: [[1000, 640]], cagri: [[1300, 420]], beddua: [[1300, 420], [500, 800]] };
 const ES = { kaya1: 'kordev', kaya2: 'kordev', yalvaris: 'haykir' };

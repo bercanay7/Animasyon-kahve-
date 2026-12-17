@@ -10,7 +10,7 @@
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
 const Q = new URLSearchParams(location.search);
 const ODY = { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#1E0D09', edge: 1.4 }, noBelt: true };
-function renderAt(t) {
+function renderAt(t) { const YUZ = Q.get('yuz') === '1'; // ?yuz=1: kaptan Kirke'nin önünde, yüz yüze (konuşma planı); varsayılan: arkasında, gösterdiği ufka bakar
   baseT(ctx); ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H);
   dzDisk(ctx, 330, 300, 80, '#E9B872');
   ctx.fillStyle = '#8E4E2C'; ctx.beginPath(); ctx.moveTo(60, 640); ctx.quadraticCurveTo(220, 560, 420, 640); ctx.fill();                       // uzak ada
@@ -18,7 +18,7 @@ function renderAt(t) {
   dzGemi(ctx, 420, 720, 1.3, t, { kurekci: 4 });
   ctx.fillStyle = '#3B2116'; ctx.beginPath(); ctx.moveTo(760, 1080); ctx.quadraticCurveTo(900, 880, 1250, 860); ctx.lineTo(1920, 850); ctx.lineTo(1920, 1080); ctx.fill(); // kıyı
   dzKirke(ctx, 1330, 900, .43, t, { isaret: +(Q.get('is') ?? 1) });                                                     // Kirke denize dönük, ufku gösterir; önünde kimse yok (parmak kaptana değil denize)
-  window.FIG_T = t; dzKontur(ctx, cc => figure(cc, { x: 1640, y: 892 - 48 * 4.3, s: 4.3, dir: -1, sty: STY.black, seed: 21, idle: .5, lineK: 1.3, cutCol: '#C9703F', faceW: .7, lk: ODY,
+  window.FIG_T = t; dzKontur(ctx, cc => figure(cc, { x: YUZ ? 1010 : 1640, y: 892 - 48 * 4.3, s: 4.3, dir: YUZ ? 1 : -1, sty: STY.black, seed: 21, idle: .5, lineK: 1.3, cutCol: '#C9703F', faceW: .7, lk: ODY,
     p: { head: .06, torso: .08, neck: .05, shN: .25, elN: 1.2, shF: .05, elF: .3, handN: 'fist', handF: 'flat' } }), '#E2A870', 2.5);                       // kaptan arkasında, onun gösterdiği yere bakar: baş öne, bir kol bükük (esas duruş değil)
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ctx, .9); return cv;
 }
