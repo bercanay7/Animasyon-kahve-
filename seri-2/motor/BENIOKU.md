@@ -166,3 +166,8 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 - Deneme: `deneme/haykir.html?t=&a=&cek=&tayfa=`; kareler `deneme/kareler/haykir_v1.jpg`.
 - Neden ayrı: `figure()` iskeleti s > 10'da kol ve el ayrıntısı vermiyor (kavrayan kol sopa okundu).
 - Kanca animatiği: `deneme/kanca.html?v=F|B|G`; `render.js` artık `SAYFA=` ve `SURE=` alıyor.
+
+## Kör dev ve kaya (17 Aralık)
+- `lib/kordev.js`: `dzKorDev(c, x, y, s, t, {kal, at, son, agiz})`: elle çizilmiş dev (sola bakar); alnında kör tek göz (kapalı badem, verev kırmızı yarık, iki iz); kaya `kal` ile göğüsten başın üstüne iki elde kalkar, `at` ile elden çıkar, `son` ile kollar iner. `kdBas`, `kdKaya`.
+- Deneme: `deneme/kordev.html?t=` (tek geçiş 6,8 sn, döngü yok: Neon 1 kare/sn). Kaya elden çıkınca uçuşu sahne çizer; geminin önüne düşer, dalga gemiyi geri iter (9.481–486). Kareler `deneme/kareler/kordev_v1.jpg`.
+- Bilinen: sakal kısa okunuyor (ön kol örtüyor); atış sonrası dirsek açısı sert; gemi dalgada denizden kopuk yükseliyor.

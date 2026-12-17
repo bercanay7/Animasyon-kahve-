@@ -61,10 +61,10 @@ function ciz() {
     yazi(['KURTULDU.', 'SUSMADI.'], 'SUSMADI', '#FFD27A', { h: 215 });
   } else if (K === 'C') { // C: "otorite yüzü"nün bizim üsluptaki karşılığı (gerçek portre testi DEĞİL): büyük piloslu profil kadrajın sağ yarısında, arkasında kor
     ctx.fillStyle = '#1A0B08'; ctx.fillRect(0, 0, W, H);
-    const g = ctx.createRadialGradient(1640, 600, 30, 1640, 600, 1000); g.addColorStop(0, 'rgba(255,170,70,.95)'); g.addColorStop(.25, 'rgba(225,115,45,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(1740, 640, 20, 1740, 640, 620); g.addColorStop(0, 'rgba(255,170,70,.95)'); g.addColorStop(.25, 'rgba(225,115,45,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(1290, 1030); ctx.scale(1.8, 1.8); ctx.rotate(.14);
     _hyBlk(ctx, () => { ctx.moveTo(-90, -80); ctx.lineTo(-60, -230); ctx.lineTo(30, -220); ctx.lineTo(60, -80); }); _hyGovde(ctx, 420, 300, 30);
-    ctx.save(); ctx.translate(40, -235); ctx.rotate(-.42); ctx.scale(1.12, 1.12); hyBas(ctx, { agiz: 1, pilos: true, kas: 1 }); ctx.restore(); ctx.restore(); // C2: haykıran profil (ağız açık, baş geride)
+    ctx.save(); ctx.translate(40, -235); ctx.rotate(-.42); ctx.scale(1.12, 1.12); hyBas(ctx, { agiz: 1.4, pilos: true, kas: 1 }); ctx.restore(); ctx.restore(); // C2: haykıran profil (ağız açık, baş geride)
     yazi(['BİR CÜMLE.', '12 GEMİ.'], 'CÜMLE', '#FFA640', { h: 215 });
   } else
   if (K === 'A' || K === 'A0') { // hile: karanlık mağara, sağda oturup uyuklayan dev, solda küçük adam kızgın kazıkla
