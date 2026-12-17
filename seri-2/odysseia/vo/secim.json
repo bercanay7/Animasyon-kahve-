@@ -1,0 +1,49 @@
+{
+ "secim": {
+  "s00": "a",
+  "s01": "a",
+  "s02": "a",
+  "s03": "a",
+  "s04": "a",
+  "s05": "a",
+  "s06": "a",
+  "s08": "a",
+  "s12": "a",
+  "s13": "a",
+  "s14": "a",
+  "s16": "a",
+  "s07": "b",
+  "s09": "b",
+  "s10": "b",
+  "s11": "b",
+  "s15": "b",
+  "s17": "b",
+  "kg": "b"
+ },
+ "toplam_sn": 918.0,
+ "yama": [
+  {
+   "bolum": "s14",
+   "cumle": "O gece rüzgâr döndü ve bir ay durmadı.",
+   "kaynak": "s14_b",
+   "neden": "A çekiminde \"durmadı\" düşüyor (~29. sn)"
+  },
+  {
+   "bolum": "s10",
+   "kosul": "B başındaki nefes temizlenmezse ilk cümle s10_a"
+  }
+ ],
+ "bakilacak": [
+  "s05 \"kor ucu\" iki çekimde de bitişik (\"korucu\", ~14. sn): mikste araya küçük boşluk; olmazsa tek cümle yeniden çekim merkez üzerinden kullanıcıya sorulur",
+  "s06 ve s10 bağırış tepeleri: tepe denetimi (−1 dBTP)"
+ ],
+ "kullanilmayan_kusurlar": {
+  "s03_b": "\"arıyordu\" sonunda bozulma (~13–14. sn)",
+  "s04_b": "\"önüne\" yerine \"önüme\" (~5. sn)",
+  "s13_b": "son iki \"Skilla\" tek l (~33., ~41. sn)",
+  "s07_a": "\"aklımı çeldi\"den sonra keskin nefes (~59. sn)",
+  "s12_b": "ilk kelimede nefes",
+  "kg_a": "\"Sonra\"dan sonra nefes (~5. sn)"
+ },
+ "kaynak": "Neon dinlemesi (merkez; main: analiz/2026-12-17-odysseia-kanca/ses_secimi.md). Bulgular dinleme iddiasıdır; bu sohbette dinleme aracı yok, mikste dalga biçiminde bakılacak."
+}
