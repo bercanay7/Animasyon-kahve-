@@ -17,7 +17,7 @@ function renderAt(t) {
   baseT(ctx); const L = DZ_L8, map = dzLevha(ctx, IMG, t, { kirp: L.kirp, z0: 1.02, z1: 1.02, x0: 0, x1: 0 });
   // kayalık üstündeki devler: tepenin ardından yükselir (gövdenin altı kayanın arkasında); her biri kendi evresinde kaya kaldırır ve atar
   DEV.forEach(([dx, dy, ds, dir, t0, faz], di) => { const cik = sm(t0, t0 + .7, t); if (cik <= 0) return;
-    const dvr = 1.7, tt = t - t0 - .5 + faz * dvr, n = Math.floor(tt / dvr), u = tt / dvr - n, atiyor = tt > 0 && t < 6.7 - (1 - u) * 0;
+    const dvr = 1.7, tt = t - t0 - .5 + faz * dvr, n = Math.floor(tt / dvr), u = tt / dvr - n, atiyor = tt > 0 && (t - u * dvr) < 5.9; // başladığı atışı bitirir; 5,9 sn'den sonra yeni atış başlamaz (hep birlikte donma yok)
     const kal = atiyor ? sm(0, .38, u) : 0, at = atiyor ? sm(.55, .7, u) : 0, son = atiyor ? sm(.72, .95, u) : 0, s = ds * .115, oy = dy - 30 * ds + (1 - cik) * 150 * ds;
     ctx.save(); ctx.beginPath(); ctx.rect(dx - 300, 0, 600, dy + 6); ctx.clip(); dzLaiDev(ctx, dx, oy, s, dir, t, { kal, at, son, seed: di * 1.3 }); ctx.restore();
     if (atiyor && u > .6 && u < 1) { const v = (u - .6) / .4, h = IC[(n * 5 + di * 3 + 2) % IC.length], [hx, hy] = map(h[0], h[1]), x0 = dx + dir * 120 * s, y0 = oy - 640 * s;
@@ -27,7 +27,7 @@ function renderAt(t) {
     ctx.save(); ctx.globalAlpha = 1 - b * b; ctx.translate(gx, gy + b * 46); ctx.rotate((i % 2 ? 1 : -1) * b * .55); dzGemi(ctx, 0, 0, s, t + ix, { kurekci: b > .2 ? 0 : 3 }); ctx.restore();
     if (b > 0 && b < .8) { ctx.strokeStyle = DZ.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let k = 0; k < 5; k++) { const a = -PI * (.15 + k * .175), r = 16 + b * 70; ctx.beginPath(); ctx.moveTo(gx + Math.cos(a) * r * .5, gy + Math.sin(a) * r * .5); ctx.lineTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r); ctx.stroke(); } } });
   // dışarıdaki gemi: kayaya bağlı halat; 6,4 sn'de kesilir, gemi sola açılır
-  const kes = sm(6.4, 6.6, t), [ox, oy] = map(250, 700), gx = ox - sm(6.6, 8.6, t) * 520;
+  const kes = sm(6.4, 6.6, t), [ox, oy] = map(250, 700), gx = ox - sm(6.6, 8.6, t) * 150; // son karede tek gemi kadrajda, sayaçtaki tek simgeyle aynı karede
   if (kes < 1) { ctx.strokeStyle = DZ.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ox + 200, oy - 60); ctx.quadraticCurveTo(ox + 290, oy - 10, ox + 370, oy - 90); ctx.stroke(); }
   dzGemi(ctx, gx, oy, 1.5, t * (1 + kes), { kurekci: 4, dumen: true });
   // sayaç: kayalıkların arasındaki gökte, gemilerle birlikte söner (on iki → bir)

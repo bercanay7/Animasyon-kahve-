@@ -34,7 +34,7 @@ function dzKorDev(c, x, y, s, t, o = {}) {
   const kx = -60 - Math.sin(PI * kal) * 330 - kal * 70 - at * 620, ky = 150 - kal * 790 - at * 60 + at * at * 420, kr = 210; // kaldırırken yüzün önünden (solundan) dolanır, başın üstünde durur
   const elL = [kx - 150, ky + 130], elR = [kx + 150, ky + 135];                                                 // eller kayanın altında iki yanda
   const lr = (p, q, u) => [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
-  const hL = at > .05 ? lr([-560 - at * 40, -200 + at * 260], [-380, 210], son) : elL, hR = at > .05 ? lr([-470 - at * 30, -260 + at * 250], [-200, 240], son) : elR; // atıştan sonra kollar ileri savrulur, sonra iner (havada kalmaz) // atıştan sonra kollar ileri savrulmuş (düz yukarı değil)
+  const hL = at > .05 ? lr([-470 - at * 30, -220 + at * 470], [-360, 230], son) : elL, hR = at > .05 ? lr([-330 - at * 20, -280 + at * 600], [-190, 330], son) : elR; // atışta kollar öne-AŞAĞI savrulur ve farklı yüksekliklerde iner: omuz hizasında yatay ve paralel durmaz (düz kollu selam okuması: Neon/merkez, liman_v1) // atıştan sonra kollar ileri savrulur, sonra iner (havada kalmaz) // atıştan sonra kollar ileri savrulmuş (düz yukarı değil)
   _hyKol(c, [[90, -10], [130 - kal * 10, -120 - kal * 200], hR], 130, 84);                                         // arka kol: dirsek gövdenin ve başın ardında (sırttan taşan çıkıntı kambur/kopuk uzuv okundu)                                          // arka kol: dirsek dışarıda (yüzü kesmez)                                          // arka kol
   _hyGovde(c, 560, 900, 0);
   _hyBlk(c, () => { c.moveTo(-90, -80); c.lineTo(-60, -230); c.lineTo(80, -230); c.lineTo(110, -80); });
