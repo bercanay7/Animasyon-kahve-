@@ -15,6 +15,7 @@ function kdBas(c, o = {}) { // profil, SOLA bakar; alında tek göz çukuru: kap
   });
   _hyKaz(c, () => { for (const [x0, y0, x1, y1] of [[-90, 100, -120, 215], [-62, 104, -84, 232], [-34, 104, -44, 238], [-6, 104, -6, 226]]) { const p = R(x0, y0), q = R(x1, y1); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); } }, 3.2); // sakal
   _hyKaz(c, () => { c.moveTo(44, -24); c.quadraticCurveTo(64, -6, 44, 18); }, 3.2); // kulak
+  if (o.goz === false) { _hyKaz(c, () => { c.moveTo(-96, -40); c.quadraticCurveTo(-76, -54, -54, -38); c.quadraticCurveTo(-76, -30, -96, -40); c.moveTo(-104, -62); c.quadraticCurveTo(-76, -78, -46, -60); }, 5); return; } // Laistrygon: sıradan kazıma göz (kör tek göz değil)
   // tek göz: alnın ortasında (iki göz hizasının üstünde), büyük badem çukur; kapalı kapak çizgisi; kırmızı verev yarık ve aşağı iki iz
   _hyKaz(c, () => { c.moveTo(-104, -86); c.quadraticCurveTo(-64, -120, -18, -86); c.quadraticCurveTo(-62, -62, -104, -86); c.moveTo(-98, -86); c.quadraticCurveTo(-62, -74, -24, -86); }, 5, HY.kil);
   _hyKaz(c, () => { c.moveTo(-100, -108); c.lineTo(-26, -66); }, 9, HY.bant);
@@ -37,7 +38,7 @@ function dzKorDev(c, x, y, s, t, o = {}) {
   _hyKol(c, [[90, -10], [130 - kal * 10, -120 - kal * 200], hR], 130, 84);                                         // arka kol: dirsek gövdenin ve başın ardında (sırttan taşan çıkıntı kambur/kopuk uzuv okundu)                                          // arka kol: dirsek dışarıda (yüzü kesmez)                                          // arka kol
   _hyGovde(c, 560, 900, 0);
   _hyBlk(c, () => { c.moveTo(-90, -80); c.lineTo(-60, -230); c.lineTo(80, -230); c.lineTo(110, -80); });
-  c.save(); c.translate(-10, -260); c.rotate(-.12 + kal * .1 - at * .1); c.scale(1.25, 1.25); kdBas(c, { agiz: o.agiz ?? (.5 + at * .6) }); c.restore();
+  c.save(); c.translate(-10, -260); c.rotate(-.12 + kal * .1 - at * .1); c.scale(1.25, 1.25); kdBas(c, { agiz: o.agiz ?? (.5 + at * .6), goz: o.goz }); c.restore();
   if (at < .3) kdKaya(c, kx, ky, kr);                                                                             // elden çıkınca kayayı sahne çizer (ekran uzayında uçuş)
   _hyKol(c, [[-170, 10], at > .05 ? [(-170 + hL[0]) / 2 - 10, (10 + hL[1]) / 2 - 50 * (1 - son)] : [-360 + kal * 10, -40 - kal * 250], hL], 130, 84); // atıştan sonra kol uzun ve açık (dar ters-V yok)                                       // ön kol (kayanın önünde biter)
   hyEl(c, hL[0], hL[1], -1.2, 1.5, at < .05); hyEl(c, hR[0], hR[1], -1.9, 1.5, at < .05);                           // iki el kayada

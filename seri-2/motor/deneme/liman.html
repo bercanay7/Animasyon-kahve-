@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Laistrygon limanı</title><style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script><script src="../lib/style.js"></script><script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script><script src="../lib/walk.js"></script><script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script><script src="../lib/deniz.js"></script><script src="../lib/kiklop.js"></script><script src="../lib/haykir.js"></script><script src="../lib/kordev.js"></script><script src="../lib/liman.js"></script>
+<script>
+'use strict';
+// Tek geçiş 8,6 sn (L8): on bir gemi içeride, biri dışarıda bağlı → kayalıkların üstü devlerle dolar → kaya yağar, gemiler tek tek batar (sayaç onlarla söner) → halat kesilir, tek gemi çıkar.
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
+const Q = new URLSearchParams(location.search), sm = (a, b, t) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); }; let IMG;
+const IC = [[520, 600], [575, 575], [610, 615], [655, 560], [690, 595], [730, 570], [760, 612], [800, 585], [640, 640], [705, 648], [560, 650]];
+// devler: [ekran x, kayalık üstü y, ölçek, yön, belirme sn, atış fazı]; düzensiz
+const DEV = [[120, 352, 2.1, 1, 1.5, 0], [300, 346, 2.5, 1, 2.0, .5], [420, 372, 1.9, 1, 2.5, .2], [1530, 366, 2.0, -1, 1.7, .7], [1680, 350, 2.6, -1, 2.2, .1], [1840, 356, 2.2, -1, 1.9, .45]];
+const VUR = IC.map((_, i) => 3.4 + ((i * 7) % 11) * .27);                       // her geminin vurulduğu an (karışık sıra)
+function renderAt(t) {
+  baseT(ctx); const L = DZ_L8, map = dzLevha(ctx, IMG, t, { kirp: L.kirp, z0: 1.02, z1: 1.02, x0: 0, x1: 0 });
+  // kayalık üstündeki devler: tepenin ardından yükselir (gövdenin altı kayanın arkasında); her biri kendi evresinde kaya kaldırır ve atar
+  DEV.forEach(([dx, dy, ds, dir, t0, faz], di) => { const cik = sm(t0, t0 + .7, t); if (cik <= 0) return;
+    const dvr = 1.7, tt = t - t0 - .5 + faz * dvr, n = Math.floor(tt / dvr), u = tt / dvr - n, atiyor = tt > 0 && t < 6.7 - (1 - u) * 0;
+    const kal = atiyor ? sm(0, .38, u) : 0, at = atiyor ? sm(.55, .7, u) : 0, son = atiyor ? sm(.72, .95, u) : 0, s = ds * .115, oy = dy - 30 * ds + (1 - cik) * 150 * ds;
+    ctx.save(); ctx.beginPath(); ctx.rect(dx - 300, 0, 600, dy + 6); ctx.clip(); dzLaiDev(ctx, dx, oy, s, dir, t, { kal, at, son, seed: di * 1.3 }); ctx.restore();
+    if (atiyor && u > .6 && u < 1) { const v = (u - .6) / .4, h = IC[(n * 5 + di * 3 + 2) % IC.length], [hx, hy] = map(h[0], h[1]), x0 = dx + dir * 120 * s, y0 = oy - 640 * s;
+      laiKaya(ctx, lerp(x0, hx, v), lerp(y0, hy - 20, v * v) - Math.sin(v * PI) * 70, 200 * s * (1 - v * .35), 11 + di); } });   // elden çıkan kaya limana uçar
+  // limandaki on bir gemi: vurulunca yan yatar, batar, sıçrama
+  IC.map((v, i) => [v, i]).sort((a, b) => a[0][1] - b[0][1]).forEach(([[ix, iy], i]) => { const [gx, gy] = map(ix, iy), b = sm(VUR[i], VUR[i] + .9, t), s = .42 + (iy - 560) * .0022; if (b >= 1) return;
+    ctx.save(); ctx.globalAlpha = 1 - b * b; ctx.translate(gx, gy + b * 46); ctx.rotate((i % 2 ? 1 : -1) * b * .55); dzGemi(ctx, 0, 0, s, t + ix, { kurekci: b > .2 ? 0 : 3 }); ctx.restore();
+    if (b > 0 && b < .8) { ctx.strokeStyle = DZ.ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; for (let k = 0; k < 5; k++) { const a = -PI * (.15 + k * .175), r = 16 + b * 70; ctx.beginPath(); ctx.moveTo(gx + Math.cos(a) * r * .5, gy + Math.sin(a) * r * .5); ctx.lineTo(gx + Math.cos(a) * r, gy + Math.sin(a) * r); ctx.stroke(); } } });
+  // dışarıdaki gemi: kayaya bağlı halat; 6,4 sn'de kesilir, gemi sola açılır
+  const kes = sm(6.4, 6.6, t), [ox, oy] = map(250, 700), gx = ox - sm(6.6, 8.6, t) * 520;
+  if (kes < 1) { ctx.strokeStyle = DZ.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ox + 200, oy - 60); ctx.quadraticCurveTo(ox + 290, oy - 10, ox + 370, oy - 90); ctx.stroke(); }
+  dzGemi(ctx, gx, oy, 1.5, t * (1 + kes), { kurekci: 4, dumen: true });
+  // sayaç: kayalıkların arasındaki gökte, gemilerle birlikte söner (on iki → bir)
+  const batan = VUR.reduce((a, v) => a + sm(v, v + .9, t), 0); dzSayac(ctx, 500, 240, 920, 12 - batan, t);
+  friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ctx, .9); return cv;
+}
+window.renderAt = renderAt;
+(async () => { buildTextures(); IMG = new Image(); IMG.src = DZ_L8.yol; await IMG.decode(); renderAt(+(Q.get('t') || 4)); window.READY = true; })();
+</script></body></html>

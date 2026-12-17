@@ -176,3 +176,8 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 - `lib/skylla.js`: `dzSkylla(c, kok, hedefler, t, {uz, kap, cek, kil})`: oyuktan altı boyun (düzensiz kavis ve gecikme), uçta çeneli baş (göz kısık kazıma, nokta yok); `uz` iniş, `kap` kapma, `cek` yukarı çekme; kapılan adamlar çırpınan küçük siluet. `skBoyun` tek boyun. `dzGirdap(c, x, y, rx, ry, t)`: Kharybdis, figür değil su: dönen halkalar, dipte kara boğaz.
 - Deneme: `deneme/skylla.html?t=` (tek geçiş 7,3 sn, L9): gemi boğaza girer, girdap sağda, boyunlar soldan-yukarıdan iner, altı adamı kapıp çeker. Kareler `deneme/kareler/skylla_v1.jpg`.
 - Bilinen: boyunlar kökte ve çekişte düğüm gibi (tek kütle okunabilir); başlar küçük; "herkes girdaba bakıyordu" (12.244) davranışı yok; pruvada zırhlı kaptan yok; L9'un oyuğu Skylla inmeden önce 1 sn boş görünüyor (kural: boş gösterilmez).
+
+## Laistrygon limanı (17 Aralık)
+- `lib/liman.js`: `dzLaiDev(c, x, y, s, dir, t, {kal, at, son})`: kör dev çiziminden türetilir (`kdBas` `goz: false` ile sıradan göz); `laiKaya`. `figure()` iskeletiyle ilk deneme bırakıldı: kollar kayasız kalkıyordu, kaya elden kopuktu.
+- Deneme: `deneme/liman.html?t=` (tek geçiş 8,6 sn, L8): on bir gemi içeride, biri dışarıda halatla bağlı → altı dev kayalıkların ardından yükselir, her biri kendi evresinde kaya kaldırıp atar → gemiler karışık sırayla yan yatıp batar, gökteki sayaç onlarla söner → halat kesilir, tek gemi sola çıkar. Kareler `deneme/kareler/liman_v1.jpg`.
+- Bilinen: devler küçük ekranda üst kenara yakın ve sayaçla aynı bantta; batan gemilerde adam yok ("balık gibi zıpkınladılar" 10.124 gösterilmiyor: bilerek, üslup); son karede dışarıdaki gemi kadrajdan çıkmış; karaya yollanan üç adam ve kral yok (senaryoda da tek cümle).
