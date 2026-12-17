@@ -4,7 +4,7 @@
 - Sessiz planlar gerilim taşıyan yerlerde (merkezin tavsiyesi): kura (C07), kazık öncesi (E03), haykırıştan sonra (H11), "Poseidon duydu" (H20), liman sayacı (J10), Skylla (N08), "görünmez oldular" (R09), anlatan adam susar (S10), son soru (Z01). Bölüm aralarına eşit dağıtılmadı.
 - Sayfa: `motor/deneme/animatik.html` (`?t=` saniye, `?etiket=0` etiketsiz). Plan verisi `motor/deneme/animatik_plan.js` (`plan.json`'dan üretilir). Hazır sahneler kendi deneme sayfalarının kaynağından çalışır (tek kaynak; sayfa düzelince animatik de düzelir).
 - Render: `SAYFA=animatik.html SURE=936 (son kare 935,3) FPS=12 WORKERS=4 MB=1 CRF=26 OLCEK=scale=1280:720 node seri-2/motor/deneme/render.js B cikti.mp4`; ses `tools/anlatim.py` sonra `tools/animatik_ses.py` ile (`cikti/animatik_ses.m4a`, depoya girmez).
-- Kareler: `kareler/animatik_v2_0..2.jpg` (her planın %70 anı).
+- Kareler: `kareler/animatik_v2_0..3.jpg` (her planın %70 anı).
 
 ## Durum
 - **Hazır sahneyle (60 plan):** kanca planları, mağara içi (L4, 15 anahtar), L3 kuruluş, L5/L5b ağız, haykırış, kör dev (dört kullanım), liman (üç pencere), Kirke, Sirenler, Skylla (iki pencere), fırtına, Helios diski, kıyı.
@@ -23,4 +23,5 @@
 - **Ses kayması:** mp3 başlığındaki süre dosya başına ~0,04 sn uzundu; birleştirmede anlatım filmden 0,7 sn öne geçiyor, sessiz planlar kelimenin içine düşüyordu. `hizala.py` çözülmüş gerçek süreyi kullanıyor, `anlatim.py` çözülmüş örnekle birleştiriyor (`cikti/anlatim_kaba.wav`). `animatik_ses.py` her kesmenin sessizlikte olduğunu yazar: 9/9 sessizlikte; 196 segment sınırının hepsi sessizlikte (−35 dB). "Poseidon duydu."dan sonraki sınır elle (`vo/zaman_elle.json`).
 - **Rig işareti:** `shN/elN` pozitif = öne. Animatikteki 34 kol açısı çevrildi; kollar artık muhataba uzanıyor. (Kanca planlarındaki `figure()` pozları ayrıca bakılacak.)
 - Plan üretimi artık betikte: `tools/plan_kur.py` (P ve SESSIZ listeleri elle, zamanlar `zaman.json`'dan).
-- Açık (sırayla): kazık sekansı en az 5 plan; beddua (Odysseus kadrajda, el suda, Poseidon dalgası su dokusunda); Sirenler dört plan ve boğaz; süreklilik (plan 30 gözü, liman sayacı 47→48, kaya atışı zamanı, ortadaki koç, sayılar); sorgu ve sırık hazırlığı; 14 taslak plan.
+- Kazık sekansı sekiz plana bölündü (E01–E08: ateş, közde uç, yürek verme, taşıma, çevirme, buhar, haykırış, fırlatma; `kareler/kazik_v1.jpg`). Üslupla: kor uç, kıvılcım, buhar; yara yok. Eksik: eller sırığı kavramıyor.
+- Açık (sırayla): beddua (Odysseus kadrajda, el suda, Poseidon dalgası su dokusunda); Sirenler dört plan ve boğaz; süreklilik (plan 30 gözü, liman sayacı 47→48, kaya atışı zamanı, ortadaki koç, sayılar); sorgu ve sırık hazırlığı; 14 taslak plan.

@@ -43,14 +43,40 @@ let KN, HAY, KOR, SKY, LIM, KIR, SIR;
 // Rig işareti: sh/el POZİTİF = öne (bakış yönüne); negatif kol arkaya gider (merkez/Neon 17 Aralık: kollar muhatabın tersine uzanıyordu)
 // --- mağara içi (L4): tek sahne, seçeneklerle ---
 function mag(u, t, d, o = {}) {
-  const gy = dzMagara(ctx, t, { agiz: [1560, 600, 230, 300], tas: o.tas ?? 0, ocak: [700, 925, 1.3], ates: o.ates ?? 1, levha: IM.L4, levhaBilgi: DZ_L4, levhaPan: { T: d } });
+  const gy = dzMagara(ctx, t, { agiz: [1560, 600, 230, 300], tas: o.tas ?? 0, ocak: [o.ocakX ?? 700, 925, 1.3], ates: o.ates ?? 1, levha: IM.L4, levhaBilgi: DZ_L4, levhaPan: { T: d } });
   for (const [kx, ks, ph] of o.koc || []) dzKoc(ctx, kx, gy, ks, -1, t, { yuru: t * .6 + ph });
   if (o.dev) { const [dx, p, kor] = o.dev, yat = o.yat || 0; ctx.save(); ctx.translate(dx, gy); ctx.rotate(-yat * 1.42); ctx.translate(-dx, -gy - yat * 60); dzKiklop(ctx, dx, gy - 48 * 8.6, 8.6, o.devYon ?? 1, t, { kor, p: { torso: .22, neck: .5, head: .35, ...p } }); ctx.restore(); } // yat: yana devrilir (öne eğilen gövde rükû okunur)
   if (o.tayfa) kume(o.tayfa[0], gy, 2.2, o.tayfa[1], o.tayfa[2] ?? 1, t, o.tayfaO || {});
   if (o.ody) adam(o.ody[0], gy, 2.4, o.ody[1], { head: -.15, handN: 'flat', handF: 'flat', mouthFlat: true, ...(o.ody[2] || {}) });
   if (o.kar) gece(o.kar);
+  if (o.son) o.son(gy);
   return gy;
 }
+// --- kazık sekansı (E01–E08): dev sırtüstü (baş solda), ocak sağda. Üslupla: kor uç, kıvılcım ve buhar; yara çizilmez.
+const KZ = { goz: [470, 752], ocak: 1500 };
+function sirik(a, b, kor, t, don = 0) { // a: kor uç, b: arka uç
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = K; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(b[0], b[1]); ctx.lineTo(a[0], a[1]); ctx.stroke(); ctx.strokeStyle = '#3B2116'; ctx.lineWidth = 24; ctx.stroke();
+  const L = Math.hypot(a[0] - b[0], a[1] - b[1]), ux = (a[0] - b[0]) / L, uy = (a[1] - b[1]) / L;
+  if (don) { ctx.strokeStyle = K; ctx.lineWidth = 3; for (let i = 0; i < 9; i++) { const q = ((i + t * don) % 9) / 9 * (L - 220) + 40, x = b[0] + ux * q, y = b[1] + uy * q; ctx.beginPath(); ctx.moveTo(x - 6, y - 11); ctx.lineTo(x + 6, y + 11); ctx.stroke(); } } // dönüş: gövdede kayan verev çentikler
+  if (kor > 0) { const g = ctx.createLinearGradient(a[0] - ux * 170, a[1] - uy * 170, a[0], a[1]); g.addColorStop(0, 'rgba(255,150,60,0)'); g.addColorStop(1, `rgba(255,${150 + 46 * kor | 0},${60 + 47 * kor | 0},${kor})`); ctx.strokeStyle = g; ctx.lineWidth = 24 + Math.sin(t * 9) * 2; ctx.beginPath(); ctx.moveTo(a[0] - ux * 170, a[1] - uy * 170); ctx.lineTo(a[0], a[1]); ctx.stroke(); }
+  ctx.restore(); }
+function tasiyan(xs, y, dir, t, yur = 0, o = {}) { xs.forEach((x, i) => adam(x, y + (i % 2) * 14, 2.3 * (1 + (i % 3) * .04), dir, { torso: .12 + (i % 2) * .08 + (o.egik || 0), head: (i % 3 - 1) * .1, shN: .55 + (i % 2) * .15, elN: .9, shF: .35, elF: 1.1, handN: 'fist', handF: 'fist', hipN: Math.sin(t * 5 + i * 1.3) * .35 * yur, hipF: -Math.sin(t * 5 + i * 1.3) * .35 * yur }, 30 + i * 7, i === (o.kaptan ?? -1) ? ODY : TAY(i))); }
+const DEVYAT = [1250, { torso: .1, neck: .2, head: .3 }, 0];
+function kazik(u, t, d, evre) { const q = u / d;
+  mag(u, t, d, { tas: 1, ocakX: KZ.ocak, ates: evre < 3 ? 1 : .6, kar: .38, yat: 1, dev: DEVYAT, son: gy => {
+    if (evre === 0) { sirik([KZ.ocak - 420, gy - 12], [KZ.ocak - 1150, gy - 22], 0, t); kume(1050, gy, 2.2, 4, 1, t); adam(1300, gy, 2.4, 1, { head: .1, torso: .1 }); }
+    if (evre === 1 || evre === 2) { const it = evre === 1 ? sm(0, .35, q) : 1, a = [KZ.ocak - 30 - (1 - it) * 260, gy - 26], b = [a[0] - 640, gy - 150];
+      sirik(a, b, evre === 1 ? sm(.3, 1, q) : 1, t, evre === 1 ? .6 : 0); tasiyan([b[0] + 60, b[0] + 190, b[0] + 330], gy, 1, t, 0);
+      adam(b[0] + 470, gy, 2.4, evre === 2 ? -1 : 1, evre === 2 ? { head: -.1, torso: .05, shN: .5 + Math.sin(t * 3.1) * .2, elN: 1.2, handN: 'fist' } : { torso: .15, shN: .6, elN: .8, handN: 'fist' }); }
+    if (evre === 3) { const g = sm(.05, .92, q), a = [lerp(1180, KZ.goz[0] + 60, g), lerp(gy - 190, KZ.goz[1], g)], b = [a[0] + 660, a[1] + 26 - g * 10];
+      sirik(a, b, 1, t); tasiyan([a[0] + 190, a[0] + 330, a[0] + 470, a[0] + 610], gy, -1, t, 1 - sm(.8, .95, q), { kaptan: 3 }); }
+    if (evre >= 4) { const tit = Math.sin(t * 13) * 3, a = [KZ.goz[0] + 22 + tit * .3, KZ.goz[1] + tit * .3], b = [a[0] + 660, a[1] + 16 + tit];
+      sirik(a, b, evre === 4 ? 1 : 1 - q * .6, t, evre === 4 ? 5 : 0); tasiyan([a[0] + 190, a[0] + 330, a[0] + 470], gy, -1, t, 0, { egik: .12 });
+      adam(b[0] - 20, gy, 2.5, -1, { torso: .32 + Math.sin(t * 5) * .08, head: .15, shN: .75, elN: .7, shF: .6, elF: .9, handN: 'fist', handF: 'fist' }); // kaptan arka uca abanır
+      ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#FFC46B'; ctx.lineWidth = 5;
+      if (evre === 4) for (let i = 0; i < 9; i++) { const ph = (t * 2.3 + i * .37) % 1, an = -2.6 + i * .42 + Math.sin(i * 7) * .2, r0 = 26 + ph * 40, r1 = r0 + 34 * (1 - ph); ctx.globalAlpha = 1 - ph; ctx.beginPath(); ctx.moveTo(a[0] + Math.cos(an) * r0, a[1] + Math.sin(an) * r0); ctx.lineTo(a[0] + Math.cos(an) * r1, a[1] + Math.sin(an) * r1); ctx.stroke(); } // kıvılcım
+      ctx.strokeStyle = K; ctx.lineWidth = 6; for (let i = 0; i < 5; i++) { const ph = (t * (evre === 5 ? .55 : .35) + i * .2) % 1, x0 = a[0] - 40 + i * 22; ctx.globalAlpha = (1 - ph) * (evre === 5 ? .9 : .45); ctx.beginPath(); for (let k = 0; k <= 12; k++) { const yy = a[1] - 30 - ph * 300 - k * 14, xx = x0 + Math.sin(k * .9 + t * 3 + i) * 16 * (1 + ph); k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); } // buhar kıvrımları
+      ctx.restore(); } } }); }
 function levha(k, t, d, pan = {}) { const L = { L1: DZ_L1, L2: DZ_L2, L3: DZ_L3, L5: DZ_L5, L5b: DZ_L5b, L6: DZ_L6, L7: DZ_L7 }[k]; return [dzLevha(ctx, IM[k], t, { kirp: L.kirp, ac: L.ac, T: d, ...pan }), L]; }
 function tasAgiz(map, L, tas) { const [ax, ay, k] = map(L.agiz[0], L.agiz[1]), arx = L.agiz[2] * k * 1.1, ary = L.agiz[3] * k * 1.1, [, gy] = map(0, L.zemin), tx = lerp(ax + arx * 1.9, ax, tas);
   crag(ctx, [[tx - arx * 1.05, gy], [tx - arx * 1.1, ay - ary * .3], [tx - arx * .5, ay - ary * 1.05], [tx + arx * .6, ay - ary * 1.0], [tx + arx * 1.1, ay - ary * .2], [tx + arx * 1.05, gy]], { seed: 33, fill: '#3B2116', strataCol: 'rgba(226,176,128,.6)', strata: 5, lobes: 5, line: DZ.ink, flat: [5] }); return [ax, ay, arx, ary, gy]; }
@@ -67,7 +93,7 @@ const SAHNE = {
   onbir: (u, t) => KN.pSayac(u, t, {}),
   boskurek: (u, t) => KN.pKurek(u, t), altibos: (u, t) => KN.pKurek(u * .6, t),
   acilan: (u, t) => KN.pAcilan(u, t),
-  koz: (u, t, d) => KN.pKor(u / d * .7, t), korucu: (u, t, d) => KN.pKor(.7 + u / d * 1.5, t),
+  koz_ates: (u, t, d) => kazik(u, t, d, 0), koz_sirik: (u, t, d) => kazik(u, t, d, 1), yurek: (u, t, d) => kazik(u, t, d, 2), kaldir: (u, t, d) => kazik(u, t, d, 3), cevir: (u, t, d) => kazik(u, t, d, 4), cizirti: (u, t, d) => kazik(u, t, d, 5),
   kiyi: (u, t) => KN.pKiyi(u, t),
   sis: (u, t, d) => { const q = u / d; // üç kısa plan: sis içinde gemiler → tek gemi yakın → kuma oturan burunlar
     if (q < .36) { KN.pSis(u, t); return; }
@@ -90,7 +116,10 @@ const SAHNE = {
   sarap: (u, t, d) => { const q = u / d, ic = Math.sin(q * PI * 3) > .3; mag(u, t, d, { tas: 1, dev: [470, { head: ic ? .1 : .4, shN: ic ? 1.6 : .6, elN: ic ? 1.6 : .4, handN: 'fist' }, 0], ody: [900, -1, { head: -.3, shN: 1.0, elN: .5, handN: 'flat' }], tayfa: [1200, 3, -1] }); },
   kimse: (u, t, d) => { const gy = mag(u, t, d, { tas: 1, dev: [470, { head: .45, torso: .35 }, 0], ody: [900, -1, { head: -.3, shN: .3, elN: .9 }] }); dipinto(ctx, 'ΟΥΤΙΣ', 1030, gy - 420, 78, { col: DZ.ink, p: sm(.25, .7, u / d), align: 'left', seed: 4 }); },
   devrilir: (u, t, d) => { const q = sm(.1, .8, u / d); mag(u, t, d, { tas: 1, ates: .7, yat: q, dev: [470 + q * 290, { torso: .22 - q * .12, neck: .5 - q * .3, head: .35 }, 0], ody: [980, -1, { head: -.2 }], tayfa: [1200, 3, -1] }); },
-  haykiris_dev: (u, t, d) => { const q = u / d; mag(u, t, d, { tas: 1, ates: .5, kar: .3, dev: [560, { torso: -.1 + Math.sin(t * 6) * .08, head: -.3, mouthOpen: 1, mouthFlat: false, shN: .5, elN: 1.8, handN: 'fist' }, 1], tayfa: [1150 + q * 300, 4, 1], tayfaO: { sin: 1, kac: q * 60 }, ody: [1050 + q * 330, 1, { torso: .05, head: .2 }] }); },
+  haykiris_dev: (u, t, d) => { const q = u / d, kalk = sm(0, .3, q); mag(u, t, d, { tas: 1, ocakX: KZ.ocak, ates: .5, kar: .3, yat: 1 - kalk, dev: [1250 - kalk * 500, { torso: .1 - kalk * .2 + Math.sin(t * 6) * .06 * kalk, neck: .2, head: .3 - kalk * .55, mouthOpen: kalk, mouthFlat: false, shN: .15 * kalk, elN: 2.4 * kalk, shF: .1, elF: .5 * kalk, handN: 'fist', handF: 'fist' }, 1], tayfa: [1620 + q * 120, 4, 1], tayfaO: { sin: kalk, kac: q * 30 }, ody: [1500 + q * 300, 1, { torso: .05, head: .2 }],
+    son: gy => { if (q < .35) sirik([KZ.goz[0] + 22 + q * 500, KZ.goz[1] - q * 300], [KZ.goz[0] + 680 + q * 300, KZ.goz[1] + 16], 1 - q, t); } }); },
+  firlat: (u, t, d) => { const q = u / d; mag(u, t, d, { tas: 1, ocakX: KZ.ocak, ates: .5, kar: .3, dev: [750, { torso: -.05 + sm(.2, .5, q) * .25, head: -.25, mouthOpen: 1, mouthFlat: false, shN: 1.3 - sm(.25, .5, q) * 1.1, elN: 1.4 - sm(.25, .5, q) * .9, handN: 'flat' }, 1], tayfa: [1700, 4, 1], tayfaO: { sin: 1 },
+    son: gy => { const f = sm(.3, .75, q), x = 1000 + f * 650, y = 330 + f * f * 520; if (q < .3) return; ctx.save(); ctx.translate(x, y); ctx.rotate(.5 + f * 2.2); sirik([-300, 0], [300, 0], .4, t); ctx.restore(); } }); },
   kaptanyakin: (u, t, d) => mag(u, t, d, { tas: 1, ates: .5, kar: .25, ody: [960, -1, { head: -.1, torso: .05 }], tayfa: [1150, 3, -1] }),
   komsular: (u, t, d) => { const q = u / d, [map, L] = levha('L5b', u, d), [ax, ay, arx, ary, gy] = tasAgiz(map, L, 1); gece(.45);
     for (const [dx, ds, t0, i] of [[260, 5.4, .05, 0], [1500, 6.4, .2, 1], [1780, 4.6, .32, 2], [80, 4.2, .4, 3]]) { const c = sm(t0, t0 + .2, q) * (1 - sm(.78, .98, q)); if (c > 0) dzKontur(ctx, cc => dzKiklop(cc, dx + (dx < 900 ? -1 : 1) * (1 - c) * 500, gy - 48 * ds, ds, dx < 900 ? 1 : -1, t + i, { p: { torso: .06 + i * .03, neck: .12, head: (i % 2 ? .25 : -.05) + Math.sin(t * 1.3 + i) * .1, mouthOpen: .5, mouthFlat: false } }), '#D99A68', 3); } },
@@ -122,10 +151,11 @@ const SAHNE = {
 };
 function taslakDeniz(u, t, n, m) { ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H); gece(.35); dzDeniz(ctx, -300, W + 300, 560, 1, 50, t); // tek gemi karşı kıyıya, on bir geride
   for (let i = 0; i < m; i++) dzGemi(ctx, 1150 + (i % 4) * 190 + noise1(i * 2.1, 3) * 60, 600 + Math.floor(i / 4) * 55, .7, t + i, { kurekci: 3 }); dzDeniz(ctx, -300, W + 300, 760, 1, 60, t * 1.3); dzGemi(ctx, 900 - u * 110, 840, 2.2, t * 1.6, { kurekci: 4, dumen: true }); dzDeniz(ctx, -300, W + 300, 900, 2, 60, t * 1.4 + 2); }
-const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'koz', 'korucu']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
+const KAM = { koz_ates: [1.9, 1500, 860], koz_sirik: [1.55, 1300, 820], yurek: [1.3, 1150, 760], kaldir: [1, 960, 540], cevir: [1.45, 760, 730], cizirti: [2.1, 520, 640], firlat: [1, 960, 540] }; // sabit kadrajlı planlar: [yakınlık, odak x, y]
+const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'haykiris_dev']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
 const ODAK = { sorgu: [[620, 420], [980, 760]], magaraic: [[1050, 780], [420, 820]], kimse: [[1100, 560]], kirke: [[1330, 560], [1640, 620]], sarap: [[760, 600]], uyuyandev: [[850, 780]], esik: [[700, 560]], komsular: [[1500, 560]], adak: [[1000, 640]], cagri: [[1300, 420]], beddua: [[1300, 420], [500, 800]] };
 const ES = { kaya1: 'kordev', kaya2: 'kordev', yalvaris: 'haykir' };
-PLAN.forEach((p, i) => { if (p.sessiz) { const o = PLAN[i - 1]; p.sahne = { H11: 'denizgenis', Z01: 'boskurek', E03: 'koz' }[p.sonra] || o.sahne; p.u0 = p.sahne === o.sahne ? o.bit - o.bas : 0; p.ilk = o.ilk; } });
+PLAN.forEach((p, i) => { if (p.sessiz) { const o = PLAN[i - 1]; p.sahne = { H11: 'denizgenis', Z01: 'boskurek', E03: 'koz_sirik' }[p.sonra] || o.sahne; p.u0 = p.sahne === o.sahne ? o.bit - o.bas : 0; p.ilk = o.ilk; } });
 function renderAt(t) {
   let i = PLAN.findIndex(q => t < q.bit); if (i < 0) i = PLAN.length - 1; const p = PLAN[i], d = p.bit - p.bas, u = clamp(t - p.bas, 0, d) + (p.u0 || 0), k = ES[p.sahne] || p.sahne, fn = SAHNE[k];
   for (const x in OV) delete OV[x]; window.friezeFrame = bos; window.applyTexture = bos; window.FIG_T = t;
@@ -134,7 +164,7 @@ function renderAt(t) {
   window.friezeFrame = _ff; window.applyTexture = _at;
   // kamera: uzun planda 6–7 sn'de bir kesme (geniş ↔ yakın), her alt planda yavaş itiş; ardışık iki alt plan aynı ölçekte olmaz
   const ul = u - (p.u0 || 0), n = TEK.has(p.sahne) ? 1 : Math.max(1, Math.round(d / 6.5)), j = Math.min(n - 1, Math.floor(ul / d * n)), q = (ul - j * d / n) / (d / n), od = ODAK[k] || [[W * .5, H * .55]];
-  let z = 1 + q * .035, fx = W / 2, fy = H / 2; if (p.sessiz && !TEK.has(p.sahne)) { z = 1.35 + q * .08; [fx, fy] = od[0]; } else if (j % 2) { z = 1.5 + q * .06; [fx, fy] = od[(j >> 1) % od.length]; }
+  let z = 1 + q * .035, fx = W / 2, fy = H / 2; if (KAM[k]) { z = KAM[k][0] * (p.sessiz ? 1.25 : 1) + q * .05; fx = KAM[k][1]; fy = KAM[k][2]; } else if (p.sessiz && !TEK.has(p.sahne)) { z = 1.35 + q * .08; [fx, fy] = od[0]; } else if (j % 2) { z = 1.5 + q * .06; [fx, fy] = od[(j >> 1) % od.length]; }
   const w = W / z, h = H / z, x0 = clamp(fx - w / 2, 0, W - w), y0 = clamp(fy - h / 2, 0, H - h);
   baseT(ana); ana.drawImage(sc, x0 * RS, y0 * RS, w * RS, h * RS, 0, 0, W, H);
   friezeFrame(ana, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ana, .9);

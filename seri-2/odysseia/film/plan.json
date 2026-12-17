@@ -165,12 +165,30 @@
   },
   {
    "bas": 217.18,
-   "bit": 229.17,
+   "bit": 219.01,
    "ilk": "E01",
-   "son": "E03",
-   "sahne": "koz",
+   "son": "E01",
+   "sahne": "koz_ates",
    "kaynak": "L4 koyu",
-   "not": "sırık ucu kızarır"
+   "not": "ateş yakın; arkada sırtüstü dev"
+  },
+  {
+   "bas": 219.01,
+   "bit": 224.87,
+   "ilk": "E02",
+   "son": "E02",
+   "sahne": "koz_sirik",
+   "kaynak": "L4 koyu",
+   "not": "sırığın ucu közde kızarır"
+  },
+  {
+   "bas": 224.87,
+   "bit": 229.17,
+   "ilk": "E03",
+   "son": "E03",
+   "sahne": "yurek",
+   "kaynak": "L4 koyu",
+   "not": "kaptan adamlarına döner"
   },
   {
    "bas": 229.17,
@@ -181,21 +199,48 @@
   },
   {
    "bas": 231.17,
-   "bit": 245.66,
+   "bit": 235.63,
    "ilk": "E04",
-   "son": "E06",
-   "sahne": "korucu",
+   "son": "E04",
+   "sahne": "kaldir",
    "kaynak": "L4 koyu",
-   "not": "temas kadraj dışı, ışık ve ses"
+   "not": "dört adam kazığı devin başına taşır"
+  },
+  {
+   "bas": 235.63,
+   "bit": 241.88,
+   "ilk": "E05",
+   "son": "E05",
+   "sahne": "cevir",
+   "kaynak": "L4 koyu",
+   "not": "kaptan abanır ve çevirir; kıvılcım (üslupla, yara yok)"
+  },
+  {
+   "bas": 241.88,
+   "bit": 245.66,
+   "ilk": "E06",
+   "son": "E06",
+   "sahne": "cizirti",
+   "kaynak": "L4 koyu",
+   "not": "buhar; yakın"
   },
   {
    "bas": 245.66,
-   "bit": 253.34,
+   "bit": 250.74,
    "ilk": "E07",
-   "son": "E08",
+   "son": "E07",
    "sahne": "haykiris_dev",
    "kaynak": "L4",
-   "not": "kaçışan adamlar"
+   "not": "dev doğrulur, adamlar kaçışır"
+  },
+  {
+   "bas": 250.74,
+   "bit": 253.34,
+   "ilk": "E08",
+   "son": "E08",
+   "sahne": "firlat",
+   "kaynak": "L4",
+   "not": "dev kazığı fırlatır"
   },
   {
    "bas": 253.34,
