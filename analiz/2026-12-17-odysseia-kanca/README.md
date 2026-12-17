@@ -20,3 +20,17 @@ Animatikler `seri-2-plan` cd2d93c6 (`seri-2/motor/deneme/kanca.html`, v=F|B|G), 
 7. Hikâyenin ilk cümlesi "on iki gemi" derken karede 4 gemi; gece paleti gece okunmuyor (kaba animatik; üretimde düzelir).
 
 Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içindir, mutlak değil.
+
+## İkinci tur (v2, seri-2-plan f538d2d1; aynı gün)
+| Kanca | 19 yaş | 30 yaş | 45 yaş |
+|---|---|---|---|
+| **B′ v2** | 5,5 (5) | 8 (8) | 6,5 (6,5) |
+| G v2 | 4,5 (4) | 8 (7,5) | 6 (6) |
+
+İyileşme yarım puan: döngü durdu, kaba animatikte üçüncü tur yok. **Karar: kanca B′** ("On iki gemiyle gitti. Yalnız döndü. Bir cümle yüzünden. Hangi cümle? Peki bedelini neden kürektekiler ödedi?"); G ses kapısında ikinci çekim olarak dinlenir. Kalanlar üretim çizimine taşınır (`B_v2_uc_kare.jpg`, karede doğrulandı):
+1. **Tutma kavga okunuyor:** ortadaki adamın eli kaptanın başında, öteki kolu havada; soldaki direğe tutunuyor. Tutan iki kişi kaptanın kolunu ve gövdesini kavrar, serbest kol havada kalmaz.
+2. **Kalkık yumruk:** devin kolu yumruk, kaya elden kopuk havada: yumruk/selam okunur (hassasiyet). Kaya iki elle, başın üstünde, ele değerek taşınır; kol kayasız hiçbir karede kalkmaz.
+3. **Kör tek göz okunmuyor:** vazo profilinde göz açık duruyor; alın ortasında kapalı/yaralı tek göz ayrı çizilir (üslupla, yara yakın planı yok).
+4. **Boş kürek planı hâlâ soyut:** oturak çizgileri çit okunuyor; suda yüzen kürek mızrak okunabiliyor (eski bulgu, HASSASIYET'te var). Plan daha geniş kurulur: geminin tamamı, boş sıralar, yelken inik.
+5. **Kancadan hikâyeye geçiş yavaşlıyor** (45 yaş, iki sürümde): ilk hikâye cümlesi "Gece, sis içinde…" masal temposunda. İlk hikâye planı hareketle ve gerilimle açılır.
+6. Bağırma işareti (ses yayları) telefonda kayboluyor: ağız ve beden pozu taşımalı; sesli sürümde haykırış zaten duyulmayacak (sessiz plan), poz daha da önemli.
