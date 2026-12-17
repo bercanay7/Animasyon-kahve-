@@ -68,3 +68,4 @@ Merkezin sırası: F+, C, D+; A+ elendi.
 - **Çözüm (`haykir.js` v2):** el siperi tümüyle kalktı. Kaptan ön eliyle küpeşteye tutunup dışarı uzanıyor; ağız hep açık; tayfa geriye yaslanmış, iki eli kaptanın geriye uzanan kolunda (bilek ve dirsek), kollar gergin. Başka kol yok.
 - **D+ `kapak_D2.jpg`** yeni çizimle. **C `kapak_C.jpg` → C2:** haykıran profil (ağız açık, baş geride); gövde süre rozeti bölgesinden çekildi.
 - Yan yana `tum4.jpg` (F+, C2, D+); 168 px `onizleme4_168.jpg`.
+- **Rötuş (Neon ikinci okuma):** ağız "küçük çentik" okunuyordu: `hyBas` v3'te alt çene sakalla birlikte menteşeden aşağı dönüyor, ağız boşluğu açık renkli büyük bir V (C2'de koyu zeminde de seçiliyor). D+'da tayfanın kolları dirsekten kırıldı, eller bileği ve dirseği sarıyor (üç paralel çubuk "kürek/sopa" okunuyordu). `tum4.jpg` ve `onizleme4_168.jpg` yenilendi.

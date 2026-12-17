@@ -12,7 +12,8 @@ const Q = new URLSearchParams(location.search); let IMG;
 // Hareket: hazırlık (nefes) → doruk → çekişme; 4 sn'de iki bağırış, tayfada üç ritmik çekiş; tekne dalgayla sallanır, kıyı ağır kayar.
 function renderAt(t) {
   baseT(ctx); dzLevha(ctx, IMG, t, { kirp: DZ_L6.kirp, x0: 0, x1: -70, T: 4 }); ctx.fillStyle = 'rgba(170,92,52,.28)'; ctx.fillRect(0, 0, W, H);
-  const u = (t % 2) / 2, haz = Math.max(0, 1 - u / .18), dor = u < .18 ? 0 : Math.min(1, (u - .18) / .12) * (1 - Math.max(0, (u - .75) / .25) * .5);
+  const u = (t % 1.7) / 1.7, // döngü 1,7 sn: Neon 1 kare/sn örnekliyor, tam saniyelik döngü hep aynı faza düşer
+  haz = Math.max(0, 1 - u / .18), dor = u < .18 ? 0 : Math.min(1, (u - .18) / .12) * (1 - Math.max(0, (u - .75) / .25) * .5);
   const a = +(Q.get('a') ?? (dor - haz * .3)), cek = +(Q.get('cek') ?? (.5 + .5 * Math.sin(t * TAU * .75 - 1)));
   const sal = Math.sin(t * 1.6) * .012, yuk = Math.sin(t * 1.6 + .8) * 9;
   ctx.save(); ctx.translate(W / 2, 1000); ctx.rotate(sal); ctx.translate(-W / 2, -1000 + yuk);

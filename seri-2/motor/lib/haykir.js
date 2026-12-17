@@ -8,15 +8,20 @@ function _hyBlk(c, fn, lw = 6) { c.beginPath(); fn(); c.closePath(); c.lineJoin 
 function _hyKaz(c, fn, lw = 3.2, col = HY.kaz) { c.beginPath(); fn(); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.lineJoin = 'round'; c.stroke(); }
 // Profil baş (sağa bakar). o.agiz 0..1, o.pilos, o.sakal 'sivri'|'kisa', o.kas (kaş kalkıklığı 0..1)
 function hyBas(c, o = {}) {
-  const a = o.agiz ?? 1, alt = a * 46; // çene açılır
-  _hyBlk(c, () => { // kafatası + yüz profili + sakal
-    c.moveTo(-108, -20); c.bezierCurveTo(-120, -110, -50, -150, 20, -140); c.bezierCurveTo(70, -134, 98, -100, 100, -62); // kafa tası → alın
-    c.lineTo(110, -40); c.lineTo(108, -22); c.lineTo(146, 22); c.lineTo(112, 30); c.lineTo(118, 44);                      // kaş çıkıntısı, burun, burun altı, üst dudak
-    c.lineTo(68, 55); c.lineTo(112, 62 + alt); c.lineTo(108, 80 + alt);                                                    // ağız (içeri), alt dudak
-    if (o.sakal === 'kisa') { c.lineTo(100, 112 + alt); c.bezierCurveTo(60, 130 + alt, 10, 110 + alt * .6, -20, 70); }
-    else { c.lineTo(150, 150 + alt); c.bezierCurveTo(90, 150 + alt, 30, 120 + alt * .6, -20, 70); }                         // sivri sakal öne
-    c.bezierCurveTo(-60, 60, -100, 30, -108, -20);
+  const a = o.agiz ?? 1, alt = 0, ac = a * .62; // v3: alt çene (sakalla birlikte) menteşeden aşağı döner; ağız dış hattan okunan büyük V, içinden zemin görünür
+  _hyBlk(c, () => { // kafatası + yüz profili (üst dudakta biter; alt kenar ağız köşesinden enseye düz)
+    c.moveTo(-108, -20); c.bezierCurveTo(-120, -110, -50, -150, 20, -140); c.bezierCurveTo(70, -134, 98, -100, 100, -62);
+    c.lineTo(110, -40); c.lineTo(108, -22); c.lineTo(146, 22); c.lineTo(112, 30); c.lineTo(120, 46);
+    c.lineTo(30, 56); c.lineTo(-40, 62); c.bezierCurveTo(-84, 50, -104, 20, -108, -20);
   });
+  if (a > .05) { const tx = 30 + 84 * Math.cos(ac), ty = 58 + 84 * Math.sin(ac); c.fillStyle = o.agizRenk || '#D98A52'; c.strokeStyle = HY.kil; c.lineWidth = 5; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(121, 46); c.lineTo(30, 57); c.lineTo(tx, ty); c.closePath(); c.fill(); c.stroke(); }   // ağız boşluğu: açık renkli büyük V (arkadaki boyun ya da gövde siyahı boşluğu kapatmasın)
+  c.save(); c.translate(30, 58); c.rotate(ac); c.translate(-30, -58);          // alt çene + sakal (başın üstüne çizilir; menteşe ağız köşesinde)
+  _hyBlk(c, () => { c.moveTo(-52, 40); c.lineTo(30, 56); c.lineTo(114, 58); c.lineTo(112, 80);
+    if (o.sakal === 'kisa') { c.lineTo(100, 112); c.bezierCurveTo(60, 130, 0, 120, -52, 84); }
+    else { c.lineTo(150, 152); c.bezierCurveTo(90, 152, 20, 130, -52, 84); } });
+  _hyKaz(c, () => { c.moveTo(60, 74); c.lineTo(88, 122); c.moveTo(36, 80); c.lineTo(58, 126); c.moveTo(12, 80); c.lineTo(26, 114); }, 3);
+  c.restore();
   if (o.pilos) { _hyBlk(c, () => { c.moveTo(-122, -40); c.bezierCurveTo(-122, -130, -64, -180, -4, -186); c.bezierCurveTo(56, -180, 98, -130, 108, -70); c.bezierCurveTo(40, -92, -60, -80, -122, -40); });
     _hyKaz(c, () => { c.moveTo(-118, -44); c.bezierCurveTo(-60, -84, 40, -96, 106, -74); }, 9, HY.bant); }
   else _hyKaz(c, () => { for (let i = 0; i < 6; i++) { c.moveTo(-96 + i * 26, -92 - Math.sin(i * 1.3) * 16); c.quadraticCurveTo(-88 + i * 26, -112, -70 + i * 26, -104 - Math.sin(i * 1.3) * 12); } }, 3);
@@ -24,8 +29,7 @@ function hyBas(c, o = {}) {
   const k = (o.kas ?? 1) * 8;
   _hyKaz(c, () => { c.moveTo(52, -34); c.quadraticCurveTo(70, -48, 90, -32); c.quadraticCurveTo(70, -24, 52, -34); c.moveTo(46, -52 - k); c.quadraticCurveTo(70, -68 - k, 98, -52 - k * .5); }, 4);
   c.fillStyle = HY.kaz; c.beginPath(); c.arc(73, -34, 4.5, 0, TAU); c.fill();
-  if (a > .05) { c.fillStyle = '#C9703F'; c.beginPath(); c.moveTo(117, 45); c.lineTo(70, 56); c.lineTo(111, 62 + alt); c.closePath(); c.fill(); }
-  _hyKaz(c, () => { c.moveTo(-34, -20); c.quadraticCurveTo(-52, -4, -34, 18); c.moveTo(60, 70 + alt * .5); c.lineTo(88, 120 + alt); c.moveTo(36, 78 + alt * .4); c.lineTo(58, 124 + alt * .8); c.moveTo(12, 78); c.lineTo(26, 112 + alt * .5); }, 3); // kulak, sakal kazımaları
+  _hyKaz(c, () => { c.moveTo(-34, -20); c.quadraticCurveTo(-52, -4, -34, 18); }, 3); // kulak
 }
 // El: avuç + dört parmak kazıması. (x, y) merkez, r açı, k ölçek, kavra: parmaklar bir uzvu sarar
 function hyEl(c, x, y, r, k = 1, kavra = true) {
@@ -61,9 +65,9 @@ function dzHaykir(c, x, y, s, t, o = {}) {
   _hyKaz(c, () => { c.moveTo(40, -110); c.quadraticCurveTo(64, -150, 58, -195); }, 3);
   c.save(); c.translate(70, -240); c.rotate(-.5 - .12 * a + tit * 2); c.scale(1.12, 1.12); hyBas(c, { agiz: .6 + .4 * a, pilos: true, kas: .6 + .4 * a }); c.restore();
   c.restore();
-  _hyKol(c, [[-130, 0], [-290, 50], [bx, by]], 100, 66);                         // arka kol: dümdüz geriye, bilekten ve dirsekten kavranmış
-  if (n > 0) { _hyKol(c, [[-640 - cek * 34, 60], [bx - 30, by - 6]], 72, 60); hyEl(c, bx - 4, by, 1.5, 1.15);
-    _hyKol(c, [[-660 - cek * 34, 190], [-330, 78]], 70, 58); hyEl(c, -300, 66, 1.35, 1.1); }
+  _hyKol(c, [[-130, 0], [-270, 10], [bx, by]], 100, 66);                         // arka kol: dümdüz geriye, bilekten ve dirsekten kavranmış
+  if (n > 0) { _hyKol(c, [[-650 - cek * 34, 70], [-590, 200 + cek * 10], [bx - 20, by + 14]], 74, 58); hyEl(c, bx, by, 1.5, 1.2);          // üst kol aşağı, dirsek kırık, ön kol bileğe çıkar
+    _hyKol(c, [[-690 - cek * 34, 200], [-520, 300], [-330, 96]], 72, 56); hyEl(c, -305, 70, 1.3, 1.15); }        // ikinci kol alttan dolanır, dirseği kavrar
   const ex = 250 + a * 14, ey = ray - 26;                                         // ön el küpeştede
   _hyKol(c, [[150, 40], [300, 190], [ex, ey - 40]], 94, 64); hyEl(c, ex, ey, .1, 1.15);
   c.restore();
