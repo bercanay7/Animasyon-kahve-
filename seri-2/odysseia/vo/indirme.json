@@ -5,8 +5,290 @@
  "model": "eleven_v4",
  "not": "Bölüm başına tek çağrı, iki çekim (a, b). Ham mp3 depoya girmez; indirilen dosyalar oturumun scratchpad'inde, kalıcı kopya kullanıcının Drive arşivinde. Bağlayıcıda %50 indirim: ~0,50 kredi/karakter. İndirme bağlantıları süreli; yeniden indirmek için creative_get_flow_run_status(flow_id, session).",
  "cekimler": {
-  "okunus1": {"node": "DZUPUoFPaXr0i1r1ldXS", "session": ["Q9PHC6zITOVJQrLBBDeP"], "gen": ["BZZ2AueGSBRvZRtxKXXr"], "karakter": 400, "kredi": 201, "sure": [34.88]},
-  "s08": {"bolum": "8 Ad", "node": "9wzAWzuUGUMnlAIVetoK", "session": ["Z8i6av6H0g5Gw3YUoTRK", "tH0DNdRfQxbSx1QOP30H"], "gen": ["w9EI2DxVFF0y2PmMfhzW", "bqasxYCktPokgxgSe4kI"], "karakter": 1802, "kredi": 1806, "sure": [116.88, 115.68]}
+  "okunus1": {
+   "node": "DZUPUoFPaXr0i1r1ldXS",
+   "session": [
+    "Q9PHC6zITOVJQrLBBDeP"
+   ],
+   "gen": [
+    "BZZ2AueGSBRvZRtxKXXr"
+   ],
+   "karakter": 400,
+   "kredi": 201,
+   "sure": [
+    34.88
+   ]
+  },
+  "s08": {
+   "bolum": "8 Ad",
+   "node": "9wzAWzuUGUMnlAIVetoK",
+   "session": [
+    "Z8i6av6H0g5Gw3YUoTRK",
+    "tH0DNdRfQxbSx1QOP30H"
+   ],
+   "gen": [
+    "w9EI2DxVFF0y2PmMfhzW",
+    "bqasxYCktPokgxgSe4kI"
+   ],
+   "karakter": 1802,
+   "kredi": 1806,
+   "sure": [
+    116.88,
+    115.68
+   ]
+  },
+  "s00": {
+   "bolum": "Kanca",
+   "node": "kPIodoeBM5dtmcUtlbT8",
+   "session": [
+    "xWAzol5Sqdfxk57AjqOx",
+    "h9q8voG4j60Ib9CtIZog"
+   ],
+   "gen": [
+    "Ct9WCh6F9ERgauS4ulkr",
+    "LGjp8mo8p1xCqq4S9ctY"
+   ],
+   "karakter": 153,
+   "kredi": 152
+  },
+  "s01": {
+   "bolum": "1 Kal ya da git",
+   "node": "kvWPQBFb5YSctb5h4PVm",
+   "session": [
+    "FTBmz0qoxIhy317pTks4",
+    "mv4XDvfTYBeHwmR3beEB"
+   ],
+   "gen": [
+    "kV5JzVDg30PDPSTYp3aW",
+    "VUgb6Btrz1Yd91kzzpq6"
+   ],
+   "karakter": 907,
+   "kredi": 906
+  },
+  "s02": {
+   "bolum": "2 Gemi nerede",
+   "node": "14ESMSyMlJp6BmU0KFJc",
+   "session": [
+    "06cQ9kEdVmX73qa2erIK",
+    "f0HDz9XcEmPyKcy666GW"
+   ],
+   "gen": [
+    "YVhYtcsJ8MGHVb8TvOFu",
+    "ioUHn6I0gHdZRm54Ng7w"
+   ],
+   "karakter": 892,
+   "kredi": 892
+  },
+  "s03": {
+   "bolum": "3 Kazık",
+   "node": "ijuPNkz8R3cuOY8GduOK",
+   "session": [
+    "n2WBwUe96g2IRu2qMNqJ",
+    "jSyKreJm1k8tOlrarBDA"
+   ],
+   "gen": [
+    "BQ8PwKM1qjBKdpu5v5mF",
+    "wIDhh9V4MewNh9dzrMOX"
+   ],
+   "karakter": 694,
+   "kredi": 694
+  },
+  "s04": {
+   "bolum": "4 Şarap ve ad",
+   "node": "xkp6dTkmEYecoVj49rXq",
+   "session": [
+    "01dpm3f0PqV6gU8kWfEn",
+    "osujhYTURy8p1YG6vKpi"
+   ],
+   "gen": [
+    "oqtztFpmxYzJkxMU3kMq",
+    "T1RXSOGAR2LFXiXkeOSp"
+   ],
+   "karakter": 612,
+   "kredi": 612
+  },
+  "s05": {
+   "bolum": "5 Kor uç",
+   "node": "MorAYEN3nU9bxq1Yyjdu",
+   "session": [
+    "cElEuVV1KhUAsR1zElti",
+    "MQVtVqIy94d29sZtVjeU"
+   ],
+   "gen": [
+    "ZFS7s7o9jWqqoXZxmxbq",
+    "EtqHi7iv0vyI75bkk31x"
+   ],
+   "karakter": 539,
+   "kredi": 538
+  },
+  "s06": {
+   "bolum": "6 Kimse",
+   "node": "kCnvgYwpYo8Tfy6G7dd0",
+   "session": [
+    "5Vrc2NfUfO4DpiCFAIVA",
+    "Rw6qGU4fryPwvA0Woa1y"
+   ],
+   "gen": [
+    "SJCzaRX2m7arDAqKIFKW",
+    "6OOuY4LYppy0asjT92Aw"
+   ],
+   "karakter": 487,
+   "kredi": 486
+  },
+  "s07": {
+   "bolum": "7 Koçlar",
+   "node": "LL1fkZpoCg4Kf1a4Gw0H",
+   "session": [
+    "lIhH2uTkt7zsD54sSCFz",
+    "Cwo4c3s3V6WtiQMSVjtV"
+   ],
+   "gen": [
+    "r2Nyr8bK5wnGmnc39eHm",
+    "3RBtLrJR062JSxRlYr1Y"
+   ],
+   "karakter": 1249,
+   "kredi": 1248
+  },
+  "s09": {
+   "bolum": "9 Tulum",
+   "node": "6clRJEKHsxYzNFB19ybS",
+   "session": [
+    "oE1DaC6D7WneI8Ecw9D4",
+    "zhTkfEPrQZK9x8K1wPAS"
+   ],
+   "gen": [
+    "2zLseK0RxaKbhhgILsJx",
+    "jav9ZUNmIyaWDAhiJSxa"
+   ],
+   "karakter": 1060,
+   "kredi": 1060
+  },
+  "s10": {
+   "bolum": "10 Liman",
+   "node": "BmMXrCtNttMFilqAvYN2",
+   "session": [
+    "CbnQYcnqh3AC24v1chNN",
+    "DXp0yrLs8ww6hr4F3N7P"
+   ],
+   "gen": [
+    "G4qOTnhjnt6k2IrdsNOz",
+    "QZ3VFjSeIQrEXzfyRRtO"
+   ],
+   "karakter": 795,
+   "kredi": 794
+  },
+  "s11": {
+   "bolum": "11 Uyarı",
+   "node": "u7qHan9kYKjWOtZ0NtHw",
+   "session": [
+    "zh3zCCmKOmhYoXj8hn9r",
+    "zUr8kii6dwvKGXu9BgUN"
+   ],
+   "gen": [
+    "iT5VU5bzXwhtAecS1unu",
+    "1waV7TuEIWRh6I9VcYqX"
+   ],
+   "karakter": 394,
+   "kredi": 394
+  },
+  "s12": {
+   "bolum": "12 Şarkı",
+   "node": "m2Qn4gEe4MSHrFaygWpn",
+   "session": [
+    "EdjBP8hbJm2NORAgxTAr",
+    "2ebD3DPnVFFkf3eLNBgh"
+   ],
+   "gen": [
+    "f1RTM69JqRr9QDfyV3nQ",
+    "Nyglr7dqHxYGyjBCsmlO"
+   ],
+   "karakter": 762,
+   "kredi": 762
+  },
+  "s13": {
+   "bolum": "13 Boğaz",
+   "node": "uh9yRjwTDzBVIXylpfkJ",
+   "session": [
+    "6ryil5f1PFLwQrzwM1cz",
+    "npN7MpzNA7PNNbLVj0lc"
+   ],
+   "gen": [
+    "frJyIupOLxD1Js7uSlvK",
+    "N6ndKpSI8PkBDeA9ECIB"
+   ],
+   "karakter": 855,
+   "kredi": 854
+  },
+  "s14": {
+   "bolum": "14 Sığırlar",
+   "node": "GdPCLsgM83CDbSxYzlcm",
+   "session": [
+    "JaIosdcV0wT1Htq9Z0Ge",
+    "S7qO21EDxitn2bqXFFU7"
+   ],
+   "gen": [
+    "vlSGqqlw0BY53uELYpvJ",
+    "TSuaqLYeooJDk5RvLQ41"
+   ],
+   "karakter": 1042,
+   "kredi": 1042
+  },
+  "s15": {
+   "bolum": "15 Yıldırım",
+   "node": "ZW1l5iXk4NCS5Y9DcOgs",
+   "session": [
+    "lbzWofyEwxaKmPk2Hc4R",
+    "8vWtpQ54eFDW1gOkLr95"
+   ],
+   "gen": [
+    "yJLIwHOlcROuqb596KCN",
+    "SeGlv9c8g65o4DOFy3YJ"
+   ],
+   "karakter": 689,
+   "kredi": 688
+  },
+  "s16": {
+   "bolum": "Kapanış",
+   "node": "vxgK8MrFVsnqplKEK6l6",
+   "session": [
+    "k3Eyrt8HZIMyfwkgl2su",
+    "hxVcF91xoT0fgpAoDaJW"
+   ],
+   "gen": [
+    "dTc3tD7ar8cAvmncZdtc",
+    "Vug9BDwJNWlK0TEHwcKB"
+   ],
+   "karakter": 944,
+   "kredi": 944
+  },
+  "s17": {
+   "bolum": "Son",
+   "node": "8v5cNHqXM7IKeHvqCtS6",
+   "session": [
+    "Lyv7UuicMN3vQMaV8D98",
+    "iBvDO2c3tID8GwKBC465"
+   ],
+   "gen": [
+    "4CvuF5rQBL2C2UdXiW36",
+    "SNQIl2leULoSzUmMFoVd"
+   ],
+   "karakter": 93,
+   "kredi": 92
+  },
+  "kancaG": {
+   "bolum": "Kanca K-G (ikinci aday)",
+   "node": "PpLrujlgrMmAkGqyoQQI",
+   "session": [
+    "VOkQbEZ3oOVeFhUgNDRT",
+    "BYge4Rf7ymK4MPjH6tl0"
+   ],
+   "gen": [
+    "vHBt1Zn1QTvMlN7jDLAW",
+    "iPnnG0BYNWjy74hzxwVw"
+   ],
+   "karakter": 205,
+   "kredi": 206
+  }
  },
- "toplam_kredi": 2007
+ "toplam_kredi": 14371
 }
