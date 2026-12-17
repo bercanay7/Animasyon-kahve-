@@ -1,4 +1,4 @@
-# Odysseia senaryo kaynağı (taslak 2, 17 Aralık 2026; sert eleştiriden sonra yeniden yazım). Biçim: ID|oyun|kaynak|metin
+# Odysseia senaryo kaynağı (taslak 3, 17 Aralık 2026; kullanıcının okuması ve merkezin seçimleri işlendi: sürüm A, doruk genişledi, son cümle karar verene). Biçim: ID|oyun|kaynak|metin
 # Sürüm A: gerçek ad ilk kez haykırışta (H09). Sürüm B tools/kur.py ile üretilir (ad A02'de bir kez, sonra "Odysseus").
 # Tırnak içindeki her söz kaynaktan, kendi Türkçemizle. Kaynak: Homeros, Odysseia (kitap.dize). "Kimse" sözcüğü yalnız ad olarak geçer.
 K01|Kanca|9.159|On iki gemiyle gitti.
@@ -73,31 +73,39 @@ G05|7 Koçlar|9.432-435|Kendine sürünün en büyük koçunu ayırdı. Karnın�
 G06|7 Koçlar|9.436-438|Öylece sabahı beklediler. Gün ağarınca koçlar otlağa yürüdü.
 G07|7 Koçlar|9.440-443|Dev her birinin sırtını yokladı. Karınlarına bakmak aklına gelmedi.
 G08|7 Koçlar|9.444-445|En son büyük koç çıktı; yününün ve altındaki adamın yüküyle ağır ağır.
-G09|7 Koçlar|9.446-453|Dev onu durdurdu ve okşadı. Sen hep en önde giderdin, dedi; bugün neden sona kaldın? Sahibinin gözüne mi yanıyorsun?
-G10|7 Koçlar|9.461|Sonra bıraktı.
+G09|7 Koçlar|9.446-448|Dev onu durdurdu ve okşadı. Koçum, dedi; bugün neden en sona kaldın?
+G09b|7 Koçlar|9.449-452|Sen hep en önde giderdin. Otlağa ilk sen, ırmağa ilk sen; akşam ağıla ilk sen dönerdin.
+G09c|7 Koçlar|9.452-455|Sahibinin gözüne mi yanıyorsun? Onu bir alçak, şarapla aklımı çelip kör etti.
+G09d|7 Koçlar|9.456-457|Dilin olsa da söyleseydin: nerede saklanıyor?
+G10|7 Koçlar|9.461|Aradığı adam elinin bir karış altındaydı. Dev koçu bıraktı.
 G11|7 Koçlar|9.462-463|Dışarıdaydılar. Kaptan ve altı adam.
 G12|7 Koçlar|9.464-469|Koçları gemiye sürdüler. Gemidekiler dönmeyenlere ağlamaya başladı; kaptan kaşlarıyla susturdu.
 G13|7 Koçlar|9.471-472|Kürekçiler yerlerine oturdu. Kürekler suya indi. Kurtulmuşlardı.
 H01|8 Ad|9.473-474|Ama kaptan susmadı.
 H02|8 Ad|9.473-479|Bir bağırış uzaklığından deve seslendi: demek güçsüz bir adamın yoldaşlarını yememişsin, Kiklop. Zeus sana ödetti.
 H03|8 Ad|9.481-486|Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.
-H04|8 Ad|9.487-490|Kaptan gemiyi sırıkla itti. Kürekçiler can havliyle asıldı.
+H04|8 Ad|9.487-490|Kaptan gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar.
 H05|8 Ad|9.491-492|İki kat uzağa vardılar. Kaptan yeniden seslenmeye davrandı.
-H06|8 Ad|9.493-499|Adamları dört yandan yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.
-H07|8 Ad|9.500-501|Dinlemedi.
-H08|8 Ad|9.502-503|«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:
-H09|8 Ad|9.504-505|kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»
-H10|8 Ad||Bence bütün yolculuğun bedeli bu üç cümlede biçildi.
-H11|8 Ad|9.507-516|Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak. O hep iri yarı birini beklemişti.
-H12|8 Ad|9.526-527|Artık kime beddua edeceğini biliyordu. Babasına seslendi.
-H13|8 Ad|9.528-531|«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.
-H14|8 Ad|9.532-535|Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»
-H15|8 Ad|9.536|Poseidon duydu.
-H16|8 Ad|9.537-542|İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.
-H17|8 Ad|9.543-547|On bir geminin beklediği adaya döndüler.
-H18|8 Ad|9.550-553|Odysseus o büyük koçu Zeus'a kurban etti.
-H19|8 Ad|9.553-555|Zeus kurbana bakmadı.
-H20|8 Ad|9.565-566|Yola çıktılar; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.
+H06|8 Ad|9.493-496|Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık.
+H07|8 Ad|9.497-499|Sus. Sesini bir daha duyarsa başımızı da gemiyi de ezer.
+H08|8 Ad|9.500-501|Dinlemedi. Öfkeyle bağırdı:
+H09|8 Ad|9.502-503|«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:
+H10|8 Ad|9.504-505|kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»
+H11|8 Ad||Adını verdi. Babasının adını verdi. Evinin yerini verdi.
+H12|8 Ad||Bence bütün yolculuğun bedeli bu üç cümlede biçildi.
+H13|8 Ad|9.507-512|Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak.
+H14|8 Ad|9.513-516|O hep iri, güçlü birini beklemişti. Gelen ufak tefek bir adamdı; onu şarapla yenmişti.
+H15|8 Ad|9.517-521|Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.
+H16|8 Ad|9.522-525|Odysseus bir cümle daha etti: o gözü Poseidon bile iyileştiremez.
+H17|8 Ad|9.526-527|Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.
+H18|8 Ad|9.528-531|«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.
+H19|8 Ad|9.532-535|Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»
+H20|8 Ad|9.536|Poseidon duydu.
+H21|8 Ad|9.537-542|İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.
+H22|8 Ad|9.543-547|On bir geminin beklediği adaya döndüler.
+H23|8 Ad|9.550-553|Odysseus o büyük koçu Zeus'a kurban etti.
+H24|8 Ad|9.553-555|Zeus kurbana bakmadı.
+H25|8 Ad|9.565-566|Yola çıktılar; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.
 I01|9 Tulum|9.530; 10.1-2|Beddua "evine varmasın" demişti. Ama rüzgârların bekçisi Odysseus'u sevdi.
 I02|9 Tulum|10.14|Aiolos onları bir ay konuk etti.
 I03|9 Tulum|10.19-24|Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.
@@ -195,15 +203,12 @@ S08|Kapanış|8.550-555|Onu konuk eden kral sordu: adın ne?
 S09|Kapanış|9.19-21|Bu kez "Kimse" demedi. Adını söyledi. Sonra bütün bu olanları anlattı.
 S10|Kapanış|9.1-12.453|Hikâyeyi yalnız ondan biliyoruz. Uyuduğunu da, sustuğunu da, yoldaşlarına yandığını da o anlattı.
 S11|Kapanış||Peki küreği çekenler?
-S12|Kapanış|Adorno-Horkheimer 1944/1947|1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.
-S13|Kapanış|Adorno-Horkheimer 1944/1947|Bir sahnede duruyorlar. Sirenler.
-S14|Kapanış|12.178-196|Kaptan direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.
-S15|Kapanış|12.173-180|Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.
-S16|Kapanış|Adorno-Horkheimer 1944/1947|İki filozof burada bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.
-S17|Kapanış|12.160|Kimin duyacağına gemide tek kişi karar vermişti.
+S12|Kapanış|Adorno-Horkheimer 1944/1947 (sayfa atfı bekliyor)|1944'te, Kaliforniya'da sürgündeki iki Alman filozof, Adorno ve Horkheimer, bu hikâyede tek bir sahneye baktı: Sirenler.
+S13|Kapanış|Adorno-Horkheimer 1944/1947; 12.173-196|Orada bir iş bölümü gördüler: biri şarkıyı duyar, ötekiler duymadan çeker.
+S14|Kapanış|12.160|Kimin duyacağına gemide tek kişi karar vermişti.
 S18|Kapanış|13.19-22; 13.70-76|Kral ona bir gemi verdi. Kendi gemisini, kendi kürekçileriyle.
 S19|Kapanış|13.79-80|Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla.
 S20|Kapanış|13.116-119|Yabancı kürekçiler onu uyurken kucakladı ve İthaka'nın kumuna bıraktı.
 S21|Kapanış|13.187-190|Uyandı. Kendi toprağını tanımadı.
 S22|Kapanış|13.375-378|Evi yabancılarla doluydu.
-Z01|Son||Sen bu gemide hangisisin: direkteki mi, kürekteki mi?
+Z01|Son||Senin kararının bedelini kim ödüyor?

@@ -63,3 +63,20 @@ Kullanıcı seçimlerini Gemini'yle düşündü, gerekçeyi getirdi. Okuma kulla
   Bu okumayı zayıflatmaz, güçlendirir: iki uyarı ekranda olay olur. Bölüm 3'te (Helios) ise tayfa Odysseus'u oyla geçer (Eurylokhos, 12.278–297): iki bölüm birbirinin aynası.
 - **Hüküm riski:** gerekçenin dili ("egosantrik, bencil, yıkıcı", "bencilliğini keskinleştirmek") Odysseus'u mahkûm etmeye kayıyor. Bu, kullanıcının "siyah-beyaz" diye ettiği kurnazlık övgüsünün tersinden aynı şey. Bakış ilkesi: kötüyü anlamak aklamak değildir, anlatım hüküm vermez. Kaynağın dengesi de var: Odysseus kaçışı "ölümden kurtulduğumuza sevinerek, yoldaşlarımızın yasını tutarak" anlatır (9.565–566) ve sonraki duraklarda adamları için ağlar. **Öneri:** bedel asimetrisi tam ağırlıkla ve olayla verilir (altı ölü, iki uyarı, beddua, bütün tayfa); yargıyı izleyici verir. Son soru: "Seni izleyenlerin bedelini kim öder?" gibi, hüküm değil soru.
 - **Terim:** gerekçe "narsisizm" diyor. Kanalda klinik terim ne olduğu ve ne olmadığıyla birlikte geçer; burada Yunanca *hybris* hem kaynağın hem bağlamın sözü. Senaryoda "narsisizm" yok. Narkissos videosuyla bağ bitiş ekranında kurulabilir.
+
+## Tek video okuması (17 Aralık 2026; soruyu merkez sordu, cevaplar merkezden iletildi)
+Benim hazırladığım dört soru kullanıcıya ulaşmadı (diyalog kapandı; merkez kendi üç sorusunu sormuştu). Merkezin üç sorusunda tahmin üçünde de tuttu; kullanıcının kendi cümlesi yok.
+| Soru | Kullanıcının seçimi | Elenenler | Benim tahminimle |
+|---|---|---|---|
+| Tek başına kıyıya vuran adam için hüküm | **"Borcunu ödemeden döndü"**: hayatta kalan lider bedeli ödeyenleri arkasında bıraktı; dönüş zafer değil, ödenmemiş hesap | "on yıl onun cezasıydı", "tayfa da masum değil", "beddua belirledi" | 3 Aralık okumasıyla ("bedeli yanındakiler öder") aynı yön; benim "ana fikir" tahminim (a) bununla örtüşüyor |
+| Son 20 sn'de izleyiciye dönen soru | **karar verene baksın** ("Senin kararının bedelini kim ödüyor?" yönü) | kürek çekene ya da susamayana bakan soru | **tutmadı:** taslaktaki son cümlem ("direkteki mi, kürekteki mi?") izleyiciye iki rol sunuyordu. Düzeltildi |
+| En güçlü an | **adını haykırdığı an** (kurtulmuşken, tayfa yalvarırken; beddua) | | **tutmadı:** benim tek video tahminim Skylla'yı söylememesiydi. Kullanıcı 3 Aralık'taki seçiminde kaldı. Doruk genişletildi |
+- Ek (kullanıcı onayladı): **tayfanın payı sıfırlanmaz, liderinki daha ağır.** Tulum ve sığırlar olgu olarak gösterilir, sorumluluk aşağıya yıkılmaz.
+- **Dış kaynak (Gemini; okuma kullanıcınındır, olgular kaynakta sınanır):**
+  - "On yıl cezaydı" ucuz kefaret; on yıl ceza değil, enkaz. Hayatta kalmak erdem ya da zafer olarak okunmaz.
+  - "Beddua belirledi" ağırlığı dış kadere atar; beddua faturanın dili, neden haykırış.
+  - Kanca sonucu değil nedeni versin: "bir insan kendi zaferini tek cümleyle nasıl yok eder?"
+  - "Hikâyeyi yazan hayatta kalan": kaynakla tutuyor (IX–XII'yi Phaiaklara Odysseus kendisi anlatır, başka tanık yok). Tek cümleyle, sonda; "aslında yalan söylüyor" ters köşesi yok. Senaryoda S10.
+  - Olası kendi cümlesi (kullanıcı onaylamadı, aynen kullanılmaz): "Eve dönüş bir zafer değil, hayatta kalanın hikâyeyi yazma ayrıcalığı."
+- **Öğrenilen:** kullanıcı gözü olayın en görünür karar anında tutuyor (haykırış), daha ince ihaneti (Skylla'yı söylememek) değil; ve son soruyu güçlünün tarafına soruyor. Tahmin ederken "en açık karar anı" ve "karar veren özne" (eğilim 1, 3) öne alınır.
+- **Senaryoya işlenen:** sürüm A; doruk (8. oyun) 20'den 25 cümleye çıktı; dev ile koç konuşması açıldı; son cümle "Senin kararının bedelini kim ödüyor?" ve iki aday; "borcunu ödemedi" anlatıcı hükmü olarak yazılmadı, sayım ve görüntü taşıyor; "bence" bir kez (H12).

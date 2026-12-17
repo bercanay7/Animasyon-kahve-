@@ -23,20 +23,22 @@ Kaynak dosya `tools/senaryo_kaynak.txt` (ID|oyun|kaynak|metin); `python3 tools/k
 | Z01 mecaz ve suçlayıcı | "Sen bu gemide hangisisin: direkteki mi, kürekteki mi?" (aşağıda adaylar) |
 | Kaynağı aşan üç ifade | düzeltildi (`kaynak/DOGRULAMA.md`) |
 
-## Merkezin seçeceği yerler
-1. **Ad:** sürüm A (haykırışta) ya da B. A'da "kaptan" 8 oyun boyunca sürüyor; görüntüde pilos başlık onu taşır.
-2. **Kancanın ikinci sorusu (K04, S11'de yinelenir):**
-   - (a) "Peki küreği çekenler?" (taslakta; somut, okuyucu sahnesine bağlanır)
-   - (b) "Ve bedelini kim ödedi?" (başlık 2 seçilirse başlığı yineler)
-   - (c) "Ötekilerin hikâyesini kim anlattı?"
-3. **Son cümle (Z01):**
-   - (a) "Sen bu gemide hangisisin: direkteki mi, kürekteki mi?" (taslakta)
-   - (b) "Senin hikâyeni kim anlatacak: sen mi, kürekçilerin mi?"
-   - (c) "Eve tek başına dönen birine kahraman der misin?"
-4. **Süre:** on beş oyun ~16–17 dk. Aiolos (64 sn) ve Ölüler ülkesi (57 sn) bağımsız blok; çıkarılırsa ~14–15 dk. J01 "Bu yüzden" ve L01 bağları buna göre yeniden yazılır.
+## Taslak 3 (17 Aralık; kullanıcının okuması ve merkezin seçimleri)
+- 211 cümle, **13.121 karakter**, ~15,1 dk; sessiz planlarla ~16–17 dk. İki çekim ~26.200 kredi.
+- **Ad:** sürüm A (merkez). B dosyası duruyor.
+- **Doruk açıldı:** tayfanın yalvarışı iki cümle (9.493–499); ad, baba, ev üçlemesi; kâhinin sözü ve "ufak tefek bir adam" (9.507–516); devin çağrısı ve Odysseus'un ikinci sözü, "o gözü Poseidon bile iyileştiremez" (9.517–525); sonra beddua.
+- **Dev ile koç** (9.446–461): dört cümle; kör devin tek insani anı, "kurban dev" ters köşesine kaymadan (koça söylediği son söz de öç).
+- **Okuyucu bloğu iki cümle** (S12–S13) ve S14. Adorno–Horkheimer'in sayfa atfı doğrulanmadan seslendirilmez (merkez); doğrulanamazsa blok çıkar, künye açıklamaya gider.
+- **"Anlatan da hayatta kalan"** tek cümle, sonda (S10).
+- **Son cümle (karar verene):**
+  - (a) "Senin kararının bedelini kim ödüyor?" (taslakta; görüntü: boş kürek sıraları)
+  - (b) "Senin geminde kaç kürek boş?"
+  - (c) "Sen eve vardığında yanında kim kalmış olacak?"
+- **Kanca:** altı aday ve eleme `kanca_adaylari.md`'de; ikinci soru onunla birlikte belirlenir. Senaryoda şimdilik K-A duruyor.
+- **Süre:** Aiolos ve Ölüler ülkesi çıkarılabilir blok.
 
-## Kullanıcının okuması (bekleniyor)
-3 Aralık'taki seçimler işlendi (göz: adını haykıran Odysseus; rahatsız eden: bedeli yanındakiler öder). Tek video için dört kısa soru soruldu; cevap gelince kanca (K04) ve son cümle (Z01) ona göre yazılır, fark merkeze tek satırla bildirilir ve `seri-2/OKUMA_TAHMINLERI.md`'ye işlenir.
+## Kullanıcının okuması
+`seri-2/OKUMA_TAHMINLERI.md` "Tek video okuması": hüküm "borcunu ödemeden döndü" (anlatıcı söylemez; sayım ve görüntü taşır); son soru karar verene; en güçlü an haykırış; tayfanın payı sıfırlanmaz, liderinki daha ağır.
 
 ## Hassasiyet (metin)
 - Kör etme E04–E06: üslupla; görüntüde yara yakın planı yok.

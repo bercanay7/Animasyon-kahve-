@@ -1,0 +1,209 @@
+# Odysseia senaryo kaynağı (taslak 2, 17 Aralık 2026; sert eleştiriden sonra yeniden yazım). Biçim: ID|oyun|kaynak|metin
+# Sürüm A: gerçek ad ilk kez haykırışta (H09). Sürüm B tools/kur.py ile üretilir (ad A02'de bir kez, sonra "Odysseus").
+# Tırnak içindeki her söz kaynaktan, kendi Türkçemizle. Kaynak: Homeros, Odysseia (kitap.dize). "Kimse" sözcüğü yalnız ad olarak geçer.
+K01|Kanca|9.159|On iki gemiyle gitti.
+K02|Kanca|13.116-119; 12.417-419|Yalnız döndü.
+K03|Kanca||Neden?
+K04|Kanca||Peki küreği çekenler?
+A01|1 Kal ya da git|9.142-151|Gece, sis içinde, on iki gemi bir adaya yanaştı.
+A02|1 Kal ya da git|9.172-180|Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.
+A03|1 Kal ya da git|9.181-186|Kıyıda, defnelerin gölgesinde bir mağara vardı. Ağzı çok yüksekti.
+A04|1 Kal ya da git|9.193-197|Kaptan en iyi on iki adamını seçti. Yanına bir tulum şarap aldı.
+A05|1 Kal ya da git|9.216-223|Mağara boştu. Sepetler peynir doluydu; ağıllar kuzu ve oğlak.
+A06|1 Kal ya da git|9.224-227|Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.
+A07|1 Kal ya da git|9.228-229|Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.
+A08|1 Kal ya da git|9.228|Yıllar sonra bu hikâyeyi kendisi anlatacak ve şunu diyecek: dinlesem çok daha iyi olurdu.
+A09|1 Kal ya da git|9.231-233|Ateş yaktılar, peynir yediler, beklediler.
+A10|1 Kal ya da git|9.233-236|Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüden mağaranın dibine kaçıştılar.
+A11|1 Kal ya da git|9.187-192; 9.382-383|Bir Kikloptu: tek gözlü bir dev. Bir insandan çok, ormanlı bir dağ doruğuna benziyordu.
+A12|1 Kal ya da git|9.237-240|Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.
+A13|1 Kal ya da git|9.241-243|O kayayı yirmi iki araba yerinden oynatamazdı.
+B01|2 Gemi nerede|9.244-251|Dev koyunlarını sağdı. Sonra ateşi yaktı ve onları gördü.
+B02|2 Gemi nerede|9.252-255|Sordu: yabancılar, kimsiniz?
+B03|2 Gemi nerede|9.259-262|Kaptan cevap verdi: Troya'dan dönen Akhalarız. Rüzgârlar bizi yolumuzdan saptırdı.
+B04|2 Gemi nerede|9.266-271|Konuğuz, dedi. Konuğu Zeus korur.
+B05|2 Gemi nerede|9.273-278|Devin cevabı kısaydı: biz Kikloplar Zeus'u umursamayız.
+B06|2 Gemi nerede|9.279-280|Sonra bir şey daha sordu. Gemin nerede? Yakında mı, uzakta mı?
+B07|2 Gemi nerede|9.281-286|Kaptan tuzağı gördü ve yalan söyledi: gemimiz kayalarda parçalandı.
+B08|2 Gemi nerede|9.287-289|Dev cevap vermedi. Uzandı, iki adamı kavradı.
+B09|2 Gemi nerede|9.289-293|Onları yere çarptı. Sonra yedi; kemiklerine kadar.
+B10|2 Gemi nerede|9.294-295|Ötekiler ağlayarak Zeus'a yakardı. Ellerinden başka bir şey gelmiyordu.
+B11|2 Gemi nerede|9.296-298|Dev üstüne süt içti, koyunlarının arasına uzandı ve uyudu.
+B12|2 Gemi nerede|9.299-302|Kaptan kılıcına davrandı. Onu uykusunda, ciğerinden vurmayı düşündü.
+B13|2 Gemi nerede|9.302-305|Sonra durdu. Dev ölürse kayayı kim kaldıracaktı?
+B14|2 Gemi nerede|9.306|İnleyerek sabahı beklediler.
+C01|3 Kazık|9.307-311|Sabah dev ateşi yaktı, koyunlarını sağdı. Sonra iki adama daha uzandı.
+C02|3 Kazık|9.312-314|Sürüsünü dışarı çıkardı ve kayayı yerine koydu; bir sadağa kapağını takar gibi.
+C03|3 Kazık|9.316-317|Kaptan içeride sekiz adamla kaldı. Öç almanın yolunu arıyordu.
+C04|3 Kazık|9.319-324|Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar.
+C05|3 Kazık|9.325-328|Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.
+C06|3 Kazık|9.329-330|Kazığı gübrenin altına sakladılar.
+C07|3 Kazık|9.331-335|Sonra kura çektiler: kazığı kaptanla birlikte kim kaldıracak? Dört kişi çıktı.
+C08|3 Kazık|9.336-339|Akşam dev döndü. Bu kez koçları da içeri aldı.
+C09|3 Kazık|9.341-344|Koyunlarını sağdı. Sonra yine uzandı; iki adam daha.
+C10|3 Kazık|9.195; 9.344|Kaptan mağaraya on iki adamla girmişti. Altısı kaldı.
+D01|4 Şarap ve ad||Kazık hazırdı. Ama dev uyanıktı.
+D02|4 Şarap ve ad|9.345-346|Kaptan bir tas şarapla onun önüne çıktı.
+D03|4 Şarap ve ad|9.347-352|Al, dedi; insan etinin üstüne şarap iç. Gemimizde böyle bir içki vardı.
+D04|4 Şarap ve ad|9.208-211|Koyu, tatlı bir şaraptı; bir ölçüsüne yirmi ölçü su katılırdı. Dev sek içti.
+D05|4 Şarap ve ad|9.353-361|Çok beğendi. Bir tas daha istedi. Sonra bir daha. Üç kez içti.
+D06|4 Şarap ve ad|9.355-356|Ve sordu: adın ne? Söyle de sana bir konuk armağanı vereyim.
+D07|4 Şarap ve ad|9.364-367|Kaptan cevap verdi: «Adım Kimse. Annem, babam, bütün yoldaşlarım bana Kimse der.»
+D08|4 Şarap ve ad|9.369-370|Dev armağanını söyledi: «Kimse'yi en son yiyeceğim. Ötekileri ondan önce.»
+D09|4 Şarap ve ad|9.371-374|Sonra sırtüstü devrildi. Uyudu.
+E01|5 Kor uç|9.375-376|Ateş hâlâ yanıyordu.
+E02|5 Kor uç|9.375-379|Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.
+E03|5 Kor uç|9.376-377|Kaptan adamlarına yürek verdi: şimdi korkup geri çekilen olmasın.
+E04|5 Kor uç|9.380-383|Dört adam kazığı kaldırdı ve kor ucu devin tek gözüne dayadı.
+E05|5 Kor uç|9.383-388|Kaptan üstüne abandı ve çevirdi; bir gemi ustası kirişi matkapla nasıl delerse öyle.
+E06|5 Kor uç|9.391-394|Göz cızırdadı; kızgın bir balta suya sokulmuş gibi.
+E07|5 Kor uç|9.395-396|Dev öyle bir haykırdı ki kayalar çınladı. Adamlar dört yana kaçıştı.
+E08|5 Kor uç|9.396-398|Dev kazığı gözünden çekip fırlattı.
+F01|6 Kimse|9.399-402|Sonra komşularına seslendi. Öteki Kikloplar tepelerdeki mağaralarından koşup geldi.
+F02|6 Kimse|9.403-406|Kayanın dışından sordular: «Polyphemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?»
+F03|6 Kimse|9.408|Dev içeriden bağırdı: «Dostlar, Kimse beni öldürüyor! Hileyle; zorla değil.»
+F04|6 Kimse|9.410-412|Komşuları cevap verdi: sana dokunan yoksa hastasın demektir. Baban Poseidon'a dua et.
+F05|6 Kimse|9.413|Ve gittiler.
+F06|6 Kimse|9.413-414|Kaptan bunu anlatırken şöyle diyecek: yüreğim güldü.
+G01|7 Koçlar||Ama kaya hâlâ yerindeydi.
+G02|7 Koçlar|9.415-419|Dev inleyerek, el yordamıyla kayayı çekti ve eşiğe oturdu. Koyunların arasından sıvışmaya kalkanı yakalayacaktı.
+G03|7 Koçlar|9.425-426|Kaptan koçlara baktı. İri, kalın yünlü koçlar.
+G04|7 Koçlar|9.427-431|Onları söğüt dallarıyla üçer üçer bağladı. Ortadaki koçun karnına bir adam.
+G05|7 Koçlar|9.432-435|Kendine sürünün en büyük koçunu ayırdı. Karnının altına girdi, yüne iki eliyle yapıştı.
+G06|7 Koçlar|9.436-438|Öylece sabahı beklediler. Gün ağarınca koçlar otlağa yürüdü.
+G07|7 Koçlar|9.440-443|Dev her birinin sırtını yokladı. Karınlarına bakmak aklına gelmedi.
+G08|7 Koçlar|9.444-445|En son büyük koç çıktı; yününün ve altındaki adamın yüküyle ağır ağır.
+G09|7 Koçlar|9.446-453|Dev onu durdurdu ve okşadı. Sen hep en önde giderdin, dedi; bugün neden sona kaldın? Sahibinin gözüne mi yanıyorsun?
+G10|7 Koçlar|9.461|Sonra bıraktı.
+G11|7 Koçlar|9.462-463|Dışarıdaydılar. Kaptan ve altı adam.
+G12|7 Koçlar|9.464-469|Koçları gemiye sürdüler. Gemidekiler dönmeyenlere ağlamaya başladı; kaptan kaşlarıyla susturdu.
+G13|7 Koçlar|9.471-472|Kürekçiler yerlerine oturdu. Kürekler suya indi. Kurtulmuşlardı.
+H01|8 Ad|9.473-474|Ama kaptan susmadı.
+H02|8 Ad|9.473-479|Bir bağırış uzaklığından deve seslendi: demek güçsüz bir adamın yoldaşlarını yememişsin, Kiklop. Zeus sana ödetti.
+H03|8 Ad|9.481-486|Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.
+H04|8 Ad|9.487-490|Kaptan gemiyi sırıkla itti. Kürekçiler can havliyle asıldı.
+H05|8 Ad|9.491-492|İki kat uzağa vardılar. Kaptan yeniden seslenmeye davrandı.
+H06|8 Ad|9.493-499|Adamları dört yandan yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.
+H07|8 Ad|9.500-501|Dinlemedi.
+H08|8 Ad|9.502-503|«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:
+H09|8 Ad|9.504-505|kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»
+H10|8 Ad||Bence bütün yolculuğun bedeli bu üç cümlede biçildi.
+H11|8 Ad|9.507-516|Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak. O hep iri yarı birini beklemişti.
+H12|8 Ad|9.526-527|Artık kime beddua edeceğini biliyordu. Babasına seslendi.
+H13|8 Ad|9.528-531|«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.
+H14|8 Ad|9.532-535|Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»
+H15|8 Ad|9.536|Poseidon duydu.
+H16|8 Ad|9.537-542|İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.
+H17|8 Ad|9.543-547|On bir geminin beklediği adaya döndüler.
+H18|8 Ad|9.550-553|Odysseus o büyük koçu Zeus'a kurban etti.
+H19|8 Ad|9.553-555|Zeus kurbana bakmadı.
+H20|8 Ad|9.565-566|Yola çıktılar; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.
+I01|9 Tulum|9.530; 10.1-2|Beddua "evine varmasın" demişti. Ama rüzgârların bekçisi Odysseus'u sevdi.
+I02|9 Tulum|10.14|Aiolos onları bir ay konuk etti.
+I03|9 Tulum|10.19-24|Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.
+I04|9 Tulum|10.25-26|Dışarıda tek bir rüzgâr bıraktı: onları eve götürecek olanı.
+I05|9 Tulum|10.28; 10.32-33|Dokuz gün, dokuz gece gittiler. Odysseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.
+I06|9 Tulum|10.29-30|Onuncu gün İthaka göründü. Kıyıda ateş yakanlar seçiliyordu.
+I07|9 Tulum|10.31|Ve Odysseus uyuyakaldı.
+I08|9 Tulum|10.34-36|Adamları tuluma baktı. İçinde altın ve gümüş var sandılar.
+I09|9 Tulum|10.40-42|Aynı yolu biz de geldik, dediler; o eve hazineyle dönüyor, biz eli boş.
+I10|9 Tulum|10.47|Tulumu açtılar.
+I11|9 Tulum|10.47-49|Rüzgârların hepsi birden boşandı. Fırtına gemileri açığa savurdu. Adamlar ağlıyordu; İthaka arkada küçüldü.
+I12|9 Tulum|10.49-53|Odysseus uyandı. Kendini denize atmayı düşündü. Atmadı; başını örtüp güverteye yattı.
+I13|9 Tulum|10.59-69|Aiolos'a döndüler ve bir kez daha yardım istediler.
+I14|9 Tulum|10.72-75|Aiolos kovdu: tanrıların nefret ettiği adama yardım edemem.
+I15|9 Tulum|10.76-79|On iki gemi hâlâ tamdı. Ama artık rüzgâr yoktu.
+J01|10 Liman|10.78-80|Bu yüzden altı gün, altı gece kürek çektiler. Bitkin düştüler.
+J02|10 Liman|10.81; 10.87-94|Yedinci gün bir liman buldular. İki yanı dik yar, ağzı dar; içerisi çarşaf gibi.
+J03|10 Liman|10.91-93|On bir gemi içeri girdi ve yan yana bağlandı.
+J04|10 Liman|10.95-96|Odysseus kendi gemisini dışarıda, bir kayaya bağladı.
+J05|10 Liman||Nedenini hiç söylemedi.
+J06|10 Liman|10.100-102|Karaya üç adam yolladı.
+J07|10 Liman|10.112-116|Adamlar bir saraya vardı. İçeride dağ doruğu gibi bir kadın buldular; kocasını çağırdı. Kral gelir gelmez birini kaptı ve akşam yemeğine hazırladı.
+J08|10 Liman|10.117-120|Öteki ikisi gemilere kaçtı. Kral bağırdı; yarların üstü onun halkıyla doldu. İnsana değil, devlere benziyorlardı.
+J09|10 Liman|10.121-123|Kayalar yağdı. Gemiler çatırdadı, adamlar bağrıştı.
+J10|10 Liman|10.124|Sudakileri balık gibi zıpkınlayıp götürdüler.
+J11|10 Liman|10.126-129|Odysseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.
+J12|10 Liman|10.130-132|Tek gemi açık denize çıktı.
+J13|10 Liman|10.131-132|On iki gemiyle gelmişlerdi. Bir gemi kaldı.
+J14|10 Liman|10.133-134|Yola devam ettiler; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.
+L01|11 Uyarı|10.135-136|Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.
+L02|11 Uyarı|10.490-495|Ama önce, dedi, bir ölüye soracaksın: kâhin Teiresias'a.
+L03|11 Uyarı|11.23-36|Odysseus dünyanın kıyısında bir çukur kazdı. Kurban kesti; kan çukura aktı.
+L04|11 Uyarı|11.36-43|Ölüler kanın çevresine üşüştü: gelinler, delikanlılar, çok çekmiş yaşlılar, zırhı kanlı savaşçılar.
+L05|11 Uyarı|11.48-50|Odysseus kılıcıyla hepsini geri tuttu.
+L06|11 Uyarı|11.90-99|Sonunda Teiresias geldi. Kandan içti ve konuştu.
+L07|11 Uyarı|11.101-103|Poseidon sana öfkeli, dedi; oğlunu kör ettin.
+L08|11 Uyarı|11.104-105|Yine de dönebilirsiniz. Kendini ve adamlarını tutabilirsen.
+L09|11 Uyarı|11.106-110|Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.
+L10|11 Uyarı|11.112-113|Dokunursanız gemin de yoldaşların da yok olur.
+L11|11 Uyarı|11.113-115|Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.
+L12|11 Uyarı|9.534-535; 11.114-115|Kiklop'un bedduası; neredeyse kelimesi kelimesine. Ama bu kez bir şartı vardı.
+M01|12 Şarkı|12.39-46|Ama eve giden yol Sirenlerin önünden geçiyordu. Şarkılarını duyan evine dönemezdi; kıyıları kemik doluydu.
+M02|12 Şarkı|12.154-164|Odysseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.
+M03|12 Şarkı|12.173-177|Balmumu yoğurdu ve bütün kürekçilerin kulaklarını tıkadı.
+M04|12 Şarkı|12.49-52; 12.160|Kendi kulaklarını tıkamadı. Şarkıyı yalnız o duyacaktı.
+M05|12 Şarkı|12.178-179|Adamları onu elinden ayağından, ayakta, direğe bağladı.
+M06|12 Şarkı|12.184-191|Sirenler onu adıyla çağırdı: gel, ünlü Odysseus. Yeryüzünde olup biten her şeyi biliriz.
+M07|12 Şarkı|12.192-194|Odysseus kaşlarıyla işaret etti: çözün beni.
+M08|12 Şarkı|12.194-196|Kürekçiler şarkıyı duymuyordu. Eurylokhos ve bir adam daha kalktı; ipleri daha da sıktılar.
+M09|12 Şarkı|12.197-200|Küreklere asıldılar. Şarkı arkada kaldı.
+M10|12 Şarkı||O duydu. Onlar çekti. O gün ölen olmadı.
+N01|13 Boğaz|12.223-225|Ama Odysseus bir şeyi daha biliyordu ve onu söylemedi.
+N02|13 Boğaz|12.85-100; 12.234-236|Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, yarın oyuğunda, altı başlı Skylla.
+N03|13 Boğaz|12.108-110|Kirke açık konuşmuştu: Skylla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.
+N04|13 Boğaz|12.223-225|Odysseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.
+N05|13 Boğaz|12.226-233|Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Yara baktı, baktı. Skylla'yı göremedi.
+N06|13 Boğaz|12.234-244|Boğaza girdiler. Girdap denizi yuttu; dipteki kara kum göründü. Herkes oraya bakıyordu.
+N07|13 Boğaz|12.245-246|Skylla yukarıdan uzandı ve altı adamı kaptı. En güçlü altı kürekçiyi.
+N08|13 Boğaz|12.248-250|Havada çırpınırken Odysseus'un adını haykırdılar. Son kez.
+N09|13 Boğaz|12.258-259|Odysseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.
+P01|14 Sığırlar|12.260-266|Boğazdan çıkınca karşılarına bir ada çıktı. Kıyıdan sığır böğürtüleri geliyordu.
+P02|14 Sığırlar|12.266-276|Odysseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.
+P03|14 Sığırlar|12.278-293|Eurylokhos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.
+P04|14 Sığırlar|12.294-297|Ötekiler ona katıldı. Odysseus tek başına kaldı.
+P05|14 Sığırlar|12.298-304|Hepsine yemin ettirdi: sığırlara dokunmayacaksınız.
+P06|14 Sığırlar|12.312-326|Karaya çıktılar. O gece rüzgâr döndü ve bir ay boyunca hiç durmadı.
+P07|14 Sığırlar|12.329-332|Erzak bitti. Balık tuttular, kuş avladılar. Açlık karınlarını kemiriyordu.
+P08|14 Sığırlar|12.333-337|Odysseus tanrılara yakarmak için adanın içine yürüdü.
+P09|14 Sığırlar|12.338|Ve uyuyakaldı.
+P10|14 Sığırlar|12.339-342|Eurylokhos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.
+P11|14 Sığırlar|12.343-351|Sığırları keselim. Tanrı gemimizi batıracaksa, bir dalgada boğulmayı ıssız bir adada eriyip gitmeye yeğlerim.
+P12|14 Sığırlar|12.352-354|En iyi sığırları kestiler.
+P13|14 Sığırlar|12.366-373|Odysseus yağ kokusuyla uyandı. Tanrılara bağırdı: beni felaketim için uyuttunuz.
+P14|14 Sığırlar|12.394-396|Yüzülmüş deriler yerde süründü. Şişteki etler böğürdü.
+P15|14 Sığırlar|12.397-398|Adamlar altı gün yedi.
+R01|15 Yıldırım|12.377-383|Bu yüzden Helios Zeus'a gitti. Bedelini ödetmezsen, dedi, ölüler ülkesine iner, orada parlarım.
+R02|15 Yıldırım|12.385-388|Zeus söz verdi: gemilerini denizin ortasında yıldırımla parçalayacağım.
+R03|15 Yıldırım|12.399-402|Yedinci gün rüzgâr durdu. Denize açıldılar.
+R04|15 Yıldırım|12.403-406|Kara gözden kaybolunca geminin üstüne kapkara bir bulut çöktü.
+R05|15 Yıldırım|12.407-414|Rüzgâr direği kırdı. Direk dümencinin başına düştü.
+R06|15 Yıldırım|12.415-416|Sonra Zeus yıldırımını attı.
+R07|15 Yıldırım|12.416-417|Gemi olduğu yerde döndü. Kürekçiler denize döküldü.
+R08|15 Yıldırım|12.418-419|Dalgaların üstünde, geminin çevresinde, deniz kuşları gibi sürüklendiler.
+R09|15 Yıldırım|12.419|Sonra görünmez oldular.
+R10|15 Yıldırım|12.420-425|Odysseus omurgayı direğe bağladı ve ikisine sarıldı.
+R11|15 Yıldırım||On iki gemi. Bir gemi. Bir tahta.
+S01|Kapanış|12.447-449; 7.259|Ama ölmedi. Dalgalar onu bir adaya attı. Orada yedi yıl kaldı.
+S02|Kapanış|5.135-136; 5.151-158|Adanın tanrıçası ona ölümsüzlük önerdi. O her gün kıyıya oturup ağladı.
+S03|Kapanış|5.243-262; 7.261-266|Sekizinci yıl bir sal yaptı ve eve doğru açıldı.
+S04|Kapanış|5.278-290|On yedi gün gitti. On sekizinci gün Poseidon onu denizde gördü. Daha çekeceği var, dedi.
+S05|Kapanış|5.291-296; 5.365-370|Fırtına salı dağıttı.
+S06|Kapanış|5.388-390|İki gün, iki gece yüzdü.
+S07|Kapanış|5.451-457; 6.127-129|Ve denizden bir adam çıktı. Çıplak, tuz içinde, yapayalnız.
+S08|Kapanış|8.550-555|Onu konuk eden kral sordu: adın ne?
+S09|Kapanış|9.19-21|Bu kez "Kimse" demedi. Adını söyledi. Sonra bütün bu olanları anlattı.
+S10|Kapanış|9.1-12.453|Hikâyeyi yalnız ondan biliyoruz. Uyuduğunu da, sustuğunu da, yoldaşlarına yandığını da o anlattı.
+S11|Kapanış||Peki küreği çekenler?
+S12|Kapanış|Adorno-Horkheimer 1944/1947|1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.
+S13|Kapanış|Adorno-Horkheimer 1944/1947|Bir sahnede duruyorlar. Sirenler.
+S14|Kapanış|12.178-196|Kaptan direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.
+S15|Kapanış|12.173-180|Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.
+S16|Kapanış|Adorno-Horkheimer 1944/1947|İki filozof burada bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.
+S17|Kapanış|12.160|Kimin duyacağına gemide tek kişi karar vermişti.
+S18|Kapanış|13.19-22; 13.70-76|Kral ona bir gemi verdi. Kendi gemisini, kendi kürekçileriyle.
+S19|Kapanış|13.79-80|Odysseus yolda uyudu; ölüme benzeyen derin bir uykuyla.
+S20|Kapanış|13.116-119|Yabancı kürekçiler onu uyurken kucakladı ve İthaka'nın kumuna bıraktı.
+S21|Kapanış|13.187-190|Uyandı. Kendi toprağını tanımadı.
+S22|Kapanış|13.375-378|Evi yabancılarla doluydu.
+Z01|Son||Sen bu gemide hangisisin: direkteki mi, kürekteki mi?

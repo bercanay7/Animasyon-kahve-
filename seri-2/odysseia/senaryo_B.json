@@ -582,16 +582,40 @@
    "id": "G09",
    "bolum": "7 Koçlar",
    "soru": null,
-   "tts": "Dev onu durdurdu ve okşadı. Sen hep en önde giderdin, dedi; bugün neden sona kaldın? Sahibinin gözüne mi yanıyorsun?",
-   "alt": "Dev onu durdurdu ve okşadı. Sen hep en önde giderdin, dedi; bugün neden sona kaldın? Sahibinin gözüne mi yanıyorsun?",
-   "kaynak": "9.446-453"
+   "tts": "Dev onu durdurdu ve okşadı. Koçum, dedi; bugün neden en sona kaldın?",
+   "alt": "Dev onu durdurdu ve okşadı. Koçum, dedi; bugün neden en sona kaldın?",
+   "kaynak": "9.446-448"
+  },
+  {
+   "id": "G09b",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Sen hep en önde giderdin. Otlağa ilk sen, ırmağa ilk sen; akşam ağıla ilk sen dönerdin.",
+   "alt": "Sen hep en önde giderdin. Otlağa ilk sen, ırmağa ilk sen; akşam ağıla ilk sen dönerdin.",
+   "kaynak": "9.449-452"
+  },
+  {
+   "id": "G09c",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Sahibinin gözüne mi yanıyorsun? Onu bir alçak, şarapla aklımı çelip kör etti.",
+   "alt": "Sahibinin gözüne mi yanıyorsun? Onu bir alçak, şarapla aklımı çelip kör etti.",
+   "kaynak": "9.452-455"
+  },
+  {
+   "id": "G09d",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Dilin olsa da söyleseydin: nerede saklanıyor?",
+   "alt": "Dilin olsa da söyleseydin: nerede saklanıyor?",
+   "kaynak": "9.456-457"
   },
   {
    "id": "G10",
    "bolum": "7 Koçlar",
    "soru": null,
-   "tts": "Sonra bıraktı.",
-   "alt": "Sonra bıraktı.",
+   "tts": "Aradığı adam elinin bir karış altındaydı. Dev koçu bıraktı.",
+   "alt": "Aradığı adam elinin bir karış altındaydı. Dev koçu bıraktı.",
    "kaynak": "9.461"
   },
   {
@@ -646,8 +670,8 @@
    "id": "H04",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Odysseus gemiyi sırıkla itti. Kürekçiler can havliyle asıldı.",
-   "alt": "Odysseus gemiyi sırıkla itti. Kürekçiler can havliyle asıldı.",
+   "tts": "Odysseus gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar.",
+   "alt": "Odysseus gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar.",
    "kaynak": "9.487-490"
   },
   {
@@ -662,20 +686,28 @@
    "id": "H06",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Adamları dört yandan yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.",
-   "alt": "Adamları dört yandan yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.",
-   "kaynak": "9.493-499"
+   "tts": "Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık.",
+   "alt": "Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık.",
+   "kaynak": "9.493-496"
   },
   {
    "id": "H07",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Dinlemedi.",
-   "alt": "Dinlemedi.",
-   "kaynak": "9.500-501"
+   "tts": "Sus. Sesini bir daha duyarsa başımızı da gemiyi de ezer.",
+   "alt": "Sus. Sesini bir daha duyarsa başımızı da gemiyi de ezer.",
+   "kaynak": "9.497-499"
   },
   {
    "id": "H08",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Dinlemedi. Öfkeyle bağırdı:",
+   "alt": "Dinlemedi. Öfkeyle bağırdı:",
+   "kaynak": "9.500-501"
+  },
+  {
+   "id": "H09",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:",
@@ -683,7 +715,7 @@
    "kaynak": "9.502-503"
   },
   {
-   "id": "H09",
+   "id": "H10",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»",
@@ -691,7 +723,15 @@
    "kaynak": "9.504-505"
   },
   {
-   "id": "H10",
+   "id": "H11",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Adını verdi. Babasının adını verdi. Evinin yerini verdi.",
+   "alt": "Adını verdi. Babasının adını verdi. Evinin yerini verdi.",
+   "kaynak": ""
+  },
+  {
+   "id": "H12",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Bence bütün yolculuğun bedeli bu üç cümlede biçildi.",
@@ -699,23 +739,47 @@
    "kaynak": ""
   },
   {
-   "id": "H11",
+   "id": "H13",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak. O hep iri yarı birini beklemişti.",
-   "alt": "Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak. O hep iri yarı birini beklemişti.",
-   "kaynak": "9.507-516"
+   "tts": "Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak.",
+   "alt": "Dev inledi. Bir kâhin yıllar önce söylemişti: gözünü Odysseus adında biri alacak.",
+   "kaynak": "9.507-512"
   },
   {
-   "id": "H12",
+   "id": "H14",
    "bolum": "8 Ad",
    "soru": null,
-   "tts": "Artık kime beddua edeceğini biliyordu. Babasına seslendi.",
-   "alt": "Artık kime beddua edeceğini biliyordu. Babasına seslendi.",
+   "tts": "O hep iri, güçlü birini beklemişti. Gelen ufak tefek bir adamdı; onu şarapla yenmişti.",
+   "alt": "O hep iri, güçlü birini beklemişti. Gelen ufak tefek bir adamdı; onu şarapla yenmişti.",
+   "kaynak": "9.513-516"
+  },
+  {
+   "id": "H15",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
+   "alt": "Dev seslendi: gel Odysseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.",
+   "kaynak": "9.517-521"
+  },
+  {
+   "id": "H16",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Odysseus bir cümle daha etti: o gözü Poseidon bile iyileştiremez.",
+   "alt": "Odysseus bir cümle daha etti: o gözü Poseidon bile iyileştiremez.",
+   "kaynak": "9.522-525"
+  },
+  {
+   "id": "H17",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.",
+   "alt": "Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.",
    "kaynak": "9.526-527"
   },
   {
-   "id": "H13",
+   "id": "H18",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.",
@@ -723,7 +787,7 @@
    "kaynak": "9.528-531"
   },
   {
-   "id": "H14",
+   "id": "H19",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»",
@@ -731,7 +795,7 @@
    "kaynak": "9.532-535"
   },
   {
-   "id": "H15",
+   "id": "H20",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Poseidon duydu.",
@@ -739,7 +803,7 @@
    "kaynak": "9.536"
   },
   {
-   "id": "H16",
+   "id": "H21",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.",
@@ -747,7 +811,7 @@
    "kaynak": "9.537-542"
   },
   {
-   "id": "H17",
+   "id": "H22",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "On bir geminin beklediği adaya döndüler.",
@@ -755,7 +819,7 @@
    "kaynak": "9.543-547"
   },
   {
-   "id": "H18",
+   "id": "H23",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Odysseus o büyük koçu Zeus'a kurban etti.",
@@ -763,7 +827,7 @@
    "kaynak": "9.550-553"
   },
   {
-   "id": "H19",
+   "id": "H24",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Zeus kurbana bakmadı.",
@@ -771,7 +835,7 @@
    "kaynak": "9.553-555"
   },
   {
-   "id": "H20",
+   "id": "H25",
    "bolum": "8 Ad",
    "soru": null,
    "tts": "Yola çıktılar; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.",
@@ -1558,44 +1622,20 @@
    "id": "S12",
    "bolum": "Kapanış",
    "soru": null,
-   "tts": "1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.",
-   "alt": "1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.",
-   "kaynak": "Adorno-Horkheimer 1944/1947"
+   "tts": "1944'te, Kaliforniya'da sürgündeki iki Alman filozof, Adorno ve Horkheimer, bu hikâyede tek bir sahneye baktı: Sirenler.",
+   "alt": "1944'te, Kaliforniya'da sürgündeki iki Alman filozof, Adorno ve Horkheimer, bu hikâyede tek bir sahneye baktı: Sirenler.",
+   "kaynak": "Adorno-Horkheimer 1944/1947 (sayfa atfı bekliyor)"
   },
   {
    "id": "S13",
    "bolum": "Kapanış",
    "soru": null,
-   "tts": "Bir sahnede duruyorlar. Sirenler.",
-   "alt": "Bir sahnede duruyorlar. Sirenler.",
-   "kaynak": "Adorno-Horkheimer 1944/1947"
+   "tts": "Orada bir iş bölümü gördüler: biri şarkıyı duyar, ötekiler duymadan çeker.",
+   "alt": "Orada bir iş bölümü gördüler: biri şarkıyı duyar, ötekiler duymadan çeker.",
+   "kaynak": "Adorno-Horkheimer 1944/1947; 12.173-196"
   },
   {
    "id": "S14",
-   "bolum": "Kapanış",
-   "soru": null,
-   "tts": "Odysseus direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.",
-   "alt": "Odysseus direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.",
-   "kaynak": "12.178-196"
-  },
-  {
-   "id": "S15",
-   "bolum": "Kapanış",
-   "soru": null,
-   "tts": "Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.",
-   "alt": "Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.",
-   "kaynak": "12.173-180"
-  },
-  {
-   "id": "S16",
-   "bolum": "Kapanış",
-   "soru": null,
-   "tts": "İki filozof burada bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.",
-   "alt": "İki filozof burada bir iş bölümü gördü: biri şarkıyı duyar, ötekiler duymadan çeker.",
-   "kaynak": "Adorno-Horkheimer 1944/1947"
-  },
-  {
-   "id": "S17",
    "bolum": "Kapanış",
    "soru": null,
    "tts": "Kimin duyacağına gemide tek kişi karar vermişti.",
@@ -1646,8 +1686,8 @@
    "id": "Z01",
    "bolum": "Son",
    "soru": null,
-   "tts": "Sen bu gemide hangisisin: direkteki mi, kürekteki mi?",
-   "alt": "Sen bu gemide hangisisin: direkteki mi, kürekteki mi?",
+   "tts": "Senin kararının bedelini kim ödüyor?",
+   "alt": "Senin kararının bedelini kim ödüyor?",
    "kaynak": ""
   }
  ],
