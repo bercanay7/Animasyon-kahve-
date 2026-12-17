@@ -181,3 +181,8 @@ Bölüm sohbetleri motoru buradan kopyalar; ortak dosyalara (`filozoflar/.../lib
 - `lib/liman.js`: `dzLaiDev(c, x, y, s, dir, t, {kal, at, son})`: kör dev çiziminden türetilir (`kdBas` `goz: false` ile sıradan göz); `laiKaya`. `figure()` iskeletiyle ilk deneme bırakıldı: kollar kayasız kalkıyordu, kaya elden kopuktu.
 - Deneme: `deneme/liman.html?t=` (tek geçiş 8,6 sn, L8): on bir gemi içeride, biri dışarıda halatla bağlı → altı dev kayalıkların ardından yükselir, her biri kendi evresinde kaya kaldırıp atar → gemiler karışık sırayla yan yatıp batar, gökteki sayaç onlarla söner → halat kesilir, tek gemi sola çıkar. Kareler `deneme/kareler/liman_v1.jpg`.
 - Bilinen: devler küçük ekranda üst kenara yakın ve sayaçla aynı bantta; batan gemilerde adam yok ("balık gibi zıpkınladılar" 10.124 gösterilmiyor: bilerek, üslup); son karede dışarıdaki gemi kadrajdan çıkmış; karaya yollanan üç adam ve kral yok (senaryoda da tek cümle).
+
+## Kirke üslup karesi (17 Aralık)
+- `lib/kirke.js`: `dzKirke(c, x, y, s, t, {isaret})`, `krBas`: ilk kadın figürü, elle çizim; sola bakar. Baş açık, saç örgülü ve bantlı, ensede topuz; uzun peplos, omuz iğneleri, kuşak; arka elde düz değnek (ucu yerde); ön kol dirsekten bükük, işaret parmağıyla ufku gösterir.
+- Deneme: `deneme/kirke.html`; kare `deneme/kareler/kirke_uslup.jpg`.
+- Kendi taramam: başörtüsü okuması yok (saç ve topuz görünür); değnek tek düz çizgi (haç, hilal yok); kol omuz hizasının altında ve bükük (selam yok); ten rengi farkı yok (tek teknik). Açık soru: Kirke kaynakta tanrıçadır (10.136 "δεινὴ θεός"); senaryo "büyücü" der. Kanalın kuralı tanrıyı ışıkla gösterir (Poseidon, Zeus, Helios burada öyle); Sirenler figürle çizildi. Kirke'nin figürle çizilmesi merkezin kararı.
