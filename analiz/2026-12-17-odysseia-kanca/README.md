@@ -38,3 +38,6 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 ## Haykırış sahnesi (motor, 17 Aralık)
 - v1 (`neon_haykir_v1.md`): 5 / 6 / 6,5. Düz el yanağın yanında: siper %60, dua/tekbir çağrışımı (HASSASIYET'e girdi); tutma %45.
 - v2 (`neon_haykir_v2.md`): el kalktı, jest riski %0; tutma %65. Neon'un "donuk" hükmü ölçüm hatası: 2 sn'lik döngü 1 kare/sn örneklemede hep aynı faza düştü (karede hareket var). Ders: Neon'a giden döngü tam saniyenin katı olmaz. Kalan iki gerçek bulgu: ağız küçük çentik okunuyor; üç paralel düz kol kürek/sopa okunuyor.
+
+## Kör dev ve kaya sahnesi (motor, 17 Aralık)
+- v1 (`neon_kordev_v1.md`): 5 / 5,5 / 6. Geçen: kaya elde, dev ölçeği, gemi kurtuldu, jest riski yok. Kalan: gemi bütün sahnede denizden kopuk; sırtta kopuk uzuv gibi çıkıntı; atış sonrası kollar (yüz önünde iki yumruk, ters-V); göz "kanıyor" okunuyor ama "kör" ve "tek göz" okunmuyor; 2–3. sn donuk.
