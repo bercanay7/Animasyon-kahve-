@@ -45,4 +45,26 @@ Kanca sorusunun cevabı 7. dakikada veriliyor ve sonraki 9 dakika anlatıcısız
 - K05 "kürektekiler": kanca görüntüsü kürekçi göstermeli (G13'e kadar ekranda kürek yok).
 
 ## Hükmüm (taslak 4'e işlenirken doldurulur)
-Aşağıda, işlenen ve işlenmeyen her bulgu gerekçesiyle.
+Taslak 4 (`tools/senaryo_kaynak.txt`; önceki `tools/taslak3.txt`). 204 cümle, 12.549 karakter, ~14,4 dk (taslak 3: 213 / 13.1 bin / ~15,1 dk).
+
+| Bulgu | Hüküm | Yapılan |
+|---|---|---|
+| H25→I01 çıkış noktası; beddua listesi ve sayım | **kabul, biçimi benden** | H26 "On iki gemi hâlâ tamdı. Yoldaşları hâlâ yanındaydı." Ayrı bir "dört madde" sayımı yazmadım (alıntı zaten liste; ikinci kez saymak tekrar). Maddeler yankıyla düşüyor: J13 gemiler, N10 ve R11 yoldaşlar, S18 "başkasının gemisi", S22 "evinde de dert". "Beddua tuttu" cümlesi yok: kullanıcının çizgisi (beddua faturanın dili, neden haykırış) |
+| K05'in cevabı filmde yok | **kabul** | H20c "Bedduada tek ad vardı: onunki. Ödeyecek olanlar yoldaşlarıydı." |
+| H12 yeri ve "üç cümle" | **kabul** | H20b, bedduadan sonra: "Bence yolculuğun bedeli o tek cümlede biçildi." |
+| Kâhin araya giriyor | **kabul** | H13 tek cümle, H14 çıktı |
+| Felaketin görünür nedeni tayfa | **kabul** | I08 "İçinde ne olduğunu bilmiyorlardı"; uyku üçlemesi (I07, P09, S19) yerinde. Tayfanın payı silinmedi (kullanıcının eki): tulumu açan ve sığırı kesen yine onlar |
+| C tekrar | kabul | C02 benzetmesi, C09 çıktı; "koçları da içeri aldı" kaldı (koç oyununun tohumu) |
+| A betimleme, 0:30 | kabul | A03–A04 birleşti; yalvarış ~0:30'dan ~0:27'ye |
+| L rapor tonu | kabul | 12 → 9 cümle, ~44 sn; ölüler listesi çıktı |
+| S kapanış uzun | kabul | Kalypso çıktı; kapanış 87 → ~67 sn; S12 tek cümle; S11b eklendi; Z00 kanca yankısı; Z01 (a) |
+| Sayımsız 4,5 dk | kabul | N10 "Altı kürek boş kaldı." |
+| "yar", "kimse", "Koçum", "kazık", "Tanrı", "kurban", "dua et" | kabul | hepsi değişti; "kazık" 7 → 2 |
+| H02, H05, H07, G04, G09c, M05, M08, B01, A10, R02, L08, P13, S18, S22, I01–I02, J07–J08, P06–P07 | kabul | önerilen yönde yeniden yazıldı |
+| F03 şakası Türkçede çalışmıyor | kısmen | F04 "Komşuları şöyle anladı: ona dokunan yok." F03 alıntı olduğu için değişmedi |
+| I12 "denize atmayı düşündü" | kabul | "Ölmeyi düşündü. Vazgeçti" |
+| "kaptan" 30 kez | **işlenmedi** | gizli özneye çevirmek tek tek kulakla yapılacak iş; ses kapısından önce ayrı geçiş |
+| C02 "sadağa", S06, A09 | — | C02 çıktı; S06 ve A09 kısa oldukları için kaldı |
+| TTS ad okunuşları | **açık** | ses kapısında denenecek (kredi): Eurylokhos, Aiolos, Teiresias, Polyphemos, Skylla, Laertes, Akhalarız |
+| K05 görüntüsü kürekçi göstermeli | kabul | zaten kanca planı (boş kürek sıraları); üretim planında |
+| Adorno sayfa atfı | **açık** | doğrulanmazsa S12 çıkar; S11–S11b–S14 onsuz da duruyor |
