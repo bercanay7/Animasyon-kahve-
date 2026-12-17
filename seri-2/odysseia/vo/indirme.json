@@ -3,7 +3,7 @@
  "voice": "Emrullah",
  "voice_id": "DpEiQMnL9WxMsymCsjPY",
  "model": "eleven_v4",
- "not": "Bölüm başına tek çağrı, iki çekim (a, b). Ham mp3 depoya girmez; indirilen dosyalar oturumun scratchpad'inde, kalıcı kopya kullanıcının Drive arşivinde. Bağlayıcıda %50 indirim: ~0,50 kredi/karakter. İndirme bağlantıları süreli; yeniden indirmek için creative_get_flow_run_status(flow_id, session).",
+ "not": "Bölüm başına tek çağrı, iki çekim (a, b). Çekimler vo/sNN_a.mp3, sNN_b.mp3, kg_a.mp3, kg_b.mp3 (özgün 128 kbps mono; depodaki yerleşik düzen, ör. biyografi/theodora/vo). Bağlayıcıda %50 indirim: ~0,50 kredi/karakter. İndirme bağlantıları süreli; yeniden indirmek için creative_get_flow_run_status(flow_id, session).",
  "cekimler": {
   "okunus1": {
    "node": "DZUPUoFPaXr0i1r1ldXS",
