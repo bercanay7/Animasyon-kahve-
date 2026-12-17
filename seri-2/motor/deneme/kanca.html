@@ -94,7 +94,7 @@ function pKor(u, t) { // adını saklayınca: karanlık mağara, uyuyan dev, kı
 function pSis(u, t) { const L = DZ_L2, map = dzLevha(ctx, IM.L2, t, { kirp: L.kirp, z0: 1, z1: 1.04, T: 3 }); // hikâyenin ilk planı: gece, on iki gemi
   ctx.fillStyle = 'rgba(14,9,7,.55)'; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#E9CFA4'; for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(120 + noise1(i * 5.3, 1) * 80 + i * 130, 150 + (noise1(i * 2.9, 6) + .5) * 170, 3 + (i % 3), 0, TAU); ctx.fill(); }
-  dzDisk(ctx, 1560, 250, 56, '#E9CFA4'); ctx.fillStyle = '#2A140E'; ctx.beginPath(); ctx.arc(1584, 238, 52, 0, TAU); ctx.fill(); // hilal
+  // hilal kaldırıldı (17 Aralık): A01 "Ay yok" diyor
   const G = []; for (let i = 0; i < 12; i++) G.push([60 + (i % 6) * 190 + (i > 5 ? 95 : 0) + noise1(i * 3.3, 5) * 50, 470 + Math.floor(i / 6) * 70 + noise1(i * 1.9, 2) * 26]);
   G.sort((a, b) => a[1] - b[1]).forEach(([ix, iy], i) => { const [gx, gy] = map(ix + u * 22, iy); dzGemi(ctx, gx - 250, gy, .62 + (iy - 440) * .004, t + i, { kurekci: 3 }); });
 }

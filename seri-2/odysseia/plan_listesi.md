@@ -53,3 +53,7 @@ Durum: **var** (motorda çizili ve K0'da görülmüş), **uyarlanır** (parça v
 - Eşit aralıklı özdeş figür sırası yok (tayfa, komşu devler, Laistrygonlar): düzensiz küme.
 - Kollar: öne-yukarı düz kol, açık avuç, başa giden el (asker selamı), tek başına kalkık yumruk yok.
 - Başın ardında disk yok (hale); T biçimli direk ya da oturak sırası yok (haç).
+
+
+## Animatik iskeleti (17 Aralık)
+Plan → segment → sahne eşlemesi `film/plan.json`'da; durum ve eksikler `film/BENIOKU.md`'de. 74 planın 14'ü taslak yer tutucu.

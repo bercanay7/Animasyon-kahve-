@@ -6,8 +6,8 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 function serve() { return new Promise(r => { const s = http.createServer((q, res) => { const f = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); } res.writeHead(200, { 'Content-Type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res); }).listen(0, '127.0.0.1', () => r(s)); }); }
-const FPS = 30, WORKERS = +process.env.WORKERS || 3, MB = +process.env.MB || 4, CRF = process.env.CRF || '18';
-const X264 = ['-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-pix_fmt', 'yuv420p', '-r', String(FPS)];
+const FPS = +process.env.FPS || 30, OLCEK = process.env.OLCEK ? process.env.OLCEK + ',' : '', WORKERS = +process.env.WORKERS || 3, MB = +process.env.MB || 4, CRF = process.env.CRF || '18';
+const X264 = ['-vf', OLCEK + 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'medium', '-crf', CRF, '-pix_fmt', 'yuv420p', '-r', String(FPS)];
 const run = a => new Promise((r, j) => spawn('ffmpeg', a, { stdio: ['ignore', 'ignore', 'inherit'] }).on('close', c => c ? j(new Error('ffmpeg ' + c)) : r()));
 (async () => {
   const v = process.argv[2] || 'a', out = path.resolve(process.argv[3] || `odysseia_deneme_${v}.mp4`);
