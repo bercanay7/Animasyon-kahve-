@@ -29,3 +29,21 @@ Düzen `kanal/KAPAK_SISTEMI.md`: yazı solda ve üstte, Bebas fildişi, tek vurg
 3. **A** (en güçlü tek odak; zayıflığı: kancada karşılığı yok).
 - D'nin görüntüsü en çok şey anlatıyor ama küçük boyda kalabalık; B'nin görüntüsü küçük boyda soyut.
 - Bunlar motor çizimi ilk tur; seçilenler Banana levhası ve yakın kadrajla yeniden yapılır (kota ~22 Aralık). Test seti (`araclar/kapak/odak.py`, `rakip_akis.py`) koşulmadı.
+
+## İkinci tur (17 Aralık; merkezin okumasından sonra): A+, F+, D+
+Merkezin elemesi: A0 (A'nın zayıfı), E (başlığı tekrar ediyor; baş eğik yalnız figür yas), B (küçük boyda soyut), D (kavga pozu). Kalan üçü levha arka planla yeniden çizildi (Banana kotası kilitli olduğu için **eldeki levhalarla**: A+ L4 mağara, F+ ve D+ L6 kıyı; yeni levha üretilmedi).
+Dosyalar: `kapak_A2.jpg`, `kapak_F2.jpg`, `kapak_D2.jpg`; yan yana `tum2.jpg`; 168 px `onizleme2_168.jpg`.
+
+| | Yazı | Değişen | Kalan kusur |
+|---|---|---|---|
+| **A+** | ADIM **KİMSE** | L4 mağarası; dev irkilmiş, başı kalkık, ağzı açık, alnında tek açık göz; adam büyüdü ve kazığı kavrıyor | akışta koyu ve düşük kontrast (aşağıda); tek göz küçük boyda "göz" olarak seçilmiyor |
+| **F+** | KÖR ETTİ. **YETMEDİ.** | dev çok daha büyük, kaya iki elde ve ele değiyor; geminin yelkeni sarı = vurgu rengi; pruvada bağıran adam | pruvadaki adam 168 px'te nokta; kör göz okunmuyor |
+| **D+** | KURTULDU. **SUSMADI.** | haykıran adamın yakın planı, arkadan bileğini kavrayan kol, uzakta kıyıda dev | **en zayıfı:** kavrayan kol sopa gibi, ağız yeterince açık değil, dev insan boyunda. Fikir doğru, çizim motorun figürüyle yakın planda yetmiyor; ayrı çizim ister |
+
+- **Yazı taraması:** merkezin önerdiği "SUSAMADI" iki okunuyor (susmak / susamak: "susamadı" = "canı su istemedi"); kullanılmadı. "KURTULDU. SUSMADI." tek anlamlı. D+ çizilirken iki simge yakalandı: el başın arkasında = asker selamı; öne-yukarı düz kol = selam. İkisi de kaldırıldı.
+- **Odak (`araclar/kapak/odak.py`):** A+ 3 tepe, birincisi x %24 y %38 (yazı), 2./1. 0,70; F+ 6 tepe, birincisi x %73 y %67 (dev), 0,81; D+ 4 tepe, 2./1. 0,96 (iki tepe eşit). Hiçbiri tek odak değil; A+ en yakını ama birinci tepe kor değil, yazı.
+- **Rakip akış (`rakip_akis.py`, "odysseus hikayesi", 8 rakip; çıktılar depoya konmadı, başkalarının kapakları):**
+  - A+: parlaklık 20 (rakip medyan 33), kontrast 14 (25), doygunluk %71 (%32); ortalama renge en yakın rakip 29 birim (30 altı "ayrışmıyor"). Koyu ama akışta sönük kalıyor.
+  - F+ ve D+: baskın ton turuncu, aynı tonda 3 rakip; en yakın rakip 40 ve 38 birim.
+  - Rakiplerin ortak yanı: büyük gerçekçi yüz ve kapakta "ODYSSEUS" adı. Bizimkilerde ad yok (başlıkta var), yüz küçük.
+- **Sıram:** F+, A+, D+. A+ için bir sonraki adım koru büyütüp zemini açmak (kontrast); D+ için ayrı yakın plan çizimi. Üçü de hâlâ motor çizimi; Banana levhası kota açılınca.
