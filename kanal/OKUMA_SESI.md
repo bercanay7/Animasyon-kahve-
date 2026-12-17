@@ -51,7 +51,7 @@ Bu dosya iki iş görür:
    - **Sorumluluk aşağıya yıkılmaz:** yanındakilerin zaafı olgudur ve gösterilir, ama liderin hatası daha ağır tartılır. (Eğilim 3, yol arkadaşlığı.)
    - Sevdiği örnekler: *House of Cards*, *Berserk* (güç ve bedel).
    - **Tahmin ederken:** seçenek cümlesini yumuşak kurma; kullanıcı aynı seçeneği seçer ama "bir tık daha serti"ni ister. Kancada sonucu değil nedeni (karar anını) göster.
-   - **Açık soru (Gemini sordu, kullanıcı cevaplamadı; merkezin varsayımı):** tayfanın payı sıfırlanmaz, liderinki daha ağırdır.
+   - **Tayfanın payı (kullanıcı onayladı, 17 Aralık: "Doğru düşünmüşsün"):** sıfırlanmaz, liderinki daha ağırdır.
 
 12. **Karl Popper (doğrulandı, 3 Aralık).** Kullanıcı sorulunca "evet, ilgimi çekiyor" dedi (ilk duyum: Gemini). "Bilime sadık" ilkesiyle (`BAKIS.md` ilke 5) bağlı: yanlışlanabilirlik, kesinlik iddiasına kuşku. Konu havuzunda yeri: bilim insanlarının bedeli ya da "Modern Prometheuslar" serisinin okuyucusu; Odysseia'da yeri dar.
 
