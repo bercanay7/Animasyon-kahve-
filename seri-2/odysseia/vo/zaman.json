@@ -1,0 +1,1779 @@
+{
+ "not": "Segment zamanları sessizlikten (tools/hizala.py); film_* bölümler arasında boşluk olmadan ardışık dizilişe göre. Kaba hizalama.",
+ "toplam": 917.99,
+ "segment": [
+  {
+   "id": "K01",
+   "bolum": "s00",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 1.59,
+   "film_bas": 0.0,
+   "film_bit": 1.59
+  },
+  {
+   "id": "K02",
+   "bolum": "s00",
+   "cekim": "a",
+   "bas": 1.59,
+   "bit": 2.93,
+   "film_bas": 1.59,
+   "film_bit": 2.93
+  },
+  {
+   "id": "K03",
+   "bolum": "s00",
+   "cekim": "a",
+   "bas": 2.93,
+   "bit": 4.49,
+   "film_bas": 2.93,
+   "film_bit": 4.49
+  },
+  {
+   "id": "K04",
+   "bolum": "s00",
+   "cekim": "a",
+   "bas": 4.49,
+   "bit": 5.64,
+   "film_bas": 4.49,
+   "film_bit": 5.64
+  },
+  {
+   "id": "K05",
+   "bolum": "s00",
+   "cekim": "a",
+   "bas": 5.64,
+   "bit": 8.67,
+   "film_bas": 5.64,
+   "film_bit": 8.67
+  },
+  {
+   "id": "A01",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 3.52,
+   "film_bas": 8.67,
+   "film_bit": 12.19
+  },
+  {
+   "id": "A01b",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 3.52,
+   "bit": 7.04,
+   "film_bas": 12.19,
+   "film_bit": 15.71
+  },
+  {
+   "id": "A02",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 7.04,
+   "bit": 11.85,
+   "film_bas": 15.71,
+   "film_bit": 20.52
+  },
+  {
+   "id": "A03",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 11.85,
+   "bit": 17.51,
+   "film_bas": 20.52,
+   "film_bit": 26.18
+  },
+  {
+   "id": "A05",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 17.51,
+   "bit": 23.57,
+   "film_bas": 26.18,
+   "film_bit": 32.24
+  },
+  {
+   "id": "A06",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 23.57,
+   "bit": 28.25,
+   "film_bas": 32.24,
+   "film_bit": 36.92
+  },
+  {
+   "id": "A07",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 28.25,
+   "bit": 32.28,
+   "film_bas": 36.92,
+   "film_bit": 40.95
+  },
+  {
+   "id": "A08",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 32.28,
+   "bit": 36.43,
+   "film_bas": 40.95,
+   "film_bit": 45.1
+  },
+  {
+   "id": "A10",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 36.43,
+   "bit": 42.91,
+   "film_bas": 45.1,
+   "film_bit": 51.58
+  },
+  {
+   "id": "A11",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 42.91,
+   "bit": 49.55,
+   "film_bas": 51.58,
+   "film_bit": 58.22
+  },
+  {
+   "id": "A12",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 49.55,
+   "bit": 54.87,
+   "film_bas": 58.22,
+   "film_bit": 63.54
+  },
+  {
+   "id": "A13",
+   "bolum": "s01",
+   "cekim": "a",
+   "bas": 54.87,
+   "bit": 58.04,
+   "film_bas": 63.54,
+   "film_bit": 66.71
+  },
+  {
+   "id": "B01",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 4.99,
+   "film_bas": 66.71,
+   "film_bit": 71.7
+  },
+  {
+   "id": "B02",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 4.99,
+   "bit": 7.94,
+   "film_bas": 71.7,
+   "film_bit": 74.65
+  },
+  {
+   "id": "B03",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 7.94,
+   "bit": 13.92,
+   "film_bas": 74.65,
+   "film_bit": 80.63
+  },
+  {
+   "id": "B04",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 13.92,
+   "bit": 16.92,
+   "film_bas": 80.63,
+   "film_bit": 83.63
+  },
+  {
+   "id": "B05",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 16.92,
+   "bit": 21.73,
+   "film_bas": 83.63,
+   "film_bit": 88.44
+  },
+  {
+   "id": "B06",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 21.73,
+   "bit": 26.69,
+   "film_bas": 88.44,
+   "film_bit": 93.4
+  },
+  {
+   "id": "B07",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 26.69,
+   "bit": 31.77,
+   "film_bas": 93.4,
+   "film_bit": 98.48
+  },
+  {
+   "id": "B08",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 31.77,
+   "bit": 34.55,
+   "film_bas": 98.48,
+   "film_bit": 101.26
+  },
+  {
+   "id": "B09",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 34.55,
+   "bit": 38.64,
+   "film_bas": 101.26,
+   "film_bit": 105.35
+  },
+  {
+   "id": "B10",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 38.64,
+   "bit": 44.9,
+   "film_bas": 105.35,
+   "film_bit": 111.61
+  },
+  {
+   "id": "B11",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 44.9,
+   "bit": 49.78,
+   "film_bas": 111.61,
+   "film_bit": 116.49
+  },
+  {
+   "id": "B12",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 49.78,
+   "bit": 54.9,
+   "film_bas": 116.49,
+   "film_bit": 121.61
+  },
+  {
+   "id": "B13",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 54.9,
+   "bit": 59.09,
+   "film_bas": 121.61,
+   "film_bit": 125.8
+  },
+  {
+   "id": "B14",
+   "bolum": "s02",
+   "cekim": "a",
+   "bas": 59.09,
+   "bit": 61.31,
+   "film_bas": 125.8,
+   "film_bit": 128.02
+  },
+  {
+   "id": "C01",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 5.81,
+   "film_bas": 128.02,
+   "film_bit": 133.83
+  },
+  {
+   "id": "C02",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 5.81,
+   "bit": 9.44,
+   "film_bas": 133.83,
+   "film_bit": 137.46
+  },
+  {
+   "id": "C03",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 9.44,
+   "bit": 13.96,
+   "film_bas": 137.46,
+   "film_bit": 141.98
+  },
+  {
+   "id": "C04",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 13.96,
+   "bit": 21.18,
+   "film_bas": 141.98,
+   "film_bit": 149.2
+  },
+  {
+   "id": "C05",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 21.18,
+   "bit": 26.34,
+   "film_bas": 149.2,
+   "film_bit": 154.36
+  },
+  {
+   "id": "C06",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 26.34,
+   "bit": 29.26,
+   "film_bas": 154.36,
+   "film_bit": 157.28
+  },
+  {
+   "id": "C07",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 29.26,
+   "bit": 34.89,
+   "film_bas": 157.28,
+   "film_bit": 162.91
+  },
+  {
+   "id": "C08",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 34.89,
+   "bit": 40.26,
+   "film_bas": 162.91,
+   "film_bit": 168.28
+  },
+  {
+   "id": "C10",
+   "bolum": "s03",
+   "cekim": "a",
+   "bas": 40.26,
+   "bit": 45.4,
+   "film_bas": 168.28,
+   "film_bit": 173.42
+  },
+  {
+   "id": "D01",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 3.15,
+   "film_bas": 173.42,
+   "film_bit": 176.57
+  },
+  {
+   "id": "D02",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 3.15,
+   "bit": 6.26,
+   "film_bas": 176.57,
+   "film_bit": 179.68
+  },
+  {
+   "id": "D03",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 6.26,
+   "bit": 11.69,
+   "film_bas": 179.68,
+   "film_bit": 185.11
+  },
+  {
+   "id": "D04",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 11.69,
+   "bit": 18.13,
+   "film_bas": 185.11,
+   "film_bit": 191.55
+  },
+  {
+   "id": "D05",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 18.13,
+   "bit": 23.24,
+   "film_bas": 191.55,
+   "film_bit": 196.66
+  },
+  {
+   "id": "D06",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 23.24,
+   "bit": 27.52,
+   "film_bas": 196.66,
+   "film_bit": 200.94
+  },
+  {
+   "id": "D07",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 27.52,
+   "bit": 33.91,
+   "film_bas": 200.94,
+   "film_bit": 207.33
+  },
+  {
+   "id": "D08",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 33.91,
+   "bit": 39.41,
+   "film_bas": 207.33,
+   "film_bit": 212.83
+  },
+  {
+   "id": "D09",
+   "bolum": "s04",
+   "cekim": "a",
+   "bas": 39.41,
+   "bit": 42.45,
+   "film_bas": 212.83,
+   "film_bit": 215.87
+  },
+  {
+   "id": "E01",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 1.83,
+   "film_bas": 215.87,
+   "film_bit": 217.7
+  },
+  {
+   "id": "E02",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 1.83,
+   "bit": 7.69,
+   "film_bas": 217.7,
+   "film_bit": 223.56
+  },
+  {
+   "id": "E03",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 7.69,
+   "bit": 11.99,
+   "film_bas": 223.56,
+   "film_bit": 227.86
+  },
+  {
+   "id": "E04",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 11.99,
+   "bit": 16.45,
+   "film_bas": 227.86,
+   "film_bit": 232.32
+  },
+  {
+   "id": "E05",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 16.45,
+   "bit": 22.7,
+   "film_bas": 232.32,
+   "film_bit": 238.57
+  },
+  {
+   "id": "E06",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 22.7,
+   "bit": 26.48,
+   "film_bas": 238.57,
+   "film_bit": 242.35
+  },
+  {
+   "id": "E07",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 26.48,
+   "bit": 31.56,
+   "film_bas": 242.35,
+   "film_bit": 247.43
+  },
+  {
+   "id": "E08",
+   "bolum": "s05",
+   "cekim": "a",
+   "bas": 31.56,
+   "bit": 34.19,
+   "film_bas": 247.43,
+   "film_bit": 250.06
+  },
+  {
+   "id": "F01",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 6.09,
+   "film_bas": 250.06,
+   "film_bit": 256.15
+  },
+  {
+   "id": "F02",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 6.09,
+   "bit": 15.86,
+   "film_bas": 256.15,
+   "film_bit": 265.92
+  },
+  {
+   "id": "F03",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 15.86,
+   "bit": 20.24,
+   "film_bas": 265.92,
+   "film_bit": 270.3
+  },
+  {
+   "id": "F04",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 20.24,
+   "bit": 26.8,
+   "film_bas": 270.3,
+   "film_bit": 276.86
+  },
+  {
+   "id": "F05",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 26.8,
+   "bit": 28.02,
+   "film_bas": 276.86,
+   "film_bit": 278.08
+  },
+  {
+   "id": "F06",
+   "bolum": "s06",
+   "cekim": "a",
+   "bas": 28.02,
+   "bit": 32.29,
+   "film_bas": 278.08,
+   "film_bit": 282.35
+  },
+  {
+   "id": "G01",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 2.44,
+   "film_bas": 282.35,
+   "film_bit": 284.79
+  },
+  {
+   "id": "G02",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 2.44,
+   "bit": 10.82,
+   "film_bas": 284.79,
+   "film_bit": 293.17
+  },
+  {
+   "id": "G03",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 10.82,
+   "bit": 14.97,
+   "film_bas": 293.17,
+   "film_bit": 297.32
+  },
+  {
+   "id": "G04",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 14.97,
+   "bit": 20.7,
+   "film_bas": 297.32,
+   "film_bit": 303.05
+  },
+  {
+   "id": "G05",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 20.7,
+   "bit": 26.98,
+   "film_bas": 303.05,
+   "film_bit": 309.33
+  },
+  {
+   "id": "G06",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 26.98,
+   "bit": 31.86,
+   "film_bas": 309.33,
+   "film_bit": 314.21
+  },
+  {
+   "id": "G07",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 31.86,
+   "bit": 36.44,
+   "film_bas": 314.21,
+   "film_bit": 318.79
+  },
+  {
+   "id": "G08",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 36.44,
+   "bit": 41.84,
+   "film_bas": 318.79,
+   "film_bit": 324.19
+  },
+  {
+   "id": "G09",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 41.84,
+   "bit": 48.36,
+   "film_bas": 324.19,
+   "film_bit": 330.71
+  },
+  {
+   "id": "G09b",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 48.36,
+   "bit": 55.49,
+   "film_bas": 330.71,
+   "film_bit": 337.84
+  },
+  {
+   "id": "G09c",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 55.49,
+   "bit": 59.95,
+   "film_bas": 337.84,
+   "film_bit": 342.3
+  },
+  {
+   "id": "G09d",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 59.95,
+   "bit": 64.36,
+   "film_bas": 342.3,
+   "film_bit": 346.71
+  },
+  {
+   "id": "G10",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 64.36,
+   "bit": 69.07,
+   "film_bas": 346.71,
+   "film_bit": 351.42
+  },
+  {
+   "id": "G11",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 69.07,
+   "bit": 72.14,
+   "film_bas": 351.42,
+   "film_bit": 354.49
+  },
+  {
+   "id": "G12",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 72.14,
+   "bit": 78.94,
+   "film_bas": 354.49,
+   "film_bit": 361.29
+  },
+  {
+   "id": "G13",
+   "bolum": "s07",
+   "cekim": "b",
+   "bas": 78.94,
+   "bit": 83.88,
+   "film_bas": 361.29,
+   "film_bit": 366.23
+  },
+  {
+   "id": "H01",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 1.69,
+   "film_bas": 366.23,
+   "film_bit": 367.92
+  },
+  {
+   "id": "H02",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 1.69,
+   "bit": 9.92,
+   "film_bas": 367.92,
+   "film_bit": 376.15
+  },
+  {
+   "id": "H03",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 9.92,
+   "bit": 17.32,
+   "film_bas": 376.15,
+   "film_bit": 383.55
+  },
+  {
+   "id": "H04",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 17.32,
+   "bit": 23.29,
+   "film_bas": 383.55,
+   "film_bit": 389.52
+  },
+  {
+   "id": "H05",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 23.29,
+   "bit": 26.82,
+   "film_bas": 389.52,
+   "film_bit": 393.05
+  },
+  {
+   "id": "H06",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 26.82,
+   "bit": 35.37,
+   "film_bas": 393.05,
+   "film_bit": 401.6
+  },
+  {
+   "id": "H07",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 35.37,
+   "bit": 39.88,
+   "film_bas": 401.6,
+   "film_bit": 406.11
+  },
+  {
+   "id": "H08",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 39.88,
+   "bit": 40.78,
+   "film_bas": 406.11,
+   "film_bit": 407.01
+  },
+  {
+   "id": "H09",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 40.78,
+   "bit": 45.65,
+   "film_bas": 407.01,
+   "film_bit": 411.88
+  },
+  {
+   "id": "H10",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 45.65,
+   "bit": 49.41,
+   "film_bas": 411.88,
+   "film_bit": 415.64
+  },
+  {
+   "id": "H11",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 49.41,
+   "bit": 54.23,
+   "film_bas": 415.64,
+   "film_bit": 420.46
+  },
+  {
+   "id": "H15",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 54.23,
+   "bit": 61.06,
+   "film_bas": 420.46,
+   "film_bit": 427.29
+  },
+  {
+   "id": "H16",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 61.06,
+   "bit": 65.91,
+   "film_bas": 427.29,
+   "film_bit": 432.14
+  },
+  {
+   "id": "H17",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 65.91,
+   "bit": 70.67,
+   "film_bas": 432.14,
+   "film_bit": 436.9
+  },
+  {
+   "id": "H18",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 70.67,
+   "bit": 75.1,
+   "film_bas": 436.9,
+   "film_bit": 441.33
+  },
+  {
+   "id": "H19",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 75.1,
+   "bit": 85.49,
+   "film_bas": 441.33,
+   "film_bit": 451.72
+  },
+  {
+   "id": "H20",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 85.49,
+   "bit": 86.44,
+   "film_bas": 451.72,
+   "film_bit": 452.67
+  },
+  {
+   "id": "H20b",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 86.44,
+   "bit": 89.17,
+   "film_bas": 452.67,
+   "film_bit": 455.4
+  },
+  {
+   "id": "H20c",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 89.17,
+   "bit": 94.82,
+   "film_bas": 455.4,
+   "film_bit": 461.05
+  },
+  {
+   "id": "H21",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 94.82,
+   "bit": 99.8,
+   "film_bas": 461.05,
+   "film_bit": 466.03
+  },
+  {
+   "id": "H22",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 99.8,
+   "bit": 102.44,
+   "film_bas": 466.03,
+   "film_bit": 468.67
+  },
+  {
+   "id": "H23",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 102.44,
+   "bit": 105.48,
+   "film_bas": 468.67,
+   "film_bit": 471.71
+  },
+  {
+   "id": "H24",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 105.48,
+   "bit": 107.36,
+   "film_bas": 471.71,
+   "film_bit": 473.59
+  },
+  {
+   "id": "H25",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 107.36,
+   "bit": 112.58,
+   "film_bas": 473.59,
+   "film_bit": 478.81
+  },
+  {
+   "id": "H26",
+   "bolum": "s08",
+   "cekim": "a",
+   "bas": 112.58,
+   "bit": 116.92,
+   "film_bas": 478.81,
+   "film_bit": 483.15
+  },
+  {
+   "id": "I01",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 7.24,
+   "film_bas": 483.15,
+   "film_bit": 490.39
+  },
+  {
+   "id": "I03",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 7.24,
+   "bit": 12.63,
+   "film_bas": 490.39,
+   "film_bit": 495.78
+  },
+  {
+   "id": "I04",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 12.63,
+   "bit": 16.93,
+   "film_bas": 495.78,
+   "film_bit": 500.08
+  },
+  {
+   "id": "I05",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 16.93,
+   "bit": 24.71,
+   "film_bas": 500.08,
+   "film_bit": 507.86
+  },
+  {
+   "id": "I06",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 24.71,
+   "bit": 29.02,
+   "film_bas": 507.86,
+   "film_bit": 512.17
+  },
+  {
+   "id": "I07",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 29.02,
+   "bit": 31.24,
+   "film_bas": 512.17,
+   "film_bit": 514.39
+  },
+  {
+   "id": "I08",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 31.24,
+   "bit": 37.16,
+   "film_bas": 514.39,
+   "film_bit": 520.31
+  },
+  {
+   "id": "I09",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 37.16,
+   "bit": 43.62,
+   "film_bas": 520.31,
+   "film_bit": 526.77
+  },
+  {
+   "id": "I10",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 43.62,
+   "bit": 46.07,
+   "film_bas": 526.77,
+   "film_bit": 529.22
+  },
+  {
+   "id": "I11",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 46.07,
+   "bit": 51.74,
+   "film_bas": 529.22,
+   "film_bit": 534.89
+  },
+  {
+   "id": "I12",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 51.74,
+   "bit": 57.99,
+   "film_bas": 534.89,
+   "film_bit": 541.14
+  },
+  {
+   "id": "I13",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 57.99,
+   "bit": 61.44,
+   "film_bas": 541.14,
+   "film_bit": 544.59
+  },
+  {
+   "id": "I14",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 61.44,
+   "bit": 65.49,
+   "film_bas": 544.59,
+   "film_bit": 548.64
+  },
+  {
+   "id": "I15",
+   "bolum": "s09",
+   "cekim": "b",
+   "bas": 65.49,
+   "bit": 69.33,
+   "film_bas": 548.64,
+   "film_bit": 552.48
+  },
+  {
+   "id": "J01",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 5.2,
+   "film_bas": 552.48,
+   "film_bit": 557.68
+  },
+  {
+   "id": "J02",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 5.2,
+   "bit": 10.21,
+   "film_bas": 557.68,
+   "film_bit": 562.69
+  },
+  {
+   "id": "J03",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 10.21,
+   "bit": 15.31,
+   "film_bas": 562.69,
+   "film_bit": 567.79
+  },
+  {
+   "id": "J04",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 15.31,
+   "bit": 19.03,
+   "film_bas": 567.79,
+   "film_bit": 571.51
+  },
+  {
+   "id": "J05",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 19.03,
+   "bit": 20.75,
+   "film_bas": 571.51,
+   "film_bit": 573.23
+  },
+  {
+   "id": "J06",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 20.75,
+   "bit": 26.05,
+   "film_bas": 573.23,
+   "film_bit": 578.53
+  },
+  {
+   "id": "J09",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 26.05,
+   "bit": 30.26,
+   "film_bas": 578.53,
+   "film_bit": 582.74
+  },
+  {
+   "id": "J10",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 30.26,
+   "bit": 33.23,
+   "film_bas": 582.74,
+   "film_bit": 585.71
+  },
+  {
+   "id": "J11",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 33.23,
+   "bit": 38.24,
+   "film_bas": 585.71,
+   "film_bit": 590.72
+  },
+  {
+   "id": "J12",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 38.24,
+   "bit": 41.7,
+   "film_bas": 590.72,
+   "film_bit": 594.18
+  },
+  {
+   "id": "J13",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 41.7,
+   "bit": 44.84,
+   "film_bas": 594.18,
+   "film_bit": 597.32
+  },
+  {
+   "id": "J14",
+   "bolum": "s10",
+   "cekim": "b",
+   "bas": 44.84,
+   "bit": 50.44,
+   "film_bas": 597.32,
+   "film_bit": 602.92
+  },
+  {
+   "id": "L01",
+   "bolum": "s11",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 5.28,
+   "film_bas": 602.92,
+   "film_bit": 608.2
+  },
+  {
+   "id": "L09",
+   "bolum": "s11",
+   "cekim": "b",
+   "bas": 5.28,
+   "bit": 13.21,
+   "film_bas": 608.2,
+   "film_bit": 616.13
+  },
+  {
+   "id": "L10",
+   "bolum": "s11",
+   "cekim": "b",
+   "bas": 13.21,
+   "bit": 16.83,
+   "film_bas": 616.13,
+   "film_bit": 619.75
+  },
+  {
+   "id": "L11",
+   "bolum": "s11",
+   "cekim": "b",
+   "bas": 16.83,
+   "bit": 22.39,
+   "film_bas": 619.75,
+   "film_bit": 625.31
+  },
+  {
+   "id": "L12",
+   "bolum": "s11",
+   "cekim": "b",
+   "bas": 22.39,
+   "bit": 26.28,
+   "film_bas": 625.31,
+   "film_bit": 629.2
+  },
+  {
+   "id": "M01",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 7.73,
+   "film_bas": 629.2,
+   "film_bit": 636.93
+  },
+  {
+   "id": "M02",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 7.73,
+   "bit": 13.65,
+   "film_bas": 636.93,
+   "film_bit": 642.85
+  },
+  {
+   "id": "M03",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 13.65,
+   "bit": 17.78,
+   "film_bas": 642.85,
+   "film_bit": 646.98
+  },
+  {
+   "id": "M04",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 17.78,
+   "bit": 21.86,
+   "film_bas": 646.98,
+   "film_bit": 651.06
+  },
+  {
+   "id": "M05",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 21.86,
+   "bit": 26.0,
+   "film_bas": 651.06,
+   "film_bit": 655.2
+  },
+  {
+   "id": "M06",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 26.0,
+   "bit": 32.93,
+   "film_bas": 655.2,
+   "film_bit": 662.13
+  },
+  {
+   "id": "M07",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 32.93,
+   "bit": 36.36,
+   "film_bas": 662.13,
+   "film_bit": 665.56
+  },
+  {
+   "id": "M08",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 36.36,
+   "bit": 43.41,
+   "film_bas": 665.56,
+   "film_bit": 672.61
+  },
+  {
+   "id": "M09",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 43.41,
+   "bit": 47.54,
+   "film_bas": 672.61,
+   "film_bit": 676.74
+  },
+  {
+   "id": "M10",
+   "bolum": "s12",
+   "cekim": "a",
+   "bas": 47.54,
+   "bit": 50.6,
+   "film_bas": 676.74,
+   "film_bit": 679.8
+  },
+  {
+   "id": "N01",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 4.27,
+   "film_bas": 679.8,
+   "film_bit": 684.07
+  },
+  {
+   "id": "N02",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 4.27,
+   "bit": 13.37,
+   "film_bas": 684.07,
+   "film_bit": 693.17
+  },
+  {
+   "id": "N03",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 13.37,
+   "bit": 20.17,
+   "film_bas": 693.17,
+   "film_bit": 699.97
+  },
+  {
+   "id": "N04",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 20.17,
+   "bit": 28.42,
+   "film_bas": 699.97,
+   "film_bit": 708.22
+  },
+  {
+   "id": "N05",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 28.42,
+   "bit": 35.11,
+   "film_bas": 708.22,
+   "film_bit": 714.91
+  },
+  {
+   "id": "N06",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 35.11,
+   "bit": 41.87,
+   "film_bas": 714.91,
+   "film_bit": 721.67
+  },
+  {
+   "id": "N07",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 41.87,
+   "bit": 46.94,
+   "film_bas": 721.67,
+   "film_bit": 726.74
+  },
+  {
+   "id": "N08",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 46.94,
+   "bit": 51.26,
+   "film_bas": 726.74,
+   "film_bit": 731.06
+  },
+  {
+   "id": "N09",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 51.26,
+   "bit": 56.23,
+   "film_bas": 731.06,
+   "film_bit": 736.03
+  },
+  {
+   "id": "N10",
+   "bolum": "s13",
+   "cekim": "a",
+   "bas": 56.23,
+   "bit": 58.2,
+   "film_bas": 736.03,
+   "film_bit": 738.0
+  },
+  {
+   "id": "P01",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 5.53,
+   "film_bas": 738.0,
+   "film_bit": 743.53
+  },
+  {
+   "id": "P02",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 5.53,
+   "bit": 9.55,
+   "film_bas": 743.53,
+   "film_bit": 747.55
+  },
+  {
+   "id": "P03",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 9.55,
+   "bit": 18.73,
+   "film_bas": 747.55,
+   "film_bit": 756.73
+  },
+  {
+   "id": "P04",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 18.73,
+   "bit": 22.47,
+   "film_bas": 756.73,
+   "film_bit": 760.47
+  },
+  {
+   "id": "P05",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 22.47,
+   "bit": 26.11,
+   "film_bas": 760.47,
+   "film_bit": 764.11
+  },
+  {
+   "id": "P06",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 26.11,
+   "bit": 34.25,
+   "film_bas": 764.11,
+   "film_bit": 772.25
+  },
+  {
+   "id": "P08",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 34.25,
+   "bit": 37.81,
+   "film_bas": 772.25,
+   "film_bit": 775.81
+  },
+  {
+   "id": "P09",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 37.81,
+   "bit": 39.4,
+   "film_bas": 775.81,
+   "film_bit": 777.4
+  },
+  {
+   "id": "P10",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 39.4,
+   "bit": 43.51,
+   "film_bas": 777.4,
+   "film_bit": 781.51
+  },
+  {
+   "id": "P11",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 43.51,
+   "bit": 53.23,
+   "film_bas": 781.51,
+   "film_bit": 791.23
+  },
+  {
+   "id": "P12",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 53.23,
+   "bit": 55.11,
+   "film_bas": 791.23,
+   "film_bit": 793.11
+  },
+  {
+   "id": "P13",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 55.11,
+   "bit": 61.12,
+   "film_bas": 793.11,
+   "film_bit": 799.12
+  },
+  {
+   "id": "P14",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 61.12,
+   "bit": 65.43,
+   "film_bas": 799.12,
+   "film_bit": 803.43
+  },
+  {
+   "id": "P15",
+   "bolum": "s14",
+   "cekim": "a",
+   "bas": 65.43,
+   "bit": 67.55,
+   "film_bas": 803.43,
+   "film_bit": 805.55
+  },
+  {
+   "id": "R01",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 7.68,
+   "film_bas": 805.55,
+   "film_bit": 813.23
+  },
+  {
+   "id": "R02",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 7.68,
+   "bit": 12.89,
+   "film_bas": 813.23,
+   "film_bit": 818.44
+  },
+  {
+   "id": "R03",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 12.89,
+   "bit": 16.46,
+   "film_bas": 818.44,
+   "film_bit": 822.01
+  },
+  {
+   "id": "R04",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 16.46,
+   "bit": 20.78,
+   "film_bas": 822.01,
+   "film_bit": 826.33
+  },
+  {
+   "id": "R05",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 20.78,
+   "bit": 24.62,
+   "film_bas": 826.33,
+   "film_bit": 830.17
+  },
+  {
+   "id": "R06",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 24.62,
+   "bit": 27.2,
+   "film_bas": 830.17,
+   "film_bit": 832.75
+  },
+  {
+   "id": "R07",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 27.2,
+   "bit": 31.06,
+   "film_bas": 832.75,
+   "film_bit": 836.61
+  },
+  {
+   "id": "R08",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 31.06,
+   "bit": 36.1,
+   "film_bas": 836.61,
+   "film_bit": 841.65
+  },
+  {
+   "id": "R09",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 36.1,
+   "bit": 38.18,
+   "film_bas": 841.65,
+   "film_bit": 843.73
+  },
+  {
+   "id": "R10",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 38.18,
+   "bit": 43.41,
+   "film_bas": 843.73,
+   "film_bit": 848.96
+  },
+  {
+   "id": "R11",
+   "bolum": "s15",
+   "cekim": "b",
+   "bas": 43.41,
+   "bit": 45.64,
+   "film_bas": 848.96,
+   "film_bit": 851.19
+  },
+  {
+   "id": "S01",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 0.0,
+   "bit": 5.29,
+   "film_bas": 851.19,
+   "film_bit": 856.48
+  },
+  {
+   "id": "S03",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 5.29,
+   "bit": 11.15,
+   "film_bas": 856.48,
+   "film_bit": 862.34
+  },
+  {
+   "id": "S06",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 11.15,
+   "bit": 13.46,
+   "film_bas": 862.34,
+   "film_bit": 864.65
+  },
+  {
+   "id": "S07",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 13.46,
+   "bit": 17.44,
+   "film_bas": 864.65,
+   "film_bit": 868.63
+  },
+  {
+   "id": "S08",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 17.44,
+   "bit": 20.52,
+   "film_bas": 868.63,
+   "film_bit": 871.71
+  },
+  {
+   "id": "S09",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 20.52,
+   "bit": 24.71,
+   "film_bas": 871.71,
+   "film_bit": 875.9
+  },
+  {
+   "id": "S10",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 24.71,
+   "bit": 34.22,
+   "film_bas": 875.9,
+   "film_bit": 885.41
+  },
+  {
+   "id": "S11",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 34.22,
+   "bit": 36.02,
+   "film_bas": 885.41,
+   "film_bit": 887.21
+  },
+  {
+   "id": "S11b",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 36.02,
+   "bit": 37.87,
+   "film_bas": 887.21,
+   "film_bit": 889.06
+  },
+  {
+   "id": "S14",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 37.87,
+   "bit": 41.05,
+   "film_bas": 889.06,
+   "film_bit": 892.24
+  },
+  {
+   "id": "S18",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 41.05,
+   "bit": 45.74,
+   "film_bas": 892.24,
+   "film_bit": 896.93
+  },
+  {
+   "id": "S19",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 45.74,
+   "bit": 50.06,
+   "film_bas": 896.93,
+   "film_bit": 901.25
+  },
+  {
+   "id": "S20",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 50.06,
+   "bit": 54.75,
+   "film_bas": 901.25,
+   "film_bit": 905.94
+  },
+  {
+   "id": "S21",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 54.75,
+   "bit": 57.33,
+   "film_bas": 905.94,
+   "film_bit": 908.52
+  },
+  {
+   "id": "S22",
+   "bolum": "s16",
+   "cekim": "a",
+   "bas": 57.33,
+   "bit": 61.0,
+   "film_bas": 908.52,
+   "film_bit": 912.19
+  },
+  {
+   "id": "Z00",
+   "bolum": "s17",
+   "cekim": "b",
+   "bas": 0.0,
+   "bit": 3.04,
+   "film_bas": 912.19,
+   "film_bit": 915.23
+  },
+  {
+   "id": "Z01",
+   "bolum": "s17",
+   "cekim": "b",
+   "bas": 3.04,
+   "bit": 5.8,
+   "film_bas": 915.23,
+   "film_bit": 917.99
+  }
+ ]
+}
