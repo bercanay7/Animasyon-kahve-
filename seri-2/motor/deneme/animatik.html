@@ -137,7 +137,13 @@ const SAHNE = {
   haykir: (u, t, d, p) => { if (p.ilk === 'H06') { OV.a = .15; OV.cek = .5 + .5 * Math.sin(t * 4); } else if (p.sessiz) { OV.a = 0; OV.cek = .2; } HAY(t); },
   kordev: (u, t, d, p) => KOR(p.ilk === 'K04' ? 2.3 + u * .9 : u / d * 6.8),
   cagri: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.3 + (t % 1.7) * .1); },
-  beddua: (u, t, d) => { const q = u / d; OV.kal = 0; OV.at = 0; KOR(.2); if (q > .62) { const a = sm(.62, .8, q); ctx.fillStyle = '#2A140E'; ctx.beginPath(); ctx.moveTo(-50, 1080); ctx.lineTo(-50, 900 - a * 80); for (let x = 0; x <= 1000; x += 50) ctx.lineTo(x, 900 - a * (260 * Math.exp(-(((x - 420 - (q - .62) * 900) / 260) ** 2)) + 60) + Math.sin(t * 2 + x * .01) * 10); ctx.lineTo(1000, 1080); ctx.fill(); } },
+  beddua: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.2 + u * .04); },
+  bedduadeniz: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.2 + u * .04); ctx.save(); ctx.strokeStyle = DZ.ink; ctx.lineCap = 'round'; ctx.lineWidth = 6; // ses suyun üstünden gemiye yürür
+    for (let i = 0; i < 6; i++) { const ph = (t * .45 + i / 6) % 1, x = 1150 - ph * 900; ctx.globalAlpha = Math.sin(ph * PI) * .8; ctx.beginPath(); ctx.arc(x + 120, 790, 130, PI * .82, PI * 1.18); ctx.stroke(); } ctx.restore(); },
+  poseidon: (u, t, d, p) => { const a = p.sessiz ? 1 : sm(0, 1, u / d), yuk = a * 260 + (p.sessiz ? Math.sin(u * 2) * 30 : 0); ctx.fillStyle = '#B5683C'; ctx.fillRect(0, 0, W, H); gece(.12 + a * .2);
+    dzDeniz(ctx, -300, W + 300, 720 - yuk, 1, 70 + a * 50, t * 2); ctx.save(); ctx.translate(980, 800 - yuk * 1.05); ctx.rotate(Math.sin(t * 1.7) * .1 * a); dzGemi(ctx, 0, 0, 1.6, t * 2, { kurekci: 4, dumen: true }); ctx.restore();
+    dzDeniz(ctx, -300, W + 300, 800 - yuk, 4, 70 + a * 60, t * 2 + 2); },
+  tayfa: (u, t) => SIR(t),
   yanki: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.4 + u * .05); gece(.25); },
   liman: (u, t, d) => LIM(u / d * 1.5), kayayagar: (u, t, d, p) => LIM(p.sessiz ? 6.1 + u / d * .3 : 1.5 + u / d * 4.6), halat: (u, t, d) => LIM(6.4 + u / d * 2.2),
   kirke: (u, t, d) => { OV.is = sm(.15, .4, u / d); KIR(t); },
@@ -151,8 +157,8 @@ const SAHNE = {
 };
 function taslakDeniz(u, t, n, m) { ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H); gece(.35); dzDeniz(ctx, -300, W + 300, 560, 1, 50, t); // tek gemi karşı kıyıya, on bir geride
   for (let i = 0; i < m; i++) dzGemi(ctx, 1150 + (i % 4) * 190 + noise1(i * 2.1, 3) * 60, 600 + Math.floor(i / 4) * 55, .7, t + i, { kurekci: 3 }); dzDeniz(ctx, -300, W + 300, 760, 1, 60, t * 1.3); dzGemi(ctx, 900 - u * 110, 840, 2.2, t * 1.6, { kurekci: 4, dumen: true }); dzDeniz(ctx, -300, W + 300, 900, 2, 60, t * 1.4 + 2); }
-const KAM = { koz_ates: [1.9, 1500, 860], koz_sirik: [1.55, 1300, 820], yurek: [1.3, 1150, 760], kaldir: [1, 960, 540], cevir: [1.45, 760, 730], cizirti: [2.1, 520, 640], firlat: [1, 960, 540] }; // sabit kadrajlı planlar: [yakınlık, odak x, y]
-const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'haykiris_dev']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
+const KAM = { bedduadeniz: [1.45, 560, 740], tayfa: [1.9, 960, 800], koz_ates: [1.9, 1500, 860], koz_sirik: [1.55, 1300, 820], yurek: [1.3, 1150, 760], kaldir: [1, 960, 540], cevir: [1.45, 760, 730], cizirti: [2.1, 520, 640], firlat: [1, 960, 540] }; // sabit kadrajlı planlar: [yakınlık, odak x, y]
+const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'haykiris_dev', 'beddua', 'poseidon', 'acilan']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
 const ODAK = { sorgu: [[620, 420], [980, 760]], magaraic: [[1050, 780], [420, 820]], kimse: [[1100, 560]], kirke: [[1330, 560], [1640, 620]], sarap: [[760, 600]], uyuyandev: [[850, 780]], esik: [[700, 560]], komsular: [[1500, 560]], adak: [[1000, 640]], cagri: [[1300, 420]], beddua: [[1300, 420], [500, 800]] };
 const ES = { kaya1: 'kordev', kaya2: 'kordev', yalvaris: 'haykir' };
 PLAN.forEach((p, i) => { if (p.sessiz) { const o = PLAN[i - 1]; p.sahne = { H11: 'denizgenis', Z01: 'boskurek', E03: 'koz_sirik' }[p.sonra] || o.sahne; p.u0 = p.sahne === o.sahne ? o.bit - o.bas : 0; p.ilk = o.ilk; } });

@@ -350,21 +350,57 @@
   },
   {
    "bas": 426.15,
-   "bit": 442.59,
+   "bit": 432.98,
    "ilk": "H15",
-   "son": "H17",
+   "son": "H15",
    "sahne": "cagri",
    "kaynak": "lib/kordev.js kal=0",
-   "not": "dev seslenir"
+   "not": "dev seslenir (yakın)"
+  },
+  {
+   "bas": 432.98,
+   "bit": 437.83,
+   "ilk": "H16",
+   "son": "H16",
+   "sahne": "haykir",
+   "kaynak": "lib/haykir.js",
+   "not": "Odysseus bir kez daha konuşur"
+  },
+  {
+   "bas": 437.83,
+   "bit": 442.59,
+   "ilk": "H17",
+   "son": "H17",
+   "sahne": "acilan",
+   "kaynak": "kanca.html pAcilan",
+   "not": "geniş: kıyıda dev, açılan gemi"
   },
   {
    "bas": 442.59,
-   "bit": 466.74,
+   "bit": 447.02,
    "ilk": "H18",
-   "son": "H20c",
+   "son": "H18",
    "sahne": "beddua",
-   "kaynak": "lib/kordev.js + deniz",
-   "not": "el suda ve kayada; Poseidon dalga ve ışık"
+   "kaynak": "lib/kordev.js kal=0",
+   "not": "dev denize döner, seslenir"
+  },
+  {
+   "bas": 447.02,
+   "bit": 457.41,
+   "ilk": "H19",
+   "son": "H19",
+   "sahne": "bedduadeniz",
+   "kaynak": "lib/kordev.js, kamera denizde",
+   "not": "ses suyun üstünden gemiye gider"
+  },
+  {
+   "bas": 457.41,
+   "bit": 459.4,
+   "ilk": "H20",
+   "son": "H20",
+   "sahne": "poseidon",
+   "kaynak": "deniz",
+   "not": "deniz kabarır (su dokusunda)"
   },
   {
    "bas": 459.4,
@@ -372,6 +408,15 @@
    "sessiz": true,
    "sonra": "H20",
    "not": "Poseidon duydu: dalga"
+  },
+  {
+   "bas": 460.9,
+   "bit": 468.24,
+   "ilk": "H20b",
+   "son": "H20c",
+   "sahne": "tayfa",
+   "kaynak": "sirenler.html alt şerit",
+   "not": "kürekteki yoldaşlar, yakın"
   },
   {
    "bas": 468.24,
