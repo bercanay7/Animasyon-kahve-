@@ -51,7 +51,7 @@ function dzMagara(c, t, o = {}) {
 // Kiklop (Polyphemos): dev siyah figür; dalgalı uzun saç (kıvırcık top değil), uzun sakal, alında tek küçük sıcak göz.
 // x, y: leğen (figure() kökü), s ölçek; o.kor: 0..1 körlük (göz kapanır, yerine koyu kazıma), o.p: duruş
 function dzKiklop(c, x, y, s, dir, t, o = {}) {
-  const lk = { hair: 'long', dalgaliSac: true, noCurls: true, beard: 'long', eyeY: -8.3, eyeS: .85, blind: (o.kor || 0) > .5, smooth: true, anat: true, noInner: false,
+  const lk = { hair: 'long', dalgaliSac: true, noCurls: true, beard: 'long', eyeY: -8.3, eyeS: .85, blind: (o.kor || 0) > .5, korIz: (o.kor || 0) > .5, smooth: true, anat: true, noInner: false,
     garment: 'short', khiton: { col: '#3B2116', edge: 1.1 }, jaw: false, noBand: false }; // hipwrap'in sarkan kuşak ucu kılıç okunuyor (14 Aralık)
   const sty = { ...STY.black, eye: '#C9703F' };
   window.FIG_T = t;

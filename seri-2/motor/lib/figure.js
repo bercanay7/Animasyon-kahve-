@@ -619,6 +619,9 @@ function drawHead(G, f, J, det) {
         const es = lk.eyeS || 1, ex = x => 3.55 + (x - 3.55) * es, eY = y => ey + (y - ey) * es; // lk.eyeS: daha iri göz (karakter ayrımı)
         const ew = 1 + (p.eyeWide || 0); // tur 2: şaşkınlıkta göz açılır
         det(c => { c.moveTo(ex(2.2), eY(ey)); c.quadraticCurveTo(ex(3.5), eY(ey - .9 * bl * ew), ex(4.9), eY(ey - .2)); c.quadraticCurveTo(ex(3.5), eY(ey + .6 * bl * ew), ex(2.2), eY(ey)); }, .36 * Math.sqrt(es));
+        if (lk.blind && lk.korIz) { const R = '#B3261A'; // kör tek göz (Odysseia): verev kırmızı yarık ve aşağı iki iz; lib/kordev.js yakın planıyla aynı dil (üslupla, yara ayrıntısı yok)
+          G.paint(c => { c.moveTo(ex(1.7), eY(ey - 1.25)); c.lineTo(ex(2.15), eY(ey - 1.45)); c.lineTo(ex(5.4), eY(ey + .75)); c.lineTo(ex(4.95), eY(ey + .95)); c.closePath(); }, R);
+          G.paint(c => { c.rect(ex(2.9), eY(ey + .5), .42 * es, 2.5 * es); c.rect(ex(4.0), eY(ey + .7), .38 * es, 1.6 * es); }, R); }
         if (bl > (p.eyeWide ? .6 : .3) && !lk.blind) G.paint(c => c.arc(ex(3.75), eY(ey - .12), .36 * es, 0, TAU), sty.eye || '#8E5A34'); // karikatür kuralı (CLAUDE.md): göz bebeği küçük ve sıcak tonda; bembeyaz akı (cut) yok // lk.blind: açık ama boş göz (bebeksiz); tur 3: iri gözde yarı kırpışta bebek kapaktan taşmasın
       }
     }
