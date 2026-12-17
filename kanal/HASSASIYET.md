@@ -124,6 +124,8 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 
 - **Koyu zeminde bantlı başlık + hüküm cümlesi (kapak; Odysseia C2, 17 Aralık, Neon iddiası, 168 px karede kısmen doğrulandı):** vazo bordürü küçük boyda kaybolunca tek profil, kırmızı bantlı başlık ve "BİR CÜMLE YETTİ." gibi hüküm kalıbı kıssa ya da siyasi polemik kapağı okunabilir. Antik bağlam küçük boyda da görünmeli (kiremit zemin, gemi, ikinci figür).
 
+- **Boş avuç yukarı uzatılmış iki kol = dua/niyaz eli; alna siper edilen tek el + dik gövde = asker selamı (Odysseia animatik v2, 17 Aralık):** sunma pozunda nesne (tas) elde çizilmeden poz kalmaz; korkuyla siper iki kolla başın üstünde ya da çömelmiş figürde verilir.
+
 ## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
 - `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
