@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 17 Ara | Odysseia okumasının gerekçesi (10 ekran, Gemini; açık talimat yok) | bitti | Okuma günlüğüne dış gerekçe olarak işlendi, Odysseia sohbetine iletildi: ucuz kefaret yok, hayatta kalmak zafer değil, kanca nedeni (haykırış) ilk 10 sn'de verir, "anlatan da hayatta kalan" tek cümle. Paket kararı: başlık 3 "Odysseus 12 Gemiyle Gitti. Neden Tek Döndü?", yedek 2; en az 6 çizilmiş kapak adayı istendi |
 | 17 Ara | "Soru gelmedi, sen sorup ona iletir misin" (kullanıcı; Odysseia okuması) | bitti | Merkez üç seçenekli soru sordu: hüküm "borcunu ödemeden döndü", son soru karar verene, en güçlü an adını haykırdığı an. Odysseia sohbetine iletildi; `kanal/OKUMA_SESI.md` günlüğüne yazıldı |
 | 17 Ara | "Öğrendiklerimizi, araştırdıklarımızı bu videoda uygulayalım ve gerçekten tutsun artık" (kullanıcı) | yapılıyor | Dersler tek listede ve dört kapıya bağlı: `analiz/2026-12-17-odysseia-uygulama.md` (hedefler, 19 madde, en büyük risk kapı/paket). Odysseia sohbetine iletildi; K1'in ilk işi paket |
 | 17 Ara | "Yeni videoya başlayalım mı?" (kullanıcı) | yapılıyor | Evet: sıradaki üretilmemiş video Odysseia (7 Ocak; öncesindeki beş yayın hazır). K1 bugün başlatıldı (seri-2 sohbeti): ~20 dk sürüm, bağımsız bloklar, ad haykırışta iki sürüm, son cümle üç aday; senaryo taslağı, başlıklar, kapak taslakları, kaynak denetimi. Kredi yok; seslendirme onayı sonra |
