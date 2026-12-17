@@ -147,7 +147,7 @@ const SAHNE = {
   cekis: (u, t) => { OV.a = .1; OV.cek = .5 + .5 * Math.sin(t * 4.3); OV.tayfa = 1; HAY(t); },
   yuzyakin: (u, t, d) => { OV.a = -.3 + sm(.3, 1, u / d) * 1.2; OV.cek = .3; HAY(t); }, yuzyakin2: (u, t) => { OV.tayfa = 2; HAY(t); },
   adyazi: (u, t, d) => { const q = u / d; OV.kal = 0; OV.at = 0; KOR(.2 + u * .04); // üç ad sırayla yazılır ve gemiden deve doğru kayar: ad, baba adı, ev
-    [['ΟΔΥΣΣΕΥΣ', 0, 330], ['ΛΑΕΡΤΙΑΔΗΣ', .36, 470], ['ΙΘΑΚΗ', .68, 610]].forEach(([w, q0, y]) => { if (q > q0) dipinto(ctx, w, 240 + (q - q0) * 260, y, 84, { col: DZ.ink, p: sm(q0, q0 + .22, q), align: 'left', seed: 3 }); }); },
+    [['ΟΔΥΣΣΕΥΣ', .14, 330], ['ΛΑΕΡΤΙΑΔΗΣ', .42, 470], ['ΙΘΑΚΗ', .72, 610]].forEach(([w, q0, y]) => { if (q > q0) dipinto(ctx, w, 240 + (q - q0) * 260, y, 84, { col: DZ.ink, p: sm(q0, q0 + .16, q), align: 'left', seed: 3 }); }); },
   uc: (u, t, d) => { const q = u / d; if (q < .34) { OV.a = 1; HAY(t); } else if (q < .67) { OV.kal = 0; OV.at = 0; KOR(.3 + u * .05); } else SAHNE.denizgenis(u, t, d); },
   cagri: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.3 + (t % 1.7) * .1); },
   beddua: (u, t, d) => { OV.kal = 0; OV.at = 0; KOR(.2 + u * .04); },
