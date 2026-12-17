@@ -34,3 +34,7 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 4. **Boş kürek planı hâlâ soyut:** oturak çizgileri çit okunuyor; suda yüzen kürek mızrak okunabiliyor (eski bulgu, HASSASIYET'te var). Plan daha geniş kurulur: geminin tamamı, boş sıralar, yelken inik.
 5. **Kancadan hikâyeye geçiş yavaşlıyor** (45 yaş, iki sürümde): ilk hikâye cümlesi "Gece, sis içinde…" masal temposunda. İlk hikâye planı hareketle ve gerilimle açılır.
 6. Bağırma işareti (ses yayları) telefonda kayboluyor: ağız ve beden pozu taşımalı; sesli sürümde haykırış zaten duyulmayacak (sessiz plan), poz daha da önemli.
+
+## Haykırış sahnesi (motor, 17 Aralık)
+- v1 (`neon_haykir_v1.md`): 5 / 6 / 6,5. Düz el yanağın yanında: siper %60, dua/tekbir çağrışımı (HASSASIYET'e girdi); tutma %45.
+- v2 (`neon_haykir_v2.md`): el kalktı, jest riski %0; tutma %65. Neon'un "donuk" hükmü ölçüm hatası: 2 sn'lik döngü 1 kare/sn örneklemede hep aynı faza düştü (karede hareket var). Ders: Neon'a giden döngü tam saniyenin katı olmaz. Kalan iki gerçek bulgu: ağız küçük çentik okunuyor; üç paralel düz kol kürek/sopa okunuyor.
