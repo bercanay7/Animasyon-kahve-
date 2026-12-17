@@ -145,3 +145,14 @@ Süreler ~14,5 karakter/sn ile; görüntü mevcut motor ve levhalarla.
 **Elenenler:** K-A (K-B'nin sebebi adsız hâli), K-C (görüntüsü K-G'ye geçti), K-D (kullanıcının elediği yön, vaat geç), K-E (soyut; fikri sonda S10'da yaşıyor).
 
 **Not:** üçünün ilk karesi aynı (sayaç). Fark 2,6 sn'den sonra: K-F′ çelişki (sakladı / söyledi), K-B′ en kısa yol (bir cümle), K-G olay sırası (kurtuldu, haykırdı). Animatikte sınanan bu.
+
+## Adım 2: sessiz animatikler (17 Aralık)
+- Sayfa: `seri-2/motor/deneme/kanca.html?v=F|B|G` (söz ekran yazısı, y ≈ 120). Render: `SAYFA=kanca.html SURE=15 MB=1 CRF=22 node seri-2/motor/deneme/render.js G cikti.mp4` (B için SURE=13). Her biri ~30 sn'de çıkar; mp4 depoya girmez.
+- Saniyede bir kare: `kanca/kare_F.jpg`, `kare_B.jpg`, `kare_G.jpg`. Neon istemi: `kanca/istem_neon.txt` (üç izleyici kişiliği).
+- Planlar: sayaç (iki sıra altışar gemi, söner) → [F: kor uç ve dev] / [G: açılan gemi, kıyıda kör dev] → haykırış (pruvada bağıran, iki adam kolundan çeker, kıyıda dev) → devin denize dönen yüzü → boş kürekler → hikâyenin ilk planı (sis, gemiler).
+- **Kendi bakışım (karede):**
+  - Sayaç tek sıra on iki gemiyle telefonda okunmuyordu; iki sıra altışar oldu.
+  - Boş oturakları direkli çizince T şekilleri haç sırası okundu; oturaklar çıktı, bırakılmış kürekler kaldı. `kanal/HASSASIYET.md`'ye eklenmeli (merkez): "sıra hâlinde T biçimli oturak ya da direk".
+  - Uyuyan dev öne eğik gövdeyle rükû okundu; arkaya yaslandı. Kaba hâlinde hâlâ ayakta duruyor, uyuduğu okunmuyor: K-F′ seçilirse plan L4 mağarasında yatan devle yeniden kurulur.
+  - Haykırış planında bağıran ile çekenler aynı boyda ve yakın; kimin bağırdığı ağız ve geriye çekilen kolla ayrılıyor, uzak planda zayıf. Seçilen adayda bu plan yakın çekilir (pruva, üç figür).
+- **Neon bu kapta yok** (`agy` kurulu değil, giriş kullanıcıdan kod ister): izletme merkezde.

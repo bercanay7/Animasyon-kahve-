@@ -1,5 +1,5 @@
 // Odysseia üslup denemesi: node seri-2/motor/deneme/render.js <a|b> <çıktı.mp4>
-// Ortam: WORKERS=3, MB=4, CRF=18. Sessiz (ses izi boş AAC, dil etiketi tur); 15 sn, 1920×1080, 30 fps, BT.709.
+// Ortam: SAYFA=kanca.html (v=F|B|G), SURE=15, WORKERS=3, MB=4, CRF=18. Sessiz (ses izi boş AAC, dil etiketi tur); 15 sn, 1920×1080, 30 fps, BT.709.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const http = require('http'), fs = require('fs'), path = require('path');
@@ -12,8 +12,8 @@ const run = a => new Promise((r, j) => spawn('ffmpeg', a, { stdio: ['ignore', 'i
 (async () => {
   const v = process.argv[2] || 'a', out = path.resolve(process.argv[3] || `odysseia_deneme_${v}.mp4`);
   const tmp = out + '.parts'; fs.mkdirSync(tmp, { recursive: true });
-  const srv = await serve(), url = `http://127.0.0.1:${srv.address().port}/deneme/index.html?v=${v}`;
-  const N = 15 * FPS, per = Math.ceil(N / WORKERS), t0 = Date.now();
+  const srv = await serve(), url = `http://127.0.0.1:${srv.address().port}/deneme/${process.env.SAYFA || 'index.html'}?v=${v}`;
+  const N = (+process.env.SURE || 15) * FPS, per = Math.ceil(N / WORKERS), t0 = Date.now();
   const work = async w => {
     const a = w * per, b = Math.min(N, a + per); if (a >= b) return null;
     const br = await chromium.launch(), pg = await br.newPage({ viewport: { width: 1920, height: 1080 } });

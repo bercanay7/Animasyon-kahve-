@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>Odysseia kanca animatiği (sessiz, kaba)</title>
+<style>html,body{margin:0;background:#000}</style></head><body>
+<canvas id="c"></canvas>
+<script src="../lib/core.js"></script><script src="../lib/style.js"></script><script src="../lib/anim.js"></script>
+<script src="../lib/figure.js"></script><script src="../lib/walk.js"></script><script src="../lib/env.js"></script>
+<script src="../lib/world.js"></script><script src="../lib/deniz.js"></script><script src="../lib/kiklop.js"></script><script src="../lib/sirenler.js"></script>
+<script>
+'use strict';
+// Kanca elemesi adım 2 (odysseia/kanca_adaylari.md): ?v=F | B | G. 15 sn, sessiz; söz ekran yazısı olarak (y < 880). Kaba animatik: plan ve sıra sınanır, cila değil.
+const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
+const Q = new URLSearchParams(location.search), V = Q.get('v') || 'G', IM = {};
+const ODY = { rf: false, beard: 'pointed', sadeSakal: true, headgear: 'pilos', pilosYuvarlak: true, eyeS: .8, jaw: false, noCurls: true, smooth: true, anat: true, noInner: false, hairPts: HAIR_MOD, garment: 'short', khiton: { col: '#1E0D09', edge: 1.4 }, noBelt: true };
+const fig = (c, x, y, s, dir, lk, p, seed = 21) => figure(c, { x, y: y - 48 * s, s, dir, sty: STY.black, seed, idle: .5, lineK: 1.3, cutCol: '#C9703F', faceW: .7, lk, p });
+const sm = (a, b, t) => { const u = clamp((t - a) / (b - a)); return u * u * (3 - 2 * u); };
+// --- planlar (u: plan içi saniye, t: film saniyesi) ---
+function pSayac(u, t, o) { // on iki gemi; o.son: sönmenin bittiği plan saniyesi, o.bas: başladığı
+  ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H);
+  dzDisk(ctx, 1500 - u * 14, 300, 120, '#E9B872');
+  dzDeniz(ctx, -300, W + 300, 760, 3, 60, t);
+  const kalan = o.bas == null ? 12 : 12 - 12 * sm(o.bas, o.son, u);
+  dzSayac(ctx, 260, 470, 1400, Math.min(6, kalan), t, { n: 6 }); dzSayac(ctx, 260, 660, 1400, Math.max(0, kalan - 6), t, { n: 6 }); // iki sıra: telefonda okunur boy
+}
+function pKiyi(u, t) { const L = DZ_L1, map = dzLevha(ctx, IM.L1, t, { kirp: L.kirp }), [, yU] = map(0, L.ufuk), [, yK] = map(0, L.kiyi);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, yU, W, yK - yU); ctx.clip(); dzDeniz(ctx, -300, W + 300, yU + (yK - yU) * .3, 2, (yK - yU) * .3, t, ['#5E2E1A', '#4A2314', '#3B1B12']); ctx.restore();
+  ctx.fillStyle = DZ.ink; ctx.save(); ctx.translate(1180, yK + 40); ctx.rotate(.08); ctx.fillRect(-120, -7, 240, 14); ctx.restore();
+  fig(ctx, 700 + u * 25, yK + 30, 2.6, 1, { ...ODY, headgear: null }, { head: .12, torso: .12 });
+  dzSayac(ctx, 560, 190, 800, 0, t);
+}
+function pAcilan(u, t) { // kurtulmuş: gemi kıyıdan açılıyor, kıyıda kör dev (uzak)
+  const L = DZ_L6, map = dzLevha(ctx, IM.L6, t, { kirp: L.kirp }), [, gyU] = map(0, L.ufuk);
+  dzKontur(ctx, cc => dzKiklop(cc, 1420, gyU + 60, 4.2, -1, t, { kor: 1, p: { torso: .1, head: -.15 } }), '#D99A68', 3);
+  dzGemi(ctx, 760 - u * 60, gyU + 170, 2.2, t, { kurekci: 4, dumen: true });
+}
+function pHaykir(u, t) { // pruvada ayakta bağıran adam; arkasındaki iki adam kolundan çeker; uzakta kıyıda kör dev
+  ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H);
+  dzDisk(ctx, 300, 330, 100, '#E9B872');
+  ctx.fillStyle = '#3B2116'; ctx.beginPath(); ctx.moveTo(1500, 800); ctx.lineTo(1560, 560); ctx.lineTo(1700, 500); ctx.lineTo(1920, 540); ctx.lineTo(1920, 800); ctx.fill(); // kıyı kayası
+  dzKiklop(ctx, 1700, 505, 3.4, -1, t, { kor: 1, p: { torso: .12, head: -.2 } });
+  const gx = 760, gy = 790, gs = 3.6, bob = Math.sin(t * 1.6) * 2.5 * gs;
+  dzGemi(ctx, gx, gy, gs, t, { kurekci: 0 });
+  window.FIG_T = t; const dk = gy - 10 * gs + bob, itki = Math.sin(u * 7) * .05;
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, gy - 26 * gs + bob); ctx.clip(); // bacaklar küpeştenin ardında
+  const K = '#E9CFA4';
+  dzKontur(ctx, cc => fig(cc, gx - 60, dk, 3.3, 1, { ...ODY, headgear: null, beard: 'short' }, { torso: .32, shN: -.85, elN: -.55, shF: -.7, elF: -.6, head: .1, handN: 'fist', handF: 'fist' }, 35), K, 2);
+  dzKontur(ctx, cc => fig(cc, gx + 110, dk, 3.3, 1, { ...ODY, headgear: null }, { torso: .24, shN: -.9, elN: -.5, shF: -.4, head: .05, handN: 'fist' }, 49), K, 2);
+  dzKontur(ctx, cc => fig(cc, gx + 235, dk, 3.6, 1, ODY, { torso: -.12 + itki, head: -.3, neck: -.1, shN: .5, elN: -.9, shF: .9, elF: -.3, mouthOpen: 1, browUp: .8, handN: 'fist', handF: 'fist' }), K, 2); // bağıran: bir kolu geride tutuluyor
+  ctx.restore();
+  dzDeniz(ctx, -300, W + 300, 850, 2, 60, t);
+}
+function pDev(u, t) { // kör devin denize dönen yüzü
+  ctx.fillStyle = '#B86A3E'; ctx.fillRect(0, 0, W, H);
+  dzDeniz(ctx, -300, 900, 820, 2, 70, t);
+  ctx.fillStyle = '#3B2116'; ctx.beginPath(); ctx.moveTo(760, 1080); ctx.lineTo(820, 900); ctx.lineTo(1920, 870); ctx.lineTo(1920, 1080); ctx.fill();
+  dzKiklop(ctx, 1300, 930 - sm(0, 2, u) * 40, 9.5, -1, t, { kor: 1, p: { torso: .08, neck: -.1 - sm(0, 2.5, u) * .25, head: -.25, mouthOpen: sm(.8, 2, u) * .7, mouthFlat: false } });
+}
+function pKurek(u, t) { // boş kürek sıraları: borda, boş oturaklar, bırakılmış kürekler suda sürüklenir
+  ctx.fillStyle = '#C47A4A'; ctx.fillRect(0, 0, W, H);
+  const k = 1 + u * .012; ctx.save(); ctx.translate(W / 2, 600); ctx.scale(k, k); ctx.translate(-W / 2, -790);
+  ctx.fillStyle = DZ.ink; ctx.beginPath(); ctx.moveTo(-40, 690); ctx.quadraticCurveTo(W / 2, 640, W + 40, 670); ctx.lineTo(W + 40, 800); ctx.quadraticCurveTo(W / 2, 830, -40, 810); ctx.fill();
+  ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, 712); ctx.quadraticCurveTo(W / 2, 664, W + 40, 692); ctx.moveTo(-40, 786); ctx.quadraticCurveTo(W / 2, 800, W + 40, 780); ctx.stroke();
+  ctx.fillStyle = '#C47A4A'; for (let i = 0; i < 12; i++) { const px = 90 + i * 160; ctx.beginPath(); ctx.ellipse(px, 748 - Math.sin(px / W * PI) * 16, 13, 8, 0, 0, TAU); ctx.fill(); }
+  // bırakılmış kürekler: deliklerden suya sarkar, her biri başka açıda ve boyda, akıntıyla salınır (oturak direği T şekli haç sırası okunuyordu)
+  ctx.strokeStyle = DZ.ink; ctx.lineCap = 'round'; ctx.lineWidth = 12;
+  for (let i = 0; i < 12; i++) { if (i === 3 || i === 8) continue; const px = 90 + i * 160, py = 748 - Math.sin(px / W * PI) * 16, a = 1.05 + noise1(i * 3.7, 9) * .5 + Math.sin(t * .8 + i * 1.9) * .06, l = 250 + noise1(i * 1.3, 4) * 70;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - Math.cos(a) * l, py + Math.sin(a) * l); ctx.stroke(); }
+  ctx.restore(); dzDeniz(ctx, -300, W + 300, 730, 3, 70, t);
+}
+function pKor(u, t) { // adını saklayınca: karanlık mağara, uyuyan dev, kızgın kazık ucu yaklaşır
+  ctx.fillStyle = '#1E0D09'; ctx.fillRect(0, 0, W, H);
+  dzKontur(ctx, cc => dzKiklop(cc, 1250, 780, 9, -1, t, { p: { torso: -.22, neck: .25, head: .4, shN: .15, shF: .1 } }), '#D99A68', 3);
+  const ux = 250 + sm(0, 2.2, u) * 360, uy = 560 - sm(0, 2.2, u) * 60;
+  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = '#5E2E1A'; ctx.lineWidth = 30; ctx.beginPath(); ctx.moveTo(ux - 700, uy + 160); ctx.lineTo(ux, uy); ctx.stroke();
+  const g = ctx.createLinearGradient(ux - 150, uy + 34, ux, uy); g.addColorStop(0, 'rgba(255,150,60,0)'); g.addColorStop(1, '#FFC46B'); ctx.strokeStyle = g; ctx.lineWidth = 26 + Math.sin(t * 9) * 2; ctx.beginPath(); ctx.moveTo(ux - 150, uy + 34); ctx.lineTo(ux, uy); ctx.stroke(); ctx.restore();
+}
+function pSis(u, t) { const L = DZ_L2, map = dzLevha(ctx, IM.L2, t, { kirp: L.kirp }); // hikâyenin ilk planı
+  for (let i = 0; i < 4; i++) { const [gx, gy] = map(140 + i * 230 + u * 16, 500 + (i % 2) * 40); dzGemi(ctx, gx, gy, 1.5 - i * .15, t + i, { kurekci: 4 }); }
+}
+// --- kurgu: [başlangıç sn, plan, seçenek]; yazılar: [baş, son, metin] ---
+const KURGU = {
+  F: { p: [[0, pSayac, { bas: 1.2, son: 2.3 }], [2.5, pKor], [4.8, pHaykir], [7.3, pDev], [9.5, pKurek], [12.6, pSis]],
+       y: [[0, 1.4, 'On iki gemiyle gitti.'], [1.4, 2.5, 'Yalnız döndü.'], [2.6, 4.8, 'Adını saklayınca kurtulmuştu.'], [4.8, 7.2, 'Adını söyleyince hepsini kaybetti.'], [7.4, 9.4, 'Neden söyledi?'], [9.6, 12.4, 'Peki bedelini neden kürektekiler ödedi?'], [12.8, 15, 'Gece, sis içinde, on iki gemi bir adaya yanaştı.']] },
+  B: { p: [[0, pSayac, { bas: 1.2, son: 2.5 }], [2.9, pHaykir], [4.7, pDev], [6.3, pKurek], [9.4, pSis]],
+       y: [[0, 1.4, 'On iki gemiyle gitti.'], [1.4, 2.8, 'Yalnız döndü.'], [3.0, 4.6, 'Bir cümle yüzünden.'], [4.8, 6.2, 'Hangi cümle?'], [6.4, 9.2, 'Peki bedelini neden kürektekiler ödedi?'], [9.6, 13, 'Gece, sis içinde, on iki gemi bir adaya yanaştı.']] },
+  G: { p: [[0, pSayac, { bas: 1.3, son: 2.5 }], [2.7, pAcilan], [4.0, pHaykir], [5.9, pDev], [8.9, pKurek], [12.0, pSis]],
+       y: [[0, 1.5, 'On iki gemiyle gitti.'], [1.5, 2.7, 'Yalnız döndü.'], [2.8, 4.0, 'Kurtulmuştu bile.'], [4.0, 5.8, 'Sonra adını haykırdı.'], [6.0, 8.8, 'Bir ad, on iki gemiye nasıl mal olur?'], [9.0, 11.8, 'Peki bedelini neden kürektekiler ödedi?'], [12.2, 15, 'Gece, sis içinde, on iki gemi bir adaya yanaştı.']] },
+}[V];
+function renderAt(t) {
+  baseT(ctx); window.FIG_T = t;
+  let pl = KURGU.p[0]; for (const q of KURGU.p) if (t >= q[0]) pl = q;
+  pl[1](t - pl[0], t, pl[2] || {});
+  friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' });
+  applyTexture(ctx, .9);
+  const yz = KURGU.y.find(q => t >= q[0] && t < q[1]);
+  if (yz) { ctx.save(); ctx.font = '600 64px Georgia, "DejaVu Serif", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(yz[2]).width; ctx.fillStyle = 'rgba(14,9,7,.82)'; ctx.fillRect(W / 2 - w / 2 - 36, 118 - 52, w + 72, 104);
+    ctx.fillStyle = '#F1E3C6'; ctx.fillText(yz[2], W / 2, 120); ctx.restore(); }
+  return cv;
+}
+window.renderAt = renderAt; window.READY = false;
+(async () => { buildTextures(); for (const k of ['L1', 'L2', 'L6']) { IM[k] = new Image(); IM[k].src = '../levha/' + k + '.jpg'; await IM[k].decode(); } renderAt(+(Q.get('t') || 0)); window.READY = true; })();
+</script></body></html>
