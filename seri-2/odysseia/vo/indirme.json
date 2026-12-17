@@ -1,0 +1,12 @@
+{
+ "flow_id": "3MX3ZaScrZOiGmUCChvt",
+ "voice": "Emrullah",
+ "voice_id": "DpEiQMnL9WxMsymCsjPY",
+ "model": "eleven_v4",
+ "not": "Bölüm başına tek çağrı, iki çekim (a, b). Ham mp3 depoya girmez; indirilen dosyalar oturumun scratchpad'inde, kalıcı kopya kullanıcının Drive arşivinde. Bağlayıcıda %50 indirim: ~0,50 kredi/karakter. İndirme bağlantıları süreli; yeniden indirmek için creative_get_flow_run_status(flow_id, session).",
+ "cekimler": {
+  "okunus1": {"node": "DZUPUoFPaXr0i1r1ldXS", "session": ["Q9PHC6zITOVJQrLBBDeP"], "gen": ["BZZ2AueGSBRvZRtxKXXr"], "karakter": 400, "kredi": 201, "sure": [34.88]},
+  "s08": {"bolum": "8 Ad", "node": "9wzAWzuUGUMnlAIVetoK", "session": ["Z8i6av6H0g5Gw3YUoTRK", "tH0DNdRfQxbSx1QOP30H"], "gen": ["w9EI2DxVFF0y2PmMfhzW", "bqasxYCktPokgxgSe4kI"], "karakter": 1802, "kredi": 1806, "sure": [116.88, 115.68]}
+ },
+ "toplam_kredi": 2007
+}

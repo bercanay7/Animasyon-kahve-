@@ -1,0 +1,343 @@
+[
+ {
+  "ad": "s00",
+  "bolum": "Kanca",
+  "idler": [
+   "K01",
+   "K02",
+   "K03",
+   "K04",
+   "K05"
+  ],
+  "metin": "[calmly] On iki gemiyle gitti.\n[calmly] Yalnız döndü.\n[calmly] Bir cümle yüzünden.\n[calmly] Hangi cümle?\n[calmly] Peki bedelini neden kürektekiler ödedi?",
+  "karakter": 153
+ },
+ {
+  "ad": "s01",
+  "bolum": "1 Kal ya da git",
+  "idler": [
+   "A01",
+   "A01b",
+   "A02",
+   "A03",
+   "A05",
+   "A06",
+   "A07",
+   "A08",
+   "A10",
+   "A11",
+   "A12",
+   "A13"
+  ],
+  "metin": "[calmly] Gece. Ay yok; sis gemileri sarmış.\n[calmly] On iki gemi, karayı gören olmadan kuma oturdu.\n[calmly] Kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.\n[calmly] En iyi on iki adamını ve bir tulum şarabı aldı; yüksek ağızlı bir mağaraya girdiler.\n[calmly] Mağara boştu; ama biri yaşıyordu: sepetler peynir, ağıllar kuzu doluydu.\n[calmly] Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.\n[calmly] Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu.\n[calmly] Dinlese çok daha iyi olurdu; bunu sonra kendisi söyleyecek.\n[calmly] Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüyle hepsi dibe kaçıştı.\n[calmly] Bir Kikloptu: tek gözlü bir dev. Bir insandan çok, ormanlı bir dağ doruğuna benziyordu.\n[calmly] Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.\n[calmly] O kayayı yirmi iki araba yerinden oynatamazdı.",
+  "karakter": 907
+ },
+ {
+  "ad": "s02",
+  "bolum": "2 Gemi nerede",
+  "idler": [
+   "B01",
+   "B02",
+   "B03",
+   "B04",
+   "B05",
+   "B06",
+   "B07",
+   "B08",
+   "B09",
+   "B10",
+   "B11",
+   "B12",
+   "B13",
+   "B14"
+  ],
+  "metin": "[calmly] Dev koyunlarını sağdı. Sonra ateşi yaktı ve adamları gördü.\n[calmly] Sordu: yabancılar, kimsiniz?\n[calmly] Kaptan cevap verdi: Troya'dan dönen Akalarız. Rüzgârlar bizi yolumuzdan saptırdı.\n[calmly] Konuğuz, dedi. Konuğu Zeus korur.\n[calmly] Devin cevabı kısaydı: biz Kikloplar Zeus'u umursamayız.\n[calmly] Sonra bir şey daha sordu. Gemin nerede? Yakında mı, uzakta mı?\n[calmly] Kaptan tuzağı gördü ve yalan söyledi: gemimiz kayalarda parçalandı.\n[calmly] Dev cevap vermedi. Uzandı, iki adamı kavradı.\n[calmly] Onları yere çarptı. Sonra yedi; kemiklerine kadar.\n[calmly] Ötekiler ağlayarak Zeus'a yakardı. Ellerinden başka bir şey gelmiyordu.\n[calmly] Dev üstüne süt içti, koyunlarının arasına uzandı ve uyudu.\n[calmly] Kaptan kılıcına davrandı. Onu uykusunda, ciğerinden vurmayı düşündü.\n[calmly] Sonra durdu. Dev ölürse kayayı kim kaldıracaktı?\n[calmly] İnleyerek sabahı beklediler.",
+  "karakter": 892
+ },
+ {
+  "ad": "s03",
+  "bolum": "3 Kazık",
+  "idler": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06",
+   "C07",
+   "C08",
+   "C10"
+  ],
+  "metin": "[calmly] Sabah dev ateşi yaktı, koyunlarını sağdı. Sonra iki adama daha uzandı.\n[calmly] Sürüsünü dışarı çıkardı ve kayayı yerine koydu.\n[calmly] Kaptan içeride sekiz adamla kaldı. Öç almanın yolunu arıyordu.\n[calmly] Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar.\n[calmly] Ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.\n[calmly] Sivri gövdeyi gübrenin altına sakladılar.\n[calmly] Sonra kura çektiler: onu kaptanla birlikte kim kaldıracak? Dört kişi çıktı.\n[calmly] Akşam dev döndü. Bu kez koçları da içeri aldı. Sonra iki adam daha.\n[calmly] Kalmaya kaptan karar vermişti. On iki adamla girmişlerdi; altısı kaldı.",
+  "karakter": 694
+ },
+ {
+  "ad": "s04",
+  "bolum": "4 Şarap ve ad",
+  "idler": [
+   "D01",
+   "D02",
+   "D03",
+   "D04",
+   "D05",
+   "D06",
+   "D07",
+   "D08",
+   "D09"
+  ],
+  "metin": "[calmly] Sırık hazırdı. Ama dev uyanıktı.\n[calmly] Kaptan bir tas şarapla onun önüne çıktı.\n[calmly] Al, dedi; insan etinin üstüne şarap iç. Gemimizde böyle bir içki vardı.\n[calmly] Koyu, tatlı bir şaraptı; bir ölçüsüne yirmi ölçü su katılırdı. Dev sek içti.\n[calmly] Çok beğendi. Bir tas daha istedi. Sonra bir daha. Üç kez içti.\n[calmly] Ve sordu: adın ne? Söyle de sana bir konuk armağanı vereyim.\n[calmly] Kaptan cevap verdi: Adım Kimse. Annem, babam, bütün yoldaşlarım bana Kimse der.\n[calmly] Dev armağanını söyledi: Kimse'yi en son yiyeceğim. Ötekileri ondan önce.\n[calmly] Sonra sırtüstü devrildi. Uyudu.",
+  "karakter": 612
+ },
+ {
+  "ad": "s05",
+  "bolum": "5 Kor uç",
+  "idler": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06",
+   "E07",
+   "E08"
+  ],
+  "metin": "[calmly] Ateş hâlâ yanıyordu.\n[calmly] Sırığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.\n[calmly] Kaptan adamlarına yürek verdi: şimdi korkup geri çekilen olmasın.\n[calmly] Dört adam kazığı kaldırdı ve kor ucu devin tek gözüne dayadı.\n[calmly] Kaptan üstüne abandı ve çevirdi; bir gemi ustası kirişi matkapla nasıl delerse öyle.\n[calmly] Göz cızırdadı; kızgın bir balta suya sokulmuş gibi.\n[calmly] Dev öyle bir haykırdı ki kayalar çınladı. Adamlar dört yana kaçıştı.\n[calmly] Dev kazığı gözünden çekip fırlattı.",
+  "karakter": 539
+ },
+ {
+  "ad": "s06",
+  "bolum": "6 Kimse",
+  "idler": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06"
+  ],
+  "metin": "[calmly] Sonra komşularına seslendi. Öteki Kikloplar tepelerdeki mağaralarından koşup geldi.\n[calmly] Kayanın dışından sordular: Polifemos, gecenin içinde neden böyle bağırıyorsun? Biri seni hileyle ya da zorla mı öldürüyor?\n[intense] Dev içeriden bağırdı: Dostlar, Kimse beni öldürüyor! Hileyle; zorla değil.\n[calmly] Komşuları şöyle anladı: ona dokunan yok. Hastaysan, dediler, baban Poseidon'a yakar.\n[calmly] Ve gittiler.\n[calmly] Kaptan bunu anlatırken şöyle diyecek: yüreğim güldü.",
+  "karakter": 487
+ },
+ {
+  "ad": "s07",
+  "bolum": "7 Koçlar",
+  "idler": [
+   "G01",
+   "G02",
+   "G03",
+   "G04",
+   "G05",
+   "G06",
+   "G07",
+   "G08",
+   "G09",
+   "G09b",
+   "G09c",
+   "G09d",
+   "G10",
+   "G11",
+   "G12",
+   "G13"
+  ],
+  "metin": "[calmly] Ama kaya hâlâ yerindeydi.\n[calmly] Dev inleyerek, el yordamıyla kayayı çekti ve eşiğe oturdu. Koyunların arasından sıvışmaya kalkanı yakalayacaktı.\n[calmly] Kaptan koçlara baktı. İri, kalın yünlü koçlar.\n[calmly] Onları söğüt dallarıyla üçer üçer bağladı. Ortadaki koçun karnının altına bir adam.\n[calmly] Kendine sürünün en büyük koçunu ayırdı. Karnının altına girdi, yüne iki eliyle yapıştı.\n[calmly] Öylece sabahı beklediler. Gün ağarınca koçlar otlağa yürüdü.\n[calmly] Dev her birinin sırtını yokladı. Karınlarına bakmak aklına gelmedi.\n[calmly] En son büyük koç çıktı; yününün ve altındaki adamın yüküyle ağır ağır.\n[calmly] Dev onu durdurdu ve okşadı. Güzel koçum, dedi; bugün neden en sona kaldın?\n[calmly] Sen hep en önde giderdin. Otlağa ilk sen, ırmağa ilk sen; akşam ağıla ilk sen dönerdin.\n[calmly] Sahibinin gözüne mi yanıyorsun? Bir alçak şarapla aklımı çeldi, o gözü kör etti.\n[calmly] Dilin olsa da söyleseydin: nerede saklanıyor?\n[calmly] Aradığı adam elinin bir karış altındaydı. Dev koçu bıraktı.\n[calmly] Dışarıdaydılar. Kaptan ve altı adam.\n[calmly] Koçları gemiye sürdüler. Gemidekiler dönmeyenlere ağlamaya başladı; kaptan kaşlarıyla susturdu.\n[calmly] Kürekçiler yerlerine oturdu. Kürekler suya indi. Kurtulmuşlardı.",
+  "karakter": 1249
+ },
+ {
+  "ad": "s08",
+  "bolum": "8 Ad",
+  "idler": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05",
+   "H06",
+   "H07",
+   "H08",
+   "H09",
+   "H10",
+   "H11",
+   "H15",
+   "H16",
+   "H17",
+   "H18",
+   "H19",
+   "H20",
+   "H20b",
+   "H20c",
+   "H21",
+   "H22",
+   "H23",
+   "H24",
+   "H25",
+   "H26"
+  ],
+  "metin": "[calmly] Ama kaptan susmadı.\n[calmly] Bir bağırış uzaklığından deve seslendi: yoldaşlarını yediğin adam o kadar da güçsüz değilmiş, Kiklop. Zeus sana ödetti.\n[calmly] Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.\n[calmly] Kaptan gemiyi sırıkla itti. Kürekçilere başıyla işaret etti; can havliyle asıldılar.\n[calmly] İki kat uzağa vardılar. Yeniden seslenecek oldu.\n[calmly] Adamları dört yandan yalvardı. Bu vahşiyi neden kışkırtıyorsun, dediler; az önce öldük sandık.\n[calmly] Sesini bir daha duyarsa, dediler, başımızı da gemiyi de ezer.\n[calmly] Dinlemedi. Öfkeyle bağırdı:\n[intense] Kiklop! Gözünü kimin kör ettiğini soran olursa de ki:\n[intense] kentler yıkan Odisseus. Laertesin oğlu. Evi İthaka'da.\n[calmly] Adını verdi. Babasının adını verdi. Evinin yerini verdi.\n[calmly] Dev seslendi: gel Odisseus, sana konuk armağanı vereyim. Babam Poseidon'dur; gözümü isterse o iyileştirir.\n[calmly] Odisseus bir kez daha konuştu: o gözü Poseidon bile iyileştiremez.\n[calmly] Dev artık kime beddua edeceğini biliyordu. Ve kime sesleneceğini.\n[intense] Duy beni, Poseidon. Laertesin oğlu Odisseus evine varmasın.\n[intense] Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.\n[calmly] Poseidon duydu.\n[calmly] Bence yolculuğun bedeli o tek cümlede biçildi.\n[calmly] Bedduada tek ad vardı: onunki. Yitirilecek olanlar yoldaşlarıydı.\n[calmly] İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.\n[calmly] On bir geminin beklediği adaya döndüler.\n[calmly] Odisseus o büyük koçu Zeus'a adadı.\n[calmly] Zeus adağa bakmadı.\n[calmly] Yola çıktılar; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.\n[calmly] On iki gemi hâlâ tamdı. Yoldaşları hâlâ yanındaydı.",
+  "karakter": 1806
+ },
+ {
+  "ad": "s09",
+  "bolum": "9 Tulum",
+  "idler": [
+   "I01",
+   "I03",
+   "I04",
+   "I05",
+   "I06",
+   "I07",
+   "I08",
+   "I09",
+   "I10",
+   "I11",
+   "I12",
+   "I13",
+   "I14",
+   "I15"
+  ],
+  "metin": "[calmly] Beddua \"evine varmasın\" demişti. Ama rüzgârların bekçisi Ayolos onu sevdi; bir ay konuk etti.\n[calmly] Ayrılırken Odisseusa bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.\n[calmly] Dışarıda tek bir rüzgâr bıraktı: onları eve götürecek olanı.\n[calmly] Dokuz gün, dokuz gece gittiler. Odisseus yelkenin ipini elinden bırakmadı; adamlarından hiçbirine vermedi.\n[calmly] Onuncu gün İthaka göründü. Kıyıda ateş yakanlar seçiliyordu.\n[calmly] Ve Odisseus uyuyakaldı.\n[calmly] Adamları tuluma baktı. İçinde ne olduğunu bilmiyorlardı; altın ve gümüş var sandılar.\n[calmly] Aynı yolu biz de geldik, dediler; o eve hazineyle dönüyor, biz eli boş.\n[calmly] Tulumu açtılar.\n[calmly] Rüzgârların hepsi birden boşandı. Fırtına gemileri açığa savurdu. Adamlar ağlıyordu; İthaka arkada küçüldü.\n[calmly] Odisseus uyandı. Ölmeyi düşündü. Vazgeçti; başını örtüp güverteye yattı.\n[calmly] Ayolosa döndüler ve bir kez daha yardım istediler.\n[calmly] Ayolos kovdu: tanrıların nefret ettiği adama yardım edemem.\n[calmly] Gemiler hâlâ tamdı. Ama artık rüzgâr yoktu.",
+  "karakter": 1060
+ },
+ {
+  "ad": "s10",
+  "bolum": "10 Liman",
+  "idler": [
+   "J01",
+   "J02",
+   "J03",
+   "J04",
+   "J05",
+   "J06",
+   "J09",
+   "J10",
+   "J11",
+   "J12",
+   "J13",
+   "J14"
+  ],
+  "metin": "[calmly] Bu yüzden altı gün, altı gece kürek çektiler. Bitkin düştüler.\n[calmly] Yedinci gün bir liman buldular. İki yanı dik kayalık, ağzı dar; içerisi çarşaf gibi.\n[calmly] On bir gemi içeri girdi ve yan yana bağlandı.\n[calmly] Odisseus kendi gemisini dışarıda, bir kayaya bağladı.\n[calmly] Nedenini hiç söylemedi.\n[calmly] Karaya yolladığı üç adamdan biri dönmedi. Kayalıkların üstü devlerle doldu.\n[calmly] Kayalar yağdı. Gemiler çatırdadı, adamlar bağrıştı.\n[calmly] Sudakileri balık gibi zıpkınlayıp götürdüler.\n[calmly] Odisseus kılıcıyla halatı kesti. Kendi kürekçilerine bağırdı: asılın.\n[calmly] Açık denize tek gemi çıktı: dışarıda bağlı olan.\n[calmly] On iki gemiyle gelmişlerdi. Bir gemi kaldı.\n[calmly] Yola devam ettiler; ölümden kurtuldukları için sevinçli, yoldaşlarına yanarak.",
+  "karakter": 795
+ },
+ {
+  "ad": "s11",
+  "bolum": "11 Uyarı",
+  "idler": [
+   "L01",
+   "L09",
+   "L10",
+   "L11",
+   "L12"
+  ],
+  "metin": "[calmly] Tek gemi bir büyücünün adasına vardı. Kirke eve giden yolu biliyordu.\n[calmly] Yolunuzda bir ada var, dedi. Güneş tanrısı Heliosun sığırları orada otlar. Onlara dokunmazsanız dönersiniz.\n[calmly] Dokunursanız gemin de yoldaşların da yok olur.\n[calmly] Sen kurtulsan bile geç dönersin, kötü dönersin; bütün yoldaşlarını yitirmiş.\n[calmly] Kiklop'un bedduası. Ama bu kez bir şartı vardı.",
+  "karakter": 394
+ },
+ {
+  "ad": "s12",
+  "bolum": "12 Şarkı",
+  "idler": [
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05",
+   "M06",
+   "M07",
+   "M08",
+   "M09",
+   "M10"
+  ],
+  "metin": "[calmly] Ama eve giden yol Sirenlerin önünden geçiyordu. Şarkılarını duyan evine dönemezdi; kıyıları kemik doluydu.\n[calmly] Odisseus bunu adamlarına anlattı. Bilerek ölelim ya da bilerek kurtulalım, dedi.\n[calmly] Balmumu yoğurdu ve bütün kürekçilerin kulaklarını tıkadı.\n[calmly] Kendi kulaklarını tıkamadı. Şarkıyı yalnız o duyacaktı.\n[calmly] Adamları onu ayakta, elinden ayağından direğe bağladı.\n[calmly] Sirenler onu adıyla çağırdı: gel, ünlü Odisseus. Yeryüzünde olup biten her şeyi biliriz.\n[calmly] Odisseus kaşlarıyla işaret etti: çözün beni.\n[calmly] Kürekçiler şarkıyı duymuyordu. Adamlarından Evrilokos ve biri daha kalktı; ipleri daha da sıktılar.\n[calmly] Küreklere asıldılar. Şarkı arkada kaldı.\n[calmly] O duydu. Onlar çekti. O gün ölen olmadı.",
+  "karakter": 762
+ },
+ {
+  "ad": "s13",
+  "bolum": "13 Boğaz",
+  "idler": [
+   "N01",
+   "N02",
+   "N03",
+   "N04",
+   "N05",
+   "N06",
+   "N07",
+   "N08",
+   "N09",
+   "N10"
+  ],
+  "metin": "[calmly] Ama Odisseus bir şeyi daha biliyordu ve onu söylemedi.\n[calmly] Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, kayanın oyuğunda, altı başlı Skilla.\n[calmly] Kirke açık konuşmuştu: Skilla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.\n[calmly] Odisseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp geminin dibine saklanırlardı.\n[calmly] Kendisi zırhını kuşandı, iki mızrak aldı ve pruvaya çıktı. Kayalığa baktı, baktı. Skilla'yı göremedi.\n[calmly] Boğaza girdiler. Girdap denizi yuttu; dipteki kara kum göründü. Herkes oraya bakıyordu.\n[calmly] Skilla yukarıdan uzandı ve altı adamı kaptı. En güçlü altısını.\n[calmly] Havada çırpınırken Odisseusun adını haykırdılar. Son kez.\n[calmly] Odisseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.\n[calmly] Altı kürek boş kaldı.",
+  "karakter": 855
+ },
+ {
+  "ad": "s14",
+  "bolum": "14 Sığırlar",
+  "idler": [
+   "P01",
+   "P02",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P08",
+   "P09",
+   "P10",
+   "P11",
+   "P12",
+   "P13",
+   "P14",
+   "P15"
+  ],
+  "metin": "[calmly] Boğazdan çıkınca karşılarına bir ada çıktı. Kıyıdan sığır böğürtüleri geliyordu.\n[calmly] Odisseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.\n[calmly] Evrilokos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Altı kişi eksiğiz, yorgunuz. Gece denizde kalırsak ölürüz.\n[calmly] Ötekiler ona katıldı. Odisseus tek başına kaldı.\n[calmly] Hepsine yemin ettirdi: sığırlara dokunmayacaksınız.\n[calmly] Karaya çıktılar. O gece rüzgâr döndü ve bir ay durmadı. Erzak bitti; açlık karınlarını kemiriyordu.\n[calmly] Odisseus tanrılara yakarmak için adanın içine yürüdü.\n[calmly] Ve uyuyakaldı.\n[calmly] Evrilokos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.\n[calmly] Sığırları keselim. Helios öfkelenip gemimizi batıracaksa, bir dalgada boğulmayı ıssız bir adada eriyip gitmeye yeğlerim.\n[calmly] En iyi sığırları kestiler.\n[calmly] Odisseus yağ kokusuyla uyandı. Tanrılara bağırdı: başıma bu gelsin diye uyuttunuz beni.\n[calmly] Yüzülmüş deriler yerde süründü. Şişteki etler böğürdü.\n[calmly] Adamlar altı gün yedi.",
+  "karakter": 1042
+ },
+ {
+  "ad": "s15",
+  "bolum": "15 Yıldırım",
+  "idler": [
+   "R01",
+   "R02",
+   "R03",
+   "R04",
+   "R05",
+   "R06",
+   "R07",
+   "R08",
+   "R09",
+   "R10",
+   "R11"
+  ],
+  "metin": "[calmly] Bu yüzden Helios Zeus'a gitti. Bedelini ödetmezsen, dedi, ölüler ülkesine iner, orada parlarım.\n[calmly] Zeus söz verdi: o gemiyi denizin ortasında yıldırımla parçalayacağım.\n[calmly] Yedinci gün rüzgâr durdu. Denize açıldılar.\n[calmly] Kara gözden kaybolunca geminin üstüne kapkara bir bulut çöktü.\n[calmly] Rüzgâr direği kırdı. Direk dümencinin başına düştü.\n[calmly] Sonra Zeus yıldırımını attı.\n[calmly] Gemi olduğu yerde döndü. Kürekçiler denize döküldü.\n[calmly] Dalgaların üstünde, geminin çevresinde, deniz kuşları gibi sürüklendiler.\n[calmly] Sonra görünmez oldular.\n[calmly] Odisseus omurgayı direğe bağladı ve ikisine sarıldı.\n[calmly] On iki gemi. Bir gemi. Bir tahta.",
+  "karakter": 689
+ },
+ {
+  "ad": "s16",
+  "bolum": "Kapanış",
+  "idler": [
+   "S01",
+   "S03",
+   "S06",
+   "S07",
+   "S08",
+   "S09",
+   "S10",
+   "S11",
+   "S11b",
+   "S14",
+   "S18",
+   "S19",
+   "S20",
+   "S21",
+   "S22"
+  ],
+  "metin": "[calmly] Ama ölmedi. Dalgalar onu bir adaya attı; orada yedi yıl kaldı.\n[calmly] Sekizinci yıl bir sal yaptı. Poseidon onu denizde gördü; fırtına salı dağıttı.\n[calmly] İki gün, iki gece yüzdü.\n[calmly] Ve denizden bir adam çıktı. Çıplak, tuz içinde, yapayalnız.\n[calmly] Onu konuk eden kral sordu: adın ne?\n[calmly] Bu kez \"Kimse\" demedi. Adını söyledi. Sonra bütün bu olanları anlattı.\n[calmly] Hikâyeyi yalnız ondan biliyoruz. Uyuduğunu da, sustuğunu da, yoldaşlarına yandığını da o anlattı.\n[calmly] Peki küreği çekenler?\n[calmly] Onlardan anlatan çıkmadı.\n[calmly] Kimin duyacağına gemide tek kişi karar vermişti.\n[calmly] Kral ona bir gemi verdi. Başkasının gemisi, başkasının kürekçileri.\n[calmly] Odisseus yolda uyudu; ölüme benzeyen derin bir uykuyla.\n[calmly] Yabancı kürekçiler onu uyurken kucakladı ve İthaka'nın kumuna bıraktı.\n[calmly] Uyandı. Kendi toprağını tanımadı.\n[calmly] Evinde de dert vardı. Yabancılar evine yerleşmişti.",
+  "karakter": 944
+ },
+ {
+  "ad": "s17",
+  "bolum": "Son",
+  "idler": [
+   "Z00",
+   "Z01"
+  ],
+  "metin": "[calmly] On iki gemiyle gitmişti. Yalnız döndü.\n[calmly] Senin kararının bedelini kim ödüyor?",
+  "karakter": 93
+ }
+]
