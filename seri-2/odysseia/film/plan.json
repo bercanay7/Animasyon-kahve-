@@ -535,30 +535,120 @@
   },
   {
    "bas": 638.22,
-   "bit": 660.08,
+   "bit": 645.95,
    "ilk": "M01",
+   "son": "M01",
+   "sahne": "sir_yaklas",
+   "kaynak": "sirenler.html ada=",
+   "not": "ada sağdan girer; kaptan bağsız"
+  },
+  {
+   "bas": 645.95,
+   "bit": 651.87,
+   "ilk": "M02",
+   "son": "M02",
+   "sahne": "sir_anlat",
+   "kaynak": "sirenler.html üst şerit yakın",
+   "not": "kaptan adamlarına anlatır"
+  },
+  {
+   "bas": 651.87,
+   "bit": 660.08,
+   "ilk": "M03",
    "son": "M04",
-   "sahne": "balmumu",
-   "kaynak": "sirenler.html",
-   "not": "kemikli kıyı, balmumu"
+   "sahne": "tayfa",
+   "kaynak": "sirenler.html alt şerit",
+   "not": "kürekçiler (balmumu: kulak tıkama çizilecek)"
   },
   {
    "bas": 660.08,
-   "bit": 688.78,
+   "bit": 664.22,
    "ilk": "M05",
-   "son": "M10",
+   "son": "M05",
+   "sahne": "baglan",
+   "kaynak": "sirenler.html üst şerit yakın",
+   "not": "direğe bağlı"
+  },
+  {
+   "bas": 664.22,
+   "bit": 671.15,
+   "ilk": "M06",
+   "son": "M06",
    "sahne": "sirenler",
    "kaynak": "sirenler.html",
-   "not": "iki katlı friz"
+   "not": "iki katlı friz, şarkı"
+  },
+  {
+   "bas": 671.15,
+   "bit": 674.58,
+   "ilk": "M07",
+   "son": "M07",
+   "sahne": "kas",
+   "kaynak": "sirenler.html çok yakın",
+   "not": "kaşlarıyla işaret"
+  },
+  {
+   "bas": 674.58,
+   "bit": 681.63,
+   "ilk": "M08",
+   "son": "M08",
+   "sahne": "sik",
+   "kaynak": "sirenler.html üst şerit yakın",
+   "not": "ipler sıkılır"
+  },
+  {
+   "bas": 681.63,
+   "bit": 688.78,
+   "ilk": "M09",
+   "son": "M10",
+   "sahne": "geride",
+   "kaynak": "sirenler.html ada=",
+   "not": "ada geride kalır"
   },
   {
    "bas": 688.78,
-   "bit": 723.89,
+   "bit": 693.05,
    "ilk": "N01",
-   "son": "N05",
+   "son": "N01",
+   "sahne": "kaptansus",
+   "kaynak": "lib/haykir.js a=0",
+   "not": "kaptan küpeştede, susuyor"
+  },
+  {
+   "bas": 693.05,
+   "bit": 702.15,
+   "ilk": "N02",
+   "son": "N02",
    "sahne": "bogaz",
-   "kaynak": "lib/skylla.js 0–2,6 sn",
-   "not": "pruvada kaptan"
+   "kaynak": "lib/skylla.js",
+   "not": "girdap, sonra oyuk (boş)"
+  },
+  {
+   "bas": 702.15,
+   "bit": 708.95,
+   "ilk": "N03",
+   "son": "N03",
+   "sahne": "kirkeyakin",
+   "kaynak": "lib/kirke.js",
+   "not": "Kirke nin sözü"
+  },
+  {
+   "bas": 708.95,
+   "bit": 717.2,
+   "ilk": "N04",
+   "son": "N04",
+   "sahne": "tayfa",
+   "kaynak": "sirenler.html alt şerit",
+   "not": "bilmeden çeken kürekçiler"
+  },
+  {
+   "bas": 717.2,
+   "bit": 723.89,
+   "ilk": "N05",
+   "son": "N05",
+   "sahne": "pruva",
+   "kaynak": "lib/skylla.js gizli",
+   "not": "kayalığa bakar; oyuk boş"
   },
   {
    "bas": 723.89,
