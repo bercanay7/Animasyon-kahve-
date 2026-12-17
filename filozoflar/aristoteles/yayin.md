@@ -7,6 +7,8 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. Zamanlamayı YouTube yaptı�
 - **Ölçüm:** 48. saat 27 Aralık 18:00, 7. gün 1 Ocak. Tahminler: `tahminler.md` (AR1–AR3) ve kapak hunisi KH1 (merkezde).
 - Marcus'un (22 Aralık) 48. saat ölçümü bu video yayına girmeden alınır.
 
+> **16 Aralık ses düzeltmesi (Epiktetos dersi):** miks sabit kazanç + sınırlayıcı (loudnorm kuyruğu 4,4 dB yükseltiyordu). Yeni kopyalar kullanıcıya gönderildi, eskilerinin yerine: YouTube 225 MiB (CRF 18), telefon 28 MiB; −14,1 LUFS, −2,4 dBTP; kuyruk 12,4 dB altta; Neon son 55 sn: temiz. Görüntü aynı.
+
 ## Dosyalar
 Videolar depoda değil (teslim kopyaları kullanıcıya gönderildi; kalıcı yeri Drive arşivi).
 | Dosya | Ne için |

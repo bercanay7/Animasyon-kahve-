@@ -36,3 +36,13 @@ Devir: ana sohbetten merkeze (`merkez_talimati.md`). Kullanıcı kararı: vurgu 
 ## Süre (13 Aralık)
 - Gerçek okuma 628,7 sn (~14 karakter/sn, kanalın olağan hızı); yazım modeli 789 sn varsaymıştı. Film ~10:34 + planlı sessizlikler (~20–30 sn).
 - Kullanıcıya 20–30 dk için iki yol soruldu (iki bölüm + derleme; ya da genişletme). **Kullanıcının kararı: şimdiki hâliyle kalsın** (~11 dk). İkinci bölüm ya da derleme sonra düşünülür.
+
+## Banana açılış levhaları (merkez kararı, 15 Aralık; kullanıcı "Theodora için sen karar verirsin")
+- **Yalnız ilk ~60 sn (P001–P014) ve kapak.** Bütün film yeniden yapılmaz: teslim denetimden geçti ve kurgu verimiz (`analiz/2026-12-14-kurgu-temposu.md`) görsel yoğunluğun 0:30 sonrası tutmayı açıklamadığını söylüyor. Açılış ise kapağın vaadini karşılar ve 0:30'u belirler; kapak TO'nun darboğazı. Theodora aynı zamanda Banana levhasının motora girişinin pilotu (Kiklop'tan önce).
+- Levhalar (5 mekân): dumanlı gündüz şehir (P001; **eski Ayasofya kubbesiz bazilika**, kubbe yok), liman (P002, P008), Bizans konsey odası (P003–P006; pencerede solmuş yanan şehir ve üç gemi), Hipodrom tepeden (P007a, P007b, P009), Hipodrom kum düzeyi ve tribün (P010–P014). Figürler, kalabalık kümeleri, duman perdesi, iz ve vurgu (mor) motorda kalır.
+- Kapak: A (konsey odası) ve B (liman) Banana zeminli sürümlerle yeniden kurulur; yazılar aynı ("SÖZ ONDA", "SARAY / KALDI"). Teste hangi ikilinin gireceğine `test_seti.py` ve 168×94 karşılaştırmasıyla karar verilir.
+- Kota sırası: önce Kiklop kapakları (K1 24 Aralık), sonra Theodora levhaları. Bitiş: **28 Aralık**'ta yeni teslim kopyası; Neon taraması + `teslim_denetimi.py` geçmezse eski teslim kopyası yayına girer.
+
+- **15 Aralık ilerleme:** levhalar motora girdi (`test/film/ortak.js` levha bölümü, `?levha=0` eski görünüm); Neon iki tur: pencere yangını ve tribün soluğu düzeltildi, 2× keskinleştirilmiş levhalar (`levha/x2/`), etkin büyütme ≤ 1,28. Neon'un çelenk=hale, anahtar=haç iddiaları 246 px'te karede tutmadı. Tam teslim yeniden üretiliyor (kredisiz: VO depoda, müzik ve efekt sentez).
+
+- **16 Aralık, kullanıcının kararı: mozaik yüzlü kapak M teste girer** (5. maddenin kapak için istisnası). Hale görünmez; ikona okuması kabul edilen risk. Test M (yüz) / K (yüzsüz), aynı yazı. `kapak/mozaik_m/KAYNAK.md`.

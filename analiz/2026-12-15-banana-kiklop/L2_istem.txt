@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 9.142-148) arriving at night in thick fog, no moon: a dark clay night sky, a flat sea, two island silhouettes on the horizon (far one lighter, near one darker), fog drawn ONLY as flat horizontal bands of paler clay, no blur, no moon, no stars, no glow.

@@ -1,0 +1,16 @@
+GÖREV: Türkçe YouTube kanalı "Zaman Kuryesi"nin Theodora videosu için KENDİ kapak önerini tasarla ve üret. Bu bir yarışma: aynı işi başka bir model ve Claude da yapıyor; sonra birbirinizin kapaklarını eleştireceksiniz. En iyi kapak kazanır.
+
+Önce şu dosyaları read_file ile aç (komut çalıştırma, dosya yazma): /tmp/claude-0/agy/tk/p001.png (filmin ilk karesi: yanan şehir), /tmp/claude-0/agy/tk/p002.png (2. sn: limanda imparatorun gemileri), /tmp/claude-0/agy/tk/p003.png (konsey odası, mor mantolu Theodora), /tmp/claude-0/agy/tk/p006.png (Theodora pencereden yanan şehre bakıyor). Bunlar videonun üslubu: arşiv kâğıt kolajı, koyu siluetler, sepya, tek vurgu rengi mor (Theodora).
+
+VİDEO: Konstantinopolis, Ocak 532, Nika ayaklanması. Şehir beş gündür yanıyor, imparatorun kaçış gemileri hazır. Konseyde Theodora kaçmaya karşı çıkar (Prokopios). İmparator kalır; isyan Hipodrom'da ~30.000 kişinin öldürülmesiyle bastırılır. İlk iki cümle: "Şehir beş gündür yanıyor." "İmparatorun gemileri hazır." Başlık (sabit): "532'de Ayasofya Yandı, Bedeli Hipodrom Ödedi". Süre 10:44.
+
+SORUN: Kanalın gösterimlerinin %58'i önerilen videolardan geliyor ve orada tıklama oranı %1,58 (göz atmada %3,54). Önerilenlerde kapak telefonda 168×94 piksel görünüyor. Kapak bu boyda, bizi tanımayan bir izleyiciyi tıklatmalı.
+
+KURALLAR (esnemez): Yüz ve gerçekçi portre yok (Theodora siluet, mor manto). 532'de Ayasofya KUBBESİZ bir bazilikaydı: kubbe çizme. Haç, hale, bayrak, kan yakın planı yok; küçük boyda haç/hale/darağacı okunabilecek şekil yok (gemi direği+seren dikkat). Tırnak içinde uydurma söz yok. Sağ alt köşe (süre rozeti) boş. Kapak yazısı başlıkla aynı kelimeyi tekrarlamasın. Yazı en çok 3 kelime, Türkçe, büyük harf.
+TAVSİYE (gerekçeyle bozulabilir): yazı solda ve üstte, figür sağda; tek odak; kapağın vaadi videonun ilk 5 saniyesinde karşılanır; kanalın üslubuna sadık kal (kâğıt kolaj, siluet, mor tek vurgu).
+
+ÜRETİM: Görüntü üretme aracınla 16:9 TEK bir kapak görseli üret, İÇİNDE YAZI OLMASIN (yazıyı biz Bebas Neue fontuyla bindireceğiz; yazı alanını boş bırak). Sonra şunları yaz:
+1) Kapak yazın (tam metin, satır satır, varsa vurgu kelimesi ve rengi) ve yazının yeri.
+2) Vaadin ne, neden 168×94'te tıklatır (3-4 cümle).
+3) Ürettiğin görselin tam dosya yolu.
+Kısa yaz.

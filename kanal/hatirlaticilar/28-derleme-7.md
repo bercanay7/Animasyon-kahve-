@@ -7,3 +7,5 @@ GÖREV: derlemenin 7. günü (yayın 28 Aralık; 48. saat notu analiz/ altında)
 2. DR1 (TV payı > beş bölümün ortalaması), DR2 (gösterim başına izlenme süresi > serinin en iyi bölümü), DR3 (kapak A ≥ %55). Tahminler tablosunu doldur.
 3. Karar: her seri sonunda derleme varsayılan olsun mu? Gerekçeyi sayılarla merkeze yaz.
 4. Analiz dosyası, kanal/OLCUTLER_GECMIS.md.
+
+**Kalıcı kayıt (14 Aralık, merkez):** elde tutma eğrisinin ekran görüntüsünü ve `python3 araclar/analiz/elde_tutma.py ... --json` çıktısını depoya kaydet: `analiz/ekran/<video>-<48|7gun>/elde_tutma.png` ve `egri.json`. Ekran görüntüleri yalnız bu sohbette kalırsa kaybolur; video içi kurgu analizi (`analiz/2026-12-14-kurgu-temposu.md`) bu eğrilere dayanır.

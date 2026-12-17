@@ -26,14 +26,15 @@
    "_sessiz": "H08 (489,16–502,28) yalnız 0,42 sn sonra başlıyor: anlatım izinde susturulur ki son sorudan sonra müzik nefesi kalsın"
   },
   "marcus": {
-   "srt": "marcus/marcus.tr.srt",
+   "srt": "derleme/kaynak_srt/marcus_00ce0679.tr.srt",
    "sessiz": [
     [
      447.45,
      456.6
     ]
    ],
-   "_sessiz": "G12 (447,68–456,24) 0,46 sn sonra başlıyor: aynı gerekçe"
+   "_sessiz": "G12 (447,68–456,24) 0,46 sn sonra başlıyor: aynı gerekçe",
+   "_srt": "Derlemenin Marcus sesi 4 Aralık A02 yamasından önceki seslendirme (00ce0679; görüntü de o zaman çizelgesiyle render edildi); altyazı da o sürümden"
   },
   "aristoteles": {
    "srt": "aristoteles/aristoteles.tr.srt",

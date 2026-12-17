@@ -201,5 +201,15 @@
   "metin": "[calmly] Bildiğimiz şu: imparatorun gemileri limanda kaldı. [calmly] Kumda oturan kız kaldı. O gün ölenler de aynı kumdaydı. [calmly] O kum bugün Sultanahmet Meydanı'nın iki metre altında. [softly] Kalmanın bedelini başkaları ödeyecekse, sen gemiye biner miydin?",
   "onek": "s11",
   "karakter": 226
+ },
+ {
+  "onek": "y",
+  "ad": "Yeni cümleler",
+  "ids": [
+   "Y2",
+   "Y3"
+  ],
+  "metin": "[calmly] Kız büyüyüp sahneye çıkıyor. İmparatorun yeğeni Jüstinyen'le tanışıyor. Ama yasaya göre bir senatör, sahne kadınıyla evlenemez. Yasa değişiyor.\n\n[calmly] Yeniden beş yüz otuz iki. Geçidin öbür ucundaki oda.",
+  "karakter": 215
  }
 ]

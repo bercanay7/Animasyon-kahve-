@@ -49,7 +49,7 @@ Filozofların hayatı, düşüncelerinin onlara neye mal olduğuyla birlikte: "F
 Bölümler ayrı ayrı:
 1. Sokrates Hiç Kitap Yazmadı. Geriye Ne Kaldı? → [SOKRATES_ADRESİ]
 2. Epiktetos'un Bacağını Efendisi mi Kırdı? → [EPİKTETOS_ADRESİ]
-3. Seneca, Neron'u Neden Bırakamadı? → [SENECA_ADRESİ]
+3. Neron Hocasına Ölmesini Emretti → [SENECA_ADRESİ]
 4. Marcus Aurelius'un Kimseye Açmadığı Defter → [MARCUS_ADRESİ]
 5. Aristoteles Kaçtı. Sokrates Kalmıştı. → [ARİSTOTELES_ADRESİ]
 Oynatma listesi: Filozofların bedeli → [LİSTE_ADRESİ]

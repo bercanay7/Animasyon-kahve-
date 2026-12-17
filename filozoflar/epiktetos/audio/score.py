@@ -1912,7 +1912,7 @@ def deniz(t0, t1, vel=.07):
         place(FX, y, tc, gain=vel * .5, pan=rng.uniform(-.3, .3))
 
 
-def alev(t0, t1, vel=.025, pan=-.2):
+def alev(t0, t1, vel=.025, pan=-.2, citirti=False):
     """Kandil alevi: neredeyse sessiz; alçak, kıpırdayan bir hışırtı ve çok seyrek küçük çıtırtı."""
     fs = SRL
     n = int((t1 - t0) * fs)
@@ -1920,8 +1920,8 @@ def alev(t0, t1, vel=.025, pan=-.2):
         return
     fl = .55 + .45 * np.tanh(1.5 * noise(n, None, 4.0, fs))
     y = noise(n, 90, 650, fs, 2) * fl * env_ar(n, fs, .8, 1.0)
-    place(DRONE, y, t0, gain=vel, pan=pan)
-    for dt in rng.uniform(0, t1 - t0, int((t1 - t0) * .5)):
+    place(DRONE, y, t0, gain=vel * .25, pan=pan)      # 16 Aralık: -12 dB
+    for dt in rng.uniform(0, t1 - t0, int((t1 - t0) * .5) if citirti else 0):
         m = int(.01 * SR)
         tm = np.arange(m) / SR
         place(FX, noise(m, 1500, 6000) * np.exp(-tm / .0015), t0 + dt, gain=vel * rng.uniform(.4, 1.0), pan=pan)
@@ -2003,7 +2003,8 @@ def efektler():
     kil(W('G06', 'hastalık'), vel=.06, pan=.2)                                  # ostrakon ΥΠΟ ΡΕΥΜΑΤΟΣ belirir
     alev(S('G12') - .3, Se('G13') + .5, vel=.025)                               # P065-P066 kandil
     whoosh(W('G12', 'köle'), vel=.03, dur=.3, lo=200, hi=900, pan=-.2)          # alev kıpırdar
-    alev(S('H01') - .5, DUR - 3.0, vel=.022)                                    # H: kandil boyunca
+    # H: kandil boyunca süren alev yatağı KALDIRILDI (16 Aralık, yayından sonra kullanıcı: 'son 1 dakika cızırtı ve uğultu').
+    # 72 sn kesintisiz 90-650 Hz gürültü + çıtırtı; anlatım bitince çıplak kalıyordu. Kandili müzikteki KANDİL motifi taşıyor.
     kese(W('H02', 'drahmi'))                                                    # P070 kese el değiştirir
 
 

@@ -74,7 +74,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
 - **Somut olay tutar, soyut açıklama düşürür;** merak sorusunun cevabı bir olaydır. Doruğu taşıyacak kişiler ilk perdede ekilir. Tanıtım ve ad listesi ilk üç dakikada en pahalı kayıptır.
 - **Hikâye bitince izleyici gider:** iksir ve bitiş ekranı son anın içinde; hikâyeden sonra kısa somut okuyucu sahnesi tutar, kavram tarihi düşürür.
 - **Bakışın ilkeleri:** hikâye önce iyi anlatılır; labirent yapıda olabilir, cümlede olmaz; olay kapanır, hüküm açık kalır; kötüyü anlamak aklamak değildir; terim geçtiğinde ne olduğu ve ne olmadığı tek cümle; yorum "bence" ile işaretlenir.
-- **Görüntü:** donuk plan yok; ardışık iki plan aynı ölçekte olmaz; ana figür koyu siluet; ekran yazısı alt banda (y > 880) konmaz (`lale-cilginligi/tools/alt_bant.js`); render'dan önce bütün film her plandan bir kareyle yan yana görülür.
+- **Görüntü:** donuk plan yok; ardışık iki plan aynı ölçekte olmaz; ana figür koyu siluet; ekran yazısı alt banda (y > 880) konmaz (`lale-cilginligi/tools/alt_bant.js`); render'dan önce bütün film her plandan bir kareyle yan yana görülür. Arka plan ve doku olabildiğince Nano Banana levhasıyla zenginleştirilir, figürler motorda kalır (kullanıcı, 15 Aralık; `kanal/BANANA.md`).
 - **Kapak:** `kanal/KAPAK_SISTEMI.md` (yazı solda ve üstte, figür sağda, Bebas fildişi, tek vurgu kelimesi, vurgu rengi görüntüdeki tek renkli nesne); test seti ve rakip akış.
 
 ## Hassasiyet ve hukuk (esnemez; estetik oyla geçilmez)
@@ -87,7 +87,7 @@ Bu dosya her oturuma kendiliğinden yüklenir. İçinde yalnız **bugün geçerl
   - Kan ve yara bedelin kendisiyse bilerek gösterilebilir; simge taraması yalnız kazara okunan şekillere bakar.
   - **İşaretli canlandırma:** kaynakla çelişmeyen ara sahne görüntüde serbest; anlatımda iç dünya "belki", "bence", "bir okumaya göre" ile; tırnak içinde uydurma söz yok; açıklamaya "canlandırma" notu.
   - Esnemeyen: 5816, bayrak, telif ihtarı, olgu uydurmak, gerçek kişiye tırnak içinde söz, dinî karşılaştırma.
-- **Simge taraması:** kodla çizilen masum şekil küçük boyda başka bir şey okunabilir (namaz safı, haç, selam, kan, hale, darağacı, çan, koro…). Her video tam boy karede ve **seste** `kanal/HASSASIYET.md` listesiyle taranır; yeni yakalanan simge oraya eklenir. Düzeltme yeni simge üretebilir: düzeltilen her plan yeniden bakılır.
+- **Simge taraması:** kodla çizilen masum şekil küçük boyda başka bir şey okunabilir (namaz safı, haç, selam, kan, hale, darağacı, çan, koro…). Her video tam boy karede ve **seste** `kanal/HASSASIYET.md` listesiyle taranır; yeni yakalanan simge oraya eklenir. Düzeltme yeni simge üretebilir: düzeltilen her plan yeniden bakılır. Namaz safı okuması esnetildi (kullanıcı, 16 Aralık): düzenli kalabalık ya da tribün sırası tek başına engel değil; eğilen ya da secde duruşlu sıra engel kalır (`kanal/HASSASIYET.md`).
 - **Dinî karşılaştırma yapılmaz;** eser kendi edebî bağlamında okunur. Tanrı figürle çizilmez, ışıkla gösterilir. Kurgunun kendi dinî terimleri kurgunun dünyasında kitabın sözü olarak kullanılabilir; gerçek bir dinle, kişiyle ya da olayla kıyas yok, başlık ve kapakta yok (3 Aralık).
 - **Kapak yazısı da taranır;** Türkçe kelime tuzakları ("dönme" argo, "ŞEYTAN AĞLADI" vaaz).
 - **Atatürk:** 5816 ve saygı kuralları; ona söz ya da düşünce uydurulmaz. **Türk bayrağı** 2893'e göre çizilir: `cumhuriyet/lib/act6.js` → `a6_flagImg`.

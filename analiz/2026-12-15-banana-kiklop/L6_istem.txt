@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/sirenler_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 9.480-542) the escape: a rocky shore and hillside seen from the sea, far away, as overlapping flat clay layers (far mountain, middle cliff, near rocks at the waterline), a flat straight horizon, flat clay sky, a calm sea band. Leave the centre and left of the sea empty (a ship is added later).

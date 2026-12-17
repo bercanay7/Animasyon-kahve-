@@ -19,6 +19,11 @@ def lufs_dizi(L, R, ad):
 
 vo = oku(FILM / 'vo' / 'vo.wav').mean(1)
 v = np.zeros(N, np.float32); v[:len(vo)] = vo[:N]
+from ortak import CUES as _C
+for _sid, _db in A.get('VO_KAZANC', {}).items():   # cümle düzeyi düzeltmesi (16 Aralık: G05 [firmly] komşularından +3,5 dB önde; −2 dB)
+    _a, _b = int((_C[_sid]['s'] - .05) * SR), int((_C[_sid]['e'] + .05) * SR); _r = int(.04 * SR); _g = np.ones(_b - _a, np.float32) * 10 ** (_db / 20)
+    _g[:_r] = np.linspace(1, _g[_r], _r); _g[-_r:] = np.linspace(_g[-_r - 1], 1, _r); v[_a:_b] *= _g
+    print('anlatım düzeltmesi', _sid, '%+.1f dB' % _db)
 def sikistir(x, esik_db, oran, atak=.01, birak=.15, blok=480):
     """anlatıma yumuşak sıkıştırıcı (RMS, 10 ms blok): tepe/ortalama oranını düşürür ki −14 LUFS'ta sınırlayıcı az çalışsın"""
     nb = len(x) // blok; r = np.sqrt((x[:nb * blok].reshape(nb, blok) ** 2).mean(1)); d = 20 * np.log10(r + 1e-9)

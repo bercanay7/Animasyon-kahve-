@@ -219,3 +219,13 @@ Toplam süre tahmini **≈ 43:07** (bölümler 2.569 sn + dört levha 14 sn + is
 - **Test:** parlaklık 27 (rakip medyan 34), kontrast 20 (23), doygunluk %42 (%26); odak tek tepe yazıda. Rakip akışta en yakın rakibe 16 birim: "Antik Yunan Felsefesi" ve "Üç Büyük Filozof" kapakları aynı biçimde (yan yana büstler). Bilinen risk, DR4 ölçüyor. Üçlü "Test ve karşılaştır" (A, B, C).
 - **Simge:** Epiktetos'un koltuk değneği T başı kırpım dışında; Seneca kartında arkadaki çıplak heykel çıkarıldı.
 - **Merkeze:** `araclar/ASSETS.md`'ye üç yeni kaynak (KAYNAK.md), `analiz/tahminler.md`'ye DR4; OY1 denemesinin üçüncü videosu sayılabilir.
+
+---
+
+## Ses yenilemesi (16 Aralık, merkezin isteği)
+- **Neden:** Epiktetos yayında "cızırtı ve uğultu": efekt izlerinde uzun gürültü yatakları ve bölüm mikslerinde loudnorm'un "dynamic" kipe düşüp anlatımsız yerleri 4–5 dB kaldırması. Dört bölüm main'de düzeltildi.
+- **Yapılan:** beş bölüm kopyası main'den (Marcus: A02 yamasından önceki 00ce0679 seslendirmesi ve zaman çizelgesi, görüntü onunla render edildi; üstüne 3a3f3452'nin score.py ve mix_ffmpeg.py düzeltmesi, `EFEKT_DB=-19.6`). Sokrates'in miksi derleme kopyasında Marcus'un sabit kazanç kalıbıyla (bölümün kendi dosyasına dokunulmadı). Bütün zaman çizelgeleri ilk teslimdekiyle bayt bayt aynı. `birlestir.py`: birleşimde de loudnorm yerine sabit kazanç (+0,20 dB) + sınırlayıcı. Görüntü `-c:v copy` (yeniden kodlama yok).
+- **Altyazı:** Marcus SRT'si de yama öncesi sürümden (`kaynak_srt/marcus_00ce0679.tr.srt`; main'deki yamalı SRT 29:17'den sonra 0,05–0,24 sn kayıktı). `ts()` yuvarlama hatası düzeldi (F19 12:04,000 → 12:05,000). 42 karakteri aşan dört satır yeniden bölündü; #650 (43 kar., bölme yok) sapma.
+- **Ölçüm (teslim dosyası):** −14,1 LUFS, gerçek tepe −1,8 dBTP; 396,4 MiB. Telefon −15,1 LUFS / −1,4 dBTP. Bölüm miksleri −14,1…−14,2 LUFS.
+- **Anlatımsız yerler** (anlatım medyanı −17,0 dB'ye göre; en yüksek 1 sn / medyan): 1→2 geçiş −12,7 / −17,5 · 2→3 −13,0 / −24,5 · 3→4 −18,6 / −27,0 · 4→5 −25,7 / −30,2 · **kuyruk (bitiş ekranı) −10,4 / −13,3**. Kuyrukta en yüksek saniye Aristoteles'in kapanış notaları (müzik, gürültü yatağı değil); medyan ≥ 11 dB altında.
+- **Teslim denetimi** (`araclar/denetim/teslim_denetimi.py`, `denetim.json`): GEÇTİ (13 geçti, 2 uyarı: başlık adayları uretim_plani'nde, donuk plan bölümlerin kendi denetiminde; 2 sapma: H.265, #650). `konusmasiz_ses` GEÇTİ.

@@ -7,3 +7,5 @@ GÖREV: derlemenin 48. saati (yayın 28 Aralık 2026 pazartesi 18:00; 43:00,7; t
 2. Eğriyi elde_tutma.py ile oku (filozoflar/derleme altındaki birleşik SRT). Hangi bölüm damgasında en çok kayıp var; levhalarda düşüş var mı?
 3. DR1–DR3'ün ilk okuması (kesin sonuç 7. günde). Derleme bölümlerin izlenmesini emiyor mu: beş bölümün son 48 saatteki görüntülemeleri.
 4. Analiz dosyası, kanal/OLCUTLER_GECMIS.md; ikinci serinin derlemesi için ders varsa merkeze not.
+
+**Kalıcı kayıt (14 Aralık, merkez):** elde tutma eğrisinin ekran görüntüsünü ve `python3 araclar/analiz/elde_tutma.py ... --json` çıktısını depoya kaydet: `analiz/ekran/<video>-<48|7gun>/elde_tutma.png` ve `egri.json`. Ekran görüntüleri yalnız bu sohbette kalırsa kaybolur; video içi kurgu analizi (`analiz/2026-12-14-kurgu-temposu.md`) bu eğrilere dayanır.

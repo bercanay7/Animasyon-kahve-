@@ -1,0 +1,2 @@
+Read /tmp/claude-0/agy/kapak/ref/kiklop_4.jpg with read_file ONLY as style reference. 
+SCENE: (Odyssey 9.181-186) the land of the Cyclopes, in front of a high cave: a hillside with layered rocks, the cave entrance high up on the right in shadow (irregular rock edge), clumps of laurel, tall pine and oak silhouettes in mid-dark clay with incised lines (no crossing branches), and a low dry-stone sheep fold wall of stacked stones in the foreground. Mostly empty middle ground for figures.

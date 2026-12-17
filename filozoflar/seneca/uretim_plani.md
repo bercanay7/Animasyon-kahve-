@@ -84,7 +84,7 @@ Eleme: H = hayatından soru · N = tek nefes · Y = yarı tahmin, ele vermez · 
 | 11 | Seneca: Yoksulluğu Öven En Zengin Romalı | 40 | ✗ | ✓ | ✗ | ✓ | ✓ | "en zengin" doğrulanamaz (kaynak "en zenginlerden"); kapak B'yi tekrarlar |
 | 12 | Seneca Gitmek İstedi. Neron Sarıldı. | 35 | ✗ | ✓ | ✓ | ✓ | ~ | iki cümle olgu ritmi (Sokrates kapağının kalıbı); cevabın yarısını veriyor |
 
-**Seçilen: "Seneca, Neron'u Neden Bırakamadı?"** (33)
+**Seçilen: "Seneca, Neron'u Neden Bırakamadı?"** (33) → **16 Aralık'ta değişti (kullanıcının kararı): "Neron Hocasına Ölmesini Emretti"** (31); neden: `analiz/2026-12-16-paket-gozden-gecirme.md`, tahmin SE4
 - Kapı önde (Seneca); Neron Türk izleyicinin bildiği kötü adam (Roma'yı yakan imparator imgesi), ikisi yan yana beklenmedik: öğüt rafındaki sakin filozof bir zorbanın yanında.
 - **Y:** izleyici yarı tahmin eder (para, hırs, korku); asıl cevap bir olay: gitmek istedi, servetini geri verdi, Neron ona sarıldı ve bırakmadı (XIV.53–56); bir kez daha istedi, yine bırakılmadı (XV.45). "Bırakamadı" sözcüğü "denedi" bilgisini saklı taşır. Son cevap da olay: bıraktığı gece ölüm emriydi.
 - **H (orta, bilerek):** "neden bırakamıyorum?" izleyicinin kendi işinden, ilişkisinden tanıdığı bir soru; açık hâli kapak A ve son cümlede.

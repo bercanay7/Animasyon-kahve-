@@ -1770,8 +1770,8 @@ def efektler():
                  (S('C12') - .3, Se('C12') + .5), (S('C15') - .3, Se('C15')), (S('D01') - .3, Se('D01') + .5),
                  (S('E01') - .3, Se('E01') + .3), (S('E04') - .3, Se('E04') + .5), (S('E10') - .3, Se('E10') + .3),
                  (S('E13') - .3, Se('E13') + .5), (S('F06') - .3, S('F09')), (S('G01') - .3, Se('G01') + 1.5),
-                 (S('G04') - .3, Se('G05')), (S('G08') - .3, Se('G08') + .3), (W('G10', 'defteri') - .3, Se('G11') + .3),
-                 (Se('G11') + .5, DUR)]:
+                 (S('G04') - .3, Se('G05')), (S('G08') - .3, Se('G08') + .3), (W('G10', 'defteri') - .3, Se('G11') + .3)]:
+        # 16 Aralık: kuyruktaki kandil yatağı (Se('G11')+.5 → DUR) kaldırıldı; kandili müzik taşır
         kandil_cizir(a, b)
     # ırmak (kapı aralığında akşam ırmağı; Tuna; Granua; Carnuntum)
     irmak(0.0, S('A03') + 1.0, vel=.025)
@@ -1829,8 +1829,7 @@ def efektler():
     pres(W('G06', 'basılıyor') + .1, vel=.1)
     # G10: 'mektupları yok etmek': kısa kor
     mangal(W('G10', 'mektupları') - .3, W('G10', 'defteri'), vel=.025, alev=False)
-    # kuyruk: çok hafif rüzgâr
-    wind(Se('G12') + .5, DUR, vel=.015, lo=200, hi=1200, att=3.0, rel=3.0)
+    # 16 Aralık: kuyruk rüzgârı (Se('G12')+.5 → DUR) kaldırıldı (Epiktetos yayınında 'cızırtı ve uğultu')
 
 
 def kapi(t, kind='ac', vel=.3, pan=-.2):
@@ -2088,6 +2087,32 @@ def mixdown():
     return mix, used_vo
 
 
+def uzun_yatak_kis(mix, esik_db=-60.0, tam=8.0, egim=2.0, kis_db=-8.0):
+    """16 Aralık (Epiktetos yayını, 'cızırtı ve uğultu'; Seneca'da Neon: 'kulak yoran sürekli hışırtı'):
+    efekt izinde kesintisiz −60 dB üstü süren her yatak ilk `tam` sn tam düzeyde kalır (senkron başlangıç: mangal, kalabalık),
+    sonra `egim` sn'de `kis_db` dB iner ve yatak bitene kadar orada kalır. Yalnız 15 sn'den uzun yataklara uygulanır."""
+    n = len(mix); sec = n // SR
+    db = np.array([20 * np.log10(np.sqrt(np.mean(mix[i * SR:(i + 1) * SR] ** 2)) + 1e-9) for i in range(sec)])
+    on = db > esik_db
+    g = np.ones(sec + 1, np.float64)
+    i = 0
+    while i < sec:
+        if on[i]:
+            j = i
+            while j < sec and on[j]:
+                j += 1
+            if j - i > 15:
+                for k in range(i, j + 1):
+                    x = k - i - tam
+                    g[k] = 1.0 if x <= 0 else 10 ** (kis_db * min(1.0, x / egim) / 20)
+                print(f'  uzun yatak {i}–{j} sn ({j - i} sn): {tam:.0f} sn sonra {kis_db:+.0f} dB', flush=True)
+            i = j
+        else:
+            i += 1
+    env = np.interp(np.arange(n) / SR, np.arange(sec + 1), g).astype(np.float32)
+    return mix * env[:, None]
+
+
 def write_wav(path, mix):
     d = (rng.random(mix.shape, np.float32) - rng.random(mix.shape, np.float32)) / np.float32(32768.0)  # TPDF dither
     pcm = np.clip(np.round((mix + d) * 32767), -32768, 32767).astype('<i2')
@@ -2117,6 +2142,8 @@ def main():
     if STEM is None:
         write_notelog(HERE / 'motifler.txt')
     mix, used_vo = mixdown()
+    if STEM == 'efekt':
+        mix = uzun_yatak_kis(mix)
     write_wav(out, mix)
     print(f'wrote {out.relative_to(FILM)}  ({len(mix) / SR:.3f} s, speech mask from '
           f'{"timeline.js + vo.wav" if used_vo else "timeline.js"})  in {time.time() - T_START:.1f} s')

@@ -8,13 +8,13 @@ SR = 48000
 HERE = Path(__file__).resolve().parent; FILM = HERE.parent
 CIKTI = Path(os.environ.get('SES_CIKTI', '/tmp/claude-0/s/844321680690/scratchpad/ses'))
 CIKTI.mkdir(parents=True, exist_ok=True)
-FILM_SURE = 644.0                     # seslendirme 637,15 sn + 6,85 sn bitiş beklemesi
+FILM_SURE = float(os.environ.get('SES_SURE', 644.0))   # kilitli film: seslendirme 637,15 + 6,85 sn bitiş. Yeniden kurgu (16 Aralık): SES_SURE, SES_TL, SES_FILMJSON
 N = int(round(FILM_SURE * SR))
 
-TL = (FILM / 'timeline.js').read_text(encoding='utf-8')
+TL = Path(os.environ.get('SES_TL', FILM / 'timeline.js')).read_text(encoding='utf-8')
 CUES = json.loads(re.search(r'window\.CUES = (\{.*?\});', TL, re.S).group(1))
 WORDS = json.loads(re.search(r'window\.WORDS = (\[.*?\]);', TL, re.S).group(1))
-PLAN = {p['id']: p for p in json.load(open(FILM / 'zaman' / 'film.json'))['planlar']}
+PLAN = {p['id']: p for p in json.load(open(os.environ.get('SES_FILMJSON', FILM / 'zaman' / 'film.json')))['planlar']}
 
 
 def P(pid):
@@ -118,6 +118,6 @@ def mmss(t): return '%d:%04.1f' % (t // 60, t % 60)
 # ── sessizlik pencereleri: müzik ve efekt burada sıfır (yankı kuyruğu dahil) ──
 # kefendir (G10, K03) sonu → kesme; içinde en az 1,25 sn tam sessizlik
 SESSIZ = [
-    ('P086 kefendir', W('G10', 'kefendir', son=True), P('P087')),
-    ('P142 kefendir', W('K03', 'kefendir', son=True), P('P143')),
+    ('P086 kefendir', W('G10', 'kefendir', son=True), S('G11') - .2),   # = P('P087') kilitli filmde (360,667); yeniden kurguda da geçerli
+    ('P142 kefendir', W('K03', 'kefendir', son=True), S('K04') - .2),   # = P('P143') (594,487)
 ]

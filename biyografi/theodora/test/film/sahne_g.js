@@ -252,7 +252,8 @@ pf('P083', (R, st) => { const t = st.t, lt = t - st.at, gm = ey(st, 'gormeyeyim'
 pf('P084', (R, st) => { const t = st.t, co = ey(st, 'cok', .5, E.out2), dn = ey(st, 'deniz', .6, E.out2), gm = ey(st, 'gemiler', .5, E.out2);
   R.havuz(lerp(820, 1300, dn), lerp(640, 420, dn), lerp(700, 1100, dn), { kar: .55, isi: .12, renk: '255,224,180', kat: 6, parla: { x: 800, y: 600, r: 160, a: .3 * co } });
   R.kat(0, .4, 0); R.ton(G_P.rect(-800, -600, 3600, 2400), .32, 1, { kenar: false }); for (let i = 0; i < 3; i++) R.ton(G_P.rect(-300 + i * 640, 40, 600, 760), .38, 1, { kenar: false });
-  G_pencere(R, t, 1120, 60, 1700, 880, { kat: 1, p: .55, vela: 1 - dn, gIsik: gm, pervaz: 20 });
+  // donuk düzeltmesi (16 Aralık): `gemiler`den sonra pencerede üç gemi rotalarında (sola, pruva yönüne) yol alır; kamera pencereye doğru itmeyi sürdürür
+  G_pencere(R, t, 1120, 60, 1700, 880, { kat: 1, p: .55, vela: 1 - dn, gIsik: gm, pervaz: 20, gemiDx: -.05 * E.io2(clamp((t - E_(st, 'gemiler')) / 2.1)) });
   R.kat(2, .9, .5); R.ton(G_P.rect(-400, 880, 2800, 400), .4, 1, { kw: 4 }); R.ton(G_P.rect(-400, 880, 2800, 18), .52, 1, { kenar: false });   // sehpa yüzü
   // sandık: ön yüz + yatay bantlar + köşe levhaları (dik kayış yok); kapak arka menteşeden kalkar
   R.kat(3, 1, .8); const x0 = 420, x1 = 1180, yt = 640, yb = 900, ky = lerp(0, 330, co), kd = lerp(40, 10, co);
@@ -264,7 +265,7 @@ pf('P084', (R, st) => { const t = st.t, co = ey(st, 'cok', .5, E.out2), dn = ey(
     else { R.ton(G_P.poly([[x0 - 10, yt + 2], [x1 + 10, yt + 2], [x1 - 40, yt - 40], [x0 + 40, yt - 40]]), .3, 1, { kw: 3 }); R.ton(G_P.rect(lerp(x0, x1, .45), yt - 18, 70, 22), .5, 1, { kw: 2 }); } }   // kapalı kapak + kilit dili
   G_kayit(R, 1);
 }, { cok: [440, 420, 720, 260], deniz: [1150, 100, 520, 520], gemiler: [1200, 330, 440, 420] },
-  [[0, { x: 920, y: 540, z: 1.0 }], ['@cok-0.3', { x: 925, y: 540, z: 1.008 }], ['@deniz-0.35', { x: 945, y: 535, z: 1.03 }], ['@gemiler', { x: 952, y: 532, z: 1.04 }, E.lin], [1, { x: 962, y: 530, z: 1.06 }]]);
+  [[0, { x: 920, y: 540, z: 1.0 }], ['@cok-0.3', { x: 925, y: 540, z: 1.008 }], ['@deniz-0.35', { x: 945, y: 535, z: 1.03 }], ['@gemiler', { x: 952, y: 532, z: 1.04 }, E.lin], [1, { x: 1015, y: 515, z: 1.15 }, E.lin]]);
 
 // ═══ P085 (348,44; 5,38 sn) geniş: düşünce imgesi (soluk kâğıt): açık denizde gemi, yelken şişkin. `sonra`da gemi uzak kıyıya varır, diademsiz, yanda yamuk tablionlu tek küçük figür
 // kıyıya iner ve yürür; `kurtuluşu`nda yelken iner (üst); `ölüme`de bir dalga kumdaki ayak izlerini siler (beden ve gölge yok; figür kadrajdan çıkmıştır). [K: Savaşlar] ═══
@@ -277,18 +278,20 @@ pf('P085', (R, st) => { const t = st.t, lt = t - st.at, S0 = E_(st, 'sonra') - s
   // ayak izleri (figür geçtikçe belirir; dalga geçince silinir)
   const izler = []; for (let i = 0; i < 9; i++) izler.push([700 - i * 60, 880 + (i % 2) * 14 - i * 6]);
   const fu = clamp((lt - S0 - .35) / 1.75), fx = lerp(720, -160, fu), dalX = lerp(760, -300, ol);
+  // donuk düzeltmesi (16 Aralık): izleri sildikten sonra dalga denize geri çekilir (izler silik kalır: silme sınırı dalX'in ileri ucu); çizilen dalga dXc
+  const O0 = E_(st, 'olume') - st.at, gc = E.io2(clamp((lt - O0 - .9) / 1.5)), dXc = lerp(dalX, 860, gc);
   for (const [x, y] of izler) if (x > fx && x < dalX - 40) R.ton(G_P.ell(x, y, 11, 4.5), .6, .8, { kenar: false });
-  if (ol > 0) { const dl = G_P.sp([[dalX + 900, 820], [dalX + 200, 836], [dalX + 20, 858], [dalX - 50, 900], [dalX, 948], [dalX + 200, 968], [dalX + 900, 990]], true, .8); R.ton(dl, .7, .95, { kenar: false });   // dalga dili: kıyıya yatay yayılır
+  if (ol > 0) { const dalX = dXc, dl = G_P.sp([[dalX + 900, 820], [dalX + 200, 836], [dalX + 20, 858], [dalX - 50, 900], [dalX, 948], [dalX + 200, 968], [dalX + 900, 990]], true, .8); R.ton(dl, .7, .95, { kenar: false });   // dalga dili: kıyıya yatay yayılır
     for (let i = 0; i < 3; i++) R.cizgi(G_P.sp([[dalX + 700, 840 + i * 40], [dalX + 120 + i * 30, 852 + i * 40], [dalX - 30 + i * 20, 900 + i * 18]], false, .8), 3, .9, .9); }
   R.sis(.3, '238,230,210');
   // gemi: açık denizden kıyıya; `sonra`da burun kumsala değer
   R.kat(3, .9, .4); const gx = lt < S0 ? lerp(1260, 1200, lt / Math.max(.1, S0)) : lerp(1200, 980, so);
-  G_gemi(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5, { f: -1, yelken: 1 - ku, pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, v: .5, suV: .62, yelkenRenk: 'rgb(184,166,134)' });
+  G_gemi(R, gx, 830, 70, lt < S0 ? t : st.at + S0 + so * .5 + Math.max(0, lt - S0 - .5) * .8, {   /* karaya oturan gemi dalgada yavaşça yalpalamayı sürdürür */ f: -1, yelken: 1 - ku, pay: 3, iskele: so, iskeleX: 180, iskeleL: 240, v: .5, suV: .62, yelkenRenk: 'rgb(184,166,134)' });
   if (lt > S0 + .25) { const w = G_yuru(760, -160, fu, 150); D_just(R, { ...w, y: 885 - fu * 70, boy: 150, f: -1, sapka: null }); }
   R.sis(.24, '238,230,210');
   G_kayit(R, 1);
 }, { sonra: [820, 640, 440, 280], kurtulusu: [800, 470, 360, 220], olume: [200, 820, 640, 180] },
-  [[0, { x: 1000, y: 560, z: 1.04 }], ['@sonra', { x: 980, y: 560, z: 1.04 }, E.lin], ['@olume', { x: 900, y: 560, z: 1.04 }, E.lin], [1, { x: 880, y: 560, z: 1.04 }, E.lin]]);
+  [[0, { x: 1000, y: 560, z: 1.04 }], ['@sonra', { x: 980, y: 560, z: 1.04 }, E.lin], ['@olume', { x: 900, y: 560, z: 1.04 }, E.lin], [1, { x: 830, y: 572, z: 1.1 }, E.lin]]);
 
 // ═══ P086 (353,82; 6,85 sn) orta: söz doruğu. Theodora diz üstü, 3/4 siluet; arkasında mermer duvar, solda pencere ve vela, manto kenarı rüzgârla kıpırdıyor.
 // vela plan başında yavaşça açılır (gelince çapası atıldı); `söze`de soldaki danışman bir adım geri çekilir (sol alt); `kefendir`de ters durak: vela ve manto kenarı durur,

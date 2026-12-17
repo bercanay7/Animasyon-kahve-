@@ -4,7 +4,13 @@
     "kanit": "Carbon teslim taramasının alt bant iddiası y ölçümüyle yanlış (836 ve ≈850; sınır 880), geriye_bakis.md. Projede tam film alt_bant.js yok."
   },
   "kapak_yazilari": [
-    "SÖZ ONDA",
-    "SARAY / KALDI"
+    "BİR GÜNDE / 30.000+",
+    "KAÇMAYI / REDDETTİ",
+    "BİRİ / KAÇACAKTI"
+  ],
+  "kapaklar": [
+    "kapak/test/kapak_1_bir_gunde_30000.jpg",
+    "kapak/test/kapak_2_kacmayi_reddetti.jpg",
+    "kapak/test/kapak_3_biri_kacacakti.jpg"
   ]
 }
