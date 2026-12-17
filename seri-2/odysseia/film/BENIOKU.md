@@ -31,3 +31,14 @@
 - Çizilmemiş ayrıntılar: balmumu ve kulak tıkama eylemi, kemikli kıyı, bağlama eylemi (iki adam), zırh ve iki mızrak (N05).
 - Göz sürekliliği: `dzKiklop` `kor: 1` iken gözde kırmızı verev yarık ve iki iz (`figure.js` `lk.korIz`, yakın plandaki `kordev.js` ile aynı dil); körlükten sonraki bütün mağara ve kıyı planlarında görünür (`kareler/goz_izi_v1.jpg`). Sırık haykırışta yere düşer; eller üç parmak çentikli.
 - Süreklilik: liman sayacı tekdüze iner (yağmur 2,6–6,4; sessiz planda son gemi; sonra tek gemi çıkar); kaya atışı planın ilk üçte birinde; adam ortadaki koçun altında; mağarada tayfa sayısı metinle birlikte iner (12 → 10 → 8 → 6); Skylla'dan önce gemide altı kürekçi, sonra yalnız dümenci. Kirke yakın planı yüz yüze (`kirke.html?yuz=1`).
+
+## v3 (merkezin ikinci Neon okuması, 17 Aralık gece; `analiz/2026-12-17-odysseia-kanca/README.md`, `neon_animatik_v3/`)
+Kapandı (merkez): kelime ortası kesik yok; rükû, haç, selam okuması yok.
+- **Doruk (yapıldı):** adını haykırma altı plana bölündü (H06 kürekçiler, H07 tayfa kolundan çeker, H08 yüz çok yakın, H09 haykırır, H10 üç ad sırayla suyun üstüne yazılır: ΟΔΥΣΣΕΥΣ, ΛΑΕΡΤΙΑΔΗΣ, ΙΘΑΚΗ, H11 üç kısa plan: ağız, dev, küçük gemi); H16 ayrı kadraj. 98 plan. `kareler/doruk_kavrar_v1.jpg`.
+- **Kavrama (yapıldı, hassasiyet):** adam sarkık donmuyor; kavranır, çırpınır, kol iner, çarpma toz çizgileriyle (beden çizilmez), sonra devin başı eğik.
+- **Açık, merkezin sırasıyla:**
+  2. Sorgu 67–97. sn (31 sn donuk, konuşan kadrajda değil); sırık hazırlığı 142–163. sn (kesme, sivriltme, saklama, kura).
+  3. Sıra hataları: şarap (tas devin ağzındayken ses "önüne çıktı"); eşik (ses "kaya hâlâ yerindeydi" derken kaya çekilmiş, dev oturmuş); koçlar bağlanırken dışarıda; liman devleri erken; Skylla sesten önce kapıyor; fırtınada şimşek "rüzgâr durdu" derken, direk kırılmıyor.
+  4. Yanlış ya da eksik görüntü: büyük koç planında devin eli yok; adak planında ağlama yok; ikinci kaya birincinin tekrarı (metin "arkasına"); sessiz kor planında sırık sönük; "gözünden çekip fırlattı" derken kazık yerde; Kirke geniş planı arka arkaya; kıyıdaki adam giyinik (metin "çıplak"); yabancı gemi 16 sn donuk; plan 35'te göz izi tam boyda bakılacak.
+  6. Mikse not: "Kimse beni öldürüyor" ve "Asılın!" tepeleri; arka arkaya iki "Ama" (ses çekildi, dokunulmaz).
+  Ardından 14 taslak sahne.

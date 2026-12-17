@@ -325,21 +325,57 @@
   },
   {
    "bas": 396.24,
-   "bit": 410.2,
+   "bit": 404.79,
    "ilk": "H06",
+   "son": "H06",
+   "sahne": "tayfa",
+   "kaynak": "sirenler.html alt şerit",
+   "not": "kürekçiler yalvarır"
+  },
+  {
+   "bas": 404.79,
+   "bit": 409.3,
+   "ilk": "H07",
+   "son": "H07",
+   "sahne": "cekis",
+   "kaynak": "lib/haykir.js cek",
+   "not": "tayfa kolundan çeker (yakın)"
+  },
+  {
+   "bas": 409.3,
+   "bit": 410.2,
+   "ilk": "H08",
    "son": "H08",
-   "sahne": "yalvaris",
-   "kaynak": "lib/haykir.js cek=1",
-   "not": "tayfa çeker"
+   "sahne": "yuzyakin",
+   "kaynak": "lib/haykir.js çok yakın",
+   "not": "dinlemez; yüz"
   },
   {
    "bas": 410.2,
-   "bit": 423.65,
+   "bit": 415.07,
    "ilk": "H09",
-   "son": "H11",
+   "son": "H09",
    "sahne": "haykir",
    "kaynak": "lib/haykir.js a=1",
-   "not": "doruk"
+   "not": "doruk: haykırır"
+  },
+  {
+   "bas": 415.07,
+   "bit": 418.83,
+   "ilk": "H10",
+   "son": "H10",
+   "sahne": "adyazi",
+   "kaynak": "kordev + dipinto",
+   "not": "ad suyun üstünden deve gider"
+  },
+  {
+   "bas": 418.83,
+   "bit": 423.65,
+   "ilk": "H11",
+   "son": "H11",
+   "sahne": "uc",
+   "kaynak": "üç kısa plan",
+   "not": "ağız / dev / küçük gemi"
   },
   {
    "bas": 423.65,
@@ -362,7 +398,7 @@
    "bit": 437.83,
    "ilk": "H16",
    "son": "H16",
-   "sahne": "haykir",
+   "sahne": "yuzyakin2",
    "kaynak": "lib/haykir.js",
    "not": "Odysseus bir kez daha konuşur"
   },
