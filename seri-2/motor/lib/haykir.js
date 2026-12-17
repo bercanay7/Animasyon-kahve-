@@ -45,27 +45,26 @@ function _hyGovde(c, w, h, egim = 0) { // omuzdan aşağı gövde; kadrajın alt
   _hyBlk(c, () => { c.moveTo(-w * .5, 0); c.bezierCurveTo(-w * .5, -70, -w * .2, -110, 0, -110); c.bezierCurveTo(w * .3, -110, w * .5, -60, w * .52, 10); c.lineTo(w * .42 + egim, h); c.lineTo(-w * .46 + egim, h); });
   _hyKaz(c, () => { for (let i = 0; i < 7; i++) { const x = -w * .36 + i * w * .12; c.moveTo(x, -40 + Math.abs(i - 3) * 12); c.lineTo(x + egim * .8 + (i - 3) * 6, h); } }, 3);
 }
-// dzHaykir(c, x, y, s, t, o): (x, y) kaptanın omuz ortası. o.a: bağırma 0..1 (ağız, baş geriye, gövde öne), o.cek: çekilme 0..1 (tayfa asılır), o.tayfa: 0|1|2
+// dzHaykir(c, x, y, s, t, o): (x, y) kaptanın omuz ortası. o.a: bağırma 0..1 (ağız hep açık; a ile daha da açılır, baş geriye, gövde öne),
+// o.cek: çekilme 0..1 (tayfa geriye yaslanıp asılır), o.tayfa: 0|1, o.ray: küpeştenin yerel y'si (ön el oraya tutunur).
+// v2 (Neon, 17 Aralık): el ağzın yanında siper yok (yanağa/kulağa giden el dua-tekbir jesti okundu): kaptan küpeşteye tutunup dışarı uzanır;
+// tayfa geriye yaslanır, iki eli kaptanın geriye uzanan bileğinde ve dirseğinde, kollar gergin; başka kol yok.
 function dzHaykir(c, x, y, s, t, o = {}) {
-  const a = o.a ?? 1, cek = o.cek ?? .5, n = o.tayfa ?? 2, tit = Math.sin(t * 9) * .012 * a;
+  const a = o.a ?? 1, cek = o.cek ?? .5, n = o.tayfa ?? 1, ray = o.ray ?? 330, tit = Math.sin(t * 9) * .012 * a;
   c.save(); c.translate(x, y); c.scale(s, s);
-  // tayfa (solda, kaptanın arkasında; yüzü görünür, ağzı açık: yalvarır): iki eliyle kaptanın arka kolunu kavrar
-  if (n > 0) { c.save(); c.translate(-560 - cek * 22, 150); c.rotate(.16 + cek * .05); _hyGovde(c, 330, 800, -30);
-    c.save(); c.translate(70, -190); c.rotate(-.12); c.scale(.82, .82); hyBas(c, { agiz: .75, sakal: 'kisa', kas: 1 }); c.restore(); c.restore(); }
-  if (n > 1) { c.save(); c.translate(-860 - cek * 16, 330); c.rotate(.2); _hyGovde(c, 300, 700, -30);
-    c.save(); c.translate(60, -175); c.rotate(-.2); c.scale(.74, .74); hyBas(c, { agiz: .5, sakal: 'kisa', kas: 1 }); c.restore(); c.restore(); }
-  // kaptan: gövde öne, baş geriye
-  c.save(); c.rotate(.1 * a - cek * .05 + tit);
-  _hyKol(c, [[-120, -10], [-270, 120 + cek * 12], [-250, 300]], 104);        // arka kol: geriye çekilmiş, kavranmış (serbest değil)
-  _hyGovde(c, 420, 900, 30);
-  _hyBlk(c, () => { c.moveTo(-70, -80); c.lineTo(-50, -230); c.lineTo(70, -210); c.lineTo(110, -80); });                     // boyun
-  _hyKaz(c, () => { c.moveTo(20, -110); c.quadraticCurveTo(40, -150, 30, -190); }, 3);                                         // boyun kirişi
-  c.save(); c.translate(40, -235); c.rotate(-.34 * a + tit * 2); c.scale(1.12, 1.12); hyBas(c, { agiz: a, pilos: true, kas: a }); c.restore();
-  _hyKol(c, [[140, 10], [310, 130], [286, -70 - a * 10]], 92);                // ön kol: dirsek aşağıda, ön kol dik
-  hyAcikEl(c, 262, -150 - a * 12, -.28, 1.2);                                  // açık el ağzın yanında siper
+  const bx = -430 + cek * 26, by = 95 - cek * 10;                               // kaptanın bileği (tayfa çektikçe geriye gider)
+  if (n > 0) { c.save(); c.translate(-760 - cek * 34, 170); c.rotate(-.2 - cek * .12); _hyGovde(c, 330, 800, 60);   // geriye yaslanmış gövde
+    c.save(); c.translate(40, -190); c.rotate(-.1 - cek * .05); c.scale(.82, .82); hyBas(c, { agiz: .6 + cek * .3, sakal: 'kisa', kas: 1 }); c.restore(); c.restore(); }
+  c.save(); c.rotate(.2 + .08 * a - cek * .09 + tit);                            // kaptan: gövde öne-dışarı
+  _hyGovde(c, 420, 900, -40);
+  _hyBlk(c, () => { c.moveTo(-60, -80); c.lineTo(-20, -235); c.lineTo(100, -215); c.lineTo(120, -80); });
+  _hyKaz(c, () => { c.moveTo(40, -110); c.quadraticCurveTo(64, -150, 58, -195); }, 3);
+  c.save(); c.translate(70, -240); c.rotate(-.5 - .12 * a + tit * 2); c.scale(1.12, 1.12); hyBas(c, { agiz: .6 + .4 * a, pilos: true, kas: .6 + .4 * a }); c.restore();
   c.restore();
-  // kavrayan eller: tayfanın iki eli kaptanın arka kolunda (üst kol ve bilek); ikinci tayfanın eli tayfanın omzunda değil, küpeştede (kadraj dışı)
-  if (n > 0) { _hyKol(c, [[-470 - cek * 22, 120], [-360, 90], [-265, 96]], 74); hyEl(c, -240, 96, 1.45, 1.2);
-    _hyKol(c, [[-520 - cek * 22, 250], [-400, 290], [-296, 262]], 70); hyEl(c, -268, 258, 1.5, 1.12); }
+  _hyKol(c, [[-130, 0], [-290, 50], [bx, by]], 100, 66);                         // arka kol: dümdüz geriye, bilekten ve dirsekten kavranmış
+  if (n > 0) { _hyKol(c, [[-640 - cek * 34, 60], [bx - 30, by - 6]], 72, 60); hyEl(c, bx - 4, by, 1.5, 1.15);
+    _hyKol(c, [[-660 - cek * 34, 190], [-330, 78]], 70, 58); hyEl(c, -300, 66, 1.35, 1.1); }
+  const ex = 250 + a * 14, ey = ray - 26;                                         // ön el küpeştede
+  _hyKol(c, [[150, 40], [300, 190], [ex, ey - 40]], 94, 64); hyEl(c, ex, ey, .1, 1.15);
   c.restore();
 }

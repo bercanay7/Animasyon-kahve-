@@ -9,12 +9,17 @@
 // ?t= zaman, ?a= bağırma 0..1, ?cek=, ?tayfa=0|1|2. Kıyı sağda uzakta (L6), gemi küpeştesi altta.
 const cv = document.getElementById('c'), ctx = cv.getContext('2d'); cv.width = DW; cv.height = DH;
 const Q = new URLSearchParams(location.search); let IMG;
+// Hareket: hazırlık (nefes) → doruk → çekişme; 4 sn'de iki bağırış, tayfada üç ritmik çekiş; tekne dalgayla sallanır, kıyı ağır kayar.
 function renderAt(t) {
-  baseT(ctx); dzLevha(ctx, IMG, t, { kirp: DZ_L6.kirp }); ctx.fillStyle = 'rgba(170,92,52,.28)'; ctx.fillRect(0, 0, W, H);
-  const a = +(Q.get('a') ?? (.75 + Math.sin(t * 3) * .25)), cek = +(Q.get('cek') ?? (.5 + Math.sin(t * 2.2) * .5));
-  dzHaykir(ctx, 1300, 600 + Math.sin(t * 1.6) * 6, 1.25, t, { a, cek, tayfa: +(Q.get('tayfa') ?? 2) });
-  ctx.fillStyle = DZ.ink; ctx.beginPath(); ctx.moveTo(-20, 960); ctx.quadraticCurveTo(W / 2, 915, W + 20, 940); ctx.lineTo(W + 20, 1100); ctx.lineTo(-20, 1100); ctx.fill(); // küpeşte
-  ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-20, 982); ctx.quadraticCurveTo(W / 2, 937, W + 20, 962); ctx.stroke();
+  baseT(ctx); dzLevha(ctx, IMG, t, { kirp: DZ_L6.kirp, x0: 0, x1: -70, T: 4 }); ctx.fillStyle = 'rgba(170,92,52,.28)'; ctx.fillRect(0, 0, W, H);
+  const u = (t % 2) / 2, haz = Math.max(0, 1 - u / .18), dor = u < .18 ? 0 : Math.min(1, (u - .18) / .12) * (1 - Math.max(0, (u - .75) / .25) * .5);
+  const a = +(Q.get('a') ?? (dor - haz * .3)), cek = +(Q.get('cek') ?? (.5 + .5 * Math.sin(t * TAU * .75 - 1)));
+  const sal = Math.sin(t * 1.6) * .012, yuk = Math.sin(t * 1.6 + .8) * 9;
+  ctx.save(); ctx.translate(W / 2, 1000); ctx.rotate(sal); ctx.translate(-W / 2, -1000 + yuk);
+  dzHaykir(ctx, 1230, 600, 1.12, t, { a, cek, tayfa: +(Q.get('tayfa') ?? 1), ray: 300 });
+  ctx.fillStyle = DZ.ink; ctx.beginPath(); ctx.moveTo(-40, 965); ctx.quadraticCurveTo(W / 2, 920, W + 40, 945); ctx.lineTo(W + 40, 1160); ctx.lineTo(-40, 1160); ctx.fill(); // küpeşte
+  ctx.strokeStyle = DZ.kaz; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(-40, 987); ctx.quadraticCurveTo(W / 2, 942, W + 40, 967); ctx.stroke();
+  ctx.restore();
   friezeFrame(ctx, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ctx, .9); return cv;
 }
 window.renderAt = renderAt;

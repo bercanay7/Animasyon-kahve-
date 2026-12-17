@@ -61,3 +61,10 @@ Yeni çizim `seri-2/motor/lib/haykir.js` (`dzHaykir`, `hyBas`): motorun iskelet 
 - Dört aday yan yana `tum3.jpg`; 168 px `onizleme3_168.jpg`.
 - **Tarama:** açık el yüzün yanında, ağza dönük (şakakta ya da öne uzanmış değil); ilk çizimde el bilekten kopuktu ve kalkık avuç okunuyordu, bileğe oturtulup yüze yatırıldı. Kavrayan eller omuzda ve kolda (boğazda değil). C'de başın ardındaki kor disk değil, kenarsız ışık; başı tam çevrelemiyor (hale okuması için küçük boyda ayrıca bakılmalı). "BİR CÜMLE. 12 GEMİ.": tuzak yok; "12 gemi" başlıkla ortak, "bir cümle" kancayla.
 - **Sıram:** F+, D+, A+, C. D+ artık kullanıcının "en güçlü an"ını taşıyan aday.
+
+## Dördüncü tur (17 Aralık; Neon'un haykırış okumasından sonra)
+Merkezin sırası: F+, C, D+; A+ elendi.
+- **Hassasiyet bulgusu (Neon, merkez karede doğruladı):** ağzın yanında siper olan açık el, küçük ekranda "elini yanağa/kulağa götürmüş sakallı, başlıklı adam" okundu (dua, tekbir jesti çağrışımı). `kanal/HASSASIYET.md`'ye eklenmeli (merkez): **başlıklı ve sakallı profilde yanağa ya da kulağa giden açık el**.
+- **Çözüm (`haykir.js` v2):** el siperi tümüyle kalktı. Kaptan ön eliyle küpeşteye tutunup dışarı uzanıyor; ağız hep açık; tayfa geriye yaslanmış, iki eli kaptanın geriye uzanan kolunda (bilek ve dirsek), kollar gergin. Başka kol yok.
+- **D+ `kapak_D2.jpg`** yeni çizimle. **C `kapak_C.jpg` → C2:** haykıran profil (ağız açık, baş geride); gövde süre rozeti bölgesinden çekildi.
+- Yan yana `tum4.jpg` (F+, C2, D+); 168 px `onizleme4_168.jpg`.
