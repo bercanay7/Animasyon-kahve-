@@ -25,6 +25,19 @@ Kurallar: `kanal/KAPAK_SISTEMI.md`, `analiz/2026-12-16-harman.md` ilke 8, brifte
 
 **Önerim:** test için **1** ("Odysseus Adını Neden Haykırdı?") ve **2** ("Odysseus'un Bedelini Kim Ödedi?"). Biri hikâyenin sorusu, öteki sonrasının; kancadaki iki soruyla aynı çift. Test sürerken başlık değişmez (tek değişken kuralı): yayında başlık tek, kapak testi iki kollu. Başlık seçimi merkezin; ben 1'i öneririm, çünkü kapak A ("ADIM KİMSE") ile birlikte tek bir çelişki kuruyor: adını saklayan adam adını neden haykırdı?
 
+## Paketin taşıdığı fikir (merkezin isteği, 17 Aralık; `analiz/2026-12-17-odysseia-uygulama.md`)
+Risk: Odysseus kapısı ad kapısı, fikir kapısı değil. Her başlık izleyicinin hayatına değen bir fikri taşımalı. Dört fikir ve onları taşıyan başlıklar:
+| Fikir (izleyicinin hayatında) | Tek cümle | Başlıklar | Kapak |
+|---|---|---|---|
+| **F1. Susamamak:** kazandığın an adını söyleme ihtiyacı | "Kurtulmuştun. Neden bir cümle daha ettin?" Herkesin bildiği an: haklı çıktığında susamamak, imzasını atmadan duramamak | 1, 14, 13 | A "ADIM KİMSE" |
+| **F2. Bedeli yanındakiler öder:** kararı veren yaşar, faturayı ekip öder | patron, kaptan, baba, lider; her izleyici bu ilişkinin bir ucunda durmuştur (kullanıcının okuması) | 2, 5, 7, 10, 11 | B "YALNIZ DÖNDÜ" |
+| **F3. Eve dönüş:** neden bu kadar uzun sürdü, ve dönen aynı kişi mi | "On yıl süren dönüş"; herkesin bir "eve dönememe" hikâyesi var | 3, 4 | B |
+| **F4. Kahraman mı, sorumlu mu:** hikâyeyi hayatta kalan anlatır | bildiğimiz kahramanlık hikâyesini kimden dinledik? | 12, 8 | A ya da B |
+
+- **En güçlü çift bence F1 + F2:** F1 merak (neden haykırdı?), F2 öfke ve paylaşım (bedeli kim ödedi?). Sisifos'ta kapı "mutlu" sözüydü; burada aday sözler **"adını"** ve **"bedelini"**.
+- F3 en geniş kapı olabilir ("eve dönmek neden on yıl sürdü"), ama videonun cevabı tek olaya (haykırış) dayanıyor; başlık 3 bunu çelişki olarak veriyor.
+- Otorite yüzü denemesi (üçüncü kapak; antik vazo ya da büst): aday Odysseus'un pilos başlıklı vazo profili ya da Sperlonga başı; lisans denetimiyle, Marcus ve derleme sonucuna göre (merkez).
+
 ## Kapak taslakları (iki ayrı vaat)
 Üretim Banana ile, merkezde (kota ~22 Aralık). Görseller `analiz/2026-12-15-banana-kiklop/` altında var.
 
