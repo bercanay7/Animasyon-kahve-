@@ -70,3 +70,8 @@ Merkezin sırası: F+, C, D+; A+ elendi.
 - Yan yana `tum4.jpg` (F+, C2, D+); 168 px `onizleme4_168.jpg`.
 - **Rötuş (Neon ikinci okuma):** ağız "küçük çentik" okunuyordu: `hyBas` v3'te alt çene sakalla birlikte menteşeden aşağı dönüyor, ağız boşluğu açık renkli büyük bir V (C2'de koyu zeminde de seçiliyor). D+'da tayfanın kolları dirsekten kırıldı, eller bileği ve dirseği sarıyor (üç paralel çubuk "kürek/sopa" okunuyordu). `tum4.jpg` ve `onizleme4_168.jpg` yenilendi.
 - **Ağız v4 (merkezin okuması):** menteşeli çene levhası ve açık dolgu "maske / kukla çenesi" okundu. Baş artık tek dış hat: ağız siluetten oyulan V, boşluktan zemin görünüyor; dolgu ve iç kenar yok. C2'de kor ağzın önüne alındı ki V'nin içi ışıkla dolsun.
+
+## Beşinci tur (17 Aralık; merkezin kapak deposu testleri)
+- **Gri ton testi:** vurgu kelimesi renkle ayrışıyor, parlaklıkla ayrışmıyordu. Vurgu parlak sarıya (`#FFDD5A` / `#FFD45A`, parlaklık ~215/255), öteki satır kısık fildişine (`#B7AA92`, ~170/255) alındı: gri tonda fark ~45 birim. Sapma: kapak sisteminin fildişisi `#F3EAD7`; bu üç kapakta bilerek kısıldı (vurgu parlaklıkla da öne çıksın).
+- **C2 yazısı:** "BİR CÜMLE. 12 GEMİ." başlıktaki "12 gemi"yi yineliyordu → **"BİR CÜMLE YETTİ."** (vurgu CÜMLE). Merkezin önerdiği "ON YIL"ı almadım: filmde "on yıl" denmiyor (yedi yıl ve sekizinci yıl geçiyor), kapak filmde karşılığı olmayan sayı vermesin. Kalıp, Dorian'da kazanan "BİRKAÇ CÜMLE YETTİ" (%59) ile aynı aileden. Tarama: tuzak yok.
+- Dosyalar: `tum5.jpg` (F+, C2, D+), `onizleme5_168.jpg`.

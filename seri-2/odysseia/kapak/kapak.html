@@ -42,7 +42,7 @@ function ciz() {
     yazi(['ADIM', 'KİMSE'], 'KİMSE', '#FFA640', { h: 270 });
   } else if (K === 'F2') { // F+: dev çok büyük, kaya iki elde; gemi küçük ama pruvasında bağıran adam; tek renkli nesne yelken = vurgu
     ctx.fillStyle = '#A85A32'; ctx.fillRect(0, 0, W, H); // düz zemin: odak yazı + yelken + kaya üçlüsüne insin
-    const SARI = '#FFC94A', gx = 430, gy = 900, gs = 2.3;
+    const SARI = '#FFDD5A', gx = 430, gy = 900, gs = 2.3;
     dzGemi(ctx, gx, gy, gs, t, { kurekci: 3, yelken: SARI });
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, gy - 26 * gs); ctx.clip(); fig(ctx, gx + 20, gy - 8 * gs, 3.4, 1, ODY, { torso: -.18, head: -.38, shN: -.55, elN: -1.5, shF: .5, elF: -.3, mouthOpen: 1, handN: 'fist', handF: 'fist' }); ctx.restore(); // bağıran adam sarı yelkenin önünde siluet
     dzDeniz(ctx, -300, 1150, 950, 2, 60, t);
@@ -53,19 +53,19 @@ function ciz() {
     ctx.save(); ctx.lineCap = 'round'; ctx.fillStyle = DZ.ink; ctx.strokeStyle = '#E2A870'; ctx.lineWidth = 7; ctx.beginPath(); ctx.ellipse(1300, 737, 46, 24, -.05, 0, TAU); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = '#B3261A'; ctx.lineWidth = 11; ctx.beginPath(); ctx.moveTo(1262, 716); ctx.lineTo(1338, 758); ctx.stroke();
     ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(1290, 764); ctx.lineTo(1284, 850); ctx.moveTo(1316, 764); ctx.lineTo(1318, 820); ctx.stroke(); ctx.restore();
-    yazi(['KÖR ETTİ.', 'YETMEDİ.'], 'YETMEDİ', SARI, { h: 215 });
+    yazi(['KÖR ETTİ.', 'YETMEDİ.'], 'YETMEDİ', SARI, { h: 215, fil: '#B7AA92' });
   } else if (K === 'D2') { // D+: haykırış yakın planı (motor/lib/haykir.js; filmdeki doruk planıyla aynı çizim): sağda bağıran kaptan, arkasında kavrayan tayfa, uzakta kıyı
     dzLevha(ctx, IM.L6, 0, { kirp: [0, 0, 1344, 756], ac: null, z0: 1, z1: 1 }); ctx.fillStyle = 'rgba(165,88,48,.4)'; ctx.fillRect(0, 0, W, H);
     dzHaykir(ctx, 1330, 640, 1.22, t, { a: 1, cek: .7, tayfa: 1, ray: 300 });
     ctx.fillStyle = DZ.ink; ctx.beginPath(); ctx.moveTo(-20, 985); ctx.quadraticCurveTo(W / 2, 945, W + 20, 965); ctx.lineTo(W + 20, 1100); ctx.lineTo(-20, 1100); ctx.fill();
-    yazi(['KURTULDU.', 'SUSMADI.'], 'SUSMADI', '#FFD27A', { h: 215 });
+    yazi(['KURTULDU.', 'SUSMADI.'], 'SUSMADI', '#FFDD6E', { h: 215, fil: '#B7AA92' });
   } else if (K === 'C') { // C: "otorite yüzü"nün bizim üsluptaki karşılığı (gerçek portre testi DEĞİL): büyük piloslu profil kadrajın sağ yarısında, arkasında kor
     ctx.fillStyle = '#1A0B08'; ctx.fillRect(0, 0, W, H);
     const g = ctx.createRadialGradient(1700, 620, 30, 1700, 620, 880); g.addColorStop(0, 'rgba(255,170,70,.95)'); g.addColorStop(.25, 'rgba(225,115,45,.6)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.save(); ctx.translate(1290, 1030); ctx.scale(1.8, 1.8); ctx.rotate(.14);
     _hyBlk(ctx, () => { ctx.moveTo(-90, -80); ctx.lineTo(-60, -230); ctx.lineTo(30, -220); ctx.lineTo(60, -80); }); _hyGovde(ctx, 420, 300, 30);
     ctx.save(); ctx.translate(40, -235); ctx.rotate(-.42); ctx.scale(1.12, 1.12); hyBas(ctx, { agiz: 1.4, pilos: true, kas: 1 }); ctx.restore(); ctx.restore(); // C2: haykıran profil (ağız açık, baş geride)
-    yazi(['BİR CÜMLE.', '12 GEMİ.'], 'CÜMLE', '#FFA640', { h: 215 });
+    yazi(['BİR CÜMLE', 'YETTİ.'], 'CÜMLE', '#FFD45A', { h: 235, fil: '#B7AA92' }); // başlıktaki "12 gemi"yi yinelemez; vurgu gri tonda da fildişi satırdan parlak
   } else
   if (K === 'A' || K === 'A0') { // hile: karanlık mağara, sağda oturup uyuklayan dev, solda küçük adam kızgın kazıkla
     ctx.fillStyle = '#1A0B08'; ctx.fillRect(0, 0, W, H);
