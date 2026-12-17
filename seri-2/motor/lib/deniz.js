@@ -123,7 +123,7 @@ function dzSayac(c, x, y, w, kalan, t, o = {}) {
       c.quadraticCurveTo(116, -26, 128, -46); c.lineTo(136, -44); c.quadraticCurveTo(130, -10, 108, 4); c.lineTo(-100, 4); c.quadraticCurveTo(-116, -2, -120, -20); c.closePath(); };
     c.save(); c.translate(gx, gy); c.scale(s, s);
     govde(); c.strokeStyle = 'rgba(30,13,9,.45)'; c.lineWidth = 5; c.stroke();            // sönmüş geminin izi
-    if (a > 0) { c.globalAlpha = a; govde(); c.fillStyle = DZ.ink; c.fill(); c.fillRect(-4, -110, 8, 90); c.fillStyle = '#C9A27A'; c.fillRect(-52, -106, 104, 52); c.strokeStyle = DZ.ink; c.lineWidth = 4; c.strokeRect(-52, -106, 104, 52); }
+    if (a > 0) { c.globalAlpha = a; govde(); c.fillStyle = DZ.ink; c.fill(); c.fillRect(-4, -54, 8, 34); c.fillStyle = '#C9A27A'; c.fillRect(-52, -106, 104, 52); c.strokeStyle = DZ.ink; c.lineWidth = 4; c.strokeRect(-52, -106, 104, 52); }
     c.restore();
   }
   c.restore();

@@ -156,3 +156,18 @@ Süreler ~14,5 karakter/sn ile; görüntü mevcut motor ve levhalarla.
   - Uyuyan dev öne eğik gövdeyle rükû okundu; arkaya yaslandı. Kaba hâlinde hâlâ ayakta duruyor, uyuduğu okunmuyor: K-F′ seçilirse plan L4 mağarasında yatan devle yeniden kurulur.
   - Haykırış planında bağıran ile çekenler aynı boyda ve yakın; kimin bağırdığı ağız ve geriye çekilen kolla ayrılıyor, uzak planda zayıf. Seçilen adayda bu plan yakın çekilir (pruva, üç figür).
 - **Neon bu kapta yok** (`agy` kurulu değil, giriş kullanıcıdan kod ister): izletme merkezde.
+
+## Adım 2 sonucu (merkez, Neon; 17 Aralık): B′ ve G ses kapısına, F′ elendi
+- Neon çıktıları ve merkezin kare doğrulaması main'de: `analiz/2026-12-17-odysseia-kanca/`. Puanlar (19 yaş bilmeyen / 30 TED-Ed / 45 okumuş): F′ 4/7/6, B′ 5/8/6,5, G 4/7,5/6.
+- Asıl bulgu sözde değil görüntüde, üç kancada ortak. Yedi madde ve v2'de yapılan:
+| Bulgu | v2 |
+|---|---|
+| Haykırış okunmuyor; tayfa dokunmuyor; paralel uzanan kollar selam | yakın plan: kaptan baş geride, ağız açık, bir kol kıyıya, bir el ağız kenarında; biri havadaki kolundan tutar, öteki eğilip belinden çeker; bağırış yayları |
+| Dev insan boyunda, Odysseus sanılıyor; göğe kalkık baş dua | dev gemiden büyük, kayanın ardından yükselir, bir eliyle kaya kaldırır (9.481), öteki eliyle yoklar; baş ve kol hareketli |
+| Boş kürekler "boş" okunmuyor | güvertede boş oturak tahtaları (direksiz), sahipsiz kürekler salınır, iki kürek suda sürüklenir, kamera kayar |
+| Sayaç sönünce "nasıl yalnız döndü"; direk + yelken haç | sonda kıyı dilinde tek adam; `dzSayac` direği yalnız yelkenin altında |
+| 19 yaş 5–8. sn'de durağanlıktan gidiyor | her planda sürekli hareket (gemi, kol, kürek, kamera) |
+| İkinci soru en güçlü an | yerinde |
+| "On iki gemi" derken 4 gemi; gece okunmuyor | on iki gemi, koyu zemin, hilal ve yıldız |
+- Kareler (saniyede iki): `kanca/kare_B_v2.jpg`, `kare_G_v2.jpg`.
+- **Açık:** yakın planda devin tek gözünün kör olduğu hâlâ zayıf okunuyor (motorun `blind` kazıması küçük); seçilen kancada o plan için göz ayrıca çizilir.
