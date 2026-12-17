@@ -22,3 +22,6 @@ Her 48. saat ve 7. gün ölçümünde elde tutma ekran görüntüsü ve `elde_tu
 
 ## 17 Aralık: yalnız 7. gün (kullanıcının kararı)
 48. saat ölçümü kalktı; yeni videolara yalnız `NN-video-7.md` yazılır ve tek hatırlatıcı kurulur. Kapatılan 48. saat hatırlatıcıları: Seneca, Marcus, Aristoteles, derleme, Stanford, Lale, Theodora. Epiktetos'un 18 Aralık 22:35'teki 48. saat hatırlatıcısı da kapatıldı (Duete: "18'i kalsın" takvimin başlangıç tarihiydi). Yayın günü hatırlatıcıları 18:30'da, 7. gün ölçümleri yayından yedi gün sonra 18:00'de merkeze gelir. Stanford ve Lale'nin 7. gün hatırlatıcıları merkeze yeniden kuruldu (eskileri eski merkez oturumuna bağlıydı; Lale'nin eski hatırlatıcısı, 9 Ocak, kapatılamadı).
+
+## 17 Aralık akşamı: Odysseia 1 Ocak'a çekildi
+Yayın günü hatırlatıcısı 1 Ocak 18:30; 7. gün 8 Ocak 18:00 (`33-odysseia-7.md`); sesli animatik kapısı 23 Aralık (ayrı hatırlatıcı; Lale yayın günü hatırlatıcısından çıkarıldı).

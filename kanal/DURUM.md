@@ -9,6 +9,8 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 
 **17 Aralık 2026: takvim iki günde bire çekildi ve yalnız 7. gün ölçülüyor (kullanıcının kararı).** Seneca 18, Marcus Shorts 19 (20:00), Marcus 20, Aristoteles 22, derleme 24, Stanford 26, Lale 28, Theodora 30 Aralık; Odysseia 7 Ocak; Çernobil yedekte. Satırlardaki eski tarihler geçersiz, geçerli tablo `kanal/TAKVIM.md`. Şerit kararı 25 Aralık'a alındı (Seneca'nın 7. günü).
 
+**17 Aralık akşamı (kullanıcının kararı, Duete üzerinden): Odysseia 7 Ocak'tan 1 Ocak 18:00'e çekildi; düzen kalıcı olarak iki günde bir (3, 5, 7 Ocak…).** Odysseia teslimi 30 Aralık, sesli animatik kapısı 23 Aralık, 7. gün 8 Ocak. Durum: senaryo, seslendirme (38 çekim, seçim yapıldı), kapak çifti (D+ ve F+) hazır; animatik iskeleti kuruldu (74 plan, 14'ü taslak). 3 Ocak ve sonrası için hazır video yok; Çernobil tarihsiz yedekte.
+
 Önceki güncelleme: 5 Aralık 2026 — **merkez yeni sohbete devredildi, devir notu `kanal/MERKEZ_DEVIR.md`** (Dune 9 Aralık; seri 13–25 Aralık; derleme 28 Aralık, Stanford 31 Aralık, Lale 2 Ocak, ikinci seri 7 Ocak).
 
 ## Sürmekte olan
