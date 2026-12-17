@@ -45,3 +45,7 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 
 ## Skylla ve girdap (motor, 17 Aralık)
 - v1 (`neon_skylla_v1.md`): 5 / 6 / 6,5. Boyun %35, yılan %30, dokunaç %25. Kalan: sonda sarkan bedenler asılma okunuyor (HASSASIYET'e girdi); başlar küçük, boyunlar hortum, 5 sayılıyor; alınan adam 4 okunuyor (altı olmalı), kürekler eksilmiyor; iki tehlike arası seçim okunmuyor, girdap pasif.
+- Skylla v1b (kare tabakası): asılma okuması kapandı (adamlar boyunlarla oyuğa çekiliyor, bekleyen sarkık beden yok).
+
+## Laistrygon limanı (motor, 17 Aralık)
+- v1 (`neon_liman_v1.md`): 6,5 / 6 / 5,5. Geçen: 12 gemi ve sayaç okunuyor, devler dev, kaya elde, saf/secde/taşlama yok. Kalan: atış sonrası iki kol boş ve yatay (düz kollu selam satırı, engel); batan gemilerde insan yok (bedel hissedilmiyor); halat ve kesilmesi okunmuyor; sonda ani silinme ve 3+3 donuk simetri; sayaç devlerle aynı bantta.
