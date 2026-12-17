@@ -1,0 +1,1583 @@
+{
+ "voice": "Emrullah (ElevenLabs; voice_id creative_list_voices ile bulunur)",
+ "revizyon": "taslak-A",
+ "segments": [
+  {
+   "id": "K01",
+   "bolum": "Kanca",
+   "soru": null,
+   "tts": "On iki gemiyle gitti.",
+   "alt": "On iki gemiyle gitti.",
+   "kaynak": "9.159; 5.451-457"
+  },
+  {
+   "id": "K02",
+   "bolum": "Kanca",
+   "soru": null,
+   "tts": "Yalnız döndü.",
+   "alt": "Yalnız döndü.",
+   "kaynak": "13.116-119; 12.417-419"
+  },
+  {
+   "id": "K03",
+   "bolum": "Kanca",
+   "soru": null,
+   "tts": "Neden?",
+   "alt": "Neden?",
+   "kaynak": ""
+  },
+  {
+   "id": "K04",
+   "bolum": "Kanca",
+   "soru": null,
+   "tts": "Ve bedelini kim ödedi?",
+   "alt": "Ve bedelini kim ödedi?",
+   "kaynak": ""
+  },
+  {
+   "id": "A01",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Gece, sis içinde, on iki gemi bir adaya yanaştı.",
+   "alt": "Gece, sis içinde, on iki gemi bir adaya yanaştı.",
+   "kaynak": "9.142-151"
+  },
+  {
+   "id": "A02",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
+   "alt": "Sabah kaptan tek gemiyle karşı kıyıya geçti. On bir gemi geride bekledi.",
+   "kaynak": "9.172-180"
+  },
+  {
+   "id": "A03",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Kıyıda, defnelerin gölgesinde bir mağara vardı. Ağzı çok yüksekti.",
+   "alt": "Kıyıda, defnelerin gölgesinde bir mağara vardı. Ağzı çok yüksekti.",
+   "kaynak": "9.181-186"
+  },
+  {
+   "id": "A04",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Kaptan on iki adam seçti. Yanına bir tulum şarap aldı.",
+   "alt": "Kaptan on iki adam seçti. Yanına bir tulum şarap aldı.",
+   "kaynak": "9.193-197"
+  },
+  {
+   "id": "A05",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Mağara boştu. Sepetler peynir doluydu; ağıllar kuzu ve oğlak.",
+   "alt": "Mağara boştu. Sepetler peynir doluydu; ağıllar kuzu ve oğlak.",
+   "kaynak": "9.216-223"
+  },
+  {
+   "id": "A06",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.",
+   "alt": "Adamları yalvardı: peynirleri alalım, kuzuları gemiye sürelim, gidelim.",
+   "kaynak": "9.224-227"
+  },
+  {
+   "id": "A07",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.",
+   "alt": "Kaptan dinlemedi. Burada kimin yaşadığını görmek istiyordu. Belki bir de armağan alırdı.",
+   "kaynak": "9.228-229"
+  },
+  {
+   "id": "A08",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Yıllar sonra kendisi söyleyecek: dinlesem çok daha iyi olurdu.",
+   "alt": "Yıllar sonra kendisi söyleyecek: dinlesem çok daha iyi olurdu.",
+   "kaynak": "9.228"
+  },
+  {
+   "id": "A09",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Ateş yaktılar, peynir yediler, beklediler.",
+   "alt": "Ateş yaktılar, peynir yediler, beklediler.",
+   "kaynak": "9.231-233"
+  },
+  {
+   "id": "A10",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüden mağaranın dibine kaçıştılar.",
+   "alt": "Akşam mağaranın sahibi geldi. Sırtındaki odunları yere attı; gürültüden mağaranın dibine kaçıştılar.",
+   "kaynak": "9.233-236"
+  },
+  {
+   "id": "A11",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Bir devdi. Bir insandan çok ormanlı bir dağ doruğuna benziyordu. Tek gözü vardı.",
+   "alt": "Bir devdi. Bir insandan çok ormanlı bir dağ doruğuna benziyordu. Tek gözü vardı.",
+   "kaynak": "9.187-192; 9.382-383"
+  },
+  {
+   "id": "A12",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.",
+   "alt": "Sürüsünü içeri aldı. Sonra bir kaya kaldırdı ve mağaranın ağzını kapattı.",
+   "kaynak": "9.237-240"
+  },
+  {
+   "id": "A13",
+   "bolum": "1 Kal ya da git",
+   "soru": null,
+   "tts": "O kayayı yirmi iki araba yerinden oynatamazdı.",
+   "alt": "O kayayı yirmi iki araba yerinden oynatamazdı.",
+   "kaynak": "9.241-243"
+  },
+  {
+   "id": "B01",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Dev ateşi yaktı ve onları gördü.",
+   "alt": "Dev ateşi yaktı ve onları gördü.",
+   "kaynak": "9.251"
+  },
+  {
+   "id": "B02",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Sordu: yabancılar, kimsiniz?",
+   "alt": "Sordu: yabancılar, kimsiniz?",
+   "kaynak": "9.252-255"
+  },
+  {
+   "id": "B03",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Kaptan cevap verdi: Troya'dan dönen Akhalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
+   "alt": "Kaptan cevap verdi: Troya'dan dönen Akhalarız. Rüzgârlar bizi yolumuzdan saptırdı.",
+   "kaynak": "9.259-262"
+  },
+  {
+   "id": "B04",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Konuğuz, dedi. Konuğu Zeus korur.",
+   "alt": "Konuğuz, dedi. Konuğu Zeus korur.",
+   "kaynak": "9.266-271"
+  },
+  {
+   "id": "B05",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Devin cevabı kısaydı: Kikloplar Zeus'u umursamaz.",
+   "alt": "Devin cevabı kısaydı: Kikloplar Zeus'u umursamaz.",
+   "kaynak": "9.273-278"
+  },
+  {
+   "id": "B06",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Sonra bir şey daha sordu. Gemin nerede? Yakında mı, uzakta mı?",
+   "alt": "Sonra bir şey daha sordu. Gemin nerede? Yakında mı, uzakta mı?",
+   "kaynak": "9.279-280"
+  },
+  {
+   "id": "B07",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Kaptan tuzağı gördü ve yalan söyledi: gemimiz kayalarda parçalandı.",
+   "alt": "Kaptan tuzağı gördü ve yalan söyledi: gemimiz kayalarda parçalandı.",
+   "kaynak": "9.281-286"
+  },
+  {
+   "id": "B08",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Dev cevap vermedi. Uzandı, iki adamı kavradı.",
+   "alt": "Dev cevap vermedi. Uzandı, iki adamı kavradı.",
+   "kaynak": "9.287-289"
+  },
+  {
+   "id": "B09",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Onları yere çarptı. Sonra yedi; kemiklerine kadar.",
+   "alt": "Onları yere çarptı. Sonra yedi; kemiklerine kadar.",
+   "kaynak": "9.289-293"
+  },
+  {
+   "id": "B10",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Ötekiler ağlayarak Zeus'a yakardı. Yapabilecekleri bir şey yoktu.",
+   "alt": "Ötekiler ağlayarak Zeus'a yakardı. Yapabilecekleri bir şey yoktu.",
+   "kaynak": "9.294-295"
+  },
+  {
+   "id": "B11",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Dev süt içti, koyunlarının arasına uzandı ve uyudu.",
+   "alt": "Dev süt içti, koyunlarının arasına uzandı ve uyudu.",
+   "kaynak": "9.296-298"
+  },
+  {
+   "id": "B12",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Kaptan kılıcını çekti. Uyuyan devin göğsüne yaklaştı.",
+   "alt": "Kaptan kılıcını çekti. Uyuyan devin göğsüne yaklaştı.",
+   "kaynak": "9.299-302"
+  },
+  {
+   "id": "B13",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Sonra durdu. Onu öldürürse kayayı kim kaldıracaktı?",
+   "alt": "Sonra durdu. Onu öldürürse kayayı kim kaldıracaktı?",
+   "kaynak": "9.302-305"
+  },
+  {
+   "id": "B14",
+   "bolum": "2 Gemi nerede",
+   "soru": null,
+   "tts": "Sabahı beklediler.",
+   "alt": "Sabahı beklediler.",
+   "kaynak": "9.306"
+  },
+  {
+   "id": "C01",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Sabah dev iki adam daha yedi.",
+   "alt": "Sabah dev iki adam daha yedi.",
+   "kaynak": "9.307-311"
+  },
+  {
+   "id": "C02",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Sürüsünü dışarı çıkardı ve kayayı yerine koydu; bir sadağa kapağını takar gibi.",
+   "alt": "Sürüsünü dışarı çıkardı ve kayayı yerine koydu; bir sadağa kapağını takar gibi.",
+   "kaynak": "9.312-314"
+  },
+  {
+   "id": "C03",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "İçeride kaptan ve sekiz adam kaldı.",
+   "alt": "İçeride kaptan ve sekiz adam kaldı.",
+   "kaynak": "9.316-317"
+  },
+  {
+   "id": "C04",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar.",
+   "alt": "Ağılın yanında devin sopası duruyordu. Yeşil bir zeytin gövdesi; yirmi kürekli bir geminin direği kadar.",
+   "kaynak": "9.319-324"
+  },
+  {
+   "id": "C05",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
+   "alt": "Kaptan ondan bir kulaç kesti. Ucunu sivrilttiler ve ateşte sertleştirdiler.",
+   "kaynak": "9.325-328"
+  },
+  {
+   "id": "C06",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Kazığı gübrenin altına sakladılar.",
+   "alt": "Kazığı gübrenin altına sakladılar.",
+   "kaynak": "9.329-330"
+  },
+  {
+   "id": "C07",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Sonra kura çektiler: kazığı kaptanla birlikte kim kaldıracak? Dört kişi çıktı.",
+   "alt": "Sonra kura çektiler: kazığı kaptanla birlikte kim kaldıracak? Dört kişi çıktı.",
+   "kaynak": "9.331-335"
+  },
+  {
+   "id": "C08",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Akşam dev döndü. Bu kez koçları da içeri aldı.",
+   "alt": "Akşam dev döndü. Bu kez koçları da içeri aldı.",
+   "kaynak": "9.336-339"
+  },
+  {
+   "id": "C09",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "Ve iki adam daha yedi.",
+   "alt": "Ve iki adam daha yedi.",
+   "kaynak": "9.344"
+  },
+  {
+   "id": "C10",
+   "bolum": "3 Kazık",
+   "soru": null,
+   "tts": "On iki adamdan altısı kalmıştı.",
+   "alt": "On iki adamdan altısı kalmıştı.",
+   "kaynak": "9.344"
+  },
+  {
+   "id": "D01",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Kaptan bir tas şarapla devin önüne çıktı.",
+   "alt": "Kaptan bir tas şarapla devin önüne çıktı.",
+   "kaynak": "9.345-346"
+  },
+  {
+   "id": "D02",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Koyu bir şaraptı; bir ölçüsüne yirmi ölçü su katılırdı. Dev sek içti.",
+   "alt": "Koyu bir şaraptı; bir ölçüsüne yirmi ölçü su katılırdı. Dev sek içti.",
+   "kaynak": "9.208-211"
+  },
+  {
+   "id": "D03",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Bir tas daha istedi. Sonra bir daha. Üç kez içti.",
+   "alt": "Bir tas daha istedi. Sonra bir daha. Üç kez içti.",
+   "kaynak": "9.353-361"
+  },
+  {
+   "id": "D04",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Ve sordu: adın ne? Söyle de sana bir konuk armağanı vereyim.",
+   "alt": "Ve sordu: adın ne? Söyle de sana bir konuk armağanı vereyim.",
+   "kaynak": "9.355-356"
+  },
+  {
+   "id": "D05",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Kaptan cevap verdi: «Adım Kimse. Annem, babam, bütün yoldaşlarım bana Kimse der.»",
+   "alt": "Kaptan cevap verdi: «Adım Kimse. Annem, babam, bütün yoldaşlarım bana Kimse der.»",
+   "kaynak": "9.366-367"
+  },
+  {
+   "id": "D06",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Dev armağanını söyledi: «Kimse'yi en son yiyeceğim.»",
+   "alt": "Dev armağanını söyledi: «Kimse'yi en son yiyeceğim.»",
+   "kaynak": "9.369-370"
+  },
+  {
+   "id": "D07",
+   "bolum": "4 Şarap ve ad",
+   "soru": null,
+   "tts": "Sonra sırtüstü devrildi ve uyudu.",
+   "alt": "Sonra sırtüstü devrildi ve uyudu.",
+   "kaynak": "9.371-373"
+  },
+  {
+   "id": "E01",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Ateş hâlâ yanıyordu.",
+   "alt": "Ateş hâlâ yanıyordu.",
+   "kaynak": "9.375"
+  },
+  {
+   "id": "E02",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
+   "alt": "Kazığı közün içine sürdüler. Yeşil zeytin tutuşmadı; ucu kıpkırmızı kesildi.",
+   "kaynak": "9.375-379"
+  },
+  {
+   "id": "E03",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Dört adam kazığı kaldırdı. Kaptan üstüne abandı.",
+   "alt": "Dört adam kazığı kaldırdı. Kaptan üstüne abandı.",
+   "kaynak": "9.380-384"
+  },
+  {
+   "id": "E04",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Ve çevirdi; bir gemi ustası kirişi matkapla nasıl delerse öyle.",
+   "alt": "Ve çevirdi; bir gemi ustası kirişi matkapla nasıl delerse öyle.",
+   "kaynak": "9.384-388"
+  },
+  {
+   "id": "E05",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Göz cızırdadı; kızgın bir balta suya sokulmuş gibi.",
+   "alt": "Göz cızırdadı; kızgın bir balta suya sokulmuş gibi.",
+   "kaynak": "9.391-394"
+  },
+  {
+   "id": "E06",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Dev öyle bir haykırdı ki kayalar çınladı.",
+   "alt": "Dev öyle bir haykırdı ki kayalar çınladı.",
+   "kaynak": "9.395-396"
+  },
+  {
+   "id": "E07",
+   "bolum": "5 Kor uç",
+   "soru": null,
+   "tts": "Kazığı gözünden çekip fırlattı.",
+   "alt": "Kazığı gözünden çekip fırlattı.",
+   "kaynak": "9.396-398"
+  },
+  {
+   "id": "F01",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Sonra komşularına seslendi. Öteki Kikloplar tepelerdeki mağaralarından koşup geldi.",
+   "alt": "Sonra komşularına seslendi. Öteki Kikloplar tepelerdeki mağaralarından koşup geldi.",
+   "kaynak": "9.399-402"
+  },
+  {
+   "id": "F02",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Kayanın dışından sordular: «Polyphemos, ne oldu? Biri seni hileyle ya da zorla mı öldürüyor?»",
+   "alt": "Kayanın dışından sordular: «Polyphemos, ne oldu? Biri seni hileyle ya da zorla mı öldürüyor?»",
+   "kaynak": "9.403-406"
+  },
+  {
+   "id": "F03",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Dev içeriden bağırdı: «Dostlar, Kimse beni öldürüyor! Hileyle; zorla değil.»",
+   "alt": "Dev içeriden bağırdı: «Dostlar, Kimse beni öldürüyor! Hileyle; zorla değil.»",
+   "kaynak": "9.408"
+  },
+  {
+   "id": "F04",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Komşuları cevap verdi: kimse sana dokunmuyorsa hastasın demektir. Baban Poseidon'a dua et.",
+   "alt": "Komşuları cevap verdi: kimse sana dokunmuyorsa hastasın demektir. Baban Poseidon'a dua et.",
+   "kaynak": "9.410-412"
+  },
+  {
+   "id": "F05",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Ve gittiler.",
+   "alt": "Ve gittiler.",
+   "kaynak": "9.413"
+  },
+  {
+   "id": "F06",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Kaptan bunu anlatırken şöyle diyecek: yüreğim güldü.",
+   "alt": "Kaptan bunu anlatırken şöyle diyecek: yüreğim güldü.",
+   "kaynak": "9.413-414"
+  },
+  {
+   "id": "F07",
+   "bolum": "6 Kimse",
+   "soru": null,
+   "tts": "Bir ad uydurmuş, bütün bir halkı kapıdan çevirmişti.",
+   "alt": "Bir ad uydurmuş, bütün bir halkı kapıdan çevirmişti.",
+   "kaynak": "9.414"
+  },
+  {
+   "id": "G01",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Ama kaya hâlâ yerindeydi.",
+   "alt": "Ama kaya hâlâ yerindeydi.",
+   "kaynak": ""
+  },
+  {
+   "id": "G02",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Dev el yordamıyla kayayı çekti ve eşiğe oturdu. Çıkmaya kalkanı yakalayacaktı.",
+   "alt": "Dev el yordamıyla kayayı çekti ve eşiğe oturdu. Çıkmaya kalkanı yakalayacaktı.",
+   "kaynak": "9.415-419"
+  },
+  {
+   "id": "G03",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Kaptan koçlara baktı. İri, kalın yünlü koçlar.",
+   "alt": "Kaptan koçlara baktı. İri, kalın yünlü koçlar.",
+   "kaynak": "9.425-426"
+  },
+  {
+   "id": "G04",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Onları söğüt dallarıyla üçer üçer bağladı. Ortadaki koçun karnına bir adam.",
+   "alt": "Onları söğüt dallarıyla üçer üçer bağladı. Ortadaki koçun karnına bir adam.",
+   "kaynak": "9.427-431"
+  },
+  {
+   "id": "G05",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Kendine sürünün en büyük koçunu ayırdı. Karnının altına girdi, yüne iki eliyle yapıştı.",
+   "alt": "Kendine sürünün en büyük koçunu ayırdı. Karnının altına girdi, yüne iki eliyle yapıştı.",
+   "kaynak": "9.432-435"
+  },
+  {
+   "id": "G06",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Sabah oldu. Koçlar otlağa yürüdü.",
+   "alt": "Sabah oldu. Koçlar otlağa yürüdü.",
+   "kaynak": "9.437-438"
+  },
+  {
+   "id": "G07",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Dev her birinin sırtını yokladı. Karınlarına bakmak aklına gelmedi.",
+   "alt": "Dev her birinin sırtını yokladı. Karınlarına bakmak aklına gelmedi.",
+   "kaynak": "9.440-443"
+  },
+  {
+   "id": "G08",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "En son büyük koç çıktı; yününün ve altındaki adamın yüküyle ağır ağır.",
+   "alt": "En son büyük koç çıktı; yününün ve altındaki adamın yüküyle ağır ağır.",
+   "kaynak": "9.444-445"
+  },
+  {
+   "id": "G09",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Dev onu durdurdu ve okşadı. Neden sona kaldın, dedi; efendinin gözüne mi yanıyorsun?",
+   "alt": "Dev onu durdurdu ve okşadı. Neden sona kaldın, dedi; efendinin gözüne mi yanıyorsun?",
+   "kaynak": "9.446-453"
+  },
+  {
+   "id": "G10",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Sonra bıraktı.",
+   "alt": "Sonra bıraktı.",
+   "kaynak": "9.461"
+  },
+  {
+   "id": "G11",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Dışarıdaydılar. Yedi kişi.",
+   "alt": "Dışarıdaydılar. Yedi kişi.",
+   "kaynak": "9.462-463"
+  },
+  {
+   "id": "G12",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Koçları gemiye sürdüler. Gemidekiler ölenlere ağlamaya başladı; kaptan kaşlarıyla susturdu.",
+   "alt": "Koçları gemiye sürdüler. Gemidekiler ölenlere ağlamaya başladı; kaptan kaşlarıyla susturdu.",
+   "kaynak": "9.464-469"
+  },
+  {
+   "id": "G13",
+   "bolum": "7 Koçlar",
+   "soru": null,
+   "tts": "Kürekler suya indi. Kurtulmuşlardı.",
+   "alt": "Kürekler suya indi. Kurtulmuşlardı.",
+   "kaynak": "9.471-472"
+  },
+  {
+   "id": "H01",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Ama kaptan susmadı.",
+   "alt": "Ama kaptan susmadı.",
+   "kaynak": "9.473-474"
+  },
+  {
+   "id": "H02",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Bir bağırış uzaklığına gelince ayağa kalktı ve devle alay etti.",
+   "alt": "Bir bağırış uzaklığına gelince ayağa kalktı ve devle alay etti.",
+   "kaynak": "9.473-479"
+  },
+  {
+   "id": "H03",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.",
+   "alt": "Dev bir tepenin doruğunu koparıp fırlattı. Kaya geminin önüne düştü; dalga onları kıyıya geri sürükledi.",
+   "kaynak": "9.481-486"
+  },
+  {
+   "id": "H04",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Kaptan gemiyi sırıkla itti. Adamları can havliyle çekti.",
+   "alt": "Kaptan gemiyi sırıkla itti. Adamları can havliyle çekti.",
+   "kaynak": "9.487-490"
+  },
+  {
+   "id": "H05",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "İki kat uzağa vardılar. Kaptan yeniden ayağa kalktı.",
+   "alt": "İki kat uzağa vardılar. Kaptan yeniden ayağa kalktı.",
+   "kaynak": "9.491-492"
+  },
+  {
+   "id": "H06",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Adamları yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.",
+   "alt": "Adamları yalvardı. Sus, dediler; bir kaya daha atarsa hem başımızı ezer hem gemiyi.",
+   "kaynak": "9.493-499"
+  },
+  {
+   "id": "H07",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Dinlemedi.",
+   "alt": "Dinlemedi.",
+   "kaynak": "9.500-501"
+  },
+  {
+   "id": "H08",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki: kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»",
+   "alt": "«Kiklop! Gözünü kimin kör ettiğini soran olursa de ki: kentler yıkan Odysseus. Laertes'in oğlu. Evi İthaka'da.»",
+   "kaynak": "9.502-505"
+  },
+  {
+   "id": "H09",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Adını, babasının adını ve evinin yerini verdi.",
+   "alt": "Adını, babasının adını ve evinin yerini verdi.",
+   "kaynak": "9.504-505"
+  },
+  {
+   "id": "H10",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Bence bütün yolculuğun bedeli bu üç cümlede kesildi.",
+   "alt": "Bence bütün yolculuğun bedeli bu üç cümlede kesildi.",
+   "kaynak": ""
+  },
+  {
+   "id": "H11",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Çünkü dev artık kime beddua edeceğini biliyordu. Babasına seslendi.",
+   "alt": "Çünkü dev artık kime beddua edeceğini biliyordu. Babasına seslendi.",
+   "kaynak": "9.526-527"
+  },
+  {
+   "id": "H12",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.",
+   "alt": "«Duy beni, Poseidon. Laertes'in oğlu Odysseus evine varmasın.",
+   "kaynak": "9.528-531"
+  },
+  {
+   "id": "H13",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»",
+   "alt": "Ama yazgısında dönmek varsa: geç dönsün, kötü dönsün. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulsun.»",
+   "kaynak": "9.532-535"
+  },
+  {
+   "id": "H14",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Poseidon duydu.",
+   "alt": "Poseidon duydu.",
+   "kaynak": "9.536"
+  },
+  {
+   "id": "H15",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.",
+   "alt": "İkinci kaya geminin arkasına düştü. Dalga bu kez onları açığa itti.",
+   "kaynak": "9.537-542"
+  },
+  {
+   "id": "H16",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Kıyıda Odysseus o büyük koçu Zeus'a kurban etti.",
+   "alt": "Kıyıda Odysseus o büyük koçu Zeus'a kurban etti.",
+   "kaynak": "9.550-553"
+  },
+  {
+   "id": "H17",
+   "bolum": "8 Ad",
+   "soru": null,
+   "tts": "Zeus kurbana bakmadı.",
+   "alt": "Zeus kurbana bakmadı.",
+   "kaynak": "9.553-555"
+  },
+  {
+   "id": "I01",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Beddua \"evine varmasın\" demişti. Ama ev göründü.",
+   "alt": "Beddua \"evine varmasın\" demişti. Ama ev göründü.",
+   "kaynak": "9.530; 10.29"
+  },
+  {
+   "id": "I02",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Rüzgârların bekçisi Aiolos onları bir ay konuk etti.",
+   "alt": "Rüzgârların bekçisi Aiolos onları bir ay konuk etti.",
+   "kaynak": "10.1-2; 10.14"
+  },
+  {
+   "id": "I03",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
+   "alt": "Ayrılırken Odysseus'a bir tulum verdi. Bütün ters rüzgârları içine bağlamıştı.",
+   "kaynak": "10.19-24"
+  },
+  {
+   "id": "I04",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Dışarıda tek bir rüzgâr bıraktı: onları eve götürecek olanı.",
+   "alt": "Dışarıda tek bir rüzgâr bıraktı: onları eve götürecek olanı.",
+   "kaynak": "10.25-26"
+  },
+  {
+   "id": "I05",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Dokuz gün, dokuz gece gittiler. Odysseus dümeni kimseye bırakmadı.",
+   "alt": "Dokuz gün, dokuz gece gittiler. Odysseus dümeni kimseye bırakmadı.",
+   "kaynak": "10.28; 10.32-33"
+  },
+  {
+   "id": "I06",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Onuncu gün İthaka göründü. Kıyıda ateş yakanlar seçiliyordu.",
+   "alt": "Onuncu gün İthaka göründü. Kıyıda ateş yakanlar seçiliyordu.",
+   "kaynak": "10.29-30"
+  },
+  {
+   "id": "I07",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Ve Odysseus uyuyakaldı.",
+   "alt": "Ve Odysseus uyuyakaldı.",
+   "kaynak": "10.31"
+  },
+  {
+   "id": "I08",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Adamları tuluma baktı. İçinde altın ve gümüş var sandılar.",
+   "alt": "Adamları tuluma baktı. İçinde altın ve gümüş var sandılar.",
+   "kaynak": "10.34-36"
+  },
+  {
+   "id": "I09",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Aynı yolu biz de geldik, dediler; o eve hazineyle dönüyor, biz eli boş.",
+   "alt": "Aynı yolu biz de geldik, dediler; o eve hazineyle dönüyor, biz eli boş.",
+   "kaynak": "10.40-42"
+  },
+  {
+   "id": "I10",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Tulumu açtılar.",
+   "alt": "Tulumu açtılar.",
+   "kaynak": "10.47"
+  },
+  {
+   "id": "I11",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Rüzgârların hepsi birden boşandı. Fırtına onları, ağlaya ağlaya, evlerinden geri savurdu.",
+   "alt": "Rüzgârların hepsi birden boşandı. Fırtına onları, ağlaya ağlaya, evlerinden geri savurdu.",
+   "kaynak": "10.47-49"
+  },
+  {
+   "id": "I12",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Odysseus uyandı. Kendini denize atmayı düşündü. Atmadı.",
+   "alt": "Odysseus uyandı. Kendini denize atmayı düşündü. Atmadı.",
+   "kaynak": "10.49-53"
+  },
+  {
+   "id": "I13",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Aiolos'a döndüler ve bir kez daha yardım istediler.",
+   "alt": "Aiolos'a döndüler ve bir kez daha yardım istediler.",
+   "kaynak": "10.59-69"
+  },
+  {
+   "id": "I14",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "Aiolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
+   "alt": "Aiolos kovdu: tanrıların nefret ettiği adama yardım edemem.",
+   "kaynak": "10.72-75"
+  },
+  {
+   "id": "I15",
+   "bolum": "9 Tulum",
+   "soru": null,
+   "tts": "On iki gemi hâlâ tamdı. Ama artık rüzgâr yoktu.",
+   "alt": "On iki gemi hâlâ tamdı. Ama artık rüzgâr yoktu.",
+   "kaynak": "10.76-77"
+  },
+  {
+   "id": "J01",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Altı gün, altı gece kürek çektiler.",
+   "alt": "Altı gün, altı gece kürek çektiler.",
+   "kaynak": "10.78-80"
+  },
+  {
+   "id": "J02",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Yedinci gün bir liman buldular. İki yanı dik yar, ağzı dar; içerisi çarşaf gibi.",
+   "alt": "Yedinci gün bir liman buldular. İki yanı dik yar, ağzı dar; içerisi çarşaf gibi.",
+   "kaynak": "10.81; 10.87-94"
+  },
+  {
+   "id": "J03",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "On bir gemi içeri girdi ve yan yana bağlandı.",
+   "alt": "On bir gemi içeri girdi ve yan yana bağlandı.",
+   "kaynak": "10.91-93"
+  },
+  {
+   "id": "J04",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Odysseus kendi gemisini dışarıda, bir kayaya bağladı.",
+   "alt": "Odysseus kendi gemisini dışarıda, bir kayaya bağladı.",
+   "kaynak": "10.95-96"
+  },
+  {
+   "id": "J05",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Nedenini söylemez.",
+   "alt": "Nedenini söylemez.",
+   "kaynak": ""
+  },
+  {
+   "id": "J06",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Karaya üç adam yolladı. Oranın kralı birini kaptı ve akşam yemeğine hazırladı.",
+   "alt": "Karaya üç adam yolladı. Oranın kralı birini kaptı ve akşam yemeğine hazırladı.",
+   "kaynak": "10.100-102; 10.116"
+  },
+  {
+   "id": "J07",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Sonra bağırdı. Yarların üstü devlerle doldu.",
+   "alt": "Sonra bağırdı. Yarların üstü devlerle doldu.",
+   "kaynak": "10.118-120"
+  },
+  {
+   "id": "J08",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Kayalar yağdı. Gemiler çatırdadı, adamlar bağrıştı.",
+   "alt": "Kayalar yağdı. Gemiler çatırdadı, adamlar bağrıştı.",
+   "kaynak": "10.121-123"
+  },
+  {
+   "id": "J09",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Onları balık zıpkınlar gibi zıpkınlayıp götürdüler.",
+   "alt": "Onları balık zıpkınlar gibi zıpkınlayıp götürdüler.",
+   "kaynak": "10.124"
+  },
+  {
+   "id": "J10",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Odysseus kılıcıyla halatı kesti. Kendi adamlarına bağırdı: asılın.",
+   "alt": "Odysseus kılıcıyla halatı kesti. Kendi adamlarına bağırdı: asılın.",
+   "kaynak": "10.126-129"
+  },
+  {
+   "id": "J11",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "Tek gemi açık denize çıktı.",
+   "alt": "Tek gemi açık denize çıktı.",
+   "kaynak": "10.130-132"
+  },
+  {
+   "id": "J12",
+   "bolum": "10 Liman",
+   "soru": null,
+   "tts": "On iki gemiyle gelmişlerdi. Bir gemi kaldı.",
+   "alt": "On iki gemiyle gelmişlerdi. Bir gemi kaldı.",
+   "kaynak": "10.131-132"
+  },
+  {
+   "id": "L01",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Bir gemi. Ve yolu bilen yok.",
+   "alt": "Bir gemi. Ve yolu bilen yok.",
+   "kaynak": ""
+  },
+  {
+   "id": "L02",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Bu yüzden Odysseus yolu bir ölüye sordu. Büyücü Kirke öyle demişti: önce kâhin Teiresias'ın ruhuna danış.",
+   "alt": "Bu yüzden Odysseus yolu bir ölüye sordu. Büyücü Kirke öyle demişti: önce kâhin Teiresias'ın ruhuna danış.",
+   "kaynak": "10.490-495"
+  },
+  {
+   "id": "L03",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Dünyanın kıyısında bir çukur kazdı. Kurban kesti; kan çukura aktı.",
+   "alt": "Dünyanın kıyısında bir çukur kazdı. Kurban kesti; kan çukura aktı.",
+   "kaynak": "11.23-36"
+  },
+  {
+   "id": "L04",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Ölüler kanın çevresine üşüştü. Odysseus kılıcıyla onları geri tuttu.",
+   "alt": "Ölüler kanın çevresine üşüştü. Odysseus kılıcıyla onları geri tuttu.",
+   "kaynak": "11.36-50"
+  },
+  {
+   "id": "L05",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Sonunda Teiresias geldi. Kandan içti ve konuştu.",
+   "alt": "Sonunda Teiresias geldi. Kandan içti ve konuştu.",
+   "kaynak": "11.90-99"
+  },
+  {
+   "id": "L06",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Poseidon sana öfkeli, dedi; oğlunu kör ettin.",
+   "alt": "Poseidon sana öfkeli, dedi; oğlunu kör ettin.",
+   "kaynak": "11.101-103"
+  },
+  {
+   "id": "L07",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Yine de dönebilirsiniz. Tek şartla.",
+   "alt": "Yine de dönebilirsiniz. Tek şartla.",
+   "kaynak": "11.104-105"
+  },
+  {
+   "id": "L08",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.",
+   "alt": "Yolunuzda bir ada var. Güneş tanrısı Helios'un sığırları orada otlar. Onlara dokunmayın.",
+   "kaynak": "11.106-110"
+  },
+  {
+   "id": "L09",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Dokunursanız gemin de yoldaşların da yok olur.",
+   "alt": "Dokunursanız gemin de yoldaşların da yok olur.",
+   "kaynak": "11.112-113"
+  },
+  {
+   "id": "L10",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.",
+   "alt": "Sen kurtulsan bile geç dönersin, kötü dönersin. Bütün yoldaşlarını yitirmiş, başkasının gemisinde. Evinde de dert bulursun.",
+   "kaynak": "11.113-115"
+  },
+  {
+   "id": "L11",
+   "bolum": "11 Uyarı",
+   "soru": null,
+   "tts": "Devin bedduası; neredeyse kelimesi kelimesine. Ama bu kez bir şartı vardı.",
+   "alt": "Devin bedduası; neredeyse kelimesi kelimesine. Ama bu kez bir şartı vardı.",
+   "kaynak": "9.534-535; 11.114-115"
+  },
+  {
+   "id": "M01",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Önce Sirenlerin önünden geçmeleri gerekiyordu. Şarkılarını duyan evine dönemezdi; kıyıları kemik doluydu.",
+   "alt": "Önce Sirenlerin önünden geçmeleri gerekiyordu. Şarkılarını duyan evine dönemezdi; kıyıları kemik doluydu.",
+   "kaynak": "12.39-46"
+  },
+  {
+   "id": "M02",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Odysseus balmumu yoğurdu ve adamlarının kulaklarını tıkadı.",
+   "alt": "Odysseus balmumu yoğurdu ve adamlarının kulaklarını tıkadı.",
+   "kaynak": "12.173-177"
+  },
+  {
+   "id": "M03",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Kendi kulaklarını tıkamadı. Şarkıyı duymak istiyordu.",
+   "alt": "Kendi kulaklarını tıkamadı. Şarkıyı duymak istiyordu.",
+   "kaynak": "12.49-52; 12.160"
+  },
+  {
+   "id": "M04",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Adamları onu ayakta, direğe bağladı.",
+   "alt": "Adamları onu ayakta, direğe bağladı.",
+   "kaynak": "12.178-179"
+  },
+  {
+   "id": "M05",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Sirenler onu adıyla çağırdı: gel, ünlü Odysseus. Yeryüzünde olup biten her şeyi biliriz.",
+   "alt": "Sirenler onu adıyla çağırdı: gel, ünlü Odysseus. Yeryüzünde olup biten her şeyi biliriz.",
+   "kaynak": "12.184-191"
+  },
+  {
+   "id": "M06",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Odysseus kaşlarıyla işaret etti: çözün beni.",
+   "alt": "Odysseus kaşlarıyla işaret etti: çözün beni.",
+   "kaynak": "12.192-194"
+  },
+  {
+   "id": "M07",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Adamları şarkıyı duymuyordu. İkisi kalktı ve ipleri daha da sıktı.",
+   "alt": "Adamları şarkıyı duymuyordu. İkisi kalktı ve ipleri daha da sıktı.",
+   "kaynak": "12.195-196"
+  },
+  {
+   "id": "M08",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "Küreklere asıldılar. Şarkı arkada kaldı.",
+   "alt": "Küreklere asıldılar. Şarkı arkada kaldı.",
+   "kaynak": "12.197-200"
+  },
+  {
+   "id": "M09",
+   "bolum": "12 Şarkı",
+   "soru": null,
+   "tts": "O duydu. Onlar çekti. Kimse ölmedi.",
+   "alt": "O duydu. Onlar çekti. Kimse ölmedi.",
+   "kaynak": ""
+  },
+  {
+   "id": "N01",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Ama Odysseus bir şeyi biliyor ve söylemiyordu.",
+   "alt": "Ama Odysseus bir şeyi biliyor ve söylemiyordu.",
+   "kaynak": "12.223-225"
+  },
+  {
+   "id": "N02",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, yarın oyuğunda, altı başlı Skylla.",
+   "alt": "Önlerinde dar bir boğaz vardı. Bir yanında gemileri yutan bir girdap; öbür yanında, yarın oyuğunda, altı başlı Skylla.",
+   "kaynak": "12.85-100; 12.234-236"
+  },
+  {
+   "id": "N03",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Kirke açık söylemişti: Skylla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
+   "alt": "Kirke açık söylemişti: Skylla'nın yanından geç. Altı adamını yitirmek hepsini yitirmekten iyidir.",
+   "kaynak": "12.108-110"
+  },
+  {
+   "id": "N04",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Odysseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp gemide saklanırlardı.",
+   "alt": "Odysseus bunu adamlarına söylemedi. Söylerse kürekleri bırakıp gemide saklanırlardı.",
+   "kaynak": "12.223-225"
+  },
+  {
+   "id": "N05",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Boğaza girdiler. Herkes girdaba bakıyordu.",
+   "alt": "Boğaza girdiler. Herkes girdaba bakıyordu.",
+   "kaynak": "12.234-244"
+  },
+  {
+   "id": "N06",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Skylla yukarıdan uzandı ve altı adamı kaptı.",
+   "alt": "Skylla yukarıdan uzandı ve altı adamı kaptı.",
+   "kaynak": "12.245-246"
+  },
+  {
+   "id": "N07",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Havada çırpınırken Odysseus'un adını haykırdılar. Son kez.",
+   "alt": "Havada çırpınırken Odysseus'un adını haykırdılar. Son kez.",
+   "kaynak": "12.248-250"
+  },
+  {
+   "id": "N08",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Odysseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
+   "alt": "Odysseus şöyle diyecek: denizlerde gördüğüm en acıklı şey buydu.",
+   "kaynak": "12.258-259"
+  },
+  {
+   "id": "N09",
+   "bolum": "13 Boğaz",
+   "soru": null,
+   "tts": "Gemi boğazdan çıktı. Altı kişi eksikti.",
+   "alt": "Gemi boğazdan çıktı. Altı kişi eksikti.",
+   "kaynak": "12.260-261"
+  },
+  {
+   "id": "P01",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Kalanlar bitkindi.",
+   "alt": "Kalanlar bitkindi.",
+   "kaynak": "12.279-283"
+  },
+  {
+   "id": "P02",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Karşılarına bir ada çıktı. Kıyıdan sığır böğürtüleri geliyordu.",
+   "alt": "Karşılarına bir ada çıktı. Kıyıdan sığır böğürtüleri geliyordu.",
+   "kaynak": "12.260-266"
+  },
+  {
+   "id": "P03",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Odysseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
+   "alt": "Odysseus uyarıyı hatırladı. Bu adaya çıkmayalım, dedi.",
+   "kaynak": "12.266-276"
+  },
+  {
+   "id": "P04",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Eurylokhos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Yorgunuz. Gece denizde kalırsak ölürüz.",
+   "alt": "Eurylokhos karşı çıktı. Sen demirdensin, dedi; biz değiliz. Yorgunuz. Gece denizde kalırsak ölürüz.",
+   "kaynak": "12.278-293"
+  },
+  {
+   "id": "P05",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Ötekiler ona katıldı. Odysseus tek başına kaldı.",
+   "alt": "Ötekiler ona katıldı. Odysseus tek başına kaldı.",
+   "kaynak": "12.294-297"
+  },
+  {
+   "id": "P06",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Hepsine yemin ettirdi: sığırlara dokunmayacaksınız.",
+   "alt": "Hepsine yemin ettirdi: sığırlara dokunmayacaksınız.",
+   "kaynak": "12.298-304"
+  },
+  {
+   "id": "P07",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Karaya çıktılar. O gece rüzgâr döndü ve bir ay boyunca hiç durmadı.",
+   "alt": "Karaya çıktılar. O gece rüzgâr döndü ve bir ay boyunca hiç durmadı.",
+   "kaynak": "12.312-326"
+  },
+  {
+   "id": "P08",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Erzak bitti. Balık tuttular, kuş avladılar. Açlık karınlarını kemiriyordu.",
+   "alt": "Erzak bitti. Balık tuttular, kuş avladılar. Açlık karınlarını kemiriyordu.",
+   "kaynak": "12.329-332"
+  },
+  {
+   "id": "P09",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Odysseus tanrılara yakarmak için adanın içine yürüdü.",
+   "alt": "Odysseus tanrılara yakarmak için adanın içine yürüdü.",
+   "kaynak": "12.333-337"
+  },
+  {
+   "id": "P10",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Ve uyuyakaldı.",
+   "alt": "Ve uyuyakaldı.",
+   "kaynak": "12.338"
+  },
+  {
+   "id": "P11",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Eurylokhos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
+   "alt": "Eurylokhos ötekileri topladı. Her ölüm kötüdür, dedi; en kötüsü açlıktan ölmek.",
+   "kaynak": "12.339-342"
+  },
+  {
+   "id": "P12",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Sığırları keselim. Tanrı gemimizi batıracaksa, bir dalgada boğulmayı ıssız bir adada eriyip gitmeye yeğlerim.",
+   "alt": "Sığırları keselim. Tanrı gemimizi batıracaksa, bir dalgada boğulmayı ıssız bir adada eriyip gitmeye yeğlerim.",
+   "kaynak": "12.343-351"
+  },
+  {
+   "id": "P13",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "En iyi sığırları kestiler.",
+   "alt": "En iyi sığırları kestiler.",
+   "kaynak": "12.352-354"
+  },
+  {
+   "id": "P14",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Odysseus yağ kokusuyla uyandı.",
+   "alt": "Odysseus yağ kokusuyla uyandı.",
+   "kaynak": "12.366-369"
+  },
+  {
+   "id": "P15",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Yüzülmüş deriler yerde süründü. Şişteki etler böğürdü.",
+   "alt": "Yüzülmüş deriler yerde süründü. Şişteki etler böğürdü.",
+   "kaynak": "12.394-396"
+  },
+  {
+   "id": "P16",
+   "bolum": "14 Sığırlar",
+   "soru": null,
+   "tts": "Altı gün yediler.",
+   "alt": "Altı gün yediler.",
+   "kaynak": "12.397-398"
+  },
+  {
+   "id": "R01",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Yedinci gün rüzgâr durdu. Denize açıldılar.",
+   "alt": "Yedinci gün rüzgâr durdu. Denize açıldılar.",
+   "kaynak": "12.399-402"
+  },
+  {
+   "id": "R02",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Kara gözden kaybolunca geminin üstüne kapkara bir bulut çöktü.",
+   "alt": "Kara gözden kaybolunca geminin üstüne kapkara bir bulut çöktü.",
+   "kaynak": "12.403-406"
+  },
+  {
+   "id": "R03",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Rüzgâr direği kırdı. Direk dümencinin başına düştü.",
+   "alt": "Rüzgâr direği kırdı. Direk dümencinin başına düştü.",
+   "kaynak": "12.407-414"
+  },
+  {
+   "id": "R04",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Sonra Zeus yıldırımını attı.",
+   "alt": "Sonra Zeus yıldırımını attı.",
+   "kaynak": "12.415-416"
+  },
+  {
+   "id": "R05",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Gemi olduğu yerde döndü. Adamlar denize döküldü.",
+   "alt": "Gemi olduğu yerde döndü. Adamlar denize döküldü.",
+   "kaynak": "12.416-417"
+  },
+  {
+   "id": "R06",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Dalgaların üstünde, geminin çevresinde, deniz kuşları gibi sürüklendiler.",
+   "alt": "Dalgaların üstünde, geminin çevresinde, deniz kuşları gibi sürüklendiler.",
+   "kaynak": "12.418-419"
+  },
+  {
+   "id": "R07",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Sonra görünmez oldular.",
+   "alt": "Sonra görünmez oldular.",
+   "kaynak": "12.419"
+  },
+  {
+   "id": "R08",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "Odysseus omurgayı direğe bağladı ve üstüne tutundu.",
+   "alt": "Odysseus omurgayı direğe bağladı ve üstüne tutundu.",
+   "kaynak": "12.420-425"
+  },
+  {
+   "id": "R09",
+   "bolum": "15 Yıldırım",
+   "soru": null,
+   "tts": "On iki gemi. Bir gemi. Bir tahta.",
+   "alt": "On iki gemi. Bir gemi. Bir tahta.",
+   "kaynak": ""
+  },
+  {
+   "id": "S01",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Dalgalar onu bir adaya attı. Orada yedi yıl kaldı.",
+   "alt": "Dalgalar onu bir adaya attı. Orada yedi yıl kaldı.",
+   "kaynak": "12.447-449; 7.259"
+  },
+  {
+   "id": "S02",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Adanın tanrıçası ona ölümsüzlük önerdi. O her gün kıyıya oturup ağladı.",
+   "alt": "Adanın tanrıçası ona ölümsüzlük önerdi. O her gün kıyıya oturup ağladı.",
+   "kaynak": "5.135-136; 5.151-158"
+  },
+  {
+   "id": "S03",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Sonunda bir sal yaptı ve açıldı.",
+   "alt": "Sonunda bir sal yaptı ve açıldı.",
+   "kaynak": "5.243-262; 7.261-266"
+  },
+  {
+   "id": "S04",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "On yedi gün gitti. On sekizinci gün Poseidon onu denizde gördü.",
+   "alt": "On yedi gün gitti. On sekizinci gün Poseidon onu denizde gördü.",
+   "kaynak": "5.278-286"
+  },
+  {
+   "id": "S05",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Fırtına salı dağıttı.",
+   "alt": "Fırtına salı dağıttı.",
+   "kaynak": "5.291-296; 5.365-370"
+  },
+  {
+   "id": "S06",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "İki gün, iki gece yüzdü.",
+   "alt": "İki gün, iki gece yüzdü.",
+   "kaynak": "5.388-390"
+  },
+  {
+   "id": "S07",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Ve denizden bir adam çıktı. Çıplak, tuz içinde, yapayalnız.",
+   "alt": "Ve denizden bir adam çıktı. Çıplak, tuz içinde, yapayalnız.",
+   "kaynak": "5.451-457; 6.127-129"
+  },
+  {
+   "id": "S08",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Peki bedelini kim ödedi?",
+   "alt": "Peki bedelini kim ödedi?",
+   "kaynak": ""
+  },
+  {
+   "id": "S09",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.",
+   "alt": "1944. Kaliforniya. Almanya'dan sürgün iki filozof bu hikâyeyi yeniden okuyor: Adorno ve Horkheimer.",
+   "kaynak": "Adorno-Horkheimer 1944/1947"
+  },
+  {
+   "id": "S10",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Bir sahnede duruyorlar. Sirenler.",
+   "alt": "Bir sahnede duruyorlar. Sirenler.",
+   "kaynak": "Adorno-Horkheimer 1944/1947"
+  },
+  {
+   "id": "S11",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Efendi direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.",
+   "alt": "Efendi direğe bağlı. Şarkıyı duyuyor; elini kıpırdatamıyor.",
+   "kaynak": "12.178-196"
+  },
+  {
+   "id": "S12",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.",
+   "alt": "Kürekçilerin kulağı tıkalı. Şarkıyı duymuyorlar; bütün güçleriyle çekiyorlar.",
+   "kaynak": "12.173-180"
+  },
+  {
+   "id": "S13",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "İki filozofa göre bu, kendi dünyalarının resmiydi: biri dinler, ötekiler çalışır.",
+   "alt": "İki filozofa göre bu, kendi dünyalarının resmiydi: biri dinler, ötekiler çalışır.",
+   "kaynak": "Adorno-Horkheimer 1944/1947"
+  },
+  {
+   "id": "S14",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Homeros kürekçilerin sonunu da yazmıştı. Hiçbiri eve dönmedi.",
+   "alt": "Homeros kürekçilerin sonunu da yazmıştı. Hiçbiri eve dönmedi.",
+   "kaynak": "12.417-419"
+  },
+  {
+   "id": "S15",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Kıyıdaki adamı bulanlar ona adını sordu.",
+   "alt": "Kıyıdaki adamı bulanlar ona adını sordu.",
+   "kaynak": "8.550-555"
+  },
+  {
+   "id": "S16",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Bu kez kendi söyledi. Sonra bütün bu olanları anlattı.",
+   "alt": "Bu kez kendi söyledi. Sonra bütün bu olanları anlattı.",
+   "kaynak": "9.19-21"
+  },
+  {
+   "id": "S17",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Hikâyeyi yalnız ondan biliyoruz. Kürekçilerden dinleyemedik.",
+   "alt": "Hikâyeyi yalnız ondan biliyoruz. Kürekçilerden dinleyemedik.",
+   "kaynak": "9.1-12.453"
+  },
+  {
+   "id": "S18",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Onu dinleyenler bir gemi verdi. Kendi gemilerini, kendi kürekçileriyle.",
+   "alt": "Onu dinleyenler bir gemi verdi. Kendi gemilerini, kendi kürekçileriyle.",
+   "kaynak": "13.19-22; 13.70-76"
+  },
+  {
+   "id": "S19",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Yolda uyudu; ölüme benzeyen derin bir uykuyla.",
+   "alt": "Yolda uyudu; ölüme benzeyen derin bir uykuyla.",
+   "kaynak": "13.79-80"
+  },
+  {
+   "id": "S20",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Kürekçiler onu uyurken kucakladı ve İthaka'nın kumuna bıraktı.",
+   "alt": "Kürekçiler onu uyurken kucakladı ve İthaka'nın kumuna bıraktı.",
+   "kaynak": "13.116-119"
+  },
+  {
+   "id": "S21",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Geç döndü. Kötü döndü. Yoldaşsız, başkasının gemisinde.",
+   "alt": "Geç döndü. Kötü döndü. Yoldaşsız, başkasının gemisinde.",
+   "kaynak": "9.534-535"
+  },
+  {
+   "id": "S22",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Evi yabancılarla doluydu.",
+   "alt": "Evi yabancılarla doluydu.",
+   "kaynak": "13.375-378"
+  },
+  {
+   "id": "S23",
+   "bolum": "Kapanış",
+   "soru": null,
+   "tts": "Uyandığında kendi toprağını tanımadı.",
+   "alt": "Uyandığında kendi toprağını tanımadı.",
+   "kaynak": "13.187-190"
+  },
+  {
+   "id": "Z01",
+   "bolum": "Son",
+   "soru": null,
+   "tts": "Sen adını haykırdığında küreği kim çekiyor?",
+   "alt": "Sen adını haykırdığında küreği kim çekiyor?",
+   "kaynak": ""
+  }
+ ],
+ "not": "Sürüm A: gerçek ad ilk kez haykırışta (H08); öncesinde \"kaptan\". Kaynak: Odysseia kitap.dize; denetim kaynak/DOGRULAMA.md."
+}
