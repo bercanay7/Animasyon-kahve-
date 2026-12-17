@@ -122,6 +122,8 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 - (Odysseia Skylla v1, 17 Aralık; Neon, karede doğrulandı: `analiz/2026-12-17-odysseia-kanca/neon_skylla_v1.md`) **Sarkan beden = asılma:** canavarın ya da kuşun kaptığı küçük insan figürleri uzun bir boyun/ip ucunda dik ve hareketsiz sarkarsa asılmış okunur; kapılan figür yatay ya da çırpınır çizilir, kapan baş belirgin kalır, sahne sarkık karede donmaz.
 - (Merkezin kararı, 17 Aralık, Odysseia Kirke karesi) **"Tanrı figürle çizilmez" kuralının kapsamı:** kural tek tanrılı dinlerin Tanrı'sı içindir (Milton kararı). Mitolojinin kişileri (Prometheus, Sirenler, Kirke) figürle çizilebilir; figüre hale, başın ardında ışık dairesi ya da tapınma duruşu verilmez. Odysseia'da Zeus, Poseidon ve Helios'un ışıkla gösterilmesi üslup tercihidir.
 
+- **Koyu zeminde bantlı başlık + hüküm cümlesi (kapak; Odysseia C2, 17 Aralık, Neon iddiası, 168 px karede kısmen doğrulandı):** vazo bordürü küçük boyda kaybolunca tek profil, kırmızı bantlı başlık ve "BİR CÜMLE YETTİ." gibi hüküm kalıbı kıssa ya da siyasi polemik kapağı okunabilir. Antik bağlam küçük boyda da görünmeli (kiremit zemin, gemi, ikinci figür).
+
 ## Kelime tuzakları (başlık ve kapak yazısı; `araclar/denetim/teslim_denetimi.py` okur)
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
 - `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)

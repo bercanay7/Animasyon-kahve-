@@ -51,3 +51,7 @@ Sınır: sessiz ve kaba animatik, 1 kare/sn örnekleme; puanlar sıralama içind
 - v1 (`neon_liman_v1.md`): 6,5 / 6 / 5,5. Geçen: 12 gemi ve sayaç okunuyor, devler dev, kaya elde, saf/secde/taşlama yok. Kalan: atış sonrası iki kol boş ve yatay (düz kollu selam satırı, engel); batan gemilerde insan yok (bedel hissedilmiyor); halat ve kesilmesi okunmuyor; sonda ani silinme ve 3+3 donuk simetri; sayaç devlerle aynı bantta.
 - Liman v1b (kare tabakası): düz yatay kollar kalktı; son karede tek gemi sayaçla birlikte.
 - Kirke üslup karesi: figürle kalır (karar `kanal/HASSASIYET.md`); giyim ve duruş geçti; işaret parmağı bıçak/asa okunuyor (düzeltilecek), değnek çıkarılabilir.
+
+## Kapak üçlüsü ve okunuş denemesi (17 Aralık öğleden sonra)
+- **Kapak (Neon, `neon_kapak_ucu.md`; 168 px karede merkez de baktı):** D+ "KURTULDU. SUSMADI." 8,5/8,5/8; F+ "KÖR ETTİ. YETMEDİ." 8/7/6,5; C2 "BİR CÜMLE YETTİ." 6/8/7,5. Merkezin "D+ küçük boyda tek leke" öngörüsü yanlış çıktı: kolu çeken eller ve bağıran baş 168 px'te okunuyor. C2 küçük boyda en sönük; ağız haykırış okunmuyor. **Karar: test çifti D+ ve F+.** Ders: küçük boy hükmü kareye bakmadan verilmez.
+- **Okunuş (Neon, `neon_okunus.md`; dinleme iddiası, ilk bölümde yeniden dinletilecek):** Eurylokhos "Övrülokos", Skylla "Skılla", Odysseus "Odüseus" okundu; fonetik yazımlar temiz. "Laertes'in" kesmede bölündü. TTS metni fonetik ve s'li adlarda kesmesiz; SRT özgün yazımla.
