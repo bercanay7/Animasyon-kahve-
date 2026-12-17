@@ -67,3 +67,20 @@ Merkez kendi kabında render etti (720p, 12 fps, 936 sn), üç parçada Neon'a g
 - **Çalışanlar:** kanca (0–5 sn), devin girişi (ölçek), ΟΥΤΙΣ yazısı, koçların altındaki adamlar, liman sayacı, Skylla'nın kapışı ve "altı kürek boş kaldı", son sayaç.
 - Doğrulanmayan: "Yalnız" → "Lalnız" (0–2. sn; ayrı dinlemede kusur bulunmamıştı).
 - **v2 (aynı akşam, merkez sekiz karede baktı, `neon_animatik_v1/v2_sekiz_kare.jpg`):** eğilen sıra kapandı, dev oturuyor, kol yönü düzeldi; ses kayması bulundu (mp3 başlık süresi dosya başına ~0,04 sn uzun, birleştirmede 0,7 sn kayma). Düzeltmenin ürettiği yeni okumalar: plan 16'da tassız, avuç yukarı uzatılmış iki kol (dua eli); plan 08 yakında alnına el siper eden dik figür (asker selamı); plan 08 genişte belden eğik, kolları sarkık dev; plan 10'da yatay düz kol. Odysseia sohbetine yazıldı.
+
+## Sesli animatik, ikinci tur (v3, `seri-2-plan` fb734d2b; 17 Aralık gece)
+
+Merkez kendi kabında yeniden render etti (94 plan, 936 sn), üç parçada Neon'a görüntü ve sesiyle izletti. Ham cevaplar `neon_animatik_v3/neon0–2.md`; dokuz doğrulama karesi `neon_animatik_v3/v3_dokuz.jpg`.
+
+**Kapananlar (üç parçada da):** kelime ortasına giren kesik yok (ses kayması gitti); rükû, haç, hale, selam okuması yok.
+
+**Kalanlar, öncelik sırasıyla (K = merkez karede doğruladı):**
+1. Doruk: adını haykırdığı sahne (plan 37, 38, 41) 33 sn aynı çizim. Videonun en güçlü anı (kullanıcının seçimi); en önce bu.
+2. İlk üç dakikanın donuk blokları: sorgu 67–97 sn (31 sn; konuşan kadrajda değil), sırık hazırlığı 142–163 sn (anlatılan kesme, sivriltme, saklama, kura yok).
+3. Sıra hataları: şarap (K: 178. sn'de tas devin ağzında, kaptanın eli boş, anlatım "önüne çıktı" diyor); eşik (K: 290. sn'de kaya çekilmiş, dev oturuyor, anlatım "kaya hâlâ yerindeydi" diyor); koçlar bağlama anlatılırken dışarıda; liman devleri 262. sn'de anlatımdan önce çıkıyor; Skylla anlatımdan önce kapıyor (K: 2. parça 100. sn); fırtınada şimşek "rüzgâr durdu" derken, direk kırılmıyor.
+4. Yanlış ya da eksik görüntü: plan 33 buyukkoc'ta devin eli yok (27 sn); plan 34 gemiye (koç ve ağlama yok); plan 48 kaya2, kaya1'in tekrarı (kaya öne düşüyor, metin "arkasına"); plan 22 SESSİZ'de sırık yeniden sönük; haykırışta kazık yerdeyken "gözünden çekip fırlattı"; Kirke geniş planda (59) hâlâ arka arkaya; kıyıda adam giyinik ("çıplak" deniyor); yabancı gemi 16 sn donuk; plan 35'te göz izi (karede küçük, emin değilim: tam boyda bakılmalı).
+5. Sınırda çağrışım: plan 10 kavrar (K: dev adamı başından tutup sarkıtıyor, 7 sn hareketsiz; asılma hissi vermemesi için sarkık karede donmasın, çarpma ve yeme eylemi gelsin). 51–66 sn'deki çömelmiş adam (K: tek figür, elleri ateşe doğru; engel değil, uzun sabit kalmasın).
+6. Ses ve metin: bağırış tepeleri ("Kimse beni öldürüyor", "Asılın!") mikste yumuşatılacak; 2. parça 12–14 sn arka arkaya iki "Ama"; Kiklop → Ayolos ve Laistrygonlar → Kirke geçişleri soluksuz.
+7. 14 taslak plan hâlâ yer tutucu (125–191 ve 219–275 sn, 2. ve 3. parça).
+
+**Neon'un "tutuyor" dedikleri:** açılış kancası (0–8 sn), ΟΥΤΙΣ ve devrilme, kazık, "Kimse beni öldürüyor", beddua → dalga → tayfa, liman sayacının 12'den 1'e düşmesi, Sirenler, Skylla ve ardındaki sessizlik, boş kürekler, son sayaç.
