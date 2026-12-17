@@ -93,4 +93,55 @@ Süreler ~14,5 karakter/sn ile; görüntü mevcut motor ve levhalarla.
 | K-E | ocak başında anlatan adam | tek tanık fikri yeni | çelişki 2,8 sn'de | soyut açılış (olay değil, anlatım üstüne söz); tarih yazımı perdesine kayar; ikinci soru soyut; neden görüntüsü 6 sn'den sonra |
 | K-F | sayaç ve yalnız adam | iki cümlelik ad çelişkisi: sakladı kurtuldu, söyledi kaybetti | evet, ilk 2,4 sn | dört kısa cümle üst üste: ritim sıkışık; "kaybetti" neyi, açık değil; "Kimse" oyununu bilmeyene "adını saklamak" soyut kalabilir |
 
-**Benim sıram:** K-F, K-C, K-A; sonra K-B. K-D ve K-E elenir (K-D kullanıcının elediği yön ve vaat geç; K-E soyut). Taze gözlü ajanın okuması aşağıya eklenecek; üçlü ondan sonra kesinleşir.
+**Benim sıram (ajanı okumadan):** K-F, K-C, K-A; sonra K-B. K-D ve K-E elenir.
+
+### 1b. Taze gözlü ajan (17 Aralık; konuyu bilmeyen izleyici gözüyle, benim tablomu okumadan sıraladı)
+**Onun sırası:** K-F, K-B, K-C, K-A, K-D, K-E.
+| Bulgu | Hükmüm |
+|---|---|
+| K-B'ye itirazım tutarsız: "bir cümle yüzünden" hüküm değil, sebebin adı; K-F aynı şeyi daha açık söylüyor ve onu birinci yaptım | **kabul.** Kimin suçu olduğu açık kalıyor. K-B üçlüye girer |
+| K-B'nin 2,6 sn sözsüz boşluğu zamanlamayla kapanır: gemiler iki cümlenin altında söner | kabul |
+| K-A, K-B'nin sebebi adlandırmayan hâli; kor uç bilmeyene bilmece; "Neden?" başlığın tekrarı | **kabul.** K-A elenir. Kapak A seçilirse kor uç ilk karede ≤ 1 sn olarak K-F'ye eklenebilir (kapak–kanca kararı briefte) |
+| K-C: "cümle etmek" Türkçe değil; "kurtulmuştu" bilmeyeni ilk 3 sn'de kaybeder; vaat 6 sn'de | kabul. Görüntüsü (kolundan çekilen adam) en iyisi; yedinci adayda yaşıyor |
+| K-F: "kaybetti" neyi? 2,4–4,6'ya kor uç + mağara + dev sığmaz; dosyada ilk kare tutarsız | kabul; düzeltildi (aşağıda) |
+| "Bedelini kim ödedi?" üç adayda aynı kalıp ve cevabı karede duruyor (boş kürekler): soru olarak çalışmıyor | **kabul**, tablomda yoktu. İkinci soru değişir |
+| Yedinci aday (sayım + ad + haykırış görüntüsü) | kabul, K-G olarak üçlüde |
+| K-G'nin ikinci sorusu "kürektekilerin suçu neydi?" | **kısmen.** Kullanıcının okuması: tayfanın payı sıfırlanmaz, liderinki ağır. "Suçu neydi" masumiyeti baştan ilan eder ve tulumla sığırlarda yalanlanır. Seçtiğim: "Peki bedelini neden kürektekiler ödedi?" |
+
+## Üçlü (adım 2'ye, sessiz animatiğe gidenler)
+
+### K-F′. İki ad (düzeltilmiş)
+- **İlk kare, tek parlak nesne:** güneş diski; altında on iki gemilik sayaç.
+| sn | Söz | Görüntü |
+|---|---|---|
+| 0,0–1,4 | On iki gemiyle gitti. | sayaç on iki |
+| 1,4–2,4 | Yalnız döndü. | sayaç söner; kıyıda tek adam |
+| 2,6–4,8 | Adını saklayınca kurtulmuştu. | kor uç ve uyuyan dev (tek plan) |
+| 4,8–7,0 | Adını söyleyince hepsini kaybetti. | pruvada bağıran adam, kürekçiler kolundan çeker; kıyıda kör dev |
+| 7,4–9,4 | Neden söyledi? | devin denize dönen yüzü |
+| 9,6–12,2 | Peki bedelini neden kürektekiler ödedi? | boş kürek sıraları |
+
+### K-B′. Sayım (düzeltilmiş)
+- **İlk kare, tek parlak nesne:** güneş diski; on iki gemi tam.
+| sn | Söz | Görüntü |
+|---|---|---|
+| 0,0–1,4 | On iki gemiyle gitti. | on iki gemi |
+| 1,4–2,6 | Yalnız döndü. | gemiler iki cümlenin altında birer birer söner; kıyıda tek adam |
+| 3,0–4,4 | Bir cümle yüzünden. | pruvada bağıran adam, kolundan çeken kürekçiler |
+| 4,8–6,0 | Hangi cümle? | kıyıda kör dev, yüzü denize |
+| 6,4–9,0 | Peki bedelini neden kürektekiler ödedi? | boş kürek sıraları |
+
+### K-G. Sayım + ad + haykırış (ajanın yedinci adayı, ikinci soru benden)
+- **İlk kare, tek parlak nesne:** güneş diski; on iki gemi tam.
+| sn | Söz | Görüntü |
+|---|---|---|
+| 0,0–1,5 | On iki gemiyle gitti. | on iki gemi |
+| 1,5–2,6 | Yalnız döndü. | gemiler söner; kıyıda tek adam |
+| 2,8–4,0 | Kurtulmuştu bile. | kıyıdan açılan gemi, kıyıda kör dev |
+| 4,0–5,6 | Sonra adını haykırdı. | pruvada bağıran adam, kürekçiler kolundan çeker (sessiz) |
+| 6,0–8,6 | Bir ad, on iki gemiye nasıl mal olur? | devin denize dönen yüzü; sayaç sıfır |
+| 9,0–11,6 | Peki bedelini neden kürektekiler ödedi? | boş kürek sıraları |
+
+**Elenenler:** K-A (K-B'nin sebebi adsız hâli), K-C (görüntüsü K-G'ye geçti), K-D (kullanıcının elediği yön, vaat geç), K-E (soyut; fikri sonda S10'da yaşıyor).
+
+**Not:** üçünün ilk karesi aynı (sayaç). Fark 2,6 sn'den sonra: K-F′ çelişki (sakladı / söyledi), K-B′ en kısa yol (bir cümle), K-G olay sırası (kurtuldu, haykırdı). Animatikte sınanan bu.
