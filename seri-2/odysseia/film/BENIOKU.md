@@ -3,7 +3,7 @@
 - `plan.json`: 74 plan (65 sesli, 9 sessiz). Her plan bir segment aralığına (`ilk`–`son`) ve bir sahne anahtarına bağlı. Zamanlar `vo/zaman.json` + sessiz planların kayması. Toplam 936 sn (anlatım 918 + sessiz 18).
 - Sessiz planlar gerilim taşıyan yerlerde (merkezin tavsiyesi): kura (C07), kazık öncesi (E03), haykırıştan sonra (H11), "Poseidon duydu" (H20), liman sayacı (J10), Skylla (N08), "görünmez oldular" (R09), anlatan adam susar (S10), son soru (Z01). Bölüm aralarına eşit dağıtılmadı.
 - Sayfa: `motor/deneme/animatik.html` (`?t=` saniye, `?etiket=0` etiketsiz). Plan verisi `motor/deneme/animatik_plan.js` (`plan.json`'dan üretilir). Hazır sahneler kendi deneme sayfalarının kaynağından çalışır (tek kaynak; sayfa düzelince animatik de düzelir).
-- Render: `SAYFA=animatik.html SURE=936 FPS=12 WORKERS=4 MB=1 CRF=26 OLCEK=scale=1280:720 node seri-2/motor/deneme/render.js B cikti.mp4`; ses `cikti/animatik_ses.m4a` (kaba anlatım + sessiz aralıklar; depoya girmez).
+- Render: `SAYFA=animatik.html SURE=936 FPS=12 WORKERS=4 MB=1 CRF=26 OLCEK=scale=1280:720 node seri-2/motor/deneme/render.js B cikti.mp4`; ses `tools/anlatim.py` sonra `tools/animatik_ses.py` ile (`cikti/animatik_ses.m4a`, depoya girmez).
 - Kareler: `kareler/animatik_v1_0..2.jpg` (her planın %70 anı).
 
 ## Durum
