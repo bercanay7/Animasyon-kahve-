@@ -1,6 +1,6 @@
 {
- "not": "Animatik iskeleti (17 Aralık): plan → segment aralığı → sahne. Zamanlar vo/zaman.json + sessiz planların kayması. Sessiz planlar gerilim taşıyan yerlerde (merkez), bölüm aralarına eşit dağıtılmadı.",
- "toplam": 936.0,
+ "not": "Animatik iskeleti: plan → segment aralığı → sahne (tools/plan_kur.py üretir). Sessiz planlar gerilim taşıyan yerlerde.",
+ "toplam": 935.3,
  "sessiz_toplam": 18.0,
  "planlar": [
   {
@@ -32,7 +32,7 @@
   },
   {
    "bas": 5.64,
-   "bit": 8.67,
+   "bit": 8.64,
    "ilk": "K05",
    "son": "K05",
    "sahne": "boskurek",
@@ -40,8 +40,8 @@
    "not": "boş sıralar, suda kürek"
   },
   {
-   "bas": 8.67,
-   "bit": 15.71,
+   "bas": 8.64,
+   "bit": 15.68,
    "ilk": "A01",
    "son": "A01b",
    "sahne": "sis",
@@ -49,8 +49,8 @@
    "not": "üç kısa plan: sis → kuma oturan gemiler"
   },
   {
-   "bas": 15.71,
-   "bit": 26.18,
+   "bas": 15.68,
+   "bit": 26.15,
    "ilk": "A02",
    "son": "A03",
    "sahne": "kurulus",
@@ -58,8 +58,8 @@
    "not": "tek gemi geçer; mağara ağzına yürüyen küme"
   },
   {
-   "bas": 26.18,
-   "bit": 45.1,
+   "bas": 26.15,
+   "bit": 45.07,
    "ilk": "A05",
    "son": "A08",
    "sahne": "magaraic",
@@ -67,8 +67,8 @@
    "not": "sepetler, yalvaran tayfa, dinlemeyen kaptan"
   },
   {
-   "bas": 45.1,
-   "bit": 66.71,
+   "bas": 45.07,
+   "bit": 66.64,
    "ilk": "A10",
    "son": "A13",
    "sahne": "devgirer",
@@ -76,8 +76,8 @@
    "not": "dev, odun, kaya kapanır"
   },
   {
-   "bas": 66.71,
-   "bit": 98.48,
+   "bas": 66.64,
+   "bit": 98.41,
    "ilk": "B01",
    "son": "B07",
    "sahne": "sorgu",
@@ -85,8 +85,8 @@
    "not": "dev yakın / kaptan yakın, çapraz"
   },
   {
-   "bas": 98.48,
-   "bit": 111.61,
+   "bas": 98.41,
+   "bit": 111.54,
    "ilk": "B08",
    "son": "B10",
    "sahne": "kavrar",
@@ -94,8 +94,8 @@
    "not": "uzanan el; darbe kadraj dışı"
   },
   {
-   "bas": 111.61,
-   "bit": 128.02,
+   "bas": 111.54,
+   "bit": 127.92,
    "ilk": "B11",
    "son": "B14",
    "sahne": "uyuyandev",
@@ -103,8 +103,8 @@
    "not": "kılıca giden el, duran el"
   },
   {
-   "bas": 128.02,
-   "bit": 141.98,
+   "bas": 127.92,
+   "bit": 141.88,
    "ilk": "C01",
    "son": "C03",
    "sahne": "sabah",
@@ -112,8 +112,8 @@
    "not": "taş kapanır; sayaç on iki adam → sekiz"
   },
   {
-   "bas": 141.98,
-   "bit": 162.91,
+   "bas": 141.88,
+   "bit": 162.81,
    "ilk": "C04",
    "son": "C07",
    "sahne": "sirik",
@@ -121,15 +121,15 @@
    "not": "zeytin gövdesi, sivriltme, kura"
   },
   {
-   "bas": 162.91,
-   "bit": 164.41,
+   "bas": 162.81,
+   "bit": 164.31,
    "sessiz": true,
    "sonra": "C07",
    "not": "kura çekilir; sırık gübrenin altında"
   },
   {
-   "bas": 164.41,
-   "bit": 174.92,
+   "bas": 164.31,
+   "bit": 174.78,
    "ilk": "C08",
    "son": "C10",
    "sahne": "aksam",
@@ -137,8 +137,8 @@
    "not": "koçlar içeri; sayaç altı"
   },
   {
-   "bas": 174.92,
-   "bit": 198.16,
+   "bas": 174.78,
+   "bit": 198.02,
    "ilk": "D01",
    "son": "D05",
    "sahne": "sarap",
@@ -146,8 +146,8 @@
    "not": "tas, üç kez"
   },
   {
-   "bas": 198.16,
-   "bit": 214.33,
+   "bas": 198.02,
+   "bit": 214.19,
    "ilk": "D06",
    "son": "D08",
    "sahne": "kimse",
@@ -155,8 +155,8 @@
    "not": "ad yazılır"
   },
   {
-   "bas": 214.33,
-   "bit": 217.37,
+   "bas": 214.19,
+   "bit": 217.18,
    "ilk": "D09",
    "son": "D09",
    "sahne": "devrilir",
@@ -164,8 +164,8 @@
    "not": "yana yığılır (sırtüstü değil)"
   },
   {
-   "bas": 217.37,
-   "bit": 229.36,
+   "bas": 217.18,
+   "bit": 229.17,
    "ilk": "E01",
    "son": "E03",
    "sahne": "koz",
@@ -173,15 +173,15 @@
    "not": "sırık ucu kızarır"
   },
   {
-   "bas": 229.36,
-   "bit": 231.36,
+   "bas": 229.17,
+   "bit": 231.17,
    "sessiz": true,
    "sonra": "E03",
    "not": "kazık öncesi: köz ve nefes"
   },
   {
-   "bas": 231.36,
-   "bit": 245.85,
+   "bas": 231.17,
+   "bit": 245.66,
    "ilk": "E04",
    "son": "E06",
    "sahne": "korucu",
@@ -189,8 +189,8 @@
    "not": "temas kadraj dışı, ışık ve ses"
   },
   {
-   "bas": 245.85,
-   "bit": 253.56,
+   "bas": 245.66,
+   "bit": 253.34,
    "ilk": "E07",
    "son": "E08",
    "sahne": "haykiris_dev",
@@ -198,8 +198,8 @@
    "not": "kaçışan adamlar"
   },
   {
-   "bas": 253.56,
-   "bit": 281.58,
+   "bas": 253.34,
+   "bit": 281.36,
    "ilk": "F01",
    "son": "F05",
    "sahne": "komsular",
@@ -207,8 +207,8 @@
    "not": "düzensiz dev siluetleri"
   },
   {
-   "bas": 281.58,
-   "bit": 285.85,
+   "bas": 281.36,
+   "bit": 285.58,
    "ilk": "F06",
    "son": "F06",
    "sahne": "kaptanyakin",
@@ -216,8 +216,8 @@
    "not": "yüz"
   },
   {
-   "bas": 285.85,
-   "bit": 296.67,
+   "bas": 285.58,
+   "bit": 296.4,
    "ilk": "G01",
    "son": "G02",
    "sahne": "esik",
@@ -225,8 +225,8 @@
    "not": "oturan kör dev"
   },
   {
-   "bas": 296.67,
-   "bit": 317.71,
+   "bas": 296.4,
+   "bit": 317.44,
    "ilk": "G03",
    "son": "G06",
    "sahne": "koclar",
@@ -234,8 +234,8 @@
    "not": "bağlama; koç altında adam"
   },
   {
-   "bas": 317.71,
-   "bit": 327.69,
+   "bas": 317.44,
+   "bit": 327.42,
    "ilk": "G07",
    "son": "G08",
    "sahne": "yoklar",
@@ -243,8 +243,8 @@
    "not": "sırt yoklayan el"
   },
   {
-   "bas": 327.69,
-   "bit": 354.92,
+   "bas": 327.42,
+   "bit": 354.65,
    "ilk": "G09",
    "son": "G10",
    "sahne": "buyukkoc",
@@ -252,8 +252,8 @@
    "not": "dev okşar"
   },
   {
-   "bas": 354.92,
-   "bit": 369.73,
+   "bas": 354.65,
+   "bit": 369.42,
    "ilk": "G11",
    "son": "G13",
    "sahne": "gemiye",
@@ -261,8 +261,8 @@
    "not": "sayaç altı adam; kürekler iner"
   },
   {
-   "bas": 369.73,
-   "bit": 379.65,
+   "bas": 369.42,
+   "bit": 379.34,
    "ilk": "H01",
    "son": "H02",
    "sahne": "acilan",
@@ -270,8 +270,8 @@
    "not": "ilk seslenme"
   },
   {
-   "bas": 379.65,
-   "bit": 396.55,
+   "bas": 379.34,
+   "bit": 396.24,
    "ilk": "H03",
    "son": "H05",
    "sahne": "kaya1",
@@ -279,8 +279,8 @@
    "not": "kaya geminin önüne; dalga geri sürükler"
   },
   {
-   "bas": 396.55,
-   "bit": 410.51,
+   "bas": 396.24,
+   "bit": 410.2,
    "ilk": "H06",
    "son": "H08",
    "sahne": "yalvaris",
@@ -288,8 +288,8 @@
    "not": "tayfa çeker"
   },
   {
-   "bas": 410.51,
-   "bit": 423.96,
+   "bas": 410.2,
+   "bit": 423.65,
    "ilk": "H09",
    "son": "H11",
    "sahne": "haykir",
@@ -297,15 +297,15 @@
    "not": "doruk"
   },
   {
-   "bas": 423.96,
-   "bit": 426.46,
+   "bas": 423.65,
+   "bit": 426.15,
    "sessiz": true,
    "sonra": "H11",
    "not": "haykırıştan sonra: deniz, kimse konuşmaz"
   },
   {
-   "bas": 426.46,
-   "bit": 442.9,
+   "bas": 426.15,
+   "bit": 442.59,
    "ilk": "H15",
    "son": "H17",
    "sahne": "cagri",
@@ -313,8 +313,8 @@
    "not": "dev seslenir"
   },
   {
-   "bas": 442.9,
-   "bit": 467.05,
+   "bas": 442.59,
+   "bit": 466.74,
    "ilk": "H18",
    "son": "H20c",
    "sahne": "beddua",
@@ -322,15 +322,15 @@
    "not": "el suda ve kayada; Poseidon dalga ve ışık"
   },
   {
-   "bas": 458.67,
-   "bit": 460.17,
+   "bas": 459.4,
+   "bit": 460.9,
    "sessiz": true,
    "sonra": "H20",
    "not": "Poseidon duydu: dalga"
   },
   {
-   "bas": 468.55,
-   "bit": 476.17,
+   "bas": 468.24,
+   "bit": 475.86,
    "ilk": "H21",
    "son": "H22",
    "sahne": "kaya2",
@@ -338,8 +338,8 @@
    "not": "arkaya düşer"
   },
   {
-   "bas": 476.17,
-   "bit": 481.09,
+   "bas": 475.86,
+   "bit": 480.78,
    "ilk": "H23",
    "son": "H24",
    "sahne": "adak",
@@ -347,8 +347,8 @@
    "not": "koç; duman göğe çıkmaz"
   },
   {
-   "bas": 481.09,
-   "bit": 490.65,
+   "bas": 480.78,
+   "bit": 490.3,
    "ilk": "H25",
    "son": "H26",
    "sahne": "onbir",
@@ -356,8 +356,8 @@
    "not": "on iki gemi tam"
   },
   {
-   "bas": 490.65,
-   "bit": 507.58,
+   "bas": 490.3,
+   "bit": 507.23,
    "ilk": "I01",
    "son": "I04",
    "sahne": "tulum",
@@ -365,8 +365,8 @@
    "not": "bekçi tulumu verir"
   },
   {
-   "bas": 507.58,
-   "bit": 521.89,
+   "bas": 507.23,
+   "bit": 521.54,
    "ilk": "I05",
    "son": "I07",
    "sahne": "ithaka",
@@ -374,8 +374,8 @@
    "not": "kıyı ateşleri; uyuyan kaptan"
   },
   {
-   "bas": 521.89,
-   "bit": 542.39,
+   "bas": 521.54,
+   "bit": 542.04,
    "ilk": "I08",
    "son": "I11",
    "sahne": "acilir",
@@ -383,8 +383,8 @@
    "not": "rüzgâr spirali"
   },
   {
-   "bas": 542.39,
-   "bit": 559.98,
+   "bas": 542.04,
+   "bit": 559.58,
    "ilk": "I12",
    "son": "I15",
    "sahne": "kovulma",
@@ -392,8 +392,8 @@
    "not": "örtünüp yatan kaptan"
   },
   {
-   "bas": 559.98,
-   "bit": 580.73,
+   "bas": 559.58,
+   "bit": 580.33,
    "ilk": "J01",
    "son": "J05",
    "sahne": "liman",
@@ -401,8 +401,8 @@
    "not": "on bir içeri, biri dışarı"
   },
   {
-   "bas": 580.73,
-   "bit": 593.21,
+   "bas": 580.33,
+   "bit": 592.81,
    "ilk": "J06",
    "son": "J10",
    "sahne": "kayayagar",
@@ -410,15 +410,15 @@
    "not": "sayaç söner"
   },
   {
-   "bas": 593.21,
-   "bit": 595.21,
+   "bas": 592.81,
+   "bit": 594.81,
    "sessiz": true,
    "sonra": "J10",
    "not": "liman sayacı söner"
   },
   {
-   "bas": 595.21,
-   "bit": 612.42,
+   "bas": 594.81,
+   "bit": 611.98,
    "ilk": "J11",
    "son": "J14",
    "sahne": "halat",
@@ -426,8 +426,8 @@
    "not": "tek gemi"
   },
   {
-   "bas": 612.42,
-   "bit": 625.63,
+   "bas": 611.98,
+   "bit": 625.19,
    "ilk": "L01",
    "son": "L09",
    "sahne": "kirke",
@@ -435,8 +435,8 @@
    "not": "uyarı"
   },
   {
-   "bas": 625.63,
-   "bit": 638.7,
+   "bas": 625.19,
+   "bit": 638.22,
    "ilk": "L10",
    "son": "L12",
    "sahne": "yanki",
@@ -444,8 +444,8 @@
    "not": "bedduanın yankısı"
   },
   {
-   "bas": 638.7,
-   "bit": 660.56,
+   "bas": 638.22,
+   "bit": 660.08,
    "ilk": "M01",
    "son": "M04",
    "sahne": "balmumu",
@@ -453,8 +453,8 @@
    "not": "kemikli kıyı, balmumu"
   },
   {
-   "bas": 660.56,
-   "bit": 689.3,
+   "bas": 660.08,
+   "bit": 688.78,
    "ilk": "M05",
    "son": "M10",
    "sahne": "sirenler",
@@ -462,8 +462,8 @@
    "not": "iki katlı friz"
   },
   {
-   "bas": 689.3,
-   "bit": 724.41,
+   "bas": 688.78,
+   "bit": 723.89,
    "ilk": "N01",
    "son": "N05",
    "sahne": "bogaz",
@@ -471,8 +471,8 @@
    "not": "pruvada kaptan"
   },
   {
-   "bas": 724.41,
-   "bit": 740.56,
+   "bas": 723.89,
+   "bit": 740.04,
    "ilk": "N06",
    "son": "N08",
    "sahne": "skylla",
@@ -480,15 +480,15 @@
    "not": "herkes girdaba bakar"
   },
   {
-   "bas": 740.56,
-   "bit": 742.06,
+   "bas": 740.04,
+   "bit": 741.54,
    "sessiz": true,
    "sonra": "N08",
    "not": "altı adam oyuğa çekilir"
   },
   {
-   "bas": 742.06,
-   "bit": 749.0,
+   "bas": 741.54,
+   "bit": 748.44,
    "ilk": "N09",
    "son": "N10",
    "sahne": "altibos",
@@ -496,8 +496,8 @@
    "not": "altı boş kürek"
   },
   {
-   "bas": 749.0,
-   "bit": 775.11,
+   "bas": 748.44,
+   "bit": 774.55,
    "ilk": "P01",
    "son": "P05",
    "sahne": "ada",
@@ -505,8 +505,8 @@
    "not": "yemin"
   },
   {
-   "bas": 775.11,
-   "bit": 788.4,
+   "bas": 774.55,
+   "bit": 787.84,
    "ilk": "P06",
    "son": "P09",
    "sahne": "aclik",
@@ -514,8 +514,8 @@
    "not": "uyuyan kaptan"
   },
   {
-   "bas": 788.4,
-   "bit": 804.11,
+   "bas": 787.84,
+   "bit": 803.55,
    "ilk": "P10",
    "son": "P12",
    "sahne": "kesim",
@@ -523,8 +523,8 @@
    "not": "kadraj dışı, duman"
   },
   {
-   "bas": 804.11,
-   "bit": 816.55,
+   "bas": 803.55,
+   "bit": 815.96,
    "ilk": "P13",
    "son": "P15",
    "sahne": "deriler",
@@ -532,8 +532,8 @@
    "not": "sürünen deriler"
   },
   {
-   "bas": 816.55,
-   "bit": 829.44,
+   "bas": 815.96,
+   "bit": 828.85,
    "ilk": "R01",
    "son": "R02",
    "sahne": "helios",
@@ -541,8 +541,8 @@
    "not": "figür yok"
   },
   {
-   "bas": 829.44,
-   "bit": 843.75,
+   "bas": 828.85,
+   "bit": 843.16,
    "ilk": "R03",
    "son": "R06",
    "sahne": "firtina",
@@ -550,8 +550,8 @@
    "not": "kırılan direk"
   },
   {
-   "bas": 843.75,
-   "bit": 854.73,
+   "bas": 843.16,
+   "bit": 854.14,
    "ilk": "R07",
    "son": "R09",
    "sahne": "dokulur",
@@ -559,15 +559,15 @@
    "not": "görünmez olurlar"
   },
   {
-   "bas": 854.73,
-   "bit": 856.73,
+   "bas": 854.14,
+   "bit": 856.14,
    "sessiz": true,
    "sonra": "R09",
    "not": "görünmez oldular"
   },
   {
-   "bas": 856.73,
-   "bit": 864.19,
+   "bas": 856.14,
+   "bit": 863.56,
    "ilk": "R10",
    "son": "R11",
    "sahne": "tahta",
@@ -575,8 +575,8 @@
    "not": "on iki, bir, bir tahta"
   },
   {
-   "bas": 864.19,
-   "bit": 877.65,
+   "bas": 863.56,
+   "bit": 877.02,
    "ilk": "S01",
    "son": "S06",
    "sahne": "sal",
@@ -584,8 +584,8 @@
    "not": "ada, sal, fırtına"
   },
   {
-   "bas": 877.65,
-   "bit": 881.63,
+   "bas": 877.02,
+   "bit": 881.0,
    "ilk": "S07",
    "son": "S07",
    "sahne": "kiyi",
@@ -593,8 +593,8 @@
    "not": "denizden çıkan adam"
   },
   {
-   "bas": 881.63,
-   "bit": 898.41,
+   "bas": 881.0,
+   "bit": 897.78,
    "ilk": "S08",
    "son": "S10",
    "sahne": "ocak",
@@ -602,15 +602,15 @@
    "not": "anlatan adam; dönen vazo denemesi burada"
   },
   {
-   "bas": 898.41,
-   "bit": 900.41,
+   "bas": 897.78,
+   "bit": 899.78,
    "sessiz": true,
    "sonra": "S10",
    "not": "anlatan adam susar"
   },
   {
-   "bas": 900.41,
-   "bit": 907.24,
+   "bas": 899.78,
+   "bit": 906.61,
    "ilk": "S11",
    "son": "S14",
    "sahne": "boskurek",
@@ -618,8 +618,8 @@
    "not": "boş sıralar; direkteki adam tek kare"
   },
   {
-   "bas": 907.24,
-   "bit": 923.52,
+   "bas": 906.61,
+   "bit": 922.89,
    "ilk": "S18",
    "son": "S21",
    "sahne": "yabancigemi",
@@ -627,8 +627,8 @@
    "not": "uyuyan adam; kuma bırakılır"
   },
   {
-   "bas": 923.52,
-   "bit": 927.19,
+   "bas": 922.89,
+   "bit": 926.52,
    "ilk": "S22",
    "son": "S22",
    "sahne": "ev",
@@ -636,8 +636,8 @@
    "not": "yabancı siluetler"
   },
   {
-   "bas": 927.19,
-   "bit": 932.99,
+   "bas": 926.52,
+   "bit": 932.28,
    "ilk": "Z00",
    "son": "Z01",
    "sahne": "sayac_son",
@@ -645,8 +645,8 @@
    "not": "son soru"
   },
   {
-   "bas": 932.99,
-   "bit": 935.99,
+   "bas": 932.28,
+   "bit": 935.28,
    "sessiz": true,
    "sonra": "Z01",
    "not": "boş kürekler; bitiş ekranı bu planın içinde"

@@ -1,6 +1,6 @@
 {
  "not": "Segment zamanları sessizlikten (tools/hizala.py); film_* bölümler arasında boşluk olmadan ardışık dizilişe göre. Kaba hizalama.",
- "toplam": 917.99,
+ "toplam": 917.28,
  "segment": [
   {
    "id": "K01",
@@ -43,9 +43,9 @@
    "bolum": "s00",
    "cekim": "a",
    "bas": 5.64,
-   "bit": 8.67,
+   "bit": 8.64,
    "film_bas": 5.64,
-   "film_bit": 8.67
+   "film_bit": 8.64
   },
   {
    "id": "A01",
@@ -53,8 +53,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 3.52,
-   "film_bas": 8.67,
-   "film_bit": 12.19
+   "film_bas": 8.64,
+   "film_bit": 12.16
   },
   {
    "id": "A01b",
@@ -62,8 +62,8 @@
    "cekim": "a",
    "bas": 3.52,
    "bit": 7.04,
-   "film_bas": 12.19,
-   "film_bit": 15.71
+   "film_bas": 12.16,
+   "film_bit": 15.68
   },
   {
    "id": "A02",
@@ -71,8 +71,8 @@
    "cekim": "a",
    "bas": 7.04,
    "bit": 11.85,
-   "film_bas": 15.71,
-   "film_bit": 20.52
+   "film_bas": 15.68,
+   "film_bit": 20.49
   },
   {
    "id": "A03",
@@ -80,8 +80,8 @@
    "cekim": "a",
    "bas": 11.85,
    "bit": 17.51,
-   "film_bas": 20.52,
-   "film_bit": 26.18
+   "film_bas": 20.49,
+   "film_bit": 26.15
   },
   {
    "id": "A05",
@@ -89,8 +89,8 @@
    "cekim": "a",
    "bas": 17.51,
    "bit": 23.57,
-   "film_bas": 26.18,
-   "film_bit": 32.24
+   "film_bas": 26.15,
+   "film_bit": 32.21
   },
   {
    "id": "A06",
@@ -98,8 +98,8 @@
    "cekim": "a",
    "bas": 23.57,
    "bit": 28.25,
-   "film_bas": 32.24,
-   "film_bit": 36.92
+   "film_bas": 32.21,
+   "film_bit": 36.89
   },
   {
    "id": "A07",
@@ -107,8 +107,8 @@
    "cekim": "a",
    "bas": 28.25,
    "bit": 32.28,
-   "film_bas": 36.92,
-   "film_bit": 40.95
+   "film_bas": 36.89,
+   "film_bit": 40.92
   },
   {
    "id": "A08",
@@ -116,8 +116,8 @@
    "cekim": "a",
    "bas": 32.28,
    "bit": 36.43,
-   "film_bas": 40.95,
-   "film_bit": 45.1
+   "film_bas": 40.92,
+   "film_bit": 45.07
   },
   {
    "id": "A10",
@@ -125,8 +125,8 @@
    "cekim": "a",
    "bas": 36.43,
    "bit": 42.91,
-   "film_bas": 45.1,
-   "film_bit": 51.58
+   "film_bas": 45.07,
+   "film_bit": 51.55
   },
   {
    "id": "A11",
@@ -134,8 +134,8 @@
    "cekim": "a",
    "bas": 42.91,
    "bit": 49.55,
-   "film_bas": 51.58,
-   "film_bit": 58.22
+   "film_bas": 51.55,
+   "film_bit": 58.19
   },
   {
    "id": "A12",
@@ -143,17 +143,17 @@
    "cekim": "a",
    "bas": 49.55,
    "bit": 54.87,
-   "film_bas": 58.22,
-   "film_bit": 63.54
+   "film_bas": 58.19,
+   "film_bit": 63.51
   },
   {
    "id": "A13",
    "bolum": "s01",
    "cekim": "a",
    "bas": 54.87,
-   "bit": 58.04,
-   "film_bas": 63.54,
-   "film_bit": 66.71
+   "bit": 58.0,
+   "film_bas": 63.51,
+   "film_bit": 66.64
   },
   {
    "id": "B01",
@@ -161,8 +161,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 4.99,
-   "film_bas": 66.71,
-   "film_bit": 71.7
+   "film_bas": 66.64,
+   "film_bit": 71.63
   },
   {
    "id": "B02",
@@ -170,8 +170,8 @@
    "cekim": "a",
    "bas": 4.99,
    "bit": 7.94,
-   "film_bas": 71.7,
-   "film_bit": 74.65
+   "film_bas": 71.63,
+   "film_bit": 74.58
   },
   {
    "id": "B03",
@@ -179,8 +179,8 @@
    "cekim": "a",
    "bas": 7.94,
    "bit": 13.92,
-   "film_bas": 74.65,
-   "film_bit": 80.63
+   "film_bas": 74.58,
+   "film_bit": 80.56
   },
   {
    "id": "B04",
@@ -188,8 +188,8 @@
    "cekim": "a",
    "bas": 13.92,
    "bit": 16.92,
-   "film_bas": 80.63,
-   "film_bit": 83.63
+   "film_bas": 80.56,
+   "film_bit": 83.56
   },
   {
    "id": "B05",
@@ -197,8 +197,8 @@
    "cekim": "a",
    "bas": 16.92,
    "bit": 21.73,
-   "film_bas": 83.63,
-   "film_bit": 88.44
+   "film_bas": 83.56,
+   "film_bit": 88.37
   },
   {
    "id": "B06",
@@ -206,8 +206,8 @@
    "cekim": "a",
    "bas": 21.73,
    "bit": 26.69,
-   "film_bas": 88.44,
-   "film_bit": 93.4
+   "film_bas": 88.37,
+   "film_bit": 93.33
   },
   {
    "id": "B07",
@@ -215,8 +215,8 @@
    "cekim": "a",
    "bas": 26.69,
    "bit": 31.77,
-   "film_bas": 93.4,
-   "film_bit": 98.48
+   "film_bas": 93.33,
+   "film_bit": 98.41
   },
   {
    "id": "B08",
@@ -224,8 +224,8 @@
    "cekim": "a",
    "bas": 31.77,
    "bit": 34.55,
-   "film_bas": 98.48,
-   "film_bit": 101.26
+   "film_bas": 98.41,
+   "film_bit": 101.19
   },
   {
    "id": "B09",
@@ -233,8 +233,8 @@
    "cekim": "a",
    "bas": 34.55,
    "bit": 38.64,
-   "film_bas": 101.26,
-   "film_bit": 105.35
+   "film_bas": 101.19,
+   "film_bit": 105.28
   },
   {
    "id": "B10",
@@ -242,8 +242,8 @@
    "cekim": "a",
    "bas": 38.64,
    "bit": 44.9,
-   "film_bas": 105.35,
-   "film_bit": 111.61
+   "film_bas": 105.28,
+   "film_bit": 111.54
   },
   {
    "id": "B11",
@@ -251,8 +251,8 @@
    "cekim": "a",
    "bas": 44.9,
    "bit": 49.78,
-   "film_bas": 111.61,
-   "film_bit": 116.49
+   "film_bas": 111.54,
+   "film_bit": 116.42
   },
   {
    "id": "B12",
@@ -260,8 +260,8 @@
    "cekim": "a",
    "bas": 49.78,
    "bit": 54.9,
-   "film_bas": 116.49,
-   "film_bit": 121.61
+   "film_bas": 116.42,
+   "film_bit": 121.54
   },
   {
    "id": "B13",
@@ -269,17 +269,17 @@
    "cekim": "a",
    "bas": 54.9,
    "bit": 59.09,
-   "film_bas": 121.61,
-   "film_bit": 125.8
+   "film_bas": 121.54,
+   "film_bit": 125.73
   },
   {
    "id": "B14",
    "bolum": "s02",
    "cekim": "a",
    "bas": 59.09,
-   "bit": 61.31,
-   "film_bas": 125.8,
-   "film_bit": 128.02
+   "bit": 61.28,
+   "film_bas": 125.73,
+   "film_bit": 127.92
   },
   {
    "id": "C01",
@@ -287,8 +287,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 5.81,
-   "film_bas": 128.02,
-   "film_bit": 133.83
+   "film_bas": 127.92,
+   "film_bit": 133.73
   },
   {
    "id": "C02",
@@ -296,8 +296,8 @@
    "cekim": "a",
    "bas": 5.81,
    "bit": 9.44,
-   "film_bas": 133.83,
-   "film_bit": 137.46
+   "film_bas": 133.73,
+   "film_bit": 137.36
   },
   {
    "id": "C03",
@@ -305,8 +305,8 @@
    "cekim": "a",
    "bas": 9.44,
    "bit": 13.96,
-   "film_bas": 137.46,
-   "film_bit": 141.98
+   "film_bas": 137.36,
+   "film_bit": 141.88
   },
   {
    "id": "C04",
@@ -314,8 +314,8 @@
    "cekim": "a",
    "bas": 13.96,
    "bit": 21.18,
-   "film_bas": 141.98,
-   "film_bit": 149.2
+   "film_bas": 141.88,
+   "film_bit": 149.1
   },
   {
    "id": "C05",
@@ -323,8 +323,8 @@
    "cekim": "a",
    "bas": 21.18,
    "bit": 26.34,
-   "film_bas": 149.2,
-   "film_bit": 154.36
+   "film_bas": 149.1,
+   "film_bit": 154.26
   },
   {
    "id": "C06",
@@ -332,8 +332,8 @@
    "cekim": "a",
    "bas": 26.34,
    "bit": 29.26,
-   "film_bas": 154.36,
-   "film_bit": 157.28
+   "film_bas": 154.26,
+   "film_bit": 157.18
   },
   {
    "id": "C07",
@@ -341,8 +341,8 @@
    "cekim": "a",
    "bas": 29.26,
    "bit": 34.89,
-   "film_bas": 157.28,
-   "film_bit": 162.91
+   "film_bas": 157.18,
+   "film_bit": 162.81
   },
   {
    "id": "C08",
@@ -350,17 +350,17 @@
    "cekim": "a",
    "bas": 34.89,
    "bit": 40.26,
-   "film_bas": 162.91,
-   "film_bit": 168.28
+   "film_bas": 162.81,
+   "film_bit": 168.18
   },
   {
    "id": "C10",
    "bolum": "s03",
    "cekim": "a",
    "bas": 40.26,
-   "bit": 45.4,
-   "film_bas": 168.28,
-   "film_bit": 173.42
+   "bit": 45.36,
+   "film_bas": 168.18,
+   "film_bit": 173.28
   },
   {
    "id": "D01",
@@ -368,8 +368,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 3.15,
-   "film_bas": 173.42,
-   "film_bit": 176.57
+   "film_bas": 173.28,
+   "film_bit": 176.43
   },
   {
    "id": "D02",
@@ -377,8 +377,8 @@
    "cekim": "a",
    "bas": 3.15,
    "bit": 6.26,
-   "film_bas": 176.57,
-   "film_bit": 179.68
+   "film_bas": 176.43,
+   "film_bit": 179.54
   },
   {
    "id": "D03",
@@ -386,8 +386,8 @@
    "cekim": "a",
    "bas": 6.26,
    "bit": 11.69,
-   "film_bas": 179.68,
-   "film_bit": 185.11
+   "film_bas": 179.54,
+   "film_bit": 184.97
   },
   {
    "id": "D04",
@@ -395,8 +395,8 @@
    "cekim": "a",
    "bas": 11.69,
    "bit": 18.13,
-   "film_bas": 185.11,
-   "film_bit": 191.55
+   "film_bas": 184.97,
+   "film_bit": 191.41
   },
   {
    "id": "D05",
@@ -404,8 +404,8 @@
    "cekim": "a",
    "bas": 18.13,
    "bit": 23.24,
-   "film_bas": 191.55,
-   "film_bit": 196.66
+   "film_bas": 191.41,
+   "film_bit": 196.52
   },
   {
    "id": "D06",
@@ -413,8 +413,8 @@
    "cekim": "a",
    "bas": 23.24,
    "bit": 27.52,
-   "film_bas": 196.66,
-   "film_bit": 200.94
+   "film_bas": 196.52,
+   "film_bit": 200.8
   },
   {
    "id": "D07",
@@ -422,8 +422,8 @@
    "cekim": "a",
    "bas": 27.52,
    "bit": 33.91,
-   "film_bas": 200.94,
-   "film_bit": 207.33
+   "film_bas": 200.8,
+   "film_bit": 207.19
   },
   {
    "id": "D08",
@@ -431,17 +431,17 @@
    "cekim": "a",
    "bas": 33.91,
    "bit": 39.41,
-   "film_bas": 207.33,
-   "film_bit": 212.83
+   "film_bas": 207.19,
+   "film_bit": 212.69
   },
   {
    "id": "D09",
    "bolum": "s04",
    "cekim": "a",
    "bas": 39.41,
-   "bit": 42.45,
-   "film_bas": 212.83,
-   "film_bit": 215.87
+   "bit": 42.4,
+   "film_bas": 212.69,
+   "film_bit": 215.68
   },
   {
    "id": "E01",
@@ -449,8 +449,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 1.83,
-   "film_bas": 215.87,
-   "film_bit": 217.7
+   "film_bas": 215.68,
+   "film_bit": 217.51
   },
   {
    "id": "E02",
@@ -458,8 +458,8 @@
    "cekim": "a",
    "bas": 1.83,
    "bit": 7.69,
-   "film_bas": 217.7,
-   "film_bit": 223.56
+   "film_bas": 217.51,
+   "film_bit": 223.37
   },
   {
    "id": "E03",
@@ -467,8 +467,8 @@
    "cekim": "a",
    "bas": 7.69,
    "bit": 11.99,
-   "film_bas": 223.56,
-   "film_bit": 227.86
+   "film_bas": 223.37,
+   "film_bit": 227.67
   },
   {
    "id": "E04",
@@ -476,8 +476,8 @@
    "cekim": "a",
    "bas": 11.99,
    "bit": 16.45,
-   "film_bas": 227.86,
-   "film_bit": 232.32
+   "film_bas": 227.67,
+   "film_bit": 232.13
   },
   {
    "id": "E05",
@@ -485,8 +485,8 @@
    "cekim": "a",
    "bas": 16.45,
    "bit": 22.7,
-   "film_bas": 232.32,
-   "film_bit": 238.57
+   "film_bas": 232.13,
+   "film_bit": 238.38
   },
   {
    "id": "E06",
@@ -494,8 +494,8 @@
    "cekim": "a",
    "bas": 22.7,
    "bit": 26.48,
-   "film_bas": 238.57,
-   "film_bit": 242.35
+   "film_bas": 238.38,
+   "film_bit": 242.16
   },
   {
    "id": "E07",
@@ -503,17 +503,17 @@
    "cekim": "a",
    "bas": 26.48,
    "bit": 31.56,
-   "film_bas": 242.35,
-   "film_bit": 247.43
+   "film_bas": 242.16,
+   "film_bit": 247.24
   },
   {
    "id": "E08",
    "bolum": "s05",
    "cekim": "a",
    "bas": 31.56,
-   "bit": 34.19,
-   "film_bas": 247.43,
-   "film_bit": 250.06
+   "bit": 34.16,
+   "film_bas": 247.24,
+   "film_bit": 249.84
   },
   {
    "id": "F01",
@@ -521,8 +521,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 6.09,
-   "film_bas": 250.06,
-   "film_bit": 256.15
+   "film_bas": 249.84,
+   "film_bit": 255.93
   },
   {
    "id": "F02",
@@ -530,8 +530,8 @@
    "cekim": "a",
    "bas": 6.09,
    "bit": 15.86,
-   "film_bas": 256.15,
-   "film_bit": 265.92
+   "film_bas": 255.93,
+   "film_bit": 265.7
   },
   {
    "id": "F03",
@@ -539,8 +539,8 @@
    "cekim": "a",
    "bas": 15.86,
    "bit": 20.24,
-   "film_bas": 265.92,
-   "film_bit": 270.3
+   "film_bas": 265.7,
+   "film_bit": 270.08
   },
   {
    "id": "F04",
@@ -548,8 +548,8 @@
    "cekim": "a",
    "bas": 20.24,
    "bit": 26.8,
-   "film_bas": 270.3,
-   "film_bit": 276.86
+   "film_bas": 270.08,
+   "film_bit": 276.64
   },
   {
    "id": "F05",
@@ -557,17 +557,17 @@
    "cekim": "a",
    "bas": 26.8,
    "bit": 28.02,
-   "film_bas": 276.86,
-   "film_bit": 278.08
+   "film_bas": 276.64,
+   "film_bit": 277.86
   },
   {
    "id": "F06",
    "bolum": "s06",
    "cekim": "a",
    "bas": 28.02,
-   "bit": 32.29,
-   "film_bas": 278.08,
-   "film_bit": 282.35
+   "bit": 32.24,
+   "film_bas": 277.86,
+   "film_bit": 282.08
   },
   {
    "id": "G01",
@@ -575,8 +575,8 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 2.44,
-   "film_bas": 282.35,
-   "film_bit": 284.79
+   "film_bas": 282.08,
+   "film_bit": 284.52
   },
   {
    "id": "G02",
@@ -584,8 +584,8 @@
    "cekim": "b",
    "bas": 2.44,
    "bit": 10.82,
-   "film_bas": 284.79,
-   "film_bit": 293.17
+   "film_bas": 284.52,
+   "film_bit": 292.9
   },
   {
    "id": "G03",
@@ -593,8 +593,8 @@
    "cekim": "b",
    "bas": 10.82,
    "bit": 14.97,
-   "film_bas": 293.17,
-   "film_bit": 297.32
+   "film_bas": 292.9,
+   "film_bit": 297.05
   },
   {
    "id": "G04",
@@ -602,8 +602,8 @@
    "cekim": "b",
    "bas": 14.97,
    "bit": 20.7,
-   "film_bas": 297.32,
-   "film_bit": 303.05
+   "film_bas": 297.05,
+   "film_bit": 302.78
   },
   {
    "id": "G05",
@@ -611,8 +611,8 @@
    "cekim": "b",
    "bas": 20.7,
    "bit": 26.98,
-   "film_bas": 303.05,
-   "film_bit": 309.33
+   "film_bas": 302.78,
+   "film_bit": 309.06
   },
   {
    "id": "G06",
@@ -620,8 +620,8 @@
    "cekim": "b",
    "bas": 26.98,
    "bit": 31.86,
-   "film_bas": 309.33,
-   "film_bit": 314.21
+   "film_bas": 309.06,
+   "film_bit": 313.94
   },
   {
    "id": "G07",
@@ -629,8 +629,8 @@
    "cekim": "b",
    "bas": 31.86,
    "bit": 36.44,
-   "film_bas": 314.21,
-   "film_bit": 318.79
+   "film_bas": 313.94,
+   "film_bit": 318.52
   },
   {
    "id": "G08",
@@ -638,8 +638,8 @@
    "cekim": "b",
    "bas": 36.44,
    "bit": 41.84,
-   "film_bas": 318.79,
-   "film_bit": 324.19
+   "film_bas": 318.52,
+   "film_bit": 323.92
   },
   {
    "id": "G09",
@@ -647,8 +647,8 @@
    "cekim": "b",
    "bas": 41.84,
    "bit": 48.36,
-   "film_bas": 324.19,
-   "film_bit": 330.71
+   "film_bas": 323.92,
+   "film_bit": 330.44
   },
   {
    "id": "G09b",
@@ -656,8 +656,8 @@
    "cekim": "b",
    "bas": 48.36,
    "bit": 55.49,
-   "film_bas": 330.71,
-   "film_bit": 337.84
+   "film_bas": 330.44,
+   "film_bit": 337.57
   },
   {
    "id": "G09c",
@@ -665,8 +665,8 @@
    "cekim": "b",
    "bas": 55.49,
    "bit": 59.95,
-   "film_bas": 337.84,
-   "film_bit": 342.3
+   "film_bas": 337.57,
+   "film_bit": 342.03
   },
   {
    "id": "G09d",
@@ -674,8 +674,8 @@
    "cekim": "b",
    "bas": 59.95,
    "bit": 64.36,
-   "film_bas": 342.3,
-   "film_bit": 346.71
+   "film_bas": 342.03,
+   "film_bit": 346.44
   },
   {
    "id": "G10",
@@ -683,8 +683,8 @@
    "cekim": "b",
    "bas": 64.36,
    "bit": 69.07,
-   "film_bas": 346.71,
-   "film_bit": 351.42
+   "film_bas": 346.44,
+   "film_bit": 351.15
   },
   {
    "id": "G11",
@@ -692,8 +692,8 @@
    "cekim": "b",
    "bas": 69.07,
    "bit": 72.14,
-   "film_bas": 351.42,
-   "film_bit": 354.49
+   "film_bas": 351.15,
+   "film_bit": 354.22
   },
   {
    "id": "G12",
@@ -701,17 +701,17 @@
    "cekim": "b",
    "bas": 72.14,
    "bit": 78.94,
-   "film_bas": 354.49,
-   "film_bit": 361.29
+   "film_bas": 354.22,
+   "film_bit": 361.02
   },
   {
    "id": "G13",
    "bolum": "s07",
    "cekim": "b",
    "bas": 78.94,
-   "bit": 83.88,
-   "film_bas": 361.29,
-   "film_bit": 366.23
+   "bit": 83.84,
+   "film_bas": 361.02,
+   "film_bit": 365.92
   },
   {
    "id": "H01",
@@ -719,8 +719,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 1.69,
-   "film_bas": 366.23,
-   "film_bit": 367.92
+   "film_bas": 365.92,
+   "film_bit": 367.61
   },
   {
    "id": "H02",
@@ -728,8 +728,8 @@
    "cekim": "a",
    "bas": 1.69,
    "bit": 9.92,
-   "film_bas": 367.92,
-   "film_bit": 376.15
+   "film_bas": 367.61,
+   "film_bit": 375.84
   },
   {
    "id": "H03",
@@ -737,8 +737,8 @@
    "cekim": "a",
    "bas": 9.92,
    "bit": 17.32,
-   "film_bas": 376.15,
-   "film_bit": 383.55
+   "film_bas": 375.84,
+   "film_bit": 383.24
   },
   {
    "id": "H04",
@@ -746,8 +746,8 @@
    "cekim": "a",
    "bas": 17.32,
    "bit": 23.29,
-   "film_bas": 383.55,
-   "film_bit": 389.52
+   "film_bas": 383.24,
+   "film_bit": 389.21
   },
   {
    "id": "H05",
@@ -755,8 +755,8 @@
    "cekim": "a",
    "bas": 23.29,
    "bit": 26.82,
-   "film_bas": 389.52,
-   "film_bit": 393.05
+   "film_bas": 389.21,
+   "film_bit": 392.74
   },
   {
    "id": "H06",
@@ -764,8 +764,8 @@
    "cekim": "a",
    "bas": 26.82,
    "bit": 35.37,
-   "film_bas": 393.05,
-   "film_bit": 401.6
+   "film_bas": 392.74,
+   "film_bit": 401.29
   },
   {
    "id": "H07",
@@ -773,8 +773,8 @@
    "cekim": "a",
    "bas": 35.37,
    "bit": 39.88,
-   "film_bas": 401.6,
-   "film_bit": 406.11
+   "film_bas": 401.29,
+   "film_bit": 405.8
   },
   {
    "id": "H08",
@@ -782,8 +782,8 @@
    "cekim": "a",
    "bas": 39.88,
    "bit": 40.78,
-   "film_bas": 406.11,
-   "film_bit": 407.01
+   "film_bas": 405.8,
+   "film_bit": 406.7
   },
   {
    "id": "H09",
@@ -791,8 +791,8 @@
    "cekim": "a",
    "bas": 40.78,
    "bit": 45.65,
-   "film_bas": 407.01,
-   "film_bit": 411.88
+   "film_bas": 406.7,
+   "film_bit": 411.57
   },
   {
    "id": "H10",
@@ -800,8 +800,8 @@
    "cekim": "a",
    "bas": 45.65,
    "bit": 49.41,
-   "film_bas": 411.88,
-   "film_bit": 415.64
+   "film_bas": 411.57,
+   "film_bit": 415.33
   },
   {
    "id": "H11",
@@ -809,8 +809,8 @@
    "cekim": "a",
    "bas": 49.41,
    "bit": 54.23,
-   "film_bas": 415.64,
-   "film_bit": 420.46
+   "film_bas": 415.33,
+   "film_bit": 420.15
   },
   {
    "id": "H15",
@@ -818,8 +818,8 @@
    "cekim": "a",
    "bas": 54.23,
    "bit": 61.06,
-   "film_bas": 420.46,
-   "film_bit": 427.29
+   "film_bas": 420.15,
+   "film_bit": 426.98
   },
   {
    "id": "H16",
@@ -827,8 +827,8 @@
    "cekim": "a",
    "bas": 61.06,
    "bit": 65.91,
-   "film_bas": 427.29,
-   "film_bit": 432.14
+   "film_bas": 426.98,
+   "film_bit": 431.83
   },
   {
    "id": "H17",
@@ -836,8 +836,8 @@
    "cekim": "a",
    "bas": 65.91,
    "bit": 70.67,
-   "film_bas": 432.14,
-   "film_bit": 436.9
+   "film_bas": 431.83,
+   "film_bit": 436.59
   },
   {
    "id": "H18",
@@ -845,8 +845,8 @@
    "cekim": "a",
    "bas": 70.67,
    "bit": 75.1,
-   "film_bas": 436.9,
-   "film_bit": 441.33
+   "film_bas": 436.59,
+   "film_bit": 441.02
   },
   {
    "id": "H19",
@@ -854,35 +854,35 @@
    "cekim": "a",
    "bas": 75.1,
    "bit": 85.49,
-   "film_bas": 441.33,
-   "film_bit": 451.72
+   "film_bas": 441.02,
+   "film_bit": 451.41
   },
   {
    "id": "H20",
    "bolum": "s08",
    "cekim": "a",
    "bas": 85.49,
-   "bit": 86.44,
-   "film_bas": 451.72,
-   "film_bit": 452.67
+   "bit": 87.48,
+   "film_bas": 451.41,
+   "film_bit": 453.4
   },
   {
    "id": "H20b",
    "bolum": "s08",
    "cekim": "a",
-   "bas": 86.44,
-   "bit": 89.17,
-   "film_bas": 452.67,
-   "film_bit": 455.4
+   "bas": 87.48,
+   "bit": 91.18,
+   "film_bas": 453.4,
+   "film_bit": 457.1
   },
   {
    "id": "H20c",
    "bolum": "s08",
    "cekim": "a",
-   "bas": 89.17,
+   "bas": 91.18,
    "bit": 94.82,
-   "film_bas": 455.4,
-   "film_bit": 461.05
+   "film_bas": 457.1,
+   "film_bit": 460.74
   },
   {
    "id": "H21",
@@ -890,8 +890,8 @@
    "cekim": "a",
    "bas": 94.82,
    "bit": 99.8,
-   "film_bas": 461.05,
-   "film_bit": 466.03
+   "film_bas": 460.74,
+   "film_bit": 465.72
   },
   {
    "id": "H22",
@@ -899,8 +899,8 @@
    "cekim": "a",
    "bas": 99.8,
    "bit": 102.44,
-   "film_bas": 466.03,
-   "film_bit": 468.67
+   "film_bas": 465.72,
+   "film_bit": 468.36
   },
   {
    "id": "H23",
@@ -908,8 +908,8 @@
    "cekim": "a",
    "bas": 102.44,
    "bit": 105.48,
-   "film_bas": 468.67,
-   "film_bit": 471.71
+   "film_bas": 468.36,
+   "film_bit": 471.4
   },
   {
    "id": "H24",
@@ -917,8 +917,8 @@
    "cekim": "a",
    "bas": 105.48,
    "bit": 107.36,
-   "film_bas": 471.71,
-   "film_bit": 473.59
+   "film_bas": 471.4,
+   "film_bit": 473.28
   },
   {
    "id": "H25",
@@ -926,17 +926,17 @@
    "cekim": "a",
    "bas": 107.36,
    "bit": 112.58,
-   "film_bas": 473.59,
-   "film_bit": 478.81
+   "film_bas": 473.28,
+   "film_bit": 478.5
   },
   {
    "id": "H26",
    "bolum": "s08",
    "cekim": "a",
    "bas": 112.58,
-   "bit": 116.92,
-   "film_bas": 478.81,
-   "film_bit": 483.15
+   "bit": 116.88,
+   "film_bas": 478.5,
+   "film_bit": 482.8
   },
   {
    "id": "I01",
@@ -944,8 +944,8 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 7.24,
-   "film_bas": 483.15,
-   "film_bit": 490.39
+   "film_bas": 482.8,
+   "film_bit": 490.04
   },
   {
    "id": "I03",
@@ -953,8 +953,8 @@
    "cekim": "b",
    "bas": 7.24,
    "bit": 12.63,
-   "film_bas": 490.39,
-   "film_bit": 495.78
+   "film_bas": 490.04,
+   "film_bit": 495.43
   },
   {
    "id": "I04",
@@ -962,8 +962,8 @@
    "cekim": "b",
    "bas": 12.63,
    "bit": 16.93,
-   "film_bas": 495.78,
-   "film_bit": 500.08
+   "film_bas": 495.43,
+   "film_bit": 499.73
   },
   {
    "id": "I05",
@@ -971,8 +971,8 @@
    "cekim": "b",
    "bas": 16.93,
    "bit": 24.71,
-   "film_bas": 500.08,
-   "film_bit": 507.86
+   "film_bas": 499.73,
+   "film_bit": 507.51
   },
   {
    "id": "I06",
@@ -980,8 +980,8 @@
    "cekim": "b",
    "bas": 24.71,
    "bit": 29.02,
-   "film_bas": 507.86,
-   "film_bit": 512.17
+   "film_bas": 507.51,
+   "film_bit": 511.82
   },
   {
    "id": "I07",
@@ -989,8 +989,8 @@
    "cekim": "b",
    "bas": 29.02,
    "bit": 31.24,
-   "film_bas": 512.17,
-   "film_bit": 514.39
+   "film_bas": 511.82,
+   "film_bit": 514.04
   },
   {
    "id": "I08",
@@ -998,35 +998,35 @@
    "cekim": "b",
    "bas": 31.24,
    "bit": 37.16,
-   "film_bas": 514.39,
-   "film_bit": 520.31
+   "film_bas": 514.04,
+   "film_bit": 519.96
   },
   {
    "id": "I09",
    "bolum": "s09",
    "cekim": "b",
    "bas": 37.16,
-   "bit": 43.62,
-   "film_bas": 520.31,
-   "film_bit": 526.77
+   "bit": 42.3,
+   "film_bas": 519.96,
+   "film_bit": 525.1
   },
   {
    "id": "I10",
    "bolum": "s09",
    "cekim": "b",
-   "bas": 43.62,
-   "bit": 46.07,
-   "film_bas": 526.77,
-   "film_bit": 529.22
+   "bas": 42.3,
+   "bit": 43.62,
+   "film_bas": 525.1,
+   "film_bit": 526.42
   },
   {
    "id": "I11",
    "bolum": "s09",
    "cekim": "b",
-   "bas": 46.07,
+   "bas": 43.62,
    "bit": 51.74,
-   "film_bas": 529.22,
-   "film_bit": 534.89
+   "film_bas": 526.42,
+   "film_bit": 534.54
   },
   {
    "id": "I12",
@@ -1034,8 +1034,8 @@
    "cekim": "b",
    "bas": 51.74,
    "bit": 57.99,
-   "film_bas": 534.89,
-   "film_bit": 541.14
+   "film_bas": 534.54,
+   "film_bit": 540.79
   },
   {
    "id": "I13",
@@ -1043,8 +1043,8 @@
    "cekim": "b",
    "bas": 57.99,
    "bit": 61.44,
-   "film_bas": 541.14,
-   "film_bit": 544.59
+   "film_bas": 540.79,
+   "film_bit": 544.24
   },
   {
    "id": "I14",
@@ -1052,17 +1052,17 @@
    "cekim": "b",
    "bas": 61.44,
    "bit": 65.49,
-   "film_bas": 544.59,
-   "film_bit": 548.64
+   "film_bas": 544.24,
+   "film_bit": 548.29
   },
   {
    "id": "I15",
    "bolum": "s09",
    "cekim": "b",
    "bas": 65.49,
-   "bit": 69.33,
-   "film_bas": 548.64,
-   "film_bit": 552.48
+   "bit": 69.28,
+   "film_bas": 548.29,
+   "film_bit": 552.08
   },
   {
    "id": "J01",
@@ -1070,8 +1070,8 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 5.2,
-   "film_bas": 552.48,
-   "film_bit": 557.68
+   "film_bas": 552.08,
+   "film_bit": 557.28
   },
   {
    "id": "J02",
@@ -1079,8 +1079,8 @@
    "cekim": "b",
    "bas": 5.2,
    "bit": 10.21,
-   "film_bas": 557.68,
-   "film_bit": 562.69
+   "film_bas": 557.28,
+   "film_bit": 562.29
   },
   {
    "id": "J03",
@@ -1088,8 +1088,8 @@
    "cekim": "b",
    "bas": 10.21,
    "bit": 15.31,
-   "film_bas": 562.69,
-   "film_bit": 567.79
+   "film_bas": 562.29,
+   "film_bit": 567.39
   },
   {
    "id": "J04",
@@ -1097,8 +1097,8 @@
    "cekim": "b",
    "bas": 15.31,
    "bit": 19.03,
-   "film_bas": 567.79,
-   "film_bit": 571.51
+   "film_bas": 567.39,
+   "film_bit": 571.11
   },
   {
    "id": "J05",
@@ -1106,8 +1106,8 @@
    "cekim": "b",
    "bas": 19.03,
    "bit": 20.75,
-   "film_bas": 571.51,
-   "film_bit": 573.23
+   "film_bas": 571.11,
+   "film_bit": 572.83
   },
   {
    "id": "J06",
@@ -1115,8 +1115,8 @@
    "cekim": "b",
    "bas": 20.75,
    "bit": 26.05,
-   "film_bas": 573.23,
-   "film_bit": 578.53
+   "film_bas": 572.83,
+   "film_bit": 578.13
   },
   {
    "id": "J09",
@@ -1124,8 +1124,8 @@
    "cekim": "b",
    "bas": 26.05,
    "bit": 30.26,
-   "film_bas": 578.53,
-   "film_bit": 582.74
+   "film_bas": 578.13,
+   "film_bit": 582.34
   },
   {
    "id": "J10",
@@ -1133,26 +1133,26 @@
    "cekim": "b",
    "bas": 30.26,
    "bit": 33.23,
-   "film_bas": 582.74,
-   "film_bit": 585.71
+   "film_bas": 582.34,
+   "film_bit": 585.31
   },
   {
    "id": "J11",
    "bolum": "s10",
    "cekim": "b",
    "bas": 33.23,
-   "bit": 38.24,
-   "film_bas": 585.71,
-   "film_bit": 590.72
+   "bit": 37.37,
+   "film_bas": 585.31,
+   "film_bit": 589.45
   },
   {
    "id": "J12",
    "bolum": "s10",
    "cekim": "b",
-   "bas": 38.24,
+   "bas": 37.37,
    "bit": 41.7,
-   "film_bas": 590.72,
-   "film_bit": 594.18
+   "film_bas": 589.45,
+   "film_bit": 593.78
   },
   {
    "id": "J13",
@@ -1160,17 +1160,17 @@
    "cekim": "b",
    "bas": 41.7,
    "bit": 44.84,
-   "film_bas": 594.18,
-   "film_bit": 597.32
+   "film_bas": 593.78,
+   "film_bit": 596.92
   },
   {
    "id": "J14",
    "bolum": "s10",
    "cekim": "b",
    "bas": 44.84,
-   "bit": 50.44,
-   "film_bas": 597.32,
-   "film_bit": 602.92
+   "bit": 50.4,
+   "film_bas": 596.92,
+   "film_bit": 602.48
   },
   {
    "id": "L01",
@@ -1178,8 +1178,8 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 5.28,
-   "film_bas": 602.92,
-   "film_bit": 608.2
+   "film_bas": 602.48,
+   "film_bit": 607.76
   },
   {
    "id": "L09",
@@ -1187,8 +1187,8 @@
    "cekim": "b",
    "bas": 5.28,
    "bit": 13.21,
-   "film_bas": 608.2,
-   "film_bit": 616.13
+   "film_bas": 607.76,
+   "film_bit": 615.69
   },
   {
    "id": "L10",
@@ -1196,8 +1196,8 @@
    "cekim": "b",
    "bas": 13.21,
    "bit": 16.83,
-   "film_bas": 616.13,
-   "film_bit": 619.75
+   "film_bas": 615.69,
+   "film_bit": 619.31
   },
   {
    "id": "L11",
@@ -1205,17 +1205,17 @@
    "cekim": "b",
    "bas": 16.83,
    "bit": 22.39,
-   "film_bas": 619.75,
-   "film_bit": 625.31
+   "film_bas": 619.31,
+   "film_bit": 624.87
   },
   {
    "id": "L12",
    "bolum": "s11",
    "cekim": "b",
    "bas": 22.39,
-   "bit": 26.28,
-   "film_bas": 625.31,
-   "film_bit": 629.2
+   "bit": 26.24,
+   "film_bas": 624.87,
+   "film_bit": 628.72
   },
   {
    "id": "M01",
@@ -1223,8 +1223,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 7.73,
-   "film_bas": 629.2,
-   "film_bit": 636.93
+   "film_bas": 628.72,
+   "film_bit": 636.45
   },
   {
    "id": "M02",
@@ -1232,8 +1232,8 @@
    "cekim": "a",
    "bas": 7.73,
    "bit": 13.65,
-   "film_bas": 636.93,
-   "film_bit": 642.85
+   "film_bas": 636.45,
+   "film_bit": 642.37
   },
   {
    "id": "M03",
@@ -1241,8 +1241,8 @@
    "cekim": "a",
    "bas": 13.65,
    "bit": 17.78,
-   "film_bas": 642.85,
-   "film_bit": 646.98
+   "film_bas": 642.37,
+   "film_bit": 646.5
   },
   {
    "id": "M04",
@@ -1250,8 +1250,8 @@
    "cekim": "a",
    "bas": 17.78,
    "bit": 21.86,
-   "film_bas": 646.98,
-   "film_bit": 651.06
+   "film_bas": 646.5,
+   "film_bit": 650.58
   },
   {
    "id": "M05",
@@ -1259,8 +1259,8 @@
    "cekim": "a",
    "bas": 21.86,
    "bit": 26.0,
-   "film_bas": 651.06,
-   "film_bit": 655.2
+   "film_bas": 650.58,
+   "film_bit": 654.72
   },
   {
    "id": "M06",
@@ -1268,8 +1268,8 @@
    "cekim": "a",
    "bas": 26.0,
    "bit": 32.93,
-   "film_bas": 655.2,
-   "film_bit": 662.13
+   "film_bas": 654.72,
+   "film_bit": 661.65
   },
   {
    "id": "M07",
@@ -1277,8 +1277,8 @@
    "cekim": "a",
    "bas": 32.93,
    "bit": 36.36,
-   "film_bas": 662.13,
-   "film_bit": 665.56
+   "film_bas": 661.65,
+   "film_bit": 665.08
   },
   {
    "id": "M08",
@@ -1286,8 +1286,8 @@
    "cekim": "a",
    "bas": 36.36,
    "bit": 43.41,
-   "film_bas": 665.56,
-   "film_bit": 672.61
+   "film_bas": 665.08,
+   "film_bit": 672.13
   },
   {
    "id": "M09",
@@ -1295,17 +1295,17 @@
    "cekim": "a",
    "bas": 43.41,
    "bit": 47.54,
-   "film_bas": 672.61,
-   "film_bit": 676.74
+   "film_bas": 672.13,
+   "film_bit": 676.26
   },
   {
    "id": "M10",
    "bolum": "s12",
    "cekim": "a",
    "bas": 47.54,
-   "bit": 50.6,
-   "film_bas": 676.74,
-   "film_bit": 679.8
+   "bit": 50.56,
+   "film_bas": 676.26,
+   "film_bit": 679.28
   },
   {
    "id": "N01",
@@ -1313,8 +1313,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 4.27,
-   "film_bas": 679.8,
-   "film_bit": 684.07
+   "film_bas": 679.28,
+   "film_bit": 683.55
   },
   {
    "id": "N02",
@@ -1322,8 +1322,8 @@
    "cekim": "a",
    "bas": 4.27,
    "bit": 13.37,
-   "film_bas": 684.07,
-   "film_bit": 693.17
+   "film_bas": 683.55,
+   "film_bit": 692.65
   },
   {
    "id": "N03",
@@ -1331,8 +1331,8 @@
    "cekim": "a",
    "bas": 13.37,
    "bit": 20.17,
-   "film_bas": 693.17,
-   "film_bit": 699.97
+   "film_bas": 692.65,
+   "film_bit": 699.45
   },
   {
    "id": "N04",
@@ -1340,8 +1340,8 @@
    "cekim": "a",
    "bas": 20.17,
    "bit": 28.42,
-   "film_bas": 699.97,
-   "film_bit": 708.22
+   "film_bas": 699.45,
+   "film_bit": 707.7
   },
   {
    "id": "N05",
@@ -1349,8 +1349,8 @@
    "cekim": "a",
    "bas": 28.42,
    "bit": 35.11,
-   "film_bas": 708.22,
-   "film_bit": 714.91
+   "film_bas": 707.7,
+   "film_bit": 714.39
   },
   {
    "id": "N06",
@@ -1358,8 +1358,8 @@
    "cekim": "a",
    "bas": 35.11,
    "bit": 41.87,
-   "film_bas": 714.91,
-   "film_bit": 721.67
+   "film_bas": 714.39,
+   "film_bit": 721.15
   },
   {
    "id": "N07",
@@ -1367,8 +1367,8 @@
    "cekim": "a",
    "bas": 41.87,
    "bit": 46.94,
-   "film_bas": 721.67,
-   "film_bit": 726.74
+   "film_bas": 721.15,
+   "film_bit": 726.22
   },
   {
    "id": "N08",
@@ -1376,8 +1376,8 @@
    "cekim": "a",
    "bas": 46.94,
    "bit": 51.26,
-   "film_bas": 726.74,
-   "film_bit": 731.06
+   "film_bas": 726.22,
+   "film_bit": 730.54
   },
   {
    "id": "N09",
@@ -1385,17 +1385,17 @@
    "cekim": "a",
    "bas": 51.26,
    "bit": 56.23,
-   "film_bas": 731.06,
-   "film_bit": 736.03
+   "film_bas": 730.54,
+   "film_bit": 735.51
   },
   {
    "id": "N10",
    "bolum": "s13",
    "cekim": "a",
    "bas": 56.23,
-   "bit": 58.2,
-   "film_bas": 736.03,
-   "film_bit": 738.0
+   "bit": 58.16,
+   "film_bas": 735.51,
+   "film_bit": 737.44
   },
   {
    "id": "P01",
@@ -1403,8 +1403,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 5.53,
-   "film_bas": 738.0,
-   "film_bit": 743.53
+   "film_bas": 737.44,
+   "film_bit": 742.97
   },
   {
    "id": "P02",
@@ -1412,8 +1412,8 @@
    "cekim": "a",
    "bas": 5.53,
    "bit": 9.55,
-   "film_bas": 743.53,
-   "film_bit": 747.55
+   "film_bas": 742.97,
+   "film_bit": 746.99
   },
   {
    "id": "P03",
@@ -1421,8 +1421,8 @@
    "cekim": "a",
    "bas": 9.55,
    "bit": 18.73,
-   "film_bas": 747.55,
-   "film_bit": 756.73
+   "film_bas": 746.99,
+   "film_bit": 756.17
   },
   {
    "id": "P04",
@@ -1430,8 +1430,8 @@
    "cekim": "a",
    "bas": 18.73,
    "bit": 22.47,
-   "film_bas": 756.73,
-   "film_bit": 760.47
+   "film_bas": 756.17,
+   "film_bit": 759.91
   },
   {
    "id": "P05",
@@ -1439,8 +1439,8 @@
    "cekim": "a",
    "bas": 22.47,
    "bit": 26.11,
-   "film_bas": 760.47,
-   "film_bit": 764.11
+   "film_bas": 759.91,
+   "film_bit": 763.55
   },
   {
    "id": "P06",
@@ -1448,8 +1448,8 @@
    "cekim": "a",
    "bas": 26.11,
    "bit": 34.25,
-   "film_bas": 764.11,
-   "film_bit": 772.25
+   "film_bas": 763.55,
+   "film_bit": 771.69
   },
   {
    "id": "P08",
@@ -1457,8 +1457,8 @@
    "cekim": "a",
    "bas": 34.25,
    "bit": 37.81,
-   "film_bas": 772.25,
-   "film_bit": 775.81
+   "film_bas": 771.69,
+   "film_bit": 775.25
   },
   {
    "id": "P09",
@@ -1466,8 +1466,8 @@
    "cekim": "a",
    "bas": 37.81,
    "bit": 39.4,
-   "film_bas": 775.81,
-   "film_bit": 777.4
+   "film_bas": 775.25,
+   "film_bit": 776.84
   },
   {
    "id": "P10",
@@ -1475,8 +1475,8 @@
    "cekim": "a",
    "bas": 39.4,
    "bit": 43.51,
-   "film_bas": 777.4,
-   "film_bit": 781.51
+   "film_bas": 776.84,
+   "film_bit": 780.95
   },
   {
    "id": "P11",
@@ -1484,8 +1484,8 @@
    "cekim": "a",
    "bas": 43.51,
    "bit": 53.23,
-   "film_bas": 781.51,
-   "film_bit": 791.23
+   "film_bas": 780.95,
+   "film_bit": 790.67
   },
   {
    "id": "P12",
@@ -1493,8 +1493,8 @@
    "cekim": "a",
    "bas": 53.23,
    "bit": 55.11,
-   "film_bas": 791.23,
-   "film_bit": 793.11
+   "film_bas": 790.67,
+   "film_bit": 792.55
   },
   {
    "id": "P13",
@@ -1502,8 +1502,8 @@
    "cekim": "a",
    "bas": 55.11,
    "bit": 61.12,
-   "film_bas": 793.11,
-   "film_bit": 799.12
+   "film_bas": 792.55,
+   "film_bit": 798.56
   },
   {
    "id": "P14",
@@ -1511,17 +1511,17 @@
    "cekim": "a",
    "bas": 61.12,
    "bit": 65.43,
-   "film_bas": 799.12,
-   "film_bit": 803.43
+   "film_bas": 798.56,
+   "film_bit": 802.87
   },
   {
    "id": "P15",
    "bolum": "s14",
    "cekim": "a",
    "bas": 65.43,
-   "bit": 67.55,
-   "film_bas": 803.43,
-   "film_bit": 805.55
+   "bit": 67.52,
+   "film_bas": 802.87,
+   "film_bit": 804.96
   },
   {
    "id": "R01",
@@ -1529,8 +1529,8 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 7.68,
-   "film_bas": 805.55,
-   "film_bit": 813.23
+   "film_bas": 804.96,
+   "film_bit": 812.64
   },
   {
    "id": "R02",
@@ -1538,8 +1538,8 @@
    "cekim": "b",
    "bas": 7.68,
    "bit": 12.89,
-   "film_bas": 813.23,
-   "film_bit": 818.44
+   "film_bas": 812.64,
+   "film_bit": 817.85
   },
   {
    "id": "R03",
@@ -1547,8 +1547,8 @@
    "cekim": "b",
    "bas": 12.89,
    "bit": 16.46,
-   "film_bas": 818.44,
-   "film_bit": 822.01
+   "film_bas": 817.85,
+   "film_bit": 821.42
   },
   {
    "id": "R04",
@@ -1556,8 +1556,8 @@
    "cekim": "b",
    "bas": 16.46,
    "bit": 20.78,
-   "film_bas": 822.01,
-   "film_bit": 826.33
+   "film_bas": 821.42,
+   "film_bit": 825.74
   },
   {
    "id": "R05",
@@ -1565,8 +1565,8 @@
    "cekim": "b",
    "bas": 20.78,
    "bit": 24.62,
-   "film_bas": 826.33,
-   "film_bit": 830.17
+   "film_bas": 825.74,
+   "film_bit": 829.58
   },
   {
    "id": "R06",
@@ -1574,8 +1574,8 @@
    "cekim": "b",
    "bas": 24.62,
    "bit": 27.2,
-   "film_bas": 830.17,
-   "film_bit": 832.75
+   "film_bas": 829.58,
+   "film_bit": 832.16
   },
   {
    "id": "R07",
@@ -1583,8 +1583,8 @@
    "cekim": "b",
    "bas": 27.2,
    "bit": 31.06,
-   "film_bas": 832.75,
-   "film_bit": 836.61
+   "film_bas": 832.16,
+   "film_bit": 836.02
   },
   {
    "id": "R08",
@@ -1592,8 +1592,8 @@
    "cekim": "b",
    "bas": 31.06,
    "bit": 36.1,
-   "film_bas": 836.61,
-   "film_bit": 841.65
+   "film_bas": 836.02,
+   "film_bit": 841.06
   },
   {
    "id": "R09",
@@ -1601,8 +1601,8 @@
    "cekim": "b",
    "bas": 36.1,
    "bit": 38.18,
-   "film_bas": 841.65,
-   "film_bit": 843.73
+   "film_bas": 841.06,
+   "film_bit": 843.14
   },
   {
    "id": "R10",
@@ -1610,17 +1610,17 @@
    "cekim": "b",
    "bas": 38.18,
    "bit": 43.41,
-   "film_bas": 843.73,
-   "film_bit": 848.96
+   "film_bas": 843.14,
+   "film_bit": 848.37
   },
   {
    "id": "R11",
    "bolum": "s15",
    "cekim": "b",
    "bas": 43.41,
-   "bit": 45.64,
-   "film_bas": 848.96,
-   "film_bit": 851.19
+   "bit": 45.6,
+   "film_bas": 848.37,
+   "film_bit": 850.56
   },
   {
    "id": "S01",
@@ -1628,8 +1628,8 @@
    "cekim": "a",
    "bas": 0.0,
    "bit": 5.29,
-   "film_bas": 851.19,
-   "film_bit": 856.48
+   "film_bas": 850.56,
+   "film_bit": 855.85
   },
   {
    "id": "S03",
@@ -1637,8 +1637,8 @@
    "cekim": "a",
    "bas": 5.29,
    "bit": 11.15,
-   "film_bas": 856.48,
-   "film_bit": 862.34
+   "film_bas": 855.85,
+   "film_bit": 861.71
   },
   {
    "id": "S06",
@@ -1646,8 +1646,8 @@
    "cekim": "a",
    "bas": 11.15,
    "bit": 13.46,
-   "film_bas": 862.34,
-   "film_bit": 864.65
+   "film_bas": 861.71,
+   "film_bit": 864.02
   },
   {
    "id": "S07",
@@ -1655,8 +1655,8 @@
    "cekim": "a",
    "bas": 13.46,
    "bit": 17.44,
-   "film_bas": 864.65,
-   "film_bit": 868.63
+   "film_bas": 864.02,
+   "film_bit": 868.0
   },
   {
    "id": "S08",
@@ -1664,8 +1664,8 @@
    "cekim": "a",
    "bas": 17.44,
    "bit": 20.52,
-   "film_bas": 868.63,
-   "film_bit": 871.71
+   "film_bas": 868.0,
+   "film_bit": 871.08
   },
   {
    "id": "S09",
@@ -1673,8 +1673,8 @@
    "cekim": "a",
    "bas": 20.52,
    "bit": 24.71,
-   "film_bas": 871.71,
-   "film_bit": 875.9
+   "film_bas": 871.08,
+   "film_bit": 875.27
   },
   {
    "id": "S10",
@@ -1682,8 +1682,8 @@
    "cekim": "a",
    "bas": 24.71,
    "bit": 34.22,
-   "film_bas": 875.9,
-   "film_bit": 885.41
+   "film_bas": 875.27,
+   "film_bit": 884.78
   },
   {
    "id": "S11",
@@ -1691,8 +1691,8 @@
    "cekim": "a",
    "bas": 34.22,
    "bit": 36.02,
-   "film_bas": 885.41,
-   "film_bit": 887.21
+   "film_bas": 884.78,
+   "film_bit": 886.58
   },
   {
    "id": "S11b",
@@ -1700,8 +1700,8 @@
    "cekim": "a",
    "bas": 36.02,
    "bit": 37.87,
-   "film_bas": 887.21,
-   "film_bit": 889.06
+   "film_bas": 886.58,
+   "film_bit": 888.43
   },
   {
    "id": "S14",
@@ -1709,8 +1709,8 @@
    "cekim": "a",
    "bas": 37.87,
    "bit": 41.05,
-   "film_bas": 889.06,
-   "film_bit": 892.24
+   "film_bas": 888.43,
+   "film_bit": 891.61
   },
   {
    "id": "S18",
@@ -1718,8 +1718,8 @@
    "cekim": "a",
    "bas": 41.05,
    "bit": 45.74,
-   "film_bas": 892.24,
-   "film_bit": 896.93
+   "film_bas": 891.61,
+   "film_bit": 896.3
   },
   {
    "id": "S19",
@@ -1727,8 +1727,8 @@
    "cekim": "a",
    "bas": 45.74,
    "bit": 50.06,
-   "film_bas": 896.93,
-   "film_bit": 901.25
+   "film_bas": 896.3,
+   "film_bit": 900.62
   },
   {
    "id": "S20",
@@ -1736,8 +1736,8 @@
    "cekim": "a",
    "bas": 50.06,
    "bit": 54.75,
-   "film_bas": 901.25,
-   "film_bit": 905.94
+   "film_bas": 900.62,
+   "film_bit": 905.31
   },
   {
    "id": "S21",
@@ -1745,17 +1745,17 @@
    "cekim": "a",
    "bas": 54.75,
    "bit": 57.33,
-   "film_bas": 905.94,
-   "film_bit": 908.52
+   "film_bas": 905.31,
+   "film_bit": 907.89
   },
   {
    "id": "S22",
    "bolum": "s16",
    "cekim": "a",
    "bas": 57.33,
-   "bit": 61.0,
-   "film_bas": 908.52,
-   "film_bit": 912.19
+   "bit": 60.96,
+   "film_bas": 907.89,
+   "film_bit": 911.52
   },
   {
    "id": "Z00",
@@ -1763,17 +1763,17 @@
    "cekim": "b",
    "bas": 0.0,
    "bit": 3.04,
-   "film_bas": 912.19,
-   "film_bit": 915.23
+   "film_bas": 911.52,
+   "film_bit": 914.56
   },
   {
    "id": "Z01",
    "bolum": "s17",
    "cekim": "b",
    "bas": 3.04,
-   "bit": 5.8,
-   "film_bas": 915.23,
-   "film_bit": 917.99
+   "bit": 5.76,
+   "film_bas": 914.56,
+   "film_bit": 917.28
   }
  ]
 }
