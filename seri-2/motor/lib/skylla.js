@@ -16,7 +16,7 @@ function skBoyun(c, kok, uc, kav, uz, t, o = {}) {
   for (const sg of [-1, 1]) { c.save(); c.rotate(sg * ag); c.beginPath(); c.moveTo(-18, 0); c.quadraticCurveTo(10, sg * 26, 64, sg * 6); c.lineTo(58, 0); c.closePath(); c.strokeStyle = o.kil || '#E2A870'; c.lineWidth = 5; c.stroke(); c.fillStyle = '#0E0907'; c.fill();
     c.strokeStyle = '#C9703F'; c.lineWidth = 2.2; c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(18 + k * 10, sg * 2); c.lineTo(22 + k * 10, sg * -5); } c.stroke(); c.restore(); } // çene + diş kazımaları
   c.strokeStyle = '#C9703F'; c.lineWidth = 2.6; c.beginPath(); c.moveTo(2, -10); c.quadraticCurveTo(12, -17, 22, -10); c.stroke(); // göz: kısık kazıma (nokta yok)
-  if (o.adam && kap > .6) { c.fillStyle = '#0E0907'; c.strokeStyle = o.kil || '#E2A870'; c.lineWidth = 3; c.save(); c.translate(46, 0); c.rotate(-a + .3 + Math.sin(t * 6 + i) * .25); // kapılan adam: çırpınan küçük siluet
+  if (o.adam && kap > .6) { c.fillStyle = '#0E0907'; c.strokeStyle = o.kil || '#E2A870'; c.lineWidth = 3; c.save(); c.translate(40, 0); c.rotate(PI / 2 + Math.sin(t * 9 + i * 2) * .45); // kapılan adam çenede ENİNE durur ve çırpınır (uçtan dikey sarkan beden asılma okundu: Neon, 17 Aralık)
     c.beginPath(); c.ellipse(0, 6, 9, 20, 0, 0, TAU); c.fill(); c.stroke(); c.beginPath(); c.arc(0, -20, 8, 0, TAU); c.fill(); c.stroke();
     c.lineWidth = 6; c.strokeStyle = '#0E0907'; c.beginPath(); c.moveTo(-6, 22); c.lineTo(-14 + Math.sin(t * 7 + i) * 6, 46); c.moveTo(6, 22); c.lineTo(14 + Math.cos(t * 7 + i) * 6, 46); c.moveTo(-7, -4); c.lineTo(-22, 8 + Math.sin(t * 8 + i) * 8); c.moveTo(7, -4); c.lineTo(22, 4 + Math.cos(t * 8 + i) * 8); c.stroke(); c.restore(); }
   c.restore(); return e;
@@ -26,8 +26,9 @@ function dzSkylla(c, kok, hedefler, t, o = {}) {
   const uz = o.uz ?? 1, kap = o.kap ?? 0, cek = o.cek ?? 0;
   const KAV = [[520, -150], [150, 220], [640, 40], [40, 330], [420, 260], [330, -60]], GEC = [0, .12, .05, .2, .09, .16]; // kavisler birbirinden uzak: tek demet (dokunaç, el) okunmasın
   hedefler.forEach((h, i) => { const u = Math.max(0, Math.min(1, (uz - GEC[i]) / (1 - GEC[i]))), kk = [kok[0] + (i % 3 - 1) * 44, kok[1] + (i % 2) * 54 - 20];
-    const uc = [h[0] + (kk[0] - h[0]) * cek * .62, h[1] + (kk[1] - h[1]) * cek * .62 - Math.sin(cek * PI) * 60];
-    skBoyun(c, kk, uc, KAV[i], u, t, { i, kap, adam: true, w: 62 - i * 3, kil: o.kil }); });
+    if (cek > .96) return;                                                     // oyuğun içine çekildi: görünmez (12.256–257)
+    const uc = [h[0] + (kk[0] - h[0]) * cek, h[1] + (kk[1] - h[1]) * cek - Math.sin(cek * PI) * 60], kv = [KAV[i][0] * (1 - cek * .8), KAV[i][1] * (1 - cek * .8)];
+    skBoyun(c, kk, uc, kv, u, t, { i, kap, adam: true, w: 62 - i * 3, kil: o.kil }); });
 }
 // dzGirdap(c, x, y, rx, ry, t): Kharybdis
 function dzGirdap(c, x, y, rx, ry, t, o = {}) {
