@@ -1,0 +1,65 @@
+0 intro Son yıldız da söndü.
+2.25 intro Diyelim ki yıldızları geri getirdik.
+5.5 intro Onlara bakan insanlar da geri gelir mi?
+9.625 intro Asimov’un öyküsünde makinenin sorusu başka.
+13.5 intro Entropi artışı tersine çevrilebilir mi?
+17 paper Bense bu fotoğrafı çeken kişiyi düşünüyorum.
+21 back Arkasında iki kelime var. Sana göstereceğim.
+25 flip Fotoğrafı çevirince kıyıda bir çocuk görüyoruz.
+30 point Parmağını gökyüzüne uzatmış. Orada ne var?
+34 trail Parlak bir yıldız. Tam da çocuğun gösterdiği yerde.
+39 crop Peki çocuk kime gösteriyor?
+42 edge Kadrajın hemen dışında biri var. Fotoğrafı çeken kişi.
+47 book Bu fotoğrafı ben uydurdum. Bu kıyı sahnesi Asimov’un öyküsünde yok.
+53 page Ama bin dokuz yüz elli altıda yayımlanan Son Soru’yu okurken
+58 lens aklım hep o fotoğraf makinesinin arkasındaki insana gitti.
+63 sky Yıldızları geri getirebilsek, o da geri gelir mi?
+68 line Güneş’le Dünya arasındaki sıcaklık farkını mutfağa taşıyalım.
+73 cup Çay sıcak. Oda serin. Çay yavaş yavaş soğuyor.
+78 heat Enerjisi nereye gitti? Bir kısmı odayı ısıttı.
+83 pair Şimdi sıcak çayın yanına bir fincan soğuk su koyalım.
+88 motor Arada sıcaklık farkı varken bir ısı makinesi,
+92 turn sıcaktan soğuğa aktarılan ısının bir bölümünü işe çevirebilir.
+98 still Sıcaklıklar eşitlenince çark durur. Enerji hâlâ orada.
+103 entropy İkinci yasaya göre, yalıtılmış bir sistemin toplam entropisi azalmaz.
+109 galaxy Peki ya bütün evrende iş üretebileceğimiz hiçbir fark kalmazsa?
+115 cold Bu olası geleceğe ısıl ölüm diyoruz.
+119 dark Son yıldızın sönmesi, tek başına o anın geldiği anlamına gelmez.
+125 spread Evrenin genişlediğini gözlüyoruz. Sonunu kesin olarak bilmiyoruz.
+131 closed Peki, entropideki artışı bütün evrende tersine çevirebilir miyiz?
+137 print Bugün bildiğimiz bir yol yok. Asimov bu soruyu bir bilgisayara soruyor.
+143 pulse Kuşaklar değişiyor. Soru hep aynı.
+148 wait Cevabı bir saat bekleyebilirsiniz.
+152 clock Bir yıl da bekleyebilirsiniz.
+156 chair Peki, cevap siz öldükten sonra gelecekse?
+161 chair2 Belki de sandalyenizi çocuğunuza bırakırsınız.
+166 void Asimov’un öyküsünde son insan zihni de bilgisayarla birleşiyor.
+172 trace Makine çözümü bulduğunda, karşısında ayrı bir dinleyici kalmamış.
+178 spark Makine cevabını bir eylemle veriyor.
+182 burst Işık yeniden doğuyor.
+186 two Ben ilk okuyuşumda, demek ki başardık, diye düşündüm.
+191 divide Sonra o cümledeki biz kelimesine takıldım.
+195 photo Gelin, fotoğrafı bir daha çevirelim.
+199 one Çocuğun işaret ettiği yıldızı geri getirdim.
+203 empty Şimdi aynı kıyıya, başka bir çocuk koydum.
+207 other O da başını kaldırıp aynı yıldızı gördü.
+211 ask Verdiğim sözü tuttum mu?
+215 double Biraz daha zorlaştıralım. İki fotoğrafı ayırt edemiyorsunuz.
+221 match Çocukların yüzü, sesleri, hatta hatırladıkları yaz akşamı aynı.
+227 overlap Birine seslendiğinizde ikisi birden dönüp size bakıyor.
+232 select Hangisini almaya geldiniz?
+236 margin Bu, benim öyküye eklediğim soru. Bu iki fotoğraf da bana ait.
+242 bridge Onun finalinde yeni bir başlangıca yer var.
+247 gap O başlangıçla bizim aramızda nasıl bir bağ kurulacağıysa açık kalıyor.
+253 letter Belki de fotoğrafın arkasındaki yazıyı yanlış okudum.
+258 reveal Sana göstereceğim.
+261 parent Bunu, çocuğuna bir yıldız göstermek isteyen bir baba yazmış olabilir.
+267 child Ama ya o iki kelimeyi çocuk yazdıysa?
+272 return Ya yıllar sonra o kıyıya babasını götürmek istiyorsa?
+277 shore O zaman doğru yıldızı, doğru geceyi, doğru kıyıyı bulabilirsiniz.
+283 seat Yine de yanınızda bir kişilik boş yer kalabilir.
+288 final Yarın gökyüzünde hiç görmediğiniz bir ışık belirse,
+293 last ilk kime göstermek isterdiniz?
+298 notes -
+304 credits -
+310 end -

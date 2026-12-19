@@ -1,0 +1,293 @@
+1
+00:00:00,120 --> 00:00:01,470
+Son yıldız da söndü.
+
+2
+00:00:02,040 --> 00:00:04,310
+Diyelim ki yıldızları geri getirdik.
+
+3
+00:00:04,760 --> 00:00:06,830
+Onlara bakan insanlar da geri gelir mi?
+
+4
+00:00:07,440 --> 00:00:10,270
+Asimov’un öyküsünde
+makinenin sorusu başka.
+
+5
+00:00:10,720 --> 00:00:13,270
+Entropi artışı tersine çevrilebilir mi?
+
+6
+00:00:13,780 --> 00:00:16,330
+Bense bu fotoğrafı çeken
+kişiyi düşünüyorum.
+
+7
+00:00:16,700 --> 00:00:19,570
+Arkasında iki kelime var.
+Sana göstereceğim.
+
+8
+00:00:20,020 --> 00:00:22,810
+Fotoğrafı çevirince kıyıda
+bir çocuk görüyoruz.
+
+9
+00:00:23,080 --> 00:00:25,890
+Parmağını gökyüzüne
+uzatmış. Orada ne var?
+
+10
+00:00:26,240 --> 00:00:29,830
+Parlak bir yıldız. Tam da
+çocuğun gösterdiği yerde.
+
+11
+00:00:30,180 --> 00:00:32,030
+Peki çocuk kime gösteriyor?
+
+12
+00:00:32,460 --> 00:00:36,090
+Kadrajın hemen dışında biri
+var. Fotoğrafı çeken kişi.
+
+13
+00:00:36,560 --> 00:00:40,970
+Bu fotoğrafı ben uydurdum. Bu kıyı
+sahnesi Asimov’un öyküsünde yok.
+
+14
+00:00:41,280 --> 00:00:44,830
+Ama bin dokuz yüz elli altıda
+yayımlanan Son Soru’yu okurken
+
+15
+00:00:45,080 --> 00:00:48,330
+aklım hep o fotoğraf makinesinin
+arkasındaki insana gitti.
+
+16
+00:00:48,820 --> 00:00:51,790
+Yıldızları geri getirebilsek,
+o da geri gelir mi?
+
+17
+00:00:52,300 --> 00:00:55,910
+Güneş’le Dünya arasındaki sıcaklık
+farkını mutfağa taşıyalım.
+
+18
+00:00:56,240 --> 00:01:00,010
+Çay sıcak. Oda serin.
+Çay yavaş yavaş soğuyor.
+
+19
+00:01:00,320 --> 00:01:03,490
+Enerjisi nereye gitti?
+Bir kısmı odayı ısıttı.
+
+20
+00:01:03,860 --> 00:01:07,170
+Şimdi sıcak çayın yanına
+bir fincan soğuk su koyalım.
+
+21
+00:01:07,560 --> 00:01:10,370
+Arada sıcaklık farkı
+varken bir ısı makinesi,
+
+22
+00:01:10,540 --> 00:01:14,050
+sıcaktan soğuğa aktarılan ısının
+bir bölümünü işe çevirebilir.
+
+23
+00:01:14,400 --> 00:01:18,670
+Sıcaklıklar eşitlenince çark
+durur. Enerji hâlâ orada.
+
+24
+00:01:19,080 --> 00:01:23,290
+İkinci yasaya göre, yalıtılmış bir
+sistemin toplam entropisi azalmaz.
+
+25
+00:01:23,620 --> 00:01:27,810
+Peki ya bütün evrende iş
+üretebileceğimiz hiçbir fark kalmazsa?
+
+26
+00:01:28,260 --> 00:01:30,890
+Bu olası geleceğe ısıl ölüm diyoruz.
+
+27
+00:01:31,360 --> 00:01:35,470
+Son yıldızın sönmesi, tek başına
+o anın geldiği anlamına gelmez.
+
+28
+00:01:35,840 --> 00:01:39,710
+Evrenin genişlediğini gözlüyoruz.
+Sonunu kesin olarak bilmiyoruz.
+
+29
+00:01:40,040 --> 00:01:44,350
+Peki, entropideki artışı bütün
+evrende tersine çevirebilir miyiz?
+
+30
+00:01:44,720 --> 00:01:49,130
+Bugün bildiğimiz bir yol yok. Asimov
+bu soruyu bir bilgisayara soruyor.
+
+31
+00:01:49,360 --> 00:01:52,110
+Kuşaklar değişiyor. Soru hep aynı.
+
+32
+00:01:52,340 --> 00:01:54,390
+Cevabı bir saat bekleyebilirsiniz.
+
+33
+00:01:54,600 --> 00:01:56,070
+Bir yıl da bekleyebilirsiniz.
+
+34
+00:01:56,340 --> 00:01:59,130
+Peki, cevap siz öldükten
+sonra gelecekse?
+
+35
+00:01:59,480 --> 00:02:02,010
+Belki de sandalyenizi
+çocuğunuza bırakırsınız.
+
+36
+00:02:02,460 --> 00:02:06,430
+Asimov’un öyküsünde son insan
+zihni de bilgisayarla birleşiyor.
+
+37
+00:02:06,740 --> 00:02:10,570
+Makine çözümü bulduğunda,
+karşısında ayrı bir dinleyici kalmamış.
+
+38
+00:02:10,860 --> 00:02:13,450
+Makine cevabını bir eylemle veriyor.
+
+39
+00:02:13,760 --> 00:02:15,350
+Işık yeniden doğuyor.
+
+40
+00:02:15,660 --> 00:02:18,850
+Ben ilk okuyuşumda, demek
+ki başardık, diye düşündüm.
+
+41
+00:02:19,120 --> 00:02:21,930
+Sonra o cümledeki biz
+kelimesine takıldım.
+
+42
+00:02:22,220 --> 00:02:24,270
+Gelin, fotoğrafı bir daha çevirelim.
+
+43
+00:02:24,520 --> 00:02:26,910
+Çocuğun işaret ettiği
+yıldızı geri getirdim.
+
+44
+00:02:27,140 --> 00:02:29,910
+Şimdi aynı kıyıya,
+başka bir çocuk koydum.
+
+45
+00:02:30,120 --> 00:02:32,530
+O da başını kaldırıp
+aynı yıldızı gördü.
+
+46
+00:02:32,760 --> 00:02:34,070
+Verdiğim sözü tuttum mu?
+
+47
+00:02:34,400 --> 00:02:37,950
+Biraz daha zorlaştıralım. İki
+fotoğrafı ayırt edemiyorsunuz.
+
+48
+00:02:38,180 --> 00:02:42,810
+Çocukların yüzü, sesleri, hatta
+hatırladıkları yaz akşamı aynı.
+
+49
+00:02:43,040 --> 00:02:46,370
+Birine seslendiğinizde ikisi
+birden dönüp size bakıyor.
+
+50
+00:02:46,580 --> 00:02:48,030
+Hangisini almaya geldiniz?
+
+51
+00:02:48,400 --> 00:02:52,870
+Bu, benim öyküye eklediğim soru.
+Bu iki fotoğraf da bana ait.
+
+52
+00:02:52,940 --> 00:02:55,770
+Onun finalinde yeni
+bir başlangıca yer var.
+
+53
+00:02:56,280 --> 00:03:01,170
+O başlangıçla bizim aramızda nasıl
+bir bağ kurulacağıysa açık kalıyor.
+
+54
+00:03:01,680 --> 00:03:04,850
+Belki de fotoğrafın arkasındaki
+yazıyı yanlış okudum.
+
+55
+00:03:05,140 --> 00:03:06,210
+Sana göstereceğim.
+
+56
+00:03:06,600 --> 00:03:10,670
+Bunu, çocuğuna bir yıldız göstermek
+isteyen bir baba yazmış olabilir.
+
+57
+00:03:11,280 --> 00:03:14,230
+Ama ya o iki kelimeyi çocuk yazdıysa?
+
+58
+00:03:14,760 --> 00:03:18,430
+Ya yıllar sonra o kıyıya
+babasını götürmek istiyorsa?
+
+59
+00:03:18,940 --> 00:03:23,950
+O zaman doğru yıldızı, doğru geceyi,
+doğru kıyıyı bulabilirsiniz.
+
+60
+00:03:24,460 --> 00:03:27,730
+Yine de yanınızda bir
+kişilik boş yer kalabilir.
+
+61
+00:03:28,300 --> 00:03:31,710
+Yarın gökyüzünde hiç
+görmediğiniz bir ışık belirse,
+
+62
+00:03:32,080 --> 00:03:34,126
+ilk kime göstermek isterdiniz?
+
