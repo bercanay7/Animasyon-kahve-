@@ -16,7 +16,7 @@ Uzun videolar 18:00. Filozoflar serisinin yeni sesli hâlleri Studio'ya yüklend
 | 26 Aralık | Stanford | 2 Ocak |
 | 28 Aralık | Lale Çılgınlığı | 4 Ocak |
 | 30 Aralık | Theodora | 6 Ocak |
-| **1 Ocak** | **Odysseia** (17 Aralık akşamı kullanıcının kararı: 7 Ocak'tan öne çekildi; teslim 30 Aralık) | 8 Ocak |
+| **1 Ocak** | *(boş: Odysseia 22 Aralık'ta kullanıcı kararıyla durdu; sıradaki mitoloji belgeseli, günü pilottan sonra)* ~~Odysseia~~ (17 Aralık akşamı kullanıcının kararı: 7 Ocak'tan öne çekildi; teslim 30 Aralık) | 8 Ocak |
 | 3, 5, 7 Ocak… | iki günde bir düzen kalıcı; **bu günler için hazır video yok** (Çernobil tarihsiz yedekte) | |
 
 Çernobil tarihsiz yedekte. **Ölçüm (aynı gün, kullanıcının kararı): yalnız 7. gün; 48. saat ölçümü kalktı.** "Önceki videonun 48. saati yeni video yayına girmeden alınır" kuralı düştü. Aşağıdaki eski takvim metni tarih kaydı olarak duruyor.
