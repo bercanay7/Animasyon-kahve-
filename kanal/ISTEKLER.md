@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 22 Ara | Filozof videolarının paketlemesi sıkıntılı; kapaklara adam akıllı bir şey yapalım (kullanıcı) | yapılıyor | On yeni kapak tek seri düzeninde: `filozoflar/kapak_seri/OKU.md`. Kör testte beşte beş yeni kapak birinci. Studio'ya takılması kullanıcının onayını bekliyor |
 | 22 Ara | (Duete üzerinden, kullanıcının Allow'uyla) Çernobil 3 Ocak'ta yayınlansın | yapılıyor | Takvime işlendi, altyazı düzeltildi ve kullanıcıya gönderildi; kullanıcı dört Milliyet sayfasına bakacak (`cernobil/yayin.md`) |
 | 22 Ara | "Ama kurgu belgesel gibi olmasın" (kullanıcı; mitoloji filmi) | yapılıyor | Senaryo ve çekim planı buna göre değişti: anlatıcı bilgi vermez, bir şeyin peşindedir; ekranda künye yok; gerçek görseller geçişin içinde |
 | 22 Ara | Studio'ya erişimin varsa filozof serisinin verilerine bir daha bak, kurguya yardımı olur (kullanıcı) | bekliyor | Erişim var ama kapalı: Windsor.ai'de YouTube bağlı (elde tutma eğrisi dahil), ücretsiz plan tek hesaba izin verdiği için üç hesapla okuma durmuş; Supermetrics denemesi 14 Ekim'de bitmiş. Kullanıcı: "Duete söyle, Studio'ya girebiliyor." İstek Duete'ye gönderildi (eski sohbeti kapanmış; proje sohbeti session_01DiDBPAEA2afXo49bu6nPag), cevap merkeze gelecek. O zamana dek Sokrates 48. saat ve 11 videoluk karşılaştırma senaryoya işlendi |
