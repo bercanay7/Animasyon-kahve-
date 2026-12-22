@@ -3,8 +3,8 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle, böyle karışık gitmey
 
 | Adım | İş | Kapanma ölçüsü | Kim | Durum |
 |---|---|---|---|---|
-| **1. Duraklar** | Hangi hikâyeler girecek. Film uzun (15–20 dk), çok yere uğrar; her durak "hikâyeyi yolda kim değiştirdi?" sorusuna bir **kişi ya da an** ile cevap verir | Her durağın değiştireni ve değişen ayrıntısı kaynaklı; kullanıcının okuması eklendi | merkez + kaynak ajanı | **sürüyor** |
-| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | bekliyor |
+| **1. Duraklar** | Hangi hikâyeler girecek. Film uzun (15–20 dk), çok yere uğrar; her durak "hikâyeyi yolda kim değiştirdi?" sorusuna bir **kişi ya da an** ile cevap verir | Her durağın değiştireni ve değişen ayrıntısı kaynaklı; kullanıcının okuması eklendi | merkez + kaynak ajanı | **kapandı** (22 Aralık) |
+| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | **sürüyor** |
 | **3. Metin ve kurgu** | Kanca kapağın vaadine göre son hâlini alır; uzun senaryo; görselsiz taslak okuma; kör okuyucu + Neon; sıkan yer kesilir | İki okuyucu da "kapatmazdım" der | merkez | iskelet hazır (`senaryo.md`) |
 | **4. Ses** | Emrullah ile seslendirme | Kullanıcının kredi onayı; kulak denetimi | merkez | bekliyor |
 | **5. Görüntü** | Pilotun üslubuyla bölümler, sesin saatine göre | Kör denetim + Neon + bir tur daha | bölüm ajanları | pilot hazır |
@@ -15,10 +15,26 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle, böyle karışık gitmey
 **Din kararı kapandı (kullanıcı, 22 Aralık): "Nuh adı kalsın, dini hassasiyeti boşver."** Nuh ve Josafat bölümleri kalır; iki anlatı yan yana konur, metin bu yüzden yumuşatılmaz. Bu karar yalnız bu film içindir. Kalan sınır üslup değil doğruluk ve hukuk: kaynağın söylediği söylenir, alay ve hüküm yok (`kanal/HUKUK.md`), Tanrı ve peygamber yüzü çizilmez.
 
 ## Adımlara düşülen notlar
-- **1:** Aday duraklar: Pandora'nın küpü, Kırmızı Başlıklı Kız, Külkedisi, Tepegöz ile Polyphemos, Medusa. Hazır duraklar: aziz ve nokta, dönmeyen kuş, ekmekler, Orpheus ile İzanaki. Ülker (`ayrilan_ulker.md`) ancak soruya bağlanırsa döner.
 - **1:** Kullanıcının okuması: Gemini'ye yapıştıracağı soru verildi, cevabı beklenir; gelmezse `kanal/OKUMA_SESI.md` ile ilerlenir.
 - **2:** Başlıkta tanıdık bir ad ve çelişki (Sisifos ve iyi üç kapağın kalıbı). Josafat adı tanınmıyor; Pandora ve Kırmızı Başlıklı Kız tanınıyor. Kapakta yüz tercih edilir (kullanıcı, 16 Aralık).
 - **3:** Kanca kararı (`KANCA_VE_KURGU.md`) kapağın vaadi değişirse yeniden sınanır: ilk 5 saniye kapağı karşılar.
 - **3:** Studio dersi: 0:30–0:45'te bilgi değil olay; 40–60 sn'de bir kapanan olay.
 - **3:** Uzun film tutmayı bozmaz (10 video), ama Epiktetos 1:00–3:00 arasında 25 puan verdi: uzunluk yeni olaylarla gelir, açıklamayla değil.
 - **5:** Blender tablet serisi arka planda bitiyor; yeni görsel iş başlatılmaz.
+
+## Duraklar (1. adımın sonucu)
+Her durak aynı soruya başka bir **şüpheliyle** cevap verir; masumdan kasıtlıya, uzaktan yakına. Kaynaklar `DOGRULAMA.md`, `DOGRULAMA_2.md`.
+
+| # | Durak | Kim değiştirdi? | Kayıp / değişen | Süre |
+|---|---|---|---|---|
+| 1 | Pandora | dalgın bir bilgin: Erasmus, 1508, bir kelime | küp kutu olur; umut o sayfada yok | ~1:30 |
+| 2 | Hiç yaşamamış aziz | adsız bir yazıcı, bir nokta | ad değişir; beyaz fil düşer | ~1:45 |
+| 3 | Dönmeyen kuş, ekmekler | kimse görmedi | kırlangıç | ~2:20 |
+| 4 | Külkedisi | bile isteye: Grimm'ler, 1812'den 1819'a | bağışlama gider, güvercinler göz oyar | ~1:30 |
+| 5 | Kırmızı Başlıklı Kız | herkes: üç anlatım, üç son | kızı kim kurtardı | ~1:15 |
+| 6 | Tepegöz ile Polyphemos | iki yüz yıldır soruluyor, cevap yok | biri "Kimse" der, biri adını söyler | ~2:00 |
+| 7 | Medusa | hikâyesini anlatan, onu öldüren | kendi sesi | ~1:15 |
+| 8 | Bakma (Orpheus, İzanaki) | ben | kadının cümlesi | ~2:00 |
+| 9 | Son sayfa, "Bilenler bilmeyenlere anlatsın" | sen | izleyicinin bırakacağı parça | ~1:45 |
+
+Toplam ~16–18 dk, kanca dahil. **Ülker çıktı:** soruya bağlanmıyor. **7'den 8'e geçiş hazır:** Medusa'ya bakılmaz, sonra "Bakma". **Liste olma riski:** duraklar "şimdi de şuna bakalım" ile değil, "kim yaptı?" sorgusuyla bağlanır; 5. durak kısa tutulur ya da 4'ün içine girer (3. adımda karar).
