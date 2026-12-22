@@ -1,5 +1,7 @@
 # Hatırlatıcı görevleri
 
+> **22 Aralık 2026 (kullanıcının kararı): bütün yayın günü ve ölçüm hatırlatıcıları kapalı; günleri kullanıcı kendisi takip ediyor.** Aşağıdaki kurulum düzeni yalnız kullanıcı yeniden isterse geçerlidir. Görev dosyaları ölçüm sohbeti açılırken hâlâ kullanılır.
+
 Her dosya bir ölçüm görevidir. Zamanlanmış görev (hatırlatıcı) ana Zaman Kuryesi oturumuna gelir; o oturum dosyayı okur ve görevi **depoya bağlı yeni bir oturumda** başlatır:
 `create_session(source_url="https://github.com/bercanay7/Animasyon-kahve-", title=<dosyanın başlığı>, prompt=<dosyanın içeriği>)`, ardından kullanıcıya telefon bildirimi.
 
