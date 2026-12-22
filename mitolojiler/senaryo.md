@@ -1,4 +1,4 @@
-# Senaryo, onuncu sürüm: Dur, birini buldum (22 Aralık 2026, gece)
+# Senaryo, on birinci sürüm: Dur, birini buldum (22 Aralık 2026, gece)
 Kurgu `KURGU_SENTEZ.md`; olgu `OLGU_DENETIMI.md`, `DOGRULAMA.md`, `DOGRULAMA_2.md`. Yeni ip (taze okuyucunun önerisi): **kız her durakta bir şey söyleyecek olur, anlatıcı sözünü keser.** Son itiraf budur. Seslendirme yok. `##` bölüm, `*yıldızlı*` görüntü ve ses; geri kalan okunur.
 
 ## 0. Avcı gelmiyor
@@ -23,7 +23,8 @@ Yüz on beş yıl sonra basılan bir kitapta avcı var. Makasla onu oradan kesip
 
 Kız dışarıda.
 
-Ama onu kestiğim kitapta da bir Kırmızı Başlıklı Kız var. Orada şimdi avcı biçiminde bir boşluk duruyor. O kızı kim çıkaracak?
+Ama öteki kitapta da bir kız var. Onun avcısını ben kestim. O kızı kim çıkaracak?
+*Öteki sayfada avcı biçiminde boşluk.*
 
 ## 1. Kırlangıç
 
@@ -34,10 +35,12 @@ Kız karanlıkta elini uzatıyor. Tüy. Islak bir kanat.
 
 Seni de mi kurt yedi?
 
-Hayır, diyor kırlangıç. Beni yol bulmaya gönderdiler.
+Hayır, diyor kırlangıç. Ben kara arıyordum.
 *Işık. Pilot: gemi, su, sikke, tablet.*
 
-Doğru söylüyor. Kil bir tablette yazıyor. Bir gemi dağa oturmuş, aşağısı hep su. Gemideki adam çıkacak bir kara arıyor. Bir güvercin salıyor. Gidiyor, dönüyor. Bir kırlangıç salıyor. Gidiyor, dönüyor. Bir kuzgun salıyor.
+Doğru söylüyor. Gılgamış Destanı'nda yazıyor. Tufan olmuş, gemi bir dağa oturmuş. Gemideki adam kara bulsunlar diye kuş salıyor.
+
+Güvercin. Gidiyor, dönüyor. Kırlangıç. Gidiyor, dönüyor. Kuzgun.
 *Müzik durur. Yalnız kanat, sonra o da yok.*
 
 Kuzgun dönmüyor.
@@ -54,7 +57,8 @@ Belki bir çıkış bulur.
 
 Gidiyor. Dönüyor.
 
-Kız bir şey diyecek oluyor.
+Kız ağzını açıyor. Bir şey söyleyecek.
+*Yakın plan. Kızın ağzı açık. Bir saniye tam sessizlik.*
 
 Dur, diyorum. Birini buldum.
 
@@ -73,7 +77,7 @@ Umut küpte. Küpü alıp kızın yanına koyuyorum. Umut kıza bildiği tek şe
 Bekle.
 *Karanlık. Beş saniye. Kimse gelmez.*
 
-Kız bir şey diyecek oluyor.
+Kız yine ağzını açıyor.
 
 Dur, diyorum. Bu sefer buldum.
 
@@ -94,7 +98,7 @@ Onları geri çekiyorum.
 
 Kitabı hazırlayan iki kardeş nedenini yazmamış. Yardıma gelen, can da yakabiliyormuş.
 
-Kız bir şey diyecek oluyor.
+Kız bir şey söylemek istiyor.
 
 Biliyorum, diyorum. Can yakmayan birini bulacağım.
 
@@ -138,7 +142,7 @@ Kurttan korkmayacak biri. Canavar öldürmüş biri. Perseus.
 
 Onu bir sofrada buluyorum. Yemek bitmiş, şarap dolaşıyor. Medusa'nın başını nasıl kestiğini anlatıyor. Herkes ona bakıyor.
 
-Biri soruyor: Neden kardeşleri arasında yalnız onun saçında yılan vardı?
+Biri soruyor: Medusa'nın kız kardeşleri de vardı. Neden yalnız onun saçları yılandı?
 
 Çok güzel bir kızdı, diyor Perseus. En çok da saçları güzeldi. Bir tanrı ona saldırdı. Bir tanrıça da kızı cezalandırdı, saçlarını yılana çevirdi. Öyle derler.
 
@@ -150,7 +154,7 @@ Demek canavar, saldırıya uğramış bir kızmış. Peki bunu bize kim söylüy
 Medusa'ya soran olmamış.
 *Medusa'nın yüzü. Açık ağız. Üç saniye.*
 
-Bu sofrayı Romalı şair Ovidius kurmuş; kendi mi buldu, birinden mi duydu, bilmiyoruz. Daha eski bir şiirde Medusa'nın acısına iki kelime ayrılmış. Acılar çekti.
+Bu sofrayı Romalı şair Ovidius kurmuş; kendi mi buldu, birinden mi duydu, bilmiyoruz. Daha eski bir şiir, Medusa'nın başına geleni iki kelimeyle geçiyor. Acılar çekti.
 
 Ona bir cümle yazayım diyorum. Medusa ne derdi?
 *Boş kâğıt. Kalem yaklaşır, durur.*
@@ -165,14 +169,14 @@ Peki sen kime sordun, diyor kız.
 
 Az önce sana iki hikâye anlattım. Ne kadar benziyorlar dedim. Benzemeyen yeri kesmiştim.
 
-Bir daha anlatıyorum. Bu kez sessiz.
+Bir daha anlatıyorum. Bu kez ayak sesi yok.
 
 Orpheus'a bu şartı ölülerin kralı ile kraliçesi koyuyor. Japonya'da şartı koyan, kadının kendisi. Adı İzanami. Kapının ardından söylüyor.
 
 Bana bakma.
 *Sağ yarı ilk kez bütün ekranı kaplar.*
 
-İzanaki bekliyor. Bekliyor. Sonra tarağından bir diş kırıyor, yakıyor ve içeri giriyor.
+İzanaki bekliyor. Bekliyor. İçerisi karanlık. Tarağından bir diş kırıyor, mum gibi yakıyor ve giriyor.
 *Bir parmak ucu ışık.*
 
 Kadının bedeni çürümeye başlamış.
@@ -200,7 +204,7 @@ Ne diyecektin?
 Dışarı çıkmam lazım, diyor kız. Tuvaletim geldi.
 *Işık. Bir köy evi. Kurt başını kaldırır.*
 
-Bu cümleyi ben uydurmadım. Fransa'da bir köyde böyle anlatmışlar. Orada kurt kızı daha yutmamış.
+Bu cümleyi ben uydurmadım. Fransa'da bir köyde masalı böyle anlatmışlar. Onların masalında kurt kızı daha yutmamış.
 
 Kurt inanıyor. Kaçmasın diye ayağına yün bir ip bağlıyor.
 *Baştan beri ayağında duran ip.*
@@ -218,5 +222,5 @@ Bu masalda da avcı yok.
 
 Paris'teki sayfada şimdi kız biçiminde bir boşluk var.
 
-Bunu ben kesmedim. Makas hâlâ masada.
+Makas masada duruyor. Bunu ben kesmedim.
 *İp erik dalında. Kırlangıç gelir, dala konar. Ayak sesleri uzaklaşır. Kesme.*
