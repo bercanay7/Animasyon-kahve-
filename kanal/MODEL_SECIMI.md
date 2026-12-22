@@ -1,6 +1,17 @@
-# Alt işlerde model ve çaba seçimi (kullanıcının kuralı, 12 Aralık)
+# Hangi işe hangi model, hangi çaba
 
-Kural: zor, yaratıcı ya da kritik iş → Fable ya da Opus, yüksek çaba; rutin iş → düşük çaba. Fable limiti hızlı tükettiği için yalnız fark yaratacağı yerde (senaryo doruğu, sahne yönetimi, son izleyici okuması). Her seçim bir satır.
+**22 Aralık 2026 düzeni** (Opus 5.6 çıktı; kaynak: "Getting the most out of Opus 5.6", claude.dev). Çaba seviyeleri modeller arasında birebir karşılık gelmez: eski alışkanlık taşınmaz, orta ile başlanır, sonuç yetmezse yükseltilir. "En yüksek" her zaman en iyi değil; bir yapımcının kör denemesinde Extra High, Max'ten çok beğenildi.
+
+| İş | Başla | Neden |
+|---|---|---|
+| Sahne, motor, 3B, kapak, kareye bakıp düzeltme | Opus 5.6, orta; ana sahnede yüksek | çizim, ekran ve 3B en belirgin üstünlüğü |
+| Ölçüsü olan açık iş (render hızı, hizalama, araç) | Opus 5.6, orta | hedef ve ölçü verilir, yol açık bırakılır |
+| Taze göz eleştirisi | yeni alt ajan, Opus 5.6 orta + Neon (ses varsa) | işi yapan değil, yalnız kareler ve referans |
+| Senaryo doruğu, üç izleyicili son okuma | Fable 5.2, film başına en çok üç kez | izleyici gibi okuma; haftalık sınırı hızlı doluyor |
+| Günlerce gözetimsiz iş, çok ajan yönetimi | Fable 5.2 | rehberin önerisi; bizde merkez şimdilik Opus (kullanıcının kararı) |
+| Metin düzeltme, tarih güncelleme, dosya taşıma | düşük çaba | hızlıca gözle denetlenir |
+
+Aşağısı eski seçimlerin kaydıdır.
 
 | Tarih | İş | Model / çaba | Neden |
 |---|---|---|---|

@@ -4,7 +4,7 @@ description: Canvas animasyonunu kare kare MP4'e çevirme, deterministik zaman �
 ---
 # Render ve export
 
-**Mevcut dosyalara (render.js, animation.html, audio.py) dokunma.** Yeni işler `araclar/` altında.
+Kökteki `render.js`, `animation.html` ve `audio.py` bitmiş filmlerin kaynağı; değişirlerse eski videolar yeniden üretilemez. Yeni iş kendi klasöründe ya da `araclar/` altında.
 
 ## Sahne sözleşmesi
 Bir sahne HTML'i şunları sunar: `<canvas id="c">`, `window.ready` (Promise), `window.DUR`, `window.FPS`, `window.renderFrame(t)`, `window.renderFrameMB(t, n)`. `render(t)` YALNIZCA `t`'ye bağlı olmalı (Math.random, Date, performance.now yok → seed'li rastgele).
@@ -12,7 +12,7 @@ Referans: `araclar/ornek-sahne.html`.
 
 ## Render
 ```bash
-NODE_PATH=$(npm root -g) SIZE=1920x1080 node araclar/render-sahne.js araclar/ornek-sahne.html cikti.mp4
+SIZE=1920x1080 node araclar/render-sahne.js araclar/ornek-sahne.html cikti.mp4
 # env: AUDIO=ses.wav  MB_SAMPLES=8 (1=blur kapalı)  FRAMES=0,30,60 (yalnız PNG → frames/)
 ```
 Hızlı kontrol: önce `FRAMES=...` ile birkaç kare al, bak; sonra tam render.
@@ -30,7 +30,7 @@ Hızlı kontrol: önce `FRAMES=...` ile birkaç kare al, bak; sonra tam render.
 ## Sık hatalar
 Font yüklenmeden render (→ `document.fonts.load` + `ready` bekle, Türkçe test cümlesiyle: `AaİıŞşĞğÜüÖöÇç`); `toDataURL` için canvas CSS boyutu değil width/height attr belirler; alt-kare blur render süresini n kat artırır.
 
-## Deterministik sahne kuralı (zorunlu)
+## Deterministik sahne
 Sahnedeki her şey zamanın saf fonksiyonu: `Date.now`, seed'siz `Math.random`, `setTimeout/setInterval`, ağ çağrısı, `repeat:-1` yasak. Kare sırasından bağımsız olmalı. Test: aynı kareyi iki kez (ve sıra değiştirerek) al, PNG özetleri (`sha256sum`) eşit olmalı.
 
 ## Teslim öncesi QA
@@ -48,4 +48,4 @@ Sahnedeki her şey zamanın saf fonksiyonu: `Date.now`, seed'siz `Math.random`, 
 Kaynak fikirler: HyperFrames (Apache-2.0), claude-code-video-toolkit (MIT) — kendi cümlelerimizle.
 
 ## Not: bu repodaki iki render hattı
-Asıl üretim hattı kökteki `render.js` (4 paralel Chromium işçisi, parça kalıcılığı, `Q=`/`AUDIO=`/`SHORTS=` env'leri; bkz. `sisifos/README.md`, CLAUDE.md). `araclar/render-sahne.js` yalnızca **küçük/deneme sahneler** için bağımsız yardımcıdır; Sisifos/Orfeus tarzı filmler için kökteki `render.js` kullanılır. Bu skill'in QA ve deterministiklik kuralları ikisi için de geçerli.
+Asıl üretim hattı kökteki `render.js` (4 paralel Chromium işçisi, parça kalıcılığı, `Q=`/`AUDIO=`/`SHORTS=` env'leri; bkz. `sisifos/README.md`). 3B katman ve levha için Blender: `araclar/blender/README.md`. `araclar/render-sahne.js` yalnızca **küçük/deneme sahneler** için bağımsız yardımcıdır; Sisifos/Orfeus tarzı filmler için kökteki `render.js` kullanılır. Bu skill'in QA ve deterministiklik kuralları ikisi için de geçerli.

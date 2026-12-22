@@ -9,6 +9,26 @@
 4. Hattımıza takılabilmek: Canvas 2D ya da tarayıcı, kare kare deterministik render, `S()`/`Wd()` çekim sistemi.
 5. Bizde gerçekten eksik bir şeyi karşılamak.
 
+## 22 Aralık 2026 turu (Opus 5.6 çıkışında dolaşan iki "20 depo" listesi)
+Ölçü değişmedi: eksiğimizi kapatmayan araç kurulmaz, çünkü her araç bakım ister. Yıldız sayısı gerekçe değil.
+
+| Araç | Karar | Gerekçe |
+|---|---|---|
+| Blender (`bpy`) | **Kuruldu, denendi** | Gerçek ışık ve malzeme bizde yoktu: `araclar/blender/` |
+| Real-ESRGAN, anime modeli (BSD-3) | **Kuruldu, denendi** | Banana levhası yakın planda yumuşuyordu: `araclar/buyut/` |
+| Three.js, Playwright, FFmpeg | zaten var | r160 sabit kalır; sürüm değişirse eski filmler aynı çıkmaz |
+| Blender MCP (GPL) | alınmadı | Ekranı açık Blender ister; `bpy` aynı işi betikle yapıyor |
+| HyperFrames, Remotion, Motion Canvas, Anime.js, Motion, Lottie, Theatre.js, R3F, Lenis | alınmadı | Kare kare render hattımız ve `film.js` aynı işi yapıyor; bunlar tanıtım ve web hareketi için. Remotion'ın lisansı ayrıca koşullu |
+| Manim | bekler | Matematik ya da şema anlatan bir video olursa |
+| Rapier | bekler | Çok parçalı yıkılma sahnesi olursa; bugün `matter-js` yetiyor |
+| Infinigen (BSD-3) | bekler | Doğa levhası üretir, ama gerçekçi dili üslubumuza uymuyor ve ekran kartsız çok yavaş |
+| MMAudio | **alınmaz** | Model CC BY-NC: ticari kullanıma kapalı |
+| LYGIA | **alınmaz** | Prosperity lisansı: ticari kullanım 30 gün deneme |
+| ComfyUI, Wan, HunyuanVideo, LTX, FramePack, HunyuanWorld, Spark | alınmadı | Güçlü ekran kartı ister; kanalın kimliği kodla çizim |
+| SAM 2, ProPainter, RIFE, auto-editor, LosslessCut, OpenCut, video-use, OpenMontage, OpenFilm | alınmadı | Çekilmiş görüntü kurgusu için; bizde çekim yok. RIFE akıcılık için de kullanılmaz: ara kareyi doğrudan çizebiliyoruz |
+| Tone.js | alınmadı | `audio.py` ve `lib/sfx.js` var |
+| Tasarım kılavuzları (Apple, Material, Fluent…) | alınmadı | Uygulama arayüzü için; ekran yazımızın ölçüsü `TAVSIYELER.md`'de |
+
 ## 14 Kasım 2026 turu
 | Depo | Karar | Gerekçe |
 |---|---|---|

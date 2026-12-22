@@ -68,3 +68,7 @@
 - Theodora kapak M: San Vitale Theodora mozaiği, Commons `File:Mosaic of Theodora - Basilica San Vitale(6th Century).jpg` (Michel Bakni), Public domain, atıf gerekmez; `biyografi/theodora/kapak/mozaik_m/KAYNAK.md`, 16 Aralık 2026.
 - Google AI Pro aboneliği, Antigravity CLI image-generator. Theodora açılış levhaları `biyografi/theodora/levha/`, Kiklop kapak ve L4 `analiz/2026-12-15-banana-kiklop/`; istemler yanlarında. Kullanım kuralı `kanal/BANANA.md`.
 - Theodora kapak M (aday): Ravenna San Vitale mozaiği, Commons `File:Mosaic of Theodora - Basilica San Vitale(6th Century).jpg`, API'ye göre "Public domain"; **dosya sayfası doğrulanmadı** (429), yayından önce bakılır. `biyografi/theodora/kapak/mozaik/KAYNAK.md`, 16 Aralık 2026. **Aday düştü, görsel yayında kullanılmıyor.**
+
+## 22 Aralık 2026 araçları (depoda kod ya da model dosyası yok, yalnız kendi betiğimiz)
+- Blender `bpy` 5.3.1 (PyPI, GPL-3.0; çıktı lisansa bağlı değil): `araclar/blender/`.
+- Real-ESRGAN `RealESRGAN_x4plus_anime_6B` (BSD-3, github.com/xinntao/Real-ESRGAN v0.2.2.4) ve `spandrel` (MIT), PyTorch (BSD-3): `araclar/buyut/`.

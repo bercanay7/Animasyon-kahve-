@@ -9,11 +9,11 @@
 4. **GPT videolarının denetimi:** Şahmeran, Arakne, Batman, Son Soru, Sandman hiçbir kapımızdan geçmedi; yayına girmemiş olanlar tarih sırasıyla.
 5. Kapak/TO sorunu ve öteki açık işler: arşivdeki devir notu, 3–5. maddeler.
 
-## Zamanlanmış görevler (bu merkezde yalnız iki tane)
+## Zamanlanmış görevler (22 Aralık akşamı kullanıcı "her şeyi durdur" dedi: ikisi de kapalı)
 - Odysseia animatik kapısı: 23 Aralık 12:00 (trig_014kD4s9NL2Fc3C1AAa8obL2)
 - Şerit kararı: 25 Aralık 20:00 (trig_01GnsQ3HyBGMSkXeYg5aJ9vn)
 
 Yayın günü ve ölçüm hatırlatıcıları **kapalı; kullanıcı kendisi takip ediyor, merkez kurmaz** (22 Aralık).
 
 ## Yalnız bu ortamda kurulu olanlar
-Codex girişi (`GPT_DEVIR.md`) ve Antigravity (Neon/Carbon, `araclar/izle/README.md`). Ortam sıfırlanırsa kullanıcının yeniden girmesi gerekir.
+Codex girişi (`GPT_DEVIR.md`) ve Antigravity (Neon/Carbon, `araclar/izle/README.md`). Ortam sıfırlanırsa kullanıcının yeniden girmesi gerekir. Blender ve levha büyütme de burada kurulu; onlar komutla yeniden kurulur (`araclar/blender/`, `araclar/buyut/`).

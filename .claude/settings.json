@@ -11,5 +11,16 @@
         ]
       }
     ]
+  },
+  "permissions": {
+    "deny": [
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear*)",
+      "Read(**/.env)",
+      "Read(//root/.codex-zk/auth.json)"
+    ]
   }
 }

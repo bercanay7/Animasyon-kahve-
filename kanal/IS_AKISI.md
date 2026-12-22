@@ -3,6 +3,9 @@
 > CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme; kullanıcının onayı). Metin aynen; CLAUDE.md'de kısa özeti ve bu dosyaya işaret var. Eski tam metin: `kanal/arsiv/CLAUDE_2026-12-13.md`.
 
 ## İş akışı
+
+> **22 Aralık:** aşağıdaki adımlar neyin sırayla gerektiğini ve bizde nerede hata çıktığını anlatır; nasıl yapılacağı yapana açıktır. 7, 8 ve 11. adımlar (üslup, animasyon, kapak) `film-turu` becerisindeki döngüyle yürür. 48. saat ölçümü kalktı, tahminler 7. günde doldurulur.
+
 1. **Konu ve talep kontrolü** (`uretim_plani.md`, senaryodan önce):
    - (a) Türk izleyici bu adı tanıyor mu? `python3 araclar/talep/talep.py "sorgu" …` (otomatik tamamlama + ilk 10 izlenme + son 12 ayın videoları: doygunluk). Kontrol satırı olarak kanalın eski konuları da aranır. Ne ölçtüğü: tanıdık ad başlıkta tıklamayı taşır; arama trafiği getirmez (trafiğin ~%80'i ana sayfa).
    - Türkçede boşluk, dünyada yankı: `araclar/talep/iki_dil.py "tr|en"`.
@@ -41,7 +44,7 @@
      - Araç işaret koyar, karar vermez; her işaretli cümleye başkan "olay" ya da "soyut" der.
      - İşaretler: K köprü, M soyut, E erken soyut, T merak, A yeni ad, Y yazar.
    - **tts ↔ alt denetimi (3 Aralık):** `python3 araclar/analiz/tts_alt_denetim.py PROJE/senaryo.json`; seslendirmeden önce, sayı yazımı dışındaki her fark ya düzeltilir ya "bilerek" (okunuş) diye geçilir.
-   - **Tempo tahminleri:** 3 sınanabilir tahmin **yayından önce** `analiz/tahminler.md`'ye yazılır, 48. saatte doldurulur.
+   - **Tempo tahminleri:** 3 sınanabilir tahmin **yayından önce** `analiz/tahminler.md`'ye yazılır, 7. günde doldurulur.
 5. **Kaynak denetimi seslendirmeden önce** (`kaynak/DOGRULAMA.md`): her tarih, sayı ve alıntı kaynağıyla.
    - Kamu malı özgün metin satır numarasıyla depoya alınır.
    - İç dünya uydurulmaz: kişinin kendi mektup, hatırat ve sözlerine dayanır.

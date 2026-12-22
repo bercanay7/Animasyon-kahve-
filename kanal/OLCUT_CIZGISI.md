@@ -17,3 +17,13 @@
   - **Kanal denetimi (26 Kasım): ceza yok.** İhtar, kısıtlama, özgün olmayan içerik uyarısı yok; "değiştirilmiş içerik" ayarı gösterimi açıklamıyor. Kanalın haftalık gösterimi Sisifos'tan sonra her hafta yarıya yakın düşüyor (158 B → 64 B → 34 B); yeni videolar bu havuzda 48 saatte 2–3 B alıyor. Ayrıntı: `analiz/2026-11-26-narkissos-48saat.md`.
   - Video video kayıt: `kanal/OLCUTLER_GECMIS.md` ve `analiz/`.
 
+
+
+## 13–17 Aralık özeti (22 Aralık'ta CLAUDE.md'den aynen taşındı)
+- **Yalnız 7. gün ölçülür (kullanıcı, 17 Aralık); aşağıdaki 48. saat çizgisi geçmiş kayıt.**
+- Yeni video tek videoyla değil, **son 5 uzun videonun aynı yaştaki medyanıyla** karşılaştırılır (`analiz/2026-12-05-kanal-cizgisi.md`).
+  - **7. gün (13 Aralık, Mary–Frankenstein):** TO %2,4, ortalama izlenme %37,4, 0:30 %62, gösterim 3,2 B, görüntüleme 225 (pencere 18 Aralık'a dek yenilenir).
+  - **48. saat (13 Aralık, Dorian–Ölümsüzlük):** TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161. Gösterim arttıkça TO düşüyor, görüntüleme sabit: 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur.
+  - Genel çizgi (bütün videolar, 7. gün TO medyanı) %1,9.
+- Paketleme yenileme eşiği: TO ≤ %1,5. Test sürerken başlık değiştirilmez. İlk 48 saatin 0:30'u abone payı yüksekse şişer; gövde eğimi de 48. saatte iyimser: 7. günde gelen yeni kitle gövdede daha hızlı gider (Gılgamış 1,3 → 2,5, Frankenstein 1,5 → 1,8 puan/dk), gövde tahmini 7. günde hükme bağlanır. Göz atma testi 2. gün gelir ya da hiç gelmez; 48. saat karar noktası.
+- Hesaplar: gösterim başına izlenme = TO × ortalama izleme. Elde tutma eğrisi `araclar/analiz/elde_tutma.py`; ±3 puanın altı yok sayılır. Trafiğin ~%80'i ana sayfa; arama trafiği tanıdık adla da gelmiyor.

@@ -1,11 +1,11 @@
 ---
 name: izle
-description: Bir videoyu (render, animatik, teslim kopyası) Gemini 4 Neon'a Antigravity CLI üzerinden görüntü ve sesiyle birlikte izletip render kontrolü ya da izleyici okuması almak. Render sonrası denetimde, sesli animatik okumasında, Fable okumasının yanında ikinci göz olarak kullan. Video, ses ve görsel denetimlerinde her kapıda kullan; yalnız Neon ya da Carbon.
+description: Bir videoyu (render, animatik, teslim kopyası) Gemini Neon'a Antigravity CLI üzerinden görüntü ve sesiyle birlikte izletip render kontrolü ya da izleyici okuması almak. Render sonrası denetimde, sesli animatik okumasında, Fable okumasının yanında ikinci göz olarak kullan. Video, ses ve görsel denetimlerinde her kapıda kullan; yalnız Neon ya da Carbon.
 ---
 
 # izle (12 Aralık)
 
-**Kural (kullanıcının isteği, 12 Aralık):** video, ses ve görsel işlerinin her denetim kapısında Antigravity'den destek alınır: sessiz ve sesli animatik, her render, son teslim kopyası, kapak, müzik ve miks. Yalnız **Gemini 4 Neon** ya da **Gemini 4 Carbon** kullanılır; ücretsiz Flash kullanılmaz (kalibrasyonda üç hatanın üçünü de kaçırdı). Ara adımlarda (tek kare, kod denemesi) zorunlu değil, çünkü bir okuma dakikalar sürüyor.
+**Kural (kullanıcının isteği, 12 Aralık):** video, ses ve görsel işlerinin her denetim kapısında Antigravity'den destek alınır: sessiz ve sesli animatik, her render, son teslim kopyası, kapak, müzik ve miks. Yalnız **Gemini Neon** ya da **Gemini Carbon** kullanılır; ücretsiz Flash kullanılmaz (kalibrasyonda üç hatanın üçünü de kaçırdı). Ara adımlarda (tek kare, kod denemesi) zorunlu değil, çünkü bir okuma dakikalar sürüyor.
 
 Ayrıntı ve kalibrasyon: `araclar/izle/README.md`.
 
