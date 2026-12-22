@@ -4,7 +4,7 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle, böyle karışık gitmey
 | Adım | İş | Kapanma ölçüsü | Kim | Durum |
 |---|---|---|---|---|
 | **1. Duraklar** | Hangi hikâyeler girecek. Film uzun (15–20 dk), çok yere uğrar; her durak "hikâyeyi yolda kim değiştirdi?" sorusuna bir **kişi ya da an** ile cevap verir | Her durağın değiştireni ve değişen ayrıntısı kaynaklı; kullanıcının okuması eklendi | merkez + kaynak ajanı | **kapandı** (22 Aralık) |
-| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | finalistler hazır, kullanıcının seçimi bekleniyor |
+| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | finalistler hazır; Neon ve Carbon ayrı ayrı kapak tasarlıyor (kullanıcı, 22 Aralık), sonra kör kıyas ve seçim |
 | **3. Metin ve kurgu** | Kanca kapağın vaadine göre son hâlini alır; uzun senaryo; görselsiz taslak okuma; kör okuyucu + Neon; sıkan yer kesilir | İki okuyucu da "kapatmazdım" der | merkez | iskelet hazır (`senaryo.md`) |
 | **4. Ses** | Emrullah ile seslendirme | Kullanıcının kredi onayı; kulak denetimi | merkez | bekliyor |
 | **5. Görüntü** | Pilotun üslubuyla bölümler, sesin saatine göre | Kör denetim + Neon + bir tur daha | bölüm ajanları | pilot hazır |
