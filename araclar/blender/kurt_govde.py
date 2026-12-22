@@ -3,8 +3,9 @@ Eksenler cm: x ileri (burun +), y yan, z yukarı. Çıktı: kurt.npz (ağ, maske
 """
 import numpy as np, sys, math, time
 from skimage import measure
-AC = math.radians(54)                       # çene açıklığı
+AC = math.radians(62)                       # çene açıklığı
 MEN = np.array([-4.5, 0., .4])              # çene menteşesi
+KUL = [-.72, .36, 1.0]                      # kulak ekseni: öfkede geriye yatar
 GOZ = np.array([2.1, 3.75, 6.2]); GR = 1.42
 def smin(a, b, k): h = np.maximum(k-np.abs(a-b), 0)/k; return np.minimum(a, b)-h*h*h*k/6
 def smax(a, b, k): return -smin(-a, -b, k)
@@ -70,11 +71,11 @@ def goz(p, d):
     ac = np.maximum(ac, np.maximum(np.abs(u)-1.5, -n)); d = smax(d, -np.maximum(ac, R-2.6), .16)
     return np.maximum(d, -(R-(GR-.02)))
 def kulak(p):
-    a = np.array([-7.2, 5.0, 9.3]); eks = np.array([-.30, .30, 1.0]); eks /= np.linalg.norm(eks); on = np.array([.78, .52, .0]); on -= eks*(on@eks); on /= np.linalg.norm(on); yan = np.cross(eks, on)
+    a = np.array([-7.2, 5.0, 9.3]); eks = np.array(KUL); eks /= np.linalg.norm(eks); on = np.array([.78, .52, .0]); on -= eks*(on@eks); on /= np.linalg.norm(on); yan = np.cross(eks, on)
     r = [p[i]-a[i] for i in range(3)]; h, o, s = [sum(r[i]*A[i] for i in range(3)) for A in (eks, on, yan)]
-    t = np.clip(h/9.2, 0, 1); w = 3.5*np.sqrt(np.clip(1-t, 0, 1))*(1-.18*t)+.05
+    t = np.clip(h/8.6, 0, 1); w = 3.5*np.sqrt(np.clip(1-t, 0, 1))*(1-.18*t)+.05
     def kabuk(w, k): return np.sqrt((s/1.0)**2+((o+k)/.62)**2)-w
-    dis = np.maximum(kabuk(w, .3)*.7, np.maximum(-h-2, h-9.2)); ic = np.maximum(kabuk(np.maximum(w-.42, .01), -.55)*.7, -(h-.6)); return smax(dis, -ic, .3)
+    dis = np.maximum(kabuk(w, .3)*.7, np.maximum(-h-2, h-8.6)); ic = np.maximum(kabuk(np.maximum(w-.42, .01), -.55)*.7, -(h-.6)); return smax(dis, -ic, .3)
 def alan(p, ham=False):
     p = [p[0], np.abs(p[1]), p[2]]; g = smin(ust(p), alt(p), 1.5); b = bosluk(p); d = smax(g, -b, .55); e = diseti(p); d = smin(d, e, .28)
     d = goz(p, d); d = smin(d, kulak(p), 1.1)

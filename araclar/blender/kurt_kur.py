@@ -82,7 +82,7 @@ def kur(S, npz, tel=250000, tohum=3):
     m, b, nt = malz('dil', Base_Color=(.52, .12, .13, 1), Roughness=.35, Subsurface_Weight=.3, Subsurface_Scale=.4, Coat_Weight=.9, Coat_Roughness=.12); b.inputs['Subsurface Radius'].default_value = (1, .25, .2); kabart(nt, b, [('ShaderNodeTexVoronoi', 7., .5), ('ShaderNodeTexNoise', 2., .3)]); v, f = loft(H); ag(S, 'dil', G.cene_disari(v), f, m, kok)
     # --- salya
     m = malz('salya', Roughness=.02, Transmission_Weight=1., IOR=1.33)[0]
-    for (a, b_, r) in [((10.9, 2.2, -1.2), (9.9, 2.0, 1.2), .035), ((6.1, 3.2, -.9), (5.2, 3.1, .5), .028), ((3.0, -3.9, -1.2), (2.2, -3.5, .8), .035), ((8.0, -2.9, -.6), (7.1, -2.6, .6), .03)]:
+    for (a, b_, r) in [((1.6, 3.95, -.7), (.8, 3.6, .8), .035), ((-.4, 3.8, -.7), (-.8, 3.5, .6), .03)]:
         a = np.array(a); b_ = G.cene_disari(np.array(b_)); t = np.linspace(0, 1, 50)[:, None]; Y = a+(b_-a)*t; Y[:, 0] -= .5*np.sin(np.pi*t[:, 0]); rr = r*(.45+2.2*np.exp(-t/.07)+1.8*np.exp(-(1-t)/.08)+1.3*np.exp(-((t-.42)/.03)**2)); th = np.linspace(0, 2*np.pi, 10, endpoint=False)
         H = Y[:, None]+rr[..., None]*np.stack([np.cos(th), np.sin(th), 0*th], -1)[None]; ag(S, 'salya', *loft(H), m, kok)
     # --- kürk
@@ -92,7 +92,7 @@ def kur(S, npz, tel=250000, tohum=3):
     if (nr*(p-[-6, 0, 3])).sum(1).mean() < 0: nr = -nr
     x, y, z = p.T; s = np.sign(y); a = np.abs(y); qq = np.stack(G.cene_uzayi([x, y, z]), 1); cene = np.clip((-.2-qq[:, 2])*(qq[:, 0] > -3), 0, 1)*(z < 0.5); kul = ke[i]; yum = lambda v, a0, b0: np.clip((v-a0)/(b0-a0), 0, 1)**2*(3-2*np.clip((v-a0)/(b0-a0), 0, 1))
     boy = np.interp(x, [-22, -12, -7, -3, 1, 4, 8, 13], [6.5, 5.6, 3.2, 1.7, .95, .62, .42, .26]); yan = yum(a, 3.6, 6)*yum(-x, -1, 5)*yum(-z, -5, 1); boy = boy*(1+.85*yan); boy = np.where(cene > .5, np.interp(qq[:, 0], [-3, 2, 8, 12], [2.6, 1.25, .6, .45])*(1+.8*yum(-qq[:, 2], 2.2, 3.6)), boy)
-    ea = np.array([-.30, .30, 1.0]); ea /= np.linalg.norm(ea); eon = np.array([.78, .52, 0]); eic = kul & ((nr*np.stack([np.full(tel, eon[0]), eon[1]*s, np.zeros(tel)], 1)).sum(1) > .1); boy = np.where(kul, np.where(eic, 1.5, .55), boy)*rs.lognormal(0, .16, tel)
+    ea = np.array(G.KUL); ea /= np.linalg.norm(ea); eon = np.array([.78, .52, 0]); eic = kul & ((nr*np.stack([np.full(tel, eon[0]), eon[1]*s, np.zeros(tel)], 1)).sum(1) > .1); boy = np.where(kul, np.where(eic, 1.5, .55), boy)*rs.lognormal(0, .16, tel)
     D = np.stack([-np.ones(tel), s*(.10+.50*yan), -.12-.75*yan-.35*yum(-x, 8, 16)*(z < 6)], 1); D[z > 8] += [0, 0, .12]; g = np.stack([x-G.GOZ[0], a-G.GOZ[1], z-G.GOZ[2]], 1); gR = np.linalg.norm(g, axis=1); g[:, 1] *= s; D += g/gR[:, None]*(1.1*np.exp(-((gR-1.7)/1.1)**2))[:, None]
     cs, sn = math.cos(G.AC), math.sin(G.AC); cy = np.array([-cs, 0, sn])+np.array([-sn, 0, -cs])*.35; D = np.where((cene > .5)[:, None], cy+np.c_[np.zeros(tel), s*.15, np.zeros(tel)], D); D = np.where(kul[:, None], np.stack([np.full(tel, ea[0]), ea[1]*s, np.full(tel, ea[2])], 1)+(-.6*eic)[:, None]*np.stack([np.zeros(tel), s, np.zeros(tel)], 1), D)
     dal = lambda f, fa: np.sin(x*f+1.3*np.sin(z*f*.7+fa))*np.cos(z*f*.9+y*f*.8+fa); D += np.stack([0*x, dal(.8, 1), dal(.7, 4)], 1)*.22; D -= nr*(D*nr).sum(1)[:, None]; D /= np.linalg.norm(D, axis=1)[:, None]+1e-6
