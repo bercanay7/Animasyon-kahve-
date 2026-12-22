@@ -152,11 +152,18 @@ Kayıtlar 22 Aralık'ta yeniden okundu ve her dosya kaydındaki görselle piksel
 ## Aynı yazmadan alınabilecek başka sayfalar
 Getty, Ms. Ludwig XV 9 (83.MR.179), Hagenau, 1469: yaklaşık 85 resimli sayfa, okunan kayıtlarda CC0. İşe yarayabilecekler: fol. 12 yaban domuzu avı, fol. 20v atlı kral, fol. 27 müneccimler, fol. 45 inziva yeri. İndirme kalıbı: `https://media.getty.edu/iiif/image/{kimlik}/full/!3000,4500/0/default.jpg`.
 
-## Açılış (22 Aralık 2026)
+## Açılış (22 Aralık 2026, ikinci sürüm: `acilis2.html`, `lib/sahne_kurt.js`)
+**Fikir kuralı (kullanıcı pilotu bunun için sevdi):** nesne başka bir şeye dönüşür. Yatak perdesi kurdun damağı çıkar · kapının ardı kitabın boş yeridir · dişten sarkan ip son sözün altına çizgi olur · kız sayfanın içindedir. İlk sürüm (`acilis.html`) kullanıcıya "ai slop" geldi: düz zemin, iki kâğıt, kodla çizilmiş kapı ve makas.
+
 | Varlık | Kaynak | Lisans |
 |---|---|---|
-| `varlik/acilis/sayfa.webp` | Perrault, *Histoires ou contes du temps passé*, Paris 1697, s. 55 ("…rouge, & la mangea."), Commons'taki DjVu'nun 65. sayfası (Vikikaynak'ta metni onaylı) | kamu malı; künye ekranda |
-| `varlik/acilis/kiz.webp` | Doré'nin kızı (`kapak/kaynak/kurt.jpg`), başlık boyaması bizim. **Yakın planda yumuşak:** son sürüm için daha büyük tarama aranacak | kamu malı |
-| `varlik/acilis/w*.webp`, `f*.webp` | Blender kurdu, on iki çene pozu, `gravur.py` | bizim |
-| kapı, duvar, makas | kodla çizim | bizim |
-| ses | Piper kaba okuma (yalnız taslak, yayına girmez) + kodla efekt | taslak |
+| `sayfa` | Perrault, *Histoires ou contes du temps passé*, Paris 1697, s. 55; Commons DjVu s. 65 | kamu malı; künye ekranda |
+| `damask`, `perde_a/b` | *Crimson Silk Damask*, yak. 1600, Met 217363; kıvrımlar bizim | Met Open Access (CC0) |
+| `dantel` | *Cap crown*, bobin danteli (Mechlin), 18. yy ortası, Met 222448; fırfır ve kurdele bizim | CC0 |
+| `hali_t` | *Verdure with animals and landscapes*, yak. 1600, Met 227893; renk bizim | CC0 |
+| `kapi` | *Door*, 14. yy, ahşap ve demir, Met 468492 | CC0 |
+| `samdan` | *Pricket candlestick*, 17. yy, pirinç, Met 198868; mum ve alev bizim | CC0 |
+| `makas_a/b` | *Scissors*, yak. 1636, gümüş ve çelik, Met 205203; iki kola ayrıldı | CC0 |
+| `kiz_b` | Doré'nin kızı (`kapak/kaynak/kurt.jpg`), çizgisi keskinleştirildi | kamu malı |
+| `kXX`, `oXX` | Blender kurdu, yedi çene pozu, `gravur.py` + `tools/kurt_poz.py` | bizim |
+| ses | Piper kaba okuma (yayına girmez) + kodla efekt | taslak |
