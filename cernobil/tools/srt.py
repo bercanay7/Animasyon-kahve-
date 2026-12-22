@@ -18,7 +18,7 @@ def fmt(t):
     return f'{h:02d}:{m:02d}:{s:02d},{ms:03d}'
 
 # ---- dile duyarlı bölme cezaları (kurul/kurgu_tur1/Y-Altyazi.md, kural #2-#4) ----
-SOFT = 44  # yumuşak satır sınırı: 43-44 küçük ceza, üstü büyük ceza
+SOFT = 42  # sıkı satır sınırı (22 Aralık: denetim 42'yi aşan satırı kabul etmiyor)
 DANGLE = set('bir bu şu o en çok daha bütün her hiç ve ama ya da de ki için gibi kadar ile mi mı mu mü'.split())  # satır/altyazı sonunda kalmamalı
 ADJNUM = set('ilk son tek aynı başka diğer kendi büyük küçük yeni eski bazı birçok birkaç hangi kaç ne hiçbir iki üç dört beş altı yedi sekiz dokuz on yirmi yüz bin'.split())  # sıfat/sayı + ad ayrılmasın
 LEAD = set('kadar gibi için ile mi mı mu mü'.split())  # öncekine bağlı sözcükler satır/altyazı başında yalnız kalmasın
@@ -72,6 +72,25 @@ def wrap2(words):
     return ' '.join(words[:bi]) + '\n' + ' '.join(words[bi:]), best
 def wrap(words): return wrap2(words)[0]
 
+def hizala(toks, ws):
+    """altyazı sözcüğü ↔ duyulan sözcük(ler). Rakamlı sözcük ('1986', '56') seste 1–8 sözcüktür; sıra hizalaması bunu yutar.
+    (22 Aralık 2026: eskiden fazla sözcükler sondan atılıyordu, 24 cümlenin altyazısı ses bitmeden kapanıyordu.)"""
+    nz = lambda s: re.sub(r'[^\w]', '', s.replace('İ', 'i').replace('I', 'ı').lower()).replace('â', 'a').replace('î', 'i').replace('û', 'u')
+    T, U = [nz(x) for x in toks], [nz(w['w']) for w in ws]; n, m = len(T), len(U); INF = 1e9
+    D = [[INF] * (m + 1) for _ in range(n + 1)]; B = {}; D[0][0] = 0
+    for i in range(n):
+        rakam = bool(re.search(r'\d', T[i]))
+        for j in range(m):
+            if D[i][j] >= INF: continue
+            for k in range(1, min(8 if rakam else 3, m - j) + 1):
+                yan = ''.join(U[j:j + k])
+                c = .1 * k if rakam else (0 if yan == T[i] else .4 if yan[:3] == T[i][:3] and k == 1 else 1.5 + k)
+                if D[i][j] + c < D[i + 1][j + k]: D[i + 1][j + k] = D[i][j] + c; B[i + 1, j + k] = k
+    if D[n][m] >= INF: return ws
+    o, j = [], m
+    for i in range(n, 0, -1): k = B[i, j]; o.append({**ws[j - k], 'e': ws[j - 1]['e']}); j -= k
+    return o[::-1]
+
 MERGE = {(sid, tok): n for sid, m in json.load(open(os.path.join(ROOT, 'tools', 'merge.json'))).items() if not sid.startswith('_') for tok, n in m.items()}
 cues = []
 for sg in segs:
@@ -82,6 +101,7 @@ for sg in segs:
         nt = [re.sub(r'[^\w]', '', t_) for t_ in toks]
         if sid == sg['id'] and re.sub(r'[^\w]', '', tok) in nt:
             i = nt.index(re.sub(r'[^\w]', '', tok)); ws = ws[:i] + [{**ws[i], 'e': ws[i + k - 1]['e']}] + ws[i + k:]
+    if len(ws) != len(toks): ws = hizala(toks, ws)
     if len(ws) != len(toks):
         print('UYARI: kelime sayısı uyuşmuyor', sg['id'], len(ws), len(toks))
     n = min(len(ws), len(toks))
@@ -132,7 +152,7 @@ for sg in segs:
             cues.append([ws[pp[0]]['s'], ws[pp[-1]]['e'], wrap([toks[j] for j in pp])])
 
 # süreleri düzenle: en az 1.0 sn, cümle sonunda bir sonrakine 80 ms boşluk, cümle ortasında 0 ms, okuma hızı ≤ 17 karakter/sn için
-# sonundan en fazla +1,0 sn uzar; yetmezse başı en fazla 0,5 sn öne alınır (yalnız hız aşımını gidermek için; çoğu altyazıda 0) (önceki altyazıyla boşluk korunur)
+# sonundan en fazla +1,0 sn uzar; yetmezse başı en fazla 0,34 sn öne alınır (yalnız hız aşımını gidermek için; çoğu altyazıda 0) (önceki altyazıyla boşluk korunur)
 def gap_after(c):
     """altyazıdan sonra bırakılacak boşluk: cümle ortasında 0 (bitiş = sonrakinin başı), cümle sonunda 80 ms"""
     return .08 if re.search(r'[.?!…]”?$', c[2].replace('\n', ' ')) else 0.0
@@ -145,7 +165,7 @@ def settle_times():
         need = len(c[2].replace('\n', ' ')) / CPS
         if c[1] - c[0] < need:
             prv = cues[i - 1][1] if i else 0.0
-            c[0] = max(prv + (gap_after(cues[i - 1]) if i else 0), c[0] - .5, c[1] - need)
+            c[0] = max(prv + (gap_after(cues[i - 1]) if i else 0), c[0] - .34, c[1] - need)
 raw = [c[:] for c in cues]
 settle_times()
 # okuma hızı 18 karakter/sn'yi aşan kısa altyazı, sonraki kısa altyazıyla birleşir (sığıyorsa)

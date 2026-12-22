@@ -1,9 +1,9 @@
 1
-00:00:00,252 --> 00:00:01,370
+00:00:00,500 --> 00:00:03,340
 Ağustos 1986, Rize.
 
 2
-00:00:01,450 --> 00:00:06,720
+00:00:03,700 --> 00:00:08,300
 Bir bakan gazetecilerin ve kameraların
 karşısında bir bardak çay içiyor.
 
@@ -33,11 +33,11 @@ sana "korkacak bir şey yok" derse,
 neye bakarak inanırsın?
 
 8
-00:00:30,130 --> 00:00:31,130
+00:00:30,450 --> 00:00:33,160
 Mayıs 1986, Rize.
 
 9
-00:00:31,210 --> 00:00:34,730
+00:00:33,490 --> 00:00:36,450
 Çay bahçelerinde yılın ilk sürgünü açıyor.
 
 10
@@ -65,11 +65,11 @@ Havaya karışan görünmez bulut
 Avrupa'nın üstünde dolaşıyor;
 
 15
-00:00:56,270 --> 00:00:57,950
+00:00:56,270 --> 00:00:58,410
 29 Nisan'da Trakya'ya ulaşıyor
 
 16
-00:00:57,950 --> 00:01:01,130
+00:00:58,410 --> 00:01:01,930
 ve Edirne'nin bazı köylerinde
 sütler dökülüyor.
 
@@ -97,17 +97,17 @@ arkasından onu yıkayacak
 bir yağmur daha gelmeden toplanacak.
 
 22
-00:01:20,190 --> 00:01:23,050
+00:01:20,190 --> 00:01:23,790
 Atom Enerjisi Kurumu'nun,
-kısaca TAEK'in ekibi
+kısaca TAEK'in ekibi 11
 
 23
-00:01:23,050 --> 00:01:26,010
-11 Mayıs'ta Sinop'tan başlayıp
+00:01:23,790 --> 00:01:27,050
+Mayıs'ta Sinop'tan başlayıp
 sahil boyunca ölçüyor.
 
 24
-00:01:26,090 --> 00:01:29,430
+00:01:27,250 --> 00:01:29,950
 Buldukları değer Trakya'dakinden yüksek.
 
 25
@@ -163,11 +163,11 @@ O yaz çay paketlenip bakkallara çıkıyor.
 Paketin içinde ne olduğunu kim söyleyecek?
 
 36
-00:02:12,231 --> 00:02:13,630
+00:02:12,300 --> 00:02:15,240
 Kasım 1986'da Türk çayı Almanya'da
 
 37
-00:02:13,630 --> 00:02:16,490
+00:02:15,240 --> 00:02:18,480
 bir laboratuvarda ölçülüyor
 ve yüksek çıkıyor.
 
@@ -268,22 +268,22 @@ milyarlık çay ithalatına giderdik."
 Bu cümleyi aklında tut.
 
 58
-00:03:42,490 --> 00:03:47,270
+00:03:42,490 --> 00:03:47,570
 Aynı ay, 15 Aralık'ta, bakan Çaykur'a
 bir yazı gönderiyor: bundan sonra
 
 59
-00:03:47,270 --> 00:03:51,741
+00:03:47,570 --> 00:03:52,580
 Atom Enerjisi Kurumu uzmanları incelemeden
 hiçbir çay piyasaya sürülmeyecek.
 
 60
-00:03:53,154 --> 00:03:53,860
+00:03:53,340 --> 00:03:57,470
 Ocak 1987'de
+Çaykur'un açıklaması gazetede:
 
 61
-00:03:53,860 --> 00:03:58,840
-Çaykur'un açıklaması gazetede:
+00:03:57,470 --> 00:04:00,120
 ilk sürgünden elli altı bin ton depoda.
 
 62
@@ -364,471 +364,482 @@ yüzde iki bile değil.
 ODTÜ'nün ölçümüne göre yüzde altmış beş.
 
 78
-00:04:56,350 --> 00:05:00,930
-ODTÜ'lüler, Kurum'un uzmanlarının toplantıda
-bu oranı kabul ettiğini yazıyor.
+00:04:56,262 --> 00:04:58,850
+ODTÜ'lüler,
+Kurum'un uzmanlarının toplantıda
 
 79
-00:05:01,417 --> 00:05:04,770
+00:04:58,850 --> 00:05:00,930
+bu oranı kabul ettiğini yazıyor.
+
+80
+00:05:01,440 --> 00:05:04,770
 Bakanın başında olduğu
 komitenin kitapçığındaki hesap da,
 
-80
+81
 00:05:04,770 --> 00:05:07,630
 ODTÜ'lülere göre,
 yüzde ikiyi kullanıyordu.
 
-81
+82
 00:05:08,230 --> 00:05:12,660
 Mart'ta ODTÜ'lüler gazeteye
 kendi önerilerini veriyor: çayı demlemeden
 
-82
+83
 00:05:12,660 --> 00:05:17,500
 önce sıcak suyla çalkalayın; çocuklar
 ve hamile kadınlar çayı azaltsın.
 
-83
+84
 00:05:17,859 --> 00:05:20,330
 Halkın kendi bardağı için duyduğu bu öğüt,
 
-84
+85
 00:05:20,330 --> 00:05:23,860
 dört bilim insanının gazeteye
 verdiği bir bildiride.
 
-85
+86
 00:05:24,340 --> 00:05:28,000
 Eylül'de gazete, Çaykur'la
 aynı bahçelerden yaprak alan özel
 
-86
+87
 00:05:28,000 --> 00:05:33,370
 fabrikaların yaklaşık yirmi bin ton kuru
 çayının ölçülmeden satıldığını yazıyor.
 
-87
+88
 00:05:33,690 --> 00:05:37,520
 Firmalardan biri ölçtüğünü söylüyor;
 ötekiler konuşmuyor.
 
-88
-00:05:37,718 --> 00:05:40,130
-Aralık 1987'de Kurum'un yeni başkanı şunu
-
 89
-00:05:40,130 --> 00:05:44,365
-söylüyor: "Bakkalda ben hâlâ 1986
-yılında paketlenmiş çaylar görüyorum."
+00:05:38,130 --> 00:05:42,270
+Aralık 1987'de
+Kurum'un yeni başkanı şunu söylüyor:
 
 90
+00:05:42,470 --> 00:05:47,130
+"Bakkalda ben hâlâ 1986 yılında
+paketlenmiş çaylar görüyorum."
+
+91
 00:05:49,130 --> 00:05:51,110
 Peki bardaklara giden çay?
 
-91
-00:05:51,236 --> 00:05:55,060
+92
+00:05:51,310 --> 00:05:56,670
 Ocak 1988'de bir gazete iki kişiyi
 Kurum'un cihazında ölçtürüyor.
 
-92
-00:05:56,783 --> 00:06:00,430
+93
+00:05:56,990 --> 00:06:00,430
 Uzun yıllardır Artvin'de yaşayan
 bir milletvekilinin vücudunda
 
-93
+94
 00:06:00,430 --> 00:06:04,760
 dört bin yedi yüz bekerel,
 Ankara'daki bir muhabirde yedi yüz.
 
-94
+95
 00:06:05,620 --> 00:06:10,600
 Kurum bunu tehlikeli bulmuyor; farkı
 milletvekilinin çok çay içmesine bağlıyor.
 
-95
+96
 00:06:11,240 --> 00:06:13,710
 O iki kişiyi bir gazete ölçtürmüştü.
 
-96
+97
 00:06:13,790 --> 00:06:16,230
 Bölgede kimin vücuduna
 ne kadar geçtiğini ölçen
 
-97
+98
 00:06:16,230 --> 00:06:19,160
 bir tarama yapıldığına
 dair bir kayıt bulamadık.
 
-98
-00:06:19,376 --> 00:06:23,670
+99
+00:06:19,560 --> 00:06:25,090
 Türkiye'nin düzenli kanser kaydı
 da ancak 1992'de kurulmaya başlayacaktı.
 
-99
+100
 00:06:25,710 --> 00:06:27,540
 Sonra araştırmalar geldi.
 
-100
-00:06:27,730 --> 00:06:32,390
-2006'da Sağlık Bakanlığı bölgede kanserin
-artmadığını açıkladı; 2008'de Rize'de
-
 101
-00:06:32,390 --> 00:06:34,240
-yüz bin kişinin tarandığı bir çalışma,
+00:06:27,730 --> 00:06:32,390
+2006'da Sağlık Bakanlığı bölgede
+kanserin artmadığını açıkladı;
 
 102
-00:06:34,240 --> 00:06:37,960
+00:06:32,390 --> 00:06:35,930
+2008'de Rize'de
+yüz bin kişinin tarandığı bir çalışma,
+
+103
+00:06:35,930 --> 00:06:40,150
 tiroit kanserinin ülke ortalamasından
 yüksek olmadığını yazdı.
 
-103
+104
 00:06:40,481 --> 00:06:43,010
 Başka araştırmacılar
 artış gördüğünü yazdı;
 
-104
+105
 00:06:43,010 --> 00:06:47,620
 bir kısmı da eldeki veriyle
 karar vermenin imkânsız olduğunu.
 
-105
+106
 00:06:47,970 --> 00:06:50,360
 Bugün bilimin kesin bir cevabı yok.
 
-106
+107
 00:06:51,160 --> 00:06:55,100
 Karadeniz'de birçok aile
 kendi kanserini o yağmura bağlıyor.
 
-107
+108
 00:06:55,390 --> 00:06:58,910
 Bir hikâye bir ölçümün yerini tutmaz;
 o yıllardan
 
-108
+109
 00:06:58,910 --> 00:07:02,360
 bir ölçüm bulunmadıkça
 da soru cevapsız kalıyor.
 
-109
+110
 00:07:04,850 --> 00:07:06,510
 Peki depodaki çay?
 
-110
-00:07:06,624 --> 00:07:10,330
+111
+00:07:06,680 --> 00:07:11,340
 1988'in başında onu Karadeniz'de
 bir vadiye gömmek konuşuluyor.
 
-111
+112
 00:07:11,960 --> 00:07:15,140
 Ama çayı kendi toprağında
 isteyen bir vali çıkmıyor.
 
-112
+113
 00:07:15,370 --> 00:07:19,850
 Gazetenin başlığı: "Benim ilim
 radyasyonlu çaya mezar olamaz."
 
-113
+114
 00:07:20,216 --> 00:07:23,510
 Ağustos'ta çayın bir kısmı Rize'de
 ve Trabzon'da fabrika
 
-114
+115
 00:07:23,510 --> 00:07:27,450
 fırınlarında, deneme için,
 gece boyunca yakılıyor.
 
-115
+116
 00:07:27,730 --> 00:07:31,940
 Rize valisi şöyle diyor:
 "Bu durum kamuoyundan gizlenmemeliydi.
 
-116
+117
 00:07:32,020 --> 00:07:33,520
 Gizlilik endişe verir."
 
-117
+118
 00:07:34,221 --> 00:07:38,750
 Ekim'de bir muhabirle bir fotoğrafçı,
 Ankara yakınlarında "kuş uçurtmuyorlar"
 
-118
+119
 00:07:38,750 --> 00:07:42,500
 denilen çay depolarına çitin
 bozulmuş bir yerinden giriyor.
 
-119
+120
 00:07:43,100 --> 00:07:44,630
 Seraların camları kırık.
 
-120
+121
 00:07:44,840 --> 00:07:47,050
 Naylon brandalar rüzgârla açılıyor.
 
-121
+122
 00:07:47,130 --> 00:07:49,990
 Kolileri açıp paketleri
 ellerine alıyorlar, sonra
 
-122
+123
 00:07:49,990 --> 00:07:53,740
 yerine bırakıp çıkıyorlar;
 ortada tek bir bekçi yok.
 
-123
-00:07:53,820 --> 00:07:55,550
+124
+00:07:54,440 --> 00:07:57,910
 Nisan 1989, Rize'de bir belde.
 
-124
-00:07:55,630 --> 00:07:59,050
+125
+00:07:58,080 --> 00:08:01,410
 Altı büyük depoda bekleyen
 çay çürümeye başlıyor;
 
-125
-00:07:59,050 --> 00:08:02,840
+126
+00:08:01,410 --> 00:08:04,351
 depoların kenarlarından
 yapışkan bir sıvı sızıyor.
 
-126
+127
 00:08:04,594 --> 00:08:07,300
 Haziran'da yeni hasada
 yer açmak için çuvallar
 
-127
+128
 00:08:07,300 --> 00:08:09,630
 mühürlü depolardan çıkarılıp açıkta,
 
-128
+129
 00:08:09,630 --> 00:08:14,020
 tahtaların üstüne istifleniyor
 ve üstleri naylonla örtülüyor.
 
-129
-00:08:14,198 --> 00:08:16,610
-Aralık 1989'da gazete şunu yazıyor: çayın
-
 130
-00:08:16,610 --> 00:08:19,910
-yirmi beş bin tonu, sessiz sedasız,
-Kurum'un denetiminde,
+00:08:14,580 --> 00:08:19,910
+Aralık 1989'da gazete şunu yazıyor:
+çayın yirmi beş bin tonu,
 
 131
-00:08:19,910 --> 00:08:24,420
+00:08:19,910 --> 00:08:22,150
+sessiz sedasız, Kurum'un denetiminde,
+
+132
+00:08:22,150 --> 00:08:26,390
 Doğu Karadeniz'de kırk kadar çay
 fabrikasının bahçesine gömülmüş.
 
-132
+133
 00:08:27,080 --> 00:08:31,040
 Gösterilen gerekçe:
 fabrikalara yeni ürün için depo lazım.
 
-133
+134
 00:08:31,170 --> 00:08:36,140
 Kurum'un başkan vekili: "Killi toprağa
 gömülen çaylar çevreye zarar vermez."
 
-134
+135
 00:08:36,990 --> 00:08:39,990
 Rize'deki bardaktan üç yılı
 aşkın bir süre sonra,
 
-135
+136
 00:08:39,990 --> 00:08:44,120
 o yılın çayının yirmi beş bin tonu
 toprağın altındaydı.
 
-136
-00:08:45,072 --> 00:08:46,190
+137
+00:08:45,550 --> 00:08:48,090
 Mart 1990, Trabzon.
 
-137
-00:08:46,270 --> 00:08:50,210
+138
+00:08:48,250 --> 00:08:51,980
 Bir çay fabrikasının sahasına
 sekiz yüz ton çay gömülmüştü.
 
-138
-00:08:50,290 --> 00:08:52,970
+139
+00:08:52,118 --> 00:08:54,530
 Kar ve yağmurdan sonra yakındaki köylüler
 
-139
-00:08:52,970 --> 00:08:56,280
+140
+00:08:54,530 --> 00:08:57,470
 toprağın yüzünde geniş
 bir sızıntı görüyor.
 
-140
-00:08:58,070 --> 00:09:02,820
-Kurum'un raporunda ise toprak ve su
-örneklerinde hiçbir sızıntıya rastlanmamış.
-
 141
+00:08:57,906 --> 00:09:00,730
+Kurum'un raporunda ise toprak
+ve su örneklerinde
+
+142
+00:09:00,730 --> 00:09:02,820
+hiçbir sızıntıya rastlanmamış.
+
+143
 00:09:03,900 --> 00:09:06,630
 İki köyün insanları gazeteye şunu soruyor:
 
-142
+144
 00:09:06,900 --> 00:09:10,460
 "TAEK'in raporuna mı,
 yoksa kendi gözlerimize mi inanalım?"
 
-143
-00:09:11,990 --> 00:09:15,140
+145
+00:09:11,990 --> 00:09:16,060
 Haziran 1990'da hesap şöyle:
 elli sekiz bin tondan
 
-144
-00:09:15,140 --> 00:09:18,940
+146
+00:09:16,060 --> 00:09:20,170
 otuz beş bini imha edilmiş,
 yirmi iki bini hâlâ depoda.
 
-145
-00:09:20,660 --> 00:09:24,720
+147
+00:09:20,660 --> 00:09:26,550
 1993'ün ocağında Çaykur hâlâ yaklaşık
 yirmi dört bin tona yer arıyor;
 
-146
-00:09:24,720 --> 00:09:28,860
-İç Anadolu'da satın alınan
-bir arazi için o ilin valisi izin vermiyor.
+148
+00:09:26,550 --> 00:09:30,750
+İç Anadolu'da satın alınan bir arazi
+için o ilin valisi izin vermiyor.
 
-147
-00:09:28,940 --> 00:09:33,850
+149
+00:09:30,960 --> 00:09:35,195
 Çaykur'un genel müdürü: "Bu çayları
 yurt dışına gömecek halimiz yok ya."
 
-148
+150
 00:09:35,309 --> 00:09:37,780
 Son çuvalın nereye ve ne zaman gömüldüğünü
 
-149
+151
 00:09:37,780 --> 00:09:40,340
 taradığımız gazete arşivinde bulamadık.
 
-150
+152
 00:09:42,340 --> 00:09:44,010
 Herkes kime bakmıştı?
 
-151
-00:09:44,090 --> 00:09:48,590
-1992'de eski cumhurbaşkanı şunu söylüyor:
-"Bilim adamları tehlike yok deyince biz
-
-152
-00:09:48,590 --> 00:09:49,970
-de çay içmiştik."
-
 153
-00:09:51,950 --> 00:09:57,190
-Cumhurbaşkanı bakanın ve başbakanın sözüne,
-onlar Kurum'un ölçümüne bakmıştı.
+00:09:44,210 --> 00:09:47,630
+1992'de eski cumhurbaşkanı şunu söylüyor:
 
 154
+00:09:47,920 --> 00:09:51,273
+"Bilim adamları tehlike yok
+deyince biz de çay içmiştik."
+
+155
+00:09:51,841 --> 00:09:54,370
+Cumhurbaşkanı
+bakanın ve başbakanın sözüne,
+
+156
+00:09:54,370 --> 00:09:57,190
+onlar Kurum'un ölçümüne bakmıştı.
+
+157
 00:09:57,340 --> 00:09:58,490
 Halk da bardağa.
 
-155
-00:09:59,174 --> 00:10:01,350
-2007'de Rize'de beş yıldızlı bir otel
-
-156
-00:10:01,350 --> 00:10:04,330
-projesinden vazgeçiliyor:
-arazinin altına yıllar
-
-157
-00:10:04,330 --> 00:10:06,830
-önce o çayların gömüldüğü ortaya çıkmış.
-
 158
+00:09:59,500 --> 00:10:03,310
+2007'de Rize'de beş yıldızlı
+bir otel projesinden vazgeçiliyor:
+
+159
+00:10:03,310 --> 00:10:07,870
+arazinin altına yıllar önce
+o çayların gömüldüğü ortaya çıkmış.
+
+160
 00:10:08,184 --> 00:10:10,890
 Vali, ölçümlerde tehlike
 çıkmadığını söylüyor;
 
-159
+161
 00:10:10,890 --> 00:10:14,560
 ama kamuoyunun tepkisinden
 çekinip vazgeçiyorlar.
 
-160
+162
 00:10:15,120 --> 00:10:19,050
 O yılın çayından sekiz kilo
 da Ankara'da bir laboratuvara kalmış.
 
-161
-00:10:19,130 --> 00:10:21,120
+163
+00:10:19,270 --> 00:10:22,550
 Kurum onu 2014'ün çayıyla
 karıştırıp on beşi
 
-162
-00:10:21,120 --> 00:10:23,040
+164
+00:10:22,550 --> 00:10:25,021
 Türkiye'den yirmi laboratuvara gönderiyor.
 
-163
-00:10:23,120 --> 00:10:27,260
+165
+00:10:25,310 --> 00:10:28,360
 Soru basit: bu çayda ne var, ne kadar?
 
-164
+166
 00:10:28,960 --> 00:10:31,810
 On dokuz laboratuvar kırk
 bir sonuç gönderiyor.
 
-165
+167
 00:10:32,010 --> 00:10:36,680
 Sonuçların yarısı kabul edilebilir
 bulunuyor; üçte biri kabul edilemez.
 
-166
+168
 00:10:37,510 --> 00:10:42,880
 Otuz yıl önce depolara kaldırılan çay,
 bugün ölçenleri ölçmek için kullanılıyor.
 
-167
-00:10:43,387 --> 00:10:45,740
-2017'de ölçülen Türk çayında sezyum hâlâ
-
-168
-00:10:45,740 --> 00:10:49,150
-ölçülebiliyor:
-kilogramda ortalama otuz dokuz bekerel.
-
 169
-00:10:49,230 --> 00:10:52,270
-Altı yüz sınırının on beşte biri.
+00:10:43,970 --> 00:10:47,650
+2017'de ölçülen Türk çayında
+sezyum hâlâ ölçülebiliyor:
 
 170
-00:10:53,314 --> 00:10:55,490
-Görünmeyen bir tehlike için "korkacak
+00:10:47,650 --> 00:10:50,880
+kilogramda ortalama otuz dokuz bekerel.
 
 171
+00:10:50,990 --> 00:10:53,240
+Altı yüz sınırının on beşte biri.
+
+172
+00:10:53,370 --> 00:10:55,490
+Görünmeyen bir tehlike için "korkacak
+
+173
 00:10:55,490 --> 00:10:59,120
 bir şey yok" diyen biri,
 bardağını senin önünde içebilir.
 
-172
+174
 00:10:59,212 --> 00:11:01,800
 Ona inanıp inanmayacağını
 o bardak söylemez:
 
-173
+175
 00:11:01,800 --> 00:11:06,770
 sayıyı kim ölçtü, sana söyledi mi,
 geri kalan çaya ne yaptı?
 
-174
+176
 00:11:08,090 --> 00:11:09,920
 Şimdi kendi bardağına bak.
 
-175
+177
 00:11:10,240 --> 00:11:13,880
 Bu kez sayıyı biliyorsun;
 bir dahaki sefere de sayıyı sor.
 
-176
+178
 00:11:14,180 --> 00:11:17,320
 Zaman Kuryesi geçmişten
 bugüne böyle sorular taşıyor;
 
-177
+179
 00:11:17,320 --> 00:11:21,080
 bir sonrakini
 kaçırmamak için abone olabilirsin.

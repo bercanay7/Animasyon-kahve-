@@ -4,7 +4,7 @@ Yükleme YouTube Studio'da bilgisayardan yapılır. YouTube'un kendi zamanlamas�
 
 ## Zamanlama (Europe/Istanbul)
 - **Uzun video: 3 Ocak 2027 Pazar, 18:00** (kullanıcının kararı, 22 Aralık'ta ulaştı). 7. gün ölçümü 10 Ocak; 48. saat ölçülmez.
-- **3 Ocak'tan önce merkezde yapılacak:** altyazı zamanları güncel denetimden kaldı (72 cümlenin 24'ü sesle kayıyor, dört satır uzun); SRT düzeltilip yeniden gönderilir. İlk cümle bugünkü ölçüye göre uzun (7,5 sn); değişmesi yeni seslendirme ister, kullanıcı istemedikçe dokunulmaz.
+- **3 Ocak'tan önce merkezde yapılacak:** altyazı 22 Aralık'ta düzeltildi (sayılı cümlelerde ses bitmeden kapanıyordu; şimdi 72/72 cümle sesle örtüşüyor, 179 öbek). Studio'ya bu yeni `cernobil.tr.srt` yüklenir. İlk cümle bugünkü ölçüye göre uzun (7,5 sn); değişmesi yeni seslendirme ister, kullanıcı istemedikçe dokunulmaz.
 
 ## Yayından önce: dört sayfaya bakılacak (kullanıcı)
 Videodaki bütün sözler Milliyet arşivinin **OCR metninden** alındı (`kaynak/ARSIV.md`). Sayfa görüntüsü arşivde oturum açınca görülüyor; bu oturumdan açılamadı. Şu dört sayfaya bir kez bakılması yeterli:
@@ -20,7 +20,7 @@ Videodaki bütün sözler Milliyet arşivinin **OCR metninden** alındı (`kayna
 | `teslim/cernobil_telefon.mp4` | Telefonda izlemek için küçük kopya (~93 MB; H.265 iki geçiş 920k, AAC 128k) |
 | `kapak/A.jpg` | Kapak A: "BAKAN İÇTİ" (kapak sistemi `kanal/KAPAK_SISTEMI.md`: yazı sol üstte lacivert, vurgu "İÇTİ" bardaktaki demin kırmızısı; bakan silueti sağda, uzanan kol ve bardak orta-sağda; yüz yok). Vaat 0:00–0:07'de karşılanıyor (A01: "Bir bakan gazetecilerin ve kameraların karşısında bir bardak çay içiyor."). Başlık "Sen içer miydin?" diye sorar, kapak "Bakan içti" der: aynı fiil bilerek iki yüzüyle (olay ve izleyiciye soru) |
 | `kapak/B.jpg` | Kapak B: "58 BİN TON NEREYE?" (kapak sistemi `kanal/KAPAK_SISTEMI.md`: yazı sol üstte lacivert, vurgu "NEREYE?" dökülen kuru çayın bakırı; naylonla örtülü çuval yığını sağda, önünde yırtık çuvaldan dökülen çay). Vaat 0:09–0:18'de açılıyor (A02: depolarda bekleyen çay), 7:04–9:42'de karşılanıyor (8:14 E08 fabrika bahçelerine gömme), sayı 9:11'de duyuluyor (E14: "elli sekiz bin tondan otuz beş bini imha edilmiş") |
-| `cernobil.tr.srt` | Türkçe altyazı (177 satır) |
+| `cernobil.tr.srt` | Türkçe altyazı (179 öbek, 22 Aralık sürümü) |
 | `kapak/test/` | Kapak test seti (`araclar/kapak/test_seti.py`; `A_test.jpg/.txt`, `B_test.jpg/.txt`; yazısız kareler `kapak/A_yazisiz.jpg`, `kapak/B_yazisiz.jpg`): küçültmeler, gri değer, odak ısı haritası, mobil akış, TV satırı, süre rozeti bölgesi. İkisinde de rozete yazı binmiyor, harf yüksekliği karenin %19'u; test ve karşılaştır kararı verir |
 | `youtube.md` | Başlık, açıklama (bölümler, kaynaklar, yapım notu; 56/58 bin ton ve canlandırma notu), etiketler, sabit yorum |
 | `fable_son_okuma/` | Üç izleyicili son okuma ve başkanın doğrulaması: neyin neden değiştiği |
