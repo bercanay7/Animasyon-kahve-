@@ -10,7 +10,7 @@
 5. **Sıradaki video:** kolajlı mitoloji belgeseli, `mitolojiler/BRIEF.md`.
 6. Kapak/TO sorunu ve öteki açık işler: arşivdeki devir notu, 3–5. maddeler.
 
-## Zamanlanmış görevler (22 Aralık akşamı: Odysseia kapısı açık, şerit kararı kapalı)
+## Zamanlanmış görevler (22 Aralık akşamı kullanıcı "her şeyi durdur" dedi: ikisi de kapalı)
 - Odysseia animatik kapısı: 23 Aralık 12:00 (trig_014kD4s9NL2Fc3C1AAa8obL2)
 - Şerit kararı: 25 Aralık 20:00 (trig_01GnsQ3HyBGMSkXeYg5aJ9vn)
 
