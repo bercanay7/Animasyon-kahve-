@@ -5,12 +5,11 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle." Sonra: "siz kıyaslayı
 |---|---|---|
 | 1. Hikâye | Tek hatta bağlanan duraklar | **kapandı** (sekizinci sürümle) |
 | 2. Paket | Kapak ve başlık | **kapandı:** `kapak/final/avci_gelmedi.jpg` ("Tamam kapak bu olsun", kullanıcı) + "Kırmızı Başlıklı Kız'ı Kim Kurtardı?". Carbon'un serbest kapağı ("1697'DE MUTLU SON YOKTU") iki kör gözde de kaybetti; karar bizim kapak |
-| 3. Metin ve kurgu | Kör izleyici sonuna kadar izler, kanca kapağı ilk 15 saniyede karşılar | dokuzuncu sürüm kör izleyicide |
-| 4. Ses | Kullanıcının kredi onayı; kulak denetimi | bekliyor |
-| 5. Görüntü | Pilotun üslubu; kör denetim, Neon, bir tur daha | pilot hazır |
+| 3. Metin ve kurgu | Kör izleyici sonuna kadar izler, kanca kapağı ilk 15 saniyede karşılar | **kapandı:** on birinci sürüm (`senaryo_v11.md`) |
+| 4. Ses | Kullanıcının kredi onayı; kulak denetimi | **kapandı:** kullanıcı onayladı ("bana sormana gerek yok"); on altı çekim, Perseus yeniden okundu, Neon dinledi |
+| 5. Görüntü | Pilotun üslubu; kör denetim, Neon, bir tur daha | **kapandı (23 Aralık gecesi):** `film.html`, 70 plan; Neon'un ilk turundan 30 dolayında düzeltme |
 | 6. Teslim | `teslim_denetimi.py`, altyazı, Carbon, yükleme paketi | bekliyor |
 
-**Kullanıcıya sorulacak tek şey kaldı:** seslendirme kredisi (karakter × çekim, kalan kredi).
 **Din kararı kapandı (kullanıcı): "Nuh adı kalsın, dini hassasiyeti boşver."** Yalnız bu film için. Alay, hüküm ve peygamber yüzü yok.
 
 ## 5. adıma notlar

@@ -189,11 +189,12 @@ Kaynak görseller depoda durmaz; yalnız kesilip işlenmiş parçalar. Met nesne
 | `kadeh`, `kase`, `tabak`, `tas`, `surahi` | Yunan kapları: 250914, 255470, 250698, 254540, 250916 | CC0 |
 | `perseus`, `medusa` | Canova, *Perseus ve Medusa'nın başı*, 1804–06, 204758 | CC0 |
 | `tempesta`, `ovid`, `pluton` | Tempesta 401129 (1606); Ovidius *Métamorphoses* 1732, 345379; Tardieu, Pluto ve Proserpina, 1719, 820037 | CC0 |
-| `hades` | Küsel, *Pluto'nun ülkesi*, 1668, 700505 (hazır, **filmde yok**) | CC0 |
+| `hades` | Küsel, *Pluto'nun ülkesi*, 1668, 700505 (4:04 merdivenin arkası) | CC0 |
 | `abla1/2` | Hanneman portresi 436630; Vermeer portresi 437879 | CC0 |
 | `kitap_sol/sag`, `kul_sol/sag`, `y1819` | Grimm, *Kinder- und Hausmärchen* 1812 s. 96, 101, 116, 117 ve 1819 s. 123; Deutsches Textarchiv taramaları (Staatsbibliothek zu Berlin nüshası) | eser kamu malı; künye açıklamada |
 | `kiz_*`, `agiz_*`, `goz_*` | Doré'nin kızı, başı ve gövdesi ayrılmış; ağız ve göz parçaları bizim | kamu malı + bizim |
 | `kup` | Saklama küpü, 7. yy, İslam dönemi, Met 453623. **Yunan pithosu değildir;** filmde yalnız "küp" denir | CC0 |
-| `kutu` | Mücevher kutusu, Met 781713 | CC0 |
+| `kutu` | Mücevher kutusu, Met 781713. Ön yüzündeki Venüs ile Adonis oyması kaldırıldı, yerine Callot'nun Pandora baskısının figürsüz manzarası kondu (`tools/kutu_yuz.py`) | CC0 |
+| `mur`, `dud0`–`dud7` | Canova'nın Medusa'sının ağzından gravür ağızlar (`tools/agiz_gravur.py`), Met 204758 | CC0 |
 | Müzik ve bütün efektler | `audio/score.py`, `audio/motor.py`, `tools/acilis_ses.py`: kodla sentez, örnekleme yok | bizim |
 | Seslendirme | ElevenLabs "Emrullah"; ham ses depoda durmaz | hesabın ticari planı |

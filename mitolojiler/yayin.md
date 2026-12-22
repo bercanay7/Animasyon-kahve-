@@ -39,6 +39,8 @@ Neyi biz ekledik:
 - Kurdun karnındaki bütün konuşmalar bizim. Kızın "Dışarı çıkmam lazım" sözü ve ip ile erik ağacı köy anlatımından.
 - Orpheus ve İzanaki'nin altındaki ayak sesini biz koyduk; filmde de söylüyoruz.
 - Avcının resmi 1812 kitabından değil, 1646 tarihli başka bir baskıdan. Küp de Yunan küpü değil, daha geç bir saklama küpü.
+- Kutunun üstündeki manzara Callot'nun Pandora baskısından; kutuya biz yerleştirdik. Kız kardeşlerin portreleri de masalla ilgisiz 17. yüzyıl resimleri.
+- Kitap sayfalarındaki kırmızı Türkçe şeritler bizim kısa çevirilerimiz.
 - Çivi yazılı tablet bir canlandırmadır, müzedeki tabletin kendisi değildir.
 - Köy anlatımı kâğıda Perrault'dan yaklaşık iki yüz yıl sonra geçmiş. Hangisinin daha eski olduğunu bilmiyoruz.
 
@@ -70,4 +72,5 @@ Sen bu masalı hangi sonla dinledin? Sana anlatan kişinin sonunu yaz.
 
 ## 6. Yorumlarda beklenen
 - "Asıl hikâyede kız kendini kurtarıyordu, Perrault değiştirdi": bunu söyleyemiyoruz; köy anlatımı yaklaşık iki yüz yıl sonra yazıya geçmiş.
+- "1819'da neden yazıyor, kötülüklerinin cezası": doğru, metin cezayı söylüyor. Film, kardeşlerin bu bölümü neden *eklediğini* yazmadığını söylüyor.
 - Nuh sorusu: film Gılgamış'taki adamın Nuh olmadığını söylüyor, karşılaştırma ya da hüküm yok.
