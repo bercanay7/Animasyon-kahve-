@@ -52,3 +52,13 @@ Her iki araştırma raporu tamamlandı. Antigravity oturumlarının ikisi de dep
 - Uzun mitoloji belgeselinde Astra üç ölçülebilir deneyi planladı: ışık düzeneğini farklı sahnelerde kullanma, gerçek medya algısını doğrulama, yalnız değişen planı yeniden işleme. İlk 35:30 treatment, 110 saniyelik açılış ve kaynak dosyaları hazırlandı; deney sonuçları ve render henüz yok.
 
 Bu maddeler yaratıcı veya nicel zorunluluk değil. Gerçek deney ve kıyas olumluysa tekrar kullanılabilir kod ve bulgular main’e eklenir; modelin kendi başarı iddiası yeterli değildir.
+
+
+## 6. Gerçek pilot sonuçları — 22 Aralık
+
+110 saniye, 1080p / 30 fps (3300 kare), özgün ses/kurgu pilotu. Geçici yerel Türkçe Piper sesi; Emrullah değil; telaffuz ve sesin dinleyici etkisi henüz doğrudan dinlenerek doğrulanmadı.
+
+- E1: aynı parametrik 2B ışık işlevi tablet ve tarak planında kullanıldı (OpenCV, fiziksel 3D ışık simülasyonu değil). 360 kare 7,55 / 8,47 sn. Tasarım/insan kurulum süresi ölçülmedi; görsel kalite veya zaman kazancı için ayrı karşılaştırma gerek.
+- E3: tarak ışığı değiştiğinde 10 ara parçadan yalnızca biri yeniden render edildi (7,875 sn; kontrol dahil 7,983 sn). Diğer dokuz parçanın SHA-256 değerleri aynı kaldı. Son 110 sn birleştirme ve kodlama yaklaşık 46 sn ayrıca; tam render maliyeti veya 35 dakikaya doğrusal hızlanma iddiası yok. Küçük modülün tekrar üretilebilir kaynakları ve bağımsız test hazırlanıyor.
+- E2: Neon Medium uzaktan web arayüzü MP4/MP3 eklerini reddetti. Tek 60 sn test kopyası Google Drive’a önce özel yüklendi; aynı hesap oturumu yeterli olmadı. Bağlantı geçici açıkken de web erişimi, uzak tarayıcı ve tek dosya indirme ağ/DNS kısıtına takıldı. Dosya tekrar özel yapıldı. Tam Drive okuma/yazma izni isteyen entegrasyon bağlanmadı. Neon ses/görüntü algısını doğrulamadı, test başarısız/erişim engelli; bir medya denetmenine gerçek video verilmeden dinledi/izledi sayılmaz.
+- Kör izleyici (MP4 kareleri, açılışta 0,5 sn ve diğer sahnelerde yoğun örnekleme, ses girdisi yok): 20–30 sn tablet ve dinleyen/anlatan ayrımı güçlü; 33–46 sn kuş sırası bulmacası işliyor; 49–71 sn kapı/tarakta eylem azlığı kopma riski; 87–97 sn yasağı koyanın kim olduğu en özgün içgörü. İlk 4 sn hızlandırma, tarak kırılması/ışık ve bakışın görünür eylemi yaratıcı revizyon adayları; gerçek izlenme ölçümü değildir.
