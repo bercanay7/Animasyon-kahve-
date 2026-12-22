@@ -146,7 +146,7 @@ Bir dakika.
 Demek canavar, saldırıya uğramış bir kızmış. Peki bunu bize kim söylüyor? Medusa'nın başını kesen adam. Nereden biliyor? Öyle derlermiş.
 
 Medusa'ya soran olmamış.
-*Kapaktaki yüz. Açık ağız. Üç saniye.*
+*Medusa'nın yüzü. Açık ağız. Üç saniye.*
 
 Bu sofrayı Romalı şair Ovidius kurmuş; kendi mi buldu, birinden mi duydu, bilmiyoruz. Yüzyıllar önce bir başkası Medusa'nın acısına iki kelime ayırmış. Acılar çekti.
 
