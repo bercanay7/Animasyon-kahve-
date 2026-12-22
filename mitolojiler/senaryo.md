@@ -1,276 +1,217 @@
-# Senaryo, altıncı sürüm: uzun film (22 Aralık 2026, gece)
-Dokuz durak (`PROGRAM.md`), kaynak `DOGRULAMA.md` (D1) ve `DOGRULAMA_2.md` (D2). Sıra: en tanıdık masaldan başlar; değiştirenin adı önce belli, sonra silinir, sonra anlatıcı, en son izleyici. Seslendirme yok. `##` bölüm, `*yıldızlı*` görüntü; geri kalan okunur.
+# Senaryo, yedinci sürüm: Makas (22 Aralık 2026, gece)
+Kurgu `KURGU_SENTEZ.md`; olgu `OLGU_DENETIMI.md`, `DOGRULAMA.md`, `DOGRULAMA_2.md`. Seslendirme yok. `##` bölüm, `*yıldızlı*` görüntü ve ses; geri kalan okunur.
 
-## 0. Kanca
+## 0. Avcı gelmiyor
 
-Kırmızı Başlıklı Kız'ı kurt yiyor. Avcı gelmiyor. Hikâye bitiyor. *(D2-2)*
-*Kapağın vaadi ilk 5 saniyede. Kitap kapanır, kız sayfada boşluk olur.*
+Büyükanne, dişlerin ne kadar büyük.
+*Kız ağzını açar. Çok küçük bir ses: çıt.*
 
-Pandora'nın kutusu yok. Bir küpü var. *(D2-1)*
+Kurt onu yiyor.
 
-Medusa'nın başından geçenleri, onun başını kesen adam anlatıyor. *(D2-5)*
-*Üç nesne, üç kesme; gerçek eserler.*
+Şimdi avcı gelecek. Biliyorsun.
+*Kapı. İki saniye sessizlik.*
 
-Sen bunları başka türlü biliyorsun. Çünkü yolda biri onlara dokundu.
+Gelmiyor.
 
-Peki bir hikâyeyi yolda kim değiştirir?
+Paris, 1697. Bu kitapta avcı yok. Masal burada bitiyor. Ama kız hâlâ içeride.
+*Kurdun karnında kız biçiminde boşluk.*
 
-## 1. Avcı
+Ben bunu böyle bırakamam.
+*Makas girer.*
 
-Kız kapıyı itiyor. Yatakta büyükannesi var. Dişleri ne kadar da büyük.
-*0:30: olay. Tanıtım yok.*
+Yüz on beş yıl sonra basılan bir kitapta avcı var. Onu oradan kesiyorum. Buraya koyuyorum.
+*Şak.*
 
-Kurt atılıyor ve onu yiyor. Paris'te, 1697'de basılan kitapta son cümle bu. Altında bir öğüt var: Kızlar her yabancıyı dinlememeli.
+Kız dışarıda.
 
-Yüz on beş yıl sonra aynı kız Almanya'da bir daha yola çıkıyor. Kurt onu yine yiyor. Ama bu kez evin önünden biri geçiyor.
-*Sayfanın kenarından bir çizme girer.*
+Yalnız, öteki kitapta şimdi avcı biçiminde bir delik var.
 
-Bir avcı. Makasla kurdun karnını açıyor. Kız içeriden sağ çıkıyor.
+Ve oradaki kız, kurdun karnında.
+*Delikten tıkırtı.*
 
-Fransa'da bir köyde bir üçüncüsünü anlatıyorlar. Onda avcı da yok, kırmızı başlık da. Kız kurda, dışarı çıkmam lazım diyor. Kurt ayağına bir ip bağlıyor. Kız ipi erik ağacına bağlıyor.
+## 1. Kırlangıç
 
-Ve koşuyor.
-*Müzik ilk kez açılır.*
+Avcıyı geri veriyorum. Birinden alıp ötekine vermekle olmuyor. Bu kıza kendi kurtarıcısını bulmam lazım.
 
-Üç kız. Biri ölüyor. Biri kurtarılıyor. Biri kendi kaçıyor. Hangisi önceydi, kesin bilmiyoruz.
+Bundan sonra gördüğün karanlığı hiçbir kitapta bulamazsın. Orayı ben uyduruyorum. Gün ışığında gördüğün her şey gerçekten yazılmış.
+*Karanlık. Kızın ayağında bir ip. Anlatıcı ondan söz etmez.*
 
-Ama sana hangisi kaldı, biliyorum.
-*Avcılı sayfa kalır, ötekiler kenara düşer.*
+Kız karanlıkta elini uzatıyor. Tüy. Islak bir kanat.
 
-## 2. Güvercinler
+Seni de mi kurt yedi?
 
-Avcılı masalı kitaba koyanlar iki kardeşti. Grimm kardeşler. Bir masalları daha var: Külkedisi. *(D2-3)*
+Hayır, diyor kırlangıç. Ben bir tufandan geldim. Konacak yer bulamadım.
+*Işık. Pilot: gemi, su, sikke, tablet.*
 
-1812, ilk baskı. Prens doğru kızı buluyor. Kötü kız kardeşler korkudan sararıyor. O kadar.
-
-1819, ikinci baskı. Aynı iki kardeş, aynı masal. Düğüne iki güvercin geliyor.
-*İki baskının gerçek sayfaları yan yana.*
-
-Ve kız kardeşlerin gözlerini oyuyorlar.
-
-Yedi yıl önce o güvercinler yalnızca şarkı söylüyordu.
-
-Masalların eskiden kanlı olduğunu, sonradan yumuşadığını duymuşsundur. Burada tersi olmuş.
-
-Belki başka birinden böyle duydular. Belki kötüler cezasız kalmasın istediler. Kâğıt nedenini söylemiyor. Yalnız şunu söylüyor: iki sayfayı da aynı eller basmış.
-
-Fransızların Külkedisi kız kardeşlerini bağışlıyordu. Onları saraya bile almıştı.
-*Bağışlama sayfası kenara düşer; yerinde boşluk.*
-
-## 3. Küp
-
-O eller ne yaptığını biliyordu. Sıradaki belki hiç fark etmedi.
-
-En eski anlatımda Pandora'nın önünde kocaman bir küp duruyor. Kapağını kaldırıyor. Bütün dertler çıkıp dünyaya dağılıyor. Dipte tek bir şey kalıyor. Umut. *(D2-1)*
-
-Venedik, 1508. Erasmus, çağının en okumuş adamlarından biri, aynı hikâyeyi bir daha anlatıyor. Küp yazacağı yere kutu yazıyor.
-
-Belki aklında başka bir kadının açtığı başka bir kutu vardı.
-
-Bir kelime. Beş yüz yıldır herkes o kutuyu açıyor.
-
-Erasmus'un o sayfasında bir şey daha yok.
-
-Umut.
-*Kutunun dibi boş.*
-
-## 4. Nokta
-
-Bazen bir kelime bile gerekmiyor.
-
-Avrupa'da yüzyıllarca bir aziz anıldı. Öyle biri hiç yaşamadı. *(D1-6)*
-
-Hikâyesinde babası, ölümü görmesin diye onu bir saraya kapatmıştı. Bir gün kapıdan çıktı, yaşlı bir adam gördü. Bu, Buda'nın hikâyesiydi.
-
-Bir kalem mürekkebe batıyor.
-*Kamış kalem, yakın plan.*
-
-Önünde Arapça bir sayfa var. Prensin adı orada Budasaf. *(6)*
-
-Arap yazısında B ile Y, kelimenin başında aynı çizilir. Tek fark altındaki nokta. B'de bir tane. Y'de iki.
-*Mürekkep birikir. Sessizlik.*
-
-Bir nokta fazla düşüyor.
-
-Budasaf, Yudasaf oluyor. Belki yorgun bir yazıcı. Adını bilmiyoruz.
-
-Hikâye o yeni adla yürüyor. Gürcüceye geçiyor; prens artık Hristiyan. Oradan Yunancaya. Oradan Latinceye. Her durakta ad biraz daha değişiyor. *(6)*
-*Prensin giysisi her yaprakta değişir; yaşlı adam hep aynı yerde. Ad ekranda harf harf döner: Yudasaf, Yodasap, Yoasaf, Josafat.*
-
-Ve bir gün Avrupa'da, kilise takviminde bir aziz: Josafat.
-
-Takvime bakan Josafat'ı görüyor. Buda'yı değil.
-*Takvim yaprağı ışığa tutulur. Arkasında ilk siluet.*
-
-Aynı prensi Orta Asya'da Türkçe de anlatmışlar. Orada yaşlı adama bakıp şöyle diyor: Biz de uzun yaşayıp sonunda böyle toz olacağız. *(6: U 2)*
-*Satır belirir. Ses alçalır.*
-
-Yolda biri kalmış. Hikâyenin başında bir rüya vardı. Anne, rüyasında beyaz bir fil görüyordu. Arapça metinde fil hâlâ duruyor. Gürcücede yok. *(6)*
-
-Fil Kafkasları geçememiş.
-*Kervan geçer. Filin yerinde fil biçiminde bir boşluk.*
-
-## 5. Dev
-
-Şimdi iki yol birden. Bir mağara. Tek gözlü bir dev. İçeridekileri birer birer yiyor. *(D2-4)*
-
-Kahraman ateşte bir uç kızdırıyor. Devin gözüne saplıyor. Sonra bir koçun yardımıyla mağaradan çıkıyor.
-
-Bunu Homeros'tan biliyor olabilirsin. Dede Korkut'tan da. İkisi de anlatıyor.
-*Solda vazo, sağda yazma. Aynı mağara.*
-
-Homeros'un kahramanı devi kandırıyor. Dev adını sorunca, adım Kimse diyor.
-
-Dede Korkut'taki kandırmıyor. Adım Basat, diyor. Aruz oğlu Basat.
-
-Çünkü bu dev yabancı değil. İkisi aynı evde büyüdü.
-*Devin gözü kapanmadan önce iki çocuk silueti.*
-
-Odysseus bir canavarı kör edip gidiyor. Basat, birlikte büyüdüğü birini öldürüyor.
-
-Kim kimden aldı? İki yüz yıldır soruluyor. Yunanlardan geçti diyen var, Türklerden geçti diyen var. Çoğu, ikisinden de eski bir üçüncüsü olduğunu düşünüyor. Cevap yok.
-
-Ama bir hikâyede dev yalnızca dev. Ötekinde bir çocukluğu var. O çocukluk ya yolda eklendi, ya yolda düştü.
-*Homeros'un sayfasında çocuk biçiminde boşluk.*
-
-## 6. Dönmeyen kuş
-
-Her yer su. Gemiden bir kuş bırakıyorlar. Kuş geri dönüyor.
-*Pilot: güvercin, boş deniz, sikke, tablet.*
-
-Hemen sevinme. Konacak yer bulamamış.
-
-Nuh'u düşündün. Bu Nuh değil. Gemideki adamın adı Uta-napişti. O günü yıllar sonra bir krala anlatıyor. Ölmemenin yolunu arayan Gılgamış'a.
-
-Bir güvercin saldım. Gitti, döndü. Bir kırlangıç saldım. Gitti, döndü. Bir kuzgun saldım. *(1: 147–154)*
+Doğru söylüyor. Kil bir tablette yazıyor. Bir gemi dağa oturmuş, aşağısı hep su. Gemideki adam bir güvercin salıyor. Gidiyor, dönüyor. Bir kırlangıç salıyor. Gidiyor, dönüyor. Bir kuzgun salıyor.
 *Müzik durur. Yalnız kanat, sonra o da yok.*
 
-Kuzgun suların çekildiğini gördü. Yedi. Dönmedi. *(155–156)*
+Kuzgun dönmüyor. Adam suyun çekildiğini, gelmeyen bir kuştan anlıyor.
 
-Elinde bir dal yok, bir çamur izi yok. Karayı, gelmeyen bir kuştan anlıyor.
-*Açık bir avuç, içi boş.*
-
-Tevrat'ın anlattığı Nuh'ta ilk giden kuzgun. Gidip geliyor, sular kuruyana dek. *(8:7)*
-
-Ardından güvercin. Ayağını basacak yer bulamıyor. Nuh elini uzatıp onu içeri alıyor. *(8:9)*
-*Aynı avuç, bu kez dolu.*
-
-Yedi gün sonra bir daha. Güvercin akşam dönüyor, ağzında taze bir zeytin yaprağı. *(8:11)*
-
-Biri karayı bir yokluktan anlıyor, öteki bir yapraktan. Bu anlatıda kırlangıç yok.
+Nuh'u düşündün. Bu Nuh değil. Nuh'un gemisinde de kuzgun var, güvercin var. Kırlangıç yok.
 
 Kırlangıç nereye gitti?
-*Pilotun son planı: sayfada kırlangıç biçiminde boşluk. Fil boşluğunun yankısı. Boşluk 3 saniye sessiz tutulur.*
+*Sayfada kırlangıç biçiminde boşluk. Üç saniye.*
 
-Bilmiyorum. Belki yolda düştü. Belki bu yola hiç çıkmadı. *(1, Darshan)*
+Bilmiyorum. Ben onu kızın yanına koydum.
+*Karanlık. Kız kırlangıcı avcunda ısıtır. Kırlangıç çıkış arar, döner.*
 
-Peki yanında düşseydi, fark eder miydin?
+Gidiyor. Dönüyor. Çıkış yok.
 
-Çoğu insan fark etmez. Uta-napişti de bunu biliyor. Gılgamış'a diyor ki: Ölmek istemiyorsan önce uykuyu yen. Altı gün, yedi gece. Gılgamış oturduğu yerde uyuyakalıyor. *(3)*
+## 2. Kutu
 
-Uta-napişti karısına dönüyor: Her gün bir ekmek pişir, başucuna koy. Uyanınca uyumadım diyecek.
+Karanlıkta işe yarayacak bir şey biliyorum. Umut. Nerede durduğunu sen de biliyorsun.
 
-İlk ekmek kupkuru. Beşincisi küflü. Yedincisi daha közün üstünde. Gılgamış gözünü açıyor: Daha yeni dalmıştım.
+Pandora'nın kutusunda.
+*Kutu masaya gelir. Anlatıcı açar.*
 
-Ekmekleri say.
-*Yedi ekmek yan yana. Kanıt bu. *
+Boş.
 
-## 7. Medusa
+Çünkü yanlış kap. En eski anlatımda kutu yok. Kocaman bir küp var. Kapağı kalkınca bütün dertler dünyaya dağılıyor. İçeride bir tek umut kalıyor, küpün ağzının hemen altında.
+*Işık. Küp.*
 
-Medusa'yı tanıyorsun. Saçı yılan, bakanı taşa çeviren.
+1508'de Venedik'te bir kitap basılıyor. Yazan Erasmus, çağının en okumuş adamlarından biri. Küp yazacağı yere kutu yazıyor. O sayfada umut da yok.
 
-En eski anlatımda üç kız kardeşten biri. Ötekiler ölümsüz, yalnız o ölümlü. Şair onun için iki kelime söylüyor: Acılar çekti. Nedenini söylemiyor. *(D2-5)*
+Bir kelime. Beş yüz yıldır hepimiz o boş kutuyu açıyoruz.
+*Karanlık. Kız küpü bulur, kapağına yaslanır.*
 
-Yedi yüz yıl sonra Romalı bir şair, Ovidius, ona bir geçmiş veriyor. Güzel bir kızmış. Bir tanrı ona saldırmış. Cezayı o çekmiş; saçları yılana dönmüş.
+Umut küpte kalmış. Kız kapağa yaslanıyor ve umudun bildiği tek işi yapıyor.
 
-Şair bunu nasıl anlatıyor, biliyor musun? Bir sofra kuruyor. Birine sorduruyor: Neden yalnız onun saçında yılan vardı?
+Bekliyor.
+*Beş saniye. Kimse gelmez.*
 
-Cevabı sofranın konuğu veriyor. Perseus.
-*Kapaktaki yüz. Işık yalnız ağzında.*
+Kimse gelmiyor.
 
-Onun başını kesen adam.
+## 3. Güvercinler
 
-Öyle derler, diyor. Yemek sürüyor.
+Beklemekle olmayacak. Yardıma gelen birileri lazım. İki tane biliyorum.
+*Işık. 1812 baskısı.*
 
-Medusa'ya soran olmadı.
-*Üç saniye sessizlik.*
+1812. Külkedisi'nin güvercinleri. Mercimek ayıklıyorlar, sır tutuyorlar, sonunda prense doğru kızı gösteriyorlar. Kötü kız kardeşler korkudan sararıyor. O kadar.
 
-Ona bakılmazdı zaten.
-*Işık söner, karanlıkta ayak sesi başlar.*
+İşte bunlar. Onları alacağım.
+*Makas sayfaya yaklaşır. Sayfa kendi kendine döner.*
 
-## 8. Bakma
+1819. Aynı iki kardeş, aynı masal, yedi yıl sonra bir daha basılmış. Güvercinler düğüne geliyor. Kız kardeşlerin omzuna konuyorlar.
 
-Ölülerin ülkesinde bir adam. Sevdiği kadın ölmüş, onu geri almaya inmiş. Kadın yakınında. Göremiyor.
-*Ekran ikiye ayrılır; yalnız ayaklar ve zemin. Altta ortak ses çizgisi: tak, tak, tak.*
+Ve gözlerini oyuyorlar.
+*Makas havada kalır.*
 
-Tek bir şart var. Bakma.
+Bu iki kardeş, avcılı masalı da kitaba koyan kardeşler. Grimm'ler. Neden değiştirdiklerini yazmamışlar. Belki birinden böyle duydular.
 
-Solda Orpheus. Sağda İzanaki; Japonya'nın en eski kitaplarından birinde bir tanrı, ama burada yas tutan bir koca. *(4, 5)*
+Ama artık biliyorum. Kurtarmaya gelen, ceza da kesebiliyor.
+*Karanlık. Kız kırlangıcı eteğinin altına saklar.*
 
-Orpheus korkuyor, Eurydike'nin gücü kesildi mi diye. İzanaki dayanamıyor.
+## 4. Karanlığa inen adam
+
+Öyle birini bulmalıyım ki ceza kesmesin. Sevdiği için karanlığa insin. İçeriden birini alıp çıkarsın.
+
+Böyle bir adam var. İki ayrı ülkede anlatılıyor.
+*Işık. Ekran ikiye ayrılır: solda Roma, sağda Japonya. Yalnız ayaklar ve zemin. Altta tek ses çizgisi: tak, tak, tak.*
+
+Sevdiği kadın ölmüş. Adam ölülerin ülkesine iniyor. Kadın yakınında. Göremiyor.
+
+Tek bir söz var. Bakma.
+
+Solda Orpheus. Sağda İzanaki.
+
+Karanlık uzuyor. Adam korkuyor, orada mı diye. Adam dayanamıyor.
 
 İkisi de bakıyor.
-*Ses çizgisi dümdüz.*
+*Ses çizgisi dümdüz. Sağdaki kadının ağzı açılır, ses gelmez. Çıt. Bir saniye.*
 
-Orpheus, geriye düşen Eurydike'yi görüyor. *(X 57–61)*
+Ve ikisi de kadını kaybediyor.
 
-İzanaki tarağından bir diş kırıp yakmış. O küçük ışıkta, sevdiği kadının bedeninde kurtlar kaynıyor. *(4)*
+İki ülke, tek hikâye. Güzel, değil mi?
+*Sessizlik.*
 
-Aynı hikâye, değil mi?
+Yakaladın mı?
 
-Gılgamış'ın ekmeklerini hatırla. Biz de sayalım.
+Ayak sesi. Onu ben ekledim. Orpheus'un yolunda çıt çıkmıyor. İzanaki ise yürümüyor bile, kapalı bir kapının önünde bekliyor. Birbirlerine benzesinler diye altlarına aynı sesi koydum.
+*Kurgu masası. El ses şeridini çeker, çizgi iki yandan silinir. Öteki el masada bir şeyi örter.*
 
-Az önce iki yanda da ayak sesi duydun. O sesi ben ekledim.
-*Kurgu masası. Bir el ses şeridini çeker; çizgi iki yandan silinir.*
+Hepsi bu. Zaten işimize yaramazlar. İkisi de çıkaramamış.
 
-Orpheus'un yolunda çıt çıkmıyordu. *(X 53)*
+## 5. Canavar öldüren
 
-Öteki hikâyede yol da yok. İzanaki kapalı bir kapının önünde duruyor. Bekledi, bekledi; sonra ışığı yakıp içeri girdi. *(4)*
-*Sağ yarı ilk kez geniş plana açılır.*
+Daha sağlam biri lazım. Kurttan korkmayacak biri. Canavar öldürmüş biri.
+*Işık. Sofra.*
 
-Şimdi sessiz, bir daha.
+Perseus'u bir sofrada buluyorum. Yemek bitmiş, şarap dolaşıyor. Medusa'nın başını nasıl kestiğini anlatıyor. Herkes ona bakıyor.
 
-Orpheus'a bakma diyen, ölülerin kraliçesi ile kralı. Bu bir şart.
+Biri soruyor: Neden kardeşleri arasında yalnız onun saçında yılan vardı?
 
-Japonya'daki hikâyede bunu söyleyen, kadının kendisi. Bana bakma.
+Çok güzel bir kızdı, diyor Perseus. En çok da saçları güzeldi. Bir tanrı ona saldırdı. Tanrıça kızı cezalandırdı, saçlarını yılana çevirdi. Öyle derler.
 
-Bu bir rica.
+Bir dakika.
+*Müzik kesilir. Kadehler havada.*
 
-Eurydike düşerken sitem etmiyor. Öteki kadının adı İzanami. O bağırıyor: Beni nasıl utandırırsın! *(4)*
-*İlk kez kadın kadrajın merkezinde. Yüzü gölgede.*
+Demek canavar, saldırıya uğramış bir kızmış. Bunu bize kim söylüyor? Başını kesen adam. Nereden biliyor? Öyle derlermiş.
 
-Bu cümleyi ilk anlatışımda duymadın. Fark ettin mi? Orpheus'a uymuyordu.
-*Sayfada kadın biçiminde bir boşluk. Üçüncü boşluk.*
+Medusa'ya soran olmamış.
+*Kapaktaki yüz. Açık ağız. Üç saniye.*
 
-Avcıyı kim getirdi, bilmiyorum. Fili kim bıraktı, onu da.
+Bu sofrayı kuran Romalı bir şair, Ovidius. Kendi mi buldu, birinden mi duydu, bilmiyoruz. Ondan yedi yüz yıl önceki şair, Medusa'nın acısına iki kelime ayırmış: Acılar çekti.
 
-Bunu ben kestim.
+Ona bir cümle yazayım diyorum. Medusa ne derdi?
+*Boş kâğıt. Kalem yaklaşır, durur.*
 
-## 9. Bilenler bilmeyenlere
+Yazamıyorum. Yazarsam ben de onun yerine konuşmuş olacağım.
+*Karanlık. Kız başını kaldırır, ilk kez doğrudan anlatıcıya bakar.*
 
-Bir şey daha kestim.
+Sen kime sordun, diyor kız.
 
-Orpheus'un hikâyesi bildiğin yerde bitmiyor. Ovidius bir sayfa daha yazmış. *(XI 61–66)*
+## 6. Kesilen cümle
+*Anlatıcı elini masadan kaldırır. Altında ağız biçiminde bir boşluk.*
 
-Orpheus da ölür. Aşağı iner, Eurydike'yi bulur. Yan yana yürürler. Bazen o öne geçer, bazen Orpheus.
+Az önce sana iki hikâye anlattım. Ne kadar benziyorlar dedim. Benzemeyen yeri kesmiştim.
 
-Ve Orpheus dönüp ona bakar. Artık hiçbir şey olmaz.
-*Ses yok. Bakış uzun tutulur.*
+Bir daha anlatıyorum. Bu kez sessiz.
 
-Bir hikâyeyi yolda kim değiştirir?
+Orpheus'a bakmayacaksın diyen, ölülerin kraliçesi ile kralı. Japonya'da bunu söyleyen, kadının kendisi. Adı İzanami.
 
-Masalı yeniden basan iki kardeş. Dalgın bir bilgin. Adsız bir yazıcı. Bir kadının katili. Ben.
-*Boşluklar yan yana: kız, fil, kırlangıç, kadın.*
+Kapının ardından söylüyor. Bana bakma.
+*Sağ yarı ilk kez bütün ekranı kaplar.*
 
-Nasreddin Hoca kürsüye çıkar. Size ne anlatacağımı biliyor musunuz, der. Sonunu biliyorsun. *(D2-6)*
+İzanaki bekliyor. Bekliyor. Sonra tarağından bir diş kırıyor, yakıyor ve içeri giriyor.
+*Bir parmak ucu ışık.*
 
-Bu fıkranın bin yıldan eski bir hâli var. Endülüslü bir yazarın kitabında. Orada kürsüdeki adam Hoca değil. Kurnaz da değil. Ne söyleyeceğini unutmuş, o yüzden soruyor.
+Kadının bedeni çürümeye başlamış.
 
-Altı yüz yıl sonra Türkçede aynı kürsü, aynı soru. Adam Hoca olmuş. Ve hiçbir şey unutmuyor.
+Orpheus'un karısı sitem etmiyordu. İzanami bağırıyor.
+*Kesilen şerit yerine oturur.*
 
-Hikâye, adamın unuttuğunu unutmuş.
+Beni nasıl utandırırsın!
+*Kadın ilk kez kadrajın ortasında, yüzü gölgede. Dört saniye.*
 
-Yarın sen de bunu birine anlatacaksın. Kısaltacaksın, herkes kısaltır. Birini mutlaka yolda bırakacaksın.
+İzanami'nin sesini ben kestim. Öteki hikâyeye uymuyordu.
 
-Bilenler bilmeyenlere anlatsın.
-*Boş sayfadan kırlangıç havalanır. Kare boş kalır.*
+## 7. Dışarı çıkmam lazım
+
+Bir tane daha var.
+*İlk kare geri gelir. Aynı oda, aynı yatak. Kız ağzını açar. Bu kez çıt büyük duyulur.*
+
+Büyükanne, dişlerin ne kadar büyük demişti. Sonra ağzını bir daha açtı. Sen kurda bakıyordun.
+
+1697'deki kitapta kızın başka sözü yok. Bu doğru. Ama Fransa'da bir köyde bu masalı başka türlü anlatmışlar. Bin sekiz yüzlerin sonunda biri yazmış. Hangisi daha eski, bilmiyoruz. O masalda kız bir şey söylüyor. Bunu sana en başta söylemedim.
+*Makas masaya bırakılır.*
+
+Bu kez kimseyi çağırmıyorum.
+
+Dışarı çıkmam lazım, diyor kız.
+
+Kurt kızın ayağına bir ip bağlıyor, öyle salıyor.
+*Filmin başından beri ayağında duran ip.*
+
+Kız ipi çözüyor. Erik ağacına bağlıyor.
+
+Ve koşuyor.
+*Kapı açık. Sayfada kız biçiminde bir boşluk. Koşan ayak sesleri.*
+
+Bu masalda da avcı yok.
+
+Bu boşluğu ben kesmedim.
+*Ayak sesleri uzaklaşır. İp gerilir, erik dalı eğilir. Karanlıktan bir kanat çıkar, dala konar.*
+
+Yalnız, ayak sesini ben ekledim.
+*Kırlangıç dalda. Rüzgâr. Kesme.*
