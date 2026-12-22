@@ -28,19 +28,19 @@ Bu kuşu tanıyorsun.
 *Kâğıt güvercin gerçek sikkedeki yerine oturur. (Kör denetmen, 22 Aralık: eskiden bu sahnede "konacak yer bulamamış" deniyordu; görüntü sözün tersini söylüyordu.)*
 
 Nuh'u düşündün. Bu Nuh değil.
-*Denizden kil tablet kalkar.*
+*Sikke ekseninde döner, incelir; aynı eksende kil tablet açılır.*
 
-Kilde yazan sıra şu. Önce güvercin. Sonra kırlangıç. Sonra kuzgun. *(1)*
+Kilde yazan sıra şu. Önce güvercin; döndü. Sonra kırlangıç; o da döndü. Sonra kuzgun. *(1)*
 
 Kuzgun dönmedi. Gemideki adam karayı, dönmeyen kuştan anladı.
 
 Şimdi Nuh'un gemisi. Aynı su, aynı pencere. Kuzgun burada ilk sırada. Güvercin arkasında.
-*Gemi gerçek taşbaskının içinden kesilip kalkar. Kuzgun üst denizden sökülüp aşağıya iner. Kırlangıç yerinden düşer; anlatıcı bunu söylemez.*
+*Gemi gerçek taşbaskının içinden kesilip kalkar. Kuzgun üst denizden sökülüp aşağıya iner. İki dünyada da gemi sağda, kuşlar sola uçar: önde giden ilk salınandır. Kırlangıç yeni sayfanın kenarında yer arar, sayfanın arkasına kayar; anlatıcı bunu söylemez.*
 
 Bir eksik var.
 
 Kırlangıç nereye gitti?
-*Kuzgun başını çevirir, masanın kenarındaki kırlangıca bakar.*
+*Beyaz sayfada kırlangıç biçiminde bir boşluk; içinden kızıl dünya görünür, kuş bir an arkasından geçer. Kuzgun boşluğa bakar. (İki denetçi, 22 Aralık: eskiden kuş gözümüzün önünde boğuluyordu, soru boşa düşüyordu.)*
 
 Birbirini hiç görmemiş insanlar neden aynı hikâyeleri anlatıyor? Genelde iki cevap verilir: ya hepsi aynı kaynaktan çıktı, ya da insan her yerde insan.
 Ben kırlangıcın peşindeyim. Çünkü bir hikâye yola çıkınca, birileri hep yolda kalıyor.
