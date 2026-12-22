@@ -17,9 +17,10 @@ Uzun videolar 18:00. Filozoflar serisinin yeni sesli hâlleri Studio'ya yüklend
 | 28 Aralık | Lale Çılgınlığı | 4 Ocak |
 | 30 Aralık | Theodora | 6 Ocak |
 | **1 Ocak** | *(boş: Odysseia 22 Aralık'ta kullanıcı kararıyla durdu; sıradaki mitoloji belgeseli, günü pilottan sonra)* ~~Odysseia~~ (17 Aralık akşamı kullanıcının kararı: 7 Ocak'tan öne çekildi; teslim 30 Aralık) | 8 Ocak |
-| 3, 5, 7 Ocak… | iki günde bir düzen kalıcı; **bu günler için hazır video yok** (Çernobil tarihsiz yedekte) | |
+| **3 Ocak** | **Çernobil** ("Çernobil'in Çayını Sen İçer miydin?"; kullanıcının kararı, 18 Aralık'ta verildi, 22 Aralık'ta Duete üzerinden ulaştı) | 10 Ocak |
+| 5, 7 Ocak… | iki günde bir düzen kalıcı; bu günler için hazır video yok | |
 
-Çernobil tarihsiz yedekte. **Ölçüm (aynı gün, kullanıcının kararı): yalnız 7. gün; 48. saat ölçümü kalktı.** "Önceki videonun 48. saati yeni video yayına girmeden alınır" kuralı düştü. Aşağıdaki eski takvim metni tarih kaydı olarak duruyor.
+Yedekte video kalmadı. **Ölçüm (aynı gün, kullanıcının kararı): yalnız 7. gün; 48. saat ölçümü kalktı.** "Önceki videonun 48. saati yeni video yayına girmeden alınır" kuralı düştü. Aşağıdaki eski takvim metni tarih kaydı olarak duruyor.
 
 - **Yayın:** YouTube Studio'da kullanıcı elle yapar.
   - Dosyalar `SendUserFile` ile gönderilir; her video için adım adım bir `yayin.md` yazılır.

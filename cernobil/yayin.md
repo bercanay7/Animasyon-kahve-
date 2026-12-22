@@ -3,9 +3,8 @@
 Yükleme YouTube Studio'da bilgisayardan yapılır. YouTube'un kendi zamanlaması kullanıldığı için yükleme bittikten sonra bilgisayarın açık kalması gerekmez.
 
 ## Zamanlama (Europe/Istanbul)
-- **TARİH BELİRSİZ (3 Aralık, kullanıcının kararı):** video tamponda; seri sonrası yol merkezde planlanıyor. Aşağıdaki tarihler geçersiz; yeni tarih verilince bu satır güncellenir.
-- **Uzun video (öneri):** 14 Aralık 2026 Pazartesi, 18:00. Dört günde bir düzeninin sıradaki yuvası (Frankenstein 6 Aralık, Lale Çılgınlığı 10 Aralık; 27 Kasım'da yer değiştirdiler). Takvim kullanıcının; başka güne alınırsa yalnız bu satır ve ölçüm günleri değişir.
-- **Ölçüm:** 48. saat 16 Aralık 18:00; 7. gün 21 Aralık. Lale'nin 48. saat ölçümü (12 Aralık) bu video yayına girmeden alınır.
+- **Uzun video: 3 Ocak 2027 Pazar, 18:00** (kullanıcının kararı, 22 Aralık'ta ulaştı). 7. gün ölçümü 10 Ocak; 48. saat ölçülmez.
+- **3 Ocak'tan önce merkezde yapılacak:** altyazı zamanları güncel denetimden kaldı (72 cümlenin 24'ü sesle kayıyor, dört satır uzun); SRT düzeltilip yeniden gönderilir. İlk cümle bugünkü ölçüye göre uzun (7,5 sn); değişmesi yeni seslendirme ister, kullanıcı istemedikçe dokunulmaz.
 
 ## Yayından önce: dört sayfaya bakılacak (kullanıcı)
 Videodaki bütün sözler Milliyet arşivinin **OCR metninden** alındı (`kaynak/ARSIV.md`). Sayfa görüntüsü arşivde oturum açınca görülüyor; bu oturumdan açılamadı. Şu dört sayfaya bir kez bakılması yeterli:
