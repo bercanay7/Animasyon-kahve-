@@ -41,8 +41,8 @@ def bambu(ad, isi=False):
     if isi:                                                                               # yanan uç: kömür ve kor, 'kor' özniteliği uçta 1
         kr = Y('ShaderNodeAttribute'); kr.attribute_name = 'kor'; yv = Y('ShaderNodeValue'); yv.name = 'yanma'; c = Y('ShaderNodeMath'); c.operation = 'MULTIPLY'; L(kr.outputs['Fac'], c.inputs[0]); L(yv.outputs['Value'], c.inputs[1])
         m2 = Y('ShaderNodeMix'); m2.data_type = 'RGBA'; m2.inputs['B'].default_value = (.008, .006, .005, 1); L(c.outputs['Value'], m2.inputs['Factor']); L(mx.outputs['Result'], m2.inputs['A']); L(m2.outputs['Result'], b.inputs['Base Color'])
-        kn = Y('ShaderNodeTexNoise'); kn.inputs['Scale'].default_value = 9; L(tc.outputs['Object'], kn.inputs['Vector']); kq = Y('ShaderNodeMapRange'); kq.inputs['From Min'].default_value = .5; kq.inputs['From Max'].default_value = .7; kq.inputs['To Max'].default_value = 9; L(kn.outputs['Fac'], kq.inputs['Value'])
-        em = Y('ShaderNodeMath'); em.operation = 'MULTIPLY'; L(c.outputs['Value'], em.inputs[0]); L(kq.outputs['Result'], em.inputs[1]); b.inputs['Emission Color'].default_value = (1, .16, .02, 1); L(em.outputs['Value'], b.inputs['Emission Strength'])
+        kn = Y('ShaderNodeTexNoise'); kn.inputs['Scale'].default_value = 9; L(tc.outputs['Object'], kn.inputs['Vector']); kq = Y('ShaderNodeMapRange'); kq.inputs['From Min'].default_value = .5; kq.inputs['From Max'].default_value = .7; kq.inputs['To Max'].default_value = 4.5; L(kn.outputs['Fac'], kq.inputs['Value'])
+        em = Y('ShaderNodeMath'); em.operation = 'MULTIPLY'; L(c.outputs['Value'], em.inputs[0]); L(kq.outputs['Result'], em.inputs[1]); b.inputs['Emission Color'].default_value = (1, .11, .008, 1); L(em.outputs['Value'], b.inputs['Emission Strength'])
     return m
 M, MY = bambu('bambu'), bambu('bambu_yanan', True)
 def oznit(o, ad, f): v = np.empty(len(o.data.vertices)*3, np.float32); o.data.vertices.foreach_get('co', v); o.data.attributes.new(ad, 'FLOAT', 'POINT').data.foreach_set('value', np.clip(f(v.reshape(-1, 3)), 0, 1).astype(np.float32))
@@ -55,7 +55,8 @@ for i in range(N):
         z = np.array(y)[:, 2]; k = np.clip((BOY-z)/3.6, 0, 1)**.6; bas = np.clip((1.9-z)/.7, 0, 1); e = (.115+.055*bas)*(.30+.70*k); return e, .20*(.45+.55*k)
     if i < N-1: y = sol+yay+sag; e, d = olc(y); o = cita(f'u{i}', y, e, d, M, ton=rs.rand()); lakla(o)
     else:                                                                                 # dış çıta: sağ dişi kopacak
-        s1 = [p for p in sag if p[2] <= KIR]; s2 = [p for p in sag if p[2] >= KIR-.03]; y = sol+yay+s1; e, d = olc(y); o = cita('dis', y, e, d, M, kirik=(False, True), ton=.55); lakla(o)
+        y = sol+yay+sag; e, d = olc(y); SAGLAM = cita('saglam', y, e, d, M, ton=.55); lakla(SAGLAM)                    # kırılana kadar görünen bütün çıta
+        s1 = [p for p in sag if p[2] <= KIR]; s2 = [p for p in sag if p[2] >= KIR-.03]; y = sol+yay+s1; e, d = olc(y); GUDUK = cita('dis', y, e, d, M, kirik=(False, True), ton=.55); lakla(GUDUK)
         e, d = olc(s2); kopuk = cita('kopuk', s2, e, d, MY, kirik=(True, False), ton=.55); oznit(kopuk, 'lak', lambda v: v[:, 0]*0); oznit(kopuk, 'kor', lambda v: (v[:, 2]-(BOY-1.5))/.8); UC = mathutils.Vector(s2[-1]); DIP = mathutils.Vector(s2[0])
 # bağ: üç bant ip
 mi = bpy.data.materials.new('ip'); mi.use_nodes = True; bi = mi.node_tree.nodes['Principled BSDF']; bi.inputs['Base Color'].default_value = (.045, .012, .008, 1); bi.inputs['Roughness'].default_value = .42
@@ -96,9 +97,9 @@ S.render.resolution_x = A.gen; S.render.resolution_y = int(round(A.gen*1.12/2)*2
 def yu(x): x = min(max(x, 0), 1); return x*x*x*(x*(6*x-15)+10)
 def kur(t):
     s = yu(t/A.sure); kok.rotation_euler = (math.radians(-6), math.radians(-9), math.radians(-24+17*s)); kok.location = (-.75, 0, 0)
-    g = yu((t-.15)/(T_KOP-.15)) if t < T_KOP else 0; k = max(0, t-T_KOP); c = 1-math.exp(-k*3.4)                                          # önce esner, sonra kopar, yavaşlayarak ayrılır
+    g = yu((t-.15)/(T_KOP-.15)); but = t < .30; SAGLAM.hide_render = not but; GUDUK.hide_render = kopuk.hide_render = but; k = max(0, t-T_KOP); c = 1-math.exp(-k*3.4)                                          # önce esner, sonra kopar, yavaşlayarak ayrılır
     titre = .035*math.exp(-k*7)*math.sin(k*46) if k > 0 else 0
-    R = mathutils.Matrix.Rotation(math.radians(7*g+19*c)+titre, 4, 'Y'); D = mathutils.Vector((.85*c, -.55*c, .45*c)); kopuk.matrix_local = mathutils.Matrix.Translation(DIP+D) @ R @ mathutils.Matrix.Translation(-DIP)
+    R = mathutils.Matrix.Rotation(math.radians(3.5*g+22.5*c)+titre, 4, 'Y'); D = mathutils.Vector((.85*c, -.55*c, .45*c)); kopuk.matrix_local = mathutils.Matrix.Translation(DIP+D) @ R @ mathutils.Matrix.Translation(-DIP)
     bpy.context.view_layer.update(); uc = kopuk.matrix_world @ UC; y = max(0, t-T_YAN); b = (1-math.exp(-y*3.2))*(1+.35*math.exp(-((y-.28)/.14)**2)); ti = .5*math.sin(t*17.3)+.3*math.sin(t*29.1+1)+.2*math.sin(t*41.7+2)
     kopuk.data.materials[0].node_tree.nodes['yanma'].outputs[0].default_value = min(1, y*2.2)
     bo = 2.0*b*(1+.06*ti); ALV.scale = (.80*b**.8+.001, .80*b**.8+.001, bo+.001); ALV.location = uc+mathutils.Vector((.02*ti, 0, bo*.80-.12)); nt.nodes['dalga'].inputs['W'].default_value = t*1.3; nt.nodes['akis'].inputs['Location'].default_value = (0, 0, -t*3.6); nt.nodes['guc'].outputs[0].default_value = 9.0 if b > .01 else 0
@@ -119,5 +120,5 @@ for n in ([int(x) for x in A.kare.split(',')] if A.kare else range(int(round(A.s
         for o in tarak: o.is_holdout = False
         f = np.asarray(Image.open(g2).convert('RGB'), np.float32)/255; f = np.clip(f-f[:8, :8].mean((0, 1)), 0, 1); hale = np.stack([gf(f[..., c], A.gen*.035) for c in range(3)], -1)*.75+np.stack([gf(f[..., c], A.gen*.011) for c in range(3)], -1)*.45
         ky = lambda n: np.clip(np.minimum(np.arange(n), np.arange(n)[::-1])/(n*.06), 0, 1); hale *= (ky(f.shape[0])[:, None]*ky(f.shape[1])[None])[..., None]      # hale kadraj kenarında sönsün
-        f = 1-(1-f)*(1-np.clip(hale, 0, 1)); af = f.max(-1); po = r[..., :3]*r[..., 3:]; pr = f+po*(1-af[..., None]*.55)*(1-f); al = 1-(1-r[..., 3])*(1-af); r = np.dstack([np.clip(pr/np.maximum(al, 1e-4)[..., None], 0, 1), al]); os.remove(g2)
+        f = 1-(1-f)*(1-np.clip(hale, 0, 1)); af = f.max(-1); po = r[..., :3]*r[..., 3:]; pr = f+po*(1-af[..., None]*.55)*(1-f); al = 1-(1-r[..., 3])*(1-af); r = np.dstack([np.clip(pr/np.maximum(al, 1e-4)[..., None], 0, 1), al]); r[r[..., 3] < .02] = 0; os.remove(g2)
     os.remove(g1); Image.fromarray((r*255+.5).astype(np.uint8)).save(y+'.tmp', 'PNG'); os.replace(y+'.tmp', y); print(f'KARE {n} {time.time()-t0:.1f} sn', flush=True)

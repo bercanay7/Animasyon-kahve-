@@ -40,8 +40,9 @@ Her durak aynı soruya başka bir **şüpheliyle** cevap verir; masumdan kasıtl
 Toplam ~16–18 dk, kanca dahil. **Ülker çıktı:** soruya bağlanmıyor. **7'den 8'e geçiş hazır:** Medusa'ya bakılmaz, sonra "Bakma". **Liste olma riski:** duraklar "şimdi de şuna bakalım" ile değil, "kim yaptı?" sorgusuyla bağlanır; 5. durak kısa tutulur ya da 4'ün içine girer (3. adımda karar).
 
 ## Kapak sonucu (2. adım, 22 Aralık)
-Dokuz adaydan üç finalist (`kapak/final/`), iki kör turdan sonra: **1. AVCI YOKTU** (tanıdık masal, somut soru; iki turda da ilk) · **2. MEDUSA'YI KATİLİ ANLATTI** · **3. KİM SİLDİ?** (yüzü silinmiş Medusa). Üçü ayrı söz verir, YouTube'un üçlü testine girer.
+Dokuz adaydan üç finalist (`kapak/final/`), iki kör turdan sonra: **1. AVCI YOKTU** (tanıdık masal, somut soru; dört okumanın üçünde ilk) · **2. MEDUSA'YI KATİLİ ANLATTI** · **3. KİM SİLDİ?** (yüzü silinmiş Medusa). Üçü ayrı söz verir, YouTube'un üçlü testine girer.
 - **Başlık önerisi:** "Bildiğin Hikâyeleri Kim Değiştirdi?" (35 karakter). Yedek: "Bildiğin Hikâyeler Böyle Değildi".
 - **Elenen:** haleli yüzsüz aziz (peygamber tasviri sanılabilir, ayrıca Josafat değil) · AYNI ADAM (iki inancı eşitliyor okunuyor) · kutu ve küp (soru havada) · kuş boşluğu (küçük boyda seçilmiyor) · KATİLİNE SORDULAR (gerçek suç haberi gibi).
 - **Kapağın metne yüklediği borç (3. adım):** ilk 5 saniye üç kapağı da karşılar, yani açılış tek hikâyeye değil "bildiğin hâli değil" fikrine dayanır. Kırmızı Başlıklı Kız ve Medusa filmin geç yerinde kalamaz. "Kim sildi?" sorusu itirafta cevaplanır.
+- **Neon'un ikinci turu (düzeltilmiş kapaklar, son düzeltmelerden önceki hâl):** aynı üç kapağı teste koydu, ama ilk sırayı MEDUSA'YI KATİLİ ANLATTI'ya verdi (8/10; AVCI YOKTU 7, KİM SİLDİ? 5). Yani birinci kesin değil; YouTube testi karar verir. Süre etiketi AVCI YOKTU'da sepete geliyor, yüze değmiyor.
 - **Sınır:** kör okuyucular yapay zekâdır, tıklama ölçülmedi. Rakip kapaklarla yan yana bakılmadı.
