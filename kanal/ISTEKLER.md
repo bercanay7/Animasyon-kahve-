@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 22 Ara | "Hook, kanca ve kurguyu önce mi ayarlasaydık, sonra görseli; uydurmakla kalmayalım" (kullanıcı) | yapılıyor | Kabul. Beş kanca adayı iki okuyucuyla sınandı: "hiç yaşamamış aziz, tek nokta" birinci, pilottaki kuş açılışı dördüncü. Kurgu haritası: `mitolojiler/KANCA_VE_KURGU.md` (dal `video/mitolojiler`). Kanca kilitlenene kadar yeni sahne çizilmez; açılış ve Nuh/Josafat kararı kullanıcıda |
 | 22 Ara | Pilotu beğendim; kör denetmenden geçsin; kuşun FPS'ine bak, mümkünse 60 FPS (kullanıcı) | yapılıyor | Film 60 kare/sn, kuş pozu artık her karede yeni (eskiden 15 poz/sn). Denetim sürüyor; film boyunca bu ayar geçerli (`?poz=15` eski hâli) |
 | 22 Ara | Filozof videolarının paketlemesi sıkıntılı; kapaklara adam akıllı bir şey yapalım (kullanıcı) | yapılıyor | On yeni kapak tek seri düzeninde: `filozoflar/kapak_seri/OKU.md`. Kör testte beşte beş yeni kapak birinci. Kullanıcı onayladı ("Duete ver de eklesin"): iş Duete'ye **ulaşmadı** (proje sohbeti kapanmış); hazır metin kullanıcıya verildi, `filozoflar/kapak_seri/DUETE.md`. Önce veri okunacak, sonra kapak değişecek; başlıklar aynı kalıyor (Aristoteles başlığı ayrıca sorulacak). Değişim günü gelince KS1 tahmini o günden sayılır |
 | 22 Ara | (Duete üzerinden, kullanıcının Allow'uyla) Çernobil 3 Ocak'ta yayınlansın | yapılıyor | Takvime işlendi, altyazı düzeltildi ve kullanıcıya gönderildi; kullanıcı dört Milliyet sayfasına bakacak (`cernobil/yayin.md`) |
