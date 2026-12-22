@@ -1,5 +1,5 @@
-# Senaryo, on birinci sürüm: Dur, birini buldum (22 Aralık 2026, gece)
-Kurgu `KURGU_SENTEZ.md`; olgu `OLGU_DENETIMI.md`, `DOGRULAMA.md`, `DOGRULAMA_2.md`. Yeni ip (taze okuyucunun önerisi): **kız her durakta bir şey söyleyecek olur, anlatıcı sözünü keser.** Son itiraf budur. Seslendirme yok. `##` bölüm, `*yıldızlı*` görüntü ve ses; geri kalan okunur.
+# Senaryo, on ikinci sürüm, KİLİTLİ: Dur, birini buldum (22 Aralık 2026, gece)
+Kurgu `KURGU_SENTEZ.md`; olgu `OLGU_DENETIMI.md`, `DOGRULAMA.md`, `DOGRULAMA_2.md`. Yeni ip (taze okuyucunun önerisi): **kız her durakta bir şey söyleyecek olur, anlatıcı sözünü keser.** Son itiraf budur. Seslendirme bu metinden. `##` bölüm, `*yıldızlı*` görüntü ve ses; geri kalan okunur.
 
 ## 0. Avcı gelmiyor
 
@@ -35,10 +35,10 @@ Kız karanlıkta elini uzatıyor. Tüy. Islak bir kanat.
 
 Seni de mi kurt yedi?
 
-Hayır, diyor kırlangıç. Ben kara arıyordum.
+Hayır, diyor kırlangıç. Ben konacak yer arıyordum.
 *Işık. Pilot: gemi, su, sikke, tablet.*
 
-Doğru söylüyor. Gılgamış Destanı'nda yazıyor. Tufan olmuş, gemi bir dağa oturmuş. Gemideki adam kara bulsunlar diye kuş salıyor.
+Doğru söylüyor. Gılgamış Destanı'nda yazıyor. Tufan olmuş, gemi bir dağa oturmuş. Gemideki adam, su çekildi mi diye kuş salıyor.
 
 Güvercin. Gidiyor, dönüyor. Kırlangıç. Gidiyor, dönüyor. Kuzgun.
 *Müzik durur. Yalnız kanat, sonra o da yok.*
@@ -83,15 +83,15 @@ Dur, diyorum. Bu sefer buldum.
 
 ## 3. Güvercinler
 
-Külkedisi'nin iki güvercini. 1812'deki kitapta yazıyor. Kızın işini görüyorlar, sırrını tutuyorlar, sonunda prense aradığı kızı gösteriyorlar. Kötü kız kardeşler korkudan sararıyor. O kadar.
+Külkedisi'nin iki güvercini. 1812'deki kitapta yazıyor. Kızın işini görüyorlar, ona akıl veriyorlar, sonunda prense aradığı kızı gösteriyorlar. Kötü kız kardeşler korkudan sararıyor. O kadar.
 *Işık. 1812 baskısı. Makas iki güvercini keser.*
 
 Alıp kızın omzuna konduruyorum. İlk kez gülümsüyor.
 *Karanlık. Masadaki kitabın sayfası kendi kendine döner.*
 
-1819. Aynı kitap, aynı masal, yedi yıl sonra bir daha basılmış. Güvercinler düğüne geliyor. Kız kardeşlerin omzuna konuyorlar.
+1819. Aynı kitap, aynı masal, yedi yıl sonra bir daha basılmış. Güvercinler Külkedisi'nin omuzlarına konuyor. Biri sağına, biri soluna. Kız kardeşler düğüne geliyor.
 
-Ve gözlerini oyuyorlar.
+Ve güvercinler gözlerini oyuyor.
 *Karanlık. Güvercinler başlarını kızın yüzüne çevirir.*
 
 Onları geri çekiyorum.
