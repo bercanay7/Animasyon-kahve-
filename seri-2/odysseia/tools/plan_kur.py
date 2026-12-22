@@ -30,7 +30,8 @@ P = [
   ('E08', 'E08', 'firlat', 'L4', 'dev kazığı fırlatır'),
   ('F01', 'F05', 'komsular', 'L5b gece', 'düzensiz dev siluetleri'),
   ('F06', 'F06', 'kaptanyakin', 'L4', 'yüz'),
-  ('G01', 'G02', 'esik', 'L5b', 'oturan kör dev'),
+  ('G01', 'G01', 'kayayerinde', 'L4', 'kaya yerinde; kör dev yoklar'),
+  ('G02', 'G02', 'esik', 'L5b', 'kayayı çeker, eşiğe oturur'),
   ('G03', 'G06', 'koclar', 'L4', 'bağlama; koç altında adam'),
   ('G07', 'G08', 'yoklar', 'L5', 'sırt yoklayan el'),
   ('G09', 'G10', 'buyukkoc', 'L5 yakın', 'dev okşar'),
@@ -133,8 +134,11 @@ SESSIZ = [
   ('S10', 2.0, 'anlatan adam susar'),
   ('Z01', 3.0, 'boş kürekler; bitiş ekranı bu planın içinde'),
 ]
+BOL = {'sorgu', 'sabah', 'sirik', 'aksam', 'sarap', 'kimse', 'koclar', 'buyukkoc', 'gemiye', 'kaya2', 'liman', 'kayayagar', 'kirke', 'skylla', 'halat', 'yoklar'}  # segment başına ayrı plan: sahne p.ilk'e göre değişir
 Z = json.load(open('vo/zaman.json')); z = {s['id']: s for s in Z['segment']}; ids = list(z); sz = {k: (d, n) for k, d, n in SESSIZ}
 planlar, kayma = [], 0.0
+_ids = [s['id'] for s in json.load(open('vo/zaman.json'))['segment']]
+P = sum(([(i, i, k, src, n) for i in _ids[_ids.index(a):_ids.index(b) + 1]] if k in BOL else [(a, b, k, src, n)] for a, b, k, src, n in P), [])
 for a, b, k, src, n in P:
     planlar.append({'bas': round(z[a]['film_bas'] + kayma, 2), 'bit': round(z[b]['film_bit'] + kayma, 2), 'ilk': a, 'son': b, 'sahne': k, 'kaynak': src, 'not': n})
     for i in ids[ids.index(a):ids.index(b) + 1]:

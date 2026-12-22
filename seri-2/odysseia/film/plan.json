@@ -77,8 +77,62 @@
   },
   {
    "bas": 66.64,
-   "bit": 98.41,
+   "bit": 71.63,
    "ilk": "B01",
+   "son": "B01",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 71.63,
+   "bit": 74.58,
+   "ilk": "B02",
+   "son": "B02",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 74.58,
+   "bit": 80.56,
+   "ilk": "B03",
+   "son": "B03",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 80.56,
+   "bit": 83.56,
+   "ilk": "B04",
+   "son": "B04",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 83.56,
+   "bit": 88.37,
+   "ilk": "B05",
+   "son": "B05",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 88.37,
+   "bit": 93.33,
+   "ilk": "B06",
+   "son": "B06",
+   "sahne": "sorgu",
+   "kaynak": "L4",
+   "not": "dev yakın / kaptan yakın, çapraz"
+  },
+  {
+   "bas": 93.33,
+   "bit": 98.41,
+   "ilk": "B07",
    "son": "B07",
    "sahne": "sorgu",
    "kaynak": "L4",
@@ -104,8 +158,26 @@
   },
   {
    "bas": 127.92,
-   "bit": 141.88,
+   "bit": 133.73,
    "ilk": "C01",
+   "son": "C01",
+   "sahne": "sabah",
+   "kaynak": "L4/L5b",
+   "not": "taş kapanır; sayaç on iki adam → sekiz"
+  },
+  {
+   "bas": 133.73,
+   "bit": 137.36,
+   "ilk": "C02",
+   "son": "C02",
+   "sahne": "sabah",
+   "kaynak": "L4/L5b",
+   "not": "taş kapanır; sayaç on iki adam → sekiz"
+  },
+  {
+   "bas": 137.36,
+   "bit": 141.88,
+   "ilk": "C03",
    "son": "C03",
    "sahne": "sabah",
    "kaynak": "L4/L5b",
@@ -113,8 +185,35 @@
   },
   {
    "bas": 141.88,
-   "bit": 162.81,
+   "bit": 149.1,
    "ilk": "C04",
+   "son": "C04",
+   "sahne": "sirik",
+   "kaynak": "L4",
+   "not": "zeytin gövdesi, sivriltme, kura"
+  },
+  {
+   "bas": 149.1,
+   "bit": 154.26,
+   "ilk": "C05",
+   "son": "C05",
+   "sahne": "sirik",
+   "kaynak": "L4",
+   "not": "zeytin gövdesi, sivriltme, kura"
+  },
+  {
+   "bas": 154.26,
+   "bit": 157.18,
+   "ilk": "C06",
+   "son": "C06",
+   "sahne": "sirik",
+   "kaynak": "L4",
+   "not": "zeytin gövdesi, sivriltme, kura"
+  },
+  {
+   "bas": 157.18,
+   "bit": 162.81,
+   "ilk": "C07",
    "son": "C07",
    "sahne": "sirik",
    "kaynak": "L4",
@@ -129,8 +228,17 @@
   },
   {
    "bas": 164.31,
-   "bit": 174.78,
+   "bit": 169.68,
    "ilk": "C08",
+   "son": "C08",
+   "sahne": "aksam",
+   "kaynak": "L4",
+   "not": "koçlar içeri; sayaç altı"
+  },
+  {
+   "bas": 169.68,
+   "bit": 174.78,
+   "ilk": "C10",
    "son": "C10",
    "sahne": "aksam",
    "kaynak": "L4",
@@ -138,8 +246,44 @@
   },
   {
    "bas": 174.78,
-   "bit": 198.02,
+   "bit": 177.93,
    "ilk": "D01",
+   "son": "D01",
+   "sahne": "sarap",
+   "kaynak": "L4",
+   "not": "tas, üç kez"
+  },
+  {
+   "bas": 177.93,
+   "bit": 181.04,
+   "ilk": "D02",
+   "son": "D02",
+   "sahne": "sarap",
+   "kaynak": "L4",
+   "not": "tas, üç kez"
+  },
+  {
+   "bas": 181.04,
+   "bit": 186.47,
+   "ilk": "D03",
+   "son": "D03",
+   "sahne": "sarap",
+   "kaynak": "L4",
+   "not": "tas, üç kez"
+  },
+  {
+   "bas": 186.47,
+   "bit": 192.91,
+   "ilk": "D04",
+   "son": "D04",
+   "sahne": "sarap",
+   "kaynak": "L4",
+   "not": "tas, üç kez"
+  },
+  {
+   "bas": 192.91,
+   "bit": 198.02,
+   "ilk": "D05",
    "son": "D05",
    "sahne": "sarap",
    "kaynak": "L4",
@@ -147,8 +291,26 @@
   },
   {
    "bas": 198.02,
-   "bit": 214.19,
+   "bit": 202.3,
    "ilk": "D06",
+   "son": "D06",
+   "sahne": "kimse",
+   "kaynak": "L4 + dipinto ΟΥΤΙΣ",
+   "not": "ad yazılır"
+  },
+  {
+   "bas": 202.3,
+   "bit": 208.69,
+   "ilk": "D07",
+   "son": "D07",
+   "sahne": "kimse",
+   "kaynak": "L4 + dipinto ΟΥΤΙΣ",
+   "not": "ad yazılır"
+  },
+  {
+   "bas": 208.69,
+   "bit": 214.19,
+   "ilk": "D08",
    "son": "D08",
    "sahne": "kimse",
    "kaynak": "L4 + dipinto ΟΥΤΙΣ",
@@ -262,17 +424,53 @@
   },
   {
    "bas": 285.58,
-   "bit": 296.4,
+   "bit": 288.02,
    "ilk": "G01",
+   "son": "G01",
+   "sahne": "kayayerinde",
+   "kaynak": "L4",
+   "not": "kaya yerinde; kör dev yoklar"
+  },
+  {
+   "bas": 288.02,
+   "bit": 296.4,
+   "ilk": "G02",
    "son": "G02",
    "sahne": "esik",
    "kaynak": "L5b",
-   "not": "oturan kör dev"
+   "not": "kayayı çeker, eşiğe oturur"
   },
   {
    "bas": 296.4,
-   "bit": 317.44,
+   "bit": 300.55,
    "ilk": "G03",
+   "son": "G03",
+   "sahne": "koclar",
+   "kaynak": "L4",
+   "not": "bağlama; koç altında adam"
+  },
+  {
+   "bas": 300.55,
+   "bit": 306.28,
+   "ilk": "G04",
+   "son": "G04",
+   "sahne": "koclar",
+   "kaynak": "L4",
+   "not": "bağlama; koç altında adam"
+  },
+  {
+   "bas": 306.28,
+   "bit": 312.56,
+   "ilk": "G05",
+   "son": "G05",
+   "sahne": "koclar",
+   "kaynak": "L4",
+   "not": "bağlama; koç altında adam"
+  },
+  {
+   "bas": 312.56,
+   "bit": 317.44,
+   "ilk": "G06",
    "son": "G06",
    "sahne": "koclar",
    "kaynak": "L4",
@@ -280,8 +478,17 @@
   },
   {
    "bas": 317.44,
-   "bit": 327.42,
+   "bit": 322.02,
    "ilk": "G07",
+   "son": "G07",
+   "sahne": "yoklar",
+   "kaynak": "L5",
+   "not": "sırt yoklayan el"
+  },
+  {
+   "bas": 322.02,
+   "bit": 327.42,
+   "ilk": "G08",
    "son": "G08",
    "sahne": "yoklar",
    "kaynak": "L5",
@@ -289,8 +496,44 @@
   },
   {
    "bas": 327.42,
-   "bit": 354.65,
+   "bit": 333.94,
    "ilk": "G09",
+   "son": "G09",
+   "sahne": "buyukkoc",
+   "kaynak": "L5 yakın",
+   "not": "dev okşar"
+  },
+  {
+   "bas": 333.94,
+   "bit": 341.07,
+   "ilk": "G09b",
+   "son": "G09b",
+   "sahne": "buyukkoc",
+   "kaynak": "L5 yakın",
+   "not": "dev okşar"
+  },
+  {
+   "bas": 341.07,
+   "bit": 345.53,
+   "ilk": "G09c",
+   "son": "G09c",
+   "sahne": "buyukkoc",
+   "kaynak": "L5 yakın",
+   "not": "dev okşar"
+  },
+  {
+   "bas": 345.53,
+   "bit": 349.94,
+   "ilk": "G09d",
+   "son": "G09d",
+   "sahne": "buyukkoc",
+   "kaynak": "L5 yakın",
+   "not": "dev okşar"
+  },
+  {
+   "bas": 349.94,
+   "bit": 354.65,
+   "ilk": "G10",
    "son": "G10",
    "sahne": "buyukkoc",
    "kaynak": "L5 yakın",
@@ -298,8 +541,26 @@
   },
   {
    "bas": 354.65,
-   "bit": 369.42,
+   "bit": 357.72,
    "ilk": "G11",
+   "son": "G11",
+   "sahne": "gemiye",
+   "kaynak": "L1",
+   "not": "sayaç altı adam; kürekler iner"
+  },
+  {
+   "bas": 357.72,
+   "bit": 364.52,
+   "ilk": "G12",
+   "son": "G12",
+   "sahne": "gemiye",
+   "kaynak": "L1",
+   "not": "sayaç altı adam; kürekler iner"
+  },
+  {
+   "bas": 364.52,
+   "bit": 369.42,
+   "ilk": "G13",
    "son": "G13",
    "sahne": "gemiye",
    "kaynak": "L1",
@@ -456,8 +717,17 @@
   },
   {
    "bas": 468.24,
-   "bit": 475.86,
+   "bit": 473.22,
    "ilk": "H21",
+   "son": "H21",
+   "sahne": "kaya2",
+   "kaynak": "lib/kordev.js",
+   "not": "arkaya düşer"
+  },
+  {
+   "bas": 473.22,
+   "bit": 475.86,
+   "ilk": "H22",
    "son": "H22",
    "sahne": "kaya2",
    "kaynak": "lib/kordev.js",
@@ -582,8 +852,44 @@
   },
   {
    "bas": 559.58,
-   "bit": 580.33,
+   "bit": 564.78,
    "ilk": "J01",
+   "son": "J01",
+   "sahne": "liman",
+   "kaynak": "lib/liman.js 0–1,5 sn",
+   "not": "on bir içeri, biri dışarı"
+  },
+  {
+   "bas": 564.78,
+   "bit": 569.79,
+   "ilk": "J02",
+   "son": "J02",
+   "sahne": "liman",
+   "kaynak": "lib/liman.js 0–1,5 sn",
+   "not": "on bir içeri, biri dışarı"
+  },
+  {
+   "bas": 569.79,
+   "bit": 574.89,
+   "ilk": "J03",
+   "son": "J03",
+   "sahne": "liman",
+   "kaynak": "lib/liman.js 0–1,5 sn",
+   "not": "on bir içeri, biri dışarı"
+  },
+  {
+   "bas": 574.89,
+   "bit": 578.61,
+   "ilk": "J04",
+   "son": "J04",
+   "sahne": "liman",
+   "kaynak": "lib/liman.js 0–1,5 sn",
+   "not": "on bir içeri, biri dışarı"
+  },
+  {
+   "bas": 578.61,
+   "bit": 580.33,
+   "ilk": "J05",
    "son": "J05",
    "sahne": "liman",
    "kaynak": "lib/liman.js 0–1,5 sn",
@@ -591,8 +897,26 @@
   },
   {
    "bas": 580.33,
-   "bit": 592.81,
+   "bit": 585.63,
    "ilk": "J06",
+   "son": "J06",
+   "sahne": "kayayagar",
+   "kaynak": "lib/liman.js 1,5–6,4 sn",
+   "not": "sayaç söner"
+  },
+  {
+   "bas": 585.63,
+   "bit": 589.84,
+   "ilk": "J09",
+   "son": "J09",
+   "sahne": "kayayagar",
+   "kaynak": "lib/liman.js 1,5–6,4 sn",
+   "not": "sayaç söner"
+  },
+  {
+   "bas": 589.84,
+   "bit": 592.81,
+   "ilk": "J10",
    "son": "J10",
    "sahne": "kayayagar",
    "kaynak": "lib/liman.js 1,5–6,4 sn",
@@ -607,8 +931,35 @@
   },
   {
    "bas": 594.81,
-   "bit": 611.98,
+   "bit": 598.95,
    "ilk": "J11",
+   "son": "J11",
+   "sahne": "halat",
+   "kaynak": "lib/liman.js 6,4–8,6 sn",
+   "not": "tek gemi"
+  },
+  {
+   "bas": 598.95,
+   "bit": 603.28,
+   "ilk": "J12",
+   "son": "J12",
+   "sahne": "halat",
+   "kaynak": "lib/liman.js 6,4–8,6 sn",
+   "not": "tek gemi"
+  },
+  {
+   "bas": 603.28,
+   "bit": 606.42,
+   "ilk": "J13",
+   "son": "J13",
+   "sahne": "halat",
+   "kaynak": "lib/liman.js 6,4–8,6 sn",
+   "not": "tek gemi"
+  },
+  {
+   "bas": 606.42,
+   "bit": 611.98,
+   "ilk": "J14",
    "son": "J14",
    "sahne": "halat",
    "kaynak": "lib/liman.js 6,4–8,6 sn",
@@ -616,8 +967,17 @@
   },
   {
    "bas": 611.98,
-   "bit": 625.19,
+   "bit": 617.26,
    "ilk": "L01",
+   "son": "L01",
+   "sahne": "kirke",
+   "kaynak": "lib/kirke.js",
+   "not": "uyarı"
+  },
+  {
+   "bas": 617.26,
+   "bit": 625.19,
+   "ilk": "L09",
    "son": "L09",
    "sahne": "kirke",
    "kaynak": "lib/kirke.js",
@@ -751,8 +1111,26 @@
   },
   {
    "bas": 723.89,
-   "bit": 740.04,
+   "bit": 730.65,
    "ilk": "N06",
+   "son": "N06",
+   "sahne": "skylla",
+   "kaynak": "lib/skylla.js 2,6–6,2 sn",
+   "not": "herkes girdaba bakar"
+  },
+  {
+   "bas": 730.65,
+   "bit": 735.72,
+   "ilk": "N07",
+   "son": "N07",
+   "sahne": "skylla",
+   "kaynak": "lib/skylla.js 2,6–6,2 sn",
+   "not": "herkes girdaba bakar"
+  },
+  {
+   "bas": 735.72,
+   "bit": 740.04,
+   "ilk": "N08",
    "son": "N08",
    "sahne": "skylla",
    "kaynak": "lib/skylla.js 2,6–6,2 sn",

@@ -178,7 +178,7 @@ const KAM = { cekis: [1.45, 760, 640], yuzyakin: [1.9, 1330, 400], yuzyakin2: [1
 const TEK = new Set(['sayac', 'sayac_son', 'haykir', 'kordev', 'kaya1', 'kaya2', 'liman', 'kayayagar', 'halat', 'skylla', 'sis', 'kurulus', 'sirenler', 'balmumu', 'boskurek', 'altibos', 'buyukkoc', 'haykiris_dev', 'beddua', 'poseidon', 'acilan', 'sir_yaklas', 'geride', 'kaptansus']); // kendi içinde hareketli ya da kesmeli: kamera kesmesi eklenmez
 const ODAK = { sorgu: [[620, 420], [980, 760]], magaraic: [[1050, 780], [420, 820]], kimse: [[1100, 560]], kirke: [[1330, 560], [1640, 620]], sarap: [[760, 600]], uyuyandev: [[850, 780]], esik: [[700, 560]], komsular: [[1500, 560]], adak: [[1000, 640]], cagri: [[1300, 420]], beddua: [[1300, 420], [500, 800]] };
 const ES = { kaya1: 'kordev', kaya2: 'kordev', yalvaris: 'haykir' };
-PLAN.forEach((p, i) => { if (p.sessiz) { const o = PLAN[i - 1]; p.sahne = { H11: 'denizgenis', Z01: 'boskurek', E03: 'koz_sirik' }[p.sonra] || o.sahne; p.u0 = p.sahne === o.sahne ? o.bit - o.bas : 0; p.ilk = o.ilk; } });
+PLAN.forEach((p, i) => { if (p.sessiz) { const o = PLAN[i - 1]; p.sahne = { H11: 'denizgenis', Z01: 'boskurek', E03: 'kozyakin' }[p.sonra] || o.sahne; p.u0 = p.sahne === o.sahne ? o.bit - o.bas : 0; p.ilk = o.ilk; } });
 function renderAt(t) {
   let i = PLAN.findIndex(q => t < q.bit); if (i < 0) i = PLAN.length - 1; const p = PLAN[i], d = p.bit - p.bas, u = clamp(t - p.bas, 0, d) + (p.u0 || 0), k = ES[p.sahne] || p.sahne, fn = SAHNE[k];
   for (const x in OV) delete OV[x]; window.friezeFrame = bos; window.applyTexture = bos; window.FIG_T = t;
@@ -187,7 +187,7 @@ function renderAt(t) {
   window.friezeFrame = _ff; window.applyTexture = _at;
   // kamera: uzun planda 6–7 sn'de bir kesme (geniş ↔ yakın), her alt planda yavaş itiş; ardışık iki alt plan aynı ölçekte olmaz
   const ul = u - (p.u0 || 0), n = TEK.has(p.sahne) ? 1 : Math.max(1, Math.round(d / 6.5)), j = Math.min(n - 1, Math.floor(ul / d * n)), q = (ul - j * d / n) / (d / n), od = ODAK[k] || [[W * .5, H * .55]];
-  let z = 1 + q * .035, fx = W / 2, fy = H / 2; if (KAM[k]) { const km = typeof KAM[k] === 'function' ? KAM[k](ul / d) : KAM[k]; z = km[0] * (p.sessiz ? 1.25 : 1) + q * .05; fx = km[1]; fy = km[2]; } else if (p.sessiz && !TEK.has(p.sahne)) { z = 1.35 + q * .08; [fx, fy] = od[0]; } else if (j % 2) { z = 1.5 + q * .06; [fx, fy] = od[(j >> 1) % od.length]; }
+  let z = 1 + q * .035, fx = W / 2, fy = H / 2; if (KAM[k]) { const km = typeof KAM[k] === 'function' ? KAM[k](ul / d, p) : KAM[k]; z = km[0] * (p.sessiz ? 1.25 : 1) + q * .05; fx = km[1]; fy = km[2]; } else if (p.sessiz && !TEK.has(p.sahne)) { z = 1.35 + q * .08; [fx, fy] = od[0]; } else if (j % 2) { z = 1.5 + q * .06; [fx, fy] = od[(j >> 1) % od.length]; }
   const w = W / z, h = H / z, x0 = clamp(fx - w / 2, 0, W - w), y0 = clamp(fy - h / 2, 0, H - h);
   baseT(ana); ana.drawImage(sc, x0 * RS, y0 * RS, w * RS, h * RS, 0, 0, W, H);
   friezeFrame(ana, { col: '#C9703F', h: 46, off: t * 12, bandBg: '#0E0907' }); applyTexture(ana, .9);

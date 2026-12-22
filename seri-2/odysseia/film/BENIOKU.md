@@ -47,3 +47,9 @@ Kapandı (merkez): kelime ortası kesik yok; rükû, haç, selam okuması yok.
 - 14 yer tutucunun hepsi sahneye çevrildi (`motor/deneme/animatik_sahne2.js`, 31 sahne anahtarı): Aiolos ve tulum, dokuz gün (ip elde, çentik sayımı), İthaka ateşleri ve uyuyakalma, tuluma eğilen adamlar ve boşanan rüzgârlar, örtünüp yatma, Aiolos'un sırt dönmesi; sığır adası, güvertede tartışma ve yemin, açlık (bir ay, sönen ateş), içeri yürüyüş ve uyku, Eurylokhos'un konuşması, kesim (kadraj dışı: sürü eksilir, duman), kokuyla uyanma, sürünen deriler, altı gün; batan güneş ve yıldırım simgesi (Zeus figürsüz), durgun deniz, kara bulut, kırılan direk, yıldırım, dökülenler ve görünmez olma, omurga ve direk, 12–1–tahta; yedi yıl, sal, yüzme, denizden çıkış (giysisiz, beli dalgada), saray (kral, ad yazısı, dinleyenler), başkasının gemisi, uyku, kuma bırakılma, sis ve tanımama, evdeki yabancılar.
 - 127 plan, 935,3 sn. Kareler `kareler/animatik_v3_0..6.jpg`. Kaba: figürler rig pozu, mekânlar motor çizimi (levha yok); saray, Helios adası ve İthaka için Banana levhası düşünülebilir.
 - Sıra hatalarından fırtına bu turda kapandı (R03 durgun, R04 bulut, R05 direk kırılır, R06 yıldırım: dört ayrı plan). Kıyıda çıplak adam ve yabancı gemi maddeleri de kapandı (S07, S18–S21 ayrı planlar).
+
+## YARIM İŞ (22 Aralık, durduruldu)
+Kullanıcının "her şeyi durdur" kararı merkez üzerinden geldi; iş burada kesildi.
+- `tools/plan_kur.py`: çok cümleli 16 sahne cümle başına bölündü (`BOL`), plan 169'a çıktı; `G01` için `kayayerinde`, kor planının sessiz devamı için `kozyakin` anahtarı plana yazıldı ama **sahneleri henüz yok** (animatikte TASLAK yer tutucuya düşer).
+- `animatik.html`: kamera kancası `KAM[k](q, p)` oldu. Sahneler henüz cümleye (`p.ilk`) göre ayrışmıyor: sorgu, sırık hazırlığı, şarap, eşik, koçlar, liman, Skylla, ikinci kaya ve Kirke geniş planı için tasarım konuşmada duruyor, kod yazılmadı.
+- Son tam ve denetlenmiş durum: commit 14468350 (127 plan, taslak yok).
