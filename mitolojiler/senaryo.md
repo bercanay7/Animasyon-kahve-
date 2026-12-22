@@ -1,4 +1,4 @@
-# Senaryo, dokuzuncu sürüm: Dur, birini buldum (22 Aralık 2026, gece)
+# Senaryo, onuncu sürüm: Dur, birini buldum (22 Aralık 2026, gece)
 Kurgu `KURGU_SENTEZ.md`; olgu `OLGU_DENETIMI.md`, `DOGRULAMA.md`, `DOGRULAMA_2.md`. Yeni ip (taze okuyucunun önerisi): **kız her durakta bir şey söyleyecek olur, anlatıcı sözünü keser.** Son itiraf budur. Seslendirme yok. `##` bölüm, `*yıldızlı*` görüntü ve ses; geri kalan okunur.
 
 ## 0. Avcı gelmiyor
@@ -23,23 +23,21 @@ Yüz on beş yıl sonra basılan bir kitapta avcı var. Makasla onu oradan kesip
 
 Kız dışarıda.
 
-Ama öteki kitapta şimdi avcı biçiminde bir boşluk var. Ve oradaki kız, kurdun karnında.
+Ama onu kestiğim kitapta da bir Kırmızı Başlıklı Kız var. Orada şimdi avcı biçiminde bir boşluk duruyor. O kızı kim çıkaracak?
 
 ## 1. Kırlangıç
 
-Avcıyı yerine koyuyorum. Bizim kız yine karanlıkta. Bu kıza kendi kurtarıcısını bulacağım.
-
-Yalnız şunu bil. Kurdun karnında gördüğün her şeyi ben uyduruyorum. Dışarıda anlattıklarım kitaplarda yazılı.
+Avcıyı geri götürüyorum. Bizim kız yine karanlıkta. Ona kendi kurtarıcısını bulacağım.
 *Karanlık. Kızın ayağında bir ip; anlatıcı ondan söz etmez.*
 
 Kız karanlıkta elini uzatıyor. Tüy. Islak bir kanat.
 
 Seni de mi kurt yedi?
 
-Hayır, diyor kırlangıç. Ben bir tufandan geldim. Konacak yer bulamadım.
+Hayır, diyor kırlangıç. Beni yol bulmaya gönderdiler.
 *Işık. Pilot: gemi, su, sikke, tablet.*
 
-Doğru söylüyor. Kil bir tablette yazıyor. Bir gemi dağa oturmuş, aşağısı hep su. Gemideki adam bir güvercin salıyor. Gidiyor, dönüyor. Bir kırlangıç salıyor. Gidiyor, dönüyor. Bir kuzgun salıyor.
+Doğru söylüyor. Kil bir tablette yazıyor. Bir gemi dağa oturmuş, aşağısı hep su. Gemideki adam çıkacak bir kara arıyor. Bir güvercin salıyor. Gidiyor, dönüyor. Bir kırlangıç salıyor. Gidiyor, dönüyor. Bir kuzgun salıyor.
 *Müzik durur. Yalnız kanat, sonra o da yok.*
 
 Kuzgun dönmüyor.
@@ -49,7 +47,9 @@ Nuh'u düşündün. Bu Nuh değil. Nuh'un kuşları arasında kırlangıç yok.
 Peki o kırlangıca ne oldu?
 *Sayfada kırlangıç biçiminde boşluk. Üç saniye.*
 
-Bilmiyorum. Ben onu kızın yanına koydum. Belki bir çıkış bulur.
+Bilmiyorum. Kızın yanına onu ben koydum. Kurdun karnında gördüğün her şeyi ben uyduruyorum; dışarısı kitaplarda yazılı.
+
+Belki bir çıkış bulur.
 *Karanlık. Kırlangıç uçar, döner.*
 
 Gidiyor. Dönüyor.
@@ -60,12 +60,12 @@ Dur, diyorum. Birini buldum.
 
 ## 2. Kutu
 
-Umudu. Nerede durduğunu sen de biliyorsun. Pandora'nın kutusunda.
+Umudu. Karanlıkta insana en çok o lazım. Nerede durduğunu sen de biliyorsun. Pandora'nın kutusunda.
 *Kutu masaya gelir. Anlatıcı açar.*
 
 Boş.
 
-Çünkü yanlış kap. En eski anlatımda kutu yok. Kocaman bir toprak küp var. Kapağı kalkınca bütün dertler dünyaya dağılıyor, içeride bir tek umut kalıyor. Sonra çok okumuş bir adam, Erasmus, küp yazacağı yere kutu yazmış. Beş yüz yıldır hepimiz o boş kutuyu açıyoruz.
+Çünkü yanlış kap. En eski anlatımda kutu yok, kocaman bir toprak küp var. Kapağı kalkınca dertler dünyaya dağılıyor, içeride bir tek umut kalıyor. Sonra çok okumuş bir adam, Erasmus, küp yazacağı yere kutu yazmış. Beş yüz yıldır o boş kutuyu açıyoruz.
 *Işık. Küp; Erasmus'un sayfası.*
 
 Umut küpte. Küpü alıp kızın yanına koyuyorum. Umut kıza bildiği tek şeyi söylüyor.
@@ -100,10 +100,10 @@ Biliyorum, diyorum. Can yakmayan birini bulacağım.
 
 ## 4. Karanlığa inen adam
 
-Sevdiği için aşağı inen bir adam var. İki ayrı ülkede anlatılıyor.
+Sevdiği kadını çıkarmak için karanlığa inen bir adam var. İki ayrı ülkede anlatılıyor.
 *Işık: iki eserin kendi renkleri. Ekran ikiye ayrılır: solda Roma, sağda Japonya. Yalnız ayaklar ve zemin. Altta tek ses çizgisi: tak, tak, tak.*
 
-Sevdiği kadın ölmüş. Ölülerin ülkesine iniyor. Kadın yakınında. Göremiyor.
+Kadın ölmüş. Adam ölülerin ülkesine iniyor. Kadın çok yakınında. Adam onu göremiyor.
 
 Tek bir şart var. Bakma.
 
@@ -123,7 +123,9 @@ Yakaladın mı?
 Ayak sesini. Onu ben ekledim. Orpheus'un yolunda çıt çıkmıyor. İzanaki yürümüyor bile, kapalı bir kapının önünde bekliyor. Birbirlerine benzesinler diye altlarına aynı sesi koydum.
 *Kurgu masası. El ses şeridini çeker. Öteki el masada bir şeyi örter.*
 
-Hepsi bu. Zaten işimize yaramazlar. İkisi de çıkaramamış.
+Bir şey daha yaptım. Onu sonra söyleyeceğim.
+
+Kızın yanına elim boş dönüyorum.
 
 Kız ağzını açıyor.
 
@@ -148,7 +150,7 @@ Demek canavar, saldırıya uğramış bir kızmış. Peki bunu bize kim söylüy
 Medusa'ya soran olmamış.
 *Medusa'nın yüzü. Açık ağız. Üç saniye.*
 
-Bu sofrayı Romalı şair Ovidius kurmuş; kendi mi buldu, birinden mi duydu, bilmiyoruz. Yüzyıllar önce bir başkası Medusa'nın acısına iki kelime ayırmış. Acılar çekti.
+Bu sofrayı Romalı şair Ovidius kurmuş; kendi mi buldu, birinden mi duydu, bilmiyoruz. Daha eski bir şiirde Medusa'nın acısına iki kelime ayrılmış. Acılar çekti.
 
 Ona bir cümle yazayım diyorum. Medusa ne derdi?
 *Boş kâğıt. Kalem yaklaşır, durur.*
@@ -198,7 +200,7 @@ Ne diyecektin?
 Dışarı çıkmam lazım, diyor kız. Tuvaletim geldi.
 *Işık. Bir köy evi. Kurt başını kaldırır.*
 
-Bu cümleyi ben uydurmadım. Fransa'da bir köyde anlatmışlar, bin sekiz yüzlerin sonunda biri kâğıda geçirmiş. Hangi masal daha eski, bilmiyoruz. O masalda kurt onu henüz yutmamış.
+Bu cümleyi ben uydurmadım. Fransa'da bir köyde böyle anlatmışlar. Orada kurt kızı daha yutmamış.
 
 Kurt inanıyor. Kaçmasın diye ayağına yün bir ip bağlıyor.
 *Baştan beri ayağında duran ip.*
@@ -214,7 +216,7 @@ Eve varıyor. Kapıyı kapatıyor.
 Bu masalda da avcı yok.
 *Paris sayfası. Kurdun karnı boş: kız biçiminde bir boşluk.*
 
-Paris'teki sayfada kız biçiminde bir boşluk var.
+Paris'teki sayfada şimdi kız biçiminde bir boşluk var.
 
-Bunu ben kesmedim.
+Bunu ben kesmedim. Makas hâlâ masada.
 *İp erik dalında. Kırlangıç gelir, dala konar. Ayak sesleri uzaklaşır. Kesme.*
