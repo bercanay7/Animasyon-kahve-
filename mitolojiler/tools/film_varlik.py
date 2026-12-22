@@ -29,3 +29,9 @@ for ad, P in (('ayak_a', [[765, 2590], [860, 2585], [905, 2640], [915, 2740], [8
 b = cv2.imread(f'{M}/d19_0187.jpg'); yaz('y1819', al(kucult(b, 1300))); b = cv2.imread(f'{M}/m_336231.jpg'); yaz('erasmus', al(kucult(b[40:3560, 60:2820], 1500))); 
 b = cv2.imread(f'{M}/m_671008.jpg'); yaz('japon', al(kucult(b[470:2560, 420:3540], 2200))); b = cv2.imread(f'{M}/m_342621.jpg'); yaz('raimondi', al(kucult(b[100:3400, 90:2600], 1700)))
 for ad in ('kutu', 'kup', 'medusa'): yaz(ad, al(o(f'kapak/kaynak/{ad}.webp')))
+# küpün dibindeki müze gölgesi silinir
+a = o('kapak/kaynak/kup.webp'); h, w = a.shape[:2]; hs = cv2.cvtColor(a[..., :3], cv2.COLOR_BGR2HSV); m = np.zeros((h, w), bool); m[1110:] = True; g = cv2.morphologyEx(((hs[..., 1] < 45)&m).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9))); g = (cv2.dilate(g, np.ones((9, 9))) > 0)&m; a[g, 3] = 0
+_, lb, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 120).astype(np.uint8)); a[lb != 1+np.argmax(st[1:, 4]), 3] = 0; yaz('kup', a)
+# Eurydike: gravürün otu ve toprağı ayıklanır
+a = o('varlik/film/eurydike.webp'); m = np.full(a.shape[:2], 255, np.uint8); cv2.fillPoly(m, [np.array([[0, 1270], [250, 1270], [330, 1400], [400, 1560], [470, 1800], [455, 1960], [430, 2010], [380, 2060], [380, 2164], [0, 2164]])], 0); cv2.fillPoly(m, [np.array([[300, 2164], [420, 2118], [560, 2112], [640, 2090], [760, 2110], [880, 2150], [966, 2100], [966, 2164]])], 0)
+a[..., 3] = np.minimum(a[..., 3], cv2.GaussianBlur(m, (0, 0), 1.2)); yaz('eurydike', a)
