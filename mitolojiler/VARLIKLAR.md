@@ -167,3 +167,33 @@ Getty, Ms. Ludwig XV 9 (83.MR.179), Hagenau, 1469: yaklaşık 85 resimli sayfa, 
 | `kiz_b` | Doré'nin kızı (`kapak/kaynak/kurt.jpg`), çizgisi keskinleştirildi | kamu malı |
 | `kXX`, `oXX` | Blender kurdu, yedi çene pozu, `gravur.py` + `tools/kurt_poz.py` | bizim |
 | ses | Piper kaba okuma (yayına girmez) + kodla efekt | taslak |
+
+## Film (22 Aralık 2026 gecesi: `film.html`, `varlik/film/*.webp`)
+Kaynak görseller depoda durmaz; yalnız kesilip işlenmiş parçalar. Met nesnelerinin hepsinde `isPublicDomain: true` (CC0). Kesim `tools/kes_ag.py` (IS-Net, Apache-2.0) + elle çokgen, son işlem `tools/film_varlik.py`.
+
+| Varlık | Kaynak | Lisans |
+|---|---|---|
+| `avci` | Simon Guillain (Annibale Carracci'den), *Cacciator da Lepri*, 1646, Met 927056. **1812 kitabının resmi değil;** kitapta resim yok | CC0 |
+| `pelerin` | Kırmızı yün başlıklı pelerin, 18. yy'ın son üçte biri, Met 86892 | CC0 |
+| `el_uzan`, `el_kalem`, `el_ort` | Greuze el çalışması 785410; Jacob de Wit 785409; Wenceslaus Hollar 360716 (1644–52) | CC0 |
+| `koy`, `ev` | Sadeler (Brueghel'den) köy sokağı 382734; Bolswert çiftlik evi, 1613, 397469 | CC0 |
+| `erik` | Kitao Shigemasa, erik ağacı, 1813, 54977 | CC0 |
+| `ayak_a/b` | Abraham Bosse, dans eden köylü kızı, 1626–28, 387885 | CC0 |
+| `ejder` | Jacques Callot, *Aziz Antonius'un ayartılması*, 1635, 336568 | CC0 |
+| `yarasa1/2`, `baykus` | Goya, *Caprichos* 43, 1799, 338473 | CC0 |
+| `kaya`, `kaya2` | Callot, Pandora baskısının kayalıkları | CC0 |
+| `erasmus` | Dürer, *Erasmus*, 1526, 336231 | CC0 |
+| `orpheus`, `eurydike`, `raimondi` | Marcantonio Raimondi, *Orpheus ve Eurydike*, 342621 | CC0 |
+| `izanaki`, `izanami`, `japon` | Nishikawa Sukenobu, İzanagi ve İzanami, 671008 | CC0 |
+| `gorgo`, `medusa_i` | Gorgon başlı antefix 253581; Medusa antefix 248338 | CC0 |
+| `kadeh`, `kase`, `tabak`, `tas`, `surahi` | Yunan kapları: 250914, 255470, 250698, 254540, 250916 | CC0 |
+| `perseus`, `medusa` | Canova, *Perseus ve Medusa'nın başı*, 1804–06, 204758 | CC0 |
+| `tempesta`, `ovid`, `pluton` | Tempesta 401129 (1606); Ovidius *Métamorphoses* 1732, 345379; Tardieu, Pluto ve Proserpina, 1719, 820037 | CC0 |
+| `hades` | Küsel, *Pluto'nun ülkesi*, 1668, 700505 (hazır, **filmde yok**) | CC0 |
+| `abla1/2` | Hanneman portresi 436630; Vermeer portresi 437879 | CC0 |
+| `kitap_sol/sag`, `kul_sol/sag`, `y1819` | Grimm, *Kinder- und Hausmärchen* 1812 s. 96, 101, 116, 117 ve 1819 s. 123; Deutsches Textarchiv taramaları (Staatsbibliothek zu Berlin nüshası) | eser kamu malı; künye açıklamada |
+| `kiz_*`, `agiz_*`, `goz_*` | Doré'nin kızı, başı ve gövdesi ayrılmış; ağız ve göz parçaları bizim | kamu malı + bizim |
+| `kup` | Saklama küpü, 7. yy, İslam dönemi, Met 453623. **Yunan pithosu değildir;** filmde yalnız "küp" denir | CC0 |
+| `kutu` | Mücevher kutusu, Met 781713 | CC0 |
+| Müzik ve bütün efektler | `audio/score.py`, `audio/motor.py`, `tools/acilis_ses.py`: kodla sentez, örnekleme yok | bizim |
+| Seslendirme | ElevenLabs "Emrullah"; ham ses depoda durmaz | hesabın ticari planı |
