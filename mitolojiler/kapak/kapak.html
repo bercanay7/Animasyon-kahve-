@@ -59,7 +59,11 @@ const S={
  K14(){S.K13({z:'#0b4b57',i:'rgba(80,200,205,.6)',G:960,Y:-74,X:900,kx:290,ky:108,gs:.9,L:[['AVCI',350],['GELMEDİ',320,'#ffc23d']]})},
  K18(){S.K13({one:1,z:'#0b4b57',i:'rgba(80,200,205,.6)',G:900,Y:-96,X:930,kx:300,ky:150,gs:1.06,a:.70,L:[['AVCI',350],['GELMEDİ',320,'#ffc23d']]})},
  K19(){S.K13({one:1,z:'#0b4b57',i:'rgba(80,200,205,.6)',G:960,Y:-150,X:900,kx:330,ky:166,gs:1.18,a:.76,L:[['AVCI',340],['GELMEDİ',310,'#ffc23d']]})},
- K20(o={}){zemin(o.z||'#0b4b57',o.i||'rgba(80,200,205,.62)',1330,520);const im=IM.kurt3b,q=(o.G??1180)/im.width;parca(im,o.X??742,o.Y??-34,q,{pay:o.pay??7,gx:-18,gol:.7});yazi(o.L||[['AVCI',350],['GELMEDİ',318,'#ffc23d']],{y:o.y??96,x:56})},
+ K20(o={}){zemin(o.z||'#0b4b57',o.i||'rgba(80,200,205,.62)',1330,520);const im=IM[o.im||'kurt3b'],q=(o.G??1180)/im.width;parca(im,o.X??742,o.Y??-34,q,{pay:o.pay??7,gx:-18,gol:.7});yazi(o.L||[['AVCI',350],['GELMEDİ',318,'#ffc23d']],{y:o.y??96,x:56})},
+K24(){S.K20({im:'kurt_gravur',G:1190,X:745,Y:-40,pay:7})},
+ K25(){S.K20({im:'kurt_gravur',G:1190,X:745,Y:-40,pay:7,z:'#c98a1a',i:'rgba(255,214,110,.85)',L:[['AVCI',350],['GELMEDİ',318,'#fff3d8']]})},
+ K26(){S.K20({im:'kurt_gravur',G:1190,X:745,Y:-40,pay:7,z:'#1f2a30',i:'rgba(110,140,150,.5)'})},
+ K27(){S.K20({im:'kurt_gravur',G:1190,X:745,Y:-40,pay:0})},
  K21(){S.K20({pay:0})},
  K22(){S.K20({z:'#7a1016',i:'rgba(255,96,60,.6)'})},
  K23(){S.K20({z:'#c98a1a',i:'rgba(255,220,120,.8)'})},
@@ -89,7 +93,7 @@ const S={
   const s=1270/h;{const X=930+.44*w*s,Y=-120+.585*h*s,q=c.createRadialGradient(X+60,Y+90,30,X,Y,.33*h*s);q.addColorStop(0,'#4a0a0d');q.addColorStop(.55,'#1c0405');q.addColorStop(1,'#050101');c.fillStyle=q;c.beginPath();c.ellipse(X,Y,.243*w*s,.325*h*s,0,0,7);c.fill()}parca(m,930,-120,s,{pay:9,gx:16,gol:.95});yazi([['KİM',410],['SİLDİ?',410,A0]],{y:110,x:60})},
  K6(){zemin('#7a1016','rgba(255,96,60,.6)',1300,430);const m=isikla(IM.medusa,.35);parca(m,790,-170,1400/m.height,{pay:9});yazi([['CANAVAR',290],['MI?',360,A0]],{y:90,x:64})}
 };const A0='#ffc23d';
-(async()=>{await yuk(['kaynak/kurt.jpg','kaynak/aziz.jpg','kaynak/prens.webp','kaynak/medusa.webp','kaynak/kutu.webp','kaynak/kup.webp','kaynak/pilot.jpg','kaynak/kurtbas.webp','kaynak/kurt3b.webp']);await document.fonts.load('100px B','AĞİŞÇ');
+(async()=>{await yuk(['kaynak/kurt.jpg','kaynak/aziz.jpg','kaynak/prens.webp','kaynak/medusa.webp','kaynak/kutu.webp','kaynak/kup.webp','kaynak/pilot.jpg','kaynak/kurtbas.webp','kaynak/kurt3b.webp','kaynak/kurt_gravur.webp']);await document.fonts.load('100px B','AĞİŞÇ');
 {const m=IM.medusa,t=mk(m.width,m.height),g=t.getContext('2d');g.fillStyle='#120b08';g.beginPath();g.ellipse(m.width*.46,m.height*.5,m.width*.24,m.height*.36,0,0,7);g.fill();g.drawImage(m,0,0);IM.medusa=t}
 window.ciz=k=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);S[k]();return document.getElementById('c').toDataURL('image/jpeg',.93)};window.READY=1})();
 </script>
