@@ -11,3 +11,4 @@ Hepsi kamu malı eserin müze ya da arşiv görüntüsü; kesim ve renk bizim. K
 | `kup.webp` | *Storage Jar*, 7. yy, İslam dönemi. **Yunan pithosu değildir;** filmde pithos diye gösterilmez | Met 453623 | CC0 |
 | `pilot.jpg` | Kendi pilotumuzdan kare | – | bizim |
 | `kurtbas.webp` | *Wolf-Head Barge Fixture*, Roma, 1–100, tunç (Nemi gölü gemisi). Alt çene bizim kesimimizle açıldı | Cleveland Museum of Art 1985.51 | CC0 |
+| `kurt3b.webp` | Kurdun ağzında kız, Blender'da kuruldu: kurt başı baştan sona bizim (`araclar/blender/kurt_govde.py`, `kurt_kur.py`), kızın yüz ve el ağı MakeHuman çekirdek ağı; saç, başlık, göz, ten bizim (`kiz_kur.py`, `kiz_el.py`), sahne `kapak_sahne.py` | static.makehumancommunity.org | CC0 (ağ), gerisi bizim |
