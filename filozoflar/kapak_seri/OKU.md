@@ -15,6 +15,7 @@ Kullanıcı: "Filozof videolarının paketlemesi sıkıntılı, kapak tıklama f
 
 **Kör test (hangisinin yeni olduğu söylenmeden, telefon boyunda, eski ikişer kapakla karışık):** taze göz ve Neon beş videonun beşinde de yeni kapağı birinci seçti. İlk Epiktetos adayı (koltuk değneği çekiç okunuyordu) elendi, yerine kırık bacak geldi; son hâli yeniden kör teste girmedi. Bu bir tahmindir, tıklama ölçümü değil.
 **Tahmin (KS1):** kapağı değişen beş videonun en az üçünde, değişimden sonraki 7 günde tıklama oranı önceki 7 günün en az 1,3 katı. Tutmazsa sorun kapakta değil, konuda ya da dağıtımdadır.
+**KS1'e ek (22 Aralık akşamı, yeni kapakların verisi görülmeden):** oran **göz atma** kaynağında okunur, çünkü genel oran önerilen gösterimiyle kayıyor (Seneca %0,8 genel, göz atmada %5,6). Başlangıç: Sokrates 3,5 · Epiktetos 6,8 · Seneca 5,6 (az gösterim) · Marcus 2,5; tam tablo `analiz/2026-12-22-filozof-serisi-studio.md`. Göz atma gösterimi 500'ün altındaysa hüküm verilmez. Asıl beklenen kazanç Marcus ve Sokrates'te.
 
 Üretim: `seri.html` (`window.ciz('S1')` …), yüz kesimleri `kaynak/`. Anahtarlar: S1 S2 E4 E3 N2 N1 M2 M1 A2 A3.
 
