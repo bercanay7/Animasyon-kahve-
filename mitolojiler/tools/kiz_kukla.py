@@ -47,6 +47,8 @@ def goz(ad):
         ust = P[:5] if no == 0 else P[:5]; kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi(ust, 4, 9 if no == 0 else 6, 4))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)); kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi(P[4:]+P[:1], 1.4, 2.6, 1.6))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)*.85)
         if kap:                                    # göz kapağı: kâğıt rengi iner, altında kirpik çizgisi
             u = np.array(P[:5], float); l = np.array([P[0]]+P[:4:-1]+[P[4]], float); l = egri(l, 6)[np.linspace(0, len(egri(l, 6))-1, 5).round().astype(int)]; k_ = u+(l-u)*kap; kapak = np.vstack([egri(u-[0, 2]), egri(k_)[::-1]]); kar(a, K, cizim(lambda m, q: cv2.fillPoly(m, [q(kapak)], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)); kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi(k_, 3, 7.5, 3))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)); kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi(u-[0, 3], 1.5, 3, 1.5))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)*.8)
+            for h_, kl in ((.16, 5.), (.34, 3.6), (.52, 2.6), (.70, 1.7)):      # kapağın gravür taraması: düz bırakılırsa beyaz göz akı okunuyor
+                kv = u+(k_-u)*h_; kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi(kv, 1.2, kl, .9))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)*.92)
             for j in range(6): p = egri(k_)[8+j*7]; kar(a, MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi([p, p+[-1+j*.5, 5], p+[-3+j*1.0, 9+(j % 2)*2]], 2.6, 2, .8))], 255, cv2.LINE_AA, 4), 270, 370, 230, 80)*(kap == 1))
     return a
 AG = (318, 556, 230, 190); GZ = (268, 360, 236, 92)
