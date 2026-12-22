@@ -12,6 +12,8 @@ def koy(x, t, g=1., pan=0., oda=0.):
 def oku(f):
     w = wave.open(f); x = np.frombuffer(w.readframes(w.getnframes()), np.int16)/32768.; return resample_poly(x, SR, w.getframerate())
 SES = [('0_001', .45), ('0_003', 4.95), ('0_005', 6.95), ('0_008', 12.0), ('0_010', 13.55), ('0_013', 24.3)]
+import os
+if os.environ.get('SESSIZ'): SES = []
 for a, t in SES: x = oku(f'{sys.argv[1]}/{a}.wav'); koy(x*.95, t, 1.15, 0, .07)
 # oda tonu
 koy(lp(rs.normal(0, 1, N), 180)*.02, 0)
@@ -26,7 +28,7 @@ t = t_(1.5); z = bp(rs.normal(0, 1, len(t)), 180, 2600)*np.sin(np.pi*t/1.5)**1.6
 for i in range(9): t = t_(.12); koy((np.sin(2*np.pi*(2300+90*i)*t)+.6*np.sin(2*np.pi*(3710+70*i)*t))*np.exp(-t*60), 1.2+i*.085+rs.uniform(0, .02), .035, -.4+.1*i, .2)
 # atılış ve kapanış
 t = t_(.42); koy(bp(rs.normal(0, 1, len(t)), 200, 1600)*np.sin(np.pi*t/.42)**3, 3.76, .55, -.1); t = t_(.5)
-koy(np.sin(2*np.pi*(62*t+20*(1-np.exp(-t*30))/30*3))*np.exp(-t*13), 4.15, .7); koy((bp(rs.normal(0, 1, len(t)), 1200, 5200)*np.exp(-t*85)+.7*np.sin(2*np.pi*1180*t)*np.exp(-t*70)+.5*np.sin(2*np.pi*740*t)*np.exp(-t*55)), 4.15, .55, 0, .30); koy(bp(rs.normal(0, 1, len(t)), 1500, 5000)*np.exp(-t*110), 4.21, .28, .2, .2)
+koy(np.sin(2*np.pi*(62*t+20*(1-np.exp(-t*30))/30*3))*np.exp(-t*13), 4.15, .7); koy(bp(rs.normal(0, 1, len(t)), 180, 1300)*np.exp(-t*34)+.8*np.sin(2*np.pi*(196*t+10*(1-np.exp(-t*40))/40))*np.exp(-t*30)+.4*np.sin(2*np.pi*318*t)*np.exp(-t*44), 4.15, .55, 0, .22); koy(bp(rs.normal(0, 1, len(t)), 300, 2200)*np.sin(np.pi*np.minimum(1, t/.42))**2*np.exp(-t*7), 4.19, .22, .2, .15)  # tahta ve kumaş, metal değil
 # saat, kapı
 for i, tt in enumerate(np.arange(7.0, 12.9, .94)): t = t_(.06); koy(bp(rs.normal(0, 1, len(t)), 1800 if i % 2 else 1300, 4200)*np.exp(-t*140), tt, .20, -.35, .30)
 t = t_(1.35); f = np.cumsum(210+90*np.sin(t*2.2)+55*np.sin(t*7.3)+30*rs.normal(0, 1, len(t)).cumsum()/np.sqrt(np.arange(1, len(t)+1)))/SR; dis = (np.mod(np.cumsum(38+22*np.sin(t*3.1))/SR, 1) < .25)*1.; koy(bp(np.sign(np.sin(2*np.pi*f))*lp(dis, 900), 350, 2600)*np.sin(np.pi*t/1.35)**.7, 10.35, .085, -.3, .5)
