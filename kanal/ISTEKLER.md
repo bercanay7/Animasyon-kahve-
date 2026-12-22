@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 22 Ara | "Kapaklar için Neon ve Carbon da ayrı ayrı çalışsın, sonra hepsini kıyaslayalım" (kullanıcı; mitoloji filmi) | yapılıyor | Aynı brif, birbirinden habersiz üçer kapak; bizim üç finalistle karışık kör test. Antigravity kotası 22 Aralık akşamı doldu, açılınca kendiliğinden başlıyor |
 | 22 Ara | "Sırayı, programı sen belirle, karışık gitmeyelim"; "kapak en önemlisi"; "videoyu baya uzun yapabiliriz, her yere değinelim"; "okumamı Gemini'ye sorabilirsin" (kullanıcı) | yapılıyor | Altı adım: duraklar → paket → metin → ses → görüntü → teslim; biri kapanmadan öteki açılmaz: `mitolojiler/PROGRAM.md` (dal `video/mitolojiler`). Gemini sohbetine buradan erişilemiyor, yapıştırılacak soru verildi |
 | 22 Ara | "Hook, kanca ve kurguyu önce mi ayarlasaydık, sonra görseli; uydurmakla kalmayalım" (kullanıcı) | yapılıyor | Kabul. Beş kanca adayı iki okuyucuyla sınandı: "hiç yaşamamış aziz, tek nokta" birinci, pilottaki kuş açılışı dördüncü. Kurgu haritası: `mitolojiler/KANCA_VE_KURGU.md` (dal `video/mitolojiler`). Kanca kilitlenene kadar yeni sahne çizilmez; açılış ve Nuh/Josafat kararı kullanıcıda |
 | 22 Ara | Pilotu beğendim; kör denetmenden geçsin; kuşun FPS'ine bak, mümkünse 60 FPS (kullanıcı) | yapılıyor | Film 60 kare/sn, kuş pozu artık her karede yeni (eskiden 15 poz/sn). Denetim sürüyor; film boyunca bu ayar geçerli (`?poz=15` eski hâli) |
