@@ -20,13 +20,17 @@ const PR = (() => {
   const parcaCiz = (c, ad, d, r = 0, sx = 1, sy = 1) => { const im = IM[ad]; if (!im) return; c.save(); c.rotate(r); c.scale(sx, sy); c.drawImage(im, -d[0], -d[1]); c.restore(); };
   const fark = (a, b) => [a[0] - b[0], a[1] - b[1]];
   const ku = (R, x, y, o, fn) => { const c = g(R); c.save(); c.translate(x, y); c.rotate((o.r || 0)); c.scale((o.s ?? .2) * (o.yon ?? 1) * (o.don ?? 1), o.s ?? .2); if (o.a != null) c.globalAlpha = o.a; fn(c); c.restore(); };
-  // w: kanat −1 (aşağıda) … 1 (yukarıda)
-  function guvercin(R, x, y, w, o = {}) { const ek = o.ek || ''; const K = o.kilit || 0;  // kilit 0..1: kanatlar sikkedeki özgün duruşuna oturur
-    ku(R, x, y - w * 14 * (o.s ?? .2) * 4 * (1 - K), o, c => { const G = J.guvercin_govde, og = G.orta;
-    let p = fark(G.alt, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_alt' + ek, J.guvercin_alt.kok, (.1 - w * .34) * (1 - K), 1, lerp(.78 + .22 * w, 1, K)); c.restore();
-    parcaCiz(c, 'guvercin_govde' + ek, og); p = fark(G.ust, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_ust' + ek, J.guvercin_ust.kok, (.06 + w * .34) * (1 - K), lerp(1 - .1 * (1 - w), 1, K), lerp(.76 + .24 * w, 1, K)); c.restore(); }); }
-  function kuzgun(R, x, y, w, o = {}) { ku(R, x, y - w * 26 * (o.s ?? .3), o, c => { const G = J.kuzgun_govde, og = G.orta;
-    for (const [ad, y, r] of [['kuzgun_sol', 'sol', .12 + w * .42], ['kuzgun_sag', 'sag', -.12 - w * .42]]) { const p = fark(G[y], og); c.save(); c.translate(...p); parcaCiz(c, ad, J[ad].kok, r, 1 - .12 * Math.abs(w), 1); c.restore(); }
+  // w: kanat −1 (aşağıda) … 1 (yukarıda). Vuruşta kanat gövdenin önünden aşağı geçer (kâğıt kanat bir an yandan görünür); gövde inişte yükselir.
+  function guvercin(R, x, y, w, o = {}) { const ek = o.ek || '', K = o.kilit || 0, q = (w + 1) / 2;  // kilit 0..1: kanatlar sikkedeki özgün duruşuna oturur
+    ku(R, x, y + w * 60 * (o.s ?? .2) * (1 - K), { ...o, r: (o.r || 0) + .05 * w * (1 - K) * (o.yon ?? 1) * Math.sign(o.don ?? 1) }, c => { const G = J.guvercin_govde, og = G.orta;
+    let p = fark(G.alt, og); c.save(); c.translate(p[0], p[1] - 150 * q * (1 - K)); parcaCiz(c, 'guvercin_alt' + ek, J.guvercin_alt.kok, (.05 - w * .16) * (1 - K), 1, lerp(lerp(1, -.8, q), 1, K)); c.restore();
+    parcaCiz(c, 'guvercin_govde' + ek, og); p = fark(G.ust, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_ust' + ek, J.guvercin_ust.kok, (.04 + w * .2) * (1 - K), 1, lerp(lerp(-.66, 1, q), 1, K)); c.restore(); }); }
+  // eklemli kanat: bilekten kırılır; uç, omuzdan biraz geriden gelir (r2)
+  function eklem(c, ad, r, bx, by, yon, r2) { const im = IM[ad], k = J[ad].kok, h = im.height, B = 22; if (!im) return; c.save(); c.rotate(r); c.translate(-k[0], -k[1]);
+    const yari = (x0, x1) => { c.save(); c.beginPath(); c.rect(x0, -200, x1 - x0, h + 400); c.clip(); c.drawImage(im, 0, 0); c.restore(); };
+    c.save(); c.translate(bx, by); c.rotate(r2); c.translate(-bx, -by); yon < 0 ? yari(-40, bx + B) : yari(bx - B, im.width + 40); c.restore(); yon < 0 ? yari(bx - B * .4, im.width + 40) : yari(-40, bx + B * .4); c.restore(); }
+  function kuzgun(R, x, y, w, o = {}) { const g2 = ((o.u ?? w) - w) * .62; ku(R, x, y + w * 34 * (o.s ?? .3), o, c => { const G = J.kuzgun_govde, og = G.orta;
+    for (const [ad, y, r, bx, by, yn] of [['kuzgun_sol', 'sol', .06 + w * .5, 347, 88, -1], ['kuzgun_sag', 'sag', -.06 - w * .5, 305, 81, 1]]) { const p = fark(G[y], og); c.save(); c.translate(...p); eklem(c, ad, r, bx, by, yn, -yn * (g2 + .10 * w)); c.restore(); }
     parcaCiz(c, 'kuzgun_govde', og); }); }
   function kirlangic(R, x, y, w, o = {}) { const ek = o.ek || ''; ku(R, x, y, o, c => { const G = J.kirlangic_govde, og = G.orta, p = fark(G.kok, og);
     c.save(); c.translate(p[0] + 60, p[1] - 40); parcaCiz(c, 'kirlangic_arka' + ek, J.kirlangic_arka.kok, -w * .5); c.restore(); parcaCiz(c, 'kirlangic_govde' + ek, og); c.save(); c.translate(...p); parcaCiz(c, 'kirlangic_kanat' + ek, J.kirlangic_kanat.kok, .15 + (1 - w) * .4, 1, .75 + .25 * w); c.restore(); }); }

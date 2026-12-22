@@ -22,7 +22,10 @@ Bir kuş bıraktılar. Dört yan su.
 Kuş geri döndü. Sevindin mi?
 
 Sevinme. Konacak yer bulamamış.
-*Kâğıt güvercin gerçek sikkedeki boşluğuna oturur.*
+*Kuş gemiye yaklaşır, konmadan bize doğru gelir.*
+
+Bu kuşu tanıyorsun.
+*Kâğıt güvercin gerçek sikkedeki yerine oturur. (Kör denetmen, 22 Aralık: eskiden bu sahnede "konacak yer bulamamış" deniyordu; görüntü sözün tersini söylüyordu.)*
 
 Nuh'u düşündün. Bu Nuh değil.
 *Denizden kil tablet kalkar.*

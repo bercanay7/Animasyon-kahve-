@@ -13,6 +13,7 @@ kurCekim(document.getElementById('c'));
   for (const b of 'abc') PR.boya(`bulut_${b}_t`, `bulut_${b}`, 'rgb(196,140,108)'), PR.boya(`bulut_${b}_k`, `bulut_${b}`, 'rgb(236,224,200)');
   PR.boya('deniz_1', 'deniz1', 'rgb(150,176,176)'); PR.boya('deniz_2', 'deniz2', 'rgb(104,140,148)'); PR.boya('deniz_3', 'deniz3', 'rgb(66,98,112)', 'rgb(8,12,16)');
   { const im = PR.IM.gemi, c = makeCanvas(im.width, im.height), x = c.getContext('2d'); x.drawImage(im, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = 'rgb(44,30,22)'; x.fillRect(0, 0, c.width, c.height); PR.IM.gemi_iz = c; }
-  for (const a of ['guvercin_ust', 'guvercin_alt', 'guvercin_govde', 'kirlangic_kanat', 'kirlangic_govde', 'kirlangic_arka']) PR.boya(a + '_t', a, 'rgb(255,212,176)'); PR.boya('kuzgun_iz', 'kuzgun_butun', 'rgb(0,0,0)', 'rgb(58,24,14)');
+  for (const a of ['guvercin_ust', 'guvercin_alt', 'guvercin_govde', 'kirlangic_kanat', 'kirlangic_govde', 'kirlangic_arka']) PR.boya(a + '_t', a, 'rgb(255,222,190)', 'rgb(24,18,12)');
+  PR.boya('eski_gemi_t', 'eski_gemi', 'rgb(255,214,172)'); PR.boya('kuzgun_iz', 'kuzgun_butun', 'rgb(0,0,0)', 'rgb(58,24,14)');
   window.READY = true; if (!new URLSearchParams(location.search).has('render')) { const t0 = performance.now() / 1000, f = () => { renderAt((performance.now() / 1000 - t0) % DUR); requestAnimationFrame(f); }; f(); } })();
 </script></body></html>
