@@ -20,7 +20,7 @@ Amaç: işi bilen biri kareyi durdurduğunda "bunu kodla mı yaptınız?" desin.
 4. **"Bitti" dediğin an ilk taslaktır.** İşi yapmamış bir göz bakar (aşağıda), sonra film baştan sona bir tur daha elden geçer.
 5. **Kör karşılaştırma.** Büyük değişiklikte eski ve yeni sürüm, hangisinin yeni olduğu söylenmeden yan yana sorulur. Yeni kazanmazsa eski kalır.
 
-Tur sayısı işe göre: film ve ana sahne için gelişme durana kadar, kapak ve kısa parça için en çok iki tur. İkinci tur "güzelleştir" diye değil, ne isteniyorsa öyle tarif edilerek verilir ("tarak yakın planda kırılsın, kıvılcım yüzü aydınlatsın").
+Tur sayısı işe göre: film ve ana sahne için gelişme durana kadar, kapak ve kısa parça için en çok iki tur. Gelişme durdu demek: üst üste iki tur eskiyi kör karşılaştırmada yenemedi. Her turda ekleyerek büyüyen iş (Theodora çekim dosyası altı turda 27 KB'tan 184 KB'a çıktı) bir çıkarma turu alır: ne silinirse izleyici fark etmez? İkinci tur "güzelleştir" diye değil, ne isteniyorsa öyle tarif edilerek verilir ("tarak yakın planda kırılsın, kıvılcım yüzü aydınlatsın").
 
 ## Taze göz
 Yeni bir alt ajan (ve ses varsa Neon, `izle` becerisi). Ona yalnız dışa aktarılmış kareler ya da video ile referanslar verilir. Üretim notu, niyet, önceki eleştiri ve beklenen cevap verilmez, çünkü niyeti bilen göz niyeti görür.
