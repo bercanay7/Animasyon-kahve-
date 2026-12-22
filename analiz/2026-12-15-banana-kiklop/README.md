@@ -33,3 +33,9 @@ Kemer ve nesneler orta koyu kil tonunda, nesne sırası alçak ve solda. **K0 ge
 - **L8 Laistrygon limanı:** iki yüksek yar, dar giriş, boş su; kaya orta koyu. Kabul.
 - **L9 Skylla ve Kharybdis:** solda yüksek yar ve mağara, sağda girdap. **Şartlı:** yarlar siyah (figür ve gemiyle yarışır; motorda bir ton açılır) ve girdap sarmalı küçük boyda nişangâh okunabilir (HASSASIYET: spiral). 168 px'te bakılır; okunuyorsa girdap motorda düzensiz çizilir.
 - **L10 Helios adası, L11 ölüler kıyısı:** üretilemedi. Abonelik kotası haftalık sınıra takıldı (yaklaşık 142 saat; ~22 Aralık). İstemler hazır (`L10_istem.txt`, `L11_istem.txt`); ya 22 Aralık'tan sonra üretilir ya motorda kalır.
+
+## Pencere 5 (22 Aralık, haftalık kota açıldı): L10, L11
+- **L10 Helios adası:** katmanlı tepeler, açık kum şeridi, dört zeytin; güneş kursu ve ışın yok. Kabul. Not: ağaçlar tam siyah (kural: yalnız figürler kara); motorda bir ton açılır ya da sığırlar ağaçlarla aynı yüksekliğe konmaz.
+- **L11 ölüler kıyısı:** koyu düz gök, yatay sis bantları, yapraksız kavak ve söğütler, önde boş çukur (11. kitaptaki kurban çukuru). Kabul. Simge: çapraz dal yok, haç okuması yok; çukur kaynağın kendisi, mezar taşı ya da işaret yok.
+- Odysseia kapak hunisine yüzlü aday (K1) üretilmedi: kapak çifti 17 Aralık'ta kapandı (D+ ve F+; F+ zaten yakın plan yüz).
+- Antigravity model adları değişmiş: "Gemini 4 Neon (High)" artık "Gemini Neon (High)"; `araclar/izle/izle.sh` varsayılanı düzeltildi.

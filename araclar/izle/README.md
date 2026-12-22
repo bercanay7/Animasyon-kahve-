@@ -6,7 +6,7 @@ Yol: Antigravity CLI (`agy`, Google) + kullanıcının Google AI Pro girişi + *
 
 ## Kullanım
 ```
-araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini 4 Neon (High)"]
+araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini Neon (High)"]
 ```
 - Hazır istem: `istem_render.txt` (render kontrolü).
 - Yeni görev için istem dosyası yazılır: izleyici okuması, kanca okuması, bir sahnede ne anlaşıldığı vb.
