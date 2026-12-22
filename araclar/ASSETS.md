@@ -72,3 +72,4 @@
 ## 22 Aralık 2026 araçları (depoda kod ya da model dosyası yok, yalnız kendi betiğimiz)
 - Blender `bpy` 5.3.1 (PyPI, GPL-3.0; çıktı lisansa bağlı değil): `araclar/blender/`.
 - Real-ESRGAN `RealESRGAN_x4plus_anime_6B` (BSD-3, github.com/xinntao/Real-ESRGAN v0.2.2.4) ve `spandrel` (MIT), PyTorch (BSD-3): `araclar/buyut/`.
+- Çivi yazısı fontu Nabû-Ninua-iḫsus (© Robin Leroy, OFL 1.1; Yeni Asur biçimleri): `araclar/blender/tablet.py`. Dosya depoda yok, yalnız render edilmiş kareler var. Künyesi video açıklamasına konur.

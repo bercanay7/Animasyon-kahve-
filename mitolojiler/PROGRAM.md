@@ -20,7 +20,9 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle, böyle karışık gitmey
 - **3:** Kanca kararı (`KANCA_VE_KURGU.md`) kapağın vaadi değişirse yeniden sınanır: ilk 5 saniye kapağı karşılar.
 - **3:** Studio dersi: 0:30–0:45'te bilgi değil olay; 40–60 sn'de bir kapanan olay.
 - **3:** Uzun film tutmayı bozmaz (10 video), ama Epiktetos 1:00–3:00 arasında 25 puan verdi: uzunluk yeni olaylarla gelir, açıklamayla değil.
-- **5:** Blender tablet serisi arka planda bitiyor; yeni görsel iş başlatılmaz.
+- **5:** Blender dizileri hazır: `varlik/tablet/seri` (60 kare, 15 kare/sn, dönerek açılır; 0–25 loş, 26–36'da işaretler çıkar) ve `varlik/tarak` (42 kare). 60 FPS için ara kare üretilir. Pilotta sikke tablete "ince açılma" ile dönüyordu; bu dizi onun yerine geçebilir.
+- **5:** Tarağın kopan dişi küçük boyda **kibrit** okunuyor: diş daha kalın ve kısa olmalı ya da yakın planda kopmalı. Tarak tipi kaynakla doğrulanmadı.
+- **5:** Tablet canlandırmadır, "K 3375'in kendisi" denmez; açıklamaya not ve font künyesi. Kuş işareti güvercin ve kırlangıçta var, kuzgunda yok (`tablet_okuma.md`).
 
 ## Duraklar (1. adımın sonucu)
 Her durak aynı soruya başka bir **şüpheliyle** cevap verir; masumdan kasıtlıya, uzaktan yakına. Kaynaklar `DOGRULAMA.md`, `DOGRULAMA_2.md`.

@@ -120,5 +120,5 @@ for n in ([int(x) for x in A.kare.split(',')] if A.kare else range(int(round(A.s
         for o in tarak: o.is_holdout = False
         f = np.asarray(Image.open(g2).convert('RGB'), np.float32)/255; f = np.clip(f-f[:8, :8].mean((0, 1)), 0, 1); hale = np.stack([gf(f[..., c], A.gen*.035) for c in range(3)], -1)*.75+np.stack([gf(f[..., c], A.gen*.011) for c in range(3)], -1)*.45
         ky = lambda n: np.clip(np.minimum(np.arange(n), np.arange(n)[::-1])/(n*.06), 0, 1); hale *= (ky(f.shape[0])[:, None]*ky(f.shape[1])[None])[..., None]      # hale kadraj kenarında sönsün
-        f = 1-(1-f)*(1-np.clip(hale, 0, 1)); af = f.max(-1); po = r[..., :3]*r[..., 3:]; pr = f+po*(1-af[..., None]*.55)*(1-f); al = 1-(1-r[..., 3])*(1-af); r = np.dstack([np.clip(pr/np.maximum(al, 1e-4)[..., None], 0, 1), al]); r[r[..., 3] < .02] = 0; os.remove(g2)
+        f = 1-(1-f)*(1-np.clip(hale, 0, 1)); af = f.max(-1); po = r[..., :3]*r[..., 3:]; pr = f+po*(1-af[..., None]*.55)*(1-f); al = 1-(1-r[..., 3])*(1-af); r = np.dstack([np.clip(pr/np.maximum(al, 1e-4)[..., None], 0, 1), al]); k = np.clip((r[..., 3]-.012)/.11, 0, 1); r[..., 3] *= k*k*(3-2*k); r[r[..., 3] < .004] = 0; os.remove(g2)      # halenin ucu yumuşak sönsün
     os.remove(g1); Image.fromarray((r*255+.5).astype(np.uint8)).save(y+'.tmp', 'PNG'); os.replace(y+'.tmp', y); print(f'KARE {n} {time.time()-t0:.1f} sn', flush=True)
