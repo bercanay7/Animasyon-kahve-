@@ -3,8 +3,8 @@
 const GO = 2000 / 2262;   // gemi parçası 2000 px'e indirildi (özgün kesim 2262 px); taşbaskıdaki yerine birebir oturması için
 const P15 = t => Math.floor(t * 15 + 1e-6) / 15;
 const ALT = [[.2, 2.6, 'Bir kuş bıraktılar.'], [3.3, 4.9, 'Kuş geri döndü.'], [5.2, 6.6, 'Sevindin mi?'], [7, 9.2, 'Sevinme. Konacak yer bulamamış.'],
-  [12, 14, 'Bunu kile yazdılar. Önce güvercin.'], [14.2, 15.6, 'Sonra kırlangıç.'], [15.9, 18.4, 'Sonra kuzgun. O dönmedi.'],
-  [20.2, 22.6, 'Başka bir kitap, başka bir gemi.'], [23.2, 25.6, 'Kuzgun bu kez en başta.'], [26.5, 29, 'Kuşların yerini kim değiştirdi?']];
+  [10.9, 12.7, 'Nuh’u düşündün. Bu Nuh değil.'], [12.9, 14.2, 'Kilde önce güvercin.'], [14.3, 15.6, 'Sonra kırlangıç.'], [15.9, 18.4, 'Sonra kuzgun. O dönmedi.'],
+  [20.2, 22.6, 'Şimdi Nuh’un gemisi.'], [23.2, 25.5, 'Kuzgun burada ilk sırada.'], [26.7, 29, 'Kırlangıç nereye gitti?']];
 const alt = (ctx, st) => { for (const [a, b, s] of ALT) if (st.t >= a && st.t < b) { ctx.save(); ctx.font = '700 62px "Cormorant Garamond"'; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(14,10,8,.85)'; ctx.lineWidth = 12; ctx.fillStyle = '#f4ead2'; ctx.strokeText(s, W / 2, 1000); ctx.fillText(s, W / 2, 1000); ctx.restore(); } };
 const kunye = (ctx, st, t0, s) => { const a = clamp((st.t - t0) / .3); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.font = '600 48px "Cormorant Garamond"'; ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(16,11,8,.72)'; const w = ctx.measureText(s).width; ctx.fillRect(70, 66, w + 44, 72); ctx.fillStyle = '#eadfc4'; ctx.fillText(s, 92, 115); ctx.restore(); };
 function gokDeniz(R, t, o = {}) {      // gök, bulutlar ve arkadaki deniz (kat 0–3)
@@ -75,13 +75,14 @@ plan('A3', 18.6, 'levha', (R, st) => { const t = st.t, tp = P15(t), l = st.lt; R
   if (kk > 0 && kk < 1 && R._gemi0) { const g0 = R._gemi0; R.kat(8, 1, 1.6); PR.koy(R, 'gemi', lerp(g0[0], 1560, kk), lerp(g0[1], 930, kk) - 70 * Math.sin(kk * PI), { s: lerp(1800 / 3400 * 2250 / 2000 * GO * PS, .36, kk), r: g0[2] * (1 - kk), d: 'su' }); }
   // kuşlar: üstte sıra güvercin, kırlangıç, kuzgun; kuzgun aşağıya, sıranın başına iner
   R.kat(6, 1, 1); const sus = a => Math.sin(tp * 2 + a) * 6, gir = (i) => E.outBack(clamp((l - .25 - i * .28) / .45));
-  const X = [820, 1200, 1590]; if (gir(0) > 0) PR.guvercin(R, lerp(420, X[0], gir(0)), 230 + sus(0), PR.cirp(tp, 2.4), { s: .27, yon: -1 }); if (gir(1) > 0) PR.kirlangic(R, lerp(420, X[1], gir(1)), 240 + sus(1), PR.cirp(tp, 3.2), { s: .3, yon: -1 });
+  const X = [820, 1200, 1590]; if (gir(0) > 0) PR.guvercin(R, lerp(420, X[0], gir(0)), 230 + sus(0), PR.cirp(tp, 2.4), { s: .27, yon: -1 }); if (gir(1) > 0) { const ds = clamp((l - 5.9) / 1.1), dq = ds * ds; if (ds < 1) PR.kirlangic(R, lerp(420, X[1], gir(1)) + 60 * dq, 240 + sus(1) * (1 - ds) + 620 * dq, ds > 0 ? -.4 : PR.cirp(tp, 3.2), { s: .3, yon: -1, r: 2.1 * dq }); }
   const k = E.io3(clamp((l - 4.3) / 1.4)), kx = lerp(lerp(420, X[2], clamp(gir(2), 0, 2)), 250, k), ky = lerp(230 + sus(2), 730, k) - 90 * Math.sin(k * PI);
   if (gir(2) > 0 && k > 0) { const m = PR.g(R); m.save(); m.globalAlpha = .55; m.restore(); PR.koy(R, 'kuzgun_iz', X[2], 230, { s: .36, d: 'orta' }); }
   R.kat(7, 1, 1.2); if (gir(2) > 0) PR.kuzgun(R, kx, ky, PR.cirp(tp, k > 0 && k < 1 ? 3 : 2), { s: .42 + .2 * Math.sin(k * PI) });
   R.kat(6, 1, 1); for (let i = 0; i < 3; i++) { const v = clamp((l - 5.6 - i * .2) / .4), u = E.outBack(v); if (v > 0) PR.guvercin(R, lerp(1500, 640 + i * 265, u), 735 + sus(i + 4), PR.cirp(tp, 2.4, i * .3), { s: .22, yon: 1 }); }
 }, { kam: [[18.6, { x: 960, y: 400, z: 1.18 }], [19.8, { x: 960, y: 540, z: 1 }], [22.8, { x: 960, y: 540, z: 1 }], [25.9, { x: 700, y: 600, z: 1.2 }]], ust: (ctx, st) => { alt(ctx, st); if (st.t < 21.5) kunye(ctx, st, 19.9, 'Taşbaskı, Currier & Ives, 1857–72'); } });
 // ── 4. Kuzgun bize bakar ──
-plan('A4', 25.9, 'yakin', (R, st) => { const t = st.t, tp = P15(t), l = st.lt; R.palet('gece'); gokDeniz(R, t, { gok: 'gok_t', bulut: '_t' }); onDeniz(R, t, { y: 90 }); R.havuz(760, 420, 900, { kar: .7, isi: .22, renk: '255,190,120' });
-  R.kat(8, 1.1, 1.4); const x = kf(tp, [[25.9, 2300], [26.6, 1080, E.out3]]), r = kf(tp, [[26.4, .06], [27, -.05], [27.7, -.05], [27.95, .1, E.out3], [28.8, .08]]); PR.koy(R, 'kuzgun_bas', x, 620, { s: 1.0, r, sx: -1 });
-}, { kam: [[25.9, { x: 960, y: 540, z: 1 }], [27.9, { x: 930, y: 520, z: 1.12 }, E.sine], [29, { x: 1000, y: 560, z: 5.2 }, E.in3]], ust: alt });
+plan('A4', 25.9, 'yakin', (R, st) => { const t = st.t, tp = P15(t), l = st.lt; R.palet('gece'); gokDeniz(R, t, { gok: 'gok_t', bulut: '_t' }); onDeniz(R, t, { y: 90, on: false }); R.havuz(620, 420, 900, { kar: .7, isi: .22, renk: '255,190,120' });
+  { const du = clamp((l - .55) / .75), yy = lerp(-160, 800, E.in2(du)) + (du >= 1 ? 12 * Math.sin(t * 1.35) + 26 * Math.exp(-(l - 1.3) * 4) * Math.sin((l - 1.3) * 14) : 0); R.kat(6, 1, 1); if (du > 0) PR.kirlangic(R, 430 + 20 * Math.sin(du * 6), yy, -.5, { s: .42, yon: -1, r: 1.9 * du - 2.25 }); R.kat(7, 1, 1); PR.serit(R, 'deniz_3', 44 * Math.sin(t * 1.5 + 2.4) - 900, 850 + 13 * Math.cos(t * 1.5 + 2.4), 1.05, -1400, 4600, 1, 'rgb(30,46,56)'); }
+  R.kat(8, 1.1, 1.4); const x = kf(tp, [[25.9, 2300], [26.6, 1290, E.out3]]), r = kf(tp, [[26.5, .1], [27.1, .1], [27.35, -.2, E.out3], [28.2, -.18], [28.4, -.24, E.out3], [29, -.22]]); PR.koy(R, 'kuzgun_bas', x + 40, 690, { s: 1.16, r, sx: -1 });
+}, { kam: [[25.9, { x: 960, y: 540, z: 1 }], [29, { x: 860, y: 570, z: 1.16 }, E.sine]], ust: alt });

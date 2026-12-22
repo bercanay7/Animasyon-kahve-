@@ -73,10 +73,6 @@ Bir yedi gün daha. Güvercin artık dönmüyor. *(8:12)*
 
 Araştırmacıların çoğu iki metni aynı eski anlatı geleneğine bağlıyor: aynı topraklarda, kuşaklar boyu ağızdan ağza, kilden kile dolaşan bir tufan. *(1, Darshan)* Birinin ötekini önüne koyup kopyaladığını gösteren bir belge yok. Yani kırlangıcı kimin düşürdüğünü bilmiyoruz. Belki de o kolda hiç olmadı.
 
-Aynı güvercin bir gemide daha görünüyor. Yunanların tufanında. Plutarkhos'un tek cümlesinde: Deukalion sandıktan bir güvercin salarmış; geri girerse fırtına, uçup giderse açık hava. *(2)*
-*Kuş aynı, rüzgâr gülünün üstünde.*
-Karayı sormuyor artık. Hava nasıl, diye soruyor.
-
 Uta-napişti'nin Gılgamış'a bir sözü daha var. Ölmek istemiyorsan önce uykuyu yen. Altı gün, yedi gece. *(3: 209)*
 Gılgamış oturduğu yerde uyuyakalıyor.
 
@@ -104,7 +100,9 @@ Bu sahnenin bir yaprağı bugün Berlin'de. Orta Asya'da, Turfan'da bulunmuş; U
 
 Dilimizin eski bir akrabasında, yüzyıllar önce biri bunu okumuş ve durmuş olmalı. `[?: parçanın tarihi]`
 
-Hikâye batıya da gidiyor. Sekizinci yüzyılda Arapçası var. Orada prensin adı Budasaf. *(6)*
+Hikâye batıya da gidiyor. Sekizinci yüzyılda Arapçası var.
+*Haritada Hindistan ile Bağdat arasında ip bir an boşlukta kalır; anlatıcı üstünden geçer, söylemez.*
+ Orada prensin adı Budasaf. *(6)*
 
 Arap yazısında B ile Y, kelimenin başında aynı çizilir. Tek fark altındaki nokta. B'de bir tane. Y'de iki.
 *Kamış kalem. Mürekkep birikir. Sessizlik.*
@@ -148,7 +146,7 @@ Altı yıldız. Yedi kız. Biri nerede?
 *İki nokta birbirinden ayrılır.*
 Belki, dediler, insanlar bu hikâyeyi daha Afrika'dan çıkmadan anlatıyordu.
 
-Bunu ilk okuduğumda tüylerim diken diken oldu. Keşke doğru olsa dedim. O yüzden durup itirazlara baktım.
+Buna inanmak istedim. O yüzden durdum.
 Orion gökte zaten Ülker'in peşinden gelir. İki ayrı gözün aynı kovalamacayı görmesi için tanışması gerekmez. *(7)* Hesap hikâyenin o kadar eski olabileceğini gösteriyor; olduğunu gösteren bir şey yok.
 
 Üstelik herkes kız görmüyor. Avrupa'nın çoğunda bir tavukla civcivleri. Çuvaşlarda, Tatarlarda, Başkurtlarda bir elek. *(7)*
@@ -222,6 +220,9 @@ Bu cümleyi ilk anlatışımda kesmiştim. Fark ettin mi? Orpheus'a uymuyordu.
 Kırlangıcı kimin düşürdüğünü bilmiyorum. Fili kimin bıraktığını da.
 Bunu ben kestim.
 
+Prensin yolunda da bir halkayı atlamıştım. Hindistan'la Arapça arasındaki metin kayıp. *(6: Maniheist Orta Farsça)* Söylemedim; ip kopuk görünecekti.
+*Haritadaki boşluk geri gelir.*
+
 ---
 
 ## 5. Son sayfa
@@ -251,11 +252,11 @@ Birini mutlaka yolda bırakacaksın.
 ---
 
 ## Yazarın notları
-**İkinci sürümde ne değişti (üç okuma: taze okuyucu, Neon; Fable bekleniyor):**
+**İkinci sürümde ne değişti (üç okuma: taze okuyucu, Neon, Fable):**
 - Gökyüzü bölümü üçe alındı, itiraf doruk oldu ve doğrudan Orpheus'un son sayfasına bağlandı. (Neon bölümü atmayı önerdi; ölülerin adları taze okuyucunun en çok etkilendiği yerdi, kısaltılıp öne alındı.)
 - "Bu filmde benim de başıma gelecek" çıktı: tuzağı önceden söylüyordu. "Ekmekleri sayalım" artık yalnız bir kez.
 - Kuşlar için "biri taşımıştı" iddiası çıktı; belgelenmiş yol yalnız prensinki.
-- Ugarit tableti, ad zincirinin ara halkaları, Jonathan Smith, kaya ve bin beş yüz doğum çıktı.
+- Ugarit tableti, Deukalion, ad zincirinin ara halkaları, Jonathan Smith, kaya ve bin beş yüz doğum çıktı.
 - Kancada Nuh'un adı ilk 12 saniyede: izleyicinin zihnindeki gemiyle oynuyor.
 - Tuzak görüntüde kuruluyor (dar kadraj, ses çizgisi): altyazıyla izleyen üçte bir de yakalıyor.
 
@@ -263,4 +264,6 @@ Birini mutlaka yolda bırakacaksın.
 
 **Din:** metinler yan yana; hiçbirine doğru, yanlış ya da kopya denmez. "Mitoloji" sözü Nuh ve Josafat için kullanılmaz. Nuh'un yüzü gösterilmez: el, pencere, kuş. Kur'an'daki Nuh kıssasında kuş geçmediği için anılmıyor `[?: doğrula]`; açıklamada tek cümle.
 **Maori ve Şinto:** yaşayan gelenekler; tören, desen, yüz dövmesi, müzik taklidi yok.
-**Hâlâ zayıf:** ikinci bölümün ortası hâlâ bilgi yoğun; Deukalion paragrafı atılırsa akış kısalır, bir sonraki okumada karar.
+**Fable (22 Aralık):** sıra değişikliğini o da bağımsız önerdi. Alınan: Deukalion çıktı; ikinci bölümde anlatıcı küçük bir halkayı sessizce atlıyor, itirafta o da sayılıyor; bedel anı İzanami'nin utancı. "Ben" kuralı (iki kez) burada bilerek aşılıyor: anlatıcı hikâyenin kişisi.
+**Karar bekliyor (kullanıcı):** Nuh'un adı ve Josafat bölümü kanalın "gerçek dinle karşılaştırma yok" kuralına değiyor; seslendirmeden önce açıkça sorulur. Fable'ın önerisi: kalırsa başlık ve kapakta "mitoloji" sözü Nuh'la aynı yerde durmasın.
+**Hâlâ zayıf:** ikinci bölümün ortası bilgi yoğun.
