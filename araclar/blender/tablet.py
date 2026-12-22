@@ -131,12 +131,23 @@ def agac(ad, z, ic, adim, renk=None, et=None, ters=False):
     me.polygons.add(len(f)); me.polygons.foreach_set('loop_start', np.arange(0, f.size, 4, dtype=np.int32)); me.polygons.foreach_set('use_smooth', np.ones(len(f), bool)); me.update(calc_edges=True)
     if renk is not None: c = np.ones((len(iy), 4), np.float32); c[:, :renk.shape[2]] = renk[::adim, ::adim][kul]; me.color_attributes.new('renk', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', c.ravel())
     if et is not None: me.attributes.new('et', 'FLOAT', 'POINT').data.foreach_set('value', et[::adim, ::adim][kul].astype(np.float32))
-    o = bpy.data.objects.new(ad, me); S.collection.objects.link(o); o.parent = kok; return o
+    o = bpy.data.objects.new(ad, me); S.collection.objects.link(o); o.parent = kok
+    if ad == 'on': ETEK.append((co, f))
+    return o
+ETEK = []
+def etek():                                                                 # ön yüzün kenarını geriye uzatan duvar: ön ve arka ağın arasındaki boşluğu kapatır
+    co, f = ETEK.pop(); say = np.bincount(f.ravel(), minlength=len(co)); f = f[(say[f] < 4).any(1)]; e = np.concatenate([f[:, [i, (i+1) % 4]] for i in range(4)]); k = np.sort(e, 1); k = k[:, 0]*len(co)+k[:, 1]
+    _, il, sy = np.unique(k, return_index=True, return_counts=True); e = e[il[sy == 1]]; v, inv = np.unique(e, return_inverse=True); inv = inv.reshape(e.shape); n = len(v); p = co[v]; A3 = [p]; q = p.copy(); kom = np.maximum(np.bincount(inv.ravel(), minlength=n), 1)[:, None]
+    for d in (.05, .18, .32, .46):                                                                       # halkalar ızgara basamağından kurtulup yumuşar, hafif içe kapanır
+        for _ in range(14): t = np.zeros_like(q); np.add.at(t, inv[:, 0], q[inv[:, 1]]); np.add.at(t, inv[:, 1], q[inv[:, 0]]); q = .5*q+.5*t/kom
+        A3.append((q+np.array([0, d, 0], np.float32))*np.array([1-.02*d, 1, 1-.02*d], np.float32))
+    fs = np.concatenate([np.stack([inv[:, 1]+j*n, inv[:, 0]+j*n, inv[:, 0]+(j+1)*n, inv[:, 1]+(j+1)*n], 1) for j in range(4)]); me = bpy.data.meshes.new('etek'); me.from_pydata(np.concatenate(A3).tolist(), [], fs.tolist()); me.polygons.foreach_set('use_smooth', [True]*len(fs))
+    c = np.tile(np.array([.36, .238, .138, 1], np.float32), (5*n, 1)); me.color_attributes.new('renk', 'FLOAT_COLOR', 'POINT').data.foreach_set('color', c.ravel()); o = bpy.data.objects.new('etek', me); S.collection.objects.link(o); o.parent = kok; return o
 on = agac('on', z, ic, 1, C, et)
 from scipy.ndimage import distance_transform_edt as edt
 dd = np.minimum(edt(ic[::4, ::4])*4/R, 1.6); arka = np.repeat(np.repeat(-KAL*.5-.02+1.15*np.sqrt(np.maximum(1-(1-dd/1.6)**2, 0)), 4, 0), 4, 1)[:NY, :NX]
 ica = np.repeat(np.repeat(dd > .10, 4, 0), 4, 1)[:NY, :NX]                                               # seyrek arka ağ ön yüzün kenarından taşmasın
-ark = agac('arka', arka.astype(np.float32), ica, 4, np.full((NY, NX, 4), [.35, .23, .13, 1], np.float32), None, True)
+ark = agac('arka', arka.astype(np.float32), ica, 4, np.full((NY, NX, 4), [.36, .238, .138, 1], np.float32), None, True)
 
 m = bpy.data.materials.new('kil'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; L = nt.links.new
 at = nt.nodes.new('ShaderNodeAttribute'); at.attribute_name = 'renk'; L(at.outputs['Color'], b.inputs['Base Color']); b.inputs['Roughness'].default_value = .93; b.inputs['Specular IOR Level'].default_value = .18
@@ -145,7 +156,7 @@ tc = nt.nodes.new('ShaderNodeTexCoord'); n = nt.nodes.new('ShaderNodeTexNoise');
 bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = .55; bu.inputs['Distance'].default_value = .012; L(n.outputs['Fac'], bu.inputs['Height']); 
 kn = nt.nodes.new('ShaderNodeTexNoise'); kn.inputs['Scale'].default_value = 3.2; kn.inputs['Detail'].default_value = 7; kn.inputs['Roughness'].default_value = .62; L(tc.outputs['Object'], kn.inputs['Vector'])   # kırık yüz: üç boyutlu pürüz
 kb = nt.nodes.new('ShaderNodeBump'); kb.inputs['Distance'].default_value = .30; L(at.outputs['Alpha'], kb.inputs['Strength']); L(kn.outputs['Fac'], kb.inputs['Height']); L(bu.outputs['Normal'], kb.inputs['Normal']); L(kb.outputs['Normal'], b.inputs['Normal'])
-on.data.materials.append(m); ark.data.materials.append(m)
+et_ = etek(); on.data.materials.append(m); ark.data.materials.append(m); et_.data.materials.append(m)
 
 def isik(ad, boy, renk): l = bpy.data.lights.new(ad, 'AREA'); l.size = boy; l.color = renk; o = bpy.data.objects.new(ad, l); S.collection.objects.link(o); return o
 def koy(o, az, yuk, uz, guc):                                             # az: yüzün düzleminde yön (0 sağ, 90 üst), yuk: yüzeyden yükseklik açısı
@@ -188,7 +199,7 @@ elif A.isi == 'maske':                                                          
         p = vn[e == n]; J['isaretler'].append({'ad': ad, 'satir': no, 'isaret': ''.join(IS[x] for x in hed.split('-')), 'okuma': hed, 'maske': f'maske/{ad}.png', 'son': izdus(SON, p, GB), 'seri': [izdus(k/A.fps, p, SB) for k in range(n_kare)]})
     json.dump(J, open(f'{A.cikti}/kuslar.json', 'w'), ensure_ascii=False, indent=1)
     mm = bpy.data.materials.new('maske'); mm.use_nodes = True; T = mm.node_tree; T.nodes.clear(); em, ou, at2 = T.nodes.new('ShaderNodeEmission'), T.nodes.new('ShaderNodeOutputMaterial'), T.nodes.new('ShaderNodeAttribute')
-    at2.attribute_name = 'mk'; T.links.new(at2.outputs['Fac'], em.inputs['Strength']); T.links.new(em.outputs['Emission'], ou.inputs['Surface']); on.data.materials[0] = mm; ark.data.materials[0] = mm
+    at2.attribute_name = 'mk'; T.links.new(at2.outputs['Fac'], em.inputs['Strength']); T.links.new(em.outputs['Emission'], ou.inputs['Surface']); on.data.materials[0] = mm; ark.data.materials[0] = mm; et_.data.materials[0] = mm
     mk = on.data.attributes.new('mk', 'FLOAT', 'POINT'); cy.use_denoising = False; cy.max_bounces = 0; S.view_settings.exposure = 0; S.view_settings.view_transform = 'Raw'; S.view_settings.look = 'None'; S.render.image_settings.color_depth = '8'; boyut(gs); kur(SON)
     for n, (ad, _, _) in enumerate(ISARET, 1):
         on.data.attributes['mk'].data.foreach_set('value', (e == n).astype(np.float32)); on.data.update(); y = f'{A.cikti}/maske/{ad}.png'; al(y, 24)

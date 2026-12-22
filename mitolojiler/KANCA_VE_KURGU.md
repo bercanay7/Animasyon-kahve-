@@ -61,4 +61,4 @@ Her bölüm bir soruyla açılır, bir **kayıpla** kapanır, sonraki sahneye a�
 ## Pilot ne olacak
 Atılmıyor: kuşlar, tablet ve sayfadaki boşluk 2. bölümün açılışı olur. "Sayfada kalan boşluk" filmin ortak imzası: fil, kuş, kadının cümlesi aynı biçimde boşluk bırakır.
 
-**Kullanıcı kararı bekliyor:** Nuh'un adı ikinci bölümde kalsın mı (seslendirmeden önce).
+**Karar (kullanıcı, 22 Aralık):** Nuh'un adı kalır.
