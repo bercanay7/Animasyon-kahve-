@@ -1,0 +1,17 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Mitolojiler: açılış pilotu</title><link rel="stylesheet" href="../stanford/fonts.css">
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:auto}</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script src="../biyografi/gorsel/lib/core.js"></script><script>window.DUR = 27; window.CUES = {}; window.WORDS = []; const KISI = {};</script>
+<script src="../biyografi/gorsel/lib/cekim.js"></script><script src="../biyografi/gorsel/lib/motor_kolaj.js"></script><script>RESSAM = KOLAJ;</script>
+<script src="lib/parca.js"></script><script src="lib/sahne_acilis.js"></script><script>
+kurCekim(document.getElementById('c'));
+(async () => { await document.fonts.load('700 40px "Cormorant Garamond"', 'AaĞğİıŞşÖöÜüÇç');
+  const T = await fetch('varlik/tablet/kuslar.json').then(r => r.ok ? r.json() : null).catch(() => null), n = T && T.kare || 0;
+  await PR.yukle('varlik/', ['guvercin_ust', 'guvercin_alt', 'guvercin_govde', 'kuzgun_sol', 'kuzgun_sag', 'kuzgun_govde', 'kuzgun_butun', 'kuzgun_bas', 'kirlangic_kanat', 'kirlangic_govde', 'kirlangic_arka', 'gemi', 'kutu_yuz', 'bulut_a', 'bulut_b', 'bulut_c', 'bulut_d', 'deniz1', 'deniz2', 'deniz3', ...(T ? ['tablet/son.webp', ...Array.from({ length: n }, (_, i) => `tablet/${String(i).padStart(3, '0')}.webp`)] : [])]);
+  await new Promise(r => { const im = new Image(); im.onload = () => { const c = makeCanvas(1600, 470); c.getContext('2d').drawImage(im, 0, 0, 1600, 470, 0, 0, 1600, 470); PR.IM.gok = c; r(); }; im.src = '../biyografi/gorsel/varlik/gok_gravur.jpg'; });
+  if (T) { PR.IM.tablet_son = PR.IM['tablet/son.webp']; for (let i = 0; i < n; i++) PR.IM['tab' + i] = PR.IM[`tablet/${String(i).padStart(3, '0')}.webp`]; PR.TAB = n; PR.KUS = T.kutu; }
+  PR.boya('gok_k', 'gok', 'rgb(196,188,170)'); PR.boya('gok_t', 'gok', 'rgb(150,78,54)'); PR.boya('gok_p', 'gok', 'rgb(255,250,236)', 'rgb(40,36,28)');
+  for (const b of 'abc') PR.boya(`bulut_${b}_t`, `bulut_${b}`, 'rgb(196,140,108)'), PR.boya(`bulut_${b}_k`, `bulut_${b}`, 'rgb(236,224,200)');
+  PR.boya('deniz_1', 'deniz1', 'rgb(150,176,176)'); PR.boya('deniz_2', 'deniz2', 'rgb(104,140,148)'); PR.boya('deniz_3', 'deniz3', 'rgb(66,98,112)', 'rgb(8,12,16)');
+  PR.boya('kuzgun_iz', 'kuzgun_butun', 'rgb(0,0,0)', 'rgb(120,104,84)');
+  window.READY = true; if (!new URLSearchParams(location.search).has('render')) { const t0 = performance.now() / 1000, f = () => { renderAt((performance.now() / 1000 - t0) % DUR); requestAnimationFrame(f); }; f(); } })();
+</script></body></html>
