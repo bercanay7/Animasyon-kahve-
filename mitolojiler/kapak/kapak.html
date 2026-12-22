@@ -51,10 +51,14 @@ const S={
   // boğaz karanlığı
   c.save();yol(c,[U([.11,.72]),U([.3,.70]),U([.45,.62]),U([.6,.66]),U([.615,.76]),D([.56,.80]),D([.3,.90]),D([.11,.88]),[U([.11,.72])[0]+34,(U([.11,.72])[1]+D([.11,.88])[1])/2]]);const G=c.createRadialGradient(mx-250,my+30,30,mx-250,my+30,420);G.addColorStop(0,'#5a0d10');G.addColorStop(1,'#0b0203');c.fillStyle=G;c.fill();c.restore();
   const gs=o.gs??.98,gx=(.12+1190/1500*.62)*L.im.width*gs,gy=(.14+720/1346*.66)*L.im.height*gs,kx=mx-(o.kx??318),ky=my+(o.ky??118);
-  c.save();yol(c,[U([.02,.70]),U([.3,.70]),U([.45,.62]),U([.6,.66]),U([.615,.76]),D([.56,.80]),D([.3,.93]),D([.10,.93])]);c.clip();c.drawImage(L.kiz,kx-gx,ky-gy,L.kiz.width*gs,L.kiz.height*gs);const v=c.createRadialGradient(kx-10,ky-20,150,kx-10,ky-20,330);v.addColorStop(0,'rgba(8,0,2,0)');v.addColorStop(1,'rgba(8,0,2,.9)');c.fillStyle=v;c.fillRect(kx-500,ky-400,1000,900);c.restore();
+  if(o.one){const t=mk(W,H+300),g=t.getContext('2d');g.save();yol(g,[U([-.10,.62]),U([.3,.60]),U([.45,.58]),U([.6,.66]),U([.615,.76]),D([.56,.80]),D([.3,.90]),D([.16,.90]),D([.07,.83]),[D([.07,.83])[0]-90,D([.07,.83])[1]-70],[U([-.10,.62])[0]-20,U([.1,.8])[1]+120]]);g.clip();g.drawImage(L.kiz,kx-gx,ky-gy,L.kiz.width*gs,L.kiz.height*gs);g.restore();parca(t,0,0,1,{pay:7,gx:-10,gol:.6})}
+  else{c.save();yol(c,[U([.02,.70]),U([.3,.70]),U([.45,.62]),U([.6,.66]),U([.615,.76]),D([.56,.80]),D([.3,.93]),D([.10,.93])]);c.clip();c.drawImage(L.kiz,kx-gx,ky-gy,L.kiz.width*gs,L.kiz.height*gs);const v=c.createRadialGradient(kx-10,ky-20,150,kx-10,ky-20,330);v.addColorStop(0,'rgba(8,0,2,0)');v.addColorStop(1,'rgba(8,0,2,.9)');c.fillStyle=v;c.fillRect(kx-500,ky-400,1000,900);c.restore();
+  }
   const al=kes(b,px(ALT));c.save();c.translate(mx,my);c.rotate(a);parca(al,-M[0]*im.width*s,-M[1]*im.height*s,s,{pay:7,gx:-8,gol:.7});c.restore();
   parca(kes(b,px(UST)),X,Y,s,{pay:8,gx:-16,gol:.7});yazi(o.L||[['AVCI',350],['GELMEDİ',312,'#ffc23d']],{y:96,x:56})},
  K14(){S.K13({z:'#0b4b57',i:'rgba(80,200,205,.6)',G:960,Y:-74,X:900,kx:290,ky:108,gs:.9,L:[['AVCI',350],['GELMEDİ',320,'#ffc23d']]})},
+ K18(){S.K13({one:1,z:'#0b4b57',i:'rgba(80,200,205,.6)',G:900,Y:-96,X:930,kx:300,ky:150,gs:1.06,a:.70,L:[['AVCI',350],['GELMEDİ',320,'#ffc23d']]})},
+ K19(){S.K13({one:1,z:'#0b4b57',i:'rgba(80,200,205,.6)',G:960,Y:-150,X:900,kx:330,ky:166,gs:1.18,a:.76,L:[['AVCI',340],['GELMEDİ',310,'#ffc23d']]})},
  K15(){S.K13({z:'#e9d8b4',i:'rgba(255,250,232,.9)',G:960,Y:-74,X:900,kx:290,ky:108,gs:.9,L:[['AVCI',350,'#16202b'],['GELMEDİ',320,'#c8171a']],acik:1})},
  K16(){S.K13({z:'#d98a12',i:'rgba(255,214,96,.85)',G:960,Y:-74,X:900,kx:290,ky:108,gs:.9,L:[['AVCI',350,'#fff6e0'],['GELMEDİ',320,'#16202b']],acik:1})},
  K2(){zemin('#5b0f16','rgba(255,120,60,.5)',1300,420);const a=IM.aziz,p=IM.prens,A=AZ(a),B=PZ(p),ce=330,sa=ce/A.ce,sp=ce/B.ce,cx=1310,cy=470,ox=900,oy=600;

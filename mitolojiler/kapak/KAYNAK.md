@@ -10,3 +10,4 @@ Hepsi kamu malı eserin müze ya da arşiv görüntüsü; kesim ve renk bizim. K
 | `kutu.webp` | *Jewelry box*, 1627 | Met 781713 | CC0 |
 | `kup.webp` | *Storage Jar*, 7. yy, İslam dönemi. **Yunan pithosu değildir;** filmde pithos diye gösterilmez | Met 453623 | CC0 |
 | `pilot.jpg` | Kendi pilotumuzdan kare | – | bizim |
+| `kurtbas.webp` | *Wolf-Head Barge Fixture*, Roma, 1–100, tunç (Nemi gölü gemisi). Alt çene bizim kesimimizle açıldı | Cleveland Museum of Art 1985.51 | CC0 |
