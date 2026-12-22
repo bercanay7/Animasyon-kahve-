@@ -4,7 +4,7 @@ Süre seslendirmeden sonra kesinleşir; senaryo ~7.500 karakter, sakin okuma ve 
 
 ## Görüntü dilinin beş kuralı
 1. **Kâğıt dünyası eylem taşır.** Her parça bir şey yapar: uçar, düşer, sökülür, yerine oturur.
-2. **Gerçek nesne imzadır.** Bölüm başına 1–2 kez kesik parça kendi gerçek nesnesine döner ya da ondan kalkar; künye yazısı o anda görünür. Belgesel hissini bu geçiş verir. Düz yakınlaşan fotoğraf yok.
+2. **Gerçek nesne imzadır.** Bölüm başına 1–2 kez kesik parça kendi gerçek nesnesine döner ya da ondan kalkar; ekranda künye yok (açıklamada). Kurgu belgesel değil, hikâye: düz yakınlaşan fotoğraf, dizilmiş örnek, bilgi yazısı yok.
 3. **Üç zemin, üç kaynak:** kil kırmızısı (Gılgamış), parşömen (Tevrat ve yazmalar), baskı mavisi (Kojiki). İzleyici hangi metinde olduğunu renkten bilir.
 4. **Yolda kalanların köşesi:** kadrajın sağ alt kenarı. Kırlangıç, fil, kız kardeş yıldızı, tarak dişi orada birikir. Beşinci bölümde kamera ilk kez oraya döner.
 5. **Kâğıt yalnız iki yerde bırakılır:** gerçek gökyüzü (3) ve itiraftaki kurgu masası (4).

@@ -10,6 +10,10 @@ Olgu dayanağı: `DOGRULAMA.md` (parantezdeki numara). `[?]` işaretli yer sesle
 
 ---
 
+**Kullanıcının notu (22 Aralık): kurgu belgesel gibi olmasın.** Anlatıcı bilgi vermez, bir şeyin peşindedir. Araştırmacı, müze, buluntu yeri ve tarih konuşmada geçmez; ekranda künye yazısı yok, eserlerin künyesi açıklamada. Her bölüm bir sahneyle başlar, bir kayıpla biter. Gerçek görseller geçişin içinde yaşar, sergilenmez.
+
+---
+
 ## 0. Kanca
 
 Bir kuş bıraktılar. Dört yan su.
@@ -58,7 +62,7 @@ Kâtip kile yazarken güvercinin yanına küçük bir işaret koyuyor; bu bir ku
 *İki işaret yanar. Üçüncünün yeri karanlık kalır.*
 Büyük ihtimalle sıradan bir yazım alışkanlığı. Ama işareti olmayan tek kuş, dönmeyen kuş.
 
-Nuh'un hikâyesi Tevrat'ın ilk kitabında. İki metni yan yana koyacağım; hangisi doğru diye sormayacağım, o soru bu masanın işi değil.
+Şimdi öteki gemi.
 
 Nuh pencereyi açıyor. Önce kuzgun. Kuzgun gidip geliyor, sular kuruyana dek. *(8:7, İbranice)*
 
@@ -71,7 +75,8 @@ Bir yedi gün daha. Güvercin artık dönmüyor. *(8:12)*
 
 İki gemide de son kuş dönmüyor. Uta-napişti karayı kuşun yokluğundan anlamıştı. Nuh, getirdiği yapraktan.
 
-Araştırmacıların çoğu iki metni aynı eski anlatı geleneğine bağlıyor: aynı topraklarda, kuşaklar boyu ağızdan ağza, kilden kile dolaşan bir tufan. *(1, Darshan)* Birinin ötekini önüne koyup kopyaladığını gösteren bir belge yok. Yani kırlangıcı kimin düşürdüğünü bilmiyoruz. Belki de o kolda hiç olmadı.
+Kırlangıç bu gemide yok. Kim düşürdü, bilmiyorum. İki hikâye de aynı toprakların tufanından geliyor; kilden kile, ağızdan ağza dolaşmış. *(1, Darshan: ortak gelenek, kopya kanıtı yok)* O yolda bir kuş eksilmiş, ya da o kola hiç uğramamış.
+*Kırlangıç kadrajın sağ alt köşesine düşer ve orada kalır.*
 
 Uta-napişti'nin Gılgamış'a bir sözü daha var. Ölmek istemiyorsan önce uykuyu yen. Altı gün, yedi gece. *(3: 209)*
 Gılgamış oturduğu yerde uyuyakalıyor.
@@ -88,17 +93,13 @@ Ekmekleri say. *(232–236)*
 
 ## 2. Bir nokta
 
-Kuşlarda yolu göremedik. Şimdi yolu görülen bir hikâye var.
-
 Bir baba oğlunu saraya kapatmış. Yaşlılığı, hastalığı, ölümü görmesin diye. Oğlan bir gün dışarı çıkıyor ve yol kenarında yaşlı bir adam görüyor.
 *İki siluet; ikisinin gölgesi aynı uzunlukta.*
 
 Prensin adını biliyor olabilirsin. Buda.
 
-Bu sahnenin bir yaprağı bugün Berlin'de. Orta Asya'da, Turfan'da bulunmuş; Uygur harfleriyle, Türkçe. *(6: U 2)* Prens yaşlı adama bakıyor ve şöyle diyor: Biz de uzun yaşayıp sonunda böyle toz olacağız.
+Prens yaşlı adama bakıyor. Ve Orta Asya'da, Türkçe yazılmış bir yaprakta şöyle diyor: *(6: U 2, Turfan)* Biz de uzun yaşayıp sonunda böyle toz olacağız.
 *Satır belirir: "biz mä uzun yašap kiniŋä munčolayu kog bolur är"*
-
-Dilimizin eski bir akrabasında, yüzyıllar önce biri bunu okumuş ve durmuş olmalı. `[?: parçanın tarihi]`
 
 Hikâye batıya da gidiyor. Sekizinci yüzyılda Arapçası var.
 *Haritada Hindistan ile Bağdat arasında ip bir an boşlukta kalır; anlatıcı üstünden geçer, söylemez.*
@@ -120,8 +121,6 @@ Ve bir gün Avrupa'da, kilise takviminde bir aziz: Josafat. *(6)*
 
 Ben burada bir hile görmüyorum. Her biri güzel bir hikâye duymuş ve kendi diline çevirmiş. Takvime bakan kimse de orada Buda'yı andığını bilmiyordu.
 
-İki okur bunu on dokuzuncu yüzyılda, iki kitabı yan yana koyunca fark etti. *(6: 1859–60)*
-
 Yolda kalan neydi? Hikâyenin başında bir rüya vardı. Anne rüyasında beyaz bir fil görüyordu. Arapça metinde fil hâlâ duruyor. Gürcücede yok. *(6)*
 *Kervan geçer. Fil yavaşlar, kâğıdın kenarında kalır. Kervan dönüp bakmaz.*
 
@@ -142,12 +141,12 @@ Yunanlar yedi kız kardeş diyordu; Orion peşlerindeydi. Dünyanın öbür ucun
 
 Altı yıldız. Yedi kız. Biri nerede?
 
-İki gökbilimci bir hesap yaptı. Yıldızlar yavaş yavaş yer değiştirir. Yüz bin yıl geri gidersen, bugün tek görünen iki yıldız ayrılıyor. Yedi oluyor. *(7: Norris)*
+Yıldızlar yavaş yavaş yer değiştirir. Yüz bin yıl geri gidersen, bugün tek görünen iki yıldız ayrılıyor. Yedi oluyor. *(7: Norris)*
 *İki nokta birbirinden ayrılır.*
-Belki, dediler, insanlar bu hikâyeyi daha Afrika'dan çıkmadan anlatıyordu.
+İki gökbilimci buna bakıp şunu sordu: Ya bu hikâye, insanlar Afrika'dan çıkmadan önce anlatılıyorduysa?
 
 Buna inanmak istedim. O yüzden durdum.
-Orion gökte zaten Ülker'in peşinden gelir. İki ayrı gözün aynı kovalamacayı görmesi için tanışması gerekmez. *(7)* Hesap hikâyenin o kadar eski olabileceğini gösteriyor; olduğunu gösteren bir şey yok.
+Orion gökte zaten Ülker'in peşinden gelir. İki ayrı gözün aynı kovalamacayı görmesi için tanışması gerekmez. *(7)* Olabilir, evet. Oldu diyemem.
 
 Üstelik herkes kız görmüyor. Avrupa'nın çoğunda bir tavukla civcivleri. Çuvaşlarda, Tatarlarda, Başkurtlarda bir elek. *(7)*
 *Gravür tavuk; altı civciv altı ışığa döner. Elek gökyüzüne kaldırılır.*
@@ -262,7 +261,7 @@ Birini mutlaka yolda bırakacaksın.
 
 **Studio dersleri (Sokrates, 48. saat ve 11 videoluk karşılaştırma):** ilk 10 saniye 0:30'u belirliyor; kancadan sonraki ilk 40 saniyede tanıtım en pahalı kayıp, o yüzden birinci bölüm kütüphane ve tarih bilgisiyle değil anlatan adamla açılıyor; art arda çekince −5 puan, o yüzden bölüm başına en çok bir çekince; sonda çağrı yok.
 
-**Din:** metinler yan yana; hiçbirine doğru, yanlış ya da kopya denmez. "Mitoloji" sözü Nuh ve Josafat için kullanılmaz. Nuh'un yüzü gösterilmez: el, pencere, kuş. Kur'an'daki Nuh kıssasında kuş geçmediği için anılmıyor `[?: doğrula]`; açıklamada tek cümle.
+**Din:** iki hikâye yan yana anlatılır; hiçbirine doğru, yanlış ya da kopya denmez. "Mitoloji" sözü Nuh ve Josafat için kullanılmaz. Nuh'un yüzü gösterilmez: el, pencere, kuş. Kur'an'daki Nuh kıssasında kuş geçmediği için anılmıyor `[?: doğrula]`; açıklamada tek cümle.
 **Maori ve Şinto:** yaşayan gelenekler; tören, desen, yüz dövmesi, müzik taklidi yok.
 **Fable (22 Aralık):** sıra değişikliğini o da bağımsız önerdi. Alınan: Deukalion çıktı; ikinci bölümde anlatıcı küçük bir halkayı sessizce atlıyor, itirafta o da sayılıyor; bedel anı İzanami'nin utancı. "Ben" kuralı (iki kez) burada bilerek aşılıyor: anlatıcı hikâyenin kişisi.
 **Karar bekliyor (kullanıcı):** Nuh'un adı ve Josafat bölümü kanalın "gerçek dinle karşılaştırma yok" kuralına değiyor; seslendirmeden önce açıkça sorulur. Fable'ın önerisi: kalırsa başlık ve kapakta "mitoloji" sözü Nuh'la aynı yerde durmasın.

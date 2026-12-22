@@ -58,9 +58,7 @@ i = oku('gemi_1857.jpg'); q = i.shape[1]/650; i = i[int(15*q):int(260*q), int(25
 lt = cv2.resize(oku('gemi_1857.jpg'), (1800, int(1800*oku('gemi_1857.jpg').shape[0]/3400)), interpolation=cv2.INTER_AREA); yaz('tasbaski', lt, np.full(lt.shape[:2], 255, np.uint8), 0, dayanak={'gemi': ((130+1100)*1800/3400, (78+930)*1800/3400)})
 GM = [(92,322),(120,300),(378,66),(400,72),(700,132),(800,150),(890,158),(1000,190),(1110,208),(1205,212),(1262,235),(1330,258),(1430,282),(1490,286),(1630,288),(1672,288),(1735,304),(1790,312),(1832,392),(1900,398),(2060,446),(2125,482),(2292,544),(2278,562),(2276,725),(2150,790),(2110,800),(2200,900),(1650,1010),(1500,1105),(1100,1105),(700,1108),(330,1142),(230,1112),(120,1022),(46,942),(46,882),(88,836),(132,818),(131,332)]
 yaz('gemi', i, maske(i.shape, GM, True), 6, gen=2000, dayanak={'kapi': (1768,440), 'su': (1100,930), 'cati1': (450,85), 'cati2': (1000,200)})
-kutu = i[330:800, 135:685]; y = i[345:760, 705:1640]; y = cv2.resize(y, (1000, 520), interpolation=cv2.INTER_AREA)                       # Uta-napişti'nin yedi katlı gemisi: açık renk kaplama tahtası, altı bölme çizgisi (destanda altı döşeme, yedi kat)
-yaz('kutu_yuz', y, np.full(y.shape[:2], 255, np.uint8), 0)
-# ── 4b. Kuzgun başı (Manet, 1875) ──
+kutu = i[330:800, 135:685]; # ── 4b. Kuzgun başı (Manet, 1875) ──
 i = oku('kuzgun_bas_cma.jpg'); q = i.shape[1]/443; i = i[int(90*q):int(500*q), int(40*q):int(400*q)]; i = cv2.resize(i, (1080, int(1080*i.shape[0]/i.shape[1])), interpolation=cv2.INTER_AREA)
 a = (cv2.cvtColor(i, cv2.COLOR_BGR2GRAY) < 70).astype(np.uint8)*255; a = cv2.morphologyEx(cv2.copyMakeBorder(a, 80,80,80,80, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61,61)))[80:-80, 80:-80]
 ct = max(cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea); m = np.zeros(a.shape, np.uint8); cv2.fillPoly(m, [ct], 255); yaz('kuzgun_bas', i, m, 6)
@@ -83,8 +81,18 @@ dz = oku('../deniz4.png')
 if dz is not None:
     k = dz.shape[1]/1325; u, v = int(860*k), int(238*k); w, h = int(60*k), int(45*k); m = np.zeros(dz.shape[:2], np.uint8); m[v:v+h, u:u+w] = 255      # oymacının FH imzası: yandaki dalgayla örtülür
     dz = cv2.seamlessClone(dz[v:v+h, u-w-int(10*k):u-int(10*k)], dz, np.full((h, w), 255, np.uint8), (u+w//2, v+h//2), cv2.NORMAL_CLONE)
-    X = np.arange(dz.shape[1])
-    for n, (y0, y1, A, L) in enumerate([(6, 130, 7, 95), (70, 215, 12, 150), (150, 300, 17, 230)]):          # dalga sırtı: sivri tepe, yayvan çukur; makasla kesilmiş
-        faz = X/k/L*2*np.pi+n*1.7+.6*np.sin(X/k/L*1.3); s = (y0+A-A*(1-np.abs(np.sin(faz/2)))**1.3*1.0-A*.35*np.sin(faz*.37+n))*k
-        yaz('deniz%d' % (n+1), dz, maske(dz.shape, [(0, y1*k)]+[(x, s[x]) for x in range(0, dz.shape[1], 6)]+[(dz.shape[1]-1, y1*k)], True), 7, gen=3200)
+    # dikişsiz döşeme: ayna yok (aynalı deniz göz ya da mürekkep lekesi gibi okunuyordu). Sağ uç sola kıvrımlı dar bir kesikle eklenir; dalga sırtı tam sayılı dalgalardan
+    ov = 420; Wd = dz.shape[1]-ov; yy = np.arange(dz.shape[0]); kes = ov/2+60*np.sin(yy/70.)+36*np.sin(yy/23.+1)+18*np.sin(yy/9.); a = np.clip((np.arange(ov)[None]-kes[:, None])/22+.5, 0, 1)[..., None]
+    dd = dz[:, :Wd].astype(np.float32); dd[:, :ov] = a*dz[:, :ov]+(1-a)*dz[:, Wd:]; dd = dd.astype(np.uint8); X = np.arange(Wd)
+    for n, (y0, y1, A, hz) in enumerate([(6, 130, 7, 13), (70, 215, 12, 8), (150, 300, 17, 5)]):
+        fz = lambda h, p: 2*np.pi*h*X/Wd+p; s = (y0+A-A*(1-np.abs(np.sin(fz(hz, n*1.7)/2+.5*np.sin(fz(2, n)))))**1.3-A*.4*np.sin(fz(3, n))-A*.25*np.sin(fz(7, 2*n)))*k; s = np.maximum(s, 30)
+        pad = 60; im2 = np.concatenate([dd[:, -pad:], dd, dd[:, :pad]], 1); s2 = np.concatenate([s[-pad:], s, s[:pad]]); m = np.zeros(im2.shape[:2], np.uint8)
+        cv2.fillPoly(m, [np.array([(-40, y1*k+60)]+[(x, s2[x]) for x in range(0, im2.shape[1], 4)]+[(im2.shape[1]+40, s2[-1]), (im2.shape[1]+40, y1*k+60)], np.int32)], 255); m[int(y1*k):] = 0
+        yaz('deniz%d' % (n+1), im2, m, 7); q = cv2.imread(os.path.join(C, 'deniz%d.webp' % (n+1)), -1); x0 = int(round(pad-J['deniz%d' % (n+1)]['x'])); q = q[:-24, x0:x0+Wd]; g3 = 3200; q = cv2.resize(np.concatenate([q[:, -8:], q, q[:, :8]], 1), None, fx=g3/Wd, fy=g3/Wd, interpolation=cv2.INTER_AREA); c8 = int(round(8*g3/Wd)); q = q[:, c8:c8+g3]
+        cv2.imwrite(os.path.join(C, 'deniz%d.webp' % (n+1)), q, [cv2.IMWRITE_WEBP_QUALITY, 90]); J['deniz%d' % (n+1)] = dict(w=q.shape[1], h=q.shape[0], x=0, y=0, s=1)
+# ── 6. Eski gemi (Hans Bol, yak. 1570; 4 kat büyütülmüş bol4.png) ──
+bl = oku('../bol4.png')
+if bl is not None:
+    f = bl.shape[1]/720; BL = [(205,86),(222,78),(258,66),(330,66),(398,78),(410,90),(464,152),(452,160),(452,186),(500,213),(484,218),(488,274),(512,286),(512,330),(500,372),(470,392),(430,400),(300,400),(240,385),(190,362),(120,350),(62,348),(62,330),(76,322),(80,300),(100,279),(130,254),(137,232),(122,218),(142,204),(158,190),(156,156),(149,153)]
+    yaz('eski_gemi', bl, maske(bl.shape, [(x*f, y*f) for x, y in BL], True), 7, dayanak={'kapi': (335*f, 112*f), 'su': (300*f, 345*f)})
 json.dump(J, open(os.path.join(C, 'parca.json'), 'w'), indent=0, default=float)
