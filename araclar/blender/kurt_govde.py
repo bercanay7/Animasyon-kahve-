@@ -3,7 +3,7 @@ Eksenler cm: x ileri (burun +), y yan, z yukarı. Çıktı: kurt.npz (ağ, maske
 """
 import numpy as np, sys, math, time
 from skimage import measure
-AC = math.radians(46)                       # çene açıklığı
+AC = math.radians(54)                       # çene açıklığı
 MEN = np.array([-4.5, 0., .4])              # çene menteşesi
 GOZ = np.array([2.1, 3.75, 6.2]); GR = 1.42
 def smin(a, b, k): h = np.maximum(k-np.abs(a-b), 0)/k; return np.minimum(a, b)-h*h*h*k/6
