@@ -11,5 +11,5 @@ for f in sorted(glob.glob(f'{A}/g_*.png')):
     cr = im[..., 2]; cizgi = np.clip(.42+.75*(cr/(cv2.GaussianBlur(cr, (0, 0), 9*s)+.05)), .3, 1.08); T = cv2.resize(dm, None, fx=B*1.05/dm.shape[0], fy=B*1.05/dm.shape[0], interpolation=cv2.INTER_AREA); T = np.tile(T, (2, 4, 1))[60:60+B, 40:40+B]*1.35
     b = (im[..., :3]*a[..., None]+np.array([.055, .05, .055])*(1-a[..., None])); d = T*isik[..., None]*cizgi[..., None]; b = (b*(1-ag[..., None])+d*ag[..., None]).astype(np.float32)
     b2, k2 = np.pad(b, ((EK, EK), (EK, EK), (0, 0))), np.pad(k, EK); q = cv2.GaussianBlur(cv2.dilate(k2, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*round(8*s)+1,)*2)), (0, 0), .9); W(f'k{i}', np.dstack([b2*k2[..., None]+kag*(1-k2[..., None]), q])); on = 1-np.pad(ag, EK); yk = (slice(EK+int(.50*B), EK+int(.775*B)), slice(EK+int(.33*B), EK+int(.475*B)))
-    if ag[int(B*.6):int(B*.7), int(B*.42):int(B*.52)].mean() > .5: on[yk] = 0          # ağız açıkken karşı yanağın dişleri kızın arkasında kalır
+    if ag[int(B*.6):int(B*.7), int(B*.42):int(B*.52)].mean() > .5: on[yk] = 0; on[EK+int(.46*B):EK+int(.60*B), EK+int(.585*B):EK+int(.665*B)] *= (im[EK*0:, :, 3][int(.46*B):int(.60*B), int(.585*B):int(.665*B)] < 0)          # ağız açıkken karşı yanağın dişleri kızın arkasında kalır
     W(f'o{i}', np.dstack([b2, k2*on]))
