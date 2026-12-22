@@ -40,3 +40,15 @@ Doğrudan X tarayıcısı erişimi başarısız oldu; indekslenmiş paylaşım �
 - **Kaynak ve uzun-form işbirliği:** Bir bölüm için Astra kaynak+anlatı iskelesi; Carbon ayrı kaynak taraması/itiraz, Neon izleyici gözüyle anlaşılabilirlik ve beklenmedik izlek. Çelişki çözümlenmeden gerçek iddia yapılmaz; gerçek kaynak için birincil/ikincil ayrımı. Hedef yeni ve güvenilir bilgi, daha güçlü bağlam, daha az yeniden iş. Yüzeysel AI özeti ve mekanik biçim dayatması yok.
 
 Kanalın uzun mitoloji belgeseli bu akış için ilk aday; sonuçlar henüz ölçüm bekliyor. Bağımsız Neon ve Carbon araştırmaları başlatıldı; bu ilk kaynak notu yazılırken nihai raporlar henüz alınmadı. Öneriyi gerçek sahnelerde test et. Model denetmeni de yanılabilir. Kendi içerik verisi ve lisans kontrolü esas.
+
+
+## 5. Bağımsız Neon High ve Carbon Medium raporları — 22 Aralık
+
+Her iki araştırma raporu tamamlandı. Antigravity oturumlarının ikisi de depo dosyalarını doğrudan okuyamadı; bunlar depo üzerinde doğrulanmış teknik sonuçlar değil, Astra tarafından sınanacak aday fikirler.
+
+- Neon: aynı ışık/kamera modülünü farklı iki sahnede deneyip görsel sonucu ve tekrar kurulum süresini ölçmek; bilinen kusurları olan kısa bir medya kopyasıyla gerçek ses/görüntü algısını ve yanlış pozitifleri sınamak.
+- Carbon: iddia–kaynak–sahne eşleşmesini ufak bir kayıtla korumak; sahneleri yeniden üretilebilir bağımsız parçalar yapmak. İçerik ve bağımlılık hashleriyle yalnız değişen sahneyi render etme, ardından teknik olarak uyumlu parçaları birleştirme. Önizleme, OCR, sessizlik/donukluk ve LUFS gibi ölçülebilir kontrollerde yerel araçlar; seçilmiş sahnelerde model eleştirisi. Bilinçli sessizlik/donukluk tek başına hata sayılmaz.
+- Karakter oyunculuğu için ses vurgusu, bakış, nefes ve jest zamanlamasını ayrı ayrı sınamak; mevcut karakter motoruyla kısa karşılaştırma yapmak. Fonem/lip-sync ve 2.5D derinlik araçları henüz kurulmadı veya test edilmedi; sırf model önerdi diye eklenmez.
+- Uzun mitoloji belgeselinde Astra üç ölçülebilir deneyi planladı: ışık düzeneğini farklı sahnelerde kullanma, gerçek medya algısını doğrulama, yalnız değişen planı yeniden işleme. İlk 35:30 treatment, 110 saniyelik açılış ve kaynak dosyaları hazırlandı; deney sonuçları ve render henüz yok.
+
+Bu maddeler yaratıcı veya nicel zorunluluk değil. Gerçek deney ve kıyas olumluysa tekrar kullanılabilir kod ve bulgular main’e eklenir; modelin kendi başarı iddiası yeterli değildir.
