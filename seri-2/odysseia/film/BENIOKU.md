@@ -4,7 +4,7 @@
 - Sessiz planlar gerilim taşıyan yerlerde (merkezin tavsiyesi): kura (C07), kazık öncesi (E03), haykırıştan sonra (H11), "Poseidon duydu" (H20), liman sayacı (J10), Skylla (N08), "görünmez oldular" (R09), anlatan adam susar (S10), son soru (Z01). Bölüm aralarına eşit dağıtılmadı.
 - Sayfa: `motor/deneme/animatik.html` (`?t=` saniye, `?etiket=0` etiketsiz). Plan verisi `motor/deneme/animatik_plan.js` (`plan.json`'dan üretilir). Hazır sahneler kendi deneme sayfalarının kaynağından çalışır (tek kaynak; sayfa düzelince animatik de düzelir).
 - Render: `SAYFA=animatik.html SURE=936 (son kare 935,3) FPS=12 WORKERS=4 MB=1 CRF=26 OLCEK=scale=1280:720 node seri-2/motor/deneme/render.js B cikti.mp4`; ses `tools/anlatim.py` sonra `tools/animatik_ses.py` ile (`cikti/animatik_ses.m4a`, depoya girmez).
-- Kareler: `kareler/animatik_v2_0..4.jpg` (her planın %70 anı).
+- Kareler: `kareler/animatik_v3_0..6.jpg` (her planın %70 anı).
 
 ## Durum
 - **Hazır sahneyle (60 plan):** kanca planları, mağara içi (L4, 15 anahtar), L3 kuruluş, L5/L5b ağız, haykırış, kör dev (dört kullanım), liman (üç pencere), Kirke, Sirenler, Skylla (iki pencere), fırtına, Helios diski, kıyı.
@@ -42,3 +42,8 @@ Kapandı (merkez): kelime ortası kesik yok; rükû, haç, selam okuması yok.
   4. Yanlış ya da eksik görüntü: büyük koç planında devin eli yok; adak planında ağlama yok; ikinci kaya birincinin tekrarı (metin "arkasına"); sessiz kor planında sırık sönük; "gözünden çekip fırlattı" derken kazık yerde; Kirke geniş planı arka arkaya; kıyıdaki adam giyinik (metin "çıplak"); yabancı gemi 16 sn donuk; plan 35'te göz izi tam boyda bakılacak.
   6. Mikse not: "Kimse beni öldürüyor" ve "Asılın!" tepeleri; arka arkaya iki "Ama" (ses çekildi, dokunulmaz).
   Ardından 14 taslak sahne.
+
+## v4 (22 Aralık): taslak plan kalmadı
+- 14 yer tutucunun hepsi sahneye çevrildi (`motor/deneme/animatik_sahne2.js`, 31 sahne anahtarı): Aiolos ve tulum, dokuz gün (ip elde, çentik sayımı), İthaka ateşleri ve uyuyakalma, tuluma eğilen adamlar ve boşanan rüzgârlar, örtünüp yatma, Aiolos'un sırt dönmesi; sığır adası, güvertede tartışma ve yemin, açlık (bir ay, sönen ateş), içeri yürüyüş ve uyku, Eurylokhos'un konuşması, kesim (kadraj dışı: sürü eksilir, duman), kokuyla uyanma, sürünen deriler, altı gün; batan güneş ve yıldırım simgesi (Zeus figürsüz), durgun deniz, kara bulut, kırılan direk, yıldırım, dökülenler ve görünmez olma, omurga ve direk, 12–1–tahta; yedi yıl, sal, yüzme, denizden çıkış (giysisiz, beli dalgada), saray (kral, ad yazısı, dinleyenler), başkasının gemisi, uyku, kuma bırakılma, sis ve tanımama, evdeki yabancılar.
+- 127 plan, 935,3 sn. Kareler `kareler/animatik_v3_0..6.jpg`. Kaba: figürler rig pozu, mekânlar motor çizimi (levha yok); saray, Helios adası ve İthaka için Banana levhası düşünülebilir.
+- Sıra hatalarından fırtına bu turda kapandı (R03 durgun, R04 bulut, R05 direk kırılır, R06 yıldırım: dört ayrı plan). Kıyıda çıplak adam ve yabancı gemi maddeleri de kapandı (S07, S18–S21 ayrı planlar).
