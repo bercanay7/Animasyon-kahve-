@@ -41,18 +41,20 @@ Kullanıcı kararı merkeze bıraktı ("kör denetmenlerle tartışın, son kara
 ## Kurgu haritası (yeni sıra)
 Her bölüm bir soruyla açılır, bir **kayıpla** kapanır, sonraki sahneye açıklama cümlesi olmadan geçer.
 
-| # | Bölüm | Süre | Açılan soru | Dönüş | Kayıp | Sonrakine geçiş |
-|---|---|---|---|---|---|---|
-| 0 | Kanca: nokta | 0:00–0:20 | Hikâyeyi yolda kim değiştirir? | "tek bir nokta" | – | siluet sayfadan iner, saray kapısı |
-| 1 | Prens | 0:20–2:50 | Nokta nerede düştü? | ad değişir, din değişir | beyaz fil | fil kenarda kalır; aynı kenara bir kuş düşer |
-| 2 | Dönmeyen kuş | 2:50–5:20 | Yolu bilinmeyen hikâyede ne eksilir? | kara, dönmeyen kuştan anlaşılır | kırlangıç | kuşun boşluğundan gerçek gökyüzü görünür |
-| 3 | Yedinci yıldız | 5:20–7:30 | Kimse taşımadıysa? | herkes kız görmüyor | "ölüler masanın kenarında" | yıldızlar söner, karanlıkta ayak sesi |
-| 4 | Bakma | 7:30–11:00 | Bu ikisi aynı hikâye mi? | sesi ben ekledim, cümleyi ben kestim | İzanami'nin cümlesi | kesilen yer sessiz kalır |
-| 5 | Son sayfa | 11:00–12:40 | Hikâyeyi kim değiştirir: "Ben." | Orpheus'un anlatılmayan sayfası | izleyicinin bırakacağı parça | kuş çıkar, kare boş |
+| # | Bölüm | Süre (taslak ses) | Ne olur | Kayıp | Sonrakine geçiş |
+|---|---|---|---|---|---|
+| 0 | Kanca: aziz | 0:00–0:29 | "Hikâyeyi yolda kim değiştirir?" | – | kalem mürekkebe batar |
+| 1 | Nokta | 0:29–1:58 | nokta düşer, prens din değiştirir, aziz takvime girer | beyaz fil | "yolunu bilmediğimiz birine bak" |
+| 2 | Dönmeyen kuş | 1:58–4:18 | üç kuş; boş avuç, dolu avuç; "yanında düşseydi fark eder miydin?"; ekmekler | kırlangıç | "Ekmekleri say", karanlıkta ayak sesi |
+| 3 | Bakma | 4:18–6:17 | iki yolculuk; sesi ben ekledim, cümleyi ben kestim | kadının cümlesi | "bir şey daha kestim" |
+| 4 | Son sayfa | 6:17–7:02 | Orpheus'un anlatılmayan sayfası; soru bir daha sorulur, cevap izleyici | izleyicinin bırakacağı parça | boş kare |
 
-**Neden bu sıra:** belgelenmiş yol önce (en somut), sonra yolu bilinmeyen, sonra hiç taşınmamış, en son taşıyan biz. Merdiven eskisinden düz. Ekmek sayma sahnesi 2. bölümde kalır, çünkü "ekmekleri say" 4'te geri döner.
-
-**İzlenecek riskler:** 1. bölümün ortası bilgi yoğun (dil dil geçiş): en çok üç durak, fazlası çıkar. 3. bölüm iki kez geri adım atıyor; bir çekince kalır. 4. bölümün tuzağı kancada söylenmez.
+**Kaba okumadan çıkan kararlar (kör okuyucu ve Neon, 22 Aralık)**
+- **Ülker bölümü çıktı.** İkisi de videoyu orada kapatırdı; soruya bağlanmıyor, finalde anılmıyor. Film ~7 dakikaya indi (en çok izlenen filmimiz Sisifos 7:05), itiraf %88'den ~%85'e, daha önemlisi ekmek sahnesinin hemen arkasına geldi.
+- **0:30'da olay var, bilgi yok:** Turfan yaprağı oradan alındı, filden önceye kondu (Studio: 0:30–0:45 kaybı).
+- **Ortaya izleyiciye dönen an:** "Peki yanında düşseydi, fark eder miydin?" İtirafta karşılığını bulur. Kancaya "bu filmde biri bir şey değiştirecek" bahsi önerildi, alınmadı: sürprizi azaltıyor.
+- **"Kestim" sözü ilk kez itirafta duyulur;** öncesinde "duymadın" denir.
+- **Nuh bölümü kısaldı ve kaynağı söylüyor:** "Tevrat'ın anlattığı Nuh". Soru finalde bir kez daha sorulur; cevabı "ben" değil, "yarın sen".
 
 **Kaba sürümün sınavı:** görselsiz, yalnız okuma ve bölüm kartlarıyla baştan sona dinlenir; sıkılınan yer kesilir. Ondan sonra çizilir.
 
