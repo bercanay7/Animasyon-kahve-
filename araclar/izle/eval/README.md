@@ -18,7 +18,7 @@ D=<scratchpad>/eval_$(date +%m%d)
 python3 araclar/izle/eval/eval.py durum
 python3 araclar/izle/eval/eval.py hazirla --dizin $D
 python3 araclar/izle/eval/eval.py calistir --dizin $D                     # Neon
-python3 araclar/izle/eval/eval.py calistir --dizin $D --model "Gemini 4 Carbon (High)"
+python3 araclar/izle/eval/eval.py calistir --dizin $D --model "Gemini Carbon (High)"
 python3 araclar/izle/eval/eval.py puanla --dizin $D
 ```
 Klipler ve cevaplar depoya girmez. Carbon ile Neon'u karşılaştırmak için ayrı dizin kullanılır.

@@ -4,7 +4,7 @@
 # Video read_file ile çok kipli girdi olarak açılır (1 kare/sn + sesin tamamı); ffmpeg yolu yasak
 # (Neon o yola girince 43 sn'lik Shorts'ta 14 dk'da bitiremedi).
 set -euo pipefail
-VIDEO=$(realpath "$1"); ISTEM=$(realpath "$2"); CIKTI=$(realpath -m "$3"); MODEL=${4:-"Gemini 4 Neon (High)"}
+VIDEO=$(realpath "$1"); ISTEM=$(realpath "$2"); CIKTI=$(realpath -m "$3"); MODEL=${4:-"Gemini Neon (High)"}
 S=${AGY_KOK:-/tmp/claude-0/agy}            # ikili ve giriş burada; kap yeniden başlarsa README'deki kurulum
 AGY="$S/agy_bin/agy"; export HOME="$S/agy_home"
 [ -x "$AGY" ] || { echo "agy yok: araclar/izle/README.md 'Kurulum'"; exit 2; }

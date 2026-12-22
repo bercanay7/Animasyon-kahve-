@@ -7,7 +7,7 @@ Model ya da istem değişince bu set yeniden koşulur; isabet ve yanlış alarm 
 Kullanım:
   python3 eval.py durum   [--kaynak ad=/yol.mp4 ...]          # hangi kaynak var, hangi vaka koşabilir
   python3 eval.py hazirla --kaynak ad=/yol.mp4 ... --dizin D   # klipleri keser (+ bozma), her vakaya istem yazar
-  python3 eval.py calistir --dizin D [--model "Gemini 4 Carbon (High)"]   # araclar/izle/izle.sh ile koşar
+  python3 eval.py calistir --dizin D [--model "Gemini Carbon (High)"]   # araclar/izle/izle.sh ile koşar
   python3 eval.py puanla  --dizin D                            # D/<id>.md cevaplarını beklenenle karşılaştırır
 
 Kaynak yolları --kaynak ile ya da EVAL_<AD> ortam değişkeniyle (EVAL_THEODORA=/yol.mp4) verilir.
