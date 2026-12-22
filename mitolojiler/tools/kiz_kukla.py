@@ -55,7 +55,7 @@ AG = (318, 556, 230, 190); GZ = (268, 360, 236, 92)
 kir = lambda a, b: a[b[1]:b[1]+b[3], b[0]:b[0]+b[2]].clip(0, 255).astype(np.uint8)
 def yumus(a, b):                                   # yama kenarı eriyerek biter
     o = kir(a, b).copy(); h, w = o.shape[:2]; m = np.minimum.reduce([np.clip(np.arange(w)/8, 0, 1)[None]*np.ones((h, 1)), np.clip((w-1-np.arange(w))/8, 0, 1)[None]*np.ones((h, 1)), np.clip(np.arange(h)/8, 0, 1)[:, None]*np.ones((1, w)), np.clip((h-1-np.arange(h))/8, 0, 1)[:, None]*np.ones((1, w))]); o[..., 3] = (o[..., 3]*m).astype(np.uint8); return o
-AGZ = {str(i): agiz(d) for i, d in enumerate([0, 5, 11, 18, 26, 34, 42])}; AGZ['g'] = agiz(0, 1.); AGZ['g2'] = agiz(0, .5); GOZ = {k: goz(k) for k in ('kamera', 'yukari', 'asagi', 'sag', 'yarim', 'kapali')}
+AGZ = {str(i): agiz(d) for i, d in enumerate([0, 5, 11, 18, 26, 34, 42])}; AGZ['g'] = agiz(0, 3.0); AGZ['g2'] = agiz(0, 1.5); kar(AGZ['g'], MU, cizim(lambda m, q: cv2.fillPoly(m, [q(cizgi([[489, 566], [497, 580], [494, 597]], .8, 3., .8))], 255, cv2.LINE_AA, 4), 330, 540, 200, 120)*.8); GOZ = {k: goz(k) for k in ('kamera', 'yukari', 'asagi', 'sag', 'yarim', 'kapali')}
 for k, v in AGZ.items(): cv2.imwrite(f'{C}/agiz_{k}.webp', yumus(v, AG), [cv2.IMWRITE_WEBP_QUALITY, 95])
 for k, v in GOZ.items(): cv2.imwrite(f'{C}/goz_{k}.webp', yumus(v, GZ), [cv2.IMWRITE_WEBP_QUALITY, 95])
 # ── baş ayrı parça: boynun altından eriyerek ayrılır ──
