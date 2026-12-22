@@ -4,7 +4,7 @@ Kullanıcı: "Sırayı, adımı, programı sen belirle, böyle karışık gitmey
 | Adım | İş | Kapanma ölçüsü | Kim | Durum |
 |---|---|---|---|---|
 | **1. Duraklar** | Hangi hikâyeler girecek. Film uzun (15–20 dk), çok yere uğrar; her durak "hikâyeyi yolda kim değiştirdi?" sorusuna bir **kişi ya da an** ile cevap verir | Her durağın değiştireni ve değişen ayrıntısı kaynaklı; kullanıcının okuması eklendi | merkez + kaynak ajanı | **kapandı** (22 Aralık) |
-| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | **sürüyor** |
+| **2. Paket** | Başlık ve kapak birlikte: 8–10 kapak, her biri ayrı vaat → telefonda okunma, tek odak, rakip akış → kör okuyucu ve Neon → 3 finalist | Kullanıcı finalistleri gördü; vaat kilitlendi | merkez | finalistler hazır, kullanıcının seçimi bekleniyor |
 | **3. Metin ve kurgu** | Kanca kapağın vaadine göre son hâlini alır; uzun senaryo; görselsiz taslak okuma; kör okuyucu + Neon; sıkan yer kesilir | İki okuyucu da "kapatmazdım" der | merkez | iskelet hazır (`senaryo.md`) |
 | **4. Ses** | Emrullah ile seslendirme | Kullanıcının kredi onayı; kulak denetimi | merkez | bekliyor |
 | **5. Görüntü** | Pilotun üslubuyla bölümler, sesin saatine göre | Kör denetim + Neon + bir tur daha | bölüm ajanları | pilot hazır |
@@ -38,3 +38,10 @@ Her durak aynı soruya başka bir **şüpheliyle** cevap verir; masumdan kasıtl
 | 9 | Son sayfa, "Bilenler bilmeyenlere anlatsın" | sen | izleyicinin bırakacağı parça | ~1:45 |
 
 Toplam ~16–18 dk, kanca dahil. **Ülker çıktı:** soruya bağlanmıyor. **7'den 8'e geçiş hazır:** Medusa'ya bakılmaz, sonra "Bakma". **Liste olma riski:** duraklar "şimdi de şuna bakalım" ile değil, "kim yaptı?" sorgusuyla bağlanır; 5. durak kısa tutulur ya da 4'ün içine girer (3. adımda karar).
+
+## Kapak sonucu (2. adım, 22 Aralık)
+Dokuz adaydan üç finalist (`kapak/final/`), iki kör turdan sonra: **1. AVCI YOKTU** (tanıdık masal, somut soru; iki turda da ilk) · **2. MEDUSA'YI KATİLİ ANLATTI** · **3. KİM SİLDİ?** (yüzü silinmiş Medusa). Üçü ayrı söz verir, YouTube'un üçlü testine girer.
+- **Başlık önerisi:** "Bildiğin Hikâyeleri Kim Değiştirdi?" (35 karakter). Yedek: "Bildiğin Hikâyeler Böyle Değildi".
+- **Elenen:** haleli yüzsüz aziz (peygamber tasviri sanılabilir, ayrıca Josafat değil) · AYNI ADAM (iki inancı eşitliyor okunuyor) · kutu ve küp (soru havada) · kuş boşluğu (küçük boyda seçilmiyor) · KATİLİNE SORDULAR (gerçek suç haberi gibi).
+- **Kapağın metne yüklediği borç (3. adım):** ilk 5 saniye üç kapağı da karşılar, yani açılış tek hikâyeye değil "bildiğin hâli değil" fikrine dayanır. Kırmızı Başlıklı Kız ve Medusa filmin geç yerinde kalamaz. "Kim sildi?" sorusu itirafta cevaplanır.
+- **Sınır:** kör okuyucular yapay zekâdır, tıklama ölçülmedi. Rakip kapaklarla yan yana bakılmadı.
