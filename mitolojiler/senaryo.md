@@ -1,312 +1,266 @@
-# Kuşların yerini kim değiştirdi?
-Senaryo, birinci sürüm (22 Aralık 2026). Çalışma başlığı; YouTube başlığı ayrıca denenecek. Metin ~10.500 karakter: sakin okuma ve duraklarla kabaca 15–17 dakika (GPT planı 35 dakikaydı; dört bölüm kaldı, tekrarlar çıktı). Seslendirme yok, kredi onayı bekler.
+# Kırlangıç nereye gitti?
+Senaryo, ikinci sürüm (22 Aralık 2026). Çalışma başlığı; YouTube başlığı ayrıca denenir. Seslendirme yok, kredi onayı bekler.
 
-**Tek soru:** Bir hikâye başka bir dile geçince ne değişir, ve onu kim değiştirir?
-**Gizli ip:** Anlatıcı taşıyanı arar. Üçüncü bölümde taşıyanlardan birinin kendisi olduğu ortaya çıkar: iki hikâyeye aynı ayak sesini o eklemiştir. (Kanalın adı kurye; suçlu kurye.)
-**Bedel:** Her taşımada bir şey eksilir. Kırlangıç, beyaz fil, bir kadının utancı, ölülerin adları.
-**Dönen nesne:** boş avuç. İlk kez haber (kuş dönmedi), son kez soru (sen ne bırakacaksın).
+**Tek soru:** Birbirini hiç görmemiş insanlar neden aynı hikâyeleri anlatıyor? Ve bir hikâye yola çıkınca kim yolda kalıyor?
+**Gizli ip:** Anlatıcı yolda kalanların peşinde. Dördüncü bölümde birini kendisinin attığı ortaya çıkar: iki hikâyeyi benzetmek için aynı ayak sesini o eklemiş, bir kadının utancını o kesmiştir. (Kanalın adı kurye; suçlu kurye.)
+**Merdiven:** 1 ortak gelenek → 2 belgelenmiş yol → 3 aynı gökyüzü → 4 benzerliği kuran biziz → 5 yolda kalan sayfa. Her basamakta taşıyan bize biraz daha yaklaşır.
+**Bedel:** kırlangıç, beyaz fil, ölülerin adları, İzanami'nin utancı, Orpheus'un son sayfası.
 
-Olgu dayanağı: `DOGRULAMA.md` (parantezdeki numara oradaki bölüm). `[?]` işaretli cümle seslendirmeden önce ayrıca doğrulanır.
+Olgu dayanağı: `DOGRULAMA.md` (parantezdeki numara). `[?]` işaretli yer seslendirmeden önce ayrıca doğrulanır. Görüntü notları yıldızlı.
 
 ---
 
-## 0. Açılış
+## 0. Kanca
 
-**Bir kuş bıraktılar.** Dört bir yan su.
-*Gümüş güvercin gemiden çıkar, boş denizin üstünde süzülür.*
+Bir kuş bıraktılar. Dört yan su.
+*Güvercin gemiden çıkar, boş denizin üstünde süzülür, döner.*
 
 Kuş geri döndü. Sevindin mi?
 
-Sevinme. Konacak yer bulamamış. *(1)*
+Sevinme. Konacak yer bulamamış.
+*Kâğıt güvercin gerçek sikkedeki boşluğuna oturur.*
 
-Bunu kile yazmışlar. Önce güvercin. Sonra kırlangıç. Sonra kuzgun.
-*Tablet denizden kalkar, ışık yüzeyi süpürür. Güvercinin ve kırlangıcın yanında aynı işaret yanar.*
+Nuh'u düşündün. Bu Nuh değil.
+*Denizden kil tablet kalkar.*
 
-Kuzgun dönmedi. Ve gemideki adam işte o zaman anladı: kara var.
+Kilde yazan sıra şu. Önce güvercin. Sonra kırlangıç. Sonra kuzgun. *(1)*
 
-Şimdi başka bir kitap, başka bir gemi. Yine su, yine bir pencere, yine kuşlar. Ama bu kez en sondaki kuzgun, en başta.
-*Kuzgun üst denizden sökülür, yerinde kendi biçiminde bir boşluk kalır, aşağıda sıranın başına konar.*
+Kuzgun dönmedi. Gemideki adam karayı, dönmeyen kuştan anladı.
 
-Aynı kuşlar. Yerleri değişmiş.
+Şimdi Nuh'un gemisi. Aynı su, aynı pencere. Kuzgun burada ilk sırada. Güvercin arkasında.
+*Gemi gerçek taşbaskının içinden kesilip kalkar. Kuzgun üst denizden sökülüp aşağıya iner. Kırlangıç yerinden düşer; anlatıcı bunu söylemez.*
 
-Kuşların yerini kim değiştirdi?
-*Kuzgun başını bize çevirir.*
+Bir eksik var.
 
-Birbirini tanımayan insanlar neden aynı hikâyeleri anlatır? Bu soruya çoğu zaman tek cevap verilir: hepsi aynı kaynaktan. Ya da: insan her yerde insan.
-Ben başka bir şeyin peşindeyim. Hikâyeyi taşıyanın. Çünkü taşıyan, hep bir şeyi yolda bırakıyor.
+Kırlangıç nereye gitti?
+*Kuzgun başını çevirir, masanın kenarındaki kırlangıca bakar.*
+
+Birbirini hiç görmemiş insanlar neden aynı hikâyeleri anlatıyor? Genelde iki cevap verilir: ya hepsi aynı kaynaktan çıktı, ya da insan her yerde insan.
+Ben kırlangıcın peşindeyim. Çünkü bir hikâye yola çıkınca, birileri hep yolda kalıyor.
 
 ---
 
-## 1. Boş avuç
+## 1. Dönmeyen kuş
 
-Elimizdeki kil, Ninova'dan; Asur kralı Asurbanipal'in kütüphanesinden. `[?: K 3375'in buluntu yeri]` Üstündeki hikâye ondan çok daha eski.
+Gemideki adamın adı Uta-napişti. Tufanı atlatmış, yaşlanmamış. Karşısında ölmemenin yolunu arayan bir kral oturuyor: Gılgamış. Ona o günü anlatıyor.
 
-Anlatan, tufandan sağ çıkan adam: Uta-napişti. Dinleyen, ölmemenin yolunu arayan bir kral: Gılgamış.
-
-Yedinci gün, diyor Uta-napişti, bir güvercin çıkarıp saldım. Gitti. Konacak yer bulamadı, döndü. *(1: 147–150)*
-
+Yedinci gün bir güvercin çıkarıp saldım. Gitti. Konacak yer bulamadı, döndü. *(147–150)*
 Bir kırlangıç çıkarıp saldım. Gitti. Konacak yer bulamadı, döndü. *(151–153)*
-
 Bir kuzgun çıkarıp saldım. *(154)*
-*Müzik durur. Yalnız kanat.*
+*Müzik durur. Yalnız kanat, sonra o da yok.*
 
 Kuzgun suların çekildiğini gördü. Yedi. Dönmedi. *(155–156)*
 
-Dikkat et: adama karayı gösteren hiçbir şey yok. Ne bir dal, ne bir çamur izi. Elinde yalnız gelmeyen bir kuş var.
-*Açık bir avuç. İçi boş.*
+Elinde bir dal yok, bir çamur izi yok. Gelmeyen bir kuş var, o kadar.
+*Açık bir avuç, içi boş.*
 
-Haber, boş avuç.
+Kâtip kile yazarken güvercinin yanına küçük bir işaret koyuyor; bu bir kuştur demek. Kırlangıcın yanına da koyuyor. Kuzgunun yanına koymuyor. *(tablet/okuma.md: K 3375)*
+*İki işaret yanar. Üçüncünün yeri karanlık kalır.*
+Büyük ihtimalle sıradan bir yazım alışkanlığı. Ama işareti olmayan tek kuş, dönmeyen kuş.
 
-Kâtibin eline bakalım. Güvercin yazıyor, yanına bir işaret koyuyor: kuş. Kırlangıç yazıyor, yanına aynı işareti koyuyor: kuş. Kuzgunu yazarken koymuyor; onu hece hece yazıp geçiyor. *(tablet/okuma.md; K 3375)*
-Bu muhtemelen yalnızca bir yazım alışkanlığı. Ama ben gözümü alamıyorum: işareti olmayan kuş, dönmeyen kuş.
-
-Şimdi Tekvin'i açalım. Hangisi doğru diye sormayacağım; iki metni yan yana koyup bakacağım.
+Nuh'un hikâyesi Tevrat'ın ilk kitabında. İki metni yan yana koyacağım; hangisi doğru diye sormayacağım, o soru bu masanın işi değil.
 
 Nuh pencereyi açıyor. Önce kuzgun. Kuzgun gidip geliyor, sular kuruyana dek. *(8:7, İbranice)*
 
-Sonra güvercin. Ayağını basacak yer bulamıyor, dönüyor. Nuh elini uzatıp onu içeri alıyor. *(8:8–9)*
-*Avuç bu kez dolu.*
+Sonra güvercin. Ayağını basacak yer bulamıyor. Nuh elini uzatıp onu içeri alıyor. *(8:9)*
+*Aynı avuç, bu kez dolu.*
 
-Yedi gün sonra bir daha. Güvercin akşam dönüyor. Ağzında taze bir zeytin yaprağı. Ve metin o cümleyi burada kuruyor: Nuh, suların azaldığını bildi. *(8:10–11)*
+Yedi gün sonra bir daha. Güvercin akşam dönüyor, ağzında taze bir zeytin yaprağı. Nuh suların azaldığını o yapraktan anlıyor. *(8:11)*
 
-Yedi gün sonra bir daha. Güvercin artık dönmüyor. *(8:12)*
+Bir yedi gün daha. Güvercin artık dönmüyor. *(8:12)*
 
-İki gemide de son kuş dönmüyor. İki gemide de avuç boş kalıyor. Ama birinde haber boşluğun kendisi. Ötekinde haber bir yaprak; boşluk ondan sonra geliyor, sessizce.
+İki gemide de son kuş dönmüyor. Uta-napişti karayı kuşun yokluğundan anlamıştı. Nuh, getirdiği yapraktan.
 
-Kırlangıç nerede?
-*Üstteki sıradan kırlangıç sökülür, düşer, masanın kenarında kalır.*
-Yolda kalmış.
+Araştırmacıların çoğu iki metni aynı eski anlatı geleneğine bağlıyor: aynı topraklarda, kuşaklar boyu ağızdan ağza, kilden kile dolaşan bir tufan. *(1, Darshan)* Birinin ötekini önüne koyup kopyaladığını gösteren bir belge yok. Yani kırlangıcı kimin düşürdüğünü bilmiyoruz. Belki de o kolda hiç olmadı.
 
-Bu bir kopya mı? Öyle diyemeyiz. Araştırmacıların çoğu iki metni aynı büyük Mezopotamya anlatı geleneğine bağlıyor; birinin ötekine bakıp yazdığını kimse gösterebilmiş değil. *(1, Darshan)*
+Aynı güvercin bir gemide daha görünüyor. Yunanların tufanında. Plutarkhos'un tek cümlesinde: Deukalion sandıktan bir güvercin salarmış; geri girerse fırtına, uçup giderse açık hava. *(2)*
+*Kuş aynı, rüzgâr gülünün üstünde.*
+Karayı sormuyor artık. Hava nasıl, diye soruyor.
 
-Üstelik üçüncü bir gemi daha var. Suriye kıyısında, Ugarit'te bulunmuş on dört satırlık bir tablet. Tufana ait sayılıyor. Onda da bir pencere açılıyor, bir güvercin salınıyor, yorgun dönüyor. Ardından bir su kuşu. *(RS 94.2953)* Kuzgun yok.
+Uta-napişti'nin Gılgamış'a bir sözü daha var. Ölmek istemiyorsan önce uykuyu yen. Altı gün, yedi gece. *(3: 209)*
+Gılgamış oturduğu yerde uyuyakalıyor.
 
-Ve dördüncüsü. Plutarkhos, Yunanların tufanından söz ederken, Deukalion'un da sandıktan bir güvercin saldığını yazıyor. Güvercin geri gelince fırtına, uçup gidince açık hava demekmiş. *(2)*
-Kuş aynı kuş. Ama artık karayı aramıyor. Hava durumunu söylüyor.
+Uta-napişti karısına dönüyor: Her gün bir ekmek pişir, başucuna koy. Uyanınca uyumadım diyecek. *(220–222)*
 
-Demek ki hikâye bir dilden ötekine geçerken bozulmuyor. Bir iş değiştiriyor. Her gemi, kendi korktuğu şeyi kuşa soruyor.
+İlk ekmek kupkuru. Beşincisi küflü. Yedincisi daha közün üstünde. *(225–230)*
+Gılgamış gözünü açıyor: Daha yeni dalmıştım.
 
-Uta-napişti hikâyesini bitirince Gılgamış'a döner. Ölmek istemiyorsan, der, önce uykuya diren. Altı gün, yedi gece. *(3: 209)*
-
-Gılgamış oturduğu yerde uyuyakalır. *(210–211)*
-
-Uta-napişti karısına şunu söyler: Her gün bir ekmek pişir, başucuna koy. Çünkü insan aldatır; uyanınca uyumadım diyecek. *(220–222)*
-
-Yedi ekmek. İlki kupkuru. Ortadakiler küflü. Altıncısı taze. Yedincisi daha közün üstünde. *(225–230)*
-*Kamera ekmekten ekmeğe geriye doğru gider; zaman tersine işler.*
-
-Gılgamış uyanır: Daha yeni dalmıştım. Uta-napişti: Ekmekleri say. *(232–236)*
-
-Bunu aklında tut. İnsan, ne yaptığını en son kendisi fark eder. Bu filmde benim de başıma gelecek.
+Ekmekleri say. *(232–236)*
+*Kesme. Bağ kurulmaz, geçilir.*
 
 ---
 
 ## 2. Bir nokta
 
-Bir baba, oğlunu bir saraya kapatmış. Yaşlılık görmesin, hastalık görmesin, ölüm görmesin.
+Kuşlarda yolu göremedik. Şimdi yolu görülen bir hikâye var.
 
-Prens bir gün dışarı çıkıyor. Ve yolun kenarında yaşlı bir adam görüyor.
-*Prens silueti; karşısında bükülmüş bir gövde. İkisinin gölgesi aynı uzunlukta.*
+Bir baba oğlunu saraya kapatmış. Yaşlılığı, hastalığı, ölümü görmesin diye. Oğlan bir gün dışarı çıkıyor ve yol kenarında yaşlı bir adam görüyor.
+*İki siluet; ikisinin gölgesi aynı uzunlukta.*
 
-Bu hikâyeyi tanıyorsan, prensin adını da biliyorsun: Buda.
+Prensin adını biliyor olabilirsin. Buda.
 
-Berlin'de, avuç içi kadar bir kâğıt parçası var. `[?: ölçü]` Turfan'da, çölün kuruttuğu bir yerde bulunmuş. Üstünde Uygur harfleriyle Türkçe yazıyor. *(6: U 2)*
+Bu sahnenin bir yaprağı bugün Berlin'de. Orta Asya'da, Turfan'da bulunmuş; Uygur harfleriyle, Türkçe. *(6: U 2)* Prens yaşlı adama bakıyor ve şöyle diyor: Biz de uzun yaşayıp sonunda böyle toz olacağız.
+*Satır belirir: "biz mä uzun yašap kiniŋä munčolayu kog bolur är"*
 
-Prens yaşlı adama bakıyor ve arabacısına değil, kendine söylüyor sanki: Biz de uzun yaşayıp sonunda böyle toz olacağız.
-*Eski Türkçe satır belirir: "biz mä uzun yašap kiniŋä munčolayu kog bolur är"*
+Dilimizin eski bir akrabasında, yüzyıllar önce biri bunu okumuş ve durmuş olmalı. `[?: parçanın tarihi]`
 
-Bin yıl kadar önce, bizim dilimizin atası bir dilde, biri bunu okumuş. `[?: parçanın tarihi]`
+Hikâye batıya da gidiyor. Sekizinci yüzyılda Arapçası var. Orada prensin adı Budasaf. *(6)*
 
-Prensin metindeki adı: Bodisav. Bodhisattva'dan. *(6)*
+Arap yazısında B ile Y, kelimenin başında aynı çizilir. Tek fark altındaki nokta. B'de bir tane. Y'de iki.
+*Kamış kalem. Mürekkep birikir. Sessizlik.*
 
-Şimdi bu adı izleyelim. Çünkü bu kez taşıyanların bir kısmını adıyla, bir kısmını harfiyle tanıyoruz.
+Bir nokta fazla düşüyor.
+*Tek damla.*
 
-Bağdat dolaylarında, sekizinci yüzyıl. Hikâye Arapça. Prensin adı Budasaf. *(6)*
+Budasaf, Yudasaf oluyor. Belki yorgun bir yazıcı. Adını bilmiyoruz.
 
-Arap yazısında be harfi ile ye harfi, kelimenin başında aynı dişten yapılır. Birinin altında bir nokta vardır. Ötekinin altında iki.
-*Kamış kalem iner. Mürekkep damlar.*
+Hikâye o yeni adla yürümeye devam ediyor. Gürcüceye geçiyor; prens orada Hristiyan oluyor. Oradan Yunancaya, oradan Latinceye.
+*Yazmalar masada art arda açılır. Prensin giysisi her yaprakta değişir; yaşlı adam hep aynı yerde.*
 
-Bir nokta daha düşer.
+Ve bir gün Avrupa'da, kilise takviminde bir aziz: Josafat. *(6)*
+*Takvim yaprağı ışığa tutulur. Arkasında ilk siluet.*
 
-Budasaf, Yudasaf olur.
-*Tek damla. Bütün ses kesilir.*
+Ben burada bir hile görmüyorum. Her biri güzel bir hikâye duymuş ve kendi diline çevirmiş. Takvime bakan kimse de orada Buda'yı andığını bilmiyordu.
 
-Bunu kim yaptı? Bir yazıcı, bir lamba, belki yorgun bir göz. Adını bilmiyoruz. Yaptığını biliyoruz.
+İki okur bunu on dokuzuncu yüzyılda, iki kitabı yan yana koyunca fark etti. *(6: 1859–60)*
 
-Hikâye kuzeye çıkıyor, Gürcistan'a. Orada prens Hristiyan oluyor. Adı İodasap. *(6)*
+Yolda kalan neydi? Hikâyenin başında bir rüya vardı. Anne rüyasında beyaz bir fil görüyordu. Arapça metinde fil hâlâ duruyor. Gürcücede yok. *(6)*
+*Kervan geçer. Fil yavaşlar, kâğıdın kenarında kalır. Kervan dönüp bakmaz.*
 
-Oradan Athos Dağı'na. On birinci yüzyılın başı; Euthymios adında bir keşiş onu Yunancaya çeviriyor. Adı İoasaf.
-
-Oradan Latinceye. İosafat.
-
-Ve batıda bir gün, takvimin bir yaprağında bir aziz: yirmi yedi kasım. Barlaam ile Josafat. *(6)*
-*Takvim yaprağının arkasında, ışığa tutulunca, ilk siluet görünür: aynı prens, aynı yaşlı adam.*
-
-Kimse kimseyi aldatmadı. Bu cümleyi özellikle söylüyorum. Her biri duyduğu güzel bir hikâyeyi kendi diline çevirdi ve iyi bir iş yaptığını düşündü. Orada okuyanlar da bir prensin her şeyi bırakıp gitmesine ağladılar. Doğru yere ağladılar.
-
-Ama ne kaldı yolda?
-
-Hikâyenin başında bir rüya vardı. Anne, rüyasında beyaz bir fil görüyordu. Arapça metinde fil hâlâ orada. Gürcücede yok. *(6)*
-*Kervan geçer. En arkadaki fil yavaşlar, durur, kâğıdın kenarında kalır. Kervan bakmadan gider.*
-
-Fil, Kafkasları geçememiş.
-
-Yaklaşık bin sekiz yüz elli dokuzda iki okur, Laboulaye ve Liebrecht, birbirinden az arayla, iki kitabı yan yana koyuyor ve aynı prensi tanıyor. *(6)* Takvimdeki azizin arkasında Hindistan'dan yola çıkmış bir prens duruyor.
-
-Buraya kadar iyi gittik. İki dosyada da bir yol bulduk: kil, kâğıt, harf, nokta. Benzerlik vardı, çünkü biri taşımıştı.
-
-O zaman gel, en zor benzerliğe bakalım. Bu kez kâğıt yok.
+Fil Kafkasları geçememiş.
 
 ---
 
-## 3. Bakma
+## 3. Yedinci yıldız
 
-*Ekran ikiye ayrılır. Solda bir vazo kırmızısı, sağda bir Japon baskısının mavisi. İki yanda da aynı ayak sesi.*
+O zaman öyle bir şey bulalım ki kimse kimseye taşımamış olsun. Herkes kendi gözüyle görsün.
 
-Karanlıkta bir adam. Sevdiği kadın ölmüş. Onu geri almaya, ölülerin yerine inmiş.
+Başını kaldır.
+*Gerçek gökyüzü fotoğrafı. Kâğıt yok, ilk kez.*
 
-Kadın yakınında. Göremiyor.
+Ülker. Bir avuç yıldız. Say istersen. Çoğu göz altı sayar. *(7)*
 
+Yunanlar yedi kız kardeş diyordu; Orion peşlerindeydi. Dünyanın öbür ucunda, Avustralya'nın kimi yerli halklarında da kızlar var, ve onları kovalayan bir adam. O da Orion'un yıldızlarında. *(7)*
+
+Altı yıldız. Yedi kız. Biri nerede?
+
+İki gökbilimci bir hesap yaptı. Yıldızlar yavaş yavaş yer değiştirir. Yüz bin yıl geri gidersen, bugün tek görünen iki yıldız ayrılıyor. Yedi oluyor. *(7: Norris)*
+*İki nokta birbirinden ayrılır.*
+Belki, dediler, insanlar bu hikâyeyi daha Afrika'dan çıkmadan anlatıyordu.
+
+Bunu ilk okuduğumda tüylerim diken diken oldu. Keşke doğru olsa dedim. O yüzden durup itirazlara baktım.
+Orion gökte zaten Ülker'in peşinden gelir. İki ayrı gözün aynı kovalamacayı görmesi için tanışması gerekmez. *(7)* Hesap hikâyenin o kadar eski olabileceğini gösteriyor; olduğunu gösteren bir şey yok.
+
+Üstelik herkes kız görmüyor. Avrupa'nın çoğunda bir tavukla civcivleri. Çuvaşlarda, Tatarlarda, Başkurtlarda bir elek. *(7)*
+*Gravür tavuk; altı civciv altı ışığa döner. Elek gökyüzüne kaldırılır.*
+
+Yeni Zelanda'da Maoriler bu yıldızlara Matariki diyor. *(7)*
+Kaç yıldız sayıldığı topluluktan topluluğa değişiyor; yedi de var, dokuz da. Biri topraktaki yiyeceğe bakıyor, biri ağaçtakine. Biri, o yıl ölenlere.
+
+Matariki yılın en karanlık günlerinde, sabaha karşı yeniden doğar. İnsanlar ona bakıp o yıl kaybettiklerinin adlarını söyler. *(7)*
+*Yalnız gök, kıyı, dalga. Tören canlandırılmaz, ad gösterilmez.*
+
+Ben o yıldızlarda kayıp bir kız kardeş aramıştım. Onlar kaybettikleri insanları anıyor.
+"Yedi kız kardeşin Yeni Zelanda sürümü" deseydim cümle güzel dururdu. Ölüler de masanın kenarında kalırdı.
+
+---
+
+## 4. Bakma
+
+Son bir çift. Herkesin benzettiği ikisi.
+*Ekran ikiye ayrılır. Solda vazo kırmızısı, sağda baskı mavisi. İki yanda da yalnız ayaklar ve zemin: kadraj dar, karanlık. Ekranın altında ses çizgisi iki yanda aynı anda titrer: tak. tak. tak.*
+
+Ölülerin ülkesinde bir adam. Sevdiği kadın ölmüş, onu geri almaya inmiş. Kadın yakınında. Göremiyor.
 Tek bir şart var. Bakma.
 
-*Ayak sesi. Ayak sesi. İki yanda aynı ritim.*
+Solda Orpheus. Ovidius anlatıyor. *(5)*
+Sağda İzanaki. Japonya'nın en eski kitaplarından Kojiki anlatıyor; o bir tanrı, ama burada yas tutan bir koca. *(4)*
 
-Solda Orpheus. Bir Romalı şair, Ovidius anlatıyor.
-Sağda İzanaki. Japonya'nın en eski kitabı, Kojiki anlatıyor. `[?: "en eski" ifadesi; 712]`
+*Tak. Tak. Tak. İki yanda aynı ritim.*
 
-Aralarında on bin kilometre var. Birinin ötekini duyduğunu gösteren tek bir satır yok. Duymadığını gösteren de yok. *(8)*
+Orpheus korkuyor, Eurydike'nin gücü kesildi mi diye. Onu görmek istiyor. *(X 56–57)*
+İzanaki dayanamıyor. *(4)*
 
-Orpheus korkuyor. Eurydike'nin gücü kesilir diye. Görmeye can atıyor. *(5: X 56–57)*
-İzanaki bekliyor. Bekliyor. Dayanamıyor. *(4)*
+İkisi de bakıyor.
+*İki yarı tek karede birleşir. Ses çizgisi dümdüz.*
 
-Ve ikisi de bakıyor.
-*İki yarı aynı karede birleşir. Ayak sesi kesilir.*
+Orpheus, geriye düşen Eurydike'yi görüyor. *(X 57–61)*
 
-Eurydike geriye düşüyor. Tek bir sitem etmiyor. Neyden yakınsın, diyor Ovidius; sevilmiş olmaktan başka? *(X 60–61)*
+İzanaki tarağından bir diş kırıp yakmış. O küçük ışıkta, sevdiği kadının bedeninde kurtlar kaynıyor. *(4)*
+*Diş kırılır. Alev bir parmak ucu kadar.*
 
-İzanaki, saçındaki taraktan bir diş kırıp yakmış. O tek dişin ışığında, sevdiği kadının üstünde kurtlar kaynıyor. *(4)*
-*Tarağın dişi kırılır. Ses kuru, kısa. Alev bir parmak ucu kadar.*
+Aynı hikâye, değil mi?
 
-Aynı hikâye. Değil mi?
-
-*Uzun bir sessizlik.*
+*Uzun sessizlik.*
 
 Ekmekleri sayalım.
 
 Az önce iki yanda da ayak sesi duydun. O sesi ben ekledim.
-*Kurgu masası: kâğıt parçalar masada, bir el ses şeridini tutup çekiyor.*
+*Kurgu masası. Bir el, ses şeridini tutup çeker. Altyazıyla izleyen de görür: çizgi iki yandan birden silinir.*
 
-Ovidius'ta ayak sesi yok. Yol, diyor, dilsiz bir sessizliğin içinden geçiyordu. *(X 53)* Orpheus arkasındaki kadını duyamadığı için korktu.
+Ovidius'ta ses yok. Yol, diyor, dilsiz bir sessizlikten geçiyordu. *(X 53)*
 
-Kojiki'de de yok. Olamazdı. Çünkü İzanaki yürümüyordu.
-*Sağ yarıdaki figür, ayak sesi çekilince olduğu yerde duruyor. Hep duruyormuş.*
+Kojiki'de yol da yok.
+*Sağ yarı ilk kez geniş plana açılır. İzanaki yürümüyor. Kapalı bir kapının önünde duruyor.*
 
-Kapının önünde duruyordu. Kadın içerideydi. Ben iki sahnenin altına aynı sesi koydum, sen de onları aynı yolda sandın.
+İzanami ona içeride beklemesini değil, dışarıda beklemesini söylemişti. O kapının önünde bekledi, bekledi; sonra ışığı yakıp içeri girdi. *(4)* Ben ikisinin altına aynı sesi koydum. Sen de onları aynı yolda sandın.
 
 Şimdi sessiz, bir daha.
 
-Orpheus'a bakma diyen, ölülerin kraliçesi ile kralı. *(X 46–52)* Kural yukarıdan geliyor. Bozunca, ikisi birden kaybediyor.
+Orpheus'a bakma diyen, ölülerin kraliçesi ile kralı. *(X 46–52)* Bu bir şart.
 
-İzanaki'ye bakma diyen, kadının kendisi. *(4)* Bana bakma. İçeride konuşacağım, bekle.
+İzanaki'ye bakma diyen, kadının kendisi. *(4)* Bana bakma.
+Bu bir rica.
 
-Bu bir sınav değil. Bir rica.
+Eurydike düşerken sitem etmiyor. Neden etsin, diyor Ovidius. Sevilmişti. *(X 60–61)*
 
-Ve İzanami, kapı açıldığında ağlamıyor, susmuyor. Şöyle bağırıyor: Beni nasıl utandırırsın.
-*İlk kez kadının yüzü kadrajın merkezinde. Işık onda değil, dişin alevinde; o gölgede kalmayı seçmiş.*
+İzanami bağırıyor: Beni nasıl utandırırsın! *(4)*
+*İlk kez kadın kadrajın merkezinde. Yüzü gölgede. Orada kalmak istemişti.*
 
-Ben bu iki hikâyeyi yan yana koyarken bir şeyi kesip attım. Utancı. Orpheus'a uymuyordu.
+Bu cümleyi ilk anlatışımda kesmiştim. Fark ettin mi? Orpheus'a uymuyordu.
 
-Bence benzerlik böyle kurulur çoğu zaman. Yalan söyleyerek değil. Sığmayanı masanın kenarına iterek.
-
-Dinler tarihçisi Jonathan Smith bunu yıllar önce yazmış: Karşılaştırırken benzerliği hatırlıyor, farkı neredeyse unutuyoruz. *(8)*
-
-İzanaki kaçıyor. İzanami arkasından geliyor. İzanaki, ikisinin arasına bin kişinin zor çekeceği bir kaya çekiyor. *(4)*
-
-Kayanın iki yanından konuşuyorlar. Kadın: Her gün senin halkından bin kişiyi öldüreceğim. Adam: Ben de her gün bin beş yüz doğum evi kuracağım. *(4)*
-
-Bir evliliğin son konuşması. Ve ölümün, doğumun hesabı.
-Orpheus'ta böyle bir kaya yok. İyi ki yok. Yoksa onu da görmeyecektim.
-
-Kırlangıcı kim düşürdü diye soruyordum. Fili kim bıraktı.
-Taşıyanlardan biri benim.
+Kırlangıcı kimin düşürdüğünü bilmiyorum. Fili kimin bıraktığını da.
+Bunu ben kestim.
 
 ---
 
-## 4. Yedinci yıldız
+## 5. Son sayfa
 
-O zaman öyle bir şey bulalım ki kimse taşımamış olsun. Herkes kendi gözüyle görsün.
+Neden aynı hikâyeleri anlatıyoruz?
 
-Başını kaldır.
-*Gerçek gökyüzü. Ülker.*
+Bazen biri taşıdığı için; prensin yolunu harf harf izledik. Bazen aynı topraklarda aynı tufan anlatıldığı için. Bazen de başımızı kaldırınca aynı gökyüzünü gördüğümüz için.
+Bazen de aynı değiller. Ben öyle anlatıyorum.
 
-Ülker. Yeryüzünün neredeyse her yerinden görünür. `[?]` Say istersen. Çoğu göz altı sayar. *(7)*
+Orpheus'un hikâyesi, bildiğin yerde bitmiyor. Ovidius bir sayfa daha yazmış.
+*Ovidius baskısının gerçek sayfası çevrilir.*
 
-Ama Yunanlar yedi kız kardeş diyordu. Avustralya'nın kimi yerli halkları da kızlar diyor; ve orada da onları kovalayan, Orion'un yıldızlarındaki adam. *(7)*
+Orpheus da ölür. Aşağı iner, Eurydike'yi bulur. Yan yana yürürler. Bazen o öne geçer, bazen Orpheus. *(XI 61–66)*
 
-Altı yıldız, yedi kız. Biri nerede?
+Ve Orpheus dönüp ona bakar. Artık hiçbir şey olmaz.
+*İki siluet. Ses yok. Bakış uzun tutulur.*
 
-İki gökbilimci bir hesap yaptı. Yıldızlar kımıldar. Yüz bin yıl geri gidersen, bugün gözün tek yıldız sandığı iki yıldız birbirinden ayrılıyor. Yedi ediyor. *(7: Norris)*
-Belki, dediler, bu hikâye insanlar Afrika'dan çıkmadan önce anlatılıyordu.
+Bu sayfayı anlatan azdır. `[?: yorum; "bence" ile ya da çıkar]` Hikâye bakışta bitince daha güzel duruyor.
 
-Tüylerim diken diken oldu. O yüzden durdum.
-*Anlatıcı görüntüyü kendi durdurur; bir önceki bölümün masası.*
+*Masanın kenarı: kırlangıç, beyaz fil, bir tarak dişi, son sayfa.*
 
-Ekmekleri sayalım.
+Yarın sen de bunu birine anlatacaksın. Kısaltacaksın, herkes kısaltır.
 
-Genetik, bu iki halkın yollarının ayrılmasını yüz bin değil, elli bir ile yetmiş iki bin yıl arasına koyuyor. *(7)* Gökte Orion, Ülker'in peşinden zaten gelir; kovalamayı görmek için birbirini duymaya gerek yok. *(7)* Hesap bunun mümkün olduğunu gösteriyor. Olduğunu değil.
-
-Ve iki bin iki yüz yıldan uzun bir zaman önce, bir şair, Aratos, bunu zaten yazmış: Şarkılarda yedi derler, göze altısı görünür. Ama gökten bir yıldız eksildiğini sanmıyorum. *(7)*
-
-Peki herkes kız kardeş mi görüyor?
-
-Avrupa'nın çoğunda bir tavuk ile civcivleri. *(7)*
-*Gravür tavuk, altı nokta civcive dönüşür.*
-
-Çuvaşlar, Tatarlar, Başkurtlar: bir elek. Göğün deliklerinden ışık süzülüyor. *(7)*
-
-Ve Aotearoa'da, Yeni Zelanda'da: Matariki. *(7)*
-
-Orada kovalanan kız yok. Kaç yıldız olduğu bile kabileye göre değişiyor; yedi de doğru, dokuz da. *(7)*
-Yıldızlardan biri ağaçlarda yetişen yiyeceğe bakıyor, biri topraktakine. Biri, o yıl ölenlere.
-
-Matariki kış ortasında, sabah karanlığında yeniden doğduğunda, insanlar o yıl kaybettiklerinin adlarını sesleniyor. *(7)*
-*Yazı ve isim gösterilmez. Yalnız gök, kıyı, ses. Tören canlandırılmaz.*
-
-Aynı yıldızlara bakıp ben eksik bir kız kardeş aramıştım. Onlar eksik olanları biliyordu. Adlarıyla.
-
-Eğer ben Matariki'ye "Yeni Zelanda'nın yedi kız kardeşi" deseydim, bu cümle doğru gibi dururdu. Haritada da güzel dururdu. Ve ölüler masanın kenarında kalırdı.
-
----
-
-## 5. Boş avuç, bir daha
-
-Neden farklı mitolojiler aynı hikâyeleri anlatıyor?
-
-Bazen biri taşıdığı için. Kuşlar gibi, prens gibi; yolunu harf harf izleyebilirsin.
-Bazen aynı gökyüzünün altında durduğumuz için.
-Bazen de anlatmıyorlar. Biz öyle duymak istiyoruz.
-
-Orpheus'un hikâyesi baktığı yerde bitmiyor. Ovidius bir sayfa daha yazmış. Orpheus ölür, aşağı iner, Eurydike'yi bulur. Yan yana yürürler. Bazen o öne geçer, bazen Orpheus. *(5: XI 61–66)*
-
-Ve Orpheus dönüp arkasına bakar. Artık güvenle.
-*İki siluet; ilk kez ayak sesi yok, yalnız iki nefes.*
-
-Bu sayfayı çoğu anlatan atlar. Kısa filmde yer kalmaz.
-*Kuzgun masada. Yanında kırlangıç, beyaz fil, bir tarak dişi, kaya, bir elek.*
-
-Bunlar da benim masamın kenarında kalanlar.
-
-Bir gün sen de bunu birine anlatacaksın. Yarın, belki bu gece. Kısaltacaksın; herkes kısaltır.
-
-*Açık avuç. Kuzgun havalanır, kareden çıkar. Avuç boş kalır.*
-
-Hangi kuşu bırakacaksın?
+Birini mutlaka yolda bırakacaksın.
+*Kırlangıç havalanır, kareden çıkar. Boş avuç. Kuş dönmez.*
 
 ---
 
 ## Yazarın notları
-- **Zayıf bulduğum yerler:** birinci bölümde dört gemi üst üste; Ugarit ile Deukalion arasında dinleyici yorulabilir. Dördüncü bölümün başı bilgi yoğun. İkinci bölümde ad zinciri (Budasaf → İosafat) görüntüyle taşınmazsa liste gibi duyulur.
-- **"Ekmekleri sayalım"** filmin imza cümlesi, üç kez: uyarı (1), itiraf (3), kendini tutma (4). Dördüncüye çıkmaz.
-- **Din:** metinler yan yana konur, hiçbirine doğru ya da kopya denmez. Nuh yüzü gösterilmez: el, pencere, kuş. Josaphat bölümünde alay yok.
-- **Matariki** yaşayan bir gelenek: müzik taklidi, desen, yüz dövmesi, tören canlandırması yok.
-- **Bilerek dışarıda kalan:** Berossos'un çamurlu ayaklı kuşları, tufanın iki kaynağı tartışması, Witzel, arketip kuramı, Vergilius'un sitem eden Eurydike'si.
+**İkinci sürümde ne değişti (üç okuma: taze okuyucu, Neon; Fable bekleniyor):**
+- Gökyüzü bölümü üçe alındı, itiraf doruk oldu ve doğrudan Orpheus'un son sayfasına bağlandı. (Neon bölümü atmayı önerdi; ölülerin adları taze okuyucunun en çok etkilendiği yerdi, kısaltılıp öne alındı.)
+- "Bu filmde benim de başıma gelecek" çıktı: tuzağı önceden söylüyordu. "Ekmekleri sayalım" artık yalnız bir kez.
+- Kuşlar için "biri taşımıştı" iddiası çıktı; belgelenmiş yol yalnız prensinki.
+- Ugarit tableti, ad zincirinin ara halkaları, Jonathan Smith, kaya ve bin beş yüz doğum çıktı.
+- Kancada Nuh'un adı ilk 12 saniyede: izleyicinin zihnindeki gemiyle oynuyor.
+- Tuzak görüntüde kuruluyor (dar kadraj, ses çizgisi): altyazıyla izleyen üçte bir de yakalıyor.
+
+**Studio dersleri (Sokrates, 48. saat ve 11 videoluk karşılaştırma):** ilk 10 saniye 0:30'u belirliyor; kancadan sonraki ilk 40 saniyede tanıtım en pahalı kayıp, o yüzden birinci bölüm kütüphane ve tarih bilgisiyle değil anlatan adamla açılıyor; art arda çekince −5 puan, o yüzden bölüm başına en çok bir çekince; sonda çağrı yok.
+
+**Din:** metinler yan yana; hiçbirine doğru, yanlış ya da kopya denmez. "Mitoloji" sözü Nuh ve Josafat için kullanılmaz. Nuh'un yüzü gösterilmez: el, pencere, kuş. Kur'an'daki Nuh kıssasında kuş geçmediği için anılmıyor `[?: doğrula]`; açıklamada tek cümle.
+**Maori ve Şinto:** yaşayan gelenekler; tören, desen, yüz dövmesi, müzik taklidi yok.
+**Hâlâ zayıf:** ikinci bölümün ortası hâlâ bilgi yoğun; Deukalion paragrafı atılırsa akış kısalır, bir sonraki okumada karar.
