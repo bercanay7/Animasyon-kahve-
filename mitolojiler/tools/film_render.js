@@ -1,0 +1,7 @@
+// node mitolojiler/tools/film_render.js KARE cikti_klasoru 0.5,1.2,...   |   node … VIDEO cikti.mp4 t0 t1 [fps]   (depo kökünden)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');const {serve}=require('../../biyografi/gorsel/tools/sunucu');
+(async()=>{const [,,mod,o,...a]=process.argv,s=await serve(),b=await chromium.launch(),p=await b.newPage({viewport:{width:1920,height:1080}});p.on('pageerror',e=>console.log('HATA',e.message));p.on('console',m=>/yok|plan|HATA/.test(m.text())&&console.log(m.text()));
+await p.goto(`http://127.0.0.1:${s.address().port}/mitolojiler/film.html${process.env.Q||'?render=1'}`);await p.waitForFunction(()=>window.READY,null,{timeout:60000});const al=async(t,q=.95)=>Buffer.from((await p.evaluate(([t,q])=>{renderAt(t);return document.getElementById('c').toDataURL('image/jpeg',q)},[t,q])).split(',')[1],'base64');
+if(mod=='KARE'){fs.mkdirSync(o,{recursive:true});for(const t of a[0].split(','))fs.writeFileSync(path.join(o,String(Math.round(t*100)).padStart(5,'0')+'.jpg'),await al(+t))}
+else{const f=+(a[2]||60),i0=Math.round(a[0]*f),i1=Math.round(a[1]*f),ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate',f,'-i','-','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p',o],{stdio:['pipe','inherit','inherit']});for(let i=i0;i<i1;i++){if(!ff.stdin.write(await al(i/f)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();await new Promise(r=>ff.on('close',r))}
+await b.close();s.close()})();
