@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 22 Ara | Pilotu beğendim; kör denetmenden geçsin; kuşun FPS'ine bak, mümkünse 60 FPS (kullanıcı) | yapılıyor | Film 60 kare/sn, kuş pozu artık her karede yeni (eskiden 15 poz/sn). Denetim sürüyor; film boyunca bu ayar geçerli (`?poz=15` eski hâli) |
 | 22 Ara | Filozof videolarının paketlemesi sıkıntılı; kapaklara adam akıllı bir şey yapalım (kullanıcı) | yapılıyor | On yeni kapak tek seri düzeninde: `filozoflar/kapak_seri/OKU.md`. Kör testte beşte beş yeni kapak birinci. Studio'ya takılması kullanıcının onayını bekliyor |
 | 22 Ara | (Duete üzerinden, kullanıcının Allow'uyla) Çernobil 3 Ocak'ta yayınlansın | yapılıyor | Takvime işlendi, altyazı düzeltildi ve kullanıcıya gönderildi; kullanıcı dört Milliyet sayfasına bakacak (`cernobil/yayin.md`) |
 | 22 Ara | "Ama kurgu belgesel gibi olmasın" (kullanıcı; mitoloji filmi) | yapılıyor | Senaryo ve çekim planı buna göre değişti: anlatıcı bilgi vermez, bir şeyin peşindedir; ekranda künye yok; gerçek görseller geçişin içinde |
