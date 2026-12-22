@@ -5,8 +5,8 @@ const { chromium } = require('playwright');
 const { spawn, fork } = require('child_process');
 const path = require('path'), fs = require('fs');
 const { serve } = require('./sunucu');
-const FPS = 30;
-const X264 = ['-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', process.env.PRESET || 'medium', '-crf', process.env.CRF || '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', '60'];
+const FPS = +(process.env.FPS || 30);
+const X264 = ['-vf', 'scale=in_range=full:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', process.env.PRESET || 'medium', '-crf', process.env.CRF || '18', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-g', String(2 * +(process.env.FPS || 30))];
 const ffwait = p => new Promise((res, rej) => p.on('close', c => c === 0 ? res() : rej(new Error('ffmpeg ' + c))));
 const PAGE = process.argv[2];
 async function worker() {

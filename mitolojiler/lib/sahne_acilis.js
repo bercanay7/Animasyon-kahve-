@@ -1,6 +1,9 @@
 // Açılış pilotu (sessiz, ~27 sn): 1) güvercin gider ve döner  2) kil tablet  3) kuzgun yer değiştirir. Metin geçici, seslendirme yok.
 'use strict';
-const P15 = t => Math.floor(t * 15 + 1e-6) / 15;
+// Poz hızı: 0 = akıcı (her karede yeni poz; kullanıcının isteği, 22 Aralık: 60 kare/sn). ?poz=15 verilirse eski kesik kâğıt hissi (15 poz/sn).
+const POZ_FPS = +new URLSearchParams(location.search).get('poz') || 0;
+const P15 = t => POZ_FPS ? Math.floor(t * POZ_FPS + 1e-6) / POZ_FPS : t;
+const cevir = (u, m = .5, en = .07) => { const v = clamp((m - u) / en, -1, 1); return Math.sign(v || 1) * Math.max(.22, Math.sin(Math.abs(v) * PI / 2)); };   // yön değişimi: kâğıt kuş kendi çevresinde döner
 const ALT = [[.2, 2.6, 'Bir kuş bıraktılar.'], [3.7, 5, 'Kuş geri döndü.'], [5.3, 6.6, 'Sevindin mi?'], [7, 9.2, 'Sevinme. Konacak yer bulamamış.'],
   [10.9, 12.7, 'Nuh’u düşündün. Bu Nuh değil.'], [12.9, 14.2, 'Kilde önce güvercin.'], [14.3, 15.6, 'Sonra kırlangıç.'], [15.9, 18.4, 'Sonra kuzgun. O dönmedi.'],
   [20.2, 22.6, 'Şimdi Nuh’un gemisi.'], [23.2, 25.5, 'Kuzgun burada ilk sırada.'], [26.7, 29, 'Kırlangıç nereye gitti?']];
@@ -44,16 +47,16 @@ plan('A2', 10.6, 'yakin', (R, st) => { const t = st.t, tp = P15(t), l = st.lt;
   R.palet('gece'); gokDeniz(R, t, { gok: 'gok_t', bulut: '_t', dy: 40 }); R.havuz(960, 480, 820, { kar: .72, isi: .2, renk: '255,190,120' });
   R.kat(4, 1, 1); const n = PR.TAB || 0, k = clamp(Math.floor((tp - st.at) * 15), 0, Math.max(0, n - 1)), ty = kf(tp, [[st.at, 900], [st.at + 1.6, 0, E.out3]]) + 5 * Math.sin(t * 1.35), ad = n ? 'tab' + k : 'tablet_son', im = PR.IM[ad];
   const S0 = im ? 860 / im.height : 1, X = 960, Y = 470 + ty; if (im) PR.koy(R, ad, X, Y, { s: S0 });
-  const T = PR.KUS; if (T && l > 1.6) { const c = PR.g(R); for (const [n2, a] of [['guvercin', .9 + 1], ['kirlangic', 3.7]]) for (const kt of T[n2] || []) { const u = clamp((l - a) / .35); if (u <= 0) continue; const x = X + (kt[0] - .5) * im.width * S0, y = Y + (kt[1] - .5) * im.height * S0; R.isik(x, y, 90 * (.8 + .2 * u), .75 * u * (.85 + .15 * Math.sin(t * 9 + x))); } }
+  if (PR.KUS && im) for (const [n2, a] of [['guvercin', 2.0], ['kirlangic', 3.6]]) { const u = clamp((l - a) / .3); if (u > 0) { const q = PR.IM['isik_' + n2]; if (q) PR.koy(R, 'isik_' + n2, X, Y, { s: 860 / q.height, a: E.out2(u) * (.88 + .12 * Math.sin(t * 7 + a)) * (1 - .45 * clamp((l - a - 1.6) / .6)) }); } }   // işaretin kendisi yanar; kuzgunda işaret yok
   onDeniz(R, t, { y: 40 });
   R.kat(6, 1.05, .8); const uc = (a, sure, yol, kus) => { const u = (tp - st.at - a) / sure; if (u > 0 && u < 1) { const p = yol(u); kus(p[0], p[1], u); } };
   const yer = (ad, yed) => { const q = PR.KUS && PR.KUS[ad] && PR.KUS[ad][0]; return q && im ? [X + (q[0] - .5) * im.width * S0, Y + (q[1] - .5) * im.height * S0] : yed; };
   const don = (P0, rx, ry, yon) => u => [P0[0] + yon * rx * (1 - Math.cos(u * TAU)) / 2 * (1 + .25 * Math.sin(u * TAU)), P0[1] - ry * Math.sin(u * TAU) + 40 * Math.sin(u * PI)];
   const g0 = yer('guvercin', [900, 330]), k0 = yer('kirlangic', [1060, 480]);
-  uc(2.1, 1.75, don(g0, 560, 190, -1), (x, y, u) => PR.guvercin(R, x, y, PR.cirp(tp, 3.2), { ek: '_t', s: .05 + .34 * Math.sin(u * PI), yon: u < .5 ? 1 : -1, r: .1 }));
-  uc(3.6, 1.5, don(k0, 600, 210, 1), (x, y, u) => PR.kirlangic(R, x, y, PR.cirp(tp, 5), { ek: '_t', s: .05 + .4 * Math.sin(u * PI), yon: u < .5 ? -1 : 1, r: u < .5 ? .3 : -.3 }));
+  uc(2.1, 1.75, don(g0, 560, 190, -1), (x, y, u) => PR.guvercin(R, x, y, PR.cirp(tp, 3.2), { ek: '_t', s: .05 + .34 * Math.sin(u * PI), yon: 1, don: cevir(u), r: .1 }));
+  uc(3.6, 1.5, don(k0, 600, 210, 1), (x, y, u) => PR.kirlangic(R, x, y, PR.cirp(tp, 5), { ek: '_t', s: .05 + .4 * Math.sin(u * PI), yon: -1, don: cevir(u), r: .3 * cevir(u) }));
   uc(5.2, 2.7, u => bez([960, 560], [560, 420], [900, 120], [2300, 60], E.in2(u) * .55 + u * .45), (x, y, u) => PR.kuzgun(R, x, y, PR.cirp(tp, 2.3), { s: .1 + .75 * E.out2(u), r: -.3 * Math.sin(u * PI) }));
-}, { kam: [[10.6, { x: 960, y: 560, z: 1 }], [12.8, { x: 960, y: 500, z: 1.12 }], [15.8, { x: 960, y: 480, z: 1.22 }], [18.6, { x: 960, y: 500, z: 1.1 }]], ust: alt });
+}, { kam: [[10.6, { x: 960, y: 560, z: 1 }], [12.2, { x: 960, y: 500, z: 1.1 }, E.io2], [12.9, { x: 900, y: 370, z: 1.62 }, E.io2], [14.0, { x: 880, y: 380, z: 1.66 }], [14.7, { x: 1080, y: 450, z: 1.66 }, E.io2], [15.6, { x: 1060, y: 470, z: 1.6 }], [16.9, { x: 960, y: 470, z: 1.04 }, E.io2], [18.6, { x: 975, y: 460, z: 1 }]], ust: alt });
 // ── 3. İki deniz, bir kuzgun ──
 plan('A3', 18.6, 'levha', (R, st) => { const t = st.t, tp = P15(t), l = st.lt; R.palet('sepya');
   const lp = tp - st.at, gel = E.out3(clamp((lp - 1.1) / .6)), git = E.in3(clamp((lp - 2.75) / .6)), kk = E.io3(clamp((lp - 2.4) / .8)), PS = .62; 
