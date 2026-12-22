@@ -32,6 +32,11 @@ G_UST = [(492,655),(502,560),(488,520),(450,472),(407,430),(391,380),(400,328),(
 G_GOV = [(172,552),(232,532),(238,500),(262,472),(300,461),(340,472),(372,510),(412,572),(442,612),(480,645),(560,600),(780,600),(850,652),(912,634),(958,580),(1020,534),(1060,524),(1096,544),(1132,610),(1141,660),(1136,720),(1141,762),(1085,797),(1020,797),(970,772),(910,747),(840,737),(760,772),(695,799),(728,842),(757,852),(712,874),(640,838),(590,853),(500,848),(440,822),(413,780),(393,720),(368,660),(333,607),(290,577),(185,571)]
 G_ALT = [(400,770),(480,810),(590,830),(660,835),(712,872),(752,858),(772,828),(880,829),(886,846),(962,882),(990,930),(1002,970),(968,985),(970,1010),(987,1032),(900,1016),(700,1010),(500,997),(420,962),(358,917),(333,862),(348,810)]
 yaz('guvercin_ust', g, maske(g.shape, G_UST), 5, dayanak={'kok': (560,650)}); yaz('guvercin_govde', g, maske(g.shape, G_GOV), 5, dayanak={'ust': (560,650), 'alt': (470,800), 'orta': (650,690), 'gaga': (175,553)}); yaz('guvercin_alt', g, maske(g.shape, G_ALT), 5, dayanak={'kok': (470,800)})
+# sikkenin tamamı ve güvercinin yeri boş hâli: kesik kuş uçup gerçek nesnedeki yerine oturur
+SK = [(500,90),(560,78),(700,76),(800,78),(920,92),(1010,110),(1100,145),(1200,235),(1240,290),(1290,400),(1318,520),(1310,620),(1290,740),(1240,860),(1200,930),(1130,1020),(1000,1095),(850,1145),(720,1165),(560,1140),(400,1080),(310,1010),(230,890),(190,815),(130,805),(80,795),(48,760),(60,725),(118,700),(125,640),(150,550),(160,400),(180,310),(240,230),(330,175),(430,110)]
+sm = maske(g.shape, SK); yaz('sikke', g, sm, 0, dayanak={'kus': (650,690)}); km = np.maximum(np.maximum(maske(g.shape, G_UST), maske(g.shape, G_GOV)), maske(g.shape, G_ALT))
+bos = g.copy(); bos[:] = (g*.0+np.array([44,42,40])).astype(np.uint8); a = cv2.GaussianBlur(km, (0,0), 1.5)[..., None]/255.; dg = np.clip(cv2.distanceTransform((km > 127).astype(np.uint8), cv2.DIST_L2, 5)/26, 0, 1)[..., None]
+yaz('sikke_bos', (g*(1-a)+bos*(.35+.65*dg)*a).astype(np.uint8), sm, 0, dayanak={'kus': (650,690)})
 # ── 2. Kuzgun (Manet) ──
 i = oku('kuzgun_manet.jpg')[582:976, 151:1517]; a = cv2.GaussianBlur(255-cv2.cvtColor(i, cv2.COLOR_BGR2GRAY), (0,0), .7); m = np.clip((a.astype(float)-70)*2.4, 0, 255).astype(np.uint8)
 n, l, s, _ = cv2.connectedComponentsWithStats((m > 60).astype(np.uint8)); m[~np.isin(l, [k for k in range(1, n) if s[k][4] > 900])] = 0
@@ -50,9 +55,11 @@ yaz('kirlangic_kanat', i, maske(i.shape, d2(K_K)), 6, dayanak={'kok': (440,980)}
 yaz('kirlangic_arka', i, maske(i.shape, d2([(240,452),(262,436),(330,412),(405,390),(505,367),(506,376),(410,402),(335,425),(270,452),(250,475)])), 5, dayanak={'kok': (490,920)})
 # ── 4. Gemi (Currier & Ives) ──
 i = oku('gemi_1857.jpg'); q = i.shape[1]/650; i = i[int(15*q):int(260*q), int(25*q):int(480*q)]
+lt = cv2.resize(oku('gemi_1857.jpg'), (1800, int(1800*oku('gemi_1857.jpg').shape[0]/3400)), interpolation=cv2.INTER_AREA); yaz('tasbaski', lt, np.full(lt.shape[:2], 255, np.uint8), 0, dayanak={'gemi': ((130+1100)*1800/3400, (78+930)*1800/3400)})
 GM = [(92,322),(120,300),(378,66),(400,72),(700,132),(800,150),(890,158),(1000,190),(1110,208),(1205,212),(1262,235),(1330,258),(1430,282),(1490,286),(1630,288),(1672,288),(1735,304),(1790,312),(1832,392),(1900,398),(2060,446),(2125,482),(2292,544),(2278,562),(2276,725),(2150,790),(2110,800),(2200,900),(1650,1010),(1500,1105),(1100,1105),(700,1108),(330,1142),(230,1112),(120,1022),(46,942),(46,882),(88,836),(132,818),(131,332)]
 yaz('gemi', i, maske(i.shape, GM, True), 6, gen=2000, dayanak={'kapi': (1768,440), 'su': (1100,930), 'cati1': (450,85), 'cati2': (1000,200)})
-kutu = i[330:800, 135:685]; yaz('kutu_yuz', kutu, np.full(kutu.shape[:2], 255, np.uint8), 0, gen=900)
+kutu = i[330:800, 135:685]; y = i[345:760, 705:1640]; y = cv2.resize(y, (1000, 520), interpolation=cv2.INTER_AREA)                       # Uta-napişti'nin yedi katlı gemisi: açık renk kaplama tahtası, altı bölme çizgisi (destanda altı döşeme, yedi kat)
+yaz('kutu_yuz', y, np.full(y.shape[:2], 255, np.uint8), 0)
 # ── 4b. Kuzgun başı (Manet, 1875) ──
 i = oku('kuzgun_bas_cma.jpg'); q = i.shape[1]/443; i = i[int(90*q):int(500*q), int(40*q):int(400*q)]; i = cv2.resize(i, (1080, int(1080*i.shape[0]/i.shape[1])), interpolation=cv2.INTER_AREA)
 a = (cv2.cvtColor(i, cv2.COLOR_BGR2GRAY) < 70).astype(np.uint8)*255; a = cv2.morphologyEx(cv2.copyMakeBorder(a, 80,80,80,80, cv2.BORDER_CONSTANT), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61,61)))[80:-80, 80:-80]
@@ -61,10 +68,17 @@ ct = max(cv2.findContours(a, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=c
 gk = oku('../gok4.png') if os.path.exists(os.path.join(H, '../gok4.png')) else cv2.resize(oku('../gok_ham.png'), None, fx=2.27, fy=2.27, interpolation=cv2.INTER_CUBIC)
 if gk is not None:
     f = gk.shape[1]/1320; b = lambda p: [((x-5)*f, (y-15)*f) for x, y in p]
-    B = {'bulut_a': [(968,150),(1000,75),(1060,60),(1140,70),(1200,40),(1262,60),(1225,120),(1180,165),(1210,235),(1235,300),(1300,305),(1318,345),(1280,385),(1225,395),(1255,440),(1262,520),(1215,562),(1140,555),(1080,540),(1010,515),(955,520),(915,470),(890,400),(885,350),(930,330),(965,295),(972,235),(995,190)],
+    B = {'bulut_a': [(905,400),(960,330),(985,240),(1010,130),(1080,90),(1160,95),(1215,170),(1225,280),(1290,340),(1270,440),(1240,520),(1130,545),(1010,520),(930,480)],
          'bulut_b': [(228,215),(240,175),(285,145),(340,135),(400,142),(455,150),(478,185),(470,230),(455,275),(440,320),(395,345),(340,350),(290,340),(250,315),(230,265)],
          'bulut_c': [(18,440),(60,400),(75,360),(125,345),(180,352),(192,398),(228,420),(215,470),(190,500),(180,548),(120,560),(60,545),(20,520)]}
-    for ad, pl in B.items(): yaz(ad, gk, maske(gk.shape, b(pl)), 7, gen=int(1000*(max(p[0] for p in pl)-min(p[0] for p in pl))/375))
+    def kabarik(pl, tohum):                               # bulut kenarı: çevre boyunca değişik boyda yarım daireler (yapboz parçası değil, kesilmiş bulut)
+        rs = np.random.RandomState(tohum); q = np.array(pl, float); mr = q.mean(0); m = maske(gk.shape, b([tuple(mr+(p-mr)*.86) for p in q])); c = yumusak([tuple(mr+(p-mr)*.88) for p in q], 40); i = 0
+        while i < len(c):
+            r = rs.choice([10, 15, 22, 30], p=[.25,.35,.25,.15])*rs.uniform(.85, 1.15); x, y = c[i]; cv2.circle(m, (int((x-5)*f), int((y-15)*f)), int(r*f), 255, -1, cv2.LINE_AA); yol = 0
+            while i < len(c)-1 and yol < r*1.35: yol += np.hypot(*(c[i+1]-c[i])); i += 1
+            i += 1
+        return m
+    for n, (ad, pl) in enumerate(B.items()): yaz(ad, gk, kabarik(pl, n+4), 7, gen=int(1000*(max(p[0] for p in pl)-min(p[0] for p in pl))/375))
 dz = oku('../deniz4.png')
 if dz is not None:
     k = dz.shape[1]/1325; u, v = int(860*k), int(238*k); w, h = int(60*k), int(45*k); m = np.zeros(dz.shape[:2], np.uint8); m[v:v+h, u:u+w] = 255      # oymacının FH imzası: yandaki dalgayla örtülür

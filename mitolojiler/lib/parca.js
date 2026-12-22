@@ -13,15 +13,16 @@ const PR = (() => {
   function koy(R, ad, x, y, o = {}) { const im = IM[ad]; if (!im) return; const c = g(R), s = o.s ?? 1, d = typeof o.d === 'string' ? J[ad][o.d] : o.d || [im.width / 2, im.height / 2];
     c.save(); c.globalAlpha = o.a ?? 1; c.translate(x, y); if (o.r) c.rotate(o.r); c.scale(s * (o.sx ?? 1), s * (o.sy ?? 1)); c.drawImage(im, -d[0], -d[1]); c.restore(); }
   // yan yana döşenen şerit (deniz, gök): her ikinci döşeme aynalı, dikiş görünmez
-  function serit(R, ad, x, y, s, x0, x1, sy = 1) { const im = IM[ad]; if (!im) return; const c = g(R), w = im.width * s - 3; let k = Math.floor((x0 - x) / w);
+  function serit(R, ad, x, y, s, x0, x1, sy = 1, dip) { const im = IM[ad]; if (!im) return; const c = g(R), w = im.width * s - 3; let k = Math.floor((x0 - x) / w); if (dip) { c.fillStyle = dip; c.fillRect(x0, y + im.height * s * .5, x1 - x0, 900); }
     for (; x + k * w < x1; k++) { c.save(); c.translate(x + k * w + (k & 1 ? w : 0), y); c.scale(k & 1 ? -s : s, s * sy); c.drawImage(im, 0, 0); c.restore(); } }
   const parcaCiz = (c, ad, d, r = 0, sx = 1, sy = 1) => { const im = IM[ad]; if (!im) return; c.save(); c.rotate(r); c.scale(sx, sy); c.drawImage(im, -d[0], -d[1]); c.restore(); };
   const fark = (a, b) => [a[0] - b[0], a[1] - b[1]];
   const ku = (R, x, y, o, fn) => { const c = g(R); c.save(); c.translate(x, y); c.rotate((o.r || 0)); c.scale((o.s ?? .2) * (o.yon ?? 1) * (o.don ?? 1), o.s ?? .2); if (o.a != null) c.globalAlpha = o.a; fn(c); c.restore(); };
   // w: kanat −1 (aşağıda) … 1 (yukarıda)
-  function guvercin(R, x, y, w, o = {}) { ku(R, x, y - w * 14 * (o.s ?? .2) * 4, o, c => { const G = J.guvercin_govde, og = G.orta;
-    let p = fark(G.alt, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_alt', J.guvercin_alt.kok, .12 - w * .3, 1, .62 + .38 * w); c.restore();
-    parcaCiz(c, 'guvercin_govde', og); p = fark(G.ust, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_ust', J.guvercin_ust.kok, .1 + w * .16, 1 - .1 * (1 - w), .5 + .5 * w); c.restore(); }); }
+  function guvercin(R, x, y, w, o = {}) { const K = o.kilit || 0;  // kilit 0..1: kanatlar sikkedeki özgün duruşuna oturur
+    ku(R, x, y - w * 14 * (o.s ?? .2) * 4 * (1 - K), o, c => { const G = J.guvercin_govde, og = G.orta;
+    let p = fark(G.alt, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_alt', J.guvercin_alt.kok, (.12 - w * .3) * (1 - K), 1, lerp(.62 + .38 * w, 1, K)); c.restore();
+    parcaCiz(c, 'guvercin_govde', og); p = fark(G.ust, og); c.save(); c.translate(...p); parcaCiz(c, 'guvercin_ust', J.guvercin_ust.kok, (.1 + w * .16) * (1 - K), lerp(1 - .1 * (1 - w), 1, K), lerp(.5 + .5 * w, 1, K)); c.restore(); }); }
   function kuzgun(R, x, y, w, o = {}) { ku(R, x, y - w * 26 * (o.s ?? .3), o, c => { const G = J.kuzgun_govde, og = G.orta;
     for (const [ad, y, r] of [['kuzgun_sol', 'sol', .12 + w * .42], ['kuzgun_sag', 'sag', -.12 - w * .42]]) { const p = fark(G[y], og); c.save(); c.translate(...p); parcaCiz(c, ad, J[ad].kok, r, 1 - .12 * Math.abs(w), 1); c.restore(); }
     parcaCiz(c, 'kuzgun_govde', og); }); }
