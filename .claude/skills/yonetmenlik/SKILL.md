@@ -18,6 +18,7 @@ Kim izliyor, tek cümlelik vaat, izleyicinin arkadaşına söyleyeceği cümle, 
 
 ## Taslağa sorulacaklar
 - İlk beş saniye kapağın vaadini karşılıyor mu? Kanal verisinde en büyük kayıp vaatle açılış ayrıldığında oldu (Sisifos).
+- İlk otuz saniyede seyirci kendi gözüyle ne keşfediyor? Aynı görüntü filmin ortasında hangi yeni anlamla dönüyor? (Arakne'nin ayakları, Şahmeran'ın pulları; `kanal/TAVSIYELER.md`)
 - Yazısız ilk kare nerede, kim, ton ne ve neye bakmalı sorularını cevaplıyor mu?
 - Her bölümde bir AMA ve bir BU YÜZDEN var mı? "Ve sonra" zinciri hikâye değil listedir.
 - Her anda en az bir açık soru var mı, cevabı bir olay mı?

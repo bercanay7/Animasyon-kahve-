@@ -7,9 +7,10 @@
 2. **The Sandman telif bakışı.** "Tanınabilir Morpheus" bütün filmde (`GPT_DEVIR.md`). 73 sn'lik seçki kullanıcıdan bekleniyor; bakılmadan yayına çıkmaması önerildi.
 3. **Odysseia** (tek video, 1 Ocak, teslim 30 Aralık; `seri-2-plan` dalı, sohbet `session_01DiDBPCbHZnzvvoHzM1mWau`). 17–22 Aralık arası iş durdu; 22 Aralık'ta yeniden başlatıldı. Seslendirme bitti (38 çekim), kapak çifti D+ ve F+; animatikte 14 taslak plan. Kapı 23 Aralık 12:00.
 4. **GPT videolarının denetimi:** Şahmeran, Arakne, Batman, Son Soru, Sandman hiçbir kapımızdan geçmedi; yayına girmemiş olanlar tarih sırasıyla.
-5. Kapak/TO sorunu ve öteki açık işler: arşivdeki devir notu, 3–5. maddeler.
+5. **Sıradaki video:** kolajlı mitoloji belgeseli, `mitolojiler/BRIEF.md`.
+6. Kapak/TO sorunu ve öteki açık işler: arşivdeki devir notu, 3–5. maddeler.
 
-## Zamanlanmış görevler (22 Aralık akşamı kullanıcı "her şeyi durdur" dedi: ikisi de kapalı)
+## Zamanlanmış görevler (22 Aralık akşamı: Odysseia kapısı açık, şerit kararı kapalı)
 - Odysseia animatik kapısı: 23 Aralık 12:00 (trig_014kD4s9NL2Fc3C1AAa8obL2)
 - Şerit kararı: 25 Aralık 20:00 (trig_01GnsQ3HyBGMSkXeYg5aJ9vn)
 

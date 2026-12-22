@@ -9,8 +9,9 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 22 Ara | GPT'nin kanca ve kurgu derslerini al; GPT ile başlanan kolajlı belgesel Odysseia'dan sonra sürsün (kullanıcı) | yapılıyor | Dersler `kanal/TAVSIYELER.md`'de; belgesel dosyası `mitolojiler/BRIEF.md`. GPT kotası 26 Aralık gecesine kadar dolu, sonra doğrudan sorulacak. Bekleyen: din karşılaştırması kararı ve Library dosyaları |
 | 22 Ara | Opus 5.6 kılavuzu, Claude Code yazısı, Alex'in sahne istemi, iki 20'lik depo listesi, Avenox özeti: "sistemimizi bunlara göre baştan kuralım" (kullanıcı) | bitti | CLAUDE.md 16,5 KB → 5 KB (eskisi arşivde), `film-turu` becerisi, `yonetmenlik` kısaltıldı, model ve çaba tablosu, geri alınamayan komutlara engel, Blender ve Real-ESRGAN kuruldu; alınmayanlar `araclar/ADAYLAR.md` |
-| 22 Ara | "Şimdi her şeyi durdur" (kullanıcı) | bitti | Odysseia render'ı ve sohbeti durdu, iki merkez görevi kapalı. Devam için kullanıcının sözü bekleniyor; dalda yarım iş 28b2d98b |
+| 22 Ara | "Şimdi her şeyi durdur" (kullanıcı) | bitti | Odysseia durdu; aynı akşam "Odysseia'dan sonra belgeselle devam edelim" sözüyle yeniden başlatıldı. Şerit kararı görevi kapalı kaldı |
 | 22 Ara | "Merkez artık sen ol, Fable kalsın" (kullanıcı) | bitti | Merkez session_01DiDBPC3jX6wY4PK4ERwZ8e (Opus 5.6); Fable sohbeti danışman. `kanal/MERKEZ_DEVIR.md` yenilendi, iki sohbete bildirildi |
 | 22 Ara | "Hatırlatıcılar iptal edilsin, ben ayarlayacağım" (kullanıcı) | bitti | Yayın günü ve 7. gün ölçüm hatırlatıcılarının 16'sı kapatıldı (silinmedi). **Merkez yenisini kurmaz.** Açık kalan iki iş görevi (Odysseia animatik kapısı 23 Ara, şerit kararı 25 Ara) yeni merkeze taşındı |
 | 22 Ara | "Yeni merkez açalım mı; sen kapalıyken Codex ile yaptığım işleri sana bağlayayım mı?" (kullanıcı) | bitti | Codex bağlandı, sekiz işin durumu `kanal/GPT_DEVIR.md`'de. Dosyalar ChatGPT Library'de, depoya alınmadı. Merkez bu sohbete geçti (üst satır) |

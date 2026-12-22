@@ -29,6 +29,16 @@ Kanıt sayıları `analiz/2026-11-22-genel-karsilastirma.md` dosyasında. Yeni v
 - **Sadelik:** her bölümün tek kahramanı, tek karşıtı, tek mekânı olur ("isimlerden beynim allak bullak", Medici).
 - **Kahramanın Yolculuğu** kalıp değil, kontrol listesidir; uymayan aşama zorlanmaz (tablo: `kanal/arsiv/depo_akis_2026-11-23.md`).
 
+## Kanca ve kurgu: GPT'nin incelemesinden (20 Aralık 2026; hipotez, henüz ölçülmedi)
+Dokuz yabancı ve Türkçe açılış ile bizim filmler karşılaştırıldı. YouTube videoları karelerden ve altyazıdan okundu, kesintisiz izlenmedi; Arakne ve Şahmeran dinlenerek incelendi.
+- **İlk on saniyede bir çelişki, otuz saniye dolmadan ilk keşif, ortada aynı görüntünün yeni anlamla dönüşü.** Keşif: seyirci anlatıcı söylemeden kendi gözüyle bir şey fark eder. Arakne'de yolculuk sanılan sahnede kadın ayaklarını sudan çekiyor (0:13–0:26); 2:58'de aynı boğa ve deniz sesi dönünce soru değişiyor.
+- **Görüntü anlatıcıdan birkaç saniye önde gider.** Şahmeran'da pullar, adları söylenmeden ~3 sn önce görünüyor.
+- **Geçişi tek ses taşır:** sonraki sahnenin sesi önceki görüntüde başlar (damla görünürken kova ipi duyulur).
+- **Tek ana çelişki.** Gılgamış ilk yarım dakikaya bitki, dostun ölümü ve surları sıkıştırdı; surların cevabı dokuz dakika sonra geldi.
+- **Ortadaki ikilem seyirciye sorulur** (Şahmeran 2:48: birini kurtarmak ölümün olacaksa ipi uzatır mısın?), müzik soruda çekilir, cevapta döner.
+- **Belgeselde** aynı nesne farklı anlamla geri gelir; aynen tekrarlanan plan bunun yerini tutmaz.
+- **Sınır:** 0:30 tutması tek başına izlenme getirmiyor. En çok izlenen filmimiz Sisifos ~%61 ile üçlünün en düşüğü (Prometheus %71,5, Epiktetos %73,9). Önce konu ve kapak gösterimi, sonra kanca. Hedef: 0:30'da %70.
+
 ## Görüntü ve kurgu tavsiyeleri (esnek)
 - **Donuk plan yok:** her plan ilk saniyeden hareket eder (varsayılan yavaş yaklaşma + sözcüğe bağlı eylem). Kesmesiz ya da eylemsiz geçen en uzun süre ölçülür; 5 sn'yi aşan aralıklar listelenir.
 - **Plan listesinde her plana ölçek yazılır** (geniş / orta / yakın / ayrıntı / ters açı); ardışık iki plan aynı ölçekte olmaz.
