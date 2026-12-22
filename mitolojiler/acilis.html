@@ -60,7 +60,7 @@ function sahne2(t){const l=t-6.75,ac=t<10.35?0:t<12.95?lp(0,1.12,ss(sg(t,10.35,1
  vin(.86);if(l<.12){ctx.fillStyle=`rgba(2,3,5,${1-l/.12})`;ctx.fillRect(0,0,W,H)}if(t>13.22){ctx.fillStyle='#030406';ctx.fillRect(0,0,W,H)}}
 // ==== 4: 1697 sayfası (13.4–21.2)
 function sahne3(t){const im=IM.sayfa,k=1.5,gir=o3(sg(t,13.4,14.3));// sayfa pikselleri 1280x2344
- const c=kf(t,[[13.4,[640,560,.98]],[15.7,[600,430,1.18]],[16.7,[600,560,1.15]],[18.7,[560,1330,1.5]],[19.6,[540,1660,1.75]],[21.4,[520,1770,2.0]]]);ctx.fillStyle='#0d0a08';ctx.fillRect(0,0,W,H);ctx.save();kam(c[0],c[1],c[2],lp(-.06,-.012,gir)+.004*n1(t*.6));
+ const c=kf(t,[[13.4,[420,560,.98]],[15.7,[330,520,1.10]],[16.7,[350,610,1.12]],[18.7,[540,1330,1.5]],[19.6,[540,1660,1.75]],[21.4,[520,1770,2.0]]]);ctx.fillStyle='#0d0a08';ctx.fillRect(0,0,W,H);ctx.save();kam(c[0],c[1],c[2],lp(-.06,-.012,gir)+.004*n1(t*.6));
  golge(()=>ctx.drawImage(im,0,(1-gir)*900),70,24,34,.9);
  const vur=sg(t,16.95,18.1);if(vur>0){ctx.save();ctx.globalCompositeOperation='multiply';ctx.fillStyle='rgba(255,196,60,.0)';ctx.restore()}
  // "& la mangea." altına çizgi: sayfa pikselinde
@@ -68,12 +68,12 @@ function sahne3(t){const im=IM.sayfa,k=1.5,gir=o3(sg(t,13.4,14.3));// sayfa piks
  // kelimeden yayılan karanlık
  const b=t<20.95?0:i3(sg(t,20.95,21.75));if(b>0){ctx.fillStyle='#070405';ctx.beginPath();for(let i=0;i<=90;i++){const a=i/90*TAU,r=b*1500*(1+.16*n1(i/90*14%14,4)+.09*Math.sin(a*5+1))+40*b**.3;ctx.lineTo(790+Math.cos(a)*r,1722+Math.sin(a)*r*.8)}ctx.fill()}
  ctx.restore();isikKat(1250,200,1100,'255,214,150',.13);vin(.78,'10,6,3');
- const ka=sg(t,14.3,14.7)*(1-sg(t,17.6,18));if(ka>0){ctx.save();ctx.globalAlpha=ka;ctx.font='600 46px "Cormorant Garamond"';const s='Histoires ou contes du temps passé, Paris, 1697, s. 55',w=ctx.measureText(s).width;ctx.fillStyle='rgba(16,11,8,.78)';ctx.fillRect(70,64,w+44,70);ctx.fillStyle='#eadfc4';ctx.fillText(s,92,111);ctx.restore()}
+ const ka=sg(t,14.3,14.7)*(1-sg(t,17.6,18));if(ka>0){ctx.save();ctx.globalAlpha=ka;ctx.font='600 46px "Cormorant Garamond"';const s='Histoires ou contes du temps passé, Paris, 1697, s. 55',w=ctx.measureText(s).width;ctx.fillStyle='#eadfc4';ctx.textAlign='left';ctx.font='600 40px "Cormorant Garamond"';['Histoires ou contes','du temps passé','Paris, 1697, s. 55'].forEach((q,i)=>ctx.fillText(q,84,130+i*50));ctx.restore()}
  if(t<13.55){ctx.fillStyle=`rgba(3,4,6,${1-sg(t,13.4,13.55)})`;ctx.fillRect(0,0,W,H)}}
 // ==== 5: kurdun karnı, makas (21.75–)
 function sahne4(t){const l=t-21.75,nab=Math.exp(-(((t-20.9)%1.12))*6)+.7*Math.exp(-(((t-20.9+.88)%1.12))*6);ctx.fillStyle='#070405';ctx.fillRect(0,0,W,H);ctx.save();kam(960,540,lp(1.0,1.16,ss(sg(t,21.75,26.9))));
  for(let i=0;i<13;i++){const y=-80+i*100,g=26*n1(i*3.1)+14*Math.sin(t*.8+i),k=1+.035*nab;ctx.strokeStyle=`rgba(${92+i%3*14},12,16,${.34*ss(sg(l,.1,1.3))})`;ctx.lineWidth=30+10*n1(i*1.7,2);ctx.beginPath();ctx.moveTo(-60,y+g);ctx.bezierCurveTo(500*k,y+170+g,1420/k,y+170-g,1990,y-g);ctx.stroke();ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(-60,y+g+22);ctx.bezierCurveTo(500*k,y+192+g,1420/k,y+192-g,1990,y-g+22);ctx.stroke()}
- const a=ss(sg(l,.15,1.1));isikKat(930,470,760,'255,150,90',(.34+.05*nab)*a);ip(1010,1180,-420,t+2,.25);ctx.save();ctx.globalAlpha=a;golge(()=>koy(IM.kiz,660,130+4*Math.sin(t*1.6),1.0,.008*Math.sin(t*1.2),480,900),50,20,20,.9);ctx.restore();
+ const a=ss(sg(l,.15,1.1));isikKat(930,470,760,'255,150,90',(.34+.05*nab)*a);ctx.save();ctx.globalAlpha=a;golge(()=>koy(IM.kiz,660,130+4*Math.sin(t*1.6),1.0,.008*Math.sin(t*1.2),480,900),50,20,20,.9);ctx.restore();
  ctx.globalCompositeOperation='multiply';let q=ctx.createRadialGradient(900,380,190,930,470,700);q.addColorStop(0,'rgba(255,226,200,1)');q.addColorStop(1,'rgba(20,6,8,1)');ctx.fillStyle=q;ctx.fillRect(-300,-300,2600,1800);ctx.globalCompositeOperation='source-over';ctx.restore();vin(.8,'4,2,3');
  }
 // ==== 6: makas (24.1–)

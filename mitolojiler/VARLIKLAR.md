@@ -151,3 +151,12 @@ Kayıtlar 22 Aralık'ta yeniden okundu ve her dosya kaydındaki görselle piksel
 
 ## Aynı yazmadan alınabilecek başka sayfalar
 Getty, Ms. Ludwig XV 9 (83.MR.179), Hagenau, 1469: yaklaşık 85 resimli sayfa, okunan kayıtlarda CC0. İşe yarayabilecekler: fol. 12 yaban domuzu avı, fol. 20v atlı kral, fol. 27 müneccimler, fol. 45 inziva yeri. İndirme kalıbı: `https://media.getty.edu/iiif/image/{kimlik}/full/!3000,4500/0/default.jpg`.
+
+## Açılış (22 Aralık 2026)
+| Varlık | Kaynak | Lisans |
+|---|---|---|
+| `varlik/acilis/sayfa.webp` | Perrault, *Histoires ou contes du temps passé*, Paris 1697, s. 55 ("…rouge, & la mangea."), Commons'taki DjVu'nun 65. sayfası (Vikikaynak'ta metni onaylı) | kamu malı; künye ekranda |
+| `varlik/acilis/kiz.webp` | Doré'nin kızı (`kapak/kaynak/kurt.jpg`), başlık boyaması bizim. **Yakın planda yumuşak:** son sürüm için daha büyük tarama aranacak | kamu malı |
+| `varlik/acilis/w*.webp`, `f*.webp` | Blender kurdu, on iki çene pozu, `gravur.py` | bizim |
+| kapı, duvar, makas | kodla çizim | bizim |
+| ses | Piper kaba okuma (yalnız taslak, yayına girmez) + kodla efekt | taslak |
