@@ -9,3 +9,12 @@ def izgara(F, kam, adim=200):
 if __name__ == '__main__':
     k = sys.argv[1]
     if k == 'levha': x, y, z = map(float, sys.argv[2:5]); ad = sys.argv[6] if len(sys.argv) > 6 else 'levha'; cv2.imwrite(sys.argv[5], izgara(levha(ad).ciz((x, y, z), kenar=cv2.BORDER_CONSTANT)[0], (x, y, z), 200 if z < 1 else 100 if z < 2.5 else 50), [1, 88])
+    import s_G as G, time
+    w = 640
+    def cek(ts, o, n=4):
+        T = []
+        for t in ts: t0 = time.time(); q = cv2.resize(G.kare(t), (w, w*9//16), interpolation=cv2.INTER_AREA); cv2.putText(q, f'{t:.2f} {time.time()-t0:.1f}s', (8, 20), 0, .5, (0, 0, 0), 3, cv2.LINE_AA); cv2.putText(q, f'{t:.2f} {time.time()-t0:.1f}s', (8, 20), 0, .5, (0, 255, 255), 1, cv2.LINE_AA); T.append(q)
+        while len(T) % n: T.append(np.zeros_like(T[0]))
+        cv2.imwrite(o, np.vstack([np.hstack(T[i:i+n]) for i in range(0, len(T), n)]), [1, 88])
+    if k == 'serit': cek(np.linspace(float(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4])), sys.argv[5], int(sys.argv[6]) if len(sys.argv) > 6 else 4)
+    if k == 'an': cek([float(v) for v in sys.argv[2:-2]], sys.argv[-1])

@@ -28,7 +28,7 @@ KAT = [('b_kaptan', 'kaptan', 'g'), ('kaptan', 'kaptan', 'b'), ('b_basli', 'basl
        ('d_basli', 'basli', 'g'), ('m_genc', 'genc', 'g'), ('d_genc', 'genc', 'g'), ('e_mizrak', 'genc', 'g'), ('b_reis', 'reis', 'g'), ('reis', 'reis', 'b'), ('k_reis', 'reis', 'el'), ('b_usta', 'usta', 'g'), ('usta', 'usta', 'b'), ('b_suclu', 'suclu', 'g'), ('b_suclu_on', 'suclu', 'g'), ('suclu', 'suclu', 'b'), ('b_asker', 'asker', 'g'), ('asker', 'asker', 'b'), ('k_usta', 'asker', 'g'), ('d_asker', 'asker', 'g'), ('kilic', 'suclu', 'k'), ('e_suclu', 'suclu', 'g'), ('k_suclu', 'suclu', 'g')]
 Z = json.load(open(f'{M.KLASOR}/i2_zemin.json')); KAPAK = np.array(Z['kapak'], f32); KM = KAPAK.mean(0); SOL, SAG = float(KAPAK[[0, 3], 0].mean()), float(KAPAK[[1, 2], 0].mean()); VX, VY = Z['kacis']
 B3 = lambda *q: np.array(q, f32)
-SOG, SOGT = B3(1.0, .80, .68), B3(1.0, .90, .87)      # soğuk dolgu: mineye, tene
+SOG, SOGT = B3(1.0, .80, .68), B3(1.0, .925, .945)      # soğuk dolgu: mineye, tene
 KOR, KORT = B3(.46, .77, 1.0), B3(.74, .89, 1.0)      # kor ışık: mineye, tene
 ALT = B3(.39, .72, .94); MUR = B3(.032, .024, .032)
 NK = 15; cB, cG, cR, cZ, cNX, cNY, cT, cM, cQ, cP, cO, cD, cL, cE, cW = range(NK)      # katman düzlemleri: renk, ışık payı, eğim, tarama, mürekkep, malzeme, cila, gölge, kabarıklık, ışığın bize dönüklüğü, kendi ışığı, göz akı
@@ -160,10 +160,10 @@ def _zemin(kam, ac, disari):
             if bo[0] < 2 or bo[1] < 2: continue
             ge = 14*z*S; ax = np.clip(np.minimum(np.arange(fx, x1)-a0, a1-np.arange(fx, x1))/ge-.2, 0, 1); ay = np.clip(np.minimum(np.arange(fy, y1)-b0, b1-np.arange(fy, y1))/ge-.2, 0, 1); a = np.minimum(ax[None], ay[:, None]).astype(f32)
         m = np.array([[g/k, 0, W/2-X*z*S-mx*g-fx], [0, g/k, H/2-Y*z*S-my*g-fy]], np.float64); mu = m.copy(); mu[:, :2] *= 2; ip = cv2.INTER_CUBIC if 1.15 < g/k < 5 else cv2.INTER_LINEAR; b = cv2.BORDER_REFLECT_101; c, n, u = cv2.warpAffine(C, m, bo, flags=ip, borderMode=b), cv2.warpAffine(N, m, bo, flags=ip, borderMode=b), cv2.warpAffine(U, mu, bo, flags=cv2.INTER_LINEAR, borderMode=b)
-        if a is not None: n[..., 2] = cv2.convertScaleAbs(n[..., 2], alpha=.80, beta=51.); _bindir(K, (slice(fy, fy+bo[1]), slice(fx, fx+bo[0])), a, c, n, u, 1., .34); continue
+        if a is not None: n[..., 2] = cv2.convertScaleAbs(n[..., 2], alpha=.80, beta=53.); q_ = (slice(fy, fy+bo[1]), slice(fx, fx+bo[0])); _bindir(K, q_, a, c, n, u, 1., .34); K[(cP, *q_)] = -1; continue
         for q, v in ((cB, (c, 0)), (cG, (c, 1)), (cR, (c, 2)), (cT, (n, 2)), (cM, (n, 3)), (cQ, (u, 0)), (cP, (u, 1)), (cO, (u, 2))): K[q] = cv2.extractChannel(*v)*f32(1/255)
         for q, v in ((cNX, 0), (cNY, 1)): K[q] = cv2.extractChannel(n, v)*f32(2/255)-f32(1)
-        K[cD] = cv2.extractChannel(u, 3)*f32(2/255); K[cT] *= f32(.80); K[cT] += f32(.20)      # tahtada altın daha seyrek: göz adamlarda kalsın
+        K[cD] = cv2.extractChannel(u, 3)*f32(2/255); K[cT] *= f32(.80); K[cT] += f32(.21); K[cP] = -1      # cila -1: tahta. Orada altın seyrek ve sönük, kehribar cam öne çıkar: göz adamlarda kalsın
     q = 8; gx, gy = ((np.arange(0, W, q)+3.5-W/2)/(z*S)+X)[None], ((np.arange(0, H, q)+3.5-H/2)/(z*S)+Y)[:, None]; K[cZ] = cv2.resize((.86-.62*np.exp(-((gx-KM[0])/430)**2-((gy-KM[1]-20)/210)**2)).astype(f32), (W, H), interpolation=cv2.INTER_LINEAR)
     Q, th = _kanat(ac); P = _ekran(kam, Q); A = _ekran(kam, KAPAK); x0, y0 = np.maximum(np.floor(np.minimum(P.min(0), A.min(0))-4), 0).astype(int); x1, y1 = np.minimum(np.ceil(np.maximum(P.max(0), A.max(0))+4), (W, H)).astype(int)
     if x1-x0 < 2 or y1-y0 < 2: return K, None
@@ -175,7 +175,7 @@ def _zemin(kam, ac, disari):
     if ac == 0 or P[:2, 1].mean() < P[2:, 1].mean()-1:      # kanadın içe bakan yüzü
         kj = _json('kapak'); g = max(np.linalg.norm(P[2]-P[3])/KB[0], .1)/kj['k']; i = 0
         while g < .52*.5**i and i < 4: i += 1
-        C, N, U = duzey('kapak', i); kk = kj['k']*.5**i; T = cv2.getPerspectiveTransform(f32([(0, 0), (KB[0]*kk, 0), (KB[0]*kk, KB[1]*kk), (0, KB[1]*kk)]), f32(P-(x0, y0))); Tu = T @ np.diag((2., 2., 1.)); w = lambda a, t: cv2.warpPerspective(a, t, bo, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); _bindir(K, sl, mas(P), w(C, T), w(N, T), w(U, Tu), .22+.5*ac, .30+.4*math.sin(th)); V = K[(slice(None), *sl)]; V[cNY] += f32(-.28*math.cos(th)+.25*math.sin(th))*mas(P)
+        C, N, U = duzey('kapak', i); kk = kj['k']*.5**i; T = cv2.getPerspectiveTransform(f32([(0, 0), (KB[0]*kk, 0), (KB[0]*kk, KB[1]*kk), (0, KB[1]*kk)]), f32(P-(x0, y0))); Tu = T @ np.diag((2., 2., 1.)); w = lambda a, t: cv2.warpPerspective(a, t, bo, flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); _bindir(K, sl, mas(P), w(C, T), w(N, T), w(U, Tu), .22+.5*ac, .30+.4*math.sin(th)); V = K[(slice(None), *sl)]; V[cNY] += f32(-.28*math.cos(th)+.25*math.sin(th))*mas(P); V[cP] -= (V[cP]+1)*mas(P)
     return K, (sl, ag)
 def _sizinti(K, kam, ac, t, isik, tt):
     """kapalı kapağın dört kenarı: tahtanın arasından sızan, düzensiz ince ışık (kendi ışığı düzlemine yazılır)"""
@@ -214,8 +214,9 @@ def _serit_isik(F, K, key, ken, amb, lx, ly, x, y, ta, serit, wz, kl, gi, ko, kt
             for xs, g in ((SOL, 1.), (SAG, .92)): u = (x-(xs+yu*ta)-D62)*ge; u *= u; v = cv2.exp(u*f32(-1/256.)); v += f32(.24)*cv2.exp(u*f32(-1/3364.)); v *= f32(g); s = v if s is None else s+v
             I += s*sn*np.minimum(f32(.26)+f32(.58)*nz+f32(.46)*ny, f32(1.2))*O1*(f32(.45)+f32(.55)*ZP)*serit
     Am = amb*(f32(.62)-f32(.20)*ny)*(f32(.22)+f32(.78)*O)*(f32(.50)+f32(.50)*ZP); Q = K[cQ]; te = np.clip(1-2*Q, 0, 1); alt = np.clip(2*Q-1, 0, 1); ma = 1-te; e = I+f32(.50)*Am; sab = np.clip(lx*nx*f32(.75)-ny*f32(.50)+nz*f32(.42)-f32(.34), 0, 1)*O; es = np.minimum(e*(f32(1.15)+f32(.35)*alt)-f32(.13)+f32(.23)*alt+sab*f32(1.05), f32(.82)+f32(.15)*alt); g = np.clip((es-T)/wz+f32(.5), 0, 1); vur = np.clip((es-T)*f32(1.7)+np.maximum(es-f32(.60), 0)*f32(2.4), 0, 1); ap = (f32(.60)+f32(.52)*vur)*(f32(1.16)-f32(.40)*T)*(f32(.86)+f32(.20)*np.minimum(e, f32(1.2)))*g*ma; bz = (1-g)*ma      # vur: vuruşun ortası kabarık, kenarı sönük
+    PP = np.maximum(K[cP], 0); th = np.maximum(-K[cP], 0); ap *= 1-f32(.40)*th; bz *= 1+f32(.55)*th
     Id = (key*ZP+ken)*(f32(.46)+f32(.30)*lam)*O1      # camın kendisi düz ışık alır; hacmi altın vuruş verir
-    hz = 1/cv2.sqrt(2+2*L); hx, hy = nx-lx*cz*hz, ny-ly*cz*hz; sp = cv2.exp((hx*hx+hy*hy)*f32(-20))*K[cP]*I; sp = sp*(g*vur*ma+te*f32(.6)); Mm = K[cM]; m1 = (1-Mm)*(f32(.25)+Id+Am); E = K[cE]; E0 = 1-np.minimum(E, 1); tp = np.minimum(K[cW], f32(1.35)); isi = tp.max() > .003; arka = f32(.72)+f32(.28)*ZP; te1 = te*(1-np.minimum(tp, 1)) if isi else te
+    hz = 1/cv2.sqrt(2+2*L); hx, hy = nx-lx*cz*hz, ny-ly*cz*hz; sp = cv2.exp((hx*hx+hy*hy)*f32(-20))*PP*I; sp = sp*(g*vur*ma+te*f32(.6)); Mm = K[cM]; m1 = (1-Mm)*(f32(.25)+Id+Am); E = K[cE]; E0 = 1-np.minimum(E, 1); tp = np.minimum(K[cW], f32(1.35)); isi = tp.max() > .003; arka = f32(.72)+f32(.28)*ZP; te1 = te*(1-np.minimum(tp, 1)) if isi else te
     # ten: ak zemin, gölgede gri yıkama, üstünde ince paralel tarama; ışık gelince tarama aralanır
     nd = np.clip(lx*nx*f32(.62)-ny*f32(.50)+nz*f32(.70), 0, 1.2); Ay = Am*(f32(.26)+f32(.92)*nd)      # ressamın kendi ışığı: loşta da burun, elmacık, alın ak kalır
     If = Id*f32(1.12); mo = (I+f32(.68)*Ay)/(If+Am+f32(.03)); mo = np.clip(mo*f32(1.02)-f32(.10), 0, 1); mo = mo*mo*(3-2*mo); tr = np.clip((T-f32(.46)-f32(.80)*mo)/f32(.30)+f32(.5), 0, 1)*f32(.34); yk = (f32(.44)+f32(.56)*mo)*(1-tr); Ip2 = np.maximum(I-If, 0)

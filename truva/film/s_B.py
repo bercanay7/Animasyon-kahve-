@@ -17,14 +17,14 @@ def kare(t, don=None):
     # oda: nesnenin çevresi karanlık, yalnız kadifenin kenarı seçilir
     (a, b), (c, d) = q(292, 252), q(4142, 4478); y = np.minimum(np.minimum(xx-a, c-xx), np.minimum(yy-b, d-yy))/(max(6., 60*z)*S); F *= (.03+.97*np.clip(y+.5, 0, 1))[..., None]; E[..., 0] *= np.clip(y+.5, 0, 1)
     ac = sg(t, T0-.1, tV+.7); lx = kf(t, [(T0-.5, -1.7), (tV, .1), (tI, -.3), (tT, .2), (tT+.6, -.5), (tP, .5), (tP+.7, -.4), (tS, .3), (tS+1.4, -.6)]); ly = kf(t, [(T0, -.9), (tV+.5, -.45), (tS, -.35)])
-    los = np.exp(-(((uu-lx)*1.0)**2+((vv-ly)*.9)**2)/kf(t, [(T0, .22), (tV+.6, 1.6), (tU, 3.5)])); F *= (kf(t, [(T0-.2, .0), (T0+1.2, .10), (tV+.8, .55), (tU+.2, .92)])+los*kf(t, [(T0-.2, 0.), (T0+.5, .85), (tU, .35), (tT, .12)]))[..., None]
-    isikla(K, t, lx, ly, guc=.25+1.15*ac, altin=(1.25-.45*sg(t, tU-.6, tU+.4)), cam=.9)
+    los = np.exp(-(((uu-lx)*1.0)**2+((vv-ly)*.9)**2)/kf(t, [(T0, .22), (tV+.6, 1.6), (tU, 3.5)])); F *= (kf(t, [(T0-.2, .0), (T0+1.2, .10), (tV+.8, .55), (tU+.2, .84)])+los*kf(t, [(T0-.2, 0.), (T0+.5, .85), (tV+.6, .40), (tU, .16), (tT, .12)]))[..., None]
+    isikla(K, t, lx, ly, guc=.25+1.15*ac, altin=(1.25-.50*sg(t, tU-.6, tU+.4)), cam=.9-.45*float(sg(t, tU-.3, tU+.5)))
     for (sx, sy), t0 in ((TRO, tI+.42), (PRI, tI+.72), (SVN, tI+1.0)):       # "üç isim": üç şerit sırayla ışır
         g = tik(t, t0)
         if g > 0: ex, ey = q(sx, sy); F += (np.exp(-(((xx-ex)/(190*z*S+20*S))**2+((yy-ey)/(95*z*S+16*S))**2)*1.3)*g*.40)[..., None]*np.array((.95, .97, 1.), f32); isik_noktasi(F, ex/S+kf(t, [(t0, -90*z), (t0+.8, 110*z)]), ey/S-22*z, 9, .9*g, (1., .98, .95))
     for i, (u, v, h, r_, f) in enumerate(tozlar()):                              # ışık huzmesinde toz
         if z > .9: break
         x = (u+.012*math.sin(t*(.2+h*.3)+i)+t*.004*(h-.5)) % 1; y_ = (v-t*.006*(.4+f)) % 1; d = math.exp(-((x*2-1-lx)**2+(y_*2-1-ly)**2)/.8)*(.25+.75*abs(math.sin(t*(.5+f)+i))); isik_noktasi(F, x*1920, y_*1080, 1.1+1.5*r_, .16*d*ac, (.8, .92, 1.))
-    F = parla(F, .80, 18, .42)
+    F = parla(F, .84, 18, .34)
     if z > 1.5: F = odak(F, 0, 0, .62, 4.5, sg(z, 1.5, 2.6))
     F = yolbul(F, kam_, t, 30, .55); s = sg(t, tS+1.5, tS+2.2); return bitir(F, int(t*30), ken=1., a=1.)

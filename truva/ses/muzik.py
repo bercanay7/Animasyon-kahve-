@@ -532,9 +532,8 @@ def anahtar(ad):
 yol = lambda ad: f'{ONB}/bolum_{ad}_{anahtar(ad)}'
 def uret(ad):
     t = time.time(); f, b0, b1 = SEC[ad]; B = Bolum(ad, _t(b0), _t(b1)); f(B); o = B.bitir(); p = yol(ad)
-    for q in os.listdir(ONB):
-        if q.startswith(f'bolum_{ad}_'): os.remove(f'{ONB}/{q}')
     for iz, x in o.items(): np.save(f'{p}_{iz}.npy', x)
+    for q in sorted((q for q in os.listdir(ONB) if q.startswith(f'bolum_{ad}_')), key=lambda q: -os.path.getmtime(f'{ONB}/{q}'))[4:]: os.remove(f'{ONB}/{q}')          # son iki hâl kalır
     return ad, round(time.time()-t, 1)
 def kes_yapistir(o, x, c0, C_, S_, son=None, ek=0.):
     """x (c0'dan başlayan kendi zamanında) -> video: C_ anlarında S_ kadar sessizlik girer (3 ms uçlar). ek: ilk kesimden sonra fazladan gecikme"""

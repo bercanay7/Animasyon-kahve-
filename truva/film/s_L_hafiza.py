@@ -4,8 +4,8 @@ Dünya birimi: 1080p pikseli; (0,0) genç adamın karesinin ortası. kam=(x,y,z)
 from motor import *
 from zaman import A, C
 import oyun as O, portre, kass_oyna as KO, masal as MS
-SIN, KAS, KRA, RAH = (0., 60., 980.), (-2450., 40., 1010.), (-4700., 20., 960.), (-7000., 70., 1060.)      # x, y, boy
-IPK = [(-186, 187), (-330, 262), (-640, 338), (-1200, 322), (-1800, 372), (-2450, 392), (-3300, 344), (-4100, 372), (-4700, 398), (-5600, 340), (-6300, 368), (-7000, 392), (-7900, 330), (-9200, 372)]
+SIN, KAS, KRA, RAH = (0., 60., 980.), (-2050., 40., 1010.), (-4080., 20., 960.), (-6150., 70., 1060.)      # x, y, boy
+IPK = [(-186, 187), (-330, 262), (-640, 338), (-1050, 322), (-1500, 366), (-2050, 392), (-2800, 344), (-3500, 372), (-4080, 398), (-4850, 340), (-5500, 368), (-6150, 392), (-7000, 330), (-8200, 372)]
 @functools.lru_cache(1)
 def ipyol():
     P = egri(IPK, 1600); s = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; return P, s
@@ -18,9 +18,9 @@ def iplik_ciz(K, k, t, L, g=1., uc=1., bas=None, kalin=6.5):
     if i.sum() < 3 or g <= 0: return K
     j0, j1 = np.nonzero(i)[0][[0, -1]]; q, s_ = q[j0:j1+1], s[j0:j1+1]; tt = np.arange(0, s_[-1]+1200, 400.); zr = np.array([zarf_ses(t-v/21000., L) for v in tt]); e = np.interp(s_, tt, zr)*(1-np.exp(-s_/150.)); A_ = 30.*z**.5; faz = [0., .23, .52]
     for n, f in enumerate(faz):
-        dy = A_*e*np.sin(2*math.pi*(s_/172.+t*8.3+f))*(.75+.25*np.sin(s_/61.)); r = q.copy(); r[:, 1] += dy; cizgi(F, r*S, np.full(len(r), kalin*z**.5*S), np.array(ALTIN)*(.86 if n else 1.08), g*(1. if n == 0 else .42), E=E if n == 0 else None, golge=.45 if n == 0 else 0.)
+        dy = A_*e*np.sin(2*math.pi*(s_/172.+t*8.3+f))*(.75+.25*np.sin(s_/61.)); r = q.copy(); r[:, 1] += dy; cizgi(F, r*S, np.full(len(r), kalin*z**.5*S), np.array(ALTIN)*(.80 if n else .98), g*(1. if n == 0 else .36), E=E if n == 0 else None, golge=.5 if n == 0 else 0.)
     m = np.clip(e, 0, 1); n = len(q)
-    for u in np.linspace(0, n-1, 26).astype(int): isik_noktasi(F, q[u, 0], q[u, 1], 30*z**.5, .16*g*(.25+1.6*m[u]), (.38, .74, 1.))
+    for u in np.linspace(0, n-1, 26).astype(int): isik_noktasi(F, q[u, 0], q[u, 1], 24*z**.5, .085*g*(.15+1.7*m[u]), (.38, .74, 1.))
     if uc < 1: isik_noktasi(F, *q[-1], 30, 1.1*g)
     return K
 # ---------- kendi sesleri: beyaz çizgiler
@@ -42,3 +42,32 @@ def sesler(F, x, y, z, t, k, dt, tur, g=1.):
 def gorunur(k, x, boy): return abs((x-k[0])*k[2]) < 960+boy*k[2]*.85
 def zemin(k, t, g=1.):
     K = MS.zemin((k[0]*.55, k[1], .9+.1*k[2]), t, guc=g, yildiz=.8); return K[0].copy(), K[1].copy()
+# ---------- zaman ve kamera
+t3 = A('L03'); tKR = A('L03@kral'); tKA = A('L03@Kassandra'); tO = A('L03@O'); tGE = A('L03@genç'); tHE = A('L03@hep'); tSE = A('L03@sesimle'); t3S = A('L03$'); tKOP = t3S+.12
+_c = {}
+def cevir_(k): return (-(1225-k[0])*4.9, 60-(1955-k[1])*4.9, k[2]*200/980)      # levha kamerası -> bu dünya (genç adam aynı yerde kalır)
+def kam(t):
+    b = _c['b']; y = [(b+.14, cevir_(_c['lev'](b+.14))), (t3-.14, (RAH[0]-60, 10, 1.), lambda u: git(u, 2.4)), (tKR-.42, (RAH[0]-30, 0, 1.05), io), (tKR+.02, (KRA[0]+30, 0, 1.0), git), (tKA-.42, (KRA[0]+60, -4, 1.05), io), (tKA+.02, (KAS[0]-20, 0, 1.0), git), (min(tO-.24, tKA+1.75), (KAS[0], -10, 1.07), io), (tO+.24, (0, 0, .94), git), (tSE, (0, 0, 1.0), io), (t3S+.6, (0, 0, 1.0), io)]
+    if t < b+.14: X, Y, z = cevir_(_c['lev'](t))
+    else: X, Y, z = yol(t, y)
+    c, d = el(t, 2.2*float(sg(t, t3-.3, t3))*(1-float(sg(t, t3S-.2, t3S+.2))), 21); return X+c/z, Y+d/z, z
+def kare(t, lev, b, kam_lev):
+    _c['b'], _c['lev'] = b, kam_lev; k = kam(t); X, Y, z = k; g = float(sg(t, b-.02, b+.34)); K = zemin(k, t); F, E = K; F *= .55+.45*float(sg(t, b+.2, t3)); hiz = abs(kam(t+.017)[0]-kam(t-.017)[0])*z
+    sx = lambda x: (x-X)*z+960; sy = lambda y: (y-Y)*z+540
+    if lev is not None and g < 1: (L, M_), _ = lev(t); F *= g; F += L*(1-g); E *= g; E += M_*(1-g)
+    durak = hiz < 260                                 # savrulurken yüz işlevlerini atla (hız)
+    if gorunur(k, RAH[0], RAH[2]*1.25):
+        dt = t3-A('D02'); ag = portre.soz_agzi(t-dt, 'D02') if durak else 0.; b_ = O.gec(t, [(0, (-1., 0.)), (min(tKR-.62, A('L03@konuştu')), (-.5, 1.))], .15, 0, .05); u = O.vur(t, t3+.02, .3, .1, .15); portre.laokoon(K, sx(RAH[0])+10*ag, sy(RAH[1]), RAH[2]*z, bakis=b_, agiz=.40+.60*ag, kas=1., bas=.25*u*ag, kol=.12+.22*u+.03*math.sin(t*9)*ag, nefes=ag, golge=.4, kirp=O.zarf(t, tKR-.60, .05, .02, .09))
+        if durak: p = portre.yeri('laokoon', 'dudak', sx(RAH[0]), sy(RAH[1]), RAH[2]*z); sesler(F, p[0]-46*z, p[1]+6*z, z, t, 'D02', dt, 'rahip')
+    if gorunur(k, KRA[0], KRA[2]):
+        dt = tKR-A('F12'); ag = portre.soz_agzi(t-dt, 'F12') if durak else 0.; portre.priamos(K, sx(KRA[0]), sy(KRA[1]), KRA[2]*z, bakis=O.gec(t, [(0, (0., 0.)), (tKR+.30, (1., .15))], .15, 0, .05), agiz=ag*.85, bas=.5*O.zarf(t, tKR+.35, .18, .25, .4), yas=.16, nefes=.5+.5*math.sin(t*1.7), golge=.4)
+        if durak: p = portre.yeri('priamos', 'dudak', sx(KRA[0]), sy(KRA[1]), KRA[2]*z); sesler(F, p[0]+34*z, p[1]-6*z, z, t, 'F12', dt, 'kral')
+    if gorunur(k, KAS[0], KAS[2]):
+        dt = tKA-A('J02'); ag = portre.soz_agzi(t-dt, 'J02') if durak else 0.; son_ = float(sg(t, A('L03@sesiyle#3')+.1, A('L03@sesiyle#3')+.7)); KO.kassandra(K, sx(KAS[0]), sy(KAS[1])+8*son_, KAS[2]*z, bakis=O.gec(t, [(0, (0., 0.)), (A('L03@sesiyle#3')+.15, (-.2, .9))], .2, 0, .05), agiz=ag, kas=1.6-.5*son_, bas=-.05*math.sin(t*3.1)*(1-son_)+.09*son_, kirp=.45*son_, golge=.4)
+        if durak: sesler(F, sx(KAS[0])+14*z, sy(KAS[1])+92*z, z, t, 'J02', dt, 'kass')
+    uc = kis((t-b+.04)/1.05)**1.6; kop = kis((t-tKOP)/.42); don_ = None
+    if gorunur(k, SIN[0], SIN[2]):
+        ag = portre.soz_agzi(t, ['L02', 'L03'])*.72; gu = .55*float(sg(t, t3S-.05, t3S+.25)); w = float(sg(t, tHE, tHE+.2)); portre.sinon(K, sx(0), sy(SIN[1]), SIN[2]*z, bakis=(0., 0.) if t > b+.5 or t < t3 else (0., 0.), kirp=O.zarf(t, tHE-.42, .06, .02, .10), agiz=ag, gulus=gu, bas=.12*math.sin(t*2.7)*w*(1-float(sg(t, t3S, t3S+.2))), nefes=.5+.5*math.sin(t*1.6), golge=.4, a=min(1., g*1.25) if lev is not None else 1.)
+    dd = portre.yeri('sinon', 'dudak', sx(0), sy(SIN[1]), SIN[2]*z)
+    if kop < 1: iplik_ciz(K, k if kop == 0 else (X, Y-900*kop*kop, z), t, ['L02', 'L03'], g=(1-kop)**.7, uc=uc, bas=dd[:2] if kop == 0 else None)
+    isikla(K, t, kf(t, [(b, .15), (t3, -.3), (tKR, .2), (tKA, -.2), (tO, .1), (t3S, 0.)]), -.5, guc=.9, altin=.85, cam=.4); F = parla(K[0], .84, 16, .34); return yolbul(F, kam, t, 30, .5)

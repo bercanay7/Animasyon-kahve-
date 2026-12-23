@@ -35,27 +35,36 @@ def _yonca(n=420):
     f = np.linspace(0, 4*math.pi, n+1)[:-1]; f = f+.0; x, y, z = np.sin(f)+2*np.sin(2*f), np.cos(f)-2*np.cos(2*f), -np.sin(3*f); P = np.stack([x, -y], 1)/3.; i0 = int(np.argmax(P[:, 1])); P, z = np.roll(P, -i0, 0), np.roll(z, -i0); return P, z
 def _seyrek(P, n):
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; u = np.linspace(0, L[-1], n); return np.stack([np.interp(u, L, P[:, i]) for i in (0, 1)], 1), np.interp(u, L, np.arange(len(P)))
-def dugum(F, x, y, r, sik=0., kal=30., a=1., don=0., uz=1., t=0.):
-    """x,y,r: ekran (1080p px). sik 0..1: iki ucundan çekilip sıkılır. uz: uçların uzunluğu. Siyah çizgi, beyaz halat, burgu taraması."""
-    if a <= 0: return F
-    P, z = _yonca(); n = len(P); ac = int(n*.035); P, z = P[ac:-ac].copy(), z[ac:-ac]; k = 1-.72*sik; P[:, 0] *= (1+.25*sik); c, s = math.cos(don), math.sin(don); P = P*k; P = np.stack([P[:, 0]*c-P[:, 1]*s, P[:, 0]*s+P[:, 1]*c], 1)*r+(x, y)
-    u = np.linspace(0, 1, 60)[1:, None]; e0, e1 = P[0], P[-1]; T0, T1 = P[0]-P[3], P[-1]-P[-4]; T0, T1 = T0/np.hypot(*T0), T1/np.hypot(*T1); L = r*(.9+1.6*sik)*uz; H0 = np.array((1., .10)); H1 = np.array((-1., .10)); yon0 = 1. if T0[0] > 0 else -1.; yon1 = 1. if T1[0] > 0 else -1.; b0, b1 = e0+np.array((yon0*L, L*.12+math.sin(t*9)*6*(1-sik))), e1+np.array((yon1*L, L*.10-math.sin(t*8)*6*(1-sik)))
-    bez = lambda p, d, q: p*(1-u)**2+2*u*(1-u)*(p+d*L*.45)+q*u*u; U0, U1 = bez(e0, T0, b0)[::-1], bez(e1, T1, b1); Q = np.vstack([U0, P, U1]); zz = np.r_[np.full(len(U0), 0.), z, np.full(len(U1), 0.)]; Q, ii = _seyrek(Q, 620); zz = np.interp(ii, np.arange(len(zz)), zz); m = len(Q); kk = kal*np.minimum(1, .35+np.minimum(np.linspace(0, 14, m), np.linspace(14, 0, m)))
-    def seg(i, j, uc=True):
-        q = Q[i:j]*S; w_ = kk[i:j]*S; cizgi(F, q, w_*1.30, KUR, a); cizgi(F, q, w_*.98, (.90, .885, .89), a)
-        d = np.gradient(q, axis=0); d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]; N = np.stack([-d[:, 1], d[:, 0]], 1); golge_yan = np.sign(N[:, 1:]+1e-6); cizgi(F, q+N*golge_yan*w_[:, None]*.36, w_*.12, KUR, a*.9); adim = 5
-        for g in range((-i) % adim+2, j-i-2, adim):      # burgu: S biçimli tarama
-            v = np.linspace(-1, 1, 9)[:, None]; p = q[g]+N[g]*v*w_[g]*.50+d[g]*(v*w_[g]*.34+np.sin(v*math.pi)*w_[g]*.08); cizgi(F, p, np.interp(v[:, 0]*golge_yan[g, 0], (-1, 0, 1), (.4, 1.5, 3.4))*S*max(.6, kal/34), KUR, a, uc=(.3, .8))
-    seg(0, m); ust = zz > .30; i = 0
-    while i < m:
-        if ust[i]:
-            j = i
-            while j < m and ust[j]: j += 1
-            seg(max(0, i-3), min(m, j+3)); i = j
-        i += 1
+def _halat_yolu(r, sik, uz, don, t):
+    """düğümün orta çizgisi (px, 1080p; merkeze göre), z ve kalınlık çarpanı. sik 0..1: iki ucundan çekilir, halka küçülür, uçlar gerilip yatay olur"""
+    P, z = _yonca(); n = len(P); ac = int(n*(.035+.02*sik)); P, z = P[ac:-ac].copy(), z[ac:-ac]; k = 1-.74*sik**1.2; P = P*k*(1+.22*sik, 1-.10*sik); c, s = math.cos(don), math.sin(don); P = np.stack([P[:, 0]*c-P[:, 1]*s, P[:, 0]*s+P[:, 1]*c], 1)*r; u = np.linspace(0, 1, 70)[1:, None]; L = r*(1.0+1.9*sik)*uz; O = []
+    for e, T, f, yon in ((P[0], P[0]-P[3], 9., -1.), (P[-1], P[-1]-P[-4], 8., 1.)): T = T/np.hypot(*T); q = np.array((e[0]+yon*L, e[1]*(1-.55*sik)+(1-sik)*(L*.10+math.sin(t*f)*r*.03))); O.append(e*(1-u)**2+2*u*(1-u)*(e+T*L*(.45-.18*sik))+q*u*u)
+    Q = np.vstack([O[0][::-1], P, O[1]]); zz = np.r_[np.zeros(69), z, np.zeros(69)]; Q, ii = _seyrek(Q, 760); return Q, np.interp(ii, np.arange(len(zz)), zz)
+def _halat(F, Q, zz, kal, a=1., adim_=1.75):
+    """Q: orta çizgi (gerçek px), kal: kalınlık (gerçek px). Halat bakır oyma gibi: burgu, tarama, dış çizgi; üstten geçen alttakine gölge düşürür"""
+    pay = int(kal*1.4)+4; x0, y0 = max(0, int(Q[:, 0].min())-pay), max(0, int(Q[:, 1].min())-pay); x1, y1 = min(W, int(Q[:, 0].max())+pay), min(H, int(Q[:, 1].max())+pay)
+    if x1-x0 < 4 or y1-y0 < 4 or a <= 0: return F
+    ss = 2; w, h = (x1-x0)*ss, (y1-y0)*ss; P = (Q-(x0, y0))*ss; K_ = kal*ss; m = len(P); d = np.gradient(P, axis=0); L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; d /= np.maximum(np.hypot(*d.T), 1e-6)[:, None]; N = np.stack([-d[:, 1], d[:, 0]], 1); uc = np.minimum(1, .30+np.minimum(np.linspace(0, 16, m), np.linspace(16, 0, m))); ya = K_*.5*uc
+    I = np.zeros((h, w), np.int32)-1; gol = np.zeros((h, w), np.uint8); sira = np.argsort(np.round(zz*3), kind='stable'); I = I.astype(np.float32)
+    ust = np.zeros((h, w), np.uint8)
+    for i in np.nonzero(zz > .45)[0][::4]: cv2.circle(ust, (int(P[i, 0]), int(P[i, 1])), int(ya[i]*1.35), 255, -1)
+    ust = cv2.GaussianBlur(cv2.resize(ust, (w//4+1, h//4+1), interpolation=cv2.INTER_AREA), (0, 0), max(.8, K_/14)); ust = cv2.resize(ust, (w, h)).astype(f32)/255
+    for i in sira:
+        if i >= m-1: continue
+        q = np.array([P[i]+N[i]*ya[i], P[i+1]+N[i+1]*ya[i+1], P[i+1]-N[i+1]*ya[i+1], P[i]-N[i]*ya[i]]); q += np.sign(q-q.mean(0))*.7; cv2.fillConvexPoly(I, np.round(q*16).astype(np.int32), float(i), cv2.LINE_8, 4)
+    ys, xs = np.nonzero(I >= 0); i = I[ys, xs].astype(np.int32); dx, dy = xs-P[i, 0], ys-P[i, 1]; v = (dx*N[i, 0]+dy*N[i, 1])/ya[i]; s = L[i]+dx*d[i, 0]+dy*d[i, 1]; lam = K_*.62; fi = s/lam+v*.52+.10*np.sin(v*math.pi); fr = fi-np.floor(fi); isik = N[i, 0]*-.50+N[i, 1]*-.80; yan = v*np.sign(isik+1e-9)*np.abs(isik)**.5      # yan > 0: ışık alan kenar
+    koyu = np.clip(.30-.52*yan+.50*np.abs(fr-.5)**1.5*2.2+.30*np.abs(v)**3, 0, 1)+.62*ust[ys, xs]*(zz[i] < .2); tel = np.abs(((v*3.4+fr*.35) % 1)-.5)*2; mur = np.clip((np.minimum(koyu, .86)*1.1-tel)/.34+.5, 0, 1); oluk = np.clip(1-np.minimum(fr, 1-fr)*lam/(.052*K_), 0, 1); dis = np.clip((np.abs(v)-1)*ya[i]/(.055*K_)+1.6, 0, 1); mur = np.maximum(np.maximum(mur*.96, oluk), dis)
+    M_ = np.zeros((h, w), f32); O_ = np.zeros((h, w), f32); M_[ys, xs] = mur; O_[ys, xs] = 1; M_, O_ = (cv2.resize(q, (x1-x0, y1-y0), interpolation=cv2.INTER_AREA)[..., None]*a for q in (M_, O_)); f = F[y0:y1, x0:x1]; f *= 1-O_; f += (O_-M_)*np.array((.905, .89, .895), f32)+M_*KUR; return F
+def dugum(F, x, y, r, sik=0., kal=30., a=1., don=0., uz=1., t=0., kop=0.):
+    """x,y,r,kal: ekran (1080p px). sik 0..1: çekilip sıkılır. kop 0..1: düğüm çözülür, düz halat ortadan iki yana kaçar"""
+    if a <= 0 or kop >= 1: return F
+    if kop <= 0: Q, zz = _halat_yolu(r, sik, uz, don, t); return _halat(F, (Q+(x, y))*S, zz, kal*S, a)
+    L = r*2.9*uz; u = kop**1.6; tit = math.sin(kop*30)*r*.05*(1-kop)
+    for yon in (-1, 1):
+        v = np.linspace(u, 1, 200); Q = np.stack([x+yon*(v*L+u*r*2.5), y+r*.10+tit*np.sin(v*math.pi*3)], 1); _halat(F, Q*S, np.zeros(200), kal*S*(1-.5*kop), a)
     return F
 if __name__ == '__main__':
     import sys
     T = []
-    for u in (0, .35, .7, 1.): F = np.ones((H, W, 3), f32)*np.array((.90, .885, .89), f32); dugum(F, 960, 520, 330, u, 46); T.append(np.clip(F*255, 0, 255).astype(np.uint8))
+    for u in (0, .45, .8, 1.): F = np.ones((H, W, 3), f32)*np.array((.90, .885, .89), f32); t0 = __import__('time').time(); dugum(F, 960, 500, 300, u, 84); print(__import__('time').time()-t0); T.append(np.clip(F*255, 0, 255).astype(np.uint8))
     cv2.imwrite(sys.argv[1], np.vstack([np.hstack(T[:2]), np.hstack(T[2:])]))
