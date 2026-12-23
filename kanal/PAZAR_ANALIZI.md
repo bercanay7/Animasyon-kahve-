@@ -5,9 +5,13 @@
 ## Soru
 Kanal bu hafta büyüdü mü, neden, ve gelecek hafta neyi **bir tane** değiştirelim? Tablo bunun kanıtıdır, kendisi sonuç değildir.
 
-## Veri (sırayla dene)
-1. Windsor.ai, bağlayıcı `youtube`, hesap 59361 (ücretsiz planda tek hesap bağlı olmalı; fazlası varsa okuma durur ve gelen sayılar gerçek değildir).
-2. Olmazsa kullanıcıdan tek seferde Studio ekranları: Analytics → Genel bakış, İçerik, Kitle (son 7 gün) ve Gelişmiş mod video tablosu.
+## Veri
+Veriyi **kullanıcı getirir** (23 Aralık: "Ben getiririm sana veriyi"). Windsor'a ve hesap bağlamaya dönülmez. Pazar sabahı veri sohbette yoksa tek kısa mesajla şu ekranlar istenir, gelince analiz yapılır:
+1. Studio → Analytics → Genel bakış, son 7 gün
+2. Aynı yerde İçerik, son 7 gün (trafik kaynakları görünsün)
+3. Kitle, son 7 gün
+4. Gelişmiş mod, video tablosu, son 7 gün
+5. O hafta çıkan Shorts'ların "izlemeye devam eden" yüzdesi
 - YouTube son iki günü geç doldurur: hafta cumartesiden cumaya alınır, önceki haftayla ve son dört haftanın ortalamasıyla karşılaştırılır.
 - Okunamayan sayı boş bırakılır, tahmin edilmez.
 
