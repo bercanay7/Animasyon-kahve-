@@ -9,3 +9,5 @@
 **v4'te** altısı da düzeltildi: Oğuz 1. bölümde ekildi, son mektup çıktı, kurye "anlamıştım, sonra da taşımaya devam ettim".
 
 **Bağımsız olgu denetimi (v3 üzerinde, 23 Aralık).** 3 yanlış: Cem Fransa'ya gittiğini biliyordu · hastalık 3 haftada, bir ayda değil · Venedik elçisi haberi getirmedi, doğruladı. Fazla kesin 9 cümle yumuşatıldı (Mantegna'nın sözü saygı değil alaydı; ödeme anı; sarığın aynı sarık olduğu; 20.000'i kimin istediği…). Yeni bulgu: İskender Paşa'nın 22 Şubat 1483 cevabı, "makberesi yeri tâyin oluna" (*Belleten* 115). **v5** hepsini içerir; v5 kör okutulmadı.
+
+**Kanca karşılaştırması (23 Aralık; kullanıcı "Evet" dedi, taze okuyucu hangisinin yeni olduğunu bilmeden okudu).** Eski açılış 6,5: "Mayıs 1481'de… öldü" satırında çıkıyor. Yeni açılış (mühürlü kâğıt) 7,5: 30–45. saniyede rahat kalıyor, iki soru birden taşıyor. Takıldığı beş satır düzeltildi, 1. bölümün sonu kâğıda bağlandı (Temmuz → Aralık 1482 = beş ay). Son hâl yeniden okutulmadı.

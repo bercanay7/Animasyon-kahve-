@@ -1,37 +1,39 @@
-# Senaryo v5: İki katır yükü (23 Aralık 2026)
+# Senaryo v6: Mühürlü kâğıt (23 Aralık 2026)
 Üç kör okuma ve bir olgu denetimiyle yeniden yazıldı (`KOR_OKUMA.md`). Fikir: anlatıcı gerçekten kurye, altını o taşıyor. Her ödeme Cem'in önündeki parmaklığa eklenen altın; kapak 5. bölümde tamamlanır. İpler: **altın** (parmaklık), **sarık** (kefen olur), **"sebep ne?"**, **kuryenin sormadığı soru**. `*yıldızlı*` görüntü; geri kalan okunur. Olgular: `KAYNAK_DOSYASI.md`.
 
-## 0. İki katır
+## 0. Mühürlü kâğıt
 
 Cem Sultan hapisten çıkmasın diye, ağabeyi her yıl kırk beş bin altın ödüyor.
 *Altınlar üst üste düşer, arkasında bir çift göz.*
 
-Yaklaşık yüz altmış kilo altın, iki katır yükü.
+Ağabeyi Osmanlı padişahı, İkinci Bayezid. Kanun ona kardeşini öldürme izni veriyordu. O para ödemeyi seçti.
 
-Ağabeyi Osmanlı padişahı, İkinci Bayezid. İsterse kardeşini öldürtebilirdi, babalarının kanunu buna izin veriyordu. Peki neden öldürtmedi de para ödedi?
+Ben kuryeyim. Altını ben taşıyorum. Yaklaşık yüz altmış kilo, iki katır yükü.
+*İki katır, sandıklar.*
 
-Ben kuryeyim, bu altını ben taşıyacağım. Sebebini yolda öğreniriz.
+Çantamda bir de mühürlü kâğıt var. Padişah onu da altınla aynı günlerde yolladı. İçinde ne olduğunu bana söylemediler.
+*Kâğıt çantaya girer. Mühür kapanır.*
 
 ## 1. On sekiz gün
 
-Mayıs 1481'de Fatih Sultan Mehmet öldü. Hemen iki haberci yola çıktı. Biri Amasya'ya, büyük oğlu Bayezid'e gidiyordu, öteki Konya'ya, küçük oğlu Cem'e. Cem'in habercisini yolda yakaladılar.
-
-Bayezid İstanbul'da tahta oturdu. Cem de askerini toplayıp Bursa'ya girdi, kendini padişah ilan etti, adına para bastırdı.
+Cem de bir zamanlar padişahtı. On sekiz gün.
 *Sikke. İlk altın.*
+
+Babaları Fatih Sultan Mehmet öldüğünde iki kardeşe de birer haberci yolladılar. Cem'inkini yolda yakaladılar. Bayezid İstanbul'da tahta oturdu, Cem Bursa'ya girip kendi adına para bastırdı.
 
 Sonra ağabeyine bir elçi yolladı. Yaşlı bir kadın, babalarının halası Selçuk Hatun. Teklifi şuydu: Rumeli senin olsun, Anadolu benim.
 
 Bayezid onu saygıyla dinledi ve tek cümleyle geri çevirdi. Hükümdarlar arasında akrabalık olmaz.
 
-Cem'in padişahlığı on sekiz gün sürdü. Savaşı kaybetti, kaçarken yolda soyuldu. O gece üşümesin diye, adamlarından Sinan Bey sırtındaki kaftanı çıkarıp ona verdi.
+Cem savaşı kaybetti, kaçarken yolda soyuldu. O gece üşümesin diye, adamlarından Sinan Bey sırtındaki kaftanı çıkarıp ona verdi.
 
-Annesini ve yanındaki çocuklarını alıp Mısır'a sığındı. Küçük oğlu Oğuz İstanbul'da, dedesinin sarayında kalmıştı, onu alamadı. Bir yıl sonra bir daha denedi, bir daha yenildi. Bu arada iki kardeş birbirine şiir yazıyordu.
+Annesini ve yanındaki çocuklarını alıp Mısır'a sığındı. Küçük oğlu Oğuz İstanbul'da, dedesinin sarayında kalmıştı, onu alamadı. Ertesi yıl asker toplayıp geri geldi, yine yenildi. Savaşırken bir yandan da birbirlerine şiir yazıyorlardı.
 
 Bayezid diyordu ki: Taht bana yazılmış. Sen niye razı olmuyorsun?
 
 Cem de diyordu ki: Sen gül döşeğinde gülerek yatarken, ben külün içinde yatıyorum. Sebep ne?
 
-Şimdi arkasında ağabeyinin atlıları vardı, önünde deniz.
+Cem denize kadar kaçtı. Arkasında ağabeyinin atlıları vardı. Çantamdaki kâğıdın yazılmasına beş ay kalmıştı.
 
 ## 2. Misafir
 
@@ -52,10 +54,10 @@ Rodos'ta onu toplarla, sokaklara serilmiş çiçeklerle karşıladılar. Bir ay 
 
 Anlaşma basit. Şövalyeler Cem'i bırakmayacak, padişah da her yıl, ağustosun birinde, kırk beş bin altın yollayacak.
 
-Aynı günlerde Bayezid'in tuğrasıyla ikinci bir kâğıt yazılıyor. Bu, İstanbul'daki bir paşaya gidiyor.
-*İkinci kâğıt. Tuğra.*
+Çantamdaki mühürlü kâğıt da o günlerde yazıldı. Onu İstanbul'a, bir paşaya götürüyorum.
+*Mühür kırılır. Tuğra.*
 
-Oğuz hâlâ İstanbul'da, sarayda. Kâğıtta şu yazıyor: Cem'in oğlunu boğdurasın, kimse de bilmesin.
+Paşa mührü kırıyor. Küçük Oğuz hâlâ o şehirde, sarayda. Kâğıtta şu yazıyor: Cem'in oğlunu boğdurasın, kimse de bilmesin.
 *Sessizlik.*
 
 Üç ay geçmeden paşanın cevabı geldi. Çocuk hasta, iyileşmiyor. Ölürse nereye gömelim?
@@ -65,7 +67,7 @@ Kardeşine para, yeğenine ölüm. Aradaki fark şuydu: Çocuk elinin altındayd
 Cem haberi gurbette aldı. Oğluna uzun bir ağıt yazdı. Oğuz Han'ımın tek bir kılını, diyordu, Karun'un hazinesine değişmezdim.
 *Katırların sırtında altın.*
 
-Ben o sırada hazineyi taşıyordum. Rodos'ta sandıkları açtılar, saydılar. Ne için olduğunu kimse söylemedi, ben de sormadım.
+Ben o sırada hazineyi taşıyordum. Rodos'ta sandıkları açtılar, saydılar. Bu kez içinde ne olduğunu biliyordum. Ne için olduğunu sormadım.
 
 ## 4. Dördüncü kat
 
@@ -102,7 +104,7 @@ Cem tahtta oturuyordu. Elçi üç kere yere kapandı, ağabeyinin mektubunu çı
 Cem mektubu dinledi, hediyelere bakmadı. Elçi geri geri yürüyüp çıktı. Malı görmüştü.
 *Son altınlar düşer. Parmaklık tamam: kapak.*
 
-O gün anladım. Cem ölürse bu para biterdi, kaçarsa savaş çıkardı. Onu tutan herkes, o içeride kaldıkça kazanıyordu.
+O gün altının da ne için olduğunu anladım. Cem ölürse bu para biterdi, kaçarsa savaş çıkardı. Onu tutan herkes, o içeride kaldıkça kazanıyordu.
 
 ## 6. Üç yüz bin
 
@@ -138,7 +140,7 @@ Tabut geldi.
 
 Onu Bursa'ya götürdük, on sekiz gün padişah olduğu şehre.
 
-Neredeyse on iki yıl yedi ay esir kalmıştı. Ben o altının ne işe yaradığını Roma'da anlamıştım. Sonra da taşımaya devam ettim.
+Neredeyse on iki yıl yedi ay esir kalmıştı. Altını da o kâğıdı da ben taşıdım. Ne işe yaradıklarını öğrendikten sonra da yürümeye devam ettim.
 
 Ağabeyine yazdığı şiir hâlâ duruyor.
 
