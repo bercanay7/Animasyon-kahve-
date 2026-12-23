@@ -23,3 +23,14 @@ Kullanıcı: "Sıradaki filmi seçelim, birkaç yeni konu da getir." Cem Sultan'
 
 ## Sonraki adım
 Konu seçilince senaryodan önce kapak ve başlık sınanır; geçmezse konu değişir.
+
+## Truva mı Odysseia mı (kullanıcının sorusu, 23 Aralık)
+| | Truva atı | Odysseia (`seri-2-plan`, 22 Aralık'ta durdu) |
+|---|---|---|
+| Hazır olan | konu ve ana olay doğrulandı | senaryo (213 cümle), seslendirme 15:16 (38 çekim, 14.371 kredi harcandı), kapak çifti |
+| Kalan | senaryo, ses (yeni kredi), görüntü, kapak | görüntü: kaba animatik 169 plana bölündü; düz vazo figürleri kullanıcının mitoloji ve Cem Sultan filmlerinde beğendiği düzeyin altında, büyük kısmı yeniden çizilmeli |
+| Hikâye | tek gün, tek karar, dört uyarı | yıllar süren yolculuk, çok durak |
+| Süre | 8–10 dk hedef | ~15–16 dk |
+| Rüzgâr | iki konuya da Nolan'ın *The Odyssey*'i (17 Temmuz 2026; Türkiye'de ilk hafta sonu ~225 bin izleyici) | ada doğrudan bağlı |
+
+**Öneri:** önce Truva, ardından Odysseia. Truva için kurulan dünya (gemiler, deniz, Yunan askerleri, Odysseus'un figürü) Odysseia'nın yeni görüntüsüne temel olur; ses ve senaryo beklerken eskimez.
