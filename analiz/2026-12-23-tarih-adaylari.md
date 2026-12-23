@@ -22,5 +22,13 @@ Kullanıcı: "Bu sefer bir tarih videosu istiyorum; bir niş araştıralım." Mi
 - **Piri Reis haritası:** en büyük Türkçe kapı (eski ölçüm, medyan 150–390 B), yedek.
 - **Drakula'nın kardeşi Radu:** iyi başlık, ama hikâyenin merkezindeki ilişki iddiası tek kaynağa dayanıyor ve tartışma videoyu yutar; elendi.
 
+## Studio ekranları (23 Aralık 15:08, kullanıcı): konu için ne söylüyor
+0:30'da izlemeye devam edenler. Üstte: Şarlken %76, Mary Stuart ("Kalbinle mi Yaşarsın") %76, Epiktetos %75, Prometheus %71. Altta: Dune %60, Medici %55, Frankenstein %52, Marcus %50.
+- **En iyi iki açılış tarih ve taht:** "Kanuni'nin rakibi tahtı bıraktı" ve "Rakibine sığındı". Cem Sultan ikisini birleştirir: tahtı isteyen, düşmana sığınan kardeş. Medici de tarih ama %55; türü değil, açılıştaki tek insan kararı ayırıyor (okuma, kanıt değil; örnek küçük).
+- **En sevilen anlar uzun olay bölümleri:** Gılgamış 3:59–9:42, Sisifos 0:51–6:17, Sokrates 4:32–7:56.
+- **Düşüş:** Narkissos 6:32–6:43, tam "yüzyıllarca bir ahlak dersi oldu… 1646'da basılan kitapta" cümlesinde: hikâye bitip kavram tarihi başlayınca. Ölümsüzlük 2:25–2:41: peş peşe üç ad ve iki aktarılmış konuşma, sonunda ölüm haberi.
+- 0:30 tutması izlenme demek değil: Sisifos ~%61 ile en çok izlenen.
+- **Windsor:** ücretsiz plan tek hesap; Navitas hesaplarını kullanıcı elle çıkaracak (bağlantının değişiklik yetkisi kapalı, açtırılmadı).
+
 ## Kaynaklar
 en.wikipedia.org/wiki/Cem_Sultan · tr.wikipedia.org/wiki/Cem_Sultan · en.wikipedia.org/wiki/Pope_Innocent_VIII · karar.com (Hakan Erdem, Vâkıât yazıları) · acikbilim.yok.gov.tr/handle/20.500.12812/67588 · cwfn.uoguelph.ca (McDonald) · nybooks.com 2001/03/08 · en.wikipedia.org/wiki/The_Raft_of_the_Medusa · smithsonianmag.com 180986627. Bunlar tarama düzeyidir; seçilen konu birincil kaynaktan yeniden doğrulanır.
