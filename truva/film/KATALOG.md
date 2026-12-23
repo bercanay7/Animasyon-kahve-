@@ -194,3 +194,21 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - Geminin su şeridi zemindeki denizden biraz farklı tonda, çok yakın planda sınırı seçilir.
 - 178r'de CREVSA'nın C'si ve ASCANIVS'in sonu okunmuyor; o şeritlere yakın plan verme.
 - Bütün denetimi kendim yaptım; işi yapmamış bir göz henüz bakmadı.
+
+## Altın masal seti (masal.py + çalışan örnek masal_ornek.py)
+Deneme: `BOY=540 python masal_ornek.py x.jpg 154.9 174.1` (hikâye zamanı). Kullanım: `from masal import *; kam=KAM['firtina']; K=zemin(kam,t); firtina(K,kam,t,u=..,yelken_=..,kalk=..); F=isikla(K,t,-.2,-.6,guc=.6,altin=.8,cam=.8)[0]; F=parla(F,.72,16,.42)`. `u` 0→1 çizilme (küçük resim .8 sn, dolu 1,2-1,6 sn). z=1 tam kare, z 1,8'e kadar net. Işık değerlerini artırma, altın patlar.
+| Söz | Çağrı | Giriş → çıkış (iplik ucu, ekran) |
+|---|---|---|
+| F01 | `odysseus(u, kahin_, kement, cek, dok)`; "ve…"de dok 1,3 sn, hepsi pul pul düşer | 1065,434 → 1738,116 |
+| F04 | `firtina(u, yelken_, kalk, guc)`; yelken ve dalga .5'er sn, dalga iki kez | 554,814 → 1240,360 |
+| F05 | `tapinak(u, isik)` "sorduk"ta ışınlar · `kiz(u, ruzgar_)` önce sunak, sonra yüz, saç, örtü | 948,758 → 960,42 · 284,670 → 1214,134 |
+| F05-07 | `dizi(u, isik, gergin, geri, kalk, bas)`: altı adam, gezen ışın, tek kalan genç | 1126,1061 → 1115,241 |
+| F06 | `kahin(u, gun, dugum, serit_)`; gun 0-10 on gün (`kol=` kullanma, kaba) | 920,655 → 1706,580 |
+| F08 | `ip(u, ger, kop)` kop .5 sn · `sazlik(u, git)` · `yelken(u, ac, git, dur, dok)` | 74,579 → 1261,582 · → 695,666 · -190,580 → 960,1060 |
+| F09 | `ev(u, toz_ev, toz_cocuk, toz_baba)` 2,4/2/3 sn; toz_baba .45-.72 arası havada babanın yüzü | 30,1060 → 1130,640 |
+| G05 | `yelken` | |
+| G06 | `adak`, `sehir(yik, tac)`, `olcu(olc, tasi)`; aynı anda yalnız biri. `cetvel` gerçek levhada da çalışır (denenmedi) | at 430,985 → 425,143 |
+| M06 | `yelken(dur=1)` sonra dok 2,5 sn | |
+Serbest: `ciz, dagit (toz; kip='pul'; cizili=.5), isin, halat, cetvel, uc(ad), yol(ad1,ad2), katman`. Resimden resme giden iplik ve kamera geçişi hiç denenmedi, sahne kurar.
+Zayıf: figürlere z>1,8 yaklaşma; kâhinin omuz çizgileri gergin; dizideki genç esirin yüzü değil, "Benim adımdı"da `portre.sinon`'a erit; gemilerde yakından top ağzı seçilebilir; cetveli kapının ortasına koyma (haç okunur).
+

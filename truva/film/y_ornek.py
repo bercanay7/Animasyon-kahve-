@@ -13,9 +13,9 @@ def deniz(t):
     isikla(K, t, .2, -.7); return bitir(K[0], int(t*30))
 def yuz(t):
     """gövdenin kıvrımları suyun üstünde görünüp kayboluyor (162v_b'nin koyu)"""
-    kam = (330, 420, 4.6); K = levha('162v_b').ciz(kam); L = [([(470, 330), (430, 352), (396, 384), (368, 424), (352, 470), (330, 520)], 0., 'yesil'), ([(476, 372), (452, 400), (430, 432), (410, 470), (392, 520)], .5, 'mavi')]; ol = lambda v: float(np.interp(v, [-60, 200], [.55, 1.05]))
+    kam = (330, 420, 4.6); K = levha('162v_b').ciz(kam); L = [([(458, 312), (420, 322), (382, 340), (362, 374), (366, 414), (350, 456), (330, 504)], 0., 'yesil'), ([(462, 340), (436, 356), (412, 380), (404, 414), (408, 452), (392, 484), (376, 508)], .5, 'mavi')]; ol = lambda v: float(np.interp(v, [-60, 200], [.55, 1.05]))
     for YOL, f, r in L:
-        h = 34+t*24-f*20; q = 118.; P, b = Y.yuzen(YOL, h, q, A=9.5, dalga=43, t=t+f*3, olcek=ol); Y.yilan(K, P, kam, t, 4.6, bat=b, enler=[ol(v) for v in np.linspace(h, h-q, len(P))], renk=r, agiz=.2, dil=.5+.5*math.sin(t*5+f*9), tohum=int(f*9))
+        h = 104+t*20-f*16; q = 104.; P, b = Y.yuzen(YOL, h, q, A=9.5, dalga=43, t=t+f*3, olcek=ol); Y.yilan(K, P, kam, t, 4.6, bat=b, enler=[ol(v) for v in np.linspace(h, h-q, len(P))], renk=r, agiz=.2, dil=.5+.5*math.sin(t*5+f*9), tohum=int(f*9))
     isikla(K, t); return bitir(K[0], int(t*30))
 SUNAK = [('y_laokoon', 366, 760, .80, False), ('y_ogul1_ayakta', 188, 716, .58, False), ('y_ogul2_ayakta', 272, 736, .58, True)]      # ad, ayak x, ayak y, ölçek, ayna
 def nefes(t, i): return .012*math.sin(t*2.1+i*1.7)

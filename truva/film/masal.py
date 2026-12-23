@@ -14,7 +14,7 @@ HAZIR SAHNELER (kadraj adı: ekrandaki yeri; anahtarlar 0..1)
  F05 tapinak(K,kam,t,u,isik)   'tapinak': ortada tapınak, basamakta küçük elçi. isik: kapıdan taşan ışınlar ("sorduk")
      kiz(K,kam,t,u,ruzgar_,gemi)   'kiz': kız ortada (yüzü x 760-1240, y 100-690), sunak solda, örtü ve saç sağa uçar, sağ altta bekleyen küçük filo. u sırası: sunak ve duman, yüz, saç ve örtü, gemiler
  F05-F07 dizi(K,kam,t,u,isik,gergin,geri,kalk,bas)   'nefes': altı adam dizili. isik=x: gökteki yüzsüz güneşten inen demetin durduğu yer (ADAM[ad][0]: A 205, B 505, D 775, G 1115 genç adam, C 1440, E 1712). gergin 1->0: hepsi birden soluk verir; geri: genç adamdan başkası çekilip kararır; kalk: başını kaldırır. bas={'A':(.15,1)} tek tek baş çevirir (ikinci sayı -1: öbür yana bakar)
- F06 kahin(K,kam,t,u,gun,dugum,serit_,kol)   'kahin': kâhin ortada, bize bakar. gun 0..10: güneş on kez geçer, izi yay yay kalır; dugum: ağzındaki düğüm (1->0 çözülür); serit_: ağzından çıkan, arkası bize dönük yazısız şerit; kol: eli kalkıp bize uzanır (şeritle birlikte kullanma)
+ F06 kahin(K,kam,t,u,gun,dugum,serit_,kol)   'kahin': kâhin ortada, bize bakar. gun 0..10: güneş on kez geçer, izi yay yay kalır; dugum: ağzındaki düğüm (1->0 çözülür); serit_: ağzından çıkan, arkası bize dönük yazısız şerit; kol: KULLANMAYIN, yeni zayıf (planda da yok; adı şerit söyler)
  F08 ip(K,kam,t,u,ger,kop)   'ip': iki yumruk arasında ip. ger: gerilir, lif lif atar; kop: kopar, uçlar savrulur (.5 sn)
      sazlik(K,kam,t,u,ruzgar_,gemi,git,on,ay)   'saz': genç adam yüzükoyun (x 620-1260, y 545-1020; yüzü görünmez), ay sağ üstte, uzakta gemiler. git: gemiler gider. on=0: öndeki bulanık sazlar kalkar
      yelken(K,kam,t,u,ac,git,dur,dok,ay)   'yelken': ay altında filo. ac: yelkenler açılır; git: ufka çekilir. M06: dur=1 her şey taş kesilir, sonra dok 0->1 (2.5 sn) altınları pul pul dökülür
@@ -231,7 +231,7 @@ def gunler(K, kam, t, gun, merkez_=(960, 985), rx=800., ry=815., ad='kahin', sc=
     th = math.pi*(1.04-1.08*f); R = 1+.021*(i0-n/2); y = math.sin(th); g_ = float(sg(y, -.02, .34)); ciz(K, 'm_gunes', kam, 1., X0+rx*R*math.cos(th), Y0-ry*R*y, sc=sc, rot=t*.4, a=a*float(sg(y, -.10, .12)), parlak=1.05, ortu=1); isik_noktasi(F, *(v/S for v in ek(X0+rx*R*math.cos(th), Y0-ry*R*y)), 120*z, .16*a*g_, (.40, .76, 1.)); return g_
 def kahin(K, kam, t, u=1., gun=None, dugum=1., serit_=0., isik=1., bas=0., sc=.80, dx=0., kol=0.):
     """F06. u: çizilme. gun 0..10: on gün arkasından geçer (gunler). dugum 0..1: ağzındaki düğümün çizilmesi; çözülürken 1'den 0'a indir. serit_ 0..1: ağzından çıkan, arkası bize dönük yazısız şerit. kol 0..1: eli kalkıp bize doğru uzanır (büyüyerek)"""
-    m = KAM['kahin'][:2]; p = resim('m_kahin'); g = 1. if gun is None else gunler(K, kam, t, gun, a=kis(u*2)); l = isik*(.50+.62*g if gun is not None else 1.); n = 1+.0020*math.sin(t*1.1); k = dict(merkez=m, parlak=l, sy=n, sc=sc, rot=bas+.004*math.sin(t*.5)); X, Y = p.mil[0]+dx, p.mil[1]+34; ciz(K, 'm_kahin', kam, u, X, Y, ortu=1, **k); c, s = math.cos(k['rot']), math.sin(k['rot'])
+    m = KAM['kahin'][:2]; p = resim('m_kahin'); g = 1. if gun is None else gunler(K, kam, t, gun, a=kis(u*2)); l = isik*(.50+.62*max(g, kis(serit_), kis(kol)) if gun is not None else 1.); n = 1+.0020*math.sin(t*1.1); k = dict(merkez=m, parlak=l, sy=n, sc=sc, rot=bas+.004*math.sin(t*.5)); X, Y = p.mil[0]+dx, p.mil[1]+34; ciz(K, 'm_kahin', kam, u, X, Y, ortu=1, **k); c, s = math.cos(k['rot']), math.sin(k['rot'])
     def tak(ad, uu_, **kw): q = resim(ad); vx, vy = (q.mil[0]-p.mil[0])*sc, (q.mil[1]-p.mil[1])*n*sc; ciz(K, ad, kam, uu_, X+vx*c-vy*s, Y+vx*s+vy*c, sc=sc, merkez=m, **kw)
     if dugum > 0: tak('m_kahin_dugum', dugum, parlak=1.05*max(.7, l), rot=k['rot'])
     if serit_ > 0: tak('m_kahin_serit', serit_, bukum=ucus(t, resim('m_kahin_serit').mil[0]+dx, resim('m_kahin_serit').mil[0]+dx+700*sc, 15, 460, .5, 1.), ortu=1)
@@ -267,10 +267,10 @@ def yelken(K, kam, t, u=1., ac=1., git=0., dur=0., dok=0., ay=1.):
     hat = []
     for j, (i, x, y, sc) in enumerate(sorted(FILO, key=lambda q: q[3])):
         q = resim(f'm_gemi_{i}'); s = sc*(1-.55*git); xx_ = X0+x+(960-x)*.45*git; yy_ = Y0+y+(582-y)*git*.9; f = j*1.7; D(f'm_gemi_{i}', min(us(.15+.05*j, .75+.04*j), .5+.5*kis(ac*1.35-.05*j)), .05*j, x=xx_+4*v*math.sin(t*.5+f), y=yy_+2.6*v*sc*2*math.sin(t*.8+f), sc=s, rot=.020*v*math.sin(t*.7+f), ortu=1, parlak=.70+.38*sc, a=1-.35*git); hat.append((xx_, yy_+(3 if i == 3 else -7)*s, q.en*s*.60, 96*s+8))
-    if dok < .30:                                    # gemilerin karnını su örter: su hattı
+    if dok < .55:                                    # gemilerin karnını su örter: su hattı
         M = np.zeros((H, W), f32); X, Y, z = kam
         for x, y, w, h in hat: a, b, c, d = int((x-w-X)*z*S+W/2), int((y-Y)*z*S+H/2), int((x+w-X)*z*S+W/2), int((y+h-Y)*z*S+H/2); cv2.rectangle(M, (a, b), (c, d), 1., -1)
-        M = cv2.GaussianBlur(M, (0, 0), max(.8, 1.6*z*S)); ciz(K, 'm_yelken_deniz', kam, 1. if u > .55 else 0, merkez=m, ortu=.97, maske=M*(1-kis(dok*3.4)), bukum=dalgali(t, 2.6*v, 300, .7, gy=2.2*v) if v > 0 else None, kivilcim=0)
+        M = cv2.GaussianBlur(M, (0, 0), max(.8, 1.6*z*S)); ciz(K, 'm_yelken_deniz', kam, 1. if u > .55 else 0, merkez=m, ortu=.97, maske=M*float(1-sg(dok, .30, .55)), bukum=dalgali(t, 2.6*v, 300, .7, gy=2.2*v) if v > 0 else None, kivilcim=0)
     return K
 def halat(K, kam, P, g=17., a=1., lif=0., t=0., tohum=0, burgu=0., kalin=3.):
     """altın çizgiyle burgulu halat: P dünya noktaları, g yarı kalınlık. lif 0..1: ortasında tel tel atan lifler"""
