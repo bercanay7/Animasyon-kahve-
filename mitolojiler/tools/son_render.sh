@@ -9,4 +9,4 @@ P
 export D F PRESET=${PRESET:-ultrafast} CRF=${CRF:-12}
 xargs -P "$N" -L1 bash -c '[ -f "$D/p_$0.mp4" ] || { nice node mitolojiler/tools/film_render.js VIDEO "$D/y_$0.mp4" $1 $2 $F >> "$D/gunluk" 2>&1 && mv "$D/y_$0.mp4" "$D/p_$0.mp4"; }' < "$D/liste"
 cut -d' ' -f1 "$D/liste" | while read i; do echo "file 'p_$i.mp4'"; done > "$D/birlestir"
-ffmpeg -v error -y -f concat -safe 0 -i "$D/birlestir" -c copy "$D/film.mp4" && echo BITTI
+E=$(while read i _; do [ -f "$D/p_$i.mp4" ] || echo -n "$i "; done < "$D/liste"); [ -z "$E" ] && echo BITTI || { echo "EKSIK $E"; exit 1; }   # tek dosyaya birleştirilmez (8 GB, dakikalar): kodlama birlestir listesini okur

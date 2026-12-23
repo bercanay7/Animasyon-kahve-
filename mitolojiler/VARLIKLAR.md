@@ -198,3 +198,4 @@ Kaynak görseller depoda durmaz; yalnız kesilip işlenmiş parçalar. Met nesne
 | `mur`, `dud0`–`dud7` | Canova'nın Medusa'sının ağzından gravür ağızlar (`tools/agiz_gravur.py`), Met 204758 | CC0 |
 | Müzik ve bütün efektler | `audio/score.py`, `audio/motor.py`, `tools/acilis_ses.py`: kodla sentez, örnekleme yok | bizim |
 | Seslendirme | ElevenLabs "Emrullah"; ham ses depoda durmaz | hesabın ticari planı |
+| Karakter sesleri | ElevenLabs ses kitaplığı: kız "Ezgi - Cute", İzanami "Gamze - Warm Turkish Narrator" (eleven_v4); ham ses depoda durmaz | hesabın ticari planı; kitaplık koşulunu hesap sahibi doğrular |

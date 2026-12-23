@@ -161,7 +161,7 @@ def b6():
     [tick(x, .09, .5, .3) for x in np.arange(S('G11')+.3, S('G13')-.3, .9)]; [drop(x, .05, -.4) for x in (S('G12')-.5, S('G12')+1.3)]
     k = c['tKir']; snap(k+.05, .40); tahta(k+.05, .16, 700); zarfgur(c['tYak']-.05, .5, 900, 6000, .22, sekil=lambda x: np.exp(-x*4)*np.minimum(1, x*30)); alev_(c['tYak'], P('G6'), .08); vizz(c['tGiris'], 1.4, .10, 0, 100, 700)
     drone(['D2', 'Eb2'], P('G5')-.2, P('G6')+.1, .24); hiss(P('G5'), P('G6'), .014, voices=4); [zarfgur(P('G5')+x, .08, 1200, 5000, .026*min(1, (4.-x)/1.2), pan=rng.uniform(-.6, .6)) for x in np.sort(rng.uniform(0, 3.6, 26))]
-    lute(S('G16'), 'D4', .2, pan=-.5); lute(S('G16')+.6, 'F4', .18, pan=-.5); lute(S('G16')+1.2, 'A3', .2, pan=-.5); vizz(S('G17')+.2, 1.0, .14, .4); pat(c['tOtr']+.22, .4, 95); riser(S('G18')-.02, .9, .22)
+    lute(S('G16'), 'D4', .2, pan=-.5); lute(S('G16')+.6, 'F4', .18, pan=-.5); lute(S('G16')+1.2, 'A3', .2, pan=-.5); vizz(S('G17')+.2, 1.0, .14, .4); pat(c['tOtr']+.22, .4, 95); riser(S('G18')-.12, .9, .16)
     g = S('G18')-.05; quake(g, .42, 2.2); [timp(g+x, 'D2', v) for x, v in ((0, .5), (.5, .34), (1.0, .4))]; pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.34, att=.02, rel=.2, cutoff=2600, trem_=0) if False else pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.24, att=.02, rel=.2, cutoff=2200)
     zarfgur(P('G8')+.05, .5, 200, 1200, .08); makas(W('G19', 'kestim')+.25, .34); kagit(W('G19', 'kestim')+.45, .10, .2, .5); pizz(Se('G20')+.2, 'A2', .25)
 def b7():
