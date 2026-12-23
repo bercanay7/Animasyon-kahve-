@@ -291,3 +291,15 @@ Takvim iki günde bire çekildi; yalnız 7. gün ölçülüyor. Henüz yayına g
 - Shorts tahminleri (S6, S7 ve sonrası) Shorts'un kendi 48 saatine bağlı; uzun video ölçümünden ayrı, değişmedi.
 - Uyarı: iki günde bir yayında 7 günlük pencereler üst üste biner (bir videonun 7 gününde üç yeni video çıkar); kanal çizgisi dört günde bir yayınla kuruldu. İlk üç videonun 7. günü gelince çizginin hâlâ geçerli olup olmadığına bakılır.
 - Ş1 (şerit): 48 saatlik gösterim yerine 7 günlük gösterimle okunur; karar 25 Aralık.
+
+## Kırmızı Başlıklı Kız'dan altı Shorts (yayın günlerini kullanıcı seçer; yazıldı 23 Aralık 2026, yayından önce)
+Aynı film, aynı ses, aynı üslup; değişen yalnız açılış yöntemi ve konu. Ölçü: "İzlemeye devam eden" (48. saat). Karşılaştırma: Gılgamış "Yedi Ekmek" %60,5; Marcus (yanlış alıntı) kullanıcının sözüyle 2300 görüntüleme, kanalın en çok izlenen Shorts'u. Konu da değiştiği için tek fark yöntem değildir; yalnız sıralama ipucu sayılır.
+| # | Tahmin | Nasıl sınanır | Sonuç |
+|---|---|---|---|
+| KB1 | **Avcı yoktu** (bilinen sonu bozmak): %62. Marcus'la aynı yapı: herkesin bildiği şey yanlış. Altısının birincisi ya da ikincisi. | izlemeye devam eden | |
+| KB2 | **Medusa** (çocuk sorusu): %60. Ad çok tanınıyor, ilk karede yılanlar. Cevap 13. saniyede geldiği için ortalama izleme yüzdesi KB1'den düşük olabilir. | izlemeye devam eden; ortalama izleme % | |
+| KB3 | **Bu videoda hile var** (oyun): %55; ama tekrar izleme en yüksek burada, ortalama izleme yüzdesi altısının en yükseği. Risk: sesi kapalı izleyen kaydırır. | izlemeye devam eden; ortalama izleme % | |
+| KB4 | **Tuvaletim geldi** (beklenmedik söz): %58. Söz ilk iki saniyede; yorum/izlenme oranı altısının en yükseği. | izlemeye devam eden; yorum sayısı | |
+| KB5 | **Umut nerede** (emin olunan cevap): %54. İlk kare güzel ama durgun, kutu 5. saniyede açılıyor. | izlemeye devam eden | |
+| KB6 | **Gözleri kim oydu** (iki baskı): %56. Kanca sert, ama ardından gelen 1812 sayfası Almanca yazı: 3–9. saniye arasında düşüş. | izlemeye devam eden; 3–9. sn eğrisi | |
+
