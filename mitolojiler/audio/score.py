@@ -147,13 +147,13 @@ def b5():
         t += .21; i += 1
     [clinks(x, 2, .1, .16, rng.uniform(-.5, .5)) for x in (P('F2')+.6, S('F05')+.2, S('F05')+1.2, S('F06')+.4, S('F07')+.9)]; pat(P('F3')+.45, .5, 85)
     [bell(S('F09')+.1+i*.14, m, .035, .8) for i, m in enumerate(['D6', 'Eb6', 'F6', 'F#6', 'A6', 'Bb6', 'A6', 'F#6', 'F6', 'Eb6', 'D6'])]; [vizz(c[q]+.05, .5, .16, 0, 300, 2400) for q in ('tDon1', 'tDon2')]; [pat(c[q]+.52, .3, 100) for q in ('tDon1', 'tDon2')]
-    a = W('F12', 'saldırdı')-.5; zarfgur(a+.2, 1.9, 70, 1500, .26, 1.6, bus=HITS); quake(a+.6, .30, 1.5); pad(M('D3 A3 E4 B4'), S('F13'), c['tDon2']+.4, gain=.16, att=.5, rel=.5, cutoff=3000); hiss(c['tDon2']+.4, S('F14'), .08, voices=3); metal(S('F14')+.24, 930, .16, .5); metal(S('F14')+.25, 1090, .10, .4)
+    a = W('F12', 'saldırdı')-.5; zarfgur(a+.2, 1.9, 70, 1500, .20, 1.6, bus=HITS); quake(a+.6, .30, 1.5); pad(M('D3 A3 E4 B4'), S('F13'), c['tDon2']+.4, gain=.16, att=.5, rel=.5, cutoff=3000); hiss(c['tDon2']+.4, S('F14'), .042, voices=3); metal(S('F14')+.24, 930, .16, .5); metal(S('F14')+.25, 1090, .10, .4)
     # bir dakika: her şey durur
     drone(['D2'], S('F16')-.2, Pe('F4'), .16); vizz(c['tDon3']+.05, .7, .10); viol(S('F17')+.2, [('D4', 1.2), ('F4', 1.0), ('E4', 1.4), ('A3', 2.0)], .16); [bell(x, 'D5', .05, 2) for x in (c['tDon3']+.6,)]
     n0 = P('F5'); pad(M('D2 A2'), n0+.3, P('F6')+.1, gain=.16, att=1.4, rel=.6, cutoff=420); choir(M('D4 F4'), S('F21')+1.6, P('F6')+.2, gain=.16, att=1.4, rel=.8, vowel='u')
     lute_arp_(S('F22'), S('F23')-.1, ['D3 A3 D4 F4 A4', 'Bb2 F3 Bb3 D4 F4', 'G2 D3 G3 Bb3 D4', 'A2 E3 A3 C#4 E4'], .32, .17, 1.7); kagit(S('F22')+.2, .12, 0, .8); zarfgur(W('F22', 'duydu'), .9, 700, 3000, .05, pan=.5)
     drone(['D2', 'A2'], P('F7'), P('F8')+.2, .20); [(tahta(x, .34, 90), zarfgur(x, .4, 1200, 5000, .10, sekil=lambda q: np.exp(-q*6))) for x in (W('F23', 'iki')-.2, W('F23', 'kelimeyle')+.15)]; viol(S('F24')-.1, [('D4', .8), ('C4', .7), ('Bb3', 1.4)], .14)
-    kagit(P('F8')+.2, .08); d = c['tDam']; drop(d+.18, .26); zarfgur(d+.25, 1.2, 200, 1400, .06); viol(d+.5, [('F4', .9), ('E4', .8), ('D4', 1.6)], .10); vizz(S('F27')+.2, .8, .08); nabiz(P('F9'), P('G1')+.2, .22); drone(['A1'], P('F9'), P('G1')+.3, .15)
+    kagit(P('F8')+.2, .08); d = c['tDam']; drop(d+.18, .17); zarfgur(d+.25, 1.2, 200, 1400, .035); viol(d+.5, [('F4', .9), ('E4', .8), ('D4', 1.6)], .10); vizz(S('F27')+.2, .8, .08); nabiz(P('F9'), P('G1')+.2, .22); drone(['A1'], P('F9'), P('G1')+.3, .15)
 def b6():
     c = C_; drone(['A1', 'E2'], P('G1'), S('G04'), .16); arama(S('G01')+.1, S('G03')-.1, b=.5, v=.20); kagit(c['tKalk']+.1, .12, .3, .8); [bell(x, m, .06, 2) for x, m in ((c['tKalk']+.8, 'E5'), (c['tKalk']+1.2, 'F5'))]
     vizz(S('G05')-.05, .6, .20, .3, 700, 4000); [adim(S('G04')+i*.4, .10) for i in range(3)]
