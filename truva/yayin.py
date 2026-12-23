@@ -1,0 +1,83 @@
+"""zaman.json ve senaryo.json'dan yayin.md ve truva.tr.srt üretir. python3 yayin.py"""
+import json, os, re
+K = os.path.dirname(os.path.abspath(__file__)); Z = json.load(open(f'{K}/zaman.json')); S = {q['id']: q for q in json.load(open(f'{K}/senaryo.json'))}; D = Z['DURMA']
+vid = lambda t: t+sum(s for d, s in D if d < t-1e-6)
+sa = lambda t: f'{int(t//60)}:{int(t%60):02d}'
+BOL = [('A', 'Duydun mu?'), ('B', 'Üç isim'), ('C', 'Kumsaldaki at'), ('D', 'Rahip Laokoon'), ('E', 'Çobanların getirdiği adam'), ('F', 'Dönüşün bedeli'), ('G', 'Kralın sorusu'), ('H', 'Karşı adadan gelenler'), ('I', 'Eşikte dört kez'), ('J', 'Kassandra'), ('K', 'Korkmadan uyudukları gece'), ('L', 'Üçüncü isim'), ('M', 'Dört kez daha'), ('N', 'Sonu')]
+def srt():
+    L = []; AD = dict(L='LAOKOON: ', P='PRİAMOS: ', K='KASSANDRA: ', A='')
+    for i, c in Z['C'].items():
+        m = S[i]['metin'].split(); w = c['w']; assert len(m) == len(w), i; P = []; b = 0
+        for j, q in enumerate(m):
+            u = len(' '.join(m[b:j+1])); son = j == len(m)-1; kal = len(' '.join(m[j+1:]))
+            if son or (q[-1] in '.?!…' and u > 14) or (q[-1] in ',:' and u > 34 and kal > 12) or (u > 62 and kal > 14): P.append((b, j)); b = j+1
+        for n, (a, e) in enumerate(P):
+            x = ' '.join(m[a:e+1]); x = (AD[S[i]['kim']] if n == 0 else '')+x
+            if len(x) > 42: o = len(x)/2; k = min((abs(q.start()-o), q.start()) for q in re.finditer(' ', x))[1]; x = x[:k]+'\n'+x[k+1:]
+            L.append([vid(w[a][1]), vid(w[e][2]), x])
+    for t in Z['DEMIR']: L.append([t-.02, t+1.2, '[içeriden demir sesi]'])
+    L.sort(key=lambda q: q[0]); o = []
+    for i, (a, b, x) in enumerate(L):
+        n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(max(b+.25, a+1.0), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
+    open(f'{K}/truva.tr.srt', 'w').write('\n'.join(o)); return len(o)
+def ts(t): t = max(0, t); h, m = int(t//3600), int(t % 3600//60); s = t % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s-int(s))*1000)) % 1000:03d}'
+n = srt(); bol = '\n'.join(f"{'0:00' if h == 'A' else sa(vid(Z['SAHNE'][h]))} {a}" for h, a in BOL)
+open(f'{K}/yayin.md', 'w').write(f'''# Truva Atı: yayın paketi
+
+**Süre:** {sa(Z['VDUR'])} · **Altyazı:** `truva.tr.srt` ({n} satır)
+
+## Başlık
+**Truva Atı'nın İçinden Ses Geldi. Neden Durmadılar?**
+
+Yedek: "Truva Atı Kapıda Dört Kez Durdu" · "Truva'yı Yıkan Ses: Dört Kez Duydular, Yine de Çektiler"
+
+## Açıklama
+```
+Truva atı şehrin kapısında dört kez durdu. Dördünde de içinden demir sesi geldi. Dördünde de çektiler. Truvalılar aptal mıydı?
+
+Sonuna kadar izle, video bozuk değil.
+
+Bölümler
+{bol}
+
+Kaynaklar
+Vergilius, Aeneis, 2. kitap: 13-267, 403-406, 506-558
+Servius, Aeneis yorumu: 2.79 ve 2.136
+Lykophron, Aleksandra 344-347 · Apollodoros, Epitome 5.14-21
+
+Görüntüler
+Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 (CC0). Yakın planlar için büyütüldü ve canlandırıldı.
+Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502, Universitätsbibliothek Heidelberg (kamu malı). Baskıları onun yaptığı gibi mineye biz boyadık.
+Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
+Müzik ve efektler bu film için yapıldı. Seslendirme yapay ses.
+
+.
+.
+.
+İZLEDİKTEN SONRA OKUYUN (sonunu açık eder)
+Hikâyeyi Sinon'un anlatması ve itirafı bizim fikrimiz; Vergilius'ta o günü kurtulan Truvalı Aeneas anlatır.
+Çocukların her durmada şarkıya daha çabuk dönmesi, Kassandra'nın cümlesi, çamur ve bilekteki ip yarası bizden.
+Sözler Vergilius'tan, kısaltıp bugünün Türkçesiyle söyledik.
+Sinon ile Odysseus'un kuzen olduğunu Servius ve Lykophron yazar.
+"Gemiler nasıl gitti?" sorusunu destanda kimse sormaz. Bu açığı Servius yaklaşık 1600 yıl önce fark etmiş (2.136).
+Levhada adı SVNON, 1502 baskısında SYNON diye yazılı. 1502'nin gece resminde herkesin adı var, atın yanında meşaleyle duran gencin adı yok.
+Vergilius'a göre o gece yangını yayanlardan biri de Sinon'du. Anlatıcımız bunu söylemedi.
+```
+
+## Sabit yorum
+```
+Video bozuk değil, sonuna kadar izle. Hangi durmada fark ettin: 1, 2, 3, 4? (Sonunu yazma, yeni gelenler var.)
+```
+
+## Etiketler
+truva atı, truva, troya, truva savaşı, laokoon, kassandra, priamos, odysseus, aşil, mitoloji, yunan mitolojisi, vergilius, aeneis, mitoloji hikayeleri, zaman kuryesi
+
+## Yükleme adımları
+1. Videoyu yükle, başlığı ve açıklamayı yapıştır (gizli bölüm en altta kalsın).
+2. Küçük resim: `kapak/kapak.png`.
+3. Altyazılar → Türkçe → `truva.tr.srt` (otomatik altyazıyı silme, bunu "zamanlamalı" yükle).
+4. Kategori: Eğitim. Çocuklara özel değil. "Değiştirilmiş ya da yapay içerik": Evet (yapay ses ve canlandırma).
+5. Bitiş ekranı: son 12 saniye; solda önceki film, sağda abone ol.
+6. Yayınlayınca yorumu sabitle.
+''')
+print('altyazı', n, 'satır'); print(bol)

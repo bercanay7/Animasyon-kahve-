@@ -143,11 +143,18 @@ def font(ad, b):
     return FT[ad, b]
 @functools.lru_cache(200)
 def _serit(s, b, tohum):
-    f = font('serit', b*2); tw = f.getlength(s) if s else b*7; w, h = int(tw+b*2.6), int(b*3.3); im = np.zeros((h+b*3, w+b*3), np.uint8); r = np.random.default_rng(tohum); n = 24; X = np.linspace(b*1.2, w+b*1.2, n); d = b*.22*np.sin(np.linspace(.3, 3.6, n)+tohum); u = np.stack([X, b*1.5+d+r.normal(0, b*.02, n)], 1); a = np.stack([X[::-1], b*1.5+h-b*.2+d[::-1]+r.normal(0, b*.02, n)], 1); P = np.concatenate([u, a]).astype(np.int32)
-    cv2.fillPoly(im, [P], 255, cv2.LINE_AA); al = im.astype(f32)/255; L = Image.new('L', (im.shape[1], im.shape[0]), 0); ImageDraw.Draw(L).text((im.shape[1]/2, b*1.5+h*.47), s, font=f, fill=255, anchor='mm'); T = np.asarray(L).astype(f32)/255
-    mx = (np.arange(im.shape[1])[None]*np.ones((im.shape[0], 1))).astype(f32); T = cv2.remap(T, mx, (np.arange(im.shape[0])[:, None]*np.ones((1, im.shape[1]))-np.interp(np.arange(im.shape[1]), X, d)[None]).astype(f32), cv2.INTER_LINEAR)
-    k = cv2.GaussianBlur(al, (0, 0), b*.10); ic = np.clip((k-.55)*2.2, 0, 1); C = np.zeros((*im.shape, 3), f32)+np.array((.93, .95, .97), f32); C *= (.70+.30*ic)[..., None]; ku = cv2.morphologyEx(im, cv2.MORPH_GRADIENT, np.ones((max(3, b//9),)*2, np.uint8)).astype(f32)/255
-    C = C*(1-ku[..., None]*.75)+np.array((.10, .10, .16), f32)*ku[..., None]*.75; C = C*(1-T[..., None])+np.array((.07, .06, .12), f32)*T[..., None]; return np.dstack([C*al[..., None], al])
+    """gerçek levhanın şeritleri gibi: beyaz mine, üst ve alt kenarda altın kahve fırça, elle yazılmış koyu harfler (BGRA, çarpılmış)"""
+    o = 2 if b < 90 else 1; B = b*o; f = font('serit', B); r = np.random.default_rng(tohum*7+len(s)); ar = B*.13; G = [f.getlength(c) for c in s]; tw = sum(G)+ar*max(0, len(s)-1) if s else B*6.5; w, h = int(tw+B*1.9), int(B*1.62); pw, ph = w+int(B*.8), h+int(B*1.1); ox, oy = B*.4, B*.55; X = np.arange(pw, dtype=f32); u = np.clip((X-ox)/w, 0, 1); d = B*.10*np.sin(u*math.pi*1.15+.4+tohum)+B*.05*np.sin(u*9+tohum*2)
+    yy_ = np.arange(ph, dtype=f32)[:, None]-oy-d[None]; egik = (yy_/h-.5)*B*.42; sol = (X[None]-ox-B*.12+egik)/(B*.05); sag = (ox+w-B*.12-X[None]+egik*.6)/(B*.05); ust, alt = yy_/(B*.035), (h-yy_)/(B*.035); al = np.clip(np.minimum(np.minimum(sol, sag), np.minimum(ust, alt))+.5, 0, 1).astype(f32); v = yy_/h
+    n = cv2.resize(cv2.GaussianBlur(r.normal(size=(ph//int(B*.3+2)+4, pw//int(B*.3+2)+4)).astype(f32), (0, 0), 1), (pw, ph), interpolation=cv2.INTER_CUBIC); C = np.zeros((ph, pw, 3), f32)+np.array((.955, .955, .960), f32); g = np.clip(np.abs(v-.47)*2, 0, 1)**2.6; C *= (1-.20*g-.035*np.clip(n, -1.5, 1.5))[..., None]; C = C*(1-g[..., None]*.10)+np.array((.80, .70, .70), f32)*g[..., None]*.10
+    def fir(vm, k0, k1, kal):                          # kenardaki altın kahve fırça
+        kv = vm+.02*np.sin(u*7+tohum+vm*9); e = np.clip(1-np.abs(v-kv[None])/(kal*(.65+.5*np.clip(np.sin(np.clip((u-k0)/(k1-k0), 0, 1)*math.pi), 0, 1)**.6)[None]), 0, 1)*((u > k0) & (u < k1))[None]; return np.clip(e*3, 0, 1)*(.72+.16*np.clip(n, -1, 1))
+    for e in (fir(.075, .05, .985, .075), fir(.925, .015, .95, .080)): C = C*(1-e[..., None])+np.array((.33, .56, .72), f32)*e[..., None]*(1+.10*n[..., None])
+    L = Image.new('L', (pw, ph), 0); x = ox+(w-tw)/2
+    for c, q in zip(s, G):
+        k = Image.new('L', (int(q+B*.8), int(B*1.8)), 0); ImageDraw.Draw(k).text((B*.4, B*.9), c, font=f, fill=255, anchor='lm', stroke_width=max(1, int(B*.012))); k = k.rotate(float(r.normal(0, 1.6)), resample=Image.BICUBIC); i = int(np.clip(x+q/2, 0, pw-1)); L.paste(255, (int(x-B*.4), int(oy+d[i]+h*.505-B*.9+r.normal(0, B*.018))), k); x += q+ar
+    T = np.asarray(L).astype(f32)/255; T = T*(.93+.07*np.clip(n, -1.4, .9)); C = C*(1-T[..., None])+np.array((.115, .10, .105), f32)*T[..., None]; ku = np.clip(1-np.minimum(np.minimum(sol, sag), np.minimum(ust, alt))/2.2, 0, 1)*al; C *= (1-.45*ku)[..., None]; R = np.dstack([C*al[..., None], al])
+    return cv2.resize(R, (pw//o, ph//o), interpolation=cv2.INTER_AREA) if o > 1 else R
 def serit(F, s, x, y, b=44, ac=1., rot=0., a=1., tohum=0):
     """beyaz ad şeridi; x,y ekran pikseli (1080p), ac 0..1 soldan açılır"""
     if a <= 0 or ac <= 0: return F

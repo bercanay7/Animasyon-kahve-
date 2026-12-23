@@ -1,0 +1,70 @@
+# Truva Atı: yayın paketi
+
+**Süre:** 8:42 · **Altyazı:** `truva.tr.srt` (177 satır)
+
+## Başlık
+**Truva Atı'nın İçinden Ses Geldi. Neden Durmadılar?**
+
+Yedek: "Truva Atı Kapıda Dört Kez Durdu" · "Truva'yı Yıkan Ses: Dört Kez Duydular, Yine de Çektiler"
+
+## Açıklama
+```
+Truva atı şehrin kapısında dört kez durdu. Dördünde de içinden demir sesi geldi. Dördünde de çektiler. Truvalılar aptal mıydı?
+
+Sonuna kadar izle, video bozuk değil.
+
+Bölümler
+0:00 Duydun mu?
+0:19 Üç isim
+0:32 Kumsaldaki at
+1:12 Rahip Laokoon
+1:40 Çobanların getirdiği adam
+2:12 Dönüşün bedeli
+3:32 Kralın sorusu
+4:14 Karşı adadan gelenler
+4:50 Eşikte dört kez
+5:28 Kassandra
+5:45 Korkmadan uyudukları gece
+6:16 Üçüncü isim
+6:58 Dört kez daha
+7:45 Sonu
+
+Kaynaklar
+Vergilius, Aeneis, 2. kitap: 13-267, 403-406, 506-558
+Servius, Aeneis yorumu: 2.79 ve 2.136
+Lykophron, Aleksandra 344-347 · Apollodoros, Epitome 5.14-21
+
+Görüntüler
+Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 (CC0). Yakın planlar için büyütüldü ve canlandırıldı.
+Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502, Universitätsbibliothek Heidelberg (kamu malı). Baskıları onun yaptığı gibi mineye biz boyadık.
+Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
+Müzik ve efektler bu film için yapıldı. Seslendirme yapay ses.
+
+.
+.
+.
+İZLEDİKTEN SONRA OKUYUN (sonunu açık eder)
+Hikâyeyi Sinon'un anlatması ve itirafı bizim fikrimiz; Vergilius'ta o günü kurtulan Truvalı Aeneas anlatır.
+Çocukların her durmada şarkıya daha çabuk dönmesi, Kassandra'nın cümlesi, çamur ve bilekteki ip yarası bizden.
+Sözler Vergilius'tan, kısaltıp bugünün Türkçesiyle söyledik.
+Sinon ile Odysseus'un kuzen olduğunu Servius ve Lykophron yazar.
+"Gemiler nasıl gitti?" sorusunu destanda kimse sormaz. Bu açığı Servius yaklaşık 1600 yıl önce fark etmiş (2.136).
+Levhada adı SVNON, 1502 baskısında SYNON diye yazılı. 1502'nin gece resminde herkesin adı var, atın yanında meşaleyle duran gencin adı yok.
+Vergilius'a göre o gece yangını yayanlardan biri de Sinon'du. Anlatıcımız bunu söylemedi.
+```
+
+## Sabit yorum
+```
+Video bozuk değil, sonuna kadar izle. Hangi durmada fark ettin: 1, 2, 3, 4? (Sonunu yazma, yeni gelenler var.)
+```
+
+## Etiketler
+truva atı, truva, troya, truva savaşı, laokoon, kassandra, priamos, odysseus, aşil, mitoloji, yunan mitolojisi, vergilius, aeneis, mitoloji hikayeleri, zaman kuryesi
+
+## Yükleme adımları
+1. Videoyu yükle, başlığı ve açıklamayı yapıştır (gizli bölüm en altta kalsın).
+2. Küçük resim: `kapak/kapak.png`.
+3. Altyazılar → Türkçe → `truva.tr.srt` (otomatik altyazıyı silme, bunu "zamanlamalı" yükle).
+4. Kategori: Eğitim. Çocuklara özel değil. "Değiştirilmiş ya da yapay içerik": Evet (yapay ses ve canlandırma).
+5. Bitiş ekranı: son 12 saniye; solda önceki film, sağda abone ol.
+6. Yayınlayınca yorumu sabitle.

@@ -6,6 +6,8 @@
 
 **Renk dili:** Beyaz at ve yüzler karedeki en parlak şey. Gerçek olan siyah çizgi, beyaz ve renkli mine. **Uydurulan hikâye altın çizgi, koyu lacivert üstünde.** Şehir patlıcan moru üstüne altın çizgi, toprak koyu yeşil üstüne altın çizgi, deniz lavanta beyazı üstüne siyah çizgi, gök lacivertten turkuaza.
 
+**Not (altın masal seti):** `m_*` parçaları ve `masal.py` ayrı bir ekipte yapılıyor. Bu iş sana verildiyse yeniden başlatma: önce `masal.py`'ye ve `../parca/m_*` dosyalarına bak, yalnız eksik ya da zayıf olanı tamamla ve raporla.
+
 ## Ortam
 - Python: `/root/.venv-buyut/bin/python3` (cv2, numpy, scipy, skimage, PIL, torch, spandrel). Bu klasörden çalıştır: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film`.
 - Büyük dosyalar `/tmp/claude-0/s/168265060195/scratchpad/truva/` altında (aşağıda VERI). Depoya yalnız kod, `boya/*.json` ve `parca/` girer. **Commit ve push yapma**, merkez yapar. `motor.py`, `boya.py`, `cevir.py`, `kes.py` ortak: değiştirme; eksik gördüğünü kendi dosyana yaz ve raporda söyle.
