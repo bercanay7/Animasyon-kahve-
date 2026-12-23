@@ -9,7 +9,7 @@ Hepsi 1080×1920, 30 kare, altyazısı yakılı. Her biri tek başına anlaşıl
 | 3 | `4_bu_videoda_hile_var.mp4` | 43 sn | izleyiciyle oyun | Orfeus'un Hikâyesinde Bir Hile Var |
 | 4 | `2_tuvaletim_geldi.mp4` | 32 sn | kahramandan beklenmedik söz | Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? |
 | 5 | `5_umut_nerede.mp4` | 30 sn | izleyicinin emin olduğu cevap | Pandora'nın Kutusunda Umut Yok |
-| 6 | `6_gozleri_kim_oydu_v2.mp4` | 37 sn | iki baskıyı karşılaştırmak | Külkedisi'nde Gözleri Kim Oydu? |
+| 6 | `6_gozleri_kim_oydu_v3.mp4` | 37 sn | iki baskıyı karşılaştırmak | Külkedisi'nde Gözleri Kim Oydu? |
 
 **Sıra ve aralık:** 1 ve 4 aynı masal, bu yüzden aralarına iki başka konu girdi. Aralarında en az iki gün olsun; aynı filmden iki Shorts art arda günlerde çıkınca ikincisi hiç gösterilmemişti. Günleri sen seçersin. 1. Shorts filmden bir gün önce ya da aynı gün çıkarsa filme en çok o taşır.
 
