@@ -1,4 +1,4 @@
-"""156v'yi tam boy (4x) boyar, piramidini kurar: python k_boya.py tam | z | bak
+"""156v'yi tam boy (4x) boyar, piramidini kurar: python k_boya.py tam | z | bak | zbak
 tam: VERI/tahta/156v_mine.png + 156v_etiket.npy + piramit 156v · z: figürsüz 156v_z · bak: yalnız küçük resim (piramit kurmaz)"""
 import sys, os, time, numpy as np, cv2
 cv2.setNumThreads(1)
@@ -13,7 +13,7 @@ def doseme(b, bx=534, by=352):
     return O
 if __name__ == '__main__':
     k = sys.argv[1]
-    if k == 'z': from k_temiz import temiz_boya; b = temiz_boya(); ad = '156v_z'
+    if k[0] == 'z': from k_temiz import temiz_boya; b = temiz_boya(); ad = '156v_z'
     else: from k_rotus import cizgi; b = Boya(cizgi(), bolge('156v')); ad = '156v'
     O = doseme(b); cv2.imwrite(f'{VERI}/k156/{ad}_k.jpg', cv2.resize(O, (GB, GH), interpolation=cv2.INTER_AREA), [1, 92])
-    if k != 'bak': cv2.imwrite(f'{TAHTA}/{ad}_mine.png', O, [cv2.IMWRITE_PNG_COMPRESSION, 1]); np.save(f'{TAHTA}/{ad}_etiket.npy', b.etiket2.astype(np.int16)); piramit(ad, O)
+    if k in ('tam', 'z'): cv2.imwrite(f'{TAHTA}/{ad}_mine.png', O, [cv2.IMWRITE_PNG_COMPRESSION, 1]); np.save(f'{TAHTA}/{ad}_etiket.npy', b.etiket2.astype(np.int16)); piramit(ad, O)

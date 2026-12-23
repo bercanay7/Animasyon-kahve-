@@ -37,7 +37,7 @@ def at_basi(M):
     for i in range(12): y = 633+i*4.4; firca(M, [(394+r.uniform(-1, 1), y+3.0), (404, y+.2), (417, y-3.6), (436-.6*i+r.uniform(-3, 2), y-7.5)], .85*r.uniform(.9, 1.15), (.7, .2), n=50)      # toprağın taraması sürer
     sil(M, [(418, 646), (411, 656), (405, 669), (400, 684), (396, 699), (393, 710), (410, 716), (426, 708), (425, 675), (422, 658)])      # yelenin tepesi yeni başa bağlanır
     for q, w in (([(419, 645), (410.5, 656), (404.5, 669), (399.5, 684), (395, 700), (389, 714)], 1.7), ([(420, 650), (413, 662), (408, 676), (402, 692), (398, 706)], 1.0), ([(421, 655), (416, 667), (411, 681), (405, 697), (402, 712)], 1.1), ([(422, 662), (419, 673), (415, 686), (409, 701), (407, 714)], .9), ([(423, 672), (420, 684), (415, 697), (412, 712)], 1.1), ([(424, 684), (421, 695), (417, 706), (416, 716)], 1.0), ([(417, 652), (409, 665), (404, 680), (398, 697)], .7), ([(424, 694), (422, 703), (421, 714)], .9)): firca(M, q, w, (.8, .2), n=70)
-    q = cv2.imread(f'{TAHTA}/166r_4x.png', 0); A, t = at_matris(); T = np.array([[A[0, 0], A[0, 1], t[0]*4], [A[1, 0], A[1, 1], t[1]*4]], np.float64); w = cv2.warpAffine(cv2.GaussianBlur(q, (0, 0), .62), T, (M.shape[1], 900*4), flags=cv2.INTER_LINEAR, borderValue=255).astype(f32); w = np.clip((w-118)*1.95+20, 0, 255)
+    q = cv2.imread(f'{TAHTA}/166r_4x.png', 0); A, t = at_matris(); T = np.array([[A[0, 0], A[0, 1], t[0]*4], [A[1, 0], A[1, 1], t[1]*4]], np.float64); w = cv2.warpAffine(cv2.GaussianBlur(q, (0, 0), .62), T, (M.shape[1], 900*4), flags=cv2.INTER_LINEAR, borderValue=255).astype(f32); w = temizle(w.astype(np.uint8), .75, 132, 18, 30).astype(f32)
     P_ = at_cevir(BAS166); m = np.zeros((900*4, M.shape[1]), np.uint8); sil(m, P_, 255); ce = np.zeros_like(m); sil(ce, CELENK_AT, 255); m = np.minimum(m, 255-ce); a = m.astype(f32)/255; M[:900*4] = np.clip(M[:900*4]*(1-a)+w*a, 0, 255).astype(np.uint8)
     for q, w in (([(398.5, 654), (398, 672), (396, 690), (393.5, 706), (393, 722), (400, 727), (409, 733.5), (419, 737.5), (426, 751), (432, 764), (431, 778), (434, 791), (444, 803)], [1.0, 1.2, 1.5, 1.7, 1.8, 1.8, 1.7, 1.5, 1.4, 1.3, 1.3, 1.5, 1.6]), ([(396, 609), (393.5, 618), (393.5, 632), (396, 646), (398.5, 654)], 1.3), ([(402, 610), (408, 615), (413, 624), (417, 634), (420, 640)], 1.4), ([(485, 650), (487, 664), (488.5, 678), (491.5, 687), (492.5, 698), (491.5, 710), (489.5, 721), (486, 733), (482, 745), (482.5, 753), (485.5, 762), (486.5, 771), (483, 782), (482, 792), (477, 803), (466, 810), (456, 811), (447, 806)], [1.3, 1.5, 1.4, 1.2, 1.3, 1.4, 1.4, 1.3, 1.3, 1.6, 1.8, 1.8, 1.6, 1.7, 2.1, 2.3, 2.1, 1.6])): firca(M, at_cevir(q), w, (.5, .5), n=160)      # başın dış çizgisi
     sil(M, [(486, 650), (494, 647), (501, 650), (500, 672), (497, 690), (493, 708), (490, 722), (486, 714), (485, 694), (482, 672)]); sil(M, [(490, 722), (494, 716), (498, 722), (500, 732), (494, 744), (489, 752), (487, 742), (489, 732)])      # eski kolun izleri: arkadaki giysi
@@ -50,6 +50,37 @@ def tac(M):
     for i, (bx, by, tx, ty, w) in enumerate(TAC):
         firca(M, [(bx-w, by), (bx-w*.55, by-6), (tx-w*.75, ty+9), (tx, ty+2.2)], [1.6, 1.3, 1.3, 1.2], (.8, .8), n=50); firca(M, [(bx+w, by), (bx+w*.55, by-6), (tx+w*.75, ty+9), (tx, ty+2.2)], [1.6, 1.3, 1.3, 1.2], (.8, .8), n=50); cv2.circle(M, (int(tx*4), int(ty*4)), 9, 0, -1, cv2.LINE_AA); cv2.circle(M, (int(tx*4), int(ty*4)), 5, 255, -1, cv2.LINE_AA); firca(M, [(tx, ty+7), (tx+.3, ty+13)], .8, (.3, .1), n=20)
     firca(M, [(843, 986), (855, 981.5), (868, 980), (880, 983), (894, 987.5), (907, 989)], 1.9, (.7, .7), n=90); firca(M, [(844, 982), (855, 977.5), (868, 976.4), (881, 979), (895, 983.5), (907, 985)], .9, (.5, .5), n=90)
+TEKER = dict(c_teker_1=(321.5, 1356.5, 33., 51., .35), c_teker_2=(521.5, 1169., 25., 42.5, 1.45), c_teker_3=(62., 1353., 31., 49.5, 2.5))      # merkez, yarıçaplar, duruş açısı
+def teker_cizgi(P):
+    """birim çemberde (r=1) tekerlek yüzünün çizgileri: üç tahta, iki kuşak, çiviler, yuvarlak göbek. (nokta listesi, kalınlık) ; haç biçimi bilerek yok"""
+    t = np.linspace(0, 2*np.pi, 73); C = lambda r, x=0., y=0.: np.stack([x+r*np.cos(t), y+r*np.sin(t)], 1); o = [(C(1.), .052), (C(.90), .022)]
+    for x in (-.36, .33): h = np.sqrt(.90**2-x*x); o += [(np.array([(x, -h), (x+.012, -h*.4), (x-.008, h*.3), (x, h)]), .030)]
+    for y, e in ((-.56, .075), (.56, .075)):
+        for q in (y-e, y+e): h = np.sqrt(.90**2-q*q)-.10; o += [(np.array([(-h, q), (0, q+.01), (h, q)]), .024)]
+        h = np.sqrt(.90**2-(abs(y)+e)**2)-.10; o += [(np.array([(s_*h, y-e), (s_*(h+.03), y), (s_*h, y+e)]), .024) for s_ in (-1, 1)]; o += [(C(.026, x, y), .030) for x in (-.52, -.20, .17, .50)]
+    r = np.random.default_rng(3)
+    for x0, x1 in ((-.80, -.40), (-.31, .28), (.38, .80)):      # damar
+        for _ in range(7): x = r.uniform(x0, x1); h = np.sqrt(max(.01, .84**2-x*x)); a = r.uniform(-h, h*.4); b = min(h, a+r.uniform(.18, .55)); o += [(np.array([(x, a), (x+r.uniform(-.02, .02), (a+b)/2), (x, b)]), .012)]
+    return o, [(C(.255), .040), (C(.17), .026), (np.array([(-.075, -.07), (.075, -.07), (.075, .07), (-.075, .07), (-.075, -.07)]), .034)]
+def teker_yap(M, ad):
+    cx, cy, rx, ry, ac = TEKER[ad]; c, n = np.cos(ac), np.sin(ac); T = lambda q: np.stack([cx+rx*(q[:, 0]*c-q[:, 1]*n), cy+ry*(q[:, 0]*n+q[:, 1]*c)], 1); a = np.linspace(0, 2*np.pi, 73); D_ = lambda r: T(r*np.stack([np.cos(a), np.sin(a)], 1)); sil(M, D_(1.02)); A, G = teker_cizgi(None); o = np.sqrt(rx*ry)
+    for q, w in A: firca_ham(M, T(q), w*o)
+    sil(M, D_(.25))
+    for q, w in G: firca_ham(M, T(q), w*o)
+def firca_ham(M, P_, w, k=4):
+    """noktaları olduğu gibi birleştirir (eğri geçirmez), kalınlık sabit"""
+    cv2.polylines(M, [np.round(np.asarray(P_)*k*16).astype(np.int32)], False, 0, max(1, int(round(w*k))), cv2.LINE_AA, 4)
+def ek_cizgi(M):
+    """küçük onarımlar"""
+    sil(M, [(601, 668), (611, 664), (625, 660), (633, 664), (634, 672), (629, 684), (621, 694), (612, 700), (606, 700), (604, 690), (603, 678)])      # arkası dönük kız: açık sırt yerine yakalı giysi
+    firca(M, [(599, 662), (608, 667), (619, 666.5), (633, 659)], [1.3, 1.6, 1.6, 1.3], (.6, .6), n=70); firca(M, [(600, 665.5), (609, 670.5), (620, 670), (633, 663)], .7, (.6, .6), n=70)
+    for q, w in (([(618, 670), (616, 682), (612, 696), (610, 704)], 1.1), ([(611, 672), (608, 684), (606, 696)], .8), ([(625, 670), (624, 680), (619, 692)], .9), ([(630, 668), (629, 676), (625, 685)], .7), ([(605, 671), (604, 681)], .7)): firca(M, q, w, (.7, .1), n=60)
+    for q in ([(503, 706), (508, 711), (513, 716)], [(511, 703), (513, 710), (517, 717)], [(523, 704), (522, 711), (521, 718)], [(530, 708), (527, 714), (525, 720)], [(738, 612), (741, 607), (745, 603)], [(747, 611), (749, 606), (753, 603)], [(730, 611), (731, 605), (735, 601)]): firca(M, q, .7, (.6, .2), n=30)      # yaprak damarları
+def temizle(M, s=1.35, e=146, ak=110, ka=70):
+    """büyütmenin koyu lekelerde bıraktığı gri kırışığı dolu siyaha çevirir, küçük beyaz adacığı ve kırıntıyı atar, sınırı yumuşatır"""
+    b = (cv2.GaussianBlur(M, (0, 0), s) < e).astype(np.uint8); n, l, st, _ = cv2.connectedComponentsWithStats(1-b, connectivity=4); k = np.zeros(n, bool); k[1:] = st[1:, 4] < ak; b[k[l]] = 1; n, l, st, _ = cv2.connectedComponentsWithStats(b, connectivity=8); k = np.zeros(n, bool); k[1:] = st[1:, 4] < ka; b[k[l]] = 0
+    b = (cv2.GaussianBlur(b.astype(f32), (0, 0), 1.4) > .5).astype(f32); q = cv2.GaussianBlur(b, (0, 0), .7); return (255-255*np.clip((q-.5)*1.6+.5, 0, 1)).astype(np.uint8)
+INCE = [[(412, 636), (506, 636), (512, 700), (500, 760), (440, 760), (410, 720)], [(706, 1120), (812, 1112), (814, 1156), (770, 1196), (718, 1196), (706, 1160)], [(826, 1160), (880, 1160), (880, 1224), (826, 1224)], [(374, 0), (516, 0), (516, 40), (374, 40)], [(912, 530), (1024, 530), (1024, 568), (912, 568)], [(570, 1168), (780, 1168), (780, 1264), (570, 1264)], [(756, 918), (904, 918), (904, 972), (756, 972)], [(500, 890), (600, 940), (600, 1004), (500, 1004)], [(940, 580), (996, 580), (996, 660), (940, 660)]]
 TEMIZ_YER = [[(262, 905), (355, 890), (375, 960), (376, 1000), (350, 1030), (300, 1010), (270, 960)], [(385, 900), (445, 915), (447, 1000), (400, 1045), (385, 1020)], [(400, 512), (470, 515), (495, 556), (470, 580), (440, 570), (400, 562)], [(400, 205), (505, 210), (500, 500), (420, 500)], [(455, 750), (470, 760), (474, 850), (458, 850)], [(560, 1300), (660, 1310), (650, 1345), (560, 1350)], [(285, 1245), (420, 1262), (380, 1300), (320, 1290)]]
 def cizgi_yap():
     M = cv2.imread(f'{TAHTA}/164v_4x.png', 0); k = (M < 150).astype(np.uint8); n, lab, st, ce = cv2.connectedComponentsWithStats(k, connectivity=8); g = cv2.resize(np.load(f'{CALIS}/gok2.npy'), (M.shape[1], 640*2), interpolation=cv2.INTER_NEAREST); at = np.zeros(M.shape, np.uint8)
@@ -59,8 +90,8 @@ def cizgi_yap():
         x, y = int(ce[i][0]), int(ce[i][1])
         if st[i, 4] < 2600 and y < 1280 and g[min(y, 1279), x]: s.append(i)
         elif st[i, 4] < 500 and at[y, x]: s.append(i)
-    m = cv2.dilate(np.isin(lab, s).astype(np.uint8), np.ones((9, 9), np.uint8)); M[m > 0] = 255
-    at_basi(M); tac(M); cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
+    m = cv2.dilate(np.isin(lab, s).astype(np.uint8), np.ones((9, 9), np.uint8)); M[m > 0] = 255; k = np.zeros(M.shape, np.uint8); [sil(k, q, 255) for q in INCE]; k = cv2.GaussianBlur(k, (0, 0), 3)[..., None].astype(f32)[..., 0]/255; M = np.clip(temizle(M)*(1-k)+temizle(M, .8, 128, 22, 40)*k, 0, 255).astype(np.uint8)
+    at_basi(M); tac(M); ek_cizgi(M); [teker_yap(M, q) for q in TEKER]; cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
 _C = {}
 def cizgi():
     if 'L' not in _C: _C['L'] = cv2.imread(f'{CALIS}/cizgi4.png', 0) if os.path.exists(f'{CALIS}/cizgi4.png') else cizgi_yap()
@@ -70,7 +101,15 @@ def bolgeler(): return json.load(open(f'{BY.KOK}/boya/164v.json'))
 def etiket(yenile=False, B=None, L=None, ad='etiket2'):
     p = f'{CALIS}/{ad}.npy'
     if not yenile and os.path.exists(p): return np.load(p)
-    E = BY.etiketle('164v', B or bolgeler(), cizgi() if L is None else L).astype(np.int16); np.save(p, E); return E
+    B = B or bolgeler(); E = duzle(BY.etiketle('164v', B, cizgi() if L is None else L), B); np.save(p, E); return E
+def duzle(E, B, s=2.2):
+    """bölge sınırlarını yumuşatır: bulanık maskelerden en güçlüsü"""
+    import scipy.ndimage as nd
+    en, kim = np.full(E.shape, -1., f32), np.zeros(E.shape, np.int16); h, w = E.shape
+    for i, k in enumerate(nd.find_objects(E+1)):
+        if k is None: continue
+        g = .8 if i and B[i-1].get('kati') else s; p = 9; sl = (slice(max(0, k[0].start-p), min(h, k[0].stop+p)), slice(max(0, k[1].start-p), min(w, k[1].stop+p))); q = cv2.GaussianBlur((E[sl] == i).astype(f32), (0, 0), g, borderType=cv2.BORDER_REPLICATE); u = q > en[sl]; en[sl][u] = q[u]; kim[sl][u] = i
+    return kim
 def yon_alani(L4, s1=1.6, s2=7.):
     """1x yön alanı (cos2t, sin2t, güven): çizgilerin gittiği yön"""
     a = cv2.resize(L4, (L4.shape[1]//2, L4.shape[0]//2), interpolation=cv2.INTER_AREA).astype(f32)/255; a = cv2.GaussianBlur(a, (0, 0), 1.); gx, gy = cv2.Sobel(a, cv2.CV_32F, 1, 0), cv2.Sobel(a, cv2.CV_32F, 0, 1); J = [cv2.resize(q, (L4.shape[1]//4, L4.shape[0]//4), interpolation=cv2.INTER_AREA) for q in (gx*gx-gy*gy, 2*gx*gy, gx*gx+gy*gy)]

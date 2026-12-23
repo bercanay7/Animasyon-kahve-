@@ -9,7 +9,7 @@ from g166_yuz import YUZ
 from g166_temiz import UST, uzat, ust_tamam
 import boya as BY
 V = VERI; GG = f'{V}/g166'; KALAN = ('ficci', 'kazan'); N = 7
-def cizgi4(): return cv2.imread(f'{GG}/L4.png', 0)
+def cizgi4(): return cv2.imread(f'{GG}/L4d.png', 0)
 def bolgeler(): return json.load(open(f'{KOK}/boya/166r.json'))
 def z_ek(): return json.load(open(f'{KOK}/boya/166r_temiz.json'))['bolge']
 def secim(tur):
@@ -17,7 +17,12 @@ def secim(tur):
     if tur == '166r': return B
     ates = lambda b: b['sinif'] == 'ates' and 'alev' in (b.get('figur') or '')
     return [b for b in B if not b.get('figur') or b['figur'] in KALAN]+z_ek()+([b for b in B if ates(b)] if tur == 'a' else [])
-def etiket(B, L4): S = [dict(b, cokgen=[[p[0], p[1]+UST] for p in b['cokgen']]) for b in B]; L2 = cv2.resize(L4, (L4.shape[1]//2, L4.shape[0]//2), interpolation=cv2.INTER_AREA); E = BY.etiketle('', S, L4); return sahiplik(E, B, cizgi_ayir(L2)).astype(np.int16)
+def kati_kirp(E, S, pay=.9):
+    """kati bölgenin etiketi çokgeninin dışına taşmaz"""
+    for i, b in enumerate(S):
+        if b.get('kati'): m = np.zeros(E.shape, np.uint8); cv2.fillPoly(m, [np.round(np.array(b['cokgen'], f32)*2).astype(np.int32)], 1); r = int(round(2*pay)); E[(E == i+1) & (cv2.dilate(m, np.ones((2*r+1,)*2, np.uint8)) == 0)] = 0
+    return E
+def etiket(B, L4): S = [dict(b, cokgen=[[p[0], p[1]+UST] for p in b['cokgen']]) for b in B]; L2 = cv2.resize(L4, (L4.shape[1]//2, L4.shape[0]//2), interpolation=cv2.INTER_AREA); E = kati_kirp(BY.etiketle('', S, L4), S); return sahiplik(E, B, cizgi_ayir(L2)).astype(np.int16)
 def buyut_etiket(E, h, w):
     """etiketi yumuşak kenarla büyütür (bölge bölge, kırpımla)"""
     s = h/E.shape[0]; en = np.full((h, w), -1, f32); o = np.zeros((h, w), np.int32)

@@ -191,3 +191,21 @@ def sarma(alt, ust, r=60., tur=2.2, faz=0., egim=.32, n=140, r2=None):
 if __name__ == '__main__':
     import sys
     if sys.argv[1:] == ['bas']: _bas_uret(); print('y_yilan_ust, y_yilan_cene, y_yilan_dil')
+# ---------------------------------------------------------------- tuval üstünde (levha boyarken): motorun ekranına bağlı değil
+def koy_px(F, ad, x, y, en, aci, sy=1., ton=None):
+    """kesiği (mili x,y'ye) en px yarı boyun genişliğiyle tuvale basar"""
+    p = M.parca(ad); q = en/10.; d = p.d[0]
+    for c in p.d:
+        if c[0] >= q*.98: d = c
+    k, Rr, _ = d; m = q/k; c, n = math.cos(aci), math.sin(aci); A = np.array([[m*c, -m*sy*n, 0], [m*n, m*sy*c, 0]], np.float64); A[:, 2] = (x, y)-A[:, :2] @ ((p.mil[0]-p.x0)*k, (p.mil[1]-p.y0)*k); h, w = Rr.shape[:2]; C = A[:, :2] @ np.array([[0, w, 0, w], [0, 0, h, h]], np.float64)+A[:, 2:]; x0, y0, x1, y1 = max(0, int(C[0].min())-2), max(0, int(C[1].min())-2), min(F.shape[1], int(C[0].max())+3), min(F.shape[0], int(C[1].max())+3)
+    if x1-x0 < 2 or y1-y0 < 2: return
+    A[:, 2] -= (x0, y0); r = cv2.warpAffine(Rr, A, (x1-x0, y1-y0), flags=cv2.INTER_CUBIC if m > 1.2 else cv2.INTER_LINEAR).astype(f32)/255; f = F[y0:y1, x0:x1]; f *= 1-r[..., 3:4]; f += r[..., :3]*(1 if ton is None else np.asarray(ton, f32))
+def bas_px(F, x, y, en, aci, agiz=0., ayna=False, ton=None):
+    s = -1 if ayna else 1; ac = agiz*.42; c, n = math.cos(aci), math.sin(aci); mx, my = .75*en, .62*en*s; hx, hy = x+mx*c-my*n, y+mx*n+my*c; q = aci+ac*s; koy_px(F, 'y_yilan_cene', hx-(mx*math.cos(q)-my*math.sin(q)), hy-(mx*math.sin(q)+my*math.cos(q)), en, q, s, ton); koy_px(F, 'y_yilan_ust', x, y, en, aci-ac*.35*s, s, ton)
+def yilan_px(F, P, en0, en1, x0, y0, kat, renk='yesil', sirt=1, bas_=None, ibik=0., golge=.45, kuy=False, tohum=0):
+    """P: 1x noktalar (baştan kuyruğa), en0..en1 yarı genişlik (1x). bas_: (aci, agiz, ayna) ya da None"""
+    C = egri(P, 40); Q = (C-(x0, y0))*kat; Q, s = esit(Q, .9); u = s/s[-1]; w = (en0+(en1-en0)*u)*kat
+    if kuy: w = w*np.interp(u, [0, .55, .85, 1], [1, .88, .5, .10])
+    if ibik > 0: ibik_px(F, None, Q, w, sirt, n=7, boy=1.5*ibik, son=.42, tohum=tohum)
+    govde_px(F, None, Q, w, sirt, renk, 1., golge, gx=.9*kat, gy=1.6*kat)
+    if bas_: bas_px(F, Q[0, 0], Q[0, 1], w[0]*1.02, bas_[0], bas_[1], bas_[2])

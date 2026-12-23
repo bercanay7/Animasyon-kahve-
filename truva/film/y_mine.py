@@ -32,12 +32,16 @@ def alan(L4):
     from skimage.morphology import skeletonize
     m = L4 < 120; dt = cv2.distanceTransform(m.astype(np.uint8), cv2.DIST_L2, 5); sk = skeletonize(m); d, lab = cv2.distanceTransformWithLabels((~sk).astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); w = np.zeros(lab.max()+1, f32); w[lab[sk]] = dt[sk]; W = w[lab]
     return cv2.GaussianBlur(d, (0, 0), .8)/4, cv2.GaussianBlur(W, (0, 0), 2.)/4
-def yumusat(E, sig=1.9):
+AT_YON = [(350, 690, 78), (352, 740, 66), (345, 800, 58), (335, 860, 50), (322, 930, 52), (330, 990, 44), (380, 700, 74), (385, 760, 66), (392, 830, 58), (392, 890, 62), (410, 950, 62), (412, 1010, 50), (395, 1060, 38), (452, 940, 128), (462, 1000, 122), (452, 1060, 132), (472, 830, 102), (478, 890, 118), (515, 826, 28), (560, 806, 12), (610, 800, 22), (650, 830, 42), (680, 880, 64), (535, 990, 96), (560, 1040, 100), (515, 1050, 104), (622, 950, 96), (645, 1000, 92), (606, 1040, 82), (640, 1075, 76), (665, 1040, 84), (625, 1120, 104), (650, 1160, 100), (570, 1120, 78), (585, 1180, 76), (372, 1100, 42), (376, 1200, 30), (405, 1140, 60), (440, 1120, 138), (442, 1250, 150), (400, 640, 72), (430, 645, 84), (460, 642, 104), (370, 630, 78), (490, 640, 104), (715, 1010, 74), (745, 1060, 100), (712, 1110, 70), (380, 1370, 150), (470, 1370, 30), (550, 1245, 150), (670, 1255, 30)]
+def yon_alani(L, h, w, k=16):
+    """elle verilen tarama yönleri (x, y, derece) -> 2x açı alanı"""
+    A = np.array(L, f32); yy, xx = np.mgrid[0:h//k+2, 0:w//k+2].astype(f32); d = 1/((xx[..., None]*k/2-A[:, 0])**2+(yy[..., None]*k/2-A[:, 1])**2+60)**1.4; t = np.radians(A[:, 2])*2; c, s = (d*np.cos(t)).sum(-1), (d*np.sin(t)).sum(-1); n = np.hypot(c, s); f = lambda q: cv2.resize((q/n).astype(f32), None, fx=k, fy=k, interpolation=cv2.INTER_LINEAR)[k//2:k//2+h, k//2:k//2+w]; return .5*np.arctan2(f(s), f(c))
+def yumusat(E, sig=1.9, ozel={}):
     """etiket sınırındaki tırtığı giderir: bulanık oy çokluğu"""
     import scipy.ndimage as nd; h, w = E.shape; en = np.zeros((h, w), f32); O = np.zeros((h, w), np.int32); p = 9
     for i, k in enumerate(nd.find_objects(E+1)):
         if k is None: continue
-        sl = (slice(max(0, k[0].start-p), min(h, k[0].stop+p)), slice(max(0, k[1].start-p), min(w, k[1].stop+p))); g = cv2.GaussianBlur((E[sl] == i).astype(f32), (0, 0), sig); u = g > en[sl]; en[sl][u] = g[u]; O[sl][u] = i
+        sl = (slice(max(0, k[0].start-p), min(h, k[0].stop+p)), slice(max(0, k[1].start-p), min(w, k[1].stop+p))); g = cv2.GaussianBlur((E[sl] == i).astype(f32), (0, 0), ozel.get(i, sig)); u = g > en[sl]; en[sl][u] = g[u]; O[sl][u] = i
     return O
 class Tuval:
     def __init__(s, ad, L4=None, E=None, B=None, onbellek=None, tohum=1, zemin='yesil'):
@@ -49,7 +53,7 @@ class Tuval:
         if os.path.exists(p):
             z = np.load(p, allow_pickle=False)
             if str(z['im']) == im: return z['E'].astype(np.int32)
-        E = yumusat(boya.etiketle(ad, s.B, s.L)); np.savez_compressed(p, E=E.astype(np.int16), im=im); return E
+        E = yumusat(boya.etiketle(ad, s.B, s.L), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')}); np.savez_compressed(p, E=E.astype(np.int16), im=im); return E
     def _alan(s, ad):
         p = f'{IS}/{ad}_DW.npz'; im = str(int(s.L[::5, ::5].astype(np.int64).sum()))+str(int(s.L[1::7, 2::7].astype(np.int64).sum()))
         if os.path.exists(p):
@@ -92,25 +96,25 @@ class Tuval:
         if s.tar is not None: return s.tar
         r = np.random.default_rng(s.tohum+60); I = [i+1 for i, b in enumerate(s.B) if b['sinif'] == 'beyaz' and b.get('alt') != 'basortu']; h, w = s.E.shape; O = []
         if I:
-            m = np.isin(s.E, I); ys, xs = np.where(m); g = 1.35; X, Yy = np.meshgrid(np.arange(xs.min()/2, xs.max()/2, g*2.6), np.arange(ys.min()/2, ys.max()/2, g)); X = (X+(np.arange(X.shape[0])[:, None] % 3)*g*.87+r.normal(0, .5, X.shape)).ravel(); Yy = (Yy+r.normal(0, .22, Yy.shape)).ravel(); lut = cv2.GaussianBlur(np.cos(2*s.th), (0, 0), 9), cv2.GaussianBlur(np.sin(2*s.th), (0, 0), 9); th = .5*np.arctan2(lut[1], lut[0])
+            m = np.isin(s.E, I); ys, xs = np.where(m); g = 1.35; X, Yy = np.meshgrid(np.arange(xs.min()/2, xs.max()/2, g*2.6), np.arange(ys.min()/2, ys.max()/2, g)); X = (X+(np.arange(X.shape[0])[:, None] % 3)*g*.87+r.normal(0, .5, X.shape)).ravel(); Yy = (Yy+r.normal(0, .22, Yy.shape)).ravel(); ag = np.clip(s.TU-.15, 0, 1)*m+1e-4; lut = cv2.GaussianBlur(np.cos(2*s.th)*ag, (0, 0), 24), cv2.GaussianBlur(np.sin(2*s.th)*ag, (0, 0), 24); th = .5*np.arctan2(lut[1], lut[0]) if not getattr(s, 'yonler', None) else yon_alani(s.yonler, h, w)
             for x, y in zip(X, Yy):
                 xi, yi = int(x*2), int(y*2)
                 if not (0 <= xi < w and 0 <= yi < h) or not m[yi, xi]: continue
                 yo = s.Y[yi, xi]; ka = 1-np.clip((s.TU[yi, xi]-.24)/.24, 0, 1)
                 if ka < .15 or yo < .22: continue
-                for q in range(1 if yo < .52 else 2):
-                    P = [(x, y)]; a = th[yi, xi]+(.95 if q else 0); vx, vy = np.cos(a), np.sin(a)
-                    for _ in range(int(3+5*r.random()*min(1.4, yo*2))):
+                for q in range(1 if yo < .60 else 2):
+                    P = [(x, y)]; a = th[yi, xi]+(.62 if q else 0); vx, vy = np.cos(a), np.sin(a)
+                    for _ in range(int(4+8*r.random()*min(1.4, yo*2))):
                         px, py = P[-1]; px += vx*.9; py += vy*.9; i, j = int(px*2), int(py*2)
                         if not (0 <= i < w and 0 <= j < h) or not m[j, i]: break
-                        b = th[j, i]+(.95 if q else 0); c, n = np.cos(b), np.sin(b); sgn = 1 if c*vx+n*vy >= 0 else -1; vx, vy = c*sgn, n*sgn; P.append((px, py))
-                    if len(P) > 2: O.append((np.array(P, f32), float(ka*min(1, .35+yo))))
+                        b = th[j, i]+(.62 if q else 0); c, n = np.cos(b), np.sin(b); sgn = 1 if c*vx+n*vy >= 0 else -1; vx, vy = c*sgn, n*sgn; P.append((px, py))
+                    if len(P) > 2: O.append((np.array(P, f32), float(ka*min(1, .35+yo)*(.7 if q else 1.))))
         s.tar = O; return O
     def tarama(s, c):
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; M = np.zeros((h, w), np.uint8)
         for P, a in s.tarama_cizgi():
             if P[0, 0] < x0-9 or P[0, 0] > x0+w/kat+9 or P[0, 1] < y0-9 or P[0, 1] > y0+h/kat+9: continue
-            cv2.polylines(M, [np.round((P-(x0, y0))*kat*16).astype(np.int32)], False, int(255*a), max(1, int(round(.17*kat))), cv2.LINE_AA, 4)
+            cv2.polylines(M, [np.round((P-(x0, y0))*kat*16).astype(np.int32)], False, int(255*a), max(1, int(round(.13*kat))), cv2.LINE_AA, 4)
         return M.astype(f32)/255
     def altin_maske(s, x0, y0, h, w, kat):
         V = s.vuruslar(); o = (V[:, 0] > x0-4) & (V[:, 0] < x0+w/kat+4) & (V[:, 1] > y0-4) & (V[:, 1] < y0+h/kat+4); V = V[o]; M = np.zeros((h, w), np.uint8)
@@ -142,11 +146,11 @@ class Tuval:
     def renk(s, sn, alt, c, q):
         I, Y, L, n1, n2, n3, D, Wd, IC = [c[k] for k in ('I', 'Y', 'L', 'n1', 'n2', 'n3', 'D', 'Wd', 'IC')]; kon, yak = c['kon'], c['yakin']; cam = (1+.055*n1+.045*n2+.03*n3)[..., None]
         if sn in ('beyaz', 'ten'):
-            ten = sn == 'ten'; TU = c['TU']; duz = sg(TU, .22, .50) if alt != 'basortu' else 1.; g = np.clip(Y*(1.0 if ten else 1.12)-.04, 0, 1)*.74+np.exp(-IC/(1.5 if ten else 5.5))*(.34 if ten else .34)*np.clip(1.15-1.5*I, .15, 1); g = np.clip(g+.05*n1+.03*n2, 0, 1); T = lerp(R(.885, .868, .880), R(.47, .425, .45), g[..., None]); T = T*(1+.012*n3[..., None])
+            ten = sn == 'ten'; TU = c['TU']; duz = sg(TU, .32, .58)*(1-.85*sg(Y, .44, .66)) if alt != 'basortu' else 1.; g = np.clip(Y*(1.0 if ten else 1.12)-.04, 0, 1)*.74+np.exp(-IC/(1.5 if ten else 5.5))*(.34 if ten else .34)*np.clip(1.15-1.5*I, .15, 1); g = np.clip(g+.05*n1+.03*n2, 0, 1); T = lerp(R(.885, .868, .880), R(.47, .425, .45), g[..., None]); T = T*(1+.012*n3[..., None])
             if ten: y = np.clip(.20+.45*n2, 0, 1)*np.clip(1-g*1.5, 0, 1); T = T*lerp(R(1, 1, 1), R(.90, .905, .995), y[..., None]*.75)
             if ten: return lerp(T, SIYAH*1.05, (L(.48, .06)*.93)[..., None])
-            if alt != 'basortu': T = lerp(T, SIYAH*1.25, (s.tarama(c)*.62)[..., None])
-            li = L(.24, .105); return lerp(T, SIYAH*1.05, (li*lerp(.62, .95, np.maximum(kon, 0))*np.maximum(lerp(.12, 1., duz), kon*.55*np.exp(-IC/3.)))[..., None])
+            if alt != 'basortu': T = T*(1-.30*(1-duz)*sg(Y, .22, .62))[..., None]; T = lerp(T, SIYAH*1.6, (s.tarama(c)*.50)[..., None])
+            li = L(.24, .105); return lerp(T, SIYAH*1.05, (li*lerp(.62, .95, np.maximum(kon, 0))*np.maximum(lerp(.0, 1., duz), kon*.75*np.exp(-IC/2.6)))[..., None])
         if sn == 'deniz':
             g = np.clip(.30+.20*n1+.11*n2+.32*(Y-.32), 0, 1); T = lerp(R(.735, .680, .690), R(.455, .400, .420), g[..., None])*(1+.015*n3[..., None]); return lerp(T, SIYAH, (L(.40, .10)*.93)[..., None])
         if sn == 'serit':
@@ -196,7 +200,7 @@ class Tuval:
         T = cv2.remap(P, np.repeat((wx-b0)[None], h, 0).astype(f32), np.repeat((wy-a0)[:, None], w, 1).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32)/255; return lerp(T, SIYAH, (c['L'](.75, .05)*.95)[..., None])
     def yilan_taban(s, c): return uc(np.clip(.3+.6*c['I'], 0, 1), (R(.14, .12, .04), R(.42, .42, .10), R(.62, .66, .24)))
     def ek_boya(s, O, c):
-        import y_yuz; O = y_yuz.teller(O, s, c); return y_yuz.boya(O, s, c)
+        import y_yuz; O = y_yuz.teller(O, s, c); O = y_yuz.at_yuz(O, s, c); return y_yuz.boya(O, s, c)
     def toz(s, O, c):
         """camın içindeki ak tozlar, kıl çizikler, hafif parıltı"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; r = np.random.default_rng(int(s.tohum+77)); P = getattr(s, '_toz', None)
@@ -210,6 +214,37 @@ def gur_nokta(X, Y, olcek, tohum):
     k = (olcek, tohum)
     if k not in GUR: GUR[k] = np.pad(karo_gurultu(256, 1.6, tohum), ((0, 1), (0, 1)), 'wrap')
     a = GUR[k]; return a[(np.asarray(Y)/olcek*1.6 % 256).astype(int), (np.asarray(X)/olcek*1.6 % 256).astype(int)]
+# ---------------------------------------------------------------- 162v'ye özel: yılanlar ve şerit
+SERIT = [(23, 480), (18, 456), (15.5, 430), (18.5, 405), (26, 382), (29.5, 358), (25, 329)]
+def yilanlar(T, O, x0, y0, kat):
+    """levhadaki iki yılan. Üstte kalacak bölgeler (kol, saç, el) sonradan geri konur"""
+    import yilan as Y; ilk = O.copy(); h, w = O.shape[:2]; adlar = {b['ad']: i+1 for i, b in enumerate(T.B)}; k = dict(x0=x0, y0=y0, kat=kat)
+    Y.yilan_px(O, [(262, 616), (290, 615), (314, 605), (333, 586), (347, 560), (361, 533), (379, 512), (403, 490)], 6.0, 5.2, renk='yesil', sirt=-1, kuy=True, **k)
+    Y.yilan_px(O, [(146, 560), (163, 553), (183, 556), (196, 574), (206, 598), (222, 612), (250, 615)], 7.2, 6.0, renk='yesil', sirt=-1, **k)
+    Y.yilan_px(O, [(155, 487), (164, 503), (161, 526), (150, 545), (153, 562), (165, 580), (172, 600), (174, 624)], 7.6, 7.4, renk='yesil', sirt=-1, bas_=(np.pi+.05, .16, True), ibik=1., tohum=3, **k)
+    Y.yilan_px(O, [(193, 641), (186, 639), (178, 637)], 6.6, 6.4, renk='mavi', sirt=1, bas_=(.42, .12, False), ibik=0., tohum=5, **k)
+    Y.yilan_px(O, [(80, 572), (86, 594), (108, 606), (140, 613), (166, 627), (187, 648), (200, 674), (204, 700), (196, 722), (178, 739), (163, 753), (157, 772), (164, 791), (184, 812)], 7.8, 6.4, renk='mavi', sirt=-1, kuy=True, **k)
+    ust = ['l_kol', 'l_onkol', 'l_bilek', 'l_sac2', 'l_sakal', 'l_kusak', 'o1_kol', 'o1_sac', 'o1_yuz', 'o1_onkol']; m = T.al((np.isin(T.E, [adlar[a] for a in ust if a in adlar])*255).astype(np.uint8), x0, y0, h, w, kat, 2).astype(f32)/255; m = np.clip((cv2.GaussianBlur(m, (0, 0), .5*kat)-.22)*3.2, 0, 1)[..., None]; return O*(1-m)+ilk*m
+def tuval162(yilan=True):
+    import y_bolge, y_duzelt
+    L = y_duzelt.duzelt(boya.cizgi4('162v'), y_duzelt.ORTAK); T = Tuval('162v', L4=L, B=y_bolge.tam(), onbellek='tam'); T.yonler = AT_YON; return T
+def pencere162(T, x0, y0, x1, y1, kat, yilan=True, serit=True):
+    p = 9; O = T.pencere(x0-p, y0-p, x1+p, y1+p, kat); c = dict(kat=kat, x0=x0-p, y0=y0-p, h=O.shape[0], w=O.shape[1])
+    if serit: import y_yuz; O = y_yuz.yol_serit(O, c, SERIT, 14.6, 'LOOCOON', 15.5, pay=(.05, .05))
+    if yilan: O = yilanlar(T, O, x0-p, y0-p, kat)
+    q = int(round(p*kat)); h, w = int(round((y1-y0)*kat)), int(round((x1-x0)*kat)); return np.clip(O[q:q+h, q:q+w], 0, 1)
+def parcali(ad, kur, pen, W, H, kat=4, kare=260, sure=50.):
+    """bütün levhayı kareler halinde boyar; süre dolunca durur, yeniden çağrılınca kaldığı yerden sürer -> tahta/AD_mine.npy (memmap)"""
+    t = time.time(); yol = f'{IS}/{ad}_boya.npy'; dr = f'{IS}/{ad}_boya.json'; D = json.load(open(dr)) if os.path.exists(dr) else []; A = np.lib.format.open_memmap(yol, 'r+' if os.path.exists(yol) and D else 'w+', np.uint8, (H*kat, W*kat, 3)); K = [(x, y) for y in range(0, H, kare) for x in range(0, W, kare)]; T = None
+    for x, y in K:
+        if [x, y] in D: continue
+        if time.time()-t > sure: break
+        T = T or kur(); x1, y1 = min(W, x+kare), min(H, y+kare); im = pen(T, x, y, x1, y1, kat); A[y*kat:y1*kat, x*kat:x1*kat] = (im*255+.5).astype(np.uint8); D.append([x, y]); json.dump(D, open(dr, 'w'))
+    A.flush(); print(ad, len(D), '/', len(K), f'{time.time()-t:.0f}s'); return len(D) == len(K)
 if __name__ == '__main__':
     k, ad = sys.argv[1:3]; t = time.time()
     if k == 'dene': T = Tuval(ad); print(f'kuruldu {time.time()-t:.1f}s'); v = list(map(float, sys.argv[3:])); im = T.pencere(*v[:4], kat=v[4] if len(v) > 4 else 4); o = f'{IS}/m.png'; cv2.imwrite(o, (im*255+.5).astype(np.uint8)); print(o, im.shape, f'{time.time()-t:.1f}s')
+    elif k == 'dene162': T = tuval162(); print(f'kuruldu {time.time()-t:.1f}s'); v = list(map(float, sys.argv[3:7])); im = pencere162(T, *v, kat=float(sys.argv[7])); cv2.imwrite(sys.argv[8], (im*255+.5).astype(np.uint8), [1, 92]); print(im.shape, f'{time.time()-t:.1f}s')
+    elif k == 'boya' and ad == '162v': parcali('162v', tuval162, pencere162, 1069, 1405)
+    elif k == 'bitir':
+        A = np.load(f'{IS}/{ad}_boya.npy', mmap_mode='r'); boya.piramit(ad, np.array(A)); print('piramit', ad, f'{time.time()-t:.0f}s')

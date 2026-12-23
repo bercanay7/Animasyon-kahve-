@@ -68,15 +68,16 @@ class Tuval:
     def vuruslar(s):
         """her kumaş, kaya, yaprak bölgesi için altın dokunuşlar: x, y, yarı boy, yarı en, açı, değer (birim: 1x)"""
         if s.vur is not None: return s.vur
-        r = np.random.default_rng(s.tohum+50); V = []; h, w = s.E.shape; import scipy.ndimage as nd
+        V = []; h, w = s.E.shape; import scipy.ndimage as nd
         kutu = nd.find_objects(s.E+1); A = {}
         for i, k in enumerate(kutu):
             if k is None: continue
             b = s.B[i-1] if i else dict(sinif=s.zemin, ad='zemin'); sn, alt = b['sinif'], b.get('alt', ''); q = dict(lacivert=(.44, 1., 1.), kahve=(.36, 1.15, 1.), bordo=(.46, .95, 1.), turkuaz=(.52, .9, 1.), koyu=(.55, .7, 1.), zeytin=(.44, 1., 1.), tas=(.38, 1.1, 1.), cati=(.42, 1., 1.), sac=(.34, 1.1, .8), ates=(.62, .9, 1.)).get(sn)
             if sn == 'yesil': q = dict(dag=(.50, .75, 1.1), agac=(.46, .75, .8), kiyi=(.50, .7, 1.), bitki=(.40, .95, .9)).get(alt)
             if sn == 'tas' and alt == 'kaya': q = (.36, 1.1, 1.15)
+            r = np.random.default_rng(sum(ord(z)*(j_*7+1) for j_, z in enumerate(b['ad']))+50)
             if q is None or alt in ('yilan', 'kor', 'yaprak') or sn == 'sac': continue
-            g0, guc, boy = q; guc *= b.get('altin', 1.); g0 -= (b.get('altin', 1.)-1)*.25; su, sv = 2.35*boy, 1.42*boy; y0, y1, x0, x1 = k[0].start/2, k[0].stop/2, k[1].start/2, k[1].stop/2; m = s.E[k] == i; t2 = s.th[k][m]*2; t0 = .5*np.arctan2(np.sin(t2).mean(), np.cos(t2).mean()); cx, cy = (x0+x1)/2, (y0+y1)/2; rr = np.hypot(x1-x0, y1-y0)/2+3; c, n_ = np.cos(t0), np.sin(t0)
+            g0, guc, boy = q; guc *= b.get('altin', 1.); g0 -= (b.get('altin', 1.)-1)*.25; su, sv = 2.75*boy, 1.16*boy; y0, y1, x0, x1 = k[0].start/2, k[0].stop/2, k[1].start/2, k[1].stop/2; m = s.E[k] == i; t2 = s.th[k][m]*2; t0 = .5*np.arctan2(np.sin(t2).mean(), np.cos(t2).mean()); cx, cy = (x0+x1)/2, (y0+y1)/2; rr = np.hypot(x1-x0, y1-y0)/2+3; c, n_ = np.cos(t0), np.sin(t0)
             U, Vv = np.meshgrid(np.arange(-rr, rr, su), np.arange(-rr, rr, sv)); U = U+(np.arange(U.shape[0])[:, None] % 2)*su/2; U = U+r.normal(0, su*.17, U.shape); Vv = Vv+r.normal(0, sv*.17, U.shape); X, Y = cx+U*c-Vv*n_, cy+U*n_+Vv*c; X, Y = X.ravel(), Y.ravel(); xi, yi = np.round(X*2).astype(int), np.round(Y*2).astype(int); o = (xi >= 0) & (yi >= 0) & (xi < w) & (yi < h); X, Y, xi, yi = X[o], Y[o], xi[o], yi[o]; o = s.E[yi, xi] == i; X, Y, xi, yi = X[o], Y[o], xi[o], yi[o]
             g = s.I[yi, xi]*(1+.16*np.clip(gur_nokta(X, Y, 14., 91), -2, 2))+r.normal(0, .035, len(X)); v = np.clip((g-g0)/(1-g0)*1.55*guc, 0, 1.15); o = v > .06; X, Y, v, xi, yi = X[o], Y[o], v[o], xi[o], yi[o]; th = s.th[yi, xi]; dd = np.angle(np.exp(2j*(th-t0)))/2; th = t0+dd*.85+r.normal(0, .07, len(X)); lu = su*.5*(.34+.92*v)*r.uniform(.85, 1.15, len(X)); lv = sv*.5*(.42+.80*v)*r.uniform(.85, 1.12, len(X)); V.append(np.stack([X, Y, lu, lv, th, v], 1))
         s.vur = np.concatenate(V).astype(f32) if V else np.zeros((0, 6), f32); return s.vur
@@ -250,3 +251,6 @@ def tuval(z=False):
 if __name__ == '__main__':
     k = sys.argv[1]; t = time.time()
     if k == 'dene': T = tuval(); print(f'kuruldu {time.time()-t:.1f}s'); v = list(map(float, sys.argv[2:7])); im = T.pencere(*v[:4], kat=v[4]); cv2.imwrite(sys.argv[7], (im*255+.5).astype(np.uint8), [1, 92]); print(sys.argv[7], im.shape, f'{time.time()-t:.1f}s')
+    if k == 'cok':      # cok "x0,y0,x1,y1,kat,cikti" ...
+        T = tuval()
+        for q in sys.argv[2:]: v = q.split(','); im = T.pencere(*map(float, v[:4]), kat=float(v[4])); cv2.imwrite(f'{IS}/{v[5]}.jpg', (im*255+.5).astype(np.uint8), [1, 92]); print(v[5], im.shape, f'{time.time()-t:.1f}s', flush=True)

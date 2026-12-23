@@ -1,11 +1,12 @@
 # Sahne yapma rehberi
 
-Önce `REHBER.md` (dünya, renk dili, motor), sonra `../senaryo.md`, `../cekim_plani.md`, sonra örnek sahne `s_B.py`. Kullanılacak parçaların listesi: `KATALOG.md`.
+Önce `REHBER.md` (dünya, renk dili, motor), sonra `../senaryo.md`, `../cekim_plani.md`, sonra örnek sahne `s_B.py`. Kullanılacak parçaların listesi: `KATALOG.md`. Sahnenin vuruşları ve imza anı: `SAHNELER.md`. Hazır küçük hareketler (nefes, eğilme, hazırlıklı geçiş, halat, toz, ses halkası, sarsıntı): `oyun.py`.
 
 ## Dosya
 - Her sahne `s_X.py`; tek zorunlu işlev `kare(t, don=None)` → 1080p uint8 BGR kare (motor BOY ortam değişkeniyle küçük çizer, koda sabit piksel yazma; `S`, `W`, `H` kullan, ekran konumlarını 1080p birimiyle ver).
 - `t` hikâye zamanıdır. **Bütün anlar söze bağlanır:** `A('E05@yalan')`, `A('E05$')`, `A('F07@Benim',-.1)`. Elle saniye yazma: gerçek seslendirme gelince zamanlar kayacak. Söz aralarını `A(..)+.4` gibi küçük eklerle kullan; bir sonraki sözün önüne taşma ihtimalini `min()` ile kapat.
-- `don`: görüntü donmuşken 0..1. Donmada `t` sabittir, yani kare kendiliğinden donar; el salınımı, toz, ışık, film greni dahil HİÇBİR ŞEY oynamaz (bitir()'in ikinci sayısı da `int(t*30)` olduğu için durur). Yalnız söylenen değişiklik: genç adamın gözü bize dönüktür (`if don is not None`).
+- `don`: görüntü donmuşken 0..1. Donmada `t` sabittir, yani kare kendiliğinden donar; el salınımı, toz, ışık, film greni dahil HİÇBİR ŞEY oynamaz (bitir()'in ikinci sayısı da `int(t*30)` olduğu için durur). İki istisna, ikisi de genç adamda: (1) `don is not None` olduğu ilk kareden itibaren gözü BİZE dönüktür; (2) donmanın ortasında bir kez, çabucak göz kırpar: `kirp = max(0, 1-abs(don-.55)/.09)`. Bütün dünya donmuşken yalnız o yaşıyordur. İzleyici ilk seferde fark etmez; M sahnesi bu kareleri büyütüp gösterecek.
+- Donma yapan sahne (E, F, H, K) modülünde `DON_YUZ = (x, y, en)` verir: donmuş karede genç adamın yüz merkezinin 1080p ekran yeri ve yüz genişliği. Yüz en az 60 px geniş, gözleri seçilir, kadrajın dış dörtte birinde ya da kalabalığın içinde olsun; ışıkla ya da renkle gösterilmesin. Kare 3240 satırda (`BOY=3240`) da doğru çizilmeli, çünkü M onu üç kat büyütür.
 - Kare hızlı çizilsin: 1080p'de tek iş parçacığında en çok 1,3 sn. Büyük şeyleri `functools.lru_cache` ile bir kez hazırla. Rastgelelik tohumlu olsun: aynı t her zaman aynı kare.
 - Deneme: `BOY=540 python film.py kareler 45.2 46 47.5 -o x.jpg` (video zamanı), `BOY=540 python film.py serit A 45 47 16` hareket denetimi, `BOY=540 python film.py parca 45 55 x.mp4`.
 

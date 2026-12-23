@@ -55,7 +55,8 @@ def bakisi(i, t, hedef):
     """i. adamın hedefe bakışı (-1..1). hedef: 'dinle' | 'biz' | 'suclu' | 'kapak' | adam adı | (x,y)"""
     ad, x, y, *_ = ADAM[i]
     if hedef == 'biz': return (-.06 if x > 960 else .06), .04
-    if hedef == 'dinle': e = ADAM[i][6]; n = math.floor(t*.55+e); r = np.random.default_rng(int(n*13+i*101)); return ((-.80, -.80), (.80, -.75), (.15, -1.), (-.6, -.5), (.65, -.45))[int(r.integers(5))]      # dışarıyı dinler
+    if hedef == 'dinle':      # dışarıyı dinler: gözler yukarıda ve dışa dönük; arada bir yer değiştirir
+        e = ADAM[i][6]; n = math.floor(t*.42+e); r = np.random.default_rng(int(n*13+i*101)); d = -1. if x < 985 else 1.; return ((d*.85, -.75), (d*.55, -1.), (d*.95, -.45), (d*.7, -.9))[int(r.integers(4))]
     if hedef == ad: return .05, .75      # kendi önüne
     p = KM if hedef == 'kapak' else (ADAM[SIRA[hedef]][1], ADAM[SIRA[hedef]][2]+20) if isinstance(hedef, str) else hedef; dx, dy = (p[0]-x)/170, (p[1]-y)/250; r = max(1., math.hypot(dx, dy)); return kis(dx/r*1.06, -1, 1), kis(dy/r, -1, 1)
 def goz_durumu(i, t, olay, ses):
@@ -78,7 +79,7 @@ def _koy(F, ad, kam, q, x, y, sc, rot, isikci, arka=1., gol=.55, mil=None, ozel=
     I = ozel(px, py, o, s) if ozel else (o[..., None]*SOG*(1.25+.55*ten[..., None])+s[..., None]*SIC*1.12)*(em*ten+(1-ten))[..., None]*arka
     if gol: f *= 1-gol*cv2.GaussianBlur(al[..., 0], (0, 0), 14*zs)[..., None]
     f *= 1-al; f += r[..., :3]*np.minimum(I, 1.25)
-def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(960., 540., 1.), salla=1., goz_isik=.60, karanlik=0., pala=True):
+def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(960., 540., 1.), salla=1., goz_isik=.70, karanlik=0., pala=True):
     """olay: [(zaman, hedef)..]; ses: demir sesinin zamanı (kılıç kapağa düşer, suçlu donar). isik: aralıktan sızan ışığın gücü. aci: ışık perdesinin yatıklığı (radyan; None: at yürürken kendisi gezer). serit: perdenin gücü.
     karanlik: 0..1, 1'de yalnız gözler kalır. salla: tekerlek sallantısı (durunca 0'a indir). goz_isik: karanlıkta göz akının parlaklığı."""
     if aci is None: aci = .52*math.sin(t*.62-.9)+.10*gur(t, 3, .8)
@@ -98,7 +99,7 @@ def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(
         x, y, sc, rot = _yer(i, t, salla); (bx, by), kp, bas = goz_durumu(i, t, olay, ses); arka = .30 if ad == 'kaptan' else .70+.30*min(1, qd/.06); u = 1e9
         if ses is not None and ad == 'suclu' and t > ses: u = t-ses; y -= 8*math.exp(-u*5)*math.sin(min(u, .4)*7.8); rot += .02*M.yay(u, 3., 6.)
         if ad in GOVDE: gx_, gy_, gs = GOVDE[ad]; _koy(F, 'b_'+ad, kam, qd-.004, x+gx_-(x-x_)*.4, y+gy_-(y-y_)*.5, gs/3, (rot-r_)*.35, isikci, arka)
-        x += bas*7; rot += bas*.035; _koy(F, ad, kam, qd, x, y, sc, rot, isikci, arka); kx, ky, kz = cevrim(kam, qd); zs = kz*S; g = sc*zs; j = parca(ad)[1]; R = np.array([[math.cos(rot), -math.sin(rot)], [math.sin(rot), math.cos(rot)]])*g
+        x += bas*11; rot += bas*.045; _koy(F, ad, kam, qd, x, y, sc, rot, isikci, arka); kx, ky, kz = cevrim(kam, qd); zs = kz*S; g = sc*zs; j = parca(ad)[1]; R = np.array([[math.cos(rot), -math.sin(rot)], [math.sin(rot), math.cos(rot)]])*g
         for ex, ey, en, er in j['goz']:
             p = R @ (ex-j['mil'][0], ey-j['mil'][1])+((x-kx)*zs+W/2, (y-ky)*zs+H/2); e = en*1.30*g; ss = 3 if e < 110 else 2 if e < 260 else 1; rr = int(e*1.0)+3; X0, Y0 = int(p[0])-rr, int(p[1])-rr; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0+2*rr), min(H, Y0+2*rr)
             if a1 <= a0 or b1 <= b0: continue

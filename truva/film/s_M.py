@@ -1,0 +1,72 @@
+"""M: atın böğründe dört küçük levha; film geri sarar; dört donma, dördünde de bize bakan (ve göz kırpan) genç adam; kapak aralık; gemilerin sorusu; "Aptal mıydın?".
+Küçük levha dolduğunda kareyi tam kaplar (62x34,9 birim, z=31), yani geri sarma levhanın İÇİNDE oynar. Malzeme: gerisar.py."""
+from motor import *
+from zaman import A, Z, DURMA
+import oyun as O, at_goz, portre, glob, json
+L = lambda: levha('levha'); R = list(Z['TEKRAR'].values()); G = f'{VERI}/gerisar'; HARF = 'EFHK'
+EN, BO = 62., 34.875; ZT = 1920/EN; KUTU = [(1966., 2744.), (2035., 2729.), (2104., 2724.), (2173., 2729.)]                    # dört levhanın ortası: böğrün kavisine dizili (2x2 dizilişte aradaki boşluk haç gibi okunuyordu)
+T0 = Z['SAHNE']['M']; tSen, tBu = A('M01@Sen'), A('M02'); tDort = A('M02@dört'); tSar = A('M02$')+.12; tM4, tM5 = A('M04'), A('M05'); tM6 = A('M06'); tGem = A('M06@Gemiler'); tM7, tM8, tM9 = A('M07'), A('M08'), A('M09'); tN = Z['SAHNE']['N']
+# ---------- malzeme (yoksa sahte kare: sahneler bitmeden de denenebilsin)
+@functools.lru_cache(40)
+def resim(p, en=None):
+    im = cv2.imread(p)
+    if im is None: return None
+    if en and im.shape[1] != en: im = cv2.resize(im, (en, en*9//16), interpolation=cv2.INTER_AREA)
+    return im.astype(f32)*f32(1/255)
+@functools.lru_cache(1)
+def yuzler(): return [json.load(open(f'{G}/buyuk/{h}.json'))['yuz'] if os.path.exists(f'{G}/buyuk/{h}.json') else (960., 540., 200.) for h in HARF]
+@functools.lru_cache(1)
+def kucukler(): Q = sorted(glob.glob(f'{G}/kucuk/*.jpg')); return [(float(os.path.basename(q)[:-4]), q) for q in Q]
+def sahte(i): return resim(f'{VERI}/gerisar_sahte_{i%4}.jpg')
+def donmus(i, d, en=None):                             # don 0..1 -> en yakın göz kırpma anı
+    a = min((0, 46, 50, 55, 60, 64), key=lambda v: abs(v-100*d)) if .44 < d < .66 else 0; r = resim(f'{G}/buyuk/{HARF[i]}_{a:02d}.jpg', en); return r if r is not None else sahte(i)
+def icerik(i, t):
+    """i. levhada o an ne var. -> (resim BGR, yakınlaşma (cx,cy,s) | None)"""
+    r = R[i]
+    if t < r['s']:
+        if i == 0 and t > tSar and kucukler():         # geri sarma: hızlanıp duran ters akış
+            u = kis((t-tSar)/max(.1, r['s']-tSar)); K_ = kucukler(); v0, v1 = K_[-1][0], K_[0][0]; v = v0+(v1-v0)*(u*u*(3-2*u)); q = min(K_, key=lambda a: abs(a[0]-v))[1]; return resim(q), None
+        return donmus(i, 0, 960), None
+    if t < r['e']: n = round((r['e']-t)*30); q = resim(f'{G}/tam/{HARF[i]}_{n:03d}.jpg'); return (q if q is not None else donmus(i, 0, 1920)), None
+    x, y, w = yuzler()[i]; u = io((t-r['demir']-.02)/max(.3, r['son']-r['demir']+.15)); s = 1+(min(3., .62*1080/max(60., w))-1)*u*(.55 if i == 2 else 1.); d = .55+(t-(r['demir']+(r['son']-r['demir'])*.62))/.95; return donmus(i, d), (x, y, s)
+# ---------- kakma levha: beyaz minenin içinde yaldız kenarlı küçük resim
+def kakma(K, k, i, t, a=1.):
+    F, E = K; x, y, z = k; cx, cy = KUTU[i]; X0, Y0 = (cx-EN/2-x)*z*S+W/2, (cy-BO/2-y)*z*S+H/2; q = EN*z*S/1920; w, h = EN*z*S, BO*z*S; r = 2.3*z*S; pay = int(r*4)+6
+    x0, y0, x1, y1 = max(0, int(X0-pay)), max(0, int(Y0-pay)), min(W, int(X0+w+pay)+1), min(H, int(Y0+h+pay)+1)
+    if x1-x0 < 3 or y1-y0 < 3 or a <= 0: return K
+    C, yk = icerik(i, t)
+    if C is None: C = np.zeros((9, 16, 3), f32)+.1
+    m = w/C.shape[1]; M = np.array([[m, 0, X0-x0], [0, m, Y0-y0]], np.float64)
+    if yk is not None: cx_, cy_, s = yk; f = C.shape[1]/1920; px, py = cx_*f, cy_*f; hx, hy = C.shape[1]/2, C.shape[0]/2; g = io(kis((s-1)/1.2)); ex, ey = px+(hx-px)*g*.82, py+(hy*.86-py)*g*.82; M = M @ np.array([[s, 0, ex-s*px], [0, s, ey-s*py], [0, 0, 1]])        # yüz kareye doğru gelir ve büyür
+    im = cv2.warpAffine(C, M[:2], (x1-x0, y1-y0), flags=cv2.INTER_AREA if m < .5 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); X_, Y_ = xx[y0:y1, x0:x1], yy[y0:y1, x0:x1]
+    dx, dy = np.maximum(X0-X_, X_-X0-w), np.maximum(Y0-Y_, Y_-Y0-h); d = np.maximum(dx, dy); f = F[y0:y1, x0:x1]; e = E[y0:y1, x0:x1]
+    g = np.exp(-np.clip(d-r*.6, 0, None)/(r*1.1))*(d > 0)*.55*a; f *= (1-g)[..., None]                                                           # mine içine gömülme gölgesi
+    ic = np.clip(.5-d, 0, 1)*a; f *= (1-ic)[..., None]; f += im*ic[..., None]; e *= (1-ic)[..., None]; e += ic[..., None]*np.array((0, .5, .5), f32)
+    ke = np.clip(d+.5, 0, 1)*np.clip(r-d+.5, 0, 1)*a; v = np.clip(d/max(r, 1e-3), 0, 1); egim_ = np.cos(v*math.pi)*.42; yon = np.where(dx > dy, 1, 0); sx, sy = np.where(X_ < X0+w/2, -1, 1)*yon, np.where(Y_ < Y0+h/2, -1, 1)*(1-yon)
+    ar = np.array(ALTIN, f32)*(.62+.42*np.clip(1-np.abs(v-.42)*2.2, 0, 1))[..., None]*(1-.55*np.clip((np.abs(v-.5)-.40)/.10, 0, 1))[..., None]; f *= (1-ke)[..., None]; f += ar*ke[..., None]; e *= (1-ke)[..., None]; e += ke[..., None]*np.dstack([np.ones_like(d), .5-sx*egim_, .5-sy*egim_]).astype(f32); return K
+def centik(K, k, i, a=1.):                             # levhanın altında çentik sayısı: | || ||| ||||
+    F, E = K; x, y, z = k; cx, cy = KUTU[i][0], KUTU[i][1]+BO/2+6.6
+    for j in range(i+1): u = cx+(j-i/2)*3.1; P = [((u-.5-x)*z*S+W/2, (cy-2.6-y)*z*S+H/2), ((u+.1-x)*z*S+W/2, (cy-y)*z*S+H/2), ((u+.5-x)*z*S+W/2, (cy+2.6-y)*z*S+H/2)]; cizgi(F, P, max(.8, 1.0*z*S), (.10, .085, .10), a, uc=(.6, .25))
+    return K
+# ---------- kamera
+def hepsi(z=6.2): return (2069., 2742., z)
+def kam_(t):
+    r = R; tam = lambda i, s=1.: (KUTU[i][0], KUTU[i][1], ZT*s); y = [(T0-.1, (1700, 2368, 3.4)), (tSen+.1, (1698, 2366, 3.9), io), (tBu-.35, (1698, 2366, 4.05), io), (tBu+.25, (2066, 2760, 5.2), git), (tDort, (2068, 2752, 5.7), io), (tSar, hepsi(6.3), io), (tSar+.52, tam(0), git)]
+    y += [(r[0]['son']+.02, tam(0), io)]
+    for i in (1, 2, 3): y += [(min(r[i]['s']+.02, r[i-1]['son']+.42), tam(i), git), (r[i]['son']+.02, tam(i), io)]
+    y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.12, (2002, 3040, 4.9), io)]
+    y += [(tM6+.5, (2010, 2760, 4.6), git), (tGem, (2012, 2752, 4.9), io), (tM7-.40, (2016, 2748, 5.5), io), (tM7+.02, (1698, 2366, 4.4), git), (tM8+.9, (1697, 2365, 5.2), io)]
+    x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); return x+a/z, y_+b/z, z
+def kare(t, don=None):
+    k = kam_(t); x, y, z = k; dolu = any(q['s']+.02 < t < q['son']-.02 for q in R)
+    K = L().ciz(k); F, E = K
+    if x < 1900: b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05) if t < tM5 else at_goz.BIZ; at_goz.at_yuz(K, k, bakis=b, kirp=O.zarf(t, tM8+.05, .12, .10, .2)*.9 if t > tM7 else O.zarf(t, tSen-.22, .07, .02, .10)*.85)
+    if x > 1850:
+        for i in range(4): kakma(K, k, i, t); centik(K, k, i)
+    lx = .5*math.sin(t*.7); isikla(K, t, lx, -.5, guc=.0 if dolu else .95, altin=.55, cam=0. if dolu else .55)
+    if not dolu:                                       # dört levha sırayla ışır
+        for i in range(4):
+            g = math.exp(-3.2*(t-tDort-i*.17)) if t >= tDort+i*.17 else 0.; g += math.exp(-4*(t-A('M05')-i*.16)) if t >= A('M05')+i*.16 else 0.
+            if g > .02: ex, ey = ek_(k, *KUTU[i]); isik_noktasi(F, ex/S, ey/S, 22*z, .34*g, (.65, .86, 1.))
+    F = parla(F, .86, 14, .30) if not dolu else F; F = yolbul(F, kam_, t, 30, .5) if not dolu else F
+    return bitir(F, int(t*30), ken=1. if not dolu else .55)

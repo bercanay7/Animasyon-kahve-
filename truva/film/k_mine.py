@@ -72,7 +72,7 @@ class Boya:
         if os.path.exists(p): z = np.load(p); s.ham2, s.etiket2, L = z['a'].astype(np.int32), z['b'].astype(np.int32), z['c'].astype(f32)/255
         else: E, L = etiketle(B, L4); s.ham2 = E; s.etiket2 = disari(E, L, B); np.savez(p, a=E.astype(np.int16), b=s.etiket2.astype(np.int16), c=(L*255).astype(np.uint8))
         s.L2 = L
-        d1 = 1-cv2.resize(L4, (GB, GH), interpolation=cv2.INTER_AREA).astype(f32)/255; s.yog = bula(d1, 3.4); s.yog2 = bula(d1, 1.7)
+        d1 = 1-cv2.resize(L4, (GB, GH), interpolation=cv2.INTER_AREA).astype(f32)/255; s.yog = bula(d1, 3.4); s.yog2 = bula(d1, 1.7); s.ham1 = cv2.imread(f'{VERI}/tahta/156v.png', 0).astype(f32)/255
         yb = bula(d1, 5.); gx, gy = cv2.Sobel(yb, cv2.CV_32F, 1, 0), cv2.Sobel(yb, cv2.CV_32F, 0, 1); n = np.sqrt(gx*gx+gy*gy)+.035; s.isik = .34+.66*yum(-(gx*.86+gy*.50)/n, -.55, .45)      # ışık sol üstten: altın o yana bakan kenarda
     def pencere(s, x0, y0, x1, y1, pay=34):
         X0, Y0, X1, Y1 = max(0, int(x0)-pay), max(0, int(y0)-pay), min(GB, int(np.ceil(x1))+pay), min(GH, int(np.ceil(y1))+pay); O = s._ciz(X0, Y0, X1, Y1); return O[int(round((y0-Y0)*4)):int(round((y1-Y0)*4)), int(round((x0-X0)*4)):int(round((x1-X0)*4))]
@@ -84,7 +84,7 @@ class Boya:
         for i, b in enumerate(B): S.setdefault('dag' if b['ad'].startswith('dag') else b['sinif'], []).append(i+1)
         S.setdefault(s.zemin, []).append(0); acik = bula(1-d, 1.5); gy = (np.arange(h, dtype=f32)/4+y0)[:, None]
         # gölge taramasının arası: altın yalnız aralığın ortasında, ince
-        tarama = yum(yog, .17, .42)*np.clip((1.04-yog)/.30, .10, 1); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = tarama*isik*np.clip(.95+.24*n1+.14*n2, .10, 1.05); bos = nokta(bos, x0, y0, w, h)*yum(acik, .50, .84)*(1-dolu)
+        tarama = yum(yog, .17, .42)*np.clip((1.04-yog)/.30, .10, 1); ham1 = al(s.ham1, x0-.375, y0-.375, w, h, ip=cv2.INTER_CUBIC); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = tarama*isik*np.clip(.95+.24*n1+.14*n2, .10, 1.05); bos = nokta(bos, x0, y0, w, h)*yum(acik, .50, .84)*(1-dolu)
         fig = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] not in CIZGILI+('gok', 'bulut', 'deniz')]).astype(np.uint8); uz = cv2.distanceTransform(1-fig, cv2.DIST_L2, 5); pay = yum(bula(cv2.resize(uz, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)/2, .9, 3.6); ici = bula(cv2.resize(cv2.distanceTransform(fig, cv2.DIST_L2, 5), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)/2; kenar = yum(ici, 1.15, .55); CZ = (d, ince, ince2); CF = tuple(np.maximum(q_, kenar) for q_ in CZ)
         for sn, I in S.items():
             m2 = np.isin(E, I); d, ince, ince2 = CZ if sn in CIZGILI+('dag', 'gok', 'bulut', 'deniz') else CF
@@ -96,7 +96,7 @@ class Boya:
                 ten = sn == 'ten'; ic = cv2.distanceTransform((m[sl] > .5).astype(np.uint8), cv2.DIST_L2, 5)[..., None]; kn = np.exp(-ic/((7. if not ten else 3.4)*4)); g = np.clip(Y*(.86 if not ten else .70)+kn*(.40 if not ten else .30)+.035*N+.03*N2, 0, 1)
                 T = lerp(R(.945, .935, .945), R(.56, .50, .52), g**1.05)
                 if ten: T = T*lerp(R(1, 1, 1), R(.86, .87, 1.01), np.clip(.45+.45*N2, 0, 1)*.75)
-                T = T*(1+.012*N3); k = np.clip(q(ince)*(.62 if not ten else .72)+q(ince2)*.55+D*.10, 0, 1)*(1-(.34 if not ten else .22)*q(dolu)*np.clip(ic/14-.6, 0, 1)); X = lerp(T, SIYAH*1.35, np.clip(k*1.12, 0, 1))
+                T = T*(1+.012*N3); k = np.clip(q(ince)*(.62 if not ten else .72)+q(ince2)*.55+D*.10, 0, 1); X = lerp(T, SIYAH*1.35, np.clip(k*1.12, 0, 1)); hm = yum(q(ham1), .22, .74); X = lerp(X, lerp(SIYAH*1.45, R(.60, .54, .56), hm), q(dolu)*np.clip(ic/14-.7, 0, 1)*.90)
             elif sn in KUMAS:
                 a, c = KUMAS[sn]; T = lerp(c, a, np.clip(Y*1.30+.10+.13*N+.10*N2, 0, 1))*C*(1+.018*q(fir)+.05*N3); 
                 if sn in ('lacivert', 'turkuaz'): T = lerp(T, R(.86, .26, .10) if sn == 'lacivert' else R(.92, .74, .28), yum(q(al_karo(2.2, 41, x0, y0, w, h, 3.4))*.8+N2*.9+Y*2.2, 2.3, 3.2)*.62)

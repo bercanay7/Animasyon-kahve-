@@ -140,39 +140,45 @@ def kaval(soz, r=None, vib=9., hiz=4.9, atak=.085, birak=.16, port=.03, soluk=.5
         if m is not None and 'b' not in im: i = int(max(0, s-.012)*SR); k = min(n-i, int(.07*SR)); y[i:i+k] += soluk*.10*db(q)*bant(r.standard_normal(k), hz(m)*1.6, min(9000, hz(m)*5), SR, 1)*np.exp(-np.arange(k)/SR/.016)*np.minimum(1, np.arange(k)/SR/.006)
     y = yuk(y, 180); return y*db(REF-gur(y))
 # ───────────────────────────────────────────── insan sesi: üst sesler + konuşma yolu ─────────────────────────────────────────────
-# a: 'a' ünlüsünün biçimlenmeleri, l: 'l' ünsüzünün, bw: genişlikler; üst kutuplar (oynamaz) ust ile eklenir
-SESLER = dict(cocuk=dict(a=(1010, 1620, 3300, 4600, 6000), l=(420, 1480, 3150, 4500, 5900), bw=(120, 140, 240, 330, 430), ust=(7500, 8900, 10300, 11800, 13400)),
-    kadin=dict(a=(850, 1300, 2850, 3900, 4950), l=(380, 1250, 2800, 3800, 4900), bw=(95, 120, 200, 260, 330), ust=(6100, 7300, 8500, 9700, 11000)),
-    erkek=dict(a=(710, 1150, 2550, 3450, 4400), l=(350, 1080, 2500, 3400, 4300), bw=(85, 105, 170, 220, 280), ust=(5400, 6400, 7500, 8600, 9700)),
-    u=dict(a=(390, 800, 2750, 3800, 4900), l=(330, 760, 2700, 3700, 4800), bw=(75, 95, 210, 280, 360), ust=(6100, 7300, 8500, 9700, 11000)))
+# Biçimlenmeler (Hz): a, i ünlüleri, l ünsüzü; bw genişlikler; ust: oynamayan üst kutuplar. Hece notanın im alanında: 'a' = "la", 'y' = "lay" (ünlü i'ye kayar), 'h' = "hey", 'u' = "u"
+SESLER = dict(cocuk=dict(a=(1010, 1620, 3300, 4600, 6000), i=(430, 2750, 3700, 4900, 6200), l=(420, 1580, 3150, 4500, 5900), e=(680, 2350, 3400, 4700, 6000), u=(440, 1000, 3100, 4400, 5800), bw=(120, 140, 240, 330, 430), ust=(7500, 8900, 10300, 11800, 13400)),
+    kadin=dict(a=(850, 1300, 2850, 3900, 4950), i=(370, 2350, 3050, 4000, 5000), l=(380, 1350, 2800, 3800, 4900), e=(570, 1950, 2850, 3900, 4950), u=(390, 800, 2750, 3800, 4900), bw=(95, 120, 200, 260, 330), ust=(6100, 7300, 8500, 9700, 11000)),
+    erkek=dict(a=(710, 1150, 2550, 3450, 4400), i=(320, 1980, 2650, 3500, 4400), l=(350, 1180, 2500, 3400, 4300), e=(490, 1700, 2500, 3450, 4400), u=(340, 720, 2350, 3300, 4300), bw=(85, 105, 170, 220, 280), ust=(5400, 6400, 7500, 8600, 9700)))
 SOYLE_ON = .16
-def _sarkici(L, T, r, zor, gecik, akort, kesik, vib, kapan=.45, oynak=1.):
-    """bir kişinin denetim eğrileri. Vuruş ünlünün açılışıdır, 'l' ondan önce kapanır; ses aşağıdan kayarak yerini bulur, notanın içinde gezinir, nefes sonunda düşer"""
-    n = int((T+SOYLE_ON+.4)*KH); t = np.arange(n)/KH-SOYLE_ON; f = np.full(n, np.nan); a = np.zeros(n); v = np.zeros(n); sc = np.zeros(n); onc = None
+def _sarkici(L, T, r, zor, gecik, akort, kesik, vib, kapan, oynak):
+    """bir kişinin denetim eğrileri. Vuruş ünlünün açılışıdır, 'l' ondan önce kapanır; ses aşağıdan kayarak yerini bulur, notanın içinde gezinir, nefes sonunda düşer. Döner: t, nota, şiddet, {a, i, l, e, u} ağırlıkları"""
+    n = int((T+SOYLE_ON+.4)*KH); t = np.arange(n)/KH-SOYLE_ON; f = np.full(n, np.nan); a = np.zeros(n); W = {k: np.zeros(n) for k in 'ileu'}; sc = np.zeros(n); onc = None
     for j, (m, s, d, q, im) in enumerate(L):
         if m is None: onc = None; continue
-        bg = j+1 < len(L) and L[j+1][0] is not None; o = s+gecik+r.normal(0, .014); e = s+d+gecik; c = r.uniform(.050, .072)*(1 if d > .3 else .8); w = (t >= o-c-(.03 if onc is None else 0)) & (t < e+(.03 if bg else .02)); u = np.clip(t-o, 0, None)
-        f[w] = m+(akort+r.normal(0, 17))/100; ac_ = db(q+r.normal(0, 1.1))*(1-np.exp(-(u+.004)/.014))*(np.exp(-u/(1.05+.6*zor))+.22*np.exp(-u/.09)); kp = kapan*db(q)*np.clip((t-(o-c-.02))/.03, 0, 1); a = np.where(w, np.where(t < o, kp, np.maximum(ac_, kapan*db(q)*np.exp(-u/.02))), a); v = np.where(t < o-c, np.minimum(v, np.clip((o-c-t)/.032, 0, 1)), np.where(w, np.where(t < o, 0., 1-np.exp(-u/.019)), v))
-        if not bg: g = np.clip((t-(e-.11))/.13, 0, 1); a = np.where(w, a*(1-g)**1.2, a); sc -= r.uniform(40, 190)*g**2*(t >= e-.11)*(t < e+.05)
-        sc -= (r.uniform(70, 260) if onc is None else r.uniform(0, 110)*(1 if m >= onc else -.45))*np.exp(-np.clip(t-(o-.03), 0, None)/r.uniform(.028, .055))*w; sc += r.normal(0, 9)*np.clip(u/max(.2, d), 0, 1)*w; onc = m
-    ok = ~np.isnan(f); ix = np.where(ok, np.arange(n), 0); np.maximum.accumulate(ix, out=ix); f = f[ix]; f[np.isnan(f)] = f[ok][0]; k1 = 1-np.exp(-1/(.018*KH)); f = lfilter([k1], [1, k1-1], f, zi=[f[0]*(1-k1)])[0]; k2 = 1-np.exp(-1/(.006*KH)); a = lfilter([k2], [1, k2-1], a)
+        bg = j+1 < len(L) and L[j+1][0] is not None; o = s+gecik+r.normal(0, .013); e = s+d+gecik; c = r.uniform(.055, .08)*(1 if d > .3 else .8); w = (t >= o-c-(.035 if onc is None else 0)) & (t < e+(.03 if bg else .02)); u = np.clip(t-o, 0, None); hey = 'h' in im; uu = 'u' in im
+        f[w] = m+(akort+r.normal(0, 15))/100; ac_ = db(q+r.normal(0, 1.1))*(1-np.exp(-(u+.006)/.016))*(np.exp(-u/(1.3+.8*zor))+.20*np.exp(-u/.09)); kp = (kapan if not (hey or uu) else .03 if hey else .6)*db(q)*np.clip((t-(o-c-.03))/.035, 0, 1); a = np.where(w, np.where(t < o, kp, np.maximum(ac_, kp*np.exp(-u/.03))), a)
+        l_ = np.where(t < o-c, np.clip((t-(o-c-.045))/.045, 0, 1), np.where(t < o, 1., np.exp(-u/.024))); W['l'] = np.where(t < o-c, np.maximum(W['l'], l_), np.where(w, l_, W['l'])) if not (hey or uu) else W['l']
+        if 'y' in im or hey: x0 = o+max(.10, d*.42)*r.uniform(.85, 1.15); x1 = min(e-.03, x0+max(.12, d*.38)); y_ = np.clip((t-x0)/(x1-x0), 0, 1); W['i'] = np.where(w, .92*y_*y_*(3-2*y_), W['i'])
+        else: W['i'] = np.where(w, 0, W['i'])
+        W['e'] = np.where(w, 1.*hey, W['e']); W['u'] = np.where(w, 1.*uu, W['u'])
+        if not bg: g = np.clip((t-(e-.13))/.15, 0, 1); a = np.where(w, a*(1-g)**1.2, a); sc -= r.uniform(40, 190)*g**2*(t >= e-.13)*(t < e+.05)
+        sc -= (r.uniform(70, 260) if onc is None else r.uniform(0, 100)*(1 if m >= onc else -.45))*np.exp(-np.clip(t-(o-.03), 0, None)/r.uniform(.03, .06))*w; sc += r.normal(0, 9)*np.clip(u/max(.2, d), 0, 1)*w; onc = m
+    ok = ~np.isnan(f); ix = np.where(ok, np.arange(n), 0); np.maximum.accumulate(ix, out=ix); f = f[ix]; f[np.isnan(f)] = f[ok][0]; k1 = 1-np.exp(-1/(.022*KH)); f = lfilter([k1], [1, k1-1], f, zi=[f[0]*(1-k1)])[0]; k2 = 1-np.exp(-1/(.007*KH)); a = lfilter([k2], [1, k2-1], a)
     uz = np.zeros(n)
     for m, s, d, q, im in L:
-        if m is not None and d > .7: uz = np.maximum(uz, np.clip((t-s-.35)/.35, 0, 1)*(t < s+d))
-    c = sc+vib*uz*np.sin(2*np.pi*r.uniform(4.8, 6.1)*t+r.uniform(0, 6))+oynak*(10*yavas(r, n, 1.6, KH)+11*yavas(r, n, 6, KH)+7*yavas(r, n, 22, KH)+4*yavas(r, n, 60, KH)); f = f+c/100
+        if m is not None and d > .7: uz = np.maximum(uz, np.clip((t-s-.3)/.35, 0, 1)*(t < s+d))
+    c = sc+vib*uz*np.sin(2*np.pi*r.uniform(4.8, 6.1)*t+r.uniform(0, 6))+oynak*(10*yavas(r, n, 1.6, KH)+10*yavas(r, n, 6, KH)+6*yavas(r, n, 22, KH)+4*yavas(r, n, 60, KH)); f = f+c/100
     if kesik is not None: x = kesik+max(-.03, r.gamma(2., .03)); a = a*np.clip((x+.05-t)/.05, 0, 1); f = f-1.2*np.clip((t-x+.03)/.08, 0, 1)      # susma: herkes aynı anda değil, sesi düşerek
-    return t+SOYLE_ON, f, a*(1+.09*yavas(r, n, 9, KH)+.05*yavas(r, n, 40, KH)), v
-def soyle(soz, tur='cocuk', n=9, r=None, zor=.4, dagil=.030, kesik=None, vib=8., acik=.75, unlu=None, akort=17., soluk=.03, kapan=.45, egim=1.35, oynak=1., ayri=False):
-    """'la la la': n kişi, her birinin boyu, gecikmesi, akordu ayrı -> iki kanal 48 kHz, REF. İlk notanın vuruşu SOYLE_ON (0,16) saniyededir. ayri: kişi kişi liste"""
-    r = r or np.random.default_rng(0); L, T = ac(soz); S = SESLER[tur]; U = SESLER[unlu] if unlu else S; o = None; H = []
+    return t+SOYLE_ON, f, a*(1+.09*yavas(r, n, 9, KH)+.05*yavas(r, n, 40, KH)), W
+def soyle(soz, tur='cocuk', n=9, r=None, zor=.4, dagil=.030, kesik=None, vib=8., acik=.75, akort=15., soluk=.03, kapan=1., egim=1.15, oynak=1., ayri=False):
+    """'la lay la': n kişi, her birinin boyu, gecikmesi, akordu ayrı -> iki kanal 48 kHz, REF. İlk notanın vuruşu SOYLE_ON (0,16) saniyededir. ayri: kişi kişi liste"""
+    r = r or np.random.default_rng(0); L, T = ac(soz); S = SESLER[tur]; o = None; H = []
     for i in range(n):
-        q = np.random.default_rng(r.integers(1 << 31)); t, f, a, v = _sarkici(L, T, q, zor, q.normal(0, dagil), q.normal(0, akort), kesik, vib, kapan, oynak); b = q.uniform(.91, 1.11); us = egim-.45*zor+q.normal(0, .06); hf = hz(f); K = int(min(11500/hf.min(), 60)); m = int(len(t)/KH*SR); x = np.arange(m)/SR; ev = 2*np.pi*np.cumsum(np.interp(x, t, hf))/SR; z1 = np.exp(1j*ev); z = np.ones(m, complex); y = np.zeros(m); F = [(l_+(a_-l_)*v)*b*q.normal(1, .03) for l_, a_ in zip(S['l'], U['a'])]; B = [w*(1.3-.3*zor)*(1+.5*(1-v)) for w in S['bw']]; G = [w*b for w in S['ust']]
+        q = np.random.default_rng(r.integers(1 << 31)); t, f, a, w = _sarkici(L, T, q, zor, q.normal(0, dagil), q.normal(0, akort), kesik, vib, kapan, oynak); b = q.uniform(.92, 1.10); us = egim-.45*zor+q.normal(0, .06); hf = hz(f); K = int(min(11500/hf.min(), 70)); m = int(len(t)/KH*SR); x = np.arange(m)/SR; ev = 2*np.pi*np.cumsum(np.interp(x, t, hf))/SR; z1 = np.exp(1j*ev); z = np.ones(m, complex); y = np.zeros(m)
+        F = []; ks = [q.normal(1, .025) for _ in range(5)]
+        for j in range(5): v = S['a'][j]*(1-w['e']-w['u'])+S['e'][j]*w['e']+S['u'][j]*w['u']; v = v+(S['i'][j]-v)*w['i']; v = v+(S['l'][j]-v)*w['l']; F.append(v*b*ks[j])
+        B = [v*(1.25-.3*zor)*(1+.5*w['l']) for v in S['bw']]; G = [v*b for v in S['ust']]; la = 1-.55*w['l']
         for k in range(1, K+1):
             z = z*z1; fk = k*hf; g = np.full(len(t), k**-us)
             for Fj, Bj in zip(F, B): g = g*Fj**2/np.sqrt((Fj**2-fk**2)**2+(Bj*fk)**2)
-            for Fj in G: g = g*Fj**2/np.sqrt((Fj**2-fk**2)**2+(.09*Fj*fk)**2)
-            y += np.interp(x, t, g*a*(fk < 12000)*(1+.10*yavas(q, len(t), 7, KH))).astype(f32)*(z*np.exp(1j*q.uniform(0, 6.3))).imag
-        h = q.standard_normal(m); A = np.interp(x, t, a*(.35+.65*v)); h = sum(bant(h, Fj*b*.84, min(Fj*b*1.18, 14000), SR, 1)*g_ for Fj, g_ in zip(U['a']+(8000,), (.8, .8, .8, .7, .6, .5))); y = y/(y.std()+1e-9)+soluk*h/(h.std()+1e-9)*A/(A.std()+1e-9)
+            for Fj in G: g = g*Fj**2/np.sqrt((Fj**2-fk**2)**2+(.07*Fj*fk)**2)
+            y += np.interp(x, t, g*a*np.where(fk > 1.2*F[0], la, 1)*(fk < 12000)*(1+.10*yavas(q, len(t), 7, KH))).astype(f32)*(z*np.exp(1j*q.uniform(0, 6.3))).imag
+        h = q.standard_normal(m); A = np.interp(x, t, a*la); h = sum(bant(h, Fj*b*.84, min(Fj*b*1.18, 14000), SR, 1)*g_ for Fj, g_ in zip(S['a']+(8000,), (.6, .8, .8, .7, .6, .35))); y = y/(y.std()+1e-9)+soluk*h/(h.std()+1e-9)*A/(A.std()+1e-9)
         y *= db(q.normal(0, 2.4)); pn = q.uniform(-1, 1)*acik; ac_ = (pn+1)*np.pi/4; gc = int(q.uniform(0, .004)*SR); y = np.concatenate([np.zeros(gc), y])[:m]; e = np.stack([y*np.cos(ac_), y*np.sin(ac_)], 1)
         if ayri: H.append(e); continue
         o = e if o is None else o+e
