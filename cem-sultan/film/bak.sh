@@ -1,6 +1,6 @@
 #!/bin/bash
 # bak.sh CIKTI.jpg t1 t2 … : seçili kareler yarım boyda, ikişerli
-O=$1; shift; D=$(mktemp -d); P=/root/.venv-buyut/bin/python3; n=0; for t in "$@"; do $P film.py KARE $D $t 2>&1 | grep -v ^yok & n=$((n+1)); [ $((n%4)) = 0 ] && wait; done; wait
+O=$1; shift; D=$(mktemp -d); P=/root/.venv-buyut/bin/python3; n=0; for t in "$@"; do $P film.py KARE $D $t 2>&1 | grep -v ^yok | tail -3 & n=$((n+1)); [ $((n%4)) = 0 ] && wait; done; wait
 $P - "$D" "$O" <<'Q'
 import cv2,sys,glob,numpy as np
 f=sorted(glob.glob(sys.argv[1]+'/*.jpg')); I=[cv2.resize(cv2.imread(q),(960,540),interpolation=cv2.INTER_AREA) for q in f]

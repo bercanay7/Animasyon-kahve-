@@ -49,7 +49,7 @@ def f_b16(t):
     return F
 @plan(b17, b19)
 def f_b17(t):
-    F = zemin(t, 90); p = BAY(t); s = kf(t, [(b17, 3.0), (b19, 3.45, lambda u: u)]); bas(F, p, MT(p, 1475, 1590, 560, 560, s)); F = kaynat(F, t); isik(F, 600, 500, .62, .82); return satirlar(F, t, [('Taht bana yazılmış.', 400, A('B17@taht')-.1), ('Sen niye razı', 560, C('B18')-.1), ('olmuyorsun?', 660, A('B18@razı')+.05)], x=1070, b=92, hiza='l', serit=True)
+    F = zemin(t, 90); p = BAY(t); s = kf(t, [(b17, 3.0), (b19, 3.45, lambda u: u)]); bas(F, p, MT(p, 1475, 1590, 560, 560, s)); F = kaynat(F, t); isik(F, 600, 500, .62, .82); return satirlar(F, t, [('Taht bana yazılmış.', 400, A('B17@taht')-.1), ('Sen niye razı', 580, C('B18')-.1), ('olmuyorsun?', 730, A('B18@razı')+.05)], x=1070, b=92, hiza='l', serit=True)
 def gul_kul(t, t0, tk, t1, soz=(), son=False):
     """gül döşeği; tk anında güller küle döner, altından Cem'in yüzü çıkar"""
     F = zemin(t, 300); g = gul(); r = random.Random(3); u = t-tk; F2 = F
@@ -67,9 +67,9 @@ def gul_kul(t, t0, tk, t1, soz=(), son=False):
     return F
 @plan(b19, b21)
 def f_b19(t):
-    tk = A('B19@ben')-.35; F = gul_kul(t, b19, tk, b21)
-    if t < tk: return satirlar(F, t, [('Sen gül döşeğinde', 430, A('B19@sen')-.1), ('gülerek yatarken,', 560, A('B19@gülerek')-.1)], b=104, serit=True)
-    if t < b20: return satirlar(F, t, [('ben külün içinde', 730, A('B19@ben')-.05), ('yatıyorum.', 850, A('B19@yatıyorum')-.1)], b=104, serit=True)
+    tk = A('B19@ben')-.6; F = gul_kul(t, b19, tk, b21)
+    if t < tk: return satirlar(F, t, [('Sen gül döşeğinde', 420, A('B19@sen')-.1), ('gülerek yatarken,', 590, A('B19@gülerek')-.1)], b=104, serit=True)
+    if t < b20: return satirlar(F, t, [('ben külün içinde', 700, A('B19@ben')-.05), ('yatıyorum.', 868, A('B19@yatıyorum')-.1)], b=104, serit=True)
     F *= 1-.55*sg(t, b20, b20+.3); return buyuk(F, 'SEBEP NE?', t, C('B20')-.08, y=560, b=330, renk=KREM)
 def kiyi(F, t, uf=560): deniz(F, t, uf); p = BULUT(); bas(F, p, MT(p, 1250, 780, 900-t*4 % 60, 200, 1.6), a=.6); return F
 @plan(b21, b22)
