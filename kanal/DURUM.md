@@ -11,6 +11,8 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 
 **17 Aralık akşamı (kullanıcının kararı, Duete üzerinden): Odysseia 7 Ocak'tan 1 Ocak 18:00'e çekildi; düzen kalıcı olarak iki günde bir (3, 5, 7 Ocak…).** Odysseia teslimi 30 Aralık, sesli animatik kapısı 23 Aralık, 7. gün 8 Ocak. Durum: senaryo, seslendirme (38 çekim, seçim yapıldı), kapak çifti (D+ ve F+) hazır; animatik iskeleti kuruldu (74 plan, 14'ü taslak). 3 Ocak ve sonrası için hazır video yok; Çernobil tarihsiz yedekte.
 
+**Bitti (23 Aralık): Cem Sultan**, `cem-sultan/` (main): kapak fikri ve başlık seçildi, `cem-sultan/KAYNAK_DOSYASI.md` ve senaryo v7 hazır. Kullanıcı kredi verdi, seslendirme bitti (10:53 kaba dizilim). Görüntü dili ve bordo kapak onaylandı; film baştan sona kuruldu (1496 tahta baskıları), teslim denetiminden geçti, kullanıcıya gönderildi. Kullanıcı onayladı, main'e birleşti (23 Aralık). Yükleme ve yayın günü kullanıcıda: `cem-sultan/yayin.md`. Sesli izleyen olmadı; Neon 29 Aralık'tan sonra dinleyebilir.
+
 **23 Aralık gecesi (güncel):** mitoloji filmi bitti: **"Kırmızı Başlıklı Kız'ı Kim Kurtardı?"** (9:01, 23 Aralık'ta kullanıcı onayladı, `main`'e birleşti, yayın paketi `mitolojiler/yayin.md`). Kapak "AVCI GELMEDİ". Yayın günü kullanıcıda; 1 Ocak takvimde boş.
 
 **22 Aralık gece (eski):** kullanıcı Odysseia'yı durdurdu; şu an yapılan video **mitoloji belgeseli** (`video/mitolojiler`: kaynak doğrulaması ve senaryonun ikinci sürümü yazıldı, açılış pilotu çiziliyor). 1 Ocak'a söz verilmiş video yok. Aşağıdaki Odysseia notu eskidir.

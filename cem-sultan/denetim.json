@@ -1,0 +1,20 @@
+{
+ "srt": "cem_sultan.tr.srt",
+ "kapaklar": [
+  "kapak/kapak_A.jpg",
+  "kapak/kapak_B_bej.jpg"
+ ],
+ "basliklar": [
+  "Cem Sultan 13 Yıl Neden Esir Kaldı?"
+ ],
+ "kapak_yazilari": [
+  "ÇIKMASIN DİYE ÖDEDİ"
+ ],
+ "sapmalar": {
+  "ilk_cumle": "Kanca kör okuyucularla iki tur karşılaştırıldı; kapağın söylediği bilgiyi ilk cümlede veren uzun sürüm seçildi (KOR_OKUMA.md)."
+ },
+ "alt_bant": {
+  "durum": "GEÇTİ",
+  "kanit": "Ekran yazılarının orta çizgisi y ≤ 880; film/*.py içindeki yazi() çağrıları tarandı"
+ }
+}
