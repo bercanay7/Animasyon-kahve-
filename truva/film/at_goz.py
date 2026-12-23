@@ -3,6 +3,7 @@
   K = levha('levha').ciz(kam); at_yuz(K, kam, bakis=SAG, kirp=0.)                       -> yerindeki başı (8x) ve gözleri çizer
   at_yuz(K, kam, bakis, kirp, x, y, sc, rot)                                             -> başı (mili ense) başka yere / dönerek koyar, gözler onunla gider
   at_gozler(K, kam, bakis, kirp, x, y, sc, rot)                                          -> yalnız gözler (l_at ya da l_at_bas zaten çizildiyse)
+  bebek(bakis, goz='a', x, y, sc, rot)                                                   -> bebeğin ortası (dünya); gözün içine girerken kameranın hedefi. 'a' yakın (soldaki), 'b' uzak göz
 bakis: (sağ+/sol-, aşağı+/yukarı-) -1..1; özgün levha = SAG. kirp: 0 açık, 1 kapalı (tek sayı ya da (yakın göz, uzak göz)). sasir: 0..1 göz büyür, kaş kalkar.
 Yalnız bakmak için: python at_goz.py CIKTI.jpg"""
 import numpy as np, cv2, math, json, os, functools
@@ -85,6 +86,11 @@ def _pay(g, w, h, k):      # yamanın yumuşak kenarı
     if g == 'b': u = xx+x0; v = yy+y0; kn = np.interp(v[:, 0], KEN_B[:, 1], KEN_B[:, 0])[:, None]; a = a*np.clip((kn-u)/.9+.5, 0, 1)      # uzak gözde yama atın dış kenarını aşmaz
     return a.astype(f32)
 KEN_B = np.array([(1833.6, 2342), (1832.4, 2352), (1833.4, 2358), (1837.6, 2363), (1839.4, 2369), (1838, 2376), (1834, 2382), (1830, 2390), (1826.6, 2397), (1824, 2404), (1822.6, 2411)], f32)
+def bebek(bakis=SAG, goz='a', x=None, y=None, sc=1., rot=0.):
+    bx, by = bakis
+    if goz == 'a': cx = 1696+float(np.interp(bx, [-1, 0, .6, 1], [-12.5, .4, 6., 11.5])); cy = 2363.2+(cx-1696)*.24+(by-.3)*(4.2 if by > .3 else 3.4)
+    else: cx = 1813.4+float(np.interp(bx, [-1, 0, .6, 1], [-9., -.6, 7.4, 9.])); cy = 2380-(cx-1813.4)*.06+(by-.3)*3.4
+    x = MIL[0] if x is None else x; y = MIL[1] if y is None else y; c, s = math.cos(rot)*sc, math.sin(rot)*sc; dx, dy = cx-MIL[0], cy-MIL[1]; return x+c*dx-s*dy, y+s*dx+c*dy
 def at_gozler(K, kam, bakis=SAG, kirp=0., x=None, y=None, sc=1., rot=0., sasir=0., a=1.):
     F, E = K; X, Y, z = kam; zs = z*M.S; g_ = zs*sc; x = MIL[0] if x is None else x; y = MIL[1] if y is None else y; k = float(min(18, max(1.5, round(g_*1.15*2)/2))); kp = kirp if np.ndim(kirp) else (kirp, kirp); c, s = math.cos(rot)*g_/k, math.sin(rot)*g_/k
     for g, kq in zip('ab', kp):

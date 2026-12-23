@@ -3,12 +3,14 @@
   kapak(K, kam, ac)                 ac 0 kapalı .. 1 açık (üstteki halkalardan menteşeli; yukarı doğru, bize doğru kalkar)
   kapak(K, kam, ac, x, y, sc, rot)  l_at'ı koy(K,'l_at',x,y,kam,sc,rot) ile başka yere koyduysan aynı değerleri ver
   gozler: 0..1 karanlıkta parlayan gözler (içerideki adamlar), bakis: onların bakışı
-  mizrak(K, kam, ux, uy, rot)       ucu (ux,uy)'ye gelir; verilmezse levhadaki saplanmış yeri. rot: ucun çevresinde dönme"""
+  mizrak(K, kam, ux, uy, rot)       l_mizrak'ın UCU (ux,uy)'ye gelir; verilmezse levhadaki saplanmış yeri. rot: ucun çevresinde dönme (saplanınca titreme)"""
 import numpy as np, cv2, math, functools
 import motor as M
 from motor import f32, kis
 AYAK = (1800., 3870.); H0, H1, B1, B0 = [np.array(p, np.float64) for p in ((1908, 2964), (2102, 2916), (2097, 3088), (1844, 3171))]; DIS = np.array((150., 34.))      # menteşe uçları, alt köşeler, kapağın dışa doğru yönü
 DELIK = [(1911,2963),(1960,2953.6),(2020,2934.6),(2080,2914),(2096,2915),(2104,2934),(2106,2962),(2101,3026),(2096,3086),(2030,3110.6),(1964,3135.6),(1886,3157.6),(1848,3168),(1874.6,3132),(1891.4,3084),(1900.4,3040),(1904.6,2978)]
+SERBEST = np.array([(2094,2912),(2100,2922),(2104,2932),(2107,2946),(2108.4,2962),(2107.6,2980),(2104.4,3002),(2102,3026),(2100,3050),(2099,3074),(2096.4,3087.6),(2076,3094),(2054,3102.6),(2030,3112.6),(2006,3122),(1982,3131.6),(1964,3137.6),(1940,3144.6),(1914,3151.6),(1886,3159.6),(1860,3167.6),(1843.6,3171.6),(1854,3159),(1866,3146.4),(1874.6,3134),(1881.4,3116),(1886.4,3102),(1891.4,3086),(1894.4,3076),(1897.4,3062),(1900.4,3042),(1902,3030),(1902.6,3010),(1903.6,2994),(1904.6,2978),(1907,2968)])      # kapağın menteşesiz üç kenarı
+_n = np.array([-(H1-H0)[1], (H1-H0)[0]])/np.linalg.norm(H1-H0); SER_V = np.clip(((SERBEST-H0) @ _n)/150, 0, 1)**.7
 def _yer(P, x, y, sc, rot):      # l_at'ın yerine göre dünya noktası
     c, s = math.cos(rot)*sc, math.sin(rot)*sc; P = np.asarray(P, np.float64)-AYAK; return np.stack([P[..., 0]*c-P[..., 1]*s+x, P[..., 0]*s+P[..., 1]*c+y], -1)
 def _ekran(P, kam): X, Y, z = kam; return (np.asarray(P, np.float64)-(X, Y))*z*M.S+(M.W/2, M.H/2)
@@ -39,9 +41,15 @@ def kapak(K, kam, ac=0., x=None, y=None, sc=1., rot=0., gozler=0., bakis=(0., .1
                 q = np.zeros((2*rr*ss, 2*rr*ss, 4), f32); boya_goz(q, (p[0]-X0)*ss, (p[1]-Y0)*ss, e*ss, r_+rot, bakis[0], bakis[1], kp, 1., -.2, -yon); q = (cv2.resize(q, (2*rr, 2*rr), interpolation=cv2.INTER_AREA) if ss > 1 else q)[b0-Y0:b1-Y0, a0-X0:a1-X0]; par = np.clip((q[..., :3].mean(2)/np.maximum(q[..., 3], .02)-.55)*3, 0, 1)[..., None]; w = m[b0:b1, a0:a1]*g; f = F[b0:b1, a0:a1]; f *= 1-q[..., 3:]*w; f += q[..., :3]*w*(par*.88+(1-par)*.16)
     q, dis = acik(ac); P = _ekran(T(q), kam); a = math.radians(136)*ac      # kapağın karna düşen gölgesi
     g = np.zeros((M.H//2, M.W//2), np.uint8); cv2.fillPoly(g, [np.round((P*[1, 1]+(np.array([[0, 0], [0, 0], [-26, 34], [-26, 34]])*math.sin(a)*zs))*4).astype(np.int32)], 255, cv2.LINE_AA, 3); g = cv2.resize(cv2.GaussianBlur(g.astype(f32)/255, (0, 0), max(.8, 5*zs/2)), (M.W, M.H))[..., None]; F *= 1-.42*math.sin(min(a, 1.9))*g
-    H = cv2.getPerspectiveTransform(np.array([H0, H1, B1, B0], f32), P.astype(f32)); _warp(K, 'l_kapi' if dis else 'l_kapak_ic', H, (1-.34*math.sin(a) if dis else .62+.38*kis((ac-.75)/.25))); M.koy(K, 'l_halka', *mil, kam, sc, rot); return K
+    H = cv2.getPerspectiveTransform(np.array([H0, H1, B1, B0], f32), P.astype(f32)); kal = 9.*zs*(np.array((-.60, .80)) if dis else np.array((.12, -1.)))*math.sin(min(a, math.pi/2))**.6      # tahtanın kalınlığı: serbest kenarı izleyen ince yan yüz
+    U = cv2.perspectiveTransform(SERBEST[None].astype(np.float64), H)[0]; V = U+kal*SER_V[:, None]; m = np.zeros((M.H, M.W), np.uint8)
+    for i in range(len(U)-1): cv2.fillPoly(m, [np.round(np.array([U[i], U[i+1], V[i+1], V[i]])*8).astype(np.int32)], 255, cv2.LINE_AA, 3)
+    b_ = cv2.boundingRect(m)
+    if b_[2]: sl = (slice(b_[1], b_[1]+b_[3]), slice(b_[0], b_[0]+b_[2])); w = m[sl].astype(f32)[..., None]/255; F[sl] = F[sl]*(1-w)+np.array((.070, .185, .34), f32)*w; e_ = E[sl]; e_ *= 1-w; e_ += w*np.array((.25, .5, .5), f32); M.cizgi(F, V, max(.8, 1.4*zs), (.09, .07, .08), .92); M.cizgi(F, (U+V)/2, max(.5, .5*zs), (.12, .30, .48), .45)
+    _warp(K, 'l_kapi' if dis else 'l_kapak_ic', H, (1-.24*math.sin(a) if dis else np.array((.92, .82, .66), f32)*(.66+.30*kis((ac-.75)/.25)))); M.koy(K, 'l_halka', *mil, kam, sc, rot); return K
 def mizrak(K, kam, ux=None, uy=None, rot=0., sc=1., **kw):
-    p = M.parca('l_mizrak'); return M.koy(K, 'l_mizrak', p.mil[0] if ux is None else ux, p.mil[1] if uy is None else uy, kam, sc, rot, **kw)
+    p = M.parca('l_mizrak'); u = np.array(p.j.get('uc', p.mil), np.float64); d = (np.array(p.mil)-u)*sc; c, s = math.cos(rot), math.sin(rot); ux = u[0] if ux is None else ux; uy = u[1] if uy is None else uy      # mil nerede olursa olsun uç sabit
+    return M.koy(K, 'l_mizrak', ux+c*d[0]-s*d[1], uy+s*d[0]+c*d[1], kam, sc, rot, **kw)
 if __name__ == '__main__':
     import sys
     T = []; kam = (2010, 3030, 3.6)

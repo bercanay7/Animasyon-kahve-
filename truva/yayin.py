@@ -5,7 +5,7 @@ vid = lambda t: t+sum(s for d, s in D if d < t-1e-6)
 sa = lambda t: f'{int(t//60)}:{int(t%60):02d}'
 BOL = [('A', 'Duydun mu?'), ('B', 'Üç isim'), ('C', 'Kumsaldaki at'), ('D', 'Rahip Laokoon'), ('E', 'Çobanların getirdiği adam'), ('F', 'Dönüşün bedeli'), ('G', 'Kralın sorusu'), ('H', 'Karşı adadan gelenler'), ('I', 'Eşikte dört kez'), ('J', 'Kassandra'), ('K', 'Korkmadan uyudukları gece'), ('L', 'Üçüncü isim'), ('M', 'Dört kez daha'), ('N', 'Sonu')]
 def srt():
-    L = []; AD = dict(L='LAOKOON: ', P='PRİAMOS: ', K='KASSANDRA: ', A='')
+    L = []; AD = dict(L='[Laokoon] ', P='[Priamos] ', K='[Kassandra] ', A='')
     for i, c in Z['C'].items():
         m = S[i]['metin'].split(); w = c['w']; assert len(m) == len(w), i; P = []; b = 0
         for j, q in enumerate(m):
@@ -15,21 +15,29 @@ def srt():
             x = ' '.join(m[a:e+1]); x = (AD[S[i]['kim']] if n == 0 else '')+x
             if len(x) > 42: o = len(x)/2; k = min((abs(q.start()-o), q.start()) for q in re.finditer(' ', x))[1]; x = x[:k]+'\n'+x[k+1:]
             L.append([vid(w[a][1]), vid(w[e][2]), x])
-    for t in Z['DEMIR']: L.append([t-.02, t+1.2, '[içeriden demir sesi]'])
+    G = []                                             # yakın demirler tek satırda toplanır (açılıştaki dört vuruş)
+    for t in Z['DEMIR']:
+        if G and t-G[-1][-1] < .7: G[-1].append(t)
+        else: G.append([t])
+    for g in G: L.append([g[0]-.02, g[-1]+1.2, '[demir sesi]' if len(g) == 1 else '['+{2: 'iki', 3: 'üç', 4: 'dört'}.get(len(g), 'art arda')+' demir sesi]'])
+    ks = {'R1': '[Artık kimse ata bakmıyordu.]', 'R2': '[Artık bizdensin.]', 'R3': '[Ya haklıysa, demedi.]', 'R4': '[Korkmadan uyudu.]'}      # geri sarmada yeniden duyulan sözler
+    for k_, r in Z['TEKRAR'].items(): L.append([vid(r['s']), vid(r['e']), ks[k_]])
     L.sort(key=lambda q: q[0]); o = []
     for i, (a, b, x) in enumerate(L):
-        n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(max(b+.25, a+1.0), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
+        n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(max(b+.25, a+1.0, a+len(x.replace(chr(10), ' '))/16.5), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
     open(f'{K}/truva.tr.srt', 'w').write('\n'.join(o)); return len(o)
 def ts(t): t = max(0, t); h, m = int(t//3600), int(t % 3600//60); s = t % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s-int(s))*1000)) % 1000:03d}'
+open(f'{K}/timeline.js', 'w').write('window.CUES = '+json.dumps({i: dict(s=round(vid(c['s']), 3), e=round(vid(c['e']), 3)) for i, c in Z['C'].items()}, ensure_ascii=False)+';\n')
 n = srt(); bol = '\n'.join(f"{'0:00' if h == 'A' else sa(vid(Z['SAHNE'][h]))} {a}" for h, a in BOL)
 open(f'{K}/yayin.md', 'w').write(f'''# Truva Atı: yayın paketi
 
 **Süre:** {sa(Z['VDUR'])} · **Altyazı:** `truva.tr.srt` ({n} satır)
 
 ## Başlık
-**Truva Atı'nın İçinden Ses Geldi. Neden Durmadılar?**
+- **Asıl:** Truva Atı'ndan Ses Geldi. Neden Durmadılar?
 
-Yedek: "Truva Atı Kapıda Dört Kez Durdu" · "Truva'yı Yıkan Ses: Dört Kez Duydular, Yine de Çektiler"
+- **Yedek:** Truva Atı Kapıda Dört Kez Durdu
+- **Yedek:** Truva Atı'nı Neden İçeri Aldılar?
 
 ## Açıklama
 ```

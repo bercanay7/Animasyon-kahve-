@@ -121,7 +121,7 @@ S = [
 ]
 AD = dict(A='', L='LAOKOON', P='PRİAMOS', K='KASSANDRA')
 if __name__ == '__main__':
-    L = [dict(id=q[0], kim=q[1], metin=q[2], tts=q[3] if len(q) > 3 else q[2]) for q in S if len(q) >= 3 and q[0][0] not in '#!*']; json.dump(L, open(f'{K}/senaryo.json', 'w'), ensure_ascii=False, indent=1)
+    L = [dict(id=q[0], kim=q[1], metin=q[2], alt=q[2], tts=q[3] if len(q) > 3 else q[2]) for q in S if len(q) >= 3 and q[0][0] not in '#!*']; json.dump(L, open(f'{K}/senaryo.json', 'w'), ensure_ascii=False, indent=1)
     n = sum(len(q['metin'].split()) for q in L); c = {k: sum(len(q['tts']) for q in L if q['kim'] == k) for k in AD}; m = ['# Truva Atı: senaryo (v6)', '', f'{len(L)} satır, {n} sözcük, yaklaşık {n/2.05/60:.1f} dakika konuşma. Karakter: {c}', '']; o = []; d = 0
     for q in S:
         if q[0][0] == '#' and len(q[0]) == 2: m += ['', f'## {q[0][1]}. {q[1]}', '']; o += ['']

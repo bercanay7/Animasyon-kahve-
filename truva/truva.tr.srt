@@ -1,6 +1,6 @@
 1
 00:00:01,600 --> 00:00:02,410
-[içeriden demir sesi]
+[demir sesi]
 
 2
 00:00:02,450 --> 00:00:03,450
@@ -15,732 +15,752 @@ Onlar da duydu.
 Sonra yeniden çektiler.
 
 5
-00:00:07,210 --> 00:00:08,780
+00:00:07,210 --> 00:00:08,710
 Dört kez durdu o at.
 
 6
-00:00:09,040 --> 00:00:11,370
-Dördünde de içinden demir sesi geldi,
+00:00:08,750 --> 00:00:10,440
+[dört demir sesi]
 
 7
-00:00:11,440 --> 00:00:13,080
-dördünde de çektiler.
+00:00:10,480 --> 00:00:12,810
+Dördünde de içinden demir sesi geldi,
 
 8
-00:00:13,680 --> 00:00:15,200
-Truvalılar aptal mıydı?
+00:00:12,880 --> 00:00:14,520
+dördünde de çektiler.
 
 9
-00:00:15,650 --> 00:00:18,250
-Değillerdi. Biliyorum, oradaydım.
+00:00:15,120 --> 00:00:16,640
+Truvalılar aptal mıydı?
 
 10
-00:00:19,600 --> 00:00:21,245
-Ne olduysa anlatacağım.
+00:00:17,090 --> 00:00:19,690
+Değillerdi. Biliyorum, oradaydım.
 
 11
-00:00:21,695 --> 00:00:25,384
+00:00:21,040 --> 00:00:22,685
+Ne olduysa anlatacağım.
+
+12
+00:00:23,135 --> 00:00:26,824
 O günü Vergilius yazdı,
 bir usta da resmini yaptı.
 
-12
-00:00:25,634 --> 00:00:27,161
+13
+00:00:27,074 --> 00:00:28,601
 Üstünde üç isim var.
 
-13
-00:00:27,511 --> 00:00:29,206
+14
+00:00:28,951 --> 00:00:30,646
 Biri şehrin, Truva.
 
-14
-00:00:29,456 --> 00:00:31,694
+15
+00:00:30,896 --> 00:00:33,134
 Biri yaşlı kralın, Priamos.
 
-15
-00:00:33,044 --> 00:00:35,170
+16
+00:00:34,484 --> 00:00:36,610
 Yunanlar şehri on yıl kuşattı.
 
-16
-00:00:35,420 --> 00:00:38,674
+17
+00:00:36,860 --> 00:00:40,114
 Bir sabah Truva uyandı
 ki denizde tek gemi yok.
 
-17
-00:00:39,124 --> 00:00:40,390
+18
+00:00:40,564 --> 00:00:41,830
 Kapıları açtılar.
 
-18
-00:00:40,640 --> 00:00:43,690
+19
+00:00:42,080 --> 00:00:45,130
 Çoluk çocuk, bütün şehir kumsala döküldü.
 
-19
-00:00:44,240 --> 00:00:48,282
+20
+00:00:45,680 --> 00:00:49,722
 Düşmanın boş kampını geziyor,
 birbirlerine gösteriyorlardı:
 
-20
-00:00:48,372 --> 00:00:51,807
+21
+00:00:49,812 --> 00:00:53,247
 Aşil'in çadırı şuradaydı,
 gemiler burada dururdu.
 
-21
-00:00:52,657 --> 00:00:54,515
+22
+00:00:54,097 --> 00:00:55,955
 Kumsalda bir at duruyordu.
 
-22
-00:00:54,765 --> 00:00:56,460
+23
+00:00:56,205 --> 00:00:57,900
 Tahtadan, dağ gibi.
 
-23
-00:00:57,910 --> 00:01:00,253
+24
+00:00:59,350 --> 00:01:01,693
 Biri, içeri alalım, dedi.
 
-24
-00:01:00,503 --> 00:01:02,251
+25
+00:01:01,943 --> 00:01:03,691
 Bir başkası karşı çıktı.
 
-25
-00:01:02,501 --> 00:01:05,490
+26
+00:01:03,941 --> 00:01:06,930
 Denize atalım, dedi, ya da yakalım.
 
-26
-00:01:05,740 --> 00:01:08,465
+27
+00:01:07,180 --> 00:01:09,905
 Hiç olmazsa karnını delip içine bakalım.
 
-27
-00:01:08,915 --> 00:01:12,230
+28
+00:01:10,355 --> 00:01:13,670
 Yani içine bakmak daha en
 başta akıllarına geldi.
 
-28
-00:01:13,280 --> 00:01:16,140
+29
+00:01:14,720 --> 00:01:17,580
 Derken kaleden bir adam koşa koşa indi,
 
-29
-00:01:16,180 --> 00:01:17,380
+30
+00:01:17,620 --> 00:01:18,820
 rahip Laokoon.
 
-30
-00:01:17,830 --> 00:01:18,982
-LAOKOON: Delirdiniz mi siz?
-
 31
-00:01:19,232 --> 00:01:20,516
-Gittiler mi sandınız?
+00:01:19,270 --> 00:01:20,632
+[Laokoon] Delirdiniz mi siz?
 
 32
-00:01:20,816 --> 00:01:23,316
-LAOKOON: Bunun içinde ya
-adam var ya başka bir hile!
+00:01:20,672 --> 00:01:21,956
+Gittiler mi sandınız?
 
 33
-00:01:23,766 --> 00:01:26,468
-LAOKOON: Ben düşmandan
-korkarım, hediye getirse bile.
+00:01:22,256 --> 00:01:25,166
+[Laokoon] Bunun içinde ya
+adam var ya başka bir hile!
 
 34
-00:01:26,918 --> 00:01:29,578
-Mızrağını kaldırıp atın karnına fırlattı.
+00:01:25,206 --> 00:01:28,318
+[Laokoon] Ben düşmandan
+korkarım, hediye getirse bile.
 
 35
-00:01:30,428 --> 00:01:31,478
-At inledi.
+00:01:28,358 --> 00:01:31,018
+Mızrağını kaldırıp atın karnına fırlattı.
 
 36
-00:01:32,828 --> 00:01:35,928
-Herkes duydu. O an biri daha vursaydı,
+00:01:31,868 --> 00:01:32,918
+At inledi.
 
 37
-00:01:36,098 --> 00:01:37,738
-Truva bugün ayaktaydı.
+00:01:34,268 --> 00:01:37,368
+Herkes duydu. O an biri daha vursaydı,
 
 38
-00:01:38,288 --> 00:01:40,498
-Tam o sırada bir bağırış koptu.
+00:01:37,538 --> 00:01:39,178
+Truva bugün ayaktaydı.
 
 39
-00:01:41,148 --> 00:01:43,550
-Çobanlar genç bir adam yakalamıştı.
+00:01:39,728 --> 00:01:41,938
+Tam o sırada bir bağırış koptu.
 
 40
-00:01:43,800 --> 00:01:46,629
-Elleri bağlı, üstü başı çamur içinde.
+00:01:42,588 --> 00:01:44,990
+Çobanlar genç bir adam yakalamıştı.
 
 41
-00:01:46,979 --> 00:01:51,226
+00:01:45,240 --> 00:01:48,069
+Elleri bağlı, üstü başı çamur içinde.
+
+42
+00:01:48,419 --> 00:01:52,666
 Herkes başına üşüştü, alay etmek
 için birbiriyle yarışıyordu.
 
-42
-00:01:51,776 --> 00:01:53,311
+43
+00:01:53,216 --> 00:01:54,751
 Adam başını kaldırdı.
 
-43
-00:01:53,561 --> 00:01:57,084
+44
+00:01:55,001 --> 00:01:58,524
 Beni artık ne toprak kabul
 eder ne deniz, dedi.
 
-44
-00:01:57,634 --> 00:01:58,634
+45
+00:01:59,074 --> 00:02:00,074
 Sustular.
 
-45
-00:01:59,163 --> 00:02:03,353
+46
+00:02:00,603 --> 00:02:04,793
 Adını söyledi. Düşmanınızım,
 dedi, bunu saklamam.
 
-46
-00:02:03,603 --> 00:02:05,248
+47
+00:02:05,043 --> 00:02:06,688
 Ne olduysa anlatacağım.
 
-47
-00:02:05,498 --> 00:02:08,548
+48
+00:02:06,938 --> 00:02:09,988
 Başıma ne gelirse gelsin, yalan söylemem.
 
-48
-00:02:09,298 --> 00:02:11,211
+49
+00:02:10,738 --> 00:02:12,651
 Artık kimse ata bakmıyordu.
 
-49
-00:02:11,381 --> 00:02:12,841
-[içeriden demir sesi]
-
 50
-00:02:12,881 --> 00:02:16,839
+00:02:12,821 --> 00:02:14,281
+[demir sesi]
+
+51
+00:02:14,321 --> 00:02:18,279
 Odysseus'u bilirsiniz, dedi,
 kurnazların en kurnazı.
 
-51
-00:02:17,089 --> 00:02:18,434
+52
+00:02:18,529 --> 00:02:19,874
 Beni hiç sevmedi.
 
-52
-00:02:18,684 --> 00:02:21,465
+53
+00:02:20,124 --> 00:02:22,905
 Sonunda kâhini de yanına çekti, ve…
 
-53
-00:02:22,215 --> 00:02:26,592
+54
+00:02:23,655 --> 00:02:28,032
 Boş verin. Öldürün gitsin,
 onun istediği de bu zaten.
 
-54
-00:02:27,342 --> 00:02:30,683
+55
+00:02:28,782 --> 00:02:32,123
 Bu kez Truvalılar ısrar
 etti, anlat dediler.
 
-55
-00:02:31,533 --> 00:02:33,162
+56
+00:02:32,973 --> 00:02:34,602
 Eve dönmek istiyorduk.
 
-56
-00:02:33,412 --> 00:02:36,712
+57
+00:02:34,852 --> 00:02:38,152
 Ne zaman yelken açsak
 deniz üstümüze kalkıyordu.
 
-57
-00:02:37,062 --> 00:02:38,805
+58
+00:02:38,502 --> 00:02:40,245
 Sonunda Apollon'a sorduk.
 
-58
-00:02:39,055 --> 00:02:42,184
+59
+00:02:40,495 --> 00:02:43,624
 Gelirken rüzgâr için bir
 kız kurban etmiştik,
 
-59
-00:02:42,274 --> 00:02:45,062
+60
+00:02:43,714 --> 00:02:46,502
 dönüş için de içimizden bir can istedi.
 
-60
-00:02:45,412 --> 00:02:47,083
+61
+00:02:46,852 --> 00:02:48,523
 Kimin canı, dedik.
 
-61
-00:02:47,333 --> 00:02:49,635
+62
+00:02:48,773 --> 00:02:51,075
 Odysseus kâhini ortaya sürükledi.
 
-62
-00:02:49,885 --> 00:02:51,896
+63
+00:02:51,325 --> 00:02:53,336
 Kâhin on gün ağzını açmadı.
 
-63
-00:02:52,146 --> 00:02:53,880
+64
+00:02:53,586 --> 00:02:55,320
 Sonra bir isim söyledi.
 
-64
-00:02:54,230 --> 00:02:56,297
+65
+00:02:55,670 --> 00:02:57,737
 Herkes rahat bir nefes aldı.
 
-65
-00:02:56,547 --> 00:02:57,617
+66
+00:02:57,987 --> 00:02:59,057
 Benim adımdı.
 
-66
-00:02:58,467 --> 00:03:01,775
+67
+00:02:59,907 --> 00:03:03,215
 Sunağa götürecekleri gün
 iplerimi koparıp kaçtım.
 
-67
-00:03:02,025 --> 00:03:05,544
+68
+00:03:03,465 --> 00:03:06,984
 Bütün gece bataklıkta,
 sazların arasında yattım,
 
-68
-00:03:05,634 --> 00:03:07,993
+69
+00:03:07,074 --> 00:03:09,433
 bensiz yelken açmalarını bekledim.
 
-69
-00:03:08,643 --> 00:03:11,205
+70
+00:03:10,083 --> 00:03:12,645
 Artık ne evim var ne dönecek yolum.
 
-70
-00:03:11,455 --> 00:03:15,030
+71
+00:03:12,895 --> 00:03:16,470
 Çocuklarımı, yaşlı babamı
 bir daha göremeyeceğim.
 
-71
-00:03:16,080 --> 00:03:17,080
+72
+00:03:17,520 --> 00:03:18,520
 Ağladı.
 
-72
-00:03:18,111 --> 00:03:21,127
+73
+00:03:19,551 --> 00:03:22,567
 Biraz önce alay edenler
 şimdi ona acıyordu.
 
-73
-00:03:21,377 --> 00:03:23,063
+74
+00:03:22,817 --> 00:03:24,503
 Kral ellerini çözdürdü.
 
-74
-00:03:23,613 --> 00:03:26,031
-PRİAMOS: Kim olursan ol, onları unut.
-
 75
-00:03:26,281 --> 00:03:27,569
-Artık bizdensin.
+00:03:25,053 --> 00:03:27,471
+[Priamos] Kim olursan ol, onları unut.
 
 76
-00:03:27,739 --> 00:03:29,049
-[içeriden demir sesi]
+00:03:27,721 --> 00:03:29,009
+Artık bizdensin.
 
 77
-00:03:29,089 --> 00:03:31,829
-Ağlayan bir adamın ellerini kim çözmez?
+00:03:29,179 --> 00:03:30,489
+[demir sesi]
 
 78
-00:03:32,879 --> 00:03:34,194
-Sonra kral sordu.
+00:03:30,529 --> 00:03:33,269
+Ağlayan bir adamın ellerini kim çözmez?
 
 79
-00:03:34,344 --> 00:03:36,377
-PRİAMOS: Bu koca atı niye diktiler?
+00:03:34,319 --> 00:03:35,634
+Sonra kral sordu.
 
 80
-00:03:36,627 --> 00:03:39,214
-Adak mı bu, savaş makinesi mi?
+00:03:35,784 --> 00:03:37,966
+[Priamos] Bu koca atı niye diktiler?
 
 81
-00:03:39,664 --> 00:03:42,440
-Soru doğruydu. Yanlış adama sordu.
+00:03:38,067 --> 00:03:40,654
+Adak mı bu, savaş makinesi mi?
 
 82
-00:03:43,290 --> 00:03:46,070
-Genç adam çözülen ellerini göğe kaldırdı.
+00:03:41,104 --> 00:03:43,880
+Soru doğruydu. Yanlış adama sordu.
 
 83
-00:03:46,320 --> 00:03:48,839
-Neyi saklıyorlarsa ortaya çıkaracağım,
+00:03:44,730 --> 00:03:47,510
+Genç adam çözülen ellerini göğe kaldırdı.
 
 84
-00:03:48,929 --> 00:03:50,189
-diye yemin etti.
+00:03:47,760 --> 00:03:50,279
+Neyi saklıyorlarsa ortaya çıkaracağım,
 
 85
-00:03:50,739 --> 00:03:53,410
-Gittiler ama geri gelecekler, dedi,
+00:03:50,369 --> 00:03:51,629
+diye yemin etti.
 
 86
-00:03:53,500 --> 00:03:55,681
-hem de hiç beklemediğiniz anda.
+00:03:52,179 --> 00:03:54,850
+Gittiler ama geri gelecekler, dedi,
 
 87
-00:03:56,031 --> 00:03:57,992
-Bu at tanrıça Athena'ya adak.
+00:03:54,940 --> 00:03:57,121
+hem de hiç beklemediğiniz anda.
 
 88
-00:03:58,242 --> 00:04:00,809
-Ona zarar verirseniz şehriniz yıkılır.
+00:03:57,471 --> 00:03:59,432
+Bu at tanrıça Athena'ya adak.
 
 89
-00:04:01,059 --> 00:04:04,550
+00:03:59,682 --> 00:04:02,249
+Ona zarar verirseniz şehriniz yıkılır.
+
+90
+00:04:02,499 --> 00:04:05,990
 Bilerek büyük yaptılar,
 kapınızdan sığmasın diye.
 
-90
-00:04:04,800 --> 00:04:08,171
+91
+00:04:06,240 --> 00:04:09,611
 Çünkü bu at şehre girerse
 savaşı siz kazanırsınız.
 
-91
-00:04:08,721 --> 00:04:11,655
+92
+00:04:10,161 --> 00:04:13,095
 Dikkat et, atı içeri alın demedi.
 
-92
-00:04:12,255 --> 00:04:13,847
+93
+00:04:13,695 --> 00:04:15,287
 Alamazsınız, dedi.
 
-93
-00:04:15,297 --> 00:04:19,324
+94
+00:04:16,737 --> 00:04:20,764
 O sırada Laokoon kıyıda, deniz
 tanrısına kurban kesiyordu.
 
-94
-00:04:19,574 --> 00:04:21,053
+95
+00:04:21,014 --> 00:04:22,493
 İki oğlu yanındaydı.
 
-95
-00:04:21,503 --> 00:04:23,038
+96
+00:04:22,943 --> 00:04:24,478
 Deniz çarşaf gibiydi.
 
-96
-00:04:23,288 --> 00:04:25,903
+97
+00:04:24,728 --> 00:04:27,343
 Derken karşı adanın önünde su kabardı.
 
-97
-00:04:26,153 --> 00:04:29,967
+98
+00:04:27,593 --> 00:04:31,407
 İki yılan geliyordu, başlarında
 kan kırmızısı ibikler.
 
-98
-00:04:31,217 --> 00:04:33,027
+99
+00:04:32,657 --> 00:04:34,467
 Önce çocuklara dolandılar.
 
-99
-00:04:33,277 --> 00:04:35,783
+100
+00:04:34,717 --> 00:04:37,223
 Laokoon koştu, ona da dolandılar.
 
-100
-00:04:37,833 --> 00:04:38,990
+101
+00:04:39,273 --> 00:04:40,430
 Herkes kaçıştı.
 
-101
-00:04:39,240 --> 00:04:41,271
+102
+00:04:40,680 --> 00:04:42,711
 Sonra fısıldaşmaya başladılar.
 
-102
-00:04:41,521 --> 00:04:43,925
+103
+00:04:42,961 --> 00:04:45,365
 O mızrağı atmayacaktı, dediler.
 
-103
-00:04:44,575 --> 00:04:46,488
+104
+00:04:46,015 --> 00:04:47,928
 Onları uyaran adam ölmüştü.
 
-104
-00:04:46,738 --> 00:04:49,782
+105
+00:04:48,178 --> 00:04:51,222
 Kimse çıkıp da, ya haklıysa, demedi.
 
-105
-00:04:49,982 --> 00:04:51,452
-[içeriden demir sesi]
-
 106
-00:04:51,502 --> 00:04:52,927
-At kapıdan sığmadı.
+00:04:51,422 --> 00:04:52,892
+[demir sesi]
 
 107
-00:04:53,177 --> 00:04:57,044
+00:04:52,942 --> 00:04:54,367
+At kapıdan sığmadı.
+
+108
+00:04:54,617 --> 00:04:58,484
 Düşmanın on yılda açamadığı
 gediği kendi elleriyle açtılar.
 
-108
-00:04:58,194 --> 00:05:02,173
+109
+00:04:59,634 --> 00:05:03,613
 Atın ayaklarına tekerlek
 taktılar, boynuna ip geçirdiler.
 
-109
-00:05:02,423 --> 00:05:07,639
+110
+00:05:03,863 --> 00:05:09,079
 Çocuklar şarkı söylüyor, o ipe bir kez
 dokunabilmek için birbirini itiyordu.
 
-110
-00:05:08,889 --> 00:05:10,417
+111
+00:05:10,329 --> 00:05:11,857
 Tam eşikte at durdu.
 
-111
-00:05:10,497 --> 00:05:11,727
-[içeriden demir sesi]
-
 112
-00:05:11,767 --> 00:05:12,868
-Şarkı kesildi.
+00:05:11,937 --> 00:05:13,167
+[demir sesi]
 
 113
-00:05:14,318 --> 00:05:16,113
-Çektiler, yine durdu.
+00:05:13,207 --> 00:05:14,308
+Şarkı kesildi.
 
 114
-00:05:16,153 --> 00:05:16,933
-[içeriden demir sesi]
+00:05:15,758 --> 00:05:17,553
+Çektiler, yine durdu.
 
 115
-00:05:16,973 --> 00:05:19,257
-Bu kez şarkı daha çabuk başladı.
+00:05:17,593 --> 00:05:18,373
+[demir sesi]
 
 116
-00:05:20,137 --> 00:05:20,967
-[içeriden demir sesi]
+00:05:18,413 --> 00:05:20,697
+Bu kez şarkı daha çabuk başladı.
 
 117
-00:05:21,007 --> 00:05:22,597
-Üçüncüde susan olmadı.
+00:05:21,577 --> 00:05:22,407
+[demir sesi]
 
 118
-00:05:23,177 --> 00:05:23,907
-[içeriden demir sesi]
+00:05:22,447 --> 00:05:24,037
+Üçüncüde susan olmadı.
 
 119
-00:05:23,947 --> 00:05:26,624
-Dördüncüde daha yüksek sesle söylediler.
+00:05:24,617 --> 00:05:25,347
+[demir sesi]
 
 120
-00:05:29,074 --> 00:05:31,806
-Kalabalığın içinde bir kadın bağırıyordu,
+00:05:25,387 --> 00:05:28,064
+Dördüncüde daha yüksek sesle söylediler.
 
 121
-00:05:31,896 --> 00:05:33,486
-kralın kızı Kassandra.
+00:05:30,514 --> 00:05:33,246
+Kalabalığın içinde bir kadın bağırıyordu,
 
 122
-00:05:33,736 --> 00:05:36,360
-Olacakları görürdü, ama lanetliydi,
+00:05:33,336 --> 00:05:34,926
+kralın kızı Kassandra.
 
 123
-00:05:36,450 --> 00:05:37,930
-kimse ona inanmazdı.
+00:05:35,176 --> 00:05:37,800
+Olacakları görürdü, ama lanetliydi,
 
 124
-00:05:38,180 --> 00:05:39,751
-KASSANDRA: Bu gece Truva yanacak!
+00:05:37,890 --> 00:05:39,370
+kimse ona inanmazdı.
 
 125
-00:05:40,601 --> 00:05:44,202
+00:05:39,620 --> 00:05:41,681
+[Kassandra] Bu gece Truva yanacak!
+
+126
+00:05:42,041 --> 00:05:45,642
 Dönüp bakan olmadı, tapınaklara
 çelenk asıyorlardı.
 
-126
-00:05:46,052 --> 00:05:49,955
+127
+00:05:47,492 --> 00:05:51,395
 Truva o gece, on yıldır
 ilk kez, korkmadan uyudu.
 
-127
-00:05:50,215 --> 00:05:51,685
-[içeriden demir sesi]
-
 128
-00:05:52,005 --> 00:05:54,078
-Ay vardı, deniz sessizdi.
+00:05:51,655 --> 00:05:53,125
+[demir sesi]
 
 129
-00:05:54,328 --> 00:05:55,973
-Gemiler geri geliyordu.
+00:05:53,445 --> 00:05:55,518
+Ay vardı, deniz sessizdi.
 
 130
-00:05:56,223 --> 00:06:00,416
+00:05:55,768 --> 00:05:57,413
+Gemiler geri geliyordu.
+
+131
+00:05:57,663 --> 00:06:01,856
 Aslında hiç gitmemişlerdi, yılanların
 geldiği o adanın arkasında
 
-131
-00:06:00,456 --> 00:06:01,778
+132
+00:06:01,896 --> 00:06:03,218
 geceyi beklediler.
 
-132
-00:06:02,328 --> 00:06:05,391
+133
+00:06:03,768 --> 00:06:06,831
 Başkomutanın gemisinden
 ateşle işaret verdiler.
 
-133
-00:06:06,141 --> 00:06:10,057
+134
+00:06:07,581 --> 00:06:11,497
 Dışarıdan bir el uzandı, atın
 karnındaki sürgüyü çekti.
 
-134
-00:06:10,807 --> 00:06:12,665
+135
+00:06:12,247 --> 00:06:14,105
 Bileğinde ip yarası vardı.
 
-135
-00:06:13,315 --> 00:06:14,409
+136
+00:06:14,755 --> 00:06:15,849
 O el benimdi.
 
-136
-00:06:16,659 --> 00:06:19,055
+137
+00:06:18,099 --> 00:06:20,495
 Resimde üç isim var, demiştim.
 
-137
-00:06:19,305 --> 00:06:21,764
+138
+00:06:20,745 --> 00:06:23,204
 İkisini okudum, birini sakladım.
 
-138
-00:06:23,014 --> 00:06:24,170
+139
+00:06:24,454 --> 00:06:25,610
 Üçüncüsü benim.
 
-139
-00:06:24,420 --> 00:06:25,420
+140
+00:06:25,860 --> 00:06:26,860
 Sinon.
 
-140
-00:06:26,484 --> 00:06:29,967
+141
+00:06:27,924 --> 00:06:31,407
 Rahip kendi sesiyle konuştu,
 kral kendi sesiyle,
 
-141
-00:06:30,057 --> 00:06:31,757
+142
+00:06:31,497 --> 00:06:33,197
 Kassandra kendi sesiyle.
 
-142
-00:06:32,007 --> 00:06:34,181
+143
+00:06:33,447 --> 00:06:35,621
 O genç adam hep benim sesimle.
 
-143
-00:06:34,931 --> 00:06:38,256
+144
+00:06:36,371 --> 00:06:39,696
 Çobanlar beni yakalamadı,
 önlerine ben çıktım.
 
-144
-00:06:38,506 --> 00:06:41,233
+145
+00:06:39,946 --> 00:06:42,673
 Odysseus beni hiç sevmedi, demiştim.
 
-145
-00:06:41,483 --> 00:06:44,307
+146
+00:06:42,923 --> 00:06:45,747
 Kuzenimdi. Atın içinde o da vardı.
 
-146
-00:06:44,857 --> 00:06:48,457
+147
+00:06:46,297 --> 00:06:49,897
 Yılanları ben göndermedim,
 onlar tanrıların işiydi.
 
-147
-00:06:48,707 --> 00:06:50,187
+148
+00:06:50,147 --> 00:06:51,627
 Ama işime yaradılar.
 
-148
-00:06:50,737 --> 00:06:54,483
+149
+00:06:52,177 --> 00:06:55,923
 On yıl yetmedi, bin gemi
 yetmedi, Aşil yetmedi.
 
-149
-00:06:54,733 --> 00:06:57,625
+150
+00:06:56,173 --> 00:06:59,065
 Ben ağladım, duvarı kendileri yıktılar.
 
-150
-00:06:59,075 --> 00:07:01,903
+151
+00:07:00,515 --> 00:07:03,343
 Truvalılar o demir sesini dört kez duydu.
 
-151
-00:07:02,153 --> 00:07:03,153
+152
+00:07:03,593 --> 00:07:04,593
 Sen de.
 
-152
-00:07:03,618 --> 00:07:05,414
+153
+00:07:05,058 --> 00:07:06,854
 Bu video dört kez durdu.
 
-153
-00:07:09,517 --> 00:07:10,347
-[içeriden demir sesi]
-
 154
-00:07:10,387 --> 00:07:12,087
-İnternetin gitti sandın.
+00:07:09,004 --> 00:07:10,917
+[Artık kimse ata bakmıyordu.]
 
 155
-00:07:14,015 --> 00:07:15,485
-[içeriden demir sesi]
+00:07:10,957 --> 00:07:11,787
+[demir sesi]
 
 156
-00:07:17,025 --> 00:07:18,495
-[içeriden demir sesi]
+00:07:11,827 --> 00:07:13,527
+İnternetin gitti sandın.
 
 157
-00:07:19,397 --> 00:07:20,177
-[içeriden demir sesi]
+00:07:14,127 --> 00:07:15,415
+[Artık bizdensin.]
 
 158
-00:07:20,217 --> 00:07:22,839
-Atın kapıda durduğunu yeni dinlemiştin,
+00:07:15,455 --> 00:07:16,635
+[demir sesi]
 
 159
-00:07:22,929 --> 00:07:24,141
-sesi tanıyordun.
+00:07:16,675 --> 00:07:18,425
+[Ya haklıysa, demedi.]
 
 160
-00:07:24,791 --> 00:07:27,351
-Dördünde de içinden demir sesi geldi,
+00:07:18,465 --> 00:07:19,545
+[demir sesi]
 
 161
-00:07:27,441 --> 00:07:29,086
-dördünde de kapatmadın.
+00:07:19,585 --> 00:07:20,797
+[Korkmadan uyudu.]
 
 162
-00:07:29,836 --> 00:07:32,395
-Apollon dönüş için bir can istemişti,
+00:07:20,837 --> 00:07:21,617
+[demir sesi]
 
 163
-00:07:32,485 --> 00:07:35,152
-ben kaçtım. Gemiler nasıl gitti?
+00:07:21,657 --> 00:07:24,279
+Atın kapıda durduğunu yeni dinlemiştin,
 
 164
-00:07:38,002 --> 00:07:39,048
-Aptal mıydın?
+00:07:24,369 --> 00:07:25,581
+sesi tanıyordun.
 
 165
-00:07:39,998 --> 00:07:42,341
-Değildin. Onlar da değildi.
+00:07:26,231 --> 00:07:28,791
+Dördünde de içinden demir sesi geldi,
 
 166
-00:07:42,791 --> 00:07:44,539
-İkinize de ben anlattım.
+00:07:28,881 --> 00:07:30,526
+dördünde de kapatmadın.
 
 167
-00:07:46,189 --> 00:07:47,189
-Sonu şu.
+00:07:31,276 --> 00:07:33,835
+Apollon dönüş için bir can istemişti,
 
 168
-00:07:47,651 --> 00:07:52,746
+00:07:33,925 --> 00:07:36,592
+ben kaçtım. Gemiler nasıl gitti?
+
+169
+00:07:39,442 --> 00:07:40,488
+Aptal mıydın?
+
+170
+00:07:41,438 --> 00:07:43,781
+Değildin. Onlar da değildi.
+
+171
+00:07:44,231 --> 00:07:45,979
+İkinize de ben anlattım.
+
+172
+00:07:47,629 --> 00:07:48,629
+Sonu şu.
+
+173
+00:07:49,091 --> 00:07:54,186
 Kapak açıldı, bizimkiler indi,
 şehrin kapılarını içeriden açtılar.
 
-169
-00:07:52,996 --> 00:07:54,988
+174
+00:07:54,436 --> 00:07:56,428
 Truva'yı uykusunda bastılar.
 
-170
-00:07:55,238 --> 00:07:56,805
+175
+00:07:56,678 --> 00:07:58,245
 Şehir o gece yandı.
 
-171
-00:07:57,855 --> 00:08:00,374
+176
+00:07:59,295 --> 00:08:01,814
 Benim ellerimi Truvalılar çözmüştü.
 
-172
-00:08:00,624 --> 00:08:03,499
+177
+00:08:02,064 --> 00:08:04,939
 Kassandra'nın ellerini bizimkiler bağladı.
 
-173
-00:08:04,349 --> 00:08:08,355
+178
+00:08:05,789 --> 00:08:09,795
 Bana bizdensin diyen kral,
 kendi sunağında öldürüldü.
 
-174
-00:08:08,605 --> 00:08:10,776
+179
+00:08:10,045 --> 00:08:12,216
 Gövdesini kumsalda bıraktılar.
 
-175
-00:08:11,026 --> 00:08:12,579
+180
+00:08:12,466 --> 00:08:14,019
 Başsız, isimsiz.
 
-176
-00:08:16,629 --> 00:08:20,338
+181
+00:08:18,069 --> 00:08:21,778
 En son kimin hikâyesine
 inandın, içine bakmadan?
 
-177
-00:08:24,788 --> 00:08:28,785
+182
+00:08:26,228 --> 00:08:30,225
 Aklına bir isim geldiyse,
 onu çoktan içeri almışsın.

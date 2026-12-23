@@ -11,11 +11,18 @@ def yazi(F, s, x, y, b, renk=(1, 1, 1), hiza='lm', golge=.75, ad='bebas', gen=1.
 def yaz_(ad, F): o = cv2.resize(bitir(F, 1, .55, .008), (1280, 720), interpolation=cv2.INTER_AREA); cv2.imwrite(T+f'k/{ad}.jpg', o, [1, 95])
 def yakin(ad, x, y, z, ayna=False):                      # 8x yakın plan resminden kare
     j = json.load(open(T+'yakin/yer.json'))[ad]; im = cv2.imread(T+f'yakin/{ad}.png'); k = j['olcek']; q = z*S/k; M = np.array([[q, 0, W/2-(x-j['x0'])*k*q], [0, q, H/2-(y-j['y0'])*k*q]], f32); F = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if q < .7 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255; m = cv2.warpAffine(np.full(im.shape[:2], 255, np.uint8), M, (W, H)).astype(f32)/255; return F, cv2.GaussianBlur(cv2.erode(m, np.ones((41, 41))), (0, 0), 24)[..., None]
-def A_():                                              # atın yüzü, göz bize; sağda karanlık ve söz
-    kam = (1890, 2352, 2.62); K = levha('levha').ciz(kam); F, E = K; Y, m = yakin('at_yuz', *kam); F[:] = F*(1-m)+Y*m; isikla(K, 0, -.7, -.6, .55, 1.); s = lambda x, y: ((x-kam[0])*kam[2]+960, (y-kam[1])*kam[2]+540)
-    F *= (1-.80*sg(uu, .02, .42)*1.)[..., None]; F = ton(F, (1.04, 1., .98), 1.12); K = (F, E)
-    x, y = s(1702, 2362); goz(K, x, y, 178, (.10, .22), 0, .20, .0); F = parla(F, .86, 20, .25)
-    yazi(F, 'SES', 1150, 380, 430); yazi(F, 'GELDİ', 1150, 760, 430, (.20, .74, 1.)); yaz_('A', F)
+def at_(kam, bakis, kar=(.02, .42), g=.82):                # atın yüzü: 8x baş + yeniden boyanmış gözler (at_goz.py)
+    import at_goz; K = levha('levha').ciz(kam); at_goz.at_yuz(K, kam, bakis=bakis); isikla(K, 0, -.7, -.6, .6, 1.); F, E = K
+    if kar: F *= (1-g*sg(uu, *kar))[..., None]
+    return parla(ton(F, (1.0, 1., 1.0), 1.16), .88, 20, .22)
+def A_():                                              # atın yüzü, göz bize; altta tek söz (başlık soruyu sorar, kapak cevabı fısıldar)
+    F = at_((1880, 2372, 2.75), (-.28, .05)); yazi(F, 'DUYDU', 1130, 400, 420); yazi(F, 'LAR', 1130, 775, 420, (.20, .74, 1.)); yaz_('A', F)
+def A2_():
+    F = at_((1720, 2360, 2.9), (-.28, .05), None); F *= (1-.88*sg(vv, .22, .62))[..., None]; yazi(F, 'DUYDULAR', 960, 850, 400, hiza='mm', renk=(.20, .74, 1.)); yaz_('A2', F)
+def D_():                                              # tek göz, dev; altında söz
+    F = at_((1712, 2392, 7.6), (-.28, .05), None); F *= (1-.72*sg(vv, .15, .75))[..., None]; yazi(F, 'İÇERİDEN SES GELDİ', 960, 905, 265, hiza='mm'); yaz_('D', F)
+def E_():                                              # göz solda, sağda tek sözcük üstüne iki satır
+    F = at_((1795, 2370, 4.1), (-.28, .05), (.10, .5), .88); yazi(F, 'DÖRT KEZ', 1130, 400, 300); yazi(F, 'DUYDULAR', 1130, 690, 300, (.20, .74, 1.)); yaz_('E', F)
 def B_():                                              # atın içi: bütün gözler bize
     import ic; F = ic.ic(3.1, olay=[(0, 'dinle'), (1.62, 'suclu'), (2.35, 'biz')], ses=1.62, isik=2.1); F = np.clip(F, 0, None)**.80; F *= (1-.55*sg(-vv, .52, .95))[..., None]; F = ton(F, (1, 1, 1), 1.10, 1.15); yazi(F, 'DUYDUN MU?', 960, 128, 268, (.20, .74, 1.), 'mm'); yaz_('B', F)
 def C_():                                              # atın yüzü ve içerideki gözler

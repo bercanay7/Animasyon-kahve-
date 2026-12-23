@@ -43,7 +43,10 @@ def boya_goz(o, x, y, en, rot, bx, by, kirp, acik, kas, ic, a=1.):
     def cz(P, w0):      # kalınlığı değişen mürekkep çizgisi
         m = mk(); P = np.asarray(P); k = np.interp(np.linspace(0, 1, len(P)), np.linspace(0, 1, len(w0)), w0); t = np.gradient(P, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; n = np.stack([-t[:, 1], t[:, 0]], 1)*(k/2)[:, None]; cv2.fillPoly(m, [X(np.vstack([P+n, (P-n)[::-1]]))], 255, cv2.LINE_AA, 4); return m.astype(f32)/255
     f = lambda m: m.astype(f32)/255 if m.dtype == np.uint8 else m; ak = f(ak); ir = f(ir)*ak; hl = f(hl)*ir; b = lambda m, q: cv2.GaussianBlur(m, (0, 0), max(.4, q*en)); golge = np.clip(b(cz(ust+(0, .06), [.03, .14, .18, .14, .03]), .035), 0, 1)*ak
-    def kat(m, renk, g=1.): m = (np.clip(m, 0, 1)*g*a)[..., None]; o[..., :3] *= 1-m; o[..., :3] += m*np.asarray(renk, f32); o[..., 3:] = o[..., 3:]*(1-m)+m
+    def kat(m, renk, g=1.):      # yalnız dolu dikdörtgende karıştırır
+        bx_, by_, bw, bh = cv2.boundingRect((m > .004).astype(np.uint8))
+        if not bw: return
+        q = o[by_:by_+bh, bx_:bx_+bw]; m = np.clip(m[by_:by_+bh, bx_:bx_+bw], 0, 1)*f32(g*a); q *= (1-m)[..., None]; q += m[..., None]*np.array((*renk, 1.), f32)
     kat(b(cz(egri([(-.60, .0), (-.35, -.20), (.0, -.27), (.35, -.19), (.60, .06)], .03), [.02, .18, .24, .22, .06]), .055), (.50, .45, .48), .55); kat(b(cz(alt+(0, .06), [.02, .08, .10, .07, .02]), .04), (.52, .47, .50), .45)
     kat(ak, (.965, .955, .955)); kat(golge, (.40, .35, .38), .60); kat(ir, (.050, .040, .055)); kat(hl, (.88, .87, .87), .85*min(1, ac*1.3))
     kat(cz(ust, [.035, .085, .108, .10, .075, .03]), (.05, .038, .05)); kat(cz(alt, [.02, .034, .044, .036, .02]), (.10, .08, .10), .85); kat(cz(egri([(-.50, .035), (-.66, .10)], .03), [.05, .012]), (.06, .05, .06), .9)
@@ -77,7 +80,7 @@ def _koy(F, ad, kam, q, x, y, sc, rot, isikci, arka=1., gol=.55, mil=None, ozel=
     m[:, 2] -= (x0, y0); r = np.clip(cv2.warpAffine(R, m, (x1-x0, y1-y0), flags=cv2.INTER_CUBIC if g2 > 1.15 else cv2.INTER_LINEAR), 0, 1); d = cv2.warpAffine(E, m, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR); al = r[..., 3:]; px, py = (M.xx[y0:y1, x0:x1]-W/2)/zs+kx, (M.yy[y0:y1, x0:x1]-H/2)/zs+ky
     o, s = isikci(px, py, d[..., 0], d[..., 1], d[..., 2]); ten = d[..., 3]; lum = (r[..., :3] @ np.array([.114, .587, .299], f32))/np.maximum(al[..., 0], .02); em = np.clip(lum, .02, 1)**(np.clip(.95-o-s, 0, 1)*.85); f = F[y0:y1, x0:x1]
     I = ozel(px, py, o, s) if ozel else (o[..., None]*SOG*(1.25+.55*ten[..., None])+s[..., None]*SIC*1.12)*(em*ten+(1-ten))[..., None]*arka
-    if gol: f *= 1-gol*cv2.GaussianBlur(al[..., 0], (0, 0), 14*zs)[..., None]
+    if gol: q = 4 if min(al.shape[:2]) > 60 else 1; b = cv2.GaussianBlur(cv2.resize(al[..., 0], (max(2, al.shape[1]//q), max(2, al.shape[0]//q)), interpolation=cv2.INTER_AREA), (0, 0), 14*zs/q); f *= 1-gol*cv2.resize(b, (al.shape[1], al.shape[0]), interpolation=cv2.INTER_LINEAR)[..., None]
     f *= 1-al; f += r[..., :3]*np.minimum(I, 1.25)
 def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(960., 540., 1.), salla=1., goz_isik=.70, karanlik=0., pala=True):
     """olay: [(zaman, hedef)..]; ses: demir sesinin zamanı (kılıç kapağa düşer, suçlu donar). isik: aralıktan sızan ışığın gücü. aci: ışık perdesinin yatıklığı (radyan; None: at yürürken kendisi gezer). serit: perdenin gücü.
@@ -101,7 +104,7 @@ def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(
         if ad in GOVDE: gx_, gy_, gs = GOVDE[ad]; _koy(F, 'b_'+ad, kam, qd-.004, x+gx_-(x-x_)*.4, y+gy_-(y-y_)*.5, gs/3, (rot-r_)*.35, isikci, arka)
         x += bas*11; rot += bas*.045; _koy(F, ad, kam, qd, x, y, sc, rot, isikci, arka); kx, ky, kz = cevrim(kam, qd); zs = kz*S; g = sc*zs; j = parca(ad)[1]; R = np.array([[math.cos(rot), -math.sin(rot)], [math.sin(rot), math.cos(rot)]])*g
         for ex, ey, en, er in j['goz']:
-            p = R @ (ex-j['mil'][0], ey-j['mil'][1])+((x-kx)*zs+W/2, (y-ky)*zs+H/2); e = en*1.30*g; ss = 3 if e < 110 else 2 if e < 260 else 1; rr = int(e*1.0)+3; X0, Y0 = int(p[0])-rr, int(p[1])-rr; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0+2*rr), min(H, Y0+2*rr)
+            p = R @ (ex-j['mil'][0], ey-j['mil'][1])+((x-kx)*zs+W/2, (y-ky)*zs+H/2); e = en*1.30*g; ss = 3 if e < 42 else 2 if e < 240 else 1; rr = int(e*.86)+3; X0, Y0 = int(p[0])-rr, int(p[1])-rr; a0, b0, a1, b1 = max(0, X0), max(0, Y0), min(W, X0+2*rr), min(H, Y0+2*rr)
             if a1 <= a0 or b1 <= b0: continue
             T = np.zeros((2*rr*ss, 2*rr*ss, 4), f32); boya_goz(T, (p[0]-X0)*ss, (p[1]-Y0)*ss, e*ss, er+rot, bx, by, max(0, kp), acik*(1-min(0, kp)*1.6), kas, 1 if ex < j['mil'][0] else -1); T = (cv2.resize(T, (2*rr, 2*rr), interpolation=cv2.INTER_AREA) if ss > 1 else T)[b0-Y0:b1-Y0, a0-X0:a1-X0]; f = F[b0:b1, a0:a1]
             o, s = isikci((M.xx[b0:b1, a0:a1]-W/2)/zs+kx, (M.yy[b0:b1, a0:a1]-H/2)/zs+ky, .62, 0., -.1); kendi = np.minimum((o[..., None]*1.8*SOG+s[..., None]*SIC)*arka, 1.05); li = np.maximum(kendi, goz_isik*(.72+.28*arka)*np.array((1., .95, .92), f32)); par = np.clip((T[..., :3].mean(2)/np.maximum(T[..., 3], .02)-.55)*3, 0, 1)[..., None]

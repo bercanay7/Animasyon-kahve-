@@ -1,7 +1,7 @@
 """166r'yi boyar. Üç zemin: 166r (bütün), 166r_z (figürsüz, alevsiz), 166r_a (figürsüz, alevli). Tuval yukarı doğru UST birim uzatılmıştır (y0 = -UST): ay için boş gece göğü.
-python g166_levha.py hazirla 166r|z|a   -> etiket + çizgi (VERI/g166/{E,L}_*.npy)
+python g166_levha.py hazirla ham|z|166r (bu sırayla)   -> etiket + çizgi (VERI/g166/{E,L}_*.npy)
 python g166_levha.py hizli 166r|z|a     -> VERI/hz_166r[_z|_a].jpg (2x)
-python g166_levha.py boya 166r|z|a I J  -> I..J şeritleri 4x (toplam 7 şerit) · python g166_levha.py piramit 166r|z|a"""
+python g166_levha.py boya 166r|z I J  -> I..J şeritleri 4x (toplam 7 şerit) · python g166_levha.py alevle 166r|a · python g166_levha.py piramit 166r|z|a"""
 import sys, json, time, os, numpy as np, cv2
 from g166_boya import *
 from g166_ciz import Tuval, yuz_ciz
@@ -13,10 +13,18 @@ def cizgi4(): return cv2.imread(f'{GG}/L4d.png', 0)
 def bolgeler(): return json.load(open(f'{KOK}/boya/166r.json'))
 def z_ek(): return json.load(open(f'{KOK}/boya/166r_temiz.json'))['bolge']
 def secim(tur):
-    B = bolgeler()
-    if tur == '166r': return B
-    ates = lambda b: b['sinif'] == 'ates' and 'alev' in (b.get('figur') or '')
-    return [b for b in B if not b.get('figur') or b['figur'] in KALAN]+z_ek()+([b for b in B if ates(b)] if tur == 'a' else [])
+    """166r: alevler ayrıca (ates.py) çizilir, altlarına evler konur; z: figürsüz ve alevsiz"""
+    B = [b for b in bolgeler() if b['sinif'] != 'ates']; Z = z_ek()
+    if tur == '166r': i = next(j for j, b in enumerate(B) if b.get('figur') and b['figur'] not in KALAN+('ufuk_gemi',)); return B[:i]+[b for b in Z if b['ad'].startswith('z_ev')]+B[i:]
+    return [b for b in B if not b.get('figur') or b['figur'] in KALAN]+Z
+def alev_maskesi(boy=4):
+    """baskıdaki alevlerin kapladığı yer (2x, UST'li)"""
+    E = np.load(f'{GG}/E_ham.npy'); A = [i+1 for i, b in enumerate(bolgeler()) if b['sinif'] == 'ates']; return cv2.dilate(np.isin(E, A).astype(np.uint8), np.ones((2*boy+1,)*2, np.uint8))
+def alevle(O, k, kok, adlar=None, t=0., isik=1.):
+    """levhaya durağan alevleri ve duvarlara vuran ışığı ekler (BGR 0..1)"""
+    import ates; adlar = adlar or ates.SEHIR; h, w = O.shape[:2]; q = 8; X, Y = np.meshgrid(np.arange(0, w+q, q, dtype=f32)/k+kok[0], np.arange(0, h+q, q, dtype=f32)/k+kok[1]); I = np.zeros(X.shape, f32)
+    for ad in adlar: D = ates.ALEVLER[ad]; cx, cy = ates._orta(D); b = cy-min(p[3] for p in D); r = max(b, 50)*1.25; I += np.exp(-((X-cx)/r)**2-((Y-cy+b*.3)/(r*.95))**2)*min(1.3, .45+b/150)
+    I = cv2.resize(np.clip(I, 0, 1.6), ((w//q+1+(w % q > 0))*q, (h//q+1+(h % q > 0))*q), interpolation=cv2.INTER_LINEAR)[:h, :w, None]*isik; O *= 1+I*R(.05, .55, 1.65); O += I*R(.012, .045, .150); return ates.bas(O, k, kok, adlar, t)
 def kati_kirp(E, S, pay=.9):
     """kati bölgenin etiketi çokgeninin dışına taşmaz"""
     for i, b in enumerate(S):
@@ -69,20 +77,27 @@ def pencereleri_bul(L4, B, tohum=4, oran=.30):
 if __name__ == '__main__':
     kip, tur = sys.argv[1], sys.argv[2]; T0 = time.time()
     if kip == 'hazirla':
-        if tur == '166r': L = uzat(cizgi4()); ust_tamam(Tuval(L, 4, (0, -UST), 7), cizgi4())
-        else: L = cv2.imread(f'{GG}/Lz.png', 0)
+        if tur == 'ham': L = uzat(cizgi4()); ust_tamam(Tuval(L, 4, (0, -UST), 7), cizgi4()); np.save(f'{GG}/E_ham.npy', etiket(bolgeler(), L)); print('ham', f'{time.time()-T0:.1f}'); sys.exit()
+        Lz = cv2.imread(f'{GG}/Lz.png', 0)
+        if tur == '166r': L = uzat(cizgi4()); ust_tamam(Tuval(L, 4, (0, -UST), 7), cizgi4()); m = cv2.resize(alev_maskesi(), (L.shape[1], L.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; fg = np.isin(np.load(f'{GG}/E_ham.npy'), [i+1 for i, b in enumerate(bolgeler()) if b.get('figur') and b['sinif'] != 'ates']); m &= ~(cv2.resize(fg.astype(np.uint8), (L.shape[1], L.shape[0]), interpolation=cv2.INTER_NEAREST) > 0); L[m] = Lz[m]
+        else: L = Lz
         B = secim(tur)
-        if tur == 'a':
-            L0 = uzat(cizgi4()); m = np.zeros((L.shape[0]//2, L.shape[1]//2), np.uint8); E0 = np.load(f'{GG}/E_166r.npy'); A = [i+1 for i, b in enumerate(bolgeler()) if b['sinif'] == 'ates' and 'alev' in (b.get('figur') or '')]; m = cv2.dilate(np.isin(E0, A).astype(np.uint8), np.ones((3, 3), np.uint8)); q = cv2.resize(m, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; L[q] = L0[q]
         E = etiket(B, L); np.save(f'{GG}/L_{tur}.npy', L); np.save(f'{GG}/E_{tur}.npy', E); json.dump({str(a): b for a, b in eksenler(E.astype(np.int32)).items()}, open(f'{GG}/X_{tur}.json', 'w'))
         if tur == 'z': W = pencereleri_bul(L, B); json.dump(W, open(f'{GG}/W.json', 'w')); print(len(W), 'pencere')
     elif kip == 'hizli': D = al(tur); H, W = D[0].shape[0]//4, D[0].shape[1]//4; a, b = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (-60, H-UST); O = boya_kirp(tur, 0, a, W, b, 2, D=D); cv2.imwrite(f'{V}/hz_166r{"" if tur == "166r" else "_"+tur}.jpg', u8(O), [1, 90])
+    elif kip == 'alevle':                            # 166r ve 166r_a: boyanmış levhaya alev
+        A = ['g_alev_9', 'yer'] if tur == '166r' else []; import ates; K_ = 'z' if tur == 'a' else tur; O = np.load(f'{GG}/O_{K_}.npy', mmap_mode='r'); H, W = O.shape[0]//4, O.shape[1]//4; M = np.lib.format.open_memmap(f'{GG}/A_{tur}.npy', 'w+', np.uint8, O.shape); E = np.load(f'{GG}/E_ham.npy') if tur == '166r' else None
+        for i in range(N):
+            a, b = i*H//N, (i+1)*H//N; q = O[a*4:b*4].astype(f32)/255; p = alevle(q.copy(), 4, (0, a-UST), ates.SEHIR+A, isik=.55 if tur == '166r' else 1.)
+            if E is not None: fg = np.isin(E[a*2:b*2], [j+1 for j, c in enumerate(bolgeler()) if c.get('figur') and c['sinif'] != 'ates' and c['figur'] not in ('g_mesale', 'g_gemi')]); g = G(cv2.resize(fg.astype(f32), (q.shape[1], q.shape[0]), interpolation=cv2.INTER_LINEAR), 1.)[..., None]; p = p*(1-g)+q*g
+            M[a*4:b*4] = u8(p)
+        M.flush()
     elif kip == 'boya':
         D = al(tur); H, W = D[0].shape[0]//4, D[0].shape[1]//4; p = f'{GG}/O_{tur}.npy'; M = np.lib.format.open_memmap(p, 'r+' if os.path.exists(p) else 'w+', np.uint8, (H*4, W*4, 3))
         for i in range(int(sys.argv[3]), int(sys.argv[4])+1): a, b = i*H//N, (i+1)*H//N; M[a*4:b*4] = u8(boya_kirp(tur, 0, a-UST, W, b-UST, 4, D=D)); print('şerit', i, f'{time.time()-T0:.1f}', flush=True)
         M.flush()
     elif kip == 'piramit':
-        from duzey import yaz; ad = {'166r': '166r', 'z': '166r_z', 'a': '166r_a'}[tur]; O = np.load(f'{GG}/O_{tur}.npy'); L = []; k = 4
+        from duzey import yaz; ad = {'166r': '166r', 'z': '166r_z', 'a': '166r_a'}[tur]; O = np.load(f'{GG}/{"O" if tur == "z" else "A"}_{tur}.npy'); L = []; k = 4
         while min(O.shape[:2]) > 200: yaz(ad, O, k, 0, -UST, L); O = cv2.resize(O, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); k = k/2 if k/2 != int(k/2) else int(k/2)
         json.dump(L, open(f'{V}/duzey/{ad}.json', 'w'), indent=1)
     print(kip, tur, f'{time.time()-T0:.1f}')

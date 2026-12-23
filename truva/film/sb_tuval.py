@@ -53,6 +53,10 @@ class Tuval:
                 x += L
             y += lp(ara, u)*r.uniform(.82, 1.18); kalan -= 1
         return s
+    def sirt(s, P, boy, n, kalin=3., egik=0., pay=(0, .22, .55, 1), ince=(1.1, 1.8), kes=None, kopuk=.3):
+        """toprak sırtı: koyu tepe çizgisi, altında ona uyan, aşağı indikçe seyrelen tarama"""
+        P = np.asarray(P, f32); u = np.linspace(0, 1, len(P))[:, None]; alt = P*.45+(P[0]*(1-u)+P[-1]*u)*.55; alt[:, 1] += boy; alt[:, 0] += egik; s.tarama(P+(0, 2.2), alt, n, ince, kopuk, pay, kes=kes, bas=.12); s.cizgi(P, [kalin*.35, kalin, kalin*.9, kalin*.3], (.3, .2), pur=.22, kes=kes); return s
+    def cakil(s, HAM, P, mil, x, y, b, ayna=False): return s.tasi(HAM, P, (x, y), b, float(s.r.uniform(-.05, .05)), ayna, mil=mil, carp=True)
     def maske(s, P, yum=0.): return poli(P, 0, 0, s.w, s.h, yum)
     def yaz(s, ad): cv2.imwrite(f'{TAHTA}/{ad}_4x.png', np.clip(s.L, 0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 3]); print(ad, 'çizgi', s.L.shape)
     def bak(s, o, x0=0, y0=0, x1=None, y1=None, w=1400, ad=0):

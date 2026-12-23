@@ -194,7 +194,7 @@ class Tuval:
         q = cv2.GaussianBlur(c['D'], (0, 0), .45*c['kat']); gx, gy = cv2.Sobel(q, cv2.CV_32F, 1, 0, ksize=3), cv2.Sobel(q, cv2.CV_32F, 0, 1, ksize=3); n = np.sqrt(gx*gx+gy*gy)+1e-5; return sg((gx*.80+gy*.60)/n, .05, .65)
     def toprak(s, c, alt):
         I, Y, L, n1, n2, n3, D, Wd, kon = [c[k] for k in ('I', 'Y', 'L', 'n1', 'n2', 'n3', 'D', 'Wd', 'kon')]; N = c['N']; cam = (1+.09*n1+.07*n2+.05*n3)[..., None]; g = np.clip(.50+.20*n1-.85*np.clip(Y-.12, 0, 1)+.10*n2, 0, 1); T = uc(g, (R(.085, .092, .080), R(.120, .150, .118), R(.150, .225, .165)) if alt != 'dag' else (R(.095, .10, .08), R(.145, .175, .125), R(.20, .27, .185)))*cam; G = s.altin_renk(c); ince = 1-kon
-        T = T*(1-.40*np.exp(-np.clip(D-Wd*.5, 0, None)/1.1)*kon)[..., None]; T = lerp(T, SIYAH*.92, (L(.70, .05)*kon*.95)[..., None]); rim = np.exp(-((D-Wd*.72-.60)/.36)**2)*kon*sg(N(10, 51), -.9, .5); T = lerp(T, G, (rim*(.80 if alt else .72))[..., None])
+        T = T*(1-.40*np.exp(-np.clip(D-Wd*.5, 0, None)/1.1)*kon)[..., None]; T = lerp(T, SIYAH*.92, (L(.70, .05)*kon*.95)[..., None]); rim = np.exp(-((D-Wd*.72-.60)/.36)**2)*kon*sg(N(10, 51), -.9, .5); T = lerp(T, G, (rim*(.74 if alt else .46))[..., None])
         ser = sg(N(17, 52)+.5*N(5, 53), -1.0, 1.1); T = lerp(T, SIYAH, (L(.50, .06)*ince*(1-ser)*.75)[..., None]); T = lerp(T, G, (L(.42, .07)*ince*ser*(.80 if alt else .66)*np.clip(1.25-Y*1.1, .25, 1))[..., None])
         if alt: T = lerp(T, G, (c['AL']*.85)[..., None])
         return T
@@ -251,6 +251,9 @@ def tuval(z=False):
 if __name__ == '__main__':
     k = sys.argv[1]; t = time.time()
     if k == 'dene': T = tuval(); print(f'kuruldu {time.time()-t:.1f}s'); v = list(map(float, sys.argv[2:7])); im = T.pencere(*v[:4], kat=v[4]); cv2.imwrite(sys.argv[7], (im*255+.5).astype(np.uint8), [1, 92]); print(sys.argv[7], im.shape, f'{time.time()-t:.1f}s')
+    if k == 'zcok':
+        T = tuval(True)
+        for q in sys.argv[2:]: v = q.split(','); im = T.pencere(*map(float, v[:4]), kat=float(v[4])); cv2.imwrite(f'{IS}/{v[5]}.jpg', (im*255+.5).astype(np.uint8), [1, 92]); print(v[5], im.shape, f'{time.time()-t:.1f}s', flush=True)
     if k == 'cok':      # cok "x0,y0,x1,y1,kat,cikti" ...
         T = tuval()
         for q in sys.argv[2:]: v = q.split(','); im = T.pencere(*map(float, v[:4]), kat=float(v[4])); cv2.imwrite(f'{IS}/{v[5]}.jpg', (im*255+.5).astype(np.uint8), [1, 92]); print(v[5], im.shape, f'{time.time()-t:.1f}s', flush=True)

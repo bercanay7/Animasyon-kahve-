@@ -277,6 +277,7 @@ def srt_denetimi(r, srt, satir, zamanli, video_sure):
     for x in satir:
         hedef, top, ilk = len(norm(x["alt"]).split()), 0, None
         while j < len(O) and top < hedef:
+            if not norm(O[j]["metin"]): j += 1; continue      # yalnız [ses betimi] olan öbek söz sayılmaz
             ilk = O[j] if ilk is None else ilk
             top += len(norm(O[j]["metin"]).split()); son = O[j]; j += 1
         if ilk is None:
