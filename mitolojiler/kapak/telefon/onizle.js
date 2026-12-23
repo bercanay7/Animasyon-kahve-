@@ -1,0 +1,11 @@
+const {chromium}=require('playwright'),fs=require('fs');const R='/home/user/Animasyon-kahve-/',F='/tmp/claude-0/s/168265060195/scratchpad/mitwt/mitolojiler/kapak/final/';
+const u=f=>'data:image/jpeg;base64,'+fs.readFileSync(f).toString('base64');
+const T='Bildiğin Hikâyeleri Kim Değiştirdi?',B={a:[F+'avci_yoktu.jpg',T,'17:20'],m:[F+'medusayi_katili_anlatti.jpg',T,'17:20'],k:[F+'kim_sildi.jpg',T,'17:20']};
+const K=[[R+'mary-stuart/kapak/kapak_a.jpg','Mary Stuart: Bir Kraliçenin Sonu','12:04'],[R+'ikaros/kapak/kapak_a.jpg','İkaros Neden Düştü?','5:55'],[R+'cernobil/kapak/A.jpg','Çernobil: O Gece Ne Oldu?','10:48'],[R+'milton/kapak/kapak_a.jpg','Kayıp Cennet: Şeytan Haklı mıydı?','11:32'],[R+'prometheus/kapak.jpg','Prometheus Ateşi Neden Çaldı?','9:10'],[R+'biyografi/theodora/kapak/kapak_M.jpg','Theodora: Kaçmayan İmparatoriçe','13:14']];
+const s=([f,t,d],w)=>`<div class=r><div class=t style="width:${w}px;height:${w*9/16}px"><img src="${u(f)}"><i>${d}</i></div><div class=y><b>${t}</b><span>Kanal adı<br>12 B görüntüleme · 3 gün önce</span></div></div>`;
+const css=`*{box-sizing:border-box}body{margin:0;background:#0f0f0f;color:#f1f1f1;font-family:Roboto,"DejaVu Sans",Arial,sans-serif;width:390px}.h{padding:12px 12px 6px;font-size:13px;color:#aaa}.r{display:flex;gap:10px;padding:6px 12px}.t{position:relative;border-radius:8px;overflow:hidden;flex:none}.t img{width:100%;height:100%;object-fit:cover;display:block}.t i{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.8);font:500 11px Arial;padding:2px 4px;border-radius:4px}.y b{font-size:14px;font-weight:500;line-height:18px;display:block}.y span{font-size:12px;color:#aaa;line-height:16px;display:block;margin-top:4px}.g .r{display:block;padding:0 0 14px}.g .t{border-radius:0}.g .y{padding:10px 12px 0}`;
+(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:390,height:844},deviceScaleFactor:3});
+const cek=async(h,o,c='')=>{await p.setContent(`<style>${css}</style><div class="${c}">${h}</div>`);await p.waitForTimeout(150);await p.screenshot({path:o})};const O=__dirname+'/';
+await cek('<div class=h>Önerilenler (küçük liste)</div>'+s(K[0],160)+s(B.a,160)+s(K[2],160)+s(B.m,160)+s(K[4],160)+s(B.k,160)+s(K[1],160)+s(K[3],160),O+'liste.png');
+await cek(s(K[5],390)+s(B.a,390)+s(B.m,390),O+'buyuk.png','g');
+await b.close()})();

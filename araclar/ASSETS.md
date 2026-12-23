@@ -74,3 +74,8 @@
 ## 22 Aralık 2026 araçları (depoda kod ya da model dosyası yok, yalnız kendi betiğimiz)
 - Blender `bpy` 5.3.1 (PyPI, GPL-3.0; çıktı lisansa bağlı değil): `araclar/blender/`.
 - Real-ESRGAN `RealESRGAN_x4plus_anime_6B` (BSD-3, github.com/xinntao/Real-ESRGAN v0.2.2.4) ve `spandrel` (MIT), PyTorch (BSD-3): `araclar/buyut/`.
+- Çivi yazısı fontu Nabû-Ninua-iḫsus (© Robin Leroy, OFL 1.1; Yeni Asur biçimleri): `araclar/blender/tablet.py`. Dosya depoda yok, yalnız render edilmiş kareler var. Künyesi video açıklamasına konur.
+| MakeHuman çekirdek ağı ve şekil hedefleri (`base.obj`, `targets/`), MPFB 2.0.18 paketinden; yalnız veri kullanıldı, eklenti kodu (GPL) çalıştırılmadı | extensions.blender.org (sha256 doğrulandı) | https://static.makehumancommunity.org/about/license.html | çekirdek varlıklar CC0 | ağ depoya girmez, yalnız render'ı kullanılır (22 Aralık 2026) | Mitoloji filmi kapağı: kız ve elleri |
+| Mitoloji filmi açılışı (22 Aralık 2026): altı Met nesnesi (217363 damask, 222448 dantel, 227893 duvar halısı, 468492 kapı, 198868 şamdan, 205203 makas) ve 1697 Perrault sayfası | collectionapi.metmuseum.org (`isPublicDomain: true`), Commons | ayrıntı `mitolojiler/VARLIKLAR.md` | CC0 / kamu malı | kesildi, renklendirildi | Kırmızı Başlıklı Kız |
+| Mitoloji filmi (23 Aralık 2026): Met Open Access nesneleri (Guillain, Bosse, Callot, Goya, Dürer, Raimondi, Hollar, Greuze, Tempesta, Tardieu, Küsel, Canova, Sukenobu, Shigemasa ve başkaları), Grimm 1812 ve 1819 sayfaları | collectionapi.metmuseum.org (`isPublicDomain: true`), Deutsches Textarchiv | ayrıntı `mitolojiler/VARLIKLAR.md` | CC0 / kamu malı |
+| IS-Net kesim ağı (`isnet.onnx`; depoda yok) | github.com/xuebinqin/DIS | Apache-2.0 | yalnız araç; filmde kesim sonucu var |

@@ -5,7 +5,7 @@
 **Ne zaman:** gerçek ışık, malzeme ve hacim isteyen açılış, kapanış, nesne ve kapak planları. Filmin tamamı değil: figürler 2B motorda kalır (three.js mimarisi Theodora'da kolaj dokusundan ayrışmıştı).
 
 ```bash
-python3.13 -m venv /root/.venv-blender && /root/.venv-blender/bin/pip install bpy     # ~430 MB iner, ~1 GB yer; ortam sıfırlanınca yeniden
+python3.13 -m venv /root/.venv-blender && /root/.venv-blender/bin/pip install bpy scipy pillow fonttools brotli     # ~430 MB iner, ~1 GB yer; ortam sıfırlanınca yeniden
 /root/.venv-blender/bin/python -W ignore araclar/blender/vazo.py LEVHA.png CIKTI/ --on 0.55 --sure 4 --yakin 1
 ```
 `/tmp` yavaş inerse komut arka planda çalıştırılır; 2 dakikalık sınır yarıda keser.

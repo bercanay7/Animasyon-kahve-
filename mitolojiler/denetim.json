@@ -1,0 +1,20 @@
+{
+  "srt": "teslim/kirmizi_baslikli_kiz.tr.srt",
+  "kapaklar": [
+    "teslim/kapak_avci_gelmedi_1280.jpg"
+  ],
+  "basliklar": [
+    "Kırmızı Başlıklı Kız'ı Kim Kurtardı?"
+  ],
+  "kapak_yazilari": [
+    "AVCI GELMEDİ"
+  ],
+  "alt_bant": {
+    "durum": "GEÇTİ",
+    "kanit": "Ekran yazıları tam boy karelerde y < 880; en alttaki 'acılar çekti' 830'a alındı (23 Aralık)."
+  },
+  "sapmalar": {
+    "video_bicim": "60 kare: kullanıcının isteği (22 Aralık, 'mümkünse 60 FPS')",
+    "konusmasiz_ses": "kuyruk gürültü değil, ninninin tamamlandığı kapanış müziği; 8:32 ise koşu öncesi kurt ve ip sahnesi (bilerek)"
+  }
+}
