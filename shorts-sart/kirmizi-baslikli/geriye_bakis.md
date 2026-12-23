@@ -15,4 +15,6 @@
 
 **Taze gözün bulup düzelttirdikleri:** eski kitap sayfası üstünde altyazı okunmuyordu (arkasına koyu zemin); 1812 sayfasında bir sonraki masalın ("çocukların kasaplık oyunu") başlığı görünüyordu, karartıldı (yıl geçişinde bir an küçük boyda hâlâ görünüyor); Pandora yakın planı kapaktaki çıplak figüre giriyordu, anahtar deliğine indi; Medusa'da "saldırdı" gün batımı gibi okunuyordu, dalga artık yüzü örtüyor.
 
-**Zayıf kalan:** "Tuvaletim geldi"de erik ağacı ve düğüm; Külkedisi'nde yaklaşık 20 saniye Almanca sayfa; Bakma sesi kapalı izleyene hileyi anlatamıyor.
+**Zayıf kalan:** "Tuvaletim geldi"de erik ağacı ve düğüm; Bakma sesi kapalı izleyene hileyi anlatamıyor.
+
+**Külkedisi v2 (merkezin itirazı, aynı gece):** filmde kanıt olan kitap sayfası Shorts'ta 20 saniye boyunca tek görüntüydü. Söylenen iş artık ekranda oluyor: Vermeer'in su testili kızı Külkedisi, Bronzino'nun genç adamı prens. Ders: Shorts'ta cümlenin fiili görülür (ayıklıyor, kulağına söylüyor, konuyor); belge 2,5 saniyeyi geçmez ve hemen ardından insan gelir. `kapak/kaynak/prens.webp` prens değil Bodhisattva başıdır, bu işte kullanılmaz.
