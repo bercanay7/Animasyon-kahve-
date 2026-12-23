@@ -85,7 +85,9 @@ def yaprak(): s = T(120, 120, 7); s.alan([(60, 12), (96, 40), (100, 78), (60, 10
 def satir(s, x0, x1, y, h=20, k=4):     # okunmayan el yazısı
     x = x0
     while x < x1:
-        l = min(s.r.uniform(40, 120), x1-x); X = np.arange(x, x+l, 5); cv2.polylines(s.i, [np.stack([X, y+h*.32*np.sin(X/6.5+y)+h*.18*np.sin(X/3.1)], 1).astype(np.int32)], False, 1., k, cv2.LINE_AA); s.r.random() < .5 and s.cz([(x+l*.5, y-h*.3), (x+l*.55, y-h*1.0)], k); x += l+s.r.uniform(16, 30)
+        l = min(s.r.uniform(40, 120), x1-x)
+        if l < 34: break
+        X = np.arange(x, x+l, 5); cv2.polylines(s.i, [np.stack([X, y+h*.32*np.sin(X/6.5+y)+h*.18*np.sin(X/3.1)], 1).astype(np.int32)], False, 1., k, cv2.LINE_AA); s.r.random() < .5 and s.cz([(x+l*.5, y-h*.3), (x+l*.55, y-h*1.0)], k); x += l+s.r.uniform(16, 30)
 @once
 def belge(sat=9, w=1000, h=1200, dip=True, seed=11):
     s = T(w, h, seed); g = [(30, 24)]+[(x, 24+s.r.uniform(-5, 5)) for x in range(90, w-60, 60)]+[(w-28, 30), (w-34, h-30)]+[(x, h-26+s.r.uniform(-6, 6)) for x in range(w-90, 60, -60)]+[(26, h-28)]; s.alan(g, 8); s.tara([(w-60, 40), (w-34, 40), (w-38, h-36), (w-64, h-36)], .1, 13, 3)
@@ -233,16 +235,15 @@ TURBAN = once(lambda: kes(85, [(935, 1590), (960, 1540), (1010, 1505), (1110, 14
 def sah(t, n, K, acil=None, isk=None, a=1., dx=0, kay=True, **kw):
     F = zemin(t, dx); cek(F, t, n, K, acil=acil, a=a, **kw); F = kaynat(F, t) if kay else F; return isik(F, *(isk or (960, 480, .72, .62)))
 def bayezid_arka(F, X, Y, s, kol=0., bas_=0.):   # kol 0: yanda, 1: başında
-    b, l, r, h = SIRT(), KOLS(), KOLD(), TURBAN(); M = lambda p, dx, dy, x, y, rr=0., sx=1, k=1.: MT(p, dx, dy, X+(x-1300)*s, Y+(y-2300)*s, s*k, r=rr, sx=sx)
-    bas(F, b, M(b, 1300, 2300, 1300, 2300), golge=.5, off=(16, 20)); bas(F, l, M(l, 1185, 2175, 1195, 2230, lerp(-1.75, -.10, kol)), golge=.3); bas(F, r, M(r, 1440, 2260, 1425, 2235, lerp(2.2, -.25, kol)), golge=.3); bas(F, h, M(h, 1090, 1600, 1300, 2050+bas_, -.12, k=1.02), golge=.35); return F
-
+    b, r, h = SIRT(), KOLD(), TURBAN(); M = lambda p, dx, dy, x, y, rr=0., sx=1, k=1.: MT(p, dx, dy, X+(x-1300)*s, Y+(y-2300)*s, s*k, r=rr, sx=sx); q = lerp(2.25, -.42, kol)
+    bas(F, b, M(b, 1300, 2300, 1300, 2300), golge=.5, off=(16, 20)); bas(F, h, M(h, 1090, 1600, 1300, 2050+bas_, -.12, k=1.02), golge=.35); bas(F, r, M(r, 1455, 2255, 1172, 2235, -q, sx=-1), golge=.35); bas(F, r, M(r, 1455, 2255, 1430, 2235, q), golge=.35); return F
 KURSUN = R.__new__(R); _g = MUH.c.mean(axis=2, keepdims=True); KURSUN.a, KURSUN.c, KURSUN.w, KURSUN.h = MUH.a, (_g*np.array((1.15, 1.25, 1.35), f32)*1.25).astype(f32), MUH.w, MUH.h
-def kurye_golge(F, t, X0, Y0, c=1.12, a=.68, hiz=4.3):   # kurye yalnız gölgesiyle görünür
+def kurye_golge(F, t, X0, Y0, c=1.12, a=.68, hiz=4.3, eg=.40, bs=.82):   # kurye yalnız gölgesiyle görünür
     m = np.zeros((420, 340), np.uint8); f = t*hiz+.8
     cv2.ellipse(m, (150, 66), (27, 34), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 46), (62, 11), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 38), (30, 20), 0, 0, 360, 255, -1); cv2.fillPoly(m, [np.array([(112, 98), (188, 98), (214, 262), (90, 262)])], 255); cv2.fillPoly(m, [np.array([(84, 170), (126, 160), (130, 226), (88, 232)])], 255)
     for q in (0, math.pi): x2 = 150+56*math.sin(f+q)*(hiz > 0); cv2.line(m, (150, 250), (int((150+x2)/2+10), 326), 255, 27); cv2.line(m, (int((150+x2)/2+10), 326), (int(x2+(0 if hiz else (26 if q else -14))), 404-int(16*max(0, math.cos(f+q))*(hiz > 0))), 255, 21)
     cv2.line(m, (182, 112), (int(206+16*math.sin(f)*(hiz > 0)), 214), 255, 17); cv2.line(m, (118, 112), (int(98-16*math.sin(f)*(hiz > 0)), 214), 255, 17)
-    M = np.array(((c, -.72*c, X0-150*c+.72*c*404), (0, .56*c, Y0-.56*c*404)), f32); g = cv2.GaussianBlur(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR).astype(f32)/255, (0, 0), 2.6*max(1, c/1.6)); F *= (1-a*g)[..., None]; return F
+    M = np.array(((c, -eg*c, X0-150*c+eg*c*404), (0, bs*c, Y0-bs*c*404)), f32); g = cv2.GaussianBlur(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR).astype(f32)/255, (0, 0), 2.6*max(1, c/1.6)); F *= (1-a*g)[..., None]; return F
 KUL = {'a': once(lambda: kes(68, [(262, 640), (290, 590), (360, 565), (430, 590), (462, 640), (445, 720), (445, 1045), (285, 1045), (285, 720)], 2.2, 4)), 'b': once(lambda: kes(68, [(992, 1000), (1020, 950), (1070, 930), (1130, 955), (1148, 1005), (1135, 1050), (1135, 1385), (1010, 1385), (1010, 1050)], 2.4, 4)), 'c': once(lambda: kes(23, [(1614, 855), (1826, 855), (1826, 960), (1800, 965), (1800, 1455), (1640, 1455), (1640, 965), (1614, 960)], 2.0, 4)), 'd': once(lambda: kes(23, [(2150, 850), (2190, 790), (2260, 760), (2330, 790), (2362, 850), (2350, 920), (2350, 1420), (2170, 1420), (2170, 920)], 2.0, 4))}
 KULK = dict(a=(365, 1045, 480), b=(1072, 1385, 455), c=(1720, 1455, 600), d=(2260, 1420, 660))   # taban ortası, yükseklik
 def kuleler(F, L, a=1.):  # L: [(ad, X, Y, ekran yüksekliği)]
@@ -268,3 +269,23 @@ def muh_yari():   # ortadan kırılmış mühür
     for q in (m, 1-m): z = R.__new__(R); z.a = MUH.a*q; z.c = MUH.c*q[..., None]; z.w, z.h = MUH.w, MUH.h; L.append(z)
     return L
 def uzak_kule(F, t, cx=1400, uf=560, s=.16): p = TEPE(); bas(F, p, MT(p, 1190, 3286, cx, uf+22, s*1.9, sy=.55), golge=0); return kuleler(F, [('c', cx+10, uf-40*s/.16*.55, 210*s/.16)])
+
+CEM72B = once(lambda: kes(72, Zz(900, 1050, 1.0588, 0, [(290, 90), (335, 53), (387, 63), (457, 183), (503, 208), (473, 272), (447, 292), (442, 350), (428, 382), (482, 430), (532, 540), (578, 640), (584, 700), (562, 738), (470, 738), (382, 770), (372, 812), (290, 822), (260, 797), (185, 777), (88, 692), (78, 640), (113, 530), (178, 400), (248, 343), (300, 343), (268, 300), (283, 265), (238, 222), (232, 180)]), 2.6, 3))
+KASE = once(lambda: kes(72, Zz(900, 1050, 1.0588, 0, [(286, 922), (340, 930), (420, 903), (530, 903), (613, 935), (613, 982), (587, 1020), (606, 1060), (592, 1088), (480, 1102), (368, 1072), (338, 1056), (350, 1010), (328, 970), (335, 947)]), 2.4, 3))
+SAPKA = once(lambda: kes(115, [(674, 1470), (702, 1448), (778, 1440), (790, 1412), (850, 1398), (920, 1413), (928, 1448), (990, 1458), (1012, 1474), (962, 1496), (850, 1507), (720, 1497)], 4.0, 3))
+PAPA = once(lambda: kes(119, [(1395, 1180), (1410, 960), (1500, 830), (1540, 770), (1590, 830), (1680, 960), (1680, 1090), (1660, 1180), (1700, 1330), (1760, 1500), (1880, 1640), (1890, 1760), (1850, 1980), (1600, 1960), (1540, 2000), (1440, 1880), (1180, 1850), (1160, 1640), (1260, 1510), (1330, 1330)], 2.0, 4))
+@once
+def tahtS():   # taht: arkalık, minder, etek, basamak
+    s = T(1100, 1500, 31); s.alan([(200, 120), (900, 120), (900, 1100), (200, 1100)], 11); s.tara([(240, 180), (860, 180), (860, 1060), (240, 1060)], 1.57, 20, 3, .2); s.cz([(240, 160), (860, 160), (860, 1090), (240, 1090)], 7, True)
+    for x in (200, 900): s.alan([(x-34, 60), (x+34, 60), (x+34, 1300), (x-34, 1300)], 9); s.alan(elips(x, 34, 40, 34), 8); s.tara([(x+4, 70), (x+30, 70), (x+30, 1290), (x+4, 1290)], 0, 15, 4)
+    s.alan([(60, 1300), (1040, 1300), (1090, 1400), (10, 1400)], 10); s.alan([(10, 1400), (1090, 1400), (1090, 1480), (10, 1480)], 10); s.tara([(20, 1410), (1080, 1410), (1080, 1470), (20, 1470)], 1.57, 16, 4)
+    e = [(300, 860), (800, 860), (860, 1100), (900, 1330), (560, 1360), (200, 1330), (240, 1100)]; s.alan(e, 10); r = s.r
+    for u in (.08, .2, .34, .47, .6, .74, .9): s.cz([(lerp(310, 790, u), 900), (lerp(250, 850, u)+r.uniform(-14, 14), 1110), (lerp(215, 885, u), 1335)], 6); s.tara([(lerp(310, 790, u)+4, 930), (lerp(310, 790, u)+22, 930), (lerp(215, 885, u)+44, 1330), (lerp(215, 885, u)+6, 1330)], .1, 18, 3)
+    return s.P()
+def tahtta(F, X, Y, s, a=1.):   # Cem tahtta; (X,Y): basamağın alt ortası
+    p = tahtS(); bas(F, p, np.array(((s, 0, X-550*s), (0, s, Y-1480*s)), f32), a=a, golge=.4); q = CEM72B(); bas(F, q, MT(q, 1212, 1830, X, Y-(1480-985)*s, 1.02*s), a=a, golge=.3); return F
+def tas(F, uf, t=0):  # sade salon: duvar çizgileri ve karo
+    o = oda(); k = P(o.ink.copy(), None, (0, 0), 1.); k.ink[:690, 640:1280] = o.ink[:690, 0:640]; z = max(1.02, (H-uf)/388); bas(F, k, np.array(((z, 0, 960-960*z), (0, z, uf-690*z)), f32), a=.8); return F
+
+ELBAS = once(lambda: kes(85, [(935, 1580), (1010, 1510), (1110, 1468), (1192, 1475), (1242, 1540), (1230, 1600), (1200, 1655), (1224, 1720), (1206, 1780), (1216, 1808), (1186, 1868), (1156, 1838), (1112, 1890), (1122, 1960), (1140, 2150), (760, 2150), (742, 2160), (830, 1900), (905, 1740), (985, 1730), (945, 1680)], 3.0, 4))
+ELEL = once(lambda: kes(85, [(1230, 2092), (1290, 2085), (1330, 2010), (1420, 1945), (1450, 1935), (1512, 1960), (1470, 2010), (1452, 2080), (1395, 2130), (1372, 2200), (1290, 2282), (1200, 2240)], 3.0, 4))
