@@ -12,7 +12,7 @@ Türkçe animasyonlu anlatım kanalı (YouTube, @ZamanKuryesi): mit, tarih, fels
 ## Nasıl çalışıyoruz
 - Yön ve kalite hedefi somut örnekle verilir, yolu işi yapan seçer. Depodaki kalıplar ve ölçüler geçmiş videolardan çıkmış iyi başlangıçlardır; daha iyi bir fikir varsa bırakılır, nedeni `uretim_plani.md`'ye tek satır yazılır.
 - İzleyicinin göreceği her iş `film-turu` becerisindeki döngüyle yapılır: önce baştan sona kaba sürüm, sonra bakıp en kötü yeri düzeltmek, sonunda işi yapmamış bir gözün eleştirisi ve bir tam tur daha. Küçük düzeltmede yalnız değişen yere bir kez bakılır, geçen denetim tekrarlanmaz.
-- Merkez sohbet yönetmendir: kararı verir, işi dağıtır, takvimi ve istek defterini (`kanal/ISTEKLER.md`) tutar. Kullanıcıya yalnız kredi, yükleme ve zevk kararları sorulur. Merkezin kim olduğu ve açık işler: `kanal/MERKEZ_DEVIR.md`.
+- Merkez sohbet yönetmendir: kararı verir, işi dağıtır, takvimi ve istek defterini (`kanal/ISTEKLER.md`) tutar. Kullanıcıya yalnız kredi, yükleme ve zevk kararları sorulur. **Kullanıcı yalnız merkezle konuşur (23 Aralık):** iş sohbetleri sorusunu ve bitmiş işini merkeze yazar, merkez denetleyip kusuru geri gönderir, sonra kullanıcıya getirir (`kanal/CALISMA_DUZENI.md`, "Tek kapı"). Merkezin kim olduğu ve açık işler: `kanal/MERKEZ_DEVIR.md`.
 - Başka bir ajanın, Neon'un, Fable'ın ya da GPT'nin sözü iddiadır: karede, seste ya da kaynakta doğrulanır. Haksız itiraz işi durdurmaz.
 - Kullanıcının ön ekleri: "not:" deftere yaz, işi bölme · "şimdi:" eldekini bırak · "soru:" yalnız cevap ver.
 - İstenen iş yapılır; yolda görülen başka iş sonda listelenir, kendiliğinden başlatılmaz. Uzun işe başlarken plan iki cümleyle söylenir, büyük aşamalarda kısa haber verilir.

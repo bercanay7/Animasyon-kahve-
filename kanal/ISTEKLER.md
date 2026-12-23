@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 23 Ara | "Tek chat, onlarca iş" şeması: böyle mi çalışsak → "Evet, bu düzene geçelim" (kullanıcı) | bitti | `kanal/CALISMA_DUZENI.md` "Tek kapı", CLAUDE.md; alt ajan sayısı küçük tutulur. İlk uygulama: Külkedisi Shorts'unun düzeltilmesi |
 | 23 Ara | "Bundan sonra her pazar kanal genel analizi yapalım" (kullanıcı; video bazında haftalık ölçümün yerine) | yapılıyor | Pazar 10:42, ilk 27 Aralık; biçim `kanal/PAZAR_ANALIZI.md`. Veriyi kullanıcı getirir ("Ben getiririm sana veriyi") |
 | 23 Ara | "Başka bir sohbetten kırmızı başlıklı kız videosu için kaç tane short çıkabiliyorsa çıkart; birkaç farklı yöntem deneyelim"; Marcus Shorts'u 2.300 ile en çok izlenen (kullanıcı) | bitti | Altı Shorts teslim, main'de: `shorts-sart/kirmizi-baslikli/` (sıra ve metinler `yayin.md`). Kredi harcanmadı; ses kulakla dinlenmedi. Günler kullanıcıda, sonuçlar pazar analizinde (KB1–KB6) |
 | 23 Ara | "Takvimi ben halledeceğim"; "sıradaki video tarih videosu olsun, bir niş araştıralım" (kullanıcı) | bitti | Adaylar `analiz/2026-12-23-tarih-adaylari.md`; öneri Cem Sultan, ikinci Nightingale. Kapak ve başlık denendi; kullanıcı 23 Ara: "Evet başlayalım" → **Cem Sultan**, dal `video/cem-sultan`. Üslup ("Evet üslup güzel olmuş") ve kapak ("Bordo olan hepsinden iyi") onaylandı; film 23 Aralık'ta onaylandı ve main'e birleşti (`cem-sultan/`) |

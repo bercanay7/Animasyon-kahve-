@@ -2,6 +2,15 @@
 
 > CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme). Metin aynen; CLAUDE.md'de bugün geçerli özeti var. Çelişki olursa CLAUDE.md geçerlidir.
 
+## Tek kapı (23 Aralık 2026, kullanıcının kararı: "bu düzene geçelim")
+Kullanıcı yalnız merkezle konuşur. Merkez işi böler, her büyük işi kendi sohbetine ve dalına verir, takip eder, arada yön verir.
+
+- **İş sohbeti:** onay, birleştirme ve kredi sorularını kullanıcıya değil merkeze yazar. Kullanıcı oraya kendisi yazarsa cevap verir ve merkeze haber geçer. Kullanıcının o sohbette verdiği karar geçerlidir; merkezin aktardığı onay kullanıcının sözüyle birlikte yazılır.
+- **Merkez, kullanıcıya getirmeden önce bakar:** kareleri kendi gözüyle görür, bulduğu kusuru not olarak iletmez, düzelttirir. İki düzeltme turundan sonra kalan zayıflık kullanıcıya açıkça söylenir.
+- **Dosyalar:** ortamlar ayrı olduğu için büyük video yapıldığı sohbetten `SendUserFile` ile gider; merkez bağlantısını verir, yorumlar merkeze yazılır.
+- **Yan yana iş:** birbirine dokunmayan işler aynı anda yürür (en çok üç sohbet). Aynı dosyalara dokunan işler sıraya girer.
+- **Alt ajan:** iş başına 5–10 yeter; en işe yarayanı işi görmemiş bir iki taze göz. Bir filmin senaryosu ve üslubu tek elden çıkar, bölünmez.
+
 ## Kanal ve kullanıcı
 - **Kanal:** YouTube'da "Zaman Kuryesi" (@ZamanKuryesi). Türkçe animasyonlu anlatım: mit, tarih, felsefe, psikoloji, kitap, film.
   - Örnek aldığı kanal TED-Ed.
