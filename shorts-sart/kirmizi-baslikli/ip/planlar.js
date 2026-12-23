@@ -1,0 +1,21 @@
+// "Tuvaletim geldi": kurdun burnunun dibinde söylenen bahane → köy → ip → dal → gergin ip bekler → koşu → kapı → (döngü) oda
+'use strict';
+const kes1 = T('H08') - .25;
+dik('k1', 0, (R, st, t) => { const ks = ss(sg(st.t, Te('H07') + .1, Te('H07') + .7)); oda(R, t, { hx: 1130, hy: 620, hr: 1000, r: -.02 - .045 * ks, dx: -10 * ks }); zeminDevam(R); R.kat(7, 1, 1.8); const son = t > CE('H07');
+  kizC(PR.g(R), 1075, 935, .80, { agiz: t < C('H07') - .1 ? konus(t, 'H06') : son ? 'g' : konus(t, 'H07'), goz: 'kamera', bas: .02 * Math.sin(t * 1.2) + (son ? .03 : 0), isi: 'rgba(255,190,110,.06)', kirpma: false }); },
+  { kam: [[0, { x: 1150, y: 672, z: 1.02 }], [T('H07') - .1, { x: 1145, y: 680, z: 1.06 }, E.sine], [T('H07') + .12, { x: 1090, y: 790, z: 1.42 }, E.out3], [Te('H07') + .05, { x: 1090, y: 790, z: 1.48 }, E.sine], [Te('H07') + .4, { x: 1130, y: 470, z: 1.30 }, E.io2], [kes1, { x: 1130, y: 460, z: 1.38 }, E.sine]], ust: (c, st) => kurtGoz(c, st, { r: -.02 }, 1), ustHep: 1 });
+dik('k2', kes1, 'H4', { ft: [[kes1, tPer + 1.7], [T('H08'), C('H08')], ...CAPA.filter(q => q[0] > T('H08') && q[0] < T('H11')), [T('H11'), C('H11')]], kam: [[kes1, { x: 960, y: 470, z: 1.62 }], [T('H09') + .2, { x: 900, y: 440, z: 1.24 }, E.io2], [Te('H09'), { x: 870, y: 440, z: 1.28 }, E.sine], [T('H10') + 1.0, { x: 570, y: 620, z: 1.9 }, E.io2], [T('H11') - .2, { x: 550, y: 630, z: 2.2 }, E.sine]], ust: (c, st) => kunyeD(c, st.t, T('H09') - .1, T('H10') + .3, ['Nièvre, Fransa', "Sözlü anlatım, 1800'lerin sonu"], 300, 84) });
+const tInan = T('H11') - .2, tDis = T('H13') - .15;
+dik('k3', tInan, 'H5', { ek: R => zeminDevam(R), kar: .8, kam: [[tInan, { x: 1150, y: 430, z: 1.34 }], [T('H12') - .05, { x: 1130, y: 440, z: 1.44 }, E.sine], [Tw('H12', 'ayağına') + .1, { x: 700, y: 830, z: 1.12 }, E.io2], [Tw('H12', 'bağlıyor') + .1, { x: 560, y: 900, z: 1.56 }, E.io2], [tDis - .02, { x: 440, y: 880, z: 1.5 }, E.sine]], ust: (c, st) => kurtGoz(c, st, { r: -.02 }, 1), ustHep: 1 });
+dik('k4', tDis, 'H6', { kam: [[tDis, { x: 640, y: 560, z: 1.9 }], [T('H14') - .15, { x: 880, y: 460, z: 1.28 }, E.io2]] });
+const tCoz = T('H14') - .13, tBag = T('H15') - .13, B = Te('H15');
+dik('k5', tCoz, 'H7', { kam: [[tCoz, { x: 930, y: 530, z: 1.54 }], [tBag, { x: 940, y: 575, z: 1.64 }, E.sine]] });
+const g1 = B + 1.15, g2 = B + 2.35, g3 = B + 3.55, g4 = T('H16') - .1;                          // sözsüz bekleyiş: kaçış · kurt çeker · dal cevap verir · kurt inanır
+dik('k6', tBag, 'H8', { ft: [[tBag, C('H15') - .13], [B, tB], [B + .2, tB + .9], [g1, tB + 2.4]], kam: [[tBag, { x: 1030, y: 500, z: 1.36 }], [B - .3, { x: 1120, y: 470, z: 1.62 }, E.sine], [B + .35, { x: 1000, y: 455, z: 1.28 }, E.io2], [g1, { x: 960, y: 455, z: 1.28 }, E.sine]] });
+dik('k7', g1, 'H9', { ek: R => zeminDevam(R), kar: .8, ft: [[g1, tK1 + .7], [g2, tK1 + 1.75]], kam: [[g1, { x: 1060, y: 500, z: 1.22 }], [g2, { x: 1080, y: 480, z: 1.32 }, E.sine]], ust: (c, st) => kurtGoz(c, st, { r: -.02 }, 1), ustHep: 1 });
+dik('k8', g2, 'H10', { ft: [[g2, tK2 + .2], [g3, tK2 + 1.55]], kam: [[g2, { x: 1130, y: 470, z: 1.42 }], [g3, { x: 1140, y: 465, z: 1.5 }, E.sine]] });
+dik('k9', g3, 'H11', { ek: R => zeminDevam(R), ft: [[g3, tK3 + .3], [g4, tK3 + 1.4]], kam: [[g3, { x: 1090, y: 330, z: 1.75 }], [g4, { x: 1110, y: 320, z: 2.0 }, E.sine]], ust: (c, st) => kurtGoz(c, st, { r: -.01 }, 1), ustHep: 1 });
+const tY = Te('H16') + .62, tEv = T('H17') - .12, tK = Tw('H18', 'kapatıyor') + .1;
+dik('k10', g4, 'H13', { ft: [[g4, C('H16') - .1], [tY, C('H16') - .1 + tY - g4]], kam: [[g4, { x: 940, y: 560, z: 1.42 }], [tY, { x: 940, y: 510, z: 1.28 }, E.sine]] });
+dik('k11', tY, 'H14', { ek: R => zeminDevam(R), kar: .8, ft: [[tY, tCekis], [tEv, tCekis + tEv - tY]], kam: [[tY, { x: 1060, y: 500, z: 1.18 }], [tEv, { x: 1080, y: 480, z: 1.30 }, E.sine]], ust: (c, st) => kurtGoz(c, st, { r: -.1 }, 1), ustHep: 1 });
+dik('k12', tEv, 'H15', { ft: [[tEv, C('H17') - .12], [Te('H17'), CE('H17')], [T('H18'), C('H18')], [Te('H18'), CE('H18')], [SZ.DUR, CE('H18') + .8]], kam: [[tEv, { x: 330, y: 1900, z: 1.0 }], [T('H18') - .1, { x: 650, y: 1960, z: 1.5 }, E.io2], [tK, { x: 650, y: 1985, z: 1.8 }, E.sine], [tK + .16, { x: 650, y: 1990, z: 1.9 }], [SZ.DUR, { x: 650, y: 1990, z: 2.0 }, E.sine]] });
