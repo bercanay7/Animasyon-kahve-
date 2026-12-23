@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 23 Ara | "Bundan sonra her pazar kanal genel analizi yapalım" (kullanıcı; video bazında haftalık ölçümün yerine) | yapılıyor | Pazar 10:42, ilk 27 Aralık; biçim `kanal/PAZAR_ANALIZI.md`. Veri için Windsor'dan iki Navitas hesabının çıkması gerekiyor (kullanıcıda), yoksa Studio ekranları |
 | 23 Ara | "Başka bir sohbetten kırmızı başlıklı kız videosu için kaç tane short çıkabiliyorsa çıkart; birkaç farklı yöntem deneyelim"; Marcus Shorts'u 2.300 ile en çok izlenen (kullanıcı) | yapılıyor | Ayrı sohbet, dal `shorts/kirmizi-baslikli`, iş tarifi `shorts-sart/kirmizi-baslikli/BRIEF.md`; kredi harcanmaz |
 | 23 Ara | "Takvimi ben halledeceğim"; "sıradaki video tarih videosu olsun, bir niş araştıralım" (kullanıcı) | bitti | Adaylar `analiz/2026-12-23-tarih-adaylari.md`; öneri Cem Sultan, ikinci Nightingale. Kapak ve başlık denendi; kullanıcı 23 Ara: "Evet başlayalım" → **Cem Sultan**, dal `video/cem-sultan`. Üslup ("Evet üslup güzel olmuş") ve kapak ("Bordo olan hepsinden iyi") onaylandı; film 23 Aralık'ta onaylandı ve main'e birleşti (`cem-sultan/`) |
 | 23 Ara | "Film onaylandı, main'e birleştir" (kullanıcı; mitoloji filmi) | bitti | `video/mitolojiler` main'e birleşti; çakışma yok, ses, video ve anahtar taraması temiz |

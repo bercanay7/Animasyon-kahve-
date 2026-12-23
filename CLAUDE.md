@@ -7,7 +7,7 @@ Türkçe animasyonlu anlatım kanalı (YouTube, @ZamanKuryesi): mit, tarih, fels
 - Kanal kullanıcının hobisi. Konu ve kaliteden ödün verilmez; büyütme yolu paketleme, düzenli yayın ve tek soru biçimi.
 - Kullanıcı Türkçe ve kısa yazar, işin baştan sona yapılmasını bekler. Önerisini uzman gözüyle tartmamızı ister; uymayan öneri gerekçesiyle geri çevrilir.
 - İzleyicinin yarısından çoğu telefonda, üçte biri altyazıyla izliyor. Bu yüzden her kare küçük ekranda okunur olmalı ve her videonun doğru bir Türkçe SRT'si olmalı.
-- Videoyu YouTube'a kullanıcı yükler; ona `SendUserFile` ile dosya ve adım adım `yayin.md` verilir. Yayın ve ölçüm günlerini kendisi takip ediyor, hatırlatıcı kurulmaz (22 Aralık). Yalnız 7. gün ölçülür.
+- Videoyu YouTube'a kullanıcı yükler; ona `SendUserFile` ile dosya ve adım adım `yayin.md` verilir. Yayın ve ölçüm günlerini kendisi takip ediyor, hatırlatıcı kurulmaz (22 Aralık). Ölçüm her pazar kanalın bütünü için yapılır (23 Aralık): `kanal/PAZAR_ANALIZI.md`.
 
 ## Nasıl çalışıyoruz
 - Yön ve kalite hedefi somut örnekle verilir, yolu işi yapan seçer. Depodaki kalıplar ve ölçüler geçmiş videolardan çıkmış iyi başlangıçlardır; daha iyi bir fikir varsa bırakılır, nedeni `uretim_plani.md`'ye tek satır yazılır.

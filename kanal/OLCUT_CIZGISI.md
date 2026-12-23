@@ -3,6 +3,7 @@
 > CLAUDE.md'den taşındı (13 Aralık 2026, sadeleştirme; kullanıcının onayı). Metin aynen; CLAUDE.md'de kısa özeti ve bu dosyaya işaret var. Eski tam metin: `kanal/arsiv/CLAUDE_2026-12-13.md`.
 
 ## Ölçüt çizgisi
+- **23 Aralık'tan beri ölçüm her pazar topluca yapılır:** `kanal/PAZAR_ANALIZI.md`. Aşağıdaki çizgiler orada karşılaştırma için kullanılır.
 - **Karşılaştırma:** yeni video tek bir videoyla değil, kanal medyanlarıyla ve aynı yaştaki veriyle karşılaştırılır (`analiz/2026-11-17-kanal-ortalamasi.md`).
   - **Kanal çizgisi (5 Aralık, kullanıcının isteği): son 5 uzun videonun 7. gün medyanı** (`analiz/2026-12-05-kanal-cizgisi.md`; her 7. gün ölçümünde güncellenir). Bugün: TO %2,8, ortalama izlenme %37,8, 0:30'da %63, gösterim 3,2 B (7. gün). 48. saat çizgisi (13 Aralık, son 5: Dorian–Ölümsüzlük): TO %1,5, gösterim 3,5 B, 0:30 %57, görüntüleme 161; gösterim arttıkça TO düşüyor, görüntüleme sabit, bu yüzden 48. saatte TO görüntüleme ve gösterim başına izlenmeyle birlikte okunur. Yanında genel çizgi: bütün uzun videoların aynı yaştaki TO medyanı %1,9 (uzun vadeli ilerleme için; karar son 5 ile). Eski çizgi (TO %1,8, ömür boyu, 17 Kasım) arşiv.
   - İlk 48 saatin 0:30 değeri sadık kitleden şişer.
