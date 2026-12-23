@@ -37,7 +37,7 @@ Cem de diyordu ki: Sen gül döşeğinde gülerek yatarken, ben külün içinde 
 
 Denizin ötesindeki ada Rodos'tu. Orada şövalyeler oturuyordu, Fatih'in kuşatıp alamadığı adamlar. Cem onlardan söz istedi, onlar da yazılı verdiler. Mühürlü kâğıtta, istediğin zaman gelir, istediğin zaman gidersin, diyordu.
 
-Kâğıdı getiren adamı Süleyman'dı. Şövalyeleri yakından görmüştü. Binme, dedi, bunlar seni bırakmaz.
+Elçisi Süleyman şövalyelerin yanından yeni dönmüştü. Binme, dedi, bunlar seni bırakmaz.
 
 Cem bindi.
 
@@ -71,7 +71,7 @@ Ben o sırada hazineyi taşıyordum. Rodos'ta sandıkları açtılar, saydılar.
 
 Cem Rodos'ta değildi. Şövalyeler onu Fransa'da şatodan şatoya gezdiriyor, her durakta yanından birkaç adamını daha alıyordu. Sonunda ona özel bir kule yaptılar. Yedi katlıydı, en üstte nöbetçiler vardı, Cem dördüncü katta oturuyordu. O kule bugün de duruyor, bugün de onun adıyla anılıyor.
 
-Dışarıda kalan adamlarından Hüseyin Bey kulenin anahtarını kopyalattı ve gizlice içeri soktu. Ormanda atlar bekleyecekti. Cem her zamanki gibi nöbetçilerle gezintiye çıkacak, yanındakiler nöbetçilerin silahını kapacak, hep birlikte atlara koşacaklardı. Bir ay sonrasına gün koydular ve kimseye söylememeye yemin ettiler.
+Dışarıda kalan adamlarından Hüseyin Bey kulenin anahtarını kopyalattı ve gizlice içeri soktu. Issız bir yerde atlar bekleyecekti. Cem her zamanki gibi nöbetçilerle gezintiye çıkacak, yanındakiler nöbetçilerin silahını kapacak, hep birlikte atlara koşacaklardı. Bir ay sonrasına gün koydular ve kimseye söylememeye yemin ettiler.
 
 İçlerinden biri, nöbetçilerle içerken söyledi.
 
