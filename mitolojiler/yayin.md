@@ -41,6 +41,7 @@ Neyi biz ekledik:
 - Avcının resmi 1812 kitabından değil, 1646 tarihli başka bir baskıdan. Küp de Yunan küpü değil, daha geç bir saklama küpü.
 - Kutunun üstündeki manzara Callot'nun Pandora baskısından; kutuya biz yerleştirdik. Kız kardeşlerin portreleri de masalla ilgisiz 17. yüzyıl resimleri.
 - Kitap sayfalarındaki kırmızı Türkçe şeritler bizim kısa çevirilerimiz.
+- İzanaki, kaynağın (Kojiki) yazımıdır; İzanagi diye de yazılır.
 - Çivi yazılı tablet bir canlandırmadır, müzedeki tabletin kendisi değildir.
 - Köy anlatımı kâğıda Perrault'dan yaklaşık iki yüz yıl sonra geçmiş. Hangisinin daha eski olduğunu bilmiyoruz.
 
@@ -52,7 +53,7 @@ Yapım: Animasyon, müzik ve efektler bu film için kodla üretildi. Anlatım: E
 
 ## 3. Etiketler
 ```
-kırmızı başlıklı kız, kırmızı başlıklı kız gerçek hikayesi, masalların gerçek hikayesi, grimm masalları, külkedisi, pandora'nın kutusu, medusa, perseus, orpheus, izanaki izanami, gılgamış destanı, mitoloji, japon mitolojisi, yunan mitolojisi, zaman kuryesi
+kırmızı başlıklı kız, kırmızı başlıklı kız gerçek hikayesi, masalların gerçek hikayesi, grimm masalları, külkedisi, pandora'nın kutusu, medusa, perseus, orpheus, izanaki izanami, izanagi, gılgamış destanı, mitoloji, japon mitolojisi, yunan mitolojisi, zaman kuryesi
 ```
 
 ## 4. Yükleme
@@ -73,4 +74,5 @@ Sen bu masalı hangi sonla dinledin? Sana anlatan kişinin sonunu yaz.
 ## 6. Yorumlarda beklenen
 - "Asıl hikâyede kız kendini kurtarıyordu, Perrault değiştirdi": bunu söyleyemiyoruz; köy anlatımı yaklaşık iki yüz yıl sonra yazıya geçmiş.
 - "1819'da neden yazıyor, kötülüklerinin cezası": doğru, metin cezayı söylüyor. Film, kardeşlerin bu bölümü neden *eklediğini* yazmadığını söylüyor.
+- "İzanagi değil mi?": ikisi de kullanılıyor; Kojiki'nin Kokugakuin çevirisinde İzanaki.
 - Nuh sorusu: film Gılgamış'taki adamın Nuh olmadığını söylüyor, karşılaştırma ya da hüküm yok.

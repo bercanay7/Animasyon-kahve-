@@ -66,6 +66,8 @@ def ip_ger(t, v=.12): gicir(t, .45, v, f=320); zarfgur(t, .3, 400, 1500, v*.5)
 def b_acilis():
     with wave.open(os.environ['ACILIS']) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).reshape(-1, 2)/32768.
     place(HITS, x*1.0, 0, gain=1.15)
+    drone(['A1', 'E2'], 4.4, 11.3, .13); nabiz(6.9, 11.2, .10)                    # avcı beklenirken; "gelmiyor"da mumla birlikte kesilir
+    ninni(21.0, 24.4, b=.56, v=.075, adet=7); drone(['A1'], 20.8, 26.6, .10)      # karındaki kız: ninninin ilk duyuluşu
 def b0():
     c = C_; a = c['A0']; pat(a+.36, .8, 58); zarfgur(a+.36, .3, 150, 1800, .20, sekil=lambda x: np.exp(-x*6)); kagit(a+.5, .08)
     arama(S('A11')-.2, c['tKes0']-.1, v=.26)
