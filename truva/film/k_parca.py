@@ -79,10 +79,12 @@ def kes(ad, b, sec, mil, on=(), pay=7, kir=None, olcek=4, delik=60):
     O = O*(1-e)+koyu*e; O = O*(1-rim)+koyu*rim; O = np.where(al[..., None] > 0, O, koyu)
     if olcek != 4: O = cv2.resize(O, None, fx=olcek/4, fy=olcek/4, interpolation=cv2.INTER_AREA); al = cv2.resize(al, (O.shape[1], O.shape[0]), interpolation=cv2.INTER_AREA)
     os.makedirs(KLASOR, exist_ok=True); cv2.imwrite(f'{KLASOR}/{ad}.png', np.dstack([(np.clip(O, 0, 1)*255+.5).astype(np.uint8), (al*255+.5).astype(np.uint8)]), [cv2.IMWRITE_PNG_COMPRESSION, 7]); json.dump(dict(olcek=olcek, x0=float(x0), y0=float(y0), mil=[float(v) for v in mil], kaynak='156v'), open(f'{KLASOR}/{ad}.json', 'w')); print(ad, O.shape[:2], f'{os.path.getsize(f"{KLASOR}/{ad}.png")/1e6:.1f} MB', flush=True)
-def tam_boya(k):
+def tam_boya(k, yalniz=None):
     """figür tek başına: komşular silinir, gizli yerler k_tamam.EK ile tamamlanır"""
     from k_tamam import EK; from motor import egri
-    b = ana(); B0 = b.B; ben = [i for i, q in enumerate(B0) if q.get('figur') == k]; e = EK.get(k, dict(b=[])); E = np.zeros_like(b.etiket2); B = [B0[i] for i in ben]; own = np.isin(b.etiket2, [i+1 for i in ben])
+    b = ana(); B0 = b.B; ben = [i for i, q in enumerate(B0) if q.get('figur') == k and (not yalniz or q['ad'] in yalniz)]; e = dict(EK.get(k, dict(b=[])))
+    if yalniz: e['b'] = [q for q in e['b'] if q[0] in yalniz]
+    E = np.zeros_like(b.etiket2); B = [B0[i] for i in ben]; own = np.isin(b.etiket2, [i+1 for i in ben])
     if e.get('kir'): kz = np.zeros(E.shape, np.uint8); cv2.fillPoly(kz, [np.round(np.array(e['kir'], f32)*2).astype(np.int32)], 1); own &= kz > 0
     for j, (ad, sn, P) in enumerate(e['b']): cv2.fillPoly(E, [np.round(egri(list(P)+[P[0]], 90)*2).astype(np.int32)] if len(P) > 6 else [np.round(np.array(P, f32)*2).astype(np.int32)], len(B)+j+1)
     at = e.get('at', ()); own &= ~np.isin(b.etiket2, [i+1 for i in ben if B0[i]['ad'] in at])
@@ -120,6 +122,8 @@ def ufuk():
     L = b.L4.copy(); L[m > 0] = 255; z = Cizer(8); z.kontur(P_('0,316 9,319 17,309 34,307 56,303 78,296 100,297 128,301'), 1.5); z.kontur(P_('126,342 180,341.4 240,341 322,341'), 1.1); L = np.minimum(L, 255-np.where(m > 0, z.D, 0).astype(np.uint8)); E = b.etiket2.copy(); ad = {q['ad']: i+1 for i, q in enumerate(B0)}; y = np.arange(GH*2)[:, None]/2.*np.ones((1, GB*2)); x = np.arange(GB*2)[None]/2.*np.ones((GH*2, 1)); dag = np.interp(np.arange(GB*2)/2., [0, 9, 17, 34, 56, 78, 100, 128, 200, 330], [316, 319, 309, 307, 303, 296, 297, 301, 252, 230])[None]
     hed = cv2.dilate(dm, ell(6)) > 0; E[hed & (y >= 341)] = ad['deniz_uzak']; E[hed & (y < 341) & (y >= dag)] = ad['dag']; E[hed & (y < dag)] = ad['gok']; bu = Boya(L, B0, cicek=False, yuz=False, etiket=E); x0, y0, x1, y1 = 0, 292, 334, 456; O = bu.pencere(x0, y0, x1, y1); a = np.clip(bula(cv2.resize(cv2.dilate(dm, ell(4))[y0*2:y1*2, x0*2:x1*2].astype(f32), (O.shape[1], O.shape[0]), interpolation=cv2.INTER_LINEAR), 3.)*2-.5, 0, 1)
     cv2.imwrite(f'{KLASOR}/k_ufuk_yama.png', np.dstack([(np.clip(O, 0, 1)*255+.5).astype(np.uint8), (a*255+.5).astype(np.uint8)]), [cv2.IMWRITE_PNG_COMPRESSION, 7]); json.dump(dict(olcek=4, x0=float(x0), y0=float(y0), mil=[167., 374.], kaynak='156v'), open(f'{KLASOR}/k_ufuk_yama.json', 'w')); print('k_ufuk_yama', O.shape[:2])
+GEMI = {1: (('d1_cubuk', 'd1_yelken', 'd1_canak', 'd1_carmik', 'e1', 'g0'), (48, 486)), 2: (('d2_mizrak', 'd2_canak', 'd2_carmik', 'e2', 'g1'), (168, 482)), 3: (('d3', 'd4_canak', 'd4_carmik', 'd5', 'e3', 'g2'), (246, 485)), 4: (('d6_mizrak', 'd6_canak', 'd6_carmik', 'e4', 'g3'), (306, 482))}
+for _i, (_a, _m) in GEMI.items(): IS_[f'k_gemi_{_i}'] = (lambda i=_i, a=_a, m=_m: kes(f'k_gemi_{i}', tam_boya('k_direk', a), lambda q: True, m, delik=30))
 IS_['k_ufuk_yama'] = ufuk; IS_['k_kiyi_agac'] = lambda: kes('k_kiyi_agac', ana(), lambda q: q['ad'] in ('servi', 'palmiye', 'koca_agac'), (380, 520), delik=200)
 IS_['k_agac'] = lambda: kes('k_agac', ana(), lambda q: q['ad'] == 'koca_agac', (412, 498))
 IS_['k_truvali_9_govde'] = lambda: kes('k_truvali_9_govde', tam_boya('k_truvali_9'), lambda q: q['ad'] not in ('t9_kol', 't9_el'), (760, 590)); IS_['k_truvali_9_kol'] = lambda: kes('k_truvali_9_kol', ana(), lambda q: q['ad'] in ('t9_kol', 't9_el'), (763, 444), lambda q: q['ad'] in ('t9_giysi', 't9_baslik'), 5)

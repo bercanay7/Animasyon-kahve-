@@ -22,7 +22,7 @@ def kam_dis(t):
     y += [(tC2-.05, (500, 760, .62), io), (tC2+.45, (505, 770, .60), cik), (tY1-.22, (520, 800, .66), io), (tY1+.16, (548, 846, 9.5), git), (tY2-.16, (549, 845, 9.9), io), (tY2+.18, (512, 752, 9.0), git), (tY3-.16, (513, 751, 9.4), io), (tY3+.18, (858, 996, 9.4), git), (tAT-.10, (860, 994, 9.9), io), (tAT+.10, (1100, 780, 9.0), gir)]
     x, y_, z = yol(t, y); a, b = el(t, 2.2, 5); s = O.sars(t, [(d, 15.) for d in D4]+[(tCEK, 13.), (tC2, 9.)]); return x+(a+s[0])/z, y_+(b+s[1])/z, z
 def kam_at(t):
-    x, y, z = yol(t, [(tAT+.08, (1360, 2560, 1.6)), (tAT+.42, (1738, 2392, 2.55), cik), (A('A05@Biliyorum')+.1, (1740, 2388, 2.72), io), (A('A05@oradaydım'), (1722, 2378, 3.5), io), (tB-.10, (1696, 2363.6, 105.), lambda u: git(u, 2.6))]); a, b = el(t, 1.6, 9); return x+a/z, y+b/z, z
+    x, y, z = yol(t, [(tAT+.08, (1360, 2560, 1.6)), (tAT+.42, (1738, 2392, 2.55), cik), (A('A05@Biliyorum')+.1, (1740, 2388, 2.72), io), (A('A05@oradaydım'), (1722, 2378, 3.5), io), (tB-.10, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6))]); a, b = el(t, 1.6, 9); return x+a/z, y+b/z, z
 def ic_kare(t):
     k = kam_ic(t); F = IC.ic(t, olay=OLAY, ses=D0, isik=kf(t, [(0, .35), (.7, 1.), (tDIS-.4, 1.), (tDIS, 2.2)]), karanlik=kf(t, [(0, .85), (.9, 0.)]), kam=k); F = yolbul(F, kam_ic, t, 30, .5)
     g = float(sg(t, tDIS-.17, tDIS-.01)); return O.ortu(F, g, (.93, .95, .97))

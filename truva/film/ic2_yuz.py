@@ -106,7 +106,7 @@ Y = dict(
    al=[(446, 334, 26, 18, .50), (512, 306, 10, 10, .30), (520, 396, 14, 9, .22)]),
  suclu=dict(k='askanius', levha='met_199612', b=2.0, kab=46, kutu=(40, 40, 520, 600), goz=[(342, 243, 57, -.24), (426, 222, 34, -.24)],
    yuz=[(262, 150), (310, 128), (370, 122), (420, 132), (446, 160), (456, 198), (460, 235), (466, 262), (471, 286), (470, 302), (465, 320), (460, 336), (457, 350), (452, 366), (446, 382), (438, 398), (424, 411), (402, 420), (380, 427), (358, 426), (335, 419), (310, 407), (288, 391), (268, 371), (250, 348), (238, 325), (232, 300), (230, 260), (236, 205)],
-   boyun=[(246, 330), (290, 392), (330, 415), (372, 428), (394, 424), (390, 460), (386, 500), (384, 540), (236, 540), (214, 480), (212, 420), (222, 360)],
+   boyun=[(258, 340), (290, 392), (330, 415), (366, 426), (386, 424), (380, 460), (376, 500), (376, 540), (250, 540), (240, 480), (240, 420), (246, 370)],
    burun=[(412, 214), (424, 236), (434, 256), (440, 274)], burun_h=17, kanat=(406, 287), agiz=[(397, 346), (409, 339), (422, 335), (433, 330), (442, 331), (451, 331)], dudak=1.25, cene=(410, 392), yanak=(342, 296), yanak_r=-.4, alin=(350, 175),
    kas_=[[(304, 224), (328, 208), (358, 196), (388, 188)], [(410, 196), (426, 188), (446, 196)]], oluk=[],
    acikagiz=[(403, 346, 1), (412, 340.5), (423, 337), (433, 333), (441, 333.5), (447, 333, 1), (441, 338.5), (432, 342.5), (420, 345.5), (410, 346.5)],
@@ -201,7 +201,9 @@ def sac_yarali(s, q, F):
     b = q['b']; r = np.random.default_rng(5); O = np.array((428., 214.)); s.sek(F([(552, 200), (543, 166), (516, 138), (480, 119), (438, 111), (394, 115), (354, 132), (323, 162), (306, 200), (300, 240), (304, 280), (330, 280), (372, 236), (440, 206), (520, 200)]), KESTANE, 60*b, us=.5, yon=F.aci(60), ara=4., q=.5, par=.25, kont=1.2*b)
     for j, (f, n) in enumerate(((1.02, 30), (.88, 27), (.73, 22), (.57, 17), (.40, 11), (.22, 6))):
         for i in r.permutation(n):
-            a = math.radians(146+(i+.5*(j % 2))/n*236); rr = np.array((126, 106))*(f-.17); p = O+rr*(math.cos(a), math.sin(a)); e = O+rr*1.25*(math.cos(a), math.sin(a)); (x, y), (x1, y1) = F([p])[0], F([e])[0]; yon = (1 if a > math.radians(258) else -1)*F.f; bukle(s, x, y, math.atan2(y1-y, x1-x)+yon*.75+r.normal()*.18, 27*b*r.uniform(.8, 1.2), 7.*b*r.uniform(.8, 1.15), KUMRAL*r.uniform(.62, 1.05), yon=yon, k0=.35, k1=r.uniform(.8, 2.2), tel=2.4, kont=.5*b, golge=.5, gr=2.4*b, q=.55, par=.3, telc=1, tela=.5)
+            a = math.radians(146+(i+.5*(j % 2))/n*236)
+            if f < .6 and not 195 < math.degrees(a) < 345: continue
+            rr = np.array((126, 106))*(f-.17); p = O+rr*(math.cos(a), math.sin(a)); e = O+rr*1.25*(math.cos(a), math.sin(a)); (x, y), (x1, y1) = F([p])[0], F([e])[0]; yon = (1 if a > math.radians(258) else -1)*F.f; bukle(s, x, y, math.atan2(y1-y, x1-x)+yon*.75+r.normal()*.18, 27*b*r.uniform(.8, 1.2), 7.*b*r.uniform(.8, 1.15), KUMRAL*r.uniform(.62, 1.05), yon=yon, k0=.35, k1=r.uniform(.8, 2.2), tel=2.4, kont=.5*b, golge=.5, gr=2.4*b, q=.55, par=.3, telc=1, tela=.5)
 MIG = dict(asker=dict(renk=CAM, sorguc=BORDO, bant='halat'), usta=dict(renk=MAVI, bant='civi', yanaklik=False), bitias=dict(renk=YESIL, bant='inci', yanaklik=False), genc=dict(renk=ALTIN*1.02, q=.92, bant='civi', yanaklik=False, sakak=False), basli=dict(renk=MAVI, sorguc=CAM*.9, bant='inci', yanaklik=False), kaptan=dict(renk=MAVI, bant='inci', yanaklik=False, tacli=True), reis=dict(renk=MAVI, bant='civi', yanaklik=False, tacli=True))
 def bas(ad, k=3.):
     q = Y[ad]; s = Tuval(q['kutu'], k, 3); s.k = float(k); F = Cerceve(*CER[ad]) if ad in CER else None; yuz(s, q)

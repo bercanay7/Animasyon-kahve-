@@ -1,15 +1,31 @@
 """Gece göğü: gümüş ay (yüzsüz), altın yıldızlar, denizdeki ışık yolu. Levhanın diliyle: ak mine, leylak gölge, ince siyah çizgi, altın fırça vuruşu.
+  sehir_isigi(kam, u)                    166r_z'yi pencereleri sırayla sönerek çizer (K döndürür)
   yildiz(K, kam, t)                      166r_z'nin göğüne yıldız serper (ağaçların arkasında kalır)
   ay(K, kam, x, y, r, t)                 varsayılan yer x=1040, y=-70, r=46 (tuval y=-320'ye kadar boş gök)
   yol(K, kam, t, x=1040)                 ışık yolu: üst deniz (y 167..330) ve liman (y 690..1115); deniz maskesiyle binaların arkasında kalır
   sigdir(kam)                            kamerayı levhanın içinde tutar (taşarsa görüntü bulanır)
 Bütün konumlar dünya birimi. K = levha('166r_z').ciz(kam); yerinde değişir. Sıra: yildiz, ay, yol, sonra parçalar."""
-import math, os, functools, numpy as np, cv2
+import json, math, os, functools, numpy as np, cv2
 f32 = np.float32; R = lambda *q: np.array(q, f32)
 MASKE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parca', 'g_maske.png')      # 1x, kökü (0,-320): kırmızı gök, yeşil deniz
 UST = 320; ALTIN = R(.40, .74, .93); GUMUS = R(.955, .945, .945)
 @functools.lru_cache(None)
 def _m(): return cv2.imread(MASKE)
+@functools.lru_cache(None)
+def pencereler():
+    """166r_z'de yanan pencereler, sönme sırasıyla: [(x, y, en, boy, parlaklık)] dünya birimi"""
+    return [tuple(q) for q in json.load(open(os.path.join(os.path.dirname(MASKE), 'g_pencere.json')))]
+def sehir_isigi(kam, u=0., sure=1.6, guc=1.):
+    """166r_z'yi pencereleri u kadar sönmüş çizer, K döndürür (levha('166r_z').ciz(kam) yerine). u=0 hepsi yanar, u=1 hepsi sönük; pencereler() sırasıyla tek tek söner. u'yu geri oynatınca aynı sırayla tersine yanar. guc: pencere ışığını artırır (geniş planda 2 iyi)"""
+    from motor import levha, W, H; A = levha('166r_zs').ciz(kam)
+    if u >= 1: return A
+    B = levha('166r_z').ciz(kam)
+    if u <= 0 and guc == 1: return B
+    P = pencereler(); n = len(P); T, z = _ek(kam); m = np.zeros((H, W), f32)
+    for i, (x, y, a, b, g) in enumerate(P):
+        v = float(np.clip((u*(n+sure)-i)/sure, 0, 1)); v = 1-v*v*(3-2*v); X0, Y0 = T(x-9, y-9); X1, Y1 = T(x+a+9, y+b+9); X0, Y0, X1, Y1 = max(0, int(X0)), max(0, int(Y0)), min(W, int(X1)+1), min(H, int(Y1)+1)
+        if v > 0 and X1 > X0 and Y1 > Y0: m[Y0:Y1, X0:X1] = np.maximum(m[Y0:Y1, X0:X1], v)
+    m = m[..., None]; return A[0]+(B[0]-A[0])*m*guc, A[1]+(B[1]-A[1])*m
 def maske(kam, ne='deniz'):
     """ekran boyunda 0..1: 166r'nin göğü ya da denizi"""
     from motor import W, H, S; X, Y, z = kam; z = z*S; M = np.array([[z, 0, W/2-X*z], [0, z, H/2-(Y+UST)*z]], f32); return cv2.warpAffine(_m()[..., 1 if ne == 'deniz' else 2], M, (W, H), flags=cv2.INTER_LINEAR if z > .5 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(f32)/255
@@ -65,14 +81,15 @@ def yildiz(K, kam, t=0., n=150, a=1., kutu=(0, -315, 1193, 150), tohum=3, gok=Tr
             th = np.arctan2(yy-Y, xx-X)+.26+j; ko = np.abs(np.sin(th*3))*d; al = np.maximum(al, np.clip(.55*max(1, z*.35)*(1-d/(r*4.4))-ko/3+.35, 0, 1)*(d < r*4.4))
         F[m] = F[m]*(1-(al*p)[..., None])+ALTIN*(al*p)[..., None]; F[m] += (np.exp(-(d/(r*2.2))**2)*.10*p)[..., None]*ALTIN
     return K
-def yol(K, kam, t=0., x=1040., a=1., y=((168, 332, 10, 44), (668, 1118, 40, 78)), n=(34, 58), deniz=True, tohum=6, kay=None):
-    """denizde kırılan ay ışığı: ortada sık, kenarda seyrek ak vuruşlar; ağır ağır yanıp söner. y: ((üst, alt, üstteki yarı en, alttaki yarı en), ...). kay: ikinci denizde yolun ortası (varsayılan x+14)"""
+def yol(K, kam, t=0., x=1040., a=1., y=((168, 332, 10, 44), (668, 1118, 40, 78)), n=(34, 58), deniz=True, tohum=6, kay=None, renk=None):
+    """denizde kırılan ay ışığı: ortada sık, kenarda seyrek ak vuruşlar; ağır ağır yanıp söner. y: ((üst, alt, üstteki yarı en, alttaki yarı en), ...). kay: ikinci denizde yolun ortası (varsayılan x+14). renk: BGR, varsayılan gümüş; ateşin yansıması için (.16, .42, .95)"""
+    vr = GUMUS if renk is None else R(*renk); hr = R(.80, .74, .70) if renk is None else R(*renk)*.9
     F, E = K; T, z = _ek(kam); mk = maske(kam) if deniz else None; H, W = F.shape[:2]
     for b, ((y0, y1, w0, w1), N) in enumerate(zip(y, n)):
         ox = x if b == 0 else (x+14 if kay is None else kay); A, B = T(ox, y0), T(ox, y1); m = _yama(F, A[0]-w1*2.4*z, A[1], A[0]+w1*2.4*z, B[1])
         if m is None: continue
-        yy, xx = np.mgrid[m[0], m[1]].astype(f32); v = np.clip((yy-A[1])/max(1, B[1]-A[1]), 0, 1); en = (w0+(w1-w0)*v)*z; g = np.exp(-((xx-A[0])/(en*1.15))**2)*np.clip(v*12, 0, 1)*np.clip((1-v)*9, 0, 1)*.20*a; g = g if mk is None else g*mk[m]; F[m] += g[..., None]*R(.80, .74, .70)
+        yy, xx = np.mgrid[m[0], m[1]].astype(f32); v = np.clip((yy-A[1])/max(1, B[1]-A[1]), 0, 1); en = (w0+(w1-w0)*v)*z; g = np.exp(-((xx-A[0])/(en*1.15))**2)*np.clip(v*12, 0, 1)*np.clip((1-v)*9, 0, 1)*.20*a; g = g if mk is None else g*mk[m]; F[m] += g[..., None]*hr
         for j in range(N):
             v = (j+.5+.5*(_g(tohum+b, j)-.5))/N; yj = y0+(y1-y0)*v; en = w0+(w1-w0)*v
-            for q in range(3): r = [_g(tohum+b*9, j*31+q*7+i) for i in range(5)]; fz = t*(.45+.6*r[0])+r[1]*6.28; p = max(0., math.sin(fz))**.7 if q else .55+.45*math.sin(fz); u = (r[2]-.5)*(1.1 if q == 0 else 2.6)*(1+.10*math.sin(t*.3+j)); L = en*(.95 if q == 0 else .42)*(.55+.75*r[3]); X = ox+u*en+3.*math.sin(t*.5+j*.9); _vurus(F, _cizik(X-L*.5, X+L*.5, yj+r[4]*2.2, (1.15 if q == 0 else .75)*(1+.6*v+(.5 if b else 0)), z, T, -.5), GUMUS, p*a*(.94 if q == 0 else .66), mk)
+            for q in range(3): r = [_g(tohum+b*9, j*31+q*7+i) for i in range(5)]; fz = t*(.45+.6*r[0])+r[1]*6.28; p = max(0., math.sin(fz))**.7 if q else .55+.45*math.sin(fz); u = (r[2]-.5)*(1.1 if q == 0 else 2.6)*(1+.10*math.sin(t*.3+j)); L = en*(.95 if q == 0 else .42)*(.55+.75*r[3]); X = ox+u*en+3.*math.sin(t*.5+j*.9); _vurus(F, _cizik(X-L*.5, X+L*.5, yj+r[4]*2.2, (1.15 if q == 0 else .75)*(1+.6*v+(.5 if b else 0)), z, T, -.5), vr, p*a*(.94 if q == 0 else .66), mk)
     return K

@@ -18,7 +18,7 @@ def zemin(k):
     N = 30; T = [math.pi*(2*(j+.5+.10*r.normal())/N-1) for j in range(N)]; T = [t for t in T]+[T[0]+2*math.pi]      # tahtaların araları
     der = [1.0, 1.35, 1.8, 2.5, 3.5, 5., 8., 40.]
     for j in range(N):      # boydan boya tahtalar: ışığa dönük iç yüz
-        a, b = T[j], T[j+1]; P = [(*n_(a, Z), 1) for Z in der]+[(*n_(b, Z), 1) for Z in der[::-1]]; m = (a+b)/2; X, Y = kesit(m); L = math.hypot(X, Y); eg = (-X/L*.62, -Y/L*.62); q0, q1 = n_(a, 1.8), n_(b, 1.8); W = math.hypot(q1[0]-q0[0], q1[1]-q0[1]); ac = math.hypot(math.atan2(q1[1]-VY, q1[0]-VX)-math.atan2(q0[1]-VY, q0[0]-VX), 0); ac = min(ac, 2*math.pi-ac); Rk = 9*5.4/max(ac, .02)/2*2; tn = r.uniform(.82, 1.14)
+        a, b = T[j], T[j+1]; P = [(*n_(a, Z), 1) for Z in der]+[(*n_(b, Z), 1) for Z in der[::-1]]; m = (a+b)/2; X, Y = kesit(m); L = math.hypot(X, Y); eg = (-X/L*.62, -Y/L*.62); q0, q1 = n_(a, 1.8), n_(b, 1.8); W = math.hypot(q1[0]-q0[0], q1[1]-q0[1]); ac = math.hypot(math.atan2(q1[1]-VY, q1[0]-VX)-math.atan2(q0[1]-VY, q0[0]-VX), 0); ac = min(ac, 2*math.pi-ac); Rk = 9*5.4/max(ac, .02)*(1. if abs(m) < 2.1 else 2.); tn = r.uniform(.82, 1.14)
         s.sek(P, TAHTA*tn, 0, yar=1, q=.62, par=.22, kont=1.5, agir=(0, 0), koyu=.34, genis=11, golge=0, ara=5.4, faz=lambda X_, Y_, Rk=Rk: np.arctan2(Y_-VY, X_-VX)*Rk, buk=0, titre=.13, sert=.34, lif=boyu, egik=eg, bulut=.10)
         for g in range(5): u = r.uniform(.12, .88); th = a+(b-a)*u; z0 = r.uniform(1.1, 3.6); s.cizgi([n_(th+r.normal()*.004, z0*q_) for q_ in (1, 1.12, 1.28)], [.4, 1.3/z0**.3, .4], .55, tohum=j*7+g, uc=(.4, .5))
     for j in range(N): s.cizgi([n_(T[j], Z) for Z in der], [5.2, 4., 3.1, 2.3, 1.7, 1.2, .8, .4], 1., uc=(0, 0), tohum=j); s.boya([n_(T[j]+.007, Z) for Z in der[:-1]], [1.7, 1.4, 1.2, .9, .7, .5, .3], KIRIS*1.6, .8, kuru=.5, uc=(0, 0), tohum=j+40, q=.8, t=.35)
@@ -41,7 +41,7 @@ def zemin(k):
     for (i, j_), yon in zip(((0, 1), (3, 0), (1, 2), (2, 3)), (0, -60, 60, 0)): s.sek([(*D1[i], 1), (*D1[j_], 1), (*D0[j_], 1), (*D0[i], 1)], KIRIS*1.02, 7, 7, q=.74, par=.45, kont=2.6, golge=.75, gr=9, yon=yon, ara=5., titre=.12, sert=.34, egik=(0, -.35), koyu=.35, genis=12)
     for i in range(4): p = np.array(D1[i])*.5+np.array(D0[i])*.5; s.percin(*p, 6.5, KIRIS*1.6)
     # mızraklar: duvara yaslı, birbirini kesmez
-    for q in ((556, 520, 538, 96), (1366, 560, 1384, 92), (884, 560, 874, 150), (214, 420, 176, 118), (1838, 420, 1868, 128)): mizrak(s, *q, w=10.5)
+    for q in ((556, 520, 538, 96), (1366, 560, 1384, 92), (214, 420, 176, 118), (1838, 420, 1868, 128)): mizrak(s, *q, w=10.5)
     s.yaz('zemin', (0, 0), 'kendi çizimimiz', kapak=KAPAK, kacis=[VX, VY])
 KW, KH = 480, 400      # kapağın kendi düzlemindeki boyu
 def kapak(k=3.):

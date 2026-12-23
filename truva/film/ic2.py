@@ -9,7 +9,7 @@ SIRA = {a[0]: i for i, a in enumerate(ADAM)}; GECIKME = (.09, .0, .035, .06, .02
 PAY = dict(kaptan=(.40, .62), basli=(.85, .52), genc=(.88, .52), bitias=(.74, .42), yarali=(.74, .42), usta=(.86, .24), reis=(.90, .26), asker=(1., .30), suclu=(1.05, .32))      # aldığı ışık payı, ışığın bize dönük bileşeni
 # alttan üste: (parça, sahibi, kime uyar, tür)  g: gövde · b: baş · el: kime uyarsa onun başıyla gider
 KAT = [('b_kaptan', 'kaptan', 'g'), ('kaptan', 'kaptan', 'b'), ('b_basli', 'basli', 'g'), ('basli', 'basli', 'b'), ('b_genc', 'genc', 'g'), ('genc', 'genc', 'b'), ('e_kulak', 'genc', 'el'), ('b_yarali', 'yarali', 'g'), ('b_bitias', 'bitias', 'g'), ('bitias', 'bitias', 'b'), ('yarali', 'yarali', 'b'), ('k_yarali', 'basli', 'el'),
-       ('d_basli', 'basli', 'g'), ('d_genc', 'genc', 'g'), ('e_mizrak', 'genc', 'g'), ('b_reis', 'reis', 'g'), ('reis', 'reis', 'b'), ('k_reis', 'reis', 'el'), ('b_usta', 'usta', 'g'), ('usta', 'usta', 'b'), ('b_suclu', 'suclu', 'g'), ('b_suclu_on', 'suclu', 'g'), ('suclu', 'suclu', 'b'), ('b_asker', 'asker', 'g'), ('asker', 'asker', 'b'), ('k_usta', 'asker', 'g'), ('d_asker', 'asker', 'g'), ('kilic', 'suclu', 'k'), ('e_suclu', 'suclu', 'g'), ('k_suclu', 'suclu', 'g')]
+       ('d_basli', 'basli', 'g'), ('m_genc', 'genc', 'g'), ('d_genc', 'genc', 'g'), ('e_mizrak', 'genc', 'g'), ('b_reis', 'reis', 'g'), ('reis', 'reis', 'b'), ('k_reis', 'reis', 'el'), ('b_usta', 'usta', 'g'), ('usta', 'usta', 'b'), ('b_suclu', 'suclu', 'g'), ('b_suclu_on', 'suclu', 'g'), ('suclu', 'suclu', 'b'), ('b_asker', 'asker', 'g'), ('asker', 'asker', 'b'), ('k_usta', 'asker', 'g'), ('d_asker', 'asker', 'g'), ('kilic', 'suclu', 'k'), ('e_suclu', 'suclu', 'g'), ('k_suclu', 'suclu', 'g')]
 Z = json.load(open(f'{M.KLASOR}/i2_zemin.json')); KAPAK = np.array(Z['kapak'], f32); KM = KAPAK.mean(0); SOL, SAG = float(KAPAK[[0, 3], 0].mean()), float(KAPAK[[1, 2], 0].mean()); VX, VY = Z['kacis']
 B3 = lambda *q: np.array(q, f32)
 SOG, SOGT = B3(1.0, .68, .47), B3(1.0, .885, .83)      # soğuk dolgu: mineye, tene
@@ -146,13 +146,13 @@ def _sizinti(K, kam, ac, t, isik, tt):
         if i in (1, 3): v = u if i == 1 else 1-u; par = par*(1-.86*np.exp(-((v-.22)/.045)**2)-.86*np.exp(-((v-.78)/.050)**2))      # kuşakların altında ışık kesilir
         kal = np.clip(2.5+.75*p1, 1.0, 4.6)*zz*(1.35 if i == 2 else 1.)*np.clip(np.minimum(u, 1-u)*26, .25, 1); q1, q2 = L+nn*(kal/2)[:, None], L-nn*(kal/2)[:, None]; Q = np.round((np.stack([q1[:-1], q1[1:], q2[1:], q2[:-1]], 1)-(x0, y0))*16).astype(np.int32)
         for v in range(n-1): cv2.fillConvexPoly(m, Q[v], float(max(par[v]*g, m[min(m.shape[0]-1, max(0, Q[v, 0, 1] >> 4)), min(m.shape[1]-1, max(0, Q[v, 0, 0] >> 4))])), cv2.LINE_8, 4)
-    m = cv2.GaussianBlur(m, (0, 0), max(.45, .62*zz))*f32(1.40*min(1.25, isik)*tt*sn); V = K[(slice(None), slice(y0, y1), slice(x0, x1))]; o = np.minimum(m, 1)
+    m = cv2.GaussianBlur(m, (0, 0), max(.45, .62*zz))*f32(1.75*min(1.25, isik)*tt*sn); V = K[(slice(None), slice(y0, y1), slice(x0, x1))]; o = np.minimum(m, 1)
     for i, c in enumerate((.62, .90, 1.)): V[i] += (f32(c)-V[i])*o
     V[cE] += m
 def _isikli(K, kam, isik, aci, serit, tt, ac, disari, t, goz_isik, karanlik):
     """bütün kareyi ışıklandırır: soğuk dolgu, kapaktan yayılan kor, iki ışık perdesi; tarama eşiği ışığa bağlı"""
     X, Y, z = kam; zz = z*S; q = 4; gx = ((np.arange(0, W, q, dtype=f32)+1.5-W/2)/zz+X)[None]; gy = ((np.arange(0, H, q, dtype=f32)+1.5-H/2)/zz+Y)[:, None]; h4, w4 = gy.shape[0], gx.shape[1]; gx, gy = np.broadcast_to(gx, (h4, w4)), np.broadcast_to(gy, (h4, w4)); buy = lambda a: cv2.resize(a.astype(f32), (W, H), interpolation=cv2.INTER_LINEAR)
-    dx, dy = KM[0]-gx, (KM[1]-gy)*1.08; d = np.sqrt(dx*dx+dy*dy); ka = isik*tt*(1-.75*ac); kf = kenar_uzak(gx, gy, KAPAK); key = ka*(1.45/(1+(d/265)**2.2)+.26/(1+(d/760)**2)); ken = ka*(1.05*np.exp(-kf/10)+.40*np.exp(-kf/40)); ko, kt = KOR, KORT
+    dx, dy = KM[0]-gx, (KM[1]-gy)*1.08; d = np.sqrt(dx*dx+dy*dy); ka = isik*tt*(1-.75*ac); kf = kenar_uzak(gx, gy, KAPAK); key = ka*(1.45/(1+(d/265)**2.2)+.26/(1+(d/760)**2)); ken = ka*(1.30*np.exp(-kf/11)+.55*np.exp(-kf/44)); ko, kt = KOR, KORT
     if ac > 0:      # açık kapak: gündüz sıcak beyaz, gece ay mavisi ile uzak alevin turuncusu
         ti = 1+.16*gur(t, 31, 5.)+.10*gur(t, 32, 11.); e = ac**.75*(2.5/(1+(d/340)**2)+.62/(1+(d/950)**2))*max(isik, .6)
         if disari == 'gun': o, p = B3(.80, .93, 1.), B3(.90, .97, 1.)
@@ -164,7 +164,7 @@ def _isikli(K, kam, isik, aci, serit, tt, ac, disari, t, goz_isik, karanlik):
         x = ((M.xx[0]-W/2)/zz+X).astype(f32)[None]; y = ((np.arange(H, dtype=f32)-H/2)/zz+Y)[:, None]; yu = KAPAK[2, 1]-y; ta = math.tan(aci); sn = np.clip(yu/140, 0, 1)*np.clip(1.15-yu/1150, 0, 1); ge = 1/(1+np.maximum(yu, 0)/900); s = np.zeros((H, W), f32); D62 = D*f32(62)
         for xs, g in ((SOL, 1.), (SAG, .92)): u = (x-(xs+yu*ta))*ge-D62*ge; u2 = u*u; s += (cv2.exp(u2*f32(-1/256.))+f32(.24)*cv2.exp(u2*f32(-1/3364.)))*f32(g)
         I += s*sn*np.minimum(.26+.58*nz+.46*ny, 1.2)*(.40+.60*O)*(.45+.55*ZP)*f32(serit*(.35+.65*min(1.3, isik))*(1-.35*ac))
-    Am = amb*(.70-.46*ny)*(.22+.78*O)*(.50+.50*ZP); Q = K[cQ]; te = np.clip(1-2*Q, 0, 1); alt = np.clip(2*Q-1, 0, 1); e = I+f32(.62)*Am; wz = f32(.34/max(1., z)**.75*(1. if H > 800 else 1.25)); es = np.minimum(e*(f32(1.05)+f32(.60)*alt)-f32(.26)+f32(.38)*alt, f32(.90)); g = np.clip((es-T)/wz+f32(.5), 0, 1)*(1-te); g1 = 1-g; ap = f32(.76)+f32(.34)*np.minimum(e, 1.2)
+    Am = amb*(.70-.46*ny)*(.22+.78*O)*(.50+.50*ZP); Q = K[cQ]; te = np.clip(1-2*Q, 0, 1); alt = np.clip(2*Q-1, 0, 1); e = I+f32(.62)*Am; wz = f32(.34/max(1., z)**.75*(1. if H > 800 else 1.25)); es = np.minimum(e*(f32(1.0)+f32(.65)*alt)-f32(.24)+f32(.36)*alt, f32(.50)+f32(.40)*alt); g = np.clip((es-T)/wz+f32(.5), 0, 1)*(1-te); g1 = 1-g; ap = f32(.76)+f32(.34)*np.minimum(e, 1.2)
     hz = 1/np.sqrt(2+2*L); hx, hy = nx-lx*cz*hz, ny-ly*cz*hz; sp = cv2.exp((hx*hx+hy*hy)*f32(-20))*K[cP]*(1-te)*(I*f32(1.05)+f32(.10)*Am); kn = np.clip(-ny*f32(1.7)-f32(.80), 0, 1)*(1-te*f32(.55))*Am*f32(1.15); Mm = K[cM]; m1 = (1-Mm)*(f32(.25)+I+Am); E = K[cE]; E0 = np.minimum(E, 1); tp = te*K[cP]; kl = f32(1-karanlik); F = np.empty((H, W, 3), f32); arka = f32(.72)+f32(.28)*ZP; gi = B3(1., .95, .92)*goz_isik
     for i in range(3):
         a, k = Am*f32(SOG[i]), I*f32(ko[i]); C = K[i]; ten_ = Am*f32(SOGT[i]*1.30)+I*f32(kt[i]*1.05); goz_ = tp*np.maximum(np.minimum(ten_, 1.05), arka*f32(gi[i])); o = (C*(a*f32(1.65)+k*f32(1.35))*g1+f32(ALT[i]*1.18)*ap*(a*f32(.95)+k)*g)*(1-te)+C*ten_*te*np.maximum(1-K[cP], 0); o += sp*f32(ko[i]*1.1+.08)+kn*f32(SOG[i]); o = o*Mm+f32(MUR[i])*m1; o *= kl; o += C*np.minimum(goz_, 1.15); o = o*(1-E0)+C*E*kl; F[..., i] = o
@@ -196,7 +196,7 @@ def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(
             X, Y = _json(ad)['yer']; f = .9 if tur == 'el' else .45; kr = _kacis(t, ses) if pala and ad in ('k_suclu', 'e_suclu_tut', 'e_suclu_ac') else 0.; _koy(K, ad, kam, qd-.004, X+dx*f+((bx-x)*.8 if tur == 'el' else 0), Y+dy*(.95 if tur == 'el' else .55), 1., (rot-a[4])*(.6 if tur == 'el' else .35)+kr, zp, lz, .5)
     F, (gx, gy, d, ko, buy) = _isikli(K, kam, isik, aci, serit, tt, ac, disari, t, goz_isik, karanlik); kl = 1-karanlik
     # hale, havadaki perdeler, toz
-    kc = cv2.resize(K[cE], (W//4, H//4), interpolation=cv2.INTER_AREA); h1, h2 = cv2.GaussianBlur(kc, (0, 0), max(.5, 2.6*zz)), cv2.GaussianBlur(kc, (0, 0), max(.8, 15*zz)); hv = (h1*.55+h2*1.5)*(1-.62*ac); ta = math.tan(aci); pr = np.zeros_like(hv); hx = cv2.resize(gx, (W//4, H//4)) if gx.shape != hv.shape else gx; hy = cv2.resize(gy, (W//4, H//4)) if gy.shape != hv.shape else gy
+    kc = cv2.resize(K[cE], (W//4, H//4), interpolation=cv2.INTER_AREA); h1, h2 = cv2.GaussianBlur(kc, (0, 0), max(.5, 2.6*zz)), cv2.GaussianBlur(kc, (0, 0), max(.8, 15*zz)); h3 = cv2.GaussianBlur(kc, (0, 0), max(1., 44*zz)); hv = (h1*.70+h2*1.9+h3*2.2)*(1-.62*ac); ta = math.tan(aci); pr = np.zeros_like(hv); hx = cv2.resize(gx, (W//4, H//4)) if gx.shape != hv.shape else gx; hy = cv2.resize(gy, (W//4, H//4)) if gy.shape != hv.shape else gy
     for a, b, g in ((KAPAK[0], KAPAK[3], 1.), (KAPAK[1], KAPAK[2], .92)):
         for v in (0., .33, .66, 1.): p = a*(1-v)+b*v; yu = p[1]-hy; pr = pr+g*np.exp(-((hx-p[0]-yu*ta)/(16+yu*.05))**2)*np.clip(yu/60, 0, 1)*np.exp(-np.clip(yu, 0, None)/430)*.25
     if ac > 0: yu = KAPAK[2, 1]-hy; pr = pr*(1-.5*ac)+ac*.9*np.exp(-((hx-KM[0]-yu*ta*.5)/(230+yu*.35))**2)*np.clip(yu/160, 0, 1)*np.exp(-np.clip(yu, 0, None)/380)

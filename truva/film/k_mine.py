@@ -58,6 +58,7 @@ def nokta(cov, x0, y0, w, h, gx, gy):
         if m.any(): T += m*cizik(k)[iy][:, ix]
     T /= np.sqrt((1-t)**2+t*t); e = .5*(1+cv2.erf(T/np.sqrt(2.)) if hasattr(cv2, 'erf') else 1+_erf(T/np.float32(1.41421)))      # normal -> 0..1
     return yum(cov*1.02-e, -.055, .085)
+def kp_dol(k, sl, h, w): O = np.zeros((h, w), f32); O[sl] = k[..., 0]; return O
 def _erf(x): t = 1/(1+.3275911*np.abs(x)); return np.sign(x)*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*np.exp(-x*x))
 def disari(E, L, B, R_=1.5, ac=1.):
     """figür bölgeleri, altın çizgili zemine bakan yandaki siyah dış çizgiyi içine alır"""
@@ -97,7 +98,7 @@ class Boya:
         for i, b in enumerate(B): S.setdefault('dag' if b['ad'].startswith('dag') else b['sinif'], []).append(i+1)
         S.setdefault(s.zemin, []).append(0); acik = bula(1-d, 1.5); gy = (np.arange(h, dtype=f32)/4+y0)[:, None]
         # gölge taramasının arası: altın yalnız aralığın ortasında, ince
-        tarama = yum(yog, .10, .47)*np.clip((1.04-yog)/.30, .10, 1); ham1 = al(s.ham1, x0-.375, y0-.375, w, h, ip=cv2.INTER_CUBIC); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = np.clip(tarama*isik*np.clip(1.04+.20*n1+.12*n2, .10, 1.2), 0, .945); bos = nokta(bos, x0, y0, w, h, al(s.gx, x0-.375, y0-.375, w, h), al(s.gy, x0-.375, y0-.375, w, h))*yum(acik, .46, .78)*(1-dolu)
+        tarama = yum(yog, .10, .47)*np.clip((1.04-yog)/.30, .10, 1); ham1 = al(s.ham1, x0-.375, y0-.375, w, h, ip=cv2.INTER_CUBIC); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = np.clip(tarama*isik*np.clip(1.04+.20*n1+.12*n2, .10, 1.2), 0, .945); GXX, GYY = al(s.gx, x0-.375, y0-.375, w, h), al(s.gy, x0-.375, y0-.375, w, h); bos = nokta(bos, x0, y0, w, h, GXX, GYY)*yum(acik, .46, .78)*(1-dolu)
         fig = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] not in CIZGILI+('gok', 'bulut', 'deniz')]).astype(np.uint8); uz = cv2.distanceTransform(1-fig, cv2.DIST_L2, 5); pay = yum(bula(cv2.resize(uz, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)/2, .9, 3.6); ici = bula(cv2.resize(cv2.distanceTransform(fig, cv2.DIST_L2, 5), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)/2; kenar = yum(ici, 1.15, .55); CZ = (d, ince, ince2); CF = tuple(np.maximum(q_, kenar) for q_ in CZ)
         for sn, I in S.items():
             m2 = np.isin(E, I); d, ince, ince2 = CZ if sn in CIZGILI+('dag', 'gok', 'bulut', 'deniz') else CF
@@ -127,8 +128,9 @@ class Boya:
                 G = deniz_doku(); oy = 330*4; yy = np.clip(np.arange(h)+y0*4-oy, 0, G.shape[0]-1); xx = np.clip(np.arange(w)+x0*4, 0, G.shape[1]-1); T = np.asarray(G[yy.min():yy.max()+1, xx.min():xx.max()+1]).astype(f32)[yy-yy.min()][:, xx-xx.min()][sl]/255
                 ic = cv2.distanceTransform((m[sl] > .5).astype(np.uint8), cv2.DIST_L2, 5)[..., None]; T = T*(1-.30*np.exp(-ic/14)); X = lerp(T, SIYAH*1.4, np.clip(q(ince)*1.05, 0, 1)*.90)
             elif sn == 'ates': T = lerp(R(.80, .93, 1.0), R(.08, .34, .95), np.clip(Y*1.7+.15*N, 0, 1)); X = lerp(T, R(.05, .07, .55), D*.92)
-            elif sn in ('altin', 'sac'):
-                u = np.clip((.80 if sn == 'altin' else .70)-Y*.95+.09*N2+.06*N+.05*N3, 0, 1); T = np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2); T = T*(R(1, 1, 1) if sn == 'altin' else R(.80, .93, 1.0))*(1+.016*q(fir)+.03*N3); X = lerp(T, R(.045, .055, .085), np.clip(q(ince)*.8+D*.38, 0, 1))
+            elif sn in ('altin', 'sac'):                      # mat yaldız; gölgesi koyu kahve mineyi gösteren kıl çizikleri
+                kp = np.clip((1.12 if sn == 'altin' else .92)-(Y*.86 if sn == 'altin' else Y*.90)+.09*N+.06*N2, .10, .962 if sn == 'altin' else .90); ki = q(nokta(kp_dol(kp, sl, h, w), x0, y0, w, h, GXX, GYY)); u = np.clip((.70 if sn == 'altin' else .60)-Y*.30+.055*N2+.05*N+.018*N3, 0, 1)
+                T = np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2)*(R(1, 1, 1) if sn == 'altin' else R(.78, .92, 1.0)); X = lerp((R(.050, .080, .165) if sn == 'altin' else R(.045, .095, .215))*C, T, ki*.95); X = lerp(X, SIYAH, np.clip(q(ince)*.8+D*.38, 0, 1))
             elif sn == 'serit': X = lerp(lerp(R(.90, .915, .93), R(.66, .67, .70), np.clip(Y*.45+.05*N2, 0, 1)), SIYAH, np.clip(q(ince)*.7+D*.5, 0, 1))
             else: X = np.zeros((*D.shape[:2], 3), f32)+SIYAH*.55*C      # kara
             O[sl] = O[sl]*(1-M)+X*M

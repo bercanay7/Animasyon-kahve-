@@ -53,12 +53,13 @@ class Tuval:
     def tara(s, sl, h, yon, ara, buk, titre=.10, sert=.15, faz=None, lif=None):
         """taramanın üçgen dalgası; çizgiler yon (derece) boyunca akar, kabarıklıkla bükülür"""
         X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n if lif is None else lif(X, Y); f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
-    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, lif=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None):
-        """kapalı şekil. kab: yükseklik (birim); yar: verilirse kenar pahı bu kadar, içi düz; q: malzeme; kont: kontur kalınlığı; agir: konturun kalınlaştığı yön; golge: altındakine düşen gölge; egik: bütün yüzeyin ek eğimi (nx, ny); ic: yalnız bu maskenin içinde (tam boy); rol: yüksekliğe eklenen kabartma (tam boy, birim)"""
+    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, lif=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None, solma=None, kesik=()):
+        """kapalı şekil. kab: yükseklik (birim); yar: verilirse kenar pahı bu kadar, içi düz; q: malzeme; kont: kontur kalınlığı; agir: konturun kalınlaştığı yön; golge: altındakine düşen gölge; egik: bütün yüzeyin ek eğimi (nx, ny); ic: yalnız bu maskenin içinde (tam boy); rol: yüksekliğe eklenen kabartma (tam boy, birim); solma(X, Y): 0..1 örtü çarpanı (parmak kökü avuçla kaynaşsın); kesik: [(x, y, r)] konturun silindiği yerler"""
         kab = float(kab); Q = yol(P) if len(P) < 60 else np.asarray(P, np.float64); pay = max(3*gr if golge else 0, 3*yumusak, 3); sl = s.dilim(Q, pay)
         if sl[0].stop-sl[0].start < 3 or sl[1].stop-sl[1].start < 3: return None
         m = s.maske(Q, sl); m = G(m, yumusak*s.k) if yumusak else m; m = m if ic is None else m*ic[sl]; k = s.k
-        if golge: g = G(np.roll(m, int(gy*k), 0), gr*k)*golge; s.O[sl] *= 1-g
+        so = None if solma is None else solma(s.X[sl], s.Y[sl]).astype(f32)
+        if golge: g = G(np.roll(m if so is None else m*so, int(gy*k), 0), gr*k)*golge; s.O[sl] *= 1-g
         di = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/k; di = G(di, .8)
         if yar: u = np.clip(di/yar, 0, 1); h = kab*np.sqrt(np.clip(1-(1-u)**2, 0, 1)); h = G(h, yar*k*.12)
         else: d = kubbe(m, us); h = kab*d
@@ -66,7 +67,10 @@ class Tuval:
         kn = np.zeros_like(m)
         if kont:
             gx, gy_ = cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 1, 0)*k, cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 0, 1)*k; r = 1/np.maximum(np.hypot(gx, gy_), 1e-4); W = kont*np.clip(1-(gx*agir[0]+gy_*agir[1])*r, .35, 2.)*(1+.16*np.clip(s.b2[sl], -2, 2)); kn = np.clip((W-di)*k*.9+.5, 0, 1)
-        O = 1-koyu*np.exp(-np.clip(di-kont, 0, None)/genis*2.2); a = m[..., None]; s.C[sl] = s.C[sl]*(1-a)+C*a; s.N[sl] = s.N[sl]*(1-a)+np.dstack([nx, ny])*a
+        O = 1-koyu*np.exp(-np.clip(di-kont, 0, None)/genis*2.2)
+        for x, y, r_ in kesik: w_ = 1-np.exp(-(((s.X[sl]-x)**2+(s.Y[sl]-y)**2)/(r_*r_))**2); kn = kn*w_; O = 1-(1-O)*w_
+        if so is not None: m = m*so; kn = kn*so; O = 1-(1-O)*so
+        a = m[..., None]; s.C[sl] = s.C[sl]*(1-a)+C*a; s.N[sl] = s.N[sl]*(1-a)+np.dstack([nx, ny])*a
         for X, v in ((s.T, T), (s.M, 1-kn), (s.Q, q), (s.P, par), (s.O, O), (s.D, d0+h/60*dz)): X[sl] = X[sl]*(1-m)+v*m
         s.A[sl] = np.maximum(s.A[sl], m); return sl, m, h
     def yakin(s, P, r, sl=None):

@@ -57,17 +57,24 @@ def kam_(t):
     y += [(r[0]['son']+.02, tam(0), io)]
     for i in (1, 2, 3): y += [(min(r[i]['s']+.02, r[i-1]['son']+.42), tam(i), git), (r[i]['son']+.02, tam(i), io)]
     y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.12, (2002, 3040, 4.9), io)]
-    y += [(tM6+.5, (2010, 2760, 4.6), git), (tGem, (2012, 2752, 4.9), io), (tM7-.40, (2016, 2748, 5.5), io), (tM7+.02, (1698, 2366, 4.4), git), (tM8+.9, (1697, 2365, 5.2), io)]
+    y += [(tM6+.5, (2010, 2760, 4.6), git), (tGem, (2012, 2752, 4.9), io), (tM7-.40, (2016, 2748, 5.5), io), (tM7+.02, (1730, 2400, 2.6), git), (tM8+.2, (1728, 2396, 2.75), io), (tGIR, (1712, 2376, 3.6), io), (tCIK-.02, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6)), (tSAV+.10, (2004, 2700, 4.2)), (tSAV+.50, (2004, 3040, 4.6), cik), (tN+1., (2002, 3044, 4.8), io)]
     x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); return x+a/z, y_+b/z, z
 def kapak_ac(t):                                       # kapak: üç parmak aralık; "kapatmadın"da bir parmak daha; sonunda açılmaya hazır
     a = A('M05@kapatmadın'); return .13+.15*O.vur(t, a, .5, .25, .12)+.05*float(sg(t, tM9, tN))
+BOYP = 980.; tGIR = tM9-.42; tCIK = tM9-.06; tSAV = A('M09$')+.55                      # atın göz bebeğine giriş, onun göz bebeğinden çıkış, kapağa savrulma
+def sinon_kare(t):
+    """atın karanlığından onun göz bebeğine: aynı göz. Son bir bakış, sonra gözü kapağa iner."""
+    K = kara(); K[0][:] = np.array((.10, .045, .03), f32)*(1-.45*np.clip(uu**2*.5+vv**2*.6, 0, 1))[..., None]; u = cik((t-tCIK)/.75); boy = BOYP*(38.**(1-u))*(1+.035*sg(t, tCIK, tSAV)); gx, gy, _ = portre.yeri('sinon', 'goz', 960, 600, BOYP); k = boy/BOYP; ex, ey = 960+(gx-960)*u, 540+(gy-540)*u
+    b = O.gec(t, [(tCIK, (0., 0.)), (tSAV-.10, (-.35, 1.))], .20, 0, .05); portre.sinon(K, ex-(gx-960)*k, ey-(gy-600)*k, boy, bakis=b, kirp=max(O.zarf(t, A('M09$')+.18, .06, .02, .10), .22*float(sg(t, tSAV-.1, tSAV+.1))), agiz=portre.soz_agzi(t, 'M09'), nefes=1.)
+    F, E = K; isikla(K, t, kf(t, [(tCIK, .5), (tN, -.4)]), -.5, guc=1., altin=1.); F = parla(F, .84, 16, .34); return F*float(sg(t, tCIK-.02, tCIK+.12))
 def kare(t, don=None):
+    if tCIK-.02 <= t < tSAV+.10: F = sinon_kare(t); F = hareket(F, 0, -float(sg(t, tSAV-.02, tSAV+.12))*220, 1.); return bitir(F, int(t*30))
     k = kam_(t); x, y, z = k; dolu = any(q['s']+.02 < t < q['son']-.02 for q in R)
     K = L().ciz(k); F, E = K
     if not dolu:
         b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = max(O.zarf(t, tM8+.05, .12, .10, .2)*.9 if t > tM7 else 0., O.zarf(t, tSen-.22, .07, .02, .10)*.85)
         at(K, k, bakis=b, kirp=kp, ac=kapak_ac(t), gozler=0., t=t); mizrak(K, k)
-        if t > A('M05'): a = A('M05@kapatmadın'); delik_goz(K, k, [(1926, 3092, 35, .13, 40), (1944, 3036, 25, .10, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, i, 2.6) for i in range(2)], a=[float(sg(t, a+.10+i*.3, a+.34+i*.3)) for i in range(2)], ac=kapak_ac(t))
+        if t > A('M05'): a = A('M05@kapatmadın'); delik_goz(K, k, [(1926, 3092, 35, .13, 40), (1944, 3036, 25, .10, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, i, 2.6) for i in range(2)], a=[float(sg(t, a+.10+i*.3, a+.34+i*.3)*(1-sg(t, tN-.42+i*.12, tN-.28+i*.12))) for i in range(2)], ac=kapak_ac(t))
     if x > 1850:
         for i in range(4): kakma(K, k, i, t); centik(K, k, i)
     lx = .5*math.sin(t*.7); isikla(K, t, lx, -.5, guc=.0 if dolu else .95, altin=.55, cam=0. if dolu else .55)
@@ -76,4 +83,4 @@ def kare(t, don=None):
             g = math.exp(-3.2*(t-tDort-i*.17)) if t >= tDort+i*.17 else 0.; g += math.exp(-4*(t-A('M05')-i*.16)) if t >= A('M05')+i*.16 else 0.
             if g > .02: ex, ey = ek_(k, *KUTU[i]); isik_noktasi(F, ex/S, ey/S, 22*z, .34*g, (.65, .86, 1.))
     F = parla(F, .86, 14, .30) if not dolu else F; F = yolbul(F, kam_, t, 30, .5) if not dolu else F
-    return bitir(F, int(t*30), ken=1. if not dolu else .55)
+    F = F*(1-float(sg(t, tCIK-.16, tCIK-.03))) if tGIR < t < tCIK else F; return bitir(F, int(t*30), ken=1. if not dolu else .55)

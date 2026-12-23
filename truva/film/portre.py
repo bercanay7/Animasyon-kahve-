@@ -174,6 +174,12 @@ def _donus(kim, bas):
     a, dx, dy = TARIF[kim]['egim']; return a*bas, dx*bas, dy*bas
 def _kur(K, kim, katlar, x, y, boy, kam, rot, ayna, kw):
     """katlar: [(parça, yüz işlevi|None, mil'in dünyadaki yeri, yerel dönme, ek anahtarlar)] alttan üste"""
+    a = kw.pop('a', 1.)
+    if a <= 0: return K
+    if a < 1:                                        # yarı saydamken katlar birbirinin içinden görünmesin: önce bütün çizilir, sonra karışır
+        F0, E0 = K[0].copy(), K[1].copy(); _kur(K, kim, katlar, x, y, boy, kam, rot, ayna, kw)
+        for q, o in ((K[0], F0), (K[1], E0)): q *= a; o *= 1-a; q += o
+        return K
     P = TARIF[kim]; sc = 1. if kam is not None else boy/(P['kutu'][3]-P['kutu'][1]); kam_ = kam or (960., 540., 1.); mx, my = P['orta']; fx = -1 if ayna else 1; c, s = math.cos(rot), math.sin(rot)
     for ad, f, (X, Y), dr, ek in katlar:
         if kam is not None: gx, gy, r = X, Y, dr

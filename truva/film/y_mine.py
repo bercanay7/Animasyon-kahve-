@@ -48,6 +48,20 @@ def dalga_ciz(L4, E, B, tohum=1, ara=4.7):
             b = r.uniform(18, 78); q = np.arange(x, x+b, 3.); yy = y+f(q, y)+r.normal(0, .25); en = r.uniform(.72, 1.25); z._ciz(C, np.stack([q, yy+np.linspace(0, r.normal(0, .8), len(q))], 1), [en*.45, en, en*.9, en*.35]); x += b+r.uniform(-7, 5)
         y += ara*r.uniform(.86, 1.12)*(.80+.34*np.clip((y-y0)/max(1, y1-y0), 0, 1))
     return np.where(m, C, L4).astype(np.uint8)
+def kesin(E, B):
+    """'kati' bölge çokgeninin dışına taşmaz: taşan yer en yakın komşuya geçer, içi tam dolar"""
+    if not any(b.get('kati') for b in B): return E
+    ham = np.zeros(E.shape, np.int32); yuv = {}
+    for i, b in enumerate(B):
+        P = np.array(b['cokgen'], f32)
+        if b.get('kati'): from y_yuz import egri; P = egri(np.vstack([P, P[:1]]), 8); yuv[i+1] = 1
+        cv2.fillPoly(ham, [np.round(P*2).astype(np.int32)], i+1)
+    E = E.copy(); bos = np.zeros(E.shape, bool)
+    for i in yuv: bos |= (E == i) & (ham != i)
+    if bos.any():
+        _, lab = cv2.distanceTransformWithLabels(bos.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(lab.max()+1, np.int32); lut[lab[~bos]] = E[~bos]; E[bos] = lut[lab[bos]]
+    for i in yuv: E[ham == i] = i
+    return E
 def yumusat(E, sig=1.9, ozel={}):
     """etiket sınırındaki tırtığı giderir: bulanık oy çokluğu"""
     import scipy.ndimage as nd; h, w = E.shape; en = np.zeros((h, w), f32); O = np.zeros((h, w), np.int32); p = 9
@@ -62,12 +76,12 @@ class Tuval:
         s.E = E if E is not None else s._etiket(onbellek or ad); s.L = dalga_ciz(s.L, s.E, s.B, tohum) if deniz else s.L; s.D, s.Wd = s._alan(onbellek or ad); s._isik()
     def yerel(s): return [dict(b, cokgen=[[x-s.ox, y-s.oy] for x, y in b['cokgen']]) for b in s.B]
     def _etiket(s, ad):
-        if ad == 'yok': return yumusat(boya.etiketle(s.ad, s.yerel(), s.L), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')})
+        if ad == 'yok': return yumusat(kesin(boya.etiketle(s.ad, s.yerel(), s.L), s.yerel()), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')})
         p = f'{IS}/{ad}_E.npz'; im = json.dumps(s.B, sort_keys=True)+str(int(s.L[::7, ::7].astype(np.int64).sum()))
         if os.path.exists(p):
             z = np.load(p, allow_pickle=False)
             if str(z['im']) == im: return z['E'].astype(np.int32)
-        E = yumusat(boya.etiketle(ad, s.B, s.L), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')}); np.savez_compressed(p, E=E.astype(np.int16), im=im); return E
+        E = yumusat(kesin(boya.etiketle(ad, s.B, s.L), s.B), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')}); np.savez_compressed(p, E=E.astype(np.int16), im=im); return E
     def _alan(s, ad):
         if ad == 'yok': return alan(s.L)
         p = f'{IS}/{ad}_DW.npz'; im = str(int(s.L[::5, ::5].astype(np.int64).sum()))+str(int(s.L[1::7, 2::7].astype(np.int64).sum()))
