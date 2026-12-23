@@ -94,4 +94,4 @@ def yazi(F, s, x, y, b=60, ad='serif', a=1., renk=(30, 20, 14), hiza='m', serit=
         else: d.text((X, h*.5), s, font=f, fill=renk+(255,), anchor='lm')
         q = np.asarray(im).astype(f32)/255; r = R.__new__(R); r.a = q[..., 3].copy(); r.c = q[..., 2::-1]*r.a[..., None]; r.w, r.h = w, h; _Y[k] = r
     r = _Y[k]; return koy(F, r, x+(r.w/2 if hiza == 'l' else 0), y, a=a, golge=.35 if serit else 0, off=(5, 7))
-kunye = lambda F, t, a, b, s, x=70, y=92, bo=46: yazi(F, s, x, y+14*(1-ou(sg(t, a, a+.35))), bo, 'serif', sg(t, a, a+.3)*(1-sg(t, b-.3, b)), hiza='l', serit=True)
+kunye = lambda F, t, a, b, s, x=60, y=100, bo=62: yazi(F, s, x, y+14*(1-ou(sg(t, a, a+.35))), bo, 'serif', sg(t, a, a+.3)*(1-sg(t, b-.3, b)), hiza='l', serit=True)
