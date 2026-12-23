@@ -11,7 +11,9 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 
 **17 Aralık akşamı (kullanıcının kararı, Duete üzerinden): Odysseia 7 Ocak'tan 1 Ocak 18:00'e çekildi; düzen kalıcı olarak iki günde bir (3, 5, 7 Ocak…).** Odysseia teslimi 30 Aralık, sesli animatik kapısı 23 Aralık, 7. gün 8 Ocak. Durum: senaryo, seslendirme (38 çekim, seçim yapıldı), kapak çifti (D+ ve F+) hazır; animatik iskeleti kuruldu (74 plan, 14'ü taslak). 3 Ocak ve sonrası için hazır video yok; Çernobil tarihsiz yedekte.
 
-**22 Aralık gece (güncel):** kullanıcı Odysseia'yı durdurdu; şu an yapılan video **mitoloji belgeseli** (`video/mitolojiler`: kaynak doğrulaması ve senaryonun ikinci sürümü yazıldı, açılış pilotu çiziliyor). 1 Ocak'a söz verilmiş video yok. Aşağıdaki Odysseia notu eskidir.
+**23 Aralık gecesi (güncel):** mitoloji filmi bitti: **"Kırmızı Başlıklı Kız'ı Kim Kurtardı?"** (9:01, `video/mitolojiler`, yayın paketi `mitolojiler/yayin.md`). Kapak "AVCI GELMEDİ". Yayın günü kullanıcıda; 1 Ocak takvimde boş.
+
+**22 Aralık gece (eski):** kullanıcı Odysseia'yı durdurdu; şu an yapılan video **mitoloji belgeseli** (`video/mitolojiler`: kaynak doğrulaması ve senaryonun ikinci sürümü yazıldı, açılış pilotu çiziliyor). 1 Ocak'a söz verilmiş video yok. Aşağıdaki Odysseia notu eskidir.
 
 **22 Aralık akşamı (merkez):** merkez 17 Aralık gecesinden 22 Aralık 18:30'a dek abonelik hatasıyla durdu; Odysseia sohbeti de o arada çalışmadı (dalda son commit 17 Aralık 19:15, 98 plan, 14'ü taslak). 22 Aralık'ta yeniden başlatıldı; animatik kapısı 23 Aralık 12:00'de eldekiyle yapılır, 1 Ocak'a yetişme hükmü orada verilir. Geciken 7. gün ölçümleri (Ölümsüzlük, Sokrates) tek sohbette: `session_01DiDBPDwNLoL94ic2XGJCoW`. Kullanıcı GPT ile yapılan videoları da yükledi (`kanal/GPT_DEVIR.md`): takvim Studio ekranı gelince yeniden kurulacak, o zamana dek `TAKVIM.md` tablosu kesin değil. Banana L10, L11 üretildi. Dune talebi: `analiz/2026-12-22-dune-talep.md`.
 
