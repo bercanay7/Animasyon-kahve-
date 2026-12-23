@@ -160,13 +160,13 @@ def b6():
     pad(M('D2 A2 D3 F3'), S('G06'), S('G07'), gain=.15, att=.8, rel=.8, cutoff=700); wind(S('G07')-.2, S('G13')+.2, .10); [lyre(S('G07')+.3+i*.5, m, .15, pan=.4, bright=.7, damp=.3) for i, m in enumerate(['D4', 'Eb4', 'A3'])]; choir(M('D4 Eb4'), S('G09'), S('G11')-.2, gain=.10, att=1.2, rel=1.2, vowel='u'); zarfgur(S('G10')-.1, 1.4, 1500, 6000, .05)
     [tick(x, .09, .5, .3) for x in np.arange(S('G11')+.3, S('G13')-.3, .9)]; [drop(x, .05, -.4) for x in (S('G12')-.5, S('G12')+1.3)]
     k = c['tKir']; snap(k+.05, .40); tahta(k+.05, .16, 700); zarfgur(c['tYak']-.05, .5, 900, 6000, .22, sekil=lambda x: np.exp(-x*4)*np.minimum(1, x*30)); alev_(c['tYak'], P('G6'), .08); vizz(c['tGiris'], 1.4, .10, 0, 100, 700)
-    drone(['D2', 'Eb2'], P('G5')-.2, P('G6')+.1, .24); hiss(P('G5'), P('G6'), .014, voices=4); [zarfgur(P('G5')+x, .08, 1200, 5000, .03, pan=rng.uniform(-.6, .6)) for x in np.sort(rng.uniform(0, 4, 26))]
+    drone(['D2', 'Eb2'], P('G5')-.2, P('G6')+.1, .24); hiss(P('G5'), P('G6'), .014, voices=4); [zarfgur(P('G5')+x, .08, 1200, 5000, .026*min(1, (4.-x)/1.2), pan=rng.uniform(-.6, .6)) for x in np.sort(rng.uniform(0, 3.6, 26))]
     lute(S('G16'), 'D4', .2, pan=-.5); lute(S('G16')+.6, 'F4', .18, pan=-.5); lute(S('G16')+1.2, 'A3', .2, pan=-.5); vizz(S('G17')+.2, 1.0, .14, .4); pat(c['tOtr']+.22, .4, 95); riser(S('G18')-.02, .9, .22)
     g = S('G18')-.05; quake(g, .42, 2.2); [timp(g+x, 'D2', v) for x, v in ((0, .5), (.5, .34), (1.0, .4))]; pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.34, att=.02, rel=.2, cutoff=2600, trem_=0) if False else pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.24, att=.02, rel=.2, cutoff=2200)
     zarfgur(P('G8')+.05, .5, 200, 1200, .08); makas(W('G19', 'kestim')+.25, .34); kagit(W('G19', 'kestim')+.45, .10, .2, .5); pizz(Se('G20')+.2, 'A2', .25)
 def b7():
     c = C_; h, HD = c['tHat'], c['HD']
-    for k in range(3): t = h+k*HD+.42; zarfgur(t, .34, 2500, 9000, .14, sekil=lambda x: x**1.2); makas(t+.33, .42); kutu(h+k*HD+.05, ['E5', 'C5', 'A4'][k], .12)
+    for k in range(3): t = h+k*HD+.42; zarfgur(t, .34, 1200, 4200, .09, sekil=lambda x: x**1.2); kagit(t+.02, .10, 0, .32); makas(t+.33, .24); kutu(h+k*HD+.05, ['E5', 'C5', 'A4'][k], .12)
     kutu(h+3*HD+.05, 'D5', .12); zarfgur(h+3*HD+.6, .3, 2500, 9000, .06, sekil=lambda x: x)
     drone(['A1', 'E2'], P('H1'), P('H2')+.2, .16); nabiz(P('H1')+.2, P('H2'), .16); [pizz(x, m, .24) for x, m in ((S('H01')+.1, 'A2'), (S('H02'), 'E3'), (S('H02')+.9, 'F2'), (S('H02')+1.8, 'E2'))]; alev_(P('H1'), P('H2'), .03)
     d3 = S('H03')-.15; [kagit(x-.1, .10, q, .3) for x, q in ((W('H01', 'avcıyı'), -.4), (W('H02', 'kahramanı'), .5))]; [pat(x+.2, .22, 95) for x in (W('H01', 'avcıyı'), W('H02', 'kahramanı'))]; bell(W('H02', 'umudu')+.1, 'E6', .06, 1.6); kanat(W('H02', 'güvercinleri')-.5, W('H02', 'güvercinleri')+.4, 3.1, .11, -.5, .5)
@@ -174,7 +174,7 @@ def b7():
     k = c['tKoy']; metal(k, 760, .26, .7); metal(k+.09, 1130, .13, .5); tahta(k, .4, 120)
     ninni(S('H05')-.4, S('H06')-.3, b=.62, v=.08, adet=5); e = c['tPer']
     # perde açılır: ninni ilk kez majör ve bütün
-    kumas(e+.02, 1.7, .26); [metal(e+.1+i*.07, 2300+60*i, .03, .2, click=.1, pan=-.6+.13*i) for i in range(10)]; ch = ['A2 E3 A3 C#4 E4', 'D3 A3 D4 F#4 A4', 'E3 B3 E4 G#4 B4', 'A2 E3 A3 C#4 E4']; t1 = S('H11')-.2; lute_arp_(e+.3, t1, ch, .235, .24, 1.41*2); [yatak(' '.join(ch[i % 4].split()[:4]), e+.2+i*2.82, e+.2+(i+1)*2.82+.4, .16, 2300) for i in range(int((t1-e)/2.82)+1)]; ninni(e+.55, t1, b=.47, v=.12, maj=True); birds(e+.5, t1, .05, 1.0)
+    zarfgur(e+.25, 2.2, 90, 620, .16, 1.4); [kagit(e+.35+i*.24, .035, -.6+.2*i, .4) for i in range(6)]; [metal(e+.1+i*.07, 2300+60*i, .03, .2, click=.1, pan=-.6+.13*i) for i in range(10)]; ch = ['A2 E3 A3 C#4 E4', 'D3 A3 D4 F#4 A4', 'E3 B3 E4 G#4 B4', 'A2 E3 A3 C#4 E4']; t1 = S('H11')-.2; lute_arp_(e+.3, t1, ch, .235, .24, 1.41*2); [yatak(' '.join(ch[i % 4].split()[:4]), e+.2+i*2.82, e+.2+(i+1)*2.82+.4, .16, 2300) for i in range(int((t1-e)/2.82)+1)]; ninni(e+.55, t1, b=.47, v=.12, maj=True); birds(e+.5, t1, .05, 1.0)
     # oda
     growl(S('H11')-.1, 1.3, .16); drone(['A1'], P('H5'), P('H6'), .16); arama(S('H11')+.9, S('H13')-.3, b=.44, v=.22); zarfgur(W('H12', 'yün')-.2, .8, 700, 3500, .07); [ip_ger(W('H12', 'bağlıyor')-.1+x, .06) for x in (0, .25)]; gicir(W('H12', 'bağlıyor')+.3, .8, .08, -.5); birds(S('H13')-.8, S('H16'), .035, 1.5)
     [adim(S('H13')+.2+i*.33, .12, -.2+.05*i) for i in range(5)]; ip_ger(S('H14')+.2, .07); pat(S('H14')+1.0, .14, 120); [ip_ger(S('H15')+.2+i*.32, .10) for i in range(3)]; zarfgur(c['tDug'], .35, 2000, 7000, .07)
