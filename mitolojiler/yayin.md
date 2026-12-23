@@ -6,7 +6,7 @@ Süre 9:01. Yükleme YouTube Studio'da, bilgisayardan. Sırayla yapılır.
 | Dosya | Ne için |
 |---|---|
 | `kirmizi-baslikli-kizi-kim-kurtardi.mp4` (sohbette gönderildi) | YouTube'a yüklenecek video, 1920×1080, 60 kare |
-| `kapak/final/avci_gelmedi.jpg` | Küçük resim, "AVCI GELMEDİ" (senin kilitlediğin) |
+| `teslim/kapak_avci_gelmedi_1280.jpg` | Küçük resim, "AVCI GELMEDİ" (senin kilitlediğin) |
 | `teslim/kirmizi_baslikli_kiz.tr.srt` | Türkçe altyazı |
 
 ## 1. Başlık

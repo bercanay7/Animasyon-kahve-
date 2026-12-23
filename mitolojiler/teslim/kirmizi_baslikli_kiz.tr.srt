@@ -178,11 +178,11 @@ Kız ağzını açıyor. Bir şey söyleyecek.
 Dur, diyorum. Birini buldum.
 
 45
-00:02:07,494 --> 00:02:11,776
+00:02:07,494 --> 00:02:11,706
 Umudu. Karanlıkta insana en çok o lazım.
 
 46
-00:02:11,766 --> 00:02:13,956
+00:02:11,766 --> 00:02:13,886
 Nerede durduğunu sen de biliyorsun.
 
 47
@@ -249,12 +249,12 @@ Külkedisi'nin iki güvercini.
 1812'deki kitapta yazıyor.
 
 62
-00:03:07,610 --> 00:03:10,820
+00:03:07,610 --> 00:03:10,750
 Kızın işini görüyorlar,
 ona akıl veriyorlar,
 
 63
-00:03:10,810 --> 00:03:14,046
+00:03:10,810 --> 00:03:13,976
 sonunda prense aradığı kızı gösteriyorlar.
 
 64
@@ -504,7 +504,7 @@ Nereden biliyor? Öyle derlermiş.
 Medusa'ya soran olmamış.
 
 123
-00:06:06,032 --> 00:06:08,992
+00:06:06,032 --> 00:06:08,932
 Bu sofrayı Romalı şair Ovidius kurmuş;
 
 124
@@ -522,7 +522,7 @@ başına geleni iki kelimeyle geçiyor.
 Acılar çekti.
 
 127
-00:06:19,892 --> 00:06:21,817
+00:06:19,892 --> 00:06:21,772
 Ona bir cümle yazayım diyorum.
 
 128
@@ -555,7 +555,7 @@ Ne kadar benziyorlar dedim.
 Benzemeyen yeri kesmiştim.
 
 135
-00:06:43,132 --> 00:06:44,495
+00:06:43,132 --> 00:06:44,452
 Bir daha anlatıyorum.
 
 136

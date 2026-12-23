@@ -6,7 +6,7 @@ const kizKoyu = a => `rgba(26,5,8,${a})`;
 const tuneKus = (R, x, y, s, o = {}) => PR.kirlangic(R, x, y, o.w ?? (-.55 + .03 * Math.sin(TT() * 3)), { s, ...o });
 // ── karanlık ──
 plan('B1', C('B02') - .12, 'genis', (R, st) => { const t = st.t; karin(R, t, { isik: kf(t, [[st.at, .16], [C('B03'), .22], [st.end, .42]]), hx: 960, hy: 520, hr: 760 });
-  R.kat(4, 1, 1.4); const c = PR.g(R), X = 980, Y = 500; yunIp(c, [[1090, 1130], [1250, 1080], [1420, 1105], [1640, 1060], [2300, 1090]], 10); kizC(c, X, Y, .56, { goz: t < C('B02') + 1 ? 'asagi' : t < C('B03') + .6 ? 'yukari' : 'sag', isi: kizKoyu(kf(t, [[st.at, .62], [C('B03'), .5], [st.end, .34]])), bas: -.03 + .05 * ss(sg(t, C('B02') + .9, C('B02') + 1.5)) });
+  R.kat(4, 1, 1.4); const c = PR.g(R), X = 980, Y = 500; kizC(c, X, Y, .56, { goz: t < C('B02') + 1 ? 'asagi' : t < C('B03') + .6 ? 'yukari' : 'sag', isi: kizKoyu(kf(t, [[st.at, .62], [C('B03'), .5], [st.end, .34]])), bas: -.03 + .05 * ss(sg(t, C('B02') + .9, C('B02') + 1.5)) });
 }, { kam: [[C('B02') - .12, { x: 960, y: 560, z: 1 }], [C('B04') - .1, { x: 965, y: 520, z: 1.24 }, E.sine]], ust: altSoz });
 // ── el ve kanat ──
 const elSag = (c, X, Y, s, r = 0, sol = true) => { c.save(); c.translate(X, Y); c.rotate(1.72 + r); c.scale(s, s); c.drawImage(IM[sol ? 'el_sol' : 'el_uzan'], -110, -330); c.restore(); };

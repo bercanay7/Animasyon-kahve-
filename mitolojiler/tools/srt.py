@@ -16,5 +16,5 @@ while i < len(P):                                     # çok kısa komşu cümle
     if i+1 < len(P) and P[i+1][0]-b < .7 and len(s)+len(P[i+1][2]) < 40 and b-a < 1.3: B.append([a, P[i+1][1], s+' '+P[i+1][2]]); i += 2
     else: B.append([a, b, s]); i += 1
 f = lambda x: f'{int(x//3600):02d}:{int(x//60)%60:02d}:{int(x)%60:02d},{int(round(x%1*1000))%1000:03d}'; o = []
-for i, (a, b, s) in enumerate(B): son = B[i+1][0]-.04 if i+1 < len(B) else b+1.5; e = min(son, max(b+.35, a+len(s)/16, a+1.0)); o.append(f'{i+1}\n{f(max(0, a-.05))} --> {f(e)}\n{sar(s)}\n')
+for i, (a, b, s) in enumerate(B): son = B[i+1][0]-.11 if i+1 < len(B) else b+1.5; e = min(son, max(b+.35, a+len(s)/16, a+1.0)); o.append(f'{i+1}\n{f(max(0, a-.05))} --> {f(e)}\n{sar(s)}\n')
 open(sys.argv[1], 'w').write('\n'.join(o)); hiz = [(len(s)/max(.1, (min(B[i+1][0] if i+1 < len(B) else 1e9, max(b+.35, a+len(s)/16))-a)), s) for i, (a, b, s) in enumerate(B)]; print(len(B), 'blok; en hızlı', sorted(hiz)[-3:])
