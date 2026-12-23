@@ -7,7 +7,14 @@ import sys, os, importlib, subprocess, numpy as np, cv2
 import zaman as Z
 from motor import H, W
 FPS = int(os.environ.get('FPS', 30)); SIRA = 'ABCDEFGHIJKLMN'
-def modul(h): return importlib.import_module('s_'+h)
+class _Bos:                                            # TASLAK=1: henüz yazılmamış sahnenin yerine koyu kare
+    def __init__(s, h): s.h = h
+    def kare(s, t, don=None): k = np.full((H, W, 3), 18, np.uint8); cv2.putText(k, f'{s.h} {t:.1f}', (W//2-60, H//2), 0, 1.2, (90, 140, 190), 2, cv2.LINE_AA); return k
+def modul(h):
+    try: return importlib.import_module('s_'+h)
+    except ImportError:
+        if os.environ.get('TASLAK'): return _Bos(h)
+        raise
 def sinirlar():
     """[(harf, t0, t1)] hikâye zamanında; her sahne bir sonrakinin başına kadar sürer"""
     B = Z.Z.get('SAHNE') or {}; K = [h for h in SIRA if h in B]; return [(h, B[h], B[K[i+1]] if i+1 < len(K) else Z.DUR+1e9) for i, h in enumerate(K)]

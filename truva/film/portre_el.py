@@ -1,5 +1,5 @@
 """Serbest eller ve sürgü (yakın plan, 8x): l_el_goge, l_el_surgu, l_surgu, l_sinon_eller. python portre_el.py goge|surgu|surgu_mandal|eller
-Kaynak çizimler CC0: Raffaello, açık sağ el (AIC 114932); Jacob de Wit, iki el (Met 785409). Birim = kaynak pikseli / 8."""
+Kaynak: l_el_goge = Raffaello, açık sağ el (AIC 114932, CC0; birim = kaynak pikseli / 8). l_el_surgu ve l_sinon_eller = levhanın kendi elleri (Cleveland 1974.40, CC0; dünya birimi). Sürgü, tahta, ip elle çizildi."""
 import sys, time
 from portre_boya import *
 from portre_kur import gozalti, seri

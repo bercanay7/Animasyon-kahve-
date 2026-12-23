@@ -21,7 +21,16 @@ def kisi_tabaka(o, nolar, b=900, zemin=(120, 40, 200), on='l_kisi_', acilar=(0, 
             L.append(T)
         U = np.ascontiguousarray(np.clip(np.hstack(L), 0, 255).astype(np.uint8)); cv2.putText(U, n, (6, 34), 0, 1.1, (255, 255, 255), 2); S.append(U)
     cv2.imwrite(o if '/' in o else f'{CIK}/{o}', np.hstack(S), [1, 88]); print([s.shape for s in S])
+def parca_tabaka(o, adlar, b=520, sut=6, zemin=(200, 40, 120), zeminler=None):
+    """parçaları kutuya sığdırıp düz mor zeminde gösterir"""
+    S = []
+    for n in adlar:
+        i, j = oku(n); z = (b-24)/max(i.shape[:2]); im = np.dstack([i[..., :3].astype(f32)*(i[..., 3:].astype(f32)/255), i[..., 3].astype(f32)]); q = cv2.resize(im, None, fx=z, fy=z, interpolation=cv2.INTER_AREA if z < 1 else cv2.INTER_CUBIC); T = np.zeros((b, b, 3), f32)+np.array(zemin, f32); h, w = q.shape[:2]; y, x = 4, (b-w)//2; T[y:y+h, x:x+w] = T[y:y+h, x:x+w]*(1-q[..., 3:]/255)+q[..., :3]; T = np.ascontiguousarray(np.clip(T, 0, 255).astype(np.uint8)); cv2.putText(T, n, (6, b-7), 0, .55, (255, 255, 255), 2); S.append(T)
+    sut = min(sut, len(S))
+    while len(S) % sut: S.append(np.zeros((b, b, 3), np.uint8))
+    cv2.imwrite(o if '/' in o else f'{CIK}/{o}', np.vstack([np.hstack(S[i:i+sut]) for i in range(0, len(S), sut)]), [1, 88])
 if __name__ == '__main__':
     a = sys.argv[1:]; b = 900
     if '--b' in a: i = a.index('--b'); b = int(a[i+1]); a = a[:i]+a[i+2:]
-    kisi_tabaka(a[0], a[1:], b)
+    if a[1].startswith(('l_', 'x_')): parca_tabaka(a[0], a[1:], b)
+    else: kisi_tabaka(a[0], a[1:], b)

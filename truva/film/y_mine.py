@@ -57,7 +57,7 @@ def kesin(E, B):
         if b.get('kati'): from y_yuz import egri; P = egri(np.vstack([P, P[:1]]), 8); yuv[i+1] = 1
         cv2.fillPoly(ham, [np.round(P*2).astype(np.int32)], i+1)
     E = E.copy(); bos = np.zeros(E.shape, bool)
-    for i in yuv: bos |= (E == i) & (ham != i)
+    for i in yuv: bos |= (E == i)
     if bos.any():
         _, lab = cv2.distanceTransformWithLabels(bos.astype(np.uint8), cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(lab.max()+1, np.int32); lut[lab[~bos]] = E[~bos]; E[bos] = lut[lab[bos]]
     for i in yuv: E[ham == i] = i
@@ -247,7 +247,7 @@ class Tuval:
         T = cv2.remap(P, np.repeat((wx-b0)[None], h, 0).astype(f32), np.repeat((wy-a0)[:, None], w, 1).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32)/255; return lerp(T, SIYAH, (c['L'](.75, .05)*.95)[..., None])
     def yilan_taban(s, c): return uc(np.clip(.3+.6*c['I'], 0, 1), (R(.14, .12, .04), R(.42, .42, .10), R(.62, .66, .24)))
     def ek_boya(s, O, c):
-        import y_yuz; O = y_yuz.teller(O, s, c); O = y_yuz.at_yuz(O, s, c); return y_yuz.boya(O, s, c)
+        import y_yuz; O = y_yuz.at_yuz(O, s, c); O = y_yuz.boya(O, s, c); return y_yuz.teller(O, s, c)
     def toz(s, O, c):
         """camın içindeki ak tozlar, kıl çizikler, hafif parıltı"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; r = np.random.default_rng(int(s.tohum+77)); P = getattr(s, '_toz', None)

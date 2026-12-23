@@ -10,7 +10,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.linalg import spsolve
 from scipy.spatial import cKDTree
 from motor import KLASOR
-from at_firca import iz, gurultu
+from at_firca import iz
 cv2.setNumThreads(1)
 f32 = np.float32; R = lambda *q: np.array(q, f32)
 SIYAH = R(.035, .026, .034); ALTIN = R(.115, .36, .60)      # altın yüzeyin gölgedeki rengi; ışıklı altın rengi ic2.py'de
@@ -42,10 +42,17 @@ def egim(h, k):
 def _lifli():
     r = np.random.default_rng(8); a = np.tile(r.normal(size=(512, 512)).astype(f32), (3, 3)); a = cv2.GaussianBlur(a, (0, 0), sigmaX=11, sigmaY=.8)[512:1025, 512:1025]; a[-1], a[:, -1] = a[0], a[:, 0]; return (a-a.mean())/a.std()
 LIF = _lifli()
+def _gurkare(tohum):
+    a = np.tile(np.random.default_rng(tohum).normal(size=(256, 256)).astype(f32), (3, 3)); a = cv2.GaussianBlur(a, (0, 0), 1.)[254:516, 254:516]; return a/a.std()
+GUR = {}
+def yergur(X, Y, olcek, tohum):
+    """yere bağlı yumuşak gürültü: aynı nokta her ölçekte ve her kırpımda aynı değeri alır"""
+    if tohum not in GUR: GUR[tohum] = _gurkare(tohum)
+    return cv2.remap(GUR[tohum], np.mod(X/f32(olcek)+f32(9.3), 256).astype(f32)+f32(2), np.mod(Y/f32(olcek)+f32(4.7), 256).astype(f32)+f32(2), cv2.INTER_CUBIC)
 class Tuval:
     def __init__(s, kutu, k, tohum=1):
         s.x0, s.y0, x1, y1 = kutu; s.k = float(k); s.w, s.h = int((x1-s.x0)*k), int((y1-s.y0)*k); z = lambda v, *n: np.full((s.h, s.w, *n), v, f32)
-        s.C, s.A, s.N, s.T, s.M, s.Q, s.P, s.O, s.D = z(0, 3), z(0), z(0, 2), z(1), z(1), z(.5), z(0), z(1), z(0); s.X, s.Y = np.meshgrid(np.arange(s.w, dtype=f32)/s.k+f32(s.x0), np.arange(s.h, dtype=f32)/s.k+f32(s.y0)); s.b1, s.b2 = gurultu(s.h, s.w, 46*k, tohum), gurultu(s.h, s.w, 7*k, tohum+1); s.tohum = tohum
+        s.C, s.A, s.N, s.T, s.M, s.Q, s.P, s.O, s.D = z(0, 3), z(0), z(0, 2), z(1), z(1), z(.5), z(0), z(1), z(0); s.X, s.Y = np.meshgrid(np.arange(s.w, dtype=f32)/s.k+f32(s.x0), np.arange(s.h, dtype=f32)/s.k+f32(s.y0)); s.b1, s.b2 = yergur(s.X, s.Y, 46, tohum), yergur(s.X, s.Y, 7, tohum+1); s.tohum = tohum
     def px(s, P): return (np.asarray(P, np.float64)[:, :2]-(s.x0, s.y0))*s.k
     def dilim(s, P, pay=0.):
         q = s.px(P); a, b = np.floor(q.min(0)-pay*s.k-2).astype(int), np.ceil(q.max(0)+pay*s.k+3).astype(int); x0, y0, x1, y1 = max(0, a[0]), max(0, a[1]), min(s.w, b[0]), min(s.h, b[1]); return (slice(y0, max(y0, y1)), slice(x0, max(x0, x1)))
@@ -118,7 +125,7 @@ class Tuval:
         a_ = max(1, n//60); S_ = np.vstack([(Q+N)[::a_], (Q+N)[-1:], (Q-N)[-1:], (Q-N)[::-1][::a_], (Q-N)[:1]]); return s.sek(S_, renk, kab or float(np.mean(W))*.35, float(np.mean(W))*.42, ara=ara, faz=(yanal if boyuna else boyunca) if yon is None else None, lif=boyunca if boyuna else None, yon=yon or 0., q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=.25, genis=float(np.mean(W))*.4, **kw)
     def tutam(s, P, w, renk, q=.5, kont=1., tel=3.2, kab=None, uc=.5, golge=.5, gr=4., par=.4, sert=.12, koyu=.3, telc=0, tela=.6):
         """saç ya da sakal tutamı: yol boyunca kalınlaşıp ucu incelen, boyuna telli. uc: ucun inceldiği yer (0..1)"""
-        Q = yol(P, False, 10); n = len(Q); u = np.linspace(0, 1, n); W = w*np.clip(u/.18, .35, 1)**.6*np.clip((1-u)/max(1e-3, 1-uc), .04, 1)**.75; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1); T = cKDTree(Q)
+        Q = yol(P, False, 10); n = len(Q); u = np.linspace(0, 1, n); W = w*np.clip(u/.22, .06, 1)**.62*np.clip((1-u)/max(1e-3, 1-uc), .04, 1)**.75; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1); T = cKDTree(Q)
         def yanal(X, Y): V = np.c_[X.ravel(), Y.ravel()]; _, i = T.query(V, workers=1); e = V-Q[i]; return ((e*N[i]).sum(1)*(w/np.maximum(W[i], .3*w))).reshape(X.shape).astype(f32)
         r = s.sek(np.vstack([Q+N*(W/2)[:, None], (Q-N*(W/2)[:, None])[::-1]]), renk, kab or w*.36, ara=tel, faz=yanal, buk=0, q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=koyu, genis=w*.4, titre=.05, sert=sert)
         for i in range(telc): o = (i+1)/(telc+1)-.5; a, z_ = int(n*(.06+.10*(i % 2))), int(n*(.80+.10*((i+1) % 2))); s.cizgi([tuple(v) for v in (Q+N*(W*o*.92)[:, None])[a:z_:5]], w*.075, tela, uc=(.3, .5), tohum=i)      # tel ayrımı
@@ -130,8 +137,8 @@ class Tuval:
     def yaz(s, ad, mil, kaynak, **ek):
         """yalnız dolu yeri yazar"""
         ys, xs = np.where(s.A > .004); x0, y0, x1, y1 = max(0, xs.min()-2), max(0, ys.min()-2), min(s.w, xs.max()+3), min(s.h, ys.max()+3); x1, y1 = x1-(x1-x0) % 2, y1-(y1-y0) % 2; sl = (slice(y0, y1), slice(x0, x1)); u8 = lambda v: np.clip(v*255+.5, 0, 255).astype(np.uint8); p = f'{KLASOR}/i2_{ad}'; os.makedirs(KLASOR, exist_ok=True)
-        a = s.A[sl]; C = s.C[sl].copy(); d = cv2.GaussianBlur(a, (0, 0), 2.); B = cv2.GaussianBlur(C*a[..., None], (0, 0), 2.)/np.maximum(d, 1e-3)[..., None]; C = np.where((a > .02)[..., None], C, B); W = [cv2.IMWRITE_PNG_COMPRESSION, 9]
-        cv2.imwrite(p+'.png', np.dstack([u8(C), u8(a)]), W); cv2.imwrite(p+'_n.png', np.dstack([u8(s.N[sl][..., 0]*.5+.5), u8(s.N[sl][..., 1]*.5+.5), u8(s.T[sl]), u8(s.M[sl])]), W); m = np.dstack([s.Q[sl], s.P[sl], s.O[sl], np.clip(s.D[sl]/2, 0, 1)]); cv2.imwrite(p+'_m.png', u8(cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)), W)
+        a = s.A[sl]; C = s.C[sl].copy(); d = cv2.GaussianBlur(a, (0, 0), 2.); B = cv2.GaussianBlur(C*a[..., None], (0, 0), 2.)/np.maximum(d, 1e-3)[..., None]; C = np.where((a > .02)[..., None], C, B); W = [cv2.IMWRITE_PNG_COMPRESSION, 9]; yazdir = lambda e, v: (cv2.imwrite(p+e+'~.png', v, W), os.replace(p+e+'~.png', p+e))      # okuyan yarım dosya görmesin
+        yazdir('.png', np.dstack([u8(C), u8(a)])); yazdir('_n.png', np.dstack([u8(s.N[sl][..., 0]*.5+.5), u8(s.N[sl][..., 1]*.5+.5), u8(s.T[sl]), u8(s.M[sl])])); m = np.dstack([s.Q[sl], s.P[sl], s.O[sl], np.clip(s.D[sl]/2, 0, 1)]); yazdir('_m.png', u8(cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)))
         ay = getattr(s, 'ayna', False); T = lambda x, y: [round(float((s.w-1-(x-s.x0)*s.k if ay else (x-s.x0)*s.k)-x0), 1), round(float((y-s.y0)*s.k-y0), 1)]
         if 'goz' in ek: ek['goz'] = [[*T(x, y), en*s.k, -r if ay else r] for x, y, en, r in ek['goz']]
         if 'nokta' in ek: ek['nokta'] = {a: T(*b) for a, b in ek['nokta'].items()}

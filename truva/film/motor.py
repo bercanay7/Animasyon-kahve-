@@ -95,7 +95,7 @@ def koy(K, p, x=None, y=None, kam=None, sc=1., rot=0., sx=1., sy=1., ayna=False,
     M[:, 2] -= (x0, y0); ip = cv2.INTER_CUBIC if m > 1.2 else cv2.INTER_LINEAR
     if kukla is None: r = cv2.warpAffine(R, M, (x1-x0, y1-y0), flags=ip); e = cv2.warpAffine(Ek, M, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR)
     else:                                            # kaba ızgarada katı bükme, ekrana tek örnekleme
-        kb, (gh, gw), adim = kaba_harita(h, w, P, Q, ek); T = M @ np.array([[adim[0], 0, -ek], [0, adim[1], -ek], [0, 0, 1]], np.float64); mp = cv2.warpAffine(kb, T, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(-9999, -9999, 0, 0)); r = cv2.remap(R, mp[..., 0], mp[..., 1], ip, borderMode=cv2.BORDER_CONSTANT); e = cv2.remap(Ek, mp[..., 0], mp[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        kb, (gh, gw), adim = kaba_harita(h, w, P, Q, ek); T = M @ np.array([[adim[0], 0, -ek], [0, adim[1], -ek], [0, 0, 1]], np.float64); mp = cv2.warpAffine(kb, T, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); r = cv2.remap(R, mp[..., 0], mp[..., 1], ip, borderMode=cv2.BORDER_CONSTANT); e = cv2.remap(Ek, mp[..., 0], mp[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     r = r.astype(f32)*f32(1/255); e = e.astype(f32)*f32(1/255)
     if bul > 0: r = cv2.GaussianBlur(r, (0, 0), bul*S); e = cv2.GaussianBlur(e, (0, 0), bul*S)
     al = r[..., 3:4]*a; c = r[..., :3]*a; e = e*a

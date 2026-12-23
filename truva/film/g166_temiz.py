@@ -60,6 +60,21 @@ def dikis(t):
     for y in np.arange(390, 444, 5.1): L = t.r.uniform(12, 46); t.cizgi([(190.5, y), (190.5+L*.5, y-1.4), (190.5+L, y-1.8)], .85, (1, .1))
     t.cizgi([(64, 438), (75, 434.4), (88, 434.6)], 1.6, (.3, 1)); t.cizgi([(68, 484.6), (80, 480.6), (92, 480.8)], 1.5, (.3, 1))
     for y in np.arange(444, 479, 4.9): L = t.r.uniform(20, 48); t.cizgi([(74, y+1), (74+L*.5, y-.4), (74+L, y+1.6)], .8, (.3, .1))
+def uclar(t, x0, y0, y1, yan, boy=(9, 34)):
+    """x0'daki dik kesikte yarım kalan çizgileri kendi eğimleriyle uzatıp inceltir. yan: 1 sağa, -1 sola"""
+    k = t.k; X = lambda x: int(round((x-t.kok[0])*k)); a, b = int((y0-t.kok[1])*k), min(t.L.shape[0], int((y1-t.kok[1])*k))
+    def izler(x):
+        q = np.r_[0, (t.L[a:b, X(x)] < 110).astype(int), 0]; d = np.diff(q); return [((i+j)/2/k+y0, (j-i)/k) for i, j in zip(np.where(d == 1)[0], np.where(d == -1)[0])]
+    yakin, uzak = izler(x0-yan*.9), izler(x0-yan*5.)
+    for y, w in yakin:
+        if w > 4 or w < .2: continue
+        e = min(((y-u)/4.1 for u, _ in uzak if abs(y-u) < 4.5), key=abs, default=.12*yan); L = t.r.uniform(*boy); t.cizgi([(x0-yan*1.2, y-e*.3), (x0+yan*L*.5, y+e*L*.45), (x0+yan*L, y+e*L*.8)], min(1.5, max(.6, w)), (1, .08))
+def dikis2(t):
+    """meydanın alt yarısındaki dikişler"""
+    for x, a, b, yan, boy in ((186.2, 1286, 1350, 1, (7, 30)), (396, 1335, 1397, 1, (12, 42)), (446, 1335, 1394, -1, (12, 40)), (436, 1390, 1419, 1, (8, 30)), (91.5, 958, 1014, -1, (2, 13))): uclar(t, x, a, b, yan, boy)
+    t.sil([(77, 882), (82, 878), (82, 897), (74.5, 897), (74.5, 888)]); t.sil([(75, 908), (83, 908), (83, 931), (75, 931)]); t.sil([(54, 914), (58, 914), (58, 920), (54, 920)])      # kopuk kırıntılar
+    t.sil([(850.6, 1126), (871, 1126), (871, 1258), (850.6, 1258)])
+    for y in np.arange(1130, 1254, 3.7): L = t.r.uniform(4, 14); t.cizgi([(850, y), (850+L*.5, y+.8), (850+L, y+2.2)], .85, (1, .08))
 def kur(L4, M, bak=False):
     """L4: temiz çizgi (4x, 1x kökü 0,0); M: silinecek alan (2x). Döner: figürsüz çizgi (4x, uzatılmış)"""
     Z = L4.copy(); Z[cv2.resize(M, (L4.shape[1], L4.shape[0]), interpolation=cv2.INTER_NEAREST) > 0] = 255; Z = uzat(Z); t = Tuval(Z, 4, (0, -UST), 7); ust_tamam(t, L4)
@@ -121,7 +136,7 @@ def kur(L4, M, bak=False):
     t.sil([(1110, 120), (1166, 120), (1166, 163), (1110, 163)]); t.cizgi([(1095, 165.5), (1140, 166), (1193, 166.5)], 1.5, (1, 1))
     dikis(Tuval(Z, 4, (0, -UST), 99))
     t.sil([(0, 836), (52, 836), (52, 934), (0, 934)]); ev(t, 2, 872, 28, 934, 16, [(10, 884, 6, 9), (18, 906, 5, 8)], .4); ev(t, 30, 886, 50, 934, 0, [(36, 896, 5, 8)], .0); t.tara([(31, 910), (49, 908), (40, 926), (31, 934)], 0, 3.6, .7, uz=1.)
-    return Z
+    dikis2(Tuval(Z, 4, (0, -UST), 77)); return Z
 if __name__ == '__main__':
     T0 = time.time(); L4 = cv2.imread(f'{V}/g166/L4.png', 0); M = (cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parca', 'g_sil.png'), 0) > 127).astype(np.uint8); Z = kur(L4, M); cv2.imwrite(f'{V}/g166/Lz.png', Z, [cv2.IMWRITE_PNG_COMPRESSION, 2]); o = cv2.resize(Z, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)[UST-40:]; o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
     for v in range(0, 1200, 100): cv2.line(o, (v, 0), (v, o.shape[0]), (255, 120, 0), 1); cv2.putText(o, str(v), (v+2, 10), 0, .4, (0, 0, 255), 1)

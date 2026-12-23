@@ -155,7 +155,7 @@ def yuz_laokoon(bakis=(-1., 0.), kirp=0., agiz=.4, kas=.6, parilti=1.):
     def f(R, E, p, k):
         if abs(D) > .05:
             def alan(X, Y): d = D*(1-.85*yum(X, 3030, 3062)*(1-yum(Y, 2262, 2310)))*yum(Y, 2208, 2258+max(0, D)*1.2)*(1-.5*yum(Y, 2300, 2344)); return d*0, d
-            buk(R, E, p, k, (2972, 2200, 3078, 2352), alan)
+            buk(R, E, p, k, (2972, 2200, 3078, 2350), alan)
         if kas > 0:
             def alan(X, Y): a = np.exp(-((X-2995)/7.5)**2-((Y-2159)/6.5)**2); b = np.exp(-((X-2975)/5.5)**2-((Y-2168)/5)**2); c = np.exp(-((X-3017)/7)**2-((Y-2155)/6)**2); return kas*(-1.5*a+1.1*b), kas*(3.6*a+2.8*b-1.*c)
             buk(R, E, p, k, (2958, 2138, 3034, 2182), alan); S = Yuzey(p, k, (2976, 2146, 2998, 2176), 3)

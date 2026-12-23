@@ -1,9 +1,10 @@
 """Atın içi, karın: omurga kirişi, ona kaburga gibi bağlanan kavisli ağaçlar, boydan boya tahtalar, mızraklar; tabanda kapak ağzı, kapak kanadı, aralıktan görünen dış dünya. Hepsi kendi çizimimiz.
-Göz: ufuk (960, 392), taban y = 392+F*1.1/Z. python ic2_zemin.py 1.5 -> ../parca/i2_zemin*.png · python ic2_zemin.py kapak -> i2_kapak*.png (3x, kendi düzleminde) · python ic2_zemin.py disari -> i2_disari_gece.png, i2_disari_gun.png"""
+Göz: ufuk (960, 392), taban y = 392+F*1.1/Z. python ic2_zemin.py 1.5 -> ../parca/i2_zemin*.png · yakin -> i2_zemin_y (kapağın çevresi, 3x) · python ic2_zemin.py kapak -> i2_kapak*.png (3x, kendi düzleminde) · python ic2_zemin.py disari -> i2_disari_gece.png, i2_disari_gun.png"""
 import sys, math, json, numpy as np, cv2
 from ic2_boya import *
 from ic2_giyim import mizrak, SAP
 from motor import KLASOR
+from at_firca import gurultu
 VX, VY, F = 960., 392., 1000.
 KAPAK = [(804, 806), (1116, 806), (1204, 962), (716, 962)]      # içeriden kapağın köşeleri: uzak sol, uzak sağ, yakın sağ, yakın sol
 TAHTA, KIRIS = R(.060, .150, .300), R(.085, .215, .400)
@@ -13,12 +14,12 @@ def kesit(a):
     c, s = math.cos(a), math.sin(a); X = 1.52*math.copysign(abs(s)**.80, s); return X, (-.93*max(0, c)**.86 if c > 0 else 1.10*min(1., (abs(c)*1.55)**.95))
 def n_(a, Z, ic=0.): X, Y = kesit(a); return VX+(X*(1-ic))*F/Z, VY+(Y*(1-ic))*F/Z
 def yolu(a0, a1, Z, n=16, ic=0.): return [n_(a, Z, ic) for a in np.linspace(a0, a1, n)]
-def zemin(k):
-    s = Tuval((-6, -6, 1926, 1086), k, 4); r = np.random.default_rng(4); boyu = lambda X, Y: np.log(np.maximum(np.hypot(X-VX, (Y-VY)*1.35), 20))*230; s.C[:] = R(.030, .020, .022); s.A[:] = 1; s.O[:] = 1; s.Q[:] = .5
+def zemin(k, kutu=(-60, -60, 1980, 1200), ad='zemin'):
+    s = Tuval(kutu, k, 4); r = np.random.default_rng(4); boyu = lambda X, Y: np.log(np.maximum(np.hypot(X-VX, (Y-VY)*1.35), 20))*230; s.C[:] = R(.030, .020, .022); s.A[:] = 1; s.O[:] = 1; s.Q[:] = .5
     N = 30; T = [math.pi*(2*(j+.5+.10*r.normal())/N-1) for j in range(N)]; T = [t for t in T]+[T[0]+2*math.pi]      # tahtaların araları
     der = [1.0, 1.35, 1.8, 2.5, 3.5, 5., 8., 40.]
     for j in range(N):      # boydan boya tahtalar: ışığa dönük iç yüz
-        a, b = T[j], T[j+1]; P = [(*n_(a, Z), 1) for Z in der]+[(*n_(b, Z), 1) for Z in der[::-1]]; m = (a+b)/2; X, Y = kesit(m); L = math.hypot(X, Y); eg = (-X/L*.62, -Y/L*.62); q0, q1 = n_(a, 1.8), n_(b, 1.8); W = math.hypot(q1[0]-q0[0], q1[1]-q0[1]); ac = math.hypot(math.atan2(q1[1]-VY, q1[0]-VX)-math.atan2(q0[1]-VY, q0[0]-VX), 0); ac = min(ac, 2*math.pi-ac); Rk = 9*5.4/max(ac, .02)*(1. if abs(m) < 2.1 else 2.); tn = r.uniform(.82, 1.14)
+        a, b = T[j], T[j+1]; P = [(*n_(a, Z), 1) for Z in der]+[(*n_(b, Z), 1) for Z in der[::-1]]; m = (a+b)/2; X, Y = kesit(m); L = math.hypot(X, Y); eg = (-X/L*.62, -Y/L*.62); q0, q1 = n_(a, 1.8), n_(b, 1.8); W = math.hypot(q1[0]-q0[0], q1[1]-q0[1]); ac = math.hypot(math.atan2(q1[1]-VY, q1[0]-VX)-math.atan2(q0[1]-VY, q0[0]-VX), 0); ac = min(ac, 2*math.pi-ac); Rk = 9*5.4/max(ac, .02)*(1. if abs(m) < 2.1 else 3.4); tn = r.uniform(.82, 1.14)
         s.sek(P, TAHTA*tn, 0, yar=1, q=.62, par=.22, kont=1.5, agir=(0, 0), koyu=.34, genis=11, golge=0, ara=5.4, faz=lambda X_, Y_, Rk=Rk: np.arctan2(Y_-VY, X_-VX)*Rk, buk=0, titre=.13, sert=.34, lif=boyu, egik=eg, bulut=.10)
         for g in range(5): u = r.uniform(.12, .88); th = a+(b-a)*u; z0 = r.uniform(1.1, 3.6); s.cizgi([n_(th+r.normal()*.004, z0*q_) for q_ in (1, 1.12, 1.28)], [.4, 1.3/z0**.3, .4], .55, tohum=j*7+g, uc=(.4, .5))
     for j in range(N): s.cizgi([n_(T[j], Z) for Z in der], [5.2, 4., 3.1, 2.3, 1.7, 1.2, .8, .4], 1., uc=(0, 0), tohum=j); s.boya([n_(T[j]+.007, Z) for Z in der[:-1]], [1.7, 1.4, 1.2, .9, .7, .5, .3], KIRIS*1.6, .8, kuru=.5, uc=(0, 0), tohum=j+40, q=.8, t=.35)
@@ -42,7 +43,7 @@ def zemin(k):
     for i in range(4): p = np.array(D1[i])*.5+np.array(D0[i])*.5; s.percin(*p, 6.5, KIRIS*1.6)
     # mızraklar: duvara yaslı, birbirini kesmez
     for q in ((556, 520, 538, 96), (1366, 560, 1384, 92), (214, 420, 176, 118), (1838, 420, 1868, 128)): mizrak(s, *q, w=10.5)
-    s.yaz('zemin', (0, 0), 'kendi çizimimiz', kapak=KAPAK, kacis=[VX, VY])
+    s.yaz(ad, (0, 0), 'kendi çizimimiz', kapak=KAPAK, kacis=[VX, VY], kutu=list(kutu))
 KW, KH = 480, 400      # kapağın kendi düzlemindeki boyu
 def kapak(k=3.):
     """kapağın içe bakan yüzü (kendi düzleminde): beş tahta, iki demir kuşak, halka"""
@@ -81,5 +82,6 @@ if __name__ == '__main__':
     import time; t = time.time(); a = sys.argv[1] if len(sys.argv) > 1 else '1.5'
     if a == 'kapak': kapak()
     elif a == 'disari': disari('gece'); disari('gun')
+    elif a == 'yakin': zemin(3., (650, 772, 1270, 1130), 'zemin_y')
     else: zemin(float(a))
     print(round(time.time()-t, 1), 'sn')

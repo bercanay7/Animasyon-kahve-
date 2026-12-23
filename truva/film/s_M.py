@@ -30,7 +30,9 @@ def icerik(i, t):
             u = kis((t-tSar)/max(.1, r['s']-tSar)); K_ = kucukler(); v0, v1 = K_[-1][0], K_[0][0]; v = v0+(v1-v0)*(u*u*(3-2*u)); q = min(K_, key=lambda a: abs(a[0]-v))[1]; return resim(q), None
         return donmus(i, 0, 960), None
     if t < r['e']: n = round((r['e']-t)*30); q = resim(f'{G}/tam/{HARF[i]}_{n:03d}.jpg'); return (q if q is not None else donmus(i, 0, 1920)), None
-    x, y, w = yuzler()[i]; u = io((t-r['demir']-.02)/max(.3, r['son']-r['demir']+.15)); s = 1+(min(3., .62*1080/max(60., w))-1)*u*(.55 if i == 2 else 1.); d = .55+(t-(r['demir']+(r['son']-r['demir'])*.62))/.95; return donmus(i, d), (x, y, s)
+    x, y, w = yuzler()[i]; u = io((t-r['demir']-.02)/max(.3, r['son']-r['demir']+.15)); s = 1+(min(3., .62*1080/max(60., w))-1)*u*(.55 if i == 2 else 1.); d = .55+(t-(r['demir']+(r['son']-r['demir'])*.62))/.95
+    tk = A('M04@sesi')+.10; d = .46+(t-tk)/.22*.18 if 0 <= t-tk <= .22 else 0. if t > R[3]['son']+.1 else d      # dördü birden göz kırpar
+    return donmus(i, d), (x, y, s)
 # ---------- kakma levha: beyaz minenin içinde yaldız kenarlı küçük resim
 def kakma(K, k, i, t, a=1.):
     F, E = K; x, y, z = k; cx, cy = KUTU[i]; X0, Y0 = (cx-EN/2-x)*z*S+W/2, (cy-BO/2-y)*z*S+H/2; q = EN*z*S/1920; w, h = EN*z*S, BO*z*S; r = 2.3*z*S; pay = int(r*4)+6

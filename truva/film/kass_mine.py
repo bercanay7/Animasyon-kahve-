@@ -142,8 +142,11 @@ class Tuval:
             ten = sn == 'ten'; TU = c['TU']; duz = sg(TU, .22, .50) if alt != 'basortu' else 1.; g = np.clip(Y*(1.0 if ten else 1.12)-.04, 0, 1)*.74+np.exp(-IC/(1.5 if ten else 5.5))*(.34 if ten else .34)*np.clip(1.15-1.5*I, .15, 1); g = np.clip(g+.05*n1+.03*n2, 0, 1); T = lerp(R(.885, .868, .880), R(.47, .425, .45), g[..., None]); T = T*(1+.012*n3[..., None])
             if ten: y = np.clip(.20+.45*n2, 0, 1)*np.clip(1-g*1.5, 0, 1); T = T*lerp(R(1, 1, 1), R(.90, .905, .995), y[..., None]*.75)
             if ten: return lerp(T, SIYAH*1.05, (L(.46, .06)*(.34+.60*sg(Wd, .30, .56)))[..., None])
+            if alt != 'basortu':      # baskının siyah kütleleri: at üstünde sık tarama (dolu siyah değil)
+                NY, NX = s.serit_gur(c['x0'], c['y0'], c['h'], c['w'], c['kat']); th = .5*np.arctan2(s.al(s._s2t(), c['x0'], c['y0'], c['h'], c['w'], c['kat'], 2), s.al(s._c2t(), c['x0'], c['y0'], c['h'], c['w'], c['kat'], 2)); u = np.sin(th)**2; tl = NX*u+NY*(1-u); kal = sg(Wd, 1.15, 2.1)*np.clip((Wd*.90-D)*c['kat']+.5, 0, 1)*(1. if alt != 'kanat' else 0.); T = lerp(T, lerp(R(.20, .172, .19), R(.60, .55, .58), np.clip(.44+.52*tl+.10*n3, 0, 1)[..., None]), (kal*.90)[..., None])
             if alt != 'basortu': T = lerp(T, SIYAH*1.25, (s.tarama(c)*.62)[..., None])
-            li = L(.24, .105); return lerp(T, SIYAH*1.05, (li*lerp(.62, .95, np.maximum(kon, 0))*np.maximum(lerp(.12, 1., duz), kon*.55*np.exp(-IC/3.)))[..., None])
+            li = L(.24, .105); agir = 1-.86*sg(Wd, 1.0, 1.8)*sg(IC, 1.2, 3.4) if alt not in ('basortu', 'kanat') else 1.      # kalın kütlenin omurgası çatlak gibi çizilmez
+            return lerp(T, SIYAH*1.05, (li*agir*lerp(.62, .95, np.maximum(kon, 0))*np.maximum(lerp(.12, 1., duz), kon*.55*np.exp(-IC/3.)))[..., None])
         if sn == 'deniz':
             g = np.clip(.30+.20*n1+.11*n2+.32*(Y-.32), 0, 1); T = lerp(R(.735, .680, .690), R(.455, .400, .420), g[..., None])*(1+.015*n3[..., None]); return lerp(T, SIYAH, (L(.40, .10)*.93)[..., None])
         if sn == 'serit':
@@ -198,6 +201,10 @@ class Tuval:
         ser = sg(N(17, 52)+.5*N(5, 53), -1.5, .5); T = lerp(T, SIYAH, (L(.50, .06)*ince*(1-ser)*.6)[..., None]); T = lerp(T, G*.98, (L(.56, .09)*ince*ser*(.84 if alt else .78)*np.clip(1.30-Y*1.15, .25, 1))[..., None])
         if alt: T = lerp(T, G, (c['AL']*.85)[..., None])
         return T
+    def _c2t(s):
+        if not hasattr(s, '_c2_'): s._c2_, s._s2_ = cv2.GaussianBlur(np.cos(2*s.th).astype(f32), (0, 0), 3.), cv2.GaussianBlur(np.sin(2*s.th).astype(f32), (0, 0), 3.)
+        return s._c2_
+    def _s2t(s): s._c2t(); return s._s2_
     def gok(s, c):
         """gerçek levhanın kendi göğü (Cleveland 1974.40, CC0), 164v'nin yüksek göğüne dikişsiz büyütülmüş: lacivertten turkuaza, altın bulutçuklar"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]
@@ -226,7 +233,15 @@ class Tuval:
         return np.dstack([M, A]).astype(f32)/255
     def yilan_taban(s, c): return uc(np.clip(.3+.6*c['I'], 0, 1), (R(.14, .12, .04), R(.42, .42, .10), R(.62, .66, .24)))
     def ek_boya(s, O, c):
-        import kass_yuz; return kass_yuz.boya(O, s, c)
+        import kass_yuz, kass_at
+        I = [i+1 for i, b in enumerate(s.B) if b['ad'].startswith('at_') and b['sinif'] == 'beyaz']      # atı tek hacim yapan yumuşak gölge
+        if I:
+            kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; e0, e1, f0, f1 = max(0, int((y0-s.oy)*2)-2), min(s.E.shape[0], int((y0-s.oy+h/kat)*2)+3), max(0, int((x0-s.ox)*2)-2), min(s.E.shape[1], int((x0-s.ox+w/kat)*2)+3)
+            if np.isin(s.E[e0:e1, f0:f1], I).any():
+                m = np.zeros(s.E.shape, np.uint8); m[e0:e1, f0:f1] = np.isin(s.E[e0:e1, f0:f1], I)*255; m = np.clip(cv2.GaussianBlur(s.al(m, x0, y0, h, w, kat, 2).astype(f32)/255, (0, 0), .30*kat), 0, 1); q = min(1., 2./kat); hh, ww = max(2, int(h*q)), max(2, int(w*q)); G = np.zeros((hh, ww), f32)
+                for P, en, bul, a in kass_at.GOLGE: t = np.zeros((hh, ww), np.uint8); X = kass_yuz.serit_poligon([((x-x0)*kat*q, (y-y0)*kat*q) for x, y in P], en*kat*q, (.3, .3)); cv2.fillPoly(t, [np.round(X*16).astype(np.int32)], 255, cv2.LINE_AA, 4); G = 1-(1-G)*(1-cv2.GaussianBlur(t.astype(f32)/255, (0, 0), bul*kat*q)*a)
+                G = cv2.resize(G, (w, h), interpolation=cv2.INTER_LINEAR)*m; O = O*(1-G[..., None]*R(.93, 1.04, 1.0))
+        return kass_yuz.at_boya(kass_yuz.boya(O, s, c), s, c)
     def toz(s, O, c):
         """camın içindeki ak tozlar, kıl çizikler, hafif parıltı"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; r = np.random.default_rng(int(s.tohum+77)); P = getattr(s, '_toz', None)
@@ -243,10 +258,10 @@ def gur_nokta(X, Y, olcek, tohum):
 def gok_yap(W=1055, H=270):
     """gerçek göğün ayrıntısı (yerel renk farkı) rastgele parçalarla dizilir, dikey renk geçişi ayrı kurulur"""
     from motor import levha
-    k, ox, oy, A, _ = [q for q in levha('levha').d if q[0] == 2][0]; X0, X1, Y0, Y1 = 742, 1940, 726, 1052; P = np.ascontiguousarray(A[int((Y0-oy)*k):int((Y1-oy)*k), int((X0-ox)*k):int((X1-ox)*k)]); r = k*2.75/4; P = cv2.resize(P, (int(P.shape[1]/r), int(P.shape[0]/r)), interpolation=cv2.INTER_AREA).astype(f32)/255; hh, ww = P.shape[:2]      # 4 px/birim
+    k, ox, oy, A, _ = [q for q in levha('levha').d if q[0] == 2][0]; X0, X1, Y0, Y1 = 850, 1935, 726, 1052; P = np.ascontiguousarray(A[int((Y0-oy)*k):int((Y1-oy)*k), int((X0-ox)*k):int((X1-ox)*k)]); r = k*2.75/4; P = cv2.resize(P, (int(P.shape[1]/r), int(P.shape[0]/r)), interpolation=cv2.INTER_AREA).astype(f32)/255; hh, ww = P.shape[:2]      # 4 px/birim
     altin = np.clip((P[..., 2]-P[..., 0]*.55-.18)/.15, 0, 1); taban = np.zeros((hh, 1, 3), f32)
     for y in range(hh): q = P[y][altin[y] < .1]; taban[y, 0] = np.median(q, 0) if len(q) > 30 else taban[y-1, 0]
-    taban = cv2.GaussianBlur(np.repeat(taban, 3, 1), (0, 0), 26, borderType=cv2.BORDER_REPLICATE)[:, 1:2]; al_ = cv2.GaussianBlur(np.clip((altin-.25)/.5, 0, 1), (0, 0), .8)[..., None]; F = np.dstack([(P-taban)*(1-al_), P*al_, al_]); g, d = np.zeros((H*4, W*4, 7), f32), np.full((H*4, W*4, 1), 1e-4, f32); rn = np.random.default_rng(12); pay = 22*4; pw, ph = int(ww*.80), int(hh*.86)
+    taban = cv2.GaussianBlur(np.repeat(taban, 3, 1), (0, 0), 26, borderType=cv2.BORDER_REPLICATE)[:, 1:2]; al_ = cv2.GaussianBlur(np.clip((altin-.25)/.5, 0, 1), (0, 0), .8)[..., None]; dz = P-taban; dz = np.where(dz < 0, dz*.45, dz); dz[..., 2] = np.minimum(dz[..., 2], np.maximum(dz[..., 0], 0)*.9+.05); F = np.dstack([dz*(1-al_), P*al_, al_]); g, d = np.zeros((H*4, W*4, 7), f32), np.full((H*4, W*4, 1), 1e-4, f32); rn = np.random.default_rng(12); pay = 22*4; pw, ph = int(ww*.80), int(hh*.86)
     for y in range(-30, H*4, ph-pay):
         for x in range(-int(rn.integers(40, 400)), W*4, pw-pay):
             sx, sy = int(rn.integers(0, ww-pw)), int(rn.integers(0, hh-ph)); q = F[sy:sy+ph, sx:sx+pw]; q = q[:, ::-1] if rn.random() < .5 else q; wy = np.clip(np.minimum(np.arange(ph), np.arange(ph)[::-1])/pay, 0, 1)[:, None]; wx = np.clip(np.minimum(np.arange(pw), np.arange(pw)[::-1])/pay, 0, 1)[None]; m = (np.minimum(wy, wx)**2)[..., None].astype(f32)+1e-4; a0, b0, a1, b1 = max(0, y), max(0, x), min(H*4, y+ph), min(W*4, x+pw)

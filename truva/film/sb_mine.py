@@ -3,6 +3,7 @@ boya.py'den farkı: altın, ışık alan kenarda dolu, gölgeye doğru sıra sı
 figürün çevresinde altın değil siyah zemin durur; kumaşa altın kıvrım deseni verilebilir ("desen":1); boş duvara kısa altın tuğla çizgileri; alev saydam kırmızı mine, duman gri mine (dipten kızıl ışık); gök gerçek levhanın göğü.
   python sb_mine.py hizli AD                 -> VERI/sb/hz_AD.jpg (2x)
   python sb_mine.py kesit AD x0 y0 x1 y1     -> VERI/sb/kz_AD.jpg (4x kesit)
+  python sb_mine.py piramit AD               -> yalnız düzeyleri AD_mine.png'den yeniden kurar
   python sb_mine.py boya AD                  -> VERI/tahta/AD_mine.png + AD_etiket.npy + piramit
 Ek ayar: boya/AD_isik.json {"gok":[y0,y1], "kor":[[x,y,r,güç]..], "zemin":"yesil"}"""
 import sys, os, json, numpy as np, cv2
@@ -145,6 +146,12 @@ def mine(L4, E2, B, zemin='yesil', tohum=1, kat=4, gok=(0, None), kor=None, leke
     for a, c, (p, q) in zip(px, py, u): cv2.circle(O, (int(a), int(c)), 1 if p < .72 else 2 if p < .96 else 3, (.55, .68, .78) if q < .45 else (.80, .80, .82) if q < .80 else (.10, .08, .09), -1, cv2.LINE_AA)
     for _ in range(max(1, n//60)): a, c, t, l = r.integers(0, w), r.integers(0, h), r.uniform(0, 3.14), r.uniform(18, 90)*k; q = O[max(0, int(c-l)):int(c+l), max(0, int(a-l)):int(a+l)]; e = np.zeros(q.shape[:2], f32); v = np.linspace(-.5, .5, 9); eg = r.normal(0, .06)*l; P = np.stack([l+v*l*np.cos(t)-eg*np.cos(v*3)*np.sin(t), l+v*l*np.sin(t)+eg*np.cos(v*3)*np.cos(t)], 1); cv2.polylines(e, [np.round(P*8).astype(np.int32)], False, 1., 1, cv2.LINE_AA, 3); q += (e*.10)[..., None]
     return (np.clip(O, 0, 1)*255+.5).astype(np.uint8)
+def piramit(ad, O, pay=40):
+    """motorun düzeyleri; kenarda 40 birim ayna payıyla (kadraj levhayı biraz aşınca motor en kaba düzeye düşmesin). Dünya koordinatı değişmez: levhanın sol üstü yine (0,0)"""
+    from duzey import yaz
+    os.makedirs(f'{VERI}/duzey', exist_ok=True); O = cv2.copyMakeBorder(O, *(pay*4,)*4, cv2.BORDER_REFLECT_101); L = []; k = 4
+    while min(O.shape[:2]) > 200: yaz(ad, O, k, -pay, -pay, L); O = cv2.resize(O, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); k = k/2 if k/2 != int(k/2) else int(k/2)
+    json.dump(L, open(f'{VERI}/duzey/{ad}.json', 'w'), indent=1)
 def ayar(ad): p = f'{KOK}/boya/{ad}_isik.json'; return json.load(open(p)) if os.path.exists(p) else {}
 def gecis(O, L, E, B, a, G, kat=4, x0=0, y0=0):
     """G: [{"ad": bölge, "sinif": karşı sınıf, "a": [x,y], "b": [x,y]}]: bölge a noktasında karşı sınıf, b noktasında kendisi (alevin dumana dönmesi)"""
@@ -174,7 +181,9 @@ def boya_(ad, hizli=False, kutu=None, kayit=True):
         x0, y0, x1, y1 = [int(v) for v in kutu]; p = 24; X0, Y0, X1, Y1 = max(0, x0-p), max(0, y0-p), min(w//4, x1+p), min(h//4, y1+p); kr, lk = [[(q[0]-X0, q[1]-Y0, *q[2:]) for q in a[z]] if a[z] else None for z in ('kor', 'leke')]; b = dict(gok=(a['gok'][0]-Y0, (a['gok'][1] or h/4)-Y0), kor=kr, leke=lk, zemin=a['zemin'], hale_=a['hale_']); l, e = L[Y0*4:Y1*4, X0*4:X1*4], E[Y0*2:Y1*2, X0*2:X1*2]; O = gecis(mine(l, e, B, xy0=X0, **b), l, e, B, b, G, 4, X0, Y0); O = O[(y0-Y0)*4:(y1-Y0)*4, (x0-X0)*4:(x1-X0)*4]; o = f'{VERI}/sb/kz_{ad}.jpg'; cv2.imwrite(o, O, [1, 92]); print(o, O.shape); return O
     if hizli: L2 = cv2.resize(L, (w//2, h//2), interpolation=cv2.INTER_AREA); e = cv2.resize(E.astype(np.int16), (w//4, h//4), interpolation=cv2.INTER_NEAREST); O = gecis(mine(L2, e, B, kat=2, **a), L2, e, B, a, G, 2); o = f'{VERI}/sb/hz_{ad}.jpg'; cv2.imwrite(o, O, [1, 90]); print(o, O.shape); return O
     O = gecis(mine_bant(L, E, B, a), L, E, B, a, G, 4)
-    if kayit: cv2.imwrite(f'{TAHTA}/{ad}_mine.png', O, [cv2.IMWRITE_PNG_COMPRESSION, 1]); np.save(f'{TAHTA}/{ad}_etiket.npy', E.astype(np.int16)); print(ad, O.shape, len(B), 'bölge'); by.piramit(ad, O)
+    if kayit: cv2.imwrite(f'{TAHTA}/{ad}_mine.png', O, [cv2.IMWRITE_PNG_COMPRESSION, 1]); np.save(f'{TAHTA}/{ad}_etiket.npy', E.astype(np.int16)); print(ad, O.shape, len(B), 'bölge'); piramit(ad, O)
     return O
 if __name__ == '__main__':
-    k, ad = sys.argv[1:3]; boya_(ad, hizli=k == 'hizli', kutu=tuple(map(float, sys.argv[3:7])) if len(sys.argv) > 6 else None)
+    k, ad = sys.argv[1:3]
+    if k == 'piramit': piramit(ad, cv2.imread(f'{TAHTA}/{ad}_mine.png')); sys.exit()
+    boya_(ad, hizli=k == 'hizli', kutu=tuple(map(float, sys.argv[3:7])) if len(sys.argv) > 6 else None)

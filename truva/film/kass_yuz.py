@@ -124,3 +124,33 @@ def boya(O, T, c, sadece=None):
         for p, en, al in q.get('c', []): f.cizgi(p, [en*.7, en, en*.7], SIYAH, al, .05)
         dis = np.clip((.50*Wd+.08-D)*kat+.5, 0, 1)*np.clip((1.75-ic)/.5, 0, 1)*np.clip((Wd-.36)/.22, 0, 1); P = P*(1-dis[..., None]*.95)+SIYAH*dis[..., None]*.95; m = m[..., None]; o = O[Y0:Y1, X0:X1]; o *= 1-m; o += P*m
     return O
+# ------------------------------------------------------------------ atın yüzü (166r'den gelen başın üstüne, gerçek levhadaki at gibi)
+AT_GOZ = ((451.2, 692.0, 13.6, .30), (477.4, 685.6, 8.6, -.10))      # yakın, uzak: x, y, genişlik, dönme
+def at_goz(f, x, y, en, rot, bx=.55, by=.15, kirp=0., ayna=False, m=None, kas=True):
+    """at gözü: ağır üst kapak, koyu iris, ak kenar. ayna: uzak göz"""
+    c, n = np.cos(rot), np.sin(rot); s_ = -1 if ayna else 1; T = lambda P: np.stack([x+en*(P[:, 0]*s_*c-P[:, 1]*n), y+en*(P[:, 0]*s_*n+P[:, 1]*c)], 1); A = lambda *q: T(np.array(q, np.float64)); u = np.linspace(-.5, .5, 25); h = 1-kirp; by = by-.10
+    ust = np.stack([u, -h*(.30*np.cos(u*np.pi)**.62)*(1+.35*u)-.03-.10*u], 1); alt = np.stack([u, (.235*np.cos(u*np.pi)**.85)*(1-.25*u)+.02-.10*u], 1); ust = ust*(1-kirp)+alt*kirp if kirp > 0 else ust
+    f.elips(*A((-.02, -.02))[0], en*.86, en*.62, GOLGE, .52, en*.17, rot, m); f.cizgi(A((-.62, .24), (-.1, .46), (.52, .22)), en*.16, GOLGE, .55, en*.07, (.3, .3), m); f.cizgi(A((-.40, -.50), (.05, -.56), (.50, -.40)), en*.16, ISIK, .75, en*.07, (.3, .3), m)
+    if kirp < .93:
+        P = T(np.vstack([ust, alt[::-1]])); f.dolu(P, R(.80, .785, .80), 1., .012*en, m); q = (P-(f.x0, f.y0))*f.k; w = np.zeros((f.h, f.w), np.uint8); cv2.fillPoly(w, [np.round(q*16).astype(np.int32)], 255, cv2.LINE_AA, 4); w = w.astype(f32)/255
+        if m is not None: w = w*m
+        i = A((.02+bx*.17*s_, -.02+by*.10))[0]; r = en*.225; f.elips(*i, r*1.08, r, R(.155, .115, .135), 1., .014*en, rot, w); f.elips(i[0]+r*.06, i[1]+r*.34, r*.72, r*.46, R(.34, .275, .29), .75, .05*en, rot, w); f.elips(*i, r*.62, r*.50, SIYAH*.55, 1., .02*en, rot, w); f.elips(i[0]-r*.34, i[1]-r*.40, r*.22, r*.17, R(.95, .94, .94), .95, .012*en, 0, w); f.elips(i[0]+r*.36, i[1]+r*.40, r*.10, r*.08, R(.80, .78, .80), .6, .02*en, 0, w); f.cizgi(T(ust+(0, .06)), [en*.04, en*.16, en*.06], KOYU, .62, .035*en, maske=w)
+    f.cizgi(T(np.vstack([[[-.62, .05]], ust, [[.60, .02]]])), [en*.05, en*.105, en*.12, en*.10, en*.05], SIYAH, .97, .010*en, (.2, .15), m); f.cizgi(T(np.vstack([alt, [[.60, .02]]])), [en*.03, en*.052, en*.045], SIYAH, .88, .010*en, (.2, .3), m)
+    f.cizgi(A((-.56, -.18*h-.10), (-.10, -.36*h-.16), (.46, -.26*h-.14)), en*.046, SIYAH, .80, .010*en, (.1, .1), m); f.cizgi(A((-.44, .33), (-.05, .40), (.34, .30)), en*.036, SIYAH, .62, .010*en, (.1, .1), m)
+    if kas: f.cizgi(A((-.70, -.30), (-.35, -.62), (.12, -.70), (.62, -.42)), [en*.05, en*.10, en*.12, en*.04], SIYAH, .80, .02*en, (.1, .1), m); f.cizgi(A((-.60, -.24), (-.20, -.50), (.40, -.44)), en*.16, GOLGE, .5, .07*en, (.3, .3), m)
+def at_yuzu(f, m=None, bakis=(.55, .15), kirp=0., goz=True):
+    """başın gözü, burun delikleri, ağzı; m: baş maskesi"""
+    f.elips(444, 662, 15, 11, ISIK, .55, 5, .5, m); f.elips(462, 700, 5, 17, ISIK, .60, 3.2, .05, m)      # alın, burun sırtı ışığı
+    f.cizgi([(440, 684), (446, 694), (456, 702), (462, 712)], 7, GOLGE, .34, 3.2, (.3, .2), m); f.cizgi([(470, 690), (471, 708), (469, 724)], 4.6, GOLGE, .42, 2., (.3, .3), m); f.cizgi([(434, 704), (446, 712), (456, 724)], 6, GOLGE, .36, 3., (.3, .3), m)
+    if goz: at_goz(f, *AT_GOZ[0], *bakis, kirp, False, m); at_goz(f, *AT_GOZ[1], *bakis, kirp, True, m, False)
+    # burun delikleri, dudak
+    for x, y, a, b_, t in ((471.4, 741.6, 3.3, 5.0, .42), (483.2, 738.2, 1.9, 4.0, -.12)): f.elips(x, y, a*1.9, b_*1.6, GOLGE, .50, a*.55, t, m); f.elips(x, y, a, b_, R(.17, .135, .155), .96, a*.16, t, m); f.elips(x+a*.22, y+b_*.30, a*.5, b_*.42, R(.40, .345, .37), .7, a*.25, t, m); f.cizgi([(x-a*1.25, y+b_*.2), (x-a*.75, y-b_*1.05), (x+a*.7, y-b_*1.15), (x+a*1.35, y-b_*.1)], a*.30, SIYAH, .88, .06, (.2, .2), m)
+    f.cizgi([(463.6, 748.6), (469, 752.8), (476, 753.6), (482.8, 751.4), (486, 748)], [.6, 1.0, 1.1, .9, .5], SIYAH, .93, .06, (.2, .3), m); f.cizgi([(466, 755.4), (473, 757), (480, 755.4)], 1.9, GOLGE, .55, .8, (.3, .3), m); f.cizgi([(466.6, 731.6), (472.6, 729.2), (478.6, 730.4)], .5, SIYAH, .45, .08, (.1, .1), m)
+def at_boya(O, T, c, **k):
+    adlar = {b['ad']: i+1 for i, b in enumerate(T.B)}
+    if 'at_bas' not in adlar: return O
+    kat, x0, y0, h, w = [c[q] for q in ('kat', 'x0', 'y0', 'h', 'w')]; X0, X1, Y0, Y1 = int(max(0, (424-x0)*kat)), int(min(w, (494-x0)*kat)), int(max(0, (642-y0)*kat)), int(min(h, (766-y0)*kat))
+    if X1-X0 < 4 or Y1-Y0 < 4: return O
+    a, b = x0+X0/kat, y0+Y0/kat; m = T.al((T.E == adlar['at_bas']).astype(np.uint8)*255, a, b, Y1-Y0, X1-X0, kat, 2).astype(f32)/255
+    if m.max() <= 0: return O
+    ic = T.al(T.IC, a, b, Y1-Y0, X1-X0, kat, 2); m = np.clip((cv2.GaussianBlur(m, (0, 0), .4*kat)-.5)*3+.5, 0, 1)*np.clip((ic-.5)/.7, 0, 1); at_yuzu(Firca(O[Y0:Y1, X0:X1], a, b, kat), m, **k); return O

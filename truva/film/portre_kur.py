@@ -204,7 +204,7 @@ def laokoon_bas():
     L = []
     for j, a in enumerate(np.linspace(0, 2*math.pi, 8, endpoint=False)+.25):
         cx, cy = BX+math.cos(a)*22.4, BY_+math.sin(a)*22.4; q = [(cx+math.cos(a+math.pi+b)*(5.2-3.5*u_), cy+math.sin(a+math.pi+b)*(5.2-3.5*u_)) for u_, b in zip(np.linspace(0, 1, 22), np.linspace(.15, 2*math.pi*1.45, 22))]; L.append((q, [2.1, 2.3, 2.1, 1.7, 1.1], (.7, .6)))
-    P.ic([(q[:16], 3.8, (1, 1)) for q, w_, u in L], .9, t=102); P.altin_cizgi(L, 103, 1.02); q = [(BX+3+math.cos(a)*3.4, BY_+3+math.sin(a)*3.4) for a in np.linspace(0, 2*math.pi*.86, 14)]; P.altin_cizgi([(q, [1.1, 1.7, 1.2], (.6, .6))], 104, 1.)
+    P.ic([(q[:16], 3.8, (1, 1)) for q, w_, u in L], .9, t=102); P.altin_cizgi(L, 103, 1.02); q = [(BX+math.cos(a)*1.9, BY_+math.sin(a)*1.9) for a in np.linspace(0, 2*math.pi*1.06, 16)]; P.altin_cizgi([(q, [2.6, 2.7, 2.6], (1., 1.))], 104, 1.)      # ortada kapalı altın nokta (açık halka küçük boyda hilal gibi okunuyordu)
     # yüz
     CY = sarisiz(np.clip((bolge_rengi(U, my, 8, 1.0, 2.)-.5)*1.05+.5, 0, 1), U); CY = gozalti(CY, my, T, [(2993.6, 2168), (2995.6, 2163), (3000, 2160), (3006, 2158), (3012, 2158.4), (3018, 2162), (3024.6, 2168.4), (3019, 2174.6), (3011, 2177.4), (3002, 2177.2), (2996.4, 2174)], [(2991, 2170), (2992, 2162), (2998, 2157), (3008, 2154), (3018, 2157), (3028, 2167), (3022, 2177), (3010, 2181), (2998, 2180), (2992, 2175)], (.93, .905, .92)); CY = gozalti(CY, my, T, [(2962, 2180), (2964, 2176), (2969, 2173.6), (2975, 2173.8), (2980, 2177.6), (2979, 2183), (2973, 2187.4), (2966, 2187)], [(2961, 2180), (2962, 2174), (2969, 2171.6), (2977, 2171.6), (2982, 2177), (2981, 2185), (2973, 2189.6), (2964, 2189)], (.86, .83, .86))
     AGC = T.maske([(2986, 2222), (2990, 2217), (2998, 2214.6), (3008, 2214.4), (3018, 2218), (3023, 2226), (3022, 2240), (3012, 2250), (2998, 2250), (2988, 2242), (2984.6, 2232)], 1.2)[..., None]; CY = CY*(1-AGC)+(R(.62, .57, .60)*(1+.06*gurultu(P.h, P.w, 40, 105)+.05*P.cn)[..., None])*AGC; T.sur(my, CY)
@@ -236,5 +236,8 @@ def laokoon_kol():
     A_, B_ = [(2806, 2210), (2820, 2214), (2832, 2228), (2846, 2247), (2866, 2254), (2888, 2256), (2904, 2264)], [(2794, 2224), (2806, 2234), (2820, 2250), (2838, 2266), (2862, 2276), (2886, 2280), (2906, 2286)]; P.altin_cizgi([(q[int(r.uniform(0, .14)*len(q)):int(r.uniform(.80, 1)*len(q)):3], [1.1, 2.2*r.uniform(.8, 1.2), .8], (.2, .1)) for q in seri([A_, B_], np.linspace(0, 1, 9), 0)], 61, .98)
     E = egri_ac([(2782, 2224), (2790, 2218), (2798, 2212), (2807, 2206)], 6); P.altin_cizgi([([(x, y), (x+3.4, y+7.5)], [2.2, 1.], (.6, .2)) for x, y in E[::2]], 63, 1.); P.ic([([(2846, 2300), (2866, 2312), (2890, 2316), (2912, 2312)], [.4, 1.8, 1.8, .4], (.1, .1)), ([(2812, 2262), (2830, 2286), (2852, 2302)], [.3, 1.4, .3], (.1, .1)), ([(2902, 2268), (2908, 2292), (2908, 2318)], [.4, 2., .6], (.2, .1))], .85, R(.055, .050, .070), 65, .12, .12)
     P.A = P.genis(np.maximum(me, my), 1.8); return T, *P.dokusu(17), (2946, 2300)
+def alt_pay(ad, n):
+    """altına n birim boşluk ekler: ağız açılınca aşağı itilen sakal parça sınırında kesilmesin"""
+    if n: p = f'{KLASOR}/{ad}.png'; i = cv2.imread(p, -1); k = json.load(open(p[:-3]+'json'))['olcek']; cv2.imwrite(p, cv2.copyMakeBorder(i, 0, int(n*k), 0, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)), [cv2.IMWRITE_PNG_COMPRESSION, 7])
 if __name__ == '__main__':
-    for ad in sys.argv[1:]: t = time.time(); T, C, A, mil = globals()[ad](); yaz_parca('p_'+ad, T, mil, C=C, A=A); print(round(time.time()-t, 1), 'sn', flush=True)
+    for ad in sys.argv[1:]: t = time.time(); T, C, A, mil = globals()[ad](); yaz_parca('p_'+ad, T, mil, C=C, A=A); alt_pay('p_'+ad, dict(laokoon_bas=12).get(ad, 0)); print(round(time.time()-t, 1), 'sn', flush=True)

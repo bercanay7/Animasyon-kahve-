@@ -72,6 +72,8 @@ def firca_ham(M, P_, w, k=4):
     cv2.polylines(M, [np.round(np.asarray(P_)*k*16).astype(np.int32)], False, 0, max(1, int(round(w*k))), cv2.LINE_AA, 4)
 def ek_cizgi(M):
     """küçük onarımlar"""
+    for q in ([(439, 683), (446, 679), (456, 683), (460, 692), (460, 700), (452, 702), (444, 699), (438, 692)], [(471, 681), (478, 678), (481, 680), (481, 690), (475, 692.4), (470.6, 690)], [(466, 735), (472, 733), (477, 737), (476, 748), (468, 749), (464.4, 742)], [(480, 731), (485, 731), (486, 744), (481, 745)], [(465.8, 746.5), (484, 745), (483.4, 750.2), (476, 752.4), (467, 750.6)]): sil(M, q)      # atın gözü, burnu, ağzı
+    firca(M, [(461.6, 746), (464.4, 751), (469.4, 756), (475.6, 757.6), (481.6, 755), (485.8, 749.6), (486.8, 742)], [1.2, 1.5, 1.7, 1.7, 1.5, 1.3, 1.1], (.6, .6), n=90)      # çene altı, dudak
     sil(M, [(601, 668), (611, 664), (625, 660), (633, 664), (634, 672), (629, 684), (621, 694), (612, 700), (606, 700), (604, 690), (603, 678)])      # arkası dönük kız: açık sırt yerine yakalı giysi
     firca(M, [(599, 662), (608, 667), (619, 666.5), (633, 659)], [1.3, 1.6, 1.6, 1.3], (.6, .6), n=70); firca(M, [(600, 665.5), (609, 670.5), (620, 670), (633, 663)], .7, (.6, .6), n=70)
     for q, w in (([(618, 670), (616, 682), (612, 696), (610, 704)], 1.1), ([(611, 672), (608, 684), (606, 696)], .8), ([(625, 670), (624, 680), (619, 692)], .9), ([(630, 668), (629, 676), (625, 685)], .7), ([(605, 671), (604, 681)], .7)): firca(M, q, w, (.7, .1), n=60)
@@ -91,7 +93,7 @@ def cizgi_yap():
         if st[i, 4] < 2600 and y < 1280 and g[min(y, 1279), x]: s.append(i)
         elif st[i, 4] < 500 and at[y, x]: s.append(i)
     m = cv2.dilate(np.isin(lab, s).astype(np.uint8), np.ones((9, 9), np.uint8)); M[m > 0] = 255; k = np.zeros(M.shape, np.uint8); [sil(k, q, 255) for q in INCE]; k = cv2.GaussianBlur(k, (0, 0), 3)[..., None].astype(f32)[..., 0]/255; M = np.clip(temizle(M)*(1-k)+temizle(M, .8, 128, 22, 40)*k, 0, 255).astype(np.uint8)
-    at_basi(M); tac(M); ek_cizgi(M); __import__('kass_at').ciz(M, firca, sil); __import__('kass_cizim').ciz(M, firca, sil); [teker_yap(M, q) for q in TEKER]; cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
+    at_basi(M); tac(M); ek_cizgi(M); __import__('kass_at').ciz(M, firca, sil); __import__('kass_boru').ciz(M, firca, sil); __import__('kass_cizim').ciz(M, firca, sil); [teker_yap(M, q) for q in TEKER]; cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
 _C = {}
 def cizgi():
     if 'L' not in _C: _C['L'] = cv2.imread(f'{CALIS}/cizgi4.png', 0) if os.path.exists(f'{CALIS}/cizgi4.png') else cizgi_yap()

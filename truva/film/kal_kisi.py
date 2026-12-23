@@ -43,6 +43,7 @@ def kisi_yap(no, kaydet=True, k=4):
         q = M(puruzsuz(np.array(C['cok'], f32), C.get('yum', 3.))); q = q & (1-m) if not C.get('ustune') else q; ky = np.zeros_like(m)
         for u in C['kaynak']: ky |= M(u)
         ky &= ic; ky[q > 0] = 0; tm = m | q; im, a = doldur_yakin(im, q, ky, kes_=C.get('kes'), r=C.get('r', 9), k=k, ton=C.get('ton', 1.), sinir=tm if not C.get('kopuk') else (tm & (ky | q | cv2.dilate(q, np.ones((25, 25), np.uint8)))), ara=C.get('ara', 180), pay=C.get('pay', 200), kirp=C.get('kirp', 16), D=C.get('D', 1.)); m = tm; print(no, 'tamam', len(a), round(time.time()-t, 1), flush=True)
+    for q in E.get('kirp_son', []): m[M(puruzsuz(np.array(q, f32), 2.)) > 0] = 0
     bas = None
     if 'bas' in E:
         bas = bas_maske(E, M, m); govde = m.copy(); govde[bas > 0] = 0; om = M(puruzsuz(np.array(E['omuz'], f32), 4.)) & bas if 'omuz' in E else np.zeros_like(m); hed = cv2.dilate(om, np.ones((3, 3), np.uint8)) & bas; gm = ((govde | om) > 0).astype(np.uint8); gm = cv2.morphologyEx(gm, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); hed |= gm & (1-govde); e_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(7*k)+1,)*2); yb = cv2.dilate(govde, np.ones((int(24*k)+1,)*2, np.uint8)); bas = np.where(yb > 0, cv2.morphologyEx(bas, cv2.MORPH_OPEN, e_), bas).astype(np.uint8)

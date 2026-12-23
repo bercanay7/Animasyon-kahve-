@@ -97,8 +97,8 @@ def boya(O, T, c):
         if not kt: dis = np.clip((.50*Wd+.10-D)*kat+.5, 0, 1)*np.clip((1.9-ic)/.5, 0, 1); P = P*(1-dis[..., None]*.95)+SIYAH*dis[..., None]*.95
         o = O[Y0:Y1, X0:X1]
         if kt:      # dış çizgi: içeri ince, dışarı kalın
-            dd = cv2.distanceTransform((pm <= 127).astype(np.uint8), cv2.DIST_L2, 5)/kat; k = np.clip((1.05-dd)*kat+.5, 0, 1)*np.clip((cv2.GaussianBlur(np.maximum(m, 0), (0, 0), 1.1*kat)-.10)*6, 0, 1); o *= 1-k[..., None]*.96; o += SIYAH*k[..., None]*.96
-            en = .30+.16*np.clip(n2, -1.5, 1.5); li = np.clip((en-ic)*kat+.5, 0, 1); P = P*(1-li[..., None]*.95)+SIYAH*li[..., None]*.95
+            dd = cv2.distanceTransform((pm <= 127).astype(np.uint8), cv2.DIST_L2, 5)/kat; ak = [i+1 for i, z in enumerate(T.B) if z.get('alt') == 'aksac']; ak = cv2.GaussianBlur(T.al((np.isin(T.E, ak)*255).astype(np.uint8), a, b, hh, ww, kat, 2).astype(f32)/255, (0, 0), 1.5*kat) if ak else np.zeros((hh, ww), f32); ak = np.clip(ak*4, 0, 1); k = np.clip((.62+.14*np.clip(n2, -1.5, 1.5)-dd)*kat+.5, 0, 1)*np.clip((cv2.GaussianBlur(np.maximum(m, 0), (0, 0), 1.1*kat)-.10)*6, 0, 1)*(1-.80*ak); o *= 1-k[..., None]*.96; o += SIYAH*k[..., None]*.96
+            en = .16+.10*np.clip(n2, -1.5, 1.5); li = np.clip((en-ic)*kat+.5, 0, 1)*(1-.85*ak); P = P*(1-li[..., None]*.95)+SIYAH*li[..., None]*.95
         m = m[..., None]; o *= 1-m; o += P*m
     return O
 # ---------------------------------------------------------------- saç ve sakal telleri: (bölge, baş eğrisi, son eğrisi, tel sayısı, dalga, tohum)
@@ -113,7 +113,7 @@ def teller(O, T, c, liste=None):
         if ad not in adlar: continue
         P = np.array([p for q in L for p in list(q[1])+list(q[2])]); X0, X1, Y0, Y1 = int(max(0, (P[:, 0].min()-9-x0)*kat)), int(min(w, (P[:, 0].max()+9-x0)*kat)), int(max(0, (P[:, 1].min()-9-y0)*kat)), int(min(h, (P[:, 1].max()+9-y0)*kat))
         if X1-X0 < 4 or Y1-Y0 < 4: continue
-        a, b = x0+X0/kat, y0+Y0/kat; hh, ww = Y1-Y0, X1-X0; m = T.al(((T.E == adlar[ad])*255).astype(np.uint8), a, b, hh, ww, kat, 2).astype(f32)/255; m = cv2.GaussianBlur(m, (0, 0), .6*kat); m = np.clip((m-.40)*3+.5, 0, 1); ic = T.al(T.IC, a, b, hh, ww, kat, 2); Q = O[Y0:Y1, X0:X1].copy(); f = Firca(Q, a, b, kat)
+        a, b = x0+X0/kat, y0+Y0/kat; hh, ww = Y1-Y0, X1-X0; m = (T.E == adlar[ad]).astype(np.uint8); g_ = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))); yz = np.isin(T.E, [i+1 for i, z in enumerate(T.B) if z.get('kati') and z['sinif'] == 'ten']); m = np.where(yz, g_, m); m = T.al((m*255).astype(np.uint8), a, b, hh, ww, kat, 2).astype(f32)/255; m = cv2.GaussianBlur(m, (0, 0), .6*kat); m = np.clip((m-.40)*3+.5, 0, 1); ic = T.al(T.IC, a, b, hh, ww, kat, 2); Q = O[Y0:Y1, X0:X1].copy(); f = Firca(Q, a, b, kat)
         for (_, bas, son, n, dal, toh) in L:
             r = np.random.default_rng(toh); A, Z = egri(bas, 24), egri(son, 24); boy = np.hypot(*(A.mean(0)-Z.mean(0))); sira = []
             for j in range(n):
@@ -129,6 +129,7 @@ def yol_serit(O, c, orta, en, yazi, boy, x0y0=None, pay=(.10, .10)):
     if P[:, 0].max()+en+3 < x0 or P[:, 0].min()-en-3 > x0+w/kat or P[:, 1].max()+en+3 < y0 or P[:, 1].min()-en-3 > y0+h/kat: return O
     f = Firca(O, x0, y0, kat); kn = lambda k: np.vstack([P+n*k, (P-n*k)[::-1]]); f.dolu(kn(en+.9), SIYAH, 1., .12); f.dolu(kn(en), R(.90, .895, .905), 1.); 
     for s in (-1, 1): f.cizgi(P+n*s*(en-.2), .9, R(.62, .60, .63), .8, .35); f.cizgi(P+n*s*(en-1.7), .55, R(.40, .60, .72), .75, .08)
+    for q in (0, -1): f.cizgi([P[q]-n[q]*(en+.5), P[q]+n[q]*(en+.5)], 1.7, SIYAH, 1., .10, (1., 1.)); g = d[q]*(1 if q == 0 else -1)*1.5; f.cizgi([P[q]+g-n[q]*(en-1.7), P[q]+g+n[q]*(en-1.7)], .55, R(.40, .60, .72), .6, .08)
     B = 160; F = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'font', 'serit.ttf'), B); G = [F.getlength(a) for a in yazi]; ara = B*.10; top = sum(G)+ara*(len(yazi)-1); ol = boy/B; r = np.random.default_rng(len(yazi)); s0 = L[-1]*pay[0]+(L[-1]*(1-pay[0]-pay[1])-top*ol)/2; k = 0.
     for a, g in zip(yazi, G):
         s = s0+(k+g/2)*ol; k += g+ara; i = np.interp(s, L, np.arange(len(L))); j = int(np.clip(round(i), 0, len(L)-1)); p, t, m = P[j], d[j], n[j]; im = Image.new('L', (B*2, B*2), 0); ImageDraw.Draw(im).text((B, B), a, font=F, fill=255, anchor='mm'); im = np.asarray(im); o = ol*kat; e = r.normal(0, .02); t2 = t*np.cos(e)+m*np.sin(e); m2 = m*np.cos(e)-t*np.sin(e)
