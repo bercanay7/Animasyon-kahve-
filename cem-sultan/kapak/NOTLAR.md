@@ -12,3 +12,8 @@ Konu henüz kesin değil; kapak geçerse senaryoya geçilir. Kullanıcı: "Bildi
 - 40.000 altın sayısı kaynaklarda 40.000 ile 45.000 arasında; etikette kullanılacaksa kesinleşir.
 - Tanık: Mantegna'nın Roma mektubu (Phillipps, *Pintoricchio*, Gutenberg 41743): sert bakış, ata binişi, dev sarık. Birincil metinden doğrulanacak.
 - `para.py` (Blender): `parmak`, `goz`, `yigin`. `ciz.js`: yanında cem.png, parmak.png, goz.png, yigin.png, bl.woff2, bx.woff2 ister.
+
+## Karar (23 Aralık akşamı)
+- Kullanıcı ilk bordo zemini "ucuz" buldu, bej ve siyah baskıyı görünce "bordo hepsinden iyi" dedi. Son hâl: **bordo mürekkeple basılmış zemin** (kâğıt dokusu, oyma çizgisi, krem çerçeve, aşınmış harf). Ucuz duran renk değil düz geçişti.
+- `kapak_A.jpg` seçilen; `kapak_B_bej.jpg` YouTube'un kapak testi için yedek.
+- Yüz: kitabın 72. sayfasındaki Cem (kamu malı). İnternetteki yağlıboya portre kullanılmadı.

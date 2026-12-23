@@ -31,5 +31,11 @@ def D_(): F = C_ters(); return F
 def C_ters():
     F = np.zeros((H, W, 3), f32)+np.array((.050, .040, .040), f32); m = tara_zemin(F, 0, .30); cizgi(F, m, 1, KAGIT*.9); cem_kes(3.75, 1490, 640, F, 1.18); cerceve(F, KREM); bar(F, (1225, 1484, 1732)); para_dibi(F); return F
 SARI2 = (250, 190, 52)
-for ad, f, r, ce in (('A', C_, (SIYAH, SIYAH, KIRMIZI), SIYAH), ('B', D_, (KREM, KREM, SARI2), KREM)):
+def B_ordo():   # bordo mürekkeple basılmış zemin: düz geçiş yok, kâğıt ve oyma izi var
+    k = kagit(40, 0, 1.); doku = (k.mean(2)/k.mean()); g = np.clip(1-np.sqrt(((xx-1450)/1500)**2+((yy-540)/1000)**2), 0, 1); F = (np.array((.085, .060, .36), f32)[None, None]*((doku**2.2)*(.62+.62*g))[..., None]).astype(f32); m = np.zeros((H, W), f32); r = random.Random(4)
+    for y in range(52, H-40, 17):
+        x = 46+r.uniform(-60, 40)
+        while x < W-50: l = r.uniform(120, 420); cv2.line(m, (int(max(46, x)), y+r.randint(-2, 2)), (int(min(W-50, x+l)), y+r.randint(-2, 2)), 1., 5, cv2.LINE_AA); x += l+r.uniform(12, 60)
+    a = np.clip((xx-300)/1500, .10, .62)*ASIN; cizgi(F, m*a, 1., (.030, .018, .11)); cem_kes(3.75, 1490, 640, F, 1.18); cerceve(F, KREM); bar(F, (1225, 1484, 1732)); para_dibi(F); return F
+for ad, f, r in (('A', B_ordo, (KREM, KREM, SARI2)), ('B_bej', C_, (SIYAH, SIYAH, KIRMIZI))):
     F = f(); [basili(F, s, 74, y, b, q) for (s, y, b), q in zip([('ÇIKMASIN', 285, 246), ('DİYE', 528, 246), ('ÖDEDİ', 806, 326)], r)]; im = cv2.resize(cv2.convertScaleAbs(np.clip(F, 0, 1), alpha=255), (1280, 720), interpolation=cv2.INTER_AREA); cv2.imwrite(os.path.dirname(os.path.abspath(__file__))+f'/kapak_{ad}.jpg', im, [1, 93])
