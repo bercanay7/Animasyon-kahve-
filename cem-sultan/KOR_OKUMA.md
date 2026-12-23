@@ -4,3 +4,8 @@
 
 **v2: 7,5/10.** Bayezid'in nedeni söylenmiyor; açılıştaki "şiirde sordu" zaman sırasına aykırı (şiir paradan önce); uyaran adam ve annenin parası dolambaçlı; kuryenin iki repliği yapay.
 **v3'te:** neden, Oğuz'dan hemen sonra "bence" ile · açılıştan şiir çıktı · Süleyman adıyla · annenin parası düzeldi · finale Bayezid'in haberi aldığı sahne eklendi (Th 378); açık kalan soru artık "şükür mü, yas mı?". v3 kör okutulmadı.
+
+**v3: 8/10, kapak ve başlık 8/10 (yeni, işi görmemiş okuyucu).** Kesin çıkacağı satır yok. İtirazlar: Oğuz'un İstanbul'da olması çelişki gibi · ölümden sonrası uzun · son mektup havada · kurye önce "anladım", sonra "sormadım" · sarık cümlesi devrik · "cevabını sen ver" kalıp.
+**v4'te** altısı da düzeltildi: Oğuz 1. bölümde ekildi, son mektup çıktı, kurye "anlamıştım, sonra da taşımaya devam ettim".
+
+**Bağımsız olgu denetimi (v3 üzerinde, 23 Aralık).** 3 yanlış: Cem Fransa'ya gittiğini biliyordu · hastalık 3 haftada, bir ayda değil · Venedik elçisi haberi getirmedi, doğruladı. Fazla kesin 9 cümle yumuşatıldı (Mantegna'nın sözü saygı değil alaydı; ödeme anı; sarığın aynı sarık olduğu; 20.000'i kimin istediği…). Yeni bulgu: İskender Paşa'nın 22 Şubat 1483 cevabı, "makberesi yeri tâyin oluna" (*Belleten* 115). **v5** hepsini içerir; v5 kör okutulmadı.

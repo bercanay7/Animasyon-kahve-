@@ -19,7 +19,7 @@ Kaynaklar: **Th** = L. Thuasne, *Djem-Sultan* (Paris 1892; belgeleri dipnotta ve
 | 11 | Rodos 29 Temmuz–1 Eylül 1482, çiçekli karşılama | Th 65–66, Ey | A |
 | 12 | Macaristan'a geçeceği sözüyle oyalanır, Nice'te 4 ay | Th 99–100, Ey | A |
 | 13 | Bayezid'in İskender Paşa'ya emri: "Gediğ'i depeledim… Cem'in oğlunu mecal vermeyip boğdurasın ki gayet mühimdir, ama bir ahad vâkıf olmaya". 887 Şevval'inin son on günü (≈ 3–12 Aralık 1482): **1 numaralı anlaşmayla aynı günler** | Uz (belgenin metni) | A |
-| 14 | Paşa ip kullanmadı; çocuk ≈ 2,5 ay sonra öldü (zehir) | Uz | A/B. Yaşı çelişkili: yalnız "küçük oğlu" denir |
+| 14 | İskender Paşa'nın cevabı (14 Muharrem 888 / 22 Şubat 1483): Oğuz hasta, iyileşmiyor, ölmesi kesin; "intikal vâki olursa makberesi yeri tâyin oluna". Zehir makale yazarının yorumu, ölüm günü yazılı değil | Uz (belgenin metni) | A. Yaşı çelişkili: yalnız "küçük oğlu" |
 | 15 | Ağıt: "Bir kılına virseler virmezdüm Oğuz Hânumun / Genc-i Kârûn ıla bin bin mülket-i Osmân" | Er | A |
 | 16 | Nice beyti (Nitse / n'itse) | Er, Th 100 | A |
 | 17 | 29 adamı 800 zırhlı atlıyla alındı | Th 114 (Sadeddin) | B |
@@ -31,7 +31,7 @@ Kaynaklar: **Th** = L. Thuasne, *Djem-Sultan* (Paris 1892; belgeleri dipnotta ve
 | 23 | 17 Mart özel görüşme: annesini ve çocuklarını ister, ikisi de ağlar | Th 239 (Sadeddin) | B |
 | 24 | Mantegna'nın mektubu (1489): fil yürüyüşü, 5 öğün 5 uyku, kapalı göz, "hiçbir şeyi yok ama büyük hükümdar tavrı" | Th 245; Castiglione notu | A; karikatüre kaçtığı kabul edilir |
 | 25 | Kasım–Aralık 1490: Mustafa Bey 120.000 duka (3 yıllık) getirir, Cem'i görmeden vermez; mektubu iki kez diliyle yalar; Cem hediyelere bakmaz | Th 279–280 (Infessura) | A/B |
-| 26 | 1494: papanın elçisi Bocciardo yolda soyulur; Bayezid'in Cem'in ölümü ve cesedi için 300.000 duka öneren mektubu çıkar | Bu; Th 337–340 | Belge var, **gerçekliği tartışmalı**: anlatımda söylenir |
+| 26 | 1494: papanın elçisi Bocciardo yolda soyulur; Bayezid'in Cem'in ölümü ve cesedi için 300.000 duka öneren mektubu çıkar | Bu; Th 337–340 | Thuasne gerçek sayıyor; *Mediterranea* 45, s. 175'teki tartışmanın yalnız arama özetini gördüm: "gerçekliği çok tartışıldı" denir, daha fazlası değil |
 | 27 | 15 Ocak 1495 anlaşması: Cem krala, iade güvencesi 500.000 duka | Th 351–352 | A |
 | 28 | "Ben bir esir kişiyim, gerek bunlar alsun gitsün, gerek siz haps eylen" | Ey (Vâkıât-ı Sultan Cem) | B |
 | 29 | Hastalanır, annesinden gelen mektubu okuyamaz; 25 Şubat 1495 sabahı ölür, 35 yaşında | Th 363–364, Bu, Er | A (mektup B) |
