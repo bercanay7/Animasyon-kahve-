@@ -1,4 +1,4 @@
-# Senaryo v6: Mühürlü kâğıt (23 Aralık 2026)
+# Senaryo v7: Mühürlü kâğıt (23 Aralık 2026)
 Üç kör okuma ve bir olgu denetimiyle yeniden yazıldı (`KOR_OKUMA.md`). Fikir: anlatıcı gerçekten kurye, altını o taşıyor. Her ödeme Cem'in önündeki parmaklığa eklenen altın; kapak 5. bölümde tamamlanır. İpler: **altın** (parmaklık), **sarık** (kefen olur), **"sebep ne?"**, **kuryenin sormadığı soru**. `*yıldızlı*` görüntü; geri kalan okunur. Olgular: `KAYNAK_DOSYASI.md`.
 
 ## 0. Mühürlü kâğıt
@@ -33,11 +33,11 @@ Bayezid diyordu ki: Taht bana yazılmış. Sen niye razı olmuyorsun?
 
 Cem de diyordu ki: Sen gül döşeğinde gülerek yatarken, ben külün içinde yatıyorum. Sebep ne?
 
-Cem denize kadar kaçtı. Arkasında ağabeyinin atlıları vardı. Çantamdaki kâğıdın yazılmasına beş ay kalmıştı.
+Cem denize kadar kaçtı. Arkasında ağabeyinin atlıları vardı. Çantamdaki o kâğıt daha yazılmamıştı. Beş ay sonra yazılacaktı.
 
 ## 2. Misafir
 
-Denizin ötesindeki ada Rodos'tu. Orada şövalyeler oturuyordu, Fatih'in kuşatıp alamadığı adamlar. Cem onlardan söz istedi, onlar da yazılı verdiler. Mühürlü kâğıtta, istediğin zaman gelir, istediğin zaman gidersin, diyordu.
+Denizin ötesindeki ada Rodos'tu. Orada şövalyeler oturuyordu, Fatih'in kuşatıp alamadığı adamlar. Cem onlardan söz istedi, onlar da yazılı verdiler. Kâğıtta, istediğin zaman gelir, istediğin zaman gidersin, diyordu.
 
 Cem'in kendi elçisi Süleyman, şövalyelerin yanından yeni dönmüştü. Binme, dedi, bunlar seni bırakmaz.
 
@@ -54,7 +54,7 @@ Rodos'ta onu toplarla, sokaklara serilmiş çiçeklerle karşıladılar. Bir ay 
 
 Anlaşma basit. Şövalyeler Cem'i bırakmayacak, padişah da her yıl, ağustosun birinde, kırk beş bin altın yollayacak.
 
-Çantamdaki mühürlü kâğıt da o günlerde yazıldı. Onu İstanbul'a, bir paşaya götürüyorum.
+Padişah o günlerde İstanbul'da değil, Edirne'de. Çantamdaki mühürlü kâğıdı da oradan yolluyor. Onu İstanbul'a, bir paşaya götürüyorum.
 *Mühür kırılır. Tuğra.*
 
 Paşa mührü kırıyor. Küçük Oğuz hâlâ o şehirde, sarayda. Kâğıtta şu yazıyor: Cem'in oğlunu boğdurasın, kimse de bilmesin.
@@ -73,7 +73,7 @@ Ben o sırada hazineyi taşıyordum. Rodos'ta sandıkları açtılar, saydılar.
 
 Cem Rodos'ta değildi. Şövalyeler onu Fransa'da şatodan şatoya gezdiriyor, adamlarını yanından alıyordu, bir seferinde yirmi dokuzunu birden. Sonunda ona özel bir kule yaptılar. Yedi katlıydı, en üstte nöbetçiler vardı, Cem dördüncü katta oturuyordu. O kule bugün de duruyor, bugün de onun adıyla anılıyor.
 
-Dışarıda kalan adamlarından Hüseyin Bey kulenin anahtarını kopyalattı ve gizlice içeri soktu. Issız bir yerde atlar bekleyecekti. Cem her zamanki gibi nöbetçilerle gezintiye çıkacak, yanındakiler nöbetçilerin silahını kapacak, hep birlikte atlara koşacaklardı. Bir ay sonrasına gün koydular ve kimseye söylememeye yemin ettiler.
+Dışarıda kalan adamlarından Hüseyin Bey kulenin anahtarını kopyalattı ve gizlice içeri soktu. Cem her zamanki gibi nöbetçilerle gezintiye çıkacak, adamları nöbetçilerin silahını kapacak, hep birlikte onları bekleyen atlara koşacaklardı. Kimseye söylememeye yemin ettiler.
 
 İçlerinden biri, nöbetçilerle içerken söyledi.
 
@@ -86,7 +86,7 @@ Ağabeyi, Cem tutulsun diye ödüyordu, annesi de bırakılsın diye. İki kese 
 
 ## 5. Malı görmek
 
-Papa Cem'i yıllardır istiyordu. 1489'da şövalyelerin başı onu verdi ve karşılığında kardinal oldu. Altının yolu da değişti, artık Roma'ya gidiyordum.
+Papa Cem'i yıllardır istiyordu. 1489'da şövalyelerin başı onu verdi ve karşılığında kardinal oldu. Altının yolu da değişecekti, sıra Roma'daydı.
 
 Papanın huzuruna çıkan diz çökerdi. Cem'e bunu önceden anlattılar. Cem ayakta kaldı, sarığını çıkarmadı, yürüyüp papayı omzundan öptü. Papanın teşrifatçısı günlüğüne yazdı: Başını o kadar az eğdi ki, görmek zordu.
 
@@ -104,7 +104,7 @@ Cem tahtta oturuyordu. Elçi üç kere yere kapandı, ağabeyinin mektubunu çı
 Cem mektubu dinledi, hediyelere bakmadı. Elçi geri geri yürüyüp çıktı. Malı görmüştü.
 *Son altınlar düşer. Parmaklık tamam: kapak.*
 
-O gün altının da ne için olduğunu anladım. Cem ölürse bu para biterdi, kaçarsa savaş çıkardı. Onu tutan herkes, o içeride kaldıkça kazanıyordu.
+O gün altının asıl ne yaptığını anladım. Cem ölürse bu para biterdi, kaçarsa savaş çıkardı. Onu tutan herkes, o içeride kaldıkça kazanıyordu.
 
 ## 6. Üç yüz bin
 
@@ -140,7 +140,7 @@ Tabut geldi.
 
 Onu Bursa'ya götürdük, on sekiz gün padişah olduğu şehre.
 
-Neredeyse on iki yıl yedi ay esir kalmıştı. Altını da o kâğıdı da ben taşıdım. Ne işe yaradıklarını öğrendikten sonra da yürümeye devam ettim.
+On üç yıla yakın esir kalmıştı. Altını da o kâğıdı da ben taşıdım. Ne işe yaradıklarını öğrendikten sonra da yürümeye devam ettim.
 
 Ağabeyine yazdığı şiir hâlâ duruyor.
 
