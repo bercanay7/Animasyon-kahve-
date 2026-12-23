@@ -46,7 +46,7 @@ Neyi biz ekledik:
 - Köy anlatımı kâğıda Perrault'dan yaklaşık iki yüz yıl sonra geçmiş. Hangisinin daha eski olduğunu bilmiyoruz.
 
 Görseller: Metropolitan Sanat Müzesi (Open Access, CC0): Guillain, Bosse, Callot, Goya, Dürer, Raimondi, Hollar, Greuze, Tempesta, Tardieu, Canova, Nishikawa Sukenobu, Kitao Shigemasa ve başkaları. Kızın çizimi Gustave Doré'den. Hepsi kamu malı; kesip birleştiren ve oynatan biziz. Kurt, Blender'da sıfırdan yapıldı. Çivi yazısı fontu: Nabû-Ninua-iḫsus, © Robin Leroy (SIL OFL 1.1).
-Yapım: Animasyon, müzik ve efektler bu film için kodla üretildi. Anlatım: Emrullah (ElevenLabs yapay zekâ sesi).
+Yapım: Animasyon, müzik ve efektler bu film için kodla üretildi. Anlatım: Emrullah; kız ve İzanami de ElevenLabs yapay zekâ sesleri.
 
 #KırmızıBaşlıklıKız #Mitoloji #ZamanKuryesi
 ```

@@ -26,10 +26,14 @@ for u in U:
     A, B = u['okunan'].split(), u['soz'].split()
     WORDS += [dict(id=u['id'], w=re.sub(r'[^\wçğıöşüâîû]', '', q['text'].lower().replace('i̇', 'i').replace('â', 'a').replace('î', 'i').replace('û', 'u')), s=round(q['start']+o, 3), e=round(q['end']+o, 3)) for q in u['w']]
     T += u['son']-u['bas']+BOSLUK.get(u['id'], 1.6 if u.get('bolum') else .62 if u['para'] else .22)
+AGIZ = {}                                             # karakterin ağzı sesin kendi zarfından (60 Hz, 0..1): servis sözcük zamanları 0,15 sn'ye kadar kayıyor
+for t, u in yer:
+    if u['id'] not in SEC.get('karakter', {}): continue
+    x = u['y']; e = np.array([np.sqrt((x[max(0, i-480):i+720]**2).mean()) for i in range(0, len(x), SR//60)]); d = 20*np.log10(e+1e-6); v = np.clip((d-(d.max()-15))/11, 0, 1); v = np.convolve(np.pad(v, 1, 'edge'), [.2, .6, .2], 'valid'); AGIZ[u['id']] = dict(t=round(t, 4), v=[round(float(q), 2) for q in v])
 DUR = round(T+SEC.get('kuyruk', 3), 2); Y = np.zeros(int(DUR*SR)+SR, np.float32)
 for t, u in yer:
     x = u['y'][int(u['bas']*SR):int(u['son']*SR)].copy(); f = int(.012*SR); x[:f] *= np.linspace(0, 1, f); f = int(.05*SR); x[-f:] *= np.linspace(1, 0, f); a = int(t*SR); Y[a:a+len(x)] += x
 with wave.open(f'{C}/vo.wav', 'wb') as w_: w_.setnchannels(1); w_.setsampwidth(2); w_.setframerate(SR); w_.writeframes((Y.clip(-1, 1)*32767).astype(np.int16).tobytes())
-open('zaman.js', 'w').write('window.DUR='+str(DUR)+';window.CUES='+json.dumps(CUES)+';window.WORDS='+json.dumps(WORDS, ensure_ascii=False)+';window.SOZ='+json.dumps(SOZ, ensure_ascii=False)+';\n')
+open('zaman.js', 'w').write('window.DUR='+str(DUR)+';window.CUES='+json.dumps(CUES)+';window.WORDS='+json.dumps(WORDS, ensure_ascii=False)+';window.SOZ='+json.dumps(SOZ, ensure_ascii=False)+';window.AGIZ='+json.dumps(AGIZ)+';\n')
 for k, v in CUES.items(): print(f"{k} {v['s']:7.2f}–{v['e']:7.2f}  {SOZ[k]}")
 print('DUR', DUR, f'{int(DUR//60)}:{DUR%60:04.1f}')

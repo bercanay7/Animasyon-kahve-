@@ -19,3 +19,11 @@
 - Kara dolu kadın silueti "örtülü kadın" okunuyor; boşluk altındaki malzemeyle (masa örtüsü) doldurulur.
 - Göz kapağı düz kâğıt renginde bırakılınca göz akı sanılıyor; üstüne tarama gerekir.
 - Son render `tools/son_render.sh` ile 10 saniyelik parçalara bölünür; değişen parça silinip komut yeniden koşulur.
+
+**Karakter sesleri (23 Aralık; kız ve İzanami)**
+- Yeri seçen fikir: sesler yalnız anlatıcı "sesini ben kestim" dedikten sonra gelir. Neon: "anlatıcının söylemesi sahnenin bütün fikrini öldürürdü".
+- Yönergede `[whispering]` ve `[screaming]` uçları kötü çıktı: ilki dram, ikincisi dizi kavgası. Düz ve küçük duygu yönergesi (`shy, matter-of-fact`; `hoarse, ashamed, voice cracking`) puanı 6'dan 8,5'e, 5,5'ten 7'ye çıkardı.
+- Yetişkin sesi üç yarım ses inceltmek "sincap" oldu; doğal hâli daha iyi. Çocuk sesi tasarlatma isteğini ElevenLabs reddediyor.
+- Servisin sözcük zamanları 0,15 sn'ye kadar kayıyor. Ağız, sesin kendi zarfından oynatılır (`zaman.js` → `AGIZ`).
+- Karakter sesi `tools/ton.py` ile anlatıcının gürlüğüne, ton dengesine ve odasına getirilir; `secim.json` → `karakter` ve `basla` ile filmin geri kalanı kaymadan yerleşir.
+- Antigravity haftalık kotası burada doldu: son bağırış turu dinletilemedi. Neon hakları önce kararı değiştirecek sorulara harcanır.
