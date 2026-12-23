@@ -1,0 +1,142 @@
+"""Mine motoru: tek levhanın içinde gezen kamera, camda gezen ışık, parlayan altın, kesilmiş parçalar.
+Dünya birimi = Cleveland'ın tam boy dosyasının pikseli (4430 x 4661; resmin içi 700..3870 x 700..4075).
+Kare: BGR float32, 0..1. Bütün konumlar dünya biriminde; kam=(x,y,z): ekran ortasına gelen nokta ve 1080p'de birim başına piksel."""
+import cv2, numpy as np, os, json, math, functools
+from PIL import Image, ImageDraw, ImageFont
+cv2.setNumThreads(1)
+f32 = np.float32
+VERI = os.environ.get('TRUVA_VERI', '/tmp/claude-0/s/168265060195/scratchpad/truva')      # büyük dosyalar depoda değil
+H = int(os.environ.get('BOY', 1080)); W = H*16//9; S = H/1080
+yy, xx = np.mgrid[0:H, 0:W].astype(f32)
+uu, vv = (xx/W-.5)*2, (yy/H-.5)*2                     # -1..1 ekran koordinatı
+# ---------- eğriler
+def kis(x, a=0., b=1.): return a if x < a else b if x > b else x
+def sg(x, a, b):                                      # yumuşak geçiş 0..1
+    u = np.clip((x-a)/(b-a), 0, 1) if b != a else (np.asarray(x) >= a)*1.; return u*u*(3-2*u)
+def io(u): u = kis(u); return u*u*u*(u*(6*u-15)+10)
+def cik(u): u = kis(u); return 1-(1-u)**3               # hızlı başlar, yumuşak durur
+def gir(u): u = kis(u); return u**3
+def git(u, s=2.2): u = kis(u); return u**s/(u**s+(1-u)**s)      # göz sıçraması: ortada hızlı
+def yay(t, f=2.2, d=5.): return 0. if t < 0 else math.exp(-d*t)*math.sin(2*math.pi*f*t)       # tık sonrası titreme
+def kf(t, L, e=io):                                   # L: [(t, deger|tuple[, egri])]
+    if t <= L[0][0]: return L[0][1]
+    for a, b in zip(L, L[1:]):
+        if t <= b[0]:
+            u = (b[2] if len(b) > 2 else e)((t-a[0])/max(1e-6, b[0]-a[0])); p, q = a[1], b[1]
+            return tuple(x+(y-x)*u for x, y in zip(p, q)) if isinstance(p, tuple) else p+(q-p)*u
+    return L[-1][1]
+def yol(t, L, e=git):
+    """Kamera yolu: [(t, (x,y,z)[, egri])]. Zoom logaritmik gider; uzaklaşırken/yaklaşırken bakılan nokta kaymaz."""
+    if t <= L[0][0]: return L[0][1]
+    for a, b in zip(L, L[1:]):
+        if t <= b[0]:
+            u = (b[2] if len(b) > 2 else e)((t-a[0])/max(1e-6, b[0]-a[0])); (x0, y0, z0), (x1, y1, z1) = a[1], b[1]; z = z0*(z1/z0)**u; r = z1/z0
+            w = u if abs(r-1) < 1e-3 else (1-r**(-u))/(1-1/r)      # sabit noktalı zoom: konum 1/z ile doğrusal
+            return x0+(x1-x0)*w, y0+(y1-y0)*w, z
+    return L[-1][1]
+def gur(t, tohum=0, f=1.):                             # yumuşak gürültü -1..1
+    r = 0.
+    for k, (g, a) in enumerate(((1, .55), (2.13, .3), (4.7, .15))): r += a*math.sin(2*math.pi*(t*f*g*.37+tohum*1.7+k*2.1))*math.cos(2*math.pi*(t*f*g*.21+tohum*.9+k))
+    return r
+def el(t, g=1., tohum=0): return gur(t, tohum, .5)*g, gur(t, tohum+7, .43)*g      # elde kamera salınımı (dünya birimi/z ile bölünür)
+# ---------- levha: çok düzeyli, disk eşlemli
+class Levha:
+    """duzey: [(ölçek, x0, y0, renk.npy, ek.npy)] büyükten küçüğe; ek kanalları: altın, nx, ny (uint8)"""
+    def __init__(s, ad): s.ad = ad; j = json.load(open(f'{VERI}/duzey/{ad}.json')); s.d = [(q['olcek'], q['x0'], q['y0'], np.load(f"{VERI}/duzey/{q['renk']}", mmap_mode='r'), np.load(f"{VERI}/duzey/{q['ek']}", mmap_mode='r')) for q in j]
+    def sec(s, z, x0, y0, x1, y1):
+        ic = [q for q in s.d if q[1] <= x0+.5 and q[2] <= y0+.5 and x1-.5 <= q[1]+q[3].shape[1]/q[0] and y1-.5 <= q[2]+q[3].shape[0]/q[0]] or s.d[-1:]
+        u = [q for q in ic if q[0] >= z*.98]; return min(u, key=lambda q: q[0]) if u else max(ic, key=lambda q: q[0])
+    def ciz(s, kam, rot=0., ek=True, kenar=cv2.BORDER_REFLECT_101):
+        x, y, z = kam; z = z*S; c, n = math.cos(rot), math.sin(rot); hw, hh = W/2/z, H/2/z; r = abs(hw*c)+abs(hh*n), abs(hw*n)+abs(hh*c); k, ox, oy, A, B = s.sec(z, x-r[0], y-r[1], x+r[0], y+r[1])
+        a0, b0 = max(0, int((x-r[0]-ox)*k)-3), max(0, int((y-r[1]-oy)*k)-3); a1, b1 = min(A.shape[1], int((x+r[0]-ox)*k)+4), min(A.shape[0], int((y+r[1]-oy)*k)+4)
+        if a1-a0 < 2 or b1-b0 < 2: return np.zeros((H, W, 3), f32), np.zeros((H, W, 3), f32)+f32(.5)
+        q = z/k; adim = max(1, int(1/q)) if q < .5 else 1; P = np.ascontiguousarray(A[b0:b1:adim, a0:a1:adim]); m = q*adim
+        M = np.array([[m*c, -m*n, W/2-m/adim*((x-ox)*k-a0)*c+m/adim*((y-oy)*k-b0)*n], [m*n, m*c, H/2-m/adim*((x-ox)*k-a0)*n-m/adim*((y-oy)*k-b0)*c]], f32)
+        ip = cv2.INTER_CUBIC if m > 1.15 else cv2.INTER_LINEAR; F = cv2.warpAffine(P, M, (W, H), flags=ip, borderMode=kenar).astype(f32)*f32(1/255)
+        return F, (cv2.warpAffine(np.ascontiguousarray(B[b0:b1:adim, a0:a1:adim]), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=kenar).astype(f32)*f32(1/255) if ek else None)
+@functools.lru_cache(None)
+def levha(ad='levha'): return Levha(ad)
+# ---------- parça: kesilmiş figür (RGBA + altın/normal)
+class Parca:
+    """PNG (BGRA) + aynı adlı json: {"olcek":2,"x0":..,"y0":..,"mil":[x,y]}: x0,y0 levhadaki yeri (dünya birimi), mil: dönme noktası (dünya birimi)"""
+    def __init__(s, ad):
+        p = f'{KLASOR}/{ad}'; im = cv2.imread(p+'.png', cv2.IMREAD_UNCHANGED); j = json.load(open(p+'.json')) if os.path.exists(p+'.json') else {}
+        s.ad, s.k, s.x0, s.y0 = ad, j.get('olcek', 1), j.get('x0', 0), j.get('y0', 0); a = im[..., 3:4].astype(f32)/255; s.h, s.w = im.shape[:2]; s.mil = j.get('mil', [s.x0+s.w/s.k/2, s.y0+s.h/s.k/2]); s.j = j
+        s.d = []; R = np.dstack([im[..., :3].astype(f32)/255*a, a]); E = ekle_hesapla(im[..., :3]).astype(f32)/255; E = np.dstack([E*a, a])[..., :3]; k = s.k
+        while True:
+            s.d.append((k, R, E))
+            if min(R.shape[:2]) < 60: break
+            R = cv2.resize(R, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); E = cv2.resize(E, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); k = k*.5
+KLASOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parca')
+@functools.lru_cache(None)
+def parca(ad): return Parca(ad)
+def ekle_hesapla(im):
+    """altın maskesi ve ışık için yüzey eğimi (uint8 3 kanal)"""
+    q = im.astype(f32); hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); h, s, v = [hsv[..., i].astype(f32) for i in range(3)]
+    g = np.clip(1-np.abs(h-22)/11, 0, 1)*np.clip((s-45)/60, 0, 1)*np.clip((v-85)/85, 0, 1); L = q @ np.array([.114, .587, .299], f32); L = cv2.GaussianBlur(L, (0, 0), 1.1)
+    nx = cv2.Sobel(L, cv2.CV_32F, 1, 0, ksize=3)*.55; ny = cv2.Sobel(L, cv2.CV_32F, 0, 1, ksize=3)*.55
+    return np.dstack([g*255, np.clip(127.5+nx, 0, 255), np.clip(127.5+ny, 0, 255)]).astype(np.uint8)
+def matris(kam, x, y, sc=1., rot=0., sx=1., sy=1., ayna=False, egim=0.):
+    """parça pikselinden ekrana: (x,y) dünya noktası mile oturur"""
+    X, Y, z = kam; return (X, Y, z*S, x, y, sc, rot, sx*(-1 if ayna else 1), sy, egim)
+def koy(K, p, x=None, y=None, kam=None, sc=1., rot=0., sx=1., sy=1., ayna=False, a=1., ton=None, golge=0., gx=10, gy=14, gb=9, egim=0., bul=0., dolu=None, maske=None):
+    """K: (kare, ek). Parçayı mili (x,y)'ye gelecek biçimde koyar. golge: 0..1 düşen gölge. ton: BGR çarpanı. dolu: (BGR, oran) düz renge boyar. bul: bulanıklık px."""
+    if isinstance(p, str): p = parca(p)
+    F, E = K; x = p.mil[0] if x is None else x; y = p.mil[1] if y is None else y; X, Y, z = kam; z *= S; q = z*sc; d = p.d[0]
+    for c in p.d:
+        if c[0] >= q*.98: d = c
+    k, R, Ek = d; m = q/k; cs, sn = math.cos(rot), math.sin(rot); ax, ay = m*sx*(-1 if ayna else 1), m*sy; mx, my = (p.mil[0]-p.x0)*k, (p.mil[1]-p.y0)*k; tx, ty = (x-X)*z+W/2, (y-Y)*z+H/2
+    M = np.array([[ax*cs, -ay*sn+ay*egim*cs, 0], [ax*sn, ay*cs+ay*egim*sn, 0]], np.float64); M[:, 2] = (tx, ty)-M[:, :2] @ (mx, my)
+    h, w = R.shape[:2]; C = M[:, :2] @ np.array([[0, w, 0, w], [0, 0, h, h]], np.float64)+M[:, 2:]; pay = int(3*bul*S+4+(gb*3+max(abs(gx), abs(gy)))*S*(golge > 0)); x0, y0 = max(0, int(C[0].min())-pay), max(0, int(C[1].min())-pay); x1, y1 = min(W, int(C[0].max())+pay+1), min(H, int(C[1].max())+pay+1)
+    if x1-x0 < 2 or y1-y0 < 2 or a <= 0: return K
+    M[:, 2] -= (x0, y0); ip = cv2.INTER_CUBIC if m > 1.2 else cv2.INTER_LINEAR; r = cv2.warpAffine(R, M, (x1-x0, y1-y0), flags=ip); e = cv2.warpAffine(Ek, M, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR)
+    if bul > 0: r = cv2.GaussianBlur(r, (0, 0), bul*S)
+    al = np.clip(r[..., 3:4], 0, 1)*a; c = np.clip(r[..., :3], 0, 1)*a
+    if maske is not None: u = maske[y0:y1, x0:x1, None]; al = al*u; c = c*u
+    if ton is not None: c = c*np.asarray(ton, f32)
+    if dolu is not None: c = c*(1-dolu[1])+al*np.asarray(dolu[0], f32)*dolu[1]
+    f = F[y0:y1, x0:x1]
+    if golge > 0:
+        g = cv2.GaussianBlur(cv2.warpAffine(al[..., 0], np.array([[1, 0, gx*S], [0, 1, gy*S]], f32), (x1-x0, y1-y0)), (0, 0), gb*S)[..., None]; f *= 1-g*golge
+    f *= 1-al; f += c; E[y0:y1, x0:x1] = E[y0:y1, x0:x1]*(1-al)+e*a+(1-0)*0; return K
+# ---------- ışık ve bitiriş
+_g = np.random.default_rng(3); GREN = [cv2.GaussianBlur(_g.normal(size=(H+64, W+64)).astype(f32), (0, 0), .75*max(1, S))*1.6 for _ in range(6)]
+KEN = np.clip(1-(uu**2*.62+vv**2*.55)**1.35*.62, 0, 1)[..., None].astype(f32)
+def isikla(K, t, lx=0., ly=-.5, guc=1., altin=1., cam=.5, renk=(.42, .80, 1.), don=False):
+    """altın ve cam parlaması: ışık ekranın (lx,ly) noktasından gelir (-1..1), t ile yavaş gezer"""
+    F, E = K; lx = lx+.35*math.sin(t*.31); ly = ly+.12*math.sin(t*.23+1); dx, dy = (lx-uu)*1.25, (ly-vv)*.8; n = 1/np.sqrt(dx*dx+dy*dy+.55); nx, ny = (E[..., 1]-.5)*5.2, (E[..., 2]-.5)*5.2
+    sp = np.clip(.62*n+(nx*dx+ny*dy)*n*.75, 0, 1.6); sp = sp*sp; sp = sp*sp; g = E[..., 0]; F += (g*sp*1.25*altin*guc)[..., None]*np.array(renk, f32)
+    if cam > 0:                                      # camın üstünden geçen geniş, yumuşak yansıma
+        b = np.exp(-((uu*.86+vv*.5-lx*1.1+nx*.10)/.30)**2)*np.exp(-((vv-ly*.4)/1.5)**2); F += (b*.075*cam*guc)[..., None]*np.array((1., .93, .86), f32)
+    return K
+def parla(F, esik=.78, b=16, g=.5):                    # parlak yerlerden taşan ışık
+    k = cv2.resize(F, (W//4, H//4), interpolation=cv2.INTER_AREA); k = np.clip(k-esik, 0, None); k = cv2.GaussianBlur(k, (0, 0), b*S/4); F += cv2.resize(k, (W, H), interpolation=cv2.INTER_LINEAR)*g/(1-esik); return F
+def odak(F, cx=0., cy=0., r=.75, b=5., oran=1.):       # makro mercek: merkezin dışı yumuşar
+    k = cv2.GaussianBlur(cv2.resize(F, (W//2, H//2), interpolation=cv2.INTER_AREA), (0, 0), b*S/2); k = cv2.resize(k, (W, H), interpolation=cv2.INTER_LINEAR); m = (sg(np.sqrt(((uu-cx)*1.25)**2+((vv-cy)*.95)**2), r, r+.75)*oran)[..., None]; F *= 1-m; F += k*m; return F
+def ton(F, renk=(1, 1, 1), kont=1., doy=1., kar=0.):    # renk çarpanı, kontrast, doygunluk, karartma
+    if doy != 1.: L = (F @ np.array([.114, .587, .299], f32))[..., None]; F = L+(F-L)*doy
+    F = F*np.asarray(renk, f32)*(1-kar); return np.clip((F-.32)*kont+.32, 0, None) if kont != 1. else F
+def gece(F, g=1.):                                     # ay ışığı: lacivert, beyazlar gümüş
+    if g <= 0: return F
+    L = (F @ np.array([.20, .55, .25], f32))[..., None]; N = L*np.array((.98, .66, .44), f32)*.72+F*np.array((.20, .13, .09), f32); return F*(1-g)+N*g
+def bitir(F, i=0, ken=1., gren=.018, a=1.):
+    F = F*(1-ken+ken*KEN); g = GREN[i % 6]; ox, oy = (i*37) % 64, (i*53) % 64; F += (g[oy:oy+H, ox:ox+W]*gren)[..., None]*(.35+.65*np.sqrt(np.clip(F.mean(2, keepdims=True), 0, 1))); F = np.clip(F, 0, None); F = np.where(F > .82, .82+(1-np.exp(-(F-.82)/.18))*.18, F)
+    return np.clip(F*a*255+.5, 0, 255).astype(np.uint8)
+def kara(): return np.zeros((H, W, 3), f32), np.dstack([np.zeros((H, W), f32), np.full((H, W), .5, f32), np.full((H, W), .5, f32)])
+# ---------- beyaz şerit (levhadaki gibi)
+FT = {}
+def font(ad, b):
+    if (ad, b) not in FT: FT[ad, b] = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'font', ad+'.ttf'), b)
+    return FT[ad, b]
+@functools.lru_cache(200)
+def _serit(s, b, tohum):
+    f = font('serit', b*2); tw = f.getlength(s) if s else b*7; w, h = int(tw+b*2.6), int(b*3.3); im = np.zeros((h+b*3, w+b*3), np.uint8); r = np.random.default_rng(tohum); n = 24; X = np.linspace(b*1.2, w+b*1.2, n); d = b*.22*np.sin(np.linspace(.3, 3.6, n)+tohum); u = np.stack([X, b*1.5+d+r.normal(0, b*.02, n)], 1); a = np.stack([X[::-1], b*1.5+h-b*.2+d[::-1]+r.normal(0, b*.02, n)], 1); P = np.concatenate([u, a]).astype(np.int32)
+    cv2.fillPoly(im, [P], 255, cv2.LINE_AA); al = im.astype(f32)/255; L = Image.new('L', (im.shape[1], im.shape[0]), 0); ImageDraw.Draw(L).text((im.shape[1]/2, b*1.5+h*.47), s, font=f, fill=255, anchor='mm'); T = np.asarray(L).astype(f32)/255
+    mx = (np.arange(im.shape[1])[None]*np.ones((im.shape[0], 1))).astype(f32); T = cv2.remap(T, mx, (np.arange(im.shape[0])[:, None]*np.ones((1, im.shape[1]))-np.interp(np.arange(im.shape[1]), X, d)[None]).astype(f32), cv2.INTER_LINEAR)
+    k = cv2.GaussianBlur(al, (0, 0), b*.10); ic = np.clip((k-.55)*2.2, 0, 1); C = np.zeros((*im.shape, 3), f32)+np.array((.93, .95, .97), f32); C *= (.70+.30*ic)[..., None]; ku = cv2.morphologyEx(im, cv2.MORPH_GRADIENT, np.ones((max(3, b//9),)*2, np.uint8)).astype(f32)/255
+    C = C*(1-ku[..., None]*.75)+np.array((.10, .10, .16), f32)*ku[..., None]*.75; C = C*(1-T[..., None])+np.array((.07, .06, .12), f32)*T[..., None]; return np.dstack([C*al[..., None], al])
+def serit(F, s, x, y, b=44, ac=1., rot=0., a=1., tohum=0):
+    """beyaz ad şeridi; x,y ekran pikseli (1080p), ac 0..1 soldan açılır"""
+    if a <= 0 or ac <= 0: return F
+    r = _serit(s, int(b*S), tohum); h, w = r.shape[:2]; q = r if ac >= 1 else r*(1-sg(np.arange(w), w*(ac*1.12-.12), w*(ac*1.12)+1))[None, :, None].astype(f32); M = cv2.getRotationMatrix2D((w/2, h/2), math.degrees(-rot), 1); M[:, 2] += (x*S-w/2, y*S-h/2); q = cv2.warpAffine(q, M, (W, H), flags=cv2.INTER_LINEAR)
+    g = cv2.GaussianBlur(np.roll(q[..., 3], (int(7*S), int(5*S)), (0, 1)), (0, 0), 8*S)[..., None]; F *= 1-g*.5*a; F *= 1-q[..., 3:]*a; F += q[..., :3]*a; return F
