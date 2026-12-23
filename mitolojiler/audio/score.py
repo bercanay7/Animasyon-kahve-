@@ -71,7 +71,7 @@ def b_acilis():
 def b0():
     c = C_; a = c['A0']; pat(a+.36, .8, 58); zarfgur(a+.36, .3, 150, 1800, .20, sekil=lambda x: np.exp(-x*6)); kagit(a+.5, .08)
     arama(S('A11')-.2, c['tKes0']-.1, v=.26)
-    n = 7; [makas(t, .17+.02*(i % 2)) for i, t in enumerate(np.linspace(c['tKes0']+.12, c['tKes1']-.05, n))]; makas(c['tKes1']+.05, .30)
+    n = 7; [makas(t, .12+.015*(i % 2)) for i, t in enumerate(np.linspace(c['tKes0']+.12, c['tKes1']-.05, n))]; makas(c['tKes1']+.05, .30)
     vizz(c['tUc']+.1, c['tGir']-c['tUc'], .16, .3); gicir(c['tUc']+.55, .35, .06); pat(c['tGir'], .3, 90); tahta(c['tGir']+.5, .42)
     for t in np.arange(c['tGir']+.55, c['tKiz']-.05, .13): tahta(t, .20*rng.uniform(.6, 1), rng.uniform(120, 260), rng.uniform(-.4, .4))
     gicir(c['tKiz']-.02, .22, .07); vizz(c['tKiz'], .4, .14); kutu(c['tKiz']+.42, 'E5', .16); [kutu(c['tKiz']+.42+i*.09, m, .13) for i, m in enumerate(['A5', 'C#6', 'E6'], 1)]; tahta(c['tKiz']+1.65, .28)
