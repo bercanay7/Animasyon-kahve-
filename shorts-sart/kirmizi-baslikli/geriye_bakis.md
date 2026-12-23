@@ -12,3 +12,7 @@
 - `grain` yüzünden CRF 18 dosyalar 60–70 MB; yükleme için sorun değil.
 
 **Denetlenmeyen:** sesi kimse dinlemedi. Düzey ölçüldü, dengesi kulakla sınanmadı.
+
+**Taze gözün bulup düzelttirdikleri:** eski kitap sayfası üstünde altyazı okunmuyordu (arkasına koyu zemin); 1812 sayfasında bir sonraki masalın ("çocukların kasaplık oyunu") başlığı görünüyordu, karartıldı (yıl geçişinde bir an küçük boyda hâlâ görünüyor); Pandora yakın planı kapaktaki çıplak figüre giriyordu, anahtar deliğine indi; Medusa'da "saldırdı" gün batımı gibi okunuyordu, dalga artık yüzü örtüyor.
+
+**Zayıf kalan:** "Tuvaletim geldi"de erik ağacı ve düğüm; Külkedisi'nde yaklaşık 20 saniye Almanca sayfa; Bakma sesi kapalı izleyene hileyi anlatamıyor.
