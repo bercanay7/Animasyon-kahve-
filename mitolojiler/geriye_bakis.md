@@ -9,7 +9,9 @@
 - Düz renkli "clipart" ağız gravür dünyasını bozuyordu. Çözüm: ağzı da gerçek eserden üretmek (`tools/agiz_gravur.py`, Canova'nın Medusa'sı).
 - "İlk kez gülümsüyor" derken gülümseme görünmüyordu. Anlatıcının adını koyduğu duygu telefonda da görünmeli.
 - Güvercinlerin sözü yerine prensin sözünün altı çizilmişti. Yabancı dilde altı çizilen her satır yeniden okunur, yanına Türkçe şerit konur (`ceviri`).
-- Makas çocuğun boynuna doğru duruyordu; artık kâğıdın arkasından kesiyor, yüzden yalnız çizgi geçiyor.
+- Söz kesme makası çocuğun ağzından geçiyordu; Neon ve Carbon her turda bunu işaretledi. Çözüm yatay kesiği yumuşatmak değil, kesiği dikey yapıp yüzün önündeki boşluğa almaktı. Bir itiraz üç turda da geliyorsa süslenmez, fikir değiştirilir.
+- Ellerini manşona sokmuş kız küçük boyda hamile okunuyordu; pelerin manşonsuz yeniden kesildi.
+- Perde açılırken çıkan gürültü sifon sesi sanıldı; kumaş sesi alçak ve kısa tutulur.
 - Kapının ardında kırmızı perde vardı: kız "eve" değil karna dönüyordu. Bir nesne filmde anlam kazandıysa (kırmızı perde = karın) başka yerde süs olarak kullanılmaz.
 
 **Teknik tuzaklar**
