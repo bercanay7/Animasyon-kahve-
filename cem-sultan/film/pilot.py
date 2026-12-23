@@ -30,7 +30,7 @@ def dok(F, t, t0, t1, L, s=.36, ust=-80):
 # ── parçalar ──
 @once
 def cem_yuz():
-    p = blok(72, 840, 990, 1680, 1480, 3.0)
+    p = blok(72, 840, 930, 1720, 1640, 3.0)
     for q in ([(1251, 1304), (1260, 1303), (1269, 1310), (1270, 1326), (1263, 1331), (1255, 1322), (1250, 1312)], [(1301, 1323), (1312, 1319), (1319, 1322), (1320, 1331), (1312, 1339), (1302, 1337)]): cv2.fillPoly(p.ink, [np.array([p.yer(*z) for z in q]).astype(np.int32)], 0, cv2.LINE_AA)
     return p
 def cem_goz(bx, by, kap=0.):
@@ -92,7 +92,7 @@ def katir_yuru(F, X, Y, s, faz, a=1., altin=True, t=0.):
     if altin:
         for yy_, xx_, e, qq, pr, k in yigin(26, 1335, 2312, 105, 60, 8): v = M@np.array((*q.yer(xx_, yy_-34), 1), f32); koy(F, SIK, v[0], v[1], s*.42, rot=qq, sy=e, par=pr, golge=.3, off=(3, 4))
     return F
-TEPE = once(lambda: kes(48, [(490, 3160), (700, 3112), (860, 3084), (955, 3070), (1040, 3020), (1130, 2950), (1220, 2870), (1300, 2835), (1400, 2812), (1500, 2826), (1620, 2886), (1760, 2980), (1890, 3118), (1890, 3286), (490, 3286)], 1.6, 3)); TEPE2 = once(lambda: kes(43, [(1500, 3345), (1640, 3225), (1760, 3150), (1950, 3060), (2070, 2985), (2190, 2905), (2340, 2830), (2368, 2830), (2368, 3345)], 1.6, 3))
+TEPE = once(lambda: kes(48, [(490, 3160), (700, 3112), (860, 3084), (955, 3070), (1040, 3020), (1130, 2950), (1220, 2870), (1300, 2835), (1400, 2812), (1500, 2826), (1620, 2886), (1760, 2980), (1890, 3118), (1890, 3286), (490, 3286)], 1.6, 3, [[(1300, 3020), (1430, 3020), (1430, 3145), (1300, 3145)]])); TEPE2 = once(lambda: kes(43, [(1500, 3345), (1640, 3225), (1760, 3150), (1950, 3060), (2070, 2985), (2190, 2905), (2340, 2830), (2368, 2830), (2368, 3345)], 1.6, 3))
 
 @once
 def BULUT():
@@ -115,7 +115,7 @@ PL = []
 def plan(a, b):
     def d(f): PL.append((a, b, f)); return f
     return d
-t2, t3, t4, t5, t6, t7, t8, t9, t10, SON = CE('A01')+.42, C('A05')-.42, C('A08')-.25, C('B01')-.45, C('B03')-.3, C('B05')-.18, C('B06')-.3, C('B08')-.25, C('B09')-.3, CE('B10')+1.6
+t2, t3, t4, t5, t6, t7, t8, t9, t10, SON = CE('A01')+.42, C('A05')-.42, C('A08')-.25, C('B01')-.45, C('B03')-.3, C('B05')-.18, C('B06')-.3, C('B08')-.25, C('B09')-.3, C('B11')-.28
 PAR = [(-60, -9, -8), (240, .3, 1.5), (550, 2.5, 3.75), (1220, 3.7, 5.0), (1420, 1.2, 2.5), (1720, -9, -8)]
 @plan(0, t2)
 def p1(t):
@@ -205,7 +205,7 @@ def p7(t):
     S2 = zemin(t, 330); bas(S2, q, MT(q, 1960, 1960, 1440, 560, kf(t, [(tc, 1.75), (t8, 1.95, lambda u: u)]))); S2 = kaynat(S2, t+.2); isik(S2, 1440, 500, .5, .7); F = zemin(t); ikili(F, S1, S2, x); th = A('B05@bastırdı')+.05; u = (t-(th-.42))/.42
     if u > 0:
         y = lerp(-260, 770, u*u) if u < 1 else 770-90*abs(math.sin((t-th)*8.5))*math.exp(-(t-th)*4.5); don = math.cos((t-th)*13*math.exp(-max(0, t-th)*1.4)) if u > 1 else math.cos(u*11); koy(F, AKCE, 985, y, .58, sx=max(.06, abs(don)), par=.85+.35*abs(don), golge=.6, off=(16, 22))
-    yazi(F, 'BAYEZİD', 260, 960, 92, 'bebas', sg(t, tc+.45, tc+.65), serit=True); yazi(F, 'CEM', 1740, 960, 92, 'bebas', sg(t, tc+.6, tc+.8), serit=True); return F
+    yazi(F, 'BAYEZİD', 260, 820, 92, 'bebas', sg(t, tc+.45, tc+.65), serit=True); yazi(F, 'CEM', 1740, 820, 92, 'bebas', sg(t, tc+.6, tc+.8), serit=True); return F
 @plan(t8, t9)
 def p8(t):
     F = zemin(t, 150); d = DUVAR(); bas(F, d, MT(d, 1110, 635, 985-(t-t8)*9, 540, 2.95), a=.5); u = ou(sg(t, t8-.05, t8+1.0)); h = HATUN(); s = kf(t, [(t8, 4.0), (A('B07@yaşlı')-.2, 4.3), (t9, 5.0, lambda u: u)]); isik(F, 960, 480, .62, .75); bas(F, h, MT(h, 1062, 2600, lerp(-300, 1190, u), 1120+10*abs(math.sin(t*3.2))*(1-u), s, r=.02*(1-u)), golge=.55, off=(20, 18)); F = kaynat(F, t); kunye(F, t, A('B07@halası')-.1, t9-.05, 'Selçuk Hatun · Fatih’in halası'); return isik(F, 960, 500, .9, .5)
@@ -238,7 +238,7 @@ def p10(t):
     if tb <= t < tk: p = BAY(t); F = zemin(t, 90); bas(F, p, MT(p, 1478, 1575, 960, 560, kf(t, [(tb, 5.0), (tk, 5.7, lambda u: u)]))); F = kaynat(F, t); return isik(F, 960, 520, .55, .9)
     F = zemin(t, 90); p = B83(); z = kf(t, [(t10, 1.0), (SON, 1.10, lambda u: u)]); bas(F, p, MT(p, 1930, 1290, 960+(1380-960)*z, 540-30*z, 2.35*z), acil=sg(t, t10-.2, t10+.22)); h = HATUN(); u = ou(sg(t, t10-.1, t10+.7)); g = io(sg(t, ty+.15, ty+1.5)); bas(F, h, MT(h, 1062, 2600, 960-(960-285)*z-lerp(500, 0, u)-g*30, 1110, 3.0*z), golge=.5, off=(18, 16)); F = kaynat(F, t); isik(F, 1000, 470, .8, .7); u = sg(t, ty-.02, ty+.22)
     if u > 0: v = max(0, t-ty-.22); s = SUT[1]; Y = lerp(-H, 0, in2(u))-26*abs(math.sin(v*15))*math.exp(-v*8); koy(F, s, 900, H/2+Y, 1.03, golge=.7, off=(26, 12))
-    return F*(1-sg(t, SON-.55, SON-.08))
+    return F
 def kare(t):
     for a, b, f in PL:
         if a <= t < b: break
