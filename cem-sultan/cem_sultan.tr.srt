@@ -56,8 +56,8 @@ Cem'inkini yolda yakaladılar.
 
 14
 00:00:45,823 --> 00:00:51,363
-Bayezid İstanbul'da tahta oturdu,
-Cem Bursa'ya girip kendi adına para bastırdı.
+Bayezid İstanbul'da tahta oturdu, Cem
+Bursa'ya girip kendi adına para bastırdı.
 
 15
 00:00:51,863 --> 00:00:54,203
@@ -121,380 +121,380 @@ Bayezid diyordu ki: Taht bana yazılmış.
 Sen niye razı olmuyorsun?
 
 28
-00:01:42,523 --> 00:01:48,553
-Cem de diyordu ki: Sen gül döşeğinde gülerek
-yatarken, ben külün içinde yatıyorum.
+00:01:42,523 --> 00:01:46,093
+Cem de diyordu ki: Sen gül
+döşeğinde gülerek yatarken,
 
 29
+00:01:46,153 --> 00:01:48,553
+ben külün içinde yatıyorum.
+
+30
 00:01:48,653 --> 00:01:49,703
 Sebep ne?
 
-30
+31
 00:01:51,423 --> 00:01:53,863
 Cem denize kadar kaçtı.
 
-31
+32
 00:01:53,963 --> 00:01:56,493
 Arkasında ağabeyinin atlıları vardı.
 
-32
+33
 00:01:56,593 --> 00:01:59,070
 Çantamdaki o kâğıt daha yazılmamıştı.
 
-33
+34
 00:01:59,130 --> 00:02:01,500
 Beş ay sonra yazılacaktı.
 
-34
+35
 00:02:03,770 --> 00:02:06,490
 Denizin ötesindeki ada Rodos'tu.
 
-35
+36
 00:02:06,590 --> 00:02:11,350
 Orada şövalyeler oturuyordu,
 Fatih'in kuşatıp alamadığı adamlar.
 
-36
+37
 00:02:11,450 --> 00:02:15,450
 Cem onlardan söz istedi,
 onlar da yazılı verdiler.
 
-37
+38
 00:02:15,550 --> 00:02:20,790
 Kâğıtta, istediğin zaman gelir,
 istediğin zaman gidersin, diyordu.
 
-38
+39
 00:02:21,290 --> 00:02:25,610
 Cem'in kendi elçisi Süleyman,
 şövalyelerin yanından yeni dönmüştü.
 
-39
+40
 00:02:25,710 --> 00:02:28,590
 Binme, dedi, bunlar seni bırakmaz.
 
-40
+41
 00:02:29,470 --> 00:02:30,590
 Cem bindi.
 
-41
+42
 00:02:32,070 --> 00:02:37,590
 Akşam sofrada birinin bütün yemekleri
 önceden tattığını gördü ve nedenini sordu.
 
-42
+43
 00:02:37,690 --> 00:02:41,850
 Zehre karşı, dediler,
 kralların sofrasında böyle yapılır.
 
-43
+44
 00:02:41,950 --> 00:02:47,150
 Cem buna gerek olmadığını söyledi,
 önündekilerden alıp karıştırdı ve yedi.
 
-44
+45
 00:02:47,250 --> 00:02:50,490
 Bunu şövalyelerin kendi
 yazıcısı anlatıyor.
 
-45
+46
 00:02:50,990 --> 00:02:55,630
 Rodos'ta onu toplarla, sokaklara
 serilmiş çiçeklerle karşıladılar.
 
-46
+47
 00:02:55,730 --> 00:02:57,970
 Bir ay sonra da gemiye bindirdiler.
 
-47
+48
 00:02:58,070 --> 00:03:02,710
 Plana göre Fransa'dan Macaristan'a
 geçecek, oradan ülkesine dönecekti.
 
-48
+49
 00:03:02,810 --> 00:03:05,450
 Fransa'dan yedi yıl çıkamadı.
 
-49
+50
 00:03:07,370 --> 00:03:10,050
 7 Aralık 1482.
 
-50
+51
 00:03:10,150 --> 00:03:15,350
 Rodos'ta şövalyelerin başı ile
 Bayezid'in elçisi aynı masaya oturuyor.
 
-51
+52
 00:03:16,130 --> 00:03:17,730
 Anlaşma basit.
 
-52
+53
 00:03:17,830 --> 00:03:21,530
 Şövalyeler Cem'i bırakmayacak,
 padişah da her yıl,
 
-53
+54
 00:03:21,590 --> 00:03:25,110
 ağustosun birinde, kırk
 beş bin altın yollayacak.
 
-54
+55
 00:03:25,610 --> 00:03:29,290
 Padişah o günlerde
 İstanbul'da değil, Edirne'de.
 
-55
+56
 00:03:29,390 --> 00:03:32,230
 Çantamdaki mühürlü kâğıdı
 da oradan yolluyor.
 
-56
+57
 00:03:32,290 --> 00:03:35,130
 Onu İstanbul'a, bir paşaya götürüyorum.
 
-57
+58
 00:03:35,630 --> 00:03:37,510
 Paşa mührü kırıyor.
 
-58
+59
 00:03:37,610 --> 00:03:40,810
 Küçük Oğuz hâlâ o şehirde, sarayda.
 
-59
+60
 00:03:40,910 --> 00:03:45,950
 Kâğıtta şu yazıyor: Cem'in oğlunu
 boğdurasın, kimse de bilmesin.
 
-60
+61
 00:03:48,430 --> 00:03:51,150
 Üç ay geçmeden paşanın cevabı geldi.
 
-61
+62
 00:03:51,250 --> 00:03:53,570
 Çocuk hasta, iyileşmiyor.
 
-62
+63
 00:03:53,670 --> 00:03:55,550
 Ölürse nereye gömelim?
 
-63
+64
 00:03:57,830 --> 00:04:00,470
 Kardeşine para, yeğenine ölüm.
 
-64
+65
 00:04:00,570 --> 00:04:05,370
 Aradaki fark şuydu: Çocuk
 elinin altındaydı, Cem değildi.
 
-65
+66
 00:04:05,470 --> 00:04:10,670
 Bence Bayezid kardeşine kıyamadığı için
 ödemedi, ona yetişemediği için ödedi.
 
-66
+67
 00:04:11,850 --> 00:04:13,770
 Cem haberi gurbette aldı.
 
-67
+68
 00:04:13,870 --> 00:04:16,510
 Oğluna uzun bir ağıt yazdı.
 
-68
+69
 00:04:16,610 --> 00:04:21,970
 Oğuz Han'ımın tek bir kılını, diyordu,
 Karun'un hazinesine değişmezdim.
 
-69
+70
 00:04:23,450 --> 00:04:25,850
 Ben o sırada hazineyi taşıyordum.
 
-70
+71
 00:04:25,950 --> 00:04:28,990
 Rodos'ta sandıkları açtılar, saydılar.
 
-71
+72
 00:04:29,090 --> 00:04:31,890
 Bu kez içinde ne olduğunu biliyordum.
 
-72
+73
 00:04:31,990 --> 00:04:34,070
 Ne için olduğunu sormadım.
 
-73
+74
 00:04:35,970 --> 00:04:37,820
 Cem Rodos'ta değildi.
 
-74
+75
 00:04:37,920 --> 00:04:41,120
 Şövalyeler onu Fransa'da
 şatodan şatoya gezdiriyor,
 
-75
+76
 00:04:41,180 --> 00:04:45,580
 adamlarını yanından alıyordu,
 bir seferinde yirmi dokuzunu birden.
 
-76
+77
 00:04:45,680 --> 00:04:48,170
 Sonunda ona özel bir kule yaptılar.
 
-77
+78
 00:04:48,270 --> 00:04:53,690
 Yedi katlıydı, en üstte nöbetçiler
 vardı, Cem dördüncü katta oturuyordu.
 
-78
+79
 00:04:53,790 --> 00:04:57,480
 O kule bugün de duruyor,
 bugün de onun adıyla anılıyor.
 
-79
+80
 00:04:57,980 --> 00:05:00,610
 Dışarıda kalan adamlarından
 Hüseyin Bey kulenin
 
-80
+81
 00:05:00,670 --> 00:05:03,883
 anahtarını kopyalattı
 ve gizlice içeri soktu.
 
-81
+82
 00:05:03,943 --> 00:05:07,683
 Cem her zamanki gibi
 nöbetçilerle gezintiye çıkacak,
 
-82
+83
 00:05:07,743 --> 00:05:13,543
 adamları nöbetçilerin silahını kapacak,
 hep birlikte onları bekleyen atlara koşacaklardı.
 
-83
+84
 00:05:13,643 --> 00:05:16,063
 Kimseye söylememeye yemin ettiler.
 
-84
+85
 00:05:16,943 --> 00:05:20,093
 İçlerinden biri,
 nöbetçilerle içerken söyledi.
 
-85
+86
 00:05:21,573 --> 00:05:26,723
 Bir sabah Cem pencereden bakarken,
 aşağıdaki nöbetçi Sinan Bey'e el etti.
 
-86
+87
 00:05:26,823 --> 00:05:31,843
 Sinan Bey indi, onunla konuştu,
 sonra dört kat merdiveni geri çıktı.
 
-87
+88
 00:05:31,943 --> 00:05:34,583
 Cem'e planın öğrenildiğini o söyledi.
 
-88
+89
 00:05:35,813 --> 00:05:39,233
 O yıllarda Rodos'a bir para daha geldi.
 
-89
+90
 00:05:39,333 --> 00:05:42,863
 Cem'in annesi Kahire'deydi,
 oğlunu geri istiyordu.
 
-90
-00:05:42,963 --> 00:05:48,573
-Şövalyelerin başı bir gemi donatıp onu
-getireceğini söyledi, yirmi bin altın aldı.
-
 91
-00:05:48,673 --> 00:05:50,203
-Gemi hiç kalkmadı.
+00:05:42,963 --> 00:05:46,923
+Şövalyelerin başı bir gemi
+donatıp onu getireceğini söyledi,
 
 92
+00:05:46,983 --> 00:05:50,203
+yirmi bin altın aldı. Gemi hiç kalkmadı.
+
+93
 00:05:51,383 --> 00:05:55,833
 Ağabeyi, Cem tutulsun diye ödüyordu,
 annesi de bırakılsın diye.
 
-93
+94
 00:05:55,933 --> 00:05:58,663
 İki kese de aynı adamın kasasına girdi.
 
-94
+95
 00:06:00,723 --> 00:06:02,973
 Papa Cem'i yıllardır istiyordu.
 
-95
+96
 00:06:03,073 --> 00:06:08,643
 1489'da şövalyelerin başı onu verdi
 ve karşılığında kardinal oldu.
 
-96
+97
 00:06:08,743 --> 00:06:12,273
 Altının yolu da değişecekti,
 sıra Roma'daydı.
 
-97
+98
 00:06:12,773 --> 00:06:15,233
 Papanın huzuruna çıkan diz çökerdi.
 
-98
+99
 00:06:15,333 --> 00:06:17,383
 Cem'e bunu önceden anlattılar.
 
-99
+100
 00:06:17,483 --> 00:06:22,563
 Cem ayakta kaldı, sarığını çıkarmadı,
 yürüyüp papayı omzundan öptü.
 
-100
+101
 00:06:22,663 --> 00:06:28,403
 Papanın teşrifatçısı günlüğüne yazdı:
 Başını o kadar az eğdi ki, görmek zordu.
 
-101
+102
 00:06:28,520 --> 00:06:32,660
 Üç gün sonra papayla baş
 başa kaldığında annesini
 
-102
+103
 00:06:32,720 --> 00:06:36,060
 ve çocuklarını görmek
 istediğini söyledi ve ağladı.
 
-103
+104
 00:06:36,160 --> 00:06:38,698
 Osmanlı tarihçisine göre papa da ağladı.
 
-104
+105
 00:06:38,758 --> 00:06:40,478
 Ama bırakmadı.
 
-105
-00:06:41,758 --> 00:06:47,128
-O günlerde sarayda çalışan ressam Mantegna,
-bir mektubunda Cem'i alaya aldı.
-
 106
+00:06:41,758 --> 00:06:47,128
+O günlerde sarayda çalışan ressam
+Mantegna, bir mektubunda Cem'i alaya aldı.
+
+107
 00:06:47,228 --> 00:06:51,158
 Hiçbir şeyi yok, diyordu,
 ama büyük efendi havasında.
 
-107
+108
 00:06:51,258 --> 00:06:55,368
 Fil gibi yürüyor, günde beş
 kere yiyor, beş kere uyuyor.
 
-108
+109
 00:06:55,868 --> 00:06:58,039
 Ertesi yıl İstanbul'dan elçi geldi.
 
-109
-00:06:58,099 --> 00:07:00,999
-Papaya yılda kırk bin öneriyordu,
-
 110
-00:07:01,099 --> 00:07:04,529
-üç yılın parası da yanındaydı,
-yüz yirmi bin altın.
+00:06:58,099 --> 00:07:04,529
+Papaya yılda kırk bin öneriyordu, üç yılın
+parası da yanındaydı, yüz yirmi bin altın.
 
 111
 00:07:04,629 --> 00:07:07,469

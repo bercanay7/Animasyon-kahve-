@@ -8,7 +8,7 @@ Cem Sultan 13 Yıl Neden Esir Kaldı?
 (35 karakter. Yedek: "Padişah, Kardeşi Dönmesin Diye Para Ödedi")
 
 ## Kapak
-`kapak/kapak_A.jpg` · yazı: "ÇIKMASIN DİYE ÖDEDİ"
+`kapak/kapak_A.jpg` (bordo baskı, kullanıcının seçimi) · yazı: "ÇIKMASIN DİYE ÖDEDİ" · kapak testi için `kapak/kapak_B_bej.jpg`
 
 ## Açıklama (aynen yapıştır)
 ```
@@ -54,5 +54,5 @@ cem sultan, cem sultan kimdir, ikinci bayezid, fatih sultan mehmet, oğuz han, r
 3. **Çocuklara yönelik değil** · Kategori **Eğitim** · Dil **Türkçe**.
 4. Altyazı: **Dosya yükle → Zamanlamalı**, `cem_sultan.tr.srt`.
 5. "Otomatik bölümler" kapalı (bölümler açıklamada).
-6. Bitiş ekranı: son 8 saniyede, "SEBEP NE?" yazısının altına iki öğe.
+6. Bitiş ekranı: son 6 saniyede (10:47–10:53) kapı ve küçük pabuçlar var. İki öğeyi **üst köşelere** koy; ortadaki pabuçları ve altını örtme.
 7. Değiştirilmiş içerik sorusu: **Hayır** (gerçekçi yapay görüntü yok; anlatıcı sesi yapay ama gerçek bir kişiyi taklit etmiyor).

@@ -4,11 +4,11 @@ t = open('zaman.js').read(); C = json.loads(re.search(r'CUES=(\{.*?\});', t)[1])
 def sar(s, n=42):
     if len(s) <= n: return s
     w = s.split(); en = None
-    for i in range(1, len(w)): a, b = ' '.join(w[:i]), ' '.join(w[i:]); p = max(len(a), len(b))-(4 if a[-1] in ',;:' else 0); en = min(en or (1e9,), (p, a+'\n'+b))
+    for i in range(1, len(w)): a, b = ' '.join(w[:i]), ' '.join(w[i:]); p = max(len(a), len(b))-(4 if a[-1] in ',;:' else 0)+(100 if max(len(a), len(b)) > n else 0); en = min(en or (1e9,), (p, a+'\n'+b))
     return en[1]
 def parca(k):
     s = S[k]; q = [x for x in W if x['id'] == k]; w = s.split()
-    if len(s) <= 84: return [(C[k]['s'], C[k]['e'], s)]
+    if max(map(len, sar(s).split('\n'))) <= 42: return [(C[k]['s'], C[k]['e'], s)]
     en = min(range(2, len(w)-1), key=lambda i: abs(len(' '.join(w[:i]))-len(s)/2)-(18 if w[i-1][-1] in ',;:' else 0)); return [(C[k]['s'], q[en-1]['e'], ' '.join(w[:en])), (q[en]['s'], C[k]['e'], ' '.join(w[en:]))]
 P = [p for k in K for p in parca(k)]; B = []; i = 0
 while i < len(P):                                     # çok kısa komşu cümleler tek blokta (arada ≤ .7 sn varsa)
