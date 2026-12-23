@@ -24,10 +24,10 @@ video: ../cem/gonder/cem_sultan_youtube.mp4
 | srt_hiz | GEÇTİ | medyan 11.7 kar/sn |
 | srt_metin | GEÇTİ | SRT metni senaryo 'alt' ile birebir |
 | srt_ses | ATLANDI | timeline.js CUES yok: cümle zamanları bilinmiyor |
-| konusmasiz_ses | KALDI | kuyruk 10:45.7–10:52.4: anlatımın 5.3 dB altında (kuyruk < 8 dB altı kalır, < 11 uyarı: bitiş ekranında gürültü/uğultu mu, kulakla dinle) |
+| konusmasiz_ses | GEÇTİ | kuyruk 10:45.7–10:52.4: anlatımın 14.6 dB altında (kuyruk < 8 dB altı kalır, < 11 uyarı: bitiş ekranında gürültü/uğultu mu, kulakla dinle) |
 | kapak kapak_A.jpg | GEÇTİ | 1280×720 JPG, 0.31 MB |
 | kapak kapak_B_bej.jpg | GEÇTİ | 1280×720 JPG, 0.34 MB |
 | alt_bant | GEÇTİ | elle ölçüm: Ekran yazılarının orta çizgisi y ≤ 880; film/*.py içindeki yazi() çağrıları tarandı |
 
-**Sonuç: KALDI** · GEÇTİ 18 · KALDI 1 · UYARI 3 · ATLANDI 1 · SAPMA 1
+**Sonuç: GEÇTİ** · GEÇTİ 19 · UYARI 3 · ATLANDI 1 · SAPMA 1
 ATLANDI olanlar girdi verilince yeniden çalıştırılır; teslimden önce hepsi koşmuş olmalı.
