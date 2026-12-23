@@ -35,9 +35,9 @@ const PR = (() => {
   function kuzgun(R, x, y, w, o = {}) { const g2 = ((o.u ?? w) - w) * .62; ku(R, x, y + w * 34 * (o.s ?? .3), o, c => { const G = J.kuzgun_govde, og = G.orta;
     for (const [ad, y, r, bx, by, yn] of [['kuzgun_sol', 'sol', .06 + w * .5, 347, 88, -1], ['kuzgun_sag', 'sag', -.06 - w * .5, 305, 81, 1]]) { const p = fark(G[y], og); c.save(); c.translate(...p); eklem(c, ad, r, bx, by, yn, -yn * (g2 + .10 * w)); c.restore(); }
     parcaCiz(c, 'kuzgun_govde', og); }); }
-  const kirCiz = (c, w, ek) => { const G = J.kirlangic_govde, og = G.orta, p = fark(G.kok, og);
-    c.save(); c.translate(p[0] + 60, p[1] - 40); parcaCiz(c, 'kirlangic_arka' + ek, J.kirlangic_arka.kok, -w * .5); c.restore(); parcaCiz(c, 'kirlangic_govde' + ek, og); c.save(); c.translate(...p); parcaCiz(c, 'kirlangic_kanat' + ek, J.kirlangic_kanat.kok, .15 + (1 - w) * .4, 1, .75 + .25 * w); c.restore(); };
-  function kirlangic(R, x, y, w, o = {}) { ku(R, x, y, o, c => kirCiz(c, w, o.ek || '')); }
+  const kirCiz = (c, w, ek, K = 0) => { const G = J.kirlangic_govde, og = G.orta, p = fark(G.kok, og);
+    c.save(); c.translate(p[0] + 60, p[1] - 40); if (K < .6) parcaCiz(c, 'kirlangic_arka' + ek, J.kirlangic_arka.kok, -w * .5, 1, 1 - K); c.restore(); parcaCiz(c, 'kirlangic_govde' + ek, og); c.save(); c.translate(p[0] - 16 * K, p[1] + 34 * K); parcaCiz(c, 'kirlangic_kanat' + ek, J.kirlangic_kanat.kok, lerp(.15 + (1 - w) * .4, 1.5, K), lerp(1, .82, K), lerp(.75 + .25 * w, .42, K)); c.restore(); };   // K 1: konmuş, kanat gövdeye katlı
+  function kirlangic(R, x, y, w, o = {}) { ku(R, x, y, o, c => kirCiz(c, w, o.ek || '', o.katla || 0)); }
   // kırlangıç biçiminde boşluk: dolu kalıp (_iz) ve kesik kâğıt kenarı (_kenar)
   function izYap(w) { const a = makeCanvas(1700, 1700), x = a.getContext('2d'); x.translate(850, 950); kirCiz(x, w, ''); const b = makeCanvas(1700, 1700), y = b.getContext('2d'); for (let i = 0; i < 20; i++) y.drawImage(a, 9 * Math.cos(i / 20 * TAU), 9 * Math.sin(i / 20 * TAU)); y.globalCompositeOperation = 'source-in'; y.fillStyle = 'rgb(250,244,228)'; y.fillRect(0, 0, 1700, 1700); y.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 6; i++) y.drawImage(a, 0, 0);
     const k = makeCanvas(1700, 1700), z = k.getContext('2d'); for (let i = 0; i < 6; i++) z.drawImage(a, 0, 0); IM.kirlangic_iz = k; IM.kirlangic_kenar = b; J.kirlangic_iz = J.kirlangic_kenar = {}; }

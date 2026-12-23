@@ -160,8 +160,8 @@ def b6():
     k = c['tKir']; snap(k+.05, .40); tahta(k+.05, .16, 700); zarfgur(c['tYak']-.05, .5, 900, 6000, .22, sekil=lambda x: np.exp(-x*4)*np.minimum(1, x*30)); alev_(c['tYak'], P('G6'), .08); vizz(c['tGiris'], 1.4, .10, 0, 100, 700)
     drone(['D2', 'Eb2'], P('G5')-.2, P('G6')+.1, .24); hiss(P('G5'), P('G6'), .014, voices=4); [zarfgur(P('G5')+x, .08, 1200, 5000, .03, pan=rng.uniform(-.6, .6)) for x in np.sort(rng.uniform(0, 4, 26))]
     lute(S('G16'), 'D4', .2, pan=-.5); lute(S('G16')+.6, 'F4', .18, pan=-.5); lute(S('G16')+1.2, 'A3', .2, pan=-.5); vizz(S('G17')+.2, 1.0, .14, .4); pat(c['tOtr']+.22, .4, 95); riser(S('G18')-.02, .9, .22)
-    g = S('G18')-.05; quake(g, .42, 2.2); [timp(g+x, 'D2', v) for x, v in ((0, .5), (.5, .34), (1.0, .4))]; pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.34, att=.02, rel=.2, cutoff=2600, trem_=0) if False else pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.32, att=.02, rel=.2, cutoff=2600)
-    zarfgur(P('G8')+.05, .5, 200, 1200, .08); makas(W('G19', 'kestim')+.25, .34); pizz(Se('G20')+.2, 'A2', .25)
+    g = S('G18')-.05; quake(g, .42, 2.2); [timp(g+x, 'D2', v) for x, v in ((0, .5), (.5, .34), (1.0, .4))]; pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.34, att=.02, rel=.2, cutoff=2600, trem_=0) if False else pad(M('D3 Eb3 A3 Bb3 E4'), g, Se('G18')+.2, gain=.24, att=.02, rel=.2, cutoff=2200)
+    zarfgur(P('G8')+.05, .5, 200, 1200, .08); makas(W('G19', 'kestim')+.25, .34); kagit(W('G19', 'kestim')+.45, .10, .2, .5); pizz(Se('G20')+.2, 'A2', .25)
 def b7():
     c = C_; h, HD = c['tHat'], c['HD']
     for k in range(3): t = h+k*HD+.42; zarfgur(t, .34, 2500, 9000, .14, sekil=lambda x: x**1.2); makas(t+.33, .42); kutu(h+k*HD+.05, ['E5', 'C5', 'A4'][k], .12)
@@ -179,7 +179,7 @@ def b7():
     b = c['tB']; [adim(b+1.1+i*.24, .10*(1-i*.12), .1+.12*i) for i in range(6)]                       # parmak ucunda uzaklaşır
     t = c['tK1']; i = 0
     while t < S('H16')-.15: pizz(t, 'A2' if i % 4 == 0 else 'E2' if i % 4 == 2 else 'A2', .20+.012*i, t60=.4); tick(t+.24, .07, .5); t += .48; i += 1
-    pad(M('A2 Bb2'), c['tK1'], S('H16')-.05, gain=.10, att=3, rel=.05, cutoff=500); growl(c['tK1']+.3, 1.4, .07); ip_ger(c['tK1']+1.2, .22); [(ip_ger(x, .18), zarfgur(x+.1, .5, 1800, 7000, .12)) for x in (c['tK2']+.38, c['tK2']+1.08)]; growl(c['tK3']+.3, 1.5, .08, 38)
+    pad(M('A2 Bb2'), c['tK1'], S('H16')-.05, gain=.10, att=3, rel=.05, cutoff=500); growl(c['tK1']+.3, 1.4, .045); ip_ger(c['tK1']+1.2, .22); [(ip_ger(x, .18), zarfgur(x+.1, .5, 1800, 7000, .12)) for x in (c['tK2']+.38, c['tK2']+1.08)]; growl(c['tK3']+.3, 1.5, .05, 38)
     # koşu
     r = S('H16')-.05; e = c['tKap']; t = r; i = 0
     while t < e-.1:
@@ -188,7 +188,7 @@ def b7():
         t += .1525; i += 1
     a = r+.05
     while a < c['tCekis']: adim(a, .22, rng.uniform(-.1, .1)); a += 1/4.7
-    vizz(r, 2.4, .10, 0, 200, 1400); x = c['tCekis']; growl(x+.05, 1.4, .34); ip_ger(x+.2, .3); snap(x+.42, .2); zarfgur(x+.45, .9, 1500, 7000, .14, pan=-.5)
+    vizz(r, 2.4, .10, 0, 200, 1400); x = c['tCekis']; growl(x+.05, 1.4, .20); ip_ger(x+.2, .3); snap(x+.42, .2); zarfgur(x+.45, .9, 1500, 7000, .14, pan=-.5)
     a = P('H15')+.05
     while a < S('H18')-.3: adim(a, .16, -.4+.4*(a-P('H15'))/1.6); a += .217
     gicir(S('H17'), .4, .07); tahta(e+.16, .85, 105); pat(e+.16, .7, 60)
@@ -196,7 +196,7 @@ def b7():
     k = P('H16'); n = int(4.6*SR); tt = np.arange(n)/SR; y = sum(np.sin(2*np.pi*f*tt+.8*np.sin(tt*(1.1+i*.3)))*g for i, (f, g) in enumerate([(220, 1), (329.6, .7), (440, .5), (554.4, .45), (659.3, .3)])); place(FX, y*env_ar(n, SR, 1.6, 1.2), k+.2, gain=.055); kagit(W('H20', 'boşluk')-1.2, .12, 0, 1.2); birds(W('H20', 'boşluk'), DUR-1, .05, 1.1)
     drone(['A1'], P('H17'), S('H22')+.4, .12); ninni(S('H21')+.1, S('H22')-.1, b=.6, v=.06, adet=4)
     # son: ninni majör, tamamlanır
-    g = c['tGec']; vizz(g, 1.0, .16, 0, 200, 2600); d = c['tDal']; pad(M('A2 E3 A3 C#4 E4'), d-.4, DUR-.1, gain=.20, att=1.0, rel=2.6, cutoff=2300); ninni(d+.1, DUR, b=.42, v=.14, bas=10, maj=True); lute_arp_(d+.1, d+4.6, ['A2 E3 A3 C#4 E4', 'E2 B2 E3 G#3 B3', 'A2 E3 A3 C#4 E4'], .42, .17, 1.7); kanat(d+.35, d+1.75, 4.6, .10, -.7, 0, 600, 3200); zarfgur(d+1.75, .5, 1800, 7000, .07); [adim(d+.2+i*.26, .12*(1-i/16), .2+.04*i) for i in range(15)]
+    g = c['tGec']; vizz(g, 1.0, .08, 0, 200, 2000); d = c['tDal']; pad(M('A2 E3 A3 C#4 E4'), d-.4, DUR-.1, gain=.20, att=1.0, rel=2.6, cutoff=2300); ninni(d+.1, DUR, b=.42, v=.14, bas=10, maj=True); lute_arp_(d+.1, d+4.6, ['A2 E3 A3 C#4 E4', 'E2 B2 E3 G#3 B3', 'A2 E3 A3 C#4 E4'], .42, .17, 1.7); kanat(d+.35, d+1.75, 4.6, .10, -.7, 0, 600, 3200); zarfgur(d+1.75, .5, 1800, 7000, .07); [adim(d+.2+i*.26, .12*(1-i/16), .2+.04*i) for i in range(15)]
 def susku(n):                                        # makas müziği de keser; kuzgundan sonra ve "bir dakika"da gerçek sessizlik
     tg = np.arange(0, n/SR+.01, .005); g = np.ones(len(tg))
     def kes(a, b, dip=0., ini=.03, cik=.3):
