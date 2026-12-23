@@ -31,4 +31,22 @@ KEMER = [(700, 1419), (700, 1272), (703, 1262), (707, 1252), (713, 1240), (720, 
 def kapi():
     P = [d for d in levha('166r_z').d if d[0] == 4][0]; k, ox, oy, A = P[:4]; x0, y0, x1, y1 = 694, 1200, 830, 1419; S = np.asarray(A[int((y0-oy)*k):int((y1-oy)*k), int((x0-ox)*k):int((x1-ox)*k)]).copy(); h, w = S.shape[:2]; m = cokgen(h, w, KEMER, k, x0, y0, .15); yaz('sN_kapi', np.dstack([S, m]), k, x0, y0, (824, 1419))
     n = cv2.GaussianBlur(np.random.default_rng(4).normal(size=(h, w)).astype(f32), (0, 0), 9)*14; C = np.clip(np.dstack([np.full((h, w), v, f32) for v in (13, 9, 9)])+n[..., None], 2, 40).astype(np.uint8); yaz('sN_kemer', np.dstack([C, m]), k, x0, y0, (762, 1419))
-if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi'))]
+def oku(ad): return cv2.imread(f'{KLASOR}/{ad}.png', -1), json.load(open(f'{KLASOR}/{ad}.json'))
+def yen():
+    """l_el_surgu'nun yeşil yeni ayrı: sola kaydırılınca bilekteki izi örter, 0'da alttakiyle aynıdır (sağ ucu yumuşak biter)"""
+    im, j = oku('l_el_surgu'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]
+    P = [(105.6, 1.5), (118, -1), (150, 4), (185, 9), (215, 15), (262, 24), (262, 140), (225, 124), (190, 109), (158, 95), (128, 83), (110, 75), (98, 72), (88, 65), (87.6, 61.6), (95.2, 55), (102, 47.5), (106.8, 38), (109.6, 26), (109, 13)]
+    m = np.maximum(cokgen(h, w, P, k, x0, y0), np.maximum(cokgen(h, w, [(90, 9), (93, 1), (99, -3), (108, -3), (108, 13)], k, x0, y0), cokgen(h, w, [(95.5, 55), (88, 66), (80, 60), (78, 49)], k, x0, y0)))
+    X = np.arange(w)/k+x0; u = np.clip((258-X)/70, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*(u*u*(3-2*u))[None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_yen', q, k, a, b, (109, 26))
+def bekcibas():
+    im, j = oku('y_adam_1'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; m = cokgen(h, w, [(806, 955), (920, 950), (920, 1150), (770, 1150), (785, 1066), (797, 1052), (806, 1042), (806, 1000)], k, x0, y0); Y = np.arange(h)/k+y0; u = np.clip((1148-Y)/18, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*u[:, None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_bekci_bas', q, k, a, b, (846, 1060))
+def eller():
+    """Kassandra'nın elleri: aynı kadraj, aynı el; ip izi yok, giysi turkuaz ve lacivert"""
+    im, j = oku('l_sinon_eller_bos'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; C = im[..., :3].copy(); q = cv2.cvtColor(C, cv2.COLOR_BGR2HSV); H_, S_, V_ = [q[..., i].astype(int) for i in range(3)]
+    el = cokgen(h, w, [(1222, 2290), (1209, 2300), (1216, 2307), (1222, 2320), (1232, 2325), (1238, 2334), (1262, 2318), (1270, 2298), (1284, 2312), (1302, 2324), (1312, 2312), (1322, 2304), (1322, 2296), (1330, 2288), (1322, 2278), (1300, 2258), (1284, 2253), (1268, 2258), (1262, 2270), (1246, 2266), (1230, 2276)], k, x0, y0) > 127
+    kiz = el & (S_ > 46) & ((H_ < 26) | (H_ > 160)); kiz = cv2.dilate(kiz.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))) > 0; kiz &= el; kck = cv2.resize(C, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); km = cv2.resize(kiz.astype(np.uint8), (kck.shape[1], kck.shape[0]), interpolation=cv2.INTER_NEAREST); ip = cv2.resize(cv2.inpaint(kck, cv2.dilate(km, np.ones((3, 3), np.uint8)), 7, cv2.INPAINT_TELEA), (w, h), interpolation=cv2.INTER_CUBIC).astype(f32)
+    g = cv2.GaussianBlur(kiz.astype(f32), (0, 0), 2.5)[..., None]; n = cv2.GaussianBlur(np.random.default_rng(8).normal(size=(h, w)).astype(f32), (0, 0), 2.2)[..., None]*14; F = C.astype(f32)*(1-g)+(ip+n)*g
+    yes = (~el) & (H_ > 34) & (H_ < 90) & (S_ > 40); bor = (~el) & ((H_ > 150) | (H_ < 8)) & (S_ > 40) & (V_ < 140); yum = lambda m_: cv2.GaussianBlur(m_.astype(f32), (0, 0), 1.6)[..., None]; L = F @ np.array([.114, .587, .299], f32)
+    a = yum(yes); F = F*(1-a)+(L[..., None]*np.array((2.55, 1.62, .30), f32)+np.array((10, 5, 2), f32))*a; b = yum(bor); F = F*(1-b)+(L[..., None]*np.array((3.0, .95, .55), f32)+np.array((10, 3, 3), f32))*b
+    yaz('sN_eller', np.dstack([np.clip(F, 0, 255).astype(np.uint8), im[..., 3]]), k, x0, y0, j['mil'])
+if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'eller'))]

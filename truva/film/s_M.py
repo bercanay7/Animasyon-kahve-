@@ -58,8 +58,8 @@ def kam_(t):
     r = R; tam = lambda i, s=1.: (KUTU[i][0], KUTU[i][1], ZT*s); y = [(T0-.1, (1700, 2368, 3.4)), (tSen+.1, (1698, 2366, 3.9), io), (tBu-.35, (1698, 2366, 4.05), io), (tBu+.25, (2066, 2760, 5.2), git), (tDort, (2068, 2752, 5.7), io), (tSar, hepsi(6.3), io), (tSar+.52, tam(0), git)]
     y += [(r[0]['son']+.02, tam(0), io)]
     for i in (1, 2, 3): y += [(min(r[i]['s']+.02, r[i-1]['son']+.42), tam(i), git), (r[i]['son']+.02, tam(i), io)]
-    y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.12, (2002, 3040, 4.9), io)]
-    y += [(tM6+.5, (2010, 2760, 4.6), git), (tGem, (2012, 2752, 4.9), io), (tM7-.40, (2016, 2748, 5.5), io), (tM7+.02, (1730, 2400, 2.6), git), (tM8+.2, (1728, 2396, 2.75), io), (tGIR, (1712, 2376, 3.6), io), (tCIK-.02, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6)), (tSAV+.10, (2004, 2700, 4.2)), (tSAV+.50, (2004, 3040, 4.6), cik), (tN+1., (2002, 3044, 4.8), io)]
+    y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.42, (2002, 3042, 4.8), io), (tMAS, (1932, 3066, 70.), gir)]
+    y += [(tSON-.01, (1800, 2560, 2.0)), (tM7-.05, (1730, 2400, 2.6), cik), (tM8+.2, (1728, 2396, 2.75), io), (tGIR, (1712, 2376, 3.6), io), (tCIK-.02, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6)), (tSAV+.10, (2004, 2700, 4.2)), (tSAV+.50, (2004, 3040, 4.6), cik), (tN+1., (2002, 3044, 4.8), io)]
     x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); return x+a/z, y_+b/z, z
 def kapak_ac(t):                                       # kapak: üç parmak aralık; "kapatmadın"da bir parmak daha; sonunda açılmaya hazır
     a = A('M05@kapatmadın'); return .13+.15*O.vur(t, a, .5, .25, .12)+.05*float(sg(t, tM9, tN))
@@ -69,7 +69,16 @@ def sinon_kare(t):
     K = kara(); K[0][:] = np.array((.10, .045, .03), f32)*(1-.45*np.clip(uu**2*.5+vv**2*.6, 0, 1))[..., None]; u = cik((t-tCIK)/.75); boy = BOYP*(38.**(1-u))*(1+.035*sg(t, tCIK, tSAV)); gx, gy, _ = portre.yeri('sinon', 'goz', 960, 600, BOYP); k = boy/BOYP; ex, ey = 960+(gx-960)*u, 540+(gy-540)*u
     b = O.gec(t, [(tCIK, (0., 0.)), (tSAV-.10, (-.35, 1.))], .20, 0, .05); portre.sinon(K, ex-(gx-960)*k, ey-(gy-600)*k, boy, bakis=b, kirp=max(O.zarf(t, A('M09$')+.18, .06, .02, .10), .22*float(sg(t, tSAV-.1, tSAV+.1))), agiz=portre.soz_agzi(t, 'M09'), nefes=1.)
     F, E = K; isikla(K, t, kf(t, [(tCIK, .5), (tN, -.4)]), -.5, guc=1., altin=1.); F = parla(F, .84, 16, .34); return F*float(sg(t, tCIK-.02, tCIK+.12))
+tBen = A('M06@ben')-.10; tKac = A('M06@kaçtım'); tDUR = A('M06$')+.05; tDOK = tM7-1.95; tMAS = tM6-.06; tSON = tM7-.42             # altın masalın geri gelişi: karanlığa dal, sıra, kopan ip, gemiler, sessizlik
+def masal_kare(t):
+    """yalanın açığı: bir can istemişti, o can kaçtı; öyleyse gemiler nasıl gitti? Altın gemiler donar kalır, üç saniye kimse konuşmaz, sonra yaldız pul pul dökülür"""
+    import masal as MS; g = lambda a, s: kis((t-a)/s)
+    if t < tBen: k = MS.KAM['nefes']; k = (k[0]+30*g(tMAS, 2.6), k[1], 1.+.05*g(tMAS, 2.6)); K = MS.zemin(k, t); MS.dizi(K, k, t, g(tMAS, .55), kf(t, [(tMAS+.35, 205.), (A('M06@can')-.05, 1440.), (A('M06@can')+.30, 1712.)], git), 1., bas={'A': (.10, 1.)})
+    elif t < tGem-.12: k = MS.KAM['ip']; K = MS.zemin(k, t); MS.ip(K, k, t, 1., g(tBen, max(.15, tKac-tBen)), g(tKac, .5))
+    else: k = MS.KAM['yelken']; k = (k[0], k[1], 1.+.06*io(g(tGem, 4.5))); K = MS.zemin(k, t); MS.yelken(K, k, t, .30+.70*g(tGem-.12, .7), g(tGem, .9), .30*g(tGem+.1, 1.2), io(g(tDUR-.25, .35)), g(tDOK, 1.5) if t > tDOK else 0.)
+    F = isikla(K, t, -.2, -.6, guc=.6, altin=.8, cam=.8)[0]; F = parla(F, .72, 16, .42); gir_ = max(1-g(tBen-.0, .001)*0, 0); a = min(1., g(tMAS, .16)) if t < tBen else 1.; u = min(abs(t-tBen), abs(t-(tGem-.12))); F = F*(a*(.25+.75*sg(u, 0, .09)) if u < .09 else a); return F*(1-float(sg(t, tSON-.16, tSON)))
 def kare(t, don=None):
+    if tMAS <= t < tSON: return bitir(masal_kare(t), int(t*30))
     if tCIK-.02 <= t < tSAV+.10: F = sinon_kare(t); F = hareket(F, 0, -float(sg(t, tSAV-.02, tSAV+.12))*220, 1.); return bitir(F, int(t*30))
     k = kam_(t); x, y, z = k; dolu = any(q['s']+.02 < t < q['son']-.02 for q in R)
     K = L().ciz(k); F, E = K
@@ -85,4 +94,4 @@ def kare(t, don=None):
             g = math.exp(-3.2*(t-tDort-i*.17)) if t >= tDort+i*.17 else 0.; g += math.exp(-4*(t-A('M05')-i*.16)) if t >= A('M05')+i*.16 else 0.
             if g > .02: ex, ey = ek_(k, *KUTU[i]); isik_noktasi(F, ex/S, ey/S, 22*z, .34*g, (.65, .86, 1.))
     F = parla(F, .86, 14, .30) if not dolu else F; F = yolbul(F, kam_, t, 30, .5) if not dolu else F
-    F = F*(1-float(sg(t, tCIK-.16, tCIK-.03))) if tGIR < t < tCIK else F; return bitir(F, int(t*30), ken=1. if not dolu else .55)
+    F = F*(1-float(sg(t, tCIK-.16, tCIK-.03))) if tGIR < t < tCIK else F*(1-float(sg(t, tMAS-.12, tMAS-.01))) if tMAS-.2 < t < tMAS else F*float(sg(t, tSON, tSON+.14)) if tSON <= t < tSON+.2 else F; return bitir(F, int(t*30), ken=1. if not dolu else .55)

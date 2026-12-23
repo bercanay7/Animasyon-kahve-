@@ -95,7 +95,7 @@ def koy(K, p, x=None, y=None, kam=None, sc=1., rot=0., sx=1., sy=1., ayna=False,
     M[:, 2] -= (x0, y0); ip = cv2.INTER_CUBIC if m > 1.2 else cv2.INTER_LINEAR
     if kukla is None: r = cv2.warpAffine(R, M, (x1-x0, y1-y0), flags=ip); e = cv2.warpAffine(Ek, M, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR)
     else:                                            # kaba ızgarada katı bükme, ekrana tek örnekleme
-        kb, (gh, gw), adim = kaba_harita(h, w, P, Q, ek); T = M @ np.array([[adim[0], 0, -ek], [0, adim[1], -ek], [0, 0, 1]], np.float64); mp = cv2.warpAffine(kb, T, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); r = cv2.remap(R, mp[..., 0], mp[..., 1], ip, borderMode=cv2.BORDER_CONSTANT); e = cv2.remap(Ek, mp[..., 0], mp[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+        kb, (gh, gw), adim = kaba_harita(h, w, P, Q, ek); kat = max(1, min(24, int(math.ceil(max(adim)*m/9)))); kb, adim = incelt(kb, kat), (adim[0]/kat, adim[1]/kat); T = M @ np.array([[adim[0], 0, -ek], [0, adim[1], -ek], [0, 0, 1]], np.float64); mp = cv2.warpAffine(kb, T, (x1-x0, y1-y0), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); r = cv2.remap(R, mp[..., 0], mp[..., 1], ip, borderMode=cv2.BORDER_CONSTANT); e = cv2.remap(Ek, mp[..., 0], mp[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
     r = r.astype(f32)*f32(1/255); e = e.astype(f32)*f32(1/255)
     if bul > 0: r = cv2.GaussianBlur(r, (0, 0), bul*S); e = cv2.GaussianBlur(e, (0, 0), bul*S)
     al = r[..., 3:4]*a; c = r[..., :3]*a; e = e*a
@@ -106,6 +106,11 @@ def koy(K, p, x=None, y=None, kam=None, sc=1., rot=0., sx=1., sy=1., ayna=False,
     if golge > 0:
         g = cv2.GaussianBlur(cv2.warpAffine(al[..., 0], np.array([[1, 0, gx*S], [0, 1, gy*S]], f32), (x1-x0, y1-y0)), (0, 0), gb*S)[..., None]; f *= 1-g*golge
     f *= 1-al; f += c; E[y0:y1, x0:x1] = E[y0:y1, x0:x1]*(1-al)+e; return K
+def incelt(g, kat):
+    """kaba ızgarayı kayan noktayla inceltir. warpAffine ara değeri 1/32 hücre adımıyla okur: hücre ekranda büyükse kukla mozaik mozaik görünüyordu (kalabalık ekibi buldu)"""
+    if kat < 2: return g
+    def en(v, n, e): t = np.linspace(0, n-1, (n-1)*kat+1); i = np.minimum(t.astype(int), n-2); f = (t-i).astype(f32); f = f[:, None, None] if e == 0 else f[None, :, None]; return np.take(v, i, e)*(1-f)+np.take(v, i+1, e)*f
+    return en(en(g, g.shape[0], 0), g.shape[1], 1).astype(f32)
 def kaba_harita(h, w, p, q, ek, n=20, us=1.4):
     """hareketli en küçük kareler (katı): gidilen yerden kaynağa; kaba ızgara"""
     hh, ww = h+2*ek, w+2*ek; gh = max(4, int(round(n*hh/max(hh, ww)))+1); gw = max(4, int(round(n*ww/max(hh, ww)))+1); gy, gx = np.meshgrid(np.linspace(-ek, h+ek, gh), np.linspace(-ek, w+ek, gw), indexing='ij'); V = np.stack([gx, gy], -1).reshape(-1, 1, 2)

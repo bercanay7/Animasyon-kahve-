@@ -52,16 +52,18 @@ def yuz(K, ad, kam, bakis=None, kirp=0., agiz=None, kas=None, tek=None, bas_rot=
 def sarki(t, no=0, hiz=1., guc=1.):
     """şarkı söyleyen ağız: hece hece, her çocukta biraz ayrı"""
     u = t*hiz*2.35+no*.37; a = abs(math.sin(math.pi*u))**.7; b = .55+.45*math.sin(u*.71+no*1.9); return guc*max(.06, min(.85, a*(.30+.50*b)))
-def kisi(K, ad, kam, t, x=None, y=None, sc=1., rot=0., egil=0., bas=0., bas_rot=0., yuk=0., tohum=None, nefes=1., ayna=False, ziplama=0., ek=(), bakis=None, kirp=None, agiz=None, kas=None, tek=None, a=1., ton=None, golge=0., bul=0., **kw):
-    """oyun.kisi'nin yüzü de oynayanı. kirp=None: kendiliğinden doğal kırpar. Döner: (hx, hy, dönme) başın mili"""
+def kisi(K, ad, kam, t, x=None, y=None, sc=1., rot=0., egil=0., bas=0., bas_rot=0., yuk=0., tohum=None, nefes=1., ayna=False, ziplama=0., ek=(), bakis=None, kirp=None, agiz=None, kas=None, tek=None, a=1., ton=None, golge=0., bul=0., celenk=None, **kw):
+    """oyun.kisi'nin yüzü de oynayanı. celenk=(x,y): boyna geçmiş çelenk, parçanın kendi yerindeki boyun dibi (Kassandra için BOYUN_DIBI). kirp=None: kendiliğinden doğal kırpar. Döner: (hx, hy, dönme) başın mili"""
     p = parca(ad); th = O.hash_(ad) if tohum is None else tohum; X0, Y0 = p.mil; X = X0 if x is None else x; Y = (Y0 if y is None else y)-ziplama; s_ = -1 if ayna else 1; P, Q = O.omurga(p, t, egil*s_, bas*s_, nefes, th, yuk=yuk*s_, ek=ek); kirp = O.kirpma(t, th) if kirp is None else kirp; z = kam[2]*motor.S*sc; bk = None if bakis is None else (bakis[0]*s_, bakis[1]); ayri = O.var(ad+'_bas'); g = p if ayri else yuzlu(ad, z, bk, kirp, agiz, kas, tek)
     koy(K, g, X, Y, kam, sc=sc, rot=rot, ayna=ayna, a=a, ton=ton, golge=golge, bul=bul, kukla=(P, Q), **kw)
     if not ayri: return X, Y, rot
+    if celenk: cx, cy, ca = O.tasi(P, Q, *celenk); dx, dy = (cx-X0)*sc*s_, (cy-Y0)*sc; c, s = math.cos(rot), math.sin(rot); koy(K, 'c_celenk_on', X+dx*c-dy*s, Y+dx*s+dy*c, kam, sc=sc, rot=rot+ca*s_, a=a, ton=ton, golge=.35, gx=2, gy=5, gb=5)
     b = parca(ad+'_bas'); hx, hy, ha = O.tasi(P, Q, *b.mil); dx, dy = (hx-X0)*sc*s_, (hy-Y0)*sc; c, s = math.cos(rot), math.sin(rot); HX, HY = X+dx*c-dy*s, Y+dx*s+dy*c; r = rot+(-ha if ayna else ha)+bas_rot+nefes*.012*gur(t, th+5, .7)
     koy(K, yuzlu(ad+'_bas', z, bk, kirp, agiz, kas, tek), HX, HY, kam, sc=sc, rot=r, ayna=ayna, a=a, ton=ton, golge=golge*.6, bul=bul); return HX, HY, r
 # ---------------------------------------------------------------- Kassandra
+BOYUN_DIBI = (751, 1074)
 KASS = dict(kutu=(700, 984, 812, 1126), orta=(764, 1036))
-def kassandra(K, x=960, y=540, boy=760, bakis=(-.15, .05), kirp=0., agiz=0., kas=1., bas=0., rot=0., kam=None, ayna=False, el=False, **kw):
+def kassandra(K, x=960, y=540, boy=760, bakis=(-.15, .05), kirp=0., agiz=0., kas=1., bas=0., rot=0., kam=None, ayna=False, el=False, celenk=False, **kw):
     """yakın portre: x,y yüzün ortası (1080p ekran), boy: saç tepesinden göğse (px). kam verilirse levhadaki yerinde ve büyüklüğünde. bas: başın eğimi (radyan, + sağa)"""
     ad, B = 'c_kassandra', 'c_kassandra_bas'; mx, my = KASS['orta']; s_ = -1 if ayna else 1
     if kam is None: kam_, sc = (960., 540., 1.), boy/(KASS['kutu'][3]-KASS['kutu'][1])
@@ -71,7 +73,7 @@ def kassandra(K, x=960, y=540, boy=760, bakis=(-.15, .05), kirp=0., agiz=0., kas
         if kam is not None: return px, py
         u, v = (px-mx)*sc*s_, (py-my)*sc; return x+u*c-v*s, y+u*s+v*c
     r0 = rot if kam is None else 0.
-    for a_, r in ((ad, 0.), (B, bas*s_)): p = parca(a_); koy(K, p if a_ == ad else yuzlu(a_, kam_[2]*motor.S*sc, bk, kirp, agiz, kas), *Yer(*p.mil), kam_, sc=sc, rot=r0+r, ayna=ayna, **kw)
+    for a_, r in ((ad, 0.), (B, bas*s_)): p = parca(a_); koy(K, p if a_ == ad else yuzlu(a_, kam_[2]*motor.S*sc, bk, kirp, agiz, kas), *Yer(*p.mil), kam_, sc=sc, rot=r0+r, ayna=ayna, **kw); a_ == ad and celenk and koy(K, 'c_celenk_on', *Yer(*BOYUN_DIBI), kam_, sc=sc, rot=r0, golge=.35, gx=2, gy=5, gb=5)
     if el: p = parca('c_kassandra_el'); koy(K, p, *Yer(*p.mil), kam_, sc=sc, rot=r0, ayna=ayna, **kw)
     return K
 def kassandra_yuru(K, kam, t, x, y, sc=1., adim=1., yon=-1, bakis=(-.5, 0.), kirp=None, agiz=0., kas=1.2, savrul=1., itil=0., bas_rot=0., **kw):
@@ -108,10 +110,10 @@ def at(K, kam, x=None, y=None, sc=1., rot=0., bakis=None, kirp=0., bas=0., ac=AR
     yer = _ceviri('c_at_govde', x, y, sc, rot); koy(K, 'c_at_govde', x, y, kam, sc=sc, rot=rot, golge=golge, **kw); kapak(K, kam, ac, yer, gozler); b = parca('c_at_bas'); X, Y = yer(*b.mil); r = rot+bas; koy(K, yuzlu('c_at_bas', kam[2]*motor.S*sc, bakis, kirp), X, Y, kam, sc=sc, rot=r, **kw)
     if celenk > 0: c, s = math.cos(r)*sc, math.sin(r)*sc; p = parca('c_at_celenk'); dx, dy = p.mil[0]-b.mil[0], p.mil[1]-b.mil[1]; koy(K, p, X+dx*c-dy*s, Y+dx*s+dy*c, kam, sc=sc, rot=r+(0 if t is None else .02*gur(t, 3)), a=celenk, golge=.3, gx=2, gy=5, gb=5)
     return yer
-TEKER = {1: (321.5, 1356.5, 33., 51.), 2: (521.5, 1169., 25., 42.5), 3: (62., 1353., 31., 49.5)}
+TEKER = {1: (321.5, 1356.5, 33., 51., .35), 2: (521.5, 1169., 25., 42.5, 1.45), 3: (62., 1353., 31., 49.5, 2.5)}
 def teker(K, n, kam, aci=0., dx=0., dy=0., sc=1., rot=0.):
     """n. tekerlek (1 ön, 2 sağ arka, 3 sol). aci: dönme (radyan); basık görünümü bozulmadan döner"""
-    cx, cy, rx, ry = TEKER[n]; koy(K, f'c_teker_{n}_yan', cx+dx, cy+dy, kam, sc=sc, rot=rot); c, s = math.cos(aci), math.sin(aci); M = np.array([[rx/ry*c, -rx/ry*s], [s, c]]); f = math.atan2(M[1, 0], M[0, 0]); U = np.array([[math.cos(f), math.sin(f)], [-math.sin(f), math.cos(f)]]) @ M; return koy(K, f'c_teker_{n}', cx+dx, cy+dy, kam, sc=sc, rot=f+rot, sx=U[0, 0], sy=U[1, 1], egim=U[0, 1]/U[1, 1])
+    cx, cy, rx, ry, a0 = TEKER[n]; aci = aci+a0; koy(K, f'c_teker_{n}_yan', cx+dx, cy+dy, kam, sc=sc, rot=rot); c, s = math.cos(aci), math.sin(aci); M = np.array([[rx/ry*c, -rx/ry*s], [s, c]]); f = math.atan2(M[1, 0], M[0, 0]); U = np.array([[math.cos(f), math.sin(f)], [-math.sin(f), math.cos(f)]]) @ M; return koy(K, f'c_teker_{n}', cx+dx, cy+dy, kam, sc=sc, rot=f+rot, sx=U[0, 0], sy=U[1, 1], egim=U[0, 1]/U[1, 1])
 def araba(K, kam, yol=0., dx=0., dy=0., golge=.0, tekerler=True):
     """araba + dönen tekerlekler. yol: gidilen yol (birim, sağa +)"""
     m = parca('c_araba').mil; koy(K, 'c_araba', m[0]+dx, m[1]+dy, kam, golge=golge)
@@ -120,5 +122,12 @@ def araba(K, kam, yol=0., dx=0., dy=0., golge=.0, tekerler=True):
 def at_arabali(K, kam, t=0., dx=0., dy=0., yol=None, salla=0., **kw):
     """at arabanın üstünde. dx,dy: baskıdaki yerinden kayma; yol verilmezse dx. salla: öne/arkaya yaslanma (radyan; at() anahtarları geçer: bakis, kirp, bas, ac, gozler, celenk). Döner: at çeviricisi"""
     araba(K, kam, dx if yol is None else yol, dx, dy); m = parca('c_at_govde').mil; return at(K, kam, m[0]+dx, m[1]+dy, rot=salla, t=t, **kw)
+SIRA = ['c_kalabalik_arka', 'c_kalabalik_on', 'c_cocuk_10', 'c_cocuk_9', 'c_cocuk_8', 'c_cocuk_7', 'c_cocuk_6', 'c_cocuk_5', 'c_cocuk_4', 'c_cocuk_3', 'c_cocuk_2', 'c_cocuk_1']      # baskıdaki üst üste binme: arkadan öne
+def kalabalik(K, kam, t, sarki_=0., bakis=None, salla=1., dx=0., dy=0., haric=(), ayar=None):
+    """baskıdaki çocuk kalabalığı, herkes yerinde ve ayrı zamanda oynar. sarki_: 0..1 şarkının gücü; ayar: {'c_cocuk_4': dict(bakis=.., agiz=.., bas_rot=..)} kişiye özel"""
+    for j, ad in enumerate(SIRA):
+        if ad in haric: continue
+        m = parca(ad).mil; ev = 'kalabalik' in ad; tek = {y: dict(agiz=sarki(t, j*3+i, guc=sarki_)) for i, y in enumerate(YUZLU(ad))} if ev else None; w = dict(bakis=bakis, agiz=sarki(t, j, guc=sarki_) if sarki_ > 0 and not ev else (0. if sarki_ <= 0 else None), tek=tek if sarki_ > 0 else None, egil=salla*(.008 if ev else .030)*math.sin(t*2.1+j*1.7), bas_rot=0 if ev else salla*.055*math.sin(t*2.6+j*2.3), ziplama=0 if ev else salla*sarki_*2.2*abs(math.sin(t*4.2+j*1.1))); w.update((ayar or {}).get(ad, {})); kisi(K, ad, kam, t, m[0]+dx, m[1]+dy, **w)
+    return K
 IP_UCLARI = dict(boyun=(470, 800), boyun_arka=(404, 806), gogus=(484, 905), on_bacak=(417, 1101), oglanin_beli=(479, 1046), omuz_8=(572, 650))      # at/ip bağlantı noktaları (164v birimi); at oynarsa yer(...) ile çevir
 if __name__ == '__main__': pass

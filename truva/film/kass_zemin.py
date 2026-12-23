@@ -133,5 +133,12 @@ def ciz():
         if len(Q) >= 52: break
     for x, y, q in sorted(Q, key=lambda v: v[1]): C.tas(x, y, 17*q, 8.4*q, 6.5*q, r.normal(0, .5), r.random() < .3)
     for _ in range(46): x = r.uniform(530, 780); y = MOLOZ_TABAN(x)+r.uniform(4, 78); C.sil([(x-1.6, y-1.2), (x+1.6, y-1.2), (x+1.6, y+1.4), (x-1.6, y+1.4)]); C.bolge('z_kirinti', 'altin', [(x-1.6, y-1.), (x+1.2, y-1.4), (x+1.8, y+1.), (x-1., y+1.4)], None); C.cevre([(x-1.6, y-1.), (x+1.2, y-1.4), (x+1.8, y+1.), (x-1., y+1.4)], .8, titre=.2)
+    # ---- borazancıların ve TROYA şeridinin arkası: gök, çatı, kule
+    GOK = [(340, 0), (524.5, 0), (524.5, 161), (447, 161), (421, 214), (409, 230), (398, 217), (391, 200), (354, 202), (350, 178), (340, 150)]; gy = maske(GOK, *C.E.shape, 2) > 0; ust = m2.copy(); ust[262*2:] = False; ig = [i+1 for i, b in enumerate(C.B) if b['ad'] == 'gok0'][0]; ish = [i+1 for i, b in enumerate(C.B) if b['ad'] == 'sehir'][0]; C.E[ust] = ish; C.E[ust & gy] = ig; u4 = cv2.resize(ust.astype(np.uint8), (C.L.shape[1], C.L.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; T = np.full(C.L.shape, 255, np.uint8)
+    for P, w in (([(447, 161), (490, 161.4), (525, 161)], 3.2), ([(447, 161), (434, 188), (421, 214), (406, 238)], 2.6), ([(525, 66), (525.4, 120), (525, 160), (525.6, 200)], 3.6), ([(525, 67.5), (543, 67.5)], 2.6), ([(543, 68), (543, 79), (549, 79)], 2.), ([(404, 238), (430, 237.4), (456, 238)], 2.)): firca(T, P, w, (1, 1), n=80)
+    for i, x in enumerate(np.arange(452, 526, 6.4)): firca(T, [(x, 164), (x-13, 180), (x-25, 197)], [1.2, 1.5, .8], (.6, .2), n=40)
+    for i, x in enumerate(np.arange(424, 456, 6.4)): firca(T, [(x+16, 180), (x+4, 206), (x-6, 232)], [.9, 1.4, .7], (.3, .2), n=40)
+    for y in np.arange(84, 200, 5.4): firca(T, [(530, y), (556, y+.5), (592, y+.2)], [1.1, 1.3, 1.], (.7, .4), n=40)
+    C.L[u4] = T[u4]
     E = K.duzle(C.E.astype(np.int32), C.B, 1.2); E = np.where(m2 | (np.abs(C.E-E0) > 0), E, E0); cv2.imwrite(f'{CALIS}/cizgi4_z.png', C.L, [cv2.IMWRITE_PNG_COMPRESSION, 2]); np.save(f'{CALIS}/etiket_z.npy', E.astype(np.int16)); json.dump(C.B, open(f'{CALIS}/bolge_z.json', 'w')); print('zemin', len(C.B), 'bölge', say, 'öbek', len(Q), 'tuğla')
 if __name__ == '__main__': ciz()

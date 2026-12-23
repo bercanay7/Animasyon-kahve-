@@ -13,8 +13,8 @@ from motor import KLASOR
 from at_firca import iz
 cv2.setNumThreads(1)
 f32 = np.float32; R = lambda *q: np.array(q, f32)
-SIYAH = R(.035, .026, .034); ALTIN = R(.115, .36, .60)      # altın yüzeyin gölgedeki rengi; ışıklı altın rengi ic2.py'de
-MAVI, CAM, YESIL, BORDO, MOR = R(.62, .175, .075), R(.66, .47, .10), R(.15, .30, .085), R(.10, .055, .33), R(.36, .13, .22)
+SIYAH = R(.035, .026, .034); ALTIN = R(.050, .200, .400)      # altının altındaki koyu amber cam; ışıklı altın rengi ic2.py'de
+MAVI, CAM, YESIL, BORDO, MOR = R(.50, .115, .055), R(.52, .36, .075), R(.075, .19, .075), R(.075, .035, .24), R(.23, .085, .15)
 def ss(x, a, b): u = np.clip((x-a)/(b-a), 0, 1); return u*u*(3-2*u)
 def G(a, s): return cv2.GaussianBlur(a, (0, 0), float(s)) if s > .3 else a
 def yol(P, kapali=True, n=14):
@@ -57,10 +57,14 @@ class Tuval:
     def dilim(s, P, pay=0.):
         q = s.px(P); a, b = np.floor(q.min(0)-pay*s.k-2).astype(int), np.ceil(q.max(0)+pay*s.k+3).astype(int); x0, y0, x1, y1 = max(0, a[0]), max(0, a[1]), min(s.w, b[0]), min(s.h, b[1]); return (slice(y0, max(y0, y1)), slice(x0, max(x0, x1)))
     def maske(s, Q, sl): m = np.zeros((sl[0].stop-sl[0].start, sl[1].stop-sl[1].start), np.uint8); cv2.fillPoly(m, [np.round((s.px(Q)-(sl[1].start, sl[0].start))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return m.astype(f32)/255
-    def tara(s, sl, h, yon, ara, buk, titre=.10, sert=.15, faz=None, lif=None):
-        """taramanın üçgen dalgası; çizgiler yon (derece) boyunca akar, kabarıklıkla bükülür"""
-        X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n if lif is None else lif(X, Y); f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
-    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, lif=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None, solma=None, kesik=()):
+    def tara(s, sl, h, yon, ara, buk, titre=.10, sert=.15, faz=None, lif=None, tugla=0.):
+        """taramanın eşik haritası; çizgiler yon (derece) boyunca akar, kabarıklıkla bükülür. tugla>0: çizgi yerine levhadaki gibi sıra sıra kısa altın vuruş (değer: vuruşun boyu / satır aralığı); her vuruşun kendi eşiği var, ışık azaldıkça seyrelir"""
+        X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n if lif is None else lif(X, Y)
+        if tugla:
+            f = u/(ara*.92)+.8*titre*s.b2[sl]+.35*titre*s.b1[sl]; r = np.floor(f); H = lambda p, q: np.mod(np.sin(p*127.1+q*311.7+s.tohum)*43758.5453, 1.); w = v/(ara*.92*tugla)+.5*(r % 2)+.22*H(r, 3.)+.10*s.b2[sl]; k = np.floor(w); e = np.maximum(np.abs(f-r-.5)*2/.80, np.abs(w-k-.5)*2/.88); L = cv2.remap(LIF, np.mod(v*2.3, 512).astype(f32), np.mod(u*3.1, 512).astype(f32), cv2.INTER_LINEAR)
+            return np.clip(.06+.56*(.72*H(r, k)+.28*np.clip(.5+.35*s.b1[sl], 0, 1))+.36*np.clip((e-.52)/.48, 0, 1)**1.4+.045*L, 0, 1).astype(f32)
+        f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
+    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, lif=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None, solma=None, kesik=(), tugla=None, tane=None):
         """kapalı şekil. kab: yükseklik (birim); yar: verilirse kenar pahı bu kadar, içi düz; q: malzeme; kont: kontur kalınlığı; agir: konturun kalınlaştığı yön; golge: altındakine düşen gölge; egik: bütün yüzeyin ek eğimi (nx, ny); ic: yalnız bu maskenin içinde (tam boy); rol: yüksekliğe eklenen kabartma (tam boy, birim); solma(X, Y): 0..1 örtü çarpanı (parmak kökü avuçla kaynaşsın); kesik: [(x, y, r)] konturun silindiği yerler"""
         kab = float(kab); Q = yol(P) if len(P) < 60 else np.asarray(P, np.float64); pay = max(3*gr if golge else 0, 3*yumusak, 3); sl = s.dilim(Q, pay)
         if sl[0].stop-sl[0].start < 3 or sl[1].stop-sl[1].start < 3: return None
@@ -70,7 +74,7 @@ class Tuval:
         di = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/k; di = G(di, .8)
         if yar: u = np.clip(di/yar, 0, 1); h = kab*np.sqrt(np.clip(1-(1-u)**2, 0, 1)); h = G(h, yar*k*.12)
         else: d = kubbe(m, us); h = kab*d
-        h = h if rol is None else h+rol[sl]; nx, ny = egim(h, k); nx, ny = nx+egik[0], ny+egik[1]; T = s.tara(sl, h, yon, ara, buk, titre, sert, faz, lif); C = np.asarray(renk, f32)*(1+bulut*np.clip(s.b1[sl], -2, 2)+.45*bulut*np.clip(s.b2[sl], -2, 2))[..., None]
+        h = h if rol is None else h+rol[sl]; nx, ny = egim(h, k); nx, ny = nx+egik[0], ny+egik[1]; tugla = (2.4 if q >= .4 and faz is None else 0.) if tugla is None else tugla; T = s.tara(sl, h, yon, ara, buk, titre, sert, faz, lif, tugla); tn = (.22 if q >= .3 else .055) if tane is None else tane; X_, Y_ = s.X[sl], s.Y[sl]; C = np.asarray(renk, f32)*np.exp(bulut*np.clip(s.b1[sl], -2, 2)+tn*(.55*np.clip(yergur(X_, Y_, 4.2, 21), -2, 2)+.60*np.clip(yergur(X_, Y_, 1.5, 22), -2.2, 2.2)+.5*np.clip(s.b2[sl], -2, 2)))[..., None]
         kn = np.zeros_like(m)
         if kont:
             gx, gy_ = cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 1, 0)*k, cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 0, 1)*k; r = 1/np.maximum(np.hypot(gx, gy_), 1e-4); W = kont*np.clip(1-(gx*agir[0]+gy_*agir[1])*r, .35, 2.)*(1+.16*np.clip(s.b2[sl], -2, 2)); kn = np.clip((W-di)*k*.9+.5, 0, 1)

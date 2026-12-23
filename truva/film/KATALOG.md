@@ -195,6 +195,290 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - 178r'de CREVSA'nın C'si ve ASCANIVS'in sonu okunmuyor; o şeritlere yakın plan verme.
 - Bütün denetimi kendim yaptım; işi yapmamış bir göz henüz bakmadı.
 
+## levha: kalabalık ve temiz zemin
+
+**Zeminler**
+- `levha_z`: Levhanın insansız, atsız, mızraksız, gemisiz, PRIAMVS ve SVNON şeritsiz hâli; levha ile aynı koordinat, 4x'ten 0.06x'e piramit. Çerçeve ve kadife özgünle aynı (ölçüldü). TROIA şeridi ve kubbedeki altın heykel duruyor. — Resmin içi x 705-3713, y 702-4052. Deniz x 705-1960, ufuk y 1195-1235; kıyı çizgisi (705,1770) (1010,1864) (1205,1959) (1500,1846). Kaya x 1494-2062, tepesi 1780,1312. Büyük kapının açıklığı x 2592-2727 (y 1722'den aşağıda sağ sınır 2703), tepe y 1302, eşik y 1983; iyi kadraj (2600,1640,1.3). Sağ kulenin küçük kapısı x 3290-3440, y 2085-2440. TROIA şeridi x 2124-2404, y 710-784. Sağ kule x 2706-3712, dibi y 2440-2600. Figür için boş toprak x 720-3700, y 2000-4040. Ölçek: üst sıranın ayağı y 2530'da, boyu 740; alt sıranın ayağı y 3980'de, boyu 900-1000.
+- `levha_zg`: levha_z ile aynı, yalnız gemi yerinde — Gemi x 1166-1514, y 1286-1436, ortası 1340,1400. İki levha yalnız x 1156-1524, y 1198-1462 kutusunda ayrılır; aralarında geçişle gemi kaybolur.
+
+**Parçalar**
+- `l_kisi_01 + _bas`: Yaşlı, uzun sakallı, bordo başlık, lacivert yaka, yumruğu sıkılı — Baş mili 1683,1965. Sola yukarı bakar, göz 1654,1892. Belden kesik: önünde biri ya da kadraj kenarı olsun.
+- `l_kisi_02`: Orta yaşlı, kısa sakallı, yeşil kukuletalı — Yalnız baş ve boyun, arka sıra için. Sola öne bakar, gözler 1792,1864 ve 1817,1869.
+- `l_kisi_03 + _bas`: Genç çoban: altın bere, sarı saç, belinde boynuz — Tam boy, ayak mili 1976,2536, baş mili 1958,1896. Sola bakar, gözler 1894,1846 ve 1929,1845. İkinci ayağı birinciden kopya. Başını aynalama.
+- `l_kisi_04 + _bas`: Genç, bordo sivri şapka, sarı saç, eli göğsünde — Göğüsten kesik. Baş mili 2116,1936. Sağa aşağı bakar, gözler 2121,1856 ve 2157,1865.
+- `l_kisi_05 + _bas`: Genç silahlı: dilimli altın yaka, kılıç, kese — Ayak mili 2290,2561, baş mili 2258,1880. Sola bakar, göz 2196,1810. Sağ kolu omuzdan yok (levhada 07 örtüyor): sağına biri dursun.
+- `l_kisi_06`: Kel, altın sakallı yaşlı — Yalnız baş. Sağa aşağı bakar, gözler 2362,1793 ve 2392,1801.
+- `l_kisi_07 + _bas`: Genç, sarı kukuleta, yeşil kuşak — Tam boy, ayak mili 2492,2499, baş mili 2478,1848. Sola bakar, göz 2432,1769. Başı aynalanabilir.
+- `l_kisi_08 + _bas`: Yaşlı, uzun sakal, yeşil başlık, lacivert kaftan — Tam boy, ayak mili 2637,2528, baş mili 2646,1822. Sola bakar, gözler 2608,1794 ve 2582,1789. Sağ yanı (surun örttüğü yer) tamamlandı. Başı aynalanabilir.
+- `l_kisi_09 + _bas`: Orta yaşlı, sakallı, koyu başlık, turuncu yakalık, elleri kavuşuk — Tam boy, ayak mili 902,3820, baş mili 890,2852. Sağa yukarı bakar, gözler 929,2792 ve 959,2786. Çerçeveye binmesin diye özgün yerinden 48 birim sağda. Sol yanı, eteğinin ortası ve ikinci çizmesi tamamlandı: alt yarısını yakın plan yapma, başını aynalama.
+- `l_kisi_10 + _bas`: Tüysüz genç, bordo bere — Baş ve omuz. Baş mili 990,2808. Sağa yukarı bakar, göz 1027,2725.
+- `l_kisi_11 + _bas`: KADIN: lacivert başörtü, bordo giysi, kaygılı yüz — Göğüsten kesik, altı kemer gibi oyuk: önüne biri gelsin. Baş mili 1186,2840. Sağa yukarı bakar, gözler 1206,2757 ve 1237,2747. En iyi kadın yakın planı.
+- `l_kisi_12 + _bas`: Kel, sakallı, turkuaz yenli, avucu yukarı açık — Tam boy, ayak mili 995,3958, baş mili 1022,3092. Sağa yukarı bakar, göz 1046,3006. Başı aynalanabilir. Tek kolu uzanık: küçük boyda yalnız bırakma.
+- `l_kisi_13 + _bas`: Sırtı dönük, sarıklı, turuncu giysili, elleri arkada kenetli — Tam boy, ayak mili 1246,3989, baş mili 1216,3114. Yüzü yok.
+- `l_kisi_14 + _bas`: Sakallı, başı arkaya yatık — Yalnız baş, omuz ve el. Baş mili 1300,3116. Yukarı bakar, göz 1314,3034. Kafasının arkası 12'den tamamlandı: 13'ün arkasında kullan.
+- `l_kisi_15 + _bas`: Yaşlı, sakallı, sarıklı, kılıçlı — Tam boy, ayak mili 2261,3989, baş mili 2292,3122. Sağa bakar, göz 2364,3073. Başı aynalanabilir.
+- `l_kisi_16`: ÇOCUK, iri gözlü — Yalnız yüz (74x88 birim). Öne bakar, gözler 2429,3112 ve 2450,3112.
+- `l_kisi_17 + _bas`: Tüysüz genç: broşlu altın başlık, lacivert uzun giysi; kadın sanılabilir — Tam boy, ayak mili 2491,3916, baş mili 2512,3098. Sola bakar, göz 2469,3014. Sırtı, kaftanının yarısı ve ikinci ayağı tamamlandı. Başı aynalanabilir.
+- `l_kisi_18 + _bas`: Sarı sakallı, büyük altın pelerinli; grubun en gösterişlisi — Tam boy, ayak mili 2675,3983, baş mili 2738,3128. Sağa aşağı bakar, gözler 2766,3067 ve 2785,3091. En iyi yakın plan. Başı aynalanabilir.
+- `l_kisi_19`: KADIN: turuncu başlık, uzun saç — Baş ve omuz. Sağa aşağı bakar, gözler 2905,3093 ve 2934,3108. 18 ile 20'nin arkasında kullan.
+- `l_kisi_20 + _bas`: Tüysüz, tüylü broşlu başlık, eli konuşur gibi kalkık — Tam boy, ayak mili 2980,3980, baş mili 3052,3166. Sola bakar, göz 2990,3087. Sırtı, eteğinin sağı ve ikinci bacağı tamamlandı. Başı çok iyi aynalanır.
+- `l_kisi_21 + _bas`: Yaşlı, uzun altın sakal, yaprak desenli kaftan, elinde kese — Tam boy, ayak mili 3216,4004, baş mili 3245,3140. Sola bakar, göz 3181,3070. Gövdesinin sol kenarı 20'nin sırtının biçiminde: 20'nin ardında dursun. Başı aynalanabilir.
+- `l_kisi_22 + _bas`: Genç, sivri bordo külah — Baş ve boyun. Baş mili 3394,3152. Sola yukarı bakar, göz 3360,3066.
+- `l_kisi_23 + _bas`: Kıvırcık saçlı, sakallı, yarı arkadan, turuncu tünik — Tam boy, ayak mili 3554,3994, baş mili 3535,3108. Sola yukarı bakar, göz 3470,3045.
+- `x_kisi_01 + _bas`: ÇOCUK: sarı kıvırcık saç, bordo tünik, iki eli havada (ip çekmeye uygun) — 592 birim boy. Ayak mili 1330,3560, baş mili 1351,3073. Sağa yukarı bakar, gözler 1364,3015 ve 1390,3010. Kolları açık: küçük boyda yalnız bırakma.
+- `x_kisi_02 + _bas`: KADIN: beyaz sarık, lacivert uzun elbise — 842 boy. Ayak mili 1850,3560, baş mili 1900,2842. Sağa aşağı bakar, gözler 1938,2799 ve 1960,2811. Başını aynalama.
+- `x_kisi_03 + _bas`: Genç KADIN: beyaz sarık, sarı elbise, yeşil yen — 774 boy. Ayak mili 2260,3570, baş mili 2214,2918. Sola bakar, gözler 2191,2861 ve 2214,2874.
+- `x_kisi_04`: Oturmuş ağlayan KADIN: altın taç, uzun saç, mendil — 742 boy, tek parça. Mil 2700,3560. Sağa aşağı bakar, gözler 2711,2885 ve 2738,2902. Kaynakta Dido; tacı yüzünden Kassandra sanılmasın.
+- `x_kisi_05 + _bas`: Diz çökmüş KADIN: beyaz sarık, iki elini uzatıyor — 660 boy. Mil 3230,3560, baş mili 3188,3032. Sola aşağı bakar, göz 3120,2987. Başı en çok .10 radyan döner.
+- `x_kisi_06`: Delikanlı, sırtında turuncu yük — 748 boy, tek parça. Mil 1010,3500. Sola bakar, gözler 970,2821 ve 1002,2821. Ayakları yok: dibini tepe ya da insanla ört.
+- `x_kisi_07`: Genç, tüylü altın başlık, altın kumaş taşıyor — 818 boy, tek parça. Mil 1560,3500. Sağa aşağı bakar, gözler 1562,2884 ve 1598,2896. Ayakları yok.
+- `x_kisi_08`: Çok YAŞLI rahip: sivri altın külah, uzun ak sakal — 844 boy, tek parça. Mil 3560,3500. Sola aşağı bakar, gözler 3533,2825 ve 3572,2826. Külahı piskopos başlığı, uzanan kolu selam sanılabilir: Laokoon yapma, kalabalık arkasında kullan.
+- `x_kisi_09`: YAŞLI: beyaz sarık, ak sakal — Göğüsten kesik, 264 boy. Mil 3000,3150. Sağa bakar, gözler 3013,2962 ve 3044,2967.
+- `l_sopa_1, l_sopa_2, l_sopa_3, l_sopa_4`: Üç altın sopa ve bir gürz (4) — Miller tutma ucunda: 1772,1826 / 2036,1818 / 1932,2000 / 2310,1764. Ağır uçları yukarıda, 3 sağa yatık. Kişilerin elinde sopa yok, ayrıca konur.
+- `l_kemer, l_kemer_genis`: İstenen l_kapi: büyük şehir kapısının simsiyah açıklığı; genis olanı duvar yüzünü de açar — DİKKAT: l_kapi adı atın karın kapağında kullanılıyor (at_yap.py), bu yüzden adını l_kemer koydum. Kendi yerine oturur, mil 2660,1980. Doğrudan koyma, kapi.py ile kullan.
+- `l_parmaklik`: Kapının inip kalkan altın parmaklığı — Mil 2660,1548 (dişlerin ucu). Eşiğe inik y=1960, levhadaki hâli y=1400, kalkık y=1370. kapi.py kemerin içine kırpar.
+- `l_cicek_1 .. l_cicek_8`: 1 ve 3 beyaz çiçek; 2, 4, 7 mavi çiçek; 5, 6, 8 altın ot — Çiçeklerin mili ortada, otlarınki dipte. Boyları 76-262 birim.
+- `l_kaya_1, l_kaya_2`: Bütün kaya kümesi; öndeki tek kaya — Miller dipte: 1780,1920 ve 1650,1912. Boyları 568x618 ve 303x382.
+- `l_gemi`: Küçük gemi — 342x258, mil 1335,1405 (su çizgisi). Direk, halat ve flama levhada silinmişti, kodla çizildi. levha_z üstünde z 2.2'de denendi.
+
+**İşlevler**
+- ÖNCE BUNU YAP: film/kukla_ince.py. Her sahnenin başına `import kukla_ince` yaz. motor.py'deki koy(kukla=) yakın planda bütün canlı figürleri (oyun.kisi ile konan herkesi) yaklaşık 6 piksellik karelere bölüyor; bu satır düzeltiyor, figür başına yaklaşık 25 ms ekliyor. Ortak dosyaya dokunmadım. Kalıcı çözüm için ince_harita motor.py'ye alınabilir.
+- film/kapi.py: from kapi import kapi; kapi(K, kam, ac=0..1). 0 parmaklık inik, .95 levhadaki hâli, 1 kalkık. genis=True geniş açıklık, ic=işlev(K, maske) karanlığın içine çizer.
+- Kişi koymak: from oyun import *; kisi(K, 'l_kisi_18', kam, t, bas_rot=.1, bas_ayna=False, golge=.35). x,y verilmezse levhadaki yerine oturur, _bas kendiliğinden takılır. Bütün başlarda bas_rot en çok ±.16.
+- Özgün kalabalığı kurmak için arkadan öne sıra: üst 02 08 06 07 05 04 03 01; sol 11 10 14 09 13 12; sağ 16 17 22 19 15 23 21 20 18.
+- Göz, bakış, kimlik ve boy durumu dosyada da var: parca('l_kisi_18_bas').j['goz'], ['bakis'], ['kim'], ['boy'].
+- Üretim: film/kal_*.py (kal_veri.py çokgenler, kal_kisi.py kesim, kal_x.py Met figürleri, kal_parca.py kalanlar, kal_zemin.py ve kal_toprak.py zemin). Bir kişi yeniden kesilirse ardından kal_dikis.py, sonra kal_bilgi.py çalışmalı. Ara dosyalar VERI/kal (1,7 GB), yalnız zemini yeniden üretmek için gerekli.
+
+**Zayıf yerler (kadraja sokma ya da küçük tut)**
+- Zemin istendiği gibi yalnız kopya yama değil. Figürsüz özgün toprak çok az olduğu için toprağın tarama çizgilerini ve denizde kapanan yerlerin çizgilerini, özgünün aralığını, kalınlığını ve rengini ölçüp kodla çizdim. Tuğla, kaya, çiçek ve otlar özgün levhadan kopya.
+- Yaklaşık 200 süs, 26 özgün çiçek ve ottan döndürülerek çoğaltıldı. Geniş planda belli değil; z 1 dolayında dikkatli göz aynı uzun otu iki kez bulabilir.
+- Kapının iki yanındaki duvar (x 2040-2710, y 1660-1980) ve kayanın dibi (x 1500-2060, y 1740-1930) yama işi. z 2'ye kadar temiz, daha yakında tuğla tekrarı seçilir.
+- Met figürleri ana levhadan daha pürüzsüz, hafif çizgi film gibi duruyor. 06, 07 ve 08 düşük çözünürlüklü: z 1.6'yı geçme. Diğerlerinde sınır z 2.5. Ana levhanın kişileri z 3.4'e kadar denendi.
+- Başı aynalamak yalnız 07, 08, 12, 15, 17, 18, 20, 21, x_01 ve x_03'te temiz. 01, 03, 09, 14, x_02 ve x_05'te boyunda boşluk ya da artık görünüyor.
+- 02, 06, 10, 16, 19 ve 22 yalnız baş ya da omuz; 01, 04, 11 ve 14 yarım. Öne konamaz.
+- Kişileri tek tek ve kalabalık içinde durağan karelerde denetledim; hareket hâlinde video olarak izlemedim.
+
+## 156v (ekip raporu)
+
+# 156v (kumsal) bitti
+
+İki levha, geniş plan için çerçeveli hâlleri ve 40 kesik son hâliyle yazıldı. Kesikleri mor zeminde ve `156v_z` üstünde tek kare olarak gördüm. **Hareketi video olarak izlemedim, gerçek Cleveland levhasının üstünde de denemedim.**
+
+Koordinatlar 1x baskı pikseli; levha 1067 x 1404.
+- Kod: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film/`
+- Parçalar: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/parca/k_*`
+- Bütün mil, yüz, göz ve kutu sayıları: aynı klasörde `k_yuzler.json`
+
+## Nasıl çizilir
+- **Levha:** `from k_levha import ciz; K = ciz('156v_z', kam)`. `levha(...).ciz` kullanma: kadraj levhayı aşınca (z<1.80 ya da kenara yakın) kare bulanıklaşıyor. `k_levha` bunu çözer, kenarda gerçek yaldızlı çerçeve görünür.
+- **Göz:** `from k_goz import gozler, BIZ; gozler(K, 'k_truvali_4', kam, bakis=BIZ, kirp=0..1, x=, y=, sc=, rot=, kukla=)`. `koy()` ile verdiğin değerlerin aynısını ver. `bakis=None` özgün bakıştır. Ortak `goz()` bu yüzlerde yabancı duruyor.
+- **Koyma sırası, arkadan öne:** truvali 8, 9, 3, 4, 1, 2, 6, 7, 5; at; inen; merdiven; asker 3, 6, 8, 7, 2, 1, 4, 5. Örnek: `k_sahne.py`.
+- **Süre (1080p):** levha ve bütün figürler 0,43 sn.
+- **Bir planda `156v` ile parçalar arasında geçme.** Tamamlanan yerler ve kılıçlar farklı, figür sıçrar. Oynayacaksa ilk kareden `156v_z` + parça kullan.
+
+## Truvalılar
+Mil ayaktadır.
+
+| Parça | Mil | Yüz (x, y, en) | Bakış ve duruş |
+|---|---|---|---|
+| k_truvali_1 | 520,772 | 545,579,26 | sağa, profil |
+| k_truvali_2 | 588,764 | 610,571,29 | sırtı dönük, yüzü sağa yukarı; gözü oynamaz |
+| k_truvali_3 | 594,776 | 594,502,39 | kadın, sola aşağı (ata) |
+| k_truvali_4 | 650,762 | 672,496,37 | genç, sola aşağı; filmdeki "genç adam" değil |
+| k_truvali_5 | 735,790 | 682,566,22 | öne eğik, gözleri inik, oynamaz; eli sola uzanır |
+| k_truvali_6 | 772,752 | 737,569,26 | sarıklı, sakallı; sola aşağı |
+| k_truvali_7 | 808,780 | 793,575,41 | şapkalı yaşlı, değnekli; sola aşağı |
+| k_truvali_8 | 716,592 | 716,431,23 | kapı önünde, sağa |
+| k_truvali_9 | 760,592 | 734,432,20 | yüzü sola aşağı, kolu sağı gösterir |
+
+9'un kolu ayrı oynar: `k_truvali_9_govde` (760,590) ve `k_truvali_9_kol` (omuz 763,444).
+
+## Askerler
+
+| Parça | Mil | Yüz (x, y, en) | Bakış ve duruş |
+|---|---|---|---|
+| k_asker_1 | 735,1330 | yok, kapalı miğfer (baş 680,1032) | sola, merdiveni tutar |
+| k_asker_2 | 790,1330 | 760,1057,39 | sakallı, mızraklı; sola |
+| k_asker_3 | 886,1380 | yok, başı dönük (822,1015) | kılıcı havada, sağ yukarı |
+| k_asker_4 | 866,1400 | 798,1104,29 | sola yukarı |
+| k_asker_5 | 935,1385 | 932,1095,35 | kalkanlı, sola |
+| k_asker_6 | 980,1380 | 969,1043,43 | sola aşağı |
+| k_asker_7 | 1026,1390 | 1004,1088,35 | sola |
+| k_asker_8 | 1060,1160 | 1056,1060,24 | sola; yarım yüz, levha kenarında kesik |
+
+`k_inen` (560,930): kapaktan inen adam, sırtı dönük, yüzü yok.
+
+## At
+- **Üç hâli var, milleri 395,1395:** `k_at_acik` (kapak kalkık, içi simsiyah), `k_at_kapaksiz` (yalnız delik), `k_at_kapali` (benim eklediğim menteşe ve sürgüyle).
+- **Yüz:** 375,745, en 112. Gözler 345,712 (en 25) ve 405,717 (en 22). Bakış neredeyse bize, hafif aşağı.
+- **`k_kapak_acik`** (549,910, menteşe): `k_at_kapaksiz` üstüne `koy(..., sy=)`. sy=1 tam açık, .55 yarı açık; ikisine de baktım.
+- **Delik köşeleri:** 499,922 / 600,900 / 604,989 / 497,1004. Kapalı atta sürgü 597,947.
+
+## Ada, gemiler, çadırlar, ağaçlar
+
+| Parça | Mil | Not |
+|---|---|---|
+| k_ada | 160,560 | Tenedos, direklerle |
+| k_ada_kara | 160,560 | direksiz ada |
+| k_gemi_1..4 | 48,486 · 168,482 · 246,485 · 306,482 | direk ve gövde, tek tek |
+| k_direk | 170,484 | dört gemi bir arada |
+| k_ufuk_yama | kendi yeri | direklerin arkasındaki deniz ve dağ |
+| k_kiyi_agac / k_agac | 380,520 / 412,498 | kıyı ağaçları / tek ağaç |
+| k_cadir_1, 2, 3 | 868,862 · 1010,850 · 1015,640 | mavi, turkuaz, zeytin |
+| k_merdiven | 749,1404 | üst ucu 532,1003 |
+| k_serit_tenedos / k_serit_troia | 95,222 / 705,38 | ad şeritleri |
+
+**Gemileri oynatma sırası:** `k_ufuk_yama`, `k_gemi_1..4`, `k_ada_kara`, `k_kiyi_agac`. Yama konmazsa levhadaki direkler yerinde kalır.
+
+## Kamera yerleri
+Hepsini motorda çizip gördüm.
+
+| Yer | kam | Not |
+|---|---|---|
+| Bütün levha, çerçeveli | 533,702,.74 | |
+| Yalnız deniz (B→C başlangıcı) | 72,627,13.4 | dikey ek izleri seçiliyor, hızla geri çekil |
+| Deniz ve kıyı | 131,648,7.8 | yakın deniz x 0-262, y 577-718 |
+| Uzak deniz | 395,395,9 | |
+| Tenedos ve direkler (C01) | 165,400,5.9 | direk tepeleri y 297-340 |
+| Tenedos gece (K02) | 240,470,4.05 | `gece(F,.92)`, `isikla guc=.35`; gemileri +30, +44, +62, +76 kaydırdım |
+| Kapı | 708,425,6 | karanlık açıklık x 684-757, y 372-482; **parmaklık yok, sahne çizecek** |
+| Sur taşı (çentikler) | 880,395,13 | en boş yüz x 887-904, y 355-435 |
+| Kapıdan inen yol | 715,640,4.6 | |
+| Çadırlar | 890,700,5.5 | |
+| Boş kumsal | 533,1000,1.85 | |
+| Ön düzlük | 560,1225,3.1 | |
+| Truvalılar | 680,560,4.4 | |
+| At yüzü / kapak | 375,740,5.4 / 560,925,5 | |
+| Askerler | 800,1090,3.6 | |
+
+Altın çizgi için boş yerler: yol 640-800 x 500-780, orta düzlük 300-690 x 860-960, ön düzlük 350-1060 x 1190-1400, denizde 0-200 x 585-670. Yüzler z=7'de temiz; z=8 üstü yumuşar.
+
+## Zayıf yerler
+- **Tamamlanan gövdeler sade.** Baskıda gizli kalan etek, bacak ve gövdeleri ben çizdim. En çok `k_truvali_3`, `k_truvali_6`, `k_asker_3` ve `k_asker_6`'da belli; tek başına büyük gösterme.
+- **Levha kenarında kesik olanlar:**
+  - Atın ön toynakları ve `k_asker_4`'ün ayağı alttan kesik, yukarı taşıma.
+  - `k_asker_8`, `k_cadir_2` ve `k_cadir_3` sağdan kesik, sola taşıma.
+- **Eksikler:** `k_asker_7` parçasında levhadaki flamalı mızrak yok, `k_asker_8`'de el ve bacak yok.
+- **Gemi gövdeleri** adanın ve ağaçların arkasında kalıyor; "çıkış" yalnız ayrılan direklerle okunuyor. Gemiyi yakın denize koymayı denemedim.
+- **Kapak yarı açıkken** sol ucunda (487,900) küçük siyah bir kıymık kalıyor. Sağrıda tamamlanan tarama z>4'te fark edilir.
+- **Simge:** `k_asker_4`'ün kılıcı merdivenle X kuruyor (baskıda da öyle). Topuzlu ince kule (998,110) minare gibi okunabilir. İkisinde de oyalanma.
+- **`gozler`'i** yalnız `k_truvali_3`, `k_truvali_4` ve atta denedim. `ayna` hiç denenmedi.
+
+## Yorum ve kaynak
+- Yüzleri baskıyı izleyerek yeniden çizdim. `k_truvali_1`'in profili benim yorumum, baskıda ense görünüyor.
+- Haç gibi okunan iki çizgiyi sildim: soldaki kulenin tepesinden geçen gök çizgisi ve başörtüsündeki T kıvrımı.
+- Çizgi: Vergilius 1502, Heidelberg UB, Public Domain Mark. Gök, deniz, çiçek dokusu ve çerçeve: Cleveland 1974.40, CC0.
+
+## Dosyalar
+- **`boya.py boya 156v` ya da `temiz 156v` çalıştırma:** piramidin üstüne düz sürümü yazar. Bu levha `k_mine.py` ile boyandı.
+- Ara `.npy` dosyalarımı ve önbellekleri sildim, piramitler duruyor. Yeniden boyama adımları `k_boya.py`'nin başında yazılı.
+- Ortak dosyalara dokunmadım, commit yapmadım.
+
+
+## 162v (ekip raporu)
+
+162v seti bitti: 4 levha, 53 kesik, yılan motoru ve örnek sahneler yazıldı. Commit yapmadım. Baktığım kareler 540p durağan karelerdi; 1080p hızını ve akan görüntüyü (titreme) denetlemedim.
+
+**SYNON şeridi:** 162v, 162v_z ve 162v_b'de yakından baktım. Bant da yazı da yok, yerinde çalı sürüyor. Priamos'un yanındaki genç (`y_genc`) profilden sola bakıyor, bize değil.
+
+Klasör: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film`. Çalışan örnek çağrılar: `y_ornek.py` (`deniz, yuz, sunak, dolan, laokoon, fisilti`). Deneme: `BOY=540 python y_ornek.py dolan 1.4 3 -o x.jpg`
+
+## Levhalar
+162v'ler 1069x1405 birim, hepsi 4x.
+- **`162v`**: tam levha, yılanlı.
+- **`162v_z`**: tarifteki zemin. Kalabalık, Priamos'un çevresi, sunak, alev ve boğa duruyor. Laokoon, oğullar, yılanlar, kadın, at, üç adam ve LOOCOON şeridi silindi.
+- **`162v_b`**: hiç figür yok (kapıdaki iki küçük figür hariç), kapıdan aşağı altın yol iner. Yılan sahnesinin asıl zemini. PRIAMVS şeridi de yok.
+- **`y_deniz`**: 800x450. Su düzeyinden çarşaf deniz, ufuk y=150, Tenedos x 430..690, su y 152..450. İmza an için.
+
+**Kamera kuralı:** pencere levhanın dışına taşarsa motor en kaba düzeye düşer, zemin bulanır ve aynalanır. kam x ≥ 960/z ve ≤ 1069-960/z olmalı; y için 540/z.
+
+**Yerler (162v_b):**
+- Sunak: üstü y 456, x 138..298, tabanı y 556. Alev x 88..364, y 285..479.
+- Deniz: x 0..470, y 236..515. Gemi (52,290).
+- Kapı: ortası (708,410), eşik (708,505).
+- `162v` ve `162v_z`'de şeritler: TROIA (938,42), PRIAMVS (775,495).
+
+## Yılanlar (`yilan.py`)
+Gövdenin kesiği yok: `yilan()` verdiğin noktalardan çizer, yani **bükme noktaları P'nin kendisidir** (baştan kuyruğa, dünya birimi). Başlar kesik; mil (0,0) boyun eklemi, 10 birim = boynun yarı eni, ölçek = en/10.
+- **Yandan baş** (sağa bakar): `y_yilan_ust`, `y_yilan_cene`, `y_yilan_dil`. Göz (13.4,-3), burun ucu (43,1), çene menteşesi (7.5,6.2).
+- **Önden baş:** `y_yilan_on_ust`, `y_yilan_on_cene`. Gözler (±6.8,-2.2), ağız (0,9).
+
+```
+import yilan as Y
+Y.kabarti(K,x,y,kam,r=46,g=1,t=t)                          # suyun altından gelen tümsek; g→0 sönen halkalar
+Y.yukselen(K,x,su_y,kam,t,en=21,yuk=0..1.2,agiz=.5,dil=1)  # imza an: dikine yükselir, bize bakar; baş suyun yuk*7*en üstünde
+P,bat = Y.yuzen(YOL,h,L,A=30,dalga=190,t=t); Y.yilan(K,P,kam,t,en,bat=bat)   # kıvrımlar görünüp kaybolur
+C,d = Y.sarma((x,ayak_y),(x,omuz_y),r=33,tur=2.2,faz=.15)  # figüre dolanan yol + derinlik
+P,dd = Y.yol_uzerinde(YOL,h,L,D)                           # h büyüdükçe yılan ilerler
+Y.yilan(K,P,kam,t,en,derin=dd,hangi='arka',ton=(.62,.62,.66)); koy(figür); Y.yilan(...,derin=dd,hangi='on')
+Y.bas(...) / Y.bas_on(...)                                 # yalnız baş
+```
+- Renk `'yesil'` ya da `'mavi'`. Boyut için: oğullar sc .58 iken en 7.4, Laokoon sc .80 iken en 11.5.
+- Yerdeki yolun son noktası sarmalın başladığı kenara dışarıdan varmalı, kenarı geçip geri dönmemeli; yoksa gövde kırılır.
+- `h ≥ L` ile başla, yoksa kuyruk yolun gerisine düz uzar.
+
+## Figürler
+Mil ayakta. Yerleşik göz ve yüz noktası: `X+(gx-milx)*sc`, `Y+(gy-mily)*sc`; `ayna`'da x farkının işareti döner. Göz: (x, y, en).
+
+| Parça | Mil | Bakış | Yüz merkezi, en | Gözler | Bükme noktaları |
+|---|---|---|---|---|---|
+| `y_laokoon` | 92,700 | bize | 78,483 en 38 | (72,478,9.4) (87,479,7.6) | boyun 78,520 · bel 95,575 · sağ omuz 120,520 · el 40,548 |
+| `y_laokoon_bas`, `y_laokoon_govde` | 78,520 · 92,700 | | | | baş ayrı: gövde mili + (-14,-180)*sc |
+| `y_ogul1_ayakta`, `y_ogul2_ayakta` (turkuaz, zeytin) | -4,582 | bize | -12,291 en 36 | (-23,286,9.4) (-8,286,9.4) | boyun -20,312 · bel -6,408 · dizler -21,532 ve 12,532 |
+| `y_ogul1_govde`, `y_ogul2_govde` + `y_ogul1_kol`, `y_ogul2_kol` | -4,582 · kol 256,584 | | aynı | aynı | omuz: gövde mili + (24,-250)*sc, kol rot .23; el 272,660 |
+| `y_ogul1` (yatan) | 244,590 | bize | 287,574 en 39 | (292,563) (292,578) | |
+| `y_ogul2` (yüzükoyun) | 98,780 | yüzü yok | | | |
+| `y_kadin` (kaçan) | 318,905 | sola, bize | 332,664 en 39 | (322,666,8.6) (341,661,10.4) | boyun 334,700 · bel 320,755 |
+| `y_priamos` | 792,944 | bize | 803,618 en 46 | (795,611,11) (815,612,9) | boyun 802,690 |
+| `y_genc` | 944,954 | sola | 928,644 en 34 | (926,637,11.5) | boyun 935,675 |
+| `y_muhafiz` | 862,912 | sola | 888,617 en 31 | (888,609,10) | |
+| `y_adam_1` | 845,1394 | sağa | 868,1013 en 34 | (865,1006,8.8) | boyun 850,1045 |
+| `y_adam_2` | 980,1394 | arkadan | yok | | uzanan el 920,1047 |
+| `y_at` | 520,1392 | bize | baş 435,750 | (417,724,18.5) (475,727,14) | boyun 400,860 |
+
+**Kalabalık ve kaçanlar:** `y_seyirci_1..10`. Fısıldaşan yüzler `y_bas_N`: 14x büst, aynı koordinat, mil göğüste.
+
+| N | Boy mili | Büst mili | Bakış | Yüz merkezi, en | Göz |
+|---|---|---|---|---|---|
+| 1 | 556,660 | 560,560 | sağa | 582,499 en 33 | (581,493,8.6) |
+| 2 | 540,740 | 538,610 | sağa | 536,567 en 29 | (533,566,11) |
+| 3 | 486,800 | 486,650 | sağa | 493,600 en 24 | (491,594,8.4) |
+| 4 | 406,800 | yok | arkadan | yok | |
+| 5 | 622,900 | 612,640 | sola | 590,572 en 26 | (588,563,8.8) |
+| 6 | 545,926 | 548,690 | sağa | 562,631 en 30 | (561,626,9.6) |
+| 7 | 674,800 | 668,610 | sola | 640,561 en 25 | (634,555,6.6) |
+| 8 | 982,800 | 982,650 | öne, gözü solda | 982,610 en 37 | (975,598,11) (994,603,8.4) |
+| 9 | 1022,840 | 1022,716 | sola, 3/4 | 1023,673 en 49 | (1025,656,13) (1005,670,6.6) |
+| 10 | 1064,800 | 1064,656 | sola | 1049,610 en 31 | (1051,600,10.6) |
+
+- Öteki büstler: `y_bas_11` (= adam_1, mil 846,1050), `y_bas_12` (= muhafız, 888,660), `y_bas_priamos` (802,690), `y_bas_kadin` (334,700).
+- Fısıltı eşleri: sağa bakanlar 1, 2, 3, 6, 11; sola bakanlar 5, 7, 10, 12.
+
+**Sunak ve ötekiler:**
+- `y_sunak` (218,556), `y_alev` (212,452), `y_boga` (214,450).
+- `y_sunak_bos` (218,456): kendi yerine `koy(K,'y_sunak_bos',None,None,kam)` ile konunca alev ve boğa kalkar, boş sunak ve deniz görünür. H05 için tek başına; H01'de üstüne `y_alev` ve `y_boga` koyup oynat.
+- `y_el_uzanan` (1040,1046): sola uzanan el ve kol, 14x.
+- `y_serit_laokoon` (25,329): baskıdaki yazımla LOOCOON.
+
+## Zayıf yerler
+- **Laokoon'un eteği sivri biter, ayağı yok.** Alt ucu kadraj dışında ya da halkaların arkasında kalsın.
+- **Yüzüş dikey yolda bozulur:** kıvrımlar direk gibi durur. 162v'nin koyu da dar. Yüzüşü `y_deniz`'de ya da gerçek levhanın denizinde, yataya yakın yolla kur.
+- Seyirci 1, 2, 3, 4, 7, 8, 9 ve 10'un ayağı yok, pelerin yere iner; koşuyu `kukla` ile salla. 5, 6, kadın, genç ve adamlar bacaklı.
+- Büstlerin altı düz kesik, kadrajla ya da öndekiyle gizle.
+- `y_adam_3` (1058,1300) levha kenarında yarım figür, yalnız yerinde ve `y_adam_2`'nin arkasında kullan.
+- H05'teki "devrilmiş kap" yapılmadı.
+
+## Uyarı ve kaynak
+- **`boya.py boya 162v` ya da `temiz 162v` çalıştırmayın:** piramitleri ortak boyacıyla ezer.
+- Yeniden üretim:
+  - Tam levha: `y_mine.py kur162 162v`, sonra `boya 162v` (30/30 olana dek), sonra `bitir 162v`.
+  - Zeminler: `y_zemin.py kur|boya|bitir z|b`.
+  - Kesik: `y_parca.py AD`. `boya/162v.json`'u `y_bolge.py` üretir.
+- Çizgi, Heidelberg nüshasıyla aynı kitabın Münih nüshasının birleşimi: Bayerische Staatsbibliothek bsb00001879, yaprak CLXIIv, Public Domain Mark 1.0, iki kat büyük tarama.
+- Gök ve çiçekler gerçek levhadan (Cleveland 1974.40, CC0).
+- `y_deniz`'in denizi ve adası bizim çizimimiz. CC0 yılan gravürleri kullanılmadı.
+- Ara `.npy` dosyaları silindi. `y162/tam_E.npz` kalmalı, `y_parca.py` onu okur.
+
 ## Altın masal seti (masal.py + çalışan örnek masal_ornek.py)
 Deneme: `BOY=540 python masal_ornek.py x.jpg 154.9 174.1` (hikâye zamanı). Kullanım: `from masal import *; kam=KAM['firtina']; K=zemin(kam,t); firtina(K,kam,t,u=..,yelken_=..,kalk=..); F=isikla(K,t,-.2,-.6,guc=.6,altin=.8,cam=.8)[0]; F=parla(F,.72,16,.42)`. `u` 0→1 çizilme (küçük resim .8 sn, dolu 1,2-1,6 sn). z=1 tam kare, z 1,8'e kadar net. Işık değerlerini artırma, altın patlar.
 | Söz | Çağrı | Giriş → çıkış (iplik ucu, ekran) |

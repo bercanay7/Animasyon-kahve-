@@ -29,7 +29,7 @@ def yuz(s, q):
         s.sek(q['kulak'], TEN*.97, 7*b, us=.5, q=0., par=0., kont=1.3*b, koyu=.35, genis=7*b, golge=.35, gr=5*b, bulut=.02)
         for P, w, h in q.get('kulak_r', []): s.oluk(P, w*b, h*b)
         for P, w, a in q.get('kulak_c', []): s.cizgi(P, np.array(w)*b, a)
-    sl, m, h = s.sek(q['yuz'], TEN, q.get('kab', 44)*b, us=.52, q=0., par=0., kont=q.get('kont', 1.5)*b, agir=q.get('agir', (.2, .5)), koyu=.30, genis=16*b, golge=.75, gr=10*b, gy=5*b, bulut=.02, rol=Z)
+    sl, m, h = s.sek(q['yuz'], TEN, q.get('kab', 44)*b, us=.52, q=0., par=0., kont=q.get('kont', 1.5)*b, agir=q.get('agir', (.2, .5)), koyu=.30, genis=16*b, golge=.75, gr=10*b, gy=5*b, bulut=.035, rol=Z, yon=-38 if q['kanat'][0] < q['burun'][-1][0] else 38, ara=2.7*b, buk=.55, titre=.05, sert=.10)
     cu = np.clip((G(z, 4.5*b*s.k)-z)/(6*b), 0, 1); s.O[sl] *= 1-.55*cv2.resize(cu, (s.w, s.h), interpolation=cv2.INTER_LINEAR)[sl]*m      # çukurda ışık azalır
     for x, y, rx, ry, a in q.get('al', []): s.leke(x, y, rx*b, ry*b, (.80, .79, 1.0), a*.72, carp=True)
     for x, y, rx, ry, a in q.get('gri', []): s.leke(x, y, rx*b, ry*b, (.70, .62, .64), a, carp=True)
