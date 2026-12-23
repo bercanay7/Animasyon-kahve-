@@ -32,7 +32,7 @@ def tik(t, t0, s=.9): u = (t-t0)/s; return 0. if u < 0 or u > 1 else math.sin(ma
 def serit_isi(F, k, yer, g, en=190, boy=95):
     if g <= .01: return
     X, Y, z = k; ex, ey = (yer[0]-X)*z*S+W/2, (yer[1]-Y)*z*S+H/2; F += (np.exp(-(((xx-ex)/(en*z*S+20*S))**2+((yy-ey)/(boy*z*S+16*S))**2)*1.3)*g*.42)[..., None]*np.array((.95, .97, 1.), f32)
-HARF = [(1172, 1806), (1200, 1778), (1232, 1754), (1268, 1728), (1306, 1700)]                    # S V N O N harflerinin levhadaki ortaları
+HARF = [(1181, 1774), (1207, 1750), (1248, 1728), (1290, 1711), (1335, 1688)]                    # S V N O N harflerinin levhadaki ortaları
 def levha_kare(t):
     k = kam_lev(t); X, Y, z = k; K = levha('levha').ciz(k, kenar=cv2.BORDER_REPLICATE); F, E = K; g0 = float(sg(t, tR+.02, tR+.34)); q = lambda x, y: ((x-X)*z*S+W/2, (y-Y)*z*S+H/2)
     # genç adam: yakında portre, uzaklaşınca levhanın kendi başı (oynayan gözle)
@@ -43,16 +43,16 @@ def levha_kare(t):
         (a, b_), (c, d) = q(292, 252), q(4142, 4478); y = np.minimum(np.minimum(xx-a, c-xx), np.minimum(yy-b_, d-yy))/(max(6., 60*z)*S); F *= (.03+.97*np.clip(y+.5, 0, 1))[..., None]; E[..., 0] *= np.clip(y+.5, 0, 1)
     pr = float(sg(t, tOK+.15, tOK+.5)); ka = float(sg(t, tBI-.05, tBI+.30))                       # kralın karesinde sağ taraf karanlık kalır
     if t > tOK and t < tHAF+.6:
-        sx = kf(t, [(tOK, PRI), (t2-.05, PRI), (t2+.42, (1240., 1800.))], git); ex, ey = q(*sx); r = kf(t, [(tOK, 330.), (t2, 300.), (t2+.42, 420.), (tSI-.05, 420.), (tSI+.30, 215.)]); d = np.sqrt(((xx-ex)/(r*z*S))**2+((yy-ey)/(r*.86*z*S))**2); L = np.exp(-np.clip(d-.55, 0, None)**2*3.2)
-        gx, gy = q(1214, 1945); yuz = np.exp(-(((xx-gx)/(62*z*S))**2+((yy-gy)/(74*z*S))**2)); kar = kf(t, [(tOK, .0), (tBI, .72), (t2, .80), (t2+.42, .20), (tSI-.05, .24), (tSI+.30, .86)]); L = np.maximum(L, yuz*(.30+.70*max(float(sg(t, tBI, tBI+.3))*.72, float(sg(t, t2, t2+.4))))); F *= (1-kar+kar*L)[..., None]; E[..., 0] *= (1-kar*.8+kar*.8*L)
+        sx = kf(t, [(tOK, PRI), (t2-.05, PRI), (t2+.42, (1240., 1800.))], git); ex, ey = q(*sx); r = kf(t, [(tOK, 420.), (tBI, 380.), (tBI+.35, 205.), (t2, 200.), (t2+.42, 420.), (tSI-.05, 420.), (tSI+.30, 215.)]); d = np.sqrt(((xx-ex)/(r*z*S))**2+((yy-ey)/(r*.86*z*S))**2); L = np.exp(-np.clip(d-.55, 0, None)**2*3.2)
+        gx, gy = q(1214, 1945); yuz = np.exp(-(((xx-gx)/(62*z*S))**2+((yy-gy)/(74*z*S))**2)); kar = kf(t, [(tOK, .0), (tBI-.05, .05), (tBI+.35, .90), (t2, .93), (t2+.42, .22), (tSI-.05, .26), (tSI+.30, .88)]); L = np.maximum(L, yuz*(.30+.70*max(float(sg(t, tBI, tBI+.3))*.86, float(sg(t, t2, t2+.4))))); F *= (1-kar+kar*L)[..., None]; E[..., 0] *= (1-kar*.8+kar*.8*L)
     if g0 < 1: F *= g0; F += lac()*(1-g0); E[..., 0] *= g0
     if po > 0: portre.sinon(K, kam=k, bakis=b, kirp=kr, agiz=ag, a=po, nefes=.5+.5*math.sin(t*1.6)*float(sg(t, T0, T0+.8)), golge=.35, gx=6, gy=10, gb=10)
     isikla(K, t, kf(t, [(T0, 0.), (tIK, -.3), (tIK+.4, .3), (tOK+.2, -.5), (t2+.4, .15)]), -.5, guc=.9, altin=.9-.25*float(sg(t, tSI, tSI+.3)), cam=.4+.2*g0)
     for i, y in enumerate((TRO, PRI, SVN)): serit_isi(F, k, y, .85*tik(t, tIS+i*.17, .62))       # "üç isim"
     serit_isi(F, k, TRO, .50*tik(t, tIK+.02, .55)); serit_isi(F, k, PRI, .42*tik(t, tOK+.10, .8))
-    for i, h in enumerate(HARF):                      # "Si-non": harfler sırayla ışır
-        g = math.exp(-4.2*(t-tSI-.02-i*.105)) if t >= tSI+.02+i*.105 else 0.
-        if g > .02: ex, ey = q(*h); isik_noktasi(F, ex/S, ey/S, 34*z, .55*g, (.92, .97, 1.))
+    for i, h in enumerate(HARF):                      # "Si-non": harfler heceyle birlikte sırayla tutuşur, sonra yine siyah
+        u = t-tSI-.02-i*.11; g = 0. if u < 0 else min(1., u/.05)*math.exp(-2.6*max(0., u-.12))
+        if g > .02: koy(K, f'sL_harf_{i}', kam=k, a=min(1., g*1.15)); ex, ey = q(*h); isik_noktasi(F, ex/S, ey/S, 26*z, .16*g, (.62, .88, 1.))
     return K, k
 def kare(t, don=None):
     if t < tHAF: (F, E), k = levha_kare(t); F = parla(F, .84, 16, .34); F = yolbul(F, kam_lev, t, 30, .5); return bitir(F, int(t*30))

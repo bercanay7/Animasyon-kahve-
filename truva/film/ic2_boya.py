@@ -1,6 +1,6 @@
 """Atın içi, boyacı: şekilleri "ışık almaya hazır" katmanlara boyar. Resim değil, yüzey üretir: ic2.py her karede ışığı bu yüzeyin üstünde yeniden hesaplar,
-altın tarama ışığın gücüne göre kalınlaşıp incelir (taramanın üçgen dalgası saklanır, eşiği ışık belirler).
-Katmanlar (0..1): C renk (BGR) · A örtü · N eğim (nx,ny) · T tarama dalgası (0 çizginin ortası, 1 aranın ortası) · M mürekkep (0 siyah çizgi) · Q malzeme (0 ten, .5 mine, 1 altın) · P cila · O köşe gölgesi · D kabarıklık
+altın vuruş ışığın gücüne göre büyüyüp küçülür (eşik haritası saklanır, dolan yeri ışık belirler). Renk düz değildir: her yüzeyde pigment tanesi ve bulut vardır (portre.py'deki tane mantığı).
+Katmanlar (0..1): C renk (BGR) · A örtü · N eğim (nx,ny) · T tarama eşiği (0 vuruşun ortası, 1 aranın ortası; çizgi ya da sıra sıra tuğla) · M mürekkep (0 siyah çizgi) · Q malzeme (0 ten, .5 mine, 1 altın) · P cila · O köşe gölgesi · D kabarıklık
   s = Tuval((x0, y0, x1, y1), k)             kutu yerel birim, k: birim başına piksel
   s.sek(P, renk, kab=, yon=, ara=, alt=..)   kapalı şekil; P noktası (x, y, 1) ise köşe
   s.oluk(P, w, h)  sırt (h>0) ya da yarık (h<0)     s.cizgi(P, w)  mürekkep     s.boya(P, w, renk)  renkli fırça     s.rozet / s.percin / s.serit

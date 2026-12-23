@@ -26,4 +26,9 @@ def buzla(K, b):
     for i in (0, 1): k = K[i] if q == 1 else cv2.resize(K[i], (W//q, H//q), interpolation=cv2.INTER_AREA); k = cv2.GaussianBlur(k, (0, 0), b*S/q); K[i][:] = k if q == 1 else cv2.resize(k, (W, H), interpolation=cv2.INTER_LINEAR)
     return K
 # ---------- yerleşim
-KRAL = Katman(500., 560., 0., 3.20, 912., 1905.); SIN = Katman(1660., 575., 0., 3.05, 1225., 1955.); AT = Katman(1090., 70., 900., 3.05, 1710., 2372.); ARKA = Katman(3700., 420., 3000., 4.4, 2560., 1640.)
+KRAL = Katman(500., 560., 0., 3.20, 912., 1905.); SIN = Katman(1660., 575., 0., 3.05, 1225., 1955.)
+SON = (1990., 240., -2000.)                          # G08'in son karesi
+def ekrandan(sx, sy, Z, c=SON): s = F0/(Z-c[2]); return c[0]+(sx-960)/s, c[1]+(sy-540)/s      # son karedeki ekran yeri -> sahne yeri
+def kat_kar(a, b, u): return a if u <= 0 else b if u >= 1 else Katman(*[p+(q-p)*u for p, q in zip((a.X, a.Y, a.Z, a.b, a.lx, a.ly), (b.X, b.Y, b.Z, b.b, b.lx, b.ly))])
+AT = Katman(1090., 70., 900., 3.05, 1710., 2372.); ARKA = Katman(4500., 420., 3000., 5.3, 2560., 1640.)
+AT_SON = Katman(*ekrandan(596, 322, 900.), 900., 3.05, 1710., 2372.); ARKA_SON = Katman(*ekrandan(1632, 512, 3000.), 3000., 5.5, 2560., 1640.)

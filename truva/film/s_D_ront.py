@@ -12,9 +12,9 @@ import motor as M
 from motor import f32, W, H, S, kis
 import ic2
 from ic2 import cB, cG, cR, cZ, cNX, cNY, cT, cM, cQ, cP, cO, cD, cL, cE, cW, NK
-CIK = '/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/parca'; OL, CX, CY, ZI = .555, 1868., 2902., .90      # dünya birimi / ic2 birimi, ic2 ortasının dünyadaki yeri, çizim ölçeği
+CIK = '/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/parca'; OL, CX, CY, ZI = .555, 1868., 2893., .865      # dünya birimi / ic2 birimi, ic2 ortasının dünyadaki yeri, çizim ölçeği
 UC = (2243., 2752.)      # mızrağın ucu: çizgiler buradan akar (dünya)
-GOVDE = np.array([(1486, 2612), (1436, 2690), (1394, 2784), (1370, 2890), (1370, 2990), (1392, 3080), (1436, 3156), (1494, 3216), (1570, 3240), (1680, 3246), (1790, 3240), (1880, 3232), (1990, 3212), (2090, 3180), (2168, 3150), (2226, 3096), (2256, 3026), (2284, 2956), (2334, 2890), (2362, 2810), (2358, 2732), (2330, 2656), (2280, 2594), (2204, 2550), (2110, 2536), (2010, 2552), (1920, 2592), (1868, 2604), (1800, 2580), (1700, 2566), (1590, 2570)], np.float64)      # atın gövdesi (boyun ve bacaksız)
+GOVDE = np.array([(1486, 2612), (1436, 2690), (1394, 2784), (1370, 2890), (1370, 2990), (1392, 3080), (1436, 3156), (1494, 3216), (1570, 3240), (1680, 3246), (1790, 3240), (1880, 3232), (1990, 3212), (2090, 3180), (2168, 3150), (2226, 3096), (2256, 3026), (2284, 2956), (2334, 2890), (2362, 2810), (2358, 2732), (2330, 2660), (2282, 2602), (2204, 2562), (2110, 2552), (2010, 2562), (1920, 2598), (1868, 2610), (1800, 2596), (1700, 2588), (1590, 2590)], np.float64)      # atın gövdesi (boyun ve bacaksız)
 KAY = dict(usta=(48, 0), bitias=(30, 6), asker=(14, 0), reis=(-104, -44), yarali=(-46, -6), kaptan=(4, -8), suclu=(-34, 14))      # sokulsunlar (ic2 birimi)
 KUR = (.105, .085, .098)
 def d2p(P): return ((np.asarray(P, np.float64)-(CX, CY))/OL*ZI*S)+(W/2, H/2)      # dünya -> doku pikseli

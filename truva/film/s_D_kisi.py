@@ -9,6 +9,8 @@
 from motor import *
 import oyun as O, portre as PO
 from portre import TARIF
+try: from s_E_yuz import yuz as _eyuz, T as EYUZ, DUZ, IF, kar      # E sahnesinin oynayan yüzleri: kalabalık iki sahnede aynı kişiler
+except Exception: _eyuz, EYUZ, DUZ, IF, kar = None, {}, {}, {}, None
 AYAK, OMUZ, EL, BOYUN = (3240., 2872.), (2946., 2300.), (2770., 2185.), (3040., 2262.); LK = TARIF['laokoon']; UC, KOK = np.array((2134., 2874.)), np.array((3104., 1800.)); BOYM = float(np.hypot(*(KOK-UC)))
 @functools.lru_cache(None)
 def hafif(ad, k=2.):
@@ -21,7 +23,9 @@ def yer_golge(F, kam, x, y, rx, ry, a=.5):
     if x1-x0 > 1 and y1-y0 > 1 and a > 0: F[y0:y1, x0:x1] *= (1-a*np.exp(-(((xx[y0:y1, x0:x1]-cx)/r)**2+((yy[y0:y1, x0:x1]-cy)/s)**2)*1.4))[..., None]
 def mizrak_el(K, kam, hx, hy, sc=1., rot=0., tut=938., **kw):
     """rot: levhadaki duruşa göre dönme (0: ucu sola aşağı). tut: ucundan tutulan yere uzaklık. Döner: ucun yeri"""
-    p = parca('l_mizrak'); h0 = UC+(KOK-UC)*tut/BOYM; c, s = math.cos(rot)*sc, math.sin(rot)*sc; d = np.array(p.mil)-h0; e = UC-h0; koy(K, p, hx+d[0]*c-d[1]*s, hy+d[0]*s+d[1]*c, kam, sc=sc, rot=rot, **kw); return hx+e[0]*c-e[1]*s, hy+e[0]*s+e[1]*c
+    p = parca('l_mizrak'); h0 = UC+(KOK-UC)*tut/BOYM; c, s = math.cos(rot)*sc, math.sin(rot)*sc; d = np.array(p.mil)-h0; e = UC-h0
+    if K is not None: koy(K, p, hx+d[0]*c-d[1]*s, hy+d[0]*s+d[1]*c, kam, sc=sc, rot=rot, **kw)
+    return hx+e[0]*c-e[1]*s, hy+e[0]*s+e[1]*c
 def dik(rot_uc):
     """ucun baktığı yön (radyan, ekranda 0 sağ, +pi/2 aşağı) -> mizrak_el rot değeri"""
     return rot_uc-math.atan2(*(UC-KOK)[::-1])
@@ -31,9 +35,10 @@ def lao(K, kam, t, x=3240., y=2872., sc=1., ayna=False, rot=0., egil=0., etek=0.
     s = -1 if ayna else 1; u = np.clip((2872-LP[:, 1])/690, 0, 1); th = egil*s*(.12+.95*u); d = LP-AYAK; c, n = np.cos(th), np.sin(th); Q = np.stack([AYAK[0]+d[:, 0]*c-d[:, 1]*n, AYAK[1]+d[:, 0]*n+d[:, 1]*c], 1); Q[:, 0] += etek*s*(1-u)**1.6; Q[:3, 1] -= abs(etek)*np.array((.02, .0, .02)); Q[7:, 1] -= nefes*2.4*math.sin(t*2.3)
     cr, sr = math.cos(rot), math.sin(rot)
     def yer(p): a, b = (p[0]-AYAK[0])*sc*s, (p[1]-AYAK[1])*sc; return x+a*cr-b*sr, y-kalk+a*sr+b*cr
-    if yerg > 0: yer_golge(K[0], kam, x+(6*s)*sc, y+4*sc, (185+kalk*.1)*sc, 34*sc, yerg*math.exp(-kalk/(260*sc+1)))
+    if K is not None and yerg > 0: yer_golge(K[0], kam, x+(6*s)*sc, y+4*sc, (185+kalk*.1)*sc, 34*sc, yerg*math.exp(-kalk/(260*sc+1)))
     ox, oy, oa = O.tasi(LP, Q, *OMUZ); bx, by, ba = O.tasi(LP, Q, *BOYUN); ka = (oa+(kol or 0))*s+rot; OX, OY = yer((ox, oy)); v = np.array(EL)-OMUZ; v[0] *= s; HX, HY = OX+(v[0]*math.cos(ka)-v[1]*math.sin(ka))*sc, OY+(v[0]*math.sin(ka)+v[1]*math.cos(ka))*sc; R = dict(el=(HX, HY), omuz=(OX, OY))
     if miz is not None: R['uc'] = mizrak_el(K, kam, HX, HY, sc, miz, tut, golge=golge*.7, **kw)
+    if K is None: return R
     if kol is not None: koy(K, hafif('l_laokoon_kol_bos'), OX, OY, kam, sc=sc, rot=ka, ayna=ayna, golge=golge, **kw)
     p = hafif('l_laokoon_govde'); X, Y = yer(p.mil); koy(K, p, X, Y, kam, sc=sc, rot=rot, ayna=ayna, golge=golge, kukla=(LP, Q), **kw)
     BX, BY = yer((bx, by)); r = ba*s+rot+bas_rot; PO.bas(K, 'laokoon', BX, BY, kam, sc, r, bakis, kirp, agiz, True, ayna=ayna, golge=golge*.5, **kw); R['yuz'] = (BX-30*s*sc, BY-80*sc); return R
@@ -48,13 +53,14 @@ def rahip(K, x, y, boy, kol=0., miz=0., tut=938., **kw):
 # ---------- kalabalık
 def gorunur(p, kam, dx, dy, sc=1., pay=60.):
     X, Y, z = kam; rx, ry = 960/z+pay, 540/z+pay; mx, my = p.mil; a, b, c, d = mx+dx+(p.x0-mx)*sc, my+dy+(p.y0-my)*sc, mx+dx+(p.x0+p.en-mx)*sc, my+dy+(p.y0+p.boy-my)*sc; return a < X+rx and c > X-rx and b-150*sc < Y+ry and d > Y-ry
-def adam(K, no, kam, t, dx=0., dy=0., sc=1., egil=0., bas=0., bas_rot=0., yuk=0., bas_ayna=False, bas_sx=1., ayna=False, k=2., on='l_kisi_', golge=.35, yuz=None, nefes=1., **kw):
-    """levhadaki yerinden (dx,dy) kaymış kişi. egil/bas/bas_rot radyan (sağa +). yuz: baş parçasının yerine geçecek parça (ifadeli yüz)"""
+def adam(K, no, kam, t, dx=0., dy=0., sc=1., egil=0., bas=0., bas_rot=0., yuk=0., bas_ayna=False, bas_sx=1., ayna=False, k=2., on='l_kisi_', golge=.35, ifade=None, nefes=1., **kw):
+    """levhadaki yerinden (dx,dy) kaymış kişi. egil/bas/bas_rot radyan (sağa +). ifade: s_E_yuz sözlüğü (yüzü olanlarda gözü, kaşı, ağzı oynatır; bakış parçanın kendi yönünde)"""
     ad = on+no; p = hafif(ad, k)
     if not gorunur(p, kam, dx, dy, sc): return None
-    s = -1 if ayna else 1; th = O.hash_(ad); X0, Y0 = p.mil; X, Y = X0+dx, Y0+dy; P, Q = O.omurga(p, t, egil*s, bas*s, nefes, th, yuk=yuk*s); koy(K, p, X, Y, kam, sc=sc, ayna=ayna, golge=golge, kukla=(P, Q), **kw)
-    if O.var(ad+'_bas'):
-        b = yuz or hafif(ad+'_bas', k); hx, hy, ha = O.tasi(P, Q, *b.mil); koy(K, b, X+(hx-X0)*sc*s, Y+(hy-Y0)*sc, kam, sc=sc, rot=ha*s+bas_rot+nefes*.012*gur(t, th+5, .7), sx=bas_sx, ayna=ayna != bas_ayna, golge=golge*.6, **kw)
+    q = kam[2]*S*sc; yz = _eyuz(no, ifade, q) if ifade is not None and no in EYUZ else None; tek = not O.var(ad+'_bas')
+    s = -1 if ayna else 1; th = O.hash_(ad); X0, Y0 = p.mil; X, Y = X0+dx, Y0+dy; P, Q = O.omurga(p, t, egil*s, bas*s, nefes, th, yuk=yuk*s); koy(K, yz if tek and yz is not None else p, X, Y, kam, sc=sc, ayna=ayna, sx=bas_sx if tek else 1., golge=golge, kukla=(P, Q), **kw)
+    if not tek:
+        b = yz or hafif(ad+'_bas', k); hx, hy, ha = O.tasi(P, Q, *b.mil); koy(K, b, X+(hx-X0)*sc*s, Y+(hy-Y0)*sc, kam, sc=sc, rot=ha*s+bas_rot+nefes*.012*gur(t, th+5, .7), sx=bas_sx, ayna=ayna != bas_ayna, golge=golge*.6, **kw)
     return X, Y
 # ---------- yerin üstüne geri koyma (mazgalın arkasından geçsin), açılan kapı
 def maske(kam, P, yum=0.):
@@ -83,10 +89,11 @@ def kol_renk(i):
         return q
     return p
 SOPA = {1: ((1772., 1826.), -1.16), 2: ((2036., 1818.), -1.24), 3: ((1932., 2000.), -.95), 4: ((2310., 1764.), -1.80)}      # sapının ucu, levhadaki yönü (radyan)
-def sopa_kol(K, x, y, sc, aci, renk=0, sopa=1, ayna=False, tut=46., arac=None, kol_aci=0., **kw):
+def sopa_kol(K, x, y, sc, aci, renk=0, sopa=1, ayna=False, tut=46., kol_aci=0., sopa_sc=None, **kw):
     """yumruğun ekran yeri (x,y), sc: px/birim. aci: sopanın yönü (ekranda, -pi/2 yukarı). sopa 0: mızrak"""
-    if sopa: p = hafif(f'l_sopa_{sopa}', 4.); (sx, sy), a0 = SOPA[sopa]; r = aci-a0; c, s = math.cos(r)*sc, math.sin(r)*sc; hx, hy = sx+math.cos(a0)*tut, sy+math.sin(a0)*tut; d = p.mil[0]-hx, p.mil[1]-hy; koy(K, p, x+d[0]*c-d[1]*s, y+d[0]*s+d[1]*c, EKR, sc=sc, rot=r, **kw)
-    else: mizrak_el(K, EKR, x, y, sc*.8, dik(aci), 900., **kw)
+    qs = sopa_sc or sc
+    if sopa: p = hafif(f'l_sopa_{sopa}', 4.); (sx, sy), a0 = SOPA[sopa]; r = aci-a0; c, s = math.cos(r)*qs, math.sin(r)*qs; hx, hy = sx+math.cos(a0)*tut, sy+math.sin(a0)*tut; d = p.mil[0]-hx, p.mil[1]-hy; koy(K, p, x+d[0]*c-d[1]*s, y+d[0]*s+d[1]*c, EKR, sc=qs, rot=r, **kw)
+    else: mizrak_el(K, EKR, x, y, qs*.8, dik(aci), 480., **kw)
     s = -1 if ayna else 1; r = kol_aci; p = kol_renk(renk); d = np.array(OMUZ)-EL; d = d*(s, 1)*sc*1.12; koy(K, p, x+d[0]*math.cos(r)-d[1]*math.sin(r), y+d[0]*math.sin(r)+d[1]*math.cos(r), EKR, sc=sc*1.12, rot=r, ayna=ayna, **kw)
 # ---------- ad şeridi: flama gibi açılır
 def flama(F, x, y, sc, u, t, rot=-.08, dal=1., a=1., ad='sD_serit_laokoon'):
@@ -103,4 +110,35 @@ def flama(F, x, y, sc, u, t, rot=-.08, dal=1., a=1., ad='sD_serit_laokoon'):
     f = F[y0:y1, x0:x1]; al = o[..., 3:]*a; g = cv2.GaussianBlur(np.roll(al[..., 0], (int(9*S), int(6*S)), (0, 1)), (0, 0), 7*S)[..., None]; f *= 1-g*.5; f *= 1-al; f += o[..., :3]*(1+.17*eg)[..., None]*a
     if u < .999:      # henüz sökülmemiş rulo: silindir, iki yanında kara çizgi
         v = (X-L)/ru; e = np.clip((h*.485-np.abs(Y-dg+v*v*h*.012))+.5, 0, 1); w_ = np.clip((1-np.abs(v))*ru+.5, 0, 1)*e; go = (.44+.52*np.sqrt(np.clip(1-(v+.38)**2/1.9, 0, 1)))[..., None]*np.array((.935, .93, .95), f32); cz = np.clip(1.4*max(1., q*.8)-(1-np.abs(v))*ru, 0, 1)+np.clip(np.abs(Y-dg)-h*.485+1.4*max(1., q*.8), 0, 1); go = go*(1-np.clip(cz, 0, 1)[..., None]*.88); f *= 1-w_[..., None]*a; f += go*w_[..., None]*a
+    return F
+
+# ---------- saplanan mızrak: ucu içeride, çevresinde çatlayan mine
+GIR = np.array((2166., 2840.)); EKS = (KOK-UC)/BOYM      # girdiği nokta; sapın yönü (uçtan köke)
+@functools.lru_cache(1)
+def _catlak():
+    r = np.random.default_rng(8); L = []
+    for a, b in ((2.55, 62), (3.35, 48), (1.75, 54), (.75, 40), (4.25, 58), (5.55, 34), (2.05, 26), (4.8, 24)):
+        n = 7; u = np.linspace(0, 1, n); th = a+np.cumsum(r.normal(0, .16, n)); d = np.stack([np.cos(th), np.sin(th)], 1)*b/n; P = GIR+np.array((math.cos(a), math.sin(a)))*5+np.vstack([[0, 0], np.cumsum(d, 0)[:-1]]); L.append((P, 2.5*(1-u)**.8+.4))
+        if b > 45: k = 3; a2 = a+r.choice((-.8, .8)); Q = P[k]+np.outer(np.linspace(0, 1, 5), (math.cos(a2)*b*.36, math.sin(a2)*b*.36))+r.normal(0, 1.1, (5, 2)); L.append((Q, 1.5*(1-np.linspace(0, 1, 5))+.3))
+    K_ = [GIR+np.array(q) for q in ([(-13, 2), (-6, -9), (4, -11), (9, -4), (14, 3), (6, 10), (-3, 9), (-9, 12)], [(-34, 17), (-27, 11), (-22, 18), (-29, 23)], [(19, 22), (26, 19), (28, 27), (21, 30)])]; return L, K_
+def saplanmis(K, kam, u, rot, siyah=(.105, .085, .098), bakir=(.085, .185, .40)):
+    """u: saplanalı geçen süre (sn). rot: sapın titremesi (girdiği yerin çevresinde)"""
+    F, E = K; g = kis(u/.07); X, Y, z = kam; e = lambda P: np.stack(ek_(kam, np.asarray(P)[:, 0], np.asarray(P)[:, 1]), 1); L, KK = _catlak()
+    for P in KK:      # minenin kalktığı yer: altından bakır
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(e(GIR+(P-GIR)*g)*16).astype(np.int32)], 255, cv2.LINE_AA, 4); x, y, w, h = cv2.boundingRect(m)
+        if w: s_ = (slice(y, y+h), slice(x, x+w)); a = m[s_].astype(f32)[..., None]/255; F[s_] = F[s_]*(1-a)+a*np.array(bakir, f32); cizgi(F, np.vstack([e(GIR+(P-GIR)*g)]*1+[e(GIR+(P[:1]-GIR)*g)]), max(.7, 1.5*z*S), siyah, .9)
+    for P, w in L:
+        n = max(2, int(len(P)*g)); cizgi(F, e(P[:n]), np.maximum(.6, w[:n]*z*S), siyah, .92)
+    c, n = math.cos(rot), math.sin(rot); d = np.array((EKS[0]*c-EKS[1]*n, EKS[0]*n+EKS[1]*c)); N = np.array((-d[1], d[0])); m = np.zeros((H, W), np.uint8); G = GIR+d*2; cv2.fillPoly(m, [np.round(e([G+N*60, G+N*60+d*1700, G-N*60+d*1700, G-N*60])*16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    ic = 84.; u0 = GIR-d*ic; p = parca('l_mizrak'); v = (np.array(p.mil)-UC); koy(K, p, u0[0]+v[0]*c-v[1]*n, u0[1]+v[0]*n+v[1]*c, kam, rot=rot, golge=.45, gx=-7, gy=13, gb=8, maske=m.astype(f32)/255)
+    q = e([GIR+N*13+d*1, GIR+N*6-d*3.5, GIR-N*6-d*3.5, GIR-N*13+d*1]); cizgi(F, egri(q, 20), 5.2*z*S, siyah, .95, uc=(.2, .2)); return K
+def kirik(F, kam, u, n=16):
+    """çarpınca sıçrayan mine parçaları: beyaz, kara kenarlı"""
+    if not 0 < u < .85: return F
+    r = np.random.default_rng(21); X, Y, z = kam
+    for i in range(n):
+        a, b, c, d = r.random(4); th = -.75+(a-.5)*2.3; h = 260+520*b; x, y = GIR[0]+math.cos(th)*h*u, GIR[1]+math.sin(th)*h*u+950*u*u; s_ = (4+8*c)*(1-.3*u); q = np.array([(math.cos(t_)*s_*(.7+.6*r.random()), math.sin(t_)*s_*(.7+.6*r.random())) for t_ in np.linspace(0, 2*math.pi, 5)[:-1]+u*(9+8*d)*(1 if d > .5 else -1)+i]); P = np.stack(ek_(kam, x+q[:, 0], y+q[:, 1]), 1); al_ = min(1., (.85-u)*5); m = np.round(P*16).astype(np.int32)
+        x0, y0 = np.floor(P.min(0)).astype(int)-4; x1, y1 = np.ceil(P.max(0)).astype(int)+5; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        if x1-x0 < 2 or y1-y0 < 2: continue
+        w = np.zeros((y1-y0, x1-x0), np.uint8); cv2.fillPoly(w, [m-(x0*16, y0*16)], 255, cv2.LINE_AA, 4); w = w.astype(f32)[..., None]/255*al_; f = F[y0:y1, x0:x1]; f *= 1-w; f += w*np.array((.93, .915, .92), f32)*(.75+.25*d); cizgi(F, np.vstack([P, P[:1]]), max(.7, 1.3*z*S), (.105, .085, .098), al_*.9)
     return F

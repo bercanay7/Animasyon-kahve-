@@ -18,7 +18,7 @@ def keskin(u, r=7, g=2.0, tur=2):
 def _deri(kb):
     """gözün çevresindeki deri, kb px/birim: çizgiler keskin, yüzey pürüzsüz, üstünde minenin ince tanesi (önçarpımlı BGRA 0..255, ek, kenar payı)"""
     p = parca('p_priamos_bas'); k0, R, E = p.d[0]; x0, y0, x1, y1 = DUZ[kb]; f = lambda v, o: int(round((v-o)*k0)); s = (slice(f(y0, p.y0), f(y1, p.y0)), slice(f(x0, p.x0), f(x1, p.x0))); q = kb/k0; w, h = int((x1-x0)*kb), int((y1-y0)*kb); r = np.random.default_rng(5)
-    A = R[s].copy(); C = cv2.bilateralFilter(np.ascontiguousarray(A[..., :3]), 9, 26, 3.2); A = np.dstack([C, A[..., 3]]).astype(f32); R = cv2.resize(A, (w, h), interpolation=cv2.INTER_CUBIC); E = cv2.resize(E[s].astype(f32), (w, h), interpolation=cv2.INTER_CUBIC); n_ = 5 if q > 3 else 3; R = np.dstack([keskin(np.ascontiguousarray(R[..., i]), n_*2-1, 1.6, 2) for i in range(4)])
+    A = R[s].copy(); C = cv2.bilateralFilter(np.ascontiguousarray(A[..., :3]), 9, 26, 3.2); A = np.dstack([C, A[..., 3]]).astype(f32); R = cv2.resize(A, (w, h), interpolation=cv2.INTER_CUBIC); E = cv2.resize(E[s].astype(f32), (w, h), interpolation=cv2.INTER_CUBIC); n_ = 5 if q > 3 else 3; R0 = cv2.GaussianBlur(R, (0, 0), .22*kb/4); R = np.dstack([keskin(np.ascontiguousarray(R[..., i]), n_*2-1, 1.6, 2) for i in range(4)]); g = R0[..., 1]; kn = cv2.morphologyEx(cv2.GaussianBlur(g, (0, 0), .10*kb), cv2.MORPH_GRADIENT, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(.55*kb) | 1,)*2)); kn = np.clip((kn-34)/40, 0, 1); kn = cv2.GaussianBlur(kn, (0, 0), .15*kb)[..., None]; R = R0*(1-kn)+R*kn
     n = sum(a*cv2.resize(cv2.GaussianBlur(r.normal(size=(int(h/s_)+3, int(w/s_)+3)).astype(f32), (0, 0), .8), (w, h), interpolation=cv2.INTER_CUBIC) for s_, a in ((1.6, 1.), (4, .9), (11, .8), (40, .7))); n /= n.std(); L = R[..., :3].mean(2)/255; R[..., :3] *= (1+n*.021*np.clip(L*2, .3, 1))[..., None]
     a = np.minimum(np.minimum(np.arange(w), np.arange(w)[::-1])[None], np.minimum(np.arange(h), np.arange(h)[::-1])[:, None]).astype(f32)/(5*kb); a = np.clip(a, 0, 1); a = a*a*(3-2*a); return np.clip(R, 0, 255), np.clip(E, 0, 255), a[..., None]
 @functools.lru_cache(5)
@@ -51,7 +51,7 @@ def kral_goz(K, kam, bakis=(1., 0.), kirp=0., ic=None, ic0=None, dolu=0., bas=0.
         if not tam: mk = mk*_aciklik(kam, X, Y, r, m, PRIAMOS[ad], ki, bakis[1])[sl]
         kub = (1-g*(.10+.72*np.clip((d-.45)/.55, 0, 1)**1.6))*(1-g*.25*np.clip(-y_/R_, 0, 1)); kub = kub*(.62 if ad == 'uzak' else 1); mk = mk[..., None]; f, e = F[sl], E_[sl]; f *= 1-mk; f += f_[sl]*(mk*kub[..., None]); e *= 1-mk; e += e_[sl]*mk
         if g > .02:                                  # camsı parıltı (sol üst) ve alttan ince yansıma: küre gibi dursun
-            u, v = x_+.52*R_, y_+.56*R_; q = np.exp(-((u*.80+v*.60)/(.24*R_+.1))**2-((-u*.60+v*.80)/(.105*R_+.1))**2); q = np.clip(q*2.2-.55, 0, 1); al = np.exp(-((d-.86)/.05)**2)*np.clip(y_/R_-.25, 0, 1); f += (((q*(.62 if ad == 'yakin' else .34)+al*.20)*g)[..., None]*mk)*np.array((1., .97, .94), f32)
+            u, v = x_+.52*R_, y_+.56*R_; q = np.exp(-((u*.80+v*.60)/(.24*R_+.1))**2-((-u*.60+v*.80)/(.105*R_+.1))**2); q = np.clip(q*2.2-.55, 0, 1)*.72; al = np.exp(-((d-.86)/.05)**2)*np.clip(y_/R_-.25, 0, 1); f += (((q*(.62 if ad == 'yakin' else .34)+al*.20)*g)[..., None]*mk)*np.array((1., .97, .94), f32)
         if sicak > 0: ku = np.clip(1.9-d, 0, 1)*(d > 1)*sicak; f += (f*ku[..., None])*np.array((-.35, .02, .28), f32)
     return K
 # ---------- kalabalık: gerçek levhadan kesik başlar, üstünde oynayan göz
@@ -81,3 +81,14 @@ def _kisi_gozlu(ad, bx, by, kirp, sas):
 def kisi_bas(K, ad, x, y, kam, sc=1., rot=0., bakis=(1., 0.), kirp=0., sas=0., ayna=False, sx=1., **kw):
     """x,y: boynun yeri (kam birimi). bakis ekrana göre (sağ +); ayna olunca kendisi çevirir"""
     b = (round((-bakis[0] if ayna else bakis[0])*12)/12, round(bakis[1]*12)/12); return koy(K, _kisi_gozlu(ad, *b, round(kis(kirp)*8)/8, round(sas*3)/3), x, y, kam, sc=sc, rot=rot, sx=sx, ayna=ayna, **kw)
+# ---------- genç adam: dudakları gerçekten kapanan portre
+def sinon(K, kam, bakis=(-1., 0.), kirp=0., agiz=0., bas=0., nefes=0., gulus=0., kapa=1., **kw):
+    """portre.sinon ile aynı, ama ağzı kapalıyken dudaklar birbirine değer (kapa 1). Konuşurken kapa kendiliğinden açılır"""
+    f = PO.yuz_sinon(bakis, kirp, agiz, 0., gulus); q = kapa*(1-min(1., agiz*3.5))
+    def f2(R, E, p, k):
+        f(R, E, p, k)
+        if q > .02:
+            M = pegri(PO.SINON['hat'], 40)
+            def alan(X, Y): y0 = np.interp(X.ravel(), M[:, 0], M[:, 1]).reshape(X.shape).astype(f32)-.75; v = Y-y0; d = -3.05*q*PO.yum(v, 0, 1.3)*(1-PO.yum(v, 3.2, 21.))*(1-PO.yum(X, 1202.5, 1212.)); return d*0, d
+            PO.buk(R, E, p, k, (1174, 1974, 1216, 2008), alan)
+    return PO._kur(K, 'sinon', [('p_sinon_govde', None, (1256, 2008-1.7*nefes), 0., {}), PO._bas('sinon', 'p_sinon_bas', f2, bas, nefes, None)], 960, 540, 720, kam, 0., False, kw)

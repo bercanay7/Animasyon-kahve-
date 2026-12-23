@@ -28,7 +28,7 @@ def _parmak(kapan, t=0.):                             # kukla iğneleri: kapan<0
     return P, Q
 def uc_(i, x, y, sc, rot=0., kapan=0., t=0.): P, Q = _parmak(kapan, t); return _yer(Q[3*i], x, y, sc, rot)
 def el(K, x, y, sc, rot=0., yen=1., kapan=0., t=0., golge=0., bul=0., a=1.):
-    kol, ark, on = _katlar(); D = 74*(1-yen); m = kol.mil; mx, my = _yer(m, x, y, sc, rot); k0 = (960., 540., 1.); sx, sy = _yer((m[0]-.10*D, m[1]-D), x, y, sc, rot); q = dict(sc=sc, rot=rot, bul=bul, a=a)
+    kol, ark, on = _katlar(); D = 74*abs(1-yen); m = kol.mil; mx, my = _yer(m, x, y, sc, rot); k0 = (960., 540., 1.); sx, sy = _yer((m[0]-.10*D, m[1]-D), x, y, sc, rot); q = dict(sc=sc, rot=rot, bul=bul, a=a)
     koy(K, ark, sx, sy, k0, **q); koy(K, kol, mx, my, k0, kukla=_parmak(kapan, t), golge=golge, **q); koy(K, on, sx, sy, k0, golge=.55, gx=2, gy=-3, gb=5, **q); return K
 def yildiz(F, x, y, r, g, rot=0., t=0.):
     """fırçayla çekilmiş altı kollu yıldız ve ışığı (1080p px)"""
@@ -40,8 +40,8 @@ def yildiz(F, x, y, r, g, rot=0., t=0.):
     for i in range(4): a = rot+i*math.pi/2; L = r*(3.1 if i % 2 else 2.2)*(.75+.25*g)*s; c, n = math.cos(a), math.sin(a); P = np.array([(x+c*L*u, y+n*L*u) for u in np.linspace(0, 1, 9)])*S; cizgi(F, P, np.linspace(r*.42, .5, 9)*S, (.72, .93, 1.), min(1, g), uc=(1, .1))
     return F
 def gok(kam, gece=0., t=0.):
-    """levhanın göğü (x 760..1850, y 716..1050): gece indikçe altın bulutlar söner, lacivert derinleşir"""
+    """levhanın göğü (x 760..1850, y 716..1050): gece indikçe altın bulutlar söner, lacivert derinleşir, minenin beyaz tanecikleri yıldıza döner"""
     K = levha('levha_z').ciz(kam, kenar=cv2.BORDER_REFLECT_101); F, E = K
     if gece > 0:
-        L = (F @ np.array([.2, .5, .3], f32))[..., None]; alt = np.clip((F[..., 2:3]-F[..., 0:1]*.9)*3, 0, 1); G = F*np.array((.42, .24, .20), f32)+L*np.array((.16, .06, .03), f32); G = G*(1-alt*.55); F[:] = F*(1-gece)+G*gece; E[..., 0] *= 1-.75*gece
+        L = F @ np.array([.2, .5, .3], f32); alt = np.clip((F[..., 2]-F[..., 0]*.9)*3, 0, 1); ince = np.clip(L-cv2.GaussianBlur(L, (0, 0), 3.2*S)-.028, 0, None)*(1-alt); ince = np.clip(ince*7, 0, 1); ince = ince*(.60+.40*np.sin(t*2.6+xx*.031/S+yy*.047/S)); G = F*np.array((.50, .21, .15), f32)+L[..., None]*np.array((.10, .030, .012), f32); G = G*(1-alt*.62)[..., None]*(1.10-.42*np.clip(vv+.2, 0, 1))[..., None]+(ince*.85)[..., None]*np.array((.92, .96, 1.), f32); F[:] = F*(1-gece)+G*gece; E[..., 0] *= 1-.8*gece
     return K

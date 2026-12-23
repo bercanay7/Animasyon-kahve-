@@ -41,29 +41,29 @@ def tepki(i, t):
     if t > tSIZ: y -= 16*abs(math.sin((t-tSIZ)*7.5+i*1.3))*float(sg(t, tSIZ, tSIZ+.4))
     return x, y, r
 def seyirci(K, kam, t, a=1.):
-    X, Y, z = kam
+    X, Y, z = kam; pr = 1.+.9*O.zarf(t, tANDA-.05, .08, .7, .5)+.5*float(sg(t, tSIZ, tKAZ))
     for i in (3, 1, 5, 2, 6, 0, 4):
         dx, dy, r = tepki(i, t); x, sc = DUR[i]; px = X0-960+x; d = 1.12                                          # öne yakın: kamera kayınca daha çok kayar
-        koy(K, _siluet(i), X0+(px-X0)+dx, Y0+540+40+dy, (X0+(X-X0)*.55, Y0+(Y-Y0)*.55, z), sc=sc*1.0, rot=r, ayna=bool(KIM[i][2]), a=a, bul=1.2*z)
+        koy(K, _siluet(i), X0+(px-X0)+dx, Y0+540+40+dy, (X0+(X-X0)*.55, Y0+(Y-Y0)*.55, z), sc=sc*1.0, rot=r, ayna=bool(KIM[i][2]), a=a, bul=1.2*z, ton=(pr, pr, pr))
     return K
 # ---------- gemiler
 FILO = ((1, 470, .95, 0), (2, 1390, 1.05, 1), (3, 820, .55, 2), (2, 180, .42, 3), (1, 1120, .40, 4), (3, 1725, .60, 5))      # (gemi, yıldızın ve geminin ekran x'i, boy, sıra)
 def gemi_yeri(j, t):
     """(x, su hattı y, ölçek) ekranda; gider: ufka çekilir, gelir: büyüyerek üstümüze"""
-    g, x, s, _ = FILO[j]; u = float(sg(t, tG5+.05, tGIT+.05)); v = gir(us(t, tGIT+.05*j, tGEL+.06*j))*.55+io(us(t, tGIT+.05*j, tGEL+.06*j))*.45; q = 1-.62*u; q = q+(1.42-q)*v; k = 1-.34*u*(1-v)+.10*v; return 960+(x-960)*k, 588+(150*s*v+10*s)*v, s*.86*q
+    g, x, s, _ = FILO[j]; u = float(sg(t, tG5+.30, tGIT+.05)); v = gir(us(t, tGIT+.05*j, tGEL+.06*j))*.55+io(us(t, tGIT+.05*j, tGEL+.06*j))*.45; q = 1-.62*u; q = q+(1.42-q)*v; k = 1-.34*u*(1-v)+.10*v; return 960+(x-960)*k, 588+(150*s*v+10*s)*v, s*.86*q
 def gemiler(K, kp, t):
-    kg = (kp[0]+GEM, kp[1], kp[2]); m = MS.KAM['yelken'][:2]; a = 1-.93*float(sg(t, tKAR, tKAR+.30)); son = 1-float(sg(t, tANDA+.45, tG6)); D = float(sg(t, tG5-.75, tG5-.1)); ox, oy = m[0]-960, 0.
-    if D > 0 and son > 0: ciz(K, 'm_yelken_deniz', kg, D, merkez=m, bukum=MS.dalgali(t, 3.2, 300, .8, gy=2.8), akis=(.28, 5, t*.25), a=son*(.35+.65*a), kivilcim=.5)
+    kg = (kp[0]+GEM, kp[1], kp[2]); m = MS.KAM['yelken'][:2]; a = 1-float(sg(t, tKAR, tKAR+.30)); son = 1-float(sg(t, tANDA+.45, tG6)); D = float(sg(t, tG5-.75, tG5-.1)); ox, oy = m[0]-960, 0.
+    if D > 0 and son > 0: ciz(K, 'm_yelken_deniz', kg, D, merkez=m, bukum=MS.dalgali(t, 3.2, 300, .8, gy=2.8), akis=(.28, 5, t*.25), a=son*(.20+.80*a), kivilcim=.5)
     for j in sorted(range(len(FILO)), key=lambda j: FILO[j][2]):
-        g, _, s0, n = FILO[j]; u = us(t, tG5-.30+.05*n, tG5+.42+.05*n)
+        g, _, s0, n = FILO[j]; u = us(t, tG5-.10+.04*n, tG5+.36+.04*n)
         if u <= 0 or a*son <= .01: continue
-        x, y, s = gemi_yeri(j, t); f = j*1.7; ciz(K, f'm_gemi_{g}', kg, u, x=ox+x+4*math.sin(t*.5+f), y=y-7*s+3*s*math.sin(t*.9+f), sc=s, rot=.022*math.sin(t*.8+f), merkez=m, ortu=1, a=a*son*(.62+.38*min(1, s)), parlak=.8+.3*min(1, s), kivilcim=.6)
+        x, y, s = gemi_yeri(j, t); f = j*1.7; ciz(K, f'm_gemi_{g}', kg, u, x=ox+x+4*math.sin(t*.5+f), y=y-7*s+3*s*math.sin(t*.9+f), sc=s, rot=.022*math.sin(t*.8+f), merkez=m, ortu=1, a=a*son*(.62+.38*min(1, s)), parlak=.95-.16*min(1, s), kivilcim=.6)
         # su hattı: gövdenin altını deniz örter
         X, Y, z = kg; q = MS.resim(f'm_gemi_{g}').en*s*.6; M = np.zeros((H, W), f32); cv2.rectangle(M, (int((ox+x-q-X)*z*S+W/2), int((y-Y)*z*S+H/2)), (int((ox+x+q-X)*z*S+W/2), int((y+96*s+8-Y)*z*S+H/2)), 1., -1); M = cv2.GaussianBlur(M, (0, 0), max(.8, 2.4*z*S)); ciz(K, 'm_yelken_deniz', kg, D, merkez=m, ortu=.97, maske=M*u, bukum=MS.dalgali(t, 3.2, 300, .8, gy=2.8), a=a*son, kivilcim=0)
     if t > tANDA-.14:                                # karanlıktan dalan burun
         u = 1-(1-us(t, tANDA-.14, tANDA+.10))**2.2; v = t-tANDA; x = ox-760+1330*u+70*(1-math.exp(-1.5*max(0, v))); y = 742+16*math.sin(max(0, v)*7)*math.exp(-2.2*max(0, v)); dz = us(t, tG6-.42, tG6+.62); kw = dict(x=x, y=y, sc=2.75, rot=-.035+.045*math.exp(-3*max(0, v))*math.cos(max(0, v)*8), merkez=m)
-        if dz <= 0: ciz(K, 'm_gemi_1', kg, 1., ortu=1, parlak=1.12, **kw)
-        else: dagit(K, 'm_gemi_1', kg, dz, ruzgar=(300, -60), tane=26000, ortu=1, **kw)
+        if dz <= 0: ciz(K, 'm_gemi_1', kg, 1., ortu=1, parlak=.74, **kw)
+        else: dagit(K, 'm_gemi_1', kg, dz, ruzgar=(300, -60), tane=26000, ortu=1, parlak=.80, **kw)
     return K
 # ---------- at, adak, şehir, kapı
 def at_hali(t):
@@ -71,7 +71,7 @@ def at_hali(t):
     b = 1.+.17*O.vur(t, tBUY-.02, .22, .10, .22); x = HX
     ito = O.zarf(t, tSIG+.20, .24, .03, .34); x += 335*ito; r = .035*O.zarf(t, tSIG+.40, .05, .02, .30)      # kapıya yürür, alnını kemere vurur, geri seker
     g = io(us(t, tCUN+.35, tGIR+.42)); x += (KX+8-x)*g; return x, .94*b*(1-.56*g), r-.03*math.sin(g*math.pi)
-def kapi_hali(t): g = float(sg(t, tCUN+.10, tGIR-.05)); s = float(sg(t, tSAV-.10, tSIZ+.05)); return 1.+.62*g-1.0*s, g, s
+def kapi_hali(t): g = float(sg(t, tCUN+.10, tGIR-.05)); s = float(io(us(t, tSAV-.30, tSIZ-.02))); return (1.+.62*g)*(.42/1.62)**s, g, s
 def altin(kp, t):
     K = MS.zemin(kp, t); m = (X0, Y0)
     if t < tG6+.7: gemiler(K, kp, t)
@@ -92,11 +92,11 @@ def altin(kp, t):
             ks, kg_, sn = kapi_hali(t); gu = us(t, tBIL-.22, tBUY+.10); kw = dict(x=KX, y=GY-17, merkez=m)
             if sn < 1:
                 if gu < 1: dagit(K, 'm_kapi', kp, .92*(1-gu)**1.3+1e-3, ruzgar=(50, 0), kip='pul', dusme=620, hucre=46, ortu=1, tane=60000, a=min(1, gu*4), **kw)
-                else: ciz(K, 'm_kapi', kp, 1., ortu=1, sc=ks, parlak=.86, a=1-sn, **kw)
+                else: ciz(K, 'm_kapi', kp, 1., ortu=1, sc=ks, parlak=.86, a=1-float(sg(sn, .55, 1)), **{**kw, 'x': KX-22*sn, 'y': GY-17-190*sn})
         if t > tSAV-.15:                             # şehir ve güneş
-            sn = us(t, tSAV-.15, tSIZ+.05); g = us(t, tSIZ-.10, tKAZ+.55); cx = KX+95
+            sn = us(t, tSAV-.02, tSIZ+.16); g = us(t, tSIZ-.10, tKAZ+.50); cx = KX+95
             if g > 0: ciz(K, 'm_gunes', kp, 1., cx+30, Y0+290-470*(1-(1-g)**2.2), sc=1.18, rot=t*.10, a=kis(g*3), merkez=m, ortu=1, parlak=1.1); isik_noktasi(K[0], (cx+30-kp[0])*kp[2]+960, (Y0+290-470*g-kp[1])*kp[2]+540, 300*kp[2], .22*g, (.40, .76, 1.))
-            ciz(K, 'm_sehir', kp, sn, x=cx, y=GY-60, sc=1.16, merkez=m, ortu=1)
+            ciz(K, 'm_sehir', kp, sn, x=cx, y=GY-118, sc=1.12, merkez=m, ortu=1)
         if t < tSIZ+.1: c('m_at', u, x=hx, y=GY, sc=hs, rot=hr, sy=1+.0015*math.sin(t*.9), ortu=1, a=1-float(sg(t, tSAV, tSIZ)))
         mizrak_catlak(K, kp, t); metre(K, kp, t)
     return seyirci(K, kp, t)

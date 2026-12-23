@@ -1,0 +1,65 @@
+"""H sahnesinin yılanı: yilan.py'nin yolları ve su izi, ama derisi ve başları gravürden (bkz. s_H_yap.py). yilan.py'nin ÖZEL bir kopyası üstünde çalışır, ortak modül değişmez.
+  Y.yilan(K, P, kam, t, en, ...) aynı arayüz · bas_on(K,x,y,kam,en,aci,agiz,dil,ac=ibik 0..1) önden · bas(K,x,y,kam,en,aci,agiz,dil,ayna) yandan · ibik(K,x,y,kam,boy,ac,yon,ayna)
+  yukselen(K, x, su_y, kam, t, en, yuk, ...) sudan dikilen boyun + önden baş"""
+import importlib.util, os, math, functools, json, numpy as np, cv2
+import motor as M
+from motor import f32, KLASOR, koy, parca, kis, sg as sg1
+_s = importlib.util.spec_from_file_location('s_H_yilan_kopya', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yilan.py')); Y = importlib.util.module_from_spec(_s); _s.loader.exec_module(Y)
+R = Y.R; lerp, sg, egri, esit = Y.lerp, Y.sg, Y.egri, Y.esit; SIYAH = R(.085, .070, .070)
+@functools.lru_cache(1)
+def serit():
+    """[(yarı genişlik px, renk BGR 0..1, altın)] büyükten küçüğe"""
+    j = json.load(open(f'{KLASOR}/sH_serit.json')); im = cv2.imread(f'{KLASOR}/sH_serit.png'); E = M.ekle_hesapla(im)[..., 0].astype(f32)/255; F = im.astype(f32)/255; o = []; y = j['yari']
+    while y > 5: o.append((y, np.dstack([F, E]))); F = cv2.resize(F, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); E = cv2.resize(E, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); y /= 2
+    return o, j['boy']/j['yari']
+TON = dict(yesil=(1., 1., 1.), mavi=(1.30, .86, .74))
+def doku(sb, ph, wpx, nx, ny, renk, sirt, roll=0.):
+    L, boy = serit(); w = float(np.median(wpx)); T = next((q for q in reversed(L) if q[0] >= w*.9), L[0]); h, n = T[1].shape[:2]; k = T[0]; u = ((sb/boy) % 1.)*n; v = (1-np.sin(ph+roll))*.5*(h-1); r = cv2.remap(T[1], u.astype(f32).reshape(-1, 1), v.astype(f32).reshape(-1, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).reshape(-1, 4); nz = np.cos(ph); lam = np.clip(nx*-.50+ny*-.62+nz*.60, 0, 1.2)
+    C = r[:, :3]*(np.clip(.26+.92*lam, .2, 1.22)[:, None])*np.asarray(TON[renk], f32); G = r[:, 3]*np.clip(lam*1.2, 0, 1); pr = (np.clip(lam-.80, 0, 1)*1.1)**2; return C+(pr*.5)[:, None]*R(.9, 1., .95), G, lam
+Y.doku = doku
+# ---------- ibik: Goltzius'un kanadı, yelpaze gibi açılır
+_I = None
+def ibik(K, x, y, kam, boy, ac=1., yon=-math.pi/2, ayna=False, a=1., ton=None, sal=0., yay=None, bul=0.):
+    """x,y: yelpazenin kökü (dünya); boy: en uzun dikenin boyu (dünya); ac: 0 kapalı .. 1 açık (1'i aşabilir); yon: ilk uzun dikenin açık durumdaki yönü (radyan, ekran); ayna: öteki yana açılır. yay: açık yelpazenin açısı (None: kanadın kendisi ~2 radyan)"""
+    if ac <= .01 or a <= 0: return K
+    p = parca('sH_ibik'); X, Y_, z = kam; z *= M.S; L = boy*z; F, E = K; cx, cy = (x-X)*z+M.W/2, (y-Y_)*z+M.H/2; R0 = 318.; q = L/R0; d = p.d[0]
+    for c in p.d:
+        if c[0] >= q*.98: d = c
+    k, Rr, Ek = d; ac = max(ac, .02); r = int(L*1.12*max(1., ac))+3; x0, y0, x1, y1 = max(0, int(cx)-r), max(0, int(cy)-r), min(M.W, int(cx)+r), min(M.H, int(cy)+r)
+    if x1-x0 < 3 or y1-y0 < 3: return K
+    s = -1. if ayna else 1.; yy, xx = np.mgrid[y0:y1, x0:x1].astype(f32); dx, dy = xx-cx, yy-cy; ph = np.arctan2(dy, dx); ph = (ph-yon)*s; ph = (ph+math.pi*1.25) % (2*math.pi)-math.pi*1.25; A0, A1 = -.70, 1.34; gen = (yay or (A1-A0))/(A1-A0); yel = max(.05, min(1.12, ac))*gen; f = ph/yel; ok = (f > -.25) & (f < A1-A0+.25); f_ = A0+f+sal*np.sin(np.clip(f, 0, 2)*3.)*.02; ge = np.clip(ac*1.35-.30*np.clip(f/2., 0, 1), .05, 1.10); ro = np.sqrt(dx*dx+dy*dy)/q/np.maximum(.42+.58*ge, .05); mx, my = (p.mil[0]-p.x0+ro*np.cos(f_))*k, (p.mil[1]-p.y0+ro*np.sin(f_))*k; mx[~ok] = -9; r_ = cv2.remap(Rr, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255; e = cv2.remap(Ek, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255
+    if bul > 0: r_ = cv2.GaussianBlur(r_, (0, 0), bul*M.S)
+    al = r_[..., 3:]*a; c = r_[..., :3]*a
+    if ton is not None: c = c*np.asarray(ton, f32)
+    g = F[y0:y1, x0:x1]; g *= 1-al; g += c; E[y0:y1, x0:x1] = E[y0:y1, x0:x1]*(1-al)+e*a*.6; return K
+# ---------- başlar
+EGIK = -.215                                          # gravürdeki baş yana yatık; düz durması için
+def bas_on(K, x, y, kam, en, aci=0., agiz=0., dil=0., ton=None, a=1., t=0., bul=0., golge=0., don=0., ac=1., boy_ibik=4.1, ayna=False):
+    """önden baş. x,y: kafanın ortası; en: boynun yarı genişliği"""
+    sc = en/88.; r = aci+(EGIK if not ayna else -EGIK); s = -1 if ayna else 1; c, n = math.cos(aci), math.sin(aci); yer = lambda dx, dy: (x+(dx*c-dy*n)*en, y+(dx*n+dy*c)*en); k = dict(ton=ton, a=a, bul=bul); sx = 1-.14*abs(don)
+    for q, w in ((-1, .06), (1, 0.)):
+        u = kis(ac-w, 0., 1.2); ibik(K, *yer(q*.42, -.62), kam, en*boy_ibik*(.62+.38*min(1, u)), u, -math.pi/2+aci+q*(.02+.10*u), ayna=q < 0, a=a, ton=ton, sal=math.sin(t*3.1+q), bul=bul)
+    yz = lambda ad, dx, dy, rr: koy(K, ad, *yer(dx, dy), kam, sc=sc*1.05*(.75+.25*min(1, ac)), rot=r+rr, ayna=ayna, **k)
+    yz('sH_yuzgec_sol' , -1.05*s, .32, .30*s*(1-min(1, ac))+.05*math.sin(t*2.3)); yz('sH_yuzgec_sag', 1.06*s, .42, -.30*s*(1-min(1, ac))-.05*math.sin(t*2.3+1))
+    ag = agiz; koy(K, 'sH_bas_on_cene', *yer(-.02*s, -.30+ag*1.30+.0), kam, sc=sc*(1-.05*ag), rot=r-.03*s, sx=sx*(1-.04*ag), ayna=ayna, golge=golge, **k)
+    if dil > 0:                                       # çatal dil, öne ve aşağı sarkar, ucu kıvranır
+        bx, by = yer(-.10*s, 1.35+.55*ag); X, Y_, z = kam; zz = z*M.S; q = np.linspace(0, 1, 26); lx = .30*np.sin(q*3.4-t*9.)*q*dil; ly = q*2.5*dil; P = np.stack([(bx-X+(lx*c-ly*n)*en)*zz+M.W/2, (by-Y_+(lx*n+ly*c)*en)*zz+M.H/2], 1); kk = en*zz*.30; F, E = K
+        for g_, rk in ((1.34, SIYAH), (.94, R(.07, .05, .62)), (.30, R(.30, .34, .95))):
+            Y.cizgi(F, E, P[:20], np.array([1., .95, .8, .62])*kk*g_, rk, a)
+            for q2 in (-1, 1): e = P[19]; v = P[19]-P[15]; v = v/max(1e-6, np.hypot(*v)); w = np.array((-v[1], v[0]))*q2; b = np.stack([e+v*u*kk*2.6+w*(max(0., u)**1.5)*kk*1.5 for u in np.linspace(-.1, 1, 9)]); Y.cizgi(F, E, b, np.array([.60, .42, .15])*kk*g_, rk, a)
+    koy(K, 'sH_bas_on', x+don*.12*en, y, kam, sc=sc, rot=r, sx=sx, ayna=ayna, golge=golge, **k); return K
+def bas(K, x, y, kam, en, aci=0., agiz=0., dil=0., ayna=False, ton=None, a=1., t=0., bul=0., golge=0., ac=.85):
+    """yandan baş. x,y: boynun bittiği yer; aci: başın baktığı yön. ayna True: sola bakar (yilan.py'nin anlamı)"""
+    p = parca('sH_bas_yan'); sc = en/p.j['en']*1.12; k = dict(ton=ton, a=a, bul=bul); sag = not ayna; r = aci-p.j['yon'] if not sag else aci+p.j['yon']-math.pi*2; ez = 1 if ayna else -1       # gravür sola bakar; sağa bakan için yatay ayna
+    c, n = math.cos(aci), math.sin(aci); yer = lambda b, u: (x+(b*c+u*n*ez*-1)*en, y+(b*n-u*c*ez*-1)*en) if ayna else (x+(b*c+u*n)*en, y+(b*n-u*c)*en); r = aci-p.j['yon'] if ayna else aci-(math.pi-p.j['yon'])
+    yk = -1 if not ayna else 1; sy = (x+.35*en*c+yk*-.55*en*-n*-1, y+.35*en*n-.62*en*abs(c)); ibik(K, *yer2(x, y, aci, en, .15, .62, ayna), kam, en*3.0, ac, (aci-1.75 if not ayna else aci+1.75), ayna=not ayna, a=a, ton=ton, sal=math.sin(t*3.), yay=1.35, bul=bul)
+    if dil > 0: koy(K, 'sH_dil', *yer2(x, y, aci, en, 2.35-(1-dil)*1.6, .52, ayna), kam, sc=sc, rot=r+.10*math.sin(t*16)*dil, ayna=sag, **k)
+    koy(K, p, x, y, kam, sc=sc, rot=r, ayna=sag, golge=golge, **k); return K
+def yer2(x, y, aci, en, b, u, ayna):
+    """başın yerel ekseni: b ileri, u yukarı (sırt yanı)"""
+    c, n = math.cos(aci), math.sin(aci); ux, uy = (n, -c) if not ayna else (-n, c); return x+(b*c+u*ux)*en, y+(b*n+u*uy)*en
+Y.bas, Y.bas_on = bas, bas_on
+yilan, yuzen, sarma, yol_uzerinde, yol_boyu, kabarti, su_izi = Y.yilan, Y.yuzen, Y.sarma, Y.yol_uzerinde, Y.yol_boyu, Y.kabarti, Y.su_izi
+def boyun(K, P, kam, t, en, su_y=None, renk='yesil', ton=None, roll=-1.15, golge=.30, prof=None, **kw):
+    """dikine boyun: P baştan suya noktalar; su_y verilirse altı suyun içinde"""
+    P = np.asarray(P, np.float64); bat = None if su_y is None else P[:, 1]-su_y; return yilan(K, P, kam, t, en, bat=bat, renk=renk, bas_=False, ibik=0., ton=ton, golge=golge, roll=np.full(len(P), roll) if np.ndim(roll) == 0 else roll, prof=prof or (lambda u: np.interp(u, [0, .10, .45, 1], [.80, .78, 1., 1.12])), sirt=1, **kw)

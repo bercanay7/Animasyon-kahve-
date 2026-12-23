@@ -65,8 +65,78 @@ def sakal():
     k = 16; x0, y0, x1, y1 = 764, 564, 822, 652; h, w = int((y1-y0)*k), int((x1-x0)*k); C = np.zeros((h, w, 3), f32)+np.array((.80, .80, .80), f32); A = np.zeros((h, w, 3), f32); r = np.random.default_rng(4); T = egri([(775.2, 571.5), (777.6, 578), (781.6, 583.6), (786.5, 587.2), (792, 588.8), (797.5, 589.6), (802.5, 588.2), (806.6, 583.2), (808.6, 576)], .05); L = np.r_[0, np.cumsum(np.hypot(*np.diff(T, axis=0).T))]; L /= L[-1]
     u = np.r_[np.linspace(.0, 1., 25), np.linspace(.03, .97, 19)]; sira = [(0, v) for v in u[:25]]+[(1, v) for v in u[25:]]; S_ = lambda P: (np.asarray(P, np.float64)-(x0, y0))*k
     for kat, v in sorted(sira, key=lambda q: (q[0], -abs(q[1]-.5))):
-        a = np.array([np.interp(v, L, T[:, 0]), np.interp(v, L, T[:, 1])]); ic = 1-abs(v-.5)*2; boy = (10+44*ic**.75)*(1. if kat == 0 else .62+.2*r.random())*(1+r.uniform(-.07, .07)); e = np.array([797.5+(a[0]-797.5)*(.42+.12*r.random())+r.uniform(-1.6, 1.6), a[1]+boy]); o = a*.45+e*.55+np.array([(a[0]-797.5)*.16+r.uniform(-1.2, 1.2), 0]); P = S_([a-(0, 1.2), o, e]); en = (2.7 if kat == 0 else 2.3)*k; g = r.uniform(.74, .93); W_ = np.array([.75, 1., .9, .55, .08])*en
+        a = np.array([np.interp(v, L, T[:, 0]), np.interp(v, L, T[:, 1])]); ic = 1-abs(v-.5)*2; boy = (10+44*ic**.75)*(1. if kat == 0 else .62+.2*r.random())*(1+r.uniform(-.07, .07)); e = np.array([797.5+(a[0]-797.5)*(.42+.12*r.random())+r.uniform(-1.6, 1.6), a[1]+boy]); o = a*.45+e*.55+np.array([(a[0]-797.5)*.16+r.uniform(-1.2, 1.2), 0]); P = S_([a-(0, 1.2), o, e]); en = (2.7 if kat == 0 else 2.3)*k; g = r.uniform(.74, .93); W_ = np.array([.22, .80, 1., .88, .52, .07])*en
         firca(A, P, W_+1.15*k, (1, 1, 1), 1., 0, (.02, .1), 1, titre=.05); firca(C, P, W_+1.15*k, (.105, .085, .095), 1., 0, (.02, .1), 1, titre=.05); firca(C, P, W_, (g*1.0, g*.985, g*.985), 1., .10, (.02, .12), int(v*1000)+kat, titre=.10); q = S_([a+(.5, .5), o+(.55, 0), e*.93+a*.07+(.2, 0)]); firca(C, q, W_*.16, (.16, .13, .15), .85, .15, (.2, .4), int(v*999)+7, titre=.2)
     a = np.clip(A[..., 0], 0, 1); yy = (np.arange(h)/k+y0)[:, None]; im = np.dstack([np.clip(C, 0, 1)*255, a*255]).astype(np.uint8); im, X, Y = kirp(im, k, x0, y0); yaz('sC_sakal', im, k, X, Y, (797.5, 586.), kaynak='kendi çizim')
+# ---------- düşman miğferi (önden, sorguçlu; göz delikleri açık): y_ogul1_ayakta koordinatı
+def migfer():
+    from at_firca import firca, egri, gurultu
+    k = 12; x0, y0, x1, y1 = -56, 196, 34, 326; h, w = (y1-y0)*k, (x1-x0)*k; S_ = lambda P: (np.asarray(P, np.float64)-(x0, y0))*k; cx = -12.; ay = lambda P: [(2*cx-x, y) for x, y in P]
+    dis = egri([(cx, 238), (cx-15, 241), (cx-25, 252), (cx-29.5, 268), (cx-30, 286), (cx-28, 302), (cx-22, 316), (cx-14, 322), (cx-8.5, 312), (cx-5.5, 303)], .1); dis = np.vstack([dis, np.array(ay(dis[::-1]))]); goz_ = egri([(cx-4.4, 289), (cx-8, 283.6), (cx-15, 281.8), (cx-21.4, 285.5), (cx-19, 291.6), (cx-11, 293.4), (cx-4.4, 289)], .1); al = np.zeros((h, w), np.uint8); P8 = lambda P: [np.round(S_(P)*16).astype(np.int32)]
+    A = np.zeros((h, w, 3), f32); C = np.zeros((h, w, 3), f32)+np.array((.105, .085, .095), f32); r = np.random.default_rng(3)
+    for i, a in enumerate(np.linspace(-1.18, 1.18, 31)):        # sorguç: kızıl at kılı, yelpaze
+        b = 30-9*abs(a)**1.5+r.uniform(-1.5, 1.5); p = [(cx+13*a*.55, 243+5*abs(a)), (cx+(13+b*.55)*math.sin(a)*.95, 243-b*.55*math.cos(a*.8)+3*abs(a)), (cx+(12+b*1.02)*math.sin(a)*1.02, 246-b*1.12*math.cos(a*.9)+7*abs(a))]; g = r.uniform(.75, 1.15); W_ = np.array([2.6, 3.9, 1.0])*k; firca(A, S_(p), W_+1.5*k, (1, 1, 1), 1., 0, (0, .05), i); firca(C, S_(p), W_+1.5*k, (.09, .07, .10), 1., 0, (0, .05), i); firca(C, S_(p), W_*.8, np.array((.13, .10, .50))*g, 1., .15, (0, .1), i, titre=.1); firca(C, S_(np.array(p)+(.7, 0)), W_*.20, (.22, .28, .80), .8, .2, (.1, .3), i+50)
+    m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, P8(dis), 255, cv2.LINE_AA, 4); d = cv2.dilate(m, ell(int(1.7*k))); a_ = np.maximum(A[..., 0], d.astype(f32)/255); w_ = d.astype(f32)[..., None]/255; C = C*(1-w_)+np.array((.095, .075, .085), f32)*w_; w_ = m.astype(f32)[..., None]/255
+    yy, xx = np.mgrid[0:h, 0:w].astype(f32); u, v = xx/k+x0, yy/k+y0; sh = np.clip(1.08-.030*np.abs(u-cx+7)-.0045*np.clip(v-262, 0, 99), .35, 1.1); n = np.clip(.62*sh+.10*gurultu(h, w, 30, 4)+.05*gurultu(h, w, 5, 5), 0, 1)[..., None]; G = np.where(n < .5, np.array((.10, .20, .32), f32)+(np.array((.32, .54, .69), f32)-np.array((.10, .20, .32), f32))*n/.5, np.array((.32, .54, .69), f32)+(np.array((.52, .78, .90), f32)-np.array((.32, .54, .69), f32))*(n-.5)/.5); C = C*(1-w_)+G*w_
+    def cz(P, W_, a=.92, t=0, renk=(.10, .08, .09)): firca(C, S_(P), np.array(W_)*k, renk, a, .08, (.08, .3), t, titre=.12)
+    for s_ in (-1, 1):
+        f = lambda P: [(cx+s_*(x-cx), y) for x, y in P]
+        for i in range(13): y = 247+i*2.6; b = 6+7*math.sin(i*.8)**2; e = 25*math.sqrt(max(.05, 1-((262-min(y, 262))/26)**2)); cz(f([(cx-e+.4, y), (cx-e+b*.6, y+1.2), (cx-e+b, y+3.2)]), [1.25, .8, .2], .85, i+s_*40)
+        for i in range(9): y = 294+i*2.7; cz(f([(cx-28.5+i*.8, y), (cx-23+i*.5, y+1.2), (cx-19+i*.3, y+3.4)]), [1.1, .7, .2], .85, i+s_*60)
+        cz(f([(cx-29, 277.5), (cx-20, 274.8), (cx-10, 275.6), (cx-3.6, 280.2)]), [1.5, 2.0, 2.0, 1.4], .95, 5); cz(f([(cx-29, 280.4), (cx-20, 277.8), (cx-10, 278.6)]), [.7, .9, .4], .8, 6); cz(f([(cx-3.6, 281), (cx-4.2, 292), (cx-4.9, 303)]), [1.6, 1.4, 1.2], .95, 8); cz(f([(cx-18, 305), (cx-14, 311), (cx-10, 313)]), [.4, .9, .3], .8, 9)
+    cz([(cx, 240), (cx, 258), (cx, 278)], [2.0, 1.5, 1.0], .95, 11); cz([(cx+2.2, 243), (cx+2.2, 258), (cx+1.6, 276)], [.5, .8, .3], .8, 12, (.60, .86, .95)); cz([(cx-13, 246), (cx-18, 256), (cx-19, 268)], [.6, 2.2, .5], .55, 13, (.62, .88, .96))
+    g = np.zeros((h, w), np.uint8); cv2.fillPoly(g, P8(goz_)+P8(ay(goz_)), 255, cv2.LINE_AA, 4); hal = cv2.dilate(g, ell(int(1.5*k))).astype(f32)[..., None]/255; C = C*(1-hal)+np.array((.075, .055, .065), f32)*hal; a_ = a_*(1-g.astype(f32)/255); im = np.dstack([np.clip(C, 0, 1)*255, a_*255]).astype(np.uint8); im, X, Y = kirp(im, k, x0, y0); yaz('sC_migfer', im, k, X, Y, (cx, 300), kaynak='kendi çizim')
+# ---------- Aşil'in çadırı: altın çizgi
+def cadir():
+    import masal_arac as ma
+    tv = ma.Tuval(700, 760, 2.2); r = np.random.default_rng(8); cx = 330.; R = lambda v: 24+176*v**1.55; ust, ete = 118., 372.; Y = lambda v: ust+(ete-ust)*v; dil = 12
+    cat = lambda s, v: (cx+R(v)*math.sin(s), Y(v)+R(v)*.10*math.cos(s))       # s: -pi/2..pi/2 çatı dilimi
+    sag = [cat(math.pi/2, v) for v in np.linspace(0, 1, 30)]; sol = [cat(-math.pi/2, v) for v in np.linspace(0, 1, 30)]; duv = lambda s, y: (cx+(200+26*(max(0., y-ete)/300)**1.3)*math.sin(s), y+(20+16*(y-ete)/300)*math.cos(s)); T = np.linspace(-math.pi/2, math.pi/2, dil+1); ALT = 668.
+    tv.dolu(sol+[cat(s, 1) for s in np.linspace(-math.pi/2, math.pi/2, 30)]+sag[::-1]); tv.dolu([duv(s, ete-8) for s in np.linspace(-math.pi/2, math.pi/2, 30)]+[duv(s, ALT) for s in np.linspace(math.pi/2, -math.pi/2, 30)])
+    for s in T: tv.cizgi([cat(s, v) for v in np.linspace(0, 1, 26)], 4.2 if abs(s) > 1.5 else 2.5, titre=.5, tohum=int(s*100)+300)
+    for i in range(dil):                                # çatı dilimleri: biri dolu tarama, biri seyrek
+        a, b = T[i], T[i+1]; m = 11 if i % 2 else 4
+        for j in range(1, m): s = a+(b-a)*j/m; v0 = .30+.18*r.random() if i % 2 else .62+.2*r.random(); tv.cizgi([cat(s, v) for v in np.linspace(v0, .985, 16)], 1.9 if i % 2 else 1.3, titre=.3, tohum=i*20+j, uc=(.05, .5))
+    for i in range(16):                                 # saçak dilleri
+        a, b = [(-math.pi/2)+math.pi*q/16 for q in (i, i+1)]; p, q = duv(a, ete-6), duv(b, ete-6); o = ((p[0]+q[0])/2, (p[1]+q[1])/2+52); P = ma.egri([p, (p[0]*.88+o[0]*.12, p[1]*.45+o[1]*.55), o, (q[0]*.88+o[0]*.12, q[1]*.45+o[1]*.55), q], 30); tv.sil(np.vstack([P, [q, p]])); tv.cizgi(P, 3.2, titre=.3, tohum=i); tv.cizgi(P*[1, .82]+[0, .18*(ete+2)], 1.5, titre=.2, tohum=i+40); cv2.circle(tv.q, tuple(int(v*tv.k*tv.SS*16) for v in (o[0], o[1]-24)), int(5*tv.k*tv.SS*16), 255, -1, cv2.LINE_AA, 4)
+    tv.cizgi([duv(s, ete-8) for s in np.linspace(-math.pi/2, math.pi/2, 40)], 4.2, titre=.3); tv.cizgi([duv(s, ete+1) for s in np.linspace(-math.pi/2, math.pi/2, 40)], 2.0, titre=.3)
+    kap = lambda y, s: cx+s*(8+66*(max(0., y-ete-30)/(ALT-ete-30))**.8)              # kapı: iki yana toplanmış perde
+    for s in T:
+        if abs(s) > .30: tv.cizgi([duv(s, y) for y in np.linspace(ete+42, ALT, 20)], 4.0 if abs(s) > 1.5 else 2.3, titre=.5, tohum=int(s*70)+900)
+    for i in range(dil):
+        a, b = T[i], T[i+1]
+        if abs(a+b)/2 < .30: continue
+        m = 10 if i % 2 else 3
+        for j in range(1, m): s = a+(b-a)*j/m; y0_ = ete+60+r.uniform(0, 70 if i % 2 else 150); tv.cizgi([duv(s, y) for y in np.linspace(y0_, ALT-3, 12)], 1.7 if i % 2 else 1.2, titre=.3, tohum=i*30+j+500, uc=(.05, .6))
+    ic = [(kap(y, -1), y) for y in np.linspace(ete+34, ALT+17, 24)]+[(kap(y, 1), y) for y in np.linspace(ALT+17, ete+34, 24)]; tv.sil(ic)
+    for s in (-1, 1):
+        tv.cizgi([(kap(y, s), y) for y in np.linspace(ete+34, ALT+17, 24)], 4.0, titre=.4)
+        for j in range(1, 7): tv.cizgi([(cx+s*(8+(66+j*9-26*math.sin(math.pi*u)*(j/7))*u**.8), ete+34+(ALT+12-ete-34)*u) for u in np.linspace(.12+.05*j, 1, 18)], 1.8, titre=.3, tohum=j+s*9+70, uc=(.05, .5))
+        tv.cizgi(ma.egri([(cx+s*44, 560), (cx+s*62, 552), (cx+s*92, 558)], 14), 5., titre=.2)
+    for j in range(9): u = (j+.5)/9; y = ete+70+u*(ALT-ete-66); tv.cizgi([(cx-(8+60*u**.8)*.82, y), (cx+(8+60*u**.8)*(.1+.5*r.random()), y+3)], 1.3, a=.9, tohum=j)      # içerinin karanlığı
+    tv.cizgi([(cx, 62), (cx, ust+4)], 6.5, uc=(.8, 1)); cv2.circle(tv.q, tuple(int(v*tv.k*tv.SS*16) for v in (cx, 60)), int(11*tv.k*tv.SS*16), 255, -1, cv2.LINE_AA, 4); F = ma.egri([(cx+4, 74), (cx+60, 58), (cx+110, 84), (cx+176, 62)], 40); G_ = ma.egri([(cx+4, 116), (cx+58, 100), (cx+106, 122), (cx+176, 62)], 40); tv.cizgi(F, 3.4); tv.cizgi(G_, 3.4)
+    for j in range(1, 12): u = j/12; p, q = F[int(u*(len(F)-1))], G_[int(u*(len(G_)-1))]; tv.cizgi([p, q], 1.5)
+    K_ = (540., 604.); tv.cizgi([(474, 690), (604, 398)], 6., uc=(.9, .6)); tv.cizgi(ma.egri([(604, 398), (600, 368), (622, 342), (624, 372), (604, 398)], 20), 3.6)      # mızrak ve kalkan
+    tv.sil([(K_[0]+84*math.cos(a), K_[1]+88*math.sin(a)) for a in np.linspace(0, 2*math.pi, 40)]); tv.dolu([(K_[0]+84*math.cos(a), K_[1]+88*math.sin(a)) for a in np.linspace(0, 2*math.pi, 40)])
+    for q, wd in ((84, 5.), (70, 2.2), (44, 2.6), (14, 4.)): tv.cizgi([(K_[0]+q*math.cos(a), K_[1]+q*1.05*math.sin(a)) for a in np.linspace(0, 2*math.pi, 60)], wd, uc=(1, 1))
+    for i in range(40): a = 2*math.pi*i/40; tv.cizgi([(K_[0]+48*math.cos(a), K_[1]+50*math.sin(a)), (K_[0]+66*math.cos(a), K_[1]+69*math.sin(a))], 1.6 if i % 2 else 3.)
+    for i in range(9): a = 2*math.pi*i/9-.3; tv.cizgi([(K_[0]+15*math.cos(a), K_[1]+16*math.sin(a)), (K_[0]+40*math.cos(a+.12), K_[1]+42*math.sin(a+.12))], np.array([5., 3., 1.]))
+    for s, x in ((-1, 38), (1, 668)): tv.cizgi(ma.egri([duv(s*math.pi/2, ete-4), ((duv(s*math.pi/2, ete)[0]+x)/2, 540), (x, 694)], 20), 2.4); tv.cizgi([(x-s*6, 676), (x+s*4, 706)], 7.)
+    for i in range(46): x = r.uniform(20, 680); y = 690+r.uniform(-2, 46)*(1-abs(x-350)/420); b = r.uniform(18, 70); tv.cizgi([(x-b/2, y), (x+b/2, y+r.uniform(-2, 2))], 1.5, uc=(.1, .1), tohum=i)
+    ma.kaydet('sC_cadir', tv, (38, 700), (cx+176, 62), mil=(cx, 690))
+# ---------- kapının parmaklığı: 156v kemerine göre (110 x 150 birim), dişlerin ucu mil
+def parmaklik():
+    from at_firca import firca, gurultu
+    k = 10; w, h = 1120, 1560; C = np.zeros((h, w, 3), f32); A = np.zeros((h, w, 3), f32); n = np.clip(.52+.20*gurultu(h, w, 60, 3)+.16*gurultu(h, w, 9, 4), 0, 1)[..., None]; r = np.random.default_rng(6); G = np.where(n < .5, np.array((.12, .22, .34), f32)+(np.array((.33, .55, .69), f32)-np.array((.12, .22, .34), f32))*n/.5, np.array((.33, .55, .69), f32)+(np.array((.54, .78, .89), f32)-np.array((.33, .55, .69), f32))*(n-.5)/.5)
+    def cubuk(P, en, t):
+        m = np.zeros((h, w, 3), f32); firca(m, P, en+16, (1, 1, 1), 1., 0, (0, 0), t, titre=.05); C[:] = C*(1-m)+np.array((.075, .060, .070), f32)*m; A[:] = np.maximum(A, m); q = np.zeros((h, w, 3), f32); firca(q, P, en, (1, 1, 1), 1., 0, (0, 0), t+1, titre=.06); C[:] = C*(1-q)+G*q; d = np.array(P[-1], float)-np.array(P[0], float); d /= np.hypot(*d); N = np.array((-d[1], d[0])); L = np.hypot(*(np.array(P[-1], float)-np.array(P[0], float))); firca(C, np.array(P)+N*en*.33*(1 if d[1] > d[0] else -1), en*.16, (.10, .13, .20), .75, .3, (.1, .1), t+2, titre=.3); firca(C, np.array(P)-N*en*.28*(1 if d[1] > d[0] else -1), en*.14, (.62, .84, .94), .7, .4, (.2, .2), t+3, titre=.3)
+        for i in range(int(L/19)): u = (i+.5)/int(L/19); c = np.array(P[0])+d*L*u; b = en*(.20+.25*r.random()); firca(C, [c+N*en*.42, c+N*(en*.42-b)+d*4], [3.4, 1.], (.10, .10, .14), .8, .2, (0, .4), int(t*31+i))
+    X = [90+i*157 for i in range(7)]; Y = [70+i*215 for i in range(7)]
+    for i, y in enumerate(Y): cubuk([(-20, y), (w*.5, y+r.uniform(-5, 5)), (w+20, y+r.uniform(-4, 4))], 30, 10+i*7)
+    for i, x in enumerate(X):
+        cubuk([(x, -20), (x+r.uniform(-4, 4), h*.5), (x, h-150)], 34, 80+i*7)
+        for y in Y: cv2.circle(C, (int(x*8), int((y+1)*8)), int(12.5*8), (.075, .06, .07), -1, cv2.LINE_AA, 3); cv2.circle(C, (int((x-1.5)*8), int((y-1)*8)), int(9*8), (.42, .66, .80), -1, cv2.LINE_AA, 3); cv2.circle(C, (int((x-4)*8), int((y-4)*8)), int(3.4*8), (.78, .93, .98), -1, cv2.LINE_AA, 3)
+        uc = np.array([(x-30, h-160), (x+30, h-160), (x+21, h-105), (x, h-14), (x-21, h-105)]); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round((uc+(uc-uc.mean(0))*.24)*8).astype(np.int32)], 255, cv2.LINE_AA, 3); m = m.astype(f32)[..., None]/255; C = C*(1-m)+np.array((.075, .06, .07), f32)*m; A = np.maximum(A, m); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(uc*8).astype(np.int32)], 255, cv2.LINE_AA, 3); m = m.astype(f32)[..., None]/255; C = C*(1-m)+G*1.05*m; firca(C, [(x+9, h-150), (x+7, h-100), (x+1, h-40)], [7, 6, 1.], (.10, .13, .20), .8, .2, (.1, .2), i); firca(C, [(x-9, h-150), (x-7, h-100), (x-1, h-45)], [5, 4, 1.], (.66, .87, .95), .7, .3, (.1, .2), i+9)
+    im = np.dstack([np.clip(C, 0, 1)*255, np.clip(A[..., 0], 0, 1)*255]).astype(np.uint8); yaz('sC_parmaklik', im, k, 0, 0, (w/2/k, (h-14)/k), kaynak='kendi çizim')
 if __name__ == '__main__':
     for a in sys.argv[1:]: globals()[a]()

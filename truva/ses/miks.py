@@ -47,7 +47,7 @@ def main():
     S_I = [M.Z.video(M.Z.Z['SAHNE'][q]) for q in 'IJ']; z = np.zeros(len(tt)); s0 = [(a, b) for k, a, b in satir]; B_ = []
     for a, b in s0: (B_ and a-B_[-1][1] < .70) and B_.__setitem__(-1, (B_[-1][0], b)) or B_.append((a, b))
     for a, b in B_: z = np.maximum(z, np.interp(tt, [a-.22, a-.06, b+.05, b+.60], [0, 1, 1, 0], left=0, right=0)) if not (S_I[0] < a < S_I[1]) else np.maximum(z, np.interp(tt, [a-.18, a-.05, b+.02, b+.32], [0, 1, 1, 0], left=0, right=0))
-    ko = lambda f: np.interp(np.log2(np.maximum(f, 20)), np.log2([20, 150, 320, 700, 3200, 5200, 9000, 24000]), [0, 1., 4.5, 6., 6., 4., 2., 2.]); ya = tarak(ya, z, ko)
+    ko = lambda f: np.interp(np.log2(np.maximum(f, 20)), np.log2([20, 150, 320, 700, 3200, 5200, 9000, 24000]), [0, 1., 3., 3.8, 3.8, 3., 1.5, 1.5]); ya = tarak(ya, z, ko)
     # satır satır düzey: müzik+efekt sözün ALT dB altına
     py = guc(ya); G = []; g = np.zeros(len(tt)); yl = {k: L_(py[(tt > a) & (tt < b)].mean()) for k, a, b in satir if ((tt > a) & (tt < b)).any()}; orta = float(np.median([q for q in yl.values() if q > -50]))
     for k, a, b in satir:

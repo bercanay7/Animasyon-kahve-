@@ -10,6 +10,7 @@ from masal import *
 from zaman import A, Z
 import masal as M, oyun as O
 us = lambda u, a, b: kis((u-a)/(b-a))
+ALT = None                                             # s_F2_gercek koyar: altın yüzün altından çıkan gerçek portre
 # ---------- anlar
 T0 = A('F08')-.45
 tSUN, tGOT, tGUN, tIPL, tKOP, tKAC = [A('F08@'+w) for w in ('Sunağa', 'götürecekleri', 'gün', 'iplerimi', 'koparıp', 'kaçtım')]
@@ -153,7 +154,8 @@ def ev_(t, yuz=True):
     D('m_ev_cocuk_2', us_(.70, .98), kis((t-tCOC-.24)/1.0), x=c2.mil[0]+44*kac, y=c2.mil[1]+hop(0), **({} if t > tCOC+.24 else dict(sy=M._nefes(t+1, 2), rot=.008*math.sin(t*1.1+1)+.05*kac)))
     if t < tBAB+.12: D('m_ev_baba', us_(.55, .92), 0., sy=M._nefes(t, 1.4), rot=-.02*float(sg(t, tYAS-.1, tBAB)))
     D('m_ev_cocuk_1', us_(.65, .96), kis((t-tCOC-.34)/1.05), x=c1.mil[0]+36*kac, y=c1.mil[1]+hop(1.4), **({} if t > tCOC+.34 else dict(sy=M._nefes(t+2, 2), rot=.006*math.sin(t*.9)+.04*kac)))
-    if yuz and t >= tBAB+.12: toz_yuz(K, kam, t)
+    if ALT and t >= tACI: ALT(K, kam, t)
+    if yuz and tBAB+.12 <= t < tDOK+1.6: toz_yuz(K, kam, t)
     if kEV+.25 < t < e09+.3: el_(K, kam, t, float(1-sg(t, tGOR+.25, e09+.2)))
     return K, kam, kam_ev
 # ---------- 7. babanın tozu: figür -> yüz -> (yüz gözden açılır) dökülür, gözde toplanır

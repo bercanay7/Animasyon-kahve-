@@ -4,6 +4,7 @@ Dünya birimi: 1080p pikseli; (0,0) genç adamın karesinin ortası. kam=(x,y,z)
 from motor import *
 from zaman import A, C
 import oyun as O, portre, kass_oyna as KO, masal as MS
+from s_L_serit import banderol
 SIN, KAS, KRA, RAH = (0., 60., 980.), (-2050., 40., 1010.), (-4080., 20., 960.), (-6150., 70., 1060.)      # x, y, boy
 IPK = [(-186, 187), (-330, 262), (-640, 338), (-1050, 322), (-1500, 366), (-2050, 392), (-2800, 344), (-3500, 372), (-4080, 398), (-4850, 340), (-5500, 368), (-6150, 392), (-7000, 330), (-8200, 372)]
 @functools.lru_cache(1)
@@ -23,22 +24,17 @@ def iplik_ciz(K, k, t, L, g=1., uc=1., bas=None, kalin=6.5):
     for u in np.linspace(0, n-1, 26).astype(int): isik_noktasi(F, q[u, 0], q[u, 1], 24*z**.5, .085*g*(.15+1.7*m[u]), (.38, .74, 1.))
     if uc < 1: isik_noktasi(F, *q[-1], 30, 1.1*g)
     return K
-# ---------- kendi sesleri: beyaz çizgiler
-def sesler(F, x, y, z, t, k, dt, tur, g=1.):
-    """k: sözün anahtarı ('D02'); dt: o sözün zamanından şimdiye kayma. Her hecede ağızdan bir demet çizgi çıkar. tur: 'rahip' dümdüz fırlar · 'kral' yumuşak yay · 'kass' yükselir, düşer"""
-    for wi, w in enumerate(C[k]['w']):
-        H_ = max(1, sum(c in 'aeıioöuü' for c in w[0].replace('İ', 'i').replace('I', 'ı').lower())); 
-        for h in range(H_):
-            t0 = w[1]+(w[2]-w[1])*h/H_+dt; u = t-t0; L = dict(rahip=.42, kral=.85, kass=.95)[tur]
-            if not 0 < u < L: continue
-            v = u/L; r = np.random.default_rng(wi*31+h*7+len(k)); a = g*min(1, v*9)*(1-v)**1.1
-            if tur == 'rahip':
-                for i in range(9): th = math.pi+(-.46+.92*(i+.5)/9)+r.uniform(-.05, .05); R0 = 26+640*cik(v)*r.uniform(.7, 1.1); L_ = 170*(1-.6*v)*r.uniform(.5, 1.2); c, s = math.cos(th), math.sin(th); P = [(x+c*(R0+L_*q)*z, y+s*(R0+L_*q)*z*.9) for q in np.linspace(0, 1, 8)]; cizgi(F, np.array(P)*S, 8.5*z*S*(1-.4*v), (.97, .95, .94), a, uc=(.15, .5))
-            if tur == 'kral':
-                for i in range(3): P = [(x+(40+330*cik(v)+190*q)*z, y+(-46+46*i+26*math.sin(q*3.0+i+v*4)-50*v*(i-1)*-1)*z) for q in np.linspace(0, 1, 18)]; cizgi(F, np.array(P)*S, 7*z*S, (.96, .94, .93), a*.9, uc=(.1, .1))
-            if tur == 'kass':
-                for i in range(7):
-                    th = -1.57+(-1.15+2.3*(i+.5)/7)+r.uniform(-.1, .1); vx, vy = math.cos(th)*330*r.uniform(.7, 1.2), math.sin(th)*300*r.uniform(.8, 1.2); px, py = x+vx*u*z, y+(vy*u+.5*980*u*u)*z; aci = math.atan2(vy+980*u, vx); L_ = 74*z*(1-.3*v); P = [(px+math.cos(aci)*L_*q, py+math.sin(aci)*L_*q) for q in np.linspace(-.5, .5, 6)]; cizgi(F, np.array(P)*S, 7*z*S, (.95, .93, .93), g*(1-v)**.6, uc=(.1, .3))
+# ---------- kendi sesleri: ağızdan çıkan beyaz şerit (konuşma şeridi)
+def ses_serit(F, x, y, z, t, t0, tur, tb):
+    """tur: 'rahip' gergin, köşeli, hızla fırlar · 'kral' ağır ağır dalgalanarak akar · 'kass' yükselir, sonra takatsiz yere düşer. x,y: dudak (ekran). tb: bittiği an"""
+    u = t-t0
+    if u <= 0: return
+    a = 1-float(sg(t, tb-.10, tb+.12)); Q = lambda L: [(x+px*z, y+py*z) for px, py in L]
+    if tur == 'rahip':                                 # gergin, köşeli: bağırış
+        s = 9*math.sin(t*29)*math.exp(-1.8*u); L = [(-10, 0), (-130, -30), (-215, 26-s), (-330, -70+s), (-450, -8-s), (-600, -120+s*2), (-760, -40-s*2), (-960, -170+s*2), (-1150, -120)]; P = np.array(Q(L)); D = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; q = np.linspace(0, D[-1], 300); P = np.stack([np.interp(q, D, P[:, i]) for i in (0, 1)], 1); P = cv2.GaussianBlur(P.astype(f32)[:, None], (1, 31), 4.2, borderType=cv2.BORDER_REPLICATE)[:, 0]; banderol(F, P, 112*z, (90+1500*cik(u/.55)+160*u)*z, kivrim=.13/z, faz=.10+.16*math.sin(t*19), a=a, tohum=3, sert=1.)
+    if tur == 'kral': d = lambda i: 14*math.sin(t*2.6-i*.9); banderol(F, Q([(6, 0), (120, 20+d(1)), (250, -44+d(2)), (400, -96+d(3)), (560, -30+d(4)), (720, 34+d(5)), (900, -40+d(6)), (1120, -100)]), 104*z, (50+760*cik(u/1.2))*z, kivrim=.50/z, faz=-.25+t*.35-tb*.35, a=a, tohum=5)
+    if tur == 'kass':                                  # yükselir, ağzından kopar, iki karış ötede yere düşer
+        kop = max(0., u-.66); s = 6*math.sin(t*5); L = [(6, -4), (74, -44), (150, -140+s), (250, -232-s), (372, -262+s), (478, -206), (548, -104-s), (600, 30)]; banderol(F, Q(L), 98*z, (40+920*cik(u/.62))*z, d0=0. if kop <= 0 else (70+130*cik(kop/.3))*z, kivrim=(.55+.5*min(1, kop))/z, faz=.15+u*.5+kop*1.3, a=a, tohum=9, oteleme=(22*kop*z, .5*1500*kop*kop*z), don=.9*kop*kop)
 def gorunur(k, x, boy): return abs((x-k[0])*k[2]) < 960+boy*k[2]*.85
 def zemin(k, t, g=1.):
     K = MS.zemin((k[0]*.55, k[1], .9+.1*k[2]), t, guc=g, yildiz=.8); return K[0].copy(), K[1].copy()
@@ -58,13 +54,13 @@ def kare(t, lev, b, kam_lev):
     durak = hiz < 260                                 # savrulurken yüz işlevlerini atla (hız)
     if gorunur(k, RAH[0], RAH[2]*1.25):
         dt = t3-A('D02'); ag = portre.soz_agzi(t-dt, 'D02') if durak else 0.; b_ = O.gec(t, [(0, (-1., 0.)), (min(tKR-.62, A('L03@konuştu')), (-.5, 1.))], .15, 0, .05); u = O.vur(t, t3+.02, .3, .1, .15); portre.laokoon(K, sx(RAH[0])+10*ag, sy(RAH[1]), RAH[2]*z, bakis=b_, agiz=.40+.60*ag, kas=1., bas=.25*u*ag, kol=.12+.22*u+.03*math.sin(t*9)*ag, nefes=ag, golge=.4, kirp=O.zarf(t, tKR-.60, .05, .02, .09))
-        if durak: p = portre.yeri('laokoon', 'dudak', sx(RAH[0]), sy(RAH[1]), RAH[2]*z); sesler(F, p[0]-46*z, p[1]+6*z, z, t, 'D02', dt, 'rahip')
+        if durak: p = portre.yeri('laokoon', 'dudak', sx(RAH[0]), sy(RAH[1]), RAH[2]*z); ses_serit(F, p[0]-4*z, p[1]+8*z, z, t, t3+.04, 'rahip', tKR-.40)
     if gorunur(k, KRA[0], KRA[2]):
         dt = tKR-A('F12'); ag = portre.soz_agzi(t-dt, 'F12') if durak else 0.; portre.priamos(K, sx(KRA[0]), sy(KRA[1]), KRA[2]*z, bakis=O.gec(t, [(0, (0., 0.)), (tKR+.30, (1., .15))], .15, 0, .05), agiz=ag*.85, bas=.5*O.zarf(t, tKR+.35, .18, .25, .4), yas=.16, nefes=.5+.5*math.sin(t*1.7), golge=.4)
-        if durak: p = portre.yeri('priamos', 'dudak', sx(KRA[0]), sy(KRA[1]), KRA[2]*z); sesler(F, p[0]+34*z, p[1]-6*z, z, t, 'F12', dt, 'kral')
+        if durak: p = portre.yeri('priamos', 'dudak', sx(KRA[0]), sy(KRA[1]), KRA[2]*z); ses_serit(F, p[0]+6*z, p[1]+2*z, z, t, tKR+.08, 'kral', tKA-.36)
     if gorunur(k, KAS[0], KAS[2]):
         dt = tKA-A('J02'); ag = portre.soz_agzi(t-dt, 'J02') if durak else 0.; son_ = float(sg(t, A('L03@sesiyle#3')+.1, A('L03@sesiyle#3')+.7)); KO.kassandra(K, sx(KAS[0]), sy(KAS[1])+8*son_, KAS[2]*z, bakis=O.gec(t, [(0, (0., 0.)), (A('L03@sesiyle#3')+.15, (-.2, .9))], .2, 0, .05), agiz=ag, kas=1.6-.5*son_, bas=-.05*math.sin(t*3.1)*(1-son_)+.09*son_, kirp=.45*son_, golge=.4)
-        if durak: sesler(F, sx(KAS[0])+14*z, sy(KAS[1])+92*z, z, t, 'J02', dt, 'kass')
+        if durak: ses_serit(F, sx(KAS[0])+22*z, sy(KAS[1])+92*z, z, t, tKA+.10, 'kass', tO-.16)
     uc = kis((t-b+.04)/1.05)**1.6; kop = kis((t-tKOP)/.42); don_ = None
     if gorunur(k, SIN[0], SIN[2]):
         ag = portre.soz_agzi(t, ['L02', 'L03'])*.72; gu = .55*float(sg(t, t3S-.05, t3S+.25)); w = float(sg(t, tHE, tHE+.2)); portre.sinon(K, sx(0), sy(SIN[1]), SIN[2]*z, bakis=(0., 0.) if t > b+.5 or t < t3 else (0., 0.), kirp=O.zarf(t, tHE-.42, .06, .02, .10), agiz=ag, gulus=gu, bas=.12*math.sin(t*2.7)*w*(1-float(sg(t, t3S, t3S+.2))), nefes=.5+.5*math.sin(t*1.6), golge=.4, a=min(1., g*1.25) if lev is not None else 1.)

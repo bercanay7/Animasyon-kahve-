@@ -31,11 +31,17 @@ def zemin(kam, yan=None, guc=1.7):
             if u1 <= u0 or v1 <= v0: continue
             gx, gy = xx[v0:v1, u0:u1]+.5, yy[v0:v1, u0:u1]+.5; m = np.clip(np.minimum(np.minimum(gx-X0, X1-gx), np.minimum(gy-Y0, Y1-gy))+.5, 0, 1)*min(1., v); q = np.clip((gy-Y0)/max(1., Y1-Y0), 0, 1)[..., None]; f = F[v0:v1, u0:u1]; f *= 1-m[..., None]; f += m[..., None]*(np.array((.16, .52, .96), f32)*(1-q)+np.array((.55, .90, 1.), f32)*q)*max(1., v)
     koy(K, 'sK_yama2', kam=kam); return koy(K, 'sK_yama', kam=kam)
+@functools.lru_cache(1)
+def at_ardi():
+    """atın arkasında kalan pencereler (at kendi yerindeyken ışıkları üstüne taşmasın)"""
+    p = parca('g_at_kapali'); al = p.d[0][1][..., 3]; o = []
+    for x, y, a, b, g in PEN: i, j = int((y+b/2-p.y0)*p.k), int((x+a/2-p.x0)*p.k); o.append(0 <= i < p.h and 0 <= j < p.w and al[i, j] > 100)
+    return o
 def hale(F, kam, yan, g=1., r=5.):
     """yanan pencerelerin çevresindeki sıcak ışık: küçük ekranda da seçilsin"""
     X, Y, z = kam
-    for (x, y, a, b, gg), v in zip(PEN, yan):
-        if v <= .01: continue
+    for (x, y, a, b, gg), v, gz in zip(PEN, yan, at_ardi()):
+        if v <= .01 or gz: continue
         px, py = (x+a/2-X)*z+960, (y+b/2-Y)*z+540
         if -60 < px < 1980 and -60 < py < 1140: isik_noktasi(F, px, py, r+1.9*z, .52*g*v, (.20, .56, 1.))
     return F
@@ -73,9 +79,12 @@ def goz_kapa(K, x, y, en, k, yon=1, rot=0., ten=(.86, .85, .90), koyu=(.12, .09,
 ORT = portre.SINON['orta']
 def _po(): x, y, k = portre.yeri('sinon', portre.SINON['orta'], 960, 540, 1000.); return 1000./k      # portre boyu / birim
 BOYB = _po()
-def genc(K, kam, x, y, sc, bakis=(-1., 0.), kirp=0., agiz=0., bas=0., ton=(.62, .50, .44), govde=True, a=1., maske=None, t=0.):
+def genc(K, kam, x, y, sc, bakis=(-1., 0.), kirp=0., agiz=0., bas=0., ton=(.62, .50, .44), govde=True, a=1., maske=None, t=0., koyu=.80):
     """x,y: yüz ortasının dünya yeri; sc: dünya birimi / gerçek levha birimi (.26 ~ 166r'de insan boyu)"""
     X, Y, z = kam; q = z*sc
-    if govde: koy(K, 'l_sinon_govde', x+(1262-ORT[0])*sc, y+(2690-ORT[1])*sc, kam, sc, ton=np.array(ton, f32)*.8, a=a, maske=maske)
+    if govde: koy(K, 'l_sinon_govde', x+(1262-ORT[0])*sc, y+(2690-ORT[1])*sc, kam, sc, ton=np.array(ton, f32)*.8, a=a, maske=maske, dolu=((.022, .026, .018), koyu))      # gövdesi gölgede: elleri artık bağlı değil, kesikteki ip görünmesin
     portre.sinon(K, (x-X)*z+960, (y-Y)*z+540, BOYB*q, bakis=bakis, kirp=kirp, agiz=agiz, bas=bas, ton=ton, a=a, maske=maske); return K
+def surlu(kam):
+    """kapı duvarının arkasında kalan yer (duvar bize daha yakın)"""
+    X, Y, z = kam; P = np.array([(-300, 300), (1500, 300), (760, 1110), (705, 1152), (607, 1231), (596, 1236), (596, 1500), (-300, 1500)], np.float64); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(((P-(X, Y))*z*S+(W/2, H/2))*8).astype(np.int32)], 255, cv2.LINE_AA, 3); return m.astype(f32)/255
 def yuz_eni(kam, sc): return 78*sc*kam[2]
