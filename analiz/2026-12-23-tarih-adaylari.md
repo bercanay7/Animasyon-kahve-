@@ -1,0 +1,26 @@
+# Tarih videosu adayları (23 Aralık 2026)
+
+Kullanıcı: "Bu sefer bir tarih videosu istiyorum; bir niş araştıralım." Mitolojiler'den sonraki video.
+**Yöntemin sınırı:** YouTube arama sayfası okunmadı (daha önce engellendi). Türkçe doluluk yalnız web aramasından ve eski ölçümlerden okundu; izlenme sayısı yok. Neon'un kotası 29 Aralık'a kadar dolu.
+
+## Sıralama
+### 1. Cem Sultan: dönmesin diye para ödenen kardeş (öneri)
+- **Olay:** Fatih'in oğlu Cem taht savaşını kaybeder, 1482'de Rodos şövalyelerine sığınır, 1495'te ölene dek geri dönemez. Ağabeyi II. Bayezid onu tutsunlar diye her yıl öder (40.000 ya da 45.000 duka; kaynaklar ayrılıyor). Rodos, Fransa (Bourganeuf), Roma (1489), VIII. Charles. Naaşı da pazarlık konusu olur, 1499'da döner.
+- **Niş açı:** Türkçede taht kavgası anlatılıyor. Bizim soru: bir insan paraya dönüşünce ona ne olur? Kahraman padişah değil, ödeme kalemi olan kardeş.
+- **Okuyucu:** *Vâkıât-ı Sultan Cem*, maiyetinden birinin anlatısı (yazar tartışmalı: Haydar Bey'e bağlanıyor, adsız sayan da var).
+- **Görsel:** Caoursin'in 1496 Ulm baskısı (Cem'i gemide ve atta gösteren gravürler), Pinturicchio'nun freskindeki, Cem sayılan figür. Kamu malı; röprodüksiyon lisansı ayrıca bakılacak. Kolaj motoruna uyar.
+- **Risk:** ölüm nedeni tartışmalı (zehir iddiadır); Papa'nın din değiştirme teklifi dinî karşılaştırmaya çekilmez; Türkçede kalabalık olabilir (ölçülmedi).
+### 2. Florence Nightingale: Üsküdar'daki hastanede neden ölüyorlardı?
+- **Olay:** Kasım 1854'te gelir; ilk kış ~4.000 asker ölür, çoğu hastalıktan. Mart 1855'te kurul lağımı açtırıp havalandırınca ölüm düşer. Savaştan sonra ölüleri kendisi sayar ve ünlü çiçek grafiğini yapar.
+- **Tuzak:** "en yüksek ölüm onun hastanesindeydi, suçluluk duydu" (Small, 1998) tartışmalı. McDonald: en kötüsü **Kuleli**ydi (Şubat 1855'te %52) ve bunu Nightingale'in kendisi yazmıştı. İki okuma birlikte verilir.
+- **Görsel:** 1855 fotoğrafları ve litografiler, grafik. Türkçe video bu taramada çıkmadı (zayıf kanıt).
+### 3. Medusa'nın Salı (1816)
+- En az 147 kişi sala konur, sandallar salı bırakır, 13 gün sonra 15 kişi yaşar. Géricault iki kurtulanı dinleyip resmi yapar. Güçlü ama Türkiye bağı yok, yamyamlık sahnesi ağır, üst üste ikinci "Medusa" adı.
+### 4. Franklin seferi
+- Inuitler gemilerin yerini ve yamyamlığı anlattı, Dickens onlara yalancı dedi; gemiler 2014 ve 2016'da bulundu. "Kimse dinlemedi" güçlü, Türk izleyici adı tanımıyor.
+### Bekleyenler ve elenenler
+- **Piri Reis haritası:** en büyük Türkçe kapı (eski ölçüm, medyan 150–390 B), yedek.
+- **Drakula'nın kardeşi Radu:** iyi başlık, ama hikâyenin merkezindeki ilişki iddiası tek kaynağa dayanıyor ve tartışma videoyu yutar; elendi.
+
+## Kaynaklar
+en.wikipedia.org/wiki/Cem_Sultan · tr.wikipedia.org/wiki/Cem_Sultan · en.wikipedia.org/wiki/Pope_Innocent_VIII · karar.com (Hakan Erdem, Vâkıât yazıları) · acikbilim.yok.gov.tr/handle/20.500.12812/67588 · cwfn.uoguelph.ca (McDonald) · nybooks.com 2001/03/08 · en.wikipedia.org/wiki/The_Raft_of_the_Medusa · smithsonianmag.com 180986627. Bunlar tarama düzeyidir; seçilen konu birincil kaynaktan yeniden doğrulanır.
