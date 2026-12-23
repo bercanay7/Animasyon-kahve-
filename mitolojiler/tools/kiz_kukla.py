@@ -28,7 +28,7 @@ def agiz(d, gul=0.):
         m = cizim(lambda m, q: cv2.fillPoly(m, [q(np.vstack([np.c_[xs, ust], np.c_[xs, alt][::-1]]))], 255, cv2.LINE_AA, 4), 330, 570, 150, 110); kar(a, MU, m)
         if d > 14:                                 # üst diş sırası ve dil: gravürün kendi iki rengiyle
             td = np.c_[xs[14:46], (lip(xs)+2.5)[14:46]]; bd = np.c_[xs[14:46], (lip(xs)+2.5+min(9, d*.26)*np.clip(tt, 0, 1)**.8)[14:46]]; m = cizim(lambda m, q: cv2.fillPoly(m, [q(np.vstack([td, bd[::-1]]))], 255, cv2.LINE_AA, 4), 330, 570, 150, 110); kar(a, K*.97, m*.95)
-            dl = [[CX-22+4, lip(CX)+d*.96], [CX-8, lip(CX)+d*.70], [CX+12, lip(CX)+d*.68], [CX+30, lip(CX)+d*.93]]; dil = np.vstack([egri(dl), np.c_[xs[42:18:-1], (alt-3)[42:18:-1]]]); m = cizim(lambda m, q: cv2.fillPoly(m, [q(dil)], 255, cv2.LINE_AA, 4), 330, 570, 150, 120); kar(a, [44, 34, 128], m*.9)
+            dl = [[CX-22+4, lip(CX)+d*.96], [CX-8, lip(CX)+d*.70], [CX+12, lip(CX)+d*.68], [CX+30, lip(CX)+d*.93]]; dil = np.vstack([egri(dl), np.c_[xs[42:18:-1], (alt-3)[42:18:-1]]]); m = cizim(lambda m, q: cv2.fillPoly(m, [q(dil)], 255, cv2.LINE_AA, 4), 330, 570, 150, 120); kar(a, [66, 60, 92], m*.8)
     return a
 # ── göz ── (kiz_b koordinatı)
 def goz(ad):

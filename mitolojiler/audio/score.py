@@ -145,7 +145,7 @@ def b5():
         t += .21; i += 1
     [clinks(x, 2, .1, .16, rng.uniform(-.5, .5)) for x in (P('F2')+.6, S('F05')+.2, S('F05')+1.2, S('F06')+.4, S('F07')+.9)]; pat(P('F3')+.45, .5, 85)
     [bell(S('F09')+.1+i*.14, m, .035, .8) for i, m in enumerate(['D6', 'Eb6', 'F6', 'F#6', 'A6', 'Bb6', 'A6', 'F#6', 'F6', 'Eb6', 'D6'])]; [vizz(c[q]+.05, .5, .16, 0, 300, 2400) for q in ('tDon1', 'tDon2')]; [pat(c[q]+.52, .3, 100) for q in ('tDon1', 'tDon2')]
-    a = W('F12', 'saldırdı')-.5; zarfgur(a+.2, 1.9, 70, 1500, .26, 1.6, bus=HITS); quake(a+.6, .30, 1.5); pad(M('D3 A3 E4 B4'), S('F13'), c['tDon2']+.4, gain=.16, att=.5, rel=.5, cutoff=3000); hiss(c['tDon2']+.4, S('F14'), .08, voices=3); metal(S('F14')+.24, 1240, .22, .9); metal(S('F14')+.25, 1410, .15, .8)
+    a = W('F12', 'saldırdı')-.5; zarfgur(a+.2, 1.9, 70, 1500, .26, 1.6, bus=HITS); quake(a+.6, .30, 1.5); pad(M('D3 A3 E4 B4'), S('F13'), c['tDon2']+.4, gain=.16, att=.5, rel=.5, cutoff=3000); hiss(c['tDon2']+.4, S('F14'), .08, voices=3); metal(S('F14')+.24, 930, .16, .5); metal(S('F14')+.25, 1090, .10, .4)
     # bir dakika: her şey durur
     drone(['D2'], S('F16')-.2, Pe('F4'), .16); vizz(c['tDon3']+.05, .7, .10); viol(S('F17')+.2, [('D4', 1.2), ('F4', 1.0), ('E4', 1.4), ('A3', 2.0)], .16); [bell(x, 'D5', .05, 2) for x in (c['tDon3']+.6,)]
     n0 = P('F5'); pad(M('D2 A2'), n0+.3, P('F6')+.1, gain=.16, att=1.4, rel=.6, cutoff=420); choir(M('D4 F4'), S('F21')+1.6, P('F6')+.2, gain=.16, att=1.4, rel=.8, vowel='u')
