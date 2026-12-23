@@ -10,6 +10,9 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - **g_ parçaları** (166r) yalnız 166r zeminlerinde durur, gerçek levhada çıkartma gibi kalır.
 - **Ses halkası** `oyun.halka`, halat `oyun.ip`, toz `oyun.toz`, hazırlıklı geçiş `oyun.vur/gec`, canlı figür `oyun.kisi`.
 - Geniş plan: `cerceve.genis('164v', kam)`; önce `python cerceve.py AD` ile çerçevelisi kurulmuş olmalı (merkez kurar).
+- **Hazır modüller (her birinin baş açıklamasını oku):** `masal.py` (altın masal; hazır sahneler firtina, tapinak, kiz, kahin, gunler, nefes, ip, sazlik, yelken, ev), `ates.py` (alevler), `ay.py` (gece göğü, pencereler, ay yolu), `y_deniz.py` → `levha('y_deniz')` (su düzeyinden deniz, ufukta Tenedos), `kal_bilgi.py` (kalabalık kesiklerinin göz yerleri: `parca('l_kisi_18_bas').j['goz']`).
+- **Kalabalık:** `l_kisi_*` (gerçek levhadaki kişiler, bazılarının başı ayrı: `_bas`), `x_kisi_*` (aynı ustanın Met levhalarından kadın, çocuk, yaşlı). `l_bekci` ipi tutan çoban. Kimin ne olduğunu `ls ../parca/l_kisi_*.png x_kisi_*.png` ile listeleyip mor zemine dizerek gör.
+- **156v, 162v** levhaları ve `k_*`, `y_*` parçaları hazır; ekiplerin yazılı raporu birazdan bu dosyaya eklenecek.
 
 
 ## levha: at ve karnı
@@ -151,3 +154,43 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - l_bekci'nin sağ eteği ve l_laokoon_govde'nin sakal altı düz renk dolgu; yakın planda gösterme.
 - Kesiklerin eşleştiği levhada özgün figür durur: gövde yerinden oynarsa alttaki görünür, figürsüz levha gerekir (bu işte yok).
 - Denetlenmeyen: hareket yalnız genç adamın 16 karelik kırpma-bakış-ağız şeridinde görüldü; kral ve rahip yalnız tek karelerde. Hiçbiri gerçek sahnede, sesle ya da telefonda izlenmedi. HASSASIYET.md açılıp madde madde taranmadı, yalnız haç ve selam benzerliğine bakıldı.
+
+## 178r ve 170r son
+
+**Zeminler**
+- `178r_z`: Boş, geniş kumsal: solda yanan şehir, sağda deniz ve kayalar. İnsan, ev, silah yok. 1209x1079 birim. — Şehir (0..620, 0..425), kale kapısı (444,385), büyük kule (355,110), TROIA şeridi (395,40). Ufuk y=214, uzak ada (640..1209, 165..214), açık deniz (760..1209, 214..470). Kayalar: sivri (1094,300), iri (1108,490), küçük (952,525), orta (560,500), ön sol (100,930). Boş kum (400..1000, 620..900). Geniş plan (604, 340..740, 1.6). Gövde için (560,640,2.0). Gece gemisi için kam (925,300,3.1), gemi (932,332).
+- `170r_z`: Yanan Truva: alev ve duman yerinde, insan ve şerit yok; at ve gemi ayrı kesik. 1164x1420 birim. Minareye benzeyen üç kule mazgallı burca, kubbeler kiremit rengine çevrildi. — Dağ (450,70), deniz (0..300,130..310) ve (660..1160,145..280), tepedeki kale (172..480,383..480), burçlar (621,440) (265,550) (1045,370), kubbeli saray (955,390), revak (925..1076,793..875). Meydan (200..940,880..1290), yol (730,892)->(690,1300), at (806,1060). İskele y=1000, rıhtım denizi (1000..1159,1010..1215): gemi (1060,1120) ölçek .6. Ön surlar y>1290. Kam: şehir (582,640,1.66), üst yarı (582,330,1.66), meydan (830,1050,2.6).
+- `170r_s`: Aynı şehir gündüz: alevsiz, dumansız, açık mavi gök (uyanan şehir). — Koordinatlar 170r_z ile aynı; ikisi arasında geçiş yapılabilir. Alev konacak, denenmiş damlar: (738,538) (566,551) (764,658) (365,606) (513,566). Uzakta yelkenli için (120,250) ölçek .22.
+- `178r`: Baskının tamamı: Priamos'un gövdesi, Polites, Aineias ailesi, ev, yanan şehir. Evin tepesindeki haça benzeyen alem silindi. — Gövde (262,640), PRIAMVS şeridi (337,551), Polites (200..630,830..1035), aile (585..1070,485..990), kuyruklu yıldız (1045,70..225). YAKIN PLAN YOK: kesik başlar (175,540) ve (160,748).
+- `170r`: Baskının tamamı: meydanda dövüşenler, ad şeritleri, at, gemi, yanan şehir. — İnsanlar (140..940,840..1345), at (806,930), TROVA şeridi (612,315). (571,912)'de avucu açık kalkık el var: tek başına kadraja alma, selam okunur.
+
+**Parçalar**
+- `s_govde`: Priamos'un başsız gövdesi: lacivert üstüne altın kıvrımlı giysi, bordo pantolon. Boyun koyu gölge, kan yok. — 4x. Mil belde (262,640). Boyun (244,547), eller (145,655) ve (345,668), ayak (365,782). YATIK kullan: koy(K,'s_govde',520,668,kam,1.15,-.72,golge=.55). rot=0'da ayakta, iki kolunu açmış figür gibi okunur. Göz yok.
+- `s_kilic`: Yerde duran kılıç; balçağı S biçimli, haç okunmaz. — 12x. Mil kabzada (242,656), uç sağ alta bakar. Denenen: koy(K,'s_kilic',640,760,kam,1.15,1.05,golge=.55).
+- `s_serit_priamvs`: PRIAMVS şeridinin boş hâli: beyaz mine, altın kenar, arkaya kıvrılan uç. — 20x, 96x69 birim. Mil (337,551). Harflerle birlikte taşımak için sb_oynat.ad_seridi kullan.
+- `s_harf_1..7`: P R I A M V S, tek tek siyah harfler. — 20x. Milleri kendi ortaları: (304,543) (316,547) (326,549) (334,550) (348,551) (360,554) (372,561). Siyah harf koyu kumda kaybolur; ad_seridi düşen harfi altına çevirir. V, M, I, R, S, A, P sırasıyla düşür: R ile I birlikte inerken bir an PARIS okunuyor.
+- `s_serit_bos`: Filmin son görüntüsü: yazısız beyaz mine şerit, ince altın kenar, fırça izi, çizik ve iğne delikleri. — 2x, 1752x361 birim. Mil (900,238). kara() üstüne kam=(900,238,1.0) ile tam ekran oturur. 3.4 yakınlığa kadar baktım, kenarı temiz.
+- `s_at_uzak`: Şehrin meydanındaki küçük beyaz at. — 4x, 160x251 birim. Mil ön ayakta (806,1060), 170r_z ve 170r_s'de kendi yerine oturur. Gövde sağa dönük, yüz bize bakar. Gözler (814.6,852) eni 12, (834,855) eni 6; ağız (826,889). Göz çizili, goz() gerekmez.
+- `s_gemi / s_gemi_yelken`: Yelkeni toplu / yelken açmış gemi, kendi köpüklü su şeridiyle. — 4x, 356x394 birim. Mil su çizgisinin ortası (176,350). SAĞA bakar. Kıçtaki ateş sepeti (12,162). Suyu iki yana 180*sc birim taşar: kıyıdan ve kayadan o kadar uzağa koy.
+- `s_duman_1..4`: 170r'nin duman sütunları: 1 sol büyük, 2 orta ince, 3 sağ büyük, 4 küçük. — 4x. Mil dipte: (326,372) (534,498) (738,484) (186,308). x,y vermezsen 170r'deki kendi yerine gelir. Dibi kızıl ve sönümlü; önüne alev koy.
+- `s_alev_1..6`: Alevler: 1 geniş ocak 242x201, 2 yüksek 130x234, 3 küçük ocak 130x107, 4 sağa yatık 162x152, 5 ve 6 tek dil (88x138, 67x93). — 4x. Mil dibin ortasında. Dip son 3 birimde söner: y'yi damın 1-2 birim altına ver. Şehirde ölçek .45-.7.
+
+**İşlevler**
+- /tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film/sb_oynat.py: sahneden çağrılacak hazır işlevler (from sb_oynat import alev, duman, gemi, ad_seridi)
+- alev(K, 1, 738, 538, kam, .55, t, tohum=1): dibi sabit, ucu salınır. duman(K, 3, kam=kam, t=t): kendi yerinde yavaş salınır
+- gemi(K, 932, 332, (925,300,3.1), .40, t, isaret=1., gece_=.75): K03'ün ateş işareti. gece_ bütün kareyi gemi konduktan sonra karartır, ateşi sonra yakar; ayrıca gece() çağırma
+- ad_seridi(K, kam, 610, 604, 1.25, -.08, {6:(u,690,694,-.4), 5:(u,742,668,1.), 3:(u,700,650,-.7), 2:(u,664,664,.5)}): şerit ve düşen harfler; u 0..1, her harfe ayrı zaman ver
+- sb_goster.py: python sb_goster.py 178r_z cikti.jpg 560 640 2.0 s_govde@520,668,1.15,-0.72 -> filmin motoruyla tek kare (VERI/sb/ altına)
+- sb_mine.py: bu levhaların boyası. python sb_mine.py boya AD | kesit AD x0 y0 x1 y1 | hizli AD | piramit AD. 178r ve 170r ailesini boya.py ile yeniden BOYAMA, üstüne yazar
+- Yeniden üretim sırası: sb_178_bolge.py, sb_178z.py, sonra sb_mine.py boya 178r / 178r_z; sb_170_bolge.py, sb_170z.py, sonra sb_mine.py boya 170r / 170r_z / 170r_s
+- Kesikler: sb_178_kesik.py, sb_170_kesik.py, sb_gemi.py, sb_serit.py. Ortak araçlar: sb_tuval.py, sb_parca.py, sb_alev.py, sb_bak.py. Bölgeler: ../boya/178r*.json, 170r*.json
+
+**Zayıf yerler (kadraja sokma ya da küçük tut)**
+- Kadraj levhayı 40 birimden çok aşarsa motor en kaba düzeye düşüyor ve kare bulanıklaşıyor (motor.py, Levha.sec; dokunmadım). 178r ailesinde x -40..1249, y -40..1119; 170r ailesinde x -40..1204, y -40..1460 içinde kal.
+- O 40 birimlik pay ayna görüntüsüdür: sağ kenarda iskele babaları ve çizgiler simetrik görünür. 170r ailesinde kadrajı x 1159'da bitir.
+- Hareket yalnız donuk karelerde denendi (alev ve duman dört an, harf düşüşü ve gemi birer ikişer an). Video olarak kimse izlemedi.
+- 178r_z'nin kumu koyu. Gövde ve şerit iyi ayrılıyor ama telefon ekranında denemedim; gerekirse sahnede ton() ile aç.
+- s_at_uzak'ın gövdesi, arka bacakları ve kuyruğu benim çizimim; geniş ve orta plan için. Yüz yakın planında gerçek levhadaki atı kullan.
+- Geminin su şeridi zemindeki denizden biraz farklı tonda, çok yakın planda sınırı seçilir.
+- 178r'de CREVSA'nın C'si ve ASCANIVS'in sonu okunmuyor; o şeritlere yakın plan verme.
+- Bütün denetimi kendim yaptım; işi yapmamış bir göz henüz bakmadı.

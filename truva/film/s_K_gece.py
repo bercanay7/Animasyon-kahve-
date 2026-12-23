@@ -1,0 +1,66 @@
+"""Gece dünyasının ortak araçları (K ve N sahneleri): 166r zemini, tek tek sönen pencereler, bekçi, gölgedeki genç adam, sıcak ışık.
+Dünya birimi 166r baskısı. K = zemin(kam, yan) ile başla; sonra koy(..)lar, isik(..), en son hale(..)."""
+from motor import *
+import ay, ates, portre, oyun as O
+SICAK = np.array((.30, .66, 1.), f32); AYR = np.array((1.06, .93, .82), f32)
+PEN = ay.pencereler()
+_r = np.random.default_rng(11).random(len(PEN)); SIRA = sorted(range(len(PEN)), key=lambda i: PEN[i][1]+260*_r[i])      # sönme sırası: tepeden meydana, biraz serpilmiş
+RANK = [SIRA.index(i) for i in range(len(PEN))]
+def yanma(t, t0, t1, sure=.16, us=1.):
+    """her pencere için 1 (yanıyor) .. 0 (söndü); t0..t1 arasında SIRA ile söner. sönmeden önce bir an parlar"""
+    n = len(PEN); o = []
+    for i in range(n):
+        s = t0+(t1-t0)*(RANK[i]/(n-1))**us; u = (t-s)/sure; o.append(1. if u <= 0 else 0. if u >= 1 else (1+.5*math.sin(math.pi*min(1, u*2.2)))*(1-u*u*(3-2*u)))
+    return o
+def zemin(kam, yan=None, guc=1.7):
+    """166r_z (kulesi örtülü); yan: pencere başına 0..1. None: hepsi sönük"""
+    K = levha('166r_zs').ciz(kam)
+    if yan is not None and max(yan) > 0:
+        B = levha('166r_z').ciz(kam); T, z = ay._ek(kam); m = np.zeros((H, W), f32)
+        for (x, y, a, b, g), v in zip(PEN, yan):
+            if v <= 0: continue
+            X0, Y0 = T(x-9, y-9); X1, Y1 = T(x+a+9, y+b+9); X0, Y0, X1, Y1 = max(0, int(X0)), max(0, int(Y0)), min(W, int(X1)+1), min(H, int(Y1)+1)
+            if X1 > X0 and Y1 > Y0: m[Y0:Y1, X0:X1] = np.maximum(m[Y0:Y1, X0:X1], v)
+        m = m[..., None]; K = (K[0]+(B[0]-K[0])*m*guc, K[1]+(B[1]-K[1])*np.minimum(m, 1))
+    return koy(K, 'sK_yama', kam=kam)
+def hale(F, kam, yan, g=1., r=5.):
+    """yanan pencerelerin çevresindeki sıcak ışık: küçük ekranda da seçilsin"""
+    X, Y, z = kam
+    for (x, y, a, b, gg), v in zip(PEN, yan):
+        if v <= .01: continue
+        px, py = (x+a/2-X)*z+960, (y+b/2-Y)*z+540
+        if -60 < px < 1980 and -60 < py < 1140: isik_noktasi(F, px, py, r+1.9*z, .52*g*v, (.20, .56, 1.))
+    return F
+def isik(F, kam, L, ay_=.85, taban=AYR):
+    """ay ışığı altındaki resme sıcak ışık döker. L: [(x, y, yarıçap, güç)] dünya birimi"""
+    X, Y, z = kam; z *= S; G = np.zeros((H//4, W//4), f32); gx, gy = xx[::4, ::4][:H//4, :W//4], yy[::4, ::4][:H//4, :W//4]
+    for x, y, r, g in L:
+        if g <= 0: continue
+        dx, dy = (gx-((x-X)*z+W/2))/(r*z), (gy-((y-Y)*z+H/2))/(r*z*.86); G += g/(1+(dx*dx+dy*dy)*1.6)**1.6
+    G = cv2.resize(G, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; F *= (taban*ay_*np.clip(1-.35*G, .4, 1)+SICAK*G*1.5); return F
+# ---------- bekçi: ucunda ateş sepeti olan sırıklı küçük adam (162v'den)
+BK = .43      # 166r meydanındaki boyu
+def bekci(K, kam, t, x, y, sc=BK, ayna=False, egil=0., bas=0., kirp=0., alev=1., adim=0., nefes=1., ton=None, golge=.45, bakis=None, a=1.):
+    """x,y: ayak. egil/bas radyan (+ sağa). adim: yürüyüş evresi. alev 0..1. Döner: ateş sepetinin dünya yeri"""
+    p = parca('y_adam_1'); yon = -1 if ayna else 1; s = math.sin(adim*2*math.pi); hop = abs(math.sin(adim*2*math.pi))*7*(adim != 0); P, Q = O.omurga(p, t, egil*yon, bas*yon, nefes, 3, ek=()); M = p.mil
+    koy(K, p, x, y-hop*sc, kam, sc, rot=.030*s*(adim != 0), ayna=ayna, golge=golge, ton=ton, kukla=(P, Q), a=a)
+    def yer(px, py): u, v, _ = O.tasi(P, Q, px, py); c, d = math.cos(.030*s*(adim != 0)), math.sin(.030*s*(adim != 0)); u, v = (u-M[0])*sc*yon, (v-M[1])*sc; return x+u*c-v*d, y-hop*sc+u*d+v*c
+    X, Y, z = kam; ex, ey = yer(863.2, 1003.5); e = ((ex-X)*z+960, (ey-Y)*z+540); en = 15.5*sc*z
+    if kirp > 0: goz_kapa(K, *e, en, kirp, yon, egil+bas)
+    u = yer(807., 853.); return u
+def goz_kapa(K, x, y, en, k, yon=1, rot=0., ten=(.86, .85, .90), koyu=(.12, .09, .11)):
+    """çizgi yüzde göz kapağı: ten rengi oval, altında kirpik yayı (1080p pikseli)"""
+    F, E = K; r = max(1., en*S*.62); X, Y = x*S, y*S; R = int(r*2.4)+3; x0, y0, x1, y1 = max(0, int(X)-R), max(0, int(Y)-R), min(W, int(X)+R), min(H, int(Y)+R)
+    if x1-x0 < 2 or y1-y0 < 2: return
+    c, s = math.cos(rot), math.sin(rot); dx, dy = xx[y0:y1, x0:x1]-X, yy[y0:y1, x0:x1]-Y; u, v = (dx*c+dy*s)/r, (-dx*s+dy*c)/(r*.72); d = np.sqrt(u*u+v*v); m = (np.clip((1-d)*r*.8+.5, 0, 1)*min(1., k*1.4))[..., None]; f = F[y0:y1, x0:x1]; f *= 1-m; f += m*np.array(ten, f32)*(.92-.10*np.clip(v, -1, 1))[..., None]
+    q = np.linspace(-.92, .92, 16); P = np.stack([q, .30+.34*(1-q*q)], 1)*(r, r*.72); P = np.stack([X+P[:, 0]*c-P[:, 1]*s, Y+P[:, 0]*s+P[:, 1]*c], 1); cizgi(F, P, max(1., r*.22), koyu, min(1., k*1.4), uc=(.4, .4))
+# ---------- genç adam: gerçek levhadaki gövdesi + portre başı, istenen dünyada istenen boyda
+ORT = portre.SINON['orta']
+def _po(): x, y, k = portre.yeri('sinon', portre.SINON['orta'], 960, 540, 1000.); return 1000./k      # portre boyu / birim
+BOYB = _po()
+def genc(K, kam, x, y, sc, bakis=(-1., 0.), kirp=0., agiz=0., bas=0., ton=(.62, .50, .44), govde=True, a=1., maske=None, t=0.):
+    """x,y: yüz ortasının dünya yeri; sc: dünya birimi / gerçek levha birimi (.26 ~ 166r'de insan boyu)"""
+    X, Y, z = kam; q = z*sc
+    if govde: koy(K, 'l_sinon_govde', x+(1262-ORT[0])*sc, y+(2690-ORT[1])*sc, kam, sc, ton=np.array(ton, f32)*.8, a=a, maske=maske)
+    portre.sinon(K, (x-X)*z+960, (y-Y)*z+540, BOYB*q, bakis=bakis, kirp=kirp, agiz=agiz, bas=bas, ton=ton, a=a, maske=maske); return K
+def yuz_eni(kam, sc): return 78*sc*kam[2]

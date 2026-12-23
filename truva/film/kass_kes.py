@@ -3,7 +3,7 @@
   python kass_kes.py liste
 KESIK sözlüğü: ad -> dict(fig=[figür], mil=(x,y), olcek=, ek=işlev(C), cik=[çıkarılacak bölge adları])"""
 import sys, os, json, numpy as np, cv2, time
-import kass_boya as K, kass_mine as M_
+import kass_boya as K, kass_mine as M_, kass_yuz as KY
 from kass_boya import firca, sil, f32
 from motor import KLASOR, egri
 r0 = np.random.default_rng(17)
@@ -70,7 +70,9 @@ class Tuv:
 def boru_(P, w): e = egri(np.asarray(P, float), 20); d = np.gradient(e, axis=0); d /= np.maximum(np.linalg.norm(d, axis=1, keepdims=True), 1e-6); n = np.stack([-d[:, 1], d[:, 0]], 1)*w/2; return np.vstack([e+n, (e-n)[::-1]])
 def nokta(s): return [tuple(map(float, q.split(','))) for q in s.split()]
 def hazirla(ad):
-    q = KESIK[ad]; L0, E0, B0 = K.cizgi(), K.etiket(), K.bolgeler(); figs = q['fig']; cik = q.get('cik', ()); ids = [i+1 for i, b in enumerate(B0) if b.get('figur') in figs and b['ad'] not in cik]; m = np.isin(E0, ids); ys, xs = np.where(m); kx = q.get('kutu', (9999, 9999, -9999, -9999)); p = 12
+    q = KESIK[ad]
+    if not q['fig']: C = Tuv(*q['kutu']); q['ek'](C); return C, q
+    L0, E0, B0 = K.cizgi(), K.etiket(), K.bolgeler(); figs = q['fig']; cik = q.get('cik', ()); ids = [i+1 for i, b in enumerate(B0) if b.get('figur') in figs and b['ad'] not in cik]; m = np.isin(E0, ids); ys, xs = np.where(m); kx = q.get('kutu', (9999, 9999, -9999, -9999)); p = 12
     x0, y0, x1, y1 = int(min(xs.min()/2, kx[0]))-p, int(min(ys.min()/2, kx[1]))-p, int(max(xs.max()/2, kx[2]))+p, int(max(ys.max()/2, kx[3]))+p; C = Tuv(x0, y0, x1, y1)
     if q.get('ek'):                                      # örtülen yerler: altta (geniş yüzeyde çizilir, sonra kırpılır)
         x0, y0, x1, y1 = x0-70, y0-30, x1+70, y1+330; C = Tuv(x0, y0, x1, y1); q['ek'](C)
@@ -93,9 +95,15 @@ def bitir(ad, C, q, yaz=True):
     T = M_.Tuval(ad, L4=L, E=E.astype(np.int32), B=C.B, orj=(C.x0, C.y0), sakla=False); T.IC = np.minimum(T.IC, np.maximum(sd+.15, 0)).astype(f32); ys, xs = np.where(sd > -1.2); a, b, c, d = xs.min()/2-1, ys.min()/2-1, xs.max()/2+2, ys.max()/2+2; a, b, c, d = int(np.floor(max(0, a))), int(np.floor(max(0, b))), int(min(sd.shape[1]/2, np.ceil(c))), int(min(sd.shape[0]/2, np.ceil(d))); im = T.pencere(C.x0+a, C.y0+b, C.x0+c, C.y0+d, kat=olcek); h, w = im.shape[:2]
     A = cv2.warpAffine(sd, np.array([[olcek/2, 0, -a*olcek+(olcek/2-1)/2], [0, olcek/2, -b*olcek+(olcek/2-1)/2]], f32), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); al = np.clip((A+ko*.60)*olcek*.85+.5, 0, 1)
     if q.get('kenar_x0') and C.x0+a <= 0: pass
-    o = np.dstack([im*255+.5, al*255+.5]).clip(0, 255).astype(np.uint8)
-    if yaz: os.makedirs(KLASOR, exist_ok=True); cv2.imwrite(f'{KLASOR}/{ad}.png', o, [cv2.IMWRITE_PNG_COMPRESSION, 6]); json.dump(dict(olcek=olcek, x0=float(C.x0+a), y0=float(C.y0+b), mil=[float(v) for v in q['mil']], kaynak='164v'), open(f'{KLASOR}/{ad}.json', 'w'))
+    o = np.dstack([im*255+.5, al*255+.5]).clip(0, 255).astype(np.uint8); J = dict(olcek=olcek, x0=float(C.x0+a), y0=float(C.y0+b), mil=[float(v) for v in q['mil']], kaynak='164v')
+    if q.get('yuz'):                                     # göz ve ağzı boş yüz (taban) + yüz maskesi: kass_oyna üstüne göz ve ağız boyar
+        J['yuz'] = {k: [[round(float(v), 2) for v in g] for g in yuz_yeri(k)] for k in q['yuz']}; G = np.array([g[:2] for k in q['yuz'] for g in yuz_yeri(k)]); r_ = q.get('yuz_pay', 30); u0, v0 = max(0, int((G[:, 0].min()-r_-C.x0-a)//4)*4), max(0, int((G[:, 1].min()-r_-C.y0-b)//4)*4); u1, v1 = min(c-a, int(np.ceil((G[:, 0].max()+r_-C.x0-a)/4))*4), min(d-b, int(np.ceil((G[:, 1].max()+r_+6-C.y0-b)/4))*4)
+        T.katman = 'taban'; X0, Y0 = C.x0+a+u0, C.y0+b+v0; tb = T.pencere(X0, Y0, C.x0+a+u1, C.y0+b+v1, kat=olcek); m = np.zeros(tb.shape[:2], f32)
+        for k in q['yuz']: m = np.maximum(m, KY.yuz_maske(T, k, X0, Y0, tb.shape[0], tb.shape[1], olcek))
+        if yaz: cv2.imwrite(f'{KLASOR}/{ad}_t.png', np.dstack([tb*255+.5, m*255+.5]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 7]); json.dump(dict(olcek=olcek, x0=float(X0), y0=float(Y0), mil=J['mil'], kaynak='164v', yuz=q['yuz']), open(f'{KLASOR}/{ad}_t.json', 'w'))
+    if yaz: os.makedirs(KLASOR, exist_ok=True); cv2.imwrite(f'{KLASOR}/{ad}.png', o, [cv2.IMWRITE_PNG_COMPRESSION, 7]); json.dump(J, open(f'{KLASOR}/{ad}.json', 'w'))
     return o, T
+def yuz_yeri(k): return KY.AT_GOZ if k == 'at' else KY.goz_yeri(k)
 KESIK = {}
 def yap(ad): t = time.time(); C, q = hazirla(ad); o, _ = bitir(ad, C, q); print(ad, o.shape, f'{time.time()-t:.1f}s', flush=True)
 if __name__ == '__main__':

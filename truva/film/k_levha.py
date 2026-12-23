@@ -1,4 +1,4 @@
-"""Her uzaklıkta keskin levha: from k_levha import ciz; K = ciz('156v_z', kam)   (kam baskı birimiyle; her levha için geçerli)
+"""Her uzaklıkta keskin levha: from k_levha import ciz; K = ciz('156v_z', kam)   (kam baskı birimiyle; 156v ve 156v_z ile denendi, sol üstü (0,0) olmayan levhalarda denenmedi)
 Kadraj levhanın içindeyse levhanın kendisi; kenarı aşıyorsa çerçeveli hâli (c_AD), üstüne levhanın 4x keskin yüzeyi oturur.
 Neden: motor.Levha.sec, kadraj levhayı aşınca en küçük düzeye düşüyor ve kare bulanıklaşıyor (156v'de z<1.80 ya da kenara yakın her kadraj). motor.py ortak olduğu için burada çözüldü."""
 import os, numpy as np, cv2

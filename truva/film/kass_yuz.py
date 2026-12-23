@@ -145,6 +145,9 @@ def boya(O, T, c, sadece=None, kat='hepsi'):
         yuz_ciz(f, k, katman); GOZ.setdefault(k, goz_yeri(k))
         dis = np.clip((.50*Wd+.08-D)*kat+.5, 0, 1)*np.clip((1.75-ic)/.5, 0, 1)*np.clip((Wd-.36)/.22, 0, 1); P = P*(1-dis[..., None]*.95)+SIYAH*dis[..., None]*.95; m = m[..., None]; o = O[Y0:Y1, X0:X1]; o *= 1-m; o += P*m
     return O
+def yuz_maske(T, k, a, b, hh, ww, kat):
+    """k yüzünün 0..1 maskesi (dünya penceresi a,b; hh x ww piksel)"""
+    adlar = {b_['ad']: i+1 for i, b_ in enumerate(T.B)}; I = [adlar[q] for q in (['at_bas'] if k == 'at' else Y[k]['b']) if q in adlar]; m = T.al((np.isin(T.E, I)*255).astype(np.uint8), a, b, hh, ww, kat, 2).astype(f32)/255; ic = T.al(T.IC, a, b, hh, ww, kat, 2); m = cv2.GaussianBlur(m, (0, 0), .60*kat); return np.clip((m-.46)*2.6*max(1, .60*kat/2.2)+.5, 0, 1)*np.clip((ic-1.1)/.6, 0, 1)
 # ------------------------------------------------------------------ atın yüzü (166r'den gelen başın üstüne, gerçek levhadaki at gibi)
 AT_GOZ = ((451.2, 692.0, 13.6, .30), (477.4, 685.6, 8.6, -.10))      # yakın, uzak: x, y, genişlik, dönme
 def at_goz(f, x, y, en, rot, bx=.55, by=.15, kirp=0., ayna=False, m=None, kas=True):

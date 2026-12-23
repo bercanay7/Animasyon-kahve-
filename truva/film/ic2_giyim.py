@@ -9,12 +9,8 @@ KOYU, SAP = R(.11, .075, .085), R(.050, .125, .235)
 def uzuv(s, P, w, renk=ALTIN, q=1., ara=6., buk=None, kab=.5, kont=2., golge=.6, gr=8., par=.8, **kw):
     """kol, bacak: yuvarlak uzun parça; tarama enine sarılır"""
     m = float(np.mean(w)); return s.serit(P, w, renk, kab=m*kab, q=q, ara=ara, kont=kont, golge=golge, gr=gr, par=par, buk=(.45 if q > .7 else .15) if buk is None else buk, boyuna=q <= .7, **kw)
-def boru(s, P, w, renk, **kw): return uzuv(s, P, w, renk, **kw)
-def sirt(s, P, w=5., h=4., c=1.4): s.oluk(P, w, h); s.cizgi(_kay(P, w*.9), [c*.5, c, c, c*.5], .9, uc=(.2, .3)); return s
 def _kay(P, d):      # yolu yana kaydırır
     Q = np.array([p[:2] for p in P], np.float64); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; return [tuple(p) for p in Q+np.stack([-t[:, 1], t[:, 0]], 1)*d]
-def plaka(s, P, yon=20., kab=40., ara=6.5, renk=ALTIN, kont=2.6, buk=.35, **kw):
-    a = dict(q=1., par=.75, golge=.65, gr=10., gy=5., koyu=.35, genis=18.); a.update(kw); return s.sek(P, renk, kab, yon=yon, ara=ara, buk=buk, kont=kont, **a)
 def dilimler(s, C, a, w, d0, d1, n, renk=ALTIN, q=1., ara=5.5, bom=.30, daral=.12, kont=2.):
     """kolun üstüne inen, üst üste binen zırh dilimleri. C: omuz; a: kolun yönü (derece); w: en; d0..d1: omuzdan uzaklık. Alttan üste çizilir"""
     a = math.radians(a); e = np.array((math.cos(a), math.sin(a))); nn = np.array((-e[1], e[0])); C = np.array(C, np.float64); h = (d1-d0)/n
@@ -153,10 +149,11 @@ def d_basli(s):      # dizlerini saran, elleri kenetli
     s.serit([(1214, 720), (1228, 742), (1234, 766)], 13, ALTIN*1.05, ara=3.8); s.serit([(1042, 720), (1028, 740), (1022, 764)], 13, ALTIN*1.05, ara=3.8)
 def b_kaptan(s):
     boyun(s, 'kaptan'); s.sek([(904, 556), (950, 566), (998, 558), (1010, 640), (990, 700), (914, 700), (894, 640)], ALTIN*.8, 24, q=1., par=.7, yon=5, ara=4.4, buk=.5, kont=1.6, golge=.5); s.cizgi([(954, 566), (956, 640), (952, 700)], [.6, 1.4, .6], .9); s.cizgi([(914, 612), (936, 632), (954, 634), (976, 630), (996, 608)], [.6, 1.5, .8, 1.5, .6], .85)
-    s.sek([(842, 610), (880, 560), (918, 556), (926, 610), (944, 660), (960, 690), (982, 656), (992, 606), (992, 554), (1022, 560), (1062, 614), (1080, 720), (1076, 810), (824, 810), (826, 716)], MAVI*.62, 40, us=.6, q=.5, par=.25, yon=78, ara=4.8, buk=.7, kont=2., golge=.6, koyu=.45, genis=14)
-    for x, k in ((890, -1), (1016, 1)): s.oluk([(x-30*k, 780), (x-26*k, 720), (x, 690), (x+28*k, 716)], 13, 9); s.cizgi([(x-34*k, 790), (x-28*k, 726), (x, 694), (x+30*k, 720)], [.6, 1.6, 1.6, .5], .75)
-    for K in ([(930, 640), (924, 720), (936, 800)], [(966, 700), (960, 750), (966, 800)], [(866, 620), (856, 690), (850, 770)], [(1040, 620), (1048, 690), (1052, 770)]): s.oluk(K, 6, -6, ao=.35); s.cizgi(K, [.6, 1.7, .6], .85)
+    s.sek([(842, 610), (880, 560), (918, 556), (926, 610), (944, 660), (960, 690), (982, 656), (992, 606), (992, 554), (1022, 560), (1062, 614), (1078, 710), (1074, 789), (828, 789), (828, 706)], MAVI*.62, 40, us=.6, q=.5, par=.25, yon=78, ara=4.8, buk=.7, kont=2., golge=.6, koyu=.45, genis=14)
+    for x, k in ((890, -1), (1016, 1)): s.oluk([(x-30*k, 768), (x-26*k, 712), (x, 684), (x+28*k, 708)], 13, 9); s.cizgi([(x-34*k, 776), (x-28*k, 718), (x, 688), (x+30*k, 712)], [.6, 1.6, 1.6, .5], .75)
+    for K in ([(930, 640), (924, 720), (934, 782)], [(966, 700), (960, 750), (964, 782)], [(866, 620), (856, 690), (852, 764)], [(1040, 620), (1048, 690), (1052, 764)]): s.oluk(K, 6, -6, ao=.35); s.cizgi(K, [.6, 1.7, .6], .85)
     s.serit([(912, 554), (922, 608), (942, 660), (960, 692), (984, 656), (998, 606), (1000, 552)], 9, ALTIN, kab=4, ara=3.6, golge=.5)
+    s.O *= 1-.72*ss(s.Y, 690, 792)      # etekleri kapağın çerçevesinin ardında, gölgede
 def b_yarali(s):
     boyun(s, 'yarali')
     s.sek([(1424, 470), (1470, 438), (1540, 432), (1610, 440), (1656, 480), (1670, 640), (1416, 640)], ALTIN*.84, 38, q=1., par=.7, yon=-8, ara=5.2, buk=.45, kont=2.2, golge=.5, koyu=.4, genis=16); s.serit([(1444, 456), (1500, 470), (1560, 474), (1626, 452)], 14, ALTIN*1.05, kab=6, ara=4.2, golge=.6); fular(s, [(1484, 398), (1526, 418), (1580, 422), (1626, 396), (1650, 424), (1624, 456), (1564, 470), (1500, 462), (1466, 432)], BORDO*1.2, [([(1486, 424), (1552, 444), (1640, 420)], 6)], kab=15, ara=4.2); s.rozet(1640, 516, 44, ey=.97, ara=4.4)
@@ -182,7 +179,7 @@ def kilic(s):
     for x in (1172, 1184, 1196, 1208, 1220): s.serit([(x-3, 910.5), (x, 921), (x+3, 931.5)], 4.2, ALTIN, ara=3, kont=1., golge=.2, gr=2)
     s.sek([(1146, 902), (1154, 899), (1163, 903), (1168, 912), (1167, 921), (1168, 930), (1163, 939), (1154, 943), (1146, 940), (1150, 930), (1151, 921), (1150, 912)], ALTIN*1.1, 8, us=.7, q=1., ara=4, par=.9, kont=1.8, golge=.4, gr=3); s.sek([(1232, 910), (1246, 903), (1262, 908), (1268, 921), (1262, 934), (1246, 939), (1232, 932), (1229, 921)], ALTIN*1.1, 11, q=1., ara=4, par=1., kont=1.8, golge=.4, gr=3)
 G_ = dict(b_asker=(b_asker, (290, 640, 770, 1216), (560, 800)), d_asker=(d_asker, (290, 900, 770, 1216), (560, 1000)), b_suclu=(b_suclu, (1270, 680, 1580, 930), (1410, 880)), b_suclu_on=(b_suclu_on, (1214, 820, 1710, 1216), (1410, 880)), k_suclu=(k_suclu, (1240, 880, 1690, 1150), (1606, 1010)), e_suclu_tut=(e_suclu_tut, (1130, 830, 1330, 1000), (1606, 1010)), e_suclu_ac=(e_suclu_ac, (1070, 800, 1330, 1030), (1606, 1010)),
- b_usta=(b_usta, (-50, 640, 350, 1216), (150, 800)), k_usta=(k_usta, (-50, 780, 440, 1216), (90, 1080)), b_reis=(b_reis, (1496, 800, 1990, 1216), (1730, 860)), k_reis=(k_reis, (1500, 620, 1740, 1216), (1600, 1080), (1602, 1055)), b_bitias=(b_bitias, (200, 330, 640, 630), (390, 440)), b_genc=(b_genc, (600, 370, 930, 770), (764, 500)), d_genc=(d_genc, (620, 580, 930, 850), (770, 700)), b_basli=(b_basli, (980, 380, 1310, 780), (1144, 500)), d_basli=(d_basli, (940, 580, 1330, 850), (1130, 700)),
+ b_usta=(b_usta, (-50, 640, 350, 1216), (150, 800)), k_usta=(k_usta, (-50, 780, 440, 1216), (90, 1080)), b_reis=(b_reis, (1496, 800, 1990, 1216), (1730, 860)), k_reis=(k_reis, (1500, 620, 1740, 1216), (1600, 1080), (1614, 1054)), b_bitias=(b_bitias, (200, 330, 640, 630), (390, 440)), b_genc=(b_genc, (600, 370, 930, 770), (764, 500)), d_genc=(d_genc, (620, 580, 930, 850), (770, 700)), b_basli=(b_basli, (980, 380, 1310, 780), (1144, 500)), d_basli=(d_basli, (940, 580, 1330, 850), (1130, 700)),
  b_kaptan=(b_kaptan, (820, 470, 1080, 800), (950, 560)), b_yarali=(b_yarali, (1400, 340, 1700, 650), (1550, 440)), k_yarali=(k_yarali, (1080, 330, 1520, 580), (1480, 520)), e_kulak=(e_kulak, (550, 270, 710, 600), (600, 540)), e_mizrak=(e_mizrak, (750, 520, 920, 700), (820, 640)), m_genc=(m_genc, (820, 0, 890, 830), (820, 640)), kilic=(kilic, (800, 880, 1290, 960), (1200, 921)))
 def yaz(ad, k):
     f, kutu, mil, *yer = G_[ad]; s = Tuval(kutu, k, 5); f(s); s.yaz(ad, mil, 'kendi çizimimiz; biçim: Vergilius 1502 166r (PDM), met_199613 (CC0)', yer=list(yer[0] if yer else mil))

@@ -49,7 +49,7 @@ def doku(sb, ph, wpx, nx, ny, renk, sirt, roll=0.):
     ciz = q*(1-sg(uc, .035+.35/np.maximum(px, 1), .10+1.0/np.maximum(px, 1))); T = lerp(T, SIYAH, (ciz*.88)[:, None]); G = np.zeros(len(sb))
     al = q*sg(lam, .44, .78)*sg(g, .38, .66)*(1-ciz)*(1-sg(np.abs(fu-fv), .16, .52))*(h > .10); T = lerp(T, lerp(ALTIN1, ALTIN2, np.clip(lam-.2, 0, 1)[:, None]), (al*.86)[:, None]); G = np.maximum(G, al*.9)
     # karın: enine plakalar, açık lavanta
-    kr = 1-sg(ph, -.98, -.84); kp = sb/.62; kf = kp-np.floor(kp); K_ = lerp(R(.40, .37, .36), R(.86, .86, .84), np.clip(.25+.95*lam, 0, 1)[:, None])*(1-(.30*kf)[:, None]); kc = np.clip((.62*wpx-2.2)/4, 0, 1)*(1-sg(np.minimum(kf, 1-kf), .03, .13)); K_ = lerp(K_, SIYAH, (kc*.9)[:, None]); T = lerp(T, K_, kr[:, None]); G = G*(1-kr)
+    kr = 1-sg(ph, -.98, -.84); kp = sb/.62; kf = kp-np.floor(kp); K_ = lerp(R(.42, .385, .395), R(.90, .885, .885), np.clip(.34+.95*lam, 0, 1)[:, None])*(1-(.30*kf)[:, None]); kc = np.clip((.62*wpx-2.2)/4, 0, 1)*(1-sg(np.minimum(kf, 1-kf), .03, .13)); K_ = lerp(K_, SIYAH, (kc*.9)[:, None]); T = lerp(T, K_, kr[:, None]); G = G*(1-kr)
     ks = np.exp(-((ph+.90)/.055)**2); T = lerp(T, SIYAH, (ks*.8*np.clip(wpx/9, 0, 1))[:, None])
     # altın sırt çizgisi ve iki yanında altın tane dizisi
     kal = np.maximum(.085, .8/np.maximum(wpx, 1)); d = np.abs(ph-.56); T = lerp(T, SIYAH, ((1-sg(d, kal*1.5, kal*2.3))*.85)[:, None]); s = 1-sg(d, kal*.75, kal*1.15); T = lerp(T, lerp(ALTIN0, ALTIN2, np.clip(.15+1.05*lam, 0, 1)[:, None]), s[:, None]); G = np.maximum(G, s)
@@ -66,7 +66,7 @@ def govde_px(F, E, P, w, sirt=1, renk='yesil', a=1., golge=0., sira=None, goster
         if X1-X0 < 2 or Y1-Y0 < 2: continue
         zx, zy = X0-pay, Y0-pay; zw, zh = X1-X0+2*pay, Y1-Y0+2*pay; z = np.full((zh, zw), 255, np.uint8); qi = np.round(Q-(zx, zy)).astype(int); o = (qi[:, 0] >= 0) & (qi[:, 1] >= 0) & (qi[:, 0] < zw) & (qi[:, 1] < zh); ix = np.arange(e0, e1)[o]; qi = qi[o]
         if not len(qi): continue
-        z[qi[:, 1], qi[:, 0]] = 0; _, lab = cv2.distanceTransformWithLabels(z, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(lab.max()+1, np.int64); lut[lab[qi[:, 1], qi[:, 0]]] = ix; I = lut[lab[pay:pay+Y1-Y0, pay:pay+X1-X0]]; yy, xx = np.mgrid[Y0:Y1, X0:X1].astype(f32); dx, dy = xx-PF[I, 0], yy-PF[I, 1]; tx, ty = TF[I, 0], TF[I, 1]; ds = dx*tx+dy*ty; v = -dx*ty+dy*tx; ww = w[I]; al = np.clip(ww-np.abs(v)+.5, 0, 1); uc = ((I == 0) & (ds < -.6)) | ((I == n-1) & (ds > .6)); al[uc] = 0
+        z[qi[:, 1], qi[:, 0]] = 0; _, lab = cv2.distanceTransformWithLabels(z, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(lab.max()+1, np.int64); lut[lab[qi[:, 1], qi[:, 0]]] = ix; I = lut[lab[pay:pay+Y1-Y0, pay:pay+X1-X0]]; yy, xx = np.mgrid[Y0:Y1, X0:X1].astype(f32); dx, dy = xx-PF[I, 0], yy-PF[I, 1]; tx, ty = TF[I, 0], TF[I, 1]; ds = dx*tx+dy*ty; v = -dx*ty+dy*tx; ww = w[I]; al = np.clip(ww-np.abs(v)+.5, 0, 1); uc = ((I <= 3) & (ds < -1.6)) | ((I >= n-4) & (ds > 1.6)); al[uc] = 0
         icte = (I >= k0-1) & (I < k1+1)
         if su is not None: al = al*np.clip(su[I]+.30*ww*np.sqrt(np.clip(1-(v/np.maximum(ww, 1))**2, 0, 1))-dy+.5, 0, 1)
         if goster is not None: al = al*goster[I]
@@ -214,7 +214,7 @@ def su_izi(K, Q, w, b, t, once=True):
         for q in range(4): u = ((t*1.7+q*.27+k*.4) % 1.); a_ = .3+q*.8; sx, sy = x+rx*(1.05+.5*u)*math.cos(a_)*(1 if q % 2 else -1), y-r*(.9*u-1.1*u*u)*1.3; poly(F, E, elips(sx, sy, r*.075*(1-u)+.5, r*.075*(1-u)+.5, 10), R(.94, .93, .94), (1-u)*.9)
 def yukselen(K, x, su_y, kam, t=0., en=22., yuk=1., agiz=0., dil=0., renk='yesil', sal=1., faz=0., aci=None, onden=True, ton=None, golge=.35, roll=-1.25):
     """sudan dikine yükselen boyun. x, su_y: suyu yardığı yer (dünya). yuk 0..1: başın suyun üstündeki yüksekliği yuk*7*en (0'da su altında). onden: baş bize bakar"""
-    h = yuk*7.*en; s1, s2 = math.sin(t*1.7+faz)*sal, math.sin(t*1.7+faz-1.1)*sal; P = np.array([(x+.95*en*s1, su_y-h), (x+.70*en*s1-.25*en*s2, su_y-h+1.1*en), (x-.55*en*s2, su_y-h*.52), (x+.32*en*s2, su_y-h*.12), (x, su_y+1.6*en), (x, su_y+4.*en)]); b = P[:, 1]-su_y; F, E = K
+    h = yuk*7.*en; s1, s2 = math.sin(t*1.7+faz)*sal, math.sin(t*1.7+faz-1.1)*sal; g = min(1., max(0., h)/(4.*en)); q = np.array([0., .16, .38, .62, .82, 1.]); P = np.stack([x+en*g*np.array([.95*s1, .72*s1-.15*s2, -.50*s2, .34*s2, .10*s2, 0.]), su_y-h+(h+3.2*en)*q], 1); b = P[:, 1]-su_y; F, E = K
     if h > -.4*en: yilan(K, P, kam, t, en, bat=b, renk=renk, bas_=False, ibik=0., ton=ton, golge=golge, roll=np.full(len(P), roll), prof=lambda u: np.interp(u, [0, .12, .5, 1], [.74, .72, 1., 1.05]), sirt=1)
     if h > .55*en:
         if onden: bas_on(K, P[0, 0], P[0, 1], kam, en*.92, .10*s1 if aci is None else aci, agiz, dil, ton=ton, t=t, golge=golge*.8, don=.6*s2)
@@ -230,17 +230,17 @@ def kabarti(K, x, y, kam, r=60., g=1., t=0., halka=2):
     return K
 def elips(x, y, a, b, n=36): q = np.linspace(0, 2*np.pi, n); return np.stack([x+a*np.cos(q), y+b*np.sin(q)], 1)
 # ---------------------------------------------------------------- yollar
-def yol_uzerinde(YOL, h, L, derin=None, n=150):
+def yol_uzerinde(YOL, h, L, derin=None, n=460):
     """YOL: başlangıçtan hedefe noktalar. Başı h uzaklığında olan L boyunda yılanın orta çizgisi (baştan kuyruğa). Yolun gerisi düz uzatılır."""
     C = egri(YOL, 40); s = uzunluk(C); d = None if derin is None else np.interp(np.linspace(0, len(derin)-1, len(C)), np.arange(len(derin)), derin); q = np.linspace(h, h-L, n); f = lambda A: np.interp(q, s, A); P = np.stack([f(C[:, 0]), f(C[:, 1])], 1)
     if q.min() < 0: v = C[0]-C[3]; v = v/np.hypot(*v); m = q < 0; P[m] = C[0]+v*(-q[m])[:, None]
     if q.max() > s[-1]: v = C[-1]-C[-4]; v = v/np.hypot(*v); m = q > s[-1]; P[m] = C[-1]+v*(q[m]-s[-1])[:, None]
     return P if d is None else (P, f(d))
 def yol_boyu(YOL): return float(uzunluk(egri(YOL, 40))[-1])
-def yuzen(YOL, h, L, A=30., dalga=190., t=0., hiz=.35, bas_yuk=1.9, n=170, olcek=None):
+def yuzen(YOL, h, L, A=30., dalga=190., t=0., hiz=.35, bas_yuk=1.9, n=300, olcek=None):
     """suyun üstünde yüzen yılan: gövde kubbe kubbe çıkar ve batar, boyun dik durur. A: kubbe yüksekliği. Dönen: (P, bat). olcek(q): yol boyunca büyüklük çarpanı (uzakta küçük)"""
     P = yol_uzerinde(YOL, h, L, n=n); q = np.linspace(0, L, n); k = 2*np.pi/dalga; yuk = np.sin(q*k+1.9-t*2*np.pi*hiz)*.95-.12+.10*np.sin(q*k*.47+t*1.3); b0 = np.exp(-(q/(dalga*.34))**2); yuk = yuk*(1-b0)+b0*bas_yuk*(1+.05*math.sin(t*2.6)); son = sg(q, L*.86, L); yuk = yuk*(1-son)-son*.6; o = np.ones(n) if olcek is None else np.array([olcek(v) for v in (h-q)]); P = P.copy(); P[:, 1] -= np.maximum(yuk, -.5)*A*o; return P, -yuk*A*o
-def sarma(alt, ust, r=60., tur=2.2, faz=0., egim=.32, n=140, r2=None):
+def sarma(alt, ust, r=60., tur=2.2, faz=0., egim=.42, n=140, r2=None):
     """alt'tan ust'e figürün çevresinde sarmal. Dönen: (YOL noktaları alttan üste, derinlik -1..1). r, r2: alttaki ve üstteki yarı en. faz: başlangıç açısı (radyan)"""
     a, b = np.asarray(alt, np.float64), np.asarray(ust, np.float64); u = np.linspace(0, 1, n); th = faz+u*tur*2*np.pi; rr = r+((r2 or r)-r)*u; d = (b-a)/np.hypot(*(b-a)); nn = np.array([-d[1], d[0]]); C = a+(b-a)*u[:, None]+nn*(rr*np.cos(th))[:, None]*(1 if nn[0] >= 0 else -1); C = C-d*(egim*rr*np.sin(th))[:, None]; return C, np.sin(th)
 if __name__ == '__main__':

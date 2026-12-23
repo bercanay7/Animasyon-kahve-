@@ -12,7 +12,7 @@ D0, D4 = DEM[0], DEM[1:5]; tBIZ = A('A01')-.12; tDIS = A('A02')-.06; tCEK = A('A
 OLAY = [(0, 'dinle'), (D0+.10, 'suclu'), (tBIZ, 'biz')]
 # ---------- kameralar: içerisi (ic dünyası) ve baskı (164v birimi)
 def kam_ic(t):
-    x, y, z = yol(t, [(0, (960, 560, 1.10)), (D0-.30, (960, 548, 1.02), io), (D0+.55, (985, 556, 1.10), io), (tBIZ+.55, (1080, 560, 1.22), io), (tDIS-.42, (1070, 575, 1.30), io), (tDIS+.02, (965, 832, 26.), gir)])
+    x, y, z = yol(t, [(0, (960, 560, 1.10)), (D0-.30, (960, 548, 1.02), io), (D0+.55, (985, 556, 1.10), io), (tBIZ+.55, (1080, 560, 1.22), io), (tDIS-.42, (1070, 575, 1.30), io), (tDIS+.02, (960, 807, 26.), gir)])
     a, b = el(t, 3.0, 1); s = O.sars(t, [(D0, 7.), (D0-.34, 9.)]); yur = 1-float(sg(t, D0-.42, D0-.26))                                     # at yürürken içerisi yalpalar, durunca öne savrulur
     return x+a/z+s[0]/z+yur*9*math.sin(t*4.1)/z, y+b/z+s[1]/z+yur*(7*abs(math.sin(t*8.2))-4)/z, z
 SAG_, KAR = (415, 946), (430, 955)

@@ -67,10 +67,11 @@ def cicekler(O, T, c, L):
         l = q @ R(.114, .587, .299); mav = M.sg(q[..., 0]-q[..., 2], .12, .30); al = np.maximum(M.sg(l, .235, .40), mav)*u*Z; golge = np.clip(cv2.GaussianBlur(al, (0, 0), .8*kat)*1.2, 0, 1)*u*Z; O = O*(1-.35*golge[..., None]); O = O*(1-al[..., None])+q*1.06*al[..., None]
     return O
 R = M.R
-def zemin_tuval(h):
-    p = f'{M.IS}/zem_{h}_L.png'; T0 = y_bolge.tam(); sil = SIL_Z if h == 'z' else SIL_B; z = np.load(f'{M.IS}/tam_E.npz'); E = z['E'].astype(np.int32); L = y_duzelt.duzelt(boya.cizgi4('162v'), y_duzelt.ORTAK); m = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') in sil]).astype(np.uint8); m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))); kal = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') and b.get('figur') not in sil]); m[kal] = 0; m4 = cv2.resize(m, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR).astype(f32); L = np.clip(L*(1-m4)+255*m4, 0, 255).astype(np.uint8)
+SUNAK_UST = [('ciz', [(137, 458), (200, 457), (297, 455)], 2.), ('tara', [(141, 462), (295, 460), (295, 484), (141, 486)], -.7, 4.4, .85, 0, 5), ('ciz', [(138, 458), (138, 500)], 1.8), ('ciz', [(297, 455), (298, 500)], 1.8)]
+def zemin_tuval(h, ek=()):
+    p = f'{M.IS}/zem_{h}_L.png'; T0 = y_bolge.tam(); sil = (SIL_Z if h == 'z' else SIL_B)+list(ek); z = np.load(f'{M.IS}/tam_E.npz'); E = z['E'].astype(np.int32); L = y_duzelt.duzelt(boya.cizgi4('162v'), y_duzelt.ORTAK); m = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') in sil]).astype(np.uint8); m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))); kal = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') and b.get('figur') not in sil]); m[kal] = 0; m4 = cv2.resize(m, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR).astype(f32); L = np.clip(L*(1-m4)+255*m4, 0, 255).astype(np.uint8)
     uz = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))) if h == 'b' else cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (57, 57))); u = ((uz > 0) & (E == 0)).astype(np.uint8); u4 = cv2.resize(u, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR).astype(f32); L = np.clip(L*(1-u4)+255*u4, 0, 255).astype(np.uint8)
-    op = SOL+ON+taslar(TAS)+(KALABALIK if h == 'z' else BOS); L = y_duzelt.duzelt(L, op)
+    op = SOL+ON+taslar(TAS)+(KALABALIK if h == 'z' else BOS)+(SUNAK_UST if ek else []); L = y_duzelt.duzelt(L, op)
     B = [dict(b) for b in T0 if b.get('figur') not in sil and b['ad'] not in ('cali_sol2', 'kaya_at', 'kaya_at2', 'kaya_at3')+(('serit_priamos', 'cali_orta', 'cali_sag', 'heykel') if h == 'b' else ('s3_etek',))]
     for b in B:
         if b['ad'] == 'cali_sol': b['cokgen'] = SOL_CALI
@@ -80,12 +81,18 @@ def zemin_tuval(h):
     E1 = [dict(ad='zkaya1', sinif='tas', alt='kaya', cokgen=KAYA1), dict(ad='zkaya2', sinif='tas', alt='kaya', cokgen=KAYA2)]+tas_bolge(TAS)
     if h == 'z': E1 = [dict(ad='zs4', sinif='kahve', figur='y_seyirci_4', cokgen=[(372, 640), (398, 634), (420, 640), (447, 622), (454, 650), (450, 710), (457, 796), (408, 792), (362, 798), (369, 720), (366, 668)]), dict(ad='zs3', sinif='zeytin', figur='y_seyirci_3', cokgen=[(456, 636), (470, 640), (484, 628), (496, 636), (506, 662), (501, 700), (503, 732), (499, 770), (498, 794), (474, 796), (474, 760), (464, 700)])]+E1; B = [b for b in B if b['ad'] not in ('s4_yuz', 's4_el')]+[dict(b) for b in T0 if b['ad'] in ('s4_yuz', 's4_el')]; E1, B = [], E1[:2]+B+E1[2:]
     else: E1 = [dict(ad='zyol', sinif='yesil', alt='yol', cokgen=YOL), dict(ad='zcali1', sinif='yesil', alt='agac', cokgen=CALI_ORTA), dict(ad='zcali2', sinif='yesil', alt='agac', cokgen=CALI_SAG)]+E1
-    T = M.Tuval('162v', L4=L, B=B+E1, onbellek=f'zem_{h}', deniz=True); T.yonler = M.AT_YON; return T
+    T = M.Tuval('162v', L4=L, B=B+E1, onbellek=f'zem_{h}{"s" if ek else ""}', deniz=True); T.yonler = M.AT_YON; return T
 def pencere(T, x0, y0, x1, y1, kat, h):
     p = 9; O = T.pencere(x0-p, y0-p, x1+p, y1+p, kat); O = cicekler(O, T, dict(kat=kat, x0=x0-p, y0=y0-p, h=O.shape[0], w=O.shape[1]), CICEK[h]); q = int(round(p*kat)); hh, ww = int(round((y1-y0)*kat)), int(round((x1-x0)*kat)); return np.clip(O[q:q+hh, q:q+ww], 0, 1)
+def bos_sunak(kat=6):
+    """y_sunak_bos: 162v_b, 162v_z ve 162v'nin üstüne konunca alev ve boğa kalkar, altta boş sunak ve deniz görünür"""
+    from motor import KLASOR
+    T = zemin_tuval('b', ('y_alev', 'y_boga')); x0, y0, x1, y1 = 66, 270, 374, 492; im = pencere(T, x0, y0, x1, y1, kat, 'b'); E = np.load(f'{M.IS}/tam_E.npz')['E']; m = np.isin(E, [i+1 for i, b in enumerate(y_bolge.tam()) if b.get('figur') in ('y_alev', 'y_boga')]).astype(np.uint8)[y0*2:y1*2, x0*2:x1*2]; m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))); a = cv2.GaussianBlur(cv2.resize(m.astype(f32), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR), (0, 0), 1.1*kat); a = np.clip((a-.25)*2, 0, 1); a[:4] = a[-4:] = 0; a[:, :4] = a[:, -4:] = 0
+    cv2.imwrite(f'{KLASOR}/y_sunak_bos.png', np.dstack([(im*255+.5).astype(np.uint8), (a*255+.5).astype(np.uint8)])); json.dump(dict(olcek=kat, x0=float(x0), y0=float(y0), mil=[218., 456.], kaynak='162v'), open(f'{KLASOR}/y_sunak_bos.json', 'w')); print('y_sunak_bos', im.shape)
 if __name__ == '__main__':
     k, h = sys.argv[1:3]; t = time.time()
-    if k == 'kur': zemin_tuval(h); print(f'kuruldu {time.time()-t:.1f}s')
+    if k == 'bos': bos_sunak(); print(f'{time.time()-t:.1f}s')
+    elif k == 'kur': zemin_tuval(h); print(f'kuruldu {time.time()-t:.1f}s')
     elif k == 'dene': T = zemin_tuval(h); print(f'kuruldu {time.time()-t:.1f}s'); v = list(map(float, sys.argv[3:7])); im = pencere(T, *v, float(sys.argv[7]), h); cv2.imwrite(sys.argv[8], (im*255+.5).astype(np.uint8), [1, 92]); print(im.shape, f'{time.time()-t:.1f}s')
     elif k == 'boya': M.parcali(f'162v_{h}', lambda: zemin_tuval(h), lambda T, a, b, c, d, kat: pencere(T, a, b, c, d, kat, h), 1069, 1405)
     elif k == 'bitir': boya.piramit(f'162v_{h}', np.array(np.load(f'{M.IS}/162v_{h}_boya.npy', mmap_mode='r'))); print(f'{time.time()-t:.0f}s')

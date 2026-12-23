@@ -24,7 +24,7 @@ def D_():                                              # tek göz, dev; altında
 def E_():                                              # göz solda, sağda tek sözcük üstüne iki satır
     F = at_((1795, 2370, 4.1), (-.28, .05), (.10, .5), .88); yazi(F, 'DÖRT KEZ', 1130, 400, 300); yazi(F, 'DUYDULAR', 1130, 690, 300, (.20, .74, 1.)); yaz_('E', F)
 def B_():                                              # atın içi: bütün gözler bize
-    import ic; F = ic.ic(3.1, olay=[(0, 'dinle'), (1.62, 'suclu'), (2.35, 'biz')], ses=1.62, isik=2.1); F = np.clip(F, 0, None)**.80; F *= (1-.55*sg(-vv, .52, .95))[..., None]; F = ton(F, (1, 1, 1), 1.10, 1.15); yazi(F, 'DUYDUN MU?', 960, 128, 268, (.20, .74, 1.), 'mm'); yaz_('B', F)
+    import ic2; F = ic2.ic(3.15, olay=[(0, 'dinle'), (1.62, 'suclu'), (2.0, 'biz')], ses=1.62, isik=1.7, aci=-.12, salla=0., kam=(985, 470, 1.16)); F = np.clip(F, 0, None)**.84; F = parla(ton(F, (1, 1, 1), 1.10, 1.08), .9, 20, .2); F *= (1-.80*sg(vv, .30, .82))[..., None]; yazi(F, 'DUYDUN MU?', 960, 900, 300, hiza='mm', renk=(.20, .74, 1.)); yaz_('B', F)
 def C_():                                              # atın yüzü ve içerideki gözler
     kam = (1890, 2352, 2.62); K = levha('levha').ciz(kam); F, E = K; Y, m = yakin('at_yuz', *kam); F[:] = F*(1-m)+Y*m; isikla(K, 0, -.7, -.6, .55, 1.); F *= (1-.80*sg(uu, .02, .42))[..., None]; F = parla(ton(F, (1.04, 1., .98), 1.12), .86, 20, .25); yazi(F, 'İÇERİDE', 1130, 360, 330); yazi(F, 'BİRİ VAR', 1130, 690, 330, (.20, .74, 1.)); yaz_('C', F)
 def F_(ad='F', soz=('DÖRT KEZ', 'DUYDULAR'), b=(258, 258)):    # atın başı, böğründe açılan kapak, karanlıkta gözler; sağda kalabalık
