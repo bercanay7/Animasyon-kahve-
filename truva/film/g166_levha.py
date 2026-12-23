@@ -24,7 +24,7 @@ def alevle(O, k, kok, adlar=None, t=0., isik=1.):
     """levhaya durağan alevleri ve duvarlara vuran ışığı ekler (BGR 0..1)"""
     import ates; adlar = adlar or ates.SEHIR; h, w = O.shape[:2]; q = 8; X, Y = np.meshgrid(np.arange(0, w+q, q, dtype=f32)/k+kok[0], np.arange(0, h+q, q, dtype=f32)/k+kok[1]); I = np.zeros(X.shape, f32)
     for ad in adlar: D = ates.ALEVLER[ad]; cx, cy = ates._orta(D); b = cy-min(p[3] for p in D); r = max(b, 50)*1.25; I += np.exp(-((X-cx)/r)**2-((Y-cy+b*.3)/(r*.95))**2)*min(1.3, .45+b/150)
-    I = cv2.resize(np.clip(I, 0, 1.6), ((w//q+1+(w % q > 0))*q, (h//q+1+(h % q > 0))*q), interpolation=cv2.INTER_LINEAR)[:h, :w, None]*isik; O *= 1+I*R(.05, .55, 1.65); O += I*R(.012, .045, .150); return ates.bas(O, k, kok, adlar, t)
+    I = cv2.resize(np.clip(I, 0, 1.6), ((w//q+1+(w % q > 0))*q, (h//q+1+(h % q > 0))*q), interpolation=cv2.INTER_LINEAR)[:h, :w, None]*isik; I = I*(1-.80*np.clip((O@R(.114, .587, .299))[..., None]*1.5-.12, 0, 1)); O *= 1+I*R(.05, .55, 1.65); O += I*R(.012, .045, .150); return ates.bas(O, k, kok, adlar, t)
 def kati_kirp(E, S, pay=.9):
     """kati bölgenin etiketi çokgeninin dışına taşmaz"""
     for i, b in enumerate(S):

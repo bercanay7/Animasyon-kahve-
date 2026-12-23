@@ -91,7 +91,7 @@ def cizgi_yap():
         if st[i, 4] < 2600 and y < 1280 and g[min(y, 1279), x]: s.append(i)
         elif st[i, 4] < 500 and at[y, x]: s.append(i)
     m = cv2.dilate(np.isin(lab, s).astype(np.uint8), np.ones((9, 9), np.uint8)); M[m > 0] = 255; k = np.zeros(M.shape, np.uint8); [sil(k, q, 255) for q in INCE]; k = cv2.GaussianBlur(k, (0, 0), 3)[..., None].astype(f32)[..., 0]/255; M = np.clip(temizle(M)*(1-k)+temizle(M, .8, 128, 22, 40)*k, 0, 255).astype(np.uint8)
-    at_basi(M); tac(M); ek_cizgi(M); [teker_yap(M, q) for q in TEKER]; cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
+    at_basi(M); tac(M); ek_cizgi(M); __import__('kass_cizim').ciz(M, firca, sil); [teker_yap(M, q) for q in TEKER]; cv2.imwrite(f'{CALIS}/cizgi4.png', M, [cv2.IMWRITE_PNG_COMPRESSION, 2]); print('çizgi', M.shape, len(s), 'leke'); return M
 _C = {}
 def cizgi():
     if 'L' not in _C: _C['L'] = cv2.imread(f'{CALIS}/cizgi4.png', 0) if os.path.exists(f'{CALIS}/cizgi4.png') else cizgi_yap()

@@ -41,11 +41,11 @@ def dalga_ciz(L4, E, B, tohum=1, ara=4.7):
     import y_duzelt as z; I = [i+1 for i, b in enumerate(B) if b['sinif'] == 'deniz']
     if not I: return L4
     m2 = np.isin(E, I).astype(np.uint8); m = cv2.resize(cv2.erode(m2, np.ones((5, 5), np.uint8)), (L4.shape[1], L4.shape[0]), interpolation=cv2.INTER_NEAREST) > 0; ys, xs = np.where(m2 > 0); x0, x1, y0, y1 = xs.min()/2, xs.max()/2, ys.min()/2, ys.max()/2; C = np.full(L4.shape, 255., f32); r = np.random.default_rng(tohum+9); y = y0
-    def f(x, y): return 2.6*np.sin(x/21.+y*.055+1.2*np.sin(y*.031))*(.55+.45*np.sin(x/57.+y*.021))+1.5*np.sin(x/9.5-y*.08+2*np.sin(y*.05))*(.4+.6*np.sin(x/33.-y*.03)**2)+1.7*np.sin(x/83.+y*.012)
+    def f(x, y): return 3.3*np.sin(x/21.+y*.055+1.2*np.sin(y*.031))*(.55+.45*np.sin(x/57.+y*.021))+1.5*np.sin(x/9.5-y*.08+2*np.sin(y*.05))*(.4+.6*np.sin(x/33.-y*.03)**2)+1.7*np.sin(x/83.+y*.012)
     while y < y1+3:
         x = x0-r.uniform(0, 40)
         while x < x1:
-            b = r.uniform(22, 74); q = np.arange(x, x+b, 3.); yy = y+f(q, y)+r.normal(0, .25); en = r.uniform(.72, 1.25); z._ciz(C, np.stack([q, yy+np.linspace(0, r.normal(0, .8), len(q))], 1), [en*.45, en, en*.9, en*.35]); x += b+r.uniform(-7, 5)
+            b = r.uniform(18, 78); q = np.arange(x, x+b, 3.); yy = y+f(q, y)+r.normal(0, .25); en = r.uniform(.72, 1.25); z._ciz(C, np.stack([q, yy+np.linspace(0, r.normal(0, .8), len(q))], 1), [en*.45, en, en*.9, en*.35]); x += b+r.uniform(-7, 5)
         y += ara*r.uniform(.86, 1.12)*(.80+.34*np.clip((y-y0)/max(1, y1-y0), 0, 1))
     return np.where(m, C, L4).astype(np.uint8)
 def yumusat(E, sig=1.9, ozel={}):
@@ -56,17 +56,20 @@ def yumusat(E, sig=1.9, ozel={}):
         sl = (slice(max(0, k[0].start-p), min(h, k[0].stop+p)), slice(max(0, k[1].start-p), min(w, k[1].stop+p))); g = cv2.GaussianBlur((E[sl] == i).astype(f32), (0, 0), ozel.get(i, sig)); u = g > en[sl]; en[sl][u] = g[u]; O[sl][u] = i
     return O
 class Tuval:
-    def __init__(s, ad, L4=None, E=None, B=None, onbellek=None, tohum=1, zemin='yesil', deniz=False):
-        s.ad, s.tohum, s.zemin = ad, tohum, zemin; s.B = B if B is not None else boya.bolge(ad); s.L = L4 if L4 is not None else boya.cizgi4(ad); s.H, s.W = s.L.shape[0]//4, s.L.shape[1]//4
+    def __init__(s, ad, L4=None, E=None, B=None, onbellek=None, tohum=1, zemin='yesil', deniz=False, ox=0, oy=0):
+        s.ad, s.tohum, s.zemin, s.ox, s.oy = ad, tohum, zemin, ox, oy; s.B = B if B is not None else boya.bolge(ad); s.L = L4 if L4 is not None else boya.cizgi4(ad); s.H, s.W = s.L.shape[0]//4, s.L.shape[1]//4
         p = f'{IS}/{onbellek or ad}_alan.npz'; imza = f'{hash((s.L[::9, ::9]).tobytes())}_{hash(json.dumps(s.B, sort_keys=True))}' if False else None
         s.E = E if E is not None else s._etiket(onbellek or ad); s.L = dalga_ciz(s.L, s.E, s.B, tohum) if deniz else s.L; s.D, s.Wd = s._alan(onbellek or ad); s._isik()
+    def yerel(s): return [dict(b, cokgen=[[x-s.ox, y-s.oy] for x, y in b['cokgen']]) for b in s.B]
     def _etiket(s, ad):
+        if ad == 'yok': return yumusat(boya.etiketle(s.ad, s.yerel(), s.L), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')})
         p = f'{IS}/{ad}_E.npz'; im = json.dumps(s.B, sort_keys=True)+str(int(s.L[::7, ::7].astype(np.int64).sum()))
         if os.path.exists(p):
             z = np.load(p, allow_pickle=False)
             if str(z['im']) == im: return z['E'].astype(np.int32)
         E = yumusat(boya.etiketle(ad, s.B, s.L), ozel={i+1: b['puruz'] for i, b in enumerate(s.B) if b.get('puruz')}); np.savez_compressed(p, E=E.astype(np.int16), im=im); return E
     def _alan(s, ad):
+        if ad == 'yok': return alan(s.L)
         p = f'{IS}/{ad}_DW.npz'; im = str(int(s.L[::5, ::5].astype(np.int64).sum()))+str(int(s.L[1::7, 2::7].astype(np.int64).sum()))
         if os.path.exists(p):
             z = np.load(p)
@@ -97,18 +100,18 @@ class Tuval:
         for i, k in enumerate(kutu):
             if k is None: continue
             b = s.B[i-1] if i else dict(sinif=s.zemin, ad='zemin'); sn, alt = b['sinif'], b.get('alt', ''); q = dict(lacivert=(.44, 1., 1.), kahve=(.36, 1.15, 1.), bordo=(.46, .95, 1.), turkuaz=(.52, .9, 1.), koyu=(.55, .7, 1.), zeytin=(.44, 1., 1.), tas=(.38, 1.1, 1.), cati=(.42, 1., 1.), sac=(.34, 1.1, .8), ates=(.62, .9, 1.)).get(sn)
-            if sn == 'yesil': q = dict(dag=(.50, .75, 1.1), agac=(.46, .75, .8), kiyi=(.50, .7, 1.), bitki=(.40, .95, .9)).get(alt)
+            if sn == 'yesil': q = dict(dag=(.50, .75, 1.1), agac=(.46, .75, .8), kiyi=(.50, .7, 1.), yol=(.60, .62, 1.05), bitki=(.40, .95, .9)).get(alt)
             if sn == 'tas' and alt == 'kaya': q = (.36, 1.1, 1.15)
             if q is None or alt in ('yilan', 'kor'): continue
             g0, guc, boy = q; guc *= b.get('altin', 1.); g0 -= (b.get('altin', 1.)-1)*.25; su, sv = 2.35*boy, 1.42*boy; y0, y1, x0, x1 = k[0].start/2, k[0].stop/2, k[1].start/2, k[1].stop/2; m = s.E[k] == i; t2 = s.th[k][m]*2; t0 = .5*np.arctan2(np.sin(t2).mean(), np.cos(t2).mean()); cx, cy = (x0+x1)/2, (y0+y1)/2; rr = np.hypot(x1-x0, y1-y0)/2+3; c, n_ = np.cos(t0), np.sin(t0)
             U, Vv = np.meshgrid(np.arange(-rr, rr, su), np.arange(-rr, rr, sv)); U = U+(np.arange(U.shape[0])[:, None] % 2)*su/2; U = U+r.normal(0, su*.17, U.shape); Vv = Vv+r.normal(0, sv*.17, U.shape); X, Y = cx+U*c-Vv*n_, cy+U*n_+Vv*c; X, Y = X.ravel(), Y.ravel(); xi, yi = np.round(X*2).astype(int), np.round(Y*2).astype(int); o = (xi >= 0) & (yi >= 0) & (xi < w) & (yi < h); X, Y, xi, yi = X[o], Y[o], xi[o], yi[o]; o = s.E[yi, xi] == i; X, Y, xi, yi = X[o], Y[o], xi[o], yi[o]
-            g = s.I[yi, xi]*(1+.16*np.clip(gur_nokta(X, Y, 14., 91), -2, 2))+r.normal(0, .035, len(X)); v = np.clip((g-g0)/(1-g0)*1.55*guc, 0, 1.15); o = v > .06; X, Y, v, xi, yi = X[o], Y[o], v[o], xi[o], yi[o]; th = s.th[yi, xi]; dd = np.angle(np.exp(2j*(th-t0)))/2; th = t0+dd*.85+r.normal(0, .07, len(X)); lu = su*.5*(.34+.92*v)*r.uniform(.85, 1.15, len(X)); lv = sv*.5*(.42+.80*v)*r.uniform(.85, 1.12, len(X)); V.append(np.stack([X, Y, lu, lv, th, v], 1))
+            g = s.I[yi, xi]*(1+.16*np.clip(gur_nokta(X+s.ox, Y+s.oy, 14., 91), -2, 2))+r.normal(0, .035, len(X)); v = np.clip((g-g0)/(1-g0)*1.55*guc, 0, 1.15); o = v > .06; X, Y, v, xi, yi = X[o], Y[o], v[o], xi[o], yi[o]; th = s.th[yi, xi]; dd = np.angle(np.exp(2j*(th-t0)))/2; th = t0+dd*.85+r.normal(0, .07, len(X)); lu = su*.5*(.34+.92*v)*r.uniform(.85, 1.15, len(X)); lv = sv*.5*(.42+.80*v)*r.uniform(.85, 1.12, len(X)); V.append(np.stack([X+s.ox, Y+s.oy, lu, lv, th, v], 1))
         s.vur = np.concatenate(V).astype(f32) if V else np.zeros((0, 6), f32); return s.vur
     def tarama_cizgi(s):
         if s.tar is not None: return s.tar
         r = np.random.default_rng(s.tohum+60); I = [i+1 for i, b in enumerate(s.B) if b['sinif'] == 'beyaz' and b.get('alt') != 'basortu']; h, w = s.E.shape; O = []
         if I:
-            m = np.isin(s.E, I); ys, xs = np.where(m); g = 1.35; X, Yy = np.meshgrid(np.arange(xs.min()/2, xs.max()/2, g*2.6), np.arange(ys.min()/2, ys.max()/2, g)); X = (X+(np.arange(X.shape[0])[:, None] % 3)*g*.87+r.normal(0, .5, X.shape)).ravel(); Yy = (Yy+r.normal(0, .22, Yy.shape)).ravel(); ag = np.clip(s.TU-.15, 0, 1)*m+1e-4; lut = cv2.GaussianBlur(np.cos(2*s.th)*ag, (0, 0), 24), cv2.GaussianBlur(np.sin(2*s.th)*ag, (0, 0), 24); th = .5*np.arctan2(lut[1], lut[0]) if not getattr(s, 'yonler', None) else yon_alani(s.yonler, h, w)
+            m = np.isin(s.E, I); ys, xs = np.where(m); g = 1.35; X, Yy = np.meshgrid(np.arange(xs.min()/2, xs.max()/2, g*2.6), np.arange(ys.min()/2, ys.max()/2, g)); X = (X+(np.arange(X.shape[0])[:, None] % 3)*g*.87+r.normal(0, .5, X.shape)).ravel(); Yy = (Yy+r.normal(0, .22, Yy.shape)).ravel(); ag = np.clip(s.TU-.15, 0, 1)*m+1e-4; lut = cv2.GaussianBlur(np.cos(2*s.th)*ag, (0, 0), 24), cv2.GaussianBlur(np.sin(2*s.th)*ag, (0, 0), 24); th = .5*np.arctan2(lut[1], lut[0]) if not getattr(s, 'yonler', None) else yon_alani([(a-s.ox, b-s.oy, c) for a, b, c in s.yonler], h, w)
             for x, y in zip(X, Yy):
                 xi, yi = int(x*2), int(y*2)
                 if not (0 <= xi < w and 0 <= yi < h) or not m[yi, xi]: continue
@@ -120,7 +123,7 @@ class Tuval:
                         px, py = P[-1]; px += vx*.9; py += vy*.9; i, j = int(px*2), int(py*2)
                         if not (0 <= i < w and 0 <= j < h) or not m[j, i]: break
                         b = th[j, i]+(.62 if q else 0); c, n = np.cos(b), np.sin(b); sgn = 1 if c*vx+n*vy >= 0 else -1; vx, vy = c*sgn, n*sgn; P.append((px, py))
-                    if len(P) > 2: O.append((np.array(P, f32), float(ka*min(1, .35+yo)*(.7 if q else 1.))))
+                    if len(P) > 2: O.append((np.array(P, f32)+(s.ox, s.oy), float(ka*min(1, .35+yo)*(.7 if q else 1.))))
         s.tar = O; return O
     def tarama(s, c):
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; M = np.zeros((h, w), np.uint8)
@@ -131,14 +134,14 @@ class Tuval:
     def yer_cizgi(s):
         """toprakta karışık taranmış gölgeler: tümseği izleyen ince altın çizgiler"""
         if getattr(s, 'yer', None) is not None: return s.yer
-        r = np.random.default_rng(s.tohum+61); I = [i+1 for i, b in enumerate(s.B) if b['sinif'] == 'yesil' and b.get('alt', '') in ('', 'dag', 'kiyi')]+([0] if s.zemin == 'yesil' else []); h, w = s.E.shape; m = np.isin(s.E, I); O = []; ag = np.clip(s.TU-.2, 0, 1)*m+1e-4; c, n = cv2.GaussianBlur(np.cos(2*s.th)*ag, (0, 0), 26)+2e-3, cv2.GaussianBlur(np.sin(2*s.th)*ag, (0, 0), 26); th = .5*np.arctan2(n, c); X, Yy = np.meshgrid(np.arange(0, w/2, 7.), np.arange(0, h/2, 1.75)); X = (X+r.uniform(-3.4, 3.4, X.shape)).ravel(); Yy = (Yy+r.normal(0, .16, Yy.shape)).ravel(); i, j = (X*2).astype(int), (Yy*2).astype(int); o = (i >= 0) & (j >= 0) & (i < w) & (j < h); X, Yy, i, j = X[o], Yy[o], i[o], j[o]; ka = 1-np.clip((s.TU[j, i]-.28)/.22, 0, 1); yo = s.Y[j, i]; o = m[j, i] & (ka > .2) & (yo > .16) & (r.random(len(X)) > .12)
+        r = np.random.default_rng(s.tohum+61); I = [i+1 for i, b in enumerate(s.B) if b['sinif'] == 'yesil' and b.get('alt', '') in ('', 'dag', 'kiyi', 'yol')]+([0] if s.zemin == 'yesil' else []); h, w = s.E.shape; m = np.isin(s.E, I); O = []; ag = np.clip(s.TU-.2, 0, 1)*m+1e-4; c, n = cv2.GaussianBlur(np.cos(2*s.th)*ag, (0, 0), 26)+2e-3, cv2.GaussianBlur(np.sin(2*s.th)*ag, (0, 0), 26); th = .5*np.arctan2(n, c); X, Yy = np.meshgrid(np.arange(0, w/2, 7.), np.arange(0, h/2, 1.75)); X = (X+r.uniform(-3.4, 3.4, X.shape)).ravel(); Yy = (Yy+r.normal(0, .16, Yy.shape)).ravel(); i, j = (X*2).astype(int), (Yy*2).astype(int); o = (i >= 0) & (j >= 0) & (i < w) & (j < h); X, Yy, i, j = X[o], Yy[o], i[o], j[o]; ka = 1-np.clip((s.TU[j, i]-.28)/.22, 0, 1); yo = s.Y[j, i]; o = m[j, i] & (ka > .2) & (yo > .16) & (r.random(len(X)) > .12)
         for x, y, k_, yo_ in zip(X[o], Yy[o], ka[o], yo[o]):
             P = [(x, y)]; q = th[int(y*2), int(x*2)]; vx, vy = np.cos(q), np.sin(q)
             for _ in range(int(r.uniform(4, 12))):
                 px, py = P[-1]; px += vx*1.3; py += vy*1.3; a, b = int(px*2), int(py*2)
                 if not (0 <= a < w and 0 <= b < h) or not m[b, a]: break
                 q = th[b, a]; cc, nn = np.cos(q), np.sin(q); sg_ = 1 if cc*vx+nn*vy >= 0 else -1; vx, vy = cc*sg_, nn*sg_; P.append((px, py))
-            if len(P) > 2: O.append((np.array(P, f32), float(k_*np.clip(1.15-yo_*1.1, .25, 1)*r.uniform(.5, 1))))
+            if len(P) > 2: O.append((np.array(P, f32)+(s.ox, s.oy), float(k_*np.clip(1.15-yo_*1.1, .25, 1)*r.uniform(.5, 1))))
         s.yer = O; return O
     def yer_tarama(s, c):
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; M = np.zeros((h, w), np.uint8)
@@ -155,11 +158,11 @@ class Tuval:
     # ------------------------------------------------ pencere
     def al(s, A, x0, y0, h, w, kat, k0, ip=cv2.INTER_LINEAR):
         """k0 px/birim alanından pencere"""
-        M = np.array([[kat/k0, 0, -x0*kat+(kat/k0-1)/2], [0, kat/k0, -y0*kat+(kat/k0-1)/2]], f32); return cv2.warpAffine(A, M, (w, h), flags=ip, borderMode=cv2.BORDER_REPLICATE)
+        M = np.array([[kat/k0, 0, -(x0-s.ox)*kat+(kat/k0-1)/2], [0, kat/k0, -(y0-s.oy)*kat+(kat/k0-1)/2]], f32); return cv2.warpAffine(A, M, (w, h), flags=ip, borderMode=cv2.BORDER_REPLICATE)
     def pencere(s, x0, y0, x1, y1, kat=4, toz=True):
         h, w = int(round((y1-y0)*kat)), int(round((x1-x0)*kat)); p = lambda A, k0, ip=cv2.INTER_LINEAR: s.al(A, x0, y0, h, w, kat, k0, ip); D, Wd = p(s.D, 4, cv2.INTER_CUBIC), p(s.Wd, 4); I, Y, IC, TU = p(s.I, 2), p(s.Y, 2), p(s.IC, 2), p(s.TU, 2); N = lambda o, t: gur(x0, y0, h, w, kat, o, s.tohum*10+t)
         n1, n2, n3 = np.clip(N(24, 1), -2, 2), np.clip(N(5.5, 2), -2, 2), np.clip(N(1.1, 3), -2.2, 2.2); L = lambda k, c, a=1.: np.clip((k*Wd+c-D)*kat*a+.5, 0, 1); kon = sg(Wd, .62, 1.0); yakin = np.exp(-np.clip(D-Wd*.6, 0, None)/1.0); AL = s.altin_maske(x0, y0, h, w, kat)
-        e0, e1, f0, f1 = max(0, int(y0*2)-2), min(s.E.shape[0], int(y1*2)+3), max(0, int(x0*2)-2), min(s.E.shape[1], int(x1*2)+3); et = np.unique(s.E[e0:e1, f0:f1]); S = {}
+        e0, e1, f0, f1 = max(0, int((y0-s.oy)*2)-2), min(s.E.shape[0], int((y1-s.oy)*2)+3), max(0, int((x0-s.ox)*2)-2), min(s.E.shape[1], int((x1-s.ox)*2)+3); et = np.unique(s.E[e0:e1, f0:f1]); S = {}
         for i in et: b = s.B[i-1] if i else dict(sinif=s.zemin); S.setdefault((b['sinif'], b.get('alt', '')), []).append(int(i))
         O = np.zeros((h, w, 3), f32); T = np.zeros((h, w, 1), f32); c_ = dict(D=D, Wd=Wd, TU=TU, I=I, Y=Y, IC=IC, n1=n1, n2=n2, n3=n3, L=L, kon=kon, yakin=yakin, AL=AL, kat=kat, x0=x0, y0=y0, h=h, w=w, N=N)
         for (sn, alt), q in S.items():
@@ -190,7 +193,7 @@ class Tuval:
         if sn == 'altin':
             T = uc(np.clip(.30+.62*I+.10*n2, 0, 1), (ALT0*.75, ALT1, ALT2*1.04)); return lerp(T*(1-.35*yak[..., None]), SIYAH, (L(.55, .05)*.95)[..., None])
         if sn == 'tugla': return s.duvar(c, alt)
-        if sn == 'yesil' and alt in ('', 'dag', 'kiyi'): return s.toprak(c, alt)
+        if sn == 'yesil' and alt in ('', 'dag', 'kiyi', 'yol'): return s.toprak(c, alt)
         C = KUMAS[sn]; A = c['AL']; G = s.altin_renk(c)
         t = np.clip(.18+.80*I-.22*Y+.08*n1+.05*n2, 0, 1)
         if alt == 'yilan': return s.yilan_taban(c)
@@ -234,9 +237,9 @@ class Tuval:
     def toz(s, O, c):
         """camın içindeki ak tozlar, kıl çizikler, hafif parıltı"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; r = np.random.default_rng(int(s.tohum+77)); P = getattr(s, '_toz', None)
-        if P is None: n = int(s.W*s.H/62); P = s._toz = np.stack([r.uniform(0, s.W, n), r.uniform(0, s.H, n), np.exp(r.normal(-1.55, .42, n)), r.uniform(.25, 1, n), r.uniform(0, 1, n)], 1); m = int(s.W*s.H/5200); s._cizik = np.stack([r.uniform(0, s.W, m), r.uniform(0, s.H, m), r.uniform(0, 6.28, m), r.uniform(2, 8, m), r.uniform(-.25, .25, m), r.uniform(.25, .8, m)], 1)
+        if P is None: n = int(s.W*s.H/62); P = s._toz = np.stack([s.ox+r.uniform(0, s.W, n), s.oy+r.uniform(0, s.H, n), np.exp(r.normal(-1.55, .42, n)), r.uniform(.25, 1, n), r.uniform(0, 1, n)], 1); m = int(s.W*s.H/5200); s._cizik = np.stack([s.ox+r.uniform(0, s.W, m), s.oy+r.uniform(0, s.H, m), r.uniform(0, 6.28, m), r.uniform(2, 8, m), r.uniform(-.25, .25, m), r.uniform(.25, .8, m)], 1)
         M = np.zeros((h, w), np.uint8); q = P[(P[:, 0] > x0-1) & (P[:, 0] < x0+w/kat+1) & (P[:, 1] > y0-1) & (P[:, 1] < y0+h/kat+1)]
-        for a, b, e, g, _ in q: cv2.circle(M, (int((a-x0)*kat*16), int((b-y0)*kat*16)), int(max(.42, e*kat)*16), int(255*g), -1, cv2.LINE_AA, 4)
+        for a, b, e, g, _ in q: cv2.circle(M, (int((a-x0)*kat*16), int((b-y0)*kat*16)), int(max(.42, e*kat)*16), int(255*g*min(1., (e*kat/.62)**1.5)), -1, cv2.LINE_AA, 4)
         for a, b, t, l, k, g in s._cizik:
             if x0-9 < a < x0+w/kat+9 and y0-9 < b < y0+h/kat+9: v = np.linspace(0, l, 9); th = t+k*v; cv2.polylines(M, [np.round(np.stack([(a-x0+v*np.cos(th))*kat, (b-y0+v*np.sin(th))*kat], 1)*16).astype(np.int32)], False, int(150*g), max(1, int(.16*kat)), cv2.LINE_AA, 4)
         return lerp(O, R(.74, .76, .79), (M.astype(f32)/255*.72)[..., None])
@@ -260,7 +263,7 @@ def tuval162(yilan=True):
     L = y_duzelt.duzelt(boya.cizgi4('162v'), y_duzelt.ORTAK); T = Tuval('162v', L4=L, B=y_bolge.tam(), onbellek='tam', deniz=True); T.yonler = AT_YON; return T
 def pencere162(T, x0, y0, x1, y1, kat, yilan=True, serit=True):
     p = 9; O = T.pencere(x0-p, y0-p, x1+p, y1+p, kat); c = dict(kat=kat, x0=x0-p, y0=y0-p, h=O.shape[0], w=O.shape[1])
-    if serit: import y_yuz; O = y_yuz.yol_serit(O, c, SERIT, 14.6, 'LOOCOON', 15.5, pay=(.05, .05))
+    if serit: import y_yuz, y_zemin; O = y_zemin.cicekler(O, T, c, y_zemin.CICEK['v']); O = y_yuz.yol_serit(O, c, SERIT, 14.6, 'LOOCOON', 17., pay=(.05, .05))
     if yilan: O = yilanlar(T, O, x0-p, y0-p, kat)
     q = int(round(p*kat)); h, w = int(round((y1-y0)*kat)), int(round((x1-x0)*kat)); return np.clip(O[q:q+h, q:q+w], 0, 1)
 def parcali(ad, kur, pen, W, H, kat=4, kare=260, sure=50.):

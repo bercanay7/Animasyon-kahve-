@@ -69,9 +69,9 @@ GOVDE = dict(
     lir=dict(tohum=23, n=38, f0=170, f1=8000, Q=(7, 20), egri=((160, -8), (260, 2), (420, 4), (760, 2), (1300, 3), (2400, 1), (4200, -4), (8000, -12)), sap=3., dogru=.45),
     altin=dict(tohum=31, n=46, f0=110, f1=9000, Q=(8, 22), egri=((100, -4), (220, 1), (500, 1), (1200, 1), (2600, 1), (5000, -2), (9000, -8)), sap=1.8, dogru=.8),
     bas=dict(tohum=47, n=40, f0=58, f1=4000, Q=(8, 22), egri=((55, -6), (90, 1), (170, 3), (330, 2), (700, 2), (1500, 0), (4000, -9)), sap=2.4, dogru=.6),
-    tiz=dict(tohum=5, n=52, f0=235, f1=7500, Q=(11, 30), egri=((200, -14), (270, -2), (420, 2), (560, 3), (900, 0), (1300, 1), (2300, 2), (3400, -3), (7500, -15)), sap=3.6, dogru=.22),
-    tenor=dict(tohum=6, n=52, f0=140, f1=6500, Q=(11, 30), egri=((120, -12), (165, -1), (290, 3), (480, 2), (800, 0), (1250, 1), (2100, 1), (3200, -4), (6500, -16)), sap=3.4, dogru=.22),
-    pes=dict(tohum=7, n=52, f0=74, f1=5200, Q=(10, 28), egri=((65, -10), (92, 0), (170, 3), (300, 2), (560, 1), (950, 1), (1700, 0), (2700, -5), (5200, -17)), sap=3.2, dogru=.22),
+    tiz=dict(tohum=5, n=64, f0=235, f1=10500, Q=(11, 30), egri=((200, -16), (280, -6), (440, -1), (560, 3), (900, 1), (1300, 2), (2400, 5), (3600, 4), (5500, 1), (8000, -5), (11000, -12)), sap=4.2, dogru=.3),
+    tenor=dict(tohum=6, n=64, f0=140, f1=9500, Q=(11, 30), egri=((120, -14), (170, -5), (290, 1), (480, 2), (800, 2), (1250, 3), (2100, 4), (3200, 2), (5000, -2), (9000, -10)), sap=4., dogru=.3),
+    pes=dict(tohum=7, n=60, f0=74, f1=6500, Q=(10, 28), egri=((62, -10), (92, -2), (170, 2), (300, 2), (560, 2), (950, 2), (1700, 2), (2700, -1), (5200, -9)), sap=3.6, dogru=.3),
     at=dict(tohum=1502, n=34, f0=62, f1=1900, Q=(10, 24), egri=((60, 0), (140, 2), (330, 4), (620, 5), (980, 3), (1500, -2), (1900, -6)), sap=2.5, dogru=.25))
 @functools.lru_cache(None)
 def govde(ad, fs=SR):
@@ -82,18 +82,19 @@ def govde(ad, fs=SR):
 # ───────────────────────────────────────────── çekilen tel (kipli model) ─────────────────────────────────────────────
 # B: uyumsuzluk · yer: çekme noktası · us: üst seslerin eğimi · p0,p1: tırnağın yumuşaklığı (kaçıncı üst sese kadar) · b0: hava ve köprü kaybı · Q: telin iç kaybı · iki: ikinci titreşim yönü · tik: parmak sesi
 TEL = dict(
-    lavta=dict(B=2.5e-5, yer=.145, us=.72, p0=8., p1=22., b0=1.55, bu=.55, Q=1000, b2=.45, iki=.34, kay=.0035, tik=.05, sn=4.5),     # bağırsak telli lavta: gerçeğin sesi
-    lir=dict(B=3e-5, yer=.105, us=.62, p0=11., p1=30., b0=1.9, bu=.5, Q=820, b2=.5, iki=.30, kay=.005, tik=.085, sn=4.),             # mızrapla lir: anlatıcının teli
-    altin=dict(B=8e-5, yer=.23, us=.50, p0=12., p1=26., b0=.62, bu=.45, Q=4200, b2=.16, iki=.45, kay=.0015, tik=.03, sn=7.),          # altın tel çeng: yalanın sesi
-    bas=dict(B=6e-5, yer=.15, us=.68, p0=12., p1=26., b0=1.05, bu=.5, Q=800, b2=.6, iki=.35, kay=.004, tik=.05, sn=5.))
+    lavta=dict(B=2.5e-5, yer=.145, us=.68, p0=8., p1=24., b0=1.55, bu=.55, Q=1000, b2=.5, iki=.34, kay=.0035, tik=.16, sn=4.),     # bağırsak telli lavta: gerçeğin sesi
+    lir=dict(B=3e-5, yer=.105, us=.60, p0=11., p1=30., b0=1.9, bu=.5, Q=820, b2=.55, iki=.30, kay=.005, tik=.24, sn=3.5),           # mızrapla lir: anlatıcının teli
+    altin=dict(B=8e-5, yer=.155, us=.44, p0=11., p1=26., b0=.80, bu=.45, Q=2700, b2=.60, iki=.38, kay=.0015, tik=.20, sn=6.),        # altın tel çeng: yalanın sesi
+    bas=dict(B=6e-5, yer=.15, us=.66, p0=12., p1=28., b0=1.05, bu=.5, Q=800, b2=.6, iki=.35, kay=.004, tik=.12, sn=4.5))
 def _tel(m, tur, v, r):
-    p = TEL[tur]; f0 = float(hz(m)); K = int(max(3, min(46, 10500/f0))); k = np.arange(1, K+1.); B = p['B']*(f0/220)**.7; f = k*f0*np.sqrt(1+B*k*k); be = p['yer']*r.uniform(.86, 1.16); kc = (p['p0']+p['p1']*v)*(220/f0)**.55+1.2
-    a = np.sin(np.pi*k*be)/k**p['us']*np.exp(-(k/kc)**1.35)*db(r.normal(0, 1., K)); d = p['b0']*(f0/220)**p['bu']+np.pi*f/p['Q']+p['b2']*(f/1000.)**2; n = int(min(p['sn'], 8./(d[0]*.45))*SR); t = np.arange(n)/SR; tg = .05; t2 = 2*np.pi*(t+p['kay']*v*v*tg*(1-np.exp(-t/tg))); y = np.zeros(n)
+    p = TEL[tur]; f0 = float(hz(m)); K = int(max(3, min(84, 11000/f0))); k = np.arange(1, K+1.); B = p['B']*(f0/220)**.7; f = k*f0*np.sqrt(1+B*k*k); be = p['yer']*r.uniform(.86, 1.16); kc = (p['p0']+p['p1']*v)*(220/f0)**.55+1.2
+    a = np.sin(np.pi*k*be)/k**p['us']*np.exp(-(k/kc)**1.35)*db(r.normal(0, 1., K)); d = p['b0']*(f0/220)**p['bu']+np.pi*f/p['Q']+p['b2']*(f/1000.)**2; n = int(min(p['sn'], 8./(d[0]*.45))*SR); y = np.zeros(n)
+    def kip(A, al, w, fi, mm):                          # sönümlü kosinüs: iki kutuplu süzgecin darbe cevabı
+        q = np.zeros(mm); q[0] = 1; e = np.exp(-al/SR); w = 2*np.pi*w/SR; y[:mm] += lfilter([A*np.cos(fi), -A*e*np.cos(w-fi)], [1, -2*e*np.cos(w), e*e], q)
     for i in range(K):
-        if f[i] > 15000: break
-        s = d[i]*r.uniform(.38, .5); c = 1+r.choice((-1, 1))*r.uniform(.00012, .0006); m1, m2 = min(n, int(8.5/d[i]*SR)), min(n, int(7.5/s*SR))
-        y[:m1] += a[i]*(1-p['iki'])*np.exp(-d[i]*t[:m1])*np.cos(f[i]*t2[:m1]); y[:m2] += a[i]*p['iki']*np.exp(-s*t[:m2])*np.cos(f[i]*c*t2[:m2]+r.uniform(-.5, .5))
-    q = int(.012*SR); tk = bant(r.standard_normal(q), 700, 5200)*np.exp(-np.arange(q)/SR/.0022); y /= np.abs(y).max(); y *= np.minimum(1, (np.arange(n)+1)/SR/(.0022-.0016*v)); y[:q] += p['tik']*(.5+v)*tk/np.abs(tk).max()
+        if f[i] > 15000 or abs(a[i]) < 2e-4: continue
+        s = d[i]*r.uniform(.38, .5); c = 1+r.choice((-1, 1))*r.uniform(.00012, .0006); kip(a[i]*(1-p['iki']), d[i], f[i], 0., min(n, int(8./d[i]*SR))); kip(a[i]*p['iki'], s, f[i]*c, r.uniform(-.5, .5), min(n, int(7./s*SR)))
+    t = np.arange(n)/SR; tg = .05; y = np.interp((t+p['kay']*v*v*tg*(1-np.exp(-t/tg)))*SR, np.arange(n), y); q = int(.03*SR); u = np.arange(q)/SR; tk = bant(r.standard_normal(q), 900, 6500)*np.exp(-u/.0035); tk = tk/np.abs(tk).max()+.8*np.sin(2*np.pi*r.uniform(170, 260)*u)*np.exp(-u/.008)+.5*np.sin(2*np.pi*r.uniform(420, 640)*u)*np.exp(-u/.005); y /= np.abs(y).max(); y *= np.minimum(1, (np.arange(n)+1)/SR/(.0016-.0011*v)); y[:q] += p['tik']*(.5+v)*tk
     y = konv(y, govde(tur))[:n]; y[-int(.05*SR):] *= kos(.05*SR)[::-1]; return y*db(REF-gur(y))
 KAT = (.18, .38, .6, .85)                               # dokunuş katmanları (hafiften serte)
 _BNK = {}
@@ -112,7 +113,7 @@ def ac(soz):
 def testere(f, fs, r):
     """bant sınırlı testere (polyBLEP), örnek başına frekans; (dalga, evre) döner"""
     d = f/fs; p = np.cumsum(d)+r.random(); p -= np.floor(p); y = 2*p-1; m = p < d; q = p[m]/d[m]; y[m] -= 2*q-q*q-1; m = p > 1-d; q = (p[m]-1)/d[m]; y[m] -= q*q+2*q+1; return y, p
-def _egri(L, T, r, birak, atak, port, vib, hiz, kabar, dip, kay=18.):
+def _egri(L, T, r, birak, atak, port, vib, hiz, kabar, dip, kay=18., oynak=1.):
     n = int((T+birak+.03)*KH); t = np.arange(n)/KH; p = np.full(n, np.nan); a = np.zeros(n); vd = np.zeros(n); sc = np.zeros(n); on = None; g = np.ones(n)
     for m, s, d, q, im in L:
         i, j = int(round(s*KH)), max(int(round(s*KH))+1, int(round((s+d)*KH)))
@@ -125,13 +126,13 @@ def _egri(L, T, r, birak, atak, port, vib, hiz, kabar, dip, kay=18.):
     ok = ~np.isnan(p); ix = np.where(ok, np.arange(n), 0); np.maximum.accumulate(ix, out=ix); p = p[ix]; p[np.isnan(p)] = p[ok][0]; son = [q for q in L if q[0] is not None][-1]; e = int((son[1]+son[2])*KH)
     k1 = 1-np.exp(-1/(port*KH)); p = lfilter([k1], [1, k1-1], p, zi=[p[0]*(1-k1)])[0]; k2 = 1-np.exp(-2.6/(atak*KH)); a = lfilter([k2], [1, k2-1], a)*g; k3 = 1-np.exp(-1/(.05*KH)); vd = lfilter([k3], [1, k3-1], vd)
     if e < n: a[e:] = a[max(0, e-1)]*np.exp(-4.6*(t[e:]-t[e])/birak); a[-3:] = 0
-    v = vib*vd*np.sin(2*np.pi*np.cumsum(hiz*(1+.05*yavas(r, n, 1.1, KH)))/KH+r.uniform(0, 6.3)); c = v+sc+2.6*yavas(r, n, 1.3, KH)+1.7*yavas(r, n, 9, KH)+1.2*yavas(r, n, 30, KH); return t, p+c/100, a, vd
-def yay(soz, ses='tenor', r=None, vib=10., hiz=5.4, atak=.11, birak=.35, parlak=.55, port=.028, kabar=.32, dip=.45, hisir=.02, uc=5200):
+    v = vib*vd*np.sin(2*np.pi*np.cumsum(hiz*(1+.05*yavas(r, n, 1.1, KH)))/KH+r.uniform(0, 6.3)); c = v+sc+oynak*(3.4*yavas(r, n, 1.3, KH)+2.6*yavas(r, n, 6, KH)+2.*yavas(r, n, 26, KH)+1.4*yavas(r, n, 70, KH)); return t, p+c/100, a, vd
+def yay(soz, ses='tenor', r=None, vib=13., hiz=5.4, atak=.09, birak=.35, parlak=.8, port=.010, kabar=.32, dip=.5, hisir=.07, uc=9000, oynak=2.2):
     """viol: testere dalgası, yay baskısıyla açılan tını, yay hışırtısı, dar tınlaşımlı gövde (titreşim gövdede parlar söner) -> 48 kHz tek kanal, tepe gürlüğü REF"""
-    r = r or np.random.default_rng(0); L, T = ac(soz); t, p, a, vd = _egri(L, T, r, birak, atak, port, vib, hiz, kabar, dip); n = int(len(t)/KH*SRY); x = np.arange(n)/SRY; f = hz(np.interp(x, t, p)); A = np.interp(x, t, a*(1+.05*yavas(r, len(t), 7, KH))); y, ev = testere(f, SRY, r)
+    r = r or np.random.default_rng(0); L, T = ac(soz); t, p, a, vd = _egri(L, T, r, birak, atak, port, vib, hiz, kabar, dip, 18., oynak); n = int(len(t)/KH*SRY); x = np.arange(n)/SRY; f = hz(np.interp(x, t, p)); A = np.interp(x, t, a*(1+.05*yavas(r, len(t), 7, KH))); y, ev = testere(f, SRY, r)
     ko = lfilter([1-np.exp(-2*np.pi*620/SRY)], [1, -np.exp(-2*np.pi*620/SRY)], y)*1.5; pa = alc(y, uc, SRY, 2); am = np.clip(A/max(1e-6, np.abs(a).max()), 0, 1.3); b = np.clip(parlak*am**.7, 0, 1); y = ko*(1-b)+pa*b
     y = y*A+hisir*bant(r.standard_normal(n), 1100, 6500, SRY)*A*(.55+.45*(ev > .72)); y = konv(y, govde(ses, SRY))[:n]; y = resample_poly(yuk(y, 45, SRY), 2, 1); return y*db(REF-gur(y))
-def kaval(soz, r=None, vib=9., hiz=4.9, atak=.085, birak=.16, port=.03, soluk=.5, parlak=.5):
+def kaval(soz, r=None, vib=9., hiz=4.9, atak=.055, birak=.14, port=.009, soluk=.6, parlak=.5):
     """ağaç üflemeli (geniş delikli kaval / flüt): az üst ses, soluğun kendisi, dil vuruşunda hışırtı"""
     r = r or np.random.default_rng(0); L, T = ac(soz); t, p, a, vd = _egri(L, T, r, birak, atak, port, vib, hiz, .22, .5, 34.); n = int(len(t)/KH*SR); x = np.arange(n)/SR; f = hz(np.interp(x, t, p)); tr = 1+.10*vd*np.sin(2*np.pi*np.cumsum(hiz*np.ones(len(t)))/KH+1.); A = np.interp(x, t, a*tr*(1+.03*yavas(r, len(t), 6, KH))); ph = 2*np.pi*np.cumsum(f)/SR; am = np.clip(A/max(1e-6, np.abs(a).max()), 0, 1.3)
     H = ((1, 1., 0.), (2, .42*parlak*2, .5), (3, .22*parlak*2, .9), (4, .07, 1.2), (5, .035, 1.5), (6, .014, 1.8)); y = sum(g*am**e*np.sin(k*ph+r.uniform(0, 6.3)) for k, g, e in H)*A
@@ -206,3 +207,129 @@ def yankila(x, ad, dal=-10.):
     x = np.asarray(x, float); s = x if x.ndim == 2 else np.stack([x, x], 1)*.7071; h = mekan(ad); k = s.mean(1)*1.4142; y = np.zeros((len(s)+len(h), 2)); y[:len(s)] = s
     for c in (0, 1): y[:, c] += konv(k*.6+s[:, c]*.55, h[:, c], len(y))*db(dal)
     return y
+# ───────────────────────────────────────────── kalabalık: anlaşılmayan ama insanca konuşan sesler ─────────────────────────────────────────────
+UNLU = dict(a=(730, 1250, 2550), e=(540, 1850, 2550), I=(430, 1450, 2450), i=(330, 2150, 2850), o=(500, 950, 2450), O=(480, 1500, 2350), u=(350, 820, 2350), U=(340, 1700, 2300))
+def _konus(sn, r, kisi, hal):
+    """bir kişinin hece hece uydurma konuşması (24 kHz tek kanal). kisi: 'e' erkek, 'k' kadın, 'c' çocuk. hal: 'soz','alay','fisilti','panik','oyun','cosku'"""
+    fs = SRY; hop = 96; nf = 512; nk = int(sn*fs/hop)+1; t = np.arange(nk)*hop/fs; av = np.zeros(nk); an = np.zeros(nk); nb = np.full(nk, 4000.); ng = np.full(nk, 2500.); PT = []; PF = []
+    tb = dict(e=r.uniform(105, 150), k=r.uniform(185, 235), c=r.uniform(270, 350))[kisi]*dict(soz=1.12, alay=1.35, fisilti=1, panik=1.9, oyun=1.35, cosku=1.6)[hal]; bo = dict(e=1., k=1.16, c=1.34)[kisi]*r.uniform(.94, 1.06); T = r.uniform(0, .9)
+    hz_ = dict(soz=(.11, .22), alay=(.11, .21), fisilti=(.11, .22), panik=(.16, .45), oyun=(.10, .21), cosku=(.18, .5))[hal]
+    while T < sn-.1:
+        gul = hal in ('alay', 'oyun') and r.random() < (.42 if hal == 'alay' else .22); nh = int(r.integers(4, 9) if gul else r.integers(2, 12) if hal not in ('panik', 'cosku') else r.integers(1, 4)); vu = r.integers(0, nh); eg = r.uniform(-.8, .15); g0 = db(r.normal(0, 3)); tk = tb*np.exp(r.normal(0, .13)); pu = 'aeIiu'[r.integers(0, 5)] if gul else None; PF.append((T-.02, 420*bo, 1500*bo, 2500*bo))
+        for h in range(nh):
+            d = r.uniform(.12, .17) if gul else r.uniform(*hz_)*(1.45 if h == nh-1 else 1); a, b = np.searchsorted(t, (T, T+d))
+            if b >= nk: break
+            v = pu or ('aeIiuoaea'[r.integers(0, 9)] if r.random() < .9 else 'OU'[r.integers(0, 2)]); hd = np.array(UNLU[v])*bo*r.normal(1, .04, 3); u = (t[a:b]-T)/d; ko = r.random(); cs = r.uniform(.035, .06)/d; hg = g0*(1.45 if h == vu else 1)*db(r.normal(0, 2))
+            if gul: en = np.exp(-((u-.30)/.20)**2); an[a:b] += .5*np.exp(-((u-.62)/.2)**2)*g0*(1-.08*h); nb[a:b] = 1700*bo; ng[a:b] = 1800; yk = 1.25-.55*h/nh; PF += [(T+.02, *hd), (T+d*.9, *hd)]
+            else:
+                yk = 1+eg*h/nh*.45+(r.uniform(.15, .5) if h == vu else 0)+r.normal(0, .10); son = np.clip((1-u)/.22, 0 if h == nh-1 else .30, 1)
+                if ko < .50: kc = r.uniform(.22, .5); en = np.where(u < cs, kc, kc+(1-kc)*np.clip((u-cs)/.16, 0, 1))*son; PF += [(T+.004, 300*bo, r.uniform(950, 1900)*bo, 2400*bo), (T+cs*d, 330*bo, r.uniform(950, 1900)*bo, 2450*bo)]                     # n m l r y v: ses sürer
+                elif ko < .80: en = np.clip((u-cs)/.10, 0, 1)*son; k = a+int(cs*.8*(b-a)); an[k:k+4] += r.uniform(.35, .9)*g0; nb[k:k+4] = r.uniform(1200, 4200); ng[k:k+4] = 1600; PF.append((T+cs*d, 320*bo, r.choice([1000., 1750., 2100.])*bo, 2500*bo))     # patlamalı
+                else: m = u < cs*1.7; en = np.clip((u-cs*1.4)/.12, 0, 1)*son; an[a:b][m] += r.uniform(.25, .6)*g0; nb[a:b][m] = r.choice([2600., 3800., 5400.])*r.uniform(.9, 1.1); ng[a:b][m] = r.uniform(900, 2000); PF.append((T+cs*1.7*d, 360*bo, 1700*bo, 2550*bo))   # sızıcı
+                PF += [(T+d*.45, *hd), (T+d*.80, *(hd*r.normal(1, .05, 3)))]
+            if hal in ('panik', 'cosku'): yk *= 1+.25*r.random()
+            PT += [(T+d*.25, tk*yk), (T+d*.85, tk*yk*r.uniform(.86, 1.10)*(.84 if h == nh-1 else 1))]; av[a:b] = np.maximum(av[a:b], en*hg); T += d
+        T += r.exponential(.35)+(.12 if hal != 'soz' else .22)+(r.exponential(1.1) if r.random() < .30 else 0)
+    ip = lambda P: np.stack([np.interp(t, [q[0] for q in P], [q[j] for q in P]) for j in range(1, len(P[0]))], 1)
+    n = nk*hop; x = np.arange(n)/fs; f0s = ip(PT or [(0, tb)])[:, 0]; f0s = lfilter([.22], [1, -.78], f0s, zi=[f0s[0]*.78])[0]*(1+.014*yavas(r, nk, 9, fs/hop)+.010*yavas(r, nk, 45, fs/hop)); av = lfilter([.45], [1, -.55], av)*(1+.12*yavas(r, nk, 14, fs/hop)); F = lfilter([.4], [1, -.6], ip(PF), axis=0, zi=ip(PF)[:1]*.6)[0]
+    src, ev = testere(np.interp(x, t, f0s), fs, r); al = np.exp(-2*np.pi*2100/fs); src = lfilter([1-al], [1, -al], src)*(1+.12*yavas(r, n, 40, fs)); src += .10*r.standard_normal(n)*(.4+.6*(ev > .5))
+    if hal == 'fisilti': src = r.standard_normal(n)*.35
+    w = np.sqrt(.5-.5*np.cos(2*np.pi*np.arange(nf)/nf)); fr = np.fft.rfftfreq(nf, 1/fs)[None]; ii = np.arange(nf)[None]+hop*np.arange(nk)[:, None]; X = np.fft.rfft(np.pad(src, (nf//2, nf))[ii]*w, axis=1); G = np.ones((nk, nf//2+1))
+    for j, bw in enumerate((95, 130, 210)): Fj = F[:, j:j+1]; G *= Fj**2/np.sqrt((Fj**2-fr**2)**2+(bw*bo*1.4*fr)**2)
+    for Fj in (3500*bo, 4500*bo, 5600*bo, 7000*bo): G *= Fj**2/np.sqrt((Fj**2-fr**2)**2+(.12*Fj*fr)**2)
+    Y = X*G*av[:, None]; nz = np.fft.rfft(np.pad(r.standard_normal(n), (nf//2, nf))[ii]*w, axis=1); Y += nz*np.exp(-((fr-nb[:, None])/ng[:, None])**2)*an[:, None]*(.55 if hal != 'fisilti' else .5)*np.abs(X).mean()/np.abs(nz).mean()*2.2; y = np.fft.irfft(Y, nf, axis=1)*w; o = np.zeros(n+2*nf)
+    for k in range(nk): o[k*hop:k*hop+nf] += y[k]
+    o = o[nf//2:nf//2+n]; return o/(np.sqrt((o[np.abs(o) > np.abs(o).max()*.05]**2).mean())+1e-9)
+def kalabalik(sn, hal='soz', n=26, kim='eeekkkc', tohum=1, uzak=.6, yakin=3, mek='acik', yanki=-9.):
+    """n kişilik kalabalık -> iki kanal 48 kHz, uçları birbirine bağlanır (döngü), REF. uzak: 0 burnumuzun dibi, 1 meydanın öbür ucu"""
+    r = np.random.default_rng(tohum); S = sn+1.5; o = np.zeros((int(S*SRY), 2))
+    for i in range(n):
+        q = np.random.default_rng(r.integers(1 << 31)); y = _konus(S, q, kim[i % len(kim)], hal)[:len(o)]; u = q.uniform(0, .35) if i < yakin else uzak*q.uniform(.6, 1.4); g = db(-3-13*u+q.normal(0, 1.5)); y = alc(y, 7500-5200*min(1, u), SRY, 1)*g; p = q.uniform(-.9, .9); a = (p+1)*np.pi/4; k = int(q.uniform(0, .02)*SRY); y = np.roll(y, k); o[:len(y), 0] += y*np.cos(a); o[:len(y), 1] += y*np.sin(a)
+    o = resample_poly(o, 2, 1, axis=0); o = yankila(o, mek, yanki)[:int(S*SR)]; m, k = int(sn*SR), int(1.5*SR)-1; w = np.sqrt(np.linspace(0, 1, k))[:, None]; o[:k] = o[:k]*w+o[m:m+k]*w[::-1]; o = o[:m]; return o*db(REF-gur(o))
+def dongu(x, n, r=None, bas=None):
+    """döngüyü n örneğe uzatır, rastgele yerden başlar"""
+    b = (r.integers(0, len(x)) if r is not None else 0) if bas is None else bas; return x[(np.arange(n)+b) % len(x)]
+# ───────────────────────────────────────────── vurmalılar, çan ─────────────────────────────────────────────
+def _kip(n, L, r=None, fs=SR):
+    """sönümlü kipler: L = [(Hz, tau, genlik)]"""
+    t = np.arange(n)/fs; return sum(a*np.sin(2*np.pi*f*t+(r.uniform(-.3, .3) if r is not None else 0))*np.exp(-t/tau) for f, tau, a in L)
+def bendir(tur='dum', v=.7, r=None, f0=None):
+    """çerçeve davul: deri kipleri, vuruşta gerilen perde, parmağın sesi"""
+    r = r or np.random.default_rng(0); n = int(1.1*SR); t = np.arange(n)/SR; f0 = (f0 or (92 if tur == 'dum' else 205))*r.uniform(.985, 1.015); O = (1, 1.594, 2.136, 2.296, 2.653, 2.918, 3.156, 3.501, 4.06, 4.6)
+    if tur == 'dum': A, tau, tk, sf = (1, .55, .42, .34, .26, .2, .16, .13, .1, .08), (.34, .2, .16, .13, .11, .095, .08, .07, .05, .04), (300, 2600, .010, .42), .10
+    else: A, tau, tk, sf = (.18, .5, .62, .55, .5, .45, .4, .34, .3, .25), (.09, .075, .06, .055, .05, .045, .04, .035, .03, .025), (1500, 8000, .0045, .7), .04
+    ph = 2*np.pi*np.cumsum(f0*(1+sf*v*np.exp(-t/.028)))/SR; y = sum(a*r.uniform(.8, 1.2)*np.sin(o*ph+r.uniform(-.4, .4))*np.exp(-t/(u*(1.1-.2*v))) for o, a, u in zip(O, A, tau)); k = bant(r.standard_normal(n), tk[0], tk[1])*np.exp(-t/tk[2]); y = y/np.abs(y).max()+tk[3]*(.5+.7*v)*k/np.abs(k).max(); y *= np.minimum(1, (t+1/SR)/.0008); return uclar(y, 0, .1)*db(REF-gur(y))
+def davul(v=.8, r=None, f0=58, son=.55):
+    """iri tokmaklı davul: telefonda duyulsun diye tokmağın tahtası ve derinin üst sesleri belirgin"""
+    r = r or np.random.default_rng(0); n = int(2.2*SR); t = np.arange(n)/SR; ph = 2*np.pi*np.cumsum(f0*(1+.35*np.exp(-t/.022)+.04*np.exp(-t/.2)))/SR; y = sum(a*np.sin(o*ph+r.uniform(-.2, .2))*np.exp(-t/(son*u)) for o, a, u in ((1, 1, 1), (1.62, .5, .55), (2.2, .36, .42), (2.92, .24, .3), (3.9, .16, .22), (5.3, .1, .15), (7.6, .07, .1))); k = bant(r.standard_normal(n), 180, 1500)*np.exp(-t/.016); y = np.tanh(1.5*(y/np.abs(y).max()+.45*v*k/np.abs(k).max())); return uclar(y*np.minimum(1, (t+1/SR)/.0012), 0, .3)*db(REF-gur(y))
+def alkis(r, n=7):
+    """el çırpan çocuklar: bir vuruş"""
+    y = np.zeros((int(.35*SR), 2))
+    for _ in range(n):
+        d = max(0, r.normal(.018, .014)); i = int(d*SR); m = int(.06*SR); u = np.arange(m)/SR; f = r.uniform(900, 1900); q = bant(r.standard_normal(m), f*.7, min(9000, f*3.4), n=1)*(np.exp(-u/r.uniform(.004, .009))+.25*np.exp(-u/.025)); a = (r.uniform(-.8, .8)+1)*np.pi/4; q = q/np.abs(q).max()*r.uniform(.5, 1); y[i:i+m, 0] += q*np.cos(a); y[i:i+m, 1] += q*np.sin(a)
+    return y*db(REF-gur(y))
+def cam(m, v=.5, r=None, son=1.5):
+    """altın tozu: yumuşak vurulmuş küçük maden çubuk"""
+    r = r or np.random.default_rng(0); f = float(hz(m)); n = int(son*3.2*SR); t = np.arange(n)/SR; y = sum(a*np.exp(-t/(son*u))*np.sin(2*np.pi*f*o*(1+r.normal(0, .0006))*t+r.uniform(0, 6.3)) for o, a, u in ((1, 1, 1), (1.0021, .45, .9), (2.0, .16*v*2, .5), (2.76, .20*v*2, .34), (5.40, .09*v*2, .14)) if f*o < 12000); return uclar(y*np.minimum(1, (t+1/SR)/.0025), 0, .3)*db(REF-gur(y))
+# ───────────────────────────────────────────── nesneler: tahta, ip, tekerlek, taş ─────────────────────────────────────────────
+def gicirti(sn, hizlar=((0, 9), (.3, 26), (.65, 14), (1, 8)), r=None, renk=1., duzensiz=.28, ince=1., tok=1.):
+    """tutunup bırakan tahta ya da ip: saniyede 8-40 tekil çıtlama, her biri tahtanın bütün kiplerini 20-60 ms çınlatır (kapı kaydından ölçüldü). hizlar: (oran, çıtlama/sn)"""
+    r = r or np.random.default_rng(0); n = int(sn*SR); x = np.zeros(n); t = r.uniform(.01, .05); H = np.array(hizlar, float); gz = yavas(r, n//480+2, 3, 100)
+    while t < sn-.05:
+        u = t/sn; i = int(t*SR); h = np.interp(u, H[:, 0], H[:, 1])*(1+.25*gz[i//480]); k = int(r.uniform(6, 22)); g = r.uniform(.45, 1.15)*(12/max(8., h))**.35; x[i:i+k] += g*np.hanning(k+2)[1:-1]*r.choice((1, -1))
+        if r.random() < .35: j = i+int(r.uniform(.004, .016)*SR); x[j:j+8] += .4*g*np.hanning(8)[:len(x[j:j+8])]
+        t += 1/h*max(.25, r.normal(1, duzensiz))
+    m = int(.32*SR); q = np.arange(m)/SR; f = np.geomspace(190, 3700, 30)*r.uniform(.93, 1.07, 30)*renk; ir = np.zeros(m); ir[0] = .4
+    for k, F in enumerate(f): ir += db(r.normal(0, 3.5))*(F/900)**(-.25 if F > 900 else .15)*(ince if F > 1500 else tok)*np.sin(2*np.pi*F*q+r.uniform(-.8, .8))*np.exp(-q/(r.uniform(.016, .042)*(900/F)**.3))
+    y = konv(x, ir)[:n]; y += .10*konv(np.abs(x)*r.standard_normal(n)*3, ir)[:n]; return uclar(yuk(y, 90), .01, .08)*db(REF-gur(y))
+def hizla(x, k): return np.interp(np.arange(0, len(x)-1, k), np.arange(len(x)), x)
+def kapi_gicir(sn, r, perde=(.75, 1.4), ara=(.15, .6), us=.9):
+    """kanalın kapı kaydından kesitler: her seferinde başka yer, başka boy"""
+    z = kayit('door', us, 80.); n = int(sn*SR); y = np.zeros(n); T = 0.
+    while T < sn-.12:
+        k = r.uniform(*perde); s0 = r.uniform(.2, 1.7); L_ = min(r.uniform(.35, 1.1), sn-T); q = hizla(z[int(s0*SR):int((s0+L_*k)*SR)], k); q = uclar(q, .012, .1)*r.uniform(.55, 1); i = int(T*SR); m = min(len(q), n-i); y[i:i+m] += q[:m]; T += L_*r.uniform(.5, .9)+r.uniform(*ara)*.5
+    return y*db(REF-gur(y))
+def tahta(v=.8, r=None, boy=1., us=.75):
+    """iri tahtaya tok vuruş: kapı kaydının tek vuruşu, boyu kadar yavaşlatılmış; altına gövdenin derin itmesi"""
+    r = r or np.random.default_rng(0); z = kayit('door', us, 60.); s0 = r.choice((.222, .447, .868, 1.092, 1.206, 1.330)); k = r.uniform(.9, 1.1)*.8/boy; q = hizla(z[int((s0-.004)*SR):int((s0+.085*k+.06)*SR)], k); n = int(.7*SR); y = np.zeros(n); m = min(n, len(q)); y[:m] = q[:m]; y = uclar(y[:m], .001, .06); y = np.pad(y, (0, n-m))/np.abs(y).max(); t = np.arange(n)/SR
+    f0 = 78/boy**.6*r.uniform(.94, 1.06); g = np.sin(2*np.pi*f0*(t+.012*(1-np.exp(-t/.02))))*np.exp(-t/(.07*boy**.4))+.4*alc(r.standard_normal(n), 260)*np.exp(-t/.03)*2.; y = y+v*.8*g*np.minimum(1, t/.002); return uclar(np.tanh(1.2*y), 0, .15)*db(REF-gur(y))
+ESKI = f'{KOK}/../../sisifos/audio/sfx'                   # kanalın kendi eski kayıtları (Sisifos)
+def egim(x, us, a=110., b=2600., fs=SR):
+    """telefon için enerjiyi yukarı eğer: a..b arasında f^us"""
+    X = sfft.rfft(x, axis=0, workers=2); f = sfft.rfftfreq(len(x), 1/fs); w = (np.clip(f, a, b)/a)**us; return sfft.irfft(X*(w if X.ndim == 1 else w[:, None]), len(x), axis=0, workers=2)
+@functools.lru_cache(None)
+def kayit(ad, us=0., alt=0.):
+    """hazır efekt ya da eski kayıt, tek kanal, tepe 1"""
+    import glob
+    p = [q for q in (f'{EFK}/{ad}.wav', f'{EFK}/{ad}.mp3', f'{ESKI}/{ad}.mp3') if os.path.exists(q)]; x = oku(p[0]); x = egim(x, us) if us else x; x = yuk(x, alt) if alt else x; return x/np.abs(x).max()
+def araba(sn, r=None, hiz=1., dur=None, takir=-10., gic=-3.):
+    """tahta tekerlekli ağır araba: yuvarlanan ağırlık (kanalın kaya kaydı) + kapı kaydından dingil gıcırtısı + seyrek takırtı. dur: durma anı (sn; aniden)"""
+    r = r or np.random.default_rng(0); n = int(sn*SR); t = np.arange(n)/SR; z = kayit('rock_roll', .45, 60.); z = z[int(.1*SR):int(5.2*SR)]; k = int(.25*SR); w = kos(k); u = z.copy(); u[:k] = z[:k]*w+z[-k:]*w[::-1]; u = u[:-k]; d = hizla(dongu(u, int(n*hiz)+9, r), hiz)[:n]; d = np.pad(d, (0, n-len(d))); d *= db(REF-gur(d)); d += kapi_gicir(sn, r, (.7, 1.5), (.0, .5))*db(gic); T = r.uniform(.1, .5)
+    while T < sn-.1: q = tahta(.6, np.random.default_rng(r.integers(1 << 30)), r.uniform(.5, .95))*db(takir+r.uniform(-6, 2)); i = int(T*SR); m = min(len(q), n-i); d[i:i+m] += q[:m]; T += r.uniform(.3, .9)/hiz
+    if dur is not None: d *= np.clip((dur-t)/.03+1, 0, 1)
+    return uclar(yuk(d, 45), .004, .03)*db(REF-gur(d))
+def tokmak(v=.8, r=None):
+    """kazmayla tuğlaya vuruş: maden ucu, çatlayan taş, dökülen kırıntı"""
+    r = r or np.random.default_rng(0); n = int(1.1*SR); t = np.arange(n)/SR; y = _kip(n, [(f*r.uniform(.93, 1.07), tau, a) for f, tau, a in ((96, .07, 1.), (163, .05, .8), (340, .022, .7), (810, .011, .6), (1530, .009, .5), (2620, .012, .30), (3950, .010, .22))], r); y = y/np.abs(y).max()+.8*bant(r.standard_normal(n), 500, 5200, n=1)*np.exp(-t/.011)*.5+.3*bant(r.standard_normal(n), 1500, 7000, n=1)*np.exp(-t/.035)*.5
+    for _ in range(int(r.integers(9, 18))): i = int((.05+r.exponential(.16))*SR); m = int(.02*SR); u = np.arange(m)/SR; (i+m < n) and y.__setitem__(slice(i, i+m), y[i:i+m]+r.uniform(.03, .16)*bant(r.standard_normal(m), 900, 6000, n=1)*np.exp(-u/.0035))
+    y = np.tanh(1.3*y); return uclar(y*np.minimum(1, (t+1/SR)/.0006), 0, .2)*db(REF-gur(y))
+def cirpinti(sn, r, siklik=7., a=700, b=5200, sure=.014):
+    """seyrek küçük darbeler (kırıntı, çıtırtı, kum)"""
+    n = int(sn*SR); y = np.zeros(n); m = int(sure*4*SR); u = np.arange(m)/SR
+    for T in r.uniform(0, max(.01, sn-sure*4), r.poisson(siklik*sn)): i = int(T*SR); q = bant(r.standard_normal(m), a, b, n=1)*np.exp(-u/sure); k = min(m, n-i); y[i:i+k] += (q/np.abs(q).max())[:k]*r.exponential(.5)
+    return y
+def cirpir(sn, r, n=5):
+    """cırcır böcekleri: her biri kendi perdesinde, kendi arasıyla -> iki kanal"""
+    N_ = int(sn*SR); o = np.zeros((N_, 2))
+    for _ in range(n):
+        f = r.uniform(4100, 5000); per = r.uniform(.42, .75); p = r.uniform(-.95, .95); g = db(r.uniform(-14, 0)); T = r.uniform(0, per); k = int(r.integers(3, 5)); m = int(.016*SR); u = np.arange(m)/SR; w = np.hanning(m); a = (p+1)*np.pi/4
+        while T < sn-.2:
+            if r.random() < .93:
+                for j in range(k): i = int((T+j*.029)*SR); q = np.sin(2*np.pi*f*(1-.010*u/u[-1])*u)*w*g*(.7+.3*j/k); o[i:i+m, 0] += q*np.cos(a); o[i:i+m, 1] += q*np.sin(a)
+            T += per*r.uniform(.96, 1.05)+(r.exponential(1.2) if r.random() < .06 else 0)
+    return o*db(REF-gur(o))
+def inilti(sn=3.6, r=None):
+    """içi boş dev tahtanın inlemesi: çok yavaşlatılmış çatırtı + tutunup bırakan alçak ses, kendi karnında yankılanır"""
+    r = r or np.random.default_rng(3); n = int(sn*SR); t = np.arange(n)/SR; z = kayit('door', 1.05, 60.); a = hizla(z[int(.2*SR):int(2.0*SR)], .52); a = np.pad(uclar(a[:n], .02, .5), (0, max(0, n-len(a)))); f = np.interp(t, [0, .35, 1.1, 2.2, sn], [52, 78, 63, 50, 41])*(1+.03*yavas(r, n, 5, SR)+.02*yavas(r, n, 17, SR)); d, p = testere(f, SR, r); d = d*(1+.5*yavas(r, n, 11, SR)); g = np.zeros((n,))
+    for F, B, A_ in ((210, 60, 1.), (390, 70, .9), (610, 90, .8), (930, 130, .5), (1450, 200, .28)): g += A_*bant(d, F-B/2, F+B/2, n=1)
+    g = g/g.std()*np.interp(t, [0, .18, .7, 1.8, sn], [0, .8, 1, .45, 0]); y = a/a.std()*.85*np.interp(t, [0, .05, 2.4, sn], [0, 1, .8, 0])+g*.75; return uclar(yuk(y, 55), .01, .4)*db(REF-gur(y))

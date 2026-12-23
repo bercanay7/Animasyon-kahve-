@@ -84,10 +84,12 @@ def _koy(F, ad, kam, q, x, y, sc, rot, isikci, arka=1., gol=.55, mil=None, ozel=
     f *= 1-al; f += r[..., :3]*np.minimum(I, 1.25)
 def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(960., 540., 1.), salla=1., goz_isik=.70, karanlik=0., pala=True):
     """olay: [(zaman, hedef)..]; ses: demir sesinin zamanı (kılıç kapağa düşer, suçlu donar). isik: aralıktan sızan ışığın gücü. aci: ışık perdesinin yatıklığı (radyan; None: at yürürken kendisi gezer). serit: perdenin gücü.
-    karanlik: 0..1, 1'de yalnız gözler kalır. salla: tekerlek sallantısı (durunca 0'a indir). goz_isik: karanlıkta göz akının parlaklığı."""
+    karanlik: 0..1, 1'de yalnız göz akları kalır. salla: tekerlek sallantısı (durunca 0'a indir). goz_isik: karanlıkta göz akının parlaklığı."""
     if aci is None: aci = .52*math.sin(t*.62-.9)+.10*gur(t, 3, .8)
-    kl = 1-karanlik; tt = 1+.06*gur(t, 21, 3.); X, Y, z = cevrim(kam, 0.); zz = z*S; gx, gy = (M.xx-W/2)/zz+X, (M.yy-H/2)/zz+Y; isikci = lambda x, y, D, nx, ny: isik_haritasi(x, y, D, nx, ny, isik, aci, serit, tt)
+    isik, serit = isik*(1-karanlik), serit*(1-karanlik); tt = 1+.06*gur(t, 21, 3.); X, Y, z = cevrim(kam, 0.); zz = z*S; gx, gy = (M.xx-W/2)/zz+X, (M.yy-H/2)/zz+Y; isikci = lambda x, y, D, nx, ny: isik_haritasi(x, y, D, nx, ny, isik, aci, serit, tt)
     A = zemin(); k = Z['olcek']; w = cv2.warpAffine(A, np.array([[zz/k, 0, W/2-X*zz], [0, zz/k, H/2-Y*zz]], np.float64), (W, H), flags=cv2.INTER_LINEAR if zz/k <= 1.1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
+    if zz/k > 2.2:      # aralığa girerken: tahtanın pikselleri sırıtmasın, mercek gibi yumuşar
+        sg_ = .62*zz/k; q = max(1, int(sg_/2.2)); w = cv2.resize(cv2.GaussianBlur(cv2.resize(w, (W//q, H//q), interpolation=cv2.INTER_AREA), (0, 0), sg_/q), (W, H), interpolation=cv2.INTER_CUBIC)
     q = 4; g4x, g4y = gx[::q, ::q], gy[::q, ::q]; o, s = isikci(g4x, g4y, 0., 0., -.28); kd = kenar_uzak(g4x, g4y); s = s+(1.0*np.exp(-kd/11)+.26*np.exp(-kd/48))*isik*tt; o, s = [cv2.resize(np.ascontiguousarray(v), (W, H), interpolation=cv2.INTER_LINEAR) for v in (o, s)]; F = w*(o[..., None]*2.9*SOG+s[..., None]*1.1*SIC)
     # kapağın dört kenarı: tahtanın arasından sızan, düzensiz ince ışık
     P = (KAPAK-(X, Y))*zz+(W/2, H/2); m = np.zeros((H, W), f32); r = np.random.default_rng(5)
@@ -109,14 +111,12 @@ def ic(t=0., olay=((0., 'dinle'),), ses=None, isik=1., aci=None, serit=1., kam=(
             T = np.zeros((2*rr*ss, 2*rr*ss, 4), f32); boya_goz(T, (p[0]-X0)*ss, (p[1]-Y0)*ss, e*ss, er+rot, bx, by, max(0, kp), acik*(1-min(0, kp)*1.6), kas, 1 if ex < j['mil'][0] else -1); T = (cv2.resize(T, (2*rr, 2*rr), interpolation=cv2.INTER_AREA) if ss > 1 else T)[b0-Y0:b1-Y0, a0-X0:a1-X0]; f = F[b0:b1, a0:a1]
             o, s = isikci((M.xx[b0:b1, a0:a1]-W/2)/zs+kx, (M.yy[b0:b1, a0:a1]-H/2)/zs+ky, .62, 0., -.1); kendi = np.minimum((o[..., None]*1.8*SOG+s[..., None]*SIC)*arka, 1.05); li = np.maximum(kendi, goz_isik*(.72+.28*arka)*np.array((1., .95, .92), f32)); par = np.clip((T[..., :3].mean(2)/np.maximum(T[..., 3], .02)-.55)*3, 0, 1)[..., None]
             f *= 1-T[..., 3:]; f += T[..., :3]*(li*par+kendi*(1-par))
-            if karanlik > 0: gozler.append(((slice(b0, b1), slice(a0, a1)), T[..., 3:]*par, T[..., :3]*goz_isik)) if False else None
     if pala: _pala(F, t, ses, kam, isikci, isik)
     # hale ve havadaki toz perdeleri
     kc = cv2.resize(m, (W//4, H//4), interpolation=cv2.INTER_AREA); h1, h2 = [cv2.resize(cv2.GaussianBlur(kc, (0, 0), v*zz), (W, H)) for v in (2.6, 15)]; F += ((h1*.75+h2*2.3)*isik*tt)[..., None]*SIC; pr = np.zeros_like(g4x)
     for a, b, g in ((KAPAK[0], KAPAK[3], 1.), (KAPAK[1], KAPAK[2], .85)):
         for v in (0., .33, .66, 1.): p = a*(1-v)+b*v; yu = p[1]-g4y; pr = pr+g*np.exp(-((g4x-p[0]-yu*math.tan(aci))/(16+yu*.05))**2)*np.clip(yu/60, 0, 1)*np.exp(-np.clip(yu, 0, None)/430)*.25
     F += (cv2.resize(pr*(1+.35*gurultu(H//4, W//4, 26*S, 7)), (W, H), interpolation=cv2.INTER_LINEAR)*.15*serit*isik)[..., None]*SIC
-    if karanlik > 0: F *= 1-karanlik
     return F
 def _pala(F, t, ses, kam, isikci, isik):
     """suçlunun kılıcı: kabzası elinde; ses anında ucu düşer, kapağın tahtasına çarpar, bir iki kez seker, üstünden ışık kayar"""

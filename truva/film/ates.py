@@ -22,7 +22,7 @@ ALEVLER = {
     'k5': [(1048, 355, 1028, 324, 11, -.12), (1080, 357, 1065, 330, 12, -.1), (1090, 356, 1078, 316, 13, .1)], 'yer': [(68, 1010, 66, 962, 15, -.1), (78, 1000, 122, 924, 17, .22), (74, 1006, 92, 927, 18, .16)]}
 ALEVLER['g_alev_9'] = MESALE = [(714, 927, 703, 884, 12, -.14), (719, 927, 730, 880, 13, .15), (716.5, 928, 716, 868, 19, -.06), (715, 928, 711, 896, 11, .1)]
 SEHIR = ['g_alev_7', 'k5', 'g_alev_5', 'g_alev_4', 'g_alev_1', 'k1', 'g_alev_2', 'g_alev_3', 'k2', 'g_alev_6', 'k3', 'k4', 'g_alev_8']      # çizim sırası: uzaktan yakına
-CIZGI, KIRMIZI, MERCAN, SARI, AK = [np.array(q, f32) for q in ((.030, .022, .115), (.045, .10, .62), (.13, .40, .93), (.45, .80, 1.), (.93, .985, 1.))]
+CIZGI, KIRMIZI, MERCAN, SARI, AK = [np.array(q, f32) for q in ((.030, .022, .115), (.045, .10, .62), (.13, .40, .93), (.36, .74, 1.), (.84, .965, 1.))]
 def _g(s, a): return float(np.random.default_rng(s*7919+a*104729+17).random())
 def _dil(b, u, en, kv, t, f, n=34):
     """ekran pikselinde bir dilin orta çizgisi ve yarı eni; uç dalgalanır. f: 0..1 kişilik"""
@@ -54,7 +54,7 @@ def _bas(F, E, L, pk, t, a=1., tohum=0, buyu=None):
     if not D: return
     A = np.vstack([q[0] for q in D]); m = max(float(q[1].max()) for q in D)+6; x0, y0 = max(0, int(A[:, 0].min()-m)), max(0, int(A[:, 1].min()-m)); x1, y1 = min(W, int(A[:, 0].max()+m)+1), min(H, int(A[:, 1].max()+m)+1)
     if x1-x0 < 2 or y1-y0 < 2: return
-    o = 2 if (x1-x0)*(y1-y0) < 4e5 else 1; w, h = (x1-x0)*o, (y1-y0)*o; C = np.zeros((h, w, 3), f32); AL = np.zeros((h, w), f32); kal = max(.55, .46*pk)*o
+    o = 2 if pk < 1.3 and (x1-x0)*(y1-y0) < 9e4 else 1; w, h = (x1-x0)*o, (y1-y0)*o; C = np.zeros((h, w, 3), f32); AL = np.zeros((h, w), f32); kal = max(.55, .46*pk)*o
     def doldur(q, sl=None):
         X, Y = (0, 0) if sl is None else (sl[1].start, sl[0].start); wh = (h, w) if sl is None else (sl[0].stop-Y, sl[1].stop-X); m_ = np.zeros(wh, np.uint8); cv2.fillPoly(m_, [np.round(((q-(x0, y0))*o-(X, Y))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return m_.astype(f32)/255
     for P, wd, f, b, u in D:
@@ -63,7 +63,7 @@ def _bas(F, E, L, pk, t, a=1., tohum=0, buyu=None):
         sl = (slice(Y0, Y1), slice(X0, X1)); yan = 1 if f > .5 else -1; en = float(wd.max())*o; B = u-b; Bk = float(B@B)+1e-6; gx = (np.arange(X0, X1, dtype=f32)[None]/o+x0-b[0]); gy = (np.arange(Y0, Y1, dtype=f32)[:, None]/o+y0-b[1]); pr = (gx*B[0]+gy*B[1])/Bk; tb = np.clip((pr+.03)/.15, 0, 1); tb = tb*tb*(3-2*tb)
         def kat(a_, k_, s0, s1, sg, sv=False): z = doldur(_cok(P, wd, a_, k_, s0, s1, sivri=sv), sl); return cv2.GaussianBlur(z, (0, 0), sg) if sg > .3 else z
         q = doldur(dis, sl); ic = doldur(_cok(P, wd, 1.), sl); uc = np.clip((pr-.55)/.5, 0, 1)[..., None]; c = MERCAN*(1-uc)+KIRMIZI*uc
-        for renk, a_, k_, s0, s1, sg, gz in ((SARI, .80, yan*.22, 0, .93, .10*en, .92), (AK, .56, yan*.42, 0, .90, .07*en, 1.)): z = (kat(a_, k_, s0, s1, sg)*ic*gz)[..., None]; c = c*(1-z)+renk*z
+        for renk, a_, k_, s0, s1, sg, gz in ((SARI, .78, yan*.24, 0, .93, .10*en, .95), (AK, .46, yan*.50, 0, .84, .07*en, 1.)): z = (kat(a_, k_, s0, s1, sg)*ic*gz)[..., None]; c = c*(1-z)+renk*z
         if en > 3.2*o:                               # levhadaki gibi dil boyunca ince mercan vuruşlar
             for k_, s0, s1, a_, gz in ((yan*.30, .16, .84, .070, .75), (yan*.62, .08, .56, .055, .55), (-yan*.55, .10, .74, .060, .85), (-yan*.20, .22, .92, .050, .70)): z = (kat(a_*1.5, k_, s0, s1, .3, True)*ic*gz)[..., None]; c = c*(1-z)+np.array((.075, .19, .74), f32)*z
         ln = np.clip((pr-.10)/.22, 0, 1); q = np.maximum(ic, q*ln); c = CIZGI*(1-ic[..., None])+c*ic[..., None]; tn = (1-tb)[..., None]; c = c*(1-tn*.7)+SARI*tn*.7*ic[..., None]+c*0; q = q*tb; C[sl] = C[sl]*(1-q[..., None])+c*q[..., None]; AL[sl] = AL[sl]*(1-q)+q
@@ -104,7 +104,7 @@ def kor(K, kam, t, L=None, g=1., guc=1.):
     F = K[0]; T, z = _ekran(kam); H, W = F.shape[:2]; q = 8; h, w = H//q+1, W//q+1; yy, xx = np.mgrid[0:h, 0:w].astype(f32); I = np.zeros((h, w), f32)
     for j, ad in enumerate(L or SEHIR):
         D = _dizi(ad); cx, cy = _orta(D); ust = min(p[3] for p in D); b = cy-ust; X, Y = T(cx, cy-b*.30); r = max(b, 50)*1.25*z/q; I += np.exp(-(((xx-X/q)/r)**2+((yy-Y/q)/(r*.95))**2))*min(1.3, .45+b/150)*(1+.10*math.sin(t*(6+j*.7)+j*2)+.07*math.sin(t*(13+j)+j))
-    I = cv2.resize(np.clip(I, 0, 1.6), (W, H), interpolation=cv2.INTER_CUBIC)[..., None]*g*guc; F *= 1+I*np.array((.05, .55, 1.65), f32); F += I*np.array((.012, .045, .150), f32); return K
+    I = cv2.resize(np.clip(I, 0, 1.6), (W, H), interpolation=cv2.INTER_CUBIC)[..., None]*g*guc; I = I*(1-.80*np.clip((F@np.array((.114, .587, .299), f32))[..., None]*1.5-.12, 0, 1)); F *= 1+I*np.array((.05, .55, 1.65), f32); F += I*np.array((.012, .045, .150), f32); return K
 def sehir(K, kam, t, g=1., a=1., isik=1.):
     """bütün şehir yanar. g 0..1: evler sırayla tutuşur"""
     if g <= 0: return K

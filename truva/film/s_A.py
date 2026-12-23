@@ -3,6 +3,7 @@ from motor import *
 from zaman import A, hikaye, Z
 from cerceve import genis
 import cerceve, oyun as O, at_goz
+from at import at
 try: import ic2 as IC
 except ImportError: import ic as IC
 AD = '164v' if os.path.exists(f'{VERI}/duzey/164v.json') and os.path.exists(f'{VERI}/duzey/c_164v.json') else 'x164v'
@@ -37,7 +38,7 @@ def dis_kare(t):
     F = yolbul(F, kam_dis, t, 30, .5); g = 1-float(sg(t, tDIS-.02, tDIS+.30)); return O.ortu(F, g, (.93, .95, .97))
 def at_kare(t):
     k = kam_at(t); K = levha('levha').ciz(k); u = O.vur(t, A('A05@Biliyorum')-.02, .16, 0, .06); b = tuple(p+(q-p)*kis(u, -.1, 1.1) for p, q in zip(at_goz.SAG, at_goz.BIZ)); kp = O.zarf(t, A('A05@Biliyorum')-.30, .08, .02, .12)*.9
-    at_goz.at_yuz(K, k, bakis=b, kirp=kp); F, E = K; isikla(K, t, kf(t, [(tAT, .8), (tB, -.3)]), -.4, guc=.9, altin=1., cam=.55); F = parla(F, .88, 14, .30); F = odak(F, 0, 0, .7, 5., float(sg(k[2], 3, 4.5))*(1-float(sg(k[2], 9, 16)))); F = yolbul(F, kam_at, t, 30, .5)
+    at(K, k, bakis=b, kirp=kp, bas=.045*u-.035, ard=True, t=t); F, E = K; isikla(K, t, kf(t, [(tAT, .8), (tB, -.3)]), -.4, guc=.9, altin=1., cam=.55); F = parla(F, .88, 14, .30); F = odak(F, 0, 0, .7, 5., float(sg(k[2], 3, 4.5))*(1-float(sg(k[2], 9, 16)))); F = yolbul(F, kam_at, t, 30, .5)
     return F*(1-float(sg(t, tB-.34, tB-.12)))
 def kare(t, don=None):
     if t < tDIS: F = ic_kare(t); r = 1.

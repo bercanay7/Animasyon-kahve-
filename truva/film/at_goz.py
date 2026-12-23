@@ -24,12 +24,21 @@ def _zemin(g): p = f'{M.KLASOR}/l_goz_{g}.png'; return cv2.imread(p).astype(f32)
 @functools.lru_cache(24)
 def yama(g, bx, by, kp, sas, k):
     """tek göz yaması: k px/birim; döner BGR float (h,w,3)"""
-    x0, y0, x1, y1 = YER[g]; w, h = int((x1-x0)*k), int((y1-y0)*k); Z = _zemin(g); C = cv2.resize(Z, (w, h), interpolation=cv2.INTER_CUBIC).copy(); p = lambda P: (np.asarray(P, np.float64)-(x0, y0))*k; n = [0]; bl = lambda m, r: cv2.GaussianBlur(m, (0, 0), max(.3, r*k))
-    def c(P, w_, renk=MUR, a=.9, uc=(.2, .3), kuru=.10, yum=.32): n[0] += 1; firca(C, p(P), (np.array(w_, float) if np.ndim(w_) else w_)*k, renk, a, kuru, uc, n[0]*13, max(1., yum*k), .10, soluk=True)
+    x0, y0, x1, y1 = YER[g]; w, h = int((x1-x0)*k), int((y1-y0)*k); Z = _zemin(g); C = cv2.resize(Z, (w, h), interpolation=cv2.INTER_CUBIC).copy(); p = lambda P: (np.asarray(P, np.float64)-(x0, y0))*k; n = [0]
+    def bl(m, r):      # büyük bulanıklık küçük boyda
+        sg_ = max(.3, r*k); q = int(sg_/2.5)
+        if q < 2: return cv2.GaussianBlur(m, (0, 0), sg_)
+        return cv2.resize(cv2.GaussianBlur(cv2.resize(m, (max(2, w//q), max(2, h//q)), interpolation=cv2.INTER_AREA), (0, 0), sg_/q), (w, h), interpolation=cv2.INTER_LINEAR)
+    def c(P, w_, renk=MUR, a=.9, uc=(.2, .3), kuru=.10, yum=.32): n[0] += 1; firca(C, p(P), (np.array(w_, float) if np.ndim(w_) else w_)*k, renk, a, kuru, uc, n[0]*13, max(1., yum*k), .10, soluk=True, tane=max(1., k/8))
     def yik(P, w_, renk, a, r=1.6):      # yumuşak gri yıkama
-        m = np.zeros((h, w, 1), f32); firca(m, p(P), (np.array(w_, float) if np.ndim(w_) else w_)*k, (1.,), 1., 0, (.15, .15), 3, max(1., .8*k), .05); m = bl(m[..., 0], r)[..., None]*a; C[:] = C*(1-m)+np.array(renk, f32)*m
+        kat(golgelik(P, w_, (.15, .15), 3, .8, r, .05), renk, a)
+    def golgelik(P, w_, uc, tohum, yum, r, titre=.10):      # yumuşak geniş iz: en çok 4 px/birimde hesaplanır
+        kk = min(k, 4.); m = np.zeros((int((y1-y0)*kk), int((x1-x0)*kk), 1), f32); firca(m, (np.asarray(P, np.float64)-(x0, y0))*kk, (np.array(w_, float) if np.ndim(w_) else w_)*kk, (1.,), 1., 0, uc, tohum, max(1., yum*kk), titre); m = cv2.GaussianBlur(m[..., 0], (0, 0), max(.3, r*kk)); return m if m.shape == (h, w) else cv2.resize(m, (w, h), interpolation=cv2.INTER_CUBIC)
     def dol(P): m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(p(P)*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return m.astype(f32)/255
-    def kat(m, renk, a=1.): m = (np.clip(m, 0, 1)*a)[..., None]; C[:] = C*(1-m)+np.array(renk, f32)*m
+    def kat(m, renk, a=1.):      # yalnız dolu dikdörtgende karıştırır
+        b = cv2.boundingRect((m > .003).astype(np.uint8))
+        if not b[2]: return
+        s_ = (slice(b[1], b[1]+b[3]), slice(b[0], b[0]+b[2])); q = C[s_]; m = np.clip(m[s_], 0, 1)[..., None]*f32(a); q *= 1-m; q += m*np.array(renk, f32)
     U, A = (UA, AA) if g == 'a' else (UB, AB); ac = 1+.20*sas; or_ = (U+A)/2
     if sas: U = U+(U-A)*.22*sas*np.sin(np.linspace(0, math.pi, len(U)))[:, None]
     asagi = max(0., by); u_ = kis(kp+.10*asagi); Uk = U+(A-U)*(u_*np.sin(np.linspace(0, math.pi, len(U)))[:, None]**.25)      # kapak iner; aşağı bakarken biraz iner
@@ -41,23 +50,23 @@ def yama(g, bx, by, kp, sas, k):
     else: yik([(1795, 2374), (1808, 2367), (1822, 2366), (1832, 2370)], [5, 9, 9, 6], ORTA, .42, 2.2); yik([(1797, 2388), (1808, 2394), (1822, 2391)], [4, 6, 5], ORTA, .36, 2.)
     if u_ < .97:
         ak = dol(np.vstack([Uk, A[::-1]])); kat(ak, (.915, .895, .905)); ken = np.clip(bl(1-ak, 2.0)*1.5-.10, 0, 1)*ak; kat(ken, ORTA, .62)
-        m = np.zeros((h, w, 1), f32); firca(m, p([(cx+rx*.9, cy-9), (cx+rx*1.5, cy-1), (cx+rx*1.4, cy+8)] if g == 'a' else [(cx+rx, cy-6), (cx+rx*1.2, cy), (cx+rx, cy+6)]), 9*k, (1.,), 1., 0, (.1, .1), 1, k); kat(bl(m[..., 0], 2.2)*ak, ORTA, .38)      # iç köşe grileşir
-        gl = np.zeros((h, w, 1), f32); firca(gl, p(Uk+(0, 1.6)), np.array([2.5, 5, 6.5, 6.5, 5, 2.5])*k*(1. if g == 'a' else .8), (1.,), 1., 0, (.1, .1), 1, k); kat(bl(gl[..., 0], 1.2)*ak, GRI, .66)
+        kat(golgelik([(cx+rx*.9, cy-9), (cx+rx*1.5, cy-1), (cx+rx*1.4, cy+8)] if g == 'a' else [(cx+rx, cy-6), (cx+rx*1.2, cy), (cx+rx, cy+6)], 9, (.1, .1), 1, 1., 2.2)*ak, ORTA, .38)      # iç köşe grileşir
+        gl = golgelik(Uk+(0, 1.6), np.array([2.5, 5, 6.5, 6.5, 5, 2.5])*(1. if g == 'a' else .8), (.1, .1), 1, 1., 1.2); kat(gl*ak, GRI, .66)
         # akın içindeki gri kıvrım (özgünde var): bebeğin gerisinde durur
         lx = (cx-(17.5 if g == 'a' else 14.6)) if bx > -.35 else cx+(16.5 if g == 'a' else 12.6); tm = C.copy(); c([(lx+1.8, cy-11), (lx-.3, cy-1.6), (lx-.4, cy+9.4)], [1.6, 2.3, 1.8] if g == 'a' else [1.2, 1.9, 1.3], GRI, .52, (.25, .25), .04, .7); mm = ak[..., None]; C[:] = tm*(1-mm)+C*mm
-        el_ = np.array([(cx+rx*math.cos(a), cy+ry*math.sin(a)*(1+.03*math.sin(3*a))) for a in np.linspace(0, 2*math.pi, 60)]); ir = bl(dol(el_), .42)*ak; kat(ir, (.150, .118, .134), .97); ic = bl(dol((el_-(cx, cy))*.60+(cx+.3, cy-.5)), 1.5)*ak; kat(ic, (.062, .05, .06), .85); hal = np.clip(bl(dol((el_-(cx, cy))*.90+(cx, cy)), .8)-bl(dol((el_-(cx, cy))*.70+(cx-1.4, cy-1.8)), 1.4), 0, 1)*ak; kat(hal, (.33, .285, .305), .42); kat(np.clip(bl(gl[..., 0], .9), 0, 1)*ir, (.05, .04, .05), .80)
+        el_ = np.array([(cx+rx*math.cos(a), cy+ry*math.sin(a)*(1+.03*math.sin(3*a))) for a in np.linspace(0, 2*math.pi, 60)]); ir = bl(dol(el_), .42)*ak; kat(ir, (.150, .118, .134), .97); ic = bl(dol((el_-(cx, cy))*.60+(cx+.3, cy-.5)), 1.5)*ak; kat(ic, (.062, .05, .06), .85); hal = np.clip(bl(dol((el_-(cx, cy))*.90+(cx, cy)), .8)-bl(dol((el_-(cx, cy))*.70+(cx-1.4, cy-1.8)), 1.4), 0, 1)*ak; kat(hal, (.33, .285, .305), .42); kat(np.clip(gl, 0, 1)*ir, (.05, .04, .05), .80)
         hp = np.array([(-1.3, -.5), (-.1, -1.0), (1.2, -.5), (1.0, .5), (-.4, .7), (-1.3, .3)])*(1. if g == 'a' else .8)+(cx-3.1*(rx/9.4), cy-2.8); kat(bl(dol(_ay(np.vstack([hp, hp[:1]]), 24)), .30)*ak, (.86, .84, .85), .80)
     # alt kapak: ince
     if g == 'a':
-        c(A[2:], [1.1, 1.7, 1.6, 1.3, 1.2, 1.5, 1.3], MUR, .90, (.12, .06), .05); c([(1670.8, 2348.8), (1671.4, 2356.4), (1672.8, 2362), (1676.4, 2367.6)], [2.9, 2.6, 1.7, 1.1], KOYU, .90, (0, .2), .05)
+        c(A[2:], [1.1, 1.7, 1.6, 1.3, 1.2, 1.5, 1.3], MUR, .90, (.12, .02), .05)
         if u_ < .9: c([(1683.6, 2373.6), (1691, 2375.6), (1700, 2375.4), (1709, 2374.4)], [.6, 1.3, 1.2, .7], KOYU, .62*(1-u_), (.2, .4), .05)
     else: c(A, [1.1, 1.6, 1.8, 1.7, 1.4, 1.0, .8], MUR, .88, (.08, .20), .05)
     # üst kapak: çizgi + inerken kapağın kendisi ve kıvrımı
     if u_ > .02:
-        kapak = dol(np.vstack([U+(0, -.6), Uk[::-1]])); kat(kapak, (.79, .765, .775)); s_ = np.zeros((h, w, 1), f32); firca(s_, p(U*.45+Uk*.55), np.array([2, 7, 9, 7, 2])*k*u_, (1.,), 1, 0, (.1, .1), 2, k); kat(bl(s_[..., 0], 2.)*kapak, (.885, .865, .873), .8); m_ = np.zeros((h, w, 1), f32); firca(m_, p(Uk+(0, -1.2)), np.array([2, 3.6, 4.4, 3.6, 2])*k, (1.,), 1, 0, (.1, .1), 2, k); kat(bl(m_[..., 0], 1.1)*kapak, GRI, .45)
+        kapak = dol(np.vstack([U+(0, -.6), Uk[::-1]])); kat(kapak, (.79, .765, .775)); kat(golgelik(U*.45+Uk*.55, np.array([2, 7, 9, 7, 2])*u_, (.1, .1), 2, 1., 2.)*kapak, (.885, .865, .873), .8); kat(golgelik(Uk+(0, -1.2), [2, 3.6, 4.4, 3.6, 2], (.1, .1), 2, 1., 1.1)*kapak, GRI, .45)
         for q, a in ((.10, .70), (.34, .34), (.60, .18)):
             if q < u_-.05: P = U+(A-U)*(q*np.sin(np.linspace(0, math.pi, len(U)))[:, None]**.5); c(P[4:-5], [.5, 1.0, 1.0, .5], KOYU, a*min(1, u_*1.4), (.3, .4), .05)
-    if g == 'a': c([(1669.8, 2350.6), (1673, 2348.8), (1677, 2348.6)], [2.8, 3.0, 1.8], KOYU, .92, (0, .15), .05); c(Uk[1:], [1.5, 1.9, 2.3, 2.6, 2.6, 2.2, 1.7, 1.2], MUR, .95, (.05, .05), .05)
+    if g == 'a': c(Uk[1:], [1.5, 1.9, 2.3, 2.6, 2.6, 2.2, 1.7, 1.2], MUR, .95, (.05, .02), .05); c([(1680.5, 2349.7), (1676, 2348.3), (1672.4, 2349.6), (1671., 2354.2), (1672.4, 2361.6), (1676.4, 2367.6)], [1.4, 2.4, 3.1, 2.8, 1.8, 1.1], (.135, .11, .125), .93, (.14, .2), .05)
     else: c(Uk, [1.1, 2.0, 2.6, 2.7, 2.5, 1.8], MUR, .92, (.08, .06), .05)
     if u_ > .75:      # kapalı gözün kirpikleri
         a = (u_-.75)/.25
@@ -92,7 +101,8 @@ def bebek(bakis=SAG, goz='a', x=None, y=None, sc=1., rot=0.):
     else: cx = 1813.4+float(np.interp(bx, [-1, 0, .6, 1], [-9., -.6, 7.4, 9.])); cy = 2380-(cx-1813.4)*.06+(by-.3)*3.4
     x = MIL[0] if x is None else x; y = MIL[1] if y is None else y; c, s = math.cos(rot)*sc, math.sin(rot)*sc; dx, dy = cx-MIL[0], cy-MIL[1]; return x+c*dx-s*dy, y+s*dx+c*dy
 def at_gozler(K, kam, bakis=SAG, kirp=0., x=None, y=None, sc=1., rot=0., sasir=0., a=1.):
-    F, E = K; X, Y, z = kam; zs = z*M.S; g_ = zs*sc; x = MIL[0] if x is None else x; y = MIL[1] if y is None else y; k = float(min(18, max(1.5, round(g_*1.15*2)/2))); kp = kirp if np.ndim(kirp) else (kirp, kirp); c, s = math.cos(rot)*g_/k, math.sin(rot)*g_/k
+    F, E = K; X, Y, z = kam; zs = z*M.S; g_ = zs*sc; x = MIL[0] if x is None else x; y = MIL[1] if y is None else y; k = float(min(16., max(1.5, 2**(math.ceil(math.log2(max(g_, .1))*3-.01)/3))));      # ölçek basamaklı: zoomda yama yeniden kullanılır
+    kp = kirp if np.ndim(kirp) else (kirp, kirp); c, s = math.cos(rot)*g_/k, math.sin(rot)*g_/k
     for g, kq in zip('ab', kp):
         x0, y0, x1, y1 = YER[g]; m = np.array([[c, -s, 0], [s, c, 0]], np.float64); m[:, 2] = np.array(((x-X)*zs+M.W/2, (y-Y)*zs+M.H/2))-m[:, :2] @ ((MIL[0]-x0)*k, (MIL[1]-y0)*k); w, h = int((x1-x0)*k), int((y1-y0)*k); C = m[:, :2] @ np.array([[0, w, 0, w], [0, 0, h, h]], np.float64)+m[:, 2:]; a0, b0, a1, b1 = max(0, int(C[0].min())-1), max(0, int(C[1].min())-1), min(M.W, int(C[0].max())+2), min(M.H, int(C[1].max())+2)
         if a1-a0 < 2 or b1-b0 < 2: continue

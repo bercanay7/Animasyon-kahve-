@@ -4,10 +4,12 @@ import json, os, sys, numpy as np, cv2
 from sb_tuval import Tuval, f32
 from boya import etiketle, cizgi4
 from motor import VERI, egri
-from sb_170_bolge import B, KOR
+from sb_170_bolge import B, KOR, ESKI_ALEV
+import sb_alev
 KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); S = f'{VERI}/sb/'
-HAM = cizgi4('170r').copy(); E = etiketle('170r', B, HAM); T = Tuval('170r'); r = T.r
-def maske(sec, r_=6): m = np.isin(E, [i+1 for i, b in enumerate(B) if sec(b)]).astype(np.uint8); return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r_+1,)*2))
+Be = [b for b in B if not b['ad'].startswith('alev')]+[dict(ad=f'alev_e{i}', sinif='ates', cokgen=[list(q) for q in P], figur=None) for i, P in enumerate(ESKI_ALEV)]
+HAM = cizgi4('170r').copy(); E = etiketle('170r', Be, HAM); T = Tuval('170r'); r = T.r
+def maske(sec, r_=6): m = np.isin(E, [i+1 for i, b in enumerate(Be) if sec(b)]).astype(np.uint8); return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r_+1,)*2))
 def sil(m):
     m4 = cv2.resize(m.astype(f32), (T.w, T.h), interpolation=cv2.INTER_LINEAR); m4 = np.clip((cv2.GaussianBlur(m4, (0, 0), 2)-.3)*2.5, 0, 1); T.L = T.L*(1-m4)+255*m4; return m4
 fig = maske(lambda b: b.get('figur') in ('insan', 'serit', 'at', 'gemi'))
@@ -17,7 +19,7 @@ EK = [[(296, 890), (300, 1118), (404, 1118), (404, 985), (430, 960), (436, 1132)
       [(556, 296), (660, 290), (670, 330), (650, 342), (562, 338)], [(212, 978), (238, 950), (280, 896), (304, 904), (304, 950), (270, 990), (226, 1010)], [(510, 840), (560, 850), (604, 832), (612, 852), (650, 868), (742, 905), (738, 958), (704, 945), (620, 908), (560, 900), (545, 925), (518, 925), (512, 890)], [(412, 1160), (440, 1168), (505, 1200), (508, 1234), (470, 1232), (412, 1205)]]
 em = np.zeros_like(fig)
 for P in EK: cv2.fillPoly(em, [np.round(np.array(P, f32)*2).astype(np.int32)], 1)
-TUT = np.isin(E, [i+1 for i, b in enumerate(B) if b['ad'] in ('sehir', 'surlar') or b['ad'].startswith(('alev', 'duman', 'kubbe', 'cati', 'kemer'))]).astype(np.uint8); em = em*(1-TUT)      # şehir ve sur çizgisi kalır
+TUT = np.isin(E, [i+1 for i, b in enumerate(Be) if b['ad'] in ('sehir', 'surlar') or b['ad'].startswith(('alev', 'duman', 'kubbe', 'cati', 'kemer'))]).astype(np.uint8); em = em*(1-TUT)      # şehir ve sur çizgisi kalır
 SM = sil(np.maximum(fig, em))
 if len(sys.argv) > 2 and sys.argv[2] == 'sil': T.bak(S+'z1.jpg', *map(float, sys.argv[3:7]), w=1500); sys.exit()
 CAK = [('178r', [(484, 812), (505, 796), (548, 797), (600, 806), (598, 824), (520, 830), (484, 826)], (530, 818)), ('178r', [(572, 985), (590, 968), (612, 964), (640, 978), (690, 974), (745, 990), (700, 1002), (590, 1002)], (640, 996)), ('178r', [(400, 797), (420, 780), (470, 772), (520, 786), (480, 800), (430, 806), (400, 806)], (450, 800)), ('178r', [(412, 1024), (455, 1000), (490, 996), (508, 1008), (556, 1010), (540, 1024), (440, 1034)], (480, 1022)), ('156v', [(15, 912), (35, 896), (55, 886), (70, 895), (66, 908), (30, 912)], (45, 908)), ('156v', [(14, 1060), (50, 1040), (66, 1030), (78, 1040), (72, 1056)], (50, 1056))]
@@ -61,13 +63,12 @@ DEN = [tuple(q) for q in kiyi[14:]]+[(1164, 1009), (1164, 1300), (1100, 1262), (
 # ---------- 7. TROVA şeridinin altındaki yamaç
 T.sirt([(548, 318), (590, 306), (630, 302), (668, 306)], 30, 8, 2.4, pay=(0, .2, .6, 1), ince=(1., 1.6))
 if len(sys.argv) > 2 and sys.argv[2] == 'cizgi': T.bak(S+'z1.jpg', *map(float, sys.argv[3:7]), w=1500); sys.exit()
-T.yaz('170r_z')
+KOY = [(709, 1172), (728, 1153), (760, 1146), (800, 1136), (872, 1118), (925, 1106), (950, 1108), (968, 1122), (985, 1136), (990, 1198), (944, 1208), (886, 1222), (826, 1213), (764, 1200), (724, 1188)]
+LB = T.L.copy()
 # ---------- bölgeler
 def ekle(Z, ad, sinif, P, **k): Z.append(dict(ad=ad, sinif=sinif, cokgen=[[float(x), float(y)] for x, y in P], figur=None, **k))
-Z = [b for b in B if not b.get('figur') and b['ad'] != 'gemi_deniz']; YOL = np.vstack([YS[::3], YG[::-3]])
-def ortak(Z): ekle(Z, 'yol', 'kum', YOL); ekle(Z, 'ev_arka', 'tugla', [(752, 816), (870, 816), (872, 861), (838, 858), (806, 866), (778, 878), (752, 884)]); ekle(Z, 'deniz_rihtim', 'deniz', DEN); ekle(Z, 'rihtim', 'cati', [(987, 992), (1040, 990), (1100, 988), (1164, 986), (1164, 1010), (1100, 1011), (1040, 1013), (989, 1015)]); [ekle(Z, f'baba{i}', 'cati', [(x-3, 1016), (x-3, 978), (x, 975), (x+3, 978), (x+3, 1016)], kati=True) for i, x in enumerate((1012, 1062, 1112, 1156))]
-ortak(Z); json.dump(Z, open(f'{KOK}/boya/170r_z.json', 'w'), ensure_ascii=False)
-json.dump(dict(gok=[0, 150], gokx=[760, .62], zemin='yesil', kor=[k for k in KOR], leke=[[640, 1080, 170, 190, [1.12, 1.2, 1.24]], [420, 1000, 260, 120, [1.1, 1.18, 1.2]], [0, 1420, 260, 170, [.66, .64, .64]], [1164, 1420, 260, 170, [.66, .64, .64]], [580, 1420, 420, 60, [.76, .74, .74]]]), open(f'{KOK}/boya/170r_z_isik.json', 'w')); print(len(Z), 'bölge')
+YOL = np.vstack([YS[::3], YG[::-3]])
+def ortak(Z): ekle(Z, 'yol', 'kum', YOL); ekle(Z, 'ev_arka', 'tugla', [(752, 816), (870, 816), (872, 861), (838, 858), (806, 866), (778, 878), (752, 884)]); ekle(Z, 'koy', 'deniz', KOY); ekle(Z, 'deniz_rihtim', 'deniz', DEN); ekle(Z, 'rihtim', 'cati', [(987, 992), (1040, 990), (1100, 988), (1164, 986), (1164, 1010), (1100, 1011), (1040, 1013), (989, 1015)]); [ekle(Z, f'baba{i}', 'cati', [(x-3, 1016), (x-3, 978), (x, 975), (x+3, 978), (x+3, 1016)], kati=True) for i, x in enumerate((1012, 1062, 1112, 1156))]
 # ================= gündüz: 170r_s
 ALV = maske(lambda b: b['ad'].startswith(('alev', 'duman')), 5); SA = sil(ALV)
 if len(sys.argv) > 2 and sys.argv[2] == 'gunduz_sil': T.bak(S+'z2.jpg', *map(float, sys.argv[3:7]), w=1500); sys.exit()
@@ -89,7 +90,16 @@ def ev(x, y, w, h, cati=9, pen=2):                       # küçük ev: duvar, d
     if cati: T.cizgi([(x-2, y), (x+w*.26, y-cati), (x+w*.80, y-cati), (x+w+2, y)], 2., (.9, .9), duz=True); [T.cizgi([(x+w*(.30+.50*q), y-cati+1), (x+w*(.10+.86*q), y-1)], 1.1, (.6, .4)) for q in np.linspace(0, 1, 6)]
     for i in range(pen): px = x+w*(i+1)/(pen+1); T.sil([(px-2.2, y+h*.34), (px+2.2, y+h*.34), (px+2.2, y+h*.68), (px-2.2, y+h*.68)], .1); T.cizgi([(px, y+h*.36), (px, y+h*.66)], 3.2, (1, 1), duz=True)
 ev(302, 612, 44, 30, 0, 2); ev(716, 618, 38, 38, 10, 2); ev(757, 606, 34, 50, 0, 2); ev(744, 792, 48, 26, 12, 2); ev(1094, 476, 42, 48, 11, 2); ev(1138, 458, 30, 58, 0, 1); ev(146, 744, 42, 52, 12, 2); ev(74, 1050, 46, 32, 10, 2); ev(780, 512, 38, 48, 0, 2); ev(500, 548, 40, 26, 9, 2)
-T.yaz('170r_s'); Z = [b for b in B if not b.get('figur') and b['ad'] != 'gemi_deniz' and not b['ad'].startswith(('alev', 'duman'))]; i = [b['ad'] for b in Z].index('sehir'); Y = []
-ekle(Y, 'deniz_sahil', 'deniz', [(240, 130), (316, 120), (306, 164), (316, 194), (284, 210), (256, 226), (240, 236)]); ekle(Y, 'yamac1', 'yesil', [(100, 290), (128, 268), (166, 250), (206, 236), (244, 232), (272, 216), (300, 204), (322, 196), (346, 224), (380, 262), (410, 296), (410, 384), (302, 384), (262, 420), (236, 410), (150, 330)]); Z = Z[:i]+Y+Z[i:]; Y = []
-ekle(Y, 'yamac2', 'yesil', [(0, 600), (34, 606), (110, 660), (152, 702), (152, 746), (0, 746)]); ekle(Y, 'yamac3', 'yesil', [(664, 470), (704, 444), (775, 438), (775, 493), (712, 493), (700, 530), (640, 532)]); ortak(Y); Z += Y; json.dump(Z, open(f'{KOK}/boya/170r_s.json', 'w'), ensure_ascii=False)
-json.dump(dict(gok=[0, 150], gokx=[1000, 1.05], zemin='yesil', kor=None, leke=[[582, 700, 5000, 5000, [1.17, 1.19, 1.20]], [900, 330, 460, 330, [1.06, 1.13, 1.18]], [640, 1080, 190, 200, [1.10, 1.2, 1.26]], [0, 1420, 260, 170, [.78, .76, .76]], [1164, 1420, 260, 170, [.78, .76, .76]]]), open(f'{KOK}/boya/170r_s_isik.json', 'w')); print(len(Z), 'bölge')
+T.yaz('170r_s'); LS = T.L.copy(); gun = [b for b in B if not b.get('figur') and b['ad'] != 'gemi_deniz' and not b['ad'].startswith(('alev', 'duman'))]; i = [b['ad'] for b in gun].index('sehir'); Y = []
+ekle(Y, 'deniz_sahil', 'deniz', [(240, 130), (316, 120), (306, 164), (316, 194), (284, 210), (256, 226), (240, 236)]); ekle(Y, 'yamac1', 'yesil', [(100, 290), (128, 268), (166, 250), (206, 236), (244, 232), (272, 216), (300, 204), (322, 196), (346, 224), (380, 262), (410, 296), (410, 384), (302, 384), (262, 420), (236, 410), (150, 330)]); O_ = []; ortak(O_)
+DU = [b for b in B if b['ad'].startswith('duman')]; AL = [b for b in B if b['ad'].startswith('alev')]; json.dump(gun[:i]+Y+gun[i:]+O_, open(f'{KOK}/boya/170r_s.json', 'w'), ensure_ascii=False); json.dump(gun[:i]+Y+DU+gun[i:]+O_+AL, open(f'{KOK}/boya/170r_z.json', 'w'), ensure_ascii=False)
+json.dump(dict(gok=[0, 150], gokx=[1206, 1.6], kenar=1159, zemin='yesil', kor=None, leke=[[582, 700, 5000, 5000, [1.17, 1.19, 1.20]], [900, 330, 460, 330, [1.06, 1.13, 1.18]], [640, 1080, 190, 200, [1.10, 1.2, 1.26]], [0, 1420, 260, 170, [.78, .76, .76]], [1164, 1420, 260, 170, [.78, .76, .76]]]), open(f'{KOK}/boya/170r_s_isik.json', 'w'))
+json.dump(dict(gok=[0, 150], gokx=[752, 1.02], kenar=1159, hale=['ates', 'duman'], zemin='yesil', kor=KOR, leke=[[360, 150, 620, 60, [.72, .84, 1.45]], [640, 1080, 170, 190, [1.12, 1.2, 1.24]], [420, 1000, 260, 120, [1.1, 1.18, 1.2]], [0, 1420, 260, 170, [.66, .64, .64]], [1164, 1420, 260, 170, [.66, .64, .64]], [580, 1420, 420, 60, [.76, .74, .74]]]), open(f'{KOK}/boya/170r_z_isik.json', 'w'))
+# ================= gece: baskının dumanı geri konur, alevler çizilir
+dm = np.zeros_like(LS)
+for q in DU: dm = np.maximum(dm, T.maske(q['cokgen']))
+dm = np.clip(cv2.GaussianBlur(cv2.dilate(dm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))), (0, 0), 1.5), 0, 1); gm = np.zeros((T.h, T.w), np.uint8); [cv2.fillPoly(gm, [np.round(np.array(q['cokgen'], f32)*4).astype(np.int32)], 1) for q in gun[i:] if q['ad'] in ('sehir', 'kale', 'kale_sol')]; dm = dm*(1-cv2.GaussianBlur(gm.astype(f32), (0, 0), 2))      # duman binanın arkasında
+def yak(): T.r = np.random.default_rng(31); [sb_alev.ciz(T, d, .62) for O in sb_alev.OCAK for d in O]
+T.L = LS*(1-dm)+LB*dm; yak(); T.yaz('170r_z')
+am = cv2.resize(maske(lambda b: b['ad'].startswith('alev'), 5).astype(f32), (T.w, T.h), interpolation=cv2.INTER_LINEAR); am = np.clip((cv2.GaussianBlur(am, (0, 0), 2)-.3)*2.5, 0, 1); T.L = HAM.astype(f32)*(1-am)+LS*am; yak(); T.yaz('170r_a'); print(len(gun)+len(O_), 'bölge')
+if len(sys.argv) > 2 and sys.argv[2] in ('gece', 'tam'): T.L = cizgi4('170r_z' if sys.argv[2] == 'gece' else '170r_a').astype(f32); T.bak(S+'z3.jpg', *map(float, sys.argv[3:7]), w=1500)

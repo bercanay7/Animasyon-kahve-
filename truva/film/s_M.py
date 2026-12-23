@@ -3,6 +3,8 @@ Küçük levha dolduğunda kareyi tam kaplar (62x34,9 birim, z=31), yani geri sa
 from motor import *
 from zaman import A, Z, DURMA
 import oyun as O, at_goz, portre, glob, json
+from at import at, mizrak
+from delik import delik_goz
 L = lambda: levha('levha'); R = list(Z['TEKRAR'].values()); G = f'{VERI}/gerisar'; HARF = 'EFHK'
 EN, BO = 62., 34.875; ZT = 1920/EN; KUTU = [(1966., 2744.), (2035., 2729.), (2104., 2724.), (2173., 2729.)]                    # dört levhanın ortası: böğrün kavisine dizili (2x2 dizilişte aradaki boşluk haç gibi okunuyordu)
 T0 = Z['SAHNE']['M']; tSen, tBu = A('M01@Sen'), A('M02'); tDort = A('M02@dört'); tSar = A('M02$')+.12; tM4, tM5 = A('M04'), A('M05'); tM6 = A('M06'); tGem = A('M06@Gemiler'); tM7, tM8, tM9 = A('M07'), A('M08'), A('M09'); tN = Z['SAHNE']['N']
@@ -57,10 +59,15 @@ def kam_(t):
     y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.12, (2002, 3040, 4.9), io)]
     y += [(tM6+.5, (2010, 2760, 4.6), git), (tGem, (2012, 2752, 4.9), io), (tM7-.40, (2016, 2748, 5.5), io), (tM7+.02, (1698, 2366, 4.4), git), (tM8+.9, (1697, 2365, 5.2), io)]
     x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); return x+a/z, y_+b/z, z
+def kapak_ac(t):                                       # kapak: üç parmak aralık; "kapatmadın"da bir parmak daha; sonunda açılmaya hazır
+    a = A('M05@kapatmadın'); return .13+.15*O.vur(t, a, .5, .25, .12)+.05*float(sg(t, tM9, tN))
 def kare(t, don=None):
     k = kam_(t); x, y, z = k; dolu = any(q['s']+.02 < t < q['son']-.02 for q in R)
     K = L().ciz(k); F, E = K
-    if x < 1900: b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05) if t < tM5 else at_goz.BIZ; at_goz.at_yuz(K, k, bakis=b, kirp=O.zarf(t, tM8+.05, .12, .10, .2)*.9 if t > tM7 else O.zarf(t, tSen-.22, .07, .02, .10)*.85)
+    if not dolu:
+        b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = max(O.zarf(t, tM8+.05, .12, .10, .2)*.9 if t > tM7 else 0., O.zarf(t, tSen-.22, .07, .02, .10)*.85)
+        at(K, k, bakis=b, kirp=kp, ac=kapak_ac(t), gozler=0., t=t); mizrak(K, k)
+        if t > A('M05'): a = A('M05@kapatmadın'); delik_goz(K, k, [(1926, 3092, 35, .13, 40), (1944, 3036, 25, .10, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, i, 2.6) for i in range(2)], a=[float(sg(t, a+.10+i*.3, a+.34+i*.3)) for i in range(2)], ac=kapak_ac(t))
     if x > 1850:
         for i in range(4): kakma(K, k, i, t); centik(K, k, i)
     lx = .5*math.sin(t*.7); isikla(K, t, lx, -.5, guc=.0 if dolu else .95, altin=.55, cam=0. if dolu else .55)

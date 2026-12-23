@@ -55,5 +55,39 @@ def sur():
     for i, g in enumerate((2006, 2176, 2346, 2500)): ortu(o, X0, Y0, (3124, 1738, 3312, 1922), R(2988, 1990, 3180, 2620), gec, git=(-140+(18 if i % 2 else 0), g-1738), ayna=bool(i % 2), tuy=6, kaynak=kay0)
     for g in (165, 310, 440): ortu(o, X0, Y0, (2964, 1804, 3022, 1968), genis(lk, 10) & R(2964, 1990, 3022, 2470), gec, git=(0, g), tuy=6, ust=True, kaynak=kay0)
     kaydet('sur2', o, X0, Y0); dol(R(1940, 1440, 3720, 2620)); kaydet('sur', o, X0, Y0)
+def cizik_sil(im, k=4, en=2.):      # iri beyaz çizikler (tekrar belli etmesin)
+    hsv = cv2.cvtColor(im, cv2.COLOR_BGR2HSV); ak = ((hsv[..., 2] > 112) & (hsv[..., 1] < 78)).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(ak); b = np.isin(lab, [j for j in range(1, n) if max(st[j, 2:4]) > en*k and st[j, 4] < 260*k]).astype(np.uint8); return cv2.inpaint(im, cv2.dilate(b, np.ones((7, 7), np.uint8)), 5, cv2.INPAINT_TELEA) if b.any() else im
+def sur_alt():
+    """soldaki kapının ve duvarın dibi: her sütun kendi temiz yerinden aşağı uzatılır (örtüşen karolar)"""
+    XX, YY = 1940, 1440; tum, _ = yukle('sur'); k = 4; X0, Y0, X1, Y1 = 2020, 1440, 2732, 2040; o = tum[(Y0-YY)*k:(Y1-YY)*k, (X0-XX)*k:(X1-XX)*k].copy(); am = cizik_sil(al(X0, Y0, X1, Y1, 4)); T = cizik_sil(o.copy()); d = B.delik(True, 2, 6); dl = kesit(d, X0, Y0, X1, Y1, 2); s2 = (kesit(B.bolge(2), X0, Y0, X1, Y1, 2) == 2).astype(np.uint8); H, W = dl.shape; R = lambda x0, y0, x1, y1: maske(np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], f32), X0, Y0, W, H, k); st = genis(s2, 60)
+    alt = R(2030, 1652, 2714, 2016) & st; gec = np.where(alt > 0, (dl == 0) & (R(2030, 1652, 2714, 1690) > 0), 1).astype(np.uint8); gec[(R(2596, 1596, 2714, 2016) > 0)] = 0; gec[(R(2300, 1690, 2460, 2016) > 0)] = 0
+    for i, g in enumerate((1668, 1752, 1836, 1920)): ortu(o, X0, Y0, (2050, 1572, 2300, 1684), alt & R(2030, 1652, 2306, 2016), gec, git=((-6 if i % 2 else 4), g-1572), ayna=bool(i % 2 == 0), tuy=9, kaynak=T)
+    for g in (1668, 1766, 1864, 1962): ortu(o, X0, Y0, (2294, 1446, 2392, 1566), alt & R(2300, 1652, 2386, 2016), gec, git=(-3 if g > 1700 else -1, g-1446), tuy=8, kaynak=am)
+    for g in (1664, 1806, 1948): ortu(o, X0, Y0, (2380, 1446, 2470, 1612), alt & R(2384, 1652, 2466, 2016), gec, git=(-2, g-1446), tuy=8, kaynak=am)
+    for g in (1664, 1806, 1948): ortu(o, X0, Y0, (2456, 1446, 2606, 1612), alt & R(2462, 1652, 2600, 2016), gec, git=(-4 if g < 1800 else -6, g-1446), tuy=8, kaynak=am)
+    for i, g in enumerate((1580, 1664, 1748, 1832, 1916)): ortu(o, X0, Y0, (2476, 1500, 2540, 1612), R(2596, 1596, 2716, 2016) & st, gec, git=(2656-2508+(5 if i % 2 else 0), g-1500), sx=2.05, ayna=bool(i % 2), tuy=8, kaynak=am)
+    y = np.arange(H)[:, None]/k+Y0; e = egri(np.array(B.SUR_TABAN), 200); yy_ = np.interp(np.arange(W)/k+X0, e[:, 0], e[:, 1]); g = 1-.45*np.exp(-np.clip(yy_[None]-y, 0, None)/16.)*(np.arange(W)[None]/k+X0 < 2706); o = np.where((st > 0)[..., None], o*g[..., None], o).astype(np.uint8); tum[(Y0-YY)*k:(Y1-YY)*k, (X0-XX)*k:(X1-XX)*k] = o; kaydet('sur_b', tum, XX, YY)
+def kaya():
+    """kayalar ve arkasındaki yeşil tepe: sopalar ve alttaki başlar silinir"""
+    X0, Y0, X1, Y1 = 1470, 1290, 2110, 1960; o = al(X0, Y0, X1, Y1, 4); d = B.delik(True, 2, 5); z = B.bolge(2); dl = kesit(d, X0, Y0, X1, Y1, 2); s3 = (kesit(z, X0, Y0, X1, Y1, 2) == 3).astype(np.uint8); h = dl & genis(s3, 24); ky = cv2.erode(s3 & (1-dl), np.ones((9, 9), np.uint8)); R = lambda x0, y0, x1, y1: maske(np.array([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], f32), X0, Y0, h.shape[1], h.shape[0], 4); t = time.time()
+    ust = h & R(1470, 1290, 2110, 1800); n, lab, st, _ = cv2.connectedComponentsWithStats(ust)
+    for i in range(1, n):
+        if st[i, 4] > 100: o, a = doldur_yakin(o, (lab == i).astype(np.uint8), ky, kes_=2, r=10, ton=1., kirp=14, ara=110, pay=110); print('kaya', st[i, :4]//4, len(a), round(time.time()-t, 1), flush=True)
+    ky |= cv2.erode(ust, np.ones((5, 5), np.uint8)); o, a = doldur_yakin(o, h & (1-ust), ky, kes_=2, r=10, ton=1., kirp=14, ara=130, pay=140); print('alt', len(a), round(time.time()-t, 1)); kaydet('kaya', o, X0, Y0)
+def birlestir():
+    """dört bölge -> VERI/kal/z_tum.npy (4x iç resim, gemisiz) ; yalnız gemili deniz penceresi ayrı kalır"""
+    k = 4; w, h = 3170*k, 3375*k; t = time.time(); q = [c for c in levha('levha').d if c[0] == 4][0]; o = np.lib.format.open_memmap(f'{CIK}/z_tum.npy', 'w+', np.uint8, (h, w, 3)); o[:] = q[3][:]; z = B.bolge(k); print('kopya', round(time.time()-t, 1), flush=True)
+    for r, ad in ((1, 'gemisiz'), (3, 'kaya'), (2, 'sur_b'), (4, 'toprak')):
+        P_ = np.load(f'{CIK}/z_{ad}.npy', mmap_mode='r'); j = json.load(open(f'{CIK}/z_{ad}.json')); X, Y = int((j['x0']-700)*k), int((j['y0']-700)*k); H_, W_ = j['h'], j['w']
+        for y in range(0, H_, 1200):
+            e = min(H_, y+1200); a, b = max(0, y-16), min(H_, e+16); m = (z[Y+a:Y+b, X:X+W_] == r).astype(f32); m = cv2.GaussianBlur(m, (0, 0), 2.4)
+            if r != 4: m = np.where(z[Y+a:Y+b, X:X+W_] == 0, 0, m)
+            m = m[y-a:y-a+e-y, :, None]; s = o[Y+y:Y+e, X:X+W_].astype(f32); o[Y+y:Y+e, X:X+W_] = (s*(1-m)+np.array(P_[y:e]).astype(f32)*m+.5).astype(np.uint8)
+        print(ad, round(time.time()-t, 1), flush=True)
+    # sınır çizgileri: yer ile duvar, yer ile kaya
+    d = B.delik(True, 1, 8)
+    for q_, kl, gc in ((B.KAYA_TABAN, 7., .80), (B.SUR_TABAN, 8., .80), (B.SAG_TABAN, 7., .72)):
+        e = egri(np.array(q_), 500); x0, y0, x1, y1 = [int(v) for v in (e[:, 0].min()-20, e[:, 1].min()-20, min(3712, e[:, 0].max()+20), e[:, 1].max()+20)]; T = np.zeros(((y1-y0)*k, (x1-x0)*k), np.uint8); cv2.polylines(T, [np.round((e-(x0, y0))*k*16).astype(np.int32)], False, 255, int(kl*k), cv2.LINE_AA, 4); T = cv2.GaussianBlur(T.astype(f32)/255, (0, 0), 1.3*k); dl = cv2.GaussianBlur(cv2.resize(d[y0-700:y1-700, x0-700:x1-700], (T.shape[1], T.shape[0]), interpolation=cv2.INTER_NEAREST).astype(f32), (0, 0), 5*k); T = (T*gc*np.clip(dl*1.3, 0, 1))[..., None]; s = np.s_[(y0-700)*k:(y1-700)*k, (x0-700)*k:(x1-700)*k]; o[s] = np.clip(o[s]*(1-T)+np.array([26, 24, 26], f32)*T, 0, 255).astype(np.uint8)
+    o.flush(); a = cv2.resize(np.ascontiguousarray(o[::2, ::2]), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); cv2.imwrite(f'{CIK}/ztum.jpg', a, [1, 88]); print('bitti', round(time.time()-t, 1), a.shape, flush=True)
 if __name__ == '__main__':
     for q in sys.argv[1:]: globals()[q]()

@@ -52,7 +52,7 @@ class Tuval:
         X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n; f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
     def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None):
         """kapalı şekil. kab: yükseklik (birim); yar: verilirse kenar pahı bu kadar, içi düz; q: malzeme; kont: kontur kalınlığı; agir: konturun kalınlaştığı yön; golge: altındakine düşen gölge; egik: bütün yüzeyin ek eğimi (nx, ny); ic: yalnız bu maskenin içinde (tam boy); rol: yüksekliğe eklenen kabartma (tam boy, birim)"""
-        Q = yol(P) if len(P) < 60 else np.asarray(P, np.float64); pay = max(3*gr if golge else 0, 3*yumusak, 3); sl = s.dilim(Q, pay)
+        kab = float(kab); Q = yol(P) if len(P) < 60 else np.asarray(P, np.float64); pay = max(3*gr if golge else 0, 3*yumusak, 3); sl = s.dilim(Q, pay)
         if sl[0].stop-sl[0].start < 3 or sl[1].stop-sl[1].start < 3: return None
         m = s.maske(Q, sl); m = G(m, yumusak*s.k) if yumusak else m; m = m if ic is None else m*ic[sl]; k = s.k
         if golge: g = G(np.roll(m, int(gy*k), 0), gr*k)*golge; s.O[sl] *= 1-g
@@ -108,11 +108,13 @@ class Tuval:
         Q = yol(P, False, 10); n = len(Q); W = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(w)), w) if np.ndim(w) else np.full(n, float(w)); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1)*(W/2)[:, None]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; T = cKDTree(Q)
         def boyunca(X, Y): _, i = T.query(np.c_[X.ravel(), Y.ravel()], workers=1); return L[i].reshape(X.shape).astype(f32)      # tarama şeridi enine keser
         S_ = np.vstack([Q+N, (Q-N)[::-1]]); return s.sek(S_, renk, kab or float(np.mean(W))*.35, float(np.mean(W))*.42, ara=ara, faz=boyunca if yon is None else None, yon=yon or 0., q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=.25, genis=float(np.mean(W))*.4, **kw)
-    def tutam(s, P, w, renk, q=.5, kont=1., tel=3.2, kab=None, uc=.5, golge=.5, gr=4., par=.4, sert=.12, koyu=.3):
+    def tutam(s, P, w, renk, q=.5, kont=1., tel=3.2, kab=None, uc=.5, golge=.5, gr=4., par=.4, sert=.12, koyu=.3, telc=0, tela=.6):
         """saç ya da sakal tutamı: yol boyunca kalınlaşıp ucu incelen, boyuna telli. uc: ucun inceldiği yer (0..1)"""
         Q = yol(P, False, 10); n = len(Q); u = np.linspace(0, 1, n); W = w*np.clip(u/.18, .35, 1)**.6*np.clip((1-u)/max(1e-3, 1-uc), .04, 1)**.75; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1); T = cKDTree(Q)
         def yanal(X, Y): V = np.c_[X.ravel(), Y.ravel()]; _, i = T.query(V, workers=1); e = V-Q[i]; return ((e*N[i]).sum(1)*(w/np.maximum(W[i], .3*w))).reshape(X.shape).astype(f32)
-        return s.sek(np.vstack([Q+N*(W/2)[:, None], (Q-N*(W/2)[:, None])[::-1]]), renk, kab or w*.36, ara=tel, faz=yanal, buk=0, q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=koyu, genis=w*.4, titre=.05, sert=sert)
+        r = s.sek(np.vstack([Q+N*(W/2)[:, None], (Q-N*(W/2)[:, None])[::-1]]), renk, kab or w*.36, ara=tel, faz=yanal, buk=0, q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=koyu, genis=w*.4, titre=.05, sert=sert)
+        for i in range(telc): o = (i+1)/(telc+1)-.5; a, z_ = int(n*(.06+.10*(i % 2))), int(n*(.80+.10*((i+1) % 2))); s.cizgi([tuple(v) for v in (Q+N*(W*o*.92)[:, None])[a:z_:5]], w*.075, tela, uc=(.3, .5), tohum=i)      # tel ayrımı
+        return r
     def cevir(s):
         """tuvali yatay aynalar (yaz'dan hemen önce)"""
         for a in ('C', 'A', 'N', 'T', 'M', 'Q', 'P', 'O', 'D'): setattr(s, a, np.ascontiguousarray(getattr(s, a)[:, ::-1]))

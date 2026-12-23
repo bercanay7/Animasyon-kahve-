@@ -7,12 +7,16 @@ figürün çevresinde altın değil siyah zemin durur; kumaşa altın kıvrım d
 Ek ayar: boya/AD_isik.json {"gok":[y0,y1], "kor":[[x,y,r,güç]..], "zemin":"yesil"}"""
 import sys, os, json, numpy as np, cv2
 import boya as by
-from boya import cizgi4, bolge, etiketle, TAHTA, VERI, lerp, gurultu
+from boya import cizgi4, bolge, etiketle, TAHTA, VERI, lerp
 cv2.setNumThreads(1); f32 = np.float32; R = lambda *q: np.array(q, f32); KOK = by.KOK
 SIY = R(.098, .078, .086); KREM, ALT, KAH = R(.60, .80, .915), R(.36, .58, .73), R(.12, .23, .345)      # altın: dolu, orta, ince
 KUMAS = dict(lacivert=(R(.150, .050, .045), R(.50, .125, .085), .42), kahve=(R(.045, .090, .20), R(.085, .275, .56), 1.), bordo=(R(.085, .050, .125), R(.165, .120, .36), .70), turkuaz=(R(.23, .125, .045), R(.70, .48, .125), .45), koyu=(R(.085, .070, .075), R(.19, .155, .17), .45), zeytin=(R(.05, .09, .10), R(.12, .28, .31), .70))      # koyu, açık, altın payı
 ZEM = dict(yesil=(R(.080, .098, .078), R(.122, .172, .124)), tugla=(R(.105, .070, .118), R(.205, .145, .300)), cati=(R(.072, .068, .145), R(.110, .158, .385)), tas=(R(.058, .080, .100), R(.098, .180, .262)), kum=(R(.080, .108, .118), R(.120, .196, .232)))
 FIG = set(KUMAS) | {'beyaz', 'ten', 'altin', 'sac', 'serit', 'kara'}
+BANT = {}                                               # bantlı boyamada gürültü bütün resme göre örneklenir, dikiş kalmaz
+def gurultu(h, w, olcek, tohum):
+    if BANT.get('boy') != (h, w): return by.gurultu(h, w, olcek, tohum)
+    H, y0 = BANT['H'], BANT['y0']; r = np.random.default_rng(tohum); g = cv2.GaussianBlur(r.normal(size=(int(H/olcek)+4, int(w/olcek)+4)).astype(f32), (0, 0), 1.); gh, gw = g.shape; M = np.array([[gw/w, 0, .5*gw/w-.5], [0, gh/H, (y0+.5)*gh/H-.5]], np.float64); return cv2.warpAffine(g, M, (w, h), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE)/(g.std()*.92)
 def yum(x, a, b): u = np.clip((x-a)/(b-a), 0, 1); return u*u*(3-2*u)
 def bl(x, s): return cv2.GaussianBlur(x, (0, 0), float(s))
 def kbl(x, s, k=4): h, w = x.shape[:2]; q = cv2.resize(x, (max(2, w//k), max(2, h//k)), interpolation=cv2.INTER_AREA); return cv2.resize(cv2.GaussianBlur(q, (0, 0), float(s)/k), (w, h), interpolation=cv2.INTER_LINEAR)
@@ -69,10 +73,10 @@ GOKX = [1000., 0.]                                       # hedefin x=0'ına gele
 def gokdoku(h, w, y0, y1, kat=4, x0=0.):
     """gerçek levhanın göğü (x 722..1945, y 722..1068). y0..y1: göğün hedefteki dikey aralığı (px); x0: kesitin sol kenarı (birim)"""
     from motor import levha
-    q = [c for c in levha('levha').d if c[0] == 2][0]; k, ox, oy, A = q[0], q[1], q[2], q[3]; a = np.ascontiguousarray(A[int((722-oy)*k):int((1068-oy)*k), int((722-ox)*k):int((1945-ox)*k)]); ol = GOKX[1] or (y1-y0)/kat/346.; n = 2*a.shape[1]
+    q = [c for c in levha('levha').d if c[0] == (4 if (GOKX[1] or 1)*4 > 0 and kat/2 > 1.2*(1/(GOKX[1] or 1)) else 2)][0]; k, ox, oy, A = q[0], q[1], q[2], q[3]; a = np.ascontiguousarray(A[int((722-oy)*k):int((1068-oy)*k), int((722-ox)*k):int((1945-ox)*k)]); ol = GOKX[1] or (y1-y0)/kat/346.; n = 2*a.shape[1]
     if ol*kat/k < .7: f = ol*kat/k; a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA); k = k*f; n = 2*a.shape[1]
     X = ((np.arange(w, dtype=np.float64)/kat+x0)/ol+GOKX[0]-722)*k; X = np.mod(X, n); X = np.where(X >= n/2, n-1-X, X); Y = (346+(np.arange(h, dtype=np.float64)-y1)/kat/ol)*k; return cv2.remap(a, *np.meshgrid(X.astype(f32), np.clip(Y, 0, a.shape[0]-1).astype(f32)), cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(f32)/255
-def mine(L4, E2, B, zemin='yesil', tohum=1, kat=4, gok=(0, None), kor=None, leke=None, xy0=0.):
+def mine(L4, E2, B, zemin='yesil', tohum=1, kat=4, gok=(0, None), kor=None, leke=None, xy0=0., hale_=()):
     """kor: [(x,y,r,güç)] 1x birimde yangın ışığı. leke: [(x,y,rx,ry,[b,g,r])] yumuşak renk çarpanı (ışık alan yer, karanlık köşe)"""
     h, w = L4.shape; k = kat/4.; d0 = 1-L4.astype(f32)/255; d0 = temizle(d0, k); y0_ = bl(d0, 1.1*k); d = np.maximum(yum(y0_, .30, .74), np.clip(d0*1.1-.35, 0, 1)*.75); di = yum(y0_, .46, .84)      # di: altın için inceltilmiş çizgi
     uz = cv2.distanceTransform((d < .5).astype(np.uint8), cv2.DIST_L2, 5); ic = cv2.distanceTransform((d > .5).astype(np.uint8), cv2.DIST_L2, 5); kl = cv2.dilate(ic, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*int(9*k)+1,)*2)); kalin = yum(ic, 7.0*k, 11.0*k); kalin = np.maximum(kalin, bl(kalin, 1.5*k)); siyah = yum(bl(kl, 1.6*k), 5.2*k, 7.4*k); y = np.clip(kbl(d, 13*k)*1.5, 0, 1)
@@ -81,7 +85,7 @@ def mine(L4, E2, B, zemin='yesil', tohum=1, kat=4, gok=(0, None), kor=None, leke
     fi = lambda yuk: FI.setdefault(yuk, firca(d, k, V, tohum=tohum+5, yukari=yuk)); aci = cv2.resize(.5*np.arctan2(bl(2*V[0]*V[1], 26*k), bl(V[0]**2-V[1]**2, 26*k)), (w, h), interpolation=cv2.INTER_NEAREST)
     ub = bl(np.minimum(uz, 26*k), 2.2*k); gx, gy_ = cv2.Sobel(ub, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(ub, cv2.CV_32F, 0, 1, ksize=3)/8; isik = np.clip(gx*.62+gy_*.78, -1, 1)      # boş yüzün sol üst kenarı ışık alır
     for i, b in enumerate(B): S.setdefault(b['sinif'], []).append(i+1)
-    S.setdefault(zemin, []).append(0); fm = np.isin(E2, [i+1 for i, b in enumerate(B) if b['sinif'] in FIG]); fm = cv2.resize(fm.astype(f32), (w, h), interpolation=cv2.INTER_LINEAR); hale = np.clip(bl(cv2.dilate(fm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*int(5*k)+1,)*2)), 3.*k)*1.15, 0, 1)      # figürün çevresindeki siyah zemin
+    S.setdefault(zemin, []).append(0); fm = np.isin(E2, [i+1 for i, b in enumerate(B) if b['sinif'] in FIG or b['sinif'] in hale_]); fm = cv2.resize(fm.astype(f32), (w, h), interpolation=cv2.INTER_LINEAR); hale = np.clip(bl(cv2.dilate(fm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*int(5*k)+1,)*2)), 3.*k)*1.15, 0, 1)      # figürün çevresindeki siyah zemin
     ISI = np.zeros((h, w), f32)
     if kor:
         Y, X = np.mgrid[0:h:8, 0:w:8].astype(f32)/kat; q = np.zeros_like(X)
@@ -137,7 +141,7 @@ def mine(L4, E2, B, zemin='yesil', tohum=1, kat=4, gok=(0, None), kor=None, leke
         O = O*cv2.resize(q, (w, h), interpolation=cv2.INTER_LINEAR)
     kb = np.clip(bl(AL, 1.5*k)+bl(BE, 2.4*k)*.9, 0, 1); ex = cv2.Sobel(kb, cv2.CV_32F, 1, 0, ksize=3); ey = cv2.Sobel(kb, cv2.CV_32F, 0, 1, ksize=3); O = O*(1+np.clip((ex*.55+ey*.85)*.050, -.055, .055)[..., None])      # kabarıklık: ışık soldan yukarıdan
     if kor: q = ISI[..., None]; L = np.clip((O @ R(.114, .587, .299))[..., None]*1.25, 0, 1); O = O*(1+q*lerp(R(-.05, .04, .20), R(-.34, -.15, .02), L))
-    r = np.random.default_rng(tohum+3); n = int(h*w/(2900*kat*kat)); px, py, u = r.integers(0, w, n), r.integers(0, h, n), r.random((n, 2)); O = np.ascontiguousarray(O)      # toz, delik, çizik
+    r = np.random.default_rng(tohum+3+1000*BANT.get('no', 0)); n = int(h*w/(2900*kat*kat)); px, py, u = r.integers(0, w, n), r.integers(0, h, n), r.random((n, 2)); O = np.ascontiguousarray(O)      # toz, delik, çizik
     for a, c, (p, q) in zip(px, py, u): cv2.circle(O, (int(a), int(c)), 1 if p < .72 else 2 if p < .96 else 3, (.55, .68, .78) if q < .45 else (.80, .80, .82) if q < .80 else (.10, .08, .09), -1, cv2.LINE_AA)
     for _ in range(max(1, n//60)): a, c, t, l = r.integers(0, w), r.integers(0, h), r.uniform(0, 3.14), r.uniform(18, 90)*k; q = O[max(0, int(c-l)):int(c+l), max(0, int(a-l)):int(a+l)]; e = np.zeros(q.shape[:2], f32); v = np.linspace(-.5, .5, 9); eg = r.normal(0, .06)*l; P = np.stack([l+v*l*np.cos(t)-eg*np.cos(v*3)*np.sin(t), l+v*l*np.sin(t)+eg*np.cos(v*3)*np.cos(t)], 1); cv2.polylines(e, [np.round(P*8).astype(np.int32)], False, 1., 1, cv2.LINE_AA, 3); q += (e*.10)[..., None]
     return (np.clip(O, 0, 1)*255+.5).astype(np.uint8)
@@ -151,12 +155,25 @@ def gecis(O, L, E, B, a, G, kat=4, x0=0, y0=0):
         r = kat//2; pay = 20; X0, Y0, X1, Y1 = max(0, xs.min()-pay)*r, max(0, ys.min()-pay)*r, min(E.shape[1], xs.max()+pay)*r, min(E.shape[0], ys.max()+pay)*r; e = E[Y0//r:Y1//r, X0//r:X1//r]; B2 = [dict(b, sinif=g['sinif']) if j == i else b for j, b in enumerate(B)]; kay = lambda q: [(v[0]-X0/kat, v[1]-Y0/kat, *v[2:]) for v in q] if q else None
         Q = mine(L[Y0:Y1, X0:X1], e, B2, a['zemin'], kat=kat, gok=(a['gok'][0]-Y0/kat, (a['gok'][1] or h/kat)-Y0/kat), kor=kay(a['kor']), leke=kay(a['leke']), xy0=x0+X0/kat); yy_, xx_ = np.mgrid[Y0:Y1, X0:X1].astype(f32)/kat; p, q = np.array(g['a'], f32), np.array(g['b'], f32); d = q-p; u = yum(((xx_+x0-p[0])*d[0]+(yy_+y0-p[1])*d[1])/(d@d)+gurultu(Y1-Y0, X1-X0, 9*kat, 3)*.09, 0, 1); m = np.clip(bl(cv2.resize((e == i+1).astype(f32), (X1-X0, Y1-Y0), interpolation=cv2.INTER_LINEAR), 1.2*kat/4), 0, 1); m = (m*(1-u))[..., None]; O[Y0:Y1, X0:X1] = (O[Y0:Y1, X0:X1]*(1-m)+Q*m+.5).astype(np.uint8)
     return O
+def mine_bant(L, E, B, a, kat=4, boy=1300, pay=200, dikis=28):
+    """bellek için yatay bantlarla: 5680 satırlık levha 5 GB yerine 1.7 GB"""
+    h, w = L.shape; n = max(1, int(np.ceil(h/boy)))
+    if n == 1: return mine(L, E, B, kat=kat, **a)
+    O = np.zeros((h, w, 3), np.uint8); kes_ = [int(round(h*i/n))//4*4 for i in range(n+1)]; kes_[-1] = h
+    for i in range(n):
+        y0, y1 = max(0, kes_[i]-pay), min(h, kes_[i+1]+pay); u = y0/kat; kay = lambda q: [(v[0], v[1]-u, *v[2:]) for v in q] if q else None; BANT.update(boy=(y1-y0, w), H=h, y0=y0, no=i); Q = mine(L[y0:y1], E[y0//(kat//2):(y1+kat//2-1)//(kat//2)], B, **dict(a, kat=kat, gok=(a['gok'][0]-u, (a['gok'][1] or h/kat)-u), kor=kay(a['kor']), leke=kay(a['leke']))); BANT.clear(); s = kes_[i]; e = kes_[i+1]
+        if i: k = np.clip((np.arange(-dikis//2, dikis//2)+dikis/2+.5)/dikis, 0, 1)[:, None, None]; O[s-dikis//2:s+dikis//2] = (O[s-dikis//2:s+dikis//2]*(1-k)+Q[s-dikis//2-y0:s+dikis//2-y0]*k+.5).astype(np.uint8); O[s+dikis//2:min(h, e+dikis//2)] = Q[s+dikis//2-y0:min(h, e+dikis//2)-y0]
+        else: O[:min(h, e+dikis//2)] = Q[:min(h, e+dikis//2)]
+        del Q; print(f'  bant {i+1}/{n}', flush=True)
+    return O
 def boya_(ad, hizli=False, kutu=None, kayit=True):
-    L, B = cizgi4(ad), bolge(ad); E = etiketle(ad, B, L); h, w = L.shape; a = ayar(ad); G = a.get('gecis'); GOKX[:] = a.get('gokx', [1000., 0.]); a = dict(gok=tuple(a.get('gok', (0, None))), kor=a.get('kor'), leke=a.get('leke'), zemin=a.get('zemin', 'yesil'))
+    a = ayar(ad); L, B = cizgi4(a.get('cizgi', ad)), bolge(ad); G = a.get('gecis')
+    if a.get('kenar'): x = int(a['kenar']*4); L = L.copy(); n = L.shape[1]-x; L[:, x:] = L[:, x-n:x][:, ::-1]      # sağ kenarda kalan çerçeve çizgisi
+    E = etiketle(ad, B, L); h, w = L.shape; GOKX[:] = a.get('gokx', [1000., 0.]); a = dict(gok=tuple(a.get('gok', (0, None))), kor=a.get('kor'), leke=a.get('leke'), zemin=a.get('zemin', 'yesil'), hale_=tuple(a.get('hale', ())))
     if kutu:
-        x0, y0, x1, y1 = [int(v) for v in kutu]; p = 24; X0, Y0, X1, Y1 = max(0, x0-p), max(0, y0-p), min(w//4, x1+p), min(h//4, y1+p); kr, lk = [[(q[0]-X0, q[1]-Y0, *q[2:]) for q in a[z]] if a[z] else None for z in ('kor', 'leke')]; b = dict(gok=(a['gok'][0]-Y0, (a['gok'][1] or h/4)-Y0), kor=kr, leke=lk, zemin=a['zemin']); l, e = L[Y0*4:Y1*4, X0*4:X1*4], E[Y0*2:Y1*2, X0*2:X1*2]; O = gecis(mine(l, e, B, xy0=X0, **b), l, e, B, b, G, 4, X0, Y0); O = O[(y0-Y0)*4:(y1-Y0)*4, (x0-X0)*4:(x1-X0)*4]; o = f'{VERI}/sb/kz_{ad}.jpg'; cv2.imwrite(o, O, [1, 92]); print(o, O.shape); return O
+        x0, y0, x1, y1 = [int(v) for v in kutu]; p = 24; X0, Y0, X1, Y1 = max(0, x0-p), max(0, y0-p), min(w//4, x1+p), min(h//4, y1+p); kr, lk = [[(q[0]-X0, q[1]-Y0, *q[2:]) for q in a[z]] if a[z] else None for z in ('kor', 'leke')]; b = dict(gok=(a['gok'][0]-Y0, (a['gok'][1] or h/4)-Y0), kor=kr, leke=lk, zemin=a['zemin'], hale_=a['hale_']); l, e = L[Y0*4:Y1*4, X0*4:X1*4], E[Y0*2:Y1*2, X0*2:X1*2]; O = gecis(mine(l, e, B, xy0=X0, **b), l, e, B, b, G, 4, X0, Y0); O = O[(y0-Y0)*4:(y1-Y0)*4, (x0-X0)*4:(x1-X0)*4]; o = f'{VERI}/sb/kz_{ad}.jpg'; cv2.imwrite(o, O, [1, 92]); print(o, O.shape); return O
     if hizli: L2 = cv2.resize(L, (w//2, h//2), interpolation=cv2.INTER_AREA); e = cv2.resize(E.astype(np.int16), (w//4, h//4), interpolation=cv2.INTER_NEAREST); O = gecis(mine(L2, e, B, kat=2, **a), L2, e, B, a, G, 2); o = f'{VERI}/sb/hz_{ad}.jpg'; cv2.imwrite(o, O, [1, 90]); print(o, O.shape); return O
-    O = gecis(mine(L, E, B, **a), L, E, B, a, G, 4)
+    O = gecis(mine_bant(L, E, B, a), L, E, B, a, G, 4)
     if kayit: cv2.imwrite(f'{TAHTA}/{ad}_mine.png', O, [cv2.IMWRITE_PNG_COMPRESSION, 1]); np.save(f'{TAHTA}/{ad}_etiket.npy', E.astype(np.int16)); print(ad, O.shape, len(B), 'bölge'); by.piramit(ad, O)
     return O
 if __name__ == '__main__':

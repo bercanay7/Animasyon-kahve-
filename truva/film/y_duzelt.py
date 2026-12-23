@@ -57,3 +57,30 @@ ORTAK = [
  # yılan 2: ikinci oğulun omuzu
  ('sil', [(152, 742), (168, 742), (178, 748), (170, 754), (166, 768), (168, 786), (178, 798), (192, 802), (190, 818), (176, 814), (158, 800), (150, 782), (149, 762)], .3), ('ciz', [(148, 750), (160, 748), (172, 749)], 1.8), ('ciz', [(154, 756), (160, 768), (161, 782)], 1.0), ('ciz', [(150, 779), (160, 786), (168, 797), (180, 806)], 1.4), ('ciz', [(184, 815), (174, 821), (160, 819)], 1.6), ('ciz', [(164, 756), (163, 770), (166, 786), (174, 797)], 1.5), ('ciz', [(170, 756), (178, 762), (184, 772)], .8), ('ciz', [(168, 772), (178, 780), (186, 790)], .8),
 ]
+# ---------------------------------------------------------------- yaprak: çalı ve ağaç taramasını baskının diliyle üretir
+def yaprak(L, cok, boy=9., tohum=1):
+    """çokgeni iç içe yay kümeleriyle doldurur (yaprak öbekleri); üst üste binen öbekler öndekini saklar"""
+    P = np.asarray(cok, np.float64); r = np.random.default_rng(tohum); h, w = L.shape; x0, y0 = P.min(0); x1, y1 = P.max(0); q = np.float32(P)
+    y = y0+boy*.2; sira = 0
+    while y < y1+boy*.6:
+        x = x0+(sira % 2)*boy*.55+r.uniform(-boy*.3, boy*.3)
+        while x < x1+boy*.4:
+            a, b = x+r.uniform(-.22, .22)*boy, y+r.uniform(-.24, .24)*boy; s = boy*r.uniform(.72, 1.22)
+            if cv2.pointPolygonTest(q, (float(a), float(b)), False) >= 0:
+                t = np.linspace(np.pi*1.06, np.pi*1.94, 9); e = r.uniform(-.35, .35); c, n = np.cos(e), np.sin(e); f = lambda g, dy: np.stack([a+(np.cos(t)*s*.62*g)*c-(np.sin(t)*s*.55*g+dy)*n, b+(np.cos(t)*s*.62*g)*n+(np.sin(t)*s*.55*g+dy)*c], 1); D = f(1., 0); m = _m(np.vstack([D, [[a+s*.5, b+s*.42], [a-s*.5, b+s*.42]]]), h, w, .25)
+                if m: k, u, v = m; L[u, v] = L[u, v]*(1-k)+255*k
+                _ciz(L, D, [.5, 1.35, 1.5, .8])
+                for j in range(int(r.integers(1, 4))): g = .74-.24*j; i0 = int(r.integers(0, 3)); K = f(g, s*.10*(j+1))[i0:9-int(r.integers(0, 3))]; _ciz(L, K, r.uniform(.6, 1.1))
+                if r.random() < .5: _ciz(L, [(a-s*.2, b+s*.1), (a-s*.05, b+s*.38)], .9)
+            x += boy*r.uniform(.84, 1.16)
+        y += boy*.52; sira += 1
+_d0 = duzelt
+def duzelt(L4, islem):
+    """'yaprak' işlemi eklenmiş duzelt: ('yaprak', cokgen, boy, tohum)"""
+    L = L4; g = []
+    for q in islem:
+        if q[0] == 'yaprak':
+            if g: L = _d0(L, g); g = []
+            L = L.astype(f32).copy(); yaprak(L, *q[1:]); L = np.clip(L, 0, 255).astype(np.uint8)
+        else: g.append(q)
+    return _d0(L, g) if g else L

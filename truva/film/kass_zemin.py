@@ -79,6 +79,7 @@ def ciz():
     izin1 = cv2.resize(m2.astype(np.uint8), (K.W1, K.H1), interpolation=cv2.INTER_NEAREST) > 0
     for a, b_ in (((655, 556), (604, 640)), ((667, 558), (640, 690)), ((680, 560), (682, 700)), ((694, 562), (724, 704)), ((640, 555), (574, 616))): firca(C.L, [a, ((a[0]+b_[0])/2+2, (a[1]+b_[1])/2), b_], [.5, .8, .5], (.3, .1), n=50)      # sokağın kaçan çizgileri
     for y in (566, 577, 590, 605, 622, 641, 662): q = (y-556)/110; a = 640-60*q; b_ = 700+52*q; [firca(C.L, [(x, y+r.uniform(-1, 1)), (x+6, y+1.4), (x+13*r.uniform(.7, 1.2), y+.4)], .7, (.3, .1), n=16) for x in np.arange(a, b_, 21+q*12)+r.uniform(-4, 4, len(np.arange(a, b_, 21+q*12)))]
+    C.bolge('z_sokak', 'yesil', [(636, 552), (684, 558), (708, 561), (768, 572), (768, 640), (752, 700), (640, 660), (560, 640), (600, 600)], m2, ton=[1.22, 1.28, 1.34])
     # ---- basamak basamak kırık sur: sol ve sağ
     SOL = [(531, 452), (546, 452), (546, 471), (560, 471), (560, 490), (571, 490), (571, 510), (587, 510), (587, 530), (598, 530), (598, 551), (613, 551), (613, 572), (622, 572), (622, 592), (634, 592), (634, 628), (600, 634), (560, 628), (531, 616)]
     SAG = [(772, 520), (760, 520), (760, 541), (748, 541), (748, 562), (738, 562), (738, 584), (724, 584), (724, 606), (712, 606), (712, 628), (700, 628), (700, 650), (690, 650), (690, 684), (730, 700), (772, 716)]
@@ -92,33 +93,33 @@ def ciz():
     C.bolge('z_sag_duvar', 'tugla', [(764, 588), (782, 588), (782, 806), (764, 800)], m2); firca(C.L, [(767, 716), (768, 760), (767, 804)], 2.6, (.9, .9)); [firca(C.L, [(769, y), (776, y-1.6), (783, y-3.)], 1.5, (.8, .5), n=14) for y in np.arange(722, 804, 6.4)]
     # ---- toprak
     top = m2.copy()
-    for i in range(len(B0), len(C.B)): top &= C.E != i+1
-    C.E[top] = 0; zt = [i+1 for i, b in enumerate(B0) if b['sinif'] == 'yesil']; gor = cv2.resize(((np.isin(E0, zt+[0])) & ~m2).astype(np.uint8), (K.W1, K.H1), interpolation=cv2.INTER_NEAREST).astype(f32); a, b_ = doldur_yon(L0, gor); th = .5*np.arctan2(b_, a); iz = cv2.erode(cv2.resize(top.astype(np.uint8), (K.W1, K.H1), interpolation=cv2.INTER_NEAREST), np.ones((3, 3), np.uint8)); iz[:640, 500:] = 0; n1 = K.gur('z', 42., 77)
+    for i in range(len(B0), len(C.B)): top &= (C.E != i+1) | (C.B[i]['ad'] == 'z_sokak')
+    C.E[top & (C.E != [i+1 for i, b in enumerate(C.B) if b['ad'] == 'z_sokak'][0])] = 0; zt = [i+1 for i, b in enumerate(B0) if b['sinif'] == 'yesil']; gor = cv2.resize(((np.isin(E0, zt+[0])) & ~m2).astype(np.uint8), (K.W1, K.H1), interpolation=cv2.INTER_NEAREST).astype(f32); a, b_ = doldur_yon(L0, gor); th = .5*np.arctan2(b_, a); iz = cv2.erode(cv2.resize(top.astype(np.uint8), (K.W1, K.H1), interpolation=cv2.INTER_NEAREST), np.ones((3, 3), np.uint8)); iz[:640, 500:] = 0; n1 = K.gur('z', 42., 77)
     SIRT = [[(0, 668), (60, 650), (130, 646), (220, 662), (300, 690), (372, 716)], [(0, 770), (80, 748), (170, 742), (260, 756), (350, 790)], [(0, 856), (70, 838), (160, 834), (250, 846), (330, 872)], [(130, 930), (230, 902), (340, 900), (430, 926), (520, 960)], [(150, 1020), (250, 992), (350, 990), (440, 1014), (520, 1052)], [(0, 1050), (60, 1030), (130, 1030), (210, 1052)], [(0, 1130), (70, 1108), (150, 1106), (230, 1128)], [(200, 1130), (300, 1096), (400, 1094), (500, 1122), (560, 1150)], [(180, 1240), (290, 1206), (400, 1204), (500, 1226)], [(0, 1230), (70, 1208), (150, 1208), (230, 1226)], [(0, 1330), (90, 1312), (190, 1312), (320, 1330)],
             [(470, 700), (540, 688), (620, 700), (700, 730), (770, 770)], [(450, 800), (530, 780), (620, 784), (700, 812), (760, 850)], [(470, 890), (550, 870), (630, 880), (700, 912)], [(560, 960), (620, 950), (690, 972)], [(440, 1040), (520, 1026), (600, 1040), (660, 1070)], [(690, 1080), (760, 1056), (840, 1050), (930, 1064), (1055, 1100)], [(690, 1160), (780, 1132), (870, 1130), (960, 1150), (1055, 1180)], [(690, 1250), (770, 1226), (860, 1230), (960, 1252), (1055, 1246)], [(540, 1330), (640, 1306), (760, 1302), (880, 1322), (1055, 1312)], [(540, 1396), (660, 1380), (800, 1384), (960, 1400), (1055, 1392)], [(880, 990), (950, 984), (1055, 1010)]]
     ic1 = lambda q: 0 <= int(q[1]) < K.H1 and 0 <= int(q[0]) < K.W1 and iz[int(q[1]), int(q[0])] > 0; n2 = K.gur('zc', 17., 78); n3_ = K.gur('zd', 60., 79)
     def parcali(e, w, esik, uc=(.12, .12)):      # eğriyi maskede ve gürültüyle kesik kesik çizer
-        u = np.array([ic1(q) and n2[int(q[1]), int(q[0])]+.6*n3_[int(q[1]), int(q[0])] > esik for q in e]); s0 = None
+        u = np.array([ic1(q) and .55*n2[int(q[1]), int(q[0])]+.8*n3_[int(q[1]), int(q[0])] > esik for q in e]); s0 = None
         for i in range(len(e)+1):
             if i < len(e) and u[i]: s0 = i if s0 is None else s0; continue
             if s0 is not None and i-s0 > 12: q = e[s0:i]; firca(C.L, np.vstack([q[::max(1, len(q)//9)], q[-1:]]), [w*.6, w, w*.6], uc, n=max(40, len(q)))
             s0 = None
     for j_, S in enumerate(SIRT):      # sırt çizgisi, altında ona koşut ince çizgiler
-        e = K.egri(np.array(S, float), 260); parcali(e, 1.55, -1.1, (.1, .1)); d = 0.
-        for k_ in range(int(r.integers(5, 9))): d += r.uniform(4.2, 6.4)+k_*.5; h_ = np.linspace(-1, 1, len(e)); f = e+np.stack([0*h_, d*(1-.16*h_*h_)+.7*np.sin(np.linspace(0, 9, len(e))+k_+j_)], 1); parcali(f, .82, -.25+.16*k_)
+        e = K.egri(np.array(S, float), 260); parcali(e, 1.35, -1.6, (.1, .1)); d = 0.
+        for k_ in range(int(r.integers(5, 9))): d += r.uniform(4.2, 6.4)+k_*.5; h_ = np.linspace(-1, 1, len(e)); f = e+np.stack([0*h_, d*(1-.16*h_*h_)+.7*np.sin(np.linspace(0, 9, len(e))+k_+j_)], 1); parcali(f, 1.16*(1-.03*k_), -1.05+.21*k_)
         for i in range(6, len(e)-6, 5):      # sırtın hemen altında seyrek, yatık tarama
             if n2[int(np.clip(e[i][1], 0, K.H1-1)), int(np.clip(e[i][0], 0, K.W1-1))] < .35 or not ic1(e[i]): continue
-            t = e[i+5]-e[i-5]; t /= max(1e-6, np.hypot(*t)); z = e[i]+t*r.uniform(5, 9)+np.array([0, r.uniform(5, 10)]); ic1(z) and firca(C.L, [e[i]+(0, .8), (e[i]+z)/2+(-.6, .8), z], .8, (.7, .12), n=20)
+            t = e[i+5]-e[i-5]; t /= max(1e-6, np.hypot(*t)); z = e[i]+t*r.uniform(5, 9)+np.array([0, r.uniform(5, 10)]); ic1(z) and firca(C.L, [e[i]+(0, .8), (e[i]+z)/2+(-.6, .8), z], 1.05, (.7, .12), n=20)
     say = 0
     def ot(x, y, s_, n=7):      # çimen öbeği
-        for i in range(n): a_ = (i-(n-1)/2)/(n/2)*1.05+r.normal(0, .08); l = s_*(1.15-.35*abs(a_))*r.uniform(.8, 1.15); firca(C.L, [(x+(i-(n-1)/2)*.7, y), (x+(i-(n-1)/2)*.7+np.sin(a_*.5)*l*.55, y-l*.6), (x+(i-(n-1)/2)*.7+np.sin(a_*1.25)*l, y-np.cos(a_*1.1)*l)], [1.1, 1.0, .5], (.9, .1), n=24)
+        for i in range(n): a_ = (i-(n-1)/2)/(n/2)*1.05+r.normal(0, .08); l = s_*(1.15-.35*abs(a_))*r.uniform(.8, 1.15); firca(C.L, [(x+(i-(n-1)/2)*.7, y), (x+(i-(n-1)/2)*.7+np.sin(a_*.5)*l*.55, y-l*.6), (x+(i-(n-1)/2)*.7+np.sin(a_*1.25)*l, y-np.cos(a_*1.1)*l)], [1.25, 1.2, .7], (.9, .1), n=24)
     def cicek(x, y, s_, yn=1):      # levhadaki gibi altın dal, mavi çiçek
-        dal = [(x, y), (x+1.5*yn*s_, y-8*s_), (x-1.*yn*s_, y-17*s_), (x+3*yn*s_, y-25*s_)]; firca(C.L, dal, [1.3*s_, 1.1*s_, .9*s_], (.9, .6), n=50)
-        for h_, d_ in ((6, 1), (12, -1), (17, 1)): bx, by = x+(.8 if h_ < 10 else 0)*yn*s_, y-h_*s_; firca(C.L, [(bx, by), (bx+5*d_*yn*s_, by-3.4*s_), (bx+9*d_*yn*s_, by-1.4*s_), (bx+8*d_*yn*s_, by+1.8*s_), (bx+5.6*d_*yn*s_, by+.4*s_)], [1.0*s_, 1.0*s_, .8*s_], (.8, .5), n=40)
-        cx, cy, R_ = x+3.4*yn*s_, y-29.5*s_, 4.*s_; Pt = [(cx+R_*(1+.34*np.cos(4*t_))*np.cos(t_), cy+R_*(1+.34*np.cos(4*t_))*np.sin(t_)) for t_ in np.linspace(0, 2*np.pi, 33)[:-1]+.35]; C.sil(Pt); C.bolge('z_cicek', 'lacivert', Pt, None, altin=.2); C.cevre(Pt, 1.0, titre=.1); Pg = [(cx+1.2*s_*np.cos(t_), cy+1.2*s_*np.sin(t_)) for t_ in np.linspace(0, 2*np.pi, 13)[:-1]]; C.bolge('z_cicek_g', 'altin', Pg, None)
-        ot(x, y+.5, 7*s_, 6); 
+        dal = [(x, y), (x+1.5*yn*s_, y-8*s_), (x-1.*yn*s_, y-17*s_), (x+3*yn*s_, y-25*s_)]; firca(C.L, dal, [1.25*s_**.4, 1.15*s_**.4, 1.05*s_**.4], (.9, .6), n=60)
+        for h_, d_ in ((6, 1), (12, -1), (17, 1)): bx, by = x+(.8 if h_ < 10 else 0)*yn*s_, y-h_*s_; firca(C.L, [(bx, by), (bx+5*d_*yn*s_, by-3.4*s_), (bx+9*d_*yn*s_, by-1.4*s_), (bx+8*d_*yn*s_, by+1.8*s_), (bx+5.6*d_*yn*s_, by+.4*s_)], [1.05*s_**.4, 1.05*s_**.4, .95*s_**.4], (.8, .5), n=50)
+        cx, cy, R_ = x+3.4*yn*s_, y-29.5*s_, 4.*s_; Pt = [(cx+R_*(1+.34*np.cos(4*t_))*np.cos(t_), cy+R_*(1+.34*np.cos(4*t_))*np.sin(t_)) for t_ in np.linspace(0, 2*np.pi, 33)[:-1]+.35]; C.sil(Pt); C.bolge('z_cicek', 'lacivert', Pt, None, altin=.2); C.cevre(Pt, .95, titre=.05); Pg = [(cx+1.2*s_*np.cos(t_), cy+1.2*s_*np.sin(t_)) for t_ in np.linspace(0, 2*np.pi, 13)[:-1]]; C.bolge('z_cicek_g', 'altin', Pg, None)
+        [firca(C.L, [(x, y), (x+d_*4*s_, y-5*s_), (x+d_*9*s_, y-5.6*s_), (x+d_*11.5*s_, y-2.4*s_)], [1.0*s_**.5, .9*s_**.5, .6*s_**.5], (.8, .4), n=36) for d_ in (-1, 1)]; ot(x, y+.5, 6.4*s_, 6)
     for x, y, q_ in ((40, 1090, 11), (150, 1180, 12), (262, 1150, 11), (350, 1060, 12), (420, 1180, 11), (470, 960, 10), (590, 900, 10), (640, 1010, 10), (110, 980, 10), (200, 720, 9), (90, 820, 9), (300, 800, 9), (780, 1110, 11), (900, 1090, 11), (1010, 1150, 12), (860, 1290, 12), (980, 1270, 11), (760, 1360, 12), (610, 1380, 11), (330, 1290, 12), (60, 1290, 12), (520, 830, 9), (690, 860, 9)): ic1((x, y)) and ic1((x-6, y-8)) and ic1((x+6, y-8)) and ot(x, y, q_, int(r.integers(6, 9)))
-    for x, y, q_, yn in ((235, 1300, 1.05, 1), (118, 1270, .95, -1), (372, 1240, 1., 1), (840, 1350, 1.05, -1), (930, 1220, .95, 1), (300, 1010, .85, -1), (560, 1010, .8, 1), (1010, 1330, 1.05, 1), (760, 1180, .85, 1)): ic1((x, y)) and ic1((x, y-30)) and cicek(x, y, q_, yn)
+    for x, y, q_, yn in ((226, 1300, 1.9, 1), (112, 1262, 1.7, -1), (392, 1262, 1.8, 1), (872, 1372, 2.0, -1), (936, 1240, 1.7, 1), (318, 1040, 1.45, -1), (556, 1030, 1.35, 1), (1008, 1330, 1.9, 1), (764, 1200, 1.5, 1), (470, 1390, 1.7, -1), (170, 1060, 1.4, 1)): ic1((x, y)) and ic1((x, y-24*q_)) and cicek(x, y, q_, yn)
     for x, y, s in ((300, 1080, 1.), (420, 1130, .8), (236, 1210, .9), (120, 1180, .9), (560, 1000, .8), (610, 860, .9), (520, 820, .7), (880, 1180, 1.), (780, 1310, .9), (950, 1330, .8), (120, 760, .9), (260, 720, .7), (90, 1000, .8), (400, 1010, .8), (980, 1120, .8), (330, 1250, .9), (690, 1010, .7)):      # taşlar
         if not (0 <= int(y) < K.H1 and iz[int(y), int(x)]): continue
         t = np.linspace(0, 2*np.pi, 26); firca(C.L, np.stack([x+6.5*s*np.cos(t)*(1+.12*np.sin(3*t)), y+4.4*s*np.sin(t)], 1)[::2], 1.5*s, (1, 1), n=60); [firca(C.L, [(x-7*s, y+k_), (x-14*s, y+k_+.4), (x-r.uniform(18, 26)*s, y+k_)], .8*s, (.8, .1), n=16) for k_ in (1.2, 4.)]; firca(C.L, [(x-3*s, y-1.4*s), (x+.6*s, y-2.2*s), (x+3.4*s, y-.8*s)], .7*s, (.3, .2), n=12)

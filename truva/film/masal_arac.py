@@ -30,10 +30,15 @@ def egri(P, n=60, kapali=False):
 def ornekle(P, adim):
     """eşit aralıklı noktalar"""
     P = np.asarray(P, np.float64); L = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; n = max(2, int(L[-1]/adim)+1); s = np.linspace(0, L[-1], n); return np.stack([np.interp(s, L, P[:, 0]), np.interp(s, L, P[:, 1])], 1)
-def izle(ink, N, ceza=9., yum=2.5):
+def oturt(b, p, r=14):
+    """noktayı yakındaki en koyu çizgiye oturtur"""
+    x0, y0 = max(0, int(p[0]-r)), max(0, int(p[1]-r)); q = b[y0:int(p[1]+r)+1, x0:int(p[0]+r)+1]
+    if q.size == 0: return tuple(p)
+    yy, xx = np.mgrid[0:q.shape[0], 0:q.shape[1]]; d = np.hypot(xx+x0-p[0], yy+y0-p[1])/r; j = np.argmax(q-d*.45); y, x = divmod(int(j), q.shape[1]); return (x+x0, y+y0) if q[y, x] > .2 else tuple(p)
+def izle(ink, N, ceza=9., yum=2.5, oturma=14):
     """akıllı makas: N noktalarının arasında mürekkebin üstünden giden yol (ink pikseli)"""
     from skimage.graph import route_through_array
-    c = 1+ceza*(1-ink)**2; o = []
+    c = 1+ceza*(1-ink)**2; o = []; b_ = cv2.GaussianBlur(ink, (0, 0), 1.6); N = [oturt(b_, p, oturma) for p in N] if oturma else N
     for a, b in zip(N, N[1:]):
         x0, y0 = int(max(0, min(a[0], b[0])-40)), int(max(0, min(a[1], b[1])-40)); x1, y1 = int(min(ink.shape[1], max(a[0], b[0])+41)), int(min(ink.shape[0], max(a[1], b[1])+41)); k = lambda p: (int(np.clip(p[1]-y0, 0, y1-y0-1)), int(np.clip(p[0]-x0, 0, x1-x0-1)))
         y, _ = route_through_array(c[y0:y1, x0:x1], k(a), k(b), fully_connected=True, geometric=True); o += [(q[1]+x0, q[0]+y0) for q in (y if not o else y[1:])]
@@ -49,7 +54,7 @@ class Tuval:
     """en, boy: dünya birimi; k: birim başına piksel. Çizim 2 kat büyük tuvale yapılır, sonda küçültülür. t: çizilme sırası (elle verilen yerde)"""
     SS = 2
     def __init__(s, en, boy, k=1.5):
-        s.en, s.boy, s.k = en, boy, k; s.w, s.h = int(round(en*k)), int(round(boy*k)); s.q = np.zeros((s.h*s.SS, s.w*s.SS), np.uint8); s.t = np.full((s.h, s.w), -1, f32)
+        s.en, s.boy, s.k = en, boy, k; s.w, s.h = int(round(en*k)), int(round(boy*k)); s.q = np.zeros((s.h*s.SS, s.w*s.SS), np.uint8); s.t = np.full((s.h, s.w), -1, f32); s.o = None
     def cizgi(s, P, w=2., t=None, a=1., uc=(.25, .25), pay=.12, titre=0., tohum=0):
         """P: dünya noktaları; w: kalınlık (sayı ya da dizi, birim); t: None ya da (t0,t1); uc: uçta kalan kalınlık oranı"""
         P = np.asarray(P, np.float64)
@@ -75,6 +80,9 @@ class Tuval:
         z = s.k*s.SS; P = np.asarray(P)*z; x0, y0 = np.maximum(0, P.min(0).astype(int)-int(yum*z*3)-2); x1, y1 = P.max(0).astype(int)+int(yum*z*3)+3; x1, y1 = min(s.q.shape[1], x1), min(s.q.shape[0], y1)
         if x1 <= x0 or y1 <= y0: return s
         m = cokgen(y1-y0, x1-x0, P-(x0, y0), yum*z); s.q[y0:y1, x0:x1] = (s.q[y0:y1, x0:x1]*(1-m*oran)).astype(np.uint8); return s
+    def dolu(s, P, oran=1.):
+        """biçimin arkasını oynatırken de örten alan (ad_ort.png)"""
+        s.o = np.zeros((s.h, s.w), np.uint8) if s.o is None else s.o; cv2.fillPoly(s.o, [np.round(np.asarray(P)*s.k*8).astype(np.int32)], int(255*oran), cv2.LINE_AA, 3); return s
     def silmaske(s, m):                               # m: tuval pikselinde (k ölçeğinde) 0..1
         s.q = (s.q*(1-cv2.resize(m, (s.q.shape[1], s.q.shape[0]), interpolation=cv2.INTER_LINEAR))).astype(np.uint8); return s
     def koy(s, ink, x, y, sc, maske=None, ort=None, rot=0., a=1., ayna=False, t=None):
@@ -110,12 +118,12 @@ def renklendir(al, k=1.5, tohum=1, koyuluk=.42, isil=None):
     h, w = al.shape; d = cv2.GaussianBlur(al, (0, 0), 6*k); L = 1.04-koyuluk*sg(d, .42, .95)+.10*gurultu(h, w, 150*k, tohum, 3)
     if isil is not None: L = L*isil
     L = np.round(np.clip(L, .3, 1.12)*24)/24; r = cv2.resize(np.random.default_rng(tohum+5).normal(size=(h//int(220*k)+3, w//int(220*k)+3)).astype(f32), (w, h), interpolation=cv2.INTER_CUBIC)*.02; r = np.round(np.clip(r, -.05, .05)*60)/60; C = ALTIN*L[..., None]; C[..., 1] *= 1+r; return np.clip(C*255, 0, 255).astype(np.uint8)
-def kaydet(ad, tv, giris, cikis, x0=0., y0=0., mil=None, t=None, al=None, bilgi=None, kirp=True, kademe=28, **kw):
+def kaydet(ad, tv, giris, cikis, x0=0., y0=0., mil=None, t=None, al=None, bilgi=None, kirp=True, kademe=28, ort=None, **kw):
     """parca/ad.png + .json, VERI/masal/ad_t.npy (uint16). x0,y0: tuvalin sol üstünün masal dünyasındaki yeri; giris,cikis: tuval birimi"""
-    a = tv.al() if al is None else al; k = tv.k; t = varis(a, giris, cikis, k, elle=tv.t if (tv.t >= 0).any() else None) if t is None else t; X = Y = 0
-    if kirp: ys, xs = np.where(a > .04); p = 6; X, Y = max(0, xs.min()-p), max(0, ys.min()-p); a, t = a[Y:ys.max()+p, X:xs.max()+p], t[Y:ys.max()+p, X:xs.max()+p]
+    a = tv.al() if al is None else al; k = tv.k; ort = tv.o.astype(f32)/255 if ort is None and tv.o is not None else ort; t = varis(a, giris, cikis, k, elle=tv.t if (tv.t >= 0).any() else None) if t is None else t; X = Y = 0
+    if kirp: ys, xs = np.where(a > .04); p = 6; X, Y = max(0, xs.min()-p), max(0, ys.min()-p); a, t = a[Y:ys.max()+p, X:xs.max()+p], t[Y:ys.max()+p, X:xs.max()+p]; ort = None if ort is None else ort[Y:ys.max()+p, X:xs.max()+p]
     C = renklendir(a, k, **kw); q = np.round(a*kademe)/kademe; q[a < .035] = 0; C[q == 0] = (87, 184, 245); cv2.imwrite(PARCA+ad+'.png', np.dstack([C, (q*255+.5).astype(np.uint8)]), [cv2.IMWRITE_PNG_COMPRESSION, 9]); os.makedirs(MASAL, exist_ok=True); np.save(MASAL+ad+'_t.npy', np.clip(t*65535, 0, 65535).astype(np.uint16))
-    g = lambda p: None if p is None else [round(float(p[0]+x0), 1), round(float(p[1]+y0), 1)]; mil = mil or (tv.en/2, tv.boy/2); j = dict(olcek=k, x0=round(x0+X/k, 2), y0=round(y0+Y/k, 2), mil=g(mil), giris=g(giris if np.ndim(giris) == 1 else giris[0]), cikis=g(cikis if cikis is None or np.ndim(cikis) == 1 else cikis[0]), **(bilgi or {})); json.dump(j, open(PARCA+ad+'.json', 'w'), ensure_ascii=False); print(ad, q.shape[::-1], f"{os.path.getsize(PARCA+ad+'.png')/1e6:.1f} MB", j); return a, t
+    g = lambda p: None if p is None else [round(float(p[0]+x0), 1), round(float(p[1]+y0), 1)]; mil = mil or (tv.en/2, tv.boy/2); j = dict(olcek=k, x0=round(x0+X/k, 2), y0=round(y0+Y/k, 2), mil=g(mil), giris=g(giris if np.ndim(giris) == 1 else giris[0]), cikis=g(cikis if cikis is None or np.ndim(cikis) == 1 else cikis[0]), **(bilgi or {})); json.dump(j, open(PARCA+ad+'.json', 'w'), ensure_ascii=False); ort is None or cv2.imwrite(PARCA+ad+'_ort.png', (cv2.resize(ort.astype(f32), (max(2, a.shape[1]//3), max(2, a.shape[0]//3)), interpolation=cv2.INTER_AREA)*255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9]); print(ad, q.shape[::-1], f"{os.path.getsize(PARCA+ad+'.png')/1e6:.1f} MB", j); return a, t
 def bak(al, dosya, t=None, u=None, en=1600):
     """hızlı bakış: lacivert üstünde altın"""
     k = 1.; b = al if u is None else al*sg(u*1.02-t, -.004, .012); C = renklendir(b, 1.5).astype(f32)/255; z = np.zeros(b.shape+(3,), f32)+np.array((.17, .066, .040), f32); F = z*(1-b[..., None])+C*b[..., None]; s = en/F.shape[1]; F = cv2.resize(F, None, fx=s, fy=s, interpolation=cv2.INTER_AREA); g = cv2.GaussianBlur(np.clip(F-.5, 0, None), (0, 0), 7); cv2.imwrite(dosya, np.clip((F+g*.6)*255, 0, 255).astype(np.uint8), [1, 90])

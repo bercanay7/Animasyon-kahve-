@@ -66,10 +66,11 @@ def cicek_doku():
 def altin_renk(n1, n2, n3, u=.52):
     u = np.clip(u+.10*n1+.10*n2+.06*n3, 0, 1)[..., None]; return np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2)
 class Boya:
-    def __init__(s, L4, B, zemin='yesil', cicek=True, yuz=True):
+    def __init__(s, L4, B, zemin='yesil', cicek=True, yuz=True, etiket=None):
         s.L4, s.B, s.zemin, s.cicek, s.yuz = L4, B, zemin, cicek, yuz; import hashlib
         ozet = hashlib.md5((json.dumps([[b['cokgen'], b['sinif'], b.get('oyna'), b.get('kati')] for b in B])+str(L4[::97, ::89].tobytes()[:20000])).encode()).hexdigest()[:12]; p = f'{IS}/etk_{ozet}.npz'
-        if os.path.exists(p): z = np.load(p); s.ham2, s.etiket2, L = z['a'].astype(np.int32), z['b'].astype(np.int32), z['c'].astype(f32)/255
+        if etiket is not None: s.ham2 = s.etiket2 = etiket; L = None
+        elif os.path.exists(p): z = np.load(p); s.ham2, s.etiket2, L = z['a'].astype(np.int32), z['b'].astype(np.int32), z['c'].astype(f32)/255
         else: E, L = etiketle(B, L4); s.ham2 = E; s.etiket2 = disari(E, L, B); np.savez(p, a=E.astype(np.int16), b=s.etiket2.astype(np.int16), c=(L*255).astype(np.uint8))
         s.L2 = L
         d1 = 1-cv2.resize(L4, (GB, GH), interpolation=cv2.INTER_AREA).astype(f32)/255; s.yog = bula(d1, 3.4); s.yog2 = bula(d1, 1.7); s.ham1 = cv2.imread(f'{VERI}/tahta/156v.png', 0).astype(f32)/255
@@ -125,7 +126,9 @@ class Boya:
             c = np.asarray(cicek_doku()[y0*4:y1*4, x0*4:x1*4]).astype(f32)/255; yer = np.isin(E, [0]+[i+1 for i, b in enumerate(B) if b['sinif'] == 'yesil' and not b.get('ton')]).astype(f32); yer = np.clip((bula(cv2.resize(yer, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)-.5)*2.6+.5, 0, 1); a = (np.clip(c[..., 3], 0, 1)*yer)[..., None]; O = O*(1-a)+np.clip(c[..., :3], 0, 1)*a
         if s.yuz:
             import k_yuz; ad2i = {b['ad']: i+1 for i, b in enumerate(B)}; k_yuz.boya(O, x0, y0, lambda ad: np.clip((bula(cv2.resize((E == ad2i.get(ad, -1)).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)-.42)*3.2, 0, 1)*np.clip(1-bula(kenar, .8), 0, 1), [b['ad'] for b in B])
-        return bitir(O, x0, y0)
+        O = bitir(O, x0, y0); kr = [i+1 for i, b in enumerate(B) if b['sinif'] == 'kara']
+        if kr and np.isin(E, kr).any(): m = np.clip(bula(cv2.resize(np.isin(E, kr).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 2.)*2-1, 0, 1)[..., None]; O = O*(1-m)+R(.030, .024, .028)*m
+        return O
 def bitir(O, x0, y0):
     """fotoğraf düzeyi: siyah biraz kalkar, ince toz, hafif mercek yumuşaklığı"""
     h, w = O.shape[:2]; O = bula(O, .75); r = np.random.default_rng(77); n = 2600; px, py, pc, pk = r.uniform(0, GB, n), r.uniform(0, GH, n), r.random(n), r.random(n)

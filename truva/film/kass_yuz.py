@@ -41,6 +41,7 @@ def goz(f, x, y, en, rot=0., bx=0., by=0., acik=1., kas=1., maske=None, ak=(.93,
 # u: üç çeyrek yüz (yakın göz, uzak göz, burun ucu, ağız ortası) · o: önden (sol göz, sağ göz, burun, ağız) · y: yandan (göz, en, dönme; çizgiler elle)
 # bak: bakış (izleyiciye göre sağ +, aşağı +) · acik · kas · yas: kırışık 0..1 · en: göz büyüklüğü çarpanı
 Y = {
+ 'ks': dict(b=['ks_yuz'], u=((752.8, 1026.6), (771.2, 1031.6), (767.2, 1043.4), (761.4, 1049.)), bak=(-.15, .05)),
  'c1': dict(b=['c1_yuz'], u=((540.5, 851.2), (554.2, 859.2), (548.4, 867.2), (541.4, 869.8)), bak=(-.45, .25)),
  'c2': dict(b=['c2_yuz'], u=((617.3, 860.6), (633.2, 866.), (624.8, 874.8), (618.4, 879.3)), bak=(-.50, .20)),
  'c4': dict(b=['c4_yuz'], u=((513., 747.8), (532., 753.6), (523., 765.2), (514., 769.4)), bak=(-.15, .15)),
