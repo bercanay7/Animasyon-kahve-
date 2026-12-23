@@ -7,9 +7,12 @@ def sar(s, n=42):
     for i in range(1, len(w)): a, b = ' '.join(w[:i]), ' '.join(w[i:]); p = max(len(a), len(b))-(4 if a[-1] in ',;:' else 0)+(100 if max(len(a), len(b)) > n else 0); en = min(en or (1e9,), (p, a+'\n'+b))
     return en[1]
 def parca(k):
-    s = S[k]; q = [x for x in W if x['id'] == k]; w = s.split()
-    if max(map(len, sar(s).split('\n'))) <= 42: return [(C[k]['s'], C[k]['e'], s)]
-    en = min(range(2, len(w)-1), key=lambda i: abs(len(' '.join(w[:i]))-len(s)/2)-(18 if w[i-1][-1] in ',;:' else 0)); return [(C[k]['s'], q[en-1]['e'], ' '.join(w[:en])), (q[en]['s'], C[k]['e'], ' '.join(w[en:]))]
+    q = [x for x in W if x['id'] == k]; w = S[k].split()
+    def bol(i, j):   # kelime aralığı i..j; iki satıra sığana kadar virgülden ortaya yakın böl
+        s = ' '.join(w[i:j])
+        if max(map(len, sar(s).split('\n'))) <= 42: return [(C[k]['s'] if i == 0 else q[i]['s'], C[k]['e'] if j == len(w) else q[j-1]['e'], s)]
+        m = min(range(i+2, j-1), key=lambda n: abs(len(' '.join(w[i:n]))-len(s)/2)-(18 if w[n-1][-1] in ',;:' else 0)); return bol(i, m)+bol(m, j)
+    return bol(0, len(w))
 P = [p for k in K for p in parca(k)]; B = []; i = 0
 while i < len(P):                                     # çok kısa komşu cümleler tek blokta (arada ≤ .7 sn varsa)
     a, b, s = P[i]
