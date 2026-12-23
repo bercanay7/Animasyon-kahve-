@@ -30,5 +30,17 @@ Kullanıcı: "Bu sefer bir tarih videosu istiyorum; bir niş araştıralım." Mi
 - 0:30 tutması izlenme demek değil: Sisifos ~%61 ile en çok izlenen.
 - **Windsor:** ücretsiz plan tek hesap; Navitas hesaplarını kullanıcı elle çıkaracak (bağlantının değişiklik yetkisi kapalı, açtırılmadı).
 
+## Bütün ölçütler birlikte (kullanıcı: "yalnız düşüşe değil diğer istatistiklere de bak")
+Kaynak: `2026-11-17-kanal-ortalamasi.md`, `2026-12-05-kanal-cizgisi.md`, `2026-12-22-filozof-serisi-studio.md`. Tarihler ve yaşlar farklı; kaba okuma.
+| Ölçüt | Tarih videoları | Mit videoları | Okuma |
+|---|---|---|---|
+| 0:30 | Şarlken 76, Mary 76, Cumhuriyet 63, Medici 55 | Prometheus 71, Gılgamış 65, Sisifos 61 | tahtlı, rakipli tarih en iyi açılıyor |
+| TO (7. gün) | Mary 2,4 · Medici 1,7 · Cumhuriyet 1,5 | Gılgamış 3,2 · Narkissos 2,9 · Sisifos 2,2 | tarih daha az tıklanıyor |
+| Ortalama izleme | 34–43 | 38–49 | fark küçük |
+| Görüntüleme | Cumhuriyet ~1.400 (kanalın üçüncüsü; 29 Ekim ve Sisifos dalgası), Şarlken ~535, Mary 225, Medici 246 | Sisifos 27.657, Prometheus ~3.900 | tarih tek başına dalga getirmedi |
+| Abone / 1000 görüntüleme | 3–7 | 9–20 | tarih izleyicisi az abone oluyor |
+- Trafiğin çoğu ana sayfa (~%80), arama ~%3. Tıklama ana sayfada %3,5, önerilende %1,6.
+- **Sonuç:** Cem Sultan'da risk açılış değil tıklama. Kapak ve başlık senaryodan önce sınanır; geçmezse konu değişir.
+
 ## Kaynaklar
 en.wikipedia.org/wiki/Cem_Sultan · tr.wikipedia.org/wiki/Cem_Sultan · en.wikipedia.org/wiki/Pope_Innocent_VIII · karar.com (Hakan Erdem, Vâkıât yazıları) · acikbilim.yok.gov.tr/handle/20.500.12812/67588 · cwfn.uoguelph.ca (McDonald) · nybooks.com 2001/03/08 · en.wikipedia.org/wiki/The_Raft_of_the_Medusa · smithsonianmag.com 180986627. Bunlar tarama düzeyidir; seçilen konu birincil kaynaktan yeniden doğrulanır.
