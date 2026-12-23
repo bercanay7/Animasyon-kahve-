@@ -26,6 +26,7 @@ def kisi_yap(no, kaydet=True, k=4):
     t = time.time(); g = tel(V.G[no], duz=V.EK.get(no, {}).get('duz', ())); E = V.EK.get(no, {}); ekler = [np.array(p['cok'] if isinstance(p, dict) else p, f32) for p in E.get('tamam', [])]+[np.array(u, f32) for p in E.get('tamam', []) if isinstance(p, dict) for u in p['kaynak']]; w = pencere([g]+ekler+[np.array(p, f32) for p in E.get('kaynak', [])]+[donustur(C['cok'], {**C, 'mer': C.get('mer', tuple(np.mean(C['cok'], 0)))}) for C in E.get('kopya', [])]); x0, y0, x1, y1 = w; im = al2(*w, k); h, wd = im.shape[:2]; M = lambda q: maske(np.asarray(q, f32), x0, y0, wd, h, k)
     m = M(g); ic = M([(700, 700), (3869, 700), (3869, 4074), (700, 4074)]); m &= ic
     for q in E.get('cikar', []): m[M(tel(q)) > 0] = 0
+    for q in E.get('kirp_', []): m[M(puruzsuz(np.array(q, f32), 2.)) > 0] = 0
     sil = np.zeros_like(m)
     for q in E.get('sil', []): sil |= M(q)
     for q in E.get('koru', []): sil[M(tel(q)) > 0] = 0

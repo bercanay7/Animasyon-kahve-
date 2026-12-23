@@ -20,7 +20,7 @@ def yap(ad, fig=None, k=8, mil=None, pen=None, ciz=None, ek=(), cik=(), bas=None
     B2 = yuzle(Lk, e, B, k, (x0, y0)); m = temizle_maske((e > 0).astype(np.uint8), k, r, parca_=parca_); e2 = np.where(e > 0, e, -1).astype(np.int32); O = ressam(Lk, np.where(e2 < 0, 0, e2), [dict(b) for b in B2], k, (x0, y0), zemin='kara'); kr = np.isin(e, [i+1 for i, b in enumerate(B) if b['sinif'] == 'kara']); ic = O.copy(); tozla(O, k, (x0, y0)); O[kr] = ic[kr]
     R_ = max(1, int(kenar*k)); mb = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*R_+1,)*2)); mb = (G(mb.astype(f32), .3*k) > .5).astype(np.uint8)
     if duz_alt is not None: mb[int((duz_alt-y0)*k):] = 0
-    ico = np.clip((G(m.astype(f32), .16*k)-.5)*3+.5, 0, 1)[..., None]; bos = (e <= 0)[..., None]; O = np.where(bos, SIYAH, O); O = O*ico+SIYAH*(1-ico); al = np.clip((G(mb.astype(f32), .14*k)-.5)*2.4+.5, 0, 1); ys, xs = np.where(al > .01); p = 6; c = (max(0, ys.min()-p), min(al.shape[0], ys.max()+p), max(0, xs.min()-p), min(al.shape[1], xs.max()+p))
+    me = cv2.erode(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*max(1, int(round(.36*k)))+1,)*2)); ico = np.clip((G(me.astype(f32), .16*k)-.5)*3+.5, 0, 1)[..., None]; bos = (e <= 0)[..., None]; O = np.where(bos, SIYAH, O); O = O*ico+SIYAH*(1-ico); al = np.clip((G(mb.astype(f32), .14*k)-.5)*2.4+.5, 0, 1); ys, xs = np.where(al > .01); p = 6; c = (max(0, ys.min()-p), min(al.shape[0], ys.max()+p), max(0, xs.min()-p), min(al.shape[1], xs.max()+p))
     im = np.dstack([u8(O), (al*255+.5).astype(np.uint8)])[c[0]:c[1], c[2]:c[3]]; X0, Y0 = x0+c[2]/k, y0+c[0]/k
     if yazdir: cv2.imwrite(f'{PK}/{ad}.png', im, [cv2.IMWRITE_PNG_COMPRESSION, 9]); json.dump(dict(olcek=k, x0=float(X0), y0=float(Y0), mil=[float(v) for v in (mil or ((X0+im.shape[1]/k/2), Y0+im.shape[0]/k))], kaynak='166r'), open(f'{PK}/{ad}.json', 'w')); print(ad, im.shape, f'x {X0:.0f}..{X0+im.shape[1]/k:.0f} y {Y0:.0f}..{Y0+im.shape[0]/k:.0f}', f'{os.path.getsize(f"{PK}/{ad}.png")/1e6:.1f} MB', f'{time.time()-T0:.1f}s', flush=True)
     return im, X0, Y0
@@ -77,4 +77,5 @@ def alev_kesik(ad, t=.6, k=8):
     import ates; T0 = time.time(); im, x0, y0 = ates.kesik(ad, t, k); cx, cy = ates._orta(ates.ALEVLER[ad]); cv2.imwrite(f'{PK}/{ad}.png', im, [cv2.IMWRITE_PNG_COMPRESSION, 9]); json.dump(dict(olcek=k, x0=float(x0), y0=float(y0), mil=[cx, cy], kaynak='166r'), open(f'{PK}/{ad}.json', 'w')); print(ad, im.shape, f'mil {cx:.0f},{cy:.0f}', f'{time.time()-T0:.1f}s', flush=True)
 for i in range(1, 10): A[f'g_alev_{i}'] = (lambda n: lambda: alev_kesik(n))(f'g_alev_{i}')
 if __name__ == '__main__':
-    for n in (list(A) if sys.argv[1] == 'hepsi' else sys.argv[1:]): A[n]()
+    import g166_goz; N_ = list(A) if sys.argv[1] == 'hepsi' else sys.argv[1:]
+    for n in N_: A[n](); g166_goz.yaz([n])

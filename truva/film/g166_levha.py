@@ -1,4 +1,5 @@
-"""166r'yi boyar. Üç zemin: 166r (bütün), 166r_z (figürsüz, alevsiz), 166r_a (figürsüz, alevli). Tuval yukarı doğru UST birim uzatılmıştır (y0 = -UST): ay için boş gece göğü.
+"""BAŞTAN ÜRETİM SIRASI: g166_cizgi.py · g166_duzelt.py · g166_bolge.py · g166_temiz.py · g166_levha.py hazirla ham, z, 166r · boya z 0 6, boya 166r 0 6 (bir dakikayı geçmesin diye böl) · alevle a, 166r · piramit z, a, 166r · maske · g166_parca.py hepsi (böl)
+166r'yi boyar. Üç zemin: 166r (bütün), 166r_z (figürsüz, alevsiz), 166r_a (figürsüz, alevli). Tuval yukarı doğru UST birim uzatılmıştır (y0 = -UST): ay için boş gece göğü.
 python g166_levha.py hazirla ham|z|166r (bu sırayla)   -> etiket + çizgi (VERI/g166/{E,L}_*.npy)
 python g166_levha.py hizli 166r|z|a     -> VERI/hz_166r[_z|_a].jpg (2x)
 python g166_levha.py boya 166r|z I J  -> I..J şeritleri 4x (toplam 7 şerit) · python g166_levha.py alevle 166r|a · python g166_levha.py piramit 166r|z|a"""
@@ -96,6 +97,8 @@ if __name__ == '__main__':
         D = al(tur); H, W = D[0].shape[0]//4, D[0].shape[1]//4; p = f'{GG}/O_{tur}.npy'; M = np.lib.format.open_memmap(p, 'r+' if os.path.exists(p) else 'w+', np.uint8, (H*4, W*4, 3))
         for i in range(int(sys.argv[3]), int(sys.argv[4])+1): a, b = i*H//N, (i+1)*H//N; M[a*4:b*4] = u8(boya_kirp(tur, 0, a-UST, W, b-UST, 4, D=D)); print('şerit', i, f'{time.time()-T0:.1f}', flush=True)
         M.flush()
+    elif kip == 'maske':                             # ay.py'nin gök/deniz maskesi: parca/g_maske.png
+        B = secim('z'); E = np.load(f'{GG}/E_z.npy'); m = np.zeros((*E.shape, 3), f32); m[..., 2] = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] == 'gok'])*255.; m[..., 1] = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] == 'deniz'])*255.; cv2.imwrite(f'{KOK}/parca/g_maske.png', cv2.resize(m, (E.shape[1]//2, E.shape[0]//2), interpolation=cv2.INTER_AREA).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     elif kip == 'piramit':
         from duzey import yaz; ad = {'166r': '166r', 'z': '166r_z', 'a': '166r_a'}[tur]; O = np.load(f'{GG}/{"O" if tur == "z" else "A"}_{tur}.npy'); L = []; k = 4
         while min(O.shape[:2]) > 200: yaz(ad, O, k, 0, -UST, L); O = cv2.resize(O, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); k = k/2 if k/2 != int(k/2) else int(k/2)

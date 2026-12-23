@@ -1,6 +1,6 @@
 """166r'nin figürsüz çizgisini kurar: figürler ve alevler silinir, açılan yer baskının diliyle (tepe çizgisi, tarama, duvar, dalga) tamamlanır.
 python g166_temiz.py -> VERI/g166/Lz.png (4x, UST birim yukarı uzatılmış) + bakış; alevli sürümde alevlerin çizgisi geri konur (g166_levha yapar)"""
-import sys, time, numpy as np, cv2
+import os, sys, time, numpy as np, cv2
 from g166_ciz import Tuval, egri
 V = '/tmp/claude-0/s/168265060195/scratchpad/truva'; UST = 320; f32 = np.float32
 def uzat(L4, k=4): return np.vstack([np.full((UST*k, L4.shape[1]), 255, np.uint8), L4])
@@ -45,6 +45,21 @@ def ev(t, x0, y0, x1, y1, cati=0, pencere=(), tara=None, w=1.25):
     else: t.cizgi([(x0-1, y0), (x1+1, y0)], w*1.2, (1, 1), duz=True)
     for px, py, a, b in pencere: t.dolu([(px, py), (px+a, py), (px+a, py+b), (px, py+b)]); t.sil([(px+a*.38, py+b*.2), (px+a*.8, py+b*.2), (px+a*.8, py+b*.85), (px+a*.38, py+b*.85)])
     if tara: t.tara([(x0, y0), (x0+(x1-x0)*tara, y0), (x0+(x1-x0)*tara, y1), (x0, y1)], 0, 3.4, .65, bas=-1, uz=.9)
+def dikis(t):
+    """sol tepedeki yama dikişlerini örter: ağaçların altı yaprak yaprak kapanır, kesik taramalar incelerek biter"""
+    def yaprak(P, w=1.5):
+        """ağacın altını baskıdaki yaprak kümeleri gibi yuvarlak, boyu değişen yaylarla kapatır"""
+        for a, b in zip(P, P[1:]):
+            c = ((a[0]+b[0])/2, (a[1]+b[1])/2); rx = abs(b[0]-a[0])/2+.8; ry = rx*t.r.uniform(.55, .95); q = np.linspace(.04, .96, 9)*np.pi; t.cizgi([(c[0]-rx*np.cos(u), c[1]+ry*np.sin(u)) for u in q], [w*.6, w, w*1.05, w, w*.6], (.5, .5))
+            for f in (.62, .34): t.cizgi([(c[0]-rx*f*np.cos(u), c[1]-1.2+ry*f*np.sin(u)) for u in q[1:8]], .7, (.2, .2))
+    t.sil([(188, 327), (286, 327), (286, 334), (188, 334)]); yaprak([(188, 325), (203, 328), (214, 331), (233, 328), (245, 332), (262, 329), (274, 333), (288, 335)]); t.sil([(386, 303.5), (486, 303.5), (486, 311), (386, 311)]); yaprak([(386, 301), (399, 304), (411, 303), (429, 306), (440, 303), (457, 305), (469, 303), (485, 304)])
+    t.sil([(279, 392), (289, 398), (288, 441), (279, 441)]); t.cizgi([(287, 390), (291, 400), (289.5, 416), (286, 430), (285, 441)], [1.4, 1.7, 1.6, 1.4], (1, .8))
+    for y in np.arange(338, 384, 4.7): L = t.r.uniform(14, 36); t.cizgi([(182, y-.6), (182+L*.5, y+.6), (182+L, y+2.6)], .85, (1, .1))
+    for y in np.arange(344, 386, 4.9): c = float(np.interp(y, [343, 352, 368, 386], [234, 252, 272, 285]))+3; x = max(c, 287-t.r.uniform(12, 34)); t.cizgi([(288, y+.8), ((288+x)/2, y-.8), (x, y-2.4)], .85, (1, .1))
+    t.sil([(189, 386), (215, 390), (217, 443.5), (189, 446)])
+    for y in np.arange(390, 444, 5.1): L = t.r.uniform(12, 46); t.cizgi([(190.5, y), (190.5+L*.5, y-1.4), (190.5+L, y-1.8)], .85, (1, .1))
+    t.cizgi([(64, 438), (75, 434.4), (88, 434.6)], 1.6, (.3, 1)); t.cizgi([(68, 484.6), (80, 480.6), (92, 480.8)], 1.5, (.3, 1))
+    for y in np.arange(444, 479, 4.9): L = t.r.uniform(20, 48); t.cizgi([(74, y+1), (74+L*.5, y-.4), (74+L, y+1.6)], .8, (.3, .1))
 def kur(L4, M, bak=False):
     """L4: temiz çizgi (4x, 1x kökü 0,0); M: silinecek alan (2x). Döner: figürsüz çizgi (4x, uzatılmış)"""
     Z = L4.copy(); Z[cv2.resize(M, (L4.shape[1], L4.shape[0]), interpolation=cv2.INTER_NEAREST) > 0] = 255; Z = uzat(Z); t = Tuval(Z, 4, (0, -UST), 7); ust_tamam(t, L4)
@@ -104,10 +119,11 @@ def kur(L4, M, bak=False):
     dalga(t, [(918, 764), (1066, 748), (1072, 690), (1193, 686), (1193, 1108), (1100, 1112), (1046, 1132), (960, 1126), (918, 1116)], 9.2, .8, .22)
     # ---- ufuk
     t.sil([(1110, 120), (1166, 120), (1166, 163), (1110, 163)]); t.cizgi([(1095, 165.5), (1140, 166), (1193, 166.5)], 1.5, (1, 1))
+    dikis(Tuval(Z, 4, (0, -UST), 99))
     t.sil([(0, 836), (52, 836), (52, 934), (0, 934)]); ev(t, 2, 872, 28, 934, 16, [(10, 884, 6, 9), (18, 906, 5, 8)], .4); ev(t, 30, 886, 50, 934, 0, [(36, 896, 5, 8)], .0); t.tara([(31, 910), (49, 908), (40, 926), (31, 934)], 0, 3.6, .7, uz=1.)
     return Z
 if __name__ == '__main__':
-    T0 = time.time(); L4 = cv2.imread(f'{V}/g166/L4.png', 0); M = np.load(f'{V}/g166/Mz.npy'); Z = kur(L4, M); cv2.imwrite(f'{V}/g166/Lz.png', Z, [cv2.IMWRITE_PNG_COMPRESSION, 2]); o = cv2.resize(Z, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)[UST-40:]; o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
+    T0 = time.time(); L4 = cv2.imread(f'{V}/g166/L4.png', 0); M = (cv2.imread(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'parca', 'g_sil.png'), 0) > 127).astype(np.uint8); Z = kur(L4, M); cv2.imwrite(f'{V}/g166/Lz.png', Z, [cv2.IMWRITE_PNG_COMPRESSION, 2]); o = cv2.resize(Z, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA)[UST-40:]; o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
     for v in range(0, 1200, 100): cv2.line(o, (v, 0), (v, o.shape[0]), (255, 120, 0), 1); cv2.putText(o, str(v), (v+2, 10), 0, .4, (0, 0, 255), 1)
     for v in range(0, 1420, 100): cv2.line(o, (0, v+40), (o.shape[1], v+40), (255, 120, 0), 1); cv2.putText(o, str(v), (2, v+38), 0, .4, (0, 0, 255), 1)
     cv2.imwrite(f'{V}/g166/lz1.jpg', o, [1, 90]); print(Z.shape, f'{time.time()-T0:.1f}')

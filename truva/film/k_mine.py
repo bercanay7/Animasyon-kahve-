@@ -7,8 +7,8 @@ cv2.setNumThreads(1)
 from motor import VERI
 f32 = np.float32; R = lambda *q: np.array(q, f32); IS = f'{VERI}/k156'; os.makedirs(IS, exist_ok=True)
 GB, GH = 1067, 1404                                       # baskının boyu (birim)
-ALTIN = (R(.150, .300, .430), R(.345, .610, .775), R(.520, .800, .930)); SIYAH = R(.060, .046, .055)
-KUMAS = dict(lacivert=(R(.19, .050, .035), R(.52, .150, .085)), kahve=(R(.040, .070, .18), R(.075, .270, .56)), bordo=(R(.070, .038, .105), R(.165, .110, .330)), turkuaz=(R(.24, .13, .040), R(.64, .46, .13)), koyu=(R(.052, .042, .045), R(.16, .13, .15)), zeytin=(R(.025, .070, .075), R(.10, .265, .285)))
+ALTIN = (R(.165, .305, .430), R(.385, .615, .760), R(.550, .800, .910)); SIYAH = R(.060, .046, .055)
+KUMAS = dict(lacivert=(R(.18, .050, .038), R(.475, .138, .085)), kahve=(R(.040, .070, .18), R(.075, .270, .56)), bordo=(R(.070, .038, .105), R(.165, .110, .330)), turkuaz=(R(.24, .13, .040), R(.64, .46, .13)), koyu=(R(.052, .042, .045), R(.16, .13, .15)), zeytin=(R(.025, .070, .075), R(.10, .265, .285)))
 CIZGILI = ('yesil', 'tugla', 'cati', 'tas')                  # altın çizgili zemin sınıfları
 lerp = lambda a, b, u: a+(b-a)*u
 def yum(x, a, b): u = np.clip((x-a)/(b-a), 0, 1); return u*u*(3-2*u)
@@ -44,9 +44,21 @@ def temizle(L4):
         n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4); k = st[:, 4] < en; k[0] = False; return bula(cv2.dilate(k[lab].astype(np.uint8), ell(2)).astype(f32), .8)
     c = c*(1-ufak(b, 70)); yakin = yum(bula(c, 6.), .52, .72); c = np.maximum(c, ufak(1-b, 170)*yakin)      # koyunun içindeki boncuklar kapanır
     return c, yum(bula(c, 8.), .74, .93)
-def nokta(cov, x0, y0, w, h, p=8.4, aci=.62, tohum=6):
-    """altın yaldızın noktalı taraması: kapsam cov -> levhadaki gibi delikli/noktalı altın. baskı konumuna bağlı"""
-    yy, xx = np.mgrid[0:h, 0:w].astype(f32); xx += x0*4; yy += y0*4; b1, b2 = al(alan(7, tohum), x0, y0, w, h), al(alan(7, tohum+1), x0, y0, w, h); c, sn = np.cos(aci), np.sin(aci); u = (xx*c+yy*sn+b1*2.0)/p*np.pi*2; v = (-xx*sn+yy*c+b2*2.0)/(p*1.25)*np.pi*2; e = .5-.25*(np.cos(u)+np.cos(v)); e = e+.16*al(alan(3.1, tohum+2), x0, y0, w, h)+.05*al_karo(1.6, tohum+3, x0, y0, w, h); return yum(cov*1.12-e*.90, -.02, .12)
+@functools.lru_cache(None)
+def cizik(aci, tohum=60):
+    """tek yönlü kısa çizik alanı (1024 karo, 4x): sıralaması 0..1 düzgün dağılır. Gerçek levhadaki altın kıl fırçası izinin eşiği"""
+    r = np.random.default_rng(tohum+aci); g = np.tile(r.normal(size=(1024, 1024)).astype(f32), (2, 2)); n = 25; y, x = np.mgrid[-n:n+1, -n:n+1].astype(f32); a = aci*np.pi/NYON; u, v = x*np.cos(a)+y*np.sin(a), -x*np.sin(a)+y*np.cos(a)
+    f = lambda sb, sd: (lambda q: q/q.sum())(np.exp(-(u/sb)**2/2-(v/sd)**2/2)); g = cv2.filter2D(g, -1, (f(2.9, .92)-f(5.4, 2.5)).astype(f32))[512:1536, 512:1536]; g = (g-g.mean())/g.std(); return g
+NYON = 8
+def nokta(cov, x0, y0, w, h, gx, gy):
+    """altın yaldızın kıl çizgili taraması: kapsam cov -> levhadaki gibi kısa, düzensiz çizikler; dolu yerde koyu delikler. gx, gy: gölgenin eğimi (çizik kıvrımı dik keser)"""
+    a = np.mod(np.arctan2(gy, gx)/np.pi, 1)*NYON; i0 = np.floor(a).astype(np.int32) % NYON; t = (a-np.floor(a)).astype(f32); T = np.zeros((h, w), f32); iy, ix = (np.arange(h)+int(y0*4)) % 1024, (np.arange(w)+int(x0*4)) % 1024
+    for k in range(NYON):
+        m = np.where(i0 == k, 1-t, np.where((i0+1) % NYON == k, t, 0)).astype(f32)
+        if m.any(): T += m*cizik(k)[iy][:, ix]
+    T /= np.sqrt((1-t)**2+t*t); e = .5*(1+cv2.erf(T/np.sqrt(2.)) if hasattr(cv2, 'erf') else 1+_erf(T/np.float32(1.41421)))      # normal -> 0..1
+    return yum(cov*1.02-e, -.055, .085)
+def _erf(x): t = 1/(1+.3275911*np.abs(x)); return np.sign(x)*(1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*np.exp(-x*x))
 def disari(E, L, B, R_=1.5, ac=1.):
     """figür bölgeleri, altın çizgili zemine bakan yandaki siyah dış çizgiyi içine alır"""
     fig = np.array([0]+[0 if b['sinif'] in CIZGILI+('gok', 'bulut', 'deniz') else 1 for b in B], np.uint8)[E]; koyu = (bula(1-L, .5) > .42).astype(np.uint8); uz, lab = cv2.distanceTransformWithLabels(1-fig, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); bant = ((uz <= R_*2) & (koyu > 0)).astype(np.uint8)
@@ -74,7 +86,7 @@ class Boya:
         else: E, L = etiketle(B, L4); s.ham2 = E; s.etiket2 = disari(E, L, B); np.savez(p, a=E.astype(np.int16), b=s.etiket2.astype(np.int16), c=(L*255).astype(np.uint8))
         s.L2 = L
         d1 = 1-cv2.resize(L4, (GB, GH), interpolation=cv2.INTER_AREA).astype(f32)/255; s.yog = bula(d1, 3.4); s.yog2 = bula(d1, 1.7); s.ham1 = cv2.imread(f'{VERI}/tahta/156v.png', 0).astype(f32)/255
-        yb = bula(d1, 5.); gx, gy = cv2.Sobel(yb, cv2.CV_32F, 1, 0), cv2.Sobel(yb, cv2.CV_32F, 0, 1); n = np.sqrt(gx*gx+gy*gy)+.035; s.isik = .34+.66*yum(-(gx*.86+gy*.50)/n, -.55, .45)      # ışık sol üstten: altın o yana bakan kenarda
+        yb = bula(d1, 5.); gx, gy = cv2.Sobel(yb, cv2.CV_32F, 1, 0), cv2.Sobel(yb, cv2.CV_32F, 0, 1); s.gx, s.gy = bula(gx, 2.5)+1e-4, bula(gy, 2.5)-.4e-4; n = np.sqrt(gx*gx+gy*gy)+.035; s.isik = .34+.66*yum(-(gx*.86+gy*.50)/n, -.55, .45)      # ışık sol üstten: altın o yana bakan kenarda
     def pencere(s, x0, y0, x1, y1, pay=34):
         X0, Y0, X1, Y1 = max(0, int(x0)-pay), max(0, int(y0)-pay), min(GB, int(np.ceil(x1))+pay), min(GH, int(np.ceil(y1))+pay); O = s._ciz(X0, Y0, X1, Y1); return O[int(round((y0-Y0)*4)):int(round((y1-Y0)*4)), int(round((x0-X0)*4)):int(round((x1-X0)*4))]
     def _ciz(s, x0, y0, x1, y1):
@@ -85,7 +97,7 @@ class Boya:
         for i, b in enumerate(B): S.setdefault('dag' if b['ad'].startswith('dag') else b['sinif'], []).append(i+1)
         S.setdefault(s.zemin, []).append(0); acik = bula(1-d, 1.5); gy = (np.arange(h, dtype=f32)/4+y0)[:, None]
         # gölge taramasının arası: altın yalnız aralığın ortasında, ince
-        tarama = yum(yog, .17, .42)*np.clip((1.04-yog)/.30, .10, 1); ham1 = al(s.ham1, x0-.375, y0-.375, w, h, ip=cv2.INTER_CUBIC); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = tarama*isik*np.clip(.95+.24*n1+.14*n2, .10, 1.05); bos = nokta(bos, x0, y0, w, h)*yum(acik, .50, .84)*(1-dolu)
+        tarama = yum(yog, .10, .47)*np.clip((1.04-yog)/.30, .10, 1); ham1 = al(s.ham1, x0-.375, y0-.375, w, h, ip=cv2.INTER_CUBIC); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = np.clip(tarama*isik*np.clip(1.04+.20*n1+.12*n2, .10, 1.2), 0, .945); bos = nokta(bos, x0, y0, w, h, al(s.gx, x0-.375, y0-.375, w, h), al(s.gy, x0-.375, y0-.375, w, h))*yum(acik, .46, .78)*(1-dolu)
         fig = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] not in CIZGILI+('gok', 'bulut', 'deniz')]).astype(np.uint8); uz = cv2.distanceTransform(1-fig, cv2.DIST_L2, 5); pay = yum(bula(cv2.resize(uz, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)/2, .9, 3.6); ici = bula(cv2.resize(cv2.distanceTransform(fig, cv2.DIST_L2, 5), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)/2; kenar = yum(ici, 1.15, .55); CZ = (d, ince, ince2); CF = tuple(np.maximum(q_, kenar) for q_ in CZ)
         for sn, I in S.items():
             m2 = np.isin(E, I); d, ince, ince2 = CZ if sn in CIZGILI+('dag', 'gok', 'bulut', 'deniz') else CF
@@ -126,7 +138,7 @@ class Boya:
             c = np.asarray(cicek_doku()[y0*4:y1*4, x0*4:x1*4]).astype(f32)/255; yer = np.isin(E, [0]+[i+1 for i, b in enumerate(B) if b['sinif'] == 'yesil' and not b.get('ton')]).astype(f32); yer = np.clip((bula(cv2.resize(yer, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)-.5)*2.6+.5, 0, 1); a = (np.clip(c[..., 3], 0, 1)*yer)[..., None]; O = O*(1-a)+np.clip(c[..., :3], 0, 1)*a
         if s.yuz:
             import k_yuz; ad2i = {b['ad']: i+1 for i, b in enumerate(B)}; k_yuz.boya(O, x0, y0, lambda ad: np.clip((bula(cv2.resize((E == ad2i.get(ad, -1)).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)-.42)*3.2, 0, 1)*np.clip(1-bula(kenar, .8), 0, 1), [b['ad'] for b in B])
-        O = bitir(O, x0, y0); kr = [i+1 for i, b in enumerate(B) if b['sinif'] == 'kara']
+        O = bitir(O, x0, y0); kr = [i+1 for i, b in enumerate(B) if b['ad'] in ('bosluk', 'kapak_ic')]
         if kr and np.isin(E, kr).any(): m = np.clip(bula(cv2.resize(np.isin(E, kr).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 2.)*2-1, 0, 1)[..., None]; O = O*(1-m)+R(.030, .024, .028)*m
         return O
 def bitir(O, x0, y0):

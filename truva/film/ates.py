@@ -1,7 +1,7 @@
 """Mine alevi: 1502 baskısının (166r) alev uçlarına oturan, dalgalanan diller. Boyanışı aynı ustanın yanan Troya levhasından (Met 25.39.1): ak dil, yanında mercan-turuncu vuruş, kırmızı siyah çizgi.
   alev(K, kam, 'g_alev_1', t)                     baskıdaki yerinde yanar (166r / 166r_z üstünde)
   alev(K, kam, 'g_alev_4', t, x=900, y=300, olc=2.)  taban ortası (x,y)'ye taşınır, büyür; başka levhada da kullanılır
-  mesale(K, kam, x, y, t, boy=46)                 meşale alevi: (x,y) meşalenin ucu (g_mesale için kendi yeri 716.5, 925)
+  mesale(K, kam, x, y, t, boy=46)                 meşale alevi: (x,y) meşalenin ucu; g_mesale döndürülürse uc(x, y, rot) verir
   sehir(K, kam, t, g=1.)                          166r'nin bütün şehir alevleri; g 0..1 tutuşma (sırayla başlar)
   kor(K, kam, t, L=None, g=1.)                    alevlerin çevreye vurduğu sıcak ışık: alevden ÖNCE çağır
   kivilcim(K, kam, t, L=None, n=60)               yükselen kıvılcım (altın toz)
@@ -94,6 +94,9 @@ def mesale(K, kam, x, y, t, boy=60., a=1., g=1., ruzgar=0., tohum=4, isik=1.):
     o = boy/60.; cx, cy = _orta(MESALE); L = [(x+(p-cx)*o, y+(q-cy)*o, x+(r-cx+ruzgar*(cy-s)*.75)*o, y+(s-cy)*o*(1-.18*abs(ruzgar)), e*o, k) for p, q, r, s, e, k in MESALE]
     if isik > 0: hale(K, kam, x, y-boy*.45, boy*1.5, .42*isik*g*a*(1+.12*math.sin(t*17)+.10*math.sin(t*7.3)))
     F, E = K; T, z = _ekran(kam); _bas(F, E, [(*T(p, q), *T(r, s), e*z, k) for p, q, r, s, e, k in L], z, t*1.25, a, tohum, [g]*4); damla(K, kam, L, t, a*g, tohum, 1); return K
+def uc(x=690., y=981., rot=0., sc=1.):
+    """g_mesale (x,y)'ye konup rot kadar dönünce meşalenin ucu: mesale(K, kam, *uc(x, y, rot), t)"""
+    c, s = math.cos(rot)*sc, math.sin(rot)*sc; return x+26.5*c+55.*s, y+26.5*s-55.*c
 def hale(K, kam, x, y, r, g=.4, renk=(.10, .36, .86)):
     """alevin çevresindeki ışık (toplamalı)"""
     F = K[0]; T, z = _ekran(kam); X, Y = T(x, y); r *= z; R = int(r*2.4)+2; H, W = F.shape[:2]; x0, y0, x1, y1 = max(0, int(X)-R), max(0, int(Y)-R), min(W, int(X)+R), min(H, int(Y)+R)

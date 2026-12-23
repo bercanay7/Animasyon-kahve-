@@ -25,7 +25,7 @@ def gur(x0, y0, h, w, kat, olcek, tohum):
     """dünya konumuna bağlı yumuşak gürültü (olcek: birim)"""
     k = (olcek, tohum)
     if k not in GUR: GUR[k] = np.pad(karo_gurultu(256, 1.6, tohum), ((0, 1), (0, 1)), 'wrap')
-    a = GUR[k]; x = ((x0+np.arange(w, dtype=f32)/kat)/olcek*1.6) % 256; y = ((y0+np.arange(h, dtype=f32)/kat)/olcek*1.6) % 256
+    a = GUR[k]; x = (((x0+np.arange(w)/kat)/olcek*1.6) % 256).astype(f32); y = (((y0+np.arange(h)/kat)/olcek*1.6) % 256).astype(f32)
     return cv2.remap(a, np.repeat(x[None], h, 0), np.repeat(y[:, None], w, 1), cv2.INTER_LINEAR)
 def alan(L4):
     """çizgiyi uzaklık alanına çevirir: D (en yakın çizgi omurgasına uzaklık), W (o çizginin yarı kalınlığı); birim: 1x"""

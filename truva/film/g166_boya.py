@@ -7,7 +7,7 @@ cv2.setNumThreads(1)
 f32 = np.float32; R = lambda *q: np.array(q, f32)
 VERI = os.environ.get('TRUVA_VERI', '/tmp/claude-0/s/168265060195/scratchpad/truva'); KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 ALT = R(.36, .70, .90); SIYAH = R(.060, .042, .052)
-# (koyu, orta): BGR. Gerçek levhadan ölçülen saydam mine renkleri
+# (koyu, orta): BGR. Cleveland levhasına bakarak gözle seçildi, ölçülmedi
 KUMAS = dict(lacivert=(R(.13, .030, .022), R(.47, .125, .070)), kahve=(R(.015, .045, .14), R(.035, .22, .50)), bordo=(R(.045, .022, .085), R(.105, .065, .27)), turkuaz=(R(.20, .10, .02), R(.66, .46, .09)), koyu=(R(.045, .035, .038), R(.16, .11, .12)), zeytin=(R(.018, .055, .055), R(.065, .20, .20)))
 FIGUR = {'beyaz', 'ten', 'altin', 'sac', 'serit', 'ates', 'kara', 'gumus', *KUMAS}      # dış çizgisi kendinin olan sınıflar
 def G(a, s): return cv2.GaussianBlur(a, (0, 0), float(s)) if s > .25 else a

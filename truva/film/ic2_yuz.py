@@ -10,7 +10,7 @@ def rolyef(s, q):
     """yüzün kabartması (birim): burun, kaş kemeri, göz çukuru, elmacık, dudak, çene. Işık alttan gelince yüzü bu kurar."""
     X, Y = s.X[::2, ::2], s.Y[::2, ::2]; V = np.c_[X.ravel(), Y.ravel()]; z = np.zeros_like(X); b = q['b']
     def yak(P):
-        Q = yol(P, False); d, i = cKDTree(Q).query(V, workers=1); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; e = V-Q[i]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; return d.reshape(X.shape).astype(f32), (e[:, 0]*-t[i, 1]+e[:, 1]*t[i, 0]).reshape(X.shape).astype(f32), (L[i]/L[-1]).reshape(X.shape).astype(f32)
+        Q = sik(yol(P, False), 1./s.k); d, i = cKDTree(Q).query(V, workers=1); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; e = V-Q[i]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; return d.reshape(X.shape).astype(f32), (e[:, 0]*-t[i, 1]+e[:, 1]*t[i, 0]).reshape(X.shape).astype(f32), (L[i]/L[-1]).reshape(X.shape).astype(f32)
     def g(x, y, rx, ry, a, rot=0.): c, n = math.cos(rot), math.sin(rot); dx, dy = X-x, Y-y; return a*np.exp(-((dx*c+dy*n)/rx)**2-((-dx*n+dy*c)/ry)**2)
     d, sg, u = yak(q['burun']); kx, ky = q['kanat']; j = np.argmin((X-kx)**2+(Y-ky)**2); yan = np.sign(sg.ravel()[j]); p = .22+.78*u**1.25; yakin = G((sg*yan > 0).astype(f32), 2.5*b*s.k/2); w = (11+9*u)*b*yakin+(4.5+3.5*u)*b*(1-yakin); w = np.where(u > .985, 7.5*b, w); z += q.get('burun_h', 19)*b*p*np.exp(-(d/w)**2); z += g(kx, ky, 9.5*b, 8*b, 3.6*b)
     for (x, y, en, r), k_ in zip(q['goz'], (1., .7)): z += g(x, y-en*.10, en*.66, en*.42, -7*b*k_, r)+g(x, y+en*.02, en*.44, en*.25, 5*b*k_, r)+g(x, y+en*.42, en*.45, en*.10, 1.6*b*k_, r)
@@ -25,7 +25,6 @@ def rolyef(s, q):
     z = G(z.astype(f32), .9*b*s.k/2); return z, G(cv2.resize(z, (s.w, s.h), interpolation=cv2.INTER_CUBIC), 1.4)
 def yuz(s, q):
     b = q['b']; z, Z = rolyef(s, q)
-    if 'boyun' in q: s.sek(q['boyun'], TEN*.90, 26*b, us=.6, q=0., par=0., kont=1.5*b, koyu=.30, genis=20*b, golge=.3, gr=8*b, bulut=.02, dz=.6)
     if 'kulak' in q:
         s.sek(q['kulak'], TEN*.97, 7*b, us=.5, q=0., par=0., kont=1.3*b, koyu=.35, genis=7*b, golge=.35, gr=5*b, bulut=.02)
         for P, w, h in q.get('kulak_r', []): s.oluk(P, w*b, h*b)

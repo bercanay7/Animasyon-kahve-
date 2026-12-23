@@ -25,6 +25,9 @@ def yol(P, kapali=True, n=14):
         u = np.linspace(0, 1, n, endpoint=False)[:, None]; o.append(.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u**3))
     if not kapali: o.append(X[-1:])
     return np.vstack(o)
+def sik(Q, adim):
+    """yolu eşit ve sık aralıkla yeniden örnekler (uzaklık hesabında tırtık kalmasın)"""
+    L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; n = max(3, int(L[-1]/adim)+1); u = np.linspace(0, L[-1], n); return np.column_stack([np.interp(u, L, Q[:, c]) for c in (0, 1)])
 def kubbe(m, us=.5, n=170):
     """maskeden kabarık yüzey (0..1): içi şişirilmiş zar. us: .5 yuvarlak, 1 yassı çadır"""
     h, w = m.shape; s = min(1., n/max(h, w)); a, b = max(4, int(h*s)), max(4, int(w*s)); q = cv2.copyMakeBorder(cv2.resize(m, (b, a), interpolation=cv2.INTER_AREA), 1, 1, 1, 1, cv2.BORDER_CONSTANT, value=0); I = q > .4; k = int(I.sum())
@@ -47,10 +50,10 @@ class Tuval:
     def dilim(s, P, pay=0.):
         q = s.px(P); a, b = np.floor(q.min(0)-pay*s.k-2).astype(int), np.ceil(q.max(0)+pay*s.k+3).astype(int); x0, y0, x1, y1 = max(0, a[0]), max(0, a[1]), min(s.w, b[0]), min(s.h, b[1]); return (slice(y0, max(y0, y1)), slice(x0, max(x0, x1)))
     def maske(s, Q, sl): m = np.zeros((sl[0].stop-sl[0].start, sl[1].stop-sl[1].start), np.uint8); cv2.fillPoly(m, [np.round((s.px(Q)-(sl[1].start, sl[0].start))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return m.astype(f32)/255
-    def tara(s, sl, h, yon, ara, buk, titre=.10, sert=.15, faz=None):
+    def tara(s, sl, h, yon, ara, buk, titre=.10, sert=.15, faz=None, lif=None):
         """taramanın üçgen dalgası; çizgiler yon (derece) boyunca akar, kabarıklıkla bükülür"""
-        X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n; f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
-    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None):
+        X, Y = s.X[sl], s.Y[sl]; a = math.radians(yon); c, n = math.cos(a), math.sin(a); u = (-X*n+Y*c if faz is None else faz(X, Y))+buk*h; v = X*c+Y*n if lif is None else lif(X, Y); f = u/ara+titre*s.b2[sl]+.35*titre*s.b1[sl]; T = np.abs((f % 1)-.5)*2; L = cv2.remap(LIF, np.mod(v*1.7+11*np.floor(f), 512).astype(f32), np.mod(u*9/ara, 512).astype(f32), cv2.INTER_LINEAR); return np.clip(T+sert*L*(.35+.65*np.sin(np.clip(T, 0, 1)*math.pi)), 0, 1)
+    def sek(s, P, renk, kab=20., yar=None, us=.5, yon=0., ara=6., buk=.25, q=.5, par=.3, kont=2.2, agir=(.35, .6), koyu=.35, genis=16., golge=.45, gr=9., gy=4., titre=.10, sert=.15, faz=None, lif=None, egik=(0., 0.), d0=0., bulut=.10, yumusak=0., ic=None, dz=1., rol=None):
         """kapalı şekil. kab: yükseklik (birim); yar: verilirse kenar pahı bu kadar, içi düz; q: malzeme; kont: kontur kalınlığı; agir: konturun kalınlaştığı yön; golge: altındakine düşen gölge; egik: bütün yüzeyin ek eğimi (nx, ny); ic: yalnız bu maskenin içinde (tam boy); rol: yüksekliğe eklenen kabartma (tam boy, birim)"""
         kab = float(kab); Q = yol(P) if len(P) < 60 else np.asarray(P, np.float64); pay = max(3*gr if golge else 0, 3*yumusak, 3); sl = s.dilim(Q, pay)
         if sl[0].stop-sl[0].start < 3 or sl[1].stop-sl[1].start < 3: return None
@@ -59,7 +62,7 @@ class Tuval:
         di = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/k; di = G(di, .8)
         if yar: u = np.clip(di/yar, 0, 1); h = kab*np.sqrt(np.clip(1-(1-u)**2, 0, 1)); h = G(h, yar*k*.12)
         else: d = kubbe(m, us); h = kab*d
-        h = h if rol is None else h+rol[sl]; nx, ny = egim(h, k); nx, ny = nx+egik[0], ny+egik[1]; T = s.tara(sl, h, yon, ara, buk, titre, sert, faz); C = np.asarray(renk, f32)*(1+bulut*np.clip(s.b1[sl], -2, 2)+.45*bulut*np.clip(s.b2[sl], -2, 2))[..., None]
+        h = h if rol is None else h+rol[sl]; nx, ny = egim(h, k); nx, ny = nx+egik[0], ny+egik[1]; T = s.tara(sl, h, yon, ara, buk, titre, sert, faz, lif); C = np.asarray(renk, f32)*(1+bulut*np.clip(s.b1[sl], -2, 2)+.45*bulut*np.clip(s.b2[sl], -2, 2))[..., None]
         kn = np.zeros_like(m)
         if kont:
             gx, gy_ = cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 1, 0)*k, cv2.Sobel(G(m, 1.5*k), cv2.CV_32F, 0, 1)*k; r = 1/np.maximum(np.hypot(gx, gy_), 1e-4); W = kont*np.clip(1-(gx*agir[0]+gy_*agir[1])*r, .35, 2.)*(1+.16*np.clip(s.b2[sl], -2, 2)); kn = np.clip((W-di)*k*.9+.5, 0, 1)
@@ -68,7 +71,7 @@ class Tuval:
         s.A[sl] = np.maximum(s.A[sl], m); return sl, m, h
     def yakin(s, P, r, sl=None):
         """yola uzaklık: dilim, d (birim), işaretli yan, yol boyunca 0..1, dışa birim vektör"""
-        Q = yol(P, False); sl = sl or s.dilim(Q, r); X, Y = s.X[sl], s.Y[sl]; T = cKDTree(Q); D, i = T.query(np.c_[X.ravel(), Y.ravel()], distance_upper_bound=r, workers=1); ok = i < len(Q); i = np.where(ok, i, 0); D = np.where(ok, D, r).reshape(X.shape).astype(f32); V = np.c_[X.ravel(), Y.ravel()]-Q[i]; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; sg = (V[:, 0]*-t[i, 1]+V[:, 1]*t[i, 0]).reshape(X.shape).astype(f32); L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; u = (L[i]/max(L[-1], 1e-9)).reshape(X.shape).astype(f32); V = (V/np.maximum(np.hypot(V[:, 0], V[:, 1]), 1e-6)[:, None]).reshape(*X.shape, 2).astype(f32); return sl, D, sg, u, V, ok.reshape(X.shape)
+        Q = sik(yol(P, False), .5/s.k); sl = sl or s.dilim(Q, r); X, Y = s.X[sl], s.Y[sl]; T = cKDTree(Q); D, i = T.query(np.c_[X.ravel(), Y.ravel()], distance_upper_bound=r, workers=1); ok = i < len(Q); i = np.where(ok, i, 0); D = np.where(ok, D, r).reshape(X.shape).astype(f32); V = np.c_[X.ravel(), Y.ravel()]-Q[i]; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; sg = (V[:, 0]*-t[i, 1]+V[:, 1]*t[i, 0]).reshape(X.shape).astype(f32); L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; u = (L[i]/max(L[-1], 1e-9)).reshape(X.shape).astype(f32); V = (V/np.maximum(np.hypot(V[:, 0], V[:, 1]), 1e-6)[:, None]).reshape(*X.shape, 2).astype(f32); return sl, D, sg, u, V, ok.reshape(X.shape)
     def oluk(s, P, w, h, uc=(.2, .2), ic=None, ao=0., yan=None):
         """yol boyunca sırt (h>0) ya da yarık (h<0): yarı eni w, yüksekliği h (birim). yan: 1/-1 yalnız o yanı eğer (basamak)"""
         sl, d, sg, u, V, ok = s.yakin(P, 3*w); e = np.exp(-(d/w)**2); z = h*np.minimum(1, np.clip(u/max(uc[0], 1e-3), 0, 1))*np.minimum(1, np.clip((1-u)/max(uc[1], 1e-3), 0, 1)); g = z*e*(-2*d/(w*w))*ok; g = g if ic is None else g*ic[sl]; g = g if yan is None else g*(sg*yan > 0); n = s.N[sl]; n -= g[..., None]*V*.8; r = np.maximum(1, np.hypot(n[..., 0], n[..., 1])/.97); n /= r[..., None]; s.D[sl] = np.clip(s.D[sl]+z*e*ok/60, 0, 2)
@@ -103,11 +106,12 @@ class Tuval:
             for i in range(dilim): a = 2*math.pi*(i+.5)/dilim; u = lambda q_, da=0.: (x+q_*r*math.cos(a+da)*c-q_*r*ey*math.sin(a+da)*n, y+q_*r*math.cos(a+da)*n+q_*r*ey*math.sin(a+da)*c); e = .42*2*math.pi/dilim; s.sek([(*u(halka[1]*.98, -e*.7), 1), u((halka[0]+halka[1])/2, -e), (*u(halka[0]*.90, -e*.55), 0), u(halka[0]*.96), (*u(halka[0]*.90, e*.55), 0), u((halka[0]+halka[1])/2, e), (*u(halka[1]*.98, e*.7), 1)], renk*1.05, r*.09, ara=ara*.9, yon=math.degrees(a+rot)+90, q=q, par=.6, kont=r*.028+.4, golge=.35, gr=r*.03, gy=0)
         s.sek(D(halka[1]), renk, r*.16, r*.13, ara=ara*.9, q=q, par=.8, kont=r*.04+.5, golge=.5, gr=r*.06, gy=r*.03, faz=rad)
         s.sek(D(halka[2]), renk*1.05, r*.18, ara=ara, q=q, par=1., kont=r*.035+.5, golge=.5, gr=r*.05, gy=r*.03, yon=yon); return s
-    def serit(s, P, w, renk=ALTIN, kab=None, kont=1.6, q=1., ara=5., yon=None, par=.6, uc=.0, golge=.5, gr=5., **kw):
-        """yol boyunca kabarık şerit (kenar, kuşak, kayış). w: en (sayı ya da dizi)"""
-        Q = yol(P, False, 10); n = len(Q); W = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(w)), w) if np.ndim(w) else np.full(n, float(w)); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1)*(W/2)[:, None]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; T = cKDTree(Q)
-        def boyunca(X, Y): _, i = T.query(np.c_[X.ravel(), Y.ravel()], workers=1); return L[i].reshape(X.shape).astype(f32)      # tarama şeridi enine keser
-        S_ = np.vstack([Q+N, (Q-N)[::-1]]); return s.sek(S_, renk, kab or float(np.mean(W))*.35, float(np.mean(W))*.42, ara=ara, faz=boyunca if yon is None else None, yon=yon or 0., q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=.25, genis=float(np.mean(W))*.4, **kw)
+    def serit(s, P, w, renk=ALTIN, kab=None, kont=1.6, q=1., ara=5., yon=None, par=.6, golge=.5, gr=5., boyuna=False, **kw):
+        """yol boyunca kabarık şerit (kenar, kuşak, kayış). w: en (sayı ya da dizi). boyuna: tarama enine kesmek yerine boyunca akar (kumaş)"""
+        Q = sik(yol(P, False, 24), max(1., .8/s.k)); n = len(Q); W = np.interp(np.linspace(0, 1, n), np.linspace(0, 1, len(w)), w) if np.ndim(w) else np.full(n, float(w)); t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1)*(W/2)[:, None]; L = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; T = cKDTree(Q)
+        def boyunca(X, Y): V = np.c_[X.ravel(), Y.ravel()]; _, i = T.query(V, workers=1); return (L[i]+((V-Q[i])*t[i]).sum(1)).reshape(X.shape).astype(f32)      # tarama şeridi enine keser
+        def yanal(X, Y): V = np.c_[X.ravel(), Y.ravel()]; _, i = T.query(V, workers=1); return ((V-Q[i])*np.stack([-t[i, 1], t[i, 0]], 1)).sum(1).reshape(X.shape).astype(f32)
+        a_ = max(1, n//60); S_ = np.vstack([(Q+N)[::a_], (Q+N)[-1:], (Q-N)[-1:], (Q-N)[::-1][::a_], (Q-N)[:1]]); return s.sek(S_, renk, kab or float(np.mean(W))*.35, float(np.mean(W))*.42, ara=ara, faz=(yanal if boyuna else boyunca) if yon is None else None, lif=boyunca if boyuna else None, yon=yon or 0., q=q, par=par, kont=kont, golge=golge, gr=gr, gy=2., koyu=.25, genis=float(np.mean(W))*.4, **kw)
     def tutam(s, P, w, renk, q=.5, kont=1., tel=3.2, kab=None, uc=.5, golge=.5, gr=4., par=.4, sert=.12, koyu=.3, telc=0, tela=.6):
         """saç ya da sakal tutamı: yol boyunca kalınlaşıp ucu incelen, boyuna telli. uc: ucun inceldiği yer (0..1)"""
         Q = yol(P, False, 10); n = len(Q); u = np.linspace(0, 1, n); W = w*np.clip(u/.18, .35, 1)**.6*np.clip((1-u)/max(1e-3, 1-uc), .04, 1)**.75; t = np.gradient(Q, axis=0); t /= np.maximum(np.hypot(t[:, 0], t[:, 1]), 1e-9)[:, None]; N = np.stack([-t[:, 1], t[:, 0]], 1); T = cKDTree(Q)

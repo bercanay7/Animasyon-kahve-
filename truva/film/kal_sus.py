@@ -28,6 +28,8 @@ def sus(ad, k=4):
     if not ad.startswith('ot'):
         b = cv2.morphologyEx(b, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(2.2*k)+1,)*2)); mv = cv2.morphologyEx((mavi > .3).astype(np.uint8)*m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9*k)+1,)*2)); mv = cv2.morphologyEx(mv, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(5*k)+1,)*2)); a = np.maximum(a, cv2.GaussianBlur(mv.astype(f32), (0, 0), .7*k)); b |= mv
     n, lab, st, _ = cv2.connectedComponentsWithStats(b); en_az = (9 if ad.startswith('ot') else 6)*k*k; tut = np.isin(lab, [i for i in range(1, n) if st[i, 4] > en_az and not (st[i, 2] > 3.2*st[i, 3] and v_[lab == i].mean() < 104)]).astype(np.uint8); tut = cv2.dilate(tut, np.ones((int(1.6*k)+1,)*2, np.uint8)); a = a*cv2.GaussianBlur(tut.astype(f32), (0, 0), .35*k)*m
+    if ad in ('ot8', 'ot9', 'ot10', 'ot13'):      # çerçeveye dayanan dip: incelerek biter
+        yk = np.nonzero(a.max(1) > .3)[0].max(); a *= np.clip((yk-np.arange(H))/(17*k), 0, 1)[:, None]**.8; mx = np.nonzero(a[max(0, yk-30*k):yk-14*k].max(0) > .3)[0]; ox = (mx.min()+mx.max())/2 if len(mx) else W/2; yr = np.clip(1.25-(yk-np.arange(H))[:, None]/(26*k), 0, 1); a *= np.clip(1.2-np.abs(np.arange(W)[None]-ox)/(k*(16-13*yr)), 0, 1)*(yr > 0)+(yr <= 0)
     # kenardaki koyu zemin payını renkten çıkar
     A = a[..., None]; F = np.where(A > .05, (f-alt*(1-A))/np.maximum(A, .25), f); F = np.clip(F*np.clip(A*1.2, 0, 1)+f*(1-np.clip(A*1.2, 0, 1)), 0, 255); _c[ad] = (F.astype(np.uint8), np.clip(a, 0, 1).astype(f32), int(x0), int(y0)); return _c[ad]
 if __name__ == '__main__':

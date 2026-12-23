@@ -8,7 +8,7 @@ P = {}                                                 # kimlik -> (ses, sözcü
 for r in B:
     c = A['cekim'].get(r['ad'])
     if not c: continue
-    f = f"{VO}/{r['ad']}_{c}"; x = oku(f+'.mp3'); W = json.load(open(f+'.w.json'))['soz']; g = 1. if c == 'g' else 10**((A['seviye'].get(r['ad'], -18.)-lufs(f+'.mp3'))/20); x = x*g; S = json.load(open(f'{K}/../senaryo.json')); S = {q['id']: len(q['tts'].split()) for q in S}; p = 0; e = np.convolve(np.abs(x), np.ones(480)/480, 'same')
+    f = f"{VO}/{r['ad']}_{c}"; x = oku(f+'.mp3'); W = json.load(open(f+('.el.json' if os.path.exists(f+'.el.json') else '.w.json')))['soz']; g = 1. if c == 'g' else 10**((A['seviye'].get(r['ad'], -18.)-lufs(f+'.mp3'))/20); x = x*g; S = json.load(open(f'{K}/../senaryo.json')); S = {q['id']: len(q['tts'].split()) for q in S}; p = 0; e = np.convolve(np.abs(x), np.ones(480)/480, 'same')
     for j, i in enumerate(r['idler']):
         w = W[p:p+S[i]]; p += S[i]; nx = W[p] if p < len(W) else None; a = w[0][1]; b = w[-1][2]; on = 0. if j == 0 and a < .12 else a-min(.10, a if j == 0 else .10); s1 = min(b+.16, (nx[1]-.03) if nx else len(x)/SR)
         k0, k1 = int(on*SR), int(s1*SR); y = x[k0:k1].copy(); m = int(.018*SR); y[:m] *= np.linspace(0, 1, m); q = int(.07*SR); y[-q:] *= np.linspace(1, 0, q)**1.3; P[i] = dict(y=y, w=[[t, u-on, v-on] for t, u, v in w], dogal=(nx[1]-b) if nx else .8)

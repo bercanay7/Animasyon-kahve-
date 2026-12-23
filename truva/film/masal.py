@@ -40,7 +40,7 @@ def _ornek(p, kam, x, y, sc, rot, sx, sy, bukum, bul=0.):
     sz = (x1-x0, y1-y0); M = np.hstack([A, (b-(x0, y0))[:, None]]); ip = cv2.INTER_CUBIC if m > 1.25 else cv2.INTER_LINEAR
     if bukum is None: r = cv2.warpAffine(R, M, sz, flags=ip); n = cv2.warpAffine(N, M, sz, flags=cv2.INTER_LINEAR, borderValue=(127, 127)); t = cv2.warpAffine(T, M, sz, flags=cv2.INTER_LINEAR, borderValue=65535)
     else:
-        gw, gh = max(6, sz[0]//36), max(6, sz[1]//30); gx, gy = np.meshgrid(np.linspace(x0, x1, gw, dtype=f32), np.linspace(y0, y1, gh, dtype=f32)); wx, wy = (gx-W/2)/z+X, (gy-H/2)/z+Y; dx, dy = bukum(wx, wy); I = np.linalg.inv(A); ax, ay = gx-dx*z-b[0], gy-dy*z-b[1]; mp = np.dstack([I[0, 0]*ax+I[0, 1]*ay, I[1, 0]*ax+I[1, 1]*ay]).astype(f32); g = np.array([[(gw-1)/sz[0], 0, 0], [0, (gh-1)/sz[1], 0]], np.float64); mp = cv2.warpAffine(mp, g, sz, flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE); r = cv2.remap(R, mp, None, ip); n = cv2.remap(N, mp, None, cv2.INTER_LINEAR, borderValue=(127, 127)); t = cv2.remap(T, mp, None, cv2.INTER_LINEAR, borderValue=65535)
+        gw, gh = max(6, sz[0]//36), max(6, sz[1]//30); gx, gy = np.meshgrid(np.linspace(x0, x1, gw, dtype=f32), np.linspace(y0, y1, gh, dtype=f32)); wx, wy = (gx-W/2)/z+X, (gy-H/2)/z+Y; dx, dy = bukum(wx, wy); I = np.linalg.inv(A); ax, ay = gx-dx*z-b[0], gy-dy*z-b[1]; mp = np.dstack([I[0, 0]*ax+I[0, 1]*ay, I[1, 0]*ax+I[1, 1]*ay]).astype(f32); g = np.array([[(gw-1)/sz[0], 0, 0], [0, (gh-1)/sz[1], 0]], np.float64); mp = cv2.warpAffine(mp, g, sz, flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE); r = cv2.remap(R, mp, None, ip); n = cv2.remap(N, mp, None, cv2.INTER_LINEAR, borderValue=(127, 127)); t = cv2.remap(T, mp, None, cv2.INTER_LINEAR, borderValue=65535)
     if bul > 0: r = cv2.GaussianBlur(r, (0, 0), bul*S); n = cv2.GaussianBlur(n, (0, 0), bul*S)
     return (slice(y0, y1), slice(x0, x1)), r, n, t, (A, b, k)
 class Bukum:
@@ -155,12 +155,20 @@ def _alan(p):
     return p._al
 KAM = {}                                             # önerilen kamera: (x, y, z) masal dünyası
 for _a, _x, _y in (('odysseus', 0, 0), ('firtina', 2900, 0), ('tapinak', 5900, -200), ('kiz', 8800, 0), ('kahin', 11700, 0), ('nefes', 14600, 0), ('ip', 17500, 0), ('saz', 20400, 0), ('ev', 23300, 0)): KAM[_a] = (_x+960, _y+540, 1.)
-KAM.update({'m_'+k: v for k, v in list(KAM.items())}); KAM.update(m_tapinak_isik=KAM['tapinak'], m_firtina_dev=KAM['firtina'], m_firtina_orta=KAM['firtina'], m_firtina_on=KAM['firtina'], m_gemi_1=KAM['firtina'], m_gemi_2=KAM['firtina'], m_gemi_3=KAM['firtina'])
+KAM.update({'m_'+k: v for k, v in list(KAM.items())}); KAM.update(m_kiz_gemi=KAM['kiz'], m_kiz_duman=KAM['kiz'], m_kiz_ortu=KAM['kiz'], m_kiz_sac=KAM['kiz'], m_tapinak_isik=KAM['tapinak'], m_firtina_dev=KAM['firtina'], m_firtina_orta=KAM['firtina'], m_firtina_on=KAM['firtina'], m_gemi_1=KAM['firtina'], m_gemi_2=KAM['firtina'], m_gemi_3=KAM['firtina'])
 def uc(ad): p = resim(ad); return tuple(p.giris), tuple(p.cikis)
 def yol_ip(a, b, kam, egri_=.22):
     """a ve b dünya noktaları; motor.iplik için ekran noktaları (1080p birimi), hafif salınan yay"""
     A, B = np.array(a, float), np.array(b, float); d = B-A; n = np.array([-d[1], d[0]])*egri_; X, Y, z = kam; return [((p[0]-X)*z+960, (p[1]-Y)*z+540) for p in (A, A+d*.22+n*.8, A+d*.5+n*.15, A+d*.78-n*.6, B)]
 # ---------- hazır sahneler
+def kiz(K, kam, t, u=1., ruzgar_=1., gemi=1.):
+    """F05: sunağın önünde kız. u: çizilme (önce sunak ve duman, sonra yüz, sonra örtü); ruzgar_: örtü ve saçın çırpınması"""
+    m = KAM['kiz'][:2]; us = lambda a, b: kis((u-a)/(b-a)); C = lambda ad, uu_, **k: ciz(K, ad, kam, uu_, merkez=m, **k); g = ruzgar_; o, s, d = resim('m_kiz_ortu'), resim('m_kiz_sac'), resim('m_kiz_duman'); ne = 2.2*math.sin(t*.9)
+    if gemi > 0: q = resim('m_kiz_gemi'); C('m_kiz_gemi', us(.62, 1.), derin=.80, x=q.mil[0]+3*math.sin(t*.5), y=q.mil[1]+2.5*math.sin(t*.8), a=gemi, bukum=dalgali(t, 1.6, 210, .8), parlak=.82)
+    C('m_kiz_duman', us(.0, .6), derin=.94, bukum=Bukum(lambda x, y: ((lambda h: (h*(15*np.sin(y*.013+t*1.5)+8*np.sin(y*.029+t*2.3)+10*h*g), h*4*np.sin(x*.016-t*1.3)))(np.clip((d.mil[1]-y)/330, 0, 1.8))), 70), akis=(.35, 3, t*.5), parlak=.92)
+    C('m_kiz_ortu', us(.55, 1.), derin=.97, y=o.mil[1]+ne*.6, bukum=ucus(t, o.mil[0]-40, o.mil[0]+760, 34*g, 560, .8, 1.3), akis=(.20, 3, t*.5))
+    C('m_kiz_sac', us(.5, .95), derin=1., y=s.mil[1]+ne*.6, bukum=ucus(t, s.mil[0], s.mil[0]+640, 30*g, 420, 1.05, 1.3))
+    q = resim('m_kiz'); C('m_kiz', us(.05, .85), sy=1+.0022*math.sin(t*.9), ortu=1); return K
 def tapinak(K, kam, t, u=1., isik=1.):
     """F05 başı. u: çizilme; isik 0..1: kapıdan taşan ışık (u'nun sonunda aç)"""
     m = KAM['tapinak'][:2]; p = resim('m_tapinak'); kx, ky = p.j['kapi']; F = K[0]

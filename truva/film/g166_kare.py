@@ -17,7 +17,7 @@ def k_kral(t=2.):
 def k_alev(t=2.): kam = (270, 420, 5.5); K = levha('166r_z').ciz(kam); ates.sehir(K, kam, t); ates.kivilcim(K, kam, t); return K, kam
 def k_gemi(t=2.):
     kam = ay.sigdir((880, 930, 3.)); K = levha('166r_z').ciz(kam); ay.yol(K, kam, t, kay=985); o = .56; X, Y = 1078, 1062; koy(K, 'g_gemi', X, Y, kam, o); ates.mesale(K, kam, X+(1336-1165)*o, Y+(868-1079)*o, t, boy=34*o); return K, kam
-def k_eller(t=2.): kam = (548, 985, 8.6); K = levha('166r_z').ciz(kam); koy(K, 'g_at_kapali', kam=kam, golge=.4); koy(K, 'g_genc', 628, 1165, kam, golge=.4); return K, kam
+def k_eller(t=2.): kam = (560, 950, 8.6); K = levha('166r_z').ciz(kam); koy(K, 'g_at_kapali', kam=kam, golge=.4); koy(K, 'g_genc', 640, 1120, kam, golge=.4); return K, kam
 def k_alt(t=2.): kam = ay.sigdir((597, 1100, 1.62)); K = levha('166r').ciz(kam); return K, kam
 def k_uyku(t=2.): kam = (640, 500, 4.4); K = levha('166r_z').ciz(kam); return K, kam
 def k_tam(t=2.): kam = ay.sigdir((597, 480, 1.6)); K = levha('166r').ciz(kam); return K, kam
