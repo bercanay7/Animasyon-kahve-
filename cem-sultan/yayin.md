@@ -25,8 +25,9 @@ Bölümler:
 9:12 Pazarlık ölünce de bitmedi
 
 Notlar
-- Görüntüler, Cem öldükten yirmi ay sonra basılan bir kitabın tahta baskılarından kuruldu: Guillaume Caoursin, Rhodiorum historia (Ulm, Johann Reger, 1496; Boston Public Library, kamu malı). Yüzler Alman ustanın hayalidir; Cem'in doğrulanmış bir portresi bilinmiyor. Selçuk Hatun, Cem'in annesi, Süleyman ve Sinan Bey için kitaptaki başka kişiler kullanıldı; bazı parçalar bu dile uygun olarak yeniden çizildi.
+- Görüntüler, Cem öldükten yirmi ay sonra basılan bir kitabın tahta baskılarından kuruldu: Guillaume Caoursin, Rhodiorum historia (Ulm, Johann Reger, 1496; Boston Public Library, kamu malı). Yüzler Alman ustanın hayalidir; Cem'in doğrulanmış bir portresi bilinmiyor. Selçuk Hatun, Cem'in annesi, Süleyman, Sinan Bey ve VI. Alexander için kitaptaki başka kişiler kullanıldı; bazı parçalar bu dile uygun olarak yeniden çizildi.
 - Kurye, taşıdığı mühür ve mektupların görünüşü kurgudur. Anlattığı olaylar kaynaklardandır.
+- Cem 1489'da Papa VIII. Innocentius'a verildi; 1494–95 sahnelerindeki papa, 1492'de seçilen VI. Alexander'dır.
 - Mektuplar bugünkü Türkçeyle sadeleştirildi.
 - 160 kilo bizim hesabımız (45.000 Venedik dukası).
 - 300.000 altınlık mektubun gerçekliği tartışmalıdır. Zehirlenme söylentisi kanıtlanmamıştır.

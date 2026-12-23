@@ -41,7 +41,7 @@ def f_f8(t):
     ta, tg = A('F08@annesini')-.2, A('F08@ağladı')-.55
     if t < ta: F = zemin(t, 150); tas(F, 640); q = PAPA(); bas(F, q, MT(q, 1540, 1960, 1370, 800, .62), golge=.4); bas(F, CEM119(), MT(CEM119(), 1230, 3310, 700+18*io(sg(t, f8, ta)), 1000, .44), golge=.5); F = kaynat(F, t); return isik(F, 1000, 560, .62, .8)
     if t < tg:
-        F = zemin(t, 330); q = ANNE(); u = sg(t, ta, ta+.5); bas(F, q, MT(q, 1065, 2600, 560, 1110, 2.9+.06*(t-ta)), a=.75*u, golge=.3); tc = A('F08@çocuklarını')-.15; n = np.zeros((H, W), f32); cv2.line(n, (1050, 860), (1900, 866), 1., 7, cv2.LINE_AA); cizgi(F, n, sg(t, tc, tc+.3)); p = pabuc(); [bas(F, p, np.array(((s, 0, x-255*s), (0, s, 800-150*s)), f32), a=sg(t, tc+i*.2, tc+i*.2+.3), golge=.4) for i, (x, s) in enumerate(((1250, .72), (1630, .60)))]; F = kaynat(F, t); return isik(F, 960, 520, .85, .55)
+        F = zemin(t, 330); q = ANNE(); u = sg(t, ta, ta+.5); bas(F, q, MT(q, 1365, 2690, 560, 1110, 2.7+.06*(t-ta)), a=.75*u, golge=.3); tc = A('F08@çocuklarını')-.15; n = np.zeros((H, W), f32); cv2.line(n, (1050, 860), (1900, 866), 1., 7, cv2.LINE_AA); cizgi(F, n, sg(t, tc, tc+.3)); p = pabuc(); [bas(F, p, np.array(((s, 0, x-255*s), (0, s, 800-150*s)), f32), a=sg(t, tc+i*.2, tc+i*.2+.3), golge=.4) for i, (x, s) in enumerate(((1250, .72), (1630, .60)))]; F = kaynat(F, t); return isik(F, 960, 520, .85, .55)
     p = cem_goz(.1, .5, .28+.72*max(0, 1-abs(t-tg-.75)/.1)); F = zemin(t, 40); z = 3.6; bas(F, p, MT(p, 1285, 1345, 960, 540, z)); goz_yasi(F, 960+(1262-1285)*z, 540+(1334-1345)*z, (t-tg-.8)/1.1); F = kaynat(F, t); return isik(F, 960, 540, .55, .85)
 def kapilar(F, u):   # u: 0 kapalı, 1 açık
     k = kanat()
@@ -75,8 +75,8 @@ def f_f14(t):
     F = kaynat(F, t); isik(F, 960, 640, .9, .5); return yazi(F, '120.000 ALTIN', 960, 190, 210, 'bebas', sg(t, A('F15@yüz')-.05, A('F15@yüz')+.15), serit=False)
 def sandikF(F, X, Y, s, u, n=170, para=True):   # u: 0 kapalı, 1 açık
     sn, kp = sandik(), kapak(); m = lerp(1, -.75, u)
-    if u > .3 and para: [koy(F, SIK, X+x*s, Y+40*s+min(y, 0)*s*.95, .48*s, rot=q, sy=e, par=p, golge=.4, off=(4, 6)) for y, x, e, q, p, k in yigin(n, 0, 10, 175, 150, 21) if abs(x) < 390] if u > .5 else None
-    if u > .5: bas(F, kp, np.array(((s, 0, X-450*s), (0, s*m, Y-280*s*m-60*s*u)), f32), golge=.3); para and [koy(F, SIK, X+x*s, Y+40*s+min(y, 0)*s*.95*min(1, (u-.5)*2), .48*s, rot=q, sy=e, par=p, golge=.4, off=(4, 6)) for y, x, e, q, p, k in yigin(n, 0, 10, 175, 150, 21) if abs(x) < 390]
+    if u > .3 and para: [koy(F, SIK, X+x*s, Y+40*s+min(y, 0)*s*.95, .48*s, rot=q, sy=e, par=p, golge=.4, off=(4, 6)) for y, x, e, q, p, k in yigin(n, 0, 10, 175, 150, 21) if abs(x) < 325] if u > .5 else None
+    if u > .5: bas(F, kp, np.array(((s, 0, X-450*s), (0, s*m, Y-280*s*m-60*s*u)), f32), golge=.3); para and [koy(F, SIK, X+x*s, Y+40*s+min(y, 0)*s*.95*min(1, (u-.5)*2), .48*s, rot=q, sy=e, par=p, golge=.4, off=(4, 6)) for y, x, e, q, p, k in yigin(n, 0, 10, 175, 150, 21) if abs(x) < 325]
     bas(F, sn, np.array(((s, 0, X-450*s), (0, s, Y-260*s)), f32), golge=.5, off=(18, 20))
     if u <= .5: bas(F, kp, np.array(((s, 0, X-450*s), (0, s*m, Y-280*s*m+8-60*s*u)), f32), golge=.3)
     return F
@@ -103,10 +103,10 @@ def f_f18(t):
 def f_f20(t): F = zemin(t, 40); z = kf(t, [(f20, 1.05), (f21, 1.14, lambda u: u)]); tahtta(F, 960, 1480*z*.98+40, z); F = kaynat(F, t); isik(F, 960, 470, .62, .75); return F
 def yalayan(t, ic=False):
     F = zemin(t, 90); e = ELBAS(); K_ = 2.6; bas(F, e, MT(e, 1190, 1760, 760, 500, K_), golge=.5, off=(16, 18)); s = math.sin(t*5.2); mx, my = 782, 548; i = np.zeros((H, W), f32); m = np.zeros((H, W), f32); u = -.35*s
-    d = T.q(yum([(mx-30, my-20), (mx+34, my-34-14*u), (mx+92, my-30-40*u), (mx+146, my-4-62*u), (mx+118, my+22-46*u), (mx+44, my+36-16*u), (mx-30, my+22)], 2)); cv2.fillPoly(m, d, 1., cv2.LINE_AA, 3); cv2.polylines(i, d, True, 1., 7, cv2.LINE_AA, 3); cv2.polylines(i, T.q([(mx-6, my+2), (mx+50, my-2-14*u), (mx+104, my-6-40*u)]), False, 1., 5, cv2.LINE_AA, 3); y = 560+120*s; el = ELEL()
-    if ic: q = belge(6, 700, 900, seed=52); bas(F, q, MT(q, 34, 450, mx+150, y, .92, r=.05*s), golge=.55, off=(18, 24), ton=1.16); bas(F, el, MT(el, 1440, 1990, mx+420, y+400, 2.0), golge=.5)
-    else: bas(F, zarf(), mektupM(mx+150+176, y, .76, 1.5+.05*s), golge=.55, off=(18, 24), ton=1.16); bas(F, el, MT(el, 1440, 1990, mx+330, y+370, 2.0), golge=.5)
-    iz = np.zeros((H, W), f32); cv2.line(iz, (mx+146+16, int(y-190)), (mx+146+16+int(8*s), my), 1., 34, cv2.LINE_AA); F *= (1-.20*cv2.GaussianBlur(iz, (0, 0), 5))[..., None]
+    d = T.q(yum([(mx-30, my-20), (mx+34, my-34-14*u), (mx+84, my-34-34*u), (mx+122, my-14-50*u), (mx+122, my+16-46*u), (mx+88, my+32-34*u), (mx+44, my+36-16*u), (mx-30, my+22)], 2)); cv2.fillPoly(m, d, 1., cv2.LINE_AA, 3); cv2.polylines(i, d, True, 1., 7, cv2.LINE_AA, 3); y = 560+120*s; el = ELEL()
+    if ic: q = belge(6, 700, 900, seed=52); bas(F, q, MT(q, 34, 450, mx+122, y, .92, r=.05*s), golge=.55, off=(18, 24), ton=1.16); bas(F, el, MT(el, 1440, 1990, mx+420, y+400, 2.0), golge=.5)
+    else: bas(F, zarf(), mektupM(mx+122+176, y, .76, 1.5+.05*s), golge=.55, off=(18, 24), ton=1.16); bas(F, el, MT(el, 1440, 1990, mx+330, y+370, 2.0), golge=.5)
+    iz = np.zeros((H, W), f32); cv2.line(iz, (mx+122+16, int(y-190)), (mx+122+16+int(8*s), my), 1., 34, cv2.LINE_AA); F *= (1-.20*cv2.GaussianBlur(iz, (0, 0), 5))[..., None]
     carp(F, 1-m); F += carp(kagit(3, 3, .92).copy(), m); cizgi(F, i); F = kaynat(F, t); return isik(F, 1000, 520, .75, .6)
 @plan(f21, f22)
 def f_f21(t):
@@ -147,7 +147,7 @@ g1, g2, g4, g5, g6, g7, g8, g9, g10, g11, g12, g13, g14, g16, g17, g18, g19, g20
 def f_g1(t):
     ty = A('G01@soyuldu')-.15; F = zemin(t); d = sg(t, ty-.3, ty); k = (min(t, ty)-g1)*620; kir(F, 2600+k, 780, v=2); elci_atli(F, 940+30*math.sin(t*3), 1000, 1.05, t, d); u = ou(sg(t, ty-.35, ty+.05)); q = K45()
     if u > 0: [bas(F, q, MT(q, 930, 1090, lerp(X0, X1, u), Y, 1.7, r=r, sx=sx), golge=.55, off=(16, 22), ton=1.1) for X0, X1, Y, r, sx in ((-500, 250, 700, -.35, 1), (2450, 1680, 760, .30, -1))]
-    F = kaynat(F, t); isik(F, 960, 520, .75, .6); kunye(F, t, A('G01@papanın')-.1, ty-.4, 'Papanın elçisi', x=1330, y=130); return yazi(F, '1494', 250, 150, 150, 'bebas', sg(t, C('G01')-.1, C('G01')+.1)*(1-sg(t, ty-.5, ty-.3)), serit=True)
+    F = kaynat(F, t); isik(F, 960, 520, .75, .6); kunye(F, t, A('G01@papanın')-.1, ty-.4, 'Yeni papanın elçisi', x=1230, y=130); return yazi(F, '1494', 250, 150, 150, 'bebas', sg(t, C('G01')-.1, C('G01')+.1)*(1-sg(t, ty-.5, ty-.3)), serit=True)
 @plan(g2, g4)
 def f_g2(t):
     F = zemin(t, 0, 200); m = np.zeros((H, W), f32); r = random.Random(3); [cv2.line(m, (int(x), int(y)), (int(x+l), int(y+r.uniform(-5, 5))), 1., 4, cv2.LINE_AA) for x, y, l in ((r.uniform(-100, W), r.uniform(0, H), r.uniform(40, 190)) for _ in range(120))]; cizgi(F, m, .8); u = in2(sg(t, g2-.05, g2+.45)); z = 1.0+.03*(t-g2); bas(F, zarf(), mektupM(960, lerp(-500, 540, u), .98*z, lerp(.8, -.07, u)), golge=.6, off=(22, 30), ton=1.16); koy(F, KURSUN, 965, lerp(-500, 550, u), .52*z, rot=.3, golge=.6); F = kaynat(F, t); return isik(F, 960, 540, .7, .7)
@@ -171,8 +171,9 @@ def f_g6(t):
     F = sah(t, 89, [(ti, (1330, 1400, 1.9)), (g7, (1350, 1380, 2.1), lambda u: u)], acil=ti); kunye(F, t, ti+.1, g7, 'Fransa kralı', y=870); return F
 @plan(g7, g9)
 def f_g7(t):   # ödünç: Cem bir yakadan ötekine, karşılığında 500.000
-    S1 = zemin(t, 40); cek(S1, t, 119, [(g7, (1530, 1200, 1.5)), (g9, (1530, 1200, 1.6), lambda u: u)], X=460, Y=430); S1 = kaynat(S1, t); isik(S1, 460, 430, .5, .7); S2 = zemin(t, 330); cek(S2, t, 89, [(g7, (1330, 1400, 1.6)), (g9, (1330, 1400, 1.7), lambda u: u)], X=1470, Y=430); S2 = kaynat(S2, t+.2); isik(S2, 1470, 430, .5, .7); F = zemin(t); ikili(F, S1, S2, 985); u = io(sg(t, A('G07@ödünç')-.3, A('G07@ödünç')+.9)); q = CEM57T(); w = sg(t, g7+.1, g7+.5); bas(F, q, MT(q, 1950, 3230, lerp(560, 1360, u), 1130+(1-ou(w))*700-14*abs(math.sin(t*7))*(0 < u < 1), .40, r=.03*math.sin(t*7)*(0 < u < 1)), golge=.55, off=(14, 16)); tb = A('G08@beş')-.15; v = sg(t, tb, tb+.8)
+    S1 = zemin(t, 40); cek(S1, t, 115, [(g7, (1360, 1270, 1.5)), (g9, (1360, 1270, 1.6), lambda u: u)], X=460, Y=430); S1 = kaynat(S1, t); isik(S1, 460, 430, .5, .7); S2 = zemin(t, 330); cek(S2, t, 89, [(g7, (1330, 1400, 1.6)), (g9, (1330, 1400, 1.7), lambda u: u)], X=1470, Y=430); S2 = kaynat(S2, t+.2); isik(S2, 1470, 430, .5, .7); F = zemin(t); ikili(F, S1, S2, 985); u = io(sg(t, A('G07@ödünç')-.3, A('G07@ödünç')+.9)); q = CEM57T(); w = sg(t, g7+.1, g7+.5); bas(F, q, MT(q, 1950, 3230, lerp(560, 1360, u), 1130+(1-ou(w))*700-14*abs(math.sin(t*7))*(0 < u < 1), .40, r=.03*math.sin(t*7)*(0 < u < 1)), golge=.55, off=(14, 16)); tb = A('G08@beş')-.15; v = sg(t, tb, tb+.8)
     if v > 0: [koy(F, SIK, 500+x*.75, 1060+y*.9-(1-min(1, max(0, v*1.8-k)*2.2))*700, .36, rot=qq, sy=e, par=p, golge=.4, off=(4, 6)) for y, x, e, qq, p, k in yigin(120, 0, 0, 150, 210, 9) if v*1.8 > k]
+    kunye(F, t, g7+.15, tb+.2, 'Papa VI. Alexander, 1492’den beri', x=40, y=880, bo=62)
     return yazi(F, '500.000 REHİN', 500, 800, 130, 'bebas', sg(t, tb+.3, tb+.5), serit=True)
 @plan(g9, g12)
 def f_g9(t):
@@ -182,7 +183,7 @@ def f_g12(t):
     F = zemin(t); u = sg(t, g12, g13); k = 560*(u-.42*u*u); kir(F, 400+k, 690, v=1); q = ATLI(); f = t*lerp(8, 3.2, u); r_ = lerp(-.06, .05, io(u))+.02*math.sin(f); M_ = MT(q, 900, 2700, 960, 1010-abs(math.sin(f))*lerp(30, 6, u), 1.05, r=r_); bas(F, q, M_, golge=.55, off=(14, 20), ton=1.1); cem_kafa(F, M_, 1.05, r=r_+lerp(0, .34, io(u))); F = kaynat(F, t); F *= np.array((.92, .86, .86), f32)*f32(lerp(1, .82, u)); return isik(F, 960, 520, .7, .7)
 @plan(g13, g14)
 def f_g13(t):
-    ty = A('G13@okuyacak')-.3; F = cantali(t, 1.2); F *= lerp(.8, .5, sg(t, g13, g14)); b = belge(7, 1000, 1200, seed=61); u = ou(sg(t, g13, g13+.8)); v = in2(sg(t, ty+.3, g14+.9)); S = zemin(t, 0); X, Y = 960, lerp(1800, 560, u)+v*900; bas(F, b, MT(b, 500, 600, X, Y, 1.05, r=lerp(-.2, .03, u)+v*.35), golge=.6, off=(24, 30), ton=1.12); a = ANNE(); bas(F, a, MT(a, 1065, 2500, X, Y+60, 2.2, r=.03+v*.35), a=.30*sg(t, A('G13@annesinden')-.1, A('G13@annesinden')+.5)*(1-v), golge=0); F = kaynat(F, t, 5); isik(F, 960, 540, .66, .75); s = sg(t, ty, ty+1.6); s > 0 and F.__setitem__(slice(None), F*(1-s*.0)+cv2.GaussianBlur(F, (0, 0), .1+16*s)*1.0-F*1.0*(1-0)) if False else None
+    ty = A('G13@okuyacak')-.3; F = cantali(t, 1.2); F *= lerp(.8, .5, sg(t, g13, g14)); b = belge(7, 1000, 1200, seed=61); u = ou(sg(t, g13, g13+.8)); v = in2(sg(t, ty+.3, g14+.9)); S = zemin(t, 0); X, Y = 960, lerp(1800, 560, u)+v*900; bas(F, b, MT(b, 500, 600, X, Y, 1.05, r=lerp(-.2, .03, u)+v*.35), golge=.6, off=(24, 30), ton=1.12); a = ANNE(); bas(F, a, MT(a, 1365, 2530, X, Y+60, 2.2, r=.03+v*.35), a=.30*sg(t, A('G13@annesinden')-.1, A('G13@annesinden')+.5)*(1-v), golge=0); F = kaynat(F, t, 5); isik(F, 960, 540, .66, .75); s = sg(t, ty, ty+1.6); s > 0 and F.__setitem__(slice(None), F*(1-s*.0)+cv2.GaussianBlur(F, (0, 0), .1+16*s)*1.0-F*1.0*(1-0)) if False else None
     if s > 0: F = cv2.GaussianBlur(F, (0, 0), .3+13*s)
     kunye(F, t, g13+.5, ty-.1, 'Napoli'); return F
 def karanlik(): return np.zeros((H, W, 3), f32)+np.array((.045, .040, .044), f32)
@@ -221,9 +222,9 @@ def kumas():   # sarık bezi: uzun, yumuşak kıvrımlar
     return s.P()
 @plan(g20, gson)
 def f_g20(t):   # sarığın bezi ekranı örter
-    tk = A('G20@sarığının')-.35; F = zemin(t, 100); h = TURBAN()
-    if t < tk: bas(F, h, MT(h, 1090, 1600, 960, 540, 2.5+.10*(t-g20), r=-.03), golge=0); F = kaynat(F, t); ters(F); return isik(F, 960, 520, .55, .85)
-    k_ = 1-io(sg(t, tk, tk+1.1)); k_ > .02 and bas(F, h, MT(h, 1090, 1600, 960, 540, 2.65*k_, r=-.03-(1-k_)*5), golge=0); ters(F); isik(F, 960, 520, .55, .85); q = kumas(); u = (t-tk)/2.5
+    tk = A('G20@sarığının')-.35; F = zemin(t, 100); h = SARIK()
+    if t < tk: bas(F, h, MT(h, 1246, 1212, 960, 540, 3.1+.10*(t-g20), r=-.02), golge=0); F = kaynat(F, t); ters(F); return isik(F, 960, 520, .55, .85)
+    k_ = 1-io(sg(t, tk, tk+1.1)); k_ > .02 and bas(F, h, MT(h, 1246, 1212, 960, 540, 3.25*k_, r=-.03-(1-k_)*5), golge=0); ters(F); isik(F, 960, 520, .55, .85); q = kumas(); u = (t-tk)/2.5
     for k in range(6):
         v = io(sg(u, k*.13, k*.13+.35)); yn = 1 if k % 2 == 0 else -1; X = -yn*(W+260)*(1-v)-100
         if v > 0: bas(F, q, np.array(((1, .02*yn, X), (0, .98, k*182-38)), f32), golge=.5, off=(4, 14), ton=1.2)
@@ -240,7 +241,7 @@ def f_h1(t):
 def f_h3(t):
     F = sah(t, 83, [(h3, (1880, 1320, 2.1)), (h4, (1890, 1290, 2.6), lambda u: u)], acil=h3, isk=(960, 480, .65, .72)); return yazi(F, 'İSTANBUL', 260, 150, 120, 'bebas', sg(t, A('H03@istanbula')-.1 if any(q['id'] == 'H03' and q['w'].startswith('istanbula') for q in WORDS) else h3+.6, h3+1.2), serit=True)
 @plan(h4, h5)
-def f_h4(t): F = sah(t, 83, [(h4, (1330, 1500, 1.7)), (h5, (1420, 1490, 1.8), lambda u: u)], acil=h4); kunye(F, t, h4+.3, h5-.05, 'Venedik’in elçisi'); return F
+def f_h4(t): F = sah(t, 83, [(h4, (1590, 1540, 1.9)), (h5, (1610, 1500, 2.0), lambda u: u)], acil=h4); kunye(F, t, h4+.3, h5-.05, 'Venedik’in elçisi', y=860); return F
 def arkadan(t, z, kol=0., X=960, golge=0., yk=560):
     F = zemin(t, 150); d = DUVAR(); bas(F, d, MT(d, 1110, 635, 985, 470, 2.75), a=.38); bayezid_arka(F, X, yk+230*z*.5, 1.0*z, kol, 0)
     F = kaynat(F, t)
@@ -270,11 +271,11 @@ def f_h13(t):
     isik(F, 960, 560, .85, .5); return yazi(F, 'NAPOLİ', 260, 150, 130, 'bebas', sg(t, A('H13@napoli')-.1, A('H13@napoli')+.1), serit=True)
 @plan(h14, h15)
 def f_h14(t):
-    ts = A('H14@sekiz')-.1; F = zemin(t, 60); cek(F, t, 83, [(h14, (1500, 1500, 1.15)), (h15, (1530, 1480, 1.25), lambda u: u)], a=.22); F = kaynat(F, t); i = np.zeros((H, W), f32); r = random.Random(5)
+    ts = A('H14@sekiz')-.1; F = zemin(t, 60); G = zemin(t); kir(G, 3060, 620); kuleler(G, [('a', 640, 985, 520), ('b', 1310, 985, 470), ('d', 1130, 990, 700), ('c', 890, 1000, 860)]); F = F*.74+G*.26; F = kaynat(F, t); i = np.zeros((H, W), f32); r = random.Random(5)
     for j in range(8):
         u = sg(t, ts+j*.13, ts+j*.13+.10); x = 470+j*140
         if u > 0: cv2.line(i, (x, 640), (int(x+r.uniform(-14, 14)*u), int(640+240*u)), 1., 26, cv2.LINE_AA)
-    cizgi(F, i); isik(F, 960, 560, .85, .5); yazi(F, 'OCAK 1499', 960, 190, 120, 'bebas', sg(t, h14+.2, h14+.4)); return yazi(F, '8 GÜN', 960, 430, 300, 'bebas', sg(t, ts, ts+.15))
+    cizgi(F, i); isik(F, 960, 560, .85, .5); yazi(F, 'OCAK 1499', 960, 190, 120, 'bebas', sg(t, h14+.2, h14+.4)); yazi(F, 'NAPOLİ', 260, 150, 130, 'bebas', 1, serit=True); return yazi(F, '8 GÜN', 960, 430, 300, 'bebas', sg(t, ts, ts+.15))
 @plan(h15, h16)
 def f_h15(t): F = sah(t, 31, [(h15, (1540, 1420, 1.08)), (h16, (1540, 1560, 1.16), lambda u: u)], acil=h15, r=.008*math.sin(t*1.8)); return F
 @plan(h16, h17)
@@ -296,7 +297,7 @@ def f_h19(t):
 def f_h20(t): F = zemin(t); k = (t-h20)*170; kir(F, 4000+k, 640); katir_yuru(F, 1180+(t-h20)*20, 975, .50, t*4.3+1.3, altin=False); kurye_golge(F, t, 560+(t-h20)*22, 1090, 1.45); F = kaynat(F, t); F *= np.array((.86, .82, .84), f32); isik(F, 960, 520, .8, .6); return kara(F, t, h21-.6, h21-.05)
 @plan(h21, h22)
 def f_h21(t):
-    F = cantali(t, 1.2); F *= .8; b = bosk(1500, 760, 71); u = ou(sg(t, h21, h21+.8)); Y = lerp(1700, 540, u); bas(F, b, MT(b, 750, 380, 960, Y, 1.14, r=0), golge=.6, off=(24, 30), ton=1.14); yazi(F, 'Sen bister-i gülde yatasın şevk ile handân', 960, Y-90, 84, 'serif'); yazi(F, 'Ben kül döşenem külhen-i mihnetde sebeb ne', 960, Y+70, 84, 'serif'); F = kaynat(F, t, 5); return kara(isik(F, 960, 540, .72, .7), t, h21, h21+1e-3) if False else (isik(F, 960, 540, .72, .7), kunye(F, t, h21+.5, h22-.05, 'Cem Sultan’ın divanından'))[0]
+    F = cantali(t, 1.2); F *= .8; b = bosk(1500, 760, 71); u = ou(sg(t, h21, h21+.8)); Y = lerp(1700, 540, u); bas(F, b, MT(b, 750, 380, 960, Y, 1.14, r=0), golge=.6, off=(24, 30), ton=1.14); [yazi(F, m, 960, Y+dy, 108, 'serif') for m, dy in (('Sen bister-i gülde yatasın', -255), ('şevk ile handân,', -130), ('ben kül döşenem', 75), ('külhen-i mihnetde, sebeb ne', 200))]; F = kaynat(F, t, 5); return kara(isik(F, 960, 540, .72, .7), t, h21, h21+1e-3) if False else (isik(F, 960, 540, .72, .7), kunye(F, t, h21+.5, h22-.05, 'Cem Sultan’ın divanından'))[0]
 @plan(h22, BIT+1)
 def f_h22(t):
     from bc import gul_kul

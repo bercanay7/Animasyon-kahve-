@@ -43,6 +43,8 @@ Kaynaklar: **Th** = L. Thuasne, *Djem-Sultan* (Paris 1892; belgeleri dipnotta ve
 | 33c | Cem'in son mektubunu Sinan Bey, Fransızların hapsinden kaçıp Bayezid'e ulaştırır | Th 377 (Sadeddin) | B |
 | 34 | Bursa, Muradiye'de gömülür | Th 387, Er | A |
 
+| 35 | **Papa değişir:** VIII. Innocentius 25 Temmuz 1492'de ölür, 11 Ağustos'ta VI. Alexander (Borgia) seçilir. 1489–90 sahneleri Innocentius, 1494–95 sahneleri Alexander'dır | cardinals.fiu.edu (1492 konklavı), 1492 conclave ve Pope Innocent VIII maddeleri (23 Aralık arama özeti) | A. İlk kurguda aynı yüz kullanılmıştı; son denetimde yakalandı, etiket ve ayrı yüz kondu |
+
 ## Kullanılmayacaklar (X)
 - Philippine de Sassenage aşkı: 17. yüzyıl romanı. Fransız kralı bile inanmamış (Th 388).
 - Zehirli ustura: *Belleten* 1973 dayanaksız buluyor.

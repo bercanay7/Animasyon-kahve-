@@ -188,7 +188,7 @@ def f_e13(t):
     for i in range(70): T0 = e13+.4+i*.035; u = (t-T0)/.5; x, y = r.uniform(420, 1000), r.uniform(300, 700); u > 0 and koy(F, SIK, x, lerp(-60, y, min(1, u)**2), .20, rot=i, sy=.5 if u >= 1 else abs(math.cos(u*9)), golge=.4, off=(4, 5))
     isik(F, 960, 500, .85, .5); return yazi(F, 'RODOS', 1680, 150, 130, 'bebas', sg(t, A('E13@rodosa')-.1 if any(q['id'] == 'E13' and q['w'].startswith('rodosa') for q in WORDS) else e13+.8, e13+1.3), serit=True)
 @plan(e14, e15)
-def f_e14(t): F = zemin(t, 150); d = DUVAR(); bas(F, d, MT(d, 1110, 635, 985-(t-e14)*9, 540, 2.95), a=.5); isik(F, 960, 480, .7, .7); q = ANNE(); s = 3.3+.12*(t-e14); bas(F, q, MT(q, 1065, 2600, 1080, 1110, s, r=.008*math.sin(t*1.2)), golge=.55, off=(20, 18)); F = kaynat(F, t); kunye(F, t, e14+.35, e15-.1, 'Cem’in annesi, Kahire'); return isik(F, 1000, 500, .8, .5)
+def f_e14(t): F = zemin(t, 150); d = DUVAR(); bas(F, d, MT(d, 1110, 635, 985-(t-e14)*9, 540, 2.95), a=.5); isik(F, 960, 480, .7, .7); q = ANNE(); s = 3.3+.12*(t-e14); bas(F, q, MT(q, 1365, 2690, 1080, 1110, s*.95, r=.008*math.sin(t*1.2)), golge=.55, off=(20, 18)); F = kaynat(F, t); kunye(F, t, e14+.35, e15-.1, 'Cem’in annesi, Kahire'); return isik(F, 1000, 500, .8, .5)
 def gemi_para(F, t, t0, X, Y, n=60):
     r = random.Random(5)
     for i in range(n):
