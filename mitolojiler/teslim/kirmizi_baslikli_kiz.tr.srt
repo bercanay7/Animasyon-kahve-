@@ -576,7 +576,7 @@ Japonya'da şartı koyan, kadının kendisi.
 Adı İzanami. Kapının ardından söylüyor.
 
 140
-00:06:59,272 --> 00:07:00,552
+00:06:59,272 --> 00:07:00,592
 Bana bakma.
 
 141
@@ -609,7 +609,7 @@ Orfeus'un karısı hiç sitem etmiyor.
 Japonya'daki kadın bağırıyor.
 
 148
-00:07:24,052 --> 00:07:25,892
+00:07:24,052 --> 00:07:26,308
 Beni nasıl utandırırsın!
 
 149
@@ -641,11 +641,11 @@ Makası bırakıyorum.
 Ne diyecektin?
 
 156
-00:07:53,452 --> 00:07:55,692
-Dışarı çıkmam lazım, diyor kız.
+00:07:53,452 --> 00:07:55,252
+Dışarı çıkmam lazım.
 
 157
-00:07:56,172 --> 00:07:57,452
+00:07:56,172 --> 00:07:57,863
 Tuvaletim geldi.
 
 158

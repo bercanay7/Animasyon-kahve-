@@ -17,6 +17,8 @@ for r in R:
     U[-1]['bolum'] = True
 for u in U:                                          # yama: tek cümle başka çekimden (kimlik -> [dosya, ilk sözcük, son sözcük])
     if u['id'] in SEC.get('yama', {}): f, i0, i1 = SEC['yama'][u['id']]; w = json.load(open(f'{V}/{f}.json')); W = [dict(q) for q in w[i0:i1+1]]; [q.update(text=t) for q, t in zip(W, u['okunan'].split())]; y = ses(f'{V}/{f}.mp3'); u.update(w=W, y=y, s=W[0]['start'], bas=max(w[i0-1]['end'], W[0]['start']-.12), son=min(W[-1]['end']+.16, w[i1+1]['start']-.02 if i1+1 < len(w) else 1e9))
+for u in U:                                          # karakter: cümleyi başka biri söyler (kimlik -> [dosya, metin]); dosya ton.py'den geçmiş wav, sözcük zamanları dosya.json
+    if u['id'] in SEC.get('karakter', {}): f, me = SEC['karakter'][u['id']]; w = json.load(open(f'{V}/{f}.json')); y = ses(f'{V}/{f}.wav'); u.update(w=w, y=y, s=w[0]['start'], bas=0.0, son=len(y)/SR, okunan=me, soz=me)
 CUES, WORDS, SOZ, yer = {}, [], {}, []
 for u in U:
     if u['id'] in ART: T = max(T, ART[u['id']]-(u['s']-u['bas'])) if ART[u['id']] >= T else sys.exit(f"{u['id']} sığmıyor: {T:.2f}")
