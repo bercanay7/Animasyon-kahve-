@@ -39,6 +39,8 @@ Kaynaklar: **Th** = L. Thuasne, *Djem-Sultan* (Paris 1892; belgeleri dipnotta ve
 | 31 | Sinan Bey ve Celal Bey yıkar, **sarığının tülbendiyle kefenler** | Ey | B |
 | 32 | Vasiyet: ceset memlekete; Müslümanlara karşı savaşa alet olmasın | Th 363 (Sadeddin) | B |
 | 33 | Papa cesedi ister, kral vermez; Napoli'de kalede on Türk bekler; Ocak 1499'da "sekiz gün" ültimatomu; 29 Ocak'ta tabut çıkar | Th 377, 384–386 (Sanuto) | A |
+| 33b | Bayezid haberi 20 Nisan 1495'ten sonra Venedik elçisi Sagundino'dan alır: ayağa kalkmış, "demek doğru", ellerini başına götürüp "Allah! Allah!", sonra sessizlik; ardından dostluk ve ceset isteği | Th 378 (Sanuto). Thuasne "şükreder gibi" diye yorumluyor; anlatımda **hüküm verilmez** | A/B |
+| 33c | Cem'in son mektubunu Sinan Bey, Fransızların hapsinden kaçıp Bayezid'e ulaştırır | Th 377 (Sadeddin) | B |
 | 34 | Bursa, Muradiye'de gömülür | Th 387, Er | A |
 
 ## Kullanılmayacaklar (X)
