@@ -69,7 +69,7 @@ def alfa(m, k, ice=.45, tuy=1.1, yum=1.):
     """1/0 maskeden yumuşak kenarlı alfa. ice: içeri çekme (birim)"""
     sd = cv2.distanceTransform(m, cv2.DIST_L2, 5)-cv2.distanceTransform(1-m, cv2.DIST_L2, 5); sd = cv2.GaussianBlur(np.clip(sd, -6*k, 6*k), (0, 0), yum*k); return np.clip((sd-ice*k)/(tuy*k)+.5, 0, 1).astype(f32)
 # ---------- örnekten doldurma (Criminisi): düşük ölçekte ararız, büyük ölçekte yumuşak kenarla yeniden oynatırız
-def doldur(im, delik, kaynak=None, kes_=2, k=4, r=9, ara=None, ton=.6, tuy=.6, D=1., sinir=None, gunluk=False, tohum=0, uzak=0.):
+def doldur(im, delik, kaynak=None, kes_=2, k=4, r=9, ara=None, ton=.6, tuy=.6, D=1., sinir=None, gunluk=False, tohum=0, uzak=0., kirp=45):
     """im: k ölçeğinde BGR pencere. delik: aynı boyda 1/0. kaynak: örnek alınabilecek yer (1/0; verilmezse deliğin dışı).
     kes_: arama ölçeği. r: yama yarıçapı (arama pikseli). ara: hedefin çevresinde kaç arama pikseli bakılır (None: her yer). ton: yama rengini çevreye uydurma payı. D: çizgi sürdürme ağırlığı. uzak: uzaktaki kaynağa ceza"""
     f = kes_/k; H, W = int(round(im.shape[0]*f)), int(round(im.shape[1]*f)); A = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(f32); dl = cv2.resize(delik.astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST) > 0; dl = cv2.dilate(dl.astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
@@ -98,13 +98,13 @@ def doldur(im, delik, kaynak=None, kes_=2, k=4, r=9, ara=None, ton=.6, tuy=.6, D
         if uzak > 0: Y, X = np.mgrid[a0+r:a1-r, u0+r:u1-r]; R = R*(1+uzak*np.hypot(Y-cy, X-cx)/100)
         j = int(np.argmin(R)); sy, sx = divmod(j, R.shape[1]); sy, sx = sy+a0+r, sx+u0+r; S = A[sy-r:sy+r+1, sx-r:sx+r+1]; fark = np.clip((T[m]-S[m]).mean(0), -22, 22)*ton; y_ = hed[s]
         A[s] = np.where(y_[..., None], np.clip(S+fark, 0, 255), A[s]); Lb[s] = np.where(y_, A[s] @ np.array([.114, .587, .299], f32), Lb[s]); C[s] = np.where(y_, float((C[s]*m).sum()/n/n), C[s]); adim.append((cy, cx, sy, sx, y_.copy())); bil[s] |= y_; hed[s] &= ~y_
-    return oynat(im, adim, r, f, tuy, ton, hed0, bil0) , adim
+    return oynat(im, adim, r, f, tuy, ton, hed0, bil0, kirp=kirp), adim
 def doldur_yakin(im, delik, kaynak=None, pay=90, k=4, **a):
     """deliğin çevresine kırparak doldurur (hızlı)"""
     ys, xs = np.nonzero(delik); p = int(pay*k)
     if a.get('kes_') is None: buyuk = len(ys)/k/k > 9000; a['kes_'] = 1 if buyuk else 2; a['ara'] = (a.get('ara') or 130)//(2 if buyuk else 1)+(30 if buyuk else 0)
     y0, y1, x0, x1 = max(0, ys.min()-p), min(im.shape[0], ys.max()+p), max(0, xs.min()-p), min(im.shape[1], xs.max()+p); y0 -= y0 % k; x0 -= x0 % k; s = np.s_[y0:y1, x0:x1]; g = a.pop('sinir', None); o = im.copy(); q, ad = doldur(im[s], delik[s], None if kaynak is None else kaynak[s], k=k, sinir=None if g is None else g[s], **a); o[s] = q; return o, ad
-def oynat(im, adim, r, f, tuy, ton, hed0, bil0, ince=True):
+def oynat(im, adim, r, f, tuy, ton, hed0, bil0, ince=True, kirp=45):
     """adımları k ölçeğinde yeniden oynatır: önce ton düzeltmesini (Poisson) arama ölçeğinde çözer, sonra yamaları yarım piksel hizayla ve yumuşak kenarla koyar"""
     from scipy.sparse import coo_matrix; from scipy.sparse.linalg import splu
     F = 1/f; H, W = hed0.shape; A = cv2.resize(im, (W, H), interpolation=cv2.INTER_AREA).astype(f32); lab = np.full((H, W), -1, np.int32); dy = np.zeros((H, W), np.int32); dx = dy.copy()
@@ -114,7 +114,7 @@ def oynat(im, adim, r, f, tuy, ton, hed0, bil0, ince=True):
         y2, x2 = ys+ay, xs+ax; ok = (y2 >= 0) & (y2 < H) & (x2 >= 0) & (x2 < W); y2c, x2c = np.clip(y2, 0, H-1), np.clip(x2, 0, W-1); q = no[y2c, x2c]; Sa = kay(y2, x2, dy[ys, xs], dx[ys, xs]); va = Sa-Pp; ic = ok & (q >= 0); Sb = kay(y2, x2, dy[y2c, x2c], dx[y2c, x2c]); vb = Sb-kay(ys, xs, dy[y2c, x2c], dx[y2c, x2c]); v = np.where(ic[:, None], (va+vb)/2, va)
         dis = ok & (q < 0) & bil0[y2c, x2c]; fk = np.abs(np.where(ic[:, None], Sb, A[y2c, x2c])-Sa).max(1); g = 1/(1+(fk/24)**4); g = np.where(ic & (lab[ys, xs] == lab[y2c, x2c]), 1., g)      # çizgi tutmayan dikişte ton bağı kopar
         dia += (ic | dis)*g; I.append(np.nonzero(ic)[0]); J.append(q[ic]); V.append(-g[ic]); b -= v*((ic | dis)*g)[:, None]; b += A[y2c, x2c]*(dis*g)[:, None]
-    dia = dia+2e-4; b += 2e-4*Pp; M = coo_matrix((np.r_[np.concatenate(V), dia], (np.r_[np.concatenate(I), np.arange(n)], np.r_[np.concatenate(J), np.arange(n)])), shape=(n, n)).tocsc(); u = splu(M).solve(b); c = np.zeros((H, W, 3), f32); c[ys, xs] = np.clip((u-Pp)*ton, -45, 45)
+    dia = dia+2e-4; b += 2e-4*Pp; M = coo_matrix((np.r_[np.concatenate(V), dia], (np.r_[np.concatenate(I), np.arange(n)], np.r_[np.concatenate(J), np.arange(n)])), shape=(n, n)).tocsc(); u = splu(M).solve(b); c = np.zeros((H, W, 3), f32); c[ys, xs] = np.clip((u-Pp)*ton, -kirp, kirp)
     o = im.astype(f32).copy(); O = im.shape; T0 = im.astype(f32); bl = cv2.resize(bil0.astype(np.uint8), (O[1], O[0]), interpolation=cv2.INTER_NEAREST); p = r+2; w = int(round((2*p+1)*F))
     for cy, cx, sy, sx, y_ in adim:
         q = np.pad(y_.astype(np.uint8), 2); cc = np.zeros((2*p+1, 2*p+1, 3), f32); a0, b0 = max(0, p-cy), max(0, p-cx); a1, b1 = min(2*p+1, H+p-cy), min(2*p+1, W+p-cx); cc[a0:a1, b0:b1] = c[cy-p+a0:cy-p+a1, cx-p+b0:cx-p+b1]; g = q[..., None].astype(f32); kw = cv2.GaussianBlur(q.astype(f32), (0, 0), 1.6)[..., None]; cc = np.where(g > 0, cc, cv2.GaussianBlur(cc*g, (0, 0), 1.6)/np.maximum(kw, 1e-3)); cc = cv2.resize(cc, (w, w), interpolation=cv2.INTER_LINEAR)

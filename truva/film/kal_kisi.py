@@ -23,18 +23,25 @@ def bas_maske(E, M, m):
     """baş çokgeni: gövdeyle sınırı (soldan sağa açık yol) canlı telle, gerisi figürün üstünden dolanan kutu"""
     B = E['bas']; q = tel(B, kapali=False) if not E.get('bas_duz') else np.array(B, f32); t = E.get('tepe', min(p[1] for p in B)-400); return M(np.vstack([q, [[q[-1][0]+E.get('sag', 90), q[-1][1]], [q[-1][0]+E.get('sag', 90), t], [q[0][0]-E.get('sol', 90), t], [q[0][0]-E.get('sol', 90), q[0][1]]]])) & m
 def kisi_yap(no, kaydet=True, k=4):
-    t = time.time(); g = tel(V.G[no], duz=V.EK.get(no, {}).get('duz', ())); E = V.EK.get(no, {}); ekler = [np.array(p, f32) for p in E.get('tamam', [])+E.get('ek', [])]; w = pencere([g]+ekler+[np.array(p, f32) for p in E.get('kaynak', [])]+[donustur(C['cok'], {**C, 'mer': C.get('mer', tuple(np.mean(C['cok'], 0)))}) for C in E.get('kopya', [])]); x0, y0, x1, y1 = w; im = al2(*w, k); h, wd = im.shape[:2]; M = lambda q: maske(np.asarray(q, f32), x0, y0, wd, h, k)
-    m = M(g)
+    t = time.time(); g = tel(V.G[no], duz=V.EK.get(no, {}).get('duz', ())); E = V.EK.get(no, {}); ekler = [np.array(p['cok'] if isinstance(p, dict) else p, f32) for p in E.get('tamam', [])]+[np.array(u, f32) for p in E.get('tamam', []) if isinstance(p, dict) for u in p['kaynak']]; w = pencere([g]+ekler+[np.array(p, f32) for p in E.get('kaynak', [])]+[donustur(C['cok'], {**C, 'mer': C.get('mer', tuple(np.mean(C['cok'], 0)))}) for C in E.get('kopya', [])]); x0, y0, x1, y1 = w; im = al2(*w, k); h, wd = im.shape[:2]; M = lambda q: maske(np.asarray(q, f32), x0, y0, wd, h, k)
+    m = M(g); ic = M([(700, 700), (3869, 700), (3869, 4074), (700, 4074)]); m &= ic
     for q in E.get('cikar', []): m[M(tel(q)) > 0] = 0
-    sil = np.zeros_like(m); tam = sil.copy(); m[(M([(700, 700), (3869, 700), (3869, 4074), (700, 4074)]) == 0)] = 0
-    for q in E.get('tamam', []): tam |= M(puruzsuz(np.array(q, f32), 3.))
-    tam &= 1-m; m |= tam; sil |= tam
+    sil = np.zeros_like(m)
     for q in E.get('sil', []): sil |= M(q)
-    kay = m.copy(); kay[sil > 0] = 0; kay = cv2.erode(kay, np.ones((9, 9), np.uint8))
+    for q in E.get('koru', []): sil[M(tel(q)) > 0] = 0
+    kay = m.copy(); kay[sil > 0] = 0; kay = cv2.erode(kay, np.ones((13, 13), np.uint8))
     for q in E.get('kaynak', []): kay |= M(q)
     for q in E.get('kaynak_yok', []): kay[M(q) > 0] = 0
     for C in E.get('kopya', []): im, q = kopyala(im, m, C, x0, y0, k); m |= q; sil[q > 0] = 0
-    if (sil & m).any(): im, a = doldur_yakin(im, sil & m, kay, kes_=E.get('kes'), r=E.get('r', 9), k=k, ton=1., sinir=m, ara=E.get('ara', 130), pay=E.get('pay', 90)); print(no, 'sil', len(a), round(time.time()-t, 1), flush=True)
+    T = E.get('tamam', []); duz_ = [q for q in T if not isinstance(q, dict)]; tam = np.zeros_like(m); bek = tam.copy()
+    for q in duz_: tam |= M(puruzsuz(np.array(q, f32), 3.))
+    tam &= 1-m; tm = m | tam; dl = (sil | tam) & tm
+    if dl.any(): im, a = doldur_yakin(im, dl, kay, kes_=E.get('kes'), r=E.get('r', 9), k=k, ton=1., sinir=tm, ara=E.get('ara', 130), pay=E.get('pay', 90), kirp=E.get('kirp', 45 if not tam.any() else 20)); print(no, 'sil', len(a), round(time.time()-t, 1), flush=True)
+    m = tm
+    for C in [q for q in T if isinstance(q, dict)]:      # kendi kaynağı olan tamamlamalar, sırayla
+        q = M(puruzsuz(np.array(C['cok'], f32), C.get('yum', 3.))); q = q & (1-m) if not C.get('ustune') else q; ky = np.zeros_like(m)
+        for u in C['kaynak']: ky |= M(u)
+        ky &= ic; ky[q > 0] = 0; tm = m | q; im, a = doldur_yakin(im, q, ky, kes_=C.get('kes'), r=C.get('r', 9), k=k, ton=C.get('ton', 1.), sinir=tm if not C.get('kopuk') else (tm & (ky | q | cv2.dilate(q, np.ones((25, 25), np.uint8)))), ara=C.get('ara', 180), pay=C.get('pay', 200), kirp=C.get('kirp', 16), D=C.get('D', 1.)); m = tm; print(no, 'tamam', len(a), round(time.time()-t, 1), flush=True)
     bas = None
     if 'bas' in E:
         bas = bas_maske(E, M, m); govde = m.copy(); govde[bas > 0] = 0; om = M(puruzsuz(np.array(E['omuz'], f32), 4.)) & bas if 'omuz' in E else np.zeros_like(m); hed = cv2.dilate(om, np.ones((3, 3), np.uint8)) & bas; gm = ((govde | om) > 0).astype(np.uint8); gm = cv2.morphologyEx(gm, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); hed |= gm & (1-govde); e_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(7*k)+1,)*2); yb = cv2.dilate(govde, np.ones((int(24*k)+1,)*2, np.uint8)); bas = np.where(yb > 0, cv2.morphologyEx(bas, cv2.MORPH_OPEN, e_), bas).astype(np.uint8)

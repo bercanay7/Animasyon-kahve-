@@ -8,7 +8,7 @@ KOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 if __name__ == '__main__':
     A = [a for a in sys.argv[1:] if not a.startswith('-')]; o, w = A[0], int(A[1]); g = '-g' in sys.argv
     if '-z' in sys.argv: from k_temiz import temiz_boya; b = temiz_boya()
-    else: b = Boya(cizgi4('156v'), bolge('156v'))
+    else: from k_rotus import cizgi; b = Boya(cizgi(), bolge('156v'))
     K = []
     for s in A[2:]:
         x0, y0, x1, y1 = map(float, s.split(',')); q = (b.pencere(x0, y0, x1, y1)*255).astype(np.uint8); z = w/(x1-x0); q = cv2.resize(q, (w, int(w*(y1-y0)/(x1-x0))), interpolation=cv2.INTER_AREA if z < 4 else cv2.INTER_CUBIC)

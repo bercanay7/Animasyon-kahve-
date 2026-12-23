@@ -39,25 +39,25 @@ def etiketle(B, L4):
     bos = cv2.erode((ham == 0).astype(np.uint8), np.ones((13, 13), np.uint8), borderValue=1); isaret[(bos > 0) & (isaret == 0)] = len(B)+1; E = watershed(bula(1-L, .8), isaret); E[E == len(B)+1] = 0; return E.astype(np.int32), L
 def temizle(L4):
     """gravür çizgisi: tırtık ve lekeyi alır, büyütücünün gri çamurunu dolu siyaha çevirir. -> (çizgi 0..1, dolu kütle 0..1)"""
-    d = 1-L4.astype(f32)/255; c = yum(bula(d, 1.25), .30, .64); lo = bula(d, 5.); kut = yum(lo, .60, .76); c = np.maximum(c, kut); op = cv2.morphologyEx(c, cv2.MORPH_OPEN, ell(9)); do = np.clip(bula(cv2.dilate(op, ell(3)), 2.)*1.2, 0, 1)
-    n, lab, st, _ = cv2.connectedComponentsWithStats((c > .4).astype(np.uint8)); kucuk = st[:, 4] < 46; kucuk[0] = False; c = c*(1-bula(cv2.dilate(kucuk[lab].astype(np.uint8), ell(2)).astype(f32), .8)); return c, do
+    d = 1-cv2.medianBlur(L4, 5).astype(f32)/255; c = yum(bula(d, 1.1), .32, .62); lo = bula(d, 5.); c = np.maximum(c, yum(lo, .60, .76)); b = (c > .45).astype(np.uint8)
+    def ufak(m, en):                                      # en'den küçük bağlı parçalar
+        n, lab, st, _ = cv2.connectedComponentsWithStats(m, connectivity=4); k = st[:, 4] < en; k[0] = False; return bula(cv2.dilate(k[lab].astype(np.uint8), ell(2)).astype(f32), .8)
+    c = c*(1-ufak(b, 70)); yakin = yum(bula(c, 6.), .52, .72); c = np.maximum(c, ufak(1-b, 170)*yakin)      # koyunun içindeki boncuklar kapanır
+    return c, yum(bula(c, 8.), .74, .93)
 def nokta(cov, x0, y0, w, h, p=8.4, aci=.62, tohum=6):
     """altın yaldızın noktalı taraması: kapsam cov -> levhadaki gibi delikli/noktalı altın. baskı konumuna bağlı"""
-    yy, xx = np.mgrid[0:h, 0:w].astype(f32); xx += x0*4; yy += y0*4; b1, b2 = al(alan(7, tohum), x0, y0, w, h), al(alan(7, tohum+1), x0, y0, w, h); c, sn = np.cos(aci), np.sin(aci); u = (xx*c+yy*sn+b1*2.0)/p*np.pi*2; v = (-xx*sn+yy*c+b2*2.0)/(p*1.25)*np.pi*2; e = .5-.25*(np.cos(u)+np.cos(v)); return yum(cov*1.10-e*.92, -.03, .13)
-def disari(E, L, B, R_=2.6, ac=1.3):
+    yy, xx = np.mgrid[0:h, 0:w].astype(f32); xx += x0*4; yy += y0*4; b1, b2 = al(alan(7, tohum), x0, y0, w, h), al(alan(7, tohum+1), x0, y0, w, h); c, sn = np.cos(aci), np.sin(aci); u = (xx*c+yy*sn+b1*2.0)/p*np.pi*2; v = (-xx*sn+yy*c+b2*2.0)/(p*1.25)*np.pi*2; e = .5-.25*(np.cos(u)+np.cos(v)); e = e+.16*al(alan(3.1, tohum+2), x0, y0, w, h)+.05*al_karo(1.6, tohum+3, x0, y0, w, h); return yum(cov*1.12-e*.90, -.02, .12)
+def disari(E, L, B, R_=1.5, ac=1.):
     """figür bölgeleri, altın çizgili zemine bakan yandaki siyah dış çizgiyi içine alır"""
     fig = np.array([0]+[0 if b['sinif'] in CIZGILI+('gok', 'bulut', 'deniz') else 1 for b in B], np.uint8)[E]; koyu = (bula(1-L, .5) > .42).astype(np.uint8); uz, lab = cv2.distanceTransformWithLabels(1-fig, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); bant = ((uz <= R_*2) & (koyu > 0)).astype(np.uint8)
-    u = cv2.morphologyEx(np.maximum(fig, bant), cv2.MORPH_OPEN, ell(int(round(ac*2)))); yeni = (u > 0) & (fig == 0); ys, xs = np.where(fig > 0); T = np.zeros(lab.max()+1, np.int32); T[lab[ys, xs]] = E[ys, xs]; O = E.copy(); O[yeni] = T[lab[yeni]]; return O
+    u = cv2.morphologyEx(np.maximum(fig, bant), cv2.MORPH_OPEN, ell(int(round(ac*2)))); yeni = (u > 0) & (fig == 0); ys, xs = np.where(fig > 0); T = np.zeros(lab.max()+1, np.int32); T[lab[ys, xs]] = E[ys, xs]; O = E.copy(); O[yeni] = T[lab[yeni]]
+    hava = np.array([0]+[b['sinif'] in ('gok', 'bulut', 'deniz') for b in B], bool); yer_ = (~hava[O]).astype(np.uint8); uz, lab = cv2.distanceTransformWithLabels(1-yer_, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); g = (uz <= 5) & (koyu > 0) & (yer_ == 0); ys, xs = np.where(yer_ > 0); T = np.zeros(lab.max()+1, np.int32); T[lab[ys, xs]] = O[ys, xs]; O[g] = T[lab[g]]; return O
 # ---------- gerçek levhadan alınan dokular (Cleveland 1974.40, CC0)
 def _al(x0, y0, x1, y1, k):
     from motor import levha
     L = levha('levha'); q = [c for c in L.d if c[0] == k][0]; K, ox, oy, A, _ = q; return np.ascontiguousarray(A[int((y0-oy)*K):int((y1-oy)*K), int((x0-ox)*K):int((x1-ox)*K)])
 @functools.lru_cache(None)
-def gok_doku():
-    """levhanın göğü, aynalı; baskının (0..1067, 0..352) alanına yayılır. 4x"""
-    p = f'{IS}/gok.npy'
-    if not os.path.exists(p): a = _al(704, 716, 1950, 1046, 4)[:, ::-1]; a = cv2.resize(a, (GB*4, 352*4), interpolation=cv2.INTER_AREA); np.save(p, a)
-    return np.load(p, mmap_mode='r')
+def gok_doku(): return np.load(f'{IS}/gok.npy', mmap_mode='r')      # k_gok.py yazar; baskı 4x, sol üst (0,0)
 @functools.lru_cache(None)
 def deniz_doku(): return np.load(f'{IS}/deniz.npy', mmap_mode='r')      # k_doku.py yazar; baskı 4x, sol üst (0,330)
 @functools.lru_cache(None)
@@ -66,13 +66,14 @@ def cicek_doku():
 def altin_renk(n1, n2, n3, u=.52):
     u = np.clip(u+.10*n1+.10*n2+.06*n3, 0, 1)[..., None]; return np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2)
 class Boya:
-    def __init__(s, L4, B, zemin='yesil', cicek=True):
-        s.L4, s.B, s.zemin, s.cicek = L4, B, zemin, cicek; import hashlib
+    def __init__(s, L4, B, zemin='yesil', cicek=True, yuz=True):
+        s.L4, s.B, s.zemin, s.cicek, s.yuz = L4, B, zemin, cicek, yuz; import hashlib
         ozet = hashlib.md5((json.dumps([[b['cokgen'], b['sinif'], b.get('oyna'), b.get('kati')] for b in B])+str(L4[::97, ::89].tobytes()[:20000])).encode()).hexdigest()[:12]; p = f'{IS}/etk_{ozet}.npz'
         if os.path.exists(p): z = np.load(p); s.ham2, s.etiket2, L = z['a'].astype(np.int32), z['b'].astype(np.int32), z['c'].astype(f32)/255
         else: E, L = etiketle(B, L4); s.ham2 = E; s.etiket2 = disari(E, L, B); np.savez(p, a=E.astype(np.int16), b=s.etiket2.astype(np.int16), c=(L*255).astype(np.uint8))
         s.L2 = L
         d1 = 1-cv2.resize(L4, (GB, GH), interpolation=cv2.INTER_AREA).astype(f32)/255; s.yog = bula(d1, 3.4); s.yog2 = bula(d1, 1.7)
+        yb = bula(d1, 5.); gx, gy = cv2.Sobel(yb, cv2.CV_32F, 1, 0), cv2.Sobel(yb, cv2.CV_32F, 0, 1); n = np.sqrt(gx*gx+gy*gy)+.035; s.isik = .34+.66*yum(-(gx*.86+gy*.50)/n, -.55, .45)      # ışık sol üstten: altın o yana bakan kenarda
     def pencere(s, x0, y0, x1, y1, pay=34):
         X0, Y0, X1, Y1 = max(0, int(x0)-pay), max(0, int(y0)-pay), min(GB, int(np.ceil(x1))+pay), min(GH, int(np.ceil(y1))+pay); O = s._ciz(X0, Y0, X1, Y1); return O[int(round((y0-Y0)*4)):int(round((y1-Y0)*4)), int(round((x0-X0)*4)):int(round((x1-X0)*4))]
     def _ciz(s, x0, y0, x1, y1):
@@ -80,27 +81,32 @@ class Boya:
         n1, n2 = al(alan(24, 1), x0, y0, w, h), al(alan(5, 2), x0, y0, w, h); n3 = al_karo(1.3, 3, x0, y0, w, h); fir = al_karo(1.1, 4, x0, y0, w, h, 9.)       # fir: yatay fırça izi
         d, dolu = temizle(s.L4[y0*4:y1*4, x0*4:x1*4]); ince = cv2.erode(d, ell(1)); ince2 = cv2.erode(d, ell(2))      # dolu: çizgi değil, kütle
         cam = (1+.055*np.clip(n1, -2, 2)+.04*np.clip(n2, -2, 2)+.018*n3)[..., None]; O = np.zeros((h, w, 3), f32); S = {}; ALT = altin_renk(n1, n2, n3)
-        for i, b in enumerate(B): S.setdefault(b['sinif'], []).append(i+1)
+        for i, b in enumerate(B): S.setdefault('dag' if b['ad'].startswith('dag') else b['sinif'], []).append(i+1)
         S.setdefault(s.zemin, []).append(0); acik = bula(1-d, 1.5); gy = (np.arange(h, dtype=f32)/4+y0)[:, None]
         # gölge taramasının arası: altın yalnız aralığın ortasında, ince
-        tarama = yum(yog, .17, .42)*np.clip((1.04-yog)/.30, .10, 1); bos = tarama*np.clip(.90+.22*n1+.12*n2, .15, 1); bos = nokta(bos*.92, x0, y0, w, h)*yum(acik, .52, .86)*(1-dolu)
+        tarama = yum(yog, .17, .42)*np.clip((1.04-yog)/.30, .10, 1); isik = al(s.isik, x0-.375, y0-.375, w, h); bos = tarama*isik*np.clip(.95+.24*n1+.14*n2, .10, 1.05); bos = nokta(bos, x0, y0, w, h)*yum(acik, .50, .84)*(1-dolu)
+        fig = np.isin(E, [i+1 for i, b in enumerate(B) if b['sinif'] not in CIZGILI+('gok', 'bulut', 'deniz')]).astype(np.uint8); uz = cv2.distanceTransform(1-fig, cv2.DIST_L2, 5); pay = yum(bula(cv2.resize(uz, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)/2, .9, 3.6); ici = bula(cv2.resize(cv2.distanceTransform(fig, cv2.DIST_L2, 5), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)/2; kenar = yum(ici, 1.15, .55); CZ = (d, ince, ince2); CF = tuple(np.maximum(q_, kenar) for q_ in CZ)
         for sn, I in S.items():
-            m2 = np.isin(E, I)
+            m2 = np.isin(E, I); d, ince, ince2 = CZ if sn in CIZGILI+('dag', 'gok', 'bulut', 'deniz') else CF
             if not m2.any(): continue
-            m = cv2.resize(m2.astype(f32), (w, h), interpolation=cv2.INTER_LINEAR); m = np.clip((bula(m, 1.5)-.5)*2.6+.5, 0, 1); ys, xs = np.where(m > 0); sl = (slice(ys.min(), ys.max()+1), slice(xs.min(), xs.max()+1)); q = lambda A: A[sl][..., None]; D, Y, N, N2, N3, M, C = q(d), q(yog), q(n1), q(n2), q(n3), q(m), cam[sl]
+            m = cv2.resize(m2.astype(f32), (w, h), interpolation=cv2.INTER_LINEAR); m = np.clip((bula(m, 1.5)-.5)*2.6+.5, 0, 1); ys, xs = np.where(m > 0)
+            if not len(ys): continue
+            sl = (slice(ys.min(), ys.max()+1), slice(xs.min(), xs.max()+1)); q = lambda A: A[sl][..., None]; D, Y, N, N2, N3, M, C = q(d), q(yog), q(n1), q(n2), q(n3), q(m), cam[sl]
             if sn in ('beyaz', 'ten'):
                 ten = sn == 'ten'; ic = cv2.distanceTransform((m[sl] > .5).astype(np.uint8), cv2.DIST_L2, 5)[..., None]; kn = np.exp(-ic/((7. if not ten else 3.4)*4)); g = np.clip(Y*(.86 if not ten else .70)+kn*(.40 if not ten else .30)+.035*N+.03*N2, 0, 1)
                 T = lerp(R(.945, .935, .945), R(.56, .50, .52), g**1.05)
                 if ten: T = T*lerp(R(1, 1, 1), R(.86, .87, 1.01), np.clip(.45+.45*N2, 0, 1)*.75)
-                T = T*(1+.012*N3); k = np.clip(q(ince)*(.62 if not ten else .72)+q(ince2)*.55+D*.10, 0, 1)*(1-(.30 if not ten else .22)*q(dolu)); X = lerp(T, SIYAH*1.35, np.clip(k*1.12, 0, 1))
+                T = T*(1+.012*N3); k = np.clip(q(ince)*(.62 if not ten else .72)+q(ince2)*.55+D*.10, 0, 1)*(1-(.34 if not ten else .22)*q(dolu)*np.clip(ic/14-.6, 0, 1)); X = lerp(T, SIYAH*1.35, np.clip(k*1.12, 0, 1))
             elif sn in KUMAS:
-                a, c = KUMAS[sn]; T = lerp(c, a, np.clip(Y*1.30+.10+.13*N+.10*N2, 0, 1))*C*(1+.018*q(fir)+.05*N3); T = lerp(T, ALT[sl]*C, q(bos)*.90); X = lerp(T, SIYAH, np.clip(q(ince)*.75+D*.45, 0, 1))
-            elif sn in CIZGILI:
-                a, c = dict(yesil=(R(.046, .066, .046), R(.098, .172, .112)), tugla=(R(.085, .046, .090), R(.180, .108, .235)), cati=(R(.050, .050, .13), R(.090, .145, .34)), tas=(R(.032, .058, .095), R(.095, .215, .335)))[sn]
+                a, c = KUMAS[sn]; T = lerp(c, a, np.clip(Y*1.30+.10+.13*N+.10*N2, 0, 1))*C*(1+.018*q(fir)+.05*N3); 
+                if sn in ('lacivert', 'turkuaz'): T = lerp(T, R(.86, .26, .10) if sn == 'lacivert' else R(.92, .74, .28), yum(q(al_karo(2.2, 41, x0, y0, w, h, 3.4))*.8+N2*.9+Y*2.2, 2.3, 3.2)*.62)
+                T = lerp(T, ALT[sl]*C, q(bos)*.92); X = lerp(T, SIYAH, np.clip(q(ince)*.75+D*.45, 0, 1))
+            elif sn in CIZGILI+('dag',):
+                a, c = dict(dag=(R(.085, .080, .035), R(.200, .205, .085)), yesil=(R(.046, .066, .046), R(.098, .172, .112)), tugla=(R(.085, .046, .090), R(.180, .108, .235)), cati=(R(.050, .050, .13), R(.090, .145, .34)), tas=(R(.032, .058, .095), R(.095, .215, .335)))[sn]
                 T = lerp(a, c, np.clip(.60+.26*N-Y*.40, 0, 1))*C*(1+(.10 if sn == 'yesil' else .07)*q(fir)); do = q(dolu); T = lerp(T, a*.62, do*.85)
-                g = np.clip(q(ince)*.95+q(ince2)*.35-.06, 0, 1)*(1-do*.97)*np.clip(.86+.22*N+.10*N2, .42, 1); X = lerp(T, ALT[sl]*(.98 if sn != 'yesil' else .88), np.clip(g, 0, 1)*(.95 if sn != 'yesil' else .84))
+                g = np.clip(q(ince)*.95+q(ince2)*.35-.06, 0, 1)*(1-do*.97)*np.clip(.86+.22*N+.10*N2, .42, 1)*q(pay); X = lerp(T, ALT[sl]*(.98 if sn != 'yesil' else .88), np.clip(g, 0, 1)*(.95 if sn != 'yesil' else .84))
             elif sn == 'gok':
-                G = gok_doku(); T = np.zeros((h, w, 3), f32); yy = np.clip(np.arange(h)+y0*4, 0, G.shape[0]-1); T = np.asarray(G[yy.min():yy.max()+1, x0*4:x1*4]).astype(f32)[yy-yy.min()]/255; T = T[sl]*(1+.03*N3); X = lerp(T, R(.86, .76, .66), q(ince)*.34)
+                G = gok_doku(); T = np.zeros((h, w, 3), f32); yy = np.clip(np.arange(h)+y0*4, 0, G.shape[0]-1); T = np.asarray(G[yy.min():yy.max()+1, x0*4:x1*4]).astype(f32)[yy-yy.min()]/255; T = T[sl]*(1+.03*N3); X = lerp(T, R(.80, .66, .58), q(ince)*.10)
             elif sn == 'bulut':
                 G = gok_doku(); yy = np.clip(np.arange(h)+y0*4, 0, G.shape[0]-1); T = np.asarray(G[yy.min():yy.max()+1, x0*4:x1*4]).astype(f32)[yy-yy.min()][sl]/255; Y3 = np.clip(al(s.yog2, x0-.375, y0-.375, w, h)[sl][..., None]*1.5, 0, 1)
                 ak = yum(Y*.55+Y3*.45, .42, .10); beyaz = lerp(R(.90, .84, .83), R(.70, .56, .50), np.clip(Y*1.6+.12*N+.10*N2, 0, 1))*(1+.02*N3); T = lerp(T*.92, beyaz, ak*.93); X = lerp(T, ALT[sl]*1.02, np.clip(q(ince)*1.05, 0, 1)*.92)
@@ -109,19 +115,21 @@ class Boya:
                 ic = cv2.distanceTransform((m[sl] > .5).astype(np.uint8), cv2.DIST_L2, 5)[..., None]; T = T*(1-.30*np.exp(-ic/14)); X = lerp(T, SIYAH*1.4, np.clip(q(ince)*1.05, 0, 1)*.90)
             elif sn == 'ates': T = lerp(R(.80, .93, 1.0), R(.08, .34, .95), np.clip(Y*1.7+.15*N, 0, 1)); X = lerp(T, R(.05, .07, .55), D*.92)
             elif sn in ('altin', 'sac'):
-                u = np.clip((.80 if sn == 'altin' else .70)-Y*.95+.09*N2+.06*N+.05*N3, 0, 1); T = np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2); T = T*(R(1, 1, 1) if sn == 'altin' else R(.80, .93, 1.0))*(1+.04*q(fir)); X = lerp(T, R(.045, .055, .085), np.clip(q(ince)*.8+D*.38, 0, 1))
+                u = np.clip((.80 if sn == 'altin' else .70)-Y*.95+.09*N2+.06*N+.05*N3, 0, 1); T = np.where(u < .5, ALTIN[0]+(ALTIN[1]-ALTIN[0])*u*2, ALTIN[1]+(ALTIN[2]-ALTIN[1])*(u-.5)*2); T = T*(R(1, 1, 1) if sn == 'altin' else R(.80, .93, 1.0))*(1+.016*q(fir)+.03*N3); X = lerp(T, R(.045, .055, .085), np.clip(q(ince)*.8+D*.38, 0, 1))
             elif sn == 'serit': X = lerp(lerp(R(.90, .915, .93), R(.66, .67, .70), np.clip(Y*.45+.05*N2, 0, 1)), SIYAH, np.clip(q(ince)*.7+D*.5, 0, 1))
             else: X = np.zeros((*D.shape[:2], 3), f32)+SIYAH*.55*C      # kara
             O[sl] = O[sl]*(1-M)+X*M
         for i, b in enumerate(B):                             # bölgeye özel renk çarpanı
-            if b.get('ton') and (E == i+1).any(): m = bula(cv2.resize((E == i+1).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 1.6)[..., None]; O = O*(1-m)+np.clip(O*R(*b['ton']), 0, 1)*m
+            if b.get('ton') and not b['ad'].startswith('dag') and (E == i+1).any(): m = bula(cv2.resize((E == i+1).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 1.6)[..., None]; O = O*(1-m)+np.clip(O*R(*b['ton']), 0, 1)*m
         if s.cicek and cicek_doku() is not None:               # levhanın çiçekleri: yalnız toprakta, çizginin altında
             c = np.asarray(cicek_doku()[y0*4:y1*4, x0*4:x1*4]).astype(f32)/255; yer = np.isin(E, [0]+[i+1 for i, b in enumerate(B) if b['sinif'] == 'yesil' and not b.get('ton')]).astype(f32); yer = np.clip((bula(cv2.resize(yer, (w, h), interpolation=cv2.INTER_LINEAR), 1.5)-.5)*2.6+.5, 0, 1); a = (np.clip(c[..., 3], 0, 1)*yer)[..., None]; O = O*(1-a)+np.clip(c[..., :3], 0, 1)*a
+        if s.yuz:
+            import k_yuz; ad2i = {b['ad']: i+1 for i, b in enumerate(B)}; k_yuz.boya(O, x0, y0, lambda ad: np.clip((bula(cv2.resize((E == ad2i.get(ad, -1)).astype(f32), (w, h), interpolation=cv2.INTER_LINEAR), 1.2)-.42)*3.2, 0, 1)*np.clip(1-bula(kenar, .8), 0, 1), [b['ad'] for b in B])
         return bitir(O, x0, y0)
 def bitir(O, x0, y0):
     """fotoğraf düzeyi: siyah biraz kalkar, ince toz, hafif mercek yumuşaklığı"""
     h, w = O.shape[:2]; O = bula(O, .75); r = np.random.default_rng(77); n = 2600; px, py, pc, pk = r.uniform(0, GB, n), r.uniform(0, GH, n), r.random(n), r.random(n)
-    for a, b, c, k in zip(px, py, pc, pk):
-        X, Y = (a-x0)*4, (b-y0)*4
-        if -6 < X < w+6 and -6 < Y < h+6: cv2.circle(O, (int(X), int(Y)), 1 if k < .72 else 2, (.50, .64, .74) if c < .5 else (.74, .74, .76), -1, cv2.LINE_AA)
+    for a, b, c, k in zip(px, py, pc, pk):                 # yuvarlak, yarı saydam toz
+        X, Y = (a-x0)*4, (b-y0)*4; r = .75+k*k*1.15
+        if 4 < X < w-5 and 4 < Y < h-5: ix, iy = int(X), int(Y); g_ = np.exp(-(((np.arange(-4, 5)[None]-(X-ix))**2+(np.arange(-4, 5)[:, None]-(Y-iy))**2)/(r*r)).astype(f32))[..., None]*(.55+.40*k); v = O[iy-4:iy+5, ix-4:ix+5]; v[:] = v*(1-g_)+R(*((.52, .66, .76) if c < .5 else (.76, .76, .78)))*g_
     return np.clip(O*.925+R(.062, .055, .060), 0, 1)
