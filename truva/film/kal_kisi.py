@@ -54,8 +54,8 @@ def kisi_yap(no, kaydet=True, k=4):
         gi, a = doldur_yakin(im, hed, kb, kes_=E.get('kes'), r=E.get('r', 9), k=k, ton=1., sinir=gm, ara=E.get('ara', 130)) if hed.any() else (im, []); print(no, 'omuz', len(a), round(time.time()-t, 1), flush=True)
     else: gi, gm = im, m
     if kaydet:
-        mil = E.get('mil') or [float((g[:, 0].min()+g[:, 0].max())/2), float(g[:, 1].max()-6)]; yaz(f'l_kisi_{no}', gi, alfa(gm, k), x0, y0, mil)
-        if bas is not None: yaz(f'l_kisi_{no}_bas', im, alfa(bas, k), x0, y0, E['bas_mil'])
+        mil = E.get('mil') or [float((g[:, 0].min()+g[:, 0].max())/2), float(g[:, 1].max()-6)]; ka = E.get('kay', (0, 0)); mil = (mil[0]+ka[0], mil[1]+ka[1]); yaz(f'l_kisi_{no}', gi, alfa(gm, k), x0+ka[0], y0+ka[1], mil)
+        if bas is not None: yaz(f'l_kisi_{no}_bas', im, alfa(bas, k), x0+ka[0], y0+ka[1], (E['bas_mil'][0]+ka[0], E['bas_mil'][1]+ka[1]))
     print(no, round(time.time()-t, 1), 'sn', flush=True); return im, m, bas
 if __name__ == '__main__':
     for n in (sorted(V.G) if sys.argv[1] == 'hepsi' else sys.argv[1:]): kisi_yap(n)

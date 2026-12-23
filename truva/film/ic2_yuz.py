@@ -31,7 +31,7 @@ def yuz(s, q):
         for P, w, a in q.get('kulak_c', []): s.cizgi(P, np.array(w)*b, a)
     sl, m, h = s.sek(q['yuz'], TEN, q.get('kab', 44)*b, us=.52, q=0., par=0., kont=q.get('kont', 1.5)*b, agir=q.get('agir', (.2, .5)), koyu=.30, genis=16*b, golge=.75, gr=10*b, gy=5*b, bulut=.02, rol=Z)
     cu = np.clip((G(z, 4.5*b*s.k)-z)/(6*b), 0, 1); s.O[sl] *= 1-.55*cv2.resize(cu, (s.w, s.h), interpolation=cv2.INTER_LINEAR)[sl]*m      # çukurda ışık azalır
-    for x, y, rx, ry, a in q.get('al', []): s.leke(x, y, rx*b, ry*b, (.74, .78, 1.0), a, carp=True)
+    for x, y, rx, ry, a in q.get('al', []): s.leke(x, y, rx*b, ry*b, (.80, .79, 1.0), a*.72, carp=True)
     for x, y, rx, ry, a in q.get('gri', []): s.leke(x, y, rx*b, ry*b, (.70, .62, .64), a, carp=True)
     if 'agiz' in q: A = q['agiz']; s.boya(_don(A, 0, 6.*b), [3*b, 6.5*b, 7*b, 5.5*b, 2.5*b], (.60, .58, .82), .42, 0, (.4, .4), yum=2.2*b, soluk=True); s.boya(_don(A, 0, -3.6*b), [2*b, 4*b, 4.5*b, 3.5*b, 2*b], (.60, .57, .80), .36, 0, (.4, .4), yum=1.6*b, soluk=True)
     for x, y, r_, a in q.get('cil', []): s.leke(x, y, r_*b, r_*b*.86, (.40, .56, .80), a, carp=True)
@@ -95,7 +95,7 @@ def sargi(s, F, renk=R(.80, .86, .90)):
 def bukle(s, x, y, a, L, w, renk, yon=1, k0=.4, k1=4.6, us=1.6, tel=3., **kw):
     """tek bukle: a (radyan) yönünde çıkar, ucuna doğru kıvrılır (eğriliği artan yay). L: uzunluk, k0 + k1: toplam dönüş"""
     u = np.linspace(0, 1, 26); th = a+yon*(k0*u+k1*u**(us+1)); d = L/25; X = x+np.r_[0, np.cumsum(np.cos(th[:-1])*d)]; Y_ = y+np.r_[0, np.cumsum(np.sin(th[:-1])*d)]; s.tutam([(X[i], Y_[i]) for i in range(0, 26, 3)]+[(X[-1], Y_[-1])], w, renk, tel=tel, **kw)
-SARI, KIR, AK, KUMRAL, KESTANE = R(.13, .33, .54), R(.36, .37, .41), R(.95, .94, .955), R(.075, .19, .33), R(.045, .105, .20)
+SARI, KIR, AK, KUMRAL, KESTANE = R(.13, .33, .54), R(.30, .33, .39), R(.95, .94, .955), R(.075, .19, .33), R(.045, .105, .20)
 Y = dict(
  asker=dict(k='asker', levha='met_199613', b=1.7, kutu=(215, 20, 620, 540), goz=[(443, 267, 54, -.10), (529, 262, 30, -.02)],
    yuz=[(366, 214), (392, 190), (440, 176), (500, 176), (540, 188), (555, 206), (559, 228), (554, 246), (548, 262), (549, 284), (549, 306), (546, 322), (547, 336), (549, 350), (545, 364), (545, 380), (541, 394), (532, 406), (520, 414), (505, 417), (488, 416), (464, 412), (440, 407), (420, 401), (402, 391), (385, 378), (370, 364), (358, 350), (351, 330), (349, 300), (352, 260)],
@@ -116,7 +116,7 @@ Y = dict(
      ([(395, 348), (408, 338.5), (422, 334), (433, 329.5), (442, 331), (452, 330)], [.8, 1.4, 1.5, 1.5, 1.4, .7], 1.), ([(408, 350), (420, 349), (433, 345), (443, 339)], [.3, .7, .7, .3], .7), ([(412, 363), (424, 361), (436, 354)], [.4, 1.1, .4], .6), ([(391, 350), (389, 356)], [.7, 1.3, .5], .6),
      ([(318, 266), (338, 273), (360, 267)], [.3, .8, .3], .5), ([(395, 172), (400, 182), (399, 192)], [.4, 1.0, .5], .55), ([(405, 170), (409, 180)], [.4, .8, .4], .45), ([(330, 170), (352, 162), (378, 161)], [.3, .7, .3], .38), ([(338, 157), (356, 151), (376, 151)], [.3, .6, .3], .32)],
    al=[(338, 306, 30, 20, .62), (438, 276, 9, 9, .42), (412, 396, 16, 10, .30), (460, 300, 10, 20, .3)],
-   cil=[(318, 284, 1.5, .62), (331, 293, 1.8, .66), (345, 285, 1.4, .55), (352, 298, 1.7, .62), (366, 290, 1.5, .60), (338, 305, 1.4, .55), (322, 300, 1.2, .5), (372, 304, 1.5, .55), (358, 311, 1.2, .5), (384, 292, 1.3, .5), (424, 262, 1.3, .55), (416, 252, 1.1, .5), (452, 292, 1.3, .55), (458, 281, 1.2, .5), (456, 304, 1.1, .45), (308, 292, 1.2, .45)]),
+   cil=[(318, 284, 1.29, 0.38), (331, 293, 1.55, 0.41), (345, 285, 1.20, 0.34), (352, 298, 1.46, 0.38), (366, 290, 1.29, 0.37), (338, 305, 1.20, 0.34), (322, 300, 1.03, 0.31), (372, 304, 1.29, 0.34), (358, 311, 1.03, 0.31), (384, 292, 1.12, 0.31), (424, 262, 1.12, 0.34), (416, 252, 0.95, 0.31), (452, 292, 1.12, 0.34), (458, 281, 1.03, 0.31), (456, 304, 0.95, 0.28), (308, 292, 1.03, 0.28)]),
  usta=dict(k='anchises3', levha='met_199612', b=1.78, kutu=(-60, 60, 480, 620), goz=[(287, 293, 56, .22), (377, 325, 40, .32)],
    yuz=[(170, 250), (205, 215), (260, 200), (320, 205), (370, 228), (400, 262), (409, 295), (404, 325), (394, 348), (387, 364), (381, 382), (372, 395), (367, 408), (372, 424), (378, 440), (374, 456), (362, 469), (345, 479), (322, 488), (300, 495), (278, 498), (258, 493), (238, 483), (220, 471), (204, 455), (192, 437), (184, 417), (178, 397), (172, 375), (164, 350), (158, 310), (160, 280)],
    boyun=[(166, 340), (186, 420), (230, 480), (290, 500), (320, 510), (330, 560), (150, 560), (130, 480), (140, 400)],
@@ -175,12 +175,12 @@ CER = dict(asker=(), usta=((352, 298), (322, 486), (205, 266)), bitias=((420, 30
 def sakal(s, q):
     """sakal: tenle kaynaşan kütle, dış kenarında ağızdan dışa akan tutamlar, iç kenarında kısa teller, bıyık"""
     b, tur, ren = q['b'], q['sakal'], q['srenk']; A = np.array(q['agiz'], np.float64); M_ = A[len(A)//2]-(0, 26*b); ust, alt = q['sakalP']; r = np.random.default_rng(7); ak = q.get('sak', .5); u = yol(ust, False); d = yol(alt, False)
-    akis = lambda p: math.atan2(p[1]-M_[1], (p[0]-M_[0])*(.62 if tur == 'uzun' else .85)); boy, w = dict(kisa=(24, 9.), orta=(32, 10.5), sivri=(34, 10.5), uzun=(60, 14.))[tur]; boy *= b; w *= b
+    akis = lambda p: math.atan2(p[1]-M_[1], (p[0]-M_[0])*(.62 if tur == 'uzun' else .85)); boy, w = dict(kisa=(30, 7.4), orta=(32, 10.), sivri=(34, 10.5), uzun=(60, 14.))[tur]; boy *= b; w *= b
     s.sek([tuple(p) for p in np.vstack([u[::6], d[::-1][::6]])], ren*.72, 9*b, us=.6, ara=3.4*b/1.8, q=ak, par=.2, kont=0, golge=0, koyu=0, yumusak=1.8*b, faz=lambda X, Y: np.arctan2(Y-M_[1], X-M_[0])*60*b, buk=0, titre=.5, sert=.4)
     L = np.r_[0, np.cumsum(np.hypot(*np.diff(u, axis=0).T))]; n = int(L[-1]/(3.6*b))
     for i in range(n): p = np.array([np.interp((i+.5)/n*L[-1], L, u[:, c]) for c in (0, 1)]); a = akis(p)+r.normal()*.12; e = np.array((math.cos(a), math.sin(a))); l = r.uniform(7, 14)*b; p = p-e*l*.45+r.normal(size=2)*b; s.cizgi([p, p+e*l*.5+(r.normal()*b, 0), p+e*l], [.4*b, 1.*b, .4*b], .62, soluk=True, tohum=i)
     Lu = L; L = np.r_[0, np.cumsum(np.hypot(*np.diff(d, axis=0).T))]
-    for k_, (ic, o) in enumerate(dict(kisa=((.18, 0), (.55, .5)), orta=((.14, 0), (.42, .5), (.70, .1)), sivri=((.14, 0), (.42, .5), (.70, .1)), uzun=((.08, 0), (.24, .5), (.42, .15), (.60, .6), (.78, .2)))[tur]):
+    for k_, (ic, o) in enumerate(dict(kisa=((.10, 0), (.38, .5), (.66, .2)), orta=((.14, 0), (.42, .5), (.70, .1)), sivri=((.14, 0), (.42, .5), (.70, .1)), uzun=((.08, 0), (.24, .5), (.42, .15), (.60, .6), (.78, .2)))[tur]):
         n = int(L[-1]/(w*.80)); J = sorted(range(n), key=lambda i: -abs((i+.5)/n-.5))
         for i in J:
             f = (i+.5+o)/n
@@ -207,7 +207,7 @@ def sac_yarali(s, q, F):
             a = math.radians(146+(i+.5*(j % 2))/n*236)
             if not (195 if f < .6 else 140) < math.degrees(a) < (345 if f < .6 else 356): continue
             rr = np.array((126, 106))*(f-.17); p = O+rr*(math.cos(a), math.sin(a)); e = O+rr*1.25*(math.cos(a), math.sin(a)); (x, y), (x1, y1) = F([p])[0], F([e])[0]; yon = (1 if a > math.radians(258) else -1)*F.f; bukle(s, x, y, math.atan2(y1-y, x1-x)+yon*.75+r.normal()*.18, 27*b*r.uniform(.8, 1.2), 7.*b*r.uniform(.8, 1.15), KUMRAL*r.uniform(.62, 1.05), yon=yon, k0=.35, k1=r.uniform(.8, 2.2), tel=2.4, kont=.5*b, golge=.5, gr=2.4*b, q=.55, par=.3, telc=1, tela=.5)
-MIG = dict(asker=dict(renk=CAM, sorguc=BORDO, bant='halat'), usta=dict(renk=MAVI, bant='civi', yanaklik=False), bitias=dict(renk=YESIL, bant='inci', yanaklik=False), genc=dict(renk=ALTIN*1.02, q=.92, bant='civi', yanaklik=False, sakak=False), basli=dict(renk=MAVI, sorguc=CAM*.9, bant='inci', yanaklik=False), kaptan=dict(renk=MAVI, bant='inci', yanaklik=False, tacli=True), reis=dict(renk=MAVI, bant='civi', yanaklik=False, tacli=True))
+MIG = dict(asker=dict(renk=CAM, sorguc=BORDO, bant='halat'), usta=dict(renk=MAVI, bant='civi', yanaklik=False), bitias=dict(renk=YESIL, bant='inci', yanaklik=False), genc=dict(renk=ALTIN*1.02, q=.92, bant='civi', yanaklik=False, sakak=False, ense=False), basli=dict(renk=MAVI, sorguc=CAM*.9, bant='inci', yanaklik=False), kaptan=dict(renk=MAVI, bant='inci', yanaklik=False, tacli=True), reis=dict(renk=MAVI, bant='civi', yanaklik=False, tacli=True))
 def bas(ad, k=3.):
     q = Y[ad]; s = Tuval(q['kutu'], k, 3); s.k = float(k); F = Cerceve(*CER[ad]) if ad in CER else None; yuz(s, q)
     if ad == 'suclu': sac_suclu(s, q)

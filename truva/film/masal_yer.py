@@ -23,13 +23,16 @@ GENC = [(1050, 795), (1075, 780), (1110, 790), (1130, 820), (1160, 840), (1185, 
 def sazlik():
     X, Y = YER['saz']; r = np.random.default_rng(9); ox = 200
     tv = Tuval(2320, 700, 1.4); su(tv, 150, 2200, 330, 480, 60, 1.3, 1)                       # arkada seyrek, alçak saz
-    for i in range(46): x = 60+2200*(i+r.random()*.9)/46; saz(tv, x, 470+r.uniform(-8, 26), r.uniform(230, 400)*(1.12 if abs(x-1160) > 520 else .74), r.normal(.03, .10), 1.35, (r.uniform(0, .3), r.uniform(.7, 1)), int(r.integers(1e9)), True, 9)
+    for i in range(46):
+        x = 60+2200*(i+r.random()*.9)/46; kay = r.random()
+        if abs(x-1290) < 330 and kay < .62: continue
+        saz(tv, x, 470+r.uniform(-8, 26), r.uniform(230, 400)*(1.12 if abs(x-1160) > 520 else .74), r.normal(.03, .10), 1.35, (r.uniform(0, .3), r.uniform(.7, 1)), int(r.integers(1e9)), True, 9)
     kaydet('m_saz_arka', tv, (0, 470), (2300, 200), X-ox, Y+250, mil=(1160, 500), t=son(tv))
-    f = 'masal/met_397639.jpg'; kutu = (920, 760, 1640, 1290); sc = 1.22; m = 1.6; ink, ort = figur(f, kutu, GENC, m, acik=.74, koyu=.42, pen=380, kont=2.8, sc=sc, oturma=6); k = 2.; tv = Tuval(720*sc+40, 530*sc+60, k); tv.koy(ink, 20, 10, sc/m); o = Tuval(tv.en, tv.boy, k); o.koy(ort, 20, 10, sc/m); q = lambda p: ((p[0]-920)*sc+20, (p[1]-760)*sc+10); kaydet('m_saz_genc', tv, q((1610, 1180)), q((1010, 900)), X+520, Y+430, mil=q((1200, 1200)), ort=o.al())
+    f = 'masal/met_397639.jpg'; kutu = (920, 760, 1640, 1290); sc = .94; m = 1.6; ink, ort = figur(f, kutu, GENC, m, acik=.74, koyu=.42, pen=380, kont=2.8, sc=sc, oturma=6); k = 2.; tv = Tuval(720*sc+40, 530*sc+60, k); tv.koy(ink, 20, 10, sc/m); o = Tuval(tv.en, tv.boy, k); o.koy(ort, 20, 10, sc/m); q = lambda p: ((p[0]-920)*sc+20, (p[1]-760)*sc+10); kaydet('m_saz_genc', tv, q((1610, 1180)), q((1010, 900)), X+590, Y+524, mil=q((1200, 1200)), ort=o.al())
     tv = Tuval(2320, 1000, 1.5)                        # orta: gencin önünden geçen sazlar, yüzünün hizası açık
     su(tv, 250, 2100, 742, 900, 80, 1.6, 4)
     for i in range(34):
-        x = 40+2240*(i+r.random()*.8)/34; ac = abs(x-ox-880) < 470; saz(tv, x, 800+r.uniform(-14, 60), r.uniform(150, 230) if ac else r.uniform(480, 760), r.normal(.02, .09)+(.10 if x < 900 else -.06), 2., (r.uniform(0, .3), r.uniform(.7, 1)), int(r.integers(1e9)), not ac, 15)
+        x = 40+2240*(i+r.random()*.8)/34; ac = abs(x-ox-930) < 440; saz(tv, x, 800+r.uniform(-14, 60), r.uniform(150, 230) if ac else r.uniform(480, 760), r.normal(.02, .09)+(.10 if x < 900 else -.06), 2., (r.uniform(0, .3), r.uniform(.7, 1)), int(r.integers(1e9)), not ac, 15)
     kaydet('m_saz_orta', tv, (0, 800), (2300, 400), X-ox, Y+130, mil=(1160, 860), t=son(tv), ort=np.minimum(1, cv2.GaussianBlur(cv2.morphologyEx((tv.al() > .3).astype(f32), cv2.MORPH_CLOSE, np.ones((9, 9))), (0, 0), 1.2)))
     tv = Tuval(2700, 1500, 1.)                         # ön: iri, bulanık çizilecek yapraklar; ortası boş
     for i in range(30):
@@ -85,7 +88,7 @@ def ev():
     kx0, kx1, sp, tp = 985, 1275, 500, 372; th = np.linspace(math.pi, 0, 50); ar = lambda d: np.vstack([[(kx0-d, g0)], np.stack([(kx0+kx1)/2+(145+d)*np.cos(th), sp-(sp-tp+d)*np.sin(th)], 1), [(kx1+d, g0)]]); tv.sil(Z(ar(38))); tv.cizgi(Z(ar(0)), 3.4); tv.cizgi(Z(ar(38)), 2.6)
     for i in range(12): a = math.pi*(1-(i+.0)/11); p = np.array([(kx0+kx1)/2, sp]); c, s = math.cos(a), math.sin(a); tv.cizgi(Z([p+(145*c, -(sp-tp)*s), p+(183*c, -(sp-tp+38)*s)]), 2.)
     for y in range(sp+44, g0, 46): tv.cizgi(Z([(kx0-38, y), (kx0, y+2)]), 2.); tv.cizgi(Z([(kx1, y+2), (kx1+38, y)]), 2.)
-    for i in range(40): x_ = kx0+8+(kx1-kx0-16)*i/39; u = (x_-(kx0+kx1)/2)/145; yt = sp-(sp-tp)*math.sqrt(max(0, 1-u*u))+7; tv.cizgi(Z([(x_, yt), (x_, g0-4)]), 2.5-1.1*abs(u), uc=(1, 1))
+    for i in range(40): x_ = kx0+8+(kx1-kx0-16)*i/39; u = (x_-(kx0+kx1)/2)/145; yt = sp-(sp-tp)*math.sqrt(max(0, 1-u*u))+7; tv.cizgi(Z([(x_, yt), (x_, g0-4)]), 1.9-.8*abs(u), uc=(1, 1))
     tv.cizgi(Z([(kx0-60, g0), (kx1+64, g0), (kx1+92, g0+22), (kx0-90, g0+22), (kx0-60, g0)]), 2.6); tv.sil(Z([(kx0-88, g0+3), (kx1+90, g0+3), (kx1+90, g0+20), (kx0-88, g0+20)]))
     # asma: gövde ve yapraklar
     tutam(tv, Z([(900, g0), (884, 760), (912, 620), (886, 480), (930, 388), (1060, 336), (1210, 322), (1360, 350), (1450, 430)]), lambda u: 9*(1-u)+2.5, 5, 2., None, 7)
@@ -113,15 +116,20 @@ def yuz():
     """F09: tozun bir an tuttuğu yüz: yaşlı baba, yandan (Hollar 1645, Met 360725)"""
     X, Y = YER['ev']; im = oku('masal/met_360725.jpg', (150, 120, 2150, 3020)); m = .55; ink = cizgial(im, m, acik=.74, koyu=.40, pen=700); h, w = ink.shape; yy, xx = np.mgrid[0:h, 0:w].astype(f32)/m; P = [(330, 760), (420, 560), (560, 380), (760, 270), (1000, 200), (1250, 230), (1450, 330), (1600, 520), (1680, 760), (1660, 1000), (1700, 1200), (1840, 1420), (1900, 1700), (1900, 2100), (1500, 2500), (1000, 2700), (640, 2500), (420, 2200), (330, 1950), (300, 1700), (240, 1560), (190, 1380), (270, 1220), (300, 1050)]
     M = cokgen(h, w, np.array(P, float)*m, 16); tv = Tuval(700, 1000, 1.6); sc = .34; tv.koy(ink*M, 10, 10, sc/m); kaydet('m_baba_yuz', tv, (300, 900), (300, 60), X+620, Y+20, mil=(340, 500))
-SOLEL = _c([(160, 1010), (230, 1000), (300, 985), (350, 980), (385, 985), (410, 1010), (440, 1035), (470, 1040), (492, 1055), (490, 1070), (465, 1075), (440, 1085), (440, 1120), (455, 1135), (475, 1150), (478, 1175), (465, 1190), (430, 1195), (425, 1205), (390, 1215), (350, 1205), (325, 1190), (315, 1170), (260, 1175), (190, 1175), (130, 1165), (120, 1120), (125, 1080), (150, 1040)], 110, 470-918/.9325, .9325, 0)
-SAGEL = _c([(865, 1030), (905, 1015), (960, 1010), (1030, 1020), (1110, 1040), (1180, 1060), (1195, 1100), (1215, 1150), (1210, 1195), (1160, 1215), (1090, 1225), (1040, 1222), (1000, 1222), (1000, 1245), (985, 1255), (960, 1235), (935, 1220), (915, 1190), (880, 1180), (862, 1150), (858, 1110), (862, 1070)], 110, 470-918/.9325, .9325, 0)
-def ip_eller():
-    """F08: iki yumruk arasında gerilen ip (ip kodla, masal.ip çizer). Yumruklar: Twee pinken 1624"""
-    X, Y = YER['ip']; f = 'insan/el_bulut_kivrik_1624_r200873707.jpg'; m = 2.2; sc = 1.50
-    for ad, cok, kutu, x, y, ip_uc in (('m_ip_sol', SOLEL, (200, 500, 680, 830), 40, 330, (585, 735)), ('m_ip_sag', SAGEL, (1000, 540, 1450, 860), 1230, 340, (1035, 690))):
-        ink, ort = figur(f, kutu, cok, m, acik=.80, koyu=.44, pen=600, kont=3., sc=sc, oturma=5); en, by = (kutu[2]-kutu[0])*sc+30, (kutu[3]-kutu[1])*sc+60; k = 2.; tv = Tuval(en, by, k); tv.koy(ink, 15, 30, sc/m); o = Tuval(en, by, k); o.koy(ort, 15, 30, sc/m); q = lambda p: ((p[0]-kutu[0])*sc+15, (p[1]-kutu[1])*sc+30); sl = ad.endswith('sol'); bx = q((250 if sl else 1392, 0))[0]; r = np.random.default_rng(2)
-        for j in range(5):                              # bileğe dolanmış halat
-            cx = bx+(j-2)*25*(1 if sl else -1); a, b = (q((0, 575-(j-2)*2))[1]-6, q((0, 722))[1]+8) if sl else (q((0, 596+(j-2)*3))[1]-8, q((0, 792))[1]+6); s = np.linspace(-1, 1, 30); P = np.stack([cx+13*np.sqrt(np.clip(1-s*s, 0, 1))*(1 if sl else -1), (a+b)/2+s*(b-a)/2], 1); n = np.array([12., 0]); tv.sil(np.vstack([P+n, (P-n)[::-1]])); o.sil(np.zeros((3, 2))) if False else None; o.dolu(np.vstack([P+n, (P-n)[::-1]])); [tv.cizgi(P+n*z, 2.8, uc=(.8, .8)) for z in (-1, 1)]; [tv.cizgi([P[i]-n*.9, P[i]+(0, 5), P[min(29, i+3)]+n*.9], 1.7, uc=(.7, .7)) for i in range(0, 28, 2)]
+SOLEL = [(280, 586), (352, 562), (420, 545), (452, 536), (476, 531), (496, 536), (512, 552), (528, 564), (550, 581), (564, 580), (584, 590), (604, 606), (609, 617), (600, 627), (576, 626), (570, 638), (560, 651), (550, 668), (548, 684), (574, 692), (590, 702), (593, 718), (588, 736), (580, 745), (560, 742), (554, 732), (532, 734), (526, 756), (516, 766), (496, 772), (478, 766), (460, 750), (436, 740), (427, 730), (428, 721), (404, 724), (360, 730), (316, 732), (276, 722), (248, 718), (236, 706), (236, 672), (244, 636), (260, 606)]
+SAGEL = [(993, 582), (1006, 572), (1025, 571), (1044, 565), (1069, 565), (1101, 570), (1125, 573), (1157, 579), (1199, 589), (1249, 605), (1298, 616), (1317, 621), (1313, 633), (1318, 665), (1330, 700), (1334, 725), (1331, 757), (1298, 757), (1270, 765), (1242, 776), (1213, 781), (1185, 778), (1157, 774), (1129, 776), (1127, 786), (1115, 792), (1111, 804), (1103, 811), (1090, 804), (1080, 795), (1062, 788), (1036, 779), (1023, 763), (1018, 748), (999, 737), (985, 718), (975, 698), (975, 672), (979, 644), (986, 616), (990, 595)]
+def halat_ciz(tv, P, g=11., w=2.8, o=None):
+    """tuvale burgulu halat"""
+    P = ornekle(egri(P, 160), 2.2); d = np.gradient(P, axis=0); d /= np.maximum(np.hypot(*d.T)[:, None], 1e-6); n = np.stack([-d[:, 1], d[:, 0]], 1); al = np.vstack([P+n*g, (P-n*g)[::-1]]); tv.sil(al); o is None or o.dolu(al); [tv.cizgi(P+n*g*s, w, uc=(.8, .8)) for s in (-1, 1)]; ad = max(3, int(g*.62))
+    for j in range(1, len(P)-int(g*.8), ad): i = np.clip(j+np.round(np.linspace(0, g*.75, 6)).astype(int), 0, len(P)-1); tv.cizgi(P[i]+n[i]*(g*np.sin(np.linspace(-math.pi/2, math.pi/2, 6)))[:, None], w*.62, uc=(.5, .5))
+def ip_eller(sec=None):
+    """F08: iki yumruk arasında gerilen ip (ipi masal.ip çizer). Yumruklar: Twee pinken 1624, bileklerdeki halat kodla"""
+    X, Y = YER['ip']; f = 'insan/el_bulut_kivrik_1624_r200873707.jpg'; m = 2.4; sc = 1.46
+    for ad, cok, kutu, x, y, ip_uc in (('m_ip_sol', SOLEL, (200, 500, 640, 800), 40, 330, (586, 722)), ('m_ip_sag', SAGEL, (955, 540, 1360, 830), 1230, 340, (984, 672))):
+        if sec and not ad.endswith(sec): continue
+        im = oku(f, kutu); T = lambda P: (np.asarray(P, float)-kutu[:2])*m; ink = cizgial(im, m, acik=.60, koyu=.27, pen=600, yum=.62); h, w = ink.shape; K = egri(T(cok), 420, kapali=True); ort = cokgen(h, w, K, .8); ink = ink*ort; en, by = (kutu[2]-kutu[0])*sc+30, (kutu[3]-kutu[1])*sc+60; k = 2.; tv = Tuval(en, by, k); tv.koy(ink, 15, 30, sc/m); o = Tuval(en, by, k); o.koy(ort, 15, 30, sc/m); q = lambda p: ((p[0]-kutu[0])*sc+15, (p[1]-kutu[1])*sc+30); sl = ad.endswith('sol'); tv.cizgi(K/m*sc+(15, 30), 3.1, uc=(1, 1), titre=.35)
+        for j in range(4):                              # bileğe dolanmış halat
+            u = (264+j*17) if sl else (1318-j*17); Q = [(u-6, 584-(u-280)*.36-9), (u+9, 640), (u+9, 690), (u-4, 731+6)] if sl else [(u+4, 606-(1298-u)*.22-9), (u-10, 660), (u-10, 715), (u+5, 764+(1298-u)*.18+7)]; halat_ciz(tv, [q(p) for p in Q], 11.2, 2.7, o)
         kaydet(ad, tv, (en*(.05 if sl else .95), by*.5), (en*(.95 if sl else .05), by*.5), X+x, Y+y, mil=q(ip_uc), ort=np.maximum(o.al(), o.o.astype(f32)/255))
 KOL = _c([(1690, 100), (1685, 125), (1650, 155), (1625, 180), (1610, 230), (1605, 290), (1590, 340), (1568, 395), (1520, 420), (1480, 445), (1420, 465), (1350, 465), (1318, 490), (1315, 515), (1335, 530), (1328, 565), (1345, 578), (1420, 575), (1500, 565), (1560, 558), (1450, 590), (1425, 610), (1420, 640), (1440, 645), (1520, 635), (1620, 625), (1690, 600), (1640, 640), (1622, 680), (1640, 705), (1700, 690), (1780, 650), (1850, 590), (1900, 530), (1920, 480), (1960, 420), (1990, 350), (2005, 300), (2020, 320), (2060, 360), (2110, 400), (2160, 415), (2200, 400), (2212, 375), (2190, 340), (2130, 280), (2080, 210), (2030, 160), (2050, 110), (2090, 45), (1750, 45)], 420, 40, 1.88, 1260)
 def kahin_kol():
@@ -169,4 +177,4 @@ def olcu():
     kaydet('m_defne', tv, (330, 880), (260, 70), X+20, Y+120, mil=(330, 880), t=son(tv))
 if __name__ == '__main__':
     import sys, time
-    for a in sys.argv[1:]: t = time.time(); globals()[a](); print(a, f'{time.time()-t:.1f} sn')
+    for a in sys.argv[1:]: t = time.time(); b = a.split(':'); globals()[b[0]](*b[1:]); print(a, f'{time.time()-t:.1f} sn')

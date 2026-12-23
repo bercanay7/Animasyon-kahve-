@@ -71,7 +71,7 @@ def zemin_tuval(h):
     p = f'{M.IS}/zem_{h}_L.png'; T0 = y_bolge.tam(); sil = SIL_Z if h == 'z' else SIL_B; z = np.load(f'{M.IS}/tam_E.npz'); E = z['E'].astype(np.int32); L = y_duzelt.duzelt(boya.cizgi4('162v'), y_duzelt.ORTAK); m = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') in sil]).astype(np.uint8); m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))); kal = np.isin(E, [i+1 for i, b in enumerate(T0) if b.get('figur') and b.get('figur') not in sil]); m[kal] = 0; m4 = cv2.resize(m, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR).astype(f32); L = np.clip(L*(1-m4)+255*m4, 0, 255).astype(np.uint8)
     uz = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (61, 61))) if h == 'b' else cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (57, 57))); u = ((uz > 0) & (E == 0)).astype(np.uint8); u4 = cv2.resize(u, (L.shape[1], L.shape[0]), interpolation=cv2.INTER_LINEAR).astype(f32); L = np.clip(L*(1-u4)+255*u4, 0, 255).astype(np.uint8)
     op = SOL+ON+taslar(TAS)+(KALABALIK if h == 'z' else BOS); L = y_duzelt.duzelt(L, op)
-    B = [dict(b) for b in T0 if b.get('figur') not in sil and b['ad'] not in ('cali_sol2', 'kaya_at', 'kaya_at2', 'kaya_at3')+(('serit_priamos', 'cali_orta', 'cali_sag', 'heykel') if h == 'b' else ())]
+    B = [dict(b) for b in T0 if b.get('figur') not in sil and b['ad'] not in ('cali_sol2', 'kaya_at', 'kaya_at2', 'kaya_at3')+(('serit_priamos', 'cali_orta', 'cali_sag', 'heykel') if h == 'b' else ('s3_etek',))]
     for b in B:
         if b['ad'] == 'cali_sol': b['cokgen'] = SOL_CALI
         if b['ad'] == 'sunak': b['cokgen'] = [(138, 457), (296, 455), (299, 470), (298, 558), (139, 556)]

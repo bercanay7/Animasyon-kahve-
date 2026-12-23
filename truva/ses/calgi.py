@@ -11,7 +11,7 @@ SR, SRY = 48000, 24000                                   # SRY: yaylı, koro ve 
 REF = -18.
 KOK = os.path.dirname(os.path.abspath(__file__)); VERI = '/tmp/claude-0/s/168265060195/scratchpad/truva/ses'; ONB = VERI+'/onbellek'; EFK = VERI+'/efekt'
 os.makedirs(ONB, exist_ok=True)
-f32 = np.float32
+f32 = np.float32; IS = 1 if os.environ.get('ISCI') else 2                    # FFT iş parçacığı: işçi süreçte bir
 # ───────────────────────────────────────────── temel ─────────────────────────────────────────────
 _PC = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 def nota(s):
@@ -30,7 +30,7 @@ def yuk(x, f, fs=SR, n=2): return sosfilt(_sos('highpass', float(f), fs, n), x, 
 def bant(x, a, b, fs=SR, n=2): return sosfilt(_sos('bandpass', (float(a), float(b)), fs, n), x, axis=0)
 def konv(x, h, n=None):
     """uzun sinyal * darbe cevabı (tek FFT)"""
-    n = n or len(x)+len(h)-1; L = sfft.next_fast_len(len(x)+len(h)-1, real=True); return sfft.irfft(sfft.rfft(x, L, axis=0, workers=2)*sfft.rfft(h, L, axis=0, workers=2), L, axis=0, workers=2)[:n]
+    n = n or len(x)+len(h)-1; L = sfft.next_fast_len(len(x)+len(h)-1, real=True); return sfft.irfft(sfft.rfft(x, L, axis=0, workers=IS)*sfft.rfft(h, L, axis=0, workers=IS), L, axis=0, workers=IS)[:n]
 def yavas(r, n, hiz, fs):
     """yumuşak rastgele eğri (ss~1): saniyede hiz düğüm, kübik ara değer"""
     k = max(4, int(n/fs*hiz)+4); q = r.standard_normal(k+3); u = np.linspace(1, k-1, n); i = u.astype(int); t = u-i; a, b, c, d = q[i-1], q[i], q[i+1], q[i+2]
@@ -296,7 +296,7 @@ def tahta(v=.8, r=None, boy=1., us=.75):
 ESKI = f'{KOK}/../../sisifos/audio/sfx'                   # kanalın kendi eski kayıtları (Sisifos)
 def egim(x, us, a=110., b=2600., fs=SR):
     """telefon için enerjiyi yukarı eğer: a..b arasında f^us"""
-    X = sfft.rfft(x, axis=0, workers=2); f = sfft.rfftfreq(len(x), 1/fs); w = (np.clip(f, a, b)/a)**us; return sfft.irfft(X*(w if X.ndim == 1 else w[:, None]), len(x), axis=0, workers=2)
+    X = sfft.rfft(x, axis=0, workers=IS); f = sfft.rfftfreq(len(x), 1/fs); w = (np.clip(f, a, b)/a)**us; return sfft.irfft(X*(w if X.ndim == 1 else w[:, None]), len(x), axis=0, workers=IS)
 @functools.lru_cache(None)
 def kayit(ad, us=0., alt=0.):
     """hazır efekt ya da eski kayıt, tek kanal, tepe 1"""

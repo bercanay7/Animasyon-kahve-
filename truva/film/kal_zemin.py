@@ -109,6 +109,22 @@ def birlestir():
     u = np.arange(0, 3170*k)[None, :, None]/k+700; m = np.clip((u-3713.5)/3, 0, 1).astype(f32)
     for y in range((1700-700)*k, h, 1500): o[y:y+1500, 2990*k:] = (o[y:y+1500, 2990*k:].astype(f32)*(1-m[:, 2990*k:])+np.array(q[3][y:y+1500, 2990*k:]).astype(f32)*m[:, 2990*k:]+.5).astype(np.uint8)
     o.flush(); a = cv2.resize(np.ascontiguousarray(o[::2, ::2]), None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA); cv2.imwrite(f'{CIK}/ztum.jpg', a, [1, 88]); print('bitti', round(time.time()-t, 1), a.shape, flush=True)
+def dikis():
+    """birlestir'den sonra: duvar ve kayadaki yatay dikişler yeniden dokunur, söve taşı arasına koyu derz, sütundaki parlaklık basamağı düzlenir"""
+    k = 4; o = np.load(f'{CIK}/z_tum.npy', mmap_mode='r+'); t = time.time(); rs = np.random.default_rng(6)
+    def bant(kut, pen, r=8, tekrar=0):
+        x0, y0, x1, y1 = pen; s = np.s_[(y0-700)*k:(y1-700)*k, (x0-700)*k:(x1-700)*k]; im = np.ascontiguousarray(o[s]); H, W = im.shape[:2]; d = np.zeros((H, W), np.uint8)
+        for a, b, c, e in kut:      # kenarı dalgalı bant: düz çizgi izi kalmasın
+            xs = np.linspace(a, c, 24); u = np.stack([xs, b+rs.uniform(-3.5, 3.5, 24)], 1); v = np.stack([xs, e+rs.uniform(-3.5, 3.5, 24)], 1)[::-1]; d |= maske(np.vstack([u, v]).astype(f32), x0, y0, W, H, k)
+        q, ad = doldur(im, d, None, kes_=2, r=r, ton=1., kirp=12, k=k, ara=110, D=1.1, tohum=tekrar); o[s] = q; print('bant', kut[0], len(ad), round(time.time()-t, 1), flush=True)
+    bant([(2050, 1658, 2306, 1680)], (2050, 1575, 2306, 1790)); bant([(1838, 1743, 1978, 1763)], (1838, 1680, 1992, 1830))
+    # söve taşları: üstteki dar taş ile alttaki geniş taş arasına derz
+    x0, y0, x1, y1 = 2384, 1640, 2470, 1700; s = np.s_[(y0-700)*k:(y1-700)*k, (x0-700)*k:(x1-700)*k]; im = np.array(o[s]).astype(f32); m = np.zeros(im.shape[:2], np.uint8); P = np.array([(2392, 1667.5), (2404, 1666), (2420, 1667.2), (2436, 1665.6), (2452, 1667)], f32); cv2.polylines(m, [np.round((egri(P, 40)-(x0, y0))*k*16).astype(np.int32)], False, 255, int(4.6*k), cv2.LINE_AA, 4); a = cv2.GaussianBlur(m.astype(f32)/255, (0, 0), .7*k)[..., None]*.94; o[s] = np.clip(im*(1-a)+np.array([27, 22, 30], f32)*a, 0, 255).astype(np.uint8)
+    # sütunlar: satır parlaklığındaki basamak
+    for x0, x1, u0, u1 in ((2300, 2352, 2311, 2333), (2540, 2602, 2558, 2584)):
+        y0, y1 = 1600, 1972; s = np.s_[(y0-700)*k:(y1-700)*k, (x0-700)*k:(x1-700)*k]; im = np.array(o[s]).astype(f32); r = im[:, (u0-x0)*k:(u1-x0)*k].mean((1, 2)); g = lambda v, sg_: cv2.GaussianBlur(cv2.copyMakeBorder(v[:, None], int(4*sg_), int(4*sg_), 0, 0, cv2.BORDER_REFLECT), (0, 0), sigmaX=.01, sigmaY=sg_)[int(4*sg_):-int(4*sg_), 0]
+        c = np.clip(g(r, 40*k)/np.maximum(g(r, 2.2*k), 1), .72, 1.35); yv = np.arange(len(r))/k+y0; c = 1+(c-1)*np.clip((yv-1625)/40, 0, 1); xv = np.arange(im.shape[1])/k+x0; w = np.clip(np.minimum(xv-x0, x1-xv)/5, 0, 1)[None, :, None]; e = egri(np.array(B.SUR_TABAN), 300); yt = np.interp(xv, e[:, 0], e[:, 1])[None]; w = w*np.clip((yt-6-yv[:, None])/4, 0, 1)[..., None]; r = im[:, (u0-x0)*k:(u1-x0)*k].mean((1, 2)); o[s] = np.clip(im*(1+(c[:, None, None]-1)*w), 0, 255).astype(np.uint8)
+    o.flush(); print('dikiş', round(time.time()-t, 1))
 def piramit():
     """levha_z (gemisiz) ve levha_zg (gemili): duzey.py biçiminde 4x, 2x, 1x, 0.5 ..."""
     import duzey as DZ; q = [c for c in levha('levha').d if c[0] == 1][0]; ana = np.array(q[3]); k = 4; dz, j = yukle('deniz'); gx0, gy0, gx1, gy1 = 1150, 1160, 1535, 1470

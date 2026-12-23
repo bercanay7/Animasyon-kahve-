@@ -2,6 +2,16 @@
 
 Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700..3870 x 700..4075); baskılar (156v, 162v, 164v, 166r, 170r, 178r) 1x baskı pikseli (~1055x1412). Geniş plan için `cerceve.genis(ad, kam)`: aynı kam, uzaklaşınca çerçeveli hâli.
 
+## Merkezin notları (önce bunu oku)
+- **At:** `from at import at, mizrak`; `yer = at(K, kam, bakis=SAG|SOL|BIZ, kirp=, bas=, ac=, gozler=)` gerçek levhadaki atı tek çağrıda oynatır. Gerçek levhanın üstünde başını oynatıyorsan `ard=True`. Mızrak sahnenin gerektirdiği yerde `mizrak(K, kam, ux, uy, rot)`. Kapağın karanlığında iri gözler: `delik.delik_goz(K, kam, L, bakis, kirp, a, ac=)` (örnek: s_M.py).
+- **Portreler** `portre.py`: `sinon, priamos, laokoon, yeri, soz_agzi, surgu, uzanan, bas`. Portre arkasında zemin: koyu lacivert mine `K=kara(); K[0][:]=(.10,.045,.03)` ya da bulanık levha. Rahibin şapkasındaki kırmızı taşın ortasında kavisli parıltı var; çok yakın planda hilal gibi okunabilir, taşı kadrajın dışında ya da küçük tut.
+- **Atın içi:** `ic2.py` (yeni, miğferli). Yoksa `ic.py` aynı arayüzle.
+- **Temiz levha:** `levha('levha_z')` gerçek levhanın bütün figürleri silinmiş hâli (kale, deniz, çiçekli çayır); kalabalık `l_kisi_*` bunun üstünde oynar. `levha('levha')` figürlü özgün.
+- **g_ parçaları** (166r) yalnız 166r zeminlerinde durur, gerçek levhada çıkartma gibi kalır.
+- **Ses halkası** `oyun.halka`, halat `oyun.ip`, toz `oyun.toz`, hazırlıklı geçiş `oyun.vur/gec`, canlı figür `oyun.kisi`.
+- Geniş plan: `cerceve.genis('164v', kam)`; önce `python cerceve.py AD` ile çerçevelisi kurulmuş olmalı (merkez kurar).
+
+
 ## levha: at ve karnı
 
 **Zeminler**
@@ -40,3 +50,104 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - Göğüsteki birkaç siyah nokta levhanın kendi lekesi, silmedim.
 - Bakmadıklarım: sasir, ASAGI ve YUKARI bakışları, tek göz kırpma, golge, isikla() ile birlikte görünüm. Hareketi yalnız duran karelerde ve 360p kare şeridinde gördüm, video olarak izlemedim.
 - Çalışırken makinede bellek bitti ve bir süreç öldürüldü. Benim dosyalarım tam; başka birinin işi yarım kalmış olabilir.
+
+## 166r gece
+
+**Zeminler**
+- `166r`: Bütün levha: at, krallar, şeritler, gemi, askerler, yanan şehir — Dört zeminde de tuval x 0..1193, y -320..1419 (üstüne boş gök ekledim). En küçük z 1.61: kare kenarı taşarsa görüntü bulanır ve aynalanır, ay.sigdir(kam) bunu önler. At başı (450,700), krallar x30-430 y980-1255, isim şeritleri x157-387 y797-985, AGAMENON şeridi (1060,860), gemidekiler (1040,970), kapıdaki askerler (985,1290), öndeki üç adam (370,1330).
+- `166r_z`: Uyuyan şehir: figür ve alev yok, 40 pencere yanıyor — Meydan x90-730 y690-1300. Şehir y200-700. Deniz fenerine benzeyen kule (525,290), altın kubbe (870,215), kubbeli kule (963,170). İç kapı (447,640), büyük kapı kanadı (762,1310), yuvarlak kule (790,1040). Liman x920-1193 y690-1115, üst deniz x733-1193 y167-330, ada (900,145). Boş gök x380-1190 y-320..20, ay (1040,-70).
+- `166r_zs`: EK: 166r_z'nin bütün pencereleri sönük eşi. K01'de pencerelerin tek tek sönmesi için — Yerler aynı. Doğrudan değil, ay.sehir_isigi üzerinden kullan.
+- `166r_a`: Yanan şehir: 166r_z üstüne durağan alev ve duvarlara vuran ışık — Yerler aynı, meydan 166r_z ile özdeş. Alevler oynasın istersen bunun yerine 166r_z üstüne ates.sehir çağır.
+
+**Parçalar**
+- `g_at_acik`: Karnı açık beyaz at, içi simsiyah, içeri açılmış tahta kanat — Mil (520,1275) ön ayak. Bize dönük. Gözler (439,698) en 22 ve (483,698) en 17. Açıklık x509-585 y852-1003, ortası (555,945). Burun (465,785).
+- `g_at_kapali`: EK: aynı at, karnı kapalı, kapak ve sürgü çizili — g_at_acik ile aynı ölçü ve yer: biri ötekine geçerken kaymaz. Kapak x546-568 y890-953, sürgü (561,921). Baskıda yok, ben çizdim. Sürgü ayrı parça değil, resmin içinde.
+- `g_genc`: Adı yazmayan genç, elinde anahtar, meşale kolu yok — Mil (672,1130) ayak. Sağa bakar. Gözler (669.4,952.6) en 4.5 ve (675.9,952.3) en 3.2. Omzu kapalı, kolsuz tek başına da durur.
+- `g_mesale`: Kol, yumruk ve meşale; alevsiz — Mil (690,981) omuz. -0.35 ile +0.45 radyan arasında denendi. Alevi ates.mesale çizer, ucu ates.uc() verir.
+- `g_kral_1`: Adsız, miğferli, baltalı savaşçı — Mil (80,1255). Sağa bakar. Gözler (87,1050) (96.6,1051.3). Şeridi yok: baskıda beş zırhlının yalnız dördünün adı yazıyor.
+- `g_kral_2`: STHENELAVS: sakallı, bordo başlık — Mil (152,1246). Sağa bakar. Gözler (179.9,1021) (187.3,1019.9).
+- `g_kral_3`: PYRRHVS: turkuaz başlık — Mil (214,1252). Sağa bakar. Gözler (238.3,1027.3) (244.6,1027.5).
+- `g_kral_4`: VLISSES (Odysseus): lacivert başlık — Mil (282,1246). Sola bakar. Gözler (297,1020.6) (288.4,1020.3). İsimleri, şeridin altına düşen başa göre eşledim.
+- `g_kral_5`: MENELAVS: zeytin başlık — Mil (354,1240). Sola bakar. Gözler (359.3,1024.4) (350,1024.6). Tacındaki haça benzeyen iki süsü topuza çevirdim.
+- `g_inen`: İpten inen zırhlı asker — Mil (545,1292) ayak. Sola, yukarı bakar. Gözler (556,1047.8) (547,1043.4). İpin y974-1012 arası parçanın içinde, üstünü sen çiz. Kol ayrı değil.
+- `g_asker_1`: Kapıyı kıran baltalı asker — Mil (820,1419). Sola bakar. Alt kenarı düz kesik: kadrajın altına oturmalı. Vuran kollar ayrı değil.
+- `g_asker_2`: Öne eğilen, kılıçlı asker — Mil (350,800). Sola bakar. Gözler (291.8,705.9) (287.6,703).
+- `g_asker_3`: Mızrakla saldıran asker — Mil (692,838). Profil, sola bakar. Gözü çizilmedi, yakına uygun değil.
+- `g_asker_4`: Mızrağını dik tutan asker — Mil (1145,1419). Sola bakar. Gözler (1146.3,1256.2) (1135.6,1255.5). Alt kenarı düz kesik.
+- `g_asker_5`: ASKER DEĞİL: mızrakla saldırılan sivil — Mil (540,772). Gözü çizilmedi. Değneği çıkarıldı.
+- `g_askerler`: EK: kapıdaki kalabalığın tamamı, tek parça — Mil (1010,1419). Sola bakarlar. x732-1196. Alt ve sağ kenarı düz kesik.
+- `g_gemi`: Agamemnon'un gemisi, şeritsiz — Mil (1165,1079) su çizgisi, altı düz kesik. Pruva solda. Kıç feneri: koy(x,y,sc) için (x+171*sc, y-211*sc). Limana sc 0.5-0.56 ile sığıyor.
+- `g_alev_1 .. g_alev_8`: Şehrin sekiz ayrı alevi, durağan kesik — Mil taban ortası: 1 (225,446), 2 (133,547), 3 (47,557), 4 (429,418), 5 (674,330), 6 (688,504), 7 (1133,386), 8 (23,935). 2 ve 4'ün tabanı eğri: düz yere koyunca diller havada kalır. Oynayan alev için ates.alev kullan.
+- `g_alev_9`: Meşale alevi, durağan — Mil (716,928).
+- `g_kadin`: EK: kıyıda kolunu kaldırmış kadın — Mil (888,1185). Tek kalkık kol küçük boyda selam gibi okunabilir ve elinde parmak yok: tek başına kullanma.
+
+**İşlevler**
+- Bütün kod: /tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film/ . Kesikler ../parca/g_*, bölgeler ../boya/166r.json (405 bölge) ve 166r_temiz.json. Kesiklerin json'unda "goz" [[x,y,en]..] ve "bakis_yonu" var; göz yerlerini kesiklerin üstünde işaretleyip doğruladım.
+- ates.py: ates.sehir(K, kam, t, g=1) bütün şehir, g 0..1 sırayla tutuşur, 1080p'de yaklaşık 0.7 sn/kare. ates.alev(K, kam, 'g_alev_6', t, x=900, y=300, olc=2, g=1) başka yere ya da levhaya taşır. ates.kivilcim(K, kam, t). ates.kor(K, kam, t) duvara vuran ışık (sehir bunu kendisi çağırır).
+- Meşale: koy(K,'g_mesale',690,981,kam,rot=r); ates.mesale(K, kam, *ates.uc(690,981,r), t, boy=50). ruzgar=-1..1 alevi yatırır (denemedim).
+- ay.py: kam=ay.sigdir(kam); K=ay.sehir_isigi(kam, u, guc=2) pencereler u 0'dan 1'e tek tek söner, u geri giderse aynı sırayla yanar; ay.pencereler() sıralı [(x,y,en,boy,parlaklık)] listesi. Sonra ay.yildiz(K,kam,t); ay.ay(K,kam,t=t); ay.yol(K,kam,t); en son parçalar.
+- Ateşin sudaki kızıl yansıması: ay.yol(K, kam, t, x=1105, kay=1105, renk=(.16,.42,.95), y=((168,332,10,44),(1000,1118,14,26))). ay.yol yalnız 166r_z ve 166r_zs üstünde kullanılır: 166r'de geminin üstüne biner.
+- g166_kare.py: hazır örnek kadrajlar. python g166_kare.py cikti.jpg ay gemi at yangin genc delik kral
+- g166_levha.py: üretim sırası dosyanın başında. DİKKAT: 166r için boya.py boya ya da temiz ÇALIŞTIRMA, benim levhalarımın üstüne yazar; bölge dosyamdaki iki sınıfı da tanımıyor.
+- Merkeze: ../parca/ henüz git'te değil (g_* 23 MB). g166_dene, g166_kirp, g166_t1..t5 benim deneme betiklerimdi, sildim; siz bu arada commit etmişsiniz, git'te silinmiş görünür. Ortak dosyalara dokunmadım, commit yapmadım.
+
+**Zayıf yerler (kadraja sokma ya da küçük tut)**
+- Gerçek levhanın üstünde tutmuyor: kesikleri Cleveland levhasına koyup baktım, kalın siyah kenar ve kabarık altın yüzünden çıkartma gibi duruyor. g_ parçalarını yalnız 166r zeminlerinde kullan. 'İzleyici gerçek mine sansın' hedefi bence geniş ve orta planda tutuyor, yakın planda tutmuyor. Dışarıdan bir göze sormadım.
+- Seçtiğim kahramanların yüzleri baskıdan gelmiyor: baskıda yüz yaklaşık 25 piksel, gözler okunmuyordu, tek kalıptan yeniden çizdim. Bu yüzden birbirlerine benziyorlar, ifadeleri zayıf, ağızları oynamaz. K06'da gencin yakın yüzü ve konuşan ağzı için g_genc yetmez, portre kullan.
+- Baskıda olmayıp benim eklediklerim (yayın metninde '1502 baskısı' denirken bilinsin): geminin x>1193 kıç bölümü ve feneri, pruva direğindeki çanaklık (kutu haç gibi okunuyordu), kapalı kapak ve sürgü, figürlerin arkasındaki ev, tepe, iç kapı ve dalgalar, y<0 gök, kralların bazı bacakları ve kılıç ağızları. Meşale eli, anahtar tutan yumruğun ters çevrilmişi. Yatan üç çıplak adamı giyimli boyadım.
+- Alevlerin yeri ve ucu bu baskıdan, boyanışı Met levhasından. Yakında çizgili ve grafik duruyor.
+- K04 için eksik: sürgüye uzanan el, ayrı sürgü ve 'üç parmak açılmış' ara kapak yok; yalnız kapalı ve açık hâl var.
+- Rehberin istediği ayrı başlar ve vuran kollar yok: kral, asker ve inen adam tek parça, yalnız meşale kolu ayrı. kukla ile bükmeyi denemedim.
+- Pencerelerin sönmesi geniş planda, özellikle telefonda, zor seçilir. guc=2 ve z 3 ya da üstü öneririm.
+- Hareketi film olarak izlemedim. Bir alevin 1.5 saniyesinde ve ayın 1.3 saniyesinde kareler arası farkı ölçtüm, zıplama yok.
+- 166r_z'de küçük kusur: x385-430 y1370-1395 arasında birkaç çapraz çizgi.
+- Üretim zincirini baştan sona tek seferde çalıştırıp denemedim. Büyük levha dosyaları yalnız scratch klasöründe, depoda değil.
+
+## levha: Sinon, Priamos, Laokoon
+
+**Zeminler**
+- `levha('levha') (gerçek levha, bana ait değil)`: Portreden levhaya geçiş: portre kam ile kendi yerine tam oturur, a ile erir. — genç esirin yüzü (1218,1949), bağlı elleri (1266,2262) · kral yüzü (912,1905) · çoban yüzü (1450,1945) · rahip yüzü (3010,2190), mızraklı eli (2770,2185) · şeritler TROIA (2253,746), PRIAMVS (926,1667), SVNON (1249,1738). Yüz yakın planı z 3.4-3.6.
+- `surgu() / uzanan() dünyası`: Sürgü, el ve genç adamın yüzü tek koordinatta (K04-K06). Zemini sahne çizer; tahta=True ile kapak tahtası gelir. — (0,0) kavrama · bilekteki iz yaklaşık (70,26) + 74*acik · yüz ortası (340,-80) + 26*acik. Denenen kameralar: el (60,10,5.2), bilek (64,28,13), yüz (300,-60,4.6).
+
+**Parçalar**
+- `p_sinon_govde + p_sinon_bas (portre.sinon)`: Genç esirin omuzdan yukarı portresi, 8x, baş ve gövde ayrı kat. — SOLA bakar. Mil boyunda (1256,2008). Göz (1214.9,1937.7), dudak (1187,1981), yanak (1222,1966), çene (1194,2006). Parçayı doğrudan koyma: göz akı ve bebek PNG'de yok, sinon() boyar. Alt kenar kadraj dışında kalsın: y+1.2*boy >= 1080.
+- `p_priamos_govde + p_priamos_bas (portre.priamos)`: Kralın portresi: taç, kır sakal, turkuaz yaka, asa. Baş 8x, gövde 6x. — SAĞA bakar. Mil (893,1992). Yakın göz (928,1898), uzak göz (956.6,1900), dudak (931,1950). Göz ve ağzın içi priamos() ile boyanır. Alt kenar: y+1.03*boy >= 1080.
+- `p_laokoon_govde + p_laokoon_bas + p_laokoon_kol (portre.laokoon)`: Bağıran rahip portresi; kaldırılmış kolu ayrı, mızrak l_mizrak. — SOLA bakar. Baş mili (3040,2262), kol mili omuzda (2946,2300). Yakın göz (3008,2171), uzak göz (2971.4,2181), dudak (3003,2228). Alt kenar: y+1.15*boy >= 1080.
+- `l_sinon`: Genç esir tam boy, bağlı, 4x. İpi tutan adamın eli ve ipi silindi. — Mil ayakta (1262,2690). Sola bakar. Levhanın kendi (boş bakışlı) gözü durur; oynayan göz için l_sinon_govde + bas().
+- `l_sinon_govde, l_sinon_bas`: Başsız gövde (boyun ve omuz tamamlandı) ve baş, 4x. — Gövde mili (1262,2690), baş mili (1256,2008). l_sinon_govde_bas aynı başın kopyası: oyun.kisi('l_sinon_govde') başı kendisi bulur. Gövde başsız gösterilmez, boyun kütüğü görünür.
+- `l_sinon_eller`: Arkada bağlı eller, altın ip iki bileği sarıyor, düğüm ortada; yakın plan 8x. — Mil (1266,2262). Levhadaki yerinde. Örnek kam=(1262,2266,6.4). Üst ve alt kenarı yumuşak biter (y 2148-2158, 2366-2378).
+- `l_sinon_eller_bos, l_ip_bag`: Aynı eller ipsiz, bileklerde kızıl altın iz; ip tek başına. — Mil ikisinde de (1266,2262). İp çözülmesi: eller_bos üstüne l_ip_bag koyup düşür.
+- `l_bekci`: İpi tutan genç çoban, tam boy 4x. — Mil ayakta (1440,2700). Sola bakar. İpi elinde yok (yumruğu (1360,2287)). Atın örttüğü sağ etek ve ikinci bacak TAMAMLAMADIR.
+- `l_priamos, l_priamos_govde, l_priamos_bas`: Kral tam boy, başsız gövde, baş; 4x. — Mil ayakta (860,2650), baş mili (893,1992). Sağa bakar. l_priamos_govde_bas kopyası kisi() için.
+- `l_laokoon, l_laokoon_govde, l_laokoon_bas`: Rahip, kaldırılmış kolu olmadan; tam, başsız gövde, baş; 4x. — Mil etekte (3240,2880), baş mili (3040,2262). Sola bakar. Kolu her zaman ayrı koy, önce kol sonra gövde.
+- `l_laokoon_kol, l_laokoon_kol_bos, l_mizrak`: Mızraklı kol (3x), mızraksız kol (4x), yalnız mızrak (3x). — Kol mili omuzda (2946,2300); el (2770,2185). Mızrak ucu (2134,2874), sapın sonu (3104,1800); l_mizrak mili (2570.5,2390.7), json'da uc ve kok yazılı. Atıştan sonra kol_bos.
+- `l_el_goge`: Göğe kalkan açık el, beyaz mine, bilekte kızıl altın ip izi, yeşil altın yen; 8x. — Kendi birimi 190x364. Mil yenin altında (122.5,337.5), bilek (98.75,211.25), avuç (77.5,125). Örnek: koy(K,'l_el_goge',1010,1250,(960,540,1.),sc=3.3). DİK tut: kol boydan düz ve çapraz uzatılırsa selam okunur. Yıldızlar için parmak araları açık.
+- `l_el_surgu`: Yandan uzanıp sürgüyü kavrayan yumruk, aynı ip izi, uzun yeşil yen; 8x. — (0,0) = mil = kavrama noktası. El solda, kol sağa ve aşağı iner. Bilek (70.4,26), dirsek (352.6,104.8).
+- `l_surgu, l_surgu_kopru, l_surgu_tahta`: Altın çizgili demir sürgü ve kıvrık kolu, önündeki köprüler, arkadaki tahta (kirişle kapak arası yarık x=-186). — Üçünün mili (0,0). Sıra: tahta, sürgü, köprü, el; surgu() hepsini kurar. Sürgü SAĞA çekilir, 74 birim.
+- `l_serit_troia, l_serit_priamvs, l_serit_svnon, l_serit_bos`: Ad şeritleri 8x, levhadaki yerlerinde; bos yazısız (N sahnesi). — Mil ortada: (2252.8,745.7), (926.4,1666.7), (1248.5,1737.7), bos priamvs ile aynı. json 'aci' yazının eğimi: rot=-aci ile yatay durur (-0.075, 0.062, -0.545).
+- `l_harf_priamvs_0..6`: PRIAMVS'un harfleri tek tek (N04'te kuma düşen harfler). — Mil harfin ortasında, levhadaki yerinde. Altına l_serit_bos koy.
+
+**İşlevler**
+- /tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film/portre.py: sahnelerin kullanacağı tek dosya. x,y yüzün ortası, boy saç tepesinden omuza (1080p px). Ortak: bakis, kirp, agiz, bas (eğilme), nefes, rot, ayna, donus=(ayna,sx) (oyun.donus çıktısının ilk ikisi), kam, a, ton, golge, bul.
+- sinon(K,900,560,980,bakis=(-1,0)) · bakış krala (-1,0), bize (0,0), yere (-.35,1) · yas 0-.10 göz dolar, sonra ALTIN damla süzülür · gulus 0-1 · omuz 0-1 silkme · agiz 0-1
+- priamos(K,900,560,980,bakis=(1,0),yas=.5,bas=1) · bakış esire (1,0), bize (0,0), yere (.35,1) · yas 0-.28 göz dolar, sonra saydam damla · yansi=1 göz bebeğinde beyaz at
+- laokoon(K,980,560,1300,bakis=(-1,0),agiz=1,kas=1,kol=.25) · agiz .4 özgündeki aralık, 1 haykırış · kol radyan, + geri gerilir, None kolsuz · mizrak=False
+- yeri('sinon','dudak',x,y,boy,bas=..) -> (ekran x, ekran y, px/birim): altın iplik buradan başlar. Noktalar: dudak, goz, yanak, cene, tepe ya da dünya (x,y)
+- soz_agzi(t,'F12') -> 0..1: zaman.json sözcüklerinden ağız açıklığı, agiz= olarak ver
+- bas(K,'sinon',hx,hy,kam,sc,rot,bakis,kirp): orta planda gerçek levha başı + oynayan göz. Örnek: oyun.kisi(K,'l_sinon_govde',kam,t,goz_=lambda K,hx,hy,sc,r: portre.bas(K,'sinon',hx,hy,kam,sc,r,(0,0),0))
+- surgu(K,900,540,3.4,acik=.5,el=1) · el 0..1 uzanma, tahta=False yalnız demir (beyaz atın üstüne)
+- uzanan(K,(60,10,5.2),acik=.6,bakis=(0,0),agiz=..): elden yüze tırmanan tek dünya
+- Üretici betikler (aynı klasörde): portre_boya.py, portre_kur.py, portre_kes.py, portre_sekil.py, portre_el.py, portre_serit.py. Ortak dosyalara dokunulmadı, commit yapılmadı.
+- Hız: 1080p'de ikinci çizim 0,3-0,5 sn; ilk çizimde parça yüklemesi 1-9 sn. BOY=540 ve 3240'ta denendi; 3240'ta rahip 5 sn.
+
+**Zayıf yerler (kadraja sokma ya da küçük tut)**
+- MERKEZ BAKSIN, motor.py 98. satır: kukla ile konan parçaların yanında 1 px dikey çizgi çıkıyor (başka ekiplerin l_kisi parçalarında da). Neden: kaba_harita'nın warpAffine'ındaki borderValue=(-9999,...). Yerine borderMode=cv2.BORDER_REPLICATE konunca denediğim dört figürde kayboldu; ortak dosya olduğu için değiştirmedim.
+- Ad çakışması, benim hatam: l_mizrak adını at_yap.py de yazıyordu, fark etmeden üstüne yazdım. O ekip kendininkini l_mizrak_levha yaptı ve benimkini kullanılan sayıyor, at_kapak.mizrak() benimkiyle çalıştı. Ama l_mizrak_levha diskte yok; istenirse python at_yap.py mizrak üretir.
+- Yönergeden sapma: portreler yakin/*.png üstüne kurulmadı. O model büyütmesi yüzleri düz lekeye çeviriyordu. Yüz tonu ham TIFF'ten geliyor; saç, sakal, giysi, çizgi ve gözler yeniden boyandı. Bu yüzden portre levhanın fotoğrafı değil, ondan yapılmış daha keskin ve daha dolu saçlı bir yorum; portre-levha erimesinde saçın değiştiği görülür.
+- Yeşil sapma merceğin renk kaymasıymış; ölçülüp düzeltildi (R -0.19/+0.09, B -0.24/+0.03 px).
+- Baş çevirme (donus) gerçek dönüş değil, daralıp aynalanma: ortası yakın planda ucuz durur, hızlı geç. Aynalı başta boyun biraz açıkta kalıyor.
+- Genç adamın yandan ağzı agiz .8 üstünde kaba; konuşurken 0,7 ile çarp. Rahibin dişi 1080p'de düz bir şerit.
+- Sürgü tek başına (el=0) kılıç kabzasını andırıyor; uzun gösterme, el hemen girsin.
+- l_bekci'nin sağ eteği ve l_laokoon_govde'nin sakal altı düz renk dolgu; yakın planda gösterme.
+- Kesiklerin eşleştiği levhada özgün figür durur: gövde yerinden oynarsa alttaki görünür, figürsüz levha gerekir (bu işte yok).
+- Denetlenmeyen: hareket yalnız genç adamın 16 karelik kırpma-bakış-ağız şeridinde görüldü; kral ve rahip yalnız tek karelerde. Hiçbiri gerçek sahnede, sesle ya da telefonda izlenmedi. HASSASIYET.md açılıp madde madde taranmadı, yalnız haç ve selam benzerliğine bakıldı.

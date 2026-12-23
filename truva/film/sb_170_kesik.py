@@ -33,6 +33,7 @@ def at():
 def kes(n, ad, mil, dip=0, kor=None, taban=None):
     q = bolum(ad); P = np.array(q['cokgen']); x0, y0 = (np.floor(P.min(0))-14).astype(int); x1, y1 = (np.ceil(P.max(0))+14).astype(int); x0, y0 = max(0, x0), max(0, y0); T = Tuval('170r')
     if n == 's_duman_1': T.sil([(255, 319), (275, 319), (276, 337), (255, 338)], .5); T.cizgi([(257, 322), (264, 330), (274, 335)], 1.6, (.3, .3)); T.cizgi([(262, 319), (269, 325), (277, 328)], 1.3, (.3, .3))
+    if n == 's_duman_3': import sb_alev; sb_alev.duman_duzelt(T)
     y1 = min(y1, T.h//4); x1 = min(x1, 1159); L = np.clip(T.L[y0*4:y1*4, x0*4:x1*4], 0, 255).astype(np.uint8)
     def er(o, al, s): Y = np.arange(al.shape[0], dtype=f32)[:, None]/4+y0; return o, al*np.clip(((taban or P[:, 1].max())+1.5-Y)/max(dip, .01), 0, 1) if dip else al
     parca_yap(n, L, [q], x0, y0, mil, dis=3., kor=kor, ek=er)

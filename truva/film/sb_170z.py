@@ -27,7 +27,7 @@ for (q, dam) in KULE: burc(*q, dam)
 el([(605, 466), (604, 500)], 2.4); el([(638, 466), (638, 500)], 2.6); [T.cizgi([(637, y), (629+float(r.normal(0, 1.4)), y+1)], r.uniform(.9, 1.3), (.8, .2)) for y in np.arange(470, 500, 4.)]; T.cizgi([(616, 474), (616, 486)], 2.6, (1, 1)); T.cizgi([(626, 474), (626, 485)], 2.6, (1, 1))
 el([(247, 566), (247, 574)], 2.2); el([(283, 566), (283, 574)], 2.4); T.sil([(903, 650), (912, 640), (930, 640), (938, 652), (930, 659), (909, 659)], .4); T.cizgi([(902, 659), (910, 651), (920, 647.5), (931, 651), (940, 660)], 2.4, (.7, .7), pur=.18)
 T.sil([(255, 319), (275, 319), (276, 337), (255, 338)], .5); T.cizgi([(257, 322), (264, 330), (274, 335)], 1.6, (.3, .3)); T.cizgi([(262, 319), (269, 325), (277, 328)], 1.3, (.3, .3))      # dumanın dibinde göz gibi okunan kıvrım
-HAM = np.clip(T.L, 0, 255).astype(np.uint8); E = etiketle('170r', Be, HAM)
+sb_alev.duman_duzelt(T); HAM = np.clip(T.L, 0, 255).astype(np.uint8); E = etiketle('170r', Be, HAM)
 def maske(sec, r_=6): m = np.isin(E, [i+1 for i, b in enumerate(Be) if sec(b)]).astype(np.uint8); return cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r_+1,)*2))
 def sil(m):
     m4 = cv2.resize(m.astype(f32), (T.w, T.h), interpolation=cv2.INTER_LINEAR); m4 = np.clip((cv2.GaussianBlur(m4, (0, 0), 2)-.3)*2.5, 0, 1); T.L = T.L*(1-m4)+255*m4; return m4

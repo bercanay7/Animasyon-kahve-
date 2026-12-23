@@ -54,7 +54,9 @@ def kesin(E, B):
     ham = np.zeros(E.shape, np.int32); yuv = {}
     for i, b in enumerate(B):
         P = np.array(b['cokgen'], f32)
-        if b.get('kati'): from y_yuz import egri; P = egri(np.vstack([P, P[:1]]), 8); yuv[i+1] = 1
+        if b.get('kati'):
+            yuv[i+1] = 1
+            if b['kati'] != 'duz': from y_yuz import egri; P = egri(np.vstack([P, P[:1]]), 8)
         cv2.fillPoly(ham, [np.round(P*2).astype(np.int32)], i+1)
     E = E.copy(); bos = np.zeros(E.shape, bool)
     for i in yuv: bos |= (E == i)
@@ -197,7 +199,7 @@ class Tuval:
             if ten: y = np.clip(.20+.45*n2, 0, 1)*np.clip(1-g*1.5, 0, 1); T = T*lerp(R(1, 1, 1), R(.90, .905, .995), y[..., None]*.75)
             if ten: return lerp(T, SIYAH*1.05, (L(.48, .06)*.93)[..., None])
             if alt != 'basortu': T = T*(1-.30*(1-duz)*sg(Y, .22, .62))[..., None]; T = lerp(T, SIYAH*1.6, (s.tarama(c)*.50)[..., None])
-            li = L(.24, .105); return lerp(T, SIYAH*1.05, (li*lerp(.62, .95, np.maximum(kon, 0))*np.maximum(lerp(.0, 1., duz), kon*.75*np.exp(-IC/2.6)))[..., None])
+            li = L(.24, .105); return lerp(T, SIYAH*1.05, (li*lerp(.62, .95, np.maximum(kon, 0))*np.maximum.reduce([lerp(.0, 1., duz)*np.ones_like(kon), kon*.95*np.exp(-(IC/3.)**2), kon*(1-sg(Y, .46, .60))*.95]))[..., None])
         if sn == 'deniz':
             g = np.clip(.30+.20*n1+.11*n2+.32*(Y-.32), 0, 1); T = lerp(R(.735, .680, .690), R(.455, .400, .420), g[..., None])*(1+.015*n3[..., None]); return lerp(T, SIYAH, (L(.40, .10)*.93)[..., None])
         if sn == 'serit':
@@ -242,7 +244,7 @@ class Tuval:
     def gok(s, c):
         """gerçek levhanın kendi göğü (Cleveland 1974.40, CC0): lacivertten turkuaza, altın bulutçuklar"""
         from motor import levha
-        kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; k, ox, oy, A, _ = [q for q in levha('levha').d if q[0] == (4 if kat > 5 else 2)][0]; X0, X1, Y0, Y1 = 716, 1950, 730, 1040; x = x0+np.arange(w, dtype=f32)/kat; y = y0+np.arange(h, dtype=f32)/kat; per = (X1-X0)/2.75; u = (x+40) % (2*per); u = np.where(u > per, 2*per-u, u); wx = (X0+u*2.75-ox)*k; v = np.abs(y/128.); v = np.where(v > 1, np.maximum(2-v, .62), v); wy = (Y0+v*(Y1-Y0)-oy)*k; a0, a1, b0, b1 = int(wy.min())-2, int(wy.max())+3, int(wx.min())-2, int(wx.max())+3; P = np.ascontiguousarray(A[a0:a1, b0:b1]); r = k*2.75/kat
+        kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; k, ox, oy, A, _ = [q for q in levha('levha').d if q[0] == (4 if kat > 5 else 2)][0]; X0, X1, Y0, Y1 = 716, 1950, 730, 1040; x = x0+np.arange(w, dtype=f32)/kat; y = y0+np.arange(h, dtype=f32)/kat; go, gk, gh = getattr(s, 'gokyer', (2.75, 40., 128.)); per = (X1-X0)/go; u = (x+gk) % (2*per); u = np.where(u > per, 2*per-u, u); wx = (X0+u*go-ox)*k; v = np.abs(y/gh); v = np.where(v > 1, np.maximum(2-v, .62), v); wy = (Y0+v*(Y1-Y0)-oy)*k; a0, a1, b0, b1 = int(wy.min())-2, int(wy.max())+3, int(wx.min())-2, int(wx.max())+3; P = np.ascontiguousarray(A[a0:a1, b0:b1]); r = k*go/kat
         if r > 1.4: P = cv2.GaussianBlur(P, (0, 0), r*.42)
         T = cv2.remap(P, np.repeat((wx-b0)[None], h, 0).astype(f32), np.repeat((wy-a0)[:, None], w, 1).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32)/255; return lerp(T, SIYAH, (c['L'](.75, .05)*.95)[..., None])
     def yilan_taban(s, c): return uc(np.clip(.3+.6*c['I'], 0, 1), (R(.14, .12, .04), R(.42, .42, .10), R(.62, .66, .24)))

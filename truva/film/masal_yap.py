@@ -7,7 +7,7 @@ def odysseus():
     X, Y = YER['odysseus']; im = oku('masal/met_360813.jpg'); m = 2.; ink = cizgial(im, m); h, w = ink.shape; T = lambda P: np.asarray(P, float)*m
     maske = np.ones((h, w), f32); xx, yy = np.meshgrid(np.arange(w)/m, np.arange(h)/m)
     baslik = [(120, 590), (142, 575), (230, 625), (330, 600), (372, 560), (440, 480), (520, 370), (600, 320), (700, 320), (700, 235), (780, 222), (850, 225), (880, 180), (850, 60), (880, 30), (1100, 30), (1100, 260), (1100, 1060), (1040, 1060), (985, 640), (940, 660), (905, 780), (960, 880), (930, 960), (820, 950), (900, 1060), (1020, 1215), (720, 1245), (470, 1330), (380, 1392), (300, 1380), (315, 1290), (360, 1200), (400, 1180), (500, 1105), (400, 1115), (380, 1050), (385, 990), (365, 930), (318, 900), (335, 780), (280, 740), (200, 690)]
-    M = cokgen(h, w, T(baslik)); kagit = sg(xx, 62, 260)*(1-sg(yy, 1080, 1330))*sg(yy, 395, 560); kagit = np.maximum(kagit*(1-sg(np.hypot((xx-250)/110, (yy-1205)/60), .9, 1.25)*0), 0); imza = cokgen(h, w, T([(150, 1140), (355, 1140), (355, 1275), (190, 1275), (150, 1215)]), 6)
+    M = cokgen(h, w, T(baslik)); kagit = sg(xx, 62, 260)*(1-sg(yy, 860, 1120))*sg(yy, 395, 560); kagit = np.maximum(kagit*(1-sg(np.hypot((xx-250)/110, (yy-1205)/60), .9, 1.25)*0), 0); imza = cokgen(h, w, T([(150, 1140), (355, 1140), (355, 1275), (190, 1275), (150, 1215)]), 6)
     maske = np.maximum(M, kagit*.92*(1-imza)); maske[:, :int(40*m)] = 0; ink = ink*maske
     sc = 1010/1400/m; tv = Tuval(860, 1080, 2.4); oy = 8; tv.koy(ink, 30, oy, sc); q = lambda P: np.asarray(P, float)*m*sc+(30, oy)
     kz = cizgial(im, m, acik=.80, koyu=.45, yum=.8); K = lambda P, w, **k: tv.cizgi(q(izle(kz, T(P))/m), w, **k)
@@ -20,11 +20,23 @@ def firtina():
     tv = D.dev(1.35); kaydet('m_firtina_dev', tv, (60, 1000), (1300, 380), X-60, Y-20, mil=(1500, 1100), al=None, t=son(tv))
     tv = D.orta(1.35); kaydet('m_firtina_orta', tv, (0, 160), (2500, 200), X-290, Y+560, mil=(1250, 400), t=son(tv))
     tv = D.on(1.5); kaydet('m_firtina_on', tv, (0, 400), (2400, 380), X-240, Y+590, mil=(1200, 500), t=son(tv))
-def gemiler():
+def gemiler(sec=None):
+    """sıra: önce tekne ve direkler (0-.5), sonra yelkenler tepeden aşağı açılır (.5-1): u=.5 yelkensiz gemi"""
     import masal_gemi as G
-    X, Y = YER['firtina']
+    X, Y = YER['firtina']; k3 = lambda g, *i: sum((list(g['kon'][j][0]) for j in i), [])
+    YEL = {'1': [[(505, 990), (700, 926), (1000, 898), (1300, 923), (1500, 1008), (1700, 1178), (1892, 1420), (1933, 1560), (1882, 1692), (1822, 1822), (1692, 1927), (1560, 1998), (1530, 1900), (1512, 1772), (1300, 1800), (1000, 1900), (857, 1945), (966, 1779), (1053, 1594), (1100, 1440), (1092, 1290), (960, 1056), (700, 1032), (505, 1018)]], '2': [k3(G.C, 0, 1, 2), k3(G.C, 3, 4, 5), k3(G.C, 6, 7), k3(G.C, 8, 9, 10), k3(G.C, 11, 12, 13)], '3': [[(700, 2540), (600, 2558), (440, 2668), (350, 2738), (290, 2818), (241, 3000), (253, 3080), (340, 3182), (450, 3216), (560, 3230), (692, 3232), (620, 3200), (540, 3130), (470, 3050), (417, 2890), (422, 2866), (560, 2742), (716, 2606)]]}
     for ad, g, sc, x, y, mil, gi, ci in (('m_gemi_1', G.B, .345, 330, 40, (.44, .86), (.02, .39), (.55, .97)), ('m_gemi_2', G.C, .30, 1180, 250, (.45, .88), (.02, .62), (.98, .75)), ('m_gemi_3', G.D, .36, -30, 330, (.5, .86), (.03, .77), (.95, .72))):
-        m = 1.25; ink, ort = G.gemi(g, sc, m); h, w = ink.shape; k = 2.2; tv = Tuval(w/m*sc+8, h/m*sc+8, k); tv.koy(ink, 4, 4, sc/m); o = Tuval(tv.en, tv.boy, k); o.koy(ort, 4, 4, sc/m); r = lambda p: (p[0]*tv.en, p[1]*tv.boy); kaydet(ad, tv, r(gi), r(ci), X+x, Y+y, mil=r(mil), ort=o.al())
+        if sec and ad[-1] not in sec: continue
+        m = 1.25; ink, ort = G.gemi(g, sc, m); h, w = ink.shape; k = 2.2; tv = Tuval(w/m*sc+8, h/m*sc+8, k); tv.koy(ink, 4, 4, sc/m); o = Tuval(tv.en, tv.boy, k); o.koy(ort, 4, 4, sc/m); r = lambda p: (p[0]*tv.en, p[1]*tv.boy); al = tv.al(); t = varis(al, r((.45, .97)), None, k)
+        Q = [np.array([((px-g['kutu'][0])*sc+4, (py-g['kutu'][1])*sc+4) for px, py in P])*k for P in YEL[ad[-1]]]; M = np.zeros(al.shape, f32); D = np.zeros(al.shape, f32); yy = np.arange(al.shape[0], dtype=f32)[:, None]
+        for P in Q: c = cokgen(al.shape[0], al.shape[1], P) > .5; M[c] = 1; D[c] = np.broadcast_to((yy-P[:, 1].min())/np.ptp(P[:, 1]), al.shape)[c]
+        t = np.where(M > 0, .5+.5*esitle(D+.03*gurultu(*al.shape, 40, 3), al*M), .5*esitle(t, al*(1-M))); kaydet(ad, tv, r((.45, .97)), r(ci), X+x, Y+y, mil=r(mil), ort=o.al(), t=t.astype(f32))
+def yelken():
+    """F08 sonu, M06: durgun deniz ve ay yolu (gemiler m_gemi_*)"""
+    X, Y = (26400, 0); tv = Tuval(2300, 560, 1.5); r = np.random.default_rng(14); q = np.linspace(0, 1, 18); tv.dolu([(0, 60), (2300, 60), (2300, 560), (0, 560)]); tv.cizgi([(0, 60), (2300, 60)], 1.6, (0, .3))
+    for i in range(620): s = r.random()**1.25; y = 64+490*s; L = (22+170*s)*r.uniform(.5, 1.6); x = r.uniform(-60, 2360); yol = math.exp(-((x-1150-10)/(60+150*s))**2); w = (.8+1.3*s)*(1+.9*yol); tv.cizgi(np.stack([x+L*(q-.5), y+(1+4*s)*np.sin(q*math.pi*2+r.uniform(0, 6))], 1), w, (.1+.7*s, .25+.7*s), uc=(.08, .08), pay=.45)
+    for i in range(230): s = r.random(); y = 66+470*s; b = 26+120*s; x = 1150+r.normal(0, b*.5); L = (16+70*s)*r.uniform(.6, 1.4); tv.cizgi([(x-L/2, y), (x+L/2, y)], 1.6+2.*s, (.3+.6*s, .4+.6*s), uc=(.1, .1), pay=.4)
+    kaydet('m_yelken_deniz', tv, (0, 60), (1150, 540), X-190, Y+520, mil=(1150, 60), t=son(tv))
 ELCI = [(628, 440), (639, 352), (686, 326), (750, 319), (769, 307), (774, 333), (811, 361), (817, 398), (792, 435), (792, 463), (843, 500), (880, 528), (852, 542), (894, 569), (917, 569), (954, 560), (973, 583), (991, 620), (1012, 667), (1000, 722), (973, 755), (926, 778), (899, 796), (871, 787), (852, 731), (848, 704), (815, 722), (787, 769), (750, 833), (755, 889), (760, 935), (750, 991), (727, 1046), (699, 1093), (672, 1111), (658, 1176), (667, 1250), (690, 1333), (695, 1389), (723, 1444), (743, 1519), (746, 1593), (750, 1667), (760, 1704), (783, 1750), (769, 1769), (723, 1769), (658, 1787), (621, 1799), (570, 1782), (574, 1759), (639, 1741), (681, 1722), (602, 1708), (528, 1694), (482, 1676), (486, 1653), (537, 1657), (593, 1639), (588, 1583), (556, 1491), (510, 1398), (482, 1306), (463, 1250), (473, 1204), (496, 1120), (477, 1074), (496, 898), (505, 824), (454, 806), (426, 778), (408, 713), (395, 702), (366, 680), (338, 640), (322, 610), (345, 590), (332, 560), (350, 550), (385, 583), (402, 580), (396, 545), (412, 533), (428, 580), (434, 620), (452, 650), (473, 674), (519, 685), (565, 602), (579, 546), (649, 509), (676, 505), (653, 449)]
 def figur(f, kutu, cok, m=1.5, ek=(), acik=.70, koyu=.36, pen=300, oturma=10, kont=0., sc=1., yum_=2.):
     """kaynaktan figür: cok kaba çokgen, kenar çizgiye oturur. (ink, ort) m katı kaynak pikselinde; kont: dış çizgi kalınlığı (birim)"""
@@ -101,7 +113,7 @@ def tutam(tv, C, gen, n=9, w=2.2, t=(0, .8), tohum=0, ort=True, uclu=.02, a=1.):
     r = np.random.default_rng(tohum); P = ornekle(egri(C, 260), 4.); m = len(P); u = np.linspace(0, 1, m); d = np.gradient(P, axis=0); d /= np.maximum(np.hypot(*d.T)[:, None], 1e-6); nr = np.stack([-d[:, 1], d[:, 0]], 1); g = (gen*np.minimum(1, .45+u*3)*(1-u**2.2)**.75+uclu*gen) if np.isscalar(gen) else np.array([gen(q) for q in u])
     if ort: j = int(m*.93); tv.sil(np.vstack([(P+nr*g[:, None])[:j], (P-nr*g[:, None])[:j][::-1]]))
     f = r.uniform(0, 6.28)
-    for i in range(n): s = -1+2*(i+.5)/n+r.normal(0, .05); s = s+.22*np.sin(u*6+f+s*2); Q = P+nr*(g*np.clip(s, -1.08, 1.08))[:, None]; e = int(m*r.uniform(.82, 1.)); b = int(m*r.uniform(0, .10)); tv.cizgi(Q[b:e], w*r.uniform(.5, .95)*np.clip(.45+.75*np.abs(np.sin(u[b:e]*3.1+f+i*.5)), .3, 1.1), (t[0]+(t[1]-t[0])*b/m, t[0]+(t[1]-t[0])*e/m), uc=(.2, .06), pay=.3, a=a)
+    for i in range(n): s = -1+2*(i+.5)/n+r.normal(0, .05); s = s+.22*np.sin(u*6+f+s*2); Q = P+nr*(g*np.clip(s, -1.08, 1.08))[:, None]; e = int(m*r.uniform(.82, 1.)); b = int(m*r.uniform(0, .10)); tv.cizgi(Q[b:e], w*r.uniform(.5, .95)*np.clip(.45+.75*np.abs(np.sin(u[b:e]*3.1+f+i*.5)), .3, 1.1), t and (t[0]+(t[1]-t[0])*b/m, t[0]+(t[1]-t[0])*e/m), uc=(.2, .06), pay=.3, a=a)
     for s in (-1, 1): tv.cizgi(P+nr*(g*s)[:, None], w*np.linspace(1., .6, 20), t, uc=(.3, .1), pay=.25, a=a)
     return P
 def kiz():
@@ -148,4 +160,4 @@ def son(tv):
     """yalnız çizilmiş çizgi varsa: elle verilen sırayı boşluğa yayar"""
     m = (tv.t < 0).astype(np.uint8); d, L = cv2.distanceTransformWithLabels(m, cv2.DIST_L2, 3, labelType=cv2.DIST_LABEL_PIXEL); v = np.zeros(L.max()+1, f32); v[L[m == 0]] = tv.t[m == 0]; t = v[L]; return esitle(t+.012*gurultu(*t.shape, 60*tv.k, 5), tv.al())
 if __name__ == '__main__':
-    for a in sys.argv[1:]: t = time.time(); globals()[a](); print(a, f'{time.time()-t:.1f} sn')
+    for a in sys.argv[1:]: t = time.time(); b = a.split(':'); globals()[b[0]](*b[1:]); print(a, f'{time.time()-t:.1f} sn')

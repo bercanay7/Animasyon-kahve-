@@ -238,10 +238,10 @@ class Tuval:
         if I:
             kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; e0, e1, f0, f1 = max(0, int((y0-s.oy)*2)-2), min(s.E.shape[0], int((y0-s.oy+h/kat)*2)+3), max(0, int((x0-s.ox)*2)-2), min(s.E.shape[1], int((x0-s.ox+w/kat)*2)+3)
             if np.isin(s.E[e0:e1, f0:f1], I).any():
-                m = np.zeros(s.E.shape, np.uint8); m[e0:e1, f0:f1] = np.isin(s.E[e0:e1, f0:f1], I)*255; m = np.clip(cv2.GaussianBlur(s.al(m, x0, y0, h, w, kat, 2).astype(f32)/255, (0, 0), .30*kat), 0, 1); q = min(1., 2./kat); hh, ww = max(2, int(h*q)), max(2, int(w*q)); G = np.zeros((hh, ww), f32)
-                for P, en, bul, a in kass_at.GOLGE: t = np.zeros((hh, ww), np.uint8); X = kass_yuz.serit_poligon([((x-x0)*kat*q, (y-y0)*kat*q) for x, y in P], en*kat*q, (.3, .3)); cv2.fillPoly(t, [np.round(X*16).astype(np.int32)], 255, cv2.LINE_AA, 4); G = 1-(1-G)*(1-cv2.GaussianBlur(t.astype(f32)/255, (0, 0), bul*kat*q)*a)
-                G = cv2.resize(G, (w, h), interpolation=cv2.INTER_LINEAR)*m; O = O*(1-G[..., None]*R(.93, 1.04, 1.0))
-        return kass_yuz.at_boya(kass_yuz.boya(O, s, c), s, c)
+                m = np.zeros(s.E.shape, np.uint8); m[e0:e1, f0:f1] = np.isin(s.E[e0:e1, f0:f1], I)*255; m = np.clip(cv2.GaussianBlur(s.al(m, x0, y0, h, w, kat, 2).astype(f32)/255, (0, 0), .30*kat), 0, 1); q = min(1., 2./kat); pw = 48; hh, ww = max(2, int(round((h/kat+2*pw)*kat*q))), max(2, int(round((w/kat+2*pw)*kat*q))); G = np.zeros((hh, ww), f32)      # pencere dışına taşan pay: dilim sınırında iz kalmasın
+                for P, en, bul, a in kass_at.GOLGE: t = np.zeros((hh, ww), np.uint8); X = kass_yuz.serit_poligon([((x-x0+pw)*kat*q, (y-y0+pw)*kat*q) for x, y in P], en*kat*q, (.3, .3)); cv2.fillPoly(t, [np.round(X*16).astype(np.int32)], 255, cv2.LINE_AA, 4); G = 1-(1-G)*(1-cv2.GaussianBlur(t.astype(f32)/255, (0, 0), bul*kat*q)*a)
+                G = cv2.warpAffine(G, np.array([[1/q, 0, -pw*kat], [0, 1/q, -pw*kat]], f32), (w, h), flags=cv2.INTER_LINEAR)*m; O = O*(1-G[..., None]*R(.93, 1.04, 1.0))
+        k_ = getattr(s, 'katman', 'hepsi'); return kass_yuz.at_boya(kass_yuz.boya(O, s, c, kat=k_), s, c, kat=k_)
     def toz(s, O, c):
         """camın içindeki ak tozlar, kıl çizikler, hafif parıltı"""
         kat, x0, y0, h, w = [c[k] for k in ('kat', 'x0', 'y0', 'h', 'w')]; r = np.random.default_rng(int(s.tohum+77)); P = getattr(s, '_toz', None)

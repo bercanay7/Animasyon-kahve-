@@ -1,9 +1,9 @@
-"""Atın içi, karın: omurga kirişi, ona kaburga gibi bağlanan kavisli ağaçlar, boydan boya tahtalar, mızraklar; tabanda kapak ağzı, kapak kanadı, aralıktan görünen dış dünya. Hepsi kendi çizimimiz.
+"""Atın içi, karın: omurga kirişi, ona kaburga gibi bağlanan kavisli ağaçlar, boydan boya tahtalar, mızraklar; tabanda kapak ağzı, kapak kanadı, aralıktan görünen dış dünya. Hepsi kendi çizimimiz; yalnız kapaktan görünen yanan şehir 1502 Vergilius'unun 166r levhasından (kamu malı, boyaması bizim).
 Göz: ufuk (960, 392), taban y = 392+F*1.1/Z. python ic2_zemin.py 1.5 -> ../parca/i2_zemin*.png · yakin -> i2_zemin_y (kapağın çevresi, 3x) · python ic2_zemin.py kapak -> i2_kapak*.png (3x, kendi düzleminde) · python ic2_zemin.py disari -> i2_disari_gece.png, i2_disari_gun.png"""
 import sys, math, json, numpy as np, cv2
 from ic2_boya import *
 from ic2_giyim import mizrak, SAP
-from motor import KLASOR
+from motor import KLASOR, VERI
 from at_firca import gurultu
 VX, VY, F = 960., 392., 1000.
 KAPAK = [(804, 806), (1116, 806), (1204, 962), (716, 962)]      # içeriden kapağın köşeleri: uzak sol, uzak sağ, yakın sağ, yakın sol
@@ -58,26 +58,15 @@ def kapak(k=3.):
             for q in (.28, .72): s.percin(KW*(i+q)/n, y, 6.2, KIRIS*1.6)
     x, y = KW*.5, KH*.5; s.percin(x, y-24, 9, KIRIS*1.6); s.serit([(x+27*math.cos(t), y+4+27*math.sin(t)) for t in np.linspace(-math.pi/2, 1.5*math.pi, 20)], 9.5, R(.20, .19, .20), kab=4.5, q=.4, ara=4, kont=2., golge=.8, gr=5, par=1.)
     s.yaz('kapak', (0, 0), 'kendi çizimimiz', boy=[KW, KH])
-def disari(tur, k=2.):
-    """kapaktan görünen dışarı: gece (lacivert, uzakta yanan şehir) ya da gün (sıcak beyaz). Işıklı resim, dört köşesi kapak dörtgenini payıyla örter"""
-    x0, y0, x1, y1 = 680, 770, 1240, 980; W, H = int((x1-x0)*k), int((y1-y0)*k); yy, xx = np.mgrid[0:H, 0:W].astype(f32); X, Y = xx/k+x0, yy/k+y0; n1, n2 = gurultu(H, W, 60*k, 3), gurultu(H, W, 8*k, 4); r = np.random.default_rng(2)
-    if tur == 'gun': v = np.clip((Y-790)/180, 0, 1)[..., None]; C = R(.80, .93, 1.)*(1-v)+R(.50, .78, .98)*v; C = C*(1+.05*n1+.03*n2)[..., None]; P = 0*xx
+def disari(tur, k=2.5):
+    """kapaktan görünen dışarı. gece: yanan Truva (Vergilius 1502, 166r; boyaması bizim, g166_boya.py), lacivert gece pusu içinde. gun: sıcak beyaz.
+    Işıklı resim; alfa kanalı alevin titrediği yer. Kapak dörtgenini payıyla örter"""
+    x0, y0, x1, y1 = 670, 774, 1250, 984; W, H = int((x1-x0)*k), int((y1-y0)*k); yy, xx = np.mgrid[0:H, 0:W].astype(f32); X, Y = xx/k+x0, yy/k+y0; n1 = gurultu(H, W, 60*k, 3)
+    if tur == 'gun': v = np.clip((Y-790)/180, 0, 1)[..., None]; C = (R(.80, .93, 1.)*(1-v)+R(.50, .78, .98)*v)*(1+.05*n1)[..., None]; P = 0*xx; kay = 'kendi çizimimiz'
     else:
-        v = np.clip((Y-800)/150, 0, 1)[..., None]; C = R(.42, .165, .055)*(1-v)+R(.17, .055, .030)*v; C = C*(1+.10*n1+.05*n2)[..., None]; P = 0*xx; s = Tuval((x0, y0, x1, y1), k, 6)
-        # uzakta şehir: patlıcan moru üstüne altın çizgi, arkasında alev
-        u = np.exp(-((Y-846)/30)**2)*np.clip(.55+.45*np.sin(X*.021+1)+.2*n1, 0, 1.4); C = C+u[..., None]*R(.03, .20, .62)*.95; P = P+u*.6
-        x = 690
-        while x < 1236:
-            w, h = r.uniform(16, 38), r.uniform(16, 44); y = 868-h; m = np.zeros((H, W), np.uint8); q = [(x, 884), (x, y)]+([(x+w*.5, y-r.uniform(10, 18))] if r.random() < .45 else [])+[(x+w, y), (x+w, 884)]; pp = np.round((np.array(q)-(x0, y0))*k*8).astype(np.int32); cv2.fillPoly(m, [pp], 255, cv2.LINE_AA, 3); a = (m.astype(f32)/255)[..., None]; C = C*(1-a)+R(.085, .035, .075)*a; P = P*(1-a[..., 0]); l = np.zeros((H, W), np.uint8); cv2.polylines(l, [pp], False, 255, max(1, int(1.1*k)), cv2.LINE_AA, 3); l = (l.astype(f32)/255)[..., None]; C = C*(1-l*.8)+R(.16, .42, .66)*l*.8
-            if r.random() < .75: wx, wy = x+w*r.uniform(.3, .6), y+r.uniform(8, max(9, h*.6)); C[int((wy-y0)*k):int((wy-y0+6)*k), int((wx-x0)*k):int((wx-x0+3.6)*k)] = R(.20, .66, 1.)
-            x += w*r.uniform(.8, 1.15)
-        for i, (fx, fh) in enumerate(((742, 54), (812, 40), (868, 66), (938, 44), (1012, 72), (1082, 46), (1150, 60), (1210, 40))):      # alevler: dibi turuncu, içi sarı-ak
-            for a, ren in ((1., R(.04, .26, .92)), (.62, R(.16, .62, 1.)), (.34, R(.62, .92, 1.))):
-                h = fh*(.55+.45*a); w = fh*.30*a; q = [(fx-w, 864), (fx-w*.9, 864-h*.35), (fx-w*.25, 864-h*.62), (fx-w*.1, 864-h, 1), (fx+w*.45, 864-h*.58), (fx+w*.62, 864-h*.72, 1), (fx+w*.95, 864-h*.28), (fx+w*.8, 864)]; pp = np.round((yol(q)-(x0, y0))*k*8).astype(np.int32); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [pp], 255, cv2.LINE_AA, 3); m = (m.astype(f32)/255)[..., None]; C = C*(1-m)+ren*m; P = np.maximum(P*(1-.0), m[..., 0]*(1.2-a*.3))
-            gl = np.exp(-(((X-fx)/60)**2+((Y-850)/42)**2)); C = C+gl[..., None]*R(.02, .13, .40)*.55; P = P+gl*.3
-        g = np.clip((Y-880)/90, 0, 1)      # yerdeki taşlar: ince altın çizgi
-        for i in range(9): yb = 884+9*i*(1+i*.10); q = np.round((np.array([(x_, yb+2.2*math.sin(x_*.03+i)) for x_ in range(660, 1261, 20)])-(x0, y0))*k*8).astype(np.int32); l = np.zeros((H, W), np.uint8); cv2.polylines(l, [q], False, 255, 1, cv2.LINE_AA, 3); C = C+(l.astype(f32)/255)[..., None]*R(.06, .15, .26)*.6
-    C = np.clip(C, 0, 1); cv2.imwrite(f'{KLASOR}/i2_disari_{tur}.png', np.dstack([(C*255+.5).astype(np.uint8), np.clip(P/1.6*255, 0, 255).astype(np.uint8)]), [cv2.IMWRITE_PNG_COMPRESSION, 9]); json.dump(dict(k=k, x0=x0, y0=y0, kaynak='kendi çizimimiz; alfa kanalı alevin titrediği yer'), open(f'{KLASOR}/i2_disari_{tur}.json', 'w'), ensure_ascii=False); print('disari', tur, C.shape)
+        a = cv2.imread(f'{VERI}/hz_166r.jpg')[770:1258, 150:1498]; a = cv2.resize(a, (W, H), interpolation=cv2.INTER_AREA).astype(f32)/255; b, g, r = [a[..., i] for i in range(3)]; al = np.clip((r-.72)/.14, 0, 1)*np.clip((r-b-.02)/.10, 0, 1); al = np.maximum(al, np.clip((a.min(2)-.62)/.15, 0, 1)); al = np.clip(cv2.GaussianBlur(al, (0, 0), 1.*k/2), 0, 1); hl = cv2.GaussianBlur(al, (0, 0), 9*k); h2 = cv2.GaussianBlur(al, (0, 0), 26*k)
+        v = np.clip((Y-782)/170, 0, 1)[..., None]; C = a*R(1.0, .74, .62)*(.62+.25*v)+R(.120, .038, .014)*(1.15-.75*v); C = C+hl[..., None]*R(.03, .22, .62)*.9+h2[..., None]*R(.03, .16, .46)*1.1; C = C*(1-al[..., None])+np.clip(a*1.08, 0, 1)*al[..., None]; P = np.clip(al+hl*.8, 0, 1.4); kay = 'Vergilius, Strasbourg 1502, 166r (Heidelberg UB, Public Domain Mark); boyama bizim (g166_boya.py)'
+    C = np.clip(C, 0, 1); cv2.imwrite(f'{KLASOR}/i2_disari_{tur}.png', np.dstack([(C*255+.5).astype(np.uint8), np.clip(P/1.6*255, 0, 255).astype(np.uint8)]), [cv2.IMWRITE_PNG_COMPRESSION, 9]); json.dump(dict(k=k, x0=x0, y0=y0, kaynak=kay), open(f'{KLASOR}/i2_disari_{tur}.json', 'w'), ensure_ascii=False); print('disari', tur, C.shape)
 if __name__ == '__main__':
     import time; t = time.time(); a = sys.argv[1] if len(sys.argv) > 1 else '1.5'
     if a == 'kapak': kapak()
