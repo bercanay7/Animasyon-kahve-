@@ -33,7 +33,7 @@ def isik(F, x=960, y=470, r=.62, k=.75, renk=(.86, .95, 1.04)):
 # ── sayfadan parça ──
 _S = {}
 def sayfa(n):
-    if n not in _S: im = cv2.imread(f'{KOK}/ham/cao/{n}.jpg'); g = im.min(axis=2).astype(f32); bg = cv2.GaussianBlur(cv2.dilate(cv2.resize(g, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), np.ones((9, 9))), (0, 0), 6); g /= np.maximum(cv2.resize(bg, (g.shape[1], g.shape[0])), 60); _S[n] = 1-np.clip((g-.42)/.40, 0, 1)
+    if n not in _S: im = cv2.imread(f'{KOK}/ham/cao/{n}.jpg'); g = im.min(axis=2).astype(f32); bg = cv2.GaussianBlur(cv2.dilate(cv2.resize(g, None, fx=.125, fy=.125, interpolation=cv2.INTER_AREA), np.ones((9, 9))), (0, 0), 6); g /= np.maximum(cv2.resize(bg, (g.shape[1], g.shape[0])), 60); _S[n] = 1-np.clip((g-.42)/.40, 0, 1); n == 9 and _S[n].__setitem__((slice(1066, 1238), slice(1046, 1091)), 0)   # evlerin arasındaki direkli figür küçük ekranda asılı insan okunuyordu
     return _S[n]
 class P:   # ink: mürekkep 0..1, mask: kâğıt kesiği (None: bütün dikdörtgen), o: sayfadaki köşe, k: büyütme
     def __init__(s, ink, mask=None, o=(0, 0), k=1.): s.ink, s.mask, s.o, s.k = ink, mask, o, k
@@ -94,4 +94,4 @@ def yazi(F, s, x, y, b=60, ad='serif', a=1., renk=(30, 20, 14), hiza='m', serit=
         else: d.text((X, h*.5), s, font=f, fill=renk+(255,), anchor='lm')
         q = np.asarray(im).astype(f32)/255; r = R.__new__(R); r.a = q[..., 3].copy(); r.c = q[..., 2::-1]*r.a[..., None]; r.w, r.h = w, h; _Y[k] = r
     r = _Y[k]; return koy(F, r, x+(r.w/2 if hiza == 'l' else 0), y, a=a, golge=.35 if serit else 0, off=(5, 7))
-kunye = lambda F, t, a, b, s, x=60, y=100, bo=62: yazi(F, s, x, y+14*(1-ou(sg(t, a, a+.35))), bo, 'serif', sg(t, a, a+.3)*(1-sg(t, b-.3, b)), hiza='l', serit=True)
+kunye = lambda F, t, a, b, s, x=60, y=104, bo=74: yazi(F, s, x, y+14*(1-ou(sg(t, a, a+.35))), bo, 'serif', sg(t, a, a+.3)*(1-sg(t, b-.3, b)), hiza='l', serit=True)

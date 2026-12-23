@@ -9,7 +9,7 @@ def dolu(F, renk): F[:] = renk; return F
 def zemin(t, dx=0, dy=0, ton=1.): return kagit(dx, dy, ton).copy()
 # ── altın ──
 def sutun(F, i, X, h, sal=0.):
-    if h <= 0: return F
+    if h < 2: return F
     s = SUT[i % 4]; h = min(H, int(h)); y0 = H-h; r = R.__new__(R); r.a, r.c, r.w, r.h = s.a[:h], s.c[:h], s.w, h; return koy(F, r, X+103+sal, y0+h/2, golge=.62, off=(20, 10))
 def dusen(F, i, X, t, a, b):
     """a–b arasında yükselen sütunun tepesine inen paralar"""
@@ -37,7 +37,7 @@ def cem_goz(bx, by, kap=0.):
     p = cem_yuz(); q = P(p.ink.copy(), None, p.o, p.k); k = p.k
     for (x, y), pol in (((1261, 1316), [(1251, 1304), (1260, 1303), (1269, 1310), (1270, 1326), (1263, 1331), (1255, 1322), (1250, 1312)]), ((1311, 1329), [(1301, 1323), (1312, 1319), (1319, 1322), (1320, 1331), (1312, 1339), (1302, 1337)])):
         m = np.zeros_like(q.ink); X, Y = p.yer(x+bx*4.2, y+by*3); cv2.ellipse(m, (int(X), int(Y)), (int(5.2*k), int(6*k)), 8, 0, 360, 1., -1, cv2.LINE_AA); cv2.circle(m, (int(X-1.6*k), int(Y-2*k)), int(1.5*k), 0., -1, cv2.LINE_AA); pm = np.zeros_like(m); pts = [np.array([p.yer(*z) for z in pol]).astype(np.int32)]; cv2.fillPoly(pm, pts, 1., cv2.LINE_AA)
-        if kap > .02: Yk = min(v[1] for v in pol)+(max(v[1] for v in pol)-min(v[1] for v in pol))*kap; m[:int(p.yer(0, Yk)[1])] = 0; cv2.line(m, tuple(map(int, p.yer(pol[0][0], Yk))), tuple(map(int, p.yer(max(v[0] for v in pol), Yk))), 1., int(2.4*k), cv2.LINE_AA)
+        if kap > .02: Yk = min(v[1] for v in pol)+(max(v[1] for v in pol)-min(v[1] for v in pol))*kap*.78; m[:int(p.yer(0, Yk)[1])] = 0; x0_, x1_ = min(v[0] for v in pol)-1, max(v[0] for v in pol)+1; cv2.polylines(m, [np.array([p.yer(lerp(x0_, x1_, u), Yk+2.6*math.sin(u*math.pi)-1) for u in np.linspace(0, 1, 12)]).astype(np.int32)], False, 1., int(2.6*k), cv2.LINE_AA)
         np.maximum(q.ink, m*pm, out=q.ink)
     return q
 B112 = once(lambda: blok(112, 1040, 1000, 1960, 2420, 2.6)); 
@@ -97,7 +97,19 @@ TEPE = once(lambda: kes(48, [(490, 3160), (700, 3112), (860, 3084), (955, 3070),
 @once
 def BULUT():
     p = blok(35, 740, 600, 2040, 1010, 1.6); h, w = p.ink.shape; y, x = np.mgrid[0:h, 0:w].astype(f32); p.ink *= np.clip(x/260, 0, 1)*np.clip((w-x)/260, 0, 1)*np.clip(y/90, 0, 1)*np.clip((h-y)/150, 0, 1); return p
-def kir(F, k, ufuk=760, ton=1.):   # k: yürünen yol (px)
+AGAC = once(lambda: kes(43, [(1040, 720), (1100, 685), (1170, 695), (1225, 730), (1240, 790), (1238, 880), (1200, 925), (1150, 940), (1150, 1075), (1112, 1040), (1108, 935), (1050, 930), (1030, 830)], 2.0, 4))
+def kir(F, k, ufuk=760, ton=1., v=0):   # k: yürünen yol (px); v: 0 tepeli, 1 ağaçlı sırt, 2 düz ova
+    if v:
+        b = BULUT(); bas(F, b, MT(b, 1250, 780, (560 if v == 1 else 1420)-k*.05, 175 if v == 1 else 140, 1.15, sx=-1), a=.42 if v == 1 else .3)
+        if v == 1:
+            for i in range(-1, 4): p = TEPE2(); X = i*1180-(k*.20) % 2360; bas(F, p, MT(p, 1930, 3345, X, ufuk+290, 1.35, sx=(-1)**i), golge=.15, ton=1.)
+            for i in range(-2, 4): p = TEPE(); X = i*1180-(k*.20) % 2360+590; bas(F, p, MT(p, 1190, 3286, X, ufuk+300, .86 if i % 2 else 1.12, sx=-1 if i % 3 == 1 else 1), golge=.15, ton=1.)
+        F[ufuk+(288 if v == 1 else 150):] = kagit(k % 480, 0)[ufuk+(288 if v == 1 else 150):]; r = random.Random(11+v); tb = ufuk+(300 if v == 1 else 165); n_ = np.zeros((H, W), f32); v == 2 and cv2.line(n_, (0, ufuk+150), (W, ufuk+150), 1., 6, cv2.LINE_AA)
+        cizgi_ = n_
+        for i in range(150): z = r.random(); y = tb+(H-tb)*z**1.2; X = (r.random()*2600-k*(.75+.55*z)) % 2600-300; L = r.uniform(40, 190)*(.5+z); cv2.line(cizgi_, (int(X), int(y)), (int(X+L), int(y+r.uniform(-5, 5))), r.uniform(.6, 1), int(2+3*z), cv2.LINE_AA)
+        F *= (1-cizgi_)[..., None]; F += MUR*cizgi_[..., None]; q = AGAC()
+        for i in range(5 if v == 1 else 4): s = r.uniform(.45, .8) if v == 1 else r.uniform(.35, .62); X = (i*610+r.uniform(-90, 90)-k*(.42 if v == 1 else .30)) % 2700-300; bas(F, q, MT(q, 1132, 1070, X, tb-8, s, sx=(-1)**i), golge=.2)
+        return F
     b = BULUT(); bas(F, b, MT(b, 1250, 780, 960-k*.05, 230, 1.5), a=.55)
     for i in range(-1, 4): p = TEPE(); X = i*1250-(k*.16) % 1250; bas(F, p, MT(p, 1190, 3286, X, ufuk+110, .95, sx=(-1)**i), a=1, golge=.12, ton=.97)
     for i in range(-1, 4): p = TEPE(); X = i*1750-(k*.42) % 3500; bas(F, p, MT(p, 1190, 3286, X, ufuk+290, 1.45, sx=(-1)**(i+1)), golge=.18, ton=1.0)
@@ -105,6 +117,13 @@ def kir(F, k, ufuk=760, ton=1.):   # k: yürünen yol (px)
     m = np.zeros((H, W), f32)
     for i in range(150): z = r.random(); y = ufuk+300+(H-ufuk-300)*z**1.2; X = (r.random()*2600-k*(.75+.55*z)) % 2600-300; L = r.uniform(40, 190)*(.5+z); cv2.line(m, (int(X), int(y)), (int(X+L), int(y+r.uniform(-5, 5))), r.uniform(.6, 1), int(2+3*z), cv2.LINE_AA)
     F *= (1-m)[..., None]; F += MUR*m[..., None]; return F
+def kurye_golge(F, t, X0, Y0, c=1.12, a=.72, hiz=4.3, eg=.40, bs=.82):   # kurye yalnız gölgesiyle görünür: sarık, kaftan, omuz çantası
+    m = np.zeros((840, 680), np.uint8); f = t*hiz+.8; E = lambda cx, cy, a_, b_: cv2.ellipse(m, (cx, cy), (a_, b_), 0, 0, 360, 255, -1, cv2.LINE_AA); y_ = hiz > 0
+    E(300, 136, 44, 56); E(300, 80, 78, 50); E(284, 58, 58, 44); E(322, 60, 54, 42); E(300, 18, 22, 28); cv2.fillPoly(m, [np.array([(262, 176), (338, 176), (392, 214), (400, 330), (424, 520), (470, 700), (136, 700), (180, 520), (200, 330), (212, 214)])], 255, cv2.LINE_AA)
+    cv2.fillPoly(m, [np.array([(150, 372), (236, 352), (246, 476), (160, 492)])], 255, cv2.LINE_AA); cv2.line(m, (360, 200), (200, 366), 255, 12, cv2.LINE_AA)
+    for q in (0, math.pi): x2 = 300+104*math.sin(f+q)*y_+(0 if y_ else (44 if q else -44)); k = (int((300+x2)/2+18*y_), 660); cv2.line(m, (300, 520), k, 255, 56, cv2.LINE_AA); cv2.line(m, k, (int(x2), 800-int(32*max(0, math.cos(f+q))*y_)), 255, 42, cv2.LINE_AA); cv2.ellipse(m, (int(x2)+16, 808-int(32*max(0, math.cos(f+q))*y_)), (40, 16), 0, 0, 360, 255, -1, cv2.LINE_AA)
+    w = 30*math.sin(f)*y_; cv2.line(m, (384, 236), (int(424+w), 430), 255, 38, cv2.LINE_AA); cv2.line(m, (216, 236), (int(182-w), 420), 255, 38, cv2.LINE_AA); c /= 2
+    M = np.array(((c, -eg*c, X0-300*c+eg*c*812), (0, bs*c, Y0-bs*c*812)), f32); g = cv2.GaussianBlur(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR if c > .5 else cv2.INTER_AREA).astype(f32)/255, (0, 0), 1.5*max(1, c)); F *= (1-a*g)[..., None]; return F
 ATLI = once(lambda: kes(48, [(770, 2132), (830, 2112), (880, 2140), (888, 2230), (912, 2260), (932, 2300), (938, 2345), (985, 2355), (1022, 2328), (1058, 2270), (1056, 2195), (1085, 2182), (1110, 2198), (1180, 2188), (1250, 2186), (1282, 2222), (1277, 2257), (1218, 2268), (1228, 2310), (1192, 2372), (1132, 2412), (1127, 2482), (1180, 2478), (1250, 2486), (1342, 2512), (1360, 2552), (1300, 2556), (1200, 2528), (1130, 2550), (1130, 2570), (1180, 2588), (1300, 2588), (1352, 2616), (1390, 2652), (1330, 2664), (1290, 2630), (1180, 2614), (1092, 2684), (1030, 2664), (1002, 2702), (952, 2716), (947, 2745), (932, 2772), (820, 2778), (790, 2756), (650, 2750), (560, 2800), (470, 2856), (430, 2895), (386, 3000), (412, 3095), (414, 3124), (360, 3116), (328, 3090), (322, 3050), (348, 2985), (343, 2905), (358, 2868), (312, 2862), (298, 2960), (322, 3048), (285, 3042), (256, 3016), (256, 2985), (243, 2978), (243, 2945), (272, 2900), (293, 2830), (308, 2800), (393, 2778), (408, 2692), (350, 2700), (338, 2740), (290, 2762), (276, 2788), (262, 2722), (212, 2740), (193, 2622), (238, 2598), (300, 2618), (370, 2662), (428, 2590), (468, 2530), (530, 2503), (565, 2496), (585, 2506), (700, 2508), (728, 2482), (722, 2460), (756, 2440), (700, 2402), (652, 2320), (658, 2268), (700, 2262), (732, 2232), (766, 2240)], 2.0, 5))
 KULE = once(lambda: kes(57, [(690, 560), (1130, 560), (1130, 720), (1085, 720), (1085, 1640), (690, 1640)], 1.6, 4)); CADIR = once(lambda: blok(23, 700, 800, 1500, 1500, 2.2))
 CEM65 = once(lambda: blok(65, 1560, 1380, 2420, 2000, 2.6)); CEM57 = once(lambda: blok(57, 1560, 1500, 2420, 2700, 2.2)); B83 = once(lambda: blok(83, 1480, 900, 2330, 1900, 2.4)); DUVAR = once(lambda: blok(80, 760, 430, 1470, 840, 3.0))
@@ -136,12 +155,7 @@ def p3(t):
     if C('A07')-.12 <= t < A('A07@iki')-.1:
         F = zemin(t, 0); k = (t-t3)*165; kir(F, k*1.6, 760); u = t-C('A07'); katir_yuru(F, 905+u*22, 1690, 1.34, t*4.3); F = kaynat(F, t); return isik(F, 900, 470, .66, .72)
     F = zemin(t, 0); k = (t-t3)*165; kir(F, k, 660); katir_yuru(F, 1500+(t-t3)*8, 925, .50, t*4.3+1.3); F = kaynat(F, t); F2 = F
-    # kuryenin gölgesi: önden yürüyen, yere düşen uzun gölge
-    m = np.zeros((420, 340), np.uint8); f = t*4.3+.8
-    cv2.ellipse(m, (150, 66), (27, 34), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 46), (62, 11), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 38), (30, 20), 0, 0, 360, 255, -1); cv2.fillPoly(m, [np.array([(112, 98), (188, 98), (214, 262), (90, 262)])], 255); cv2.fillPoly(m, [np.array([(84, 170), (126, 160), (130, 226), (88, 232)])], 255)
-    for q in (0, math.pi): x2 = 150+56*math.sin(f+q); cv2.line(m, (150, 250), (int((150+x2)/2+10), 326), 255, 27); cv2.line(m, (int((150+x2)/2+10), 326), (int(x2), 404-int(16*max(0, math.cos(f+q)))), 255, 21)
-    cv2.line(m, (182, 112), (int(206+16*math.sin(f)), 214), 255, 17); cv2.line(m, (118, 112), (int(98-16*math.sin(f)), 214), 255, 17)
-    c = 1.12; X0 = 170+(t-t3)*14; Y0 = 1052; M = np.array(((c, -.72*c, X0-150*c+.72*c*404), (0, .56*c, Y0-.56*c*404)), f32); g = cv2.GaussianBlur(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR).astype(f32)/255, (0, 0), 2.6); F *= (1-.68*g)[..., None]
+    kurye_golge(F, t, 110+(t-t3)*14, 1075, 1.75, eg=.14)
     katir_yuru(F, 900+(t-t3)*14, 985, .66, t*4.3); isik(F, 1000, 560, .8, .5); return F
 @once
 def zarf():
@@ -178,8 +192,11 @@ def p5(t):
     for i in range(18):
         T = a+1.25*i/17; u = (t-T)/.22; x = 121+i*98.8; y0 = 965+r.uniform(-7, 7); q = r.uniform(0, 6)
         if u > 0: v = sg(t, t6-.42+i*.012, t6-.12+i*.012); y = lerp(-90, y0, u*u) if u < 1 else y0-16*abs(math.sin((t-T-.22)*16))*math.exp(-(t-T-.22)*9); koy(F, AKCE, x, y+v*v*260, .20, rot=q+(1-min(1, u))*4, sx=1 if u >= 1 else .25+.75*abs(math.cos(u*6)), golge=.65, off=(9, 12))
-    return F
-def dortnal(F, X, Y, s, t, yon=1, dur=0.): f = t*13*(1-dur); q = ATLI(); return bas(F, q, MT(q, 900, 2700, X, Y-abs(math.sin(f))*46*s*(1-dur), s, r=(.07*math.sin(f+.6)*(1-dur)-.10*dur)*1, sx=yon), golge=.6, off=(14, 20), ton=1.16)
+    return yazi(F, 'CEM', 230, 150, 130, 'bebas', sg(t, t5+.25, t5+.45), serit=True)
+KAFA = once(lambda: kes(119, [(1100+x/1.5217, 1800+y/1.5217) for x, y in [(115, 300), (105, 200), (130, 130), (190, 83), (270, 76), (340, 108), (450, 182), (522, 172), (532, 245), (547, 290), (542, 340), (572, 390), (577, 415), (547, 440), (592, 500), (597, 532), (540, 542), (470, 502), (430, 442), (390, 482), (280, 492), (160, 520), (130, 440)]], 3.0, 4))
+def cem_kafa(F, M, s, yon=1, r=0.): k = KAFA(); p = ATLI(); v = M@np.array((*p.yer(828, 2236), 1), f32); return bas(F, k, MT(k, 1265, 2118, v[0], v[1]+14*s, s*.57, r=r, sx=yon), golge=.4, off=(6, 8), ton=1.16)
+def dortnal(F, X, Y, s, t, yon=1, dur=0., cem=False):
+    f = t*13*(1-dur); q = ATLI(); r = (.07*math.sin(f+.6)*(1-dur)-.10*dur)*1; M = MT(q, 900, 2700, X, Y-abs(math.sin(f))*46*s*(1-dur), s, r=r, sx=yon); bas(F, q, M, golge=.6, off=(14, 20), ton=1.16); return cem_kafa(F, M, s, yon, r) if cem else F
 @plan(t6, t7)
 def p6(t):
     tk = C('B04')-.25
@@ -189,6 +206,10 @@ def p6(t):
         if v > 0: dortnal(F, 960+g*1080, 990, lerp(.8, 1.12, min(1, v*1.6)), t, 1); dortnal(F, 960-g*1080, 990, lerp(.8, 1.12, min(1, v*1.6)), t+.11, -1)
         yazi(F, 'AMASYA', 250, 150, 112, 'bebas', sg(t, A('B03@birer')-.1, A('B03@birer')+.1), serit=True); yazi(F, 'KONYA', 1690, 150, 112, 'bebas', sg(t, A('B03@birer')+.15, A('B03@birer')+.35), serit=True); return F
     F = zemin(t, 0); ty = A('B04@yakaladılar'); d = sg(t, ty, ty+.16); k = 900*(min(t, ty)-tk)+900*.10*d; kir(F, 400+k, 700); K = KULE(); X = lerp(2500, 1560, io3(sg(t, ty-.42, ty+.02))); bas(F, K, MT(K, 900, 1640, X, 1120+10*math.sin((t-ty)*50)*math.exp(-(t-ty)*8)*(t > ty), 1.02), golge=.5, off=(-16, 20)); dortnal(F, 780+40*math.sin(t*3)-60*ob(d)*(t > ty), 1010, 1.05, t, 1, d); F = kaynat(F, t)
+    w = in2(sg(t, ty-.10, ty+.05))
+    if w > 0:
+        from de import balta
+        b = balta(); [bas(F, b, MT(b, 80, 760, 1190, 640, .95, r=yn*lerp(1.5, .62, w)), golge=.55, off=(14, 18), ton=1.12) for yn in (-1, 1)]
     u = sg(t, ty+.05, t7+.1)   # elinden uçan mektup
     if u > 0: e = zarf(); s = .26; r = u*5; X, Y = 800+u*760, 560-470*math.sin(u*2.7)+u*330; c, n = math.cos(r)*s, math.sin(r)*s; bas(F, e, np.array(((c, -n, X-c*540+n*360), (n, c, Y-n*540-c*360)), f32), golge=.4, ton=1.15)
     return isik(F, 900, 560, .75, .6)

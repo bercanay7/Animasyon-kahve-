@@ -12,7 +12,9 @@ D = sys.argv[1]; os.makedirs(D, exist_ok=True); FPS = 30; SONK = round(653.39*FP
 def is_(g):
     from film import kare, W, H
     y, i0, i1 = g; z = y[:-4]+'_y.mp4'; o = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-', '-c:v', 'libx264', '-threads', '1', '-preset', 'veryfast', '-crf', '14', '-pix_fmt', 'yuv420p', '-video_track_timescale', '15360', z], stdin=subprocess.PIPE)
-    for i in range(i0, i1): o.stdin.write(kare(i/FPS).tobytes())
+    for i in range(i0, i1):
+        try: o.stdin.write(kare(i/FPS).tobytes())
+        except Exception as e: o.kill(); import traceback; return f'HATA {i/FPS:.2f} {y} '+' | '.join(x.strip() for x in traceback.format_exc().splitlines()[-4:])
     o.stdin.close(); o.wait(); os.rename(z, y); return y
 if __name__ == '__main__':
     from film import PL
@@ -23,5 +25,5 @@ if __name__ == '__main__':
         i = j
     t0 = time.time(); print(len(T), 'parça kaldı', flush=True)
     with mp.get_context('fork').Pool(int(sys.argv[2]) if len(sys.argv) > 2 else 4) as h:
-        for n, y in enumerate(h.imap_unordered(is_, T)): print(n+1, len(T), round(time.time()-t0), os.path.basename(y), flush=True)
+        for n, y in enumerate(h.imap_unordered(is_, T)): print(n+1, len(T), round(time.time()-t0), y[-300:] if 'HATA' in y else os.path.basename(y), flush=True)
     print('BITTI')
