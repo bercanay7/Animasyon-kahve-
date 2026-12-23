@@ -18,3 +18,4 @@
 **Zayıf kalan:** "Tuvaletim geldi"de erik ağacı ve düğüm; Bakma sesi kapalı izleyene hileyi anlatamıyor.
 
 **Külkedisi v2 (merkezin itirazı, aynı gece):** filmde kanıt olan kitap sayfası Shorts'ta 20 saniye boyunca tek görüntüydü. Söylenen iş artık ekranda oluyor: Vermeer'in su testili kızı Külkedisi, Bronzino'nun genç adamı prens. Ders: Shorts'ta cümlenin fiili görülür (ayıklıyor, kulağına söylüyor, konuyor); belge 2,5 saniyeyi geçmez ve hemen ardından insan gelir. `kapak/kaynak/prens.webp` prens değil Bodhisattva başıdır, bu işte kullanılmaz.
+Taze gözün yakaladığı: beyaz örtülü kız ile iki yanındaki simetrik güvercin küçük boyda dinî tablo gibi okunuyordu (kuşlar küçüldü, dışa döndü, kıza "Külkedisi" yazıldı). 1819 sayfasının altında da sonraki masalın başlığı vardı. Kalan zayıflık: gaga göze tam değmiyor (filmin çizimi), kuşlar taneyi gagasında tutmuyor, "1812'deki kitapta yazıyor" cümlesi göz oymanın 1812'de olduğu sanılabilecek yerde duruyor.

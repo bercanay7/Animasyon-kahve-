@@ -24,7 +24,7 @@ dik('m2', tP, (R, st) => { const t = st.t, g = E.out3(sg(t, tP, tP + .6)), u = E
 }, { kam: [[tP, { x: 940, y: 520, z: .86 }], [d4, { x: 930, y: 500, z: .92 }, E.sine]] });
 dik('g3', d4, 'D2', { kar: .7, ek: R => ortu(R, 1130), ft: [[d4, C('D04') + .35], [Te('D04'), CE('D04')], [T('D05'), C('D05')], [Te('D05'), CE('D05')], [d8, CE('D05') + .42]], kam: [[d4, { x: 925, y: 560, z: .90 }], [T('D05'), { x: 925, y: 530, z: .98 }, E.sine], [d8, { x: 925, y: 530, z: 1.0 }, E.sine]] });
 // yaprak döner; kadraj sayfanın üst yarısında kalır, alttaki öteki masal görünmez
-dik('g4', d8, 'D4', { kar: .75, ft: [[d8, C('D08') - .03], [T('D08') + .3, C('D08') + .3], [d9, C('D08') + d9 - T('D08')]], kam: [[d8, { x: 1700, y: 440, z: 1.20 }], [d9, { x: 1790, y: 430, z: 1.28 }, E.io2]],
+dik('g4', d8, 'D4', { kar: .75, ft: [[d8, C('D08') - .03], [T('D08') + .3, C('D08') + .3], [d9, C('D08') + d9 - T('D08')]], kam: [[d8, { x: 1700, y: 320, z: 1.24 }], [d9, { x: 1790, y: 285, z: 1.30 }, E.io2]],
   ust: (c, st) => { altGolge(c, .70); const l = sg(st.t, d8 + .05, d8 + .85), n = String(1812 + Math.min(7, Math.floor(l * 7.99))); c.save(); c.textAlign = 'center'; c.font = '400 300px "Bebas Neue"'; c.lineJoin = 'round'; c.strokeStyle = 'rgba(16,9,6,.92)'; c.lineWidth = 34; c.strokeText(n, 540, 500); c.fillStyle = l >= 1 ? '#e4633a' : '#f4ead2'; c.fillText(n, 540, 500); c.restore(); } });
 // aynı kitap, aynı masal: aynı resim iki baskıda
 const KW = 480, KH = 760, yd = Tw('D09', 'yedi');
