@@ -1,0 +1,12 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Kırmızı Başlıklı Kız Shorts</title><base href="/mitolojiler/"><link rel="stylesheet" href="../stanford/fonts.css"><style>html,body{margin:0;background:#000}canvas{display:block;height:100vh;width:auto}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// film.html'in dikey kardeşi: ?s=<shorts klasörü>. Yükleme bölümü mitolojiler/film.html'den okunur; oradaki kopya burada tekrar edilmez.
+(async()=>{const Q=new URLSearchParams(location.search),KB='/shorts-sart/kirmizi-baslikli/',s=Q.get('s'),yaz=x=>new Promise((r,j)=>{const e=document.createElement('script');e.src=x;e.onload=r;e.onerror=()=>j(new Error('yok '+x));document.body.append(e)}),gom=k=>{const e=document.createElement('script');e.textContent=k;document.body.append(e)};
+const F=await(await fetch('film.html')).text(),SC=[...F.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+await yaz(KB+'lib/core_dikey.js');await yaz('zaman.js');gom(SC[0]);await yaz('../biyografi/gorsel/lib/cekim.js');await yaz(KB+s+'/zaman.js');await yaz(KB+s+'/kurgu.js');await yaz(KB+'lib/motor_dikey.js');gom('RESSAM=KOLAJ;');await yaz(KB+'lib/dikey.js');
+for(const a of ['parca','sahne_kurt','dunya','b0','b1','b2','b3','b4','b5','b6','b7'])await yaz('lib/'+a+'.js');
+gom('filmiAl();');await yaz(KB+s+'/planlar.js');
+gom(SC[SC.length-1].replace(/window\.READY=true;[\s\S]*$/,'await window.SON();})();').replace('/*TARAK*/','')+'\n');
+window.SON=async()=>{await yaz('/shorts-sart/lib/sart.js');window.READY=true;if(!Q.has('render')){const t0=performance.now();(function f(){renderShort(((performance.now()-t0)/1000)%SHORTS.DUR);requestAnimationFrame(f)})()}};
+})();
+</script></body></html>
