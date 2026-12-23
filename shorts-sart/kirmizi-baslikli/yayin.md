@@ -9,7 +9,7 @@ Hepsi 1080×1920, 30 kare, altyazısı yakılı. Her biri tek başına anlaşıl
 | 3 | `4_bu_videoda_hile_var.mp4` | 43 sn | izleyiciyle oyun | Orfeus'un Hikâyesinde Bir Hile Var |
 | 4 | `2_tuvaletim_geldi.mp4` | 32 sn | kahramandan beklenmedik söz | Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? |
 | 5 | `5_umut_nerede.mp4` | 30 sn | izleyicinin emin olduğu cevap | Pandora'nın Kutusunda Umut Yok |
-| 6 | `6_gozleri_kim_oydu.mp4` | 37 sn | iki baskıyı karşılaştırmak | Külkedisi'nde Gözleri Kim Oydu? |
+| 6 | `6_gozleri_kim_oydu_v3.mp4` | 37 sn | iki baskıyı karşılaştırmak | Külkedisi'nde Gözleri Kim Oydu? |
 
 **Sıra ve aralık:** 1 ve 4 aynı masal, bu yüzden aralarına iki başka konu girdi. Aralarında en az iki gün olsun; aynı filmden iki Shorts art arda günlerde çıkınca ikincisi hiç gösterilmemişti. Günleri sen seçersin. 1. Shorts filmden bir gün önce ya da aynı gün çıkarsa filme en çok o taşır.
 
@@ -85,7 +85,7 @@ Sabit yorum: `Umut küpte kaldı. Sence bu iyi mi, kötü mü?`
 Grimm kardeşlerin 1812 baskısında güvercinler yalnız yardım ediyor. 1819'daki ikinci baskıda kız kardeşlerin gözlerini oyuyorlar. Metin bunu ceza diye anlatıyor; bu bölümün neden eklendiğini ise yazmıyor.
 
 Kaynaklar: Kinder- und Hausmärchen, Berlin 1812 ve 2. baskı 1819 (Aschenputtel). Sayfalar: Deutsches Textarchiv; Staatsbibliothek zu Berlin.
-Neyi biz ekledik: Kız kardeşlerin portreleri masalla ilgisiz 17. yüzyıl resimleri (Hanneman, Vermeer). Kırmızı yazılı şeritler bizim kısa çevirilerimiz.
+Neyi biz ekledik: Resimlerin masalla ilgisi yok; rolleri biz dağıttık. Kız kardeşler: Hanneman ve Vermeer. Külkedisi: Vermeer, Su Testili Genç Kadın. Prens: Bronzino, Genç Bir Adamın Portresi. Metropolitan Sanat Müzesi, kamu malı (CC0). Kırmızı yazılı şeritler bizim kısa çevirilerimiz.
 Animasyon, müzik ve efekt: Zaman Kuryesi. Anlatım: Emrullah (ElevenLabs).
 #Külkedisi #GrimmMasalları #ZamanKuryesi
 ```

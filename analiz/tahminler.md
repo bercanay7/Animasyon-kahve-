@@ -302,4 +302,5 @@ Aynı film, aynı ses, aynı üslup; değişen yalnız açılış yöntemi ve ko
 | KB4 | **Tuvaletim geldi** (beklenmedik söz): %58. Söz ilk iki saniyede; yorum/izlenme oranı altısının en yükseği. | izlemeye devam eden; yorum sayısı | |
 | KB5 | **Umut nerede** (emin olunan cevap): %54. İlk kare güzel ama durgun, kutu 5. saniyede açılıyor. | izlemeye devam eden | |
 | KB6 | **Gözleri kim oydu** (iki baskı): %56. Kanca sert, ama ardından gelen 1812 sayfası Almanca yazı: 3–9. saniye arasında düşüş. | izlemeye devam eden; 3–9. sn eğrisi | |
+| KB6v2 | **Gözleri kim oydu, yeni kurgu** (23 Aralık, yayından önce; KB6 eski sürüm içindi ve yayımlanmadı): %58. Almanca sayfa tek başına 4,3 saniyeye indi, anlatılan iş ekranda oluyor; 3–9. saniyede KB6'nın beklediği düşüş görülmez. | izlemeye devam eden; 3–9. sn eğrisi | |
 
