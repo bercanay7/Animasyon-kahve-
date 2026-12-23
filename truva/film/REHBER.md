@@ -1,6 +1,6 @@
 # Truva filmi: yapım rehberi (varlık ve sahne yapan herkes için)
 
-**Film:** Truva atının karnından dört kez ses gelir, yine de içeri çekerler. Anlatan, sonunda atı içeri aldıran yalancı Sinon'un kendisi çıkar. Metin: `../senaryo_v3.md`.
+**Film:** Truva atının karnından dört kez ses gelir, yine de içeri çekerler. Anlatan, sonunda atı içeri aldıran yalancı Sinon'un kendisi çıkar. Metin: `../senaryo.md`.
 
 **Dünya:** Her şey renkli minenin içinde geçer. Çekirdek, Limoges'da 1530-40'ta yapılmış gerçek bir levha (Cleveland 1974.40, CC0). Ustası 1502 Strasbourg baskısı Vergilius'un ahşap resimlerini kopyalayıp mineye boyamıştı. Biz aynı kitabın öteki resimlerini aynı biçimde boyuyoruz: `156v` kumsal, `162v` yılanlar, `164v` atın çekilmesi ve Kassandra, `166r` gece, `178r` Priamos'un gövdesi, `170r` yanan şehir. (Heidelberg UB, Public Domain Mark.)
 

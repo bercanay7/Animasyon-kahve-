@@ -1,0 +1,224 @@
+[
+ {
+  "ad": "s0",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "A01",
+   "A02",
+   "A03",
+   "A04",
+   "A05"
+  ],
+  "metin": "[softly] Duydun mu?\n\n[calmly] Onlar da duydu. Sonra yeniden çektiler.\n\nDört kez durdu o at. Dördünde de içinden demir sesi geldi, dördünde de çektiler.\n\nTruvalılar aptal mıydı?\n\nDeğillerdi. Biliyorum, oradaydım."
+ },
+ {
+  "ad": "s1",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "B01",
+   "B02",
+   "B03"
+  ],
+  "metin": "[calmly] Ne olduysa anlatacağım.\n\nO günü Vergilius yazdı, bir usta da resmini yaptı. Üstünde üç isim var.\n\nBiri şehrin, Truva. Biri yaşlı kralın, Priyamos."
+ },
+ {
+  "ad": "s2",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "C01",
+   "C02",
+   "C03",
+   "C04",
+   "C05",
+   "C06"
+  ],
+  "metin": "[calmly] Yunanlar şehri on yıl kuşattı. Bir sabah Truva uyandı ki denizde tek gemi yok.\n\nKapıları açtılar. Çoluk çocuk, bütün şehir kumsala döküldü.\n\nDüşmanın boş kampını geziyor, birbirlerine gösteriyorlardı: Aşil'in çadırı şuradaydı, gemiler burada dururdu.\n\nKumsalda bir at duruyordu. Tahtadan, dağ gibi.\n\nBiri, içeri alalım, dedi. Bir başkası karşı çıktı. Denize atalım, dedi, ya da yakalım. Hiç olmazsa karnını delip içine bakalım.\n\nYani içine bakmak daha en başta akıllarına geldi."
+ },
+ {
+  "ad": "s3",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "D01",
+   "D05",
+   "D06",
+   "D07",
+   "D08"
+  ],
+  "metin": "[calmly] Derken kaleden bir adam koşa koşa indi, rahip Laokon.\n\nMızrağını kaldırıp atın karnına fırlattı.\n\nAt inledi.\n\nHerkes duydu. O an biri daha vursaydı, Truva bugün ayaktaydı.\n\nTam o sırada bir bağırış koptu."
+ },
+ {
+  "ad": "s4",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "E01",
+   "E02",
+   "E03",
+   "E04",
+   "E05",
+   "E06"
+  ],
+  "metin": "[calmly] Çobanlar genç bir adam yakalamıştı. Elleri bağlı, üstü başı çamur içinde.\n\nHerkes başına üşüştü, alay etmek için birbiriyle yarışıyordu.\n\nAdam başını kaldırdı. Beni artık ne toprak kabul eder ne deniz, dedi.\n\nSustular.\n\nAdını söyledi. Düşmanınızım, dedi, bunu saklamam. Ne olduysa anlatacağım. Başıma ne gelirse gelsin, yalan söylemem.\n\nArtık kimse ata bakmıyordu."
+ },
+ {
+  "ad": "s5",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "F01",
+   "F02",
+   "F03",
+   "F04",
+   "F05",
+   "F06",
+   "F07",
+   "F08",
+   "F09",
+   "F10",
+   "F11",
+   "F13"
+  ],
+  "metin": "[calmly] Odisseus'u bilirsiniz, dedi, kurnazların en kurnazı. Beni hiç sevmedi. Sonunda kâhini de yanına çekti, ve…\n\n[softly] Boş verin. Öldürün gitsin, onun istediği de bu zaten.\n\n[calmly] Bu kez Truvalılar ısrar etti, anlat dediler.\n\n[warmly] Eve dönmek istiyorduk. Ne zaman yelken açsak deniz üstümüze kalkıyordu.\n\nSonunda Apollon'a sorduk. Gelirken rüzgâr için bir kız kurban etmiştik, dönüş için de içimizden bir can istedi.\n\nKimin canı, dedik. Odisseus kâhini ortaya sürükledi. Kâhin on gün ağzını açmadı. Sonra bir isim söyledi.\n\nHerkes rahat bir nefes aldı. Benim adımdı.\n\nSunağa götürecekleri gün iplerimi koparıp kaçtım. Bütün gece bataklıkta, sazların arasında yattım, bensiz yelken açmalarını bekledim.\n\n[sadly] Artık ne evim var ne dönecek yolum. Çocuklarımı, yaşlı babamı bir daha göremeyeceğim.\n\n[calmly] Ağladı.\n\nBiraz önce alay edenler şimdi ona acıyordu. Kral ellerini çözdürdü.\n\nAğlayan bir adamın ellerini kim çözmez?"
+ },
+ {
+  "ad": "s6",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "G01",
+   "G03",
+   "G04",
+   "G05",
+   "G06",
+   "G07",
+   "G08"
+  ],
+  "metin": "[calmly] Sonra kral sordu.\n\nSoru doğruydu. Yanlış adama sordu.\n\nGenç adam çözülen ellerini göğe kaldırdı. Neyi saklıyorlarsa ortaya çıkaracağım, diye yemin etti.\n\nGittiler ama geri gelecekler, dedi, hem de hiç beklemediğiniz anda.\n\nBu at tanrıça Atena'ya adak. Ona zarar verirseniz şehriniz yıkılır. Bilerek büyük yaptılar, kapınızdan sığmasın diye. Çünkü bu at şehre girerse savaşı siz kazanırsınız.\n\nDikkat et, atı içeri alın, demedi.\n\nAlamazsınız, dedi."
+ },
+ {
+  "ad": "s7",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "H01",
+   "H02",
+   "H03",
+   "H04",
+   "H05"
+  ],
+  "metin": "[calmly] O sırada Laokon kıyıda, deniz tanrısına kurban kesiyordu. İki oğlu yanındaydı.\n\nDeniz çarşaf gibiydi. Derken karşı adanın önünde su kabardı. İki yılan geliyordu, başlarında kan kırmızısı ibikler.\n\nÖnce çocuklara dolandılar. Laokon koştu, ona da dolandılar.\n\nHerkes kaçıştı. Sonra fısıldaşmaya başladılar. O mızrağı atmayacaktı, dediler.\n\nOnları uyaran adam ölmüştü. Kimse çıkıp da, ya haklıysa, demedi."
+ },
+ {
+  "ad": "s8",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "I01",
+   "I02",
+   "I03",
+   "I04",
+   "I05",
+   "I06",
+   "I07",
+   "I08"
+  ],
+  "metin": "[calmly] At kapıdan sığmadı. Düşmanın on yılda açamadığı gediği kendi elleriyle açtılar.\n\nAtın ayaklarına tekerlek taktılar, boynuna ip geçirdiler. Çocuklar şarkı söylüyor, o ipe bir kez dokunabilmek için birbirini itiyordu.\n\nTam eşikte at durdu.\n\nŞarkı kesildi.\n\nÇektiler, yine durdu.\n\nBu kez şarkı daha çabuk başladı.\n\nÜçüncüde susan olmadı.\n\nDördüncüde daha yüksek sesle söylediler."
+ },
+ {
+  "ad": "s9",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "J01",
+   "J03",
+   "K01",
+   "K02",
+   "K03",
+   "K04",
+   "K05",
+   "K06"
+  ],
+  "metin": "[calmly] Kalabalığın içinde bir kadın bağırıyordu, kralın kızı Kassandra. Olacakları görürdü, ama lanetliydi, kimse ona inanmazdı.\n\nDönüp bakan olmadı, tapınaklara çelenk asıyorlardı.\n\nTruva o gece, on yıldır ilk kez, korkmadan uyudu.\n\nAy vardı, deniz sessizdi. Gemiler geri geliyordu. Aslında hiç gitmemişlerdi, yılanların geldiği o adanın arkasında geceyi beklediler.\n\nBaşkomutanın gemisinden ateşle işaret verdiler.\n\nDışarıdan bir el uzandı, atın karnındaki sürgüyü çekti.\n\nBileğinde ip yarası vardı.\n\nO el benimdi."
+ },
+ {
+  "ad": "s10",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "L01",
+   "L02",
+   "L03",
+   "L04",
+   "L05",
+   "L06"
+  ],
+  "metin": "[calmly] Resimde üç isim var, demiştim. İkisini okudum, birini sakladım.\n\nÜçüncüsü benim. Sinon.\n\nRahip kendi sesiyle konuştu, kral kendi sesiyle, Kassandra kendi sesiyle. O genç adam hep benim sesimle.\n\nÇobanlar beni yakalamadı, önlerine ben çıktım. Odisseus beni hiç sevmedi, demiştim. Kuzenimdi. Atın içinde o da vardı.\n\nYılanları ben göndermedim, onlar tanrıların işiydi. Ama işime yaradılar.\n\nOn yıl yetmedi, bin gemi yetmedi, Aşil yetmedi. Ben ağladım, duvarı kendileri yıktılar."
+ },
+ {
+  "ad": "s11",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "M01",
+   "M02",
+   "M03",
+   "M04",
+   "M05",
+   "M06",
+   "M07",
+   "M08",
+   "M09"
+  ],
+  "metin": "[calmly] Truvalılar o demir sesini dört kez duydu. Sen de.\n\nBu video dört kez durdu.\n\nİnternetin gitti sandın.\n\nAtın kapıda durduğunu yeni dinlemiştin, sesi tanıyordun.\n\nDördünde de içinden demir sesi geldi, dördünde de kapatmadın.\n\nApollon dönüş için bir can istemişti, ben kaçtım. Gemiler nasıl gitti?\n\nAptal mıydın?\n\nDeğildin. Onlar da değildi.\n\nİkinize de ben anlattım."
+ },
+ {
+  "ad": "s12",
+  "ses": "DpEiQMnL9WxMsymCsjPY",
+  "idler": [
+   "N01",
+   "N02",
+   "N03",
+   "N04",
+   "N05",
+   "N06"
+  ],
+  "metin": "[softly] Sonu şu.\n\nKapak açıldı, bizimkiler indi, şehrin kapılarını içeriden açtılar. Truva'yı uykusunda bastılar. Şehir o gece yandı.\n\nBenim ellerimi Truvalılar çözmüştü. Kassandranın ellerini bizimkiler bağladı.\n\nBana bizdensin diyen kral, kendi sunağında öldürüldü. Gövdesini kumsalda bıraktılar. Başsız, isimsiz.\n\n[softly] En son kimin hikâyesine inandın, içine bakmadan?\n\nAklına bir isim geldiyse, onu çoktan içeri almışsın."
+ },
+ {
+  "ad": "la",
+  "ses": "GYYjvYBUewPSDNmt60NS",
+  "idler": [
+   "D02",
+   "D03",
+   "D04"
+  ],
+  "metin": "[shouting] Delirdiniz mi siz? Gittiler mi sandınız?\n\n[angrily] Bunun içinde ya adam var ya başka bir hile!\n\n[sternly] Ben düşmandan korkarım, hediye getirse bile."
+ },
+ {
+  "ad": "lb",
+  "ses": "oafr6pIDZj0XlLA4eHub",
+  "idler": [
+   "D02",
+   "D03",
+   "D04"
+  ],
+  "metin": "[shouting] Delirdiniz mi siz? Gittiler mi sandınız?\n\n[angrily] Bunun içinde ya adam var ya başka bir hile!\n\n[sternly] Ben düşmandan korkarım, hediye getirse bile."
+ },
+ {
+  "ad": "p",
+  "ses": "V6jwrhELTameIoMZ1qOx",
+  "idler": [
+   "F12",
+   "G02"
+  ],
+  "metin": "[gently] Kim olursan ol, onları unut. Artık bizdensin.\n\n[curious] Bu koca atı niye diktiler? Adak mı bu, savaş makinesi mi?"
+ },
+ {
+  "ad": "ka",
+  "ses": "rtnDjO8siSxeTEeTVczO",
+  "idler": [
+   "J02"
+  ],
+  "metin": "[shouting desperately] Bu gece Truva yanacak!"
+ },
+ {
+  "ad": "kb",
+  "ses": "b1LfWQw2HwiCIFaJIwkb",
+  "idler": [
+   "J02"
+  ],
+  "metin": "[shouting desperately] Bu gece Truva yanacak!"
+ }
+]
