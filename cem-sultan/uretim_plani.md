@@ -10,3 +10,8 @@ Film, Cem öldükten 20 ay sonra basılan kitabın (Caoursin, Ulm 1496) tahta ba
 - Kurye çizilmez: gölgesi, eli, iki katırı görünür.
 - Oğuz çizilmez: yalnız kâğıt ve boş yer.
 - Bayezid haberi alırken arkadan görünür.
+
+## Pilot (23 Aralık): ilk 70 saniye
+- Motor `film/motor.py` + `film/pilot.py` (cv2/numpy; sayfa taramasından mürekkep ayrılır, kâğıda yeniden basılır), ses `film/ses.py`. Çizim 4 süreçle ≈ 5 dakika.
+- Taze göz (yalnız durağan kareler): 6,5/10; "yüzler ve altın fikri 8, ara sahneler 5". Düzeltilen: kılıcın boğazda durması, kuryenin mızraklı gölgesi, katır ve mektupta tek kadraj, adsız kişiler, testere dişi yırtık. Merkezin yakaladığı: Selçuk Hatun'un başına inen duvar çizgisi asılı insan okunuyordu.
+- **Bütün film için ders:** on dakika boyunca hep aynı bej ve yakın yüz yorar. Çözüm: Oğuz'un emri ve ölüm **ters baskı** (siyah zemin, beyaz çizgi); kule ve deniz geniş plan; bölüm başına bir farklı kâğıt tonu; hiçbir kadraj 5 saniyeyi geçmez.

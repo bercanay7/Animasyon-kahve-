@@ -122,23 +122,25 @@ def p1(t):
     F = zemin(t, 40+t*3); s = kf(t, [(0, 2.36), (t2, 2.82, lambda u: u)]); bx, by = kf(t, [(0, (-1., .2)), (.9, (-1., .2)), (1.15, (.9, .1)), (2.4, (.9, .1)), (2.65, (-.9, 0.)), (3.6, (-.9, 0.)), (3.85, (1., .1)), (4.9, (1., .1)), (5.15, (.15, -.1))]); kap = max(0, 1-abs(t-2.5)/.09, 1-abs(t-5.05)/.09)
     p = cem_goz(bx, by, kap*.8); bas(F, p, MT(p, 1262, 1262, 965, 520, s, r=.004*math.sin(t*1.1))); F = kaynat(F, t); isik(F, 965, 560, .62, .82)
     for i, (X, a, b) in enumerate(PAR): h = H*io(sg(t, a, b)); sutun(F, i, X, h if a > 0 else H, sal=2.5*math.sin((t-b)*40)*math.exp(-(t-b)*9) if t > b > 0 else 0); a > 0 and dusen(F, i, X, t, a, b)
-    return F
+    kunye(F, t, .35, 2.75, 'Cem Sultan'); return F
 @plan(t2, t3)
 def p2(t):
     F = zemin(t, 90); a3, a4 = C('A03'), A('A04@para')
     s = kf(t, [(t2, 4.5), (C('A03')-.3, 3.1), (t3, 2.75, lambda u: u)]); X, Y = kf(t, [(t2, (1475., 1560.)), (C('A03')-.3, (1500., 1610.)), (t3, (1500., 1640.))]); p = BAY(t); bas(F, p, MT(p, X, Y, 960, 540, s), acil=sg(t, t2-.22, t2+.25)); F = kaynat(F, t); isik(F, 940, 430, .66, .8)
     u = ou(sg(t, A('A03@öldürme')-.25, A('A03@öldürme')+.3)); v = io3(sg(t, a4+.15, a4+.75))
-    if u > 0 and v < 1: q = K45(); sal = .012*math.sin(t*2.1); bas(F, q, MT(q, 930, 1090, lerp(2400, 1600, u)+v*900, lerp(1350, 1010, u)+v*420, 3.5, r=lerp(.5, -.02, u)+sal+v*.6, sx=-1), golge=.6, off=(18, 26), ton=1.1)
+    if u > 0 and v < 1: q = K45(); sal = .012*math.sin(t*2.1); bas(F, q, MT(q, 930, 1090, lerp(2300, 1660, u)+v*700, lerp(1500, 1010, u)+v*500, 2.35, r=lerp(1.5, .86, u)+sal+v*.7, sx=-1), golge=.6, off=(18, 26), ton=1.1)
     dok(F, t, a4-.15, a4+1.25, yigin(230, 960, 1130, 330, 300, 3), .44)
     kunye(F, t, A('A02@ikinci'), a3+.1, 'Sultan II. Bayezid · tahta baskı, 1496'); return F
 @plan(t3, t4)
 def p3(t):
+    if C('A07')-.12 <= t < A('A07@iki')-.1:
+        F = zemin(t, 0); k = (t-t3)*165; kir(F, k*1.6, 760); u = t-C('A07'); katir_yuru(F, 905+u*22, 1690, 1.34, t*4.3); F = kaynat(F, t); return isik(F, 900, 470, .66, .72)
     F = zemin(t, 0); k = (t-t3)*165; kir(F, k, 660); katir_yuru(F, 1500+(t-t3)*8, 925, .50, t*4.3+1.3); F = kaynat(F, t); F2 = F
     # kuryenin gölgesi: önden yürüyen, yere düşen uzun gölge
     m = np.zeros((420, 340), np.uint8); f = t*4.3+.8
     cv2.ellipse(m, (150, 66), (27, 34), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 46), (62, 11), 0, 0, 360, 255, -1); cv2.ellipse(m, (150, 38), (30, 20), 0, 0, 360, 255, -1); cv2.fillPoly(m, [np.array([(112, 98), (188, 98), (214, 262), (90, 262)])], 255); cv2.fillPoly(m, [np.array([(84, 170), (126, 160), (130, 226), (88, 232)])], 255)
     for q in (0, math.pi): x2 = 150+56*math.sin(f+q); cv2.line(m, (150, 250), (int((150+x2)/2+10), 326), 255, 27); cv2.line(m, (int((150+x2)/2+10), 326), (int(x2), 404-int(16*max(0, math.cos(f+q)))), 255, 21)
-    x2 = 236+26*math.sin(f); cv2.line(m, (206, 120), (int(x2), 404), 255, 7); cv2.line(m, (182, 112), (212, 190), 255, 17)
+    cv2.line(m, (182, 112), (int(206+16*math.sin(f)), 214), 255, 17); cv2.line(m, (118, 112), (int(98-16*math.sin(f)), 214), 255, 17)
     c = 1.12; X0 = 170+(t-t3)*14; Y0 = 1052; M = np.array(((c, -.72*c, X0-150*c+.72*c*404), (0, .56*c, Y0-.56*c*404)), f32); g = cv2.GaussianBlur(cv2.warpAffine(m, M, (W, H), flags=cv2.INTER_LINEAR).astype(f32)/255, (0, 0), 2.6); F *= (1-.68*g)[..., None]
     katir_yuru(F, 900+(t-t3)*14, 985, .66, t*4.3); isik(F, 1000, 560, .8, .5); return F
 @once
@@ -162,9 +164,9 @@ def deri():
     return P(i*m, m, (0, 0), 1.)
 @plan(t4, t5)
 def p4(t):
-    F = zemin(t, 0, 60, .62); F *= np.array((.62, .74, .92), f32); d = deri(); z = kf(t, [(t4, 1.), (C('A10'), 1.12), (t5, 1.42)]); bas(F, d, np.array(((1.25*z, 0, 960-1312*z), (0, 1.25*z, 540-480*z)), f32), golge=0, a=.0); m = cv2.warpAffine(d.ink, np.array(((1.25*z, 0, 960-1312*z), (0, 1.45*z, 540-600*z)), f32), (W, H)); F *= (1-.8*m)[..., None]
+    F = zemin(t, 0, 60, .62); F *= np.array((.62, .74, .92), f32); d = deri(); ya = C('A10')-.14; z = kf(t, [(t4, 1.), (ya, 1.16, lambda u: u)]) if t < ya else (kf(t, [(ya, 2.15), (t5-.7, 2.45, lambda u: u), (t5, 2.45)]) if t < t5-.72 else 1.3); bas(F, d, np.array(((1.25*z, 0, 960-1312*z), (0, 1.25*z, 540-480*z)), f32), golge=0, a=.0); m = cv2.warpAffine(d.ink, np.array(((1.25*z, 0, 960-1312*z), (0, 1.45*z, 540-600*z)), f32), (W, H)); F *= (1-.8*m)[..., None]
     for y, x, e, q, p, k in yigin(150, 1780, 1010, 200, 330, 12): koy(F, SIK, 960+(x-960)*z, 540+(y-540)*z, .46*z, rot=q, sy=e, par=p, golge=.4, off=(4, 6))
-    u = ou(sg(t, C('A08')+.05, C('A08')+.75)); r = lerp(-.5, -.045, u)+.004*math.sin(t*.9); e = zarf(); s = .98*z; X, Y = 900, lerp(-600, 545, u); c, n = math.cos(r)*s, math.sin(r)*s; M = np.array(((c, -n, X-c*540+n*360), (n, c, Y-n*540-c*360)), f32); bas(F, e, M, golge=.6, off=(22, 30), ton=1.16); F = kaynat(F, t, 5)
+    u = ou(sg(t, C('A08')+.05, C('A08')+.75)); r = lerp(-.5, -.045, u)+.004*math.sin(t*.9); e = zarf(); s = .98*z; X, Y = (900 if t < ya or t >= t5-.72 else 945), lerp(-600, 545, u); c, n = math.cos(r)*s, math.sin(r)*s; M = np.array(((c, -n, X-c*540+n*360), (n, c, Y-n*540-c*360)), f32); bas(F, e, M, golge=.6, off=(22, 30), ton=1.16); F = kaynat(F, t, 5)
     v = sg(t, A('A08@mühürlü')-.12, A('A08@mühürlü')+.1)
     if v > 0: koy(F, MUH, X+5*s, Y+12*s, lerp(1.25, .56, in2(v))*z, rot=r+.25, a=min(1, v*3), golge=.65, off=(12, 16))
     isik(F, 900, 540, .56, .85); w = sg(t, t5-.62, t5-.12)   # kapak iner
@@ -184,14 +186,16 @@ def p6(t):
     if t < tk:
         F = zemin(t, 60); p = CADIR(); s = kf(t, [(t6, 2.75), (A('B03@iki')-.1, 2.45), (tk, 2.3)]); bas(F, p, MT(p, 1080, 1140, 960, 470, s), acil=sg(t, t6-.2, t6+.25), a=1-.62*sg(t, A('B03@iki')-.35, A('B03@iki')+.1)); k = sg(t, A('B03@öldüğünde'), A('B03@öldüğünde')+.7); F = kaynat(F, t); isik(F, 960, 420, .7, .55+.35*k)
         v = sg(t, A('B03@iki')-.05, tk+.35); g = io(min(1, v*1.0))
-        if v > 0: dortnal(F, 960+g*1500, 990, lerp(.8, 1.12, min(1, v*1.6)), t, 1); dortnal(F, 960-g*1500, 990, lerp(.8, 1.12, min(1, v*1.6)), t+.11, -1)
+        if v > 0: dortnal(F, 960+g*1080, 990, lerp(.8, 1.12, min(1, v*1.6)), t, 1); dortnal(F, 960-g*1080, 990, lerp(.8, 1.12, min(1, v*1.6)), t+.11, -1)
         yazi(F, 'AMASYA', 250, 150, 112, 'bebas', sg(t, A('B03@birer')-.1, A('B03@birer')+.1), serit=True); yazi(F, 'KONYA', 1690, 150, 112, 'bebas', sg(t, A('B03@birer')+.15, A('B03@birer')+.35), serit=True); return F
     F = zemin(t, 0); ty = A('B04@yakaladılar'); d = sg(t, ty, ty+.16); k = 900*(min(t, ty)-tk)+900*.10*d; kir(F, 400+k, 700); K = KULE(); X = lerp(2500, 1560, io3(sg(t, ty-.42, ty+.02))); bas(F, K, MT(K, 900, 1640, X, 1120+10*math.sin((t-ty)*50)*math.exp(-(t-ty)*8)*(t > ty), 1.02), golge=.5, off=(-16, 20)); dortnal(F, 780+40*math.sin(t*3)-60*ob(d)*(t > ty), 1010, 1.05, t, 1, d); F = kaynat(F, t)
     u = sg(t, ty+.05, t7+.1)   # elinden uçan mektup
-    if u > 0: e = zarf(); s = .17; r = u*5; X, Y = 900+u*520, 640-520*math.sin(u*2.6)+u*260; c, n = math.cos(r)*s, math.sin(r)*s; bas(F, e, np.array(((c, -n, X-c*540+n*360), (n, c, Y-n*540-c*360)), f32), golge=.4, ton=1.15)
+    if u > 0: e = zarf(); s = .26; r = u*5; X, Y = 800+u*760, 560-470*math.sin(u*2.7)+u*330; c, n = math.cos(r)*s, math.sin(r)*s; bas(F, e, np.array(((c, -n, X-c*540+n*360), (n, c, Y-n*540-c*360)), f32), golge=.4, ton=1.15)
     return isik(F, 900, 560, .75, .6)
+@once
+def _yk(): g = np.random.default_rng(8); y = np.arange(H); q = sum(np.interp(y, np.cumsum(np.concatenate([[0], g.uniform(.4, 1.7, 700)*ad])), g.normal(0, am, 701)) for ad, am in ((70, 13), (19, 4.5), (5, 2.2))); return q.astype(f32)[:, None]
 def yirtik(t, x, e=0.):   # sol yarının maskesi; kenar yırtık kâğıt
-    r = np.interp(np.arange(H), np.arange(0, H+30, 15), np.random.default_rng(8).normal(0, 11, len(np.arange(0, H+30, 15)))).astype(f32); return np.clip((x+r[:, None]+(np.arange(H)[:, None]-540)*.06-xx)/1.6+.5, 0, 1)
+    return np.clip((x+_yk()+(np.arange(H, dtype=f32)[:, None]-540)*.06-xx)/1.6+.5, 0, 1)
 def ikili(F, S1, S2, x, bos=0):   # iki sahne, arada beyaz yırtık kenar
     m = yirtik(0, x-bos/2); k = cv2.GaussianBlur(yirtik(0, x-bos/2+13), (0, 0), 1); F[:] = S2; g = cv2.GaussianBlur(yirtik(0, x-bos/2+34), (0, 0), 14); F *= (1-.55*g)[..., None]; F *= (1-k)[..., None]; F += KG[:H, :W]*1.13*k[..., None]; F *= (1-m)[..., None]; F += S1*m[..., None]; return F
 @plan(t7, t8)
@@ -201,7 +205,7 @@ def p7(t):
     S2 = zemin(t, 330); bas(S2, q, MT(q, 1960, 1960, 1440, 560, kf(t, [(tc, 1.75), (t8, 1.95, lambda u: u)]))); S2 = kaynat(S2, t+.2); isik(S2, 1440, 500, .5, .7); F = zemin(t); ikili(F, S1, S2, x); th = A('B05@bastırdı')+.05; u = (t-(th-.42))/.42
     if u > 0:
         y = lerp(-260, 770, u*u) if u < 1 else 770-90*abs(math.sin((t-th)*8.5))*math.exp(-(t-th)*4.5); don = math.cos((t-th)*13*math.exp(-max(0, t-th)*1.4)) if u > 1 else math.cos(u*11); koy(F, AKCE, 985, y, .58, sx=max(.06, abs(don)), par=.85+.35*abs(don), golge=.6, off=(16, 22))
-    return F
+    yazi(F, 'BAYEZİD', 260, 960, 92, 'bebas', sg(t, tc+.45, tc+.65), serit=True); yazi(F, 'CEM', 1740, 960, 92, 'bebas', sg(t, tc+.6, tc+.8), serit=True); return F
 @plan(t8, t9)
 def p8(t):
     F = zemin(t, 150); d = DUVAR(); bas(F, d, MT(d, 1110, 635, 985-(t-t8)*9, 540, 2.95), a=.5); u = ou(sg(t, t8-.05, t8+1.0)); h = HATUN(); s = kf(t, [(t8, 4.0), (A('B07@yaşlı')-.2, 4.3), (t9, 5.0, lambda u: u)]); isik(F, 960, 480, .62, .75); bas(F, h, MT(h, 1062, 2600, lerp(-300, 1190, u), 1120+10*abs(math.sin(t*3.2))*(1-u), s, r=.02*(1-u)), golge=.55, off=(20, 18)); F = kaynat(F, t); kunye(F, t, A('B07@halası')-.1, t9-.05, 'Selçuk Hatun · Fatih’in halası'); return isik(F, 960, 500, .9, .5)
@@ -232,7 +236,7 @@ def p9(t):
 def p10(t):
     tb = C('B10')-.3; tk = A('B10@akrabalık')-.12; ty = A('B10@olmaz')+.02
     if tb <= t < tk: p = BAY(t); F = zemin(t, 90); bas(F, p, MT(p, 1478, 1575, 960, 560, kf(t, [(tb, 5.0), (tk, 5.7, lambda u: u)]))); F = kaynat(F, t); return isik(F, 960, 520, .55, .9)
-    F = zemin(t, 90); p = B83(); z = kf(t, [(t10, 1.0), (SON, 1.10, lambda u: u)]); bas(F, p, MT(p, 1930, 1290, 960+(1380-960)*z, 540-30*z, 2.35*z), acil=sg(t, t10-.2, t10+.22)); h = HATUN(); u = ou(sg(t, t10-.1, t10+.7)); g = io(sg(t, ty+.15, ty+1.5)); bas(F, h, MT(h, 1062, 2600, 960-(960-430)*z-lerp(500, 0, u)-g*36, 1110, 3.0*z), golge=.5, off=(18, 16)); F = kaynat(F, t); isik(F, 1000, 470, .8, .7); u = sg(t, ty-.02, ty+.22)
+    F = zemin(t, 90); p = B83(); z = kf(t, [(t10, 1.0), (SON, 1.10, lambda u: u)]); bas(F, p, MT(p, 1930, 1290, 960+(1380-960)*z, 540-30*z, 2.35*z), acil=sg(t, t10-.2, t10+.22)); h = HATUN(); u = ou(sg(t, t10-.1, t10+.7)); g = io(sg(t, ty+.15, ty+1.5)); bas(F, h, MT(h, 1062, 2600, 960-(960-285)*z-lerp(500, 0, u)-g*30, 1110, 3.0*z), golge=.5, off=(18, 16)); F = kaynat(F, t); isik(F, 1000, 470, .8, .7); u = sg(t, ty-.02, ty+.22)
     if u > 0: v = max(0, t-ty-.22); s = SUT[1]; Y = lerp(-H, 0, in2(u))-26*abs(math.sin(v*15))*math.exp(-v*8); koy(F, s, 900, H/2+Y, 1.03, golge=.7, off=(26, 12))
     return F*(1-sg(t, SON-.55, SON-.08))
 def kare(t):
