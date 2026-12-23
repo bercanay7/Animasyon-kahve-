@@ -479,6 +479,92 @@ Mil ayakta. Yerleşik göz ve yüz noktası: `X+(gx-milx)*sc`, `Y+(gy-mily)*sc`;
 - `y_deniz`'in denizi ve adası bizim çizimimiz. CC0 yılan gravürleri kullanılmadı.
 - Ara `.npy` dosyaları silindi. `y162/tam_E.npz` kalmalı, `y_parca.py` onu okur.
 
+## 164v (ekip raporu)
+
+164v ve figürsüz 164v_z bitti; kesikler ve oynatma işlevleri hazır. Kareleri tek tek gözle denetledim, ama hareketi video olarak izlemedim. Commit yok, ortak dosyalara dokunmadım.
+
+**İki ek istek**
+- **Kalça ve kapak:** Kalçayı bölen çizgi kalktı, gövde taramayla tek hacim. Kapak menteşeli, sürgülü ve köşeli; sağında bir parmak karanlık aralık var. Kasa köşeleri 403,909 / 451,901 / 453,971 / 405,987.
+- **Haç okunan uçlar:** Taç, asa ve kule tepelerinde kalmadı.
+
+## Levhalar (birim: baskı pikseli, 1055x1416)
+- `levha('164v')`: herkes yerinde.
+- `levha('164v_z')`: gedik, moloz, şehir, tapınak ve heykel kaldı. Borazancılar ile TROYA, PRVAMVS ve CASSANDRA şeritleri de silindi, yerleri tamamlandı.
+- İkisinin çerçeveli hâli kuruldu: `cerceve.genis('164v', kam)`.
+- **Kadraj levhadan taşarsa** motor en düşük düzeye düşer; görüntü bulanık ve aynalı olur. z en az 1,82 olsun, x 960/z ile 1055-960/z, y 540/z ile 1416-540/z arasında kalsın. Daha geniş plan için `genis` kullan.
+- `s_A.py` artık kendiliğinden 164v'yi seçer; o sahneyi çalıştırıp bakmadım.
+
+## İşlevler
+`film/kass_oyna.py`:
+- **Ortak yüz ayarı:** `bakis=(bx,by)`, -1..1, sağ ve aşağı +; `BIZ` izleyici, `None` baskıdaki bakış. `kirp` 0..1, `agiz` 0..1, `kas` 1..1,6.
+- **`kisi(K, ad, kam, t, x, y, bakis, kirp, agiz, egil, bas_rot, ziplama, ayna, celenk)`**: canlı figür. `oyun.kisi` de çalışır ama yüzü oynatmaz.
+- **`yuz(K, 'c_cocuk_4_bas', kam, bakis=BIZ)`**: 164v üstünde yakın planda yalnız yüzü oynatır.
+- **`kalabalik(K, kam, t, sarki_=0..1, bakis, salla, haric, ayar={ad: {...}})`**: bütün çocuk kalabalığı, doğru sırayla (`SIRA`).
+- **`sarki(t, no)`**: şarkı söyleyen ağız değeri.
+- **`at_arabali(K, kam, t, dx, dy, yol, salla, bakis, kirp, bas, ac, gozler, celenk)`**: at, araba ve dönen tekerlekler. `at`, `araba`, `teker`, `kapak` ayrı da çağrılır.
+  - `ac`: 0 kapalı, `AR` levhadaki aralık, 1 açık. Yarıdan sonra tahta iç yüz döner.
+  - `gozler`: açıklıktaki gözler. `bas`: başın dönüşü, sınır ±.10.
+  - Dönen `yer(x,y)` atın noktasını dünyaya çevirir.
+- **`kassandra(K, x, y, boy, bakis, kirp, agiz, kas, bas, celenk, kam)`**: yakın portre.
+- **`kassandra_yuru(K, kam, t, x, y, yon=-1, adim, itil, agiz, celenk=BOYUN_DIBI)`**: yürüyen boy.
+- **`IP_UCLARI`**: ipin bağlanacağı noktalar. Oynayan ip için `oyun.ip`.
+
+`film/tugla.py`: `gedik(K, kam, t, VURUS)`, `VURUS=[(an,(x,y)),..]`. Zemin 164v_z olmalı. Önce sağlam sur ve molozsuz toprak, sonra tuğla tuğla yıkım ve toz. Hazır dizi `VURUS_ORNEK`, denenen kadraj (650,575,3).
+
+1080p süre, kare başına: kalabalık .37 sn, at ve araba .15, Kassandra .14, yürüyüş .08, gedik .37.
+
+## Parçalar ve milleri
+- **At:** `c_at` ve `c_at_govde` 330,1262 · `c_at_bas` 438,716 · `c_at_celenk` 476,636 · `c_at_kapak`, `c_at_kapak_ic`, `c_at_delik` 408.6,946
+- **Araba:** `c_araba` 270,1322 · `c_teker_1` 321.5,1356.5 · `_2` 521.5,1169 · `_3` 62,1353. Tekerlek yüzleri tam daire, yanları `_yan`; hep `teker()` ile çiz.
+- **İp ve çelenk:** `c_halat` 479,1046 (kısa parça) · `c_celenk_on` (boyna), `c_celenk_halka`, `c_celenk_dal` (mil 0,0; x,y ile koy)
+- **Şeritler:** `c_serit_troya` 445,18 · `c_serit_priamos` 832,946 · `c_serit_kassandra` 738,1181
+- **Kassandra:** `c_kassandra` 752,1398 · `_bas` 752.5,1056 · `_el` 748,1150 (şeridin üstüne)
+- **Kral:** `c_priamos` 880,1392 · `_bas` 880,1064
+- **Borazancılar:** `c_borazan_1` 418,236 · `c_borazan_2` 504,196. Göz ve kirpik oynar, ağız boruda.
+- **Çocuk gövdeleri:** 1: 508,1124 · 2: 612,1046 · 3: 644,1048 · 4: 512,1040 · 5: 606,1032 · 6: 716,980 · 7: 506,1018 · 8: 598,920 · 9: 743,878 · 10: 546,856
+- **Çocuk başları (`c_cocuk_N_bas`):** 1: 538,880 · 2: 621,886 · 3: 664,772 · 4: 514,780 · 5: 605,768 · 6: 701,700 · 7: 532,676 · 8: 616,650 · 9: 739,646 · 10: 543,594
+- **Ötekiler:** `c_kalabalik_arka` 640,860 · `c_kalabalik_on` 718,834 · `c_sarayli_1..4` 814,1388 / 924,1378 / 996,1376 / 1040,1350 · `c_adam_1..3` 28,1316 / 122,1306 / 184,1296 · `c_heykel` 975,906 · `c_sur`, `c_dip`, `c_tugla_0..7`
+
+## Yüzler (merkez x,y, genişlik | gözler | yön)
+| Parça | Merkez, genişlik | Gözler (yakın, uzak) | Yön |
+|---|---|---|---|
+| Kassandra | 764.8,1035.2, 38 | 752.8,1026.6 · 771.2,1031.6 | 3/4 sağ |
+| Kral | 866,1037, 47 | 865.6,1029.4 | yandan sol; ağzı sakalda, oynamaz |
+| At | baş 411-492 x 633-760 | 451.2,692 · 477.4,685.6 | sağ, bize |
+| cocuk_1 (öndeki oğlan) | 542.8,855.8, 33 | 540.5,851.2 · 554.2,859.2 | 3/4 sağ |
+| cocuk_2 | 620.8,866.8, 42 | 617.3,860.6 · 633.2,866 | 3/4 sağ |
+| cocuk_4 | 520.2,753, 46 | 513,747.8 · 532,753.6 | 3/4 sağ |
+| cocuk_5 | 600.2,741.2, 38 | 602.4,732.2 | yandan sağ |
+| cocuk_6 | 690.5,673.5, 42 | 697,671.6 · 682.2,665.8 | 3/4 sol |
+| cocuk_7 (çelengi takan) | 540.8,644.5, 43 | 545.4,627.4 | yandan sağ |
+| cocuk_9 (çelenkli oğlan) | 738,627.8, 44 | 747.6,630 · 733.6,620.6 | 3/4 sol |
+| borazan_1 | 412.2,91.8, 23 | 407,93.4 · 415.8,90.4 | önden |
+| borazan_2 | 499.5,77.2, 21 | 499.2,77.6 | yandan sağ |
+| sarayli_1 / 3 | 822,1019, 56 / 982,1013, 45 | | sol / sağ |
+| adam_1 / 2 | 44.5,1011, 54 / 122,1000, 46 | | sağ |
+
+- 3, 8 ve 10 arkadan görünür, yüzleri yok.
+- **cocuk_6 çocuk değil, başörtülü yaşlı kadın.** "En küçük çocuk" için cocuk_1 ya da cocuk_9 uygun.
+
+## Kamera
+Kapak (431,945,6-8), karanlık aralık x≈449 · at yüzü (455,700,6) · yüzler z 8-10 · Kassandra (764,1040,7-10), elleri (755,1150,9) · kral (870,1010,9) · borazancılar (470,140,4) · gedik (650,575,3) · tapınak (950,720,3).
+
+## Zayıf yerler
+- cocuk_1'in elleri ile cocuk_3'ün kolu baskıdan geldiği gibi; z 6 üstünde parmaklar karışık.
+- Eklenen etekler baskıdan düzgün durur; boydan çocuklar için z 4'ü geçme.
+- Şeritsiz Kassandra'nın eteğinde y≈1238'de ince bir ek izi var.
+- Baskıda atın yüzü kızın koluyla örtülüydü. Yerine aynı kitabın 166r baskısındaki at başını taktım, gözünü ve burnunu boyadım.
+- `c_sarayli_3`, `c_sarayli_4` ve `c_adam_1..3` kesiklerine mor zeminde ayrıca bakmadım, yalnız kurulmuş levhada küçük gördüm.
+- Kulelerde dört gözlü küçük pencereler duruyor.
+- Üç cansız gövde yalnız 164v'de, solda x 0-356, y 585-855; toprak renginde.
+
+**Kaynak:** 164v ve 166r baskıları Heidelberg UB, Public Domain Mark; gök dokusu Cleveland 1974.40, CC0.
+
+**Temizlik:** Ara `.npy` dosyalarını sildim. Yalnız `b164/gok2.npy` (1,3 MB) kaldı; bölge betiği kullanıyor. Kesik yenilemek için `python kass_kes.py AD`; eksik etiket kendiliğinden kurulur.
+
+**Merkezin eki:** `s_A_halk.halk(K, kam, t, dx, bak, sarki, cek, ac, salla, ...)` bütün 164v kalabalığını, atı, itenleri, kralı ve Kassandra'yı tek çağrıda doğru sırayla çizer (yalnız kadraja girenleri); `aralik_goz(...)` kapağın aralığında tek göz. s_A.py bunları kullanıyor, örnek olarak bak: A ile I aynı atı ve aynı insanları gösterir, tutarlı olsunlar.
+
+
 ## Altın masal seti (masal.py + çalışan örnek masal_ornek.py)
 Deneme: `BOY=540 python masal_ornek.py x.jpg 154.9 174.1` (hikâye zamanı). Kullanım: `from masal import *; kam=KAM['firtina']; K=zemin(kam,t); firtina(K,kam,t,u=..,yelken_=..,kalk=..); F=isikla(K,t,-.2,-.6,guc=.6,altin=.8,cam=.8)[0]; F=parla(F,.72,16,.42)`. `u` 0→1 çizilme (küçük resim .8 sn, dolu 1,2-1,6 sn). z=1 tam kare, z 1,8'e kadar net. Işık değerlerini artırma, altın patlar.
 | Söz | Çağrı | Giriş → çıkış (iplik ucu, ekran) |

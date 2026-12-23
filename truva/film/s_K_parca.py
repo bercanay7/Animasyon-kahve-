@@ -27,6 +27,7 @@ def gemi():
 def yama():
     P = [d for d in levha('166r_z').d if d[0] == 4][0]; k, ox, oy, A = P[:4]; x0, y0, x1, y1 = 496, 172, 556, 274; al = lambda dx, dy: np.asarray(A[int((y0+dy-oy)*k):int((y1+dy-oy)*k), int((x0+dx-ox)*k):int((x1+dx-ox)*k)]).copy()
     S = al(42, -6); h, w = S.shape[:2]; m = cokgen(h, w, [(503, 268), (503, 236), (508, 228), (502, 206), (501, 192), (514, 178), (528, 178), (535, 196), (533, 226), (546, 234), (546, 268)], k, x0, y0, .9); yaz('sK_yama', np.dstack([S, m]), k, x0, y0, ((x0+x1)/2, (y0+y1)/2))
+    P2 = (146, 352, 190, 412); x0, y0, x1, y1 = P2; S = al(40, 6); h, w = S.shape[:2]; m = cokgen(h, w, [(154, 406), (152, 380), (156, 362), (168, 354), (180, 362), (184, 380), (184, 406)], k, x0, y0, 1.1); yaz('sK_yama2', np.dstack([S, m]), k, x0, y0, ((x0+x1)/2, (y0+y1)/2))
 KEMER = [(700, 1419), (700, 1272), (703, 1262), (707, 1252), (713, 1240), (720, 1229.5), (730, 1219.5), (742, 1211.5), (756, 1207), (772, 1205.5), (788, 1206), (799, 1209), (808, 1217), (815, 1229), (820.5, 1242), (823.5, 1256), (824, 1272), (824, 1419)]
 def kapi():
     P = [d for d in levha('166r_z').d if d[0] == 4][0]; k, ox, oy, A = P[:4]; x0, y0, x1, y1 = 694, 1200, 830, 1419; S = np.asarray(A[int((y0-oy)*k):int((y1-oy)*k), int((x0-ox)*k):int((x1-ox)*k)]).copy(); h, w = S.shape[:2]; m = cokgen(h, w, KEMER, k, x0, y0, .15); yaz('sN_kapi', np.dstack([S, m]), k, x0, y0, (824, 1419))
@@ -40,6 +41,9 @@ def yen():
     X = np.arange(w)/k+x0; u = np.clip((258-X)/70, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*(u*u*(3-2*u))[None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_yen', q, k, a, b, (109, 26))
 def bekcibas():
     im, j = oku('y_adam_1'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; m = cokgen(h, w, [(806, 955), (920, 950), (920, 1150), (770, 1150), (785, 1066), (797, 1052), (806, 1042), (806, 1000)], k, x0, y0); Y = np.arange(h)/k+y0; u = np.clip((1148-Y)/18, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*u[:, None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_bekci_bas', q, k, a, b, (846, 1060))
+def karagemi():
+    """s_gemi'nin su şeridi olmayan hâli: gece denizinde kara siluet"""
+    im, j = oku('s_gemi'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; X = np.arange(w)/k+x0; Y = np.arange(h)/k+y0; ks = 338+1.4*np.sin(X*.16)+.8*np.sin(X*.41+1); m = np.clip((ks[None]-Y[:, None])*k*.6+.5, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3]*m).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_karagemi', q, k, a, b, (176, 338))
 def eller():
     """Kassandra'nın elleri: aynı kadraj, aynı el; ip izi yok, giysi turkuaz ve lacivert"""
     im, j = oku('l_sinon_eller_bos'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; C = im[..., :3].copy(); q = cv2.cvtColor(C, cv2.COLOR_BGR2HSV); H_, S_, V_ = [q[..., i].astype(int) for i in range(3)]
@@ -49,4 +53,4 @@ def eller():
     yes = (~el) & (H_ > 34) & (H_ < 90) & (S_ > 40); bor = (~el) & ((H_ > 150) | (H_ < 8)) & (S_ > 40) & (V_ < 140); yum = lambda m_: cv2.GaussianBlur(m_.astype(f32), (0, 0), 1.6)[..., None]; L = F @ np.array([.114, .587, .299], f32)
     a = yum(yes); F = F*(1-a)+(L[..., None]*np.array((2.55, 1.62, .30), f32)+np.array((10, 5, 2), f32))*a; b = yum(bor); F = F*(1-b)+(L[..., None]*np.array((3.0, .95, .55), f32)+np.array((10, 3, 3), f32))*b
     yaz('sN_eller', np.dstack([np.clip(F, 0, 255).astype(np.uint8), im[..., 3]]), k, x0, y0, j['mil'])
-if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'eller'))]
+if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'karagemi', 'eller'))]

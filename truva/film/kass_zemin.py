@@ -139,6 +139,6 @@ def ciz():
     for i, x in enumerate(np.arange(452, 526, 6.4)): firca(T, [(x, 164), (x-13, 180), (x-25, 197)], [1.2, 1.5, .8], (.6, .2), n=40)
     for i, x in enumerate(np.arange(424, 456, 6.4)): firca(T, [(x+16, 180), (x+4, 206), (x-6, 232)], [.9, 1.4, .7], (.3, .2), n=40)
     for y in np.arange(84, 200, 5.4): firca(T, [(530, y), (556, y+.5), (592, y+.2)], [1.1, 1.3, 1.], (.7, .4), n=40)
-    C.L[u4] = T[u4]
+    C.L[u4] = T[u4]; AC = [(396, 0), (523, 0), (523, 158.6), (449, 158.6), (424, 208), (400, 212), (396, 170)]; q4 = maske(AC, *C.L.shape, 4) > 0; C.L[q4] = T[q4]; C.E[maske(AC, *C.E.shape, 2) > 0] = ig      # borazancıdan kalan kırıntı
     E = K.duzle(C.E.astype(np.int32), C.B, 1.2); E = np.where(m2 | (np.abs(C.E-E0) > 0), E, E0); cv2.imwrite(f'{CALIS}/cizgi4_z.png', C.L, [cv2.IMWRITE_PNG_COMPRESSION, 2]); np.save(f'{CALIS}/etiket_z.npy', E.astype(np.int16)); json.dump(C.B, open(f'{CALIS}/bolge_z.json', 'w')); print('zemin', len(C.B), 'bölge', say, 'öbek', len(Q), 'tuğla')
 if __name__ == '__main__': ciz()

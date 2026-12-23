@@ -221,10 +221,13 @@ def hareket(F, dx, dy, r=1., guc=.5):
     dx, dy = dx*S*guc, dy*S*guc; L = math.hypot(dx, dy)
     if L > 3:
         n = int(min(L, 160*S)) | 1; q = 2 if n > 40 else 1; k = np.zeros((n//q | 1,)*2, f32); c = k.shape[0]//2; vx, vy = dx/L*c, dy/L*c; cv2.line(k, (int(round(c-vx)), int(round(c-vy))), (int(round(c+vx)), int(round(c+vy))), 1., 1, cv2.LINE_AA); k /= k.sum(); F = cv2.resize(cv2.filter2D(cv2.resize(F, (W//q, H//q), interpolation=cv2.INTER_AREA), -1, k, borderType=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else cv2.filter2D(F, -1, k, borderType=cv2.BORDER_REPLICATE)
-    if abs(r-1) > .012:
-        o = np.zeros_like(F); n = 6
-        for j in range(n): s = 1+(r-1)*guc*(j/(n-1)-.5)*2; o += cv2.warpAffine(F, np.array([[s, 0, W/2*(1-s)], [0, s, H/2*(1-s)]], f32), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        F = o/n
+    d = (r-1)*guc
+    if abs(d) > .006:                                # yakınlaşma bulanıklığı. Hızlıysa iki geçiş: 5x5 = 25 örnek (tek geçişte 6 örnek hızlı dalışta basamak basamak görünüyordu)
+        def gecis(F, d, n):
+            o = np.zeros_like(F)
+            for j in range(n): s = math.exp(d*(j/(n-1)-.5)*2); o += cv2.warpAffine(F, np.array([[s, 0, W/2*(1-s)], [0, s, H/2*(1-s)]], f32), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            return o/n
+        F = gecis(F, d, 5) if abs(d) < .03 else gecis(gecis(F, d*.8, 5), d*.2, 5)
     return F
 def yolbul(F, yol_, t, fps=30, guc=.5):                 # yol(t) işlevinden hızı ölçer, bulanıklığı uygular
     a, b = yol_(t-.5/fps), yol_(t+.5/fps); return hareket(F, (b[0]-a[0])*b[2], (b[1]-a[1])*b[2], b[2]/a[2], guc)

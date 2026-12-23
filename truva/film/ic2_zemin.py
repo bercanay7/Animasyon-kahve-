@@ -34,12 +34,12 @@ def zemin(k, kutu=(-60, -60, 1980, 1200), ad='zemin'):
             if Z < 4:
                 for a in np.arange(.38, 2.3, .27): x, y = n_(a*yon, Z, -.018); s.percin(x, y, 7.4/Z, KIRIS*1.5)
         x, y = n_(0, Z); u = 150/Z      # omur: kaburganın omurgaya bağlandığı yumru
-        s.sek([(x-u*.98, y-u*.10), (x-u*.62, y-u*.34), (x+u*.62, y-u*.34), (x+u*.98, y-u*.10), (x+u*.80, y+u*.26), (x+u*.36, y+u*.50), (x, y+u*.40), (x-u*.36, y+u*.50), (x-u*.80, y+u*.26)], kr*1.08, u*.30, us=.6, q=.74, ara=max(3.2, 6/Z**.4), yon=0, buk=.5, par=.6, kont=max(1.3, 3/Z**.5), golge=.8, gr=24/Z)
+        s.sek([(x-u*.98, y-u*.10), (x-u*.62, y-u*.34), (x+u*.62, y-u*.34), (x+u*.98, y-u*.10), (x+u*.80, y+u*.26), (x+u*.36, y+u*.50), (x, y+u*.40), (x-u*.36, y+u*.50), (x-u*.80, y+u*.26)], kr*1.08, u*.30, us=.6, q=.74, ara=max(3.2, 6/Z**.4), yon=0, buk=.5, par=.6, kont=max(1.3, 3/Z**.5), golge=.8, gr=24/Z, tugla=0.)
         for x_ in (-.55, .55): s.percin(x+u*x_, y+u*.06, 13/Z, KIRIS*1.5)
         s.cizgi([(x-u*.14, y+u*.32), (x, y+u*.02), (x+u*.14, y+u*.32)], [.7, 2.2/Z**.4, .7], .8)
     # taban: kapağın ağzı, çevresinde kalın çerçeve
     K = np.array(KAPAK, np.float64); O = K.mean(0); buy = lambda a, b: [tuple(O+(p-O)*np.array((a, b))) for p in K]; D1, D0 = buy(1.17, 1.26), buy(1.02, 1.03)
-    for (i, j_), yon in zip(((0, 1), (3, 0), (1, 2), (2, 3)), (0, -60, 60, 0)): s.sek([(*D1[i], 1), (*D1[j_], 1), (*D0[j_], 1), (*D0[i], 1)], KIRIS*1.02, 7, 7, q=.74, par=.45, kont=2.6, golge=.75, gr=9, yon=yon, ara=5., titre=.12, sert=.34, egik=(0, -.35), koyu=.35, genis=12)
+    for (i, j_), yon in zip(((0, 1), (3, 0), (1, 2), (2, 3)), (0, -60, 60, 0)): s.sek([(*D1[i], 1), (*D1[j_], 1), (*D0[j_], 1), (*D0[i], 1)], KIRIS*1.02, 7, 7, q=.74, par=.45, kont=2.6, golge=.75, gr=9, yon=yon, ara=5., titre=.12, sert=.34, egik=(0, -.35), koyu=.35, genis=12, tugla=0.)
     for i in range(4): p = np.array(D1[i])*.5+np.array(D0[i])*.5; s.percin(*p, 6.5, KIRIS*1.6)
     # mızraklar: duvara yaslı, birbirini kesmez
     for q in ((556, 520, 538, 96), (1366, 560, 1384, 92), (214, 420, 176, 118), (1838, 420, 1868, 128)): mizrak(s, *q, w=10.5)
@@ -49,7 +49,7 @@ def kapak(k=3.):
     """kapağın içe bakan yüzü (kendi düzleminde): beş tahta, iki demir kuşak, halka"""
     s = Tuval((0, 0, KW, KH), k, 9); r = np.random.default_rng(3); n = 5
     for i in range(n):
-        a, b = KW*i/n, KW*(i+1)/n; s.sek([(a+1, 0, 1), (b-1, 0, 1), (b-1, KH, 1), (a+1, KH, 1)], TAHTA*r.uniform(1.0, 1.3), 6, 9, q=.66, par=.3, kont=2., golge=0, koyu=.4, genis=14, ara=5.6, yon=90, titre=.16, sert=.36, bulut=.12)
+        a, b = KW*i/n, KW*(i+1)/n; s.sek([(a+1, 0, 1), (b-1, 0, 1), (b-1, KH, 1), (a+1, KH, 1)], TAHTA*r.uniform(1.0, 1.3), 6, 9, q=.66, par=.3, kont=2., golge=0, koyu=.4, genis=14, ara=5.6, yon=90, titre=.16, sert=.36, bulut=.12, tugla=0.)
         for g in range(7): x, y = a+r.uniform(.15, .85)*(b-a), r.uniform(0, KH*.8); s.cizgi([(x, y), (x+r.normal()*2, y+30), (x+r.normal()*3, y+r.uniform(50, 110))], [.5, 1.4, .5], .6, tohum=g+i*9)
         x, y = a+r.uniform(.3, .7)*(b-a), r.uniform(60, KH-60); [s.cizgi([(x+q*3.2*math.cos(t), y+q*5.4*math.sin(t)) for t in np.linspace(0, 6.1, 14)], 1.1, .6) for q in (1, 2)]
     for y in (KH*.22, KH*.78):

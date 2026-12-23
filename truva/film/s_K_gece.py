@@ -1,11 +1,12 @@
 """Gece dünyasının ortak araçları (K ve N sahneleri): 166r zemini, tek tek sönen pencereler, bekçi, gölgedeki genç adam, sıcak ışık.
 Dünya birimi 166r baskısı. K = zemin(kam, yan) ile başla; sonra koy(..)lar, isik(..), en son hale(..)."""
 from motor import *
-import ay, ates, portre, oyun as O
+import ay, ates, portre, json, oyun as O
 SICAK = np.array((.30, .66, 1.), f32); AYR = np.array((1.06, .93, .82), f32)
-PEN = ay.pencereler()
+PEN = ay.pencereler(); NP = len(PEN); PEN = PEN+[(x-w/2, y-h/2, w, h, .9) for x, y, w, h in json.load(open(os.path.join(KLASOR, 'sK_pencere.json')))]      # ilk 40'ı baskıda yanan, gerisi aynı baskının başka pencereleri
 _r = np.random.default_rng(11).random(len(PEN)); SIRA = sorted(range(len(PEN)), key=lambda i: PEN[i][1]+260*_r[i])      # sönme sırası: tepeden meydana, biraz serpilmiş
 RANK = [SIRA.index(i) for i in range(len(PEN))]
+def T_(kam, x, y): X, Y, z = kam; return (x-X)*z*S+W/2, (y-Y)*z*S+H/2
 def yanma(t, t0, t1, sure=.16, us=1.):
     """her pencere için 1 (yanıyor) .. 0 (söndü); t0..t1 arasında SIRA ile söner. sönmeden önce bir an parlar"""
     n = len(PEN); o = []
@@ -17,12 +18,19 @@ def zemin(kam, yan=None, guc=1.7):
     K = levha('166r_zs').ciz(kam)
     if yan is not None and max(yan) > 0:
         B = levha('166r_z').ciz(kam); T, z = ay._ek(kam); m = np.zeros((H, W), f32)
-        for (x, y, a, b, g), v in zip(PEN, yan):
+        for (x, y, a, b, g), v in zip(PEN[:NP], yan):
             if v <= 0: continue
             X0, Y0 = T(x-9, y-9); X1, Y1 = T(x+a+9, y+b+9); X0, Y0, X1, Y1 = max(0, int(X0)), max(0, int(Y0)), min(W, int(X1)+1), min(H, int(Y1)+1)
             if X1 > X0 and Y1 > Y0: m[Y0:Y1, X0:X1] = np.maximum(m[Y0:Y1, X0:X1], v)
         m = m[..., None]; K = (K[0]+(B[0]-K[0])*m*guc, K[1]+(B[1]-K[1])*np.minimum(m, 1))
-    return koy(K, 'sK_yama', kam=kam)
+    if yan is not None:
+        F, E = K
+        for (x, y, a, b, g), v in zip(PEN[NP:], yan[NP:]):
+            if v <= .01: continue
+            X0, Y0 = T_(kam, x, y); X1, Y1 = T_(kam, x+a, y+b); u0, v0, u1, v1 = max(0, int(X0)-1), max(0, int(Y0)-1), min(W, int(X1)+2), min(H, int(Y1)+2)
+            if u1 <= u0 or v1 <= v0: continue
+            gx, gy = xx[v0:v1, u0:u1]+.5, yy[v0:v1, u0:u1]+.5; m = np.clip(np.minimum(np.minimum(gx-X0, X1-gx), np.minimum(gy-Y0, Y1-gy))+.5, 0, 1)*min(1., v); q = np.clip((gy-Y0)/max(1., Y1-Y0), 0, 1)[..., None]; f = F[v0:v1, u0:u1]; f *= 1-m[..., None]; f += m[..., None]*(np.array((.16, .52, .96), f32)*(1-q)+np.array((.55, .90, 1.), f32)*q)*max(1., v)
+    koy(K, 'sK_yama2', kam=kam); return koy(K, 'sK_yama', kam=kam)
 def hale(F, kam, yan, g=1., r=5.):
     """yanan pencerelerin çevresindeki sıcak ışık: küçük ekranda da seçilsin"""
     X, Y, z = kam
@@ -45,9 +53,16 @@ def bekci(K, kam, t, x, y, sc=BK, ayna=False, egil=0., bas=0., kirp=0., alev=1.,
     p = parca('y_adam_1'); yon = -1 if ayna else 1; s = math.sin(adim*2*math.pi); hop = abs(math.sin(adim*2*math.pi))*7*(adim != 0); P, Q = O.omurga(p, t, egil*yon, bas*yon, nefes, 3, ek=()); M = p.mil
     koy(K, p, x, y-hop*sc, kam, sc, rot=.030*s*(adim != 0), ayna=ayna, golge=golge, ton=ton, kukla=(P, Q), a=a)
     def yer(px, py): u, v, _ = O.tasi(P, Q, px, py); c, d = math.cos(.030*s*(adim != 0)), math.sin(.030*s*(adim != 0)); u, v = (u-M[0])*sc*yon, (v-M[1])*sc; return x+u*c-v*d, y-hop*sc+u*d+v*c
-    X, Y, z = kam; ex, ey = yer(863.2, 1003.5); e = ((ex-X)*z+960, (ey-Y)*z+540); en = 15.5*sc*z
+    X, Y, z = kam; ex, ey = yer(865., 1006.); e = ((ex-X)*z+960, (ey-Y)*z+540); en = 13.5*sc*z
     if kirp > 0: goz_kapa(K, *e, en, kirp, yon, egil+bas)
     u = yer(807., 853.); return u
+def alevli(K, kam, x, y, t, boy=40., g=1., ruzgar=0., hal=.5, tohum=4):
+    """meşale alevi (ates.mesale) + kendi ışığı: ortası parlar, çevresine sıcak ışık taşar. x,y: ateşin dibi, dünya birimi"""
+    if g <= .02: return
+    F, E = K; X, Y, z = kam; px, py = (x-X)*z+960, (y-Y)*z+540; b = boy*z; x0, x1 = max(0, int((px-b*.9)*S)), min(W, int((px+b*.9)*S)); y0, y1 = max(0, int((py-b*1.7)*S)), min(H, int((py+b*.25)*S)); isik_noktasi(F, px, py-b*.42, b*.62, hal*g, (.10, .36, .90))
+    if x1-x0 < 3 or y1-y0 < 3: return
+    f = F[y0:y1, x0:x1]; e = f.copy(); ates.mesale(K, kam, x, y, t, boy=boy, isik=0., a=min(1., g*1.8), ruzgar=ruzgar, tohum=tohum); m = np.clip(np.abs(f-e).max(2)*9, 0, 1); m = cv2.GaussianBlur(m, (0, 0), max(.5, .02*b*S))[..., None]; v = np.clip(1.15-np.abs((yy[y0:y1, x0:x1]/S-(py-b*.38))/(b*.75)), .25, 1.)[..., None]; f *= 1+m*(.25+.55*v); f += m*v*np.array((.015, .13, .20), f32)
+    isik_noktasi(F, px, py-b*.30, b*.17, .55*g, (.42, .80, 1.))
 def goz_kapa(K, x, y, en, k, yon=1, rot=0., ten=(.86, .85, .90), koyu=(.12, .09, .11)):
     """çizgi yüzde göz kapağı: ten rengi oval, altında kirpik yayı (1080p pikseli)"""
     F, E = K; r = max(1., en*S*.62); X, Y = x*S, y*S; R = int(r*2.4)+3; x0, y0, x1, y1 = max(0, int(X)-R), max(0, int(Y)-R), min(W, int(X)+R), min(H, int(Y)+R)

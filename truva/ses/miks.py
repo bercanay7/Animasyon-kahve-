@@ -21,6 +21,9 @@ def guc(x):
     """K ağırlıklı güç, 50 ms'lik kutular (LUFS değil, doğrusal)"""
     y = kagir(x.astype(np.float64)); p = (y**2).sum(1) if y.ndim == 2 else y**2; h = int(ADIM*SR); n = len(p)//h; return p[:n*h].reshape(n, h).mean(1)
 L_ = lambda p: -.691+10*np.log10(np.maximum(p, 1e-14))
+def entegre(p):
+    """BS.1770 bütünleşik gürlük: 400 ms bloklar, -70 ve göreli -10 eşiği"""
+    b = np.convolve(p, np.ones(8)/8, 'valid')[::2]; b = b[L_(b) > -70]; return float(L_(b[L_(b) > L_(b.mean())-10].mean()))
 def tarak(x, z, D):
     """zamanla açılan süzgeç: z (0..1, 50 ms ızgara) ölçüsünde D(f) dB kısar. 2048'lik pencere, yarı örtüşme"""
     nf, h = 2048, 1024; w = np.sqrt(.5-.5*np.cos(2*np.pi*np.arange(nf)/nf)).astype(f32); f = np.fft.rfftfreq(nf, 1/SR); d = D(f).astype(f32); o = np.zeros_like(x)
@@ -41,31 +44,32 @@ def main():
     for k, a, b in satir: q |= (tt > a-.05) & (tt < b+.05)
     kv = 10**((VO_LUFS-L_(pv[q & sv].mean()))/20); vo *= f32(kv); pv *= kv*kv
     # söz zarfı: 120 ms önce kapanır, 0,55 sn'de açılır; 0,7 sn'den kısa arada açılmaz
-    z = np.zeros(len(tt)); s0 = [(a, b) for k, a, b in satir]; B_ = []
+    S_I = [M.Z.video(M.Z.Z['SAHNE'][q]) for q in 'IJ']; z = np.zeros(len(tt)); s0 = [(a, b) for k, a, b in satir]; B_ = []
     for a, b in s0: (B_ and a-B_[-1][1] < .70) and B_.__setitem__(-1, (B_[-1][0], b)) or B_.append((a, b))
-    for a, b in B_: z = np.maximum(z, np.interp(tt, [a-.22, a-.06, b+.05, b+.60], [0, 1, 1, 0], left=0, right=0))
+    for a, b in B_: z = np.maximum(z, np.interp(tt, [a-.22, a-.06, b+.05, b+.60], [0, 1, 1, 0], left=0, right=0)) if not (S_I[0] < a < S_I[1]) else np.maximum(z, np.interp(tt, [a-.18, a-.05, b+.02, b+.32], [0, 1, 1, 0], left=0, right=0))
     ko = lambda f: np.interp(np.log2(np.maximum(f, 20)), np.log2([20, 150, 320, 700, 3200, 5200, 9000, 24000]), [0, 1., 4.5, 6., 6., 4., 2., 2.]); ya = tarak(ya, z, ko)
     # satır satır düzey: müzik+efekt sözün ALT dB altına
-    py = guc(ya); G = []; g = np.zeros(len(tt))
+    py = guc(ya); G = []; g = np.zeros(len(tt)); yl = {k: L_(py[(tt > a) & (tt < b)].mean()) for k, a, b in satir if ((tt > a) & (tt < b)).any()}; orta = float(np.median([q for q in yl.values() if q > -50]))
     for k, a, b in satir:
-        i = (tt > a) & (tt < b); v = L_(pv[i & sv].mean()) if (i & sv).any() else VO_LUFS; v = np.clip(v, VO_LUFS-3, VO_LUFS+3); y = L_(np.sort(py[i])[len(py[i])//4:].mean()) if i.any() else -99; hd = v-ALT_I.get(k[0], ALT); G.append((k, a, b, float(np.clip(hd-y, -24, 5)) if y > -60 else 0.))
+        i = (tt > a) & (tt < b); v = L_(pv[i & sv].mean()) if (i & sv).any() else VO_LUFS; v = np.clip(v, VO_LUFS-3, VO_LUFS+3); y = L_(np.sort(py[i])[len(py[i])//4:].mean()) if i.any() else -99
+        hd = v-(ALT_I.get(k[0], ALT)-float(np.clip(.25*(yl.get(k, orta)-orta), -1, 1)));                    # bestenin kabarışı bir desibellik payla sürer
+        G.append((k, a, b, float(np.clip(hd-y, -24, 5)) if y > -60 else 0.))
     for j, (k, a, b, d) in enumerate(G): g += np.where((tt > a-.30) & (tt <= b+.30), d, 0)/np.maximum(1, sum(((tt > p-.30) & (tt <= r+.30)).astype(int) for _, p, r, _ in G[max(0, j-1):j+2]))
     ust = VO_LUFS-TAVAN; h = np.ones(8)/8; pk = L_(np.convolve(py, h, 'same')); bos = np.minimum(0, ust-pk); k_ = z*g+(1-z)*bos; w = np.hanning(9); k_ = np.convolve(np.pad(k_, 4, 'edge'), w/w.sum(), 'valid'); ya *= np.interp((np.arange(n)+.5)/SR, tt, 10**(k_/20)).astype(f32)[:, None]
     kd = 10**((VO_LUFS-DEMIR_ALT-M.DEMIR_G)/20); dm *= f32(kd); mix = ya+dm+vo[:, None]*f32(.70711)
     # son düzey: sabit kazanç + sınırlayıcı (loudnorm yok: sessizliği kaldırmasın)
-    f = f'{M.CIK}/ana.wav'; k = 0.; hedef = HEDEF
-    if tam < .8: print('UYARI anlatım eksik', round(tam, 2)); hedef = None
+    f = f'{M.CIK}/ana.wav'; k = HEDEF-entegre(guc(mix))+.08 if tam >= .8 else HEDEF-VO_LUFS
+    if tam < .8: print('UYARI anlatım eksik', round(tam, 2), '- düzey anlatımdan hesaplandı')
     for _ in range(3):
         ff(mix*f32(10**(k/20)), f'aresample=192000,alimiter=limit={10**((TEPE-.25)/20):.4f}:attack=3:release=70:level=false,aresample={SR}', f); I, P, R = ebur(f)
-        if hedef is None: k = HEDEF-VO_LUFS; hedef = I; continue
-        if abs(I-hedef) < .1: break
-        k += hedef-I
+        if tam < .8 or abs(I-HEDEF) <= .1: break
+        k += HEDEF-I
     # ölçüm
-    py, pd, o = guc(ya), guc(dm), []; o.append(f'ana.wav  {n/SR:.3f} sn  {I:.1f} LUFS  tepe {P:.1f} dBTP  LRA {R:.1f}  (son kazanç {k:+.1f} dB, söz {VO_LUFS:.0f})'); o.append('bölüm  söz    altındaki müzik+efekt  fark   en yakın satır     boşlukta müzik (ort / tepe)')
+    py, pd, o = guc(ya), guc(dm), []; o.append(f'ana.wav  {n/SR:.3f} sn  {I:.1f} LUFS  tepe {P:.1f} dBTP  LRA {R:.1f}  (son kazanç {k:+.1f} dB, söz {VO_LUFS:.0f})'); o.append('bölüm  söz    altındaki müzik+efekt  fark   en yakın satır     boşlukta müzik (ort / tepe)   telefonda (450 Hz üstü): fark, boşluk tepesi'); tfn = lambda x: guc(yuk(x.astype(np.float64), 450, n=4)); pvt, pyt = tfn(vo), tfn(ya)
     for h_ in 'ABCDEFGHIJKLMN':
         S = [q for q in satir if q[0][0] == h_]; ic = np.zeros(len(tt), bool); F = []
         for k2, a, b in S: i = (tt > a) & (tt < b); ic |= i; F.append((L_(pv[i & sv].mean())-L_(py[i].mean()), k2))
-        t1 = M.Z.video(M.Z.Z['SAHNE'][h_]); H = [q for q in 'ABCDEFGHIJKLMN' if q > h_]; t2 = M.Z.video(M.Z.Z['SAHNE'][H[0]]) if H else n/SR; bo = (tt > t1) & (tt < t2) & ~ic; kp = np.convolve(py, np.ones(8)/8, 'same'); o.append(f'{h_}     {L_(pv[ic & sv].mean()):6.1f}  {L_(py[ic].mean()):8.1f}             {L_(pv[ic & sv].mean())-L_(py[ic].mean()):5.1f}   {min(F)[1]} {min(F)[0]:5.1f}       {L_(py[bo].mean()):6.1f} / {L_(kp[bo].max()):6.1f}')
+        t1 = M.Z.video(M.Z.Z['SAHNE'][h_]); H = [q for q in 'ABCDEFGHIJKLMN' if q > h_]; t2 = M.Z.video(M.Z.Z['SAHNE'][H[0]]) if H else n/SR; bo = (tt > t1) & (tt < t2) & ~ic; kp = np.convolve(py, np.ones(8)/8, 'same'); o.append(f'{h_}     {L_(pv[ic & sv].mean()):6.1f}  {L_(py[ic].mean()):8.1f}             {L_(pv[ic & sv].mean())-L_(py[ic].mean()):5.1f}   {min(F)[1]} {min(F)[0]:5.1f}       {L_(py[bo].mean()):6.1f} / {L_(kp[bo].max()):6.1f}                {L_(pvt[ic & sv].mean())-L_(pyt[ic].mean()):5.1f}   {L_(np.convolve(pyt, np.ones(8)/8, "same")[bo].max()):6.1f}')
     kp = np.convolve(py, np.ones(8)/8, 'same'); W = sorted((L_(pv[(tt > a) & (tt < b) & sv].mean())-L_(kp[(tt > a+.1) & (tt < b-.1) & sv].max()), k2) for k2, a, b in satir if ((tt > a+.1) & (tt < b-.1) & sv).any()); o.append('söz sırasında en yüksek 0,4 sn (söz - müzik, en kötü on satır): '+'  '.join(f'{k2} {d:.0f}' for d, k2 in W[:10]))
     o.append('demir (video sn): demir / o andaki müzik+efekt (0,3 sn)'); o.append('  '.join(f"{v:.2f}: {L_(pd[(tt > v) & (tt < v+.3)].mean()):.1f}/{L_(py[(tt > v) & (tt < v+.3)].mean()):.0f}" for v in M.DEM))
     o.append('donma: demirden önceki sessizlik (dB, tepe örnek)'); o.append('  '.join(f'{i+1}: {20*np.log10(np.abs(mix[int((v+.006)*SR):int((v+d-.004)*SR)]).max()+1e-9):.0f}' for i, (v, d) in enumerate(zip(M.DV, M.DO)))); m3 = mix[int((M.Z.video(M.A("M06$"))+.35)*SR):int((M.Z.video(M.A("M07"))-.15)*SR)]; o.append(f'M06 sorusundan sonra: {20*np.log10(np.sqrt((m3**2).mean())+1e-9):.0f} dB RMS   ·   geri sarma {L_(py[(tt > M.Z.video(M.AN["M_geri_baslar"])) & (tt < M.Z.video(M.AN["M_geri_biter"]))].mean()):.0f} LUFS')
