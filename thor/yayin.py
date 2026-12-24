@@ -54,6 +54,7 @@ Lisans: creativecommons.org/licenses/by/4.0. Bütün görüntüler kesilip deği
 Müzik bu film için yazıldı. Metal ve tahta vuruşları rubberduck'ın kayıtları (OpenGameArt, CC0); öteki efektler kodla ya da kanalın eski kayıtlarından. Anlatım: yapay zekâ sesi (ElevenLabs).
 
 Notlar
+Loki tanrıların arasında yaşar, soyu devlerden gelir; işini lafla çözer. Heimdall tanrıların kapısını bekler, elindeki borudur.
 Yazılan sayfalarda görünen dizeler şiirin 17. ve 32. kıtalarından; imlası bugünkü yayınlardaki gibi. Sayfanın kendisi canlandırma.
 Örtüler aslında başka hikâyeler anlatıyor: Herodes'in şöleni ile beş akıllı, beş akılsız kız. Onları bu şiire biz uyarladık.
 Gelinliği kuşanmasını Freyja'ya kimin söylediğini şiir açıkça yazmaz; sözün gidişinden Thor diye okuduk.

@@ -177,8 +177,8 @@ def C4(t, a, b):
     """soluk: salon sarsılır, kolye dağılır"""
     s1 = S('C04', 'soludu')-.05; s2 = S('C04', 'sarsıldı')-.1; kp = S('C04', 'koptu')-.05; T = Tuval(); freyjaev(T); A_ = T.a; ic = ss(sg(t, a, s1)); sis = 1+.05*ic*(t < s1)+.08*yay(t, s1, 2, 3); q = sg(t, s1, s1+.3)*(1-sg(t, b-.6, b)); tt = 14*q*math.sin(t*47)
     if q > 0: X = np.arange(960)[None].repeat(540, 0).astype(f32); Y = np.arange(540)[:, None].repeat(960, 1).astype(f32); A_ = cv2.remap(A_, X+np.sin(Y/38+t*31)*9*q, Y+np.sin(X/52+t*27)*7*q, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT)
-    sX = lambda x: 960+tt+(x-960)*sis; sY = lambda y: 3110+(y-3110)*sis; K_ = Tuval(); K_.a = A_; K_.dolu([(sX(720), sY(640)), (sX(610), sY(690)), (sX(540), sY(800)), (sX(500), 1110), (sX(800), 1110)], R('41666F'), KAH, 12); A_ = K_.a; Xx = np.arange(960)[None].repeat(540, 0)*2; Yy = np.arange(540)[:, None].repeat(960, 1)*2      # kaldırdığı el burada selam gibi okunuyordu: kol kesilir, omuz çizilir
-    oyuncu(A_, 'freyja', 960+tt, 3110, 3150*sis, kirp=kirpma(t), bas=.04*math.sin(t*33)*q+.05*ic*(t < s1), maske=~((Xx < sX(648)) & (Yy > sY(560)))); N = 13; cx, cy = 995+tt, 1000
+    sX = lambda x: 960+tt+(x-960)*sis; sY = lambda y: 3045+(y-3110)*sis; K_ = Tuval(); K_.a = A_; K_.dolu([(sX(720), sY(640)), (sX(610), sY(690)), (sX(540), sY(800)), (sX(500), 1110), (sX(800), 1110)], R('41666F'), KAH, 12); A_ = K_.a; Xx = np.arange(960)[None].repeat(540, 0)*2; Yy = np.arange(540)[:, None].repeat(960, 1)*2      # kaldırdığı el burada selam gibi okunuyordu: kol kesilir, omuz çizilir
+    oyuncu(A_, 'freyja', 960+tt, 3045, 3150*sis, kirp=kirpma(t), bas=.04*math.sin(t*33)*q+.05*ic*(t < s1), maske=~((Xx < sX(648)) & (Yy > sY(560)) | (Xx < sX(560)) & (Yy > sY(300)))); N = 13; cx, cy = 995+tt, 935
     def on(T):
         for s in (1, -1): T.dolu([(sX(936+s*22), sY(436)), (sX(936+s*30), sY(404)), (sX(936+s*128), sY(362)), (sX(936+s*132), sY(388))], R('9A6426'), KAH, 7)
         for i in range(N):
