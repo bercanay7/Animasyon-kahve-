@@ -176,8 +176,9 @@ EL = (497, 536)                                       # iki kardeşin tutuşan e
 def kam_k(t):
     y = [(tKIY-.05, (520, 560, 4.3)), (tCOC-.02, (512, 558, 4.6), io), (tDOL, (496, 546, 5.7), git), (tLAO-.10, (496, 545, 6.0), io), (tLAO+.26, (276, 474, 3.48), git), (tKOS+.02, (276, 474, 3.52), io), (tKOS+.45, (488, 540, 4.3), git), (tDO2, (484, 541, 5.0), io), (tDO2+.60, (EL[0], EL[1], 9.3), git), (tHER, (EL[0], EL[1], 10.8), io)]
     return sigdir(sal(yol(t, y), t, 2.6, 21, [(tKOS+.44, 9.), (tDO2+.1, 7.)]))
-YOL0 = np.vstack([[(372, 470), (398, 506), (410, 562), (402, 620), (426, 650)], V.sarma((464, 640), (463, 548), r=33, tur=2., faz=math.pi-.15, r2=28, n=70)[0], [(428, 538), (416, 536), (405, 544)]]); DER0 = np.r_[np.full(5, .3), V.sarma((464, 640), (463, 548), r=33, tur=2., faz=math.pi-.15, r2=28, n=70)[1], np.full(3, .3)]
-YOL1 = np.vstack([[(424, 474), (474, 500), (556, 516), (600, 560), (602, 618), (574, 644)], V.sarma((535, 638), (534, 474), r=39, tur=-2., faz=.15, r2=31, n=70)[0], [(570, 462), (582, 457), (594, 464)]]); DER1 = np.r_[-.4, -.4, -.4, .2, .3, .3, V.sarma((535, 638), (534, 474), r=39, tur=-2., faz=.15, r2=31, n=70)[1], np.full(3, .3)]
+YOL0 = np.vstack([[(372, 470), (398, 506), (410, 562), (402, 620), (426, 650)], V.sarma((464, 640), (463, 548), r=33, tur=2., faz=math.pi-.15, egim=.61, r2=28, n=90)[0], [(428, 538), (416, 536), (405, 544)]]); DER0 = np.r_[np.full(5, .3), V.sarma((464, 640), (463, 548), r=33, tur=2., faz=math.pi-.15, egim=.61, r2=28, n=90)[1], np.full(3, .3)]
+YOL1 = np.vstack([[(424, 474), (474, 500), (556, 516), (600, 560), (602, 618), (574, 644)], V.sarma((535, 638), (534, 474), r=39, tur=-2., faz=.15, egim=.61, r2=31, n=90)[0], [(570, 462), (582, 457), (594, 464)]]); DER1 = np.r_[-.4, -.4, -.4, .2, .3, .3, V.sarma((535, 638), (534, 474), r=39, tur=-2., faz=.15, egim=.61, r2=31, n=90)[1], np.full(3, .3)]
+KBAS = (452, 497)                                     # küçük oğlun başının ortası
 SAP = (232, 456)                                      # şapkanın durduğu yer: sunağın üstü
 def kiyi(t):
     k = kam_k(t); K = levha(AD).ciz(k); F, E = K; ates(K, k, t, .95); sik = float(sg(t, tDOL, tSUS+1.2)); tit = .6*math.sin(t*21)*float(sg(t, tDOL, tDOL+.4)); Q = []
@@ -186,8 +187,10 @@ def kiyi(t):
     g = kis((t-tKOS)/.52); hzr = O.zarf(t, tLAO+.10, .12, .10, .16); bx = BABA[0]+(368-BABA[0])*float(cik(g))-11*hzr; ad_ = math.sin(g*math.pi*3.2); varis = float(sg(t, tKOS+.42, tONA+.10)); kos = float(sg(t, tKOS-.02, tKOS+.10))*(1-varis); pr = None
     if t > tLAO-.12: pr = baba(K, k, t, bx, BABA[1]-2*varis, egil=.02+.17*kos-.10*hzr+.05*varis, rot=.05*kos, zip_=11*abs(ad_)*kos, etek=1.2*kos*(1+.3*math.sin(t*22)), golge=.5, kel=t > tKOS+.04, bas_rot=.08*varis)[3]
     for P, kw, en in Q: V.yilan(K, P, k, t, en, hangi='arka', ton=(.60, .60, .66), **kw)
-    e2 = (EL[0]+tit, EL[1]+1.5*math.sin(t*6)*(1-sik)); ogul(K, 'sH_ogul', k, t, BUY[0]+tit, BUY[1], BUY[2], bas_ayna=True, egil=-.04+.02*math.sin(t*9)*sik, bas_rot=.05*math.sin(t*3), elh=(e2[0]+3, e2[1]-1), sag=-.12+.10*math.sin(t*7), golge=.45); ogul(K, 'x_kisi_01', k, t, KUC[0]+tit, KUC[1], KUC[2], ayna=True, egil=.05+.02*math.sin(t*9+1)*sik, bas_rot=-.06+.05*math.sin(t*3+1), elh=(e2[0]-3, e2[1]+1), sag=.10+.10*math.sin(t*7.7+1), golge=.45)
+    e2 = (EL[0]+tit, EL[1]+1.5*math.sin(t*6)*(1-sik)); ogul(K, 'sH_ogul', k, t, BUY[0]+tit, BUY[1], BUY[2], bas_ayna=True, egil=-.04+.02*math.sin(t*9)*sik, bas_rot=.05*math.sin(t*3), elh=(e2[0]+3, e2[1]-1), sag=-.12+.10*math.sin(t*7), golge=.45); kucuk = lambda **e: ogul(K, 'x_kisi_01', k, t, KUC[0]+tit, KUC[1], KUC[2], ayna=True, egil=.05+.02*math.sin(t*9+1)*sik, bas_rot=-.06+.05*math.sin(t*3+1), elh=(e2[0]-3, e2[1]+1), sag=.10+.10*math.sin(t*7.7+1), **e); kucuk(golge=.45)
     if pr is not None: kol(K, k, pr, aci=kf(t, [(tLAO, .05), (tLAO+.2, .45), (tKOS+.2, .25)]), hedef=(EL[0]-1, EL[1]-3), w=float(sg(t, tKOS+.22, tKOS+.56)), golge=.5)
+    if pr is not None:                                # babanın yeni küçüğün yüzünü örtmesin: figürün yalnız başı yeniden, yenin önüne
+        cx, cy = (KBAS[0]+tit-k[0])*k[2]*S+W/2, (KBAS[1]-k[1])*k[2]*S+H/2; q = np.sqrt(((xx-cx)/(17*k[2]*S))**2+((yy-cy)/(20*k[2]*S))**2); kucuk(golge=0., maske=np.clip((1-q)*17*k[2]*S*.5+.5, 0, 1).astype(f32))
     for P, kw, en in Q: V.yilan(K, P, k, t, en, hangi='on', **kw)
     if t > tLAO-.02: u = kis((t-tLAO)/.30); v = kis((t-tLAO-.30)/.24); koy(K, 'sH_kap', 178+4*u+9*v, 434+(SY-1-434)*u*u-9*math.sin(math.pi*v), k, sc=.72, rot=2.0*u-.10*math.sin(v*9)*(1-v), golge=.4)      # kâse düşer
     if t > tKOS+.04: u = kis((t-tKOS-.04)/.62); koy(K, 'sH_sapka', 118+(SAP[0]-118)*u, 404+(SAP[1]-404)*u-4*70*u*(1-u), k, sc=.30, rot=-6.28*u-.10, ayna=True, golge=.35)      # şapka sunağa konar
