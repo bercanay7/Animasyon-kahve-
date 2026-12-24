@@ -25,7 +25,7 @@ class Kumas:
         s.satir, s.ix = (j-j.min()).astype(np.int32), x2.astype(f32); s.atki = r.random(int(j.max()-j.min())+3).astype(f32)      # sökülme: satır numarası, yatay yer
         kv2 = np.abs(v-.18*np.sin(x2/260+j*2.1))*2; tel = np.clip(1-(kv2/.62)**2, 0, 1); s.cozgu = ((.15+.85*tel**.7*(.84+.16*np.sin(x2*.8+v*6)))*(tel > 0)*(.72+.42*r.random(int(j.max()-j.min())+3)[(j-j.min()).astype(int)])).astype(f32)
         k = gurultu(h, w, 420, tohum+11)*.65+gurultu(h, w, 150, tohum+12)*.35; k = cv2.GaussianBlur(k, (0, 0), 14); ky, kx = np.gradient(k); s.dalga = np.clip(1+(-kx*.7-ky*1.0)*34, .72, 1.22).astype(f32)
-    def doku(s, im, ortu=None, dalga=1., yas=.0, sok=None):
+    def doku(s, im, ortu=None, dalga=1., yas=.0, sok=None, cozuk=None):
         """ortu: (renk BGR, saydamsızlık 0..1) üstteki seyrek keten; yas: 0..1 solukluk"""
         h, w = im.shape[:2]; X, Y = s.mx*(w/s.w), s.my*(h/s.h); r = cv2.remap(im, X, Y, cv2.INTER_NEAREST)
         if ortu is not None: o_, al = ortu; al = cv2.remap(al, X, Y, cv2.INTER_NEAREST); r = np.where((al > s.esik)[..., None], cv2.remap(o_, X, Y, cv2.INTER_NEAREST), r)
@@ -34,7 +34,10 @@ class Kumas:
         o += (s.kiv*.05)[..., None]*np.array([.80, .92, 1.], f32)*(1-r)                  # yün tüyünün ılık parlaması
         if sok is not None:                                                            # sok: her satırda ilmeklerin söküldüğü x sınırı (px); sağı çıplak çözgü teli
             m = s.ix > sok[np.minimum(s.satir, len(sok)-1)]; o = np.where(m[..., None], s.cozgu[..., None]*np.array([.42, .55, .64], f32)*.80+np.array([.030, .035, .050], f32), o)
+        if cozuk is not None:                                                          # cozuk: 0..1 harita; ilmekler satır satır düşer, altında çözgü kalır
+            c = cv2.remap(cozuk, X, Y, cv2.INTER_LINEAR); m = c > .12+.76*(s.atki[np.minimum(s.satir, len(s.atki)-1)]*.7+s.R*.3); o = np.where(m[..., None], s.tel(), o)
         return np.clip(o, 0, 1).astype(f32)
+    def tel(s): return s.cozgu[..., None]*np.array([.42, .55, .64], f32)*.80+np.array([.030, .035, .050], f32)
 if __name__ == '__main__':
     import sys, time
     T = '/tmp/claude-0/s/168265060195/scratchpad/thor/tam/'; a = cv2.imread(T+'OK-08318.jpg').astype(f32)/255; H, W = a.shape[:2]; O = []

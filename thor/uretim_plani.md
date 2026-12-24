@@ -17,3 +17,4 @@
 - 25 Aralık: açılış pilotu (34 sn, geçici robot ses) kullanıcıya gönderildi. Zayıf: damat düştükten sonra sahne uzun (15,2-16,6), sesin tamamı geçici.
 - 24 Aralık gece: kullanıcı kalan bütün kararları ve bu filmin kredisini bıraktı. Sınır (kendi koyduğum): tek seslendirme turu, ikişer çekim, Truva ölçüsü (~6.000 kredi); metin olgu denetiminden geçmeden ses yok.
 - Kör denetmenler (altı kişi, 19 eski açılışın kareleriyle karışık): ağırlık = 19 videoda sıra ilişkisi (eksi ise 0); düşüş yeri 11 gerçek eğriyle puanlanır; ortalamayı yenemezlerse sayılar atılır. Kural sonuçtan önce yazıldı.
+- 25 Aralık: bağımsız olgu denetimi 3 engel buldu (D07 yasa cümlesi, I03, I05). Sondaki "söyleyecek kimse kalmamıştı" yanlıştı: Loki salonda sağ, tanrıların hepsi Thor'u gelinlikle görmüştü. Yeni son: "Thor eve dönünce tanrılar ona ne dedi, şiir onu da yazmaz." Eklenen: Freyja'nın pelerini seve seve vermesi (kıta 4), çünkü az sonra bedel ondan isteniyor.

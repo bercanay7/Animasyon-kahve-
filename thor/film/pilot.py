@@ -2,6 +2,14 @@
 import sys, os, json, math, subprocess; from cizim import *; import gelin as G, metal, dokuma
 V = '/tmp/claude-0/s/168265060195/scratchpad/thor'; Z = json.load(open(V+'/pilot/zaman.json')); D = Z['D']; Z = Z['Z']; FPS = 30
 TAC, CEK = [cv2.imread(f'{V}/metal/{a}.png', -1) for a in ('tac', 'cekic')]; SALON = cv2.imread(V+'/film/z2.png').astype(f32)/255*1.10
+def duvar_temiz(a):
+    """duvardaki kancalı köşeli motifler küçük boyda gamalı haça benziyor: duvar rengiyle kapanır, yerine baklava gelir"""
+    for p, bk in (([(820, 60), (872, 60), (872, 114), (820, 114)], [(846, 88)]), ([(774, 126), (872, 126), (872, 156), (840, 163), (830, 182), (774, 182)], [(800, 152), (850, 140)]), ([(544, 164), (597, 164), (597, 208), (544, 208)], [(570, 188)])):
+        m = np.zeros(a.shape[:2], np.uint8); cv2.fillPoly(m, [np.array(p)], 1); q = a[m > 0]; k = q[(q[:, 2] > q[:, 1]*1.9) & (q[:, 2] > .4)]; r = np.median(k, 0); n = (cv2.GaussianBlur(np.random.default_rng(5).random(a.shape[:2], f32), (0, 0), 6)-.5)*.9
+        a = np.where((m > 0)[..., None], r*(1+n[..., None]), a).astype(f32)
+        for x, y in bk: cv2.fillPoly(a, [np.array([(x, y-9), (x+8, y), (x, y+9), (x-8, y)])], tuple(float(v) for v in R('C08A6A')))
+    return a
+SALON = duvar_temiz(SALON)
 K1, K2 = None, None
 def kumas(i): 
     global K1, K2
