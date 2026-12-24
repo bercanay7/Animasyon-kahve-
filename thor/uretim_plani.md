@@ -9,4 +9,8 @@
 ## Kararlar
 - 24 Aralık: konu seçildi (kullanıcı). Bu aşamada kredi yok.
 - 24 Aralık: araştırma bitti, 85 iddianın 76'sı doğrulandı, kalanlar düzeltildi (`KAYNAK_DOSYASI.md`). Yeni omurga: Thor gelinliği önce Freyja'ya giydirmek istiyor (kıta 12), aynı keten kendisine dönüyor.
-- Görsel dünya önerisi: dokuma düğün örtüsü, içinde tek gerçek metal takılar ve çekiç. Kullanıcıya soruldu.
+- Görsel dünya önerisi: dokuma düğün örtüsü, içinde tek gerçek metal takılar ve çekiç. Kullanıcı onayladı.
+- 24 Aralık gece: kullanıcı dokuma dünyasını onayladı ("Evet lütfen"). Motor `film/dokuma.py`: kumaş ekranda durur, resim ilmeklerin renk değiştirmesiyle hareket eder; her resim (gerçek örtü ya da çizim) aynı ipliğe düşer. Metal (`film/metal.py`) yünün üstünde gerçek fotoğraf kalır.
+- Sofra sahnesi OK-01707'nin şölen bölümü; ortadaki kral damat Thrym oldu (yüzü çizgiyle belirginleştirildi, bacakları çizildi).
+- Kefiye okuması: düz beyaz başörtü + sakal, sonra kırmızı zeminde seyrek beyaz ağ. Çözüm: gümüş taç, ten ayrı renk, yan duvak sık ve çiçekli.
+- Senaryo v1 yaklaşık 500 sözcük: 5-6 dakika eder. Uzatmak için doldurma yok; pilottan sonra bakılır.
