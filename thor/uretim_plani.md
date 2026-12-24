@@ -15,3 +15,5 @@
 - Kefiye okuması: düz beyaz başörtü + sakal, sonra kırmızı zeminde seyrek beyaz ağ. Çözüm: gümüş taç, ten ayrı renk, yan duvak sık ve çiçekli.
 - Senaryo v1 yaklaşık 500 sözcük: 5-6 dakika eder. Uzatmak için doldurma yok; pilottan sonra bakılır.
 - 25 Aralık: açılış pilotu (34 sn, geçici robot ses) kullanıcıya gönderildi. Zayıf: damat düştükten sonra sahne uzun (15,2-16,6), sesin tamamı geçici.
+- 24 Aralık gece: kullanıcı kalan bütün kararları ve bu filmin kredisini bıraktı. Sınır (kendi koyduğum): tek seslendirme turu, ikişer çekim, Truva ölçüsü (~6.000 kredi); metin olgu denetiminden geçmeden ses yok.
+- Kör denetmenler (altı kişi, 19 eski açılışın kareleriyle karışık): ağırlık = 19 videoda sıra ilişkisi (eksi ise 0); düşüş yeri 11 gerçek eğriyle puanlanır; ortalamayı yenemezlerse sayılar atılır. Kural sonuçtan önce yazıldı.
