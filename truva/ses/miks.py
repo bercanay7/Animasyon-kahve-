@@ -13,6 +13,8 @@ ALT_EN, VURUS_ALT = 16., 8.5                            # vuruşlar sayılınca 
 TAVAN = 5.                                               # boşlukta müzik sözden en az bu kadar altta kalır
 DEMIR_ALT, VO_LUFS, HEDEF, TEPE = 4., -15., -14., -1.5
 KAYIT_ALT, KAYIT_LIR = 1., -1.                          # kayıtlar anlatıcının kaç dB altında; altlarındaki lirin filmdeki düzeyine eki (dB)
+KISI = dict(L=('acik', -7.), K=('acik', -7.5), P=('acik', -13.))      # anlatıcı dışında konuşanlar o yerde duruyor: (mekân, yankı dB). İki kör dinleme de bağırışları "stüdyo mikrofonu gibi kuru" buldu
+KIM = {q['id']: q['kim'] for q in __import__('json').load(open(f'{KOK}/../senaryo.json'))}
 SOZ_KAZANC = {'A01': 4., 'E04': 6., 'N01': 2.5, 'G08': 2.5, 'F12': 1.5, 'K06': 2., 'E06': 1.5, 'L02': 1.5, 'F02': 1.5}      # ortancadan 4 dB'den çok kısık sözler (fısıltı, tek sözcük): telefonda kaybolmasın
 VZ = 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1.2:g=1.8,acompressor=threshold=-22dB:ratio=2.6:attack=8:release=160:makeup=2,deesser=i=0.25'
 def ff(giris, af, cik=None, kanal=2):
@@ -106,7 +108,13 @@ def main():
         i, j = int(a*SR), int(b*SR); lir = ca[j:j+len(x)].mean(1)/f32(.70711)*uclar(np.ones(len(x)), .03, .03); y, ref = kayit_rengi(x*f32(kv)+lir*10**(KAYIT_LIR/20), ref); p = kagir(y); p = (p**2).sum(1); h_ = int(.05*SR); p = p[:len(p)//h_*h_].reshape(-1, h_).mean(1); g_ = 10**((VO_LUFS-KAYIT_ALT-L_(p[p > p.max()*.02].mean()))/20)
         y = y[:int((b_-a_+.45)*SR)]; y = uclar(y*g_, .002, .06); kz[i:i+len(y)] += y[:n-i].astype(f32); KO.append((a_, b_, L_((kagir(x*f32(kv))**2).mean()) if len(x) else -99, L_((kagir(lir)**2).mean())))
     ya = ca+ef_; del ca, ef_
-    kd = 10**((VO_LUFS-DEMIR_ALT-M.DEMIR_G)/20)/float(open(f'{M.CIK}/kazanc.txt').read()); dm *= f32(kd); mix = ya+dm+vo[:, None]*f32(.70711)+kz
+    # Laokoon, Priamos ve Kassandra'nın sesi: üst parlaklık biraz iner, bulundukları açıklıktan yansıma gelir; donmada kuyruk da aynı örnekte kesilir
+    yk = np.zeros((n, 2), f32)
+    for k, c in M.Z.C.items():
+        if KIM.get(k) not in KISI: continue
+        mek, dal = KISI[KIM[k]]; i, j = int((M.Z.video(c['s'])-.05)*SR), int((M.Z.video(c['e'])+.12)*SR); x = vo[i:j].astype(np.float64); y = x-.26*yuk(x[:, None], 4800, n=1)[:, 0]; vo[i:j] = y; y = uclar(y, .01, .05); w_ = yankila(y, mek, dal); w_[:len(y)] -= y[:, None]*.7071; w_ = w_[:n-i]; yk[i:i+len(w_)] += w_.astype(f32)
+    for v, s_ in zip(M.DV, M.SD): sustur(yk, v, v+s_)
+    kd = 10**((VO_LUFS-DEMIR_ALT-M.DEMIR_G)/20)/float(open(f'{M.CIK}/kazanc.txt').read()); dm *= f32(kd); mix = ya+dm+vo[:, None]*f32(.70711)+kz+yk
     # son düzey: sabit kazanç + sınırlayıcı (loudnorm yok: sessizliği kaldırmasın)
     f = f'{M.CIK}/ana.wav'; k = HEDEF-entegre(guc(mix))+.08 if tam >= .8 else HEDEF-VO_LUFS
     if tam < .8: print('UYARI anlatım eksik', round(tam, 2), '- düzey anlatımdan hesaplandı')

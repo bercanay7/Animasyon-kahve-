@@ -855,7 +855,7 @@ def yangin_nefesi(B):
     """N02'nin ardı: tek müzik soluğu. Pes viollerde çocukların cümlesinin sonu (fa# mi do#); "re"nin düşeceği yerde kule çöker, altında yalnız boş beşli kalır"""
     k = AN['N02_kule_vurur']; T = m(k); H = Harita((4, T-1.60), (8, T)); Q = {'salon': -7, 'oda': -11}; yay_ezgi(B, ezgi('K', 4, 8, -12), H, -10, 'pes', -.1, Q, kisi=3, vib=8, kabar=.5, parlak=.7, birak=.10); konsort(B, [(float(H(4))-.1, 'G1 D2 B2 D3'), (float(H(6)), 'F#1 C#2 A#2 E3'), (T, None)], -13.5, 2, Q, birak=.12, kabar=.4)
     for n, g in (('B1', -9), ('F#2', -9.5), ('B2', -10.5), ('F#3', -12)): dem(B, n, T+.12, m('N03')-.15, g, Q, atak=.85, birak=1.1, kabar=.5, parlak=.6, vib=9)
-    ses(B, kule_coker(B.rn(), k-AN['N02_kule']), AN['N02_kule'], -3.5, .12, {'salon': -10}); ef(B, 'mesale', k+.20, -10, .1, 0, 1.8, .06, .8, yan={'salon': -9})
+    ses(B, kule_coker(B.rn(), k-AN['N02_kule']), AN['N02_kule'], -6., .12, {'salon': -10}); ef(B, 'mesale', k+.20, -12, .1, 0, 1.8, .06, .8, yan={'salon': -9})
 @bolum('N', 'N01', DUR)
 def b_N(B):
     """müziksiz (yalnız yangında tek soluk): olan bitenin sesi. Sürgüden sonra, bitiş ekranında tek lir: ezgi do#'te kalır"""
@@ -924,10 +924,23 @@ def sar(m_, T, v0, v1, tavan=4., tane=.24, duz=.8):
         if len(q) < 64: continue
         q = alc(q, 20500/hz_, n=4) if hz_ > 1.15 else q; J = np.clip(q0-i0, 0, len(q)-1.001); ii = J.astype(int); f = (J-ii)[:, None]; y = q[ii]*(1-f)+q[ii+1]*f; y = y*min(8., .055/(np.sqrt((y**2).mean())+1e-5))**duz*pen[:, None]; b = max(0, L//2-c); o[c-L//2+b:c-L//2+L] += y[b:]
     return uclar(np.tanh(alc(o[:n], 8000, n=1)*4)/4, .006, .012)
+@functools.lru_cache(None)
+def _tik():
+    """çarkın dişleri: gerçek tahta vuruşları (CC0, surgu_yap.py ile aynı paket), kısa ve kuru"""
+    import demir3 as D3
+    L = []
+    for ad, p in (('wood_hit_05', 1.15), ('wood_hit_07', 1.0), ('wood_hit_02', 1.25), ('wood_hit_09', 1.1)): x = D3.hiz(D3.ornek(ad), p)[:int(.075*SR)]; x = x*np.exp(-np.arange(len(x))/(.018*SR)); L.append(x/np.abs(x).max())
+    return L
+def cark(m_, T, v0, v1, adet, tavan=1.55, tane=.16, tohum=5):
+    """geri sarma: filmin kendi sesi tersten ama perdesi incelmeden (tavan), üstünde dişleri hızlanıp yavaşlayan tahta çark ve altında rüzgârı. Eski hâli (yalnız hızlı sarılan ses) kör dinlemede "çizgi film" okundu"""
+    r = np.random.default_rng(tohum); x0 = sar(m_, T, v0, v1); n = len(x0); x = alc(yuk(sar(m_, T, v0, v1, tavan, tane), 130, n=1), 3600, n=2); w = np.sin(np.pi*(np.arange(n)+.5)/n)**.8; q = np.cumsum(np.exp(2.1*w)); q /= q[-1]; y = np.zeros((n+int(.08*SR), 2))
+    for k in range(adet):
+        i = int(np.searchsorted(q, (k+.5)/adet)); s = _tik()[k % 4]*r.uniform(.6, 1.)*(.55+.45*w[min(i, n-1)]); b = r.uniform(-.35, .35); y[i:i+len(s)] += (s[:, None]*np.array((np.cos((b+1)*np.pi/4), np.sin((b+1)*np.pi/4))))[:len(y)-i]
+    g = r.standard_normal(n); ru = bant(g, 180, 1500, n=1)*w**1.5; e_ = lambda a: np.sqrt((a**2).mean())+1e-9; hed = e_(x0); o = x/e_(x)*hed*.62+y[:n]/e_(y[:n])*hed*.62+np.stack([ru, np.roll(ru, 211)], 1)/e_(ru)*hed*.42; return uclar(o, .006, .02)
 def geri_sar(m_):
     """"Bu video dört kez durdu": film baştaki donmaya kadar geri sarılır; 2., 3. ve 4. tekrar çalmadan önce o parça kısacık geri sarılır (s_M: tGERI) -> [(video sn, ses)]"""
-    t0 = Z.video(AN['M_geri_baslar']); R = list(Z.Z['TEKRAR'].values()); L = [(t0, sar(m_, Z.video(AN['M_geri_biter'])-t0-.04, t0-.45, DV[0]-.25))]
-    return L+[(Z.video(q['s'])-.30, sar(m_, .28, v-.01, v-(q['e']-q['s']), 4., .11)*.8) for q, v in list(zip(R, DV))[1:]]
+    t0 = Z.video(AN['M_geri_baslar']); R = list(Z.Z['TEKRAR'].values()); L = [(t0, cark(m_, Z.video(AN['M_geri_biter'])-t0-.04, t0-.45, DV[0]-.25, 34))]
+    return L+[(Z.video(q['s'])-.30, cark(m_, .28, v-.01, v-(q['e']-q['s']), 5, 1.8, .11, 6)*.8) for q, v in list(zip(R, DV))[1:]]
 SAR_ = .50                                               # kayıtlardan önceki kısa geri sarma
 def gergin_ip(r, f=233.):
     """gerilmiş ince ip parmakla bir kez çekilir: kısa, kuru; perdesi belli belirsiz. tepe 1"""
