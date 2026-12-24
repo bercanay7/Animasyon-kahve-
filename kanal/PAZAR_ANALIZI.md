@@ -8,7 +8,9 @@
 Kanal bu hafta büyüdü mü, neden, ve gelecek hafta neyi **bir tane** değiştirelim? Tablo bunun kanıtıdır, kendisi sonuç değildir.
 
 ## Veri
-Veriyi **kullanıcı getirir** (23 Aralık: "Ben getiririm sana veriyi"). Windsor'a ve hesap bağlamaya dönülmez. Pazar sabahı veri sohbette yoksa tek kısa mesajla şu ekranlar istenir, gelince analiz yapılır:
+Video ölçümlerinin tek kaynağı **[VIDEO_OLCUM_TAKIBI.md](VIDEO_OLCUM_TAKIBI.md)** (kullanıcı, 24 Aralık: "oradaki veriler güncel, son sürüm, oradan ölçüm takibi yapacağız"). Pazar sabahı önce `git pull`, sonra bu dosya okunur; ekran görüntüsü beklenmez. Tahminler de (`analiz/tahminler.md`) bu dosyadaki 48. saat ve 7. gün satırıyla sınanır. Windsor'a ve hesap bağlamaya dönülmez.
+
+Arşivde kanal geneli yok. Kullanıcı şu ekranları getirirse eklenir; gelmezse analiz onlarsız yapılır, eksik tek satırla söylenir:
 1. Studio → Analytics → Genel bakış, son 7 gün
 2. Aynı yerde İçerik, son 7 gün (trafik kaynakları görünsün)
 3. Kitle, son 7 gün
