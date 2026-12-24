@@ -182,7 +182,8 @@ EKR = (960., 540., 1.)
 def fisilti(K, t):
     g = O.vur(t, d4-.30, .34, .05, .08)*(1-gir(kis((t-(dKes-.22))/.22)))
     if g < .01: return
-    fis = PO.soz_agzi(t, 'D04'); i = kac('fis', max(0, t-d4+.10)); i = i if t < d4e+.1 else 0; bx = kf(t, dz([(d4-.4, (-.9, .3)), (d4-.10, (-.6, .2)), (d4+.05, (.05, .02)), (dHed-.05, (.05, .02)), (dHed+.05, (-1., .05)), (dBil-.10, (-1., .05)), (dBil, (.05, .0)), (d4e+.3, (.05, .02))])); kp = max(O.zarf(t, d4-.02, .05, .02, .08), O.zarf(t, dKor+.25, .05, .02, .09), O.zarf(t, d4e+.10, .05, .02, .09))
+    fis = PO.soz_agzi(t, 'D04'); i = kac('fis', max(0., min(t-d4+.10, d4e+.40-t)));      # el söz bitince aynı pozlardan geri iner (bir karede kaybolmaz)
+    bx = kf(t, dz([(d4-.4, (-.9, .3)), (d4-.10, (-.6, .2)), (d4+.05, (.05, .02)), (dHed-.05, (.05, .02)), (dHed+.05, (-1., .05)), (dBil-.10, (-1., .05)), (dBil, (.05, .0)), (d4e+.3, (.05, .02))])); kp = max(O.zarf(t, d4-.02, .05, .02, .08), O.zarf(t, dKor+.25, .05, .02, .09), O.zarf(t, d4e+.10, .05, .02, .09))
     rahip3(K, EKR, 1500+620*(1-g)+3*math.sin(t*1.7), 2492+60*(1-g)+4*math.sin(t*2.4), 2.72, 'fis', i, bas_rot=.05+.03*fis, bakis=bx, kirp=kp, agiz=.05+fis*.40, kas=.45, sakal=(6*math.sin(t*2), 0), miz=False, yerg=0)
     X_, Y_ = 1500+620*(1-g)+3*math.sin(t*1.7), 2492+60*(1-g)+4*math.sin(t*2.4); h = bilgi('fis')['c'][i]['tutG']; m = np.clip((66*2.72-np.hypot(xx/S-(X_+h[0]*2.72), yy/S-(Y_+(h[1]-14)*2.72)))/6, 0, 1).astype(f32); koy(K, cizim('fis', i), X_, Y_, EKR, sc=2.72, maske=m)      # el başın önünde
 # ---------- D05: atış
