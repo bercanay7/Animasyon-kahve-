@@ -59,13 +59,15 @@ _g = genc_yeri(tDON); _q = dict(x=_g[0], y=_g[1], boy=BOYB*_g[2]/78., bas=genc_b
 # ---------- K02 ve K03'ün başı: ada, direkler, kara gemi (s_K_deniz dünyası). Kesme yok: ay, boş deniz, ada, gemi, kıçtaki ateş tek kamerada
 tKES = tAY-.30                                         # sehirden denize kesme; boş denizin kadrajına varış (C01'deki DENIZ_KAM)
 DX, DY, DZ = DN.DKAM_
-_kd = akis([(tKES-.1, (512, 88, math.log(4.30))), (tAY-.10, (512, 89, math.log(4.30))), (tDEN+.44, (DX, DY, math.log(DZ))), (tGEM-.26, (DX, DY-.4, math.log(DZ*1.004))), (tGEM+1.16, (541, 127, math.log(4.40))), (tYIL+.10, (548, 116, math.log(5.05))), (tARK-.30, (528, 118, math.log(4.92))), (tBEK+.30, (440, 131, math.log(4.45))), (t3+.05, (366, 134, math.log(4.30))), (tATE-.10, (330, 131, math.log(4.32))), (t4, (318, 128, math.log(4.55)))])
+_kd = akis([(tKES-.1, (512, 88, math.log(4.30))), (tAY-.10, (512, 89, math.log(4.30))), (tDEN+.44, (DX, DY, math.log(DZ))), (tGEM-.26, (DX, DY-.4, math.log(DZ*1.004))), (tGEM+1.16, (541, 127, math.log(4.40))), (tYIL+.10, (530, 117, math.log(4.80))), (tARK-.30, (512, 118, math.log(4.78))), (tBEK+.30, (440, 131, math.log(4.45))), (t3+.05, (366, 134, math.log(4.30))), (tATE-.10, (330, 131, math.log(4.32))), (t4, (318, 128, math.log(4.55)))])
 def kam_deniz(t): x, y, z = _kd(t); z = math.exp(z); a, b = el(t, 1.6, 8); g = 1-.8*float(sg(t, tDEN+.1, tDEN+.4)*(1-sg(t, tGEM-.3, tGEM))); return x+a*g/z, y+b*g/z, z
 # adanın ardındakiler: (su çizgisinin ortası x, ölçek, faz, ay ışığının vurduğu an, kayma hızı). İlkinin direği C01'deki ipucu direktir.
-FILO = [(DN.DIREK[0]-25*.285, .285, 2., tGEM+.02, -13.), (604., .31, 4., A('K02@geri')+.02, -11.), (636., .27, 5.5, tASL+.02, -9.)]
-BAS = (505., .315, 0., A('K02@geliyordu')+.04)          # baş gemi: ayın önündeki direk
-tDIREK = [q[3] for q in FILO[:2]]+[BAS[3]]+[q[3] for q in FILO[2:]]      # direklerin belirdiği anlar (ses)
-_bg = akis([(tYIL-.4, (BAS[0], math.log(BAS[1]), 152.6)), (tARK-.35, (474., math.log(.318), 152.6)), (tBEK-.05, (398., math.log(.36), 154.)), (tBEK+.62, (336., math.log(.47), 172.)), (t3+.02, (268., math.log(.66), 210.)), (tATE-.10, (170., math.log(1.24), 326.)), (tVER, (146., math.log(1.42), 352.)), (t4, (130., math.log(1.56), 372.))])
+# Yelkenler yarı açık ve dolgun, serenler 9-15 derece eğik, boylar farklı, gemiler birbirinin önüne biner: çıplak direk + yatay seren telefonda haç okunuyordu.
+FILO = [(616., .365, 4., A('K02@geri')+.02, -7., (.62, .52), (.115, .06)), (662., .235, 5.5, tASL+.02, -6., (.52, .60), (.07, .12)), (DN.DIREK[0]-25*.295, .295, 2., tGEM+.02, -14., (.55, .62), (.075, .10))]      # (su çizgisinin ortası x, ölçek, faz, belirdiği an, kayma hızı, yelken açıklığı, ek seren eğimi); arkadan öne
+BAS = (505., .328, 0., A('K02@geliyordu')+.04)          # baş gemi: ayın önündeki direk
+tDIREK = sorted([q[3] for q in FILO]+[BAS[3]])          # direklerin belirdiği anlar (ses)
+def ada_boy(t): return 1+.14*io((t-(tGEM-.26))/(tASL+.6-(tGEM-.26)))      # C01'deki boydan başlar, yaklaşırken büyür
+_bg = akis([(BAS[3]+.12, (BAS[0], math.log(BAS[1]), 152.6)), (tASL-.10, (470., math.log(.331), 152.6)), (tYIL-.7, (447., math.log(.334), 152.6)), (tARK-.35, (417., math.log(.340), 152.6)), (tBEK-.05, (382., math.log(.368), 154.)), (tBEK+.62, (331., math.log(.47), 172.)), (t3+.02, (268., math.log(.66), 210.)), (tATE-.10, (170., math.log(1.24), 326.)), (tVER, (146., math.log(1.42), 352.)), (t4, (130., math.log(1.56), 372.))])
 def bas_gemi(t): x, sc, y = _bg(t); return float(x), float(y), math.exp(sc)
 def parilti(t):
     """üç işaret: yanar, yükselir, iner"""
@@ -83,18 +85,18 @@ def deniz(t):
     k = kam_deniz(t); X, Y, z = k; g = 1.; hiz = abs(kam_deniz(t+1/60)[1]-kam_deniz(t-1/60)[1])*z      # kamera inip çıkarken sık su çizgileri incelir: titremez
     K = DN.zemin(k, t, g, sis=1+.35*float(sg(t, tGEM-.1, tASL)), cizik=1-.72*float(sg(hiz, 2.5, 8.))); F, E = K; DN.ayli(K, k, t, g); bx, by, bs = bas_gemi(t); one = t > tBEK+.12; p = parilti(t) if t > tATE else 0.
     if t < tGEM+.5: DN.ipucu(K, k, t, 1-float(sg(t, tGEM+.15, tGEM+.45)))
-    def geri(i, x, sc, fz, t0, hz, yel):
-        u = kis((t-t0)/.42); par = 1+1.1*math.exp(-max(0, t-t0)/.30)
-        if u > 0: q = z*S; belir(K, u, (62.-Y)*q+H/2 if sc > .3 else (72.-Y)*q+H/2, (128.-Y)*q+H/2, lambda: GM.gemi(K, k, x, 152.6, sc, t, yel=yel, faz=fz, ay=par))
-    for i, (x, sc, fz, t0, hz) in enumerate(FILO):
-        v = max(0., t-(tARK+.25+.55*i)); x += hz*(v-.6*(1-math.exp(-v/.6))); geri(i, x, sc, fz, t0, hz, tuple(.10+.90*O.vur(t, tBEK+.55+.35*i+.12*j, .55, 0, .06) for j in (0, 1)))
-    yel = tuple(.10+.90*O.vur(t, tARK-.10+.16*j, .55, 0, .07) for j in (0, 1))
-    if not one: geri(9, bx, bs, 0., BAS[3], 0., yel)
-    DN.ada(K, k, g); DN.yolu(K, k, t, g)
+    def geri(x, sc, fz, t0, yel, eg):
+        u = kis((t-t0)/.42); par = 1+1.1*math.exp(-max(0, t-t0)/.30); q = z*S
+        if u > 0: belir(K, u, (152.-336*sc-Y)*q+H/2, (124.-Y)*q+H/2, lambda: GM.gemi(K, k, x, 152.6, sc, t, yel=yel, faz=fz, ay=par, eg=eg, kalk=9., onden=float(sg(x, 500, 530))))
+    for i, (x, sc, fz, t0, hz, y0_, eg) in enumerate(FILO):
+        v = max(0., t-(tASL+.15+.25*(i if i < 2 else 0))); x += hz*(v-.6*(1-math.exp(-v/.6))); ac_ = [O.vur(t, tBEK+.55+.35*i+.12*j, .55, 0, .06) for j in (0, 1)]; geri(x, sc, fz, t0, tuple(a+(1-a)*b for a, b in zip(y0_, ac_)), tuple(e*(1-.6*kis(b)) for e, b in zip(eg, ac_)))
+    ac_ = [O.vur(t, tARK-.10+.16*j, .55, 0, .07) for j in (0, 1)]; yel = tuple(a+(1-a)*b for a, b in zip((.52, .60), ac_))
+    if not one: geri(bx, bs, 0., BAS[3], yel, tuple(e*(1-kis(b)) for e, b in zip((.12, .085), ac_)))
+    DN.ada(K, k, g, ada_boy(t)); DN.yolu(K, k, t, g)
     if p > 0:                                          # ateşin sudaki kızıl yolu, kıçın altından bize doğru
         Yr = GM.Yer(k, bx, by, bs); fx = float(Yr.dunya((12., 165.))[0]); ay.yol(K, k, t*1.7, x=fx+16., y=((DN.UF+5, 290, 7, 26),), n=(46,), deniz=False, a=min(1.5, 1.3*p), renk=(.10, .38, .98), tohum=21)
     if one:
-        DN.koyu_yansi(K, k, bx, by, bs, .62, t); ty = float(sg(bs*z, 1.42, 1.95)); GM.gemi(K, k, bx, by, bs, t, yel=yel, p=p, tayfali=ty, yuk=yuksel(t), koyu=.80-.22*float(sg(bs, .5, 1.1))); DN.kopuk(K, k, bx, by, bs, t)
+        DN.koyu_yansi(K, k, bx, by, bs, .62, t); ty = float(sg(bs*z, 1.42, 1.95)); GM.gemi(K, k, bx, by, bs, t, yel=yel, p=p, kalk=9.*(1-float(sg(t, tBEK+.12, tBEK+.9))), tayfali=ty, yuk=yuksel(t), koyu=.80-.22*float(sg(bs, .5, 1.1))); DN.kopuk(K, k, bx, by, bs, t, float(sg(t, tBEK+.12, tBEK+.50)))
         if p > 0:
             Yr = GM.Yer(k, bx, by, bs, 0.); fx, fy = Yr.dunya((12., 163.-yuksel(t))); isik(F, k, [(fx, fy-6, 34*bs, 1.5*p), (fx-26*bs, fy+60*bs, 74*bs, .85*p)], 1.-.14*min(1, p), taban=np.ones(3, f32)); alevli(K, k, fx, fy, t, 34*bs*(.55+.62*p), 1., -.25, .95*p)
     return K, k

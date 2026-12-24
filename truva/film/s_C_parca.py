@@ -165,5 +165,15 @@ def kemer():
     w = math.sqrt(max(0, R*R-(R-70)**2)); tv.cizgi([(cx-w, sy-R+70), (cx+w, sy-R+70)], 7., uc=(1, 1)); tv.cizgi([(cx-w-6, sy-R+82), (cx+w+6, sy-R+82)], 4., uc=(1, 1))
     tv.dolu([(cx-R, 1600)]+yay_(R)+[(cx+R, 1600), (cx+R+B, 1600)]+yay_(R+B)[::-1]+[(cx-R-B, 1600)])
     ma.kaydet('sC_kemer', tv, (cx-R-B/2, 1590), (cx+R+B/2, 1590), x0=X0, y0=Y0, mil=(cx, 1590))
+def el20():
+    """karşı çıkan adam: beyaz eli beyaz atta kaybolmasın diye turuncu manşet ve koyu kontur (l_kisi_20'nin eşi; baş aynı)"""
+    import shutil
+    j = json.load(open(f'{KLASOR}/l_kisi_20.json')); im = cv2.imread(f'{KLASOR}/l_kisi_20.png', -1); k, x0, y0 = int(j['olcek']), j['x0'], j['y0']; pad = 10*k; im = cv2.copyMakeBorder(im, 0, 0, pad, 0, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0)); x0 -= 10; P = lambda q: np.round((np.array(q, float)-(x0, y0))*k*16).astype(np.int32)
+    C = im[..., :3].astype(np.float32)/255; A = im[..., 3].astype(np.float32)/255; h, w = A.shape; b = np.zeros((h, w), np.uint8); cv2.fillPoly(b, [P([(2790, 3185), (2899, 3185), (2899, 3258), (2884, 3318), (2790, 3318)])], 255, cv2.LINE_AA, 4); el_ = A*(b > 0)
+    g = cv2.dilate((el_*255).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9*k)|1, int(9*k)|1))); g = cv2.GaussianBlur(g, (0, 0), 1.2).astype(np.float32)/255; ek = np.clip(g-A, 0, 1); ink = np.array((.055, .045, .065), np.float32); C = C*(A/np.maximum(A+ek, 1e-3))[..., None]+ink*(ek/np.maximum(A+ek, 1e-3))[..., None]; A = np.clip(A+ek, 0, 1)
+    def kat(q, renk): m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [P(q)], 255, cv2.LINE_AA, 4); m = m.astype(np.float32)/255; C[:] = C*(1-m[..., None])+np.array(renk, np.float32)*m[..., None]; A[:] = np.maximum(A, m)
+    kat([(2886, 3246), (2917, 3257), (2904, 3322), (2872, 3311)], ink); kat([(2890, 3251), (2912, 3259), (2900, 3316), (2877, 3308)], (.085, .32, .80)); kat([(2893, 3253), (2899, 3255), (2886, 3311), (2880, 3309)], (.30, .62, .93))
+    for i in range(9): u = (i+.5)/9; kat([(2899-13*u, 3257+55*u), (2910-13*u, 3260+55*u), (2910-13*u, 3262+55*u), (2899-13*u, 3260+55*u)], (.05, .15, .42))
+    cv2.imwrite(f'{KLASOR}/sC_kisi_20.png', np.dstack([C*255, A*255]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 6]); json.dump({**j, 'x0': x0}, open(f'{KLASOR}/sC_kisi_20.json', 'w')); [shutil.copy(f'{KLASOR}/l_kisi_20_bas.{u}', f'{KLASOR}/sC_kisi_20_bas.{u}') for u in ('png', 'json')]; print('sC_kisi_20', A.shape)
 if __name__ == '__main__':
     for a in sys.argv[1:]: globals()[a]()

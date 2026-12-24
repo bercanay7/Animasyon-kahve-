@@ -199,7 +199,7 @@ def cocuk(K, k0, t, ton, bton, omuz, gol):
     if arka: f = Y.kar(Y.IF['merak'], Y.IF['irkil'], .55*a); f['gul'], f['ag'] = .35, .25+.35*a; s = 0.
     else: s = 1-float(sg(t, SUSMA['c1']-.15, SUSMA['c1']+.1))
     b = beden(t)[3](1216, 1950); w = Yer('c1', X, Z, t, dY=-z+(30 if not arka else 0), rot=.05*math.sin(t*14)*s+(.05*math.sin(t*9) if arka else 0.), bas=-.05 if not arka else .05, ayna=not arka); kisi(K, k0, w, t, f, (b[0], b[1]), ton, bton, omuz=omuz, golge=gol*(1-.7*a))
-    k = kd(k0, Z); fx = -1 if w.ba else 1; hx, hy = w.nokta(1343, 2992); koy(K, 'sE_sac', hx, hy, k, sc=.90, rot=w.r, ayna=w.ba, ton=u3(bton)); koy(K, 'sE_kep', hx+kx, hy+ky, k, sc=.90, rot=w.r+kr*fx, ayna=w.ba, ton=u3(bton))
+    k = kd(k0, Z); fx = -1 if w.ba else 1; hx, hy = w.nokta(1343, 2992); koy(K, 'sE_kep', hx+kx, hy+ky, k, sc=.90, rot=w.r+kr*fx, ayna=w.ba, ton=u3(bton))
 def onde(K, k0, t):                                        # en önde bizim yanımızdaki başlar: iri, bulanık, koyu
     g = float(sg(t, tUSU-.35, tUSU+.25)*(1-sg(t, tBIR-.35, tBIR+.05)))
     if g <= 0: return

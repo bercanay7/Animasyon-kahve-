@@ -2,7 +2,7 @@
 from motor import *
 from zaman import A, hikaye, Z
 from cerceve import genis
-import cerceve, oyun as O, at_goz
+import cerceve, oyun as O, at_goz, s_A_soru as SORU
 from at import at
 import s_A_halk as HK, kass_oyna as KO
 try: import ic2 as IC
@@ -58,6 +58,7 @@ def at_kare(t):
     return F*(1-float(sg(t, tB-.34, tB-.12)))
 def kare(t, don=None):
     if t < tDIS: F = ic_kare(t); r = 1.
-    elif t < tAT+.09: F = dis_kare(t)
+    elif t < tY1: F = dis_kare(t)
+    elif t < tAT+.09: i = int(t >= tY2)+int(t >= tY3); F = SORU.soru(i, t, (tY1, tY2, tY3)[i], (tY2, tY3, tAT+.09)[i])      # "Truvalılar aptal mıydı?": üç yüz bize bakar
     else: F = at_kare(t)
     return bitir(F, int(t*30), ken=1.)

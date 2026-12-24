@@ -19,26 +19,29 @@ def _doldur(F, P, renk, a=1., maske=None, E=None):
     if E is not None: E[y0:y1, x0:x1, 0] *= 1-al[..., 0]
     return (slice(y0, y1), slice(x0, x1)), al
 def lp(a, b, u): u = np.asarray(u, np.float64)[..., None]; return np.asarray(a, np.float64)*(1-u)+np.asarray(b, np.float64)*u
-def yelken_egri(i, t, ac=1., ruz=1., faz=0.):
-    """yelkenin kenarları (gemi birimi): sol, sağ, alt; ac 0 serende sarılı .. 1 açık. Rüzgârla nefes alır."""
-    p0, q0, p, q, boy, sis = SEREN[i]; p, q = np.array(p), np.array(q); n = 1+.16*math.sin(t*1.9+i*1.3+faz)+.07*math.sin(t*4.3+i+faz); s = sis*n*ruz*ac**.6; b = boy*ac*(1+.012*math.sin(t*2.6+i+faz)); s1, s2 = p+(s*.34, b*.99), q+(s*.62, b*.94); tit = lambda f: 1.1*ruz*math.sin(t*6.2+f+faz)*ac
-    sol = egri([p, p+(s*.42+tit(1), b*.30), p+(s*.62+tit(4), b*.66), s1], 30); sag = egri([q, q+(s*1.02+tit(2), b*.30), q+(s*1.18+tit(5), b*.64), s2], 30); alt = egri([s1, lp(s1, s2, .5)+(s*.20, b*.075-b*.10*0+tit(3)), s2], 40); return p, q, s, b, sol, sag, alt
-def yelken(K, Yr, i, t, ac=1., koyu=KARA, isik=.55, ay=1., maske=None, faz=0., ates=0., ates_yer=None):
-    """kara yelken: dolgu, gümüş dikişler, camadan ipleri, ay vuran kenar. ates: serenin altından vuran kızıl ışık 0..1"""
-    F, E = K; g = Yr.g; p0, q0 = SEREN[i][:2]
+def seren_(i, eg=0., kalk=0.):
+    """serenin uçları, yelkenin üst köşeleri. eg: direk çevresinde ek eğim (radyan, burun ucu yukarı); kalk: çanaklığa doğru kayma (çıplak direk + yatay seren küçük boyda haç okunuyordu)"""
+    p0, q0, p, q = [np.array(v) for v in SEREN[i][:4]]; mx = 151. if i == 1 else 233.; my = p0[1]+(q0[1]-p0[1])*(mx-p0[0])/(q0[0]-p0[0]); c, n = math.cos(eg), math.sin(eg); D = lambda v: np.array((mx+(v[0]-mx)*c+(v[1]-my)*n, my-(v[0]-mx)*n+(v[1]-my)*c-kalk)); return [D(v) for v in (p0, q0, p, q)]+list(SEREN[i][4:])
+def yelken_egri(i, t, ac=1., ruz=1., faz=0., eg=0., kalk=0.):
+    """yelkenin kenarları (gemi birimi): sol, sağ, alt; ac 0 serende sarılı .. 1 açık. Rüzgârla nefes alır; yarı açıkken torba gibi dolar (köşeleri toplanmış, alt kenarı U)."""
+    p0, q0, p, q, boy, sis = seren_(i, eg, kalk); tb = kis((1-ac)/.42); Lx = q[0]-p[0]; n = 1+.16*math.sin(t*1.9+i*1.3+faz)+.07*math.sin(t*4.3+i+faz); s = sis*n*ruz*ac**.6*(1+.55*tb); b = boy*ac*(1+.012*math.sin(t*2.6+i+faz)); s1, s2 = p+(s*.34+.07*Lx*tb, b*(.99-.34*tb)), q+(s*.62-.10*Lx*tb, b*(.94-.26*tb)); tit = lambda f: 1.1*ruz*math.sin(t*6.2+f+faz)*ac
+    sol = egri([p, p+(s*.42+tit(1), b*.30), p+(s*.62+tit(4), b*(.66-.14*tb)), s1], 30); sag = egri([q, q+(s*1.02+tit(2), b*.30), q+(s*1.18+tit(5), b*(.64-.08*tb)), s2], 30); O_ = lambda v, h: lp(s1, s2, v)+(s*.24*math.sin(math.pi*v), b*h); alt = egri([s1, O_(.24, .055+.24*tb), O_(.5, .075+.36*tb)+(0, tit(3)), O_(.76, .055+.27*tb), s2], 44); return p, q, s, b, sol, sag, alt
+def yelken(K, Yr, i, t, ac=1., koyu=KARA, isik=.55, ay=1., maske=None, faz=0., ates=0., ates_yer=None, eg=0., kalk=0., onden=0.):
+    """kara yelken: dolgu, gümüş dikişler, camadan ipleri, ay vuran kenar. ates: serenin altından vuran kızıl ışık 0..1. onden: 1 ise ay burun yanından vurur"""
+    F, E = K; g = Yr.g; p0, q0 = seren_(i, eg, kalk)[:2]
     if ac > .02:
-        p, q, s, b, sol, sag, alt = yelken_egri(i, t, ac, 1., faz); P = Yr.ek(np.vstack([[p], [q], sag, alt[::-1], sol[::-1]])); r = _doldur(F, P, koyu, 1., maske, E)
+        p, q, s, b, sol, sag, alt = yelken_egri(i, t, ac, 1., faz, eg, kalk); P = Yr.ek(np.vstack([[p], [q], sag, alt[::-1], sol[::-1]])); r = _doldur(F, P, koyu, 1., maske, E)
         if r is not None and ates > 0:                                                         # ateşin yelkene vuran ışığı
             sl, al = r; o = Yr.ek(np.array(ates_yer)); d = np.hypot(xx[sl]-o[0], yy[sl]-o[1])/(g*120.); F[sl] += al*(np.exp(-d*d*1.5)*ates)[..., None]*np.array((.020, .085, .22), f32)
         if g > .30*S:
             G = GUM*isik; kal = max(.55*S, 1.25*g); M = lambda L, k, a: _ciz(F, Yr.ek(L), k, G, a, maske)
             for v in (.16, .33, .50, .67, .84) if g > .8*S else (.33, .67): a = lp(p, q, v); c = alt[int(v*(len(alt)-1))]; M(egri([a, lp(a, c, .33)+(s*(.36+.50*v), 0), lp(a, c, .68)+(s*(.44+.54*v), 0), c], 18), kal, .50)
-            for y in (.30, .62): a, c = sol[int(y*(len(sol)-1))], sag[int(y*(len(sag)-1))]; L = egri([a, lp(a, c, .5)+(s*.25, b*.055), c], 18); M(L, kal*.9, .55); [M(np.array([w, w+(-1.5+1.2*math.sin(t*5+n), 7.)]), kal*.8, .5) for n, w in enumerate(L[1:-1:2])] if g > 1.1*S and ac > .7 else None
+            for y in (.30, .62) if ac > .85 else (): a, c = sol[int(y*(len(sol)-1))], sag[int(y*(len(sag)-1))]; L = egri([a, lp(a, c, .5)+(s*.25, b*.055), c], 18); M(L, kal*.9, .55); [M(np.array([w, w+(-1.5+1.2*math.sin(t*5+n), 7.)]), kal*.8, .5) for n, w in enumerate(L[1:-1:2])] if g > 1.1*S and ac > .7 else None
             if g > .9*S:
                 for n in range(6): u = (n+.5)/6; a, c = sag[int((.10+.08*n)*(len(sag)-1))], sag[int((.62+.05*(n % 3))*(len(sag)-1))]; w = 3+14*u; M(egri([a-(w, 0), lp(a, c, .5)-(w-2.5, 0), c-(w, 0)], 12), kal*.62, .42)
-        if ay > 0: _ciz(F, Yr.ek(sol), max(1.1*S, 1.9*g), GUM, .85*ay, maske); _ciz(F, Yr.ek(alt), max(.6*S, .9*g), GUM, .42*ay, maske)
-    p, q = np.array(p0), np.array(q0); P = Yr.ek(np.array([p, q])); r_ = max(1.*S, 4.4*g); _ciz(F, P, r_, (.030, .022, .020), 1., maske, (.5, .5)); _ciz(F, P+(0, -.25*r_), r_*.42, GUM*np.array((.72, .80, .95), f32), .55*ay+.12, maske, (.5, .5))
-    if ac <= .9:                                                                               # serene sarılı bez
+        if ay > 0: _ciz(F, Yr.ek(sol), max(1.1*S, 1.9*g), GUM, .85*ay*(1-.65*onden), maske); _ciz(F, Yr.ek(sag), max(1.1*S, 1.9*g), GUM, .85*ay*onden, maske) if onden > 0 else None; _ciz(F, Yr.ek(alt), max(.6*S, 1.2*g), GUM, (.42+.25*(ac < .85))*ay, maske)
+    p, q = np.array(p0), np.array(q0); P = Yr.ek(np.array([p, q])); r_ = max(1.*S, 4.4*g); _ciz(F, P, r_, (.030, .022, .020), 1., maske, (.5, .5)); _ciz(F, P+(0, -.25*r_), r_*.42, GUM*np.array((.72, .80, .95), f32), (.55*ay+.12)*(1. if ac > .85 or ac < .2 else .28), maske, (.5, .5))
+    if ac <= .3:                                                                               # serene sarılı bez
         L = egri([lp(p, q, .06), lp(p, q, .5)+(0, 5.5), lp(p, q, .94)], 24); _ciz(F, Yr.ek(L), max(1.6*S, 7.5*g*(1-ac)), koyu, min(1., (1-ac)*4), maske, (.3, .3))
 def _ciz(F, P, kal, renk, a=1., maske=None, uc=(.35, .35)):
     if maske is None: return cizgi(F, P, kal, renk, a, uc=uc)
@@ -62,7 +65,7 @@ def tayfa(K, Yr, t, p=0., a=1.):
         koy(K, ad, x, y, kam, s_, rot=r, ayna=ay, ton=tn, maske=m)
     for ad, xs, ys, b, ay_, eg in (('sK_tayfa_1', 84., 238., .68, True, .03), ('sK_tayfa_2', 63., 228., .68, True, -.02)): x, y = Yr.dunya((xs, ys+.6*math.sin(t*1.6+xs))); siluet(ad, x, y, sc*b, Yr.rot+eg*n, ay_)
     x, y = Yr.dunya((46., 302.)); siluet('g_asker_4', x, y, sc*.62, Yr.rot+.012*n, False)
-def gemi(K, kam, x, y, sc, t, yel=(1., 1.), koyu=.80, ay=1., rot=None, ayna=True, maske=None, faz=0., p=0., tayfali=False, yuk=0., a=1., ton=(.95, .76, .64), sal=1.):
+def gemi(K, kam, x, y, sc, t, yel=(1., 1.), koyu=.80, ay=1., rot=None, ayna=True, maske=None, faz=0., p=0., tayfali=False, yuk=0., a=1., ton=(.95, .76, .64), sal=1., eg=(0., 0.), kalk=0., onden=0.):
     """bütün gemi. (x,y): su çizgisinin ortası (dünya). yel: ana ve ön yelkenin açıklığı. koyu: gece karası (1 siluet). ay: kenara vuran ay (sağdan, arkadan). p: kendi ateşinin gücü. Döner: (Yer, ateşin dibi)"""
     r = (.013*math.sin(t*1.15+faz) if rot is None else rot)*sal; y = y+1.3*sc*math.sin(t*1.5+faz)*sal; Yr = Yer(kam, x, y, sc, r, ayna); g = Yr.g; F, E = K; yo = Yr.yon
     if ay > 0 and g > .12*S: koy(K, 'sK_gemi', x+1.35/kam[2] if g < 1.2*S else x+1.1*sc, y-.5/kam[2] if g < 1.2*S else y-.35*sc, kam, sc, rot=r, ayna=ayna, dolu=((1.12, .99, .88), 1.), a=.72*ay*a, maske=maske)
@@ -70,6 +73,6 @@ def gemi(K, kam, x, y, sc, t, yel=(1., 1.), koyu=.80, ay=1., rot=None, ayna=True
     koy(K, 'sK_gemi', x, y, kam, sc, rot=r, ayna=ayna, dolu=(KARA, koyu), ton=ton, maske=maske, a=a)
     if tayfali: tayfa(K, Yr, t, min(1., p), min(1., float(tayfali)))
     o = Yr.dunya((12., 165.-yuk)) if p > 0 else None
-    for i in (1, 2): yelken(K, Yr, i, t, yel[i-1], ay=ay, maske=maske, faz=faz, ates=p, ates_yer=(12., 165.-yuk))
+    for i in (1, 2): yelken(K, Yr, i, t, yel[i-1], ay=ay, maske=maske, faz=faz, ates=p, ates_yer=(12., 165.-yuk), eg=eg[i-1], kalk=kalk*(1. if i == 1 else .55), onden=onden)
     flama(K, Yr, 151., 14., 58., 13., t, maske=maske, ay=ay, faz=faz); flama(K, Yr, 233., 70., 40., 10., t, maske=maske, ay=ay, faz=faz+1.)
     return Yr

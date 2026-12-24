@@ -3,7 +3,7 @@
 Sonra gemilerin sorusu ve "Aptal mıydın?". Malzeme: gerisar.py."""
 from motor import *
 from zaman import A, Z, DURMA
-import oyun as O, at_goz, portre, glob, json
+import oyun as O, at_goz, portre, glob, json, s_A_soru as SORU
 from at import at, mizrak
 from delik import delik_goz
 L = lambda: levha('levha'); R = list(Z['TEKRAR'].values()); G = f'{VERI}/gerisar'; HARF = 'EFHK'; from at_kapak import H0, H1, B0, B1
@@ -131,7 +131,8 @@ def yuz_kare(t):
     F, E = K; isikla(K, t, kf(t, [(tSON, .4), (tATA, -.3)]), -.45, guc=.95, altin=1., cam=.6); F = parla(F, .84, 16, .35); F = odak(F, 0, 0, .55, 5., float(sg(k[2], 4, 8))) if k[2] > 4 else F; F = yolbul(F, kam_yuz, t, 30, .5); return F*float(sg(t, tSON, tSON+.16))
 def kare(t, don=None):
     if tMAS <= t < tSON: return bitir(masal_kare(t), int(t*30))
-    if tSON <= t < tATA+.10: return bitir(yuz_kare(t), int(t*30))
+    if tSON <= t < tHEP: i = int(t >= tY2)+int(t >= tY3); y = O.zarf(t, A('M08@Değildin')+.02, .22, .34, .24); return bitir(SORU.soru(i, t, (tSON, tY2, tY3)[i], (tY2, tY3, tHEP)[i], kirp=y if i == 2 else 0., bas=.05*y if i == 2 else 0.)*float(sg(t, tSON, tSON+.16)), int(t*30))
+    if tHEP <= t < tATA+.10: return bitir(yuz_kare(t), int(t*30))
     if tCIK-.02 <= t < tSAV+.10: F = sinon_kare(t); return bitir(F*(1-float(sg(t, tSAV-.06, tSAV+.10))), int(t*30))
     if tBu-.10 <= t < tSar: return bitir(parla(seritler(t), .86, 14, .30), int(t*30), ken=.4)
     if tSar <= t < R[3]['son']-.02:                    # dört şerit geri akan filme açılır, sonra tekrarlar tam ekran

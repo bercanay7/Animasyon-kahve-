@@ -18,9 +18,9 @@ def zemin(k, t, g=1., sis=1., cizik=1.):
     P = np.clip(wy-UF, 0, None)*Z0_; pay = np.exp(-np.abs(wx-AY[0])/260.); Is = (.035+.66*np.clip(L-.09, 0, 1))*(.62+.55*pay)*(1-.30*np.exp(-P/50.))+.15*np.exp(-P/26.)*pay; ax = np.abs(wx-560)/134.; Is = Is*(1-.55*np.exp(-(P/(105.*np.clip(1.02-ax**2, .03, 1)))**2)*np.clip(1.10-ax*1.05, 0, 1))
     su = su[..., None]; N = Ig[..., None]*np.array((1.04, .69, .44), f32)*(1-su)+Is[..., None]*np.array((1.02, .74, .55), f32)*su; F = N*g+F*np.array((.045, .032, .025), f32)*(1-su); E[..., 0] *= .10; return F, E
 def ayli(K, k, t, g=1.): ay.yildiz(K, k, t, n=110, a=.85*g, kutu=(-60, -20, 860, 112), gok=False, bosluk=(AY[0], AY[1], AY[2]*2.)); ay.ay(K, k, AY[0], AY[1], AY[2], t, a=g, hale=1.2, bulut=0.); return K
-def ada(K, k, g=1.):
-    """H'nin kayalı adası (sH_ada; C01 ve H02'deki ada), gece: kara kütle, altın fırçası sönük; ay sırtını gümüşle çizer, dibindeki köpük parlar"""
-    z = k[2]; koy(K, 'sH_ada', None, 152.4, kam=k, sy=-.42, a=.55*g, bul=1.3*z/Z0_, dolu=((.045, .030, .022), 1.)); koy(K, 'sH_ada', kam=(k[0]+1.2/z, k[1]+2.8/z, z), dolu=((1.02, .90, .80), 1.), a=.85*g); koy(K, 'sH_ada', kam=k, dolu=((.026, .018, .013), .54), ton=(1.05, .74, .56)); return K
+def ada(K, k, g=1., b=1.):
+    """H'nin kayalı adası (sH_ada; C01 ve H02'deki ada), gece: kara kütle, altın fırçası sönük; ay sırtını gümüşle çizer, dibindeki köpük parlar. b: boyu (yaklaşırken gökten hızlı büyür, gemileri saklar)"""
+    z = k[2]; koy(K, 'sH_ada', None, 152.4, kam=k, sc=b, sy=-.42, a=.55*g, bul=1.3*z/Z0_, dolu=((.045, .030, .022), 1.)); koy(K, 'sH_ada', kam=(k[0]+1.2/z, k[1]+2.8/z, z), sc=b, dolu=((1.02, .90, .80), 1.), a=.85*g); koy(K, 'sH_ada', kam=k, sc=b, dolu=((.026, .018, .013), .54), ton=(1.05, .74, .56)); return K
 def ipucu(K, k, t, g=1.):
     """C01'deki ipucu: adanın belinden çıkan tek direk ucu, aynı yerde, bu kez gece (ada üstüne çizilince dibi örtülür)"""
     if g <= 0: return
