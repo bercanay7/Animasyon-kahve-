@@ -14,5 +14,10 @@
 - **Atın içi iki kez yapıldı:** ilk hali "plastik, mobil oyun" okundu. Fark parlaklıkta: geniş yumuşak parlama ucuz, tuğla tuğla altın ve tarama çizgisi mine gibi durur.
 - **Sağrıdaki tek çizgi** küçük boyda kalça okundu; kapak ve taramayla hacme dönüştü. Aynı şey kapakta atın göğsünde çıktı, gölgeye alındı.
 
+- **Saniyede bir kareli pafta tek karelik kusuru göstermez.** Sahne ekipleri "baktık, temiz" dedi; sayısal tarayıcı (`araclar/denetim/sicrama.py`) on iki gerçek kusur buldu: tek karelik zum bulanığı, bir karede tamamlanan tapınak, bir karede yok olan burgu, çocuk, kız ve kol, kadraja birden giren at. Ortak neden iki tane: iki planı `if t < an` ile bitiştirmek ve kalabalıktan kişiyi `continue` ile silmek. Yeni sahnede plan devri ya hızlı kamerayla ya erimeyle, kişinin çıkışı ya eğilerek ya kadraj dışına yürüyerek olur.
+- **Kamera yakınlaştıkça bölünme sayısı değişen gövde titrer** (yılan): dilim sayısı ekrandaki boydan değil yolun boyundan hesaplanır. Dar kıvrımda (yarıçap gövde yarısından küçükse) doku katlanır, kıvrım açılır.
+- **540p'de temiz görünen kare 1080p'de yama gösterebilir:** fısıltı planında figürler 8 kat büyüyünce tamamlanmış yerlerin dikişleri kare kare çıktı. Son çizimden önce her sahneden 1:1 kesit bakılır.
+- **Düz kutu bulanıklığı parlak noktaları tireye çevirir;** hareket çekirdeği yumuşak pencere olunca hızlı kareler fotoğraf gibi durdu.
+
 ## Yeniden üretim
 - Motor ve sahneler depoda (`film/`). Levha piramitleri ve kesikler depoda değil (toplam 9 GB); üretim komutları her `*_mine.py`, `*_yap.py` dosyasının başında. Kaynak görseller `VARLIKLAR.md`'de.

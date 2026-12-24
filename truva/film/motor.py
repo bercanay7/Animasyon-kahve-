@@ -220,7 +220,8 @@ def hareket(F, dx, dy, r=1., guc=.5):
     """dx,dy: kare başına ekran kayması (px, 1080p); r: kare başına zoom oranı. Yalnız hızlıysa iş yapar."""
     dx, dy = dx*S*guc, dy*S*guc; L = math.hypot(dx, dy)
     if L > 3:
-        n = int(min(L, 160*S)) | 1; q = 2 if n > 40 else 1; k = np.zeros((n//q | 1,)*2, f32); c = k.shape[0]//2; vx, vy = dx/L*c, dy/L*c; cv2.line(k, (int(round(c-vx)), int(round(c-vy))), (int(round(c+vx)), int(round(c+vy))), 1., 1, cv2.LINE_AA); k /= k.sum(); F = cv2.resize(cv2.filter2D(cv2.resize(F, (W//q, H//q), interpolation=cv2.INTER_AREA), -1, k, borderType=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else cv2.filter2D(F, -1, k, borderType=cv2.BORDER_REPLICATE)
+        n = int(min(L*1.5, 200*S)) | 1;      # uçları yumuşayan pencere; düz kutu parlak noktaları tireye çeviriyordu
+        q = 2 if n > 40 else 1; k = np.zeros((n//q | 1,)*2, f32); c = k.shape[0]//2; vx, vy = dx/L*c, dy/L*c; cv2.line(k, (int(round(c-vx)), int(round(c-vy))), (int(round(c+vx)), int(round(c+vy))), 1., 1, cv2.LINE_AA); ky, kx = np.mgrid[-c:c+1, -c:c+1]; k *= (.5+.5*np.cos(np.pi*np.minimum(1, np.hypot(kx, ky)/(c+.6)))).astype(f32); k /= k.sum(); F = cv2.resize(cv2.filter2D(cv2.resize(F, (W//q, H//q), interpolation=cv2.INTER_AREA), -1, k, borderType=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else cv2.filter2D(F, -1, k, borderType=cv2.BORDER_REPLICATE)
     d = (r-1)*guc
     if abs(d) > .006:                                # yakınlaşma bulanıklığı. Hızlıysa iki geçiş: 5x5 = 25 örnek (tek geçişte 6 örnek hızlı dalışta basamak basamak görünüyordu)
         def gecis(F, d, n):

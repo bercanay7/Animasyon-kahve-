@@ -60,7 +60,8 @@ elif __name__ == '__main__':
         while bek and len(cal) < q.isc and (not cal or (bos() > gb and time.time()-son_ > 4)):
             x = bek.pop(0); cal[subprocess.Popen([sys.executable, os.path.abspath(__file__), '--dilim-isci', str(x[0]), str(x[1]), x[2], str(x[3])])] = (x, time.time()); son_ = time.time()
         time.sleep(.5)
+    if n0 == 0 and n1 == round(Z.VDUR*fps): open(f'{K}/liste.txt.yeni', 'w').write(''.join(f"file '{x[2]}'\n" for x in IS)); os.replace(f'{K}/liste.txt.yeni', f'{K}/liste.txt')      # teslim.py bu listeyi okur
     if q.birlestirme: print(f'{len(IS)} dilim hazır, {(time.time()-t0)/60:.1f} dk'); raise SystemExit
     L = f'{K}/liste_{os.getpid()}.txt'; open(L, 'w').write(''.join(f"file '{x[2]}'\n" for x in IS)); c = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', L]
     if q.ses: c += ['-ss', f'{q.a:.4f}', '-i', q.ses]
-    c += ['-map', '0:v'] + (['-map', '1:a', '-c:a', 'aac', '-b:a', '384k', '-ar', '48000', '-metadata:s:a:0', 'language=tur'] if q.ses else []) + ['-c:v', 'libx264', '-preset', 'medium' if H < 1080 else 'slow', '-crf', q.crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-shortest', q.cikti]; subprocess.run(c, check=True); print(q.cikti, f'{(time.time()-t0)/60:.1f} dk')
+    c += ['-map', '0:v'] + (['-map', '1:a', '-c:a', 'aac', '-b:a', '384k', '-ar', '48000', '-metadata:s:a:0', 'language=tur'] if q.ses else []) + ['-c:v', 'libx264', '-preset', 'veryfast' if H < 1080 else 'slow', '-crf', q.crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-shortest', q.cikti]; subprocess.run(c, check=True); print(q.cikti, f'{(time.time()-t0)/60:.1f} dk')
