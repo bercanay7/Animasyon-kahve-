@@ -68,7 +68,7 @@ def asa():
     C, A = P.dokusu(23); yaz_parca('sF2_asa2', T, (905, 2150), C=C, A=A); print('asa', C.shape, round(time.time()-t0, 1))
 def elb():
     """bekçinin yumruğu: l_el_surgu'dan türer (yen pas rengi, bilekteki ip izi gri). l_el_surgu değişirse bir kez daha çalıştırılır"""
-    im = cv2.imread(KOK_+'l_el_surgu.png', -1).astype(f32); j = json.load(open(KOK_+'l_el_surgu.json')); B, G, R_ = im[..., 0], im[..., 1], im[..., 2]; L = .114*B+.587*G+.299*R_
+    im = cv2.imread(KOK_+'l_el_surgu_izsiz.png', -1).astype(f32); j = json.load(open(KOK_+'l_el_surgu_izsiz.json')); B, G, R_ = im[..., 0], im[..., 1], im[..., 2]; L = .114*B+.587*G+.299*R_
     y = bula(np.clip((G-np.maximum(R_, B)+1)/9, 0, 1), 1.2)[..., None]; im[..., :3] = im[..., :3]*(1-y)+np.dstack([L*.50, L*.74, L*1.75])*y; k = (np.clip((R_-G-8)/20, 0, 1)*np.clip(1-(G-B-6)/22, 0, 1))[..., None]; im[..., :3] = im[..., :3]*(1-k)+np.dstack([L*.98, L*.95, L*.97])*k
     cv2.imwrite(KOK_+'sF2_elb.png', np.clip(im, 0, 255).astype(np.uint8)); json.dump(j, open(KOK_+'sF2_elb.json', 'w')); print('elb', im.shape)
 BANT = [(845, 1794), (872, 1787.4), (902, 1785), (932, 1786.6), (960, 1791.4), (984, 1802), (998, 1815)]; SUSY = ((861, 1785, 13, -.35), (902, 1782, 15, 0.), (951, 1786, 13.5, .22), (990, 1806, 13, .62))
