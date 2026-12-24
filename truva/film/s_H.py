@@ -130,7 +130,7 @@ def kam_s(t):
     a, b = el(t, 3., 8); s = O.sars(t, [(q['t'], 13.) for q in YS]+[(tIBI, 7.)]); y = kf(t, [(tSU, -520., io), (tCAR-.05, 380., io), (tCAR+.42, 640., io), (tKAR, 652.), (tKAR+.55, 620.), (tIKY, 610.), (tBAS, 640.), (tKAN, 770.), (tIBI, 800.), (tGEC, 830.), (tKIY, 1180.)]); z = kf(t, [(tSU, 1.9), (tCAR+.4, 1.), (tKAR-.05, 1.03), (tKAR+.55, 1.36), (tIKY, 1.40), (tBAS-.1, 1.06), (tKAN, 1.), (tGEC, 1.05), (tKIY, 1.3)]); return y+b+s[1], z, a+s[0]
 def yuzer(t, i):
     """kabartının yeri ve gücü: (X, D, A, iz)"""
-    s = i*.16; X = kf(t, [(tKAB+s, (-3.4, 4.1)[i]), (tKAB+1.15, (-2.9, 3.3)[i]), (tIKY+.1, (-2.4, 2.6)[i]), (YS[i]['t'], YS[i]['x'])]); D = kf(t, [(tKAB+s, 17.), (tKAB+.55, 15.5), (tIKY+.1, 8.2), (YS[i]['t'], YS[i]['d'])], lambda u: u); A_ = kf(t, [(tKAB+s-.05, 0.), (tKAB+s+.42, 1.05), (tKAB+.95, .80), (tIKY-.18, .10), (tIKY+.25, .42), (YS[i]['t']-.10, .34), (YS[i]['t']+.25, 0.)]); return X, D, A_, float(sg(t, tKAB+.45, tKAB+.8))*(1-float(sg(t, YS[i]['t'], YS[i]['t']+1.4)))
+    s = i*.16; X = kf(t, [(tKAB+s, (-3.4, 4.1)[i]), (min(tKAB+1.15, tIKY+.05), (-2.9, 3.3)[i]), (tIKY+.1, (-2.4, 2.6)[i]), (YS[i]['t'], YS[i]['x'])]); D = kf(t, [(tKAB+s, 17.), (tKAB+.55, 15.5), (tIKY+.1, 8.2), (YS[i]['t'], YS[i]['d'])], lambda u: u); A_ = kf(t, [(tKAB+s-.05, 0.), (tKAB+s+.42, 1.05), (min(tKAB+.95, tIKY-.22), .80), (tIKY-.18, .10), (tIKY+.25, .42), (YS[i]['t']-.10, .34), (YS[i]['t']+.25, 0.)]); return X, D, A_, float(sg(t, tKAB+.45, tKAB+.8))*(1-float(sg(t, YS[i]['t'], YS[i]['t']+1.4)))
 def olay(X, D, t):
     h = 0.; u = t-tPL
     if u < 2.2: h = h+N.halka(X, D, 0., 2.45, u, A=.085, hiz=.95, k=9.5)
