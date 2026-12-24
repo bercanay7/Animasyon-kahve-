@@ -1,5 +1,7 @@
 # Truva Atı: senaryo v1 (23 Aralık 2026)
 
+> Terk edilmiş ilk taslak; filmin metni `senaryo.md`.
+
 Ses: Emrullah (sakin, yakın, güzel anlatan bir adam). `[LAOKOON]`, `[PRİAMOS]`, `[KASSANDRA]` ayrı ses. **DURMA** = görüntü ve müzik 0,7 sn donar, içeriden boğuk metal sesi gelir, hiçbir şey olmamış gibi sürer.
 
 ## A. KANCA (karanlık, atın karnı; göz geri çekilir, sonunda bütün levha)

@@ -45,6 +45,18 @@ Soru (kullanıcı): "Hook'a ne diyorsun, ilk 30 saniyede %65–70'e yakın yakal
 - 0:10–0:20 kaybı 11 videonun 11'inde 0:20–0:30 kaybından büyük (ortanca 10,1 ve 5,7).
 - 0:30 tahmini bundan değişmiyor: Ran da o kayıpla %64,6'daydı.
 
+## Aynı akşam: yeni ölçüm arşiviyle (yayından önce)
+Kullanıcının gösterdiği `kanal/VIDEO_OLCUM_TAKIBI.md` ilk tahminde okunmamıştı. İki denetmen yalnız arşive bakıp, kancayı ve buradaki sayıları görmeden, ayrı yöntemlerle tahmin etti:
+
+| | 48. saat | 7. gün (%80 aralık) | 450'yi geçme | 0:30 |
+|---|---|---|---|---|
+| Benzer videolar (5 Kasım sonrası, 6–12,5 dk, 12 video) | 155 | 245 (160–440) | %10 | %60 (50–70) |
+| Zaman içindeki gidiş (düşük dağıtım düzeni %55 ağırlıkla) | 145 | 235 (145–410) | %8 | %59 (50–69) |
+
+- 5 Kasım'dan beri 14 uzun videonun hepsi 7 günde 188–465 görüntüleme aldı, ortanca 276. 48. saatten 7. güne ortanca çarpan 1,56 (12 video).
+- 22 Aralık'tan beri ilk gün gösterimi çok düşük (Aristoteles 740, Son Soru 448; önceki ortanca 3.147), ama görüntüleme o kadar düşmedi: Aristoteles 48. saatte 126, ortanca ~155. Düşüş ana sayfada değil, önerilenlerde.
+- Görüntüleme tahmini 250–300'den **240'a** indi (TR3). 0:30 tahmini %64'te kaldı: o ikisi kancayı görmedi, son üç videonun zayıflığına (53, 50–55, 44) bakıp %60 dedi. Gerçek 60'ın altında çıkarsa onlar haklıydı.
+
 ## Yan sonuç
 Yeni üç açılıştan metin denetmenlerinin dördü de Cem Sultan'ı güçlü buldu (65–70), Kırmızı Başlıklı Kız'ı zayıf (55–61). Sayı olarak güvenilmez; sıralama ipucu.
 

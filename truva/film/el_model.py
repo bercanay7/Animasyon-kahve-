@@ -1,6 +1,6 @@
 """Eklemli el: gerçek ölçülü el iskeleti (santimetre), uzaklık alanından kabartma; mine boyası için derinlik, yüzey yönü, kontur ve yüzeyde yürüyen çizgi verir.
 Yerel eksenler (sağ el): x serçe parmak yanı, y parmak ucuna doğru, z elin sırtı. Bakış: (u sağ, v aşağı, w bize doğru).
-Pozlar eski usta çizimlerine bakılarak verildi (Met 654261 kırmızı tebeşir el çalışmaları; Raimondi, Orestes ve Pylades CMA 104327; Met 338103), çizimlerin kendisi kullanılmadı.
+Pozlar eski usta çizimlerine bakılarak verildi (Met 654261 kırmızı tebeşir el çalışmaları; Agostino Veneziano, Orestes ve Pylades, CMA 1922.464; Met 338103), çizimlerin kendisi kullanılmadı.
   E = El(poz, tip='erkek', sag=True); G = E.bak(T, yer=(x, y), olcek=5., al=0, eg=0, don=0)  -> Gorunus (derinlik, normal, kimlik, ışık)"""
 import math, numpy as np, cv2
 f32 = np.float32

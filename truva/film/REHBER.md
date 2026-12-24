@@ -10,7 +10,7 @@
 
 ## Ortam
 - Python: `/root/.venv-buyut/bin/python3` (cv2, numpy, scipy, skimage, PIL, torch, spandrel). Bu klasörden çalıştır: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film`.
-- Büyük dosyalar `/tmp/claude-0/s/168265060195/scratchpad/truva/` altında (aşağıda VERI). Depoya yalnız kod, `boya/*.json` ve `parca/` girer. **Commit ve push yapma**, merkez yapar. `motor.py`, `boya.py`, `cevir.py`, `kes.py` ortak: değiştirme; eksik gördüğünü kendi dosyana yaz ve raporda söyle.
+- Büyük dosyalar `/tmp/claude-0/s/168265060195/scratchpad/truva/` altında (aşağıda VERI). Depoya yalnız kod ve `boya/*.json` girer; `parca/` (yaklaşık 1 GB) ve VERI girmez, üretim betikleriyle yeniden kurulur. **Commit ve push yapma**, merkez yapar. `motor.py`, `boya.py`, `cevir.py`, `kes.py` ortak: değiştirme; eksik gördüğünü kendi dosyana yaz ve raporda söyle.
 - Dört çekirdeği herkes paylaşıyor: tek iş parçacığı kullan, bir komut bir dakikayı geçmesin, bakmak için `hizli` kipini kullan. Yalnız kendi başlattığın süreci durdur.
 
 ## Ahşap baskıyı mineye boyama (`boya.py`)

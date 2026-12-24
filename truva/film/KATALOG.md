@@ -95,7 +95,7 @@ Koordinat: `levha('levha')` dünyası gerçek levhanın pikseli (resmin içi 700
 - Merkeze: ../parca/ henüz git'te değil (g_* 23 MB). g166_dene, g166_kirp, g166_t1..t5 benim deneme betiklerimdi, sildim; siz bu arada commit etmişsiniz, git'te silinmiş görünür. Ortak dosyalara dokunmadım, commit yapmadım.
 
 **Zayıf yerler (kadraja sokma ya da küçük tut)**
-- Gerçek levhanın üstünde tutmuyor: kesikleri Cleveland levhasına koyup baktım, kalın siyah kenar ve kabarık altın yüzünden çıkartma gibi duruyor. g_ parçalarını yalnız 166r zeminlerinde kullan. 'İzleyici gerçek mine sansın' hedefi bence geniş ve orta planda tutuyor, yakın planda tutmuyor. Dışarıdan bir göze sormadım.
+- Gerçek levhanın üstünde tutmuyor: kesikleri Cleveland levhasına koyup baktım, kalın siyah kenar ve kabarık altın yüzünden çıkartma gibi duruyor. g_ parçalarını yalnız 166r zeminlerinde kullan. 'Gerçek mineyle aynı dilde dursun' hedefi bence geniş ve orta planda tutuyor, yakın planda tutmuyor. Dışarıdan bir göze sormadım.
 - Seçtiğim kahramanların yüzleri baskıdan gelmiyor: baskıda yüz yaklaşık 25 piksel, gözler okunmuyordu, tek kalıptan yeniden çizdim. Bu yüzden birbirlerine benziyorlar, ifadeleri zayıf, ağızları oynamaz. K06'da gencin yakın yüzü ve konuşan ağzı için g_genc yetmez, portre kullan.
 - Baskıda olmayıp benim eklediklerim (yayın metninde '1502 baskısı' denirken bilinsin): geminin x>1193 kıç bölümü ve feneri, pruva direğindeki çanaklık (kutu haç gibi okunuyordu), kapalı kapak ve sürgü, figürlerin arkasındaki ev, tepe, iç kapı ve dalgalar, y<0 gök, kralların bazı bacakları ve kılıç ağızları. Meşale eli, anahtar tutan yumruğun ters çevrilmişi. Yatan üç çıplak adamı giyimli boyadım.
 - Alevlerin yeri ve ucu bu baskıdan, boyanışı Met levhasından. Yakında çizgili ve grafik duruyor.

@@ -1,4 +1,4 @@
-"""Laokoon'un şapkasız, iki kolu ayrı oynayan yakın plan takımı (portre parçalarından; kaynak levha 162v, Met): sH_lao_bas, sH_lao_govde, sH_lao_onkol, sH_lao_ust, sH_lao_yumruk.   python s_H_baba_yap.py"""
+"""Laokoon'un şapkasız, iki kolu ayrı oynayan yakın plan takımı (portre parçalarından; kaynak p_laokoon_*, Cleveland 1974.40, CC0): sH_lao_bas, sH_lao_govde, sH_lao_onkol, sH_lao_ust, sH_lao_yumruk.   python s_H_baba_yap.py"""
 import json, math, numpy as np, cv2
 from motor import KLASOR, f32, egri
 from s_H_gravur import yaz, poli, R, SIYAH, ALT1, ALT2, lerp, sg, yumusak
