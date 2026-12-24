@@ -40,7 +40,7 @@ Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası,
 Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502 (Universitätsbibliothek Heidelberg ve Bayerische Staatsbibliothek, kamu malı). Baskılar siyah beyazdır; onun yaptığı gibi mineye biz boyadık, örtülü yerleri tamamladık.
 Başta altınla dolan dize o kitabın 159. yaprağından, levhaya örnek olan resmin hemen altından: "Quicquid id est, timeo Danaos et dona ferentes" (Aeneis 2.49). Laokoon'un filmdeki sözü bu dizedir.
 Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
-Müzik ve efektler bu film için yapıldı; demir sesindeki metal ve tahta kayıtları rubberduck'ın (OpenGameArt, CC0). Seslendirme yapay ses.
+Müzik ve efektler bu film için yapıldı; demir ve sürgü seslerindeki metal ve tahta kayıtları rubberduck'ın (OpenGameArt, CC0). Seslendirme yapay ses.
 
 .
 .

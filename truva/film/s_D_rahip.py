@@ -21,15 +21,13 @@ def mizrak_(K, kam, hx, hy, sc, yon, tut, **kw):
 def bas3(K, kam, x, y, sc, rot=0., bakis=(-1., 0.), kirp=0., agiz=.3, kas=.6, sakal=(0., 0.), **kw):
     if abs(sakal[0])+abs(sakal[1]) > .5: kw['kukla'] = sakal_(*sakal)
     PO._koy(K, 'sD_bas', PO.yuz_laokoon(bakis, kirp, agiz, kas, 1.), x, y, kam, sc, rot, kw)
-def rahip3(K, kam, x, y, sc, ad, i, bas_rot=0., bakis=(-1., 0.), kirp=0., agiz=.3, kas=.6, sakal=(0., 0.), miz=None, tut=700, miz_yon=None, on_miz=False, yerg=.55, ton=None, basd=(0., 0.), ust=None, **kw):
-    b = bilgi(ad)['c'][i]; q = lambda n: (x+b[n][0]*sc, y+b[n][1]*sc); R = {}; ek = {} if ton is None else dict(ton=ton)
-    if yerg:
+def rahip3(K, kam, x, y, sc, ad, i, bas_rot=0., bakis=(-1., 0.), kirp=0., agiz=.3, kas=.6, sakal=(0., 0.), miz=True, tut=700, miz_yon=None, miz_maske=None, yerg=.55, ton=None, basd=(0., 0.), ust=None, **kw):
+    """ad, i: gövde çizimi (ust verilirse yalnız etek ve bacak); ust=(ad, i): belden yukarısı. miz: elinde mızrak var mı"""
+    b = bilgi(ad)['c'][i]; bu = bilgi(ust[0])['c'][ust[1]] if ust else b; q = lambda n: (x+bu[n][0]*sc, y+bu[n][1]*sc); R = {}; ek = {} if ton is None else dict(ton=ton)
+    if yerg:      # ayak dibinde temas karanlığı; ayak kalkınca açılır
         yer_golge(K[0], kam, x+16*sc, y+4*sc, 170*sc, 30*sc, yerg*.42)
-        for n in ('yerS', 'yerG'):
-            u = max(0., b[n][2]-30); yer_golge(K[0], kam, x+b[n][0]*sc, y+(b[n][1]+3)*sc, (74+.25*u)*sc, (15+.05*u)*sc, yerg*1.25*math.exp(-u/48))
-    if miz is not None or miz_yon is not None:
-        h = q('tutG'); yon = b['sapG'] if miz_yon is None else miz_yon
-        if not on_miz: R['uc'] = mizrak_(K, kam, h[0], h[1], sc, yon, tut, **ek)
+        for n in ('S', 'G'): u = max(0., b['a'+n][2]-30); yer_golge(K[0], kam, x+(b['ayak'+n][0]-10)*sc, y+(b['ayak'+n][1]+b['a'+n][2]-6)*sc, (74+.25*u)*sc, (15+.05*u)*sc, yerg*1.25*math.exp(-u/48))
+    if miz and 'tutG' in bu: h = q('tutG'); R['uc'] = mizrak_(K, kam, h[0], h[1], sc, bu['sapG'] if miz_yon is None else miz_yon, tut, maske=miz_maske, **ek)
     koy(K, cizim(ad, i), x, y, kam, sc=sc, **ek)
-    if ust: u_ad, u_i = ust; koy(K, cizim(u_ad, u_i), x, y, kam, sc=sc, **ek); b = bilgi(u_ad)['c'][u_i]
-    n = q('boyun'); R['bas'] = n; bas3(K, kam, n[0]+basd[0]*sc, n[1]+basd[1]*sc, sc, b['bas']*.55+bas_rot, bakis, kirp, agiz, kas, sakal, **ek); return R
+    if ust: koy(K, cizim(*ust), x, y, kam, sc=sc, **ek)
+    n = q('boyun'); R['bas'] = n; bas3(K, kam, n[0]+basd[0]*sc, n[1]+basd[1]*sc, sc, bu['bas']*.55+bas_rot, bakis, kirp, agiz, kas, sakal, **ek); return R

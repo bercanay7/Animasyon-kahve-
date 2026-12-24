@@ -17,7 +17,7 @@ motor.Parca.__init__ = _hizli
 import cv2, film, zaman as Z
 from motor import H, W
 if __name__ == '__main__':
-    k = sys.argv[1]; o = sys.argv[sys.argv.index('-o')+1] if '-o' in sys.argv else f'{motor.VERI}/sahne_D/cik.jpg'; A = [q for i, q in enumerate(sys.argv[2:], 2) if q != '-o' and sys.argv[i-1] != '-o']; D = film.modul('D'); kare = lambda v: D.kare(*Z.hikaye(v))
+    k = sys.argv[1]; o = sys.argv[sys.argv.index('-o')+1] if '-o' in sys.argv else f'{motor.VERI}/sahne_D/cik.jpg'; A = [q for i, q in enumerate(sys.argv[2:], 2) if q != '-o' and sys.argv[i-1] != '-o']; import importlib; D = importlib.import_module(os.environ.get('MOD', 's_D')); kare = lambda v: D.kare(*Z.hikaye(v))
     if k == 'kareler': film.yaz([(float(v), kare(float(v))) for v in A], o, *((4, 480) if len(A) > 12 else (3, 640)))
     elif k == 'serit': a, b, n = float(A[0]), float(A[1]), int(A[2]); film.yaz([(v, kare(v)) for v in np.linspace(a, b, n)], o, 4, 480)
     elif k == 'tek': cv2.imwrite(o if '-o' in sys.argv else A[1], kare(float(A[0])))

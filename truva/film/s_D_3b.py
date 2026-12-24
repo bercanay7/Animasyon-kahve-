@@ -183,21 +183,22 @@ def el_koy(s, g, J, y, cins, o):
     E_, D_ = g(J['el'+y]), g(J['dir'+y]); e = birim(E_-D_); a = math.atan2(e[1], e[0]); c = E_+e*20*o; b = 12.4*o; J['tut'+y] = c
     if cins == 'yumruk': rot = J.get('sap'+y, math.pi/2); yumruk(s, *c, b, rot=rot-math.pi/2, yan=J.get('yan'+y, 1), renk=TEN)
     else:
-        n = np.array((-e[1], e[0]))*(1 if y == 'S' else -1)*J.get('avuc'+y, 1); q = lambda u, v: tuple(E_+e*u*o+n*v*o); ac = J.get('acik'+y, 1.)
+        n = np.array((-e[1], e[0]))*(1 if y == 'S' else -1)*J.get('avuc'+y, 1); q = lambda u, v: tuple(E_+e*u*o+n*v*o); ac = J.get('acik'+y, 1.); q0 = q; dr = .60+.40*min(1., ac/.7); q = lambda u, v: q0(u, v*(1 if u < 45 else dr))      # acik küçükse parmaklar bitişir
         el_ciz(s, [q(2, -15), q(16, -21), q(36, -23), q(47, -14), q(48, 6), q(40, 20), q(20, 20), q(2, 14)], [([q(43, 17), q(58, 24+4*ac), q(68, 30+7*ac)], 11*o), ([q(47, 7), q(67, 11+2*ac), q(84, 14+4*ac)], 12.4*o), ([q(47, -5), q(70, -4), q(90, -5)], 12.8*o), ([q(43, -16), q(64, -19-3*ac), q(82, -23-6*ac)], 12*o)], ([q(14, -17), q(26, -33-3*ac), q(40, -44-6*ac)], 13*o, -1), kab=12*o, cizgiler=[([q(16, -8), q(28, 2), q(34, 14)], [.3*o, 1.1*o, .3*o], .4)], kont=1.7)
 RAHIP = dict(ceket=LAPIS, yen=TURUNCU, ic=BORDO, corap=KAHVE*1.25)
-def ciz(poz, g, kutu, k, giy=RAHIP, elS='acik', elG='yumruk', etekli=True, sade=False, tohum=1, kolsira=('G', 'S'), don=None):
+def ciz(poz, g, kutu, k, giy=RAHIP, elS='acik', elG='yumruk', etekli=True, tohum=1, kolsira=('G', 'S'), ustu=True):
     """-> (BGRA, bilgi). kutu: (x0,y0,x1,y1) birim"""
     J = iskelet(poz); [J.__setitem__(a, poz[a]) for a in ('tutam', 'sapS', 'sapG', 'yanS', 'yanG', 'avucS', 'avucG', 'acikS', 'acikG') if a in poz]; s = Boya(kutu, k, tohum); uzak, yakin = kolsira
     if etekli:
         P2 = etek(J, 196, 62, dalga=1.25, rb=(66, 55), kiv=10, tohum=9, amp=14); P1 = etek(J, 262, 46, kiv=9, tohum=5, amp=11); I1, I2 = Izgara(s, g, P1, 262, 620), Izgara(s, g, P2, 196, 660); etek_ciz(s, g, J, I1, giy['ic'], 8, on=False); sir = sorted('SG', key=lambda y: g.dz(J['diz'+y])+g.dz(J['ayak'+y]))
         for y in sir: bacak(s, g, J, y, giy['corap'])
         etek_ciz(s, g, J, I1, giy['ic'], 9, 7, cicek=54, tohum=5, derin=.8); etek_ciz(s, g, J, I2, giy['ceket'], 10, 9, tohum=9)
-    if J.get('tut_nokta') is not None: J['dirS'], J['elS'] = iki(J['omS'], J['tut_nokta']+birim(np.append(J['tut_nokta'][:2]-J['bel'][:2], 0))*12+V3(0, 0, 14), UST, ON, J['f']*-1+J['l']*.8+V3(0, 0, .15))
-    kl = lambda y: kol(s, g, J, y, giy['ceket'], giy['yen'], hand=elS if y == 'S' else elG); on = (g.dz(J['el'+uzak]) > g.dz(J['C'])+46 and poz.get('onde') is None) or poz.get('onde')
-    if not on: kl(uzak)
-    m = govde(s, g, J, giy['ceket']); ceket_ayrinti(s, g, J, m, giy['ceket'])
-    if on: kl(uzak)
-    kl(yakin)
+    if ustu:
+        if J.get('tut_nokta') is not None: J['dirS'], J['elS'] = iki(J['omS'], J['tut_nokta']+birim(np.append(J['tut_nokta'][:2]-J['bel'][:2], 0))*12+V3(0, 0, 14), UST, ON, J['f']*-1+J['l']*.8+V3(0, 0, .15))
+        kl = lambda y: kol(s, g, J, y, giy['ceket'], giy['yen'], hand=elS if y == 'S' else elG); on = (g.dz(J['el'+uzak]) > g.dz(J['C'])+46 and poz.get('onde') is None) or poz.get('onde')
+        if not on: kl(uzak)
+        m = govde(s, g, J, giy['ceket']); ceket_ayrinti(s, g, J, m, giy['ceket'])
+        if on: kl(uzak)
+        kl(yakin)
     b = {a: [float(v) for v in g(J[a])] for a in ('boyun', 'omS', 'omG', 'dirS', 'dirG', 'elS', 'elG', 'bel', 'ayakS', 'ayakG')}; [b.__setitem__(a, [float(v) for v in J[a]]) for a in ('tutS', 'tutG') if a in J]; [b.__setitem__('yer'+y, [float(v) for v in g(J['ayak'+y]*(1, 1, 0)+J['f0']*(18, 18, 0))]+[float(J['ayak'+y][2])]) for y in 'SG']; b['bas'] = float(math.atan2(g(J['boyun'])[0]-g(J['bel'])[0], -(g(J['boyun'])[1]-g(J['bel'])[1]))); return pisir(s), b
 def goster(im, zemin=(46, 52, 40)): a = im[..., 3:].astype(f32)/255; return (im[..., :3]*a+np.array(zemin, f32)*(1-a)).astype(np.uint8)
