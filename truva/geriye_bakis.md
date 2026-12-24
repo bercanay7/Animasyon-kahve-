@@ -31,6 +31,8 @@
 ## Kör eleştiri nasıl işe yaradı
 - Filmi yapmamış beş göz 540p sessiz taslağa ayrı görevlerle baktı (görüntü yönetmeni, sıradan izleyici, telefon, hareket ve süreklilik, simge). Birbirini tutan bulgular karede doğrulandı, sahnelere bölünüp sahne ekiplerine "ne görmek istiyoruz" cümlesiyle verildi. Dördünün birden beğendiği yerler "dokunma" listesine girdi.
 - **Üçüncü tur da boşa gitmedi.** İki turdan sonra "bitti" dediğim filmde yeni üç göz öpüşen gölge, kasık hizasında esir, sırıtan dinleyenler ve iki kafalı sarılma buldu. Yapanlar bu karelere defalarca bakmıştı; bulguların neredeyse hepsi ilk bakışta görülen yanlış okumalardı.
+- **Dördüncü bakışta düzeltmelerin yarısı silmekti.** Sarmal bukle, bıçak gölgesi, babanın ayağındaki köpek, üçgen aralıktaki tek göz, çocuğun göğsündeki yeşil öbek: hepsi sonradan eklenmiş ya da baskıdan kalmış ayrıntılardı, kalkınca kare düzeldi. Yanlış okunan şeye yeni bir şey eklemeden önce o olmadan bak.
+- **Yakın plan için uzak planı büyütme** dersi açılışta da çıktı: "Truvalılar aptal mıydı?" sorusunun üç yüzü baskının dokuz kat büyütülmüşüydü ve kâğıt maske duruyordu; levhanın iki insanı ve boyalı kral portresiyle yirmi dakikada düzeldi (`film/s_A_soru.py`).
 - En iyi fikirlerin çoğu bu turda çıktı: resmin kaynağı olan 1502 sayfası (159r) araştırma klasöründe duruyordu, kimse onu sahne olarak görmemişti. **Kaynağın kendisi çoğu zaman en iyi sahnedir;** varlık toplarken sayfanın yazısına da bakılır.
 
 ## Yeniden üretim
