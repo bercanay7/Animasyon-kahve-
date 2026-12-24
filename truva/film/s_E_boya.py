@@ -100,16 +100,20 @@ def ust(k=4):
     import os
     from s_E_parca import yerles, ust_uste, coz
     X0, Y0, w, h = 1062., 1952., 1480, 1640; yy, xx = np.mgrid[0:h, 0:w].astype(f32); X, Y = (xx+.5)/k+X0, (yy+.5)/k+Y0; T = Tuval(X0, Y0, X0+w/k, Y0+h/k, k)
-    SOL = [(1112, 2150), (1122, 2200), (1125, 2226), (1133, 2246), (1147, 2260), (1168, 2269), (1190, 2277), (1210, 2286), (1230, 2297), (1250, 2290), (1262, 2262), (1240, 2200), (1180, 2150)]; SAG = [(1402, 2150), (1402, 2200), (1396, 2230), (1385, 2251), (1370, 2267), (1352, 2278), (1334, 2287), (1318, 2286), (1290, 2272), (1262, 2262), (1290, 2200), (1340, 2150)]; PEL = [(1100, 2130), (1100, 2212), (1130, 2208), (1158, 2190), (1190, 2186), (1222, 2194), (1262, 2244), (1284, 2242), (1312, 2226), (1330, 2196), (1392, 2180), (1404, 2130)]; EL = [(1200, 2272), (1204, 2300), (1212, 2324), (1236, 2334), (1262, 2332), (1268, 2346), (1290, 2345), (1294, 2330), (1314, 2326), (1332, 2302), (1336, 2282), (1312, 2262), (1262, 2240), (1222, 2260)]
-    m = np.maximum.reduce([T.maske(q, y) for q, y in ((SOL, .5), (SAG, .5), (PEL, .5), (EL, 2.6))]); G = yerles('l_sinon_govde', k, X0, Y0, w, h, (1-yum(Y, 2196, 2222))[..., None]); e = yerles('l_sinon_eller', k, X0, Y0, w, h, (m*yum(Y, 2146, 2172))[..., None]); p = yerles('p_sinon_govde', k, X0, Y0, w, h, (1-yum(Y, 2150, 2185))[..., None]); p *= np.maximum(1-yum(Y, 2085, 2120), np.clip(np.maximum(G[..., 3], e[..., 3])/255, 0, 1))[..., None]; im = np.clip(coz(ust_uste(ust_uste(G, e), p))+.5, 0, 255).astype(np.uint8)
+    SOL = [(1112, 2150), (1122, 2200), (1125, 2226), (1133, 2246), (1147, 2260), (1168, 2269), (1190, 2277), (1210, 2286), (1230, 2297), (1250, 2290), (1262, 2262), (1240, 2200), (1180, 2150)]; SAG = [(1402, 2150), (1402, 2200), (1396, 2230), (1385, 2251), (1370, 2267), (1352, 2278), (1334, 2287), (1318, 2286), (1290, 2272), (1262, 2262), (1290, 2200), (1340, 2150)]; PEL = [(1100, 2130), (1100, 2212), (1130, 2208), (1158, 2190), (1190, 2186), (1222, 2194), (1262, 2244), (1284, 2242), (1312, 2226), (1330, 2196), (1392, 2180), (1404, 2130)]; EL = [(1205, 2272), (1206, 2300), (1206, 2327), (1217, 2333), (1217, 2349), (1226, 2358), (1245, 2357), (1262, 2348), (1270, 2341), (1283, 2345), (1296, 2347), (1311, 2349), (1319, 2341), (1320, 2316), (1328, 2310), (1328, 2288), (1322, 2268), (1290, 2246), (1262, 2240), (1222, 2255)]
+    m = np.maximum.reduce([T.maske(q, y) for q, y in ((SOL, .5), (SAG, .5), (PEL, .5), (EL, 2.6))]); h_ = coz(yerles('l_sinon_eller', k, X0, Y0, w, h, np.ones((h, w, 1), f32))); h_ = ((h_[..., :3].min(2) > 88) & (h_[..., 3] > 128) & (Y > 2236) & (X > 1190) & (X < 1345)).astype(np.uint8); h_ = cv2.dilate(cv2.morphologyEx(h_, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9*k)|1,)*2)); m = np.maximum(m, cv2.GaussianBlur(h_.astype(f32), (0, 0), 1.6*k)*1.); G = yerles('l_sinon_govde', k, X0, Y0, w, h, (1-yum(Y, 2196, 2222))[..., None]); e = yerles('l_sinon_eller', k, X0, Y0, w, h, (m*yum(Y, 2146, 2172))[..., None]); p = yerles('p_sinon_govde', k, X0, Y0, w, h, (1-yum(Y, 2150, 2185))[..., None]); p *= np.maximum(1-yum(Y, 2085, 2120), np.clip(np.maximum(G[..., 3], e[..., 3])/255, 0, 1))[..., None]; im = np.clip(coz(ust_uste(ust_uste(G, e), p))+.5, 0, 255).astype(np.uint8)
     for u_, b in (('.png', cv2.imencode('.png', im)[1].tobytes()), ('.json', json.dumps(dict(olcek=k, x0=X0, y0=Y0, mil=[1262., 2322.], boyun=[1256., 2008.])).encode())): g = f'{KLASOR}/sE_ust.{os.getpid()}.tmp'; open(g, 'wb').write(b); os.replace(g, f'{KLASOR}/sE_ust{u_}')
     e8, j8 = cv2.imread(f'{KLASOR}/l_sinon_eller.png', -1), json.load(open(f'{KLASOR}/l_sinon_eller.json')); k8 = j8['olcek']; m8 = cv2.warpAffine(m, np.float32([[k8/k, 0, (X0-j8['x0'])*k8], [0, k8/k, (Y0-j8['y0'])*k8]]), (e8.shape[1], e8.shape[0]), flags=cv2.INTER_LINEAR); e8[..., 3] = (e8[..., 3]*np.clip(m8, 0, 1)).astype(np.uint8)
     for u_, b in (('.png', cv2.imencode('.png', e8)[1].tobytes()), ('.json', json.dumps(dict(olcek=k8, x0=j8['x0'], y0=j8['y0'], mil=[1262., 2322.])).encode())): g = f'{KLASOR}/sE_eller8.{os.getpid()}.tmp'; open(g, 'wb').write(b); os.replace(g, f'{KLASOR}/sE_eller8{u_}')
     print('sE_ust', im.shape)
 def ust_taze():
-    import os
+    import os, time
     t = lambda q: os.path.getmtime(f'{KLASOR}/{q}.png') if os.path.exists(f'{KLASOR}/{q}.png') else 0
-    if t('sE_ust') < max(map(t, UST_KAY)): ust()
+    for _ in range(6):                                      # el parçası o an yazılıyorsa bekler; olmazsa eldeki sE_ust ile sürer
+        if t('sE_ust') >= max(map(t, UST_KAY)): return
+        try: return ust()
+        except Exception as x: print('sE_ust bekliyor', repr(x)[:80]); time.sleep(.5)
+    if not t('sE_ust'): ust()
 # ---------- çobanın yumruğu (rahibin mızrak kavrayan eli, levhanın kendi çizgisi) ve turuncu yeni
 def coban_el():
     t0 = time.time(); P = Ressam(2712, 2124, 3012, 2536); T, U = P.T, P.U; O_, d_, n_ = np.array([2780., 2212.]), np.array([.53, .848]), np.array([-.848, .53]); Q = lambda *q: [tuple(O_+a*d_+b*n_) for a, b in q]
@@ -144,4 +148,4 @@ def sac(k=8):
     P.ic(K, .92, R(.075, .045, .03), 7); P.altin_cizgi(G, 9); P.A = P.genis(m, 1.7); C, A = P.dokusu(11, .6); yaz_parca('sE_sac', T, (0, 8), C=C, A=A)
 if __name__ == '__main__':
     if sys.argv[1] == 'altN': alt_govde(L=[int(v) for v in sys.argv[2:]]); sys.exit()
-    for q in (['alt', 'el', 'kep', 'ust'] if sys.argv[1] == 'hepsi' else sys.argv[1:]): dict(alt=alt_govde, el=coban_el, kep=kep, ust=ust, sac=sac)[q]()
+    for q in (['alt', 'el', 'kep', 'sac', 'ust'] if sys.argv[1] == 'hepsi' else sys.argv[1:]): dict(alt=alt_govde, el=coban_el, kep=kep, ust=ust, sac=sac)[q]()
