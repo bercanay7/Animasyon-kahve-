@@ -66,7 +66,7 @@ def beste():
     a4 = P0('A4')+.12; cal(OYUN*3, .30, 158, 'lavta', -7, son=a4-.05); cal([(n, d) for n, d in [('D3', 1), ('A3', 1), ('A3', 1)]*14], .30, 158, 'bas', -9, son=a4-.05); ritim(.30, a4-.1, 158, 'D.t.t.', -13); yayla(OYUN*2, P0('A2')+.05, 158, 'tiz', -13, son=P0('A3')+.1, dem=['A4']); cal(OYUN*2, P0('A2')+.05, 158, 'lir', -11, 12, .3, son=a4-.05)
     for q in (1.0, 1.75, 2.45, 3.15): tok(q, -9, .55); koy(E_, pk('wood_cracking_02', 1.25), q+.02, -11)
     for q, k in ((3.62, 0), (3.70, 3)): koy(E_, pk('wood_falling_03', 1.3), q, -10, -.3)
-    for i in range(8): q = P0('A2')+.25+i*.36; vus(q, .36, -17, -.5 if i % 2 == 0 else .5); koy(E_, tel_ses(62+[0, 2, 4, 7, 9, 12, 14, 16][i], 'lavta', .8, i), q+.34, -9); tok(q+.36, -15, .35)
+    for i in range(8): q = P0('A2')+.25+i*.36; vus(q, .36, -17, -.5 if i % 2 == 0 else .5); soz = q+.34 < A('A02', 1)+.05; koy(E_, tel_ses(62+[0, 2, 4, 7, 9, 12, 14, 16][i], 'lavta', .8, i), q+.34, -16 if soz else -9); tok(q+.36, -21 if soz else -15, .35)          # sayı ve "somon" sözcüğü tellerin altında kalmasın
     vus(S('A03', 'duvağı'), .7, -20, 0, 900, 5000); koy(E_, yay([(38, a4-P0('A3')+.1, 0.)], 'pes', atak=.3), P0('A3')+.9, -30)
     dem(['D2', 'Eb3'], a4+.05, S('A04', 'salonun')-.05, -15, atak=.9); koy(E_, dongu(kayit('ates_yakin' if os.path.exists(EFK+'/ates_yakin.wav') else 'torches'), int(1.6*SR)), a4+.1, -20)
     t0 = S('A04', 'salonun')-.05; vus(t0, 1.15, -8, -.2, 260, 2400); [koy(E_, tel_ses(74-i*2+(i % 2), 'lir', .8, i), t0+.05+i*.075, -9, .4-.09*i) for i in range(14)]; tok(t0+1.15, -3, 1.1, -.5, 'salon'); koy(E_, pk('wood_falling_05', 1.1), t0+1.2, -9, -.5); koy(E_, pk('metal_falling_01', 1.5), t0+1.45, -16, -.5)
