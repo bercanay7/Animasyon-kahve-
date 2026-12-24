@@ -24,4 +24,40 @@ def kur():
         for x in (-46.6, -39.4): C.firca([(x, -10), (x+.8, 0), (x, 10.4)], .8, (.9, .9), n=30)
         for y in (-6.4, 0, 6.4): D = np.array([(-46, y), (-43, y-2.6), (-40, y), (-43, y+2.6), (-46, y)]); [C.firca([p, q], .7, (.9, .9), n=8) for p, q in zip(D, D[1:])]
     KS.KESIK['sJ_kol'] = dict(fig=[], mil=(0, 0), ek=kol, kutu=(-164, -36, 16, 44), olcek=10, delik=200, ada=80, kontur=1.1); KS.yap('sJ_kol')
-if __name__ == '__main__': kur()
+if __name__ == '__main__' and sys.argv[1:] == ['kur']: kur()
+# ---------------------------------------------------------------- Kassandra'nın eklemli bedeni (s_I_insan.insan(giysi='kas')) ve sütunlu kapı.  python s_J_parca.py beden
+def beden():
+    import cv2, s_I_beden_yap as BY, kass_kes as KS, kass_cizim as KC
+    from motor import egri
+    E_ = lambda P, n=90: egri(np.array(P, float), n)
+    def govde(C):
+        C.beden('turkuaz', (-27, -106, 27, -106), (0, -24, 17), (3, 160, 54), 9, 17, boyun=(0, -105, 9.4, 26), ayak=True, yaka=None, bant=6.)
+        C.dolu('gomlek', 'serit', E_([(-8, -108), (0, -84), (8, -108), (5, -99), (0, -96), (-5, -99), (-8, -108)], 60), .9); C.dolu('yaka', 'altin', E_([(-13, -110), (-9, -111), (0, -86), (9, -111), (13, -110), (1.6, -77), (-1.6, -77), (-13, -110)], 80), 1.1)
+    BY.kes('sI_u_kas', (0, 0), govde, (-78, -150, 80, 182), olcek=6, delik=300)
+    def yen(C):
+        r = np.random.default_rng(3); P = KC.boru([(-6, 0), (20, -.4), (44, 0), (66, .4)], [22, 25, 25, 31], 60, -.7); q = np.linspace(-math.pi/2, -3*math.pi/2, 16)[1:-1]; P = np.vstack([P, np.stack([-6+11*np.cos(q), 11*np.sin(q)], 1)])
+        B = E_([(56, -9), (66, -12.4), (78, -12.2), (90, -9.6), (100, -7.2), (102, 0), (100, 7.2), (90, 10), (78, 12.8), (66, 12.6), (56, 9.6), (54, 0), (56, -9)], 110); C.dolu('kolluk', 'beyaz', B, 1.25)
+        for L in ([(60, -7), (76, -8.6), (97, -4.4)], [(60, 0), (78, -1.4), (98, -.4)], [(60, 6.4), (78, 7.6), (97, 4.4)], [(72, 3), (82, 3.6), (90, 2.8)]): C.firca(L, [.4, .9, .4], (.2, .15), n=40)
+        C.dolu('kol', 'turkuaz', P, 1.3); C.kivrim([(0, 4), (28, 6), (62, 9)], .9, 1, 6, 2.2, r); C.kivrim([(6, -5), (34, -4), (62, -7)], .8, 1, 5, 2.4, r); C.dolu('yen_k', 'altin', E_([(62, -15.4), (66.4, -15.8), (69, 0), (66.4, 15.8), (62, 15.4), (64.6, 0), (62, -15.4)], 60), .95)
+    def manset(C): C.dolu('manset', 'altin', E_([(97.6, -8.6), (105.4, -7.4), (106, 0), (105.4, 7.4), (97.6, 8.6), (98, 0), (97.6, -8.6)], 60), 1.1); [C.firca([(x, -6), (x+.5, 0), (x, 6)], .7, (.8, .8), n=20) for x in (99.6, 103.6)]
+    T = lambda x, y: (105+(x+40)*.78, y*.78)
+    def pence(C):      # bükülmüş parmaklar: hem omuz kavrar hem tırmalar. Tırnak uçları UCP
+        yen(C); C.dolu('bp', 'ten', KC.boru([T(-32, 9), T(-24, 16.4), T(-14, 19.6)], [6.4, 5.8, 4.2], 50, .3), 1.05); K_ = [(-18, -8.4), (-15.6, -3), (-16, 3), (-19, 8.4)]; O_ = [(-8.4, -15.6), (-6.2, -6.4), (-7.2, 4.6), (-12.6, 12.6)]
+        for i in (3, 0, 2, 1):
+            t = UC[i]; w = [5.5, 5.2, 4.7, 3.6] if i != 3 else [4.8, 4.5, 4., 3.2]; k, o = K_[i], O_[i]; C.dolu(f'p{i}', 'ten', KC.boru([T(*k), T((k[0]+o[0])/2, (k[1]+o[1])/2-1), T(*o), T(t[0]-1.6, t[1])], w, 60, .25), 1.05); u = np.array(T(t[0]-2.6, t[1])); C.firca([u+(1.6, -1.3), u+(-.6, 0), u+(1.6, 1.3)], [.4, .6, .4], (.3, .3), n=16)
+        C.dolu('el', 'ten', E_([T(*q) for q in [(-40, -8.6), (-31, -11.6), (-21, -12.4), (-15.4, -9), (-13.6, -3), (-14, 3), (-16.6, 9), (-22, 12), (-31, 11.4), (-40, 8.6), (-41, 0), (-40, -8.6)]], 110), 1.1)
+        for a, b in (((-19, -7.4), (-33, -5.6)), ((-17.6, -2), (-34, -1.6)), ((-18, 3.4), (-34, 2.6)), ((-20.6, 8), (-33, 6))): C.firca([T(*a), T((a[0]+b[0])/2, (a[1]+b[1])/2-.8), T(*b)], [.9, .5, .2], (.8, .1), n=24)
+        manset(C)
+    def el(C, tut): yen(C); C.el_('el', 103.6, 0, 0, 23. if tut else 31., -1, tut); manset(C)
+    for ad, f in (('pence', pence), ('avuc', lambda C: el(C, False)), ('tut', lambda C: el(C, True))): BY.kes(f'sI_k_kas_{ad}', (0, 0), f, (-24, -34, 156, 34), olcek=9, delik=200, ada=80, kontur=1.1)
+    def tapinak(C):
+        """sütunlu küçük tapınak kapısı: iki yivli altın sütun, kiriş, üçgen alınlık; mil eşiğin ortası"""
+        C.dolu('duvar', 'tugla', np.array([(-96, 0), (96, 0), (96, -262), (-96, -262)]), 1.4, ton=[.72, .70, .74]); C.dolu('ic', 'koyu', np.array([(-50, 0), (50, 0), (50, -214), (-50, -214)]), 1.4, ton=[.5, .5, .6], altin=.05)
+        for i in range(3): C.dolu(f'bas{i}', 'altin', np.array([(-112-i*8, 10+i*9), (112+i*8, 10+i*9), (112+i*8, 1+i*9), (-112-i*8, 1+i*9)]), 1.2, ton=[.62, .66, .74])
+        for s_ in (-1, 1):
+            x = s_*72; C.dolu(f's{s_}', 'altin', np.array([(x-15, -12), (x+15, -12), (x+12.6, -212), (x-12.6, -212)]), 1.5, ton=[.80, .84, .90]); [C.firca([(x+u*12.4, -14), (x+u*11.6, -110), (x+u*10.6, -210)], [.7, 1., .7], (.6, .6), n=60) for u in (-.72, -.36, 0, .36, .72)]; C.dolu(f't{s_}', 'altin', np.array([(x-21, 1), (x+21, 1), (x+18, -13), (x-18, -13)]), 1.3, ton=[.74, .78, .86]); C.dolu(f'b{s_}', 'altin', E_([(x-13, -211), (x-22, -218), (x-22, -230), (x+22, -230), (x+22, -218), (x+13, -211), (x-13, -211)], 50), 1.3, ton=[.86, .90, .96])
+        C.dolu('kiris', 'altin', np.array([(-110, -230), (110, -230), (110, -256), (-110, -256)]), 1.5, ton=[.74, .78, .86]); [C.firca([(x, -236), (x, -250)], 1.2, (.8, .8), n=10) for x in range(-100, 104, 12)]; C.dolu('alinlik', 'altin', np.array([(-124, -256), (124, -256), (0, -318)]), 1.7, ton=[.80, .84, .92]); C.dolu('alinlik_ic', 'lacivert', np.array([(-88, -263), (88, -263), (0, -306)]), 1.2, altin=.4)
+    BY.kes('sJ_tapinak', (0, 0), tapinak, (-140, -330, 140, 44), olcek=4, delik=100)
+    for a in ('sI_u_kas', 'sI_k_kas_pence', 'sI_k_kas_avuc', 'sI_k_kas_tut', 'sJ_tapinak'): BY.yap(a)
+UCP = [(105+(x+40)*.78, y*.78) for x, y in UC]           # pençenin dört tırnağı: kol parçası birimi (omuz 0,0)
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'beden': beden()

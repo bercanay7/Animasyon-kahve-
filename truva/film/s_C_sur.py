@@ -5,9 +5,13 @@ from motor import *
 import oyun as O, masal as MS, portre as PO, s_H_deniz as HD
 from s_C_siper import KN, CEN5, YK, YU, TEPE, SOL, uz
 DENIZ_KAM = (520., 200., 4.2)                                                     # dünya: y_deniz; ufuk (y=150) ekranda 330/1080
-DENIZ_AY = dict(yh=330., zz=1., ada_x=520., gokz=4.2, dal=.35)                    # aynı kadraj: s_H_deniz.deniz(t=t, **DENIZ_AY)
-DIREK = (556.5, 120.5)                                                            # ipucu direk: adanın belindeki çukur (y_deniz)
-BEL = [(536, 105.4), (540, 111.5), (544, 113.6), (548, 115.9), (552, 118.4), (556, 120.5), (560, 120.3), (564, 119.4), (568, 118.8), (572, 117.6)]
+DENIZ_AY = dict(yh=330., zz=1., ada_x=520., gokz=4.2, dal=.35, yeni=True)         # aynı kadraj: s_H_deniz.deniz(t=t, **DENIZ_AY); ada H'nin yeni adası (sH_ada)
+DIREK = (556., 121.3)                                                             # ipucu direk: adanın belindeki çukur (y_deniz)
+@functools.lru_cache(1)
+def bel_():
+    """adanın sırt çizgisi, belin çevresinde (parçanın alfasından)"""
+    p = parca('sH_ada'); k, R, _ = p.d[0]; return [(x, p.y0+int(np.argmax(R[:, int((x-p.x0)*k), 3] > 128))/k) for x in np.arange(540, 574, .5)]
+def bos_deniz(t, **k): return HD.deniz(t=t, **{**DENIZ_AY, **k})
 KRAL_X, KRAL_Y, KRAL_B, KOL = 512., 372., 640., 447.
 FILO = [('m_gemi_3', 672, 156.4, 0)]+[('m_gemi_2' if j < 0 else 'm_gemi_1' if i % j == 1 else 'm_gemi_2', x, y, (i*3+i//2) % 2) for i, (j, x, y) in enumerate(((3, 404, 156.6), (3, 432, 157.2), (3, 462, 156.5), (3, 494, 157.4), (3, 527, 156.8), (3, 590, 157.2), (3, 622, 156.6), (3, 650, 157.5), (3, 712, 156.8), (3, 740, 157.2), (3, 372, 157.2), (3, 418, 164), (3, 470, 163), (4, 520, 165), (4, 573, 163.5), (4, 628, 165), (4, 680, 163.6), (3, 742, 165), (3, 352, 165), (-1, 447, 178), (-1, 556, 175), (-1, 606, 184), (-1, 700, 178), (-1, 764, 180), (-1, 326, 180), (-1, 492, 200), (-1, 652, 212), (-1, 790, 214), (-1, 380, 214)))]
 GEMI_BOY = dict(m_gemi_1=1.02, m_gemi_2=.92, m_gemi_3=.80)
@@ -26,7 +30,7 @@ def filo(K, kam, t, sil=lambda i, x: 0., a=1.):
 def direk(K, t, g, kam=DENIZ_KAM):
     """adanın belinin ardında tek bir direk ucu: ince altın, ucunda küçük flama; g 0..1 parlaklık"""
     if g <= 0: return K
-    F, E = K; X, Y, z = kam; e = lambda x, y: ((x-X)*z*S+W/2, (y-Y)*z*S+H/2); x, y = DIREK; sal = .25*math.sin(t*1.1); m = np.zeros((H, W), np.uint8); P = np.array([e(a, b) for a, b in BEL]+[e(BEL[-1][0], 60), e(BEL[0][0], 60)]); cv2.fillPoly(m, [np.round(P*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)[..., None]/255*g
+    F, E = K; X, Y, z = kam; e = lambda x, y: ((x-X)*z*S+W/2, (y-Y)*z*S+H/2); x, y = DIREK; sal = .25*math.sin(t*1.1); m = np.zeros((H, W), np.uint8); BEL = bel_(); P = np.array([e(a, b) for a, b in BEL]+[e(BEL[-1][0], 60), e(BEL[0][0], 60)]); cv2.fillPoly(m, [np.round(P*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)[..., None]/255*g
     G = F.copy(); u = (x+sal, y-16.5); koyu, al = (.10, .075, .09), (.42, .72, .90)
     for dx_ in (-6.5, 7.5): cizgi(G, np.array([e(u[0], u[1]+1.5), e(x+dx_, y+9)]), .62*z*S, koyu, .8); cizgi(G, np.array([e(u[0], u[1]+1.5), e(x+dx_, y+9)]), .30*z*S, al, .9)
     cizgi(G, np.array([e(x, y+6), e(*u)]), 1.75*z*S, koyu, 1.); cizgi(G, np.array([e(x, y+6), e(*u)]), .85*z*S, al, 1.)
@@ -66,7 +70,7 @@ def uc_yolu(t, CEN):
     return kf(t, L)
 def duvar(t, q):
     """q: anlar (tDAL tON tKUS tSAB tUYA tKI tDEN tYOK, CEN)"""
-    yh, zz, s, dx = kamera(t, q); ax = DENIZ_AY['ada_x']; gz = DENIZ_AY['gokz']; k = gok_kam(yh, zz, ax, gz); K = HD.deniz(yh=yh, zz=zz, t=t, dal=DENIZ_AY['dal'], ada_x=ax, gokz=gz); K = (K[0].copy(), K[1].copy()); r = lambda i: (i*.61803+.17) % 1
+    yh, zz, s, dx = kamera(t, q); ax = DENIZ_AY['ada_x']; gz = DENIZ_AY['gokz']; k = gok_kam(yh, zz, ax, gz); K = bos_deniz(t, yh=yh, zz=zz); K = (K[0].copy(), K[1].copy()); r = lambda i: (i*.61803+.17) % 1
     n = O.adim(t, q.CEN); f = kis((n-1+min(1., (t-q.CEN[n-1])/.10))/9) if n else 0.; gun = float(sg(t, q.tSAB-.10, q.tUYA+.30))
     t0 = q.tKI-.26; sil = lambda i, x: (t-t0-.26*r(i))/.50
     if t < q.tDEN+.35: filo(K, k, t, sil if t > t0 else (lambda i, x: 0.))
@@ -90,7 +94,7 @@ def duvar(t, q):
 if __name__ == '__main__':
     import sys, time, types; from zaman import A
     import s_C as C
-    q = types.SimpleNamespace(**{k: getattr(C, k) for k in 'tDAL tSEH tON tKUS tSAB tUYA tKI tDEN tTEK tYOK CEN'.split()}); print({k: (round(v, 2) if not isinstance(v, list) else [round(x, 2) for x in v]) for k, v in vars(q).items()}); T = []
+    q = C.q; T = []
     for t in map(float, sys.argv[2:]): t0 = time.time(); F = bitir(duvar(t, q), int(t*30)); print(t, round(time.time()-t0, 2), flush=True); T.append(cv2.resize(F, (854, 480), interpolation=cv2.INTER_AREA))
     while len(T) % 3: T.append(T[-1]*0)
     cv2.imwrite(sys.argv[1], np.vstack([np.hstack(T[i:i+3]) for i in range(0, len(T), 3)]), [1, 90])

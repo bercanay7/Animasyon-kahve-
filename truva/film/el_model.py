@@ -53,7 +53,7 @@ class El:
         """önkol koordinatı: (bilekten geriye uzaklık, normal yarıçap, cm/yarıçap, sırttan ölçülen açı)"""
         bx, bz = s.o['bilek']; k = p.astype(f32) @ s.KM.astype(f32); ex, ez = k[:, 0]/bx, k[:, 2]/bz; rr = np.sqrt(ex*ex+ez*ez); return k[:, 1], rr, np.where(rr > 1e-3, np.sqrt((ex*bx)**2+(ez*bz)**2)/np.maximum(rr, 1e-3), bz), np.arctan2(ex, ez)
     def ek(s, p, i, K=None):
-        pr, yv = s.ekler[i]; y, rr, kat, _ = K if K is not None else s.kolda(p); Y = np.array([q[0] for q in pr], np.float64); F_ = np.interp(y, Y, [q[1] for q in pr]); a = (rr-F_)*kat*.80; b = np.maximum(Y[0]-y, y-Y[-1]); return np.where((a > -yv) & (b > -yv), np.sqrt(np.maximum(a+yv, 0)**2+np.maximum(b+yv, 0)**2)-yv, np.maximum(a, b))
+        pr, yv = s.ekler[i][:2]; kf = s.ekler[i][2] if len(s.ekler[i]) > 2 else .80; y, rr, kat, _ = K if K is not None else s.kolda(p); Y = np.array([q[0] for q in pr], np.float64); F_ = np.interp(y, Y, [q[1] for q in pr]); a = (rr-F_)*kat*kf; b = np.maximum(Y[0]-y, y-Y[-1]); return np.where((a > -yv) & (b > -yv), np.sqrt(np.maximum(a+yv, 0)**2+np.maximum(b+yv, 0)**2)-yv, np.maximum(a, b))
     def parmak(s, p, i):
         q = s.hepsi[i]; uz = _kure(p, q['c'], q['R']); yk = uz < (1.35 if i < 4 else 1.6); o = uz.copy()
         if not yk.any(): return o
@@ -62,9 +62,9 @@ class El:
         for j in (1, 2): n = birim(S[j-1]+S[j]); d = smin(d, _kure(p, P[j]+n*r[j]*.42*bg, r[j]*(.66 if j == 1 else .60)), .24)      # boğum başı: bükülünce köşeli durur
         for j in (0, 1, 2): c = P[j]*(.50 if j else .35)+P[j+1]*(.50 if j else .65)-S[j]*r[j+1]*.26; d = smin(d, _kure(p, c, r[j+1]*.90), .30)      # içteki et yastıkları
         o[yk] = d; return o
-    def alan(s, p):
+    def alan(s, p, sert=False):
         """(uzaklık, kimlik): kimlik 0 avuç ve bilek, 1..4 işaretten serçeye, 5 başparmak"""
-        p = p.astype(f32); a = s.avuc(p); D = [s.parmak(p, i) for i in range(5)]; U = np.stack([smin(a, D[i], 1.25 if i < 4 else 1.5) for i in range(5)], 1); d, kk = U.min(1), np.stack([a]+D, 1).argmin(1)
+        p = p.astype(f32); a = s.avuc(p); D = [s.parmak(p, i) for i in range(5)]; U = np.stack([np.minimum(a, D[i]) if sert else smin(a, D[i], 1.25 if i < 4 else 1.5) for i in range(5)], 1); d, kk = U.min(1), np.stack([a]+D, 1).argmin(1)
         if s.ekler:
             K = s.kolda(p)
             for i in range(len(s.ekler)): e = s.ek(p, i, K); v = e < d; d = np.where(v, e, d); kk = np.where(v, 6+i, kk)
@@ -88,7 +88,7 @@ class El:
         O, (D, K) = yur(xx.ravel()[i0]/k+g.x0, yy.ravel()[i0]/k+g.y0, np.maximum(bas[i0], 0), son, 34, .006); v = K >= 0; i = i0[v]; p = O[v]+yn*D[v, None]; Kv = K[v]; Dv = D[v]
         e_ = .025; J = np.array([(1, -1, -1), (-1, -1, 1), (-1, 1, -1), (1, 1, 1)], np.float64); n = sum(q_[None]*s.alan(p+q_*e_)[0][:, None] for q_ in J); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-9)
         F = lambda v_, z=0.: _yaz(np.full((h*w,)+v_.shape[1:], z, f32), i, v_).reshape((h, w)+v_.shape[1:]); L = birim(V(*isik)) @ R; sy = ((i % w) % 2 == 0) & ((i//w) % 2 == 0); ps, ns = p[sy], n[sy]; ao = np.zeros(len(ps))
-        for u, g_ in ((.22, 1.), (.55, .72), (1.1, .46), (2.0, .26)): ao += g_*np.clip((u-s.alan(ps+ns*u)[0])/u, 0, 1)
+        for u, g_ in ((.22, 1.), (.55, .72), (1.1, .46), (2.0, .26)): ao += g_*np.clip((u-s.alan(ps+ns*u, True)[0])/u, 0, 1)
         tg = np.full(len(ps), .10); gl = np.ones(len(ps))
         for _ in range(12): q_ = s.alan(ps+ns*.06+L*tg[:, None])[0]; gl = np.minimum(gl, np.clip(.5+q_/(.26*tg+.06)*.5, 0, 1)); tg += np.clip(q_, .14, .9)
         def yari(v_): A = np.zeros((h//2, w//2), f32); B_ = np.zeros((h//2, w//2), f32); a_, b_ = i[sy]//w//2, i[sy] % w//2; A[a_, b_] = v_; B_[a_, b_] = 1; A, B_ = cv2.GaussianBlur(A, (0, 0), .8), cv2.GaussianBlur(B_, (0, 0), .8); return cv2.resize(A/np.maximum(B_, 1e-3), (w, h), interpolation=cv2.INTER_LINEAR)
@@ -128,10 +128,11 @@ class Gorunus:
         q = g.E.hepsi[i]; f = np.radians(np.linspace(f0, f1, n)); d, S = q['D'][j], q['S'][j]; yan = np.cross(d, S); c = q['P'][j]+(q['P'][j+1]-q['P'][j])*t; u = np.linspace(-1, 1, n); C = c+np.outer(egri*(1-u*u), d); Y = np.outer(np.cos(f), S)+np.outer(np.sin(f), yan); return g.yuzey(C, Y, bas)
     def parcala(g, p, pay=.16, en=3):
         """yüzey eğrisinin görünen parçaları (dünya noktaları)"""
-        P, v = g.gorunur(p, pay); o, b = [], None
+        P, v = g.gorunur(p, pay); o, b = [], None; ad = np.linalg.norm(np.diff(P, axis=0), axis=1); sic = np.r_[ad > max(2.6*float(np.median(ad)), .35), True]      # komşu parmağa sıçrayan yerde kesilir
         for i, q in enumerate(np.r_[v, False]):
             if q and b is None: b = i
-            if not q and b is not None:
-                if i-b >= en: o.append((P[b:i], (b, i)))
+            if b is not None and (not q or sic[i]):
+                e = i if not q else i+1
+                if e-b >= en: o.append((P[b:e], (b, e)))
                 b = None
         return o

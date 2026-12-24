@@ -130,6 +130,18 @@ def kep(k=8):
     P.ic([(TUY+TUY[:1], 2.6, (1, 1))], .95, t=1); P.kumas(my, (.10, .10, .42), P.isik([], [([(-34, -18), (-52, -38), (-76, -62)], [3, 7, 4], .5, 2)]), None, .8, (4., 2.), 5, .4, .8, .1); P.ic([([(-32, -17), (-52, -36), (-78, -64)], [1.4, 1.2, .5], (.3, .1))]+[([(-36-6*i, -20-7*i), (-34-7*i, -30-7*i)], [.9, .2], (.3, .1)) for i in range(6)]+[([(-36-6*i, -20-7*i), (-46-6*i, -20-6*i)], [.9, .2], (.3, .1)) for i in range(5)], .8, R(.05, .04, .13), 7)
     P.ic([(TEP+TEP[:1], 3., (1, 1))], .95, t=9); P.kumas(mt, (.44, .27, .055), P.isik([], [([(-40, -14), (-24, -31), (2, -37), (24, -31)], [4, 9, 9, 3], .95, 3), ([(8, -14), (24, -18), (38, -10)], [3, 6, 3], .45, 3)]), np.clip(yum(P.X, 10, 52)*.45+yum(P.Y, -12, 6)*.35, 0, 1), -.35, (4.4, 2.1), 11, .5, 1., .13); P.ic([([(4, -42), (-4, -26), (-6, -8)], [.6, 1.8, .6], (.1, .1)), ([(4, -42), (22, -26), (28, -8)], [.6, 1.8, .6], (.1, .1)), ([(4, -42), (-22, -28), (-32, -8)], [.5, 1.5, .5], (.1, .1))], .8, R(.10, .07, .03), 13); P.altin_cizgi([([(1, -44), (7, -44)], [4., 4.], (1, 1))], 15)
     P.ic([(KEN+KEN[:1], 3., (1, 1))], .95, t=17); P.kumas(mk, (.055, .115, .24), P.isik([([(-50, 4), (0, -4), (50, 4), (40, 12), (0, 6), (-40, 12)], 2.5, .95)], [([(-44, 18), (-10, 23), (26, 22)], [2, 5, 2], .5, 2)]), None, .05, (4.2, 2.), 19, .5, 1., .13); P.altin_cizgi([([(-56, 13), (-42, 20.6), (-15, 25.4), (15, 25.4), (42, 20.6), (56, 13)], 1.7, (.4, .4))], 21); P.A = P.genis(np.maximum.reduce([mt, mk, my]), 1.7); C, A = P.dokusu(23, .62); yaz_parca('sE_kep', T, (0, 8), C=C, A=A)
+def sac(k=8):
+    """çocuğun kepsiz saçı: tepeden enseye üst üste binen kısa bukleler (kep havalanınca görünür; kepin altından da taşar)"""
+    P = Bos(-92, -62, 92, 108, k); T = P.T; P.taban(); r = np.random.default_rng(12); Bk = []
+    CEV = np.float32([(60, 22), (63, 2), (52, -16), (30, -29), (2, -34), (-28, -30), (-52, -14), (-66, 12), (-69, 42), (-64, 70), (-52, 88), (-32, 86), (-20, 70), (-12, 50), (-6, 34), (4, 24), (22, 17), (38, 13), (50, 16)])
+    for b in range(-3, 9):                                  # petek dizisi: aralık yarıçapın 1.8 katı, hiçbir bukle ötekini kesmez
+        for a in range(-5, 6):
+            x, y = a*20.5+(10.2 if b % 2 else 0)-2, b*17.6+4; u = cv2.pointPolygonTest(CEV.reshape(-1, 1, 2), (float(x), float(y)), True)
+            if u > -5.5: Bk.append((x+r.normal(0, .9), y+r.normal(0, .9), r.uniform(11., 12.4)*(1. if u > 2 else .88), -1. if x < 0 else 1.))
+    th = np.linspace(0, 2*math.pi, 26); hal = lambda x, y, q, e=1.: [(x+q*math.cos(v)*e, y+q*math.sin(v)) for v in th]; m = np.maximum.reduce([T.maske(hal(x, y, q)) for x, y, q, _ in Bk]); P.kumas(m, (.065, .165, .32), P.isik([], [([(-30, -12), (-6, -28), (24, -24)], [5, 9, 4], .5, 4)]), np.clip(yum(P.Y, 20, 90)*.35, 0, 1), .3, (4.2, 2.), 5, .3, .9, .06); K, G = [], []
+    for x, y, q, s_ in Bk:
+        f = r.uniform(-.5, .5)+(2.6 if s_ < 0 else .5); u = np.linspace(0, 1, 13); a = f+s_*u*2*math.pi*1.22; ro = q*(1.-.78*u); K.append(([(x+c*math.cos(v), y+c*math.sin(v)) for c, v in zip(ro, a)], [2.2, 1.9, 1.6, 1.3, .8], (.1, .1))); a2 = a+s_*.10; r2 = ro*.80; G.append(([(x+c*math.cos(v), y+c*math.sin(v)) for c, v in zip(r2[:10], a2[:10])], [.6, 2.0, 2.4, 1.6, .6], (.1, .1)))
+    P.ic(K, .92, R(.075, .045, .03), 7); P.altin_cizgi(G, 9); P.A = P.genis(m, 1.7); C, A = P.dokusu(11, .6); yaz_parca('sE_sac', T, (0, 8), C=C, A=A)
 if __name__ == '__main__':
     if sys.argv[1] == 'altN': alt_govde(L=[int(v) for v in sys.argv[2:]]); sys.exit()
-    for q in (['alt', 'el', 'kep', 'ust'] if sys.argv[1] == 'hepsi' else sys.argv[1:]): dict(alt=alt_govde, el=coban_el, kep=kep, ust=ust)[q]()
+    for q in (['alt', 'el', 'kep', 'ust'] if sys.argv[1] == 'hepsi' else sys.argv[1:]): dict(alt=alt_govde, el=coban_el, kep=kep, ust=ust, sac=sac)[q]()

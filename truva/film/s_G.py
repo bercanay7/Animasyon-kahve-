@@ -32,7 +32,7 @@ tG, tH = Z['SAHNE']['G'], Z['SAHNE']['H']; tKR, tSO, tG2, tATI, tNIY, tADA, tSAV
 tKIR = A('G02$')+.04; tG3, tYAN, tSOR = A('G03'), A('G03@Yanlış'), A('G03@sordu'); tG4, tCOZ, tGOG, tKAL, tNEY, tSAK, tORT, tCIK, tYEM, tG4s = A('G04'), A('G04@çözülen'), A('G04@göğe'), A('G04@kaldırdı'), A('G04@Neyi'), A('G04@saklıyorlarsa'), A('G04@ortaya'), A('G04@çıkaracağım'), A('G04@yemin'), A('G04$')
 tG5b = A('G05'); tIN = tG4s+.06; tG7, tICE, tDEM, tG8 = A('G07'), A('G07@içeri'), A('G07@demedi'), A('G08'); tDAL0, tDAL1 = tNIY+.02, max(tNIY+.70, tADA-.34)
 tCEK0 = min(A('G06@kazanırsınız')+.32, tG7-1.05)      # göz bebeğinden çıkış (şapkalar en tepedeyken)
-tK3, tKY, tGOK, tK7, tTAB = tKIR+.10, tYAN-.06, tGOG+.17, tG7+.13, TB.tTAB                              # kesmeler: kapalı kapakta, yanlış adama, göğe, kapalı kapakta, tabloya
+tK3, tKY, tGOK, tK7, tTAB = tKIR+.10, tYAN-.06, tGOG+.17, tG7+.13, min(A('G07$')+.39, tG8-.36)                              # kesmeler: kapalı kapakta, yanlış adama, göğe, kapalı kapakta, tabloya
 tIPG, tIPB = min(tG8+.05, tH-1.4), min(max(A('G08$')+.04, tG8+1.05), tH-.95)                           # iplik ağızdan çıkar; iki ucu aynı anda bağlanır
 # ---------- kameralar (her planın kendi düzleminde: ekranın ortasına gelen levha noktası ve px/birim)
 def _el(k, t, g=1.6): a, b = el(t, g, 11); return k[0]+a/k[2], k[1]+b/k[2], k[2]
@@ -91,7 +91,7 @@ def eller_on(t):
     """önünde kalkan iki el: (x, y, ölçek, dönme, yen, kapan, ayna)"""
     o = []
     for x, sc, r, g, y1, ay in ((792, 2.28, -.12, .10, 908, True), (452, 2.62, .12, 0., 822, False)):
-        y = kf(t, [(tCOZ-.06+g, 1800.), (tCOZ+.50+g, y1, cik), (tGOG-.05+g*.3, y1+26., io), (tGOG+.20+g*.3, -420., gir)]); o.append((x+8*math.sin(t*1.1+g*30), y+6*math.sin(t*1.7+g*20), sc, r+.03*math.sin(t*1.3+g*9), 0., kf(t, [(tCOZ+g, .75), (tCOZ+.62+g, .10, io), (tGOG+.1, -.4)]), ay))
+        y = kf(t, [(tCOZ-.06+g, 1800.), (tCOZ+.50+g, y1, cik), (tGOG-.05+g*.3, y1+26., io), (tGOK+.02, 1080-224*sc, gir)]); o.append((x+8*math.sin(t*1.1+g*30), y+6*math.sin(t*1.7+g*20), sc, r+.03*math.sin(t*1.3+g*9), 0., kf(t, [(tCOZ+g, .75), (tCOZ+.62+g, .10, io), (tGOG+.1, -.4)]), ay))
     return o
 def genc_kare(t):
     k = kam_genc(t); c = SIN.geri(k); K = kara(); set_arka(K, c, t, 0., 11.); K[0][:] *= .80; sb, sk = sinon_hali(t); sinon(K, k, sb, sk, 0., nefes=nf(t, 1.6), **AO); ipek(K, k, t, float(us_(t, tSOR-.06, tSOR+.86)**.85), us_(t, tG4-.02, tG4+.62))
@@ -119,13 +119,14 @@ def yildizlar(K, t, H_):
             x, y, sc, r, _, kap, ay = H_[1-h]; u = us_(t, tYEM-.05+.04*i, tYEM+.22+.04*i); c = uc_(f, x, y, sc, r, kap, t, ay); P = TB.yay_(np.array(c)*S, np.array(q)*S, (10+24*d)*S); n = len(P); cizgi(F, P[:max(2, int(n*u))], 2.8*S, ALTIN, .95*(1-us_(t, tIN+.25, tIN+.5)), E=K[1])
         yildiz(F, *q, 14*s*(1-.35*d), g*(1-us_(t, tG5b+.10, tG5b+.45)), .35+i*.4, t)
 def gok_kare(t):
+    if t >= tIN+.50: K = [altin_kare(t), np.zeros((H, W, 3), f32)]; yildizlar(K, t, eller_gok(t)); return K[0]      # yıldızlar gemilerin direğinde söner
     gk = float(sg(t, tNEY-.55, tSAK+.55)); z = kf(t, [(tGOK, 3.12), (tIN, 3.36)]); K = list(gok((kf(t, [(tGOK, 1238.), (tIN, 1222.)]), 886., z), gk)); isikla(K, t, .3, -.6, guc=.9*(1-.6*gk), altin=1., cam=.5*(1-.5*gk)); H_ = eller_gok(t)
     if t > tIN+.05: g = float(sg(t, tIN+.05, tIN+.50)); K[0] = K[0]*(1-g)+altin_kare(t)*g
     if t > tNEY-.1: yildizlar(K, t, H_)
     if t < tIN+.5:
         for h, a, b in zip(H_, eller_gok(t+.5/30), eller_gok(t-.5/30)): el_koy(K, *h[:6], t, ayna=h[6], bul=min(5., abs(a[1]-b[1])*.03), golge=.30, gx=0, gy=5, gb=20)
         isikla(K, t, .3, -.6, guc=.22, altin=.6, cam=0)
-    return parla(K[0], .84, 16, .35)
+    return parla(K[0], .84, 16, .35*(1-float(sg(t, tIN+.05, tIN+.50))))
 # ---------- 6-7: altın tiyatro ve göz bebeğinden çıkış
 def altin_kare(t):
     K = AL.altin(AL.kam3(t), t); isikla(K, t, -.1, -.5, guc=.6, cam=.15); return yolbul(parla(K[0], .76, 18, .42), AL.kam3, t, 30, .5)
@@ -145,7 +146,7 @@ def kare(t, don=None):
     if t < tK3: F = yolbul(kral_kare(t), kam_kral, t, 30, .5)
     elif t < tKY: F = uclu_kare(t)
     elif t < tGOK: F = genc_kare(t)
-    elif t < tG5b+.12: F = gok_kare(t)
+    elif t < tG5b+.46: F = gok_kare(t)
     elif t < tCEK0: F = altin_kare(t)
     elif t < tK7: F = yolbul(cikis_kare(t), cikis_kam, t, 30, .5)
     elif t < tTAB: F = kapi_kare(t)

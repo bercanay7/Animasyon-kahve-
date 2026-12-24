@@ -47,7 +47,7 @@ def tablo(t):
     F, E = levha('levha_z').ciz(kz, kenar=cv2.BORDER_REFLECT_101); K[0][:] = F; K[1][:] = E; ac = max(0., .52*O.vur(t, tIPB+.05, .22, .08, .22)); kapi(K, kz, ac); kx, ky = ekr(kz, 2640, 1600); q = np.exp(-((xx-kx)/(300*S))**2-((yy-ky)/(420*S))**2); K[0][:] *= (.44+(.40+.22*son)*q)[..., None]; K[1][..., 0] *= .25+.55*q; buzla(K, 1.2)
     # ---- at: bütün gövde, sağrısında mızrak
     sr = 7*ger*(1 if t > tIPB else 0); ka = kat(ATY, t, dx=sr); b = O.gec(t, dz([(tTAB-1, (-.2, .7)), (tIPB+.12, (1., -.35))]), .14, 0, 0); at(K, ka, bakis=b, kirp=O.zarf(t, tTAB+.30, .09, .04, .14), t=t); mizrak(K, ka, rot=-.06)
-    bagla = us(t, tKRAL+.02, tIPB); boy_ = [ekr(ka, *p) for p in ((1511, 2554), (1531, 2614), (1576, 2668), (1640, 2686), (1716, 2668), (1772, 2626), (1803, 2590))]; halka_ = egri(boy_, 90); dugum = halka_[len(halka_)*47//100]
+    bagla = us(t, tKRAL+.02, tIPB); boy_ = [ekr(ka, *p) for p in ((1495, 2553), (1507, 2590), (1531, 2632), (1574, 2668), (1640, 2686), (1716, 2668), (1772, 2626), (1801, 2589), (1813, 2566))]; halka_ = egri(boy_, 90); dugum = halka_[len(halka_)*47//100]
     # ---- kalabalık (arkadan öne), sonra kral ve genç adam
     kulak = {}
     for i in sorted(range(len(KALA)), key=lambda i: KALA[i][8]):
@@ -58,7 +58,7 @@ def tablo(t):
     # atın boynundaki halka kralın arkasından gelir: kraldan önce
     if bagla > 0:
         cik0 = ekr(kat(KRAL_, t), 962, 1826); gel = egri([cik0, cik0*.62+dugum*.38+np.array((0, -30*(1-.75*son)))*S, cik0*.25+dugum*.75+np.array((0, 22*(1-.75*son)))*S, dugum], 60); g0, g1 = us(bagla, 0, .62), us(bagla, .55, 1.); m_ = len(halka_)*47//100; tel(K, pay(gel, 0, g0), 4.6*S, uc=(1., 1.), nab=us(t, tIPB, tIPB+.3) if t > tIPB else None)
-        if g1 > 0: tel(K, halka_[int(m_*(1-g1)):m_+int((len(halka_)-1-m_)*g1)+1], 5.4*S, uc=(1., 1.), E=False); isik_noktasi(K[0], *(dugum/S), 8, .5)
+        if g1 > 0: tel(K, halka_[int(m_*(1-g1)):m_+int((len(halka_)-1-m_)*g1)+1], 5.4*S, uc=(1., 1.), E=False); [cizgi(K[0], q_, 7.6*S, (.045, .040, .060), .34, uc=(1, 1)) for o_ in (.11, .075, .045, .02) for q_ in (halka_[:max(2, int(len(halka_)*o_))], halka_[-max(2, int(len(halka_)*o_)):]) if g1 > .93]; isik_noktasi(K[0], *(dugum/S), 8, .5)
         if g1 < 1: [isik_noktasi(K[0], *(p/S), 14, .9) for p in ((gel[int(g0*(len(gel)-1))],) if g1 <= 0 else (halka_[int(m_*(1-g1))], halka_[m_+int((len(halka_)-1-m_)*g1)]))]
     bk = O.gec(t, dz([(tTAB-1, (1., .05)), (tKRAL, (1., -.6))]), .13, 0, 0); ek = O.gec(t, dz([(tTAB-1, .30), (tKRAL+.02, -.22)]), .30, .06, .12); koy(K, 'l_priamos_govde', kam=kk, golge=.42, gx=0, gy=4, gb=18)
     PO.priamos(K, kam=kk, bakis=bk, bas=ek, nefes=nf(1.3), kirp=O.kirpma(t, 2, 3.1, .16, [(tKRAL-.2, tH)]), golge=.40, gx=0, gy=4, gb=16)

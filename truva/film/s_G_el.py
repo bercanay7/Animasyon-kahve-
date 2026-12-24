@@ -14,6 +14,8 @@ def _katlar():
     p = parca('l_el_goge'); k, R, E = p.d[0]; h, w = R.shape[:2]; X, Y = lambda x: (x-p.x0)*k, lambda y: (y-p.y0)*k; q = lambda P: np.round(np.stack([X(np.array(P)[:, 0]), Y(np.array(P)[:, 1])], 1)*16).astype(np.int32)
     kol = np.zeros((h, w), np.uint8); cv2.fillPoly(kol, [q([(-9, -9), (200, -9), (138, 150), (127.6, 166), (126.4, 176), (129.4, 188), (132.4, 201), (132.6, 214), (129.8, 228), (126, 240), (122.4, 248.4)]+AGIZ[::-1]+[(63.2, 190), (62, 170), (0, 120)])], 255, cv2.LINE_AA, 4); on = np.zeros((h, w), np.uint8); cv2.fillPoly(on, [q([(30, 180), (62.6, 190)]+AGIZ+[(126, 247), (136, 243.4), (143, 235), (147.6, 224), (160, 190), (260, 190), (260, 400), (30, 400)])], 255, cv2.LINE_AA, 4)
     b, g, r = [R[..., i].astype(f32) for i in range(3)]; w_ = np.clip((g-np.maximum(r, b)-2)/7, 0, 1)*(E[..., 0] < 40); R = R.copy(); R[..., 0], R[..., 1], R[..., 2] = [(c*(1-w_)+g*q_*w_+.5).astype(np.uint8) for c, q_ in ((b, .50), (g, .24), (r, 1.12))]      # yeşil yen genç adamın kendi kaftanının bordosuna döner (el onun eli)
+    ten = (R[..., 3] > 200) & (R[..., :3].min(2) > 100) & (E[..., 0] < 40); kum = (R[..., 3] > 200) & ((w_ > .5) | (E[..., 0] > 120)); tutar = (ten & (kol < 128)).sum() < .02*ten.sum() and (kum & (kol > 128)).sum() < .05*kum.sum()      # parça yeniden çizilir de yenin ağzı kayarsa ayırma: bütün parça, yen sabit
+    if not tutar: kol[:] = 255; on[:] = 0
     kol, on = [cv2.GaussianBlur(v, (0, 0), 1.6).astype(f32)[..., None]/255 for v in (kol, on)]; ark = np.clip(1-kol-on, 0, 1); o = []
     for m, ad in ((kol, 'kol'), (ark, 'arka'), (on, 'on')):
         d = []; r, e, kk = R.astype(f32)*m, E.astype(f32)*m, k
@@ -43,3 +45,5 @@ def gok(kam, gece=0., t=0.):
     if gece > 0:
         L = F @ np.array([.2, .5, .3], f32); alt = np.clip((F[..., 2]-F[..., 0]*.9)*3, 0, 1); ince = np.clip(L-cv2.GaussianBlur(L, (0, 0), 3.2*S)-.028, 0, None)*(1-alt); ince = np.clip(ince*7, 0, 1); ince = ince*(.60+.40*np.sin(t*2.6+xx*.031/S+yy*.047/S)); G = F*np.array((.50, .21, .15), f32)+L[..., None]*np.array((.10, .030, .012), f32); G = G*(1-alt*.62)[..., None]*(1.10-.42*np.clip(vv+.2, 0, 1))[..., None]+(ince*.85)[..., None]*np.array((.92, .96, 1.), f32); F[:] = F*(1-gece)+G*gece; E[..., 0] *= 1-.8*gece
     return K
+if __name__ == '__main__':
+    k = _katlar(); print('el katlari', [(y.ad if hasattr(y, 'ad') else '', int((y.d[0][1][..., 3] > 128).sum())) for y in k])

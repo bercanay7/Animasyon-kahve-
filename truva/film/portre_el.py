@@ -17,23 +17,22 @@ def ten(P, m, G, pembe=(), t=3):
     d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/8; kn = np.exp(-d/2.6); y = np.clip(G*.95+kn*.30+.05*gurultu(P.h, P.w, 60, t), 0, 1); u = np.array([0, .30, .62, 1.]); L = [np.interp(y, u, c).astype(f32) for c in ((.885, .765, .585, .355), (.868, .738, .540, .306), (.880, .748, .560, .330))]; C = np.dstack(L)
     for x, y_, r, g in pembe: C = C*(1-(np.exp(-(((P.X-x/8)**2+(P.Y-y_/8)**2)/(r/8)**2))*g)[..., None]*(1-R(.80, .80, .99)))
     P.T.sur(m, C)
-def ip_izi(P, m, eg, gen, t=5, ara=(-1, 1), guc=1.):
-    """bilekteki ip yarası: tene gömülmüş bükümlü ip izi. kızarık şişlik, içinde kızıl mine ezikler, dibinde altın. eg: bileği saran eğri (dünya), gen: bandın yarı genişliği (birim)"""
-    E = egri_ac(eg, 24); d = np.gradient(E, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); N = np.stack([-d[:, 1], d[:, 0]], 1); r = np.random.default_rng(t); n = len(E); T = P.T; uc = np.clip(np.sin(np.linspace(0, math.pi, n)), 0, 1)**.30; dl = lambda s_: np.interp(np.arange(n), np.linspace(0, n, 14), r.normal(0, s_, 14))[:, None]
-    kz = bula(T.firca([(E[::3], gen*2.9, (.9, .9))], titre=0).astype(f32)/255, 2.6*8)*m; lk = np.clip(.75+.35*gurultu(P.h, P.w, 30, t), .2, 1.2); T.sur(np.clip(kz*lk, 0, 1), T.C*R(.76, .74, .99), .80*guc)
-    for j in ara:
-        c = E+N*(j*gen*.52)+N*dl(gen*.045); w0 = gen*.60*np.interp(np.arange(n), np.linspace(0, n, 16), np.clip(r.normal(1, .16, 16), .6, 1.3))*np.clip(uc*1.15, .35, 1)
-        T.sur(bula(T.firca([(c[::3], w0[::3]*1.35, (.8, .8))], tohum=t+j).astype(f32)/255, 3.4)*m, R(.46, .42, .74), .62*guc)      # ezik: yumuşak kızıl oluk
-        T.sur(bula(T.firca([(c[::3]-N[::3]*gen*.40, gen*.13, (.4, .4))], tohum=t).astype(f32)/255, 2.)*m, R(.96, .94, .97), .70*guc)      # üst kenarda kabaran ten
-        L, K_, Z = [], [], []
-        for i in range(3, n-6, 6):
-            if r.random() < .10: continue
-            q = gen*.29*uc[i]*r.uniform(.8, 1.12); a, b = c[i]-N[i]*q, c[min(n-1, i+7)]+N[i]*q; e = (a+b)/2+d[i]*gen*.05; w = gen*.20*r.uniform(.7, 1.25)*uc[i]; K_.append(([a, e, b], [w*.5, w*1.15, w*.4], (.2, .1)))
-            if r.random() < .80: L.append(([a*.78+b*.22+d[i]*gen*.02, e+d[i]*gen*.03, a*.2+b*.8], [w*.2, w*.52, w*.15], (.2, .1)))
-        T.sur(puruz(T.firca(K_, tohum=t+7), t, .22, 2.4, .8)*m, R(.115, .085, .36), .84*guc); q = puruz(T.firca(L, tohum=t+3), t+2, .20, 2., .6)*m; T.sur(q, altin_boya(P.h, P.w, q, t+9)*R(.74, .86, 1.10), .95*guc)
-    S_ = []      # sürtünme çizikleri
-    for _ in range(26): i = int(r.uniform(.08, .92)*n); p = E[i]+N[i]*r.normal(0, gen*.95); u = r.uniform(1.2, 4.2); S_.append(([p-d[i]*u, p+N[i]*r.normal(0, .15), p+d[i]*u], [.05, r.uniform(.14, .36), .05], (.1, .1)))
-    T.sur(puruz(T.firca(S_, tohum=t+11), t, .2, 2., .6)*m, R(.20, .16, .55), .58*guc)
+def ip_izi(P, m, eg, gen, t=5, ara=None, guc=1.):
+    """bilekteki ip yarası: bileği çepeçevre saran tek, geniş halat ezigi. tene gömülmüş mor-kahve oluk, içinde burgunun iri yatık boğumları, iki kenarında kabaran soluk ten, dışa doğru dağılan çürük.
+    eg: bileği saran eğri (dünya), gen: bandın yarı genişliği (birim). ara: eski çağrılarla uyum için, kullanılmaz"""
+    E = egri_ac(eg, 24); d = np.gradient(E, axis=0); d /= np.linalg.norm(d, axis=1, keepdims=True); N = np.stack([-d[:, 1], d[:, 0]], 1); r = np.random.default_rng(t); n = len(E); T = P.T; k_ = P.k; sl = np.r_[0, np.cumsum(np.linalg.norm(np.diff(E, axis=0), axis=1))]
+    dl = lambda s_, q=14: np.interp(np.arange(n), np.linspace(0, n, q), r.normal(0, s_, q))[:, None]; E = E+N*dl(gen*.05); f = lambda L, y=0.: bula(T.firca(L, titre=0).astype(f32)/255, y*k_)*m; gd = np.interp(np.arange(n), np.linspace(0, n, 18), np.clip(r.normal(1, .11, 18), .78, 1.25))
+    lk = np.clip(.72+.42*gurultu(P.h, P.w, 34, t)+.16*gurultu(P.h, P.w, 9, t+1), .15, 1.25)
+    cur = f([(E[::3], gen*3.5*gd[::3], (.9, .9))], gen*.42); T.sur(np.clip(cur*lk, 0, 1), T.C*R(.80, .68, .80), .78*guc)      # dağılan çürük
+    ban = f([(E[::3], gen*1.86*gd[::3], (.9, .9))], gen*.11); ban = np.clip(ban*(.86+.18*lk), 0, 1); T.sur(ban, R(.36, .30, .43)*(1+.09*gurultu(P.h, P.w, 16, t+3))[..., None]*(.55+.45*(T.C @ R(.114, .587, .299)))[..., None]*1.24, .84*guc)      # oluk: mor-kahve
+    adim = gen*1.02; L0, L1, L2 = [], [], []; at = lambda u: tuple(np.array([np.interp(u, sl, Q[:, c]) for c in (0, 1)]) for Q in (E, d, N))
+    for u in np.arange(adim*.3, sl[-1], adim):             # burgunun bıraktığı boğumlar: iri, yatık, kabarık; arası derin
+        c, q, v = at(u+r.normal(0, .05)*gen); b = gen*r.uniform(.70, .82)*float(np.interp(u, sl, gd)); y = gen*.46; X = lambda a, z: c+v*(b*a)+q*(y*a+gen*z)
+        L0.append(([X(-1.02, -.02), X(-.35, .06), X(.35, -.06), X(1.02, .02)], [gen*.12, gen*.27, gen*.27, gen*.12], (.3, .3))); L1.append(([X(-.72, .50), X(0, .53), X(.70, .47)], [gen*.14, gen*.33, gen*.14], (.4, .4))); L2.append(([X(-.55, .43), X(.05, .45), X(.50, .41)], [gen*.04, gen*.10, gen*.04], (.3, .3)))
+    T.sur(f(L0, gen*.055), R(.175, .125, .215), .74*guc); T.sur(f(L1, gen*.09), R(.60, .56, .70), .52*guc); T.sur(f(L2, gen*.05), R(.80, .78, .85), .42*guc)
+    for yn in (-1, 1):                                     # ezigin iki yanında kabaran ten: dışta parlak sırt, içte koyu dip
+        c = E+N*(yn*gen*.98*gd[:, None]); T.sur(f([(c[::3]-N[::3]*(yn*gen*.10), gen*.20, (.6, .6))], gen*.07), R(.20, .145, .235), .62*guc); T.sur(f([(c[::3]+N[::3]*(yn*gen*.24), gen*.30, (.5, .5))], gen*.10)*lk, R(.93, .91, .95), .62*guc)
+    return ban
 def el_goge():
     t0 = time.time(); P = Cizim('el_yukari_acik_aic114932.jpg', (0, 24, 1560, 2944)); T = P.T
     EL = [(78, 498), (108, 512), (138, 546), (172, 592), (206, 640), (246, 686), (286, 725), (322, 755), (354, 772), (352, 742), (331, 692), (302, 641), (277, 590), (256, 540), (236, 482), (216, 430), (194, 385), (168, 338), (148, 300), (140, 268), (150, 236), (176, 217), (206, 221), (237, 246), (267, 292), (292, 342), (314, 392), (340, 442), (370, 494), (404, 548), (434, 594), (458, 630), (477, 652), (468, 616), (449, 560), (426, 500), (401, 441), (376, 386), (351, 340), (327, 290), (307, 240), (286, 190), (263, 142), (252, 110), (258, 80), (281, 60), (311, 50), (346, 58), (372, 85), (397, 126), (422, 181), (448, 240), (478, 292), (508, 347), (537, 401), (562, 451), (587, 501), (607, 550), (626, 594), (652, 606), (690, 596), (679, 560), (655, 501), (631, 441), (612, 390), (590, 341), (566, 300), (548, 250), (530, 200), (516, 150), (521, 115), (541, 92), (575, 82), (611, 91), (637, 121), (663, 166), (692, 216), (714, 266), (732, 311), (750, 361), (767, 411), (787, 451), (807, 501), (826, 555), (840, 598), (862, 632), (882, 671), (897, 711), (907, 750), (914, 778), (919, 745), (915, 700), (905, 660), (899, 620), (898, 570), (905, 530), (921, 490), (946, 455), (976, 433), (1010, 424), (1040, 438), (1056, 480), (1053, 530), (1056, 590), (1061, 650), (1068, 720), (1074, 800), (1082, 870), (1090, 940), (1087, 1000), (1080, 1060), (1071, 1120), (1056, 1180), (1032, 1230), (1011, 1270), (1003, 1300), (1005, 1350), (1011, 1400), (1023, 1450), (1039, 1500), (1057, 1550), (1064, 1610), (1062, 1680), (1050, 1780), (1020, 1900), (960, 2010), (800, 2020), (680, 1930), (590, 1830), (536, 1740), (527, 1690), (525, 1640), (529, 1590), (535, 1545), (546, 1508), (552, 1478), (545, 1440), (529, 1410), (508, 1385), (474, 1340), (439, 1290), (409, 1245), (384, 1200), (367, 1160), (357, 1120), (349, 1080), (329, 1040), (309, 1000), (289, 970), (279, 940), (274, 905), (266, 880), (248, 860), (224, 836), (194, 811), (164, 780), (138, 745), (108, 700), (69, 650), (45, 610), (37, 570), (45, 530)]

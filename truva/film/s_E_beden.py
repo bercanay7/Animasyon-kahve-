@@ -42,7 +42,7 @@ def bacakli(ad):
 def isikli(ad, yon, kal=3.6):
     """omuz ve yaka: ışığa bakan kenar. Aşağı indikçe söner."""
     if '~' in ad: return None
-    im, j, k = ham_(ad, 2.1); h, w = im.shape[:2]; a = im[..., 3].astype(f32)/255; dx, dy = yon*kal*k, -kal*.8*k; f = lambda s_: cv2.warpAffine(a, np.float32([[1, 0, -dx*s_], [0, 1, -dy*s_]]), (w, h)); r = np.clip(a-f(1.), 0, 1)+.55*np.clip(a-f(.35), 0, 1); v = np.linspace(0, 1, h)[:, None]; g = np.interp(v, (0, .16, .42, .75, 1), (1, 1, .42, .12, .0)); n = portre.tane(h, w, 3., 7); r = np.clip(cv2.GaussianBlur(r, (0, 0), .55*k)*(1.05+.22*n), 0, 1)*g; o = np.zeros((h, w, 4), np.uint8); o[..., :3] = np.clip(np.array((66, 138, 214), f32)*(1+.12*n[..., None]), 0, 255); o[..., 3] = (r*255).astype(np.uint8); return Turev(f'{ad}~i', o, k, j['x0'], j['y0'], j['mil'])
+    im, j, k = ham_(ad, 2.1); h, w = im.shape[:2]; a = im[..., 3].astype(f32)/255; dx, dy = yon*kal*k, -kal*.8*k; f = lambda s_: cv2.warpAffine(a, np.float32([[1, 0, -dx*s_], [0, 1, -dy*s_]]), (w, h)); r = np.clip(a-f(1.), 0, 1)+.55*np.clip(a-f(.35), 0, 1); v = np.linspace(0, 1, h)[:, None]; g = np.interp(v, (0, .13, .27, .42, 1), (1, 1, .42, .0, .0)); n = portre.tane(h, w, 3., 7); r = np.clip(cv2.GaussianBlur(r, (0, 0), .55*k)*(1.05+.22*n), 0, 1)*g; o = np.zeros((h, w, 4), np.uint8); o[..., :3] = np.clip(np.array((66, 138, 214), f32)*(1+.12*n[..., None]), 0, 255); o[..., 3] = (r*255).astype(np.uint8); return Turev(f'{ad}~i', o, k, j['x0'], j['y0'], j['mil'])
 def adim(faz, gen=.30):
     """faz: kat edilen yol / adım çifti. gen: açı genliği (yön işaretli: + sağa koşar)"""
     A_, K_ = [], []

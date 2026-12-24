@@ -35,13 +35,16 @@ def bacak(faz, hizli, A, kalk, bob):
     for _ in range(4):
         c, s = math.cos(th), math.sin(th); R = [np.array((q[0]*c+q[1]*s, -q[0]*s+q[1]*c)) for q in T0]; ax, ay = X+(TABAN[1][0]-BIL[0])*.6-R[1][0], -max(q[1] for q in R)-Z; dx, dy = ax-HX, ay-HY; D = min(math.hypot(dx, dy), (L1+L2)*.9985); a = math.acos(kis((L1*L1+D*D-L2*L2)/(2*L1*D), -1, 1)); t1 = math.atan2(dx, dy)+a; kx, ky = HX+L1*math.sin(t1), HY+L1*math.cos(t1); t2 = math.atan2(ax-kx, ay-ky); th = kis(t2, -1.25, .35)
     return (HX, HY), (kx, ky), (ax, ay), t1, t2, Z, X
-def kos(K, kam, t, x, y, sc, faz, yon=-1, hizli=1., bob=None, ton=None, bul=0., tip=None, temas=1., egil=None, **kw):
-    q = sc*SC.GSC; s = yon; A = 20+15*hizli; kalk = 9+17*hizli; b = (2.2+3.2*hizli)*(abs(math.sin(2*math.pi*(faz+.10+.03*hizli)))-.35) if bob is None else bob; B = [(j, *bacak(faz+.5*j, hizli, A, kalk, b)) for j in (1, 0)]; w = lambda p: (x+p[0]*q*s, y+p[1]*q)
+def kos(K, kam, t, x, y, sc, faz, yon=-1, hizli=1., bob=None, ton=None, bul=0., tip=None, temas=1., egil=None, adim=1., **kw):
+    q = sc*SC.GSC; s = yon; A = (20+15*hizli)*adim; kalk = (9+17*hizli)*adim; b = (2.2+3.2*hizli)*(abs(math.sin(2*math.pi*(faz+.10+.03*hizli)))-.35)*adim if bob is None else bob; B = [(j, *bacak(faz+.5*j, hizli, A, kalk, b)) for j in (1, 0)]; w = lambda p: (x+p[0]*q*s, y+p[1]*q)
+    if adim < .03:                                   # duruyor: kendi bacakları
+        if temas: _ayak(K[0], kam, x-9*q, y, 17*q, .5*temas); _ayak(K[0], kam, x+13*q, y, 17*q, .5*temas)
+        return SC.cocuk(K, kam, t, x, y, sc, ayna=s < 0, ziplama=max(0., b*q), govde='sI_c_govde', ton=ton, bul=bul, tip=tip, golge=kw.pop('golge', 0.), egil=.03 if egil is None else egil, **kw)
     if temas:
         for j, h, d, a, t1, t2, Z, X in B: _ayak(K[0], kam, *w((a[0]+8, 0)), 17*q, .5*temas*max(.12, 1-Z/14))
     tn = np.array((1, 1, 1), f32) if ton is None else np.asarray(ton, f32)
     for j, h, d, a, t1, t2, Z, X in B:
-        g = tn*(.74 if j else 1); of = (-3.0 if j else 3.0, -1.2 if j else 0.)
+        g = tn*(.74 if j else 1); of = ((-3.0-6.5*(1-adim), -1.2) if j else (3.0+1.5*(1-adim), 0.))
         wx, wy = w((d[0]+of[0]+.1, d[1]+of[1]+.6)); X_, Y_, z = kam; e = (int(((wx-X_)*z*S+W/2)*16), int(((wy-Y_)*z*S+H/2)*16)); R_ = q*z*S; gor = -99 < e[0]/16 < W+99 and -99 < e[1]/16 < H+99 and R_ > .35
         if gor: cv2.circle(K[0], e, int(9.5*R_*16), tuple(float(v) for v in (.10, .085, .10)), -1, cv2.LINE_AA, 4)      # diz: dışı konturlu yuvarlak
         for ad, p, th in (('sC_c_but', h, t1), ('sC_c_baldir', d, t2)): koy(K, ad, *w((p[0]+of[0], p[1]+of[1])), kam, q, -th*s, ayna=s < 0, ton=g, bul=bul)

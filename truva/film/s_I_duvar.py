@@ -82,7 +82,7 @@ def dusen(K, kam, t, V, SOK=(), a=1., ton=(.80, .80, .84)):
     for i, b in enumerate(B):
         u = t-b[0]
         if u <= 0 or u > 3.2 or (i % 5 > 2 and not b[9]): continue
-        cx, cy = b[1]+b[3]/2, b[2]+BO/2; h = YER_+6+(i*29 % 34)-cy; g = 640.; vy = b[5]; Td = (-vy+math.sqrt(max(1., vy*vy+2*g*max(4., h))))/g; n = min(u, Td); yk = b[8]*(1-math.exp(-1.7*n))*.55; x, y, r = cx+b[4]*n, cy+vy*n+.5*g*n*n, b[6]*n
+        cx, cy = b[1]+b[3]/2, b[2]+BO/2; h = YER_+6+(i*29 % 34)-cy; g = 780.; vy = max(0., b[5]*.2)+8.; b = list(b); b[4] = b[4]*.26; b[8] = b[8]*.30; b[6] = b[6]*.6; Td = (-vy+math.sqrt(max(1., vy*vy+2*g*max(4., h))))/g; n = min(u, Td); yk = b[8]*(1-math.exp(-1.7*n))*.55; x, y, r = cx+b[4]*n, cy+vy*n+.5*g*n*n, b[6]*n
         if u > Td: s = u-Td; v2 = -.24*(vy+g*Td); T2 = -2*v2/g; q = min(s, T2); x += b[4]*.4*q; y = cy+h+v2*q+.5*g*q*q; r += b[6]*.4*q
         sc = b[3]/27.*(1+yk); koy(K, f'c_tugla_{b[7]}', 236+(x-236)*(1+yk*.5), y+yk*14, kam, sc=sc, rot=r, golge=.4, gx=4, gy=9, gb=7, ton=ton, a=a*float(1-sg(u, 2.6, 3.2)))
     for T_, cx, cy, i in T:

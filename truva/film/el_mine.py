@@ -100,9 +100,9 @@ def boya_el(P, g, rampa=RAMPA, ton=(1, 1, 1), kontur=2.1, ic_kontur=1.0, tarama=
 
 ALTIN_R = (np.array([0, .22, .45, .70, 1.]), ((.62, .44, .26, .10, .045), (.88, .73, .50, .23, .085), (.99, .93, .73, .40, .17)))      # askerlerin altın levhası (g_kral_*)
 TUNC_R = (np.array([0, .20, .45, .70, 1.]), ((.56, .30, .16, .085, .05), (.80, .52, .33, .17, .08), (.95, .74, .54, .31, .15)))          # tunç
-def boya_halka(P, g, no, rampa=ALTIN_R, desen=None, kontur=2., tarama=.6, sik=1.3, t=0, amb=.16, dif=.95, kenar=.42, atma=.5, golge=None, parlak=.35, esik=.40, renk_tar=R(.045, .075, .13), a_tar=.82):
+def boya_halka(P, g, no, rampa=ALTIN_R, desen=None, kontur=2., tarama=.6, sik=1.3, t=0, amb=.16, dif=.95, kenar=.42, atma=.5, golge=None, parlak=.35, esik=.40, renk_tar=R(.045, .075, .13), a_tar=.82, ao=1.):
     """bileğe geçen halkayı boyar. no: 0.. (El.ekler sırası). desen(P, X, Yk, F): X hedef pikselin bilekten uzaklığı (cm), Yk gölge, F açı (derece) -> çizim işi kendinde"""
-    T, k = P.T, P.k; gm = g.kim == 6+no; y = golge_y(g, amb, dif, kenar, atma)*gm; ys = _dolgu(y, gm, .25*g.k); C_ = cevre(g, T, gm, .6); mk = np.zeros((T.h, T.w), np.uint8); isk = birim(g.L[:2]); r_ = np.random.default_rng(t+9)
+    T, k = P.T, P.k; gm = g.kim == 6+no; y = golge_y(g, amb, dif, kenar, atma, ao)*gm; ys = _dolgu(y, gm, .25*g.k); C_ = cevre(g, T, gm, .6); mk = np.zeros((T.h, T.w), np.uint8); isk = birim(g.L[:2]); r_ = np.random.default_rng(t+9)
     for q in C_: cv2.fillPoly(mk, [np.round(T._p(q)*16).astype(np.int32)], 255, cv2.LINE_AA, 4); P.ic([(np.vstack([q, q[:1]])[::2], kontur, (1, 1))], .96, t=t+1, p=.10)
     mk = mk.astype(f32)/255; d_ = lambda A, s_=.2: g.tuvale(T, _dolgu(A, gm, s_*g.k)); Y = np.clip(d_(ys)+.035*gurultu(T.h, T.w, 30, t+3)+.03*gurultu(T.h, T.w, 7, t+4), 0, 1); Y = np.clip(Y+golge*.7, 0, 1) if golge is not None else Y; C = np.dstack([np.interp(Y, rampa[0], c).astype(f32) for c in rampa[1]])
     n = np.dstack([d_(g.n[..., j]) for j in range(3)]); h_ = birim(V(*g.L)+V(0, 0, 1.2)); sp = np.clip(n @ h_.astype(f32), 0, 1)**26; C = C+(sp*parlak)[..., None]*R(.62, .88, 1.); T.sur(mk, np.clip(C, 0, 1)); L = []

@@ -7,7 +7,7 @@ Lisanslar müzelerin kendi API'lerinden ya da IIIF bildirimlerinden tek tek doğ
 | Kaynak | Ne için | Lisans |
 |---|---|---|
 | **Truva Atı levhası**, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 · https://www.clevelandart.org/art/1974.40 | A, B, D, E, G, L, M ve bütün portreler; gök, deniz ve çiçek dokusu bütün levhalarda | CC0 |
-| **Vergilius, Opera**, Strasbourg (Grüninger), 1502. Universitätsbibliothek Heidelberg nüshası: yaprak 156v, 162v, 164v, 166r, 170r, 178r | C, H, I, J, K, N ve açılış | Public Domain Mark |
+| **Vergilius, Opera**, Strasbourg (Grüninger), 1502. Universitätsbibliothek Heidelberg nüshası: yaprak 156v, 159r (yazısıyla), 162v, 164v, 166r, 170r, 178r | B, C, H, I, J, K, N ve açılış | Public Domain Mark |
 | Aynı kitabın Bayerische Staatsbibliothek nüshası (bsb00001879), yaprak CLXIIv | 162v çizgisinin ince taraması | Public Domain Mark 1.0 (IIIF bildirimi) |
 
 ## Müze parçaları
@@ -46,6 +46,12 @@ Lisanslar müzelerin kendi API'lerinden ya da IIIF bildirimlerinden tek tek doğ
 | Bartsch 49 | Rijksmuseum  · https://id.rijksmuseum.nl/200234467 | sahne L | Public Domain Mark (Rijksmuseum) |
 | plaatrand | Rijksmuseum KOG-ZG-1-30-112 · https://id.rijksmuseum.nl/200873707 | altın masal | Public Domain Mark (Rijksmuseum) |
 | Yılan pulları için gravür | Wellcome Collection V0022454 | sahne H | Public Domain Mark |
+
+## Ses kayıtları
+
+| Kayıt | Kaynak | Ne için | Lisans |
+|---|---|---|---|
+| 100 CC0 metal and wood SFX, rubberduck, 2018 (metal_hit, metal_falling, metal_slam, wood_slam, wood_hit) | https://opengameart.org/content/100-cc0-metal-and-wood-sfx (sayfadan doğrulandı, 24 Aralık 2026) | atın içinden gelen demir sesi | CC0 |
 
 ## 1502 baskısında olmayıp bizim eklediklerimiz
 

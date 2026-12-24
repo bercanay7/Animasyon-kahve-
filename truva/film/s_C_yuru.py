@@ -35,9 +35,17 @@ class Kesik:
             else: r, e = R[b0:b1, a0:a1].astype(f32)*m[b0:b1, a0:a1], E[b0:b1, a0:a1].astype(f32)*m[b0:b1, a0:a1]
             s.d.append((k, (r+.5).astype(np.uint8), (e+.5).astype(np.uint8)))
         s.h, s.w = s.d[0][1].shape[:2]; s.k = s.d[0][0]; s.en, s.boy = s.w/s.k, s.h/s.k
+def boyali(p, renk):
+    """giysisi başka renk eş: deri (açık, renksiz) ve altın aynı kalır"""
+    import copy
+    o = copy.copy(p); o.d = []; r_ = np.asarray(renk, f32)
+    for k, R, E in p.d:
+        a = R[..., 3:].astype(f32); c = R[..., :3].astype(f32)/np.maximum(a, 1); mx, mn = c.max(2), c.min(2); st = (mx-mn)/np.maximum(mx, .02); deri = np.clip((mx-.42)/.16, 0, 1)*(1-np.clip((st-.16)/.14, 0, 1)); al = np.clip((mx-.50)/.18, 0, 1)*np.clip((st-.34)/.12, 0, 1)*(c[..., 2] > c[..., 0]); w = np.clip(np.maximum(deri, al*.85), 0, 1); w = cv2.GaussianBlur(w, (0, 0), max(.5, .8*k))[..., None]; c = np.clip(c*(r_*(1-w)+w), 0, 1); o.d.append((k, np.dstack([c*a, a]).clip(0, 255).astype(np.uint8), E))
+    return o
 @functools.lru_cache(None)
-def hazir(no, k=2.):
-    c = TARIF[no]; p = hafif(c['ad'], k); b = hafif(c['ad']+'_bas', k); o = dict(c); a = b.d[0][1][..., 3]; ys = np.where(a.max(1) > 128)[0]; o['h'] = c['yer']-(b.y0+ys[0]/b.d[0][0]); o['b'] = b
+def hazir(no, k=2., renk=None):
+    if renk is not None: o = dict(hazir(no, k)); o['tam'] = boyali(o['tam'], renk); o['g'] = boyali(o['g'], renk); o['l'] = boyali(o['l'], renk) if not TARIF[no].get('uzun') else o['l']; return o
+    c = TARIF[no]; p = hafif(c['ad'], k); b = hafif(c['ad']+'_bas', k); o = dict(c); a = b.d[0][1][..., 3]; ys = np.where(a.max(1) > 128)[0]; o['h'] = c['yer']-(b.y0+ys[0]/b.d[0][0]); o['b'] = b; o['tam'] = p
     if c.get('uzun'): o['g'] = p; ay = TARIF['20']; o['l'] = Kesik(hafif('l_kisi_20', k), P_('2856,3946 2934,3938 2992,3944 2991,3992 2858,3996'), True, (2940, 3985)); return o
     et = c['etek']; alt = et+[(et[-1][0], 4100+c['yer']), (et[0][0], 4100+c['yer'])]; o['g'] = Kesik(p, alt, False, (c['kalca'][0], c['yer'])); q = o['g'].d[-1]; r_ = q[1][int((c['etek'][2][1]-26-o['g'].y0)*q[0]), :, 3]; ix = np.where(r_ > 128)[0]/q[0]+o['g'].x0; sl, sr = c['kalca'][0]-ix[0], ix[-1]-c['kalca'][0]; o['on'], o['arka'] = (sl, sr) if c['yon'] < 0 else (sr, sl); yk = [v for v in c['bacak'] if abs(v[1]-c['diz'][1]) < 40]; o['yb'] = max(20., abs(c['diz'][0]-(min if c['yon'] < 0 else max)(v[0] for v in yk))); o['l'] = Kesik(p, c['bacak'], True, c['bilek'], 34*o['h']/1000); return o
 def iz(x0, y0, vx, vy, dt, faz0=0., V=None, adim=.38):
@@ -60,11 +68,14 @@ def bacak_coz(o, fz, A, dirx, diry, lift, bob, ofs, h):
         c, s = math.cos(th), math.sin(th); R = [np.array((q[0]*c+q[1]*s, -q[0]*s+q[1]*c)) for q in T0]                                            # ileri + dönme: üst uç ileri gider, ayak ucu iner (yerel eksende th>0 = bilek ileride)
         ax, ay = gx-R[1][0], gy-max(q[1] for q in R)-Z; dx, dy = ax-HX, ay-HY; D = min(math.hypot(dx, dy), (L1+L2)*.9995); a = math.acos(kis((L1*L1+D*D-L2*L2)/(2*L1*D), -1, 1)); ph = math.atan2(dx, dy)+a; kx, ky = HX+L1*math.sin(ph), HY+L1*math.cos(ph); tn = math.atan2(ax-kx, ay-ky)-th0; th = kis(tn, -.95, .42)
     return ax, ay, th, Z, kx-HX, X
-def yuru(K, no, kam, t, x, y, boy, faz, dirx=-1., diry=0., ifade=None, adim=.38, kalk=.050, zipla=.016, egil=.060, bas=0., ton=None, bul=0., canli=1., k=2., temas=1., a=1.):
-    o = hazir(no, k); X, Y, z = kam; g = boy*z
+def yuru(K, no, kam, t, x, y, boy, faz, dirx=-1., diry=0., ifade=None, adim=.38, kalk=.050, zipla=.016, egil=.060, bas=0., ton=None, bul=0., canli=1., k=2., temas=1., a=1., giysi=None, don=None):
+    o = hazir(no, k, giysi); X, Y, z = kam; g = boy*z
     if x*z-g*.7 > X*z+960 or x*z+g*.7 < X*z-960 or (y-Y)*z+540-g*1.15 > 1080 or (y-Y)*z+540+g*.06 < 0: return None
-    h = o['h']; sc = boy/h; yn = o['yon']; sag = 1 if dirx >= 0 else -1; ay_ = sag != yn; s = sag; mx = o['kalca'][0]; A = .6*adim*h*o.get('gen', 1.); dx_ = max(.25, abs(dirx)); F = K[0]; bob = zipla*h*(1-math.cos(4*math.pi*(faz-.30))); sal = .022*math.sin(2*math.pi*(faz-.08)); T_ = lambda px, py: (x+px*sc*s, y+py*sc); tn = np.array((1, 1, 1), f32) if ton is None else np.asarray(ton, f32)
-    if o.get('uzun'):                                # yere değen etek: ayak uçları sırayla görünür, etek dalgalanır
+    kalk = kalk*min(1., adim/.30); zipla = zipla*min(1., adim/.30); h = o['h']; sc = boy/h; yn = o['yon']; sag = 1 if dirx >= 0 else -1; ay_ = sag != yn; s = sag; mx = o['kalca'][0]; A = .6*adim*h*o.get('gen', 1.); dx_ = max(.25, abs(dirx)); F = K[0]; bob = zipla*h*(1-math.cos(4*math.pi*(faz-.30))); sal = .022*math.sin(2*math.pi*(faz-.08)); T_ = lambda px, py: (x+px*sc*s, y+py*sc); tb_ = ton; tn = (np.array((1, 1, 1), f32) if ton is None else np.asarray(ton, f32)); ton = tn
+    if adim < .03 and not o.get('uzun'):             # duruyor: gerçek figürün kendi ayakları
+        p = o['tam']; e = egil+.012*math.sin(t*1.3+boy); P, Q = O.omurga(p, t, e*yn, 0., 1., boy % 7); [_ayak(F, kam, x+(v[0]-mx)*yn*sc*s, y-.002*boy, .070*boy, .56*temas) for v in (o['taban'][1], (o['taban'][1][0]-yn*.115*h, 0))] if temas else None
+        ux, uy = T_((p.mil[0]-mx)*yn, p.mil[1]-o['yer']); koy(K, p, ux, uy, kam, sc, 0., ayna=ay_, ton=ton, bul=bul, a=a, kukla=(P, Q))
+    elif o.get('uzun'):                                # yere değen etek: ayak uçları sırayla görünür, etek dalgalanır
         p = o['g']; _ayak(F, kam, x, y-.004*boy, .15*boy, .5*temas) if temas else None
         for j in (0, 1):
             f = (faz+.5*j) % 1; u = 1-f/.6*2 if f < .6 else -1+2*(f-.6)/.4; w = max(0., math.sin(math.pi*(f-.6)/.4)) if f > .6 else 0.; px, py = T_(A*.62*u*dx_+.03*h, A*u*diry-.012*h-.02*h*w); koy(K, o['l'], px, py, kam, sc*.92, -.35*w*s*(1 if yn < 0 else 1)*0, ayna=s > 0, ton=tn*(.55 if j else .8), bul=bul, a=a) if u > .1 else None
@@ -74,7 +85,7 @@ def yuru(K, no, kam, t, x, y, boy, faz, dirx=-1., diry=0., ifade=None, adim=.38,
             for j in (-.36, 0., .36): P.append((mx+j*w, py)); Q.append((mx+j*w+(q+(.45*A*dx_*max(0, math.cos(2*math.pi*(faz+(.5 if j > 0 else 0))))*amp*(1 if j*yn > 0 else -.4)*yn))*(1 if not ay_ else 1)+math.sin(th*(-1 if ay_ else 1))*u*p.boy, py+bob*(.25+.75*min(1, u*2))-amp*.010*h*abs(math.sin(2*math.pi*(faz+j)))))
         ux, uy = T_((p.mil[0]-mx)*yn, p.mil[1]-o['yer']); koy(K, p, ux, uy, kam, sc, 0., ayna=ay_, ton=ton, bul=bul, a=a, kukla=(P, Q), gx=0, gy=0)
     else:
-        B = [(j, *bacak_coz(o, faz+.5*j, A, dx_, diry, kalk*h, bob, (-.014 if j else .010)*h, h)) for j in (1, 0)]
+        B = [(j, *bacak_coz(o, faz+.5*j, A, dx_, diry, kalk*h, bob, ((-.014-.055*max(0., 1-adim/.30)) if j else (.010+.030*max(0., 1-adim/.30)))*h, h)) for j in (1, 0)]
         for j, ax, ay, th, Z, kx, Xb in B: _ayak(F, kam, *T_(ax+(o['taban'][1][0]-o['bilek'][0])*yn*.7, Xb*diry-(.010*h if j else 0)), .070*boy, .56*temas*max(0., 1-Z/(.05*h)))
         for j, ax, ay, th, Z, kx, Xb in B: px, py = T_(ax, ay-(.010*h if j else 0)); koy(K, o['l'], px, py, kam, sc, -th*s, ayna=ay_, ton=tn*((.60, .60, .64) if j else (1, 1, 1)), bul=bul, a=a)      # yerel dönme ileri +; ekranda sağa bakan için saat yönünün tersi
         p = o['g']; w = p.en; kf_, kb_ = max(B[0][5], B[1][5]), min(B[0][5], B[1][5]); et = np.mean([q[1] for q in o['etek'][1:-1]]); P, Q = [], []; e = (egil+.012*math.sin(4*math.pi*faz))*1.+sal; top = p.y0; on = o['on']; ar = o['arka']; yb = o['yb']
@@ -83,7 +94,9 @@ def yuru(K, no, kam, t, x, y, boy, faz, dirx=-1., diry=0., ifade=None, adim=.38,
             u = max(0., (o['kalca'][1]-py)/max(1., o['kalca'][1]-top)); th = e*u
             for il, gen in ((1, on*.86), (-1, ar*.86)): q = amp*(qf if il > 0 else qb); P.append((mx+il*yn*gen, py)); Q.append((mx+il*yn*gen+q*yn+math.sin(th)*yn*(o['kalca'][1]-top)*u, py+bob-amp*.22*max(0., q)*(il > 0)))
         ux, uy = T_((p.mil[0]-mx)*yn, p.mil[1]-o['yer']); koy(K, p, ux, uy, kam, sc, 0., ayna=ay_, ton=ton, bul=bul, a=a, kukla=(P, Q))
-    b = o['b']; yz = _eyuz(no, ifade, z*S*sc) if _eyuz and ifade is not None and no in EYUZ and g > 60 else None; b = yz or b; hx, hy, ha = O.tasi(P, Q, *b.mil); px, py = T_((hx-mx)*yn, hy-o['yer']); koy(K, b, px, py, kam, sc, (ha*yn*s)+bas*s+.030*math.sin(4*math.pi*(faz-.12))*s*canli, ayna=ay_, ton=ton, bul=bul, a=a); return px, py, sc
+    if no == 'bk':                                   # bekçinin kolu ayrı parça
+        kl = hafif('sE_bekci_kol', k); hx, hy, ha = O.tasi(P, Q, *kl.mil); px, py = T_((hx-mx)*yn, hy-o['yer']); koy(K, kl, px, py, kam, sc, ha*yn*s, ayna=ay_, ton=ton, bul=bul, a=a)
+    b = o['b']; yz = _eyuz(no, ifade, z*S*sc) if _eyuz and ifade is not None and no in EYUZ and g > 60 else None; b = yz or b; hx, hy, ha = O.tasi(P, Q, *b.mil); px, py = T_((hx-mx)*yn, hy-o['yer']); df, dsx = don or (False, 1.); koy(K, b, px, py, kam, sc, (ha*yn*s)+bas*s+.030*math.sin(4*math.pi*(faz-.12))*s*canli, sx=dsx, ayna=ay_ != df, ton=tb_, bul=bul, a=a); return px, py, sc
 if __name__ == '__main__':
     import sys, time
     nolar = sys.argv[2].split(','); n = int(sys.argv[3]) if len(sys.argv) > 3 else 8; T = []

@@ -74,7 +74,7 @@ def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1.
             Pg = np.asarray(Pg, np.float64); w_ = np.broadcast_to(w_, (len(Pg),)); f = FO*zz/Pg[:, 1]; px = (960+(Pg[:, 0]-cx)*f-sx*zz)*S/q; py = (yh+f)*S/q-y0/q; o = np.argsort(-Pg[:, 1]); t_ = np.zeros_like(gm)
             for a_, b_ in zip(range(len(Pg)-1), range(1, len(Pg))): cv2.line(t_, (int(px[a_]*8), int(py[a_]*8)), (int(px[b_]*8), int(py[b_]*8)), int(255*min(1, g_)), max(1, int(w_[a_]*f[a_]*S/q*.86)), cv2.LINE_AA, 3)
             gm = np.maximum(gm, t_)
-        gm = cv2.GaussianBlur(gm.astype(f32)/255, (0, 0), 5.*S*zz/1.2); gm = cv2.resize(gm, (gm.shape[1]*q, gm.shape[0]*q), interpolation=cv2.INTER_LINEAR)[:n, :W, None]; C = C*(1-.80*gm)+np.array((.115, .085, .045), f32)*.80*gm
+        gm = cv2.GaussianBlur(gm.astype(f32)/255, (0, 0), 3.4*S*zz/1.2); gm = cv2.resize(gm, (gm.shape[1]*q, gm.shape[0]*q), interpolation=cv2.INTER_LINEAR)[:n, :W, None]; C = C*(1-.88*gm)+np.array((.12, .082, .035), f32)*.88*gm
     # çizgiler: tek maskeye, uzaktan yakına
     m = np.zeros((n, W), np.uint8); oy = yh*S-y0
     for i, (v0, O, p0) in enumerate(LZ):
@@ -107,12 +107,12 @@ def kabarti(X, D, x0, d0, A=.2, r=.8, rd=None): return A*np.exp(-((X-x0)/r)**2-(
 def iz(X, D, x0, d0, A=.06, aci=.30, boy=9., en=.22):
     """yüzenin ardında açılan V (kameraya doğru yüzer: iz uzağa açılır)"""
     g = np.clip(D-d0, 0, None); w = g*aci; e = en*(1+.12*g); d = np.abs(X-x0); return A*(np.exp(-((d-w)/e)**2)-.45*np.exp(-((d-w+e*1.7)/e)**2))*np.exp(-g/boy)*M.sg(D-d0, -.25, .35)
-def sicrat(K, x, y, r, u, tohum=0, n=15, a=1., yuk=1.):
+def sicrat(K, x, y, r, u, tohum=0, n=15, a=1., yuk=1., ince=1.):
     """suyu yaran şeyin taç gibi sıçraması: ak damla dilleri, siyah çizgi (ekran, 1080p px); u 0..1"""
     if u <= 0 or u >= 1: return K
     F, E = K; q = np.random.default_rng(tohum+41); T = [(q.random(4), i) for i in range(n)]
     for (a_, b, c, d), i in T:
-        th = math.pi*(1.02-1.04*(i+.5)/n)+(a_-.5)*.25; h = r*(.75+1.5*b)*(1.2-.5*abs(math.cos(th)))*yuk; g = u*(1.05+.5*c); yk = h*(2.6*g-2.35*g*g); X = x+r*math.cos(th)*(.80+1.0*g*(.5+d)); Y = y-yk; k = r*(.040+.075*d*d)*(1-.6*u); yon = math.atan2(-(2.6-4.7*g)*h, r*math.cos(th)*(.5+d)); c_, s_ = math.cos(yon), math.sin(yon); L = k*(3.1-1.6*g); al = a*min(1, (1-u)*3.2)
+        th = math.pi*(1.02-1.04*(i+.5)/n)+(a_-.5)*.25; h = r*(.75+1.5*b)*(1.2-.5*abs(math.cos(th)))*yuk; g = u*(1.05+.5*c); yk = h*(2.6*g-2.35*g*g); X = x+r*math.cos(th)*(.80+1.0*g*(.5+d)); Y = y-yk; k = r*(.040+.075*d*d)*(1-.6*u)*ince; yon = math.atan2(-(2.6-4.7*g)*h, r*math.cos(th)*(.5+d)); c_, s_ = math.cos(yon), math.sin(yon); L = k*(3.1-1.6*g)*(1 if ince >= 1 else .62); al = a*min(1, (1-u)*3.2)
         e = M.egri(np.array([(X+c_*L, Y+s_*L), (X-s_*k*.55, Y+c_*k*.55), (X-c_*k*1.6, Y-s_*k*1.6), (X+s_*k*.55, Y-c_*k*.55), (X+c_*L, Y+s_*L)]), 40)*S; x0, y0, x1, y1 = max(0, int(e[:, 0].min())-5), max(0, int(e[:, 1].min())-5), min(W, int(e[:, 0].max())+6), min(H, int(e[:, 1].max())+6)
         if x1-x0 < 2 or y1-y0 < 2: continue
         for gr, rk in ((1, (.09, .075, .08)), (0, (.95, .935, .93))):

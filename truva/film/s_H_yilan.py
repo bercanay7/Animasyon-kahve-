@@ -9,7 +9,7 @@ R = Y.R; lerp, sg, egri, esit = Y.lerp, Y.sg, Y.egri, Y.esit; SIYAH = R(.085, .0
 @functools.lru_cache(1)
 def serit():
     """[(yarı genişlik px, renk BGR 0..1, altın)] büyükten küçüğe"""
-    j = json.load(open(f'{KLASOR}/sH_serit.json')); im = cv2.imread(f'{KLASOR}/sH_serit.png'); E = M.ekle_hesapla(im)[..., 0].astype(f32)/255; F = im.astype(f32)/255; o = []; y = j['yari']
+    j = json.load(open(f'{KLASOR}/sH_serit.json')); im = cv2.imread(f'{KLASOR}/sH_serit.png'); E = M.ekle_hesapla(im)[..., 0].astype(f32)/255; F = im.astype(f32)/255; F[int(j['sinir'])+3:] *= np.array((.74, .86, .62), f32); o = []; y = j['yari']      # karın: ak değil soluk su yeşili (gövde her açıda camgöbeği okunsun)
     while y > 5: o.append((y, np.dstack([F, E]))); F = cv2.resize(F, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); E = cv2.resize(E, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); y /= 2
     return o, j['boy']/j['yari']
 def govde_px(F, E, P, w, sirt=1, renk='yesil', a=1., golge=0., sira=None, goster=None, ton=None, sbas=0., gx=5., gy=8., su=None, roll=None):
@@ -41,7 +41,7 @@ def govde_px(F, E, P, w, sirt=1, renk='yesil', a=1., golge=0., sira=None, goster
         if E is not None: e = E[Y0:Y1, X0:X1]; e += (np.dstack([R4[..., 3]*np.clip(lam*1.2, 0, 1)*K_*tm, .5+.20*nx, .5+.20*ny])-e)*A_
     return F
 Y.govde_px = govde_px
-TON = dict(yesil=(1., 1., 1.), mavi=(1.30, .86, .74))
+TON = dict(yesil=(1.34, 1.03, .78), mavi=(1.24, .95, .80)); BTON = dict(yesil=(1.24, 1.0, .86), mavi=(1.16, .94, .86))      # iki yılan aynı tür: camgöbeği pul, kızıl ibik; ikincisi bir ton koyu. BTON: başların tonu
 # ---------- ibik: Goltzius'un kanadı, yelpaze gibi açılır
 _I = None
 def ibik(K, x, y, kam, boy, ac=1., yon=-math.pi/2, ayna=False, a=1., ton=None, sal=0., yay=None, bul=0.):
@@ -88,3 +88,17 @@ yilan, yuzen, sarma, yol_uzerinde, yol_boyu, kabarti, su_izi = Y.yilan, Y.yuzen,
 def boyun(K, P, kam, t, en, su_y=None, renk='yesil', ton=None, roll=-1.15, golge=.30, prof=None, **kw):
     """dikine boyun: P baştan suya noktalar; su_y verilirse altı suyun içinde"""
     P = np.asarray(P, np.float64); bat = None if su_y is None else P[:, 1]-su_y; return yilan(K, P, kam, t, en, bat=bat, renk=renk, bas_=False, ibik=0., ton=ton, golge=golge, roll=np.full(len(P), roll) if np.ndim(roll) == 0 else roll, prof=prof or (lambda u: np.interp(u, [0, .10, .45, 1], [.80, .78, 1., 1.12])), sirt=1, **kw)
+# ---------- sudan dikilen boyun: enseden (başın ARKASINDAN) ince çıkar, kalınlaşarak suya iner
+def ense_yolu(hx, hy, en, sx, sy, kip, sal=0.):
+    """ekran noktaları, enseden suya. kip 'yan': (hx,hy) yandan başın boyun mili, baş sağa bakar; boyun arkaya, sola, S çizerek iner. 'on': (hx,hy) önden başın ortası; boyun tepenin ardından yükselir, kuğu gibi aşar, sağdan iner"""
+    q = lambda a, b: (hx+a*en, hy+b*en)
+    if kip == 'yan': return np.array([q(.25, -.02), q(-.95, -.10), q(-2.05+.10*sal, .75), q(-2.35+.22*sal, 2.2), ((hx-1.75*en)*.55+(sx-.35*en)*.45+.25*sal*en, hy+.66*(sy-hy)), (sx, sy), (sx+.3*en, sy+1.8*en)], np.float64)
+    return np.array([q(.05, -.15), q(.50, -1.30), q(1.70+.05*sal, -1.72), q(2.75+.14*sal, -.72), q(2.80+.24*sal, 1.15), ((hx+2.2*en)*.45+(sx+.5*en)*.55+.25*sal*en, hy+.68*(sy-hy)), (sx, sy), (sx-.2*en, sy+1.8*en)], np.float64)
+def dik(K, kip, hx, hy, en, sx, sy, kam, t, renk='yesil', aci=0., agiz=0., dil=0., ac=1., sal=0., bz=1., golge=.25, don=0., a=1.):
+    """boyun + baş, tek yılan. en: baştaki yarı en (px); bz: başın büyütmesi"""
+    P = ense_yolu(hx, hy, en*bz**.6, sx, sy, kip, sal); u_ = [0, .12, .45, 1]; e_ = [.94, .78, .94, 1.22] if kip == 'yan' else [.56, .66, .92, 1.22]
+    boyun(K, P, kam, t, en*bz**.5, su_y=sy, renk=renk, roll=-.18 if kip == 'yan' else -.22, kuyruk=.99, golge=golge, prof=lambda u: np.interp(u, u_, e_))
+    if kip == 'yan': c, n = math.cos(aci), math.sin(aci); koy(K, 'sH_yuzgec_sol', hx-.10*en*c, hy-.10*en*n+.42*en, kam, sc=en/88.*.95*(.7+.3*min(1, ac)), rot=aci-.55+.05*math.sin(t*2.6), ton=BTON[renk], a=a)      # ensedeki yüzgeç ek yerini örter
+    if kip == 'yan': bas(K, hx, hy, kam, en*.92*bz, aci, agiz, dil, ton=BTON[renk], t=t, ac=ac, golge=golge*.5, a=a)
+    else: bas_on(K, hx, hy, kam, en*1.02*bz, aci, agiz, dil, ton=BTON[renk], t=t, ac=ac, don=don, golge=golge*.5, a=a)
+    return P
