@@ -141,3 +141,15 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
   - **Çocuğa soldan uzanan iri, kıvrık parmaklı el:** kaçırma. El küçük, açık avuçlu ve uzakta kalır.
   - **Sunağın yanında sırtı dönük, elleri görünmeyen adam:** işeyen adam. Eller arkada kenetli ve görünür olur.
   - **Yanan şehirde alemli altın kubbe ve ince kuleler:** yanan ibadethane. Yerine mazgallı düz kule.
+- (Truva, 24 Aralık akşamı; ikinci simge gözü, hepsi karede doğrulandı ve düzeltildi)
+  - **Hayvanın arkasında, kuyruğa yakın yuvarlak kara delik:** makat okunur, altına yazı gelirse espriye döner. Gözetleme deliği iki tahta arasında yatay bir aralık olur, içinde göz görünür, yazı kuyruktan uzağa alınır.
+  - **Çocuğun kalçasından çıkan ya da bacak arasından sarkan ip, örgü, kuşak:** uygunsuz okunur. İp göğüsten geçer, arkada sürer; sarkan parça silinir.
+  - **Kolları başının üstünde, elinde sap olan ya da zincire tutunan adam:** asılmış beden. Dirsek kırılır, ağırlık bir bacağa verilir, aletin başı ayrı görünür.
+  - **Süslü çerçeveli dikdörtgenin yanması:** yanan kitap. Yanan şey kulesiyle, penceresiyle tanınır ve parçalanarak düşer.
+  - **Beyaz atın başının arkasında kemer ya da alev:** hale, Burak. Kemer yanda durur, alev yalnız ayaktan yükselir.
+  - **Yarım küre başlık ile yanaktan inen sarmal bukle:** takke karikatürü. Başlık yana yatık bere olur, saç kısa ve dalgalı.
+  - **Tepenin arkasında tek yatay serenli çıplak direkler:** haçlar. Yelken yarı açık ve dolu, direklerin boyu farklı çizilir.
+  - **Üçgen açıklığın tepesinde tek göz:** gizli örgüt işareti. Göz çift olur ve aşağıda durur.
+  - **Uzun cüppeli, sakallı baba + uzanan kol + çocuklar + ayak dibinde kıvırcık tüylü hayvan:** kurban kıssası. Hayvan kalkar, kol çocukların üstüne değil karşıya uzanır.
+  - **Yüzü keskin kenarla bölen gölge:** savaş boyası ya da maske; ne olduğu iki saniyede okunmayan gölge konmaz.
+  - **Gövdenin önünde ayrı renkte, parmak parmak ayrılan kumaş öbeği:** kopuk el. Giysinin rengine boyanır.
