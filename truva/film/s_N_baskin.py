@@ -146,8 +146,8 @@ def kapi(t):
     def biri(q):
         d, ad, x, y, b, mes, fz, l, s = q; hiz = float(sg(t, tAKIN-.05, tAKIN+.25)); yk = kis((1.9-d)/1.1); g = b*z; bul = min(8., (g-950)/90) if g > 950 else 0.; ton_ = np.array((.44, .52, .66), f32)*(.50+.62*yk)*fl; ay_ = l < 0
         r = asker(K, k, ad, x, y, b, t, kos=hiz, faz=(t-tAKIN)*10.5+fz, egil=(.10 if ad != 'g_asker_3' else .02)*hiz*(1 if l < 0 else -1)*.5, ayna=(ad in ('g_kral_4', 'g_kral_5', 'g_asker_3')) == ay_, ton=ton_, kenar=((.16, .52, 1.12), -2.2*math.copysign(1, l)*min(2.2, g/420), -2.6*min(2.2, g/420)), maske=m if d > 1.0 else None, bul=bul, temas=.75 if d < 1.05 else 0., bak=(0., .1) if g > 330 else None)
-        if mes and r is not None and bul < 3:             # meşale kolu omuzdan kalkar
-            sc = b/235; ox, oy = x-.10*b*(1 if ay_ else -1), y-.80*b; rt = (.16+.09*math.sin(t*9+fz))*(1 if l < 0 else -1); koy(K, 'g_mesale', ox, oy, k, sc, rot=rt, ton=ton_*1.25, maske=m if d > 1.0 else None); u = ates.uc(ox, oy, rt, sc)
+        if mes and r is not None:                         # meşale kolu omuzdan kalkar; adam öne gelip bulanıklaşınca da elinde kalır (bir karede kaybolmaz)
+            sc = b/235; ox, oy = x-.10*b*(1 if ay_ else -1), y-.80*b; rt = (.16+.09*math.sin(t*9+fz))*(1 if l < 0 else -1); koy(K, 'g_mesale', ox, oy, k, sc, rot=rt, ton=ton_*1.25, maske=m if d > 1.0 else None, bul=bul); u = ates.uc(ox, oy, rt, sc)
             if d <= 1.0 or m[int(kis((u[1]-Y)*z*S+H/2, 0, H-1)), int(kis((u[0]-X)*z*S+W/2, 0, W-1))] > .5: alevli(K, k, *u, t+fz, 44*sc, 1., -.35*hiz, .85)
     L.sort(key=lambda q: -q[0]); [biri(q) for q in L if q[0] > 1.0]
     if ph < 1.01: koy(K, 'sC_parmaklik', 707.5, 478-104*ph, k, 1., maske=m, ton=(.60, .72, .92), rot=.004*math.sin(t*60)*math.exp(-max(0., t-tACT)*9)*(t > tKAP))
