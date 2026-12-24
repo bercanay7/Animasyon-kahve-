@@ -60,7 +60,17 @@ def duvar_temiz(a):
         a = np.where((m > 0)[..., None], r*(1+n[..., None]), a).astype(f32)
         for x, y in bk: cv2.fillPoly(a, [np.array([(x, y-9), (x+8, y), (x, y+9), (x-8, y)])], tuple(float(v) for v in R('C08A6A')))
     return a
-SALON = duvar_temiz(SALON)
+def salon_yuz(a):
+    """konukların bulanık yüzleri örtünün kendi çizgisiyle belirginleşir; renkler biraz canlanır"""
+    h = cv2.cvtColor(np.clip(a*255, 0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV).astype(f32); h[..., 1] = np.clip(h[..., 1]*1.28, 0, 255); a = cv2.cvtColor(h.astype(np.uint8), cv2.COLOR_HSV2BGR).astype(f32)/255; ten = R('D9AE8E')
+    d = lambda p, r, k=0: (cv2.fillPoly(a, [np.round(np.array(p, float)*16).astype(np.int32)], r, cv2.LINE_8, 4), k and cv2.polylines(a, [np.round(np.array(p, float)*16).astype(np.int32)], True, KAH, k, cv2.LINE_8, 4)); l = lambda p, r, k: cv2.polylines(a, [np.round(np.array(p, float)*16).astype(np.int32)], False, r, k, cv2.LINE_8, 4)
+    for x, y, s, bak, sak in ((229, 156, 1.12, 1, R('B9803A')), (717, 190, 1.08, -1, None), (876, 212, 1.0, -1, None)):
+        q = lambda p: [(x+u*s, y+v*s) for u, v in p]; d(q([(-24, -20), (-10, -28), (12, -28), (25, -18), (28, 0), (22, 18), (8, 27), (-10, 26), (-24, 14), (-28, -2)]), ten, 2)
+        if sak: d(q([(-26, 4), (-14, 14), (0, 11), (14, 14), (26, 2), (24, 20), (8, 34), (-10, 33), (-24, 20)]), sak, 2)
+        for e in (-1, 1): d(q([(e*10-7+bak*2, -4), (e*10+bak*2, -9), (e*10+7+bak*2, -4), (e*10+bak*2, 0)]), KETEN); l(q([(e*10-7+bak*2, -5), (e*10+bak*2, -10), (e*10+7+bak*2, -5)]), KIR2, 2); d(q([(e*10-2+bak*4, -7), (e*10+3+bak*4, -7), (e*10+3+bak*4, -2), (e*10-2+bak*4, -2)]), KAH); l(q([(e*10-7+bak*2, -14), (e*10+7+bak*2, -16)]), R('5A3A28'), 2)
+        l(q([(bak*3, -2), (bak*7, 8), (bak*0, 8)]), KIR, 2); l(q([(-6+bak*2, 16), (7+bak*2, 16)]), KAH if sak else KIR, 2)
+    return a
+SALON = salon_yuz(duvar_temiz(SALON))
 KRAL = np.array([(790, 162), (868, 192), (905, 175), (932, 128), (965, 182), (1005, 186), (1055, 128), (1040, 205), (1034, 285), (1088, 372), (1058, 418), (1125, 415), (1160, 440), (1242, 575), (1236, 680), (1160, 705), (1090, 716), (800, 716), (770, 745), (698, 660), (712, 555), (850, 430), (885, 420), (868, 340), (892, 292), (862, 232)], f32)
 YOK = (1., 0., 1.); bosmu = lambda a: (a[..., 0] > .99) & (a[..., 1] < .01) & (a[..., 2] > .99)
 def katman(f): t = Tuval(YOK); f(t); return t.a, ~bosmu(t.a)

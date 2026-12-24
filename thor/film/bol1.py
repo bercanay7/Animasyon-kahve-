@@ -79,7 +79,7 @@ def B2(t, a, b):
     bk = 0. if don_ else (1. if int(q) % 2 else -1.)*ss(min(1, (q % 1)*3)); sx = 26*bk
     G.thor(T, 960+sx, 560, .86, giysi='er', kas=.9, bak=bk, baky=.8*math.sin(q*.5) if not don_ else 0., daginik=d+.10*math.sin(t*17)*(not don_), agiz=.0 if don_ else .25, kirp=float(don_ and .55 < t-yk < .68), goz=1.12 if don_ else 1.)
     for s in (1, -1):
-        if not don_: h = 520+300*math.sin(q*1.7+s); X = s*(560+90*math.cos(q*1.3+s*2)); T.yer(960, 540, 1.); G.uzuv(T, [(s*700, 700), (s*760, 300+h*.3), (X, h-420)], 170, KIR2, 10, R('7A3A2C')); G.pence(T, X, h-420, 1.5); T.yer()
+        if not don_: X = s*(300+90*math.cos(q*1.3+s*2)); Yh = 90+230*math.sin(q*1.7+s); T.yer(960, 540, 1.); G.uzuv(T, [(s*560, 620), (s*690, 330+Yh*.25), (X, Yh)], 170, KIR2, 10, R('7A3A2C')); G.pence(T, X, Yh, 1.5); T.yer()
     return kumasa(T.a, 2, zoom=(1.0+.10*ss(sg(t, yk, b)) if don_ else 1.02, 960, 500))
 def B3(t, a, b):
     """Loki'nin kulağına"""
