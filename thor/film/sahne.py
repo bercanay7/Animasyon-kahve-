@@ -5,7 +5,7 @@ sg = lambda t, a, b: float(np.clip((t-a)/(b-a+1e-9), 0, 1)); ss = lambda q: q*q*
 A = lambda i, e=0: Z[i][e]
 def S(i, kelime, e=0, n=0):
     """i cümlesinde 'kelime' ile başlayan (n.) sözcüğün başı (e=0) ya da sonu (e=1)"""
-    L = [w for w in W[i] if w[0].lower().strip('.,:?!').startswith(kelime.lower())]; assert L, (i, kelime, [w[0] for w in W[i]]); return L[min(n, len(L)-1)][1+e]
+    k = lambda q: q.replace('İ', 'i').replace('I', 'ı').lower(); L = [w for w in W[i] if k(w[0]).strip('.,:?!').startswith(k(kelime))]; assert L, (i, kelime, [w[0] for w in W[i]]); return L[min(n, len(L)-1)][1+e]
 gir = lambda t, a, d=.45: 1-(1-sg(t, a, a+d))**3                         # hızlı gelip yumuşak duran
 kirpma = lambda t, *q: float(any(0 <= t-x < .12 for x in q) or (t*.37+.13*math.sin(t*.7)) % 1. < .028)
 _K = {}
@@ -19,7 +19,7 @@ def met(p, x, y, w, rot=0., golge=(8, 22, 14, .6), isik=1., a=1.): return lambda
 def tac(yer, dy=0., rot=0., **k): return met(TAC, yer[0], yer[1]+dy, yer[2], rot, **k)
 # ---------- gerçek örtüden oyuncular ----------
 _P, _C = {}, {}
-GOZ = dict(heimdall=(301, 1317, 1.05), loki=(668, 1291, 1.25), kizkardes=(1263, 1308, 1.), freyja=(1560, 842, 2.7))
+GOZ = dict(heimdall=(301, 1317, 1.05), loki=(668, 1291, 1.25), kizkardes=(1264, 1310, 1.), freyja=(1562, 866, 2.7))
 def _oku(ad):
     if ad not in _P:
         import kadro as Q; p, ox, oy, k = {'heimdall': (Q.HEIM, 90, 1060, 1.4865), 'loki': ([(x-788, y) for x, y in Q.LOKI], 520, 1240, 2.0755), 'kizkardes': ([(x-540, y) for x, y in Q.KIZ], 1130, 1220, 1.9298), 'freyja': (Q.FREY, 1100, 560, .78947), 'etek': (Q.ETEK, 750, 1240, 2.0755)}[ad]
@@ -120,7 +120,9 @@ def iskelet(t, x, y, sc):
     t.yer()
 def somon(t, x, y, sc, rot=0., kil=0.):
     t.yer(x, y, sc, rot)
-    if kil: t.cizgi([(-110, 0), (90, 0)], KREM, 10); [t.cizgi([(q-10, -30+abs(q)*.1), (q, 0), (q-10, 30-abs(q)*.1)], KREM, 7) for q in range(-80, 70, 30)]; t.dolu([(90, -34), (150, 0), (90, 34)], KREM, KAH, 7); t.dolu([(-110, 0), (-160, -34), (-160, 34)], KREM, KAH, 7)
+    if kil:
+        for r, w in ((KAH, 13), (KETEN, 0)): t.cizgi([(-110, 0), (90, 0)], r, 11+w); [t.cizgi([(q-10, -34+abs(q)*.1), (q, 0), (q-10, 34-abs(q)*.1)], r, 8+w) for q in range(-80, 70, 30)]
+        t.dolu([(80, -38), (150, 0), (80, 38)], KETEN, KAH, 8); t.dolu([(-105, 0), (-165, -40), (-165, 40)], KETEN, KAH, 8); t.dolu([(98, -14), (112, -4), (98, 8), (86, -4)], KAH, None)
     else:
         t.dolu([(-100, 0), (-175, -56), (-150, 0), (-175, 56)], SOM, KAH, 8); p = [(-110, 0), (-40, -50), (60, -48), (145, 0), (60, 48), (-40, 50)]; t.dolu(p, SOM, KAH, 9); t.disli((-62, -34), (66, -34), KIR, 24, 26); t.cizgi([(-80, 14), (70, 14)], KREM, 9); t.dolu([(-14, -48), (30, -84), (44, -48)], KIR, KAH, 7); t.dolu([(84, -36), (145, 0), (84, 36)], KREM, KAH, 6); t.dolu([(98, -14), (112, -4), (98, 8), (86, -4)], KAH, None)
     t.yer()
@@ -129,15 +131,20 @@ CEKIC = [(-26, -330), (26, -330), (26, -120), (120, -120), (190, -70), (190, 30)
 def cekicbos(co, x, y, sc, rot=0., g=1.):
     """yokluk: kumaşta çekiç biçiminde sökük (cozuk haritasına yazar)"""
     c, n = math.cos(rot)*sc/2, math.sin(rot)*sc/2; q = np.array([(x/2+a*c-b*n, y/2+a*n+b*c) for a, b in CEKIC]); m = np.zeros((540, 960), f32); cv2.fillPoly(m, [np.round(q*16).astype(np.int32)], float(g), cv2.LINE_8, 4); return np.maximum(co, m)
-def dev(t, x, y, sc, renk=None, goz=0., kol=0., yuz=1):
-    """dev: iri, taş renginde, küçük başlı gövde"""
-    r = renk or R('54604F'); r2 = tuple(v*.72 for v in r); t.yer(x, y, sc)
-    for s in (1, -1): t.dolu([(s*40, -300), (s*210, -300), (s*200, 0), (s*50, 0)], r2, kal=11)
-    g = [(-150, -1010), (-330, -940), (-380, -640), (-290, -280), (290, -280), (380, -640), (330, -940), (150, -1010)]; t.dolu(g, r, kal=12); t.cizgili(g, (r, r, r2), 60, .35); t.cizgi(g, KAH, 12, True)
-    for s in (1, -1): yk = kol*(520 if s > 0 else 200); p = [(s*300, -900), (s*470, -700-yk*.3), (s*430, -420-yk)]; G.uzuv(t, p, 150, r2, 11); t.dolu([(s*430-56, -450-yk), (s*430+56, -450-yk), (s*430+64, -350-yk), (s*430-64, -350-yk)], r, KAH, 10)
-    b = [(-120, -1240), (0, -1290), (120, -1240), (150, -1110), (90, -960), (-90, -960), (-150, -1110)]; t.dolu(b, r, kal=11); t.dolu([(-90, -1060), (90, -1060), (120, -960), (0, -860), (-120, -960)], r2, KAH, 8)
-    for s in (1, -1): t.dolu([(s*20, -1130), (s*56, -1156), (s*92, -1130), (s*56, -1108)], KETEN if goz < .5 else R('F2B24A'), KIR2, 6); t.dolu([(s*56-9, -1144), (s*56+9, -1144), (s*56+9, -1120), (s*56-9, -1120)], KAH, None)
-    t.yer()
+def dev(t, x, y, sc, renk=None, goz=0., kol=0., bak=0., sal=0.):
+    """dev: iri, kürklü, sakalı göğsünü örten gövde; yüzü örtülerdeki gibi çizgiyle"""
+    r = renk or R('5C6B52'); r2 = tuple(v*.66 for v in r); sk = R('3B2A22'); t.yer(x, y, sc, sal)
+    for s in (1, -1): t.dolu([(s*30, -320), (s*220, -320), (s*205, -20), (s*60, -20)], r2, kal=11); t.dolu([(s*50, -40), (s*215, -40), (s*250, 6), (s*40, 6)], KAH, KAH, 6)
+    g = [(-130, -1000), (-340, -930), (-400, -640), (-330, -260), (330, -260), (400, -640), (340, -930), (130, -1000)]; t.dolu(g, r, kal=12)
+    def kurk(t):
+        for j in range(5):
+            for i in range(-4, 5): X, Y = i*96+48*(j % 2), -900+j*140; t.dolu([(X-40, Y), (X+40, Y), (X, Y+92)], r2, None)
+    t.icine(g, kurk); t.cizgi(g, KAH, 12, True); t.disli((-330, -262), (330, -262), r, 60, 70, 1); t.dolu([(-372, -430), (372, -430), (366, -350), (-366, -350)], KAH, KAH, 8); t.dolu([(-50, -450), (50, -450), (50, -330), (-50, -330)], ALT, KAH, 8)
+    for s in (1, -1): yk = kol*(560 if s > 0 else 260); uz = [(s*300, -890), (s*500, -700-yk*.35), (s*440, -420-yk)]; G.uzuv(t, uz, 170, r2, 11); G.pence(t, s*440, -400-yk, 1.35)
+    sac = [(-190, -1180), (-120, -1330), (0, -1370), (120, -1330), (190, -1180), (230, -960), (-230, -960)]; t.dolu(sac, sk, kal=11); t.disli((-226, -962), (226, -962), sk, 50, 60, 1)
+    t.dolu([(-110, -1270), (0, -1300), (110, -1270), (140, -1160), (100, -1040), (-100, -1040), (-140, -1160)], R('C9A284'), KAH, 9); sq = [(-140, -1110), (0, -1070), (140, -1110), (170, -960), (70, -780), (0, -740), (-70, -780), (-170, -960)]; t.dolu(sq, sk, KAH, 9); [t.cizgi([(q*34, -1050), (q*24, -820)], R('6A4A36'), 9) for q in range(-3, 4)]
+    for s in (1, -1): t.dolu([(s*18, -1176), (s*54, -1204), (s*96, -1180), (s*54, -1152)], KETEN if goz < .5 else R('F2B24A'), KIR2, 7); t.dolu([(s*54+bak*16+dx, -1178+dy) for dx, dy in ((0, -14), (11, 0), (0, 14), (-11, 0))], KAH, None); t.dolu([(s*10, -1206), (s*16, -1236), (s*112, -1238), (s*116, -1214)], sk, None)
+    t.cizgi([(-10, -1170), (-30, -1110), (30, -1110), (10, -1170)], KIR, 8); t.cizgi([(-44, -1050), (0, -1062), (44, -1050)], R('C0563C'), 9); t.yer()
 def dag(t, y, boy, en, renkler, kay=0., faz=0.):
     """örtü kenarlarındaki basamaklı zikzak: dağ sırası"""
     n = int(1920/en)+3
@@ -169,3 +176,61 @@ def dalga(F, x, y, t, a, guc=26., hiz=1500.):
     """çarpma dalgası: kumaş halka halka kabarır"""
     if t < a or t > a+1.6: return F
     r = (t-a)*hiz; Y, X = np.mgrid[0:1080, 0:1920].astype(f32); d = np.sqrt((X-x)**2+((Y-y)*1.4)**2); q = np.exp(-((d-r)/110)**2)*math.exp(-(t-a)*2.4); return cv2.remap(F.astype(f32), X-(X-x)/(d+1)*q*guc, Y-(Y-y)/(d+1)*q*guc, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)*(1-.32*q*np.clip((d-r)/110, -1, 1)*2)[..., None]
+# ---------- salon sahnesi ----------
+GX, GY, GS = 1430, 425, .565; UMASA = np.hstack([MASA[:, ::-1], MASA])
+KM = lambda dx=0, dy=0, rot=0., sc=1.: don(960+dx, 430+dy, sc, rot)                   # kralın yerindeki duruşu
+def salon(t, krM=None, yuz='sakin', kralvar=True, ac=0., kas=.35, kor=0., tk=0., sal=0., yem=None, eg=(0, 0, 0), kirp=0., elm=1, bak=0., agiz=0., gelin=True, arka=None, tacy=0., kolye=1., on=None):
+    """on: masanın önüne çizilen (tuval işlevi); arka: masanın arkasına, kraldan önce (dizi işlevi)"""
+    a = BOS.copy(); a = egil(a, 455, 440, 150, eg[0]); a = egil(a, 1745, 500, 130, eg[2])
+    if arka: arka(a)
+    if kralvar: kral(a, KM(rot=eg[1]) if krM is None else krM, yuz)
+    T = Tuval(); T.a = a; r = al = None
+    if gelin:
+        G.thor(T, GX+sal, GY+tk, GS, kas=kas, kor=kor, kirp=kirp, bak=bak, agiz=agiz, kolye=kolye)
+        for s in (1, -1): T.dolu([(GX+s*300+sal, 610), (GX+s*395+sal, 640), (GX+s*400, 770), (GX+s*255, 792), (GX+s*225, 726)], MAV, KAH, 9)
+    T.a[MASA] = SALON[MASA]
+    if gelin:
+        for s in (1, -1): el(T, GX+s*250, 756, .85, -s) if elm else None
+        r, al = G.duvak(GX+sal, GY+tk, GS, ac, sal*.3)
+    for f in (yem, on):
+        if f: L, m = katman(f); T.a[m] = L[m]; al[m] = 0 if al is not None else 0
+    return T.a, (r, al) if gelin else None, (GX+4+sal, GY+tk-154+tacy, 420) if gelin else None
+def yakin(kas=.35, kor=0., ac=0., X=960, Y=640, sc=.90, duv=1., bak=0., renk=KIR, kirp=0., agiz=0., goz=1., giysi='gelin', zemin=None, baklavali=True, daginik=0., kolye=1., baky=0., on=None, sal=0., arka=None):
+    """Thor önden yakın; on: duvağın da önüne gelen (tuval işlevi)"""
+    T = Tuval(renk)
+    if zemin is not None: T.a = zemin.copy()
+    elif baklavali: baklava(T, SOM if renk == KIR else MAV)
+    if arka: arka(T)
+    G.thor(T, X, Y, sc, kas=kas, kor=kor, bak=bak, kirp=kirp, agiz=agiz, goz=goz, giysi=giysi, daginik=daginik, kolye=kolye, baky=baky); o = None
+    if duv > 0: r, al = G.duvak(X, Y, sc, ac, sal); al = al*duv if duv < 1 else al; o = (r, al)
+    if on:
+        L, m = katman(on); T.a[m] = L[m]
+        if o: o[1][m] = 0
+    return T.a, o, G.tacyer(X, Y, sc)
+def kolu(t, S_, H_, r1=KAH, r2=KREM, en=120, bel=60):
+    """omuzdan ele dirsekli kol"""
+    S_, H_ = np.array(S_, float), np.array(H_, float); d = H_-S_; n = np.array([-d[1], d[0]])/(np.linalg.norm(d)+1e-6); E = (S_+H_)/2+n*bel; G.uzuv(t, [S_, E, H_], en, r1, 9, r2)
+# ---------- gerçek örtüden düz levhalar ----------
+def levha(ad, kut, w=960, h=540, r=2, par=1.05):
+    """kut: (x0, y0, x1, y1) kaynağın oranı; temizlenmiş düz renk, diske önbellek"""
+    import hashlib; f = f"{V}/filmveri/lev_{ad}_{hashlib.md5(repr((kut, w, h, r, par)).encode()).hexdigest()[:8]}.png"
+    if not os.path.exists(f):
+        import kadro as Q; a = cv2.imread(f'{V}/tam/{ad}.jpg'); H, B = a.shape[:2]; c = a[int(kut[1]*H):int(kut[3]*H), int(kut[0]*B):int(kut[2]*B)]; k = max(1., c.shape[1]/(w*2.2)); c = cv2.resize(c, None, fx=1/k, fy=1/k, interpolation=cv2.INTER_AREA); c = Q.temiz(c, r); c = cv2.resize(c, (w, h), interpolation=cv2.INTER_AREA if c.shape[1] > w else cv2.INTER_CUBIC); cv2.imwrite(f, np.clip(c.astype(f32)*par, 0, 255).astype(np.uint8))
+    return cv2.imread(f).astype(f32)/255
+def tuy(t, x, y, sc, rot=0., ac=1., n=5):
+    """tüyden pelerin: kat kat yaprak; ac: kanat açıklığı"""
+    t.yer(x, y, sc, rot); C = [(KREM, KAH), (MAV, CIV), (ALT, KAH), (PET, CIV), (KREM, KIR2)]
+    for j in range(n-1, -1, -1):
+        for s in (1, -1):
+            for i in range(6):
+                q = (.15+i*.27)*ac*(1.25-.09*j)-.05; L = 210+j*92+18*(i % 2); c, z = math.sin(q)*s, math.cos(q); b = np.array([c*30, z*30]); u = np.array([c*L, z*L]); m = np.array([z, -c])*(30+j*3); p = [b, b*.4+u*.6+m, u, b*.4+u*.6-m]; t.dolu(p, C[(j+i) % 2+(j % 2)*2 if j < 4 else 4][0], KAH, 6); t.cizgi([b, u*.94], C[j % 5][1], 5)
+    t.dolu([(-70, -30), (70, -30), (90, 40), (0, 80), (-90, 40)], ALT, KAH, 7); t.yer()
+def kopek(t, x, y, sc, ayna=1, tasma=0., kuyruk=0., bas=0.):
+    r, r2 = R('8E8468'), R('5D5642'); t.yer(x, y, sc, 0, ayna)
+    t.cizgi([(-150, -150), (-215, -190-40*kuyruk), (-235, -260-50*kuyruk)], KAH, 26); t.cizgi([(-150, -150), (-215, -190-40*kuyruk), (-235, -260-50*kuyruk)], r, 14)
+    for a in (-120, -70, 90, 135): t.dolu([(a-20, -90), (a+20, -90), (a+16, 0), (a+34, 6), (a-16, 6)], r2, kal=8)
+    g = [(-165, -170), (-60, -196), (110, -210), (165, -160), (140, -90), (0, -78), (-150, -76)]; t.dolu(g, r, kal=9); t.cizgili(g, (r, r, r2), 34, .3); t.cizgi(g, KAH, 9, True)
+    b = [(100, -190), (120, -300+bas*20), (190, -330+bas*24), (262, -292+bas*30), (300, -250+bas*36), (286, -226+bas*36), (210, -222+bas*24), (176, -160)]; t.dolu(b, r, kal=9); t.dolu([(118, -300+bas*20), (92, -250+bas*20), (120, -226+bas*20), (150, -300+bas*20)], r2, KAH, 7); t.dolu([(196, -296+bas*24), (212, -290+bas*24), (200, -280+bas*24)], KAH, None); t.dolu([(286, -254+bas*36), (304, -248+bas*36), (292, -234+bas*36)], KAH, None)
+    if tasma > .5: t.dolu([(98, -218), (190, -196), (180, -164), (94, -186)], ALT, KAH, 7); [t.dolu([(112+q*24, -206+q*6), (120+q*24, -196+q*6), (112+q*24, -186+q*6), (104+q*24, -196+q*6)], KIR, None) for q in range(3)]
+    t.yer()
+def bulut(t, x, y, sc, r=KREM): t.yer(x, y, sc); p = [(-190, 30), (-190, 0), (-130, 0), (-130, -36), (-60, -36), (-60, -70), (40, -70), (40, -40), (110, -40), (110, -6), (190, -6), (190, 30)]; t.dolu(p, r, KAH, 7); t.cizgi([(-150, 14), (150, 14)], SOM, 7); t.yer()

@@ -2,7 +2,7 @@
 import sys, math; from cizim import *; from dokuma import Kumas
 TEN = R('DDB596')
 def sag(p): return [(-x, y) for x, y in p]
-def thor(t, x, y, sc=1., kas=1., kor=1., ac=0., nefes=0., bak=0., kirp=0., giysi='gelin', govde=True, daginik=0., kolye=1., agiz=0., goz=1., baky=0.):
+def thor(t, x, y, sc=1., kas=1., kor=0., ac=0., nefes=0., bak=0., kirp=0., giysi='gelin', govde=True, daginik=0., kolye=1., agiz=0., goz=1., baky=0.):
     """kas: çatıklık 0..1, kor: gözdeki ateş 0..1, ac: duvağın kalkışı 0..1 (0 göz hizasında)"""
     t.yer(x, y, sc)
     # omuz ve giysi: 'gelin' mavi gelin bluzu, 'er' kendi yeleği
