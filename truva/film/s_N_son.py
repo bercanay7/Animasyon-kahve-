@@ -8,7 +8,7 @@ KAM1 = (960., 540., 1.)
 def titrek(t, s=0): return 1+.10*gur(t, 5+s, 6.)+.05*gur(t, 9+s, 13.)
 def zrf(t, t0, a, b, c): return sg(t, t0, t0+a)*(1-sg(t, t0+a+b, t0+a+b+c))
 # ---------- ad şeridi ve harfleri
-def ser_yer(t): u = io((t-tOLD-.95)/max(.5, tGOV+.30-tOLD-.95)); return 1010+60*u, 182+8*u, 800-190*u      # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala; gövdenin üstünde, denizin önünde asılı durur, yakayı örtmez
+def ser_yer(t): u = io((t-tOLD-.95)/max(.5, tGOV+.30-tOLD-.95)); return 1010+120*u, 182+18*u, 800-205*u      # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala; gövdenin üstünde, denizin önünde asılı durur, yakayı örtmez
 def ser_rot(t): return .01*math.sin(t*.8)+.085*O.vur(t, tBSZ+.05, .26, 0, .45)      # "Başsız": şeridin bir ucu düşer
 def ser_koy(K, t, dus=None): x, y, en = ser_yer(t); SB.ad_seridi(K, KAM1, x, y+4*math.sin(t*.9), en/96., ser_rot(t), dus)
 def serit_dus(t): return {i: (float(kis((t-tDOK-a)/.62)), x, y-20*math.exp(-9*max(0, t-tDOK-a-.62))*abs(math.sin(13*max(0, t-tDOK-a-.62))), r) for i, (a, x, y, r) in DUSS.items() if t > tDOK+a}
@@ -18,7 +18,7 @@ def harfler(K, t, D, sol=1.):
     for i in range(1, 8):
         u, xs, ys, rs = D.get(i, (0., 0., 0., 0.)); p = parca(f's_harf_{i}'); dx, dy = (p.mil[0]-s.mil[0])*sc, (p.mil[1]-s.mil[1])*sc; hx, hy = X+dx*c-dy*n, Y+dx*n+dy*c+9*g*abs(math.sin(t*4.6+i*1.3)); j = rt+g*.24*math.sin(t*(6.5+i*.6)+i*2.1)
         if u <= 0: koy(K, p, hx, hy, KAM1, sc, j)
-        else: koy(K, p, hx+(xs-hx)*u, hy+(ys-hy)*u*u, KAM1, sc*(1+.55*u), j+(rs-j)*u, golge=.95*min(1, u*3)*sol, gx=4, gy=7, gb=5, a=sol if u >= 1 else 1., dolu=((.62, .88, 1.04), float(sg(u, .03, .5))))
+        else: koy(K, p, hx+(xs-hx)*u, hy+(ys-hy)*u*u, KAM1, sc*(1+.42*u), j+(rs-j)*u, golge=.95*min(1, u*3)*sol, gx=4, gy=7, gb=5, a=sol if u >= 1 else 1., dolu=((.62, .88, 1.04), float(sg(u, .03, .5))))
 YOK = lambda D: {i: (1., 0, 9000, 0) for i in D}
 # ---------- kral ve sunağı
 KX, KY, KB = 640., 560., 620.; KSC = KB/284.; SUN = 948.  # portrenin yeri, boyu; sunağın üst yüzü
@@ -67,7 +67,7 @@ def kumsal(t):
     # beden: alt kenarı kuma gömülü (siluetin alt şeridini kum örter), altında temas karanlığı, kenarında kabarık kum
     q = kara(); koy(q, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1.); D = kara(); koy(D, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1., dolu=((1., 1., 1.), 1.)); al = np.clip(D[0][..., 0], 0, 1); kay = lambda i, dy: cv2.warpAffine(i, np.array([[1, 0, 0], [0, 1, dy*S]], f32), (W, H)); gom_ = (30+9*np.sin(ex*.021+1.)+5*np.sin(ex*.063))*np.clip((ex-735)/90, 0, 1); yuk_ = al.copy()      # kol ve el kumun üstünde, gövde gömülü
     F *= (1-.80*np.clip(cv2.GaussianBlur(kay(al, 12), (0, 0), 8*S)*1.25, 0, 1))[..., None]      # koyu temas gölgesi
-    for dy in (7, 14, 21, 28, 35, 42): yuk_ = np.minimum(yuk_, np.where(gom_ >= dy-3, kay(al, -dy), 1.))
+    va = al > .5; alt_ = np.where(va.any(0), H-1-np.argmax(va[::-1], 0), 0).astype(f32)[None]; alt_ = cv2.GaussianBlur(np.maximum(alt_, 1), (0, 0), 16*S)[0]/S; yuk_ = al*np.clip((alt_[None]-gom_-yy/S)*S*np.where(ex > 735, 1., 0.)+np.where(ex > 735, .5, 1.), 0, 1)      # kum çizgisi: gövdenin alt kenarını izler
     F *= (1-.62*np.clip(cv2.GaussianBlur(np.maximum(kay(al, 10), al), (0, 0), 13*S)*1.15, 0, 1)*(1-dz*.4))[..., None]; ic = cv2.GaussianBlur(al, (0, 0), 24*S); isk = .80+.55*np.clip((740-ey)/330, 0, 1); C = q[0]*isk[..., None]*np.array((1.22, 1.16, 1.12), f32)*(1-.45*np.clip(1-(yuk_-kay(yuk_, -20))*0-np.clip(kay(yuk_, -26), 0, 1), 0, 1))[..., None]; yuk_ = cv2.GaussianBlur(yuk_, (0, 0), .7*max(.7, S)); sil = np.clip(yuk_-kay(yuk_, 4), 0, 1); F *= (1-yuk_)[..., None]; F += C*(yuk_/np.maximum(al, .02)*(al > .02))[..., None]*1.+(sil*.5)[..., None]*np.array((1.0, .97, .94), f32); E[..., 0] *= 1-yuk_
     ke = np.clip(kay(yuk_, 5)-yuk_, 0, 1)*al; F *= (1-.55*ke)[..., None]; ke2 = np.clip(kay(yuk_, 9)-kay(yuk_, 5), 0, 1); F += (ke2*.55)[..., None]*np.array((.30, .46, .56), f32)      # kumun bedene yaslandığı çizgi
     # su eteğine değer: sağdan gelen ince film ve köpüğü

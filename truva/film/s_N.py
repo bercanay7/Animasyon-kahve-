@@ -11,7 +11,7 @@ tGOL = tBAS; tUYAN = A('N02@bastılar$')-.14; tKULE = tYAN+.95      # yüze dü�
 t3 = A('N03'); tCOZ = A('N03@çözmüştü'); tKAS = A('N03@Kassandranın'); tBAG = A('N03@bağladı'); t4 = A('N04'); tBZD = A('N04@bizdensin'); tKEN = A('N04@kendi'); tOLD = A('N04@öldürüldü'); tGOV = A('N04@Gövdesini'); tISM = A('N04@isimsiz'); tDOK = A('N04$')+.55; t5 = A('N05'); tGIC = A('N05$')+1.35; t6 = A('N06'); tONU = A('N06@onu'); tALM = A('N06@almışsın'); tSUR = A('N06$')+.62      # sürgünün oturduğu an
 tCAT = A('N04@sunağında')+.10; tPUL = tOLD+.02; tASA = tPUL+.66; tSARIK = tPUL+.80      # kralın minesinde ilk çatlak, ilk pul; asanın ve sarığın taşa vuruşu
 tKUM = A('N04@kumsalda'); tBSZ = A('N04@Başsız'); tDON5 = min(t5-.62, tDOK+3.1)      # dalga; şeridin ucu düşer; şerit bize yaklaşır
-DUSS = {6: (0., 1262, 836, -.4), 5: (.30, 1140, 848, .42), 3: (.62, 936, 842, -.7), 2: (.92, 838, 846, .5), 7: (1.22, 1378, 838, -.55), 4: (1.62, 1036, 834, -.35), 1: (2.15, 734, 842, .8)}      # harf: (düşme sırası, x, y, dönüş)
+DUSS = {6: (0., 1322, 838, -.4), 5: (.30, 1200, 848, .36), 3: (.62, 966, 842, -.6), 2: (.92, 852, 846, .4), 7: (1.22, 1436, 836, -.5), 4: (1.62, 1078, 834, -.3), 1: (2.15, 736, 842, .6)}      # harf: (düşme sırası, x, y, dönüş)
 TIK = (A('N01')-.03, A('N01')+.15); tYBIT = t3-.14
 import s_N_baskin as BS, s_N_son as SN
 from s_N_serit import *
