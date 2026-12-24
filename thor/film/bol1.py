@@ -179,7 +179,7 @@ def C4(t, a, b):
             T.dolu([(x0, y0-46*r_), (x0+34*r_, y0), (x0, y0+46*r_), (x0-34*r_, y0)], ALT if i % 2 else KREM, KAH, 9)
         for j in range(4):                                                            # soluk: burundan iki yana top top bulut
             w = sg(t, s1+j*.13, s1+j*.13+1.0)
-            if 0 < w < 1: [bulut(T, 950+s*(190+560*w), 735-70*w+26*math.sin(j*2.+w*5), .30+1.0*w-.9*max(0, w-.7)*2) for s in (1, -1)]
+            if 0 < w < 1: [bulut(T, 950+s*(190+560*w), 735-70*w-(150 if s < 0 else 0)+26*math.sin(j*2.+w*5), .30+1.0*w-.9*max(0, w-.7)*2) for s in (1, -1)]
     ustune(A_, on); F = kumasa(A_, 2, zoom=(1.03, 960, 540)); F = dalga(F, 960, 600, t, s1, 34, 1300); return dalga(F, 960, 600, t, s2, 26, 1500)
 def C5(t, a, b):
     """gitmedi: yerde keten, iki tanrı, son boncuk"""
