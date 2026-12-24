@@ -126,14 +126,19 @@ def eller(t):
     elif gel > 0: v = cik(gel); koy(K, p, mx+titr, my+300*(1-v)-6*(1-b)*(v > .9), k, sc=1.13-.13*b, rot=-.5*(1-v), golge=.45)
     s_ = np.array((1., 1., 1.), f32)*(1-g)+np.array((.50, .72, 1.08), f32)*g*(1+.08*gur(t, 9, 5.)); F *= s_*(.55+.45*float(sg(t, t3-.1, t3+.4))); return K, k
 # ---------- N04: kral, adının altında; sonra kumsal
-def ser_yer(t): u = io((t-tOLD-.28)/max(.5, tGOV+.30-tOLD-.28)); return 800-300*u, 236-8*u, 880-290*u       # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala, gövdenin ardından gider
-def ser_koy(K, t, dus=None): x, y, en = ser_yer(t); SB.ad_seridi(K, KAM1, x, y+4*math.sin(t*.9), en/96., .01*math.sin(t*.8), dus)
-DUSS = {6: (0., 700, 878, -.4), 5: (.30, 990, 888, .42), 3: (.62, 462, 846, -.7), 2: (.92, 352, 896, .5), 7: (1.22, 1118, 872, -.55), 4: (1.62, 578, 900, -1.25), 1: (2.15, 236, 850, .8)}
+def ser_yer(t): u = io((t-tOLD-.28)/max(.5, tGOV+.30-tOLD-.28)); return 800-262*u, 250-18*u, 880-290*u       # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala, gövdenin ardından gider
+tKUM = A('N04@kumsalda'); tBSZ = A('N04@Başsız')
+def ser_rot(t): return .01*math.sin(t*.8)+.085*O.vur(t, tBSZ+.05, .26, 0, .45)      # "Başsız": şeridin bir ucu düşer
+def ser_koy(K, t, dus=None): x, y, en = ser_yer(t); SB.ad_seridi(K, KAM1, x, y+4*math.sin(t*.9), en/96., ser_rot(t), dus)
+DUSS = {6: (0., 772, 884, -.4), 5: (.30, 1030, 888, .42), 3: (.62, 520, 850, -.7), 2: (.92, 408, 900, .5), 7: (1.22, 1160, 872, -.55), 4: (1.62, 642, 902, -1.25), 1: (2.15, 290, 852, .8)}
 def serit_dus(t): return {i: (float(kis((t-tDOK-a)/.62)), x, y-20*math.exp(-9*max(0, t-tDOK-a-.62))*abs(math.sin(13*max(0, t-tDOK-a-.62))), r) for i, (a, x, y, r) in DUSS.items() if t > tDOK+a}
-def harfler(K, t, D):
-    """yere düşen harfler: düştükçe irileşir, siyahtan parlak altına döner, konunca bir kez seker"""
-    X, Y, en = ser_yer(t); Y += 4*math.sin(t*.9); s = parca('s_serit_priamvs'); sc = en/96.; rt = .01*math.sin(t*.8)
-    for i, (u, xs, ys, rs) in D.items(): p = parca(f's_harf_{i}'); hx, hy = X+(p.mil[0]-s.mil[0])*sc, Y+(p.mil[1]-s.mil[1])*sc; koy(K, p, hx+(xs-hx)*u, hy+(ys-hy)*u*u, KAM1, sc*(1+.55*u), rt+(rs-rt)*u, golge=.95*min(1, u*3), gx=4, gy=7, gb=5, dolu=((.62, .88, 1.04), float(sg(u, .03, .5))))
+def harfler(K, t, D, sol=1.):
+    """"isimsiz": harfler yerinde gevşer, titrer; sonra tek tek düşer: iner, irileşir, siyahtan parlak altına döner, konunca bir kez seker. sol: yerdekilerin görünürlüğü"""
+    X, Y, en = ser_yer(t); Y += 4*math.sin(t*.9); s = parca('s_serit_priamvs'); sc = en/96.; rt = ser_rot(t); c, n = math.cos(rt), math.sin(rt); g = float(sg(t, tISM, tISM+.6))
+    for i in range(1, 8):
+        u, xs, ys, rs = D.get(i, (0., 0., 0., 0.)); p = parca(f's_harf_{i}'); dx, dy = (p.mil[0]-s.mil[0])*sc, (p.mil[1]-s.mil[1])*sc; hx, hy = X+dx*c-dy*n, Y+dx*n+dy*c+9*g*abs(math.sin(t*4.6+i*1.3)); j = rt+g*.24*math.sin(t*(6.5+i*.6)+i*2.1)
+        if u <= 0: koy(K, p, hx, hy, KAM1, sc, j)
+        else: koy(K, p, hx+(xs-hx)*u, hy+(ys-hy)*u*u, KAM1, sc*(1+.55*u), j+(rs-j)*u, golge=.95*min(1, u*3)*sol, gx=4, gy=7, gb=5, a=sol if u >= 1 else 1., dolu=((.62, .88, 1.04), float(sg(u, .03, .5))))
 YOK = lambda D: {i: (1., 0, 9000, 0) for i in D}
 def kral(t):
     """F12'deki iki yüz: kral bana bakar, "bizdensin" der (ses yok, hatıra); ateşin rengi vurur, ışığı kesilir. ben gözümü indiririm"""
@@ -143,14 +148,17 @@ def kral(t):
         G = kara(); portre.priamos(G, 760, 700, 760, bakis=b, agiz=ag, kirp=max(O.zarf(t, tBZD+.85, .06, .02, .10), float(sg(t, tOLD-.22, tOLD-.06))), nefes=1.); isikla(G, t, .1-.4*fl, -.5, guc=1., altin=1.); al = np.clip(G[0].max(2)*14, 0, 1)[..., None]; F *= k; F += (G[0]*(np.array((.98, 1., 1.02), f32)*(1-fl)+np.array((.38, .66, 1.12), f32)*ts*fl)-F*al)*k
         sn = kara(); bs = O.gec(t, [(t4-1, (-1., 0.)), (tKEN-.1, (-.35, 1.))], .22, 0, .05); portre.sinon(sn, 1440, 690, 760, bakis=bs, kirp=max(O.zarf(t, tBZD+.70, .06, .02, .10), .35*float(sg(t, tKEN, tKEN+.2))), nefes=1.); al = np.clip(sn[0].max(2)*14, 0, 1)[..., None]; ks = 1-float(sg(t, tOLD+.10, tOLD+.42)); F *= 1-al*ks; F += sn[0]*(np.array((.42, .32, .28), f32)*(1-fl)+np.array((.12, .24, .46), f32)*ts*fl*(.35+.65*k))*ks
     F *= a; ser_koy(K, t); return K
-KAMK = (880., 420., 2.7); GOV = (905., 467., .92); KIYI = [(860, 324), (800, 369), (764, 398), (751, 414.5), (782, 429), (836, 438), (909, 443.6), (981, 447), (1036, 449)]
+KAMK = (852., 420., 2.7); GOV = (905., 467., .92); KIYI = [(860, 324), (800, 369), (764, 398), (751, 414.5), (782, 429), (836, 438), (909, 443.6), (981, 447), (1036, 449)]
+KIYI_Y = np.array([(-.03, .02), (-.1, .06), (-.55, .15), (-1., .35), (-.8, .85), (-.35, 1.), (0., 1.), (0., .8), (0., .3)])      # dalganın karaya yürüdüğü yön
 def kumsal(t):
     """sabah: K02'de kara gemilerin süzüldüğü koy, şimdi boş. gövde kıyıda; dalga gelir gider. kamera yaklaşmaz"""
     a, b = el(t, 1.0, 21); X, Y, z = k = (KAMK[0]+a/KAMK[2], KAMK[1]+b/KAMK[2], KAMK[2]); K = levha('178r_z').ciz(k); dz = _deniz(KAMK); dalga(K, k, t, dz, 1.3, 90., .30); F, E = K; L = (F @ np.array([.114, .587, .299], f32))[..., None]
     F[:] = L+(F-L)*.74; F *= np.array((1.30, 1.22, 1.16), f32); F += (dz*(.04+.035*np.sin((yy/S)*.17+np.sin(xx/S*.011+t*.5)*2+t*1.1)))[..., None]*np.array((1., .95, .9), f32); wx, wy = (xx-W/2)/(z*S)+X, (yy-H/2)/(z*S)+Y
     F *= (1+.75*np.exp(-((wx-905)/150)**2-((wy-492)/46)**2)*(1-dz)-.50*np.exp(-((yy/S-892)/78)**2))[..., None]                      # gövdenin çevresindeki ıslak kum ışığı tutar; harflerin düşeceği yer koyu
+    vur_ = float(zrf(t, tKUM+.05, .95, .15, 1.9)); hat = lambda o, v=0.: egri(np.array(KIYI, np.float64)+np.array((.75, -1.))*o*np.linspace(1., .55, len(KIYI))[:, None]+KIYI_Y*v, 90)
+    if vur_ > .01: m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(((np.vstack([hat(3.), hat(0., 30*vur_)[::-1]])-(X, Y))*z*S+(W/2, H/2))*8).astype(np.int32)], 255, cv2.LINE_AA, 3); F += (cv2.GaussianBlur(m.astype(f32)/255, (0, 0), 3*S)*.24*vur_)[..., None]*np.array((1.05, .98, .92), f32)      # "bıraktılar": bir dalga gövdenin altına kadar gelir, çekilir
     for j in range(4):                                 # kıyıya vuran köpük: gelir, çekilir
-        o = 1.5+5.5*j+3.4*math.sin(t*1.25-j*.85); P = egri(np.array(KIYI, np.float64)+np.array((.75, -1.))*o*np.linspace(1., .55, len(KIYI))[:, None], 90); P = P+np.stack([0*P[:, 0], .9*np.sin(np.linspace(0, 26, len(P))+t*1.6+j*2)], 1); cizgi(F, (P-(X, Y))*z*S+(W/2, H/2), (2.6-.4*j)*S, (.93, .92, .92), .62-.13*j, uc=(.1, .1))
+        P = hat(1.5+5.5*j+3.4*math.sin(t*1.25-j*.85), 30*vur_*(1-.30*j)); P = P+np.stack([0*P[:, 0], (.9+.8*vur_)*np.sin(np.linspace(0, 26, len(P))+t*1.6+j*2)], 1); cizgi(F, (P-(X, Y))*z*S+(W/2, H/2), (2.6-.4*j+2.*vur_*(j == 0))*S, (.93, .92, .92), .62-.13*j+.25*vur_*(j == 0), uc=(.1, .1))
     koy(K, 's_govde', GOV[0]+.5, GOV[1]-1.1, k, GOV[2], -.72, dolu=((1.02, 1.0, .98), 1.), a=.75, golge=.7, gx=5, gy=9, gb=8); koy(K, 's_govde', GOV[0], GOV[1], k, GOV[2], -.72, ton=(1.42, 1.34, 1.30))
     F += (np.exp(-((yy/S-300)/120)**2)*(.09+.05*np.sin(xx/S*.004+t*.25+np.sin(yy/S*.02)*.8)))[..., None]*np.array((1., .97, .93), f32)      # denizden gelen sis
     return K
@@ -161,7 +169,10 @@ def ad_kare(t):
     g = float(sg(t, tGOV-.25, tGOV+.55))*(1-float(sg(t, tDON5-.55, tDON5+.10))); K = kumsal(t) if g > 0 else kara(); F, E = K; F *= g; E[..., 0] *= g
     if t >= tDN2-.02: return bos(K, t)
     u = kis((t-tDON5)/(tDN2-tDON5))                    # adlı şerit: harfleri dökülür, sonra kendi ekseninde döner
-    if u <= 0: D = serit_dus(t); harfler(K, t, D); F *= 1-float(sg(t, tDON5-.50, tDON5-.04)); ser_koy(K, t, YOK(D))      # yerdeki harfler kumla birlikte kararır, şerit kalır
+    if u <= 0:                                         # yerdeki harfler kumla birlikte kararır, şerit kalır
+        sol = 1-float(sg(t, tDON5-.50, tDON5-.04)); F *= sol
+        if t < tISM: ser_koy(K, t)
+        else: ser_koy(K, t, YOK(range(1, 8))); harfler(K, t, serit_dus(t), sol)
     else: q = kara(); ser_koy(q, t, YOK(range(1, 8))); x, y, _ = ser_yer(t); y += 4*math.sin(t*.9); v = io(u); b = 1+.45*u; sx = max(.02, math.cos(u*math.pi/2))*b; F += cv2.warpAffine(q[0], np.array([[sx, 0, (x+(960-x)*v-x*sx)*S], [0, b, (y+(422-y)*v-y*b)*S]], np.float64), (W, H))*(1-.45*u)
     return K
 # ---------- N06: şerit atın kapağının aralığıymış
@@ -182,13 +193,21 @@ TEPE = [(-60, 1010), (120, 968), (330, 925), (560, 893), (800, 880), (1040, 884)
 @functools.lru_cache(1)
 def _tepe():
     """önde koyu tepe: 166r meydanının çayırı, sırtında altın kenar"""
-    P = egri(np.array(TEPE, np.float64), 200)*S; m = np.zeros((H, W), np.uint8); q = np.vstack([P, [(W+80, H+60), (-80, H+60)]]); cv2.fillPoly(m, [np.round(q*8).astype(np.int32)], 255, cv2.LINE_AA, 3); K = levha('166r_zs').ciz((410., 1100., 3.0)); return m.astype(f32)[..., None]/255, K[0], P
+    P = egri(np.array(TEPE, np.float64), 200)*S; m = np.zeros((H, W), np.uint8); q = np.vstack([P, [(W+80, H+60), (-80, H+60)]]); cv2.fillPoly(m, [np.round(q*8).astype(np.int32)], 255, cv2.LINE_AA, 3); K = levha('166r_zs').ciz((352., 1100., 3.4)); return m.astype(f32)[..., None]/255, K[0], P
 @functools.lru_cache(1)
 def _ayli():
     """atın üstüne düşen ay ışığı: sağ üst aydınlık, sol alt mavi gölge (çarpan)"""
     M = kara(); x, y, sc = BAT; koy(M, 'l_at', x, y, (960., 540., 1.), sc, dolu=((1., 1., 1.), 1.)); m = np.clip(M[0][..., :1], 0, 1); g = sg((xx/S-700)/520*.75-(yy/S-560)/420*.5, -.55, .75)[..., None]; T = np.array((.80, .66, .56), f32)*(1-g)+np.array((1.0, .93, .87), f32)*g; return (1-m)+m*T
+@functools.lru_cache(1)
+def _manzara(k):
+    """bitişin göğü ve kıyısı. limandaki kubbeli kule silinir (küçük boyda başka şey okunuyor): deniz aynalanır, kara şeridi uzatılır"""
+    K = levha('166r_zs').ciz(k); koy(K, 'sK_yama', kam=k); F = K[0]; p = lambda v: int(round(v*S))
+    def yama(x0, y0, x1, y1, A, ky=6):                 # A: aynı boyda kaynak, kenarı yumuşar
+        h_, w_ = y1-y0, x1-x0; m = np.zeros((h_, w_), f32); q = max(1, p(ky)); m[q:-q, q:-q] = 1; m = cv2.GaussianBlur(m, (0, 0), q*.5)[..., None]; F[y0:y1, x0:x1] = F[y0:y1, x0:x1]*(1-m)+A*m
+    x0, x1, y0, y1 = p(1322), p(1630), p(789), p(952); w_ = min(x1-x0, W-x1); yama(x1-w_, y0, x1, y1, F[y0:y1, x1:x1+w_][:, ::-1].copy()); a, b, u = p(1490), p(1628), p(122); yama(a, p(742), b, p(797), F[p(735):p(735)+p(797)-p(742), a-u:b-u].copy(), 4)
+    return F.copy(), K[1].copy()
 def bitis(t):
-    k = ay.sigdir((597., 14., 1.63)); K = levha('166r_zs').ciz(k); koy(K, 'sK_yama', kam=k); ay.yildiz(K, k, t, bosluk=(700, -165, 80)); ay.ay(K, k, 716, -168, 50, t=t-tBIT); ay.yol(K, k, t, x=716, y=((1, 2, 1, 1), (1, 2, 1, 1)), n=(1, 1)); F, E = K; F *= np.array((.80, .74, .70), f32); m, T, P = _tepe(); F *= 1-m; F += T*np.array((.86, .74, .66), f32)*.62*m; E[..., 0] *= 1-m[..., 0]*.6; cizgi(F, P, 3.2*S, (.30, .56, .68), .9)
+    k = ay.sigdir((597., 14., 1.63)); K = tuple(q.copy() for q in _manzara(k)); ay.yildiz(K, k, t, bosluk=(700, -165, 80)); ay.ay(K, k, 716, -168, 50, t=t-tBIT); ay.yol(K, k, t, x=716, y=((1, 2, 1, 1), (1, 2, 1, 1)), n=(1, 1)); F, E = K; F *= np.array((.80, .74, .70), f32); m, T, P = _tepe(); F *= 1-m; F += T*np.array((.86, .74, .66), f32)*.62*m; E[..., 0] *= 1-m[..., 0]*.6; cizgi(F, P, 3.2*S, (.30, .56, .68), .9)
     kp = max(O.zarf(t, tBIT+c, .07, .05, .12) for c in (3.4, 6.9, 7.35, 10.2)); b = O.gec(t, [(tBIT, (0., 0.)), (tBIT+5.0, (-.8, .15)), (tBIT+8.3, (0., 0.))], .22, 0, .05)
     x, y, sc = BAT; kq = (960., 540., 1.); koy(K, 'l_at', x+6, y+6, kq, sc, dolu=((.02, .015, .012), 1.), a=.5, bul=9, sy=.98); ac = .17*(1-O.zarf(t, tBIT+6.95, .10, 1.3, .8)); at(K, kq, x, y, sc, bakis=b, kirp=kp, ac=ac, t=t); F *= _ayli()
     return K, k      # kapak hâlâ bir parmak aralık; at ikinci kez kırpınca kapanır, sonra yine aralanır

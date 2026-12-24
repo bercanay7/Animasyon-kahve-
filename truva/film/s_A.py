@@ -10,11 +10,12 @@ except ImportError: import ic as IC
 AD = '164v_z'
 DEM = [d for d in Z['DEMIR'] if d < A('A04')]                                     # 1.62 + dört vuruş (bu sahnede donma yok: video zamanı = hikâye zamanı)
 D0, D4 = DEM[0], DEM[1:5]; tBIZ = A('A01')-.12; tDIS = A('A02')-.06; tCEK = A('A02@çektiler'); tC2 = A('A03@çektiler'); tY1, tY2, tY3 = A('A04')-.30, A('A04@aptal')-.12, A('A04@mıydı')-.10; tAT = A('A05')-.16; tB = A('B01')-.5
+tDURUS = D0-.72                                                                  # tekerlek durur; ilk demire kadar sessizlik (ses/miks.py bu adı okur)
 OLAY = [(0, 'dinle'), (D0+.10, 'suclu'), (tBIZ, 'biz')]
 # ---------- kameralar: içerisi (ic dünyası) ve baskı (164v birimi)
 def kam_ic(t):
-    x, y, z = yol(t, [(0, (960, 560, 1.10)), (D0-.30, (960, 548, 1.02), io), (D0+.55, (985, 556, 1.10), io), (tBIZ+.55, (1080, 560, 1.22), io), (tDIS-.42, (1070, 575, 1.30), io), (tDIS+.02, (960, 807, 26.), gir)])
-    a, b = el(t, 3.0, 1); s = O.sars(t, [(D0, 7.), (D0-.34, 9.)]); yur = 1-float(sg(t, D0-.42, D0-.26))                                     # at yürürken içerisi yalpalar, durunca öne savrulur
+    x, y, z = yol(t, [(0, (960, 560, 1.10)), (tDURUS+.02, (960, 548, 1.02), io), (D0+.55, (985, 556, 1.10), io), (tBIZ+.55, (1080, 560, 1.22), io), (tDIS-.42, (1070, 575, 1.30), io), (tDIS+.02, (960, 807, 26.), gir)])
+    a, b = el(t, 3.0, 1); s = O.sars(t, [(D0, 7.), (tDURUS, 9.)]); yur = 1-float(sg(t, tDURUS-.08, tDURUS+.08))                                     # at yürürken içerisi yalpalar, durunca öne savrulur
     return x+a/z+s[0]/z+yur*9*math.sin(t*4.1)/z, y+b/z+s[1]/z+yur*(7*abs(math.sin(t*8.2))-4)/z, z
 KAR = (430, 944); tDUR = A('A03@durdu'); tIC = A('A03@içinden'); tDM = A('A03@demir'); ARA = (456, 942)                     # KAR: kapağın ortası (ses halkası), ARA: kapağın aralığı
 def dx_(t): return 15*float(sg(t, tCEK-.02, tCEK+1.45))+22*float(sg(t, tC2-.02, tC2+1.35))                 # atın aldığı yol
@@ -26,7 +27,7 @@ def kam_dis(t):
 def kam_at(t):
     x, y, z = yol(t, [(tAT+.08, (1360, 2560, 1.6)), (tAT+.42, (1738, 2392, 2.55), cik), (A('A05@Biliyorum')+.1, (1740, 2388, 2.72), io), (A('A05@oradaydım'), (1722, 2378, 3.5), io), (tB-.10, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6))]); a, b = el(t, 1.6, 9); return x+a/z, y+b/z, z
 def ic_kare(t):
-    k = kam_ic(t); F = IC.ic(t, olay=OLAY, ses=D0, isik=kf(t, [(0, .35), (.7, 1.), (tDIS-.4, 1.), (tDIS, 2.2)]), karanlik=kf(t, [(0, .85), (.9, 0.)]), kam=k); F = yolbul(F, kam_ic, t, 30, .5)
+    k = kam_ic(t); F = IC.ic(t, olay=OLAY, ses=D0, salla=1-.88*float(sg(t, tDURUS-.05, tDURUS+.15)), isik=kf(t, [(0, .35), (.7, 1.), (tDIS-.4, 1.), (tDIS, 2.2)]), karanlik=kf(t, [(0, .85), (.9, 0.)]), kam=k); F = yolbul(F, kam_ic, t, 30, .5)
     g = float(sg(t, tDIS-.17, tDIS-.01)); return O.ortu(F, g, (.93, .95, .97))
 def bak_(t):
     """kim nereye bakar: önce duyarlar (ata), sonra çekerler (ileri); dört vuruşun her birinde birkaç baş daha ata döner, "çektiler"de hepsi önüne döner; sonda üçü bize"""

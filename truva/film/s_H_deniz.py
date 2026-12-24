@@ -31,9 +31,18 @@ def cizgiler():
 def dalga(u, v, t=0.):
     """ustanın öbek öbek dalgası (doku birimi)"""
     a = 3.6*np.sin(u/24.+v*.055+1.2*math.sin(v*.031)+t*.55)*(.55+.45*np.sin(u/57.+v*.021-t*.2)); b = 1.5*np.sin(u/10.5-v*.08+2*math.sin(v*.05)-t*.9)*(.4+.6*np.sin(u/33.-v*.03)**2); return a+b+1.7*np.sin(u/83.+v*.012+t*.3)
-def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1., cx=0., ada=1., cizik=1., kip=0.):
-    F, E = levha('y_deniz').ciz((ada_x, 150-(yh-540)/(gokz*zz), gokz*zz), kenar=cv2.BORDER_REFLECT_101) if yh > 4 else M.kara(); F = F.copy(); y0 = max(0, int(yh*S))
+@functools.lru_cache(1)
+def gok():
+    """gök levhası; pencere kenardan taşınca kaba düzeye düşmez (netlik bir karede sıçramasın)"""
+    L = levha('y_deniz')
+    class G(M.Levha):
+        def __init__(s): s.ad, s.d = L.ad, L.d
+        def sec(s, z, *a): u = [q for q in s.d if q[0] >= z*.98]; return min(u, key=lambda q: q[0]) if u else max(s.d, key=lambda q: q[0])
+    return G()
+def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1., cx=0., ada=1., cizik=1., bul=0.):
+    F, E = gok().ciz((ada_x, 150-(yh-540)/(gokz*zz), gokz*zz), kenar=cv2.BORDER_REFLECT_101) if yh > 4 else M.kara(); F = F.copy(); y0 = max(0, int(yh*S))
     if y0 >= H: return F, E
+    if bul > .05 and y0 > 8: q = cv2.GaussianBlur(cv2.resize(F[:y0], (W//2, y0//2), interpolation=cv2.INTER_AREA), (0, 0), max(.3, bul*S/2)); m_o = min(1., bul/1.5); F[:y0] = F[:y0]*(1-m_o)+cv2.resize(q, (W, y0), interpolation=cv2.INTER_LINEAR)*m_o      # yakındaki başlara odaklanınca gök yumuşar
     n = H-y0; y = (np.arange(y0, H)-yh*S+.5)/S/zz; P = np.broadcast_to(y[:, None], (n, W)).astype(f32); sh = None; LZ = [(v, o, float(p_(v))) for v, o in cizgiler()]; pm = (1080-yh)/zz; LZ = [q for q in LZ if q[2] < pm*1.9+30]; G = None      # P: tabandaki satır (1080p px, zz=1)
     if olay is not None:
         pc = np.array([q[2] for q in LZ]); ek = np.r_[1.2, (pc[1:]+pc[:-1])/2, pc[-1]*1.08]; pr = np.sort(np.r_[pc, ek]); ci = np.searchsorted(pr, pc); D = FO/pr; xs = np.linspace(0, W, W//(4 if W > 1400 else 3)+1); sx = xs/S-960; X = sx[None]/zz*(D/FO)[:, None]+cx; h = olay(X, np.broadcast_to(D[:, None], X.shape), t)
@@ -43,7 +52,7 @@ def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1.
             P = cv2.resize(Pk, (W, n), interpolation=cv2.INTER_LINEAR); sh = cv2.resize(cv2.GaussianBlur(Gk, (0, 0), 1.6), (W, n), interpolation=cv2.INTER_LINEAR)
     xe = ((np.arange(W, dtype=f32)+.5)/S-960)/zz; mb = m_(P); u = (xe[None]+cx*P)/mb+380; v = v_(P); L = doku(); mm = float(m_(y[-1])*zz*S); k, T = next((q for q in reversed(L) if q[0] >= mm*.5), L[0]); C = cv2.remap(T, u.astype(f32)*k, v.astype(f32)*k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     pp = np.clip(P/420., 0, 1); C = C*(1.08+.20*pp)[..., None]*np.array((1.03, .985, .97), f32); uz = np.exp(-P/60.)[..., None]; C = C*(1-.26*uz)+np.array((.56, .44, .38), f32)*.26*uz                              # ufka doğru göğü tutar
-    if ada > 0: ax = np.abs(xe-(560-ada_x)*gokz)/590.; yan = (np.exp(-(P/(120.*np.clip(1.02-ax[None]**2, .03, 1)))**2)*np.clip(1.10-ax[None]*1.05, 0, 1)*ada)[..., None]; C = C*(1-.40*yan)+np.array((.13, .15, .11), f32)*.40*yan          # adanın sudaki aksi
+    if ada > 0: ax = np.abs(xe-(560-ada_x)*gokz)/(128.*gokz); yan = (np.exp(-(P/(120.*np.clip(1.02-ax[None]**2, .03, 1)))**2)*np.clip(1.10-ax[None]*1.05, 0, 1)*ada)[..., None]; C = C*(1-.40*yan)+np.array((.13, .15, .11), f32)*.40*yan          # adanın sudaki aksi
     if sh is not None: C = C*(1+np.where(sh > 0, sh*1.0, sh*1.15))[..., None]
     # çizgiler: tek maskeye, uzaktan yakına
     m = np.zeros((n, W), np.uint8); oy = yh*S-y0

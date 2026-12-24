@@ -6,7 +6,8 @@ J02 yüzü; gözleri bizim arkamıza bakar. "yanacak": bütün şehir alev alev,
 J03 kapağa yapışır, at yürür: tırnakları beyaz minede dört siyah çizgi bırakır. "bakan olmadı": önden geçen başların hepsi arkadan. "çelenk": çizgilerin üstüne çelenk asarlar; bir çelenk onun boynuna iner. Üstlerine gece iner; en son çelenklerin altın taneleri söner (K'nin pencereleri oradan başlar)."""
 from motor import *
 from zaman import A, Z
-import motor, oyun as O, kass_oyna as KO, s_A_halk as HK, ates, portre
+import motor, oyun as O, kass_oyna as KO, ates, portre
+from s_I_goz import aralik_goz
 from s_J_parca import UC
 T0, T1 = Z['SAHNE']['J'], Z['SAHNE']['K']; BIZ = KO.BIZ
 tKAD, tBAG, tKRL, tKIZ, tKAS = [A('J01@'+w) for w in ('kadın', 'bağırıyordu', 'kralın', 'kızı', 'Kassandra')]; tOLA, tGOR, tGO2 = A('J01@Olacakları'), A('J01@görürdü'), A('J01@görürdü$'); tAMA, tLAN, tKIM, tINA, tIN2 = A('J01@ama'), A('J01@lanetliydi'), A('J01@kimse'), A('J01@inanmazdı'), A('J01$')
@@ -27,7 +28,7 @@ def at_ciz(K, kam, t, araba=True, celenk=1.):
     if araba: KO.araba(K, g, yol=dx, dx=dx)
     ac = KO.AR+.30*float(sg(t, tINA-.75, tINA-.30))*(1-float(sg(t, tINA+.46, tINA+.54)))*1.; ac -= .12*float(sg(t, tINA+.46, tINA+.54)); yer = KO.at(K, g, 330+dx, 1262, rot=r, t=t, ac=ac, bakis=(.6, .1), bas=.03*math.sin(t*2.6)*v, celenk=celenk)
     a = float(sg(t, tINA-.62, tINA-.42))*(1-float(sg(t, tINA+.42, tINA+.52)))      # kapağın aralığındaki göz: ona bakar, büyür, kaçar
-    if a > .01: HK.aralik_goz(K, g, yer, bakis=O.gec(t, [(tINA-1, (.6, .3)), (tINA-.26, (-.30, 1.)), (tINA+.36, (.8, .1))], .08, 0, .05), kirp=O.zarf(t, tINA-.20, .04, .01, .06), a=min(1, a*1.6), gir=a, en=20.)
+    if a > .01: aralik_goz(K, g, yer, ac, bakis=O.gec(t, [(tINA-1, (.6, .3)), (tINA-.26, (-.30, 1.)), (tINA+.36, (.8, .1))], .08, 0, .05), kirp=O.zarf(t, tINA-.20, .04, .01, .06), a=min(1, a*1.6), gir=a, en=17., y=941.)
     return yer
 # ---------------------------------------------------------------- kalabalık: sağa akar, kimse bakmaz
 HALK = [('c_cocuk_4', 0), ('c_cocuk_6', 1), ('c_cocuk_5', 0), ('c_cocuk_9', 1), ('c_cocuk_2', 0), ('c_cocuk_7', 0), ('c_cocuk_3', 0), ('c_sarayli_2', 1), ('c_cocuk_10', 0), ('c_cocuk_8', 0)]
@@ -35,11 +36,11 @@ def gorunur(x, sc, kam, pay=95.): return abs(x-kam[0]) < 960/kam[2]+pay*sc
 def yuru(K, kam, t, ad, x, y, sc, ay=False, no=0, sarki=1., hiz=1., **ek):
     if not gorunur(x, sc, kam): return None
     f = t*2.05*hiz+no*.37; w = dict(bakis=(.75, -.18), agiz=KO.sarki(t, no, guc=sarki) if sarki > .02 else 0., egil=.045+.028*math.sin(math.pi*f), bas_rot=.05*math.sin(t*2.6+no*2.3), ziplama=3.4*abs(math.sin(math.pi*f))*sc, golge=.42); w.update(ek); return KO.kisi(K, ad, kam, t, x, y, sc=sc, ayna=bool(ay), **w)
-ONSIRA = [('c_cocuk_3', 0), ('c_cocuk_5', 0), ('c_cocuk_8', 0), ('c_cocuk_10', 0), ('c_cocuk_7', 0), ('c_cocuk_3', 0), ('c_cocuk_2', 0), ('c_cocuk_10', 0), ('c_cocuk_5', 0), ('c_cocuk_8', 0)]
-def sira(K, kam, t, y, sc, v, faz, L=880., X0=305., ton=None, bul=0., atla=(), sarki=1., HALK=HALK):
+ONSIRA = [('c_cocuk_3', 0), ('c_cocuk_5', 0), ('c_cocuk_8', 0), ('c_cocuk_4', 0), ('c_cocuk_10', 0), ('c_cocuk_2', 0), ('c_cocuk_3', 0), ('c_cocuk_9', 1), ('c_cocuk_8', 0), ('c_cocuk_5', 0)]
+def sira(K, kam, t, y, sc, v, faz, L=880., X0=305., ton=None, bul=0., atla=(), sarki=1., HALK=HALK, kat=3):
     n = len(HALK)
     for j in range(n):
-        ad, ay = HALK[(j*3+int(faz*7)) % n]; x = X0+((j*L/n+v*(t-T0)+faz*L) % L)
+        ad, ay = HALK[(j*kat+int(faz*7)) % n]; x = X0+((j*L/n+v*(t-T0)+faz*L) % L)
         if any(a < x < b for a, b in atla): continue
         yuru(K, kam, t, ad, x, y+5*math.sin(j*2.1+faz), sc*(1+.05*math.sin(j*3.7+faz)), ay, j+int(faz*10), sarki, ton=ton, bul=bul)
 def onden(K, kam, t, ad, t0, v, y, sc, ay=0, no=0, bul=7., ton=(.30, .27, .30)):
@@ -114,7 +115,7 @@ def izler(n):
     c, s = math.cos(ROT), math.sin(ROT); T = [tTIR+i/90. for i in range(n+1)]; return [np.array([(lambda e, h: (e[0]+u*c-v*s-h, e[1]+u*s+v*c))(el_(q), hx_(q)) for q in T]) for u, v in UC]
 def tirnak_izi(K, kam, t):
     if t <= tTIR: return
-    n = int((min(t, tKOP)-tTIR)*90); L = izler(n) if n > 2 else []; X, Y, z = kam; h = hx_(t); zs = z*S; r = np.random.default_rng(4); F, E = K
+    n = int((min(t, tKOP)-tTIR)*90); L = izler(n) if n > 7 else []; X, Y, z = kam; h = hx_(t); zs = z*S; r = np.random.default_rng(4); F, E = K
     for i, P in enumerate(L):
         q = (P+(h, 0)-(X, Y))*zs+(W/2, H/2); m = len(q); w = (1.75+.30*np.sin(np.arange(m)*.17+i*2)+.16*np.sin(np.arange(m)*.61+i))*zs*(1. if i != 3 else .8); w[:6] *= np.linspace(.5, 1, 6); cizgi(F, q+(.7*zs, .9*zs), w*.8, (1., .99, .99), .8, uc=(.3, .6)); cizgi(F, q, w, (.085, .06, .075), 1., uc=(.35, .8)); E[..., 0] *= 1
 def pullar(K, kam, t):
@@ -123,7 +124,7 @@ def pullar(K, kam, t):
     for i in range(34):
         a, b, c, d = r.random(4); t0 = tTIR+.02+a*(tKOP-tTIR); u = t-t0
         if not 0 < u < .8: continue
-        e = el_(t0); k = UC[i % 4]; x, y = e[0]+k[0]+(-14+30*b)*u, e[1]+k[1]-26*c*u+.5*340*u*u; q = .8+1.3*d; th = u*14*(b-.5)+c*6; P = np.array([(-q, -.5*q), (.8*q, -.7*q), (q, .5*q), (-.6*q, .8*q)]); cc, nn = math.cos(th), math.sin(th); P = np.stack([P[:, 0]*cc-P[:, 1]*nn, P[:, 0]*nn+P[:, 1]*cc], 1)+(x, y); P = (P-(X, Y))*z*S+(W/2, H/2); cv2.fillPoly(K[0], [np.round((P+(.5*z*S, .8*z*S))*16).astype(np.int32)], (.10, .08, .10), cv2.LINE_AA, 4); cv2.fillPoly(K[0], [np.round(P*16).astype(np.int32)], (.96, .95, .95), cv2.LINE_AA, 4)
+        e = el_(t0); k = UC[i % 4]; x, y = e[0]+k[0]+(-14+30*b)*u, e[1]+k[1]-26*c*u+.5*340*u*u; q = .8+1.3*d; th = u*14*(b-.5)+c*6; P = np.array([(-q, -.5*q), (.8*q, -.7*q), (q, .5*q), (-.6*q, .8*q)]); cc, nn = math.cos(th), math.sin(th); P = np.stack([P[:, 0]*cc-P[:, 1]*nn, P[:, 0]*nn+P[:, 1]*cc], 1)+(x, y); P = (P-(X, Y))*z*S+(W/2, H/2); c_ = P.mean(0); cv2.fillPoly(K[0], [np.round((c_+(P-c_)*1.55)*16).astype(np.int32)], (.16, .13, .15), cv2.LINE_AA, 4); cv2.fillPoly(K[0], [np.round(P*16).astype(np.int32)], (.97, .96, .96), cv2.LINE_AA, 4)
 # ---------------------------------------------------------------- çelenkler
 @functools.lru_cache(None)
 def taneler(ad):
@@ -164,8 +165,8 @@ def akis(t):
         ag = max(haykir(t, tBAG-.35, tBAG+1.0), haykir(t, tKRL+.05, tKAS+.35, 6.), .30*O.zarf(t, tGOR, .1, .7, .2), haykir(t, tLAN-.02, tLAN+1.05, 8.), .34*float(sg(t, tINA-.3, tINA-.1))); bk = O.gec(t, [(T0-1, (-.9, -.05)), (tKRL-.1, (-.7, -.15)), (tKAS+.9, (-.9, .05)), (tOLA+.2, (-1., .10)), (tGOR+.55, (-.8, .2)), (tAMA, (-1., .0)), (tKIM+.12, (-.7, .75)), (tINA-.34, (-.05, -1.15))], .12, 0, .05)
         kx = kas(K, kam, t, agiz=ag, bakis=bk, kirp=O.zarf(t, tINA-.40, .04, .01, .07) if t > tGOR else O.kirpma(t, 3), bas_rot=(.05*math.sin(t*3.2)-.07*float(sg(t, tINA-.4, tINA-.1))+.05*O.zarf(t, tKIM+.1, .15, .3, .15))); serit_ac(K, kam, t)
         if tLAN < t < tLAN+3: sozler(K, kam, t, (kx_(t)-23, 1050))
-        sira(K, kam, t, 1470+14*float(sg(t, tKRL-.2, tKRL+.4)), 1.12, 98., .37, ton=(.70, .68, .72), bul=1.2, HALK=ONSIRA, atla=((600, 860),) if t > tINA-.9 else ((700, 1010),) if tKAS-.5 < t < tOLA+.2 else ())
-        for ad, t0, v, y, sc, ay, no in (('c_cocuk_3', T0+.50, 760, 1800, 2.35, 0, 1), ('c_sarayli_2', T0+1.45, 640, 1990, 2.2, 1, 3), ('c_cocuk_8', tBAG+.95, 700, 1790, 2.4, 0, 2), ('c_cocuk_10', tKIZ+1.15, 900, 1700, 2.2, 0, 4)): onden(K, kam, t, ad, t0, v, y, sc, ay, no)
+        sira(K, kam, t, 1470+14*float(sg(t, tKRL-.2, tKRL+.4)), 1.12, 98., .37, ton=(.70, .68, .72), bul=1.2, HALK=ONSIRA, kat=1, atla=((600, 860),) if t > tINA-.9 else ((700, 1010),) if tKAS-.5 < t < tOLA+.2 else ())
+        for ad, t0, v, y, sc, ay, no in (('c_cocuk_3', T0+.42, 900, 1800, 2.35, 0, 1), ('c_cocuk_10', T0+1.75, 760, 1835, 2.2, 0, 4), ('c_cocuk_8', tKRL+.12, 1500, 1720, 2.4, 0, 2)): onden(K, kam, t, ad, t0, v, y, sc, ay, no)
     else:
         w = float(sg(t, tASI-.05, tASI+.4)); bk = O.gec(t, [(tY2, (.9, -.55)), (tDON+.10, (.55, .85)), (tBAK+.10, (.95, .75)), (tOLM+.12, (.9, -.5)), (tCEL+.1, (.6, -.2)), (tASI+.45, (0., .0)), (tGEC+.55, (.0, .55))], .14, 0, .05); neck = t > tASI+.44; sr = 1-float(sg(t, tGEC+.1, tGEC+.7))
         if w > .02: sira(K, kam, t, 1384, .95, 26., .15, atla=((672, 836),), sarki=sr)

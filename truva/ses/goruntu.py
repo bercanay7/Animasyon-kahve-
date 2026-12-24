@@ -1,7 +1,7 @@
 """Görüntünün anları. film/s_*.py dosyalarının başındaki an tanımlarını (tS = min(tF+.27, d6-.5) gibi) sahneyi çizmeden hesaplar; ses o kareye oturur.
   G('s_D', 'tS', yedek)      hikâye zamanı. Dosya yoksa, bozuksa ya da ad kalkmışsa yedek kullanılır (yedekler sözcüğe bağlıdır, film/zaman.py)
   python3 goruntu.py         görüntüdeki her sarsıntının (O.sars) karşısında anlar.json'da bir ses anı var mı, ne kadar kaçık
-  python3 goruntu.py ses     aynı denetim dalgada: muzik.wav'da o anda gerçekten bir vuruş var mı
+  python3 goruntu.py ses     aynı denetim dalgada: bitmiş mikste (fon.wav) o anda gerçekten duyulur bir vuruş var mı
 Yalnız modül düzeyindeki atamalar ve küçük yardımcı işlevler (sira, sirala, dz) çalıştırılır; resim yüklenmez, dosya yazılmaz."""
 import ast, os, sys, json, math, functools, glob
 import numpy as np
@@ -54,14 +54,14 @@ def karsilastir():
         for t, g in sorted(set(sahne(ad)[1])):
             j = int(np.abs(T-t).argmin()); f = T[j]-t; n += 1; print(f'{"  " if abs(f) <= .07 else "!!"} {ad:14s} {t:8.2f}  şiddet {g:4.0f}   ses {L[j][1]:28s} {f:+.2f} sn')
     print(n, 'sarsıntı')
-def dinle(dosya='/tmp/claude-0/s/168265060195/scratchpad/truva/ses/muzik.wav'):
-    """dalgada denetim: her sarsıntının +-0,15 sn çevresinde müzik+efektin en dik yükselişi nerede, kaç dB"""
+def dinle(dosya='/tmp/claude-0/s/168265060195/scratchpad/truva/ses/fon.wav'):
+    """dalgada denetim: bitmiş miksin anlatımsız hâlinde her sarsıntının +-0,07 sn çevresinde ani bir yükseliş var mı, kaç dB; vuruşun tepesi sözün (-14 LUFS dolayı) kaç dB altında"""
     import scipy.io.wavfile as w, scipy.signal as sig
-    sr, x = w.read(dosya, mmap=True); h = int(.005*sr); B, T = [], []; kac = 0
+    sr, x = w.read(dosya, mmap=True); h = int(.005*sr); B, T, DZ = [], [], []; kac = 0
     for y in sorted(glob.glob(f'{FILM}/s_*.py')): T += [(t, g, os.path.basename(y)[:-3]) for t, g in sorted(set(sahne(os.path.basename(y)[:-3])[1]))]
     for t, g, ad in sorted(T):
         v = Z.video(t); i = int((v-.40)*sr); q = np.asarray(x[max(0, i):i+int(.8*sr)], np.float64).mean(1); q = q/(2**31 if np.abs(q).max() > 40000 else 32768 if np.abs(q).max() > 2 else 1); q = np.pad(q, (max(0, -i), 0)); q = sig.sosfilt(sig.butter(2, 90, 'high', fs=sr, output='sos'), q); n = len(q)//h
-        e = 10*np.log10((q[:n*h].reshape(n, h)**2).mean(1)+1e-8); k0 = 80; r = np.array([e[k:k+6].max()-e[k-12:k-2].mean() for k in range(k0-30, k0+31)]); j = 16+int(r[16:45].argmax()); f = (j-30)*.005; ok = r[j] >= 4; kac += not ok
+        e = 10*np.log10((q[:n*h].reshape(n, h)**2).mean(1)+1e-8); k0 = 80; r = np.array([e[k:k+6].max()-e[k-12:k-2].mean() for k in range(k0-30, k0+31)]); j = 16+int(r[16:45].argmax()); f = (j-30)*.005; ok = r[j] >= 4; kac += not ok; DZ.append(e[k0-6:k0+24].max())
         if not ok: B.append(f'{ad} {t:.2f} (şiddet {g:.0f}): çevresinde belirgin vuruş yok (en çok {r[j]:.0f} dB, {f:+.2f} sn)')
-    print(f'{len(T)} sarsıntı, {len(T)-kac} tanesinde ses vuruşu aynı anda (+-0,07 sn içinde en az 4 dB ani yükseliş)'); print('\n'.join('  !! '+b for b in B))
+    print('vuruş tepesi (10 ms, dBFS): ortanca', round(float(np.median(DZ)), 1), ' en zayıf on:', '  '.join(f'{ad} {t:.1f}: {d:.0f}' for d, (t, g, ad) in sorted(zip(DZ, sorted(T)))[:10])); print(f'{len(T)} sarsıntı, {len(T)-kac} tanesinde ses vuruşu aynı anda (+-0,07 sn içinde en az 4 dB ani yükseliş)'); print('\n'.join('  !! '+b for b in B))
 if __name__ == '__main__': dinle() if sys.argv[1:] == ['ses'] else karsilastir()
