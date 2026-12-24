@@ -13,7 +13,7 @@ SER = {k: np.array(v, f32) for k, v in SER.items()}; ORT = {k: (v.min(0)+v.max(0
 HARF = [(1181, 1774), (1207, 1750), (1248, 1728), (1290, 1711), (1335, 1688)]                    # S V N O N harflerinin levhadaki ortaları
 # ---------- kamera: portre -> resmin bütünü (tek kadraj, bütün cümle) -> onun şeridi (tek kadraj)
 K0 = (1225., 1955-60/4.9, 4.9); GEN = (1652., 1296., .722); YAK = (1246., 1868., 2.24); tGEN = tR+.02; tVAR_ = min(tUC-.12, tGEN+.98); tIN = t2-.44; tINS = t2+.02
-tKOP = tSN+.56; tDUZ = tKOP+.46; tKAP = tDUZ+.10; tTOP = t3-.80                                   # şerit resimden kopar, doğrulur, V kapanır; şerit toplanır, o karanlığa çekilir
+tKOP = tSN+.30; tDUZ = tKOP+.42; tKAP = tDUZ-.02; tTOP = t3-.50                                   # şerit resimden kopar, doğrulur, V kapanır; şerit toplanır, o karanlığa çekilir
 def kam_lev(t):
     x, y_, z = yol(t, [(T0, K0), (tGEN, (1225, 1943.2, 4.84), io), (tVAR_, GEN, lambda u: git(u, 2.0)), (tIN, (1650, 1292, .736), io), (tINS, YAK, git), (tKOP+.6, (1247, 1867, 2.33), io)]); c, d = el(t, 1.6*float(sg(t, T0, T0+.6)), 3); return x+c/z, y_+d/z, z
 def goz_(t):
@@ -40,14 +40,16 @@ def cik_(t, t0, s=.30): u = kis((t-t0)/s); return 0. if u <= 0 else cik(u)+.10*m
 def uc_serit(F, E, k, t):
     """geniş kadrajdaki üç şerit"""
     if not tUC-.2 < t < tINS: return F
-    z = k[2]; son = 1-float(sg(t, tIN-.16, tIN+.12)); L = dict(TRO=(tUC-.05, (0, 34), (1236, 330), tIK-.04), PRI=(tIM+.03, (24, -34), (664, 610), tOK-.06), SVN=(tVA+.03, (72, -64), (1010, 560), tBI-.02))
+    z = k[2]; son = 1-float(sg(t, tIN-.16, tIN+.12)); L = dict(TRO=(tUC-.05, (0, 34), (1236, 330), tIK-.04), PRI=(tIM+.03, (24, -34), (664, 610), tOK-.06), SVN=(tVA+.03, (72, -64), (1262, 652), tBI-.02))
+    for ad in ('TRO', 'PRI', 'SVN'):                      # yerinden kalkan şeridin resimdeki eski yeri kararır (iki kopya görünmesin)
+        b = kis(cik_(t, L[ad][0]))*son
+        if b > 0: P = poz(k, SER[ad])*S; x0, y0 = np.maximum(0, P.min(0)-8*S).astype(int); x1, y1 = np.minimum((W, H), P.max(0)+8*S+1).astype(int); m = np.zeros((max(1, y1-y0), max(1, x1-x0)), np.uint8); cv2.fillPoly(m, [np.round((P-(x0, y0))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); F[y0:y1, x0:x1] *= 1-(cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3))), (0, 0), 2*S).astype(f32)/255*.93*b)[:y1-y0, :x1-x0, None]
     for ad in ('TRO', 'PRI', 'SVN'):
         t0, kay, (hx, hy), tb = L[ad]; b = cik_(t, t0); p = poz(k, ORT[ad]); s1 = 1+(1.05 if ad != 'SVN' else .85)*b; c = p+np.array(kay)*b; q = z*s1; rot = 0.; isk = 1.; ort_ = .92*b if ad == 'SVN' else 0.; don = 0.; a = min(1., b*1.8)*son
         if a <= 0: continue
         w = O.vur(t, tb, .30, 0., .05)
         if ad != 'SVN':
-            d2 = float(sg(t, tBI-.10, tBI+.18)); c = c+(np.array((hx, hy))-c)*w; q = q+(2.24-q)*w; rot = -ACI[ad]*.55*w; isk = 1.+.30*O.zarf(t, tb+.10, .10, .25, .4)-.60*d2
-            if tb-.05 < t < tb+1.0: isik_noktasi(F, c[0], c[1], 190, .22*O.zarf(t, tb+.04, .12, .2, .45), (.95, .97, 1.))
+            d2 = float(sg(t, tBI-.10, tBI+.18)); c = c+(np.array((hx, hy))-c)*w; q = q+(2.24-q)*w; rot = -ACI[ad]*.55*w; isk = .80+.20*float(sg(t, tb, tb+.2))-.62*d2
         else: g_ = float(sg(t, tSA+.62, tSA+1.05)); w2 = w*(1-g_); c = c+(np.array((hx, hy))-c)*w2; q = q+(2.30-q)*w2; rot = -ACI[ad]*w2; don = float(io((t-tSA+.02)/.46)); isk = 1-.62*g_; a *= 1-.75*g_
         buyuk(F, ad, c, q, rot, a, isk, ort_, don, t, E)
     return F
@@ -69,7 +71,7 @@ def levha_kare(t):
         if g > .02 and t < tKOP+.3: koy(K, f'sL_harf_{i}', kam=k, a=min(1., g*1.15)); ex, ey = q(*h); isik_noktasi(F, ex/S, ey/S, 26*z, .16*g, (.62, .88, 1.))
     return K, k
 # ---------- SINON şeridi: resimden kopar, doğrulur, portrenin başının üstünde durur
-SER_C, SER_Q, PORT = (960., 196.), 3.30, (948., 664., 780.)                                      # son yeri, px/birim, altındaki portre (x, y, boy)
+SER_C, SER_Q, PORT = (960., 186.), 3.30, (948., 690., 740.)                                      # son yeri, px/birim, altındaki portre (x, y, boy)
 def serit_yer(t):
     """-> (ortası, px/birim, dönme)"""
     k = kam_lev(tKOP); p = poz(k, (1264, 1741)); w = O.vur(t, tKOP, tDUZ-tKOP, .0, .06); q0 = 236*k[2]/YZ.dizgi('sinon')[1]; q = q0*(SER_Q/q0)**kis(w, 0, 1.2); return (p[0]+(SER_C[0]-p[0])*w, p[1]+(SER_C[1]-p[1])*w-46*math.sin(math.pi*kis(w))), q, ACI['SVN']*(1-w)-.018*kis(w)

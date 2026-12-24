@@ -1,5 +1,5 @@
 """K ve N sahnelerinin kendi parçaları: python s_K_parca.py [ad ...]  -> ../parca/sK_*.png/.json, ../parca/sN_*.png/.json
-  gemi    k_direk'teki dört gemi ayrı ayrı (sK_gemi_1..4, soldan sağa), 156v koordinatında
+  nobetci sırığı çıkarılmış gece nöbetçisi (sK_nobetci)
   yama    166r'deki şerefeli ince kulenin tepesini ağaçla örten yama (küçük boyda minare okunuyordu)
   kapi    166r'nin büyük kapısının ahşap kanadı (sN_kapi) ve arkasındaki karanlık kemer (sN_kemer)"""
 import sys, json, numpy as np, cv2
@@ -11,19 +11,6 @@ def cokgen(h, w, P, k, x0, y0, tuy=0.):
     m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round((np.asarray(P, np.float64)-(x0, y0))*k*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return cv2.GaussianBlur(m, (0, 0), tuy*k) if tuy else m
 def kirp(im, k, x0, y0, pay=3):
     ys, xs = np.where(im[..., 3] > 6); a, b, c, d = max(0, xs.min()-pay), max(0, ys.min()-pay), xs.max()+pay, ys.max()+pay; return im[b:d, a:c], x0+a/k, y0+b/k
-def gemi():
-    im = cv2.imread(f'{KLASOR}/k_direk.png', -1); j = json.load(open(f'{KLASOR}/k_direk.json')); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]      # parça pikseli = 4*(x-x0)
-    L = {1: [(-5, -5), (118, -5), (118, 205), (-5, 205)],
-         2: [(119, -5), (183, -5), (184, 62), (190, 88), (194, 101), (189, 108), (192, 120), (199, 142), (202, 146), (208.5, 145), (208.6, 158), (206.6, 165), (205, 205), (119, 205)],
-         3: [(183, -5), (184, 62), (190, 88), (194, 101), (189, 108), (192, 120), (199, 142), (202, 146), (208.5, 145), (208.6, 158), (206.6, 165), (205, 205), (276.5, 205), (276.5, 158.5), (270, 157), (268, 152), (262, 138), (253, 106), (251.5, 93), (252.5, 60), (250, -5)],
-         4: [(250, -5), (252.5, 60), (251.5, 93), (253, 106), (262, 138), (268, 152), (270, 157), (276.5, 158.5), (276.5, 205), (355, 205), (355, -5)]}
-    g = im.copy(); g[:int(146.5*k)] = 0; g[:, int(118*k):] = 0; g[cokgen(h, w, [(x+x0, y+y0) for x, y in ((9, 100), (82, 100), (79, 158), (9, 158.8))], k, x0, y0) > 128] = 0      # birinci geminin boş teknesi
-    for i, P in L.items():
-        m = cokgen(h, w, [(x+x0, y+y0) for x, y in P], k, x0, y0); q = im.copy(); q[..., 3] = (q[..., 3].astype(int)*m.astype(int)//255).astype(np.uint8)
-        if i > 2:                                      # kesikte yarım kalan tekne yerine bütün tekne
-            q[int(159*k):] = 0; q[int(145*k):, :int((219 if i == 3 else 279)*k)] = 0; dx = int(((240 if i == 3 else 300)-48)*k); t = np.roll(g, dx, 1); al = t[..., 3:].astype(f32)/255; q = np.dstack([q[..., :3]*(1-al)+t[..., :3]*al, np.maximum(q[..., 3], t[..., 3])]).astype(np.uint8)
-        n, e, st, _ = cv2.connectedComponentsWithStats((q[..., 3] > 40).astype(np.uint8)); ana = 1+int(np.argmax(st[1:, 4])); q[cv2.dilate((e == ana).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0] = 0
-        q, a, b = kirp(q, k, x0, y0); yaz(f'sK_gemi_{i}', q, k, a, b, (a+q.shape[1]/k/2, b+q.shape[0]/k-3))
 def yama():
     P = [d for d in levha('166r_z').d if d[0] == 4][0]; k, ox, oy, A = P[:4]; x0, y0, x1, y1 = 496, 172, 556, 274; al = lambda dx, dy: np.asarray(A[int((y0+dy-oy)*k):int((y1+dy-oy)*k), int((x0+dx-ox)*k):int((x1+dx-ox)*k)]).copy()
     S = al(42, -6); h, w = S.shape[:2]; m = cokgen(h, w, [(503, 268), (503, 236), (508, 228), (502, 206), (501, 192), (514, 178), (528, 178), (535, 196), (533, 226), (546, 234), (546, 268)], k, x0, y0, .9); yaz('sK_yama', np.dstack([S, m]), k, x0, y0, ((x0+x1)/2, (y0+y1)/2))
@@ -40,6 +27,7 @@ def yen():
     m = np.maximum(cokgen(h, w, P, k, x0, y0), np.maximum(cokgen(h, w, [(90, 9), (93, 1), (99, -3), (108, -3), (108, 13)], k, x0, y0), cokgen(h, w, [(95.5, 55), (88, 66), (80, 60), (78, 49)], k, x0, y0)))
     X = np.arange(w)/k+x0; u = np.clip((258-X)/70, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*(u*u*(3-2*u))[None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_yen', q, k, a, b, (109, 26))
 def bekcibas():
+    """nöbetçinin başı, yakın plan (N'nin baskın sahnesi kullanıyor)"""
     im, j = oku('y_adam_1'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; m = cokgen(h, w, [(806, 955), (920, 950), (920, 1150), (770, 1150), (785, 1066), (797, 1052), (806, 1042), (806, 1000)], k, x0, y0); Y = np.arange(h)/k+y0; u = np.clip((1148-Y)/18, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*u[:, None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_bekci_bas', q, k, a, b, (846, 1060))
 def nobetci():
     """y_adam_1'in ateş sepetli sırığı çıkarılmış hâli: elinden mızrağı kaymış gece nöbetçisi (mızrağı s_K_gece.mizrak canlı çizer)"""
@@ -47,9 +35,6 @@ def nobetci():
     ust = [(780, 840), (850, 840), (850, 884), (816, 890), (809, 940), (806, 1000), (790, 1050), (776, 1082), (768.2, 1088.4), (766.4, 1094), (765.4, 1112.6), (757.6, 1113.6), (753.5, 1107.5), (752, 1080), (748, 1000)]; alt = [(741.6, 1165.8), (750.2, 1164.8), (753, 1174), (712, 1370), (684, 1370), (733.5, 1174)]
     m = np.maximum(cokgen(h, w, ust, k, x0, y0), cokgen(h, w, alt, k, x0, y0)); m = cv2.GaussianBlur(m, (0, 0), 1.); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*(1-m.astype(f32)/255)).astype(np.uint8)
     n, e, st, _ = cv2.connectedComponentsWithStats((q[..., 3] > 40).astype(np.uint8)); ana = 1+int(np.argmax(st[1:, 4])); q[cv2.dilate((e == ana).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0] = 0; q, a, b = kirp(q, k, x0, y0); yaz('sK_nobetci', q, k, a, b, (845, 1394))
-def karagemi():
-    """s_gemi'nin su şeridi olmayan hâli: gece denizinde kara siluet"""
-    im, j = oku('s_gemi'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; X = np.arange(w)/k+x0; Y = np.arange(h)/k+y0; ks = 338+1.4*np.sin(X*.16)+.8*np.sin(X*.41+1); m = np.clip((ks[None]-Y[:, None])*k*.6+.5, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3]*m).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_karagemi', q, k, a, b, (176, 338))
 def eller():
     """Kassandra'nın elleri: aynı kadraj, aynı el; ip izi yok, giysi turkuaz ve lacivert"""
     im, j = oku('l_sinon_eller_bos'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; C = im[..., :3].copy(); q = cv2.cvtColor(C, cv2.COLOR_BGR2HSV); H_, S_, V_ = [q[..., i].astype(int) for i in range(3)]
@@ -82,4 +67,4 @@ def askerler():
     sakal(3, [(993.5, 1280), (989.3, 1281), (986.8, 1285.6), (983, 1288), (977, 1287.7), (972.8, 1285.5), (974, 1290.5), (980, 1295), (987.5, 1294.5), (992.8, 1289)], (128, 126, 128), ((44, 42, 48), (196, 200, 206)), 34, 3.6)
     sakal(4, [(1162, 1254.5), (1157.6, 1256), (1154.6, 1263), (1149, 1265.2), (1140, 1264.6), (1132.5, 1266), (1128, 1262.5), (1128, 1271), (1136, 1278.5), (1146, 1280), (1155, 1275), (1161.5, 1266)], (22, 28, 48), ((12, 14, 22), ALT), 60, 4.6, haric=(1140.2, 1268.8, 5.4, 1.9))
     yaz('sN_askerler', np.dstack([np.clip(F, 0, 255).astype(np.uint8), im[..., 3]]), k, x0, y0, j['mil'], goz=j['goz'])
-if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'karagemi', 'eller', 'askerler'))]
+if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('nobetci', 'bekcibas', 'yama', 'kapi', 'yen', 'eller', 'askerler'))]

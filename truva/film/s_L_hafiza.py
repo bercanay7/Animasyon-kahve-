@@ -21,10 +21,10 @@ def zemin(t):
 def rahip(K, x, y, b, ag, tn, t):
     n = .5+.5*math.sin(t*1.7+1); f = portre.yuz_laokoon((-.25, .0), O.kirpma(t, 3, 3.1), .16+.84*ag, .6+.4*ag, 1.); portre._kur(K, 'laokoon', [('p_laokoon_govde', None, (3040, 2262-1.7*n), 0., {}), portre._bas('laokoon', 'sL_rahip_bas', f, -.10*ag, n, None)], x, y, b, None, 0., True, dict(ton=tn, golge=.4, gx=8, gy=10, gb=14))
 def kral(K, x, y, b, ag, tn, t):
-    n = .5+.5*math.sin(t*1.5+2); f = portre.yuz_priamos((.55, .0), O.kirpma(t, 9, 3.3), ag*.8, 0., 1., 0.); portre._kur(K, 'priamos', [('sL_kral', None, (893, 1992-1.7*n), 0., {}), portre._bas('priamos', 'p_priamos_bas', f, .06*ag, n, None)], x, y, b, None, 0., False, dict(ton=tn, golge=.4, gx=8, gy=10, gb=14))
+    n = .5+.5*math.sin(t*1.5+2); f = portre.yuz_priamos((.55, .0), O.kirpma(t, 9, 3.3), ag*.8, 0., 1., 0.); portre._kur(K, 'priamos', [('p_priamos_govde', None, (893, 1992-1.7*n), 0., {}), portre._bas('priamos', 'p_priamos_bas', f, .06*ag, n, None)], x, y, b, None, 0., False, dict(ton=tn, golge=.4, gx=8, gy=10, gb=14))
 def kass(K, x, y, b, ag, tn, t): KO.kassandra(K, x, y, b, bakis=(.18, .02), kirp=O.kirpma(t, 4, 3.0), agiz=ag, kas=1+.6*ag, bas=.02*math.sin(t*1.3)-.03*ag, ton=tn, golge=.4, gx=8, gy=10, gb=14)
-def genc(K, x, y, b, tn, t, bakis=None, kay=None):
-    bk = O.gec(t, [(0, (-1., .1)), (tRA-.02, (-1., -.1)), (tO+.02, (0., 0.))], .16, 0, .05) if bakis is None else bakis; ag = portre.soz_agzi(t, ['L02', 'L03'])*.7 if kay is None else kay; kp = max(O.zarf(t, tO+.02, .06, .02, .10), O.zarf(t, tHE-.10, .06, .02, .10)); portre.sinon(K, x, y, b, bakis=bk, agiz=ag, kirp=kp, nefes=.5+.5*math.sin(t*1.6), ton=tn, golge=.4, gx=8, gy=10, gb=14)
+def genc(K, x, y, b, tn, t, bakis=None, kay=None, a=1.):
+    bk = O.gec(t, [(0, (-1., .1)), (tRA-.02, (-1., -.1)), (tO+.02, (0., 0.))], .16, 0, .05) if bakis is None else bakis; ag = portre.soz_agzi(t, ['L02', 'L03'])*.7 if kay is None else kay; kp = max(O.zarf(t, tO+.02, .06, .02, .10), O.zarf(t, tHE-.10, .06, .02, .10)); portre.sinon(K, x, y, b, bakis=bk, agiz=ag, kirp=kp, nefes=.5+.5*math.sin(t*1.6), ton=tn, a=a, golge=.4, gx=8, gy=10, gb=14)
 def dudak(kim, x, y, b):
     if kim == 'kass': s = b/142.; return x+(764-764+3)*s, y+(1064-1036)*s
     return portre.yeri({'rahip': 'laokoon', 'kral': 'priamos', 'sinon': 'sinon'}[kim], 'dudak', x, y, b, ayna=kim == 'rahip')[:2]
@@ -32,8 +32,8 @@ def dudak(kim, x, y, b):
 SRT = dict(rahip=(424., 158., 1.94, 'kizil'), kral=(420., 158., 1.72, 'gumus'), kass=(470., 158., 1.78, 'mor'))      # sol ucu x, orta y, px/birim, teli
 def tel_yolu(kim, x, y):
     if kim == 'rahip': return [(x, y), (x+58, y+16), (x+128, y-14), (x+176, y-92), (x+178, y-196), (x+150, y-300), (x+146, y-390), (x+176, y-470)]
-    if kim == 'kral': return [(x, y), (x+62, y+14), (x+128, y-10), (x+186, y-78), (x+214, y-176), (x+200, y-286), (x+206, y-382), (x+232, y-470)]
-    return [(x, y), (x+46, y+10), (x+104, y-14), (x+142, y-84), (x+140, y-178), (x+112, y-262), (x+112, y-344), (x+136, y-420)]
+    if kim == 'kral': return [(x, y), (x+62, y+14), (x+128, y-10), (x+186, y-78), (x+214, y-176), (x+200, y-286), (x+206, y-392), (x+230, y-500)]
+    return [(x, y), (x+46, y+10), (x+104, y-14), (x+142, y-84), (x+140, y-178), (x+112, y-262), (x+108, y-356), (x+118, y-440), (x+140, y-510)]
 DUS = [0, 7, 3, 10, 5, 1, 8, 11, 4, 2, 9, 6]                                                      # Kassandra'nın harflerinin düşüş sırası
 def soz(K, kim, t):
     t0, s = SES_[kim]; b = ACIK[kim][1]
@@ -65,7 +65,7 @@ def kare(t):
     # genç adam: L02'nin portresi karanlığa çekilir; "O genç adam"da ışığa gelir
     X, Y_, B = yer('sinon', t); X, Y_, B = x+(X-x)*w, y+(Y_-y)*w, b*(B/b)**w; g = 1-w*(1-.0) if t < tRA+.2 else 0.; g = max(g, isik('sinon', t)); ts = tuple(float(v) for v in KOYU*1.15+(1-KOYU*1.15)*g)
     lx, ly = dudak('sinon', X, Y_, B); u = altin_boy(t); P = altin_yol(t, lx-4, ly)
-    genc(K, X, Y_, B, ts, t)
+    genc(K, X, Y_, B, ts, t, a=float(sg(t, AD.tKOP-.04, AD.tKOP+.18)))        # levhanın kendi başı erirken portresi belirir
     if t > tCEK+.4: TL.tel(K, P, t, 'altin', lambda v: portre.soz_agzi(v, 'L03'), u1=u, kal=4., gen=15., parlak=.80+.30*isik('sinon', t))
     m = np.zeros((H, W), f32)+.10
     for k_ in ak: X, _, B = yer(k_, t); m = np.maximum(m, np.exp(-(((xx-X*S)/(B*.62*S))**2)**2)*isik(k_, t))
