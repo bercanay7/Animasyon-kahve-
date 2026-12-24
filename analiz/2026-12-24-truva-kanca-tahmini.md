@@ -42,7 +42,7 @@ Soru (kullanıcı): "Hook'a ne diyorsun, ilk 30 saniyede %65–70'e yakın yakal
 
 - Kaynağın adını vermek tek başına seyirci kaçırmamış: Prometheus, Frankenstein ve Ölümsüzlük ortancada ya da altında.
 - Üst üste etiket kaçırmış olabilir, ama elde tek örnek var (Ran). Truva'nın 11 saniyesi Ran'a benziyor; farkı, üçüncü ismin boş bırakılması.
-- En dik kayıp 11 videonun 11'inde 0:10–0:20'de, 0:20–0:30'da değil.
+- 0:10–0:20 kaybı 11 videonun 11'inde 0:20–0:30 kaybından büyük (ortanca 10,1 ve 5,7).
 - 0:30 tahmini bundan değişmiyor: Ran da o kayıpla %64,6'daydı.
 
 ## Yan sonuç
