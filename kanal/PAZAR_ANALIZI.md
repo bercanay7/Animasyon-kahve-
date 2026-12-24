@@ -1,5 +1,7 @@
 # Pazar analizi: her hafta kanalın bütünü
 
+**24 Aralık 2026 güncellemesi (Bercan):** Her yayınlanan uzun video ve Short için 48. saat ve 7. gün verisi ayrıca düzenli olarak Studio’dan otomatik çekilip [VIDEO_OLCUM_TAKIBI.md](VIDEO_OLCUM_TAKIBI.md) dosyasına işlenir. Bu, aşağıdaki 23 Aralık kararının ayrı video ölçümünü kaldıran kısmını günceller; toplu Pazar analizi ve yayın/kapak kararlarının kullanıcıya bırakılması aynen sürer. Pazar raporu hazırlanırken önce bu arşivi kullan; dönemleri eşitle, eksik veriyi tahmin etme. Studio erişimi varsa video ölçümü için kullanıcıdan ekran görüntüsü istemeye gerek yok.
+
 **Kullanıcının kararı (23 Aralık 2026):** "Haftalık video bazında yapıyorduk; bundan sonra her pazar genel analiz yapalım." Ayrı ayrı 7. gün ölçümü kalktı; o hafta 7. gününü dolduran videolar bu analizin içinde bir satırdır. Her pazar 10:42'de merkez sohbetinde kendiliğinden başlar.
 
 ## Soru
