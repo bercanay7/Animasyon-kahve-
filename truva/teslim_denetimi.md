@@ -1,6 +1,6 @@
 # Teslim denetimi: truva
 
-video: truva_youtube.mp4
+video: /tmp/claude-0/s/168265060195/scratchpad/truva/teslim/truva_youtube.mp4
 
 | denetim | durum | neden |
 |---|---|---|
@@ -21,7 +21,7 @@ video: truva_youtube.mp4
 | donuk_plan | UYARI | 3 donuk aralık (132.5–134.4 sn, 441.8–443.9 sn, 526.3–527.8 sn); 0 takılma []; karede bak |
 | srt_sira | GEÇTİ | truva/truva.tr.srt: 180 öbek, sıra ve süreler doğru |
 | srt_bicim | GEÇTİ | ≤ 2 satır, ≤ 42 karakter |
-| srt_hiz | UYARI | medyan 12.0 kar/sn; 17–21 arası: #144 18.0 |
+| srt_hiz | UYARI | medyan 11.9 kar/sn; 17–21 arası: #144 18.0 |
 | srt_metin | GEÇTİ | SRT metni senaryo 'alt' ile birebir |
 | srt_ses | GEÇTİ | 92/92 cümle sesle örtüşüyor (baş ±0.35 sn, öbek sesin sonundan önce kapanmaz) |
 | konusmasiz_ses | GEÇTİ | kuyruk 8:38.9–8:51.0: anlatımın 11.5 dB altında (kuyruk < 8 dB altı kalır, < 11 uyarı: bitiş ekranında gürültü/uğultu mu, kulakla dinle) |
