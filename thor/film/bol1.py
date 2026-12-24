@@ -35,7 +35,7 @@ def A4(t, a, b):
     t0 = S('A04', 'salonun')-.05; t1 = t0+1.15
     if t < t0:
         g = ss(sg(t, a+.12, a+.5)); A_, o, tc = yakin(.25+.75*g, g, .80); F = kumasa(A_, 2, o, met_=[tac(tc)], zoom=(1.55+.45*sg(t, a, t0)**2, 966, 545)); return F*(1+.06*g*math.sin(t*31))
-    A_, o, tc, ox = ucus(t, t0, t1); F = kumasa(A_, 1, o, met_=[tac(tc) if tc[0] < 2300 else None]); return np.roll(F, int(12*yay(t, t1, 7, 6)), 0) if t > t1 else F
+    A_, o, tc, ox = ucus(t, t0, t1); F = kumasa(A_, 1, o, met_=[tac(tc) if tc[0] < 2300 else None], zoom=(1+.75*ss(sg(t, t1+.35, b-.1)), 300, 470) if t > t1+.35 else None); return np.roll(F, int(12*yay(t, t1, 7, 6)), 0) if t > t1 else F
 def simsek(T, x, faz, r=ALT, en=22):
     p = [(x, -20)]; rn = np.random.default_rng(int(faz*7)+3); y = -20; s = 1
     while y < 1100: y += rn.uniform(110, 210); x += s*rn.uniform(60, 170); s = -s if rn.random() < .75 else s; p.append((x, y))

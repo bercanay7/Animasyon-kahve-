@@ -18,3 +18,9 @@
 - 24 Aralık gece: kullanıcı kalan bütün kararları ve bu filmin kredisini bıraktı. Sınır (kendi koyduğum): tek seslendirme turu, ikişer çekim, Truva ölçüsü (~6.000 kredi); metin olgu denetiminden geçmeden ses yok.
 - Kör denetmenler (altı kişi, 19 eski açılışın kareleriyle karışık): ağırlık = 19 videoda sıra ilişkisi (eksi ise 0); düşüş yeri 11 gerçek eğriyle puanlanır; ortalamayı yenemezlerse sayılar atılır. Kural sonuçtan önce yazıldı.
 - 25 Aralık: bağımsız olgu denetimi 3 engel buldu (D07 yasa cümlesi, I03, I05). Sondaki "söyleyecek kimse kalmamıştı" yanlıştı: Loki salonda sağ, tanrıların hepsi Thor'u gelinlikle görmüştü. Yeni son: "Thor eve dönünce tanrılar ona ne dedi, şiir onu da yazmaz." Eklenen: Freyja'nın pelerini seve seve vermesi (kıta 4), çünkü az sonra bedel ondan isteniyor.
+- 25 Aralık gece, seslendirme: 9 bölüm x 2 çekim, 3.764 kredi (sınır 6.000'di). Whisper'la metne karşı denetlendi, sözcük kaybı yok. Seçilen: s1 b, s2 a, s3 a, s4 a, s5 b, s6 a, s7 a, s8 b, s9 a (ölçüt: tanıyıcının yanlış duymadığı çekim). "Thrym" seste "Trim" okunuyor.
+- Oyuncular gerçek örtüden, yüzleri çizgiyle: Freyja ve yaşlı kadının yakası sakal gibi okunuyordu; Freyja'ya altın örgü, kadına keten başörtüsü çizildi. Meclisteki taçlı kadınların yarısı sakallı tanrı oldu.
+- Sökülme yalnız ölüm, sürgün ve yokluk için: çalınan çekicin yeri, Freyja'nın boş sandalyesi, kanun dışı adamın kumaşın kenarından düşmesi, ölüler.
+- Simge taraması sırasında değişenler: göğüste parlayan kalp + önden örtülü figür (Kutsal Kalp) yerine kumaşı içeriden iten yürek; beyaz örtü + sakal (kefiye) yerine elde tutulan keten; düz uzanan kollar yerine bükük kol ve işaret parmağı; salon duvarındaki kancalı motif boyandı.
+- Müzik: tek özgün ezgi (gelin havası). Truva'nın çalgı motoru kullanıldı.
+- Kapanış kartı eklendi: figürlerin kesildiği gerçek örtüler. Bitiş ekranı da oraya oturuyor.

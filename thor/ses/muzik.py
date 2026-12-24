@@ -60,7 +60,7 @@ def cekic(t, g=-3., buyuk=1.):
     koy(E_, pk('metal_slam_01', .52), t, g-2, .05, 'salon', -9.); koy(E_, pk('metal_hit_03', .6), t, g-7, -.1, 'salon', -9.); dav(t, g-1, 1., 44); koy(E_, tahta(1., np.random.default_rng(3), 1.6), t, g-3)
 def vus(t, sn=.35, g=-14., pan=0., a=350, b=2600): koy(E_, esinti(sn, a, b, hav, int(t*10)), t, g, pan)
 def tok(t, g=-12., boy=.8, pan=0., yer=None): koy(E_, tahta(.7, np.random.default_rng(int(t*100)), boy), t, g, pan, yer)
-if __name__ == '__main__':
+def beste():
     import film; PL = {p[1].__name__: (p[0], (film.P[i+1][0] if i+1 < len(film.P) else film.SON)) for i, p in enumerate(film.P)}; P0 = lambda n: PL[n][0]; P1 = lambda n: PL[n][1]
     # --- A kanca ---
     a4 = P0('A4')+.12; cal(OYUN*3, .30, 158, 'lavta', -7, son=a4-.05); cal([(n, d) for n, d in [('D3', 1), ('A3', 1), ('A3', 1)]*14], .30, 158, 'bas', -9, son=a4-.05); ritim(.30, a4-.1, 158, 'D.t.t.', -13); yayla(OYUN*2, P0('A2')+.05, 158, 'tiz', -13, son=P0('A3')+.1, dem=['A4']); cal(OYUN*2, P0('A2')+.05, 158, 'lir', -11, 12, .3, son=a4-.05)
@@ -144,11 +144,17 @@ if __name__ == '__main__':
     q1 = S('I04', 'çekicini')-.1; cekic(q1+.24, -8); u2 = S('I04', 'thrym')-.0; sokul(u2, u2+.9, -13); dem(['D2', 'A2'], P0('I4'), P1('I5')+.3, -20); u3 = S('I04', 'öldü')-.1; [cal([(m, 1)], q, 60, 'lavta', -11) for m, q in (('D4', S('I04', 'peki')), ('F4', S('I05', 'belki')), ('E4', S('I05', 'belki', 0, 1)), ('Bb3', S('I05', 'gördüğü')))]; sokul(S('I05', 'belki', 0, 1)-.1, S('I05', 'belki', 0, 1)+.6, -20, .4)
     a = P0('I6'); e = A('I06', 1); dem(['D2', 'A2', 'D3'], a, e+2.9, -16, atak=1.5); cal([('D4', 1), ('F4', .5), ('E4', .5), ('D4', 1), ('A3', 1)], S('I06', 'yenildiğinde')-.2, 66, 'lavta', -10); g = S('I06', 'gülünç'); koy(E_, uclar(dongu(gurl(kayit('torches')), int((e+2.9-g)*SR)), .8, .5), g, -20); vus(g+.3, 1.2, -20, 0, 900, 4800); cal([('Bb3', 1)], e+.5, 60, 'bas', -8); dav(e+2.62, -6, 1., 42)
     a = P0('K1'); end = P1('K1')-.4; cal(GELIN, a+.35, 132, 'lavta', -8, son=end-1.9); cal(GELIN, a+.35, 132, 'altin', -14, 12, .3, son=end-1.9); cal([('D3', 1), ('A3', 1), ('D3', 1), ('A3', 1), ('G3', 1), ('D3', 1), ('A3', 1), ('A2', 1)]*3, a+.35, 132, 'bas', -10, son=end-1.9); [koy(M_, tel_ses(m, 'lavta', .7, i), end-1.75+i*.045, -9, 0, 'oda') for i, m in enumerate(N('D3 A3 D4 F#4 A4 D5'))]
+def miks(mg=2.5, eg=1.5, dm=-10., de=-6.):
     # ---------- miks ----------
     w = wave.open(V+'/filmveri/vo.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768; v = np.pad(v, (0, max(0, N_-len(v))))[:N_]; f_ = V+'/filmveri/_vo.wav'; yaz(f_, v); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_, '-af', 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.4:attack=12:release=160:makeup=1', '-c:a', 'pcm_f32le', f_+'2.wav'], check=True); v = oku(f_+'2.wav')[:N_]; v = np.pad(v, (0, N_-len(v)))
     kv = np.stack([kagir(v)]*1, 1)[:, 0]; sesli = np.abs(kv) > .01; v *= db(-15-(-.691+10*np.log10((kagir(v)[maximum_filter1d(sesli.astype(np.uint8), 4801) > 0]**2).mean()))); env = np.sqrt(np.convolve(v[::48]**2, np.ones(120)/120, 'same')); so = maximum_filter1d((env > .012).astype(float), 260); k1 = np.exp(-1/(1000*.10)); so = lfilter([1-k1], [1, -k1], so); so = lfilter([1-k1], [1, -k1], so[::-1])[::-1]; so = np.repeat(so, 48)[:N_]; so = np.pad(so, (0, N_-len(so)))
-    mg, eg = -4., -3.5; m = M_*db(mg)*db(-8.5*so)[:, None]; e = E_*db(eg)*db(-5.*so)[:, None]; vs = yankila(v, 'oda', -21.)[:N_] if 'oda' in MEKAN else np.stack([v, v], 1)*.7071; o = vs+m+e
+    m = M_*db(mg)*db(dm*so)[:, None]; e = E_*db(eg)*db(de*so)[:, None]; vs = yankila(v, 'oda', -21.)[:N_] if 'oda' in MEKAN else np.stack([v, v], 1)*.7071; o = vs+m+e
     for ad, x in (('ana', o), ('ana_sozsuz', m+e)):
         x = x[:int(D*SR)]; x = np.tanh(x*.9)/.9; yaz(V+f'/filmveri/_{ad}.wav', x); r = subprocess.run(['ffmpeg', '-hide_banner', '-i', V+f'/filmveri/_{ad}.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(r[r.rindex('{'):]); g = -14-float(j['input_i']) if ad == 'ana' else g
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', V+f'/filmveri/_{ad}.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.80:level=false:attack=3:release=60:asc=1', '-ar', '48000', '-c:a', 'pcm_s16le', V+f'/filmveri/{ad}.wav'], check=True); print(ad, j['input_i'], j['input_tp'], round(g, 2))
     s = lambda x, m_: -.691+10*np.log10((np.stack([kagir(x[:, 0]), kagir(x[:, 1])], 1)[m_]**2).sum(1).mean()+1e-12); q = so > .9; print('söz altı müzik+efekt farkı', round(s(vs, q)-s(m+e, q), 1), 'dB; boşlukta', round(s(m+e, so < .1), 1))
+if __name__ == '__main__':
+    f = V+'/filmveri/_ME.npy'
+    if 'yalniz' in sys.argv: M_[:], E_[:] = np.load(f)
+    else: beste(); np.save(f, np.stack([M_, E_]).astype(f32))
+    miks()

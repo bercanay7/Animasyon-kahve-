@@ -55,7 +55,7 @@ def F4(t, a, b):
             if w > 0: x1 = (250, 1670, 520)[i]; fici(T, 960+(x1-960)*w, 550+(980-550)*w-260*math.sin(math.pi*w), .62, w*(6.28+1.4)*(1 if i % 2 else -1))
             elif v > 0: fici(T, x0+(960-x0)*ss(min(1, v*2)), 1200-650*ss(min(1, v*2)), 1., -.9*ss(max(0, v*2-1))); s_ = 960
             else: fici(T, x0, 1230, 1., 0)
-    A_, o, tc = yakin(.3, 0., .25, Y=640, sc=.82, agiz=.7*(0 <= j and t-u_[j] < .5), on=on, kirp=float(t > u_[2]+.95 and t < u_[2]+1.15), bak=0.); return kumasa(A_, 2, o, met_=[tac(tc)], zoom=(1.03, 960, 540))
+    A_, o, tc = yakin(.3, 0., .25, Y=640, sc=.82, agiz=.7*(0 <= j and t-u_[j] < .5), on=on, kirp=float(t > u_[2]+.95 and t < u_[2]+1.15), bak=0.); return kumasa(A_, 2, o, met_=[tac(tc)], zoom=(1.02+.06*sg(t, k, b), 960, 540))
 def F5(t, a, b):
     k = S('F05', 'böyle'); A_, o, tc = salon(t, yuz='korku' if t < k else ('sirit' if t > S('F05', 'görmedim') else 'sakin'), krM=KM(rot=-.10*sg(t, a, a+.3)+.12*ss(sg(t, k, k+.4))+.04*math.sin(t*6)*(k < t < b-.5)), bak=-.9, kas=.5, kirp=kirpma(t), eg=(.12*sg(t, a+.4, a+.8), 0, -.2)); return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.42+.05*sg(t, a, b), 1270, 430))
 def F6(t, a, b):

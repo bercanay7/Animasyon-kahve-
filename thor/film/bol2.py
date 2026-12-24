@@ -136,13 +136,13 @@ def E2(t, a, b):
         T = Tuval(KIR); sal = .16*math.sin((t-a)*6.5)*math.exp(-(t-a)*.55); T.cizgili([(0, 330), (1920, 330), (1920, 1080), (0, 1080)], (KIR, KIR2, KIR, CIV), 118, 0); T.dolu([(560, 330), (1360, 330), (1440, 1080), (480, 1080)], KREM, KAH, 11); T.icine([(570, 340), (1350, 340), (1430, 1080), (490, 1080)], lambda T: [T.dolu([(520+i*150+75*(j % 2), 470+j*180-70), (570+i*150+75*(j % 2), 470+j*180), (520+i*150+75*(j % 2), 470+j*180+70), (470+i*150+75*(j % 2), 470+j*180)], (SOM, ALT)[j % 2], KIR2, 7) for j in range(4) for i in range(8)]); T.dolu([(0, 0), (1920, 0), (1920, 200), (0, 200)], MAV, KAH, 10); T.dolu([(0, 190), (1920, 190), (1920, 350), (0, 350)], ALT, KAH, 12); [T.dolu([(80+i*160, 270-44), (80+i*160+40, 270), (80+i*160, 270+44), (80+i*160-40, 270)], (KIR, CIV)[i % 2], KAH, 8) for i in range(13)]
         for i, x in enumerate((760, 960, 1160)):
             q = sal*(1+.3*i)+.03*math.sin(t*5+i); T.yer(x, 330, 1.25, q); T.cizgi([(0, 0), (0, 190)], KAH, 22); T.cizgi([(0, 0), (0, 190)], ALT, 9); p = [(math.cos(z)*62, 250+math.sin(z)*62) for z in np.linspace(0, 2*math.pi, 11)]; T.cizgi(p, KAH, 44, True); T.cizgi(p, R('C9CDCF'), 24, True); T.dolu([(-20, 310), (20, 310), (20, 540), (-20, 540)], R('C9CDCF'), KAH, 9); [T.dolu([(16, 450+j*46), (74-14*((i+j) % 2), 450+j*46), (74-14*((i+j) % 2), 476+j*46), (16, 476+j*46)], R('C9CDCF'), KAH, 8) for j in range(2)]; T.yer()
-        return kumasa(T.a, 1, zoom=(1.03, 960, 600))
+        return kumasa(T.a, 1, zoom=(1.02+.09*sg(t, a, g), 960, 640))
     if t < h:
         T = Tuval(MAV); T.cizgili([(500, 0), (1420, 0), (1360, 1080), (560, 1080)], (KIR, ALT, KIR, KREM), 96, 0.); T.cizgi([(500, 0), (560, 1080)], KAH, 12); T.cizgi([(1420, 0), (1360, 1080)], KAH, 12); G.thor(T, 960, -330, 1.75, giysi='gelin', govde=False, kas=.5)
         for i, (x, y, r, c) in enumerate(((960, 690, 168, KIR), (590, 610, 118, CIV), (1330, 610, 118, YES))):
             z = gir(t, g+.10+i*.20, .20); w = 1+.0*z
             if z > .02: rr = r*(1.9-.9*z); T.dolu([(x+math.cos(q)*rr*1.18, y+math.sin(q)*rr*1.18) for q in np.linspace(0, 2*math.pi, 17)[:-1]], ALT, KAH, 12); T.disli((x-rr, y), (x+rr, y), KREM, 1, 60); T.dolu([(x+math.cos(q)*rr*.86, y+math.sin(q)*rr*.86) for q in np.linspace(0, 2*math.pi, 9)[:-1]], c, KAH, 10); T.dolu([(x-rr*.5, y-rr*.35), (x-rr*.1, y-rr*.6), (x-rr*.05, y-rr*.3), (x-rr*.4, y-rr*.05)], KETEN, None)
-        return kumasa(T.a, 2, zoom=(1.03, 960, 600))
+        return kumasa(T.a, 2, zoom=(1.02+.09*sg(t, g, h), 960, 640))
     n = S('E02', 'gelin')+.15; c = sg(t, n-.24, n); A_, o, tc = yakin(.55, 0., 0., sc=.86, Y=620+12*max(0, yay(t, n, 3, 7)), duv=sg(t, h, h+.25), kirp=float(abs(t-n-.3) < .08)); return kumasa(A_, 2, o, met_=[tac(tc, -900*(1-c*c), 2*yay(t, n, 3, 6)) if c > 0 else None], zoom=(1.+.05*sg(t, h, b), 960, 560))
 def lokigelin(a, x, y, boy, t, kirp=False, bas=0., esarp=True, rev=0.):
     """hizmetçi Loki: kendi üst bedeni + örtüden kesilen etek + başörtüsü"""
@@ -178,7 +178,7 @@ def E4(t, a, b):
     T.cizgi([(1010, 760+zp), (1340, 790), (1600, 790)], KIR, 9); r, al = G.duvak(690, 1100+zp-2060*.36, .36, .4, 26*math.sin(t*6))
     if f > 0:
         E = Tuval(YOK); [alev(E, 60+i*170-(k*1.25) % 170, 1100, (150+90*math.sin(i*2.1+t*7))*f, 88, t*11+i*1.7) for i in range(13)]; m = ~bosmu(E.a); T.a[m] = E.a[m]; al[m] = 0
-    F = kumasa(T.a, 1, (r, al), met_=[tac(G.tacyer(690, 1100+zp-2060*.36, .36))], zoom=(1.02, 960, 600)); return np.roll(F, int(5*math.sin(t*41)*d*(1-.6*f)), 0)
+    F = kumasa(T.a, 1, (r, al), met_=[tac(G.tacyer(690, 1100+zp-2060*.36, .36))], zoom=(1.02, 960, 600)); return np.roll(F, int(4*math.sin(t*23)*d*(1-.7*f)), 0)
 def E5(t, a, b):
     """gelin geliyordu: ateşin içinden yürüyen siluet"""
     T = Tuval(R('4A1512')); [T.dolu([(0, 560+i*60), (1920, 560+i*60), (1920, 640+i*60), (0, 640+i*60)], c, None) for i, c in enumerate((R('6E1F18'), R('8E2A24'), KIR, TURUN))]; T.dolu([(0, 800), (1920, 800), (1920, 1080), (0, 1080)], R('2A100E'), None); u = sg(t, a, b); sc = .19+.27*u**1.6; Y = 830+330*u**1.6
