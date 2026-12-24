@@ -43,7 +43,7 @@ Kaynaklar
 Grágás, 13. yüzyıl İzlanda yasa kitapları: hakaret ve giysi maddeleri (Konungsbók 155, 238, 254).
 
 Görüntüler
-Film, Norveç'in Gudbrandsdal vadisinde dokunan örtülerin diliyle yapıldı. Heimdall, Loki, Thrym, Freyja, yaşlı kadın ve düğün salonu gerçek örtülerden kesildi; yüzleri belirginleştirildi, renkleri hareketlendirildi. Öteki figürler aynı dilde çizildi, hepsi bilgisayarda yeniden "dokundu".
+Film, Norveç'in Gudbrandsdal vadisinde dokunan örtülerin diliyle yapıldı. Heimdall, Loki, Thrym, Freyja, yaşlı kadın ve düğün salonu gerçek örtülerdeki figürlerden alındı; yüzleri belirginleştirildi, renkleri hareketlendirildi. Öteki figürler aynı dilde çizildi, hepsi bilgisayarda yeniden "dokundu".
 Uidentifisert, Herodes gjestebud (OK-17385). Foto: Nasjonalmuseet/Truls Teigen, CC BY 4.0
 Uidentifisert, Tilbedelsen / Herodes gjestebud (OK-01707). Foto: Nasjonalmuseet/Teigens Fotoatelier AS, CC BY 4.0
 Uidentifisert, De fem kloke og de fem dårlige jomfruer (OK-08318). Foto: Nasjonalmuseet/Frode Larsen, CC BY 4.0
@@ -54,6 +54,7 @@ Lisans: creativecommons.org/licenses/by/4.0. Bütün görüntüler kesilip deği
 Müzik bu film için yazıldı. Metal ve tahta vuruşları rubberduck'ın kayıtları (OpenGameArt, CC0); öteki efektler kodla ya da kanalın eski kayıtlarından. Anlatım: yapay zekâ sesi (ElevenLabs).
 
 Notlar
+Yazılan sayfalarda görünen dizeler şiirin 17. ve 32. kıtalarından; imlası bugünkü yayınlardaki gibi. Sayfanın kendisi canlandırma.
 Örtüler aslında başka hikâyeler anlatıyor: Herodes'in şöleni ile beş akıllı, beş akılsız kız. Onları bu şiire biz uyarladık.
 Gelinliği kuşanmasını Freyja'ya kimin söylediğini şiir açıkça yazmaz; sözün gidişinden Thor diye okuduk.
 "Erkek değil" dediğimiz sözün aslı argr. O dönemde bir erkeğe söylenebilecek en ağır sözlerden biriydi.

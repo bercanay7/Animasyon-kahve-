@@ -14,4 +14,4 @@ Hak satırları teslimden önce (25 Aralık 2026) müze sayfalarından yeniden o
 - **Fontlar:** Bebas Neue ve Crimson Pro (OFL 1.1), `font/`.
 - **Efektler:** rubberduck, "100 CC0 metal and wood SFX" (OpenGameArt, CC0); kanalın eski kayıtları `sisifos/audio/sfx` (rüzgâr, gök gürültüsü, meşale, taş, kapı). Gerisi `truva/ses/calgi.py` ile sentez.
 - **Müzik:** `ses/muzik.py`, bu film için, sentez; örnek ses yok.
-- **Anlatıcı:** ElevenLabs "Emrullah" (eleven_v4), 9 bölüm x 2 çekim, 3.764 kredi. Ham ses depoda durmaz.
+- **Anlatıcı:** ElevenLabs "Emrullah" (eleven_v4), 9 bölüm x 2 çekim, sonra değişen bölümlerin yeni çekimi; toplam 5.353 kredi. Ham ses depoda durmaz.

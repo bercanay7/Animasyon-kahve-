@@ -113,7 +113,7 @@ def G3(t, a, b):
     T = Tuval(); kapisalon(T); T.dolu([(0, 830), (1920, 826), (1920, 1080), (0, 1080)], R('4A1E1A'), KAH, 11); G.tam(T, 640, 1130, .43, 'gelin', halka=True, kas=.5, bak=.8, baky=.8, kirp=kirpma(t+.2)); r, al = G.duvak(640, 1130-2060*.43, .43, .1, 5*math.sin(t)); A_ = T.a; mk = oyuncu(A_, 'kizkardes', 1120, 1070, 770, kirp=kirpma(t), bas=-.16*ss(sg(t, a+.2, a+.8))+.02*math.sin(t*3), ayna=True); al[mk] = 0; return kumasa(A_, 1, (r, al), met_=[tac(G.tacyer(640, 1130-2060*.43, .43))], zoom=(1.02+.09*ss(sg(t, a, b)), 860, 520))
 # ---------- H: çekiç ----------
 def H1(t, a, b):
-    k = S('H01', 'çekici'); c = S('H01', 'kucağına'); A_, o, tc = salon(t, krM=KM(dy=-60*gir(t, k-.1, .3), rot=.05*math.sin(t*7)*(t > k)), yuz='sirit', kas=.3+.6*ss(sg(t, k, k+.5)), bak=-.9 if t < c else 0., ac=0., eg=(.12*sg(t, k, k+.3), 0, -.1), kirp=float(abs(t-k-.4) < .07)); return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.03+.12*ss(sg(t, a, b)), 1210, 500))
+    k = S('H01', 'çekici'); c = S('H01', 'kucağına'); A_, o, tc = salon(t, krM=KM(dy=-22*gir(t, k-.1, .3), rot=.05*math.sin(t*7)*(t > k)), yuz='sirit', kas=.3+.6*ss(sg(t, k, k+.5)), bak=-.9 if t < c else 0., ac=0., eg=(.12*sg(t, k, k+.3), 0, -.1), kirp=float(abs(t-k-.4) < .07)); return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.03+.12*ss(sg(t, a, b)), 1210, 500))
 def H2(t, a, b):
     """çekiç yerin altından çıkar, devlerin elinde gelir, kucağa iner"""
     m = S('H02', 'çekici')+.25; n = S('H02', 'getirtti')+.1

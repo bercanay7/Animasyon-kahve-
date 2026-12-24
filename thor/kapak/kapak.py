@@ -1,5 +1,5 @@
 """Kapaklar: python kapak.py -> kapak_A.jpg, kapak_B.jpg (1280x720) ve küçük boy denemesi. Kare filmin kendi motorundan."""
-import sys, os; Y = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, Y+'/../film'); from sahne import *; from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import sys, os; Y = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, Y+'/../film'); import sahne; from sahne import *; sahne.nis = (lambda n: lambda T, *a, **k: n(T, *a, **{**k, 'pen': False}))(sahne.nis); from PIL import Image, ImageDraw, ImageFont, ImageFilter
 FNT = Y+'/../font/bebas.ttf'
 def yazi_(F, L, x, y, h, golge=.75):
     """L: [(satır, renk)]"""
