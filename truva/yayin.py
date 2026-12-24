@@ -9,12 +9,20 @@ DUZ = {'çekti, ve': 'çekti ve', 'geldiyse, onu': 'geldiyse onu'}      # seslen
 def duz(x):
     for a, b in DUZ.items(): x = x.replace(a, b)
     return x
+BAGLI = set('ki da de için gibi kadar var yok eder etti edip ederdi oldu olur olmuş mi mı mu mü mıydı miydi muydu taktılar bile ile diye dedi dediler'.split()); ACIK = set('bir ya en daha o bu şu her hiç çok iki üç dört on ne ilk tek ve ama kendi bütün eski yeni'.split())      # önünden, ardından bölünmez
 def ikiye(x):
-    """42 harften uzunsa ortasına en yakın boşluktan iki satıra böler"""
+    """42 harften uzunsa iki satıra böler: ortaya yakın, tercihen virgülden sonra; söz öbeğinin içinden bölmez"""
     if len(x) <= 42 or '\n' in x: return x
-    k = min((abs(q.start()-len(x)/2), q.start()) for q in re.finditer(' ', x))[1]; return x[:k]+'\n'+x[k+1:]
+    def bedel(k):
+        l, r = x[:k].split()[-1], x[k+1:].split()[0]; t = lambda w: w.strip('.,?!…“”:').lower()
+        return abs(k-len(x)/2)+(14 if t(r) in BAGLI else 0)+(12 if t(l) in ACIK else 0)-(8 if l[-1] in ',.:?!' else 0)+(6 if l[-1].isalpha() and re.search('(n[ıiuü]n|[ıiuü]n)$', l) else 0)+(200 if max(k, len(x)-k-1) > 42 else 0)
+    for q in ELLE:                                     # öbek dilden belli, uzunluktan değil
+        if q.replace('|', ' ') in x: return x.replace(q.replace('|', ' '), q.replace('|', '\n'), 1)
+    k = min((q.start() for q in re.finditer(' ', x)), key=bedel); return x[:k]+'\n'+x[k+1:]
+ELLE = ('rüzgâr için|bir kız', 'götürecekleri gün|iplerimi', 'açamadığı gediği|kendi')
+KES = [('Artık kimse ata bakmı…', '…yordu.'), None, ('Kimse çıkıp da, ya haklıysa…', '…demedi.'), ('Truva o gece, on yıldır\nilk kez, korkmadan…', '…uyudu.')]      # donma sözü yarıda keser: yazı da orada kesilir (denetim.json 'srt_kesik')
 def srt():
-    """satır: [başlangıç, bitiş, yazı]. Köşeli parantez yalnız ses ve konuşan adı içindir; geri sarılan sözler tırnakta. Donmada yazı da donar, [demir sesi] görüntü akınca gelir"""
+    """satır: [başlangıç, bitiş, yazı]. Köşeli parantez yalnız ses ve konuşan adı içindir; geri sarılan sözler tırnakta. Donmada yazı da yarıda kesilir"""
     L = []; AD = dict(L='[Laokoon] ', P='[Priamos] ', K='[Kassandra] ', A='')
     for i, c in Z['C'].items():
         m = S[i]['metin'].split(); w = c['w']; assert len(m) == len(w), i; P = []; b = 0
@@ -25,8 +33,9 @@ def srt():
         if ad and len(X) == 2 and max(len(X[0][2])+len(ad), len(X[1][2])) <= 46: X = [[X[0][0], X[1][1], X[0][2]+'\n'+X[1][2]]]      # aynı kişinin iki kısa sözü tek satırda: adı ikisinin de üstünde kalır
         L += [[a, e, ikiye(ad+duz(x))] for a, e, x in X]
     L.sort(key=lambda q: q[0]); kapali, kay = [], 0.
-    for d, s, e in DON:                                # donma: o sıradaki yazı ekranda kalır, demir sesi donma bitince yazılır
-        x = max((q for q in L if q[0] < d+kay), key=lambda q: q[0]); x[1] = max(x[1], d+kay+s+e); kay += e; kapali.append(d); x.append('donuk'); L.append([x[1]+.06, x[1]+1.4, '[demir sesi]'])
+    for (d, s, e), kes in zip(DON, KES):               # donma: yazı sessizlikte kesik durur, [demir sesi] tam vuruşta (görüntü hâlâ donukken) yazılır, sözün kalanı görüntü akınca gelir
+        x = max((q for q in L if q[0] < d+kay), key=lambda q: q[0]); bit = d+kay+s+e; vur = ekle(next(t for t in Z['DEMIR'] if 0 <= t-d < 1.6)); son = x[1]; x[1] = vur-.06; x.append('donuk'); L.append([vur-.02, bit-.04, '[demir sesi]', 'donuk']); kay += e; kapali.append(d)
+        if kes: assert duz(x[2]).replace('\n', ' ').startswith(kes[0].replace('\n', ' ')[:-1]), x[2]; x[2] = kes[0]; L.append([bit, max(son, bit+.3), kes[1]])
     G = []                                             # yakın demirler tek satırda toplanır (açılıştaki dört vuruş)
     TEK = Z['TEKRAR']; atla = [_v0(r['demir']) for r in TEK.values()]
     for t in Z['DEMIR']:

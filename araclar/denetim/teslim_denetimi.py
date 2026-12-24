@@ -12,6 +12,7 @@ Girdi klasörde aranır; yapı videodan videoya farklı olduğu için klasöre i
     "basliklar": ["Seçilen başlık", "Yedek"],     # verilmezse yayin.md'den çıkarılır
     "kapak_yazilari": ["SÖZ ONDA"],              # verilmezse yayin.md'deki tırnaklı BÜYÜK HARF dizileri
     "srt_ek": ["“Artık kimse ata bakmı…” [demir sesi]"],  # filmde yeniden çalınan eski söz öbekleri (geri sarma, eski kayıt)
+    "srt_kesik": {"bakmı… …yordu": "bakmıyordu"},  # görüntü donunca ortasından kesilen sözcük
     "alt_bant": {"durum": "GEÇTİ", "kanit": "..."}, # projeye uyarlanmış alt_bant.js yoksa elle ölçüm
     "sapmalar": {"ikinci_cumle": "neden (uretim_plani.md'ye de yazıldı)"}
   }
@@ -236,7 +237,7 @@ def srt_oku(p):
     return obek
 
 
-def srt_denetimi(r, srt, satir, zamanli, video_sure, ek=()):
+def srt_denetimi(r, srt, satir, zamanli, video_sure, ek=(), kesik=None):
     if not srt:
         return r.ekle("srt", "ATLANDI", "SRT yok")
     O = srt_oku(srt)
@@ -266,6 +267,15 @@ def srt_denetimi(r, srt, satir, zamanli, video_sure, ek=()):
         return
     # denetim.json 'srt_ek': filmde yeniden çalınan eski sözler (geri sarma, eski kayıt) senaryonun ikinci kez okunması sayılmaz
     O = [o for o in O if o['metin'] not in set(ek)]
+    # donmanın yarıda kestiği söz ("…bakmı…" [demir sesi] "…yordu.") tek öbek sayılır; ortasından bölünen sözcük denetim.json 'srt_kesik'te: {"bakmı… …yordu": "bakmıyordu"}
+    B = []
+    for o in O:
+        son = next((q for q in reversed(B) if norm(q["metin"])), None)
+        if son and o["metin"].startswith("…") and son["metin"].endswith("…"):
+            son["metin"] += " " + o["metin"]; son["e"] = o["e"]
+            for x, y in (kesik or {}).items(): son["metin"] = son["metin"].replace(x, y)
+        else: B.append(dict(o))
+    O = B
     srt_m, alt_m = norm(" ".join(o["metin"] for o in O)), norm(" ".join(x["alt"] for x in satir))
     if srt_m == alt_m:
         r.ekle("srt_metin", "GEÇTİ", "SRT metni senaryo 'alt' ile birebir")
@@ -445,7 +455,7 @@ def main():
         vid = max(mp4, key=os.path.getsize) if mp4 else None
     sure = video_denetimi(r, vid)
     srt = yol(k, ayar["srt"]) if ayar.get("srt") else next(iter(bul(k, "*.srt") + bul(k, "*/*.srt")), None)
-    srt_denetimi(r, srt, satir, zamanli, sure, ayar.get("srt_ek") or ())
+    srt_denetimi(r, srt, satir, zamanli, sure, ayar.get("srt_ek") or (), ayar.get("srt_kesik"))
     konusmasiz_ses(r, vid, srt)
     kap = [yol(k, p) for p in ayar["kapaklar"]] if ayar.get("kapaklar") else bul(k, "kapak/kapak_*.jpg")
     kapak_denetimi(r, kap)
