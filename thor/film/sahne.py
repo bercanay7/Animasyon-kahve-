@@ -38,7 +38,9 @@ def sprite(ad, boy, kirp=False, bas=0.):
             for d in (-1, 1): X = x+d*9*s; q = np.round(np.float32([(X-7.5*s, y-1*s), (X, y-6.5*s), (X+7.5*s, y-1*s), (X+6*s, y+3*s), (X-6*s, y+3*s)])*16).astype(np.int32); cv2.fillPoly(i, [q], (*[int(v) for v in np.median(i[int(y+5*s):int(y+9*s), int(X-3*s):int(X+3*s)].reshape(-1, 4), 0)[:3]], 255), cv2.LINE_8, 4); cv2.polylines(i, [np.round(np.float32([(X-6*s, y), (X, y+2*s), (X+6*s, y)])*16).astype(np.int32)], False, (26, 32, 53, 255), max(2, int(1.6*s)), cv2.LINE_8, 4)
         if abs(bas) > .004 and g:
             h, w = i.shape[:2]; x, y, s = g; r = 34*s; ny = y+26*s; Y, X = np.mgrid[0:h, 0:w].astype(f32); dx, dy = X-x, Y-ny; m = np.clip(1.5-np.sqrt((dx/r)**2+((dy+30*s)/(r*1.35))**2), 0, 1); m = m*m*(3-2*m); q = -bas*m; c, n = np.cos(q), np.sin(q); i = cv2.remap(i, (x+dx*c-dy*n).astype(f32), (ny+dx*n+dy*c).astype(f32), cv2.INTER_LINEAR, borderValue=(0, 0, 0, 0))
-        _C[k] = cv2.resize(i, (max(2, int(i.shape[1]*b/i.shape[0])), b), interpolation=cv2.INTER_AREA)
+        w_ = max(2, int(i.shape[1]*b/i.shape[0])); z_ = b/i.shape[0]
+        if z_ > 1.15: q = cv2.resize(i, (w_, b), interpolation=cv2.INTER_CUBIC); c3 = q[..., :3].astype(f32); g3 = cv2.GaussianBlur(c3, (0, 0), 1.5*z_); c3 = np.clip(c3+1.25*(c3-g3), 0, 255); q[..., :3] = cv2.medianBlur(c3.astype(np.uint8), 5); _C[k] = q          # büyütülen figür yanındaki çizim kadar keskin dursun
+        else: _C[k] = cv2.resize(i, (w_, b), interpolation=cv2.INTER_AREA)
     return _C[k]
 def oyuncu(a, ad, x, y, boy, rot=0., ayna=False, egik=0., kirp=False, bas=0., sy=1., ton=None, maske=None):
     """(x, y): ayak ortası (1920 birimi); boy: ekran boyu; egik: yana kayma; ton: (renk, oran)"""
@@ -121,7 +123,17 @@ def vurus(t, n, yon=-1, X=None, tk=-90, once=.42):
     X = GX if X is None else X; k = ss(sg(t, n-once, n-.16)); s = sg(t, n-.15, n+.02)**1.6; g = ss(sg(t, n+.30, n+.75)); q = -yon
     D0, D1, D2 = np.array([X+yon*300, 640+tk*.3]), np.array([X+q*170, GY+tk-250]), np.array([X+yon*400, 520+tk*.4]); a = 20.*(1-k)+155*k+135*s
     el_ = D0*(1-k)+D1*k; el_ = el_*(1-s)+D2*s+np.array([0, -190*math.sin(math.pi*s)]); el_ = el_*(1-g)+D0*g; a = a*(1-g)+380*g if s >= 1 else a; return el_, a*q
-def cekicli(F, el_, a, w=300, isik=1.05): h = w*CEK.shape[0]/CEK.shape[1]*.93; r = math.radians(a); return metal.koy(F, CEK, el_[0]+h*math.sin(r), el_[1]+h*math.cos(r), w, rot=a, golge=(14, 26, 18, .6), isik=isik)
+def cekicli(F, el_, a, w=300, isik=1.05, yon=1):
+    """sap elin içinde: parmaklar metalin önünde kalır"""
+    h = w*CEK.shape[0]/CEK.shape[1]*.70; r = math.radians(a); F0 = F; F = metal.koy(F, CEK, el_[0]+h*math.sin(r), el_[1]+h*math.cos(r), w, rot=a, golge=(14, 26, 18, .6), isik=isik); m = np.zeros((1080, 1920), np.uint8); cv2.fillPoly(m, [np.int32([(el_[0]+x*yon*.98, el_[1]+y*.98) for x, y in ((-50, -34), (10, -57), (62, -34), (69, 22), (21, 55), (-50, 38))])], 1); return np.where(m[..., None] > 0, F0, F)
+def pusul(m, n=38, tohum=5):
+    """maskenin alt ucunu iplik iplik kısaltır: kesik kenar yerine sökülmüş etek"""
+    ys = np.where(m.any(1))[0]; m = m.copy(); g = np.random.default_rng(tohum)
+    if len(ys) < 2: return m
+    for i, r in enumerate(range(ys.max()-n, ys.max()+1)):
+        xs = np.where(m[r])[0]
+        if len(xs): w = xs.max()-xs.min(); k = i/n; a = int(xs.min()+w*(.30*k**2+.16*k*g.random())); b = int(xs.max()-w*(.30*k**2+.16*k*g.random())); m[r, :a] = 0; m[r, b:] = 0
+    return m
 def yay_izi(T, t, n, yon, X, w=300, tk=-90):
     """savuruşun ardında kalan iplikler (saydam kopya yerine)"""
     L = []

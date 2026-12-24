@@ -16,10 +16,10 @@ def meclis():
         LK = cv2.imread(V+'/kadro/loki.png', -1); bas_ = lambda c, x, y: (cv2.fillPoly(c, [np.array([(x-34, y-30), (x-40, y-62), (x-18, y-48), (x, y-70), (x+18, y-48), (x+40, y-62), (x+34, y-30)], np.int32)], ALT, cv2.LINE_8), cv2.polylines(c, [np.array([(x-34, y-30), (x-40, y-62), (x-18, y-48), (x, y-70), (x+18, y-48), (x+40, y-62), (x+34, y-30)], np.int32)], True, KAH, 2, cv2.LINE_8))
         for X0, X1, x, ton, sac, sk in ((262, 456, 359, 96, R('B9B4A6'), R('CFCABB')), (632, 828, 730, 62, R('3B2A22'), R('5A3A28'))):      # erkek tanrılar: örtüdeki şalvarlı ve ceketli adamın gövdesi, kendi bölmesinde
             cv2.rectangle(a, (X0, 0), (X1, 610), R('2F5250') if ton == 62 else R('7A2A22'), -1); [cv2.fillPoly(a, [np.array([(qx+15*(j % 2)+dx, 30+j*46+dy) for dx, dy in ((0, -7), (5, 0), (0, 7), (-5, 0))], np.int32)], R('4E7A76') if ton == 62 else R('B0604A'), cv2.LINE_8) for j in range(13) for qx in range(X0+16, X1-8, 34)]; [(cv2.rectangle(a, (qx, 0), (qx+9, 610), KREM, -1), cv2.rectangle(a, (qx, 0), (qx+9, 610), KAH, 2)) for qx in (X0, X1-9)]
-            i = LK.copy(); h = cv2.cvtColor(i[..., :3], cv2.COLOR_BGR2HSV); h[..., 0] = np.where((h[..., 0] < 22) | (h[..., 0] > 165), (h[..., 0].astype(int)+ton) % 180, h[..., 0]).astype(np.uint8); h[..., 1] = (h[..., 1]*(.40 if ton == 62 else .50)).astype(np.uint8); h[..., 2] = (h[..., 2]*(.86 if ton == 62 else .92)).astype(np.uint8); i[..., :3] = cv2.cvtColor(h, cv2.COLOR_HSV2BGR); el_ = LK[..., 1] > 118; k = 575/i.shape[0]; q = cv2.resize(i, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); hh, ww = q.shape[:2]; y0, x0 = 612-hh, x-int(ww*.56); al = q[..., 3] > 127; al[:int(hh*.185)] = False; r = a[y0:y0+hh, x0:x0+ww]; r[al[:r.shape[0]]] = q[..., :3][al][:].astype(f32)/255
+            i = LK.copy(); h = cv2.cvtColor(i[..., :3], cv2.COLOR_BGR2HSV); h[..., 0] = np.where((h[..., 0] < 22) | (h[..., 0] > 165), (h[..., 0].astype(int)+ton) % 180, h[..., 0]).astype(np.uint8); h[..., 1] = (h[..., 1]*(.40 if ton == 62 else .50)).astype(np.uint8); h[..., 2] = (h[..., 2]*(.86 if ton == 62 else .92)).astype(np.uint8); i[..., :3] = cv2.cvtColor(h, cv2.COLOR_HSV2BGR); [i.__setitem__((slice(q0, q1), slice(r0, r1)), LK[q0:q1, r0:r1]) for q0, q1, r0, r1 in ((262, 312, 0, 27), (218, 250, 176, 216))]; k = 575/i.shape[0]; q = cv2.resize(i, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); hh, ww = q.shape[:2]; y0, x0 = 612-hh, x-int(ww*.56); al = q[..., 3] > 127; al[:int(hh*.185)] = False; r = a[y0:y0+hh, x0:x0+ww]; r[al[:r.shape[0]]] = q[..., :3][al][:].astype(f32)/255
             _yuz(a, x, 96, 1.06, sac, sk); bas_(a, x, 96)
         for x, y, s, sac, sk in ((143, 120, 1., R('8A4526'), None), (521, 121, 1., ALT, None), (913, 122, 1., R('A8401C'), None), (1078, 178, .92, R('5A3A28'), None)): _yuz(a, x, y, s, sac, sk)
-        _ME.append(a); _ME.append(np.hstack([a[:, :1010], a[:, 990::-1]]))
+        _ME.append(a); _ME.append(np.hstack([a[:, :1010], a[:, 990::-1]])); _yuz(_ME[1], 1010+990-913, 122, 1., R('5A3A28'), None)
     return _ME
 def pano(x, uzun=0, y=18): L = meclis()[uzun]; x = int(np.clip(x, 0, L.shape[1]-960)); return L[y:y+540, x:x+960].copy()
 def D1(t, a, b):
@@ -45,7 +45,7 @@ def D3(t, a, b):
     ustune(T.a, lambda T: (gelinlik(T, X, (Y if t < e else 440+20*w), .86-.12*u, .5*math.sin(u*math.pi*4)*(1-u)+(.0 if t < e else .06*w), 3*math.sin(t*6)*(t < e)), [(T.yer(430+s*92, 446+20*w, .46), G.pence(T, 0, 0, 1.), T.yer()) for s in (1, -1)] if t > e else None)); return kumasa(T.a, 1, zoom=(1.03, 960, 540), yas=.5)
 def D4(t, a, b):
     """iki dev yumruğu burnunun dibinde durur, kılı kıpırdamaz; gelinlik görününce büzülür"""
-    k = S('D04', 'bundan'); n = ss(sg(t, k-.35, k+.35)); T = Tuval(R('2F4A40')); nis(T, R('46604F'), KREM, pen=False); G.thor(T, 960, 600+40*n, .84-.05*n, giysi='er', kas=.8*(1-n), goz=1+.55*n, bak=.8*n, baky=-.3*n, agiz=.18*n, daginik=.35*n)
+    k = S('D04', 'bundan'); n = ss(sg(t, k-.35, k+.35)); T = Tuval(R('2F4A40')); nis(T, R('46604F'), KREM, pen=False); G.thor(T, 960+7*n*math.sin(t*41), 600+70*n, .84-.09*n, giysi='er', kas=.8-1.75*n, goz=1+.75*n, bak=.8*n, baky=-.3*n, agiz=.34*n*(1+.3*math.sin(t*33)), daginik=.6*n)
     def on(T):
         for s, t0 in ((1, a+.15), (-1, a+.62)):
             v = gir(t, t0, .28); g = ss(sg(t, k-.4, k)); X = 960+s*(1500-1130*v+900*g)+s*10*yay(t, t0+.28, 5, 6)
@@ -63,7 +63,7 @@ def D5(t, a, b):
     return kumasa(T.a, 2, zoom=(1.+.05*sg(t, a, b), 960, 560))
 def D6(t, a, b):
     """şiirin o kıtası: argan"""
-    T = Tuval(R('5A3324')); u = sg(t, a+.3, b-1.2); y = _sayfa(T, ['Þá kvað þat Þórr,', 'þrúðugr áss:', '"Mik munu æsir', 'argan kalla,', 'ef ek bindask læt', 'brúðar líni."'], u, ('argan',)); _kalem(T, y, t, float(u < 1)); return kumasa(T.a, 1, zoom=(1.02+.07*sg(t, a, b), 700, 520))
+    T = Tuval(R('5A3324')); z_ = S('D06', 'sözü')-.25; u = sg(t, a+.3, z_-.2); y = _sayfa(T, ['Þá kvað þat Þórr,', 'þrúðugr áss:', '"Mik munu æsir', 'argan kalla,', 'ef ek bindask læt', 'brúðar líni."'], u, ('argan',)); w = ss(sg(t, z_-.2, z_+.35)); w < 1 and _kalem(T, (y[0]+1100*w, y[1]+700*w), t, float(u < 1)); return kumasa(T.a, 1, zoom=(1.02+.07*sg(t, a, b)+1.25*w, 700-370*w, 520-60*w))
 def adam(T, x, y, sc, r1, r2, yon=1, kol=None, etek=False, agiz=0., kizgin=0., balta=0., isaret=False):
     """yasa sahnesinin İzlandalısı: örtü dilinde yandan küçük adam"""
     T.yer(x, y, sc, 0, yon)
@@ -101,19 +101,22 @@ def D10(t, a, b):
     """sus: işaret parmağı dudağın üstünde; sonra bu salonda devler oturur"""
     k = S('D10', 'yakında'); e = S('D10', 'oturur')
     if t < S('D10', 'çekicini')-.12:
-        T = Tuval(R('2F5250')); nis(T, R('46706A'), KREM, pen=False); oyuncu(T.a, 'loki', 960, 2900, 2700, bas=.03*math.sin(t*3)); g = ss(sg(t, a, a+.25)); hy = 742+300*(1-g)
-        ustune(T.a, lambda T: (G.uzuv(T, [(1560, 1240), (1400, 960), (1140, hy+90)], 190, R('B0501C'), 11, R('8A3A16')), T.dolu([(1020, hy-150), (1044, hy-178), (1070, hy-150), (1086, hy+20), (1024, hy+30)], G.TEN, KAH, 10), T.cizgi([(1030, hy-142), (1058, hy-142)], KIR, 5), T.dolu([(1016, hy+6), (1130, hy-22), (1190, hy+26), (1186, hy+110), (1100, hy+140), (1018, hy+96)], G.TEN, KAH, 11), [T.cizgi([(1022, hy+34+j*30), (1092, hy+24+j*30)], KIR, 6) for j in range(3)], T.dolu([(1130, hy+96), (1196, hy+60), (1236, hy+130), (1160, hy+170)], KREM, KAH, 9))); return kumasa(T.a, 2, zoom=(1.08, 960, 430))
+        T = Tuval(R('2F5250')); nis(T, R('46706A'), KREM, pen=False); oyuncu(T.a, 'loki', 960, 2900, 2700, bas=.03*math.sin(t*3)); g = ss(sg(t, a, a+.25)); hy = 792+300*(1-g); T = T
+        ustune(T.a, lambda T: (G.uzuv(T, [(1560, 1240), (1400, 960), (1140, hy+90)], 190, R('B0501C'), 11, R('8A3A16')), T.dolu([(1062, hy-150), (1086, hy-178), (1112, hy-150), (1118, hy+20), (1052, hy+30)], G.TEN, KAH, 10), T.cizgi([(1072, hy-142), (1100, hy-142)], KIR, 5), T.dolu([(1016, hy+6), (1130, hy-22), (1190, hy+26), (1186, hy+110), (1100, hy+140), (1018, hy+96)], G.TEN, KAH, 11), [T.cizgi([(1022, hy+34+j*30), (1092, hy+24+j*30)], KIR, 6) for j in range(3)], T.dolu([(1130, hy+96), (1196, hy+60), (1236, hy+130), (1160, hy+170)], KREM, KAH, 9))); return kumasa(T.a, 2, zoom=(1.08, 960, 430))
     A_ = pano(230); L = [(250, 0), (590, 1), (1000, 2), (1370, 3), (1690, 0)]; T = Tuval(); T.a = A_
     for i, (x, j) in enumerate(L):
         t0 = k-.15+i*.27; z = sg(t, t0, t0+.35)
         if z > 0: T2 = Tuval(); T2.a = T.a.copy(); T2.dolu([(x-250, 0), (x+250, 0), (x+250, 1080), (x-250, 1080)], R('5A2A24'), None); dev(T2, x, 1130, .74+.05*(i % 2), renk=(R('4F6158'), R('66604A'), R('5C6B52'), R('55606B'))[j], goz=1., bak=.7*math.sin(t*2+i), kol=0, sal=.02*math.sin(t*2+i), sac_=(0, 2, 1, 3, 0)[i]); yy = int(540*(1-ss(z))); xa, xb = max(0, x//2-126), min(960, x//2+126); T.a[yy:, xa:xb] = T2.a[yy:, xa:xb]
     return kumasa(T.a, 1, zoom=(1.03+.05*sg(t, a, b), 960, 560), yas=.6, isik=1-.12*sg(t, k, e+.3))
 def D11(t, a, b):
-    """evet yok; sonraki satırda örtü ve taç iner"""
-    k = S('D11', 'bir'); g = S('D11', 'giydiriyorlar'); n = g+.28; v = ss(sg(t, g-.25, g+.12)); c = sg(t, n-.22, n); T = 0
-    A_, o, tc = yakin(.45*(1-v)+.5, 0., 0., giysi='er' if t < g-.05 else 'gelin', duv=v if v > 0 else 0, renk=R('A9833F'), sc=.86, Y=610+10*max(0, yay(t, n, 3, 7)), agiz=-.0, bak=.8*math.sin(sg(t, a+.2, a+1.9)*math.pi*2)*(t < k), baky=0, kirp=float(abs(t-a-1.4) < .06 or abs(t-n-.35) < .08 or abs(t-n-.62) < .06), kolye=0.); m = []
-    if c > 0: m = [tac(tc, -900*(1-c*c)+20*max(0, yay(t, n, 4, 7)), 2.4*yay(t, n, 3, 6))]
-    return kumasa(A_, 2, o, met_=m, zoom=(1.+.05*sg(t, a, b), 960, 560))
+    """evet yok; sonraki satırda iki kol gelinliği göğsüne yapıştırır (taç E2'ye saklanır)"""
+    k = S('D11', 'bir'); g = S('D11', 'giydiriyorlar'); n = g+.10; v = gir(t, g-.18, .28); q = float(t > n)*math.exp(-(t-n)*1.6) if t > n else 0.; sal = 12*max(0, yay(t, n, 4, 7)); Yb = 1290-440*v+sal
+    def on(T):
+        if v <= 0: return
+        gelinlik(T, 960, Yb, 1.62, 0., 1.6*yay(t, n, 3, 5), .2)
+        for s in (1, -1): G.uzuv(T, [(960+s*1050, Yb+230), (960+s*640, Yb+150), (960+s*250, Yb+60)], 170, YES if s > 0 else SOM, 11, KREM); T.yer(960+s*206, Yb+40, 1.55, 0, -s); G.pence(T, 0, 0, 1.); T.yer()
+    A_, o, tc = yakin(.55, 0., 0., giysi='er', duv=0, renk=R('A9833F'), sc=.86, Y=560+sal, goz=1.+.55*q, daginik=.55*q, on=on, bak=.8*math.sin(sg(t, a+.2, a+1.9)*math.pi*2)*(t < k), baky=.9*sg(t, n+.25, n+.45), kirp=float(abs(t-a-1.4) < .06 or abs(t-n-.62) < .06 or abs(t-n-.95) < .06))
+    return kumasa(A_, 2, o, zoom=(1.+.05*sg(t, a, b), 960, 560))
 # ---------- E: giydirme ----------
 def E1(t, a, b):
     """gelinlik aşağıdan yukarı dokunur; iki el etek ucunu yukarı çeker"""

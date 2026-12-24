@@ -9,3 +9,5 @@
 - **Simge:** göğüste parlayan kalp + önden, başı örtülü figür Kutsal Kalp okunuyor. Kalp yerine kumaşı içeriden iten vuruş kullanıldı.
 - **Disk:** 1,6 GB boşlukla başlandı, render sırasında doldu ve dört plan yarıda kaldı. Filme başlarken en az 10 GB boş yer ayrılır; biten filmin render parçaları teslimden sonra silinir.
 - **ElevenLabs v4 şu an yarı fiyat** (karakter başına 0,5 kredi). İlk tur 3.659 karakter x 2 çekim = 3.764 kredi; metin değişince ikinci tur 1.589, toplam 5.353. Aynı anda üçten çok üretim sıraya giriyor, son çekim beş dakika bekledi.
+- **Örtüdeki kılık bizde başka okunabilir.** Keten başörtülü yaşlı kadın telefondaki kör izleyicide Anadolu ninesi oldu. Tarihî kıyafet doğru olsa da Türk izleyicinin gözüyle bir kez bakılır.
+- **Metal ele otursun diye** çekicin sapı elin altından geçirilip parmaklar üstüne geri konuyor (`cekicli`); yalnız üst üste koymak "yapıştırılmış" duruyordu.

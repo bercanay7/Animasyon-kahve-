@@ -53,7 +53,7 @@ def A5(t, a, b):
 def A6(t, a, b):
     n = S('A06', 'katliamla')+.12; A_, o, tc = salon(t, kas=1., kor=1., ac=.8, yuz='sakin' if t < n else 'korku', kork=t > n, eg=(.05*math.sin(t*2) if t < n else -.12, .05*math.sin(t*1.4), 0), tk=0 if t < n else 8*yay(t, n, 4, 6)); u = sg(t, n+.35, n+2.0); coz = None
     T = Tuval(YOK); G.thor(T, GX, GY, GS, kas=1., kor=1.); m = ~bosmu(T.a); m |= o[1] > .3; [cv2.fillPoly(mm := m.astype(np.uint8), [np.array([(int((GX+s*300)/2), 305), (int((GX+s*395)/2), 320), (int((GX+s*430)/2), 420), (int((GX+s*190)/2), 420), (int((GX+s*190)/2), 300)])], 1) is None or m.__ior__(mm > 0) for s in (1, -1)]
-    if u > 0: Yy, Xx = np.mgrid[0:540, 0:960].astype(f32); d = np.sqrt((Xx-GX/2)**2+((Yy-400)*1.25)**2); g = cv2.GaussianBlur(np.random.default_rng(3).random((540, 960), f32), (0, 0), 14); g = (g-g.min())/(g.max()-g.min()); coz = np.clip((u*1500-d-g*260)/170, 0, 1).astype(f32); coz[m] = 0; coz[430:] = np.maximum(coz[430:], np.clip(u*3-1.2, 0, 1)); o[1][coz > .8] = 0
+    if u > 0: Yy, Xx = np.mgrid[0:540, 0:960].astype(f32); m = pusul(m, 30); d = np.sqrt((Xx-GX/2)**2+((Yy-400)*1.25)**2); g = cv2.GaussianBlur(np.random.default_rng(3).random((540, 960), f32), (0, 0), 14); g = (g-g.min())/(g.max()-g.min()); coz = np.clip((u*1500-d-g*260)/170, 0, 1).astype(f32); coz[m] = 0; coz[430:] = np.maximum(coz[430:], np.clip(u*3-1.2, 0, 1)); o[1][coz > .8] = 0
     c = sg(t, n-.16, n); F = kumasa(A_, 1, o, coz=coz, met_=[tac(tc)]); F = dalga(F, GX, 760, t, n)
     if c > 0: F = metal.koy(F, CEK, GX+7*yay(t, n, 9, 9), 1046-1000*(1-c*c), 390, golge=(10, 26, 22, .7*c), isik=1.)
     if t > n: F = F*(1+.7*math.exp(-(t-n)*9))
@@ -85,11 +85,11 @@ def B2(t, a, b):
 def B3(t, a, b):
     """Loki'nin kulağına"""
     k = S('B03', 'yerde'); c = S('B03', 'çekicim')
-    if t > c-.12: T = Tuval(GECE); nis(T, R('3A4F6E'), KREM, pen=False); oyuncu(T.a, 'loki', 960, 3050, 2800, bas=-.05+.05*ss(sg(t, c+.5, c+.8)), kirp=float(abs(t-c-.75) < .07 or abs(t-c-.98) < .07)); return kumasa(T.a, 2, zoom=(1.02+.10*sg(t, c, b), 960, 400))
+    if t > A('B03', 1)-.12: T = Tuval(GECE); nis(T, R('3A4F6E'), KREM, pen=False); oyuncu(T.a, 'loki', 960, 3050, 2800, bas=-.05, kirp=float(abs(t-A('B03', 1)-.12) < .06 or abs(t-A('B03', 1)-.34) < .06)); return kumasa(T.a, 2, zoom=(1.02+.10*sg(t, c, b), 960, 400))
     T = Tuval(GECE); nis(T, R('3A4F6E'), KREM, pen=False); T.dolu([(1290, 60), (1700, 60), (1700, 420), (1290, 420)], KAH, KAH, 10); T.icine([(1310, 80), (1680, 80), (1680, 400), (1310, 400)], lambda T: (T.dolu([(1310, 80), (1680, 80), (1680, 400), (1310, 400)], R('3F5C86'), None), [T.cizgi([(x, 80), (x+320, 400)], KREM, 6) or T.cizgi([(x+320, 80), (x, 400)], KREM, 6) for x in range(1000, 1700, 64)])); T.dolu([(0, 900), (1920, 890), (1920, 1080), (0, 1080)], R('4A2B20'), KAH, 10)
     e = ss(sg(t, k-.5, k+.1)); ko = (k < t < b-.3)*(.5+.5*math.sin(t*15))*.28; gel = gir(t, a, .7); G.thor(T, 640+90*e, 560, .80, giysi='er', kas=.55+.3*sg(t, c, c+.3), bak=.9 if t < c or t > c+1. else 0., daginik=.75, agiz=ko, kirp=kirpma(t)); A_ = T.a
     oyuncu(A_, 'loki', 1440-60*e+700*(1-gel), 2010, 1720, bas=-.12*e+.05*math.sin(t*1.7), kirp=kirpma(t+.8, c+.55)); Yy, Xx = np.mgrid[0:540, 0:960].astype(f32); v = np.clip(1.25-np.sqrt(((Xx-500)/560)**2+((Yy-250)/360)**2), 0, 1)
-    F = kumasa(A_, 2, zoom=(1.02+.07*sg(t, a, b), 1000, 460)); V_ = cv2.resize(v, (1920, 1080))[..., None]; return F*(1-e*.55*(1-V_))
+    F = kumasa(A_, 2, zoom=(1.02+.05*sg(t, a, c)+.34*ss(sg(t, c-.35, c+.15)), 860, 420)); V_ = cv2.resize(v, (1920, 1080))[..., None]; return F*(1-e*.55*(1-V_))
 def KAPI(T, x=0):
     """tanrıların kapısı: mazgallı sur, düz tahta kapı"""
     T.dolu([(x-60, 250), (x+520, 250), (x+520, 1000), (x-60, 1000)], KREM, KAH, 11); [T.dolu([(x-60+i*118, 180), (x-60+i*118+66, 180), (x-60+i*118+66, 254), (x-60+i*118, 254)], KREM, KAH, 9) for i in range(5)]
@@ -141,7 +141,7 @@ def B8(t, a, b):
                 T.dolu([(0, y), (1920, y), (1920, y+H), (0, y+H)], R(p), None); T.disli((0, y+2), (1920, y+2), R(q), 70, 64, 1); T.cizgi([(0, y), (1920, y)], KAH, 9)
                 for j in range(12): X = 80+j*160+60*(i % 2); T.dolu([(X, y+170-22), (X+30, y+170), (X, y+170+22), (X-30, y+170)], R(q), None)
                 for j in range(i+1): T.dolu([(110+j*46, y+92), (134+j*46, y+92), (134+j*46, y+146), (110+j*46, y+146)], KREM, KAH, 6)
-        y = 420+8*H-kay; T.dolu([(0, y), (1920, y), (1920, 3000), (0, 3000)], R('120F14'), KAH, 9); F = kumasa(T.a, 1); return metal.koy(F, CEK, 960, y+560, 470, golge=(0, 30, 34, .8), isik=.35+.75*ss(sg(t, y1-1.0, y1-.4))) if y < 1080 else F
+        y = 420+8*H-kay; T.dolu([(0, y), (1920, y), (1920, 3000), (0, 3000)], R('120F14'), KAH, 9); F = kumasa(T.a, 1); return metal.koy(F, CEK, 960, y+430, 470, golge=(0, 30, 34, .8), isik=.35+.75*ss(sg(t, y1-1.0, y1-.4))) if y < 1080 else F
     k = S('B08', "freyja'yı")
     def on(T):
         z = gir(t, k-.05, .4)
@@ -165,7 +165,9 @@ def C1(t, a, b):
 def C2(t, a, b):
     """gelinliği burnuna uzatır"""
     d = gir(t, a+.05, .45); T = Tuval(KIR); nis(T, CIV, KREM); G.thor(T, 560, 540, .80, giysi='er', kas=.75, bak=.9, agiz=.30*(.5+.5*math.sin(t*15))*(t < b-.35), kirp=kirpma(t)); oyuncu(T.a, 'freyja', 1610, 2260, 1960, kirp=kirpma(t+.6), bas=-.05-.05*d)
-    def on(T): y = 380+700*(1-d)+6*math.sin(t*3); G.uzuv(T, [(430, 1130), (800, 760), (980, y+30)], 150, KIR2, 10, R('7A3A2C')); G.uzuv(T, [(700, 1180), (1000, 900), (1170, y+40)], 130, KIR2, 10, R('7A3A2C')); gelinlik(T, 1085, y, .92, .03*math.sin(t*2.2), math.sin(t*2.2)); [(T.yer(1085+s*112, y+10, 1.05), G.pence(T, 0, 0, 1.), T.yer()) for s in (1, -1)]
+    def on(T):
+        for i in range(11): v = (i-5)/5; T.dolu([(1622+v*148, 2260-1960*.67-94*v*v-30), (1622+v*148+22, 2260-1960*.67-94*v*v), (1622+v*148, 2260-1960*.67-94*v*v+30), (1622+v*148-22, 2260-1960*.67-94*v*v)], ALT if i % 2 else KREM, KAH, 7)
+        y = 380+700*(1-d)+6*math.sin(t*3); G.uzuv(T, [(430, 1130), (800, 760), (980, y+30)], 150, KIR2, 10, R('7A3A2C')); G.uzuv(T, [(700, 1180), (1000, 900), (1170, y+40)], 130, KIR2, 10, R('7A3A2C')); gelinlik(T, 1085, y, .92, .03*math.sin(t*2.2), math.sin(t*2.2)); [(T.yer(1085+s*112, y+10, 1.05), G.pence(T, 0, 0, 1.), T.yer()) for s in (1, -1)]
     ustune(T.a, on); return kumasa(T.a, 2, zoom=(1.+.05*sg(t, a, b), 1000, 560))
 def C3(t, a, b):
     """bedel el değiştirir: çekiç boşluğu Thor'da, gelinlik Freyja'da"""
@@ -175,8 +177,10 @@ def C4(t, a, b):
     """soluk: salon sarsılır, kolye dağılır"""
     s1 = S('C04', 'soludu')-.05; s2 = S('C04', 'sarsıldı')-.1; kp = S('C04', 'koptu')-.05; T = Tuval(); freyjaev(T); A_ = T.a; ic = ss(sg(t, a, s1)); sis = 1+.05*ic*(t < s1)+.08*yay(t, s1, 2, 3); q = sg(t, s1, s1+.3)*(1-sg(t, b-.6, b)); tt = 14*q*math.sin(t*47)
     if q > 0: X = np.arange(960)[None].repeat(540, 0).astype(f32); Y = np.arange(540)[:, None].repeat(960, 1).astype(f32); A_ = cv2.remap(A_, X+np.sin(Y/38+t*31)*9*q, Y+np.sin(X/52+t*27)*7*q, cv2.INTER_NEAREST, borderMode=cv2.BORDER_REFLECT)
-    oyuncu(A_, 'freyja', 960+tt, 2560, 2300*sis, kirp=kirpma(t), bas=.04*math.sin(t*33)*q+.05*ic*(t < s1)); N = 13; cx, cy = 985+tt, 1010
+    sX = lambda x: 960+tt+(x-960)*sis; sY = lambda y: 3110+(y-3110)*sis; K_ = Tuval(); K_.a = A_; K_.dolu([(sX(720), sY(640)), (sX(610), sY(690)), (sX(540), sY(800)), (sX(500), 1110), (sX(800), 1110)], R('41666F'), KAH, 12); A_ = K_.a; Xx = np.arange(960)[None].repeat(540, 0)*2; Yy = np.arange(540)[:, None].repeat(960, 1)*2      # kaldırdığı el burada selam gibi okunuyordu: kol kesilir, omuz çizilir
+    oyuncu(A_, 'freyja', 960+tt, 3110, 3150*sis, kirp=kirpma(t), bas=.04*math.sin(t*33)*q+.05*ic*(t < s1), maske=~((Xx < sX(648)) & (Yy > sY(560)))); N = 13; cx, cy = 995+tt, 1000
     def on(T):
+        for s in (1, -1): T.dolu([(sX(936+s*22), sY(436)), (sX(936+s*30), sY(404)), (sX(936+s*128), sY(362)), (sX(936+s*132), sY(388))], R('9A6426'), KAH, 7)
         for i in range(N):
             v = (i-(N-1)/2)/((N-1)/2); x0, y0 = cx+v*235, cy-150*v*v-20
             if t > kp: g = np.random.default_rng(i); w = t-kp; x0 += w*(v*760+g.uniform(-160, 160)); y0 += -w*g.uniform(500, 1150)+1500*w*w; r_ = 1+w*.9
