@@ -301,7 +301,7 @@ def egim(x, us, a=110., b=2600., fs=SR):
 def kayit(ad, us=0., alt=0.):
     """hazır efekt ya da eski kayıt, tek kanal, tepe 1"""
     import glob
-    p = [q for q in (f'{EFK}/{ad}.wav', f'{EFK}/{ad}.mp3', f'{ESKI}/{ad}.mp3') if os.path.exists(q)]; x = oku(p[0]); x = egim(x, us) if us else x; x = yuk(x, alt) if alt else x; return x/np.abs(x).max()
+    p = [q for q in (f'{EFK}/{ad}.wav', f'{EFK}/{ad}.mp3', f'{ESKI}/{ad}.mp3', f'{KOK}/../../cumhuriyet/audio/sfx/{ad}.wav') if os.path.exists(q)]; x = oku(p[0]); x = egim(x, us) if us else x; x = yuk(x, alt) if alt else x; return x/np.abs(x).max()
 def araba(sn, r=None, hiz=1., dur=None, takir=-10., gic=-3.):
     """tahta tekerlekli ağır araba: yuvarlanan ağırlık (kanalın kaya kaydı) + kapı kaydından dingil gıcırtısı + seyrek takırtı. dur: durma anı (sn; aniden)"""
     r = r or np.random.default_rng(0); n = int(sn*SR); t = np.arange(n)/SR; z = kayit('rock_roll', .45, 60.); z = z[int(.1*SR):int(5.2*SR)]; k = int(.25*SR); w = kos(k); u = z.copy(); u[:k] = z[:k]*w+z[-k:]*w[::-1]; u = u[:-k]; d = hizla(dongu(u, int(n*hiz)+9, r), hiz)[:n]; d = np.pad(d, (0, n-len(d))); d *= db(REF-gur(d)); d += kapi_gicir(sn, r, (.7, 1.5), (.0, .5))*db(gic); T = r.uniform(.1, .5)

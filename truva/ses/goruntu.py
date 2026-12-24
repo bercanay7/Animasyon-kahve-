@@ -3,26 +3,34 @@
   python3 goruntu.py         görüntüdeki her sarsıntının (O.sars) karşısında anlar.json'da bir ses anı var mı, ne kadar kaçık
   python3 goruntu.py ses     aynı denetim dalgada: bitmiş mikste (fon.wav) o anda gerçekten duyulur bir vuruş var mı
 Yalnız modül düzeyindeki atamalar ve küçük yardımcı işlevler (sira, sirala, dz) çalıştırılır; resim yüklenmez, dosya yazılmaz."""
-import ast, os, sys, json, math, functools, glob
+import ast, os, sys, json, math, functools, glob, types
 import numpy as np
 KOK = os.path.dirname(os.path.abspath(__file__)); FILM = f'{KOK}/../film'
 if FILM not in sys.path: sys.path.insert(0, FILM)
 import zaman as Z
 YOK = object(); YEDEK = {}                              # YEDEK: yedeğe düşen anlar (rapora)
 def _ortam(): return dict(__builtins__={k: __builtins__[k] if isinstance(__builtins__, dict) else getattr(__builtins__, k) for k in ('min', 'max', 'range', 'enumerate', 'float', 'int', 'abs', 'sum', 'len', 'sorted', 'zip', 'dict', 'list', 'tuple', 'next', 'KeyError', 'IndexError', 'Exception', 'isinstance', 'reversed', 'map', 'round', 'str', 'any', 'all', 'set', 'print')}, math=math, np=np, functools=functools, A=Z.A, Z=Z.Z, C=Z.C, DURMA=Z.DURMA, DUR=Z.DUR)
+_SURER = {}                                              # o sırada hesaplanan sahneler (birbirini çağıran dosyalar için)
+def _alt(ad): return _SURER[ad] if ad in _SURER else sahne(ad)[0]
 @functools.lru_cache(None)
 def sahne(ad):
     """(değişkenler, sarsıntı anları)"""
     y = f'{FILM}/{ad}.py'
     try: agac = ast.parse(open(y, encoding='utf8').read())
     except (OSError, SyntaxError): return {}, []
-    o = _ortam()
+    o = _SURER[ad] = _ortam()
     def calis(d):
         try: exec(compile(ast.Module([d], []), ad, 'exec'), o)
         except Exception: pass
     for d in agac.body:
         if isinstance(d, ast.ImportFrom) and d.module == 'zaman':
             for q in d.names: o[q.asname or q.name] = dict(Z=Z.Z, C=Z.C).get(q.name, getattr(Z, q.name, None))
+        elif isinstance(d, ast.Import):
+            for q in d.names:
+                if q.name.startswith('s_'): o[q.asname or q.name] = types.SimpleNamespace(**{k: v for k, v in _alt(q.name).items() if k[0] != '_'})
+        elif isinstance(d, ast.ImportFrom) and (d.module or '').startswith('s_'):
+            v = _alt(d.module)
+            for q in d.names: o.update({k: w for k, w in v.items() if k[0] != '_'} if q.name == '*' else {q.asname or q.name: v[q.name]} if q.name in v else {})
         elif isinstance(d, ast.FunctionDef) and not d.decorator_list and d.name in ('sira', 'sirala', 'dz'): calis(d)
         elif isinstance(d, ast.Assign): calis(d)
     s = []
@@ -30,7 +38,7 @@ def sahne(ad):
         if isinstance(d, ast.Call) and getattr(d.func, 'attr', getattr(d.func, 'id', '')) == 'sars' and len(d.args) > 1:
             try: s += [(float(q[0]), float(q[1])) for q in eval(compile(ast.Expression(d.args[1]), ad, 'eval'), o)]
             except Exception: pass
-    return o, s
+    _SURER.pop(ad, None); return o, s
 def G(s, ad, yedek=None, i=None):
     """s sahnesindeki ad değişkeni (i: listenin i. öğesi)"""
     v = sahne(s)[0].get(ad, YOK)
