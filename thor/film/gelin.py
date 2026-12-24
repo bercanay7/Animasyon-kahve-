@@ -63,7 +63,7 @@ def uzuv(t, p, en, r, kal=9, cizgi=None):
     if cizgi: t.cizgili(q, (r, cizgi), 24, .9); t.cizgi(q, KAH, kal, True)
 def pence(t, x, y, b=1.):
     t.dolu([(x-58*b, y-40*b), (x+10*b, y-62*b), (x+60*b, y-34*b), (x+62*b, y+30*b), (x+14*b, y+58*b), (x-56*b, y+40*b)], TEN, KAH, 9); [t.cizgi([(x+q*26*b, y-6*b), (x+q*28*b, y+50*b)], KIR, 6) for q in (-1, 0, 1)]
-def tam(t, x, y, sc, giysi='er', kol=None, adim=0., egik=0., etek=0., **k):
+def tam(t, x, y, sc, giysi='er', kol=None, adim=0., egik=0., etek=0., halka=False, **k):
     """ayakta tam boy Thor. (x, y): ayakların yeri; sc: baş ölçüsü; kol: ((dirsek, el), (dirsek, el)) sol/sağ, figür biriminde; adim: -1..1 yürüyüş"""
     Y0 = y-2060*sc; ger = giysi == 'gelin'; U1, U2 = (MAV, CIV) if ger else (R('4A4F35'), R('2C2A20')); t.yer(x, Y0, sc, egik)
     if ger:
@@ -86,7 +86,7 @@ def tam(t, x, y, sc, giysi='er', kol=None, adim=0., egik=0., etek=0., **k):
         t.cizgi([(0, 420), (0, 880)], KREM, 12)
     t.dolu([(-345, 870), (345, 870), (350, 960), (-350, 960)], ALT if ger else KAH, KAH, 9); t.dolu([(-60, 860), (60, 860), (60, 970), (-60, 970)], KREM if ger else ALT, KAH, 8)
     kol = kol or (((-600, 620), (-420, 930)), ((600, 620), (420, 930)))
-    for s, (E, H) in zip((-1, 1), kol): uzuv(t, [(s*400, 320), E, H], 190, U1 if ger else KIR2, 10, U2 if ger else R('7A3A2C')); pence(t, H[0], H[1], 1.05)
+    for s, (E, H) in zip((-1, 1), kol): uzuv(t, [(s*400, 320), E, H], 190, U1 if ger else KIR2, 10, U2 if ger else R('7A3A2C')); halka and [t.dolu([(E[0]+(H[0]-E[0])*q-62-8, E[1]+(H[1]-E[1])*q-20), (E[0]+(H[0]-E[0])*q+62, E[1]+(H[1]-E[1])*q-20), (E[0]+(H[0]-E[0])*q+62, E[1]+(H[1]-E[1])*q+22), (E[0]+(H[0]-E[0])*q-62-8, E[1]+(H[1]-E[1])*q+22)], KIR, KAH, 7) for q in (.42, .62, .82)]; pence(t, H[0], H[1], 1.05)
     M = t.M; c, n = math.cos(egik), math.sin(egik); ks = k.pop('sal', 0.); thor(t, x+ks, Y0, sc, giysi=giysi, govde=False, **k); return x+ks, Y0, sc
 def tacyer(x, y, sc): return x+6*sc, y-288*sc, 744*sc
 def duvak(x, y, sc=1., ac=0., sal=0.):
@@ -102,7 +102,7 @@ def duvak(x, y, sc=1., ac=0., sal=0.):
         al.dolu([(s*352+sal, 436), (s*523+sal, 386), (s*528+sal, 424), (s*360+sal, 476)], G(1.), None); r.disli((s*358+sal, 470), (s*528+sal, 420), KIR, 44, 34, -s); r.cizgi([(s*356+sal, 442), (s*522+sal, 392)], CIV, 9)
     al.cizgi([(-300+sal, h), (-150, h+26), (0, h+34), (150, h+26), (300+sal, h)], G(1.), 22); r.cizgi([(-300+sal, h-6), (-150, h+20), (0, h+28), (150, h+20), (300+sal, h-6)], KIR, 8)
     for s in (1, -1):
-        for k, (X, Y) in enumerate(((330, -140), (372, 20), (404, 175), (436, 325))): [r.dolu([(s*X+dx+q*16, Y+dy) for dx, dy in ((0, -15), (12, 0), (0, 15), (-12, 0))], ALT if q else KIR, None) or al.dolu([(s*X+dx+q*16, Y+dy) for dx, dy in ((0, -15), (12, 0), (0, 15), (-12, 0))], G(1.), None) for q in (-1, 1, 0)]
+        for k, (X, Y) in enumerate(((330, -140), (372, 20), (404, 175), (436, 325))): (r.dolu([(s*X, Y-24), (s*X+18, Y), (s*X, Y+24), (s*X-18, Y)], KIR, None), al.dolu([(s*X, Y-24), (s*X+18, Y), (s*X, Y+24), (s*X-18, Y)], G(1.), None))
     for j in range(4):
         for i in range(-3, 4):
             if -270+j*84-ac*200 > -310 and -270+j*84-ac*200 < h: al.dolu([(i*88+44*(j % 2)+dx, -270+j*84-ac*200+dy) for dx, dy in ((0, -13), (11, 0), (0, 13), (-11, 0))], G(.96), None)

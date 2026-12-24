@@ -10,7 +10,7 @@ if __name__ == '__main__':
     SIRA = json.load(open(VO+'/oturumlar.json')); print({k: len(v) for k, v in G.items()})
     for k, L in G.items():
         H = re.sub(r'\[[^\]]*\]\s*', '', metin(k)).split()
-        for c, m in [('ab'[SIRA[k].index(q)], m) for q, m in L.items()]:
+        for c, m in [('abcd'[SIRA[k].index(q)], m) for q, m in L.items()]:
             f = f'{VO}/{k}_{c}.mp3'
             if not os.path.exists(f): subprocess.run(['curl', '-sSf', '-o', f, m['url']], check=True)
             W = [dict(w=w['text'], s=w['start'], e=w['end']) for w in m['words'] if w['type'] == 'word' and not re.match(r'^\[.*\]$', w['text'])]; x = dalga(f); Z, F, bos = esle(H, W, x); assert not bos, (k, c, bos)

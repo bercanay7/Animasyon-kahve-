@@ -28,7 +28,7 @@ if __name__ == '__main__':
 
 ## Başlık
 - **Asıl:** Thor Neden Gelinlik Giydi?
-- **Yedek:** Gelin Bir Öküz Yedi. Duvağın Altında Thor Vardı
+- **Yedek:** Gelin Öküz Yedi. Duvağın Altında Thor Vardı
 - **Yedek:** Thor'un Gelinliği ve O Düğünün Sonu
 
 ## Açıklama

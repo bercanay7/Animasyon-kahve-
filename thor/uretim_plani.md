@@ -24,3 +24,4 @@
 - Simge taraması sırasında değişenler: göğüste parlayan kalp + önden örtülü figür (Kutsal Kalp) yerine kumaşı içeriden iten yürek; beyaz örtü + sakal (kefiye) yerine elde tutulan keten; düz uzanan kollar yerine bükük kol ve işaret parmağı; salon duvarındaki kancalı motif boyandı.
 - Müzik: tek özgün ezgi (gelin havası). Truva'nın çalgı motoru kullanıldı.
 - Kapanış kartı eklendi: figürlerin kesildiği gerçek örtüler. Bitiş ekranı da oraya oturuyor.
+- 25 Aralık gece, kaba filmin iki kör izlemesinden sonra: (1) son cümle değişti. "Güçlü birinden ne zaman korkmalı" sorusunun cevabını film zaten veriyordu; yeni son, duvağın altından bize bakan Thor'la "Sen de gördün." (2) Yasa bölümü kısaldı ve adsız adamlar yerine Thor'un kendisi kondu. (3) "Şiir burada biter" çıktı, izleyici film bitti sanıyordu. (4) Kulakta iki anlama gelen sözler değişti (altından/altın, çekici/çekiç, kuşan/giy, ölçek/fıçı). Değişen bölümler için ikinci küçük seslendirme: tek çekim, son bölüm iki.

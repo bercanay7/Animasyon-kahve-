@@ -14,7 +14,7 @@ def _tek(i, t): b = P[i+1][0] if i+1 < len(P) else SON; return P[i][1](t, P[i][0
 def kare(t):
     i = max(j for j, p in enumerate(P) if p[0] <= t+1e-6); F = _tek(i, t); g, d = P[i][2:]; a = P[i][0]
     if g == 'oru' and i and t < a+d:                                                    # mekik: alttan üste yeni resim dokunur, ucu bir sağa bir sola gider
-        E = _tek(i-1, t); K = kumas(1); n = K.satir.max()+1; u = (t-a)/d; w = 10; b = (n-K.satir)//w; f = np.clip(u*(n/w+1)-b, 0, 1); x = np.where(b % 2 == 0, K.ix, 1920-K.ix); m = (f*1960 > x); F = np.where(m[..., None], F, E); uc = np.abs(f*1960-x) < 16; F = np.where((uc & (f > 0) & (f < 1))[..., None], np.array(KETEN, f32)*K.golge[..., None], F)
+        E = _tek(i-1, t); K = kumas(1); n = K.satir.max()+1; u = (t-a)/d; w = 10; b = (n-K.satir)//w; f = np.clip(u*(n/w+1)-b, 0, 1); x = np.where(b % 2 == 0, K.ix, 1920-K.ix); m = (f*1960 > x); F = np.where(m[..., None], F, E); uc = np.abs(f*1960-x) < 16; F = np.where((uc & (f > 0) & (f < 1))[..., None], F*.62, F)
     if g == 'kara' and t < a+d: F = F*ss(sg(t, a, a+d))
     return F
 if __name__ == '__main__':
