@@ -64,7 +64,7 @@ class Levha:
     """duzey: [(ölçek, x0, y0, renk.npy, ek.npy)] büyükten küçüğe; ek kanalları: altın, nx, ny (uint8)"""
     def __init__(s, ad): s.ad = ad; j = json.load(open(f'{VERI}/duzey/{ad}.json')); s.d = [(q['olcek'], q['x0'], q['y0'], np.load(f"{VERI}/duzey/{q['renk']}", mmap_mode='r'), np.load(f"{VERI}/duzey/{q['ek']}", mmap_mode='r')) for q in j]
     def sec(s, z, x0, y0, x1, y1):
-        ic = [q for q in s.d if q[1] <= x0+.5 and q[2] <= y0+.5 and x1-.5 <= q[1]+q[3].shape[1]/q[0] and y1-.5 <= q[2]+q[3].shape[0]/q[0]] or s.d[-1:]
+        ic = [q for q in s.d if q[1] <= x0+.5 and q[2] <= y0+.5 and x1-.5 <= q[1]+q[3].shape[1]/q[0] and y1-.5 <= q[2]+q[3].shape[0]/q[0]] or s.d      # kadraj levhadan taşarsa da yakınlığa uygun düzey (eskiden en kaba düzeye düşer, zemin bulanırdı)
         u = [q for q in ic if q[0] >= z*.98]; return min(u, key=lambda q: q[0]) if u else max(ic, key=lambda q: q[0])
     def ciz(s, kam, rot=0., ek=True, kenar=cv2.BORDER_REFLECT_101):
         x, y, z = kam; z = z*S; c, n = math.cos(rot), math.sin(rot); hw, hh = W/2/z, H/2/z; r = abs(hw*c)+abs(hh*n), abs(hw*n)+abs(hh*c); k, ox, oy, A, B = s.sec(z, x-r[0], y-r[1], x+r[0], y+r[1])
