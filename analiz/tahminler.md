@@ -309,5 +309,5 @@ Başlık "Truva Atı'ndan Ses Geldi. Neden Durmadılar?", kapak "DÖRT KEZ DUYDU
 | # | Tahmin | Nasıl sınanır | Tutmazsa |
 |---|---|---|---|
 | TR1 | 0:30'da kalan **%64** (aralık 57–71; ≥ %65 olasılığı ~%40, ≥ %70 ~%17). Kanal ortancası %63 | Studio kartı, 7. gün | 57'nin altı: açılışın kendisi; 71'in üstü: tanık anlatıcı ve sesle açılış bir daha denenir |
-| TR2 | En dik düşüş 0:20–0:34'te (Vergilius, Latince sayfa, üç isim). 0:20 → 0:30 kaybı **5–8 puan** (eski videolarda aynı aralık 3–10) | eğri, `elde_tutma.py` | ≤ 4 ise yedi kör denetmenin ortak itirazı haksızdı: boş üçüncü isim merakı taşımış demektir |
+| TR2 | 0:23 → 0:34 kaybı **7 puan** (5–10). Truva'da burası Vergilius, Latince sayfa ve üç isim. Eski 11 videoda aynı aralık 3,4–10,8, ortanca 5,6; en kötüsü Ran (film adı, yıl ve Shakespeare üst üste) | eğri, `elde_tutma.py` | ≥ 8: yedi kör denetmen haklıydı, üst üste etiket kancanın hemen ardına konmaz · ≤ 5,6: itiraz haksızdı, boş üçüncü isim merakı taşımış · arası: hüküm yok |
 | TR3 | Ortalama izleme 3:25 (3:00–4:00), TO %2 (1–3), görüntüleme 250–300 (150–450) | 7. gün tablosu | son videoların ortancasından geliyor; üstü ana sayfa dalgası |

@@ -22,8 +22,28 @@ Soru (kullanıcı): "Hook'a ne diyorsun, ilk 30 saniyede %65–70'e yakın yakal
 ## Truva için
 - Metin denetmenleri 63, 64, 71, 59 verdi; geçmişteki hatayla düzeltilince %63 ± 7. Kanal ortancası %63 (18 videodan 6'sı ≥ %65, 3'ü ≥ %70).
 - Güçlü: "Duydun mu?" 2,5. saniyede, kapağın sözü 14. saniyede tutuluyor, "Biliyorum, oradaydım".
-- Zayıf: 0:23–0:34. Vergilius, Latince sayfa ve isim etiketleri; olay duruyor. Kendi eğrilerimizde kaynağın adının geçtiği aynı aralık 5–6 puan götürmüş (Ran, Prometheus), yıkım değil.
-- Yayından sonra dokunulacaksa ilk aday 0:23–0:27'deki cümle: çıkarsa hikâye 4 saniye erken başlar, yeni ses gerekmez.
+- Zayıf: 0:23–0:34. Vergilius, Latince sayfa ve isim etiketleri; olay duruyor.
+- Dokunulacaksa ilk aday 0:23–0:27'deki cümle: çıkarsa hikâye 4 saniye erken başlar, yeni ses gerekmez.
+
+## Eski 11 eğride aynı aralık (0:23 → 0:34 kaybı, puan)
+| Video | Kayıp | O sırada ne söyleniyor |
+|---|---|---|
+| Ran | **10,8** | "Bu, Akira Kurosawa'nın Ran'ı… Yıl 1985… Shakespeare'in Kral Lear'ı": üst üste etiket |
+| Gılgamış | 7,0 | hikâye ve soru |
+| Dune | 6,9 | soru, sonra kahraman |
+| Sisifos | 6,4 | ad ve iki soru |
+| Frankenstein | 5,7 | yazarın adı, bir soruyla |
+| Dorian | 5,6 | yer, zaman, kahraman |
+| Mary Stuart | 5,1 | hikâye |
+| İkaros | 4,9 | hikâye |
+| Prometheus | 4,6 | Azra Erhat, 1967, tek cümle |
+| Ölümsüzlük | 3,8 | yer, yazar, tek cümle |
+| Narkissos | 3,4 | kelime ve soru |
+
+- Kaynağın adını vermek tek başına seyirci kaçırmamış: Prometheus, Frankenstein ve Ölümsüzlük ortancada ya da altında.
+- Üst üste etiket kaçırmış olabilir, ama elde tek örnek var (Ran). Truva'nın 11 saniyesi Ran'a benziyor; farkı, üçüncü ismin boş bırakılması.
+- En dik kayıp 11 videonun 11'inde 0:10–0:20'de, 0:20–0:30'da değil.
+- 0:30 tahmini bundan değişmiyor: Ran da o kayıpla %64,6'daydı.
 
 ## Yan sonuç
 Yeni üç açılıştan metin denetmenlerinin dördü de Cem Sultan'ı güçlü buldu (65–70), Kırmızı Başlıklı Kız'ı zayıf (55–61). Sayı olarak güvenilmez; sıralama ipucu.
