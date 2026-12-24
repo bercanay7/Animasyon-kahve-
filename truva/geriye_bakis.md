@@ -24,8 +24,13 @@
 - **İmza ses sentezle olmadı.** Kiplerden yapılan "metal" ne denenirse denensin gitar teli ya da davul duyuldu. Gerçek kayıtla (CC0 metal vuruşu, yavaşlatılmış, altında gerçek tahta gövde) ilk saatte çözüldü. Yargıç olarak yerel etiketleyici (AST ve CLAP) işe yaradı; küçük dil modeli iki sesten hep son dinlediğini seçiyordu.
 - **Kısık söz telefonda kaybolur:** "Duydun mu?" ve "Sonu şu." çok alçaktı; satır başına kazanç (`miks.SOZ_KAZANC`) eklendi.
 
+- **Yakın plan, uzak planın büyütülmüşü değildir.** Eşik sahnesinde ipi çekenler uzaktan iyi duruyordu; aynı kuklalar yakında kâğıt bebek oldu. Dört yakın plan levhanın kendi insanlarıyla (gövde, omuz, yaka, boyun aynı elden) ayrıca kuruldu ve filmin en iyi kalabalık planları oldu.
+- **Önce kör bakış, sonra 1080p.** 176 dilimin hepsini çizdikten sonra üç göze baktırdım; bulduklarıyla dilimlerin yarısı yeniden çizildi. Son kör bakış 540p taslakta yapılır, tam çizim ondan sonra başlar.
+- **Zaman tablosuna dokunmadan süre uzatmak:** donmaların kısa kaldığı en son anlaşıldı. `zaman.json` değişse bütün dilimler geçersiz olurdu; donmuş kare ve tam sessizlik kurguda eklendi (`film/uzat.py`), altyazı ve bölümler aynı tablodan kaydı.
+
 ## Kör eleştiri nasıl işe yaradı
 - Filmi yapmamış beş göz 540p sessiz taslağa ayrı görevlerle baktı (görüntü yönetmeni, sıradan izleyici, telefon, hareket ve süreklilik, simge). Birbirini tutan bulgular karede doğrulandı, sahnelere bölünüp sahne ekiplerine "ne görmek istiyoruz" cümlesiyle verildi. Dördünün birden beğendiği yerler "dokunma" listesine girdi.
+- **Üçüncü tur da boşa gitmedi.** İki turdan sonra "bitti" dediğim filmde yeni üç göz öpüşen gölge, kasık hizasında esir, sırıtan dinleyenler ve iki kafalı sarılma buldu. Yapanlar bu karelere defalarca bakmıştı; bulguların neredeyse hepsi ilk bakışta görülen yanlış okumalardı.
 - En iyi fikirlerin çoğu bu turda çıktı: resmin kaynağı olan 1502 sayfası (159r) araştırma klasöründe duruyordu, kimse onu sahne olarak görmemişti. **Kaynağın kendisi çoğu zaman en iyi sahnedir;** varlık toplarken sayfanın yazısına da bakılır.
 
 ## Yeniden üretim

@@ -130,3 +130,14 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
 - `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
 - `şeytan ağladı` — vaaz gibi okunur (`kanal/HUKUK.md`)
+- (Truva, 24 Aralık; filmi yapmamış simge gözü, hepsi karede doğrulandı ve düzeltildi) Hareket ve kadraj birleşince çıkan okumalar:
+  - **İki el birden yüzün iki yanında, avuçlar dışa:** ezan, tekbir ya da "ce-ee". Kulağını tıkayan çocuk da böyle okunur; korku gözle ve tek elle verilir.
+  - **Diz çöken esirin önünde ayakta duran kişi:** esirin yüzü öbürünün beline gelir, alay cinsel okunur. Esirin yüzünün önü boş kalır; dürten parmak ağza değil alna uzanır.
+  - **Koyu duvar önünde koyu giysili arka sıra:** yalnız solgun yüzler kalır, duvara dizilmiş kesik baş okunur. Omuzlar duvardan bir ton açık olur ya da sıra kalkar.
+  - **Üst kenardan sarkan bacaklar (arka sıranın yakın planda kalan yarısı):** tepeden asılmış bedenler. Baş kadraja girmiyorsa figür çizilmez.
+  - **Sağrının yakın planı:** hayvanın başı kadrajda yoksa insan kalçası okunur. Vuruş, atın yüzüyle aynı kadrajda gösterilir.
+  - **Yüzle burun buruna gelen gölge:** öpüşme. Gölgede burun ve dudak çizgisi olmaz (kapalı miğfer), gölge yüzden büyük olur.
+  - **Kızıl kahverengi, kabartmalı kıvrım kıvrım duman ya da bulut:** çiğ et, beyin. Duman kurşuni ve kenarı yumuşak, bulut ince ve yatay çizilir.
+  - **Çocuğa soldan uzanan iri, kıvrık parmaklı el:** kaçırma. El küçük, açık avuçlu ve uzakta kalır.
+  - **Sunağın yanında sırtı dönük, elleri görünmeyen adam:** işeyen adam. Eller arkada kenetli ve görünür olur.
+  - **Yanan şehirde alemli altın kubbe ve ince kuleler:** yanan ibadethane. Yerine mazgallı düz kule.
