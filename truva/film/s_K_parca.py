@@ -41,6 +41,12 @@ def yen():
     X = np.arange(w)/k+x0; u = np.clip((258-X)/70, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*(u*u*(3-2*u))[None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_yen', q, k, a, b, (109, 26))
 def bekcibas():
     im, j = oku('y_adam_1'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; m = cokgen(h, w, [(806, 955), (920, 950), (920, 1150), (770, 1150), (785, 1066), (797, 1052), (806, 1042), (806, 1000)], k, x0, y0); Y = np.arange(h)/k+y0; u = np.clip((1148-Y)/18, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*m/255*u[:, None]).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_bekci_bas', q, k, a, b, (846, 1060))
+def nobetci():
+    """y_adam_1'in ateş sepetli sırığı çıkarılmış hâli: elinden mızrağı kaymış gece nöbetçisi (mızrağı s_K_gece.mizrak canlı çizer)"""
+    im, j = oku('y_adam_1'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]
+    ust = [(780, 840), (850, 840), (850, 884), (816, 890), (809, 940), (806, 1000), (790, 1050), (776, 1082), (768.2, 1088.4), (766.4, 1094), (765.4, 1112.6), (757.6, 1113.6), (753.5, 1107.5), (752, 1080), (748, 1000)]; alt = [(741.6, 1165.8), (750.2, 1164.8), (753, 1174), (712, 1370), (684, 1370), (733.5, 1174)]
+    m = np.maximum(cokgen(h, w, ust, k, x0, y0), cokgen(h, w, alt, k, x0, y0)); m = cv2.GaussianBlur(m, (0, 0), 1.); q = im.copy(); q[..., 3] = (q[..., 3].astype(f32)*(1-m.astype(f32)/255)).astype(np.uint8)
+    n, e, st, _ = cv2.connectedComponentsWithStats((q[..., 3] > 40).astype(np.uint8)); ana = 1+int(np.argmax(st[1:, 4])); q[cv2.dilate((e == ana).astype(np.uint8), np.ones((5, 5), np.uint8)) == 0] = 0; q, a, b = kirp(q, k, x0, y0); yaz('sK_nobetci', q, k, a, b, (845, 1394))
 def karagemi():
     """s_gemi'nin su şeridi olmayan hâli: gece denizinde kara siluet"""
     im, j = oku('s_gemi'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; X = np.arange(w)/k+x0; Y = np.arange(h)/k+y0; ks = 338+1.4*np.sin(X*.16)+.8*np.sin(X*.41+1); m = np.clip((ks[None]-Y[:, None])*k*.6+.5, 0, 1); q = im.copy(); q[..., 3] = (q[..., 3]*m).astype(np.uint8); q, a, b = kirp(q, k, x0, y0); yaz('sK_karagemi', q, k, a, b, (176, 338))

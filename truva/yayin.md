@@ -1,6 +1,6 @@
 # Truva Atı: yayın paketi
 
-**Süre:** 8:39 · **Altyazı:** `truva.tr.srt` (182 satır)
+**Süre:** 8:49 · **Altyazı:** `truva.tr.srt` (185 satır)
 
 ## Başlık
 - **Asıl:** Truva Atı'ndan Ses Geldi. Neden Durmadılar?
@@ -20,15 +20,15 @@ Bölümler
 0:34 Kumsaldaki at
 1:15 Rahip Laokoon
 1:43 Çobanların getirdiği adam
-2:14 Dönüşün bedeli
-3:30 Kralın sorusu
-4:12 Karşı adadan gelenler
-4:49 Eşikte dört kez
-5:27 Kassandra
-5:44 Korkmadan uyudukları gece
-6:16 Üçüncü isim
-6:58 Dört kez daha
-7:45 Sonu
+2:15 Dönüşün bedeli
+3:31 Kralın sorusu
+4:14 Karşı adadan gelenler
+4:51 Eşikte dört kez
+5:29 Kassandra
+5:46 Korkmadan uyudukları gece
+6:18 Üçüncü isim
+7:07 Dört kez daha
+7:53 Sonu
 
 Kaynaklar
 Vergilius, Aeneis, 2. kitap: 13-267, 403-406, 506-558
@@ -38,8 +38,9 @@ Lykophron, Aleksandra 344-347 · Apollodoros, Epitome 5.14-21
 Görüntüler
 Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 (CC0). Yakın planlar için büyütüldü ve canlandırıldı.
 Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502 (Universitätsbibliothek Heidelberg ve Bayerische Staatsbibliothek, kamu malı). Baskılar siyah beyazdır; onun yaptığı gibi mineye biz boyadık, örtülü yerleri tamamladık.
+Başta altınla dolan dize o kitabın 159. yaprağından, levhaya örnek olan resmin hemen altından: "Quicquid id est, timeo Danaos et dona ferentes" (Aeneis 2.49). Laokoon'un filmdeki sözü bu dizedir.
 Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
-Müzik ve efektler bu film için yapıldı. Seslendirme yapay ses.
+Müzik ve efektler bu film için yapıldı; demir sesindeki metal ve tahta kayıtları rubberduck'ın (OpenGameArt, CC0). Seslendirme yapay ses.
 
 .
 .

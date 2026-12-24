@@ -54,6 +54,41 @@ def kral_goz(K, kam, bakis=(1., 0.), kirp=0., ic=None, ic0=None, dolu=0., bas=0.
             u, v = x_+.52*R_, y_+.56*R_; q = np.exp(-((u*.80+v*.60)/(.24*R_+.1))**2-((-u*.60+v*.80)/(.105*R_+.1))**2); q = np.clip(q*2.2-.55, 0, 1)*.42; al = np.exp(-((d-.86)/.05)**2)*np.clip(y_/R_-.25, 0, 1); f += (((q*(.62 if ad == 'yakin' else .34)+al*.20)*g)[..., None]*mk)*np.array((1., .97, .94), f32)
         if sicak > 0: ku = np.clip(1.9-d, 0, 1)*(d > 1)*sicak; f += (f*ku[..., None])*np.array((-.35, .02, .28), f32)
     return K
+# ---------- yakın planda ustanın kalemi: kapak çizgisi, kıvrım, tarama (her yakınlıkta keskin; ekran çizgisi)
+KOYU = (.092, .068, .083)
+@functools.lru_cache(1)
+def _tarama():
+    """durağan çizgiler: [(noktalar, kalınlık, uç payı)] levha birimi"""
+    r = np.random.default_rng(11); G = PRIAMOS['yakin']; alt = pegri(G['alt'], 90); L = []; e = lambda P, w, uc=(.12, .12), n=26: L.append((pegri(np.array(P, float)+r.normal(0, .04, (len(P), 2)), n), w, uc))
+    e([(912.2, 1899.2), (914.6, 1903.0), (918.6, 1906.6), (924.2, 1909.1), (930.4, 1909.9), (935.4, 1908.9)], .46, (.05, .1)); e([(908.2, 1900.6), (911.4, 1905.8), (916.2, 1910.4), (922., 1913.6)], .40, (.05, .15)); e([(905.6, 1903.4), (908.6, 1908.8), (913., 1914.)], .28, (.1, .2))      # göz altı kıvrımları
+    for a, b, c in (((913.2, 1895.4), (909.6, 1893.2), (905.2, 1892.2)), ((912.9, 1896.6), (909., 1896.2), (904.4, 1896.6)), ((913., 1897.8), (909.8, 1899.), (906.2, 1901.2))): e([a, b, c], .24, (.5, .05), 16)      # dış köşe
+    for i in range(58):                              # alt kapağın altı: sık, ince, kısa gölge taraması
+        u = .07+.86*i/57+r.normal(0, .003); q = alt[int(u*89)]; g = math.sin(math.pi*u); h = (.55+.95*g)*(.85+.3*r.random()); e([q+(0, .72), q+(-.30*(.5-u), .72+h*.5), q+(-1.1*(.5-u), .72+h)], .072+.02*r.random(), (.7, .03), 8)
+    for i in range(26):                              # göz altı kıvrımının içi
+        u = i/25; x = 913.4+21*u; y = 1905.5+4.5*math.sin(math.pi*min(1, u*1.05)*.62); e([(x, y), (x+.7, y+1.1), (x+1.0, y+1.9+.5*r.random())], .085+.02*r.random(), (.5, .03), 8)
+    B = pegri([(943.4, 1884.), (944.9, 1891.), (945.4, 1898.), (944.2, 1905.), (944.8, 1911.)], 60); e([B[0], B[15], B[30], B[45], B[59]], .36, (.1, .1))      # burnun yanı ve ondan sağa içbükey gölge
+    for i in range(36): q = B[4+int(i*51/35)]; w = 2.4+1.3*math.sin(i*.21+.4); e([q+(.12, 0), q+(w*.5, .35), q+(w, .35+.25*r.random())], .10+.03*r.random(), (.8, .03), 9)
+    return L
+def _ek(kam, P, X, Y, r, m): c, s = math.cos(r), math.sin(r); Q = np.asarray(P, np.float64)-m; z = kam[2]*S; return np.stack([(X+Q[:, 0]*c-Q[:, 1]*s-kam[0])*z+W/2, (Y+Q[:, 0]*s+Q[:, 1]*c-kam[1])*z+H/2], 1)
+def goz_cizgi(K, kam, by=0., kirp=0., dolu=0., bas=0., nefes=0., altin=0., t=0., a=1.):
+    """kral_goz'den SONRA. altin 0..1: altın masalın ışığı, yalnız kapağın alt kenarında, ıslak çizgide ve elmacıkta ince parıltı (ten mine beyazı kalır)"""
+    a = a*float(sg(kam[2], 11, 24))
+    if a <= .01 or kam[2] >= ZTAM*.97: return K
+    F, E = K; G = PRIAMOS['yakin']; (X, Y), r, m = _bas_yeri(bas, nefes); ki = 1-(1-kirp)*(1-.10*dolu); z = kam[2]*S; e_ = lambda P: _ek(kam, P, X, Y, r, m); n = 72; ust, alt, kap, kiv = [pegri(G[q], n) for q in ('ust', 'alt', 'kapali', 'kivrim')]; ke = float(np.clip(1-(1-ki)*(1-.40*max(0., by))*(1+.10*max(0., -by)), -.12, 1)); u = ust*(1-ke)+kap*ke; v = np.linspace(0, 1, n); tit = 1+.10*np.sin(v*23+1)*np.sin(v*9.7)
+    for P, w, uc in _tarama(): cizgi(F, e_(P), w*z*(1+.12*np.sin(np.linspace(0, 7, len(P)))), KOYU, a*.86, uc=uc)
+    cizgi(F, e_(kiv), (.26+.46*np.sin(math.pi*v)**.8)*z*tit, KOYU, a*.92, uc=(.2, .2))
+    for i in range(52):                              # kapağın üstünde kıvrımdan inen tarama: iki yanda sık, ortada yok
+        q = i/51
+        if .30 < q < .66: continue
+        j = int(q*(n-1)); d = u[j]-kiv[j]; b = .30+.30*abs(q-.48)*2; P = kiv[j]+d*np.linspace(.04, b, 8)[:, None]+np.array((.5*(.5-q), 0))*np.linspace(0, 1, 8)[:, None]**2*2; cizgi(F, e_(P), (.095+.02*math.sin(i*5.1))*z, KOYU, a*.80, uc=(.7, .03))
+    Wk = np.interp(v, *G['kirpik'])*tit; P = u-np.column_stack([np.zeros(n), Wk*.18]); cizgi(F, e_(P), Wk*z, KOYU, a, uc=(1., .6)); cizgi(F, e_(alt+(0, .16)), np.interp(v, (0, .2, .55, .85, 1), (.55, .62, .52, .46, .3))*z*tit, KOYU, a*.90, uc=(.5, .5))
+    cizgi(F, e_(P[4:-4]-np.column_stack([np.zeros(n-8), Wk[4:-4]*.30])), Wk[4:-4]*.10*z, (.30, .25, .28), a*.55, uc=(.1, .1))      # kapak çizgisinin sırtında mine parlaması
+    if altin > 0:
+        g = altin*a*(.90+.10*math.sin(t*5.3)); A_ = np.zeros((H, W, 3), f32); al = (.30, .72, 1.)
+        for Q, w, k in ((u[int(n*.30):int(n*.97)]+(0, .34+.10), np.linspace(.06, .26, int(n*.97)-int(n*.30)), 1.), (alt[int(n*.42):int(n*.95)]-(0, .34), .15, .85), (pegri([(914.4, 1908.6), (919.2, 1911.2), (925., 1912.7), (931., 1912.6)], 40), .15, .70), (pegri([(911.4, 1910.4), (915.2, 1913.2), (919.6, 1914.8)], 30), .11, .55), (kiv[int(n*.52):int(n*.93)]+(0, .50), .12, .60)):
+            cizgi(A_, e_(Q), np.broadcast_to(w, (len(Q),))*z, al, k, uc=(.02, .05))
+        q = cv2.GaussianBlur(cv2.resize(A_, (W//4, H//4), interpolation=cv2.INTER_AREA), (0, 0), max(1., .32*z/4)); F += (A_*1.05+cv2.resize(q, (W, H), interpolation=cv2.INTER_LINEAR)*.55)*g
+    return K
 # ---------- kalabalık: gerçek levhadan kesik başlar, üstünde oynayan göz
 # ad: (yakın göz (x, y, en, dönme°), uzak göz ya da None, profil mi)   hepsi sağa bakan başlar
 KISI = {'l_kisi_09': ((927.5, 2792.5, 27, -24), (958.5, 2785, 17, -22), 0), 'l_kisi_10': ((1029, 2724, 23, -30), None, 1), 'l_kisi_11': ((1208, 2758, 28, -22), (1237, 2749, 18, -20), 0), 'l_kisi_12': ((1048, 3005, 23, -42), None, 1),

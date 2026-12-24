@@ -9,7 +9,8 @@ FİKİR. Tek ezgi var: kapıda çocukların söylediği (cocuk_1.mp3; re majör,
 Film onu baştan beri fon müziği olarak çalar. Bağırsak telli lir ve lavta gerçeğin, altın telli çeng uydurulan masalın sesidir.
   Kayıp re: K cümlesinin sonu "mi do# re"dir. B'de üç isimden Truva mi, Priamos do#; üçüncüsü çalınmaz (boğuk tel). O re Sinon'dur: masalda "Benim adımdı"ya aldatıcı akorla düşer, ikinci donma onu do#'te keser,
   "Üçüncüsü benim. Sinon."da ilk kez kendi evinde (re majör) çınlar. Bitiş ekranında ezgi do#'te kalır.
-  Dört duruş = dört donma: 1) fa#'in ortasında kesilir, geç döner  2) do#'te kesilir, çabuk döner  3) şarkı susmaz; filmin müziği demirden hemen sonra, görüntü daha donukken döner  4) yükselir."""
+  Dört duruş = dört donma: müzik, ortam ve söz aynı örnekte kesilir, demire kadar tam sessizlik; müzik kaldığı notadan sürer. Bekleme her seferinde kısalır: 1) fa#'in ortasında  2) do#'te kesilir; ikisi de görüntüyle birlikte döner
+  3) do#'te kesilir, demirden sonra, görüntü daha donukken döner  4) demirin hemen ardından re yükselir. İtirafta iki eski kayıt çıplak çalınır (Z['KAYIT']): müzik "benim sesimle"yle biter, L04'le yeniden girer."""
 import os
 if os.environ.get('ISCI'): os.environ.update(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
 import sys, json, time, hashlib, inspect
@@ -23,13 +24,12 @@ A, VDUR, DUR = Z.A, Z.VDUR, Z.DUR
 from goruntu import G as GO, GL, YEDEK
 CIK = os.environ.get('CIKTI', VERI); ANF = os.environ.get('ANLAR', f'{KOK}/anlar.json')
 # ───────────────────────────────────────────── zaman ─────────────────────────────────────────────
-SUSMAZ = False                                           # True: 3. ve 4. donmada müzik hiç kesilmez (ilk tasarı). False: dördünde de önce sessizlik, sonra demir
-GEC = 1.30                                               # birinci donmadan sonra müziğin gecikmesi (görüntü yürüdükten sonra)
+DON = (None, None, .50, .22)                             # donmada müzik demirden kaç sn sonra döner (görüntü daha donukken); None: ancak görüntü yürüyünce
 hik = lambda v: Z.hikaye(v)[0]                           # video -> hikâye
 DEM = list(Z.Z['DEMIR']); DH = [hik(v) for v in DEM]     # demir: video ve hikâye zamanı
 D = [d for d, _ in Z.DURMA]; SD = [s for _, s in Z.DURMA]; DV = [d+sum(SD[:i]) for i, d in enumerate(D)]          # donmalar: hikâye anı, süre, video anı
 DO = [next(v-a for v in DEM if a <= v <= a+s) for a, s in zip(DV, SD)]                                               # demirin donmanın içindeki yeri
-SUS = [SD[0], SD[1], 0. if SUSMAZ else min(SD[2], DO[2]+.34), 0. if SUSMAZ else min(SD[3], DO[3]+.34)]               # müziğin susma süresi
+SUS = [s if k is None else min(s, o+k) for s, o, k in zip(SD, DO, DON)]                                               # müziğin susma süresi: 1,5 · 1,4 · 0,9 · 0,8
 KAL_ = [s-u for s, u in zip(SD, SUS)]                    # donmanın müzikle geçen kısmı müziğin zamanına girer
 _t = lambda t: A(t) if isinstance(t, str) else float(t)
 e = _t                                                   # efekt izi hikâye zamanında yaşar: dört donmada da donar
@@ -51,9 +51,10 @@ def anlar():
     a = {}; d0 = ILK[0]; S_ = Z.Z['SAHNE']; ara = lambda x, y, n: np.linspace(_t(x), _t(y), n); sira = lambda ad, L: a.update({f'{ad}_{i+1}': t for i, t in enumerate(L)})
     # A
     s = 's_A'; a['A_tekerlek_durur'] = GO(s, 'tDURUS', d0-.72); a['A_demir'] = d0; a['A02_beyaza_dalis'] = GO(s, 'tDIS', A('A02')-.06); a['A02_ip_gerilir'] = GO(s, 'tCEK', A('A02@çektiler')); a['A03_durur'] = GO(s, 'tDUR', A('A03@durdu')); sira('A03_demir', ILK[1:])
-    a['A03_karna_dalis'] = GO(s, 'tIC', A('A03@içinden')); a['A03_kapak_aralanir'] = GO(s, 'tDM', A('A03@demir'))-.16; a['A03_ip_gerilir'] = GO(s, 'tC2', A('A03@çektiler')); a['A04_yuz_1'] = GO(s, 'tY1', A('A04')-.30)+.16; a['A04_yuz_2'] = GO(s, 'tY2', A('A04@aptal')-.12)+.18; a['A04_yuz_3'] = GO(s, 'tY3', A('A04@mıydı')-.10)+.18; a['A05_goz_bebegi'] = GO(s, 'tB', A('B01')-.5)-.10
+    a['A03_karna_dalis'] = GO(s, 'tIC', A('A03@içinden')); a['A03_kapak_aralanir'] = GO(s, 'tDM', A('A03@demir'))-.16; a['A03_ip_gerilir'] = GO(s, 'tC2', A('A03@çektiler')); a['A04_yuz_1'] = GO(s, 'tY1', A('A04')-.30); a['A04_yuz_2'] = GO(s, 'tY2', A('A04@aptal')-.12); a['A04_yuz_3'] = GO(s, 'tY3', A('A04@mıydı')-.10); a['A05_ata_kesme'] = GO(s, 'tAT', A('A05')-.16)+.09; a['A05_goz_bebegi'] = GO(s, 'tB', A('B01')-.5)-.10
     # B
-    u = GO('s_B', 'tI', A('B02@Üstünde')); sira('B02_serit', [u+.42, u+.72, u+1.]); a.update(B03_truva=GO('s_B', 'tT', A('B03@şehrin'))+.42, B03_priamos=GO('s_B', 'tP', A('B03@Biri#2'))+.48, B03_gizli_isim=GO('s_B', 'tS', A('B03$'))+.80, B03_denize_dalis=GO('s_B', 'tS', A('B03$'))+1.5)
+    s = 's_B'; u = GO(s, 'tS', A('B03$')); a.update(B02_sayfa=GO(s, 'tSY', A('B02')-.13), B02_dize=GO(s, 'tV', A('B02@Vergilius'))-.16, B02_dize_biter=GO(s, 'tYZ', A('B02@yazdı'))+.44, B02_yukari=GO(s, 'tYUK', A('B02@yazdı')+.62), B02_firin=GO(s, 'tER', A('B02@resmini')-.14), B02_mine=GO(s, 'tEB', A('B02@yaptı')+.22))
+    sira('B02_serit', [GO(s, 'tU1', A('B02@üç')-.10), GO(s, 'tU2', A('B02@isim')+.06), GO(s, 'tU3', A('B02@var')+.06)]); a.update(B03_truva=GO(s, 'tT', A('B03@şehrin'))-.16, B03_priamos=GO(s, 'tP', A('B03@Biri#2'))-.03, B03_golge=u+.20, B03_gizli_isim=u+.40, B03_deniz=u+.62)
     # C
     s = 's_C'; sira('C01_centik', GL(s, 'CEN', ara('C01@on', A('C01@kuşattı$')-.10, 10))); u = GO(s, 'tACT', A('C02@açtılar')); a.update(C02_parmaklik=u-.16, C02_parmaklik_2=u+.02, C02_parmaklik_tepe=u+.44, C02_kalabalik=A('C02@Çoluk'), C03_migfer=GO(s, 't3', A('C03'))+.72, C03_cadir=GO(s, 'tASL', A("C03@Aşil'in"))+.10, C03_gemiler=GO(s, 'tGEM', A('C03@gemiler'))+.10)
     a['C04_golge'] = GO(s, 'tGOL', min(A('C03$')+.08, A('C04')-.98))+.34; a['C04_dans_durur'] = a['C04_golge']+.10; a['C04_toynak'] = GO(s, 'tBEY', A('C04')-.07); sira('C04_tok', GL(s, 'tVUR', [A('C04@Tahtadan'), A('C04@Tahtadan')+.27])[:2]); a.update(C04_at=A('C04@at'), C04_dag=GO(s, 'tCIK', A('C04@dağ')-.10), C04_bas=GO(s, 'tVAR', A('C04@dağ')+.88))
@@ -67,7 +68,7 @@ def anlar():
     s = 's_E'; a.update(E01_ip=GO(s, 'tYAK', A('E01@yakala')), E01_itme=GO(s, 'tELL', A('E01@Elleri'))+.10, E01_duser=GO(s, 'tDUSUS', A('E01@üstü')-.05), E02_ususur=GO(s, 'tUSU', A('E02@üşüş')), E02_taklit=GO(s, 'tYAR', A('E02@yarış'))+.45, E03_bas_kalkar=GO(s, 'tKAL', A('E03@kaldır')), E04_kalabalik_susar=A('E04')-.25)
     a.update(E05_dogrulur=GO(s, 'tDUS', A('E05@Düşman')), E05_altin_iplik=A('E05@Ne'), E06_kapak=GO(s, 'tBAK', A('E06@bakmı')))
     # F
-    s = 's_F1'; a.update(F01_muzik_doner=D[0]+GEC, F01_iplik_duser=GO(s, 'tVE', A('F01@ve')+.06), F03_cekis_1=GO(s, 'tISR', A('F03@ısrar')), F03_cekis_2=GO(s, 'tETT', A('F03@etti')), F03_iplik_kalkar=GO(s, 'tANL', A('F03@anlat')), F04_dalga=GO(s, 'tDEN', A('F04@deniz'))+.32, F04_dalga_2=GO(s, 'tKAL', A('F04@kalkıyordu'))+.36, F05_apollon=A("F05@Apollon'a"))
+    s = 's_F1'; a.update(F01_muzik_doner=D[0], F01_iplik_duser=GO(s, 'tVE', A('F01@ve')+.06), F03_cekis_1=GO(s, 'tISR', A('F03@ısrar')), F03_cekis_2=GO(s, 'tETT', A('F03@etti')), F03_iplik_kalkar=GO(s, 'tANL', A('F03@anlat')), F04_dalga=GO(s, 'tDEN', A('F04@deniz'))+.32, F04_dalga_2=GO(s, 'tKAL', A('F04@kalkıyordu'))+.36, F05_apollon=A("F05@Apollon'a"))
     sira('F06_gun', ara('F06@on', 'F06@açmadı$', 10)); a.update(F06_isim=A('F06@söyledi'), F07_rahat_nefes=A('F07@rahat'), F07_benim_adimdi=A('F07@adımdı'))
     s = 's_F2_masal'; u = GO(s, 'tGOT', A('F08@götürecekleri')); a.update(F08_cekis_1=u+.04, F08_cekis_2=u+.42, F08_ip_kopar=GO(s, 'tKOP', A('F08@koparıp'))+.03, F08_camur=GO(s, 'kDUS', A('F08@Bütün')+.10)+.06, F08_sazlar=A('F08@sazların'), F08_mizrak=GO(s, 'tYAT', A('F08@yattım'))-.22, F08_gemiler_gider=GO(s, 'tYEL', A('F08@yelken')))
     a.update(F09_ev_toz=GO(s, 'tEVI', A('F09@evim'))+.02, F09_yol_toz=GO(s, 'tDNC', A('F09@dönecek')), F09_cocuk_toz=GO(s, 'tCOC', A('F09@Çocuklarımı'))+.24, F09_dagilir=GO(s, 'tACI', A('F09$')+.10))
@@ -95,10 +96,10 @@ def anlar():
     s = 's_L_cayir'; a.update(L04_onlerine=GO(s, 'tBUM', A('L04@ben#2')+.02), L04_bilek=GO(s, 'tCIK', A('L04@çıktım'))+.10, L04_altin_dokulur=GO(s, 'tKUZ', A('L04@Kuzenimdi'))+.02, L04_kuzen=A('L04@Kuzenimdi'))
     s = 's_L_sur'; u = GO(s, 'tDUV', A('L06@duvarı')+.05); a.update(L06_on_yil=GO(s, 'tY1', A('L06@yetmedi')), L06_bin_gemi=GO(s, 'tY2', A('L06@yetmedi#2')), L06_asil=GO(s, 'tY3', A('L06@yetmedi#3')), L06_damla=GO(s, 'tTIK', A('L06@duvarı')-.05), L06_duvar=u+.05, L06_duvar_2=u+.40, L06_duvar_3=u+.72)
     # M
-    s = 's_M'; sira('M01_halka', GL(s, 'tHAL', [A('M01@demir')+.02+i*.34 for i in range(4)])[:4]); u = GO(s, 'tDort', A('M02@dört')); sira('M02_levha', [u+i*.17 for i in range(4)]); sira('M05_levha', [A('M05')+i*.16 for i in range(4)]); a.update(M_geri_baslar=GO(s, 'tSar', A('M02$')+.12), M_geri_biter=Z.Z['TEKRAR']['R1']['s'], M05_kapak_aralanir=A('M05@kapatmadın'), M06_masal_doner=GO(s, 'tMAS', A('M06')-.06), M06_ip_kopar=GO(s, 'tKac', A('M06@kaçtım'))+.03, M06_gemiler=GO(s, 'tGem', A('M06@Gemiler'))-.12, M06_sessizlik=GO(s, 'tDUR', A('M06$')+.05), M06_yaldiz_dokulur=GO(s, 'tDOK', A('M07')-1.95))
-    a.update(M07_yuz_1=GO(s, 'tSON', A('M07')-.42)+.02, M07_yuz_2=GO(s, 'tY2', A('M07@mıydın')-.10)+.18, M07_yuz_3=GO(s, 'tY3', A('M07$')+.10)+.20, M09_kapaga=GO(s, 'tSAV', A('M09$')+.55))
+    s = 's_M'; sira('M01_halka', GL(s, 'tHAL', [A('M01@demir')+.02+i*.34 for i in range(4)])[:4]); u = GO(s, 'tDort', A('M02@dört')); sira('M02_levha', [u+i*.17 for i in range(4)]); sira('M05_levha', [A('M05')+i*.16 for i in range(4)]); a.update(M_geri_baslar=GO(s, 'tSar', A('M02$')+.12), M_geri_biter=Z.Z['TEKRAR']['R1']['s'], M02_karanlik=GO(s, 'tBu', A('M02'))-.10, M05_kapaga_iner=GO(s, 'tKAP', A('M05@kapatmadın')-.30), M05_kapak_aralanir=GO(s, 'tKAP', A('M05@kapatmadın')-.30)+.56, M06_masal_doner=GO(s, 'tMAS', A('M06')-.06), M06_ip_kopar=GO(s, 'tKac', A('M06@kaçtım'))+.03, M06_gemiler=GO(s, 'tGem', A('M06@Gemiler'))-.12, M06_sessizlik=GO(s, 'tDUR', A('M06$')+.05), M06_yaldiz_dokulur=GO(s, 'tDOK', A('M07')-1.95))
+    a.update(M07_yuz_1=GO(s, 'tSON', A('M07')-.42)+.02, M07_yuz_2=GO(s, 'tY2', A('M07@mıydın')-.10), M07_yuz_3=GO(s, 'tY3', A('M07$')+.10), M09_kapaga=GO(s, 'tSAV', A('M09$')+.55))
     # N
-    s = 's_N'; sira('N01_durtme', GL(s, 'TIK', [A('N01')-.03, A('N01')+.15])[:2]); u = GO(s, 'tPAR', min(A('N01@şu')-.03, A('N02@Kapak')-1.)); sira('N01_parmak', [u+q+.10 for q in (0, .10, .19, .29)]); u = GO(s, 'tKON', A('N02@bizimkiler')+.10); a['N02_kapak'] = GO(s, 'tACI', A('N02@açıldı')-.10); sira('N02_inis', [u+q for q in GL(s, 'KON', [0., .31, .52, .93, 1.16])]); a.update(N02_kapilar=GO(s, 'tKAP', A('N02@kapılarını')), N02_kapi_acilir=GO(s, 'tACT', A('N02@açtılar$')+.10), N02_yangin=GO(s, 'tYAN', A('N02@yandı'))); u = GO(s, 'tSEH', A('N02@Şehir')); sira('N02_pencere', [u+(a['N02_yangin']-.10-u)*q for q in (.02, .42, .70, .90)])
+    s = 's_N'; sira('N01_durtme', GL(s, 'TIK', [A('N01')-.03, A('N01')+.15])[:2]); u = GO(s, 'tPAR', min(A('N01@şu')-.03, A('N02@Kapak')-1.)); sira('N01_parmak', [u+q+.10 for q in (0, .10, .19, .29)]); u = GO(s, 'tKON', A('N02@bizimkiler')+.10); a['N02_kapak'] = GO(s, 'tACI', A('N02@açıldı')-.10); sira('N02_inis', [u+q for q in GL(s, 'KON', [0., .31, .52, .93, 1.16])]); a.update(N02_kapilar=GO(s, 'tKAP', A('N02@kapılarını')), N02_kapi_acilir=GO(s, 'tACT', A('N02@açtılar$')+.10), N02_yangin=GO(s, 'tYAN', A('N02@yandı')), N02_kule=GO(s, 'tKULE', A('N02$')+.60)); u = GO(s, 'tSEH', A('N02@Şehir')); sira('N02_pencere', [u+(a['N02_yangin']-.10-u)*q for q in (.02, .42, .70, .90)])
     a.update(N03_ip_duser=GO(s, 'tCOZ', A('N03@çözmüştü'))+.71, N03_ip=GO(s, 'tBAG', A('N03@bağladı')), N04_isik_kesilir=GO(s, 'tOLD', A('N04@öldürüldü'))+.05, N04_harfler_dokulur=GO(s, 'tDOK', A('N04$')+.55)); sira('N04_harf', [a['N04_harfler_dokulur']+q+.60 for q in GL(s, 'DUSS', [0., .30, .62, .92, 1.22, 1.62, 2.15])])
     a.update(N04_dalga=GO(s, 'tKUM', A('N04@kumsalda'))+.60, N04_serit_egilir=GO(s, 'tBSZ', A('N04@Başsız'))+.05); s = 's_N_serit'; u, v = GO(s, 'tICI', A('N05@içine')), GO(s, 'tGIC', A('N05$')+1.35); a.update(N05_mesale=GO(s, 't5', A('N05')), N05_ruzgar=u-.10, N05_bez_iner=u+.32+max(.34, A('N05$')-.24-u), N05_bez_duser=v+2.37, N06_murekkep=GO(s, 't6', A('N06'))-.03); s = 's_N'
     a.update(N05_ip_gicirdar=GO(s, 'tGIC', A('N05$')+1.35), N06_kapak_kapanir=GO(s, 'tONU', A('N06@onu'))+.22, N06_surgu_kapanir=GO(s, 'tSUR', A('N06$')+.62), son_ezgi=DUR-12.+.25); return {k: round(float(v), 3) for k, v in a.items()}
@@ -264,6 +265,9 @@ def bolum(ad, bas, son):
     def d(f): SEC[ad] = (f, bas, son); return f
     return d
 # ═══════════════════════════════════════════ BÖLÜMLER ═══════════════════════════════════════════
+def uc_yuz(B, k):
+    """üç yüz, üç düz kesme: kısa, kuru üç vuruş. mi, do#, boğuk tel"""
+    [(tel(B, m(AN[f'{k}_yuz_{i+1}']), n, -8.5, 'lir', p, {'oda': -16}, sus=.30), ses(B, tahta(.25, B.rn(), .5, 1.1), AN[f'{k}_yuz_{i+1}']-.004, -21, p, {'oda': -16})) for i, (n, p) in enumerate((('E4', -.3), ('C#4', .0)))]; bogul(B, m(AN[f'{k}_yuz_3']), 'D4', -11, .3); ses(B, tahta(.25, B.rn(), .55, .9), AN[f'{k}_yuz_3']-.004, -21, .3, {'oda': -16})
 @bolum('A', 0., 'B01')
 def b_A(B):
     a = AN; r = B.r; K = {'karin': -7}
@@ -273,7 +277,7 @@ def b_A(B):
     t = a['A02_beyaza_dalis']; Y = {'acik': -10}; ses(B, esinti(.62, B.rn(), 300, 3200, .66), t-.42, -20, 0, {'karin': -7, 'acik': -10}); yatak(B, KAL('soz'), [(t-.06, 0), (t+.30, .8), (a['A03_durur'], .8), (a['A03_durur']+.25, .10), (a['A03_ip_gerilir'], .12), (a['A03_ip_gerilir']+.5, .8), (a['A04_yuz_1'], .6), (a['A04_yuz_3']+.3, .2), (e('A05'), 0)], -16, 0, Y, -3)
     # atın karnına dalış, aralanan kapak; sonra üç yüz: mi, do#, boğuk tel (B'deki üç ismin habercisi)
     ses(B, esinti(.54, B.rn(), 200, 1800, .5), a['A03_karna_dalis']-.12, -20, 0, {'karin': -6}); t = a['A03_kapak_aralanir']; ses(B, zarfla(kapi_gicir(.42, B.rn(), (.85, 1.1), (0, .02)), [(0, 0), (.08, 1), (.42, .2)]), t, -17, 0, {'karin': -5}); ses(B, tahta(.3, B.rn(), .55, 1.1), t+.98, -20, 0, {'karin': -4})
-    [tel(B, m(a[q]), n, -9, 'lir', p, {'oda': -9}, sus=.6) for q, n, p in (('A04_yuz_1', 'E4', -.3), ('A04_yuz_2', 'C#4', .0))]; bogul(B, m(a['A04_yuz_3']), 'D4', -12, .3)
+    uc_yuz(B, 'A04'); t = a['A05_ata_kesme']; vur(B, m(t), 'dum', -17, 0, .35, {'oda': -12})
     # "Sonra yeniden çektiler": ip gerilir, tekerlek kıpırdar
     t = a['A02_ip_gerilir']; ses(B, kapi_gicir(.62, B.rn(), (.8, 1.1), (0, .1)), t-.50, -12, .2, K); ses(B, zarfla(araba(1.35, B.rn(), .8), [(0, 0), (.10, 1), (.8, .7), (1.35, 0)]), t+.02, -12, -.1, {'karin': -8})
     # dört haberci: her demirde kamera bir adım geri; altındaki gövde de uzaklaşır
@@ -283,19 +287,50 @@ def b_A(B):
     t = a['A03_ip_gerilir']; ses(B, kapi_gicir(.6, B.rn(), (.75, 1.), (0, .1)), t-.10, -17, .3); ses(B, zarfla(araba(1.6, B.rn(), .8), [(0, 0), (.15, 1), (.7, .8), (1.6, 0)]), t+.08, -16, 0, {'acik': -9})
     # "oradaydım": atın gözünün karanlığına inerken pes bir dem
     t0, t1 = m('A05@Biliyorum'), m('B01'); dem(B, 'B1 F#2', t0, t1+.3, -15, atak=1.6); dem(B, 'B2', t0+.6, t1+.2, -19, atak=1.6); x = bant(r.standard_normal(int(1.5*SR)), 140, 900, n=1); x = x/x.std()*np.interp(np.arange(len(x))/len(x), [0, .72, .86, 1], [0, 1, .25, 0])**1.6; ses(B, x*db(REF-gur(x)), a['A05_goz_bebegi']-1.22, -18, 0, {'salon': -8})
+def citir(r, z, sik, F=(1100, 1900, 3100, 4700, 6800), tau=.0008):
+    """kâğıdın, kumun, kuru otun sesi: rastgele anlarda binlerce minik kırılma, her birinin tınısı başka. z: örnek örnek yoğunluk (0..1)"""
+    n = len(z); o = np.zeros(n)
+    for f in F: k = (r.random(n) < sik/len(F)/SR*z)*r.exponential(1., n)**1.5*r.choice((-1, 1), n); u = np.arange(int(tau*7*SR))/SR; f = f*r.uniform(.85, 1.18); o += konv(k, np.exp(-u/(tau*r.uniform(.6, 1.6)))*np.sin(2*np.pi*f*u+r.uniform(0, 6.3)), n)*(1900/f)**.35
+    return o
+def kagit(r, sn=.52):
+    """ağır paçavra kâğıdın çevrilişi: yaprak kalkarken lifler çıtırdar, havayı iter, sn'nin %72'sinde yumuşak bir tokla yatar"""
+    n = int((sn+.30)*SR); t = np.arange(n)/SR; k = int(.72*sn*SR); T = k/SR; z = np.interp(t, [0, .05, .35*T, .7*T, T, T+.05, T+.28], [0, .35, .45, 1., .75, .30, 0])*np.clip(.55+.75*yavas(r, n, 11, SR), .04, 1.6)
+    c = citir(r, np.clip(z, 0, 1)**1.3, 2600); w = bant(r.standard_normal(n), 700, 4200, n=1); w = w/w.std()*np.clip(.5+.6*yavas(r, n, 31, SR), .05, 2)*z; o = c/np.abs(c).max()+.085*w; q = kayit('wings', .35, 160.); q = hizla(q[int(.10*SR):int(1.05*SR)], .95/(T+.25))[:n]; o[:len(q)] += .22*q/np.abs(q).max()
+    u = t[:n-k]; y = bant(r.standard_normal(n-k), 130, 900, n=1)*np.exp(-u/.020)*np.minimum(1, u/.0025); o[k:] += .5*y/np.abs(y).max(); return uclar(o, .004, .08)*db(REF-gur(o))
+def tuy(sn, r):
+    """tüy kalem: harf harf çizikler; aşağı çekiş bastırarak, yukarı çekiş hafif; uç kâğıdın lifine takılır"""
+    n = int((sn+.1)*SR); o = np.zeros(n); T = 0.; i_ = 0
+    while T < sn-.04:
+        as_ = i_ % 2 == 0; h = min(float(np.exp(r.normal(np.log(.085 if as_ else .055), .42))), sn-T, .24); k = max(400, int(h*SR)); u = np.arange(k)/k; g = (1. if as_ else .42)*r.uniform(.5, 1.15); z = np.sin(np.pi*u**(.6 if as_ else 1.1))**.8*np.clip(.6+.7*yavas(r, k, 38, SR), .05, 1.5)
+        c = citir(r, np.clip(z, 0, 1), 5200, (1700, 2600, 3700, 5200, 7000), .0005); w = bant(r.standard_normal(k), 1500, 5200, n=1); y = c/(c.std()+1e-9)*.8+w/w.std()*z*.55; i = int(T*SR); q = min(k, n-i); o[i:i+q] += (y*g)[:q]; T += h+(r.uniform(.004, .03) if r.random() < .7 else r.uniform(.07, .16)); i_ += 1
+    return uclar(yuk(o, 500), .003, .04)*db(REF-gur(o))
+def firin(sn, r):
+    """fırın ağzı: körüğün bastığı nefes ve közün uğultusu yükselir, en yüksek yerinde kesilir"""
+    n = int(sn*SR); t = np.arange(n)/n; q = kayit('wings', .25, 70.); q = np.interp(np.linspace(0, .56*SR, n), np.arange(len(q)), q); a = bant(r.standard_normal(n), 80, 380, n=1); b_ = bant(r.standard_normal(n), 380, 1500, n=1); w = 1+.35*np.clip(yavas(r, n, 9, SR), -1, 1); x = 1.7*q/np.abs(q).max()+(a/a.std()*.30+.16*b_/b_.std()*t)*w*t**1.6; return uclar(x, .03, .012)*db(REF-gur(x))
+def tin(r, m_='F#5', son=1.4):
+    """mine donar: tek, sıcak, camsı tın"""
+    f = float(hz(nota(m_))); n = int(son*2.4*SR); t = np.arange(n)/SR; o = sum(g*np.sin(2*np.pi*f*k*t+r.uniform(0, 6.3))*np.exp(-t/(son*u)) for k, g, u in ((1, 1., .44), (1.0007, .22, .30), (2.378, .34, .19), (2.390, .10, .15), (3.564, .17, .10), (4.93, .07, .06), (7.1, .05, .03))); k = bant(r.standard_normal(n), 900, 4200, n=1)*np.exp(-t/.004); o = o*np.minimum(1, (t+1/SR)/.0022)+.12*k/np.abs(k).max(); return uclar(o, 0, .3)*db(REF-gur(o))
 @bolum('B', 'B01', 'C01')
 def b_B(B):
-    a = AN; t0 = m('B01')-.08; t1 = m(a['B02_serit_1']); H = Harita((0, t0), (16, t1)); O_ = {'oda': -9, 'salon': -17}          # ezginin ilk duyuluşu: lir, tek başına
-    tel_ezgi(B, ezgi('A'), H, -6.5, 'lir', .05, O_, sus=2.2); B.r = np.random.default_rng(5)
-    for u, n, g in ((0, 'B2', -9), (0, 'F#3', -13), (4, 'D3', -14), (6, 'A2', -10), (6, 'E3', -14), (8, 'E2', -9), (8, 'B2', -13), (10, 'G3', -14), (12, 'A2', -10), (14, 'E3', -14)): tel(B, float(H(u)), n, g, 'bas' if nota(n) < 48 else 'lavta', -.25, O_)
-    dem(B, 'B1 F#2', t0, float(H(8)), -20); dem(B, 'E2 B2', float(H(8))-.3, t1+.6, -21); dem(B, 'A1 E2', t1, m(a['B03_priamos']), -20); dem(B, 'F#1 C#2', m(a['B03_priamos'])-.3, m(a['B03_gizli_isim'])+.5, -20)
-    for i, n in enumerate(('E6', 'C#6', 'D6')): tel(B, m(a[f'B02_serit_{i+1}']), n, -13, 'altin', -.3+.3*i, {'salon': -5}); tozu(B, m(a[f'B02_serit_{i+1}']), n=2, sure=.2, g=-27)                       # "üç isim": mi do# re, minyatür
-    # iki isim okunur, üçüncüsünün teli boğulur
-    t = m(a['B03_truva']); [tel(B, t+i*.03, n, g, tur, p, O_) for i, (n, g, tur, p) in enumerate((('A2', -9, 'bas', -.2), ('E3', -13, 'lavta', -.1), ('A3', -13, 'lavta', 0), ('E4', -5.5, 'lir', .05)))]
-    t = m(a['B03_priamos']); [tel(B, t+i*.03, n, g, tur, p, O_) for i, (n, g, tur, p) in enumerate((('F#2', -9, 'bas', -.2), ('C#3', -13, 'lavta', -.1), ('A3', -14, 'lavta', 0), ('C#4', -5.5, 'lir', .05)))]
-    bogul(B, m(a['B03_gizli_isim']), 'D4', -11, .1)
-    # denize dalış
-    t = a['B03_denize_dalis']; x = bant(B.r.standard_normal((int(1.6*SR), 2)), 250, 2600, n=1); x = x/x.std()*np.interp(np.arange(len(x))/len(x), [0, .5, .7, 1], [0, 1, .7, 0])[:, None]**1.5; ses(B, x*db(REF-gur(x)), t-.35, -15, 0, {'acik': -8}); yatak(B, su(), [(t, 0), (t+1.0, 1), (t+3., .55), (e('C02'), .4), (e('C02@Çoluk')+1, 0)], -9)
+    """lir tek başına; sayfada oda kurur. Fırında ezgi susar, mine donunca aynı ezgi renklenir: viol topluluğu açılır, cümlenin "mi"si TROIA'ya düşer. Vuruş baştan sona aynı (B01 -> mine 16 sekizlik, mine -> TROIA 8)"""
+    a = AN; t0 = m('B01')-.08; t1, t2, t3 = m(a['B02_mine']), m(a['B03_truva']), m(a['B03_priamos']); H = Harita((0, t0), (16, t1), (24, t2)); O_ = {'oda': -9, 'salon': -17}; Y_ = {'oda': -21}; S_ = {'salon': -7}; L = ezgi('A'); sy = m(a['B02_sayfa'])-.06
+    for q, y in (([q for q in L if H(q[0]) < sy], O_), ([q for q in L if H(q[0]) >= sy], Y_)): tel_ezgi(B, q, H, -6.5, 'lir', .05, y, sus=2.2 if y is O_ else 1.3)
+    r = B.r = np.random.default_rng(5)
+    for u, n, g in ((0, 'B2', -9), (0, 'F#3', -13), (4, 'D3', -14), (6, 'A2', -10), (6, 'E3', -14), (8, 'E2', -9), (8, 'B2', -13), (10, 'G3', -14), (12, 'A2', -10)): tel(B, float(H(u)), n, g, 'bas' if nota(n) < 48 else 'lavta', -.25, O_ if H(u) < sy else Y_, sus=None if H(u) < sy else 1.2)
+    dem(B, 'B1 F#2', t0, sy, -20, birak=.25); dem(B, 'E2 B2', float(H(8))-.2, float(H(14)), -22, Y_, birak=.5)
+    # sayfa: yakın ve kuru. "Vergilius yazdı": dize altınla dolar
+    ses(B, kagit(B.rn()), a['B02_sayfa']-.37, -13.5, 0, {'oda': -20}); t, k = a['B02_dize'], a['B02_dize_biter']; ses(B, tuy(k-t, B.rn()), t, -19, 0, {'oda': -20}); [tel(B, m(t+(k-t)*q), n, -25, 'altin', -.35+.7*q, {'oda': -14}, sus=.5) for q, n in ((.12, 'A5'), (.42, 'B5'), (.70, 'E6'), (.96, 'F#6'))]; ses(B, esinti(.44, B.rn(), 220, 1700, .45), a['B02_yukari']-.04, -21, 0, {'oda': -14})
+    # fırın: nefes yükselir, mine donar; müzik açılır
+    t = a['B02_firin']; ses(B, firin(a['B02_mine']-t+.16, B.rn()), t-.16, -11, .1, {'oda': -13}); ses(B, tin(B.rn()), a['B02_mine'], -8.5, .05, {'salon': -7}); [tel(B, t1+i*.018, n, -8-.5*i, 'lir', -.2+.1*i, S_, sus=2.6) for i, n in enumerate(('D3', 'A3', 'D4', 'F#4'))]; tel(B, t1, 'D2', -8, 'bas', -.1, S_)
+    konsort(B, [(t1-.02, 'D2 A2 F#3 A3'), (float(H(20)), 'B1 F#2 D3 B3'), (float(H(22)), 'A1 E2 C#3 A3'), (t2, 'A1 E2 A2 E3'), (m('B03@Truva$')+.15, None)], -9, 3, S_, atak=.07, parlak=.7, kabar=.4, birak=1.1); yay_ezgi(B, ezgi('A', 0, 9), Harita((0, t1), (8, t2)), -7, 'tiz', -.1, {'oda': -9, 'salon': -9}, vib=17, kabar=.4, parlak=.8, kisi=2, son=t2+1.1); tel_ezgi(B, ezgi('A', 0, 8), Harita((0, t1), (8, t2)), -10, 'lavta', .25, S_, sus=2.)
+    # "üç isim": iki şerit mi ve do# der, üçüncüsünü parıltı örter
+    for i, n in enumerate(('E6', 'C#6')): t = a[f'B02_serit_{i+1}']; tel(B, m(t), n, -12, 'altin', (.35, -.35)[i], {'salon': -6}); ses(B, tahta(.2, B.rn(), .42, 1.2), t-.004, -20, (.35, -.35)[i], {'oda': -14})
+    t = a['B02_serit_3']; x = alc(tel_ses(nota('D5'), 'altin', .5, 1), 620, n=2); x = x[:int(.5*SR)]*np.exp(-np.arange(int(.5*SR))/SR/.13); B.koy('calgi', x*db(REF-gur(x)), m(t), -15, -.15, {'oda': -10}); ses(B, esinti(.30, B.rn(), 1500, 7000, .35), t-.08, -22, -.15, {'oda': -12})
+    # TROIA ve PRIAMVS düz kesmeyle okunur; kamera üçüncüsünün karanlığından geçer: alçak bir nefes, boğulan tel
+    [tel(B, t2+i*.02, n, g, tur, p, O_) for i, (n, g, tur, p) in enumerate((('A2', -9, 'bas', -.2), ('E3', -13, 'lavta', -.1), ('A3', -13, 'lavta', 0), ('E4', -5.5, 'lir', .05)))]
+    [tel(B, t3+i*.02, n, g, tur, p, O_) for i, (n, g, tur, p) in enumerate((('F#2', -9, 'bas', -.2), ('C#3', -13, 'lavta', -.1), ('A3', -14, 'lavta', 0), ('C#4', -5.5, 'lir', .05)))]; dem(B, 'A1 E2', t2+.8, t3, -21); dem(B, 'F#1 C#2', t3-.2, m(a['B03_gizli_isim'])+.2, -20)
+    t = a['B03_golge']; ses(B, esinti(.66, B.rn(), 75, 520, .42), t-.10, -14, .1, {'oda': -9}); bogul(B, m(a['B03_gizli_isim']), 'D4', -11, .1)
+    t = a['B03_deniz']; yatak(B, su(), [(t-.10, 0), (t+.30, .7), (e('C01')+.5, 1), (e('C01$'), .6), (e('C02'), .4), (e('C02@Çoluk')+1, 0)], -9)
 @bolum('C', 'C01', 'D01')
 def b_C(B):
     a = AN; r = B.r
@@ -409,7 +444,7 @@ def b_E(B):
     # baş kalkar: tek viol, ezgi yalvarır; "Sustular"ın altında yalnız onun mi'si kalır
     H = Harita((0, m(u1)-.06), (8, m('E03$')-.35), (16, m('E05')-.1)); yay_ezgi(B, ezgi('A'), H, -7.5, 'tenor', -.1, {'oda': -7, 'salon': -16}, kisi=1, vib=20, kabar=.45, parlak=.9); dem(B, 'B1 F#2', m(u1), m('E05')+.2, -19); dem(B, 'D3', float(H(8)), m('E05'), -22)
     # "Ne olduysa anlatacağım": B01'deki lirin tıpatıp aynı cümlesi (anlatan aynı adam)
-    dem(B, 'E2 B2', m('E05')-.2, m('E05@Ne')+.2, -20); t0 = m('E05@Ne')-.08; h = (m(a['B02_serit_1'])-m('B01')+.08)/16; H = Harita((0, t0), (16, t0+16*h)); son = m('E06')-.25; O_ = {'oda': -9, 'salon': -17}; s_ = B.r; B.r = np.random.default_rng(int(hashlib.md5(b'B').hexdigest()[:8], 16)); tel_ezgi(B, ezgi('A', 0, 9), H, -6.5, 'lir', .05, O_, sus=2.2); B.r = np.random.default_rng(5)
+    dem(B, 'E2 B2', m('E05')-.2, m('E05@Ne')+.2, -20); t0 = m('E05@Ne')-.08; h = (m(a['B02_mine'])-m('B01')+.08)/16; H = Harita((0, t0), (16, t0+16*h)); son = m('E06')-.25; O_ = {'oda': -9, 'salon': -17}; s_ = B.r; B.r = np.random.default_rng(int(hashlib.md5(b'B').hexdigest()[:8], 16)); tel_ezgi(B, ezgi('A', 0, 9), H, -6.5, 'lir', .05, O_, sus=2.2); B.r = np.random.default_rng(5)
     for u, n, g in ((0, 'B2', -9), (0, 'F#3', -13), (4, 'D3', -14), (6, 'A2', -10), (6, 'E3', -14), (8, 'E2', -9), (8, 'B2', -13)): tel(B, float(H(u)), n, g, 'bas' if nota(n) < 48 else 'lavta', -.25, O_)
     B.r = s_; dem(B, 'B1 F#2', t0, float(H(8)), -20); dem(B, 'E2 B2', float(H(8))-.3, son, -20)
     # altın iplik: dudaktan çıkan ince, yüksek ses; donmadan sonra da ortam sürer
@@ -417,8 +452,8 @@ def b_E(B):
     yatak(B, k, [(e('E05'), 0), (e('E05')+1.5, .5), (e('E06'), .8), (e('E06$'), 1), (D[0]+.9, 1), (e('F01@kurnazların'), .55), (e('F01$'), .6), (e('F02'), .8), (e('F03'), .8), (e('F03$'), .5), (e('F04')+.6, 0)], -13, 0, {'acik': -10}); yatak(B, su(), [(e('E05')+.5, 0), (e('E06'), .8), (D[0]+.9, .8), (e('F01$'), .3), (e('F02$'), .5), (e('F04'), 0)], -18)
 @bolum('EF', 'E06', 'F02')
 def b_EF(B):
-    """birinci donmanın kestiği cümle: ikinci fa#'in ortasında kesilir, görüntü yürüdükten GEC sn sonra aynı örnekten sürer; "ve…"de do#'te yarım kalır"""
-    u = .40; H = Harita((0, m(D[0])-5*u), (5, m(D[0])), (24, m(AN['F01_iplik_duser'])-GEC-.02)); son = float(H(24)); L = ezgi('AK', 0, 24); O_ = {'salon': -7}
+    """birinci donmanın kestiği cümle: ikinci fa#'in ortasında kesilir, görüntü yürüyünce aynı örnekten sürer; "ve…"de do#'te yarım kalır"""
+    u = .40; H = Harita((0, m(D[0])-5*u), (5, m(D[0])), (24, m(AN['F01_iplik_duser'])-.02)); son = float(H(24)); L = ezgi('AK', 0, 24); O_ = {'salon': -7}
     yay_ezgi(B, L, H, -7.5, 'tiz', -.15, {'oda': -9, 'salon': -13}, son=son, kisi=2, vib=16, kabar=.4, birak=.22); tel_ezgi(B, [(b, d, n+12) for b, d, n in L], H, -9, 'altin', .2, O_, son=son, sus=2.)
     ak = lambda v: 'F#2 D3 A3 D4 E4 A4 D5' if v < 6 else 'C#3 E3 A3 C#4 E4 A4 C#5' if v < 8 else 'E2 B2 G3 B3 D4 F#4 B4' if v < 12 else 'A2 E3 G3 B3 D4 E4 A4' if v < 16 else 'B2 F#3 A3 B3 D4 F#4 A4' if v < 22 else 'F#2 C#3 A3 C#4 E4 A4 C#5'
     ceng(B, H, 0, 23.9, ak, -15.5, 1., (0, 2, 4, 5, 3, 4), O_, .12, son=son-.1); konsort(B, [(float(H(0)), 'F#2 D3 A3 D4'), (float(H(6)), 'C#3 E3 A3 C#4'), (float(H(8)), 'E2 B2 G3 D4'), (float(H(12)), 'A2 E3 G3 D4'), (float(H(16)), 'B2 F#3 A3 D4'), (float(H(22)), 'F#2 C#3 A3 E4'), (son, None)], -12.5, 2, {'salon': -8}, birak=.3)
@@ -629,7 +664,7 @@ def b_L(B):
     bogul(B, m(a['L01_gizli_isim']), 'D4', -10, .1); t = m(a['L02_sinon']); konsort(B, [(m('L02')-.15, 'E2 B2 G3 D4'), (m('L02@benim')-.05, 'A1 E2 G3 C#4'), (t, 'D2 A2 F#3 D4'), (m('L03')+.2, None)], -11.5, 3, S_, parlak=.6, birak=1.4, kabar=.3); [tel(B, t+q, n, g, tur, p, S_) for q, n, g, tur, p in ((0, 'D2', -8, 'bas', 0), (0, 'D4', -4, 'lir', 0), (.01, 'A3', -11, 'lavta', -.2), (.02, 'D5', -9, 'altin', .2), (.04, 'F#5', -13, 'altin', .35), (.06, 'D6', -14, 'altin', .1))]; tozu(B, t+.1, 'D6 F#6 A6 D7', 7, 1.6, -22)
     # herkes kendi sesiyle: rahibin koşan pesi, kralın topluluğu, Kassandra'nın aynası; genç adam anlatıcının liriyle
     H = Harita((0, m('L03')), (8, m('L03')+8*.155)); [B.koy('calgi', yay(soz(ezgi('A', 0, 8, -12), H)[1], 'pes', B.rn(), atak=.035, birak=.1, dip=.75, parlak=.9, hisir=.12, vib=0), m('L03'), -11, p, O_) for p in (-.3, .2)]; t = m('L03@kral'); konsort(B, [(t-.05, 'B1 F#2 D3 F#3'), (t+1.35, None)], -12, 2, O_, birak=.4)
-    t = m('L03@Kassandra'); yay_ezgi(B, [(0, 3, nota('F#5')), (3, 1, nota('G5')), (4, 2, nota('F#5')), (6, 1, nota('G5')), (7, 1.6, nota('A#5'))], Harita((0, t), (8, t+1.75)), -11, 'tiz', -.2, O_, kisi=1, vib=30, hiz=6.1, parlak=1., birak=.2); t = m('L03@genç'); tel_ezgi(B, ezgi('A', 0, 9), Harita((0, t), (8, t+8*.27)), -7, 'lir', .05, O_, sus=1.8); dem(B, 'B1 F#2', t, m('L04')+.2, -19)
+    t = m('L03@Kassandra'); yay_ezgi(B, [(0, 3, nota('F#5')), (3, 1, nota('G5')), (4, 2, nota('F#5')), (6, 1, nota('G5')), (7, 1.6, nota('A#5'))], Harita((0, t), (8, t+1.75)), -11, 'tiz', -.2, O_, kisi=1, vib=30, hiz=6.1, parlak=1., birak=.2); t = m('L03@genç'); tel_ezgi(B, ezgi('A', 0, 9), Harita((0, t), (8, m('L03$')+.02)), -7, 'lir', .05, O_, sus=1.8); dem(B, 'B1 F#2', t, m('L03$'), -19, birak=.25)          # son 'mi'yi geri sarma kapar (kayitlar)
     # altın dökülür: masalın çengi aynı cümleyi söyler, notaları eksilir, akordu düşer
     H = Harita((0, m('L04')-.1), (16, m('L04@Odisseus')-.05), (32, m('L04@Kuzenimdi')-.15)); r = B.r
     for i, (b, d, n) in enumerate(ezgi('AK')):
@@ -647,17 +682,20 @@ def b_L(B):
 @bolum('M', 'M01', 'N01')
 def b_M(B):
     a = AN; S_ = {'salon': -6}; O_ = {'oda': -9, 'salon': -15}
-    dem(B, 'B1 F#2', m('M01')-.1, m('M01@Sen')-.08, -16.5, birak=.12, atak=.6); [tel(B, m(a[f'M02_levha_{i+1}']), 'D5', -13, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
-    # "o demir sesini dört kez duydu": atın yüzünden geçen dört oyma halka; aynı demir, uzaktan ve boğuk
-    Q_ = [alc(oku(f'{EFK}/silah_{i+1}.wav')[:, None], 2200, n=1)[:, 0] for i in range(4)]; [ses(B, Q_[i], a[f'M01_halka_{i+1}'], -17-1.3*i, .36-.24*i, {'karin': -5, 'salon': -13}) for i in range(4)]
+    dem(B, 'B1 F#2', m('M01')-.1, m('M01@Sen')-.08, -16.5, birak=.12, atak=.6)
+    # karanlıkta dört dik levha yukarıdan ve aşağıdan ekrana çakılır: ağır, tok
+    for i in range(4): t = a[f'M02_levha_{i+1}']; p = -.6+.4*i; ses(B, tahta(1., B.rn(), 1.7+.18*i, .6), t-.004, -7.5+(1.5 if i == 3 else 0), p, {'karin': -8, 'oda': -14}); ses(B, uclar(alc(kazma(B.rn(), 0., 1.05), 2600, n=1), .0005, .05), t, -13, p, {'oda': -13}); vur(B, m(t), 'davul', -14+(3 if i == 3 else 0), p*.5, .8, {'oda': -12})
+    # "o demir sesini dört kez duydu": her demirde atın yanağına bir çentik; aynı demir, uzaktan ve boğuk
+    Q_ = [alc(oku(f'{EFK}/silah_{i+1}.wav')[:, None], 2200, n=1)[:, 0] for i in range(4)]; [ses(B, Q_[i], a[f'M01_halka_{i+1}'], -17-1.3*i, .36-.24*i, {'karin': -5, 'salon': -13}) for i in range(4)]; [ses(B, kazma(B.rn(), .06, 2.5), a[f'M01_halka_{i+1}']+.012, -17.5, .30-.2*i, {'oda': -16}) for i in range(4)]
     # (geri sarma ve dört tekrar: müzik yok. Bkz. geri_sar)
-    dem(B, 'F#1 F#2', m('M05'), m(a['M05_kapak_aralanir'])-.05, -18, birak=.15); t = a['M05_kapak_aralanir']; ses(B, zarfla(kapi_gicir(.75, B.rn(), (.55, .75), (0, .05)), [(0, .3), (.1, 1), (.75, .4)]), t+.02, -13, 0, {'karin': -5, 'oda': -12}); [tel(B, m(a[f'M05_levha_{i+1}']), 'D5', -16, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
+    dem(B, 'F#1 F#2', m('M05'), m(a['M05_kapaga_iner'])+.05, -18, birak=.15); t = a['M05_kapaga_iner']; [ses(B, tahta(v, B.rn(), b, .9), t+q, g, p, {'karin': -7, 'oda': -13}) for q, v, b, g, p in ((.17, .4, .85, -15, -.3), (.26, .45, .95, -13.5, .2), (.36, .5, .9, -13, -.1), (.47, .7, 1.25, -10, .05))]          # levhalar kapağın tahtalarına oturur
+    t = a['M05_kapak_aralanir']; ses(B, zarfla(kapi_gicir(.75, B.rn(), (.55, .75), (0, .05)), [(0, .3), (.1, 1), (.75, .4)]), t+.02, -13, 0, {'karin': -5, 'oda': -12}); [tel(B, m(a[f'M05_levha_{i+1}']), 'D5', -15, 'altin', -.45+.3*i, O_, sus=.12) for i in range(4)]
     # altın masal bir an döner; ip kopunca çeng de kopar. Gemiler donar, deniz susar: üç saniye kimse konuşmaz, yalnız yaldızın dökülüşü zar zor duyulur
     s = m(a['M06_ip_kopar']); H = Harita((0, m(a['M06_masal_doner'])), (10, s)); tel_ezgi(B, [(b, d, n+12) for b, d, n in ezgi('C', 0, 12)], H, -9, 'altin', .1, S_, sus=1.6, son=s); [tel(B, float(H(u)), n, -13, 'altin', p, S_, sus=1.6) for u, n, p in ((0, 'E3', -.3), (2, 'B3', -.1), (4, 'G3', -.2), (6, 'B2', -.3), (8, 'A2', -.3))]
     t = a['M06_ip_kopar']; ses(B, uclar(kapi_gicir(.42, B.rn(), (.9, 1.2), (0, .05)), .1, .02), t-.40, -14, .2, {'salon': -9}); ses(B, tahta(1., B.rn(), .55, 1.2), t, -9, .1, {'salon': -7}); tel(B, m(t), 'D2', -9, 'altin', 0, S_, v=.95, sus=.8)
     t, k = a['M06_gemiler'], a['M06_sessizlik']; yatak(B, su(), [(t-.15, 0), (t+.25, 1), (k-.03, 1), (k, 0)], -12); ef(B, 'dokulme', a['M06_yaldiz_dokulur'], -25, .1, .22, 1.9, .01, .5, yan={'salon': -6})
     # "Aptal mıydın?": açılıştaki üç yüz, aynı üç ses
-    [tel(B, m(a[q]), n, -9, 'lir', p, O_, sus=.6) for q, n, p in (('M07_yuz_1', 'E4', -.3), ('M07_yuz_2', 'C#4', .0))]; bogul(B, m(a['M07_yuz_3']), 'D4', -12, .3); ses(B, esinti(.42, B.rn(), 250, 2400, .45), a['M09_kapaga']-.06, -17, 0, {'karin': -8})
+    uc_yuz(B, 'M07'); ses(B, esinti(.42, B.rn(), 250, 2400, .45), a['M09_kapaga']-.06, -17, 0, {'karin': -8})
     # "İkinize de ben anlattım": lirin iki notası
     t = m('M08@Onlar')-.1; konsort(B, [(t, 'G1 D2 B2 F#3'), (m('M09')-.1, 'A1 E2 G2 E3'), (m('M09$')+.45, None)], -14.5, 2, S_, parlak=.4, uc=5000, birak=.7); t = m('M09$')+.10; tel(B, t, 'E4', -7, 'lir', 0, O_); tel(B, t+.45, 'C#4', -7.5, 'lir', 0, O_)
 @bolum('N', 'N01', DUR)
@@ -679,7 +717,7 @@ def b_N(B):
     t = a['N06_surgu_kapanir']; n = int(.34*SR); x = bant(r.standard_normal(n), 280, 2300, n=1)*(.4+.6*np.abs(np.sin(np.pi*np.arange(n)/SR*34)))*np.interp(np.arange(n)/n, [0, .2, .92, 1], [0, .7, 1, 0]); ses(B, x*db(REF-gur(x)), t-.33, -12, 0, {'karin': -6}); ses(B, tahta(1., B.rn(), 1.5), t-.004, -3.5, 0, {'karin': -4, 'salon': -17})
     H = Harita((0, m(a['son_ezgi'])), (23, m(DUR)-1.95)); tel_ezgi(B, ezgi('AK', 0, 24), H, -8, 'lir', .05, {'oda': -7, 'salon': -13}, sus=None); [tel(B, float(H(u)), n, -13, 'bas', -.2, {'oda': -9}) for u, n in ((0, 'B1'), (8, 'E2'), (16, 'B1'), (22, 'A1'))]
 # ═══════════════════════════════════════════ KURULUM ═══════════════════════════════════════════
-_KOD = open(__file__).read(); _UST = _KOD[:_KOD.index('# ═══════════════════════════════════════════ BÖLÜMLER')]; _ORTAK = hashlib.md5((_UST[_UST.index('CUMLE = dict('):]+_UST[_UST.index('ON, KUY'):_UST.index('class Harita')]+repr((SUSMAZ, GEC, P_))+open(f'{KOK}/calgi.py').read()).encode()).hexdigest()
+_KOD = open(__file__).read(); _UST = _KOD[:_KOD.index('# ═══════════════════════════════════════════ BÖLÜMLER')]; _ORTAK = hashlib.md5((_UST[_UST.index('CUMLE = dict('):]+_UST[_UST.index('ON, KUY'):_UST.index('class Harita')]+repr(P_)+open(f'{KOK}/calgi.py').read()).encode()).hexdigest()
 _YARD = {q: globals()[q] for q in __import__('re').findall(r'^def (\w+)\(', _KOD[_KOD.index('# ═══════════════════════════════════════════ BÖLÜMLER'):], __import__('re').M) if not q.startswith('b_') and q in globals()}
 def yardimcilar(f):
     """bölümün kullandığı, bu dosyada tanımlı küçük seslerin kaynak metni (onlar değişince de bölüm yeniden üretilir)"""
@@ -692,7 +730,7 @@ def yardimcilar(f):
 def anahtar(ad):
     """bölümün kodu + kendi çevresindeki sözlerin göreli zamanı: anlatım kayınca yalnız içi değişen bölüm yeniden üretilir"""
     f, b0, b1 = SEC[ad]; t0, t1 = _t(b0), _t(b1); g = lambda t: round(t-t0, 3); yak = lambda t: t0-14 < t < t1+14
-    v = [ad, g(t1), [(k, [(w, g(p), g(q)) for w, p, q in c['w']]) for k, c in Z.C.items() if yak(c['s']) or yak(c['e'])], [g(d) for d in DH if yak(d)], [(g(d), s, u) for d, s, u in zip(D, SD, SUS) if yak(d)], [(g(q['s']), g(q['son'])) for q in Z.Z['TEKRAR'].values() if yak(q['s'])], g(DUR) if yak(DUR-12) else 0, round(AN['B02_serit_1']-A('B01'), 3) if ad == 'E' else 0, {k: g(v) for k, v in AN.items() if k[0] == ad[0] or f"'{k}'" in inspect.getsource(f)}]
+    v = [ad, g(t1), [(k, [(w, g(p), g(q)) for w, p, q in c['w']]) for k, c in Z.C.items() if yak(c['s']) or yak(c['e'])], [g(d) for d in DH if yak(d)], [(g(d), s, u) for d, s, u in zip(D, SD, SUS) if yak(d)], [(g(q['s']), g(q['son'])) for q in Z.Z['TEKRAR'].values() if yak(q['s'])], g(DUR) if yak(DUR-12) else 0, round(AN['B02_mine']-A('B01'), 3) if ad == 'E' else 0, {k: g(v) for k, v in AN.items() if k[0] == ad[0] or f"'{k}'" in inspect.getsource(f)}]
     dosya = sorted((q, os.path.getsize(f'{EFK}/{q}')) for q in os.listdir(EFK)); return hashlib.md5((_ORTAK+inspect.getsource(f)+yardimcilar(f)+json.dumps(v)+repr(dosya)).encode()).hexdigest()[:12]
 yol = lambda ad: f'{ONB}/bolum_{ad}_{anahtar(ad)}'
 def uret(ad):
@@ -700,8 +738,8 @@ def uret(ad):
     for iz, x in o.items(): np.save(f'{p}_{iz}.npy', x)
     for q in sorted((q for q in os.listdir(ONB) if q.startswith(f'bolum_{ad}_')), key=lambda q: -os.path.getmtime(f'{ONB}/{q}'))[4:]: os.remove(f'{ONB}/{q}')          # son iki hâl kalır
     return ad, round(time.time()-t, 1)
-def kes_yapistir(o, x, c0, C_, S_, son=None, ek=0.):
-    """x (c0'dan başlayan kendi zamanında) -> video: C_ anlarında S_ kadar sessizlik girer (3 ms uçlar). ek: ilk kesimden sonra fazladan gecikme"""
+def kes_yapistir(o, x, c0, C_, S_):
+    """x (c0'dan başlayan kendi zamanında, yankısıyla) -> video: C_ anlarında S_ kadar sessizlik girer (3 ms uçlar)"""
     n = len(x); K_ = [int(round((c-c0)*SR)) for c in C_]; sinir = [0]+[min(n, max(0, k)) for k in K_]+[n]; f = int(.003*SR)
     for j in range(len(sinir)-1):
         a, b = sinir[j], sinir[j+1]
@@ -709,27 +747,32 @@ def kes_yapistir(o, x, c0, C_, S_, son=None, ek=0.):
         y = x[a:b].copy(); w = np.linspace(0, 1, f)[:, None].astype(f32)
         if j > 0 and 0 < K_[j-1] < n: y[:f] *= w
         if j < len(K_) and 0 < K_[j] < n: y[-f:] *= w[::-1]
-        i = int(round(c0*SR))+a+int(round((sum(S_[:j])+(ek if j > 0 else 0))*SR)); s = max(0, -i); k = min(len(y), len(o)-i)
+        i = int(round(c0*SR))+a+int(round(sum(S_[:j])*SR)); s = max(0, -i); k = min(len(y), len(o)-i)
         if k > s: o[i+s:i+k] += y[s:k]
-def geri_sar(mix):
-    """film geri sarar: kendi sesi (müzik, efekt, varsa anlatım) tersten, hızlanıp yavaşlayarak; sonra üç kısa ileri atlama"""
-    vo = f'{VERI}/vo.wav'; m_ = mix.copy()
-    if os.path.exists(vo): v = oku(vo).astype(f32)[:len(m_)]; m_[:len(v)] += v[:, None]*f32(.7)
-    o = np.zeros_like(mix[:int(24*SR)]); t0 = Z.video(AN['M_geri_baslar']); T = Z.video(AN['M_geri_biter'])-t0-.04; r = np.random.default_rng(9); R = list(Z.Z['TEKRAR'].values())
-    def tara(tb, T, v0, v1, tepe, ters, g):
-        t = 0.
-        while t < T:
-            u = t/T; s_ = u*u*(3-2*u); hz_ = 1+tepe*4*u*(1-u); L_ = r.uniform(.050, .075); p = v0+(v1-v0)*s_; n = int(L_*SR); i = int(p*SR); q = m_[max(0, i):max(0, i)+int(n*hz_)+2]
-            if len(q) > int(n*hz_): q = q[::-1] if ters else q; ix = np.arange(n)*hz_; j = ix.astype(int); w = (ix-j)[:, None]; y = (q[j]*(1-w)+q[np.minimum(j+1, len(q)-1)]*w)*np.hanning(n)[:, None]; rm = np.sqrt((y**2).mean())+1e-5; y = y*min(6., .055/rm); k = int((tb+t)*SR); o[k:k+n] += (y*g*min(1, t/.05+.2)*min(1, (T-t)/.06+.1)).astype(f32)
-            t += L_*.46
-    tara(.0, T, t0-.45, DV[0]-.25, 3.4, True, 1.); b0 = t0
-    D_ = list(DV)
-    for k in range(3): a = Z.video(R[k]['son'])-t0-.02; b = Z.video(R[k+1]['s'])-t0-.03; b = min(b, a+.42); tara(a, max(.12, b-a), D_[k]+1.5, D_[k+1]-1.2, 3.2, False, .75)
-    a = Z.video(R[1]['s'])-t0; tara(a-.30, .28, D_[1]-.03, D_[1]-(R[1]['e']-R[1]['s']), 1.2, True, .8)      # donmuş ikinci levha tekrar oynamadan önce kısacık geri sarılır
-    o = np.tanh(alc(o, 9000, n=1)*4)/4; return b0, uclar(o, .004, .01)
+def sar(m_, T, v0, v1, tavan=4., tane=.24, duz=.8):
+    """film hızla sarılır: okuma kafası T sn'de v0'dan v1'e (video sn) gider. Uçlarda sesin kendisi hızlanır ve yavaşlar (perdesi kayar, söz tersten seçilir); ortada kafa zıplar, hiçbir parça 'tavan' kattan hızlı okunmaz"""
+    n = int(T*SR); w = np.sin(np.pi*(np.arange(n)+.5)/n)**.8; yon = np.sign(v1-v0); lo, hi = -4., 16.
+    for _ in range(40): a = (lo+hi)/2; lo, hi = (a, hi) if np.exp(a*w).mean()*T < abs(v1-v0) else (lo, a)
+    h = np.exp(a*w); p = v0+yon*np.cumsum(h)/SR; L = int(min(tane, T/2.5)*SR)//2*2; pen = .5-.5*np.cos(2*np.pi*(np.arange(L)+.5)/L); o = np.zeros((n+L, 2)); ix = np.arange(L)-L/2
+    for c in range(0, n+L//2, L//2):
+        k = min(c, n-1); hz_ = min(h[k], tavan); q0 = p[k]*SR+yon*hz_*ix; i0 = int(max(0, q0.min()-400)); q = m_[i0:int(q0.max())+400].astype(np.float64)
+        if len(q) < 64: continue
+        q = alc(q, 20500/hz_, n=4) if hz_ > 1.15 else q; J = np.clip(q0-i0, 0, len(q)-1.001); ii = J.astype(int); f = (J-ii)[:, None]; y = q[ii]*(1-f)+q[ii+1]*f; y = y*min(8., .055/(np.sqrt((y**2).mean())+1e-5))**duz*pen[:, None]; b = max(0, L//2-c); o[c-L//2+b:c-L//2+L] += y[b:]
+    return uclar(np.tanh(alc(o[:n], 8000, n=1)*4)/4, .006, .012)
+def geri_sar(m_):
+    """"Bu video dört kez durdu": film baştaki donmaya kadar geri sarılır; 2., 3. ve 4. tekrar çalmadan önce o parça kısacık geri sarılır (s_M: tGERI) -> [(video sn, ses)]"""
+    t0 = Z.video(AN['M_geri_baslar']); R = list(Z.Z['TEKRAR'].values()); L = [(t0, sar(m_, Z.video(AN['M_geri_biter'])-t0-.04, t0-.45, DV[0]-.25))]
+    return L+[(Z.video(q['s'])-.30, sar(m_, .28, v-.01, v-(q['e']-q['s']), 4., .11)*.8) for q, v in list(zip(R, DV))[1:]]
+KY = list(Z.Z.get('KAYIT', {}).values()); KY_A = (max(c['e'] for c in Z.C.values() if c['e'] <= KY[0]['s']), min(c['s'] for c in Z.C.values() if c['s'] >= KY[-1]['e'])) if KY else None      # iki eski kayıt; önündeki sözün bitişi, ardındaki sözün başı (hikâye)
+SAR_ = .50                                               # kayıtlardan önceki kısa geri sarma
+def kayit_sar(m_):
+    """itirafta iki eski kayıt: birincisinden önce kısacık geri sarma, aralarda ileri atlama -> [(video sn, ses)]"""
+    if not KY: return []
+    v = Z.video; L = [(v(KY[0]['s'])-.06-SAR_, sar(m_, SAR_, v(KY_A[0])+.10, v(KY[0]['a']-.05), 3.5, .14)*.75)]
+    return L+[(v(p['e'])-.03, sar(m_, v(q['s'])-v(p['e'])+.02, v(p['b']), v(q['a']-.05), 3.5, .10)*.55) for p, q in zip(KY, KY[1:])]
 def birlestir():
     n = int(round(VDUR*SR)); cal = np.zeros((n, 2), f32); efk = np.zeros((n, 2), f32); MC = [m(d) for d in D]
-    for ad in SEC: p = yol(ad); f, b0, b1 = SEC[ad]; kes_yapistir(cal, np.load(p+'_calgi.npy'), m(b0)-ON, MC, SUS, ek=GEC if ad == 'EF' else 0.); kes_yapistir(efk, np.load(p+'_efekt.npy'), e(b0)-ON, D, SD)
+    for ad in SEC: p = yol(ad); f, b0, b1 = SEC[ad]; kes_yapistir(cal, np.load(p+'_calgi.npy'), m(b0)-ON, MC, SUS); kes_yapistir(efk, np.load(p+'_efekt.npy'), e(b0)-ON, D, SD)
     # demir: her yerde aynı ses, aynı düzey; yalnız açılıştaki dört haberci kamerayla uzaklaşır
     dm = np.zeros((n, 2), f32); h = mekan('karin'); YD = {}
     def demir_(j, disi):                             # j: aynı silahın 1..5. vuruşu (demir2.py); disi: atın dışından duyulur, tahtadan boğulur
@@ -747,7 +790,11 @@ def birlestir():
     k = np.ones(n, f32); tt = np.arange(int(.9*SR))/SR; w = np.interp(tt, [0, .05, .34, .75, .9], [1, db(-9), db(-9), 1, 1]).astype(f32)
     for v in DEM: i = int((v-.05)*SR); i >= 0 and k.__setitem__(slice(i, i+len(w)), np.minimum(k[i:i+len(w)], w[:len(k[i:i+len(w)])]))
     cal *= k[:, None]; efk *= k[:, None]
-    if 'M' in SEC: t0, g = geri_sar(cal+efk+dm); i = int(t0*SR); efk[i:i+len(g)] += g[:n-i]*db(GERI_G)
+    if KY: i, j_ = [int(q*SR) for q in (Z.video(KY[0]['s'])-.06-SAR_, Z.video(KY_A[1])-.13)]; q = int(.004*SR); w = np.ones(n, f32); w[i-q:i] = np.linspace(1, 0, q); w[i:j_] = 0; w[j_:j_+q] = np.linspace(0, 1, q); cal *= w[:, None]; efk *= w[:, None]          # kayıtlar çıplak: müzik ve kuyruğu geri sarmanın başladığı örnekte biter, sonraki sözle yeniden girer
+    m_ = cal+efk+dm; vo = f'{VERI}/vo.wav'
+    if os.path.exists(vo): v = oku(vo).astype(f32)[:n]; m_[:len(v)] += v[:, None]*f32(.7)
+    for t0, g in geri_sar(m_)+kayit_sar(m_): i = int(round(t0*SR)); efk[i:i+len(g)] += (g[:n-i]*db(GERI_G)).astype(f32)
+    del m_
     son = int(.9*SR); w = kos(son)[::-1][:, None].astype(f32); cal[-son:] *= w; efk[-son:] *= w; mu = cal+efk+dm; tp = np.abs(mu).max(); k = min(1., .84/tp); print('tepe', round(float(tp), 3), 'kazanç', round(float(k), 3))
     return cal*k, (efk+dm)*k, dm*k
 DEMIR_G, GERI_G = -20., -3.

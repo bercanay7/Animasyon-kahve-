@@ -33,15 +33,15 @@ def _yuz_ciz(f, k, kat='hepsi', bakis=None, kirp=0., agiz=None, kas=None): retur
 KY.yuz_ciz = _yuz_ciz; KY.goz_yeri = (lambda e: lambda k: [YK['yakin'], YK['uzak']] if k == 'sc' else e(k))(KY.goz_yeri)
 # ---------------------------------------------------------------- yüzü boyanmış baş (kass_oyna._yuzlu'nun çocuk için olanı)
 @functools.lru_cache(160)
-def _bas(i, bx, by, kp, ag, gu, ks):
-    p = parca('sI_c_bas'); k, R, E = p.d[i]; x0, y0, T = KO._taban('sI_c_bas'); kt, C, M = T[min(i, len(T)-1)]; ox, oy = int(round((x0-p.x0)*k)), int(round((y0-p.y0)*k)); h, w = min(M.shape[0], R.shape[0]-oy), min(M.shape[1], R.shape[1]-ox)
+def _bas(ad, i, bx, by, kp, ag, gu, ks):
+    p = parca(ad); k, R, E = p.d[i]; x0, y0, T = KO._taban(ad); kt, C, M = T[min(i, len(T)-1)]; ox, oy = int(round((x0-p.x0)*k)), int(round((y0-p.y0)*k)); h, w = min(M.shape[0], R.shape[0]-oy), min(M.shape[1], R.shape[1]-ox)
     if i >= len(T) or h < 4 or w < 4: return p
     F = C[:h, :w].copy(); yuz(KY.Firca(F, p.x0+ox/k, p.y0+oy/k, k), 'oyun', (bx, by), kp, ag, gu, ks); m = M[:h, :w, None]; R, E = R.copy(), E.copy(); sl = (slice(oy, oy+h), slice(ox, ox+w)); r = R[sl].astype(f32); r[..., :3] = r[..., :3]*(1-m)+np.clip(F, 0, 1)*255*m*(r[..., 3:]/255); R[sl] = (r+.5).astype(np.uint8); return KO.Gec(p, (k, R, E))
-def bas_parca(olcek, bakis=(.1, .1), kirp=0., agiz=0., gul=0., kas=0.):
-    p = parca('sI_c_bas'); i = 0
+def bas_parca(olcek, bakis=(.1, .1), kirp=0., agiz=0., gul=0., kas=0., ad='sI_c_bas'):
+    p = parca(ad); i = 0
     for j, d in enumerate(p.d):
         if d[0] >= olcek*.98: i = j
-    q = lambda v, n: round(float(v)*n)/n; return _bas(i, q(kis(bakis[0], -1.3, 1.3), 20), q(kis(bakis[1], -1.3, 1.3), 20), q(kis(kirp), 12), q(kis(agiz), 20), q(kis(gul), 10), q(kis(kas, -1, 1), 10))
+    q = lambda v, n: round(float(v)*n)/n; return _bas(ad, i, q(kis(bakis[0], -1.3, 1.3), 20), q(kis(bakis[1], -1.3, 1.3), 20), q(kis(kirp), 12), q(kis(agiz), 20), q(kis(gul), 10), q(kis(kas, -1, 1), 10))
 OMUZ = dict(sol=(-15.5, -122.5), sag=(15.5, -122)); BAS_MIL = (1., -130.); KOL_P = np.array([(0, 0), (14, 0), (27, 0), (33, 0), (45, 0), (57, 0), (72, 0)], float)
 def kol_q(bukum, uza=1.):
     """dirsekten (30) bükülmüş kolun iğneleri; bukum radyan"""
@@ -55,12 +55,13 @@ def kol_ucu(omuz, aci, bukum, sc=1., s_=1, uz=66.): X, Y = omuz; dx, dy = 30*mat
 def ters(omuz, hedef, sc=1., s_=1, yon=1, uz=66.):
     """el hedefe değsin: (omuz açısı, dirsek bükümü). yon: dirseğin kırıldığı yan"""
     dx, dy = (hedef[0]-omuz[0])/sc*s_, (hedef[1]-omuz[1])/sc; a, b = 30., uz-30; d = kis(math.hypot(dx, dy), abs(a-b)+.5, a+b-.2); q = math.acos(kis((d*d-a*a-b*b)/(2*a*b), -1, 1))*yon; return math.atan2(dy, dx)-math.atan2(b*math.sin(q), a+b*math.cos(q)), q
-def kol_koy(K, kam, tur, omuz, aci, bukum, sc=1., rot=0., ayna=False, golge=.3, a=1., ton=None, uza=1., yenler=True):
-    s_ = -1 if ayna else 1; return koy(K, 'sI_c_kol_'+tur, omuz[0], omuz[1], kam, sc=sc, rot=s_*aci+rot, ayna=ayna, kukla=(KOL_P, kol_q(bukum, uza)), golge=golge, gx=2, gy=4, gb=4, a=a, ton=ton)
+def kol_koy(K, kam, tur, omuz, aci, bukum, sc=1., rot=0., ayna=False, golge=.3, a=1., ton=None, uza=1., tip=''):
+    s_ = -1 if ayna else 1; return koy(K, 'sI_c_kol_'+tur+tip, omuz[0], omuz[1], kam, sc=sc, rot=s_*aci+rot, ayna=ayna, kukla=(KOL_P, kol_q(bukum, uza)), golge=golge, gx=2, gy=4, gb=4, a=a, ton=ton)
+TIP = {None: ('', 'sI_c_bas'), 'bor': ('_bor', 'sI_c_bas_o'), 'sar': ('_sar', 'sI_c_bas_k'), 'lac': ('_lac', 'sI_c_bas')}      # çocuk türü -> (giysi eki, baş)
 TAC_Y = (-186., -153.)      # çelengin baş üstündeki en yüksek ve en alçak yeri
-def cocuk(K, kam, t, x, y, sc=1., rot=0., ayna=False, egil=0., bas=0., bas_rot=0., bakis=(.1, .1), kirp=None, agiz=0., gul=0., kas=0., tac=None, tac_rot=0., sol=None, sag=None, sol_ard=False, sag_ard=False, govde='sI_c_govde', nefes=1., ziplama=0., yuk=0., golge=.35, ton=None, bul=0., a=1., bas_don=None, el_hedef=None, son=None, ust=False):
+def cocuk(K, kam, t, x, y, sc=1., rot=0., ayna=False, egil=0., bas=0., bas_rot=0., bakis=(.1, .1), kirp=None, agiz=0., gul=0., kas=0., tac=None, tac_rot=0., sol=None, sag=None, sol_ard=False, sag_ard=False, govde='sI_c_govde', nefes=1., ziplama=0., yuk=0., golge=.35, ton=None, bul=0., a=1., bas_don=None, el_hedef=None, son=None, ust=False, tip=None, bas_yon=None):
     """sol/sag: (tür 'avuc'|'tut'|'dokun', açı, büküm) ya da (tür, (hx, hy), yön): el dünya noktasına uzanır. *_ard: kol gövdenin arkasında. son: işlev(K, bilgi) baş çizilmeden önce (öne girecek ip vb.)"""
-    sc = sc*GSC; sb = sc*BSC; p = parca(govde); s_ = -1 if ayna else 1; Y = y-ziplama; P, Q = O.omurga(p, t, egil*s_, bas*s_, nefes, 3.1, yuk=yuk*s_, ayak=1.); c, s = math.cos(rot), math.sin(rot)
+    tr, bs = TIP[tip]; govde = govde+tr; sc = sc*GSC; sb = sc*BSC; p = parca(govde); s_ = -1 if ayna else 1; Y = y-ziplama; P, Q = O.omurga(p, t, egil*s_, bas*s_, nefes, 3.1, yuk=yuk*s_, ayak=1.); c, s = math.cos(rot), math.sin(rot)
     def yer(px, py):      # gövdenin kendi noktası -> dünya, dönme
         u, v, h = O.tasi(P, Q, px, py); dx, dy = u*sc*s_, v*sc; return x+dx*c-dy*s, Y+dx*s+dy*c, (rot+h*s_)
     kirp = O.kirpma(t, 5) if kirp is None else kirp; B = dict(omuz={}, el={})
@@ -68,16 +69,16 @@ def cocuk(K, kam, t, x, y, sc=1., rot=0., ayna=False, egil=0., bas=0., bas_rot=0
         ox, oy, oh = yer(*OMUZ[ad]); tur, u, v = q
         if isinstance(u, tuple): aci, buk = ters((ox, oy), u, sc, s_, v); r_ = 0.
         else: aci, buk, r_ = u, v, oh
-        kol_koy(K, kam, tur, (ox, oy), aci, buk, sc, r_, ayna, golge*.8, a, ton); B['omuz'][ad] = (ox, oy); B['el'][ad] = kol_ucu((ox, oy), aci, buk, sc, s_)
+        kol_koy(K, kam, tur, (ox, oy), aci, buk, sc, r_, ayna, golge*.8, a, ton, tip=tr); B['omuz'][ad] = (ox, oy); B['el'][ad] = kol_ucu((ox, oy), aci, buk, sc, s_)
     if sol and sol_ard: kolu('sol', sol)
     if sag and sag_ard: kolu('sag', sag)
     hx, hy, hh = yer(*BAS_MIL); hr = hh+bas_rot*s_+nefes*.012*gur(t, 8.3, .7)*s_; hc, hn = math.cos(hr), math.sin(hr); Hx = lambda u, v: (hx+(u-1)*sb*s_*hc-(v+130)*sb*hn, hy+(u-1)*sb*s_*hn+(v+130)*sb*hc)
     ty = None if tac is None else TAC_Y[0]+(TAC_Y[1]-TAC_Y[0])*tac
     koy(K, p, x, Y, kam, sc=sc, rot=rot, ayna=ayna, kukla=(P, Q), golge=golge, ton=ton, bul=bul, a=a)
-    if tac is not None: koy(K, 'sI_tac_ard', *Hx(2, ty-3), kam, sc=sb*1.04, rot=hr+tac_rot*s_, ayna=ayna, bul=bul, a=a, ton=(.72,)*3)
+    if tac is not None: koy(K, 'sI_tac_ard', *Hx(2, ty-3), kam, sc=sb*1.04, rot=hr+tac_rot*s_, ayna=ayna,  bul=bul, a=a, ton=(.72,)*3)
     if sol and not sol_ard and not ust: kolu('sol', sol)
     if son: son(K, B)
-    koy(K, bas_parca(kam[2]*motor.S*sb, (bakis[0]*s_, bakis[1]), kirp, agiz, gul, kas), hx, hy, kam, sc=sb, rot=hr, ayna=ayna, golge=golge*.7, gx=2, gy=5, gb=5, ton=ton, bul=bul, a=a)
+    sb_ = s_ if bas_yon is None else (1 if bas_yon >= 0 else -1); koy(K, bas_parca(kam[2]*motor.S*sb, (bakis[0]*sb_, bakis[1]), kirp, agiz, gul, kas, bs), hx, hy, kam, sc=sb, rot=hr, sx=1. if bas_yon is None else max(.42, abs(bas_yon)**.6), ayna=sb_ < 0, golge=golge*.7, gx=2, gy=5, gb=5, ton=ton, bul=bul, a=a)
     if tac is not None: koy(K, 'sI_tac_on', *Hx(2, ty+2), kam, sc=sb*1.04, rot=hr+tac_rot*s_, ayna=ayna, golge=.42, gx=1, gy=4, gb=3, bul=bul, a=a)
     if ust and sol: q = ('avuc', Hx(-22, -150), -1) if sol == 'kulak' else sol; kolu('sol', q)      # iki el kulakta, başın önünde
     if sag and not sag_ard: kolu('sag', ('avuc', Hx(26, -150), 1) if sag == 'kulak' else sag)

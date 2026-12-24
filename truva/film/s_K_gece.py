@@ -52,16 +52,31 @@ def isik(F, kam, L, ay_=.85, taban=AYR):
         if g <= 0: continue
         dx, dy = (gx-((x-X)*z+W/2))/(r*z), (gy-((y-Y)*z+H/2))/(r*z*.86); G += g/(1+(dx*dx+dy*dy)*1.6)**1.6
     G = cv2.resize(G, (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; F *= (taban*ay_*np.clip(1-.35*G, .4, 1)+SICAK*G*1.5); return F
-# ---------- bekçi: ucunda ateş sepeti olan sırıklı küçük adam (162v'den)
+# ---------- gece nöbetçisi (162v'den; ateş sepetli sırığının yerini mızrak aldı)
 BK = .43      # 166r meydanındaki boyu
-def bekci(K, kam, t, x, y, sc=BK, ayna=False, egil=0., bas=0., kirp=0., alev=1., adim=0., nefes=1., ton=None, golge=.45, bakis=None, a=1.):
-    """x,y: ayak. egil/bas radyan (+ sağa). adim: yürüyüş evresi. alev 0..1. Döner: ateş sepetinin dünya yeri"""
-    p = parca('y_adam_1'); yon = -1 if ayna else 1; s = math.sin(adim*2*math.pi); hop = abs(math.sin(adim*2*math.pi))*7*(adim != 0); P, Q = O.omurga(p, t, egil*yon, bas*yon, nefes, 3, ek=()); M = p.mil
-    koy(K, p, x, y-hop*sc, kam, sc, rot=.030*s*(adim != 0), ayna=ayna, golge=golge, ton=ton, kukla=(P, Q), a=a)
+MIZ_BOY, MIZ_YER = 232., 1.615      # mızrağın boyu (166r birimi) ve yerde yatarkenki açısı (dikeyden sola, radyan)
+def mizrak(K, kam, x, y, aci, boy=MIZ_BOY, ton=1., golge=.5):
+    """nöbetçinin mızrağı. (x,y): dibin yeri (dünya); aci: dikeyden SOLA radyan (0 dik, 1.57 yatık). Haç okunmasın diye siperi yok."""
+    F, E = K; X, Y, z = kam; q = z*S; d = np.array((-math.sin(aci), -math.cos(aci))); n = np.array((-d[1], d[0])); o = np.array((x, y)); T = lambda P: (np.asarray(P, np.float64)-(X, Y))*q+(W/2, H/2); L = lambda a, b: T(np.array([o+d*boy*u for u in np.linspace(a, b, 24)]))
+    if golge > 0: cizgi(F, L(0, .97)+(5*S, 9*S), 5.2*q, (0, 0, 0), golge*.55, uc=(.8, .5))
+    cizgi(F, L(0, .90), 4.9*q, (.075, .058, .066), 1., uc=(.8, 1)); cizgi(F, L(.004, .90), 3.1*q, np.array((.20, .42, .62), f32)*ton, 1., uc=(.8, 1)); cizgi(F, L(.004, .90)+n*.75*q, 1.1*q, np.array((.52, .74, .90), f32)*ton, .9, uc=(.6, .8))
+    for u in (.845, .868, .891): cizgi(F, T([o+d*boy*u-n*2.5, o+d*boy*u+n*2.5]), 1.7*q, (.075, .058, .066), 1.)
+    B = o+d*boy*.90; P = np.array([B-n*2.1, B-n*5.4+d*7.5, B-n*4.4+d*14, B+d*30, B+n*4.4+d*14, B+n*5.4+d*7.5, B+n*2.1]); D = lambda Q, r: _cok(F, T(Q), r); D(B+(P-B)*1.16-d*1.2, (.075, .058, .066)); D(P, np.array((.80, .74, .72), f32)*ton); D(np.vstack([P[3:], [B]]), np.array((.98, .93, .90), f32)*ton); cizgi(F, T([B, B+d*27]), .9*q, (.075, .058, .066), .85); return T([o+d*boy*1.02])[0]
+def _cok(F, P, renk):
+    x0, y0, x1, y1 = max(0, int(P[:, 0].min())-2), max(0, int(P[:, 1].min())-2), min(W, int(P[:, 0].max())+3), min(H, int(P[:, 1].max())+3)
+    if x1-x0 < 2 or y1-y0 < 2: return
+    m = np.zeros((y1-y0, x1-x0), np.uint8); cv2.fillPoly(m, [np.round((P-(x0, y0))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)[..., None]/255; f = F[y0:y1, x0:x1]; f *= 1-m; f += m*np.asarray(renk, f32)
+def bekci(K, kam, t, x, y, sc=BK, ayna=False, egil=0., bas=0., kirp=0., alev=1., adim=0., nefes=1., ton=None, golge=.45, bakis=None, a=1., miz=MIZ_YER):
+    """gece nöbetçisi. x,y: ayak. egil/bas radyan (+ sağa). adim: yürüyüş evresi. miz: elinden kaymış mızrağın açısı (None: çizme; varsayılan: yerde yatıyor, N sahnesinde de öyle). Döner: elinin dünya yeri"""
+    p = parca('sK_nobetci'); yon = -1 if ayna else 1; s = math.sin(adim*2*math.pi); hop = abs(math.sin(adim*2*math.pi))*7*(adim != 0); P, Q = O.omurga(p, t, egil*yon, bas*yon, nefes, 3, ek=()); M = p.mil
+    if miz is not None: mizrak(K, kam, x-(845-758)*sc*yon, y-3+7*float(sg(miz, .9, 1.6)), miz*yon, ton=1. if ton is None else float(np.mean(ton)))
+    X, Y, z = kam; ex, ey = (x-X)*z*S+W/2, (y-3-Y)*z*S+H/2; r = 34*sc/.43*z*S; x0, x1, y0, y1 = max(0, int(ex-r*1.6)), min(W, int(ex+r*1.6)), max(0, int(ey-r*.45)), min(H, int(ey+r*.5))
+    if x1-x0 > 2 and y1-y0 > 2: K[0][y0:y1, x0:x1] *= (1-.62*np.exp(-((xx[y0:y1, x0:x1]-ex)/r)**2*1.7-((yy[y0:y1, x0:x1]-ey)/(r*.24))**2*1.4))[..., None]      # ayak dibindeki temas karanlığı
+    koy(K, p, x, y-hop*sc, kam, sc, rot=.030*s*(adim != 0), ayna=ayna, golge=golge*.6, gx=5, gy=5, gb=8, ton=ton, kukla=(P, Q), a=a)
     def yer(px, py): u, v, _ = O.tasi(P, Q, px, py); c, d = math.cos(.030*s*(adim != 0)), math.sin(.030*s*(adim != 0)); u, v = (u-M[0])*sc*yon, (v-M[1])*sc; return x+u*c-v*d, y-hop*sc+u*d+v*c
-    X, Y, z = kam; ex, ey = yer(865., 1006.); e = ((ex-X)*z+960, (ey-Y)*z+540); en = 13.5*sc*z
+    ex, ey = yer(865., 1006.); e = ((ex-X)*z+960, (ey-Y)*z+540); en = 13.5*sc*z
     if kirp > 0: goz_kapa(K, *e, en, kirp, yon, egil+bas)
-    u = yer(807., 853.); return u
+    return yer(745., 1140.)
 def alevli(K, kam, x, y, t, boy=40., g=1., ruzgar=0., hal=.5, tohum=4):
     """meşale alevi (ates.mesale) + kendi ışığı: ortası parlar, çevresine sıcak ışık taşar. x,y: ateşin dibi, dünya birimi"""
     if g <= .02: return

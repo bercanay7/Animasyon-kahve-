@@ -20,8 +20,10 @@ def srt():
         if G and t-G[-1][-1] < .7: G[-1].append(t)
         else: G.append([t])
     for g in G: L.append([g[0]-.02, g[-1]+1.2, '[demir sesi]' if len(g) == 1 else '['+{2: 'iki', 3: 'üç', 4: 'dört'}.get(len(g), 'art arda')+' demir sesi]'])
-    ks = {'R1': '[Artık kimse ata bakmıyordu.]', 'R2': '[Artık bizdensin.]', 'R3': '[Ya haklıysa, demedi.]', 'R4': '[Korkmadan uyudu.]'}      # geri sarmada yeniden duyulan sözler
+    ks = {'R1': '[Artık kimse ata bakmı…]', 'R2': '[Artık bizdensin.]', 'R3': '[Ya haklıysa…]', 'R4': '[Korkmadan…]'}      # geri sarmada yeniden duyulan sözler, donmanın kestiği yerde biter
     for k_, r in Z['TEKRAR'].items(): L.append([vid(r['s']), vid(r['e']), ks[k_]])
+    ky = {'Y1': 'anlatıcı', 'Y2': 'genç adam', 'Y3': 'genç adam'}                    # itiraftaki iki eski kayıt: sesi açmadan izleyen de aynı cümleyi görsün
+    for k_, r in Z.get('KAYIT', {}).items(): i0 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[1]-r['a']) < .02][0]; i1 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[2]-r['b']) < .02][0]; L.append([vid(r['s']), vid(r['e']), f"[{sa(vid(r['a']))}, {ky[k_]}] "+' '.join(S[r['id']]['metin'].split()[i0:i1+1])])
     L.sort(key=lambda q: q[0]); o = []
     for i, (a, b, x) in enumerate(L):
         n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(max(b+.25, a+1.0, a+len(x.replace(chr(10), ' '))/16.5), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
@@ -56,8 +58,9 @@ Lykophron, Aleksandra 344-347 · Apollodoros, Epitome 5.14-21
 Görüntüler
 Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 (CC0). Yakın planlar için büyütüldü ve canlandırıldı.
 Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502 (Universitätsbibliothek Heidelberg ve Bayerische Staatsbibliothek, kamu malı). Baskılar siyah beyazdır; onun yaptığı gibi mineye biz boyadık, örtülü yerleri tamamladık.
+Başta altınla dolan dize o kitabın 159. yaprağından, levhaya örnek olan resmin hemen altından: "Quicquid id est, timeo Danaos et dona ferentes" (Aeneis 2.49). Laokoon'un filmdeki sözü bu dizedir.
 Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
-Müzik ve efektler bu film için yapıldı. Seslendirme yapay ses.
+Müzik ve efektler bu film için yapıldı; demir sesindeki metal ve tahta kayıtları rubberduck'ın (OpenGameArt, CC0). Seslendirme yapay ses.
 
 .
 .

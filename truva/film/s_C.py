@@ -27,7 +27,13 @@ t4, tAT, tDUU, tTAH, tDAG, tGIB, t4S = sirala(A('C04'), A('C04@at'), A('C04@duru
 tGOL = min(t3S+.08, t4-.98); tBEY = t4-.07                                      # gölge; toynağın beyazı
 tADA = min(tYOK+.42, tKAP-.80)                                                    # adaya sıçrama
 tSUR = tON-.22; tBAK = min(tKI+.12, tDEN-.42)                                    # taşa varış; bekçinin gözünü izleyip denize sıçrama
-CEN = [tON+(tKUS-.10-tON)*i/9 for i in range(10)]                               # on çentik
+CEN = [tON-.16+(tKUS+.24-tON+.16)*i/9 for i in range(10)]                               # on çentik
+# ---------- boş deniz: K sahnesi 5:57'de TAM BU kadraja geceleyin döner
+DENIZ_KAM = (520., 200., 4.2)                                                     # dünya: y_deniz (iki tepeli ada; ufuk y=150 -> ekranda 330/1080)
+DENIZ_AY = dict(yh=330., zz=1., ada_x=520., gokz=4.2, dal=.35)                    # aynı kadraj s_H_deniz.deniz ile (çizgili su): deniz(t=t, **DENIZ_AY)
+DIREK = (553.5, 121.)                                                             # ipucu direğin adanın belinden çıktığı yer (y_deniz)
+def bos_deniz(t, **k):
+    import s_H_deniz as HD; return HD.deniz(t=t, **{**DENIZ_AY, **k})
 def beyaz_(F, k): return np.clip(F*255, 0, 255).astype(np.uint8)
 def ekle(F, k): return F, k
 # ---------- C01a: levhanın denizinden 156v'nin denizine
