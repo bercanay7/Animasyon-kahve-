@@ -1,6 +1,6 @@
 # Truva Atı: yayın paketi
 
-**Süre:** 8:51 · **Altyazı:** `truva.tr.srt` (172 satır)
+**Süre:** 8:51 · **Altyazı:** `truva.tr.srt` (176 satır)
 
 ## Başlık
 - **Asıl:** Truva Atı'ndan Ses Geldi. Neden Durmadılar?

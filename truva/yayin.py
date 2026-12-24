@@ -40,7 +40,7 @@ def srt():
     for k_, r in Z.get('KAYIT', {}).items(): i0 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[1]-r['a']) < .02][0]; i1 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[2]-r['b']) < .02][0]; L.append([vid(r['s']), vid(r['e']), ky[k_]+' '.join(S[r['id']]['metin'].split()[i0:i1+1])])
     L.sort(key=lambda q: q[0]); i = 0
     while i < len(L)-1:                                # ardından hemen söz geliyorsa ses notu sözün üst satırına yazılır
-        if L[i][2] == '[demir sesi]' and L[i+1][0]-L[i][0] < .95 and '\n' not in L[i+1][2] and L[i+1][2][0] != '[': L[i+1][0] = L[i][0]; L[i+1][2] = '[demir sesi]\n'+L[i+1][2]; del L[i]
+        if L[i][2] == '[demir sesi]' and L[i+1][0]-L[i][0] < .80 and '\n' not in L[i+1][2] and L[i+1][2][0] != '[': L[i+1][0] = L[i][0]; L[i+1][2] = '[demir sesi]\n'+L[i+1][2]; del L[i]
         else: i += 1
     o = []
     for i, (a, b, x, *don) in enumerate(L):
