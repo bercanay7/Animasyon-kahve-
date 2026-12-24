@@ -10,10 +10,10 @@ from s_C_kosan import kos
 from s_C_halk import ifad, kar, levhali
 B_ = lambda y: .93*(y-1736); COC = .62/199.                                        # o derinlikte duran insanın boyu; çocuk ölçeği = B_*COC
 kos_ = lambda u: .5-.5*math.cos(math.pi*kis(u))
-AT0, ATS = (-20., 2078.), .87                                                     # toynağın kökü (dünya), ölçeği
+AT0, ATS = (-98., 2078.), .87                                                     # toynağın kökü (dünya), ölçeği
 # ---------- kamera
 def kam_(t, q):
-    k0 = q.tKAP-.16; L = [(k0, (2648, 1846, 2.10)), (q.tACT+.36, (2640, 1840, 2.22), io), (q.tKUM-.10, (1722, 1900, .93), kos_), (q.t3-.52, (1690, 1902, .94), lambda u: u), (q.t3+.62, (1330, 1952, 1.40), kos_), (q.tGEM-.22, (1336, 1950, 1.47), lambda u: u), (q.tGEM+.72, (1085, 1945, 1.42), kos_), (q.tGOL+.02, (1080, 1944, 1.44), lambda u: u), (q.t4-.12, (478, 1912, 1.34), kos_), (q.tCIK, (486, 1904, 1.41), lambda u: u)]
+    k0 = q.tKAP-.16; L = [(k0, (2648, 1846, 2.10)), (q.tACT+.36, (2640, 1840, 2.22), io), (q.tKUM-.06, (1722, 1900, .93), lambda u: (lambda v: v*v/.45 if v < .15 else (v-.075)/.75*.9+.0 if v < .85 else 1-(1-v)**2/.45)(kis(u)) if False else kos_(u)*.55+.45*(lambda v: v*v*(3-2*v))(kis(u))), (q.t3-.52, (1690, 1902, .94), lambda u: u), (q.t3+.62, (1330, 1952, 1.40), kos_), (q.tGEM-.22, (1336, 1950, 1.47), lambda u: u), (q.tGEM+.72, (1085, 1945, 1.42), kos_), (q.tGOL+.02, (1080, 1944, 1.44), lambda u: u), (q.t4-.12, (398, 1912, 1.35), kos_), (q.tCIK, (408, 1904, 1.42), lambda u: u)]
     x, y, z = yol(t, L); a, b = el(t, 1.8, 31); s = O.sars(t, [(q.tACT-.14, 5.), (q.tACT+.34, 9.)]+[(v, 5.) for v in q.tVUR]); return x+(a+s[0])/z, y+(b+s[1])/z, z
 # ---------- yürüyenlerin yolu: boy cinsinden uzunluk (derinlik kısalır)
 @functools.lru_cache(None)
@@ -66,9 +66,9 @@ def kapi_ici(K, k, t, q):
 def parmaklik(t, q): return kis(.05*O.vur(t, q.tACT-.16, .10, 0, .25)+.11*O.vur(t, q.tACT-.01, .09, 0, .2)+.86*O.vur(t, q.tACT+.13, .26, 0, .03), 0, 1.02)
 def buyuk(K, k, t, q):
     """önden geçen iki üç büyük gülen yüz: adımıyla iner çıkar"""
-    for no, x0, x1, ta, tb, y, sc, on, ay_, eg, faz in (('03', 1500, 640, q.tCOC+.35, q.t3-.05, 3820, 2.45, 'l_kisi_', False, .02, .4), ('k3', 2800, 2150, q.tCOC+1.05, q.t3+.05, 3760, 2.45, 'x_kisi_', False, -.02, 0.)):
-        if not ta < t < tb+.9: continue
-        u = (t-ta)/(tb-ta); x = x0+(x1-x0)*u; f = t*1.75+faz; ad_ = '03' if on == 'x_kisi_' else no; ag = .55+.45*abs(math.sin(t*6.1+faz*5)); fc = {**ifad(KAHK), 'ag': ag, 'bx': .5*math.sin(t*1.7+faz*4)}
+    for no, x0, x1, ta, tb, y, sc, on, ay_, eg, faz in (('03', 1830, 640, q.tCOC-.67, q.t3-.05, 3820, 2.45, 'l_kisi_', False, .02, .4), ('k3', 3330, 2150, q.tCOC-.62, q.t3+.05, 3760, 2.45, 'x_kisi_', False, -.02, 0.)):
+        if not ta < t < tb+1.4: continue
+        X, Y, z = k; fk = max(1., z/.95)**2.1 if t > q.tKUM else 1.; u = min(1., (t-ta)/(tb-ta)); x = x0+(x1-x0)*u; x, y, sc = X+(x-X)*fk, y+(y-3000)*(fk-1)*.55, sc*fk**.8; f = t*1.75+faz; ad_ = '03' if on == 'x_kisi_' else no; ag = .55+.45*abs(math.sin(t*6.1+faz*5)); fc = {**ifad(KAHK), 'ag': ag, 'bx': .5*math.sin(t*1.7+faz*4)}
         levhali(K, ad_, k, t, x, y-13*abs(math.sin(math.pi*f))*sc, sc, egil=eg+.022*math.sin(math.pi*f), bas_rot=.05*math.sin(2*math.pi*f+.6), on=on, ifade=fc, golge=0., k=4., ayna=ay_) if on == 'l_kisi_' else _kadin(K, k, t, x, y-13*abs(math.sin(math.pi*f))*sc, sc, eg+.022*math.sin(math.pi*f), .05*math.sin(2*math.pi*f+.6), fc)
 def _kadin(K, k, t, x, y, sc, egil, br, fc):
     from s_C_halk import hafif, _eyuz
@@ -90,9 +90,9 @@ def don_(t, L):
     s = L[0][1]; sx = 1.
     for a, v in L[1:]:
         if v == s: continue
-        w = (t-a)/.20
+        w = (t-a)/.17
         if w >= 1: s = v
-        elif w > 0: sx = max(.35, abs(1-2*w)); s = v if w > .5 else s
+        elif w > 0: sx = max(.58, abs(1-2*w)); s = v if w > .5 else s
         if 0 < w < 1: break
     return bool(s), sx
 def kamp(K, k, t, q):
@@ -102,12 +102,12 @@ def kamp(K, k, t, q):
         ta_ = q.t3+KAMP[i][3]; kl = max(0., ta_-t); xi = x+.55*B_(y)*(kl+.16*(1-math.exp(-kl/.16))*0); yur = float(sg(kl, -.02, .22)); f = -(xi-x)/B_(y)/.76+fz
         P = None
         if i in (2, 1, 0) and t > go+.25:            # toynağa yürür
-            hx, hy = {2: (458, 2116), 1: (945, 2098), 0: (560, 2050)}[i]; V = {2: 1.15, 1: .72, 0: .5}[i]; t0 = go+.30+.22*(2-i); P = ((x, y), (x*.6+hx*.4, y*.6+hy*.4), (hx, hy)); r = git_(P, V, t, t0)
+            hx, hy = {2: (380, 2116), 1: (867, 2098), 0: (482, 2050)}[i]; V = {2: 1.15, 1: .72, 0: .5}[i]; t0 = go+.30+.22*(2-i); P = ((x, y), (x*.6+hx*.4, y*.6+hy*.4), (hx, hy)); r = git_(P, V, t, t0)
             if r and i != 0: s, X_, Y_ = _yol(P); kal_ = s[-1]-r[0]; xi, y = r[1], r[2]; yur = float(sg(kal_, -.02, .22)); f = min(r[0], s[-1])/.76+fz
         sag = don_(t, [(0, i in (1, 3)), (q.tBIR+.1*i, i in (0, 2, 4)), (q.tASL-.10+.07*i, True), (q.tGEM-.12+.06*i, False), (go+.05*i, False)]); kon = max(0., math.sin(t*9+i*2.4)*math.sin(t*3.1+i))*(1-su(.05*i))*(1 if q.tBIR-.2 < t < q.tGOL else .4); sr = su(.07*i); vr = sum(O.vur(t, v-.05, .06, .3, .0)-O.vur(t, v+.04, .16, 0, .1) for v in q.tVUR) if i == 2 else 0.
-        fc = kar({**ifad(GUL_), 'ag': .25+.7*kon}, ifad('irkil', by=-.9, ag=.30), min(1., sr)); L.append((y, lambda no=no, xi=xi, y=y, gy=gy, f=f, yur=yur, fc=fc, sag=sag, sr=sr, i=i, vr=vr: yuru(K, no, k, t, xi, y, B_(y)*(1+.03*math.sin(i*2.)), f, -1., 0., fc, adim=.38*yur, egil=.05+.02*math.sin(t*1.4+i)-.045*sr*(1-yur)+.17*vr, bas=-.16*sr*(1-.6*yur), giysi=gy, don=sag if yur < .3 else None)))
+        fc = kar({**ifad(GUL_), 'ag': .25+.7*kon}, ifad('irkil', by=-.9, ag=.30), min(1., sr)); L.append((y, lambda no=no, xi=xi, y=y, gy=gy, f=f, yur=yur, fc=fc, sag=sag, sr=sr, i=i, vr=vr: yuru(K, no, k, t, xi, y, B_(y)*(1+.03*math.sin(i*2.)), f, -1., 0., fc, adim=.38*yur, egil=.05+.02*math.sin(t*1.4+i)+.045*math.sin(t*2.7+i*1.9)*(1-sr)*(1-yur)*float(sg(t, q.tBIR-.2, q.tBIR+.2))-.045*sr*(1-yur)+.17*vr, bas=-.16*sr*(1-.6*yur)+.07*math.sin(t*2.1+i*1.7)*(1-sr)*(1-yur)+.10*O.zarf(t, q.tGOS+.25*((i*2) % 5), .15, .25, .25), giysi=gy, don=sag if yur < .3 else None)))
     # iki çocuk: biri düşman miğferiyle kör yürür, kazığa toslar; öteki parmağıyla gösterir
-    tb = q.t3+.72; ta = tb-.86; tc = tb+.46; u = kis((t-ta)/(tb-ta)); kal = O.vur(t, tc, .22, .1, .12); x1, y1 = 1168+122*u, 2246-20*u; TY = ((1290, 2226), (1000, 2212), (700, 2150)); r2 = git_(TY, 1.35, t, go+.18); ko = r2 is not None and t < q.t4+1.2; yk = 1.
+    tb = q.t3+.72; ta = tb-.86; tc = tb+.46; u = kis((t-ta)/(tb-ta)); kal = O.vur(t, tc, .22, .1, .12); x1, y1 = 1168+122*u, 2246-20*u; TY = ((1290, 2226), (960, 2212), (622, 2150)); r2 = git_(TY, 1.35, t, go+.18); ko = r2 is not None and t < q.t4+1.2; yk = 1.
     carp = O.zarf(t, tb, .04, .06, .30); sr = su(.0); sc = B_(y1)*COC
     if t > q.tACT+.45:
         if ko: s, X_, Y_ = _yol(TY); yk = float(sg(s[-1]-r2[0], .0, .3)); x1, y1 = r2[1], r2[2]; sc = B_(y1)*COC
@@ -119,10 +119,10 @@ def kamp(K, k, t, q):
         def ciz1(): B = kos(K, k, t, x1-9*carp*(sc/1.4), y1, sc, fz, bakan if not ko and t < go else -1, hz, adim=(yk if ko else 1. if ta < t < tb else 0.), bob=None if (ko or t < tb) else 0., tip='sar', gul=0. if t < tc or sr > .5 else 1., agiz=.8*kal*(1-sr)+.45*sr, kas=.8 if sr < .5 else .5, bakis=gz, kirp=0., egil=.03 if not ko else None, bas=-.12*sr, **el_); mig(K, B)
         L.append((y1, ciz1))
         if tb < t < tb+.6: L.append((2300, lambda: O.kivilcim(K[0], k, 1322, y1-150*sc, t, tb+.01, n=14, hiz=230, sure=.45, r=2.6, tohum=3, aci=-1.57, yay_=1.5)))
-        x2, y2 = 1560, 2262; P2 = ((1560, 2262), (1200, 2250), (850, 2172)); r3 = git_(P2, 1.30, t, go+.34); k3_ = 0.
+        x2, y2 = 1560, 2262; P2 = ((1560, 2262), (1150, 2250), (772, 2172)); r3 = git_(P2, 1.30, t, go+.34); k3_ = 0.
         if r3: s, X_, Y_ = _yol(P2); x2, y2 = r3[1], r3[2]; k3_ = float(sg(s[-1]-r3[0], .0, .3))
-        gu = O.vur(t, tb+.08, .2, 0, .1)*(1-float(sg(t, q.tBIR+.6, q.tBIR+1.0))); ti = float(sg(t, q.tASL-.06, q.tASL+.12)); tg = float(sg(t, q.tGEM-.10, q.tGEM+.10)); y_sag = (q.tASL-.05 < t < q.tGEM-.02); ho = abs(math.sin((t-tb)*10))*9*gu; s2 = B_(y2)*COC*1.03; sr2 = su(.12); yn2 = 1 if y_sag else -1
-        kol = ('dokun', -.30, .05) if (y_sag or (t > q.tGEM-.02 and t < go+.3)) else ('avuc', 1.9, -.5)
+        gu = O.vur(t, tb+.08, .2, 0, .1)*(1-float(sg(t, q.tBIR+.6, q.tBIR+1.0))); ti = float(sg(t, q.tASL-.06, q.tASL+.12)); tg = float(sg(t, q.tGEM-.10, q.tGEM+.10)); y_sag = (q.tASL-.05 < t < q.tGEM-.02); ho = abs(math.sin((t-tb)*10))*9*gu; s2 = B_(y2)*COC*1.03; sr2 = su(.12); yn2 = 1 if q.tGOS+.36 <= t < q.tGEM-.04 else -1
+        ka = kf(t, [(q.tBIR-.24, 1.9), (q.tBIR-.06, .10), (q.tGOS+.22, .10), (q.tGOS+.36, 1.7), (q.tGOS+.54, -.62), (q.tASL-.42, -.62), (q.tASL-.26, 1.5), (q.tASL-.04, -.30), (q.tGEM-.18, -.30), (q.tGEM-.04, 1.6), (q.tGEM+.14, -.30), (go+.12, -.30), (go+.32, 1.9)]); gos = ka < 1.2; kol = ('dokun' if gos else 'avuc', ka+(.05*math.sin(t*7) if gos else 0.), .05 if gos else .05-.55*float(sg(ka, 1.2, 1.9)))
         def ciz2(): kos(K, k, t, x2, y2, s2, r3[0]/(.62*1.5) if k3_ > .02 else .30, yn2 if t < go else -1, k3_, adim=k3_, bob=None if k3_ > .02 else ho, tip='bor', gul=1. if sr2 < .5 else 0., agiz=.85*max(gu, .35)*(1-sr2)+.4*sr2, kas=.8, bakis=(.8, -.1) if t < go else (.2, -1.2), egil=(.10*gu if k3_ < .02 else None), bas=.10*gu-.12*sr2, sag=kol, sol=('avuc', 1.6, -.6))
         if t > q.t3-.25: L.append((y2, ciz2))
     for _, f in sorted(L, key=lambda e: e[0]): f()
@@ -130,10 +130,10 @@ def kamp(K, k, t, q):
 def yer_(x, y): return AT0[0]+x*ATS, AT0[1]+y*ATS
 def toynak(K, k, t, q):
     F, E = K; X, Y, z = k
-    if AT0[0]+600*ATS < X-960/z: return
+    if AT0[0]+1060*ATS < X-960/z: return
     koy(K, 'sC_toynak', AT0[0]-330, 2012, k, ATS*.80, ton=(.92, .92, .92))      # öteki ön bacak, biraz arkada
     for cx, cy, rx, ry, g in ((338, 2, 330, 46, .85), (470, 10, 420, 80, .35)): ex, ey = yer_(cx, cy); ex, ey = (ex-X)*z*S+W/2, (ey-Y)*z*S+H/2; a, b = rx*ATS*z*S, ry*ATS*z*S; F *= (1-g*np.exp(-(((xx-ex)/a)**2+((yy-ey)/b)**2)*1.3))[..., None]
-    koy(K, 'sC_toynak', *AT0, k, ATS, ton=(1.34, 1.38, 1.42))
+    koy(K, 'sC_toynak', *AT0, k, ATS, ton=(1.26, 1.29, 1.32))
     v = q.tVUR[0]+.03                                 # kabuk: vurunca kalkar, düşer
     if t > v:
         wx, wy = yer_(330, -236); koy(K, 'sC_yonga', wx, wy, k, ATS*1.02, -.12, ton=(1.40, 1.36, 1.32)); u = t-v; hy = wy-60*u*3+900*u*u; dus = min(1., u/.62); yb = yer_(0, 14)[1]
@@ -157,13 +157,13 @@ def sahil(t, q):
     sab = float(sg(t, q.tACT+.4, q.tKUM)); F *= np.array((1.05, 1.05, 1.04), f32)*(1+.08*sab)
     if t < q.tKMP+3: halk(K, k, t, q)
     if q.tASL-.1 < t < q.tGOL+.8: altin(K, k, t, q)
-    if t > q.tGOL-.3: toynak(K, k, t, q)
+    if t > q.tGEM-.15: toynak(K, k, t, q)
     if t > q.tACT+.45: kamp(K, k, t, q)
-    if q.tCOC+.3 < t < q.t3+1.6: buyuk(K, k, t, q)
+    if q.tCOC-.7 < t < q.t3+1.6: buyuk(K, k, t, q)
     if t < q.tACT+1.2: O.toz(F, k, 2660, 1984, t, q.tACT+.30, en=110, yuk=26, n=16, sure=1.0, guc=.5, renk=(.50, .62, .70), tohum=3)
     gu = kis((t-q.tGOL-.12)/.62)                          # gölge soldan ilerler, sonra atın ayağının çevresinde kalır
-    if gu > 0: kn = np.clip((gu*3.0-1.15-(uu*.92+vv*.22)-.62*float(sg(t, q.tGOL+.5, q.t4+.2)))*1.5, 0, 1); kn = kn*kn*(3-2*kn); F *= (1-.32*kn)[..., None]*(1-np.array((-.02, .05, .09), f32)*kn[..., None])
-    isikla(K, t, kf(t, [(q.tKAP, -.2), (q.tKUM, -.6), (q.tASL, .3), (q.tGEM, -.5), (q.t4, .4)]), -.6, guc=.80, altin=1., cam=.6); return yolbul(parla(F, .90, 16, .26), lambda s_: kam_(s_, q), t, 30, .45)
+    if gu > 0: kn = np.clip((gu*3.0-1.15-(uu*.92+vv*.22)-.62*float(sg(t, q.tGOL+.5, q.t4+.2)))*1.5, 0, 1); kn = kn*kn*(3-2*kn); F *= (1-.26*kn)[..., None]*(1-np.array((-.01, .04, .07), f32)*kn[..., None])
+    isikla(K, t, kf(t, [(q.tKAP, -.2), (q.tKUM, -.6), (q.tASL, .3), (q.tGEM, -.5), (q.t4, .4)]), -.6, guc=.80, altin=1., cam=.6); return yolbul(parla(F, .90, 16, .26), lambda s_: kam_(s_, q), t, 30, .15)
 if __name__ == '__main__':
     import sys, time, s_C as C
     T = []

@@ -77,7 +77,7 @@ def duvar(t, q):
     direk(K, t, float(sg(t, q.tYOK-.12, q.tYOK+.25)), k)
     hz = abs(kamera(t+.017, q)[0]-kamera(t-.017, q)[0])
     F, E = K
-    if hz > 3: F[:] = hareket(F, 0, -hz, 1., .45)
+    if hz > 3: F[:] = hareket(F, 0, -hz, 1., .22)
     if s < 4.4:                                      # yakın kat
         uyu = float(sg(t, q.CEN[-1]+.04, q.CEN[-1]+.38))*(1-float(sg(t, q.tUYA+.10, q.tUYA+.42))); g1 = O.vur(t, q.tUYA-.02, .10, 0, .10); g2 = O.vur(t, q.tUYA+.36, .10, 0, .10); kalk = O.vur(t, q.tUYA+.34, .26, .10, .14); sas = float(sg(t, q.tKI-.30, q.tKI-.12)); kap = .22+.42*f if n < 10 else kf(t, [(q.CEN[-1], .64), (q.CEN[-1]+.22, 1.)])
         kir1 = kap*(1-kis(g1)*(.55+.45*float(sg(t, q.tUYA+.30, q.tUYA+.40)))); kir2 = kap*(1-kis(g2)); kir1, kir2 = max(0., kir1), max(0., kir2)
@@ -88,9 +88,9 @@ def duvar(t, q):
         for i, c in enumerate(q.CEN):
             if 0 <= t-c < .5: O.kivilcim(F, yk, CEN5[i][2], CEN5[i][3]-14, t, c, n=18 if i not in (4, 9) else 30, hiz=430, sure=.34, r=2.8, tohum=i, aci=-1.2, yay_=1.9, guc=1.)
     # yıllar: gece ve gündüz gölgeleri üstünden geçer; sonra sabah
-    yil = float(sg(t, q.CEN[0]-.25, q.CEN[0]+.05))*(1-float(sg(t, q.CEN[-1], q.tSAB+.05))); ph = (uu+1)*.5*1.15+(vv+1)*.12-(t-q.tON)*1.45; ge = np.clip(.5+.62*np.sin(2*math.pi*ph), 0, 1); ge = ge*ge*(3-2*ge); g_ = (.10+.34*ge*yil)*(1-gun)+.0*gun; F *= (1-g_)[..., None]*(1-np.array((-.10, .10, .22), f32)*g_[..., None])
+    yil = float(sg(t, q.CEN[0]-.25, q.CEN[0]+.05))*(1-float(sg(t, q.CEN[-1], q.tSAB+.05))); ph = (uu+1)*.5*1.15+(vv+1)*.12-(t-q.tON)*1.45; ge = np.clip(.5+.62*np.sin(2*math.pi*ph), 0, 1); ge = ge*ge*(3-2*ge); g_ = (.02+.27*ge*yil)*(1-gun)+.0*gun; F *= (1-g_)[..., None]*(1-np.array((-.10, .10, .22), f32)*g_[..., None])
     sic = np.exp(-(((yy/S-yh)/(330.))**2))*gun; F *= 1+np.array((.03, .10, .17), f32)*sic[..., None]*.9
-    isikla(K, t, kf(t, [(q.tDAL, -.1), (q.tKUS, -.6), (q.tUYA, .2), (q.tYOK, .55)]), -.55, guc=.55+.35*gun, altin=.95, cam=.6+.5*gun); return parla(K[0], .86, 16, .28+.08*gun)
+    isikla(K, t, kf(t, [(q.tDAL, -.1), (q.tKUS, -.6), (q.tUYA, .2), (q.tYOK, .55)]), -.55, guc=.70+.22*gun, altin=.95, cam=.6+.5*gun); return parla(K[0], .86, 16, .28+.08*gun)
 if __name__ == '__main__':
     import sys, time, types; from zaman import A
     import s_C as C
