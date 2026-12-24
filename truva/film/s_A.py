@@ -17,15 +17,16 @@ def kam_ic(t):
     x, y, z = yol(t, [(0, (960, 560, 1.10)), (tDURUS+.02, (960, 548, 1.02), io), (D0+.55, (985, 556, 1.10), io), (tBIZ+.55, (1080, 560, 1.22), io), (tDIS-.42, (1070, 575, 1.30), io), (tDIS+.02, (960, 807, 26.), gir)])
     a, b = el(t, 3.0, 1); s = O.sars(t, [(D0, 7.), (tDURUS, 9.)]); yur = 1-float(sg(t, tDURUS-.08, tDURUS+.08))                                     # at yürürken içerisi yalpalar, durunca öne savrulur
     return x+a/z+s[0]/z+yur*9*math.sin(t*4.1)/z, y+b/z+s[1]/z+yur*(7*abs(math.sin(t*8.2))-4)/z, z
+CER = ((-170., -185.), (1234., 1592.))                                            # kadifenin dış köşeleri, baskı biriminde
 KAR = (430, 944); tDUR = A('A03@durdu'); tIC = A('A03@içinden'); tDM = A('A03@demir'); ARA = (456, 942)                     # KAR: kapağın ortası (ses halkası), ARA: kapağın aralığı
 def dx_(t): return 15*float(sg(t, tCEK-.02, tCEK+1.45))+22*float(sg(t, tC2-.02, tC2+1.35))                 # atın aldığı yol
 def kam_dis(t):
     y = [(tDIS-.05, (*ARA, 26.)), (tDIS+.80, (500, 900, 2.65), cik), (tCEK-.10, (512, 890, 2.95), io), (tCEK+.40, (520, 900, 2.45), cik), (tDUR-.16, (505, 915, 2.55), io), (tDUR+.16, (440, 946, 5.6), git), (D4[0]-.05, (438, 946, 6.0), io)]
     for d, q in zip(D4, [(430, 930, 2.75), (500, 860, 1.46), (528, 735, .86), (528, 712, .52)]): y += [(d-.02, y[-1][1], io), (d+.17, q, cik)]
-    y += [(tIC-.12, (528, 716, .57), io), (tIC+.42, (441, 942, 7.6), git), (tIC+1.42, (442, 941, 8.3), io), (tC2-.10, (436, 1216, 2.75), git), (tC2+.05, (437, 1216, 2.80), io), (tC2+.75, (447, 1214, 2.70), cik), (tY1-.20, (452, 1212, 2.78), io), (tY1+.16, (549, 858, 10.), git), (tY2-.16, (550, 857, 10.4), io), (tY2+.18, (524, 756, 9.6), git), (tY3-.16, (525, 755, 10.), io), (tY3+.18, (862, 1022, 8.6), git), (tAT-.10, (864, 1020, 9.1), io), (tAT+.10, (1040, 800, 9.0), gir)]
+    y += [(tIC-.12, (528, 716, .57), io), (tIC+.42, (441, 942, 7.6), git), (tIC+1.42, (442, 941, 8.3), io), (tC2-.10, (436, 1216, 2.75), git), (tC2+.05, (437, 1216, 2.80), io), (tC2+.75, (447, 1214, 2.70), cik), (tY1-.02, (452, 1212, 2.80), io), (tY1, (552, 861, 9.5), kesme), (tY2-.02, (549, 857, 10.4), io), (tY2, (523, 757, 9.4), kesme), (tY3-.02, (526, 755, 10.1), io), (tY3, (861, 1023, 8.4), kesme), (tAT+.12, (865, 1019, 9.5), io)]      # soru: üç yüz, üç düz kesme, sözün vuruşunda
     x, y_, z = yol(t, y); a, b = el(t, 2.2, 5); s = O.sars(t, [(d, 15.) for d in D4]+[(tCEK, 13.), (tC2, 9.)]); w = float(sg(z, .8, 2.2))*(1-float(sg(x, 690, 800)))*(1-.75*O.zarf(t, tC2-.3, .2, 1.2, .2)); return x+dx_(t)*w+(a+s[0])/z, y_+(b+s[1])/z, z
 def kam_at(t):
-    x, y, z = yol(t, [(tAT+.08, (1360, 2560, 1.6)), (tAT+.42, (1738, 2392, 2.55), cik), (A('A05@Biliyorum')+.1, (1740, 2388, 2.72), io), (A('A05@oradaydım'), (1722, 2378, 3.5), io), (tB-.10, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6))]); a, b = el(t, 1.6, 9); return x+a/z, y+b/z, z
+    x, y, z = yol(t, [(tAT+.08, (1736, 2396, 2.36)), (A('A05@Biliyorum')+.1, (1740, 2388, 2.72), io), (A('A05@oradaydım'), (1722, 2378, 3.5), io), (tB-.10, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6))]); a, b = el(t, 1.6, 9); return x+a/z, y+b/z, z
 def ic_kare(t):
     k = kam_ic(t); F = IC.ic(t, olay=OLAY, ses=D0, salla=1-.88*float(sg(t, tDURUS-.05, tDURUS+.15)), isik=kf(t, [(0, .35), (.7, 1.), (tDIS-.4, 1.), (tDIS, 2.2)]), karanlik=kf(t, [(0, .85), (.9, 0.)]), kam=k); F = yolbul(F, kam_ic, t, 30, .5)
     g = float(sg(t, tDIS-.17, tDIS-.01)); return O.ortu(F, g, (.93, .95, .97))
@@ -40,15 +41,15 @@ def dis_kare(t):
     sar = max(float(sg(t, tCEK+.05, tCEK+.30))*(1-float(sg(t, tDUR-.05, tDUR+.05))), float(sg(t, tC2+.05, tC2+.30))*(1-float(sg(t, tY1-.12, tY1)))); cek = max(O.zarf(t, tCEK-.04, .16, 1.0, .5), O.zarf(t, tC2-.04, .16, .9, .5))
     gk = O.zarf(t, tDM-.06, .16, .62, .16); ack = KO.AR*(.55+.45*float(1-sg(t, tDIS+.5, tDIS+1.)))+.16*vu+.38*O.zarf(t, tDM-.16, .20, .60, .22)
     yer = HK.halk(K, k, t, dx_(t), bak_(t), sar, cek, ac=ack, salla=-.014*O.zarf(t, tCEK-.05, .08, .1, .5)-.012*O.zarf(t, tC2-.05, .08, .1, .5)+.016*O.zarf(t, tDUR, .05, .03, .4), at_bas=.05*O.zarf(t, tDUR, .06, .05, .5)-.03*vu, at_bak=(.1, .7) if D4[1] < t < tC2 else None,
-            kirp=max(O.kirpma(t, 3), .0) if t < tY1-.2 else O.zarf(t, tY1+.02, .05, .02, .08)*.0, serit=float(1-sg(z, 3.5, 5)), tek={'c_priamos': dict(bakis=O.gec(t, [(0, (-.5, .1)), (tY3+.10, HK.BIZ)], .16, .05, .06))})
+            kirp=max(O.kirpma(t, 3), .0) if t < tY1-.2 else O.zarf(t, tY1+.02, .05, .02, .08)*.0, serit=0., tek={'c_priamos': dict(bakis=O.gec(t, [(0, (-.5, .1)), (tY3+.10, HK.BIZ)], .16, .05, .06))})
     if gk > .01: HK.aralik_goz(K, k, yer, bakis=O.gec(t, [(0, (.55, .1)), (tDM+.22, (-.08, .08))], .12, 0, .05), kirp=O.zarf(t, tDM+.50, .05, .02, .08), a=min(1., gk*2), gir=gk)
     F, E = K; lx = kf(t, [(tDIS, -.6), (tCEK, .3), (D4[0], -.5), (D4[3], .5), (tC2, -.2), (tY1, .3), (tY3, -.3)])
     vurus_ = max([math.exp(-5.5*(t-d)) for d in D4 if t >= d] or [0.]); isikla(K, t, lx, -.45, guc=.95+.55*vurus_, altin=1.0, cam=.7)
     for tt in (tCEK, tC2): O.toz(F, k, 321+dx_(t), 1405, t, tt, guc=.5) if tt <= t < tt+1.8 else None; O.toz(F, k, 521+dx_(t), 1212, t, tt, guc=.35) if tt <= t < tt+1.8 else None
     for d in D4: O.halka(K, k, KAR[0]+dx_(t), KAR[1], t, d, hiz=900, en=60, bukme=5, altin=2.4, omur=1.0, sik=2) if d <= t < d+1. else None
     F = K[0]*(1+.05*vurus_); F = parla(F, .84, 16, .35)
-    if z < .7:                                       # çerçeveli geniş plan: oda karanlık
-        F *= (.12+.88*np.clip(1.25-np.sqrt((uu/.62)**2+(vv/1.15)**2), 0, 1))[..., None]*(1-float(sg(z, .55, .7)))+float(sg(z, .55, .7))
+    if z < 2.2:                                      # çerçeveli geniş plan: oda baştan beri karanlık, ışık yalnız levhada
+        e_ = 34/2.383*z*S; (ax, ay), (bx, by) = [((q[0]-x)*z*S+W/2, (q[1]-y)*z*S+H/2) for q in CER]; ic_ = np.clip(np.minimum(np.minimum(xx-ax, bx-xx), np.minimum(yy-ay, by-yy))/max(1., e_)+.5, 0, 1); hz = np.exp(-(((uu)/.95)**2+((vv)/1.3)**2)); F *= (ic_+(1-ic_)*.16*hz)[..., None]
     if z > 4: F = odak(F, 0, 0, .55, 5., float(sg(z, 4, 8)))
     F = yolbul(F, kam_dis, t, 30, .5); g = 1-float(sg(t, tDIS-.02, tDIS+.30)); return O.ortu(F, g, (.93, .95, .97))
 def at_kare(t):

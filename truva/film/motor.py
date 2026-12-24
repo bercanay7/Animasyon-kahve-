@@ -26,6 +26,8 @@ def kf(t, L, e=io):                                   # L: [(t, deger|tuple[, eg
             return tuple(x+(y-x)*u for x, y in zip(p, q)) if isinstance(p, tuple) else p+(q-p)*u
     return L[-1][1]
 def serbest(e): f = lambda u: e(u); f.serbest = True; return f      # bu geçiş keskinleştirilmesin (mızrağın uçuşu, geri sarma)
+def kesme(u): return 0. if u < .5 else 1.              # düz kesme: yol() parçasının ortasında, bulanıksız
+kesme.serbest = True
 UZAK, HIZLI, NET = 2600., 1400., 26.                    # px (1080p): bundan uzak atlama düz kesme olur; bundan hızlı geçiş savrulmadır; karede bundan çok kayan görüntü çamurdur
 @functools.lru_cache(4096)
 def _keskin(e, T, D, lz, b0, b1):
@@ -249,8 +251,10 @@ def hareket(F, dx, dy, r=1., guc=.5):
             return o/n
         F = gecis(F, d, 5) if abs(d) < .03 else gecis(gecis(F, d*.8, 5), d*.2, 5)
     return F
-def yolbul(F, yol_, t, fps=30, guc=.5):                 # yol(t) işlevinden hızı ölçer, bulanıklığı uygular
-    a, b = yol_(t-.5/fps), yol_(t+.5/fps); return hareket(F, (b[0]-a[0])*b[2], (b[1]-a[1])*b[2], b[2]/a[2], guc)
+def yolbul(F, yol_, t, fps=30, guc=.5):                 # yol(t) işlevinden hızı ölçer, bulanıklığı uygular; kaymanın hepsi yarım karede oluyorsa kesmedir
+    a, o, b = yol_(t-.5/fps), yol_(t), yol_(t+.5/fps); u = lambda p, q: math.hypot(p[0]-q[0], p[1]-q[1])*q[2]+700*abs(math.log(q[2]/p[2])); d1, d2 = u(a, o), u(o, b)
+    if max(d1, d2) > 260 and min(d1, d2) < .05*max(d1, d2): return F
+    return hareket(F, (b[0]-a[0])*b[2], (b[1]-a[1])*b[2], b[2]/a[2], guc)
 # ---------- mine erimesi: fırında yeniden akan yüzey (geçiş)
 def eri(A, B, u, tohum=0, yon=(0, 1)):
     """A'dan B'ye: yüzey ısınır, akar, yeni resim donar. u 0..1. A,B: BGR 0..1"""
