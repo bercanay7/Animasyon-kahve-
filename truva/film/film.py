@@ -18,10 +18,14 @@ def modul(h):
 def sinirlar():
     """[(harf, t0, t1)] hikâye zamanında; her sahne bir sonrakinin başına kadar sürer"""
     B = Z.Z.get('SAHNE') or {}; K = [h for h in SIRA if h in B]; return [(h, B[h], B[K[i+1]] if i+1 < len(K) else Z.DUR+1e9) for i, h in enumerate(K)]
+EK_RENK = {'C': (.896, .893, .893), 'G': (.987, 1.018, 1.025)}   # sahne ekinde önceki sahnenin son rengi / yenisinin ilk rengi (BGR); .3 sn'de 1'e döner
 def kare(v):
     t, don = Z.hikaye(v)
     for h, a, b in sinirlar():
-        if a-1e-9 <= t < b: return modul(h).kare(t, don)
+        if a-1e-9 <= t < b:
+            k = modul(h).kare(t, don)
+            if h in EK_RENK and t-a < .3: u = 1-(t-a)/.3; u = u*u*(3-2*u); k = np.clip(k*(1+(np.float32(EK_RENK[h])-1)*u)+.5, 0, 255).astype(np.uint8)
+            return k
     raise SystemExit(f'{v:.2f}: sahne yok')
 def yaz(L, o, n=3, w=640):
     T = []

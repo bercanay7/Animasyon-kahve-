@@ -37,7 +37,7 @@ def gorunur(x, sc, kam, pay=95.): return abs(x-kam[0]) < 960/kam[2]+pay*sc
 def yuru(K, kam, t, ad, x, y, sc, ay=False, no=0, sarki=1., hiz=1., **ek):
     if not gorunur(x, sc, kam): return None
     f = t*2.05*hiz+no*.37; w = dict(bakis=(.75, -.18), agiz=KO.sarki(t, no, guc=sarki) if sarki > .02 else 0., egil=.045+.028*math.sin(math.pi*f), bas_rot=.05*math.sin(t*2.6+no*2.3), ziplama=3.4*abs(math.sin(math.pi*f))*sc, golge=.42); w.update(ek); return KO.kisi(K, ad, kam, t, x, y, sc=sc, ayna=bool(ay), **w)
-ONSIRA = [('c_cocuk_3', 0), ('c_cocuk_5', 0), ('c_cocuk_8', 0), ('c_cocuk_4', 0), ('c_cocuk_10', 0), ('c_cocuk_2', 0), ('c_cocuk_3', 0), ('c_cocuk_9', 1), ('c_cocuk_8', 0), ('c_cocuk_5', 0)]
+ONSIRA = [('c_cocuk_3', 0), ('c_cocuk_5', 0), ('c_cocuk_8', 0), ('c_cocuk_4', 0), ('c_cocuk_10', 0), ('c_cocuk_2', 0), ('c_cocuk_3', 0), ('c_cocuk_9', 1), ('c_cocuk_8', 0), ('c_cocuk_2', 0)]
 def sira(K, kam, t, y, sc, v, faz, L=880., X0=305., ton=None, bul=0., atla=(), sarki=1., HALK=HALK, kat=3):
     n = len(HALK)
     for j in range(n):
@@ -181,7 +181,7 @@ def akis(t):
             if t < tCEL: koy(K, 'c_celenk_dal', h, yy0, kam, sc=sc, rot=r, golge=.5, gx=4, gy=9, gb=7)
             c, n = 0, 0; c, n = math.cos(r)*92*sc, math.sin(r)*92*sc; [koy(K, f'sI_uzanan_{no}', h+s_*c, yy0+s_*n+4, kam, sc=1.0, rot=-s_*1.10, ayna=s_ > 0, golge=.45, gx=4, gy=8, gb=7) for s_, no in ((-1, 2), (1, 1))]; yumruk(K, kam, h-c, yy0-n-2, 1.05, 2.0, False); yumruk(K, kam, h+c, yy0+n-2, 1.05, 1.2, True)
         if tBOY_-.30 < t <= tBOY_: q = gir(kis((t-tBOY_+.30)/.30)); koy(K, 'c_celenk_on', KX+4, 1074-150*(1-q), kam, golge=.4, gx=2, gy=6, gb=5)
-        if w > .02: sira(K, kam, t, 1470, 1.14, 34., .52, atla=((680, 830),), sarki=sr)
+        if w > .02: sira(K, kam, t, 1470, 1.14, 34., .52, atla=((680, 830),), sarki=sr, HALK=ONSIRA, kat=1)
         else:                                            # "dönüp bakan olmadı": önden geçen başların hepsi arkadan
             for j, (ad, x, dy) in enumerate((('c_cocuk_10', 584, 6), ('c_cocuk_8', 880, 18), ('c_cocuk_3', 642, 34), ('c_cocuk_3', 962, 10), ('c_cocuk_10', 916, 40), ('c_cocuk_8', 536, 30))): sc = dict(c_cocuk_3=1.44, c_cocuk_8=1.50, c_cocuk_10=1.46)[ad]; yuru(K, kam, t, ad, x+(t-tTIR)*13, 1060+dy+dict(c_cocuk_3=300, c_cocuk_8=296, c_cocuk_10=292)[ad]*sc, sc, 0, j+3, 0., .8, bul=1.4, ton=(.74, .72, .76), golge=.4)
     tan = [q for q in tan if np.abs(_pik(F, q[0], q[1])-q[4]).max() < .10]
