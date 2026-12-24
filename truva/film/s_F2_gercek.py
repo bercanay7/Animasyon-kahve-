@@ -1,5 +1,5 @@
 """F2, gerçek yarı (F10-F13): bir damla altın bütün şehri ağlatır.
-  gözyaşı   babanın altın yüzü gözden açılır, altından gencin mine yüzü çıkar; "Ağladı": göz kırpar, damla süzülür, çeneden kopar
+  gözyaşı   babanın altın yüzü gözden açılır, altından gencin mine yüzü çıkar. "Ağladı" (s_F2_agla): kamera göze yaklaşır, kapakta altın su birikir, taşar, iri damla yanaktan kopar
   damla     (s_F2_damla) mine damlasının içinde az önce gülen üç yüz baş aşağı; "şimdi"de damla halka olup açılır, aynı üç yüz ağlıyor
   eller     (s_F2_eller) kralın eli "çözün" der, bekçi ucu çeker, düğüm açılır, ip düşer
   ikili     (s_F2_sarilma) kral çenesini kaldırır, "Artık"ta asasını bırakır, sarılır. DONMA 2: taç ve gözyaşı havada
@@ -7,7 +7,7 @@
 Planlar arası düz kesme. Ses bu dosyadaki sabitleri adıyla okur: tDM tVR tCZ tAR tBZ tCM tSI_ tTAC."""
 from motor import *
 from zaman import A, Z, DURMA
-import oyun as O, portre as P, s_F2_masal as MS, s_F2_damla as DA, s_F2_eller as EL, s_F2_sarilma as SA, s_F2_dugum as DU
+import oyun as O, portre as P, s_F2_masal as MS, s_F2_damla as DA, s_F2_agla as AGL, s_F2_eller as EL, s_F2_sarilma as SA, s_F2_dugum as DU
 # ---------- anlar
 tAG, tBI, tAL, tSI, tAC, tKR, tEL, tCZ = A('F10'), A('F11'), A('F11@alay'), A('F11@şimdi'), A('F11@acıyordu'), A('F11@Kral'), A('F11@ellerini'), A('F11@çözdürdü'); eCZ = A('F11$')
 tKI, tOL, tON, tUN, tAR, tBZ = A('F12'), A('F12@ol'), A('F12@onları'), A('F12@unut'), A('F12@Artık'), A('F12@bizdensin'); eBZ = A('F12$'); tDN = DURMA[1][0]
@@ -31,11 +31,10 @@ def aglayan(K, t, kay=0., maske=None, **k):
     b, n, o = bas_(t), nef(t), omz(t); return P._kur(K, 'sinon', [('p_sinon_govde', None, (1256, 2008-6*o-1.7*n), 0., {}), P._bas('sinon', 'p_sinon_bas', f, b+.10*o, n, None)], PX, PY-kay, PB, None, 0., False, dict(maske=maske, **k))
 _g = P.yeri('sinon', 'goz', PX, PY, PB, bas=.22, nefes=.5); MS.GOZ[:] = [MS.EX-960+_g[0]-2, MS.EY-540+_g[1]+16]; MS.ALT = lambda K, kam, t: aglayan(K, t, maske=MS.yuz_acik(t, kam) if t < MS.tDOK+.1 else None)
 def cene(t): x, y, k = P.yeri('sinon', (1207.6, 2005.2), PX, PY, PB, bas=bas_(t)+.10*omz(t), nefes=nef(t)); return x, y
-DA.CENE = cene
-def aglayan_kare(t, kay): K = MS.zemin((MS.EX, MS.EY, 1.), t); aglayan(K, t, kay); return isikla(K, t, -.2, -.6, guc=.6, altin=.8, cam=.8)[0]
+DA.YER, DA.HAM = AGL.damla_yer, AGL.ham              # büyük damla, yanaktaki damlanın kendisidir
 # ---------- kare
 def kare_f(t, don=None):
-    if t < tVR: return DA.dusus(t, aglayan_kare)
+    if t < tVR: return DA.dusus(t)
     if t < tEC: return DA.acilis(t)
     if t < tKP: return EL.eller_plan(t)
     if t < tKES: return SA.kare_s(t, don)

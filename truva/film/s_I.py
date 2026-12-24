@@ -109,7 +109,7 @@ def genis_kare(t):
     if yk:                                              # levhanın kendi insanları
         import s_I_yakin as YP
         i, (a, b, _) = next((i, q) for i, q in enumerate(YAKIN) if q[0] <= t < q[1]); K = YP.plan(i, t, a, b, kam); ES.demir(K, kam, t); return bitis(K, t, kam, lambda v: kam, lx=.1, od=.35)
-    K = levha('sI_esik').ciz(kam); ES.uzak_sove(K, kam); ES.soyleyenler(K, kam, t); koy(K, 'sI_esik2', 0, 0, kam, ton=(1.22, 1.22, 1.18)); bk = O.gec(t, [(T0, (.55, .15)), (DEM[0]+.10, (.2, .3)), (tKES+.9, (.6, 1.)), (tCK, (.6, .1)), (DEM[1]+.1, (.0, .1)), (tBU, (.6, .2)), (tCK4, (.6, .1))], .30, 0, .02); kp = max([O.zarf(t, a, .04, .05, .10) for a in (tJ1, tJ2, tJ3, tJ4, tCK)]); ES.at_grubu(K, kam, t, bakis=bk, kirp=kp); Lh = [p for i in range(5) for p in ES.el_yeri(t, i)[2:]]
+    K = levha('sI_esik').ciz(kam); koy(K, 'sJ_kule', 380.1, -597.8, kam, sc=1.12, ton=(.78, .78, .78)); ES.uzak_sove(K, kam); ES.soyleyenler(K, kam, t); koy(K, 'sI_esik2', 0, 0, kam, ton=(1.22, 1.22, 1.18)); bk = O.gec(t, [(T0, (.55, .15)), (DEM[0]+.10, (.2, .3)), (tKES+.9, (.6, 1.)), (tCK, (.6, .1)), (DEM[1]+.1, (.0, .1)), (tBU, (.6, .2)), (tCK4, (.6, .1))], .30, 0, .02); kp = max([O.zarf(t, a, .04, .05, .10) for a in (tJ1, tJ2, tJ3, tJ4, tCK)]); ES.at_grubu(K, kam, t, bakis=bk, kirp=kp); Lh = [p for i in range(5) for p in ES.el_yeri(t, i)[2:]]
     YM = ES.cekenler(K, kam, t); ES.halat(K, kam, t, Lh); IN.yumruklar(K, kam, YM); ES.yavrular(K, kam, t, ES.YAV, Lh)
     if t < tJ1+.06: ES.kucuk_koy(K, kam, t)
     ES.moloz(K, kam); ES.sove(K, kam, t)
