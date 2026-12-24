@@ -1,6 +1,6 @@
 # Teslim denetimi: truva
 
-video: /tmp/claude-0/s/168265060195/scratchpad/truva/teslim/truva_youtube.mp4
+video: truva_youtube.mp4
 
 | denetim | durum | neden |
 |---|---|---|
