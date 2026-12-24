@@ -54,18 +54,18 @@ def sepet(K, Yr, t, yuk=0., p=0.):
     F = K[0]; g = Yr.g; kr, ac = (.030, .022, .020), np.array((.30, .30, .32), f32)*(1-p)+np.array((.12, .46, .86), f32)*p; o = np.array((12., 178.-yuk)); L = egri([(24, 262), (20, 214-yuk*.5), o], 20); _ciz(F, Yr.ek(L), max(1.4*S, 4.*g), kr); _ciz(F, Yr.ek(L), max(.6*S, 1.7*g), ac, .9)
     P = np.array([(-9, -18), (9, -18), (5.6, 0), (-5.6, 0)])+o; _doldur(F, Yr.ek(P), kr, 1.); q = lambda a, b, k: _ciz(F, Yr.ek(np.array([a, b])), max(.6*S, k*g), ac, .95)
     q(P[0], P[1], 2.); q(P[0], P[3], 1.6); q(P[1], P[2], 1.6); q(P[3], P[2], 1.8); [q(o+(v, -18), o+(v*.62, 0), 1.2) for v in (-4.6, 0, 4.6)]; q(o+(-7.4, -9.5), o+(7.4, -9.5), 1.1); return Yr.dunya(o+(0, -15.))
-def tayfa(K, Yr, t, p=0.):
-    """kıçın korkuluğu ardında başkomutan ve iki adam; ateş yanınca yüzleri tutuşur. Korkuluğun altına taşan yerleri kesilir"""
-    kam = Yr.kam; sc = Yr.sc; tn = np.array((.50, .43, .40), f32)*(1-p)+np.array((.80, .98, 1.12), f32)*p; n = math.sin(t*1.9); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(Yr.ek(np.array([(4, 60), (112, 60), (100, 262), (23, 262), (21, 226), (4, 222)]))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)/255
+def tayfa(K, Yr, t, p=0., a=1.):
+    """kıçın korkuluğu ardında başkomutan ve iki adam; ateş yanınca yüzleri tutuşur. Gövdeden sonra çizilir (istralya yüzlerinin önünden geçmesin); korkuluğun üst kenarında kesilir"""
+    kam = Yr.kam; sc = Yr.sc; tn = np.array((.50, .43, .40), f32)*(1-p)+np.array((.80, .98, 1.12), f32)*p; n = math.sin(t*1.9); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(Yr.ek(np.array([(4, 60), (112, 60), (104, 240), (97, 238.6), (18, 222.6), (4, 221)]))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)*f32(a/255)
     for ad, xs, ys, b, ay_, eg in (('sK_tayfa_1', 84., 238., .68, True, .03), ('sK_tayfa_2', 63., 228., .68, True, -.02)): x, y = Yr.dunya((xs, ys+.6*math.sin(t*1.6+xs))); koy(K, ad, x, y, kam, sc*b, rot=Yr.rot+eg*n, ayna=ay_, ton=tn, maske=m)
     x, y = Yr.dunya((46., 302.)); koy(K, 'g_asker_4', x, y, kam, sc*.62, rot=Yr.rot+.012*n, ayna=False, ton=tn, maske=m)
 def gemi(K, kam, x, y, sc, t, yel=(1., 1.), koyu=.80, ay=1., rot=None, ayna=True, maske=None, faz=0., p=0., tayfali=False, yuk=0., a=1., ton=(.95, .76, .64), sal=1.):
     """bütün gemi. (x,y): su çizgisinin ortası (dünya). yel: ana ve ön yelkenin açıklığı. koyu: gece karası (1 siluet). ay: kenara vuran ay (sağdan, arkadan). p: kendi ateşinin gücü. Döner: (Yer, ateşin dibi)"""
     r = (.013*math.sin(t*1.15+faz) if rot is None else rot)*sal; y = y+1.3*sc*math.sin(t*1.5+faz)*sal; Yr = Yer(kam, x, y, sc, r, ayna); g = Yr.g; F, E = K; yo = Yr.yon
     if ay > 0 and g > .12*S: koy(K, 'sK_gemi', x+1.35/kam[2] if g < 1.2*S else x+1.1*sc, y-.5/kam[2] if g < 1.2*S else y-.35*sc, kam, sc, rot=r, ayna=ayna, dolu=((1.12, .99, .88), 1.), a=.72*ay*a, maske=maske)
-    if tayfali: tayfa(K, Yr, t, min(1., p))
     if g > .9*S: sepet(K, Yr, t, yuk, min(1., p))
     koy(K, 'sK_gemi', x, y, kam, sc, rot=r, ayna=ayna, dolu=(KARA, koyu), ton=ton, maske=maske, a=a)
+    if tayfali: tayfa(K, Yr, t, min(1., p), min(1., float(tayfali)))
     o = Yr.dunya((12., 165.-yuk)) if p > 0 else None
     for i in (1, 2): yelken(K, Yr, i, t, yel[i-1], ay=ay, maske=maske, faz=faz, ates=p, ates_yer=(12., 165.-yuk))
     flama(K, Yr, 151., 14., 58., 13., t, maske=maske, ay=ay, faz=faz); flama(K, Yr, 233., 70., 40., 10., t, maske=maske, ay=ay, faz=faz+1.)

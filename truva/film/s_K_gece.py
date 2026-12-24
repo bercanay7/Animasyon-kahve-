@@ -69,7 +69,7 @@ def _cok(F, P, renk):
 def bekci(K, kam, t, x, y, sc=BK, ayna=False, egil=0., bas=0., kirp=0., alev=1., adim=0., nefes=1., ton=None, golge=.45, bakis=None, a=1., miz=MIZ_YER):
     """gece nöbetçisi. x,y: ayak. egil/bas radyan (+ sağa). adim: yürüyüş evresi. miz: elinden kaymış mızrağın açısı (None: çizme; varsayılan: yerde yatıyor, N sahnesinde de öyle). Döner: elinin dünya yeri"""
     p = parca('sK_nobetci'); yon = -1 if ayna else 1; s = math.sin(adim*2*math.pi); hop = abs(math.sin(adim*2*math.pi))*7*(adim != 0); P, Q = O.omurga(p, t, egil*yon, bas*yon, nefes, 3, ek=()); M = p.mil
-    if miz is not None: mizrak(K, kam, x-(845-758)*sc*yon, y-3+7*float(sg(miz, .9, 1.6)), miz*yon, ton=1. if ton is None else float(np.mean(ton)))
+    if miz is not None: mizrak(K, kam, x-(845-758)*sc*yon, y-3+2*float(sg(miz, .9, 1.6)), miz*yon, ton=1. if ton is None else float(np.mean(ton)))
     X, Y, z = kam; ex, ey = (x-X)*z*S+W/2, (y-3-Y)*z*S+H/2; r = 34*sc/.43*z*S; x0, x1, y0, y1 = max(0, int(ex-r*1.6)), min(W, int(ex+r*1.6)), max(0, int(ey-r*.45)), min(H, int(ey+r*.5))
     if x1-x0 > 2 and y1-y0 > 2: K[0][y0:y1, x0:x1] *= (1-.62*np.exp(-((xx[y0:y1, x0:x1]-ex)/r)**2*1.7-((yy[y0:y1, x0:x1]-ey)/(r*.24))**2*1.4))[..., None]      # ayak dibindeki temas karanlığı
     koy(K, p, x, y-hop*sc, kam, sc, rot=.030*s*(adim != 0), ayna=ayna, golge=golge*.6, gx=5, gy=5, gb=8, ton=ton, kukla=(P, Q), a=a)
