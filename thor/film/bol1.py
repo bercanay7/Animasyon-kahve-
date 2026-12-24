@@ -91,7 +91,7 @@ def KAPI(T, x=0):
     """tanrıların kapısı: mazgallı sur, kemer"""
     T.dolu([(x-60, 250), (x+520, 250), (x+520, 1000), (x-60, 1000)], KREM, KAH, 11); [T.dolu([(x-60+i*118, 180), (x-60+i*118+66, 180), (x-60+i*118+66, 254), (x-60+i*118, 254)], KREM, KAH, 9) for i in range(5)]
     for j in range(6): [T.dolu([(x-40+i*120+60*(j % 2), 300+j*118), (x+40+i*120+60*(j % 2), 300+j*118), (x+40+i*120+60*(j % 2), 348+j*118), (x-40+i*120+60*(j % 2), 348+j*118)], SOM, None) for i in range(5) if x-40+i*120+60*(j % 2)+80 < x+515]
-    T.dolu([(x+90, 1000), (x+90, 560), (x+150, 460), (x+240, 420), (x+330, 460), (x+390, 560), (x+390, 1000)], R('F0C060'), KAH, 12); T.disli((x+92, 560), (x+240, 422), KIR, 30, 40, 1); T.disli((x+240, 422), (x+388, 560), KIR, 30, 40, 1)
+    T.dolu([(x+90, 1000), (x+90, 560), (x+150, 460), (x+240, 420), (x+330, 460), (x+390, 560), (x+390, 1000)], R('8C5A2E'), KAH, 12); T.disli((x+92, 560), (x+240, 422), KIR, 30, 40, 1); T.disli((x+240, 422), (x+388, 560), KIR, 30, 40, 1)
 def B4(t, a, b):
     """kapı, çekiç, bekleyen devler"""
     k = S('B04', 'devleri'); c = S('B04', 'çekiçti')+.25; u = ss(sg(t, c+.1, c+1.0)); T = Tuval(R('33455C')); dag(T, 860, 380, 560, [R('3C5A5E'), R('4E7A76'), KREM], faz=300); T.dolu([(0, 850), (1920, 850), (1920, 1080), (0, 1080)], YES, KAH, 10); [T.disli((i*160, 990), (i*160+90, 990), R('5C5F3C'), 40, 30, -1) for i in range(13)]
@@ -177,7 +177,9 @@ def C4(t, a, b):
             if t > kp: g = np.random.default_rng(i); w = t-kp; x0 += w*(v*760+g.uniform(-160, 160)); y0 += -w*g.uniform(500, 1150)+1500*w*w; r_ = 1+w*.9
             else: r_ = 1.
             T.dolu([(x0, y0-46*r_), (x0+34*r_, y0), (x0, y0+46*r_), (x0-34*r_, y0)], ALT if i % 2 else KREM, KAH, 9)
-        if s1 < t < s1+1.1: w = (t-s1)/1.1; [T.cizgi([(960+s*(120+520*w+j*46), 560+j*70-60*w), (960+s*(260+760*w+j*46), 610+j*110)], KREM, 16*(1-w)+3) for s in (1, -1) for j in range(3)]
+        for j in range(4):                                                            # soluk: burundan iki yana top top bulut
+            w = sg(t, s1+j*.13, s1+j*.13+1.0)
+            if 0 < w < 1: [bulut(T, 950+s*(190+560*w), 735-70*w+26*math.sin(j*2.+w*5), .30+1.0*w-.9*max(0, w-.7)*2) for s in (1, -1)]
     ustune(A_, on); F = kumasa(A_, 2, zoom=(1.03, 960, 540)); F = dalga(F, 960, 600, t, s1, 34, 1300); return dalga(F, 960, 600, t, s2, 26, 1500)
 def C5(t, a, b):
     """gitmedi: yerde keten, iki tanrı, son boncuk"""

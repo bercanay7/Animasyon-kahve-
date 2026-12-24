@@ -28,9 +28,9 @@ def D2(t, a, b):
     if t < th:
         A_ = pano(120)*.55+np.array(CIV, f32)*.45; h = gir(t, a, .5); uf = sum(max(0, yay(t, q, 2, 4)) for q in (k-.35, k+.15)); oyuncu(A_, 'heimdall', 860, 1070+500*(1-h), 1010*(1+.02*uf), kirp=kirpma(t), bas=.10*uf+.05*math.sin(t*11)*(t > o-.1))
         def on(T):
-            for i in range(3):
-                w = sg(t, k-.45+i*.22, k+.55+i*.22)
-                if 0 < w < 1: X, Y = 1070, 120; r = 60+460*w; q = [(X+math.cos(z)*r, Y+math.sin(z)*r*.8) for z in np.linspace(-1.15, .75, 9)]; T.cizgi(q, KAH, 26*(1-w)+6); T.cizgi(q, ALT, 16*(1-w)+3)
+            for i in range(5):                                                      # boru sesi: ağızdan savrulan zikzak iplikler
+                q = -1.0+i*.42; w = ss(sg(t, k-.5+.05*i, k+.35+.05*i)); so = sg(t, k+.5, k+1.1)
+                if w > 0 and so < 1: d_ = np.array([math.cos(q), math.sin(q)]); n_ = np.array([-d_[1], d_[0]]); L_ = [np.array([1075, 118])+d_*(60+660*z)+n_*(26 if j % 2 else -26)*(1 if j else 0) for j, z in enumerate(np.linspace(so*w, w, 9))]; T.cizgi(L_, KAH, 24); T.cizgi(L_, (ALT, KREM)[i % 2], 12)
         ustune(A_, on); return kumasa(A_, 1, zoom=(1.02+.05*sg(t, a, th), 1000, 480), yas=.6)
     y = gir(t, th, .16); A_, o_, tc = yakin(.1+.5*sg(t, b-.8, b-.4), 0., 0., giysi='er', duv=0, renk=R('55603F'), sc=.92, goz=1.35-.25*sg(t, b-.8, b-.4), bak=.9*math.sin(sg(t, th+.5, th+1.6)*math.pi*2), kirp=float(abs(t-th-.35) < .07)); return kumasa(A_, 2, zoom=(1.14-.10*y+.03*sg(t, th, b), 960, 520))
 def D3(t, a, b):
