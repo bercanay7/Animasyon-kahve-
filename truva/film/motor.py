@@ -25,13 +25,31 @@ def kf(t, L, e=io):                                   # L: [(t, deger|tuple[, eg
             u = (b[2] if len(b) > 2 else e)((t-a[0])/max(1e-6, b[0]-a[0])); p, q = a[1], b[1]
             return tuple(x+(y-x)*u for x, y in zip(p, q)) if isinstance(p, tuple) else p+(q-p)*u
     return L[-1][1]
+def serbest(e): f = lambda u: e(u); f.serbest = True; return f      # bu geçiş keskinleştirilmesin (mızrağın uçuşu, geri sarma)
+UZAK, HIZLI, NET = 2600., 1400., 26.                    # px (1080p): bundan uzak atlama düz kesme olur; bundan hızlı geçiş savrulmadır; karede bundan çok kayan görüntü çamurdur
+@functools.lru_cache(4096)
+def _keskin(e, T, D, lz, b0, b1):
+    """Savrulmanın çamur karelerini en çok 5'e indirir (uçta kesişen yarım savrulmada 3'e): hareket ortada (ya da kesmenin dibinde) toplanır, iki uçtaki kadraj daha uzun okunur."""
+    n = max(4, round(T*30)); M = D+700*lz; tek = 1 if b1 > .4 and b0 < .4 else -1 if b0 > .4 and b1 < .4 else 0
+    def f(k):
+        if tek > 0: return lambda p: p**k
+        if tek < 0: return lambda p: 1-(1-p)**k
+        return lambda p: p**k/(p**k+(1-p)**k) if 0 < p < 1 else p
+    for k in (1., 1.4, 1.9, 2.5, 3.2, 4.):
+        q = f(k); P = [q(kis(e(j/n))) for j in range(n+1)]
+        if sum(abs(b-a)*M > NET for a, b in zip(P, P[1:])) <= (3 if tek else 5): return q
+    return q
 def yol(t, L, e=git):
-    """Kamera yolu: [(t, (x,y,z)[, egri])]. Zoom logaritmik gider; uzaklaşırken/yaklaşırken bakılan nokta kaymaz."""
+    """Kamera yolu: [(t, (x,y,z)[, egri])]. Zoom logaritmik gider; uzaklaşırken/yaklaşırken bakılan nokta kaymaz. Hızlı geçişler kısalır, çok uzak atlama düz kesmedir (_keskin)."""
     if t <= L[0][0]: return L[0][1]
     for a, b in zip(L, L[1:]):
         if t <= b[0]:
-            u = (b[2] if len(b) > 2 else e)((t-a[0])/max(1e-6, b[0]-a[0])); (x0, y0, z0), (x1, y1, z1) = a[1], b[1]; z = z0*(z1/z0)**u; r = z1/z0
-            w = u if abs(r-1) < 1e-3 else (1-r**(-u))/(1-1/r)      # sabit noktalı zoom: konum 1/z ile doğrusal
+            g = b[2] if len(b) > 2 else e; T = max(1e-6, b[0]-a[0]); u = g((t-a[0])/T); (x0, y0, z0), (x1, y1, z1) = a[1], b[1]; r = z1/z0; D = math.hypot(x1-x0, y1-y0)*math.sqrt(z0*z1); lz = abs(math.log(r))
+            if T < 1.2 and (D+700*lz)/T > HIZLI and not hasattr(g, 'serbest'):
+                b0, b1 = (g(.02)-g(0.))/.02, (g(1.)-g(.98))/.02
+                if D > UZAK and b0 < .4 and b1 < .4: v = (t-a[0])/T; m = 26/D; u = m*io(v*2) if v < .5 else 1-m*(1-cik(v*2-1))
+                else: u = _keskin(g, round(T, 3), round(D), round(lz, 2), round(b0, 1), round(b1, 1))(kis(u))
+            z = z0*r**u; w = u if abs(r-1) < 1e-3 else (1-r**(-u))/(1-1/r)      # sabit noktalı zoom: konum 1/z ile doğrusal
             return x0+(x1-x0)*w, y0+(y1-y0)*w, z
     return L[-1][1]
 def gur(t, tohum=0, f=1.):                             # yumuşak gürültü -1..1
@@ -217,7 +235,8 @@ def goz(K, x, y, en, bakis=(0., 0.), kirp=0., rot=0., a=1., ak=(.93, .93, .94), 
     G(ka, ustkapak); G(m, ak); G(ir, iris); G(pr, (.95, .95, .95)); G(ln, (.07, .06, .08)); e = E[Y0:Y1, X0:X1]; q = np.maximum(ka, ln)[sl]*a; e *= 1-q; e += q*np.array((0, .5, .5), f32); return K
 # ---------- hareket bulanıklığı (hızlı göz sıçramasında)
 def hareket(F, dx, dy, r=1., guc=.5):
-    """dx,dy: kare başına ekran kayması (px, 1080p); r: kare başına zoom oranı. Yalnız hızlıysa iş yapar."""
+    """dx,dy: kare başına ekran kayması (px, 1080p); r: kare başına zoom oranı. Yalnız hızlıysa iş yapar; tek karede 2200 pikselden çok kayma kesmedir, bulanmaz."""
+    if math.hypot(dx, dy) > 2200: return F
     dx, dy = dx*S*guc, dy*S*guc; L = math.hypot(dx, dy)
     if L > 3:
         n = int(min(L*1.5, 200*S)) | 1;      # uçları yumuşayan pencere; düz kutu parlak noktaları tireye çeviriyordu

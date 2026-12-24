@@ -41,9 +41,40 @@ def uret(ad, no):
     y = fftconvolve(y, karin(r, kg=kg))[:N]; y /= np.abs(y).max()
     for gk, a, b, gg in G: g_ = govde(gk, a, b); y[:len(g_)] += g_*gg
     y = yuk(alc(y, ust), 70, 2); y *= np.minimum(1, (N-np.arange(N))/(.35*SR)); y = np.tanh(y/np.abs(y).max()*1.35)*.86; return y
+# ---------- filmde kullanılan: beş ayrı vuruş, aynı karın. Her biri başka silah ve başka ritim ("silahlar dört kez çınladı"); metal önde, gövde altta
+VUR = {1: ((('agir', 1.), ('kilic', .45)), ((.010, 1.), (.104, .46), (.176, .27), (.222, .15))),
+       2: ((('agir2', 1.), ('zirh', .35)), ((.010, .50), (.082, 1.), (.196, .36), (.262, .18))),
+       3: ((('kilic', .9), ('agir', .55)), ((.010, 1.), (.142, .58), (.214, .30), (.258, .19), (.292, .11))),
+       4: ((('agir2', .8), ('kilic2', .6)), ((.010, .92), (.058, .62), (.212, .40), (.276, .20))),
+       5: ((('agir', .8), ('zirh', .5)), ((.010, 1.), (.121, .34), (.187, .44), (.268, .16)))}
+def agir_kip(r):
+    """kalın demir ya da tunç levha: alttan sık, uyumsuz kipler; 400-1800 Hz en uzun çınlar (küçük çatal değil, kalkan)"""
+    f = np.sort(np.exp(r.uniform(np.log(210), np.log(5200), 74))); d = .34*np.exp(-((np.log(f)-np.log(720))/1.15)**2)+.03; g = np.exp(-((np.log(f)-np.log(900))/.95)**2)*r.uniform(.35, 1, len(f)); return f, d, g
+def celik_kip(r):
+    """kılıç ağzı, zırh kenarı: 900-7500 Hz, düzensiz aralıklı, çabuk ama duyulur çınlama (vuruşun "demir" olduğunu söyleyen bant)"""
+    f = np.sort(np.exp(r.uniform(np.log(900), np.log(7600), 52))); d = .26*(1500/f)**.55*r.uniform(.6, 1.25, len(f)); g = r.uniform(.15, 1, len(f))**1.6*np.exp(-((np.log(f)-np.log(2300))/.85)**2); return f, d, g
+def surtme(r, sn, n):                                   # silah tahtada kayıp durur: tırtıklı, sönen sürtünme
+    t = np.arange(n)/SR; hz = 34*(1-.55*t/sn); h = np.abs(np.sin(np.pi*np.cumsum(hz)/SR))**3; return suz(r.normal(size=n), 1500, 6500)*h*np.interp(t/sn, [0, .12, .6, 1], [0, 1, .5, 0])
+SEK = {1: ((.010, 1.), (.142, .58), (.214, .30), (.258, .19), (.292, .11)),      # ağır silah geç seker: ilk sekme .13-.17 sn. (.09 sn'de aynı tarif "çatal" okundu)
+       2: ((.010, 1.), (.158, .50), (.236, .34), (.283, .17)),
+       3: ((.010, .60), (.150, 1.), (.288, .46), (.356, .24), (.398, .13)),
+       4: ((.010, 1.), (.134, .66), (.262, .30), (.318, .18), (.356, .10)),
+       5: ((.010, 1.), (.170, .44), (.248, .40), (.303, .20), (.341, .11))}
+def silah(no, metal=1.25, govde_=1.0, kg=1.8, ust=7000, celik=.22, surt=.16):
+    """filmin demiri: kör dinlemede "kalın tahtaya düşen ağır demir, büyük kapalı gövde" (9/10). demir4 kaydı + sık kılıç kipleri + karın yankısı. Beş vuruş: aynı silah, başka sekme"""
+    S = SEK[no]; r = np.random.default_rng(503+(no-1)*11); N = int(1.9*SR); y = np.zeros(N); KP = [(celik_kip(np.random.default_rng(74)), celik)]
+    for t, w, ks, k_ in (('kilic', 1., .5, 1.), ('kilic', .7, .5, 1.137), ('zirh', .45, .8, 1.), ('kalkan', .30, .55, 1.)): K = kipler(np.random.default_rng(ord('o')+len(t)), t); KP.append(((K[0]*k_*(1+.006*(no-1)*(-1)**no), K[1]*ks, K[2]), w))
+    for i, (t0, g) in enumerate(S):
+        i0 = int(t0*SR)
+        for K, w in KP: v = vurus(r, K, 1. if g > .6 else .8)*g*w; y[i0:i0+len(v)] += v[:N-i0]
+    k = int(.20*SR); i0 = int((S[-1][0]+.02)*SR); y[i0:i0+k] += surtme(r, .20, k)*surt
+    m = fftconvolve(y, karin(r, .8, kg))[:N]; m /= np.abs(m).max(); b = np.zeros(N); t1 = max(S, key=lambda q: q[1])[0]; g_ = govde('demir4', .415, 1.35); i0 = int(max(0, t1-.010)*SR); b[i0:i0+len(g_)] += g_[:N-i0]
+    t = np.arange(int(1.3*SR))/SR; kuy = suz(r.normal(size=len(t)), 85, 260)*np.exp(-t/.26)*.020; y = m*metal+b*govde_; y = y+fftconvolve(y, kuy)[:N]*.55      # koca boş gövdenin alçak kuyruğu
+    y = yuk(alc(y, ust), 80, 2); y *= np.minimum(1, (N-np.arange(N))/(.6*SR)); return np.tanh(y/np.abs(y).max()*1.35)*.86
 def yaz(y, f): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f64le', '-ar', str(SR), '-ac', '1', '-i', '-', '-c:a', 'pcm_s24le', f], input=y.tobytes())
 if __name__ == '__main__':
     os.makedirs(sys.argv[1], exist_ok=True)
-    for ad in (sys.argv[2:] or list(TARIF)):
+    for no in SEK: yaz(silah(no), f'{sys.argv[1]}/silah_{no}.wav')
+    for ad in sys.argv[2:]:
         for no in range(1, 6): y = uret(ad, no); yaz(y, f'{sys.argv[1]}/demir_{ad}_{no}.wav')
         print(ad, 'tamam', round(np.abs(y).max(), 2))

@@ -125,7 +125,7 @@
   "M08": 0.6,
   "M09": 1.8,
   "N01": 0.8,
-  "N02": 1.2,
+  "N02": 2.6,
   "N03": 1.0,
   "N04": 4.2,
   "N05": 4.6,
@@ -147,28 +147,31 @@
  },
  "durma": {
   "E06": {
-   "once": 0.22,
-   "sure": 0.85,
-   "demir": 0.22,
-   "sonra": 0.75
+   "soz": "bakmıyordu",
+   "ic": 0.38,
+   "sure": 1.5,
+   "demir": 0.5,
+   "bosluk": 0.97
   },
   "F12": {
    "once": 0.22,
-   "sure": 0.85,
-   "demir": 0.22,
+   "sure": 1.4,
+   "demir": 0.4,
    "sonra": 0.6
   },
   "H05": {
-   "once": 0.22,
-   "sure": 0.95,
-   "demir": 0.25,
-   "sonra": 0.7
+   "soz": "haklıysa",
+   "son": 0.06,
+   "sure": 1.5,
+   "demir": 0.4,
+   "bosluk": 0.92
   },
   "K01": {
-   "once": 0.25,
-   "sure": 1.15,
-   "demir": 0.28,
-   "sonra": 0.8
+   "soz": "korkmadan",
+   "son": 0.04,
+   "sure": 1.7,
+   "demir": 0.55,
+   "bosluk": 1.05
   }
  },
  "tekrar": {
@@ -178,7 +181,7 @@
     "id": "E06",
     "soz": "artık",
     "on": 1.1,
-    "demir": 0.1,
+    "demir": 0.16,
     "sonra": 0.75
    }
   ],
@@ -188,7 +191,7 @@
     "id": "F12",
     "soz": "artık",
     "on": 0.35,
-    "demir": 0.1,
+    "demir": 0.14,
     "sonra": 0.85
    },
    {
@@ -196,7 +199,7 @@
     "id": "H05",
     "soz": "ya",
     "on": 0.35,
-    "demir": 0.1,
+    "demir": 0.14,
     "sonra": 0.8
    },
    {
@@ -204,8 +207,34 @@
     "id": "K01",
     "soz": "korkmadan",
     "on": 0.3,
-    "demir": 0.1,
+    "demir": 0.14,
     "sonra": 0.7
+   }
+  ],
+  "L04": [
+   {
+    "ad": "Y1",
+    "id": "B01",
+    "soz": "ne",
+    "on": 0.1,
+    "demir": null,
+    "sonra": 0.32
+   },
+   {
+    "ad": "Y2",
+    "id": "E05",
+    "soz": "ne",
+    "kadar": "anlatacağım",
+    "demir": null,
+    "sonra": 0.22
+   },
+   {
+    "ad": "Y3",
+    "id": "E05",
+    "soz": "yalan",
+    "kadar": "söylemem",
+    "demir": null,
+    "sonra": 0.95
    }
   ]
  },

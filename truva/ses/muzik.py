@@ -649,7 +649,7 @@ def b_M(B):
     a = AN; S_ = {'salon': -6}; O_ = {'oda': -9, 'salon': -15}
     dem(B, 'B1 F#2', m('M01')-.1, m('M01@Sen')-.08, -16.5, birak=.12, atak=.6); [tel(B, m(a[f'M02_levha_{i+1}']), 'D5', -13, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
     # "o demir sesini dört kez duydu": atın yüzünden geçen dört oyma halka; aynı demir, uzaktan ve boğuk
-    Q_ = [alc(oku(f'{EFK}/demir_o_{i+1}.wav')[:, None], 1700, n=1)[:, 0] for i in range(4)]; [ses(B, Q_[i], a[f'M01_halka_{i+1}'], -17-1.3*i, .36-.24*i, {'karin': -5, 'salon': -13}) for i in range(4)]
+    Q_ = [alc(oku(f'{EFK}/silah_{i+1}.wav')[:, None], 2200, n=1)[:, 0] for i in range(4)]; [ses(B, Q_[i], a[f'M01_halka_{i+1}'], -17-1.3*i, .36-.24*i, {'karin': -5, 'salon': -13}) for i in range(4)]
     # (geri sarma ve dört tekrar: müzik yok. Bkz. geri_sar)
     dem(B, 'F#1 F#2', m('M05'), m(a['M05_kapak_aralanir'])-.05, -18, birak=.15); t = a['M05_kapak_aralanir']; ses(B, zarfla(kapi_gicir(.75, B.rn(), (.55, .75), (0, .05)), [(0, .3), (.1, 1), (.75, .4)]), t+.02, -13, 0, {'karin': -5, 'oda': -12}); [tel(B, m(a[f'M05_levha_{i+1}']), 'D5', -16, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
     # altın masal bir an döner; ip kopunca çeng de kopar. Gemiler donar, deniz susar: üç saniye kimse konuşmaz, yalnız yaldızın dökülüşü zar zor duyulur
@@ -734,14 +734,14 @@ def birlestir():
     dm = np.zeros((n, 2), f32); h = mekan('karin'); YD = {}
     def demir_(j, disi):                             # j: aynı silahın 1..5. vuruşu (demir2.py); disi: atın dışından duyulur, tahtadan boğulur
         if (j, disi) not in YD:
-            x = oku(f'{EFK}/demir_o_{j}.wav'); x = alc(x[:, None], 3900, n=1)[:, 0] if disi else x; x = x*db(DEMIR_G-gur(x)); y = np.zeros((len(x)+len(h), 2)); y[:len(x)] = x[:, None]*.7071
-            for c in (0, 1): y[:, c] += konv(x*.7071, h[:, c], len(y))*db(-8 if disi else -10)
+            x = oku(f'{EFK}/silah_{j}.wav'); x = alc(x[:, None], 6500, n=1)[:, 0] if disi else x; x = x*db(DEMIR_G-gur(x)); y = np.zeros((len(x)+len(h), 2)); y[:len(x)] = x[:, None]*.7071
+            for c in (0, 1): y[:, c] += konv(x*.7071, h[:, c], len(y))*db(-11)
             YD[(j, disi)] = y
         return YD[(j, disi)]
     ilk_ = len(ILK); don_ = [i for i, v in enumerate(DEM) if any(a <= v <= a+s for a, s in zip(DV, SD))]; tek_ = [i for i, v in enumerate(DEM) if v > DV[-1]+SD[-1]]; KIM_ = {i: 1+i % 5 for i in range(len(DEM))}; KIM_.update({0: 1}); KIM_.update({i: k+1 for k, i in enumerate(don_)}); KIM_.update({i: k+1 for k, i in enumerate(tek_)})      # geri sarmadaki dört vuruş, dört donmadakinin aynısı
     for i_, (v, t) in enumerate(zip(DEM, DH)):
         q = demir_(KIM_[i_], i_ > 0); v = v+(0, .0, .012, -.010, .016)[i_] if i_ < ilk_ else v      # dört haberci makine gibi eşit aralıklı değil
-        if t in ILK[1:]: i = ILK.index(t)-1; u = i/3; q = alc(q, 5200-3000*u, n=1)*db(-1.5-2.4*i); ac_ = mekan('acik'); z = np.zeros((len(q)+int(1.2*SR), 2)); z[:len(q)] = q*db(-1.5*u); [z.__setitem__((slice(None), c), z[:, c]+konv(q.mean(1)*1.4, ac_[:, c], len(z))*db(-15+7*u)) for c in (0, 1)]; q = z
+        if t in ILK[1:]: i = ILK.index(t)-1; u = i/3; q = alc(q, 7000-4200*u, n=1)*db(-1.5-2.2*i); ac_ = mekan('acik'); z = np.zeros((len(q)+int(1.2*SR), 2)); z[:len(q)] = q*db(-1.5*u); [z.__setitem__((slice(None), c), z[:, c]+konv(q.mean(1)*1.4, ac_[:, c], len(z))*db(-15+7*u)) for c in (0, 1)]; q = z
         i = int(round(v*SR)); k = min(len(q), n-i); dm[i:i+k] += q[:k].astype(f32)
     # demir duyulsun diye müzik ve ortam o an geri çekilir
     k = np.ones(n, f32); tt = np.arange(int(.9*SR))/SR; w = np.interp(tt, [0, .05, .34, .75, .9], [1, db(-9), db(-9), 1, 1]).astype(f32)
