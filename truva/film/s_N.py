@@ -29,10 +29,13 @@ def parmak(K, k, x, y, aci, u, boy=46., en=15., ic=(-1., 0.), tohum=0):
     w = en*q*(1.0-.20*v+.07*np.exp(-((v-.52)/.05)**2)+.05*np.exp(-((v-.80)/.05)**2)); pay = int(w.max()*1.2)+8; x0, y0, x1, y1 = max(0, int(Q[:, 0].min())-pay), max(0, int(Q[:, 1].min())-pay), min(W, int(Q[:, 0].max())+pay), min(H, int(Q[:, 1].max())+pay)
     if x1-x0 < 3 or y1-y0 < 3: return
     g = np.gradient(Q, axis=0); g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-6); N = np.stack([-g[:, 1], g[:, 0]], 1); T = F.copy()
-    cizgi(F, Q, w+3.0*q, (.075, .06, .07), golge=.4); cizgi(F, Q, w, (.70, .66, .70)); cizgi(F, Q-N*w[:, None]*.10, w*.74, (.86, .835, .855), 1.); cizgi(F, (Q-N*w[:, None]*.20)[6:-3], (w*.36)[6:-3], (.965, .955, .960), .95, uc=(.2, .2))
-    for vv_, sg_ in ((.50, 1.), (.535, .7), (.79, .8)):                      # boğum çizgileri
-        i = int(vv_*(n_-1)); e = Q[i]; m = N[i]*w[i]*.5; cizgi(F, np.array([e-m*.75, e-m*.1+g[i]*w[i]*.05, e+m*.55]), max(.8, .75*q), (.16, .13, .15), .75*sg_, uc=(.2, .2))
-    i = n_-3; e = Q[i]-g[i]*w[i]*.30-N[i]*w[i]*.04; cizgi(F, np.array([e-g[i]*w[i]*.24, e, e+g[i]*w[i]*.24]), w[i]*.60, (.20, .16, .19)); cizgi(F, np.array([e-g[i]*w[i]*.24, e, e+g[i]*w[i]*.24]), w[i]*.60-1.5*q, (.86, .83, .93)); cizgi(F, np.array([e-g[i]*w[i]*.20-N[i]*w[i]*.12, e+g[i]*w[i]*.10-N[i]*w[i]*.12]), w[i]*.13, (.985, .975, .985), .9)
+    r_ = np.random.default_rng(tohum+11); dal = 1+.035*np.sin(v*21+tohum*2.1)+.02*np.sin(v*47+tohum)      # elde çekilmiş kontur: kalınlığı oynar
+    cizgi(F, Q+N*.35*q, w*dal+2.1*q, (.075, .06, .07), golge=.45); cizgi(F, Q, w, (.46, .44, .47)); cizgi(F, Q-N*w[:, None]*.09, w*.80, (.605, .59, .61), 1.); cizgi(F, (Q-N*w[:, None]*.19)[4:-3], (w*.46)[4:-3], (.715, .705, .715), .95, uc=(.2, .2)); cizgi(F, (Q-N*w[:, None]*.27)[14:-9], (w*.15)[14:-9], (.80, .79, .795), .8, uc=(.05, .05))
+    for vv_ in np.linspace(.26, .97, 15):              # alt yanda grizay taraması
+        i = min(n_-2, int((vv_+r_.normal()*.012)*(n_-1))); e = Q[i]; m = N[i]*w[i]*.5; l = .30+.45*r_.random(); cizgi(F, np.array([e+m*.94, e+m*(.94-l*.5)-g[i]*w[i]*.05, e+m*(.94-l)-g[i]*w[i]*.13]), max(.7, (.42+.25*r_.random())*q), (.15, .13, .15), .72, uc=(1., .1))
+    for vv_, sg_ in ((.485, .8), (.515, 1.), (.545, .7), (.78, .8), (.80, .6)):      # boğum kırışıkları
+        i = int(vv_*(n_-1)); e = Q[i]; m = N[i]*w[i]*.5; k_ = r_.normal()*.08; cizgi(F, np.array([e-m*(.80+k_), e-m*.25+g[i]*w[i]*.06, e+m*(.20+k_)]), max(.7, .55*q), (.15, .125, .145), .8*sg_, uc=(.15, .1))
+    i = n_-3; e = Q[i]-g[i]*w[i]*.30-N[i]*w[i]*.05; t_ = lambda a_, b_: np.array([e-g[i]*w[i]*a_, e, e+g[i]*w[i]*b_]); cizgi(F, t_(.23, .24), w[i]*.56, (.17, .14, .165)); cizgi(F, t_(.23, .24), w[i]*.56-1.05*q, (.655, .635, .665)); cizgi(F, t_(.20, .12)-N[i]*w[i]*.10, w[i]*.12, (.80, .79, .80), .85); cizgi(F, t_(.24, -.12)+N[i]*w[i]*.03, w[i]*.30, (.55, .53, .56), .5)      # tırnak: ten renginin bir ton koyusu
     sl = (slice(y0, y1), slice(x0, x1)); d = ((xx[sl]-W/2)/q+X-x)*ic[0]+((yy[sl]-H/2)/q+Y-y)*ic[1]; m = (1-sg(d, 1., 19.))[..., None]**1.7; F[sl] = F[sl]*m+T[sl]*(1-m); E[..., 0][sl] *= .3
 TIK = (A('N01')-.03, A('N01')+.15); _r2 = np.random.default_rng(4).random(len(PEN))
 def tik(t): return sum(g*math.exp(-9*w)*math.sin(2*math.pi*3.3*w) for w, g in ((t-TIK[0], .085), (t-TIK[1], .13)) if w > 0)

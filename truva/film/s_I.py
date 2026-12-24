@@ -97,9 +97,9 @@ def toz_perde(F, u, t):
 def ucan(F, t):
     """tozun içinden bize doğru savrulan birkaç tuğla: perde boş kalmasın"""
     K = (F, np.zeros_like(F)+.5); r = np.random.default_rng(31); L = tTOZ1+.16-tTOZ0
-    for i in range(9):
-        a, b, c, e = r.random(4); u = (t-tTOZ0-L*(.10+.62*a))/.62
-        if 0 < u < 1: sc = 3.2+4.6*u*(.6+.8*c); x = 960+(b-.5)*1500*(.55+.9*u); y = 330+(e-.6)*500+1250*u*u-260*u; koy(K, f'c_tugla_{i % 8}', x, y, (960, 540, 1.), sc=sc, rot=(a-.5)*3+u*(b-.5)*9, golge=.35, gx=10, gy=22, gb=16, ton=(.60, .60, .66), bul=1.5+4*u, a=min(1., u*7))
+    for i in range(11):
+        a, b, c, e = r.random(4); u = (t-tTOZ0-L*(.08+.60*a))/.58
+        if 0 < u < 1: sc = 5.5+13.*u*(.5+.9*c); x = 960+(b-.5)*1500*(.55+.9*u); y = 330+(e-.6)*500+1250*u*u-260*u; koy(K, f'c_tugla_{i % 8}', x, y, (960, 540, 1.), sc=sc, rot=(a-.5)*3+u*(b-.5)*9, golge=.35, gx=10, gy=22, gb=16, ton=(.60, .60, .66), bul=1.5+4*u, a=min(1., u*7))
 # ---------------------------------------------------------------- eşik dünyası: kalabalık
 KIM = {'c_cocuk_10': (664, 660, .50), 'c_cocuk_9': (722, 668, .52), 'c_cocuk_8': (690, 684, .56), 'c_cocuk_7': (744, 704, .62), 'c_cocuk_6': (704, 716, .66), 'c_cocuk_5': (800, 790, .80), 'c_cocuk_4': (864, 800, .84), 'c_cocuk_3': (752, 806, .84), 'c_cocuk_2': (816, 838, .92)}
 GER, ON_ = ['c_cocuk_10', 'c_cocuk_9', 'c_cocuk_8', 'c_cocuk_7', 'c_cocuk_6'], ['c_cocuk_5', 'c_cocuk_4', 'c_cocuk_3', 'c_cocuk_2']

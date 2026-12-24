@@ -33,7 +33,9 @@ def isci(a):
                 import traceback; print(f'HATA kare {i} ({i/fps:.2f} sn): {type(e).__name__} {str(e)[:140]} | {traceback.format_exc().strip().splitlines()[-3].strip()[:160]}', flush=True); son = (k, son[1] if son[1] is not None else np.zeros((H, W, 3), np.uint8))                     # donmada kare aynıdır (yalnız genç adamın göz kırpması don .45-.65 arasında çizilir)
         p.stdin.write(son[1].tobytes())
     p.stdin.close(); p.wait(); os.replace(g, cik); return cik, i1-i0, time.time()-t0
-if __name__ == '__main__':
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == '--dilim-isci':
+    sys.path.insert(0, Y); isci((int(sys.argv[2]), int(sys.argv[3]), sys.argv[4], int(sys.argv[5])))
+elif __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cikti'); ap.add_argument('--ses'); ap.add_argument('--a', type=float, default=0.); ap.add_argument('--b', type=float); ap.add_argument('--is', dest='isc', type=int, default=4); ap.add_argument('--dilim', type=float, default=4.); ap.add_argument('--crf', default='15'); q = ap.parse_args()
     sys.path.insert(0, Y); import zaman as Z; from motor import H, W, VERI; import film
     fps = film.FPS; b = min(q.b or Z.VDUR, Z.VDUR); K = f'{VERI}/rnd_{H}_{fps}'; os.makedirs(K, exist_ok=True); n0, n1 = round(q.a*fps), round(b*fps); d = int(q.dilim*fps); IS = []; O = {}
@@ -44,9 +46,20 @@ if __name__ == '__main__':
         while harf((j-1)/fps) != h: j -= 1
         O.setdefault(h, ozet(h)); IS.append((i, j, f'{K}/{h}_{i:06d}_{j:06d}_{O[h]}.mp4', fps)); i = j
     eksik = [x for x in IS if not os.path.exists(x[2])]; print(f'{len(IS)} dilim, {len(eksik)} çizilecek, {n1-n0} kare', flush=True); t0 = time.time(); bit = 0
-    with mp.get_context('spawn').Pool(q.isc, maxtasksperchild=12) as P:
-        for c, n, s in P.imap_unordered(isci, eksik):
-            bit += n; e = time.time()-t0; print(f'{os.path.basename(c)} {s/max(1, n):.2f} sn/kare | {bit} kare, {e/60:.1f} dk, kalan ~{e/max(1, bit)*(sum(x[1]-x[0] for x in eksik)-bit)/60:.0f} dk', flush=True)
+    # her dilim ayrı süreç: bellek birikmez; ölen (bellek yetmeyen) dilim yeniden denenir; boş bellek azsa yenisi başlamaz
+    bek = list(eksik); cal = {}; den = {}; gb = float(os.environ.get('BOS_GB', 3.2 if H >= 1080 else 2.4)); bos = lambda: next(int(x.split()[1]) for x in open('/proc/meminfo') if x.startswith('MemAvailable'))/1048576
+    son_ = 0.
+    while bek or cal:
+        for p in [p for p in cal if p.poll() is not None]:
+            x, ts = cal.pop(p); ad = os.path.basename(x[2])
+            if p.returncode == 0 and os.path.exists(x[2]): bit += x[1]-x[0]; e = time.time()-t0; print(f'{ad} {(time.time()-ts)/max(1, x[1]-x[0]):.2f} sn/kare | {bit} kare, {e/60:.1f} dk, kalan ~{e/max(1, bit)*(sum(y[1]-y[0] for y in eksik)-bit)/60:.0f} dk', flush=True)
+            else:
+                den[ad] = den.get(ad, 0)+1; print(f'YENIDEN {ad} (kod {p.returncode}, deneme {den[ad]})', flush=True)
+                if den[ad] >= 4: [k.kill() for k in cal]; raise SystemExit(f'{ad} dört kez başarısız')
+                bek.insert(0, x)
+        while bek and len(cal) < q.isc and (not cal or (bos() > gb and time.time()-son_ > 4)):
+            x = bek.pop(0); cal[subprocess.Popen([sys.executable, os.path.abspath(__file__), '--dilim-isci', str(x[0]), str(x[1]), x[2], str(x[3])])] = (x, time.time()); son_ = time.time()
+        time.sleep(.5)
     L = f'{K}/liste.txt'; open(L, 'w').write(''.join(f"file '{x[2]}'\n" for x in IS)); c = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', L]
     if q.ses: c += ['-ss', f'{q.a:.4f}', '-i', q.ses]
     c += ['-map', '0:v'] + (['-map', '1:a', '-c:a', 'aac', '-b:a', '384k', '-ar', '48000', '-metadata:s:a:0', 'language=tur'] if q.ses else []) + ['-c:v', 'libx264', '-preset', 'medium' if H < 1080 else 'slow', '-crf', q.crf, '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-movflags', '+faststart', '-shortest', q.cikti]; subprocess.run(c, check=True); print(q.cikti, f'{(time.time()-t0)/60:.1f} dk')
