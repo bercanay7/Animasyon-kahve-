@@ -13,22 +13,13 @@ def kule():
 def _oku(ad): return cv2.imread(f'{KLASOR}/{ad}.png', -1), json.load(open(f'{KLASOR}/{ad}.json'))
 def _dolu(h, w, P, k, x0, y0, tuy=0.): m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round((np.asarray(P, np.float64)-(x0, y0))*k*16).astype(np.int32)], 255, cv2.LINE_AA, 4); return (cv2.GaussianBlur(m, (0, 0), tuy) if tuy else m).astype(f32)/255
 PO = lambda x, y: (912+(x-760)/2.676056, 1905+(y-700)/2.676056)      # portre.priamos(760,700,760) ekranından levha birimine
-SARIK = [PO(*q) for q in ((503, 540), (505, 470), (540, 415), (585, 385), (578, 345), (596, 325), (625, 330), (650, 352), (700, 350), (712, 312), (748, 312), (770, 350), (845, 352), (868, 326), (905, 335), (915, 372), (955, 398), (985, 388), (1012, 398), (1010, 455), (1035, 520), (1020, 580), (985, 625), (940, 652), (912, 650), (905, 622), (880, 596), (850, 580), (815, 578), (790, 580), (775, 562), (740, 553), (700, 556), (665, 566), (640, 582), (618, 602), (603, 628), (575, 622), (535, 590))]
+SARIK = [PO(*q) for q in ((503, 540), (505, 470), (540, 415), (585, 385), (578, 345), (596, 325), (625, 330), (650, 352), (700, 350), (712, 312), (748, 312), (770, 350), (845, 352), (868, 326), (905, 335), (915, 372), (955, 398), (985, 388), (1012, 398), (1010, 455), (1035, 520), (1020, 580), (985, 625), (940, 652), (925, 650), (916, 617), (888, 587), (850, 579), (815, 578), (790, 580), (775, 562), (740, 553), (700, 556), (665, 566), (640, 582), (618, 602), (603, 628), (575, 622), (535, 590))]
 def sarik():
     """kralın sarığı ayrı kesik; sarıksız başı; asasız gövdesi (portre._kur ile p_ parçalarının yerine geçer)"""
     im, j = _oku('p_priamos_bas'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; m = _dolu(h, w, SARIK, k, x0, y0, 1.2); C = im[..., :3].astype(f32); al = im[..., 3].astype(f32)/255
     alt = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))), (0, 0), 16); y = np.arange(h)[:, None]/k+y0; ic = np.clip((.90-alt)/.5, 0, 1)*np.clip((y-1846)/8, 0, 1); S_ = C*(1-.75*ic[..., None]); yaz('sN_sarik', np.dstack([np.clip(S_, 0, 255), m*al*255]).astype(np.uint8), k, x0, y0, (915.7, 1822.8))
     yaz('sN_kral_bas', np.dstack([C, (1-m)*al*255]).astype(np.uint8), k, x0, y0, j['mil'])
     import shutil; [shutil.copy(f'{KLASOR}/sF2_kral.{e}', f'{KLASOR}/sN_kral_govde.{e}') for e in ('png', 'json')]      # asasız gövdeyi F2 ekibi yaptı
-def asa():
-    """asa: F2'nin sapı, başı tek parça topuz (yonca küçük boyda haça benziyordu)"""
-    im, j = _oku('sF2_asa'); k, x0, y0 = j['olcek'], j['x0'], j['y0']; h, w = im.shape[:2]; C = im[..., :3].astype(f32); al = im[..., 3].astype(f32)/255; yy_, xx_ = np.mgrid[0:h, 0:w].astype(f32); al[yy_ < 400] = 0; al[(yy_ > 1500) & (xx_ > 745)] = 0; r = np.random.default_rng(3); ust = 0
-    for cx, cy, R in ((196., 330., 96.), (158., 232., 17.)):      # topuz ve tepesindeki düğme
-        d = np.hypot(xx_-cx, yy_-cy); m = np.clip(R-d+.5, 0, 1)[..., None]; dis = np.clip(R+8-d+.5, 0, 1)[..., None]; g = cv2.GaussianBlur(r.normal(size=(h, w)).astype(f32), (0, 0), 3)*8; s_ = np.clip(1-np.hypot(xx_-cx+R*.35, yy_-cy+R*.40)/(1.45*R), 0, 1); t_ = (np.array((78, 132, 168), f32)*(.55+.80*s_)[..., None]+g[..., None]); C = C*(1-dis)+np.array((22, 18, 24), f32)*dis; C = C*(1-m)+t_*m; al = np.maximum(al, dis[..., 0]); L = np.zeros((h, w), np.uint8)
-        if R > 50:                                     # dilimler
-            for q in (-.72, -.30, .30, .72): th = np.linspace(-1.35, 1.35, 40); e = np.array((.40, .917)); n = np.array((-e[1], e[0])); P = np.array((cx, cy))+n*(q*R*np.cos(th))[:, None]+e*(R*.98*np.sin(th))[:, None]; cv2.polylines(L, [np.round(P*16).astype(np.int32)], False, 255, 5, cv2.LINE_AA, 4)
-            l = L.astype(f32)[..., None]/255*.8*m; C = C*(1-l)+np.array((30, 44, 62), f32)*l
-    yaz('sN_asa', np.dstack([np.clip(C, 0, 255), al*255]).astype(np.uint8), k, x0, y0, (835., 1977.))
 def sunak():
     """taş sunak: üç basamak, levhadaki mor taş ve altın çizgi. ekran uzayı, 2x: 1920x300"""
     k = 2.; w, h = 3840, 640; r = np.random.default_rng(7); yy_, xx_ = np.mgrid[0:h, 0:w].astype(f32); n1 = cv2.resize(cv2.GaussianBlur(r.normal(size=(h//8, w//8)).astype(f32), (0, 0), 3), (w, h), interpolation=cv2.INTER_CUBIC)*4; n2 = cv2.GaussianBlur(r.normal(size=(h, w)).astype(f32), (0, 0), 1.6)*2.2; C = np.zeros((h, w, 3), f32); L = np.zeros((h, w), np.uint8); L2 = L.copy(); al = np.zeros((h, w), np.uint8)
@@ -68,4 +59,4 @@ def kuyruk():
     """PRIAMVS şeridinin arkaya kıvrılan ucu, ayrı"""
     im, j = _oku('s_serit_priamvs'); k = j['olcek']; P = np.array([(1540, 905), (1700, 960), (1770, 1035), (1840, 830), (1872, 960), (1866, 1090), (1925, 1332), (1700, 1215), (1545, 1376), (1500, 1120), (1525, 920)], np.float64); h, w = im.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P*16).astype(np.int32)], 255, cv2.LINE_AA, 4); V = im[..., :3].astype(f32); gri = np.clip((205-V.min(2))/30, 0, 1); al = m.astype(f32)/255*im[..., 3]*cv2.GaussianBlur((cv2.morphologyEx((gri > .5).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9), np.uint8))).astype(f32), (0, 0), 1.5)
     yaz('sN_kuyruk', np.dstack([im[..., :3], np.clip(al, 0, 255).astype(np.uint8)]), k, j['x0'], j['y0'], (j['x0']+1690/k, j['y0']+980/k))
-if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('kule', 'sarik', 'asa', 'sunak', 'beden', 'kuyruk'))]
+if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('kule', 'sarik', 'sunak', 'beden', 'kuyruk'))]

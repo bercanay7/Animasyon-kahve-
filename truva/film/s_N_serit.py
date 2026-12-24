@@ -58,7 +58,7 @@ def murekkep(R, f, t):
 def isigi(t, X):
     """minenin üstündeki ışık (n,3): ay beyazı, nefes alır; meşale soldan gelir, sözü dinler, rüzgârda söner; ad akla gelirken ağarır"""
     g = float(sg(t, tDON5+.35, tKIM-.02))*(1-float(sg(t, tICI-.06, tICI+.07))); xl = yol(t, [(tDON5+.3, (-600, 0, 1)), (tKIM+.05, (900, 0, 1), cik), (tICI, (1080, 0, 1), io)])[0]*S; w = g*(.62+.10*gur(t, 6, 7.))*np.exp(-((X-xl)/(980*S))**2)
-    ak = float(sg(t, t6-.25, tISI+.2)); ses = float(sg(t, tSOR+.1, tSOR+.7))*(1-ak); nef = .5-.5*math.cos(2*math.pi*(t-tSOR-.2)/2.35); b = .80-.30*float(sg(t, tICI, tICI+.2))*(1-ses)-ses*(.26-.30*nef); par = .16*ses*np.exp(-((X/S-(300+1500*((t-tSOR)/4.6 % 1.)))/260)**2)
+    ak = float(sg(t, t6-.25, tISI+.2)); ses = float(sg(t, tSOR+.1, tSOR+.7))*(1-ak); nef = .5-.5*math.cos(2*math.pi*(t-tSOR-.2)/2.35); b = .80-.30*float(sg(t, tICI, tICI+.2))*(1-ses)-ses*(.26-.30*nef); par = .16*ses*np.exp(-((X/S-(-300+2500*kis((t-tSOR-.3)/max(1., t6-.3-tSOR))))/260)**2)
     s = np.array((1.06, .99, .93), f32)*b*(1-ak)+np.array((1., 1., 1.), f32)*ak; return s*(1-.55*w[:, None]/(1+w[:, None]))+np.array((.60, .86, 1.06), f32)*w[:, None]+par[:, None]*np.array((1., .97, .93), f32)
 def golge_yer(t):
     b = kf(t, [(tKIM-.2, 780.), (tKIM+.3, 830.), (tICI, 890.)]); x = yol(t, [(tKIM-.24, (1900, 0, 1)), (tKIM+.30, (1452, 0, 1), cik), (tICI, (1410, 0, 1), io)])[0]; ag = min(1., portre.soz_agzi(t, 'N05')*1.2); return x, 532+.022*b, b, ag, .05*ag-.03*float(sg(t, tINA-.1, tICI))
@@ -106,27 +106,33 @@ def bez(K, t, R, f, gol=None):
     if gol is not None: L = L*(1-gol[y0:y1, x0:x1, None])
     fs = F[y0:y1, x0:x1]; go = cv2.GaussianBlur(al[..., 0], (0, 0), 12*S); fs *= (1-.6*np.roll(go, int(20*S), 0)*(1-al[..., 0]))[..., None]; fs *= 1-al; fs += o[..., :3]*L; E[y0:y1, x0:x1, 0] *= 1-al[..., 0]
 # ---------- kıyıdaki şeritten bu şeride: aynı mine yaklaşır, doğrulur
-TA = np.array([(13, 13), (230, 164), (592, 280), (855, 329), (1151, 355), (1513, 428), (1711, 510), (1882, 645)], np.float64); TB = np.array([(112, 592), (329, 641), (658, 697), (987, 740), (1283, 789), (1447, 855), (1612, 947), (1763, 1043)], np.float64)      # PRIAMVS şeridinin üst ve alt kenarı (parça pikseli, 20x)
+@functools.lru_cache(1)
+def _kenarlar():
+    """PRIAMVS şeridinin üst ve alt kenarı (parça pikseli, 20x); alt kenarın sağ ucu kıvrımın altında kaldığından elle"""
+    a = parca('s_serit_priamvs').d[0][1][..., 3] > 128; X = list(range(30, 1870, 80)); T = [(13., 13.)]+[(float(x), float(np.where(a[:, x])[0][0])) for x in X]+[(1882., 645.)]; X = list(range(125, 1470, 80)); return np.array(T), np.array([(112., 592.)]+[(float(x), float(np.where(a[:, x])[0][-1])) for x in X]+[(1612., 947.), (1763., 1043.)])
 def _esit(P, n): Q = egri(P, 200); d = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; v = np.linspace(0, d[-1], n); return np.stack([np.interp(v, d, Q[:, 0]), np.interp(v, d, Q[:, 1])], 1)
 def gecis(K, t):
     import s_N_son as SN
     from scipy.interpolate import LinearNDInterpolator
-    F = K[0]; e = io((t-tDON5)/(tYER-tDON5)); x, y, en = SN.ser_yer(t); y += 4*math.sin(t*.9); rt = SN.ser_rot(t); p = parca('s_serit_priamvs'); sc = en/96.; c, s = math.cos(rt), math.sin(rt); n = 41; u = np.linspace(-.04, 1.04, n)
+    F = K[0]; e = io((t-tDON5-.13)/(tYER-tDON5-.13)); x, y, en = SN.ser_yer(t); y += 4*math.sin(t*.9); rt = SN.ser_rot(t); p = parca('s_serit_priamvs'); sc = en/96.; c, s = math.cos(rt), math.sin(rt); n = 41; u = np.linspace(-.04, 1.04, n)
     def A_(P): Q = _esit(P, 101); Q = np.stack([np.interp(u, np.linspace(0, 1, 101), Q[:, 0]), np.interp(u, np.linspace(0, 1, 101), Q[:, 1])], 1); Q[u < 0] += (Q[2]-Q[4])*.5; Q[u > 1] += (Q[-3]-Q[-5])*.5; W_ = (Q/20+(p.x0, p.y0)-np.array(p.mil))*sc; return np.stack([x+W_[:, 0]*c-W_[:, 1]*s, y+W_[:, 0]*s+W_[:, 1]*c], 1)*S
-    xc, yc, r, sX, sY = geo(t); pp = A0+u*(A1-A0); tp, bt = kenar(pp); B_ = lambda q: np.stack([xc+(pp-MX)*sX, yc+(q-MY)*sY+(pp-MX)*sX*r], 1); eg = e**1.0; U, D = A_(TA)*(1-eg)+B_(tp)*eg, A_(TB)*(1-eg)+B_(bt)*eg; i_, f = duzey(); R = _doku(i_)
+    xc, yc, r, sX, sY = geo(t); pp = A0+u*(A1-A0); tp, bt = kenar(pp); B_ = lambda q: np.stack([xc+(pp-MX)*sX, yc+(q-MY)*sY+(pp-MX)*sX*r], 1); eg = e**1.0; TA, TB = _kenarlar(); U, D = A_(TA)*(1-eg)+B_(tp)*eg, A_(TB)*(1-eg)+B_(bt)*eg; i_, f = duzey(); R = _doku(i_)
     if e < .55: ku = float(1-sg(e, .05, .5)); sr = kara(); q = D[int(n*.93)]/S; koy(sr, 'sN_kuyruk', q[0], q[1], KAM1, sc*(1+1.3*e)*max(.05, ku), rot=rt-1.2*(1-ku)); a = np.clip(sr[0].max(2)*16, 0, 1)[..., None]*min(1., ku*3); F *= 1-a; F += sr[0]*a      # uç kıvrımı dönerek kapanır
     v = np.linspace(-.12, 1.12, 9); P = (U[None]*(1-v[:, None, None])+D[None]*v[:, None, None]).reshape(-1, 2); uv = np.stack([np.tile(u, 9), np.repeat(v, n)], 1); q = 8*S; x0, y0, x1, y1 = max(0, int(P[:, 0].min())), max(0, int(P[:, 1].min())), min(W, int(P[:, 0].max())+1), min(H, int(P[:, 1].max())+1); gx, gy = np.arange(x0, x1+q, q), np.arange(y0, y1+q, q); M = LinearNDInterpolator(P, uv)(*np.meshgrid(gx, gy)); M = np.where(np.isnan(M), -1., M).astype(f32); yy_, xx_ = np.mgrid[y0:y1, x0:x1].astype(f32); M = cv2.remap(M, (xx_-x0)/q, (yy_-y0)/q, cv2.INTER_LINEAR); u_, v_ = M[..., 0], M[..., 1]; pk = A0+u_*(A1-A0); tq, bq = kenar(pk); o = cv2.remap(R, (pk/f).astype(f32), ((tq+v_*(bq-tq))/f).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    m = np.zeros((H, W), np.uint8); cv2.ic_ = (u >= 0) & (u <= 1); cv2.fillPoly(m, [np.round(np.vstack([U[ic_], D[ic_][::-1]])*8).astype(np.int32)], 255, cv2.LINE_AA, 3); al = cv2.erode(m, np.ones((3, 3), np.uint8))[y0:y1, x0:x1].astype(f32)[..., None]/255*(o[..., 3:] > .2)*(u_ < .998)[..., None]; L = isigi(t, np.arange(x0, x1, dtype=f32))[None]*(1+.26*(1-e)); g = F[y0:y1, x0:x1]; g *= 1-al; g += o[..., :3]*L*al
-    if e < .14: q_ = kara(); SN.ser_koy(q_, t, SN.YOK(range(1, 8))); a = np.clip(q_[0].max(2)*16, 0, 1)[..., None]*(1-e/.14); F *= 1-a; F += q_[0]*a
+    m = np.zeros((H, W), np.uint8); ic_ = (u >= 0) & (u <= 1); cv2.fillPoly(m, [np.round(np.vstack([U[ic_], D[ic_][::-1]])*8).astype(np.int32)], 255, cv2.LINE_AA, 3); al = cv2.erode(m, np.ones((3, 3), np.uint8))[y0:y1, x0:x1].astype(f32)[..., None]/255*(o[..., 3:] > .2)*(u_ < .998)[..., None]; L = isigi(t, np.arange(x0, x1, dtype=f32))[None]*(1+.26*(1-e)); g = F[y0:y1, x0:x1]; g *= 1-al; g += o[..., :3]*L*al
+    er = 1-float(sg(t, tDON5, tDON5+.13))
+    if er > 0: q_ = kara(); SN.ser_koy(q_, t, SN.YOK(range(1, 8))); a = np.clip(q_[0].max(2)*16, 0, 1)[..., None]*er; F *= 1-a; F += q_[0]*a
 def serit_kare(t):
     if t < tYER:
         import s_N_son as SN
         K = SN.ad_kare(t) if t < tDON5+.25 else kara(); ipler(K, t, float(sg(t, tYER-.35, tYER))); gecis(K, t); dugum(K, t, float(sg(t, tYER-.35, tYER)))
     else: K = kara(); ardi(K, t); ipler(K, t); i, f = duzey(); bez(K, t, murekkep(_doku(i), f, t), f, golge(t)); dugum(K, t)
     altin_iplik(K, t); return K
+@functools.lru_cache(1)
+def _mine(): o = _doku(duzey()[0]); m = o[..., 3] > .95; return (o[..., :3][m]).mean(0).astype(f32)      # dokunun bittiği uçlarda minenin kendi rengi
 def isik_serit(F, t, P, e, renk, guc=1.):
     """aynı mine: e 0'da asılı şerit, 1'de kapağın aralığı (P). kenarları düzleşir, dokusu ışığa döner"""
     xc, yc, r, sX, sY = geo(t); XL, XR = (xc+(A0-MX)*sX)*(1-e)+P[[0, 3], 0].mean()*e, (xc+(A1-MX)*sX)*(1-e)+P[[1, 2], 0].mean()*e; yt1, yb1 = P[0, 1], max(P[3, 1], P[0, 1]+1.6*S)
     y0, y1 = max(0, int(min(yt1, yc-330*S))-4), min(H, int(max(yb1, yc+330*S))+5); x0, x1 = max(0, int(XL)-4), min(W, int(XR)+5); X, Y = xx[y0:y1, x0:x1], yy[y0:y1, x0:x1]; u = (X-XL)/(XR-XL); sx = A0+u*(A1-A0); tp, bt = (q.astype(f32)[None] for q in kenar(sx[0]))
     yt = (yc+(tp-MY)*sY+(X[:1]-xc)*r)*(1-e)+yt1*e; yb = (yc+(bt-MY)*sY+(X[:1]-xc)*r)*(1-e)+yb1*e; pay_ = .055*(1-e); v = (Y-yt)/(yb-yt); sy = tp+v*(bt-tp); i, f = duzey(); o = cv2.remap(_doku(i), (sx/f).astype(f32), (sy/f).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
-    vk = np.clip(v, 0, 1); ic_ = np.clip(np.minimum(X-XL-(1-e)*108*(1-vk)*sX, XR-(1-e)*80*vk*sX-X)+.5, 0, 1)*np.clip(np.minimum(Y-yt, yb-Y)+.5, 0, 1); al = o[..., 3]*(1-e)*((v > -pay_) & (v < 1+pay_))*(1-min(1., 5*e)*(1-ic_))+ic_*e; c = o[..., :3]/np.maximum(o[..., 3:], .25); c = c*(1-.75*e)+np.array((1.02, 1.01, 1.), f32)*.75*e; c = c*renk*guc; al = al[..., None]; g = F[y0:y1, x0:x1]; g *= 1-al; g += c*al; return F
+    vk = np.clip(v, 0, 1); ic_ = np.clip(np.minimum(X-XL-(1-e)*108*(1-vk)*sX, XR-(1-e)*80*vk*sX-X)+.5, 0, 1)*np.clip(np.minimum(Y-yt, yb-Y)+.5, 0, 1); al = o[..., 3]*(1-e)*((v > -pay_) & (v < 1+pay_))*(1-min(1., 5*e)*(1-ic_))+ic_*(1-(1-e)**3); al = np.minimum(al, 1); c = o[..., :3]/np.maximum(o[..., 3:], .25)+(1-np.clip(o[..., 3:]*4, 0, 1))*_mine(); c = c*(1-.75*e)+np.array((1.02, 1.01, 1.), f32)*.75*e; c = c*renk*guc; al = al[..., None]; g = F[y0:y1, x0:x1]; g *= 1-al; g += c*al; return F

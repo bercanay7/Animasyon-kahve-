@@ -65,14 +65,15 @@ def ic_gor(t, k):
     """ağızdan görünen atın içi (ic2): kapanıkken yalnız bir yüzün gözü, burun sırtı, miğfer kenarı; açılınca hepsi ışıkta"""
     x, y, z = k; ki = (IK[0]+(x-2002)*IR*.85, IK[1]+(y-3044)*IR*.85, z/IR); a = float(sg(t, tACI, tACI+.40)); u = float(sg(t, tPAR-.12, tPAR+.30))
     return IC.ic(t, olay=[(tPAR-3, 'kapak'), (tPAR+.42, 'biz')], isik=.20*u+.95*a, karanlik=.80-.80*a, kam=ki, kapak=0., salla=0., pala=False, serit=.4, goz_isik=.35+.55*u)*(u*(1-a)+a)
+_SU, _SW = np.split(cv2.perspectiveTransform(AK.SERBEST[None].astype(np.float64), cv2.getPerspectiveTransform(np.array([AK.H0, AK.H1, AK.B1, AK.B0], f32), np.array([[0, 0], [1, 0], [1, 1], [0, 1]], f32)))[0], 2, 1)
 def kapak_ciz(K, k, ac, ici):
     """at_kapak.kapak'ın eşi: karanlık ağza atın içi girer, kanat onun üstünden kalkar"""
     F, E = K; zs = k[2]*S; mil = np.array(parca('l_kapak').mil); koy(K, 'l_at_delik', *mil, k)
     if ici is not None: m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(AK._ekran(AK.DELIK, k)*8).astype(np.int32)], 255, cv2.LINE_AA, 3); m = m.astype(f32)/255; ke = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3))), (0, 0), 13*S); m = m*np.clip(ke*2-.72, 0, 1); F *= 1-m[..., None]; F += ici*m[..., None]; E[..., 0] *= 1-m
     q, dis = AK.acik(ac); P = AK._ekran(q, k); a = math.radians(136)*ac; g = np.zeros((H//2, W//2), np.uint8); cv2.fillPoly(g, [np.round((P+(np.array([[0, 0], [0, 0], [-26, 34], [-26, 34]])*math.sin(a)*zs))*4).astype(np.int32)], 255, cv2.LINE_AA, 3); g = cv2.resize(cv2.GaussianBlur(g.astype(f32)/255, (0, 0), max(.8, 5*zs/2)), (W, H))[..., None]; F *= 1-.42*math.sin(min(a, 1.9))*g*(1-float(sg(ac, .45, .7)))
-    M_ = cv2.getPerspectiveTransform(np.array([AK.H0, AK.H1, AK.B1, AK.B0], f32), P.astype(f32)); kal = 9.*zs*(np.array((-.60, .80)) if dis else np.array((.12, -1.)))*math.sin(min(a, math.pi/2))**.6; U = cv2.perspectiveTransform(AK.SERBEST[None].astype(np.float64), M_)[0]; V = U+kal*AK.SER_V[:, None]; m = np.zeros((H, W), np.uint8)
+    M_ = cv2.getPerspectiveTransform(np.array([AK.H0, AK.H1, AK.B1, AK.B0], f32), P.astype(f32)); kal = 9.*zs*(np.array((-.60, .80)) if dis else np.array((.12, -1.)))*math.sin(min(a, math.pi/2))**.6; ala = abs(cv2.contourArea(P.astype(f32)))/(210*195*zs*zs); U = cv2.perspectiveTransform(AK.SERBEST[None].astype(np.float64), M_)[0] if ala >= .13 else (P[0]*(1-_SU)+P[1]*_SU)*(1-_SW)+(P[3]*(1-_SU)+P[2]*_SU)*_SW; V = U+kal*AK.SER_V[:, None]; m = np.zeros((H, W), np.uint8)      # tam yandayken homografi tekilleşir: kenar köşelerin arasında doğrusal
     for i in range(len(U)-1): cv2.fillPoly(m, [np.round(np.array([U[i], U[i+1], V[i+1], V[i]])*8).astype(np.int32)], 255, cv2.LINE_AA, 3)
-    w = m.astype(f32)[..., None]/255; F *= 1-w; F += np.array((.070, .185, .34), f32)*w; cizgi(F, V, max(.8, 1.4*zs), (.09, .07, .08), .92); sic = float(sg(ac, .40, .72)); ala = abs(cv2.contourArea(P.astype(f32)))/(210*195*zs*zs)
+    w = m.astype(f32)[..., None]/255; F *= 1-w; F += np.array((.070, .185, .34), f32)*w; cizgi(F, V, max(.8, 1.4*zs), (.09, .07, .08), .92); sic = float(sg(ac, .40, .72))
     if ala < .13: koy(K, 'l_halka', *mil, k); return K      # kanat tam yandan: yalnız kalınlığı görünür
     AK._warp(K, 'l_kapi' if dis else 'l_kapak_ic', M_, (1-.24*math.sin(a) if dis else np.array((.92, .82, .66), f32)*(.66+.30*kis((ac-.75)/.25)))*(np.array((1., 1., 1.), f32)*(1-sic)+np.array((.62, .82, 1.02), f32)*sic)); koy(K, 'l_halka', *mil, k); return K
 def el_kapak(K, k, t, ac):
@@ -97,7 +98,7 @@ def kapak(t):
 tKP = tKAP-.30                                         # çayırdan kapıya kesme
 @functools.lru_cache(1)
 def _agiz():
-    p = parca('g_at_acik'); k, R, _ = p.d[1]; m = ((R[..., 3] > 200) & (R[..., :3].max(2) < 60)).astype(np.uint8); _, et = cv2.connectedComponents(m); j, i = int((950-p.y0)*k), int((556-p.x0)*k); m = (et == et[j, i]).astype(np.uint8)*255; return cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), k, p.x0, p.y0
+    p = parca('g_at_acik'); k, R, _ = p.d[1]; m = ((R[..., 3] > 200) & (R[..., :3].max(2) < 60)).astype(np.uint8); _, et = cv2.connectedComponents(m); j, i = int((950-p.y0)*k), int((556-p.x0)*k); m = (et == et[j, i]).astype(np.uint8)*255; m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); return cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))), k, p.x0, p.y0      # açma: bacağın ince çizgileri ağızdan sayılmasın
 def agiz(kam, dx=0., dy=0., sc=1.):
     """atın karnındaki açıklık, ekranda 0..1"""
     m, q, x0, y0 = _agiz(); X, Y, z = kam; p = parca('g_at_acik'); mx, my = p.mil; s = z*S*sc/q; return cv2.warpAffine(m, np.array([[s, 0, (mx+dx+(x0-mx)*sc-X)*z*S+W/2], [0, s, (my+dy+(y0-my)*sc-Y)*z*S+H/2]]), (W, H), flags=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR).astype(f32)/255
@@ -113,7 +114,7 @@ def inis(t):
     t2 = tKON+KON[1]; u = kis((t-(t2-.92))/.92); y2 = ZEM-1-(238)*(1-u)**1.25; c2 = cokus(t, t2)      # ikinci: ipten kayar, iner
     if t > t2-.92: asker(K, k, 'g_inen', IPX+7+14*float(sg(t, t2+.34, t2+.80)), y2, ZB*1.10, t, cok=c2, egil=.05*math.sin((t-t2)*5)*(t < t2), rot=.03*math.sin(t*6)*(t < t2), maske=cik_, bak=(-.6, -.7) if t < t2+.2 else (-1., .1), temas=.8*float(sg(t, t2-.25, t2)), zipla=0)
     t3_ = t2+.16; v = float(sg(t, t3_, t3_+.34)); s3 = .10*math.sin((t-t3_)*6.5)*math.exp(-1.1*max(0, t-t3_))      # üçüncünün bacakları: ağızdan sarkar, sallanır, ipi bulur
-    if v > 0: asker(K, k, 'g_kral_5', IPX+16, 1003+82*v+30*float(gir((t-t3_-.62)/.7)), ZB, t, rot=s3*.5, egil=-s3, maske=cik_, temas=0., ton=(.92, .92, .95))
+    if v > 0: asker(K, k, 'g_kral_5', IPX-36, 1003+82*v+30*float(gir((t-t3_-.62)/.7)), ZB, t, rot=s3*.5, egil=-s3, maske=cik_, temas=0., ton=(.92, .92, .95))
     t1 = tKON+KON[0]; w = t-t1-.30; x1 = IPX-10-(206*(w-.14*(1-math.exp(-w/.14))) if w > 0 else 0.); f1 = 9.2*max(0., w); yu = float(sg(w, 0, .2)); y1 = ZEM+6-(110*(1-kis((t-t1+.36)/.36))**1. if t < t1 else 0.)      # birinci: yere basar, bekçinin önünden parmak ucunda geçer
     asker(K, k, 'g_kral_3', x1, y1, ZB*1.04, t, kos=.75*yu, faz=f1, egil=.10*yu+.05*cokus(t, t1), cok=cokus(t, t1), bas=-.05*yu, ayna=True, bak=(.95, .45) if x1 > BEKX-60 else (-1., .1), temas=.8*float(sg(t, t1-.15, t1)), zipla=.022, maske=None)
     isik(F, k, [(556, 1004, 78, 1.25*fl), (556, 1150, 135, .62*fl), (552, 1284, 120, .55*fl)], .86); return K, k

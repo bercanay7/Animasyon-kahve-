@@ -35,8 +35,9 @@ def kral(t):
     ag = max(O.zarf(t, tBZD+q, .05, .05, .09) for q in (.02, .22, .42))*.55; b = O.gec(t, [(t4-1, (.55, .05)), (tBZD-.16, (0., .08)), (tKEN-.02, (.95, .10)), (tCAT-.02, (.5, 1.))], .15, 0, .05); bs = .55*O.gec(t, [(t4-1, 0.), (tKEN+.02, .5), (tCAT, 1.)], .3, .05, .05)
     if t < tPUL+1.7:
         G = kara(); portre._kur(G, 'priamos', [('sN_kral_govde', None, (893, 1992-1.7*n), 0., {}), portre._bas('priamos', 'sN_kral_bas', portre.yuz_priamos(b, max(O.zarf(t, tBZD+.80, .06, .02, .10), .8*float(sg(t, tCAT+.22, tCAT+.40))), ag, 0., 1., 0.), bs, n, None)], KX, KY, KB, None, 0., False, {}); al = np.clip(G[0].max(2)*16, 0, 1); isikla(G, t, .45, -.4, guc=1., altin=1., cam=0.)
-        L = np.array((.66, .60, .58), f32)*(1-.35*kor_*yan)+(np.clip((X-260)/760, 0, 1.15)*(.35+.65*kor_)*fl*yan)[..., None]*np.array((.10, .46, 1.02), f32); A_ = G[0]*L; PUL.dok(F, A_, al, t, tPUL, tCAT, merkez=(760, 660), sure=.52, isk=.62+.38*yan)
-    tut = L if t < tPUL+1.7 else np.array((.66, .60, .58), f32); w = t-(tASA-.52); th = -1.165*gir(kis(w/.52))**.8; wb = t-tASA; th += .05*math.exp(-9*wb)*abs(math.sin(17*wb)) if wb > 0 else 0.; q = kara(); ax, ay_ = KX+(835-912)*KSC, KY+(1977-1905)*KSC; koy(q, 'sN_asa', ax, ay_+(SUN-14-ay_)*kis(w/.52)-1.7*n*KSC*(w < 0), KAM1, KSC, rot=th, maske=np.clip(SUN+1-yy/S, 0, 1)*1.)      # asa devrilir, taşa boylu boyunca düşer
+        L = np.array((.90, .84, .82), f32)*(1-.35*kor_*yan)+(np.clip((X-260)/760, 0, 1.15)*(.35+.65*kor_)*fl*yan)[..., None]*np.array((.10, .46, 1.02), f32); A_ = G[0]*L; PUL.dok(F, A_, al, t, tPUL, tCAT, merkez=(760, 660), sure=.52, isk=.62+.38*yan)
+    tut = L if t < tPUL+1.7 else np.array((.66, .60, .58), f32); w = t-(tASA-.52); th = -1.133*gir(kis(w/.52))**.8; wb = t-tASA; th += .05*math.exp(-9*wb)*abs(math.sin(17*wb)) if wb > 0 else 0.; q = kara(); ax, ay_ = KX+(835-912)*KSC+50*kis(w/.52), KY+(1977-1905)*KSC; ay_ += (SUN-22-ay_)*kis(w/.52)-1.7*n*KSC*(w < 0); ca, sa = math.cos(th)*KSC, math.sin(th)*KSC
+    koy(q, 'sF2_asa2', ax+70*ca-173*sa, ay_+70*sa+173*ca, KAM1, KSC, rot=th, maske=np.clip(SUN+1+15*kis((w-.34)/.18)-yy/S, 0, 1))      # nar başlı asa (F2'nin parçası, bütün filmde aynı) ortasından döner, taşa boylu boyunca düşer
     alq = np.clip(q[0].max(2)*16, 0, 1)[..., None]; asa_, asa_al = q[0]*tut, alq
     if w <= 0: F *= 1-asa_al; F += asa_*asa_al
     s_ = kara(); koy(s_, 'sN_sunak', 960, SUN-18, KAM1, 1.16); al_ = np.clip(s_[0].max(2)*16, 0, 1)[..., None]; Ls = np.array((.72, .64, .60), f32)*(.55+.65*(1-yan))+(np.exp(-((X-1400)/640)**2)*fl*yan)[..., None]*np.array((.10, .62, 1.55), f32); F *= 1-al_; F += s_[0]*Ls*al_      # sunak
@@ -44,11 +45,13 @@ def kral(t):
     if yan > .02: ates.hale(K, KAM1, 1432, SUN-78, 150, .55*yan*fl); [ates.mesale(K, KAM1, 1432+dx, SUN-6, t+dx*.01, boy=b_*(.3+.7*yan), a=yan, isik=0., tohum=th_) for dx, b_, th_ in ((-52, 120, 3), (46, 134, 7), (0, 205, 4))]
     else: duman_ip(F, t, tOLD+.05, 1432, SUN-4)
     # sarık: bir an havada kalır, düşer, seker, yuvarlanır
-    tD = tSARIK-.40; w = t-tD; gx, gy, r = ek_yer((915.7, 1822.8), n, bs); yb = SUN-92.
+    tD = tSARIK-.40; w = t-tD; gx, gy, r = ek_yer((915.7, 1822.8), n, bs); yb = SUN-162.
     if w > 0:
         u = kis(w/.40); wy = t-tSARIK; gy = gy+(yb-gy)*u*u if wy <= 0 else yb-(46*math.exp(-3.2*wy)*abs(math.sin(math.pi*wy/.30)) if wy < .9 else 0.); yu = 1-math.exp(-2.6*max(0, wy)); gx += 26*u+190*yu; r += .10*u+.52*yu+.10*math.sin(wy*5)*math.exp(-2.2*wy)*(wy > 0)
         rx = 165*S; m = np.exp(-(((xx-gx*S)/rx)**2+((yy-(SUN+3)*S)/(20*S))**2)*1.2)*(.25+.65*u*u)*(1-.5*kis((yb-gy)/60)); F *= (1-m)[..., None]
-    q = kara(); koy(q, 'sN_sarik', gx, gy, KAM1, KSC, rot=r); alq = np.clip(q[0].max(2)*16, 0, 1)[..., None]; F *= 1-alq; F += q[0]*(np.array((.66, .60, .58), f32)*(1+.75*(1-yan))+(np.clip((X-gx+270)/520, 0, 1.1)*fl*yan*(.35+.65*kor_))[..., None]*np.array((.10, .46, 1.02), f32))*alq
+    q = kara(); koy(q, 'sN_sarik', gx, gy, KAM1, KSC, rot=r); alq = np.clip(q[0].max(2)*16, 0, 1)[..., None]
+    if w > 0: D = kara(); koy(D, 'sN_sarik', gx, gy, KAM1, KSC, rot=r, dolu=((1., 1., 1.), 1.)); alq = np.maximum(alq, np.clip(D[0][..., :1], 0, 1)*kis(w/.12))      # düşerken içinin karası taşı göstermesin
+    F *= 1-alq; F += q[0]*(np.array((.84, .78, .76), f32)*(1+.42*(1-yan))+(np.clip((X-gx+270)/520, 0, 1.1)*fl*yan*(.35+.65*kor_))[..., None]*np.array((.10, .46, 1.02), f32))*alq
     q = kara(); ser_koy(q, t); alq = np.clip(q[0].max(2)*16, 0, 1)[..., None]; F *= 1-alq*a; F += q[0]*alq*(.86+.14*yan)      # adı kalır
     F *= a; E *= a; return K
 # ---------- kıyı
@@ -58,7 +61,7 @@ BED = (1040., 590.)                                      # bedenin ortası (ekra
 def kumsal(t):
     a, b = el(t, 1.0, 21); X, Y, z = k = (KAMK[0]+a/KAMK[2], KAMK[1]+b/KAMK[2], KAMK[2]); K = levha('178r_z').ciz(k); dz = _deniz(KAMK); dalga(K, k, t, dz, 1.3, 90., .30); F, E = K; L = (F @ np.array([.114, .587, .299], f32))[..., None]; ex, ey = xx/S+a, yy/S+b
     F[:] = L+(F-L)*.74; F *= np.array((1.30, 1.22, 1.16), f32); F += (dz*(.04+.035*np.sin((yy/S)*.17+np.sin(xx/S*.011+t*.5)*2+t*1.1)))[..., None]*np.array((1., .95, .9), f32)
-    gun = np.exp(-(((ex-1060)/760)**2+((ey-690)/190)**2))*(1-dz); F *= 1+(1.05*gun-.42*np.exp(-((ey-850)/80)**2)*(1-gun*.6))[..., None]                      # bedenin çevresindeki ıslak kum ışığı tutar; harflerin düşeceği yer koyu
+    gun = np.exp(-(((ex-1060)/760)**2+((ey-690)/190)**2))*(1-dz); F *= 1+(.80*gun-.42*np.exp(-((ey-850)/80)**2)*(1-gun*.6))[..., None]                      # bedenin çevresindeki ıslak kum ışığı tutar; harflerin düşeceği yer koyu
     vur_ = float(zrf(t, tKUM+.05, .95, .15, 1.9)); hat = lambda o: egri(np.array(KIYI, np.float64)+np.array((.75, -1.))*o*np.linspace(1., .55, len(KIYI))[:, None], 90)
     for j in range(4): P = hat(1.5+5.5*j+3.4*math.sin(t*1.25-j*.85)); P = P+np.stack([0*P[:, 0], .9*np.sin(np.linspace(0, 26, len(P))+t*1.6+j*2)], 1); cizgi(F, (P-(X, Y))*z*S+(W/2, H/2), (2.6-.4*j)*S, (.93, .92, .92), .62-.13*j, uc=(.1, .1))      # kıyıya vuran köpük
     # beden: alt kenarı kuma gömülü (siluetin alt şeridini kum örter), altında temas karanlığı, kenarında kabarık kum
