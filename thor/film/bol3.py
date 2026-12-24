@@ -143,7 +143,13 @@ def coz_oyuncu(ad_m, u, tohum=0, yon=1):
 def iplik(T, x, y, u, r, n=7, tohum=0):
     """söküleni çeken iplikler: figürden çekicin gittiği yöne savrulur"""
     g = np.random.default_rng(tohum)
-    for i in range(n): a = g.uniform(-.5, .5); L = u*g.uniform(300, 900); p = [(x+g.uniform(-60, 60)+L*q*1.3, y+g.uniform(-160, 160)+math.sin(q*9+i+u*8)*44*q+a*L*q) for q in np.linspace(0, 1, 12)]; T.cizgi(p, KAH, 13); T.cizgi(p, r[i % len(r)], 7)
+    for i in range(n): a = g.uniform(-.5, .5); L = u*g.uniform(300, 900); x0_ = x+g.uniform(-60, 60); y0_ = y+g.uniform(-160, 160); p = [(x0_+L*q*1.3, y0_+math.sin(q*5.5+i+u*7)*70*q+a*L*q) for q in np.linspace(0, 1, 22)]; T.cizgi(p, KAH, 12); T.cizgi(p, r[i % len(r)], 6)
+_GM = []
+def gelinmaske(o):
+    """gelinin ve elleriyle masa parçasının maskesi"""
+    if not _GM:
+        T2 = Tuval(YOK); G.thor(T2, GX, GY, GS, kas=1., kor=1.); m2 = (~bosmu(T2.a)).astype(np.uint8); [cv2.fillPoly(m2, [np.array([(int((GX+s*290)/2), 300), (int((GX+s*400)/2), 320), (int((GX+s*430)/2), 405), (int((GX+s*190)/2), 405)])], 1) for s in (1, -1)]; _GM.append(m2 > 0)
+    return _GM[0] | (o[1] > .3)
 def savur(F, t, n, x0, y0, x1, y1, w=520, r0=-70, r1=60, d=.22):
     """çekicin savruluşu: üç izli yay"""
     for k, al in ((.10, .25), (.05, .5), (0., 1.)):
@@ -152,13 +158,13 @@ def savur(F, t, n, x0, y0, x1, y1, w=520, r0=-70, r1=60, d=.22):
     return F
 def H4(t, a, b):
     """Thrym: tek vuruş; kral sökülür, tacı düşer"""
-    n = S('H04', "thrym'i")+.12; u = sg(t, n+.10, n+1.5); A_, o, tc = salon(t, kralvar=False, kas=1., kor=1., ac=.8, eg=(-.2*sg(t, n, n+.2), 0, .1), kirp=0.); co = BOY(); E = Tuval(YOK); mk = kral(E.a, KM(dx=-30*sg(t, n, n+.15), rot=-.16*ss(sg(t, n, n+.2))), 'sirit' if t < n else 'korku'); g = mk & ~MASA & (o[1] < .3); A_[g] = E.a[g]; co = coz_oyuncu(g, u, 3); T = Tuval(); T.a = A_; u > 0 and u < 1 and iplik(T, 900, 480, u*(1-u)*3, (KREM, KAH, KIR, ALT), 9, 5); F = kumasa(T.a, 1, o, coz=co, met_=[tac(tc)]); F = dalga(F, 960, 420, t, n, 34, 1700); F = savur(F, t, n, 1500, 760, 900, 520, 470, -40, 70)
+    n = S('H04', "thrym'i")+.12; u = sg(t, n+.10, n+1.5); A_, o, tc = salon(t, kralvar=False, kas=1., kor=1., ac=.8, eg=(-.2*sg(t, n, n+.2), 0, .1), kirp=0.); co = BOY(); E = Tuval(YOK); mk = kral(E.a, KM(dx=-30*sg(t, n, n+.15), rot=-.16*ss(sg(t, n, n+.2))), 'sirit' if t < n else 'korku'); g = mk & ~MASA & (o[1] < .3); A_[g] = E.a[g]; co = coz_oyuncu(g, u, 3); T = Tuval(); T.a = A_; A0 = A_.copy(); u > 0 and u < 1 and iplik(T, 900, 480, u*(1-u)*3, (KREM, KAH, KIR, ALT), 9, 5); gm = gelinmaske(o); T.a[gm] = A0[gm]; F = kumasa(T.a, 1, o, coz=co, met_=[tac(tc)]); F = dalga(F, 960, 420, t, n, 34, 1700); F = savur(F, t, n, 1500, 760, 900, 520, 470, -40, 70)
     F = cv2.warpAffine(F.astype(f32), np.float32([[1.06, 0, -60], [0, 1.06, -30]]), (1920, 1080), borderMode=cv2.BORDER_REFLECT); return F*(1+.9*math.exp(-(t-n)*10)) if t > n else F
 def H5(t, a, b):
     """soyu: salon boyunca, vuruş vuruş"""
     n0 = S('H05', 'bütün')-.1; N = [n0, n0+.48, n0+.96, n0+1.44]; L = [(445, 0), (1745, 1), (1250, 2), (700, 3)]; A_, o, tc = salon(t, kralvar=False, kas=1., kor=1., ac=.8, sal=0); co = BOY(); E_ = Tuval(YOK); k_ = kral(E_.a, KM(dx=-30, rot=-.16), 'korku') & ~MASA & (o[1] < .3); co[k_] = 1.; Yy, Xx = np.mgrid[0:540, 0:960].astype(f32); g = cv2.GaussianBlur(np.random.default_rng(7).random((540, 960), f32), (0, 0), 12); g = (g-g.min())/(g.max()-g.min())
     for (x, i), n in zip(L, N): d = np.sqrt((Xx*2-x)**2+((Yy*2-420)*.8)**2); co = np.maximum(co, np.clip((sg(t, n, n+.9)*640-d*.62-g*160)/60, 0, 1)*(t > n))
-    T2 = Tuval(YOK); G.thor(T2, GX, GY, GS, kas=1., kor=1.); m = ~bosmu(T2.a) | (o[1] > .3); m2 = m.astype(np.uint8); [cv2.fillPoly(m2, [np.array([(int((GX+s*290)/2), 300), (int((GX+s*400)/2), 320), (int((GX+s*430)/2), 405), (int((GX+s*190)/2), 405)])], 1) for s in (1, -1)]; m = m2 > 0; co = np.where(m, 0, co).astype(f32); T = Tuval(); T.a = A_; [iplik(T, x, 480, (lambda u: u*(1-u)*3.2)(sg(t, n, n+.8)), (KREM, KAH, KIR, MAV), 6, i+20) for (x, i), n in zip(L, N) if n < t < n+.8]; F = kumasa(T.a, 1, o, coz=co, met_=[tac(tc)])
+    T2 = Tuval(YOK); G.thor(T2, GX, GY, GS, kas=1., kor=1.); m = ~bosmu(T2.a) | (o[1] > .3); m2 = m.astype(np.uint8); [cv2.fillPoly(m2, [np.array([(int((GX+s*290)/2), 300), (int((GX+s*400)/2), 320), (int((GX+s*430)/2), 405), (int((GX+s*190)/2), 405)])], 1) for s in (1, -1)]; m = m2 > 0; co = np.where(m, 0, co).astype(f32); A0 = A_.copy(); T = Tuval(); T.a = A_; [iplik(T, x, 480, (lambda u: u*(1-u)*3.2)(sg(t, n, n+.8)), (KREM, KAH, KIR, MAV), 6, i+20) for (x, i), n in zip(L, N) if n < t < n+.8]; T.a[m] = A0[m]; F = kumasa(T.a, 1, o, coz=co, met_=[tac(tc)])
     for (x, i), n in zip(L, N): F = dalga(F, x, 460, t, n, 26, 1700) if n < t < n+.5 else F; F = savur(F, t, n, GX if i == 0 else L[max(0, i-1)][0], 700, x, 560, 430, -50 if x < GX else 50, 60 if x < GX else -60, .20); F = F*(1+.55*math.exp(-(t-n)*12)) if n < t < n+.6 else F
     return F
 def telzemin(T, coz=None): return np.ones((540, 960), f32)
