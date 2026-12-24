@@ -17,7 +17,7 @@ def cizgiler(F, t, guc):                              # damlayla düşerken yuka
     for i in range(34):
         x, h, v, f = r.uniform(20, 1900), r.uniform(60, 230), r.uniform(1500, 2700), r.uniform(0, 1); y = 1180-((t*v+f*1500) % 1500); d = kis(abs(x-MX)/330-.75); d > 0 and cizgi(F, np.array([(x*S, y*S), ((x+3)*S, (y+h*.5)*S), (x*S, (y+h)*S)]), max(.8, 2.2*S*r.uniform(.6, 1.4)), (.20, .46, .66), .55*guc*d, uc=(.1, 1.))
 def ic_resim(t):                                      # damlanın içi: üç alaycı, kahkahanın ortasında
-    K = M.zemin((960., 540., 1.), t, guc=.55, yildiz=0.); K[0][:] = K[0]*.55+np.array((.050, .040, .036), f32); D.dinleyen(K, t, .0, .95, bakis=(-.35, .5)); return isikla(K, t, -.7, -.2, guc=.6, altin=.8, cam=.3)[0]
+    K = M.zemin((960., 540., 1.), t, guc=.55, yildiz=0.); K[0][:] = K[0]*.55+np.array((.050, .040, .036), f32); D.dinleyen(K, t, .0, 1.12, bakis=(-.35, .5)); return isikla(K, t, -.7, -.2, guc=.6, altin=.8, cam=.3)[0]
 def damla(K, x, y, R, t, sy=1., B=None):
     """mat mine damlası: siyah kontur, altın varak kenar, gravür taramaları; B: içindeki resim (baş aşağı girer)"""
     F, E = K; R_ = R*S; cx, cy = x*S, y*S
@@ -31,7 +31,7 @@ def damla(K, x, y, R, t, sy=1., B=None):
     al_ = np.array((.17, .385, .545), f32)*((.80+.34*np.clip(.5-nx*.9-ny*.18, 0, 1)+.16*doku)[..., None])        # mat altın varak
     ic = al_
     if B is not None:                                 # karnında baş aşağı yüzler; boynuna doğru altına karışır
-        ol = 2.06/u/S; q = np.sqrt(nx**2+ny**2); bu = 1-.13*np.clip(1-q, 0, 1); sx = X_*bu*ol+955; sy_ = -(Y_-.31*R_)*bu*ol+430; b = cv2.remap(B, (sx*S).astype(f32), (sy_*S).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); pm = pm*np.clip((1075-sy_)/170, 0, 1); b = b*np.array((.90, .98, 1.05), f32)*(1.02-.24*np.clip(q-.5, 0, 1)[..., None])+np.array((.012, .02, .028), f32); ic = al_*(1-pm[..., None])+b*pm[..., None]
+        ol = 2.06/u/S; q = np.sqrt(nx**2+ny**2); bu = 1-.13*np.clip(1-q, 0, 1); sx = X_*bu*ol+955; sy_ = -(Y_-.31*R_)*bu*ol+430; b = cv2.remap(B, (sx*S).astype(f32), (sy_*S).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); pm = pm*np.clip((1075-sy_)/170, 0, 1); b = b*np.array((.90, .98, 1.05), f32)*(1.14-.24*np.clip(q-.5, 0, 1)[..., None])+np.array((.012, .02, .028), f32); ic = al_*(1-pm[..., None])+b*pm[..., None]
     f *= 1-i_[..., None]; f += ic*i_[..., None]
     ke = np.clip(d-ink, 0, 1)*np.clip(alt+ink-d, 0, 1)*pm; f *= 1-ke[..., None]; f += al_*1.12*ke[..., None]; se = np.clip(2.6*S*u-np.abs(d-ink-alt-1.5*S*u), 0, 1)*pm; f *= 1-.92*se[..., None]          # ince altın kenar ve iç kontur
     # gravür: boyunda enine kavisli taramalar, sağ kenarda içe kısa vuruşlar

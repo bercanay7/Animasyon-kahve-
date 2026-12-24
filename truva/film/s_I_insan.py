@@ -39,14 +39,14 @@ def bas_koy(K, kam, t, ad, x, y, sc=1., yon=1, rot=0., bakis=None, kirp=0., agiz
     """yon -1..1: ortada daralarak döner"""
     y0 = YON0.get(ad, 1); s = (1 if yon >= 0 else -1)*y0; sx = max(.40, abs(yon)**.6); bk = None if bakis is None else (bakis[0]*s, bakis[1]); koy(K, KO.yuzlu(ad, kam[2]*motor.S*sc, bk, kirp, agiz, kas), x, y, kam, sc=sc, rot=rot, sx=sx, ayna=s < 0, golge=golge, gx=3, gy=6, gb=5, ton=ton, bul=bul, a=a)
 def insan(K, kam, t, x, y, giysi='bordo', bas='c_cocuk_1_bas', bacak='lacivert', sc=1., yat=0., cok=0., kal=0., ayak=((-22, 0), (22, 0)), diz=-1, sol=(2.2, .5, 'aci'), sag=(.9, -.5, 'aci'), el='tut', dirsek=(-1, -1), yon=1, bas_rot=0., bsc=1., bakis=None, kirp=None, agiz=0., kas=None, sal=0., nefes=1., tohum=0., elbise=False, ayakkabi='sI_ay', kol_giysi=None, sira='on', ton=None, bul=0., golge=.35, boy=(0., 0.)):
-    """sira: 'on' iki kol da gövdenin önünde; 'sol_ard' / 'sag_ard' o kol arkada. kal: kalçanın yana kayması. boy: başın gövdeye göre ek kayması"""
+    """sira: 'on' iki kol da gövdenin önünde; 'sol_ard' / 'sag_ard' o kol, 'ard' ikisi de arkada. kal: kalçanın yana kayması. boy: başın gövdeye göre ek kayması"""
     kirp = O.kirpma(t, tohum) if kirp is None else kirp; ns = nefes*.6*math.sin(2*math.pi*t/(3.0+.4*math.sin(tohum))+tohum*1.9); hx, hy = x+kal*sc, y-(KALCA-cok)*sc; P, Q, yer = omurga(yat+nefes*.006*gur(t, tohum+.3, .8), sal); T = lambda u, v: (lambda q: (hx+q[0]*sc, hy+(q[1]-ns*(v > 40))*sc, q[2]))(yer(u, v)); Q = [(a, b-ns*(-p[1] > 40)) for (a, b), p in zip(Q, P)]; kg = kol_giysi or giysi; B = {}
     if not elbise:
         for i, s_ in ((1, 1), (0, -1)): ox, oy, _ = T(s_*11, 4); ax, ak = ayak[i]; bacak_koy(K, kam, f'sI_b_{bacak}', ayakkabi, (ox, oy), (x+ax*sc, y-ak*sc), sc, diz, diz, .35*min(1., ak/14.), ton if i == 0 else tuple(.72*q for q in (ton or (1, 1, 1))), bul)
     def kolu(ad): s_ = -1 if ad == 'sol' else 1; ox, oy, _ = T(s_*17.5, 97); h = sol if ad == 'sol' else sag; e = el if isinstance(el, str) else el[0 if ad == 'sol' else 1]; B[ad] = kol_koy(K, kam, f'sI_k_{kg}_{e}', (ox, oy), h, sc, dirsek[0 if ad == 'sol' else 1], golge, ton, bul); B['omuz_'+ad] = (ox, oy)
-    for ad in ('sol', 'sag'): sira == ad+'_ard' and kolu(ad)
+    for ad in ('sol', 'sag'): sira in (ad+'_ard', 'ard') and kolu(ad)
     koy(K, f'sI_{"u" if elbise else "g"}_{giysi}', hx, hy, kam, sc=sc, kukla=(P, Q), golge=golge, gx=3, gy=6, gb=6, ton=ton, bul=bul); bx, by, bt = T(0, 119); bx += boy[0]*sc; by += boy[1]*sc; r = bt*.45+bas_rot+nefes*.012*gur(t, tohum+5, .7); bas_koy(K, kam, t, bas, bx, by, sc*bsc, yon, r, bakis, kirp, agiz, kas, ton, bul, golge); B['bas'] = (bx, by, r)
-    for ad in ('sag', 'sol'): sira != ad+'_ard' and kolu(ad)
+    for ad in ('sag', 'sol'): sira not in (ad+'_ard', 'ard') and kolu(ad)
     return B
 def yumruklar(K, kam, L, sc=1., ton=None):
     for (x, y), r in L: koy(K, 'sI_yumruk_on', x, y, kam, sc=sc, rot=r, ton=ton)

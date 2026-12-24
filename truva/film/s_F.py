@@ -1,7 +1,7 @@
 """F: altın masal ve merhamet. F08'in başına kadar s_F1, sonrası s_F2 (sınır: A('F08')-.35, iki dosya aynı kareyi çizer).
 s_F2 henüz yoksa F1'in son karesi durur. DON_YUZ (donma 2) s_F2'den okunur, ilk istendiğinde yüklenir."""
 from zaman import A
-SINIR = A('F08')-.35
+SINIR = A('F07@aldı')+.40                         # s_F2_ad.tB0: "Benim adımdı" planından başlayarak s_F2
 def _f2():
     try: import s_F2; return s_F2
     except ModuleNotFoundError as e:

@@ -114,7 +114,7 @@ def kam_son(t):
     y = [(tKAR-.1, (SX+4, SY-136, 5.3)), (tGOZ, (SX+14, SY-150, 5.8), io), (tSON-.26, (SX+18, SY-157, 6.35), io), (tSON+.10, (150, SY-150, 5.6), lambda u: u**2.2)]; x, y_, z = yol(t, duz(y)); a, b = el(t, 2.0, 11); return x+a/z, y_+b/z, z
 def son_kare(t):
     kam = kam_son(t); K = levha('164v_z').ciz(kam); F, E = K; F *= .55; g = (kam[0]/SF, (kam[1]-AYF)/SF, kam[2]*SF); dx = hxf(t)/SF-431; yer = KO.at(K, g, 330+dx, 1262, rot=.004*math.sin(t*5), t=t, ac=0., bakis=(.6, .1), celenk=0)
-    a = float(sg(t, tGOZ-.12, tGOZ+.18)); budak_goz(K, g, yer, bakis=O.gec(t, [(tGOZ-1, (.7, .2)), (tGOZ+.08, (-.95, .45)), (tBIZ, (-.06, .10))], .14, 0, .04), kirp=0., a=min(1., a*1.5), gir=a)
+    a = float(sg(t, tGOZ-.12, tGOZ+.18)); budak_goz(K, g, yer, bakis=O.gec(t, [(tGOZ-1, (.7, .2)), (tGOZ+.08, (-.95, .45)), (tBIZ, (-.06, .10))], .14, 0, .04), kirp=0., a=min(1., a*1.5), gir=a, delik=float(sg(t, tGOZ-.26, tGOZ-.10)))      # budak düşer, ardından göz
     ku = float(sg(t, tKUL, tKUL+.20)); kap = float(sg(t, tKAP-.12, tKAP)); sk = float(sg(t, tSAR, tSAR+.25))
     def eli(s_):
         o = (SX+s_*15.6, SY-123.); a, m, k = (o[0]+s_*9, o[1]+60), (o[0]-s_*7.5, o[1]-1), (SX+1.5+s_*21, SY-CO.yb(-150, .96)); v = ku*2 if ku < .5 else ku*2-1; p, q = (a, m) if ku < .5 else (m, k); return ('avuc', (p[0]+(q[0]-p[0])*v, p[1]+(q[1]-p[1])*v), s_ if ku < .5 else -s_)

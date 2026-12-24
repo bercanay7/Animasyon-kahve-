@@ -92,7 +92,7 @@ def sozler(K, kam, t, agz, h):
 # ---------------------------------------------------------------- tırnak
 def el_(t):
     """tırmalayan elin yeri (kapağın ortasına göre)"""
-    u = cik(kis((t-tTIR+.16)/.16)); k = float(sg(t, tTIR, tKOP)); d = gir(kis((t-tKOP)/.30)); tt = (1-d)*(t > tTIR); return (-16-64*(1-u)+6*k-46*d+.5*tt*math.sin(t*31), 950+74*(1-u)+27*k+150*d+.4*tt*math.sin(t*19))
+    u = cik(kis((t-tTIR+.16)/.16)); k = float(sg(t, tTIR, tKOP)); d = gir(kis((t-tKOP)/.30)); tt = (1-d)*(t > tTIR); return (-16-24*(1-u)+6*k-46*d+.5*tt*math.sin(t*31), 950+44*(1-u)+27*k+150*d+.4*tt*math.sin(t*19))
 TRN = ((-9.6, -7.), (-3.2, -10.6), (3.4, -10.2), (9.4, -6.4))
 def tirnak_izi(K, kam, t):
     """kapağın beyaz tahtasında dört çizik"""
@@ -111,7 +111,7 @@ def pullar(K, kam, t):
 def taneler(ad):
     """çelengin altın taneleri: parçanın kendi birimi (milden)"""
     p = parca(ad); im = cv2.imread(f'{KLASOR}/{ad}.png', -1); h = cv2.cvtColor(im[..., :3], cv2.COLOR_BGR2HSV); m = ((h[..., 0] > 10) & (h[..., 0] < 24) & (h[..., 1] > 90) & (im[..., 3] > 200)).astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((int(p.k*1.1) | 1,)*2, np.uint8)); n, _, st, ce = cv2.connectedComponentsWithStats(m); return [(ce[i][0]/p.k+p.x0-p.mil[0], ce[i][1]/p.k+p.y0-p.mil[1]) for i in range(1, n) if st[i, 4] > p.k*p.k*3]
-ATIN = [(tCEL, -8, 913, 1.40, 'c_celenk_dal'), (tASI+.30, 34, 868, .92, 'c_celenk_dal'), (tASI+.52, -232, 906, 1.08, 'c_celenk_dal'), (tASI+.72, -146, 842, .80, 'c_celenk_dal')]      # an, kapağa göre x, y, ölçek
+ATIN = [(tCEL, -8, 901, 1.40, 'c_celenk_dal'), (tASI+.30, 34, 868, .92, 'c_celenk_dal'), (tASI+.52, -232, 906, 1.08, 'c_celenk_dal'), (tASI+.72, -146, 842, .80, 'c_celenk_dal')]      # an, kapağa göre x, y, ölçek
 SEHIR = [(tCEL+.18, 470, 300, 1.5), (tASI+.22, 668, 262, 1.7), (tASI+.42, 846, 330, 1.4), (tASI+.62, 300, 330, 1.35), (tASI+.78, 560, 408, 1.3)]                                       # şehre asılanlar (levha birimi)
 def _pik(F, x, y): return F[int(kis(y, 0, H-1)), int(kis(x, 0, W-1))].copy()
 def salin(t, t0): u = t-t0; return .16*math.exp(-3.2*u)*math.sin(2*math.pi*1.9*u) if u > 0 else 0.
@@ -156,18 +156,18 @@ def son_akis(t):
     # arkada sütunlu kapı: "tapınaklara çelenk"
     xt, yt, st = h+196., 1206., .98; koy(K, 'sJ_tapinak', xt, yt, kam, sc=st, ton=(.80, .78, .82), golge=0.); q = cik(kis((t-tTAP+.10)/.42)); sal = salin(t, tTAP+.32); yc = yt-206*st+74*(1-q); br = float(sg(t, tTAP+.45, tTAP+.70))
     if t > tTAP-.12: koy(K, 'c_celenk_dal', xt, yc, kam, sc=.76, rot=.5*sal, golge=.3, gx=3, gy=6, gb=5)
-    for s_, g_, b_, no in ((-1, 'zeytin', 'c_cocuk_9_bas', 11), (1, 'lacivert', 'c_cocuk_4_bas', 12)): X = xt+s_*88; e = (xt+s_*(64+6*br), yc+3+66*br); asan(K, kam, t, X, yt+42, .66, g_, b_, (e, (X+s_*22, yt-62)) if s_ > 0 else ((X+s_*22, yt-62), e), -s_, no, ton=(.84, .82, .86), dirsek=(-1, 1) if s_ > 0 else (-1, 1))
+    for s_, g_, b_, no in ((-1, 'zeytin', 'c_cocuk_9_bas', 11), (1, 'lacivert', 'c_cocuk_4_bas', 12)): X = xt+s_*88; e = (xt+s_*(64+6*br), yc+3+66*br); asan(K, kam, t, X, yt+42, .66, g_, b_, (e, (X+s_*22, yt-62)) if s_ > 0 else ((X+s_*22, yt-62), e), -s_, no, ton=(.84, .82, .86), dirsek=(-1, 1), sira='ard')
     at_ciz(K, kam, t, araba=kam[2] < 3.2); tirnak_izi(K, kam, t); celenk_as(K, kam, t, ATIN[1:], h, tan)
     # iki kişi çelengi kapağın üstüne getirir: tırnak izinin tam üstüne
-    gi = cik(kis((t-tTAP-.10)/max(.12, tCEL-.16-tTAP-.10))); q = cik(kis((t-(tCEL-.16))/.16)); ck = float(sg(t, tCEL+.24, tCEL+.62)); yy0 = 913+140*(1-gi)-7*math.sin(math.pi*q)*(t < tCEL); r = -.10*(1-gi) if t < tCEL else 0.; sc = 1.40; c, n = math.cos(r)*92*sc, math.sin(r)*92*sc; hc = h-8
+    gi = cik(kis((t-tTAP-.10)/max(.12, tCEL-.16-tTAP-.10))); q = cik(kis((t-(tCEL-.16))/.16)); ck = float(sg(t, tCEL+.24, tCEL+.62)); yy0 = 901+150*(1-gi)-7*math.sin(math.pi*q)*(t < tCEL); r = -.10*(1-gi) if t < tCEL else 0.; sc = 1.40; c, n = math.cos(r)*92*sc, math.sin(r)*92*sc; hc = h-8
     gl = float(sg(t, tTAP-.25, tTAP+.25)); xl, xr = hc-150-150*(1-gl)-110*gir(kis((t-tCEL-.55)/.9)), hc+152+130*(1-gl)+90*gir(kis((t-tCEL-.55)/.9)); el1, el2 = (hc-c, yy0-n+2), (hc+c, yy0+n+2)
-    if t < tCEL and t > tTAP-.2: koy(K, 'c_celenk_dal', hc, yy0, kam, sc=sc, rot=r, golge=.35, gx=4, gy=8, gb=6)
+    if tTAP+.14 < t < tCEL: koy(K, 'c_celenk_dal', hc, yy0, kam, sc=sc, rot=r, golge=.35, gx=4, gy=8, gb=6)
     celenk_as(K, kam, t, ATIN[:1], h, tan, True)
     if t > tTAP-.3:
-        for s_, X, e, g_, b_, no in ((-1, xl, el1, 'bordo', 'c_cocuk_4_bas', 5), (1, xr, el2, 'kahve', 'sI_bas_s3', 6)): i_ = -s_; X0_ = hc+s_*151; p1, p2 = (X+i_*84, 968+34*ck), (X+i_*60, 990+34*ck); e, f = karis(e, p1, ck), karis((e[0]+i_*30, e[1]+17), p2, ck); asan(K, kam, t, X, 1332, 1.17, g_, b_, (e, f) if s_ < 0 else (f, e), -s_, no, yat=-s_*.16*(1-ck), dirsek=(s_, s_), bas_rot=s_*.06)
+        for s_, X, e, g_, b_, no in ((-1, xl, el1, 'bordo', 'c_cocuk_4_bas', 5), (1, xr, el2, 'kahve', 'sI_bas_s3', 6)): i_ = -s_; X0_ = hc+s_*151; p1, p2 = (X+i_*84, 968+34*ck), (X+i_*60, 990+34*ck); y_ = 1-gl; e = (X+i_*(21+34*y_)-i_*0, e[1]) if y_ > .02 else e; e, f = karis(e, p1, ck), karis((e[0]+i_*30, e[1]+17), p2, ck); asan(K, kam, t, X, 1332, 1.17, g_, b_, (e, f) if s_ < 0 else (f, e), -s_, no, yat=-s_*.16*(1-ck), dirsek=(s_, s_), bas_rot=s_*.06, sira='ard')
     # Kassandra: kapağa abanır, tırmalar; tırnağı kopar, çöker; kolları iner
     e = el_(t); k = float(sg(t, tKOP+.02, tKOP+.55)); w = float(sg(t, tASI-.10, tASI+.45)); x = HD-102-34*k-8*w; hd = (h+e[0]-9, e[1]+10); h2 = (h+e[0]-34, e[1]+34+4*math.sin(t*17)*(t < tKOP)); u = float(sg(t, tKOP, tKOP+.20)); u2 = float(sg(t, tKOP+.16, tKOP+.52)); a1, a2 = karis((x+16, 1150.), (x-34, 1222.), u2), karis((x+54, 1146.), (x+38, 1220.), u2); neck = t > tBOY_; ES.kucuk_koy if False else None
-    bk = O.gec(t, [(tYS-1, (.8, -.6)), (tTIR, (.7, -.7)), (tKOP+.15, (.7, -.2)), (tCEL+.05, (.6, -.85)), (tASI+.15, (.1, .5)), (tASI+.75, (0., .9))], .16, 0, .05); B = kas(K, kam, t, x, 1398+4*k, yon=1, yat=.26*(1-k)+.02, cok=-13*(1-k)+12*k, sol=karis(h2, a1, u), sag=karis(hd, a2, u), bakis=bk, agiz=.55*O.zarf(t, tTIR-.3, .1, tKOP-tTIR+.1, .3)*(.7+.3*math.sin(t*9)), kirp=max(O.zarf(t, tKOP+.10, .06, .05, .1), O.zarf(t, tGEC+.75, .22, 9, .1)), bas_rot=-.20*(1-k)+.10*w+.12*O.vur(t, tASI+.25, .5, 0, 0), kas=1.6, dirsek=(1, -1), sal=.05*k)
+    bk = O.gec(t, [(tYS-1, (.8, -.6)), (tTIR, (.7, -.7)), (tKOP+.15, (.7, -.2)), (tCEL+.05, (.6, -.85)), (tASI+.15, (.1, .5)), (tASI+.75, (0., .9))], .16, 0, .05); B = kas(K, kam, t, x, 1398+4*k, yon=1, yat=.26*(1-k)+.02, cok=-13*(1-k)+12*k, sol=karis(h2, a1, u), sag=karis(hd, a2, u), bakis=bk, agiz=.55*O.zarf(t, tTIR-.3, .1, tKOP-tTIR+.1, .3)*(.7+.3*math.sin(t*9)), kirp=max(O.zarf(t, tKOP+.10, .06, .05, .1), O.zarf(t, tGEC+.75, .22, 9, .1)), bas_rot=-.20*(1-k)+.10*w+.12*O.vur(t, tASI+.25, .5, 0, 0), kas=1.6, dirsek=(1-2*u2, -1+2*u2), sal=.05*k)
     pullar(K, kam, t); mx, my, _ = B['bas']
     if neck or t > tBOY_-.30: v = gir(kis((t-tBOY_+.30)/.30)); koy(K, 'c_celenk_on', mx+1, my+16-150*(1-v), kam, sc=1.05, golge=.3, gx=2, gy=5, gb=5)
     sr = 1-float(sg(t, tGEC+.1, tGEC+.7)); sira(K, kam, t, 1494, 1.12, 40., .52, ton=(.72, .70, .74), bul=1., atla=((HD-190, HD-60),) if t > tKOP else (), sarki=sr, HALK=ONSIRA, kat=1)
@@ -193,8 +193,8 @@ def yuz_kare(t):
         D = Q[0]; D += (np.exp(-((vv-.15)/.8)**2)*.13*fl)[..., None]*np.array((.03, .22, .85), f32); D = parla(D, .55, 40, .5); G = G*(1-b)+D*b
     K = (G, E)
     for j, (ad, x, y, sc, ay) in enumerate(YAN_HALK): yuru(K, kam, t, ad, x+(t-tBU)*13+(-16 if x < 740 else 22), y+26, sc, ay, j+2, 1.15, ton=tuple(1-b*(1-q) for q in (.62, .74, .96)))
-    y0 = O.vur(t, tTRU-.05, .24, .10, .08); y1 = O.vur(t, tYAN-.03, .20, .12, .10); y2 = float(sg(t, tYS-.05, tYS+.3)); L = [(tBU-1, (-72, 1140), (74, 1136)), (tTRU, (-104, 1118), (106, 1112)), (tYAN-.02, (-112, 1006), (112, 1000)), (tYS, (-80, 1146), (82, 1142))]; s1, s2 = pozlar(t, L, .22); dz = 1
-    F1, al = katman(lambda Q: kas(Q, kam, t, 752, yon=1, bakis=(.0, -.12) if t < tYAN else (.05, -.25), kirp=O.zarf(t, tYS+.02, .05, .03, .08), agiz=max(ag*1.1, .10), sol=(752+s1[0], s1[1]), sag=(752+s2[0], s2[1]), el='avuc', dirsek=(dz, -dz), yat=.02*math.sin(t*2.2), bas_rot=-.06*y1*(1-y2)+.02*gur(t, 7, .8), kas=1.7, golge=0.)); d = cv2.GaussianBlur(al[..., 0], (0, 0), 7*S); rim = np.clip(al[..., 0]-d, 0, 1)*al[..., 0]*b; F = K[0]; F *= 1-al; F += F1*(1-b*(1-np.array((.74, .84, .98), f32)))+(rim*1.3)[..., None]*np.array((.10, .46, 1.), f32); E *= 1-al
+    y0 = O.vur(t, tTRU-.05, .24, .10, .08); y1 = O.vur(t, tYAN-.03, .20, .12, .10); y2 = float(sg(t, tYS-.05, tYS+.3)); L = [(tBU-1, (-104, 1186), (106, 1182)), (tTRU, (-128, 1150), (130, 1144)), (tYAN-.17, (-142, 1074), (143, 1070)), (tYAN-.01, (-112, 1006), (112, 1000)), (tYS-.03, (-141, 1080), (142, 1076)), (tYS+.12, (-104, 1184), (106, 1180))]; g_ = .15 if t < tYAN+.6 else -.13; s1, s2 = pozlar(t-g_, L, .16)[0], pozlar(t, L, .16)[1]; dz, dz2 = [-1+2*float(sg(v, tYAN-.19, tYAN-.09)*(1-sg(v, tYS-.03, tYS+.05))) for v in (t-g_, t)]      # iki kol aynı anda yatay durmasın (haç gibi okunmasın)
+    F1, al = katman(lambda Q: kas(Q, kam, t, 752, yon=1, bakis=(.0, -.12) if t < tYAN else (.05, -.25), kirp=O.zarf(t, tYS+.02, .05, .03, .08), agiz=max(ag*1.1, .10), sol=(752+s1[0], s1[1]), sag=(752+s2[0], s2[1]), el='avuc', dirsek=(dz, -dz2), yat=.02*math.sin(t*2.2), bas_rot=-.06*y1*(1-y2)+.02*gur(t, 7, .8), kas=1.7, golge=0.)); d = cv2.GaussianBlur(al[..., 0], (0, 0), 7*S); rim = np.clip(al[..., 0]-d, 0, 1)*al[..., 0]*b; F = K[0]; F *= 1-al; F += F1*(1-b*(1-np.array((.74, .84, .98), f32)))+(rim*1.3)[..., None]*np.array((.10, .46, 1.), f32); E *= 1-al
     if b > .001:
         r = np.random.default_rng(6)
         for i in range(40): a, bb, c, d_ = r.random(4); v = (t*(.35+.5*c)+a) % 1; isik_noktasi(F, 1920*(bb+.03*math.sin(t*3+i)), 1120-1200*v, 1.4+2.6*d_, .7*b*math.sin(math.pi*v), (.12, .50, 1.))

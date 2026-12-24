@@ -81,7 +81,7 @@ def at_grubu(K, kam, t, bakis=(.55, .15), kirp=0., teker=True, ip=True, on=True,
     if ip: ilmek(K, gk, ey, t, False)
     mizrak(K, gk, ey, ra); KO.at(K, gk, mil[0], mil[1], rot=ra, t=t, ac=0., bakis=bakis, kirp=kirp, bas=.05*sok(t-.06)+.012*math.sin(t*1.3), golge=0.)
     if ip: ilmek(K, gk, ey, t, True)
-    budak_goz(K, gk, ey, a=0.)
+    budak_goz(K, gk, ey, a=0., delik=0.)
     if teker:
         p = T(-ON, -R_); teker_koy(K, kam, p[0], p[1], don)
         if on: teker_koy(K, kam, Xh+ON, -R_-u, don)
@@ -152,7 +152,7 @@ def kisi2(K, kam, t, ad, x, y, sc, yon, bakis, ag, kirp=0., egil=0., bas_rot=0.,
     p = parca(ad); th = O.hash_(ad); s_ = -1 if ayna else 1; P, Q = O.omurga(p, t, egil*s_, 0., 1., th); y = y-zip_; koy(K, p, x, y, kam, sc=sc, ayna=ayna, kukla=(P, Q), ton=ton, bul=bul, golge=.12, gx=2, gy=4, gb=4); b = parca(ad+'_bas'); hx, hy, ha = O.tasi(P, Q, *b.mil); IN.bas_koy(K, kam, t, ad+'_bas', x+(hx-p.mil[0])*sc*s_, y+(hy-p.mil[1])*sc, sc, yon, ha*s_+bas_rot, bakis, kirp, ag, None, ton, bul, .15)
 def yavrular(K, kam, t, L, Lp, kim=None):
     """üç büyükçe çocuk ipe tutunmuş yürür. Lp: ipin el noktaları"""
-    d = donuk(t); temas(K, kam, [(q['x']+PX(t), q['y'], 26, 6, .7) for q in L])
+    d = donuk(t); L = [dict(q, y=(lambda x: 8+(q['y']-8)*float(sg(x, 200, 256))-zemin_y(x))(q['x']+PX(t-.03*j))) for j, q in enumerate(L)]; temas(K, kam, [(q['x']+PX(t), q['y'], 26, 6, .7) for q in L])      # sövenin ardından geçer, içeride öne çıkar
     for j, q in enumerate(L):
         x = q['x']+PX(t-.03*j); g = ses_(t, j+1); yo, bk = bakan(t, f'y{j}', x, -160); hx, hx2 = x-29, x+29; iy = lambda v: ip_y(t, v, Lp); yuk = max(0., -iy(x)-205*q['sc'])*0; h = abs(math.sin(t*7.2+j*2.1))*(2.6 if abs(PX(t+.05)-PX(t-.05)) > 1.2 or g*(1-d) > .3 else 0.)
         e1 = ('tut', (hx, max(iy(hx), q['y']-h-206*q['sc'])), -1); e2 = ('tut', (hx2, max(iy(hx2), q['y']-h-206*q['sc'])), 1); CO.cocuk(K, kam, t, x, q['y'], q['sc'], tip=q['tip'], ziplama=h, sol=e1, sag=e2, sol_ard=True, sag_ard=True, bas_yon=yo, bakis=bk, agiz=agiz(t, j+1, j+3), gul=.0, kas=.5-1.1*(yo < 0), kirp=O.kirpma(t, j+9) if d < .5 else 0., bas_rot=.05*math.sin(t*3.1+j)*(1-d), egil=.04*math.sin(t*3.6+j)*(1-d)-.05*cek_(t), govde='sI_c_govde2' if math.sin(t*14+j*2) > 0 and h > .5 else 'sI_c_govde', golge=.12, nefes=1-.9*d)
