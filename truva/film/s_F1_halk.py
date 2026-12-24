@@ -45,10 +45,11 @@ def kollar(K, kam, t, g):
         ek = lambda e, w: w+(w-e)/max(1e-6, np.hypot(*(w-e)))*52; P0 = np.array([(0, 0), W0, D0, (D0+O0)/2, O0, ek(D0, np.zeros(2)), D0*.72])/SC; P1 = np.array([h, h+(E1-h)*(np.hypot(*W0)/l1), E1, (E1+s1)/2, s1, ek(E1, h), h+(E1-h)*.72])/SC; Z_.append((p, G, (P0, P1), min(1., k*5)))
     if Z_: D.katman(K, lambda Q, ek: [koy(Q, p, *G, kam, sc=SC, kukla=kk, a=a, **ek) for p, G, kk, a in Z_], g*1.06, .62, .62)
     return K
+def uzama(t): x = g_(t, tCIK, .92); return 1-(1-x)**1.55 if x < 1 else 1.      # ipliğin görünen payı: hızlı çıkar (dudakta damla gibi asılı kalmasın), yavaşlayarak uzanır
 def ip_noktalari(t, m, gergin, gemide=0., yy_=None):
     """altın iplik (dünya): m dudak; gergin 0..1: sarkık yoldan düz çizgiye; gemide 0..1: eller bırakır, iplik ufka uzanır (yy_: x -> y)"""
     s = lambda i, a=1.: a*(20*math.sin(t*2.5+i*1.1)+9*math.sin(t*4.1+i*2.3)); H_ = []
     for ad in ('cocuk', 'kulah', 'sakal'): hx, hy, k, _ = tut(t, ad); b = float(sg(k, .70, .98)); G = TR[ad]['G']; f = (G[0]+s(len(H_)+7, .5), G[1]-26+s(len(H_)+3)); H_.append((f[0]*(1-b)+hx*b, f[1]*(1-b)+hy*b))
-    h0, h2 = H_[0], H_[2]; yol = [(m[0]-60, m[1]+36), (m[0]-26, 868+s(1, .5)), (680, 952+s(2)), (930, 872+s(3)), (1105, 768+s(4))]; n = len(yol); du = [(m[0]+(h0[0]-m[0])*(i+1)/(n+1), m[1]+(h0[1]-m[1])*(i+1)/(n+1)) for i in range(n)]; kuy = [(h2[0]+92, h2[1]+58+s(5)), (h2[0]+128+s(6), h2[1]+225)]; Q = [m]+[(a[0]*(1-gergin)+b[0]*gergin, a[1]*(1-gergin)+b[1]*gergin) for a, b in zip(yol, du)]+H_+kuy
+    h0, h2 = H_[0], H_[2]; yol = [(m[0]-118, m[1]-34+s(0, .4)), (m[0]-112, 836+s(1, .5)), (680, 952+s(2)), (930, 872+s(3)), (1105, 768+s(4))]; n = len(yol); du = [(m[0]+(h0[0]-m[0])*(i+1)/(n+1), m[1]+(h0[1]-m[1])*(i+1)/(n+1)) for i in range(n)]; kuy = [(h2[0]+92, h2[1]+58+s(5)), (h2[0]+128+s(6), h2[1]+225)]; Q = [m]+[(a[0]*(1-gergin)+b[0]*gergin, a[1]*(1-gergin)+b[1]*gergin) for a, b in zip(yol, du)]+H_+kuy
     if gemide > 0: X_ = np.linspace(m[0], 2790, len(Q)); Y1 = yy_(X_); Y1 = Y1+(m[1]-Y1[0])*np.exp(-(X_-m[0])/170); Q = [(x*(1-gemide)+a*gemide, y*(1-gemide)+b*gemide) for (x, y), a, b in zip(Q, X_, Y1)]
     return Q
