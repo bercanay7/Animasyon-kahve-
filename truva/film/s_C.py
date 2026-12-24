@@ -105,7 +105,7 @@ def bekci_koy(K, kam, x, y, sc, t, egil=0., bas=0., bakis=(-.6, .6), kirp=0., ki
     for i, kp in enumerate((kirp, kirp if kirp2 is None else kirp2)): gozler(K, 'k_truvali_7', kam, bakis, kp, x, y, sc, rot, kukla=kk, hangi=i)
     return kk
 def kam_sur(t):
-    y = [(tSUR-.24, (560, 560, 1.6)), (tSUR+.10, (1130, 612, 1.10), cik), (tKUS+.05, (1160, 610, 1.13), io), (tSAB+.10, (1250, 600, 1.16), io), (tUYA+.05, (1430, 592, 1.42), io), (tBAK-.04, (1420, 590, 1.47), io), (tBAK+.26, (300, 640, 1.15), gir)]
+    y = [(tSUR-.07, (240, 575, 1.75)), (tSUR+.24, (1130, 612, 1.10), cik), (tKUS+.05, (1160, 610, 1.13), io), (tSAB+.10, (1250, 600, 1.16), io), (tUYA+.05, (1430, 592, 1.42), io), (tBAK-.04, (1420, 590, 1.47), io), (tBAK+.26, (300, 640, 1.15), gir)]
     x, y_, z = yol(t, y); a, b = el(t, 2.4, 4); s = O.sars(t, [(c, 5.+(6. if i in (4, 9) else 0)) for i, c in enumerate(CEN)]); return x+(a+s[0])/z, y_+(b+s[1])/z, z
 def sur(t):
     k = kam_sur(t); n = O.adim(t, CEN); K = sur_ciz(k, n); X, Y, z = k; f = (n-1+min(1., (t-CEN[n-1])/.09))/9 if n else 0.; f = kis(f)
@@ -340,6 +340,7 @@ def kare(t, don=None):
     elif t < A('C05')-.02: F = dev(t)
     elif t < t6: F = tartisma(t)
     else: F = yarik(t)
+    if t6 <= t < t6+.22: u = float(sg(t, t6-.02, t6+.22)); F = tartisma(t)*(1-u)+F*u      # altın öneri ve öndeki adam kapanırken erir (tek karede yok olmasın)
     w = .05
     if abs(t-tDAL) < w: u = float(sg(t, tDAL-w, tDAL+w)); F = dalis(t)*(1-u)+deniz(t)*u
     return bitir(F, int(t*30), ken=1.-.15*float(sg(t, tKAC, T1-.1)))

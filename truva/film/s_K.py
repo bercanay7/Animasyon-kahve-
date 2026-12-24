@@ -24,7 +24,7 @@ def sehir(t, don):
     k = kam_sehir(t); X, Y, z = k; y = yanma(t, A('K01@o')-.02, A('K01@uyudu')-.12, .16, 1.9)
     ac = [float(sg(t, T0+.02+.42*_r[i], T0+.16+.42*_r[i])) for i in range(len(PEN))]; y = [a*b for a, b in zip(y, ac)]; K = zemin(k, y); isk = kf(t, [(T0, .02), (A('K01')-.05, .06), (A('K01@gece'), .62), (A('K01@yıldır'), .84), (A('K01@uyudu')+.3, .80), (tDON, .90)])
     L = []; u = None
-    if Y > 500:
+    if Y+540/z > 600:                                  # at kadraja alttan girer (merkeze bakınca tek karede beliriyordu)
         uy = (0., 0.) if don is not None else (-.95, -.25); kp = max(0., 1-abs(don-.55)/.09) if don is not None else 0.
         if t < tDON+.7: genc(K, k, SX, SY, SG, bakis=uy, kirp=kp, ton=(.62, .52, .50), maske=surlu(k))
         koy(K, 'g_at_kapali', kam=k, golge=.45); bx, eg, bs, kr, al, ad = bekci_yeri(t); u = bekci(K, k, t, bx, 1262+3*math.sin(ad*6.28), egil=eg, bas=bs, kirp=kr, adim=ad); fl = 1+.10*gur(t, 5, 6.); L = [(u[0], u[1]-14, 118, .95*al*fl), (u[0]+10, u[1]+120, 90, .30*al*fl)]
@@ -107,13 +107,19 @@ def parilti(t):
     v = 0.
     for t0, g, kl, sn in ((tATE, 1., .12, .34), (tISA+.02, 1.1, .12, .30), (tVER+.02, 1.25, .62, .50)): v = max(v, g*O.zarf(t, t0, .10, kl, sn))      # sonuncusu uzun: ışığı atın böğründe görürüz
     return max(v, .42*float(sg(t, tATE, tATE+.1)))*(1+.12*gur(t, 3, 7.))
+def tirnak(K, k):
+    """Kassandra'nın tırnak izi (s_J J03): kapağın yanından sağrıya giden dört çizgi; son işaretin ışığı tam üstüne düşer"""
+    X, Y, z = k; n = np.linspace(0, 1, 46)
+    for i, (x0, x1, y) in enumerate(((583, 646, 862), (585, 655, 871.5), (584, 652, 881), (587, 637, 890))):
+        P = np.stack([x0+(x1-x0)*n, y-5*n+1.1*np.sin(n*9+i*1.7)+.5*np.sin(n*23+i)], 1); q = (P-(X, Y))*z*S+(W/2, H/2); w = (1.75+.35*np.sin(n*15+i*2))*z*S
+        cizgi(K[0], q+(.6*z*S, .8*z*S), w*.8, (1., .97, .95), .55, uc=(.2, .6)); cizgi(K[0], q, w, (.085, .06, .075), 1., uc=(.25, .85))
 def gemi(t):
     k = kam_gemi(t); X, Y, z = k; p = parilti(t) if t > tATE else 0.; K = zemin(k); F, E = K; GX, GY, sc = GEM; GY = GY+1.2*math.sin(t*1.5); rt = .010*math.sin(t*1.1); fx, fy = GX+171*sc, GY-211*sc-3; ay.yol(K, k, t, x=0, kay=985, y=((1, 2, 1, 1), (690, 1118, 26, 60)), n=(1, 46), a=.8*(1-.5*p)); kiy = X+960/z > 900
     if kiy:
         su = F.copy(); koy(K, 'g_gemi', GX, GY, k, sc, rot=rt); wx, wy = (xx-W/2)/(z*S)+X, (yy-H/2)/(z*S)+Y; ks = GY-6.5+1.3*np.sin(wx*.21+t*2.1)+.7*np.sin(wx*.47-t*1.6); m = np.clip((wy-ks)*z*S*.7+.5, 0, 1)*ay.maske(k); go = np.exp(-np.clip(wy-ks, 0, None)/34)*(1-sg(np.abs(wx-GX+4), 104, 142))*.62; F[:] = F*(1-m[..., None])+su*m[..., None]*(1-go)[..., None]
         for j in range(5): P = np.stack([np.linspace(GX-122+j*9, GX+122-j*16, 40), GY-6+j*3.4+1.3*np.sin(np.linspace(GX-122, GX+122, 40)*.21+t*2.1+j*.5)], 1); cizgi(F, (P-(X, Y))*z*S+(W/2, H/2), .8*z*S*(1-.12*j), (.80, .74, .72), .5-.08*j, uc=(.1, .1))
         if p > 0: ay.yol(K, k, t*1.6, x=0, kay=fx-4, y=((1, 2, 1, 1), (GY+1, 1118, 10, 40)), n=(1, 54), a=min(1.6, 1.7*p), renk=(.13, .42, 1.), tohum=21); ates.hale(K, k, fx-4, GY+34, 26, .30*p, (.04, .16, .62)); ates.hale(K, k, fx-4, GY+86, 34, .22*p, (.04, .14, .55))
-    if X-960/z < 700: koy(K, 'g_at_kapali', kam=k, golge=.45); bekci(K, k, t, BEKX, 1262, egil=.105, bas=.23+.012*math.sin(t*2.1), kirp=1.)
+    if X-960/z < 700: koy(K, 'g_at_kapali', kam=k, golge=.45); tirnak(K, k); bekci(K, k, t, BEKX, 1262, egil=.105, bas=.23+.012*math.sin(t*2.1), kirp=1.)
     isik(F, k, [(fx, fy-10, 95, 1.35*p), (GX-10, GY-60, 130, .62*p), (655, 930, 200, .95*p*float(sg(t, tVER, tVER+.3)))], .44+.12*float(sg(t, t3-.05, t3+.5)))
     if p > 0 and kiy: alevli(K, k, fx, fy, t, 44*(.50+.62*p), 1., 0., .95*p)
     return K, k

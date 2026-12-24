@@ -180,12 +180,14 @@ def el_kare(t):
     if t < tIN+.42: x, y, sc, r, yen, kap = H_; dy = (el_hali(t+.5/30)[1]-el_hali(t-.5/30)[1]); el_koy(K, x, y, sc, r, yen, kap, t, golge=.35, bul=min(5., abs(dy)*.035)); K2 = [K[0], K[1]]; isikla(K2, t, .3, -.6, guc=.25, altin=.6, cam=0); K[0] = K2[0]
     return parla(K[0], .84, 16, .35)
 def kare(t, don=None):
-    if t < tCOZ-.06: F = yolbul(set_kare(t), _duz, t, 30, .5)
+    if t < tCOZ-.06: F = yolbul(set_kare(t), _duz(t), t, 30, .5)
     elif t < tG5b+.12: F = el_kare(t)
     elif t < tCEK0: F = altin_kare(t)
     elif t < tCEK1: F = cikis_kare(t); F = yolbul(F, cikis_kam, t, 30, .5)
-    else: F = set_kare(t, None, 1-float(sg(t, tG7+.02, tG7+.14))); F = yolbul(F, _duz, t, 30, .5)
+    else: F = set_kare(t, None, 1-float(sg(t, tG7+.02, tG7+.14))); F = yolbul(F, _duz(t), t, 30, .5)
     return bitir(F, int(t*30), ken=1.)
-def _duz(t):
-    """yolbul için: set kamerasının kral düzlemindeki (x,y,z) karşılığı"""
-    c = kam(t); return (c[0], c[1], F0/(900-c[2])) if t < tKR+.25 else (c[0], c[1], F0/max(1., -c[2]))      # açılışta at düzlemi, sonra portre düzlemi
+def _duz(t0):
+    """yolbul için: set kamerasının (x,y,z) karşılığı. Düzlem karenin ortasına (t0) göre bir kez seçilir; yoksa düzlem değişirken tek kare zum bulanığına gömülüyordu"""
+    ilk = t0 < tKR+.25
+    def f(t): c = kam(t); return (c[0], c[1], F0/(900-c[2]) if ilk else F0/max(1., -c[2]))      # açılışta at düzlemi, sonra portre düzlemi
+    return f

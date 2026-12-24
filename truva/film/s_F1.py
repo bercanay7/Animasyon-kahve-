@@ -185,7 +185,8 @@ def tap_kam(kam): return 6860+(kam[0]-CUR[0])/Q8, 340+(kam[1]-CUR[1])/Q8, kam[2]
 # ---------- F05
 tT1 = max(tSOR+.62, min(tGEL-.10, tSOR+.85)); tC0 = tT1+.30
 def kam_t(t): x, y, z = yol(t, [(tK1, (6860, 340, 1.)), (tSOR, (6860, 352, 1.08), io), (tT1, (6860, 380, 1.17), io), (tC0+.02, (6850, 566, 6.5), gir)]); a, b = el(t, 1.4, 5); return x+a/z, y+b/z, z
-def tapi(K, kam, t, u): M.tapinak(K, kam, t, u, .30*float(sg(t, tK1-.2, tK1+.3))+.85*O.vur(t, tSOR+.04, .30, .2, .25)+.8*float(sg(t, tT1, tC0)))
+tap_u = lambda t: g_(t, tK0+.12, tK1-tK0+.42)          # çizilme tK1'deki kamera devrinde kesilmez; kubbe "Apollon'a" derken kapanır
+def tapi(K, kam, t, u): M.tapinak(K, kam, t, u, .30*float(sg(t, tK1+.12, tK1+.55))+.85*O.vur(t, tSOR+.04, .30, .2, .25)+.8*float(sg(t, tT1, tC0)))
 def kiz_(K, kam, t):
     m = KAM['kiz'][:2]; u = g_(t, tC0-.12, 1.45); us = lambda a, b: kis((u-a)/(b-a)); r = .25+.95*O.vur(t, tRUZ, .5, 0, .1); dok = g_(t, tKUR2+.16, max(1.1, tDON-tKUR2+.05)); g = r+1.4*dok; o, s, d = resim('m_kiz_ortu'), resim('m_kiz_sac'), resim('m_kiz_duman'); ne = 2.2*math.sin(t*.9); D = lambda ad, uu_, z, **k: ciz(K, ad, kam, uu_, merkez=m, **k) if z <= 0 else dagit(K, ad, kam, z, (1500, -150), merkez=m, burgu=1.5, tane=52000, omur=.62, parlak=1+(.45 if ad == 'm_kiz' else .1)*kis(z*2.5))
     git_ = float(sg(t, tKUR2+.55, tDON+.25)); q = resim('m_kiz_gemi'); ciz(K, 'm_kiz_gemi', kam, us(.45, .95), merkez=m, derin=.86, x=q.mil[0]-150+1150*git_**2, y=q.mil[1]-34, sc=1.25, bukum=dalgali(t, 2.2, 210, 1.), parlak=.86+.3*git_, rot=.03*math.sin(t*2)*git_)
@@ -281,14 +282,16 @@ def bol_a(t):
                 if k > .02: yumruk(K, kam, YUM[j][0], x, y, YUM[j][4], ln, YUM[j][3])
     if tG0 < t < tGE: agizdan(K, kam, t)
     if tEVE-.2 < t < tKAL+.9: seyirci(K, kam, t)
-    if t > tK0-.1: tapi(K, tap_kam(kam), t, g_(t, tK0+.12, tK1-tK0+.05))
+    if t > tK0-.1: tapi(K, tap_kam(kam), t, tap_u(t))
     F = yolbul(isit(K, t), kam_, t, 30, .5); w = kis((t-tISR)/.16); return hareket(F, 90*math.sin(math.pi*w), 0, 1., .5) if 0 < w < 1 else F
 def tas(F, g, cx=0., cy=.04):
     """kapının ışığı kareyi doldurur: ortadan kenara yayılan sıcak beyaz"""
     if g <= 0: return F
     r = np.sqrt(((uu-cx)*1.15)**2+((vv-cy)*.85)**2); m = np.clip((g*2.1-r*1.05)/.75, 0, 1); m = (m*m*(3-2*m))[..., None]; return F*(1-m)+m*(np.array((.60, .86, 1.04), f32)+(np.exp(-(r/.55)**2)*.45*g)[..., None]*np.array((.9, .5, .2), f32))
 def bol_b(t):
-    kam = kam_t(t); K = zemin(kam, t); tapi(K, kam, t, 1.); F = yolbul(isit(K, t, 0, -.2), kam_t, t, 30, .5); return tas(F, g_(t, tC0-.26, .26))
+    kam = kam_t(t); K = zemin(kam, t); s = float(sg(t, tK1, tK1+.40))
+    if s < 1: K0 = zemin(kam_(t), t); K[0][:] = K0[0]*(1-s)+K[0]*s; K[1][:] = K0[1]*(1-s)+K[1]*s      # dalganın gözündeki gökten tapınağın göğüne yumuşak geçiş
+    tapi(K, kam, t, tap_u(t)); F = yolbul(isit(K, t, -.2*(1-s), -.6+.4*s), kam_t, t, 30, .5); return tas(F, g_(t, tC0-.26, .26))
 def top(F, kam, t):
     """yüzsüz güneş: kapıdan taşan ışık toplanır, sunağın kabına konar, dumanı tutuşturur"""
     v = g_(t, tC0, .55)

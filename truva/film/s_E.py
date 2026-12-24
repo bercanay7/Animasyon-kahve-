@@ -136,7 +136,7 @@ def taklitci(K, k0, t, ton):
     u = cik((t-(tALA-.32))/.42); d = gir(kis((t-(tBIR+.02))/.26)); sek = math.exp(-8*(t-tBIR-.28))*math.sin(22*(t-tBIR-.28)) if t > tBIR+.28 else 0.; kac = float(sg(t, tTOP, tDEN)); w = math.sin(2*math.pi*2.1*t)*(1-kac)*float(sg(t, tALA, tALA+.2)); X = -286-560*(1-u)-170*kac; k = kd(k0, -70); dY = -abs(math.sin((t-tALA)*10))*26*(1-u)+205*d-9*sek
     yy0 = (0-k[1])*k[2]*S+H/2+30*k[2]*S; m = np.clip((yy0+4*S*np.sin(xx/S/27)-yy)/max(1., 1.6*S)+.5, 0, 1).astype(f32) if dY > 6 else None; p = parca('l_kisi_13'); koy(K, p, X, dY+70, k, sc=.76, rot=-.05-.05*w, ton=u3(ton), maske=m, golge=.35); c, s = math.cos(-.05-.05*w), math.sin(-.05-.05*w); n = parca('l_kisi_13_bas').mil; dx, dy = (n[0]-p.mil[0])*.76, (n[1]-p.mil[1])*.76; koy(K, 'l_kisi_13_bas', X+dx*c-dy*s-8, dY+70+dx*s+dy*c+12, k, sc=.76, rot=-.30-.10*w, ton=u3(ton))
 def cocuk(K, k0, t, ton, bton):
-    if not tBIR-.1 < t < tE4+.2: return
+    if t < tBIR-.1: return                              # yer değiştirmeye kadar halkada kalır (tek karede kaybolmasın)
     u = cik((t-(tBIR-.05))/.4); f, h = ifade('c1', t, .3); s = float(sg(t, SUSMA['c1']-.15, SUSMA['c1']+.1)); hop = abs(math.sin(math.pi*2.3*(t-tBIR)))*62*(1-s); kisi(K, k0, 'c1', 158+520*(1-u)+24*s, -110, t, dY=-hop+30, rot=.05*math.sin(t*14)*(1-s), bas=-.05, f=f, hedef=(-40, -560), ton=ton, bton=bton, golge=.3, ayna=True)
 def onde(K, k0, t):                                        # en önde bizim yanımızdaki başlar: iri, bulanık, koyu
     g = float(sg(t, tUSU-.15, tUSU+.25)*(1-sg(t, tE2-.1, tE2+.15)))
@@ -206,7 +206,7 @@ def kral(K, k0, t, ton):
 def serit_(K, k, t):                                       # üst kenarda ad şeridinin yalnız alt ucu: herkes okur, biz okuyamayız
     u = O.vur(t, tSOY-.10, .30, 0, .18)*(1-float(sg(t, tDUS-.02, tDUS+.16))); koy(K, 'l_serit_svnon', (1290-960)/k[2]+k[0], (-190+154*u-540)/k[2]+k[1], k, sc=1.05*2.4/k[2], rot=.545+.012*math.sin(t*3), golge=.4)
 def kare(t, don=None):
-    k = kam_(t); kb = kam_b(t); kar_, yk = karanlik(t), yer_karasi(t); son = float(sg(t, tDON+.02, tSON-.14)); K = zemin(t, k, kb); F, E = K; gt = 1-.90*max(kar_, .75*yk); bt = 1+.06*kar_      # gövde ve baş ışığı
+    k = kam_(t); kb = kam_b(t); kar_, yk = karanlik(t), yer_karasi(t); son = float(sg(t, tDON+.02, tSON-.14)); K = zemin(t, k, kb); F, E = K; gt = 1-.90*max(kar_, .75*yk); bt = (1+.06*kar_)*(1-.94*math.exp(-((t-sum(tGEC)/2)/.105)**2))      # gövde ve baş ışığı; yer değiştirirken yüzlerin ışığı bir an söner
     if t > tHER-.25: atciz(K, k, t, 1-kar_)
     if t < tHER+.1:                                                         # E01: çamur, çoban, genç adam
         koy(K, 'sE_golcuk_a', -70, 20, k); el_ = coban(K, k, t); don_ = sinon(K, k, t, don, camur=float(sg(t, tDUSUS-.01, tDUSUS+.10))); halat(K, k, t, el_, don_(1272, 2264)); koy(K, 'sE_golcuk_o', -70, 20, k, a=float(sg(t, tDUSUS-.12, tDUSUS))); sicrat(K, k, t); camda(F, t)
