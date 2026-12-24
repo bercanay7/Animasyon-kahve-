@@ -8,3 +8,5 @@
 
 ## Kararlar
 - 24 Aralık: konu seçildi (kullanıcı). Bu aşamada kredi yok.
+- 24 Aralık: araştırma bitti, 85 iddianın 76'sı doğrulandı, kalanlar düzeltildi (`KAYNAK_DOSYASI.md`). Yeni omurga: Thor gelinliği önce Freyja'ya giydirmek istiyor (kıta 12), aynı keten kendisine dönüyor.
+- Görsel dünya önerisi: dokuma düğün örtüsü, içinde tek gerçek metal takılar ve çekiç. Kullanıcıya soruldu.
