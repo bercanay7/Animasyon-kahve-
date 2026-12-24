@@ -51,12 +51,13 @@ def kare(t, don=None):
     else:
         K = mine(k); F, E = K; ac = float(sg(t, T0-.15, T0+.95)); lx = kf(t, [(T0-.3, -1.2), (T0+.7, -.1), (tSY, .5), (tSY+.01, .1), (tI, -.2), (tT, .2), (tT+.3, -.5), (tP, .5), (tP+.4, -.4), (tS, -.1), (tS+.9, -.6)]); ly = kf(t, [(T0-.2, -.9), (T0+.8, -.45), (tS, -.35)])
         if t < tSY: los = np.exp(-(((uu-lx)*1.0)**2+((vv-ly)*.9)**2)/kf(t, [(T0-.3, .22), (T0+.9, 2.2)])); F *= ((kf(t, [(T0-.2, .0), (T0+.7, .55), (tSY-.3, .72), (tSY, .10)])+los*kf(t, [(T0-.25, 0.), (T0+.35, .95), (T0+1., .45), (tSY-.12, .3), (tSY, .0)])))[..., None]
-        isikla(K, t, lx, ly, guc=.25+1.15*ac if t < tSY else 1.35, altin=1.25 if t < tSY else .85, cam=.9 if t < tSY else .5)
+        sehir = float(sg(t, tT-.34, tT-.06)*(1-sg(t, tP-.10, tP+.10)))      # TROIA yakın planında yaldız taşar, tuğla çizgisi kaybolurdu: orada ışık kısılır
+        isikla(K, t, lx, ly, guc=.25+1.15*ac if t < tSY else 1.35, altin=1.25 if t < tSY else .85*(1-.62*sehir), cam=.9 if t < tSY else .5)
     F = K[0]
     if t < tSY:                                          # gözbebeğindeki parıltı çerçevenin yaldızına dönüşür; huzmede toz
         p = kis((t-T0)/.55); isik_noktasi(F, 690+60*io(p), 385-250*io(p), 26-14*p, 1.1*(1-p)**.7, (.92, .97, 1.)) if p < 1 else None
         for i, (u, v, h, r_, f) in enumerate(tozlar()): x = (u+.012*math.sin(t*(.2+h*.3)+i)+t*.004*(h-.5)) % 1; y_ = (v-t*.006*(.4+f)) % 1; d = math.exp(-((x*2-1-lx)**2+(y_*2-1-ly)**2)/.8)*(.25+.75*abs(math.sin(t*(.5+f)+i))); isik_noktasi(F, x*1920, y_*1080, 1.1+1.5*r_, .16*d*ac, (.8, .92, 1.))
-    F = parla(F, .84, 18, .34)
+    F = parla(F, .84, 18, .34*(1-.6*float(sg(t, tT-.34, tT-.06)*(1-sg(t, tP-.10, tP+.10)))))
     if tI-.2 < t < tT:                                   # üç isim: resim kararır, şeritler sırayla öne çıkar
         F *= 1-.72*float(sg(t, tI-.05, tI+.42))*(1-float(sg(t, tT-.30, tT-.06))); c = 1-float(sg(t, tT-.30, tT-.10))
         for ad, t0, s, kay, o in (('TRO', tU1, 2.05, (0, 34), 0.), ('PRI', tU2, 2.05, (24, -34), 0.), ('SVN', tU3, 1.85, (72, -64), .92)): b = sec(t, t0); F = buyuk_serit(F, k, ad, 1+(s-1)*b, min(1., b*1.6)*c, (kay[0]*b, kay[1]*b), o, t)

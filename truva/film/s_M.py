@@ -144,7 +144,7 @@ def kare(t, don=None):
     k = kam_(t); x, y, z = k; K = L().ciz(k); F, E = K
     b = O.gec(t, [(T0, at_goz.SAG), (tHAL[0]+.10, (.75, 1.)), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = O.zarf(t, tSen-.22, .07, .02, .10)*.85
     at(K, k, bakis=b, kirp=kp, ac=kapak_ac(t), gozler=0., t=t); mizrak(K, k)
-    if t > tKAP: a = tKAP+.70; delik_goz(K, k, [(1915, 3108, 24, .12, 29), (1925, 3052, 15, .10, 17)], bakis=(-.06, .08), kirp=[O.kirpma(t, 3, 2.6), O.kirpma(t, 5, 3.1)], a=[float(sg(t, a, a+.16)*(1-sg(t, tN-.42, tN-.28)))]*2, ac=kapak_ac(t))
+    if t > tKAP: a = tKAP+.70; delik_goz(K, k, [(1915, 3108, 24, .12, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, 3, 2.6)], a=[float(sg(t, a, a+.16)*(1-sg(t, tN-.42, tN-.28)))], ac=kapak_ac(t))      # tek çift: üçgen aralığın tepesinde ikinci çiftin yalnız bir gözü görünüyor, "üçgen içinde göz" okunuyordu
     isikla(K, t, .5*math.sin(t*.7), -.5, guc=.95, altin=.55, cam=.55)
     if t < tBu: centikler(F, k, t)
     F = parla(F, .86, 14, .30); F = yolbul(F, kam_, t, 30, .5)
