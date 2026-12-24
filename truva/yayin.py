@@ -1,39 +1,57 @@
 """zaman.json ve senaryo.json'dan yayin.md ve truva.tr.srt üretir. python3 yayin.py"""
-import json, os, re
+import json, os, re, sys
 K = os.path.dirname(os.path.abspath(__file__)); Z = json.load(open(f'{K}/zaman.json')); S = {q['id']: q for q in json.load(open(f'{K}/senaryo.json'))}; D = Z['DURMA']
-vid = lambda t: t+sum(s for d, s in D if d < t-1e-6)
+sys.path.insert(0, f'{K}/film'); from uzat import EK, DON, SURE, ekle, video as _v0      # donmaların eki tek yerde: film/uzat.py
+vid = lambda t: ekle(_v0(t))
 sa = lambda t: f'{int(t//60)}:{int(t%60):02d}'
 BOL = [('A', 'Duydun mu?'), ('B', 'Üç isim'), ('C', 'Kumsaldaki at'), ('D', 'Rahip Laokoon'), ('E', 'Çobanların getirdiği adam'), ('F', 'Dönüşün bedeli'), ('G', 'Kralın sorusu'), ('H', 'Karşı adadan gelenler'), ('I', 'Eşikte dört kez'), ('J', 'Kassandra'), ('K', 'Korkmadan uyudukları gece'), ('L', 'Üçüncü isim'), ('M', 'Dört kez daha'), ('N', 'Sonu')]
+DUZ = {'çekti, ve': 'çekti ve', 'geldiyse, onu': 'geldiyse onu'}      # seslendirme metnindeki nefes virgülleri altyazıda yazım kuralına uyar
+def duz(x):
+    for a, b in DUZ.items(): x = x.replace(a, b)
+    return x
+def ikiye(x):
+    """42 harften uzunsa ortasına en yakın boşluktan iki satıra böler"""
+    if len(x) <= 42 or '\n' in x: return x
+    k = min((abs(q.start()-len(x)/2), q.start()) for q in re.finditer(' ', x))[1]; return x[:k]+'\n'+x[k+1:]
 def srt():
+    """satır: [başlangıç, bitiş, yazı]. Köşeli parantez yalnız ses ve konuşan adı içindir; geri sarılan sözler tırnakta. Donmada yazı da donar, [demir sesi] görüntü akınca gelir"""
     L = []; AD = dict(L='[Laokoon] ', P='[Priamos] ', K='[Kassandra] ', A='')
     for i, c in Z['C'].items():
         m = S[i]['metin'].split(); w = c['w']; assert len(m) == len(w), i; P = []; b = 0
         for j, q in enumerate(m):
             u = len(' '.join(m[b:j+1])); son = j == len(m)-1; kal = len(' '.join(m[j+1:]))
             if son or (q[-1] in '.?!…' and u > 14) or (q[-1] in ',:' and u > 34 and kal > 12) or (u > 62 and kal > 14): P.append((b, j)); b = j+1
-        for n, (a, e) in enumerate(P):
-            x = ' '.join(m[a:e+1]); x = (AD[S[i]['kim']] if n == 0 else '')+x
-            if len(x) > 42: o = len(x)/2; k = min((abs(q.start()-o), q.start()) for q in re.finditer(' ', x))[1]; x = x[:k]+'\n'+x[k+1:]
-            L.append([vid(w[a][1]), vid(w[e][2]), x])
+        ad = AD[S[i]['kim']]; X = [[vid(w[a][1]), vid(w[e][2]), ' '.join(m[a:e+1])] for a, e in P]
+        if ad and len(X) == 2 and max(len(X[0][2])+len(ad), len(X[1][2])) <= 46: X = [[X[0][0], X[1][1], X[0][2]+'\n'+X[1][2]]]      # aynı kişinin iki kısa sözü tek satırda: adı ikisinin de üstünde kalır
+        L += [[a, e, ikiye(ad+duz(x))] for a, e, x in X]
+    L.sort(key=lambda q: q[0]); kapali, kay = [], 0.
+    for d, s, e in DON:                                # donma: o sıradaki yazı ekranda kalır, demir sesi donma bitince yazılır
+        x = max((q for q in L if q[0] < d+kay), key=lambda q: q[0]); x[1] = max(x[1], d+kay+s+e); kay += e; kapali.append(d); x.append('donuk'); L.append([x[1]+.06, x[1]+1.4, '[demir sesi]'])
     G = []                                             # yakın demirler tek satırda toplanır (açılıştaki dört vuruş)
+    TEK = Z['TEKRAR']; atla = [_v0(r['demir']) for r in TEK.values()]
     for t in Z['DEMIR']:
+        if any(0 <= t-d < 1.2 for d in kapali) or any(abs(t-q) < .2 for q in atla): continue
         if G and t-G[-1][-1] < .7: G[-1].append(t)
         else: G.append([t])
-    for g in G: L.append([g[0]-.02, g[-1]+1.2, '[demir sesi]' if len(g) == 1 else '['+{2: 'iki', 3: 'üç', 4: 'dört'}.get(len(g), 'art arda')+' demir sesi]'])
-    ks = {'R1': '[Artık kimse ata bakmı…]', 'R2': '[Artık bizdensin.]', 'R3': '[Ya haklıysa…]', 'R4': '[Korkmadan…]'}      # geri sarmada yeniden duyulan sözler, donmanın kestiği yerde biter
-    for k_, r in Z['TEKRAR'].items(): L.append([vid(r['s']), vid(r['e']), ks[k_]])
-    ky = {'Y1': 'anlatıcı', 'Y2': 'genç adam', 'Y3': 'genç adam'}                    # itiraftaki iki eski kayıt: sesi açmadan izleyen de aynı cümleyi görsün
-    for k_, r in Z.get('KAYIT', {}).items(): i0 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[1]-r['a']) < .02][0]; i1 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[2]-r['b']) < .02][0]; L.append([vid(r['s']), vid(r['e']), f"[{sa(vid(r['a']))}, {ky[k_]}] "+' '.join(S[r['id']]['metin'].split()[i0:i1+1])])
-    L.sort(key=lambda q: q[0]); o = []
-    for i, (a, b, x) in enumerate(L):
-        n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(max(b+.25, a+1.0, a+len(x.replace(chr(10), ' '))/16.5), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
+    for g in G: L.append([ekle(g[0])-.02, ekle(g[-1])+1.2, '[demir sesi]' if len(g) == 1 else '['+{2: 'iki', 3: 'üç', 4: 'dört'}.get(len(g), 'art arda')+' demir sesi]'])
+    ks = {'R1': '“Artık kimse ata bakmı…”', 'R2': '“Artık bizdensin.”', 'R3': '“Ya haklıysa…”', 'R4': '“Korkmadan…”'}      # geri sarmada yeniden duyulan sözler, donmanın kestiği yerde biter
+    for k_, r in TEK.items(): L.append([vid(r['s']), vid(r['demir'])+1.0, ks[k_]+'\n[demir sesi]'])
+    ky = {'Y1': '[anlatıcı] ', 'Y2': '[genç adam] ', 'Y3': '[genç adam] …'}      # itiraftaki iki eski kayıt (saatleri görüntüde yazılı): sesi açmadan izleyen de aynı cümleyi görsün
+    for k_, r in Z.get('KAYIT', {}).items(): i0 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[1]-r['a']) < .02][0]; i1 = [j for j, w in enumerate(Z['C'][r['id']]['w']) if abs(w[2]-r['b']) < .02][0]; L.append([vid(r['s']), vid(r['e']), ky[k_]+' '.join(S[r['id']]['metin'].split()[i0:i1+1])])
+    L.sort(key=lambda q: q[0]); i = 0
+    while i < len(L)-1:                                # ardından hemen söz geliyorsa ses notu sözün üst satırına yazılır
+        if L[i][2] == '[demir sesi]' and L[i+1][0]-L[i][0] < .95 and '\n' not in L[i+1][2] and L[i+1][2][0] != '[': L[i+1][0] = L[i][0]; L[i+1][2] = '[demir sesi]\n'+L[i+1][2]; del L[i]
+        else: i += 1
+    o = []
+    for i, (a, b, x, *don) in enumerate(L):
+        n = L[i+1][0] if i+1 < len(L) else 1e9; b = min(b if don else max(b+.25, a+1.0, a+len(x.replace(chr(10), ' '))/16.5), n-.04); b = max(b, a+.45); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{x}\n')
     open(f'{K}/truva.tr.srt', 'w').write('\n'.join(o)); return len(o)
 def ts(t): t = max(0, t); h, m = int(t//3600), int(t % 3600//60); s = t % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s-int(s))*1000)) % 1000:03d}'
-open(f'{K}/timeline.js', 'w').write('window.CUES = '+json.dumps({i: dict(s=round(vid(c['s']), 3), e=round(vid(c['e']), 3)) for i, c in Z['C'].items()}, ensure_ascii=False)+';\n')
+if __name__ == '__main__': open(f'{K}/timeline.js', 'w').write('window.CUES = '+json.dumps({i: dict(s=round(vid(c['s']), 3), e=round(vid(c['e']), 3)) for i, c in Z['C'].items()}, ensure_ascii=False)+';\n')
 n = srt(); bol = '\n'.join(f"{'0:00' if h == 'A' else sa(vid(Z['SAHNE'][h]))} {a}" for h, a in BOL)
 open(f'{K}/yayin.md', 'w').write(f'''# Truva Atı: yayın paketi
 
-**Süre:** {sa(Z['VDUR'])} · **Altyazı:** `truva.tr.srt` ({n} satır)
+**Süre:** {sa(SURE)} · **Altyazı:** `truva.tr.srt` ({n} satır)
 
 ## Başlık
 - **Asıl:** Truva Atı'ndan Ses Geldi. Neden Durmadılar?

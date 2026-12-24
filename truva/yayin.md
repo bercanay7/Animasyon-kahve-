@@ -1,6 +1,6 @@
 # Truva Atı: yayın paketi
 
-**Süre:** 8:49 · **Altyazı:** `truva.tr.srt` (185 satır)
+**Süre:** 8:51 · **Altyazı:** `truva.tr.srt` (172 satır)
 
 ## Başlık
 - **Asıl:** Truva Atı'ndan Ses Geldi. Neden Durmadılar?
@@ -20,15 +20,15 @@ Bölümler
 0:34 Kumsaldaki at
 1:15 Rahip Laokoon
 1:43 Çobanların getirdiği adam
-2:15 Dönüşün bedeli
-3:31 Kralın sorusu
-4:14 Karşı adadan gelenler
-4:51 Eşikte dört kez
-5:29 Kassandra
-5:46 Korkmadan uyudukları gece
-6:18 Üçüncü isim
-7:07 Dört kez daha
-7:53 Sonu
+2:16 Dönüşün bedeli
+3:33 Kralın sorusu
+4:15 Karşı adadan gelenler
+4:53 Eşikte dört kez
+5:31 Kassandra
+5:48 Korkmadan uyudukları gece
+6:20 Üçüncü isim
+7:09 Dört kez daha
+7:55 Sonu
 
 Kaynaklar
 Vergilius, Aeneis, 2. kitap: 13-267, 403-406, 506-558
