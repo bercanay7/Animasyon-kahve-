@@ -304,3 +304,10 @@ Aynı film, aynı ses, aynı üslup; değişen yalnız açılış yöntemi ve ko
 | KB6 | **Gözleri kim oydu** (iki baskı): %56. Kanca sert, ama ardından gelen 1812 sayfası Almanca yazı: 3–9. saniye arasında düşüş. | izlemeye devam eden; 3–9. sn eğrisi | |
 | KB6v2 | **Gözleri kim oydu, yeni kurgu** (23 Aralık, yayından önce; KB6 eski sürüm içindi ve yayımlanmadı): %58. Almanca sayfa tek başına 4,3 saniyeye indi, anlatılan iş ekranda oluyor; 3–9. saniyede KB6'nın beklediği düşüş görülmez. | izlemeye devam eden; 3–9. sn eğrisi | |
 
+## Truva Atı (yazıldı 24 Aralık 2026, yayından önce; ayrıntı `analiz/2026-12-24-truva-kanca-tahmini.md`)
+Başlık "Truva Atı'ndan Ses Geldi. Neden Durmadılar?", kapak "DÖRT KEZ DUYDULAR", 8:52. Kullanıcı 0:23–0:27'deki Vergilius cümlesini kesmeyi görüştü, "böyle kalsın bakalım" dedi. Ölçüm 7. gün.
+| # | Tahmin | Nasıl sınanır | Tutmazsa |
+|---|---|---|---|
+| TR1 | 0:30'da kalan **%64** (aralık 57–71; ≥ %65 olasılığı ~%40, ≥ %70 ~%17). Kanal ortancası %63 | Studio kartı, 7. gün | 57'nin altı: açılışın kendisi; 71'in üstü: tanık anlatıcı ve sesle açılış bir daha denenir |
+| TR2 | En dik düşüş 0:20–0:34'te (Vergilius, Latince sayfa, üç isim). 0:20 → 0:30 kaybı **5–8 puan** (eski videolarda aynı aralık 3–10) | eğri, `elde_tutma.py` | ≤ 4 ise yedi kör denetmenin ortak itirazı haksızdı: boş üçüncü isim merakı taşımış demektir |
+| TR3 | Ortalama izleme 3:25 (3:00–4:00), TO %2 (1–3), görüntüleme 250–300 (150–450) | 7. gün tablosu | son videoların ortancasından geliyor; üstü ana sayfa dalgası |
