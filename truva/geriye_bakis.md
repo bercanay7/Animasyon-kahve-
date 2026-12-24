@@ -36,5 +36,7 @@
 - **Yakın plan için uzak planı büyütme** dersi açılışta da çıktı: "Truvalılar aptal mıydı?" sorusunun üç yüzü baskının dokuz kat büyütülmüşüydü ve kâğıt maske duruyordu; levhanın iki insanı ve boyalı kral portresiyle yirmi dakikada düzeldi (`film/s_A_soru.py`).
 - En iyi fikirlerin çoğu bu turda çıktı: resmin kaynağı olan 1502 sayfası (159r) araştırma klasöründe duruyordu, kimse onu sahne olarak görmemişti. **Kaynağın kendisi çoğu zaman en iyi sahnedir;** varlık toplarken sayfanın yazısına da bakılır.
 
+- **Birleştirmeden önce paketi işi yapmamış gözler okudu** (24 Aralık gecesi): videoda değil pakette hata çıktı. Bir altyazı öbeği bir saniye erken kapanıyordu (süre milisaniyeye değil saniyeye yuvarlanmıştı), açıklamadaki bir cümle kaynağa bakılmadan yazılmıştı ("gece resminde herkesin adı var"), sabit yorum sürprizi ele veriyordu. Teslimden önce `araclar/denetim/altyazi_boslugu.py` çalıştırılır; açıklamadaki her olgu cümlesi filmdekiler gibi kaynağında görülür.
+
 ## Yeniden üretim
 - Motor ve sahneler depoda (`film/`). Levha piramitleri ve kesikler depoda değil (toplam 9 GB); üretim komutları her `*_mine.py`, `*_yap.py` dosyasının başında. Kaynak görseller `VARLIKLAR.md`'de.
