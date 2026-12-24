@@ -131,7 +131,7 @@ def iskelet(t, x, y, sc):
 def somon(t, x, y, sc, rot=0., kil=0.):
     t.yer(x, y, sc, rot)
     if kil:
-        for r, w in ((KAH, 13), (KETEN, 0)): t.cizgi([(-110, 0), (90, 0)], r, 11+w); [t.cizgi([(q-10, -34+abs(q)*.1), (q, 0), (q-10, 34-abs(q)*.1)], r, 8+w) for q in range(-80, 70, 30)]
+        for r, w in (((KAH, 0),) if kil == 2 else ((KAH, 14), (KETEN, 3))): t.cizgi([(-110, 0), (90, 0)], r, 11+w); [t.cizgi([(q-10, -34+abs(q)*.1), (q, 0), (q-10, 34-abs(q)*.1)], r, 8+w) for q in range(-80, 70, 30)]
         t.dolu([(80, -38), (150, 0), (80, 38)], KETEN, KAH, 8); t.dolu([(-105, 0), (-165, -40), (-165, 40)], KETEN, KAH, 8); t.dolu([(98, -14), (112, -4), (98, 8), (86, -4)], KAH, None)
     else:
         t.dolu([(-100, 0), (-175, -56), (-150, 0), (-175, 56)], SOM, KAH, 8); p = [(-110, 0), (-40, -50), (60, -48), (145, 0), (60, 48), (-40, 50)]; t.dolu(p, SOM, KAH, 9); t.disli((-62, -34), (66, -34), KIR, 24, 26); t.cizgi([(-80, 14), (70, 14)], KREM, 9); t.dolu([(-14, -48), (30, -84), (44, -48)], KIR, KAH, 7); t.dolu([(84, -36), (145, 0), (84, 36)], KREM, KAH, 6); t.dolu([(98, -14), (112, -4), (98, 8), (86, -4)], KAH, None)

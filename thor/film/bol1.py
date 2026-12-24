@@ -16,7 +16,7 @@ def A2(t, a, b):
         for i, q in enumerate(T0):
             sx, sy = (-160, 700) if i % 2 == 0 else (2080, 700); u = sg(t, q, q+.36); v = sg(t, q+.44, q+.86); d = 1 if i % 2 == 0 else -1
             if 0 < u < 1: somon(T, sx+(960-sx)*u, sy+(590-sy)*u-330*math.sin(math.pi*u*.9), 1.35-.35*u, (-.5+1.2*u)*d+(0 if d > 0 else math.pi))
-            elif v > 0: xx = 230+i*208; somon(T, 960+(xx-960)*v, 600+(945-600+22*(i % 2))*v-250*math.sin(math.pi*v), .74, 6.28*v*d+.16*math.sin(i*2.), 1)
+            elif v > 0: xx = 230+i*208; somon(T, 960+(xx-960)*v, 600+(945-600+22*(i % 2))*v-250*math.sin(math.pi*v), .70, 6.28*v*d+.16*math.sin(i*2.), 2 if v > .97 else 1)
     A_, o, tc = yakin(.3+.2*math.sin(t*3), 0., 0., Y=520+kab, sc=.80, agiz=ag, kirp=float(abs(t-a-1.9) < .06), on=on); o[1][300:345, 400:560] *= (1-ag); return kumasa(A_, 2, o, met_=[tac(tc, kab*.5)], zoom=(1.03, 960, 540))
 def A3(t, a, b):
     u = ss(sg(t, a+.0, a+1.05)); k = S('A03', 'duvağı'); ac = .66*ss(sg(t, k+.15, S('A03', 'araladı', 1))); op = t > S('A03', 'onu'); M = don(300+130*u+(46*ss(sg(t, S('A03', 'onu'), b)) if op else 0), 660, 1.62, .02+.10*u); hx, hy = 706, 640+(30-ac*300)*.9+22; y = ss(sg(t, k-.35, k+.1)); om = M@np.array([1105, 470, 1.]); H = (hx+(om[0]+60-hx)*(1-y), hy+(1180-hy)*(1-y))

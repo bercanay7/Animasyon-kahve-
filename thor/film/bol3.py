@@ -29,7 +29,7 @@ def F3(t, a, b):
     k = S('F03', 'öküzü')-.1; k2 = S('F03', 'somonları')-.1; h = gir(t, a, .55)
     def on(T):
         z = gir(t, k, .25); z > .02 and iskelet(T, 610, 880-260*(1-z), .72)
-        for i in range(8): z = gir(t, k2+i*.05, .22); z > .02 and somon(T, 1090+(i % 4)*190+40*(i//4), 850+(i//4)*110-300*(1-z), .50, .12*math.sin(i*2.), 1)
+        for i in range(8): z = gir(t, k2+i*.05, .22); z > .02 and somon(T, 1090+(i % 4)*190+40*(i//4), 850+(i//4)*110-300*(1-z), .52, .12*math.sin(i*2.), 2)
     A_, o, tc = salon(t, on=on, bak=-.9*sg(t, k, k+.2)*(1-sg(t, k2, k2+.2)), baky=0 if 0 else 0, sal=0, tk=560*(1-h), kirp=kirpma(t), eg=(.08*sg(t, k, k+.3), .10*sg(t, k, k+.3), -.12*sg(t, k2, k2+.3)), yuz='sakin' if t < k else 'korku') if False else salon(t, on=on, bak=-.9*sg(t, k, k+.2)*(1-sg(t, k2, k2+.2)), tk=560*(1-h), kirp=kirpma(t), eg=(.08*sg(t, k, k+.3), .10*sg(t, k, k+.3), -.12*sg(t, k2, k2+.3)), yuz='sirit' if t < k else 'sakin')
     return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.03+.06*sg(t, a, b), 1100, 620))
 def F4(t, a, b):
