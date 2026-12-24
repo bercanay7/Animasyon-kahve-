@@ -79,8 +79,8 @@ def vuruslar():
     """[(harf no, harfin çizgisi, atın karnındaki tarama çizgisi)]: kapağın ortasına göre dünya birimi"""
     o = []; r = np.random.default_rng(4)
     for i, h in enumerate(SOZ):
-        for P in HARF[h]: o.append([i, egri(np.array(P, float), 24)*(HB*.74, HB)+(-204+i*HA+r.uniform(-.8, .8), 48+2.4*math.sin(i*1.7)+r.uniform(-.8, .8))])
-    for j, q in enumerate(o): n = len(q[1]); u = np.linspace(0, 1, n); k, s_ = j % 6, j//6; q.append(np.stack([-214+k*25+s_*9+(30-4*s_)*u, 26+s_*24+k*2.2+8.5*np.sin(math.pi*(.12+.80*u))-6*u], 1))
+        for P in HARF[h]: o.append([i, egri(np.array(P, float), 24)*(HB*.74, HB)+(-152+i*HA+r.uniform(-.8, .8), 70+2.4*math.sin(i*1.7)+r.uniform(-.8, .8))])
+    for j, q in enumerate(o): n = len(q[1]); u = np.linspace(0, 1, n); k, s_ = j % 6, j//6; q.append(np.stack([-206+k*25+s_*9+(30-4*s_)*u, 26+s_*24+k*2.2+8.5*np.sin(math.pi*(.12+.80*u))-6*u], 1))
     return o
 def sozler(K, kam, t, agz, h):
     F, E = K; X, Y, z = kam; t0, tc = tLAN+.02, tLAN+1.22
@@ -126,14 +126,14 @@ def yumruk(K, kam, x, y, sc, rot, ay): koy(K, 'sI_yumruk', x, y, kam, sc=sc, rot
 # ---------------------------------------------------------------- kamera: cümle başına bir kadraj
 tK1, tK2 = tKRL-.10, tAMA-.06
 def kam_(t):
-    y = [(T0-.12, (1330, 1090, 2.9)), (T0+.42, (752, 1070, 3.1), cik), (tK1, (728, 1066, 3.5), io), (tK1+.55, (700, 1058, 3.42), io), (tK2-.02, (694, 1056, 3.55), io), (tK2+.42, (634, 1022, 3.86), io), (tIN2+.05, (640, 1016, 4.08), io)]
+    y = [(T0-.12, (1330, 1090, 2.9)), (T0+.42, (752, 1070, 3.1), cik), (tK1, (728, 1066, 3.5), io), (tK1+.55, (700, 1058, 3.42), io), (tK2-.02, (694, 1056, 3.55), io), (tK2+.42, (704, 1024, 4.2), io), (tIN2+.05, (742, 1018, 4.42), io)]
     if t > tY2: y = [(tYS, (HD-22, 992, 3.5)), (tASI+.10, (HD-16, 988, 3.62), io), (T1, (HD-64, 1004, 2.78), io)]
     x, y_, z = yol(t, duz(y)); a, b = el(t, 2.2, 8); s = O.sars(t, [(tKAD+.12, 6.), (tTIR, 9.), (tCEL, 4.)]); return x+(a+s[0])/z, y_+(b+s[1])/z, z
 # ---------------------------------------------------------------- J01: akış, sarsılan adam, baba, lanet
 def akis(t):
     kam = kam_(t); K = arka(kam); F, E = K; h = hx_(t); gor = float(sg(t, tGOR-.1, tGOR+.3)*(1-sg(t, tGO2-.1, tGO2+.25)))
     if gor > .01: L_ = (F @ np.array([.30, .45, .25], f32))[..., None]; F[:] = F*(1-.5*gor)+(L_*1.25*(1+.12*gur(t, 9, 7.)))*np.array((.10, .22, .85), f32)*.5*gor          # gördüğü: bir an göğün ve duvarın rengi
-    a = float(sg(t, tINA-.50, tINA-.22))*(1-float(sg(t, tIN2-.10, tIN2+.06))); at_ciz(K, kam, t, araba=kam[2] < 4., goz_=a, bakis=O.gec(t, [(tINA-1, (.4, .2)), (tINA-.10, (.95, .75))], .10, 0, .05), kirp=O.zarf(t, tINA+.26, .04, .02, .06)); sozler(K, kam, t, (kx_(t)-26, 1034), h)
+    a = float(sg(t, tINA-.27, tINA-.02)); at_ciz(K, kam, t, araba=kam[2] < 4., goz_=a, bakis=O.gec(t, [(tINA-1, (.4, .2)), (tINA-.10, (.95, .75))], .10, 0, .05), kirp=O.zarf(t, tINA+.26, .04, .02, .06)); sozler(K, kam, t, (kx_(t)-26, 1034), h)
     sira(K, kam, t, 1380, .95, 74., 0., ton=(.80, .78, .80), atla=((360, 905, float(sg(t, tKRL-.65, tKRL-.2))), (560, 860, float(sg(t, T0+.6, T0+1.)))))
     # baba: karşıdan gelir, bir an bakar, sırtını döner, yürür gider
     tD = tKAS+.62; xk = KX-172-190*(1-cik(kis((t-tKRL+.55)/.95)))-104*max(0., t-tD-.12); yr = t < tKIZ or t > tD+.1
@@ -172,7 +172,7 @@ def son_akis(t):
     if t > tTAP-.3:
         for s_, X, e, g_, b_, no in ((-1, xl, el1, 'bordo', 'c_cocuk_4_bas', 5), (1, xr, el2, 'kahve', 'sI_bas_s3', 6)): i_ = -s_; X0_ = hc+s_*151; p1, p2 = (X+i_*84, 968+34*ck), (X+i_*60, 990+34*ck); y_ = 1-gl; e = (X+i_*(21+34*y_)-i_*0, e[1]) if y_ > .02 else e; e, f = karis(e, p1, ck), karis((e[0]+i_*30, e[1]+17), p2, ck); asan(K, kam, t, X, 1332, 1.17, g_, b_, (e, f) if s_ < 0 else (f, e), -s_, no, yat=-s_*.16*(1-ck), dirsek=(s_, s_), bas_rot=s_*.06, sira='ard')
     # Kassandra: kapağa abanır, tırmalar; tırnağı kopar, çöker; kolları iner
-    e = el_(t); k = float(sg(t, tKOP+.02, tKOP+.55)); w = float(sg(t, tASI-.10, tASI+.45)); x = HD-102-34*k-8*w; hd = (h+e[0]-9, e[1]+10); h2 = (h+e[0]-34, e[1]+34+4*math.sin(t*17)*(t < tKOP)); u = float(sg(t, tKOP, tKOP+.20)); u2 = float(sg(t, tKOP+.16, tKOP+.52)); a1, a2 = karis((x+16, 1150.), (x-34, 1222.), u2), karis((x+54, 1146.), (x+38, 1220.), u2); neck = t > tBOY_; ES.kucuk_koy if False else None
+    e = el_(t); k = float(sg(t, tKOP+.02, tKOP+.55)); w = float(sg(t, tASI-.10, tASI+.45)); x = HD-102-34*k-8*w; hd = (h+e[0]-9, e[1]+10); h2 = (x-52, 1084+1.5*math.sin(t*17)*(t < tKOP)); u = float(sg(t, tKOP, tKOP+.20)); u2 = float(sg(t, tKOP+.16, tKOP+.52)); a1, a2 = karis((x+16, 1150.), (x-34, 1222.), u2), karis((x+54, 1146.), (x+38, 1220.), u2); neck = t > tBOY_; ES.kucuk_koy if False else None
     bk = O.gec(t, [(tYS-1, (.8, -.6)), (tTIR, (.7, -.7)), (tKOP+.15, (.7, -.2)), (tCEL+.05, (.6, -.85)), (tASI+.15, (.1, .5)), (tASI+.75, (0., .9))], .16, 0, .05); B = kas(K, kam, t, x, 1398+4*k, yon=1, yat=.26*(1-k)+.02, cok=-13*(1-k)+12*k, sol=karis(h2, a1, u), sag=karis(hd, a2, u), bakis=bk, agiz=.55*O.zarf(t, tTIR-.3, .1, tKOP-tTIR+.1, .3)*(.7+.3*math.sin(t*9)), kirp=max(O.zarf(t, tKOP+.10, .06, .05, .1), O.zarf(t, tGEC+.75, .22, 9, .1)), bas_rot=-.20*(1-k)+.10*w+.12*O.vur(t, tASI+.25, .5, 0, 0), kas=1.6, dirsek=(1-2*u2, -1+2*u2), sal=.05*k)
     pullar(K, kam, t); mx, my, _ = B['bas']
     if neck or t > tBOY_-.30: v = gir(kis((t-tBOY_+.30)/.30)); koy(K, 'c_celenk_on', mx+1, my+16-150*(1-v), kam, sc=1.05, golge=.3, gx=2, gy=5, gb=5)

@@ -141,7 +141,7 @@ def gemiler(t):
     return K, kam, kam_gemi
 # ---------- 6. ev, el, toz
 EX, EY, _ = KAM['ev']; PEN = (EX-262, EY+4); COC = (EX-150, EY+92); BAB = (EX-22, EY-8)       # dokunulan üç yer: pencere kanadı, çocuklar, babanın eli
-def kam_ev(t): x, y, z = yol(t, [(kEV-.05, (EX-200, EY+46, 1.16)), (tEVI, (EX-60, EY+10, 1.06), serbest(io)), (tNE2, (EX-40, EY+14, 1.10), io), (tCOC, (EX-60, EY+40, 1.20), io), (tBAB, (EX-20, EY+10, 1.22), io), (tBIR+.5, (EX, EY, 1.0), io), (e09+1.5, (EX, EY, 1.0), io)]); a, b = el(t, 1.6, 2); g = 1-float(sg(t, tBIR-.1, tBIR+.4)); return x+a*g/z, y+b*g/z, z
+def kam_ev(t): x, y, z = yol(t, [(kEV-.05, (EX-200, EY+46, 1.16)), (tEVI, (EX-10, EY+10, 1.06), serbest(io)), (tNE2, (EX+20, EY+14, 1.10), io), (tCOC, (EX+50, EY+40, 1.18), io), (tBAB, (EX+30, EY+10, 1.20), io), (tBIR+.5, (EX, EY, 1.0), io), (e09+1.5, (EX, EY, 1.0), io)]); a, b = el(t, 1.6, 2); g = 1-float(sg(t, tBIR-.1, tBIR+.4)); return x+a*g/z, y+b*g/z, z
 @functools.lru_cache(1)
 def ev_harita():
     """evin toz sırası: önce dokunulan pencereden dışarı doğru ev, en son kapıdan bize gelen yol"""
@@ -162,10 +162,10 @@ def ev_(t, yuz=True):
     def D(ad, uu_, z, **k):
         if z <= 0: ciz(K, ad, kam, uu_, merkez=m, ortu=1, **k)
         elif z < 1: dagit(K, ad, kam, z, (520, -190), merkez=m, ortu=1, **{a: b for a, b in k.items() if a in ('x', 'y', 'sc')})
-    kac = float(sg(t, tCOC-.30, tCOC+.35)); c1, c2 = resim('m_ev_cocuk_1'), resim('m_ev_cocuk_2'); hop = lambda f: -16*abs(math.sin((t-tCOC)*8.5+f))*O.zarf(t, tCOC-.45, .2, .7, .2)           # çocuklar dedelerine koşar
-    D('m_ev_cocuk_2', us_(.70, .98), kis((t-tCOC-.24)/1.0), x=c2.mil[0]+44*kac, y=c2.mil[1]+hop(0), **({} if t > tCOC+.24 else dict(sy=M._nefes(t+1, 2), rot=.008*math.sin(t*1.1+1)+.05*kac)))
+    kac = float(sg(t, tCOC-.30, tCOC+.35)); c1, c2 = resim('m_ev_cocuk_1'), resim('m_ev_cocuk_2'); hop = lambda f: -16*abs(math.sin((t-tCOC)*8.5+f))*O.zarf(t, tCOC-.45, .2, .7, .2)           ; ye1, ye2 = 566., 866.          # baba elini BİZİM ele uzatır; çocuklar onun arkasında (sağında), ona sokulur. Önünde dururlarsa kurban sahnesi okunuyor
+    D('m_ev_cocuk_2', us_(.70, .98), kis((t-tCOC-.24)/1.0), x=c2.mil[0]+ye2-40*kac, y=c2.mil[1]+hop(0), **({} if t > tCOC+.24 else dict(sy=M._nefes(t+1, 2), rot=.008*math.sin(t*1.1+1)-.05*kac)))
     if t < tKUR+.34: D('m_ev_baba', us_(.55, .92), 0., a=1-float(sg(t, tKUR, tKUR+.32)), sy=M._nefes(t, 1.4), rot=-.02*float(sg(t, tYAS-.1, tBAB)))
-    D('m_ev_cocuk_1', us_(.65, .96), kis((t-tCOC-.34)/1.05), x=c1.mil[0]+36*kac, y=c1.mil[1]+hop(1.4), **({} if t > tCOC+.34 else dict(sy=M._nefes(t+2, 2), rot=.006*math.sin(t*.9)+.04*kac)))
+    D('m_ev_cocuk_1', us_(.65, .96), kis((t-tCOC-.34)/1.05), x=c1.mil[0]+ye1-30*kac, y=c1.mil[1]+hop(1.4), **({} if t > tCOC+.34 else dict(sy=M._nefes(t+2, 2), rot=.006*math.sin(t*.9)-.04*kac)))
     if ALT and t >= tACI: ALT(K, kam, t)
     if yuz and tKUR <= t < tDOK+1.2: toz_yuz(K, kam, t)
     if kEV+.25 < t < e09+.3: el_(K, kam, t, float(1-sg(t, tGOR+.25, e09+.2)))

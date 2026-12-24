@@ -59,6 +59,7 @@ def kol_koy(K, kam, tur, omuz, aci, bukum, sc=1., rot=0., ayna=False, golge=.3, 
     s_ = -1 if ayna else 1; return koy(K, 'sI_c_kol_'+tur+tip, omuz[0], omuz[1], kam, sc=sc, rot=s_*aci+rot, ayna=ayna, kukla=(KOL_P, kol_q(bukum, uza)), golge=golge, gx=2, gy=4, gb=4, a=a, ton=ton)
 TIP = {None: ('', 'sI_c_bas'), 'bor': ('_bor', 'sI_c_bas_o'), 'sar': ('_sar', 'sI_c_bas_k'), 'lac': ('_lac', 'sI_c_bas')}      # çocuk türü -> (giysi eki, baş)
 TAC_Y = (-186., -153.)      # çelengin baş üstündeki en yüksek ve en alçak yeri
+def kol_yeniden(K, kam, tur, omuz, aci, bukum, sc, maske): return koy(K, 'sI_c_kol_'+tur+TIP[None][0], omuz[0], omuz[1], kam, sc=sc, rot=aci, kukla=(KOL_P, kol_q(bukum)), maske=maske)      # maskedeki parçası: halatı tutan yumruk
 def cocuk(K, kam, t, x, y, sc=1., rot=0., ayna=False, egil=0., bas=0., bas_rot=0., bakis=(.1, .1), kirp=None, agiz=0., gul=0., kas=0., tac=None, tac_rot=0., sol=None, sag=None, sol_ard=False, sag_ard=False, govde='sI_c_govde', nefes=1., ziplama=0., yuk=0., golge=.35, ton=None, bul=0., a=1., bas_don=None, el_hedef=None, son=None, ust=False, tip=None, bas_yon=None):
     """sol/sag: (tür 'avuc'|'tut'|'dokun', açı, büküm) ya da (tür, (hx, hy), yön): el dünya noktasına uzanır. *_ard: kol gövdenin arkasında. son: işlev(K, bilgi) baş çizilmeden önce (öne girecek ip vb.)"""
     tr, bs = TIP[tip]; govde = govde+tr; sc = sc*GSC; sb = sc*BSC; p = parca(govde); s_ = -1 if ayna else 1; Y = y-ziplama; P, Q = O.omurga(p, t, egil*s_, bas*s_, nefes, 3.1, yuk=yuk*s_, ayak=1.); c, s = math.cos(rot), math.sin(rot)

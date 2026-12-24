@@ -11,12 +11,15 @@ UY, BA = 76., 71.                     # uyluk, baldır (bileğe)
 KALCA, BILEK = 157., 11.              # kalçanın yerden, bileğin tabandan yüksekliği
 YON0 = {'c_cocuk_6_bas': -1, 'c_cocuk_9_bas': -1, 'c_priamos_bas': -1, 'sI_bas_s1': -1}      # çizimde sola bakan başlar; ötekiler sağa
 # levhanın gri gölgeli yüzleri: ölçek, dönme, kayma; ağız (x, y, yarı en, dönme), gözler [(x, y, en, dönme)] mile göre, parçanın kendi birimi
-LEVHA_BAS = {'l_kisi_09_bas': dict(sc=.385, rot=.02, d=(-9, -8), agiz=(80, -19, 13.5, -.22), goz=[(39, -60, 25, -.28), (69, -72, 20, -.18)]), 'l_kisi_18_bas': dict(sc=.375, rot=-.24, d=(0, -17), agiz=(7, -4, 14, .36), goz=[(22, -61, 28, .36), (47, -40, 22, .75)]), 'l_kisi_11_bas': dict(sc=.50, rot=.06, d=(-6, -2), agiz=(56, -43, 9.5, -.30), goz=[(23, -78, 30, -.42), (51, -92, 22, -.38)])}
+LEVHA_BAS = {'l_kisi_09_bas': dict(sc=.385, rot=.02, d=(-9, -8), agiz=(80, -19, 13.5, -.22), goz=[(39, -60, 25, -.28), (69, -72, 20, -.18)]), 'l_kisi_18_bas': dict(isik=1.14, sc=.375, rot=-.24, d=(0, -17), agiz=(7, -4, 14, .36), goz=[(22, -61, 28, .36), (47, -40, 22, .75)]), 'l_kisi_11_bas': dict(isik=1.14, sc=.50, rot=.06, d=(-6, -2), agiz=(56, -43, 9.5, -.30), goz=[(23, -78, 30, -.42), (51, -92, 22, -.38)])}
+def _canli(F, A, k, yuz, isik=1.):
+    """levha yüzünü bizim yüzlerin ışığına getirir: ten 140'tan 215 dolayına, gölgesi koyu kalır; hafif keskinlik, ince siyah kontur"""
+    L = F @ np.array([.114, .587, .299], f32); (cx, cy), r_ = yuz; gy_, gx_ = np.mgrid[0:F.shape[0], 0:F.shape[1]]; m = np.percentile(L[(A[..., 0] > .9) & (np.hypot(gx_-cx, gy_-cy) < r_)], 46); u_ = L/m; F = .86*isik*(F/m)**1.18*(.60+.40*sg(u_, .30, .80))[..., None]; F = F*(1-.42*sg((F.max(2)-F.min(2))/np.maximum(F.max(2), .05), .14, .36)*sg(u_, .45, .7))[..., None]; F = np.where(F > .84, .84+.13*(1-np.exp(-np.maximum(F-.84, 0)/.13)), F).astype(f32); F = F+.75*(F-cv2.GaussianBlur(F, (0, 0), max(.6, .55*k))); r = max(1, int(round(.62*k))); ic = cv2.erode(A[..., 0], cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2*r+1,)*2), borderType=cv2.BORDER_CONSTANT, borderValue=0); ic = cv2.GaussianBlur(ic, (0, 0), max(.4, .22*k))[..., None]; return np.ascontiguousarray(np.clip(F*ic+np.array((.085, .07, .08), f32)*(1-ic), 0, 1).astype(f32))
 @functools.lru_cache(240)
 def _levha_bas(ad, i, ag, kp):
     """baskıdaki yüzü bozmadan ağzını açar, gözünü yumar"""
     import kass_yuz as KY
-    p = parca(ad); k, R, E = p.d[i]; q = LEVHA_BAS[ad]; A8 = R[..., 3:].astype(f32)/255; F = np.ascontiguousarray(R[..., :3].astype(f32)/255); f = KY.Firca(F, p.x0, p.y0, k); X, Y = p.mil
+    p = parca(ad); k, R, E = p.d[i]; q = LEVHA_BAS[ad]; A8 = R[..., 3:].astype(f32)/255; N_ = np.array([g_[:2] for g_ in q['goz']]+[q['agiz'][:2]], float); F = _canli(R[..., :3].astype(f32)/255, A8, k, ((N_.mean(0)+p.mil-(p.x0, p.y0))*k, .62*k*np.hypot(*(N_[-1]-N_[0]))), q.get('isik', 1.)); f = KY.Firca(F, p.x0, p.y0, k); X, Y = p.mil
     def yerel(x, y, r, P): c, n = math.cos(r), math.sin(r); return np.array([(X+x+u*c-v*n, Y+y+u*n+v*c) for u, v in P])
     if kp > .04:
         for x, y, en, r in q['goz']: u = np.linspace(-.56, .56, 15); f.elips(X+x, Y+y, en*.60, en*(.10+.30*kp), KY.R(.70, .68, .70), min(1., kp*1.4), en*.07, r); f.cizgi(yerel(x, y, r, [(v*en, (.02+.16*math.cos(v*2.7))*en*kp) for v in u]), [en*.05, en*.12, en*.05], KY.SIYAH, min(1., kp*1.3), .01*en, (.3, .3)); f.cizgi(yerel(x, y, r, [(v*en*.8, -.20*en-.06*en*math.cos(v*2.7)) for v in u]), en*.05, KY.SIYAH, .5*kp, .02*en, (.2, .2))
@@ -55,7 +58,7 @@ def omurga(yat, sal=0., bel=.35):
 def bas_koy(K, kam, t, ad, x, y, sc=1., yon=1, rot=0., bakis=None, kirp=0., agiz=0., kas=None, ton=None, bul=0., golge=.35, a=1.):
     """yon -1..1: ortada daralarak döner"""
     y0 = YON0.get(ad, 1); s = (1 if yon >= 0 else -1)*y0; sx = max(.40, abs(yon)**.6)
-    if ad in LEVHA_BAS: q = LEVHA_BAS[ad]; koy(K, levha_bas(ad, kam[2]*motor.S*sc*q['sc'], agiz, kirp), x+q['d'][0]*sc*s, y+q['d'][1]*sc, kam, sc=sc*q['sc'], rot=rot+q['rot']*s, sx=sx, ayna=s < 0, golge=golge, gx=3, gy=6, gb=5, ton=tuple(v*1.24 for v in (ton or (1, 1, 1))), bul=bul, a=a); return
+    if ad in LEVHA_BAS: q = LEVHA_BAS[ad]; koy(K, levha_bas(ad, kam[2]*motor.S*sc*q['sc'], agiz, kirp), x+q['d'][0]*sc*s, y+q['d'][1]*sc, kam, sc=sc*q['sc'], rot=rot+q['rot']*s, sx=sx, ayna=s < 0, golge=golge, gx=3, gy=6, gb=5, ton=ton, bul=bul, a=a); return
     bk = None if bakis is None else (bakis[0]*s, bakis[1]); koy(K, KO.yuzlu(ad, kam[2]*motor.S*sc, bk, kirp, agiz, kas), x, y, kam, sc=sc, rot=rot, sx=sx, ayna=s < 0, golge=golge, gx=3, gy=6, gb=5, ton=ton, bul=bul, a=a)
 def insan(K, kam, t, x, y, giysi='bordo', bas='c_cocuk_1_bas', bacak='lacivert', sc=1., yat=0., cok=0., kal=0., ayak=((-22, 0), (22, 0)), diz=-1, sol=(2.2, .5, 'aci'), sag=(.9, -.5, 'aci'), el='tut', dirsek=(-1, -1), yon=1, bas_rot=0., bsc=1., bakis=None, kirp=None, agiz=0., kas=None, sal=0., nefes=1., tohum=0., elbise=False, ayakkabi='sI_ay', kol_giysi=None, sira='on', ton=None, bul=0., golge=.35, boy=(0., 0.)):
     """sira: 'on' iki kol da gövdenin önünde; 'sol_ard' / 'sag_ard' o kol, 'ard' ikisi de arkada. kal: kalçanın yana kayması. boy: başın gövdeye göre ek kayması"""

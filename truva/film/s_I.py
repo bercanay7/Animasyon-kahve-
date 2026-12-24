@@ -126,9 +126,12 @@ def son_kare(t):
     """o da şarkıya kaçar: gözünü sımsıkı yumar, ipe asılıp bağırır; omzunun yanındaki delikten bir göz ona bakar"""
     kam = kam_son(t); K = levha('164v_z').ciz(kam); F, E = K; F *= .55; g = (kam[0]/SF, (kam[1]-AYF)/SF, kam[2]*SF); dx = hxf(t)/SF-431; yer = KO.at(K, g, 330+dx, 1262, rot=.004*math.sin(t*5), t=t, ac=0., bakis=(.6, .1), celenk=0)
     a = float(sg(t, tGOZ-.12, tGOZ+.18)); budak_goz(K, g, yer, bakis=O.gec(t, [(tGOZ-1, (-.5, .3)), (tGOZ+.10, (.80, .10)), (tBIZ, (.95, -.30))], .14, 0, .04), kirp=O.zarf(t, tBIZ+.34, .05, .02, .07), a=min(1., a*1.5), gir=a)
-    yum = float(sg(t, tKAP-.12, tKAP)); sk = float(sg(t, tKAR, tKAR+.2)); r = math.sin((t-tKAR)*2*math.pi*1.45); as_ = .5+.5*r; h1, h2 = (SX+38-7*as_, SY-114+3*as_), (SX+11-7*as_, SY-97+3*as_); uz = (SX+240., SY-250.+4*r)
-    O.ip(K, kam, [uz, h1, h2, (SX-20, SY-50), (SX-34, SY+30)], kalin=7.6, gergin=.9, t=t, titre=.8*as_, sark=26, golge=.3, **ES.IPR)
-    CO.cocuk(K, kam, t, SX+2, SY, .96, egil=-.20-.07*as_, bas_rot=-.13+.05*r, bakis=(.7, -.2), kirp=yum, agiz=min(1., .80+.30*KO.sarki(t, 3, 1., 1.25))*sk+.3*(1-sk), kas=-1., tac=.14, tac_rot=-.05, sag=('tut', h1, 1), sol=('tut', h2, 1), ziplama=1.6*as_, golge=.25)
+    # halat göğsünün önünden, omuz hizasından geçer, öbür yanında sol alta iner: gergin tek çizgi; iki el göğüs hizasında tutar
+    yum = float(sg(t, tKAP-.12, tKAP)); sk = float(sg(t, tKAR, tKAR+.2)); r = math.sin((t-tKAR)*2*math.pi*1.45); as_ = .5+.5*r; L_ = lambda x: SY-119+2.5*as_-.40*(x-(SX-12)); hx1, hx2 = SX+45-6*as_, SX-57-6*as_; h1, h2 = (hx1, L_(hx1)), (hx2, L_(hx2))
+    ip_ = lambda: O.ip(K, kam, [(SX+300., L_(SX+300.)), (SX-420., L_(SX-420.))], kalin=5.1, gergin=1., t=t, titre=.5*as_, golge=0., **ES.IPR)
+    B = CO.cocuk(K, kam, t, SX+2, SY, .96, egil=-.13-.05*as_, bas_rot=-.13+.05*r, bakis=(.7, -.2), kirp=yum, agiz=min(1., .80+.30*KO.sarki(t, 3, 1., 1.25))*sk+.3*(1-sk), kas=-1., tac=.14, tac_rot=-.05, sag=('tut', h1, -1), sol=('tut', h2, 1), ziplama=1.6*as_, golge=.25); ip_()
+    for ad, h, v in (('sol', h2, 1), ('sag', h1, -1)):          # yumruklar halatın önünde: kolun yalnız el parçası yeniden konur
+        o_ = B['omuz'][ad]; sc_ = .96*CO.GSC; ac_, bk_ = CO.ters(o_, h, sc_, 1, v); ex, ey = ek_(kam, *B['el'][ad]); R_ = 11.5*sc_*kam[2]*S; m = np.clip((R_-np.hypot(xx-ex, yy-ey))/(1.5*S)+.5, 0, 1).astype(f32); CO.kol_yeniden(K, kam, 'tut', o_, ac_, bk_, sc_, m)
     F = bitis(K, t, kam, kam_son, od=.7); return F*(.06+.94*float(sg(t, tKAR-.02, tKAR+.34)))      # atın gölgesi üstünden çekilir
 @functools.lru_cache(1)
 def onceki():

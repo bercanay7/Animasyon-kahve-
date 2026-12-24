@@ -8,7 +8,7 @@ KAM1 = (960., 540., 1.)
 def titrek(t, s=0): return 1+.10*gur(t, 5+s, 6.)+.05*gur(t, 9+s, 13.)
 def zrf(t, t0, a, b, c): return sg(t, t0, t0+a)*(1-sg(t, t0+a+b, t0+a+b+c))
 # ---------- ad şeridi ve harfleri
-def ser_yer(t): u = io((t-tOLD-.95)/max(.5, tGOV+.30-tOLD-.95)); return 1010-472*u, 182+50*u, 800-210*u      # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala, gövdenin ardından gider
+def ser_yer(t): u = io((t-tOLD-.95)/max(.5, tGOV+.30-tOLD-.95)); return 1010+60*u, 182+8*u, 800-190*u      # şeridin ekrandaki yeri ve eni (1080p): kralın üstünden kumsala; gövdenin üstünde, denizin önünde asılı durur, yakayı örtmez
 def ser_rot(t): return .01*math.sin(t*.8)+.085*O.vur(t, tBSZ+.05, .26, 0, .45)      # "Başsız": şeridin bir ucu düşer
 def ser_koy(K, t, dus=None): x, y, en = ser_yer(t); SB.ad_seridi(K, KAM1, x, y+4*math.sin(t*.9), en/96., ser_rot(t), dus)
 def serit_dus(t): return {i: (float(kis((t-tDOK-a)/.62)), x, y-20*math.exp(-9*max(0, t-tDOK-a-.62))*abs(math.sin(13*max(0, t-tDOK-a-.62))), r) for i, (a, x, y, r) in DUSS.items() if t > tDOK+a}
@@ -57,7 +57,7 @@ def kral(t):
 # ---------- kıyı
 KAMK = (852., 420., 2.7); KIYI = [(860, 324), (800, 369), (764, 398), (751, 414.5), (782, 429), (836, 438), (909, 443.6), (981, 447), (1036, 449)]
 PX = lambda x, y: ((x-960)/2.7+852., (y-540)/2.7+420.)   # ekran pikselinden (kamera durağan) dünyaya
-BED = (1040., 590.)                                      # bedenin ortası (ekran)
+BED = (1066., 596.)                                      # bedenin ortası (ekran)
 def kumsal(t):
     a, b = el(t, 1.0, 21); X, Y, z = k = (KAMK[0]+a/KAMK[2], KAMK[1]+b/KAMK[2], KAMK[2]); K = levha('178r_z').ciz(k); dz = _deniz(KAMK); dalga(K, k, t, dz, 1.3, 90., .30); F, E = K; L = (F @ np.array([.114, .587, .299], f32))[..., None]; ex, ey = xx/S+a, yy/S+b
     F[:] = L+(F-L)*.74; F *= np.array((1.30, 1.22, 1.16), f32); F += (dz*(.04+.035*np.sin((yy/S)*.17+np.sin(xx/S*.011+t*.5)*2+t*1.1)))[..., None]*np.array((1., .95, .9), f32)
@@ -65,15 +65,16 @@ def kumsal(t):
     vur_ = float(zrf(t, tKUM+.05, .95, .15, 1.9)); hat = lambda o: egri(np.array(KIYI, np.float64)+np.array((.75, -1.))*o*np.linspace(1., .55, len(KIYI))[:, None], 90)
     for j in range(4): P = hat(1.5+5.5*j+3.4*math.sin(t*1.25-j*.85)); P = P+np.stack([0*P[:, 0], .9*np.sin(np.linspace(0, 26, len(P))+t*1.6+j*2)], 1); cizgi(F, (P-(X, Y))*z*S+(W/2, H/2), (2.6-.4*j)*S, (.93, .92, .92), .62-.13*j, uc=(.1, .1))      # kıyıya vuran köpük
     # beden: alt kenarı kuma gömülü (siluetin alt şeridini kum örter), altında temas karanlığı, kenarında kabarık kum
-    q = kara(); koy(q, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1.); D = kara(); koy(D, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1., dolu=((1., 1., 1.), 1.)); al = np.clip(D[0][..., 0], 0, 1); kay = lambda i, dy: cv2.warpAffine(i, np.array([[1, 0, 0], [0, 1, dy*S]], f32), (W, H)); gom_ = 15+7*np.sin(ex*.021+1.)+4*np.sin(ex*.063); yuk_ = al.copy()
-    for dy in (7, 14, 21, 27): yuk_ = np.minimum(yuk_, np.where(gom_ >= dy-3, kay(al, -dy), 1.))
+    q = kara(); koy(q, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1.); D = kara(); koy(D, 'sN_beden', BED[0]-a, BED[1]-b, KAM1, 1., dolu=((1., 1., 1.), 1.)); al = np.clip(D[0][..., 0], 0, 1); kay = lambda i, dy: cv2.warpAffine(i, np.array([[1, 0, 0], [0, 1, dy*S]], f32), (W, H)); gom_ = (30+9*np.sin(ex*.021+1.)+5*np.sin(ex*.063))*np.clip((ex-735)/90, 0, 1); yuk_ = al.copy()      # kol ve el kumun üstünde, gövde gömülü
+    F *= (1-.80*np.clip(cv2.GaussianBlur(kay(al, 12), (0, 0), 8*S)*1.25, 0, 1))[..., None]      # koyu temas gölgesi
+    for dy in (7, 14, 21, 28, 35, 42): yuk_ = np.minimum(yuk_, np.where(gom_ >= dy-3, kay(al, -dy), 1.))
     F *= (1-.62*np.clip(cv2.GaussianBlur(np.maximum(kay(al, 10), al), (0, 0), 13*S)*1.15, 0, 1)*(1-dz*.4))[..., None]; ic = cv2.GaussianBlur(al, (0, 0), 24*S); isk = .80+.55*np.clip((740-ey)/330, 0, 1); C = q[0]*isk[..., None]*np.array((1.22, 1.16, 1.12), f32)*(1-.45*np.clip(1-(yuk_-kay(yuk_, -20))*0-np.clip(kay(yuk_, -26), 0, 1), 0, 1))[..., None]; yuk_ = cv2.GaussianBlur(yuk_, (0, 0), .7*max(.7, S)); sil = np.clip(yuk_-kay(yuk_, 4), 0, 1); F *= (1-yuk_)[..., None]; F += C*(yuk_/np.maximum(al, .02)*(al > .02))[..., None]*1.+(sil*.5)[..., None]*np.array((1.0, .97, .94), f32); E[..., 0] *= 1-yuk_
     ke = np.clip(kay(yuk_, 5)-yuk_, 0, 1)*al; F *= (1-.55*ke)[..., None]; ke2 = np.clip(kay(yuk_, 9)-kay(yuk_, 5), 0, 1); F += (ke2*.55)[..., None]*np.array((.30, .46, .56), f32)      # kumun bedene yaslandığı çizgi
     # su eteğine değer: sağdan gelen ince film ve köpüğü
     g_ = .30+.70*vur_+.05*math.sin(t*1.3); xk = lambda y: 1905-(300*g_+90)*np.exp(-((y-716)/128.)**2)-150*g_*np.exp(-((y-806)/62.)**2)+15*np.sin(y*.045+t*1.1)+6*np.sin(y*.12-t*.8); su = np.clip((ex-xk(ey))/6+.5, 0, 1)*np.clip((ey-606)/40, 0, 1)*np.clip((880-ey)/60, 0, 1); F *= (1-.52*su)[..., None]; F += (su*(.31+.07*np.sin(ey*.22+ex*.012+t*2.)))[..., None]*np.array((.92, .85, .80), f32)
     y = np.linspace(622, 866, 70); P = np.stack([xk(y)-a, y-b], 1)*S; cizgi(F, P, 5.*S, (.96, .95, .95), .85, uc=(.1, .1)); cizgi(F, P+(9*S, 0), 2.*S, (.90, .88, .88), .5, uc=(.1, .1))
-    # sarığı köpüğün kenarında, tek başına; dalga iter
-    sx_, sy_ = 1716-46*vur_+3*math.sin(t*1.3), 800+3*math.sin(t*1.7)-5*vur_; F *= (1-.6*np.exp(-(((ex-sx_)/118)**2+((ey-sy_-46)/17)**2)))[..., None]; koy(K, 'sN_sarik', *PX(sx_-a, sy_-b), KAMK, .60*KSC/2.7, rot=.50+.10*math.sin(t*1.3)-.20*vur_, ton=(1.05, 1.02, 1.), maske=np.clip((sy_+44+4*np.sin(ex*.06+t*2)-ey)*S, 0, 1).astype(f32))
+    # sarığı yakanın bir karış ötesinde, kuma oturmuş; içi boş yakaya dönük
+    sx_, sy_ = 398., 668.; F *= (1-.55*np.exp(-(((ex-sx_-6)/150)**2+((ey-sy_-62)/30)**2)))[..., None]; F *= (1-.6*np.exp(-(((ex-sx_)/118)**2+((ey-sy_-58)/15)**2)))[..., None]; koy(K, 'sN_sarik', *PX(sx_-a, sy_-b), KAMK, .66*KSC/2.7, rot=-.34, ton=(1.12, 1.08, 1.05), maske=np.clip((sy_+60+4*np.sin(ex*.05)-ey)*S, 0, 1).astype(f32))
     F += (np.exp(-((yy/S-300)/120)**2)*(.09+.05*np.sin(xx/S*.004+t*.25+np.sin(yy/S*.02)*.8)))[..., None]*np.array((1., .97, .93), f32); return K      # denizden gelen sis
 @functools.lru_cache(4)
 def _deniz(k): X, Y, z = k; m = np.zeros((H, W), np.uint8); P = np.array(KIYI+[(1012, 440), (1000, 396), (1002, 350), (1040, 286), (1064, 261), (1090, 330), (1110, 364), (1250, 440), (1250, 214), (780, 214), (850, 262), (872, 300)], np.float64); cv2.fillPoly(m, [np.round(((P-(X, Y))*z*S+(W/2, H/2))*8).astype(np.int32)], 255, cv2.LINE_AA, 3); return cv2.GaussianBlur(m.astype(f32)/255, (0, 0), 2.5*S)
