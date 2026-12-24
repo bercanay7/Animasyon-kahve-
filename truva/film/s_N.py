@@ -36,8 +36,8 @@ def aralik(k, ac):
     KP = np.asarray(IC.KAPAK, np.float64); Q = np.asarray(IC._kanat(ac)[0], np.float64) if ac > .002 else KP; X, Y, z = k; return (np.array([KP[0], KP[1], Q[1], Q[0]])-(X, Y))*z*S+(W/2, H/2)
 def son_kare(t):
     """şeridin beyazı kapağın aralığından giren ay ışığına döner; kapak kapanır, ışık çizgiye iner, içerideki gözler bize bakar; sürgü"""
-    k = kam_son(t); e = float(sg(t, tONU-.04, tONU+.42)); v = kis((t-tONU-.22)/(tSUR-tONU-.22)); ac = AC0*(1-v**1.1)**1.30; ac = 0. if ac < .004 else ac; kap = t >= tSUR; ek = float(1-sg(t, tSUR+.34, tSUR+.46))
-    F = IC.ic(t, olay=[(tONU-1, 'kapak'), (tALM-.05, 'biz')], isik=(.42 if not kap else .06)*float(sg(t, tONU+.35, tALM)), karanlik=float(1-.15*sg(t, tONU+.35, tALM+.1)*(not kap)), kam=k, kapak=ac, disari='gece', salla=0., pala=False, serit=.5, goz_isik=.60+.55*float(sg(t, tALM, tSUR-.2))); P = aralik(k, ac); sic = float(sg(v, .50, .97)); renk = np.array((1., 1., 1.), f32)*(1-sic)+np.array((.42, .74, 1.10), f32)*sic
+    k = kam_son(t); e = float(sg(t, tONU-.04, tONU+.42)); v = kis((t-tONU-.22)/(tSUR-tONU-.22)); ac = AC0*(1-v**1.1)**1.30; ac = 0. if ac < .004 else ac; kap = t >= tSUR; ek = float(1-sg(t, tSUR+.86, tSUR+1.0))
+    F = IC.ic(t, olay=[(tONU-1, 'kapak'), (tALM-.05, 'biz')], isik=(.80 if not kap else .06)*float(sg(t, tONU+.30, tALM-.1)), karanlik=float(1-.42*sg(t, tONU+.30, tALM-.05)*(1-sg(t, tSUR-.30, tSUR))*(not kap)), kam=k, kapak=ac, disari='gece', salla=0., pala=False, serit=.5, goz_isik=.70+.75*float(sg(t, tALM-.2, tSUR-.5))); P = aralik(k, ac); sic = float(sg(v, .50, .97)); renk = np.array((1., 1., 1.), f32)*(1-sic)+np.array((.42, .74, 1.10), f32)*sic
     if not kap:
         q = P.mean(0)/S; en = (P[1, 0]-P[0, 0])/S; F += (np.exp(-((xx/S-q[0])/(en*.60))**2-((yy/S-q[1])/(24+70*(1-v)))**2)*.15*(1-.35*v))[..., None]*renk*e; KF = (F, kara()[1]); ipler(KF, t, (1-e)**2); isik_serit(F, t, P, e, renk, 1.+.10*e); dugum(KF, t, (1-e)**2)
     else: F *= .92
@@ -57,11 +57,19 @@ def _manzara(k):
     x0, x1, y0, y1 = p(1322), p(1630), p(789), p(952); w_ = min(x1-x0, W-x1); yama(x1-w_, y0, x1, y1, F[y0:y1, x1:x1+w_][:, ::-1].copy()); a, b, u = p(1490), p(1628), p(122); yama(a, p(742), b, p(797), F[p(735):p(735)+p(797)-p(742), a-u:b-u].copy(), 4)
     return F.copy(), K[1].copy()
 def bulut(t): return 930+455*(t-tBIT)/12.              # bulutun ekrandaki yeri; ayın önünden (1154, 243) geçer
+def ince_bulut(K, bx, by, t):
+    """ayın önünden geçen ince, yatay bulut şeritleri: gövdesi göğün laciverdinden, ay arkasına gelince kenarı parlar; birkaç ince altın çizgi (levhanın bulutları gibi)"""
+    F, E = K; X, Y = xx/S-bx, yy/S-by; m = np.zeros((H, W), f32); r = np.random.default_rng(6)
+    for dx, dy, a, b, g in ((-150, 10, 300, 15, 1.), (120, -6, 250, 12, .95), (20, 26, 210, 9, .8), (-60, -22, 170, 7, .7), (270, 14, 190, 8, .75)):
+        u = (X-dx)/a; m = np.maximum(m, g*np.clip(1.15-u*u-((Y-dy-5*np.sin(X*.013+dx)-2.5*np.sin(X*.037+dx*2))/(b*np.clip(1-.55*np.abs(u), .2, 1)))**2, 0, 1)**.7)
+    m = cv2.GaussianBlur(m, (0, 0), 2.2*S)[..., None]; ayd = np.exp(-(((xx/S-1154)/150)**2+((yy/S-243)/95)**2))[..., None]; ken = np.clip(cv2.GaussianBlur(m, (0, 0), 3*S)[..., None]-m*.72, 0, 1)*2.2
+    F *= 1-.90*m; F += m*np.array((.070, .046, .038), f32)*.90+(m*.10+ken*.55)*ayd*np.array((.95, .82, .72), f32); E[..., 0] *= 1-m[..., 0]*.7
+    for dx, dy, l in ((-250, 4, 190), (-40, 15, 230), (150, -12, 170), (60, 30, 150), (300, 10, 130)): u = np.linspace(0, 1, 40); P = np.stack([bx+dx+l*u, by+dy+5*np.sin((dx+l*u)*.013+dx)+2*np.sin(u*9+dx)], 1)*S; cizgi(F, P, 1.5*S, (.20, .44, .60), .55, uc=(.35, .35))
 def bitis(t):
     """ay altında tepede beyaz at: ay arkadan kenarına vurur, önü gölgede, gölgesi tepeye uzar. bulut ayı örtünce kararır. at arada kırpar; en sonda kapağın aralığında bir göz açılıp kapanır. sağı solu boş"""
     from ic import boya_goz
     k = ay.sigdir((597., 14., 1.63)); K = tuple(q.copy() for q in _manzara(k)); ay.yildiz(K, k, t, bosluk=(700, -165, 80)); ay.ay(K, k, 716, -168, 50, t=t-tBIT); bx = bulut(t); ort = math.exp(-((bx-1160)/130.)**2)
-    for dx, dy, sc, n, g in ((-118, 14, .86, 4, 1.), (86, 22, .66, 1, .9), (-14, -6, .74, 3, 1.)): koy(K, f's_duman_{n}', bx+dx, 252+dy+4*math.sin(t*.5+dx), KAM1, sc, rot=(1.35 if n != 4 else .1)+.03*math.sin(t*.4+dx), ton=np.array((.98, .80, .70), f32)*g*(.62+.5*ort), a=.95)
+    ince_bulut(K, bx, 246, t)
     ay.yol(K, k, t, x=716, y=((1, 2, 1, 1), (1, 2, 1, 1)), n=(1, 1)); F, E = K; isk = 1-.34*ort; F *= np.array((.80, .74, .70), f32)*isk; m, T, P = _tepe(); F *= 1-m; F += T*np.array((.86, .74, .66), f32)*.62*m*isk; E[..., 0] *= 1-m[..., 0]*.6; cizgi(F, P, 3.2*S, (.30*isk, .56*isk, .68*isk), .9); F += (m[..., 0]*np.exp(-(((xx/S-1010)/430)**2+((yy/S-925)/75)**2)))[..., None]*np.array((.105, .088, .066), f32)*isk; x, y, sc = BAT
     koy(K, 'l_at', x-6, y-2, KAM1, sc, sy=-.46, egim=.85, dolu=((.010, .008, .006), 1.), a=.72, bul=6, maske=m[..., 0])      # uzun gölge bize doğru
     w = t-(DUR-3.6); goz_ = float(zrf(w, .35, .16, 1.25, .16)); kp = max(O.zarf(t, tBIT+c, .07, .05, .12) for c in (3.4, 6.9, 7.35)); b = O.gec(t, [(tBIT, (0., 0.)), (tBIT+4.4, (-.8, .15)), (tBIT+7.9, (0., 0.))], .22, 0, .05); ac = .17+.13*O.vur(t, DUR-3.6, .30, 0, .05)

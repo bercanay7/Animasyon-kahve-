@@ -7,7 +7,7 @@ import oyun as O, at_goz, portre, glob, json
 from at import at, mizrak
 from delik import delik_goz
 L = lambda: levha('levha'); R = list(Z['TEKRAR'].values()); G = f'{VERI}/gerisar'; HARF = 'EFHK'; from at_kapak import H0, H1, B0, B1
-T0 = Z['SAHNE']['M']; tSen, tBu = A('M01@Sen'), A('M02'); tDort = A('M02@dört'); tSar = A('M02$')+.12; tM4, tM5 = A('M04'), A('M05'); tM6 = A('M06'); tGem = A('M06@Gemiler'); tM7, tM8, tM9 = A('M07'), A('M08'), A('M09'); tN = Z['SAHNE']['N']; tKAP = A('M05@kapatmadın')-.30; tGOZK = A('M04@sesi')+.12      # levhalar kapağa iner; dört yüz birden göz kırpar
+T0 = Z['SAHNE']['M']; tSen, tBu = A('M01@Sen'), A('M02'); tDort = A('M02@dört'); tSar = A('M02$')+.12; tM4, tM5 = A('M04'), A('M05'); tM6 = A('M06'); tGem = A('M06@Gemiler'); tM7, tM8, tM9 = A('M07'), A('M08'), A('M09'); tN = Z['SAHNE']['N']; tKAP = A('M05@kapatmadın')-.30; tGOZK = A('M04@sesi')+.12; tGOZ4 = A('M05@geldi')+.20      # levhalar kapağa iner; önce dördüncü yüz, sonra (sözün boşluğunda) dördü birden ağır ağır göz kırpar
 # ---------- malzeme (yoksa sahte kare: sahneler bitmeden de denenebilsin)
 @functools.lru_cache(40)
 def resim(p, en=None):
@@ -66,9 +66,12 @@ def seritler(t):
     F = np.zeros((H, W, 3), f32); yk = t > R[2]['s']; w = W/4
     for i in range(4):
         if not yk: t0 = tDort+i*.17; u = (t-t0+.10)/.12; a, b = 0, 1+.03*kis((t-t0)/1.2)
-        else: t0 = R[3]['son']+(3-i)*.05-.02; u = (t-t0)/.16; q = (t-tGOZK)/.26; a = 0 if not 0 <= q <= 1 else min((46, 50, 55, 60, 64), key=lambda v: abs(v-(46+18*q))); b = 1+.045*kis((t-R[3]['son'])/5.)
+        else: t0 = R[3]['son']+(3-i)*.05-.02; u = (t-t0)/.16; a, b = 0, 1+.045*kis((t-R[3]['son'])/5.)
         if u <= 0: continue
-        R_ = serit_resmi(i, a, yk, b); u = kis(u); dy = (1-cik(u))*H*(-1 if i % 2 == 0 else 1) if not yk else 0; x0 = int(round(i*w)); x1 = min(W, int(round((i+1)*w))); R_ = R_[:, :x1-x0]
+        R_ = serit_resmi(i, a, yk, b); u = kis(u); c = max(kirp4(t-tGOZ4), kirp4(t-tGOZK)*(i == 3)) if yk else 0.
+        if c > 0: v = (0, 50, 55); j = min(1, int(c*2)); f = c*2-j; R_ = serit_resmi(i, v[j], yk, b)*(1-f)+serit_resmi(i, v[j+1], yk, b)*f
+        if yk: tI = A('M05')+i*.16; R_ = R_*(1-.70*(i < 3)*float(sg(t, tM4+.10, tM4+.50))*(t < tI)+(.60*math.exp(-6*(t-tI)) if t >= tI else 0.))      # "Atın kapıda durduğunu yeni dinlemiştin": yalnız dördüncüsü ışıkta; "Dördünde de": sırayla yanarlar
+        dy = (1-cik(u))*H*(-1 if i % 2 == 0 else 1) if not yk else 0; x0 = int(round(i*w)); x1 = min(W, int(round((i+1)*w))); R_ = R_[:, :x1-x0]
         if dy: M_ = np.float32([[1, 0, 0], [0, 1, dy]]); R_ = cv2.warpAffine(R_, M_, (R_.shape[1], H)); R_ = cv2.blur(R_, (1, max(1, int(abs(dy)*.12) | 1)))
         if yk: R_ = R_*u
         else: R_ = R_*(1+.9*math.exp(-9*max(0., t-t0)))
@@ -78,8 +81,9 @@ def seritler(t):
         if t >= t0: cita(F, i*w, t, kis((t-t0)/.1))
     for i in range(4):
         if not yk: centik4(F, i, t, tDort+i*.17+.05, 480*i+240, 84)
-        else: centik4(F, i, t, R[3]['son']+.12, 480*i+240, 84, a=.55); centik4(F, i, t, A('M05')+i*.16, 480*i+240, 84)
+        else: centik4(F, i, t, R[3]['son']+.12, 480*i+240, 84, a=.55); centik4(F, i, t, A('M05')+i*.16 if i < 3 else tM4+.18, 480*i+240, 84)
     return F
+def kirp4(w): return 0. if not 0 < w < .66 else float(sg(w, 0., .22)*(1-sg(w, .40, .66)))      # ağır göz kırpma: .66 sn
 def dortlu(t):
     """tahtaya dönüş: şeritlerin resmi ekrandan kapağın dörtgenine iner. -> (şeritler, u 0..1)"""
     return seritler(min(t, tKAP+.3)), io((t-tKAP)/.52)

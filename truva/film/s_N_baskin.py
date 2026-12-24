@@ -160,15 +160,39 @@ tYG = tSEH-.10                                         # yüzden şehre kesme
 def _gogus():
     """arkada atın beyaz göğsü: netlik dışında, ışığın ve gölgenin düştüğü perde"""
     k = (428., 962., 10.5); K = zemin(k, None); koy(K, 'g_at_kapali', kam=k); return cv2.GaussianBlur(K[0], (0, 0), 7*S)
+def _bas_yeri(p, xs, ys, x, y, sc, rt):
+    """ekran pikselinden başın kendi ölçüsüne: gölge ve tarama başla birlikte döner"""
+    c, s = math.cos(rt), math.sin(rt); X, Y = xs/S-x, ys/S-y; return p.mil[0]+(X*c+Y*s)/sc, p.mil[1]+(-X*s+Y*c)/sc
+BOYUN = [(853, 1027), (868, 1033), (875, 1036.5), (872.5, 1042), (873, 1048), (877, 1054), (850, 1054), (848, 1040)]
+_b = [(850.8, 1001.5, 6.2, .55), (850.6, 1005., 6.6, .60), (850.8, 1008.5, 6.4, .62), (851.2, 1012., 7.4, .62), (851.8, 1015.5, 8.6, .66), (852.6, 1019., 9.2, .70), (853.8, 1022.5, 9.0, .74), (855.4, 1026., 8.6, .80), (857.6, 1029.4, 8.2, .86), (860.6, 1032.6, 7.6, .90), (864.2, 1035.4, 6.8, .92)]
+YANAK = [([(a_+u*l_, b_+3.1*u*e_+.9*math.sin(math.pi*u)) for u in np.linspace(0, 1, 9)], e_) for a_, b_, l_, e_ in _b]      # yanağın altından çeneye inen tarama: oymadaki gibi eğik, uca doğru incelir
+def _yuz_isle(gv, p, x, y, sc, rt, T):
+    """düz mine yüze hacim: şapkanın ve yanağın gölgesi, çene altı, göz çukuru, tarama; boynu da burada (başın altında kalır)"""
+    F = gv[0]; q = lambda P: np.array([T(*v) for v in P])*S; A_, B_ = _bas_yeri(p, xx, yy, x, y, sc, rt); mx = F.max(2); ten = cv2.GaussianBlur((np.clip((F.min(2)-.36)*7, 0, 1)*np.clip(1-(mx-F.min(2)-.10)*8, 0, 1)*(A_ > 848)*(B_ < 1041)).astype(f32), (0, 0), .8*S)
+    G = lambda a, b, ra, rb: np.exp(-((A_-a)/ra)**2-((B_-b)/rb)**2); k_ = np.clip(.52*np.exp(-np.clip(A_-849.5-.10*np.abs(B_-1010), 0, None)/5.2)+.34*np.exp(-np.clip(B_-986.5, 0, None)/5.)+.40*np.clip((B_-1029+.42*(A_-862))/9, 0, 1)+.26*G(859, 1019, 6, 9)+.24*G(868, 1000.5, 8, 3.2)+.18*G(874, 1016.5, 2.6, 4), 0, .80)
+    F *= 1-(ten*k_)[..., None]*np.array((.70, .86, .94), f32); C = np.zeros((H, W), f32)[..., None].repeat(3, 2)
+    for P, e_ in YANAK: cizgi(C, q(P), .62*sc*S*e_*.55, (1., 1., 1.), .85, uc=(.5, .15))
+    for i in range(4): cizgi(C, q([(866+1.6*i, 1034.5+.4*i), (864.5+1.6*i, 1036.6+.3*i)]), .26*sc*S, (1., 1., 1.), .7)
+    F *= 1-(C[..., 0]*ten)[..., None]*np.array((.62, .74, .80), f32)
+MIGFER = [(-.30, .60), (-.36, .50), (-.41, .30), (-.43, .10), (-.41, -.08), (-.35, -.27), (-.21, -.43), (.0, -.50), (.22, -.46), (.38, -.29), (.45, -.04), (.43, .20), (.52, .42), (.36, .52), (.52, .66), (.86, .84), (1.12, 1.4), (1.2, 2.3), (-.70, 2.3), (-.66, 1.5), (-.56, 1.0), (-.38, .74)]
+SORGUC = [(-.30, -.40), (-.36, -.56), (-.22, -.73), (.06, -.83), (.34, -.79), (.60, -.57), (.75, -.20), (.79, .20), (.76, .58), (.66, .70), (.60, .40), (.555, .06), (.46, -.20), (.20, -.40), (-.08, -.42)]
+GOZLUK = [(-.37, -.01), (-.26, -.065), (-.13, -.02), (-.10, .03), (-.20, .055), (-.34, .05)]
+def miger_golge(t, u):
+    """sorguçlu miğfer, omuz ve boğaza uzanan kılıcın gölgesi (0..1). Miğferin burunluğu var, dudağı yok; nöbetçiden büyük"""
+    m = np.zeros((H, W), np.uint8); q = 520.*S; cx, cy = (1520+430*(1-u)-7*math.sin(t*3))*S, (470+40*(1-u))*S; k_ = float(sg(u, .55, .98)); dol = lambda P: cv2.fillPoly(m, [np.round((np.asarray(P)*q+(cx, cy))*8).astype(np.int32)], 255, cv2.LINE_AA, 3)
+    c = lambda P, n=150: egri(np.array(P+P[:1], np.float64), n); sr = c(SORGUC, 220); d = np.linalg.norm(sr-(0., .05), axis=1); sr = sr*(1+.030*np.abs(np.sin(np.arange(len(sr))*.62))*(d > .66))[:, None]; dol(c(MIGFER)); dol(sr); cv2.fillPoly(m, [np.round((c(GOZLUK)*q+(cx, cy))*8).astype(np.int32)], 0, cv2.LINE_AA, 3)
+    el_ = np.array((-.56+.10*(1-k_), 1.02)); a = math.radians(-138+34*(1-k_)); y_ = np.array((math.cos(a), math.sin(a))); n = np.array((-y_[1], y_[0])); dol([el_+y_*r+n*w for r, w in ((-.10, .030), (.05, .030), (.10, .046), (.34, .040), (.52, .056), (.64, .040), (.76, .0), (.64, -.040), (.52, -.056), (.34, -.040), (.10, -.046), (.05, -.030), (-.10, -.030))]); dol(egri(np.array([(-.30, .84), (-.52, .90), (-.66, .96), (-.65, 1.08), (-.52, 1.13), (-.20, 1.20), (-.30, .84)]), 60)+(el_-(-.56, 1.02)))      # yaprak ağızlı kısa kılıç: çapraz siperi yok (haç okunmasın)
+    return m.astype(f32)/255
 def yuz(t):
-    """uyur, soluk alır; meşale ışığı yaklaşır; sorguçlu bir miğferin gölgesi atın göğsünden kayıp yüzüne düşer; gözü açılır; kes"""
+    """uyur, soluk alır; meşale ışığı yaklaşır; arkasından yükselen miğferli birinin gölgesi önce atın göğsüne, sonra yüzüne düşer (gölgenin yüzü yok: miğfer, sorguç, kılıç); gözü açılır; kes"""
     F = _gogus().copy(); K = (F, kara()[1]); n = math.sin(2*math.pi*(t-tYZ)/2.4); yk = float(sg(t, tYZ-.1, tGOL-.1)); fl = titrek(t, 4); uy = O.vur(t, tUYAN, .09, 0, .08); p = parca('sK_bekci_bas'); sc = 7.7*(1+.012*(t-tYZ)); rt = .215+.012*n-.10*kis(uy); x, y = 760+4*n, 820-5*n-16*kis(uy); sag = np.clip((xx/W-.10)*1.2, 0, 1)[..., None]
-    M = kara(); u = cik((t-tGOL+.16)/.55); koy(M, 'g_asker_3', 2420-690*u-16*math.sin(t*3), 2065-20*u, KAM1, 13.2, dolu=((1., 1., 1.), 1.), rot=.03); m = cv2.GaussianBlur(np.clip(M[0][..., 0], 0, 1), (0, 0), 5.5*S)[..., None]*float(sg(t, tGOL-.18, tGOL-.06))      # miğfer, sorguç, mızrak: yalnız gölgesi
-    isk = np.array((.66, .60, .58), f32)*(1-.45*yk)+np.array((.16, .50, 1.02), f32)*yk*fl*(.35+.75*sag); F *= isk*(1-.80*m)
-    G = (F, K[1]); gv = kara(); koy(gv, p, x, y, KAM1, sc, rot=rt); al = np.clip(gv[0].max(2)*0+_ortu(p, x, y, sc, rt), 0, 1)[..., None]; c, s = math.cos(rt), math.sin(rt); T = lambda a, b: (x+((a-p.mil[0])*c-(b-p.mil[1])*s)*sc, y+((a-p.mil[0])*s+(b-p.mil[1])*c)*sc); ex, ey = T(865., 1006.); en = 14.5*sc
-    if uy < .98: goz_kapa(gv, ex, ey, en*1.06, 1-kis(uy), 1, rt, ten=(.84, .83, .88))
-    if uy > .02: b_ = O.gec(t, [(tUYAN-1, (.2, .9)), (tUYAN+.05, (1., -.35))], .08, 0, .05); goz(gv, ex+2, ey+1, en*.98, b_, kirp=1-kis(uy), rot=rt+.05, acik=.62, ustkapak=(.84, .83, .88), cizgi_=.8)
-    g2 = np.roll(m, int(-150*S), 1); isk2 = np.array((.78, .70, .66), f32)*(1-.40*yk)+np.array((.14, .46, .96), f32)*yk*fl*(.30+.85*sag); F *= 1-.45*cv2.GaussianBlur(np.roll(al[..., 0], (int(26*S), int(34*S)), (0, 1)), (0, 0), 20*S)[..., None]; F *= 1-al; F += gv[0]*isk2*(1-.66*g2)
+    u = cik((t-tGOL+.16)/.75); m = cv2.GaussianBlur(miger_golge(t, u), (0, 0), 6.*S)[..., None]*float(sg(t, tGOL-.18, tGOL-.06))
+    isk = np.array((.66, .60, .58), f32)*(1-.45*yk)+np.array((.16, .50, 1.02), f32)*yk*fl*(.35+.75*sag); F *= isk*(1-.84*m)
+    c, s = math.cos(rt), math.sin(rt); T = lambda a, b: (x+((a-p.mil[0])*c-(b-p.mil[1])*s)*sc, y+((a-p.mil[0])*s+(b-p.mil[1])*c)*sc); bo = np.array([T(*q) for q in egri(np.array(BOYUN+BOYUN[:1], np.float64), 60)])*S; bm = np.zeros((H, W), np.uint8); cv2.fillPoly(bm, [np.round(bo*8).astype(np.int32)], 255, cv2.LINE_AA, 3); bm = bm.astype(f32)[..., None]/255
+    gv = kara(); gv[0][:] = bm*np.array((.40, .35, .37), f32); [cizgi(gv[0], np.array([T(a_, 1037+2.7*i), T(a_+9-.7*i, 1039.4+2.7*i)])*S, .30*sc*S, (.13, .10, .12), .8, uc=(.3, .1)) for i, a_ in enumerate((857, 856, 855, 855, 856))]; koy(gv, p, x, y, KAM1, sc, rot=rt); al = np.maximum(np.clip(_ortu(p, x, y, sc, rt), 0, 1), bm[..., 0])[..., None]; ex, ey = T(865., 1006.); en = 14.5*sc; _yuz_isle(gv, p, x, y, sc, rt, T)
+    if uy < .98: goz_kapa(gv, ex, ey, en*1.06, 1-kis(uy), 1, rt, ten=(.70, .68, .73))
+    if uy > .02: b_ = O.gec(t, [(tUYAN-1, (.2, .9)), (tUYAN+.05, (1., -.35))], .08, 0, .05); goz(gv, ex+2, ey+1, en*.98, b_, kirp=1-kis(uy), rot=rt+.05, acik=.62, ustkapak=(.72, .70, .75), cizgi_=.8)
+    g2 = np.roll(m, int(-90*S), 1); isk2 = np.array((.78, .70, .66), f32)*(1-.40*yk)+np.array((.14, .46, .96), f32)*yk*fl*(.30+.85*sag); F *= 1-.45*cv2.GaussianBlur(np.roll(al[..., 0], (int(26*S), int(34*S)), (0, 1)), (0, 0), 20*S)[..., None]; F *= 1-al; F += gv[0]*isk2*(1-.60*g2)
     sil = np.clip(al-np.roll(al, int(-6*S), 1), 0, 1); F += sil*np.array((.10, .40, .95), f32)*yk*fl*(1-.5*g2)*.9      # yüzünün önünde ateş çizgisi
     if uy > .02: isik_noktasi(F, ex+en*.20, ey-en*.06, 6, 1.1*kis(uy)*fl, (.12, .48, 1.)); isik_noktasi(F, ex+en*.02, ey+en*.04, en*.42, .20*kis(uy), (.8, .85, .95))
     return K, KAM1
@@ -195,11 +219,13 @@ def kule(K, k, t, fl):
         if yk > KY_+30: continue
         q = (3+5*c_)*z*S; e = np.array(((x-X)*z*S+W/2, (yk-Y)*z*S+H/2)); th = d_*6+v*7; R = np.array([(math.cos(th), math.sin(th)), (-math.sin(th), math.cos(th))]); P = e+(np.array([(-1, -.6), (1, -.6), (1, .6), (-1, .6), (-1, -.6)])*q*.5) @ R; cv2.fillPoly(K[0], [np.round(P*8).astype(np.int32)], (.07, .13, .34), cv2.LINE_AA, 3); cizgi(K[0], P, 1.3*S, (.16, .55, 1.), .9)
 def duman_(K, k, t, L, a):
-    """kabaran duman (170r'nin oyma dumanı): dibi ateşten kızıl, tepesi kurşuni; yükselir, büyür, göğü kapatır"""
+    """kurşuni duman: önce yumuşak, koyu bir kütle, üstünde 170r'nin oyma kıvrımları soluk; dibi alevden biraz ısınır, yükseldikçe büyür, dağılır, kenarı yumuşar"""
     for i, (n, x, y, sc, fz) in enumerate(L):
         om = 4.2; p_ = ((t-tYG)/om+fz*.37+.35) % 1.; al = min(1., 1.7*math.sin(math.pi*p_)**.8)*a
         if al <= .02: continue
-        p = parca(f's_duman_{n}'); r = (1-p_)*kis((y-60)/260., .25, 1.); koy(K, p, x+22*math.sin(p_*2+i)+30*p_, y+66-190*p_, k, sc*(.72+.62*p_)*.62, rot=.22*math.sin(i*2.1)+.12*p_, ayna=bool(i % 2), a=al, ton=np.array((.46, .43, .56), f32)+np.array((-.10, .20, .95), f32)*r*titrek(t, i))
+        p = parca(f's_duman_{n}'); r = (1-p_)*kis((y-60)/260., .15, 1.); X_, Y_ = x+22*math.sin(p_*2+i)+30*p_, y+66-190*p_; q = sc*(.72+.62*p_)*.62; ak = dict(rot=.22*math.sin(i*2.1)+.12*p_, ayna=bool(i % 2))
+        koy(K, p, X_, Y_, k, q*1.16, a=al*.62, dolu=(tuple(np.array((.050, .046, .050), f32)+np.array((.0, .030, .105), f32)*r*titrek(t, i)), 1.), bul=(13+15*p_)*S, **ak)
+        koy(K, p, X_, Y_, k, q, a=al*(.62-.34*p_), ton=np.array((.40, .37, .37), f32)+np.array((-.05, .06, .26), f32)*r*titrek(t, i), bul=(.8+3.2*p_)*S, **ak)
 def yangin(t):
     k = kam_yan(t); X, Y, z = k; n = len(PEN); a, b = tSEH-.02, tYAN+.12; bas = lambda i: a+(b-a)*(RANK[i]/(n-1))**1.1; yan = [float(sg(t, bas(i), bas(i)+.10)) for i in range(n)]; K = zemin(k, yan, 1.9); F, E = K; koy(K, 'sN_kule_zemin', kam=k, ton=(.8, .8, .85)); g = float(sg(t, tSEH, tYAN+.55)); g2 = float(sg(t, tYAN-.2, tYAN+1.0)); fl = titrek(t); wx, wy = (xx-W/2)/(z*S)+X, (yy-H/2)/(z*S)+Y
     gok = np.clip((330-wy)/330, 0, 1); F *= 1-.35*g2*gok[..., None]; F += (gok*np.exp(-((wx-380)/420)**2)*g2*fl)[..., None]*np.array((.02, .055, .20), f32)      # gök kızarır
@@ -215,7 +241,7 @@ def yangin(t):
         if u > 0: SB.alev(K, nn, x, y+4, k, sc*(.35+.65*u)*(1+.05*gur(t, i, 2.)), t*1.25, i, min(1., u*2))
     df = np.clip(np.abs(F-F0).max(2)*7, 0, 1); df = cv2.GaussianBlur(df, (0, 0), 1.2*S)[..., None]; F *= 1+df*np.array((.25, .55, .55), f32)*fl; F += df*np.array((.0, .03, .10), f32); hl = cv2.resize(cv2.GaussianBlur(cv2.resize(df[..., 0], (W//8, H//8), interpolation=cv2.INTER_AREA), (0, 0), 5.5*S), (W, H), interpolation=cv2.INTER_LINEAR)[..., None]; F += hl*np.array((.012, .070, .22), f32)*fl      # alevler kendi ışığını saçar
     duman_(K, k, t+.8, DMN[7:], g2); hale(F, k, yan, 1.2*(1-.7*g2), 7.)
-    if t > tKULE+.40: O.kivilcim(F, k, KX-20, KY_-6, t, tKULE+.50, n=90, hiz=330, sure=1.2, r=2.8, tohum=5, aci=-1.57, yay_=2.6, guc=1.3); cb = float(zrf_(t, tKULE+.42, .30, .6, 1.2)); [koy(K, f's_duman_{n}', KX+dx, KY_+22-26*kis((t-tKULE-.42)/1.2), k, sc*(.5+.7*kis((t-tKULE-.42)/.9)), ayna=ay_, a=cb, ton=np.array((.30, .46, .95), f32)*fl) for n, dx, sc, ay_ in ((3, -46, .62, False), (1, 34, .56, True), (2, -4, .66, False))]
+    if t > tKULE+.40: O.kivilcim(F, k, KX-20, KY_-6, t, tKULE+.50, n=90, hiz=330, sure=1.2, r=2.8, tohum=5, aci=-1.57, yay_=2.6, guc=1.3); cb = float(zrf_(t, tKULE+.42, .30, .6, 1.2)); [koy(K, f's_duman_{n}', KX+dx, KY_+22-26*kis((t-tKULE-.42)/1.2), k, sc*(.5+.7*kis((t-tKULE-.42)/.9)), ayna=ay_, a=cb*.8, bul=1.6*S, ton=np.array((.34, .38, .52), f32)*fl) for n, dx, sc, ay_ in ((3, -46, .62, False), (1, 34, .56, True), (2, -4, .66, False))]
     ates.kivilcim(K, k, t, n=90, a=g2) if g2 > .1 else None
     A_ = kara(); koy(A_, 'g_at_acik', ATX, ATY, k, 1.); al = np.clip(A_[0].max(2)*0+cv2.GaussianBlur((A_[0].max(2) > .004).astype(f32), (0, 0), .8*max(.6, S)), 0, 1); D = kara(); koy(D, 'g_at_acik', ATX, ATY, k, 1., dolu=((1., 1., 1.), 1.)); al = np.clip(D[0][..., 0], 0, 1)      # at: soldaki ateş gövdesinde dalgalanır, sağı karanlık
     u = (wx-(ATX-125))/295; dal = .62+.24*np.sin(wy*.045+t*5.1+u*3)+.16*np.sin(wy*.11-t*8.3+u*7)+.10*gur(t, 3, 9.); Li = g*fl*np.clip(1.15-1.15*u, 0, 1.2)**1.2*np.clip(dal, .15, 1.2); nx = (A_[1][..., 1]-.5)*2.2; Li = Li*np.clip(1-nx*1.2, .35, 1.7); sil = np.clip(al-np.roll(al, int(7*S), 1), 0, 1); C = A_[0]*(np.array((.52, .44, .40), f32)*(1-.45*g)+Li[..., None]*np.array((.26, .74, 1.42), f32)); C += (sil*g*fl)[..., None]*np.array((.10, .42, .95), f32)*.8; F *= 1-al[..., None]; F += C*al[..., None]; E[..., 0] *= 1-al

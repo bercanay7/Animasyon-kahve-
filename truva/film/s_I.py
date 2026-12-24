@@ -2,7 +2,7 @@
 I01 biz surun içindeyiz: atın göğsü kemere sıkışır, taş çatlar · aynı kadraj açılır: on çentik parlar, üç Truvalı kazmayla çentiklerin üstüne vurur; duvar kendi ağırlığıyla iner, toz.
 I02 atın ayağına teker takılır · ilmek boynuna oturur ve orada kalır · üç çocuk ipin altında birbirini omuzlar; en küçüğü parmağının ucuyla dokunur (altın bütün ip boyunca koşar), sonra ipe asılır.
 I03-I08 TEK SABİT KADRAJ (s_I_esik.py): solda at, ortada eşik ve söve, sağda çekenler. İp gerilir, at yürür, teker eşiğe çarpar, sekip geri yuvarlanır, demir sesi, herkes donar, başlar karna döner. Dört kez; her seferinde bekleme kısalır, bakan azalır, dördüncüde kimse bakmaz. Çocuk her durakta söveye bir çentik atar: I II III IIII.
-"daha yüksek sesle söylediler": teker eşiği tırmanır, atın gölgesi söyleyenlerin üstünden geçip kadrajı karartır · karanlıktan çocuk: kulaklarını kapatmış söylüyor; ardında kapalı kapağın yanındaki budak deliğinden bir göz önce ona, sonra BİZE bakar (imza). Sola savrulma."""
+"daha yüksek sesle söylediler": teker eşiği tırmanır, atın gölgesi söyleyenlerin üstünden geçip kadrajı karartır · karanlıktan çocuk: ipe asılmış, gözü sımsıkı yumulu, bağıra bağıra söylüyor; omzunun yanındaki budak deliğinden bir göz ona bakar (imza). Sola savrulma."""
 from motor import *
 from zaman import A, hikaye, Z
 import motor, oyun as O, kass_oyna as KO, s_I_cocuk as CO, s_I_duvar as DU, s_I_insan as IN, s_I_esik as ES
@@ -98,28 +98,38 @@ def yakin_kare(t): f, k = (ES.teker_kare, ES.kam_teker) if t < tP1 else (ES.boyu
 # ---------------------------------------------------------------- I03-I08: tek sabit kadraj, dört kez
 KAM_W = (100., -236., 1.34)
 def kam_w(t): s = O.sars(t, [(tJ1, 13.), (tJ2, 10.), (tJ3, 8.), (tJ4, 6.), (tSOY-.04, 6.)]); return KAM_W[0]+s[0]/1.34, KAM_W[1]+s[1]/1.34, KAM_W[2]
+YAKIN = ((max(tKES-.12, DEM[0]+1.05), min(tKES+1.35, tCK-.35), (272., -276., 3.45)), (max(tBU+.18, DEM[1]+.92), tCAB-.05, (362., -296., 4.4)), (max(A('I07@Üçüncüde')-.02, DEM[2]+.80), tCK4-.05, (596., -292., 4.1)), (max(tDRT+.02, DEM[3]+.72), tYUK+.17, (452., -264., 3.62)))      # her duruşun yüz planı: donan ve dönen başlar · vazgeçen tek baş · susmayan ağızlar · yumulu gözler
+def kam_g(t):
+    """sabit geniş kadraj; dört duruşta birer düz kesme yakın plan (aynı dünya, yalnız kamera)"""
+    for a, b, (x, y, z) in YAKIN:
+        if a <= t < b: u = (t-a)/(b-a); q, w = el(t, 1.6, 9); z = z*(1+.045*u); return x+q/z, y+w/z, z
+    return kam_w(t)
 def genis_kare(t):
-    kam = kam_w(t); K = levha('sI_esik').ciz(kam); ES.uzak_sove(K, kam); ES.soyleyenler(K, kam, t); koy(K, 'sI_esik2', 0, 0, kam); bk = O.gec(t, [(T0, (.55, .15)), (DEM[0]+.10, (.2, .3)), (tKES+.9, (.6, 1.)), (tCK, (.6, .1)), (DEM[1]+.1, (.0, .1)), (tBU, (.6, .2)), (tCK4, (.6, .1))], .30, 0, .02); kp = max([O.zarf(t, a, .04, .05, .10) for a in (tJ1, tJ2, tJ3, tJ4, tCK)]); ES.at_grubu(K, kam, t, bakis=bk, kirp=kp); Lh = [p for i in range(5) for p in ES.el_yeri(t, i)[2:]]
+    kam = kam_g(t); yk = kam[2] > 2
+    if yk:                                              # levhanın kendi insanları
+        import s_I_yakin as YP
+        i, (a, b, _) = next((i, q) for i, q in enumerate(YAKIN) if q[0] <= t < q[1]); K = YP.plan(i, t, a, b, kam); ES.demir(K, kam, t); return bitis(K, t, kam, lambda v: kam, lx=.1, od=.35)
+    K = levha('sI_esik').ciz(kam); ES.uzak_sove(K, kam); ES.soyleyenler(K, kam, t); koy(K, 'sI_esik2', 0, 0, kam, ton=(1.22, 1.22, 1.18)); bk = O.gec(t, [(T0, (.55, .15)), (DEM[0]+.10, (.2, .3)), (tKES+.9, (.6, 1.)), (tCK, (.6, .1)), (DEM[1]+.1, (.0, .1)), (tBU, (.6, .2)), (tCK4, (.6, .1))], .30, 0, .02); kp = max([O.zarf(t, a, .04, .05, .10) for a in (tJ1, tJ2, tJ3, tJ4, tCK)]); ES.at_grubu(K, kam, t, bakis=bk, kirp=kp); Lh = [p for i in range(5) for p in ES.el_yeri(t, i)[2:]]
     YM = ES.cekenler(K, kam, t); ES.halat(K, kam, t, Lh); IN.yumruklar(K, kam, YM); ES.yavrular(K, kam, t, ES.YAV, Lh)
     if t < tJ1+.06: ES.kucuk_koy(K, kam, t)
     ES.moloz(K, kam); ES.sove(K, kam, t)
     if t >= tJ1+.06: ES.kucuk_koy(K, kam, t)
     F = K[0]
-    for a, g in ((tJ1, .6), (tJ2, .5), (tJ3, .42), (tJ4, .36), (tSOY-.04, .4)): O.toz(F, kam, -62, 6, t, a, en=120, yuk=46, n=14, sure=1.2, guc=g, renk=(.60, .66, .70), tohum=int(a) % 60)
-    ES.golge_at(K, kam, t); ES.demir(K, kam, t); return bitis(K, t, kam, kam_w)
+    for a, g in ((tJ1, .6), (tJ2, .5), (tJ3, .42), (tJ4, .36), (tSOY-.04, .4)): O.toz(F, kam, -62, 6, t, a, en=120, yuk=46, n=14, sure=1.2, guc=g, renk=(.60, .66, .70), tohum=int(a) % 60); O.kivilcim(F, kam, -59, -40, t, a, n=12, hiz=170, sure=.45, r=2.2, tohum=int(a) % 50) if a < tSOY-.1 else None
+    ES.golge_at(K, kam, t); ES.demir(K, kam, t); return bitis(K, t, kam, kam_w if not yk else (lambda v: kam), od=.45 if yk else 0.)
 # ---------------------------------------------------------------- karanlıktan çocuk: vazgeçiş ve arkasındaki göz
-SX, SY, SF, AYF = 712., 868., 1.9, 664-BUDAK[1]*1.9
-def hxf(t): return 758+(431-BUDAK[0])*SF+(t-tBIZ)*20.                          # kapağın ortası; budak deliği tBIZ anında çocuğun başının sağ üstünde
+SX, SY, SF = 712., 868., 1.9; AYF = SY-124-BUDAK[1]*SF
+def hxf(t): return SX-98+(431-BUDAK[0])*SF+(t-tBIZ)*16.                        # kapağın ortası; budak deliği tBIZ anında çocuğun omzunun yanında
 def kam_son(t):
-    y = [(tKAR-.1, (SX+4, SY-136, 5.3)), (tGOZ, (SX+14, SY-150, 5.8), io), (tSON-.26, (SX+18, SY-157, 6.35), io), (tSON+.10, (150, SY-150, 5.6), lambda u: u**2.2)]; x, y_, z = yol(t, duz(y)); a, b = el(t, 2.0, 11); return x+a/z, y_+b/z, z
+    y = [(tKAR-.1, (SX-20, SY-134, 5.7)), (tGOZ, (SX-26, SY-138, 6.1), io), (tSON-.26, (SX-29, SY-140, 6.5), io), (tSON+.10, (150, SY-150, 5.6), lambda u: u**2.2)]; x, y_, z = yol(t, duz(y)); a, b = el(t, 2.0, 11); return x+a/z, y_+b/z, z
 def son_kare(t):
+    """o da şarkıya kaçar: gözünü sımsıkı yumar, ipe asılıp bağırır; omzunun yanındaki delikten bir göz ona bakar"""
     kam = kam_son(t); K = levha('164v_z').ciz(kam); F, E = K; F *= .55; g = (kam[0]/SF, (kam[1]-AYF)/SF, kam[2]*SF); dx = hxf(t)/SF-431; yer = KO.at(K, g, 330+dx, 1262, rot=.004*math.sin(t*5), t=t, ac=0., bakis=(.6, .1), celenk=0)
-    a = float(sg(t, tGOZ-.12, tGOZ+.18)); budak_goz(K, g, yer, bakis=O.gec(t, [(tGOZ-1, (.7, .2)), (tGOZ+.08, (-.95, .45)), (tBIZ, (-.06, .10))], .14, 0, .04), kirp=0., a=min(1., a*1.5), gir=a, delik=float(sg(t, tGOZ-.26, tGOZ-.10)))      # budak düşer, ardından göz
-    ku = float(sg(t, tKUL, tKUL+.20)); kap = float(sg(t, tKAP-.12, tKAP)); sk = float(sg(t, tSAR, tSAR+.25))
-    def eli(s_):
-        o = (SX+s_*15.6, SY-123.); a, m, k = (o[0]+s_*9, o[1]+60), (o[0]-s_*7.5, o[1]-1), (SX+1.5+s_*21, SY-CO.yb(-150, .96)); v = ku*2 if ku < .5 else ku*2-1; p, q = (a, m) if ku < .5 else (m, k); return ('avuc', (p[0]+(q[0]-p[0])*v, p[1]+(q[1]-p[1])*v), s_ if ku < .5 else -s_)
-    CO.cocuk(K, kam, t, SX, SY, .96, bas_rot=-.06*(1-ku)+.05*math.sin(t*5.2)*sk, bakis=(-.8, -.3), kirp=kap, agiz=max(.35*(1-kap), .95*KO.sarki(t, 3, 1., 1.25)*sk), kas=-1.+.3*sk, tac=.14+.05*ku, tac_rot=-.06*(1-ku), sag=eli(1), sol=eli(-1), ust=ku > .30, ziplama=2.2*sk*abs(math.sin(t*4.2)), golge=.25)
-    F = bitis(K, t, kam, kam_son, od=.8); return F*(.06+.94*float(sg(t, tKAR-.02, tKAR+.34)))      # atın gölgesi üstünden çekilir
+    a = float(sg(t, tGOZ-.12, tGOZ+.18)); budak_goz(K, g, yer, bakis=O.gec(t, [(tGOZ-1, (-.5, .3)), (tGOZ+.10, (.80, .10)), (tBIZ, (.95, -.30))], .14, 0, .04), kirp=O.zarf(t, tBIZ+.34, .05, .02, .07), a=min(1., a*1.5), gir=a)
+    yum = float(sg(t, tKAP-.12, tKAP)); sk = float(sg(t, tKAR, tKAR+.2)); r = math.sin((t-tKAR)*2*math.pi*1.45); as_ = .5+.5*r; h1, h2 = (SX+38-7*as_, SY-114+3*as_), (SX+11-7*as_, SY-97+3*as_); uz = (SX+240., SY-250.+4*r)
+    O.ip(K, kam, [uz, h1, h2, (SX-20, SY-50), (SX-34, SY+30)], kalin=7.6, gergin=.9, t=t, titre=.8*as_, sark=26, golge=.3, **ES.IPR)
+    CO.cocuk(K, kam, t, SX+2, SY, .96, egil=-.20-.07*as_, bas_rot=-.13+.05*r, bakis=(.7, -.2), kirp=yum, agiz=min(1., .80+.30*KO.sarki(t, 3, 1., 1.25))*sk+.3*(1-sk), kas=-1., tac=.14, tac_rot=-.05, sag=('tut', h1, 1), sol=('tut', h2, 1), ziplama=1.6*as_, golge=.25)
+    F = bitis(K, t, kam, kam_son, od=.7); return F*(.06+.94*float(sg(t, tKAR-.02, tKAR+.34)))      # atın gölgesi üstünden çekilir
 @functools.lru_cache(1)
 def onceki():
     try:

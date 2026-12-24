@@ -55,10 +55,13 @@ def sepet(K, Yr, t, yuk=0., p=0.):
     P = np.array([(-9, -18), (9, -18), (5.6, 0), (-5.6, 0)])+o; _doldur(F, Yr.ek(P), kr, 1.); q = lambda a, b, k: _ciz(F, Yr.ek(np.array([a, b])), max(.6*S, k*g), ac, .95)
     q(P[0], P[1], 2.); q(P[0], P[3], 1.6); q(P[1], P[2], 1.6); q(P[3], P[2], 1.8); [q(o+(v, -18), o+(v*.62, 0), 1.2) for v in (-4.6, 0, 4.6)]; q(o+(-7.4, -9.5), o+(7.4, -9.5), 1.1); return Yr.dunya(o+(0, -15.))
 def tayfa(K, Yr, t, p=0., a=1.):
-    """kıçın korkuluğu ardında başkomutan ve iki adam; ateş yanınca yüzleri tutuşur. Gövdeden sonra çizilir (istralya yüzlerinin önünden geçmesin); korkuluğun üst kenarında kesilir"""
-    kam = Yr.kam; sc = Yr.sc; tn = np.array((.50, .43, .40), f32)*(1-p)+np.array((.80, .98, 1.12), f32)*p; n = math.sin(t*1.9); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(Yr.ek(np.array([(4, 60), (112, 60), (104, 240), (97, 238.6), (18, 222.6), (4, 221)]))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)*f32(a/255)
-    for ad, xs, ys, b, ay_, eg in (('sK_tayfa_1', 84., 238., .68, True, .03), ('sK_tayfa_2', 63., 228., .68, True, -.02)): x, y = Yr.dunya((xs, ys+.6*math.sin(t*1.6+xs))); koy(K, ad, x, y, kam, sc*b, rot=Yr.rot+eg*n, ayna=ay_, ton=tn, maske=m)
-    x, y = Yr.dunya((46., 302.)); koy(K, 'g_asker_4', x, y, kam, sc*.62, rot=Yr.rot+.012*n, ayna=False, ton=tn, maske=m)
+    """kıçın korkuluğu ardında başkomutan ve iki adam; ateş yanınca kenarları tutuşur, yüzleri karanlıkta kalır. Gövdeden sonra çizilir (istralya yüzlerinin önünden geçmesin); korkuluğun üst kenarında kesilir"""
+    kam = Yr.kam; sc = Yr.sc; tn = np.array((.16, .13, .115), f32)*(1-p)+np.array((.035, .042, .055), f32)*p; kr = np.array((.42, .36, .30), f32)*(1-p)+np.array((.16, .56, 1.16), f32)*p; n = math.sin(t*1.9); m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(Yr.ek(np.array([(4, 60), (112, 60), (104, 240), (97, 238.6), (18, 222.6), (4, 221)]))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)*f32(a/255)
+    def siluet(ad, x, y, s_, r, ay):                   # yüzleri okunmaz: karanlık gövde, ateşe bakan kenarında ışık çizgisi
+        for q, g in ((3.4, 1.), (1.7, .8)): koy(K, ad, x+q/kam[2], y-.75*q/kam[2], kam, s_, rot=r, ayna=ay, dolu=(tuple(kr*g), 1.), maske=m)
+        koy(K, ad, x, y, kam, s_, rot=r, ayna=ay, ton=tn, maske=m)
+    for ad, xs, ys, b, ay_, eg in (('sK_tayfa_1', 84., 238., .68, True, .03), ('sK_tayfa_2', 63., 228., .68, True, -.02)): x, y = Yr.dunya((xs, ys+.6*math.sin(t*1.6+xs))); siluet(ad, x, y, sc*b, Yr.rot+eg*n, ay_)
+    x, y = Yr.dunya((46., 302.)); siluet('g_asker_4', x, y, sc*.62, Yr.rot+.012*n, False)
 def gemi(K, kam, x, y, sc, t, yel=(1., 1.), koyu=.80, ay=1., rot=None, ayna=True, maske=None, faz=0., p=0., tayfali=False, yuk=0., a=1., ton=(.95, .76, .64), sal=1.):
     """bütün gemi. (x,y): su çizgisinin ortası (dünya). yel: ana ve ön yelkenin açıklığı. koyu: gece karası (1 siluet). ay: kenara vuran ay (sağdan, arkadan). p: kendi ateşinin gücü. Döner: (Yer, ateşin dibi)"""
     r = (.013*math.sin(t*1.15+faz) if rot is None else rot)*sal; y = y+1.3*sc*math.sin(t*1.5+faz)*sal; Yr = Yer(kam, x, y, sc, r, ayna); g = Yr.g; F, E = K; yo = Yr.yon

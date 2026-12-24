@@ -305,9 +305,9 @@ def top(F, kam, t):
     X, Y, z = kam; ax, ay = ((9084-X)*z)/960, ((655-Y)*z)/540; w = git(kis(v*1.25-.25), 2.); cx, cy = ax*w, .04+(ay-.04)*w-.35*math.sin(math.pi*w)*.6
     if v < 1: F = tas(F, max(0., 1-cik(kis(v*1.9))), cx, cy)
     l = float(sg(v, .15, .4))*(1-.75*float(sg(t, tC0+.55, tC0+1.))); isik_noktasi(F, cx*960+960, cy*540+540, 62-34*w, 1.5*l, (.62, .88, 1.)); isik_noktasi(F, cx*960+960, cy*540+540, 190-60*w, .45*l, (.36, .72, 1.)); return F
-tDN0, tDN1 = tKIM-.08, tODY-.40                        # "Kimin canı, dedik": masalı dinleyen üç yüz, sırıtıyorlar (s_F_dinle)
+tDN0, tDN1 = tKIM-.08, tODY-.40                        # "Kimin canı, dedik": masalı dinleyen üç yüz; sırıtış önce çocukta, sonra sakallıda, en son külahlıda ölür (s_F_dinle)
 def bol_c(t):
-    if tDN0 <= t < tDN1: return D.dinle_plan(t, 0., 1., t0=tDN0, yaklas=1.+.045*g_(t, tDN0, tDN1-tDN0))
+    if tDN0 <= t < tDN1: return D.dinle_plan(t, .38+.62*float(sg(t, tDN0+.04, tDN0+.62)), 1., yaklas=1.+.075*g_(t, tDN0, tDN1-tDN0))
     kam = kam_c(t); K = zemin(kam, t); kz = kam[0] < 12000
     if kz: kiz_(K, kam, t)
     ruzgar(K, kam, t)

@@ -50,15 +50,15 @@ def yas_ciz(K, kam, x, y, r, a=0.):
     f = F[y0:y1, x0:x1]; go = cv2.GaussianBlur(m(1.05, .5, .9), (0, 0), max(.6, .5*R_))[..., None]; f *= 1-.45*go; k = m(1.22); f *= 1-k; f += k*np.array((.10, .08, .09), f32); k = m(1.); yk = np.clip((yy[y0:y1, x0:x1]-(cy-1.2*R_))/(2.4*R_), 0, 1)[..., None]; f *= 1-k; f += k*(np.array((.86, .80, .78), f32)*(1-.42*yk)); k = m(.34, -.28, .10); f *= 1-k; f += k*1.05; return K
 def kucak(K, kam, t, don=None):
     g = kis((t-tCT+.12)/(tIN-tCT+.12)); u = 1-(1-g)**2; ov = math.exp(-6*max(0, t-tIN))*math.sin(9*max(0, t-tIN)) if t > tIN else 0.           # yaklaşma; değince hafif sıkışma
-    n = N+(54*(1-u)-5*ov, -8*(1-u)+3*ov); k0 = N+(30-48*(1-u)+4*ov, 58-6*(1-u)+3*ov); nf = math.sin(t*2.4)
-    h = yum1(t, tIN-.10, tIN+.42); h = h*h*(3-2*h); kb = .34+.38*h+.012*nf; hic = O.zarf(t, tIN+.34, .09, .04, .22)                             # kralın başı omza düşer, bir kez hıçkırır
+    n = N+(54*(1-u)-5*ov, -8*(1-u)+3*ov); k0 = N+(46-48*(1-u)+4*ov, 58-6*(1-u)+3*ov); nf = math.sin(t*2.4)
+    h = yum1(t, tIN-.10, tIN+.42); h = h*h*(3-2*h); kb = .32+.34*h+.012*nf; hic = O.zarf(t, tIN+.34, .09, .04, .22)                             # kralın başı omza düşer, bir kez hıçkırır
     acik = 1-u if t < tIN else 0.; vr = O.zarf(t, tIN+.30, .10, .03, .13); kal = max(vr, yum1(t, tDN-.13, tDN+.05)*(1-yum1(t, tDN+.10, tDN+.22)))      # kol iner; el bir kez vurur, ikinciye kalkmışken film donar
     sb = -.06+.16*yum1(t, tIN-.05, tIN+.30)+.05*hic; go = yum1(t, tDN-.17, tDN+.20); bk = (-.15-.85*go, .75-.85*go); kg = max(yum1(t, tIN-.08, tIN+.06)*(1-yum1(t, tDN-.34, tDN-.20)), .03)
     if don is not None: bk, kg = (0., 0.), max(.0, 1-abs(don-.55)/.09)
-    koy(K, 'sF2_ssirt', *n, kam, rot=-.05+.03*(1-u), golge=.4, gx=8, gy=10, gb=14); r, dx, dy = P._donus('sinon', sb); P._koy(K, 'p_sinon_bas', P.yuz_sinon(bk, min(1, kg), .10, .62), n[0]+dx, n[1]+dy-1.2*nf*.5, kam, 1., r-.05+.03*(1-u), dict(golge=.35))
-    kr = .02*(1-u)-.012*hic; koy(K, 'sF2_ksirt', *k0, kam, rot=kr, golge=.45, gx=8, gy=10, gb=14)
-    e2 = yum1(t, tIN-.02, tIN+.20); el_koy(K, 'sF2_elm', kam, n[0]-150+78*(1-e2), n[1]+72+84*(1-e2)-2*hic, .60, -.24+.62*(1-e2), ayna=True)       # genç adamın çözülen eli kralın sırtını kavrar
-    s = k0+don2((-58, 48), kr); sr = .02+.34*acik-.05*kal; ag = s+don2((96, 74), sr); hr = .04+.40*acik-.20*kal
+    koy(K, 'sF2_ssirt', n[0]+20, n[1]+4, kam, rot=-.05+.03*(1-u), golge=.4, gx=8, gy=10, gb=14); r, dx, dy = P._donus('sinon', sb); P._koy(K, 'p_sinon_bas', P.yuz_sinon(bk, min(1, kg), .10, .62), n[0]+dx, n[1]+dy-1.2*nf*.5, kam, 1., r-.05+.03*(1-u), dict(golge=.35))
+    kr = .02*(1-u)-.012*hic; koy(K, 'sF2_ksirt2', *k0, kam, rot=kr, golge=.62, gx=-3, gy=-9, gb=10); A_ = (np.zeros((H, W, 3), f32), np.zeros((H, W, 3), f32)); koy(A_, 'sF2_ksirt2', *k0, kam, rot=kr, dolu=((1., 1., 1.), 1.))          # kralın omzu genç adamın çenesinin önünden geçer; gölgesi yüzüne düşer
+    e2 = yum1(t, tIN-.10, tIN+.18); koy(K, 'sF2_elm', k0[0]-184-74*(1-e2), k0[1]+66+16*(1-e2)-2*hic, kam, sc=.56, rot=.26+.20*(1-e2)+.03*math.sin(t*2.1), golge=.5, gx=5, gy=9, gb=9, maske=A_[0][..., 1])       # genç adamın eli, yeşil yeniyle, kralın sırtının ardından dolanır
+    s = k0+don2((-46, 60), kr); sr = .02+.34*acik-.05*kal; ag = s+don2((96, 74), sr); hr = .04+.40*acik-.20*kal
     koy(K, 'sF2_elk', ag[0]+4+3*kal, ag[1]-2*kal, kam, sc=.60, rot=hr, golge=.5-.12*kal, gx=6+8*kal, gy=9+14*kal, gb=9+7*kal); koy(K, 'sF2_kust', *s, kam, rot=sr, golge=.5, gx=6, gy=10, gb=10)
     rb, dx, dy = kb, 0., 0.; kay = yum1(t, tKAY, tKOP); kay = kay*kay; ta = max(0., t-tKOP); m0 = k0+(0, 0); yer = m0+don2((29+9*kay, -186+3*kay), kb); tr = kb+.16*kay
     if ta > 0: yer = yer+np.array((196*ta, 30*ta+470*ta*ta)); tr += 2.1*ta+.5*ta*ta

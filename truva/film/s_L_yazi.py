@@ -26,21 +26,27 @@ ALF = dict(
  Y=[([(-6.6, -35.6), (-1, -36.6), (5, -36.6)], [2.2, 3.8, 2.4]), ([(-.4, -36.2), (6, -26), (12.4, -16.6)], [5.4, 5.2, 4.6]), ([(25.4, -36.6), (18.6, -26), (12.6, -16.8)], [3.6, 3.2, 3.4]), ([(20, -36), (25.6, -37), (31.4, -38)], [2, 3.6, 2]), ([(12.4, -17), (12.8, -8), (13, -.8)], [4.8, 4.8, 5]), ([(5.6, .6), (13, 0), (20.6, -.8)], [2.4, 4, 2.2])],
  C=[([(26.4, -30.4), (22, -35.4), (14.6, -37.4), (6.4, -34), (1, -25.6), (.4, -14.6), (5, -5), (13, -.4), (21.4, -2), (27.4, -8)], [2.2, 3.6, 4, 5, 6, 6.2, 5.4, 4.4, 3.6, 2]), ([(26.4, -36.6), (26.8, -32), (26, -28)], [1.6, 3, 1.4])],
  O=[([(18, -37), (27, -33.6), (33.2, -25), (32.6, -14), (27, -5), (18.6, -.4), (9.4, -3), (2.8, -10), (.4, -18.6), (3.6, -28), (9.8, -34.4), (18, -37)], [3.2, 5.2, 6.2, 6.2, 5.6, 3.8, 4.2, 5.6, 6.2, 5.6, 4, 3.2])])
+ALF['G'] = [([(26.4, -30.4), (22, -35.4), (14.6, -37.4), (6.4, -34), (1, -25.6), (.4, -14.6), (5, -5), (13, -.4), (20.6, -1.2), (25.8, -4.4)], [2.2, 3.6, 4, 5, 6, 6.2, 5.4, 4.4, 3.6, 3]), ([(26.4, -36.6), (26.8, -32), (26, -28)], [1.6, 3, 1.4]), ([(25.8, -16.8), (26, -9), (25.6, -2.2)], [4.6, 4.6, 3.6]), ([(18.4, -16.6), (25.8, -17.2), (32.8, -17.7)], [2.2, 3.8, 2.2])]
+ALF['Ğ'] = ALF['G']+[([(7.6, -48.4), (11.2, -44.8), (16.4, -43.6), (21.6, -45.2), (24.8, -49.2)], [1.8, 3.5, 3.9, 3.5, 1.8])]
 ALF['İ'] = ALF['I']+[([(-1., -45.4), (1.5, -45.1)], [6., 6.])]
-YAZI = dict(rahip='DELİRDİNİZ Mİ', kral='ARTIK BİZDENSİN', kass='TRUVA YANACAK', sinon='SINON')
+YAZI = dict(rahip='DELİRDİNİZ Mİ', kral='ARTIK BİZDENSİN', kass='TRUVA YANACAK', sinon='SINON', kayit='NE  OLDUYSA\nANLATACAĞIM')
+SATIR = 55.; boy_ = lambda ad: H0+SATIR*YAZI[ad].count('\n')          # iki satırlı şerit: satır arası; şeridin boyu
 KERN = {'KA': -5, 'YA': -8, 'VA': -9, 'UV': -3, 'AT': -6, 'RT': -3, 'AC': -3, 'NA': -3, 'AN': -2, 'TR': -2, 'TI': -1, 'RU': -2}
-RENK = dict(rahip=((.13, .10, .60), (.40, .36, .78)), kral=((.66, .56, .16), (.80, .74, .56)), kass=((.56, .25, .40), (.76, .60, .68)), sinon=((.40, .60, .74), (.62, .72, .80)))     # kenar fırçasının rengi (BGR): herkesin teli kendi renginde
+RENK = dict(rahip=((.13, .10, .60), (.40, .36, .78)), kral=((.66, .56, .16), (.80, .74, .56)), kass=((.56, .25, .40), (.76, .60, .68)), sinon=((.40, .60, .74), (.62, .72, .80)), kayit=((.30, .60, .82), (.62, .74, .84)))     # kenar fırçasının rengi (BGR): herkesin teli kendi renginde
 def _uc(c): L = ALF[c]; return min(min(p[0] for p in q)-max(w)/2 for q, w in L), max(max(p[0] for p in q)+max(w)/2 for q, w in L)
 @functools.lru_cache(None)
 def dizgi(ad):
-    """[(harf, ortasının x'i)], şeridin eni"""
-    x, o, on = KEN, [], ''
-    for c in YAZI[ad]:
-        if c == ' ': x += BOS-ARA; on = ''; continue
-        a, b = _uc(c); x += KERN.get(on+c, 0); o.append((c, x+(b-a)/2)); x += b-a+ARA; on = c
-    return tuple(o), x-ARA+KEN
-def yer(ad, i): L, _ = dizgi(ad); return L[i][1], TAB-18.5
-DOSYA = {'İ': 'II'}
+    """[(harf, ortasının x'i, y'si)], şeridin eni; satırlar ortalanır"""
+    R_ = []
+    for sat in YAZI[ad].split('\n'):
+        x, o, on = KEN, [], ''
+        for c in sat:
+            if c == ' ': x += BOS-ARA; on = ''; continue
+            a, b = _uc(c); x += KERN.get(on+c, 0); o.append((c, x+(b-a)/2)); x += b-a+ARA; on = c
+        R_.append((o, x-ARA+KEN))
+    en = max(e for _, e in R_); return tuple((c, x+(en-e)/2, TAB-18.5+SATIR*j) for j, (o, e) in enumerate(R_) for c, x in o), en
+def yer(ad, i): L, _ = dizgi(ad); return L[i][1:]
+DOSYA = {'İ': 'II', 'Ğ': 'GG'}
 def harf_ad(c): return 'sL_h_'+DOSYA.get(c, c)
 # ---------------------------------------------------------------- parçalar
 def _kaydet(ad, C, A, k, x0, y0, mil, cik=4.):
@@ -48,16 +54,17 @@ def _kaydet(ad, C, A, k, x0, y0, mil, cik=4.):
 def _bos(ad, t):
     import portre_serit as PS
     from portre_serit import R, puruz, bula, yon as yn, akan, gurultu
-    en = dizgi(ad)[1]; r = np.random.default_rng(t); xs = np.arange(12, en-11, 46.); us = [(float(x), 2.4+1.3*math.sin(x/37.+t)) for x in xs]; al = [(float(x), H0-2.2+1.2*math.sin(x/43.+t*2)) for x in xs[::-1]]
-    sinir = [(5, 3.4)]+us+[(en-4, 3.6), (en-7, H0*.24), (en-13, H0*.5), (en-8, H0*.76), (en-4.4, H0-3)]+al+[(5.4, H0-2.4), (3.6, H0*.7), (4.4, H0*.4)]
-    P = PS.Bos(-4, -4, en+4, H0+4); T = P.T; m = T.maske(sinir); d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/8; P.taban((.115, .070, .085)); C = R(.905, .890, .897)*(1-.115*np.exp(-d/2.4)-.055*np.exp(-d/8)+.022*gurultu(P.h, P.w, 60, t)+.014*gurultu(P.h, P.w, 18, t+1))[..., None]; T.sur(puruz(m, t, .10), C); n = gurultu(P.h, P.w, 22, t+2); c1, c2 = RENK[ad]
-    for j, y in enumerate((6.4, H0-6.2)):
+    en = dizgi(ad)[1]; hb = boy_(ad); r = np.random.default_rng(t); xs = np.arange(12, en-11, 46.); us = [(float(x), 2.4+1.3*math.sin(x/37.+t)) for x in xs]; al = [(float(x), hb-2.2+1.2*math.sin(x/43.+t*2)) for x in xs[::-1]]
+    sinir = [(5, 3.4)]+us+[(en-4, 3.6), (en-7, hb*.24), (en-13, hb*.5), (en-8, hb*.76), (en-4.4, hb-3)]+al+[(5.4, hb-2.4), (3.6, hb*.7), (4.4, hb*.4)]
+    P = PS.Bos(-4, -4, en+4, hb+4); T = P.T; m = T.maske(sinir); d = cv2.distanceTransform((m > .5).astype(np.uint8), cv2.DIST_L2, 5)/8; P.taban((.115, .070, .085)); C = R(.905, .890, .897)*(1-.115*np.exp(-d/2.4)-.055*np.exp(-d/8)+.022*gurultu(P.h, P.w, 60, t)+.014*gurultu(P.h, P.w, 18, t+1))[..., None]; T.sur(puruz(m, t, .10), C); n = gurultu(P.h, P.w, 22, t+2); c1, c2 = RENK[ad]
+    for j, y in enumerate((6.4, hb-6.2)):
         X = np.linspace(9, en-10, 11); q = [(float(x), y+.9*math.sin(x/31.+j*2+t)) for x in X]; w = [2.2]+[5.8+.6*math.sin(i*2.1+j) for i in range(9)]+[2.2]; g = puruz(T.firca([(q, w, (.2, .2))], tohum=t+j, titre=.12), t+j, .22, 3.2, 1.2); ux, uy = yn(bula(g, 6), 3., 30.); lf = akan(P.h, P.w, ux, uy, 1.6, 14, 2., t+j); g = g*np.clip(.86+.10*lf+.08*n, .35, 1)*.92*m; T.sur(g, np.clip(R(*c1)*(1+.07*lf+.06*n)[..., None], 0, 1)); T.sur(np.clip(bula(g, 5)-g, 0, 1)*m, R(*c2), .35)
-    P.A = P.genis(m, 1.25); C, A = P.dokusu(t+3, .55); _kaydet('sL_ser_'+ad, C, A, 8, -4, -4, (0., H0/2))
+    P.A = P.genis(m, 1.25); C, A = P.dokusu(t+3, .55); _kaydet('sL_ser_'+ad, C, A, 8, -4, -4, (0., hb/2))
 def _harf(c, t):
     import portre_serit as PS
     a, b = _uc(c); L = ALF[c]; y0 = min(min(p[1] for p in q) for q, _ in L)-8; P = PS.Bos(math.floor(a-6), math.floor(y0), math.ceil(b+6), 8); P.taban((.90, .885, .892)); PS.harfler(P, [L], t); g = P.T.firca([(p, np.array(w)+1.5, (.8, .8)) for p, w in L], titre=0).astype(f32)/255; P.A = np.clip(PS.bula(g, .8)*1.3-.15, 0, 1); C, A = P.dokusu(t+5, .4); _kaydet(harf_ad(c), C, A, 8, P.T.x0, P.T.y0, ((a+b)/2, -18.5), 5.)
-def kur():
+def kur(ad=None):
+    if ad == 'kayit': _bos('kayit', 27); [_harf(c, 171+i) for i, c in enumerate('Ğ')]; return
     for i, a in enumerate(YAZI): _bos(a, 11+i*4)
     for i, c in enumerate(sorted(set(''.join(YAZI.values())+'V')-{' '})): _harf(c, 60+i*3)
 # ---------------------------------------------------------------- sahnede
@@ -65,25 +72,25 @@ KAM1 = (960., 540., 1.)
 def serit(K, ad, x, y, sc, u, t, rot=0., dal=1., hiz=3.2, faz=0., a=1., ton=None, harf=None, golge=.45, kiv=1.):
     """x,y: şeridin SOL ucunun ortası (1080p). u: soldan sağa sökülür, ucunda rulo. dal: dalga. harf(i,c): None (görünmez) ya da dict(a=1, dx=0, dy=0 (1080p px), rot=0, sc=1, dolu=(BGR,oran)). Döner: harf(i)'nin ekran yeri"""
     if u <= 0 or a <= 0: return None
-    F, E = K; p = parca('sL_ser_'+ad); L_, en = dizgi(ad); q = sc*S; d = p.d[0]
+    F, E = K; p = parca('sL_ser_'+ad); L_, en = dizgi(ad); hb = boy_(ad); q = sc*S; d = p.d[0]
     for c in p.d:
         if c[0] >= q*.98: d = c
-    k, R = d[0], d[1]; w, h = en*q, H0*q; c, n = math.cos(rot), math.sin(rot); L = w*u; ru = max(3., h*.17*(1-.45*u)); pay = int(h*.6); P = np.array([(0, -h/2), (w+2*ru, -h/2), (0, h/2), (w+2*ru, h/2)]); ex, ey = x*S+P[:, 0]*c-P[:, 1]*n, y*S+P[:, 0]*n+P[:, 1]*c; x0, y0, x1, y1 = max(0, int(ex.min())-pay), max(0, int(ey.min())-pay), min(W, int(ex.max())+pay), min(H, int(ey.max())+pay)
+    k, R = d[0], d[1]; w, h = en*q, hb*q; c, n = math.cos(rot), math.sin(rot); L = w*u; ru = max(3., H0*q*.17*(1-.45*u)); pay = int(h*.6); P = np.array([(0, -h/2), (w+2*ru, -h/2), (0, h/2), (w+2*ru, h/2)]); ex, ey = x*S+P[:, 0]*c-P[:, 1]*n, y*S+P[:, 0]*n+P[:, 1]*c; x0, y0, x1, y1 = max(0, int(ex.min())-pay), max(0, int(ey.min())-pay), min(W, int(ex.max())+pay), min(H, int(ey.max())+pay)
     egim = lambda X: np.clip(X/(h*2.2), 0, 1)
     def dalga(X): f1, f2 = X/h*.62-t*hiz+faz, X/h*1.45-t*hiz*1.6+faz; z = egim(X); return dal*h*(.115*np.sin(f1)+.030*np.sin(f2))*z, dal*(np.cos(f1)+.35*np.cos(f2))*z
     if x1-x0 > 2 and y1-y0 > 2:
-        gx, gy = xx[y0:y1, x0:x1]-x*S, yy[y0:y1, x0:x1]-y*S; X, Y = gx*c+gy*n, -gx*n+gy*c; dg, eg = dalga(X); mx, my = (X/q-p.x0)*k-.5, ((Y-dg)/q+H0/2-p.y0)*k-.5; o = cv2.remap(R, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255
+        gx, gy = xx[y0:y1, x0:x1]-x*S, yy[y0:y1, x0:x1]-y*S; X, Y = gx*c+gy*n, -gx*n+gy*c; dg, eg = dalga(X); mx, my = (X/q-p.x0)*k-.5, ((Y-dg)/q+hb/2-p.y0)*k-.5; o = cv2.remap(R, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255
         if u < .999: o = o*np.clip(L-X, 0, 1)[..., None]
         f = F[y0:y1, x0:x1]; al = o[..., 3:]*a; g = cv2.GaussianBlur(np.roll(al[..., 0], (int(11*S), int(7*S)), (0, 1)), (0, 0), 9*S)[..., None]; f *= 1-g*golge; f *= 1-al; tn = np.ones(3, f32) if ton is None else np.asarray(ton, f32); f += o[..., :3]*(1+.15*eg*kiv)[..., None]*tn*a; e = E[y0:y1, x0:x1]; e *= 1-al; e += al*np.array((0, .5, .5), f32)
         if u < .999:
             v = (X-L)/ru; e_ = np.clip((h*.485-np.abs(Y-dg+v*v*h*.012))+.5, 0, 1); w_ = np.clip((1-np.abs(v))*ru+.5, 0, 1)*e_; go = (.44+.52*np.sqrt(np.clip(1-(v+.38)**2/1.9, 0, 1)))[..., None]*np.array((.935, .93, .95), f32); cz = np.clip(1.4*max(1., q*.8)-(1-np.abs(v))*ru, 0, 1)+np.clip(np.abs(Y-dg)-h*.485+1.4*max(1., q*.8), 0, 1); go = go*(1-np.clip(cz, 0, 1)[..., None]*.88)*tn; f *= 1-w_[..., None]*a; f += go*w_[..., None]*a
-    def nokta(Xu, Yu=TAB-18.5): X = Xu*q; dg, _ = dalga(np.float64(X)); d2, _ = dalga(np.float64(X+2.)); Y = (Yu-H0/2)*q+float(dg); return (x*S+X*c-Y*n)/S, (y*S+X*n+Y*c)/S, rot+math.atan2(float(d2-dg), 2.)
-    for i, (ch, X) in enumerate(L_):
+    def nokta(Xu, Yu=TAB-18.5): X = Xu*q; dg, _ = dalga(np.float64(X)); d2, _ = dalga(np.float64(X+2.)); Y = (Yu-hb/2)*q+float(dg); return (x*S+X*c-Y*n)/S, (y*S+X*n+Y*c)/S, rot+math.atan2(float(d2-dg), 2.)
+    for i, (ch, X, Yu) in enumerate(L_):
         a_, b_ = _uc(ch)
         if X*q > L-((b_-a_)/2+3)*q: continue
         v = dict(a=1., dx=0., dy=0., rot=0., sc=1., dolu=None); g = harf(i, ch) if harf else {}
         if g is None: continue
-        v.update(g); hx, hy, hr = nokta(X)
+        v.update(g); hx, hy, hr = nokta(X, Yu)
         if v['a'] > 0: koy(K, harf_ad(ch), hx+v['dx'], hy+v['dy'], KAM1, sc=sc*v['sc'], rot=hr+v['rot'], a=a*v['a'], dolu=v['dolu'], ton=ton)
     return nokta
-if __name__ == '__main__': kur()
+if __name__ == '__main__': kur(*sys.argv[1:2])

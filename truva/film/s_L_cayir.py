@@ -33,13 +33,16 @@ def genc(K, k, t):
 def ifade(t, uy, ev):
     """uyuklama: göz kapalı, baş ağır ağır düşer, toplanır; uy: uyandığı an"""
     f = dict(YUZ.IF['duz']); u = O.vur(t, uy, .10, 0., .1); s = (t*.55+ev) % 1.; dus = s**1.6 if s < .86 else (1-s)/.14; g = YUZ.kar({**f, 'ac': .0, 'kas': -.15, 'ag': .10+.08*dus}, YUZ.IF['irkil'], kis(u)); m = float(sg(t, uy+.42, uy+.75)); return YUZ.kar(g, YUZ.IF['merak'], m), dus*(1-kis(u)), u
+PEL = np.array([(1509, 2080), (1520, 2120), (1514, 2180), (1518, 2230), (1520, 2262), (1517, 2300), (1511, 2350), (1505, 2438)], np.float64)      # çobanın pelerininin iç kenarı (parçanın kendi yeri)
 def bekci(K, k, t, el_, on):
     x = 1506.; uy = tBUM+.03; f, dus, u = ifade(t, uy, .15); it = O.zarf(t, tBUM, .05, .05, .5); r = .05*it+.012*math.sin(t*1.3)*(1-kis(u)); y = YER_+8
     if not on: temas(K[0], k, x+10, y, 180); koy(K, 'sE_bekci', x, y, k, rot=r); f['bx'], f['by'] = -.8, .55; c, s = math.cos(r), math.sin(r); koy(K, YUZ.yuz('bk', f, k[2]*S), x+44*c+678*s, y+44*s-678*c+10*dus, k, rot=r-.17*dus+.07*it); return
     fx, fy = x-80-26*O.vur(t, tCIK, .12, .1, .1)+20*it, y-416+7*dus-8*it; ar = -.51+.10*it; ru = lambda a, b, s=.8: (fx+(a*math.cos(ar)-b*math.sin(ar))*s, fy+(a*math.sin(ar)+b*math.cos(ar))*s); q = dict(kalin=5.8, t=t, renk=(.30, .52, .67), koyu=(.07, .08, .11)); sl = 6*math.sin(t*1.9); g = kis((t-tCIK-.02)/.14); a = ru(0, 30)
     O.ip(K, k, [a, ru(6, 52), (ru(6, 52)[0]+3+sl*.5, ru(6, 52)[1]+44), (ru(6, 52)[0]-2+sl, ru(6, 52)[1]+104)], gergin=1., **q)      # elindeki halat
     if g > 0: b = ru(-2, -46); O.ip(K, k, [b, (b[0]+(el_[0]+8-b[0])*g, b[1]+(el_[1]-b[1])*g-70*math.sin(math.pi*g)*(g < 1))], gergin=float(kis(.35+.65*sg(t, tCIK+.14, tCIK+.30))), titre=6*math.exp(-6*max(0, t-tCIK-.2)), sark=110, **q); O.ip(K, k, [b, ru(0, 0)], gergin=1., **q)
-    koy(K, 'sE_coban_el', fx, fy, k, sc=.8, rot=ar)
+    # kol pelerinin altından çıkar: pelerinin iç kenarından ötesi çizilmez, yen gövdenin kumaşı kadar koyudur, kenarda pelerinin gölgesi
+    X, Y, z = k; q = z*S; dx, dy = x-1440., y-2700.; Yd = (yy-H/2)/q+Y; Xd = (xx-W/2)/q+X; ke = np.interp(Yd[:, 0], PEL[:, 1]+dy, PEL[:, 0]+dx).astype(f32)[:, None]; ic_ = np.clip((ke-Xd)*q+.5, 0, 1); yol_ = (Xd-fx)*math.cos(ar)+(Yd-fy)*math.sin(ar); yen = np.clip((yol_-40.)*q*.5+.5, 0, 1); gol = .50*np.exp(-np.clip(ke-Xd, 0, None)/11.)
+    koy(K, 'sE_coban_el', fx, fy, k, sc=.8, rot=ar, maske=(ic_*(1-yen)).astype(f32), ton=(.86, .85, .85), golge=.35, gx=1, gy=8, gb=6); koy(K, 'sE_coban_el', fx, fy, k, sc=.8, rot=ar, maske=(ic_*yen).astype(f32), ton=(.60, .56, .54)); b0, b1 = max(0, int((fy-75-Y)*q+H/2)), min(H, int((fy+60-Y)*q+H/2)); a0, a1 = max(0, int((fx+40-X)*q+W/2)), min(W, int((x+90-X)*q+W/2)); m = (gol*ic_)[b0:b1, a0:a1]; K[0][b0:b1, a0:a1] *= 1-m[..., None]; K[1][b0:b1, a0:a1, 0] *= .45
 def arkadaki(K, k, t, no, x, y, sc, uy, ev, by):
     ad = f'l_kisi_{no}'; f, dus, u = ifade(t, uy, ev); p = parca(ad); it = O.zarf(t, uy, .06, .06, .5); P, Q = O.omurga(p, t, .03*it+.008*math.sin(t*1.1+ev), 0., 1., ev*9); n = parca(ad+'_bas').mil; nx, ny, na = O.tasi(P, Q, *n); temas(K[0], k, x, y, 190); koy(K, p, x, y, k, sc=sc, kukla=(P, Q)); hx, hy = x+(nx-p.mil[0])*sc, y+(ny-p.mil[1])*sc+9*dus
     if by: f['bx'], f['by'] = -.9, .35; koy(K, YUZ.yuz(by, f, k[2]*S*sc), hx, hy, k, sc=sc, rot=na-.14*dus+.05*it)

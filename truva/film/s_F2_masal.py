@@ -148,18 +148,11 @@ def ev_harita():
     p = resim('m_ev'); v = M._dagit_hazir(p, 22000, None, 5, (520, -190)); h, w = v['harita'].shape; q = 4; Y, X = np.mgrid[0:h, 0:w].astype(f32); X, Y = X*q/p.k+p.x0, Y*q/p.k+p.y0; r = np.random.default_rng(4); g = cv2.resize(cv2.GaussianBlur(r.normal(size=(h//22+4, w//22+4)).astype(f32), (0, 0), .8), (w, h), interpolation=cv2.INTER_CUBIC)+.45*cv2.resize(r.normal(size=(h//5+2, w//5+2)).astype(f32), (w, h)); g = (g-g.min())/np.ptp(g)
     d = np.hypot(X-PEN[0], Y-PEN[1])/1250; D = np.clip(.50*d+.10*(g-.4), 0, .56); yolu = (Y > 905+EY-540) & (X > EX-760) & (X < EX+300); dy = np.clip((Y-(EY+365))/190, 0, 1); D = np.where(yolu, np.clip(.62+.30*dy+.06*(g-.5), .6, 1.), D); v['harita'] = D.astype(f32); k = p.k; v['D'] = v['harita'][np.clip(((v['y']-p.y0)*k/q).astype(int), 0, h-1), np.clip(((v['x']-p.x0)*k/q).astype(int), 0, w-1)]; p._be = v; return p
 def ev_toz(K, kam, u, **k): p = ev_harita(); p._dk, p._dv = ('d', 22000, None, 5, (520, -190)), p._be; return dagit(K, 'm_ev', kam, u, (520, -190), tane=22000, **k)
-def el_hedef(t):
-    """parmak ucunun yeri (dünya), ölçek, dönme, parmak kıvrımı 0..1"""
-    y = [(kEV+.25, (EX-1150, EY+640)), (tEVI-.20, (PEN[0]-120, PEN[1]+70)), (tEVI+.02, PEN), (tEVI+.34, (PEN[0]-70, PEN[1]+30)), (tNE2, (PEN[0]-150, PEN[1]+90)), (tYOL+.1, (PEN[0]-190, PEN[1]+170)), (tCOC-.05, (COC[0]-170, COC[1]+50)), (tCOC+.26, COC), (tCOC+.62, (COC[0]-40, COC[1]-10)), (tYAS, (BAB[0]-190, BAB[1]+100)), (tBAB+.08, (BAB[0]-14, BAB[1]+6)), (tBAB+.55, (BAB[0]-10, BAB[1]+14)), (tGOR+.10, (BAB[0]-70, BAB[1]+120)), (e09+.25, (EX-900, EY+900))]
-    p = kf(t, y, io); kv = O.gec(t, [(0, .25), (tEVI-.15, 0.), (tEVI+.12, .35), (tCOC-.05, .0), (tCOC+.40, .45), (tYAS, .0), (tBAB+.30, .25), (tBIR+.2, .9)], .24, .05, .10); return p[0], p[1], kv
+UZAN = (tEVI, tDNC, tCOC, tBAB)                         # elin uzandığı sözler; hiçbirine değmeden solarlar
 def el_(K, kam, t, a=1.):
-    x, y, kv = el_hedef(t); p = resim('sF2_el'); q = p.j['uc']['orta']; sc = .84; r = -.06+.05*math.sin(t*1.1)-.16*float(sg(t, tBIR, e09)); c, s = math.cos(r), math.sin(r); vx, vy = (q[0]-p.mil[0])*sc, (q[1]-p.mil[1])*sc; X, Y = x-(vx*c-vy*s), y-(vx*s+vy*c); k2 = kv
-    f = lambda wx, wy: ((lambda u, w_: (u*(-60*k2), u*u*(92*k2)+u*0))(np.clip((((wx-X)*c+(wy-Y)*s)/sc-300)/260, 0, 1.2), 0)); ciz(K, 'sF2_el', kam, 1., X, Y, sc=sc, rot=r, ortu=1, parlak=1.04, a=a, bukum=Bukum(f, 130))
-    g = lambda px, py: (X+((px-p.mil[0])*c-(py-p.mil[1])*s)*sc, Y+((px-p.mil[0])*s+(py-p.mil[1])*c)*sc); B0, B1 = p.j['uc']['bilek_ust'], p.j['uc']['bilek_alt']                   # bileğinde kopuk ip
-    for j, (ka, sa) in enumerate(((-26, 0.), (6, 1.))): u = np.linspace(0, 1, 9); P = [g(B0[0]-ka*.8+(B1[0]-B0[0])*v+26*math.sin(v*math.pi), B0[1]+ka*.95+(B1[1]-B0[1])*v+16*math.sin(v*math.pi)) for v in u]; halat(K, kam, P, 15*sc, a, 0, t, kalin=2.0)
-    w0 = g(B1[0]-6, B1[1]+2); sal = .5+.25*math.sin(t*2.3)+.10*math.sin(t*5.1); P = [w0]; h = sal
-    for j in range(7): h = h+.26*math.sin(t*2.6-j*.7)*.35+.10; P.append((P[-1][0]+math.cos(1.25+h*.5)*30*sc, P[-1][1]+math.sin(1.25+h*.5)*30*sc))
-    halat(K, kam, P, 13*sc, a, 0, t, kalin=2.0)
+    """genç adamın eli: küçük, solda, uzakta; parmakları açık ve gevşek. Her sözde uzanır, yetişemez, geri düşer"""
+    rc = max(O.zarf(t, q-.30, .34, .10, .52) for q in UZAN); son = s_(t, tBIR, e09); gel = s_(t, kEV+.30, kEV+.95); r = 1.36-.09*rc+.30*son+.030*math.sin(t*1.7); sc = 1.06; tx, ty = 318+92*rc-300*(1-gel)-60*son+5*math.sin(t*1.3), 748-44*rc+96*son+5*math.sin(t*1.9)
+    p = parca('l_el_goge'); vx, vy = (38-p.mil[0])*sc, (6-p.mil[1])*sc; c, s = math.cos(r), math.sin(r); X, Y = tx-(vx*c-vy*s), ty-(vx*s+vy*c); koy(K, p, X, Y, (960., 540., 1.), sc=sc, rot=r, a=a, ton=(.80, .90, .98), maske=np.clip((xx/S-14)/150, 0, 1).astype(f32))
 def ev_(t, yuz=True):
     kam = kam_ev(t); K = zemin(kam, t); m = (EX, EY); u = kis((t-kEV+.16)/(tEVI-.24-kEV)); ue = 0. if t < tEVI else float(np.interp(t, [tEVI+.02, tNE2-.06, tDNC-.05, tYOL+.42, tYOL+1.1], [0., .400, .435, .715, 1.])); F = K[0]; us_ = lambda a, b: kis((u-a)/(b-a)); kx, ky = resim('m_ev').j['kapi']
     if ue <= 0: ciz(K, 'm_ev', kam, us_(0, .82), merkez=m, ortu=1, parlak=.84, akis=(.08, 3, t*.3))

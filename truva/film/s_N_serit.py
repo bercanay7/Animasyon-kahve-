@@ -2,7 +2,7 @@
 "En son kimin hikâyesine inandın": meşale ışığı vurur, minenin üstüne anlatanın gölgesi düşer; ağzı sözle birlikte oynar, dudağından ince altın bir iplik çıkar, şeridi boydan boya geçer (masalın ipliği).
 "içine bakmadan?": rüzgâr alır, meşale söner, iplik kopar; alt kenar kalkar: ardında karanlıkta miğferli bir yüz bize bakıyor. Mine iner.
 Sessizlik (ip gıcırtısı): iki ip şeridi çeker, perde gibi kaldırır: ardında tanıdık kapak, iki altın menteşesiyle, kapalı. Düşer. Işık nefes alır gibi kabarır, iner.
-"Aklına bir isim geldiyse": mineden mürekkep yüze çıkar, harfler birbirini siler, hiçbir ad tamamlanmadan söner.
+"Aklına bir isim geldiyse": hiçbir şey yazılmaz; mine ağarır, boş kalır. İsim izleyicinin aklında.
 "onu çoktan içeri almışsın": aynı mine kapağın aralığındaki ışığa döner (isik_serit, s_N.son_kare)."""
 from s_N_gece import *
 from zaman import A, Z
@@ -39,21 +39,6 @@ def _doku(i):
     n = cv2.resize(cv2.GaussianBlur(r.normal(size=(120, 584)).astype(f32), (0, 0), 1.5), (w, h), interpolation=cv2.INTER_CUBIC); n2 = cv2.resize(cv2.GaussianBlur(r.normal(size=(120, 584)).astype(f32), (0, 0), 1.5), (w, h), interpolation=cv2.INTER_CUBIC); yk = lambda q, e: np.clip(1-np.abs(q)/(np.hypot(*np.gradient(q)[::-1])*e+1e-6), 0, 1); ct = np.maximum(yk(n-.12, 1.5/f**.5), .7*yk(n2+.10, 1.2/f**.5))*(cv2.GaussianBlur(np.abs(n+n2), (0, 0), 30/f) > .22); C *= (1-.20*ct*(1-altin[..., 0]))[..., None]
     pu = cv2.GaussianBlur((r.random((h, w)) > 1-.00010*f*f).astype(f32), (0, 0), max(.7, 2.2/f)); C *= (1-.5*np.clip(pu/pu.max()*1.6, 0, 1))[..., None]; return np.dstack([np.clip(C, 0, 1.05)*al, al]).astype(f32)
 def duzey(): i = 0 if S > .7 else 1; return i, float(2**i)
-# ---------- mürekkep
-SIRA_H = ((4, 7, 5, 2, 6, 1, 3), (6, 3, 7, 5, 1, 4, 2), (1, 5, 6, 4, 7, 2, 6), (7, 2, 4, 6, 3, 5, 1), (3, 6, 1, 7, 5, 4, 2), (5, 4, 7, 1, 2, 6, 3)); GEC_H = (.16, .04, .20, 0., .10, .08); PER = .185
-@functools.lru_cache(16)
-def _harf(i, f): a = parca(f's_harf_{i}').d[0][1][..., 3].astype(f32)/255; b = cv2.resize(a, None, fx=1.02*SYY/SXX/f, fy=1.02/f, interpolation=cv2.INTER_AREA); p = int(70/f); return cv2.copyMakeBorder(b, p, p, p, p, cv2.BORDER_CONSTANT)
-def murekkep(R, f, t):
-    son = max(tGEL+.14, t6+.75)
-    if not t6-.04 < t < son+.5: return R
-    R = R.copy(); G = .55+.40*float(sg(t, t6, tISI+.12))
-    for i in range(6):
-        w = t-(t6-.03)-GEC_H[i]; bat = float(sg(t, son+.03*i, son+.26+.03*i))
-        for k_ in (int(w/PER), int(w/PER)-1):
-            y = (w-k_*PER)/(1.75*PER)
-            if w <= 0 or k_ < 0 or not 0 < y < 1: continue
-            e = math.sin(math.pi*y)**.8; a = G*e*(1-bat); m = cv2.GaussianBlur(_harf(SIRA_H[i][k_ % 7], f), (0, 0), max(.6, (24*(1-e)+2.2+30*bat)/f)); cx = 480+i*510+18*math.sin(i*2.3); tp, bt = kenar(np.array(cx)); cy = (tp+bt)/2+10*math.sin(i*1.7); h_, w_ = m.shape; x0, y0 = int(cx/f-w_/2), int(cy/f-h_/2); y1 = min(R.shape[0], y0+h_); ys = max(0, -y0); g = R[y0+ys:y1, x0:x0+w_]; q = (m[ys:ys+g.shape[0], :g.shape[1]]*a)[..., None]; g[..., :3] = g[..., :3]*(1-q)+g[..., 3:]*q*np.array((.11, .075, .06), f32)
-    return R
 # ---------- ışık, gölge, iplik
 def isigi(t, X):
     """minenin üstündeki ışık (n,3): ay beyazı, nefes alır; meşale soldan gelir, sözü dinler, rüzgârda söner; ad akla gelirken ağarır"""
@@ -81,7 +66,7 @@ def ardi(K, t):
     g1, g2 = float(zrf(t, tICI-.12, .08, tSOR+.34-tICI, .12)), float(zrf(t, tGIC, .10, 2.45, .15))
     if max(g1, g2) < .01: return
     F = K[0]; m, alt = agiz_maske(t)
-    if g1 > 0: R = IC.ic(t, olay=[(tICI-2, (900, 560)), (tICI+.22, 'biz')], isik=.42, karanlik=.38, kam=(1640., 480., 2.42), kapak=0., salla=0., pala=False, serit=.3, goz_isik=.95); F += R*(m*g1*1.25)[..., None]
+    if g1 > 0: R = IC.ic(t, olay=[(tICI-2, (900, 560)), (tICI+.22, 'biz')], isik=.80, karanlik=.16, kam=(1640., 480., 2.42), kapak=0., salla=0., pala=False, serit=.3, goz_isik=1.); F += R*(m*g1*1.9)[..., None]
     else: k = (1986., 3022., 2.05); G = levha('levha').ciz(k); at(G, k, bakis=at_goz.SAG, ac=0., gozler=0., t=t); isikla(G, t, -.3+.5*cekis(t), -.4, guc=.9, altin=1.1, cam=.4); F += G[0]*np.array((.86, .76, .70), f32)*(m*g2*(.50+.45*cekis(t))*np.exp(-(((xx/S-1060)/560)**4)))[..., None]
     F *= 1-.0; cizgi(F, alt, 3.4*S, (.24, .40, .52), .8*max(g1*.5, g2), uc=(1., 1.))
 # ---------- ipler
@@ -126,7 +111,7 @@ def serit_kare(t):
     if t < tYER:
         import s_N_son as SN
         K = SN.ad_kare(t) if t < tDON5+.25 else kara(); ipler(K, t, float(sg(t, tYER-.35, tYER))); gecis(K, t); dugum(K, t, float(sg(t, tYER-.35, tYER)))
-    else: K = kara(); ardi(K, t); ipler(K, t); i, f = duzey(); bez(K, t, murekkep(_doku(i), f, t), f, golge(t)); dugum(K, t)
+    else: K = kara(); ardi(K, t); ipler(K, t); i, f = duzey(); bez(K, t, _doku(i), f, golge(t)); dugum(K, t)
     altin_iplik(K, t); return K
 @functools.lru_cache(1)
 def _mine(): o = _doku(duzey()[0]); m = o[..., 3] > .95; return (o[..., :3][m]).mean(0).astype(f32)      # dokunun bittiği uçlarda minenin kendi rengi

@@ -41,7 +41,7 @@ ap = lambda t, a, b: float(sg(t, a, b))
 # ---------- kamera: beş plan, aralarında düz kesme
 PLAN = [dz([(TB, (1990, 3010, 4.0)), (d1, (1992, 3006, 4.06), io)]),
     dz([(d1, (3352, 2262, 2.95)), (dK1-.02, (3356, 2258, 3.10), io), (dSic+.02, (3350, 2262, 3.0), io), (dIn-.22, (3015, 2470, 1.24), git), (dIn+.55, (2838, 2452, 1.13), cik), (dL+.10, (2850, 2430, 1.17), io), (d2+.35, (2775, 2264, 1.66), io), (dGit, (2745, 2252, 1.78), io), (d2e, (2722, 2248, 1.88), io), (d2e+.10, (2716, 2252, 1.88), io), (d2e+.36, (2005, 2890, 1.40), git), (dBas, (1985, 2880, 1.45), io), (d3e+.08, (1968, 2858, 1.46), io), (d4+.40, (1905, 2590, 1.42), io), (d4e+.05, (1890, 2560, 1.52), io)]),
-    dz([(dKes, (2840, 2462, 1.05)), (dKal, (2850, 2455, 1.08), io), (tF-.02, (2835, 2450, 1.13), io), (tS+.01, (2222, 2790, 2.05), serbest(gir)), (tS+.11, (2190, 2796, 2.10), serbest(cik)), (d6-.62, (2176, 2792, 2.18), io), (d6+.78, (1892, 2566, 1.46), io), (d7-.55, (1886, 2562, 1.50), io), (d7+1.0, (2596, 2985, 1.55), io), (dBiri+.8, (2576, 2986, 1.74), io), (dSeh, (2572, 2986, 1.86), io)]),
+    dz([(dKes, (2840, 2462, 1.05)), (dKal, (2850, 2455, 1.08), io), (tF-.02, (2835, 2450, 1.13), io), (tS+.01, (2016, 2640, 1.50), serbest(gir)), (tS+.11, (1996, 2646, 1.55), serbest(cik)), (d6-.62, (1978, 2636, 1.60), io), (d6+.78, (1892, 2566, 1.46), io), (d7-.55, (1886, 2562, 1.50), io), (d7+1.0, (2596, 2985, 1.55), io), (dBiri+.8, (2576, 2986, 1.74), io), (dSeh, (2572, 2986, 1.86), io)]),
     dz([(dSeh, (2720, 1290, .96)), (dGer, (2790, 1240, 1.02), io)]),
     dz([(dGer, (2560, 2986, 1.82)), (dBag-.02, (2580, 2982, 1.98), io), (dBag+.12, (2564, 2990, 1.88), cik), (TE-.26, (2540, 2986, 1.80), io), (TE, (1112, 2345, 2.3), lambda u: u**2.2)])]
 def kam0(t): return yol(t, PLAN[max([0]+[i for i, p in enumerate(PLAN) if t >= p[0][0]-1e-6])])
@@ -204,7 +204,7 @@ def kare(t, don=None):
     kam = kam_(t); K = levha('levha_z').ciz(kam); X, Y, z = kam; kapida = d1 <= t < dSeh and X+960/z > 3270 and Y-540/z < 2440; adamlar = d7-.7 < t < dSeh or t >= dGer
     if kapida:
         r_ = max(0., math.sin(2*math.pi*3.75*(t-d1-.15)))**6*.055*(t > d1+.15) if t < dK1 else 0.; kapi_ac(K, kam, max(r_, ap(t, dK1-.10, dK1-.01)+.05*O.zarf(t, dK1+.02, .04, .02, .12)))
-    if Y+540/z > 1700: halk(K, kam, t, UST)
+    if Y+540/z > 1700 and not (d2e+.24 < t < dKes or tS-.01 < t < dSeh): halk(K, kam, t, UST)      # yakın planlarda arka sıranın yalnız bacağı kalıyordu: tepeden asılmış okunur, çizilmez
     if X-960/z < 1200: O.kisi(K, 'l_priamos_govde', kam, t, golge=0.)
     # at
     sas = ap(t, tGOZ-.10, tGOZ+.08)*(1-.35*ap(t, d7-.6, d7)); bk = kf(t, dz([(TB, SAG), (d4+.5, (.4, .3)), (dHed+.02, (.4, .3)), (dHed+.22, (1., .1)), (d5, (1., .1)), (tS-.02, (.6, .2)), (tS+.1, (1., .5)), (d6, (1., .7)), (tGOZ+.42, (1., .8)), (tGOZ+.60, BIZ), (dBag, BIZ), (dBag+.08, SOL)])); at(K, kam, bakis=bk, kirp=O.zarf(t, tGOZ+.40, .05, .03, .09), bas=-.05*sas if t > d6 else 0., ac=KAP(t), sasir=sas, golge=.14, t=t)
