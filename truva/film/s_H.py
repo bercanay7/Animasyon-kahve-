@@ -202,12 +202,12 @@ def deniz_(t):
     isikla(K, t, kf(t, [(tGS, .3), (tKAB, .1), (tBAS, -.4), (tIBI, .2)]), -.6, guc=.95, altin=1.0, cam=.6); return parla(K[0], .86, 14, .28)
 def karin(F, t):
     """yılanların karnı üstümüzden geçer, denizden kıyıya perde olur"""
-    c = kf(t, [(tGEC, -1080.), (tKIY, 540.), (tKIY+.42, 2160.)], lambda u: u)
+    c = kf(t, [(tKIY-.30, -1080.), (tKIY, 540.), (tKIY+.30, 2160.)], lambda u: u)
     if not -700 < c < 1780: return F
     G = F.copy(); K = (G, None)
     for i, (d, en, renk, hz) in enumerate(((-325, 345, 'yesil', 1500.), (325, 352, 'mavi', -1100.))):
-        q = (t-tGEC)*hz; P = np.array([(-1700+q*.5+j*620, c+d+40*math.sin(j*.9+i*2+t*.8)) for j in range(8)] if hz > 0 else [(3300+q*.5-j*620, c+d+40*math.sin(j*.9+i*2+t*.8)) for j in range(8)], np.float64); V.yilan(K, P, (960, 540, 1.), t, en, renk=renk, bas_=False, ibik=0., golge=.5, roll=np.full(8, -.12), prof=lambda v: np.ones_like(v), sirt=1, kuyruk=.99)
-    G = hareket(G, 26, 95, 1., .30); y = yy[:, :1]/S; m = sg(y, c-715, c-625)*(1-sg(y, c+632, c+722)); return F+(G-F)*m[..., None].astype(f32)      # yalnız geçen gövdeler bulanık
+        q = (t-tGEC)*hz; P = np.array([(-1700+q*.5+j*620, c+d+40*math.sin(j*.9+i*2+t*.8)) for j in range(8)] if hz > 0 else [(3300+q*.5-j*620, c+d+40*math.sin(j*.9+i*2+t*.8)) for j in range(8)], np.float64); V.yilan(K, P, (960, 540, 1.), t, en, renk=renk, bas_=False, ibik=0., golge=.5, roll=np.full(8, .60), prof=lambda v: np.ones_like(v), sirt=1, kuyruk=.99)
+    G = hareket(G, 10, 120, 1., .34); y = yy[:, :1]/S; m = sg(y, c-715, c-625)*(1-sg(y, c+632, c+722)); return F+(G-F)*m[..., None].astype(f32)      # yalnız geçen gövdeler bulanık
 # ====================================================== H03: çocuklar, baba, eller
 EL = (497, 536)                                       # iki kardeşin tutuşan elleri
 def kam_k(t):
@@ -268,7 +268,7 @@ def sarga(K, k, t):
     for i, (a, b, c, en, renk, t0, s, (nx, ny)) in enumerate(L):
         u = float(cik((t-t0)/(1.0 if i < 4 else 1.15)))
         if u <= 0: continue
-        of = (1-u)*(84 if i < 4 else 74); kay = (t-t0)*(26 if i < 4 else 34); a, b, c = (np.array(p, np.float64)+(X+nx*of, Y+ny*of) for p in (a, b, c)); d0, d1 = a-b, c-b; P = np.vstack([a+d0*(1.6+kay/160), a+d0*.7, a, (a+b)/2+(0, -4*s), b, (b+c)/2+(0, 4*s), c, c+d1*.7, c+d1*1.6]); V.yilan(K, P, k, t, en*(1+.02*math.sin(t*5+i)), renk=renk, bas_=False, ibik=0., golge=.6, prof=lambda v: np.ones_like(v), sirt=s, kuyruk=.99, tohum=i)
+        of = (1-u)*(84 if i < 4 else 74); kay = (t-t0)*(26 if i < 4 else 34); a, b, c = (np.array(p, np.float64)+(X+nx*of, Y+ny*of) for p in (a, b, c)); d0, d1 = a-b, c-b; P = np.vstack([a+d0*(1.6+kay/160), a+d0*.7, a, (a+b)/2+(0, -4*s), b, (b+c)/2+(0, 4*s), c, c+d1*.7, c+d1*1.6]); V.yilan(K, P, k, t, en*(1+.02*math.sin(t*5+i)), renk=renk, bas_=False, ibik=0., golge=.6, prof=lambda v: np.ones_like(v), sirt=s, kuyruk=.99, tohum=i, roll=np.full(len(P), .28))
 # ====================================================== H04: kaçış ve fısıltı
 #   parça, başlangıç x, ayak y, ölçek, aynalı mı (sola), gecikme, hız (birim/sn), evre
 KAC = [('sH_kacan_adam2', 712, 664, .078, False, .02, 470., 1.1), ('sH_kacan_kadin', 640, 716, .100, False, .10, 560., 0.), ('sH_kacan_kadin2', 900, 676, .084, False, .00, 520., 2.2), ('sH_kacan_adam', 560, 738, .112, False, .26, 640., .6)]
@@ -281,7 +281,7 @@ ZA[5] = min(ZA[5], tATIS-.30); KS, KE0 = (466, 986, 7.8), (232, 428, 5.0); MH = 
 def puruz(t, L):                                       # anahtarların içinden duraksamadan geçen yol
     T = np.array([q[0] for q in L]); P = np.array([q[1] for q in L], np.float64); t = kis(t, T[0], T[-1]); i = int(np.clip(np.searchsorted(T, t)-1, 0, len(T)-2)); d = np.gradient(P, T, axis=0); d[0] = d[-1] = 0; h = T[i+1]-T[i]; u = (t-T[i])/h; return tuple((1+2*u)*(1-u)**2*P[i]+u*(1-u)**2*h*d[i]+u*u*(3-2*u)*P[i+1]+u*u*(u-1)*h*d[i+1])
 def kam_f(t):
-    if t >= tATIS: u = float(git((t-tATIS)/(tSAP-tATIS), 1.8)); x, y = bezier(u, KS[:2], (330, 640), KE0[:2]); q = x, y, KS[2]*(KE0[2]/KS[2])**u
+    if t >= tATIS: u = (t-tATIS)/(tSAP-tATIS); q = (KS[0]-16*u*u, KS[1], KS[2]) if u < .42 else (KE0[0]+5*(1-u), KE0[1], KE0[2]*(1+.02*u))      # mızrak kareden çıkar, düz kesmeyle sunağa girer
     elif t >= tFIS+.06: q = puruz(t, [(tFIS+.06, (768, 988, 8.0)), (ZA[1]+.15, (706, 987, 8.2)), (ZA[2]+.12, (650, 986, 8.4)), (ZA[3]+.15, (592, 986, 8.4)), (ZA[4]+.2, (522, 986, 8.3)), (max(ZA[5]+.12, ZA[4]+.34), (478, 986, 8.0)), (tATIS+.001, KS)])
     else: q = yol(t, [(tHER-.05, (806, 598, 3.25)), (tSON-.04, (800, 602, 3.36), io), (tSON+.02, (770, 988, 7.8), kesme), (tFIS+.06, (768, 988, 8.0), io)])
     return sigdir(sal(q, t, 2.6, 33, [(tKAC+.05, 9.)]))
@@ -299,17 +299,17 @@ def kacis(t):
         [O.toz(F, k, x, 726, t, tHER+.25+.10*i, en=100, yuk=34, n=9, sure=1.1, guc=.36, renk=(.60, .70, .66), tohum=i, yon=60) for i, x in enumerate((690, 780, 870, 960))]; v = t-tHER-.62
         if v > 0: q = float(cik(v/.95)); x = 610+196*q; y = 716-20*abs(math.sin(min(v*7.5, 2*math.pi)))*math.exp(-3*v); yer_golge(K, k, x, 723, 9, 2.6, .75); top_(K, k, x, y-2, 9.4, x/9.4)      # boşalan yerde yalnız çocukların topu
         kosan(K, k, t)
-    yk = float(sg(k[2], 4.6, 6.6))
+    yk = float(sg(k[2], 4.6, 6.6))*(k[1] > 700)
     if yk > 0: F[:] = odak(F, 0, 0, -.6, 7., yk); F *= 1-.42*yk
     M_ = None
-    if t > tFIS-.32: M_ = zincir(K, k, t)
+    if t > tSON-.02: M_ = zincir(K, k, t)
     if t > tATIS: koy(K, 'sH_sapka', *SAP, k, sc=.30, rot=-.10, ayna=True, golge=.5)
     F = bitis(K, kam_f, t, kf(t, [(tHER, .5), (tFIS, .2), (tDED, -.4)]), -.5, 1., lif=lif); F *= .05+.95*float(sg(t, tHER-.02, tHER+.12))
     if M_ is not None: mizrak_((F, np.zeros_like(F)), *M_)      # uçan mızrak keskin kalır
     return F
 def zincir(K, k, t):
     """kulaktan kulağa: iğne ağızdan çıkar, komşunun kulağına girer. Döner: uçan mızrağın ekran yeri ya da None"""
-    Y = {}; gel = float(cik((t-tSON+.30)/.5)); F, E = K
+    Y = {}; gel = float(cik((t-tSON+1.)/.5)); F, E = K
     for i in range(len(ZIN)-1, -1, -1):
         ad, hx, hy, sc, ag, ku, ay = ZIN[i]; ad = 'sH_fis_'+ad if var('sH_fis_'+ad) else ad      # dikişi temizlenmiş kopya (s_H_fis_yap.py)
         if abs(hx-k[0]) > 960/k[2]+60: continue
@@ -327,8 +327,10 @@ def zincir(K, k, t):
     if t < tATIS: ge = 4*float(sg(t, tATIS-.16, tATIS)); tip = (tip[0]+ge, tip[1]); iplik(K, [ek2(k, *m), ek2(k, (m[0]+tip[0])/2+4, m[1]+3), ek2(k, tip[0]+8, tip[1])], 0., 1., 5.6, t, uc_isik=0.); mizrak_(K, *ek2(k, *tip), math.pi+.10, (bz+5*w)*k[2], 1.); return None
     return ucan(t, k, tip)
 def ucan(t, k, bas):
-    """ekranda uçar: zemin akarken mızrak karede kalır, önce sola yukarı, sonra tepeden sunağa iner"""
-    u = kis((t-tATIS)/(tSAP-tATIS)); e = float(git(u, 1.6)); a = ek2(KS, *bas); b = ek2(KE0, *MH); x, y = bezier(e, a, (720, 430), (1190, 250), b); return x, y, kf(u, [(0, math.pi+.10), (.45, math.pi+.75), (1, math.atan2(71, -93))]), 13.5*KS[2]*(50*KE0[2]/(13.5*KS[2]))**e*(1+1.1*math.sin(math.pi*e)), 1., 0
+    """ağızdan sola fırlar, kareden çıkar; sunak planında sağ üstten girip şapkaya iner"""
+    u = kis((t-tATIS)/(tSAP-tATIS)); a = ek2(KS, *bas); b = ek2(KE0, *MH)
+    if u < .42: e = (u/.42)**1.6; return a[0]-(a[0]+420)*e, a[1]-46*e, math.pi+.10+.05*e, 13.5*KS[2]*(1+.8*e), 1., 0
+    e = kis((u-.42)/.58); return 2080+(b[0]-2080)*e, b[1]-832*(1-e), math.atan2(71, -93), 50*KE0[2]*(1+.45*(1-e)), 1., 0
 def mizrak_(K, x, y, yon, boy, a=1., isik=1.):
     """küçük altın mızrak, ucu (x,y)'de (1080p px), boy: ucun uzunluğu px"""
     if a <= .01: return
@@ -338,30 +340,30 @@ def mizrak_(K, x, y, yon, boy, a=1., isik=1.):
     if isik: isik_noktasi(F, x-.12*boy*c, y-.12*boy*s, 16, .5*a)
 # ====================================================== H05: boş sunak, konuşacak olan, donma
 #   ad, ayak x, ayak y, ölçek, aynalı (sağa bakar) mı, geliş sırası, ton
-SON = [('l_kisi_17', 470, 588, .225, False, 1, .72), ('l_kisi_07', 566, 596, .235, False, 4, .72), ('l_kisi_18', 606, 604, .235, True, 5, .78), ('l_kisi_08', 340, 600, .262, False, 0, .92), ('KONUSAN', 425, 611, .245, False, 2, 1.04), ('GENC', 0, 0, .42, False, 3, 1.12)]
+SON = [('l_kisi_17', 470, 588, .225, False, 1, .72), ('l_kisi_07', 566, 596, .235, False, 4, .72), ('l_kisi_18', 606, 604, .235, True, 5, .78), ('l_kisi_23', 349, 603, .245, False, 0, .95), ('KONUSAN', 432, 611, .245, False, 2, 1.04), ('GENC', 0, 0, .42, False, 3, 1.12)]
 GENYER = (514, 462); GEN = dict(sc=.42, basad='l_sinon_bas', enb=4.1)      # genç adamın baş mili (dünya)
-tKAY = tHAK+.40; tYER = tDON+.17; tSN = tDEM+.12        # şapka sunaktan kayar; yere değer; başlar eğilir
+tKES = max(tOLM+.40, tKIM-.30); tKAY = max(tDON-.24, tHAK+.10); tYER = tDON+.21; tSN = tDEM+.12        # şapka sunaktan kayar; yere değer; başlar eğilir
 def kam_e(t):
-    y = [(tSAP, KE0), (tADA, (234, 430, 5.2), io), (max(tADA+.1, tOLM+.12), (236, 432, 5.25), io), (tKIM+.34, (394, 478, 3.86), io), (tDON, (396, 478, 3.94), io), (T1+.6, (397, 478, 3.98), io)]
+    y = [(tSAP, KE0), (tADA, (234, 430, 5.2), io), (tKES, (236, 432, 5.32), io), (tKES+.05, (393, 478, 3.86), kesme), (tDON, (396, 478, 3.94), io), (T1+.6, (397, 478, 3.98), io)]
     return sigdir(sal(yol(t, y), t, 1.6, 41, [(tSAP, 13.), (tYER, 4.)]))
-def gel_(t, i): u = float(cik((t-(tOLM+.12+.07*i))/.95)); return 230*(1-u), 6*abs(math.sin(t*10+i*1.3))*(1-u)
+def gel_(t, i): u = float(cik((t-(tKES-.12+.07*i))/.90)); return 230*(1-u), 6*abs(math.sin(t*10+i*1.3))*(1-u)
 def genc(K, k, t, don):
     dx, zp = gel_(t, 3); kirp = max(0., 1-abs(don-.55)/.09) if don is not None else max(0., 1-abs(t-tKIM-.62)/.07); b = float(sg(t, tHAK-.10, tHAK+.16)); bk = (0., .04) if don is not None else (-.85*(1-b), .30*(1-b)+.04*b)
     fig(K, 'l_sinon_govde', k, t, hx=GENYER[0]+dx, hy=GENYER[1]-zp, bas_rot=.02, golge=.35, ton=(1.08,)*3, goz_=lambda K_, a, c, s_, r: portre.bas(K_, 'sinon', a, c, k, s_, r, bk, kirp, ton=(1.10,)*3, golge=.2), **GEN)
 def konusan(K, k, t, x, y, sc, zp):
     """elini kaldırır, ağzı aralanır (donmada yarıda); 'demedi'de el iner, ağız kapanır, baş eğilir"""
-    ist = float(io((t-tCIK)/(tDON-tCIK+.10))); iner = float(sg(t, tDEM+.02, tDEM+.42)); ac = float(sg(t, tHAK+.05, tDON+.06))*(1-float(sg(t, tDEM, tDEM+.18))); eg = iner; mil = hp('sH_el').mil; q = dict(egil=-.05*ist*(1-eg)+.04*eg, zip_=zp); yr = duzen('sH_kisi_20', t, x, y, sc=sc, basad='l_kisi_20_bas', th=O.hash_('l_kisi_20'), **q)[6]; ex, ey, r = yr(mil); h = ist*(1-iner)
-    koy(K, hp('sH_el', 4.1), ex+(56-68*h)*sc, ey+(92-136*h)*sc, k, sc=sc*1.12, rot=r+.52-.64*h, golge=.3)      # bilek kaftanın ardında kalır
+    ist = float(io((t-tCIK)/(tDON-tCIK+.10))); iner = float(sg(t, tDEM+.02, tDEM+.42)); ac = float(sg(t, tHAK+.05, tDON+.06))*(1-float(sg(t, tDEM, tDEM+.18))); eg = iner; mil = hp('sH_kol20').mil; q = dict(egil=-.05*ist*(1-eg)+.04*eg, zip_=zp); yr = duzen('sH_kisi_20', t, x, y, sc=sc, basad='l_kisi_20_bas', th=O.hash_('l_kisi_20'), **q)[6]; ex, ey, r = yr(mil); h = ist*(1-iner)
+    koy(K, hp('sH_kol20', 4.1), ex+(50-64*h)*sc, ey+(52-58*h)*sc, k, sc=sc, rot=r-.08-1.62*(1-h), golge=.3)      # dirsek kaftanın ardında kalır, kol aşağıdan kalkar
     def bas_(K_, HX, HY, s_, r_):
         P = [(2970, 3070), (3040, 3056), (3078, 3110), (2970, 3112), (2984, 3134), (3066, 3152), (2992, 3157), (3006, 3174), (3034, 3172)]; Q = P[:6]+[(2994, 3157+13*ac), (3007, 3174+13*ac), (3035, 3172+7*ac)]; koy(K_, 'l_kisi_20_bas', HX, HY, k, sc=s_, rot=r_, kukla=(P, Q), golge=.3)
         if ac > .04: n = lambda a, b: ek_(k, *nokta('l_kisi_20_bas', (a, b), HX, HY, r_, s_)); L = np.array([n(*p) for p in [(2977, 3142), (2987, 3143.5), (2999, 3144), (3007, 3146), (3004, 3147+9*ac), (2995, 3147+12*ac), (2983, 3147+10*ac)]]); V.Y.poly(K_[0], None, egri(np.vstack([L, L[:1]]), 40), (.055, .035, .12), 1., max(1., 1.1*k[2]*S*s_)); L2 = np.array([n(*p) for p in [(2986, 3147+7.5*ac), (2995, 3147+6*ac), (3002, 3147+7.5*ac), (2995, 3147+11*ac)]]); V.Y.poly(K_[0], None, egri(np.vstack([L2, L2[:1]]), 24), (.24, .18, .55), .9*ac)
     fig(K, 'sH_kisi_20', k, t, x, y, sc=sc, golge=.25, basad='l_kisi_20_bas', th=O.hash_('l_kisi_20'), bas_rot=.09*ist*(1-eg)-.20*eg, goz_=bas_, **q)
 def sapka_(K, k, t):
     """sunaktaki sahipsiz şapka: mızrakla titrer, fısıltı susunca kenara kayar, düşer; donmada havada asılı"""
-    v = t-tSAP; w = .17*math.exp(-2.6*max(0., v))*math.cos(v*15.) if v > 0 else 0.; a = float(sg(t, tHAK-.30, tKAY)); w += -.05*a*math.sin(t*17)
+    v = t-tSAP; w = .17*math.exp(-2.6*max(0., v))*math.cos(v*15.) if v > 0 else 0.; a = float(sg(t, tHAK-.45, tKAY))**1.4; w += -.05*a*math.sin(t*17)
     if t < tKAY: x, y, r = SAP[0]+26*a, SAP[1]+3*a, -.10-w+.42*a
     else:
-        u = t-tKAY; g = min(1., u/(tYER-tKAY)); x, y, r = 258+38*g, 459+(592-459)*g*g-12*math.sin(math.pi*g), .32+2.25*g
+        u = t-tKAY; g = min(1., u/(tYER-tKAY)); x, y, r = 258+30*g, 459+(592-459)*g*g-12*math.sin(math.pi*g), .32+2.25*g
         if u > tYER-tKAY: e = t-tYER; x += 14*float(cik(e/.6)); y = 592-15*abs(math.sin(min(e*9, math.pi)))*float(e < .36); r = 2.57+.55*float(cik(e/.5))
     if t >= tKAY-.1: yer_golge(K, k, x, 604, 24, 5, .65*float(sg(y, 470, 590)))
     koy(K, 'sH_sapka', x, y, k, sc=.30, rot=r, ayna=True, golge=.35)
@@ -369,18 +371,18 @@ def bos(t, don=None):
     k = kam_e(t); K = sahne(k, t, dal=.12); F, E = K; sn = 1-float(sg(t, tOLM-.05, tOLM+.5)); altar(K, k, t, 0.); arka_ = [q for q in SON if q[6] < .85]; on_ = [q for q in SON if q[6] >= .85]
     def biri(q):
         ad, x, y, sc, m, i, tn = q
-        if t < tOLM+.05: return
+        if t < tKES+.02: return
         if ad == 'GENC': return genc(K, k, t, don)
         dx, zp = gel_(t, i); yer_golge(K, k, x+dx, y, 34*sc/.3, 6*sc/.3, .6)
         if ad == 'KONUSAN': return konusan(K, k, t, x+dx, y, sc, zp)
-        u = float(sg(t, tHAK+.34, tHAK+.56)) if ad == 'l_kisi_08' else 0.; e = O.vur(t, tSN+.05*i, .34, .10, .06); fig(K, ad, k, t, x+dx, y, sc=sc, ayna=m, zip_=zp, golge=.22, ton=(tn,)*3, egil=(-.06*u*(1-e) if ad == 'l_kisi_08' else 0.), bas_ayna=u > .5 and e < .5, bas_rot=(-.10*math.sin(math.pi*u) if ad == 'l_kisi_08' else 0.)+(1 if m else -1)*.17*e)
+        u = float(sg(t, tHAK+.34, tHAK+.56)) if ad == 'l_kisi_23' else 0.; e = O.vur(t, tSN+.05*i, .34, .10, .06); fig(K, ad, k, t, x+dx, y, sc=sc, ayna=m, zip_=zp, golge=.22, ton=(tn,)*3, egil=(-.06*u*(1-e) if ad == 'l_kisi_23' else 0.), bas_ayna=u > .5 and e < .5, bas_rot=(-.10*math.sin(math.pi*u) if ad == 'l_kisi_23' else 0.)+(1 if m else -1)*.17*e)
     for q in arka_: biri(q)
     nokta_isik(F, k, SX, 452, 12, .34*sn*(.8+.2*math.sin(t*17)), (.06, .22, .95)); duman(K, k, SX-6, 450, t, 100, 1, .95*float(1-sg(t, tOLM+.5, tKIM+.3)), 9., kop=float(sg(t, tOLM+.05, tKIM)), kal=1.5)
     for q in on_[:1]: biri(q)
     sapka_(K, k, t); toz_ = float(sg(t, tADA, tADA+.45)); v = t-tSAP
     if toz_ < 1: sx, sy = ek2(k, *MH); mizrak_(K, sx, sy, math.atan2(71, -93)+.12*math.exp(-4.2*max(0., v))*math.sin(v*52), 50*k[2], 1-toz_, 0)
     altin_toz(F, k, t)
-    if t > tYER: O.toz(F, k, 300, 604, t, tYER, en=60, yuk=22, n=7, sure=.8, guc=.4, renk=(.60, .70, .66), tohum=4)
+    if t > tYER: O.toz(F, k, 294, 604, t, tYER, en=60, yuk=22, n=7, sure=.8, guc=.4, renk=(.60, .70, .66), tohum=4)
     for q in on_[1:]: biri(q)
     return bitis(K, None, t, kf(t, [(tONL, -.4), (tKIM, 0.), (T1, .35)]), -.5, .85, altin=.85, lif=.42)
 @functools.lru_cache(1)

@@ -128,6 +128,7 @@ def zirh():
         sol = ad == 'sol'; s = 1 if sol else -1; x, y = q['yer']; tx, ty = q['tut']; P = Bos(1000, 2240, 1230, 2440) if sol else Bos(1300, 2232, 1530, 2432); T = P.T; P.taban((.045, .035, .045)); E = El(YUMRUK, 'erkek', not sol, kol=22., ekler=KOLLUK); g = E.bak(T, (x, y), olcek=5.6, al=s*210, eg=5, don=s*42, isik=(-.46, -.42, .90))
         KU = [(tx+s*2, ty), (tx-s*14, ty-3), (tx-s*28, ty+4), (tx-s*34, ty+27), (tx-s*30, ty+51), (tx-s*35, ty+69)]; halat(P, KU, 4.6, 91); ka = T.firca([(KU, 6.2, (.9, .9))], titre=0).astype(f32)/255      # ipin sarkan kuyruğu elin arkasında
         ton = 1. if sol else .97; boya_el(P, g, RAMPA, (ton, ton, ton), tarama=.52, sik=1.35, tar_esik=.36, kontur=2.5, ic_kontur=1.25, t=203+7*sol, atma=.35, amb=.34, dif=.82, kenar=.42); boya_halka(P, g, 0, ALTIN_R, kolluk_deseni, tarama=.72, sik=1.5, t=211+7*sol, amb=.40, dif=.80, kenar=.62, parlak=.40, kontur=2.7, esik=.44, renk_tar=R(.03, .055, .11), ao=.4)
+        qx, qy = x+s*44.5, y-27; T.C *= (1-.93*np.exp(-(((P.X-qx)/6.2)**2+((P.Y-qy)/3.4)**2)**1.6))[..., None]      # avucun içi: ipin girdiği karanlık kıvrım
         m = yum(g.tuvale(T, g.m.astype(f32)), .35, .65); A = np.maximum.reduce([P.genis(m, 1.6), np.clip(bula(ka, .5)*1.5-.25, 0, 1), yum(11-np.hypot(P.X-tx, P.Y-ty), 0, 1)]); C, _ = P.dokusu(7, .66); yaz_parca('l_kass_zirh_'+ad, T, (tx, ty), dict(bilek=[x, y], tut=[tx, ty], kaynak='çizim (el_ciz.zirh)'), C=C, A=A); print(ad, round(time.time()-t0), 'sn', flush=True)
 def _koy(T, C, A, ad):
     """8x parçayı 8x tuvale kendi yerine koyar (önçarpımsız C, A yerinde değişir)"""
@@ -156,5 +157,11 @@ def kass_tam():
     shutil.copy(f'{KLASOR}/l_kass_eller_bos.png', f'{KLASOR}/sN_eller.png'); shutil.copy(f'{KLASOR}/l_kass_eller_bos.json', f'{KLASOR}/sN_eller.json')
 def kass_ger(): kass(True)
 def kass_hepsi(): kass(); kass_ger(); zirh(); kass_ip(); kass_tam()
+# ---------- Sinon'un bağlı elleri: gevşek, yarı kapalı; sol daha kapalı, sağın işaret parmağı uzun. gövde ve ip: portre_el.sinon_eller
+SIN_L = dict(par=[(-5, 24, 40, 18), (0, 33, 50, 22), (4, 40, 56, 24), (10, 42, 56, 26)], bas=((-.66, .68, -.32), (-.36, .88, -.30), (-.02, .96, -.28)), tirnak=(-.62, -.10, .78), bilek=(10, 38))
+SIN_R = dict(par=[(-7, 13, 34, 16), (0, 27, 46, 20), (4, 37, 54, 24), (11, 42, 56, 26)], bas=((-.70, .66, -.26), (-.48, .84, -.26), (-.16, .95, -.26)), tirnak=(-.62, -.10, .78), bilek=(8, 38))
+def sinon_eli(P, sol):
+    E = El(SIN_L if sol else SIN_R, 'erkek', not sol, kol=8.2); g = E.bak(P.T, ELL if sol else ELR, olcek=4.8, al=5. if sol else -7., eg=-16. if sol else -12., don=-8. if sol else 12., isik=ISIK_B)
+    kol = _yuzey_alani(g, P.T, g.p @ E.ky.astype(f32)); go = .75*yum(kol, 2.6, 5.6); mk = boya_el(P, g, RAMPA, golge=go, gol_tar=.3, tarama=.50, sik=1.25, tar_esik=.35, kiris=.95, kontur=2.2, ic_kontur=1.05, t=301 if sol else 351, **BOYA_B); P.T.C *= (1-.55*go*mk)[..., None]; return mk, g
 if __name__ == '__main__':
     for a in sys.argv[1:]: globals()[a]()
