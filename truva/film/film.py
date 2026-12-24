@@ -19,7 +19,7 @@ def sinirlar():
     """[(harf, t0, t1)] hikâye zamanında; her sahne bir sonrakinin başına kadar sürer"""
     B = Z.Z.get('SAHNE') or {}; K = [h for h in SIRA if h in B]; return [(h, B[h], B[K[i+1]] if i+1 < len(K) else Z.DUR+1e9) for i, h in enumerate(K)]
 EK_RENK = {'C': (.896, .893, .893), 'G': (.987, 1.018, 1.025)}   # sahne ekinde önceki sahnenin son rengi / yenisinin ilk rengi (BGR); .3 sn'de 1'e döner
-EK_ERIT = {'F': .17}                                   # iki yanı aynı kadraj olan ek: önceki sahnenin son karesi bu sürede erir (saçın ışığı tek karede değişmesin)
+EK_ERIT = {'F': .17, 'H': .17, 'I': .17}                                   # iki yanı aynı kadraj olan ek: önceki sahnenin son karesi bu sürede erir (saçın ışığı tek karede değişmesin)
 _son = {}
 def kare(v):
     t, don = Z.hikaye(v)

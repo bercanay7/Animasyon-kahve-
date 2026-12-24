@@ -22,12 +22,15 @@ def kucukler(): Q = sorted(glob.glob(f'{G}/kucuk/*.jpg')); return [(float(os.pat
 def sahte(i): return resim(f'{VERI}/gerisar_sahte_{i%4}.jpg')
 def donmus(i, d, en=None):                             # don 0..1 -> en yakın göz kırpma anı
     a = min((0, 46, 50, 55, 60, 64), key=lambda v: abs(v-100*d)) if .44 < d < .66 else 0; r = resim(f'{G}/buyuk/{HARF[i]}_{a:02d}.jpg', en); return r if r is not None else sahte(i)
+tGERI = .30
 def icerik(i, t):
     """i. levhada o an ne var. -> (resim BGR, yakınlaşma (cx,cy,s) | None)"""
     r = R[i]
     if t < r['s']:
         if i == 0 and t > tSar and kucukler():         # geri sarma: hızlanıp duran ters akış
             u = kis((t-tSar)/max(.1, r['s']-tSar)); K_ = kucukler(); v0, v1 = K_[-1][0], K_[0][0]; v = v0+(v1-v0)*(u*u*(3-2*u)); q = min(K_, key=lambda a: abs(a[0]-v))[1]; return resim(q), None
+        u = (t-r['s']+tGERI)/tGERI                     # tekrar başlamadan önce o parça hızla geri sarılır (kesme olmasın)
+        if i and u > 0: n = round((r['e']-r['s'])*30*u*u*(3-2*u)); q = resim(f'{G}/tam/{HARF[i]}_{n:03d}.jpg'); return (q if q is not None else donmus(i, 0, 960)), None
         return donmus(i, 0, 960), None
     if t < r['e']: n = round((r['e']-t)*30); q = resim(f'{G}/tam/{HARF[i]}_{n:03d}.jpg'); return (q if q is not None else donmus(i, 0, 1920)), None
     x, y, w = yuzler()[i]; u = io((t-r['demir']-.02)/max(.3, r['son']-r['demir']+.15)); s = 1+(min(3., .62*1080/max(60., w))-1)*u*(.55 if i == 2 else 1.); d = .55+(t-(r['demir']+(r['son']-r['demir'])*.62))/.95
@@ -52,6 +55,18 @@ def centik(K, k, i, a=1.):                             # levhanın altında çen
     F, E = K; x, y, z = k; cx, cy = KUTU[i][0], KUTU[i][1]+BO/2+6.6
     for j in range(i+1): u = cx+(j-i/2)*3.1; P = [((u-.5-x)*z*S+W/2, (cy-2.6-y)*z*S+H/2), ((u+.1-x)*z*S+W/2, (cy-y)*z*S+H/2), ((u+.5-x)*z*S+W/2, (cy+2.6-y)*z*S+H/2)]; cizgi(F, P, max(.8, 1.0*z*S), (.10, .085, .10), a, uc=(.6, .25))
     return K
+# ---------- "o demir sesini dört kez duydu": karından dört oyma halka gelir, beyaz yüzde siyah, karanlıkta altın
+tHAL = [A('M01@demir')+.02+i*.34 for i in range(4)]
+def halkalar(K, k, t):
+    F, E = K; x, y, z = k; q = z*S; dx, dy = (xx-W/2)/q+x-1990, (yy-H/2)/q+y-3050; R0 = None
+    for i, t0 in enumerate(tHAL):
+        u = t-t0
+        if not 0 < u < 1.35: continue
+        if R0 is None: R0 = np.sqrt(dx*dx+dy*dy); th = np.arctan2(dy, dx); ak = sg(cv2.GaussianBlur(F.max(2), (0, 0), 9*S), .26, .42)
+        c = 210+1080*u-150*u*u; g = float(sg(u, 0, .06)*(1-sg(u, .75, 1.35))); n = .5*np.sin(th*5+i*2.1)+.32*np.sin(th*13+i*4.7+1.)+.18*np.sin(th*31+i*1.3); m = np.zeros((H, W), f32)      # el oyması: kalınlığı değişen, kesilmeyen çizgi
+        for j, (ay, kal) in enumerate(((0, 5.6), (-14, 3.2), (-24, 1.8))): m = np.maximum(m, np.clip((kal*(1+.42*n)/2-np.abs(R0-c-ay-2.2*n))*q+.5, 0, 1)*(1-.14*j))
+        m = (m*g).astype(f32); F *= (1-m*ak*.93)[..., None]; F += (m*(1-ak)*.72)[..., None]*np.array(ALTIN, f32)
+    return K
 # ---------- kamera
 def hepsi(z=6.2): return (2069., 2742., z)
 def kam_(t):
@@ -60,7 +75,7 @@ def kam_(t):
     for i in (1, 2, 3): y += [(min(r[i]['s']+.02, r[i-1]['son']+.42), tam(i), git), (r[i]['son']+.02, tam(i), io)]
     y += [(tM4+.55, hepsi(6.5), cik), (tM5-.1, hepsi(5.8), io), (A('M05@kapatmadın')-.25, (2020, 2770, 5.4), io), (A('M05@kapatmadın')+.35, (2004, 3030, 4.6), git), (tM6-.42, (2002, 3042, 4.8), io), (tMAS, (1932, 3066, 70.), gir)]
     y += [(tSON-.01, (1800, 2560, 2.0)), (tATA+.08, (2000, 2480, 3.0)), (tATA+.26, (1716, 2380, 3.35), cik), (tGIR+.04, (1712, 2376, 3.6), io), (tCIK-.02, (1692.3, 2361.7, 105.), lambda u: git(u, 2.6)), (tSAV+.10, (2004, 2700, 4.2)), (tSAV+.50, (2004, 3040, 4.6), cik), (tN+1., (2002, 3044, 4.8), io)]
-    x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); return x+a/z, y_+b/z, z
+    x, y_, z = yol(t, y); g = 0. if any(q['s']-.05 < t < q['son']+.03 for q in R) else 1.; a, b = el(t, 1.4*g, 11); q = O.sars(t, [(u+.42, 7.) for u in tHAL]) if t < tBu else (0., 0.); return x+(a+q[0])/z, y_+(b+q[1])/z, z
 def kapak_ac(t):                                       # kapak: üç parmak aralık; "kapatmadın"da bir parmak daha; sonunda açılmaya hazır
     a = A('M05@kapatmadın'); return .13+.15*O.vur(t, a, .5, .25, .12)+.05*float(sg(t, tM9, tN))
 BOYP = 980.; tGIR = tM9-.42; tCIK = tM9-.06; tSAV = A('M09$')+.55                      # atın göz bebeğine giriş, onun göz bebeğinden çıkış, kapağa savrulma
@@ -93,11 +108,11 @@ def kare(t, don=None):
     k = kam_(t); x, y, z = k; dolu = any(q['s']+.02 < t < q['son']-.02 for q in R)
     K = L().ciz(k); F, E = K
     if not dolu:
-        b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = max(O.zarf(t, tM8+.05, .12, .10, .2)*0. if t > tM7 else 0., O.zarf(t, tSen-.22, .07, .02, .10)*.85)
+        b = O.gec(t, [(T0, at_goz.SAG), (tHAL[0]+.10, (.75, 1.)), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = max(O.zarf(t, tM8+.05, .12, .10, .2)*0. if t > tM7 else 0., O.zarf(t, tSen-.22, .07, .02, .10)*.85)
         at(K, k, bakis=b, kirp=kp, ac=kapak_ac(t), gozler=0., t=t); mizrak(K, k)
-        for i in range(4):                             # "dört kez duydu": karından dört ses halkası gelir, atın yüzünden geçer
-            t0 = A('M01@demir')+.10+i*.34
-            if t0 < t < t0+1.1: O.halka(K, k, 1990, 3050, t, t0, hiz=1500, en=46, bukme=6, altin=2.2, omur=1.1, sik=1)
+        if tHAL[0] < t < tBu:
+            for t0 in tHAL: O.halka(K, k, 1990, 3050, t, t0, hiz=1000, en=60, bukme=11, altin=1.2, ak=.0, omur=1.2, sik=1)
+            halkalar(K, k, t)
         if t > A('M05'): a = A('M05@kapatmadın'); delik_goz(K, k, [(1926, 3092, 35, .13, 40), (1944, 3036, 25, .10, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, i, 2.6) for i in range(2)], a=[float(sg(t, a+.10+i*.3, a+.34+i*.3)*(1-sg(t, tN-.42+i*.12, tN-.28+i*.12))) for i in range(2)], ac=kapak_ac(t))
     if x > 1850:
         for i in range(4): kakma(K, k, i, t); centik(K, k, i)

@@ -6,19 +6,23 @@ Dilim yoksa ilgili kare doğrudan sahneden çizilir."""
 import os, sys, glob, re, subprocess, json, numpy as np, cv2
 Y = os.path.dirname(os.path.abspath(__file__)); VERI = os.environ.get('TRUVA_VERI', '/tmp/claude-0/s/168265060195/scratchpad/truva'); G = f'{VERI}/gerisar'
 DONLAR = 'EFHK'; DON_ANI = (0, 46, 50, 55, 60, 64); FPS = int(os.environ.get('FPS', 30))
-def dilimden(kareler, boy):                            # {kare no: BGR}; render_{boy}_{fps} klasöründeki en yeni dilimlerden
-    o = {}
+def dilimden(kareler, boy):                            # {kare no: BGR}; render_{boy}_{fps} klasöründeki en yeni dilimlerden (aralık başına bir dosya, koşut okunur)
+    from concurrent.futures import ThreadPoolExecutor
+    D = {}
     for f in sorted(glob.glob(f'{VERI}/rnd_{boy}_{FPS}/*_*_*_*.mp4'), key=os.path.getmtime):
         m = re.match(r'.*/[A-N]_(\d+)_(\d+)_\w+\.mp4$', f)
-        if not m: continue
-        a, b = int(m[1]), int(m[2]); ist = [k for k in kareler if a <= k < b]
-        if not ist: continue
+        if m: D[(int(m[1]), int(m[2]))] = f
+    def oku(q):
+        (a, b), f = q; ist = sorted(k for k in kareler if a <= k < b); o = {}
+        if not ist: return o
         c = cv2.VideoCapture(f); i = a
-        while True:
-            ok, im = c.read()
-            if not ok: break
-            if i in ist: o[i] = im
+        while i <= ist[-1] and c.grab():
+            if i in ist: o[i] = c.retrieve()[1]
             i += 1
+        return o
+    o = {}
+    with ThreadPoolExecutor(4) as h:
+        for q in h.map(oku, sorted(D.items(), key=lambda q: os.path.getmtime(q[1]))): o.update(q)
     return o
 if __name__ == '__main__':
     k = sys.argv[1]; boy = int(os.environ.get('KAYNAK', 1080))

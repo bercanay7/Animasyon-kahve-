@@ -155,10 +155,26 @@ def cocuk_(t):
     if t < tDRT+.3: x, y = 706, 868; return x, y, .96, d(ayna=False, bas_rot=-.10, bakis=(-1., -.35), kas=-.6, tac=.14, tac_rot=-.06, sag=('avuc', 1.35, -.2), sol=('avuc', 1.85, .2), agiz=.04)
     return None
 def teker_yol(t): return -175*(1-float(cik(kis((t-tTEK+.95)/.95)))**1.0) if t < tTEK else 0.
+def _aci(q, x, y, sc, ad):
+    """kol tanımı -> (omuz açısı, dirsek bükümü); el hedefi verilmişse çözer"""
+    return CO.ters((x+CO.OMUZ[ad][0]*sc*CO.GSC, y+CO.OMUZ[ad][1]*sc*CO.GSC), q[1], sc*CO.GSC, 1, q[2]) if isinstance(q[1], tuple) else (q[1], q[2])
+def kol_yumusat(t, w, D=.17, N=6):
+    """duruş değişince kol yeni yerine .17 sn'de döner (tek karede yer değiştirmesin); sıçrama yoksa dokunmaz"""
+    G = [cocuk_(t-D*i/N) for i in range(N+1)]
+    for ad in ('sol', 'sag'):
+        L = []
+        for g in G:
+            if g is None or not isinstance(g[3].get(ad), tuple): break
+            L.append((g[3][ad][0], *_aci(g[3][ad], *g[:3], ad)))
+        if len(L) < 3: continue
+        A = [L[0][1]]
+        for _, a, _b in L[1:]: A.append(A[-1]+(a-A[-1]+math.pi) % (2*math.pi)-math.pi)
+        if max(abs(A[i]-A[i+1])+abs(L[i][2]-L[i+1][2]) for i in range(len(L)-1)) > .34: w[ad] = (L[len(L)//2][0], sum(A)/len(A), sum(q[2] for q in L)/len(L))
+    return w
 def cocuk_koy(K, kam, t):
     q = cocuk_(t)
     if q is None: return
-    x, y, sc, w = q; sk = sok(t); w = dict(w); w['egil'] = w.get('egil', 0)+.09*sk; CO.cocuk(K, kam, t, x, y, sc, **w)
+    x, y, sc, w = q; sk = sok(t); w = kol_yumusat(t, dict(w)); w['egil'] = w.get('egil', 0)+.09*sk; CO.cocuk(K, kam, t, x, y, sc, **w)
 def cocuk_onde(t): return t > tBOY+.35
 def esik_dunya(t, kam, golge_on=True):
     """plate + sur + at + kalabalık + ip + çocuk"""
