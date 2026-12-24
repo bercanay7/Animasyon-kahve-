@@ -56,26 +56,26 @@ def somon(t, x, y, sc, rot=0., kil=0.):
     t.yer()
 def el(t, x, y, sc=1., yon=1):
     t.yer(x, y, sc, 0, yon); t.dolu([(-46, -30), (10, -52), (58, -30), (64, 20), (20, 50), (-46, 34)], KREM, KAH, 9); [t.cizgi([(18, q), (58, q-4)], KIR, 5) for q in (-18, 2, 22)]; t.yer()
-GX, GY, GS = 1440, 470, .60
-def salon(t, kral=True, kr=None, gel=1., kas=.35, kor=0., ac=0., sal=0., tk=0., yem=None, eg=(0, 0, 0), on=None, tacy=0.):
+GX, GY, GS = 1430, 425, .565
+def salon(t, kral=True, kr=None, gel=1., kas=.35, kor=0., ac=0., sal=0., tk=0., yem=None, eg=(0, 0, 0), on=None, tacy=0., kirp=0., elm=1):
     a = SALON.copy() if kral and kr is None else BOS.copy(); a = egil(a, 455, 440, 150, eg[0]); a = egil(a, 1745, 500, 130, eg[2])
     if kral and kr is None: a = egil(a, 960, 450, 190, eg[1])
     if kr is not None: yerlestir(KU, KA, kr, a)
-    T = Tuval(); T.a = a; G.thor(T, GX+sal, GY+tk, GS, kas=kas, kor=kor)
+    T = Tuval(); T.a = a; G.thor(T, GX+sal, GY+tk, GS, kas=kas, kor=kor, kirp=kirp)
     for s in (1, -1):                                             # kollar masaya
-        k = [(GX+s*230+sal, 640), (GX+s*330, 700), (GX+s*352, 780), (GX+s*250, 792), (GX+s*170, 730)]; T.dolu(k, MAV, KAH, 9)
+        k = [(GX+s*300+sal, 610), (GX+s*395+sal, 640), (GX+s*400, 770), (GX+s*255, 792), (GX+s*225, 726)]; T.dolu(k, MAV, KAH, 9)
     m = np.zeros((540, 960), np.uint8); cv2.fillPoly(m, [np.array([(68, 352), (380, 366), (560, 356), (860, 353), (920, 356), (920, 540), (0, 540), (0, 352)])], 1); T.a[m > 0] = SALON[m > 0]
-    for s in (1, -1): el(T, GX+s*262, 742, .8, s)
+    for s in (1, -1): el(T, GX+s*250, 756, .85, -s) if yem is None or elm else None
     r, al = G.duvak(GX+sal, GY+tk, GS, ac, sal*.3)
     if yem: L, mm = katman(yem); T.a[mm] = L[mm]; al[mm] = 0
-    return T.a, (r, al), (GX+4+sal, GY+tk-163+tacy, 446)
+    return T.a, (r, al), (GX+4+sal, GY+tk-154+tacy, 420)
 def sonla(a, ortu, tac, k=1, sok=None, zoom=(1., 960, 540), isik=1.):
     F = kumas(k).doku(a, ortu, yas=.75, sok=sok)
     if tac: F = metal.koy(F, TAC, tac[0], tac[1], tac[2], rot=tac[3] if len(tac) > 3 else 0., golge=(7, 20, 13, .6))
     if zoom[0] != 1.: z, x, y = zoom; F = cv2.warpAffine(F.astype(f32), np.float32([[z, 0, x*(1-z)], [0, z, y*(1-z)]]), (1920, 1080), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return F*isik
-def yakin(kas, kor, ac, tacy=0., tacr=0., duv=1., bak=0., renk=KIR, dy=0., krl=None, elx=None, ks=.90):
-    T = Tuval(renk); baklava(T, SOM if renk == KIR else MAV); X = 960; G.thor(T, X, 640+dy, ks, kas=kas, kor=kor, bak=bak); r, al = G.duvak(X, 640+dy, ks, ac); al = al*duv if duv < 1 else al
+def yakin(kas, kor, ac, tacy=0., tacr=0., duv=1., bak=0., renk=KIR, dy=0., krl=None, elx=None, ks=.90, kirp=0.):
+    T = Tuval(renk); baklava(T, SOM if renk == KIR else MAV); X = 960; G.thor(T, X, 640+dy, ks, kas=kas, kor=kor, bak=bak, kirp=kirp); r, al = G.duvak(X, 640+dy, ks, ac); al = al*duv if duv < 1 else al
     if krl is not None: yerlestir(KU, KA, krl, T.a); m = cv2.warpAffine(KA, (np.diag([.5, .5, 1.])@np.vstack([krl, [0, 0, 1]])@np.diag([2., 2., 1.]))[:2], (960, 540)) > .5; al[m] = 0
     if elx: L, mm = katman(lambda t: (t.cizgili([(elx[0]-300, elx[1]+330), (elx[0]-210, elx[1]+400), (elx[0]+6, elx[1]+30), (elx[0]-52, elx[1]-14)], (KAH, KREM), 26, 1.1), t.cizgi([(elx[0]-300, elx[1]+330), (elx[0]-210, elx[1]+400), (elx[0]+6, elx[1]+30), (elx[0]-52, elx[1]-14)], KAH, 9, True), el(t, *elx))); T.a[mm] = L[mm]; al[mm] = 0
     return T.a, (r, al) if duv > 0 else None, (X+6, 640+dy-248*ks/.86+tacy, 670*ks/.9, tacr) if tacy > -900 else None
@@ -85,6 +85,7 @@ def kare(t):
     s3, s4, s5, s6, s7, s8 = A('A03')-.35, A('A04')-.15, A('A05')-.30, A('A06')-.25, A('A07')-.30, A('A08')-.35
     if t < s3:                                                    # 1: sofra
         cene = 0.; yem = None; al = ss(sg(t, .15, .85)); kab = -8*yay(t, ISIR[0])-8*yay(t, ISIR[1])-8*yay(t, ISIR[2])
+        at = 0.
         if t < A('A02')-.25:
             n = sum(t >= q for q in ISIR); I = [(20, -120, 190), (-40, -10, 250), (60, 40, 330)][:n]; at = ss(sg(t, ISIR[2]+.45, ISIR[2]+.85)); oy = 860-250*al+230*at
             yem = lambda T: (okuz(T, GX-30, oy, .62, [(X, Y, r) for X, Y, r in I], .02*math.sin(t*9)*al), [el(T, GX-30+q*205, oy+66*(1 if n < 3 else 0), .9, -q) for q in (1, -1)] if .2 < al and at < .2 else None)
@@ -96,7 +97,7 @@ def kare(t):
                     elif t < q: somon(T, x0+(GX-x0)*u, y0+(560-y0)*u-260*math.sin(math.pi*u), .52+.06*u, -.12-1.4*u)
                     else: v = sg(t, q+.06, q+.42); somon(T, GX+20+(240-i*62)*v, 600+(905-600+34*(i % 2))*v-170*math.sin(math.pi*v), .44, 6.28*v+.3*math.sin(i*2.), 1)
             kab = sum(-7*yay(t, q, 5, 9) for q in SOM_T)
-        e = .5*sg(t, 1.6, 2.4); a, o, tc = salon(t, tk=kab, yem=yem, kas=.35, eg=(.10*e+.03*math.sin(t*2.1), .07*math.sin(t*1.3)+.12*e, -.16*e), tacy=kab*.8)
+        e = .5*sg(t, 1.6, 2.4); a, o, tc = salon(t, tk=kab, yem=yem, elm=0 if t < A('A02')-.25 and al > .2 and at < .2 else 1, kirp=float(1.05 < t < 1.17 or abs(t-3.75) < .06), kas=.35, eg=(.10*e+.03*math.sin(t*2.1), .07*math.sin(t*1.3)+.12*e, -.16*e), tacy=kab*.8)
         return sonla(a, o, tc, 1, zoom=(1.+.05*sg(t, 0, s3), 1300, 560))
     if t < s4:                                                    # 2: damat duvağı aralar
         u = ss(sg(t, s3+.25, s3+1.5)); ac = .62*ss(sg(t, s3+1.35, s4-.25)); M = don(330+110*u, 650, 1.62, .02+.10*u, 960, 430); hx = 726; hy = 640+(30-ac*300)*.9+14
@@ -105,13 +106,13 @@ def kare(t):
         t2 = A('A04')+(A('A04', 1)-A('A04'))*.42
         if t < t2:
             g = ss(sg(t, s4+.10, s4+.45)); a, o, tc = yakin(.25+.75*g, g, .80); F = sonla(a, o, tc, 2, zoom=(1.75+.25*sg(t, s4, t2), 966, 545)); return F*(1+.05*g*math.sin(t*31))
-        u = sg(t, t2+.08, t2+.95); q = 1-(1-u)**2; x = 960+(250-960)*q; y = 430-300*math.sin(math.pi*u)+30*u; M = don(x, y, 1-.36*q, -(math.pi*2+.62)*q+.45*yay(t, t2+.95, 2.4, 4)*.4, 960, 430); c = .0 if t < t2+.95 else .22*yay(t, t2+.95, 3, 5)
-        a, o, tc = salon(t, kr=M, kas=1., kor=1., ac=.8, eg=(-.35*ss(sg(t, t2+.35, t2+.7))+c, 0, .22*ss(sg(t, t2, t2+.4)))); sh = 9*yay(t, t2+.95, 7, 6); return np.roll(sonla(a, o, tc, 1, zoom=(1.04, 960, 540)), int(sh), 0)
+        u = sg(t, t2+.08, t2+.95); q = 1-(1-u)**2; x = 960+(250-960)*q; y = 430-300*math.sin(math.pi*u)+30*u; w = max(0., t-t2-.95); y += 46*ss(min(1, w/1.1)); M = don(x, y, 1-.36*q, -(math.pi*2+.62)*q+.18*yay(t, t2+.95, 2.4, 4)-.20*ss(min(1, w/1.1))+.05*yay(t, t2+1.55, 6, 6), 960, 430); c = -.10*ss(sg(t, t2+1.15, t2+1.5))
+        a, o, tc = salon(t, kr=M, kas=1., kor=1., ac=.8, kirp=float(abs(t-t2-1.75) < .07), eg=(-.35*ss(sg(t, t2+.35, t2+.7))+c, 0, .22*ss(sg(t, t2, t2+.4)))); sh = 9*yay(t, t2+.95, 7, 6); return np.roll(sonla(a, o, tc, 1, zoom=(1.04, 960, 540)), int(sh), 0)
     if t < s6:                                                    # 4: Thor
-        a, o, tc = yakin(1., 1., .80); return sonla(a, o, tc, 2, zoom=(1.+.10*ss(sg(t, s5, s6)), 966, 560))
+        a, o, tc = yakin(1., 1., .80, kirp=float(abs(t-s5-1.55) < .06)); return sonla(a, o, tc, 2, zoom=(1.+.10*ss(sg(t, s5, s6)), 966, 560))
     if t < s7:                                                    # 5: parça parça giydirme
         a1, a2 = A('A06')+(A('A06', 1)-A('A06'))*.50, A('A06', 1)+.10; v = ss(sg(t, a1-.22, a1)); c = sg(t, a2-.26, a2); cy = -900+900*c*c+16*yay(t, a2, 4, 7); b = .9*math.sin(sg(t, s6+.3, s6+1.)*math.pi)-(.9*ss(sg(t, a2+.35, a2+.6)))
-        a, o, tc = yakin(.45+.35*sg(t, a2, a2+.3), 0., .80-.80*0, tacy=cy, tacr=2.2*yay(t, a2, 3, 6), duv=v, bak=b, dy=8*yay(t, a2, 3, 7)); 
+        a, o, tc = yakin(.45+.35*sg(t, a2, a2+.3), 0., .80-.80*0, tacy=cy, tacr=2.2*yay(t, a2, 3, 6), duv=v, bak=b, kirp=float(abs(t-a2-.30) < .07 or abs(t-s6-.18) < .05), dy=8*yay(t, a2, 3, 7)); 
         return sonla(a, o, tc if t > a2-.26 else None, 2, zoom=(1.02, 960, 540))
     if t < s8:                                                    # 6: çekiç
         T = Tuval(CIV); baklava(T, MAV, 130, 22); n = A('A07')+(A('A07', 1)-A('A07'))*.55; c = sg(t, n-.20, n); F = kumas(2).doku(T.a, yas=.7); w = 760; y = 1000-1100*(1-c*c)

@@ -14,3 +14,4 @@
 - Sofra sahnesi OK-01707'nin şölen bölümü; ortadaki kral damat Thrym oldu (yüzü çizgiyle belirginleştirildi, bacakları çizildi).
 - Kefiye okuması: düz beyaz başörtü + sakal, sonra kırmızı zeminde seyrek beyaz ağ. Çözüm: gümüş taç, ten ayrı renk, yan duvak sık ve çiçekli.
 - Senaryo v1 yaklaşık 500 sözcük: 5-6 dakika eder. Uzatmak için doldurma yok; pilottan sonra bakılır.
+- 25 Aralık: açılış pilotu (34 sn, geçici robot ses) kullanıcıya gönderildi. Zayıf: damat düştükten sonra sahne uzun (15,2-16,6), sesin tamamı geçici.
