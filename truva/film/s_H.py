@@ -241,9 +241,9 @@ def zincir(K, k, t):
     """kulaktan kulağa: iğne ağızdan çıkar, komşunun kulağına girer. Döner: uçan mızrağın ekran yeri ya da None"""
     Y = {}; gel = float(cik((t-tFIS+.18)/.5)); F, E = K
     for i in range(len(ZIN)-1, -1, -1):
-        ad, hx, hy, sc, ag, ku, ay = ZIN[i]
+        ad, hx, hy, sc, ag, ku, ay = ZIN[i]; ad = 'sH_fis_'+ad if var('sH_fis_'+ad) else ad      # dikişi temizlenmiş kopya (s_H_fis_yap.py)
         if abs(hx-k[0]) > 960/k[2]+60: continue
-        soy = O.zarf(t, ZA[i]-.26, .22, .26, .35); din = O.zarf(t, ZA[i-1]+.30, .10, .30, .3) if i else 0.; hay = math.sin((t-tATM)*12.5)*O.zarf(t, tATM-.02+.03*i, .08, .60, .3)*.07; r = fig(K, ad, k, t, hx=hx+(1-gel)*(30+8*i), hy=hy, sc=sc, ayna=ay, egil=-.055*soy, bas_rot=(-.09*soy+.11*din+hay)*(-1 if ay else 1), golge=.55); Y[i] = nokta(ad+'_bas', ag, r[0], r[1], r[2], sc, ay), nokta(ad+'_bas', ku, r[0], r[1], r[2], sc, ay)
+        soy = O.zarf(t, ZA[i]-.26, .22, .26, .35); din = O.zarf(t, ZA[i-1]+.30, .10, .30, .3) if i else 0.; hay = math.sin((t-tATM)*12.5)*O.zarf(t, tATM-.02+.03*i, .08, .60, .3)*.07; r = fig(K, ad, k, t, hx=hx+(1-gel)*(30+8*i), hy=hy, sc=sc, ayna=ay, egil=-.055*soy, bas_rot=(-.09*soy+.11*din+hay)*(-1 if ay else 1), golge=.55, enb=4.2, gbul=2.6*float(sg(k[2], 6., 7.8))); Y[i] = nokta(ad+'_bas', ag, r[0], r[1], r[2], sc, ay), nokta(ad+'_bas', ku, r[0], r[1], r[2], sc, ay)
     bz = 7.5+5*float(sg(t, tMIZ-.2, tMIZ+.3))         # iğnenin boyu (dünya birimi)
     for i in range(5):
         u = (t-ZA[i])/.34
