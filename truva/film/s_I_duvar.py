@@ -1,6 +1,9 @@
 """I01: surun İÇ yüzü. Biz şehrin içindeyiz; küçük kapının kemerinden dışarısı (gerçek levhanın dünyası) görünür. Tuğlalar tek tek sökülür, duvar bize doğru yıkılır.
 Duvarın kendi dünyası: 640 x 360 birim (kam=(320,180,3) tam kare). Kemer ortası (236, 226), açıklık yarı eni 41, tepesi y 185, eşik y 322.
   duvar(K, kam, t, VURUS, SOKUM, dis)   K: dışarısının karesi (F, E): sökülen yerlerden görünür. Döner: açıklık maskesi (ekran, 0..1)
+  kazmacilar(K, kam, t, A_)       duvarı açan üç adam (s_I'deki eski kazmacilar'ın yerine). A_: s_I'nin globals()'ı, anlar oradan okunur
+  yakin_el(t, A_)                 tYIL+.14 .. tKEN-.05: tuğlayı söken iki el, tam kare; dışında None
+  python s_I_duvar.py kazma | yakin   sI_kz_* parçalarını üretir
   python s_I_duvar.py kur     parçaları üretir (sI_duvar, sI_yer, sI_parmak, sI_uzanan_1..3)"""
 import sys, math, functools, numpy as np, cv2
 from motor import *
@@ -118,7 +121,7 @@ def kazmacilar(K, kam, t, A_):
     if t < g0: return
     for i, (s, sc, y0, tx, ty, giysi, bas, bacak, bas_, L) in enumerate((
         (1, .50, 330., 402., 213., 'lacivert', 'sI_bas_s3', 'bordo', g0, [(g0+.42, 'tasi', io), (G-.12, 'kalk', io), (K_-.13, 'kalk', io), (K_-.06, 'inis', _tik), (K_, 'sapla', _tik), (K_+.12, 'sapla', io), (K_+.32, 'cek', io), (C-.20, 'kalk', io), (C-.02, 'inis', _tik), (C+.05, 'sapla', _tik), (C+.24, 'sapla', io), (C+.55, 'cek', io)]),
-        (-1, .49, 328., 484., 211., 'bordo', 'sI_bas_a2', 'lacivert', g0+.12, [(g0+.62, 'tasi', io), (G+.02, 'cek', io), (E_-.30, 'kalk', io), (E_-.10, 'inis', _tik), (E_, 'sapla', _tik), (E_+.14, 'sapla', io), (E_+.34, 'cek', io), (C+.02, 'kalk', io), (C+.13, 'inis', _tik), (C+.20, 'sapla', _tik), (C+.36, 'sapla', io), (C+.70, 'cek', io)]))):
+        (-1, .49, 328., 474., 211., 'bordo', 'sI_bas_a2', 'lacivert', g0+.12, [(g0+.62, 'tasi', io), (G+.02, 'cek', io), (E_-.30, 'kalk', io), (E_-.10, 'inis', _tik), (E_, 'sapla', _tik), (E_+.14, 'sapla', io), (E_+.34, 'cek', io), (C+.02, 'kalk', io), (C+.13, 'inis', _tik), (C+.20, 'sapla', _tik), (C+.36, 'sapla', io), (C+.70, 'cek', io)]))):
         a = math.radians(KZ['sapla'][2]); d = np.array((math.cos(a), math.sin(a))); uc = np.array(KZ['sapla'][:2])-d*9+d*SAP_+np.array((d[1], -d[0]))*56; x0 = tx-s*uc[0]*sc; y0 = ty+uc[1]*sc if abs(ty+uc[1]*sc-y0) < 13 else y0
         u = kis((t-bas_)/.62); dx = -s*(230*(1-float(cik(u)))+300*kac(i)); yur = IN.adimlar(dx, 30, 7, i*.3) if u < 1 or kac(i) > .01 else None; vz = max(O.zarf(t, h-.03, .03, .10, .25) for h in ((K_, C+.05) if i == 0 else (E_, C+.20)))
         adam_kazma(K, kam, t, x0, y0, s, sc, _kz(L, t), giysi, bas, bacak, i, max(sark(i), .9*vz), (.9, -.15+.4*vz), dx, yur, .10*math.sin(t*6.3+i))
@@ -126,12 +129,14 @@ def kazmacilar(K, kam, t, A_):
     s, sc, y0 = -1, .52, 341.; bx = 440.; u = kis((t-g0-.02)/.55); X = bx+46+300*(1-float(cik(u)))+300*kac(2)*1.; T_ = ((G, (452., 212.)), (C-.10, (474., 206.))); n = 0 if t < G+.62 else 1; tk, (hx, hy) = T_[n]; w = t-tk
     al = float(sg(w, -.34, -.16)) if n else 1.; ce = float(gir(kis((w+.16)/.16))) if w < 0 else 1.; at_ = float(sg(w, .10, .36)); don = float(sg(w, .46, .62)) if n == 0 else 0.
     ey0 = (hy+6)*1.; dv = np.array((hx, ey0)); go = np.array((X-10, y0-222*sc)); om = np.array((X+38, y0-318*sc)); bosta = np.array((X-26, y0-206*sc)); h = (bosta*(1-al)+dv*al) if w < -.16 else dv+(go-dv)*(.16*kis((w+.16)/.16)) if w < 0 else (dv+(go-dv)*.16)*(1-float(cik(kis(w/.12))))+go*float(cik(kis(w/.12)))
-    if w > .10: h = go+(om-go)*at_+np.array((0, -66*math.sin(math.pi*at_))); h = h+(bosta-h)*don
+    if w > .10: h = go+(om-go)*at_+np.array((0, -66*math.sin(math.pi*at_))); h = h+(bosta-h)*don+np.array((-8., -62.))*math.sin(math.pi*don)
     tit = 1.2*math.sin(t*70)*(1 if -.16 < w < 0 else 0); h = h+(tit, 0); yat = -.26*al*(1-ce)*(w < 0)+(.30*(1-at_)+.10*at_)*(w >= 0)*(1-don)+.16*ce*(w < 0); yur = IN.adimlar(X-bx-46, 30, 7, .5) if u < 1 or kac(2) > .01 else None; ay = yur if yur is not None else ((-34., 0.), (32., 0.)); ES.temas(K, kam, [(X+q[0]*sc, y0, 21*sc, 5*sc, .75) for q in ay]); tut = -.10 < w < .33; brot = .10*tit+(2.6*at_ if w > .1 else 0.); br = f'c_tugla_{(3, 5)[n]}'
     e1, e2 = h+np.array((-9., 3.)), h+np.array((11., 1.)); B = IN.insan(K, kam, t, X, y0, 'zeytin', 'c_cocuk_1_bas', 'kahve', sc=sc, yat=yat, cok=10+12*ce*(w < .1), kal=12*ce*(w < .1), ayak=ay, diz=s, sol=tuple(e1), sag=tuple(e2), dirsek=(1, -1), yon=s if at_ < .5 or don > .5 else -s*.0-1, bakis=(-.9, .2) if w < .1 else (-.2, -.8), agiz=max(sark(2), .85*O.zarf(t, tk-.02, .03, .12, .3)), kas=1., tohum=2, golge=.2)
     if 0 <= w < .33: koy(K, br, h[0], h[1]-3, kam, sc=1.12, rot=brot, golge=.35, gx=3, gy=5, gb=5, ton=(1.05, 1.05, 1.12))
-    if .33 <= w < 1.5: v = w-.33; koy(K, br, om[0]+215*v, om[1]-95*v+330*v*v, kam, sc=1.12+.5*v, rot=2.6+7*v, golge=.4, gx=4, gy=8, gb=6, ton=(1.05, 1.05, 1.12)) if om[1]-95*v+330*v*v < 352 else None      # omuzdan arkaya uçar
-    IN.bas_koy(K, kam, t, 'c_cocuk_1_bas', B['bas'][0], B['bas'][1], sc, -1, B['bas'][2], (-.9, .2) if w < .1 else (-.2, -.8), O.kirpma(t, 2), max(sark(2), .85*O.zarf(t, tk-.02, .03, .12, .3)), 1.3, golge=.30); IN.yumruklar(K, kam, [B['sol'], B['sag']], sc); return K
+    for m_, (t_, _) in enumerate(T_):                   # omuzdan arkaya uçan tuğlalar, her biri kendi saatinde
+        v = t-t_-.33; ty_ = om[1]-290*v+470*v*v
+        if 0 <= v < 1.2 and ty_ < 352: koy(K, f'c_tugla_{(3, 5)[m_]}', bx+46+38+270*v, ty_, kam, sc=1.12+.5*v, rot=2.6+7*v, golge=.4, gx=4, gy=8, gb=6, ton=(1.05, 1.05, 1.12))
+    IN.bas_koy(K, kam, t, 'c_cocuk_1_bas', B['bas'][0], B['bas'][1], sc, -1, B['bas'][2], (-.9, .2) if w < .1 else (-.2, -.8), O.kirpma(t, 2), max(sark(2), .85*O.zarf(t, tk-.02, .03, .12, .3)), 1., golge=.30); IN.yumruklar(K, kam, [B['sol'], B['sag']], sc); return K
 def kz_kazma():
     """sI_kz_kazma: uzun saplı, demiri altın kazma (koyu duvarda okunur). (0,0) sapın ucu, demir x=118'de, uçları y=+-58"""
     from portre_el import Bos

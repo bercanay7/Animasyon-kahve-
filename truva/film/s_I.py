@@ -55,26 +55,16 @@ def catlak(K, kd, t):
         if u <= 0 or a <= 0: continue
         P = np.array(P, float); e = np.vstack([np.linspace(a_, b_, 10) for a_, b_ in zip(P, P[1:])]); n = max(3, int(len(e)*u)); q = (e[:n]-(X, Y))*z*S+(W/2, H/2); cizgi(F, q+(.5*z*S, .6*z*S), 1.0*z*S, (.40, .50, .56), .7*a, uc=(.8, .1)); cizgi(F, q, 1.15*z*S, (.03, .025, .03), a, uc=(1., .05))
 def kirinti(K, kd, t):
-    """kemerden kopup dümdüz düşen taş kırıntıları"""
+    """kemerin iki yanından kopan taş kırıntıları; atın yüzünün önünden geçmez (beyaz yüzde yara gibi duruyordu)"""
     r = np.random.default_rng(5); X, Y, z = kd
     for i in range(26):
-        a, b, c, d = r.random(4); t0 = tSIG+(0 if i % 2 else .53)+.10*a; u = t-t0; x, y = [(204, 206), (268, 206), (236, 180)][i % 3]; x += (b-.5)*44; y += 6*c+.5*420*u*u if u > 0 else 0
+        a, b, c, d = r.random(4); t0 = tSIG+(0 if i % 2 else .53)+.10*a; u = t-t0; x, y = [(200, 206), (273, 206), (194, 180), (279, 180)][i % 4]; x += (b-.5)*14+(-12 if i % 2 == 0 else 12)*max(0, u); y += 6*c+.5*420*u*u if u > 0 else 0
         if not 0 < u < .9 or y > 322: continue
         koy(K, f'c_tugla_{i % 8}', x, y, kd, sc=.14+.20*d, rot=u*(b-.5)*9, ton=(.95, 1., 1.1))
-ADAM = [dict(g='lacivert', b='sI_bas_s3', k='bordo', hx=402, hy=213, s=1, y=330, sc=.50, H=(tKEN+.02, tACT+.05)), dict(g='bordo', b='sI_bas_a2', k='lacivert', hx=500, hy=211, s=-1, y=328, sc=.49, H=(tELL+.04, tACT+.20)), dict(g='zeytin', b='c_cocuk_1_bas', k='kahve', hx=452, hy=208, s=-1, y=340, sc=.52, H=(tGED+.05, tACT-.10))]
-def kazmacilar(K, kd, t):
-    """üç Truvalı on çentiğin üstüne kazma vurur"""
-    gel0, gel1 = tDUS+.25, tGED-.12
-    if t < gel0: return
-    for i, q in enumerate(ADAM):
-        s_, sc = q['s'], q['sc']; vz = max([O.zarf(t, h-.02, .02, .10, .30) for h in q['H']]); ind = 0.
-        for h in q['H']: ind = max(ind, gir(kis((t-h+.11)/.11)) if t < h else 1-float(sg(t, h+.10, h+.40)))
-        u = kis((t-gel0-.10*i)/(gel1-gel0-.12)); kac = float(sg(t, tACT+.30+.05*i, tACT+.85+.05*i)); L = np.array((88., 60.*s_*-1.))*np.array((1., 1.)); th = math.radians(-150 if s_ < 0 else -30); ust = math.radians(-74 if s_ < 0 else -106); a = ust+(th-ust)*ind
-        v = lambda a_: (np.array((88*math.cos(a_)+60*math.sin(a_)*(1 if s_ < 0 else -1), 88*math.sin(a_)-60*math.cos(a_)*(1 if s_ < 0 else -1))))*sc; b1 = np.array((q['hx'], q['hy']))-v(th); X = b1[0]-s_*27; dx = (300*(1-float(cik(u)))+(260 if s_ < 0 else 300)*kac); b0 = np.array((X-s_*15, 158.)); b = b0+(b1-b0)*ind+np.array((dx, 0)); X += dx; hop = 3*abs(math.sin(t*9+i))*(u < 1 or kac > 0); ay = IN.adimlar(-dx if s_ < 0 else -dx, 34, 9, i*.3); d = np.array((math.cos(a), math.sin(a)))*sc; yat = (.30-.62*ind if s_ < 0 else -.30+.62*ind)*(1 if u >= 1 else .4)
-        ES.temas(K, kd, [(X+e*sc, q['y'], 20*sc, 5*sc, .7) for e, _ in ay]); e1, e2 = b+d*6, b+d*42; koy(K, 'sI_kazma', b[0], b[1]-hop, kd, sc=sc, rot=a if s_ < 0 else a, ayna=False, sy=1. if s_ < 0 else -1., golge=.2)
-        B = IN.insan(K, kd, t, X, q['y'], q['g'], q['b'], q['k'], sc=sc, yat=yat, cok=6+10*ind+hop, ayak=ay, diz=s_, sol=tuple(e1 if s_ > 0 else e2), sag=tuple(e2 if s_ > 0 else e1), dirsek=(1, -1), yon=s_, bakis=(.8*s_, -.2+.6*ind), agiz=.55*vz+.08, kas=1.45, tohum=i, golge=.15); IN.yumruklar(K, kd, [B['sol'], B['sag']], sc)
 def duvar_kare(t):
-    kd = kam_duv(t); K = disari(t, kd); L = [(tSIG, 13.), (tSIG+.54, 9.), (tGED+.05, 7.)]+[(q[0], 8.+i*2) for i, q in enumerate(VUR)]; s = O.sars(t, L); cen = 0. if t < tON-.05 else 10*float(kis((t-tON+.05)/max(.2, tYIL-tON+.05))); DU.duvar(K, kd, t, VUR, SOK_, isik=1.15, sars=(s[0]/kd[2], s[1]/kd[2]), centik=max(.001, cen)); catlak(K, kd, t); koy(K, 'sI_yer', 0, 0, kd, ton=(.70,)*3); kirinti(K, kd, t); DU.dusen(K, kd, t, VUR, SOK_); kazmacilar(K, kd, t); F, E = K
+    F = DU.yakin_el(t, globals())                      # tuğlayı söken iki el (V 294.8-295.8)
+    if F is not None: return F
+    kd = kam_duv(t); K = disari(t, kd); L = [(tSIG, 13.), (tSIG+.54, 9.), (tGED+.05, 7.)]+[(q[0], 8.+i*2) for i, q in enumerate(VUR)]; s = O.sars(t, L); cen = 0. if t < tON-.05 else 10*float(kis((t-tON+.05)/max(.2, tYIL-tON+.05))); DU.duvar(K, kd, t, VUR, SOK_, isik=1.15, sars=(s[0]/kd[2], s[1]/kd[2]), centik=max(.001, cen)); catlak(K, kd, t); koy(K, 'sI_yer', 0, 0, kd, ton=(.70,)*3); kirinti(K, kd, t); DU.dusen(K, kd, t, VUR, SOK_); DU.kazmacilar(K, kd, t, globals()); F, E = K
     for a, g, no in ((tSIG, .60, 2), (tSIG+.54, .50, 3)): O.toz(F, kd, 236, 192, t, a, en=100, yuk=-70, n=18, sure=1.3, guc=g, renk=(.66, .66, .72), tohum=no)
     for i, (t0, (x, y), R) in enumerate(VUR): O.toz(F, kd, x, y+8, t, t0+.02, en=R*1.2, yuk=26, n=12, sure=.9, guc=.38, renk=(.66, .66, .72), tohum=i+3); O.toz(F, kd, x, 322, t, t0+.34, en=R*2.2, yuk=70, n=14, sure=1.4, guc=.42, renk=(.62, .62, .68), tohum=i+13); O.kivilcim(F, kd, x, y, t, t0, n=9, hiz=120, sure=.4, r=1.8, tohum=i, guc=.8) if i < 3 else None
     O.kivilcim(F, kd, 452, 212, t, tGED+.05, n=9, hiz=120, sure=.4, r=1.8, tohum=9, guc=.8); isikla(K, t, -.2, -.3, guc=.75, altin=.9, cam=.25); F = parla(F, .84, 18, .40); return yolbul(F, kam_duv, t, 30, .5)

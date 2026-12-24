@@ -94,7 +94,7 @@ Müzik ve efektler bu film için yapıldı; demir ve sürgü seslerindeki metal 
 .
 İZLEDİKTEN SONRA OKUYUN (sonunu açık eder)
 Hikâyeyi Sinon'un anlatması ve itirafı bizim fikrimiz; Vergilius'ta o günü kurtulan Truvalı Aeneas anlatır.
-Çocukların her durmada şarkıya daha çabuk dönmesi, budak deliğinden bakan göz, Kassandra'nın cümlesi ve atın böğründeki tırnak izi, çamur ve bilekteki ip yarası bizden.
+Çocukların her durmada şarkıya daha çabuk dönmesi, tahtaların arasından bakan göz, Kassandra'nın cümlesi ve atın böğründeki tırnak izi, çamur ve bilekteki ip yarası bizden.
 Sözler Vergilius'tan, kısaltıp bugünün Türkçesiyle söyledik.
 Sinon ile Odysseus'un kuzen olduğunu Servius ve Lykophron yazar.
 "Gemiler nasıl gitti?" sorusunu destanda kimse sormaz. Bu açığı Servius yaklaşık 1600 yıl önce fark etmiş (2.136).
