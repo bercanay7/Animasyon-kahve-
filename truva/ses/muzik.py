@@ -804,7 +804,6 @@ def b_L(B):
     # herkes kendi sesiyle: rahibin koşan pesi, kralın topluluğu, Kassandra'nın aynası; genç adam anlatıcının liriyle
     H = Harita((0, m('L03')), (8, m('L03')+8*.155)); [B.koy('calgi', yay(soz(ezgi('A', 0, 8, -12), H)[1], 'pes', B.rn(), atak=.035, birak=.1, dip=.75, parlak=.9, hisir=.12, vib=0), m('L03'), -11, p, O_) for p in (-.3, .2)]; t = m('L03@kral'); konsort(B, [(t-.05, 'B1 F#2 D3 F#3'), (t+1.35, None)], -12, 2, O_, birak=.4)
     t = m('L03@Kassandra'); yay_ezgi(B, [(0, 3, nota('F#5')), (3, 1, nota('G5')), (4, 2, nota('F#5')), (6, 1, nota('G5')), (7, 1.6, nota('A#5'))], Harita((0, t), (8, t+1.75)), -11, 'tiz', -.2, O_, kisi=1, vib=30, hiz=6.1, parlak=1., birak=.2); t = m('L03@genç'); tel_ezgi(B, ezgi('A', 0, 9), Harita((0, t), (8, m('L03$')+.02)), -7, 'lir', .05, O_, sus=1.8); dem(B, 'B1 F#2', t, m('L03$'), -19, birak=.25)          # son 'mi'yi geri sarma kapar (kayitlar)
-    [ses(B, savrulan_bez(.34, B.rn(), 6., .35), a[f'L03_serit_{i}']-.03, -16.5, p, {'oda': -12}) for i, p in ((1, -.3), (2, .3))]          # her kaydın altında şeridi açılır
     ses(B, cizik(.34, B.rn()), a['L03_cerceve'], -18, 0, {'oda': -14})          # altın çerçeveler bir solukta çizilir
     # altın dökülür: masalın çengi aynı cümleyi söyler, notaları eksilir, akordu düşer
     H = Harita((0, m('L04')-.1), (16, m('L04@Odisseus')-.05), (32, m('L04@Kuzenimdi')-.15)); r = B.r
@@ -945,6 +944,7 @@ def kayit_sar(m_):
     if not KY: return []
     v = Z.video; L = [(v(KY[0]['s'])-.06-SAR_, sar(m_, SAR_, v(KY_A[0])+.10, v(KY[0]['a']-.05), 3.5, .14)*1.15)]
     x = gergin_ip(np.random.default_rng(17)); L.append((v(AN['L03_iki_kivrim']), np.stack([x+.55*np.roll(x, 140), np.roll(x, 140)*.55+x], 1)*.045))
+    for j, (ad, pn) in enumerate((('L03_serit_1', .72), ('L03_serit_2', .28))): x = savrulan_bez(.36, np.random.default_rng(21+j), 6., .35); x = x/np.abs(x).max()*.055; L.append((v(AN[ad])-.03, np.stack([x*pn**.5, x*(1-pn)**.5], 1)))      # her kaydın altında şeridi açılır
     return L+[(v(p['e'])-.03, sar(m_, v(q['s'])-v(p['e'])+.02, v(p['b']), v(q['a']-.05), 3.5, .10)*.8) for p, q in zip(KY, KY[1:])]
 def birlestir():
     n = int(round(VDUR*SR)); cal = np.zeros((n, 2), f32); efk = np.zeros((n, 2), f32); MC = [m(d) for d in D]
