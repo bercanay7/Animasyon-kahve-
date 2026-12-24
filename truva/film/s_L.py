@@ -54,7 +54,15 @@ def levha_kare(t):
         u = t-tSI-.02-i*.11; g = 0. if u < 0 else min(1., u/.05)*math.exp(-2.6*max(0., u-.12))
         if g > .02: koy(K, f'sL_harf_{i}', kam=k, a=min(1., g*1.15)); ex, ey = q(*h); isik_noktasi(F, ex/S, ey/S, 26*z, .16*g, (.62, .88, 1.))
     return K, k
+_bol = [None]
+def bolum(b):                                          # bölüm değişince önceki bölümün parçaları bellekten atılır
+    if _bol[0] not in (None, b):
+        import gc, masal as MS, kass_oyna as KO, ic2 as IC, s_L_pul as PUL
+        for f in (parca, MS.resim, KO._taban, KO._yuzlu, IC.duzey, PUL._hucre): f.cache_clear()
+        MS._Z.clear(); gc.collect()
+    _bol[0] = b
 def kare(t, don=None):
+    bolum(0 if t < tHAF else 1 if t < CY.tBAS else 2 if t < CY.tKUZ+1.6 else 3 if t < SR.tBAS else 4 if t < SR.tGOZ else 5)
     if t < tHAF: (F, E), k = levha_kare(t); F = parla(F, .84, 16, .34); F = yolbul(F, kam_lev, t, 30, .5); return bitir(F, int(t*30))
     if t < CY.tBAS: return bitir(HF.kare(t, levha_kare if t < tHAF+.5 else None, tHAF, kam_lev), int(t*30))
     if t < SR.tBAS: return bitir(CY.kare(t), int(t*30))

@@ -51,7 +51,7 @@ def kral_goz(K, kam, bakis=(1., 0.), kirp=0., ic=None, ic0=None, dolu=0., bas=0.
         if not tam: mk = mk*_aciklik(kam, X, Y, r, m, PRIAMOS[ad], ki, bakis[1])[sl]
         kub = (1-g*(.10+.72*np.clip((d-.45)/.55, 0, 1)**1.6))*(1-g*.25*np.clip(-y_/R_, 0, 1)); kub = kub*(.62 if ad == 'uzak' else 1); mk = mk[..., None]; f, e = F[sl], E_[sl]; f *= 1-mk; f += f_[sl]*(mk*kub[..., None]); e *= 1-mk; e += e_[sl]*mk
         if g > .02:                                  # camsı parıltı (sol üst) ve alttan ince yansıma: küre gibi dursun
-            u, v = x_+.52*R_, y_+.56*R_; q = np.exp(-((u*.80+v*.60)/(.24*R_+.1))**2-((-u*.60+v*.80)/(.105*R_+.1))**2); q = np.clip(q*2.2-.55, 0, 1)*.72; al = np.exp(-((d-.86)/.05)**2)*np.clip(y_/R_-.25, 0, 1); f += (((q*(.62 if ad == 'yakin' else .34)+al*.20)*g)[..., None]*mk)*np.array((1., .97, .94), f32)
+            u, v = x_+.52*R_, y_+.56*R_; q = np.exp(-((u*.80+v*.60)/(.24*R_+.1))**2-((-u*.60+v*.80)/(.105*R_+.1))**2); q = np.clip(q*2.2-.55, 0, 1)*.42; al = np.exp(-((d-.86)/.05)**2)*np.clip(y_/R_-.25, 0, 1); f += (((q*(.62 if ad == 'yakin' else .34)+al*.20)*g)[..., None]*mk)*np.array((1., .97, .94), f32)
         if sicak > 0: ku = np.clip(1.9-d, 0, 1)*(d > 1)*sicak; f += (f*ku[..., None])*np.array((-.35, .02, .28), f32)
     return K
 # ---------- kalabalık: gerçek levhadan kesik başlar, üstünde oynayan göz
@@ -62,14 +62,14 @@ def _tarif(kaynak, x, y, en, don, ayna=False):
     G = PRIAMOS[kaynak] if kaynak != 'profil' else PO.SINON['goz']; P = np.array(G['ust']+G['alt']); c = np.array([(P[:, 0].min()+P[:, 0].max())/2, (P[:, 1].min()+P[:, 1].max())/2]); s = en/np.ptp(P[:, 0]); a = math.radians(don); f = np.array((-1., 1.)) if ayna else np.array((1., 1.)); D = np.array([[math.cos(a), math.sin(a)], [-math.sin(a), math.cos(a)]])
     T = lambda Q: ((np.asarray(Q, np.float64)-c)*f*s) @ D+(x, y); q = {k: T(G[k])[::-1 if ayna else 1] for k in ('ust', 'alt', 'kapali', 'kivrim')}; m = T([G['merkez']])[0]; q.update(merkez=tuple(m), rx=G['rx']*s*1.05, ry=G['ry']*s*1.15, r=G['r']*s*1.04, yassi=G.get('yassi', 0), kirpik=G['kirpik']); return q
 @functools.lru_cache(None)
-def _temiz_bas(ad, us=2):
-    """başın 8x kopyası, eski gözleri deriyle kapatılmış"""
+def _temiz_bas(ad, us=1):
+    """başın kopyası, eski gözleri deriyle kapatılmış"""
     a = ad+'_bas' if os.path.exists(f'{KLASOR}/{ad}_bas.png') else ad; p = parca(a); k0, R, E = p.d[0]; k = k0*us; R = cv2.resize(R.astype(f32), None, fx=us, fy=us, interpolation=cv2.INTER_CUBIC); E = cv2.resize(E.astype(f32), None, fx=us, fy=us, interpolation=cv2.INTER_CUBIC); R = np.clip(R, 0, 255); h, w = R.shape[:2]; Y, X = np.mgrid[0:h, 0:w].astype(f32); X, Y = X/k+p.x0, Y/k+p.y0; r = np.random.default_rng(2)
     for g in KISI[ad][:2]:
         if g is None: continue
         x, y, en, don = g; c, s = math.cos(math.radians(don)), math.sin(math.radians(don)); u, v = ((X-x)*c+(Y-y)*s)/en, (-(X-x)*s+(Y-y)*c)/en; d = np.sqrt((u/.62)**2+(v/.36)**2); L = R[..., :3].mean(2); hal = (d > 1.) & (d < 1.7) & (R[..., 3] > 250) & (L > 118); renk = np.median(R[hal][:, :3], 0) if hal.sum() > 60 else np.array((165, 158, 162), f32); m = np.clip((1.12-d)/.30, 0, 1)*(R[..., 3]/255); m = (m*m*(3-2*m))[..., None]*.94; n = cv2.GaussianBlur(r.normal(size=(h, w)).astype(f32), (0, 0), 1.2)[..., None]*9; R[..., :3] = R[..., :3]*(1-m)+(renk*(.97-.10*np.clip(-v*2, 0, 1)[..., None])+n)*m; E *= 1-m
     return a, k, p, R, E
-@functools.lru_cache(90)
+@functools.lru_cache(60)
 def _kisi_gozlu(ad, bx, by, kirp, sas):
     a, k, p, R0, E0 = _temiz_bas(ad); R, E = R0.copy(), E0.copy(); q = Yama(a, k, p.x0, p.y0, (k, R, E), p.mil); yk, uz, prof = KISI[ad]
     for g, src in ((uz, 'uzak'), (yk, 'profil' if prof else 'yakin')):

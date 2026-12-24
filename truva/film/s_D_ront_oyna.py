@@ -14,7 +14,7 @@ def _duzey(i):      # ölçek 2.16 * .8^i
 @functools.lru_cache(1)
 def _beyaz():
     """atın gövdesinin çizgisiz hâli: ince kara çizgiler kapatılır, gölge kalır (x0, y0, ölçek, BGR 0..1)"""
-    p = parca('l_at'); k, R, _ = min(p.d, key=lambda q: abs(q[0]-1)); s = lambda v, o: int(round((v-o)*k)); q = np.ascontiguousarray(R[s(2500, p.y0):s(3290, p.y0), s(1330, p.x0):s(2400, p.x0)]).astype(f32); a = q[..., 3:]; c = q[..., :3]+(255-a)*np.array((.885, .87, .875), f32); e = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); c = cv2.morphologyEx(c, cv2.MORPH_CLOSE, e); c = cv2.GaussianBlur(c, (0, 0), 14); return 1330., 2500., k, c/255
+    p = parca('l_at'); k, R, _ = min(p.d, key=lambda q: abs(q[0]-1)); s = lambda v, o: int(round((v-o)*k)); q = np.ascontiguousarray(R[s(2500, p.y0):s(3290, p.y0), s(1330, p.x0):s(2400, p.x0)]).astype(f32); a = q[..., 3:]; c = q[..., :3]+(255-a)*np.array((.885, .87, .875), f32); e = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13)); c = cv2.morphologyEx(c, cv2.MORPH_CLOSE, e); c = cv2.GaussianBlur(c, (0, 0), 14); return 1330., 2500., k, np.minimum(c/255*1.07, .97)
 def ront(K, kam, p, goz=0., don=0., buz=0., sol=0., merkez=(1868., 2900.), guc=1.):
     """p 0..1: mürekkebin ilerlemesi. goz: 0 kapalı, 1 açık. don: girdap (radyan, ortada en çok). buz 0..1: ortaya toplanma. sol 0..1: çizgilerin solması"""
     if p <= 0 or sol >= 1: return K

@@ -565,6 +565,54 @@ Kapak (431,945,6-8), karanlık aralık x≈449 · at yüzü (455,700,6) · yüzl
 **Merkezin eki:** `s_A_halk.halk(K, kam, t, dx, bak, sarki, cek, ac, salla, ...)` bütün 164v kalabalığını, atı, itenleri, kralı ve Kassandra'yı tek çağrıda doğru sırayla çizer (yalnız kadraja girenleri); `aralik_goz(...)` kapağın aralığında tek göz. s_A.py bunları kullanıyor, örnek olarak bak: A ile I aynı atı ve aynı insanları gösterir, tutarlı olsunlar.
 
 
+## Atın içi, ic2 (ekip raporu, malzeme turu)
+
+**Atın içi: malzeme turu bitti (22:36). Kompozisyon, bakış ve zamanlama aynı. Kör izleyici denemesini tekrarlamadım, videoyu oynatarak izlemedim; kare ve şeritle baktım.**
+
+Bakman için, hepsi `/tmp/claude-0/s/168265060195/scratchpad/truva/ic2_is/` içinde:
+- `eskiyeni.jpg`: solda eski, sağda yeni
+- `yan_portre.jpg`: por.jpg ile yan yana
+- `son_dinle`, `son_ses`, `son_suclu`, `son_biz`, `son_yakin`, `son_kapak` (.jpg, yenilendi)
+
+## Ne değişti
+1. **Altın ve cam:** Zırh ve dizliklerin zemini benekli amber cam, miğferler benekli kobalt, turkuaz ve yeşil. Hacmi kısa altın tuğlalar veriyor: ışığa bakan yerde büyüyüp varak gibi birleşiyor, kenarda noktaya iniyor. Geniş parlama ve mavi kenar ışığı kalktı.
+2. **Yüz:** Ak zemin, gölgede gri yıkama ve ince yatık tarama. Işık perdesi geçerken taramalar aralanıyor.
+3. **Saç ve sakal:** Tel tel altın, gri ve ak çizgi, arada mercek biçimli koyu boşluk. "yarali"nın saçındaki açık mavi boşluk kapandı.
+4. **Pigment tanesi** her yüzeyde var. Tahta kehribar benekli, altını seyrek.
+5. **Renk:** Işık bal rengi, tendeki mavi azaldı.
+6. **Yüz farkı:** Gözler kişiye göre %7-13 küçüldü (suçlu aynı). Kaş rengi ve kalınlığı ile göz altı kişiye göre değişiyor, kirpik yalnız gençlerde. asker tıraşsız, basli benli, yarali çökük yanaklı. Burun ve ağız çizgilerine dokunmadım.
+
+## Dosyalar ve arayüz
+- Kod: `/tmp/claude-0/s/168265060195/scratchpad/truvawt/truva/film/` içinde `ic2.py`, `ic2_yer.py`, `ic2_boya.py`, `ic2_yuz.py`, `ic2_giyim.py`, `ic2_zemin.py`. Malzeme: `../parca/i2_*` (66 MB).
+- `ic()` arayüzü `ic.ic` ile aynı, ekleri `kapak` ve `disari`. Köşeler, kılıcın düştüğü yer ve adlar `ic2.py`'nin başında.
+
+## Denetim
+- **Hız:** Aynı yükte eskiyle aynı.
+
+| İşlemci süresi (1080p) | Eski | Yeni |
+|---|---|---|
+| z=1, duran kamera | 0,53-0,71 sn | 0,63-0,66 sn |
+| z=1, kayan kamera | 0,69-0,81 sn | 0,76-0,77 sn |
+| z=2,2, kayan kamera | 1,08-1,13 sn | 1,08 sn |
+
+  Makine doluyken z=2,2'de kayan kamera bir kez 1,27 sn ölçüldü, yani 1,2 sınırını aştı.
+- Aynı kare iki kez birebir aynı çıkıyor. 540 ve 1080 aynı görünüyor. Yavaş kamerada art arda altı karede desen titremiyor.
+- **Dalış** (960, 806), z 26'ya kadar: boş ya da kırık yer yok, bulanıklıkla da ışıkta bitiyor (`dalis.jpg`, `dalis_bul.jpg`).
+- **N** (`sN.jpg`): kapak 0→1 gece temiz. Açık kapaktan dışarı dalacaksan `pala=False` ver, yoksa kılıç ağzın önünde kalıyor.
+- **I** (`sI.jpg`): sahne dosyasını bulamadım, dört duruşu kendim kurdum, temiz. z=2,4'te kamera x'i 1580'i geçmesin, sağda duvar aynalanıyor.
+
+## Senin yapman gerekenler
+- **`truva/parca/` git'te izlenmiyor**, ortam silinirse malzeme gider. Koddan yeniden kurmak bu yükte yaklaşık 10-15 dakika.
+- **22:09-22:31 arasında ic2 ile alınan kareler yenilenmeli:** o sırada malzeme ve ışık kodu değişiyordu, karışık çıkmış olabilir.
+- D sahnesi kendi eski kopyasını (`sahne_D/ic2_eski`) kullanıyor, etkilenmedi. Eski malzemenin yedeği `ic2_is/yedek`.
+
+## Hâlâ zayıf
+- Gözlerin hepsi aynı kalıptan. genc ile basli birbirine en yakın iki yüz.
+- z=2 üstünde parmaklar biraz sosis gibi, suçlunun bukleleri halat gibi okunabiliyor.
+- Göğüs zırhında orta ışıkta tuğla deseni hasır örgüyü andırabilir.
+- En dıştaki iki yüz (usta, reis) telefonda loş.
+
+
 ## Altın masal seti (masal.py + çalışan örnek masal_ornek.py)
 Deneme: `BOY=540 python masal_ornek.py x.jpg 154.9 174.1` (hikâye zamanı). Kullanım: `from masal import *; kam=KAM['firtina']; K=zemin(kam,t); firtina(K,kam,t,u=..,yelken_=..,kalk=..); F=isikla(K,t,-.2,-.6,guc=.6,altin=.8,cam=.8)[0]; F=parla(F,.72,16,.42)`. `u` 0→1 çizilme (küçük resim .8 sn, dolu 1,2-1,6 sn). z=1 tam kare, z 1,8'e kadar net. Işık değerlerini artırma, altın patlar.
 | Söz | Çağrı | Giriş → çıkış (iplik ucu, ekran) |

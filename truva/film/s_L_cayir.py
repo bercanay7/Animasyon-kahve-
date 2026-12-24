@@ -39,7 +39,7 @@ def kam_ic(t):
 def masal(t, k):
     K = MS.zemin((KOD[0]*.3+960+(t-tOD)*7, 540, 1.), t); K = (K[0].copy(), K[1].copy()); u = .12+.88*kis((t-tOD+.20)/1.0); km = (960., 540., 1.+.02*kis((t-tOD)/3)); MS.ciz(K, 'm_odysseus', km, u, x=ODX-150+150, y=ODY, sc=ODS, ortu=1); isikla(K, t, .5, -.6, guc=.6, altin=.8, cam=.8); return K
 def ic(t):
-    k = kam_ic(t); F = IC.ic(t, olay=[(tKUZ-3, 'biz'), (tAT+.10, 'reis'), (tAT+.80, 'biz')], ses=None, salla=0., isik=1.0+1.1*float(sg(t, tSON, tDIS)), kam=k); X, Y, z = k; r = 190*z*S; q = np.exp(-(((xx-((1712-X)*z*S+W/2))/r)**2+((yy-((560-Y)*z*S+H/2))/(r*1.15))**2)); F = F*(1+(q*1.05*float(1-sg(t, tSON, tDIS)))[..., None]*np.array((.92, .98, 1.05), f32)); return F, k      # Odysseus'un yüzüne ışık
+    k = kam_ic(t); F = IC.ic(t, olay=[(tKUZ-3, 'biz'), (tAT+.10, 'reis'), (tAT+.80, 'biz')], ses=None, salla=0., isik=.86+1.2*float(sg(t, tSON, tDIS)), kam=k); X, Y, z = k; r = 190*z*S; q = np.exp(-(((xx-((1712-X)*z*S+W/2))/r)**2+((yy-((560-Y)*z*S+H/2))/(r*1.15))**2)); F = F*(1+(q*1.05*float(1-sg(t, tSON, tDIS)))[..., None]*np.array((.92, .98, 1.05), f32)); return F, k      # Odysseus'un yüzüne ışık
 def kare(t):
     k = kam(t); F = None; po = float(sg(k[2], 1.9, 3.0)); g = float(sg(t, tKAR+.02, tKAR+.36)); g0 = float(sg(t, tBAS+.10, tBAS+.38))
     if t < tKAR+.38 and g0 > 0: K = cayir(t, k); isikla(K, t, kf(t, [(t4, -.5), (tKAR, .2)]), -.6, guc=.8, altin=.9, cam=.5); F = K[0]; F *= .0+1.*g0

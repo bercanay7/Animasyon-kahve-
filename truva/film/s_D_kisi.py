@@ -113,32 +113,40 @@ def flama(F, x, y, sc, u, t, rot=-.08, dal=1., a=1., ad='sD_serit_laokoon'):
     return F
 
 # ---------- saplanan mızrak: ucu içeride, çevresinde çatlayan mine
-GIR = np.array((2166., 2840.)); EKS = (KOK-UC)/BOYM      # girdiği nokta; sapın yönü (uçtan köke)
+EKS = (KOK-UC)/BOYM; IC = 40.; GIR = UC+EKS*IC      # sapın yönü (uçtan köke); ucun içeride kalan boyu; girdiği nokta
 @functools.lru_cache(1)
 def _catlak():
-    r = np.random.default_rng(8); L = []
-    for a, b in ((2.55, 62), (3.35, 48), (1.75, 54), (.75, 40), (4.25, 58), (5.55, 34), (2.05, 26), (4.8, 24)):
-        n = 7; u = np.linspace(0, 1, n); th = a+np.cumsum(r.normal(0, .16, n)); d = np.stack([np.cos(th), np.sin(th)], 1)*b/n; P = GIR+np.array((math.cos(a), math.sin(a)))*5+np.vstack([[0, 0], np.cumsum(d, 0)[:-1]]); L.append((P, 2.5*(1-u)**.8+.4))
-        if b > 45: k = 3; a2 = a+r.choice((-.8, .8)); Q = P[k]+np.outer(np.linspace(0, 1, 5), (math.cos(a2)*b*.36, math.sin(a2)*b*.36))+r.normal(0, 1.1, (5, 2)); L.append((Q, 1.5*(1-np.linspace(0, 1, 5))+.3))
-    K_ = [GIR+np.array(q) for q in ([(-13, 2), (-6, -9), (4, -11), (9, -4), (14, 3), (6, 10), (-3, 9), (-9, 12)], [(-34, 17), (-27, 11), (-22, 18), (-29, 23)], [(19, 22), (26, 19), (28, 27), (21, 30)])]; return L, K_
-def saplanmis(K, kam, u, rot, siyah=(.105, .085, .098), bakir=(.085, .185, .40)):
+    """mine çatlağı: uzun, kıl gibi, kırıklı çizgiler (P, kalınlık) ve kalkan pulun çevresi"""
+    r = np.random.default_rng(12); L = []
+    for a, b in ((2.75, 118), (3.65, 84), (2.05, 92), (4.55, 70), (5.35, 46), (1.35, 58)):
+        n = 11; adim = np.r_[0, r.uniform(.5, 1.5, n-1)]; adim *= b/adim.sum(); th = a+np.cumsum(r.choice((-1, 1), n)*r.uniform(.12, .46, n))*.55; P = GIR+np.cumsum(np.stack([np.cos(th), np.sin(th)], 1)*adim[:, None], 0)+np.array((math.cos(a), math.sin(a)))*7; u = np.linspace(0, 1, n); L.append((P, 1.9*(1-u)**.7+.35))
+        if b > 80: k = 4; a2 = a+r.choice((-.9, .9)); m_ = 5; Q = P[k]+np.cumsum(np.stack([np.cos(a2+r.normal(0, .3, m_)), np.sin(a2+r.normal(0, .3, m_))], 1)*b*.075, 0); L.append((np.vstack([P[k:k+1], Q]), np.linspace(1.1, .3, m_+1)))
+    t = np.linspace(0, 2*math.pi, 14)[:-1]; ra = r.uniform(.72, 1.35, 13); D_ = EKS; N = np.array((-D_[1], D_[0])); pul = GIR+np.outer(np.cos(t)*ra*9.5, D_)+np.outer(np.sin(t)*ra*17.5, N); return L, pul
+def saplanmis(K, kam, u, rot, siyah=(.105, .085, .098), bakir=(.10, .20, .40)):
     """u: saplanalı geçen süre (sn). rot: sapın titremesi (girdiği yerin çevresinde)"""
-    F, E = K; g = kis(u/.07); X, Y, z = kam; e = lambda P: np.stack(ek_(kam, np.asarray(P)[:, 0], np.asarray(P)[:, 1]), 1); L, KK = _catlak()
-    for P in KK:      # minenin kalktığı yer: altından bakır
-        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(e(GIR+(P-GIR)*g)*16).astype(np.int32)], 255, cv2.LINE_AA, 4); x, y, w, h = cv2.boundingRect(m)
-        if w: s_ = (slice(y, y+h), slice(x, x+w)); a = m[s_].astype(f32)[..., None]/255; F[s_] = F[s_]*(1-a)+a*np.array(bakir, f32); cizgi(F, np.vstack([e(GIR+(P-GIR)*g)]*1+[e(GIR+(P[:1]-GIR)*g)]), max(.7, 1.5*z*S), siyah, .9)
-    for P, w in L:
-        n = max(2, int(len(P)*g)); cizgi(F, e(P[:n]), np.maximum(.6, w[:n]*z*S), siyah, .92)
-    c, n = math.cos(rot), math.sin(rot); d = np.array((EKS[0]*c-EKS[1]*n, EKS[0]*n+EKS[1]*c)); N = np.array((-d[1], d[0])); m = np.zeros((H, W), np.uint8); G = GIR+d*2; cv2.fillPoly(m, [np.round(e([G+N*60, G+N*60+d*1700, G-N*60+d*1700, G-N*60])*16).astype(np.int32)], 255, cv2.LINE_AA, 4)
-    ic = 84.; u0 = GIR-d*ic; p = parca('l_mizrak'); v = (np.array(p.mil)-UC); koy(K, p, u0[0]+v[0]*c-v[1]*n, u0[1]+v[0]*n+v[1]*c, kam, rot=rot, golge=.45, gx=-7, gy=13, gb=8, maske=m.astype(f32)/255)
-    q = e([GIR+N*13+d*1, GIR+N*6-d*3.5, GIR-N*6-d*3.5, GIR-N*13+d*1]); cizgi(F, egri(q, 20), 5.2*z*S, siyah, .95, uc=(.2, .2)); return K
-def kirik(F, kam, u, n=16):
-    """çarpınca sıçrayan mine parçaları: beyaz, kara kenarlı"""
-    if not 0 < u < .85: return F
-    r = np.random.default_rng(21); X, Y, z = kam
+    F, E = K; g = kis(u/.06); X, Y, z = kam; q_ = z*S; e = lambda P: np.stack(ek_(kam, np.asarray(P)[:, 0], np.asarray(P)[:, 1]), 1); L, pul = _catlak()
+    for P, w in L: n = max(2, int(math.ceil(len(P)*g))); cizgi(F, e(P[:n]), np.maximum(.55, w[:n]*q_), siyah, .80)
+    for k, renk in ((1.28*g, bakir), (.92*g, (.055, .045, .055))):      # kalkan minenin altından bakır, onun içinde delik
+        m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(e(GIR+(pul-GIR)*k)*16).astype(np.int32)], 255, cv2.LINE_AA, 4); x, y, w, h = cv2.boundingRect(m)
+        if w: s_ = (slice(y, y+h), slice(x, x+w)); a = m[s_].astype(f32)[..., None]/255; F[s_] = F[s_]*(1-a)+a*np.array(renk, f32); E[s_][..., 0] *= 1-a[..., 0]
+    c, n = math.cos(rot), math.sin(rot); d = np.array((EKS[0]*c-EKS[1]*n, EKS[0]*n+EKS[1]*c)); N = np.array((-d[1], d[0])); m = np.zeros((H, W), np.uint8); G = GIR; ag = np.array([G+N*v-d*(5.5*(1-(v/16.)**2)) for v in np.linspace(-16, 16, 9)]); cv2.fillPoly(m, [np.round(e(np.vstack([ag, [G+N*70+d*6, G+N*70+d*1700, G-N*70+d*1700, G-N*70+d*6]]))*16).astype(np.int32)], 255, cv2.LINE_AA, 4)
+    u0 = G-d*IC; p = parca('l_mizrak'); v = np.array(p.mil)-UC; koy(K, p, u0[0]+v[0]*c-v[1]*n, u0[1]+v[0]*n+v[1]*c, kam, rot=rot, golge=.45, gx=-7, gy=13, gb=8, maske=m.astype(f32)/255); return K
+def inilti(K, kam, x, y, u, hiz=1050., ara=92., n=5, w=3.4, omur=1.7, guc=.8, bukme=12.):
+    """iniltinin görüntüsü: saplanan yerden mürekkeple çizilmiş halkalar yayılır (yalnız beyaz minede), geçtiği yeri büker; altın üstünde parıltıya döner"""
+    if not 0 < u < omur: return K
+    F, E = K; X, Y, z = kam; q = z*S; cx, cy = (x-X)*q+W/2, (y-Y)*q+H/2; dx, dy = xx-cx, yy-cy; r = cv2.sqrt(dx*dx+dy*dy)+f32(1e-3); th = np.arctan2(dy, dx); R0 = r/q; R0 = R0+np.minimum(R0*f32(1/260), 1)*(f32(3.4)*np.sin(th*7+u*5)+f32(2.)*np.sin(th*17-u*9)); k = (f32(hiz*u)-R0)*f32(1/ara); ic = np.clip((k+.4)*4, 0, 1)*np.clip((n-.4-k)*2, 0, 1); kr = np.rint(k); f = (k-kr)*f32(ara); s = (1-u/omur)**.8
+    dal = np.sin(k*f32(2*math.pi))*ic*f32(bukme*S*s); ux, uy = dx/r, dy/r; mx, my = (xx+ux*dal).astype(f32), (yy+uy*dal).astype(f32); F[:] = cv2.remap(F, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); E[:] = cv2.remap(E, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    kal = f32(w)*(1+f32(.45)*np.sin(th*5+kr*2.1)); g = cv2.exp(-(f/kal)**2)*ic*np.clip(1.15-.16*kr, .2, 1)*f32(s); ak = np.clip((F.min(2)-.42)/.22, 0, 1); a = (g*ak*f32(guc))[..., None]; F *= 1-a; F += a*np.array((.105, .085, .098), f32); F += (g*E[..., 0]*f32(1.3))[..., None]*np.array((.45, .82, 1.), f32); return K
+def kirik(F, kam, u, n=22):
+    """çarpınca sıçrayan mine kırıkları: sivri, eğri büğrü; bir yüzü beyaz, kenarı kara, ince bakır arkası"""
+    if not 0 < u < .95: return F
+    r = np.random.default_rng(33); X, Y, z = kam
     for i in range(n):
-        a, b, c, d = r.random(4); th = -.75+(a-.5)*2.3; h = 260+520*b; x, y = GIR[0]+math.cos(th)*h*u, GIR[1]+math.sin(th)*h*u+950*u*u; s_ = (4+8*c)*(1-.3*u); q = np.array([(math.cos(t_)*s_*(.7+.6*r.random()), math.sin(t_)*s_*(.7+.6*r.random())) for t_ in np.linspace(0, 2*math.pi, 5)[:-1]+u*(9+8*d)*(1 if d > .5 else -1)+i]); P = np.stack(ek_(kam, x+q[:, 0], y+q[:, 1]), 1); al_ = min(1., (.85-u)*5); m = np.round(P*16).astype(np.int32)
-        x0, y0 = np.floor(P.min(0)).astype(int)-4; x1, y1 = np.ceil(P.max(0)).astype(int)+5; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+        a, b, c, d, e_ = r.random(5); k = 3+int(r.integers(0, 3)); an = np.sort(r.uniform(0, 2*math.pi, k)); ra = r.uniform(.45, 1.25, k); th = -.95+(a-.5)*2.7; h = 200+640*b*b; x, y = GIR[0]+math.cos(th)*h*u, GIR[1]+math.sin(th)*h*u+(760+300*d)*u*u; s_ = (3.6+12.5*c*c*c)*(1-.25*u); don = u*(7+13*d)*(1 if e_ > .5 else -1); yas = abs(math.cos(u*(9+9*e_)+i)); an = an+don; q = np.stack([np.cos(an)*ra*s_, np.sin(an)*ra*s_*(.30+.70*yas)], 1); al_ = min(1., (.95-u)*4)
+        if h*u < 9: continue
+        P = np.stack(ek_(kam, x+q[:, 0], y+q[:, 1]), 1); x0, y0 = np.floor(P.min(0)).astype(int)-5; x1, y1 = np.ceil(P.max(0)).astype(int)+6; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
         if x1-x0 < 2 or y1-y0 < 2: continue
-        w = np.zeros((y1-y0, x1-x0), np.uint8); cv2.fillPoly(w, [m-(x0*16, y0*16)], 255, cv2.LINE_AA, 4); w = w.astype(f32)[..., None]/255*al_; f = F[y0:y1, x0:x1]; f *= 1-w; f += w*np.array((.93, .915, .92), f32)*(.75+.25*d); cizgi(F, np.vstack([P, P[:1]]), max(.7, 1.3*z*S), (.105, .085, .098), al_*.9)
+        for dy, renk in ((1.3*z*S, (.09, .17, .34)), (0., np.array((.93, .915, .92))*(.62+.38*yas))):
+            w = np.zeros((y1-y0, x1-x0), np.uint8); cv2.fillPoly(w, [np.round((P+(0, dy)-(x0, y0))*16).astype(np.int32)], 255, cv2.LINE_AA, 4); w = w.astype(f32)[..., None]/255*al_; f = F[y0:y1, x0:x1]; f *= 1-w; f += w*np.array(renk, f32)
+        cizgi(F, np.vstack([P, P[:1]]), max(.6, .85*z*S), (.105, .085, .098), al_*.85)
     return F

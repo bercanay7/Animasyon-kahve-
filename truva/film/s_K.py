@@ -64,7 +64,7 @@ KADA = (292., 410., 3.42); NEST = (232., 346.)
 def gecelik(t): return float(sg(t, tYIL+.35, tBEK-.15))
 def kam_ada(t):
     y = [(tASL+.13, (*NEST, 34.)), (tASL+.62, KADA, cik), (tYIL, (293, 410, 3.50), io), (tBEK-.1, (300, 411, 3.62), io), (t3-.05, (318, 414, 3.9), io)]; x, y_, z = yol(t, y); a, b = el(t, 1.8, 8); return max(x+a/z, 960/z+.5), y_+b/z, z
-def gemi_kay(i, t): v = max(0., t-(tBEK-.36+{4: 0., 3: .31, 2: .62, 1: .93}[i])); return {4: 50., 3: 47., 2: 44., 1: 42.}[i]*(v-.30*(1-math.exp(-v/.30))+.05*math.sin(2*math.pi*(t-tGEM)/.62)*min(1, v*2))
+def gemi_kay(i, t): v = max(0., t-(tBEK-.36+{4: 0., 3: .31, 2: .62, 1: .93}[i])); return {4: 66., 3: 62., 2: 58., 1: 55.}[i]*(v-.30*(1-math.exp(-v/.30))+.05*math.sin(2*math.pi*(t-tGEM)/.62)*min(1, v*2))
 @functools.lru_cache(4)
 def deniz156(k):
     X, Y, z = k; m = np.zeros((H, W), np.uint8)
@@ -89,7 +89,9 @@ def ada(t):
     if tYIL-.1 < t < tYIL+2.0: yilan_iz(K, k, t, ms)
     for i in (1, 2, 3, 4):
         p = parca(f'sK_gemi_{i}'); c = gemi_kay(i, t); x, y = p.mil[0]+c, p.mil[1]+c*.05+1.1*math.sin(t*1.7+i)*min(1, c/20); par = 1+.52*O.zarf(t, tHIC-.02+(4-i)*.24, .08, .10, .45)-.12*vurgu
-        koy(K, p, x, y, k, 1+c*.0010, rot=.014*math.sin(t*1.3+i*2)*min(1, c/20), dolu=(GOLR, .84*n), ton=np.array((1., 1., 1.), f32)*par*(1-n)+np.array((.95, .75, .62), f32)*n, maske=ms)
+        rt = .014*math.sin(t*1.3+i*2)*min(1, c/20); ayk = float(sg(n, .55, 1.))
+        if ayk > 0: koy(K, p, x+1.15, y-.35, k, 1+c*.0010, rot=rt, dolu=((1.16, 1.02, .90), 1.), a=.80*ayk, maske=ms)      # ay arkadan vurur: direklerin sağ kenarı parlar
+        koy(K, p, x, y, k, 1+c*.0010, rot=rt, dolu=(GOLR, .78*n), ton=np.array((1., 1., 1.), f32)*par*(1-n)+np.array((.95, .75, .62), f32)*n, maske=ms)
         if c > 5: iz(F, k, x, y-2, .16, t, i, 1)
     koy(K, 'k_ada_kara', kam=k, dolu=(GOLR, .66*n), ton=np.array((1., 1., 1.), f32)*(1-.42*vurgu)*(1-n)+np.array((1., .75, .62), f32)*n); koy(K, 'k_kiyi_agac', kam=k, dolu=(GOLR, .60*n), ton=np.array((1., 1., 1.), f32)*(1-.42*vurgu)*(1-n)+np.array((1., .75, .62), f32)*n)
     v = (t-(t3-1.10))/1.05                             # baş gemi yakından geçer: kara gövdesi kareyi karartır

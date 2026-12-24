@@ -25,7 +25,7 @@ def sinon():
 CK, CO, CA = np.array((13, 17, 25), f32), np.array((30, 44, 66), f32), np.array((78, 122, 158), f32)       # koyu, orta, parlak kenar
 def leke(m, k, r=3., tohum=0, isl=1.):
     """yumuşak yükseklik alanından (0..1) parlak, kabarık çamur boyası: BGRA"""
-    h, w = m.shape; a = np.clip((m-.42)*9, 0, 1); hh = cv2.GaussianBlur(np.clip(m, 0, 1), (0, 0), r); nx, ny = cv2.Sobel(hh, cv2.CV_32F, 1, 0, ksize=3)*r*2.2, cv2.Sobel(hh, cv2.CV_32F, 0, 1, ksize=3)*r*2.2; isik = np.clip(nx*.55+ny*.85, -1, 1.4); g = portre.tane(h, w, k, tohum); C = CK+(CO-CK)*np.clip(.45+isik*1.1+.06*g, 0, 1)[..., None]; C = C+(CA-C)*(np.clip(isik*1.9-.62, 0, 1)**1.3)[..., None]; pr = np.clip(isik*2.6-1.9, 0, 1)[..., None]*isl; C = C*(1-pr)+np.array((196, 206, 212), f32)*pr; kn = np.clip(1-np.abs(m-.46)/.07, 0, 1)[..., None]*a[..., None]; C = C*(1-.6*kn)+np.array((14, 14, 18), f32)*.6*kn; return np.dstack([C, a*255])
+    h, w = m.shape; a = np.clip((m-.42)*9, 0, 1); hh = cv2.GaussianBlur(np.clip(m, 0, 1), (0, 0), r); nx, ny = cv2.Sobel(hh, cv2.CV_32F, 1, 0, ksize=3)*r*2.2, cv2.Sobel(hh, cv2.CV_32F, 0, 1, ksize=3)*r*2.2; isik = np.clip(nx*.55+ny*.85, -1, 1.4); g = portre.tane(h, w, k, tohum); C = CK+(CO-CK)*np.clip(.45+isik*1.1+.06*g, 0, 1)[..., None]; C = C+(CA-C)*(np.clip(isik*1.9-.62, 0, 1)**1.3)[..., None]*(.35+.65*isl); pr = np.clip(isik*2.6-1.9, 0, 1)[..., None]*isl; C = C*(1-pr)+np.array((196, 206, 212), f32)*pr; kn = np.clip(1-np.abs(m-.46)/.07, 0, 1)[..., None]*a[..., None]; C = C*(1-.6*kn)+np.array((14, 14, 18), f32)*.6*kn; return np.dstack([C, a*255])
 def gurultu(h, w, s, r): n = cv2.resize(cv2.GaussianBlur(r.normal(size=(int(h/s)+4, int(w/s)+4)).astype(f32), (0, 0), .9), (w, h), interpolation=cv2.INTER_CUBIC); return n/n.std()
 def camur():
     X, Y = izgara(); r = np.random.default_rng(21); G, _ = oku('sE_sinon'); go = G[..., 3]/255; h, w = X.shape; n1, n2, n3 = gurultu(h, w, 46, r), gurultu(h, w, 18, r), gurultu(h, w, 9, r); yum = portre.yum
@@ -42,7 +42,7 @@ def camur():
 def golcuk():
     k = 3; x0, y0, w, h = -470., -130., 940*k, 300*k; yy, xx = np.mgrid[0:h, 0:w].astype(f32); X, Y = (xx+.5)/k+x0, (yy+.5)/k+y0; r = np.random.default_rng(5); n1, n2, n3 = gurultu(h, w, 150, r), gurultu(h, w, 48, r), gurultu(h, w, 16, r)
     a, b = 400., 84.; d = np.sqrt((X/a)**2+(Y/b)**2); th = np.arctan2(Y/b, X/a); M = np.clip(1.32-d*(.86+.055*np.sin(th*5+1)+.04*np.sin(th*9+2))+.035*n1+.02*n2, 0, 1)
-    for i in range(46): t = r.random()*6.283; q = 1.02+.22*r.random(); s = 3+11*r.random()**2; M = np.maximum(M, np.clip(1.2-np.sqrt(((X-a*q*math.cos(t))/(s*1.7))**2+((Y-b*q*math.sin(t))/(s*.8))**2)*.62, 0, 1))
+    for i in range(26): t = r.random()*6.283; q = 1.02+.20*r.random(); s = 3+7*r.random()**2; M = np.maximum(M, np.clip(1.2-np.sqrt(((X-a*q*math.cos(t))/(s*1.7))**2+((Y-b*q*math.sin(t))/(s*.8))**2)*.62, 0, 1))
     im = leke(cv2.GaussianBlur(M, (0, 0), 2.6), k, 9., 3, .22); C = im[..., :3]; ic = np.clip((M-.62)*5, 0, 1)      # içi düz ve parlak su: levhanın altın taramasıyla halkalar
     for q, al in ((.24, .55), (.40, .5), (.56, .55), (.70, .6)):
         e = np.abs(d*(1+.03*np.sin(th*4+q*9)+.012*n2)-q)*a/1.9; ln = np.clip(1.15-e, 0, 1)*np.clip(.55+.75*np.sin(th*3.1+q*17)+.25*n3, 0, 1)*ic; C[:] = C*(1-(ln*al)[..., None])+np.array((70, 122, 160), f32)*(ln*al)[..., None]

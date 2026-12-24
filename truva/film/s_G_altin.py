@@ -6,6 +6,10 @@ import masal as MS, oyun as O
 from masal import ciz, dagit
 from zaman import A
 from s_G_goz import Yama
+from s_G_set import dz
+_kf0, _yol0 = kf, yol
+def kf(t, L, *a): return _kf0(t, dz(L), *a)
+def yol(t, L, *a): return _yol0(t, dz(L), *a)
 X0, Y0 = MS.KAM['olcu'][0], 540.; GEM = MS.KAM['yelken'][0]-X0                     # gemi dünyasının kayması
 HX, GY = X0-30., 1002.; KX = HX+930.; CX = HX+1030.
 # ---------- anlar
@@ -24,6 +28,16 @@ def _siluet(i, k=2.):
     d = []; R, E = np.dstack([C, a])*255, np.dstack([al, .5*a, .5*a])*255; kk = k
     while min(R.shape[:2]) > 50: d.append((kk, np.clip(R+.5, 0, 255).astype(np.uint8), np.clip(E+.5, 0, 255).astype(np.uint8))); R, E, kk = cv2.resize(R, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), cv2.resize(E, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), kk/2
     p = Yama(f'sG{i}', k, x0, y0, d[0], (gb.mil[0], gb.mil[1]+90)); p.d = d; return p
+SAPKA = [('l_kisi_22_bas', [(3338, 3050), (3343, 2985), (3400, 2885), (3482, 2885), (3482, 3062), (3440, 3046), (3398, 3040)], 1.35), ('l_kisi_04_bas', [(2096, 1816), (2118, 1750), (2200, 1750), (2200, 1802), (2180, 1814), (2140, 1806), (2108, 1819)], 1.9), ('l_kisi_20_bas', [(2948, 3064), (2948, 2924), (3092, 2924), (3096, 3112), (3044, 3094), (3000, 3062)], 1.3), ('l_kisi_10_bas', [(904, 2800), (904, 2668), (1082, 2668), (1080, 2702), (1012, 2716), (976, 2762), (952, 2806)], 1.35)]
+@functools.lru_cache(None)
+def _sapka(j, k=2.):
+    ad, P, _ = SAPKA[j]; p = parca(ad); q = next(d for d in p.d[::-1] if d[0] >= k*.99); r = cv2.resize(q[1], None, fx=k/q[0], fy=k/q[0], interpolation=cv2.INTER_AREA).astype(f32)/255; m = np.zeros(r.shape[:2], np.uint8); cv2.fillPoly(m, [np.round((np.array(P, np.float64)-(p.x0, p.y0))*k*8).astype(np.int32)], 255, cv2.LINE_AA, 3); r = r*(m[..., None]/255.).astype(f32); a = r[..., 3]; L = r[..., :3] @ np.array([.2, .5, .3], f32); C = r[..., :3]*np.array((.50, .50, .62), f32)+L[..., None]*np.array((.05, .10, .16), f32); u = np.clip(a-np.roll(a, (4, 0), (0, 1)), 0, 1)+.6*np.clip(a-np.roll(a, (-3, 0), (0, 1)), 0, 1); u = np.clip(cv2.GaussianBlur(u, (0, 0), 1.3), 0, 1)*a; C = C+u[..., None]*np.array((.30, .72, 1.05), f32); y, x = np.nonzero(a > .5); return Yama(f'sapka{j}', k, p.x0, p.y0, (k, np.clip(np.dstack([C, a])*255+.5, 0, 255).astype(np.uint8), np.clip(np.dstack([u*.8, .5*a, .5*a])*255, 0, 255).astype(np.uint8)), (p.x0+x.mean()/k, p.y0+y.mean()/k))
+def sapkalar(K, kam, t):
+    """siz kazanırsınız: dört şapka havaya"""
+    for j, (x, vx, vy, t0, w) in enumerate(((395, 70, -1420, .00, 3.1), (1240, -90, -1560, .10, -2.6), (660, 130, -1300, .19, -3.6), (1560, -40, -1460, .06, 2.9))):
+        u = t-(tSIZ+.02+t0)
+        if 0 < u < 2.1: y = 800+vy*u+.5*1650*u*u; koy(K, _sapka(j), X0-960+x+vx*u, Y0-540+y, kam, sc=SAPKA[j][2], rot=w*u, bul=.8*kam[2])
+    return K
 def tepki(i, t):
     """(dx, dy, rot): i. seyircinin anlık hâli; herkes ayrı zamanda, yalnız çöküşte ve burunda birlikte"""
     h = (i*37 % 11)/11; y = 5*math.sin(t*1.1+i*2.1); r = .018*math.sin(t*.7+i); x = 0.
@@ -45,7 +59,7 @@ def seyirci(K, kam, t, a=1.):
     for i in (3, 1, 5, 2, 6, 0, 4):
         dx, dy, r = tepki(i, t); x, sc = DUR[i]; px = X0-960+x; d = 1.12                                          # öne yakın: kamera kayınca daha çok kayar
         koy(K, _siluet(i), X0+(px-X0)+dx, Y0+540+40+dy, (X0+(X-X0)*.55, Y0+(Y-Y0)*.55, z), sc=sc*1.0, rot=r, ayna=bool(KIM[i][2]), a=a, bul=1.2*z, ton=(pr, pr, pr))
-    return K
+    return sapkalar(K, kam, t)
 # ---------- gemiler
 FILO = ((1, 470, .95, 0), (2, 1390, 1.05, 1), (3, 820, .55, 2), (2, 180, .42, 3), (1, 1120, .40, 4), (3, 1725, .60, 5))      # (gemi, yıldızın ve geminin ekran x'i, boy, sıra)
 def gemi_yeri(j, t):
@@ -69,7 +83,7 @@ def gemiler(K, kp, t):
 def at_hali(t):
     """altın atın (x, ölçek, dönme)"""
     b = 1.+.17*O.vur(t, tBUY-.02, .22, .10, .22); x = HX
-    ito = O.zarf(t, tSIG+.20, .24, .03, .34); x += 335*ito; r = .035*O.zarf(t, tSIG+.40, .05, .02, .30)      # kapıya yürür, alnını kemere vurur, geri seker
+    ito = O.zarf(t, tSIG+.12, .32, .05, .40); x += 610*ito; r = .05*O.zarf(t, tSIG+.40, .04, .02, .30)      # kapıya yürür, başı kemerin üstüne toslar, geri seker
     g = io(us(t, tCUN+.35, tGIR+.42)); x += (KX+8-x)*g; return x, .94*b*(1-.56*g), r-.03*math.sin(g*math.pi)
 def kapi_hali(t): g = float(sg(t, tCUN+.10, tGIR-.05)); s = float(io(us(t, tSAV-.30, tSIZ-.02))); return (1.+.62*g)*(.42/1.62)**s, g, s
 def altin(kp, t):
@@ -115,7 +129,7 @@ def metre(K, kp, t):
     hx, hs, _ = at_hali(tYAP); ust = GY-842*hs; q = io(us(t, tKAP-.05, tSIG-.05)); x = HX+215+(KX-104-HX-215)*q; a = 1-float(sg(t, tCUN-.05, tCUN+.3)); kal = -46*math.sin(q*math.pi); esik = GY-17-560+158*(1-math.sqrt(1-(104/158)**2))
     MS.cetvel(K, kp, x, ust+kal, GY+kal, 1-(1-us(t, tYAP-.10, tYAP+.32))**3, 34, a, 3.4, esik=esik if q > .985 else None, yan=1, t=t)
     e = t-(tSIG+.44)                                 # "tok": alın kemere vurunca kıvılcım
-    if 0 < e < .5: O.kivilcim(K[0], kp, KX-150, GY-640, t, tSIG+.44, n=26, hiz=420, r=3.4, tohum=3)
+    if 0 < e < .5: O.kivilcim(K[0], kp, HX+590, GY-830, t, tSIG+.44, n=34, hiz=520, r=3.8, tohum=3, yay_=2.2)
 def kam3(t):
     """tiyatronun kamerası: yıldızlardan denize iner, resimden resme sıçrar"""
     x, y, z = yol(t, [(tG5-1.0, (X0, Y0-900, 1.0)), (tG5-.10, (X0, Y0-6, 1.0), git), (tGIT, (X0, Y0, 1.02), io), (tGEL+.2, (X0, Y0+10, 1.0), io), (tANDA-.1, (X0, Y0+6, 1.06), io), (tANDA+.12, (X0-20, Y0, 1.0), cik), (tG6, (X0, Y0, 1.0), io), (tG6+.6, (HX+30, Y0, 1.03), cik), (tADK+.2, (HX+30, Y0+4, 1.10), io), (tZAR+.02, (HX+30, Y0, 1.06), io), (tSEH-.02, (HX+560, Y0, .97), git), (tYIK, (HX+560, Y0, 1.0), io), (tBIL, (HX+530, Y0, .97), io), (tBUY+.18, (HX+480, Y0-10, .93), cik), (tKAP, (HX+480, Y0-10, .95), io), (tSIG+.1, (HX+520, Y0-8, .98), git), (tCUN+.2, (HX+520, Y0-8, .99), io), (tGIR+.35, (KX, Y0-4, 1.0), git), (tSIZ, (KX+70, Y0-6, 1.02), io), (tKAZ+1.2, (KX+85, Y0-20, 1.10), io)])

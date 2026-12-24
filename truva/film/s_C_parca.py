@@ -138,5 +138,32 @@ def parmaklik():
         for y in Y: cv2.circle(C, (int(x*8), int((y+1)*8)), int(12.5*8), (.075, .06, .07), -1, cv2.LINE_AA, 3); cv2.circle(C, (int((x-1.5)*8), int((y-1)*8)), int(9*8), (.42, .66, .80), -1, cv2.LINE_AA, 3); cv2.circle(C, (int((x-4)*8), int((y-4)*8)), int(3.4*8), (.78, .93, .98), -1, cv2.LINE_AA, 3)
         uc = np.array([(x-30, h-160), (x+30, h-160), (x+21, h-105), (x, h-14), (x-21, h-105)]); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round((uc+(uc-uc.mean(0))*.24)*8).astype(np.int32)], 255, cv2.LINE_AA, 3); m = m.astype(f32)[..., None]/255; C = C*(1-m)+np.array((.075, .06, .07), f32)*m; A = np.maximum(A, m); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(uc*8).astype(np.int32)], 255, cv2.LINE_AA, 3); m = m.astype(f32)[..., None]/255; C = C*(1-m)+G*1.05*m; firca(C, [(x+9, h-150), (x+7, h-100), (x+1, h-40)], [7, 6, 1.], (.10, .13, .20), .8, .2, (.1, .2), i); firca(C, [(x-9, h-150), (x-7, h-100), (x-1, h-45)], [5, 4, 1.], (.66, .87, .95), .7, .3, (.1, .2), i+9)
     im = np.dstack([np.clip(C, 0, 1)*255, np.clip(A[..., 0], 0, 1)*255]).astype(np.uint8); yaz('sC_parmaklik', im, k, 0, 0, (w/2/k, (h-14)/k), kaynak='kendi çizim')
+# ---------- C05: atın çevresine çizilen altın kapı (levha dünyası; açıklık x 1290..2450, tepe 2060)
+def kemer():
+    import masal_arac as ma
+    X0, Y0 = 1000, 1800; tv = ma.Tuval(1740, 1700, 1.1); r = np.random.default_rng(3); cx, R, sy = 1870-X0, 585., 2640-Y0; B = 150.; T = lambda P: P
+    yay_ = lambda q, n=60, a0=math.pi, a1=2*math.pi: [(cx+q*math.cos(a), sy+q*math.sin(a)) for a in np.linspace(a0, a1, n)]
+    tv.cizgi([(cx-R, 1600)]+yay_(R)+[(cx+R, 1600)], 9., titre=.4); tv.cizgi([(cx-R-B, 1600)]+yay_(R+B)+[(cx+R+B, 1600)], 11., titre=.4); tv.cizgi(yay_(R+16), 3.); tv.cizgi(yay_(R+B-14), 3.)
+    n = 19
+    for i in range(n+1):                                # kemer taşları
+        a = math.pi+math.pi*i/n; tv.cizgi([(cx+q*math.cos(a), sy+q*math.sin(a)) for q in (R, R+B)], 6., titre=.4, tohum=i, uc=(1, 1))
+        if i < n:
+            for j in range(1, 9): b = a+math.pi/n*j/9; L = R+B-10-r.uniform(20, 95)*(1.3-j/9); tv.cizgi([(cx+q*math.cos(b), sy+q*math.sin(b)) for q in (R+B-10, L)], 2.6, titre=.3, tohum=i*9+j, uc=(.9, .1))
+    for s in (-1, 1):                                   # ayaklar: tuğla sırası
+        y = sy; k = 0
+        while y < 1600:
+            h = 82+r.uniform(-8, 8); a, b = cx+s*R, cx+s*(R+B); tv.cizgi([(a, y+h), (b, y+h)], 5.5, titre=.4, tohum=k, uc=(1, 1)); m = a+(b-a)*(.36 if k % 2 else .66); tv.cizgi([(m, y), (m, y+h)], 5., titre=.4, tohum=k+5, uc=(1, 1))
+            for j in range(9): x = min(a, b)+8+r.uniform(0, B-16); tv.cizgi([(x, y+h-4), (x+8, y+h-4-r.uniform(14, 46))], 2.4, tohum=j, uc=(.9, .1))
+            y += h; k += 1
+        D = [(cx+s*(R+B), y_) for y_ in (sy-430, 1600)]
+        for y_ in np.arange(sy-520, 1600, 74):          # duvarın tuğlaları, dışa doğru seyrelir
+            for j in range(2): x = cx+s*(R+B+22+j*92+r.uniform(-14, 14)); w = r.uniform(44, 84); tv.cizgi([(x, y_+34), (x, y_), (x+s*w, y_+r.uniform(-2, 2)), (x+s*w, y_+34)], 3.0, tohum=int(y_)+j, uc=(.3, .3))
+    for i in range(11):                                 # yukarıda bekleyen parmaklık dişleri
+        x = cx-R+R*2*(i+.5)/11; y0 = sy-math.sqrt(max(0, R*R-(x-cx)**2)); y1 = sy-R+150
+        if y1 < y0+20: continue
+        tv.cizgi([(x-9, y0+4), (x-9, y1-46)], 5., uc=(1, 1)); tv.cizgi([(x+9, y0+4), (x+9, y1-46)], 5., uc=(1, 1)); tv.cizgi([(x-20, y1-50), (x, y1), (x+20, y1-50), (x-20, y1-50)], 5., uc=(1, 1)); tv.dolu([(x-20, y1-50), (x, y1), (x+20, y1-50)]); tv.dolu([(x-11, y0), (x+11, y0), (x+11, y1-46), (x-11, y1-46)])
+    w = math.sqrt(max(0, R*R-(R-70)**2)); tv.cizgi([(cx-w, sy-R+70), (cx+w, sy-R+70)], 7., uc=(1, 1)); tv.cizgi([(cx-w-6, sy-R+82), (cx+w+6, sy-R+82)], 4., uc=(1, 1))
+    tv.dolu([(cx-R, 1600)]+yay_(R)+[(cx+R, 1600), (cx+R+B, 1600)]+yay_(R+B)[::-1]+[(cx-R-B, 1600)])
+    ma.kaydet('sC_kemer', tv, (cx-R-B/2, 1590), (cx+R+B/2, 1590), x0=X0, y0=Y0, mil=(cx, 1590))
 if __name__ == '__main__':
     for a in sys.argv[1:]: globals()[a]()

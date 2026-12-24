@@ -58,9 +58,9 @@ def duvar(K, kam, t, V, SOK=(), isik=1., sars=(0., 0.), centik=0., ucan=1.):
     # kalınlık: aynı duvarın biraz ötedeki kopyası, gün ışığında
     koy(K, 'sI_duvar', 0, 0, ka, maske=al2, ton=(1.02, 1.10, 1.20)); ic = np.clip(ac*al2, 0, 1)[..., None]; F *= 1+ic*.35*isik
     # ön yüz: karanlık, açıklığın çevresi ışık alır
-    N = kara(); koy(N, 'sI_duvar', 0, 0, kam); D, DE = N; amb = np.clip(.17+isik*(1.15*g1+.95*g2), 0, 1.5)[..., None]; D = D*amb*np.array((.98, .96, 1.), f32)
+    N = kara(); koy(N, 'sI_duvar', 0, 0, kam); D, DE = N; amb = np.clip(.34+isik*(1.05*g1+.95*g2), 0, 1.45)[..., None]; D = D*amb*np.array((.98, .96, 1.), f32)
     if centik > 0: D = centikler(D, DE, kam, centik, amb)
-    a = al[..., None]; F *= 1-a; F += D*a; E *= 1-a; DE[..., 0] *= np.clip(.12+isik*(1.1*g1+.8*g2), 0, 1.3); E += DE*a
+    a = al[..., None]; F *= 1-a; F += D*a; E *= 1-a; DE[..., 0] *= np.clip(.30+isik*(1.0*g1+.8*g2), 0, 1.3); E += DE*a
     ken = cv2.GaussianBlur(al, (0, 0), max(.6, 1.1*S*kam[2])); F += (np.clip(ken*(1-ken)*4-.2, 0, 1)*al*.34*isik)[..., None]*np.array((.62, .86, 1.), f32)      # kırık kenarda ışık çizgisi
     # içeri uzanan ışık huzmesi: aşağı ve bize doğru
     hz = np.zeros_like(kc)
@@ -74,21 +74,21 @@ def centikler(D, DE, kam, n, amb=1.):
     for i in range(10):
         a, b, c = r.uniform(-1, 1, 3); x, y = centik_yeri(i); u = kis(n-i, 0, 1.)
         P = np.array([(x+a*1.0, y+b*1.6), (x+.6*c, y+14), (x+a*-1.2, y+29+c*2)]); e = (egri(P, 16)-(X, Y))*z+(W/2, H/2); cizgi(D, e+np.array((1.1, 1.0))*z*.55, 2.4*z, (.03, .025, .03), .85, uc=(.3, .1)); g = .22+1.15*u*(1+1.6*math.exp(-3.2*max(0, n-i-1)) if n > i else 0); cizgi(D, e, 1.75*z, np.array(ALTIN)*g, 1., E=DE if u > .5 else None, uc=(.35, .1))
-        if 0 < n-i < 3: isik_noktasi(D, *(e[len(e)//2]/S), 26*kam[2]/4, .55*math.exp(-2.4*(n-i-.5)))
+        if .02 < n-i < 3: isik_noktasi(D, *(e[len(e)//2]/S), 26*kam[2]/4, .55*math.exp(-2.4*(n-i-.5)))
     return D
-def dusen(K, kam, t, V, SOK=(), a=1., ton=(1.05, 1.08, 1.12)):
+def dusen(K, kam, t, V, SOK=(), a=1., ton=(.80, .80, .84)):
     """kopan tuğlalar bize doğru büyüyerek düşer, yerde kalır"""
     B, T = plan(V, SOK); X, Y, z = kam
     for i, b in enumerate(B):
         u = t-b[0]
-        if u <= 0 or u > 3.2 or (i % 3 == 2 and not b[9]): continue
+        if u <= 0 or u > 3.2 or (i % 5 > 2 and not b[9]): continue
         cx, cy = b[1]+b[3]/2, b[2]+BO/2; h = YER_+6+(i*29 % 34)-cy; g = 640.; vy = b[5]; Td = (-vy+math.sqrt(max(1., vy*vy+2*g*max(4., h))))/g; n = min(u, Td); yk = b[8]*(1-math.exp(-1.7*n))*.55; x, y, r = cx+b[4]*n, cy+vy*n+.5*g*n*n, b[6]*n
         if u > Td: s = u-Td; v2 = -.24*(vy+g*Td); T2 = -2*v2/g; q = min(s, T2); x += b[4]*.4*q; y = cy+h+v2*q+.5*g*q*q; r += b[6]*.4*q
         sc = b[3]/27.*(1+yk); koy(K, f'c_tugla_{b[7]}', 236+(x-236)*(1+yk*.5), y+yk*14, kam, sc=sc, rot=r, golge=.4, gx=4, gy=9, gb=7, ton=ton, a=a*float(1-sg(u, 2.6, 3.2)))
     for T_, cx, cy, i in T:
         u = t-T_
         if u <= 0 or u > 3: continue
-        n = min(u, 1.1); koy(K, f'c_tugla_{i % 8}', cx+(cx-CX)*.5*n, min(YER_+16, cy-40*n+320*n*n), kam, sc=1.0+.5*n, rot=(i-8)*.5*n, ton=(1.5, 1.7, 1.9), golge=.4, gx=4, gy=9, gb=7, a=a*float(1-sg(u, 2.4, 3)))
+        n = min(u, 1.1); koy(K, f'c_tugla_{i % 8}', cx+(cx-CX)*.5*n, min(YER_+16, cy-40*n+320*n*n), kam, sc=1.0+.5*n, rot=(i-8)*.5*n, ton=(1.2, 1.4, 1.55), golge=.4, gx=4, gy=9, gb=7, a=a*float(1-sg(u, 2.4, 3)))
     return K
 # ---------------------------------------------------------------- üretim
 def kur(adlar):

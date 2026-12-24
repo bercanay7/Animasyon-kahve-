@@ -55,7 +55,7 @@ Lykophron, Aleksandra 344-347 · Apollodoros, Epitome 5.14-21
 
 Görüntüler
 Filmin çekirdeği gerçek bir eser: Truva Atı levhası, Aeneis Dizisi Ustası, Limoges, 1530-40 dolayı, bakır üstüne boyalı mine. Cleveland Museum of Art 1974.40 (CC0). Yakın planlar için büyütüldü ve canlandırıldı.
-Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502, Universitätsbibliothek Heidelberg (kamu malı). Baskıları onun yaptığı gibi mineye biz boyadık.
+Öteki sahneler, bu ustanın örnek aldığı kitabın ağaç baskılarından: Vergilius, Opera, Strasbourg 1502 (Universitätsbibliothek Heidelberg ve Bayerische Staatsbibliothek, kamu malı). Baskılar siyah beyazdır; onun yaptığı gibi mineye biz boyadık, örtülü yerleri tamamladık.
 Ek parçalar: The Metropolitan Museum of Art, Art Institute of Chicago, Rijksmuseum, Wellcome Collection (CC0 / kamu malı).
 Müzik ve efektler bu film için yapıldı. Seslendirme yapay ses.
 
@@ -82,7 +82,7 @@ truva atı, truva, troya, truva savaşı, laokoon, kassandra, priamos, odysseus,
 
 ## Yükleme adımları
 1. Videoyu yükle, başlığı ve açıklamayı yapıştır (gizli bölüm en altta kalsın).
-2. Küçük resim: `kapak/kapak.png`.
+2. Küçük resim: `kapak/kapak_A.jpg` (yedek: `kapak/kapak_B.jpg`).
 3. Altyazılar → Türkçe → `truva.tr.srt` (otomatik altyazıyı silme, bunu "zamanlamalı" yükle).
 4. Kategori: Eğitim. Çocuklara özel değil. "Değiştirilmiş ya da yapay içerik": Evet (yapay ses ve canlandırma).
 5. Bitiş ekranı: son 12 saniye; solda önceki film, sağda abone ol.

@@ -14,7 +14,7 @@ def serit():
     return o, j['boy']/j['yari']
 TON = dict(yesil=(1., 1., 1.), mavi=(1.30, .86, .74))
 def doku(sb, ph, wpx, nx, ny, renk, sirt, roll=0.):
-    L, boy = serit(); w = float(np.median(wpx)); T = next((q for q in reversed(L) if q[0] >= w*.9), L[0]); h, n = T[1].shape[:2]; k = T[0]; u = ((sb/boy) % 1.)*n; v = (1-np.sin(ph+roll))*.5*(h-1); r = cv2.remap(T[1], u.astype(f32).reshape(-1, 1), v.astype(f32).reshape(-1, 1), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).reshape(-1, 4); nz = np.cos(ph); lam = np.clip(nx*-.50+ny*-.62+nz*.60, 0, 1.2)
+    L, boy = serit(); w = float(np.median(wpx)); T = next((q for q in reversed(L) if q[0] >= w*.9), L[0]); h, n = T[1].shape[:2]; k = T[0]; u = ((sb/boy) % 1.)*n; v = (1-np.sin(ph+roll))*.5*(h-1); q_ = len(u); g_ = -(-q_//1024)*1024; r = cv2.remap(T[1], np.resize(u.astype(f32), g_).reshape(-1, 1024), np.resize(v.astype(f32), g_).reshape(-1, 1024), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).reshape(-1, 4)[:q_]; nz = np.cos(ph); lam = np.clip(nx*-.50+ny*-.62+nz*.60, 0, 1.2)
     C = r[:, :3]*(np.clip(.26+.92*lam, .2, 1.22)[:, None])*np.asarray(TON[renk], f32); G = r[:, 3]*np.clip(lam*1.2, 0, 1); pr = (np.clip(lam-.80, 0, 1)*1.1)**2; return C+(pr*.5)[:, None]*R(.9, 1., .95), G, lam
 Y.doku = doku
 # ---------- ibik: Goltzius'un kanadı, yelpaze gibi açılır

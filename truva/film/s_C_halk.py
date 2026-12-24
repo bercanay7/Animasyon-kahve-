@@ -55,3 +55,20 @@ def insan(K, kam, ad, x, y, boy, t, kos=0., faz=0., egil=0., bas=0., bak=None, k
 def nokta(ad, kk, P, px, py, sc, rot=0., ayna=False):
     """parçanın kendi noktası P şimdi dünyada nerede ve kaç radyan döndü"""
     p = parca(ad); v, da = mls(P, *kk) if kk is not None else (np.array(P, float), 0.); c, s = math.cos(rot), math.sin(rot); dx, dy = (v[0]-p.mil[0])*(-1 if ayna else 1)*sc, (v[1]-p.mil[1])*sc; return px+dx*c-dy*s, py+dx*s+dy*c, rot+(-da if ayna else da)
+
+# ---------- gerçek levhanın kişileri: E ekibinin oynayan yüzleriyle (s_E_yuz; yoksa kesiğin kendi yüzü)
+try: from s_E_yuz import yuz as _eyuz, T as EYUZ, DUZ, IF, kar
+except Exception: _eyuz, EYUZ, DUZ, IF, kar = None, {}, dict(ac=.85, mut=0., bx=0., by=0., kas=0., ic=0., ag=0., gul=0.), {}, lambda a, b, u: a
+@functools.lru_cache(None)
+def hafif(ad, k=2.):
+    p = Parca(ad)
+    while len(p.d) > 1 and p.d[1][0] >= k: p.d.pop(0)
+    return p
+def levhali(K, no, kam, t, x=None, y=None, sc=1., egil=0., bas=0., bas_rot=0., yuk=0., bas_ayna=False, bas_sx=1., ayna=False, on='l_kisi_', ifade=None, k=2., golge=.35, bul=0., ton=None, nefes=1., a=1., zip_=0.):
+    """x,y: ayak milinin yeri (verilmezse levhadaki yeri). ifade: s_E_yuz sözlüğü"""
+    ad = on+no; p = hafif(ad, k); X0, Y0 = p.mil; x = X0 if x is None else x; y = (Y0 if y is None else y)-zip_; X, Y, z = kam; g = p.boy*sc
+    if not (x-g*.6 < X+960/z and x+g*.6 > X-960/z and y-g*1.35 < Y+540/z and y+80*sc > Y-540/z): return None
+    q = z*S*sc; yz = _eyuz(no, ifade, q) if _eyuz and ifade is not None and no in EYUZ else None; tek = not O.var(ad+'_bas'); s = -1 if ayna else 1; th = O.hash_(ad); P, Q = O.omurga(p, t, egil*s, bas*s, nefes, th, yuk=yuk*s); koy(K, yz if tek and yz is not None else p, x, y, kam, sc=sc, ayna=ayna, golge=golge, bul=bul, ton=ton, a=a, kukla=(P, Q), gx=10*sc, gy=8*sc, gb=10*sc)
+    if tek: return x, y, 0.
+    b = yz or hafif(ad+'_bas', k); hx, hy, ha = O.tasi(P, Q, *b.mil); HX, HY = x+(hx-X0)*sc*s, y+(hy-Y0)*sc; koy(K, b, HX, HY, kam, sc=sc, rot=ha*s+bas_rot+nefes*.012*gur(t, th+5, .7), sx=bas_sx, ayna=ayna != bas_ayna, golge=golge*.6, bul=bul, ton=ton, a=a); return HX, HY, ha*s+bas_rot
+def ifad(ad='duz', **k): return {**IF.get(ad, DUZ), **k}

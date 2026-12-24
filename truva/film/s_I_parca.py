@@ -60,6 +60,16 @@ kes('sI_tac_ard', (0, 0), lambda C: tac(C, False), (-56, -40, 56, 34), olcek=10,
 # ---------------------------------------------------------------- ipi tutan yumruk (büyük çocuklar için) ve yen ucu
 def yumruk(C): C.el_('el', -8, 0, 0, 22., -1, True)
 kes('sI_yumruk', (4, 0), yumruk, (-24, -22, 24, 22), olcek=12, kontur=1.05, delik=60, ada=40)
+# ---------------------------------------------------------------- eşik taşı: gediğin ağzında, tekerleğin çarptığı basamak (164v dünya birimi)
+def esik(C):
+    """üç dört iri, aşınmış taş: üstü açık altın, alnı koyu tuğla"""
+    a, b = np.array((688., 734.)), np.array((424., 1008.)); r = C.r; p = lambda u: a+(b-a)*u+np.array((3.0*math.sin(u*9), 1.6*math.sin(u*7+1))); W_ = lambda u: np.array((30+26*u, 9+9*u)); H_ = lambda u: np.array((0., 11.+10*u)); K_ = [0., .19, .40, .66, 1.]
+    U = np.linspace(0, 1, 40); on = np.vstack([[p(u)-H_(u) for u in U], [p(u) for u in U[::-1]]]); ust = np.vstack([[p(u)-H_(u) for u in U], [p(u)-H_(u)+W_(u) for u in U[::-1]]]); C.dolu('golge', 'koyu', np.vstack([[p(u)+(0, -2) for u in U], [p(u)+W_(u)*(1.10, 1.0)+(0, 2) for u in U[::-1]]]),   .8, ton=[.5, .6, .5], altin=.01); C.dolu('ust', 'altin', ust, 1.6, ton=[.74, .78, .84]); C.dolu('on', 'tugla', on, 1.6, ton=[.95, .85, .88])
+    for q in K_[1:-1]: m = p(q)-H_(q); C.firca([m+H_(q), m, m+W_(q)*.5+(1.5, .6), m+W_(q)], [1.3, 1.7, 1.2, 1.0], (.8, .8), n=30)
+    for _ in range(26): u = r.uniform(.02, .95); v = r.uniform(.12, .85); L = r.uniform(.03, .07); m = p(u)-H_(u)+W_(u)*v; n = p(u+L)-H_(u+L)+W_(u+L)*v; C.firca([m, (m+n)/2+(r.uniform(-1, 1), .5), n], [.3, .85, .3], (.1, .1), n=16)
+    for _ in range(54): u = r.uniform(.01, .98); m = p(u)-H_(u)*r.uniform(.45, .8); C.firca([m, m+H_(u)*.34+(1.2, 0)], .8, (.5, .2), n=8)
+    for u, v in ((.10, .9), (.31, .1), (.55, .92), (.82, .08), (.90, .7)): m = p(u)-H_(u)+W_(u)*v; C.firca([m, m+(3, 2), m+(2, 5)], [1.2, .9, .4], (.7, .1), n=12)
+kes('sI_esik', (565, 865), esik, (408, 700, 748, 1040), olcek=6, delik=60)
 if __name__ == '__main__':
     if sys.argv[1] == 'liste': print(*KESIK)
     else:
