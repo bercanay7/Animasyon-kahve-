@@ -22,11 +22,15 @@ def ek_dosya(harf, gor=None):                         # sahnenin içe aldığı 
 def isci(a):
     i0, i1, cik, fps = a
     if os.path.exists(cik): return cik, 0, 0
-    import cv2; cv2.setNumThreads(1); import film, zaman as Z; from motor import H, W; t0 = time.time(); g = cik+'.gecici.mp4'
+    import cv2, numpy as np; cv2.setNumThreads(1); import film, zaman as Z; from motor import H, W; t0 = time.time(); g = cik+'.gecici.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10', '-pix_fmt', 'yuv444p', '-threads', '1', g], stdin=subprocess.PIPE); son = (None, None)
     for i in range(i0, i1):
         t, don = Z.hikaye(i/fps); k = (round(t, 6), None if don is None else round(don, 3) if abs(don-.55) < .1 else 0)
-        if don is None or son[0] != k: son = (k, film.kare(i/fps))                     # donmada kare aynıdır (yalnız genç adamın göz kırpması don .45-.65 arasında çizilir)
+        if don is None or son[0] != k:
+            try: son = (k, film.kare(i/fps))
+            except Exception as e:                   # taslakta (HATA_GEC=1) bir karenin hatası bütün çizimi durdurmasın; asıl çizimde dursun
+                if not os.environ.get('HATA_GEC'): raise
+                import traceback; print(f'HATA kare {i} ({i/fps:.2f} sn): {type(e).__name__} {str(e)[:140]} | {traceback.format_exc().strip().splitlines()[-3].strip()[:160]}', flush=True); son = (k, son[1] if son[1] is not None else np.zeros((H, W, 3), np.uint8))                     # donmada kare aynıdır (yalnız genç adamın göz kırpması don .45-.65 arasında çizilir)
         p.stdin.write(son[1].tobytes())
     p.stdin.close(); p.wait(); os.replace(g, cik); return cik, i1-i0, time.time()-t0
 if __name__ == '__main__':

@@ -17,12 +17,12 @@ def v_(p): return np.log(1+p*B1/B0)/B1
 def p_(v): return (np.exp(v*B1)-1)*B0/B1
 def yer(X, D, yh=640., zz=1., y=0., cx=0.): q = FO*zz/D; return 960+(X-cx)*q, yh+(1-y)*q, q
 def tersi(sx, sy, yh=640., zz=1.): D = FO*zz/max(1e-3, sy-yh); return (sx-960)*D/(FO*zz), D
-ARA = 5.0                                             # çizgi aralığı (doku birimi)
+ARA = 6.4                                             # çizgi aralığı (doku birimi)
 @functools.lru_cache(1)
 def cizgiler():
     """her satır için [(u0,u1,kalınlık,eğiklik)] kesik çizgiler; satır v = j*ARA"""
     r = np.random.default_rng(162); L = []
-    for j in range(1, 130):
+    for j in range(1, 108):
         x = -900-r.uniform(0, 60); o = []
         while x < 1700:
             b = r.uniform(60, 250)*(1 if r.random() > .25 else .45); o.append((x, x+b, r.uniform(.72, 1.25), r.normal(0, .5), r.normal(0, .35))); x += b+(r.uniform(3, 15) if r.random() > .30 else r.uniform(-16, -3))
@@ -42,13 +42,13 @@ def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1.
             for j in range(len(xs)): Pk[:, j] = np.interp(yy_, Mi2[:, j], pr); Gk[:, j] = np.interp(Pk[:, j], pr, g[:, j])
             P = cv2.resize(Pk, (W, n), interpolation=cv2.INTER_LINEAR); sh = cv2.resize(cv2.GaussianBlur(Gk, (0, 0), 1.6), (W, n), interpolation=cv2.INTER_LINEAR)
     xe = ((np.arange(W, dtype=f32)+.5)/S-960)/zz; mb = m_(P); u = (xe[None]+cx*P)/mb+380; v = v_(P); L = doku(); mm = float(m_(y[-1])*zz*S); k, T = next((q for q in reversed(L) if q[0] >= mm*.5), L[0]); C = cv2.remap(T, u.astype(f32)*k, v.astype(f32)*k, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
-    pp = np.clip(P/420., 0, 1); C = C*(.90+.16*pp)[..., None]*np.array((1.04, .985, .965), f32); uz = np.exp(-P/60.)[..., None]; C = C*(1-.26*uz)+np.array((.56, .44, .38), f32)*.26*uz                              # ufka doğru göğü tutar
+    pp = np.clip(P/420., 0, 1); C = C*(1.08+.20*pp)[..., None]*np.array((1.03, .985, .97), f32); uz = np.exp(-P/60.)[..., None]; C = C*(1-.26*uz)+np.array((.56, .44, .38), f32)*.26*uz                              # ufka doğru göğü tutar
     if ada > 0: ax = np.abs(xe-(560-ada_x)*gokz)/590.; yan = (np.exp(-(P/(120.*np.clip(1.02-ax[None]**2, .03, 1)))**2)*np.clip(1.10-ax[None]*1.05, 0, 1)*ada)[..., None]; C = C*(1-.40*yan)+np.array((.13, .15, .11), f32)*.40*yan          # adanın sudaki aksi
     if sh is not None: C = C*(1+np.where(sh > 0, sh*1.0, sh*1.15))[..., None]
     # çizgiler: tek maskeye, uzaktan yakına
     m = np.zeros((n, W), np.uint8); oy = yh*S-y0
     for i, (v0, O, p0) in enumerate(LZ):
-        q = m_(p0); ks = q*zz*S; ta = max(.55, (.50+.62*q))*zz**.7*S*cizik; Y0 = p0*zz*S+oy
+        q = m_(p0); ks = q*zz*S; ta = max(.50, (.40+.52*q))*zz**.7*S*cizik; Y0 = p0*zz*S+oy
         if Y0 > n+260*S: break
         for a, b, kn, eg, eg2 in O:
             xa, xb = ((a-380)*q-cx*p0)*zz*S+W/2, ((b-380)*q-cx*p0)*zz*S+W/2
@@ -59,7 +59,7 @@ def deniz(yh=640., zz=1., t=0., olay=None, dal=0., ada_x=560., gokz=4.6, isik=1.
             th = ta*kn*np.clip(np.minimum(w, 1-w)*5+.18, 0, 1)*gor*.5+.0
             if gor.max() < .05: continue
             Q = np.stack([np.r_[x, x[::-1]], np.r_[yy_-th, (yy_+th)[::-1]]], 1); cv2.fillPoly(m, [np.round(Q*16).astype(np.int32)], 255, cv2.LINE_AA, 4)
-    al = m.astype(f32)[..., None]*(1/255.)*(.93*np.clip(.55+P/90., 0, 1))[..., None]; C = C*(1-al)+np.array((.115, .095, .10), f32)*al
+    al = m.astype(f32)[..., None]*(1/255.)*(.92*np.clip(.42+P/120., 0, 1))[..., None]; C = C*(1-al)+np.array((.115, .095, .10), f32)*al
     a = np.clip((np.arange(y0, H)-yh*S+.5), 0, 1)[:, None, None]; F[y0:] = F[y0:]*(1-a)+C*a*isik; E[y0:, :, 0] *= 1-a[..., 0]; E[y0:, :, 1:] = E[y0:, :, 1:]*(1-a)+.5*a; return F, E
 # ---------- su olayları (yükselti alanları)
 def halka(X, D, x0, d0, u, A=.05, hiz=.9, k=9., en=.55, som=.85):
@@ -75,7 +75,7 @@ def sicrat(K, x, y, r, u, tohum=0, n=15, a=1., yuk=1.):
     if u <= 0 or u >= 1: return K
     F, E = K; q = np.random.default_rng(tohum+41); T = [(q.random(4), i) for i in range(n)]
     for (a_, b, c, d), i in T:
-        th = math.pi*(1.02-1.04*(i+.5)/n)+(a_-.5)*.25; h = r*(.75+1.5*b)*(1.2-.5*abs(math.cos(th)))*yuk; g = u*(1.05+.5*c); yk = h*(2.6*g-2.35*g*g); X = x+r*math.cos(th)*(.80+1.0*g*(.5+d)); Y = y-yk; k = r*(.10+.10*d)*(1-.65*u); yon = math.atan2(-(2.6-4.7*g)*h, r*math.cos(th)*(.5+d)); c_, s_ = math.cos(yon), math.sin(yon); L = k*(3.1-1.6*g); al = a*min(1, (1-u)*3.2)
+        th = math.pi*(1.02-1.04*(i+.5)/n)+(a_-.5)*.25; h = r*(.75+1.5*b)*(1.2-.5*abs(math.cos(th)))*yuk; g = u*(1.05+.5*c); yk = h*(2.6*g-2.35*g*g); X = x+r*math.cos(th)*(.80+1.0*g*(.5+d)); Y = y-yk; k = r*(.040+.075*d*d)*(1-.6*u); yon = math.atan2(-(2.6-4.7*g)*h, r*math.cos(th)*(.5+d)); c_, s_ = math.cos(yon), math.sin(yon); L = k*(3.1-1.6*g); al = a*min(1, (1-u)*3.2)
         e = M.egri(np.array([(X+c_*L, Y+s_*L), (X-s_*k*.55, Y+c_*k*.55), (X-c_*k*1.6, Y-s_*k*1.6), (X+s_*k*.55, Y-c_*k*.55), (X+c_*L, Y+s_*L)]), 40)*S; x0, y0, x1, y1 = max(0, int(e[:, 0].min())-5), max(0, int(e[:, 1].min())-5), min(W, int(e[:, 0].max())+6), min(H, int(e[:, 1].max())+6)
         if x1-x0 < 2 or y1-y0 < 2: continue
         for gr, rk in ((1, (.09, .075, .08)), (0, (.95, .935, .93))):

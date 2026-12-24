@@ -1,12 +1,13 @@
 """Anlatım + müzik + efekt + demir -> ana ses. Tek komut:  /root/.venv-buyut/bin/python3 miks.py
-  Önce muzik.py'yi çalıştırır (değişmeyen bölüm önbellekten gelir), sonra karıştırır, ölçer. python3 miks.py yalniz : yalnız karıştırma.
+  Önce muzik.py'yi çalıştırır (zaman.json'ı ve film/s_*.py'deki anları okur; değişmeyen bölüm önbellekten gelir), sonra karıştırır, ölçer. python3 miks.py yalniz : yalnız karıştırma.
 Çıktı (VERI/ses): ana.wav (48 kHz stereo, -14 LUFS, tepe en çok -1,5 dBTP), olcum.txt
 Kural: söz varken müzik ve efekt sözün ALT dB altına oturtulur (satır satır ölçülüp ayarlanır, konuşma bandı ayrıca açılır); boşlukta kendi düzeyine kabarır. Demir hiç kısılmaz: hep aynı ses, anlatıcının DEMIR_ALT dB altında."""
 import os, sys, re, subprocess, time
 from calgi import *
 import muzik as M
 ALT = 17.                                                # söz varken müzik+efekt kaç dB altta (istenen 16-18)
-ALT_I = {'I': 15.}                                       # şarkının kendisi anlatılırken bir parça daha yakın
+ALT_I = {'I': 16.}                                       # şarkının kendisi anlatılırken bir parça daha yakın
+ALT_EN, VURUS_ALT = 16., 8.                              # vuruşlar sayılınca da satır ortalaması en az 16 dB altta; tek vuruş (0,2 sn) sözün en çok 8 dB altına çıkar
 TAVAN = 5.                                               # boşlukta müzik sözden en az bu kadar altta kalır
 DEMIR_ALT, VO_LUFS, HEDEF, TEPE = 5., -15., -14., -1.5
 VZ = 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1.2:g=1.8,acompressor=threshold=-22dB:ratio=2.6:attack=8:release=160:makeup=2,deesser=i=0.25'
@@ -46,16 +47,18 @@ def main():
     # söz zarfı: 120 ms önce kapanır, 0,55 sn'de açılır; 0,7 sn'den kısa arada açılmaz
     S_I = [M.Z.video(M.Z.Z['SAHNE'][q]) for q in 'IJ']; z = np.zeros(len(tt)); s0 = [(a, b) for k, a, b in satir]; B_ = []
     for a, b in s0: (B_ and a-B_[-1][1] < .70) and B_.__setitem__(-1, (B_[-1][0], b)) or B_.append((a, b))
-    for a, b in B_: z = np.maximum(z, np.interp(tt, [a-.22, a-.06, b+.05, b+.60], [0, 1, 1, 0], left=0, right=0)) if not (S_I[0] < a < S_I[1]) else np.maximum(z, np.interp(tt, [a-.18, a-.05, b+.02, b+.32], [0, 1, 1, 0], left=0, right=0))
+    for a, b in B_:                                      # donmadan önceki sözün ardından müzik hemen açılır ki kesildiği duyulsun; çocuk şarkısında da çabuk
+        c = (a-.22, a-.06, b-.10, b+.06) if any(0 <= v-b < .5 for v in M.DV) else (a-.18, a-.05, b+.02, b+.32) if S_I[0] < a < S_I[1] else (a-.22, a-.06, b+.05, b+.60); z = np.maximum(z, np.interp(tt, c, [0, 1, 1, 0], left=0, right=0))
     ko = lambda f: np.interp(np.log2(np.maximum(f, 20)), np.log2([20, 150, 320, 700, 3200, 5200, 9000, 24000]), [0, 1., 3., 3.8, 3.8, 3., 1.5, 1.5]); ya = tarak(ya, z, ko)
     # satır satır düzey: müzik+efekt sözün ALT dB altına
     py = guc(ya); G = []; g = np.zeros(len(tt)); yl = {k: L_(py[(tt > a) & (tt < b)].mean()) for k, a, b in satir if ((tt > a) & (tt < b)).any()}; orta = float(np.median([q for q in yl.values() if q > -50]))
     for k, a, b in satir:
-        i = (tt > a) & (tt < b); v = L_(pv[i & sv].mean()) if (i & sv).any() else VO_LUFS; v = np.clip(v, VO_LUFS-3, VO_LUFS+3); y = L_(np.sort(py[i])[len(py[i])//4:].mean()) if i.any() else -99
+        i = (tt > a) & (tt < b); v = L_(pv[i & sv].mean()) if (i & sv).any() else VO_LUFS; v = np.clip(v, VO_LUFS-3, VO_LUFS+3); p_ = np.sort(py[i])[len(py[i])//4:]; y = L_(np.minimum(p_, np.median(p_)*6.3).mean()) if i.any() else -99; ym = L_(py[i].mean()) if i.any() else -99          # kısa vuruş bütün satırın müziğini aşağı çekmesin
         hd = v-(ALT_I.get(k[0], ALT)-float(np.clip(.25*(yl.get(k, orta)-orta), -1, 1)));                    # bestenin kabarışı bir desibellik payla sürer
-        G.append((k, a, b, float(np.clip(hd-y, -24, 5)) if y > -60 else 0.))
+        G.append((k, a, b, float(np.clip(min(hd-y, v-ALT_EN-ym), -24, 5)) if y > -60 else 0.))
     for j, (k, a, b, d) in enumerate(G): g += np.where((tt > a-.30) & (tt <= b+.30), d, 0)/np.maximum(1, sum(((tt > p-.30) & (tt <= r+.30)).astype(int) for _, p, r, _ in G[max(0, j-1):j+2]))
-    ust = VO_LUFS-TAVAN; h = np.ones(8)/8; pk = L_(np.convolve(py, h, 'same')); bos = np.minimum(0, ust-pk); k_ = z*g+(1-z)*bos; w = np.hanning(9); k_ = np.convolve(np.pad(k_, 4, 'edge'), w/w.sum(), 'valid'); ya *= np.interp((np.arange(n)+.5)/SR, tt, 10**(k_/20)).astype(f32)[:, None]
+    ust = VO_LUFS-TAVAN; h = np.ones(8)/8; pk = L_(np.convolve(py, h, 'same')); bos = np.minimum(0, ust-pk); k_ = z*g+(1-z)*bos; w = np.hanning(9); k_ = np.convolve(np.pad(k_, 4, 'edge'), w/w.sum(), 'valid')
+    fz = np.minimum(0, VO_LUFS-VURUS_ALT-L_(np.convolve(py*10**(k_/10), np.ones(4)/4, 'same')))*z; fz = np.minimum(np.minimum(fz, np.roll(fz, 1)), np.roll(fz, -1)); w = np.hanning(7)[1:-1]; k_ += np.convolve(np.pad(fz, 2, 'edge'), w/w.sum(), 'valid'); ya *= np.interp((np.arange(n)+.5)/SR, tt, 10**(k_/20)).astype(f32)[:, None]
     kd = 10**((VO_LUFS-DEMIR_ALT-M.DEMIR_G)/20); dm *= f32(kd); mix = ya+dm+vo[:, None]*f32(.70711)
     # son düzey: sabit kazanç + sınırlayıcı (loudnorm yok: sessizliği kaldırmasın)
     f = f'{M.CIK}/ana.wav'; k = HEDEF-entegre(guc(mix))+.08 if tam >= .8 else HEDEF-VO_LUFS
@@ -72,6 +75,10 @@ def main():
         t1 = M.Z.video(M.Z.Z['SAHNE'][h_]); H = [q for q in 'ABCDEFGHIJKLMN' if q > h_]; t2 = M.Z.video(M.Z.Z['SAHNE'][H[0]]) if H else n/SR; bo = (tt > t1) & (tt < t2) & ~ic; kp = np.convolve(py, np.ones(8)/8, 'same'); o.append(f'{h_}     {L_(pv[ic & sv].mean()):6.1f}  {L_(py[ic].mean()):8.1f}             {L_(pv[ic & sv].mean())-L_(py[ic].mean()):5.1f}   {min(F)[1]} {min(F)[0]:5.1f}       {L_(py[bo].mean()):6.1f} / {L_(kp[bo].max()):6.1f}                {L_(pvt[ic & sv].mean())-L_(pyt[ic].mean()):5.1f}   {L_(np.convolve(pyt, np.ones(8)/8, "same")[bo].max()):6.1f}')
     kp = np.convolve(py, np.ones(8)/8, 'same'); W = sorted((L_(pv[(tt > a) & (tt < b) & sv].mean())-L_(kp[(tt > a+.1) & (tt < b-.1) & sv].max()), k2) for k2, a, b in satir if ((tt > a+.1) & (tt < b-.1) & sv).any()); o.append('söz sırasında en yüksek 0,4 sn (söz - müzik, en kötü on satır): '+'  '.join(f'{k2} {d:.0f}' for d, k2 in W[:10]))
     o.append('demir (video sn): demir / o andaki müzik+efekt (0,3 sn)'); o.append('  '.join(f"{v:.2f}: {L_(pd[(tt > v) & (tt < v+.3)].mean()):.1f}/{L_(py[(tt > v) & (tt < v+.3)].mean()):.0f}" for v in M.DEM))
-    o.append('donma: demirden önceki sessizlik (dB, tepe örnek)'); o.append('  '.join(f'{i+1}: {20*np.log10(np.abs(mix[int((v+.006)*SR):int((v+d-.004)*SR)]).max()+1e-9):.0f}' for i, (v, d) in enumerate(zip(M.DV, M.DO)))); m3 = mix[int((M.Z.video(M.A("M06$"))+.35)*SR):int((M.Z.video(M.A("M07"))-.15)*SR)]; o.append(f'M06 sorusundan sonra: {20*np.log10(np.sqrt((m3**2).mean())+1e-9):.0f} dB RMS   ·   geri sarma {L_(py[(tt > M.Z.video(M.AN["M_geri_baslar"])) & (tt < M.Z.video(M.AN["M_geri_biter"]))].mean()):.0f} LUFS')
+    o.append('donma (video sn) | önündeki 0,4 sn | demire kadar sessizlik: süre, tepe örnek | demirden sonra müzik+efektin susması: süre, düzey | müzik görüntüye göre')
+    h1 = int(.01*SR); r1 = 20*np.log10(np.sqrt((ya[:len(ya)//h1*h1]**2).mean(1).reshape(-1, h1).mean(1))+1e-9)
+    for v, s_, d_ in zip(M.DV, M.SD, M.DO):
+        j0 = int((v+d_+.02)/.01); j1 = j0+int(np.argmax(r1[j0:j0+500] > -52)); once = L_(guc(mix[int((v-.45)*SR):int((v-.02)*SR)]).mean()); o.append(f'  {v:.2f} | {once:.0f} LUFS | {d_:.2f} sn, {20*np.log10(np.abs(mix[int((v+.006)*SR):int((v+d_-.004)*SR)]).max()+1e-9):.0f} dB | {(j1-j0)*.01+.02:.2f} sn, {20*np.log10(np.sqrt((ya[int(j0*.01*SR):max(int(j0*.01*SR)+1, int((j1-2)*.01*SR))]**2).mean())+1e-9):.0f} dB | görüntü yürüyünce {(j1*.01)-(v+s_):+.2f} sn')
+    m3 = mix[int((M.Z.video(M.AN["M06_sessizlik"])+.10)*SR):int((M.Z.video(M.AN["M07_yuz_1"])-.03)*SR)]; q3 = int((M.AN["M06_yaldiz_dokulur"]-M.AN["M06_sessizlik"]-.12)*SR); db_ = lambda x: 20*np.log10(np.sqrt((x**2).mean())+1e-9); o.append(f'M06 sorusundan sonra {len(m3)/SR+.13:.1f} sn: donan gemiler {db_(m3[:q3]):.0f} dB RMS, dökülen yaldız {db_(m3[q3:]):.0f} dB RMS   ·   geri sarma {L_(py[(tt > M.Z.video(M.AN["M_geri_baslar"])) & (tt < M.Z.video(M.AN["M_geri_biter"]))].mean()):.0f} LUFS')
     open(f'{M.CIK}/olcum.txt', 'w').write('\n'.join(o)+'\n'); print('\n'.join(o)); print(f'[{time.time()-t0:.0f} sn]')
 if __name__ == '__main__': main()

@@ -8,6 +8,9 @@ def doku():
     return L, j['w'], j['yari'], per
 def yol_noktalari(P, n=None):
     P = np.asarray(P, np.float64); Q = egri(P, n or max(60, 26*len(P))) if len(P) > 2 else np.linspace(P[0], P[-1], 60); return Q
+def ornek(R, mx, my, g=2048):
+    """düz nokta listesini örnekler; cv2.remap tek sütunda 32767 noktadan çoğunu almaz, listeyi satırlara böler"""
+    n = len(mx); h = max(1, -(-n//g)); a = np.full(h*g, -99, f32); b = a.copy(); a[:n] = mx; b[:n] = my; return cv2.remap(R, a.reshape(h, g), b.reshape(h, g), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).reshape(h*g, -1)[:n]
 def ip(K, kam, P, w=5.6, s0=0., s1=1., kay=0., a=1., golge=.45, gx=5, gy=9, gb=6, ton=None, maske=None, n=None, isik=None, hazir=False):
     """isik: (E'ye altın payı) parlama; hazir: P zaten sık örneklenmiş"""
     if a <= 0 or s1 <= s0: return K
@@ -23,7 +26,7 @@ def ip(K, kam, P, w=5.6, s0=0., s1=1., kay=0., a=1., golge=.45, gx=5, gy=9, gb=6
     ys, xs = np.nonzero(idx)
     if len(ys) == 0: return K
     i = idx[ys, xs]-1; px, py = xs-(e[i, 0]-x0), ys-(e[i, 1]-y0); sg_ = np.hypot(e[i+1, 0]-e[i, 0], e[i+1, 1]-e[i, 1]); v = (px*t[i, 0]+py*t[i, 1])/np.maximum(sg_, 1e-6); v = np.clip(v, -.5, 1.5); tx, ty = t[i, 0]*(1-v)+t[i+1, 0]*v, t[i, 1]*(1-v)+t[i+1, 1]*v; nm = np.maximum(np.hypot(tx, ty), 1e-6); dd = (-px*ty+py*tx)/nm/q; ss = (u[i]+v*(u[i+1]-u[i])).astype(np.float64)
-    k = next((c for c in L[::-1] if c[0]/f >= q*.95), L[0]); kk, R, nw = k; mx = (((ss/f+kay) % (per*170))*kk+64-.5).astype(f32); my = ((dd/f+yari)*kk-.5).astype(f32); r = cv2.remap(R, mx[:, None], my[:, None], cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)[:, 0].astype(f32)*f32(1/255)
+    k = next((c for c in L[::-1] if c[0]/f >= q*.95), L[0]); kk, R, nw = k; mx = (((ss/f+kay) % (per*170))*kk+64-.5).astype(f32); my = ((dd/f+yari)*kk-.5).astype(f32); r = ornek(R, mx, my).astype(f32)*f32(1/255)
     hwd = hw/q; al = np.clip((hwd-np.abs(dd))*q+.5, 0, 1); yr = np.minimum(np.hypot(np.maximum(0, s0*T+hwd-ss), dd), np.hypot(0, 0)) if False else None
     for uc_, yon in ((s0*T+hwd, -1), (s1*T-hwd, 1)): g = (ss-uc_)*yon; m_ = g > 0; al[m_] = np.minimum(al[m_], np.clip((hwd-np.hypot(g[m_], dd[m_]))*q+.5, 0, 1))       # yuvarlak uç
     al = al*r[:, 3]*a; r3 = r[:, :3]/np.maximum(r[:, 3:4], 1e-3); par = np.clip(1.10-.55*np.clip(dd/hwd, -1, 1)**2, .4, 1.2); r3 = r3*par[:, None]

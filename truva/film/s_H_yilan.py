@@ -12,11 +12,31 @@ def serit():
     j = json.load(open(f'{KLASOR}/sH_serit.json')); im = cv2.imread(f'{KLASOR}/sH_serit.png'); E = M.ekle_hesapla(im)[..., 0].astype(f32)/255; F = im.astype(f32)/255; o = []; y = j['yari']
     while y > 5: o.append((y, np.dstack([F, E]))); F = cv2.resize(F, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); E = cv2.resize(E, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); y /= 2
     return o, j['boy']/j['yari']
+def govde_px(F, E, P, w, sirt=1, renk='yesil', a=1., golge=0., sira=None, goster=None, ton=None, sbas=0., gx=5., gy=8., su=None, roll=None):
+    """yilan.py'dekinin hızlı eşi: şerit koordinatı kaba ızgarada bulunur, ekrana ara değerle açılır, pul dokusu tek örneklemeyle okunur"""
+    Hh, Ww = F.shape[:2]; n = len(P); st = max(1e-3, float(np.hypot(*(P[1]-P[0])))) if n > 1 else 1.; T = np.gradient(P, axis=0); T /= np.maximum(np.hypot(T[:, 0], T[:, 1]), 1e-6)[:, None]; wm = float(w.max()); sb = (sbas+np.cumsum(st/np.maximum(w, .25*wm+1e-3))).astype(f32); PF, TF, w = P.astype(f32), T.astype(f32), w.astype(f32)
+    q = 1 if wm < 10 else 2 if wm < 40 else 3 if wm < 90 else 4; par = max(int(max(56., 2.2*wm)/st), 8); C = [(k, min(n, k+par)) for k in range(0, n, par)]; C = C[::-1] if sira is None else sorted(C, key=lambda c: float(np.mean(sira[c[0]:c[1]]))); L, boy = serit(); D = next((e for e in reversed(L) if e[0] >= wm*.9), L[0])[1]; dh, dn = D.shape[:2]; tt = np.asarray(TON[renk], f32)*(1. if ton is None else np.asarray(ton, f32)); tm = 1. if ton is None else float(np.mean(ton))
+    for k0, k1 in C:
+        if goster is not None and goster[k0:k1].max() <= .003: continue
+        m = int(1.6*wm/st)+3; e0, e1 = max(0, k0-m), min(n, k1+m); pay = int(wm+3+(golge > 0)*(gy+3*wm*.30)); X0, Y0, X1, Y1 = max(0, int(math.floor(P[k0:k1, 0].min()))-pay), max(0, int(math.floor(P[k0:k1, 1].min()))-pay), min(Ww, int(P[k0:k1, 0].max())+pay+2), min(Hh, int(P[k0:k1, 1].max())+pay+2)
+        if X1-X0 < 2 or Y1-Y0 < 2: continue
+        gw, gh, pg = (X1-X0-1)//q+2, (Y1-Y0-1)//q+2, int(math.ceil((wm+3)/q))+2; z = np.full((gh+2*pg, gw+2*pg), 255, np.uint8); qi = np.round((P[e0:e1]-(X0, Y0))/q+pg).astype(int); o = (qi[:, 0] >= 0) & (qi[:, 1] >= 0) & (qi[:, 0] < z.shape[1]) & (qi[:, 1] < z.shape[0]); ix = np.arange(e0, e1)[o]; qi = qi[o]
+        if not len(qi): continue
+        z[qi[:, 1], qi[:, 0]] = 0; _, lab = cv2.distanceTransformWithLabels(z, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL); lut = np.zeros(lab.max()+1, np.int64); lut[lab[qi[:, 1], qi[:, 0]]] = ix; I = lut[lab[pg:pg+gh, pg:pg+gw]]
+        dx, dy = X0+q*np.arange(gw, dtype=f32)[None]-PF[I, 0], Y0+q*np.arange(gh, dtype=f32)[:, None]-PF[I, 1]; tx, ty = TF[I, 0], TF[I, 1]; ds = dx*tx+dy*ty; v = -dx*ty+dy*tx; wi = w[I]; r = np.clip(v/np.maximum(wi, .6), -1, 1); nz = np.sqrt(1-r*r); nx, ny = -ty*r, tx*r; lam = np.clip(nx*-.50+ny*-.62+nz*.60, 0, 1.2); ek = np.ones_like(r) if su is None else np.clip((su[I]+.30*wi*nz-dy)*.5, -4, 4)
+        if goster is not None: ek = np.where(goster[I] > .5, ek, -4.) if su is not None else goster[I].astype(f32)
+        sat, sut = np.arange(Y1-Y0, dtype=f32)[:, None]/q, np.arange(X1-X0, dtype=f32)[None]/q; mx, my = np.repeat(sut, Y1-Y0, 0), np.repeat(sat, X1-X0, 1); G = cv2.remap(np.dstack([v, I*st+ds, sb[I]+ds/np.maximum(wi, .25*wm+1e-3), wi]).astype(f32), mx, my, cv2.INTER_LINEAR); J = cv2.remap(np.dstack([lam, nx, ny, ek]).astype(f32), mx, my, cv2.INTER_LINEAR); v, s_, sbb, ww = cv2.split(G); lam, nx, ny, ek = cv2.split(J)
+        al = np.clip(ww-np.abs(v)+.5, 0, 1); al *= np.clip(ek*2+.5, 0, 1) if su is not None else np.clip(ek, 0, 1); al *= (s_ > -1.6) & (s_ < (n-1)*st+1.6); ic = ((s_ >= (k0-1)*st) & (s_ <= (k1+1)*st)).astype(f32)
+        if golge > 0:
+            g = cv2.resize(al*ic, (gw, gh), interpolation=cv2.INTER_AREA); g = cv2.GaussianBlur(g, (0, 0), max(1., wm*.26/q)); g = cv2.warpAffine(g, np.array([[1, 0, gx/q], [0, 1, gy/q]], f32), (gw, gh)); g = cv2.resize(g, (X1-X0, Y1-Y0), interpolation=cv2.INTER_LINEAR)*(1-al); F[Y0:Y1, X0:X1] *= (1-g*golge*a)[..., None]
+        al = al*ic
+        if al.max() <= .003: continue
+        r = np.clip(v/np.maximum(ww, .6), -1, 1); nz = np.sqrt(1-r*r); ro = 0. if roll is None else float(np.mean(roll[k0:k1])); vt = (1-(r*(.992*sirt*math.cos(ro))+nz*math.sin(ro)))*(.5*(dh-1)); ut = (sbb*(1/boy) % 1.)*dn; R4 = cv2.remap(D, ut.astype(f32), vt.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); pr = np.clip(lam-.80, 0, 1)*1.1; K_ = np.clip((1-np.abs(r))*ww-(.55+.045*ww), 0, None)/(.65+.04*ww); K_ = np.clip(K_, 0, 1); K_ = K_*K_*(3-2*K_)
+        Cc = R4[..., :3]*(np.clip(.26+.92*lam, .2, 1.22)[..., None]*tt)+(pr*pr*.5*tm)[..., None]*R(.9, 1., .95); kt = ((1-K_)*.95)[..., None]; Cc += (SIYAH-Cc)*kt; A_ = (al*a)[..., None]; f = F[Y0:Y1, X0:X1]; f += (Cc-f)*A_
+        if E is not None: e = E[Y0:Y1, X0:X1]; e += (np.dstack([R4[..., 3]*np.clip(lam*1.2, 0, 1)*K_*tm, .5+.20*nx, .5+.20*ny])-e)*A_
+    return F
+Y.govde_px = govde_px
 TON = dict(yesil=(1., 1., 1.), mavi=(1.30, .86, .74))
-def doku(sb, ph, wpx, nx, ny, renk, sirt, roll=0.):
-    L, boy = serit(); w = float(np.median(wpx)); T = next((q for q in reversed(L) if q[0] >= w*.9), L[0]); h, n = T[1].shape[:2]; k = T[0]; u = ((sb/boy) % 1.)*n; v = (1-np.sin(ph+roll))*.5*(h-1); q_ = len(u); g_ = -(-q_//1024)*1024; r = cv2.remap(T[1], np.resize(u.astype(f32), g_).reshape(-1, 1024), np.resize(v.astype(f32), g_).reshape(-1, 1024), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP).reshape(-1, 4)[:q_]; nz = np.cos(ph); lam = np.clip(nx*-.50+ny*-.62+nz*.60, 0, 1.2)
-    C = r[:, :3]*(np.clip(.26+.92*lam, .2, 1.22)[:, None])*np.asarray(TON[renk], f32); G = r[:, 3]*np.clip(lam*1.2, 0, 1); pr = (np.clip(lam-.80, 0, 1)*1.1)**2; return C+(pr*.5)[:, None]*R(.9, 1., .95), G, lam
-Y.doku = doku
 # ---------- ibik: Goltzius'un kanadı, yelpaze gibi açılır
 _I = None
 def ibik(K, x, y, kam, boy, ac=1., yon=-math.pi/2, ayna=False, a=1., ton=None, sal=0., yay=None, bul=0.):
@@ -25,7 +45,7 @@ def ibik(K, x, y, kam, boy, ac=1., yon=-math.pi/2, ayna=False, a=1., ton=None, s
     p = parca('sH_ibik'); X, Y_, z = kam; z *= M.S; L = boy*z; F, E = K; cx, cy = (x-X)*z+M.W/2, (y-Y_)*z+M.H/2; R0 = 318.; q = L/R0; d = p.d[0]
     for c in p.d:
         if c[0] >= q*.98: d = c
-    k, Rr, Ek = d; ac = max(ac, .02); r = int(L*1.12*max(1., ac))+3; x0, y0, x1, y1 = max(0, int(cx)-r), max(0, int(cy)-r), min(M.W, int(cx)+r), min(M.H, int(cy)+r)
+    k, Rr, Ek = d; ac = max(ac, .02); r = int(L*1.86*max(1., ac))+3; x0, y0, x1, y1 = max(0, int(cx)-r), max(0, int(cy)-r), min(M.W, int(cx)+r), min(M.H, int(cy)+r)
     if x1-x0 < 3 or y1-y0 < 3: return K
     s = -1. if ayna else 1.; yy, xx = np.mgrid[y0:y1, x0:x1].astype(f32); dx, dy = xx-cx, yy-cy; ph = np.arctan2(dy, dx); ph = (ph-yon)*s; ph = (ph+math.pi*1.25) % (2*math.pi)-math.pi*1.25; A0, A1 = -.70, 1.34; gen = (yay or (A1-A0))/(A1-A0); yel = max(.05, min(1.12, ac))*gen; f = ph/yel; ok = (f > -.25) & (f < A1-A0+.25); f_ = A0+f+sal*np.sin(np.clip(f, 0, 2)*3.)*.02; ge = np.clip(ac*1.35-.30*np.clip(f/2., 0, 1), .05, 1.10); ro = np.sqrt(dx*dx+dy*dy)/q/np.maximum(.42+.58*ge, .05); mx, my = (p.mil[0]-p.x0+ro*np.cos(f_))*k, (p.mil[1]-p.y0+ro*np.sin(f_))*k; mx[~ok] = -9; r_ = cv2.remap(Rr, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255; e = cv2.remap(Ek, mx.astype(f32), my.astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT).astype(f32)/255
     if bul > 0: r_ = cv2.GaussianBlur(r_, (0, 0), bul*M.S)
@@ -34,7 +54,7 @@ def ibik(K, x, y, kam, boy, ac=1., yon=-math.pi/2, ayna=False, a=1., ton=None, s
     g = F[y0:y1, x0:x1]; g *= 1-al; g += c; E[y0:y1, x0:x1] = E[y0:y1, x0:x1]*(1-al)+e*a*.6; return K
 # ---------- başlar
 EGIK = -.215                                          # gravürdeki baş yana yatık; düz durması için
-def bas_on(K, x, y, kam, en, aci=0., agiz=0., dil=0., ton=None, a=1., t=0., bul=0., golge=0., don=0., ac=1., boy_ibik=4.1, ayna=False):
+def bas_on(K, x, y, kam, en, aci=0., agiz=0., dil=0., ton=None, a=1., t=0., bul=0., golge=0., don=0., ac=1., boy_ibik=3.45, ayna=False):
     """önden baş. x,y: kafanın ortası; en: boynun yarı genişliği"""
     sc = en/88.; r = aci+(EGIK if not ayna else -EGIK); s = -1 if ayna else 1; c, n = math.cos(aci), math.sin(aci); yer = lambda dx, dy: (x+(dx*c-dy*n)*en, y+(dx*n+dy*c)*en); k = dict(ton=ton, a=a, bul=bul); sx = 1-.14*abs(don)
     for q, w in ((-1, .06), (1, 0.)):

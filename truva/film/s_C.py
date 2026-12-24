@@ -227,10 +227,11 @@ def kam_dev(t):
     v = kis((t-(A('C05')-.16))/.22)
     if v > 0: v = v**2.6; y_ += 420*v; x += 160*v
     a, b = el(t, 2.0, 61); s = O.sars(t, [(q, 5.) for q in tVUR]+[(t4+.02, 9.)]); return x+(a+s[0])/z, y_+(b+s[1])/z, z
+GOK_X = 118.                                         # yüksekte arka levha sağa kayar: levhanın sol kenarı kadraja girip aynalanıyordu (ters TENEDOS şeridi görünüyordu)
 def dev(t):
-    k = kam_dev(t); X, Y, z = k; yuk = Y < 620; K = duzey_ciz(levha('156v_z'), k, cv2.BORDER_REFLECT_101) if yuk else lev('156v_z', k); F, E = K
+    k = kam_dev(t); X, Y, z = k; yuk = Y < 620; K = duzey_ciz(levha('156v_z'), (X+GOK_X, Y, z), cv2.BORDER_REFLECT_101) if yuk else lev('156v_z', k); F, E = K
     if yuk:                                           # arkadaki bulutlar
-        for bx, by, sc, der, ay_ in ((520, 60, 1.05, .55, 0), (40, 250, .95, .62, 1), (640, 330, 1.25, .60, 0)): kb = MS.derinkam(k, der, (300, 210)); koy(K, 'sC_bulut', bx+3.5*(t-tVAR)*der, by, kb, sc, ayna=bool(ay_), golge=.25, gb=14)
+        for bx, by, sc, der, ay_ in ((520, 60, 1.05, .55, 0), (40, 250, .95, .62, 1), (652, 292, 1.32, .60, 0)): kb = MS.derinkam(k, der, (300, 210)); koy(K, 'sC_bulut', bx+3.5*(t-tVAR)*der, by, kb, sc, ayna=bool(ay_), golge=.25, gb=14)
     if Y > 900:                                       # toynakların yere düşen gölgesi
         for hx, hy, r in ((1690, 3925, 120), (1545, 3930, 120), (1945, 3815, 95), (2095, 3822, 95)):
             x, y = dv(hx+60, hy); ex, ey = (x-X)*z*S+W/2, (y-Y)*z*S+H/2; r_ = r*DEV[2]*z*S; F *= (1-.62*np.exp(-(((xx-ex)/(r_*1.5))**2+((yy-ey)/(r_*.34))**2)*1.2))[..., None]

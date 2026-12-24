@@ -53,4 +53,27 @@ def eller():
     yes = (~el) & (H_ > 34) & (H_ < 90) & (S_ > 40); bor = (~el) & ((H_ > 150) | (H_ < 8)) & (S_ > 40) & (V_ < 140); yum = lambda m_: cv2.GaussianBlur(m_.astype(f32), (0, 0), 1.6)[..., None]; L = F @ np.array([.114, .587, .299], f32)
     a = yum(yes); F = F*(1-a)+(L[..., None]*np.array((2.55, 1.62, .30), f32)+np.array((10, 5, 2), f32))*a; b = yum(bor); F = F*(1-b)+(L[..., None]*np.array((3.0, .95, .55), f32)+np.array((10, 3, 3), f32))*b
     yaz('sN_eller', np.dstack([np.clip(F, 0, 255).astype(np.uint8), im[..., 3]]), k, x0, y0, j['mil'])
-if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'karagemi', 'eller'))]
+def askerler():
+    from motor import egri
+    """N02 kapısındaki ordu: aynı yüzlü beş adam ayrı adam olur (sakal, bıyık, ten). basılı gözler silinir; canlı gözü s_N.asker_goz boyar"""
+    im = cv2.imread(f'{KLASOR}/g_askerler.png', -1); j = json.load(open(f'{KLASOR}/g_askerler.json')); k, x0, y0 = j['olcek'], j['x0'], j['y0']; F = im[..., :3].astype(f32); h, w = F.shape[:2]; r = np.random.default_rng(5); T = lambda P: (np.asarray(P, np.float64)-(x0, y0))*k
+    YUZ = [(799, 1285, (.84, .92, 1.0)), (893, 1282, (1., 1., 1.)), (992, 1240, (.76, .85, .95)), (984, 1279, (.90, .91, .93)), (1144, 1258, (.88, .95, 1.0))]; ak = ((F.min(2) > 92) & (im[..., 3] > 200)).astype(np.uint8); ak = cv2.morphologyEx(ak, cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); _, et = cv2.connectedComponents(ak); M = []
+    for x, y, ten in YUZ: q = T((x, y)).astype(int); m = (et == et[q[1], q[0]]).astype(np.uint8) if et[q[1], q[0]] else np.zeros((h, w), np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41))); M.append(m); a = cv2.GaussianBlur(m.astype(f32), (0, 0), 1.5)[..., None]; F *= 1-a+a*np.array(ten, f32); print((x, y), int(m.sum()))
+    for i, (x, y, en) in enumerate(j['goz']):      # gözler silinir (kaş kalır)
+        c = T((x, y+.1)); e = np.zeros((h, w), np.uint8); cv2.ellipse(e, (int(c[0]), int(c[1])), (int(en*.66*k), int(en*.43*k)), 0, 0, 360, 255, -1); a = cv2.GaussianBlur(e.astype(f32)/255, (0, 0), 2.2)[..., None]*M[i//2][..., None]; hal = cv2.dilate(e, np.ones((25, 25), np.uint8)) & ~e; ten = np.median(F[(hal > 0) & (M[i//2] > 0) & (F.min(2) > 110)], 0); F = F*(1-a)+ten*a
+    def sakal(i, P, zemin, tel, n=34, boy=4.2, kal=2, haric=None, yon=(.12, 1.)):
+        nonlocal F
+        m = cv2.GaussianBlur(cokgen(h, w, egri(np.array(list(P)+[P[0]], np.float64), 90), k, x0, y0), (0, 0), 1.2).astype(f32)/255
+        if haric: q = np.zeros((h, w), np.uint8); c = T(haric[:2]); cv2.ellipse(q, (int(c[0]), int(c[1])), (int(haric[2]*k), int(haric[3]*k)), 0, 0, 360, 255, -1); m *= 1-cv2.GaussianBlur(q, (0, 0), 1.5).astype(f32)/255
+        m *= cv2.GaussianBlur(cv2.dilate(M[i], np.ones((7, 7), np.uint8)).astype(f32), (0, 0), 1.); L = np.zeros((h, w), np.uint8); L2 = np.zeros((h, w), np.uint8); Q = np.array(P); a0, b0 = Q.min(0); a1, b1 = Q.max(0); cx = (a0+a1)/2
+        for q in range(n):
+            x, y = a0+(a1-a0)*(q+.5)/n+r.normal()*.25, b0-1+(b1-b0)*r.random(); d = np.array((yon[0]+(cx-x)/(a1-a0)*.7, yon[1])); d /= np.linalg.norm(d); nrm = np.array((-d[1], d[0])); u = np.linspace(0, 1, 9); C = T(np.array((x, y))+d*boy*u[:, None]+nrm*(.35*np.sin(u*5+q))[:, None]); cv2.polylines(L if q % 3 else L2, [np.round(C*16).astype(np.int32)], False, 255, kal, cv2.LINE_AA, 4)
+        m = m[..., None]; F = F*(1-m)+np.array(zemin, f32)*m
+        for q, c in ((L, tel[0]), (L2, tel[1])): a = q.astype(f32)[..., None]/255*m*.9; F = F*(1-a)+np.array(c, f32)*a
+    KOYU, KAHVE, ALT = (24, 26, 36), (34, 46, 78), (88, 150, 205)
+    sakal(0, [(808.5, 1282), (804.3, 1283.5), (801.5, 1290.3), (796.5, 1294.4), (790.5, 1294.2), (787.5, 1295.5), (794, 1300), (800.5, 1301.5), (806.5, 1294)], KAHVE, (KOYU, ALT), 40)
+    sakal(2, [(993, 1242.7), (1000, 1243.6), (1004.5, 1247.6), (999, 1246.9), (993.4, 1245.2), (988.5, 1246.6), (984.8, 1248.2), (987, 1244.2)], KOYU, (KOYU, ALT), 22, 2.6, yon=(.9, .5)); sakal(2, [(988.5, 1250.2), (996.5, 1249.7), (999, 1253), (994, 1257.5), (989.5, 1255)], KOYU, (KOYU, ALT), 14, 3.)
+    sakal(3, [(993.5, 1280), (989.3, 1281), (986.8, 1285.6), (983, 1288), (977, 1287.7), (972.8, 1285.5), (974, 1290.5), (980, 1295), (987.5, 1294.5), (992.8, 1289)], (128, 126, 128), ((44, 42, 48), (196, 200, 206)), 34, 3.6)
+    sakal(4, [(1162, 1254.5), (1157.6, 1256), (1154.6, 1263), (1149, 1265.2), (1140, 1264.6), (1132.5, 1266), (1128, 1262.5), (1128, 1271), (1136, 1278.5), (1146, 1280), (1155, 1275), (1161.5, 1266)], (22, 28, 48), ((12, 14, 22), ALT), 60, 4.6, haric=(1140.2, 1268.8, 5.4, 1.9))
+    yaz('sN_askerler', np.dstack([np.clip(F, 0, 255).astype(np.uint8), im[..., 3]]), k, x0, y0, j['mil'], goz=j['goz'])
+if __name__ == '__main__': [globals()[a]() for a in (sys.argv[1:] or ('gemi', 'yama', 'kapi', 'yen', 'bekcibas', 'karagemi', 'eller', 'askerler'))]
