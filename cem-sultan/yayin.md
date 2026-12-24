@@ -50,10 +50,10 @@ Anlatım: Emrullah (ElevenLabs). Müzik ve efektler bu video için kodla yazıld
 cem sultan, cem sultan kimdir, ikinci bayezid, fatih sultan mehmet, oğuz han, rodos şövalyeleri, zizim kulesi, bourganeuf, papa, mantegna, osmanlı tarihi, taht kavgası, kardeş katli, tarih belgeseli, Zaman Kuryesi
 
 ## Adımlar
-1. Studio'da **Oluştur → Video yükle**, `cem_sultan_youtube.mp4` dosyasını seç.
+1. Studio'da **Oluştur → Video yükle**, `cem_sultan_youtube.mp4` dosyasını seç (`cem_sultan_telefon.mp4` yalnız izlemek için).
 2. Başlığı ve açıklamayı yukarıdan yapıştır, kapağı yükle.
-3. **Çocuklara yönelik değil** · Kategori **Eğitim** · Dil **Türkçe**.
-4. Altyazı: **Dosya yükle → Zamanlamalı**, `cem_sultan.tr.srt`.
-5. "Otomatik bölümler" kapalı (bölümler açıklamada).
+3. Oynatma listesi: Tarihin Dönüm Noktaları. **Çocuklara yönelik değil**.
+4. Daha fazla göster: etiketleri yapıştır · dil **Türkçe** · kategori **Eğitim** · "Otomatik bölümler" kapalı (bölümler açıklamada) · "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır** (gerçekçi yapay görüntü yok; anlatıcı sesi yapay ama gerçek bir kişiyi taklit etmiyor).
+5. Altyazı: **Dosya yükle → Zamanlamalı**, `cem_sultan.tr.srt`.
 6. Bitiş ekranı: son 6 saniyede (10:47–10:53) kapı ve küçük pabuçlar var. İki öğeyi **üst köşelere** koy; ortadaki pabuçları ve altını örtme.
-7. Değiştirilmiş içerik sorusu: **Hayır** (gerçekçi yapay görüntü yok; anlatıcı sesi yapay ama gerçek bir kişiyi taklit etmiyor).
+7. Görünürlük: planla, gün ve saat senin.
