@@ -11,6 +11,7 @@ ALT_I = {'I': 16.}                                       # şarkının kendisi a
 ALT_EN, VURUS_ALT = 16., 8.5                            # vuruşlar sayılınca da satır ortalaması en az 16 dB altta; tek vuruş (0,2 sn) sözün en çok 8 dB altına çıkar
 TAVAN = 5.                                               # boşlukta müzik sözden en az bu kadar altta kalır
 DEMIR_ALT, VO_LUFS, HEDEF, TEPE = 5., -15., -14., -1.5
+SOZ_KAZANC = {'A01': 4., 'E04': 6., 'N01': 2.5, 'G08': 2.5, 'F12': 1.5, 'K06': 2., 'E06': 1.5, 'L02': 1.5, 'F02': 1.5}      # ortancadan 4 dB'den çok kısık sözler (fısıltı, tek sözcük): telefonda kaybolmasın
 VZ = 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3600:t=q:w=1.2:g=1.8,acompressor=threshold=-22dB:ratio=2.6:attack=8:release=160:makeup=2,deesser=i=0.25'
 def ff(giris, af, cik=None, kanal=2):
     """float32 dizi -> ffmpeg süzgeci -> dizi (ya da dosya)"""
@@ -43,6 +44,7 @@ def main():
     t0 = time.time()
     if 'yalniz' not in sys.argv: subprocess.run([sys.executable, f'{KOK}/muzik.py'], check=True)
     vo = ff(oku(f'{VERI}/vo.wav').astype(f32), VZ, kanal=1); ca, ef_, dm = [oku(f'{M.CIK}/muzik_{q}.wav', SR, 2).astype(f32) for q in ('calgi', 'efekt', 'demir')]; n = len(ca); vo = np.pad(vo, (0, max(0, n-len(vo))))[:n]; ef_ = ef_-dm; ya = ca+ef_
+    for k, g_ in SOZ_KAZANC.items(): c = M.Z.C[k]; tn = np.arange(len(vo))/SR; vo = vo*(10**(g_*np.interp(tn, [M.Z.video(c['s'])-.12, M.Z.video(c['s'])-.04, M.Z.video(c['e'])+.05, M.Z.video(c['e'])+.25], [0, 1, 1, 0])/20)).astype(f32)
     # anlatım: yalnız konuşulan yerlerin gürlüğü VO_LUFS
     pv = guc(vo); sv = pv > pv.max()*10**-4.2; satir = [(k, M.Z.video(c['s']), M.Z.video(c['e'])) for k, c in M.Z.C.items()]+[(k, M.Z.video(q['s']), M.Z.video(q['e'])) for k, q in M.Z.Z['TEKRAR'].items()]; satir.sort(key=lambda q: q[1]); tt = np.arange(len(pv))*ADIM+ADIM/2
     ses_ = [k for k, a, b in satir if L_(pv[(tt > a) & (tt < b)].mean()) > -45]; tam = len(ses_)/len(satir); q = np.zeros(len(tt), bool)
