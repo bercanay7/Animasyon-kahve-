@@ -8,7 +8,7 @@
 - **Kapakta iki aşama:** karanlıkta gözler telefonda hızlı okundu ama "çizgi film" bulundu; kalabalık yüzler iyi anlattı ama okunmadı. Kazanan ikisinin birleşimi: karanlık delikte tek büyük yüz ve tek hareket (parmak dudakta), 4-0.
 
 ## Pahalıya öğrenilen
-- **On ekip aynı anda kullanım sınırını bir saatte doldurdu** (iki kez). İş kaybolmadı, ama gece yarısı durdu. Bir dahaki sefere en çok dört beş ekip birden; uzun geceye girerken önce bitmeye en yakın sahneler.
+- **On ekip aynı anda kullanım sınırını bir saatte doldurdu** (üç kez; üçüncüsünde bu satırı okumadan on iki ekip açtım ve üç saat kimse fark etmeden durdu). Bir dahaki sefere en çok dört beş ekip birden, önce bitmeye en yakın sahneler; uzun işte sınırın açılacağı saate kendini uyandıracak bir hatırlatma kurulur (`send_later`).
 - **Kukla bükmesi mozaik yapıyordu:** `cv2.warpAffine` ara değeri 1/32 hücre adımıyla okur; kaba ızgara büyüyünce 6 piksellik kareler çıktı. Çözüm `motor.incelt`.
 - **Hızlı dalışta basamak:** 6 örnekli yakınlaşma bulanıklığı kenarları çoğaltıyordu; 5x5 iki geçişle düzeldi.
 - **Atın içi iki kez yapıldı:** ilk hali "plastik, mobil oyun" okundu. Fark parlaklıkta: geniş yumuşak parlama ucuz, tuğla tuğla altın ve tarama çizgisi mine gibi durur.
@@ -18,6 +18,15 @@
 - **Kamera yakınlaştıkça bölünme sayısı değişen gövde titrer** (yılan): dilim sayısı ekrandaki boydan değil yolun boyundan hesaplanır. Dar kıvrımda (yarıçap gövde yarısından küçükse) doku katlanır, kıvrım açılır.
 - **540p'de temiz görünen kare 1080p'de yama gösterebilir:** fısıltı planında figürler 8 kat büyüyünce tamamlanmış yerlerin dikişleri kare kare çıktı. Son çizimden önce her sahneden 1:1 kesit bakılır.
 - **Düz kutu bulanıklığı parlak noktaları tireye çevirir;** hareket çekirdeği yumuşak pencere olunca hızlı kareler fotoğraf gibi durdu.
+
+- **Bir hile fark edilmeye bağlıysa sessizde ve telefonda denenir.** Videonun "donması" filmin sürprizini taşıyordu; beş gözden üçü fark etmedi, çünkü donmadan önce zaten her şey durgundu ve 0,9 saniye sürüyordu. Donma sözcüğün ortasına, yarım kalmış bir hareketin üstüne ve 1,4-1,7 saniyeye taşındı.
+- **Savrulma dili bir süre sonra çamur olur.** Filmin %14'ü okunmayan kareydi, ortalama üç saniyede bir. Tek tek planlarla uğraşmak yerine motor düzeltildi: hızlı geçiş en çok beş kare, uzak atlama düz kesme (`motor.yol`), ölçer `araclar/denetim/camur.py`.
+- **İmza ses sentezle olmadı.** Kiplerden yapılan "metal" ne denenirse denensin gitar teli ya da davul duyuldu. Gerçek kayıtla (CC0 metal vuruşu, yavaşlatılmış, altında gerçek tahta gövde) ilk saatte çözüldü. Yargıç olarak yerel etiketleyici (AST ve CLAP) işe yaradı; küçük dil modeli iki sesten hep son dinlediğini seçiyordu.
+- **Kısık söz telefonda kaybolur:** "Duydun mu?" ve "Sonu şu." çok alçaktı; satır başına kazanç (`miks.SOZ_KAZANC`) eklendi.
+
+## Kör eleştiri nasıl işe yaradı
+- Filmi yapmamış beş göz 540p sessiz taslağa ayrı görevlerle baktı (görüntü yönetmeni, sıradan izleyici, telefon, hareket ve süreklilik, simge). Birbirini tutan bulgular karede doğrulandı, sahnelere bölünüp sahne ekiplerine "ne görmek istiyoruz" cümlesiyle verildi. Dördünün birden beğendiği yerler "dokunma" listesine girdi.
+- En iyi fikirlerin çoğu bu turda çıktı: resmin kaynağı olan 1502 sayfası (159r) araştırma klasöründe duruyordu, kimse onu sahne olarak görmemişti. **Kaynağın kendisi çoğu zaman en iyi sahnedir;** varlık toplarken sayfanın yazısına da bakılır.
 
 ## Yeniden üretim
 - Motor ve sahneler depoda (`film/`). Levha piramitleri ve kesikler depoda değil (toplam 9 GB); üretim komutları her `*_mine.py`, `*_yap.py` dosyasının başında. Kaynak görseller `VARLIKLAR.md`'de.
