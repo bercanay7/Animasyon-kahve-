@@ -95,6 +95,9 @@ def kare(t, don=None):
     if not dolu:
         b = O.gec(t, [(T0, at_goz.SAG), (tSen-.04, at_goz.BIZ)], .16, 0, .05); kp = max(O.zarf(t, tM8+.05, .12, .10, .2)*0. if t > tM7 else 0., O.zarf(t, tSen-.22, .07, .02, .10)*.85)
         at(K, k, bakis=b, kirp=kp, ac=kapak_ac(t), gozler=0., t=t); mizrak(K, k)
+        for i in range(4):                             # "dört kez duydu": karından dört ses halkası gelir, atın yüzünden geçer
+            t0 = A('M01@demir')+.10+i*.34
+            if t0 < t < t0+1.1: O.halka(K, k, 1990, 3050, t, t0, hiz=1500, en=46, bukme=6, altin=2.2, omur=1.1, sik=1)
         if t > A('M05'): a = A('M05@kapatmadın'); delik_goz(K, k, [(1926, 3092, 35, .13, 40), (1944, 3036, 25, .10, 29)], bakis=(-.06, .08), kirp=[O.kirpma(t, i, 2.6) for i in range(2)], a=[float(sg(t, a+.10+i*.3, a+.34+i*.3)*(1-sg(t, tN-.42+i*.12, tN-.28+i*.12))) for i in range(2)], ac=kapak_ac(t))
     if x > 1850:
         for i in range(4): kakma(K, k, i, t); centik(K, k, i)

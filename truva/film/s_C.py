@@ -321,8 +321,11 @@ def yarik(t):
     if z > 5:
         q = z*S; L_ = F.max(2); m = np.clip((.050-L_)/.030, 0, 1)*(np.abs((xx-W/2)/q+X-1900) < 34); m = cv2.GaussianBlur(cv2.erode(m, np.ones((3, 3), np.uint8)), (0, 0), max(.7, .09*q))
         g = float(sg(t, tACI+.12, tACI+.62)); kp = kf(t, [(tACI+.30, .55), (tACI+.52, .0), (tGOR+.10, .0), (tGOR+.24, .0), (tKPN-.16, .12), (tKPN+.02, 1.)]); gr = 1-.75*float(sg(t, tKPN+.04, tKPN+.40)); bx, by = O.gec(t, [(tACI, (.75, -.35)), (tACI+.62, (-.8, -.1)), (tGOR, (-.04, .04))], .09, 0, 0); q = z*S; ex, ey = (GOZ_[0]-X)*q+W/2, (GOZ_[1]-Y)*q+H/2; en = 34*q
-        if g > 0:
-            dx, dy = (xx-ex)/en, (yy-ey)/en; te = np.clip(1.05-np.sqrt((dx*.9)**2+(dy*.62)**2)*.62, 0, 1)**1.3*(.62+.30*np.clip(-dx*1.2+.25, -1, 1)); te = te*(1-.55*np.exp(-((dx/.62)**2+((dy+.02)/.34)**2)*1.1))*(1-.35*np.clip(dx*2-.4, 0, 1)); ten = te[..., None]*np.array((.66, .72, .80), f32); o = np.zeros((H, W, 4), f32); boya_goz(o, ex, ey, en, .10, bx, by, kp, 1.0, .25, -1); w = o[..., 3:]; yz = ten*(1-w)+o[..., :3]*np.array((.90, .95, 1.), f32)*.92; mm = (m*g*gr)[..., None]; F[:] = F*(1-mm)+yz*mm; E[..., 0] *= 1-m
+        if g > 0:                                    # dokulu dev göz (kralın yakın planındaki boya takımı): derinin tanesi, kapak kalınlığı, ıslak bebek; delikten gelen ışık yalnız ortasına düşer
+            from s_G_goz import _gozlu, PRIAMOS as PG
+            G_ = PG['yakin']; P_ = np.array(G_['ust']+G_['alt']); c0 = (P_.min(0)+P_.max(0))/2; sc = 35./np.ptp(P_[:, 0]); p = _gozlu(16, round(float(bx), 2), round(float(by), 2), round(float(np.clip(kp, 0, 1)), 2), 0., 1.); mx, my = p.mil
+            mm = m*g*gr; koy(K, p, GOZ_[0]+(mx-c0[0])*sc, GOZ_[1]+(my-c0[1])*sc, k, sc=sc, maske=mm.astype(f32), ton=(.70, .76, .83)); dy = (yy-ey)/en; dx = (xx-ex)/en
+            kar = 1-(.72*np.clip(np.abs(dy)*1.25-.30, 0, 1)+.22*np.clip(dx*2.2+.3, 0, 1))*mm; F *= kar[..., None]; E[..., 0] *= 1-m
     lx = kf(t, [(t6, .5), (tACI, -.5), (tKAC, -.4), (T1, -.3)]); isikla(K, t, lx, -.5, guc=.95 if t > tKAC else .8, altin=1., cam=.6); u = float(sg(z, 5, 9)); F = K[0]; F *= 1-.30*u*np.clip(np.hypot(uu*.9, vv*.7)-.25, 0, 1)[..., None]; F = odak(F, (GOZ_[0]-X)*z/960, (GOZ_[1]-Y)*z/540, .42, 6.5, u) if u > 0 else F; F = parla(F, .88, 14, .28); return yolbul(F, kam_yarik, t, 30, .5)
 def kare(t, don=None):
     if t < tDAL: F = dalis(t)
