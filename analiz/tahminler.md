@@ -304,3 +304,10 @@ Aynı film, aynı ses, aynı üslup; değişen yalnız açılış yöntemi ve ko
 | KB6 | **Gözleri kim oydu** (iki baskı): %56. Kanca sert, ama ardından gelen 1812 sayfası Almanca yazı: 3–9. saniye arasında düşüş. | izlemeye devam eden; 3–9. sn eğrisi | |
 | KB6v2 | **Gözleri kim oydu, yeni kurgu** (23 Aralık, yayından önce; KB6 eski sürüm içindi ve yayımlanmadı): %58. Almanca sayfa tek başına 4,3 saniyeye indi, anlatılan iş ekranda oluyor; 3–9. saniyede KB6'nın beklediği düşüş görülmez. | izlemeye devam eden; 3–9. sn eğrisi | |
 
+## Truva Atı (yazıldı 24 Aralık 2026, yayından önce; ayrıntı `analiz/2026-12-24-truva-kanca-tahmini.md`)
+Başlık "Truva Atı'ndan Ses Geldi. Neden Durmadılar?", kapak "DÖRT KEZ DUYDULAR", 8:52. Kullanıcı 0:23–0:27'deki Vergilius cümlesini kesmeyi görüştü, "böyle kalsın bakalım" dedi. Ölçüm 7. gün.
+| # | Tahmin | Nasıl sınanır | Tutmazsa |
+|---|---|---|---|
+| TR1 | 0:30'da kalan **%64** (aralık 57–71; ≥ %65 olasılığı ~%40, ≥ %70 ~%17). Kanal ortancası %63 | `kanal/VIDEO_OLCUM_TAKIBI.md`, 7. gün | 57'nin altı: açılışın kendisi; 71'in üstü: tanık anlatıcı ve sesle açılış bir daha denenir |
+| TR2 | 0:23 → 0:34 kaybı **7 puan** (5–10). Truva'da burası Vergilius, Latince sayfa ve üç isim. Eski 11 videoda aynı aralık 3,4–10,8, ortanca 5,6; en kötüsü Ran (film adı, yıl ve Shakespeare üst üste) | eğri, `elde_tutma.py` | ≥ 8: yedi kör denetmen haklıydı, üst üste etiket kancanın hemen ardına konmaz · ≤ 5,6: itiraz haksızdı, boş üçüncü isim merakı taşımış · arası: hüküm yok |
+| TR3 | 7 günde **240** görüntüleme (150–430), 450'yi geçme olasılığı ~%10; 48. saatte ~150 (100–250). TO %2 (1–3), ortalama izleme 3:25 (3:00–4:00). *Aynı akşam, yayından önce düzeltildi: ilk yazılan 250–300 (150–450) idi, `kanal/VIDEO_OLCUM_TAKIBI.md` okununca indi* | arşivin 48. saat ve 7. gün satırı | 5 Kasım'dan beri 14 uzun videonun hepsi 188–465 aldı; üstü ana sayfa dalgası, altı 22 Aralık'ta başlayan düşük dağıtım |

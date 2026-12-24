@@ -130,3 +130,26 @@ CLAUDE.md "Hassasiyet ve hukuk" bölümünden taşındı (27 Kasım 2026). Her v
 Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe çevrilmiş metinde aranır. Yeni yakalanan tuzak buraya eklenir.
 - `\bdönme\b` — argo hakaret olarak okunur; "SAKIN DÖNME!" yerine "ARKANA BAKMA!" (Orfeus kapağı, `kanal/KAPAK_DERSLERI.md`)
 - `şeytan ağladı` — vaaz gibi okunur (`kanal/HUKUK.md`)
+- (Truva, 24 Aralık; filmi yapmamış simge gözü, hepsi karede doğrulandı ve düzeltildi) Hareket ve kadraj birleşince çıkan okumalar:
+  - **İki el birden yüzün iki yanında, avuçlar dışa:** ezan, tekbir ya da "ce-ee". Kulağını tıkayan çocuk da böyle okunur; korku gözle ve tek elle verilir.
+  - **Diz çöken esirin önünde ayakta duran kişi:** esirin yüzü öbürünün beline gelir, alay cinsel okunur. Esirin yüzünün önü boş kalır; dürten parmak ağza değil alna uzanır.
+  - **Koyu duvar önünde koyu giysili arka sıra:** yalnız solgun yüzler kalır, duvara dizilmiş kesik baş okunur. Omuzlar duvardan bir ton açık olur ya da sıra kalkar.
+  - **Üst kenardan sarkan bacaklar (arka sıranın yakın planda kalan yarısı):** tepeden asılmış bedenler. Baş kadraja girmiyorsa figür çizilmez.
+  - **Sağrının yakın planı:** hayvanın başı kadrajda yoksa insan kalçası okunur. Vuruş, atın yüzüyle aynı kadrajda gösterilir.
+  - **Yüzle burun buruna gelen gölge:** öpüşme. Gölgede burun ve dudak çizgisi olmaz (kapalı miğfer), gölge yüzden büyük olur.
+  - **Kızıl kahverengi, kabartmalı kıvrım kıvrım duman ya da bulut:** çiğ et, beyin. Duman kurşuni ve kenarı yumuşak, bulut ince ve yatay çizilir.
+  - **Çocuğa soldan uzanan iri, kıvrık parmaklı el:** kaçırma. El küçük, açık avuçlu ve uzakta kalır.
+  - **Sunağın yanında sırtı dönük, elleri görünmeyen adam:** işeyen adam. Eller arkada kenetli ve görünür olur.
+  - **Yanan şehirde alemli altın kubbe ve ince kuleler:** yanan ibadethane. Yerine mazgallı düz kule.
+- (Truva, 24 Aralık akşamı; ikinci simge gözü, hepsi karede doğrulandı ve düzeltildi)
+  - **Hayvanın arkasında, kuyruğa yakın yuvarlak kara delik:** makat okunur, altına yazı gelirse espriye döner. Gözetleme deliği iki tahta arasında yatay bir aralık olur, içinde göz görünür, yazı kuyruktan uzağa alınır.
+  - **Çocuğun kalçasından çıkan ya da bacak arasından sarkan ip, örgü, kuşak:** uygunsuz okunur. İp göğüsten geçer, arkada sürer; sarkan parça silinir.
+  - **Kolları başının üstünde, elinde sap olan ya da zincire tutunan adam:** asılmış beden. Dirsek kırılır, ağırlık bir bacağa verilir, aletin başı ayrı görünür.
+  - **Süslü çerçeveli dikdörtgenin yanması:** yanan kitap. Yanan şey kulesiyle, penceresiyle tanınır ve parçalanarak düşer.
+  - **Beyaz atın başının arkasında kemer ya da alev:** hale, Burak. Kemer yanda durur, alev yalnız ayaktan yükselir.
+  - **Yarım küre başlık ile yanaktan inen sarmal bukle:** takke karikatürü. Başlık yana yatık bere olur, saç kısa ve dalgalı.
+  - **Tepenin arkasında tek yatay serenli çıplak direkler:** haçlar. Yelken yarı açık ve dolu, direklerin boyu farklı çizilir.
+  - **Üçgen açıklığın tepesinde tek göz:** gizli örgüt işareti. Göz çift olur ve aşağıda durur.
+  - **Uzun cüppeli, sakallı baba + uzanan kol + çocuklar + ayak dibinde kıvırcık tüylü hayvan:** kurban kıssası. Hayvan kalkar, kol çocukların üstüne değil karşıya uzanır.
+  - **Yüzü keskin kenarla bölen gölge:** savaş boyası ya da maske; ne olduğu iki saniyede okunmayan gölge konmaz.
+  - **Gövdenin önünde ayrı renkte, parmak parmak ayrılan kumaş öbeği:** kopuk el. Giysinin rengine boyanır.

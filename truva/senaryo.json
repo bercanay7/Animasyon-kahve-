@@ -1,0 +1,646 @@
+[
+ {
+  "id": "A01",
+  "kim": "A",
+  "metin": "Duydun mu?",
+  "alt": "Duydun mu?",
+  "tts": "Duydun mu?"
+ },
+ {
+  "id": "A02",
+  "kim": "A",
+  "metin": "Onlar da duydu. Sonra yeniden çektiler.",
+  "alt": "Onlar da duydu. Sonra yeniden çektiler.",
+  "tts": "Onlar da duydu. Sonra yeniden çektiler."
+ },
+ {
+  "id": "A03",
+  "kim": "A",
+  "metin": "Dört kez durdu o at. Dördünde de içinden demir sesi geldi, dördünde de çektiler.",
+  "alt": "Dört kez durdu o at. Dördünde de içinden demir sesi geldi, dördünde de çektiler.",
+  "tts": "Dört kez durdu o at. Dördünde de içinden demir sesi geldi, dördünde de çektiler."
+ },
+ {
+  "id": "A04",
+  "kim": "A",
+  "metin": "Truvalılar aptal mıydı?",
+  "alt": "Truvalılar aptal mıydı?",
+  "tts": "Truvalılar aptal mıydı?"
+ },
+ {
+  "id": "A05",
+  "kim": "A",
+  "metin": "Değillerdi. Biliyorum, oradaydım.",
+  "alt": "Değillerdi. Biliyorum, oradaydım.",
+  "tts": "Değillerdi. Biliyorum, oradaydım."
+ },
+ {
+  "id": "B01",
+  "kim": "A",
+  "metin": "Ne olduysa anlatacağım.",
+  "alt": "Ne olduysa anlatacağım.",
+  "tts": "Ne olduysa anlatacağım."
+ },
+ {
+  "id": "B02",
+  "kim": "A",
+  "metin": "O günü Vergilius yazdı, bir usta da resmini yaptı. Üstünde üç isim var.",
+  "alt": "O günü Vergilius yazdı, bir usta da resmini yaptı. Üstünde üç isim var.",
+  "tts": "O günü Vergilius yazdı, bir usta da resmini yaptı. Üstünde üç isim var."
+ },
+ {
+  "id": "B03",
+  "kim": "A",
+  "metin": "Biri şehrin, Truva. Biri yaşlı kralın, Priamos.",
+  "alt": "Biri şehrin, Truva. Biri yaşlı kralın, Priamos.",
+  "tts": "Biri şehrin, Truva. Biri yaşlı kralın, Priyamos."
+ },
+ {
+  "id": "C01",
+  "kim": "A",
+  "metin": "Yunanlar şehri on yıl kuşattı. Bir sabah Truva uyandı ki denizde tek gemi yok.",
+  "alt": "Yunanlar şehri on yıl kuşattı. Bir sabah Truva uyandı ki denizde tek gemi yok.",
+  "tts": "Yunanlar şehri on yıl kuşattı. Bir sabah Truva uyandı ki denizde tek gemi yok."
+ },
+ {
+  "id": "C02",
+  "kim": "A",
+  "metin": "Kapıları açtılar. Çoluk çocuk, bütün şehir kumsala döküldü.",
+  "alt": "Kapıları açtılar. Çoluk çocuk, bütün şehir kumsala döküldü.",
+  "tts": "Kapıları açtılar. Çoluk çocuk, bütün şehir kumsala döküldü."
+ },
+ {
+  "id": "C03",
+  "kim": "A",
+  "metin": "Düşmanın boş kampını geziyor, birbirlerine gösteriyorlardı: Aşil'in çadırı şuradaydı, gemiler burada dururdu.",
+  "alt": "Düşmanın boş kampını geziyor, birbirlerine gösteriyorlardı: Aşil'in çadırı şuradaydı, gemiler burada dururdu.",
+  "tts": "Düşmanın boş kampını geziyor, birbirlerine gösteriyorlardı: Aşil'in çadırı şuradaydı, gemiler burada dururdu."
+ },
+ {
+  "id": "C04",
+  "kim": "A",
+  "metin": "Kumsalda bir at duruyordu. Tahtadan, dağ gibi.",
+  "alt": "Kumsalda bir at duruyordu. Tahtadan, dağ gibi.",
+  "tts": "Kumsalda bir at duruyordu. Tahtadan, dağ gibi."
+ },
+ {
+  "id": "C05",
+  "kim": "A",
+  "metin": "Biri, içeri alalım, dedi. Bir başkası karşı çıktı. Denize atalım, dedi, ya da yakalım. Hiç olmazsa karnını delip içine bakalım.",
+  "alt": "Biri, içeri alalım, dedi. Bir başkası karşı çıktı. Denize atalım, dedi, ya da yakalım. Hiç olmazsa karnını delip içine bakalım.",
+  "tts": "Biri, içeri alalım, dedi. Bir başkası karşı çıktı. Denize atalım, dedi, ya da yakalım. Hiç olmazsa karnını delip içine bakalım."
+ },
+ {
+  "id": "C06",
+  "kim": "A",
+  "metin": "Yani içine bakmak daha en başta akıllarına geldi.",
+  "alt": "Yani içine bakmak daha en başta akıllarına geldi.",
+  "tts": "Yani içine bakmak daha en başta akıllarına geldi."
+ },
+ {
+  "id": "D01",
+  "kim": "A",
+  "metin": "Derken kaleden bir adam koşa koşa indi, rahip Laokoon.",
+  "alt": "Derken kaleden bir adam koşa koşa indi, rahip Laokoon.",
+  "tts": "Derken kaleden bir adam koşa koşa indi, rahip Laokon."
+ },
+ {
+  "id": "D02",
+  "kim": "L",
+  "metin": "Delirdiniz mi siz? Gittiler mi sandınız?",
+  "alt": "Delirdiniz mi siz? Gittiler mi sandınız?",
+  "tts": "Delirdiniz mi siz? Gittiler mi sandınız?"
+ },
+ {
+  "id": "D03",
+  "kim": "L",
+  "metin": "Bunun içinde ya adam var ya başka bir hile!",
+  "alt": "Bunun içinde ya adam var ya başka bir hile!",
+  "tts": "Bunun içinde ya adam var ya başka bir hile!"
+ },
+ {
+  "id": "D04",
+  "kim": "L",
+  "metin": "Ben düşmandan korkarım, hediye getirse bile.",
+  "alt": "Ben düşmandan korkarım, hediye getirse bile.",
+  "tts": "Ben düşmandan korkarım, hediye getirse bile."
+ },
+ {
+  "id": "D05",
+  "kim": "A",
+  "metin": "Mızrağını kaldırıp atın karnına fırlattı.",
+  "alt": "Mızrağını kaldırıp atın karnına fırlattı.",
+  "tts": "Mızrağını kaldırıp atın karnına fırlattı."
+ },
+ {
+  "id": "D06",
+  "kim": "A",
+  "metin": "At inledi.",
+  "alt": "At inledi.",
+  "tts": "At inledi."
+ },
+ {
+  "id": "D07",
+  "kim": "A",
+  "metin": "Herkes duydu. O an biri daha vursaydı, Truva bugün ayaktaydı.",
+  "alt": "Herkes duydu. O an biri daha vursaydı, Truva bugün ayaktaydı.",
+  "tts": "Herkes duydu. O an biri daha vursaydı, Truva bugün ayaktaydı."
+ },
+ {
+  "id": "D08",
+  "kim": "A",
+  "metin": "Tam o sırada bir bağırış koptu.",
+  "alt": "Tam o sırada bir bağırış koptu.",
+  "tts": "Tam o sırada bir bağırış koptu."
+ },
+ {
+  "id": "E01",
+  "kim": "A",
+  "metin": "Çobanlar genç bir adam yakalamıştı. Elleri bağlı, üstü başı çamur içinde.",
+  "alt": "Çobanlar genç bir adam yakalamıştı. Elleri bağlı, üstü başı çamur içinde.",
+  "tts": "Çobanlar genç bir adam yakalamıştı. Elleri bağlı, üstü başı çamur içinde."
+ },
+ {
+  "id": "E02",
+  "kim": "A",
+  "metin": "Herkes başına üşüştü, alay etmek için birbiriyle yarışıyordu.",
+  "alt": "Herkes başına üşüştü, alay etmek için birbiriyle yarışıyordu.",
+  "tts": "Herkes başına üşüştü, alay etmek için birbiriyle yarışıyordu."
+ },
+ {
+  "id": "E03",
+  "kim": "A",
+  "metin": "Adam başını kaldırdı. Beni artık ne toprak kabul eder ne deniz, dedi.",
+  "alt": "Adam başını kaldırdı. Beni artık ne toprak kabul eder ne deniz, dedi.",
+  "tts": "Adam başını kaldırdı. Beni artık ne toprak kabul eder ne deniz, dedi."
+ },
+ {
+  "id": "E04",
+  "kim": "A",
+  "metin": "Sustular.",
+  "alt": "Sustular.",
+  "tts": "Sustular."
+ },
+ {
+  "id": "E05",
+  "kim": "A",
+  "metin": "Adını söyledi. Düşmanınızım, dedi, bunu saklamam. Ne olduysa anlatacağım. Başıma ne gelirse gelsin, yalan söylemem.",
+  "alt": "Adını söyledi. Düşmanınızım, dedi, bunu saklamam. Ne olduysa anlatacağım. Başıma ne gelirse gelsin, yalan söylemem.",
+  "tts": "Adını söyledi. Düşmanınızım, dedi, bunu saklamam. Ne olduysa anlatacağım. Başıma ne gelirse gelsin, yalan söylemem."
+ },
+ {
+  "id": "E06",
+  "kim": "A",
+  "metin": "Artık kimse ata bakmıyordu.",
+  "alt": "Artık kimse ata bakmıyordu.",
+  "tts": "Artık kimse ata bakmıyordu."
+ },
+ {
+  "id": "F01",
+  "kim": "A",
+  "metin": "Odysseus'u bilirsiniz, dedi, kurnazların en kurnazı. Beni hiç sevmedi. Sonunda kâhini de yanına çekti, ve…",
+  "alt": "Odysseus'u bilirsiniz, dedi, kurnazların en kurnazı. Beni hiç sevmedi. Sonunda kâhini de yanına çekti, ve…",
+  "tts": "Odisseus'u bilirsiniz, dedi, kurnazların en kurnazı. Beni hiç sevmedi. Sonunda kâhini de yanına çekti, ve…"
+ },
+ {
+  "id": "F02",
+  "kim": "A",
+  "metin": "Boş verin. Öldürün gitsin, onun istediği de bu zaten.",
+  "alt": "Boş verin. Öldürün gitsin, onun istediği de bu zaten.",
+  "tts": "Boş verin. Öldürün gitsin, onun istediği de bu zaten."
+ },
+ {
+  "id": "F03",
+  "kim": "A",
+  "metin": "Bu kez Truvalılar ısrar etti, anlat dediler.",
+  "alt": "Bu kez Truvalılar ısrar etti, anlat dediler.",
+  "tts": "Bu kez Truvalılar ısrar etti, anlat dediler."
+ },
+ {
+  "id": "F04",
+  "kim": "A",
+  "metin": "Eve dönmek istiyorduk. Ne zaman yelken açsak deniz üstümüze kalkıyordu.",
+  "alt": "Eve dönmek istiyorduk. Ne zaman yelken açsak deniz üstümüze kalkıyordu.",
+  "tts": "Eve dönmek istiyorduk. Ne zaman yelken açsak deniz üstümüze kalkıyordu."
+ },
+ {
+  "id": "F05",
+  "kim": "A",
+  "metin": "Sonunda Apollon'a sorduk. Gelirken rüzgâr için bir kız kurban etmiştik, dönüş için de içimizden bir can istedi.",
+  "alt": "Sonunda Apollon'a sorduk. Gelirken rüzgâr için bir kız kurban etmiştik, dönüş için de içimizden bir can istedi.",
+  "tts": "Sonunda Apollon'a sorduk. Gelirken rüzgâr için bir kız kurban etmiştik, dönüş için de içimizden bir can istedi."
+ },
+ {
+  "id": "F06",
+  "kim": "A",
+  "metin": "Kimin canı, dedik. Odysseus kâhini ortaya sürükledi. Kâhin on gün ağzını açmadı. Sonra bir isim söyledi.",
+  "alt": "Kimin canı, dedik. Odysseus kâhini ortaya sürükledi. Kâhin on gün ağzını açmadı. Sonra bir isim söyledi.",
+  "tts": "Kimin canı, dedik. Odisseus kâhini ortaya sürükledi. Kâhin on gün ağzını açmadı. Sonra bir isim söyledi."
+ },
+ {
+  "id": "F07",
+  "kim": "A",
+  "metin": "Herkes rahat bir nefes aldı. Benim adımdı.",
+  "alt": "Herkes rahat bir nefes aldı. Benim adımdı.",
+  "tts": "Herkes rahat bir nefes aldı. Benim adımdı."
+ },
+ {
+  "id": "F08",
+  "kim": "A",
+  "metin": "Sunağa götürecekleri gün iplerimi koparıp kaçtım. Bütün gece bataklıkta, sazların arasında yattım, bensiz yelken açmalarını bekledim.",
+  "alt": "Sunağa götürecekleri gün iplerimi koparıp kaçtım. Bütün gece bataklıkta, sazların arasında yattım, bensiz yelken açmalarını bekledim.",
+  "tts": "Sunağa götürecekleri gün iplerimi koparıp kaçtım. Bütün gece bataklıkta, sazların arasında yattım, bensiz yelken açmalarını bekledim."
+ },
+ {
+  "id": "F09",
+  "kim": "A",
+  "metin": "Artık ne evim var ne dönecek yolum. Çocuklarımı, yaşlı babamı bir daha göremeyeceğim.",
+  "alt": "Artık ne evim var ne dönecek yolum. Çocuklarımı, yaşlı babamı bir daha göremeyeceğim.",
+  "tts": "Artık ne evim var ne dönecek yolum. Çocuklarımı, yaşlı babamı bir daha göremeyeceğim."
+ },
+ {
+  "id": "F10",
+  "kim": "A",
+  "metin": "Ağladı.",
+  "alt": "Ağladı.",
+  "tts": "Ağladı."
+ },
+ {
+  "id": "F11",
+  "kim": "A",
+  "metin": "Biraz önce alay edenler şimdi ona acıyordu. Kral ellerini çözdürdü.",
+  "alt": "Biraz önce alay edenler şimdi ona acıyordu. Kral ellerini çözdürdü.",
+  "tts": "Biraz önce alay edenler şimdi ona acıyordu. Kral ellerini çözdürdü."
+ },
+ {
+  "id": "F12",
+  "kim": "P",
+  "metin": "Kim olursan ol, onları unut. Artık bizdensin.",
+  "alt": "Kim olursan ol, onları unut. Artık bizdensin.",
+  "tts": "Kim olursan ol, onları unut. Artık bizdensin."
+ },
+ {
+  "id": "F13",
+  "kim": "A",
+  "metin": "Ağlayan bir adamın ellerini kim çözmez?",
+  "alt": "Ağlayan bir adamın ellerini kim çözmez?",
+  "tts": "Ağlayan bir adamın ellerini kim çözmez?"
+ },
+ {
+  "id": "G01",
+  "kim": "A",
+  "metin": "Sonra kral sordu.",
+  "alt": "Sonra kral sordu.",
+  "tts": "Sonra kral sordu."
+ },
+ {
+  "id": "G02",
+  "kim": "P",
+  "metin": "Bu koca atı niye diktiler? Adak mı bu, savaş makinesi mi?",
+  "alt": "Bu koca atı niye diktiler? Adak mı bu, savaş makinesi mi?",
+  "tts": "Bu koca atı niye diktiler? Adak mı bu, savaş makinesi mi?"
+ },
+ {
+  "id": "G03",
+  "kim": "A",
+  "metin": "Soru doğruydu. Yanlış adama sordu.",
+  "alt": "Soru doğruydu. Yanlış adama sordu.",
+  "tts": "Soru doğruydu. Yanlış adama sordu."
+ },
+ {
+  "id": "G04",
+  "kim": "A",
+  "metin": "Genç adam çözülen ellerini göğe kaldırdı. Neyi saklıyorlarsa ortaya çıkaracağım, diye yemin etti.",
+  "alt": "Genç adam çözülen ellerini göğe kaldırdı. Neyi saklıyorlarsa ortaya çıkaracağım, diye yemin etti.",
+  "tts": "Genç adam çözülen ellerini göğe kaldırdı. Neyi saklıyorlarsa ortaya çıkaracağım, diye yemin etti."
+ },
+ {
+  "id": "G05",
+  "kim": "A",
+  "metin": "Gittiler ama geri gelecekler, dedi, hem de hiç beklemediğiniz anda.",
+  "alt": "Gittiler ama geri gelecekler, dedi, hem de hiç beklemediğiniz anda.",
+  "tts": "Gittiler ama geri gelecekler, dedi, hem de hiç beklemediğiniz anda."
+ },
+ {
+  "id": "G06",
+  "kim": "A",
+  "metin": "Bu at tanrıça Athena'ya adak. Ona zarar verirseniz şehriniz yıkılır. Bilerek büyük yaptılar, kapınızdan sığmasın diye. Çünkü bu at şehre girerse savaşı siz kazanırsınız.",
+  "alt": "Bu at tanrıça Athena'ya adak. Ona zarar verirseniz şehriniz yıkılır. Bilerek büyük yaptılar, kapınızdan sığmasın diye. Çünkü bu at şehre girerse savaşı siz kazanırsınız.",
+  "tts": "Bu at tanrıça Atena'ya adak. Ona zarar verirseniz şehriniz yıkılır. Bilerek büyük yaptılar, kapınızdan sığmasın diye. Çünkü bu at şehre girerse savaşı siz kazanırsınız."
+ },
+ {
+  "id": "G07",
+  "kim": "A",
+  "metin": "Dikkat et, atı içeri alın demedi.",
+  "alt": "Dikkat et, atı içeri alın demedi.",
+  "tts": "Dikkat et, atı içeri alın, demedi."
+ },
+ {
+  "id": "G08",
+  "kim": "A",
+  "metin": "Alamazsınız, dedi.",
+  "alt": "Alamazsınız, dedi.",
+  "tts": "Alamazsınız, dedi."
+ },
+ {
+  "id": "H01",
+  "kim": "A",
+  "metin": "O sırada Laokoon kıyıda, deniz tanrısına kurban kesiyordu. İki oğlu yanındaydı.",
+  "alt": "O sırada Laokoon kıyıda, deniz tanrısına kurban kesiyordu. İki oğlu yanındaydı.",
+  "tts": "O sırada Laokon kıyıda, deniz tanrısına kurban kesiyordu. İki oğlu yanındaydı."
+ },
+ {
+  "id": "H02",
+  "kim": "A",
+  "metin": "Deniz çarşaf gibiydi. Derken karşı adanın önünde su kabardı. İki yılan geliyordu, başlarında kan kırmızısı ibikler.",
+  "alt": "Deniz çarşaf gibiydi. Derken karşı adanın önünde su kabardı. İki yılan geliyordu, başlarında kan kırmızısı ibikler.",
+  "tts": "Deniz çarşaf gibiydi. Derken karşı adanın önünde su kabardı. İki yılan geliyordu, başlarında kan kırmızısı ibikler."
+ },
+ {
+  "id": "H03",
+  "kim": "A",
+  "metin": "Önce çocuklara dolandılar. Laokoon koştu, ona da dolandılar.",
+  "alt": "Önce çocuklara dolandılar. Laokoon koştu, ona da dolandılar.",
+  "tts": "Önce çocuklara dolandılar. Laokon koştu, ona da dolandılar."
+ },
+ {
+  "id": "H04",
+  "kim": "A",
+  "metin": "Herkes kaçıştı. Sonra fısıldaşmaya başladılar. O mızrağı atmayacaktı, dediler.",
+  "alt": "Herkes kaçıştı. Sonra fısıldaşmaya başladılar. O mızrağı atmayacaktı, dediler.",
+  "tts": "Herkes kaçıştı. Sonra fısıldaşmaya başladılar. O mızrağı atmayacaktı, dediler."
+ },
+ {
+  "id": "H05",
+  "kim": "A",
+  "metin": "Onları uyaran adam ölmüştü. Kimse çıkıp da, ya haklıysa, demedi.",
+  "alt": "Onları uyaran adam ölmüştü. Kimse çıkıp da, ya haklıysa, demedi.",
+  "tts": "Onları uyaran adam ölmüştü. Kimse çıkıp da, ya haklıysa, demedi."
+ },
+ {
+  "id": "I01",
+  "kim": "A",
+  "metin": "At kapıdan sığmadı. Düşmanın on yılda açamadığı gediği kendi elleriyle açtılar.",
+  "alt": "At kapıdan sığmadı. Düşmanın on yılda açamadığı gediği kendi elleriyle açtılar.",
+  "tts": "At kapıdan sığmadı. Düşmanın on yılda açamadığı gediği kendi elleriyle açtılar."
+ },
+ {
+  "id": "I02",
+  "kim": "A",
+  "metin": "Atın ayaklarına tekerlek taktılar, boynuna ip geçirdiler. Çocuklar şarkı söylüyor, o ipe bir kez dokunabilmek için birbirini itiyordu.",
+  "alt": "Atın ayaklarına tekerlek taktılar, boynuna ip geçirdiler. Çocuklar şarkı söylüyor, o ipe bir kez dokunabilmek için birbirini itiyordu.",
+  "tts": "Atın ayaklarına tekerlek taktılar, boynuna ip geçirdiler. Çocuklar şarkı söylüyor, o ipe bir kez dokunabilmek için birbirini itiyordu."
+ },
+ {
+  "id": "I03",
+  "kim": "A",
+  "metin": "Tam eşikte at durdu.",
+  "alt": "Tam eşikte at durdu.",
+  "tts": "Tam eşikte at durdu."
+ },
+ {
+  "id": "I04",
+  "kim": "A",
+  "metin": "Şarkı kesildi.",
+  "alt": "Şarkı kesildi.",
+  "tts": "Şarkı kesildi."
+ },
+ {
+  "id": "I05",
+  "kim": "A",
+  "metin": "Çektiler, yine durdu.",
+  "alt": "Çektiler, yine durdu.",
+  "tts": "Çektiler, yine durdu."
+ },
+ {
+  "id": "I06",
+  "kim": "A",
+  "metin": "Bu kez şarkı daha çabuk başladı.",
+  "alt": "Bu kez şarkı daha çabuk başladı.",
+  "tts": "Bu kez şarkı daha çabuk başladı."
+ },
+ {
+  "id": "I07",
+  "kim": "A",
+  "metin": "Üçüncüde susan olmadı.",
+  "alt": "Üçüncüde susan olmadı.",
+  "tts": "Üçüncüde susan olmadı."
+ },
+ {
+  "id": "I08",
+  "kim": "A",
+  "metin": "Dördüncüde daha yüksek sesle söylediler.",
+  "alt": "Dördüncüde daha yüksek sesle söylediler.",
+  "tts": "Dördüncüde daha yüksek sesle söylediler."
+ },
+ {
+  "id": "J01",
+  "kim": "A",
+  "metin": "Kalabalığın içinde bir kadın bağırıyordu, kralın kızı Kassandra. Olacakları görürdü, ama lanetliydi, kimse ona inanmazdı.",
+  "alt": "Kalabalığın içinde bir kadın bağırıyordu, kralın kızı Kassandra. Olacakları görürdü, ama lanetliydi, kimse ona inanmazdı.",
+  "tts": "Kalabalığın içinde bir kadın bağırıyordu, kralın kızı Kassandra. Olacakları görürdü, ama lanetliydi, kimse ona inanmazdı."
+ },
+ {
+  "id": "J02",
+  "kim": "K",
+  "metin": "Bu gece Truva yanacak!",
+  "alt": "Bu gece Truva yanacak!",
+  "tts": "Bu gece Truva yanacak!"
+ },
+ {
+  "id": "J03",
+  "kim": "A",
+  "metin": "Dönüp bakan olmadı, tapınaklara çelenk asıyorlardı.",
+  "alt": "Dönüp bakan olmadı, tapınaklara çelenk asıyorlardı.",
+  "tts": "Dönüp bakan olmadı, tapınaklara çelenk asıyorlardı."
+ },
+ {
+  "id": "K01",
+  "kim": "A",
+  "metin": "Truva o gece, on yıldır ilk kez, korkmadan uyudu.",
+  "alt": "Truva o gece, on yıldır ilk kez, korkmadan uyudu.",
+  "tts": "Truva o gece, on yıldır ilk kez, korkmadan uyudu."
+ },
+ {
+  "id": "K02",
+  "kim": "A",
+  "metin": "Ay vardı, deniz sessizdi. Gemiler geri geliyordu. Aslında hiç gitmemişlerdi, yılanların geldiği o adanın arkasında geceyi beklediler.",
+  "alt": "Ay vardı, deniz sessizdi. Gemiler geri geliyordu. Aslında hiç gitmemişlerdi, yılanların geldiği o adanın arkasında geceyi beklediler.",
+  "tts": "Ay vardı, deniz sessizdi. Gemiler geri geliyordu. Aslında hiç gitmemişlerdi, yılanların geldiği o adanın arkasında geceyi beklediler."
+ },
+ {
+  "id": "K03",
+  "kim": "A",
+  "metin": "Başkomutanın gemisinden ateşle işaret verdiler.",
+  "alt": "Başkomutanın gemisinden ateşle işaret verdiler.",
+  "tts": "Başkomutanın gemisinden ateşle işaret verdiler."
+ },
+ {
+  "id": "K04",
+  "kim": "A",
+  "metin": "Dışarıdan bir el uzandı, atın karnındaki sürgüyü çekti.",
+  "alt": "Dışarıdan bir el uzandı, atın karnındaki sürgüyü çekti.",
+  "tts": "Dışarıdan bir el uzandı, atın karnındaki sürgüyü çekti."
+ },
+ {
+  "id": "K05",
+  "kim": "A",
+  "metin": "Bileğinde ip yarası vardı.",
+  "alt": "Bileğinde ip yarası vardı.",
+  "tts": "Bileğinde ip yarası vardı."
+ },
+ {
+  "id": "K06",
+  "kim": "A",
+  "metin": "O el benimdi.",
+  "alt": "O el benimdi.",
+  "tts": "O el benimdi."
+ },
+ {
+  "id": "L01",
+  "kim": "A",
+  "metin": "Resimde üç isim var, demiştim. İkisini okudum, birini sakladım.",
+  "alt": "Resimde üç isim var, demiştim. İkisini okudum, birini sakladım.",
+  "tts": "Resimde üç isim var, demiştim. İkisini okudum, birini sakladım."
+ },
+ {
+  "id": "L02",
+  "kim": "A",
+  "metin": "Üçüncüsü benim. Sinon.",
+  "alt": "Üçüncüsü benim. Sinon.",
+  "tts": "Üçüncüsü benim. Sinon."
+ },
+ {
+  "id": "L03",
+  "kim": "A",
+  "metin": "Rahip kendi sesiyle konuştu, kral kendi sesiyle, Kassandra kendi sesiyle. O genç adam hep benim sesimle.",
+  "alt": "Rahip kendi sesiyle konuştu, kral kendi sesiyle, Kassandra kendi sesiyle. O genç adam hep benim sesimle.",
+  "tts": "Rahip kendi sesiyle konuştu, kral kendi sesiyle, Kassandra kendi sesiyle. O genç adam hep benim sesimle."
+ },
+ {
+  "id": "L04",
+  "kim": "A",
+  "metin": "Çobanlar beni yakalamadı, önlerine ben çıktım. Odysseus beni hiç sevmedi, demiştim. Kuzenimdi. Atın içinde o da vardı.",
+  "alt": "Çobanlar beni yakalamadı, önlerine ben çıktım. Odysseus beni hiç sevmedi, demiştim. Kuzenimdi. Atın içinde o da vardı.",
+  "tts": "Çobanlar beni yakalamadı, önlerine ben çıktım. Odisseus beni hiç sevmedi, demiştim. Kuzenimdi. Atın içinde o da vardı."
+ },
+ {
+  "id": "L05",
+  "kim": "A",
+  "metin": "Yılanları ben göndermedim, onlar tanrıların işiydi. Ama işime yaradılar.",
+  "alt": "Yılanları ben göndermedim, onlar tanrıların işiydi. Ama işime yaradılar.",
+  "tts": "Yılanları ben göndermedim, onlar tanrıların işiydi. Ama işime yaradılar."
+ },
+ {
+  "id": "L06",
+  "kim": "A",
+  "metin": "On yıl yetmedi, bin gemi yetmedi, Aşil yetmedi. Ben ağladım, duvarı kendileri yıktılar.",
+  "alt": "On yıl yetmedi, bin gemi yetmedi, Aşil yetmedi. Ben ağladım, duvarı kendileri yıktılar.",
+  "tts": "On yıl yetmedi, bin gemi yetmedi, Aşil yetmedi. Ben ağladım, duvarı kendileri yıktılar."
+ },
+ {
+  "id": "M01",
+  "kim": "A",
+  "metin": "Truvalılar o demir sesini dört kez duydu. Sen de.",
+  "alt": "Truvalılar o demir sesini dört kez duydu. Sen de.",
+  "tts": "Truvalılar o demir sesini dört kez duydu. Sen de."
+ },
+ {
+  "id": "M02",
+  "kim": "A",
+  "metin": "Bu video dört kez durdu.",
+  "alt": "Bu video dört kez durdu.",
+  "tts": "Bu video dört kez durdu."
+ },
+ {
+  "id": "M03",
+  "kim": "A",
+  "metin": "İnternetin gitti sandın.",
+  "alt": "İnternetin gitti sandın.",
+  "tts": "İnternetin gitti sandın."
+ },
+ {
+  "id": "M04",
+  "kim": "A",
+  "metin": "Atın kapıda durduğunu yeni dinlemiştin, sesi tanıyordun.",
+  "alt": "Atın kapıda durduğunu yeni dinlemiştin, sesi tanıyordun.",
+  "tts": "Atın kapıda durduğunu yeni dinlemiştin, sesi tanıyordun."
+ },
+ {
+  "id": "M05",
+  "kim": "A",
+  "metin": "Dördünde de içinden demir sesi geldi, dördünde de kapatmadın.",
+  "alt": "Dördünde de içinden demir sesi geldi, dördünde de kapatmadın.",
+  "tts": "Dördünde de içinden demir sesi geldi, dördünde de kapatmadın."
+ },
+ {
+  "id": "M06",
+  "kim": "A",
+  "metin": "Apollon dönüş için bir can istemişti, ben kaçtım. Gemiler nasıl gitti?",
+  "alt": "Apollon dönüş için bir can istemişti, ben kaçtım. Gemiler nasıl gitti?",
+  "tts": "Apollon dönüş için bir can istemişti, ben kaçtım. Gemiler nasıl gitti?"
+ },
+ {
+  "id": "M07",
+  "kim": "A",
+  "metin": "Aptal mıydın?",
+  "alt": "Aptal mıydın?",
+  "tts": "Aptal mıydın?"
+ },
+ {
+  "id": "M08",
+  "kim": "A",
+  "metin": "Değildin. Onlar da değildi.",
+  "alt": "Değildin. Onlar da değildi.",
+  "tts": "Değildin. Onlar da değildi."
+ },
+ {
+  "id": "M09",
+  "kim": "A",
+  "metin": "İkinize de ben anlattım.",
+  "alt": "İkinize de ben anlattım.",
+  "tts": "İkinize de ben anlattım."
+ },
+ {
+  "id": "N01",
+  "kim": "A",
+  "metin": "Sonu şu.",
+  "alt": "Sonu şu.",
+  "tts": "Sonu şu."
+ },
+ {
+  "id": "N02",
+  "kim": "A",
+  "metin": "Kapak açıldı, bizimkiler indi, şehrin kapılarını içeriden açtılar. Truva'yı uykusunda bastılar. Şehir o gece yandı.",
+  "alt": "Kapak açıldı, bizimkiler indi, şehrin kapılarını içeriden açtılar. Truva'yı uykusunda bastılar. Şehir o gece yandı.",
+  "tts": "Kapak açıldı, bizimkiler indi, şehrin kapılarını içeriden açtılar. Truva'yı uykusunda bastılar. Şehir o gece yandı."
+ },
+ {
+  "id": "N03",
+  "kim": "A",
+  "metin": "Benim ellerimi Truvalılar çözmüştü. Kassandra'nın ellerini bizimkiler bağladı.",
+  "alt": "Benim ellerimi Truvalılar çözmüştü. Kassandra'nın ellerini bizimkiler bağladı.",
+  "tts": "Benim ellerimi Truvalılar çözmüştü. Kassandranın ellerini bizimkiler bağladı."
+ },
+ {
+  "id": "N04",
+  "kim": "A",
+  "metin": "Bana bizdensin diyen kral, kendi sunağında öldürüldü. Gövdesini kumsalda bıraktılar. Başsız, isimsiz.",
+  "alt": "Bana bizdensin diyen kral, kendi sunağında öldürüldü. Gövdesini kumsalda bıraktılar. Başsız, isimsiz.",
+  "tts": "Bana bizdensin diyen kral, kendi sunağında öldürüldü. Gövdesini kumsalda bıraktılar. Başsız, isimsiz."
+ },
+ {
+  "id": "N05",
+  "kim": "A",
+  "metin": "En son kimin hikâyesine inandın, içine bakmadan?",
+  "alt": "En son kimin hikâyesine inandın, içine bakmadan?",
+  "tts": "En son kimin hikâyesine inandın, içine bakmadan?"
+ },
+ {
+  "id": "N06",
+  "kim": "A",
+  "metin": "Aklına bir isim geldiyse, onu çoktan içeri almışsın.",
+  "alt": "Aklına bir isim geldiyse, onu çoktan içeri almışsın.",
+  "tts": "Aklına bir isim geldiyse, onu çoktan içeri almışsın."
+ }
+]

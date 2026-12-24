@@ -1,0 +1,32 @@
+{
+ "srt": "truva.tr.srt",
+ "kapaklar": [
+  "kapak/kapak_A.jpg",
+  "kapak/kapak_B.jpg"
+ ],
+ "basliklar": [
+  "Truva Atı'ndan Ses Geldi. Neden Durmadılar?",
+  "Truva Atı Kapıda Dört Kez Durdu",
+  "Truva Atı'nı Neden İçeri Aldılar?"
+ ],
+ "kapak_yazilari": [
+  "DÖRT KEZ DUYDULAR"
+ ],
+ "sapmalar": {},
+ "srt_ek": [
+  "[anlatıcı] Ne olduysa anlatacağım.",
+  "[genç adam] Ne olduysa anlatacağım.",
+  "[genç adam] …yalan söylemem.",
+  "“Artık kimse ata bakmı…” [demir sesi]",
+  "“Artık bizdensin.” [demir sesi]",
+  "“Ya haklıysa…” [demir sesi]",
+  "“Korkmadan…” [demir sesi]"
+ ],
+ "srt_kesik": {
+  "bakmı… …yordu": "bakmıyordu"
+ },
+ "alt_bant": {
+  "durum": "GEÇTİ",
+  "kanit": "son dosyadan altı yazılı kare ölçüldü (YANACAK, NE OLDUYSA ANLATACAĞIM, DELİRDİNİZ Mİ, düşen PRIAMVS harfleri, dört çentik, boş şerit): yazıların orta çizgisi y ≤ 860"
+ }
+}
