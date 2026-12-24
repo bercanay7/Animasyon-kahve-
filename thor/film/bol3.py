@@ -60,15 +60,20 @@ def F5(t, a, b):
     k = S('F05', 'böyle'); A_, o, tc = salon(t, yuz='korku' if t < k else ('sirit' if t > S('F05', 'görmedim') else 'sakin'), krM=KM(rot=-.10*sg(t, a, a+.3)+.12*ss(sg(t, k, k+.4))+.04*math.sin(t*6)*(k < t < b-.5)), bak=-.9, kas=.5, kirp=kirpma(t), eg=(.12*sg(t, a+.4, a+.8), 0, -.2)); return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.42+.05*sg(t, a, b), 1270, 430))
 def F6(t, a, b):
     """hizmetçi masanın altından fırlar"""
-    n = S('F06', 'hemen')-.15; s8 = S('F06', 'sekiz'); c = S('F06', 'buraya'); h = gir(t, n, .30); y = 1080+900*(1-h)-14*max(0, yay(t, n+.3, 3, 5))
+    n = S('F06', 'hemen')-.15; s8 = S('F06', 'sekiz'); c = S('F06', 'buraya')
+    if s8-.12 <= t < c-.15:                                                        # sekiz gece: yakın plan, aylar birer birer doğar
+        T = Tuval(R('1D2B40')); baklava(T, R('2A3D5A'), 130, 18)
+        for i in range(8):
+            z = gir(t, s8+i*.16, .30); X, Y = 168+i*226, 250-150*math.sin(math.pi*i/7)+90*(1-z)
+            if z > .03: T.yer(X, Y, z); T.dolu([(math.cos(q)*88, math.sin(q)*88) for q in np.linspace(0, 2*math.pi, 17)[:-1]], KETEN, KAH, 11); T.dolu([(math.cos(q)*76-(i-3.5)*30, math.sin(q)*76) for q in np.linspace(0, 2*math.pi, 17)[:-1] if abs(math.cos(q)*76-(i-3.5)*30) < 80] or [(0, 0)]*3, R('9AA5AB'), None); T.yer()
+        A_ = T.a; lokigelin(A_, 960, 2350, 1950, t, kirp=kirpma(t, s8+1.3), bas=.09*math.sin(t*6)); return kumasa(A_, 2, zoom=(1.02+.05*sg(t, s8, c), 960, 560))
+    h = gir(t, n, .30); y = 1080+900*(1-h)-14*max(0, yay(t, n+.3, 3, 5))
     A_, o, tc = salon(t, yuz='sakin' if t < c else 'opucuk', krM=KM(dx=-120, rot=.05*math.sin(t*2)), bak=-1., kas=.9*sg(t, c, c+.3)+.3, kirp=kirpma(t+.4), eg=(.1, 0, -.2)); g = A_.copy(); lokigelin(A_, 1130, y+330, 1130, t, kirp=kirpma(t, c+.8), bas=.06*math.sin(t*8)*(n < t < b-.4)+.10*sg(t, c, c+.4)); mk = (A_ != g).any(-1); o[1][mk] = 0; A_[MASA & (np.arange(540)[:, None] > 392)] = A_[MASA & (np.arange(540)[:, None] > 392)]
-    def on(T):
-        for i in range(8): z = gir(t, s8+i*.10, .22)*(1-sg(t, c-.1, c+.2)); X, Y = 170+i*104, 150-30*math.sin(math.pi*i/7); z > .03 and (T.yer(X, Y, z), T.dolu([(math.cos(q)*40, math.sin(q)*40) for q in np.linspace(0, 2*math.pi, 13)[:-1]], KETEN, KAH, 9), T.dolu([(math.cos(q)*34-(i-3.5)*12, math.sin(q)*34) for q in np.linspace(0, 2*math.pi, 13)[:-1]], R('8E9AA0'), None), T.yer())
-    ustune(A_, on); return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.04+.04*sg(t, a, b), 1100, 560))
+    return kumasa(A_, 1, o, met_=[tac(tc)], zoom=(1.04+.04*sg(t, a, b), 1100, 560))
 def F7(t, a, b):
     """aynı an bu kez duvağın içinden: gelinin gözünden kral"""
     e = S('F07', 'eğildi'); g = S('F07', 've')-.12; f = S('F07', 'geri')-.05; ac = ss(sg(t, e-.2, g-.05)); u = sg(t, f, f+.9); T = Tuval(KIR); baklava(T, SOM, 128, 18); T.a = np.vstack([cv2.resize(BOS[60:350, 60:560], (960, 540), interpolation=cv2.INTER_LINEAR)]).copy()*(.75) if 1 else T.a
-    y0 = ss(sg(t, a, e+.2)); sc = 1.6+1.5*y0; sc = sc*(1-u)**1.6+.20*u if u > 0 else sc; X = 960-190*(1-y0)*(1-u)-60*u; Y = 700+(-60 if 0 else 0)-200*math.sin(math.pi*u)-140*u+20*math.sin(t*4)*(u == 0); kral(T.a, don(X-60*sc*0, Y+60*(1-u), sc, .04*math.sin(t*5)*(u == 0)-5.2*u, 1000, 350), 'opucuk' if t < g+.05 else 'korku')
+    y0 = ss(sg(t, a, e+.2)); sc = 1.6+1.5*y0; sc = sc*(1-u)**1.6+.20*u if u > 0 else sc; X = 960-190*(1-y0)*(1-u)-60*u; Y = 700+(-60 if 0 else 0)-200*math.sin(math.pi*u)-140*u+20*math.sin(t*4)*(u == 0); T.a = egil(T.a, 790, 1080, 420, .16*ss(sg(t, f+.7, f+1.1))) if u > .6 else T.a; u < .96 and kral(T.a, don(X, Y+60*(1-u), sc, .04*math.sin(t*5)*(u == 0)-5.2*u, 1000, 350), 'opucuk' if t < g+.05 else 'korku')
     r = Tuval(KETEN); al = np.zeros((540, 960), f32); hy = 1080-1500*ac; T_ = Tuval((0., 0., 0.)); T_.dolu([(-40, -40), (1960, -40), (1960, hy), (-40, hy)], (.46,)*3, None); [T_.cizgi([(x, -40), (x+40*math.sin(x), hy)], (.74,)*3, 16) for x in range(60, 1920, 190)]; [T_.dolu([(x+95*(j % 2)+dx, hy-130-j*190+dy) for dx, dy in ((0, -22), (18, 0), (0, 22), (-18, 0))], (.96,)*3, None) for j in range(7) for x in range(60, 1920, 190) if hy-130-j*190 > -20]; T_.cizgi([(-40, hy), (1960, hy)], (1.,)*3, 30); r.cizgi([(-40, hy-8), (1960, hy-8)], KIR, 13); al = T_.a[..., 0]
     F = kumasa(T.a, 2, (r.a, al), zoom=(1.03, 960, 540)); return F*(1+.35*math.exp(-(t-g)*7)*(t > g))
 def F8(t, a, b):
