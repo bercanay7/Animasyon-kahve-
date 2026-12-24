@@ -95,7 +95,7 @@ def anlar():
     s = 's_L_cayir'; a.update(L04_onlerine=GO(s, 'tBUM', A('L04@ben#2')+.02), L04_bilek=GO(s, 'tCIK', A('L04@çıktım'))+.10, L04_altin_dokulur=GO(s, 'tKUZ', A('L04@Kuzenimdi'))+.02, L04_kuzen=A('L04@Kuzenimdi'))
     s = 's_L_sur'; u = GO(s, 'tDUV', A('L06@duvarı')+.05); a.update(L06_on_yil=GO(s, 'tY1', A('L06@yetmedi')), L06_bin_gemi=GO(s, 'tY2', A('L06@yetmedi#2')), L06_asil=GO(s, 'tY3', A('L06@yetmedi#3')), L06_damla=GO(s, 'tTIK', A('L06@duvarı')-.05), L06_duvar=u+.05, L06_duvar_2=u+.40, L06_duvar_3=u+.72)
     # M
-    s = 's_M'; u = GO(s, 'tDort', A('M02@dört')); sira('M02_levha', [u+i*.17 for i in range(4)]); sira('M05_levha', [A('M05')+i*.16 for i in range(4)]); a.update(M_geri_baslar=GO(s, 'tSar', A('M02$')+.12), M_geri_biter=Z.Z['TEKRAR']['R1']['s'], M05_kapak_aralanir=A('M05@kapatmadın'), M06_masal_doner=GO(s, 'tMAS', A('M06')-.06), M06_ip_kopar=GO(s, 'tKac', A('M06@kaçtım'))+.03, M06_gemiler=GO(s, 'tGem', A('M06@Gemiler'))-.12, M06_sessizlik=GO(s, 'tDUR', A('M06$')+.05), M06_yaldiz_dokulur=GO(s, 'tDOK', A('M07')-1.95))
+    s = 's_M'; sira('M01_halka', GL(s, 'tHAL', [A('M01@demir')+.02+i*.34 for i in range(4)])[:4]); u = GO(s, 'tDort', A('M02@dört')); sira('M02_levha', [u+i*.17 for i in range(4)]); sira('M05_levha', [A('M05')+i*.16 for i in range(4)]); a.update(M_geri_baslar=GO(s, 'tSar', A('M02$')+.12), M_geri_biter=Z.Z['TEKRAR']['R1']['s'], M05_kapak_aralanir=A('M05@kapatmadın'), M06_masal_doner=GO(s, 'tMAS', A('M06')-.06), M06_ip_kopar=GO(s, 'tKac', A('M06@kaçtım'))+.03, M06_gemiler=GO(s, 'tGem', A('M06@Gemiler'))-.12, M06_sessizlik=GO(s, 'tDUR', A('M06$')+.05), M06_yaldiz_dokulur=GO(s, 'tDOK', A('M07')-1.95))
     a.update(M07_yuz_1=GO(s, 'tSON', A('M07')-.42)+.02, M07_yuz_2=GO(s, 'tY2', A('M07@mıydın')-.10)+.18, M07_yuz_3=GO(s, 'tY3', A('M07$')+.10)+.20, M09_kapaga=GO(s, 'tSAV', A('M09$')+.55))
     # N
     s = 's_N'; sira('N01_durtme', GL(s, 'TIK', [A('N01')-.03, A('N01')+.15])[:2]); u = GO(s, 'tPAR', min(A('N01@şu')-.03, A('N02@Kapak')-1.)); sira('N01_parmak', [u+q+.10 for q in (0, .10, .19, .29)]); u = GO(s, 'tKON', A('N02@bizimkiler')+.10); a['N02_kapak'] = GO(s, 'tACI', A('N02@açıldı')-.10); sira('N02_inis', [u+q for q in GL(s, 'KON', [0., .31, .52, .93, 1.16])]); a.update(N02_kapilar=GO(s, 'tKAP', A('N02@kapılarını')), N02_kapi_acilir=GO(s, 'tACT', A('N02@açtılar$')+.10), N02_yangin=GO(s, 'tYAN', A('N02@yandı'))); u = GO(s, 'tSEH', A('N02@Şehir')); sira('N02_pencere', [u+(a['N02_yangin']-.10-u)*q for q in (.02, .42, .70, .90)])
@@ -648,6 +648,8 @@ def b_L(B):
 def b_M(B):
     a = AN; S_ = {'salon': -6}; O_ = {'oda': -9, 'salon': -15}
     dem(B, 'B1 F#2', m('M01')-.1, m('M01@Sen')-.08, -16.5, birak=.12, atak=.6); [tel(B, m(a[f'M02_levha_{i+1}']), 'D5', -13, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
+    # "o demir sesini dört kez duydu": atın yüzünden geçen dört oyma halka; aynı demir, uzaktan ve boğuk
+    q = alc(oku(f'{EFK}/demir_b.wav')[:, None], 1500, n=1)[:, 0]; [ses(B, q, a[f'M01_halka_{i+1}'], -17-1.3*i, .36-.24*i, {'karin': -5, 'salon': -13}) for i in range(4)]
     # (geri sarma ve dört tekrar: müzik yok. Bkz. geri_sar)
     dem(B, 'F#1 F#2', m('M05'), m(a['M05_kapak_aralanir'])-.05, -18, birak=.15); t = a['M05_kapak_aralanir']; ses(B, zarfla(kapi_gicir(.75, B.rn(), (.55, .75), (0, .05)), [(0, .3), (.1, 1), (.75, .4)]), t+.02, -13, 0, {'karin': -5, 'oda': -12}); [tel(B, m(a[f'M05_levha_{i+1}']), 'D5', -16, 'altin', -.45+.3*i, O_, sus=.07) for i in range(4)]
     # altın masal bir an döner; ip kopunca çeng de kopar. Gemiler donar, deniz susar: üç saniye kimse konuşmaz, yalnız yaldızın dökülüşü zar zor duyulur
@@ -723,6 +725,7 @@ def geri_sar(mix):
     tara(.0, T, t0-.45, DV[0]-.25, 3.4, True, 1.); b0 = t0
     D_ = list(DV)
     for k in range(3): a = Z.video(R[k]['son'])-t0-.02; b = Z.video(R[k+1]['s'])-t0-.03; b = min(b, a+.42); tara(a, max(.12, b-a), D_[k]+1.5, D_[k+1]-1.2, 3.2, False, .75)
+    a = Z.video(R[1]['s'])-t0; tara(a-.30, .28, D_[1]-.03, D_[1]-(R[1]['e']-R[1]['s']), 1.2, True, .8)      # donmuş ikinci levha tekrar oynamadan önce kısacık geri sarılır
     o = np.tanh(alc(o, 9000, n=1)*4)/4; return b0, uclar(o, .004, .01)
 def birlestir():
     n = int(round(VDUR*SR)); cal = np.zeros((n, 2), f32); efk = np.zeros((n, 2), f32); MC = [m(d) for d in D]
