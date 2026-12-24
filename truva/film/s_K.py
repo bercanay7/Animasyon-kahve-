@@ -85,18 +85,19 @@ def deniz(t):
     k = kam_deniz(t); X, Y, z = k; g = 1.; hiz = abs(kam_deniz(t+1/60)[1]-kam_deniz(t-1/60)[1])*z      # kamera inip çıkarken sık su çizgileri incelir: titremez
     K = DN.zemin(k, t, g, sis=1+.35*float(sg(t, tGEM-.1, tASL)), cizik=1-.72*float(sg(hiz, 2.5, 8.))); F, E = K; DN.ayli(K, k, t, g); bx, by, bs = bas_gemi(t); one = t > tBEK+.12; p = parilti(t) if t > tATE else 0.
     if t < tGEM+.5: DN.ipucu(K, k, t, 1-float(sg(t, tGEM+.15, tGEM+.45)))
-    def geri(x, sc, fz, t0, yel, eg):
+    def geri(x, sc, fz, t0, yel, eg, y=152.6):
         u = kis((t-t0)/.42); par = 1+1.1*math.exp(-max(0, t-t0)/.30); q = z*S
-        if u > 0: belir(K, u, (152.-336*sc-Y)*q+H/2, (124.-Y)*q+H/2, lambda: GM.gemi(K, k, x, 152.6, sc, t, yel=yel, faz=fz, ay=par, eg=eg, kalk=9., onden=float(sg(x, 500, 530))))
+        if u > 0: belir(K, u, (152.-336*sc-Y)*q+H/2, (124.-Y)*q+H/2, lambda: GM.gemi(K, k, x, y, sc, t, yel=yel, faz=fz, ay=par, eg=eg, kalk=9., onden=float(sg(x, 500, 530))))
     for i, (x, sc, fz, t0, hz, y0_, eg) in enumerate(FILO):
         v = max(0., t-(tASL+.15+.25*(i if i < 2 else 0))); x += hz*(v-.6*(1-math.exp(-v/.6))); ac_ = [O.vur(t, tBEK+.55+.35*i+.12*j, .55, 0, .06) for j in (0, 1)]; geri(x, sc, fz, t0, tuple(a+(1-a)*b for a, b in zip(y0_, ac_)), tuple(e*(1-.6*kis(b)) for e, b in zip(eg, ac_)))
     ac_ = [O.vur(t, tARK-.10+.16*j, .55, 0, .07) for j in (0, 1)]; yel = tuple(a+(1-a)*b for a, b in zip((.52, .60), ac_))
-    if not one: geri(bx, bs, 0., BAS[3], yel, tuple(e*(1-kis(b)) for e, b in zip((.12, .085), ac_)))
+    if not one: geri(bx, bs, 0., BAS[3], yel, tuple(e*(1-kis(b)) for e, b in zip((.12, .085), ac_)), y=by)
     DN.ada(K, k, g, ada_boy(t)); DN.yolu(K, k, t, g)
     if p > 0:                                          # ateşin sudaki kızıl yolu, kıçın altından bize doğru
         Yr = GM.Yer(k, bx, by, bs); fx = float(Yr.dunya((12., 165.))[0]); ay.yol(K, k, t*1.7, x=fx+16., y=((DN.UF+5, 290, 7, 26),), n=(46,), deniz=False, a=min(1.5, 1.3*p), renk=(.10, .38, .98), tohum=21)
     if one:
-        DN.koyu_yansi(K, k, bx, by, bs, .62, t); ty = float(sg(bs*z, 1.42, 1.95)); GM.gemi(K, k, bx, by, bs, t, yel=yel, p=p, kalk=9.*(1-float(sg(t, tBEK+.12, tBEK+.9))), tayfali=ty, yuk=yuksel(t), koyu=.80-.22*float(sg(bs, .5, 1.1))); DN.kopuk(K, k, bx, by, bs, t, float(sg(t, tBEK+.12, tBEK+.50)))
+        ge = float(sg(t, tBEK+.12, tBEK+.72)); DN.koyu_yansi(K, k, bx, by, bs, .62*ge, t); ty = float(sg(bs*z, 1.42, 1.95))*ge      # adanın önüne geçerken tayfa ve su aksi tek karede belirmez
+        GM.gemi(K, k, bx, by, bs, t, yel=yel, p=p, kalk=9.*(1-float(sg(t, tBEK+.12, tBEK+.9))), tayfali=ty, yuk=yuksel(t), koyu=.80-.22*float(sg(bs, .5, 1.1))); DN.kopuk(K, k, bx, by, bs, t, float(sg(t, tBEK+.12, tBEK+.50)))
         if p > 0:
             Yr = GM.Yer(k, bx, by, bs, 0.); fx, fy = Yr.dunya((12., 163.-yuksel(t))); isik(F, k, [(fx, fy-6, 34*bs, 1.5*p), (fx-26*bs, fy+60*bs, 74*bs, .85*p)], 1.-.14*min(1, p), taban=np.ones(3, f32)); alevli(K, k, fx, fy, t, 34*bs*(.55+.62*p), 1., -.25, .95*p)
     return K, k
