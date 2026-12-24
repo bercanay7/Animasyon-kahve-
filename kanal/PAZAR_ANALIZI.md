@@ -8,7 +8,7 @@
 Kanal bu hafta büyüdü mü, neden, ve gelecek hafta neyi **bir tane** değiştirelim? Tablo bunun kanıtıdır, kendisi sonuç değildir.
 
 ## Veri
-Video ölçümlerinin tek kaynağı **[VIDEO_OLCUM_TAKIBI.md](VIDEO_OLCUM_TAKIBI.md)** (kullanıcı, 24 Aralık: "oradaki veriler güncel, son sürüm, oradan ölçüm takibi yapacağız"). Pazar sabahı önce `git pull`, sonra bu dosya okunur; ekran görüntüsü beklenmez. Tahminler de (`analiz/tahminler.md`) bu dosyadaki 48. saat ve 7. gün satırıyla sınanır. Windsor'a ve hesap bağlamaya dönülmez.
+Video ölçümlerinin tek kaynağı **[VIDEO_OLCUM_TAKIBI.md](VIDEO_OLCUM_TAKIBI.md)** (kullanıcı, 24 Aralık: "oradaki veriler güncel, son sürüm, oradan ölçüm takibi yapacağız"). Veriyi düzenli olarak GPT çekip bu dosyaya işler (kullanıcı, 24 Aralık); merkez yalnız okur, dosyaya sayı yazmaz. Pazar sabahı önce `git pull`, sonra bu dosya okunur; ekran görüntüsü beklenmez. Günü geçtiği hâlde satırı olmayan video varsa kullanıcıya tek satırla söylenir. Tahminler de (`analiz/tahminler.md`) bu dosyadaki 48. saat ve 7. gün satırıyla sınanır. Windsor'a ve hesap bağlamaya dönülmez.
 
 Arşivde kanal geneli yok. Kullanıcı şu ekranları getirirse eklenir; gelmezse analiz onlarsız yapılır, eksik tek satırla söylenir:
 1. Studio → Analytics → Genel bakış, son 7 gün
