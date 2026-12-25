@@ -12,7 +12,7 @@ def kesis(a, b): return skia.Op(a, b, OP.kIntersect_PathOp) or skia.Path()
 def eksi(a, b): return skia.Op(a, b, OP.kDifference_PathOp) or a
 def boru(P, w, n=26):
     """değişen kalınlıkta yuvarlak uçlu boru (parmak, kol): P noktalar, w kalınlıklar"""
-    q = ornekle(egri(P, False, 1.), n); d = np.gradient(q, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-6; N = np.stack([-d[:, 1], d[:, 0]], 1); u = np.linspace(0, 1, n); r = np.interp(u, np.linspace(0, 1, len(w)), w)/2; a = np.linspace(0, math.pi, 9)[1:-1]; e, T, M = q[-1], d[-1], N[-1]; uc = [e+r[-1]*(M*math.cos(k)+T*math.sin(k)) for k in a]; e, T, M = q[0], -d[0], -N[0]; dip = [e+r[0]*(M*math.cos(k)+T*math.sin(k)) for k in a]; return cok(np.vstack([q+N*r[:, None], uc, (q-N*r[:, None])[::-1], dip]))
+    q = ornekle(egri(P, False, 1.), n); d = np.gradient(q, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-6; N = np.stack([-d[:, 1], d[:, 0]], 1); u = np.linspace(0, 1, n); r = np.interp(u, np.linspace(0, 1, len(w)), w)/2; a = np.linspace(0, math.pi, 9)[1:-1]; e, T, M = q[-1], d[-1], N[-1]; uc = [e+r[-1]*(M*math.cos(k)+T*math.sin(k)) for k in a]; e, T, M = q[0], -d[0], -N[0]; dip = [e+r[0]*(M*math.cos(k)+T*math.sin(k)) for k in a]; z = cok(np.vstack([q+N*r[:, None], uc, (q-N*r[:, None])[::-1], dip])); z.setFillType(skia.PathFillType.kWinding); return (skia.Simplify(z) or z) if n >= 24 else z
 def uzat(x, y, *S):
     """başlangıç noktasından (boy, açı) parçalarıyla ilerler"""
     P = [(x, y)]

@@ -14,10 +14,12 @@ def govde_(t):
 def kare(t):
     t = float(t); r = govde_(t); L = r['L']; n = nabiz(t); lx, ly = r.get('isik', (0, -.1)); al = r.get('altta', 1.)
     k = Cam(); pb = pul_boyu(t) if r.get('pul', 1) else 0.; pr = r.get('pul_isik', 0.)
-    if pb > .001: kenar(k, pb, pr, t); L = ust(k.diz(), L, .35, 0, 0, 14)
+    if pb > .001: kenar(k, pb, pr, t); KA = k.diz(); L = ust(KA, L, .35, 0, 0, 14)
     if r.get('ust'): L = ust(r['ust'], L, .3, 6, 8, 8)
     im = isle(L, (lx+.05*n*al, ly-.10*n*al), t, .5*math.sin(t*.31)+r.get('kx', 0), .3*math.sin(t*.23)-.05*n*al, r.get('parlak', 1.)*(1+.42*n*al), r.get('arka', 0.), r.get('goz'), r.get('vin', 1.), r.get('cam', 1.)*(1+.8*n*al))
-    if r.get('sis') is not None: im = r['sis'](im)
+    if r.get('sis') is not None:
+        im0 = im; im = r['sis'](im)
+        if pb > .001: ka = np.minimum(1, KA[0][..., 3:]+KA[1][..., 3:]); im = im*(1-ka)+im0*ka
     if r.get('uc'): X, Y = izgara(); d = np.hypot(X-r['uc'][0], Y-r['uc'][1]); im = im+(np.exp(-(d/26)**2)*.9+np.exp(-(d/110)**2)*.30)[..., None]*np.array([.55, .85, 1.], f32)
     if r.get('son_kar', 1.) < 1: im = im*max(0., r['son_kar'])
     c1, c2 = r.get('catlak', (1., plan.catlak2(t))); im = catlak(im, c1 if t > 4.7 else 0., c2, (lx, ly), r.get('catlak_guc', .40 if t > 14.4 else 1.))
