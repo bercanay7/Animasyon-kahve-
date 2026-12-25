@@ -342,11 +342,11 @@ Duyuyorsunuz ya, davul çalıyor.
 
 84
 00:04:20,750 --> 00:04:22,110
-(Siz de oradaydınız.)
+(Yankı: Siz de oradaydınız.)
 
 85
-00:04:22,150 --> 00:04:23,250
-(Merak etmeyin.)
+00:04:22,150 --> 00:04:23,450
+(Yankı: Merak etmeyin.)
 
 86
 00:04:23,490 --> 00:04:27,040
@@ -377,5 +377,9 @@ Olsun. Düğün bu, çalacağız.
 İsterseniz baştan anlatayım.
 
 93
-00:04:52,990 --> 00:04:56,540
+00:04:48,390 --> 00:04:51,740
+[TARSUS'TA BU DAVULU ANLATIRLAR.]
+
+94
+00:04:52,290 --> 00:04:55,840
 [VİDEO BİTİNCE DAVUL SUSACAK.]

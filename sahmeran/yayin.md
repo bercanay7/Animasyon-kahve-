@@ -1,6 +1,6 @@
 # Şahmeran: yayın paketi
 
-**Süre:** 4:57 · **Altyazı:** `sahmeran.tr.srt` (93 satır; köşeli ayraçlı satırlar camdaki sessiz yazılar)
+**Süre:** 4:56 · **Altyazı:** `sahmeran.tr.srt` (94 satır; köşeli ayraçlı satırlar camdaki sessiz yazılar)
 
 ## Başlık
 - **Asıl:** Şahmeran'ı Kimse Öldürmedi
@@ -33,7 +33,6 @@ Binbir Gece Masalları, Yılanların Kraliçesi bölümü (Richard Burton çevir
 Görüntüler
 Film, camaltı resminin diliyle yapıldı: camın arkasına boyanan, altına yaldız konan halk resmi. Hiçbir ustanın eseri kopyalanmadı; bütün figürler bu film için çizildi, cam, yaldız ve ışık kodla hesaplandı.
 Müzik bu film için yazıldı. Davulun derisi ve bazı efektler ile anlatım yapay zekâ sesi (ElevenLabs).
-Kapanıştaki yazı karakteri: Crimson Pro (SIL OFL).
 
 Notlar (izledikten sonra oku)
 Şahmeran tek bir hikâye değil; Tarsus'ta, Mardin'de, Çukurova'da başka başka anlatılır. Burada iki anlatıyı birleştirdik: Camsab'ın hikâyesi ile yılanların düğüne inandığı anlatı.
