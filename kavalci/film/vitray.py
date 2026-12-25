@@ -136,7 +136,7 @@ def mozaik(v, alan, n, renkler, tohum=1, kur=None, yass=1., oyna=.2, gevset=3):
         for p in P: sd.insert((float(p[0]), float(p[1])))
         F, C_ = sd.getVoronoiFacetList([]); P = np.array([[min(x1-1, max(x0+1, f[:, 0].mean())), min(y1*yass-1, max(y0*yass+1, f[:, 1].mean()))] if k < gevset else c for f, c in zip(F, C_)])
     with v.icinde(cok([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])):
-        for i, f in enumerate(F): f = f.copy(); f[:, 1] /= yass; f = np.clip(f, (x0-60, y0-60), (x1+60, y1+60)); v.cam(cok(f), pr.choice(renkler), kur, tohum*1000+i, oyna=oyna)
+        for i, f in enumerate(F): f = f.copy(); f[:, 1] /= yass; v.cam(cok(f), pr.choice(renkler), kur, tohum*1000+i, oyna=oyna)
 
 # ---- boyalı bezek: kobaltın üstüne sürülüp kazınmış sarmaşık (1410 Avusturya camlarındaki gibi)
 def _sarmasik(n=640):
