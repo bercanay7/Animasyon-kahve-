@@ -75,7 +75,7 @@ def H4(t):
             ic = 1-yum_(t, i1, i1+.4); y = kar(590, 462, ic); iner = yum_(t, i1+.5, i1+1.1); insan(b, 960, 1220, 1.42, 1, 'camsabv' if yeni else 'camsab', 'yeni' if yeni else 'camsab', don=0., kafa_=dict(sakal=.42, gul=0., kas=.8*bil*(1-ez), kirp=.92*ic if bil < .1 else (1. if 0 < t-kf+.02 < .2 or 0 < t-i1-2.0 < .13 else 0.), goz_r='altin' if bil > .3 else None, bak=(0, -.9*ag*(1-ez)+.35*ez)), kollar=[] if iner < .98 else [dict(P=[(-92, -420), (-170, -300), (-120, -200)], el_poz='tut'), dict(P=[(92, -420), (170, -300), (120, -200)], el_poz='tut')])
             if iner < .98: tas_(b, 960, y+40+420*iner, 1.2, ALTIN, 0., 0., R('C01A1E')) if ic < .5 else tas_alt(b, 960, 522, 1.26, ic); [kolu(b, [(960+k*140, 650), (960+k*262, 800-100*ic), (960+k*150, y+112+420*iner)], (100, 84, 62), R('2E7F8C'), (R('F4EBD6'), 76, 'dal'), ALTIN, 'tut', .66, False, rot=-k*.55, ayna=k) for k in (1, -1)]
     if ag > 0 and t < kf+.03:                                           # ağaç ve ona dolanan yılan: başın arkasından
-        for c in o.T: c.save(); c.translate(960, SB+34); c.scale(1+.22*ez, max(.06, 1-.94*ez))
+        for c in o.T: c.save(); c.translate(960, SB+34); c.scale(1.2*(1+.22*ez), 1.2*max(.06, 1-.94*ez))
         o.allik(0, -330, 520, 'E9AE2B', int(95*ag)); agac(o, 0, 0, 585, 1, ss(ag), t*1.6, 5); m = hat(ag, .55, 1.)
         if m > .02: q = ornekle(egri([(-80, 24), (-56, -30), (36, -72), (48, -116), (-34, -158), (-50, -200), (34, -238), (70, -276), (128, -296)], False, 1.), 80); yilancik(o, [tuple(p) for p in q[:max(8, int(80*m))][::6]], 27, ZUMRUT, SARI, dil=1. if (t*1.3) % 1 < .3 else 0.)
         for c in o.T: c.restore()
