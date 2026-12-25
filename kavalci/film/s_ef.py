@@ -76,15 +76,19 @@ def _parca(v, x, y, r, renk, tohum, s=1.):
     g = R_(tohum); n = g.choice((4, 5, 6)); 
     with v.yer(x, y, s, r): q = cok([((130+g.uniform(-34, 40))*math.cos(i*2*math.pi/n), (150+g.uniform(-34, 40))*math.sin(i*2*math.pi/n)) for i in range(n)]); v.cam(q, renk, 12, tohum); bezekli(v, q, .5)
 def F1(t):
-    v = Vit(); u = t-F1T; kay = 12*u; v.koy(_duvar(), -kay-60, -20); v.kur = 10; _bosluk(v, 960, 900, 1.75)
-    dn = [(.25, 2.9, YAKUT, KEHRI, 4, 11), (.95, .35, SARI, ZUMRUT, 5, 23), (1.65, -.5, ZUMRUT, YAKUT, 6, 35), (2.3, 2.4, GOK, MOR, 8, 47)]
-    for a, yon, r, kl, th, h in dn:
-        q = u-a
-        if 0 < q < 1.5:
-            g = ss(min(1, q/.55)) if q < .75 else 1-ss((q-.75)/.75); ti = 14*math.sin(q*30)*(.45 < q < .8); ux, uy = math.cos(yon), math.sin(yon); x, y = 960+ux*kar(1300, 60, g)+ti, 590+uy*kar(900, 40, g); _parca(v, x, y, .3*math.sin(q*9), r, th); _tutan(v, x+ux*110, y+uy*110, yon, r, kl, h)
+    """her yandan bir neden gelir, boşluğa çarpar; hiçbiri uymaz, seker düşer"""
+    v = Vit(); u = t-F1T; kay = 12*u; v.koy(_duvar(), -kay-60, -20); v.kur = 10; _bosluk(v, 960, 900, 1.75); vu = 0.
+    dn = [(.82, 2.9, YAKUT, 4, 1.), (.98, .9, TURKU, 9, .62), (1.52, .35, SARI, 5, 1.), (1.66, 3.6, MOR, 12, .6), (2.22, -.5, ZUMRUT, 6, 1.05), (2.34, 2.3, KEHRI, 14, .66), (2.87, 2.5, GOK, 8, 1.), (3.0, -.9, VISNE, 17, .64)]
+    for h, yon, r, th, s_ in dn:
+        q = u-h; ux, uy = math.cos(yon), math.sin(yon); hx, hy = 960+ux*(225 if s_ > .9 else 190), 600+uy*(250 if s_ > .9 else 215)
+        if -.55 < q <= 0: g = 1+q/.55; g = g*g; x, y, d_ = hx+ux*1250*(1-g), hy+uy*950*(1-g), (1-g)*5*(1 if th % 2 else -1)
+        elif 0 < q < 1.6: x, y, d_ = hx+ux*420*q, hy+uy*260*q-260*q+1350*q*q, q*4.2*(-1 if th % 2 else 1)
+        else: continue
+        if q > 0: vu = max(vu, math.exp(-q*7)*s_)
+        if y < 1300: _parca(v, x, y, d_, r, th, s_)
     v.kur = 9
     with v.yer(KX, KY, .92): kiz(v)
-    return dict(v=v, kay=kay, odak=[(960, 560, 330, .8), sagdan(t)], E=1.05)
+    return dict(v=v, kay=kay, odak=[(960, 560, 330, .8+.7*vu), sagdan(t)], E=1.05)
 def F2(t):
     """iki neden daha: ikisi de yanlış yılda durur, boşluğa varamaz"""
     v = Vit(); u = t-F2T; kay = 6*u; v.koy(_duvar(), -kay-90, -20); v.kur = 10; iv, ih = sz('F02', 'Vebadan'), sz('F02', 'Haçlı'); it = sz('F02', 'İkisinin'); d = yumusak(t, it-.2, it+.5); yb = 610
@@ -96,7 +100,7 @@ def F2(t):
         if k <= 0: return x
         with v.yer(x, yb, 1.32, yon*.07*d): v.cam(COCUK_YOL, renk, 10, 4 if yon > 0 else 5, oyna=.2); bezekli(v, COCUK_YOL, .5, al=.8)
         yaz(yil, x, 768, 104, k); yazi(v, ad, x, 872, 62, R('FFF1C8'), al=k); return x
-    xv = gel(iv, 2150, 1490, '66727F', 'VEBA', '1347', 1); xh = gel(ih, -260, 520, 'B0482A', 'HAÇLI SEFERİ', '1212', -1)
+    xv = gel(iv, 2150, 1490, '66727F', 'VEBA', '1347', 1); xh = gel(ih, -260, 548, 'B0482A', 'HAÇLI SEFERİ', '1212', -1)
     if d > 0: yazi(v, '72 YIL ÖNCE', (xh+960)/2-6, 560, 52, R('FFD98A'), al=d); yazi(v, '63 YIL SONRA', (xv+960)/2+6, 560, 52, R('FFD98A'), al=d)
     v.kur = 9
     with v.yer(KX, KY-0, .92): kiz(v)

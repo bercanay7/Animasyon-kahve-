@@ -3,7 +3,7 @@ from ortak import *; from ortak import _yol; from s_d import _satirlar, PARS, R9
 T1, T2, T3, T4, T5 = B['I'], Z['I02'][0]-.4, Z['I03'][0]-.45, Z['I04'][0]-.45, Z['I05'][0]-.55; DUR = AN['dur']; T7 = Z['I07'][0]-.5; TG = AN['geri']; T8 = AN['gerison']; TK = AN['kara']
 SACK = 'E9C46A'; AKS = (1., .86, .66)
 def I1(t):
-    v = Vit(); u = t-T1; kay = 9*u; v.kur = 9; v.cam(kutu(-20, -20, 1960, 1130), PARS, 0, 2, oyna=.05)
+    v = Vit(); u = t-T1; kay = 9*u; v.kur = 9; v.cam(kutu(-20, -20, 1960, 1130), PARS, 0, 2, oyna=.05, doku=PARDOKU)
     v.koy(_satirlar(12, 1300, 11), 440-kay, 110, 1.); k = yumusak(t, Z['I01'][1]-1.35, Z['I01'][1]+.25)
     if k < 1: 
         P_ = [(440-kay+i*46, 770+(9 if i % 2 else -9)) for i in range(27)]; v.cz(egri(P_), 20, .5, .3, a=int(170*(1-k)))
@@ -17,7 +17,7 @@ def I2(t):
     """göz: içinden çocuklar geçer"""
     v = Vit(); u = t-T2; g = sz('I02', 'Onun')-.35; z = kar(1., 1.12, ara_(t, T2, T3)); ac = esnek(ara_(t, g, g+.7), .8); v.koy(_tenduvar(), -90, -80)
     if t < g+.05:
-        bz = 250; v.cam(kutu(-20, -20, 1960, 1130), PARS, 0, 2, oyna=.05); W1 = [('Et ', 0), ('mater ', 1), ('domini ', 0), ('Johannis ', 2), ('de Lude', 0)]; xs = [0]
+        bz = 250; v.cam(kutu(-20, -20, 1960, 1130), PARS, 0, 2, oyna=.05, doku=PARDOKU); W1 = [('Et ', 0), ('mater ', 1), ('domini ', 0), ('Johannis ', 2), ('de Lude', 0)]; xs = [0]
         for w, _ in W1: xs.append(xs[-1]+_yol(w, bz, 'fr')[1])
         kJ = yumusak(t, sz('I02', 'Johann')-.15, sz('I02', 'Johann')+.4); kM = yumusak(t, g-.75, g-.1); kx = kar((xs[3]+xs[4])/2-60, (xs[1]+xs[2])/2-30, kM); zz = 1+.9*kM**2
         with v.yer(960, 760, zz):

@@ -118,6 +118,7 @@ def beste():
     koy(E_, esinti(5., 180, 800, hav, 22), z('E03')-1., -27., 0, 'acik', -9.); koy(M_, tel_ses(nota('A3'), 'lir', .4, 0), Z['E03'][1]+.4, -15., 0, 'salon', -6.)
     # F
     MER = [('D4', .5), (None, .5), ('F4', .5), ('A4', .5), (None, .5), ('G4', .5), ('F4', .5), ('E4', .5), ('D4', .5), (None, .5), ('C4', .5), ('E4', .5), (None, 1), ('A3', 1)]; cal(MER*3, B['F']+.2, 92, 'lir', -15., -.1, son=z('F03')-.4); dem(['D3'], B['F']+.2, z('F03')-.3, -26.)
+    for q in (.98, 1.66, 2.34, 3.0): koy(E_, tahta(.35, np.random.default_rng(int(q*9)), .4), B['F']+q, -23., .15, 'oda', -13.); koy(E_, cam('F6', .3, np.random.default_rng(3), .1), B['F']+q, -27., .15, 'oda', -13.)
     for q in (.62, 1.32, 2.02, 2.67): koy(E_, tahta(.6, np.random.default_rng(int(q*9)), .6), B['F']+q+.2, -17., .1, 'oda', -13.)
     for t, m in ((sz('F02', 'Vebadan')+.75, 'D2'), (sz('F02', 'Haçlı')+.75, 'F2')): koy(E_, davul(.5, np.random.default_rng(3)), t, -15., .3 if m == 'D2' else -.3, 'salon', -9.); koy(M_, tel_ses(nota(m)+12, 'bas', .6, 0), t, -13., 0, 'oda', -12.)
     cal([('F4', 1), ('A4', .5), ('C5', .5), ('D5', 1), ('C5', .5), ('A4', .5), ('G4', 1), ('A4', 1), ('F4', 1), ('C4', 1)]*3, z('F03')-.1, 100, 'altin', -16., .15, son=Z['F03'][1]+.6); dem(['F3', 'C4'], z('F03')-.3, Z['F03'][1]+.8, -22., 'tenor'); koy(E_, esinti(1.6, 250, 1500, hav, 31), sz('F03', 'doğuda')-.9, -20., 0, 'oda', -12.)
