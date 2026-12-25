@@ -7,7 +7,7 @@ OLC = float(os.environ.get('OLC', 1)); PW, PH = round(W*OLC), round(H*OLC)
 def R(h, a=255): return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
 # camların rengi (tam ışıkta geçirgenlik)
 KOBALT, GOK, ACIK, YAKUT, KIZIL, ZUMRUT, YOSUN, SARI, KEHRI, MOR, VISNE, TEN, AK, SUT, TURKU, KAHVE, GECE = \
-    '1C3CB4', '3F7FD6', '8FC0EC', 'B80E1C', 'DC3A22', '0E8248', '5F9A34', 'F4BC2C', 'D9861C', '6E2A86', '8C3350', 'EBC7A6', 'E9EEE0', 'CFD8CC', '1C9C9E', '7A4A26', '12205C'
+    '1C3CB4', '3F7FD6', '8FC0EC', 'B80E1C', 'DC3A22', '0E8248', '5F9A34', 'F4BC2C', 'D9861C', '6E2A86', '8C3350', 'DDB08C', 'E9EEE0', 'CFD8CC', '1C9C9E', '7A4A26', '12205C'
 BOYA = R('1A0F0A')
 ss = lambda u: (lambda v: v*v*(3-2*v))(min(1., max(0., u)))
 def karis(a, b, u): return ''.join('%02X' % round(int(a[i:i+2], 16)*(1-u)+int(b[i:i+2], 16)*u) for i in (0, 2, 4))
@@ -130,10 +130,38 @@ def isik(v, t=0., E=1.15, renk=(1., .97, .90), odak=None, bulut=.22, hale=.15, i
 # ---- zemin camları
 def mozaik(v, alan, n, renkler, tohum=1, kur=None, yass=1., oyna=.2, gevset=3):
     """alan (x0,y0,x1,y1) içini Voronoi parçalarıyla döşer"""
-    r = np.random.default_rng(tohum); x0, y0, x1, y1 = alan; P = np.c_[r.uniform(x0, x1, n), r.uniform(y0*yass, y1*yass, n)]; rect = (int(x0)-400, int(y0*yass)-400, int(x1-x0)+800, int((y1-y0)*yass)+800); pr = random.Random(tohum)
+    r = np.random.default_rng(tohum); x0, y0, x1, y1 = alan; P = np.c_[r.uniform(x0, x1, n), r.uniform(y0*yass, y1*yass, n)]; rect = (int(x0)-3000, int(y0*yass)-3000, int(x1-x0)+6000, int((y1-y0)*yass)+6000); pr = random.Random(tohum)
     for k in range(gevset+1):
         sd = cv2.Subdiv2D(rect)
         for p in P: sd.insert((float(p[0]), float(p[1])))
         F, C_ = sd.getVoronoiFacetList([]); P = np.array([[min(x1-1, max(x0+1, f[:, 0].mean())), min(y1*yass-1, max(y0*yass+1, f[:, 1].mean()))] if k < gevset else c for f, c in zip(F, C_)])
     with v.icinde(cok([(x0, y0), (x1, y0), (x1, y1), (x0, y1)])):
         for i, f in enumerate(F): f = f.copy(); f[:, 1] /= yass; f = np.clip(f, (x0-60, y0-60), (x1+60, y1+60)); v.cam(cok(f), pr.choice(renkler), kur, tohum*1000+i, oyna=oyna)
+
+# ---- boyalı bezek: kobaltın üstüne sürülüp kazınmış sarmaşık (1410 Avusturya camlarındaki gibi)
+def _sarmasik(n=640):
+    y = skia.Surface(n, n); c = y.getCanvas(); c.clear(R('FFFFFF')); p = skia.Paint(AntiAlias=True, Color=R('2A2630', 150)); c.drawRect(skia.Rect(0, 0, n, n), p)
+    a = skia.Paint(AntiAlias=True, Color=R('FFFFFF'), Style=skia.Paint.kStroke_Style, StrokeWidth=6.5, StrokeCap=skia.Paint.kRound_Cap); d = skia.Paint(AntiAlias=True, Color=R('FFFFFF')); g = n/4
+    for i in range(-1, 5):
+        for j in range(-1, 5):
+            cx, cy = (i+.5)*g, (j+.5)*g; yn = 1 if (i+j) % 2 == 0 else -1; P = [(cx+yn*(g*.50-g*.42*u)*math.cos(u*8.2+(0 if yn > 0 else math.pi)), cy+(g*.50-g*.42*u)*math.sin(u*8.2)) for u in np.linspace(0, 1, 26)]; c.drawPath(egri(P), a)
+            for k in range(2, 24, 3):
+                x, z = P[k]; an = k*.33*yn+1.1; c.save(); c.translate(x, z); c.rotate(math.degrees(an)); c.drawPath(egri([(0, 0), (11, -9), (25, -4), (29, 0), (25, 5), (11, 9)], True), d); c.restore()
+            c.drawCircle(*P[-1], 9, d)
+    return y.makeImageSnapshot()
+BEZEK = _sarmasik()
+def bezekli(v, q, sc=.5, dx=0, dy=0, al=1.):
+    m = skia.Matrix(); m.setScale(sc, sc); m.postTranslate(dx, dy); v.C.drawPath(q, skia.Paint(AntiAlias=True, BlendMode=skia.BlendMode.kMultiply, Alpha=int(255*al), Shader=BEZEK.makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, _sd, m)))
+def inci(v, P, r=8, ar=2.35, kur=0, renk=AK):
+    """kara şerit üstünde kazınmış inci dizisi (12-13. yüzyıl kenar bezeği); P kapalı ya da açık eğri"""
+    q = egri(P) if not isinstance(P, skia.Path) else P
+    v.C.drawPath(q, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=r*3.1, Color=R('0A0807'))); m = skia.PathMeasure(q, False); L = m.getLength(); n = max(2, int(L/(r*ar))); p = skia.Paint(AntiAlias=True, Color=R(renk))
+    for i in range(n): o = m.getPosTan(L*(i+.5)/n)[0]; v.C.drawCircle(o.x(), o.y(), r*(.82+.16*math.sin(i*2.7)), p)
+def serit(v, P, w, renkler, adim, kur=None, tohum=1):
+    """eğri boyunca parçalara bölünmüş cam kenar (beyaz file, renkli bordür)"""
+    P = np.array(P, float); n = max(2, int(sum(np.hypot(*(P[1:]-P[:-1]).T))/adim)); r = random.Random(tohum)
+    for i in range(n):
+        A, B = [], []
+        for j in range(5):
+            u = (i+j/4)/n; o = ara(P, u); d = ara(P, min(1, u+.004))-ara(P, max(0, u-.004)); d /= np.hypot(*d)+1e-6; N = np.array([-d[1], d[0]])*w/2; A.append(o+N); B.append(o-N)
+        v.cam(cok(A+B[::-1]), renkler[i % len(renkler)] if r.random() > .12 else r.choice(renkler), kur, tohum*100+i)

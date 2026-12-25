@@ -31,10 +31,10 @@ def yuz(c, sac=KEHRI, ten=TEN, goz=(0., 0.), kirp=0., agiz='kapali', kas=0., kur
         elif sacbicim == 'uzun': c.cz(egri([(x*.35, -112+abs(x)*.1), (x*.98, y+6), (x*1.12, 60), (x*1.08, 112)]), 4., .3, .2)
         else: c.cz(egri([(x*.25, -114), (x*.8, y-6), (x*1.02, y+26)]), 4.4, .4, .2)
     # yüz camı
-    Y = [(-52, -58), (-66, -8), (-54, 46), (-20, 88), (22, 98), (56, 72), (74, 24), (76, -22), (58, -64), (4, -78)] if not cocuk else [(-56, -52), (-72, 0), (-60, 50), (-22, 84), (22, 86), (60, 58), (78, 12), (74, -30), (54, -62), (0, -74)]
+    Y = [(-50, -58), (-60, -8), (-50, 44), (-22, 86), (16, 108), (46, 84), (66, 34), (72, -18), (56, -64), (4, -78)] if not cocuk else [(-56, -52), (-72, 0), (-60, 50), (-22, 84), (22, 86), (60, 58), (78, 12), (74, -30), (54, -62), (0, -74)]
     q = egri(Y, True); c.cam(q, ten, kur, tohum+1, oyna=.07)
     with c.icinde(q):
-        c.golge(q, (-70, 20), (-18, 10), 105); c.golge(q, (10, 104), (12, 66), 90)
+        c.golge(q, (-70, 20), (-6, 6), 150); c.golge(q, (10, 112), (14, 58), 120); c.golge(q, (0, -84), (0, -40), 110); c.C.drawPath(egri([(26, 40), (52, 30), (60, 44), (40, 58)], True), skia.Paint(AntiAlias=True, Color=skia.ColorSetA(BOYA, 26)))
         for (x, y, a) in ((44, 34, 44), (-26, 40, 40)) if cocuk else (): c.C.drawCircle(x, y, 19, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(skia.Point(x, y), 19, [R('C8402E', a*2), R('C8402E', 0)])))
     # kaş ve burun tek çizgi
     c.cz(egri([(-42, -30-kas*8), (-22, -42-kas*12), (2, -32-kas*4)]), 6.5, .2, .4)
@@ -74,12 +74,19 @@ def kavalci(c, t=0., yuru=0., ac=0., renk=None, sol=None, kafa=0.):
             with c.icinde(q): c.cam(uzuv([(H_[0]+6, H_[1]), (D[0]+4, D[1]), (B[0]+2, B[1])], [26, 18, 12]), sr[1], k*.55, th+1)
             c.kursun(q, k*.8); c.cz(egri([(D[0]-15, D[1]-14), (D[0]+2, D[1]-4), (D[0]+18, D[1]-10)]), 4)
             c.cam(egri([(B[0]-24, B[1]-6), (B[0]-26, B[1]+28), (B[0]+20, B[1]+34), (B[0]+84, B[1]+30), (B[0]+64, B[1]+12), (B[0]+20, B[1]-8)], True), KAHVE, k*.8, th+2)
-        # etek ve gövde
-        e = 1+ac*.5; Lk = [(-84, -668), (-92, -600), (-66, -505), (-112, -400), (-150*e+sal, -300), (-186*e+sal*1.6, -218+b)]; Rk = [(92, -668), (100, -600), (72, -505), (118, -400), (150*e+sal, -300), (182*e+sal*1.6, -226-b)]
-        n = 10; seritler(c, Lk, Rk, [C_[i % len(C_)] for i in range(n)], .0, .47, k*.72, tohum=50); seritler(c, Lk, Rk, [C_[(i+1) % len(C_)] for i in range(n)], .53, 1., k*.72, tohum=70)
-        c.cam(egri([(-78, -524), (0, -510), (82, -524), (84, -486), (0, -470), (-80, -486)], True), SARI, k*.8, 90)
-        for i in range(6): c.boya(elips(-58+i*24, -500+4*cos(i), 5), 200)
-        for i in range(n): u = (i+.5)/n; l, r_ = np.array(ara(Lk, 1.)), np.array(ara(Rk, 1.)); p = l+(r_-l)*u; c.cam(cok([(p[0]-16*e, p[1]-5), (p[0]+16*e, p[1]-5), (p[0]+2, p[1]+30)]), SARI if i % 2 else YAKUT, k*.55, 95+i)
+        # pelerin: solda savrulan bezekli kobalt
+        pl = [(-70, -690), (-150, -600), (-190-ac*40, -440+sal), (-250-ac*90+sal, -250), (-330-ac*150+sal*2, -96+b*2)]; pr = [(-20, -690), (-60, -560), (-70, -400), (-96, -240), (-130-ac*30+sal, -110)]
+        for i in range(3):
+            q = egri([ara(pl, j/8)*(1-i/3)+ara(pr, j/8)*(i/3) for j in range(9)]+[ara(pl, j/8)*(1-(i+1)/3)+ara(pr, j/8)*((i+1)/3) for j in range(8, -1, -1)], True, .5); c.cam(q, (MOR, VISNE, MOR)[i] if not sol else sol[i], k*.8, 45+i, yon=0); c.cz(egri([ara(pl, j/8)*(1-(i+.5)/3)+ara(pr, j/8)*((i+.5)/3) for j in range(1, 9)]), 5, .1, .5, a=200)
+        # uzun çizgili ceket
+        e = 1+ac*.35; Lk = [(-80, -676), (-84, -600), (-62, -508), (-84, -410), (-112*e+sal*.6, -290), (-146*e+sal*1.5, -150+b)]; Rk = [(88, -676), (90, -600), (66, -508), (90, -410), (118*e+sal*.6, -290), (150*e+sal*1.5, -158-b)]
+        n = 12; seritler(c, Lk, Rk, [C_[i % len(C_)] for i in range(n)], .0, .42, k*.62, tohum=50); seritler(c, Lk, Rk, [C_[(i+1) % len(C_)] for i in range(n)], .38, 1., k*.62, tohum=70)
+        gv = egri([ara(Lk, j/10) for j in range(11)]+[ara(Rk, j/10) for j in range(10, -1, -1)], True, .5)
+        with c.icinde(gv): c.golge(gv, (-150, -300), (-40, -320), 150); c.golge(gv, (160, -300), (92, -300), 70)
+        for i in range(5): u = .14+i*.18; p0, p1 = ara(Lk, .45)*(1-u)+ara(Rk, .45)*u, ara(Lk, .97)*(1-u)+ara(Rk, .97)*u; c.cz(egri([p0, p0*.55+p1*.45+(9*sin(i*2+t), 0), p1]), 6.5, .1, .6, a=215)
+        for y0, y1 in ((-532, -496),): c.cam(egri([(-66, y0+4), (0, y0+14), (70, y0+4), (72, y1), (0, y1+12), (-68, y1)], True), SARI, k*.75, 90)
+        for i in range(6): c.boya(elips(-50+i*20, -506+4*cos(i*.9), 4.6), 215)
+        inci(c, [ara(Lk, .985)*(1-u)+ara(Rk, .985)*u+(0, 10*sin(u*pi)) for u in np.linspace(0, 1, 9)], 7.5)
         # kaval ve kollar
         ax = .30+.02*sin(t*2.1); mx, my = 40, -748; ucx = lambda d: (mx+d*cos(ax), my+d*sin(ax))
         for (om, dr, u, th, cc) in (((-78, -640), (4, -528), ucx(120), 110, (ZUMRUT, AK)), ((84, -640), (196, -560), ucx(212), 120, (YAKUT, AK))):
@@ -89,9 +96,9 @@ def kavalci(c, t=0., yuru=0., ac=0., renk=None, sol=None, kafa=0.):
             for i in range(3): v = .2+i*.27; p = np.array(om)*(1-v)+np.array(dr)*v; w = np.array(dr)*(1-v)+np.array(u)*v; c.cz(egri([(p[0]-26, p[1]-12), (p[0]+2, p[1]+4), (p[0]+26, p[1]+2)]), 3.6, a=190); c.cz(egri([(w[0]-20, w[1]-8), (w[0], w[1]+6), (w[0]+20, w[1]+6)]), 3.4, a=190)
             el(c, u[0], u[1]+8, ax-.5 if th == 110 else ax-.9, .86, kur=k*.7, tohum=th+8)
         # yakalık: dilimli omuzluk
-        n2 = 9; dis = [(-126, -606), (-88, -572), (-44, -590), (-14, -560), (24, -584), (62, -560), (92, -588), (128, -600), (112, -672), (52, -712), (-46, -712), (-108, -670)]
+        dis = [(-112, -640), (-84, -606), (-50, -622), (-16, -590), (22, -612), (56, -594), (90, -616), (114, -640), (92, -690), (44, -716), (-38, -716), (-88, -690)]
         q = egri(dis, True, .35); c.cam(q, KEHRI, k*.85, 130)
-        for i in range(5): x = -80+i*40; c.cz(egri([(x*.45, -706), (x*.9, -650), (x*1.1, -596)]), 4, .2, .5, a=200)
+        for i in range(5): x = -80+i*40; c.cz(egri([(x*.45, -710), (x*.85, -664), (x*1.0, -622)]), 4, .2, .5, a=200)
         # baş, külah, tüy
         with c.yer(8, -792, .82, kafa):
             yuz(c, SARI, agiz='kaval', goz=(.5, .2), kur=k, tohum=140, kirp=.9 if (t % 4.3) < .12 else 0)
@@ -114,4 +121,4 @@ def cocuk(c, t=0., r1=GOK, r2=YAKUT, sac=KEHRI, kol=(.6, -.6), bacak=(.25, -.25)
             q = egri([(-40, -128), (0, -136), (40, -128), (44, -70), (g, y1-6), (g*.4, y1+6), (-g*.4, y1+4), (-g, y1-6), (-44, -70)], True, .45); c.cam(q, r1, k, tohum*10+9)
             for x in (-20, 2, 22): c.cz(egri([(x*.5, -62), (x*1.1, -20), (x*1.7, y1-2)]), 4.4, .2, .5, a=190)
             c.cam(egri([(-46, -72), (0, -64), (46, -72), (46, -56), (0, -48), (-46, -56)], True), SARI, k*.75, tohum*10+10); kolciz(1)
-            with c.yer(4, -180, .66, bas): yuz(c, sac, ten=ten, agiz=gulus, goz=goz, kur=k/.66, cocuk=True, sacbicim=sacb, tohum=tohum*10+12, kirp=.92 if ((t+tohum*1.37) % 3.7) < .12 else 0)
+            with c.yer(4, -180, .58, bas): yuz(c, sac, ten=ten, agiz=gulus, goz=goz, kur=k*.9/.58, cocuk=True, sacbicim=sacb, tohum=tohum*10+12, kirp=.92 if ((t+tohum*1.37) % 3.7) < .12 else 0)
