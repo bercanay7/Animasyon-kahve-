@@ -11,4 +11,5 @@
 - **İkinci taze göz ilkinin kaçırdığını buldu:** para kesesi, fare ve insan aynı karede Almanya bağlamında propaganda çağrışımı kuruyordu; fareden örülmüş insan biçimi de öyle. Keseler aynaya, insan biçimli boşluk camsız pencereye döndü; ikisi de sahneyi güçlendirdi. Kırmızı, beyaz, yeşil şeritler yan yana gelince (hele üstünde sarı daireyle) bayrak okunuyor: renk sırası kapakta da, filmde de dağıtıldı.
 - **"Kusur bul" yetmiyor:** ikinci ajana "burada ne olabilirdi" soruldu; tek büyük boşluk ve çentikler o turdan çıktı.
 - **Kredi:** ses 2.939, efekt 53, toplam 2.992 (tavan 3.200). Metin seslendirmeden önce kilitlendi, ikinci ses turu gerekmedi.
+- **Süre:** 1080p çizim 5 işçiyle 34 dakika; plan parçaları ayrı dosyada durduğu için son düzeltmede yalnız sekiz parça yeniden çizildi.
 - **Denetlenemeyen:** sesi bağımsız bir kulak dinlemedi (Neon kotası 29 Aralık'a kadar kapalı); oyunun gerçekten yakalayıp yakalamadığı gerçek bir izleyicide denenmedi.
