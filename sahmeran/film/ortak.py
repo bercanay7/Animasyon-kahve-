@@ -76,3 +76,25 @@ def akan(c, t, duzey=None, hiz=1., faz=0.):
         if s <= 0: continue
         uz = 34*s+155*max(0., s-.5)**1.25+16*math.sin(s*3.1+i)*min(1, s); a = min(1., s*2.2); q = egri([(x-3, y-4), (x-w*.34*a, y+10), (x-w*.26*a, y+uz*.5), (x-w*.5*a, y+uz-w*.5), (x, y+uz+w*.35), (x+w*.5*a, y+uz-w*.5), (x+w*.26*a, y+uz*.5), (x+w*.34*a, y+10), (x+3, y-4)], True, .8); c.dol(q, kr); c.cz(q, 4.5, R('5E0A10')); c.cz(egri([(x-w*.16*a, y+20), (x-w*.12*a, y+uz*.6), (x-w*.24*a, y+uz-w*.6)], False, .8), 3.4, par, uc=.2, ucb=.6)
     if duzey is not None and duzey < H+20: P = [(x, duzey+9*math.sin(x*.009+t*1.7+faz)+6*math.sin(x*.023-t*2.3)+-10*math.exp(-((x-1240)/60)**2)-10*math.exp(-((x-1560)/60)**2)) for x in range(-40, W+60, 40)]; c.dol(cok(P+[(W+60, H+60), (-60, H+60)]), kr); c.cz(cok(P, False), 7, R('5E0A10'), uc=1, ucb=1); c.cz(cok([(a, b+14) for a, b in P], False), 4, par, uc=1, ucb=1)
+# ---- resmin resme dönüşmesi (yaş boya)
+def donus(a, b, s, A=(960, 540, 300), B_=(960, 540, 300), burgu=1.6, tarak=26., tohum=51, yay=700.):
+    """a resmi b'ye akar: A (x, y, yarıçap) a'daki parçadır, B_ onun b'de olacağı yer. burgu: boyanın dönüşü (radyan), tarak: ebru tarağı gibi dalga"""
+    e = ss(s); X, Y = izgara(); cx, cy = kar(A[0], B_[0], e), kar(A[1], B_[1], e); r = math.exp(kar(math.log(A[2]), math.log(B_[2]), e)); dx, dy = X-cx, Y-cy; d = np.hypot(dx, dy)
+    def al(L, Q, th, am):
+        g = th*np.exp(-(d/yay)**1.4); co, si = np.cos(g), np.sin(g); k = Q[2]/r; x, y = Q[0]+(dx*co-dy*si)*k, Q[1]+(dx*si+dy*co)*k
+        if am > .2: x, y = x+am*np.sin(y/83.+1.3)+am*.5*np.sin(y/37.), y+am*.8*np.sin(x/97.)+am*.4*np.sin(x/41.+2)
+        ic = np.clip(np.minimum(np.minimum(x, W-x), np.minimum(y, H-y))/26+.5+kn, 0, 1); x, y = (x*OLC).astype(f32), (y*OLC).astype(f32); return tuple(cv2.remap(q, x, y, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in L), ic
+    kn = gurultu(tohum+3, 40)*1.1; bir = np.ones((PH, PW), f32); th0, th1 = burgu*e**1.4, -burgu*(1-e)**1.4; La, ia = al(a, A, th0, tarak*e) if s < .98 else (a, bir); Lb, ib = al(b, B_, th1, tarak*(1-e)) if s < 1 else (b, bir)
+    g = 2.2*burgu*np.exp(-(d/yay)**1.4); n = gurultu(tohum, 80); co, si = np.cos(g*(e-.5)), np.sin(g*(e-.5)); n = cv2.remap(n, ((cx+dx*co-dy*si)*OLC).astype(f32), ((cy+dx*si+dy*co)*OLC).astype(f32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    m = np.clip((e*2.1-.55-d/2300+n*.13)*7, 0, 1); m = np.where(ib >= ia, 1-(1-m*ib)*(1-(1-ia)*ib), m*ib+0*ia).astype(f32); return karis(Lb, La, m)      # resmin bittiği yerde öbürü görünür
+class Kayit(Cam):
+    """çizimin çizgilerini toplar (cama düşen yerleriyle)"""
+    def __init__(s): super().__init__(); s.L = []
+    def dol(s, *a): pass
+    gecis = yal = allik = dol
+    def cz(s, q, w=6., *a, **k):
+        M = s.B.getTotalMatrix(); p = skia.Path(q); p.transform(M); m = skia.PathMeasure(p, False)
+        while True:
+            L = m.getLength()
+            if L > 30*OLC: n = max(4, int(L/OLC/16)); s.L.append((np.array([[(lambda e: (e.x()/OLC, e.y()/OLC))(m.getPosTan(L*i/(n-1))[0]) for i in range(n)]])[0], w*M.getScaleX()/OLC, L/OLC))
+            if not m.nextContour(): break

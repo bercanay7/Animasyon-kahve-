@@ -37,17 +37,18 @@ def yilanbasi(c, x, y, sc, rot=0., ayna=1, r=ZUMRUT, tac=False, dil=0., goz=1.):
         if goz > .2: q = skia.Path(); q.addCircle(34, -13, 6.5); c.dol(q, SIYAH)
         else: c.cz(cok([(18, -13), (46, -13)], False), 5)
         [c.cz(egri([(-46+i*20, -26), (-36+i*20, -14), (-46+i*20, -2)], False, 1.), 3.5, SARI) for i in range(3)]
-def orgu(c, P, w, n=11, kayma=0.):
+def orgu(c, P, w, n=11, kayma=0., puskul=True, en=None):
     """saç örgüsü: üst üste binen boğumlar, arada altın halka"""
-    o = Omurga(P, [(0, w), (.7, w*.86), (1, w*.34)], 90)
+    o = Omurga(P, en or [(0, w), (.7, w*.86), (1, w*.34)], 90)
     for i in range(n, -1, -1):
         a = o.L*(i+.5)/(n+1); p = o.nok(a, 0); t = np.interp(a, o.s, np.arange(90)); T = o.T[int(t)]; r_ = math.atan2(T[1], T[0]); k = float(np.interp(a, o.s, o.w))
         with c.yer(p[0], p[1], 1., r_):
             for v in (1, -1): q = egri([(-k*.9, v*k*.10), (-k*.2, v*k*1.02), (k*1.0, v*k*.62), (k*1.15, -v*k*.10), (k*.2, -v*k*.05)], True, 1.); c.dol(q, SIYAH); c.cz(egri([(-k*.4, v*k*.62), (k*.3, v*k*.60), (k*.9, v*k*.22)], False, 1.), 3.4, MAVI, uc=.2, ucb=.2)
             if i % 4 == 3: q = skia.Path(); q.addRoundRect(skia.Rect(-7, -k*.95, 9, k*.95), 5, 5); c.yaldizli(q, w=4)
+    if not puskul: return
     e = o.P[-1]; q = egri([e+np.array([-9, -4]), e+np.array([9, -4]), e+np.array([15, 34]), e+np.array([0, 44]), e+np.array([-15, 34])], True, 1.); c.konturlu(q, KIRMIZI, 5)
 def para(c, x, y, r): q = skia.Path(); q.addCircle(x, y, r); c.yaldizli(q, w=max(3, r*.24)); q = skia.Path(); q.addCircle(x, y, r*.56); c.cz(q, max(1.8, r*.13))
-def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac=True, sal=0., gul=0., yas=0., rot=0., kolye=True):
+def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac=True, sal=0., gul=0., yas=0., rot=0., kolye=True, org=None):
     """Şahmeran'ın yüzü: ağır göz kapağı, altın göz, yanaklara tırmanan pul, sıra sıra para, altın taç"""
     ov = lambda a, b, u, v: (lambda p: (p.addOval(skia.Rect(a-u, b-v, a+u, b+v)), p)[1])(skia.Path()); da = lambda a, b, r_: ov(a, b, r_, r_)
     with c.yer(x, y, sc, rot):
@@ -79,7 +80,8 @@ def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac
         else: c.cz(egri([(-32-3*gul, 92-9*gul), (0, 97), (32+3*gul, 92-9*gul)], False, 1.), 4.5)
         c.dol(da(0, 132, 4), R('1C6E68')); c.dol(da(-9, 140, 3), R('1C6E68')); c.dol(da(9, 140, 3), R('1C6E68'))
         for s in (1, -1):
-            if sac: orgu(c, [(s*118, -96), (s*146, 20), (s*(152+sal*8), 150), (s*(136+sal*26), 290), (s*(150+sal*44), 400)], 27)
+            if sac and not (org and s == 1): orgu(c, [(s*118, -96), (s*146, 20), (s*(152+sal*8), 150), (s*(136+sal*26), 290), (s*(150+sal*44), 400)], 27)
+            elif sac: orgu(c, org, 27, max(11, len(org)*4), 0., True, [(0, 27), (1, 25)])
             c.yaldizli(ov(s*122, 74, 15, 20), w=5); [para(c, s*(122+(k-1)*17), 104+abs(k-1)*-6+8, 8.5) for k in range(3)]
         if yas > 0: Y1 = 8+100*yas; q = egri([(56, Y1-26), (66, Y1), (56, Y1+11), (46, Y1)], True, .9); c.yaldizli(q, GUMUS, 4.5); c.cz(egri([(56, 8), (57, Y1-26)], False, 1.), 3.5, R('CFE6EE'), uc=.6, ucb=.6)
         if kolye:
