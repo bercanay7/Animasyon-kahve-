@@ -88,7 +88,7 @@ def D7(t, a, b):
     xs = np.arange(960)[None].repeat(540, 0).astype(f32); g = cv2.GaussianBlur(np.random.default_rng(8).random((540, 960), f32), (0, 0), 9); g = (g-.5)*300; co = np.clip((-80+400*w+g-xs)/70, 0, 1).astype(f32) if w > 0 else BOY()
     if w > 0: T2 = Tuval(YOK); adm(T2); co[~bosmu(T2.a)] = 0
     if el2 > .7: co = cekicbos(co, 1748, 215+kav*.5, .82, math.pi+.10)
-    return kumasa(T.a, 1, coz=co, zoom=(1.02+.04*sg(t, a, b), 960, 600))
+    return kumasa(T.a, 1, coz=co, zoom=(1.02+.13*sg(t, a, b), 1180, 560))
 def D8(t, a, b):
     """gelinlikli Thor, üç yıl, işaret eden parmaklar"""
     u = S('D08', 'üç'); T = Tuval(); yurt(T); G.tam(T, 960, 1050, .375, 'gelin', kas=.15, goz=1.25, bak=.9*math.sin(t*3.2), kirp=kirpma(t), kolye=0., daginik=.0)
@@ -116,7 +116,7 @@ def D11(t, a, b):
         gelinlik(T, 960, Yb, 1.62, 0., 1.6*yay(t, n, 3, 5), .2)
         for s in (1, -1): G.uzuv(T, [(960+s*1050, Yb+230), (960+s*640, Yb+150), (960+s*250, Yb+60)], 170, YES if s > 0 else SOM, 11, KREM); T.yer(960+s*206, Yb+40, 1.55, 0, -s); G.pence(T, 0, 0, 1.); T.yer()
     A_, o, tc = yakin(.55, 0., 0., giysi='er', duv=0, renk=R('A9833F'), sc=.86, Y=560+sal, goz=1.+.55*q, daginik=.55*q, on=on, bak=.8*math.sin(sg(t, a+.2, a+1.9)*math.pi*2)*(t < k), baky=.9*sg(t, n+.25, n+.45), kirp=float(abs(t-a-1.4) < .06 or abs(t-n-.62) < .06 or abs(t-n-.95) < .06))
-    return kumasa(A_, 2, o, zoom=(1.+.05*sg(t, a, b), 960, 560))
+    return kumasa(A_, 2, o, zoom=(1.+.11*sg(t, a, b), 960, 560))
 # ---------- E: giydirme ----------
 def E1(t, a, b):
     """gelinlik aşağıdan yukarı dokunur; iki el etek ucunu yukarı çeker"""

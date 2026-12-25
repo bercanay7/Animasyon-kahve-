@@ -100,7 +100,7 @@ def kapisalon(T):
 def G1(t, a, b):
     """eşikte küçük bir kadın"""
     z = S('G01', 'şiir'); u = sg(t, a+.4, z+.6); T = Tuval(); kapisalon(T); T.dolu([(1180, 834), (1500, 832), (1210, 1080), (700, 1080)], R('8A5A38'), None); A_ = T.a; X = 1340-330*ss(u); ad = math.sin(t*7)*(0 < u < 1); oyuncu(A_, 'kizkardes', X, 850+90*ss(u), 600+150*ss(u), kirp=kirpma(t), egik=.03*ad, bas=.05+.05*math.sin(t*1.7)); G2_ = ss(sg(t, z-.2, z+.5))
-    return kumasa(A_, 1, zoom=(1.02+.05*sg(t, a, b)+.20*G2_, X, 560), isik=1.)
+    return kumasa(A_, 1, zoom=(1.02+.12*sg(t, a, b)+.16*G2_, X, 560), isik=1.)
 def halkalar(T, x, y, s, isil=0.):
     for i, dy in enumerate((-70, 0, 70)): T.dolu([(x-104*s, y+(dy-26)*s), (x+104*s, y+(dy-34)*s), (x+108*s, y+(dy+22)*s), (x-108*s, y+(dy+30)*s)], KIR, KAH, 9); [T.dolu([(x+(q*52)*s+dx*s, y+(dy-2+dz)*s) for dx, dz in ((0, -17), (14, 0), (0, 17), (-14, 0))], ALT, None) for q in (-1, 0, 1)]; T.cizgi([(x-96*s, y+(dy-20)*s), (x+96*s, y+(dy-28)*s)], R('E58A6A'), 6)
 def G2(t, a, b): return np.ascontiguousarray(_G2(t, a, b)[:, ::-1])          # kadın kapı tarafında, sağda (G1 ve G3 ile aynı)
@@ -170,7 +170,7 @@ def H7(t, a, b):
     """halka düşer, döner, durur"""
     k = S('H07', 'çekiç')-.05; F = kumas(1).tel().copy()*.95; u = sg(t, a+.15, a+.75); y = 700-900*(1-u*u); w = t-(a+.75); z = 20*abs(math.sin(w*9))*math.exp(-w*2.6) if w > 0 else 0; q = math.exp(-max(0, w)*1.5); ey = .30+.55*abs(math.cos(max(0, w)*(5+3*w)))*q if w > 0 else .8; X = 860+110*sg(t, a+.75, a+2.2)
     T = Tuval(YOK); p = [(X+math.cos(v)*150, y-z+math.sin(v)*150*ey) for v in np.linspace(0, 2*math.pi, 29)[:-1]]; T.cizgi(p, KAH, 62, True); T.cizgi(p, KIR, 44, True); [T.dolu([(X+math.cos(v)*150+dx, y-z+math.sin(v)*150*ey+dy) for dx, dy in ((0, -11), (10, 0), (0, 11), (-10, 0))], ALT, None) for v in np.linspace(0, 2*math.pi, 13)[:-1]]; m = cv2.resize((~bosmu(T.a)).astype(np.uint8), (1920, 1080), interpolation=cv2.INTER_NEAREST) > 0; G_ = kumas(1).doku(T.a, yas=.6); K = kumas(1); mm = cv2.remap((~bosmu(T.a)).astype(np.uint8), K.mx/2, K.my/2, cv2.INTER_NEAREST) > 0; sh = cv2.GaussianBlur(np.roll(mm.astype(f32), (int(26+(700-y)*.2), 14), (0, 1)), (0, 0), 14)[..., None]; F = F*(1-.6*sh); F = np.where(mm[..., None], G_, F)
-    c = sg(t, k-.2, k); F = metal.koy(F, CEK, 1300, 900-1000*(1-c*c), 520, golge=(12, 30, 22, .7*c), isik=1.) if c > 0 else F; F = dalga(F, 1300, 760, t, k, 22, 1600); return F
+    c = sg(t, k-.2, k); F = metal.koy(F, CEK, 1300, 900-1000*(1-c*c), 520, golge=(12, 30, 22, .7*c), isik=1.) if c > 0 else F; F = dalga(F, 1300, 760, t, k, 22, 1600); z = 1.+.09*sg(t, a, b); return cv2.warpAffine(F.astype(f32), np.float32([[z, 0, 1050*(1-z)], [0, z, 700*(1-z)]]), (1920, 1080), borderMode=cv2.BORDER_REFLECT)
 # ---------- I: son ----------
 def I1(t, a, b):
     """şiirin son dizeleri yazılır; altta bir an görünen gelini satır yazmaz"""
