@@ -31,4 +31,7 @@ Camaltı resmi: boya camın arkasında, folyo ve sim ışıkta oynar. Telefonun 
 - Muska, dua, şifa inancı özendirilmez; "kıyamet günü" sözü gerekirse "o gün" diye geçilir.
 - Anlatı kolları karışmaz: hangi ayrıntı hangi koldan, açıklamada yazılır. Bir bölgenin anlatısı "doğru" ilan edilmez.
 - 2023 dizisinin görseline yaklaşılmaz.
-- Kredi: seslendirmeden önce karakter × çekim söylenip onay alınır.
+- Kredi: kullanıcı onayladı (25 Aralık: "İstediğin krediyi onaylıyorum kaç olursa olsun"; yalnız bu film). Merkezin kendi sınırı 8.000; aşılacaksa durup söylenir. Metin olgu denetiminden geçmeden ses üretilmez.
+
+## Kullanıcının beklentisi (25 Aralık)
+"Görsel olarak animasyonlarda, geçişlerde ve yönetmenlikte nasıl şeyler sergileyeceğini sabırsızlıkla bekliyorum." Çıta Truva. Geçişler dünyanın malzemesinden (cam) doğar. Haber iki kez: oyunu ele vermeyen pilot ve bitmiş film.
