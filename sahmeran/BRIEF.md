@@ -8,23 +8,17 @@
 Bir sırrı tutamayan adamın hikâyesi; ama asıl sır yılanlardan saklanan: **Şahmeran'ın öldüğünü hâlâ bilmiyorlar.**
 
 ## Oyun (biçim = konu)
-Tarsus'ta anlatılan inanışa göre Şahmeran, yılanlara "hamama, oradan da bir düğüne gidiyorum" deyip çıktı. Yılanlar yeryüzünden gelen **davul sesini** duydukça düğün sürüyor sanıyor. Davul susarsa öldüğünü anlayacaklar. Bu yüzden Tarsus'ta davul hiç susmasın denir.
-- Filmin müziğinde ilk saniyeden beri tek bir davul vurur. İzleyici onu müzik sanır.
-- Sonda söylenir: o davul müzik değildi. Yılanlar bu filmi de dinliyordu; sen de baştan beri onlardan bir şey sakladın.
-- Son hareket izleyicinin elinde: video bitince davul susar. Bitiş kartında davul hâlâ vurur; en son karede kesilir.
-- Yardımcı iz: onu görenin derisinde çıkan pul, ekranın kenarında çok yavaş büyür (camın üstünde). Davul oyununu bölerse atılır; pilotta karar.
+Tarsus'ta ve Karataş'ta anlatılan inanış: yılanlar davulu duydukça Şahmeran'ı düğünde sanıyor, susarsa öldüğünü anlayacaklar. Film bunun üstüne üç gizli şey kurar:
+1. **Ses yalan söyler, resim doğruyu gösterir.** İzleyici önce "ses ile görüntü tutmuyor, hata mı var?" der (Truva'daki "video niye durdu" gibi).
+2. **Anlatıcı izleyiciye değil yılanlara anlatır.** "Siz" sözü baştan beri onlaradır.
+3. **Davul müzik değildir.** Video bitince susacak; son söz filmi başa bağlar.
+Orta oyun: camın kenarında büyüyen pul.
 
 ## Görsel dünya
 Camaltı resmi: boya camın arkasında, folyo ve sim ışıkta oynar. Telefonun ekranı da cam. Resim kendi çizimimiz; gelenek anonim, yaşayan ustaların tek tek işleri kopyalanmaz. Açık lisanslı örnek aranıyor.
 
-## Omurga (taslak)
-1. Kanca: sır. "Sana bir şey söyleyeceğim. Yalnız sessiz ol, aşağıda duyan var."
-2. Bal kuyusu, arkadaşların ipi bırakması, yılanlar, Şahmeran.
-3. Söz: yerini söyleme, hamama gitme.
-4. Hasta padişah, vezirin bildiği iz, bütün şehrin hamama sokulması.
-5. Bedel: Camsab konuşur. Şahmeran ona yine de yardım eder (üç su).
-6. Vezir ölür, padişah iyileşir, Camsab bilge olur. İhanet ödüllendirilir; hüküm açık.
-7. Asıl sır: yılanlar bilmiyor. Davul.
+## Omurga
+`senaryo.md` (v1).
 
 ## Sınırlar
 - Yazılı kolda Camasb Danyal peygamberin oğludur: peygamber adı ve figürü filme girmez, halk anlatısının oduncusu esas alınır.
