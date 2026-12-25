@@ -38,7 +38,7 @@ def gelincikler(c, t, t0=0.): [gelincik(c, x, y, r, a, .045*math.sin(t*1.25+x*.0
 @bellek
 def b_gok():
     c = Cam(2600, 1200); c.gecis(kutu(0, 0, 2600, 1200), (0, 0), (0, 1000), R('0A1736'), R('24506B')); g = np.random.default_rng(12)
-    for i in range(110): x, y = g.uniform(0, 2600), g.uniform(0, 640); yildiz(c, x, y, float(g.choice([4, 5, 7, 10, 14], p=[.35, .3, .2, .1, .05])), i, n=int(g.choice([4, 5, 8])))
+    for i in range(110): x, y = g.uniform(0, 2600), g.uniform(0, 640); yildiz(c, x, y, float(g.choice([4, 5, 7, 10, 14], p=[.35, .3, .2, .1, .05])), i, n=int(g.choice([5, 7, 8])))
     c.yaldizli(daire(1560, 250, 120), GUMUS, 8); c.cz(daire(1560, 250, 96), 3.5); [c.cz(egri([(1560+a, 250+b-8), (1560+a+12, 250+b+4), (1560+a, 250+b+14)], False, 1.), 4, R('5C6470')) for a, b in ((-40, -30), (30, 20), (-20, 40), (50, -40))]
     for k in range(3): w = 150+k*34; c.cz(daire(1560, 250, w), 3.5, R('C9D2DE', 120-k*30))
     return c.levha()

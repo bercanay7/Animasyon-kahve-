@@ -108,7 +108,7 @@ def hamam_ic():
     c = Cam(2300, 1320); c.gecis(kutu(0, 0, 2300, 1320), (0, 0), (0, 1300), R('16404E'), R('2E7A7A')); X = 1150
     q = egri([(X-820, 620), (X-760, 250), (X-420, 0), (X, -70), (X+420, 0), (X+760, 250), (X+820, 620)], True, .9); c.konturlu(q, R('1C5560'), 10); [c.cz(egri([(X+k*820, 620), (X+k*700, 260), (X, -60)], False, 1.), 4, R('123C46')) for k in (-.8, -.5, -.2, .2, .5, .8)]
     for r, n, s in ((150, 6, 30), (290, 11, 25), (430, 16, 21), (570, 20, 17)):
-        for i in range(n): a = math.pi+(i+.5)*math.pi/n; yildiz(c, X+r*1.3*math.cos(a), 610+r*1.04*math.sin(a), s, a, (1., .93, .66), 6)
+        for i in range(n): a = math.pi+(i+.5)*math.pi/n; yildiz(c, X+r*1.3*math.cos(a), 610+r*1.04*math.sin(a), s, a, (1., .93, .66), 8)
     c.konturlu(kutu(-20, 610, 2320, 1000), R('3C8C8A'), 8)
     for i in range(6): x = 190+i*384; k = birles(kutu(x-120, 760, x+120, 1000), daire(x, 760, 120)); c.konturlu(k, R('16505A'), 8); c.cz(birles(kutu(x-136, 760, x+136, 1000), daire(x, 760, 136)), 7, R('BFE0D8'), uc=1, ucb=1); c.yaldizli(egri([(x-54, 920), (x+54, 920), (x+40, 980), (x-40, 980)], True, .7), GUMUS, 5); c.yaldizli(kutu(x-7, 850, x+7, 900, 3), w=4)
     c.konturlu(kutu(-20, 1000, 2320, 1340), R('A9CFC8'), 8); [c.cz(cok([(i*170-300+(1150-i*170)*.0, 1340), (X+(i*170-X)*.72, 1000)], False), 4, R('6FA8A2'), uc=1, ucb=1) for i in range(15)]; [c.cz(cok([(-20, y), (2320, y)], False), 4, R('6FA8A2'), uc=1, ucb=1) for y in (1060, 1140, 1240)]
@@ -131,7 +131,7 @@ def D6(t):
     a0 = Z['D06'][0]-.4; e = Z['D06'][1]; u = hat(t, a0, e+.3); a, b = Cam(), Cam(); 
     with kam(a, 960, kar(430, 540, ss(u)), 1.12-.1*ss(u)): a.koy(hamam_ic(), -190, -60)
     k = gir(hat(t, sz('D06', 'bütün')-.4, sz('D06', 'bütün')+.2)); x = kar(-300, 420, gir(hat(t, a0+.4, a0+1.3)))
-    insan(b, x, 1330, 1.55, 1, 'vezir', 'vezir', don=.65, kollar=[dict(P=[(-92, -420), (-170, -300), (-70, -240)], el_poz='tut'), dict(P=[(92, -420), (kar(150, 230, k), kar(-300, -470, k)), (kar(110, 360, k), kar(-210, -560, k))], el_poz='isaret' if k > .4 else 'tut')], kafa_=dict(gul=.8, kas=-.8, agiz=.8*soyler(t, 'D06')*(t > sz('D06', 'bütün')-.1), bak=(.6, -.1)))
+    insan(b, x, 1330, 1.55, 1, 'vezir', 'vezir', don=.65, kollar=[dict(P=[(-92, -420), (-170, -300), (-70, -240)], el_poz='tut'), dict(P=[(92, -420), (kar(150, 262, k), kar(-300, -330, k)), (kar(110, 338, k), kar(-210, -470, k))], el_poz='isaret' if k > .4 else 'tut')], kafa_=dict(gul=.8, kas=-.8, agiz=.8*soyler(t, 'D06')*(t > sz('D06', 'bütün')-.1), bak=(.6, -.1)))
     L = ust(b.diz(), ust(buhar(t, .15+.35*u), ust(isinlar(t), a.diz())), .4, 12, 16, 18); return dict(L=ust(buhar(t*1.2, .12+.30*u, 63, 300), L), isik=(.2*math.sin(t), -.35), parlak=1.25, arka=.06)
 SIRTLAR = [(TEN, SIYAH, 'halk1'), (R('C98A5E'), R('8E877A'), 'halk3'), (R('DDAA7C'), R('4A2A16'), 'halk2')]
 def sirt(c, ten, sac, kivir=False):

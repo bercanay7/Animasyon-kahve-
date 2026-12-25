@@ -48,11 +48,11 @@ class Cam:
     def allik(s, x, y, r, h, a): s.B.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(skia.Point(x, y), r, [R(h, a), R(h, 0)])))
     def cz(s, q, w=6., r=SIYAH, uc=.25, ucb=.25, n=None):
         """fırça çizgisi: uçları incelen, kalınlığı oynayan çizgi"""
-        m = skia.PathMeasure(q, False)
+        m = skia.PathMeasure(q, False); M = s.B.getTotalMatrix(); olc = math.hypot(M.getScaleX(), M.getSkewY())/s.k
         while True:
             L = m.getLength()
             if L > 1:
-                k = n or max(24, int(L/7)); P, N, G = [], [], []
+                k = n or max(14, int(L*olc/5.5)); P, N, G = [], [], []
                 for i in range(k+1):
                     u = i/k; p, t = m.getPosTan(L*u); P.append((p.x(), p.y())); N.append((-t.y(), t.x())); e = 1. if m.isClosed() else min(1., uc+(1-uc)*min(1., u/.16))*min(1., ucb+(1-ucb)*min(1., (1-u)/.16)); G.append(w*.5*e*(1+.16*math.sin(u*L*.021+P[0][0])+.08*math.sin(u*L*.067+P[0][1])))
                 P, N, G = np.array(P), np.array(N), np.array(G)[:, None]; s.dol(cok(np.vstack([P+N*G, (P-N*G)[::-1]])), r)
