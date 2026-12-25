@@ -1,0 +1,15 @@
+import sys; from figur import *
+def zem(c, a, b): c.gecis(kutu(0, 0, W, H), (0, 0), (0, H), R(a), R(b))
+if __name__ == '__main__':
+    c = Cam(); zem(c, '1B3E55', '0B5B4C')
+    for i, (p, a) in enumerate((('acik', True), ('uzan', True), ('isaret', False), ('tut', False), ('firca', False))): el(c, 170+i*300, 260, 1.35, 0, 1, p, avuc=a)
+    el(c, 1700, 260, 1.35, 0, -1, 'acik', pul=1.)
+    for i, t in enumerate(('camsab', 'vezir', 'padisah', 'oduncu1', 'halk1', 'halk3', 'davulcu')): kafa(c, 150+i*270, 800, 1.0, (-.6, .5, 0, .8, -.8, .3, 0)[i], tip=t, kas=(0, -1, .5, 0, 1, 0, 0)[i], agiz=(0, .0, 0, 1, 0, 0, 0)[i], sakal=None)
+    yaz(isle(c, (.2, -.2)), sys.argv[1]+'_1.jpg')
+    c = Cam(); zem(c, '3A2A55', '1E4A5C')
+    insan(c, 220, 1000, 1.05, kollar=[dict(P=[(-92, -420), (-170, -300), (-90, -220)], el_poz='acik', avuc=True), dict(P=[(92, -420), (180, -300), (150, -170)], el_poz='tut')], don=.4)
+    insan(c, 620, 1000, 1.1, tip='vezir', kiy='vezir', kollar=[dict(P=[(-92, -420), (-160, -280), (-60, -230)], el_poz='tut'), dict(P=[(92, -420), (190, -330), (270, -430)], el_poz='isaret')], don=-.5, kafa_=dict(kas=-1, gul=.6))
+    insan(c, 1000, 1000, 1.0, tip='oduncu1', kiy='oduncu1', kollar=[dict(P=[(92, -420), (180, -300), (240, -380)], el_poz='tut')], don=.5, yurur=.6)
+    kup(c, 1240, 960, 1.1, bal=1.); tas_(c, 1460, 960, 1.); tac_(c, 1700, 900, .8, .2); tarak(c, 1450, 760, 1.1, .3); selvi(c, 1250, 760, 420); ev(c, 1700, 640, 190, 220); ev(c, 1480, 560, 190, 160, AK, MAVI, NARC, True)
+    yilancik(c, [(1240, 240), (1300, 180), (1380, 260), (1460, 170), (1540, 200)], 34, dil=1.); yilancik(c, [(1600, 240), (1660, 180), (1720, 240), (1800, 120)], 40, MAVI, AK, agiz=1., bak=-1.2)
+    yaz(isle(c, (.2, -.2)), sys.argv[1]+'_2.jpg')

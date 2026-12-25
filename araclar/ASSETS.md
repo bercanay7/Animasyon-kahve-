@@ -86,3 +86,4 @@
 | IS-Net kesim ağı (`isnet.onnx`; depoda yok) | github.com/xuebinqin/DIS | Apache-2.0 | yalnız araç; filmde kesim sonucu var |
 | Thor filmi (25 Aralık 2026): Nasjonalmuseet örtüleri OK-17385, OK-01707, OK-08318 ve gelin tacı OK-02787; Skåne gümüş çekici SHM 9822:810 | nasjonalmuseet.no nesne sayfaları, Commons (SHM) | ayrıntı `thor/VARLIKLAR.md` | CC BY 4.0 (künye açıklamada, değişiklik yazılı) |
 | Crimson Pro (Thor kapanış kartı) | github.com/Fonthausen/CrimsonPro | OFL 1.1 | `thor/font/CrimsonPro-OFL.txt` |
+| skia-python 144.1 (Şahmeran çizim aracı, 25 Aralık 2026) | pypi.org/project/skia-python, github.com/kyamagu/skia-python | BSD-3-Clause (paket METADATA: BSD License) | yalnız araç; depoda dosyası yok |
