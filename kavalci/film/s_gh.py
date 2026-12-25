@@ -16,55 +16,51 @@ def G1(t):
             with v.yer(x+r.uniform(-120, 160)*(1-g), y+300*(1-g), .95, (1-g)*r.uniform(-2, 2)): fare(v, t, FR3[i % 3], tohum=i, kos=.3+.5*(a > .6))
     return dict(v=v, kay=kay, odak=[(960, 900, 700, .4), sagdan(t)], E=1.1)
 KS = [(500, KOBALT, GOK, 'bone', YAKUT, 1.2, 62), (800, ZUMRUT, YOSUN, 'ortu', AK, 1., 71), (1110, YAKUT, KEHRI, 'bone', MOR, 1.3, 83), (1410, TURKU, SARI, 'ortu', ACIK, 1.05, 95), (1700, MOR, VISNE, 'bone', ZUMRUT, 1.15, 57)]
+def _ayna(v, x, y, s, i, t, sac, ten=TEN):
+    """el aynası: içinde tutanın kendi yüzü"""
+    with v.yer(x, y, s): v.cam(uzuv([(0, 62), (0, 120), (0, 176)], [22, 18, 26], 5), KEHRI, 7, 300+i); v.cam(elips(0, 0, 86), KEHRI, 9, 310+i); v.cam(elips(0, 0, 68), 'C4DDEA', 8, 320+i)
+    with v.yer(x, y, s):
+        with v.icinde(elips(0, 0, 64)):
+            with v.yer(2, 6, .52, 0, -1): yuz(v, sac, ten=ten, agiz='kapali', goz=(.35, 0), kas=.9, kur=8, tohum=330+i, sacbicim='kase')
+        v.kursun(elips(0, 0, 68), 8)
+KS3 = [(520, KOBALT, GOK, 'bone', YAKUT, 1.15, 62, '5A3418'), (1040, ZUMRUT, YOSUN, 'yok', AK, 1., 71, 'E0B070'), (1560, YAKUT, KEHRI, 'cicek', MOR, 1.05, 95, '7A4A26')]
 def G2(t):
-    """her suçlamada bir kese açılır; içinden altın değil, fare çıkar"""
-    v = Vit(); u = t-G2T; kay = 12*(u-3); v.koy(gokyuzu(83, 2300, 1120, GECE, 1, 70, (GECE, KOBALT, ton(KOBALT, .8))), -kay*.4-100, 0); v.koy(yer_(8, 2600, 820, 1090), -kay-90, 0); v.kur = 9
+    """suçu kendilerinde bulurlar: her suçlamada bir ayna kalkar, içinde kendi yüzleri"""
+    v = Vit(); u = t-G2T; kay = 12*(u-3); v.koy(gokyuzu(83, 2300, 1120, GECE, 1, 70, (GECE, KOBALT, ton(KOBALT, .8))), -kay*.4-100, 0); v.koy(yer_(8, 2600, 820, 1090), -kay-90, 0); v.kur = 9; pr = 0.; O = []
     with v.yer(KX, KY-10, .92): kiz(v)
-    an = [sz('G02', 'kendilerinde')+.1, sz('G02', 'cimrilik')-.1, sz('G02', 'cimrilik')+.5, sz('G02', 'akılsızlık')-.1, sz('G02', 'akılsızlık')+.45]
-    ONDE = []
-    for i, (x, r1, r2, bs, br, gn, th) in enumerate(KS):
-        a = t-an[i]; b = yumusak(t, an[i]-.45, an[i]); xx = x-kay; ky = .50+.06*b
-        with v.yer(xx, 985, 1.02): yetiskin(v, t, r1, r2, ('5A3418', 'E0B070', '2E2014', '7A4A26', 'C9C2B4')[i], ('bone', 'yok', 'bone', 'cicek', 'yok')[i], br, kas=.9*b, goz=(.10, .75*b), agiz='kapali', kol=(-.12, ky), genis=gn, tohum=th, egil=.03*b)
-        kx, kz = xx+118+20*b, 985-250                                   # elindeki kese
-        ag = esnek(ara_(t, an[i]-.1, an[i]+.25), 1.2) if a > -.1 else 0; v.cam(egri([(kx-30, kz-34), (kx-58, kz+24), (kx-44, kz+74), (kx, kz+88), (kx+44, kz+74), (kx+58, kz+24), (kx+30, kz-34)], True, .5), (KEHRI, KAHVE, 'B98A4A', KEHRI, KAHVE)[i], 9, 200+i); v.cam(egri([(kx-30-14*ag, kz-34-12*ag), (kx, kz-24), (kx+30+14*ag, kz-34-12*ag), (kx+24, kz-54-16*ag), (kx-24, kz-54-16*ag)], True, .4), YAKUT, 7, 210+i); v.cz(egri([(kx-26, kz+6), (kx-34, kz+52)]), 4); v.cz(egri([(kx+24, kz+6), (kx+30, kz+52)]), 4)
-        if a > 0:
-            q = min(1, a/.75); X_ = kx+10+a*(250+i*16); Y_ = kar(kz-50, 975-(i % 2)*40, q*q)-150*math.sin(q*math.pi)
-            if X_ < 2080: ONDE.append((X_, Y_, kar(.4, 1.2, min(1, q*1.6)), 1.0*math.sin(q*math.pi)*(q < 1), i))
-            for j in range(3):                                        # birkaç altın da düşer
-                q2 = a-.05*j; 
-                if q2 > 0 and kz-40+900*q2*q2-260*q2 < 1080: v.cam(elips(kx+(j-1)*46*q2*3, kz-40+900*q2*q2-260*q2, 15*abs(math.cos(q2*9+j))+2, 15), SARI, 5, 220+j)
-    for X_, Y_, sc, rt, i in ONDE:
-        with v.yer(X_, Y_, sc, rt): fare(v, t, FR3[i % 3], tohum=i, kos=1)
-    return dict(v=v, kay=kay, odak=[(1100, 560, 700, .35), sagdan(t)], E=1.12)
-BX, BY, BS_ = 1080, 1012, 2.62
+    an = [sz('G02', 'kendilerinde')+.05, sz('G02', 'cimrilik')-.05, sz('G02', 'akılsızlık')-.05]
+    for i, (x, r1, r2, bs, br, gn, th, sc) in enumerate(KS3):
+        k = esnek(ara_(t, an[i]-.45, an[i]+.12), .9); xx = x-kay; al = kar(.12, 1.22, k); sx = 62*gn; d = (sx+104*math.sin(al)+92*math.sin(al*1.5), -470+104*math.cos(al)+92*math.cos(al*1.5)); mx, my = xx+(d[0]+18)*1.02, 985+d[1]*1.02-150
+        with v.yer(xx, 985, 1.02): yetiskin(v, t, r1, r2, sc, bs, br, kas=.9*k, goz=(.15+.75*k, .1-.25*k), agiz='kapali', kol=(-.12, .02), genis=gn, tohum=th, egil=-.02*k)
+        q = max(0, t-an[i]-.05); pr = math.exp(-q*4) if t > an[i]+.05 else 0; _ayna(v, mx, my, 1.12, i, t, sc); O.append((mx, my, 130, .25*k+1.1*pr))
+        with v.yer(xx, 985, 1.02): v.cam(uzuv([(sx, -474), (sx+104*math.sin(al), -470+104*math.cos(al)), d], [64, 62, 74], 9), ton(r1, .88), 9, th+6); el(v, d[0]+10*math.sin(al*1.5), d[1]+10*math.cos(al*1.5), pi/2-al*1.5, .74, TEN, 7, tohum=th+8)
+    return dict(v=v, kay=kay, odak=O+[(1040, 520, 700, .25), sagdan(t)], E=1.12)
+BX, BY, BS_ = 1080, 1000, 2.62; PEN_ = kemer(-122, 0, 244, 336)   # camsız pencere: bilinmeyen neden
 @bellek
 def _yigin():
-    """çocuk biçimli boşluğu dolduran fareler: yer, açı, boy, geliş sırası"""
-    r = R_(21); P = []; q = COCUK_YOL
+    """camsız pencereyi dolduran fareler: yer, açı, boy, geliş sırası"""
+    r = R_(21); P = []; q = PEN_
     for _ in range(5000):
-        x, y = r.uniform(-100, 105), r.uniform(-345, -6)
-        if q.contains(x, y) and all((x-a[0])**2+((y-a[1])*1.35)**2 > 34**2 for a in P): P.append((x, y))
-    P.sort(key=lambda a: -a[1]+r.uniform(-60, 60)); return [(x, y, r.uniform(-.9, .9), r.uniform(.30, .40), i, r.random() < .5) for i, (x, y) in enumerate(P)]
+        x, y = r.uniform(-120, 120), r.uniform(-330, -8)
+        if q.contains(x, y) and all((x-a[0])**2+((y-a[1])*1.35)**2 > 37**2 for a in P): P.append((x, y))
+    P.sort(key=lambda a: -a[1]+r.uniform(-60, 60)); return [(x, y, r.uniform(-.45, .45), r.uniform(.33, .42), i, r.random() < .5) for i, (x, y) in enumerate(P)]
 N5 = NOTA['k5']
 def G3(t):
-    """göz alan tek bir boşluk; fareler gelip onu kapatır, ışık diner. Beş notada akıp giderler"""
+    """göz alan camsız bir pencere; fareler gelip onu kapatır, ışık diner. Beş notada akıp giderler"""
     v = Vit(); u = t-G3T; kay = 5*(u-5); from s_ef import _duvar; v.koy(_duvar(9), -kay-60, -20); v.kur = 10; Y = _yigin(); n = len(Y); t0, t1 = Z['G03'][0]+1.5, sz('G03', 'neden', 1)+.3; cx = BX-kay
     with v.yer(KX, KY, .92): kiz(v)
-    # ışıktan gözünü sakınan iki kasabalı
-    gun_ = 1-ss(ara_(t, t0+.4, t1)) if t < N5[0] else ss(ara_(t, N5[0], N5[4]+.4))
-    for x, sg, i in ((590, 1, 0), (1600, -1, 2)):
-        with v.yer(x-kay, 1000, .80): yetiskin(v, t, KS[i][1], KS[i][2], '5A3418', ('bone', 'yok')[i > 0], KS[i][4], goz=(.8*sg*(1-gun_), .2), kirp=0, kol=(kar(.2, 1.5, gun_)*(sg > 0)-.2*(sg < 0), kar(-.2, -1.5, gun_)*(sg < 0)+.2*(sg > 0)), tohum=61+i*7, egil=-.05*sg*gun_, kas=.8*gun_) if False else yetiskin(v, t, KS[i][1], KS[i][2], '5A3418', ('bone', 'yok')[i > 0], KS[i][4], goz=(.8*sg*(1-.6*gun_), .3*gun_), kol=((kar(.25, 2.0, gun_), -.15) if sg > 0 else (.15, kar(-.25, -2.0, gun_))), tohum=61+i*7, egil=-.06*sg*gun_, kas=.8*gun_)
-    with v.yer(cx, BY, BS_): v.cam(COCUK_YOL, 'FFFFFF', 7, 1, oyna=0)
+    dis = kemer(cx-122*BS_-34, BY+6, 244*BS_+68, 336*BS_+40); v.cam(dis, KEHRI, 11, 5, oyna=.06); inci(v, kemer(cx-122*BS_-17, BY+6, 244*BS_+34, 336*BS_+20), 7)
+    with v.yer(cx, BY, BS_): v.cam(PEN_, 'FFFFFF', 5, 1, oyna=0)
     K_dis = []
     with v.yer(cx, BY, BS_):
         ek = 0
-        with v.icinde(COCUK_YOL):
+        with v.icinde(PEN_):
             for x, y, a, s, i, ay in Y:
                 g = t0+(t1-t0)*(i/n)**.85; c = t-(N5[0]+.05+i/n*1.9)
                 if t < g or c > 0: K_dis.append((x, y, a, s, i, ay, g, c)); continue
                 q = esnek((t-g)/.3, 1.6); v.kur = 3.4
                 with v.yer(x, y, s*max(.05, q)*1.18, a, -1 if ay else 1): fare(v, t, FR3[i % 3], tohum=i, kos=.06, kur=3.4/s*.5)
-        v.kursun(COCUK_YOL, 7)
+        v.kursun(PEN_, 5)
     v.kur = 8
     for x, y, a, s, i, ay, g, c in K_dis:
         X_, Y_ = cx+x*BS_, BY+y*BS_
@@ -75,6 +71,10 @@ def G3(t):
         elif g-t < .85:                                                # koşup zıplar
             q = 1-(g-t)/.85; yon = -1 if i % 2 else 1; gx = X_-yon*1100; xx = kar(gx, X_, ss(q)); yy = kar(1000-(i % 3)*30, Y_, ss(max(0, q-.45)/.55)); 
             with v.yer(xx, yy, .92, 0, yon): fare(v, t, FR3[i % 3], tohum=i, kos=1)
+    # ışıktan gözünü sakınan iki kasabalı
+    gun_ = 1-ss(ara_(t, t0+.4, t1)) if t < N5[0] else ss(ara_(t, N5[0], N5[4]+.4))
+    for x, sg, i in ((500, 1, 0), (1660, -1, 2)):
+        with v.yer(x-kay, 1000, .80): yetiskin(v, t, KS[i][1], KS[i][2], '5A3418', ('bone', 'yok')[i > 0], KS[i][4], goz=(.8*sg*(1-.6*gun_), .3*gun_), kol=((kar(.25, 2.0, gun_), -.15) if sg > 0 else (.15, kar(-.25, -2.0, gun_))), tohum=61+i*7, egil=-.06*sg*gun_, kas=.8*gun_)
     dl = ara_(t, t0, t1) if t < N5[0] else 1-ara_(t, N5[0], N5[4]); X, YY_ = izgara(); 
     pa = yumusak(t, Z['G04'][0], Z['G04'][0]+.8)*(1-yumusak(t, N5[0]-.1, N5[0]+.4)); su = 1-.6*pa*(1-np.exp(-(((X-cx)/330)**2+((YY_-560)/470)**2)))
     return dict(v=v, kay=kay, odak=[(cx, 560, 420, 1.5*(1-dl)**1.2+.22), sagdan(t, 1.3)], hale=.15+.35*(1-dl), sus=su.astype(f32), E=1.02)

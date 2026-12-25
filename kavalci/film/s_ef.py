@@ -7,22 +7,33 @@ def _izduser(v, t, f, r, s):
     with v.yer(0, b, s):
         for i in (0, 1): a = math.sin(f+i*math.pi)*.7; v.cam(uzuv([(0, -118), (50*math.sin(a), -62), (90*math.sin(a)-14*max(0, math.cos(f+i*math.pi)), -6)], [34, 28, 20], 6), r[1], 3, 1); v.cam(uzuv([(0, -214), (44*math.sin(-a)+8, -172), (70*math.sin(-a)+26, -140)], [28, 24, 18], 5), r[0], 3, 2)
         v.cam(egri([(-34, -234), (34, -234), (44, -108), (-46, -106)], True, .4), r[0], 3, 3); v.cam(elips(8, -286, 46, 50), r[2], 3, 4)
+def _sirt(x): return 1010-560*ss(ara_(x, 800, 1560))+150*ss(ara_(x, 1560, 2150))
 def E1(t):
-    v = Vit(); u = t-T1; hx, hy = 1480, 560; tp = .35+.65*yumusak(t, sz('E01', 'tepeye')-.7, sz('E01', 'tepeye')+.2)
-    if tp > 0:
-        v.cam(egri([(960, 1010), (1130, 800), (1290, 520), (hx, 400), (1680, 500), (1860, 800), (2010, 1010), (1500, 1040)], True, .5), karis('000000', ton(ZUMRUT, .8), tp), 4, 5)
-        for i in range(4): v.cam(egri([(1010+i*90, 1010-i*8), (1180+i*52, 800-i*66), (hx, 690-i*78), (1800-i*56, 800-i*66), (1960-i*92, 1010-i*8), (1500, 1036-i*6)], True, .5), karis('000000', (ton(ZUMRUT, .8), YOSUN, ZUMRUT, ton(YOSUN, 1.15))[i], tp), 4, 6+i)
+    """zemine düşen ışık: çocuklar kapıdan çıkar, sırta tırmanır, sırtın ardında tek tek kaybolur"""
+    v = Vit(); u = t-T1; tp = .30+.70*yumusak(t, sz('E01', 'tepeye')-.7, sz('E01', 'tepeye')+.2); kp = yumusak(t, sz('E01', 'doğu')-.5, sz('E01', 'doğu')+.1); K = []; hx = 1560
     for i in range(27):
-        r = R_(i*3+2); a = u-.1-i*.115; 
+        r = R_(i*3+2); a = u-.1-i*.115
         if a < 0: continue
-        x = -60+a*(300+r.uniform(-20, 40)); y = 900+r.uniform(-60, 120); s = .92
+        x = -60+a*(300+r.uniform(-20, 40)); y = 930+r.uniform(-40, 90); s = .92
         if i < 9: x += 330+i*92; y = KOC[i][1]+40
-        q = ara_(x, 1000, hx+30); y = y-ss(q)*(y-430); s *= 1-.55*q; g = 1-yumusak(x, hx-70, hx+30)
-        if g <= .02: continue
-        with v.yer(x, y):
-            with v.kat(g*min(1, a*3)): _izduser(v, t, t*8+i, (R9[i % 9], R9B[i % 9], SAC9[i % 9]), s)
+        q = ara_(x, 760, 1080); y = y*(1-ss(q))+(_sirt(x)+6)*ss(q) if x > 760 else y; s *= 1-.42*ara_(x, 900, hx); 
+        if x > hx+260: continue
+        if x > hx: y += (x-hx)*1.5
+        K.append((x, y, s, i, min(1, a*3)))
+    def ciz(L):
+        for x, y, s, i, al in L:
+            with v.yer(x, y):
+                with v.kat(al): _izduser(v, t, t*8+i, (R9[i % 9], R9B[i % 9], SAC9[i % 9]), s)
+    kr = lambda c, k: karis('000000', c, k)
+    if kp > 0: v.cam(kutu(372, 470, 74, 470), kr(KEHRI, kp), 5, 30); v.cam(kutu(352, 430, 114, 50), kr(SARI, kp), 5, 31); v.cam(cok([(352, 430), (409, 330), (466, 430)]), kr(YAKUT, kp), 5, 32)
+    ciz([q for q in K if q[0] > hx-30])
+    for i in range(4):
+        P_ = [(x, _sirt(x)+i*88+(0 if i == 0 else 26*math.sin(x*.006+i*2))) for x in range(720+i*70, 2060, 60)]; v.cam(cok(P_+[(2060, 1120), (720+i*70, 1120)]), kr((ton(ZUMRUT, .8), YOSUN, ZUMRUT, ton(YOSUN, 1.15))[i], tp), 5, 6+i, oyna=.1)
+    ciz([q for q in K if q[0] <= hx-30])
+    if kp > 0:                                                        # öndeki kule ve kemer: çocuklar altından geçer
+        v.cam(cok([(446, 470), (640, 470), (640, 540), (620, 580), (590, 560), (543, 540), (496, 560), (466, 580), (446, 540)]), kr(SARI, kp), 5, 33); v.cam(kutu(640, 470, 74, 500), kr(KEHRI, kp), 5, 34); v.cam(kutu(620, 430, 114, 50), kr(SARI, kp), 5, 35); v.cam(cok([(620, 430), (677, 330), (734, 430)]), kr(YAKUT, kp), 5, 36)
     with v.yer(KX, KY, .92): kiz(v, kur=5)
-    return dict(im=yere(v, t, yum=3.2, guc=2.1, ort=.05))
+    return dict(im=yere(v, t, yum=2.4, guc=2.1, ort=.05))
 SEH = ((KEHRI, 'A8501E'), (MOR, VISNE), (ZUMRUT, TURKU), (YAKUT, VISNE), (KOBALT, GECE), ('5A6672', '39434E'), ('4A4F55', '2C3036'))
 @bellek
 def _sehir(i):

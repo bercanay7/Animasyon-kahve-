@@ -8,6 +8,7 @@
 - **Renk düz bir silme çizgisiyle değil cam cam çekiliyor (`dunya.cekil`):** kurşunla çevrili her parça kendi vaktinde solar. Parça etiketi karede bulunuyor, çizim koduna dokunmadan her sahneye uygulanabiliyor.
 - **Final:** filmin on karesi gerçek cam gibi üst üste biniyor (çarpma); cam arttıkça karanlık artıyor, ışık yalnız beyaz camdan geçiyor. Filmin fikrini sözsüz söyleyen tek hareket. İlk hâli sönük on fotoğraftı.
 - **Simge taraması yine kaba kesimde iş gördü:** göğüste yıldıza benzeyen boşluk ve insandan fareye dönüşme (Almanya bağlamında ağır bir çağrışım), kukuleta gibi okunan çocuk başı, türban gibi okunan bere, miğfer gibi okunan şapka, kırmızı-yeşil-sarı yan yana, kemer altında örtülü anne ve çocuk. Hepsi yeniden çizildi.
-- **"Kusur bul" yetmiyor:** ikinci ajana "burada ne olabilirdi" soruldu; kese, tek büyük boşluk ve çentikler o turdan çıktı.
+- **İkinci taze göz ilkinin kaçırdığını buldu:** para kesesi, fare ve insan aynı karede Almanya bağlamında propaganda çağrışımı kuruyordu; fareden örülmüş insan biçimi de öyle. Keseler aynaya, insan biçimli boşluk camsız pencereye döndü; ikisi de sahneyi güçlendirdi. Kırmızı, beyaz, yeşil şeritler yan yana gelince (hele üstünde sarı daireyle) bayrak okunuyor: renk sırası kapakta da, filmde de dağıtıldı.
+- **"Kusur bul" yetmiyor:** ikinci ajana "burada ne olabilirdi" soruldu; tek büyük boşluk ve çentikler o turdan çıktı.
 - **Kredi:** ses 2.939, efekt 53, toplam 2.992 (tavan 3.200). Metin seslendirmeden önce kilitlendi, ikinci ses turu gerekmedi.
 - **Denetlenemeyen:** sesi bağımsız bir kulak dinlemedi (Neon kotası 29 Aralık'a kadar kapalı); oyunun gerçekten yakalayıp yakalamadığı gerçek bir izleyicide denenmedi.

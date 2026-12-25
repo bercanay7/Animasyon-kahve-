@@ -37,6 +37,7 @@ def D1(t):
                 if eski > 0:                                        # alttaki kitap: ters ışıkta beliren daha eski el
                     for dx, dy, al_ in ((-16, -20, .55),): yazi(v, L, x+66+dx, y+dy, 66, R('A0522A'), 'fr', orta=False, al=al_*eski)
                 if k > 0: v.C.save(); v.C.clipRect(skia.Rect(x+40, y-90, x+66+w*k+6, y+40)); yazi(v, L, x+66, y, 62, R('1A0F0A'), 'fr', orta=False); v.C.restore()
+        if x < 1950: yazi(v, 'ÇOK NADİR BİR MUCİZE  ·  HAMELN, 1284', x+72, 806, 38, R('9A2A1C'), orta=False, al=yumusak(t, bk+1.4, bk+2.))
     kk = yumusak(t, sd-.6, sd)
     if kk > 0:
         with v.yer(KX+4, KY-8, .92):
@@ -136,6 +137,7 @@ def kus(v, x, y, s, t, renk, rot=0.):
     """camdan kuş"""
     k = math.sin(t*15); 
     with v.yer(x, y, s, rot): v.cam(uzuv([(-6, 0), (-50, -50-52*k), (-96, -40-92*k)], [54, 50, 8], 8), ton(renk, .85), 7, 1); v.cam(egri([(-66, 14), (-20, -18), (34, -24), (60, -14), (84, -8), (58, 4), (20, 24), (-26, 20)], True), renk, 7, 2); v.cam(cok([(-58, 8), (-120, -6), (-112, 30)]), ton(renk, 1.15), 7, 3); v.cam(uzuv([(8, -2), (-26, -58-60*k), (-70, -66-110*k)], [58, 56, 8], 8), ton(renk, 1.1), 7, 4); v.boya(elips(56, -11, 4.5)); [v.cz(egri([(0-j*14, -10-j*20*(1+k)*.5), (-22-j*16, -34-j*24*(1+k)*.7)]), 3.4, a=160) for j in range(3)]
+TUY = [0, 2, 7, 1, 4, 3, 5, 8, 6]; GZR = [GOK, VISNE, KOBALT, AK, MOR, TURKU, KOBALT, MOR, GOK]     # tüyün yelpazedeki yeri: renkler bayrak gibi yan yana dizilmesin
 def meydan(t, tekrar=False, v=None):
     v = v or Vit(); kay = 5*(t-(N1[0] if not tekrar else N2[0])); v.koy(gokyuzu(4, 2300, 780), -kay*.4-60, 0); v.koy(sokak(6, 3000, 742), -kay-100, 0); v.koy(yer_(5, 3000), -kay-90, 0); v.kur = 8
     with v.yer(KX-kay, KY-40, .92): kiz(v)
@@ -145,12 +147,12 @@ def meydan(t, tekrar=False, v=None):
     if (top > 0 and not tekrar) or (tekrar and t < N2[0]-.1):           # pelerin tavus kuyruğu gibi açılır; geri sarmada kapanır
         for i in range(9):
             g = oyun_ani(t, i)
-            if g > 0: a = -2.55+i*.245+.02*math.sin(t*2+i); L = 620*(esnek(g, 1.1) if not tekrar else g); P_ = [(px, 620), (px+L*.55*math.cos(a)-20, 620+L*.55*math.sin(a)), (px+L*math.cos(a), 620+L*math.sin(a))]; v.cam(uzuv(P_, [20, 96, 122], 10), R9[i], 8, 200+i); v.cam(elips(P_[2][0]-22*math.cos(a), P_[2][1]-22*math.sin(a), 34), ton(R9B[i], 1.1), 6, 210+i); v.boya(elips(P_[2][0]-22*math.cos(a), P_[2][1]-22*math.sin(a), 12)); v.cz(egri(P_), 5, a=180)
+            if g > 0: a = -2.55+TUY[i]*.245+.02*math.sin(t*2+i); L = 620*(esnek(g, 1.1) if not tekrar else g); P_ = [(px, 620), (px+L*.55*math.cos(a)-20, 620+L*.55*math.sin(a)), (px+L*math.cos(a), 620+L*math.sin(a))]; v.cam(uzuv(P_, [20, 96, 122], 10), R9[i], 8, 200+i); v.cam(elips(P_[2][0]-22*math.cos(a), P_[2][1]-22*math.sin(a), 34), GZR[i], 6, 210+i); v.boya(elips(P_[2][0]-22*math.cos(a), P_[2][1]-22*math.sin(a), 12)); v.cz(egri(P_), 5, a=180)
     with v.yer(px, 1010, .93): kavalci(v, t, yuru=(t*5.5 if gir < 1 and gir > 0 else 0), ac=ac, renk=c, sol=(MOR, VISNE, MOR), goz=(.5, .1))
     return v, kay, px, vur
 def D5(t):
     v, kay, px, vur = meydan(t); s = yumusak(t, N1[9]+1.4, N1[9]+2.6); O = [(px, 460, 480, .55*yumusak(t, TM+2.6, TM+3.6)*(1-s)+.5*vur), (620, 860, 460, .30+.35*s), sagdan(t, 1.4)]; X, Y = izgara()
-    su = 1-.74*s/(1+np.exp(-(X-1180)/70)); return dict(v=v, kay=kay, odak=O, sus=su, E=1.15)
+    su = 1-.74*s/(1+np.exp(-(X-1180)/70)); su = su*(1-.95*s*np.clip((440-Y)/110, 0, 1)/(1+np.exp(-(X-1330)/40))); return dict(v=v, kay=kay, odak=O, sus=su, E=1.15)
 def ip(v, P_, e0, e1, renk, w=46, adim=62):
     """kurşunun içinden akan renk: kısa cam parçalarından bir şerit"""
     if e1-e0 < .02: return
@@ -167,13 +169,13 @@ def D6(t):
         if 0 < u10 < 1.9:                                             # onuncu ip: renksiz, kıza değer ve kırılır
             P_ = [(px-90, 700), (1000, 520), (620, 560), (330, 640), (KX-kay+44, KY-190)]; e1 = ss(u10/.95); e0 = 0 if u10 < 1.15 else ss((u10-1.15)/.6); ip(v, P_, e0*.98, e1, karis('F6E7B0', '39404A', yumusak(u10, 1.0, 1.35)), 38, 56)
         kenar(v, kay)
-    X, Y = izgara(); g = [oyun_ani(t, i) for i in range(9)]; bas = yumusak(t, TR, TR+.6); XX, YY = cx+(X-960)/z, cy+(Y-540)/z; top = sum(g)/9; sag = 1/(1+np.exp(-(XX-1270)/60)); par = np.exp(-(((XX-px)/(150+110*top))**2+((YY-760)/290)**2)); su = 1-bas*sag*(1-.95*top*np.minimum(1, par*1.5)-.05)+1.0*top*par*bas*(1-yumusak(u10, 0, .8)); su = su*(1-.25*bas*(1-sag))*(1-.72*bas*sag*np.clip((420-YY)/90, 0, 1)); k10 = yumusak(u10, .3, 1.2)
-    ex, ey = 960+(KX-kay-cx)*z, 540+(660-cy)*z; su = su*(1-.45*k10*(1-np.exp(-(((X-ex)/230)**2+((Y-ey)/330)**2)))); return dict(v=v, kenar_=False, odak=[(960+(700-cx)*z, 540+(880-cy)*z, 520, .4*bas), (ex, ey, 170, .35*k10)], sus=np.clip(su, .03, 2.2).astype(f32), E=1.15)
+    X, Y = izgara(); g = [oyun_ani(t, i) for i in range(9)]; bas = yumusak(t, TR, TR+.6); XX, YY = cx+(X-960)/z, cy+(Y-540)/z; top = sum(g)/9; sag = 1/(1+np.exp(-(XX-1270)/60)); par = np.exp(-(((XX-px)/(150+110*top))**2+((YY-760)/290)**2)); su = 1-bas*sag*(1-.95*top*np.minimum(1, par*1.5)-.05)+1.0*top*par*bas*(1-yumusak(u10, 0, .8)); su = su*(1-.25*bas*(1-sag))*(1-.97*bas*sag*np.clip((440-YY)/110, 0, 1)); k10 = yumusak(u10, .3, 1.2)
+    ex, ey = 960+(KX-kay-cx)*z, 540+(660-cy)*z; su = su*(1-.45*k10*(1-np.exp(-(((X-ex)/230)**2+((Y-ey)/330)**2)))); return dict(v=v, kenar_=False, odak=[(960+(700-cx)*z, 540+(880-cy)*z, 520, .4*bas), (ex, ey, 170, .35*k10)], sus=np.clip(su, .012, 2.2).astype(f32), E=1.15)
 YERL = [1, 4, 7, 10, 3, 8, 5, 11, 0]
 T7 = Z['D09'][0]-.55
 def D7(t):
     """elbisenin kıvrımları: her kıvrımda, kumaşın kendi rengiyle boyanmış bir çocuk"""
-    v = Vit(); u = t-T7; v.cam(kutu(-20, -20, 1960, 1130), '0A0A0C', 0, 1); n = 11; w = 212; kay = 22*u; renk = ['8C3350']+R9+[KOBALT]
+    v = Vit(); u = t-T7; v.cam(kutu(-20, -20, 1960, 1130), '0A0A0C', 0, 1); n = 11; w = 212; kay = 22*u; renk = ['8C3350']+[R9[q] for q in (5, 4, 3, 0, 6, 1, 7, 2, 8)]+[KOBALT]
     f = lambda i, y: 30*math.sin(y*.0042+t*.9+i*.33)+(i-5)*.05*(y-300)
     for i in range(-1, n+1):
         c = renk[i % 11]; x = -130+i*w-kay; A = [(x+f(i, y), y) for y in range(-40, 1180, 150)]; B_ = [(x+w+f(i+1, y), y) for y in range(-40, 1180, 150)]; q = egri(A+B_[::-1], True, .5); v.cam(q, c, 15, 10+i, yon=0)

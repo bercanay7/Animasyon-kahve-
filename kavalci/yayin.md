@@ -2,7 +2,7 @@
 
 > Spoiler: açıklamanın "Notlar" bölümü filmin sırrını söyler.
 
-**Süre:** 4:41 · **Altyazı:** `kavalci.tr.srt` (74 satır)
+**Süre:** 4:42 · **Altyazı:** `kavalci.tr.srt` (74 satır)
 
 ## Başlık
 - **Asıl:** Fareli Köyün Kavalcısı'nda Fare Yoktu

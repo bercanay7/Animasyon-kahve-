@@ -17,7 +17,7 @@ def A():
     iri(v, 'FARE?', 60, 500, 520, SARI, 40)
     return v, [(1350, 420, 460, .5), (500, 820, 300, .9)]
 def B_():
-    v = Vit(); v.koy(gokyuzu(14, 1960, 1120, GECE, 1, 30), 0, 0); n = 5; x0, w = 760, 250; sr = [0, 1, 2, 4, 5]
+    v = Vit(); v.koy(gokyuzu(14, 1960, 1120, GECE, 1, 30), 0, 0); n = 5; x0, w = 760, 250; sr = [4, 5, 1, 0, 6]
     P_ = [[(1310+(i-2.5)*k, y) for k, y in ((60, 250), (150, 470), (232, 760), (262, 1130))] for i in range(6)]
     for i in range(5): c = R9[sr[i]]; q = egri([ara(P_[i], j/8) for j in range(9)]+[ara(P_[i+1], j/8) for j in range(8, -1, -1)], True, .5); v.cam(q, c, 17, 10+i, yon=0); bezekli(v, q, .5, al=.5)
     for i in range(5):

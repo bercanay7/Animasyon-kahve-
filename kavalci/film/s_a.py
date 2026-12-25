@@ -40,7 +40,7 @@ def A2(t):
         if a < 0: continue
         r = R_(i*7+3); y = 800+r.uniform(0, 210); s = .62+.42*(y-800)/210; hz = 250*r.uniform(.85, 1.25)
         if i <= 46:
-            x0 = r.uniform(330, 860); bx, by = px+430*.72, 1000-640*.80
+            x0 = r.uniform(310, 790); bx, by = px+430*.72, 1000-640*.80
             if a < .62: q = a/.62; X_, Y_ = kar(bx, x0, q), kar(by, y-60, q*q)-1500*q*(1-q); K.append((y, 'd', X_, Y_, i, 1.)); continue
             x = x0+hz*.42*(a-.62)+700*max(0, u-(Z['A02'][1]-T2)-.2+r.uniform(-.3, .3))**1.35
             K.append((y, 'k', x, y, i, s*min(1., .3+esnek((a-.62)/.3)*.7)))

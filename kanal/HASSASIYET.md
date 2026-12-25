@@ -153,3 +153,9 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
   - **Uzun cüppeli, sakallı baba + uzanan kol + çocuklar + ayak dibinde kıvırcık tüylü hayvan:** kurban kıssası. Hayvan kalkar, kol çocukların üstüne değil karşıya uzanır.
   - **Yüzü keskin kenarla bölen gölge:** savaş boyası ya da maske; ne olduğu iki saniyede okunmayan gölge konmaz.
   - **Gövdenin önünde ayrı renkte, parmak parmak ayrılan kumaş öbeği:** kopuk el. Giysinin rengine boyanır.
+
+## Kavalcı (25 Aralık 2026)
+- **Para kesesi + fare + insan aynı karede (Almanya'da geçen hikâye):** Yahudi karşıtı propagandanın eşleştirmesi okunur; insandan fareye dönüşme, fareden örülmüş insan biçimi ve göğüste yıldıza benzeyen boşluk da aynı aile. Fare insanla değil nesneyle (pencere, sayfa) eşleşir.
+- **Kırmızı, beyaz, yeşil şerit yan yana; hele üstünde sarı daire:** bayrak dizilişi. Araya başka renk girer, daire sarı olmaz.
+- **Karanlıkta kalan yüzde açık kalan göz akı:** siyaha boyanmış yüz okunur; ışık çekilirken göz de söner.
+- **Yüzsüz beyaz çocuk biçimi:** saç telleri çizilmezse kukuleta okunur.

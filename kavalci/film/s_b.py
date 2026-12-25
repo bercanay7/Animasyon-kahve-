@@ -40,15 +40,18 @@ def y3(v, t):                                                          # paralar
     if k < .55:                                                       # açık avuç, içinde altınlar
         v.cam(egri([(-150, 112), (-60, 20), (70, 0), (160, 40), (170, 130), (90, 200), (-40, 222), (-130, 190)], True), TEN, None, 5, oyna=.06)
         for i in range(5): xx, yy = (-50, 30, 96, 0, 66)[i], (90, 60, 110, 134, 152)[i]; v.cam(elips(xx, yy, 34, 30), SARI, 6, 30+i); v.cz(elips(xx, yy, 21, 18), 3.4)
-    else:                                                             # yumruk: parmaklar üstte, aralarından altın sızar
-        v.cam(egri([(-150, 100), (-90, 10), (40, -24), (150, 0), (186, 90), (150, 190), (30, 226), (-90, 206)], True), TEN, None, 5, oyna=.06)
-    e = min(1., k/.55) if k < .55 else 1.
+    else:                                                             # sımsıkı kapanan yumruk: parmak aralarından altın görünür
+        j = min(1, (k-.55)/.3); v.cam(egri([(-150, 96), (-118, 4), (-30, -34), (90, -30), (160, 20), (168, 130), (120, 214), (-20, 226), (-120, 196)], True, .5), TEN, None, 5, oyna=.06)
+        for i in range(3): v.cam(elips(-28+i*62, kar(60, 88, j), 24, 30), SARI, 6, 60+i)
+        for i in range(4):
+            x0 = -62+i*62; y0 = (4, -12, -8, 10)[i]; v.cam(egri([(x0-28, y0+20), (x0-20, y0-22), (x0+16, y0-26), (x0+30, y0+14), (x0+27, y0+72*j+26), (x0+2, y0+92*j+28), (x0-25, y0+72*j+26)], True, .5), TEN, None, 40+i, oyna=.05); v.cz(egri([(x0-18, y0+20), (x0+2, y0+13), (x0+21, y0+19)]), 4)
+        v.cam(uzuv([(-132, 92), (-96, 150), (-10, 160), (kar(40, 92, j), 146)], [58, 62, 54, 40], 10), TEN, None, 50, oyna=.05); v.cz(egri([(kar(20, 68, j), 134), (kar(44, 94, j), 134), (kar(48, 98, j), 150)]), 3.4)
+        return
+    e = min(1., k/.55)
     for i in range(4):
         x0 = -14+i*47; L = (150, 172, 166, 132)[i]
-        if k < .55: a = kar(-1.45+i*.12, -.2, e**2); p1 = (x0+L*.5*math.cos(-1.35+i*.1), 30-i*2+L*.5*math.sin(-1.35+i*.1)*(1-.3*e)); p2 = (p1[0]+L*.55*math.cos(a), p1[1]+L*.55*math.sin(a)); v.cam(uzuv([(x0, 34), p1, p2], [48, 50, 38], 8), TEN, None, 40+i, oyna=.05); v.cz(egri([(p1[0]-20, p1[1]-2), (p1[0]+16, p1[1]+4)]), 4)
-        else: j = min(1, (k-.55)/.3); v.cam(egri([(x0-4, 10+i*4), (x0+20, -34+i*5), (x0+48, -28+i*6), (x0+52, 60), (x0+40, kar(60, 128, j)), (x0+4, kar(60, 126, j))], True, .5), TEN, None, 40+i, oyna=.05); v.cz(egri([(x0+6, 34+i*3), (x0+26, 28+i*3), (x0+44, 36+i*3)]), 4); i < 3 and v.cam(elips(x0+49, 104, 7*j+.1, 12*j+.1), SARI, 4, 60+i)
-    if k < .55: v.cam(uzuv([(-110, 70), (-150+40*e, -10+30*e), (-150+40*e+90*math.cos(-2.7+1.6*e), -10+30*e+90*math.sin(-2.7+1.6*e))], [54, 50, 36], 8), TEN, None, 50, oyna=.05)
-    else: v.cam(uzuv([(-116, 92), (-40, 150), (70, 158)], [60, 58, 40], 8), TEN, None, 50, oyna=.05); v.cz(egri([(44, 146), (66, 142), (82, 152)]), 3.6)
+        a = kar(-1.45+i*.12, -.2, e**2); p1 = (x0+L*.5*math.cos(-1.35+i*.1), 30-i*2+L*.5*math.sin(-1.35+i*.1)*(1-.3*e)); p2 = (p1[0]+L*.55*math.cos(a), p1[1]+L*.55*math.sin(a)); v.cam(uzuv([(x0, 34), p1, p2], [48, 50, 38], 8), TEN, None, 40+i, oyna=.05); v.cz(egri([(p1[0]-20, p1[1]-2), (p1[0]+16, p1[1]+4)]), 4)
+    v.cam(uzuv([(-110, 70), (-150+40*e, -10+30*e), (-150+40*e+90*math.cos(-2.7+1.6*e), -10+30*e+90*math.sin(-2.7+1.6*e))], [54, 50, 36], 8), TEN, None, 50, oyna=.05)
 def y4(v, t):                                                          # her notada bir fare sağa kaçar, yerine bir çocuk zıplar
     _zem(v, KOBALT, 9, ZUMRUT, 96); v.kur = 7; n0 = NOTA['k2']
     for i in range(5):

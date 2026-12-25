@@ -113,7 +113,7 @@ def _aksam(v, t, kay, kac=0., ger=1.):
     if kac > 30: v.kursun(cok([(xs, -20), (xs, 1100)], False), 30)
 def _buyur(v, t, yz):
     """kız olduğu yerde büyür, ondan bir parça ayrılıp oğlu olur; sonra yine kız kalır"""
-    bs, os_ = sz('I05', 'Büyümüş')-.1, sz('I05', 'oğlu')-.25; dn = yumusak(t, Z['I05'][1]+.75, Z['I05'][1]+1.5); b = yumusak(t, bs, bs+.8)*(1-dn); g = ss(ara_(b, .25, .75)); o = esnek(ara_(t, os_, os_+.55), 1.3)*(1-dn)
+    bs, os_ = sz('I05', 'Büyümüş')-.1, sz('I05', 'oğlu')-.25; dn = yumusak(t, Z['I05'][1]+1.45, Z['I05'][1]+2.25); b = yumusak(t, bs, bs+.8)*(1-dn); g = ss(ara_(b, .25, .75)); o = esnek(ara_(t, os_, os_+.55), 1.3)*(1-dn)
     if o > .02:
         rk = yumusak(t, os_+.15, os_+.6); x = KX+6+116*ss(ara_(t, os_, os_+.6))*(1-dn)
         with v.yer(x, KY-26, .60*max(.05, o)):
@@ -128,13 +128,13 @@ def _buyur(v, t, yz):
     if g > 0:
         with v.kat(g) if g < 1 else v.yer():
             with v.yer(KX, KY-40, kar(.44, .60, b)):
-                yetiskin(v, t, SUT, 'EFE7D0', SACK, 'yok', AK, goz=(.5, 0), kol=(-.12, .42), tohum=71, km=KEHRI, ten='EFD3B4'); [v.cam(uzuv([(s_*66+4, -590), (s_*86+4, -510), (s_*76+4, -420)], [24, 40, 16], 6), SACK, 8, 9) for s_ in (-1, 1)]
+                yetiskin(v, t, KEHRI, VISNE, SACK, 'yok', AK, goz=(.5, 0), kol=(-.12, .42), tohum=71, km=SARI, ten='EFD3B4'); [v.cam(uzuv([(s_*66+4, -590), (s_*86+4, -510), (s_*76+4, -420)], [24, 40, 16], 6), SACK, 8, 9) for s_ in (-1, 1)]
 def I5(t):
     v = Vit(); u = t-T5; kay = 12*min(u, DUR-T5)-70; k = max(0., t-DUR); kac = 60*k+300*k**2.1; ger = 1+.55*min(1.5, k); yz = yumusak(t, T5+.1, T5+1.3)
     v.koy(gokyuzu(97, 2100, 1120, 'E4E8DC', 0, 34, ('F1EEDC', 'EAE8D6', 'F5F1E2', 'E2E2D2')), -60, -10); _aksam(v, t, kay, kac, ger); v.kur = 8.5
     px = 930+u*92+(0 if k == 0 else 900*k**1.6); K = []
     for i in range(26):
-        r = R_(i*7+3); y = 800+r.uniform(0, 210); s = .62+.42*(y-800)/210; x = 400+i*17+r.uniform(-50, 50)+u*92*r.uniform(.9, 1.05)+(0 if k == 0 else 800*k**1.6); K.append((y, x, i, s))
+        r = R_(i*7+3); y = 800+r.uniform(0, 210); s = .62+.42*(y-800)/210; x = 290+i*17+r.uniform(-50, 50)+u*92*r.uniform(.9, 1.05)+(0 if k == 0 else 800*k**1.6); K.append((y, x, i, s))
     K.append((948, px, -1, .8))
     v.kur = 8.5
     on = [q for q in K if q[0] < KY-40]; ar = [q for q in K if q[0] >= KY-40]
