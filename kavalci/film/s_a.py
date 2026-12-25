@@ -26,19 +26,17 @@ def A1(t):
 T2 = Z['A02'][0]-.45; SURE = Z['A03'][1]+1.5-T2
 def _dogum(i): return .5+i*.115
 def A2(t):
-    u = t-T2; v = Vit(); kay = 16*(u-4.5); sup = -300+2500*yumusak(t, Z['A03'][0]-.1, Z['A03'][1]+.9)       # rengin gittiği sınır
+    u = t-T2; v = Vit(); kay = 16*(u-4.5); sup = -330+2700*ara_(t, sz('A02', 'gitmiş')+.25, Z['A03'][1]+1.1)**1.25       # rengin gittiği sınır
     def dunya_(rs):
         v.koy(gokyuzu(4 if not rs else 5, 2600, 780, KOBALT if not rs else 'C9D0CC', 1, 100, None if not rs else ('D4DAD2', 'C3CBC6', 'DDE2DA', 'B7C2C4')), -kay*.4-60, 0); v.koy(sokak(6, 3000, 742, .93*rs), -kay*.9-100, 0); v.koy(yer_(5, 3000, 735, 1090, .9*rs), -kay-90, 0)
     dunya_(0)
-    if sup > -250:
-        with v.icinde(cok([(-50, 0), (sup+90*math.sin(1), 0), (sup-60, 400), (sup+40, 800), (sup-40, 1080), (-50, 1080)])): dunya_(1)
     v.kur = 8
     with v.yer(KX-kay, KY-40, .92): kiz(v)
     px = 900+75*u+1000*yumusak(t, Z['A02'][1]-1.1, Z['A03'][0]+.7)
     K = []
     for i in range(130):
         b = _dogum(i); a = u-b
-        if i > 46: b = 5.0+(i-47)*.028; a = u-b
+        if i > 46: b = 4.2+(i-47)*.021; a = u-b
         if a < 0: continue
         r = R_(i*7+3); y = 800+r.uniform(0, 210); s = .62+.42*(y-800)/210; hz = 250*r.uniform(.85, 1.25)
         if i <= 46:
@@ -46,7 +44,7 @@ def A2(t):
             if a < .62: q = a/.62; X_, Y_ = kar(bx, x0, q), kar(by, y-60, q*q)-1500*q*(1-q); K.append((y, 'd', X_, Y_, i, 1.)); continue
             x = x0+hz*.42*(a-.62)+700*max(0, u-(Z['A02'][1]-T2)-.2+r.uniform(-.3, .3))**1.35
             K.append((y, 'k', x, y, i, s*min(1., .3+esnek((a-.62)/.3)*.7)))
-        else: K.append((y, 'k', -120+hz*3.1*a, y, i, s))
+        else: K.append((y, 'k', -120+(hz*1.3+560)*a, y, i, s))
     K.append((948, 'p', px, 1000, 0, .80)); K.sort(key=lambda q: q[0])
     for y, ne, x, yy, i, s in K:
         if x > 2150 or x < -200: continue
@@ -56,6 +54,6 @@ def A2(t):
         elif ne == 'd': v.kur = 7; v.cam(elips(x, yy, 24, 27), COC[i % 10][0], 6, i)
         else:
             c = COC[(i*7) % 10]; v.kur = 7.5
-            with v.yer(x, yy, s): kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=10+i % 3, yuzlu=s > .8 and i < 60)
+            with v.yer(x, yy, s): kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=10+i % 3, yuzlu=s > .74)
     ren = yumusak(t, Z['A03'][0], Z['A03'][1]+1.)
-    return dict(v=v, kay=kay, odak=[(1500, 330, 460, .6*(1-ren)), sagdan(t)], E=1.2-.12*ren, kenar_renk=0)
+    return dict(v=v, kay=kay, odak=[(1500, 330, 460, .6*(1-ren)), sagdan(t)], E=1.2-.12*ren, kenar_renk=0, **(dict(cek=(sup, kay*.9, -1)) if sup > -320 else {}))

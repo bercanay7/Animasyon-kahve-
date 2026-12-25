@@ -14,6 +14,7 @@ def goster(r, t):
     if 'im' in r: return r['im']
     v = r['v']
     if r.get('kenar_', True): kenar(v, r.get('kay', 0.), r.get('kenar_renk', 0))
+    if 'cek' in r: cekil(v, *r['cek'])
     im = isik(v, t, r.get('E', 1.2)*1.06, r.get('renk') or gun(t), r.get('odak'), r.get('bulut', .22), r.get('hale', .15), r.get('ic', .004), r.get('kir', .62), r.get('sus'), r.get('dal', .30))
     if r.get('son'): im = r['son'](im)
     return im

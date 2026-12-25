@@ -52,7 +52,7 @@ class Levha:
 class Vit:
     def __init__(s, w=W, h=H, k=1.):
         k *= OLC; s.w, s.h, s.k = w, h, k; s.pw, s.ph = round(w*k), round(h*k); s.sc, s.sk = skia.Surface(s.pw, s.ph), skia.Surface(s.pw, s.ph)
-        s.C, s.K = s.sc.getCanvas(), s.sk.getCanvas(); s.T = (s.C, s.K); s.kur = 9.; s.soluk = 0.; s.tohum = 1
+        s.C, s.K = s.sc.getCanvas(), s.sk.getCanvas(); s.T = (s.C, s.K); s.kur = 9.; s.doku = None; s.soluk = 0.; s.tohum = 1
         for c in s.T: c.clear(0); c.scale(k, k)
     def levha(s): return Levha(s.sc.makeImageSnapshot(), s.sk.makeImageSnapshot(), s.w, s.h, s.k)
     def koy(s, L, x=0, y=0, sc=1., al=1.):
@@ -76,6 +76,7 @@ class Vit:
         for c in s.T: c.restore()
     def cam(s, q, renk, kur=None, tohum=None, yon=None, oyna=.16, doku=None):
         """bir parça cam: renk + iç ton kayması + doku, çevresinde kurşun"""
+        doku = doku or s.doku
         s.tohum += 1; r = random.Random(tohum if tohum is not None else s.tohum*7919); b = q.computeTightBounds()
         k = 1+r.uniform(-oyna, oyna)*.8; a = yon if yon is not None else r.uniform(0, 6.283); cx, cy = b.centerX(), b.centerY(); d = max(b.width(), b.height())*.55+1
         dx, dy = math.cos(a)*d, math.sin(a)*d; g = skia.GradientShader.MakeLinear([skia.Point(cx-dx, cy-dy), skia.Point(cx+dx, cy+dy)], [R(ton(renk, k*(1-oyna*.9))), R(ton(renk, k*(1+oyna)))])

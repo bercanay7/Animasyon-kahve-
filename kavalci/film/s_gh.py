@@ -21,18 +21,20 @@ def G2(t):
     v = Vit(); u = t-G2T; kay = 12*(u-3); v.koy(gokyuzu(83, 2300, 1120, GECE, 1, 70, (GECE, KOBALT, ton(KOBALT, .8))), -kay*.4-100, 0); v.koy(yer_(8, 2600, 820, 1090), -kay-90, 0); v.kur = 9
     with v.yer(KX, KY-10, .92): kiz(v)
     an = [sz('G02', 'kendilerinde')+.1, sz('G02', 'cimrilik')-.1, sz('G02', 'cimrilik')+.5, sz('G02', 'akılsızlık')-.1, sz('G02', 'akılsızlık')+.45]
+    ONDE = []
     for i, (x, r1, r2, bs, br, gn, th) in enumerate(KS):
         a = t-an[i]; b = yumusak(t, an[i]-.45, an[i]); xx = x-kay; ky = .50+.06*b
         with v.yer(xx, 985, 1.02): yetiskin(v, t, r1, r2, ('5A3418', 'E0B070', '2E2014', '7A4A26', 'C9C2B4')[i], ('bone', 'yok', 'bone', 'cicek', 'yok')[i], br, kas=.9*b, goz=(.10, .75*b), agiz='kapali', kol=(-.12, ky), genis=gn, tohum=th, egil=.03*b)
         kx, kz = xx+118+20*b, 985-250                                   # elindeki kese
         ag = esnek(ara_(t, an[i]-.1, an[i]+.25), 1.2) if a > -.1 else 0; v.cam(egri([(kx-30, kz-34), (kx-58, kz+24), (kx-44, kz+74), (kx, kz+88), (kx+44, kz+74), (kx+58, kz+24), (kx+30, kz-34)], True, .5), (KEHRI, KAHVE, 'B98A4A', KEHRI, KAHVE)[i], 9, 200+i); v.cam(egri([(kx-30-14*ag, kz-34-12*ag), (kx, kz-24), (kx+30+14*ag, kz-34-12*ag), (kx+24, kz-54-16*ag), (kx-24, kz-54-16*ag)], True, .4), YAKUT, 7, 210+i); v.cz(egri([(kx-26, kz+6), (kx-34, kz+52)]), 4); v.cz(egri([(kx+24, kz+6), (kx+30, kz+52)]), 4)
         if a > 0:
-            q = min(1, a/.75); X_ = kx+10+a*(250+i*16); Y_ = kar(kz-50, 1000-(i % 2)*34, q*q)-150*math.sin(q*math.pi)
-            if X_ < 2080:
-                with v.yer(X_, Y_, kar(.35, .95, min(1, q*1.6)), 1.0*math.sin(q*math.pi)*(q < 1)): fare(v, t, FR3[i % 3], tohum=i, kos=1)
+            q = min(1, a/.75); X_ = kx+10+a*(250+i*16); Y_ = kar(kz-50, 975-(i % 2)*40, q*q)-150*math.sin(q*math.pi)
+            if X_ < 2080: ONDE.append((X_, Y_, kar(.4, 1.2, min(1, q*1.6)), 1.0*math.sin(q*math.pi)*(q < 1), i))
             for j in range(3):                                        # birkaç altın da düşer
                 q2 = a-.05*j; 
                 if q2 > 0 and kz-40+900*q2*q2-260*q2 < 1080: v.cam(elips(kx+(j-1)*46*q2*3, kz-40+900*q2*q2-260*q2, 15*abs(math.cos(q2*9+j))+2, 15), SARI, 5, 220+j)
+    for X_, Y_, sc, rt, i in ONDE:
+        with v.yer(X_, Y_, sc, rt): fare(v, t, FR3[i % 3], tohum=i, kos=1)
     return dict(v=v, kay=kay, odak=[(1100, 560, 700, .35), sagdan(t)], E=1.12)
 BX, BY, BS_ = 1080, 1012, 2.62
 @bellek
@@ -80,17 +82,16 @@ def G3(t):
 H1T, H2T, H3T = B['H'], Z['H02'][0]-.45, Z['H03'][0]-.45
 def H1(t):
     """sokağa giren her şey rengini eşikte bırakır"""
-    v = Vit(); u = t-H1T; es = kar(1500, -260, ss(ara_(t, H1T+1.6, Z['H01'][1]+.3)*.96)); kay = 40*u
+    v = Vit(); u = t-H1T; es = kar(1560, -340, ss(ara_(t, H1T+1.5, Z['H01'][1]+.35))); kay = 40*u
     v.koy(gokyuzu(4, 2600, 780), -kay*.4-60, 0); v.koy(sokak(0, 3600, 742), -kay*.9-60, 0); v.koy(yer_(5, 3600), -kay-60, 0)
-    with v.icinde(cok([(es, -10), (1960, -10), (1960, 1100), (es-90, 1100)])): v.koy(gokyuzu(5, 2600, 780, 'C9D0CC', 1, 100, ('D4DAD2', 'C3CBC6', 'DDE2DA', 'B7C2C4')), -kay*.4-60, 0); v.koy(sokak(0, 3600, 742, .93), -kay*.9-60, 0); v.koy(yer_(5, 3600, 735, 1090, .9), -kay-60, 0)
     v.kur = 8
     with v.yer(KX, KY-40, .92): kiz(v)
     K = [(-140+i*300, 880+(i % 3)*56, i) for i in range(9)]
     for x0, y, i in sorted(K, key=lambda q: q[1]):
-        x = x0+u*150-150; bz = 1-yumusak(x, es-60, es+60) if es > -200 else 0.; g = lambda h: karis('CDD3CB', h, bz)
+        x = x0+u*150-150; bz = 1.; g = lambda h: h
         if not -200 < x < 2120: continue
         with v.yer(x, y+60, .74): yetiskin(v, t, g((KOBALT, YAKUT, ZUMRUT, KEHRI, MOR)[i % 5]), g((GOK, SARI, YOSUN, YAKUT, VISNE)[i % 5]), g(('5A3418', 'E0B070', '2E2014')[i % 3]), ('bone', 'ortu', 'cicek')[i % 3], g((YAKUT, AK, KOBALT)[i % 3]) if i % 3 != 2 else ('renksiz' if bz < .5 else 'x'), kol=(.4*math.sin(u*6+i), -.4*math.sin(u*6+i)), yuru=u*6+i, ten=karis('D9DDD3', TEN, bz), tohum=61+i, km=g(SARI), ay=karis('8E968E', KAHVE, bz))
-    ren = ara_(es, 1500, -260); s_ = yumusak(t, Z['H01'][0]+1.5, Z['H01'][1]); return dict(v=v, kay=kay, kenar_renk=round(s_*.9, 1), odak=[(1000, 500, 700, .3*(1-ren)), sagdan(t)], E=1.12)
+    ren = ara_(es, 1500, -260); s_ = yumusak(t, Z['H01'][0]+1.5, Z['H01'][1]); return dict(v=v, kay=kay, cek=(es, kay*.9, 1), odak=[(1000, 500, 700, .3*(1-ren)), sagdan(t)], E=1.12-.08*ren)
 def _calgi(v, tur, t, el_=1.):
     if tur == 'davul':
         v.cam(egri([(-20, -330), (100, -350), (190, -300), (190, -200), (100, -150), (-20, -170)], True), 'B9C0B8', 9, 5); v.cam(elips(4, -250, 40, 82), 'DDE2D8', 9, 6); [v.cz(egri([(40+j*42, -338), (62+j*42, -160)]), 5, a=150) for j in range(4)]
@@ -119,14 +120,14 @@ def H3(t):
     """geçen yıllar cama tek tek kazınır; gün batar"""
     v = Vit(); u = t-H3T; kay = 18*(H3T-H2T)+10*u; v.koy(gokyuzu(5, 2900, 780, 'C9D0CC', 1, 100, ('D4DAD2', 'C3CBC6', 'DDE2DA', 'B7C2C4')), -kay*.4-60, 0); v.koy(sokak(0, 3600, 742, .93), -kay*.9-260, 0); v.koy(yer_(5, 3600, 735, 1090, .9), -kay-260, 0); v.kur = 8.5
     with v.yer(KX, KY-40, .92): kiz(v)
-    on, yz = sz('H03', 'on')-.9, sz('H03', 'yüz')-.9; T = list(np.linspace(on-.9, on+.7, 9))+list(on+.7+(yz+1.3-on-.7)*np.linspace(0, 1, 91)[1:]**.8); T = [on-1.2]+T; k = yumusak(t, on-1.3, on-.7); v.C.drawRect(skia.Rect(0, 0, W, 760), skia.Paint(Color=R('10141C', int(150*k)))); N = sum(t >= a for a in T[:100])
+    on, yz = sz('H03', 'on')-.9, sz('H03', 'yüz')-.9; T = list(np.linspace(on-.9, on+.7, 9))+list(yz-.55+1.75*np.linspace(0, 1, 91)[1:]**.85); T = [on-1.2]+T; k = yumusak(t, on-1.3, on-.7); v.C.drawRect(skia.Rect(0, 0, W, 760), skia.Paint(Color=R('10141C', int(150*k)))); N = sum(t >= a for a in T[:100])
     for i, a in enumerate(T[:100]):
         if t < a: break
-        g, j = divmod(i, 5); sy, st = divmod(g, 7); x0, y0 = 330+st*216, 118+sy*196; r = R_(i); q = min(1, (t-a)/.14)
-        P_ = [(x0+j*32+r.uniform(-4, 4), y0+r.uniform(-6, 6)), (x0+j*32+r.uniform(-7, 7), y0+138+r.uniform(-8, 8))] if j < 4 else [(x0-24, y0+112), (x0+126, y0+24)]
-        p1 = (P_[0][0]+(P_[1][0]-P_[0][0])*q, P_[0][1]+(P_[1][1]-P_[0][1])*q); [v.C.drawLine(*P_[0], *p1, skia.Paint(AntiAlias=True, StrokeWidth=w_, StrokeCap=skia.Paint.kRound_Cap, Color=R(h))) for w_, h in ((17, '0A0D12'), (9, 'FFF6DC'))]
+        g, j = divmod(i, 5); sy, st = divmod(g, 10); x0, y0 = 352+st*152, 128+sy*206; r = R_(i); q = min(1, (t-a)/.14)
+        P_ = [(x0+j*27+r.uniform(-3, 3), y0+r.uniform(-7, 7)), (x0+j*27+r.uniform(-6, 6), y0+142+r.uniform(-9, 9))] if j < 4 else [(x0-20, y0+116), (x0+104, y0+24)]
+        p1 = (P_[0][0]+(P_[1][0]-P_[0][0])*q, P_[0][1]+(P_[1][1]-P_[0][1])*q); [v.C.drawLine(*P_[0], *p1, skia.Paint(AntiAlias=True, StrokeWidth=w_, StrokeCap=skia.Paint.kRound_Cap, Color=R(h))) for w_, h in ((16, '0A0D12'), (8.5, 'FFF6DC'))]
     gb = yumusak(t, yz-.5, yz+1.6)
     if N:
         s_ = 'ON YIL' if N >= 10 and t < yz-.55 else 'YÜZ YIL' if t > yz+.5 else ''; al = yumusak(t, on+.55, on+.9)*(1-yumusak(t, yz-.8, yz-.55)) if t < yz else yumusak(t, yz+.5, yz+.9)
-        if s_: q_, w_ = _yol(s_, 190, 'cz'); p_ = skia.Path(q_); p_.offset(1080-w_/2, 600 if s_[0] == 'O' else 610); [v.C.drawPath(p_, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=36, StrokeJoin=skia.Paint.kRound_Join, Color=R('0A0D12', int(255*al)))), v.C.drawPath(p_, skia.Paint(AntiAlias=True, Color=R('FFD98A', int(255*al))))]
+        if s_: q_, w_ = _yol(s_, 190, 'cz'); p_ = skia.Path(q_); p_.offset(1090-w_/2, 700); [v.C.drawPath(p_, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=36, StrokeJoin=skia.Paint.kRound_Join, Color=R('0A0D12', int(255*al)))), v.C.drawPath(p_, skia.Paint(AntiAlias=True, Color=R('FFD98A', int(255*al))))]
     return dict(v=v, kay=kay, kenar_renk=.9, odak=[(1040, 420, 600, .15)], E=1.02+.1*gb, renk=tuple(kar(a, b, gb) for a, b in zip((.94, .98, 1.), (1., .80, .58))), bulut=.12)

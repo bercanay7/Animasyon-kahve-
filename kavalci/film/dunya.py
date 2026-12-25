@@ -120,3 +120,9 @@ def parcalar(v):
 def parca_isik(L, g):
     """g[etiket] parlaklığı -> isik() için ek harita (tam boy)"""
     m = g[L].astype(f32); m = cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5), np.uint8)), (0, 0), 1.2); return cv2.resize(m, (PW//4, PH//4), interpolation=cv2.INTER_AREA)
+
+def cekil(v, sinir, kay=0., yon=1):
+    """rengi cam cam çeker: sinir x'i, yon=1 sağdan sola, -1 soldan sağa ilerleyen cephe. Her parça kendi vaktinde solar"""
+    C, K = v.diz(); k = cv2.resize(K[..., 0], (PW//2, PH//2), interpolation=cv2.INTER_AREA); n, L, st, ce = cv2.connectedComponentsWithStats((k < 90).astype(np.uint8), connectivity=4); x, y = ce[:, 0]/(OLC*.5), ce[:, 1]/(OLC*.5); w = x+kay
+    g = 120*np.sin(w*.021+y*.013)+85*np.sin(y*.037-w*.011)+50*np.sin(w*.06+y*.05); m = np.clip((x+g-sinir)*yon/60, 0, 1).astype(f32); m[0] = 0; M = m[L]; M = np.where(L == 0, cv2.dilate(M, np.ones((7, 7), np.uint8)), M); M = cv2.resize(M, (PW, PH), interpolation=cv2.INTER_LINEAR)
+    c = C[..., :3].astype(f32)/255; V = c.max(2); M = M*np.clip((V-c.min(2))*7, 0, 1); G = np.clip((V-.10)/.22, 0, 1)*(.55+.30*V); C2 = C.copy(); C2[..., :3] = np.clip((c*(1-M[..., None])+(G*M)[..., None]*np.array([.955, .985, .965], f32))*255, 0, 255); v.diz = lambda: (C2, K)

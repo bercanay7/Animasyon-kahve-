@@ -62,6 +62,10 @@ def cocuk_yatak(t0, t1, g, p0=-.75, p1=-.75, n=1.8, tohum=3, iz=None):
     r = np.random.default_rng(tohum); t = t0
     while t < t1: u = (t-t0)/(t1-t0); x = fx('cocuklar', *((.3, 1.2), (1.2, 2.3), (4.7, 5.5), (5.4, 6.4))[r.integers(0, 4)], .02, .15, r.uniform(.9, 1.15)); koy(E_ if iz is None else iz, x, t, (g(u) if callable(g) else g)+r.uniform(-5, 1), kar_(p0, p1, u)+r.uniform(-.2, .2), 'acik', -8.); t += r.exponential(1/n)+.12
 kar_ = lambda a, b, u: a+(b-a)*u
+def tirnak(t, g, pan=0., tohum=1): r = np.random.default_rng(tohum); n = int(.13*SR); koy(E_, gurl(uclar(bant(r.standard_normal(n), 2400, 6500, n=1)*np.linspace(1, .25, n), .004, .05)), t, g, pan, 'oda', -12.); koy(E_, cam(N('D6 F6 A6 C7')[tohum % 4], .35, r, .12), t+.06, g-3, pan, 'salon', -9.)
+def isikses(t0, t1, zarf, g=-19.):
+    """boşluktan gelen ışığın sesi: zarfı ışıkla birlikte açılıp kapanan ince akor"""
+    for i, m in enumerate(('A4', 'E5', 'A5', 'C6')): x = yay([(nota(m), t1-t0, 0., '')], 'tenor', np.random.default_rng(i), atak=.4, birak=.4, vib=4.); x = ikili(x, (-.2, .2, .3, 0)[i]); koy(M_, x*zarf(np.linspace(0, 1, len(x)))[:, None], t0, g-i*2, 0, 'salon', -7.)
 def ayak(t0, t1, hz_, g, pan=0., hz2=None):
     t = t0; i = 0
     while t < t1: u = (t-t0)/(t1-t0); koy(E_, tahta(.3, np.random.default_rng(i % 5), .55), t, g+rg.uniform(-2, 1), pan if not callable(pan) else pan(u), 'acik', -10.); t += 1/kar_(hz_, hz2 or hz_, u); i += 1
@@ -75,7 +79,7 @@ def beste():
     [vur(a+k*.51, 'dum' if k % 2 == 0 else 'tek', .5, -20+min(6, k*.6)) for k in range(int((Z['A03'][1]-a)/.51))]
     koy(K_, flut('D6', .8), z('A02')+.6, -13., .8, 'salon', -6.); [koy(K_, flut(m, .5), z('A02')+1.7+j*.52, -14., .8, 'salon', -6.) for j, m in enumerate(EZ+EZ[::-1])]
     [koy(E_, cam(m, .5, np.random.default_rng(j), .5), z('A02')+.05+j*.115*2, -21., .4-.9*(j % 5)/5, 'salon', -9.) for j, m in enumerate((EZ+['A6', 'G6', 'D6'])*3)]
-    cocuk_yatak(z('A02')+1.0, Z['A03'][1]+.9, lambda u: -17+5*np.sin(np.pi*min(1, u*.8+.2))-9*max(0, u-.8)*5, -.5, .8, 3.4); ayak(z('A02')+1.2, Z['A03'][1]+1., 11, -24., lambda u: kar_(-.5, .8, u)); koy(E_, esinti(3.2, 200, 1100, hav, 4), Z['A03'][1]-.3, -25., 0, 'acik', -10.)
+    cocuk_yatak(z('A02')+1.0, Z['A03'][1]+.9, lambda u: -17+5*np.sin(np.pi*min(1, u*.8+.2))-9*max(0, u-.8)*5, -.5, .8, 3.4); parilti(sz('A02', 'gitmiş')+.6, 2.6, 16, -27., 0, .5); ayak(z('A02')+1.2, Z['A03'][1]+1., 11, -24., lambda u: kar_(-.5, .8, u)); koy(E_, esinti(3.2, 200, 1100, hav, 4), Z['A03'][1]-.3, -25., 0, 'acik', -10.)
     # B: dans, sonra bant durur
     from s_zaman import TK, DURB, SF, SP, SI
     G = np.zeros((N_, 2)); dans(B['B']+.15, TK+1.2, iz=G); dur_bant(G, TK); M_.__iadd__(G); ezgi('k2', -7.)
@@ -102,7 +106,7 @@ def beste():
     OY = ['A5', 'C6', 'D6', 'F6', 'E6', 'D6', 'F6', 'G6', 'A6', 'E6']; AK_ = ['D3 A3 F4', 'F3 C4 A4', 'Bb2 F3 D4', 'F3 A3 C4', 'A2 E3 C4', 'D3 A3 F4', 'F3 C4 A4', 'G3 Bb3 D4', 'D3 F3 A4', 'A2 E3 A3']
     for i, (m, t) in enumerate(zip(OY, n1)):
         koy(K_, flut(m, 1.05 if i < 9 else 1.9), t, -4.+(i == 8)*1., .8, 'salon', -8.); C = N(AK_[i]); g = -21+i*.7; [koy(M_, tel_ses(c+12*(j//3), 'altin', .5, j), t+.02+j*.075, g+3-j*.4, .1+.12*j, 'salon', -9.) for j, c in enumerate(C+C)]
-        dem(AK_[i].split(), t-.05, t+1.35 if i < 9 else t+2., g-1.5, 'tenor', .25, .5); koy(E_, cirpinti(.7, np.random.default_rng(i), 11, 900, 4200), t+.1, -21., .75, 'acik', -8.) if i < 9 else None; vur(t, 'dum', .6, -17+i*.4)
+        dem(AK_[i].split(), t-.05, t+1.35 if i < 9 else t+2., g-1.5, 'tenor', .25, .5); koy(E_, esinti(.6, 500, 3200, hav, i), t+.05, -25., .6, 'acik', -9.) if i < 9 else None; vur(t, 'dum', .6, -17+i*.4)
     koy(E_, esinti(4.5, 200, 900, hav, 21), n1[9]+1.4, -29., 0, 'acik', -9.); tr = Z['D08'][1]-.15; [koy(E_, cam(N('A6 F6 D6 C6 A5 F5')[j % 6], .4, np.random.default_rng(j), .3)[::-1].copy()[-int(.5*SR):], tr-.2+j*.06, -20., -.5+.1*j, 'salon', -9.) for j in range(9)]
     for i, (m, t) in enumerate(zip(OY, n2)):
         koy(K_, flut(m, .9 if i < 9 else 2.0), t, -6., .8, 'salon', -7.)
@@ -121,12 +125,13 @@ def beste():
     dem(['A2', 'E3'], z('F04')-.2, B['G']-.4, -22., birak=2.); koy(E_, esinti(5.5, 180, 800, lambda x: x**.6*(1-x)**.3, 23), z('F04')+.6, -24., .3, 'acik', -9.); koy(E_, cam('E6', .4, None, 2.), Z['F04'][1]+.5, -20., .5, 'salon', -5.)
     # G
     x = ham('cam')[:int(3.*SR)][::-1].copy(); koy(E_, gurl(uclar(x, .3, .02)), z('G01')-.6, -17., 0, 'salon', -9.); koy(E_, fx('fare', 0, 3., .4, .8), z('G01')+.8, -19., .1, 'oda', -13.); cal(MER*2, z('G02')-.2, 100, 'lavta', -15., 0, son=Z['G02'][1]+.2)
-    for i, t in enumerate((sz('G02', 'kendilerinde')+.1, sz('G02', 'cimrilik')-.1, sz('G02', 'cimrilik')+.5, sz('G02', 'akılsızlık')-.1, sz('G02', 'akılsızlık')+.45)): koy(E_, tokmak(.5, np.random.default_rng(i)), t, -16., -.6+.3*i, 'oda', -12.); koy(E_, fx('fare', .3+.5*i, .8+.5*i, .01, .1, 1.15), t+.1, -18., -.5+.3*i, 'oda', -12.)
-    b = z('G03')+1.7; [koy(E_, tahta(.6, np.random.default_rng(i), .7), b+i*.4+.4, -19., -.5+.1*i, 'oda', -13.) for i in range(12)]; koy(E_, dongu(fx('fare', .2, 3.4, .1, .1), int(5.6*SR))*uclar(np.ones(int(5.6*SR)), .8, .8), b-.8, -23., 0, 'oda', -13.); dem(['D3', 'F3', 'A3'], z('G03')-.2, Z['G04'][0]-.3, -24.); [koy(M_, tel_ses(N('D3 D3 F3 E3')[i % 4], 'bas', .5, i), b+i*.4, -17., 0, 'oda', -12.) for i in range(14)]
+    for i, t in enumerate((sz('G02', 'kendilerinde')+.1, sz('G02', 'cimrilik')-.1, sz('G02', 'cimrilik')+.5, sz('G02', 'akılsızlık')-.1, sz('G02', 'akılsızlık')+.45)): koy(E_, tokmak(.5, np.random.default_rng(i)), t-.05, -20., -.6+.3*i, 'oda', -12.); [koy(E_, cam(m, .6, np.random.default_rng(q), .22), t+.02+q*.055, -20.-q, -.6+.3*i, 'oda', -13.) for q, m in enumerate(('E7', 'B7', 'G7'))]; koy(E_, fx('fare', .3+.5*i, .8+.5*i, .01, .1, 1.15), t+.1, -18., -.5+.3*i, 'oda', -12.)
+    t0, t1 = z('G03')+1.5, sz('G03', 'neden', 1)+.3; k5 = NOTA['k5']; isikses(z('G03')-.4, t1+.5, lambda u: np.clip(1.05-u*1.1, 0, 1)**1.1); isikses(k5[0]-.1, B['H']+.3, lambda u: np.clip(u*1.6, 0, 1), -17.)
+    [koy(E_, tokmak(.35+.2*(i/30), np.random.default_rng(i)), t0+(t1-t0)*(i/30)**.85+.02, -22.+i*.16, .15+.25*np.sin(i*1.9), 'oda', -13.) for i in range(30)]; n_ = int((t1-t0+1.)*SR); koy(E_, dongu(fx('fare', .2, 3.4, .1, .1), n_)*uclar(np.ones(n_), .8, .8), t0-.7, -22., .1, 'oda', -13.); [koy(M_, tel_ses(N('D3 D3 F3 E3')[i % 4], 'bas', .5, i), t0+i*.42, -17.+i*.1, 0, 'oda', -12.) for i in range(int((t1-t0)/.42))]; koy(E_, tokmak(.8, np.random.default_rng(3)), t1+.05, -14., .1, 'salon', -9.); dem(['D3', 'F3'], t1, k5[0]+.2, -24.)
     ezgi('k5', -4.); koy(E_, fx('fare', 0, 3.6, .1, 1.), NOTA['k5'][1], -14., .5, 'oda', -13.)
     # H: dans renk kaybettikçe çalgı kaybeder; "susar" sözünde kesilir
     sus = sz('H02', 'susar', uc=1)-.05; dans(NOTA['k5'][3]+.2, B['H']+2.2, 168, 0.); G = np.zeros((N_, 2)); dans(B['H']+2.2, B['H']+4.0, 160, -1., G, 3); dans(B['H']+4.0, Z['H01'][1]+.6, 150, -2., G, 2); dans(Z['H01'][1]+.6, sus+.4, 138, -3., G, 2); i0, i1 = int((B['H']+2.)*SR), int((sus+.4)*SR); x = G[i0:i1]; k = np.linspace(0, 1, len(x))[:, None]; G[i0:i1] = x*(1-k)+alc(x, 700, n=1)*k*1.3; M_.__iadd__(G); dem(['D3', 'A3'], B['H'], sus, -24.)
-    h = Z['H03'][0]; o, y_ = sz('H03', 'on')-.9, sz('H03', 'yüz')-.9; T = list(np.linspace(o-.9, o+.7, 9))+list(o+.7+(y_+1.3-o-.7)*np.linspace(0, 1, 34)**.8); [koy(E_, cam(N('D5 E5 F5 A5 C6')[j % 5]+(12 if j % 3 == 0 else 0), .5, np.random.default_rng(j), .25), t, -23.+j*.12, -.6+.03*j, 'salon', -9.) for j, t in enumerate(T)]; dem(['D2', 'A2', 'D3'], o-.6, B['I']-.2, -19., birak=1.4)
+    h = Z['H03'][0]; o, y_ = sz('H03', 'on')-.9, sz('H03', 'yüz')-.9; T = [o-1.2]+list(np.linspace(o-.9, o+.7, 9))+list(y_-.55+1.75*np.linspace(0, 1, 31)[1:]**.85); [tirnak(t, -18.+(j > 9)*2-(j > 9)*(j % 3), -.6+.03*j, j) for j, t in enumerate(T)]; koy(M_, tel_ses(nota('D3'), 'bas', .6, 1), o+.85, -13., 0, 'oda', -11.); koy(M_, tel_ses(nota('D3')-5, 'bas', .7, 1), y_+1.3, -11., 0, 'salon', -9.); dem(['D2', 'A2', 'D3'], o-.6, B['I']-.2, -19., birak=1.4)
     # I
     dem(['A2', 'E3'], B['I']+.4, z('I02')+.4, -25.); koy(E_, cam('D5', .6, None, 1.6), sz('I02', 'Johann')-.05, -17., .2, 'salon', -7.); g = sz('I02', 'Onun')-.35; dem(['D3', 'A3', 'F4', 'C5'], g-.3, Z['I03'][0]-.1, -21., 'tenor', 1.2, 1.2); koy(E_, cam('A5', .7, None, 2.), g+.1, -15., -.2, 'salon', -6.); cocuk_yatak(g+.7, Z['I02'][1]+.8, -27., -.3, .4, 2.2)
     koy(E_, esinti(4., 180, 800, hav, 24), Z['I03'][0]-.4, -27., 0, 'acik', -9.); [koy(M_, cam(nota(m)-12, .6, np.random.default_rng(j), 1.8), z('I04')-.3+j*.62, -14., -.1+.05*j, 'salon', -6.) for j, m in enumerate(EZ)]; dem(['D3', 'A3'], z('I04')-.4, z('I05')-.2, -23., 'tenor')
@@ -136,7 +141,11 @@ def beste():
     T_ = np.arange(N_)/SR; u = np.clip((T_-AN['dur'])/5.2, 0, 1); s = (1-u)**1.8
     for Q, hedef in ((G, M_), (K2, K_), (G2, E_)): m = Q.mean(1); L_ = Q[:, 0]*(1-u*.98); Rr = Q[:, 1]*(1-u*.2)+m*u*.5; X = np.stack([L_, Rr], 1); i0 = int(AN['dur']*SR); X[i0:] = X[i0:]*(1-u[i0:, None])+alc(X[i0:], 900, n=1)*u[i0:, None]; hedef.__iadd__(X*s[:, None])
     koy(E_, esinti(5.2, 200, 1400, hav, 25), AN['dur']-.2, -19., .5, 'acik', -9.); koy(M_, cam('D5', .5, None, 2.4), Z['I07'][0]-.4, -18., -.6, 'salon', -5.)
-    gg, ge = AN['geri'], AN['gerison']; d = (ge-gg)/10; [koy(E_, cam(m, .7, np.random.default_rng(j), .9), gg+j*d, -13., -.6, 'salon', -7.) or koy(M_, tel_ses(nota('D3'), 'bas', .5, j), gg+j*d, -18., -.3, 'oda', -12.) for j, m in enumerate(N('A5 C6 D6 F6 E6 D6 C6 A5 C6 E6'))]; dem(['D3', 'A3'], gg-.2, ge+.4, -25., 'tenor')
+    [koy(E_, fx('cam', .02, 1.6, .002, .5, k), sz('I03', 'adını')+q, g, .1, 'salon', -9.) for q, k, g in ((.45, 1.45, -22.), (.85, 1.7, -25.))]; parilti(sz('I04', 'gün')-.1, 1.5, 12, -26., 1, .3); dk = sz('I05', 'durdurdu')-.5; parilti(dk, .7, 7, -25., 1, .1); parilti(dk+.95, .8, 7, -28., 0, .1)
+    koy(M_, cam('A4', .6, None, 1.6), sz('I05', 'Büyümüş')+.1, -17., -.5, 'salon', -6.); koy(M_, cam('D5', .6, None, 1.4), sz('I05', 'oğlu')-.1, -17., -.4, 'salon', -6.); koy(E_, fx('cocuklar', .35, .85, .01, .1, 1.05), sz('I05', 'olmuş')+.35, -20., -.45, 'acik', -9.)
+    gg, ge = AN['geri'], AN['gerison']; from s_zaman import CAMT                # on cam sağdan kayıp üst üste biner: her biri bir nota, bir taş vuruşu, biraz daha karanlık
+    for j, (m, a) in enumerate(zip(N('A5 C6 D6 F6 E6 D6 C6 A5 E5 D5'), CAMT)): koy(E_, gez(esinti(.36, 260, 1500, lambda u: u**.7*(1-u)**.3, 40+j), .9, -.2), a-.01, -17., yer='oda', dal=-12.); koy(E_, tokmak(.6, np.random.default_rng(j)), a+.29, -15., -.5, 'salon', -10.); koy(E_, cam(m, .7, np.random.default_rng(j), .9), a+.30, -13., -.6, 'salon', -7.); koy(M_, tel_ses(nota(('D3', 'A2', 'D3', 'F2', 'A2', 'D3', 'C3', 'A2', 'A2', 'D2')[j]), 'bas', .55+.03*j, j), a+.30, -16.+j*.4, -.2, 'oda', -12.)
+    dem(['D3', 'A3'], gg-.2, ge+.2, -25., 'tenor')
     ezgi('k6', -5., .9, -6.)
 def miks(dm=-6., de=-5., dk=-3.5, gm=7., ge=6., gk=5.):
     w = wave.open(VERI+'/vo.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768; ham_ = np.pad(v, (0, max(0, N_-len(v))))[:N_]; f_ = VERI+'/_vo.wav'; yaz(f_, ham_); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_, '-af', 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.4:attack=12:release=160:makeup=1', '-c:a', 'pcm_f32le', f_+'2.wav'], check=True); v = oku(f_+'2.wav')[:N_]; v = np.pad(v, (0, N_-len(v))).astype(float)
