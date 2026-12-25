@@ -28,13 +28,16 @@ def A(t):
         r = c.diz(); L = r if t >= 3.4 else karis(r, L, yayil(yum_(t, 1.7, 3.4), GOZ_X+30, GOZ_Y+20, 1250, 110, 30, 8))
     return dict(L=L, isik=(.10+.5*math.sin(t*.55-1.2), -.25), parlak=1.+.9*math.exp(-abs(t-CAT)*5)+(.5 if t < 1.5 else 0.), catlak=(gir(hat(t, CAT-.02, CAT+.22)), 0.), uc=None if t > 1.35 or son is None else (W/2+((son[0]*YSC+GOZ_X)-kx)*z2, H/2+((son[1]*YSC+GOZ_Y)-ky)*z2), titre=9*math.exp(-abs(t-CAT)*7) if t >= CAT-.01 else 0.)
 # ---- B
-def gelincik(c, x, y, r, rot=0., sal=0., kok=(0, 1500), al=KIRMIZI, tomur=0.):
+def gelincik(c, x, y, r, rot=0., sal=0., kok=(0, 1500), al=KIRMIZI, tomur=0., goz=0., bak=0.):
     X, Y_ = x+kok[0], y+kok[1]; P = [(X, Y_), (X-18, Y_-kok[1]*.4), (x+8, y+190), (x, y+r*.2)]; c.cz(egri(P, False, 1.), r*.13+4, SIYAH, uc=1, ucb=1); c.cz(egri(P, False, 1.), r*.08+1, YESIL, uc=1, ucb=1)
     with c.yer(x, y, r/100., rot+sal):
         for i, a in enumerate((-2.5, -.65, .75, 2.35)): u = np.array([math.cos(a), math.sin(a)*.86]); v = np.array([-u[1], u[0]]); q = egri([u*6, u*48+v*58, u*92+v*50, u*104+v*8, u*98-v*40, u*50-v*56], True, .9); c.konturlu(q, al if i % 2 else R('D0281F'), 7); [c.cz(egri([u*24+v*k*10, u*58+v*k*20, u*80+v*k*24], False, 1.), 4, R('6E0E12'), uc=.6, ucb=.1) for k in (-1, 0, 1)]
-        c.dol(daire(0, 0, 27), SIYAH); c.yaldizli(daire(0, 0, 13), w=4); [c.yal(daire(25*math.cos(k), 25*math.sin(k), 3.6)) for k in np.arange(12)*math.pi/6]
+        c.dol(daire(0, 0, 27+7*goz), SIYAH); c.yaldizli(daire(3*bak*goz, 0, 13+10*goz), w=4); goz > .05 and c.dol(oval(3*bak*goz+4*bak*goz, 0, 1.5+2.6*goz, 21*goz), SIYAH); [c.yal(daire((25+5*goz)*math.cos(k), (25+5*goz)*math.sin(k), 3.6)) for k in np.arange(12)*math.pi/6]
 GX = [(170, 880, 150, .1), (520, 960, 120, -.2), (930, 900, 165, .05), (1330, 980, 130, .25), (1700, 890, 155, -.1), (2060, 960, 140, .1), (350, 1060, 90, 0), (1130, 1075, 95, .2), (1520, 1080, 90, -.2), (-160, 950, 140, .2), (2400, 900, 150, 0.)]
-def gelincikler(c, t, t0=0.): [gelincik(c, x, y, r, a, .045*math.sin(t*1.25+x*.01)+.03*nabiz(t), al=KIRMIZI if i % 3 else R('A81218')) for i, (x, y, r, a) in enumerate(GX)]
+def gelincikler(c, t, t0=0.):
+    """'siz bilirsiniz': gelinciklerin ortası göz olur, hep birlikte bize eğilir"""
+    s = sz('B01', 'ben')-.25; e = sz('B01', 'Gece')+.35
+    for i, (x, y, r, a) in enumerate(GX): k = yum_(t, s+(i*.618 % 1)*.4, s+.35+(i*.618 % 1)*.4)*(1-yum_(t, e+(i*.37 % 1)*.3, e+.3+(i*.37 % 1)*.3)); kp = 1.-(1. if 0 < t-s-1.35-(i % 3)*.05 < .1 else 0.); gelincik(c, x, y-14*k, r*(1+.05*k), a+(-.16 if x > 960 else .16)*k, .045*math.sin(t*1.25+x*.01)+.03*nabiz(t), al=KIRMIZI if i % 3 else R('A81218'), goz=k*kp, bak=(1 if x < 960 else -1)*.6)
 @bellek
 def b_gok():
     c = Cam(2600, 1200); c.gecis(kutu(0, 0, 2600, 1200), (0, 0), (0, 1000), R('0A1736'), R('24506B')); g = np.random.default_rng(12)
@@ -55,7 +58,11 @@ def B1(t):
     a = Cam(); 
     with kam(a, cx, H/2, z, .25): a.koy(b_gok(), -300, -60)
     b = Cam()
-    with kam(b, cx, H/2, z, .55): b.koy(b_tepe(), -400, -40)
+    uz = .9*yum_(t, sz('B01', 'Gece')-.05, Z['B01'][1]+.55)      # 'gece uzun': serviler göğe uzar
+    with kam(b, cx, H/2, z, .55):
+        for q in b.T: q.save(); q.translate(0, 860); q.scale(1, 1+1.05*uz); q.translate(0, -860)
+        b.koy(b_tepe(), -400, -40)
+        for q in b.T: q.restore()
     f = Cam()
     with kam(f, cx, H/2, z, 1.2): gelincikler(f, t)
     fl = f.diz(); L = ust(fl, ust(bulan(b.diz(), .8), bulan(a.diz(), 1.6), .35), .45, 14, 18, 22)

@@ -121,6 +121,7 @@ def beste():
 def ucuncu(z):
     """üçüncü turun hareketleri: her birinin sesi resimle aynı zamandan okur"""
     R_ = np.random.default_rng(77); vin = lambda t, sn, a, b, g, e=hav, pan=0., yer=None: koy(E_, esinti(sn, a, b, e, int(t*10)), t, g, pan, *((yer, -9.) if yer else ())); ALT = N('D4 F4 G4 A4 C5 D5 F5 G5 A5 C6 D6 F6')
+    q = sz('B01', 'ben')-.25; parilti(q+.1, .8, 8, -27); q = sz('B01', 'Gece')-.05; vin(q, 1.1, 160, 2000, -18, lambda t: t**.7*(1-t)**.6); koy(M_, hizla(tel_ses(45, 'bas', .6, 7), .9), q+.1, -15, 0, 'salon', -8.); koy(E_, gicirti(.8, r=np.random.default_rng(46)), q+.05, -27)
     # C: yılan seli, çizgiye dönüş, halka, eller, sakal, örgü, göz, kapı
     a = z('C02')-.55; ay = z('C03')-.15; g0 = sz('C03', 'ayrıldı')-.05; g1 = sz('C03', 'geldi', uc=1)+.05; koy(E_, uclar(fx('yil1', 3., 8.5, .3, .8).copy(), .5, .9), a, -21, -.3); [vin(a+.1+i*.42, .55, 350, 2600, -24, pan=.6*(-1)**i) for i in range(6)]; vin(ay, 1.3, 240, 3600, -15, lambda t: t*(1-t)**.6); vin(ay+.2, .4, 700, 4200, -19)
     [koy(M_, tel_ses(ALT[int(i*11/17)]+(12 if i > 13 else 0), 'altin', .55, i), g0+.25+i*.062, -17+.25*i, .7*(-1)**i, 'salon', -8.) for i in range(18)]; parilti(g0+.6, 1., 22, -21); koy(E_, cam('D5', 1., np.random.default_rng(8), .9), g1-.28, -13, 0, 'salon', -5.); dem(['D3', 'A3', 'D4'], g1-.4, g1+2.2, -18, 'tenor', atak=.5)
