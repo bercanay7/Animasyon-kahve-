@@ -49,15 +49,17 @@ def y3(v, t):                                                          # paralar
         else: j = min(1, (k-.55)/.3); v.cam(egri([(x0-4, 10+i*4), (x0+20, -34+i*5), (x0+48, -28+i*6), (x0+52, 60), (x0+40, kar(60, 128, j)), (x0+4, kar(60, 126, j))], True, .5), TEN, None, 40+i, oyna=.05); v.cz(egri([(x0+6, 34+i*3), (x0+26, 28+i*3), (x0+44, 36+i*3)]), 4); i < 3 and v.cam(elips(x0+49, 104, 7*j+.1, 12*j+.1), SARI, 4, 60+i)
     if k < .55: v.cam(uzuv([(-110, 70), (-150+40*e, -10+30*e), (-150+40*e+90*math.cos(-2.7+1.6*e), -10+30*e+90*math.sin(-2.7+1.6*e))], [54, 50, 36], 8), TEN, None, 50, oyna=.05)
     else: v.cam(uzuv([(-116, 92), (-40, 150), (70, 158)], [60, 58, 40], 8), TEN, None, 50, oyna=.05); v.cz(egri([(44, 146), (66, 142), (82, 152)]), 3.6)
-def y4(v, t):                                                          # fare kurşunu çocuk olur
+def y4(v, t):                                                          # her notada bir fare sağa kaçar, yerine bir çocuk zıplar
     _zem(v, KOBALT, 9, ZUMRUT, 96); v.kur = 7; n0 = NOTA['k2']
     for i in range(5):
-        m = yumusak(t, n0[i], n0[i]+.55); x = -208+i*104; c = COC[(i*3+1) % 10]; rn = karis('8A8F98', c[0], m); y = 196-(i % 2)*34
-        with v.yer(x+(t-n0[0])*8*m, y, .74):
-            if m < .02: 
-                with v.yer(0, -40, .9): fare(v, t, '8A8F98', tohum=i, kos=.4)
-            elif m < .98: q = bicim(FARE_B*.9+[0, -40], COCUK_B, m); v.cam(q, rn, 9, i)
-            else: kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=10)
+        a = t-n0[i]-.05; x = -208+i*104; y = 196-(i % 2)*34; rx = x+(0 if a < 0 else 260*a+1250*a*a)
+        if rx < 480:
+            with v.yer(rx, y-26, .70): fare(v, t, ('8A8F98', 'A79A86', '6E7680')[i % 3], tohum=i, kos=.4 if a < 0 else 1.)
+    for i in range(5):
+        a = t-n0[i]-.05; x = -208+i*104; y = 196-(i % 2)*34; c = COC[(i*3+1) % 10]
+        if a > 0:
+            q = min(1., a/.34)
+            with v.yer(x+(t-n0[0])*8, y-150*(1-q)**2, .74*(.35+.65*esnek(q, 1.5))): kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=10)
 def ys(v, t, i):                                                       # süs yaprağı: asma
     c = (YAKUT, KOBALT, MOR, ZUMRUT, YAKUT)[i % 5]; mozaik(v, (-350, -370, 350, 350), 16, [c, ton(c, 1.15), ton(c, .85)], 20+i, 6, oyna=.1); v.cz(egri([(0, 320), (-40, 160), (30, 0), (-20, -160), (0, -300)]), 13)
     for j in range(6): y = 220-j*92; s_ = 1 if j % 2 else -1; v.cam(egri([(0, y), (s_*60, y-60), (s_*170, y-50), (s_*190, y+6), (s_*110, y+34)], True), ((TURKU, GOK) if i % 5 in (0, 4) else (YOSUN, ZUMRUT) if i % 5 != 3 else (ACIK, TURKU))[j % 2], 6, j); v.cz(egri([(0, y), (s_*90, y-20), (s_*170, y-22)]), 4)
