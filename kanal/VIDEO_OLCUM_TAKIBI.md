@@ -99,9 +99,27 @@ Geçmiş 48s kaydı bulunamayan uzun videolar: Sisifos, Orfeus, Medici, Şarlken
 | Frankenstein (MTW7Mm6adZI) | 51 | 55 | %54/%45, berabere | Edebiyat | Psikoloji, etik |
 | Dune (HcBzXLBzaZo) | 60,8 | 26,8 | yeni test sürüyor (16 Aralık) | Edebiyat | Bilimkurgu; film gündemi/hibrit |
 
+## 25 Aralık 2026 — yeni olgun ölçümler (20:21–20:23 TSİ)
+
+### Uzun — 48s birikimli anlık kayıt
+
+| Video (ID) | Yaş | Görüntüleme | Gösterim | TO % | AVD | APV % | 0:30 % | Abone dışı izlenme süresi % | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|---|---|---|
+| Son Soru (pdyt33T20RE) | ~48s21dk | 85 | 646 | 3,9 | 1:23 | ~36 | 72,4 | 30,2 | 75,3 / 4,7 / 7,1 | 2 kapak, sürüyor | Edebiyat | Bilimkurgu, ölümsüzlük/felsefe |
+
+Kaynak: Studio Since published (20:21 TSİ, 23 Aralık 20:00 TSİ yayın saatine göre); 0:30, ayrı işlenmiş Audience retention lifetime Dec 19–24 (AVD 1:28, APV %39,0), genel canlı metriklerle aynı kapsam olmayabilir. Abone dışı pay izlenme süresidir, gösterim veya view payı değil. Kayan son 48 saat kullanılmadı. İlk 24 saatte 448 gösterim; yaklaşık 2. günde +198.
+
+### Uzun — 7g eşit pencere
+
+| Video (ID) | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---|---:|---|---|
+| Neron/Seneca (IM4C8B4YPgk) | 278 | 16980 | 0,8 | 2:37 | 30,3 | Felsefe/düşünür | Tarih, etik |
+
+Kaynak: Studio First 7 days video performance, 25 Aralık 20:22 TSİ, 18 Aralık 20:00 yayını (yaklaşık 168s22dk). Aynı saat civarı Since published ek anlık rapor: 0:30 %54,4; Browse/Suggested/Search view payı %36,2/%57,2/%1,5; abone dışı izlenme süresi %76,2; A/B üç kapak sürüyor. Bu ek değerler kesin 7g tablosuyla aynı zaman kapsamı olmayabilir.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
-- 7g henüz dolmamış uzunlar (25 Aralık öğlen TSİ kontrolü): Neron (IM4C8B4YPgk), Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU). Son Soru ve Kırmızı Başlıklı Kız için 48s de bekliyor.
+- 7g henüz dolmamış uzunlar (25 Aralık 20:23 TSİ kontrolü): Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs, 25 Aralık 20:00 public). Kırmızı Başlıklı Kız ve Öldüren Şaka için 48s de bekliyor.
 - Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) 7g; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s ve 7g; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s ve 7g bekliyor. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
 - Truva Atı: yayımlandığı doğrulanınca olağan 48s/7g dışında bir kez 24s ve 72s birikimli ölçüm de alınacak; 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
 
