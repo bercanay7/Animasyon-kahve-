@@ -152,7 +152,7 @@ def meydan(t, tekrar=False):
     if not tekrar:
         for i, a in enumerate(n):
             q = t-a
-            if 0 < q < 2.4: v.kur = 7; e = 1-(1-min(1, q/2.4))**2; kus(v, px+30+q*170, 560-e*520+30*math.sin(q*5+i), .75+.25*min(1, q*3), t+i*.3, R9[i % 9] if i < 9 else SARI, -.5+.2*q)
+            if 0 < q < 2.4: v.kur = 7; e = 1-(1-min(1, q/2.4))**2; kus(v, px+150+q*210, 700-e*560+30*math.sin(q*5+i), .75+.25*min(1, q*3), t+i*.3, R9[i % 9] if i < 9 else SARI, -.5+.2*q)
     return v, kay, px, vur
 def D5(t):
     v, kay, px, vur = meydan(t); s = yumusak(t, N1[9]+1.4, N1[9]+2.6); O = [(px, 460, 480, .55*yumusak(t, TM+2.6, TM+3.6)*(1-s)+.5*vur), (620, 860, 460, .30+.35*s), sagdan(t, 1.4)]; X, Y = izgara()

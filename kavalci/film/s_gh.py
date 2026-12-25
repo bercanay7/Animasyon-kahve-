@@ -91,14 +91,14 @@ def H2(t):
         a = ad+dx*.01; y = 990+(dx % 3)*14
         with v.yer(x, y, .80):
             if ne == 'gelin':
-                yetiskin(v, t, 'F2F4EC', 'E4E9E0', 'C4C9BF', 'cicek', 'renksiz', goz=(.3, .4), kol=(.22, -.1), yuru=a, ten=T_, km='D3D8CE', ay='8E968E', tohum=61, genis=1.05); v.cam(egri([(-60, -640), (-120, -480), (-190, -240), (-330, -20), (-150, -10), (-96, -300), (-66, -480)], True, .5), 'EEF1EA', 8, 3, oyna=.05)
+                yetiskin(v, t, 'F2F4EC', 'E4E9E0', 'C4C9BF', 'cicek', 'renksiz', goz=(.3, .4), kol=(.22, -.1), yuru=a, ten=T_, km='D3D8CE', ay='8E968E', tohum=61, genis=1.05); v.cam(egri([(-58, -668), (-104, -560), (-150, -380), (-220, -190), (-350, -14), (-150, -6), (-104, -240), (-70, -430), (-44, -560)], True, .5), 'EEF1EA', 8, 3, oyna=.05)
                 for j in range(5): v.cam(elips(70+(j % 3)*20-20, -330-(j//3)*22, 13), 'E4E9E0', 5, 20+j)
             elif ne == 'davul':
                 yetiskin(v, t, 'BFC6BD', 'AEB6AD', 'A2A89F', 'bone', 'B4BBB2', goz=(.4, .2), kol=(.3, .5), yuru=a, ten=T_, km='D3D8CE', ay='8E968E', tohum=64); _calgi(v, 'davul', t); h = 9*math.sin(ad*.9); v.cam(uzuv([(-40, -470), (10, -440+h), (52, -420+h)], [44, 36, 28], 6), 'BFC6BD', 8, 11); el(v, 60, -412+h, .55, .9, T_, 7, tohum=8)
             elif ne == 'zurna':
                 yetiskin(v, t, 'C6CDC4', 'B2BAB1', 'A9AFA6', 'bone', 'C9CFC6', goz=(.4, .3), kol=(-.1, .1), yuru=a, ten=T_, km='D3D8CE', ay='8E968E', tohum=67); v.cam(uzuv([(96, -290), (104, -190), (112, -90)], [16, 24, 58], 6), 'E8ECE4', 7, 4)
             elif ne == 'cocuk':
-                with v.yer(0, 0, 1.12): cocuk(v, t, 'BFC6BD', 'B2BAB1', 'A9AFA6', kol=(.1, -.1), bacak=(.3*math.sin(a*1.3), -.3*math.sin(a*1.3)), gulus='kapali', tohum=5, ten=T_)
+                with v.yer(0, 0, 1.12): cocuk(v, t, 'BFC6BD', 'B2BAB1', 'A9AFA6', kol=(.1, -.1), bacak=(.3*math.sin(a*1.3), -.3*math.sin(a*1.3)), gulus='kapali', tohum=5, ten=T_, soluk=True)
             else: yetiskin(v, t, G if ne != 'damat' else 'AEB6AD', 'BAC1B8', ('B4B0A4', 'A2A89F')[ne == 'es'], {'es': 'ortu', 'es2': 'bone', 'damat': 'bone'}[ne], 'DDE2D8', goz=(.35, .3), kol=(.15, -.15), yuru=a, ten=T_, km='D3D8CE', ay='8E968E', tohum={'es': 71, 'es2': 58, 'damat': 77}[ne])
     return dict(v=v, kay=kay, kenar_renk=.9, odak=[(960, 480, 800, .2)], E=1.02, renk=(.94, .98, 1.), bulut=.12)
 def H3(t):

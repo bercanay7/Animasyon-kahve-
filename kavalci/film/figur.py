@@ -110,10 +110,11 @@ def kavalci(c, t=0., yuru=0., ac=0., renk=None, sol=None, kafa=0., goz=(.5, .2))
             for i in range(7): c.boya(cok([(-100+i*32, -62-20*sin((i+.7)*.42)), (-88+i*32, -72-20*sin((i+.7)*.42)), (-76+i*32, -62-20*sin((i+.7)*.42)), (-88+i*32, -54-20*sin((i+.7)*.42))]), 200)
             ty = [(70, -96), (112, -170), (104+sin(t*1.9)*8, -262), (60+sin(t*1.9)*14, -318)]; c.cam(uzuv(ty, [10, 44, 46, 8]), GOK, k*.7, 153); c.cz(egri(ty), 4.4)
             for i in range(7): u = .2+i*.1; p = ara(ty, u); c.cz(egri([p, (p[0]+18, p[1]-16)]), 3, a=180); c.cz(egri([p, (p[0]-17, p[1]-12)]), 3, a=180)
-def cocuk(c, t=0., r1=GOK, r2=YAKUT, sac=KEHRI, kol=(.6, -.6), bacak=(.25, -.25), diz=(0., 0.), egil=0., gulus='gul', sacb='kase', etek=False, goz=(.3, 0), tohum=1, bas=0., ten=TEN, bos=None):
+def cocuk(c, t=0., r1=GOK, r2=YAKUT, sac=KEHRI, kol=(.6, -.6), bacak=(.25, -.25), diz=(0., 0.), egil=0., gulus='gul', sacb='kase', etek=False, goz=(.3, 0), tohum=1, bas=0., ten=TEN, bos=None, soluk=False):
     """kol/bacak açıları: 0 aşağı, + sağa/öne (dönü)"""
     k = c.kur; h = 118; ay, km = KAHVE, SARI
     if bos: r1 = r2 = sac = ten = ay = km = bos
+    if soluk: ay, km = '8E968E', 'D3D8CE'
     with c.yer(0, -h):
         for i, (a, d) in enumerate(zip(bacak, diz)):
             hx = -15+30*i; p1 = (hx+56*sin(a), 56*cos(a)); p2 = (p1[0]+56*sin(a-d), p1[1]+56*cos(a-d)); c.cam(uzuv([(hx, -8), p1, p2], [34, 28, 20]), r2, k, tohum*10+i); f = a-d
