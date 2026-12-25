@@ -10,7 +10,7 @@ def _izduser(v, t, f, r, s):
 def _sirt(x): return 1010-560*ss(ara_(x, 800, 1560))+150*ss(ara_(x, 1560, 2150))
 def E1(t):
     """zemine düşen ışık: çocuklar kapıdan çıkar, sırta tırmanır, sırtın ardında tek tek kaybolur"""
-    v = Vit(); u = t-T1; tp = .30+.70*yumusak(t, sz('E01', 'tepeye')-.7, sz('E01', 'tepeye')+.2); kp = yumusak(t, sz('E01', 'doğu')-.5, sz('E01', 'doğu')+.1); K = []; hx = 1560
+    v = Vit(); u = t-T1; tp = .30+.70*yumusak(t, T1+.7, T1+1.9); kp = yumusak(t, sz('E01', 'doğu')-.5, sz('E01', 'doğu')+.1); K = []; hx = 1560
     for i in range(27):
         r = R_(i*3+2); a = u-.1-i*.115
         if a < 0: continue

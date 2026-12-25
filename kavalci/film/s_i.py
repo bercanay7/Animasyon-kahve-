@@ -132,7 +132,7 @@ def _buyur(v, t, yz):
 def I5(t):
     v = Vit(); u = t-T5; kay = 12*min(u, DUR-T5)-70; k = max(0., t-DUR); kac = 60*k+300*k**2.1; ger = 1+.55*min(1.5, k); yz = yumusak(t, T5+.1, T5+1.3)
     v.koy(gokyuzu(97, 2100, 1120, 'E4E8DC', 0, 34, ('F1EEDC', 'EAE8D6', 'F5F1E2', 'E2E2D2')), -60, -10); _aksam(v, t, kay, kac, ger); v.kur = 8.5
-    px = 930+u*92+(0 if k == 0 else 900*k**1.6); K = []
+    px = 1010+u*92+(0 if k == 0 else 900*k**1.6); K = []
     for i in range(26):
         r = R_(i*7+3); y = 800+r.uniform(0, 210); s = .62+.42*(y-800)/210; x = 290+i*17+r.uniform(-50, 50)+u*92*r.uniform(.9, 1.05)+(0 if k == 0 else 800*k**1.6); K.append((y, x, i, s))
     K.append((948, px, -1, .8))
