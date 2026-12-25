@@ -57,7 +57,7 @@ def el(c, x, y, sc=1., rot=0., ayna=1, poz='acik', ten=TEN, avuc=True, bilek=70,
                 if u > 0: q = egri([(a-10*u, b-8*u), (a, b-10*u), (a+10*u, b-8*u), (a+8*u, b+6*u), (a, b+13*u), (a-8*u, b+6*u)], True, .9); (c.yal(q, ALTIN) if (i*5) % 7 < 2 else c.dol(q, (YESIL, ZUMRUT, MAVI)[i % 3])); c.cz(q, 2.6)
 def kafa(c, x, y, sc=1., don=0., egik=0., ayna=1, tip='camsab', kirp=0., bak=(0., 0.), agiz=0., kas=0., gul=0., sakal=None, ten=TEN, ter=0., goz_r=None):
     """baş: don -1..1 yana dönüş, kas -1 (çatık) .. 1 (kalkık), gul ağız kıvrımı, sakal 0..1 uzunluk"""
-    bs = dict(camsab=dict(sac='kivir', biyik=.25, sakal=0.), vezir=dict(sarik='mor', biyik=1., sakal=.62), padisah=dict(sarik='kirmizi', biyik=.8, sakal=.12), oduncu1=dict(fes=NARC, biyik=.8, sakal=0.), oduncu2=dict(fes=MAVI, biyik=0., sakal=.5), oduncu3=dict(fes=SARI, biyik=1., sakal=.0), camsabv=dict(sarik='mor', biyik=.25, sakal=.42), halk1=dict(biyik=1., kel=1), halk2=dict(biyik=.4, sac='duz'), halk3=dict(sakal=1., biyik=.6, kel=1, ak=1), davulcu=dict(sakal=.3, biyik=1., ak=1, kasket=R('4A5262')))[tip]
+    bs = dict(camsab=dict(sac='kivir', biyik=.25, sakal=0.), vezir=dict(sarik='mor', biyik=1., sakal=.62), padisah=dict(sarik='kirmizi', biyik=.8, sakal=.12), oduncu1=dict(fes=NARC, biyik=.8, sakal=0.), oduncu2=dict(fes=MAVI, biyik=0., sakal=.5), oduncu3=dict(fes=SARI, biyik=1., sakal=.0), camsabv=dict(sarik='mor', biyik=.25, sakal=.42, sac='kivir'), halk1=dict(biyik=1., kel=1), halk2=dict(biyik=.4, sac='duz'), halk3=dict(sakal=1., biyik=.6, kel=1, ak=1), davulcu=dict(sakal=.3, biyik=1., ak=1, kasket=R('4A5262')))[tip]
     kil = R('B9B3A6') if bs.get('ak') else SIYAH; sk = bs.get('sakal', 0) if sakal is None else sakal
     with c.yer(x, y, sc, egik, ayna):
         D = don*26
@@ -106,9 +106,21 @@ def desenli(c, q, r, r2=SARI, boy=64, tur='cicek', kay=(0, 0), w=6.):
                 elif tur == 'cizgi': c.dol(kutu(b.left()+i*boy, b.top()-5, b.left()+i*boy+boy*.36, b.bottom()+5), r2)
                 elif tur == 'dal': c.cz(egri([(x-boy*.3, y+boy*.2), (x, y-boy*.1), (x+boy*.3, y+boy*.1)], False, 1.), 4, r2); c.yal(daire(x+boy*.3, y+boy*.06, boy*.08)); [c.dol(oval(x+k*boy*.16, y-boy*.02-k*4, boy*.09, boy*.05), r2) for k in (-1, 1)]
     c.cz(q, w)
+kar_ = lambda a, b, u: a+(b-a)*u
+UC_ = dict(isaret=(-37, -150), firca=(-20, -118), uzan=(-9, -150), acik=(-9, -150), tut=(0, -60))
+def kol2(c, omuz, uc, sc=1., rot=0., poz='uzan', ayna=1, w=(150, 120, 80), r=KIRMIZI, desen=None, manset=ALTIN, ten=TEN, avuc=False, uctan=True, dirsek=None, yon=1, el_=True, **k):
+    """kol: elin ucu (ya da uctan=False ise avuç ortası) tam verilen yerde; yen bileğe oturur, dirsek kendiliğinden"""
+    co, si = math.cos(rot), math.sin(rot); R_ = lambda x, y: (sc*(x*ayna*co-y*si), sc*(x*ayna*si+y*co)); ux, uy = R_(*UC_[poz]) if uctan else (0, 0); hx, hy = uc[0]-ux, uc[1]-uy; bx, by = [a+b for a, b in zip((hx, hy), R_(0, 92))]; gx, gy = [a+b for a, b in zip((hx, hy), R_(0, 92+170/max(.5, sc)*.8))]
+    if dirsek is None: dx, dy = gx-omuz[0], gy-omuz[1]; L = math.hypot(dx, dy)+1e-6; b_ = max(0., 1-L/900)*170*yon; dirsek = (omuz[0]+dx*.52-dy/L*b_, omuz[1]+dy*.52+dx/L*b_)
+    el_ and el(c, hx, hy, sc, rot, ayna, poz, ten, avuc, 66, 6.5/max(.5, sc**.5)*.95 if sc < 1.6 else 6.5, **k); q = boru([omuz, dirsek, (gx, gy), (bx, by)], [w[0], w[1], w[2]*1.12, w[2]], 40); (desenli(c, q, r, desen[0], desen[1], desen[2]) if desen else c.konturlu(q, r, 6))
+    if manset is not None: T = np.array(R_(0, -1))/sc; N = np.array([-T[1], T[0]]); e = np.array([bx, by]); k_ = w[2]*.56; c.yaldizli(cok([e-T*14+N*k_, e+T*10+N*k_*1.08, e+T*10-N*k_*1.08, e-T*14-N*k_]), manset, 5)
+    return hx, hy
+def tas_alt(c, x, y, sc=1., u=1., ton=ALTIN):
+    """ağza dikilmiş tas: dışı ve ayağı görünür"""
+    with c.yer(x, y, sc): c.yaldizli(egri([(-96, -30), (-70, -52), (0, -60), (70, -52), (96, -30), (84, 26+16*u), (40, 58+20*u), (-40, 58+20*u), (-84, 26+16*u)], True, 1.), ton, 7); c.cz(egri([(-94, -30), (0, -44), (94, -30)], False, 1.), 5); q = oval(0, 18+8*u, 40, 18+10*u); c.yaldizli(q, ton, 5); c.cz(oval(0, 18+8*u, 27, 11+6*u), 3.5); [c.cz(egri([(a, -34), (a*.9, 0), (a*.62, 26)], False, 1.), 3.5) for a in (-72, 72)]
 def kolu(c, P, w=(64, 50, 40), r=KIRMIZI, desen=None, manset=ALTIN, el_poz='acik', el_sc=.42, avuc=False, ten=TEN, rot=None, ayna=1, elsiz=False, pul=0., cizgi=1.):
     """kol: omuz, dirsek, bilek noktaları; ucunda el"""
-    q = boru(P, list(w)); a = math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]); 
+    a = math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]); f_ = lambda p, q, u: (p[0]+(q[0]-p[0])*u, p[1]+(q[1]-p[1])*u); w = list(w); q = boru(P, w) if len(P) != 3 else boru([P[0], f_(P[0], P[1], .72), f_(P[1], P[2], .28), P[2]], [w[0], kar_(w[0], w[1], .75), kar_(w[1], w[2], .3), w[2]], 34)
     if not elsiz: el(c, P[-1][0]+math.cos(a)*34*el_sc/.42, P[-1][1]+math.sin(a)*34*el_sc/.42, el_sc, (a+math.pi/2) if rot is None else rot, ayna, el_poz, ten, avuc, 40, 6.5/max(.5, el_sc**.5)*.9, pul=pul, cizgi=cizgi)
     (desenli(c, q, r, desen[0], desen[1], desen[2]) if desen else c.konturlu(q, r, 6))
     if manset is not None:

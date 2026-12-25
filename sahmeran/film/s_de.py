@@ -58,8 +58,10 @@ def D2(t):
     with kam(b, 960, 520, z):
         b.dol(kutu(352, 130, 1568, 830), R('2A0A18')); b.allik(960, 480, 430, 'E9AE2B', 95); 
         with b.icinde(kutu(352, 130, 1568, 830)):
-            with b.yer(960, 700+8*inl, 1., .05*math.sin(t*2.6)): g = R('140812'); b.dol(egri([(-430, 130), (-400, 20), (-200, -20), (0, -60), (180, -30), (330, 60), (420, 130)], True, 1.), g); kp = birles(oval(210, -180, 92, 112), oval(210, -282, 130, 44), oval(200, -322, 112, 40), egri([(150, -330), (190, -420), (230, -420), (266, -330)], True, .8), egri([(140, -120), (210, 30), (280, -120)], True, .8)); b.dol(kp, g); b.dol(boru([(60, -40), (-40, -180-60*inl), (40, -230-80*inl)], [60, 44, 30]), g)
-        perde(b, t); karyola(b); d = gir(hat(t, m+.25, m+.7)); d > 0 and kolu(b, [(900, 660), (826, 740), (806+5*math.sin(t*5)*(1-d), kar(760, 868, d))], (90, 74, 56), KIRMIZI, (SARI, 48, 'cicek'), ALTIN, 'uzan', .62, False, R('D9C7B0'), rot=math.pi)
+            with b.yer(1010, 720+10*inl, 1.08, .06*math.sin(t*2.6)): g = R('140812'); b.dol(egri([(-520, 110), (-470, 40), (-200, 0), (40, -60), (190, -70), (300, 30), (420, 120)], True, 1.), g); kp = birles(oval(150, -216, 84, 104), oval(144, -300, 122, 42), oval(138, -338, 104, 38), egri([(92, -350), (124, -430), (166, -430), (196, -350)], True, .8), egri([(60, -150), (150, 20), (236, -150)], True, .8), egri([(20, -120), (-30, 60), (320, 60), (270, -120), (150, -150)], True, .9)); b.dol(kp, g); b.dol(egri([(210, 60), (330, 10), (372, -150), (352, -300), (300, -340), (292, -200), (250, -60)], True, 1.), R('241020'))
+        d = gir(hat(t, m+.2, m+.75)); gx, gy = kar(960, 806, d)+4*math.sin(t*4)*(1-d), kar(560, 800, d); d > 0 and b.dol(boru([(1040, 520), (kar(1000, 900, d), kar(560, 640, d)), (gx, gy)], [104, 84, 62]), R('140812')); perde(b, t); karyola(b)
+        if d > .5:
+            with b.icinde(kutu(600, 806, 1000, 1100)): el(b, gx, gy+66, .74, math.pi+.06*math.sin(t*3)*(1-d*.6), 1, 'uzan', R('D9C7B0'), False, 90, 6.5); b.yaldizli(kutu(gx-34, gy+2, gx+34, gy+24, 5), w=5)
     with kam(f, 960, 540, z, 1.3):
         for i, (x, tp, s) in enumerate(((150, 'halk3', 1.15), (410, 'halk1', .95), (1540, 'halk3', .98), (1780, 'halk2', 1.18))): r = (R('35608F'), YESIL, NARC, MOR)[i]; kaftan(f, x, 940, 420, en=(130, 220), r=r, desen=None, ic=AK, kusak=None); kafa(f, x, 800+6*math.sin(t*2+i), s*.95, .75*math.sin(t*3.4+i*1.3), .05*math.sin(t*2+i), 1, tp, kas=.9, bak=(.5 if x < 960 else -.5, 0), gul=-.8)
         n = int(1+8*u); [(lambda x, r: (f.konturlu(egri([(x-10, 880), (x+10, 880), (x+12, 910), (x+34, 940), (x+30, 980), (x-30, 980), (x-34, 940), (x-12, 910)], True, .8), r, 5), f.yaldizli(kutu(x-13, 866, x+13, 884, 4), w=4)))(620+i*88, (YESIL, MAVI, NARC, MOR, SARI)[i % 5]) for i in range(n)]
@@ -202,7 +204,7 @@ def E1(t):
     L = ust(b.diz(), ust(hl, c.diz()), .5, 10, 14, 16); return dict(L=L, isik=(-.3, -.1), parlak=.9*(1-.5*u), goz=(kar(1100, 1330, u), 640, kar(1100, 360, u), .30), arka=-.05)
 def E2(t):
     """gölgenin içinde yalnız kol: yumruk açılır, kuyuyu gösterir"""
-    a0 = Z['E02'][0]-.5; s1 = sz('E02', 'söylemedi', uc=1); u = yum_(t, a0+.3, s1+.05); p = yum_(t, s1-.55, s1+.05); c = Cam(); zemin(c, '0A070C', '120A14')
+    a0 = Z['E02'][0]-.5; s1 = sz('E02', 'söylemedi', uc=1); u = yum_(t, a0+.3, s1+.05); p = yum_(t, s1-1.05, s1-.45); c = Cam(); zemin(c, '0A070C', '120A14')
     kz = yum_(t, s1-.1, s1+.6)
     if kz > 0:
         with c.yer(380, 640, .85): kuyu_uzak(c, kz)

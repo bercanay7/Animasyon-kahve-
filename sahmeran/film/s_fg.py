@@ -58,12 +58,14 @@ def F4(t):
     for k in range(6, 0, -1): r = R0+k*k*14+k*46; c.dol(daire(X, Y_, r), R(('1C1A26', '15131C')[k % 2])); c.cz(daire(X, Y_, r), 6); [c.cz(cok([(X+(r-(k*28+32))*math.cos(q), Y_+(r-(k*28+32))*math.sin(q)), (X+r*math.cos(q), Y_+r*math.sin(q))], False), 5, uc=1, ucb=1) for q in np.arange(14)*2*math.pi/14+k*.22]
     q = daire(X, Y_, R0)
     with c.icinde(q):
-        c.gecis(q, (0, Y_-R0), (0, Y_+R0), R('3A0E1E'), R('8E2A1A')); al = .5+.5*math.sin(t*11)*math.sin(t*7.3); [yildiz(c, X+R0*.72*math.cos(w), Y_+R0*.72*math.sin(w), 26+7*al, t+w, (1., .7, .3), 7) for w in (-2.7, -.4, 1.2)]
+        c.gecis(q, (0, Y_-R0), (0, Y_+R0), R('141C46'), R('4A2A55')); [_mesale(c, X+R0*.80*math.cos(w), Y_+R0*.80*math.sin(w), R0/330, w+math.pi/2+math.pi, t+w*3) for w in (-2.62, -.58, 1.05, 2.1)]
         for i, w in enumerate((-2.9, -2.35, -.85, -.3, .35, 2.75)): r = R0*.93-26*gir(hat(t, a0+i*.08, a0+.6+i*.08)); _bas_golge(c, X+r*math.cos(w), Y_+r*math.sin(w), R0/330, w, i)
         yy = R0*.62; kafa(c, X, Y_-yy, R0/300*.86, 0, math.pi+.04*math.sin(t), 1, 'camsab', sakal=.42, kas=1., gul=-1., bak=(0, .5), kirp=.1)
     c.cz(q, 14); v = gir(hat(t, a0+.5, a0+1.7)); s = kar(.7, 1.75, v)+.5*yum_(t, Z['F04'][1]-.1, B['G']); hx, hy = X+10, kar(Y_-220, Y_+90, v)
     kolu(h, [(X+230, Y_-R0-260), (X+120, Y_-R0*.55), (hx, hy-80*s)], (150*s, 120*s, 78*s), R('2E7F8C'), (R('F4EBD6'), 60*s, 'dal'), ALTIN, 'uzan', s, True, rot=math.pi+.05*math.sin(t*2), pul=0.)
     return dict(L=ust(h.diz(), c.diz(), .6, 0, 26, 22), isik=(.15*math.sin(t*9), .1), parlak=1.2, goz=(960, 480, 900, .3), vin=.7, son_kar=1-yum_(t, B['G']-.55, B['G']-.05))
+def _mesale(c, x, y, s, ro, t):
+    with c.yer(x, y, s, ro): c.allik(0, -40, 150, 'F2A33A', 120); c.konturlu(kutu(-9, -10, 9, 150, 4), R('4A2A16'), 5); [c.konturlu(egri([(-24*k, 0), (-30*k, -40*k), (-6+9*math.sin(t*9+k), (-104-10*math.sin(t*13))*k), (28*k, -44*k), (22*k, 0)], True, 1.), r, 4) for k, r in ((1., NARC), (.62, SARI))]
 def _bas_golge(c, x, y, s, w, i):
     with c.yer(x, y, s, w+math.pi/2+math.pi): g = R('0E070C'); c.dol(oval(0, -10, 66, 84), g); c.dol(egri([(-110, 170), (-90, 90), (0, 64), (90, 90), (110, 170)], True, .9), g); (c.dol(birles(oval(0, -78, 92, 36), oval(0, -108, 78, 34), boru([(0, -130), (14, -190), (56, -222)], [14, 26, 8])), g) if i == 0 else c.dol(egri([(-60, -56), (-46, -120), (0, -140), (46, -120), (60, -56)], True, .9), g))
 # ---- G

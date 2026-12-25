@@ -18,7 +18,7 @@ def srt():
     for k, s in EL.items():
         P = s.split('|'); a, e = Z[k]
         L.append([a+.3, e, '['+' '.join(P)+']', 1])
-    L += [[DON+.75, DON+2.0, '(Siz de oradaydınız.)', 1], [DON+2.15, DON+3.0, '(Merak etmeyin.)', 1]]; L.sort(); o = []
+    L.append([AN['kart']+.3, AN['kart']+3.4, "[TARSUS'TA BU DAVULU ANLATIRLAR.]", 1]); L += [[DON+.75, DON+2.0, '(Yankı: Siz de oradaydınız.)', 1], [DON+2.15, DON+3.0, '(Yankı: Merak etmeyin.)', 1]]; L.sort(); o = []
     for i, (a, b, x, sab) in enumerate(L):
         n = L[i+1][0] if i+1 < len(L) else SON; b = min(max(b+.25, a+1., a+len(x)/16.), n-.04); o.append(f'{i+1}\n{ts(a)} --> {ts(b)}\n{ikiye(x)}\n')
     open(K+'/sahmeran.tr.srt', 'w', encoding='utf-8').write('\n'.join(o)); return len(o)
@@ -51,7 +51,6 @@ Binbir Gece Masalları, Yılanların Kraliçesi bölümü (Richard Burton çevir
 Görüntüler
 Film, camaltı resminin diliyle yapıldı: camın arkasına boyanan, altına yaldız konan halk resmi. Hiçbir ustanın eseri kopyalanmadı; bütün figürler bu film için çizildi, cam, yaldız ve ışık kodla hesaplandı.
 Müzik bu film için yazıldı. Davulun derisi ve bazı efektler ile anlatım yapay zekâ sesi (ElevenLabs).
-Kapanıştaki yazı karakteri: Crimson Pro (SIL OFL).
 
 Notlar (izledikten sonra oku)
 Şahmeran tek bir hikâye değil; Tarsus'ta, Mardin'de, Çukurova'da başka başka anlatılır. Burada iki anlatıyı birleştirdik: Camsab'ın hikâyesi ile yılanların düğüne inandığı anlatı.
