@@ -6,11 +6,15 @@ def P(ad):
     if m not in MOD: MOD[m] = importlib.import_module(m)
     return getattr(MOD[m], f)
 import plan
+GUN = [(0, (.93, .97, 1.)), (60, (1., .98, .93)), (140, (1., .97, .90)), (180, (1., .93, .82)), (228, (1., .90, .74))]
+def gun(t):
+    """film tek bir gün: sabah serin, akşam ılık"""
+    a = [q[0] for q in GUN]; return tuple(float(np.interp(t, a, [q[1][k] for q in GUN])) for k in range(3))
 def goster(r, t):
     if 'im' in r: return r['im']
     v = r['v']
     if r.get('kenar_', True): kenar(v, r.get('kay', 0.), r.get('kenar_renk', 0))
-    im = isik(v, t, r.get('E', 1.2), r.get('renk', (1., .97, .90)), r.get('odak'), r.get('bulut', .22), r.get('hale', .15), r.get('ic', .004), r.get('kir', .62), r.get('sus'))
+    im = isik(v, t, r.get('E', 1.2)*1.06, r.get('renk') or gun(t), r.get('odak'), r.get('bulut', .22), r.get('hale', .15), r.get('ic', .004), r.get('kir', .62), r.get('sus'), r.get('dal', .30))
     if r.get('son'): im = r['son'](im)
     return im
 def kare(t):

@@ -20,7 +20,16 @@ def kemer(x, y, w, h, uc=1.):
     """sivri kemerli pencere: (x, y) sol alt, w en, h boy"""
     q = skia.Path(); s_ = y-h+w*.86*uc; q.moveTo(x, y); q.lineTo(x, s_); q.cubicTo(x, s_-w*.42*uc, x+w*.28, y-h+w*.10, x+w/2, y-h); q.cubicTo(x+w*.72, y-h+w*.10, x+w, s_-w*.42*uc, x+w, s_); q.lineTo(x+w, y); q.close(); return q
 FARE_B = tasan(egri([(-172, -10), (-140, -12), (-104, 6), (-66, 4), (-58, -26), (-20, -44), (16, -42), (24, -58), (44, -58), (52, -36), (64, -20), (96, 6), (90, 14), (60, 22), (54, 42), (40, 42), (34, 26), (-6, 28), (-16, 42), (-32, 42), (-38, 26), (-62, 20), (-104, 18), (-142, 0)], True, .4), 144)
-COCUK_B = tasan(cok([(-7, -4), (-36, -4), (-37, -60), (-34, -104), (-46, -106), (-46, -150), (-58, -112), (-76, -120), (-62, -176), (-46, -222), (-26, -236), (-16, -240), (-16, -250)]+[(54*math.sin(a), -298-54*math.cos(a)) for a in np.linspace(-2.82, 2.82, 26)]+[(16, -250), (16, -240), (26, -236), (46, -222), (62, -176), (76, -120), (58, -112), (46, -150), (46, -106), (34, -104), (37, -60), (36, -4), (7, -4), (4, -70), (0, -78), (-4, -70)]), 144)
+def _cocuk_yol():
+    """gerçek çocuk biçimi: uzun saç, elbise, kollar, bacaklar (tabela figürü değil)"""
+    L = [egri([(-46, -196), (-68, -206), (-74, -266), (-65, -312), (-36, -340), (0, -348), (38, -339), (62, -310), (68, -262), (62, -204), (40, -196), (0, -230)], True, .5), elips(4, -278, 46, 54), egri([(-34, -240), (34, -240), (46, -190), (68, -92), (0, -84), (-68, -92), (-46, -190)], True, .45), uzuv([(-36, -228), (-66, -178), (-84, -128)], [30, 27, 20], 8), uzuv([(36, -228), (68, -182), (92, -136)], [30, 27, 20], 8), elips(-86, -122, 12), elips(95, -130, 12), uzuv([(-18, -100), (-20, -54), (-22, -10)], [30, 26, 20], 5), uzuv([(18, -100), (20, -54), (20, -10)], [30, 26, 20], 5), egri([(-34, -16), (-34, 0), (-2, 1), (6, -6), (-10, -18)], True), egri([(8, -16), (8, 0), (40, 1), (48, -6), (32, -18)], True)]; q = L[0]
+    for x in L[1:]: q = skia.Op(q, x, skia.PathOp.kUnion_PathOp)
+    m = skia.PathMeasure(q, True); en, u = 0, skia.Path()                 # en uzun kontur
+    while True:
+        if m.getLength() > en: en = m.getLength(); u = skia.Path(); m.getSegment(0, en, u, True)
+        if not m.nextContour(): break
+    u.close(); return u
+COCUK_YOL = _cocuk_yol(); COCUK_B = tasan(COCUK_YOL, 144)
 def bicim(A, B, u): return egri((A*(1-u)+B*u)[::2], True, .45)
 def duser(t, t0, tohum=0, g=2300.):
     """camdan kopan parça: (dx, dy, dönü) ; t0'dan önce yok"""

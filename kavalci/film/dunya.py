@@ -30,9 +30,9 @@ def kiz(c, yuz_=0., renk=None, bak=.0, kur=None, sac=None, kas=0., kirp=0.):
         if yuz_ < 1 or True:
             hr = ton(a, .95) if yuz_ <= 0 else karis(ton(a, .95), sac or 'E9C46A', yuz_)
             for s_ in (-1, 1):                                        # iki örgü
-                P_ = [(s_*40, 14), (s_*66, 30), (s_*72, 62), (s_*62, 92)]
-                for i in range(3): p0, p1 = ara(P_, i/3), ara(P_, (i+1)/3); c.cam(uzuv([p0, (p0+p1)/2, p1], [15, 25, 13], 4), hr, k*.8, 907+i, oyna=.04)
-                c.cam(uzuv([ara(P_, 1.), (s_*70, 112)], [9, 22], 3), hr, k*.7, 911, oyna=.04)
+                P_ = [(s_*42, 12), (s_*50, 40), (s_*48, 74), (s_*42, 104)]
+                for i in range(3): p0, p1 = ara(P_, i/3), ara(P_, (i+1)/3); c.cam(uzuv([p0, (p0+p1)/2, p1], [13, 20, 12], 4), hr, k*.75, 907+i, oyna=.04)
+                c.cam(uzuv([ara(P_, 1.), (s_*42, 122)], [8, 17], 3), hr, k*.7, 911, oyna=.04)
         if yuz_ < 1:
             c.cam(egri([(-46, 14), (-50, -14), (-34, -48), (0, -58), (34, -48), (50, -14), (46, 14), (0, 4)], True, .5), ton(a, .95), k, 902, oyna=.05); c.cam(egri([(-40, -8), (-38, 14), (-22, 38), (0, 44), (22, 38), (38, 14), (40, -8), (14, -16), (0, -10), (-14, -16)], True, .4), a, k*.85, 903, oyna=.04)
         if yuz_ > 0:
@@ -87,9 +87,7 @@ def sokak(tohum, w, y=742, renksiz=0, olcek=1.):
     return v.levha()
 @bellek
 def gokyuzu(tohum, w, h, renk=KOBALT, bez=1, n=80, renkler=None):
-    v = Vit(w, h); v.kur = 8; mozaik(v, (-20, -20, w+20, h+20), n, renkler or [renk, renk, ton(renk, 1.15), ton(renk, .85), karis(renk, GOK, .55)], tohum, 7, oyna=.12)
-    if bez: bezekli(v, kutu(0, 0, w, h), .42)
-    return v.levha()
+    v = Vit(w, h); v.kur = 8; halkali(v, w, h, renkler or [renk, ton(renk, .85), ton(renk, 1.12), renk, karis(renk, GOK, .45)], tohum, 8, mx=w*(.42+.16*((tohum*7) % 5)/4), my=h*(1.18+.12*(tohum % 3)), bez=bez); return v.levha()
 def tas(v, y0, y1, n, renkler, tohum, w=W):
     r = R_(tohum); y = y0
     for i in range(n):

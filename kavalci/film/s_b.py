@@ -3,7 +3,7 @@ from ortak import *
 RM, N10 = 1050., 10; T0 = Z['B01'][0]-.35
 YAP = egri([(-150, 312), (-262, 90), (-330, -110), (-296, -262), (-150, -300), (0, -352), (150, -300), (296, -262), (330, -110), (262, 90), (150, 312), (0, 330)], True, .55)
 DUR = [Z['B0%d' % i][0]-.42 for i in (1, 2, 3, 4, 5)]
-def _zem(v, renk, tohum, yer_c=ZUMRUT): mozaik(v, (-350, -370, 350, 350), 26, [renk, ton(renk, 1.15), ton(renk, .85)], tohum, 6, oyna=.12); bezekli(v, YAP, .34) ; tas(v, 150, 350, 3, [ton(yer_c, .8), yer_c, ton(YOSUN, .9)], tohum, 400) if yer_c else None
+def _zem(v, renk, tohum, yer_c=ZUMRUT, yy=150): mozaik(v, (-350, -370, 350, 350), 26, [renk, ton(renk, 1.15), ton(renk, .85)], tohum, 6, oyna=.12); bezekli(v, YAP, .34) ; tas(v, yy, 350, 3, [ton(yer_c, .8), yer_c, ton(YOSUN, .9)], tohum, 400) if yer_c else None
 @bellek
 def _ev_l(i): v = Vit(900, 900); v.kur = 5.5; [ev(v, 100+j*170, 620, 140, (150, 210, 170, 130)[(j+i) % 4], *EVLER[(j*3+i) % 8], tohum=i*9+j) for j in range(4)]; return v.levha()
 def y0(v, t):                                                          # fareler basar
@@ -16,9 +16,9 @@ def y0(v, t):                                                          # fareler
 def y1(v, t):                                                          # yabancı: geçtiği camlar renklenir
     u = ara_(t, Z['B02'][0]-.2, Z['B02'][0]+1.7); x = kar(-420, 0, ss(u)); r = R_(5); _zem(v, 'AEB9BE', 4, None)
     for i in range(7):
-        xx = -345+i*100; w = 92; yan = yumusak(x, xx-10, xx+80); c0 = (YAKUT, ZUMRUT, SARI, YAKUT, KOBALT, ZUMRUT, KIZIL)[i]; v.cam(egri([(xx, 170), (xx, -150), (xx+w/2, -230), (xx+w, -150), (xx+w, 170)], True, .3), karis('C9D0CC', c0, yan), 6, 60+i)
+        xx = -345+i*100; w = 92; yan = yumusak(x, xx-10, xx+80); c0 = (YAKUT, KOBALT, ZUMRUT, MOR, KEHRI, TURKU, VISNE)[i]; v.cam(kemer(xx, 170, w, 400), karis('C9D0CC', c0, yan), 6, 60+i)
     tas(v, 165, 350, 3, ['A9B2AA', 'BFC6BE', '98A39C'], 4, 400); v.kur = 11
-    with v.yer(x, 318, .58): kavalci(v, t, yuru=t*5 if u < .98 else 0, goz=(.2, 0), ac=.3)
+    with v.yer(x, 318, .545): kavalci(v, t, yuru=t*5 if u < .98 else 0, goz=(.2, 0), ac=.3)
     v.kur = 6; ku = yumusak(t, sz('B02', 'para')-.2, sz('B02', 'para')+.2)
     for i in range(3): a = t*2.2+i*2.1; v.cam(elips(200+36*math.cos(a), -40-120*ku+i*52+14*math.sin(a*1.3), 24*ku+.1), SARI, 5, 80+i) if ku > .05 else None
 def y2(v, t):                                                          # nehir farelerden
@@ -34,27 +34,34 @@ def y2(v, t):                                                          # nehir f
                 with v.yer(x, yy, .56): v.cam(P_, rn, 9, i)
             else:
                 with v.yer(x, yy, .56): fare(v, t, rn, tohum=i+s_, kur=9)
-def y3(v, t):                                                          # kapanan yumruk
-    _zem(v, VISNE, 8, None); k = yumusak(t, Z['B04'][0]+.15, Z['B04'][1]-.1); v.kur = 8; f = ZUMRUT
-    v.cam(egri([(-360, 210), (-190, 120), (-60, 110), (-40, 220), (-180, 330), (-360, 380)], True), f, None, 3); v.cam(egri([(-215, 108), (-165, 90), (-110, 232), (-160, 262)], True, .3), SARI, None, 4)
-    av = egri([(-150, 110), (-60, 20), (70, 0), (160, 40), (170, 130), (90, 200), (-40, 220), (-130, 190)], True); v.cam(av, TEN, None, 5, oyna=.06)
-    for i in range(5): xx, yy = (-50, 30, 96, 0, 66)[i], (90, 60, 110, 130, 150)[i]; v.cam(elips(xx, yy-34*(1-k)*abs(math.sin(t*3+i))*0, 34, 30), karis(SARI, '1A1712', k), 6, 30+i)
-    for i in range(4):                                                 # dört parmak: açıkken yukarı, kapanınca avucun üstüne
-        x0 = -10+i*46; a = kar(-1.45+i*.12, 1.35, ss(min(1, max(0, k*1.5-i*.14)))); L = (150, 172, 166, 132)[i]; p1 = (x0+L*.5*math.cos(-1.35+i*.1), 30-i*2+L*.5*math.sin(-1.35+i*.1)*(1-.45*k)); p2 = (p1[0]+L*.55*math.cos(a), p1[1]+L*.55*math.sin(a)); v.cam(uzuv([(x0, 34), p1, p2], [48, 50, 38], 8), TEN, None, 40+i, oyna=.05); v.cz(egri([(p1[0]-20, p1[1]-2), (p1[0]+16, p1[1]+4)]), 4)
-    a = kar(-2.7, -.2, k); v.cam(uzuv([(-110, 70), (-150+40*k, -10+50*k), (-150+40*k+90*math.cos(a), -10+50*k+90*math.sin(a))], [54, 50, 36], 8), TEN, None, 50, oyna=.05)
+def y3(v, t):                                                          # paraların üstüne kapanan el
+    _zem(v, VISNE, 8, None); k = yumusak(t, Z['B04'][0]+.15, Z['B04'][1]-.1); v.kur = 8
+    v.cam(egri([(-380, 250), (-210, 140), (-80, 112), (-56, 226), (-190, 350), (-380, 430)], True), ZUMRUT, None, 3); v.cam(egri([(-226, 118), (-168, 92), (-112, 240), (-166, 276)], True, .3), KEHRI, None, 4)
+    if k < .55:                                                       # açık avuç, içinde altınlar
+        v.cam(egri([(-150, 112), (-60, 20), (70, 0), (160, 40), (170, 130), (90, 200), (-40, 222), (-130, 190)], True), TEN, None, 5, oyna=.06)
+        for i in range(5): xx, yy = (-50, 30, 96, 0, 66)[i], (90, 60, 110, 134, 152)[i]; v.cam(elips(xx, yy, 34, 30), SARI, 6, 30+i); v.cz(elips(xx, yy, 21, 18), 3.4)
+    else:                                                             # yumruk: parmaklar üstte, aralarından altın sızar
+        v.cam(egri([(-150, 100), (-90, 10), (40, -24), (150, 0), (186, 90), (150, 190), (30, 226), (-90, 206)], True), TEN, None, 5, oyna=.06)
+    e = min(1., k/.55) if k < .55 else 1.
+    for i in range(4):
+        x0 = -14+i*47; L = (150, 172, 166, 132)[i]
+        if k < .55: a = kar(-1.45+i*.12, -.2, e**2); p1 = (x0+L*.5*math.cos(-1.35+i*.1), 30-i*2+L*.5*math.sin(-1.35+i*.1)*(1-.3*e)); p2 = (p1[0]+L*.55*math.cos(a), p1[1]+L*.55*math.sin(a)); v.cam(uzuv([(x0, 34), p1, p2], [48, 50, 38], 8), TEN, None, 40+i, oyna=.05); v.cz(egri([(p1[0]-20, p1[1]-2), (p1[0]+16, p1[1]+4)]), 4)
+        else: j = min(1, (k-.55)/.3); v.cam(egri([(x0-4, 10+i*4), (x0+20, -34+i*5), (x0+48, -28+i*6), (x0+52, 60), (x0+40, kar(60, 128, j)), (x0+4, kar(60, 126, j))], True, .5), TEN, None, 40+i, oyna=.05); v.cz(egri([(x0+6, 34+i*3), (x0+26, 28+i*3), (x0+44, 36+i*3)]), 4); i < 3 and v.cam(elips(x0+49, 104, 7*j+.1, 12*j+.1), SARI, 4, 60+i)
+    if k < .55: v.cam(uzuv([(-110, 70), (-150+40*e, -10+30*e), (-150+40*e+90*math.cos(-2.7+1.6*e), -10+30*e+90*math.sin(-2.7+1.6*e))], [54, 50, 36], 8), TEN, None, 50, oyna=.05)
+    else: v.cam(uzuv([(-116, 92), (-40, 150), (70, 158)], [60, 58, 40], 8), TEN, None, 50, oyna=.05); v.cz(egri([(44, 146), (66, 142), (82, 152)]), 3.6)
 def y4(v, t):                                                          # fare kurşunu çocuk olur
-    _zem(v, KOBALT, 9); v.kur = 7; n0 = NOTA['k2']
+    _zem(v, KOBALT, 9, ZUMRUT, 96); v.kur = 7; n0 = NOTA['k2']
     for i in range(5):
-        m = yumusak(t, n0[i], n0[i]+.55); x = -236+i*118; c = COC[(i*3+1) % 10]; rn = karis('8A8F98', c[0], m); y = 262-(i % 2)*34
-        with v.yer(x+(t-n0[0])*8*m, y, .82):
+        m = yumusak(t, n0[i], n0[i]+.55); x = -208+i*104; c = COC[(i*3+1) % 10]; rn = karis('8A8F98', c[0], m); y = 196-(i % 2)*34
+        with v.yer(x+(t-n0[0])*8*m, y, .74):
             if m < .02: 
                 with v.yer(0, -40, .9): fare(v, t, '8A8F98', tohum=i, kos=.4)
             elif m < .98: q = bicim(FARE_B*.9+[0, -40], COCUK_B, m); v.cam(q, rn, 9, i)
             else: kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=10)
 def ys(v, t, i):                                                       # süs yaprağı: asma
     c = (YAKUT, KOBALT, MOR, ZUMRUT, YAKUT)[i % 5]; mozaik(v, (-350, -370, 350, 350), 16, [c, ton(c, 1.15), ton(c, .85)], 20+i, 6, oyna=.1); v.cz(egri([(0, 320), (-40, 160), (30, 0), (-20, -160), (0, -300)]), 13)
-    for j in range(6): y = 220-j*92; s_ = 1 if j % 2 else -1; v.cam(egri([(0, y), (s_*60, y-60), (s_*170, y-50), (s_*190, y+6), (s_*110, y+34)], True), (YOSUN, ZUMRUT)[j % 2] if i % 5 != 3 else (SARI, YOSUN)[j % 2], 6, j); v.cz(egri([(0, y), (s_*90, y-20), (s_*170, y-22)]), 4)
-    for j in range(3): v.cam(elips((-1) ** j*96, 180-j*170, 30), AK if j == 1 else SARI, 6, 70+j)
+    for j in range(6): y = 220-j*92; s_ = 1 if j % 2 else -1; v.cam(egri([(0, y), (s_*60, y-60), (s_*170, y-50), (s_*190, y+6), (s_*110, y+34)], True), ((TURKU, GOK) if i % 5 in (0, 4) else (YOSUN, ZUMRUT) if i % 5 != 3 else (ACIK, TURKU))[j % 2], 6, j); v.cz(egri([(0, y), (s_*90, y-20), (s_*170, y-22)]), 4)
+    for j in range(3): v.cam(elips((-1) ** j*96, 180-j*170, 30), AK if j == 1 or i % 5 in (0, 3, 4) else SARI, 6, 70+j)
 @bellek
 def _sus(i, q=0):
     v = Vit(720, 760); v.kur = 6
@@ -70,7 +77,8 @@ def kizcam(v, r=1.):
             tas(v, 850, 1090, 3, [ton(MOR, .9), KOBALT, ton(KOBALT, 1.2)], 7+s_, 2000)
             if s_ == 0:
                 with v.yer(KX, KY+20, .92): kiz(v)
-            else: v.cam(egri([(x0+100, 862), (x0+72, 760), (x0+120, 690), (x0+116, 640), (x0+164, 640), (x0+160, 690), (x0+208, 760), (x0+180, 862)], True), SUT, 8, 5); [v.cam(uzuv([(x0+140, 646), (x0+140+j*46, 580-abs(j)*-10), (x0+140+j*70, 540+abs(j)*24)], [8, 40, 6], 5), ton(SUT, .95), 7, 9+j) for j in (-1, 0, 1)]
+            else:                                                      # karşısında beyaz bir ağaç
+                v.cam(uzuv([(x0+138, 866), (x0+142, 760), (x0+138, 690)], [34, 24, 18], 6), ton(SUT, .92), 8, 5); [v.cam(elips(x0+140+dx, y_, r_), ton(SUT, f_), 8, 9+i) for i, (dx, y_, r_, f_) in enumerate(((-46, 676, 40, .95), (48, 670, 42, .98), (-26, 606, 42, 1.), (36, 604, 38, .94), (4, 642, 40, 1.03)))]
         inci(v, kemer(x0+16, 1110, 248, 966), 6.5)
 YS = [y0, y1, y2, y3, y4]
 def gul(v, t, aci, cx, cy, z=1., canli=(0, 1, 2, 3, 4), gevsek=0.):
@@ -107,7 +115,9 @@ def _carka(t):
 _FA = math.degrees(math.atan2(50, 226))-_carka(TK+3)
 def B_(t):
     v = Vit(); v.koy(gokyuzu(21, 1960, 1120, '1A2A6E', 1, 60), -10, -10)
-    if t < TC: a = _aci(t); gul(v, t, a, 960, 1580); kizcam(v)
+    if t < TC:
+        a = _aci(t); zz = 1+.52*(yumusak(t, DUR[1]+.35, DUR[1]+1.3)*(1-yumusak(t, DUR[2]-.35, DUR[2]+.3))+yumusak(t, DUR[3]+.2, DUR[3]+.9)*(1-yumusak(t, DUR[4]-.4, DUR[4]+.25)))
+        with v.yer(960-960*zz, 540-530*zz, zz): gul(v, t, a, 960, 1580); kizcam(v)
     else:
         s = yumusak(t, TC, TC+1.0); z = kar(1., ZK, s); cx, cy = 960, kar(1580, 556, s); zy = yumusak(t, TK+.45, TK+2.0); 
         fx, fy = 1010, 330                                             # gevşeyen fare parçasının ekrandaki yeri (üst yaprakta)

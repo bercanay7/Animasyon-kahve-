@@ -127,8 +127,9 @@ def cocuk(c, t=0., r1=GOK, r2=YAKUT, sac=KEHRI, kol=(.6, -.6), bacak=(.25, -.25)
             c.cam(egri([(-46, -72), (0, -64), (46, -72), (46, -56), (0, -48), (-46, -56)], True), km, k*.75, tohum*10+10); kolciz(1)
             with c.yer(4, -180, .58, bas): yuz(c, sac, ten=ten, agiz=gulus, goz=goz, kur=k*.9/.58, cocuk=True, sacbicim=sacb, tohum=tohum*10+12, bos=bool(bos), kirp=.92 if ((t+tohum*1.37) % 3.7) < .12 else 0)
 
-def yetiskin(c, t=0., r1=VISNE, r2=KOBALT, sac='5A3418', baslik='bone', brenk=AK, kas=0., agiz='kapali', goz=(.3, 0), kol=(.35, -.35), yuru=0., genis=1., ten=TEN, tohum=61, sakal=False, egil=0., hiz_=0., km=SARI, ay=KAHVE):
+def yetiskin(c, t=0., r1=VISNE, r2=KOBALT, sac='5A3418', baslik='bone', brenk=AK, kas=0., agiz='kapali', goz=(.3, 0), kol=(.35, -.35), yuru=0., genis=1., ten=TEN, tohum=61, sakal=False, egil=0., hiz_=0., km=SARI, ay=KAHVE, bos=None):
     """uzun elbiseli yetişkin; ayak (0,0), boy ~640. kol açıları 0 aşağı, + sağa"""
+    if bos: r1 = r2 = sac = brenk = ten = km = ay = bos
     k = c.kur; b = -abs(sin(yuru))*8 if yuru else 0; sv = sin(yuru)*26 if yuru else 0; g = genis
     with c.yer(0, b, 1, egil):
         for i, x in enumerate((-30, 26)): fx = x+(sv if i else -sv); c.cam(egri([(fx-20, -26), (fx-24, 2), (fx+30, 4), (fx+44, -4), (fx+16, -24)], True), ay, k*.85, tohum+i)
@@ -137,14 +138,17 @@ def yetiskin(c, t=0., r1=VISNE, r2=KOBALT, sac='5A3418', baslik='bone', brenk=AK
         kol_(0); wL, wR = -hiz_*60, -hiz_*60
         L_ = [(-60*g, -510), (-72*g, -430), (-84*g, -320), (-98*g+wL*.4, -160), (-122*g+wL, -14)]; R_e = [(60*g, -510), (72*g, -430), (84*g, -320), (98*g+wR*.4, -160), (116*g+wR+sv*.6, -14)]
         for i, r in enumerate((r1, r2, r1)): A = [ara(L_, j/8)*(1-i/3)+ara(R_e, j/8)*(i/3) for j in range(9)]; B_ = [ara(L_, j/8)*(1-(i+1)/3)+ara(R_e, j/8)*((i+1)/3) for j in range(9)]; c.cam(egri(A+B_[::-1], True, .5), r, k, tohum+10+i, yon=0)
-        for i in range(6): u = .08+i*.168; c.cz(egri([ara(L_, v)*(1-u)+ara(R_e, v)*u for v in (.42, .7, .97)]), 5.4, .1, .5, a=190)
+        for i in range(0 if bos else 6): u = .08+i*.168; c.cz(egri([ara(L_, v)*(1-u)+ara(R_e, v)*u for v in (.42, .7, .97)]), 5.4, .1, .5, a=190)
         c.cam(egri([(-82*g, -352), (0, -338), (82*g, -352), (84*g, -322), (0, -308), (-84*g, -322)], True), km, k*.8, tohum+14); kol_(1)
         with c.yer(4, -578, .74, hiz_*.12):
-            if baslik == 'ortu': c.cam(egri([(-66, 150), (-122, 60), (-124, -40), (-70, -124), (10, -140), (84, -106), (112, -20), (104, 76), (74, 150), (0, 172)], True), brenk, k/.74, tohum+20); [c.cz(egri([(x, -110+abs(x)*.5), (x*1.35, 20), (x*1.1, 140)]), 5, a=150) for x in (-86, -60, 80)]
+            if baslik == 'ortu': c.cam(egri([(-66, 150), (-122, 60), (-124, -40), (-70, -124), (10, -140), (84, -106), (112, -20), (104, 76), (74, 150), (0, 172)], True), brenk, k/.74, tohum+20); [] if bos else [c.cz(egri([(x, -110+abs(x)*.5), (x*1.35, 20), (x*1.1, 140)]), 5, a=150) for x in (-86, -60, 80)]
             if baslik == 'ortu': 
                 q = egri([(-58, -52), (-66, 6), (-50, 58), (-14, 92), (22, 94), (56, 66), (74, 18), (72, -28), (50, -66), (0, -76)], True); c.C.save(); c.K.save(); c.C.clipPath(egri([(-74, 110), (-80, -30), (-50, -92), (0, -104), (60, -92), (90, -40), (90, 110)], True), doAntiAlias=True); c.K.clipPath(egri([(-74, 110), (-80, -30), (-50, -92), (0, -104), (60, -92), (90, -40), (90, 110)], True), doAntiAlias=True)
-            yuz(c, sac if baslik != 'ortu' else brenk, ten=ten, agiz=agiz, goz=goz, kas=kas, kur=k/.74, tohum=tohum+21, sacbicim='kase' if baslik == 'ortu' else 'kivir', kirp=.92 if ((t+tohum*.37) % 4.1) < .12 else 0)
+            yuz(c, sac if baslik != 'ortu' else brenk, ten=ten, agiz=agiz, goz=goz, kas=kas, kur=k/.74, tohum=tohum+21, bos=bool(bos), sacbicim='kase' if baslik == 'ortu' else 'kivir', kirp=.92 if ((t+tohum*.37) % 4.1) < .12 else 0)
             if baslik == 'ortu': c.C.restore(); c.K.restore()
             if sakal: c.cam(egri([(-52, 40), (-10, 66), (22, 62), (62, 44), (58, 100), (20, 150), (-24, 112)], True), sac, k/.74, tohum+22); [c.cz(egri([(x, 72), (x*.8+4, 118)]), 5) for x in (-24, 4, 32)]; c.cz(egri([(6, 58), (22, 54), (44, 58)]), 6)
-            if baslik == 'bone': c.cam(egri([(-112, -40), (-120, -104), (-60, -160), (30, -166), (104, -122), (106, -46), (0, -72)], True), brenk, k/.74, tohum+23); c.cam(egri([(-120, -28), (-122, -62), (0, -92), (112, -62), (112, -30), (0, -58)], True), ay, k/.74, tohum+24)
+            if baslik == 'bone':                                       # geniş kenarlı hasır şapka
+                c.cam(egri([(-74, -70), (-78, -128), (-44, -164), (14, -168), (62, -150), (82, -112), (76, -66), (0, -80)], True, .5), brenk, k/.74, tohum+23); c.cam(egri([(-78, -72), (-80, -98), (0, -112), (80, -94), (78, -68), (0, -84)], True, .5), ay, k*.8/.74, tohum+25)
+                c.cam(egri([(-164, -36), (-150, -62), (-60, -84), (10, -88), (90, -80), (158, -54), (166, -28), (90, -52), (0, -62), (-96, -56)], True, .5), ton(brenk, 1.12) if not bos else bos, k/.74, tohum+24)
+                if not bos: [c.cz(egri([(-150+i*50, -50-18*math.sin((i+.5)*.52)), (-140+i*50, -66-14*math.sin((i+.5)*.52))]), 3.6, a=150) for i in range(6)]
             if baslik == 'cicek': [c.cam(elips(94*cos(pi*(1.08+i*.14)), -14+104*sin(pi*(1.08+i*.14)), 20), (YAKUT, AK)[i % 2] if brenk != 'renksiz' else AK, k*.7/.74, tohum+25+i) for i in range(7)]

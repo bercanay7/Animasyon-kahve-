@@ -14,16 +14,17 @@ def C1(t):
     def govde(): yetiskin(v, t, VISNE, KEHRI, '3A2414', 'bone', KOBALT, kas=-1.3, goz=(.5, 0), kol=(-.5, .5), genis=1.45, tohum=61)
     with v.yer(1010-kay, 930, .92):
         if t < SI: govde()
-        else: _delik(v, egri([(-140, 0), (-116, -200), (-150, -330), (-120, -470), (-96, -620), (-76, -760), (20, -760), (104, -730), (100, -620), (130, -480), (210, -340), (120, -220), (146, 0)], True, .5))
+        else: yetiskin(v, t, baslik='bone', kol=(-.5, .5), genis=1.45, tohum=61, bos='FFFFFF')
     if t >= SI:
         dx, dy, dr = duser(t, SI, 5)
         with v.yer(1010-kay+dx, 930+dy-300, .92, dr):
             with v.yer(0, 326): govde()
-    for i in range(6):                                                 # paralar
-        x, y = 1190+(i % 3)*62-kay, 470+(i//3)*66+(i % 3)*16; ti = SP+i*.05
-        if t >= ti: _delik(v, elips(x, y, 28), 7)
+    v.cam(kutu(1160-kay, 700, 230, 34), KEHRI, 9, 5); v.cam(kutu(1196-kay, 734, 34, 190), KAHVE, 9, 6); v.cam(kutu(1320-kay, 734, 34, 190), KAHVE, 9, 7)
+    for i in range(7):                                                 # masada dizili altınlar
+        x, y = (1200, 1258, 1316, 1360, 1229, 1287, 1258)[i]-kay, (668, 668, 668, 668, 618, 618, 568)[i]; ti = SP+i*.05
+        if t >= ti: _delik(v, elips(x, y, 30), 7)
         dx, dy, dr = duser(t, ti, 20+i); 
-        if y+dy < 1200: v.cam(elips(x+dx*.6, y+dy, 28*abs(math.cos(dr*3))+3, 28), SARI, 7, 9+i); v.cz(elips(x+dx*.6, y+dy, 16*abs(math.cos(dr*3))+1, 16), 3)
+        if y+dy < 1200: v.cam(elips(x+dx*.6, y+dy, 30*abs(math.cos(dr*3))+2, 30), SARI, 7, 9+i); v.cz(elips(x+dx*.6, y+dy, 16*abs(math.cos(dr*3))+1, 16), 3)
     for i in range(8):                                                 # fareler
         x, y = 660+i*150-(i % 2)*40-kay, 985-(i % 3)*44; ti = SF+i*.045
         if t >= ti:
@@ -44,14 +45,13 @@ def _penc(i):
         if i % 4 == 1: ev(v, 120, 800, 150, 210, *EVLER[i % 8], tohum=i)
         elif i % 4 == 3: v.cz(egri([(190, 802), (186, 640), (196, 520)]), 22); [v.cam(elips(190+70*math.cos(a), 500+64*math.sin(a), 52, 46), (YOSUN, SARI, KIZIL, SUT)[(i//4) % 4], 7, k) for k, a in enumerate(np.linspace(0, 5.2, 6))]
         elif i % 4 == 2: v.cam(elips(YP/2, 420, 66), (SARI, AK)[(i//4) % 2], 8, 5)
-        q2 = egri([(66, 868), (YP/2, 846), (YP-66, 868), (YP-66, 946), (YP/2, 924), (66, 946)], True, .4); v.cam(q2, AK, 7, 8, oyna=.05); yazi(v, str(1284+i*10), YP/2, 919, 62)
         if i == 26:
             with v.yer(YP/2, 800, .92): kiz(v)
     v.kur = 7
     if i > 28:
         for j in range(i-27): 
             with v.yer(110+j*70, 772-(j % 2)*30, .62): fare(v, 0, ('8A8F98', 'A79A86')[j % 2], kos=0, tohum=j)
-    inci(v, kemer(20, 1032, YP-40, 962), 6); return v.levha()
+    v.C.drawPath(kemer(20, 1032, YP-40, 962), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=11, Color=R(SUT))); v.kursun(kemer(12, 1040, YP-24, 980), 7); return v.levha()
 def C2(t):
     u = ara_(t, T2+.25, Z['C02'][1]-.05); s = ss(ss(u)*.5+u*.5); X0 = s*28*YP; v = Vit(); v.cam(kutu(-10, -10, 1940, 1100), '15140F', 0, 1, oyna=0); hz = 0.
     for i in range(-3, 31):
@@ -63,12 +63,14 @@ def C2(t):
         with v.yer(x+YP*.5+kar(130, 40, ss(ara_(t, Z['C02'][1]-.7, Z['C02'][1]+.2))), 780, .9): 
             with v.icinde(kutu(-YP, -300, YP+YP*.5, 400)): fare(v, t, tohum=3, kos=1-ara_(t, Z['C02'][1], Z['C02'][1]+.3))
     d = 28*YP*(ss(ss(min(1, u+.004))*.5+min(1, u+.004)*.5)-ss(ss(max(0, u-.004))*.5+max(0, u-.004)*.5))/.008/(Z['C02'][1]-.05-T2-.25)/30*.42; n = int(d*OLC)|1
-    return dict(v=v, kenar_=False, odak=[(960, 480, 600, .3), sagdan(t)], son=(lambda im: cv2.blur(im, (n, 1))) if n > 2 else None)
+    yil = 1284+int(min(280, max(0, X0/YP*10))); v2 = Vit(); q = egri([(664, 60), (960, 44), (1256, 60), (1276, 150), (1256, 240), (960, 256), (664, 240), (644, 150)], True, .35); v2.cam(q, AK, 13, 5, oyna=.04, doku=PARDOKU); inci(v2, egri([(690, 80), (960, 66), (1230, 80), (1246, 150), (1230, 220), (960, 234), (690, 220), (674, 150)], True, .35), 5.5); yazi(v2, str(yil), 960, 205, 158, R('8E1420' if yil < 1560 else '24140C')); al = (np.asarray(v2.sc.toarray(colorType=skia.kBGRA_8888_ColorType))[..., 3:].astype(f32)/255); L2 = isik(v2, t, 1.3, dal=.2)
+    def son(im): im = cv2.blur(im, (n, 1)) if n > 2 else im; return (im*(1-al)+L2*al).astype(np.uint8)
+    return dict(v=v, kenar_=False, odak=[(960, 480, 600, .3), sagdan(t)], son=son)
 T3 = Z['C03'][0]-.4
 SATIR = ('durch alle gasen der Stat', 'mit eim pfeifle gangen,', 'da haben sich alle', 'ratzen')
 def C3(t):
     v = Vit(); kay = 12*(t-T3-2.4); u = t-Z['C03'][0]; v.koy(gokyuzu(41, 2200, 1120, YAKUT, 1, 60), -kay*.4-100, -10); v.kur = 10
-    v.cam(egri([(60-kay, 1120), (40-kay, 150), (700-kay, 118), (1500-kay, 140), (1530-kay, 1120)], True, .2), 'F0DDB0', 13, 3, oyna=.05)
+    v.cam(egri([(60-kay, 1120), (40-kay, 150), (700-kay, 118), (1500-kay, 140), (1530-kay, 1120)], True, .2), 'F0DDB0', 13, 3, oyna=.05, doku=PARDOKU)
     mozaik_ = kutu(96-kay, 330, 236, 560); v.cam(mozaik_, KOBALT, 10, 6); bezekli(v, mozaik_, .4); inci(v, kutu(110-kay, 344, 208, 532), 6)
     with v.yer(KX+18-kay, KY-10, .92): kiz(v)
     yaz = [(.0, .8), (.8, 1.6), (1.6, 2.3), (2.4, 3.2)]; uc = None
@@ -86,7 +88,7 @@ def C3(t):
     ux, uy = uc[0], uc[1]+12*math.sin(t*22); v.kur = 11       # tüy ve el
     with v.yer(ux, uy, 1.25):
         P_ = [(0, 0), (70, -120), (150, -300), (300, -520)]; v.cam(uzuv(P_, [5, 12, 96, 20], 14), AK, 9, 5); v.cz(egri(P_), 5); [v.cz(egri([ara(P_, .45+j*.06), ara(P_, .45+j*.06)+np.array([44, 16])]), 3.4, a=150) for j in range(8)]
-        v.cam(uzuv([(520, 330), (300, 130), (176, 40)], [170, 130, 96], 8), KOBALT, None, 6); v.cam(uzuv([(210, 70), (168, 34)], [124, 112], 3), AK, 9, 7); v.cam(egri([(176, 66), (96, 20), (62, -40), (76, -96), (120, -110), (176, -84), (216, -10)], True), TEN, None, 8, oyna=.05); v.cam(uzuv([(150, -78), (84, -104), (44, -66)], [40, 38, 26], 6), TEN, 9, 9, oyna=.05); v.cam(uzuv([(120, 14), (66, -14), (42, -48)], [40, 36, 26], 6), TEN, 9, 10, oyna=.05); v.cz(egri([(110, -60), (150, -48), (176, -20)]), 4)
+        v.cam(uzuv([(1500, 900), (820, 520), (420, 220), (176, 40)], [330, 260, 170, 96], 12), KOBALT, None, 6); [v.cz(egri([(420+j*170, 160+j*92), (440+j*170, 250+j*100), (400+j*170, 330+j*96)]), 8, .2, .4, a=170) for j in range(5)]; v.cam(uzuv([(210, 70), (168, 34)], [124, 112], 3), AK, 9, 7); v.cam(egri([(176, 66), (96, 20), (62, -40), (76, -96), (120, -110), (176, -84), (216, -10)], True), TEN, None, 8, oyna=.05); v.cam(uzuv([(150, -78), (84, -104), (44, -66)], [40, 38, 26], 6), TEN, 9, 9, oyna=.05); v.cam(uzuv([(120, 14), (66, -14), (42, -48)], [40, 36, 26], 6), TEN, 9, 10, oyna=.05); v.cz(egri([(110, -60), (150, -48), (176, -20)]), 4)
     return dict(v=v, kay=kay, odak=[(1000, 520, 600, .35), sagdan(t)], E=1.12)
 # ---- taş zemine düşen ışık
 @bellek

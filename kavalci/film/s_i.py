@@ -75,9 +75,11 @@ def I4(t):
     return dict(v=v, kay=kay, odak=[(760, 520, 420, .5), sagdan(t)], renk=AKS, E=1.0)
 def _aksam(v, t, kay, kac=0., ger=1.):
     """akşam meydanı; kac: dünyanın sağa kayması"""
-    for c in v.T: c.save(); c.translate(kac, 0); c.scale(ger, 1)
+    xs = kac-(kay+60)*ger if kac > 0 else -50
+    for c in v.T: c.save(); c.clipRect(skia.Rect(max(-50, xs), -20, 2000, 1100)); c.translate(kac, 0); c.scale(ger, 1)
     v.koy(gokyuzu(95, 2600, 780, KEHRI, 1, 90, (KEHRI, SARI, KIZIL, 'C85A8A', VISNE)), -kay*.4-100, 0); v.koy(sokak(6, 3000, 742), -kay-100, 0); v.koy(yer_(5, 3000), -kay-90, 0)
     for c in v.T: c.restore()
+    if kac > 30: v.kursun(cok([(xs, -20), (xs, 1100)], False), 30)
 def I5(t):
     v = Vit(); u = t-T5; kay = 12*min(u, DUR-T5)-70; k = max(0., t-DUR); kac = 60*k+300*k**2.1; ger = 1+.55*min(1.5, k); yz = yumusak(t, T5+.1, T5+1.3)
     v.koy(gokyuzu(97, 2100, 1120, 'E4E8DC', 0, 34, ('F1EEDC', 'EAE8D6', 'F5F1E2', 'E2E2D2')), -60, -10); _aksam(v, t, kay, kac, ger); v.kur = 8.5

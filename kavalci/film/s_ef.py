@@ -8,16 +8,16 @@ def _izduser(v, t, f, r, s):
         for i in (0, 1): a = math.sin(f+i*math.pi)*.7; v.cam(uzuv([(0, -118), (50*math.sin(a), -62), (90*math.sin(a)-14*max(0, math.cos(f+i*math.pi)), -6)], [34, 28, 20], 6), r[1], 3, 1); v.cam(uzuv([(0, -214), (44*math.sin(-a)+8, -172), (70*math.sin(-a)+26, -140)], [28, 24, 18], 5), r[0], 3, 2)
         v.cam(egri([(-34, -234), (34, -234), (44, -108), (-46, -106)], True, .4), r[0], 3, 3); v.cam(elips(8, -286, 46, 50), r[2], 3, 4)
 def E1(t):
-    v = Vit(); u = t-T1; hx, hy = 1480, 560; tp = yumusak(t, sz('E01', 'tepeye')-.7, sz('E01', 'tepeye')+.2)
+    v = Vit(); u = t-T1; hx, hy = 1480, 560; tp = .35+.65*yumusak(t, sz('E01', 'tepeye')-.7, sz('E01', 'tepeye')+.2)
     if tp > 0:
         v.cam(egri([(960, 1010), (1130, 800), (1290, 520), (hx, 400), (1680, 500), (1860, 800), (2010, 1010), (1500, 1040)], True, .5), karis('000000', ton(ZUMRUT, .8), tp), 4, 5)
-        for i in range(5): v.cam(egri([(1040+i*170, 1000), (1100+i*150, 820-(i % 2)*60), (1220+i*140, 830), (1240+i*150, 990)], True, .4), karis('000000', (YOSUN, ZUMRUT)[i % 2], tp*.8), 4, 6+i)
+        for i in range(4): v.cam(egri([(1010+i*90, 1010-i*8), (1180+i*52, 800-i*66), (hx, 690-i*78), (1800-i*56, 800-i*66), (1960-i*92, 1010-i*8), (1500, 1036-i*6)], True, .5), karis('000000', (ton(ZUMRUT, .8), YOSUN, ZUMRUT, ton(YOSUN, 1.15))[i], tp), 4, 6+i)
     for i in range(27):
         r = R_(i*3+2); a = u-.1-i*.115; 
         if a < 0: continue
         x = -60+a*(300+r.uniform(-20, 40)); y = 900+r.uniform(-60, 120); s = .92
         if i < 9: x += 330+i*92; y = KOC[i][1]+40
-        q = ara_(x, 1000, hx+30); y = y-ss(q)*(y-430); s *= 1-.55*q; g = 1-yumusak(x, hx-60, hx+40)
+        q = ara_(x, 1000, hx+30); y = y-ss(q)*(y-430); s *= 1-.55*q; g = 1-yumusak(x, hx-70, hx+30)
         if g <= .02: continue
         with v.yer(x, y):
             with v.kat(g*min(1, a*3)): _izduser(v, t, t*8+i, (R9[i % 9], R9B[i % 9], SAC9[i % 9]), s)
@@ -47,15 +47,18 @@ def E2(t):
     if x4 < 700:
         with v.yer(x4+166, KY-20, .92): kiz(v)
     f = u*11 if hz > .05 else dr*11; v.kur = 10
-    with v.yer(kar(520, 1010, yumusak(u, 0, dr)), 1000, .98): yetiskin(v, t, KEHRI, VISNE, '5A3418', 'ortu', 'D8C49A', kas=.9*1, agiz='sas' if hz > .3 else 'kapali', goz=(.8, -.1) if hz > .15 else (.75*math.cos(u*2.2), 0), kol=(-.9*math.sin(f)*hz-.1, 1.15*hz+.25+.5*math.sin(f)*hz), yuru=f if hz > .05 else 0, hiz_=1.2*hz, egil=.13*hz, tohum=71)
+    with v.yer(kar(520, 1010, yumusak(u, 0, dr)), 1010, .88): yetiskin(v, t, KEHRI, VISNE, '5A3418', 'ortu', 'D8C49A', kas=.9*1, agiz='sas' if hz > .3 else 'kapali', goz=(.8, -.1) if hz > .15 else (.75*math.cos(u*2.2), 0), kol=(-.9*math.sin(f)*hz-.1, 1.15*hz+.25+.5*math.sin(f)*hz), yuru=f if hz > .05 else 0, hiz_=1.2*hz, egil=.13*hz, tohum=71)
     X_, Y_ = izgara(); kr = .95-.50*yumusak(u, 0, dr); sol = 1-.35*np.exp(-((X_)/520)**2)*(1-yumusak(u, dr-.5, dr+.4)); n = int(2480/dr/30*hz*.35*OLC)|1
     return dict(v=v, kenar_=False, sus=(kr*sol).astype(f32), odak=[(1010, 560, 380, .55)], E=1.25)
 def E3(t):
     """son harften çıkan çizginin ucu açık kalır"""
-    v = Vit(); u = t-T3; v.cam(kutu(-20, -20, 1960, 1130), PARS_, 0, 2, oyna=.05); mozaik_x = 980; kay = 10*u; v.kur = 8
+    v = Vit(); u = t-T3; v.cam(kutu(-20, -20, 1960, 1130), PARS_, 0, 2, oyna=.05, doku=PARDOKU); mozaik_x = 980; kay = 10*u; v.kur = 8
     yazi(v, 'nihil penitus', 420-kay, 420, 128, R('24140C'), 'fr', orta=False); w = _yol('invenerunt', 128, 'fr')[1]; yazi(v, 'invenerunt', 420-kay, 610, 128, R('24140C'), 'fr', orta=False)
-    k = ss(ara_(t, Z['E03'][0]+.2, Z['E03'][1]+.5)); x0 = 420-kay+w; P_ = [(x0-6, 590), (x0+110, 612), (x0+230, 540), (x0+330, 640), (x0+470, 700), (x0+590, 560), (x0+650, 420), (x0+780, 470), (x0+800, 640)]
-    if k > 0: p_ = skia.Path(); m = skia.PathMeasure(egri(P_), False); m.getSegment(0, m.getLength()*k, p_, True); v.kursun(p_, 15)
+    k = ara_(t, Z['E03'][0]+.1, Z['E03'][1]+.6)**.8; x0 = 420-kay+w; n = 90; r = R_(3)
+    for i in range(int(n*k)):                                         # çizgi incelir, kurur, kesilir
+        a_ = i/n; x1 = x0-4+a_*980; y1 = 592+12*math.sin(a_*9)+7*math.sin(a_*23); g = (1-a_)**.8
+        if r.random() < .15+a_*.75 and a_ > .3: continue
+        x2 = x1+980/n+2; y2 = 592+12*math.sin((a_+1/n)*9)+7*math.sin((a_+1/n)*23); v.C.drawLine(x1, y1, x2, y2, skia.Paint(AntiAlias=True, StrokeWidth=2+13*g, StrokeCap=skia.Paint.kRound_Cap, Color=R('24140C', int(80+175*g))))
     with v.yer(KX+4, KY-8, .92): m = kutu(-130, -340, 268, 420); v.cam(m, KOBALT, 10, 6); bezekli(v, m, .4); inci(v, kutu(-116, -326, 240, 392), 6); kiz(v)
     return dict(v=v, kay=kay, odak=[(1200, 560, 500, .3)], E=.95-.12*yumusak(t, Z['E03'][1], Z['E03'][1]+1.4))
 PARS_ = 'E9D9B2'
@@ -63,9 +66,9 @@ PARS_ = 'E9D9B2'
 F1T, F2T, F3T, F4T = B['F'], Z['F02'][0]-.45, Z['F03'][0]-.5, Z['F04'][0]-.45
 @bellek
 def _duvar(tohum=7):
-    v = Vit(2300, 1120); v.kur = 9; mozaik(v, (-20, -20, 2320, 1140), 150, [KOBALT, MOR, VISNE, GECE, ZUMRUT, ton(KOBALT, .8), ton(MOR, .8)], tohum, 9, oyna=.16); bezekli(v, kutu(0, 0, 2300, 1120), .42); return v.levha()
+    v = Vit(2300, 1120); v.kur = 9; halkali(v, 2300, 1120, [KOBALT, MOR, GECE, ton(KOBALT, .8), VISNE, ton(MOR, .8)], tohum, 9, mx=1080, my=560, adim=(105, 160), dilim=170, oyna=.15); return v.levha()
 def _bosluk(v, x, y, s, renk='FFFFFF'):
-    with v.yer(x, y, s): v.cam(egri(COCUK_B.tolist(), True, .3), renk, 13/s, 1, oyna=0 if renk == 'FFFFFF' else .1)
+    with v.yer(x, y, s): v.cam(COCUK_YOL, renk, 13/s, 1, oyna=0 if renk == 'FFFFFF' else .12)
 def _tutan(v, x, y, a, renk, kol, tohum=1, s=1.):
     """kenardan uzanan el ve kol; (x,y) parmak ucu, a kolun geldiği yön"""
     with v.yer(x, y, s, a): v.cam(uzuv([(820, 40), (420, 20), (170, 0)], [210, 170, 112], 8), kol, 11, tohum); v.cam(uzuv([(200, 2), (150, 0)], [128, 116], 3), AK, 9, tohum+1); v.cam(egri([(166, 46), (80, 50), (30, 30), (14, 0), (40, -34), (96, -52), (166, -46)], True), TEN, 11, tohum+2, oyna=.05); [v.cam(uzuv([(96, yy), (40, yy-3), (2, yy-2)], [30, 28, 20], 6), TEN, 9, tohum+3+j, oyna=.05) for j, yy in enumerate((-30, -2, 26))]
@@ -83,60 +86,49 @@ def F1(t):
     with v.yer(KX, KY, .92): kiz(v)
     return dict(v=v, kay=kay, odak=[(960, 560, 330, .8), sagdan(t)], E=1.05)
 def F2(t):
-    v = Vit(); u = t-F2T; kay = 6*u; v.koy(_duvar(), -kay-90, -20); v.kur = 10; _bosluk(v, 960, 760, 1.35); iv, ih, it = sz('F02', 'Vebadan'), sz('F02', 'Haçlı'), sz('F02', 'İkisinin')
-    q = egri([(-40, 852), (960, 838), (1960, 852), (1960, 992), (960, 978), (-40, 992)], True, .3); v.cam(q, AK, 11, 3, oyna=.04); yz = lambda s, x, al=1.: yazi(v, s, x, 958, 96, R('24140C'), al=al)
-    for i in range(27): x = 120+i*66; v.cz(egri([(x, 852), (x, 870 if i % 5 else 884)]), 4, .8, .8)
-    yz('1284', 960)
-    # kara veba: sağdan gelir, varamaz
-    k = yumusak(t, iv-.1, iv+.8); d = yumusak(t, it-.2, it+.5); x = kar(2150, 1500, k)+26*math.sin(max(0, t-iv-.8)*7)*math.exp(-max(0, t-iv-.8)*1.6)*(t > iv+.8)+90*d
-    with v.yer(x, 470+500*0, 1.25, .10*d): 
-        g = egri(COCUK_B.tolist(), True, .3); v.yer; 
-        with v.yer(0, 160): v.cam(g, '1C2220', 11, 4, oyna=.3); [v.cam(elips(p[0], p[1], p[2]), 'B9C4A0', 5, 9) for p in ((-22, -190, 13), (18, -130, 17), (-6, -70, 9), (20, -292, 9), (-20, -310, 7))]
-    yz('1347', x, k*(1-.0*d))
-    k2 = yumusak(t, ih-.1, ih+.8); x2 = kar(-260, 470, k2)-26*math.sin(max(0, t-ih-.8)*7)*math.exp(-max(0, t-ih-.8)*1.6)*(t > ih+.8)-60*d
-    with v.yer(x2, 470, 1.25, -.10*d):                                 # küçük bir gemi (uzak sefer); işaret yok
-        g = egri(COCUK_B.tolist(), True, .3)
-        with v.yer(0, 160): v.cam(g, YAKUT, 11, 5); v.boya(egri([(-44, -118), (44, -118), (28, -88), (-28, -88)], True, .3), 230); v.cz(egri([(0, -118), (0, -206)]), 6, .9, .9); v.boya(egri([(6, -200), (44, -150), (6, -132)], True, .3), 200); v.cz(egri([(-52, -76), (-26, -68), (0, -76), (26, -68), (52, -76)]), 5)
-    yz('1212', x2, k2)
-    if d > 0:                                                          # aradaki yıllar
-        for a, b, s in ((x2+110, 850, '72 YIL ÖNCE'), (1070, x-110, '63 YIL SONRA')): yazi(v, s, (a+b)/2, 822, 50, R('FFF1C8'), al=d) if b-a > 60 else None
+    """iki neden daha: ikisi de yanlış yılda durur, boşluğa varamaz"""
+    v = Vit(); u = t-F2T; kay = 6*u; v.koy(_duvar(), -kay-90, -20); v.kur = 10; iv, ih = sz('F02', 'Vebadan'), sz('F02', 'Haçlı'); it = sz('F02', 'İkisinin'); d = yumusak(t, it-.2, it+.5); yb = 610
+    _bosluk(v, 960, yb, 1.32); q = egri([(-40, 652), (960, 640), (1960, 652), (1960, 800), (960, 788), (-40, 800)], True, .3); v.cam(q, PARS_, 11, 3, oyna=.04, doku=PARDOKU)
+    for i in range(27): x = 120+i*66; v.cz(egri([(x, 652), (x, 668 if i % 5 else 682)]), 4, .8, .8)
+    yaz = lambda s_, x, y, b, al=1., r='24140C': yazi(v, s_, x, y, b, R(r), al=al); yaz('1284', 960, 768, 104)
+    def gel(a, x0, x1, renk, ad, yil, yon):
+        k = yumusak(t, a-.15, a+.7); q_ = max(0, t-a-.7); x = kar(x0, x1, k)-yon*30*math.sin(q_*8)*math.exp(-q_*1.8)+yon*70*d
+        if k <= 0: return x
+        with v.yer(x, yb, 1.32, yon*.07*d): v.cam(COCUK_YOL, renk, 10, 4 if yon > 0 else 5, oyna=.2); bezekli(v, COCUK_YOL, .5, al=.8)
+        yaz(yil, x, 768, 104, k); yazi(v, ad, x, 872, 62, R('FFF1C8'), al=k); return x
+    xv = gel(iv, 2150, 1490, '66727F', 'VEBA', '1347', 1); xh = gel(ih, -260, 520, 'B0482A', 'HAÇLI SEFERİ', '1212', -1)
+    if d > 0: yazi(v, '72 YIL ÖNCE', (xh+960)/2-6, 560, 52, R('FFD98A'), al=d); yazi(v, '63 YIL SONRA', (xv+960)/2+6, 560, 52, R('FFD98A'), al=d)
     v.kur = 9
-    with v.yer(KX, KY-60, .92): kiz(v)
-    return dict(v=v, kay=kay, odak=[(960, 480, 300, .8), (x, 470, 240, .25*k)], E=1.05)
+    with v.yer(KX, KY-0, .92): kiz(v)
+    return dict(v=v, kay=kay, odak=[(960, 420, 280, .8), (xv, 420, 220, .25)], E=1.05)
 def F3(t):
-    """ceketin içi bir haritadır"""
-    v = Vit(); u = t-F3T; kay = 10*(u-4); v.koy(gokyuzu(71, 2300, 1120, GECE, 1, 70, (GECE, KOBALT, ton(KOBALT, .8))), -kay*.4-100, -10); v.koy(yer_(6, 2300, 830, 1090), -kay-100, 0); v.kur = 10; ac = esnek(ara_(t, sz('F03', 'doğuda')-.9, sz('F03', 'doğuda')+.4), 1.); cx = 1130-kay; gn = kar(300, 620, ac)
-    L_ = [(cx-60, 210), (cx-gn*.72, 420), (cx-gn*.98, 700), (cx-gn*1.05, 1110)]; R_e = [(cx+60, 210), (cx+gn*.72, 420), (cx+gn*.98, 700), (cx+gn*1.05, 1110)]
-    ic = egri([ara(L_, j/8) for j in range(9)]+[ara(R_e, j/8) for j in range(8, -1, -1)], True, .5); v.cam(ic, 'C9A86A', 12, 3)
-    with v.icinde(ic):                                                 # harita: tarlalar, yollar, evler
-        r = R_(6)
-        for i in range(26):
-            a, b = (i % 6)/6, (i//6)/4.4; x0 = cx-640+a*1280+((i//6) % 2)*70; y0 = 400+b*760; v.cam(egri([(x0, y0+12), (x0+110, y0-14), (x0+214, y0+8), (x0+206, y0+160), (x0+100, y0+176), (x0-8, y0+158)], True, .35), (YOSUN, SARI, ZUMRUT, 'C98A2C', ton(YOSUN, 1.25), KEHRI)[(i*5) % 6], 8, 10+i)
-            for k in range(4): v.cz(egri([(x0+16, y0+30+k*32), (x0+104, y0+12+k*32), (x0+196, y0+30+k*32)]), 4, a=110)
-        yol = [(cx-560, 1120), (cx-330, 960), (cx-60, 930), (cx+120, 800), (cx+20, 680), (cx+190, 560), (cx+330, 470)]; v.C.drawPath(egri(yol), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=50, Color=R('050506'))); v.C.drawPath(egri(yol), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=34, Color=R('F3E6C2')))
-        v.kur = 6
-        for i, (dx, dy, w) in enumerate(((-420, 780, 96), (-250, 660, 84), (250, 900, 110), (330, 700, 84), (-60, 560, 74), (420, 560, 76), (-430, 560, 70))): k = esnek(ara_(t, sz('F03', 'köylere')-.6+i*.13, sz('F03', 'köylere')-.1+i*.13)); ev(v, cx+dx-w/2, dy+w*.4, w*max(.02, k), w*.8*max(.02, k), *EVLER[(i*3+1) % 8], tohum=30+i) if k > .02 else None
-        gy = sz('F03', 'Çocuk')-.3; bu = yumusak(t, sz('F03', 'gençleriydi')-1.3, sz('F03', 'gençleriydi')+.2)
-        for i in range(8):
-            a = t-(Z['F03'][0]+1.9)-i*.55
-            if a < 0: continue
-            q = min(.98, a*.125); p = ara(yol, q); s = .74*(1-.55*q)*(1+.28*bu); v.kur = 7.5
-            with v.yer(p[0], p[1]+16, s): 
-                if bu < .5: kosan(v, t, *COC[(i*3) % 10][:3], tohum=i, etek=COC[(i*3) % 10][3], hiz=7)
-                else:
-                    with v.yer(0, 0, .54): yetiskin(v, t, COC[(i*3) % 10][0], ton(COC[(i*3) % 10][0], .8), COC[(i*3) % 10][2], 'cicek' if COC[(i*3) % 10][3] else 'yok', kol=(.5*math.sin(t*7+i), -.5*math.sin(t*7+i)), yuru=t*7+i, tohum=61+i)
-    v.kur = 11
-    for sg, K_, c0 in ((-1, L_, 0), (1, R_e, 1)):                          # açılan ön yakalar
-        dis = [(p[0]+sg*(150-60*ac+j*9), p[1]+(j*4)) for j, p in enumerate(ara(K_, j/8) for j in range(9))]; ii = [ara(K_, j/8) for j in range(9)]
-        for m in range(4): A = [np.array(a)*(1-m/4)+np.array(b)*(m/4) for a, b in zip(ii, dis)]; B_ = [np.array(a)*(1-(m+1)/4)+np.array(b)*((m+1)/4) for a, b in zip(ii, dis)]; v.cam(egri(A+B_[::-1], True, .5), CIZGI[(m+c0) % 4], 9, 80+m+c0*5)
-        inci(v, egri(ii), 7); k0 = ara(K_, .34); el(v, k0[0]+sg*20, k0[1], (.2 if sg > 0 else math.pi-.2)+math.pi, 1.35, kur=9, tohum=90)
-    with v.yer(cx-4, 300, 1.12): v.kur = 10; yuz(v, SARI, agiz='kapali', goz=(.1, .25), kur=10, tohum=140); 
-    with v.yer(cx-4, 300, 1.12):
-        v.cam(egri([(-104, -62), (-88, -120), (-60, -176), (-108, -206), (-150, -214), (-120, -238), (-40, -236), (40, -176), (98, -66), (0, -86)], True, .6), YAKUT, 10, 150); v.cam(egri([(-60, -176), (-20, -196), (12, -200), (44, -160), (70, -112), (20, -132), (-50, -128), (-80, -118)], True, .4), ZUMRUT, 8, 151); v.cam(egri([(-126, -48), (-120, -78), (0, -104), (112, -78), (120, -50), (0, -74)], True, .6), AK, 8, 152)
-        v.cam(egri([(-130, 118), (-70, 92), (0, 108), (70, 92), (134, 118), (110, 190), (50, 160), (0, 196), (-50, 160), (-110, 190)], True, .4), KEHRI, 9, 130)
+    """kavalcının yanında doğunun haritası açılır; gençler yola koyulur"""
+    v = Vit(); u = t-F3T; kay = 8*(u-4); v.koy(gokyuzu(71, 2300, 1120, GECE, 1, 70, (GECE, KOBALT, ton(KOBALT, .8))), -kay*.4-100, -10); v.koy(yer_(6, 2300, 850, 1090), -kay-100, 0); v.kur = 10; ac = ss(ara_(t, sz('F03', 'doğuda')-1.0, sz('F03', 'doğuda')+.5)); xl, xr = 350-kay, 350-kay+1010*max(.03, ac); yt, yb = 150, 800
+    ic = egri([(xl, yt+10), ((xl+xr)/2, yt-6), (xr, yt+10), (xr, yb-10), ((xl+xr)/2, yb+8), (xl, yb-10)], True, .2); v.cam(ic, 'C9A86A', 12, 3, doku=PARDOKU)
+    with v.icinde(ic):
+        for i in range(24):
+            a, b = i % 6, i//6; x0, y0 = xl-20+a*186+(b % 2)*70-70, yt+20+b*172; v.cam(egri([(x0, y0+12), (x0+94, y0-14), (x0+184, y0+8), (x0+178, y0+158), (x0+88, y0+176), (x0-8, y0+158)], True, .35), (YOSUN, KEHRI, ZUMRUT, SARI, TURKU, 'C98A2C')[(i*5) % 6], 8, 10+i, oyna=.12)
+            for k in range(4): v.cz(egri([(x0+14, y0+30+k*32), (x0+90, y0+12+k*32), (x0+172, y0+30+k*32)]), 4, a=110)
+        yol = [(xl-80, 770), (xl+150, 700), (xl+330, 720), (xl+520, 590), (xl+470, 450), (xl+680, 360), (xl+860, 330)]; v.C.drawPath(egri(yol), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=50, Color=R('050506'))); v.C.drawPath(egri(yol), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=34, Color=R('F3E6C2'))); v.kur = 6
+        for i, (dx, dy, w) in enumerate(((190, 560, 96), (330, 400, 84), (720, 660, 118), (900, 520, 96), (560, 300, 80), (860, 260, 84), (110, 330, 74))): k = esnek(ara_(t, sz('F03', 'köylere')-.6+i*.13, sz('F03', 'köylere')-.1+i*.13)); ev(v, xl+dx-w/2, dy+w*.4, w*max(.02, k), w*.8*max(.02, k), *EVLER[(i*3+1) % 8], tohum=30+i) if k > .02 else None
+    bu = yumusak(t, sz('F03', 'gençleriydi')-1.2, sz('F03', 'gençleriydi')+.2); P_ = [(-160, 940), (xl+20, 900), (xl+190, 730), (xl+350, 735), (xl+520, 610), (xl+480, 470), (xl+680, 380), (xl+850, 350)]
+    for i in range(9):                                                 # soldan gelip haritanın yoluna girerler
+        a = t-(Z['F03'][0]+.7)-i*.62
+        if a < 0: continue
+        q = min(.97, a*.118); p = ara(P_, q); s = .80*(1-.60*ss(max(0, q-.12)/.85))*(1+.22*bu); v.kur = 7.5; c = COC[(i*3) % 10]
+        with v.yer(p[0], p[1]+14, s):
+            if bu < 1:
+                with v.kat(1-bu): kosan(v, t, *c[:3], tohum=i, etek=c[3], hiz=7)
+            if bu > 0:
+                with v.kat(bu):
+                    with v.yer(0, 0, .60): yetiskin(v, t, c[0], ton(c[0], .8), c[2], 'cicek' if c[3] else 'yok', kol=(.5*math.sin(t*7+i), -.5*math.sin(t*7+i)), yuru=t*7+i, tohum=61+i)
+    for x, sg in ((xl, -1), (xr, 1)):                                    # rulonun iki ucu
+        v.cam(kutu(x-26, yt-34, 52, yb-yt+68), KAHVE, 11, 40+sg); [v.cam(elips(x, y, 34, 26), KEHRI, 9, 42) for y in (yt-44, yb+44)]
+    v.kur = 10
+    with v.yer(1640-kay, 1000, .84): kavalci(v, t, goz=(-.5, .2), ac=.3)
     v.kur = 9
     with v.yer(KX, KY-10, .92): kiz(v)
-    return dict(v=v, kay=kay, odak=[(cx, 720, 520, .55*ac), sagdan(t)], E=1.1)
+    return dict(v=v, kay=kay, odak=[(xl+500, 480, 520, .4*ac), sagdan(t)], E=1.1)
 def F4(t):
     """yollar uçtan geriye kararır, gök boş kalır"""
     v = Vit(); u = t-F4T; kay = 14*(u-2.5); v.koy(gokyuzu(73, 2500, 700, GOK, 1, 60, (GOK, ACIK, ton(GOK, .9), 'B9D6EC')), -kay*.4-60, 0); v.kur = 9; son = yumusak(t, sz('F04', 'neden')-.3, Z['F04'][1]+.9)
