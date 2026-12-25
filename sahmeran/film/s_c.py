@@ -132,7 +132,7 @@ def omurlar(c, r='B98058'):
     [c.cz(egri([(948, 440+k*62), (960, 450+k*62), (972, 440+k*62)], False, 1.), 6, R(r), uc=.3, ucb=.3) for k in range(4)]; [c.cz(egri([(960+k*170, 520), (960+k*262, 560), (960+k*300, 660)], False, 1.), 7, R(r), uc=.2, ucb=.1) for k in (1, -1)]
 def halka(c, x, y, r, t, kay, yL=.96, kalin=74, acik=(1.18*math.pi, 2.72*math.pi)):
     """Şahmeran'ın gövdesi çember olur; pullar akar"""
-    L_ = r*(acik[1]-acik[0]); bo = 520/(520+L_); o = Omurga([(x-260, y+70), (x-292, y+176), (x-372, y+140), (x-404, y+10), (x-388, y-110)]+[(x+r*math.cos(a), y+r*yL*math.sin(a)) for a in np.linspace(acik[0], acik[1], 17)], [(0, 40), (bo*.4, 52), (bo, kalin*.9), (kar(bo, 1, .5), kalin), (kar(bo, 1, .84), kalin*.6), (1, 22)], 340)      # gövde boynundan çıkar; govde(c, o, 40, 5, kay=kay); return o
+    L_ = r*(acik[1]-acik[0]); bo = 520/(520+L_); o = Omurga([(x-260, y+70), (x-292, y+176), (x-372, y+140), (x-404, y+10), (x-388, y-110)]+[(x+r*math.cos(a), y+r*yL*math.sin(a)) for a in np.linspace(acik[0], acik[1], 17)], [(0, 40), (bo*.4, 52), (bo, kalin*.9), (kar(bo, 1, .5), kalin), (kar(bo, 1, .84), kalin*.6), (1, 22)], 340); govde(c, o, 40, 5, kay=kay); return o
 def ikili(t, sakal, kay, u_cicek, **k):
     """halkanın içinde ikisi: C04 ve C06 aynı düzen"""
     a, b = Cam(), Cam(); z = k.get('z', 1.); 

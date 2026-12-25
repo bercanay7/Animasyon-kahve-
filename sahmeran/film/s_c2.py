@@ -98,7 +98,7 @@ def C5(t):
     return dict(L=L, isik=(.35*math.sin(t*1.1), -.3), parlak=1.15, goz=(960+190*yum_(t, b1, b1+1.), 620+225*yum_(t, b1, b1+1.), kar(1500, 430, yum_(t, b1, b1+1.1)), kar(.75, .17, yum_(t, b1, b1+1.1))), vin=1.-.8*yum_(t, b1, b1+1.))
 # ---- sakal: çeneden iner, halkayı dolanır, camı kaplar
 def _sarmal_yol():
-    P = [(1096, 640), (1095, 725), (1074, 796), (1036, 842)]; th = np.linspace(math.radians(84), math.radians(84+360*5.6), 900); r = 318+(th-th[0])/(2*math.pi)*150; Q = np.stack([960+r*np.cos(th), 560+r*np.sin(th)*.97], 1); P0 = ornekle(egri(P+[tuple(Q[0]), tuple(Q[8])], False, 1.), 60)[:-8]; P = yeniden(np.vstack([P0, Q[2:]]), 1700); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-6; s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); return P, np.stack([-d[:, 1], d[:, 0]], 1), s
+    P = [(1096, 640), (1095, 725), (1074, 796), (1036, 842)]; th = np.linspace(math.radians(84), math.radians(84+360*5.6), 900); r = 318+(th-th[0])/(2*math.pi)*150; Q = np.stack([960+r*np.cos(th), 560+r*np.sin(th)*.97], 1); P0 = ornekle(egri(P+[tuple(Q[0]), tuple(Q[8])], False, 1.), 120); P0 = P0[:int(np.linalg.norm(P0-Q[0], axis=1).argmin())]; P = yeniden(np.vstack([P0, Q[1:]]), 1700); d = np.gradient(P, axis=0); d /= np.linalg.norm(d, axis=1)[:, None]+1e-6; s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]); return P, np.stack([-d[:, 1], d[:, 0]], 1), s
 SAK = _sarmal_yol()
 from s_ab import sarmal
 def uzun_sakal(b, L_, t, on=False):
