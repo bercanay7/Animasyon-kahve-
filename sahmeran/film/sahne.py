@@ -47,10 +47,10 @@ def orgu(c, P, w, n=11, kayma=0.):
             if i % 4 == 3: q = skia.Path(); q.addRoundRect(skia.Rect(-7, -k*.95, 9, k*.95), 5, 5); c.yaldizli(q, w=4)
     e = o.P[-1]; q = egri([e+np.array([-9, -4]), e+np.array([9, -4]), e+np.array([15, 34]), e+np.array([0, 44]), e+np.array([-15, 34])], True, 1.); c.konturlu(q, KIRMIZI, 5)
 def para(c, x, y, r): q = skia.Path(); q.addCircle(x, y, r); c.yaldizli(q, w=max(3, r*.24)); q = skia.Path(); q.addCircle(x, y, r*.56); c.cz(q, max(1.8, r*.13))
-def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac=True, sal=0.):
+def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac=True, sal=0., gul=0., yas=0., rot=0., kolye=True):
     """Şahmeran'ın yüzü: ağır göz kapağı, altın göz, yanaklara tırmanan pul, sıra sıra para, altın taç"""
     ov = lambda a, b, u, v: (lambda p: (p.addOval(skia.Rect(a-u, b-v, a+u, b+v)), p)[1])(skia.Path()); da = lambda a, b, r_: ov(a, b, r_, r_)
-    with c.yer(x, y, sc):
+    with c.yer(x, y, sc, rot):
         if sac:
             for s in (1, -1): q = egri([(0, -206), (s*108, -186), (s*158, -80), (s*160, 60), (s*150, 170), (s*96, 210), (s*60, 160), (0, 40)], True, 1.); c.dol(q, SIYAH); [c.cz(egri([(s*(40+i*20), -178+i*18), (s*(96+i*13), -60), (s*(104+i*12), 60), (s*(96+i*12), 160-i*8)], False, 1.), 3.6, MAVI if i % 2 else LAC) for i in range(5)]
         q = egri([(-50, 120), (50, 120), (58, 250), (-58, 250)], True, .4); c.konturlu(q, TEN, 6)
@@ -74,14 +74,16 @@ def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac
                 c.dol(cok([(s*0, -60), (s*120, -60), (s*120, kap+4), (s*56, kap-4), (s*0, kap+6)]), R('2E7C78')); c.cz(egri([(s*8, kap+4), (s*56, kap-5), (s*110, kap+4)], False, 1.), 6)
             c.cz(q, 6); c.cz(egri([(s*12, -4), (s*36, -37), (s*70, -40), (s*100, -14), (s*128, -30)], False, 1.), 10, uc=.4, ucb=.08); [c.dol(da(s*(34+i*17), 20+(2-abs(i-1))*3, 3.4), R('1C6E68')) for i in range(3)]
         c.cz(egri([(-9, -30), (-11, 26), (-20, 46), (-4, 54), (12, 48)], False, 1.), 5); c.cz(egri([(6, 60), (4, 72)], False, 1.), 3.5)
-        a = 13*agiz; q = egri([(-34, 92), (-14, 82), (0, 88), (14, 82), (34, 92), (16, 108+a), (0, 112+a), (-16, 108+a)], True, 1.); c.konturlu(q, KIRMIZI, 5)
+        a = 13*agiz; q = egri([(-34-3*gul, 92-9*gul), (-14, 82), (0, 88), (14, 82), (34+3*gul, 92-9*gul), (16, 108+a), (0, 112+a), (-16, 108+a)], True, 1.); c.konturlu(q, KIRMIZI, 5)
         if agiz > .15: c.dol(egri([(-22, 95), (0, 95), (22, 95), (0, 99+a*.8)], True, 1.), SIYAH)
-        else: c.cz(egri([(-32, 92), (0, 97), (32, 92)], False, 1.), 4.5)
+        else: c.cz(egri([(-32-3*gul, 92-9*gul), (0, 97), (32+3*gul, 92-9*gul)], False, 1.), 4.5)
         c.dol(da(0, 132, 4), R('1C6E68')); c.dol(da(-9, 140, 3), R('1C6E68')); c.dol(da(9, 140, 3), R('1C6E68'))
         for s in (1, -1):
             if sac: orgu(c, [(s*118, -96), (s*146, 20), (s*(152+sal*8), 150), (s*(136+sal*26), 290), (s*(150+sal*44), 400)], 27)
             c.yaldizli(ov(s*122, 74, 15, 20), w=5); [para(c, s*(122+(k-1)*17), 104+abs(k-1)*-6+8, 8.5) for k in range(3)]
-        for k, (r0, n, pr) in enumerate(((58, 9, 10), (84, 11, 12), (114, 13, 14))): [para(c, r0*1.02*math.sin(u), 168+r0*.95*math.cos(u)*.82+k*4, pr) for u in np.linspace(-1.12, 1.12, n)]
+        if yas > 0: Y1 = 8+100*yas; q = egri([(56, Y1-26), (66, Y1), (56, Y1+11), (46, Y1)], True, .9); c.yaldizli(q, GUMUS, 4.5); c.cz(egri([(56, 8), (57, Y1-26)], False, 1.), 3.5, R('CFE6EE'), uc=.6, ucb=.6)
+        if kolye:
+         for k, (r0, n, pr) in enumerate(((58, 9, 10), (84, 11, 12), (114, 13, 14))): [para(c, r0*1.02*math.sin(u), 168+r0*.95*math.cos(u)*.82+k*4, pr) for u in np.linspace(-1.12, 1.12, n)]
         if tac:
             T_ = [(-126, -128), (-158, -254), (-116, -216), (-98, -314), (-54, -240), (0, -372), (54, -240), (98, -314), (116, -216), (158, -254), (126, -128), (70, -164), (0, -176), (-70, -164)]; q = cok(T_); c.yaldizli(q, w=8); c.cz(egri([(-136, -166), (-70, -202), (0, -214), (70, -202), (136, -166)], False, 1.), 5)
             [c.cz(egri([(s*30, -224), (s*52, -262), (s*82, -262), (s*88, -236), (s*68, -232)], False, 1.), 4.5) for s in (1, -1)]

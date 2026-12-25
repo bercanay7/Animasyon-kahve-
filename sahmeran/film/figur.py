@@ -50,12 +50,14 @@ def el(c, x, y, sc=1., rot=0., ayna=1, poz='acik', ten=TEN, avuc=True, bilek=70,
             L = [[(-46, -4), (-22, -22), (10, -26), (44, -14)], [(-46, 2), (-18, -4), (12, 10), (34, 34)], [(-44, 4), (-24, 14), (-14, 38), (-16, 60)]]
             for i, P in enumerate(L): q = ornekle(egri(P, False, 1.), 24); m = max(2, int(24*min(1, max(0, cizgi*1.4-i*.2)))); c.cz(cok(q[:m], False), w*.62, uc=.7, ucb=.2)
         if pul > 0:
-            for i, (a, b) in enumerate([(0, 14), (-16, 30), (16, 28), (0, 42), (-12, 2), (18, 4), (4, -14), (-30, 44), (30, 46), (-10, 58), (14, 60), (-28, 12), (34, 16)]):
-                u = ss(pul*2.2-i*.1)
-                if u > 0: q = egri([(a, b-10*u), (a+9*u, b), (a, b+12*u), (a-9*u, b)], True, .9); (c.yal(q, ALTIN) if i % 3 == 0 else c.dol(q, (YESIL, ZUMRUT, MAVI)[i % 3])); c.cz(q, 3)
+            g = np.random.default_rng(3); N = [(i*19+(9.5 if j % 2 else 0), -50+j*15.5) for j in range(9) for i in range(-3, 4)]
+            for i, (a, b) in enumerate(N):
+                if abs(a) > 44-(8 if b > 40 else 0): continue
+                u = ss(pul*2.0-.011*(b+50)*.8-g.uniform(0, .3))
+                if u > 0: q = egri([(a-10*u, b-8*u), (a, b-10*u), (a+10*u, b-8*u), (a+8*u, b+6*u), (a, b+13*u), (a-8*u, b+6*u)], True, .9); (c.yal(q, ALTIN) if (i*5) % 7 < 2 else c.dol(q, (YESIL, ZUMRUT, MAVI)[i % 3])); c.cz(q, 2.6)
 def kafa(c, x, y, sc=1., don=0., egik=0., ayna=1, tip='camsab', kirp=0., bak=(0., 0.), agiz=0., kas=0., gul=0., sakal=None, ten=TEN, ter=0., goz_r=None):
     """baş: don -1..1 yana dönüş, kas -1 (çatık) .. 1 (kalkık), gul ağız kıvrımı, sakal 0..1 uzunluk"""
-    bs = dict(camsab=dict(sac='kivir', biyik=.25, sakal=0.), vezir=dict(sarik='mor', biyik=1., sakal=.62), padisah=dict(sarik='kirmizi', biyik=.8, sakal=.12), oduncu1=dict(fes=NARC, biyik=.8, sakal=0.), oduncu2=dict(fes=MAVI, biyik=0., sakal=.5), oduncu3=dict(fes=SARI, biyik=1., sakal=.0), halk1=dict(biyik=1., kel=1), halk2=dict(biyik=.4, sac='duz'), halk3=dict(sakal=1., biyik=.6, kel=1, ak=1), davulcu=dict(sakal=.6, biyik=1., ak=1, fes=KIRMIZI))[tip]
+    bs = dict(camsab=dict(sac='kivir', biyik=.25, sakal=0.), vezir=dict(sarik='mor', biyik=1., sakal=.62), padisah=dict(sarik='kirmizi', biyik=.8, sakal=.12), oduncu1=dict(fes=NARC, biyik=.8, sakal=0.), oduncu2=dict(fes=MAVI, biyik=0., sakal=.5), oduncu3=dict(fes=SARI, biyik=1., sakal=.0), camsabv=dict(sarik='mor', biyik=.25, sakal=.42), halk1=dict(biyik=1., kel=1), halk2=dict(biyik=.4, sac='duz'), halk3=dict(sakal=1., biyik=.6, kel=1, ak=1), davulcu=dict(sakal=.6, biyik=1., ak=1, fes=KIRMIZI))[tip]
     kil = R('B9B3A6') if bs.get('ak') else SIYAH; sk = bs.get('sakal', 0) if sakal is None else sakal
     with c.yer(x, y, sc, egik, ayna):
         D = don*26
@@ -106,7 +108,7 @@ def desenli(c, q, r, r2=SARI, boy=64, tur='cicek', kay=(0, 0), w=6.):
 def kolu(c, P, w=(64, 50, 40), r=KIRMIZI, desen=None, manset=ALTIN, el_poz='acik', el_sc=.42, avuc=False, ten=TEN, rot=None, ayna=1, elsiz=False, pul=0., cizgi=1.):
     """kol: omuz, dirsek, bilek noktaları; ucunda el"""
     q = boru(P, list(w)); a = math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]); 
-    if not elsiz: el(c, P[-1][0]+math.cos(a)*26*el_sc/.42, P[-1][1]+math.sin(a)*26*el_sc/.42, el_sc, (a+math.pi/2) if rot is None else rot, ayna, el_poz, ten, avuc, 40, 6.5/max(.5, el_sc**.5)*.9, pul=pul, cizgi=cizgi)
+    if not elsiz: el(c, P[-1][0]+math.cos(a)*34*el_sc/.42, P[-1][1]+math.sin(a)*34*el_sc/.42, el_sc, (a+math.pi/2) if rot is None else rot, ayna, el_poz, ten, avuc, 40, 6.5/max(.5, el_sc**.5)*.9, pul=pul, cizgi=cizgi)
     (desenli(c, q, r, desen[0], desen[1], desen[2]) if desen else c.konturlu(q, r, 6))
     if manset is not None:
         e = np.array(P[-1], float); T = np.array([math.cos(a), math.sin(a)]); N = np.array([-T[1], T[0]]); k = w[-1]*.56; c.yaldizli(cok([e-T*14+N*k, e+T*8+N*k*1.1, e+T*8-N*k*1.1, e-T*14-N*k]), manset, 5)

@@ -1,6 +1,6 @@
 """Filmin saati: cümle zamanları, davul vuruşları. Ses ve görüntü aynı listeden okur."""
 import json, math, os
-_z = json.load(open('/tmp/claude-0/s/168265060195/scratchpad/sahmeran/veri/zaman.json')); Z, W_, AN, B, V, EL, SOZ = [_z[k] for k in ('Z', 'W', 'AN', 'B', 'V', 'EL', 'SOZ')]; FPS = 30
+_z = json.load(open('/tmp/claude-0/s/168265060195/scratchpad/sahmeran/veri/zaman.json')); Z, W_, AN, B, V, EL, SOZ = [_z[k] for k in ('Z', 'W', 'AN', 'B', 'V', 'EL', 'SOZ')]; FPS = int(os.environ.get('FPS', 30))
 g_ = lambda t: math.ceil(t/V-1e-6)*V
 SUS, DON = AN['sus'], g_(AN['don']); BIT = math.floor(AN['bit']/V)*V; SON = round(BIT+.27, 2)                # son vuruş yarım kalır
 def sz(i, soz, n=0, uc=0):

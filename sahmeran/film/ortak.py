@@ -54,7 +54,7 @@ def _pullar():
 PULLAR = _pullar()
 def pul_boyu(t):
     """0..1: B'de başlar, D09'da çevreyi tutar"""
-    return float(np.interp(t, [B['B']+3, B['C'], B['C']+20, B['D'], Z['D09'][0], Z['EL2'][1], B['I'], SON], [0, .03, .08, .20, .46, .62, .82, 1.]))
+    return float(np.interp(t, [B['B']+3, B['C'], B['C']+20, B['D'], Z['D09'][0], Z['EL2'][0]-.3, Z['EL2'][0]+1.5, Z['EL2'][1], B['I'], SON], [0, .015, .04, .075, .19, .25, .66, .72, .85, 1.]))
 def kenar(c, u, parla=0., t=0.):
     """parla 0..1: pulların üstünden geçen ışık"""
     for e, x, y, a, sira, r, k in PULLAR:

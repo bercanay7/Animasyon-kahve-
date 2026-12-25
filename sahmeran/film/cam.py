@@ -60,7 +60,7 @@ class Cam:
     def konturlu(s, q, r, w=6., cr=SIYAH): s.dol(q, r); s.cz(q, w, cr)
     def yaldizli(s, q, ton=ALTIN, w=6.): s.yal(q, ton); s.cz(q, w)
     def diz(s):
-        b = np.asarray(s.sb.toarray(colorType=skia.kBGRA_8888_ColorType), f32)/255; y = np.asarray(s.sy.toarray(colorType=skia.kBGRA_8888_ColorType), f32)/255; return b, y
+        b = np.asarray(s.sb.toarray(colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType), f32)/255; y = np.asarray(s.sy.toarray(colorType=skia.kBGRA_8888_ColorType, alphaType=skia.kPremul_AlphaType), f32)/255; return b, y
 # ---- katlar (dizi düzeyi): L = (b, y), önceden çarpılmış BGRA
 def ust(a, b, golge=.0, dx=9, dy=13, bl=13):
     """a kat, b katın önünde; araya yumuşak gölge düşer"""

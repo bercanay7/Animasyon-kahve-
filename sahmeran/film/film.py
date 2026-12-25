@@ -12,7 +12,7 @@ def govde_(t):
     if g and t < q[0]+g[1] and i > 0: o = P(plan.PLAN[i-1][1])(t); r = plan.gecis(g, (t-q[0])/g[1], o, r, t)
     return r
 def kare(t):
-    r = govde_(t); L = r['L']; n = nabiz(t); lx, ly = r.get('isik', (0, -.1)); al = r.get('altta', 1.)
+    t = float(t); r = govde_(t); L = r['L']; n = nabiz(t); lx, ly = r.get('isik', (0, -.1)); al = r.get('altta', 1.)
     k = Cam(); pb = pul_boyu(t) if r.get('pul', 1) else 0.; pr = r.get('pul_isik', 0.)
     if pb > .001: kenar(k, pb, pr, t); L = ust(k.diz(), L, .35, 0, 0, 14)
     if r.get('ust'): L = ust(r['ust'], L, .3, 6, 8, 8)

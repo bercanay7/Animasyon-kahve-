@@ -152,7 +152,7 @@ def C5(t):
         with kam(c, 960, 540, 1.+.07*u): yuz(c, 960, 640, 1.72, t, bak=(.15, kar(0, .75, yum_(t, k0-1.0, k0-.3))), kirp=.18+.10*u, agiz=.75*soyler(t, 'C05'), kas=.35, sal=.2*math.sin(t))
         return dict(L=ust(c.diz(), bulan(a.diz(), 4.), .5, 14, 18, 24), isik=(.25-.5*u, -.3), parlak=1.1)
     v = gir(hat(t, k0-.05, k0+.7)); ci = yum_(t, k0+.3, k0+1.7); d = 5*math.sin(t*1.1); zemin(c, '0C2438', '0B4A44'); [cicek(c, x, y, r, k, n=5, rot=.03*math.sin(t+x)) for x, y, r, k in ((190, 210, 40, AK), (1730, 190, 46, PEMBE), (960, 130, 34, NARC), (420, 90, 28, PEMBE), (1480, 80, 30, AK), (90, 620, 36, NARC), (1840, 640, 36, AK))]
-    for s in (1, -1): Y_ = kar(1500, 640, v)+d*s; kolu(c, [(960-s*620, Y_+900), (960-s*470, Y_+640), (960-s*345, Y_+330)], (330, 290, 205), R('2E7F8C'), (R('F4EBD6'), 110, 'dal'), ALTIN, 'uzan', 2.7, True, rot=-s*.10+.01*math.sin(t*1.7), ayna=s, cizgi=ci)
+    for s in (1, -1): Y_ = kar(1500, 640, v)+d*s; kolu(c, [(960-s*540, Y_+900), (960-s*430, Y_+640), (960-s*338, Y_+330)], (330, 290, 226), R('2E7F8C'), (R('F4EBD6'), 110, 'dal'), ALTIN, 'uzan', 2.7, True, rot=-s*.10+.01*math.sin(t*1.7), ayna=s, cizgi=ci)
     return dict(L=c.diz(), isik=(-.3+.6*hat(t, k0, k0+3), -.1), parlak=1.2, goz=(960, 640, 1000, .5), arka=.05)
 def C6(t):
     """yıllar: çember döner, çiçekler açar solar, sakal uzar"""
@@ -197,7 +197,7 @@ def C10b(t):
     b.yal(egri([(880, 150), (900, 70), (960, 40), (1020, 70), (1040, 150), (1020, 215), (900, 215)], True, 1.), (1., .95, .75)); b.cz(egri([(880, 150), (900, 70), (960, 40), (1020, 70), (1040, 150), (1020, 215), (900, 215)], True, 1.), 9)
     for i, (x, y, w) in list(enumerate(Q))[::-1]: v = g(i); basamak(b, i, x+(1-v)*(900 if i % 2 else -900), y, w, t)
     p = kar(0., 5.2, yum_(t, a0+1.0, a1+.3)); i = int(min(p, N-2)); f = p-i; x = kar(Q[i][0], Q[i+1][0], f); y = kar(Q[i][1], Q[i+1][1], f)-10*abs(math.sin(p*math.pi)); s = kar(Q[i][2], Q[i+1][2], f)/560*.72; arkadan(b, x, y, s, t, p)
-    h = Cam(); h.dol(cok([(900, 190), (1020, 190), (1420, 1140), (500, 1140)]), R('F6D98A', 105)); h.dol(cok([(930, 190), (990, 190), (1160, 1140), (760, 1140)]), R('FFF0C0', 70)); hu = bulan(h.diz(), 22); return dict(L=ust(b.diz(), ust(hu, bulan(a.diz(), 2.2)), .4, 10, 16, 18), isik=(.0, -.35), parlak=1.3, goz=(960, 420, 1000, .5))
+    h = Cam(); h.dol(cok([(900, 190), (1020, 190), (1420, 1140), (500, 1140)]), R('F6D98A', 120)); h.dol(cok([(930, 190), (990, 190), (1160, 1140), (760, 1140)]), R('FFF0C0', 90)); hu = bulan(h.diz(), 22); return dict(L=ust(b.diz(), ust(hu, bulan(a.diz(), 2.2)), .4, 10, 16, 18), isik=(.0, -.35), parlak=1.3, goz=(960, 420, 1000, .5))
 def arkadan(c, x, y, s, t, p=0., bas=True):
     """sırtı dönük Camsab"""
     with c.yer(x, y, s):
