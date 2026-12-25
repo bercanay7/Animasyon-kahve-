@@ -179,4 +179,6 @@ def B5(t):
     if UC and ac < .8:
         i = len(UC)-1; f = min(1., (n-i)/.22) if n < KAZN else 1.; p0 = UC[i-1][1] if i else (UC[0][0][0]-60, UC[0][0][1]+260); hx, hy = [kar(u_, w_, ss(f)) for u_, w_ in zip(p0, UC[i][0])] if f < 1 else UC[i][2]; k = 1+.30*(UC[i][3]-.6)
         kol2(s, (430, 1240), (hx, hy), .98*k, .62+.0006*(hx-1100), 'uzan', 1, (190*k, 150*k, 92*k), R('2E7F8C'), (R('F4EBD6'), 78, 'dal'), ten=R('E3B384'), yon=-1)
-    L = ust(s.diz(), L, .25, 6, 8, 10); return dict(L=L, isik=(.25*math.sin(t*1.7), -.05), parlak=1.15+.8*ac, vin=.5, cam=.5, son_kar=yum_(t, a0-.1, a0+.4))
+    sb, sy = s.diz()
+    if UC and ac < .8: g_ = np.clip(1.22-np.hypot(X-hx, (Y_-hy)*.9)/(430+520*hat(t, k0, k1)+2600*ac), .16, 1); sb = np.dstack([sb[..., 0]*g_**1.3, sb[..., 1]*g_**1.12, sb[..., 2]*g_, sb[..., 3]]).astype(np.float32)      # kol, kazınan yarığın ışığıyla aydınlanır
+    L = ust((sb, sy), L, .25, 6, 8, 10); return dict(L=L, isik=(.25*math.sin(t*1.7), -.05), parlak=1.15+.8*ac, vin=.5, cam=.5, son_kar=yum_(t, a0-.1, a0+.4))
