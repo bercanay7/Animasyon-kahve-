@@ -38,5 +38,7 @@
 
 - **Birleştirmeden önce paketi işi yapmamış gözler okudu** (24 Aralık gecesi): videoda değil pakette hata çıktı. Bir altyazı öbeği bir saniye erken kapanıyordu (süre milisaniyeye değil saniyeye yuvarlanmıştı), açıklamadaki bir cümle kaynağa bakılmadan yazılmıştı ("gece resminde herkesin adı var"), sabit yorum sürprizi ele veriyordu. Teslimden önce `araclar/denetim/altyazi_boslugu.py` çalıştırılır; açıklamadaki her olgu cümlesi filmdekiler gibi kaynağında görülür.
 
+- **Kullanıcının tepkisi (25 Aralık gecesi):** "hayatımın şokunu yaşadım, inanılmaz olmuş". Donmalara gerçekten kandı: videonun takıldığını sanıp bildirecekti, sonra film "bu video dört kez durdu" deyince anladı. "Bir an bile bitsin istemedim, hem izlemesi hem dinlemesi süper." Ders: izleyicinin başına gerçekten bir şey getiren ve sonra onu söyleyen kurgu, anlatılan her sürprizden güçlü. Tek gerçek levhanın içinde gezme fikri zevk eşiğini geçti; izleyicinin tepkisi ayrı ölçülecek (pazar analizi).
+
 ## Yeniden üretim
 - Motor ve sahneler depoda (`film/`). Levha piramitleri ve kesikler depoda değil (toplam 9 GB); üretim komutları her `*_mine.py`, `*_yap.py` dosyasının başında. Kaynak görseller `VARLIKLAR.md`'de.
