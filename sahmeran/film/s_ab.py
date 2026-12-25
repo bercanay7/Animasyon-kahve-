@@ -146,33 +146,32 @@ def B4(t):
         w = hat(t, kes-1.1, kes); k = X-150+kar(-300, -10, gir(w*1.5))+(10*math.sin(t*34) if .6 < w < 1 else 0)
         with c.icinde(q): c.konturlu(cok([(k-24, Y_-262), (k+92, Y_-286), (k+104, Y_-262), (k-24, Y_-226)]), R('C9D2DE'), 6); el(c, k-64, Y_-226, .62, 1.35, 1, 'tut', avuc=False)
     kar_ = yum_(t, Z['B04'][1]+.05, Z['B04'][1]+.75); return dict(L=c.diz(), isik=(.1, -.3), goz=(960, 500, 760, .25), vin=.7, son_kar=1-kar_)
-KAZI = None; KOL_ = []
+KAZI = None
 def _kazi():
     """parmak kazıma izleri: el biçimi dörtlü yaylar, sırayla büyüyen alan"""
     global KAZI
     if KAZI is None:
         g = np.random.default_rng(17); KAZI = []
-        for i in range(34): r = 60+i*30; a = g.uniform(-.5, .5)+(i % 2)*math.pi; x, y = 1120+g.normal(0, 22+i*9), 520+g.normal(0, 14+i*6); KAZI.append((x, y, a, min(1.9, .55+i*.052), 1 if i % 2 else -1))
+        for i in range(KAZN): a = g.uniform(-.45, .45)+(i % 2)*math.pi; x, y = 1120+g.normal(0, 16+i*19), 520+g.normal(0, 10+i*13); KAZI.append((x, y, a, .62+i*.105, 1 if i % 2 else -1))
     return KAZI
 def B5(t):
     """kara boya; incecik ışık; parmaklar boyayı kazır, altından yaldız çıkar"""
     a0 = Z['B04'][1]+.6; c = Cam(); zemin(c, '0A080C', '0A080C'); y0 = sz('B05', 'incecik')-.25; k0 = sz('B05', 'Eliyle')-.1; k1 = B['C']; u = hat(t, y0, y0+1.2)
     with c.yer(0, 0):
-        ay = yum_(t, y0, y0+1.4); kafa(c, 560, 560, 2.15, .55, .05, 1, 'camsab', kirp=(0. if t > a0+1.4 else 1.) if not (a0+2.2 < t < a0+2.35) else 1., bak=(.95, .1), kas=.6, agiz=.18)
-    kb, ky_ = c.diz(); X, Y_ = izgara(); d = np.hypot(X-1120, (Y_-520)*1.1); is_ = np.clip(1.15-d/ (420+500*ay), 0, 1)**1.4*(.10+.62*ay+.5*hat(t, k0, k1)); yan = np.clip((X-330)/520, .12, 1)*is_; kb = np.dstack([kb[..., 0]*yan*.62, kb[..., 1]*yan*.95, kb[..., 2]*yan*1.25, kb[..., 3]]); L = (kb, ky_)
+        ay = yum_(t, y0, y0+1.4); kaftan(c, 540, 860, 700, en=(300, 460), r=R('2E7F8C'), desen=(R('F4EBD6'), 100, 'dal'), ic=SARI, kusak=None, w=9); c.konturlu(egri([(490, 770), (620, 770), (640, 860), (560, 905), (470, 860)], True, .7), TEN, 8); kafa(c, 560, 560, 2.15, .55, .05, 1, 'camsab', kirp=(0. if t > a0+1.4 else 1.) if not (a0+2.2 < t < a0+2.35) else 1., bak=(.95, .1), kas=.6, agiz=.18)
+    kb, ky_ = c.diz(); X, Y_ = izgara(); d = np.hypot(X-1120, (Y_-520)*1.1); is_ = np.clip(1.15-d/ (420+500*ay), 0, 1)**1.4*(.10+.62*ay+.5*hat(t, k0, k1)); yan = np.clip((X-330)/520, .12, 1)*is_; kb = np.dstack([kb[..., 0]*yan*.62, kb[..., 1]*yan*.95, kb[..., 2]*yan*1.25, kb[..., 3]]); L = (kb, ky_*np.clip(yan*1.3, 0, 1)[..., None])
     s = Cam(); son = None
     if u > 0: q = egri([(1120, 380), (1112, 470), (1124, 560), (1116, 660)], False, 1.); p, _ = parca(q, 0, max(.02, gir(u))); s.yal(boru(ornekle(p, 12), [3, 9, 8, 4]), (1., .86, .5))
-    n = hat(t, k0, k1-.12)**1.55*len(_kazi())
+    n = hat(t, KAZ0, KAZ1)**1.2*KAZN; UC = []
     for i, (x, y, a, sc, yo) in enumerate(_kazi()):
-        v = min(1., n-i)
-        if v <= 0: break
+        v = min(1., (n-i-.22)/.78); q0 = np.array([(-150*yo+300*yo*k/8, -54+52+16*math.sin(k*.5+1.5)-20*(k/8-.5)**2*4) for k in range(9)]); dn = lambda p: (x+sc*(p[0]*math.cos(a)-p[1]*math.sin(a)), y+sc*(p[0]*math.sin(a)+p[1]*math.cos(a))); UC.append((dn(q0[0]), dn(q0[-1]), dn(ornekle(egri([tuple(p) for p in q0], False, 1.), 30)[max(0, min(29, int(30*gir(max(0., v)))-1))]), sc))
+        if n-i <= 0: UC.pop(); break
+        if v <= 0: continue
         with s.yer(x, y, sc, a):
-            for j in range(4): P = [(-150*yo+300*yo*k/8, -54+j*35+16*math.sin(k*.5+j)-20*(k/8-.5)**2*4) for k in range(9)]; q = ornekle(egri(P, False, 1.), 30); m = max(3, int(30*gir(v))); s.yal(boru(q[:m], [16, 31, 33, 24], m), (1., .84, .46)); e = q[m-1]
-            if v < 1 or i == int(n): son = (x, y, a, sc, e, yo)
+            for j in range(4): P = [(-150*yo+300*yo*k/8, -54+j*35+16*math.sin(k*.5+j)-20*(k/8-.5)**2*4) for k in range(9)]; q = ornekle(egri(P, False, 1.), 30); m = max(3, int(30*gir(v))); s.yal(boru(q[:m], [16, 32, 34, 24], m), (1., .84, .46))
     ac = yum_(t, k1-.75, k1); 
-    if ac > 0: s.yal(daire(1120, 520, 1500*ac**1.5), (1., .84, .46))
-    if son is not None and ac < .5: x, y, a, sc, e, yo = son; 
-    if son is not None and ac < .8:
-        ex, ey = x+sc*(e[0]*math.cos(a)-e[1]*math.sin(a)), y+sc*(e[0]*math.sin(a)+e[1]*math.cos(a)); k = 1+.35*(sc-.55); kx, ky2 = ex-54*k, ey+112*k; KOL_[:] = [kar(KOL_[0], kx, .5), kar(KOL_[1], ky2, .5)] if KOL_ and abs(KOL_[2]-t) < .1 else [kx, ky2]; KOL_.append(t)
+    if ac > 0: s.yal(egri([(1120+1560*ac**1.5*(1+.10*math.sin(q*3+1)+.07*math.sin(q*7)+.05*math.sin(q*13+2))*math.cos(q), 520+1560*ac**1.5*(1+.10*math.sin(q*3+1)+.07*math.sin(q*7)+.05*math.sin(q*13+2))*math.sin(q)) for q in np.arange(44)*2*math.pi/44], True, 1.), (1., .84, .46))
+    if UC and ac < .8:
+        i = len(UC)-1; f = min(1., (n-i)/.22) if n < KAZN else 1.; p0 = UC[i-1][1] if i else (UC[0][0][0]-60, UC[0][0][1]+260); hx, hy = [kar(u_, w_, ss(f)) for u_, w_ in zip(p0, UC[i][0])] if f < 1 else UC[i][2]; k = 1+.30*(UC[i][3]-.6); kx, ky2 = hx-54*k, hy+112*k
         kolu(s, [(430, 1240), (640+.2*(kx-900), 1010), (kx-26*k, ky2+62*k)], (190*k, 150*k, 92*k), R('2E7F8C'), (R('F4EBD6'), 78, 'dal'), ALTIN, 'uzan', .98*k, False, R('E3B384'))
     L = ust(s.diz(), L, .25, 6, 8, 10); return dict(L=L, isik=(.25*math.sin(t*1.7), -.05), parlak=1.15+.8*ac, vin=.5, cam=.5, son_kar=yum_(t, a0-.1, a0+.4))

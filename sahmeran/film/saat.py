@@ -20,6 +20,8 @@ def _davul():
         k += 1
     if not any(abs(a-BIT) < .01 and b == 'dum' for a, b, _ in L): L = [q for q in L if q[0] < BIT-.01]+[(BIT, 'dum', 1.)]
     return sorted(q for q in L if q[0] <= BIT+.01)
+KAZN = 15; KAZ0, KAZ1 = sz('B05', 'Eliyle')-.1, B['C']-.12
+def kaz_t(i): return KAZ0+(KAZ1-KAZ0)*(i/KAZN)**(1/1.2)
 DAVUL = _davul()
 def nabiz(t, hiz=5.5):
     """son vuruşun camdaki titreşimi 0..1"""

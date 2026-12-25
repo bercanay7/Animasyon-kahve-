@@ -69,7 +69,7 @@ def beste():
     a = z('B03')-.35; koy(E_, gicirti(4.4, r=np.random.default_rng(3)), a, -25, -.2, 'salon'); [(tok(a+1.5+i*.62, -21, .45, .2), koy(E_, tel_ses(50+[0, 3, 5, 7, 10][i], 'lavta', .6, i), a+1.5+i*.62, -14, .1, 'oda')) for i in range(5)]; cal([('D3', 1), ('F3', 1), ('G3', 1), ('A3', 1), ('C4', 1), ('A3', 1)], a+.4, 75, 'bas', -17, son=z('B04')-.3)
     k = sz('B04', 'ipi')+.12; koy(E_, gicirti(1.1, r=np.random.default_rng(8)), k-1.1, -19); koy(E_, fx('kaz2', .5, .9), k-.03, -10); koy(E_, esinti(1.1, 120, 1700, lambda t: t*(1-t)**.4, 9), k+.05, -13); [tok(k+.75+i*.17, -24+i*-1., .4, .3) for i in range(7)]; e = z('B04', 1)+.25; koy(E_, fx('kapak1', 1.6, 4.6, .1, .5), e-1.77, -11, 0, 'salon', -9.)
     y0 = sz('B05', 'incecik')-.25; k0 = sz('B05', 'Eliyle')-.1; k1 = B['C']; koy(E_, fx('hamam1', 0, 8, .5, 1.), e+.4, -31); koy(M_, yay([(nota('A5'), k0-y0+.5, 0.)], 'tiz', np.random.default_rng(3), atak=1.6, vib=6.), y0, -28, .2, 'salon', -5.)
-    for i in range(34): q = k0+(k1-.12-k0)*(i/34)**(1/1.55); koy(E_, esinti(.17, 700+20*i, 5200, lambda t: t**.4*(1-t), i), q, -19+.18*i, .15*(-1)**i)
+    for i in range(T_.KAZN): q = T_.kaz_t(i+.2); koy(E_, esinti(.24, 700+40*i, 5200, lambda t: t**.4*(1-t), i), q, -18+.35*i, .15*(-1)**i)
     dem(['D3', 'A3', 'D4', 'F#4', 'A4'], k0+.6, k1+1.0, -21, 'tenor', atak=3.2, birak=1.2); parilti(k1-1.7, 2.2, 34, -22); koy(E_, esinti(1.6, 300, 6000, lambda t: t**3, 12), k1-1.55, -15)
     # --- C ---
     c = B['C']; koy(E_, uclar(fx('yil1', 2., 18., 1., 1.5).copy(), 1.5, 1.5), c+1.1, -31, -.3); koy(E_, uclar(fx('yil2', 3., 12., .5, 1.).copy(), .4, 1.), sz('C01', 'Siz')-.25, -23, .2); d1 = z('C05')-.3
