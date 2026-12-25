@@ -61,10 +61,10 @@ thor, loki, freyja, odin, heimdall, iskandinav mitolojisi, viking, mjölnir, tho
 - İkinci: `kapak/kapak_B.jpg`, yazısı "ÖPME!". İkisi YouTube'un "Test ve karşılaştır" aracına konabilir.
 
 ## Yükleme adımları
-1. Studio → Oluştur → Video yükle: `thor_youtube.mp4`. Başlığı ve açıklamayı yapıştır.
-2. Küçük resim: "Test ve karşılaştır" ile iki kapağı koy; test istemezsen `kapak_A.jpg`.
+1. Studio → Oluştur → Video yükle: "Thor - YouTube (1080p)" dosyası. Başlığı ve açıklamayı yapıştır.
+2. Küçük resim: "Test ve karşılaştır" ile iki kapağı koy; test istemezsen "kapak A".
 3. Oynatma listesi: Mitoloji ve Felsefe. Kitle: çocuklara özel değil.
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
-5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → `thor.tr.srt`. Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 9 saniye (5:25'dan sona, örtülerin göründüğü kart). Solda Truva Atı, sağda abone ol.
+5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Thor - altyazı.tr.srt". Otomatik altyazı gelirse silme.
+6. Bitiş ekranı: son 9 saniye (5:25 anından sona, örtülerin göründüğü kart). Solda Truva Atı, sağda abone ol.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.
