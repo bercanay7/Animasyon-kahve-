@@ -58,7 +58,7 @@ def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac
         f = egri([(0, -170), (76, -146), (112, -56), (108, 28), (76, 110), (30, 164), (0, 172), (-30, 164), (-76, 110), (-108, 28), (-112, -56), (-76, -146)], True, 1.); c.dol(f, TEN)
         with c.icinde(f):
             for s in (1, -1):
-                c.B.drawCircle(s*66, 50, 46, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(skia.Point(s*66, 50), 46, [R('E9705F', 190), R('E9705F', 0)])))
+                c.allik(s*66, 50, 46, 'E9705F', 190)
                 for i in range(12):                                                    # şakaktan çeneye inen pullar
                     for k in range(3):
                         v = -78+i*21; e = 118-max(0, v-20)*.50-max(0, -v-40)*.3; a = e-k*17-(i % 2)*8
