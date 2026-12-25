@@ -123,6 +123,17 @@ def C6(t):
     gl = .7*abs(math.sin(t*8.5))*yum_(t, a0+.9, a0+1.2)*(1-yum_(t, g-.2, g+.2)); pt = 26*math.sin(t*5); sa = min(.5, .05+.5*hat(t, g-.2, g+.7))*(t > g-.2)
     L = halka_sahne(t, 1., cicek_u=1., solar=max(0., hat(t, g+.6, a1-.5)*1.5-.3), z=zz, cx=cx, cy=cy, kay=t*26+1500*u*u, sakal=sa, don=.5, kafa_=dict(bak=(.7, -.3) if uy < .5 else (0, .6), agiz=gl, gul=1.4 if gl > 0 else .3, kirp=max(uy, 1. if 0 < t-a0-.6 < .12 else 0.), kas=.6+.4*yum_(t, a1-1.1, a1-.7)), kollar=KB(P1=[(92, -310), (180, -240), (170, -330-pt)] if gl > .02 else None, e1='uzan' if gl > .02 else 'tut'), yz=dict(agiz=.5*max(0, math.sin(t*8+2))*(gl > .02), kirp=.12+.5*uy, bak=(.9, .45)), ara_=(lambda b: uzun_sakal(b, L_, t)) if L_ > 0 else None, on_=(lambda b: uzun_sakal(b, L_, t, True)) if L_ > 0 else None)
     return dict(L=L, isik=(.5*math.sin(t*1.6), -.25+.1*math.cos(t*1.6)), parlak=1.2, arka=.04)
+_IZ = {}
+def _iz(S_, u):
+    """çizimin u anındaki ucu"""
+    if not _IZ: Q = [yolu(*s) for s in S_]; _IZ['m'] = [skia.PathMeasure(q, False) for q in Q]; _IZ['q'] = Q; _IZ['l'] = [max(18., m.getLength()) for m in _IZ['m']]
+    L = _IZ['l']; k = u*(sum(L)+26*len(L)); on = None
+    for m, l in zip(_IZ['m'], L):
+        if k <= l: p = m.getPosTan(m.getLength()*max(0., k/l))[0]; return p.x(), p.y()
+        k -= l; e = m.getPosTan(m.getLength())[0]; on = (e.x(), e.y())
+        if k <= 26: return on
+        k -= 26
+    return on
 def C7(t):
     """sakalın karanlığında ev özlemi: parmağıyla ev çizer; kapı açılır, biri el sallar; duman uzar"""
     a0 = Z['C07'][0]-.35; g0 = Z['C07'][0]+.1; c = Cam(); zemin(c, '0E0B18', '141430'); th = np.linspace(-.5, 3.7, 90)+.03*(t-a0)
@@ -135,7 +146,7 @@ def C7(t):
         [c.dol(kutu(x0, 560, x0+60, 630), R('E9A93A', int(255*ac))) for x0 in (1095, 1390)]
         if ac > .4:
             e = .5+.45*math.sin(t*8.5); kd = R('2A1420'); c.dol(egri([(1236, 764), (1244, 690), (1256, 650), (1284, 650), (1297, 690), (1304, 764)], True, .7), YESIL); c.cz(egri([(1236, 764), (1244, 690), (1256, 650), (1284, 650), (1297, 690), (1304, 764)], False, .7), 4); c.konturlu(egri([(1248, 664), (1242, 628), (1270, 600), (1298, 628), (1292, 664), (1270, 676)], True, 1.), R('D9568A'), 4); c.konturlu(daire(1270, 632, 16), TEN, 3); c.dol(daire(1264, 630, 2.4), kd); c.dol(daire(1276, 630, 2.4), kd); c.cz(egri([(1264, 639), (1270, 643), (1276, 639)], False, 1.), 2.4); q = boru([(1290, 676), (1316, 660), (1318+14*e, 622)], [16, 14, 11]); c.konturlu(q, YESIL, 3.5); c.konturlu(daire(1319+15*e, 614, 8), TEN, 3); c.cz(egri([(1257, 622), (1270, 612), (1283, 622)], False, 1.), 4.5); [c.dol(daire(1270+a, 720+b, 3.4), SARI) for a, b in ((-12, 0), (10, 10), (0, -22), (-6, 26), (14, 34))]
-    son = el_yaz(c, EV, hat(t, g0, ev1+.05)**.85, 13)
+    el_yaz(c, EV, hat(t, g0, ev1+.05)**.85, 13); w_ = [math.exp(-(k/2.4)**2) for k in range(-7, 8)]; Y_K = [_iz(EV, hat(t+k*.03, g0, ev1+.05)**.85) for k in range(-7, 8)]; son = tuple(sum(q[i]*w for q, w in zip(Y_K, w_))/sum(w_) for i in (0, 1)) if t > g0 else None      # el, çizginin peşinden yumuşak gider
     du = yum_(t, sz('C07', 'Bir')-.4, son_g+.2)
     if t > ev1: q = egri([(1420, 280), (1448, 226), (1398, 180), (1446, 120), (1540, 90), (1660, 130), (1690, 230), (1600, 290), (1540, 220), (1610, 130), (1780, 60), (1990, 40)], False, 1.); d, _ = parca(q, 0, max(.10*yum_(t, ev1, ev1+.4), du)); P = ornekle(d, 60); P = P+np.stack([5*np.sin(np.arange(60)*.4-t*4), 4*np.cos(np.arange(60)*.35-t*4)], 1)*np.linspace(0, 1, 60)[:, None]; c.yal(boru([tuple(p) for p in P[::4]], [9, 14, 20, 26, 12], 60))
     ay = yum_(t, a0, Z['C08'][0]); kon = sz('C07', 'bırak') <= t <= sz('C07', 'gideyim', uc=1)
