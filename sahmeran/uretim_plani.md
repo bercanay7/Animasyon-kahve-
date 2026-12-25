@@ -5,3 +5,4 @@
 - **Bitiş ekranı yok** (sapma): son yazı ekranın ortasında ve film kendi kendine bitiyor.
 - **Süre 4:57:** metin 357 sözcük; geri kalan süre sessiz yazılara ve bakışa bırakıldı.
 - **Hız:** 1080p'de karede 0,7-3,5 sn, dört çekirdekte film bir saat kadar. `film/cikar.py` plan plan çizer, `OLC=.5 FPS=15` kaba sürüm için.
+- **Üçüncü tur (kullanıcının pilot yorumu üzerine):** C baştan canlandırıldı (`film/s_c2.py`), D, F, G ve H'de altı sahne değişti (`film/s_d2.py`, `film/s_f2.py`); on beş karışma geçişi dönüşmeye çevrildi. Yeni hareketlerin sesi `ses/muzik.py` içindeki `ucuncu`.

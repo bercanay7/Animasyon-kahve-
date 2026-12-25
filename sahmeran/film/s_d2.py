@@ -40,7 +40,7 @@ def _sise_yeri():
 SISE = _sise_yeri()
 def D2(t):
     """biraz rahatsızlandı: her öksürükte ilaç şişeleri yağar, dağ olur"""
-    a0 = Z['D02'][0]-.4; m = Z['D03'][0]-.1; e = Z['D04'][0]-.35; u = hat(t, a0, e); a, b, f = Cam(), Cam(), Cam(); z = 1.+.06*ss(u); fz = (t*.62) % 1; inl = math.exp(-fz*5)*(1. if fz < .9 else 0.); inl2 = max(0, math.sin(t*2.6))**2
+    a0 = Z['D02'][0]-.4; m = Z['D03'][0]-.1; e = Z['D04'][0]-.35; u = hat(t, a0, e); a, b, f = Cam(), Cam(), Cam(); z = 1.+.06*ss(u); OKS = (Z['D02'][0]+.02, Z['D02'][1]-.48, Z['D03'][1]+.12); inl = max((math.exp(-(t-q)*4.5) for q in OKS if t >= q), default=0.); inl2 = max(0, math.sin(t*2.6))**2
     with kam(a, 960, 520, z, .8): a.koy(oda(), -90, -60)
     with kam(b, 960, 520, z):
         b.dol(kutu(352, 130, 1568, 830), R('2A0A18')); b.allik(960, 480, 430, 'E9AE2B', 95)
