@@ -59,9 +59,9 @@ def F4(t):
     q = daire(X, Y_, R0)
     with c.icinde(q):
         c.gecis(q, (0, Y_-R0), (0, Y_+R0), R('141C46'), R('4A2A55')); [_mesale(c, X+R0*.80*math.cos(w), Y_+R0*.80*math.sin(w), R0/330, w+math.pi/2+math.pi, t+w*3) for w in (-2.62, -.58, 1.05, 2.1)]
-        for i, w in enumerate((-2.9, -2.35, -.85, -.3, .35, 2.75)): r = R0*.93-26*gir(hat(t, a0+i*.08, a0+.6+i*.08)); _bas_golge(c, X+r*math.cos(w), Y_+r*math.sin(w), R0/330, w, i)
-        kafa(c, X-R0*.20, Y_-R0*.50, R0/300*.98, 0, math.pi-.22+.03*math.sin(t), 1, 'camsab', sakal=.42, kas=1., gul=-1., bak=(.1, .5), kirp=.1)
-    c.cz(q, 14); v = gir(hat(t, a0+1.0, a0+2.1)); s = kar(.75, 1.55, v)+.35*yum_(t, Z['F04'][1]-.1, B['G']); v > 0 and kol2(h, (X+R0*1.25, Y_-R0*1.15), (kar(X+R0*.9, X+R0*.34, v), kar(Y_-R0*.5, Y_+R0*.62, v)), s, math.pi+.42-.12*v+.04*math.sin(t*2), 'uzan', 1, (150*s, 124*s, 82*s), R('2E7F8C'), (R('F4EBD6'), 60*s, 'dal'), avuc=True, yon=1)
+        for i, w in enumerate((-2.9, -2.35, -1.6, -.85, -.3, .30)): r = R0*.93-26*gir(hat(t, a0+i*.08, a0+.6+i*.08)); _bas_golge(c, X+r*math.cos(w), Y_+r*math.sin(w), R0/330, w, i)
+        kafa(c, X-R0*.34, Y_+R0*.40, R0/300*.92, .25, .16+.03*math.sin(t), 1, 'camsab', sakal=.30, kas=1., gul=-1., bak=(.5, -.1), kirp=.1)
+    c.cz(q, 14); v = gir(hat(t, a0+1.0, a0+2.1)); s = kar(.75, 1.55, v)+.35*yum_(t, Z['F04'][1]-.1, B['G']); v > 0 and kol2(h, (X+R0*1.35, Y_+R0*1.55), (kar(X+R0*.95, X+R0*.36, v), kar(Y_+R0*.9, Y_-R0*.42, v)), s, -.30+.12*v+.04*math.sin(t*2), 'uzan', 1, (150*s, 124*s, 82*s), R('2E7F8C'), (R('F4EBD6'), 60*s, 'dal'), avuc=True, yon=1)
     return dict(L=ust(h.diz(), c.diz(), .6, 0, 26, 22), isik=(.15*math.sin(t*9), .1), parlak=1.2, goz=(960, 480, 900, .3), vin=.7, son_kar=1-yum_(t, B['G']-.55, B['G']-.05))
 def _mesale(c, x, y, s, ro, t):
     with c.yer(x, y, s, ro): c.allik(0, -40, 150, 'F2A33A', 120); c.konturlu(kutu(-9, -10, 9, 150, 4), R('4A2A16'), 5); [c.konturlu(egri([(-24*k, 0), (-30*k, -40*k), (-6+9*math.sin(t*9+k), (-104-10*math.sin(t*13))*k), (28*k, -44*k), (22*k, 0)], True, 1.), r, 4) for k, r in ((1., NARC), (.62, SARI))]
@@ -72,8 +72,8 @@ def mermer(c, x=960, y=800, s=1.):
     with c.yer(x, y, s):
         ust_ = cok([(-560, 0), (-400, -120), (400, -120), (560, 0), (400, 120), (-400, 120)]); alt = cok([(-560, 0), (-400, 120), (400, 120), (560, 0), (560, 110), (400, 236), (-400, 236), (-560, 110)]); c.konturlu(alt, R('8FB9B4'), 9); c.konturlu(ust_, R('E6F0EA'), 9); [c.cz(egri([(a, b), (a+70, b-14), (a+130, b+8), (a+210, b-6)], False, 1.), 4, R('9CBDB8'), uc=.2, ucb=.2) for a, b in ((-380, -40), (-120, 40), (120, -70), (260, 30), (-300, 70))]; [c.yaldizli(cok([(k*130, 150), (k*130+24, 178), (k*130, 206), (k*130-24, 178)]), GUMUS, 5) for k in range(-3, 4)]
 def sal_(c, x, y, s, r=AK):
-    """omuz örtüsü"""
-    with c.yer(x, y, s): q = egri([(-58, 150), (-104, 176), (-166, 214), (-196, 300), (-188, 420), (-150, 540), (150, 540), (188, 420), (196, 300), (166, 214), (104, 176), (58, 150), (0, 262)], True, .8); desenli(c, q, R('F0E2C6'), R('B3303A'), 46, 'cizgi', w=7); [c.cz(egri([(k*30, 250+abs(k)*-16), (k*44, 380), (k*40, 536)], False, 1.), 4.5, R('8E5A4A'), uc=.3, ucb=.3) for k in (-4, -2, 2, 4)]; c.cz(egri([(-104, 176), (-60, 230), (0, 268), (60, 230), (104, 176)], False, 1.), 10, R('B3303A'), uc=.6, ucb=.6)
+    """boynuna sarılmış peştamal: omuz yok, bez dar iner"""
+    with c.yer(x, y, s): q = egri([(-54, 150), (-84, 182), (-112, 250), (-124, 360), (-132, 540), (132, 540), (124, 360), (112, 250), (84, 182), (54, 150), (0, 236)], True, .8); desenli(c, q, R('F0E2C6'), R('B3303A'), 40, 'cizgi', w=7); [c.cz(egri([(k*22, 250+abs(k)*-14), (k*28, 380), (k*27, 536)], False, 1.), 4.5, R('8E5A4A'), uc=.3, ucb=.3) for k in (-3, -1.4, 1.4, 3)]; c.cz(egri([(-84, 182), (-46, 222), (0, 246), (46, 222), (84, 182)], False, 1.), 10, R('B3303A'), uc=.6, ucb=.6)
 def G1(t):
     a0 = B['G']; u = yum_(t, a0, Z['G01'][1]+.4); a, b = Cam(), Cam(); cy = kar(430, 560, u); z = kar(1.02, 1.12, u); k = gir(hat(t, a0+.3, sz('G01', 'oturttular', uc=1)+.1))
     with kam(a, 960, cy, z, .85): a.koy(hamam_ic(), -190, -60)
@@ -125,7 +125,7 @@ def G5(t):
     q4, q5 = Cam(), Cam(); el_yaz(q4, YZ4, hat(t, e4[0], e4[1]-.7), 15); g4 = 1-yum_(t, e5[0]-.35, e5[0]-.05); el_yaz(q5, YZ5, hat(t, e5[0], e5[1]-.9), 16); L = ust(tuple(q*g4 for q in q4.diz()), L); L = ust(q5.diz(), L, .5, 6, 8, 10); return dict(L=ust(s.diz(), L, .5, 6, 8, 10), isik=(-.3+.6*hat(t, e4[0], e5[1]), -.2), parlak=1.25, goz=(960, 560, 1100, .5), arka=-.05)
 def G6(t):
     a0 = Z['G06'][0]-.3; u = hat(t, a0, Z['G07'][0]); c, a = Cam(), Cam(); a.koy(hamam_ic(), -190, -130, 1.12)
-    with kam(c, 960, 540, 1.+.08*u): kaftan(c, 960, 920, 800, en=(330, 500), r=R('2E7F8C'), desen=(R('F4EBD6'), 110, 'dal'), ic=SARI, kusak=None, w=9); kafa(c, 960, 540, 2.5, .0, 0, 1, 'camsab', sakal=.42, bak=(0, kar(-.1, .5, u)), kas=1., gul=-1.2, kirp=.1, ter=0.); v = hat(t, a0+.7, a0+2.6); q0 = 960+44*2.5; yy = 566+v*v*240; v > 0 and (c.cz(egri([(q0, 552), (q0+4, yy-30)], False, 1.), 6, R('CFE6EE'), uc=.6, ucb=.6), c.yaldizli(egri([(q0+4, yy-44), (q0+20, yy), (q0+4, yy+18), (q0-12, yy)], True, .9), GUMUS, 6))
+    with kam(c, 960, 540, 1.+.08*u): kaftan(c, 960, 920, 800, en=(330, 500), r=R('2E7F8C'), desen=(R('F4EBD6'), 110, 'dal'), ic=SARI, kusak=None, w=9); kafa(c, 960, 540, 2.5, .0, 0, 1, 'camsab', sakal=.42, bak=(0, kar(-.1, .5, u)), kas=1., gul=-1.2, kirp=.1, ter=0.); v = hat(t, a0+.7, a0+2.3); q0 = 960+46*2.5; yy = 566+v*v*92; sn = 1-yum_(t, a0+2.2, a0+2.5); sn > .05 and v > 0 and (c.cz(egri([(q0, 552), (q0+9, (552+yy)/2), (q0+12, yy-24)], False, 1.), 6, R('CFE6EE'), uc=.6, ucb=.6), c.yaldizli(egri([(q0+12, yy-40*sn), (q0+12+15*sn, yy), (q0+12, yy+17*sn), (q0+12-15*sn, yy)], True, .9), GUMUS, 5))
     return dict(L=ust(c.diz(), kis(bulan(a.diz(), 4.), .6), .5, 14, 18, 24), isik=(.2, -.25), parlak=1.05, goz=(960, 520, 950, .4))
 KIRIK = V*4*math.ceil((Z['G07'][1]+.5)/(V*4)-.5)+V*2 if (V*4*math.ceil((Z['G07'][1]+.5)/(V*4)-.5)+V*2) > Z['G07'][1]+.6 else V*4*math.ceil((Z['G07'][1]+.6)/(V*4))
 AN['kirik'] = KIRIK

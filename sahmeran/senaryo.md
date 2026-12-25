@@ -107,7 +107,7 @@
 *Davul yeniden vurur. Gözler ağır ağır kapanır.*
 *Yankı, onların üstünde: "Siz de oradaydınız." "Merak etmeyin."*
 - **EL:** DAVUL ÇALDIKÇA / DÜĞÜN SÜRÜYOR SANIYORLAR.
-- **EL:** SUSTUĞU GÜN / ŞEHRE İNECEKLER.
+- **EL:** SUSTUĞU GÜN / ŞEHRE ÇIKACAKLAR.
 
 ## J. Davulcu
 *İlk kez davulu çalanı görürüz: sırtı dönük, yaşlı. Bir eli davulda, öbür eli camda; yazan el onunki. Arkasında karanlığa doğru başka davulcular.*

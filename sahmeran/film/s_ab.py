@@ -181,4 +181,4 @@ def B5(t):
         kol2(s, (430, 1240), (hx, hy), .98*k, .62+.0006*(hx-1100), 'uzan', 1, (190*k, 150*k, 92*k), R('2E7F8C'), (R('F4EBD6'), 78, 'dal'), ten=R('E3B384'), yon=-1)
     sb, sy = s.diz()
     if UC and ac < .8: g_ = np.clip(1.22-np.hypot(X-hx, (Y_-hy)*.9)/(430+520*hat(t, k0, k1)+2600*ac), .16, 1); sb = np.dstack([sb[..., 0]*g_**1.3, sb[..., 1]*g_**1.12, sb[..., 2]*g_, sb[..., 3]]).astype(np.float32)      # kol, kazınan yarığın ışığıyla aydınlanır
-    L = ust((sb, sy), L, .25, 6, 8, 10); return dict(L=L, isik=(.25*math.sin(t*1.7), -.05), parlak=1.15+.8*ac, vin=.5, cam=.5, son_kar=yum_(t, a0-.1, a0+.4))
+    L = ust((sb, sy), L, .25, 6, 8, 10); return dict(L=L, isik=(.25*math.sin(t*1.7), -.05), parlak=1.15+.8*ac, vin=.5, cam=.5, son_kar=yum_(t, a0-.1, a0+.4), pul=0, catlak_guc=.10)

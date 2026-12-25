@@ -86,7 +86,7 @@ def D4(t):
                     v = min(1., max(0., kes*2-i)); [b.cz(cok([(kar(x0, x1, j/11), Y_-225+j*40), (kar(x0, x1, (j+.55)/11), Y_-225+(j+.55)*40)], False), 11, KIRMIZI, uc=1, ucb=1) for j in range(int(11.99*v))]
                 if kes > 0: i = min(1, int(kes*2)); v = min(1., kes*2-i); x0, x1 = ((X-104, X-116), (X+176, X+160))[i]; ex, ey = kar(x0, x1, v), Y_-225+440*v; kol2(b, (X+640, Y_+620), (ex+3, ey+6), .82, -.62, 'isaret', 1, (190, 150, 88), MOR, (R('9A5A92'), 90, 'baklava'), yon=1)
     return dict(L=ust(b.diz(), bulan(a.diz(), 2.), .5, 12, 18, 20), isik=(-.3+.5*u, -.2), parlak=1.05, goz=(960, 520, 1050, .5))
-def D5(t):
+def D5_ham(t):
     """sakin günler: tellal, altın, kapılar"""
     a0 = Z['D05'][0]-.35; s1 = a0+1.35; s2 = s1+1.15; c = Cam()
     if t < s1:
@@ -94,7 +94,7 @@ def D5(t):
         with kam(a, 700, 600, 1.5, .3): gunduz(a, t)
         with kam(a, 760, 560, 1.35): a.koy(sehir(), 0, 0)
         k = .06*math.sin(t*15); insan(c, 960, 1330, 1.7, 1, 'oduncu3', 'tellal', don=.35, egik=k, kafa_=dict(agiz=1.2*abs(math.sin(t*11)), kas=.6, bak=(.3, -.3)), kollar=[dict(P=[(-92, -420), (-210, -400), (-128, -500)], el_poz='uzan'), dict(P=[(92, -420), (210, -400), (128, -500)], el_poz='uzan', ayna=-1)])
-        for i in range(3): v = (t*2.2+i/3) % 1; [c.cz(egri([(960+s*(330+220*v), 330-60*v), (960+s*(380+240*v), 440), (960+s*(330+220*v), 550+60*v)], False, 1.), 11*(1-v)+2, KIRMIZI, uc=.3, ucb=.3) for s in (1, -1)]
+        for i in range(3): v = (t*2.2+i/3) % 1; [c.cz(egri([(960+s*(330+220*v), 330-60*v), (960+s*(380+240*v), 440), (960+s*(330+220*v), 550+60*v)], False, 1.), 11*(1-v)+2, AK, uc=.3, ucb=.3) for s in (1, -1)]
         return dict(L=ust(c.diz(), bulan(a.diz(), 3.), .5, 14, 16, 18), isik=(.1, -.3), arka=.08)
     if t < s2:
         u = hat(t, s1, s2); zemin(c, '5A1226', '2A0E2A'); [cicek(c, x, y, 40, R('8E2438'), SARI, rot=x) for x in range(100, 1920, 250) for y in range(90, 1080, 230)]; g = np.random.default_rng(23)
@@ -140,7 +140,7 @@ def D6(t):
     L = ust(b.diz(), ust(buhar(t, .15+.35*u), ust(isinlar(t), a.diz())), .4, 12, 16, 18); return dict(L=ust(buhar(t*1.2, .12+.30*u, 63, 300), L), isik=(.2*math.sin(t), -.35), parlak=1.25, arka=.06)
 SIRTLAR = [(TEN, SIYAH, 'halk1'), (R('C98A5E'), R('8E877A'), 'halk3'), (R('DDAA7C'), R('4A2A16'), 'halk2')]
 def sirt(c, ten, sac, kivir=False):
-    s = egri([(790, 250), (710, 330), (500, 390), (420, 540), (490, 820), (520, 1180), (1400, 1180), (1430, 820), (1500, 540), (1420, 390), (1210, 330), (1130, 250)], True, .7); c.konturlu(s, ten, 10); c.cz(egri([(960, 420), (952, 700), (962, 1100)], False, 1.), 7, R('8E5A38'), uc=.2, ucb=.2); [c.cz(egri([(960+k*140, 560), (960+k*250, 600), (960+k*300, 740)], False, 1.), 7, R('8E5A38'), uc=.2, ucb=.1) for k in (1, -1)]
+    s = egri([(790, 250), (710, 330), (500, 390), (420, 540), (490, 820), (520, 1180), (1400, 1180), (1430, 820), (1500, 540), (1420, 390), (1210, 330), (1130, 250)], True, .7); c.konturlu(s, ten, 10); omurlar(c, '8E5A38')
     if kivir: q = birles(*[daire(960+a, 110+b, r) for a, b, r in ((0, 0, 190), (-160, 20, 90), (160, 20, 90), (-110, 130, 80), (0, 160, 84), (110, 130, 80))]); c.konturlu(q, SIYAH, 9); [c.cz(egri([(960+a-30, 100+b+16), (960+a-4, 100+b-24), (960+a+36, 100+b-10), (960+a+20, 100+b+20)], False, 1.), 8, LAC, uc=.3, ucb=.3) for a, b in ((-120, 0), (0, -20), (110, 10), (-60, 110), (60, 120), (0, 60))]
     else: [c.konturlu(oval(960+s_*196, 150, 34, 52), ten, 8) for s_ in (1, -1)]; c.konturlu(egri([(770, 60), (800, -120), (1120, -120), (1150, 60), (1130, 220), (1040, 290), (880, 290), (790, 220)], True, .9), sac, 9); [c.cz(egri([(850+i*44, -20), (846+i*46, 120), (880+i*32, 260)], False, 1.), 5, R('000000', 90)) for i in range(6)]
 def dokulen(c, t, x, y, u, tas_x=None, kolr=MOR, kold=(R('9A5A92'), 90, 'baklava'), yan=1):
@@ -162,13 +162,19 @@ def D7(t):
         L = ust(b.diz(), ust(buhar(t, .45), ust(isinlar(t), a.diz())), .3, 8, 12, 14); return dict(L=ust(buhar(t*1.3, .42, 63, 200), ust(f.diz(), L, .4, 12, 16, 18)), isik=(.2*math.sin(t), -.35), parlak=1.15, arka=.06)
     n = 3; d = (Z['D08'][0]-.3-g)/n; i = min(n-1, int((t-g)/d)); u = (t-g-i*d)/d; a, c = Cam(), Cam(); a.koy(hamam_ic(), -190+(i-1)*140, -130, 1.12); sirt(c, *SIRTLAR[i][:2]); dokulen(c, t, 960+(i-1)*30, 270, .08+u*.95, yan=1 if i % 2 == 0 else -1)
     return dict(L=ust(buhar(t*1.3, .40, 63, 200), ust(c.diz(), bulan(a.diz(), 3.), .5, 14, 18, 20)), isik=(.3*(i-1), -.3), parlak=1.1, arka=.05)
+def D5(t):
+    """üç küçük resim birbirine akar: bağıran ağız testinin ağzı olur, altın kapının çivisi olur"""
+    a0 = Z['D05'][0]-.35; s1 = a0+1.35; s2 = s1+1.15; r = D5_ham(t)
+    for s, A, B_ in ((s1, (960, 427, 60), (1130, 330, 70)), (s2, (960, 900, 40), (930, 610, 22))):
+        if s <= t < s+.36: r['L'] = donus(D5_ham(s-.002)['L'], r['L'], (t-s)/.36, A, B_, .7, 14.)
+    return r
 def D8(t):
     """gelmeyen; sonra 'gelen': iki kol tutmuş, ayakları yerde değil"""
     a0 = Z['D08'][0]-.3; g = sz('D08', 'Sonra')-.3
     if t < g:
         u = hat(t, a0, g); c = Cam(); c.dol(kutu(-10, -10, W+10, H+10), R('BFD8C8')); [c.cz(egri([(x, y), (x+50, y-8), (x+110, y+4)], False, 1.), 4, R('5E8A7C', 170), uc=.2, ucb=.2) for x, y in zip(np.random.default_rng(3).uniform(0, 1900, 46), np.random.default_rng(9).uniform(0, 1080, 46))]
         with kam(c, 960, 540, 1.+.10*u):
-            p = kutu(520, 170, 1400, 910, 14); c.dol(p, SIYAH)
+            p = kutu(520, 170, 1400, 910, 14); c.gecis(p, (0, 170), (0, 910), R('6A3E5E'), R('3A2244'))
             with c.icinde(p): kafa(c, 960, 690, 1.9, .2*math.sin(t*2), 0, 1, 'camsab', sakal=.42, bak=(math.sin(t*2.7), .1), kas=.9)
             k = kar(1., .30, yum_(t, g-.75, g-.25)); 
             for s in (1, -1): x0 = 960+s*440; w = kar(440, 395, 1)*1.; X = x0-s*w*(1-.36*k); q = cok([(x0, 170), (X, 170), (X, 910), (x0, 910)]); c.konturlu(q, NARC, 9); [c.konturlu(cok([(kar(x0, X, .16), 200+j*178), (kar(x0, X, .84), 200+j*178), (kar(x0, X, .84), 340+j*178), (kar(x0, X, .16), 340+j*178)]), R('9A3A1A'), 6) for j in range(4)]
@@ -183,6 +189,12 @@ def D8(t):
     for px, py, ox, oy in ((300, -500, 2060, 120), (232, -400, 2060, 640)): gx, gy = X+1.22*(px*co-py*si), y+1.22*(px*si+py*co); kolu(b, [(ox, oy), (kar(ox, gx, .52), kar(oy, gy, .52)+(-60 if py < -450 else 70)), (gx+128, gy+(-10 if py < -450 else 16))], (190, 160, 108), MOR, (R('9A5A92'), 90, 'baklava'), ALTIN, 'tut', 1.0, False)
     [b.cz(egri([(X-250-q*70, 1036+q*6), (X-180-q*70, 1030+q*6), (X-110-q*66, 1040+q*6)], False, 1.), 6, R('8E6430'), uc=.2, ucb=.2) for q in range(4)]
     b.dol(oval(X, 1046, 190, 22), R('120D12', 110)); return dict(L=ust(b.diz(), bulan(a.diz(), 1.6), .45, 14, 26, 18), isik=(.3-.5*u, -.3), arka=.04)
+def kopuk(c, t, vur):
+    """sabun köpüğü: omuzlardan ve pulların kıyısından ağır ağır kayar"""
+    g = np.random.default_rng(17)
+    for i in range(44):
+        a = g.uniform(0, 2*math.pi); k = g.uniform(1.0, 1.28); x, y = 960+345*k*math.cos(a), 730+(330*k)*math.sin(a) if i < 30 else 0; x, y = (x, y) if i < 30 else (960+(i-36.5)*88+g.normal(0, 14), 372+abs(i-36.5)*17+g.normal(0, 12)); s = g.uniform(17, 44); v = esnek(hat(t, vur-.1+g.uniform(0, .7), vur+.35+g.uniform(.1, .8))); s *= v*(1+.05*math.sin(t*3+i))
+        if s > 2: y += 16*max(0, t-vur-1)*g.uniform(.4, 1.4); c.dol(daire(x, y, s), R('F2F7F4', 238)); c.cz(daire(x, y, s), 3.6, R('8FB9BE')); c.dol(daire(x-s*.32, y-s*.34, s*.2), AK)
 YZ1, YZ2 = dizgi('ONU GÖRENDE ÇIKAR.', 960, 500, 118, tohum=4), dizgi('SENDE DE ÇIKTI.', 960, 760, 128, tohum=6)
 def bugu(im, t, k, yz, w=26):
     """camın buğusu: yazı parmakla silinen yer; altından görüntü seçilir, damla süzülür"""
@@ -198,7 +210,7 @@ def D9(t):
     """su dökülür, pullar tek tek parlar; ışık camın kenarına sıçrar; buğuya yazı"""
     a0 = Z['D09'][0]-.3; vur = sz('D09', 'döktüler')-.15; u = hat(t, a0+.1, a0+2.6); p = yum_(t, vur, vur+1.6); a, c = Cam(), Cam(); a.koy(hamam_ic(), -190, -130, 1.12); e1, e2 = Z['EL1'], Z['EL2']; z = 1.+.05*hat(t, a0, e1[0])
     v = yum_(t, sz('D09', 'Köpükten')-.1, sz('D09', 'Köpükten')+.7); v > 0 and kaftan(a, kar(90, 270, v), 580, 700, en=(200, 330), r=MOR, desen=(R('9A5A92'), 96, 'baklava'), ic=R('26102A'), kusak=None, w=8); v > 0 and kafa(a, kar(120, 300, v), 400, 1.5, .6, .06, 1, 'vezir', bak=(.9, .3), kas=-1, gul=1.6*v, agiz=0.)
-    with kam(c, 960, 560, z): sirt(c, TEN, SIYAH, True); sirt_pul(c, 960, 740, 1.35, p); u < 1 and dokulen(c, t, 960, 270, u, yan=-1)
+    with kam(c, 960, 560, z): sirt(c, TEN, SIYAH, True); sirt_pul(c, 960, 740, 1.35, p); u < 1 and dokulen(c, t, 960, 270, u, yan=-1); kopuk(c, t, vur)
     k = yum_(t, e1[0]-.75, e1[0]-.05)*(1-0*t); y1 = hat(t, e1[0], e1[1]-.35); y2 = hat(t, e2[0], e2[1]-.8); pr = yum_(t, e2[0]-.35, e2[0]+.15)*(1-yum_(t, e2[1]-.2, e2[1]+.3)); pr = max(pr, .8*yum_(t, vur+1.0, vur+1.5)*(1-yum_(t, vur+1.9, vur+2.4)))
     kr = 1-yum_(t, e2[1]-.05, e2[1]+.5)
     return dict(L=ust(buhar(t*1.3, .34, 63, 200), ust(c.diz(), bulan(a.diz(), 2.5), .5, 14, 18, 20)), isik=(.4*math.sin(t*1.4), -.25), parlak=1.15+.8*p*math.exp(-max(0, t-vur-1.2)), arka=.04, pul_isik=pr, sis=(lambda im: bugu(im, t, k*.92, [(YZ1, y1), (YZ2, y2)])) if k > 0 else None, son_kar=kr)
@@ -223,8 +235,8 @@ def kuyu_uzak(c, k):
     A_ = int(255*k)
     for i in range(7): x = -186+i*62; c.yal(kutu(x-28, -40, x+28, 0, 9), (1., .82, .4)); c.cz(kutu(x-28, -40, x+28, 0, 9), 6)
     for i in range(6): x = -155+i*62; c.yal(kutu(x-28, 4, x+28, 46, 9), (1., .7, .3)); c.cz(kutu(x-28, 4, x+28, 46, 9), 6)
-    for s in (1, -1): c.yal(kutu(s*170-13, -290, s*170+13, -40, 5), (1., .8, .4))
-    c.yal(kutu(-200, -316, 200, -286, 8), (1., .8, .4))
+    for s in (1, -1): c.yal(kutu(s*170-13, -262, s*170+13, -40, 5), (1., .8, .4))
+    c.yal(cok([(-236, -262), (0, -392), (236, -262), (204, -246), (0, -352), (-204, -246)]), (1., .8, .4)); c.yal(kutu(-158, -226, 158, -198, 12), (1., .7, .3)); [c.cz(cok([(k*24-9, -226), (k*24+9, -198)], False), 5, uc=1, ucb=1) for k in range(-2, 3)]; c.yal(kutu(-4, -200, 4, -118, 3), (1., .86, .5)); c.yal(cok([(-30, -118), (30, -118), (22, -66), (-22, -66)]), (1., .8, .4)); c.yal(kutu(183, -219, 232, -205, 5), (1., .8, .4)); c.yal(kutu(220, -219, 233, -166, 5), (1., .8, .4))
 def _yuva(tohum):
     g = np.random.default_rng(tohum); L = []
     for j in range(5):

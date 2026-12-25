@@ -64,7 +64,7 @@ def D2(t):
         d = esnek(hat(t, m+.15, m+.6))
         if d > .02: w_ = .30*math.exp(-max(0, t-m-.45)*1.4)*math.cos((t-m-.45)*6.5); hy = kar(300, 655, d)
         if d > .02:
-            with f.yer(hx, hy-160, 1., w_): el(f, 0, 150, 1.0, math.pi, 1, 'uzan', R('C9AC88'), False, 90, 6.5); desenli(f, boru([(0, -230), (6, -120), (0, 60)], [70, 104, 88]), KIRMIZI, SARI, 52, 'cicek', w=6); f.yaldizli(kutu(-50, 44, 50, 74, 5), w=5)
+            with f.yer(hx, hy-160, 1., w_): el(f, 0, 150, 1.0, math.pi, 1, 'uzan', R('C9AC88'), False, 90, 6.5); desenli(f, boru([(0, -372), (6, -160), (0, 60)], [84, 104, 88]), KIRMIZI, SARI, 52, 'cicek', w=6); f.yaldizli(kutu(-50, 44, 50, 74, 5), w=5)
     return dict(L=ust(f.diz(), ust(b.diz(), bulan(a.diz(), 1.2), .5), .5, 12, 18, 20), isik=(-.25+.3*u, -.25), parlak=1.05, goz=(960, 560, 1150, .55), titre=5*inl)
 TACG = [(-126, 0), (-158, -126), (-116, -88), (-98, -186), (-54, -112), (0, -244), (54, -112), (98, -186), (116, -88), (158, -126), (126, 0)]
 def D4(t):
@@ -106,6 +106,6 @@ def D6(t):
         if t > g+.12:
             pr = hat(t, g+.12, g+.42); q = egri([(xw+96, yt+36), (xw+72, yt+210), (xw+20, yt+470), (xw-60, 1120), (xw+290, 1120), (xw+225, yt+470), (xw+176, yt+210), (xw+142, yt+44)], True, .9); q = kesis(q, kutu(0, 0, W+200, yt+40+900*pr)); f.dol(q, skia.Color(150, 205, 225, 205)); f.cz(q, 6, R('2A6E92')); [f.cz(egri([(xw+104+i*9, yt+70), (xw+80+i*26+7*math.sin(t*20+i), yt+360), (xw-20+i*62, yt+min(860, 900*pr))], False, 1.), 6, AK, uc=.2, ucb=.2) for i in range(5)]
             if pr >= 1: [f.konturlu(daire(xw+110+(i-7)*34+14*math.sin(t*9+i*2), 1000-abs(math.sin(t*7+i*1.7))*(110-abs(i-7)*9), 13+(i*5 % 9)), R('CDE8F0'), 4) for i in range(15)]
-        kolu(f, [(1240 if xw > 960 else 1180, 640+y), (kar(1330, 1560, hat(xw, 330, 1640)) if xw > 700 else 1090, 560+y), (xw+110, yt+10)], (230, 190, 120), MOR, (R('9A5A92'), 100, 'baklava'), ALTIN, 'tut', 1.05, False); tas_(f, xw+40, yt-6, 1.7, GUMUS, 0. if t > g+.5 else 1., ro)
+        om = kar(640, 1290, yum_(xw, 560, 1300)); kolu(f, [(om, 640+y), (kar(om, xw+110, .5)+kar(90, 170, hat(xw, 330, 1640)), 600+y), (xw+110, yt+10)], (230, 190, 120), MOR, (R('9A5A92'), 100, 'baklava'), ALTIN, 'tut', 1.05, False); tas_(f, xw+40, yt-6, 1.7, GUMUS, 0. if t > g+.5 else 1., ro)
     bh = .75*hat(t, e-1.4, e+.1); L = ust(f.diz(), ust((SB, SY), ust(v_.diz(), bulan(a.diz(), 1.2), .35, 10, 12, 18), .4, 8, -6, 16), .45, 12, 14, 16)
     return dict(L=ust(buhar(t, .10+bh, 61, 100), L), isik=(.2*math.sin(t), -.35), parlak=1.15, arka=.06, titre=3*(g+.4 < t < e))

@@ -73,7 +73,9 @@ def yuz(c, x, y, sc, t=0., kirp=0., bak=(0., 0.), agiz=0., kas=0., sac=True, tac
             with c.icinde(q):
                 X, Y_ = s*56+bak[0]*15, -15+bak[1]*9; c.yaldizli(da(X, Y_, 21), ALTIN, 4.5); c.dol(ov(X, Y_, 4.6, 18), SIYAH); c.dol(da(X-7, Y_-8, 3.6), AK)
                 c.dol(cok([(s*0, -60), (s*120, -60), (s*120, kap+4), (s*56, kap-4), (s*0, kap+6)]), R('2E7C78')); c.cz(egri([(s*8, kap+4), (s*56, kap-5), (s*110, kap+4)], False, 1.), 6)
-            c.cz(q, 6); c.cz(egri([(s*12, -4), (s*36, -37), (s*70, -40), (s*100, -14), (s*128, -30)], False, 1.), 10, uc=.4, ucb=.08); [c.dol(da(s*(34+i*17), 20+(2-abs(i-1))*3, 3.4), R('1C6E68')) for i in range(3)]
+            if kirp > .86: c.dol(egri([(s*16, -8), (s*38, -36), (s*68, -39), (s*98, -14), (s*68, 6), (s*38, 8)], True, 1.), R('2E7C78')); c.cz(egri([(s*14, -10), (s*38, 5), (s*66, 4), (s*98, -14), (s*124, -24)], False, 1.), 11, uc=.5, ucb=.1); [c.cz(cok([(s*k, 3-abs(k-54)*.08), (s*(k*1.08-1), 17-abs(k-54)*.10)], False), 4.5, uc=1, ucb=.2) for k in (32, 50, 68, 84)]
+            else: c.cz(q, 6); c.cz(egri([(s*12, -4), (s*36, -37), (s*70, -40), (s*100, -14), (s*128, -30)], False, 1.), 10, uc=.4, ucb=.08)
+            [c.dol(da(s*(34+i*17), 20+(2-abs(i-1))*3, 3.4), R('1C6E68')) for i in range(3)]
         c.cz(egri([(-9, -30), (-11, 26), (-20, 46), (-4, 54), (12, 48)], False, 1.), 5); c.cz(egri([(6, 60), (4, 72)], False, 1.), 3.5)
         a = 13*agiz; q = egri([(-34-3*gul, 92-9*gul), (-14, 82), (0, 88), (14, 82), (34+3*gul, 92-9*gul), (16, 108+a), (0, 112+a), (-16, 108+a)], True, 1.); c.konturlu(q, KIRMIZI, 5)
         if agiz > .15: c.dol(egri([(-22, 95), (0, 95), (22, 95), (0, 99+a*.8)], True, 1.), SIYAH)

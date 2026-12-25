@@ -9,7 +9,7 @@ def F2(t):
         a.dol(kutu(-900, 2380, 2900, 4200), R('1C1626'))
         if ust_y < 2560: kuyu_dun(a, t, 0., uy)
         if alt_ > 2500: a.koy(c_uzak(), X0-1350*.95, 2560, .95); a.cz(cok([(x, 2562+9*math.sin(x*.02)) for x in range(-300, 2400, 40)], False), 9)
-        if alt_ > 1850 and ust_y < 2700: q = egri([(X0-118, 1840), (X0-96, 2060), (X0-110, 2300), (X0-150, 2480), (X0-260, 2592), (X0+260, 2592), (X0+150, 2480), (X0+104, 2300), (X0+100, 2060), (X0+118, 1840)], True, .8); a.dol(q, R('0D0B14')); [a.cz(egri([(X0+s*118, 1880), (X0+s*98, 2060), (X0+s*107, 2300), (X0+s*150, 2480), (X0+s*262, 2576)], False, .9), 10) for s in (1, -1)]
+        if ust_y < 2700: a.gecis(egri([(X0-112, YER-60), (X0-124, 1000), (X0-110, 1400), (X0-176, 1600), (X0-266, 1760), (X0-236, 1870), (X0, 1908), (X0+236, 1870), (X0+266, 1760), (X0+176, 1600), (X0+110, 1400), (X0+124, 1000), (X0+112, YER-60)], True, .8), (0, YER), (0, 1900), R('4A6A8C'), R('33294E')); q = egri([(X0-118, 1840), (X0-96, 2060), (X0-110, 2300), (X0-150, 2480), (X0-260, 2592), (X0+260, 2592), (X0+150, 2480), (X0+104, 2300), (X0+100, 2060), (X0+118, 1840)], True, .8); a.dol(q, R('33294E')); [a.cz(egri([(X0+s*118, 1896), (X0+s*98, 2060), (X0+s*107, 2300), (X0+s*150, 2480), (X0+s*262, 2576)], False, .9), 10) for s in (1, -1)]
         if ust_y < 760: a.allik(X0, 600, 420, 'F2A33A', int(190*yum_(t, r1-1.2, r1)))
     with dunya(b):
         if alt_ > 2650:
@@ -44,19 +44,19 @@ def yeniden_(P, n): d = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(P,
 IPLIK = [yeniden_(q, 240) for q in _iplik()]
 def G5(t):
     """fısıltı: dudaktan kulağa altın iplik; iplik önce yılanlı tası, sonra ışıklı tası çizer"""
-    a0 = Z['G05'][0]-.4; f = sz('G05', 'fısıldadı')-.5; e4, e5 = Z['EL4'], Z['EL5']; k = yum_(t, e4[0]-.7, e4[0]); u = hat(t, a0, e5[1]); c, a = Cam(), Cam(); zemin(a, '12242E', '0A1218'); a.koy(hamam_ic(), -190, -130, 1.12); y = gir(hat(t, a0, a0+1.2)); zk = yum_(t, f-.2, f+.9); zc = kar(kar(1.02, 1.34, zk), 1.04, k); w_ = (kar(kar(960, 1010, zk), 966, k), kar(kar(560, 640, zk), 500, k)); ac = 90*k
+    a0 = Z['G05'][0]-.4; f = sz('G05', 'fısıldadı')-.5; e4, e5 = Z['EL4'], Z['EL5']; k = yum_(t, e4[0]-.7, e4[0]); u = hat(t, a0, e5[1]); c, a = Cam(), Cam(); zemin(a, '12242E', '0A1218'); a.koy(hamam_ic(), -190, -130, 1.12); y = gir(hat(t, a0, a0+1.2)); zk = yum_(t, f-.2, f+.9); zc = kar(kar(1.02, 1.34, zk), 1.04, k); w_ = (kar(kar(960, 1010, zk), 966, k), kar(kar(560, 640, zk), 500, k)); ac = 150*k
     with kam(c, *w_, zc):
         X = kar(1750, 1360, y)+ac; kaftan(c, X+40, 900, 700, en=(290, 430), r=R('2E7F8C'), desen=(R('F4EBD6'), 96, 'dal'), ic=SARI, kusak=None, w=9); kafa(c, X, 560, 1.78, -.15, -.20*y, 1, 'camsab', sakal=.42, bak=(-.8, .3), kas=1., gul=-.8, kirp=.15+.85*yum_(t, f+.6, f+1.4)*(1-yum_(t, e5[0]+.6, e5[0]+1.)))
         with c.yer(-ac, 0): sal_(c, 690, 600, 1.22); yuz(c, 700, 600, 1.22, t, tac=False, kolye=False, rot=.16*y, bak=(.8, .1), kirp=.35, agiz=.35*max(0, math.sin(t*9))*(f < t < e5[1]-.8), gul=.2); duvak(c, 690, 600, 1.22, 1., t, a=78)
-    L = ust(c.diz(), bulan(a.diz(), 3.), .5, 14, 18, 20); L = kis(L, 1-.52*k); s = Cam(); v = hat(t, f, f+1.5); m1, m2 = yum_(t, e4[0]-.1, e4[0]+1.3), yum_(t, e5[0]-.3, e5[0]+1.1); P = IPLIK[0]*(1-m1)+(IPLIK[1]*(1-m2)+IPLIK[2]*m2)*m1; n = np.arange(240)
-    ay = np.interp(n, (0, 20, 220, 239), (-ac, 0, 0, ac)); P = P+np.stack([ay+3*np.sin(n*.13-t*5), 3*np.cos(n*.11-t*4)], 1); P = P+np.stack([26*np.sin(n*.2+t*6), 26*np.cos(n*.17-t*5)], 1)*(math.sin(m1*math.pi)+math.sin(m2*math.pi))*np.interp(n, (0, 40, 200, 239), (0, 1, 1, 0))[:, None]
+    L = ust(c.diz(), kis(bulan(a.diz(), 3.+3*k), 1-.6*k), .5, 14, 18, 20); L = kis(L, 1-.45*k); s = Cam(); v = hat(t, f, f+1.5); m1, m2 = yum_(t, e4[0]-.1, e4[0]+1.3), yum_(t, e5[0]-.3, e5[0]+1.1); P = IPLIK[0]*(1-m1)+(IPLIK[1]*(1-m2)+IPLIK[2]*m2)*m1; n = np.arange(240)
+    ay = np.interp(n, (0, 20, 220, 239), (-ac, 0, 0, ac)); P = (P-np.array([975, 790]))*np.interp(n, (0, 26, 206, 239), (1, 1.34, 1.34, 1))[:, None]**np.array(m1)+np.array([975, 790]); P = P+np.stack([ay+3*np.sin(n*.13-t*5), 3*np.cos(n*.11-t*4)], 1); P = P+np.stack([26*np.sin(n*.2+t*6), 26*np.cos(n*.17-t*5)], 1)*(math.sin(m1*math.pi)+math.sin(m2*math.pi))*np.interp(n, (0, 40, 200, 239), (0, 1, 1, 0))[:, None]
     with kam(s, *w_, zc):
         if v > 0:
             m = max(6, int(240*ss(v))); kn = skia.Path(); q = cok(P[:m], False); skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=9.5, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join).getFillPath(q, kn); s.yal(kn, (1., .86, .42)); [yildiz(s, *P[int(((t*.35+i/6) % 1)*(m-1))], 9, t*3+i) for i in range(6)]
             bs = hat(m1, .7, 1.)*(1-hat(m2, 0, .3))
             if bs > .05:
-                with s.yer(958+3*math.sin(t*4), 612, .52*bs, -.25, -1): q = egri([(-60, -30), (0, -46), (64, -34), (102, -4), (92, 20), (40, 34), (-20, 36), (-64, 28)], True, 1.); s.yal(q, (1., .86, .42)); s.cz(q, 9); s.dol(daire(36, -10, 12), SIYAH); (t*1.1) % 1 < .5 and [s.cz(egri([(98, 8), (128, 12), (154, 12+k)], False, 1.), 11, KIRMIZI) for k in (-14, 16)]
-            if m2 > .7: s.allik(975, 742, 190, 'FFE9A0', int(110*m2*(.8+.2*math.sin(t*5))))
+                with s.yer(975+(958-975)*1.34+3*math.sin(t*4), 790+(612-790)*1.34, .70*bs, -.25, -1): q = egri([(-60, -30), (0, -46), (64, -34), (102, -4), (92, 20), (40, 34), (-20, 36), (-64, 28)], True, 1.); s.yal(q, (1., .86, .42)); s.cz(q, 9); s.dol(daire(36, -10, 12), SIYAH); (t*1.1) % 1 < .5 and [s.cz(egri([(98, 8), (128, 12), (154, 12+k)], False, 1.), 11, KIRMIZI) for k in (-14, 16)]
+            if m2 > .7: s.allik(975, 726, 250, 'FFE9A0', int(110*m2*(.8+.2*math.sin(t*5))))
     q4, q5 = Cam(), Cam(); el_yaz(q4, YZ4, hat(t, e4[0], e4[1]-.7), 15); g4 = 1-yum_(t, e5[0]-.35, e5[0]-.05); el_yaz(q5, YZ5, hat(t, e5[0], e5[1]-.9), 16); L = ust(tuple(q*g4 for q in q4.diz()), L); L = ust(q5.diz(), L, .5, 6, 8, 10); return dict(L=ust(s.diz(), L, .5, 6, 8, 10), isik=(-.3+.6*hat(t, e4[0], e5[1]), -.2), parlak=1.25, goz=(960, 620, 1150, .5), arka=-.05)
 def sarik_(c, x, y, sc):
     """vezirin sarığı, tek başına"""
@@ -76,7 +76,7 @@ def H4(t):
             if iner < .98: tas_(b, 960, y+40+420*iner, 1.2, ALTIN, 0., 0., R('C01A1E')) if ic < .5 else tas_alt(b, 960, 522, 1.26, ic); [kolu(b, [(960+k*140, 650), (960+k*262, 800-100*ic), (960+k*150, y+112+420*iner)], (100, 84, 62), R('2E7F8C'), (R('F4EBD6'), 76, 'dal'), ALTIN, 'tut', .66, False, rot=-k*.55, ayna=k) for k in (1, -1)]
     if ag > 0 and t < kf+.03:                                           # ağaç ve ona dolanan yılan: başın arkasından
         for c in o.T: c.save(); c.translate(960, SB+34); c.scale(1.2*(1+.22*ez), 1.2*max(.06, 1-.94*ez))
-        o.allik(0, -330, 520, 'E9AE2B', int(95*ag)); agac(o, 0, 0, 585, 1, ss(ag), t*1.6, 5); m = hat(ag, .55, 1.)
+        o.allik(0, -330, 520, 'E9AE2B', int(95*ag)); agac(o, 0, 0, 585, 1, ss(ag), t*1.6, 5); m = 0.
         if m > .02: q = ornekle(egri([(-80, 24), (-56, -30), (36, -72), (48, -116), (-34, -158), (-50, -200), (34, -238), (70, -276), (128, -296)], False, 1.), 80); yilancik(o, [tuple(p) for p in q[:max(8, int(80*m))][::6]], 27, ZUMRUT, SARI, dil=1. if (t*1.3) % 1 < .3 else 0.)
         for c in o.T: c.restore()
     adam(b, False); Lb = b.diz()

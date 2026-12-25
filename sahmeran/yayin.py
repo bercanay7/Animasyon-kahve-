@@ -55,7 +55,7 @@ Müzik bu film için yazıldı. Davulun derisi ve bazı efektler ile anlatım ya
 Notlar (izledikten sonra oku)
 Şahmeran tek bir hikâye değil; Tarsus'ta, Mardin'de, Çukurova'da başka başka anlatılır. Burada iki anlatıyı birleştirdik: Camsab'ın hikâyesi ile yılanların düğüne inandığı anlatı.
 Tarsus'ta, yılanların davulu duydukça düğün sürüyor sandığı anlatılır. Karataş'ta da davul susarsa yılanların gerçeği anlayacağı söylenir.
-Bizim eklediklerimiz: davulcu ve babası, camın kenarında büyüyen pullar, "Kim, bilmiyorum" sözü, ipin kesilmesi, taç, duvak ve saç sahneleri, Şahmeran'ın kulağa fısıldadığı an.
+Bizim eklediklerimiz: soru soran evler, yılları sayan sakal, vezirin gölgesi ve şehri yıkayışı, davulcu ve babası, camın kenarında büyüyen pullar, "Kim, bilmiyorum" sözü, ipin kesilmesi, taç, duvak ve saç sahneleri, Şahmeran'ın kulağa fısıldadığı an.
 Anlatıcının bazı cümleleri bilerek doğru değil.
 ```
 

@@ -127,9 +127,12 @@ def C3b(t):
         for i, (P, r) in enumerate([([(70, 1050), (170, 860), (120, 700), (230, 600), (200, 470)], KIRMIZI), ([(60, 60), (240, 150), (300, 270), (190, 340), (150, 260)], AK), ([(860, 20), (980, 170), (1120, 150), (1190, 260), (1090, 330)], PEMBE), ([(1880, 40), (1690, 130), (1560, 100), (1500, 210), (1600, 270)], NARC), ([(1860, 1080), (1800, 860), (1850, 720), (1780, 600), (1840, 480)], PEMBE), ([(900, 560), (1010, 470), (1150, 480), (1210, 590), (1120, 640)], NARC), ([(330, 1100), (420, 930), (380, 840)], AK)]): dal(a, P, min(1., dl*1.4-.05*i), cic=r, faz=t+i)
     with kam(b, X, Y_, z): tablo_govde(b, t, kay=t*20); yuz(b, 610, 420, .98, t, kirp=1. if 0 < t-g-3.6 < .13 else 0., bak=(.5*v, .1), sal=.3*math.sin(t*1.4), agiz=0.)
     return dict(L=ust(b.diz(), bulan(a.diz(), .9), .45, 12, 16, 16), isik=(-.35+.7*yum_(t, g, g+3.), -.22), parlak=1.15+.5*v, arka=.06, kx=.6*(X-960)/600)
-def halka(c, x, y, r, t, kay, yL=.96, kalin=74, acik=(1.18*math.pi, 2.80*math.pi)):
+def omurlar(c, r='B98058'):
+    """sırtın çizgileri: kesik kesik omurlar, kürek kemikleri"""
+    [c.cz(egri([(948, 440+k*62), (960, 450+k*62), (972, 440+k*62)], False, 1.), 6, R(r), uc=.3, ucb=.3) for k in range(4)]; [c.cz(egri([(960+k*170, 520), (960+k*262, 560), (960+k*300, 660)], False, 1.), 7, R(r), uc=.2, ucb=.1) for k in (1, -1)]
+def halka(c, x, y, r, t, kay, yL=.96, kalin=74, acik=(1.18*math.pi, 2.72*math.pi)):
     """Şahmeran'ın gövdesi çember olur; pullar akar"""
-    o = Omurga([(x+r*math.cos(a), y+r*yL*math.sin(a)) for a in np.linspace(acik[0], acik[1], 17)], [(0, 46), (.08, kalin*.92), (.5, kalin), (.85, kalin*.6), (1, 22)], 300); govde(c, o, 40, 5, kay=kay); return o
+    L_ = r*(acik[1]-acik[0]); bo = 520/(520+L_); o = Omurga([(x-260, y+70), (x-292, y+176), (x-372, y+140), (x-404, y+10), (x-388, y-110)]+[(x+r*math.cos(a), y+r*yL*math.sin(a)) for a in np.linspace(acik[0], acik[1], 17)], [(0, 40), (bo*.4, 52), (bo, kalin*.9), (kar(bo, 1, .5), kalin), (kar(bo, 1, .84), kalin*.6), (1, 22)], 340)      # gövde boynundan çıkar; govde(c, o, 40, 5, kay=kay); return o
 def ikili(t, sakal, kay, u_cicek, **k):
     """halkanın içinde ikisi: C04 ve C06 aynı düzen"""
     a, b = Cam(), Cam(); z = k.get('z', 1.); 

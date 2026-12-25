@@ -15,7 +15,7 @@ AKIS = [('X', 'A'), (1.75, 'A01'), (2.1, 'A02'), (1.0, 'A03'), (2.0, '@Ason'),
  ('X', 'H'), (.5, 'H01'), (.7, 'H02'), (.9, 'H03'), (.6, 'H04'), (.7, 'H05'), (2.4, '@Hson'),
  ('X', 'I'), (.6, 'I01'), (.8, 'I01b'), (1.0, 'I02'), (1.9, '@sus'), (2.6, '@uyan'), (8.6, '@don'), (3.4, 'EL6', 3.6), (.5, 'EL7', 3.8), (.6, '@Ison'),
  ('X', 'J'), (1.5, 'J01'), (.8, 'J02'), (.9, 'EL8', 3.6), (.8, 'J03'), (2.3, '@kart'), (3.9, 'EL9', 3.6), (1.0, '@bit')]
-EL = dict(EL1='ONU GÖRENDE ÇIKAR.', EL2='SENDE DE ÇIKTI.', EL3='İLK YALANI O SÖYLEDİ.', EL4='İLK SUYU VEZİRE VER.', EL5='SONUNCUYU SEN İÇ.', EL6='DAVUL ÇALDIKÇA|DÜĞÜN SÜRÜYOR SANIYORLAR.', EL7='SUSTUĞU GÜN|ŞEHRE İNECEKLER.', EL8='ARTIK SEN DE BİLİYORSUN.|SÖYLEME.', EL9='VİDEO BİTİNCE|DAVUL SUSACAK.')
+EL = dict(EL1='ONU GÖRENDE ÇIKAR.', EL2='SENDE DE ÇIKTI.', EL3='İLK YALANI O SÖYLEDİ.', EL4='İLK SUYU VEZİRE VER.', EL5='SONUNCUYU SEN İÇ.', EL6='DAVUL ÇALDIKÇA|DÜĞÜN SÜRÜYOR SANIYORLAR.', EL7='SUSTUĞU GÜN|ŞEHRE ÇIKACAKLAR.', EL8='ARTIK SEN DE BİLİYORSUN.|SÖYLEME.', EL9='VİDEO BİTİNCE|DAVUL SUSACAK.')
 def dalga(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 if __name__ == '__main__':
     P = {}                                                            # cümle -> (dalga parçası, sözcükler)
