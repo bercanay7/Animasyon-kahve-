@@ -251,4 +251,6 @@ Birden çok videoda doğrulananlar:
 Tek videoluk (ikinci videoda görülmeden kural olmaz): tekrar eden nesne ilk gün tek yardımcıda ve ortak kitaplıkta (gemi); kapak filmin iz ve ölüm dilinden çizilir; Bebas'ta Türkçe çengelli iki satırda satır aralığı ≥ .98; ad okunuşları seslendirmeden sonra tek tek dinlenir; sentez kalabalık sesi tonal ve yankılı olunca koro/ayin okunur (`kanal/HASSASIYET.md`).
 
 ## Truva ve Thor'un farkı (25 Aralık 2026)
-- **Önce "izleyicinin başına ne gelecek?", sonra "nasıl görünecek?".** Kullanıcı Truva'ya "hayatımın şokunu yaşadım", Thor'a "güzel ama Truva yaratıcılığı yok" dedi. Truva'nın biçimi konunun kendisiydi: video dört kez durdu, izleyici Truvalılar gibi aldırmadı, film bunu sonra yüzüne söyledi. Thor'un dokuması yalnız üslup olarak kaldı. Yeni filmde senaryodan önce tek cümle yazılır: izleyici bu filmde fark etmeden ne yapacak ya da neye kanacak? Cevap yoksa konu hazır değildir. Aynı numara ikinci kez kullanılmaz.
+Kural değil, gözlem (kullanıcı: "bu bir kural olmasın, böyle de çok beğendim").
+- Kullanıcıya göre Truva "bütün bu yaptıklarımız arasında en iyisi: hem görsel hem kurgu, her şeyiyle". Thor'u da çok beğendi. Zevk çıtası için bakılacak film Truva'dır.
+- Farkı bizce şu yaptı: Truva'da biçim izleyicinin başına bir şey getiriyordu (video gerçekten dört kez durdu), Thor'da dokuma güzel bir dünya olarak kaldı. Yeni filmde akılda tutulacak bir soru olabilir: izleyiciye ne oluyor? Her filmin böyle bir oyunu olması gerekmez.
