@@ -61,7 +61,7 @@ def B1(t):
     fl = f.diz(); L = ust(fl, ust(bulan(b.diz(), .8), bulan(a.diz(), 1.6), .35), .45, 14, 18, 22)
     if u < 2.6:                                                        # kırmızı, gelinciklerin içine çekilir
         al = (fl[0][..., 2] > .45) & (fl[0][..., 1] < .3) & (fl[0][..., 3] > .9); q = cv2.resize(al.astype(np.uint8), (PW//4, PH//4), interpolation=cv2.INTER_AREA); d = cv2.resize(cv2.distanceTransform((1-q).astype(np.uint8), cv2.DIST_L2, 5)*4/OLC, (PW, PH)); r = kar(980, -30, gir(yum_(u, .0, 2.4))); m = np.clip((r-d+gurultu(31, 40)*26)/14+.5, 0, 1); k = Cam(); zemin(k, 'C01A1E', 'B3161C'); L = karis(k.diz(), L, m)
-        kn = np.clip(1-np.abs(r-d+gurultu(31, 40)*26-3)/7, 0, 1)*(m < .99)*hat(u, .05, .3); L = (L[0]*(1-kn[..., None]*np.array([.9, .9, .9, 0], f32)), L[1]*(1-kn[..., None]))
+        kn = np.clip(1-np.abs(r-d+gurultu(31, 40)*26-3)/7, 0, 1)*(m < .99)*hat(u, .05, .3)*min(1., max(0., (r-10)/110)); L = (L[0]*(1-kn[..., None]*np.array([.9, .9, .9, 0], f32)), L[1]*(1-kn[..., None]))
     return dict(L=L, isik=(-.3+.2*u*.1, -.3), arka=.05)
 # kuyu dünyası: yerin kesiti
 KX, YER = 1000, 640
@@ -103,7 +103,7 @@ def odunlu(c, x, y, sc, ayna=1):
         for i in range(5): c.konturlu(kutu(-150+i*2, -420+i*26, -40, -400+i*26, 9), R('8E5A2A') if i % 2 else R('A86E36'), 5); c.konturlu(oval(-150+i*2, -410+i*26, 7, 10), SARI, 4)
 def B2(t):
     """yer üstü: dört oduncu, kuyunun başı; sonra yerin altına iniş"""
-    a0 = Z['B01'][1]+.35; in0 = sz('B02', 'içi')-.55; u = yum_(t, in0, in0+1.9); cy = kar(500, 1500, u); cx = kar(860, KX, yum_(t, a0, a0+3.)); z = kar(1.0, 1.08, u)
+    a0 = Z['B01'][1]+.35; in0 = sz('B02', 'içi')-.55; u = yum_(t, in0, in0+1.9); cy = kar(500, 1230, u); cx = kar(860, KX, yum_(t, a0, a0+3.)); z = kar(1.0, 1.08, u)
     a = Cam()
     with kam(a, cx, 540+(cy-500)*.35, z, .5): a.koy(b_gok(), -300, -60); a.koy(b_tepe(), -500, -30)
     c = Cam(); gor = lambda s: gir(hat(t, s, s+.5))

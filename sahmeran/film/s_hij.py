@@ -129,7 +129,7 @@ def I3(t):
         if g1 > 0: el_yaz(y, YZ6, hat(t, e6[0], e6[1]-.9), 14)
         ya = y.diz(); ya = tuple(q*g1 for q in ya); y2 = Cam(); el_yaz(y2, YZ7, hat(t, e7[0], e7[1]-1.1), 17); L = ust(ust(y2.diz(), ya), L, .5, 6, 8, 10)
     rm = .5*yuks+1.0*math.exp(-abs(t-dn)*4)*(t >= dn); return dict(L=L, isik=(.3*math.sin(t*.8), -.1+.2*yuks), parlak=1.15+.5*r_, vin=.7, cam=.5, titre=7*rm, don=False, pul_isik=.9*yuks)
-YZ6 = dizgi('DAVUL ÇALDIKÇA', 960, 420, 122, tohum=21)+dizgi('DÜĞÜN SÜRÜYOR', 960, 620, 122, tohum=22)+dizgi('SANIYORLAR.', 960, 820, 122, tohum=23)
+YZ6 = dizgi('DAVUL ÇALDIKÇA', 960, 370, 122, tohum=21)+dizgi('DÜĞÜN SÜRÜYOR', 960, 570, 122, tohum=22)+dizgi('SANIYORLAR.', 960, 770, 122, tohum=23)
 YZ7 = dizgi('SUSTUĞU GÜN', 960, 490, 150, tohum=24)+dizgi('ŞEHRE İNECEKLER.', 960, 750, 142, tohum=25)
 # ---- J
 def davul_(c, x, y, s, rot, t, r=R('7A1420')):
@@ -151,7 +151,7 @@ def vurkol(t, faz=0.):
         if b != 'dum' or a < t-1.2 or a > t+.5: continue
         s = max(s, math.exp(-(t-a)*4.5) if t >= a else max(0., 1-(a-t)/.16)**2)
     return s
-YZ8a, YZ8b = dizgi('ARTIK SEN DE', 960, 420, 150, tohum=31)+dizgi('BİLİYORSUN.', 960, 660, 150, tohum=32), dizgi('SÖYLEME.', 960, 900, 150, tohum=33)
+YZ8a, YZ8b = dizgi('ARTIK SEN DE', 960, 360, 144, tohum=31)+dizgi('BİLİYORSUN.', 960, 585, 144, tohum=32), dizgi('SÖYLEME.', 960, 812, 150, tohum=33)
 CX, CY, CS = 900, 420, .52
 def cam_resmi(t, yz=None):
     """filmin camı: A'nın resmi, kırmızı, pul; J'de arkadan ters görünür"""

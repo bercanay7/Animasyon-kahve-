@@ -39,8 +39,8 @@ def catlak(im, u, u2=0., isik=(0, 0), guc=1.):
         for P, a, b in K:
             v = min(1., max(0., (uu-a)/(b-a)))
             if v <= 0: continue
-            Q = P[:max(2, int(len(P)*v))]*OLC; L = np.linspace(0, 1, len(Q)); k = 16
-            for i in range(len(Q)-1): kal = (1.5-1.0*L[i] if K is CATLAK and P is CATLAK[0][0] else 1.1); cv2.line(A, tuple(int(q*k) for q in Q[i]), tuple(int(q*k) for q in Q[i+1]), 1., max(1, round(2.0*kal*OLC)), cv2.LINE_AA, 4); cv2.line(E_, tuple(int((q+3*OLC)*k) for q in Q[i]), tuple(int((q+3*OLC)*k) for q in Q[i+1]), 1., max(1, round(2.6*kal*OLC)), cv2.LINE_AA, 4)
+            Q = P[:max(2, int(len(P)*v))]*OLC; L = np.linspace(0, 1, len(Q)); k = 16; kg = 1+.9*max(0., guc-.4)/.6
+            for i in range(len(Q)-1): kal = (1.5-1.0*L[i] if K is CATLAK and P is CATLAK[0][0] else 1.1); cv2.line(A, tuple(int(q*k) for q in Q[i]), tuple(int(q*k) for q in Q[i+1]), 1., max(1, round(2.0*kal*kg*OLC)), cv2.LINE_AA, 4); cv2.line(E_, tuple(int((q+3*OLC)*k) for q in Q[i]), tuple(int((q+3*OLC)*k) for q in Q[i+1]), 1., max(1, round(2.6*kal*kg*OLC)), cv2.LINE_AA, 4)
     n = gurultu(77, 40)*.5+.5; par = (.42+.35*np.clip(n+isik[0]*.6, 0, 1.4))*guc; h = cv2.GaussianBlur(A, (0, 0), 5*OLC); X, Y = izgara()
     if h.max() > 0: k = np.clip(cv2.GaussianBlur(A, (0, 0), 9*OLC)*9, 0, 1); im = cv2.remap(im, (X+k*3.0)*OLC, (Y-k*2.2)*OLC, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return im*(1-.55*E_*guc)[..., None]+(A*par*1.25+h*.55*par)[..., None]*np.array([.96, 1., 1.], f32)

@@ -31,7 +31,7 @@ def D1(t):
     with kam(a, cx, 540, z, .3): gunduz(a, t)
     with kam(b, cx, 540, z): b.koy(sehir(), 0, 0); duman(b, 2150, 300, t)
     x = kar(520, 1740, hat(t, a0+.2, h+.1)); don = yum_(t, h+.25, h+.55); x -= 620*gir(hat(t, h+.6, h+2.4)); yur = math.sin(t*9)*(not h+.1 < t < h+.6); yk = 1 if don < .5 else -1
-    with kam(f, cx, 540, z): insan(f, x, 1010-abs(math.sin(t*9))*9*(not h+.1 < t < h+.6), .98, yk*max(.15, abs(math.cos(don*math.pi))), 'camsab', 'camsab', don=.7, yurur=yur, kollar=[dict(P=[(-92, -420), (-150, -330), (-40, -400)], el_poz='tut'), dict(P=[(92, -420), (150, -320), (60, -390)], el_poz='tut')] if t > h-.3 else [dict(P=[(-92, -420), (-160, -300), (-130-26*yur, -200)], el_poz='tut'), dict(P=[(92, -420), (160, -300), (130+26*yur, -200)], el_poz='tut')], kafa_=dict(sakal=.42, kas=.8*yum_(t, h-.3, h), bak=(kar(.2, .9, yum_(t, h-.4, h-.1)) if don < .5 else -.9, .05), kirp=1. if 0 < t-a0-1.6 < .13 else 0.))
+    with kam(f, cx, 540, z), f.yer(x, 1010, 1., .028*math.sin(t*9+1.)*(not h+.1 < t < h+.6)), f.yer(-x, -1010): insan(f, x, 1010-abs(math.sin(t*9))*9*(not h+.1 < t < h+.6), .98, yk*max(.15, abs(math.cos(don*math.pi))), 'camsab', 'camsab', don=.7, yurur=yur, kollar=[dict(P=[(-92, -420), (-150, -330), (-40, -400)], el_poz='tut'), dict(P=[(92, -420), (150, -320), (60, -390)], el_poz='tut')] if t > h-.3 else [dict(P=[(-92, -420), (-160, -300), (-130-26*yur, -200)], el_poz='tut'), dict(P=[(92, -420), (160, -300), (130+26*yur, -200)], el_poz='tut')], kafa_=dict(sakal=.42, kas=.8*yum_(t, h-.3, h), bak=(kar(.2, .9, yum_(t, h-.4, h-.1)) if don < .5 else -.9, .05), kirp=1. if 0 < t-a0-1.6 < .13 else 0.))
     return dict(L=ust(f.diz(), ust(b.diz(), bulan(a.diz(), 1.), .3), .45, 12, 14, 16), isik=(.2*math.sin(t*.9), -.3), arka=.10, parlak=1.05)
 def perde(c, t, ac=0., en=560, x=960, y0=150, y1=860):
     """tül: yarı saydam, kıvrımlı; ac 0..1 iki yana açılır"""
@@ -62,7 +62,7 @@ def D2(t):
         perde(b, t); karyola(b); d = gir(hat(t, m+.25, m+.7)); d > 0 and kolu(b, [(900, 660), (826, 740), (806+5*math.sin(t*5)*(1-d), kar(760, 868, d))], (90, 74, 56), KIRMIZI, (SARI, 48, 'cicek'), ALTIN, 'uzan', .62, False, R('D9C7B0'), rot=math.pi)
     with kam(f, 960, 540, z, 1.3):
         for i, (x, tp, s) in enumerate(((150, 'halk3', 1.15), (410, 'halk1', .95), (1540, 'halk3', .98), (1780, 'halk2', 1.18))): r = (R('35608F'), YESIL, NARC, MOR)[i]; kaftan(f, x, 940, 420, en=(130, 220), r=r, desen=None, ic=AK, kusak=None); kafa(f, x, 800+6*math.sin(t*2+i), s*.95, .75*math.sin(t*3.4+i*1.3), .05*math.sin(t*2+i), 1, tp, kas=.9, bak=(.5 if x < 960 else -.5, 0), gul=-.8)
-        n = int(1+8*u); [(lambda x, r: (f.konturlu(egri([(x-10, 1010), (x+10, 1010), (x+12, 1040), (x+34, 1070), (x+30, 1110), (x-30, 1110), (x-34, 1070), (x-12, 1040)], True, .8), r, 5), f.yaldizli(kutu(x-13, 996, x+13, 1014, 4), w=4)))(620+i*88, (YESIL, MAVI, NARC, MOR, SARI)[i % 5]) for i in range(n)]
+        n = int(1+8*u); [(lambda x, r: (f.konturlu(egri([(x-10, 880), (x+10, 880), (x+12, 910), (x+34, 940), (x+30, 980), (x-30, 980), (x-34, 940), (x-12, 910)], True, .8), r, 5), f.yaldizli(kutu(x-13, 866, x+13, 884, 4), w=4)))(620+i*88, (YESIL, MAVI, NARC, MOR, SARI)[i % 5]) for i in range(n)]
     return dict(L=ust(f.diz(), ust(b.diz(), bulan(a.diz(), 1.2), .5), .5, 12, 18, 20), isik=(-.25+.3*u, -.25), parlak=1.0, goz=(960, 480, 1050, .5))
 def D4(t):
     """iyi yürekli vezir; açtığı kitap: üçe bölünmüş resim"""
@@ -196,7 +196,7 @@ def golge_vezir(c, x, y, s, r=R('0A060A')):
     with c.yer(x, y, s): q = birles(oval(0, -600, 96, 124), oval(0, -690, 128, 44), oval(-6, -730, 124, 42), oval(4, -766, 108, 38), egri([(-50, -780), (-30, -870), (30, -870), (50, -780)], True, .8), boru([(0, -800), (20, -880), (70, -930), (130, -920)], [16, 34, 30, 8]), egri([(-70, -540), (0, -360), (70, -540)], True, .9), egri([(-46, -480), (-150, -440), (-190, -200), (-260, 60), (260, 60), (190, -200), (150, -440), (46, -480)], True, .8)); c.dol(q, r)
 def E1(t):
     a0 = B['E']; u = yum_(t, a0+.5, Z['E01'][1]+.7); c, h, b = Cam(), Cam(), Cam(); c.koy(oda(), -90, -60)
-    golge_vezir(h, kar(420, 1010, u), kar(1010, 1250, u), kar(.55, 1.72, u)); hl = bulan(h.diz(), kar(3, 9, u)); hl = tuple(q*.93 for q in hl)
+    golge_vezir(h, kar(420, 1210, u), kar(1010, 1250, u), kar(.55, 1.72, u)); hl = bulan(h.diz(), kar(3, 9, u)); hl = tuple(q*.93 for q in hl)
     with b.yer(1330, 985, .72): b.konturlu(kutu(-110, -90, 110, 0, 8), R('7A4A22'), 7); [b.konturlu(kutu(s*80-16, -10, s*80+16, 70, 5), R('7A4A22'), 6) for s in (1, -1)]
     oturan(b, 1330, 945, .74, -1, .42, dict(kas=1., gul=-1., bak=(.7, kar(0, -.7, u)), kirp=1. if 0 < t-a0-1.4 < .12 else 0., ter=.6*u), .45, [dict(P=[(-92, -310), (-150, -200), (-30, -130)], el_poz='tut'), dict(P=[(92, -310), (150, -200), (30, -120)], el_poz='tut')])
     L = ust(b.diz(), ust(hl, c.diz()), .5, 10, 14, 16); return dict(L=L, isik=(-.3, -.1), parlak=.9*(1-.5*u), goz=(kar(1100, 1330, u), 640, kar(1100, 360, u), .30), arka=-.05)
