@@ -34,6 +34,7 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 ## Sürmekte olan
 | İş | Klasör | Dal | Aşama | Sıradaki adım |
 |---|---|---|---|---|
+| **Medici** | `medici/` | `video/medici` | yapımda (26 Aralık): kaynak denetimi, senaryo taslağı, pilot | kör okur ve olgu denetimi, metin kilidi, sonra ses kredisi sorulur |
 | Dorian Gray | `dorian-gray/` | main | teslim | yayın 28 Kasım; 48. saat ve **7. gün alındı** (`analiz/2026-11-30-dorian-48saat.md`): 7. günde 5,1 B gösterim, TO %2,0, 365 görüntüleme (4/10), 0:30 %56; D2, D3 tuttu, D1 tutmadı. Kapak testi kesin kazanansız bitti (A %45 / B %54, YouTube A'yı gösteriyor) → kapak elle B'ye çevrildi (5 Aralık, kullanıcı); 14. gün TO'ya bakılır. Şeridin izi yok |
 | Gılgamış | `gilgamis/` | main | teslim | yayın 2 Aralık 18:00; 48. saat 4 Aralık; **7. gün alındı (9 Aralık):** 3,2 B gösterim (3. günde gecikmiş göz atma dalgası), TO %3,2 (son 5'in en yükseği), 0:30 %65 Studio; G2, G3 tuttu, G1 eşikte; şeridin izi yok. Kapak testi eşit bitti; A kalır. Gılgamış ölçümleri kapandı |
 | Lale Çılgınlığı | `lale-cilginligi/` | main | teslim | **yayın 2 Ocak 2027 cumartesi 18:00** (11 Aralık: Studio'da 2 Ocak 18:00 zamanlı, kullanıcı "2 Ocak kalsın" dedi; önce 4 Ocak, ondan önce 31 Aralık). Ölçüm: 48. saat 4 Ocak, 7. gün 9 Ocak; hatırlatıcılar hâlâ 6 ve 11 Ocak'a kurulu, kaydırılmalı. Stanford'un 48. saati de 2 Ocak 18:00, yani Lale'nin çıkışıyla aynı an: Stanford ölçümü Lale yayına girmeden, 2 Ocak 17:30 gibi alınmalı. Bitiş ekranı video öğesi: Stanford |
