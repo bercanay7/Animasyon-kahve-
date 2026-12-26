@@ -36,4 +36,5 @@
 - Tam boy çizim 80 dakika sürdü (4 işçi, 96 parça). Teslim denetimi önce bir yerde kaldı: kapanış müziği bitiş ekranının altında fazla yüksekti; son sekiz saniye 4,5 dB kısıldı, denetim geçti.
 - Telefon kopyasının 160 kb/s sesi 5:51'de sınırı aştı (+0,5 dBTP), 256 kb/s de 4:46'da taştı. Ana ses temizdi, kusur sıkıştırmadaydı. Artık iki kopyanın sesi de 384 kb/s (`film/teslim.py`).
 - 384 kb/s'de üç anda (3:01, 4:46, 5:51) sıkıştırılmış ses ana sesten belirgin ayrılıyor. Duyulur mu, ölçülemedi; kulakla bakılacak.
-- Neon ve Carbon izletmesi bu ortamda yapılamadı, sesi teslimde kimse dinlememişti. Kullanıcının izleme yorumu buraya eklenir.
+- Neon ve Carbon izletmesi bu ortamda yapılamadı, sesi teslimde kimse dinlememişti. 
+- Kullanıcı izledi: "Güzel olmuş eline sağlık." Ayrıntı vermedi: çıtırtı, kopma ya da şaşırma anı bildirmedi. Hangi anların tuttuğunu yayından sonra izlenme eğrisi gösterecek.
