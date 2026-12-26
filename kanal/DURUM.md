@@ -11,7 +11,7 @@ Her oturumun başında `.claude/hooks/dal_durumu.sh` çalışır ve `main`'e bir
 
 **17 Aralık akşamı (kullanıcının kararı, Duete üzerinden): Odysseia 7 Ocak'tan 1 Ocak 18:00'e çekildi; düzen kalıcı olarak iki günde bir (3, 5, 7 Ocak…).** Odysseia teslimi 30 Aralık, sesli animatik kapısı 23 Aralık, 7. gün 8 Ocak. Durum: senaryo, seslendirme (38 çekim, seçim yapıldı), kapak çifti (D+ ve F+) hazır; animatik iskeleti kuruldu (74 plan, 14'ü taslak). 3 Ocak ve sonrası için hazır video yok; Çernobil tarihsiz yedekte.
 
-**26 Aralık (güncel): Şehrazat yapımda**, dal `video/sehrazat`, klasör `sehrazat/` (spoiler içerir). Metin kilitli, görüntü çiziliyor, ses kredi onayı bekliyor.
+**26 Aralık (güncel): Şehrazat yapımda**, dal `video/sehrazat`, klasör `sehrazat/` (spoiler içerir). Metin kilitli, seslendirme tamam (4.362 kredi, onaylı tavan 5.000). Açılış pilotu (1:25) kullanıcıya gönderildi; sırada dönüşümlü geçişlerin filmin kalanına taşınması var.
 
 **26 Aralık: Fareli Köyün Kavalcısı bitti**, `kavalci/` (main; kullanıcı 26 Aralık'ta izledi: "Güzel olmuş eline sağlık"). Başlık "Fareli Köyün Kavalcısı'nda Fare Yoktu", 4:42, kapak "130 ÇOCUK KAYIP" (`kavalci/kapak/kapak_A.jpg`), ikinci kapak "FARE?", Türkçe altyazı ve `yayin.md` hazır. Kurşunlu cam üslubunda, kendi motorunda (`kavalci/film/`). Kredi 2.992 (yalnız bu film için onaylıydı). Bitiş ekranı bilerek yok. Sesi kullanıcı dinledi, Neon'a dinletilmeyecek (kullanıcının kararı, 26 Aralık); oyun ilk gerçek izleyicide, kullanıcıda tuttu.
 
