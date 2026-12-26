@@ -15,7 +15,7 @@ Filmde söylenen her olgu burada. Çerçeve hikâyenin tek bir "asıl" metni yok
 | Birinci gece kılıç havadayken biter | "leva le sabre pour lui couper la tête … Scheherazade, en cet endroit, s'apercevant qu'il était jour … cessa de parler" | G | gördüm. B'de birinci gece daha geç, bıçak ve buzağı sahnesinde biter |
 | Kral önce sevilirdi | "au lieu des louanges et des bénédictions que le sultan s'était attirées jusqu'alors" | G | gördüm |
 | Karısı aldattı, öldürttü; her gece bir kız, sabah ölüm | aynen | B, G, P | gördüm |
-| Üç yıl | "he continued for the space of three years" | B | gördüm (P'de de "three years past") |
+| Üç yıl | "he continued for the space of three years" | B | gördüm; ikinci kaynak Payne 1: "he ceased not to do thus for three years". (P 3. ciltteki "three years past" kardeşi Şahzaman'ındır) |
 | Aileler kızlarıyla kaçtı, uygun kız kalmadı | "parents fled with their daughters till there remained not in the city a young person" | B | gördüm |
 | Kızların adı yok | B ve G yalnız "bir emirin / subayın / esnafın kızı" der | B, G | gördüm |
 | Kızları krala götüren ve sabah öldüren vezir | aynen | B, G, P | gördüm |
@@ -33,7 +33,7 @@ Filmde söylenen her olgu burada. Çerçeve hikâyenin tek bir "asıl" metni yok
 | Balıkçı bağlantısı, kralın sorusu | "Yet this tale is not more wondrous than the fisherman's story." Asked the King, "What is the fisherman's story?" | B | gördüm |
 | Kaçanlar geri döndü | "the folk returned to the capital and took up their abode therein" | P | gördüm |
 | En eski uzun kopya yarım | Galland nüshası, 282 gece, Kamerüzzaman masalının ortasında kesilir. Yaş tartışmalı (Mahdi: 13.–14. yy; Grotzfeld: 1450 sonrası). Daha eski ama 16 satırlık bir parça var (9. yy) | W | ikincil; "elimizdeki en eski **uzun** kopya" |
-| Kayseri: yanlış adla kayıtlı, yanlış etiketli kutu, karışık yapraklar | "Abhandlung über die Tücke der Weiber", "falsch beschrifteter Schuber", "total chaotische Abfolge" | K tanıtımı (üç ayrı metin) | ikincil, üç kaynak uyuşuyor |
+| Kayseri: yanlış adla kayıtlı, yanlış etiketli kutu, karışık yapraklar | "Abhandlung über die Tücke der Weiber", "falsch beschrifteter Schuber", "total chaotische Abfolge" | K tanıtımı (üç ayrı metin) | ikincil; tanıtımların hepsi sonunda Ott'a dayanıyor. Sonun Kayseri'de olduğunu ayrıca Marzolph (*JAIS* 24.1, 2024, s. 36) ve Forcella'nın doktora tezi (Sapienza) yazıyor |
 | Şehrazat krala kendi hikâyesini ad vermeden anlatır; kral kendini tanır | "it resembleth the story of a king whom I knew" … "By Allah, this story is my story and this case is my case" | P | gördüm (Breslau). W bu sonun Kayseri ailesinde de olduğunu söylüyor; K tanıtımı "krala ayna tuttu, kral kendi hayatıyla karşılaştırdı" diyor |
 | Kral pişman oldu; yedi gün yedi gece; halkla barışma | "seven days with their nights … a means of reconciliation between him and them" | P | gördüm |
 | "Üç yıl aşağı yukarı bin gece eder" | güneş yılıyla 1.095, ay yılıyla 1.063 | hesap | "aşağı yukarı" |
@@ -43,3 +43,9 @@ Filmde söylenen her olgu burada. Çerçeve hikâyenin tek bir "asıl" metni yok
 **Alaaddin ve Ali Baba:** eski Arapça nüshalarda yok; Hanna Diyab anlattı, Galland 1709'dan sonra ekledi (W). Film "bilirsin" diye anar, "eski nüshada vardı" demez; açıklamaya not düşülür.
 
 **Filme girmeyenler:** ihanet sahnesindeki ırkçı ayrıntı; yatak odası ayrıntıları; Şehrazat'ın bu sürede doğurduğu çocuklar; kralın kardeşi Şahzaman'ın aynı şeyi yapması (P: üç yıl o da öldürmüş). Son ikisi açıklamada anılabilir.
+
+## Olgu denetimi (26 Aralık, bağımsız göz)
+Engel yok. İşlenen düzeltmeler: kral yalnız vezirin **büyük kızını** ayrı tutmuştu (D02); "bin kitap topladığı söylenirdi" (D05); tembihte "gece yarısı" yok (D06); vezir "saraya" gelir (F01); "hiçbir kız ölmedi" (F02); yedi günlük sofra barışmak **içindi**, barışıldığı yazmıyor (J02); küp bakır (K02); "o kızların adı okuduğum hiçbir kitapta yok" (C03); "hep en güzel yerinde" abartıydı (H01).
+- **Yazma numarası açıklamaya yazılmaz:** bir kaynak "Edebiyat 38", bir tez "Raşid Efendi 674" diyor.
+- **Açıklamaya zorunlu üç not:** (1) film farklı nüshaları birleştiriyor: ilk gece Galland'dan, kefen ve uykusuzluk Burton'dan, kralın son sözleri aynı sonun Breslau baskısındaki biçiminden; (2) Alaaddin ile Ali Baba'yı kitaba Galland sonradan ekledi; (3) "her kız için bir gece" bizim yorumumuz.
+- **Denetlenemeyen:** Ott'un kitabı, Grotzfeld 1985, Thomann 2020 ve yazmanın kendisi okunmadı. Kralın sözlerinin Kayseri nüshasında aynen geçip geçmediği bilinmiyor.
