@@ -1,5 +1,5 @@
 """E: ilk gece, elin gölgesi. F: kapıdaki baba."""
-from sahne import *; from donus import *; import s_ab, s_cd
+from sahne import *; from donus import *; from isik import _xx; import s_ab, s_cd
 E1, E2, E3, E4, E5, E6, E7, E8, ES = [Z[f'E0{i}'][0] for i in range(1, 9)]+[AN['Eson']]; EV = AN['evet']; GO = sz('E01', 'Gece'); KA5 = sz('E05', 'kaldırdı'); SA5 = sz('E05', 'sabah'); GERI = sz('E08', 'sonra'); FARK = Z['A01'][0]-E4; DS0 = B['E']
 def _kapak(t):
     """uykusuz göz: ağır ağır iner, sonuna varmadan açılır"""

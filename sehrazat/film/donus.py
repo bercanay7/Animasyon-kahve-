@@ -47,3 +47,20 @@ def perdele(im, isik_):
     return (255-(255-im.astype(f32))*(1-np.clip(isik_[..., ::-1], 0, 1))).astype(np.uint8)
 def poli(P, yum=1.): m = np.zeros((PH, PW), np.uint8); cv2.fillPoly(m, [np.round(np.asarray(P)*OLC*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(f32)/255; return (cv2.GaussianBlur(m, (0, 0), yum*OLC) if yum*OLC > .3 else m)[..., None]
 __all__ = [n for n in dir() if not n.startswith('__')]
+def tkontur(al4, n=170): return kontur(np.repeat(al4[0][..., 3:4], 3, -1), n, esik=90)
+def tmorf(A, PA, B, PB, u, k=.25):
+    """boyanmış figür (Tuval.al(): renk, ışık) başka bir figüre dönüşür -> (renk, ışık, çizgi)"""
+    PB = hizala(PA, PB); M = akis(PA, PB, u, k); h, w = A[0].shape[:2]; x0, y0 = np.maximum(0, np.floor(M.min(0))-3).astype(int); x1, y1 = np.minimum((w, h), np.ceil(M.max(0))+4).astype(int); O = [np.zeros_like(A[0]), np.zeros_like(A[1])]
+    if x1-x0 < 4 or y1-y0 < 4: return (*O, M)
+    m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(M*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m[y0:y1, x0:x1, None].astype(f32)/255; c = ss((u-.15)/.7); MA, MB = _bukum(M, PA, x0, y0, x1-x0, y1-y0), _bukum(M, PB, x0, y0, x1-x0, y1-y0)
+    for o, a, b in zip(O, A, B):
+        q = cv2.remap(a, *MA, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32)*(1-c)+cv2.remap(b, *MB, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(f32)*c; o[y0:y1, x0:x1] = np.clip(q*255/np.maximum(q[..., 3:4], 60)*m, 0, 255)
+    return O[0], O[1], M
+def ekran_savrul(M, u, t, n=300, yay_=70., r=2.4, renk=(1., .78, .42)):
+    """tmorf çizgisinden uçuşan benekler (ekran)"""
+    g = math.sin(math.pi*min(1., max(0., u)))
+    if g < .02: return None
+    s = _s[:n]; P = M/OLC; c = P.mean(0); p = P[(s[:, 0]*len(P)).astype(int)]; d = p-c; d = d/(np.hypot(*d.T)[:, None]+1e-6); a = s[:, 1]*6.283+t*2.4; p = p+d*(s[:, 2]**1.6*yay_*g)[:, None]+np.stack([np.cos(a), np.sin(a)], -1)*(8+20*s[:, 3:])*g; s_, cn = _yuzey()
+    for (x, y), q in zip(p, s): cn.drawCircle(float(x), float(y), float(r*(.6+.8*q[3])), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*renk, float(g*(.35+.65*q[1])))))
+    I = s_.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(f32)/255; return I*2.2+yay_buyuk(I, 12)*1.4
+__all__ = [n for n in dir() if not n.startswith('__')]

@@ -101,9 +101,9 @@ def kutu(p, u, v, s=1., ac_=0., al=1.):
         else: p.dol(cok([(-106, Y), (106, Y), (130, Y+28), (-80, Y+28)]), ((-100, 0), (120, 0), TURK, R('6cc0b4')))
         p.dol(cok([(104, Y), (128, Y+27), (128, -34), (104, -60)]), K); p.dol(cok([(-104, Y), (104, Y), (104, -60), (-104, -60)]), ((-100, 0), (100, 0), LACI, TURK)); p.dol(cok([(-106, Y), (106, Y), (106, Y-13), (-106, Y-13)]), R('17506a')); [p.dol(cok([(a-7, Y+1), (a+7, Y+1), (a+7, Y-24), (a-7, Y-24)]), SARI) for a in (-70, 70)]
         p.dol(cok([(-48, 28), (47, 30), (46, -26), (-47, -27)]), AK); [p.cz([(-36, 16-i*14), (0, 17-i*14), (34-i*9, 16-i*14)], 3.4, R('5a2412'), .7, .7) for i in range(3)]; p.cz([(-52, 32), (0, -2), (54, -32)], 5, MERC, .7, .4, al=.85)
-def hayvan(p, x, y, s, tur, t, al=1., ay=1):
+def hayvan(p, x, y, s, tur, t, al=1., ay=1, rk=None):
     """küçük, yürüyen dört ayaklı: 0 ceylan, 1 köpek, 2 katır"""
-    r = (AMB, KOY, NARC)[tur]; f = math.sin(t*6); b = (0, -3, 4)[tur]
+    r = rk or (AMB, KOY, NARC)[tur]; f = math.sin(t*6); b = (0, -3, 4)[tur]
     with p.yer(x, y, s, 0, ay), p.kat(al):
         for a, z in ((-13, f), (-9, -f), (11, -f), (15, f)): p.dol(uzuv([(a, 16), (a+z*2, 8), (a+z*5, 0)], [5.4, 4, 2.6], 8), r)
         p.dol(egri([(-19, 20), (-14, 27), (10, 26), (20, 25), (18, 14), (-14, 14)], True), r); p.dol(uzuv([(15, 22), (22, 32+b), (25, 38+b)], [9, 7, 6], 8), r); p.dol(uzuv([(24, 39+b), (34, 35+b)], [9, 5], 8), r)
