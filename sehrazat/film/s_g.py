@@ -81,7 +81,7 @@ def G(t):
         with p.yer(fx, fy, 1.7, kar(.9, -1.0, ba)): balik(p, 0, 0, 1., t, min(1, ba*8, (1-ba)*7))
         for a, b in ((ba, 108), (ba-.80, 238)): a > 0 and [p.dol(elips(b+q*math.cos(i*.9), 146+q*.35*math.sin(i*.9)+18*a, 3.6), AK, max(0., 1-a*(1 if b < 200 else 5))*.9) for i in range(7) for q in (16+90*a*(1 if b < 200 else 4),)]
     if doc: res = dusur(k, p if Lv is None else Lv)
-    if doc and G6+.4 < t < G6+2.6: res = un(res, ss((t-OLD-.2)/1.7))        # masal biter: geride kalan ağaç un gibi dağılır
+    if doc and OLD+.1 < t < G6+2.6: res = un(res, ss((t-OLD-.2)/1.7))        # masal biter: geride kalan ağaç un gibi dağılır
     if top is not None: res = res*ss(((t-G1+.7)/2.2-.6)/.4)
     # cinin iki elinden akan kızıl ışık: duvar, zemin, bizim iki elimiz
     par = ss((t-OLD-.55)/.7)*(1-.85*ss((t-VZG+.2)/1.3))*(1-ss((t-G6)/.8)); ak = (t-OLD+.35)/1.35

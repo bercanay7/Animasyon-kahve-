@@ -28,7 +28,7 @@ def _goc(t):
 BUL, OLR, BGN, EVE, DON = sz('D01', 'bulmak'), sz('D01', 'öldürtmek'), sz('D01', 'bulamadı'), sz('D01', 'eve'), sz('D01', 'döndü')
 IKI, DIS, BEN, KAR_, YNN = sz('D02', 'iki'), sz('D02', 'bu'), sz('D03', 'beni'), sz('D06', 'kız'), sz('D06', 'götürdü')
 FS0 = YNN-.35; FS1 = FS0+1.15
-KD = [(D1-1., dict(pitch=9.5, dz=-40, f=1.02, yaw=0)), (D1+1.4, dict(yaw=-3.5, f=1.08)), (OLR+.9, dict(yaw=2.5, f=1.10)), (BGN, dict(yaw=5, f=1.22)), (EVE-.1, dict(yaw=4.5, f=1.24)), (DON+.3, dict(yaw=-2, f=1.0)), (IKI+.7, dict(yaw=-4, f=1.05)), (DIS+.9, dict(yaw=-7, f=1.24)), (D3-.1, dict(yaw=-7, f=1.30)), (BEN+1.1, dict(yaw=0, f=1.08)), (YAL+.2, dict(yaw=1.5, f=1.16)), (KIZ+.35, dict(yaw=3, pitch=12.5, f=.98)), (KOR+.5, dict(yaw=4, pitch=11, f=1.04)), (YAO-.1, dict(yaw=5, f=1.12)), (D5-.9, dict(yaw=7.5, pitch=11, f=1.44)), (D5+.8, dict(yaw=5, pitch=11.5, f=1.0)), (ACI+.5, dict(f=1.06)), (PLN, dict(pitch=12, yaw=10, f=1.62)), (D6-.1, dict(f=1.70)), (D6+1.2, dict(pitch=9.5, f=1.06, yaw=-1)), (FS1, dict(pitch=11.2, f=1.12, yaw=0)), (DS-1.3, dict(f=1.22)), (DS, dict(f=1.30))]
+KD = [(D1-1., dict(pitch=9.5, dz=-40, f=1.02, yaw=0)), (D1+1.4, dict(yaw=-3.5, f=1.08)), (OLR+.9, dict(yaw=2.5, f=1.10)), (BGN, dict(yaw=5, f=1.22)), (EVE-.1, dict(yaw=4.5, f=1.24)), (DON+.3, dict(yaw=-2, f=1.0)), (IKI+.7, dict(yaw=-4, f=1.05)), (DIS+.9, dict(yaw=-3, f=1.05)), (D3-.1, dict(yaw=-3, f=1.10)), (BEN+1.1, dict(yaw=0, f=1.08)), (YAL+.2, dict(yaw=1.5, f=1.16)), (KIZ+.35, dict(yaw=4, pitch=18.2, f=.84)), (KOR+.5, dict(yaw=4, pitch=11, f=1.04)), (YAO-.1, dict(yaw=5, f=1.12)), (D5-.9, dict(yaw=7.5, pitch=11, f=1.44)), (D5+.8, dict(yaw=5, pitch=11.5, f=1.0)), (ACI+.5, dict(f=1.06)), (PLN, dict(pitch=12, yaw=10, f=1.62)), (D6-.1, dict(f=1.70)), (D6+1.2, dict(pitch=9.5, f=1.06, yaw=-1)), (FS1, dict(pitch=11.2, f=1.12, yaw=0)), (DS-1.3, dict(f=1.22)), (DS, dict(f=1.30))]
 def _kam_d(t): return kam(t, KD, .8)
 PEN_D = .918, 60+150*.918                                              # vezirin penceresi odanın duvarında: cm/birim, taban
 def _son_durak():
@@ -121,6 +121,8 @@ def _tas(bk, yer, gun):
             while X < 420:
                 g = r.uniform(70, 130); so = 1-ss((math.hypot(X+g/2, (-300+j*55)*1.1)-130)/280); so > .02 and c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(X+2, -330+j*55+2, X+g-2, -330+j*55+53), 6, 6), skia.Paint(AntiAlias=True, Color=F(.92+r.uniform(-.16, .20), so*.8))); X += g
         for q, k in ((egri([(-132, -160), (-132, 46), (-122, 108), (-82, 166), (0, 226), (82, 166), (122, 108), (132, 46), (132, -160)], True, .35), 1.25), (egri([(-112, -160), (-112, 42), (-105, 97), (-70, 149), (0, 202), (70, 149), (105, 97), (112, 42), (112, -160)], True, .35), .55), (egri([(-150, -186), (150, -186), (150, -150), (-150, -150)], True, .05), 1.45), (egri([(-140, -204), (140, -204), (140, -186), (-140, -186)], True, .05), .5)): P(q, F(k))
+        if yer is SARAY:                                                  # cumbanın altındaki taş destek
+            for q_, k in ((egri([(-122, -200), (122, -200), (104, -300), (66, -372), (0, -398), (-66, -372), (-104, -300)], True, .55), .92), (egri([(-92, -216), (92, -216), (76, -292), (46, -342), (0, -360), (-46, -342), (-76, -292)], True, .55), 1.12)): P(q_, F(k))
         c.restore()
     return f
 def _yolcu(t):
@@ -152,7 +154,7 @@ def _vez_golge(p, t): pass
 _ESB = np.argsort(s_ab._kam_b(W0).pr(BOS)[:N_K, 0])[np.argsort(np.argsort(PK[:, 0]))]
 _IC = [(-690, 520), (-700, 60), (-690, -190), (-560, -400), (-300, -540), (0, -640), (300, -540), (560, -400), (690, -190), (700, 60), (690, 520)]
 def C(t):
-    im, zl = _sehir_kare(t); T = Tuval(); c = math.exp(.8*zl); c < 2.4 and cerceve(T, c, isik=.9); eller(T, t, 'diz', y=-34+330*ss((zl-.10)/.9)+330*(1-ss((t-W1+.35)/.9)), isik=.62); im = bitir(uzerine(im, T, .62, t=t), t)
+    im, zl = _sehir_kare(t); T = Tuval(); c = math.exp(.8*zl); c < 2.4 and cerceve(T, c, isik=.9); eller(T, t, 'diz', y=-34+330*ss((zl-.10)/.9)+330*(1-ss((t-W1+.35)/.9)), isik=.62); yum = ss((zl-1.1)/.7)*(1-ss((t-SAO-.25)/.5)) if t < C3 else 0.; yum > .01 and eller(T, t, y=kar(420, 6, yum)-26*ss((t-ALD-.1)/.35)+2.5*math.sin(t*37)*ss((t-ALD)/.4), x=0, nesne=False, isik=.72); im = bitir(uzerine(im, T, .62, t=t), t)
     if t >= W1: return im
     u = (t-W0)/(W1-W0); a = s_ab.B_(t, 330*ss(u/.5)); P0 = s_ab.kadin_cizgi(t); q = egri(_IC); P1 = np.vstack([ornek(q, 180), np.stack([np.linspace(690, -690, 40), np.full(40, 700)], -1)]); P1 = yonlu(donus_esit(P1+(960, 540), len(P0))); P1 = hizala(P0, P1); w = ss((u-.12)/.80)**1.25; M = P0*(1-w)+P1*w; ic = ss((u-.06)/.34); dis = ss((u-.62)/.38); m = poli(M, 1.4); f = lambda x: x.astype(f32)
     r = (f(a)*(1-dis)+f(im)*dis)*(1-m)+(f(a)*(1-ic)+f(im)*ic)*m; g = ss(u/.12)*(1-ss((u-.72)/.28)); return perdele(np.clip(r, 0, 255).astype(np.uint8), ekran_cizgi(M, kar(4, 26, w), (1., .74, .34), g))
@@ -178,7 +180,7 @@ def raf(p, t, al, acil):
                 X, W_, Y = x+w/2, 24*g, y+h*.30+7*g; q = egri([(X, Y-14), (X-W_*.5, Y-9), (X-W_, Y-11), (X-W_, Y+18), (X-W_*.5, Y+21), (X, Y+15), (X+W_*.5, Y+21), (X+W_, Y+18), (X+W_, Y-11), (X+W_*.5, Y-9)], True, .3); p.dol(q, ((X-W_, Y), (X+W_, Y), SARI, AK), g*(.86+.1*math.sin(t*4+i))); p.cz([(X, Y-13), (X, Y+14)], 2, KOY, al=g); [p.cz([(X+d*W_*.25, Y+10-j*7), (X+d*W_*.82, Y+11-j*7)], 1.6, R('5a2412'), .8, .8, al=g*.8) for d in (-1, 1) for j in range(3)]
 def _sac(t, n=N_ISIK):
     """raflardan kızın saçına süzülen, saçında kalan benekler: masal düzleminde yer ve güç"""
-    g = _h[:n]; a = ACI+.3+g[:, 0]*3.0; w = np.clip((t-a)/1.5, 0, 1); w = w*w*(3-2*w); i = (g[:, 1]*(len(_KIT)//3)).astype(int)*3; K = np.array([(x+9, y+30) for x, y, *_ in _KIT])[i]; th = g[:, 2]*6.283; rr = np.sqrt(g[:, 3]); sx, sy = GX+BOY*(-12+np.cos(th)*rr*15-rr*np.maximum(0, -np.sin(th))*8), Y0+BOY*(118+np.sin(th)*rr*32); S = np.stack([sx, sy], -1); P = K+(S-K)*w[:, None]; P[:, 1] += np.sin(np.pi*w)*40; return P, np.where(t > a, 1.1*np.sin(np.pi*np.clip((t-a)/1.5, 0, 1))+.10*w*(.6+.8*np.sin(t*3+g[:, 1]*40)**2), 0.)
+    g = _h[:n]; a = ACI+.3+g[:, 0]*3.0; w = np.clip((t-a)/1.5, 0, 1); w = w*w*(3-2*w); i = (g[:, 1]*(len(_KIT)//3)).astype(int)*3; K = np.array([(x+9, y+30) for x, y, *_ in _KIT])[i]; th = g[:, 2]*6.283; rr = np.sqrt(g[:, 3]); sx, sy = GX+BOY*(-12+np.cos(th)*rr*15-rr*np.maximum(0, -np.sin(th))*8), Y0+BOY*(118+np.sin(th)*rr*32); S = np.stack([sx, sy], -1); P = K+(S-K)*w[:, None]; P[:, 1] += np.sin(np.pi*w)*40; return P, np.where(t > a, 1.1*np.sin(np.pi*np.clip((t-a)/1.5, 0, 1))*(1-np.clip((w-.62)/.34, 0, 1)**2)+.13*(np.arange(n) % 14 == 0)*w*(.3+.9*np.sin(t*2.2+g[:, 1]*40)**4), 0.)
 def profil(p, x, ay, r, sac, ort, kaf, t, soz=0., s=1., al=1.):
     """koca profil yüz; ay=1 sağa bakar. Örtünün önü, yüz ve uzanan el ortadaki fenerin kenarıdır"""
     d = 3.*soz; KS = R('7a3418')
@@ -258,7 +260,7 @@ def _kapi(p, ge, s=1.75, ic=None, al=1., isik_=1., kiz_=None):
 def _kapi_kare(s): return cok([(KPX-90*s, Y0-10), (KPX+90*s, Y0-10), (KPX+90*s, Y0+200*s), (KPX-90*s, Y0+200*s)])
 def _dev(p, t):
     """kızan baba: kareye sığmaz, eliyle eve dön der"""
-    adam(p, VX-34, Y0-70, BOY*2.15, -1, t, 0, .05, kol1=[(16, 120), (50, 114), (80, 88+2*math.sin(t*9))], kol2=[(-16, 118), (-46, 96), (-24, 78)], bas_eg=.10, goz=1., kork=-.4, agiz=.85, **VZ)
+    adam(p, VX-34, Y0-70, BOY*1.95, -1, t, 0, .05, kol1=[(16, 120), (50, 114), (80, 88+2*math.sin(t*9))], kol2=[(-16, 118), (-46, 96), (-24, 78)], bas_eg=.10, goz=1., kork=-.4, agiz=.85, **VZ)
 def _sab(ad, f, **k):
     if ad not in _VM: a = levha(f); _VM[ad] = (a, kontur(a, **k))
     return _VM[ad]
@@ -303,7 +305,7 @@ def D(t):
         if t < kap0+.02:
             K1 = [(16, 118), (26, 92), (30-5*math.sin(t*4.2)*yu, 66)]; K1 = kr(K1, [(16, 118), (36, 102), (54, 104)], ss((t-BGN+.1)/.4)*(1-ss((t-EVE+.1)/.5))); K1 = kr(K1, [(16, 118), (34, 100), (46, 104)], ad); K1 = kr(K1, [(16, 118), (36, 104), (46, 126)], kc); K1 = kr(K1, [(16, 120), (50, 114), (80, 88+2*math.sin(t*9))], de)
             K2 = kr([(-16, 118), (-31, 92), (-22, 70)], [(-16, 118), (-38, 98), (-50, 86)], (1-ss((t-OLR-1.)/.6))*ss((t-VD1)/.4)); K2 = kr(K2, [(-14, 118), (20, 98), (42, 118)], kc); K2 = kr(K2, [(-16, 118), (-46, 96), (-24, 78)], de)
-            adam(p, kar(_vx(t), VX-34, ss((t-D4+.3)/.5)), Y0-70*de-10*kc, BOY*kar(kar(1., .74, kc), 2.15, de), don, t, yu, .02+.14*kc+.03*de, kol1=K1, kol2=K2, bas_eg=kar(-.22, -.02, ss((t-D2)/1.))-.12*ss((t-BGN)/.4)*(1-ss((t-D2)/.6))+.12*de, goz=kar(.55, 1., ss((t-IKI)/.8)), kork=(.5*ad+.3*kc)*(1-de)-.4*de, agiz=.5*kc+.85*de, **VZ)
+            adam(p, kar(_vx(t), VX-34, ss((t-D4+.3)/.5)), Y0-70*de-10*kc, BOY*kar(kar(1., .74, kc), 1.95, de), don, t, yu, .02+.14*kc+.03*de, kol1=K1, kol2=K2, bas_eg=kar(-.22, -.02, ss((t-D2)/1.))-.12*ss((t-BGN)/.4)*(1-ss((t-D2)/.6))+.12*de, goz=kar(.55, 1., ss((t-IKI)/.8)), kork=(.5*ad+.3*kc)*(1-de)-.4*de, agiz=.5*kc+.85*de, **VZ)
     # Şehrazat: pencereden kitaplığa kadar tek figür
     adm = ss((t-BEN+.2)/1.8); yr = ss((t-D4-.1)/(VAZ-D4)); ic_ = ss((t-VAZ+.1)/2.1); xs = kar(SX0, -52, adm)+22*yr+(GX-22+52-22)*ic_; xs = kar(xs, 96, ss((t-D6-.1)/1.4)); yu = 1. if .02 < adm < .98 or D4 < t < VAZ+1.9 else 0.; ok = ss((t-D5+.2)/.8)*(1-ss((t-D6-.4)/.7)); A1 = kr(_KOLS[0], [(11, 105), (24, 92), (22, 108)], ok); A2 = kr(_KOLS[1], [(-11, 104), (-24, 88), (16, 98)], ok); A2 = kr(A2, [(-11, 104), (-30, 94), (-48, 90)], ss((t-D6-1.)/.6))
     sk = lambda q: kiz(q, xs, Y0+4, BOY, 1, t, yu, rk=SEHK, kol1=A1, kol2=A2)

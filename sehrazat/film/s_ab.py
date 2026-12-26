@@ -57,7 +57,7 @@ def A(t):
         a, S_ = ilk_levha(min(t, S1+1.5), t < S1+.12); u = (t+1.0)/(A0+1.2); res = dusur(k, a)*ss((u-.62)/.5); res = un(res, g); ben = topla(k, 'A2', ilk_masal(t), u, t, 1.2) if t < BIR else None
         for M, w in S_: ben = topla_isik(ben, savrul(k, M, a.shape[1]/800., w, t, 300))
     if t > S1+.5: a = ss((t-S1-1.7)/1.5); xy = kadin(T, k, t, gul=0., bak=(.3*(1-a), .35*(1-a)), kirp=max(kirpma(t), max(0., 1-abs(t-INIS-.05)/.13))); a < .98 and el(T, xy[0]+(330-30*a)*xy[2], xy[1]+(20+620*a)*xy[2], 1.25*xy[2], rot=.42+.4*a, poz='yassi', yen=SEH_R['kaf'], isik=1.1)
-    if t < S1+1.4: eller(T, t, 'diz', y=22+120*ss((t-ATI-.1)/.7)*(1-.6*ss((t-KOC-.2)/1.))+300*ss((t-S1-.2)/1.), isik=kar(1.0, 1.25, ss((t-CIN)/1.5)))
+    if t < S1+1.4: eller(T, t, 'diz', y=22+150*ss((t-ATI-.1)/.7)*(1-.12*ss((t-KOC-.2)/1.))+300*ss((t-S1-.2)/1.), isik=kar(1.0, 1.25, ss((t-CIN)/1.5)))
     if S1+.05 < t < INIS: ust = topla_isik(ust, dusen(T, t))
     if t > INIS-.75 and t >= S1+1.4:
         v = (t-INIS)/.5; ic = ss((t-OLC_+.05)/.22); y = 30+300*(1-ss((t-INIS+.75)/.75))**2+(16*math.sin(v*math.pi)*math.exp(-v*2.2) if v > 0 else 0.); eller(T, t, y=y, isik=1.15, nesne=t > INIS-.02, cik=34*ic, it=30*ic, bas=ic)
@@ -79,9 +79,9 @@ def _kup(p, x, y, s, al, r=(TUR, SARI), ac_=0.):
         g = egri([(-20, 0), (-44, 34), (-46, 70), (-26, 100), (-17, 112), (17, 112), (26, 100), (46, 70), (44, 34), (20, 0)], True); p.dol(g, ((-40, 40), (44, 60), *r)); p.cz([(-40, 70), (0, 62), (42, 70)], 3); p.cz([(-38, 36), (0, 28), (40, 36)], 3); [p.dol(egri([(a, 58), (a+8, 48), (a, 38), (a-8, 48)], True, .3), KOY, .85) for a in (-26, 0, 26)]
         p.dol(egri([(-23, 112), (-20, 122), (20, 122), (23, 112)], True, .3), SARI)
         if ac_ < 1: p.dol(egri([(-16, 122), (-12, 134), (12, 134), (16, 122)], True, .4), MERC, 1-ac_)
-def _hali(p, x, y, s, al, t):
+def _hali(p, x, y, s, al, t, dal=1.):
     with p.yer(x, y, s), p.kat(al):
-        d = lambda a: 9*math.sin(a*.05+t*3.2); U = [(a, 26+d(a)) for a in range(-110, 111, 22)]; A_ = [(a*1.08-16, -22+d(a+30)) for a in range(110, -111, -22)]; g = egri(U+A_, True, .3); p.dol(g, ((-110, 0), (110, 0), NARC, MERC)); p.cz([(a*.94-4, 16+d(a)) for a in range(-110, 111, 22)], 4, SARI, .9, .9); p.cz([(a*1.0-13, -12+d(a+30)) for a in range(-110, 111, 22)], 4, SARI, .9, .9); [p.dol(egri([(a-8, 12+d(a)), (a+6, 2+d(a)), (a-10, -9+d(a)), (a-24, 1+d(a))], True, .3), (TURK, SARI)[i % 2]) for i, a in enumerate(range(-84, 105, 30))]
+        d = lambda a: 9*dal*math.sin(a*.05+t*3.2); U = [(a, 26+d(a)) for a in range(-110, 111, 22)]; A_ = [(a*1.08-16, -22+d(a+30)) for a in range(110, -111, -22)]; g = egri(U+A_, True, .3); p.dol(g, ((-110, 0), (110, 0), NARC, MERC)); p.cz([(a*.94-4, 16+d(a)) for a in range(-110, 111, 22)], 4, SARI, .9, .9); p.cz([(a*1.0-13, -12+d(a+30)) for a in range(-110, 111, 22)], 4, SARI, .9, .9); [p.dol(egri([(a-8, 12+d(a)), (a+6, 2+d(a)), (a-10, -9+d(a)), (a-24, 1+d(a))], True, .3), (TURK, SARI)[i % 2]) for i, a in enumerate(range(-84, 105, 30))]
         for a in range(-108, 111, 18): p.cz([(a*1.08-16, -23+d(a+30)), (a*1.08-18, -34+d(a+26))], 3, SARI)
 BA, BL, BK, BM = B['B'], sz('B01', "Alaaddin'i"), sz('B01', 'Ali'), sz('B01', 'Binbir')
 O2 = sz('B02', 'öldürecek'); N1, N2, N3 = BL-.42, BK-.30, BM-.30; NS = .78; HL = Z['B02'][0]-.62; HS = 1.75; B3 = Z['B03'][0]; HAY = 236.
@@ -115,7 +115,7 @@ def duvar_b(t):
     x, y = _hx(t); return levha(lambda p: _hali(p, x, HAY+y, 1.25, 1., t)), S_
 def seril(k, t):
     """halı duvardan kayar, kadının arkasından yere iner, odaya serilir -> yüzey ışığı"""
-    u = (t-HL)/HS; x, y = _hx(HL); im = levha(lambda p: _hali(p, 0, HAY, 1.25, 1., t)); q = im.shape[1]/800.; on, ar = ss(u*1.35), ss(u*1.35-.35); s1 = kar(-(HAY+y-56), 522, on); s0 = kar(-(HAY+y+58), 38, ar); yr = kar(152, 304, ss(u*1.2)); cx = x*(1-ss(u*1.6))
+    u = (t-HL)/HS; x, y = _hx(HL); im = levha(lambda p: _hali(p, 0, HAY, 1.25, 1., t, 1-.85*ss(u*2.4))); q = im.shape[1]/800.; on, ar = ss(u*1.35), ss(u*1.35-.35); s1 = kar(-(HAY+y-56), 522, on); s0 = kar(-(HAY+y+58), 38, ar); yr = kar(152, 304, ss(u*1.2)); cx = x*(1-ss(u*1.6))
     P = oda(k)[3]; yer_ = P[..., 1] < .5; ark = P[..., 2] > Z1-.05; s = np.where(yer_, Z1-P[..., 2], -P[..., 1]); ok = (yer_ | ark); a = (P[..., 0]-cx)/yr*152; b = HAY+58-(s-s0)/(s1-s0)*114; mx = np.where(ok, (a+400)*q, -99).astype(f32); my = np.where(ok, (640-b)*q, -99).astype(f32); L = LIN[cv2.remap(im, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0)]
     return cv2.GaussianBlur(L, (0, 0), 1.2*OLC)*(1+3.2*yer_[..., None]*(1-.5*u))*(1-ss((u-.80)/.34))
 def _kam_b(t): return kam(t, [(TI, dict(pitch=18.5, f=1.17, dz=0, yaw=0)), (TI+.9, dict(pitch=14.2)), (Z['B01'][0]-1.1, dict(f=1.21)), (Z['B01'][0]+.35, dict(pitch=2., f=.98, dz=-14)), (HL-.1, dict(pitch=1.6, f=1.0)), (HL+1.1, dict(pitch=-4.5, f=1.04, dz=0)), (HL+2.3, dict(pitch=-11.5, f=1.08)), (O2-.3, dict(pitch=-11.8, f=1.12)), (O2+.9, dict(pitch=-9.5, f=1.20, dz=6)), (B3+.2, dict(pitch=-8.5)), (B3+1.6, dict(pitch=-3.5, f=1.26, dz=16)), (Z['B03'][1], dict(f=1.42, dz=22)), (Z['B03'][1]+1.6, dict(f=1.60, dz=30))], .8)
@@ -132,7 +132,7 @@ def B_(t, el_y=0., sade=False):
     ic = ss((t-O2-.45)/.35)*(1-ss((t-O2-2.3)/.4))
     if ic > 0: T.isik(uzuv([(x-40*s, y+2*s), (x+4*s, y-14*s), (x+44*s, y-34*s)], [3*s, 15*s, 4*s]), 1., .9, .75*ic, 5, .22)               # çekilen çeliğin ışığı boynuna vurur
     yk = ss((t-sz('B02', 'adam')+.3)/1.1)*(1-ss((t-B3-.5)/1.2)); eller(T, t, y=26-150*yk+el_y+230*(1-ss((t-Z['B01'][0]+1.)/1.)), bas=ic, cik=(36+90*ss((t-O2-.45)/.7)*yk)*ic, it=(30+70*ss((t-O2-.45)/.7)*yk)*ic, isik=1.1)
-    im = kare_(k, T, t, res, ben, .95*L, gece=kar(.05, 1, L)); return _yarik(im, t) if t < TI+.02 else im
+    im = kare_(k, T, t, res, ben, .95*L, gece=kar(.004, 1, L)); return _yarik(im, t) if t < TI+.02 else im
 def kadin_cizgi(t, n=220):
     """kadının dış çizgisi (ekran birimi)"""
     T = Tuval(); _kadin_b(T, _kam_b(t), t, 0.); m = (T.al()[0][..., 3] > 120).astype(np.uint8); C, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); return yonlu(_esit(max(C, key=cv2.contourArea)[:, 0].astype(float)/OLC, n))

@@ -2,10 +2,11 @@
 from sahne import *; from donus import *; from isik import _xx; import s_ab, s_cd
 E1, E2, E3, E4, E5, E6, E7, E8, ES = [Z[f'E0{i}'][0] for i in range(1, 9)]+[AN['Eson']]; EV = AN['evet']; GO = sz('E01', 'Gece'); KA5 = sz('E05', 'kaldırdı'); SA5 = sz('E05', 'sabah'); GERI = sz('E08', 'sonra'); FARK = Z['A01'][0]-E4; DS0 = B['E']
 def _kapak(t):
-    """uykusuz göz: ağır ağır iner, sonuna varmadan açılır"""
+    """uykusuz göz: ağır ağır iner, yarıda birden açılır; hiç kapanmaz"""
     u = 0.
-    for a, d, m in ((GO+.5, 2.1, .80), (GO+2.5, 2.0, .90), (E2-.9, 1.2, .55)):
-        if a < t < a+d: u = max(u, m*math.sin(math.pi*(t-a)/d)**1.4)
+    for a, d, m in ((GO+.4, 1.75, .62), (GO+2.2, 1.65, .70), (E2-.95, 1.15, .42)):
+        p = (t-a)/d
+        if 0 < p < 1: u = max(u, m*(ss(p/.80) if p < .80 else 1-ss((p-.80)/.10)))
     return u
 GLG = E5-.15; CNO = sz('E05', 'Cin'); CN0, CN1 = CNO-.28, CNO+.50; KPN = ES-1.05; CIZ0, CIZ1 = KPN+.02, ES-.30              # kın kapanır; çeliğin son çizgisi kapı aralığı olur
 CZX, CZY = KLC+16., 950.
@@ -65,10 +66,15 @@ _KT = None
 def bez_isik(t):
     """gün ışığından geceye: keten kararır, odanın duvarı olur (bgr u8)"""
     n = ss((t-KZ1+.45)/.95); return (np.clip(bez_doku(t)*(1-n)**1.5*np.array([.86, .95, 1.], f32)*(1-.10*n), 0, 1)*255).astype(np.uint8)
+def _bez_olcu(t, X, Y, z): u = np.clip((t-KZ0-.18)/(KZ1-KZ0-.18), 0, 1); return u, kar(X-52*z, 960, ss(u*1.5)), kar(66*z, 1240, ss(u)**1.35), kar(Y+158*z, -330, ss((u-.30)/.70))
 def _bez_sinir(t, X, Y, z):
-    """kayan bezin kenarı (ekran birimi)"""
-    u = np.clip((t-KZ0-.18)/(KZ1-KZ0-.18), 0, 1); th = np.linspace(0, 2*math.pi, 96, endpoint=False); s4 = lambda a, b, x, y: np.stack([x+a*np.sign(np.cos(th))*np.abs(np.cos(th))**.55, y+b*np.sign(np.sin(th))*np.abs(np.sin(th))**.55], -1); A = s4(66*z, 34*z, X-52*z, Y+192*z); B1 = s4(330, 190, 800, 900); B2 = s4(1500, 1050, 960, 560); v = ss(u*1.9); w = ss((u-.40)/.60)
-    P = A*(1-v)+B1*v; P = P*(1-w)+B2*w; P[:, 1] += 26*np.sin(th*5+t*7)*math.sin(math.pi*min(1, u*1.05)); P[:, 0] += 18*np.sin(th*4-t*6)*math.sin(math.pi*min(1, u*1.05)); return P
+    """açılan kefen: iki ucundan tutulmuş çarşaf gibi önce aşağı dökülür, sonra yanlara ve yukarı gerilir (ekran birimi)"""
+    u, a0, hw, ty = _bez_olcu(t, X, Y, z); e = math.sin(math.pi*min(1, u*1.02)); by = kar(Y+226*z, 1420, ss(u*2.4)); s = np.linspace(-1, 1, 44); d = np.linspace(0, 1, 30)
+    ust = np.stack([a0+hw*s, ty+kar(6, 118, e)*(1-s**2)+9*e*np.sin(s*10+t*7)], -1); alt = np.stack([a0+hw*(1.0+.10*e)*s, by+24*e*np.sin(s*17-t*8)], -1)[::-1]; yan = lambda c, d: np.stack([a0+c*hw*(1+.10*e*d)+16*e*np.sin(d*8+t*6+c), kar(ty, by, d)], -1)
+    return np.vstack([ust, yan(1, d)[1:-1], alt, yan(-1, d)[::-1][1:-1]])
+def _bez_kivrim(t, X, Y, z):
+    """dökülen kumaşın dikey kıvrımları: gerildikçe kaybolur"""
+    u, a0, hw, ty = _bez_olcu(t, X, Y, z); q = (np.arange(PW)/OLC-a0)/hw; e = 1-ss((u-.45)/.55); k = np.cos(q*15+1.2*np.sin(q*4))*.6+np.cos(q*37+2)*.4; return (1-e*(.17+.17*k))[None, :, None].astype(f32)
 def F(t):
     """sabah ışığında kapı aralığı; vezir, kolunun altında katlı bez. Kapı çeliğin çizgisinden açılır; bez kayıp bakışı kaplar, masalın duvarı olur"""
     ka = ss((t-CIZ1-.02)/1.35); isik_ = kar(.05, 1., ss((t-CIZ1-.05)/1.2)); b = anahtar(t, [(CIZ1, dict(z=.98, x=960, y=560)), (F1, dict(z=1.0)), (KEF-.3, dict(z=1.06)), (KEF+1.3, dict(z=1.62, x=930, y=560)), (F2-.6, dict(z=1.68)), (F2+.5, dict(z=1.40, x=950, y=500)), (KZ0, dict(z=1.50)), (KZ1, dict(z=1.56))]); sl = ss((t-CIZ1)/1.5); z = b['z']; X, Y = 960+(960-b['x'])*z+5*math.sin(t*.5)*sl, 540+(560-b['y'])*z+4*math.sin(t*.7)*sl
@@ -90,7 +96,7 @@ def F(t):
     im = uzerine(im, T, .3, .95, .6, t); im = im+yay_buyuk(np.maximum(0, im-.35), 40)*.30; T = Tuval(); eller(T, t, y=kar(-162, 20, ss((t-CIZ1-.1)/1.3)), isik=.9)
     im = im*isik_
     im = bitir(im, t); u = 1-ss((t-CIZ1-.05)/.5); im = perdele(im, cizgi_isik(min(t, CIZ1))*u) if u > 0 else im
-    if t > KZ0+.18: m = poli(_bez_sinir(t, X, Y, z), 1.6); go = cv2.GaussianBlur(np.roll(m[..., 0], (int(26*OLC), int(10*OLC)), (0, 1)), (0, 0), 24*OLC)[..., None]; im = np.clip(im.astype(f32)*(1-.45*go*(1-m))*(1-m)+bez_isik(t).astype(f32)*m, 0, 255).astype(np.uint8)
+    if t > KZ0+.18: m = poli(_bez_sinir(t, X, Y, z), 1.6); go = cv2.GaussianBlur(np.roll(m[..., 0], (int(26*OLC), int(10*OLC)), (0, 1)), (0, 0), 24*OLC)[..., None]; im = np.clip(im.astype(f32)*(1-.45*go*(1-m))*(1-m)+bez_isik(t).astype(f32)*_bez_kivrim(t, X, Y, z)*m, 0, 255).astype(np.uint8)
     return el_ustu(im, T, t, isik_, .3, .95*(1-ss((t-KZ1+.45)/.95)))
 def el_ustu(im, T, t, isik_=1., fener=.8, gun=0.):
     """bitmiş karenin üstüne kralın elleri: her dönüşümde yerinde kalırlar"""
