@@ -15,7 +15,7 @@
 
 ## Şu an
 - **Yarım film yok.** Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı. Yayın günlerini ve yüklemeyi kullanıcı yürütüyor; hatırlatıcı kurulmaz. Hangisinin yayında olduğu `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur.
-- **Sıradaki film seçilmedi.** Beş aday `analiz/2026-12-26-siradaki-film.md` (spoiler içerir); önerimiz Mekanik Türk, ikinci Nasreddin Hoca'nın mezarı. Kullanıcı konu sorusunu henüz cevaplamadı: ilk iş bu soruyu bir cümleyle yeniden sormak. Kavalcı'daki "gizli figür" oyunu tekrarlanmaz.
+- **Sıradaki film seçilmedi.** İlk beş aday kullanıcının ilgisini çekmedi (26 Aralık). İkinci tur: `analiz/2026-12-26-siradaki-film-2.md` (spoiler içerir), önerimiz Şehrazat. Kavalcı'daki "gizli figür" oyunu tekrarlanmaz.
 - **Neon dinletmesi yok:** kullanıcı bitmiş filmleri kendisi dinledi (26 Aralık). Yeni film için karar ayrıca verilir.
 
 ## Son üç filmde işe yarayan sıra
