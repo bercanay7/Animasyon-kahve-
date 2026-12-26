@@ -41,7 +41,7 @@ KIM = dict(
     dost=dict(y=dict(burun=.9, kemer_=.1, cene=.2, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'kivir', .02), sakal=('agac', .25, .02), bas=None, renk='malakit', ic='fildis', ton=-.05),
     katip=dict(y=dict(burun=1.15, kemer_=.2, cene=-.2, yas=.5, ince=.7, ten='ten', kasrenk='boz'), sac=('boz', 'ense', -.1), sakal=None, bas=('kep', 0), renk='gri', ic='kara', ton=-.15),
     yasli=dict(y=dict(burun=1.3, kemer_=.25, cene=.6, yas=1., ten='ten', kasrenk='kalsedon'), sac=('kalsedon', 'ense', -.02), sakal=('kalsedon', .5, .0), bas=('kep', 0), renk='siena', ic='kara', ton=-.10),
-    adam1=dict(y=dict(burun=.95, kemer_=.2, cene=.5, yas=.2, ten='ten', kasrenk='agac'), sac=('agac', 'ense', .0), sakal=('agac', .15, .0), bas=('malakit', -.2), renk='malakit', ic='kara', ton=-.15),
+    adam1=dict(y=dict(burun=.95, kemer_=.2, cene=.5, yas=.2, ten='ten', kasrenk='agac'), sac=('agac', 'ense', .0), sakal=('agac', .15, .0), bas=('gece', .25), renk='gece', ic='gri', ton=.22),
     adam2=dict(y=dict(burun=.6, kemer_=-.2, cene=1., yas=.4, ten='ten', kasrenk='boz'), sac=('siena', 'ense', -.1), sakal=None, bas=('kep', 0), renk='siena', ic='fildis', ton=-.15),
     gelin=dict(y=dict(burun=.35, kemer_=-.4, cene=-.2, ten='ten', kasrenk='agac'), sac=('agac', 'omuz', .16), sakal=None, bas=None, renk='mercan', ic='altin', ton=.10),
     damat=dict(y=dict(burun=.8, kemer_=.1, cene=.8, yas=.2, ten='ten', kasrenk='kara'), sac=('kara', 'kisa', .08), sakal=('kara', .12, .05), bas=None, renk='lapis', ic='altin', ton=.05),
