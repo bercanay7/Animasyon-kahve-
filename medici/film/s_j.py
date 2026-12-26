@@ -48,7 +48,7 @@ SX = dict(mik=(1010, 470, 1.5), leo=(610, 470, 1.5), klem=(270, 480, 1.5), lor=(
 def portre(x, y, kim, w=230, h=280, s=0, zem='yesil'): return cerceve(x, y, w, h, T(boyun()+T(govde(KIM[kim]['renk'], None, 1., KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .8, 0, 80))+bas_(kim), tasi(x+4, y-24)@olc(w/230*1.05)), zem=zem, s=s)
 _yemek = duvar(-60, -60, 1980, 720, 'kalsedon', 300, 138, 344, -.56)+[Parca(kutu(-60, 620, 2040, 100), 'agac', 345, 1.5, .8, -.25, dikis=.9), Parca(kutu(-60, 606, 2040, 16), 'altin', 346, ton=-.3, dikis=.7)]+doseme(720, 1130, 960, 520, 'fildis', 'lapis', 6, 16, 330, 347, -.40)     # Lorenzo'nun yemek odası
 def s_sofra(t):
-    ol = sz('J05', 'öldü')-.5; ko = sz('J05', 'şehir'); so = t > b('J04')-.3; O = list(_yemek)+portre(1010, 170, 'cosimo', 200, 230); q = b('J04')
+    ol = sz('J05', 'öldü')-.5; ko = sz('J05', 'şehir'); so = t > b('J04')-.3; O = list(_yemek)+dus(portre(1010, 170, 'cosimo', 200, 230), kon(t, b('J04', .5), .6), -160); q = b('J04')
     P1 = sz('J04', 'papa')-.5; g1 = ara(t, P1, P1+.7)*(1-ara(t, b('J05', -.3), b('J05', .4))); oy = ara(t, sz('J04', 'kilisede')-.3, sz('J04', 'öldürülen')+.2)*(1-ara(t, P1-.5, P1))
     if oy > 0: O += [p.kop(a=p.a*oy) for p in oyuk(uygula(tasi(330, 190)@olc(.80), siluet(yari('kardes', 0, 0, 0, 1.)[:14]+bas_('kardes'))), kenar=.7)]
     O += tasin(sandalye(1.5, 3), 1560, 960)+tasin(sandalye(1.2, 13), 1060, 960, 1, True)+tasin(sandalye(1.2, 23), 650, 960, 1, True)+tasin(sandalye(1.2, 33), 300, 960, 1, True)

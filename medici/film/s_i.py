@@ -75,7 +75,7 @@ yanda(b('I04', -.1), sz('I04', "Lorenzo'nun")-.3, 'YENİ PAPA', 560, 190, 66)
 # --- iki oğul, iki kapı
 def s_iki_ogul(t):
     a = b('I05'); k0 = sz('I05', 'kardinal')-.5; u = otur((t-k0)/.8); g = sz('I05', 'Dört')-.2; w = ss((t-g-.5)/2.6); by = sz('I05', 'Aynı')-.2; O = duvar(-60, -60, 1980, 880, 'porfir', 250, 116, 311, -.55)+doseme(880, 1140, 960, 620, 'gri', 'karanlik', 3, 18, 330, 312, -.35)
-    O += kapi(480, 880, 460, 700, 1, 1, 1., s=6300, kton=-.1, icton=.0)+kapi(1440, 880, 460, 700, ara(t, g, g+.7), ara(t, g, g+.7), 1., ufuk([('gok', .1), ('kalsedon', .1), ('siena', .1)], 100, 900, 313)+[q for i in range(4) for q in ev(1230+i*110, 880, 96, 190+(i*47) % 130, 6400+i*20, ['siena', 'mercan', 'fildis'][i % 3], ton=-.1)], s=6330, kton=-.1)
+    O += kapi(480, 880, 460, 700, 1, 1, 1., s=6307, kton=-.1)+kapi(1440, 880, 460, 700, ara(t, g, g+.7), ara(t, g, g+.7), 1., ufuk([('gok', .1), ('kalsedon', .1), ('siena', .1)], 100, 900, 313)+[q for i in range(4) for q in ev(1230+i*110, 880, 96, 190+(i*47) % 130, 6400+i*20, ['siena', 'mercan', 'fildis'][i % 3], ton=-.1)], s=6330, kton=-.1)
     O += tasin(tam('cocukleo', t, kollar=[((-40, 250), (-90, 300), .3), ((-50, 250), (-96, 306), .3)], bk=yuz_k(t, 'cocukleo', bak=-.6*(1-u), kas=.5*(1-u))), 480, 1010-738*.62, .62, True)
     if t > k0-.05: O += T(sapka(.60), tasi(476, 1010-738*.62-30-200*(1-u)))
     if w > 0: O += T(atli('cem', t, 1. if w < 1 else 0., 'fildis', -.15), tasi(2150-690*w, 1050)@olc(.62))

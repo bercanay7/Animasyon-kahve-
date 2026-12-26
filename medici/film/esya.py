@@ -147,7 +147,7 @@ def gok_(s=0, y1=1100, tas='gece', n=70, ton=0.):
     return O+[isik_(yildiz_(r.random()*1960-20, r.random()**1.2*(y1-60), 2.2+4.5*r.random()**3), .55+.4*r.random(), 'fildis', .6) for _ in range(n)]
 def yildiz_(x, y, r, n=8):
     """sekiz kollu ışıltı: dört uzun dört kısa kol (dört kol tek başına haç gibi okunuyordu)"""
-    q = [r*(.27 if i % 2 else 1. if i % 4 == 0 else .62) for i in range(2*n)]; return np.array([(x+q[i]*math.cos(math.pi*i/n+.2), y+q[i]*math.sin(math.pi*i/n+.2)) for i in range(2*n)])
+    q = [r*(.34 if i % 2 else 1. if i % 4 == 0 else .84) for i in range(2*n)]; return np.array([(x+q[i]*math.cos(math.pi*i/n+.2), y+q[i]*math.sin(math.pi*i/n+.2)) for i in range(2*n)])
 def kar(t, n=60, s=0, g=1.):
     r = R(s+5); q = r.random((n, 4)); return [Parca(daire((q[i, 0]*2100+30*math.sin(t*.9+q[i, 2]*9)-t*28) % 2100-90, (q[i, 1]*1180+t*(70+60*q[i, 3])) % 1180-50, 3+4.5*q[i, 3], n=8), 'fildis', 1100+i, ton=.6, dikis=0, a=g*(.45+.5*q[i, 2]), parla=0) for i in range(n)]
 # --- defter: istenen (göz), bedel, kapıyı açan
