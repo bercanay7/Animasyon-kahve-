@@ -26,12 +26,13 @@ def G(t):
         if t < G1+3.2: top = p
     if t > G3-.3 and t < G5+4.6:
         a = ss((t-G3+.3)/.7); so = 1-ss((t-G5-1.6)/2.4); ke = ss((t-G4)/2.); kl = 1-ss((t-IND+.7)/1.); dl = ss((t-IND-.25)/.7); yol(p, -395, 395, YV, a*so); agac(p, -345, YV, 1.35, t, a*so); sak = ss((t-DEM)/3.2)*(1-ss((t-IND+.3)/.8))
-        cin(p, -8, t, kar(.55, 1, ss((t-G3+.1)/1.)), kl, 1-.9*ke, (kar(-.9, .9, ss((t-IHT_-.4)/.8)*(1-ss((t-G4-1.)/1.))), -.7), a*kar(1, .0, 1-so) if so < 1 else a, ke, 1-dl, YV-24+0, None, ss((sak-.75)/.25)+ke*ss((t-G4)/.5))
+        bi = .72+.28*ss(ss((sak-.75)/.25)+ke*ss((t-G4)/.5))              # boştaki el tüccarın başının üstünde bekler; sakal dolanınca kalkar
+        cin(p, -8, t, kar(.55, 1, ss((t-G3+.1)/1.)), kl, 1-.9*ke, (kar(-.9, .9, ss((t-IHT_-.4)/.8)*(1-ss((t-G4-1.)/1.))), -.7), a*kar(1, .0, 1-so) if so < 1 else a, ke, 1-dl, YV-24+0, None, bi)
         tuccar(p, -262, YV, 1.22, .55*(1-ss((t-IHT_-1)/1.5)), 0, t, 1, False, [(20, 62), (34, 44), (10, 52)], True, a*(1-ss((t-G5-.4)/1.4)))
-        bi = ss(ss((sak-.75)/.25)+ke*ss((t-G4)/.5)); hx, hy = -8+kar(-244, -262, bi), YV-78+kar(172, 288, bi)+34
+        hx, hy = -8+kar(-244, -262, bi), YV-78+kar(172, 288, bi)+34
         for i in (2, 1, 0):
             x1 = (118, 226, 330)[i]; (x, y) = _yuru(t, IHT_-.6+.35*i, IHT_+2.6+.35*i, x1+330, x1); s = (1.12, 1.2, 1.08)[i]
-            adam(p, x, YV, s, -1, t+i*1.3, y, .05*(i-1), rk=IHT[i], sakal='uzun', baslik=('sarik', 'kavuk', 'bere')[i], degnek=i == 1, agiz=.5*abs(math.sin(t*6+i*2))*(DEM < t < Z['G03'][1]), goz=1., bas_eg=.10*sak, kol1=[(16, 118), (34, 104), (30+4*i, 126+3*math.sin(t*2+i))] if t > DEM else None, al=a*so)
+            adam(p, x, YV, s, -1, t+i*1.3, y, .05*(i-1), rk=IHT[i], sakal='uzun', baslik=('sarik', 'kavuk', 'bere')[i], degnek=i == 1, agiz=.5*abs(math.sin(t*6+i*2))*(DEM < t < Z['G03'][1]), goz=1., bas_eg=.10*sak, kol1=[(16, 118), (34, 104), (30+4*i, 126+3*math.sin(t*2+i))] if t > DEM else None, al=a*so*ss((402-x)/66))                    # duvarın kenarında kesilmesin, ışıktan belirsin
             if sak > .02: tel(p, x1, YV+s*84, (hx, hy), t, sak, i)
         if sak > .85: w = ss((sak-.85)/.15); [p.cz([(hx+27*math.cos(b), hy-10+i*11+7*math.sin(b)) for b in np.linspace(-.4, math.pi*2*w-.4, 24)], 9, AK, .9, .9) for i in range(3)]
         doc = True

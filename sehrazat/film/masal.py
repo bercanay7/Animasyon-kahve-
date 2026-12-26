@@ -10,8 +10,9 @@ def agac(p, u, v, s=1., t=0., al=1., mev=0.):
     """hurma ağacı. mev: 0 yaz | 1 sarı | 2 çıplak, kar | 3 taze (ara değer geçer)"""
     m = mev % 4; W_ = [(YES, YESK), (R('e8a83c'), R('a0561e')), (R('b9c4c8'), R('6a7a86')), (R('c6d977'), R('6f9a3c'))]; i = int(m); f = m-i; kar_ = lambda a, b: skia.Color(*(int(kar((a >> k) & 255, (b >> k) & 255, f)) for k in (16, 8, 0))); Y0, Y1_ = (kar_(int(W_[i][j]), int(W_[(i+1) % 4][j])) for j in (0, 1))
     with p.yer(u, v, s), p.kat(al):
-        al = 1.; g = egri([(-9, 0), (-7, 40), (1, 86), (9, 120), (17, 118), (11, 82), (5, 40), (9, 0)], True, .4); p.dol(g, ((-8, 0), (18, 0), TUR, SARI), al)
-        for i in range(12): y = 6+i*9.4; x = 13*(y/118)**1.5; p.cz([(x-9, y), (x, y-4.5), (x+9, y+1)], 1.9)
+        al = 1.; g = egri([(-9, 0), (-7, 40), (1, 86), (9, 120), (17, 118), (11, 82), (5, 40), (9, 0)], True, .4); p.dol(g, ((-8, 0), (18, 0), R('5e3820'), R('b07a44')), al)                 # turuncu gövde siyah halkayla kaplan bacağına benziyordu
+        with p.icinde(g):
+            for i in range(11): y = 9+i*10; x = 13*(y/118)**1.5; p.cz([(x-10, y+3), (x-3, y-1.5), (x+2, y+3)], 1.5, R('3c2214')); p.cz([(x, y+7), (x+5, y+3), (x+11, y+7.5)], 1.5, R('3c2214'))
         for j, (a, b, c) in enumerate(((-76, -6, 40), (-58, 30, 26), (-38, -40, 34), (-16, 58, 10), (34, -42, 34), (72, 30, 26), (90, -8, 42), (46, 54, 12), (14, 66, 6))):
             sw = 3*math.sin(t*1.3+j*.9); A, B, C_ = np.array((13., 118.)), np.array((13+a*.52, 118+b*.45+c+sw)), np.array((13+a, 118+b+sw*1.6)); n = 16; X = [(1-w)**2*A+2*w*(1-w)*B+w*w*C_ for w in np.linspace(0, 1, n)]; L = []
             for i in range(1, n):
@@ -93,7 +94,7 @@ def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', basli
         kd = 0. if kefen in (True, False) else float(kefen)-1
         if kefen: bez(p, 0, 88-kd)
         bas(p, 0, 147, 1.02, 1, sakal, baslik, agiz, kork, goz, bas_eg, rk, al=al)
-        a1 = kol1 or [(16, 120), (31, 94), (30-f*9, 72)]; q = uzuv(a1, [23, 21, 14]); p.dol(q, ((0, 80), (36, 100), K0, K1), al); p.cz([(a1[0][0]-8, a1[0][1]), (a1[1][0]-9, a1[1][1]), (a1[2][0]-6, a1[2][1])], 1.8, KOY, al=.8); p.dol(elips(*a1[2], 6.4, 6.4), TENI, al)
+        a1 = kol1 or ([(16, 120), (36, 100), (51, 92)] if degnek else [(16, 120), (31, 94), (30-f*9, 72)]); q = uzuv(a1, [23, 21, 14]); p.dol(q, ((0, 80), (36, 100), K0, K1), al); p.cz([(a1[0][0]-8, a1[0][1]), (a1[1][0]-9, a1[1][1]), (a1[2][0]-6, a1[2][1])], 1.8, KOY, al=.8); p.dol(elips(*a1[2], 6.4, 6.4), TENI, al)
     iz(p, ((-35, 5), (-28, 50), (-26, 96), (-20, 128), (-14, 150), (0, 178)), u, v, s, ay); iz(p, ((0, 178), (16, 150), (20, 128), (24, 96), (27, 50), (35, 5)), u, v, s, ay)
 VEZ = dict(kaf=(NARC, MERC), ic=LACI, baslik=(NARC, SARI), sakal=R('d8c4a0'), kus=TURK)
 IHT = [dict(kaf=(LACI, TURK), ic=AMB, baslik=(AMB, AK), kus=NARC), dict(kaf=(TUR, SARI), ic=NARC, baslik=(TURK, AK), kus=LACI), dict(kaf=(R('5d2a4a'), PEM), ic=AMB, baslik=(MERC, SARI), kus=SARI)]
@@ -105,22 +106,23 @@ def kiz(p, u, v, s=1., ay=1, t=0., yuru=0., rk=(LACI, TURK, SARI), kol1=None, ko
         al = 1.
         if orta: p.dol(egri([(-15, 146), (-24, 118), (-33, 70), (-44-f*4, 8), (-12, 4), (-8, 100), (8, 150)], True), O, al*.95)
         p.dol(egri([(-14, 140), (-20, 112), (-21, 78), (-8, 74), (4, 100), (8, 144)], True), R('6a2a16'), al)
-        a2 = kol2 or [(-11, 104), (-22, 84), (-15, 66)]; p.dol(uzuv(a2, [15, 13, 9]), K0, al); p.dol(elips(*a2[2], 4.6, 4.6), TENI, al)
+        a2 = kol2 or ([(-11, 104), (-22, 84), (-15, 66)] if yuru else [(-11, 104), (-20, 87), (1, 77)]); p.dol(uzuv(a2, [15, 13, 9]), K0, al); p.dol(elips(*a2[2], 4.6, 4.6), TENI, al)
         go = egri([(-12, 113), (-15, 92), (-11, 74), (-22, 38), (-34-f*5, 3), (0, 1), (33+f*6, 3), (20, 40), (12, 74), (14, 92), (12, 113), (0, 117)], True, .45); p.dol(go, ((-22, 40), (26, 60), K0, K1), al)
         with p.icinde(go):
             p.cz([(-16, 75), (0, 72), (16, 75)], 5.6, O); [p.cz([(x*.5, 68), (x*.8, 36), (x*1.3+f*3, 3)], 2.1) for x in (-18, -4, 14)]; p.cz([(-8, 116), (0, 102), (8, 116)], 2.4, O)
         p.dol(uzuv([(0, 110), (1, 122)], [10, 9]), TENI, al)
         p.dol(egri([(-11, 134), (-9, 124), (0, 118), (8, 121), (12, 130), (12, 139), (0, 146), (-10, 143)], True), ((-10, 130), (12, 132), TENI, AK), al)
-        p.dol(egri([(-13, 124), (-15, 140), (-8, 151), (4, 152), (13, 145), (13, 139), (5, 145), (-4, 142), (-8, 133)], True), R('6a2a16'), al); p.cz([(-10, 146), (0, 153), (13, 146)], 3.6, O, .6, .6)
+        p.dol(egri([(-13, 124), (-15, 140), (-8, 151), (4, 152), (13, 145), (13, 139), (5, 145), (-4, 142), (-8, 133)], True), R('6a2a16'), al); p.dol(uzuv([(-12.5, 142), (-8.5, 149), (0, 152.4), (8.5, 150.4), (14, 144)], [2, 3.2, 3.8, 3.2, 2], 14), O)
         for x in (1, 8.6): p.dol(elips(x, 132.5, 1.9, 1.5*max(.15, goz)), KOY); p.cz([(x-3, 136), (x, 137), (x+3, 136)], 1.2, R('5a1c10'))
         p.cz([(5.5, 132), (7.4, 128.6), (5.4, 128.2)], 1., R('8d3a1c')); p.cz([(2.4, 124.6), (5, 124), (7.6, 124.8)], 1.7, MERC, .4, .4)
-        a1 = kol1 or [(11, 105), (21, 86), (17, 68)]; q = uzuv(a1, [15, 13, 9]); p.dol(q, ((0, 80), (24, 90), K0, K1), al); p.cz([(a1[0][0]-5, a1[0][1]), (a1[1][0]-6, a1[1][1]), (a1[2][0]-4, a1[2][1])], 1.4, KOY, al=.8); p.dol(elips(*a1[2], 4.6, 4.6), TENI, al)
+        a1 = kol1 or ([(11, 105), (21, 86), (17, 68)] if yuru else [(11, 105), (20, 88), (5, 74.5)]); q = uzuv(a1, [15, 13, 9]); p.dol(q, ((0, 80), (24, 90), K0, K1), al); p.cz([(a1[0][0]-5, a1[0][1]), (a1[1][0]-6, a1[1][1]), (a1[2][0]-4, a1[2][1])], 1.4, KOY, al=.8); p.dol(elips(*a1[2], 4.6, 4.6), TENI, al)
     iz(p, ((-34, 3), (-22, 38), (-11, 74), (-15, 92), (-12, 113), (-13, 140), (0, 152)), u, v, s, ay); iz(p, ((0, 152), (12, 138), (8, 120), (14, 92), (12, 74), (20, 40), (33, 3)), u, v, s, ay)
 SEHK = (LACI, TURK, SARI); DUNK = (R('5d2a4a'), PEM, YES)
 def duman(K, G):
     m = skia.PathMeasure(egri(K), False); L = m.getLength(); n = 70; q = skia.Path(); g = np.interp(np.linspace(0, 1, n+1), np.linspace(0, 1, len(G)), G)
     for i in range(n+1): o = m.getPosTan(L*i/n)[0]; q.addOval(skia.Rect(o.x()-g[i]/2, o.y()-g[i]/2, o.x()+g[i]/2, o.y()+g[i]/2))
-    return skia.Simplify(q) or q
+    try: return skia.Simplify(q) or q
+    except RuntimeError: return q                                          # bazı karelerde skia birleştiremiyor; aynı yönlü daireler dolguda zaten tek biçim
 def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0., kilic=1., v=54., agiz=None, bilek=False, dalli=1., kuy=70.):
     """dumandan yükselen cin; başı tavanda. boy 0..1 yükselir, kol 0..1 kılıcı kaldırır, keyif 0..1 dinler, yumuşar. kilic: kılıcın görünürlüğü"""
     b = ss(boy); nf = math.sin(t*1.5)

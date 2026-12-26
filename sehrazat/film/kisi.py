@@ -14,7 +14,9 @@ def uzuv(P, G, n=14, yuv=True):
     return egri([*s, *K, *e[::-1], *B], True, .5)
 def birlik(L):
     q = L[0]
-    for x in L[1:]: q = skia.Op(q, x, skia.PathOp.kUnion_PathOp) or q
+    for x in L[1:]:
+        try: q = skia.Op(q, x, skia.PathOp.kUnion_PathOp) or q
+        except RuntimeError: y = skia.Path(q); y.addPath(x); q = y
     return q
 SEH_R = dict(orta=R('c8862a'), ortk=R('7a4a14'), kaf=R('1f6f78'), kafk=R('0f3a44'), sac=SAC, ten=TEN, sus=R('e6b45a'))
 DUN_R = dict(orta=R('7f9a62'), ortk=R('45592f'), kaf=R('8a4a6e'), kafk=R('4a2540'), sac=R('24140f'), ten=R('d29a74'), sus=R('d8b070'))

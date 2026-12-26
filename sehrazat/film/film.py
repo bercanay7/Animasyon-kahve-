@@ -26,6 +26,6 @@ if __name__ == '__main__':
     elif A_[1] == 'serit':
         a, b, n = float(A_[2]), float(A_[3]), int(A_[4]); S_ = [cv2.putText(cv2.resize(kare(t), (640, 360), interpolation=cv2.INTER_AREA).copy(), f'{t:.2f}', (8, 34), 0, .7, (255, 255, 255), 2) for t in np.linspace(a, b, n)]; k = 3; S_ += [np.zeros_like(S_[0])]*(-len(S_) % k); cv2.imwrite(A_[5], np.vstack([np.hstack(S_[i:i+k]) for i in range(0, len(S_), k)]), [1, 88])
     elif A_[1] == 'parca':
-        a, b = round(float(A_[2])*FPS), round(float(A_[3])*FPS); y = A_[4]; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{PW}x{PH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast' if OLC < 1 else 'medium', '-crf', '20' if OLC < 1 else '15', '-pix_fmt', 'yuv420p', '-g', str(FPS), '-threads', '1', y+'.tmp.mp4'], stdin=subprocess.PIPE)
+        cv2.setNumThreads(1); a, b = round(float(A_[2])*FPS), round(float(A_[3])*FPS); y = A_[4]; p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{PW}x{PH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast' if OLC < 1 else 'medium', '-crf', '20' if OLC < 1 else '15', '-pix_fmt', 'yuv420p', '-g', str(FPS), '-threads', '1', y+'.tmp.mp4'], stdin=subprocess.PIPE)
         for i in range(a, b): p.stdin.write(kare(i/FPS).tobytes())
         p.stdin.close(); assert p.wait() == 0; os.replace(y+'.tmp.mp4', y)

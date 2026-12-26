@@ -4,3 +4,15 @@
 - **v1 → v2, neden:** Şehrazat'ın kurtulduğu hiç söylenmiyordu (J01 eklendi). Kardeşin odada ne işi olduğu belirsizdi (D06). "Kral onları ayrı tutuyordu" kilitli sanılıyordu (D02). "Ben de sana bir kral anlattım" kimin konuştuğunu karıştırıyordu, yerine "Şimdi sıra sende" (I07). "Kral sendin" suçlama gibi duruyordu; önüne "Sen dinledikçe Şehrazat yaşadı" geldi (I09). Masalın bittiği an artık tehlike (G06), balıkçı ondan sonra geliyor.
 - **Üslup:** delikli fenerin duvara düşürdüğü ışık resimleri. İlk deneme yalnız nokta ve kesik çizgiydi, neon tabela gibi okundu; oyulmuş dolu ışığa geçildi. Noktalar masalın toplandığı ve dağıldığı anlarda.
 - **Sesler:** anlatıcı Emrullah. Şehrazat: Ladin (gerilimi yavaş kuran masalcı; 229 Hz, dar aralık). Kız kardeşi: Ezgi (Mitoloji filminde kullanılmıştı). Seçim örnek kaydın ölçümü ve tanıtımıyla yapıldı, bağımsız kulak dinleyemedi.
+
+## Görüntü kararları (26 Aralık; senaryodaki RESİM satırından ayrılan yerler ve nedeni)
+- **Kadraj:** Şehrazat'ın yüzü üst yarıda, çünkü kralın elleri her odada alt köşelerde ve yüzünü kapatmamalı.
+- **Açık el:** Şehrazat gösterirken parmakla işaret etmez, eli eğik ve açık durur; dik kol ve tek parmak küçük boyda yanlış okunuyordu.
+- **D06, iki kız kardeş:** yüzleri birbirine değmeden ayrı durur, aralarındaki boşluk fener biçimini alır.
+- **E05, cinin kılıcı:** önce alçak çapraz, sonra baş üstü; dik duran kılıç ve kabza haç gibi okunuyordu.
+- **F, avlu:** kemer dizisi yerine hurma, kapı kanatları yarım kemer; yuvarlak tepeli kanat mezar taşına benziyordu.
+- **G, ihtiyarlar:** her masal bitince o ihtiyarın sakalı uzayıp cinin bileğine dolanır; "canın üçte biri" böylece sayı yazmadan sayılır.
+- **H01, iç içe masallar:** adamın ağzından kuş, kuşun gagasından gemi çıkar; kamera durur, resimler büyüyerek birbirinin yerini alır.
+- **J02, şenlik:** ışık dizileri seyrek ve sıcak renkte; sık ve yeşil-kırmızı olunca yılbaşı ağacına benziyordu.
+- **J04–K:** delikleri dolan fener odada kalır, K'de Şehrazat'ın yanında yanar, sabah söner. Son planda kız kardeş de yanındadır.
+- **K02–K04:** balıkçı masalı boyunca Şehrazat kareden çekilir, yalnız eli görünür; masal duvarı kaplasın ve son planda ona dönmek bir şey ifade etsin.
