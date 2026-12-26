@@ -79,17 +79,22 @@ def kitap(p, u, v, s, t, cev, son=0., al=1.):
                 if w > .02: X = np.linspace(x1, x1-(x1-x0)*w, 9); p.cz([(float(x), y+(4 if abs(x) > 50 else 0)*.9+2.4*math.sin(x*.5+i*2)) for x in X], 3.4, R('5a2412'), .8, .8, al=.9)
         f = cev % 1
         if 0 < f < 1 and son <= 0:
-            for d in (0., .33, .66): g = (f+d) % 1; c = math.cos(math.pi*g); h = 46*math.sin(math.pi*g); q = egri([(0, -60), (c*60, -72+h*.5), (c*124, -64+h), (c*128, 80+h), (c*62, 72+h*.5), (0, 84)], True, .3); p.dol(q, ((0, 0), (c*128+.01, 0), AMB, AK), .9)
+            for d in (0., .33, .66): g = (f+d) % 1; c = math.cos(math.pi*g); h = 20*math.sin(math.pi*g); q = egri([(0, -60), (c*60, -72+h*.7), (c*124, -64+h), (c*128, 80+h), (c*62, 72+h*.7), (0, 84)], True, .12); p.dol(q, ((0, 0), (c*128+.01, 0), AMB, AK), .9)
         p.cz([(0, 84), (0, 10), (0, -66)], 4)
 def yaprak(p, x, y, s=1., rot=0., al=1., th=0, kiv=0.):
     with p.yer(x, y, s, rot), p.kat(al):
-        k = math.cos(kiv); g = egri([(-34*k, -46), (0, -50), (35*k, -45), (32*k, 0), (35*k, 47), (2, 44), (-34*k, 48), (-31*k, 4)], True, .25); p.dol(g, ((-34, 0), (34, 10), SARI, AK))
+        k = math.cos(kiv); g = egri([(-34*k, -46), (0, -50), (35*k, -45), (32*k, 0), (35*k, 47), (2, 44), (-34*k, 48), (-31*k, 4)], True, .08); p.dol(g, ((-34, 0), (34, 10), SARI, AK))
         for i in range(6): p.cz([(24*k, 33-i*12.5), (0, 35-i*12.5+2*math.sin(i+th)), ((-24+14*((i*7+th*3) % 5 == 0))*k, 33-i*12.5)], 3., R('5a2412'), .8, .8, al=.85)
 def kutu(p, u, v, s=1., ac_=0., al=1.):
-    """kütüphane kutusu; ac_ 0..1 kapak açılır. etiket boş bir kâğıt"""
+    """kütüphane kutusu, hafif yandan; ac_ 0..1 kapak kalkar. Etiketin üstü çizilidir"""
     with p.yer(u, v, s), p.kat(al):
-        if ac_ > .01: p.dol(egri([(-104, 62), (104, 62), (84, 62+92*ac_), (-84, 62+92*ac_)], True, .1), ((0, 60), (0, 140), LACI, TURK)); p.dol(egri([(-96, 60), (96, 60), (78, 60+26*ac_), (-78, 60+26*ac_)], True, .1), AK, .9*ac_, 5)
-        p.dol(egri([(-104, 62), (104, 62), (98, -58), (-98, -58)], True, .1), ((-100, 0), (100, 0), LACI, TURK)); p.cz([(-100, 50), (0, 47), (100, 50)], 3.4); p.dol(egri([(-46, 24), (46, 26), (45, -22), (-45, -24)], True, .1), AK); [p.cz([(-32, 12-i*13), (0, 13-i*13), (30-i*9, 12-i*13)], 3., R('5a2412'), .7, .7) for i in range(3)]; p.cz([(-52, 32), (0, -2), (54, -32)], 5, MERC, .7, .4, al=.85)
+        Y = 62; K = R('16344f')
+        if ac_ > .01:                                                     # kapak arka kenardan menteşeli kalkar
+            f = lambda q, r: (kar(q[0], r[0], ac_), kar(q[1], r[1]+0, ac_)+26*math.sin(math.pi*ac_)); A, B = f((-106, Y), (-66, Y+116)), f((106, Y), (142, Y+114)); p.dol(cok([(-80, Y+28), (130, Y+28), B, A]), ((0, Y+20), (0, Y+120), R('1c5a70'), TURK)); p.cz([A, B], 7, R('17506a'), .9, .9)
+            p.dol(cok([(-104, Y-2), (104, Y-2), (126, Y+28), (-80, Y+28)]), K); p.dol(cok([(-104, Y-2), (104, Y-2), (126, Y+28), (-80, Y+28)]), SARI, .75*ac_, 9)
+        else: p.dol(cok([(-106, Y), (106, Y), (130, Y+28), (-80, Y+28)]), ((-100, 0), (120, 0), TURK, R('6cc0b4')))
+        p.dol(cok([(104, Y), (128, Y+27), (128, -34), (104, -60)]), K); p.dol(cok([(-104, Y), (104, Y), (104, -60), (-104, -60)]), ((-100, 0), (100, 0), LACI, TURK)); p.dol(cok([(-106, Y), (106, Y), (106, Y-13), (-106, Y-13)]), R('17506a')); [p.dol(cok([(a-7, Y+1), (a+7, Y+1), (a+7, Y-24), (a-7, Y-24)]), SARI) for a in (-70, 70)]
+        p.dol(cok([(-48, 28), (47, 30), (46, -26), (-47, -27)]), AK); [p.cz([(-36, 16-i*14), (0, 17-i*14), (34-i*9, 16-i*14)], 3.4, R('5a2412'), .7, .7) for i in range(3)]; p.cz([(-52, 32), (0, -2), (54, -32)], 5, MERC, .7, .4, al=.85)
 def hayvan(p, x, y, s, tur, t, al=1., ay=1):
     """küçük, yürüyen dört ayaklı: 0 ceylan, 1 köpek, 2 katır"""
     r = (AMB, KOY, NARC)[tur]; f = math.sin(t*6); b = (0, -3, 4)[tur]
@@ -99,3 +104,16 @@ def hayvan(p, x, y, s, tur, t, al=1., ay=1):
         if tur == 0: p.cz([(24, 42), (20, 52), (25, 60)], 2.6, r, .8, .4)
         else: p.dol(uzuv([(22, 41+b), (19, 48+b+(4 if tur == 2 else -4))], [5, 2.5], 8), r)
         p.cz([(-18, 22), (-26, 24+4*f if tur == 1 else 14), (-29, 30+5*f if tur == 1 else 8)], 3., r, .8, .4)
+class Isikla:
+    """Tuval çizim dilini (fen, gun) Perde ışığına çevirir: boyanmış elin ışıktan ikizi"""
+    def __init__(s, p, al=1.): s.p, s.a = p, al
+    @contextmanager
+    def yer(s, x=0, y=0, sc=1., rot=0., ayna=1):
+        with s.p.yer(x, y, sc, rot, ayna): yield
+    @contextmanager
+    def icinde(s, q):
+        with s.p.icinde(q): yield
+    def dol(s, q, r, fen=.5, gun=.5, e=0., al=1.): s.p.dol(q, r, al*s.a)
+    def isik(s, *a, **k): pass
+    def ton(s, *a, **k): pass
+    def cz(s, P, w=6., r=KOY, uc=.2, ucb=.2, fen=.3, gun=.4, kap=False, al=1.): s.p.cz(P, w, KOY, uc, ucb, kap, al*s.a)

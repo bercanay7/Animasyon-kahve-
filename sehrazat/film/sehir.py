@@ -85,29 +85,28 @@ def cerceve(T, z=1., gun=0., isik=1.):
 # ---------------------------------------------------------------- fener
 FX, FY = 960., 520.
 def _fener_yeri():
-    """1000 deliğin fenerdeki yeri: aşağıdan yukarı sıralar; şehirdeki pencereler sırasıyla eşlenir"""
-    n = 26; v = (np.arange(n)+.5)/n; Rv = lambda v: 214*np.sqrt(np.maximum(.02, 1-((v-.46)/.60)**2)); a = Rv(v); k = np.floor(a/a.sum()*N_K).astype(int)
-    while k.sum() < N_K: k[int(np.argmax(a/k))] += 1
-    sir = np.argsort(PK[:, 1], kind='stable')[::-1]; P = np.zeros((N_K, 3)); i = 0
+    """1000 delik: şaşırtmalı sıralar, baklava göbekler (büyüyen delikler). Üçüncü sütun bakış açısı, dördüncü delik boyu"""
+    n = 37; v = np.linspace(0, 1, n); a = np.interp(v, [0, .12, .3, .5, .7, .88, 1], [112, 158, 194, 206, 200, 168, 122]); k = np.maximum(1, np.round(a/a.sum()*N_K)).astype(int); k[n//2] += N_K-k.sum(); P = np.zeros((N_K, 4)); sir = np.argsort(PK[:, 1])[::-1]; i = 0
     for j in range(n):
-        g = sir[i:i+k[j]]; g = g[np.argsort(PK[g, 0])]; th = np.linspace(-1.36, 1.36, k[j])+(.03 if j % 2 else -.03); P[g, 0] = FX+a[j]*np.sin(th); P[g, 1] = FY+236-470*v[j]-10*np.cos(th)*(1-v[j]*2); P[g, 2] = np.cos(th); i += k[j]
+        g = sir[i:i+k[j]]; g = g[np.argsort(PK[g, 0])]; ad = 2.5/k[n//2]; th = (np.arange(k[j])-(k[j]-1)/2+(.25 if j % 2 else -.25))*2.5/k[j]; P[g, 0] = FX+a[j]*np.sin(th); P[g, 1] = FY+226-444*v[j]-12*np.cos(th)*(1-v[j]*2); P[g, 2] = np.cos(th)
+        d = np.abs(((th/.82+.5) % 1)-.5)*2+np.abs(((v[j]*3) % 1)-.5)*2; P[g, 3] = np.where(np.abs(d-1.) < .16, 1.55, np.where(d < .34, 1.8, .82)); i += k[j]
     return P
 FP = _fener_yeri(); SON_DELIK = (960., 232.)
 def fener_govde(T, al=1., isik=1.):
     F = lambda f: f*isik; X = FX; y = FY; PR = R('5a3c1a'); PK_ = R('2c1a0c')
-    g = egri([(X-70, y+262), (X-150, y+216), (X-206, y+110), (X-216, y+10), (X-190, y-104), (X-128, y-196), (X-66, y-244), (X+66, y-244), (X+128, y-196), (X+190, y-104), (X+216, y+10), (X+206, y+110), (X+150, y+216), (X+70, y+262)], True); T.dol(g, PR, ((X-220, 0), (X+220, 0), F(.30), F(.42)), .5, al=al)
+    g = egri([(X-70, y+262), (X-150, y+216), (X-206, y+110), (X-216, y+10), (X-190, y-104), (X-128, y-196), (X-66, y-244), (X+66, y-244), (X+128, y-196), (X+190, y-104), (X+216, y+10), (X+206, y+110), (X+150, y+216), (X+70, y+262)], True); T.dol(g, PR, ((X-220, 0), (X+220, 0), F(.34), F(.62)), .6, al=al)
     with T.icinde(g): T.isik(egri([(X-240, y-280), (X-150, y-280), (X-150, y+300), (X-240, y+300)], True), F(.06), .2, .7*al, 40); T.isik(egri([(X+240, y-280), (X+150, y-280), (X+150, y+300), (X+240, y+300)], True), F(.06), .2, .7*al, 40)
     for a, w in ((y+266, 86), (y-246, 78)): T.dol(egri([(X-w, a-13), (X+w, a-13), (X+w+10, a+4), (X+w, a+15), (X-w, a+15), (X-w-10, a+4)], True, .3), ALT, ((X-90, 0), (X+90, 0), F(.35), F(.7)), .6, al=al)
     T.dol(egri([(X-74, y-258), (X-60, y-296), (X-30, y-322), (X, y-352), (X+30, y-322), (X+60, y-296), (X+74, y-258)], True), PR, ((X-70, 0), (X+70, 0), F(.24), F(.5)), .5, al=al); T.dol(elips(X, y-356, 11, 13), ALT, F(.6), .6, al=al)
     for a in (-1, 0, 1): T.dol(uzuv([(X+a*66, y+276), (X+a*82, y+312), (X+a*96, y+318)], [22, 16, 12]), ALT, F(.5), .5, al=al)
 # ---------------------------------------------------------------- telefon
-EKR = (300., 210., 1620., 952.5)                                       # ekranın yeri (16:9)
+EKR = (262., 128., 1658., 913.3)                                       # ekranın yeri (16:9)
 def telefon_yap(ekran, t, u=1., T=None, ekisik=1.):
     """ekran: bitmiş kare (bgr u8). Karanlıkta iki elin tuttuğu telefon. u: 0 kare tam ekran, 1 telefonun içinde -> bgr"""
     x0, y0, x1, y1 = [kar(a, b, u) for a, b in zip((0., 0., 1920., 1080.), EKR)]; w, h = round((x1-x0)*OLC), round((y1-y0)*OLC); im = np.zeros((PH, PW, 3), f32)+np.array([.0022, .0030, .0060], f32); r = 52*u; pay = 26*u
-    s, c = _yuzey(); go = skia.RRect.MakeRectXY(skia.Rect(x0-pay*1.7, y0-pay, x1+pay*1.7, y1+pay), r+pay, r+pay); c.drawRRect(go, skia.Paint(AntiAlias=True, Color=skia.Color(26, 28, 36))); c.drawRRect(go, skia.Paint(AntiAlias=True, Color=skia.Color(96, 104, 124), Style=skia.Paint.kStroke_Style, StrokeWidth=3.2)); c.drawCircle(x0-pay*.85, 540+42, 7*u, skia.Paint(AntiAlias=True, Color=skia.Color(8, 9, 14))); g = _dizi(s); im = np.maximum(im, g)
+    s, c = _yuzey(); go = skia.RRect.MakeRectXY(skia.Rect(x0-pay*1.7, y0-pay, x1+pay*1.7, y1+pay), r+pay, r+pay); c.drawRRect(go, skia.Paint(AntiAlias=True, Color=skia.Color(44, 47, 58))); c.drawRRect(go, skia.Paint(AntiAlias=True, Color=skia.Color(150, 160, 184), Style=skia.Paint.kStroke_Style, StrokeWidth=4)); c.drawCircle(x0-pay*.85, 540+42, 7*u, skia.Paint(AntiAlias=True, Color=skia.Color(8, 9, 14))); g = _dizi(s); im = np.maximum(im, g)
     s, c = _yuzey(); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), r, r), skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); m = _dizi(s)[..., :1]; e = cv2.resize(ekran, (w, h), interpolation=cv2.INTER_AREA); a, b = round(x0*OLC), round(y0*OLC); E = np.zeros((PH, PW, 3), f32); q = E[max(0, b):b+h, max(0, a):a+w]; q[:] = ac(e[:q.shape[0], :q.shape[1]])/1.35; im = im*(1-m)+E*m*ekisik
-    ya = yay_buyuk(E*m, 120)*.9*u; im = im+ya*.10
+    ya = yay_buyuk(E*m, 120)*.9*u; im = im*1.0+ya*.16*(1-m)
     return im, ya
 
 __all__ = [n for n in dir() if not n.startswith('__')]
