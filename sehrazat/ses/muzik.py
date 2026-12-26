@@ -144,7 +144,7 @@ def miks(dm=-6., ds=-6., de=-4.5, gm=7., gs=7., ge=6.):
     if sesli:
         f_ = VERI+'/_vo.wav'; yaz(f_, v); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_, '-af', 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.4:attack=12:release=160:makeup=1', '-c:a', 'pcm_f32le', f_+'2.wav'], check=True); v = oku(f_+'2.wav')[:N_]; v = np.pad(v, (0, N_-len(v))).astype(float)
         for i, (a, c) in Z.items():                                    # her cümle aynı gürlükte: üç ayrı ses var
-            q = slice(int(max(0, a-.12)*SR), int((c+.25)*SR)); k = kagir(v[q]); m = maximum_filter1d((np.abs(k) > .01).astype(np.uint8), 4801) > 0; v[q] *= db(np.clip(-15-(-.691+10*np.log10((k[m]**2).mean()+1e-12)), -8, 8)) if m.any() else 1.
+            q = slice(int(max(0, a-.12)*SR), int((c+.25)*SR)); k = kagir(v[q]); m = maximum_filter1d((np.abs(k) > .01).astype(np.uint8), 4801) > 0; v[q] *= db(np.clip(-15-(-.691+10*np.log10((k[m]**2).mean()+1e-12)), -8, 18)) if m.any() else 1.
         env = np.sqrt(np.convolve(v[::48]**2, np.ones(120)/120, 'same')); so = maximum_filter1d((env > .012).astype(float), 260)
     else: so = np.zeros(len(t[::48])); [so.__setitem__(slice(int(a*1000), int(c*1000)), 1.) for a, c in Z.values()]
     k1 = np.exp(-1/(1000*.10)); so = lfilter([1-k1], [1, -k1], so); so = lfilter([1-k1], [1, -k1], so[::-1])[::-1]; so = np.repeat(so, 48)[:N_]; so = np.pad(so, (0, N_-len(so)))
