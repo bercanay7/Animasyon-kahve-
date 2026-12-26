@@ -43,7 +43,7 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
             for i in range(4): p.cz([(-9+i*6, -11), (-7+i*5, -23)], 1.3, AMB, al=.8)
         if sakal == 'uzun':
             p.dol(egri([(-14, -3), (-17, -20), (-10, -46), (4, -62), (15, -40), (16, -8), (9, -9), (2, -8), (-6, -8)], True), SK, al)
-            for i in range(5): p.cz([(-10+i*5.4, -12), (-9+i*4.4, -32), (-3+i*2.4, -50)], 1.5, AMB, al=.9)
+            for i in range(5): p.cz([(-10+i*5.4, -12), (-9+i*4.4, -32), (-3+i*2.4, -50)], 1.5, (rk or {}).get('tel', AMB), al=.9)
         p.dol(elips(4, -9.5, 3.8, .9+2.3*max(agiz, k*.8)), R('6a1f18'))
         gl = float((rk or {}).get('gul', 0.))                             # gülümseme: bıyığın uçları kalkar, dudak açılır
         if gl > .02: p.dol(egri([(-4.5, -8.2+2.4*gl), (4, -10.2), (12.2, -8+2.4*gl), (9, -12.6-1.5*gl), (3.6, -14-2.2*gl), (-1.5, -12.6-1.5*gl)], True, .7), AK, gl)
@@ -56,8 +56,8 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
         else:
           for x_ in (-3, 9): p.dol(elips(x_, 2.4, 2.9, (1.6+1.7*k)*max(.12, goz)), KOY); p.dol(elips(x_+.9, 3.2, .9*goz), AK); p.cz([(x_-4.5, 6.5+2*k), (x_, 8.6+3*k), (x_+4.5, 6.8+2.6*k)], 1.8, SK if sakal != 'uzun' else R('a0683a'))
         p.cz([(4.2, 3), (8.2, -2), (4, -2.8)], 1.5, R('8d3a1c'))
-        c0, c1 = (rk or {}).get('baslik', (MERC, SARI))
-        if baslik == 'kulah': p.dol(egri([(-17, 8), (-15, 20), (-3, 30), (11, 27), (18, 15), (17, 8), (0, 12)], True), ((-14, 14), (16, 22), c0, c1), al); p.cz([(-17, 9), (0, 13), (18, 9)], 5.4, AK, .7, .7); [p.cz([(x_, 15), (x_+2, 25)], 1.4) for x_ in (-10, -2, 6)]
+        c0, c1 = (rk or {}).get('baslik', (LACI, TURK) if baslik == 'kulah' else (MERC, SARI))
+        if baslik == 'kulah': p.dol(egri([(-17, 8), (-15, 20), (-3, 30), (11, 27), (18, 15), (17, 8), (0, 12)], True), ((-14, 14), (16, 22), c0, c1), al); p.cz([(-17, 9), (0, 13), (18, 9)], 5.4, MERC, .7, .7); [p.cz([(x_, 15), (x_+2, 25)], 1.4) for x_ in (-10, -2, 6)]
         elif baslik == 'kavuk':
             p.dol(egri([(-9, 18), (-9, 44), (0, 49), (10, 44), (11, 18)], True, .4), c0, al); [p.cz([(x_, 22), (x_, 44)], 1.6) for x_ in (-4, 1, 6)]
             q = egri([(-20, 12), (-21, 24), (-10, 31), (4, 32), (18, 27), (23, 15), (15, 7), (0, 10), (-14, 6)], True); p.dol(q, ((-16, 14), (20, 22), c1, AK), al)
@@ -65,7 +65,7 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
         elif baslik == 'sarik':
             q = egri([(-19, 9), (-21, 20), (-9, 30), (6, 30), (19, 23), (21, 13), (13, 10), (0, 13), (-12, 10)], True); p.dol(q, ((-16, 14), (20, 22), c0, c1), al)
             with p.icinde(q): [p.cz([(-18+a, 11), (-6+a, 19), (3+a, 27)], 1.6) for a in (0, 8, 17)]
-        elif baslik == 'bere': p.dol(egri([(-16, 8), (-14, 18), (-2, 23), (12, 20), (18, 10), (0, 13)], True), ((-14, 14), (16, 18), c0, c1), al); p.cz([(-16, 9), (0, 13), (17, 10)], 3., AK, .6, .6)
+        elif baslik == 'bere': p.dol(egri([(-16, 8), (-14, 18), (-2, 23), (12, 20), (18, 10), (0, 13)], True), ((-14, 14), (16, 18), c0, c1), al); p.cz([(-16, 9), (0, 13), (17, 10)], 3., AMB, .6, .6)
 def elcik(p, A, r=6., al=1., yon=1, ten=TENI):
     """kolun ucunda küçük el: avuç, bitişik dört parmak, ayrı başparmak. A: kolun son noktaları, yon: başparmağın yanı"""
     (x0, y0), (x1, y1) = A[-2], A[-1]; n = math.hypot(x1-x0, y1-y0)+1e-6; d = ((x1-x0)/n, (y1-y0)/n); k = r/6.; o = lambda a, b: (x1+k*(d[0]*a-d[1]*b*yon), y1+k*(d[1]*a+d[0]*b*yon))
@@ -113,8 +113,8 @@ def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', basli
         bas(p, 0, 147, 1.02, 1, sakal, baslik, agiz, kork, goz, bas_eg, rk, al=al)
         a1 = kol1 or ([(16, 120), (36, 100), (51, 92)] if degnek else [(16, 120), (31, 94), (30-f*9, 72)]); q = uzuv(a1, [23, 21, 14]); p.dol(q, ((0, 80), (36, 100), K0, K1), al); p.cz([(a1[0][0]-8, a1[0][1]), (a1[1][0]-9, a1[1][1]), (a1[2][0]-6, a1[2][1])], 1.8, KOY, al=.8); elcik(p, a1, 6.3, al, 1)
     iz(p, ((-35, 5), (-28, 50), (-26, 96), (-20, 128), (-14, 150), (0, 178)), u, v, s, ay); iz(p, ((0, 178), (16, 150), (20, 128), (24, 96), (27, 50), (35, 5)), u, v, s, ay)
-VEZ = dict(kaf=(NARC, MERC), ic=LACI, baslik=(NARC, SARI), sakal=R('d8c4a0'), kus=TURK)
-IHT = [dict(kaf=(LACI, TURK), ic=AMB, baslik=(AMB, AK), kus=NARC), dict(kaf=(TUR, SARI), ic=NARC, baslik=(TURK, AK), kus=LACI), dict(kaf=(R('5d2a4a'), PEM), ic=AMB, baslik=(MERC, SARI), kus=SARI)]
+VEZ = dict(kaf=(R('4b3184'), R('8a5cb8')), ic=R('2f8a78'), baslik=(R('2f8a78'), R('e9d9a8')), sakal=R('8d8791'), tel=R('4a4350'), kus=AMB)   # kırmızı kaftan + ak sakal küçük boyda Noel Baba okunuyordu
+IHT = [dict(kaf=(LACI, TURK), ic=AMB, baslik=(AMB, AK), kus=NARC), dict(kaf=(TUR, SARI), ic=NARC, baslik=(TURK, AK), kus=LACI), dict(kaf=(R('5d2a4a'), PEM), ic=AMB, baslik=(LACI, TURK), kus=SARI)]
 BLK = dict(kaf=(R('27566a'), TURK), ic=AMB, baslik=(TUR, SARI), kus=TUR)
 def kiz(p, u, v, s=1., ay=1, t=0., yuru=0., rk=(LACI, TURK, SARI), kol1=None, kol2=None, goz=1., eg=0., orta=True, al=1.):
     """ayakta genç kız (150 boy), dörtte üç dönük"""

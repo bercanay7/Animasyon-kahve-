@@ -38,3 +38,10 @@
 - **C → D:** son ışıklı pencere odanın duvarına aynı boyda oturur ve vezire dönüşür.
 - **Kılıcın balçağı** yuvarlak tabla (eskisi hilale benziyordu); eşikteki eller başparmak görünsün diye yükseltildi.
 - **Sırada:** aynı dilin D–K'ye taşınması.
+
+## Dış göz: eski merkezin notları (26 Aralık; önceki sürüme bakmış, karede doğrulananlar)
+- **Yapıldı, renkler:** vezir (kırmızı kaftan, ak sakal, kırmızı tepeli başlık) küçük boyda Noel Baba okunuyordu. Artık mor kaftan, yeşil tepeli başlık, kır sakal; tüccarın başlığı mavi, üçüncü ihtiyarınki de.
+- **Yapılacak:** 87–96 boş duvarda tek figür (doğru, D01 baştan kurulacak). Şehrazat aynı kadrajda uzun duruyor; gece gece yeri, eli ve yüzüne vuran ışık değişsin. Duvardaki insanlar odanın zenginliğine çıkmalı (nokta göz, düz yüz).
+- **Geçiş fikirleri, denenecek:** F → G kefen bezi açılıp tüccarın yolu olur; G07 → H balığın pulları pencerenin kafesi olur.
+- **Alınmadı:** C → D'de pencere kemerinin kapı olması. Pilotta son pencere vezirin kendisine dönüşüyor, daha doğrudan.
+- **Kavrayan yumruklar:** pilotta eller öne gelince okunuyor (42–48); alttan yarım göründükleri yerlerde hâlâ zayıf, D–K'de aynı yükseklik kullanılacak.

@@ -1,7 +1,7 @@
 """G: ikinci gece. Tüccarın bir yılı, üç ihtiyar, kılıcın hurma dalına dönmesi, gölgenin bize bağlanması."""
 from sahne import *
 G1, G2, G3, G4, G5, G6, G7, G8, G9 = [Z[f'G0{i}'][0] for i in range(1, 10)]; GS = AN['Gson']; YL = sz('G02', 'yıl'); SON2 = sz('G02', 'sonra'); KOL2 = sz('G02', 'Kolunun'); IHT_ = sz('G03', 'üç'); DEM = sz('G03', 'demişler'); IND = sz('G04', 'indirmiş'); OLD = sz('G05', 'öldürecek'); VZG = sz('G05', 'vazgeçen'); BLK_ = sz('G07', 'balıkçının')
-TUC = dict(kaf=(AMB, SARI), ic=MERC, baslik=(MERC, SARI), kus=NARC); YV = 84.; BY = 1.22
+TUC = dict(kaf=(AMB, SARI), ic=MERC, baslik=(LACI, TURK), kus=NARC); YV = 84.; BY = 1.22
 def _yuru(t, a, b, x0, x1): u = np.clip((t-a)/(b-a), 0, 1); return kar(x0, x1, u), (1. if 0 < u < 1 else 0.)
 def tel(p, x, yb, B, t, u, i, w=13.):
     """ihtiyarın sakalı uzar: yerden yatay akar, cinin tüccara uzanan bileğine dolanır; üstünde küçük bir hayvan yürür"""
