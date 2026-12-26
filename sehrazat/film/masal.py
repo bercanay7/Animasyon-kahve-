@@ -6,14 +6,24 @@ AK, SARI, AMB, TUR, MERC, NARC, KOY, YES, YESK, TURK, LACI, PEM = map(R, ('ffe6b
 TENI = R('f0b77c')
 kr = lambda A, B, u: [(a[0]+(b[0]-a[0])*u, a[1]+(b[1]-a[1])*u) for a, b in zip(A, B)]
 def iz(p, P, x=0, y=0, s=1., ay=1, pay=1.): p.B.append(([(x+a*s*ay, y+b*s) for a, b in P], pay))
-def agac(p, u, v, s=1., t=0., al=1., mev=0.):
+_DAL = ((-76, -6, 40), (-58, 30, 26), (-38, -40, 34), (-16, 58, 10), (34, -42, 34), (72, 30, 26), (90, -8, 42), (46, 54, 12), (14, 66, 6))
+def dal(p, u, v, s=1., t=0., j=6, r=(YES, YESK)):
+    """ağaçtan kopan tek dal (cinin kılıcı ondan olur)"""
+    a, b, c = _DAL[j]; sw = 3*math.sin(t*1.3+j*.9); A, B, C_ = np.array((13., 118.)), np.array((13+a*.52, 118+b*.45+c+sw)), np.array((13+a, 118+b+sw*1.6)); n = 16; X = [(1-w)**2*A+2*w*(1-w)*B+w*w*C_ for w in np.linspace(0, 1, n)]
+    with p.yer(u, v, s):
+        for i in range(1, n):
+            d = X[i]-X[i-1]; d = d/(np.hypot(*d)+1e-6); no = np.array((-d[1], d[0])); h = 15*math.sin(math.pi*(i/n)**.7)+2
+            for y in (-1, 1): p.dol(cok([X[i-1], X[i-1]+no*y*h*.55+d*5, X[i]+no*y*h+d*7, X[i]]), ((13, 118), (13+a, 118+b), *r))
+        p.cz([tuple(x) for x in X], 1.7, KOY)
+def agac(p, u, v, s=1., t=0., al=1., mev=0., eksik=None):
     """hurma ağacı. mev: 0 yaz | 1 sarı | 2 çıplak, kar | 3 taze (ara değer geçer)"""
     m = mev % 4; W_ = [(YES, YESK), (R('e8a83c'), R('a0561e')), (R('b9c4c8'), R('6a7a86')), (R('c6d977'), R('6f9a3c'))]; i = int(m); f = m-i; kar_ = lambda a, b: skia.Color(*(int(kar((a >> k) & 255, (b >> k) & 255, f)) for k in (16, 8, 0))); Y0, Y1_ = (kar_(int(W_[i][j]), int(W_[(i+1) % 4][j])) for j in (0, 1))
     with p.yer(u, v, s), p.kat(al):
         al = 1.; g = egri([(-9, 0), (-7, 40), (1, 86), (9, 120), (17, 118), (11, 82), (5, 40), (9, 0)], True, .4); p.dol(g, ((-8, 0), (18, 0), R('5e3820'), R('b07a44')), al)                 # turuncu gövde siyah halkayla kaplan bacağına benziyordu
         with p.icinde(g):
             for i in range(11): y = 9+i*10; x = 13*(y/118)**1.5; p.cz([(x-10, y+3), (x-3, y-1.5), (x+2, y+3)], 1.5, R('3c2214')); p.cz([(x, y+7), (x+5, y+3), (x+11, y+7.5)], 1.5, R('3c2214'))
-        for j, (a, b, c) in enumerate(((-76, -6, 40), (-58, 30, 26), (-38, -40, 34), (-16, 58, 10), (34, -42, 34), (72, 30, 26), (90, -8, 42), (46, 54, 12), (14, 66, 6))):
+        for j, (a, b, c) in enumerate(_DAL):
+            if j == eksik: continue
             sw = 3*math.sin(t*1.3+j*.9); A, B, C_ = np.array((13., 118.)), np.array((13+a*.52, 118+b*.45+c+sw)), np.array((13+a, 118+b+sw*1.6)); n = 16; X = [(1-w)**2*A+2*w*(1-w)*B+w*w*C_ for w in np.linspace(0, 1, n)]; L = []
             for i in range(1, n):
                 d = X[i]-X[i-1]; d = d/(np.hypot(*d)+1e-6); no = np.array((-d[1], d[0])); h = 15*math.sin(math.pi*(i/n)**.7)+2
@@ -130,7 +140,18 @@ def duman(K, G):
     for i in range(n+1): o = m.getPosTan(L*i/n)[0]; q.addOval(skia.Rect(o.x()-g[i]/2, o.y()-g[i]/2, o.x()+g[i]/2, o.y()+g[i]/2))
     try: return skia.Simplify(q) or q
     except RuntimeError: return q                                          # bazı karelerde skia birleştiremiyor; aynı yönlü daireler dolguda zaten tek biçim
-def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0., kilic=1., v=54., agiz=None, bilek=False, dalli=1., kuy=70.):
+def _palaK(kk):
+    hx, hy = kar(214, 246, kk)+112*math.sin(math.pi*kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
+    def K_(l, w): e = 78*(l/440)**2; return (hx+l*math.cos(c)-(w+e)*math.sin(c), hy+l*math.sin(c)+(w+e)*math.cos(c))
+    return hx, hy, K_
+def _pala(p, K_, al=1.):
+    q = egri([K_(8, -7), K_(120, -10), K_(240, -12), K_(340, -12), K_(400, -2), K_(446, 14), K_(396, 13), K_(330, 10), K_(230, 8), K_(120, 7), K_(8, 7)], True, .4); p.dol(q, AK, .22*al, 7); p.dol(q, (K_(0, 0), K_(400, 0), R('f2dcb0'), AK), al); p.cz([K_(24, 1), K_(150, 0), K_(280, 0), K_(400, 7)], 2., TUR, al=al); p.cz([K_(4, -28), K_(12, -12), K_(12, 12), K_(20, 28)], 9, SARI, .4, .4, al=al); p.cz([K_(-44, -6), K_(6, 0)], 11, NARC, .8, .8, al=al); p.dol(elips(*K_(-48, -7), 7), SARI, al)
+def pala(p, u, kol=0., v=54.):
+    with p.yer(u, v, 1.): p.C.translate(0, -54); _pala(p, _palaK(ss(kol))[2])
+def pala_nokta(u, kol=1., v=54.):
+    """palanın dış çizgisi, masal düzleminde"""
+    K_ = _palaK(ss(kol))[2]; q = egri([K_(8, -7), K_(120, -10), K_(240, -12), K_(340, -12), K_(400, -2), K_(446, 14), K_(396, 13), K_(330, 10), K_(230, 8), K_(120, 7), K_(8, 7)], True, .4); return ornek(q, 120)+(u, v-54)
+def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0., kilic=1., v=54., agiz=None, bilek=False, dalli=1., kuy=70., elde=True):
     """dumandan yükselen cin; başı tavanda. boy 0..1 yükselir, kol 0..1 kılıcı kaldırır, keyif 0..1 dinler, yumuşar. kilic: kılıcın görünürlüğü"""
     b = ss(boy); nf = math.sin(t*1.5)
     with p.yer(u, v, 1.), p.kat(al*min(1., boy*3)):
@@ -158,13 +179,11 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
         pence(1)
         if bos_el: pence(-1)
         # ---- sağ kol: kılıç başın üstünden geçer
-        kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy = kar(214, 246, kk)+112*math.sin(math.pi*kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
-        # palanın yayı: kabzadan uca kıvrılan ince çelik
-        def K_(l, w): e = 78*(l/440)**2; return (hx+l*math.cos(c)-(w+e)*math.sin(c), hy+l*math.sin(c)+(w+e)*math.cos(c))
+        kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy, K_ = _palaK(kk); kilic = kilic if elde else 0.
         def kilicla():
-            q = egri([K_(8, -7), K_(120, -10), K_(240, -12), K_(340, -12), K_(400, -2), K_(446, 14), K_(396, 13), K_(330, 10), K_(230, 8), K_(120, 7), K_(8, 7)], True, .4); p.dol(q, AK, .22*kilic, 7); p.dol(q, (K_(0, 0), K_(400, 0), R('f2dcb0'), AK), kilic); p.cz([K_(24, 1), K_(150, 0), K_(280, 0), K_(400, 7)], 2., TUR, al=kilic); p.cz([K_(4, -28), K_(12, -12), K_(12, 12), K_(20, 28)], 9, SARI, .4, .4, al=kilic); p.cz([K_(-44, -6), K_(6, 0)], 11, NARC, .8, .8, al=kilic); p.dol(elips(*K_(-48, -7), 7), SARI, kilic)
+            _pala(p, K_, kilic)
             iz(p, (K_(10, -7), K_(210, -8), K_(400, -2), K_(446, 14), K_(206, 8), K_(10, 7)), u, v-54, 1, 1, 1.6)
-        if not bos_el: kl = uzuv([(188, 312), (dx, dy), (hx, hy)], [76, 60, 40], 22); p.dol(kl, ((190, 300), (300, 380), TUR, SARI)); p.cz([(206, 310), (dx-14, dy-6), (hx-4, hy-20)], 4)
+        if not bos_el: kl = uzuv([(188, 312), (dx, dy), (hx, hy)], [76, 60, 40], 22); p.dol(kl, ((190, 300), (300, 380), TUR, R('e07a34'))); p.cz([(206, 310), (dx-14, dy-6), (hx-4, hy-20)], 4)
         # ---- baş
         gx, gy = bak; yu = 4*nf
         with p.yer(0, 386+yu, .98):
@@ -184,7 +203,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
             for a in (-1, 1): q = uzuv([(a*3, 5), (a*34, 6), (a*66, -14+16*keyif), (a*104, 6+12*keyif)], [9, 20, 17, 2], 16); p.dol(q, KOY); q = uzuv([(a*5, 7), (a*34, 8), (a*66, -11+16*keyif), (a*100, 7+12*keyif)], [6, 13, 10, 1], 16); p.dol(q, ((0, 0), (a*100, 0), MERC, SARI))
             for i in range(9):                                            # sakal: duvara akan alev
                 a = -1+2*i/8; s_ = 9*math.sin(t*2.4+i*1.2); h = 110-46*abs(a)+14*math.sin(i*2.2); q = uzuv([(a*52, -18-14*(1-a*a)), (a*50+s_*.4, -30-h*.5), (a*30+s_, -26-h)], [21, 18, 3], 14); p.dol(q, ((a*50, -20), (a*30, -30-h), MERC, SARI)); p.cz([(a*54, -22), (a*50+s_*.4, -30-h*.45), (a*34+s_, -26-h*.8)], 2.6, KOY, al=.8)
-        DL = 470*(1-kilic) if dalli else 0.                               # dalın ilerlediği yer (kabzadan uca)
+        DL = 470*(1-kilic) if dalli and elde else 0.                               # dalın ilerlediği yer (kabzadan uca)
         if kilic > .01:
             if DL > 0:
                 with p.icinde(cok([K_(DL, -160), K_(560, -160), K_(560, 200), K_(DL, 200)])): kl_ = kilic; kilic = 1.; kilicla(); kilic = kl_

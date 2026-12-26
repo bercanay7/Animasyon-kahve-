@@ -28,3 +28,13 @@
 - Şehrazat'ın ezgisi (Uşşak) hep karar sesinden bir önce kesilir; karar sesi filmde bir kez, J05'te son delik açılırken duyulur.
 - Sönen pencerelerin çınlaması ile masalları çizen beneklerin çınlaması aynı seslerdir.
 - Gece cırcır böceği, sabah kuş sesi. I07'de gerçek sessizlik.
+
+## Her şey birbirine dönüşür (26 Aralık, kullanıcının önerisi)
+- **Karar:** sahneler kesilmez ve erimez, bir sonrakine dönüşür. Neden: bütün masallar aynı ışıkla çiziliyor; kesme bu fikri bozuyordu. Motor `film/donus.py` (iki resmin dış çizgisi birbirine akar, içleri o çizgiyle bükülür).
+- **A:** atılan çekirdek ikiye bölünüp cinin gözleri olur, gövde gözlerden dışarı doğar. Hurma dalı kopup kılıç olur. Sabah olunca kılıç duvardan kopar, Şehrazat'ın önünden süzülüp kralın dizine iner. Kapanan gözün son ışık çizgisi dağılıp adı yazar.
+- **B:** ad → lamba → küpler → halı; halı duvardan inip odanın halısı olur. Şehrazat'ın dış çizgisi kralın penceresine açılır, duvardaki benekler şehrin ışıklarına konar.
+- **C:** göz kırpmalar kalktı (bozuk video gibi duruyordu). Pencereler göz gibi kapanır, çıkan kıvılcım bakışı öteki pencereye taşır. Dört pencerede dört ayrı kız var (saçını tarayan, okuyan, mum üfleyen, yıldızlara bakan); J03'te geri dönecekler. Sönen bin ışık gökte satır olur, "yok" sözünde silinir. Aldatma yalnız perdede iki gölgedir: kral kimseyi görmez.
+- **C01:** "halkının sevdiği biriydi" sözünde halk fenerleriyle pencerenin altına toplanır; beş saniyelik durağan şehir kalkmış oldu.
+- **C → D:** son ışıklı pencere odanın duvarına aynı boyda oturur ve vezire dönüşür.
+- **Kılıcın balçağı** yuvarlak tabla (eskisi hilale benziyordu); eşikteki eller başparmak görünsün diye yükseltildi.
+- **Sırada:** aynı dilin D–K'ye taşınması.

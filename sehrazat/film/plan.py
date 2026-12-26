@@ -1,6 +1,6 @@
 """Plan listesi: (başlangıç, 'dosya.fonksiyon', (geçiş, süre))"""
-from sahne import *
-PLAN = [(0., 's_ab.A'), (AN['ad']+.2, 's_ab.AD'), (B['B'], 's_ab.B_', ('ac', .7)), (B['C'], 's_cd.C', ('sag', .9)), (B['D'], 's_cd.D', ('eri', .7))]
+from sahne import *; import s_ab as _ab, s_cd as _cd
+PLAN = [(0., 's_ab.A'), (_ab.TI, 's_ab.B_'), (_cd.W0, 's_cd.C'), (B['D']+.02, 's_cd.D', ('eri', .40))]
 PLAN += [(B['E'], 's_ef.E', ('eri', .6)), (B['F'], 's_ef.F', ('sol', .8))]
 PLAN += [(B['G'], 's_g.G', ('goz', 1.0)), (Z['G09'][1]+1.4, 's_h.H', ('goz', .6)), (B['H'] if False else Z['H04'][0]-.3, 's_h.H_sehir', ('sag', .8))]
 import s_i as _i

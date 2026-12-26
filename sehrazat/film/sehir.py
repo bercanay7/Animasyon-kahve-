@@ -41,7 +41,7 @@ def _senlik():
         if len(L) >= 26: break
     return L
 _SENLIK = _senlik()
-def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960, 540, 1.), kivil=None, senlik=0., gos=0., parla=None):
+def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960, 540, 1.), kivil=None, senlik=0., gos=0., parla=None, ek=None, ek0=None):
     """k_: 1000 pencerenin yanması 0..1; b_: dönenlerin pencereleri; kervan: yoldaki fenerlerin yeri (0..1 dizi);
     gos: sönük kalan pencerelerin görünürlüğü 0..1; parla: her sönük pencerenin soğuk parıltısı -> doğrusal kare"""
     cx, cy, z = bak; s, c = _yuzey(); p = skia.Paint(AntiAlias=True); R_ = lambda a, b: skia.Color(*(int(kar(v, w, gun)) for v, w in zip(a, b)))
@@ -56,7 +56,7 @@ def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960
     kara, ko = R_((10, 12, 26), (84, 60, 62)), 1.
     for x, y, b in PK: _pen(c, x, y, b, kara, .9)
     for x, y, b in PB: _pen(c, x, y, b, kara, .9)
-    _pen(c, *SARAY, kara); _pen(c, *VEV, kara); im = _dizi(s); im = im*(.9 if gun < .5 else 1.05)
+    _pen(c, *SARAY, kara); _pen(c, *VEV, kara); ek0 and ek0(c); im = _dizi(s); im = im*(.9 if gun < .5 else 1.05)
     # ışık katı
     s, c = _yuzey(); c.translate(960-cx*z, 540-cy*z); c.scale(z, z); A_ = skia.Color(255, 178, 84); ti = lambda i: .82+.18*math.sin(t*(2.1+i % 5*.4)+i)
     if k_ is not None:
@@ -67,6 +67,7 @@ def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960
             if g > .02: _pen(c, x, y, b, skia.Color(255, 190, 104), g*ti(i+7))
     if saray > .02: _pen(c, *SARAY, A_, saray)
     if vezir > .02: _pen(c, *VEV, A_, vezir*ti(3))
+    if ek: ek(c)
     if kervan is not None:
         m = skia.PathMeasure(yl, False); L = m.getLength()
         for i, q in enumerate(kervan):

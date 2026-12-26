@@ -194,8 +194,8 @@ def kilic(v, y=0., x=0., cik=0., isik=1., par=0.):
     b = K_+cik+x
     v.dol(uzuv([(b+20, Y+2), (b+400, Y), (b+900, Y-2)], [42, 46, 52]), R('241a20'), ((b, Y), (b+500, Y), F(.8), F(.3)), .4)
     for i in range(27): v.cz([(b+44+i*30, Y-25), (b+58+i*30, Y+2), (b+46+i*30, Y+27)], 6, R('7a5626'), .4, .4, F(max(.12, .8-.025*i)), .5)
-    # balçak: uçları kıvrık (haç gibi durmasın)
-    v.dol(egri([(b+2, Y-34), (b+20, Y-60), (b+46, Y-72), (b+52, Y-60), (b+34, Y-42), (b+34, Y+44), (b+16, Y+64), (b-10, Y+76), (b-14, Y+64), (b+2, Y+42), (b-6, Y)], True), ALT, ((b, Y-60), (b+30, Y+60), F(1.), F(.45)), .72)
+    # balçak: yuvarlak tabla (haç da hilal de okunmasın)
+    v.dol(elips(b+20, Y, 21, 66), ALT, ((b, Y-60), (b+30, Y+60), F(1.), F(.45)), .72); v.cz(elips(b+20, Y, 13, 52), 4, R('6b4a1e'), 1, 1, F(.5), .4, True); [v.dol(elips(b+20+15*math.cos(a), Y+57*math.sin(a), 3.6), INCI, F(.8), .7) for a in np.arange(0, 6.2, 6.283/8)]
     if par > 0: v.isik(egri([(-60+x, Y-32), (1900, Y-32), (1900, Y+36), (-60+x, Y+36)], True, .1), F(.9), 0, par*.7, 6, e=par*.10)
 def tepsi(v, y=0., isik=1., t=0.):
     """iki elle tutulan bakır tepsi: hurma, nar"""

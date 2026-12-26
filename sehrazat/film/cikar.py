@@ -6,7 +6,7 @@ D = os.path.dirname(os.path.abspath(__file__)); OLC = os.environ.get('OLC', '1')
 S = [p[0] for p in plan.PLAN]+[SON]; P = []
 for a, b in zip(S, S[1:]):
     n = max(1, round((b-a)/4.)) ; c = [round((a+(b-a)*i/n)*FPS) for i in range(n+1)]; P += [(x, y) for x, y in zip(c, c[1:]) if y > x]
-oku = lambda f: open(f'{D}/{f}').read(); SAHNE = sorted(os.path.basename(f) for f in glob.glob(D+'/s_*.py')); ORTAK = ''.join(oku(f) for f in ('isik.py', 'kisi.py', 'masal.py', 'esya.py', 'sehir.py', 'saat.py', 'sahne.py', 'film.py', 'plan.py'))+open(SEH+'/veri/zaman.json').read()+OLC+str(FPS)
+oku = lambda f: open(f'{D}/{f}').read(); SAHNE = sorted(os.path.basename(f) for f in glob.glob(D+'/s_*.py')); ORTAK = ''.join(oku(f) for f in ('isik.py', 'kisi.py', 'masal.py', 'esya.py', 'sehir.py', 'saat.py', 'sahne.py', 'donus.py', 'film.py', 'plan.py'))+open(SEH+'/veri/zaman.json').read()+OLC+str(FPS)
 def imza(t):
     """ortak dosyalar, saat, ölçek ve o parçanın sahne dosyaları (erimede önceki sahne de çizilir)"""
     i = max(k for k, q in enumerate(plan.PLAN) if q[0] <= t+1e-6); m = {plan.PLAN[k][1].split('.')[0]+'.py' for k in (i, max(0, i-1))}; m |= {f for f in SAHNE for g in set(m) if re.search(r'import '+f[:-3]+r'\b', oku(g))}
