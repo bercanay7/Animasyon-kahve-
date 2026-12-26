@@ -64,3 +64,7 @@ def ekran_savrul(M, u, t, n=300, yay_=70., r=2.4, renk=(1., .78, .42)):
     for (x, y), q in zip(p, s): cn.drawCircle(float(x), float(y), float(r*(.6+.8*q[3])), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*renk, float(g*(.35+.65*q[1])))))
     I = s_.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(f32)/255; return I*2.2+yay_buyuk(I, 12)*1.4
 __all__ = [n for n in dir() if not n.startswith('__')]
+def ekran_yol(P, w=5., renk=(1., .95, .88), g=1., hale=14, hg=1.2):
+    """havada parlayan açık çizgi (ekran birimi)"""
+    s, c = _yuzey(); q = skia.Path(); q.moveTo(*map(float, P[0])); [q.lineTo(*map(float, x)) for x in P[1:]]; c.drawPath(q, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join, Color4f=skia.Color4f(*renk, 1.))); I = s.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3].astype(f32)/255; return (I+yay_buyuk(I, hale)*hg)*g
+__all__ = [n for n in dir() if not n.startswith('__')]

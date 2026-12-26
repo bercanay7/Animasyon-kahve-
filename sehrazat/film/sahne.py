@@ -31,8 +31,10 @@ def kadin(T, k, t, X=SX, Y=SY, Z_=SZ, **q):
     if y < 1700: sehrazat(T, x, y+2*math.sin(t*1.5), s, t=t, **q)
     return x, y, s
 def kardes(T, k, t, X=DX, Y=DY, Z_=DZ_, **q): q.setdefault('rk', DUN_R); q.setdefault('kucuk', 1); q.setdefault('agiz', konus(t, 'D')); q.setdefault('kirp', kirpma(t, 1.9, 4.3)); q.setdefault('don', .45); x, y, s = yerles(k, X, Y, Z_, .070); sehrazat(T, x, y+2*math.sin(t*1.3+1), s, t=t, **q)
+ELSIZ = [False]                                                          # I08-I09: sahneler elsiz çizilir, eller bir kez üstte durur
 def eller(T, t, poz='kilic', y=0., x=0., isik=1., cik=0., bas=0., par=0., vur=None, it=0., nesne=True, rot=0.):
     """kralın elleri; her planda karenin iki alt köşesinde"""
+    if ELSIZ[0]: return
     y = y+3.2*math.sin(t*1.35)+1.6*math.sin(t*.7); x_ = 1.5*math.sin(t*.9)
     if poz in ('kilic', 'tepsi'):
         if nesne: kilic(T, y=y, x=x_, cik=cik, isik=isik, par=par) if poz == 'kilic' else tepsi(T, y=y, isik=isik, t=t)
@@ -71,6 +73,11 @@ def un(im, u, t=0.):
     m = np.clip((_GUR-(u*1.35-.2))/.16, 0, 1)[..., None]; M = np.float32([[1, 0, 10*u*OLC], [0, 1, 46*u*u*OLC]]); return cv2.warpAffine(im*m, M, (PW, PH), borderMode=cv2.BORDER_REPLICATE)*(1-u*.35)
 def sabah(t, t0, s=1.5): return ss((t-t0)/s)
 def kare_(k, T, t, resim=None, ben=None, fener=.9, gun=0., resim_g=3.0, ust=None, ton=1., gece=1., gunrenk=None, leke=1.): return birles(k, T, ben, resim, fener*(1-.85*gun), gun, gece, t, gunrenk, resim_g, ust, leke, ton)
+def kare_c(k, L, t, resim=None, ben=None, fener=.9, gun=0., resim_g=3.0, ust=None, ton=1., gece=1., gunrenk=None, leke=1.):
+    """kare_ gibi, ama figürler kat kat (Tuval ya da (renk, ışık) dizisi)"""
+    f = fener*(1-.85*gun); im, ya = zemin(k, ben, resim, f, gun, gece, t, gunrenk, resim_g, leke)
+    for q in L: im = uzerine(im, q, f, gun, gece, t, gunrenk, ya)
+    return bitir(im, t, ust, ton)
 def yazi_yol(s, boy, x, y, al=0.):
     f = skia.Font(CZ, boy); q = skia.Path(); g = f.textToGlyphs(s); w = f.getWidths(g); X = x-(sum(w)+al*(len(s)-1))/2
     for a, b in zip(g, w):

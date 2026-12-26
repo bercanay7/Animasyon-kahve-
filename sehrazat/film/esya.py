@@ -91,7 +91,7 @@ def yaprak(p, x, y, s=1., rot=0., al=1., th=0, kiv=0.):
     with p.yer(x, y, s, rot), p.kat(al):
         k = math.cos(kiv); g = egri([(-34*k, -46), (0, -50), (35*k, -45), (32*k, 0), (35*k, 47), (2, 44), (-34*k, 48), (-31*k, 4)], True, .08); p.dol(g, ((-34, 0), (34, 10), SARI, AK))
         for i in range(6): satir(p, (-24+14*((i*7+th*3) % 5 == 0))*k, 24*k, 33-i*12.5, 2.8, .85, th*7+i)
-def kutu(p, u, v, s=1., ac_=0., al=1.):
+def kutu(p, u, v, s=1., ac_=0., al=1., ciz=1.):
     """kütüphane kutusu, hafif yandan; ac_ 0..1 kapak kalkar. Etiketin üstü çizilidir"""
     with p.yer(u, v, s), p.kat(al):
         Y = 62; K = R('16344f')
@@ -100,7 +100,7 @@ def kutu(p, u, v, s=1., ac_=0., al=1.):
             p.dol(cok([(-104, Y-2), (104, Y-2), (126, Y+28), (-80, Y+28)]), K); p.dol(cok([(-104, Y-2), (104, Y-2), (126, Y+28), (-80, Y+28)]), SARI, .75*ac_, 9)
         else: p.dol(cok([(-106, Y), (106, Y), (130, Y+28), (-80, Y+28)]), ((-100, 0), (120, 0), TURK, R('6cc0b4')))
         p.dol(cok([(104, Y), (128, Y+27), (128, -34), (104, -60)]), K); p.dol(cok([(-104, Y), (104, Y), (104, -60), (-104, -60)]), ((-100, 0), (100, 0), LACI, TURK)); p.dol(cok([(-106, Y), (106, Y), (106, Y-13), (-106, Y-13)]), R('17506a')); [p.dol(cok([(a-7, Y+1), (a+7, Y+1), (a+7, Y-24), (a-7, Y-24)]), SARI) for a in (-70, 70)]
-        p.dol(cok([(-48, 28), (47, 30), (46, -26), (-47, -27)]), AK); [p.cz([(-36, 16-i*14), (0, 17-i*14), (34-i*9, 16-i*14)], 3.4, R('5a2412'), .7, .7) for i in range(3)]; p.cz([(-52, 32), (0, -2), (54, -32)], 5, MERC, .7, .4, al=.85)
+        p.dol(cok([(-48, 28), (47, 30), (46, -26), (-47, -27)]), AK); [p.cz([(-36, 16-i*14), (0, 17-i*14), (34-i*9, 16-i*14)], 3.4, R('5a2412'), .7, .7) for i in range(3)]; ciz > .03 and p.cz([(-52, 32), (-52+53*ciz, 32-32*ciz), (-52+106*ciz, 32-64*ciz)], 6, MERC, .7, .4, al=.9)
 def hayvan(p, x, y, s, tur, t, al=1., ay=1, rk=None):
     """küçük, yürüyen dört ayaklı: 0 ceylan, 1 köpek, 2 katır"""
     r = rk or (AMB, KOY, NARC)[tur]; f = math.sin(t*6); b = (0, -3, 4)[tur]
