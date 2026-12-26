@@ -27,9 +27,9 @@ def s_iki(t):
     return O
 ekle(b('O01', -.85), s_iki, 1.8, kam=[(b('O01'), 960, 540, 1.0), (sz('O01', 'aynı'), 960, 540, 1.0), (sz('O01', 'suçlu')+.4, 960, 540, 1.10), (sz('O01', 'Biri')+.3, 880, 540, 1.05), (sz('O01', "Galileo'ydu"), 1080, 520, 1.08), (s('O01', .5), 1120, 500, 1.15)])
 def s_arka(t):
-    a = b('O02'); f = sz('O02', 'soru')-.2; u = min(1, max(0, (t-f)/.9)); c = math.cos(math.pi*u); O = list(_agac)+[p.kop(ton=p.ton-.35) for p in goz_b(NX[0], _PK)+goz_b(NX[1], _PG)]; g = ara(t, a-.4, a+.5); q = zarf() if c > 0 else [Parca(kutu(-310, -200, 620, 400), 'fildis', 8930, .1, .8, -.04, dikis=1.1)]+[Parca(serit([(-200, y), (0, y-2), (200, y)], (1, 3.5, 1), 5), 'agac', 8931+i, ton=-.1, dikis=0, a=.8*ara(t, sz('O02', 'adam')+i*.25, sz('O02', 'yaptı')+i*.25)) for i, y in enumerate((-50, 10, 70))]
+    a = b('O02'); f = sz('O02', 'belli')-.35; u = min(1, max(0, (t-f)/.9)); c = math.cos(math.pi*u); O = list(_agac)+[p.kop(ton=p.ton-.35) for p in goz_b(NX[0], _PK)+goz_b(NX[1], _PG)]; g = ara(t, a-.4, a+.5); q = zarf() if c > 0 else [Parca(kutu(-310, -200, 620, 400), 'fildis', 8930, .1, .8, -.04, dikis=1.1)]+[p.kop(a=p.a*v) for s_, y, v, r0 in (('BU ADAM', -18, ara(t, sz('O02', 'Bu')-.1, sz('O02', 'Bu')+.15), 8931), ('NE YAPTI?', 96, ara(t, sz('O02', 'ne')-.1, sz('O02', 'ne')+.15), 8950)) if v > 0 for p in harfler(s_, 0, y, 86, 'kizil', y0=r0, ton=-.05)]
     return O+T(q, tasi(960, 540+500*(1-g))@don(-.04)@olc(1.5*max(.04, abs(c)), 1.5))
-ekle(b('O02', -.6), s_arka, 1.3, kam=[(b('O02'), 960, 540, 1.0), (sz('O02', 'yaptı'), 960, 540, 1.15), (s('O02', .5), 960, 540, 1.35)])
+ekle(b('O02', -.6), s_arka, 1.3, kam=[(b('O02'), 960, 540, 1.0), (sz('O02', 'yaptı'), 960, 540, 1.10), (s('O02', .5), 960, 540, 1.22)])
 def s_duk2(t):
     a = b('O03'); T0 = b('L07'); tt = float(np.interp(t, [a-1, a+1.4, sz('O03', 'yaptığını')+.5, sz('O03', 'kimin')-.2, sz('O03', 'istediğini')+.7, a+8], [T0+6.6, T0+7.6, T0+9.4, T0+10.1, T0+12.3, T0+12.6])); v = sz('O03', 'Yine')-.2; u = (t-v)/3.6
     return s_duk(tt, T(tahtirevan(t, 'bos', 1.), tasi(1950-900*u, 700)@olc(.62)) if u > 0 else [], ara(t, sz('O03', 'verdi')-.1, sz('O03', 'verdi')+.9))
@@ -47,12 +47,12 @@ FY = [df_florin, df_savas, df_medal, lambda: df_yigin(1.), df_mezar, df_bakir]
 def s_ucuncu(t):
     """fiyatlar, isteneni bırakıp kapıyı açanın yanına iner"""
     from s_c import df_cosimo; from s_h import df_katil; from s_i import df_cem; from s_j import df_mik
-    k0 = sz('O05', 'Kapıyı')-.35; O = list(defter_sayfa())+df_cosimo()+df_lorenzo()+df_katil()+df_cem()+df_mik()+df_gal()+bos_(7); O += acan(0, 'yonetici')+acan(1, 'halk')+acan(2, 'fatih')+acan(3, 'papa')+acan(4, 'klem')+acan(5, 'duk')+sutun7()
+    k0 = sz('O05', 'Kapıyı')-.35; O = list(defter_sayfa())+df_cosimo()+df_lorenzo()+df_katil()+df_cem()+df_mik()+df_gal()+bos_(7); O += acan(0, 'yonetici')+acan(1, 'halk')+acan(2, 'fatih')+acan(3, 'papa2')+acan(4, 'klem')+acan(5, 'duk')+sutun7()
     for i, a_ in enumerate(('COSIMO', 'LORENZO', 'KATİL', 'CEM', 'MICHELANGELO', 'GALILEO')): O += ad_yaz(i, a_, boy=28 if i == 4 else 34)
     for i, f in enumerate(FY):
-        v = otur((t-k0-(5-i)*.17)/.75); x = goz_yer(i); e = 9*math.sin(t*22+i)*ara(t, k0-.7, k0)*(v <= 0); y = 696+(1022-696)*max(0, v); r = 1-.42*max(0, v); O += ([Parca(daire(x, y, 74*min(1, v*2), n=40), 'fildis', 8960+i, ton=-.05, yon=(-2.3, .3, .2), dikis=1., kalk=.4)] if v > 0 else [])+[p.kop(kalk=p.kalk+.5*(0 < v < 1)) for p in T(f(), tasi(x+e*.3, y)@olc(r)@tasi(-x, -706))]
+        v = otur((t-k0-(5-i)*.17)/.75); x = goz_yer(i); e = 9*math.sin(t*22+i)*ara(t, k0-.7, k0)*(v <= 0); y = 696+(1000-696)*max(0, v); r = 1-.42*max(0, v); x1 = x; x = x+138*max(0, v); O += ([Parca(daire(x, y, 66*min(1, v*2), n=40), 'fildis', 8960+i, ton=-.05, yon=(-2.3, .3, .2), dikis=1., kalk=.4)] if v > 0 else [])+[p.kop(kalk=p.kalk+.5*(0 < v < 1)) for p in T(f(), tasi(x+e*.3, y)@olc(r)@tasi(-x1, -706))]
     return O
-ekle(b('O05', -.75), s_ucuncu, 1.6, sinir=(-900, -500, 4900, 1700), kam=[(b('O05'), 2830, 640, 1.2), (sz('O05', 'baktım'), 1830, 560, .56), (sz('O05', 'istenen'), 1830, 520, .58), (sz('O05', 'sanıyordum'), 2560, 700, 1.05), (sz('O05', 'açanların'), 2580, 860, 1.15), (s('O05'), 2700, 900, 1.25), (s('O05', .9), 2830, 900, 1.3)])
+ekle(b('O05', -.75), s_ucuncu, 1.6, sinir=(-900, -500, 4900, 1700), kam=[(b('O05'), 2830, 640, 1.2), (sz('O05', 'Bedel'), 2360, 640, 1.08), (sz('O05', 'değeri'), 2100, 640, 1.12), (sz('O05', 'açanların'), 2420, 800, 1.12), (s('O05'), 2700, 900, 1.25), (s('O05', .9), 2830, 900, 1.3)])
 # ---- P: masa
 PX, PY = 960, 500
 _adam = siluet(sirt()[1]); _PA = uygula(tasi(PX, PY-150)@olc(1.12), _adam)

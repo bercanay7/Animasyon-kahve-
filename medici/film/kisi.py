@@ -18,7 +18,12 @@ KIM = dict(
     mik=dict(y=dict(burun=.2, kemer_=-1.1, cene=.2, yas=.8, ince=.5, ten='ten2', kasrenk='kara'), sac=('agac', 'kisa', -.35), sakal=('agac', .5, -.35), bas=None, renk='kara', ic='gri', ton=.14),
     duk=dict(y=dict(burun=.9, kemer_=.3, cene=.9, ten='ten', kasrenk='agac'), sac=('agac', 'omuz', -.1), sakal=('biyik', 0, 0), bas=None, renk='gece', ic='altin', ton=.08),
     galileo=dict(y=dict(burun=.7, kemer_=.1, yas=1., ten='ten', kasrenk='kalsedon'), sac=('kalsedon', 'ense', -.05), sakal=('kalsedon', 1.0, .02), bas=None, renk='kara', ic='fildis', ton=.16),
-    annamaria=dict(y=dict(burun=.6, kemer_=.2, yas=.9, cene=-.2, ten='ten', kasrenk='boz'), sac=('gri', 'topuz', .22), sakal=None, bas=None, renk='gece', ic='fildis', ton=.02),
+    annamaria=dict(y=dict(burun=.35, kemer_=-.55, yas=.55, cene=.5, ten='ten', kasrenk='boz'), sac=('fildis', 'kabarik', -.10), sakal=None, bas=None, renk='porfir', ic='kalsedon', ton=.08),
+    sonduk=dict(y=dict(burun=1.0, kemer_=.2, cene=1.7, yas=.8, ten='ten', kasrenk='boz'), sac=('fildis', 'peruk', -.16), sakal=None, bas=None, renk='kizil', ic='altin', ton=.0),
+    avr1=dict(y=dict(burun=1.2, kemer_=.3, cene=.6, yas=.5, ten='ten', kasrenk='boz'), sac=('fildis', 'peruk', -.12), sakal=None, bas=('uckose', 0), renk='porfir', ic='fildis', ton=.06),
+    avr2=dict(y=dict(burun=.6, kemer_=-.2, cene=1.2, yas=.2, ten='ten', kasrenk='boz'), sac=('fildis', 'peruk', -.06), sakal=None, bas=None, renk='lapis', ic='altin', ton=.04),
+    avr3=dict(y=dict(burun=1.0, kemer_=.7, cene=.2, yas=.7, ten='ten2', kasrenk='boz'), sac=('fildis', 'peruk', -.18), sakal=None, bas=('tac', 0), renk='yesil', ic='altin', ton=.04),
+    avr4=dict(y=dict(burun=.8, kemer_=.1, cene=.9, yas=.4, ten='ten', kasrenk='agac'), sac=('fildis', 'peruk', -.10), sakal=('biyik', 0, 0), bas=('uckose', 0), renk='kizil', ic='fildis', ton=.0),
     rakip=dict(y=dict(burun=1.1, kemer_=.7, cene=.6, yas=.5, ten='ten2', kasrenk='kara'), sac=('gri', 'ense', 0), sakal=None, bas=('malakit', -.3), renk='malakit', ic='kara', ton=-.3),
     banker=dict(y=dict(burun=1.3, kemer_=.15, cene=.9, yas=.45, ten='ten', kasrenk='agac'), sac=('agac', 'ense', -.1), sakal=('biyik', 0, 0), bas=('kep', 0), renk='siena', ic='kara', ton=-.10),
     gardiyan=dict(y=dict(burun=.8, kemer_=-.3, cene=.8, ten='ten2', kasrenk='agac'), sac=('agac', 'kisa', -.2), sakal=('agac', .4, -.2), bas=None, renk='gri', ic='agac', ton=-.12),
@@ -46,16 +51,29 @@ def kivirli_kavuk(bez='fildis', ic='turkuaz'): return T(kavuk(bez, ic), olc(.90,
 def migfer(): return [_p([(-41, -22), (-38, -58), (-14, -82), (18, -80), (42, -56), (48, -14), (62, 18), (44, 14), (28, 4), (8, -14), (-14, -22)], 'gri', 60, .08, (.6, .5, .4), dikis=.8, sert=(6,)), Parca(serit([(-30, -58), (4, -84), (40, -54)], (1, 5, 1), 7), 'gri', 61, ton=.45, dikis=.3), Parca(daire(6, -20, 4), 'altin', 62, dikis=.4)]
 def takke(renk='fildis'): return [_p([(-30, -46), (-22, -62), (2, -70), (26, -60), (36, -38), (30, -26), (4, -38)], renk, 60, .1, (.8, .4, .2), dikis=.7)]
 def kep(renk='kara', ton=.18): return [_p([(-40, -40), (-44, -54), (-24, -76), (12, -80), (42, -62), (48, -38), (20, -44), (-16, -42)], renk, 60, ton, (1.2, .4, .3), dikis=.7), Parca(serit([(-41, -43), (0, -46), (47, -40)], (5, 8, 5), 6), renk, 61, ton=ton+.1, dikis=.5)]
+def peruk(renk='fildis', ton=0.):
+    """1700'lerin pudralı peruğu: şakakta sucuk lüleler, ensede kurdeleli kuyruk"""
+    return [Parca(serit([(38, 10), (50, 36), (50, 62), (44, 88)], (9, 9, 7, 2), 8), renk, 48, .1, .5, ton-.14, (.4, .4, .15), dikis=.6), _p([(-30, -42), (-31, -58), (-12, -76), (18, -77), (42, -60), (50, -28), (46, 6), (36, 24), (20, 20), (15, -6), (4, -26), (-14, -38), (-26, -38)], renk, 50, -.04+ton, (.7, .4, .15), dikis=.7)]+[Parca(serit(P, (.4, 1.4, .4), 7), renk, 51+i, ton=ton-.4, dikis=0, a=.8) for i, P in enumerate([[(-22, -52), (8, -58), (36, -34)], [(-12, -44), (12, -46), (32, -22)], [(-20, -64), (14, -68), (42, -42)]])]+[q for i, (x, y) in enumerate([(24, -10), (25, 3), (27, 16)]) for q in (_p([(x-12, y), (x-8, y-6), (x+8, y-6), (x+13, y), (x+8, y+6), (x-8, y+6)], renk, 55+i*2, ton+.06, (1.57, .5, .2), dikis=.6), Parca(daire(x+9, y, 2.4, 4., 12), renk, 56+i*2, ton=ton-.4, dikis=0))]+[_p([(44, 22), (34, 14), (36, 32), (45, 27), (60, 34), (58, 14)], 'kara', 64, .1, n=2, sert=(0, 1, 2, 3, 4, 5), dikis=.5)]
+def kabarik(renk='fildis', ton=0.):
+    """yukarı toplanmış pudralı saç, inci dizisi, omza inen iki lüle"""
+    O = [Parca(serit(P, (3, 8, 7, 1.5), 8), renk, 48+i, .1, .5, ton-.06*i, (.4, .4, .15), dikis=.6) for i, P in enumerate([[(34, 4), (44, 30), (36, 56), (42, 84)], [(24, 10), (30, 34), (24, 54), (28, 74)]])]
+    O += [_p([(-31, -40), (-42, -62), (-38, -92), (-14, -116), (20, -116), (46, -90), (50, -52), (45, -14), (34, 12), (20, 8), (16, -12), (4, -31), (-16, -41)], renk, 50, ton, (.8, .4, .15), dikis=.7)]+[lule(q, (2, 9, 8, 1.5), renk, 51+i, ton+(.05 if i % 2 else -.08)) for i, q in enumerate([[(-30, -46), (-32, -78), (-8, -104), (22, -104)], [(-20, -44), (-14, -74), (10, -90), (36, -78)], [(-6, -38), (8, -58), (28, -62), (44, -46)], [(8, -26), (24, -36), (38, -32), (44, -14)]])]
+    return O+[Parca(daire(-36+i*10.6, -64-13*math.sin(i/7*math.pi), 3.4, n=14), 'kalsedon', 60+i, .2, .5, .3, dikis=.4) for i in range(8)]
+def uckose(tas='kara'):
+    """üç köşeli şapka, yandan"""
+    return [_p([(-34, -52), (-26, -80), (6, -88), (32, -80), (40, -52), (4, -46)], tas, 65, .05, (.8, .4, .2), dikis=.6), _p([(-66, -50), (-36, -66), (-8, -78), (24, -80), (46, -74), (68, -64), (44, -48), (8, -42), (-30, -43)], tas, 66, .20, (1.2, .4, .3), n=8, sert=(0, 5), dikis=.7), Parca(serit([(-66, -50), (-36, -66), (-8, -78), (24, -80), (46, -74), (68, -64)], (1.5, 3.4, 1.5), 8), 'altin', 67, ton=.05, dikis=.4)]
+def dantel(): return [_p([(-40, 78), (-54, 100), (-30, 120), (-6, 172), (18, 120), (52, 104), (42, 78), (2, 92)], 'fildis', 97, .10, (.2, .4, .15), n=6, sert=(3,), dikis=.8)]+[Parca(serit(P, (.5, 2., .5), 6), 'boz', 98+i, ton=.1, dikis=0, a=.8) for i, P in enumerate([[(-44, 96), (-20, 116), (-6, 152)], [(44, 98), (20, 114), (-2, 152)]])]+[Parca(daire(-30+i*9, 78+9*math.sin(i/6*math.pi), 4.4, n=14), 'kalsedon', 101+i, .2, .5, .35, dikis=.4) for i in range(7)]
 def tac_(tas='altin'): return [Parca(np.array([(-38, -36), (-46, -76), (-26, -58), (-14, -86), (2, -60), (18, -86), (28, -57), (48, -74), (42, -34), (4, -44)], float), tas, 60, .1, .5, .02, (.5, .4, .3), dikis=.7)]+[Parca(daire(-26+i*18, -51-2*(i % 2), 3.6), 'kizil', 62+i, dikis=.4) for i in range(4)]
 def bas_(kim, boy=False, ton=0., **k):
     """yandan baş; k: goz, bak, agiz, kas"""
     q = KIM[kim]; O = yuz(boy=boy, g=ton, **{**q['y'], **k}); s = q['sakal']; b = q['bas']; c = q['sac']
-    if c and c[1] not in ('kivir', 'topuz', 'tepe'): O += sac(c[0], c[1], c[2]+ton)
+    if c and c[1] in ('peruk', 'kabarik'): O += dict(peruk=peruk, kabarik=kabarik)[c[1]](c[0], c[2]+ton)
+    elif c and c[1] not in ('kivir', 'topuz', 'tepe'): O += sac(c[0], c[1], c[2]+ton)
     elif c and c[1] == 'kivir': O += kivir(c[0], c[2]+ton)
     elif c and c[1] == 'tepe': O += sac(c[0], 'ense', c[2]+ton)+[_p([(-31, -38), (-30, -49), (-20, -50), (4, -42), (24, -30), (20, -18), (4, -30), (-14, -38)], c[0], 58, c[2]+ton, dikis=.5)]
     elif c: O += sac(c[0], 'kisa', c[2]+ton)+[_p([(20, -62), (44, -74), (62, -52), (54, -26), (34, -24)], c[0], 58, c[2]+ton-.05, (.6, .3, .2), dikis=.6)]
     if s: O += ([_p([(-41, 28), (-36, 23), (-27, 24), (-17, 31), (-10, 29), (-18, 35), (-29, 32), (-37, 30)], q['y'].get('kasrenk', 'agac'), 44, ton-.05, dikis=.4), _p([(-39, 47), (-33, 45), (-32, 58), (-37, 66), (-40, 57)], q['y'].get('kasrenk', 'agac'), 45, ton-.05, dikis=.4)] if s[0] == 'biyik' else sakal(s[0], s[1], s[2]+ton))
-    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=lambda: takke(b[1] or 'fildis'), kep=kep, kepk=lambda: kep('kizil', -.05), tac=tac_).get(b[0], lambda: basortu(b[0], b[1]+ton))()
+    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=lambda: takke(b[1] or 'fildis'), kep=kep, kepk=lambda: kep('kizil', -.05), tac=tac_, uckose=uckose).get(b[0], lambda: basortu(b[0], b[1]+ton))()
     return O
 def etek(renk, ton=0., t=0., yuru=0., gen=1., kisa=0., s=88):
     """boydan giysi: omuzdan yere. yuru: adım salınımı"""
