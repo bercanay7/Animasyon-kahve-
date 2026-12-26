@@ -43,5 +43,5 @@ python3 -m venv /root/.venv-ses && /root/.venv-ses/bin/pip install faster-whispe
 Blender `araclar/blender/README.md`, levha büyütme `araclar/buyut/README.md`. Neon/Carbon (`araclar/izle/README.md`) ve Codex (`GPT_DEVIR.md`) kullanıcının yeniden giriş yapmasını ister; ihtiyaç doğmadan istenmez.
 
 ## Yalnız eski ortamda duranlar
-Truva, Thor, Şahmeran, Kavalcı, Cem Sultan ve Kırmızı Başlıklı Kız'ın ham ses çekimleri, efektleri, ara dosyaları ve teslim videoları (depo herkese açık olduğu için oraya konmadı); Neon ve Codex girişleri. Teslim videoları kullanıcıya gönderildi. Biri gerekirse eski merkeze yazılır. O ortam uzun süre boş kalırsa silinebilir; o zaman bir filmi yeniden çizmek için ses kayıtları ElevenLabs geçmişinden indirilir.
+Truva, Thor, Şahmeran, Kavalcı, Cem Sultan ve Kırmızı Başlıklı Kız'ın ham ses çekimleri, efektleri, ara dosyaları ve teslim videoları (depo herkese açık olduğu için oraya konmadı); Neon ve Codex girişleri. Teslim videoları kullanıcıya gönderildi. Biri gerekirse eski merkeze yazılır. O ortam uzun süre boş kalırsa silinebilir; o zaman bir filmi yeniden çizmek için ses kayıtlarının ElevenLabs geçmişinde durup durmadığına bakılır (denenmedi).
 Filmlerin kodunda `/tmp/claude-0/s/…/scratchpad` ile başlayan yollar eski ortamındır, yeniden çizimde değiştirilir.
