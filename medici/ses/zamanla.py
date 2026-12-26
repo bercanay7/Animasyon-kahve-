@@ -11,10 +11,11 @@ ORAN = 1.0; SONU = 7.0
 def dalga(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
 def parcalar():
     P = {}
-    for k in BOL:
-        J = json.load(open(f'{VO}/{k}_{SEC[k]}.json'))['soz']; x = dalga(f'{VO}/{k}_{SEC[k]}.mp3'); i = 0; U = []
+    for k, c in [(k, SEC[k]) for k in BOL]+[(k, SEC[q]) for k in BOL for q in idler(k) if q in SEC]:          # E03 gibi tek cümle öteki çekimden gelebilir
+        J = json.load(open(f'{VO}/{k}_{c}.json'))['soz']; x = dalga(f'{VO}/{k}_{c}.mp3'); i = 0; U = []
         for q in idler(k): n = len(OKU[q].split()); assert [w[0] for w in J[i:i+n]] == OKU[q].split(), q; U.append((q, J[i:i+n])); i += n
         for j, (q, w) in enumerate(U):
+            if SEC.get(q, SEC[k]) != c: continue
             a = max(0., w[0][1]-.12) if j == 0 else max((U[j-1][1][-1][2]+w[0][1])/2, w[0][1]-.12); b = len(x)/SR if j == len(U)-1 else min((w[-1][2]+U[j+1][1][0][1])/2, w[-1][2]+.30)
             y = x[int(a*SR):int(b*SR)].copy(); n = int(.012*SR); y[:n] *= np.linspace(0, 1, n); m = int(.05*SR); y[-m:] *= np.linspace(1, 0, m); P[q] = (y, [[s, round(u-a, 3), round(v-a, 3)] for s, u, v in w], w[0][1]-a, w[-1][2]-a)
     return P

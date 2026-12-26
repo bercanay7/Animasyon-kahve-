@@ -83,16 +83,22 @@ def yuzey(): s = skia.Surface.MakeRaster(skia.ImageInfo.Make(PW, PH, skia.ColorT
 def kamera(x=W/2, y=H/2, z=1., a=0.): return tasi(W/2, H/2)@don(a)@olc(z)@tasi(-x, -y)
 def mat(M): m = skia.Matrix(); m.setAll(*[float(v) for v in M.ravel()]); return m
 _vin = [None]
-def kare(katlar, kam=None, isik=.2, cila=1., zemin=True):
-    """katlar: parça listesi (ya da listeler) -> BGR kare"""
-    s, c = yuzey(); c.scale(OLC, OLC); K = kamera() if kam is None else kam; c.concat(mat(K)); c.clear(skia.Color(10, 9, 12))
-    I = np.linalg.inv(K); q = uygula(I, kutu(0, 0, W, H)); x0, y0 = q.min(0)-4; x1, y1 = q.max(0)+4; gor = (x0-60, y0-60, x1+60, y1+60)
-    if zemin: m = skia.Matrix(); m.setScale(1.6, 1.6); c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), skia.Paint(Shader=resim('kara').makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _nem, m)))
-    for L in (katlar if katlar and isinstance(katlar[0], list) else [katlar]): ciz(c, L, (isik, 0), cila, gor)
-    im = s.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType)[..., :3]
+def bitir(im):
     if _vin[0] is None: yy, xx = np.mgrid[0:PH, 0:PW].astype(f32); _vin[0] = (1.03-.30*np.clip(np.hypot((xx/PW-.5)/.72, (yy/PH-.5)/.72), 0, 1.3)**2.6)[..., None].astype(f32)
     q = cv2.resize(im, (PW//6, PH//6), interpolation=cv2.INTER_AREA).astype(f32); q = cv2.GaussianBlur(np.maximum(q-150, 0), (0, 0), 7*OLC+.6)
     return np.clip(im*_vin[0]+cv2.resize(q, (PW, PH), interpolation=cv2.INTER_LINEAR)*.34, 0, 255).astype(np.uint8)
+def kareler(is_, isik=.2, cila=1.):
+    """is_: [(kamera, ekrandaki pencere ya da None, parçalar)] -> BGR kare; her pencerenin altında siyah mermer"""
+    s, c = yuzey(); c.scale(OLC, OLC); c.clear(skia.Color(10, 9, 12))
+    for K, pen, L in is_:
+        c.save()
+        if pen is not None: c.clipPath(yol_(pen), True)
+        c.concat(mat(K)); I = np.linalg.inv(K); q = uygula(I, kutu(0, 0, W, H) if pen is None else np.clip(pen, (-40, -40), (W+40, H+40))); x0, y0 = q.min(0)-4; x1, y1 = q.max(0)+4; m = skia.Matrix(); m.setScale(1.6, 1.6)
+        c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), skia.Paint(Shader=resim('kara').makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _nem, m))); ciz(c, L, (isik, 0), cila, (x0-60, y0-60, x1+60, y1+60)); c.restore()
+    return bitir(s.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType)[..., :3])
+def kare(katlar, kam=None, isik=.2, cila=1.):
+    """katlar: parça listesi (ya da listeler) -> BGR kare"""
+    return kareler([(kamera() if kam is None else kam, None, [p for L in katlar for p in L] if katlar and isinstance(katlar[0], list) else katlar)], isik, cila)
 # --- dönüşüm: bir resmin taşları kayıp öteki resmi kurar
 def esnek(P, n=72):
     P = np.vstack([P, P[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = np.arange(n)/n*d[-1]; Q = np.stack([np.interp(s, d, P[:, i]) for i in (0, 1)], -1); x, y = Q.T; return Q if (x*np.roll(y, -1)-y*np.roll(x, -1)).sum() > 0 else Q[::-1]
