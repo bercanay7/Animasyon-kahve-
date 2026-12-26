@@ -174,13 +174,24 @@
 - H06 Savaşı asıl bitiren de Fatih'ti. Yazın Osmanlı donanması İtalya'nın topuğuna çıktı. Orada çok insan öldü. Papanın artık Floransa'yla uğraşacak hâli yoktu. Lorenzo'yu bağışladı, karşılığında bir şey istedi: Fatih'e karşı on beş savaş gemisi.
   - RESİM: çizmenin topuğu kararır; papalık mührü bu kez zarfı açar, içinden on beş küçük gemi çıkar.
 
-## I. Fatih'in oğlu (1481–1489) — E raporuna göre yazılacak
+## I. Fatih'in oğlu (1481–1489)
 *Geçiş: on beş gemiden biri ayrılır, içinde tek bir adam.*
-- I01 Ertesi yıl Fatih öldü. İki oğlu taht için savaştı. Kaybeden, Cem, denizi geçip şövalyelere sığındı.
-- I02 Ve mektup bu kez Fatih'in kendi evinden çıktı. Ama tersinden yazılmıştı: Bu adamı bize vermeyin. Orada tutun.
-- I03 Ağabeyi, kardeşi geri dönmesin diye her yıl kırk bin altın ödedi. (E raporu)
-- I04 Cem'i sonunda papa aldı. Yeni papa, Lorenzo'nun dünürüydü.
-- I05 Lorenzo kızını papanın oğluna vermişti; on üç yaşındaki oğlu da kardinal olmuştu. Dedesi papanın parasını tutuyordu. Torunu daha iyi bir yol buldu: Papayla akraba olmak. Sıradaki adım belliydi.
+- I01 Ertesi yıl Fatih öldü. İki oğlu taht için savaştı. Kaybeden, Cem Sultan, denizi geçip Rodos şövalyelerine sığındı. İstediğin zaman gidersin, dediler. Bırakmadılar.
+  - RESİM: gemideki adam yandan, madalyadaki yüzün genci. Ada kapısı arkasından kapanır.
+- I02 Ve kapılar çalınmaya başladı. Papa istedi. Macar kralı istedi. Napoli istedi, Mısır sultanı istedi. Hepsi aynı mektubu yazmıştı: Bu adamı bize ver.
+  - RESİM: aynı zarftan dört yönden dört tane; hepsi aynı kapıda üst üste yığılır.
+- I03 Yalnız bir mektup tersinden yazılmıştı. Öz ağabeyinden geliyordu ve her yıl içinden on binlerce altın çıkıyordu. Vermeyin diye. Orada tutun diye.
+  - RESİM: beşinci zarf baş aşağı gelir; içinden altın dökülür, kapının önünde set olur.
+- I04 Papa, Cem'i Fransa'dan almak için kimin araya girmesini istedi? Lorenzo'nun. O da girdi. Bir yandan da İstanbul'a haber yollayıp gönül aldı.
+  - RESİM: Lorenzo iki profile bakar; bir elinde batıya, bir elinde doğuya giden zarf.
+- I05 Bin dört yüz seksen dokuz martında papa, Lorenzo'nun on üç yaşındaki oğlunu gizlice kardinal yaptı. Dört gün sonra Fatih'in oğlu Roma'ya girdi. Aynı pazarlığın parçası mıydı? Belki. Belgesi yok.
+  - RESİM: iki oğul, iki kapı: küçük bir başa büyük bir şapka iner; atlı bir adam surlardan içeri girer.
+- I06 Cem, papanın önünde diz çökmedi. Onu gören bir rahip, babasının tunca işlenmiş yüzünü çok gördüğünü yazdı. Tıpkısıydı.
+  - RESİM: ayakta duran profil; H03'teki madalya yanına gelir, iki çizgi üst üste oturur.
+- I07 İstenen: Cem Sultan. Bedel: yılda kırk bin altın. Fatih elindeki adamı vermişti. Oğlu, kardeşi geri verilmesin diye ödüyordu. Cem memleketine yıllar sonra, tabutla döndü.
+  - RESİM: defterin gözüne kaftanlı boşluk; yanındaki altın yığını gözden taşar.
+- I08 Lorenzo ise kızını papanın oğluna vermişti. Dedesi papanın parasını tutuyordu. Torunu daha sağlam bir yol bulmuştu: papayla akraba olmak. Bir adım kalmıştı.
+  - RESİM: altın çizgi bu kez masadan masaya değil, elden ele uzanır; ucunda küçük kardinal şapkası.
 
 ## J. İki papa ve bir usta (1490–1534)
 *Geçiş: küçük kardinal şapkası bir bahçe masasına konur; masada yontulmuş bir baş.*

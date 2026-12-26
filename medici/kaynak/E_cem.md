@@ -23,7 +23,7 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 | E3 | Lorenzo'nun payı | nüans: aracıydı, belgeli. Teslim eden ya da karar veren o değildi. Bankanın Cem'i taşıdığı bulunamadı |
 | E4 | Kardinallik ile Roma'ya giriş arası | doğrulandı: 9 Mart ve 13 Mart 1489, **dört gün**. Oğlanın şapkasını Cem'e bağlayan belge bulunamadı |
 | E5 | Eğilmeme, Napoli, naaş, şiir | doğrulandı; eğilmemenin üç çağdaş kaynağı var. Zehir kanıtsız |
-| E6 | 1479'daki katil ile Cem arasında bağ | bulunamadı; **bizim yorumumuz** |
+| E6 | 1479'daki katil ile Cem arasında bağ | iki olayı karşılaştıran tarihçi bulunamadı, **soru bizim yorumumuz**. Bir araştırmacı ikisini aynı cümlede anıyor: iki işte de aynı Medici adamı |
 
 ---
 
@@ -87,17 +87,17 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 **Kaynakta: zürafa ile Cem**
 - Mısır elçisi 11 Kasım 1487'de Floransa'ya girdi, 18 Kasım'da armağanlarını sundu: zürafa, aslan, keçiler. 25 Kasım'da Lorenzo'ya kokular, balsam ve büyük bir çadır (Meli s. 243-244, görgü tanığı Landucci'nin günlüğünden).
 - Meli s. 245: "Era però la negoziazione riguardante il trasferimento di Djem a Roma o in Egitto a essere il **principale scopo** del viaggio di Ibn-Mahfuz in Italia." Yani zürafayı getiren elçinin asıl işi Cem'di.
-- Lorenzo 27 Haziran 1488'de elçiyi papaya tavsiye mektuplarıyla yolladı (Meli s. 245, n. 18). Elçi, Cem'in Roma'ya girdiği gün kapıda bekliyordu (E5).
+- Lorenzo 27 Haziran 1488'de elçiyi papaya tavsiye mektuplarıyla yolladı (Meli s. 245, n. 18). Cem'in Roma'ya girdiği gün kapıda bir Mısır elçisi bekliyordu (E5); aynı kişi mi belirsiz, o kış ikinci bir Mısır elçisi de gelmişti (Meli s. 249).
 - Zürafanın Fransa kral naibine vaadi: Madame de Beaujeu, Lorenzo'ya: "vous m'avez escript que m'envoieriez la girafle… c'est la beste du monde que j'ay plus grand désir de veoir" (Thuasne s. 175, n. 1). "Zürafa karşılığı Cem" savı yalnız arama özetinde görüldü; kaynakta doğrulanmadı.
 
 **Kaynakta: iki yana da iyi görünmek**
 - Meli s. 255: "l'atteggiamento ambivalente tenuto da Lorenzo il Magnifico: egli si attivò affinché il principe ottomano venisse trasferito in Italia… ma nello stesso tempo cercò di non inimicarsi il sultano turco". Bayezid'i yatıştırmak için İstanbul'a mektup ve elçi yollandı.
-- 26 Ağustos 1483: Floransalı tüccar Paolo da Colle, Bayezid'e yazıyor; bir Türk elçisiyle Fransa'ya gidip Cem "se era vivo o morto o con che signore habitava" öğrenecek (Setton s. 385, n. 13, Babinger'den).
+- **26 Ağustos 1483, Lorenzo'nun adamı Paolo da Colle'den Bayezid'e** (Setton s. 385, n. 13; mektubu Babinger yayımladı). Bir Türk elçisiyle Fransa'ya gitmiş, Cem'i görmüş, sultana bunu yazıyor. Elçinin görevi Cem'in "se era vivo o morto o con che signore habitava" (sağ mı ölü mü, hangi beyin yanında) olduğunu öğrenmekti. Yani Medici'nin adamı İstanbul için de Cem'e bakmış. Virgilio (s. 296-297) aynı yolculuğu 1484'e koyuyor ve adamı Lorenzo'nun görevlendirdiğini söylüyor; tarih için Setton'daki mektup günü esas.
 
-**Bayezid ile Lorenzo arasında Cem üzerine doğrudan mektup: bulunamadı.** Babinger'in "Lorenzo de' Medici e la corte ottomana" makalesi açılamadı; varsa oradadır.
+**Bayezid ile Lorenzo'nun kendisi arasında Cem üzerine mektup: bulunamadı** (var olan, adamınınki). Babinger'in "Lorenzo de' Medici e la corte ottomana" makalesi açılamadı; varsa oradadır.
 **Medici bankasının Cem için para taşıdığı ya da Cem'i taşıdığı: bulunamadı.** Bilinen, Lyon'daki Medici adamlarının pazarlığı.
 
-**Güvenle söylenir:** "1487 baharında Lorenzo'ya Roma'dan bir mektup geldi. Papa, Fatih'in oğlunu istiyordu. Bu işi olsa olsa Lorenzo çözerdi." · "Lorenzo'nun Fransa'daki adamı, rivayete göre, yüz bin düka önerdi." · "Zürafayla gelen elçi de aynı adamı soruyordu." · "Lorenzo araya girdi. Kimseyi de küstürmedi: İstanbul'a da haber yolladı."
+**Güvenle söylenir:** "1487 baharında Lorenzo'ya Roma'dan bir mektup geldi. Papa, Fatih'in oğlunu istiyordu. Lorenzo becerebilirse papaya büyük bir iyilik etmiş olacaktı." · "Lorenzo'nun Fransa'daki adamı, rivayete göre, yüz bin düka önerdi." · "Zürafayla gelen elçi de aynı adamı soruyordu." · "Lorenzo araya girdi. Kimseyi de küstürmedi: İstanbul'a da haber yolladı."
 
 **Kaçınılacak:** "Lorenzo Cem'i papaya sattı / teslim etti" (teslim eden Fransa ve şövalyeler) · "Medici parasıyla alındı" · "zürafa Cem'in bedeliydi" · yüz bin dükanın kesin ödendiği.
 
@@ -119,7 +119,7 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 - Cem'in girişi: Burchard, Setton, Meli s. 250: 13 Mart akşamı. **Fark dört gün.** Papanın huzuruna çıkışı 14 Mart.
 - Bağ kuran: Buser s. 260-264 "Lorenzo und Djemm" bölümünde Lorenzo'nun aracılığını kardinallik hedefiyle yan yana koyuyor ("Welche Mahnung daher auch für Lorenzo, keine Anstrengung zu scheuen!"). Bu 1879'un yorumu, belge değil. DBI kardinalliği Medici bankasının papaya verdiği büyük kredilere bağlıyor ("propiziato dagli ingenti prestiti del banco Medici").
 
-**Güvenle söylenir:** "9 Mart 1489'da papa, Lorenzo'nun on üç yaşındaki oğlunu gizlice kardinal yaptı. Dört gün sonra Fatih'in oğlu Roma'ya girdi." · "Aynı toplantı, Cem'i teslim eden adama da kardinal şapkası verdi." · "Lorenzo'ya müjdeyi yazan kardinal, ertesi sabah Cem'i karşılamaya gitti." ("Sabah" kaynakta yok; "ertesi gün" denmeli.) · Bağ için: "Belki ikisi aynı pazarlığın parçasıydı. Belge yok."
+**Güvenle söylenir:** "9 Mart 1489'da papa, Lorenzo'nun on üç yaşındaki oğlunu gizlice kardinal yaptı. Dört gün sonra Fatih'in oğlu Roma'ya girdi." · "Aynı toplantı, Cem'i teslim eden adama da kardinal şapkası verdi." · "Lorenzo'ya müjdeyi yazan kardinal, ertesi gün Cem'i karşılamaya gitti." · Bağ için: "Belki ikisi aynı pazarlığın parçasıydı. Belge yok."
 
 **Kaçınılacak:** "Oğlunun şapkası Cem'in bedeliydi" · "on dört yaşında" (Thuasne yanlış; 13) · 4 Mart ya da 30 Mart girişi (Divan önsözü ve Buser yanlış) · Giovanni'yi Cem'in kabul töreninde göstermek (seçimi gizliydi, orada değildi).
 
@@ -142,7 +142,7 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 - Papa ile Cem'in ağız dalaşı ("it" sözleri) de aynı metinden; geç ve yanlı. Film için gereksiz.
 
 **Kaynakta: ölüm ve naaş**
-- Fransa kralı Ocak 1495'te Roma'dan aldı. 25 Şubat 1495'te Napoli'de öldü, 35 yaşındaydı (doğumu Aralık 1459). Burchard: "Ex esu sive potu nature sue non convenienti et consueto" (doğasına uymayan bir yiyecek ya da içecekten). Zehir söylentisi hemen çıktı; Thuasne s. 376: karineler "ne suffisent pas pour condamner un homme, fût-il un Borgia". Tansel s. 225: "Cem'in bir zehirlenme sonunda mı, yoksa tabii bir ölüm ile mi öldüğü belli değildir."
+- Fransa kralı Ocak 1495'te Roma'dan aldı. 25 Şubat 1495'te Napoli'de öldü. Yaşı 35 ya da 36: Eyice doğumunu 23 Ocak 1459, TDV (arama özeti) 23 Aralık 1459 verir. Burchard: "Ex esu sive potu nature sue non convenienti et consueto" (doğasına uymayan bir yiyecek ya da içecekten). Zehir söylentisi hemen çıktı; Thuasne s. 376: karineler "ne suffisent pas pour condamner un homme, fût-il un Borgia". Tansel s. 225: "Cem'in bir zehirlenme sonunda mı, yoksa tabii bir ölüm ile mi öldüğü belli değildir."
 - Naaş pazarlığı (Thuasne s. 376-387, Sanudo'nun günlüğünden): papa istedi, kral vermedi. 1496'da kralın adamı "moyennant **cinq mille ducats**" bırakabileceğini söyledi. Aynı yılın sonunda Napoli kralı tabutu deniz kalesine aldı ve İstanbul'a adam yolladı.
 - Ocak 1499: Bayezid'in elçisi "s'il ne remettait pas le corps de Djem avant huit jours" donanma gelir dedi. 29 Ocak'ta tabut altın işlemeli örtüyle Napoli'den çıktı.
 - Divan önsözü s. 17-18: "Cem'in dirisi gibi ölüsü de bir süre vatan dışında kalmış… 1499 yılında… Mudanya yolu ile Bursa'ya götürülmüştür". Muradiye'de gömülü. Thuasne s. 387 törenin Bursa'da tekrarlandığını yazar.
@@ -156,22 +156,25 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 
 **Görüntü için:** Eyice: "Sultan Cem'in yaşadığı devirde bizzat onu gören ressamların, onun adını belirterek yaptıkları herhangi bir resim henüz elde edilememiştir." İnternetteki "Cem Sultan portreleri" kesin değil; kendi çizimimiz kullanılsın, tarife göre: kemerli burun, geniş göğüs, bir gözü hafif şehla, sarık.
 
-**Güvenle söylenir:** "Papanın huzurunda diz çökmesini istediler. Çökmedi. Töreni yöneten adam günlüğüne yazdı: Başını o kadar az eğdi ki zor görüldü." · "Fatih'in yüzünü madalyadan bilen bir rahip ona baktı: Babasının tıpkısı." · "Otuz beş yaşında, Napoli'de öldü." · "Ölüsünü de vermediler. Dört yıl pazarlık ettiler. 1499'da Bursa'ya döndü."
+**Güvenle söylenir:** "Papanın huzurunda diz çökmesini istediler. Çökmedi. Töreni yöneten adam günlüğüne yazdı: Başını o kadar az eğdi ki zor görüldü." · "Fatih'in yüzünü madalyadan bilen bir rahip ona baktı: Babasının tıpkısı." · "Otuzlarının ortasında, Napoli'de öldü." · "Ölüsünü de vermediler. Dört yıl pazarlık ettiler. 1499'da Bursa'ya döndü."
 
 **Kaçınılacak:** "Hiç eğilmedi" kesinliği (Infessura öyle der, tören ustası "belli belirsiz" der) · "papanın elini / ayağını öptü" · "Borgia zehirledi", "Bayezid zehirletti" · üç yüz bin düka cinayet mektubu (gerçekliği denetlenmedi) · Evliya Çelebi'nin satranç oynayan maymunu (efsane) · din karşılaştırmasına giden bütün diyaloglar.
 
 ---
 
 ## E6 · 1479'un katili ile 1489'un sultan oğlu
-**HÜKÜM: bağ kuran tarihçi bulunamadı. Bu bizim yorumumuz.**
+**HÜKÜM: iki olayı aynı sorunun iki yüzü diye okuyan tarihçi bulunamadı. Bu bizim yorumumuz.** Ama somut, küçük bir bağ var: aynı aracı.
 
 - Setton ikisini de anlatır, ayrı bölümlerde (s. 336-337 ve s. 381 sonrası). Tanzini aynı makalede ikisini de anlatır (s. 276 ve s. 281-282), bağlamaz. Meli yalnız Cem'i, Thuasne ve Buser Cem'i katilden söz etmeden anlatır.
-- Virgilio'nun tezi (B dosyasında) bu soru için ayrıca taranmadı; Babinger'in Lorenzo makalesi ve Lorenzo'nun *Lettere* ciltleri açılamadı. "Kimse söylememiş" değil, "biz bulamadık" denir.
+- **Aynı adam:** G. Virgilio, doktora tezi (Birmingham, 2015), s. 297: "The Medici always sent Pagolo da' Colle for specific missions, such as the delivery of Bandini Baroncelli from the sultan, or when he travelled together with Bayezid II's ambassador, Ibrahim, to Savoy when the problem of Djem sultan… was at stake." https://etheses.bham.ac.uk/5738/1/Virgilio15PhD.pdf
+  Bu, Medici'nin özel adamlarını anlatan bir cümle; iki olayı karşılaştırmıyor.
+  Dikkat: Cem yarısı Setton'daki mektupla sağlam. **Katil yarısı tek kaynak**; Virgilio Babinger'in 1963 makalesine dayanıyor, o makale açılamadı. B dosyasındaki kaynaklarda (Setton, DBI, Plebani) katili getiren başka biri, bu ad geçmiyor.
+- Babinger'in Lorenzo makalesi ve Lorenzo'nun *Lettere* ciltleri açılamadı. "Kimse söylememiş" değil, "biz bulamadık" denir.
 - Yapısal benzerlik gerçek: ikisi de başka ülkeye sığınmış bir adam; ikisinde de "ver" diyen mektuplar ve Lorenzo var. Fark da gerçek: katil **yargılanmak** için istendi ve verildi; Cem **koz** olarak istendi, herkes elinde tutmak istedi.
 
-**Güvenle söylenir:** "On yıl önce Fatih, Lorenzo'nun istediği adamı vermişti. Şimdi herkes Fatih'in oğlunu istiyordu." (İki olgu yan yana; bağ izleyicinin.) · Bağ sözle kurulacaksa: "Bence bu iki mektup aynı soruyu soruyor."
+**Güvenle söylenir:** "On yıl önce Fatih, Lorenzo'nun istediği adamı vermişti. Şimdi herkes Fatih'in oğlunu istiyordu." (İki olgu yan yana; bağ izleyicinin.) · Bağ sözle kurulacaksa: "Bence bu mektuplar aynı soruyu soruyor." · "Lorenzo'nun doğuyu iyi bilen bir adamı vardı. Onu Fransa'ya, Cem'i görmeye yolladı." ("Yolladı" kısmı Virgilio'dan; ziyaret ve mektup Setton'dan.)
 
-**Kaçınılacak:** "Lorenzo, Fatih'in iyiliğini böyle ödedi" (niyet yüklüyor) · "Tarihçiler bu iki olayı…" · "intikam", "ihanet".
+**Kaçınılacak:** "Katili getiren adam Cem'i de gördü" (katil yarısı ikinci kaynak bekliyor) · "Lorenzo, Fatih'in iyiliğini böyle ödedi" (niyet yüklüyor) · "Tarihçiler bu iki olayı…" · "intikam", "ihanet".
 
 ---
 
@@ -182,6 +185,7 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 | 20 Haziran 1481 | Yenişehir yenilgisi | Setton, Eyice |
 | 29 Temmuz 1482 | Rodos | Setton (Malta kaydı) |
 | 7 Aralık 1482 | 45.000 düka anlaşması | Setton, Thuasne |
+| 26 Ağustos 1483 | Lorenzo'nun adamı Bayezid'e Cem'i yazar | Setton |
 | 25 Şubat 1487 | Medici kızı ile papanın oğlu için sözleşme | DBI |
 | 14 Nisan 1487 | Lorenzo'ya "papa onu istiyor" mektubu | Buser |
 | 11 Kasım 1487 | Zürafalı elçi Floransa'da | Meli |
@@ -191,13 +195,14 @@ Tarih: 26 Aralık 2026. Aşağıdaki özgün cümleler kitabın ya da makalenin 
 | 14 Mart 1489 | Papanın önünde diz çökmez | Burchard, Infessura |
 | 5 Ekim 1490 | Fransa kralı Lorenzo'ya: başka yere gitmesin | Buser |
 | Aralık 1490 | Papaya yılda 40.000 düka | Setton |
-| 8 Nisan 1492 | Lorenzo ölür | D ve A dosyaları denetlesin |
+| 8 Nisan 1492 | Lorenzo ölür | DBI Lorenzo |
 | 25 Şubat 1495 | Cem Napoli'de ölür | Thuasne |
 | 1499 | Naaş Bursa'da | Thuasne, Divan önsözü |
 
 ## Açılamayan ya da bulunamayan
 - **TDV "Cem Sultan" maddesi** (M. H. Şakiroğlu, cilt 7, s. 283-284): site 403 verdi, okunmadı. Türkçe dayanak olarak Uzunçarşılı, Eyice, Tansel kullanıldı.
 - **Vâkıât-ı Sultan Cem**: metnin kendisi açılamadı; yalnız Eyice'nin alıntıları görüldü. Bilimsel basımı N. Vatin, *Sultan Djem* (1997).
+- **Virgilio** tezi baştan sona okunmadı; Cem, Bandini ve Paolo da Colle adlarıyla tarandı.
 - **Ljubić** (100.000 düka raporu), **Müller** (Floransa'nın İstanbul'a haber yazısı), **Babinger**, **Lorenzo Lettere X-XII**: özgünleri görülmedi; Thuasne, Meli, Setton, Tanzini üzerinden.
 - Topkapı mektuplarının (1461, 2783) tarihi Tansel'de verilmiyor; okuma onun, özgün belgeyi biz okumadık.
 - Yayından önce insan gözü isteyen: Latince ve eski İtalyanca çeviriler bizim.
