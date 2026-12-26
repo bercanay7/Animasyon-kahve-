@@ -163,7 +163,7 @@ def harfler(s, x, y, boy, tas='fildis', font='Cinzel_700Bold.ttf', ara_=.06, ort
             K = sorted((c+A(X, y) for c in _kontur(q)), key=alan, reverse=True); ust = []
             for c in K:
                 ic = next((u for u in ust if u.P[:, 0].min() < c[:, 0].min() and u.P[:, 0].max() > c[:, 0].max() and u.P[:, 1].min() < c[:, 1].min() and u.P[:, 1].max() > c[:, 1].max()), None)
-                if ic is None: ust.append(Parca(c, tas, y0+i, .1, .6, dikis=.7, delik=[], **k))
+                if ic is None: ust.append(Parca(c, tas, y0+i, .1, .6, dikis=.7, delik=[], **{'ad': f'harf{i}', **k}))
                 else: ic.delik.append(c)
             O += ust
         X += a

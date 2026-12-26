@@ -4,7 +4,7 @@ from yer import *
 FPS = int(os.environ.get('FPS', '30')); SON = 45.
 def zarf(k=1.): return ad_(mektup(620, 400), 'zarf')
 def s_mektup(t):
-    u = ara(t, .5, 2.2); q = T(zarf(), tasi(960+(1-u)*700, 500+(1-u)*820)@don(-.06-(1-u)*.9)); return [p.kop(kalk=(1-u)) for p in q]
+    u = ara(t, -.3, 1.5); q = T(zarf(), tasi(960+(1-u)*700, 500+(1-u)*820)@don(-.06-(1-u)*.9)); return [p.kop(kalk=(1-u)) for p in q]
 def s_flo(t): return floransa()
 _gemi = ad_(gemi(1.), 'yelken', ('fildis',))
 def _g(t, x, y, k): return T(_gemi, tasi(x, y+7*math.sin(t*1.5))@don(.035*math.sin(t*1.15))@olc(k))
@@ -21,7 +21,7 @@ _mad = T([q if q.ad else q.kop(ad='yeni') for q in madalyon(430, T(etiket(doktur
 def s_mad(t): return _mad
 SAHNE = [(0, s_mektup, None), (4.4, s_flo, 7.2), (10.4, s_acik, 13.2), (16.2, s_ist, 18.8), (21.8, s_fatih, 25.0), (33.4, s_mad, 36.4)]     # (dönüşüm başı, sahne, dönüşüm sonu)
 KAM = [(0, 960, 540, 1.10), (4.4, 960, 520, 1.0), (7.2, 960, 540, 1.0), (10.4, 850, 500, 1.22), (13.2, 960, 560, 1.0), (16.2, 960, 540, 1.04), (18.8, 960, 540, 1.0), (21.8, 1010, 640, 1.42), (25., 960, 540, 1.0), (33.4, 1010, 520, 1.13), (36.4, 960, 540, 1.0), (45, 960, 500, 1.06)]
-SOZ = [(1.0, 4.4, 'Yıl 1479. Floransa’dan bir mektup yola çıkıyor.'), (13.0, 16.4, 'Mektupta bir adam isteniyor.'), (18.6, 21.8, 'İstenen adam İstanbul’da.'), (27.4, 32.6, 'Fatih onu geri verecek mi?')]
+SOZ = [(1.5, 4.7, 'Yıl 1479. Floransa’dan bir mektup yola çıkıyor.'), (13.0, 16.4, 'Mektupta bir adam isteniyor.'), (18.6, 21.8, 'İstenen adam İstanbul’da.'), (27.4, 32.6, 'Fatih onu neden versin?')]
 _don = {}
 def sahne(t):
     i = max(k for k, q in enumerate(SAHNE) if q[0] <= t+1e-6); a, f, b = SAHNE[i]
@@ -32,9 +32,11 @@ def kam_(t):
     i = max(k for k, q in enumerate(KAM) if q[0] <= t+1e-6); i = min(i, len(KAM)-2); a, b = KAM[i], KAM[i+1]; u = ss((t-a[0])/(b[0]-a[0])); return kamera(a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u, a[3]*(b[3]/a[3])**u)
 def kare_t(t):
     L = list(sahne(t))
-    if t > 35.6: u = [otur((t-35.8-i*.13)/.8) for i in range(6)]; H_ = harfler('MEDICI', 960, 962, 128, font='Cinzel_900Black.ttf'); L += [p.t(tasi(0, (1-v)*260)@don((1-v)*.6*(-1)**i, *p.P.mean(0))).kop(kalk=1-v, a=min(1, v*3)) for i, (p, v) in enumerate(zip(H_, u))]
+    if t > 35.6:
+        H_ = harfler('MEDICI', 960, 966, 150, font='Cinzel_900Black.ttf')
+        for h in range(6): v = otur((t-35.8-h*.13)/.8); G_ = [q for q in H_ if q.ad == f'harf{h}']; c = np.vstack([q.P for q in G_]).mean(0) if G_ else A(0, 0); L += [q.t(tasi(0, (1-v)*260)@don((1-v)*.6*(-1)**h, *c)).kop(kalk=max(0, 1-v), a=min(1, v*3)) for q in G_] if v > 0 else []
     im = kare(L, kam_(t), isik=(t*.085) % 1.25-.1)
-    for a, b, s in SOZ: im = yazi(im, s, 985, 58, min(ara(t, a, a+.45), 1-ara(t, b-.4, b)))
+    for a, b, s in SOZ: im = yazi(im, s, 985, 72, min(ara(t, a, a+.45), 1-ara(t, b-.4, b)))
     k = ara(t, 0, .7)*(1-ara(t, SON-1.1, SON-.1)); return im if k > .995 else (im*k).astype(np.uint8)
 def parca(a, b, y):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{PW}x{PH}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '15', '-pix_fmt', 'yuv420p', y], stdin=subprocess.PIPE)
