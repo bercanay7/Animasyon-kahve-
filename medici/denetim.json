@@ -1,6 +1,19 @@
 {
   "srt": "medici.tr.srt",
-  "kapaklar": ["kapak/kapak_A.jpg", "kapak/kapak_B.jpg", "kapak/kapak_C.jpg"],
-  "basliklar": ["Fatih, İstanbul'a Kaçan Katili Neden Geri Verdi?", "Bu Adamı Bize Ver: Medici'nin Üç Yüz Yılı", "Medici'nin Peşindeki Katil İstanbul'a Kaçtı"],
-  "kapak_yazilari": ["NEDEN VERDİ?", "BU ADAMI BİZE VER", "KATİLİ GERİ VERDİ"]
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Fatih Sultan Mehmed ve İstanbul'a Kaçan Katil",
+    "Medici'yi Öldüren Adam İstanbul'a Kaçınca",
+    "Fatih Bu Katili Neden Geri Verdi?",
+    "Bu Adamı Bize Ver: Medici'nin Üç Yüz Yılı"
+  ],
+  "kapak_yazilari": [
+    "NEDEN VERDİ?",
+    "BU ADAMI BİZE VER",
+    "KATİLİ GERİ VERDİ"
+  ]
 }

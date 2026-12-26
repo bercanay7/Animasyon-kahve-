@@ -36,7 +36,7 @@ def srt():
         _I = i
         for a, e in parcala(m): L.append([w[a][1], w[e][2], ikiye(re.sub(r' "([^"]*)"', r' “\1”', rakam(' '.join(m[a:e+1]))))])
     o = []
-    for i, (a, b, x) in enumerate(L): n = L[i+1][0] if i+1 < len(L) else D; b = max(min(max(b+.3, a+1.1, a+len(x)/16.), n-.06), a+.5); L[i][1] = b; o.append(f'{i+1}\n{ts(a-.04)} --> {ts(b)}\n{x}\n')
+    for i, (a, b, x) in enumerate(L): n = L[i+1][0] if i+1 < len(L) else D; b = max(min(max(b+.3, a+1.1, a+len(x)/16.), n-.06), a+.5); a = a if len(x)/(b-a) < 17 else max(a-.25, (L[i-1][1]+.08) if i else 0); L[i][:2] = [a, b]; o.append(f'{i+1}\n{ts(a-.04)} --> {ts(b)}\n{x}\n')
     open(K+'/medici.tr.srt', 'w').write('\n'.join(o)); return L
 if __name__ == '__main__':
     L = srt(); print(len(L), 'satır; en uzun', max(len(q) for x in L for q in x[2].split('\n')), '; en hızlı', sorted(((round(len(x)/(b-a), 1), x) for a, b, x in L), reverse=True)[:3]); [print(ts(a)[3:8], round(b-a, 1), x.replace('\n', ' / ')) for a, b, x in L]

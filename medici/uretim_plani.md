@@ -42,3 +42,9 @@ Söylenen adlar: Medici, Cosimo, Lorenzo, Fatih, Leonardo, Bellini, Michelangelo
 ## Metin kilitli (26 Aralık)
 - 123 cümle, yaklaşık 14.000 karakter, tahminen 18-20 dakika. Kör okur ve bağımsız olgu denetimi işlendi.
 - **Ses:** yalnız Emrullah, 12 bölüm, ikişer çekim. Geçmiş harcamaya göre karakter başına iki çekim birlikte yaklaşık 1 kredi: yaklaşık 14.000, önerilen tavan 15.500. Kalan kredi okunamıyor. **Kullanıcı 26 Aralık'ta onayladı (en fazla 15.500, yalnız anlatım).**
+
+## Paket (26 Aralık)
+- **Kapak:** A Fatih ile sökülüp alınmış adamın boşluğu ("NEDEN VERDİ?"), B aralık kapı ve ışıkta bekleyen gölge ("BU ADAMI BİZE VER"), C mektubu uzatan Fatih ("KATİLİ GERİ VERDİ").
+- **Başlık kuralı:** kapaktaki soru başlıkta tekrar edilmez; başlık durumu söyler, kapak sorar.
+- **Başlık adayları:** Fatih Sultan Mehmed ve İstanbul'a Kaçan Katil (seçilen) · Medici'yi Öldüren Adam İstanbul'a Kaçınca · Fatih Bu Katili Neden Geri Verdi? · Bu Adamı Bize Ver: Medici'nin Üç Yüz Yılı · Fatih'in Kapısına Gelen Mektup · Bir Katil, Bir Mektup, Fatih · Kapını Çalıp Bir Adam İstediler · Medici Ailesi Kimi Sattı? · Suçlu Yazıyordu: Verir miydin? · Fatih'in Geri Verdiği Adam
+- **İzletme aracı:** Neon ve Carbon bu ortamdan görülüyor ama ücretsiz kotada ikisinin de hakkı 0; küçük deneme isteği 429 döndü. Flash kullanılmadı (izle becerisinin kuralı).

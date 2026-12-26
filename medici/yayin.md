@@ -5,9 +5,10 @@
 **Süre:** 19:21 · **Altyazı:** `medici.tr.srt` (371 satır)
 
 ## Başlık
-- **Asıl:** Fatih, İstanbul'a Kaçan Katili Neden Geri Verdi?
+- **Asıl:** Fatih Sultan Mehmed ve İstanbul'a Kaçan Katil (kapak A ile)
+- **Yedek:** Medici'yi Öldüren Adam İstanbul'a Kaçınca (kapak A ya da C ile)
+- **Yedek:** Fatih Bu Katili Neden Geri Verdi? (kapak B ile; A'da aynı söz iki kez geçer)
 - **Yedek:** Bu Adamı Bize Ver: Medici'nin Üç Yüz Yılı
-- **Yedek:** Medici'nin Peşindeki Katil İstanbul'a Kaçtı
 
 ## Açıklama
 ```

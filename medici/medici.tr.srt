@@ -210,7 +210,7 @@ Dört gün, biraz ekmekten
 başka bir şey yemedi.
 
 49
-00:02:25,520 --> 00:02:28,470
+00:02:25,270 --> 00:02:28,470
 Anlatılana göre sonunda
 gardiyan karşısına oturdu,
 
@@ -231,7 +231,7 @@ Karnı doyunca aklı başına geldi.
 Sonuçta bankerdi.
 
 54
-00:02:38,040 --> 00:02:41,600
+00:02:37,790 --> 00:02:41,600
 Yemeğe gelen bir tanıdığın eline
 küçük bir kâğıt sıkıştırdı.
 
@@ -283,7 +283,7 @@ Bedel: bin florin.
 Bir yıl sonra şehir onu geri çağırdı.
 
 66
-00:03:13,110 --> 00:03:14,920
+00:03:12,940 --> 00:03:14,920
 Sürgüne giderken geçtiği sınırdan,
 
 67
@@ -680,7 +680,7 @@ Bence bir sebep daha vardı.
 Fatih de bir hükümdardı.
 
 158
-00:07:46,290 --> 00:07:49,950
+00:07:46,190 --> 00:07:49,950
 İbadet ederken hançerlenen
 bir yöneticinin katiline kapı açan,
 
@@ -758,7 +758,7 @@ Kendimi ellerine bırakıyorum.
 Bu savaşı ben bitireyim.
 
 176
-00:08:38,820 --> 00:08:42,480
+00:08:38,570 --> 00:08:42,480
 Gittiği yer, papanın müttefiki
 olan Napoli kralının sarayıydı.
 
@@ -1248,7 +1248,7 @@ Gökteki ad kalır.
 Venedik'te özgürdü.
 
 288
-00:14:50,367 --> 00:14:52,837
+00:14:50,287 --> 00:14:52,837
 Yine de Floransa'ya,
 Medici'nin yanına gitti.
 
@@ -1301,7 +1301,7 @@ Bu katil değil.
 Bu Galileo.
 
 300
-00:15:24,527 --> 00:15:25,557
+00:15:24,277 --> 00:15:25,557
 Mektup Roma'dan geliyor.
 
 301
@@ -1458,7 +1458,7 @@ Aynı yıl son Medici dükü de öldü.
 Çocuğu yoktu.
 
 337
-00:17:16,367 --> 00:17:18,687
+00:17:16,257 --> 00:17:18,687
 Avrupa'nın büyükleri şehri çoktan başka
 
 338
@@ -1543,7 +1543,7 @@ Belki sen zaten sordun.
 Ama dük de biliyordu.
 
 356
-00:18:21,327 --> 00:18:25,167
+00:18:21,207 --> 00:18:25,167
 Galileo'nun ne yaptığını biliyordu,
 onu kimin istediğini biliyordu.
 
