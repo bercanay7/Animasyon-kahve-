@@ -1,5 +1,5 @@
 """Mekânlar ve eşya: Floransa, İstanbul, deniz, gemi, madalyon."""
-from figur import *
+from figur import *; from figur import _p
 def R(s): return np.random.default_rng(s)
 def ufuk(taslar, y0, y1, s=1, egim=0., x0=-60, x1=1980):
     """gökyüzü ya da yer: yatay, dalgalı kesilmiş taş kuşaklar"""
@@ -82,9 +82,19 @@ def istanbul(aksam=True):
     return O+[q for i in range(5) for q in [Parca(kutu(20+i*430, 690, 78, 134), 'paesina', 2650+i, .1, .9, .02, (.1, .35, .1), dikis=.9)]+[Parca(kutu(16+i*430+j*24, 674, 15, 18), 'paesina', 2660+i*4+j, .1, dikis=.5) for j in range(4)]]
 def madalyon(r=300, icerik=None, tas='altin', s=3000):
     """dökme madalyon: kenar, boncuk dizisi, zemin; içine yandan baş"""
-    O = [Parca(daire(0, 0, r, n=90), tas, s, ton=-.25, yon=(.8, .5, .35), dikis=1.2), Parca(daire(0, 0, r*.94, n=90), tas, s+1, ton=-.02, yon=(-2.3, .4, .3), dikis=.8), Parca(daire(0, 0, r*.87, n=90), 'siena', s+2, ton=-.38, yon=(.8, .3, .2), dikis=.9)]
-    return O+[Parca(daire(r*.905*math.cos(a), r*.905*math.sin(a), r*.017, n=12), tas, s+3+i, dikis=.4, ton=.2) for i, a in enumerate(np.linspace(0, 6.283, 72, endpoint=False))]+(icerik or [])
+    O = [Parca(daire(0, 0, r, n=90), tas, s, ton=-.25, yon=(.8, .5, .35), dikis=1.2), Parca(daire(0, 0, r*.94, n=90), tas, s+1, ton=-.02, yon=(-2.3, .4, .3), dikis=.8), Parca(daire(0, 0, r*.87, n=90), 'altin', s+2, ton=-.52, yon=(.8, .3, .2), dikis=.9)]
+    icerik = kirp(icerik or [], daire(0, 0, r*.865, n=90)); return O+[Parca(daire(r*.905*math.cos(a), r*.905*math.sin(a), r*.017, n=12), tas, s+3+i, dikis=.4, ton=.2) for i, a in enumerate(np.linspace(0, 6.283, 72, endpoint=False))]+icerik
 def doktur(L, tas='altin', ton=0.):
     """kişiyi tek maden yapar: renkler gider, açık koyu kalır"""
     ac = dict(kara=-.75, agac=-.42, kizil=-.34, lapis=-.38, gece=-.5, tugla=-.25, ten2=-.18, siena=-.08, ten=.02, kalsedon=.2, fildis=.25, altin=.1, boz=.05, porfir=-.4, mercan=-.15, yesil=-.35, gri=-.2)
     return [p.kop(tas=tas, ton=max(-.8, min(.5, ac.get(p.tas, 0)+p.ton*.8+ton))) for p in L]
+
+def cinili(x0, y0, x1, y1, r=46, s=4000, tas='turkuaz', ara_='lapis', ton=-.22):
+    """1472'nin Çinili Köşk duvarı: altıgen turkuaz çini, aralarında lacivert üçgenler"""
+    O = [Parca(kutu(x0, y0, x1-x0, y1-y0), ara_, s, .1, 1., ton-.12, dikis=0)]; dx, dy = r*2.0, r*1.735; j = 0
+    while y0+j*dy < y1+r:
+        for i in range(int((x1-x0)/dx)+2):
+            x = x0+i*dx+(j % 2)*dx/2; y = y0+j*dy; q = R(s+j*97+i).random(2); O.append(Parca(daire(x, y, r*.985, n=6, a0=math.pi/6, a1=math.pi/6+6.2831853), tas, s+1+j*60+i, None, .5, ton-.16+.22*q[0], (.8, .25, .15), dikis=.8))
+            if (i+j) % 3 == 0: O.append(Parca(daire(x, y, r*.24, n=6, a0=0, a1=6.2831853), 'altin', s+3000+j*60+i, dikis=.5, ton=ton*.6-.1))
+        j += 1
+    return O

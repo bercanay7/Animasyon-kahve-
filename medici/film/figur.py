@@ -72,11 +72,14 @@ def el(ten='ten', tut=0., ton=0.):
     k = tut; O = [_p([(6, -11), (-10, -14), (-26, -12), (-30, 2), (-24, 13), (-8, 13), (6, 9)], ten, 1, ton, (1.2, .3, .1), dikis=.4)]
     for i, (y, L) in enumerate([(-9.5, 23), (-3.4, 27), (2.8, 26), (8.6, 20)]): a = (-.12+i*.07)*(1-k); x1, y1 = -28-L*.5*(1-.25*k), y+L*.5*(a+.9*k); x2, y2 = x1-L*.5*(1-1.55*k), y1+L*.5*(a+.75*k); O += [Parca(serit([(-20, y), (x1, y1), (x2, y2)], (8, 7.4, 5.2), 7), ten, 2+i, ton=ton-.05*(i % 2)-.03, yon=(1.2, .25, .1), dikis=.4)]
     return O+[Parca(serit([(-6, -9), (-20, -17+4*k), (-33+6*k, -17+10*k)], (9, 8, 5), 7), ten, 7, ton=ton+.05, dikis=.4)]
-def kol(o, d, b, renk, w=(40, 34, 28), y=400, ton=0., elk=None, ten='ten', tut=0., manset=None, elo=1.):
-    """omuz, dirsek, bilek"""
-    o, d, b = A(*o), A(*d), A(*b); a = math.atan2(*(b-d)[::-1]); O = T(el(ten, tut, ton*.4), tasi(*b)@don(a+math.pi)@olc(elo)) if elk is None else elk
-    O += [Parca(serit([d, (d+b)/2, b], (w[1], (w[1]+w[2])/2, w[2]), 6), renk, y, ton=ton, yon=(a+1.57, .4, .15), dikis=.7), Parca(serit([o, (o+d)/2, d+(d-o)*.06], (w[0], w[0]*1.04, w[1]), 7), renk, y+1, ton=ton+.04, yon=(math.atan2(*(d-o)[::-1])+1.57, .4, .15), dikis=.7)]
-    return O+([Parca(serit([b-(b-d)*.10, b+(b-d)*.02], (w[2]*1.12,)*2, 3), manset, y+2, dikis=.6)] if manset else [])
+def kol(o, d, b, renk, w=(40, 40, 28), y=400, ton=0., elk=None, ten='ten', tut=0., manset=None, elo=1., bol=0.):
+    """omuz, dirsek, bilek: tek parça kıvrılan yen; bol: sarkan geniş yen ağzı"""
+    o, d, b = A(*o), A(*d), A(*b); a = math.atan2(*(b-d)[::-1]); O = T(el(ten, tut, ton*.4), tasi(*b)@don(a+math.pi)@olc(elo)) if elk is None else list(elk); q = lambda v, p: o+(d-o)*v if p else d+(b-d)*v
+    C = egri([o, q(.55, 1), d+(o-d)*.10+(b-d)*.10, q(.5, 0), b], False, 9); t = np.linspace(0, 1, len(C)); g = np.interp(t, [0, .3, .5, .75, 1], [w[0]*.9, w[0], w[1]*1.12, (w[1]+w[2])/2, w[2]+bol]); e = np.gradient(C, axis=0); e /= np.hypot(*e.T)[:, None]; n = np.stack([-e[:, 1], e[:, 0]], -1); a0 = math.atan2(*(-e[0])[::-1])
+    bas = np.array([C[0]+w[0]*.45*A(math.cos(a0+v), math.sin(a0+v)) for v in np.linspace(math.pi/2, -math.pi/2, 9)]); P = np.vstack([C+n*g[:, None]/2, (C-n*g[:, None]/2)[::-1], bas[::-1] if np.hypot(*(bas[-1]-(C-n*g[:, None]/2)[0])) < np.hypot(*(bas[0]-(C-n*g[:, None]/2)[0])) else bas])
+    ust = math.atan2(*(d-o)[::-1])+1.57; O += [Parca(P, renk, y, None, .8, ton, (ust if math.sin(ust) > 0 else ust+math.pi, .42, .16), dikis=.9)]; k = int(len(C)*.5); s_ = 1 if (d-o)[0]*(b-d)[1]-(d-o)[1]*(b-d)[0] > 0 else -1
+    for i, (v, L) in enumerate([(-7, .72), (-2, .8), (3, .8), (8, .66)]): c = C[k+v]; m = n[k+v]*s_*g[k+v]/2; O += [Parca(serit([c+m*.95, c+m*(1-L)+e[k+v]*v*1.6, c+m*(1-L*1.35)+e[k+v]*v*3.2], (3.2*w[0]/60, 4.5*w[0]/60, .4), 6), renk, y+2+i, ton=ton-.5, dikis=0, a=.7)]   # dirsek kırışığı
+    return O+([Parca(serit([b-(b-d)/np.hypot(*(b-d))*w[2]*.42, b+(b-d)/np.hypot(*(b-d))*w[2]*.06], (w[2]*1.1+bol,)*2, 3), manset, y+9, dikis=.7)] if manset else [])
 def basortu(renk='kizil', ton=0.):
     """Floransalı erkeğin başlığı (cappuccio): başı saran simit, tepeden sarkan kumaş"""
     return [_p([(6, -62), (34, -66), (58, -40), (62, 0), (56, 52), (66, 104), (50, 118), (36, 96), (40, 40), (34, -4), (16, -30)], renk, 60, ton-.12, (.4, .4, .2), dikis=.7)]+[_p([(-42, -40), (-46, -58), (-34, -78), (-4, -88), (30, -82), (50, -62), (50, -40), (36, -28), (10, -38), (-18, -42)], renk, 61, ton+.04, (1.3, .5, .3), dikis=.8)]+[Parca(serit([(-40+i*17, -44+3*i*(i > 2)), (-34+i*15, -62), (-22+i*12.5, -83)], (.5, 2.6, .5), 7), 'kara', 62+i, dikis=0, a=.32) for i in range(6)]

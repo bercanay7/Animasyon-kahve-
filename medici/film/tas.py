@@ -33,9 +33,9 @@ def kara(r): g = gur(r, 3, 7); im = ramp(g, (0, '#0b0a0d'), (.6, '#131217'), (1,
 def lapis(r): g = esit(buk(gur(r, 4, 7, .58), r, .06)); im = ramp(g, (0, '#0b1a5c'), (.45, '#17349a'), (.8, '#2a55c2'), (1, '#6f97df')); im = kat(im, esit(gur(r, 7, 6, .6), 84, 99.7)*esit(gur(r, 3, 3), 40, 90), '#c9d8f2', .55); return kat(im, benek(r, 900, .4, 2.6)*(gur(r, 5, 4) > .52), '#e6c36a', .9)
 def malakit(r): b, g = bant(r, 11, 2, .26); im = ramp(b*.72+.28*g, (0, '#06392c'), (.45, '#0f6a4c'), (.75, '#2c9a6d'), (1, '#86d0a4')); return im*(.86+.28*gur(r, 40, 3)[..., None])
 def yesil(r): g = esit(buk(gur(r, 4, 7, .56), r, .1)); im = ramp(g, (0, '#142b1c'), (.5, '#2c5233'), (.85, '#5d8049'), (1, '#a3ad69')); return kat(im, damar(r, 3, .007), '#0b1a12', .6)
-def kizil(r): g = esit(buk(gur(r, 3, 7, .56), r, .12)); im = ramp(g, (0, '#4d0d10'), (.4, '#8b1d1c'), (.75, '#b93a28'), (1, '#dd7a4c')); im = kat(im, damar(r, 3, .006), '#2c070b', .7); return kat(im, damar(r, 5, .003), '#f0b98a', .35)
+def kizil(r): g = esit(buk(gur(r, 3, 7, .56), r, .12)); im = ramp(g, (0, '#4d0d10'), (.4, '#8b1d1c'), (.75, '#b93a28'), (1, '#dd7a4c')); im = kat(im, damar(r, 3, .003, .05, 3), '#2c070b', .42); return kat(im, damar(r, 5, .002), '#f0b98a', .22)
 def mercan(r): g = esit(gur(r, 3, 6, .5)); return ramp(g, (0, '#b8341f'), (.5, '#dc5333'), (1, '#f28a5c'))
-def siena(r): g = esit(buk(gur(r, 3, 7, .55), r, .1)); im = ramp(g, (0, '#a8691c'), (.4, '#cf9335'), (.8, '#e8bd62'), (1, '#f6dd9b')); return kat(im, damar(r, 3, .007, .16), '#6d3213', .55)
+def siena(r): g = esit(buk(gur(r, 3, 7, .55), r, .1)); im = ramp(g, (0, '#a8691c'), (.4, '#cf9335'), (.8, '#e8bd62'), (1, '#f6dd9b')); return kat(im, damar(r, 4, .0025, .1), '#7d4318', .28)
 def bal(r): b, g = bant(r, 9, 2, .22); im = ramp(b*.5+.5*g, (0, '#5c220a'), (.35, '#a04a12'), (.65, '#d98427'), (1, '#f8cf7c')); return im
 def kalsedon(r): b, g = bant(r, 7, 2, .18); return ramp(b*.35+.65*g, (0, '#8c97ab'), (.4, '#b9c3cf'), (.75, '#dfe3e4'), (1, '#f7f5ee'))
 def fildis(r): g = esit(gur(r, 2, 7, .5)); im = ramp(g, (0, '#cdbb9b'), (.5, '#e6d9bd'), (1, '#f8f1df')); return kat(im, damar(r, 3, .005, .1), '#a58a63', .35)
@@ -55,7 +55,9 @@ def deniz(r): h = buk(np.sin((yy*20+gur(r, 3, 5)*4.5)*3.14)*.5+.5, r, .09); g = 
 def altin(r): g = esit(gur(r, 3, 6)); return ramp(g, (0, '#b07a22'), (.5, '#dba83c'), (1, '#ffe59a'))
 def gri(r): g = esit(buk(gur(r, 3, 7, .55), r, .1)); im = ramp(g, (0, '#33343b'), (.5, '#5a5c64'), (1, '#8f9096')); return kat(im, damar(r, 3, .005), '#c9c9cc', .35)
 def tugla(r): g = esit(buk(gur(r, 4, 6), r, .06)); return ramp(g, (0, '#7c2f1a'), (.5, '#a94b27'), (1, '#cd7443'))
-HEPSI = 'kara lapis malakit yesil kizil mercan siena bal kalsedon fildis ten ten2 agac boz porfir paesina gok gece deniz altin gri tugla'.split()
+def turkuaz(r): g = esit(buk(gur(r, 4, 7, .55), r, .1)); im = ramp(g, (0, '#0a5f6e'), (.45, '#1693a0'), (.8, '#41bdbd'), (1, '#a3e3d6')); return kat(im, damar(r, 4, .006), '#0a3b44', .55)
+def karanlik(r): g = esit(gur(r, 3, 6)); return ramp(g, (0, '#15131b'), (.6, '#23202c'), (1, '#39354a'))
+HEPSI = 'turkuaz karanlik kara lapis malakit yesil kizil mercan siena bal kalsedon fildis ten ten2 agac boz porfir paesina gok gece deniz altin gri tugla'.split()
 def yap(ad): im = np.clip(globals()[ad](np.random.default_rng(1000+HEPSI.index(ad))), 0, 255).astype(np.uint8); cv2.imwrite(f'{YER}/{ad}.png', im[..., ::-1]); return ad
 def al(ad):
     p = f'{YER}/{ad}.png'

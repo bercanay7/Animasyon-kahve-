@@ -33,29 +33,36 @@ def kemer(x, y, w, h, sivri=0., n=20):
 # --- parça
 _say = [0]
 class Parca:
-    __slots__ = 'P tas D ton yon kalk a e parla ad dikis'.split()
-    def __init__(s, P, tas, yer=None, aci=None, buyuk=1., ton=0., yon=None, kalk=0., a=1., parla=1., ad=None, dikis=1.):
+    __slots__ = 'P tas D ton yon kalk a e parla ad dikis kes delik'.split()
+    def __init__(s, P, tas, yer=None, aci=None, buyuk=1., ton=0., yon=None, kalk=0., a=1., parla=1., ad=None, dikis=1., kes=None, delik=None):
         P = np.asarray(P, float); _say[0] += 1; r = np.random.default_rng(abs(hash((tas, round(float(P[0, 0]), 1), round(float(P[0, 1]), 1), len(P)))) % 2**32) if yer is None else np.random.default_rng(int(yer*7919) % 2**32); c = P.mean(0); q = r.random(6)
-        s.P = P; s.tas = tas; s.D = tasi(*c)@don(q[2]*6.28 if aci is None else aci)@olc(buyuk)@tasi(-300-q[0]*800, -300-q[1]*800); s.ton = ton; s.yon = yon; s.kalk = kalk; s.a = a; s.e = (q[3]-.5, q[4]-.5); s.parla = parla; s.ad = ad; s.dikis = dikis
+        s.P = P; s.tas = tas; s.D = tasi(*c)@don(q[2]*6.28 if aci is None else aci)@olc(buyuk)@tasi(-300-q[0]*800, -300-q[1]*800); s.ton = ton; s.yon = yon; s.kalk = kalk; s.a = a; s.e = (q[3]-.5, q[4]-.5); s.parla = parla; s.ad = ad; s.dikis = dikis; s.kes = kes; s.delik = delik
     def kop(s, **k):
         o = object.__new__(Parca)
         for n in s.__slots__: setattr(o, n, getattr(s, n))
         for n, v in k.items(): setattr(o, n, v)
         return o
-    def t(s, M): return s.kop(P=uygula(M, s.P), D=M@s.D)
+    def t(s, M): return s.kop(P=uygula(M, s.P), D=M@s.D, kes=None if s.kes is None else uygula(M, s.kes), delik=None if s.delik is None else [uygula(M, q) for q in s.delik])
+def ad_(L, ad, tas=None): return [p.kop(ad=ad) if tas is None or p.tas in tas else p for p in L]
 def T(L, M):
     """yerine koyar; taşın damarı büyümez, yalnız kesim büyür"""
     k = math.sqrt(abs(np.linalg.det(M[:2, :2])))+1e-9; O = [p.t(M) for p in L]
     if abs(k-1) > .01:
         for p in O: c = p.P.mean(0); p.D = olc(k**-.75, cx=c[0], cy=c[1])@p.D; p.dikis *= k**.45
     return O
-def yol_(P): q = skia.Path(); q.addPoly([skia.Point(*map(float, p)) for p in P], True); return q
+def yol_(P, delik=None):
+    q = skia.Path(); q.addPoly([skia.Point(x, y) for x, y in P.tolist()], True)
+    if delik: q.setFillType(skia.PathFillType.kEvenOdd); [q.addPoly([skia.Point(x, y) for x, y in d.tolist()], True) for d in delik]
+    return q
+def kirp(L, P): return [p.kop(kes=P) for p in L]
 _nem = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
-def ciz(c, L, isik=(.2, .0), cila=1.):
+def ciz(c, L, isik=(.2, .0), cila=1., gor=None):
     """isik: cila parıltısının levha üstündeki yeri (0..1 arası tarar) ve eğimi"""
     for p in L:
         if p.a <= .003: continue
-        q = yol_(p.P); x0, y0 = p.P.min(0); x1, y1 = p.P.max(0); a = int(255*min(1, p.a)); m = skia.Matrix(); m.setAll(*[float(v) for v in p.D.ravel()])
+        if gor is not None and (p.P[:, 0].max() < gor[0] or p.P[:, 0].min() > gor[2] or p.P[:, 1].max() < gor[1] or p.P[:, 1].min() > gor[3]): continue
+        q = yol_(p.P, p.delik); x0, y0 = p.P.min(0); x1, y1 = p.P.max(0); a = int(255*min(1, p.a)); m = skia.Matrix(); m.setAll(*[float(v) for v in p.D.ravel()])
+        if p.kes is not None: c.save(); c.clipPath(yol_(p.kes), True)
         if p.kalk > .01:
             c.save(); c.translate(p.kalk*13, p.kalk*20); c.drawPath(q, skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, int(a*.62)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 2+p.kalk*9))); c.restore()
         c.drawPath(q, skia.Paint(AntiAlias=True, Alpha=a, Shader=resim(p.tas).makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _nem, m)))
@@ -71,6 +78,7 @@ def ciz(c, L, isik=(.2, .0), cila=1.):
             c.save(); c.translate(w*.7, w*.8); c.drawPath(q, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w, Color=skia.Color(255, 250, 236, int(a*.42)))); c.restore()
             c.save(); c.translate(-w*.7, -w*.8); c.drawPath(q, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w, Color=skia.Color(5, 2, 10, int(a*.5)))); c.restore(); c.restore()
             c.drawPath(q, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=1.7*p.dikis, StrokeJoin=skia.Paint.kRound_Join, Color=skia.Color(9, 7, 12, int(a*.92))))
+        if p.kes is not None: c.restore()
 def yuzey(): s = skia.Surface.MakeRaster(skia.ImageInfo.Make(PW, PH, skia.ColorType.kRGBA_8888_ColorType, skia.AlphaType.kPremul_AlphaType)); return s, s.getCanvas()
 def kamera(x=W/2, y=H/2, z=1., a=0.): return tasi(W/2, H/2)@don(a)@olc(z)@tasi(-x, -y)
 def mat(M): m = skia.Matrix(); m.setAll(*[float(v) for v in M.ravel()]); return m
@@ -78,8 +86,9 @@ _vin = [None]
 def kare(katlar, kam=None, isik=.2, cila=1., zemin=True):
     """katlar: parça listesi (ya da listeler) -> BGR kare"""
     s, c = yuzey(); c.scale(OLC, OLC); K = kamera() if kam is None else kam; c.concat(mat(K)); c.clear(skia.Color(10, 9, 12))
-    if zemin: I = np.linalg.inv(K); q = uygula(I, kutu(0, 0, W, H)); x0, y0 = q.min(0)-4; x1, y1 = q.max(0)+4; m = skia.Matrix(); m.setScale(1.6, 1.6); c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), skia.Paint(Shader=resim('kara').makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _nem, m)))
-    for L in (katlar if katlar and isinstance(katlar[0], list) else [katlar]): ciz(c, L, (isik, 0), cila)
+    I = np.linalg.inv(K); q = uygula(I, kutu(0, 0, W, H)); x0, y0 = q.min(0)-4; x1, y1 = q.max(0)+4; gor = (x0-60, y0-60, x1+60, y1+60)
+    if zemin: m = skia.Matrix(); m.setScale(1.6, 1.6); c.drawRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), skia.Paint(Shader=resim('kara').makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, _nem, m)))
+    for L in (katlar if katlar and isinstance(katlar[0], list) else [katlar]): ciz(c, L, (isik, 0), cila, gor)
     im = s.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType)[..., :3]
     if _vin[0] is None: yy, xx = np.mgrid[0:PH, 0:PW].astype(f32); _vin[0] = (1.03-.30*np.clip(np.hypot((xx/PW-.5)/.72, (yy/PH-.5)/.72), 0, 1.3)**2.6)[..., None].astype(f32)
     q = cv2.resize(im, (PW//6, PH//6), interpolation=cv2.INTER_AREA).astype(f32); q = cv2.GaussianBlur(np.maximum(q-150, 0), (0, 0), 7*OLC+.6)
@@ -91,26 +100,69 @@ def alan(P): x, y = P.T; return abs((x*np.roll(y, -1)-y*np.roll(x, -1)).sum())/2
 def esle(LA, LB):
     """aynı taş aynı taşa, büyük büyüğe, yakın yakına -> [(a, b)] (b'nin sırasıyla)"""
     from scipy.optimize import linear_sum_assignment as lsa
-    a = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LA]); b = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LB]); C = np.hypot(a[:, None, 0]-b[None, :, 0], a[:, None, 1]-b[None, :, 1])*.55+np.abs(a[:, None, 2]-b[None, :, 2])*1.6+np.array([[0 if p.tas == q.tas else 420 for q in LB] for p in LA]); i, j = lsa(C); return dict(zip(j.tolist(), i.tolist()))
+    a = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LA]); b = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LB]); C = np.hypot(a[:, None, 0]-b[None, :, 0], a[:, None, 1]-b[None, :, 1])*.55+np.abs(a[:, None, 2]-b[None, :, 2])*1.6+np.array([[(0 if p.tas == q.tas else 420)-(1600 if p.ad and p.ad == q.ad else 0) for q in LB] for p in LA]); i, j = lsa(C); return dict(zip(j.tolist(), i.tolist()))
+def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
 class Donus:
-    """LA -> LB. Eşi olmayan taş yerinden kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur."""
+    """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
     def __init__(s, LA, LB, dag=.45, yay=60., tohum=3):
-        s.A, s.B = LA, LB; s.e = esle(LA, LB); r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = set(range(len(LA)))-set(s.e.values()); s.o = {}
+        s.A, s.B = LA, LB; g_ = lambda p: (p.kes is None and p.ad != 'yeni') or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
+        r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = [i for i in range(len(LA)) if i not in set(s.e.values())]; s.o = {}; s.grup = set()
+        G = {}; [G.setdefault(p.ad.split(':')[0], []).append(j) for j, p in enumerate(LB) if p.ad and ':' in p.ad and j in s.e and LA[s.e[j]].ad == p.ad]
+        for J in G.values(): s.g[J] = s.g[J].mean(); s.grup |= set(J)
         for j, i in s.e.items():
-            P, Q = esnek(LA[i].P), esnek(LB[j].P); f = lambda X: (X-X.mean(0))/(np.ptp(X, axis=0)+1e-6); a, b = f(P), f(Q); k = min(range(0, 72, 2), key=lambda k: ((a-np.roll(b, -k, 0))**2).sum()); s.o[j] = (P, np.roll(Q, -k, 0))
+            P, Q = esnek(LA[i].P), esnek(LB[j].P); f = lambda X: (X-X.mean(0))/(np.ptp(X, axis=0)+1e-6); a, b = f(P), f(Q); k = 0 if j in s.grup else min(range(0, 72, 2), key=lambda k: ((a-np.roll(b, -k, 0))**2).sum()); s.o[j] = (P, np.roll(Q, -k, 0))
     def __call__(s, u):
         if u <= 0: return s.A
         if u >= 1: return s.B
-        O = []
-        for i in s.k: p = s.A[i]; v = ara(u, s.r[i, 0]*s.dag*.6, s.r[i, 0]*s.dag*.6+.45); c = p.P.mean(0); O += [p.t(tasi(0, -40*v)@don(v*(s.r[i, 1]-.5)*1.4, *c)@olc(1-v, cx=c[0], cy=c[1])).kop(kalk=v)] if v < .99 else []
+        O = []; N_ = dict(delik=None, kes=None)
+        for i in s.k:
+            p = s.A[i]; g = s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
+            if v < .99 and max(np.ptp(p.P, axis=0)) > 1000 and p.kes is None: y0, y1 = p.P[:, 1].min(), p.P[:, 1].max(); q = p.t(tasi(0, v*(H+90-y0 if c[1] > H*.5 else -(y1+90)))); q.kalk = v*.6; O.append(q)
+            elif v < .99: q = p.t(tasi(0, -40*v)@don(v*(s.r[i, 1]-.5)*1.4*min(1, 190/(max(np.ptp(p.P, axis=0))+1)), *c)@olc(1-v, cx=c[0], cy=c[1])); q.kalk = v; q.kes = p.kes; O.append(q)
         for j, q in enumerate(s.B):
-            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v)
+            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup
             if j in s.o:
-                p = s.A[s.e[j]]; P, Q = s.o[j]; d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200)
+                p = s.A[s.e[j]]; P, Q = s.o[j]; d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
                 if v >= .999: O.append(q); continue
-                DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z*abs(2*v-1) for z in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None
-                if p.tas == q.tas and v < .5: O.append(p.kop(P=R, D=DP, ton=ton, kalk=h*.7, a=al, yon=y))
-                elif p.tas == q.tas: O.append(q.kop(P=R, D=DP if v < .5 else DQ, ton=ton, kalk=h*.7, a=al, yon=y))
-                else: O.append(p.kop(P=R, D=DP, ton=ton, kalk=h*.7, a=al, yon=y)); w = ara(v, .25, .75); O += [q.kop(P=R, D=DQ, ton=ton, a=w*al, yon=y)] if w > 0 else []
-            elif v > .01: c = q.P.mean(0); O.append(q.t(tasi((1-v)*(s.r[j, 1]-.5)*260, (1-v)*90)@don((1-v)*(s.r[j, 2]-.5)*1.6, *c)@olc(.25+.75*v, cx=c[0], cy=c[1])).kop(kalk=(1-v), a=min(1, v*3)))
+                if v <= .001: O.append(p); continue
+                DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z*abs(2*v-1) for z in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; k = h*(.12 if gr else .7); N_ = dict(delik=None, kes=None)
+                if q.kes is not None: ck = q.kes.mean(0); N_['kes'] = ck+(q.kes-ck)*(1+5*(1-v)**1.6)
+                if p.tas == q.tas: O.append((p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, ton=ton, kalk=k, a=al, yon=y, dikis=dk, **N_))
+                else: O.append(p.kop(P=R, D=DP, ton=ton, kalk=k, a=al, yon=y, dikis=dk, **N_)); w = ara(v, .25, .75); O += [q.kop(P=R, D=DQ, ton=ton, a=w*al, yon=y, dikis=dk, **N_)] if w > 0 else []
+            elif v > .01:
+                c = q.P.mean(0); L = max(np.ptp(q.P, axis=0)); k = min(1, 190/(L+1))
+                if L > 1000 and q.kes is None: y0, y1 = q.P[:, 1].min(), q.P[:, 1].max(); m = q.t(tasi(0, (1-v)*(H+90-y0 if c[1] > H*.5 else -(y1+90)))); m.kalk = (1-v)*.6; m.a = q.a      # gök üstten, yer alttan bütün levha olarak kayar
+                elif q.kes is not None: m = q.t(tasi(0, (1-v)*150)); m.a = min(1, v*2.2)*q.a
+                else: m = q.t(tasi((1-v)*(s.r[j, 1]-.5)*260, (1-v)*90)@don((1-v)*(s.r[j, 2]-.5)*1.6*k, *c)@olc(.25+.75*v, cx=c[0], cy=c[1])); m.kalk = 1-v; m.a = min(1, v*3)*q.a
+                m.kes = q.kes; O.append(m)
         return O
+# --- yazı: harf harf kesilmiş taş, ya da düz yazı
+FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'font')
+@functools.lru_cache(None)
+def yuz_tipi(ad): return skia.Typeface.MakeFromFile(f'{FONT}/{ad}')
+def _kontur(q):
+    O = []; it = skia.PathMeasure(q, False)
+    while True:
+        L = it.getLength()
+        if L > 0: n = max(8, int(L/3.2)); O.append(np.array([[p.x(), p.y()] for p in (it.getPosTan(L*i/n)[0] for i in range(n))]))
+        if not it.nextContour(): return O
+def harfler(s, x, y, boy, tas='fildis', font='Cinzel_700Bold.ttf', ara_=.06, orta=True, y0=5000, **k):
+    """taş harfler; x orta, y taban çizgisi"""
+    f = skia.Font(yuz_tipi(font), boy); g = f.textToGlyphs(s); w = [a+boy*ara_ for a in f.getWidths(g)]; X = x-(sum(w)-boy*ara_)/2 if orta else x; O = []
+    for i, (h, a) in enumerate(zip(g, w)):
+        q = f.getPath(h)
+        if q is not None and not q.isEmpty():
+            K = sorted((c+A(X, y) for c in _kontur(q)), key=alan, reverse=True); ust = []
+            for c in K:
+                ic = next((u for u in ust if u.P[:, 0].min() < c[:, 0].min() and u.P[:, 0].max() > c[:, 0].max() and u.P[:, 1].min() < c[:, 1].min() and u.P[:, 1].max() > c[:, 1].max()), None)
+                if ic is None: ust.append(Parca(c, tas, y0+i, .1, .6, dikis=.7, delik=[], **k))
+                else: ic.delik.append(c)
+            O += ust
+        X += a
+    return O
+def yazi(im, s, y=965, boy=46, a=1., font='EBGaramond_500Medium.ttf', renk=(246, 236, 214)):
+    """altta okunur düz yazı"""
+    if a <= .01 or not s: return im
+    S, c = yuzey(); c.scale(OLC, OLC); f = skia.Font(yuz_tipi(font), boy); w = f.measureText(s); x = (W-w)/2
+    c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 230), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9), Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=9)); c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*renk)))
+    q = S.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType).astype(f32); m = q[..., 3:]/255*a; return np.clip(im*(1-m)+q[..., :3]*a, 0, 255).astype(np.uint8)
