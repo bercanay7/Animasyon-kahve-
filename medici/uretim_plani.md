@@ -38,3 +38,7 @@ Söylenen adlar: Medici, Cosimo, Lorenzo, Fatih, Leonardo, Bellini, Michelangelo
 - **Sıra:** 1737 finalden önceye alındı (duvar örülür, duvar sökülür); defter ile kapı art arda geliyor.
 - **Kısalan:** izci adamın öyküsü, ağustos süresi, yün şiltenin sözü (resimde kalıyor), "İstenen / Bedel" kalıbının iki tekrarı.
 - **İsim:** öldürülen kardeş ve katil adsız kaldı (kullanıcının isim ölçüsü; katilde "Adını söylemeyeceğim. Yaptığını unutma."). Son bölümde tek yeni ad: Anna Maria.
+
+## Metin kilitli (26 Aralık)
+- 123 cümle, yaklaşık 14.000 karakter, tahminen 18-20 dakika. Kör okur ve bağımsız olgu denetimi işlendi.
+- **Ses:** yalnız Emrullah, 9 bölüm, ikişer çekim. Geçmiş harcamaya göre karakter başına iki çekim birlikte yaklaşık 1 kredi: yaklaşık 14.000, önerilen tavan 15.500. Kalan kredi okunamıyor. **Onay bekliyor.**

@@ -13,7 +13,12 @@ Ayrıntı, özgün cümleler ve bağlantılar `kaynak/` klasöründedir. Senaryo
 | H madalya | B4, B5, B6; Frescobaldi için Ross not 290 ve B1c; on beş kadırga Machiavelli VIII ve Ross not 283 |
 | I Cem | E |
 | J Michelangelo | C1–C6 |
-| K, L, M Galileo | D1–D4 |
-| O 1737 | D5, D6 |
+| K, L, M Galileo | D1–D4; dostun uyarısı 13 Ağustos 1611, yani gidişinden sonra (F) |
+| N 1737 | D5, D6, F |
+| O, P (defterin sütunu, kapı) | yorum; dayandığı satırlar C12, E05, L08–L11 |
 
 Tarihi belirsiz ya da tartışmalı olanlar anlatımda "belki", "muhtemelen", "anlatılana göre" ile söylenir. Canlandırma olduğu açıklamada yazılır.
+
+Bağımsız denetim: `kaynak/F_bagimsiz_denetim.md`. Yedi yanlış ve on bir fazla kesin satır 26 Aralık'ta düzeltildi; metin ondan sonra kilitlendi.
+
+Açıklamaya girecek notlar: açılıştaki kapı ve "suçlu" sözü anlatım çerçevesidir; C13'teki "aynı saat" Cosimo'nun kendi notudur; C10'da Venedik elçileri de araya girdi; E03'teki konuşma Machiavelli'nin kaleminden; J02 ve J08 Michelangelo'nun çevresinin anlattığıdır.
