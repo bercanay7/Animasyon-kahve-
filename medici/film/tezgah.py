@@ -126,16 +126,25 @@ def tek(L, g):
         if p.ad is None or p.ad[:2] in ('E|', 'M|') or (g[:2] == 'K|' and p.ad[:2] == 'K|'): k = f'{p.tas}{p.yer}'; n[k] = n.get(k, 0)+1; p.ad = f'{g}:{k}.{n[k]}'
     return L
 def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
-_kisi = lambda p, a=(): p.ad is not None and p.ad[:2] in ('K|', 'M|', 'E|') and (p.kes is None or p.ad.split(':')[0] in a)
+_kisi = lambda p, a=(): p.ad is not None and p.ad[:2] in ('K|', 'M|', 'E|')          # pencereden, madalyondan bakan da kişidir: kesimi onunla döner
 def _acik(L): return {p.ad.split(':')[0] for p in L if _kisi(p) and p.ad[:2] == 'K|'}          # yarısı masanın ardında kalan kişi de kişidir
 def _tut(L):
     """grubun tutamağı: yüz varsa yüzün ortası ve boyu, yoksa gövdenin"""
-    y = [p for p in L if p.yer == 2 and p.tas[:3] == 'ten' and len(p.P) > 60]; P = max(y, key=lambda p: alan(p.P)).P if y else np.vstack([p.P for p in L]); a, b = P.min(0), P.max(0); return (a[0]+b[0])/2, (a[1]+b[1])/2, max(1., b[1]-a[1])
+    y = [p for p in L if p.yer == 2 and p.tas[:3] == 'ten' and len(p.P) > 60]; P = max(y, key=lambda p: alan(p.P)).P if y else np.vstack([p.P if p.kes is None else np.clip(p.P, p.kes.min(0), p.kes.max(0)) for p in L]); a, b = P.min(0), P.max(0); return (a[0]+b[0])/2, (a[1]+b[1])/2, max(1., b[1]-a[1])
+def _kavuk(L, X):
+    """kavuğun bezi yalnız gemi yelkenine dönüşürken başından ayrılır; öteki geçişlerde kişinin parçasıdır"""
+    g = next((p.ad.split(':')[0] for p in L if p.ad and p.ad[:8] == 'K|fatih|'), None)
+    if g is None or (any(p.ad == 'yelken' for p in X) and not any(p.ad and p.ad[:8] == 'K|fatih|' for p in X)): return L
+    n = 0; O = []
+    for p in L:
+        if p.ad == 'yelken': n += 1; p = p.kop(ad=f'{g}:bez.{n}')
+        O.append(p)
+    return O
 class Kisiler:
     """geçişte insanlar: aynı kişi aynı duruştaysa taş taşa yürür; değilse levha döner, arkasından öteki çıkar; kol geldiği yere çekilir"""
     def __init__(s, LA, LB, tohum):
         from scipy.optimize import linear_sum_assignment as lsa
-        s.A0, s.B0 = LA, LB; ac = [_acik(LA), _acik(LB)]; s.LA = [p for p in LA if not _kisi(p, ac[0])]; s.LB = [p for p in LB if not _kisi(p, ac[1])]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
+        s.A0, s.B0 = LA, LB; LA, LB = _kavuk(LA, LB), _kavuk(LB, LA); ac = [_acik(LA), _acik(LB)]; s.LA = [p for p in LA if not _kisi(p, ac[0])]; s.LB = [p for p in LB if not _kisi(p, ac[1])]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
         for q, L in enumerate((LA, LB)):
             gor = {}
             for i, p in enumerate(L):

@@ -51,7 +51,7 @@ def mezar(x, y, kim=None, k=1., s=0, ters=False):
     return T(O, tasi(x, y)@olc(-k if ters else k, k))
 _kil = duvar(-60, -60, 1980, 860, 'fildis', 290, 134, 501, -.42)+doseme(860, 1140, 960, 520, 'tugla', 'fildis', 4, 18, 330, 502, -.35)+pencereler((960,), 480, 200, 360)
 _mzc = [serit(np.vstack([q, q[:1]]), 6.5, 1) for q in [kutu(-230, -60, 460, 60), kutu(-200, -330, 400, 274), kutu(-236, -362, 472, 38), kutu(-170, -470, 340, 108), egri([(-180, -470), (-150, -520), (0, -550), (150, -520), (180, -470)], n=6, sert=(0, 4)), uygula(tasi(0, -676)@olc(1.05), siluet(boyun()+bas_('galileo')))]]
-def yildizli(P, t, s=0, o=(-900, -500)): return kirp(T(evren(t), tasi(*((P.min(0)+P.max(0))/2))@olc(max(np.ptp(P[:, 0])/1100, np.ptp(P[:, 1])/900))@tasi(*o)), P)+[Parca(serit(np.vstack([P, P[:1]]), 2.6, 1), 'fildis', 8320+s, ton=.2, dikis=0, a=.8)]
+def yildizli(P, t, s=0, o=(-900, -500)): return etiket(kirp(T(evren(t), tasi(*((P.min(0)+P.max(0))/2))@olc(max(np.ptp(P[:, 0])/1100, np.ptp(P[:, 1])/900))@tasi(*o)), P)+[Parca(serit(np.vstack([P, P[:1]]), 2.6, 1), 'fildis', 8320+s, ton=.2, dikis=0, a=.8)], 'M|yildiz|adam')
 def s_mezar(t):
     a = b('M03'); g0 = sz('M03', 'karşısında')-.2; hs = sz('M03', 'hoş')-.2; v = 1-ara(t, hs, hs+1.); pp = ara(t, sz('M03', 'Papa')-.2, sz('M03', 'hoş')+.3)*(1-ara(t, sz('M03', 'yine')-.3, sz('M03', 'yine')+.6)); O = list(_kil)+mezar(420, 960, 'mik', .95)
     O += [Parca(uygula(tasi(1500, 960)@olc(-.95, .95), P[:max(4, int(len(P)//2*ara(t, g0+i*.3, g0+i*.3+1.2)))] if 0 else P), 'altin', 8330+i, ton=.12, dikis=.9, a=v*ara(t, g0+i*.32, g0+i*.32+.7)) for i, P in enumerate(_mzc)] if v > 0 else []
@@ -82,7 +82,7 @@ def s_tasi(t):
     a = sz('N01', "Galileo'yu")-.5; u = ss((t-a+.4)/3.1); ot = ara(t, sz('N01', "Michelangelo'nun")+.2, sz('N01', 'karşısına')); O = list(_kil)+mezar(420, 960, 'mik', .95)+mezar(1500, 960, None, .95, 40, True); y = 14*abs(math.sin(t*4.6))*(0 < u < 1); X = 2150-1250*u; cek = ara(t, sz('N01', 'tam'), sz('N01', 'tam')+1.)
     tasiyan = lambda i: tasin(tam(PRF[i][0], t+i*.3, 1. if u < 1 else 0., renk=PRF[i][1], ton=-.05, kollar=[((-64, 236), (-84, 208+(y-[0, 0, 20, 20][i])/-.62), .95)]), X+[-250, 250, -120, 120][i]-900*0, 1000-738*.62+[0, 0, 20, 20][i], .62)
     bx, by = X, 548-y; P = uygula(tasi(bx+(1500-bx)*ot, by*(1-ot)+(960-676*.95)*ot-120*math.sin(math.pi*ot))@olc(1.12-.10*ot), siluet(_BUS+bas_('galileo')))
-    O += tasiyan(0)+tasiyan(1); O += [Parca(kutu(bx-330, by+118, 660, 26), 'agac', 8500, ton=-.1, dikis=1.)]+yildizli(P, t, 5, BO) if ot <= 0 else [Parca(kutu(bx-330, by+118, 660, 26), 'agac', 8500, ton=-.1, dikis=1.)]
+    O += tasiyan(0)+tasiyan(1); O += [Parca(kutu(bx-330, by+118, 660, 26), 'agac', 8500, ton=-.1, dikis=1.)]+yildizli(P, t, 5, BO) if ot <= 0 else [Parca(kutu(bx-330, by+118, 660, 26), 'agac', 8500, ton=-.1, dikis=1., a=1-ara(ot, .5, .95))]*(ot < .95)
     return O+tasiyan(2)+tasiyan(3)+(yildizli(P, t, 5, BO) if ot > 0 else [])
 ekle(sz('N01', "Galileo'yu")-.5, s_tasi, 1.4, kam=[(sz('N01', 'profesörler'), 1200, 620, 1.12), (sz('N01', 'tam'), 960, 560, 1.0), (s('N01', .6), 960, 540, 1.04)])
 # --- her şeyi isteyen mektup

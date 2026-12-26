@@ -85,5 +85,5 @@ medici, medici ailesi, fatih sultan mehmed, lorenzo de medici, floransa, pazzi s
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: çocuklara özel değil.
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Medici - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 8 saniye (19:13'ten sona). Kapı ortada kalsın; solda bir film, sağda abone ol.
+6. Bitiş ekranı: son 8 saniye (19:13'ten sona). Önce kapı görünür, üç vuruştan sonra ekran bilerek kararır. Kapının üstünü kapatma: solda bir film, sağda abone ol.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

@@ -58,7 +58,7 @@ def gorun(L, a):
     if a <= .003: return []
     G, gor = {}, {}
     for i, p in enumerate(L):
-        if p.ad and p.ad[:2] in ('K|', 'M|') and p.kes is None:
+        if p.ad and p.ad[:2] in ('K|', 'M|') and (p.kes is None or p.ad[:6] == 'M|pul|'):
             g = p.ad.split(':')[0]; w = gor.setdefault(g, [0, set()])
             if p.ad in w[1]: w[0] += 1; w[1] = set()
             w[1].add(p.ad); G.setdefault(f'{g}|{w[0]}', []).append(i)

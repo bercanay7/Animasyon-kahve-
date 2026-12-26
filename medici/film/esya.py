@@ -119,7 +119,7 @@ def can_(k=1., sal=0., tas='siena', s=0):
     O += [_p([(-26, 20), (26, 20), (62, 44), (84, 110), (98, 200), (134, 262), (164, 288), (120, 306), (0, 314), (-120, 306), (-164, 288), (-134, 262), (-98, 200), (-84, 110), (-62, 44)], tas, 933+s, -.06, (.15, .5, .25), n=9, dikis=1.)]
     O += [Parca(serit([(-w, y), (0, y+d), (w, y)], 7, 8), tas, 935+s+i, ton=.16, dikis=.4) for i, (w, y, d) in enumerate([(76, 96, 9), (92, 180, 12), (134, 262, 18)])]+[Parca(kutu(-15, -16, 30, 40), 'gri', 939+s, ton=-.2, dikis=.7)]
     return T(O, don(sal)@olc(k))
-def kafes(x, y, w, h, n=4, tas='gri', s=0): return [Parca(kutu(x-w/2+w*(i+.5)/n-5, y-h, 10, h), tas, 940+s+i, 1.5, ton=-.3, yon=(0, .5, .3), dikis=.7) for i in range(n)]+[Parca(kutu(x-w/2, y-h*(j+.5)/3-4, w, 8), tas, 950+s+j, ton=-.35, dikis=.6) for j in range(3)]
+def kafes(x, y, w, h, n=4, tas='gri', s=0): return [Parca(kutu(x-w/2+w*(i+.5)/n-5, y-h, 10, h), tas, 940+s+i, 1.5, ton=-.3, yon=(0, .5, .3), dikis=.7) for i in range(n)]          # yatay çubuk yok: geçişte dikeyle haç kuruyordu
 def cerceve(x, y, w, h, ic=None, tas='altin', s=0, zem='gece', g=26):
     """tablo"""
     O = [Parca(kutu(x-w/2-g, y-h/2-g, w+2*g, h+2*g), tas, 960+s, .1, .7, -.2, (.8, .45, .3), dikis=1.), Parca(kutu(x-w/2-g*.45, y-h/2-g*.45, w+g*.9, h+g*.9), tas, 961+s, .1, .7, .08, (-2.3, .35, .2), dikis=.7), Parca(kutu(x-w/2, y-h/2, w, h), zem, 962+s, .1, 1., -.05, dikis=.8)]
