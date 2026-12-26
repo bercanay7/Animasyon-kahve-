@@ -16,6 +16,11 @@ def _s(a): serit_(*a)
 if __name__ == '__main__':
     A_ = sys.argv
     if A_[1] == 'kare': cv2.imwrite(A_[3], kare_t(float(A_[2])), [1, 92])
+    elif A_[1] == 'sec':     # sec t1,t2,.. out.jpg: seçilmiş anlar
+        from multiprocessing import Pool
+        T_ = [float(q) for q in A_[2].split(',')]
+        with Pool(4) as p: K = p.map(kare_t, T_, chunksize=1)
+        S_ = [cv2.putText(cv2.resize(k, (640, 360), interpolation=cv2.INTER_AREA).copy(), f'{t:.1f}', (8, 26), 0, .62, (255, 255, 255), 2) for k, t in zip(K, T_)]; S_ += [np.zeros_like(S_[0])]*(-len(S_) % 3); cv2.imwrite(A_[3], np.vstack([np.hstack(S_[i:i+3]) for i in range(0, len(S_), 3)]), [1, 90])
     elif A_[1] == 'serit':
         from multiprocessing import Pool
         a, c, n = float(A_[2]), float(A_[3]), int(A_[4]); T_ = np.linspace(a, c, n)

@@ -62,3 +62,6 @@ def elde(L, x, y, a=0., sap=230):
     return T(L, tasi(x, y)@don(a)@tasi(0, sap))
 def hanc(x, y, a=0., k=1., s=0): return elde(hancer(k, s), x, y, a, 230*k)
 def kili(x, y, a=0., k=1., s=0): return elde(kilic(k, s), x, y, a, 588*k)
+def uzan(S, H, renk, w=(120, 110, 76), buk=90, **k):
+    """omuzu S'de duran, eli H'ye uzanan kol; dirsek aşağıda"""
+    S, H = A(*S), A(*H); d = S-H; n = max(1., np.hypot(*d)); k.setdefault('elo', 2.2); return T(kol(tuple(d), tuple(d*.52+A(0, buk)), tuple(d/n*46+A(0, 12)), renk, w, **k), tasi(*H))

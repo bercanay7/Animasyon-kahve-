@@ -74,7 +74,7 @@ ekle(b('D04', -.7), s_perde, 1.5, kam=[(b('D04'), 1180, 560, 1.2), (sz('D04', 'd
 def s_kilic(t):
     vz = sz('D05', 'asker'); gi = sz('D05', 'yapamam')+.1; ye = sz('D05', 'Yerine'); O = list(_salon)+pencereler((520, 1400), 430, 200, 380)+masa(900, 760, 980, 300, 'agac', 21, -.18); bir = ara(t, vz-.1, vz+.8); kal = ara(t, ye+.7, ye+1.7); k = .98
     x = 1340-1700*ss((t-gi)/3.0); yur = 1. if t > gi and x > -300 else 0.; H0 = A(-150, 226)*(1-bir)+A(-196, 388)*bir; G0 = A(1340, 1050-738*k)+H0*k; P = G0 if t < gi else A(1340, 1050-738*k)+A(-196, 388)*k; ge = 1-ara(t, vz+.9, vz+1.6)
-    P = P+A(0, -230*kal); a_ = (math.pi+.25)*(1-bir)+1.571*bir; w2 = kili(P[0], P[1], a_+.03*math.sin(t*2)*kal, .95, 3)
+    P = P+A(0, -230*kal); a_ = (math.pi+.66)*(1-bir)+1.571*bir; w2 = kili(P[0], P[1], a_+.03*math.sin(t*2)*kal, .95, 3)
     if x > -300:
         q = tam('asker', t, yur, kollar=[(tuple(A(-70, 225)*(1-bir*ge)+A(-90, 262)*bir*ge) if bir < 1 or ge > 0 else (-70, 225), tuple(A(-150, 226)*(1-bir)+A(-196, 380)*bir*ge+A(-90, 330)*bir*(1-ge)), .95*ge+.3*(1-ge)), ((-80, 240), (-100, 330), .4)] if not yur else None, bk=yuz_k(t, 'asker', agiz=konusur(t, 'D05') if sz('D05', 'Böyle')-.1 < t < gi else 0, bak=-.7*bir*(1-ara(t, gi, gi+.3)), kas=.5*bir))
         M = tasin(q, x, 1050-738*k, k); O += (M+w2 if t < gi else w2+M)

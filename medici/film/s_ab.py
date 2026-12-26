@@ -33,7 +33,7 @@ def oda(t, z, son=None):
     kapa = 1-ara(t, z['sor']+.5, z['sor']+1.5) if 'sor' in z else 1.; bd = ara(t, z['sor']-.5, z['sor']+.6) if 'sor' in z else 0.
     M = adam_M(); bos = 0 if 'bos' not in z else ara(t, z['bos']-.2, z['bos']+.9)
     if bos > 0: O += oyuk(uygula(M, _S), kenar=.6*bos, a=min(1, bos*2))
-    if bos < 1: q = T([p.kop(ton=p.ton-.85+.80*u*kapa) for p in basi_don(_O, bd)], M); O += q if bos <= 0 else [p.t(tasi(0, -30*bos)).kop(a=1-ara(bos, .2, .9), kalk=bos) for p in q]
+    if bos < 1 and t < z.get('yuz', 1e9): q = T([p.kop(ton=p.ton-.85+.80*u*kapa) for p in basi_don(_O, bd)], M); O += q if bos <= 0 else [p.t(tasi(0, -30*bos)).kop(a=1-ara(bos, .2, .9), kalk=bos) for p in q]
     # mektup
     if t < z['kagit']+.9 and t > z['gel']-.05:
         M_ = zarf_yolu(t, z['gel'], z['gel']+1.9); w = ara(t, z['kagit']-.5, z['kagit']+.5); q = T(zarf(), M_); c = np.vstack([p.P for p in q]).mean(0); O += [p.t(tasi((560-c[0])*w, (600-c[1])*w)@olc(1+.9*w, 1+1.9*w, *c)).kop(kalk=.35+.4*w, a=1-ara(w, .75, 1)) for p in q]

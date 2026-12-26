@@ -23,6 +23,15 @@ KIM = dict(
     rahip=dict(y=dict(burun=.8, cene=.2, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'tepe', -.1), sakal=None, bas=None, renk='kara', ic='kara', ton=.10),
     kral=dict(y=dict(burun=1.1, kemer_=.2, cene=1., yas=.6, ten='ten2', kasrenk='kara'), sac=('gri', 'omuz', -.1), sakal=None, bas=('tac', 0), renk='porfir', ic='altin', ton=.06),
     yonetici=dict(y=dict(burun=1.0, kemer_=.2, cene=.6, yas=.6, ten='ten', kasrenk='boz'), sac=('boz', 'ense', 0), sakal=None, bas=('kepk', 0), renk='mercan', ic='altin', ton=-.12),
+    buyuk=dict(y=dict(burun=1.0, kemer_=.8, yas=.4, kasrenk='kara'), sac=None, sakal=('kara', .35, .10), bas=('kavuk', 0), renk='malakit', ic='fildis', ton=-.1),
+    kral2=dict(y=dict(burun=.7, kemer_=-.3, cene=1.4, yas=.5, ten='ten2', kasrenk='kara'), sac=('kara', 'ense', .1), sakal=None, bas=('tac', 0), renk='lapis', ic='altin', ton=0),
+    kral3=dict(y=dict(burun=1.2, kemer_=.3, cene=.2, ten='ten', kasrenk='agac'), sac=('agac', 'omuz', .08), sakal=None, bas=('tac', 0), renk='lapis', ic='altin', ton=.04),
+    misir=dict(y=dict(burun=.95, kemer_=.5, ten='ten2', kasrenk='kara'), sac=None, sakal=('kara', .6, .1), bas=('kavuk2', 0), renk='porfir', ic='fildis', ton=0),
+    leo=dict(y=dict(burun=.6, kemer_=-.2, cene=1.0, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'ense', .05), sakal=None, bas=('takke', 0), renk='fildis', ic='kizil', ton=-.04),
+    klem=dict(y=dict(burun=1.0, kemer_=.2, cene=.3, yas=.3, ten='ten', kasrenk='kara'), sac=('kara', 'ense', .1), sakal=None, bas=('takke', 0), renk='fildis', ic='kizil', ton=-.04),
+    dukb=dict(y=dict(burun=.8, kemer_=.4, cene=.7, ten='ten', kasrenk='kara'), sac=('kara', 'ense', .1), sakal=('kara', .12, .1), bas=('tac', 0), renk='kizil', ic='altin', ton=-.02),
+    dost=dict(y=dict(burun=.9, kemer_=.1, cene=.2, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'kivir', .02), sakal=('agac', .25, .02), bas=None, renk='malakit', ic='fildis', ton=-.05),
+    katip=dict(y=dict(burun=1.15, kemer_=.2, cene=-.2, yas=.5, ince=.7, ten='ten', kasrenk='boz'), sac=('boz', 'ense', -.1), sakal=None, bas=('kep', 0), renk='gri', ic='kara', ton=-.15),
     halk=dict(y=dict(), sac=('agac', 'omuz', 0), sakal=None, bas=None, renk='yesil', ic=None, ton=0))
 def kivir(renk, ton=0.):
     """kıvırcık saç: iç içe lüleler"""

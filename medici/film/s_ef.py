@@ -184,8 +184,8 @@ def _pano():
     O = ufuk([('gok', .05), ('gok', .12), ('kalsedon', .0), ('siena', .05)], -20, 860, 181, x0=-60, x1=5900); r = R(21)
     for k_, (xa, xb) in enumerate(((-60, 2100), (3700, 5900))):
         X = np.linspace(xa, xb, 9)
-        for j, (y, a_, ts, tn) in enumerate(((560, 230, 'gri', -.10), (690, 190, 'malakit', -.25), (820, 90, 'yesil', -.10))): P = [(x, y-a_*(r.random() if i % 2 else -.1)) for i, x in enumerate(X)]; O.append(_p(P+[(xb, 1160), (xa, 1160)], ts, 3980+k_*5+j, tn, (1.57, .4, .1), n=7, sert=(0, 8, 9, 10), dikis=1.))
-        O += [_p([(xa, 930), ((xa+xb)/2, 900), (xb, 930), (xb, 1160), (xa, 1160)], 'siena', 3990+k_, -.12, (1.57, .3, .1), n=7, sert=(0, 2, 3, 4), dikis=1.)]+[q for i in range(6) for q in servi(xa+140+i*340+r.random()*90, 930, 190+r.random()*120, 4000+k_*30+i*3)]
+        for j, (y, a_, ts, tn) in enumerate(((560, 230, 'gri', -.10), (690, 190, 'malakit', -.25), (820, 90, 'yesil', -.10))): P = [(x, y-a_*(r.random() if i % 2 else -.1)) for i, x in enumerate(X)]; P = (P[:-1]+[(xb, 1010+30*j)]) if k_ == 0 else [(xa, 1010+30*j)]+P[1:]; O.append(_p(P+[(xb, 1160), (xa, 1160)], ts, 3980+k_*5+j, tn, (1.57, .4, .1), n=7, sert=(0, 8, 9, 10), dikis=1.))
+        O += [_p([(xa, 930 if k_ == 0 else 1090), (xa+260, 926), ((xa+xb)/2, 900), (xb-260, 926), (xb, 930 if k_ else 1090), (xb, 1160), (xa, 1160)], 'siena', 3990+k_, -.12, (1.57, .3, .1), n=7, sert=(0, 4, 5, 6), dikis=1.)]+[q for i in range(6) for q in servi(xa+140+i*340+r.random()*90, 930, 190+r.random()*120, 4000+k_*30+i*3)]
     return O
 _pn = _pano(); PB = b('F08')
 def pano_x(t): u = min(1, max(0, (t-PB+.6)/(sz('F08', 'Elinde')+.2-PB+.6))); return 700+4300*(u*u*(3-2*u)*.35+u*.65)

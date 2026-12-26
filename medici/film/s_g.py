@@ -25,8 +25,8 @@ def s_han(t):
 ekle(b('G02', -.7), s_han, 1.7, kam=[(b('G02'), 760, 520, 1.12), (sz('G02', 'yola'), 900, 560, 1.05), (sz('G02', 'yazdı'), 960, 640, 1.25), (sz('G02', 'benim'), 1080, 600, 1.35), (sz('G02', 'bırakıyorum'), 1180, 560, 1.4), (s('G02', .4), 1060, 620, 1.3)])
 # --- kıyıdaki kale
 def _kale():
-    O = ufuk([('gece', .1), ('porfir', .05), ('mercan', -.15), ('siena', -.1)], -20, 720, 201)+gok_yildiz(0, 18, 9); D = lambda x, y, w, h, s: [Parca(kutu(x-w/2, y-h, w, h), 'paesina', s, .1, .9, -.16, (.05, .5, .15), dikis=1.), Parca(kutu(x-w/2-14, y-h-44, w+28, 50), 'paesina', s+1, ton=-.02, dikis=1.)]+[Parca(kutu(x-w/2-12+i*(w+24-24)/5, y-h-76, 26, 34), 'paesina', s+2+i, ton=-.05, dikis=.8) for i in range(6)]+[Parca(kemer(x, y-h*.62, 26, 60), 'altin', s+9, dikis=.7)]
-    O += [_p([(300, 1010), (420, 860), (700, 830), (1300, 830), (1580, 870), (1720, 1010)], 'boz', 4300, -.3, (1.57, .3, .1), n=7, dikis=1.)]+[Parca(kutu(520, 470, 900, 400), 'paesina', 4301, .1, 1.2, -.28, dikis=1.)]+D(520, 880, 190, 560, 4310)+D(1420, 880, 190, 560, 4330)+D(970, 860, 230, 640, 4350)
+    O = ufuk([('gece', .1), ('porfir', .05), ('mercan', -.15), ('siena', -.1)], -20, 720, 201)+gok_yildiz(0, 18, 9); D = lambda x, y, w, h, s: [Parca(kutu(x-w/2, y-h, w, h), 'gri', s, .1, .9, -.10, (.05, .5, .15), dikis=1.), Parca(kutu(x-w/2-14, y-h-44, w+28, 50), 'gri', s+1, ton=-.02, dikis=1.)]+[Parca(kutu(x-w/2-12+i*(w+24-24)/5, y-h-76, 26, 34), 'gri', s+2+i, ton=-.05, dikis=.8) for i in range(6)]+[Parca(kemer(x, y-h*.62, 26, 60), 'altin', s+9, dikis=.7)]
+    O += [_p([(300, 1010), (420, 860), (700, 830), (1300, 830), (1580, 870), (1720, 1010)], 'boz', 4300, -.3, (1.57, .3, .1), n=7, dikis=1.)]+[Parca(kutu(520, 470, 900, 400), 'gri', 4301, .1, 1.2, -.28, dikis=1.)]+D(520, 880, 190, 560, 4310)+D(1420, 880, 190, 560, 4330)+D(970, 860, 230, 640, 4350)
     return O
 _kl = _kale(); ZX, ZY = 1210, 800
 def s_kale(t):

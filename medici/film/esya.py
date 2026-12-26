@@ -20,13 +20,13 @@ def duvar(x0, y0, x1, y1, tas='porfir', bw=190, bh=92, s=1, ton=0., oyna=.12, di
         y += h; j += 1
     return O
 @functools.lru_cache(None)
-def doseme(y0, y1, vx=960, yv=None, tas1='gri', tas2='karanlik', n=8, m=16, gen=330, s=1, ton=0., us=1.9):
-    """kaçışlı satranç döşeme"""
+def doseme(y0, y1, vx=960, yv=None, tas1='gri', tas2='karanlik', n=8, m=16, gen=330, s=1, ton=0., us=1.9, sag=2000):
+    """kaçışlı satranç döşeme; sag: çizilecek en sağ yer"""
     yv = y0-120 if yv is None else yv; Y = [y0+(y1-y0)*(i/n)**us for i in range(n+1)]; f = lambda i, y: vx+(i-m/2)*gen*(y-yv)/(y1-yv); O = []
     for j in range(n):
         for i in range(m):
             P = A((f(i, Y[j]), Y[j]), (f(i+1, Y[j]), Y[j]), (f(i+1, Y[j+1]), Y[j+1]), (f(i, Y[j+1]), Y[j+1]))
-            if P[:, 0].max() > -80 and P[:, 0].min() < 2000: O.append(Parca(P, tas1 if (i+j) % 2 else tas2, s*1000+j*m+i, None, .9, ton+.05*math.sin(i*7+j*3), dikis=.8))
+            if P[:, 0].max() > -80 and P[:, 0].min() < sag: O.append(Parca(P, tas1 if (i+j) % 2 else tas2, s*1000+j*m+i, None, .9, ton+.05*math.sin(i*7+j*3), dikis=.8))
     return O
 def kanat(w, h, kemerli=True, tas='agac', ton=-.18, s=0):
     """sol kanat: menteşe solda (0,0 alt), sağa doğru w; üstü yarım kemer"""
@@ -138,7 +138,7 @@ def baslik_(): return [p for i, (s, y) in enumerate([('İSTENEN', 86), ('BEDEL',
 @functools.lru_cache(None)
 def defter_sayfa(n=8):
     """uzun fildişi sayfa: her sütun bir teslimat"""
-    O = [Parca(kutu(-400, -60, 1200+n*500, 1200), 'agac', 1200, .02, 1., -.35, dikis=1.)]
+    O = [Parca(kutu(-2400, -1600, 9200, 4300), 'agac', 1200, .02, 1.6, -.35, dikis=1.)]
     for i in range(-1, n+1): O += [Parca(kutu(goz_yer(i)-250, -14, 500, 1108), 'fildis', 1201+i, .1, 1., -.02-.04*(i % 2), (1.57, .12, .05), dikis=1.)]
     for i in range(n):
         x = goz_yer(i); O += [Parca(kemer(x, 566, 372, 520, .5), 'altin', 1220+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(kemer(x, 556, 344, 494, .5), 'karanlik', 1240+i, .1, 1., -.1, (1.57, .3, .0), dikis=.8)]
@@ -149,7 +149,7 @@ def goz_ic(i): return kemer(goz_yer(i), 556, 344, 494, .5)
 def goze(L, i, k=.60, dy=0, dx=0): return kirp(T(L, tasi(goz_yer(i)+dx, 262+dy)@olc(k)), goz_ic(i))     # boydan kişinin üstü göze sığar
 @functools.lru_cache(None)
 def acan(i, kim): x = goz_yer(i); return kirp(T(boyun(KIM[kim]['y'].get('ten', 'ten'))+T(govde(KIM[kim]['renk'], None, .8, KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .5, 0, 78))+bas_(kim), tasi(x+4, 938)@olc(.82)), daire(x, 928, 101, n=50))
-def ad_yaz(i, s, y=612, boy=34): return harfler(s, goz_yer(i), y, boy, 'agac', 'Cinzel_900Black.ttf', y0=5200+i*20, ad=None)
+def ad_yaz(i, s, y=606, boy=34): return harfler(s, goz_yer(i), y, boy, 'agac', 'Cinzel_900Black.ttf', y0=5200+i*20, ad=None)
 if __name__ == '__main__':
     import sys
     if sys.argv[1] == '1':

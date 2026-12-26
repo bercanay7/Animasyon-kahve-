@@ -54,7 +54,19 @@ def yol_(P, delik=None):
     q = skia.Path(); q.addPoly([skia.Point(x, y) for x, y in P.tolist()], True)
     if delik: q.setFillType(skia.PathFillType.kEvenOdd); [q.addPoly([skia.Point(x, y) for x, y in d.tolist()], True) for d in delik]
     return q
-def kirp(L, P): return [p.kop(kes=P) for p in L]
+def _kesis(a, b):
+    from shapely.geometry import Polygon as Pg
+    q = Pg(a).buffer(0).intersection(Pg(b).buffer(0)); q = max(getattr(q, 'geoms', [q]), key=lambda g: g.area) if not q.is_empty else q
+    return np.array(q.exterior.coords)[:-1] if q.geom_type == 'Polygon' and not q.is_empty and q.area > 1 else None
+def kirp(L, P):
+    """L'yi P ile keser; parçanın kendi kesimi varsa ikisinin ortağı kalır"""
+    O = []; bel = {}
+    for p in L:
+        if p.kes is None: O.append(p.kop(kes=P)); continue
+        k = p.kes.tobytes()
+        if k not in bel: bel[k] = _kesis(p.kes, P)
+        if bel[k] is not None: O.append(p.kop(kes=bel[k]))
+    return O
 _nem = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 def ciz(c, L, isik=(.2, .0), cila=1., gor=None):
     """isik: cila parıltısının levha üstündeki yeri (0..1 arası tarar) ve eğimi"""
