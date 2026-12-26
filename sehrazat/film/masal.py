@@ -9,8 +9,8 @@ def iz(p, P, x=0, y=0, s=1., ay=1, pay=1.): p.B.append(([(x+a*s*ay, y+b*s) for a
 def agac(p, u, v, s=1., t=0., al=1., mev=0.):
     """hurma ağacı. mev: 0 yaz | 1 sarı | 2 çıplak, kar | 3 taze (ara değer geçer)"""
     m = mev % 4; W_ = [(YES, YESK), (R('e8a83c'), R('a0561e')), (R('b9c4c8'), R('6a7a86')), (R('c6d977'), R('6f9a3c'))]; i = int(m); f = m-i; kar_ = lambda a, b: skia.Color(*(int(kar((a >> k) & 255, (b >> k) & 255, f)) for k in (16, 8, 0))); Y0, Y1_ = (kar_(int(W_[i][j]), int(W_[(i+1) % 4][j])) for j in (0, 1))
-    with p.yer(u, v, s):
-        g = egri([(-9, 0), (-7, 40), (1, 86), (9, 120), (17, 118), (11, 82), (5, 40), (9, 0)], True, .4); p.dol(g, ((-8, 0), (18, 0), TUR, SARI), al)
+    with p.yer(u, v, s), p.kat(al):
+        al = 1.; g = egri([(-9, 0), (-7, 40), (1, 86), (9, 120), (17, 118), (11, 82), (5, 40), (9, 0)], True, .4); p.dol(g, ((-8, 0), (18, 0), TUR, SARI), al)
         for i in range(12): y = 6+i*9.4; x = 13*(y/118)**1.5; p.cz([(x-9, y), (x, y-4.5), (x+9, y+1)], 1.9)
         for j, (a, b, c) in enumerate(((-76, -6, 40), (-58, 30, 26), (-38, -40, 34), (-16, 58, 10), (34, -42, 34), (72, 30, 26), (90, -8, 42), (46, 54, 12), (14, 66, 6))):
             sw = 3*math.sin(t*1.3+j*.9); A, B, C_ = np.array((13., 118.)), np.array((13+a*.52, 118+b*.45+c+sw)), np.array((13+a, 118+b+sw*1.6)); n = 16; X = [(1-w)**2*A+2*w*(1-w)*B+w*w*C_ for w in np.linspace(0, 1, n)]; L = []
@@ -47,8 +47,8 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
 def tuccar(p, u, v, s=1., kork=0., agiz=0., t=0., ay=1, hurma=True, kol=None, kefen=False, al=1.):
     """bağdaş kurmuş tüccar; kork 0..1 geri çekilip elini siper eder"""
     k = ss(kork); X = lambda A, B: kr(A, B, k)
-    with p.yer(u, v, s, 0, ay):
-        tir = .8*math.sin(t*31)*k
+    with p.yer(u, v, s, 0, ay), p.kat(al):
+        al = 1.; tir = .8*math.sin(t*31)*k
         ko = uzuv(X([(-20, 58), (-34, 40), (-22, 26)], [(-30, 52), (-50, 34), (-58, 5)]), [17, 15, 10]); p.dol(ko, AMB, al); p.dol(elips(*X([(-20, 25)], [(-59, 4)])[0], 6, 4.6), TENI, al)
         alt = egri(X([(-46, 0), (-52, 12), (-34, 26), (-24, 40), (26, 40), (40, 26), (58, 13), (52, 0)], [(-40, 0), (-48, 12), (-38, 26), (-32, 40), (18, 40), (50, 34), (76, 14), (70, 0)]), True); p.dol(alt, ((-50, 10), (60, 20), LACI, TURK), al)
         go = egri(X([(-26, 24), (-29, 50), (-20, 70), (0, 76), (19, 70), (27, 50), (25, 24)], [(-32, 24), (-41, 48), (-37, 67), (-18, 75), (3, 70), (16, 50), (20, 24)]), True); p.dol(go, ((-28, 40), (28, 56), AMB, SARI), al)
@@ -65,7 +65,8 @@ def tuccar(p, u, v, s=1., kork=0., agiz=0., t=0., ay=1, hurma=True, kol=None, ke
 def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', baslik='sarik', kol1=None, kol2=None, kefen=False, agiz=0., kork=0., goz=1., degnek=False, bas_eg=0., al=1.):
     """ayakta, uzun kaftanlı adam (165 boy). yuru: adım hızı; kol1 ön, kol2 arka kol noktaları"""
     rk = rk or {}; K0, K1 = rk.get('kaf', (TUR, SARI)); I0 = rk.get('ic', LACI); f = math.sin(t*yuru*4.2) if yuru else 0.; y0 = abs(f)*2.5
-    with p.yer(u, v+y0, s, eg, ay):
+    with p.yer(u, v+y0, s, eg, ay), p.kat(al):
+        al = 1.
         if degnek: p.cz([(50, 98), (53, 50), (56+f*5, -y0)], 5, TUR, .8, .8)
         for a, fz in ((1, 1.), (-1, -1.)): x = a*7+fz*f*15; p.dol(egri([(x-8, 0), (x-7, 8), (x+5, 9), (x+17, 4), (x+17, 0)], True), NARC, al)
         a2 = kol2 or [(-16, 118), (-31, 92), (-22+f*9, 70)]; p.dol(uzuv(a2, [22, 20, 13]), K0, al); p.dol(elips(*a2[2], 6, 6), TENI, al)
@@ -74,7 +75,8 @@ def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', basli
             p.dol(egri([(0, 136), (8, 100), (7, 50), (12+f*5, 0), (30, 0), (18, 60), (17, 136)], True, .3), I0, al)
             for x in (-22, -12, 24): p.cz([(x*.7, 70), (x*.9, 40), (x*1.1-f*3, 6)], 2.4)
             p.cz([(8, 130), (9, 80), (13+f*5, 4)], 2.2); p.cz([(-30, 80), (0, 76), (30, 80)], 9, rk.get('kus', NARC)); p.cz([(-30, 80), (0, 76), (30, 80)], 2, SARI)
-        if kefen: q = egri([(-50, 88), (-48, 101), (6, 104), (8, 90)], True, .2); p.dol(q, AK, al); [p.cz([(-49, y), (6, y+3)], 1.4) for y in (92, 97)]; p.dol(egri([(-34, 89), (-38, 62), (-28, 58), (-22, 62), (-18, 89)], True, .2), AK, al); p.cz([(-29, 88), (-30, 64)], 1.3)
+        kd = 0. if kefen in (True, False) else float(kefen)-1
+        if kefen: q = egri([(-50, 88-kd), (-48, 101-kd), (6, 104-kd), (8, 90-kd)], True, .2); p.dol(q, AK, al); [p.cz([(-49, y-kd), (6, y+3-kd)], 1.4) for y in (92, 97)]; p.dol(egri([(-34, 89-kd), (-38, 62-kd), (-28, 58-kd), (-22, 62-kd), (-18, 89-kd)], True, .2), AK, al); p.cz([(-29, 88-kd), (-30, 64-kd)], 1.3)
         bas(p, 0, 147, 1.02, 1, sakal, baslik, agiz, kork, goz, bas_eg, rk, al=al)
         a1 = kol1 or [(16, 120), (31, 94), (30-f*9, 72)]; q = uzuv(a1, [23, 21, 14]); p.dol(q, ((0, 80), (36, 100), K0, K1), al); p.cz([(a1[0][0]-8, a1[0][1]), (a1[1][0]-9, a1[1][1]), (a1[2][0]-6, a1[2][1])], 1.8, KOY, al=.8); p.dol(elips(*a1[2], 6.4, 6.4), TENI, al)
     iz(p, ((-35, 5), (-28, 50), (-26, 96), (-20, 128), (-14, 150), (0, 178)), u, v, s, ay); iz(p, ((0, 178), (16, 150), (20, 128), (24, 96), (27, 50), (35, 5)), u, v, s, ay)
@@ -84,7 +86,8 @@ BLK = dict(kaf=(R('27566a'), TURK), ic=AMB, baslik=(TUR, SARI), kus=TUR)
 def kiz(p, u, v, s=1., ay=1, t=0., yuru=0., rk=(LACI, TURK, SARI), kol1=None, kol2=None, goz=1., eg=0., orta=True, al=1.):
     """ayakta genç kız (150 boy), dörtte üç dönük"""
     f = math.sin(t*yuru*4.2) if yuru else 0.; K0, K1, O = rk
-    with p.yer(u, v+abs(f)*2, s, eg, ay):
+    with p.yer(u, v+abs(f)*2, s, eg, ay), p.kat(al):
+        al = 1.
         if orta: p.dol(egri([(-15, 146), (-24, 118), (-33, 70), (-44-f*4, 8), (-12, 4), (-8, 100), (8, 150)], True), O, al*.95)
         p.dol(egri([(-14, 140), (-20, 112), (-21, 78), (-8, 74), (4, 100), (8, 144)], True), R('6a2a16'), al)
         a2 = kol2 or [(-11, 104), (-22, 84), (-15, 66)]; p.dol(uzuv(a2, [15, 13, 9]), K0, al); p.dol(elips(*a2[2], 4.6, 4.6), TENI, al)
@@ -109,7 +112,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
         K = [(70+sal(44), 48), (6+sal(60), 58), (-34+sal(84), 82), (-6+sal(112), 112), (26+sal(142), 142), (4, 180), (0, 230)]; G_ = [3, 20, 42, 62, 104, 178, 270]
         q = uzuv(K, G_, 34, False); p.dol(q, ('o', (0, 230), 210, MERC, NARC)); p.dol(q, ((0, 50), (0, 170), SARI, R('00000000'[:6], 0)), .8)
         with p.icinde(q):
-            for w, r_, g_ in ((-.30, KOY, 3.4), (-.08, SARI, 2.6), (.16, KOY, 3.2), (.34, AMB, 3.)): p.cz([(x+w*g*(1+.12*math.sin(t*1.2+y*.05+w*9)), y) for (x, y), g in zip(K, G_)], g_, r_, .1, .1, al=.8)
+            for w, r_, g_ in ((-.34, SARI, 2.6), (-.12, AMB, 3.), (.12, SARI, 2.4), (.34, AMB, 3.)): p.cz([(x+w*g*(1+.12*math.sin(t*1.2+y*.05+w*9)), y) for (x, y), g in zip(K, G_)], g_, r_, .1, .1, al=.8)
         # ---- gövde
         go = egri([(-60, 172), (-120, 204), (-184, 256), (-216, 308), (-196, 346), (-112, 364), (0, 370), (112, 364), (196, 346), (216, 306), (182, 252), (118, 204), (60, 172), (0, 160)], True, .5); p.dol(go, ('o', (20, 270), 240, TUR, NARC))
         with p.icinde(go):
@@ -123,7 +126,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
         bx, by = E_[2]; p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 15, SARI, .9, .9); p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 3.4, NARC, .9, .9)
         for i in range(4): x = bx-19+i*12; p.dol(uzuv([(x+3, by+2), (x-3+i*2, by-22), (x+6+i*2, by-42)], [14, 12, 8]), TUR); p.dol(cok([(x+2+i*2, by-40), (x+10+i*2, by-42), (x+9+i*2, by-60)]), AK)
         # ---- sağ kol: kılıç başın üstünden geçer
-        kk = ss(kol); dx, dy = kar(276, 296, kk), kar(262, 402, kk); hx, hy = kar(256, 246, kk), kar(186, 512, kk); c = kar(1.18, 2.93, kk)
+        kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy = kar(214, 246, kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
         # palanın yayı: kabzadan uca kıvrılan ince çelik
         def K_(l, w): e = 78*(l/440)**2; return (hx+l*math.cos(c)-(w+e)*math.sin(c), hy+l*math.sin(c)+(w+e)*math.cos(c))
         def kilicla():

@@ -1,6 +1,8 @@
 """Pencereden görünen gece şehri, bin penceresi, dağ yolu; fener ve telefon. Fenerin delikleri = şehirde sönen pencereler."""
 from kisi import *
 N_K = 1000
+VEV = np.array([1238., 700., 10.]); SARAY = np.array([612., 556., 14.])  # vezirin evi, saraydaki pencere
+OZEL = {4: [(SARAY, 176, 112, 1)], 7: [(VEV, 92, 62, 0)]}
 def _kur():
     r = np.random.default_rng(19); E, P = [], []; n = 13
     for s in range(n):
@@ -12,13 +14,13 @@ def _kur():
                 for j in range(ny):
                     if r.uniform() < .84: P.append((x+w*(i+.5)/nx+r.uniform(-.03, .03)*b, yb-h+h*(j+.55)/ny, b*.075, s, len(E)-1))
             x += w*r.uniform(.94, 1.1)
+        if s in OZEL: [E.append((x-w*.5, y+h*.55, w, h, u, tip, .4)) for (x, y, b), w, h, tip in OZEL[s]]
     S = np.array([[e[0], e[1], e[2], e[3], round(e[4]*(n-1))] for e in E]); G = []
     for x, y, b, s, e in P:
-        o = S[S[:, 4] > s]; b_ = b*1.2
+        o = S[(S[:, 4] > s) | ((np.arange(len(S)) != e) & (S[:, 4] == s) & (np.arange(len(S)) > e))]; b_ = b*1.2
         if 6 < x < 1914 and y < 942 and not ((o[:, 0] < x+b_) & (o[:, 0]+o[:, 2] > x-b_) & (o[:, 1]-o[:, 3] < y+b_*1.4)).any(): G.append((x, y, b))
     G = np.array(G); i = r.permutation(len(G)); return E, G[i]
 EV, _P = _kur(); PK, PB = _P[:N_K], _P[N_K:N_K+260]                     # PK: üç yılın kızları; PB: kaçıp dönenler
-VEV = np.array([1238., 700., 9.]); SARAY = np.array([612., 560., 15.])  # vezirin evi, saraydaki pencere
 YOLU = [(1180, 520), (1290, 478), (1400, 470), (1500, 440), (1440, 408), (1360, 388), (1450, 352), (1570, 330), (1530, 300), (1610, 268)]
 def _bakis(cx, cy, z): return lambda P: (np.asarray(P, float)-(cx, cy))*z+(960, 540)
 def _ev(c, e, gun):
@@ -42,8 +44,6 @@ def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960
         P = [(-200, 900)]+[(x, y0-am*(math.sin(x*.0061+i*2.1)+.5*math.sin(x*.0143+i)+.3*math.sin(x*.031+i*3))*(.45+.55*min(1, abs(x-700)/800))) for x in range(-200, 2160, 40)]+[(2160, 900)]; c.drawPath(egri(P, True), skia.Paint(AntiAlias=True, Color=R_(g0, g1)))
     yl = egri(YOLU); c.drawPath(yl, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=5, Color=R_((40, 50, 88), (208, 170, 160)), StrokeCap=skia.Paint.kRound_Cap))
     for e in EV: _ev(c, e, gun)
-    # saray (yakın sol) ve vezirin evi
-    for (x, y, b), w, h, a in ((SARAY, 210, 120, .5), (VEV, 96, 62, .3)): e = (x-w*.5, y+h*.55, w, h, .55, 1 if a > .4 else 0, a); _ev(c, e, gun)
     kara, ko = R_((10, 12, 26), (84, 60, 62)), 1.
     for x, y, b in PK: _pen(c, x, y, b, kara, .9)
     for x, y, b in PB: _pen(c, x, y, b, kara, .9)
@@ -77,8 +77,8 @@ def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960
 def cerceve(T, z=1., gun=0., isik=1.):
     """kralın penceresi: iç duvar, sivri kemer, taş eşik. z: yaklaşınca dışarı taşar"""
     F = lambda f: f*isik
-    with T.yer(960, 540, z):
-        ic = egri([(-690, 700), (-700, 60), (-690, -190), (-560, -400), (-300, -540), (0, -640), (300, -540), (560, -400), (690, -190), (700, 60), (690, 700)], True, .3); d = skia.Path(); d.addRect(skia.Rect(-1500, -1100, 1500, 1100)); q = skia.Op(d, ic, skia.PathOp.kDifference_PathOp); T.dol(q, R('6a6058'), ((-960, 0), (-600, 0), F(.34), F(.16)), .25)
+    with T.yer(960, 924-384*z, z):
+        ic = egri([(-690, 520), (-700, 60), (-690, -190), (-560, -400), (-300, -540), (0, -640), (300, -540), (560, -400), (690, -190), (700, 60), (690, 520)]); ic.lineTo(690, 900); ic.lineTo(-690, 900); ic.close(); d = skia.Path(); d.addRect(skia.Rect(-1500, -1100, 1500, 1100)); q = skia.Op(d, ic, skia.PathOp.kDifference_PathOp); T.dol(q, R('6a6058'), ((-960, 0), (-600, 0), F(.34), F(.16)), .25)
         k = [(-690, 520), (-700, 60), (-690, -190), (-560, -400), (-300, -540), (0, -640), (300, -540), (560, -400), (690, -190), (700, 60), (690, 520)]; T.cz(k, 46, R('27566a'), .95, .95, F(.42), .4); T.cz(k, 34, R('1c3a57'), .95, .95, F(.42), .35); T.cz([(x*1.032, y*1.032) for x, y in k], 6, ALT, .9, .9, F(.55), .5); T.cz([(x*.968, y*.968) for x, y in k], 6, ALT, .9, .9, F(.5), .5)
         for p in ornek(egri(k), 60): T.dol(egri([(p[0], p[1]-9), (p[0]+8, p[1]), (p[0], p[1]+9), (p[0]-8, p[1])], True, .3), ALT, F(.45), .45, al=.8)
         T.dol(egri([(-1100, 396), (0, 384), (1100, 396), (1100, 700), (-1100, 700)], True, .05), R('8a7c6e'), ((0, 390), (0, 560), F(.40), F(.16)), .5); T.isik(egri([(-1100, 396), (0, 384), (1100, 396), (1100, 412), (0, 401), (-1100, 412)], True, .05), F(.75), .8, .6, 3)
@@ -109,3 +109,5 @@ def telefon_yap(ekran, t, u=1., T=None, ekisik=1.):
     s, c = _yuzey(); c.drawRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), r, r), skia.Paint(AntiAlias=True, Color=0xFFFFFFFF)); m = _dizi(s)[..., :1]; e = cv2.resize(ekran, (w, h), interpolation=cv2.INTER_AREA); a, b = round(x0*OLC), round(y0*OLC); E = np.zeros((PH, PW, 3), f32); q = E[max(0, b):b+h, max(0, a):a+w]; q[:] = ac(e[:q.shape[0], :q.shape[1]])/1.35; im = im*(1-m)+E*m*ekisik
     ya = yay_buyuk(E*m, 120)*.9*u; im = im+ya*.10
     return im, ya
+
+__all__ = [n for n in dir() if not n.startswith('__')]
