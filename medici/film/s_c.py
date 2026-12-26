@@ -130,8 +130,8 @@ def s_oda(t):
     O += [isik_(A((330, 400), (520, 400), (900, 1140), (430, 1140)), .20*(1-gece), 'altin', .4)]
     ge = sz('C08', 'gardiyan')-.6; r = ara(t, ge, ge+1.2); sa = sz('C08', 'ağlayarak')-.3; sr = ss((t-sa)/1.1); ye = sz('C08', 'yemekten'); ka = [ye+.3, ye+1.5]; kas_ = max([math.exp(-((t-x)/.38)**2) for x in ka]+[0])
     if r > 0: O += tasin(sandalye(.95, 9, ton=-.1), 520, 1030, 1., True)+gorun(tasin(oturan('gardiyan', t, (((-60-10*kas_, 240-60*kas_), (-150+70*kas_, 230-168*kas_), .8), ((-80, 250), (-170, 262), .4)), egik=.05+.10*kas_, agiz=.5*kas_, bak=-.2), 520-(1-r)*260, 1030-612*.95, .95, True), r)
-    O += tasin(sandalye(.95), 1400, 1030); CX = 1400-560*sr
-    ag = ara(t, sz('C08', 'ağlayarak')-.5, sz('C08', 'ağlayarak')+.3); cos = oturan('cosimo', t, (((-80-30*sr, 230-60*sr), (-150-70*sr, 262-140*sr), .3), ((-90, 240), (-180-40*sr, 250-90*sr), .2)), egik=.10+.10*ag, bak=-.9 if t < ge else .1, kas=.8*(t < ye)+.6*ag, goz=1-.45*ag, agiz=.25*ag)
+    O += tasin(sandalye(.95), 1400, 1030); CX = 1400-610*sr
+    ag = ara(t, sz('C08', 'ağlayarak')-.5, sz('C08', 'ağlayarak')+.3); cos = oturan('cosimo', t, (((-80-20*sr, 230-10*sr), (-150-120*sr, 262-46*sr), .3), ((-90, 240), (-180-60*sr, 250-10*sr), .2)), egik=.10+.10*ag, bak=-.9 if t < ge else .1, kas=.8*(t < ye)+.6*ag, goz=1-.45*ag, agiz=.25*ag)
     M = lambda y: masa(960, 800, 640, 250, 'agac', 5, -.12)+tabak(1010, 768, 120)+ekmek(1010, 760, max(.22, 1-.78*max(0, min(1, gun/4))-.0), 1., 3)+tabak(830, 778, 84, 'gri', 5)+[p for i in range(3) for p in top_(806+i*24, 758-(i == 1)*12, 15, 'fildis', 40+i)]+mum(700, 776, 74, t, 3, max(gece, r))
     G = tasin(cos, CX, 1030-612*.95-20*sr, .95)
     if ag > 0: G += [Parca(egri([(CX-24, 460+k*46+((t*60+k*23) % 46)), (CX-30, 474+k*46+((t*60+k*23) % 46)), (CX-24, 480+k*46+((t*60+k*23) % 46)), (CX-18, 474+k*46+((t*60+k*23) % 46))], n=4), 'kalsedon', 90+k, ton=.4, dikis=.3, a=ag) for k in range(1)]
@@ -163,7 +163,7 @@ ekle(b('C10', -.55), s_kule2, 1.6, sinir=(-660, -900, 2580, 1690), kam=[(b('C10'
 # --- notlar
 def tuy_kalem(k=1., s=0): return T([_p([(0, 0), (-10, -44), (-22, -120), (-8, -230), (30, -300), (26, -200), (14, -110), (6, -44)], 'fildis', 1750+s, .05, (.2, .4, .15), dikis=.7), Parca(serit([(0, 4), (-4, -100), (18, -280)], (3, 4, 1), 7), 'agac', 1751+s, ton=-.2, dikis=0)], olc(k)@don(.35))
 def s_not(t):
-    a = sz('C11', 'on'); O = duvar(-1700, -60, 1980, 760, 'siena', 300, 130, 37, -.66)+[Parca(kutu(-1700, 760, 3700, 460), 'malakit', 5, .1, 1.3, -.25, (1.57, .4, .1), dikis=1.)]
+    a = sz('C11', 'on'); O = duvar(-1700, -560, 1980, 760, 'siena', 300, 130, 37, -.66)+[Parca(kutu(-1700, 760, 3700, 860), 'malakit', 5, .1, 1.3, -.25, (1.57, .4, .1), dikis=1.)]
     n = 1; r = R(2); O += [p for i in range(5) for p in yigin(1020-(i % 3)*58-(i//3)*30, 880+(i//3)*44, 5, 30, s=i*20)]
     for j in range(16):
         v = kon(t, a-.15+j*.11, .5)
@@ -171,7 +171,7 @@ def s_not(t):
         else: r.random()
     x = 1330+16*math.sin(t*7)+(t-b('C11'))*7 if t < s('C11') else 1390; O += T(kagit(420, 300, 0, 5), tasi(1330, 940)@olc(1, .62))+[p for i in range(4) for p in yazi_satiri(1170, 880+i*28, 300*min(1, max(0, (t-b('C11'))/1.8-i*.8)), 9, 700+i)]
     return O+yari('cosimo', t, 1610, 330, 2.0, egik=.10, bak=-1.+1.2*ara(t, a-.5, a), agiz=konusur(t, 'C11') if t > sz('C11', 'Cesaretleri')-.1 else 0, kas=.4*ara(t, a-.4, a))+T(kol((330, 0), (230, 130), (30, 66), 'kizil', (130, 120, 82), elo=2.2, tut=.85, manset='kara'), tasi(x+10, 830+5*math.sin(t*11)))+T(tuy_kalem(1.), tasi(x-60, 922+5*math.sin(t*11)))
-ekle(b('C11', -.6), s_not, 1.6, sinir=(-1660, -38, 1958, 1160), kam=[(b('C11'), 1360, 600, 1.3), (sz('C11', 'İsteselerdi'), 1240, 620, 1.18), (s('C11', .6), 330, 560, .62)])
+ekle(b('C11', -.6), s_not, 1.6, sinir=(-1660, -520, 1958, 1560), kam=[(b('C11'), 1360, 600, 1.3), (sz('C11', 'İsteselerdi'), 1240, 620, 1.18), (s('C11', .6), 330, 560, .62)])
 # --- defter 1
 def df_cosimo(): return kirp(oyuk(uygula(tasi(goz_yer(0)+14, 250)@olc(.86), siluet(tam('cosimo'))), kenar=.6, ad='bosluk'), goz_ic(0))
 def df_florin(): x = goz_yer(0); return yigin(x-26, 726, 5, 30, s=1)+yigin(x+30, 716, 8, 30, s=30)+yigin(x+6, 744, 3, 30, s=60)

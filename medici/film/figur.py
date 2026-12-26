@@ -87,5 +87,6 @@ def fatih(**k): return boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+yu
 def mektup(w=150, h=96, muhur='kizil', ac=1.):
     """katlanmış mektup: ortası (0,0)"""
     O = [Parca(kutu(-w/2, -h/2, w, h), 'fildis', 1, .1, .7, .1, (.6, .2, .1), dikis=.8), Parca(A((-w/2, -h/2), (w/2, -h/2), (0, h*.12)), 'fildis', 2, .4, .7, .0, (1.57, .28, .1), dikis=.7)]
-    if muhur: O += [_p([(16*math.cos(a)*(1+.10*math.sin(a*5)), h*.12+15*math.sin(a)*(1+.08*math.cos(a*4))) for a in np.linspace(0, 6.28, 13)[:-1]], muhur, 3, .0, (.7, .5, .4), dikis=.7), Parca(daire(0, h*.12, 9), muhur, 4, ton=-.2, dikis=.4)]
+    mk = max(1., w/230)
+    if muhur: O += [_p([(16*mk*math.cos(a)*(1+.10*math.sin(a*5)), h*.12+15*mk*math.sin(a)*(1+.08*math.cos(a*4))) for a in np.linspace(0, 6.28, 13)[:-1]], muhur, 3, .0, (.7, .5, .4), dikis=.7), Parca(daire(0, h*.12, 9*mk), muhur, 4, ton=-.2, dikis=.4)]
     return O

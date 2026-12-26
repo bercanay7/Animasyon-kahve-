@@ -37,7 +37,7 @@ def oda(t, z, son=None):
     # mektup
     if t < z['kagit']+.9 and t > z['gel']-.05:
         M_ = zarf_yolu(t, z['gel'], z['gel']+1.9); w = ara(t, z['kagit']-.5, z['kagit']+.5); q = T(zarf(), M_); c = np.vstack([p.P for p in q]).mean(0); O += [p.t(tasi((560-c[0])*w, (600-c[1])*w)@olc(1+.9*w, 1+1.9*w, *c)).kop(kalk=.35+.4*w, a=1-ara(w, .75, 1)) for p in q]
-    w = ara(t, z['kagit']-.05, z['kagit']+.8)*(1-ara(t, z['dost']-.9, z['dost']+.1) if 'dost' in z else 1.)
+    w = ara(t, z['kagit']-.05, z['kagit']+.8)*(1-ara(t, z['dost']+.7, z['dost']+1.6) if 'dost' in z else 1.)
     if w > 0: O += [p.kop(a=p.a*min(1, w*2), kalk=.5*(1-w)) for p in mektup_ac(t, z, w)]
     return O
 def mektup_ac(t, z, w, M=None, soz='SUÇLU', ad_a=1.):
@@ -48,18 +48,18 @@ def mektup_ac(t, z, w, M=None, soz='SUÇLU', ad_a=1.):
         v = otur((t-z['suclu']-i*.055)/.32); G_ = [q for q in H_ if q.ad == f'harf{i}']
         if v > 0 and G_: c = np.vstack([q.P for q in G_]).mean(0); O += T([q.t(olc(1+.7*(1-v), cx=c[0], cy=c[1])).kop(kalk=(1-v)*1.5, a=min(1, v*3), ad='suclu%d' % i) for q in G_], M)
     return O+T([p for i in range(4) for p in yazi_satiri(-240, 170+i*34, 480*(1 if i < 3 else .4), 8, 80+i)], M)
-ZA = dict(vur=(.35, .72, 1.09), gel=sz('A01', 'Uzak')-.1, adam=b('A02'), kagit=b('A03', -.2), ad_=sz('A03', 'Adının'), suclu=sz('A03', 'suçlu'), dost=sz('A04', 'Verirsen'), karan=sz('A04', 'Vermezsen'), sor=b('A05'), bos=b('A06', .3))
+ZA = dict(vur=(.35, .72, 1.09), gel=sz('A01', 'Uzak')-.1, adam=b('A02'), kagit=b('A03', -.2), ad_=sz('A03', 'Adının'), suclu=sz('A03', 'suçlu')-.35, dost=sz('A04', 'Verirsen'), karan=sz('A04', 'Vermezsen'), sor=b('A05'), bos=b('A06', .3))
 def s_a(t): return oda(t, ZA)
-ekle(0, s_a, 0, kam=[(0, 640, 690, 2.0), (1.2, 640, 690, 1.95), (ZA['gel']+2.2, 720, 700, 1.45), (ZA['adam']+1.6, 1020, 560, 1.06), (ZA['kagit']+.2, 1010, 560, 1.05), (ZA['suclu']-.5, 820, 560, 1.18), (ZA['suclu']+.6, 760, 570, 1.24), (ZA['dost']+1., 860, 520, 1.12), (ZA['karan']+2, 960, 540, 1.04), (ZA['sor']-1.2, 1180, 500, 1.28), (ZA['sor']+1., 1330, 440, 1.62), (ZA['bos']+2.8, 1440, 500, 1.72), (b('B01'), 1470, 520, 1.95)])
+ekle(0, s_a, 0, kam=[(0, 640, 690, 2.0), (1.2, 640, 690, 1.95), (ZA['gel']+2.2, 720, 700, 1.45), (ZA['adam']+1.6, 1020, 560, 1.06), (ZA['kagit']+.2, 1010, 560, 1.05), (ZA['suclu']-.5, 820, 560, 1.18), (ZA['suclu']+.6, 760, 560, 1.22), (ZA['dost']+.6, 770, 560, 1.22), (ZA['dost']+2., 860, 520, 1.12), (ZA['karan']+2, 960, 540, 1.04), (ZA['sor']-1.2, 1180, 500, 1.28), (ZA['sor']+1., 1330, 440, 1.62), (ZA['bos']+2.8, 1440, 500, 1.72), (b('B01'), 1470, 520, 1.95)])
 # ---- B
 _bg = 372/344*.66
 def bos_goz(i, kenar=.5): return kirp(oyuk(uygula(tasi(goz_yer(i), 250)@olc(.62), _S), kenar=kenar, ad='bosluk' if i == 0 else f'bosluk{i}'), goz_ic(i))
 _DB = list(defter_sayfa())+[p for i in range(7) for p in bos_goz(i)]
 def s_defter(t): return _DB
-ekle(b('B01', -.9), s_defter, 1.9, kam=[(b('B01'), 330, 330, 1.9), (sz('B01', 'Geçmişten')+.2, 480, 420, 1.35), (sz('B01', 'üç'), 1100, 420, 1.12), (s('B01'), 2500, 420, 1.12), (b('B02', 1.), 2750, 420, 1.12)], yeni=(.1, .5), sinir=(-380, -38, 4400, 1118))
+ekle(b('B01', -.9), s_defter, 1.9, kam=[(b('B01'), 330, 330, 1.9), (sz('B01', 'Geçmişten')+.2, 480, 420, 1.35), (sz('B01', 'üç'), 1100, 420, 1.12), (s('B01'), 2500, 420, 1.12), (b('B02', 1.), 2830, 400, 1.16)], yeni=(.1, .5), sinir=(-380, -38, 4400, 1118))
 _arma = T(arma(1.75), tasi(700, 500))
 def s_arma(t): return gok_(3, 1140, 'karanlik', 0, -.25)+_arma+harfler('MEDICI', 1320, 560, 150, 'fildis', 'Cinzel_900Black.ttf')
-ekle(b('B02', -.6), s_arma, 1.7, kam=[(b('B02'), 700, 500, 1.35), (b('B02', 1.4), 960, 520, 1.0), (b('B02', 4), 960, 520, 1.05)])
+ekle(b('B02', -.5), s_arma, 1.6, 'dal', pen=goz_ic(5), kam=[(b('B02'), 700, 500, 1.35), (b('B02', 1.4), 960, 520, 1.0), (b('B02', 4), 960, 520, 1.05)])
 _flo = floransa()
 def s_flo(t): return _flo
 ekle(sz('B02', 'Floransalı')-.3, s_flo, 1.9, kam=[(b('B02', 2), 960, 520, 1.12), (s('B02', 1), 940, 560, 1.0)])

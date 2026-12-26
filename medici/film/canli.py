@@ -57,3 +57,8 @@ def dus(L, v, dy=-120, d=.0):
     """yerine düşen taş: v 0..1"""
     v = min(1, max(0, v)); w = otur(v); return [] if v <= 0 else L if v >= 1 else [p.t(tasi(0, dy*(1-w))).kop(kalk=(1-w)*1.2+p.kalk, a=p.a*min(1, v*3)) for p in L]
 def kon(t, a, sure=.55): return (t-a)/sure
+def elde(L, x, y, a=0., sap=230):
+    """hançer/kılıç elde: kabza (x, y)'de; uç yönü a=0 aşağı, pi/2 sola, pi yukarı, -pi/2 sağa"""
+    return T(L, tasi(x, y)@don(a)@tasi(0, sap))
+def hanc(x, y, a=0., k=1., s=0): return elde(hancer(k, s), x, y, a, 230*k)
+def kili(x, y, a=0., k=1., s=0): return elde(kilic(k, s), x, y, a, 588*k)
