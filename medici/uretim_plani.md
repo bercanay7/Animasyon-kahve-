@@ -23,3 +23,11 @@ Medici'nin kendi atölyesinin zanaatı: renkli taşlar kesilir, siyah mermere bo
 
 ## İsim bütçesi
 Söylenen adlar: Medici, Cosimo, Lorenzo, Fatih, Leonardo, Bellini, Michelangelo, Galileo. Kalan herkes işiyle: katil, küçük kardeş, papa, rakip banker, asker, madalyoncu, son Medici.
+
+## Karar notları (26 Aralık, kaynak raporlarından sonra)
+- **Anlatıcı kuryedir ve defter tutar:** kim istendi, kim verdi, kaça verildi. Bankacı aileye uygun; fiyatlar kendiliğinden yan yana gelir: bin florin, bir savaş, avuç içi kadar tunç, bir mezar, bir aylık yol parası.
+- **1479'un sırası değişti:** Fatih, Floransa'nın resmî isteği yola çıkmadan katili yakalatıp "ne isterseniz" diyor. Bu, filmin kalbini güçlendirdi: her seferinde güçlü ister, bu kez güçlü teklif eder.
+- **Düşenler:** çan kulesi (geç anlatı), bugünkü Bargello müzesi, zincir, başpiskoposun cüppesi, "Bizi kovacaklar" sözü, papanın Michelangelo için öldürme emri, "Yine de dönüyor".
+- **Finalin iki adımı:** (1) "Soru, verir misin değilmiş." (2) İstenen kişi izleyicinin kendisi olabilir. Siyah parlak taş yansıtır.
+- **Cem Sultan köprüsü:** Fatih'in kendi oğlu da istenen adam oldu; mektup tersinden: "bize vermeyin". Papa, Lorenzo'nun dünürü; üçüncü perdenin papalarına nedenle bağlar. Olgular E raporunda.
+- **Üslup sınaması:** pilotta taşlar bir sahneden ötekine taşınıyor (zarf → Floransa → gemi → İstanbul → Fatih → madalya). Büyük levhalar yalnız büyük levhaya dönüşür, yüzler dağılmaz, yeni gök üstten, yer alttan kayar.
