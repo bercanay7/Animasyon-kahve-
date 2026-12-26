@@ -44,7 +44,7 @@ def _sofralar(t, g):
             if a <= .01: continue
             K = lambda r, q, b, al=1.: skia.Paint(AntiAlias=True, Color=skia.Color(r, q, b, int(255*a*al)))
             for j in range(5): px = x+w*(.12+.19*j); h = w*(.030*abs(math.sin(t*2.3+i+j*1.9))); c.drawPath(egri([(px-.065*w, y-.14*w), (px-.05*w, y-.25*w-h), (px+.05*w, y-.25*w-h), (px+.065*w, y-.14*w)], True, .4), K(*((150, 66, 40), (60, 104, 110), (150, 96, 40), (120, 58, 84))[(i+j) % 4])); c.drawCircle(px, y-.29*w-h, .045*w, K(226, 150, 96)); c.drawCircle(px, y-.315*w-h, .040*w, K(*((60, 26, 20), (200, 170, 120), (90, 40, 60))[(i*2+j) % 3]))
-            c.drawPath(cok(_masa(x, y, w)), K(255, 206, 128)); [c.drawOval(skia.Rect(x+w*(.17+.17*j)-.045*w, y-.115*w, x+w*(.17+.17*j)+.045*w, y-.065*w), K(*((170, 60, 34), (120, 104, 40), (190, 104, 40))[(i+j) % 3])) for j in range(5)]
+            c.drawPath(cok(_masa(x, y, w)), K(196, 128, 62)); [c.drawOval(skia.Rect(x+w*(.17+.17*j)-.045*w, y-.115*w, x+w*(.17+.17*j)+.045*w, y-.065*w), K(*((120, 26, 14), (58, 70, 20), (112, 52, 18))[(i+j) % 3])) for j in range(5)]
     return f
 def _bak(t):
     """şenlikten karanlık bir pencereye, oradan bin pencereye: tek çizgide"""
@@ -125,7 +125,7 @@ def _balikci(t):
     b = o.al(); m = cv2.GaussianBlur((b.max(-1) > 3).astype(f32), (0, 0), .8)[..., None]; return (a*(1-m)+b*m).astype(np.uint8), S_
 def kar_p(a, b, u): return (kar(a[0], b[0], u), kar(a[1], b[1], u))
 def K_(t):
-    g = sabah(t, S2, 1.7); k = kam(t, [(JS-1, dict(pitch=-5, f=1.35, dz=14, yaw=0)), (K1+1.7, dict(f=1.46, dz=18)), (K2+.9, dict(pitch=8.5, f=.98, dz=-40, yaw=-2)), (MUH-.4, dict(pitch=8.6, f=1.04)), (MUH+.8, dict(pitch=8., f=1.30, yaw=-6, dz=-30)), (KIR_-.1, dict(pitch=8.6, f=1.66, yaw=-6.5)), (KIR_+.5, dict(f=1.70)), (FIR+.8, dict(pitch=14.5, f=.92, dz=-70, yaw=0)), (NAS-.5, dict(pitch=14.8, f=.96)), (NAS+.9, dict(pitch=19.5, f=1.22, dz=-50, yaw=1)), (K4-.2, dict(pitch=19.6, f=1.26)), (BAK-.1, dict(pitch=14.5, f=1.08, dz=-40, yaw=-7)), (SCN, dict(pitch=15, f=1.1)), (GUL, dict(pitch=11, f=1.36, yaw=-14, dz=-10)), (GUL+.8, dict(f=1.44)), (sz('K04', 'Demiş')-.3, dict(pitch=11, f=1.42)), (sz('K04', 'Demiş')+.9, dict(pitch=-5.5, f=1.34, dz=12, yaw=0)), (S2, dict(f=1.42)), (S2+2.5, dict(pitch=-5, f=1.16, dz=0)), (BIT, dict(pitch=-4.6, f=1.06, dz=-8))])
+    g = sabah(t, S2, 1.7); k = kam(t, [(JS-1, dict(pitch=-5, f=1.35, dz=14, yaw=0)), (K1+1.7, dict(f=1.46, dz=18)), (K2+.9, dict(pitch=8.5, f=.98, dz=-40, yaw=-2)), (MUH-.4, dict(pitch=8.6, f=1.04)), (MUH+.8, dict(pitch=8., f=1.30, yaw=-6, dz=-30)), (KIR_-.1, dict(pitch=8.6, f=1.66, yaw=-6.5)), (KIR_+.5, dict(f=1.70)), (FIR+.8, dict(pitch=14.5, f=.92, dz=-70, yaw=0)), (NAS-.5, dict(pitch=14.8, f=.96)), (NAS+.9, dict(pitch=19.5, f=1.22, dz=-50, yaw=1)), (K4-.2, dict(pitch=19.6, f=1.26)), (BAK-.1, dict(pitch=15.5, f=1.02, dz=-50, yaw=-4)), (SCN-.1, dict(pitch=18.6, f=1.10, yaw=-3)), (GUL, dict(pitch=11, f=1.36, yaw=-14, dz=-10)), (GUL+.8, dict(f=1.44)), (sz('K04', 'Demiş')-.3, dict(pitch=11, f=1.42)), (sz('K04', 'Demiş')+.9, dict(pitch=-5.5, f=1.34, dz=12, yaw=0)), (S2, dict(f=1.42)), (S2+2.5, dict(pitch=-5, f=1.16, dz=0)), (BIT, dict(pitch=-4.6, f=1.06, dz=-8))])
     T = Tuval(); res = None; mas = K2-.5 < t < S2+1.7
     bn = None
     if mas: a_, S_ = _balikci(t); res = un(dusur(k, a_), g); bn = savrul(k, S_[0], a_.shape[1]/800., S_[1], t, 420) if S_ else None
