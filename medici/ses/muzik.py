@@ -219,10 +219,13 @@ def beste():
     for k, (t, g, tur) in enumerate(G):                          # her geçişte taşlar yer değiştirir
         if t > 1 and abs(t-ZL['vur'][0]) > 1.2 and abs(t-z('P04')) > 1.5: u = t if tur != 'dal' else t+.1; koy(E_, es(max(.5, g*1.05), 180 if tur == 'dal' else 260, 1500 if tur == 'dal' else 2300, 1.6, k), u-.05, -30., (-.3, 0, .3)[k % 3], 'salon', -10.); taslar(u+.1, u+g*.98, int(9+9*g), -33., k)
     bol_abc(ZA); bol_d(); bol_efg(ZA); bol_hi(); bol_j(); bol_kl(ZL); bol_mn(); bol_op(ZP)
-    for a, c in ((s('A05')+.05, s('A05')+1.3), (s('L05')+.35, z('L06')-.15)):          # iki sorunun ardından müzik bütünüyle susar
-        i, j, k = int(a*SR), int(c*SR), int(.22*SR); M_[i-k:i] *= np.linspace(1, 0, k)[:, None]; M_[i:j-k] = 0; M_[j-k:j] *= np.linspace(0, 1, k)[:, None]
     i = int((ZP['vur'][2]+.9)*SR); j = int((ZP['vur'][2]+1.35)*SR); M_[i:j] *= np.linspace(1, 0, j-i)[:, None]; M_[j:] = 0; E_[j:] *= np.exp(-np.arange(len(E_)-j)/SR/.35)[:, None]
+def sus():
+    """iki sorunun ardından ses bütünüyle susar: A'da soru havada, L'de yüz ortada kalır (çınlama yavaşça söner)"""
+    for a, c, e in ((s('A05')+.05, s('A05')+1.3, .25), (s('L05')+.35, z('L06')-.15, .9)):
+        for X, k in ((M_, .22), (E_, e)): i, j, k, q = int(a*SR), int(c*SR), int(k*SR), int(.12*SR); X[i:i+k] *= (np.linspace(1, 0, k)**2)[:, None]; X[i+k:j] = 0; X[j:j+q] *= np.linspace(0, 1, q)[:, None]
 def miks(dm=-7., de=-5.5, gm=9., ge=8.):
+    sus()
     w = wave.open(VERI+'/vo.wav'); v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float)/32768; v = np.pad(v, (0, max(0, N_-len(v))))[:N_]; f_ = VERI+'/_vo.wav'; yaz(f_, v)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f_, '-af', 'highpass=f=75,equalizer=f=230:t=q:w=1.1:g=-1.5,equalizer=f=3400:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.4:attack=12:release=160:makeup=1', '-c:a', 'pcm_f32le', f_+'2.wav'], check=True); v = oku(f_+'2.wav')[:N_]; v = np.pad(v, (0, N_-len(v))).astype(float)
     for i, (a, c) in Z.items(): q = slice(int(max(0, a-.12)*SR), int((c+.25)*SR)); k = kagir(v[q]); m = maximum_filter1d((np.abs(k) > .01).astype(np.uint8), 4801) > 0; v[q] *= db(np.clip(-15-(-.691+10*np.log10((k[m]**2).mean()+1e-12)), -8, 18)) if m.any() else 1.

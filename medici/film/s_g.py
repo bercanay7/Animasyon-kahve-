@@ -64,11 +64,11 @@ def cephe(sb=1., atla=()): return [p for i in range(5) if i not in atla for x in
 def s_pencere(t):
     v = ara(t, b('G06', .1), b('G06', .5)); so = sz('G06', 'astılar'); g = v*(1-ara(t, so-.05, so+.25)); sb = ara(t, so+.7, s('G06', .5)); O = [p.kop(ton=p.ton-.16+.20*sb) for p in _cep]
     for i in range(5): x = 220+i*370; O += [Parca(kemer(x, 520, 190, 390, .4), 'fildis', 4600+i, ton=-.45+.2*sb, dikis=1.), Parca(kemer(x, 510, 146, 340, .4), 'kara', 4605+i, ton=-.4, dikis=.8)]+([Parca(kemer(x, 510, 146, 340, .4), 'altin', 4610+i, ton=.25, dikis=0, a=g*(.9+.1*math.sin(t*13)))] if i == 2 and g > .01 else [])+[Parca(kutu(x-4, 180, 8, 330), 'fildis', 4615+i, ton=-.5, dikis=.4)]
-    O += [Parca(kutu(-60, 836, 2040, 330), 'fildis', 4620, .1, 1.3, -.45+.40*sb, (1.57, .3, .1), dikis=1.)]
+    O += [Parca(kutu(-60, 836, 2040, 330), 'fildis', 4620, .1, 1.3, -.45+.35*sb, (1.57, .3, .1), dikis=1.)]
     if g > .01: O += [isik_(A((900, 842), (1020, 842), (1100, 1140), (820, 1140)), .42*g, 'altin', .4)]
-    if sb > 0: O += [isik_(A((-60, 836), (1980, 836), (1980, 1140), (-60, 1140)), .20*sb, 'mercan', .3)]
+    if sb > 0: O += [isik_(A((-60, 836), (1980, 836), (1980, 1140), (-60, 1140)), .10*sb, 'kalsedon', .3)]
     return O+(kar(t, 60, 9, 1.-.8*sb))
-ekle(b('G06', -.75), s_pencere, 1.6, kam=[(b('G06'), 960, 430, 1.1), (sz('G06', 'penceresinden'), 960, 400, 1.45), (sz('G06', 'astılar')+.6, 960, 420, 1.45), (s('G06', .7), 1060, 700, 1.05)])
+ekle(b('G06', -.75), s_pencere, 1.6, kam=[(b('G06'), 960, 430, 1.1), (sz('G06', 'penceresinden'), 960, 400, 1.45), (sz('G06', 'astılar')+.6, 960, 420, 1.45), (s('G06', .7), 860, 560, 1.12)])
 # --- ressam: arkadan omuz, elde defter; yalnız giysi kalır
 def defterik(w, h, s=0): return [Parca(kutu(-w/2-16, -h/2-14, w+32, h+28), 'agac', 4700+s, ton=-.2, dikis=1.1), Parca(kutu(-w/2, -h/2, w, h), 'fildis', 4701+s, .1, .8, .04, (.4, .2, .1), dikis=.9), Parca(serit([(-w*.02, -h/2), (0, 0), (-w*.01, h/2)], (3, 5, 3), 5), 'agac', 4702+s, ton=-.3, dikis=0, a=.5)]
 def giysi(i, s=0):
