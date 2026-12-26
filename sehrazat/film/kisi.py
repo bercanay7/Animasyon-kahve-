@@ -140,12 +140,13 @@ def parmaklar(v, ta=1, x=0., y=0., rot=0., isik=1., gun=.6, t=0., ust=-17.):
     """nesnenin arkasından gelip üst kenarına dolanan dört parmak (tırnak bize bakar). ust: nesnenin üst kenarı (yerel)"""
     F = lambda f: f*isik
     with _yer(v, ta, x, y, rot):
-        for i, (px, bo, g) in enumerate(((112, 25, 40), (68, 33, 45), (21, 37, 47), (-27, 31, 45))):
-            q = uzuv([(px+5, ust+21), (px+2, ust+2), (px, ust-bo*.55), (px+3, ust-bo)], [g*.80, g*.97, g, g*.86], 16); v.dol(q, TK, ((px-g*.5, 0), (px+g*.5, 0), F(.74), F(.24)), .55)
+        for i, (px, bo, g) in enumerate(((122, 13, 44), (79, 21, 50), (31, 24, 52), (-17, 18, 49))):       # bitişik, eğik, uçları bize kıvrılmış: kavrayan yumruk
+            q = uzuv([(px-9, ust+27), (px-5, ust+10), (px+4, ust-bo*.62), (px+17, ust-bo*.80), (px+27, ust+6)], [g*.74, g*.92, g*1.02, g*1.0, g*.9], 20); v.dol(q, TK, ((px-g*.5, 0), (px+g*.7, 0), F(.80), F(.20)), .55)
             with v.icinde(q):
-                v.isik(elips(px-9, ust-bo+7, 11, 12), F(1.), .85, .55, 5); v.isik(egri([(px-30, ust+30), (px-30, ust+13), (px+30, ust+12), (px+30, ust+30)], True), F(.25), .3, .45, 4)
-                v.dol(egri([(px-g*.24, ust+16), (px-g*.27, ust+3), (px+1, ust-3), (px+g*.28, ust+3), (px+g*.26, ust+16), (px+1, ust+21)], True), TKT, F(.62), .65, al=.75)
-            v.cz([(px-g*.47, ust+18), (px-g*.5, ust-2), (px-g*.42, ust-bo*.9)], 3.4, TKG, .1, .1, F(.2), .35, al=.8)
+                v.isik(uzuv([(px-14, ust+6), (px-6, ust-bo*.75), (px+12, ust-bo-6)], [9, 13, 9], 12), F(1.), .85, .5, 6); v.isik(egri([(px+16, ust+30), (px+22, ust-6), (px+34, ust-bo-20), (px+52, ust-bo), (px+46, ust+30)], True), F(.16), .3, .55, 6)
+                v.dol(egri([(px-g*.40, ust+30), (px-g*.44, ust+13), (px-g*.16, ust+3), (px+g*.14, ust+9), (px+g*.13, ust+30)], True), TKT, F(.62), .65, al=.72)
+                for d in (0, 7): v.cz([(px-g*.40, ust-bo*.45-d), (px-2, ust-bo*.62-3-d), (px+g*.32, ust-bo*.62-d)], 2.4, TKG, .1, .1, F(.35), .4, al=.5)
+            v.cz([(px-g*.60, ust+20), (px-g*.56, ust+2), (px-g*.40, ust-bo*.9), (px-g*.04, ust-bo-g*.36)], 3.6, TKG, .1, .1, F(.16), .3, al=.85)
 def avuc_bas(v, ta=1, x=0., y=0., rot=0., isik=1., gun=.6, bas=0., t=0., yuzuk=True, it=0.):
     """nesnenin önünde kalan: avuç yastığı, başparmak, bilek ve kol. bas: bastırır, it: içeri uzanır (kılıcı iter / telefona dokunur)"""
     F = lambda f: f*isik

@@ -58,7 +58,7 @@ BOS_D = _duz(BOS); _h = np.random.default_rng(77).uniform(0, 1, (N_ISIK, 4))
 def topla(k, ad, p, u, t, r=1.5):
     """u 0: benekler odada dağınık, 1: resmin çizgilerinde -> ışık katı. Her benek kendi vaktinde yola çıkar, hafif savrulur"""
     if u >= 1.35: return None
-    Q, _ = duvar(eslesme(ad, p)); w = np.clip((u*1.45-_h[:, 0]*.45), 0, 1); w = w*w*(3-2*w); P = BOS*(1-w[:, None])+Q*w[:, None]; s = np.sin(np.pi*w)*34; P = P+np.stack([np.cos(_h[:, 1]*6.28+t*1.2)*s, np.sin(_h[:, 2]*6.28+t*1.4)*s, -np.abs(np.sin(_h[:, 3]*6.28))*s*.5], -1)
+    rr = 15*np.sqrt(_h[:, 3]); Q, _ = duvar(eslesme(ad, p)+np.stack([np.cos(_h[:, 2]*6.283)*rr, np.sin(_h[:, 2]*6.283)*rr], -1)); w = np.clip((u*1.45-_h[:, 0]*.45), 0, 1); w = w*w*(3-2*w); P = BOS*(1-w[:, None])+Q*w[:, None]; s = np.sin(np.pi*w)*34; P = P+np.stack([np.cos(_h[:, 1]*6.28+t*1.2)*s, np.sin(_h[:, 2]*6.28+t*1.4)*s, -np.abs(np.sin(_h[:, 3]*6.28))*s*.5], -1)
     return benek(k, P, r, guc=(.85+.15*np.sin(t*3+_h[:, 1]*20))*(1-ss((u-1)/.35)*.999))
 def bosta(k, t, g=1., r=1.6, P=None): return benek(k, BOS if P is None else P, r, guc=g*(.8+.2*np.sin(t*1.7+_h[:, 1]*20))) if g > .01 else None
 _GUR = None

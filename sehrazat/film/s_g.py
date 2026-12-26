@@ -20,9 +20,9 @@ def G(t):
         c = 1-ss((t-YL-.2)/1.); al_ = a*c*ss((t-G2+.8)/.8)
         if al_ > 0:
             with p.yer(258, YV-6, .46): cin(p, 0, t, 1., 0., .4, (-1., -.6), al=al_, keyif=.3, v=0.)
-        if t < YL-.3: x, y = 60-250*0, 0.; x = -20; ay = 1; eg = -.10*ss((t-G2-.6)/.6)*(1-ss((t-YL+1.)/.5))
-        else: x, y, ay, eg = kar(-20, -84, ss((t-OR)/1.5)), 1. if t < KOL2+.1 else 0., -1 if t < OR else 1, 0.
-        kf = (t > OR-.02) or t < G1+.3; adam(p, x, YV, BY, ay, t, y*1.25, eg, rk=TUC, baslik='kulah', kefen=kf, al=a*(1-.999*math.exp(-((t-OR)/.10)**2)*0), kol1=[(16, 118), (30, 98), (12, 92)] if t < YL-.3 else None, bas_eg=-.12*(t > KOL2), goz=.7 if t > KOL2 else 1.)
+        if t < YL-.3: x, y = -128, 0.; ay = 1; eg = -.10*ss((t-G2-.6)/.6)*(1-ss((t-YL+1.)/.5))
+        else: x, y, ay, eg = kar(-128, -84, ss((t-OR)/1.5)), 1. if t < KOL2+.1 else 0., -1 if t < OR else 1, 0.
+        kf = t > OR-.02; adam(p, x, YV, BY, ay, t, y*1.25, eg, rk=TUC, baslik='kulah', kefen=kf, al=a*(1-.999*math.exp(-((t-OR)/.10)**2)*0), kol1=[(16, 118), (30, 98), (12, 92)] if t < YL-.3 else None, bas_eg=-.12*(t > KOL2), goz=.7 if t > KOL2 else 1.)
         if t < G1+3.2: top = p
     if t > G3-.3 and t < G5+4.6:
         a = ss((t-G3+.3)/.7); so = 1-ss((t-G5-1.6)/2.4); ke = ss((t-G4)/2.); kl = 1-ss((t-IND+.7)/1.); dl = ss((t-IND-.25)/.7); yol(p, -395, 395, YV, a*so); agac(p, -345, YV, 1.35, t, a*so); sak = ss((t-DEM)/3.2)*(1-ss((t-IND+.3)/.8))
@@ -42,11 +42,11 @@ def G(t):
         with p.yer(x, y, 1.05, kar(.7, -.7, ba)): balik(p, 0, 0, 1., t, min(1, ba*7, (1-ba)*4))
         [p.dol(elips(108+r*math.cos(i*.9), 146+r*.35*math.sin(i*.9)+18*ba, 3.4), AK, (1-ba)*.9) for i in range(7) for r in (16+70*ba,)]
     res = dusur(k, p) if doc else None
-    if top is not None: u = (t-G1+.7)/2.2; res = res*(ss((u-.6)/.4) if t > G1+.35 else 1-ss((t-G1-.0)/.35)*.999) if t > G1-.3 else res
+    if top is not None: u = (t-G1+.7)/2.2; res = res*ss((u-.6)/.4)
     # cinin kızıl gölgesi: duvardan süzülür, zemini geçer, elimizdeki kılıca bağlanır
     par = ss((t-OLD+.2)/1.4)*(1-ss((t-G7+.4)/1.2)); ak = np.clip((t-G5-1.2)/(OLD+1.6-G5-1.2), 0, 1.6)
     if 0 < ak < 1.6 and t < G6+1.:
-        n = 900; r = np.random.default_rng(9).uniform(0, 1, (n, 3)); w = np.clip(ak*1.25-r[:, 0]*.55, 0, 1); X = (-8+(r[:, 1]-.5)*330*(1-w)**1.3+(r[:, 1]-.5)*150*w+14*np.sin(w*8+r[:, 2]*6+t)); d = np.where(w < .38, w/.38, 1.); P = np.stack([X, np.where(w < .38, (1-d)*(120+230*r[:, 2])+1, 1.5), np.where(w < .38, Z1-2, Z1-2-(w-.38)/.62*(Z1-58))], -1); R_ = benek(k, P, 2.3, np.array([1., .16, .05]), guc=np.where((w > .01) & (w < .995), .95, 0)*(1-ss((t-G6)/1.))); ben = R_*1.2+yay(R_, 5)*.5
+        n = 900; r = np.random.default_rng(9).uniform(0, 1, (n, 3)); w = np.clip(ak*1.25-r[:, 0]*.55, 0, 1); X = (-8+(r[:, 1]-.5)*330*(1-w)**1.3+(r[:, 1]-.5)*150*w+14*np.sin(w*8+r[:, 2]*6+t)); d = np.where(w < .38, w/.38, 1.); P = np.stack([X, np.where(w < .38, (1-d)*(120+230*r[:, 2])+1, 1.5), np.where(w < .38, Z1-2, Z1-2-(w-.38)/.62*(Z1-58))], -1); R_ = benek(k, P, 2.3, np.array([1., .16, .05]), guc=np.where((w > .01) & (w < .995), .95, 0)*(1-ss((t-G6)/1.))); ben = R_*.10+yay(R_, 9)*1.0+yay_buyuk(R_, 34)*1.6                # nokta değil, akan kızıl ışık
     kad = max(ss((t-G5-2.4)/1.6), 1-ss((t-G2+.1)/.7)*(t < G5)); kon = ss((t-G7)/.6)
     if kad > .01:
         x, y, s = kadin(T, k, t, isik=1.25*kad if t > G5 else 1.25, Y=SY-(70*(1-kad) if t < G5 else 0), kas=.7*f(G7+.2, G8+1.5)+.15, gul=.12+.35*f(BLK_, G9)+.25*ss((t-G9)/1.), bak=(0, 0)); h = f(G1-.5, G2-.2, .7); h2 = f(BLK_-.6, G8-.1, .6)

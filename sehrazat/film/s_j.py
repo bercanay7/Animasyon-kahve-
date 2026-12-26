@@ -4,7 +4,7 @@ J1, J2, J3, J4, J5 = [Z[f'J0{i}'][0] for i in range(1, 6)]; JS = AN['Json']; KEN
 def J_gun(t):
     """telefonun içine girilir: sabah ışığı bu kez ne kadını ne masalı siler"""
     k = kam(t, [(J1-1., dict(pitch=-3.2, f=1.22, dz=8, yaw=0)), (J1+.6, dict(pitch=-3, f=1.16)), (J2+.3, dict(pitch=-1.5, f=1.04, dz=-8))]); g = .96*ss((t-J1+1.6)/1.5); T = Tuval(); p = Perde(); u = (t-J1+.2)/4.2; res = None; tel = 1-ss((t-J1+1.0)/1.25)
-    if u > 0: kus(p, kar(-330, 250, u), 200+26*math.sin(u*5), 1.0, t, .25*max(0, math.sin(t*4)), al=min(1, u*6)); [p.dol(elips(kar(-330, 250, u)-120-i*17, 195+26*math.sin(u*5-i*.12)+14*math.sin(i*2.1), 3.4-.18*i), AK, max(0., .9-i*.07)) for i in range(12) if u > i*.03]; res = dusur(k, p)
+    if u > 0: kus(p, kar(-330, 250, u), 262+18*math.sin(u*5), .85, t, .25*max(0, math.sin(t*4)), al=min(1, u*6)); [p.dol(elips(kar(-330, 250, u)-120-i*17, 258+18*math.sin(u*5-i*.12)+14*math.sin(i*2.1), 3.4-.18*i), AK, max(0., .9-i*.07)) for i in range(12) if u > i*.03]; res = dusur(k, p)
     kadin(T, k, t, gul=.25+.45*ss((t-sz('J01', 'yaşadı')+.6)/1.), bak=(0, 0)); tel < .02 and eller(T, t, 'bos', y=kar(300, 40, ss((t-J1-.1)/.8))); im = kare_(k, T, t, res, bosta(k, t, .55*(1-.5*g)), .9, g, resim_g=5.5)
     return s_i.I_tel(t, tel, im) if tel > .001 else im
 _J = np.random.default_rng(3).uniform(0, 1, N_K); BAKS = dict(x=960., y=600., z=1.12)
@@ -51,8 +51,7 @@ def _balikci(t):
         ko = ss((t-FIR+.3)/.5); gu = ss((t-GUL+.1)/.5); eg = .13*math.sin(t*2.6)*(1-ac_)-.10*(1-ac_)
         kol = [(16, 118), (40, 104), (56, 96+5*math.sin(t*2.6))] if ac_ < .5 else [(16, 118), (34, 98), kar_p((52, 84), (26, 122), ko*(1-gu)+.0)]
         bk = -.34*ss((t-BAK+.4)/.4)*(1-ss((t-SCN+.1)/.4))+.20*max(ko*(t < K4), ss((t-SCN+.1)/.4))
-        adam(p, -238, 118, 1.12, 1, t, 0, eg-.05*ko*(1-gu), rk=BLK, baslik='bere', kol1=kol, kol2=[(-14, 118), (22, 100), (48, 90)] if ac_ < .5 else None, kork=.9*ko*(1-ss((t-K4+.3)/.8)), agiz=.0, bas_eg=bk)
-        if gu > 0: p.cz([(-238+1.12*(-3), 118+1.12*140), (-238+1.12*5, 118+1.12*136.4), (-238+1.12*13, 118+1.12*140.5)], 2.6, KOY, .4, .4, al=gu)
+        adam(p, -238, 118, 1.12, 1, t, 0, eg-.05*ko*(1-gu), rk={**BLK, 'gul': gu}, baslik='bere', kol1=kol, kol2=[(-14, 118), (22, 100), (48, 90)] if ac_ < .5 else None, kork=.9*ko*(1-ss((t-K4+.3)/.8)), agiz=.0, bas_eg=bk)
     return p
 def kar_p(a, b, u): return (kar(a[0], b[0], u), kar(a[1], b[1], u))
 def K_(t):

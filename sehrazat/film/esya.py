@@ -67,6 +67,13 @@ def kup(p, u, v, s=1., al=1., muhur=1., rot=0.):
         with p.icinde(g): p.dol(egri([(18, 0), (60, 30), (60, 90), (24, 124), (40, 80), (38, 40)], True), SARI, .5, 5)
         p.cz([(-50, 84), (0, 74), (52, 84)], 3); p.cz([(-52, 40), (0, 30), (52, 40)], 3); [p.dol(egri([(a, 68), (a+9, 56), (a, 44), (a-9, 56)], True, .3), KOY, .85) for a in (-32, -10, 12, 34)]; p.dol(egri([(-28, 124), (-25, 136), (25, 136), (28, 124)], True, .3), SARI)
         if muhur > 0: p.dol(egri([(-22, 136), (-20, 150), (0, 155), (20, 150), (22, 136)], True, .4), MERC, muhur); p.dol(egri([(0, 151), (7, 144), (0, 138), (-7, 144)], True, .3), SARI, muhur)
+def satir(p, x0, x1, y, w=3.4, al=1., th=0, dolu=1.):
+    """soyut el yazısı satırı: aralıklı, boyu değişen sözcük izleri (hiçbir alfabe değil). dolu 0..1: sağdan sola yazılan kısım"""
+    g = np.random.default_rng(1000+th); x = x1; son = x1-(x1-x0)*dolu
+    while x > x0+3:
+        b = min(x-x0, g.uniform(9, 24)); a = max(x-b, son)
+        if x > son+1.5: p.cz([(x, y), ((x*2+a)/3, y+w*.30), ((x+a*2)/3, y-w*.22), (a, y+w*.12)], w, R('5a2412'), .7, .5, al=al)
+        x -= b+g.uniform(4.5, 7)
 def kitap(p, u, v, s, t, cev, son=0., al=1.):
     """açık, ışıktan kitap. cev: çevrilen sayfa sayısı (sürekli); son 0..1: son sayfanın satırları belirir, yarım kalır"""
     with p.yer(u, v, s), p.kat(al):
@@ -75,7 +82,7 @@ def kitap(p, u, v, s, t, cev, son=0., al=1.):
             for i in range(9):
                 y = 66-i*14; x0, x1 = (-114, -14) if a < 0 else (14, 114); w = 1.
                 if a > 0 and son > 0: w = np.clip(son*8-i, 0, 1)*(1. if i < 6 else .46 if i == 6 else 0.)
-                if w > .02: X = np.linspace(x1, x1-(x1-x0)*w, 9); p.cz([(float(x), y+(4 if abs(x) > 50 else 0)*.9+2.4*math.sin(x*.5+i*2)) for x in X], 3.4, R('5a2412'), .8, .8, al=.9)
+                if w > .02: satir(p, x0, x1, y, 3.6, .9, i+20*(a > 0), w)
         f = cev % 1
         if 0 < f < 1 and son <= 0:
             for d in (0., .33, .66): g = (f+d) % 1; c = math.cos(math.pi*g); h = 20*math.sin(math.pi*g); q = egri([(0, -60), (c*60, -72+h*.7), (c*124, -64+h), (c*128, 80+h), (c*62, 72+h*.7), (0, 84)], True, .12); p.dol(q, ((0, 0), (c*128+.01, 0), AMB, AK), .9)
@@ -83,7 +90,7 @@ def kitap(p, u, v, s, t, cev, son=0., al=1.):
 def yaprak(p, x, y, s=1., rot=0., al=1., th=0, kiv=0.):
     with p.yer(x, y, s, rot), p.kat(al):
         k = math.cos(kiv); g = egri([(-34*k, -46), (0, -50), (35*k, -45), (32*k, 0), (35*k, 47), (2, 44), (-34*k, 48), (-31*k, 4)], True, .08); p.dol(g, ((-34, 0), (34, 10), SARI, AK))
-        for i in range(6): p.cz([(24*k, 33-i*12.5), (0, 35-i*12.5+2*math.sin(i+th)), ((-24+14*((i*7+th*3) % 5 == 0))*k, 33-i*12.5)], 3., R('5a2412'), .8, .8, al=.85)
+        for i in range(6): satir(p, (-24+14*((i*7+th*3) % 5 == 0))*k, 24*k, 33-i*12.5, 2.8, .85, th*7+i)
 def kutu(p, u, v, s=1., ac_=0., al=1.):
     """kütüphane kutusu, hafif yandan; ac_ 0..1 kapak kalkar. Etiketin üstü çizilidir"""
     with p.yer(u, v, s), p.kat(al):
