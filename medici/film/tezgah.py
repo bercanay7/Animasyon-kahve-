@@ -100,12 +100,12 @@ def alan(P): x, y = P.T; return abs((x*np.roll(y, -1)-y*np.roll(x, -1)).sum())/2
 def esle(LA, LB):
     """aynı taş aynı taşa, büyük büyüğe, yakın yakına -> [(a, b)] (b'nin sırasıyla)"""
     from scipy.optimize import linear_sum_assignment as lsa
-    a = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LA]); b = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LB]); C = np.hypot(a[:, None, 0]-b[None, :, 0], a[:, None, 1]-b[None, :, 1])*.55+np.abs(a[:, None, 2]-b[None, :, 2])*1.6+np.array([[(0 if p.tas == q.tas else 420)-(1600 if p.ad and p.ad == q.ad else 0) for q in LB] for p in LA]); i, j = lsa(C); return dict(zip(j.tolist(), i.tolist()))
+    a = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LA]); b = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LB]); C = np.hypot(a[:, None, 0]-b[None, :, 0], a[:, None, 1]-b[None, :, 1])*.55+np.abs(a[:, None, 2]-b[None, :, 2])*1.6+np.array([[(0 if p.tas == q.tas else 420)-(1600 if p.ad and p.ad == q.ad else 0) for q in LB] for p in LA]); u = lambda L: np.array([np.ptp(p.P[:, 0]) > 1300 for p in L]); C += 4000*(u(LA)[:, None] != u(LB)[None, :]); i, j = lsa(C); return {int(y): int(x) for x, y in zip(i, j) if C[x, y] < 3000}
 def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
 class Donus:
     """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
     def __init__(s, LA, LB, dag=.45, yay=60., tohum=3):
-        s.A, s.B = LA, LB; g_ = lambda p: (p.kes is None and p.ad != 'yeni') or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
+        s.A, s.B = LA, LB; s.mer = [{a: np.vstack([p.P for p in L if p.ad == a]).mean(0) for a in {p.ad for p in L if p.ad and p.ad[0] == '#'}} for L in (LA, LB)]; g_ = lambda p: (p.kes is None and p.ad != 'yeni' and not (p.ad and p.ad[0] == '#')) or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
         r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = [i for i in range(len(LA)) if i not in set(s.e.values())]; s.o = {}; s.grup = set()
         G = {}; [G.setdefault(p.ad.split(':')[0], []).append(j) for j, p in enumerate(LB) if p.ad and ':' in p.ad and j in s.e and LA[s.e[j]].ad == p.ad]
         for J in G.values(): s.g[J] = s.g[J].mean(); s.grup |= set(J)
@@ -114,28 +114,36 @@ class Donus:
     def __call__(s, u):
         if u <= 0: return s.A
         if u >= 1: return s.B
-        O = []; N_ = dict(delik=None, kes=None)
+        O = []; nA, nB = len(s.A), len(s.B); kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
         for i in s.k:
-            p = s.A[i]; g = s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
-            if v < .99 and max(np.ptp(p.P, axis=0)) > 1000 and p.kes is None: y0, y1 = p.P[:, 1].min(), p.P[:, 1].max(); q = p.t(tasi(0, v*(H+90-y0 if c[1] > H*.5 else -(y1+90)))); q.kalk = v*.6; O.append(q)
-            elif v < .99: q = p.t(tasi(0, -40*v)@don(v*(s.r[i, 1]-.5)*1.4*min(1, 190/(max(np.ptp(p.P, axis=0))+1)), *c)@olc(1-v, cx=c[0], cy=c[1])); q.kalk = v; q.kes = p.kes; O.append(q)
+            p = s.A[i]; g = .04 if yas(p) else s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
+            if v >= .99: continue
+            if yas(p): c = p.kes.mean(0) if p.kes is not None else s.mer[0][p.ad]; q = p.t(olc(1-v, cx=c[0], cy=c[1]))                       # pencere içiyle birlikte kapanır
+            elif np.ptp(p.P[:, 0]) > 1300: q = p.t(tasi(0, kay(p.P, 1-v))); q.kalk = v*.6
+            else: q = p.t(tasi(0, -40*v)@don(v*(s.r[i, 1]-.5)*1.4*min(1, 190/(max(np.ptp(p.P, axis=0))+1)), *c)@olc(1-v, cx=c[0], cy=c[1])); q.kalk = v
+            O.append((i/nA, q))
         for j, q in enumerate(s.B):
-            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup
+            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup; zb = j/nB+.0005
             if j in s.o:
-                p = s.A[s.e[j]]; P, Q = s.o[j]; d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
-                if v >= .999: O.append(q); continue
-                if v <= .001: O.append(p); continue
-                DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z*abs(2*v-1) for z in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; k = h*(.12 if gr else .7); N_ = dict(delik=None, kes=None)
+                p = s.A[s.e[j]]; P, Q = s.o[j]; z = s.e[j]/nA*(1-v)+zb*v
+                if v >= .999: O.append((zb, q)); continue
+                if v <= .001: O.append((s.e[j]/nA, p)); continue
+                d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
+                DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z_*abs(2*v-1) for z_ in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; N_ = dict(delik=None, kes=None, ton=ton, kalk=h*(.12 if gr else .7), yon=y, dikis=dk)
                 if q.kes is not None: ck = q.kes.mean(0); N_['kes'] = ck+(q.kes-ck)*(1+5*(1-v)**1.6)
-                if p.tas == q.tas: O.append((p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, ton=ton, kalk=k, a=al, yon=y, dikis=dk, **N_))
-                else: O.append(p.kop(P=R, D=DP, ton=ton, kalk=k, a=al, yon=y, dikis=dk, **N_)); w = ara(v, .25, .75); O += [q.kop(P=R, D=DQ, ton=ton, a=w*al, yon=y, dikis=dk, **N_)] if w > 0 else []
+                if p.tas == q.tas: O.append((z, (p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, a=al, **N_)))
+                else: O.append((z, p.kop(P=R, D=DP, a=al, **N_))); w = ara(v, .25, .75); O += [(z+1e-7, q.kop(P=R, D=DQ, a=w*al, **N_))] if w > 0 else []
+            elif yas(q) or q.ad == 'yeni':
+                v = ara(u, .3, .85) if yas(q) else ara(u, .12, .6)
+                if v <= .01: continue
+                if yas(q): c = q.kes.mean(0) if q.kes is not None else s.mer[1][q.ad]; m = q.t(olc(v, cx=c[0], cy=c[1]))                        # pencere içiyle birlikte açılır
+                else: m = q.kop(a=v*q.a, kalk=1-v)
+                O.append((zb-(1 if q.ad == 'yeni' else 0), m))
             elif v > .01:
-                c = q.P.mean(0); L = max(np.ptp(q.P, axis=0)); k = min(1, 190/(L+1))
-                if L > 1000 and q.kes is None: y0, y1 = q.P[:, 1].min(), q.P[:, 1].max(); m = q.t(tasi(0, (1-v)*(H+90-y0 if c[1] > H*.5 else -(y1+90)))); m.kalk = (1-v)*.6; m.a = q.a      # gök üstten, yer alttan bütün levha olarak kayar
-                elif q.kes is not None: m = q.t(tasi(0, (1-v)*150)); m.a = min(1, v*2.2)*q.a
-                else: m = q.t(tasi((1-v)*(s.r[j, 1]-.5)*260, (1-v)*90)@don((1-v)*(s.r[j, 2]-.5)*1.6*k, *c)@olc(.25+.75*v, cx=c[0], cy=c[1])); m.kalk = 1-v; m.a = min(1, v*3)*q.a
-                m.kes = q.kes; O.append(m)
-        return O
+                c = q.P.mean(0)
+                if np.ptp(q.P[:, 0]) > 1300: m = q.t(tasi(0, kay(q.P, v))); m.kalk = (1-v)*.6; O.append((zb-1, m))                      # gök üstten, yer alttan bütün levha olarak, her şeyin altında kayar
+                else: k = min(1, 190/(max(np.ptp(q.P, axis=0))+1)); m = q.t(tasi((1-v)*(s.r[j, 1]-.5)*260, (1-v)*90)@don((1-v)*(s.r[j, 2]-.5)*1.6*k, *c)@olc(.25+.75*v, cx=c[0], cy=c[1])); m.kalk = 1-v; m.a = min(1, v*3)*q.a; O.append((zb, m))
+        O.sort(key=lambda t: t[0]); return [p for _, p in O]
 # --- yazı: harf harf kesilmiş taş, ya da düz yazı
 FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'font')
 @functools.lru_cache(None)
