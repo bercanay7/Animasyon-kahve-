@@ -14,7 +14,7 @@ def yari(kim, t, x, y, k=2., ters=False, egik=0., kollar=(), kurk=None, gen=1., 
     """bel plan: baş ortası (x, y); kollar: kol() parçaları sahne koordinatında değil, kişinin kendi biriminde"""
     q = KIM[kim]; te = q['y'].get('ten', 'ten'); O = boyun(te)+govde(renk or q['renk'], kurk, gen, q['ic'], motif, ton=q['ton'] if ton is None else ton)+(T(bas_(kim, **yuz_k(t, kim, **y_)), don(-egik, 14, 58)) if bas else [])
     for w in kollar: O += w
-    return T(O+list(onde), tasi(x, y+nefes(t, len(kim)))@olc(-k if ters else k, k))
+    return T(tek(O+list(onde), f'K|{kim}|yari'), tasi(x, y+nefes(t, len(kim)))@olc(-k if ters else k, k))
 def oturan(kim, t, kollar=(((-40, 250), (-120, 268), .3),), egik=0., renk=None, ton=None, bas=True, **y_):
     """yandan oturan kişi, sola bakar. baş (0,0), oturak y=352, ayak y=612"""
     q = KIM[kim]; r = renk or q['renk']; tn = q['ton'] if ton is None else ton; te = q['y'].get('ten', 'ten'); O = []
@@ -26,7 +26,7 @@ def oturan(kim, t, kollar=(((-40, 250), (-120, 268), .3),), egik=0., renk=None, 
     if q['ic']: O += [_p([(-22, 82), (-34, 100), (-46, 200), (-46, 312), (-22, 330), (-18, 200), (-6, 96)], q['ic'], 95, .02, (.1, .4, .1), n=7, dikis=.6)]
     if bas: O += T(bas_(kim, **yuz_k(t, kim, **y_)), don(-egik, 14, 56))
     if kollar: O += kol((22, 134), *kollar[0][:2], r, (62, 54, 36), 400, tn+.04, tut=kollar[0][2], elo=1.08, ten=te)
-    return O
+    return tek(O, f'K|{kim}|oturan')
 def at_(t, hiz=1., renk='tugla', ton=-.35, ortu='kizil', s=0):
     """at, sola bakar; toynak (0,0) hattında, boyu ~560"""
     f = t*5.*hiz; O = []; bac = lambda x, y, a, b_, arka: [Parca(serit([(x, y), (x+38*math.sin(a), y+96*math.cos(a)), (x+38*math.sin(a)+46*math.sin(a+b_), y+96*math.cos(a)+92*math.cos(a+b_))], (52, 28, 19), 7), renk, 100+s+arka, .3, .7, ton-(.32 if arka else .05), (.1, .4, .1), dikis=.8), Parca(kutu(x+38*math.sin(a)+46*math.sin(a+b_)-15, y+96*math.cos(a)+92*math.cos(a+b_)-6, 27, 18), 'kara', 104+s+arka, dikis=.6)]
@@ -38,7 +38,7 @@ def at_(t, hiz=1., renk='tugla', ton=-.35, ortu='kizil', s=0):
     n = 6*math.sin(f+.6)*min(1, hiz); O += T([_p([(-108, y0-120), (-150, y0-200), (-196, y0-262), (-244, y0-262), (-300, y0-214), (-318, y0-196), (-306, y0-176), (-262, y0-190), (-232, y0-186), (-206, y0-110), (-168, y0-24), (-120, y0-30)], renk, 114+s, ton+.02, (.5, .45, .15), n=9, sert=(5, 6), dikis=1.), _p([(-110, y0-124), (-134, y0-188), (-180, y0-254), (-206, y0-286), (-190, y0-246), (-160, y0-190), (-128, y0-120)], 'kara', 116+s, .08, dikis=.7), Parca(A((-214, y0-258), (-222, y0-300), (-196, y0-264)), renk, 117+s, ton=ton-.1, dikis=.7), Parca(daire(-250, y0-232, 5, n=12), 'kara', 118+s, dikis=.3), Parca(serit([(-300, y0-190), (-262, y0-218), (-196, y0-200)], 6, 5), 'kizil', 119+s, dikis=.5)], don(.012*n, -110, y0-60))
     return O+([Parca(egri([(-62, y0-116), (70, y0-124), (92, y0-20), (74, y0+52), (-40, y0+52), (-70, y0-20)], n=6, sert=(3, 4)), ortu, 120+s, ton=-.05, yon=(.4, .4, .15), dikis=.8)] if ortu else [])
 def atli(kim, t, hiz=1., at_renk='tugla', at_ton=-.35, kollar=(((-60, 240), (-150, 262), .9),), renk=None, elde=(), **y_):
-    f = 5*math.sin(t*10*hiz)*min(1, hiz); q = oturan(kim, t, kollar, renk=renk, **y_); q = [p for p in q]; return at_(t, hiz, at_renk, at_ton)+T(q+list(elde), tasi(26, -196-112-338*.76+f)@olc(.76))
+    f = 5*math.sin(t*10*hiz)*min(1, hiz); q = oturan(kim, t, kollar, renk=renk, **y_); q = [p for p in q]; return tek(at_(t, hiz, at_renk, at_ton)+T(q+list(elde), tasi(26, -196-112-338*.76+f)@olc(.76)), f'K|{kim}|atli')
 def tasin(q, x, y, k=1., ters=False, a=0.): return T(q, tasi(x, y)@don(a)@olc(-k if ters else k, k))
 def isim(t0, t1, s_, y=1000, boy=86, renk=(250, 224, 160)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
 def kose(t0, t1, s_, x=0, y=1000, boy=72, renk=(246, 236, 214)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
@@ -52,7 +52,20 @@ def yerde(t0, t1, s_, P, dy=70, boy=60, renk=(246, 236, 214)):
 def yaz_yer(im, s_, x, y, boy, a, renk):
     k = np.zeros_like(im); w = skia.Font(yuz_tipi('Cinzel_900Black.ttf'), boy).measureText(s_); M = np.float32([[1, 0, (x-960)*OLC], [0, 1, 0]]); m = yazi(np.zeros_like(im), s_, y, boy, 1., 'Cinzel_900Black.ttf', renk); g = yazi(np.full_like(im, 255), s_, y, boy, 1., 'Cinzel_900Black.ttf', (0, 0, 0)); m = cv2.warpAffine(m, M, (PW, PH)); g = cv2.warpAffine(g, M, (PW, PH), borderValue=(255, 255, 255)); al = 1-g.astype(f32)/255; return np.clip(im*(1-al*a)+m*a, 0, 255).astype(np.uint8)
 def sir(n, a, c): return [a+(c-a)*i/max(1, n-1) for i in range(n)]
-def gorun(L, a): return L if a >= .999 else [p.kop(a=p.a*a) for p in L] if a > .003 else []
+def gorun(L, a):
+    """a: 0 yok, 1 var. Taş saydamlaşır; insan saydamlaşmaz, tek levha gibi dönerek gelir gider"""
+    if a >= .999: return L
+    if a <= .003: return []
+    G, gor = {}, {}
+    for i, p in enumerate(L):
+        if p.ad and p.ad[:2] in ('K|', 'M|') and p.kes is None:
+            g = p.ad.split(':')[0]; w = gor.setdefault(g, [0, set()])
+            if p.ad in w[1]: w[0] += 1; w[1] = set()
+            w[1].add(p.ad); G.setdefault(f'{g}|{w[0]}', []).append(i)
+    if not G: return [p.kop(a=p.a*a) for p in L]
+    M = {}; e = max(.02, math.sin(a*math.pi/2))
+    for I in G.values(): c = np.vstack([L[i].P for i in I]); M.update({i: olc(e, 1, (c[:, 0].min()+c[:, 0].max())/2, 0) for i in I})
+    return [p.t(M[i]) if i in M else p.kop(a=p.a*a) for i, p in enumerate(L)]
 def dus(L, v, dy=-120, d=.0):
     """yerine düşen taş: v 0..1"""
     v = min(1, max(0, v)); w = otur(v); return [] if v <= 0 else L if v >= 1 else [p.t(tasi(0, dy*(1-w))).kop(kalk=(1-w)*1.2+p.kalk, a=p.a*min(1, v*3)) for p in L]

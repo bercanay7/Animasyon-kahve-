@@ -14,20 +14,23 @@ def ev(x, y, w, h, s=1, duvar='siena', dam='tugla', ton=0., cam=True, isik=False
         for i in range(nx):
             for j in range(ny): O.append(Parca(kemer(x+w*(i+.5)/nx, y-h+h*(j+.62)/ny+6, 8.5, 17), 'altin' if isik and r.random() < .5 else 'kara', s+9+i*7+j, dikis=.5, ton=.05))
     return O
-def kubbe(x, y, r, s=1, dam='tugla', kab='fildis', g=0.):
+def kubbe(x, y, r, s=1, dam='tugla', kab='fildis', g=0., yarim_=False):
     """Floransa'nın kubbesi: sekiz dilim, beyaz kaburga, fener"""
-    O = []; f = lambda v: np.stack([x+r*v*np.cos(np.linspace(0, 1, 16)*1.42)**.80, y-np.sin(np.linspace(0, 1, 16)*1.42)*r*1.24], -1); V = [-1, -.72, -.26, .26, .72, 1]
+    O = []; U = np.linspace(0, .70 if yarim_ else 1, 16)*1.42; f = lambda v: np.stack([x+r*v*np.cos(U)**.80, y-np.sin(U)*r*1.24], -1); V = [-1, -.72, -.26, .26, .72, 1]
     for i in range(5): O.append(Parca(np.vstack([f(V[i]), f(V[i+1])[::-1]]), dam, s+i, .2+i*.3, .8, g+[.10, .06, 0, -.16, -.32][i], (.1, .2, .08), dikis=.8))
     O += [Parca(serit(f(v)[::3], (r*.062, r*.03), 5), kab, s+10+i, ton=g-.05*i, dikis=.6) for i, v in enumerate(V)]
+    if yarim_:      # 1433: kubbe daha kapanmadı; tepesinde ahşap iskele
+        yt = y-math.sin(.994)*r*1.24; w = r*math.cos(.994)**.80; iz = [Parca(kutu(x-w*1.12, yt-7, w*2.24, 9), 'agac', s+20, ton=.10, dikis=.6), Parca(kutu(x-w*.86, yt-r*.24, w*1.72, 7), 'agac', s+21, ton=.05, dikis=.6)]
+        return O+[Parca(kutu(x+q*w*.78-4, yt-r*.34, 8, r*.34), 'agac', s+22+i, ton=.0, dikis=.6) for i, q in enumerate((-1, -.5, 0, .5, 1))]+[Parca(serit([(x-w*.78, yt-6), (x-w*.40, yt-r*.22)], 5, 3), 'agac', s+28, ton=-.1, dikis=.5), Parca(serit([(x+w*.40, yt-6), (x+w*.78, yt-r*.22)], 5, 3), 'agac', s+29, ton=-.1, dikis=.5)]+iz
     t = y-r*1.225; O += [Parca(kutu(x-r*.13, t-r*.04, r*.26, r*.06), kab, s+20, dikis=.6), Parca(kutu(x-r*.085, t-r*.24, r*.17, r*.21), kab, s+21, yon=(0, .4, .1), dikis=.6), Parca(kutu(x-r*.02, t-r*.21, r*.04, r*.15), 'kara', s+22, dikis=.3), Parca(A((x-r*.11, t-r*.24), (x+r*.11, t-r*.24), (x, t-r*.42)), kab, s+23, ton=-.1, dikis=.6), Parca(daire(x, t-r*.45, r*.04), 'altin', s+24, dikis=.5)]
     return O
-def duomo(x, y, k=1., s=300):
+def duomo(x, y, k=1., s=300, yarim_=False):
     """katedral: gövde, tambur, kubbe, çan kulesi. x: kubbe ortası, y: yer"""
     O = [Parca(kutu(-300, -170, 330, 170), 'fildis', s, .1, .9, -.05, (.3, .3), dikis=.9), Parca(A((-310, -170), (30, -170), (30, -200), (-292, -200)), 'tugla', s+1, .1, ton=-.1, dikis=.8), Parca(kutu(-270, -250, 260, 54), 'fildis', s+2, .1, .9, .02, dikis=.8), Parca(A((-280, -250), (0, -250), (0, -276), (-262, -276)), 'tugla', s+3, .1, ton=.02, dikis=.8)]
     for i in range(5): O += [Parca(kutu(-284+i*62, -150, 6, 150), 'yesil', s+4+i, dikis=.4), Parca(kemer(-250+i*62, -44, 20, 78, .8), 'gece', s+10+i, dikis=.6), Parca(daire(-240+i*54, -222, 11), 'yesil', s+16+i, dikis=.5)]
     O += [Parca(kutu(-30, -270, 190, 270), 'fildis', s+22, .1, .9, -.02, (.2, .3, .1), dikis=.9), Parca(kutu(-118+4, -330, 236-8, 66), 'fildis', s+23, .1, .9, .05, (.1, .3, .1), dikis=.9)]+[Parca(kutu(-22+i*46, -262, 6, 262), 'yesil', s+24+i, dikis=.4) for i in range(4)]+[Parca(daire(-78+i*52, -298, 15), 'gece', s+30+i, dikis=.6) for i in range(4)]
     O += T(yarim(66, 'tugla', s+36), tasi(-60, -150))+T(yarim(74, 'tugla', s+40), tasi(150, -150))+[Parca(kutu(80, -152, 140, 152), 'fildis', s+44, .1, .9, -.1, (.1, .35), dikis=.9)]+[Parca(kemer(104+i*46, -30, 18, 72, .8), 'gece', s+45+i, dikis=.6) for i in range(3)]
-    O += kubbe(0, -330, 128, s+50)
+    O += kubbe(0, -330, 128, s+50, yarim_=yarim_)
     for j in range(6): h = 78; O += [Parca(kutu(-392, -h*(j+1), 74, h), 'fildis', s+80+j, .1, .8, -.03*(j % 2), (.1, .35, .1), dikis=.8), Parca(kutu(-392, -h*(j+1), 74, 7), 'mercan' if j % 2 else 'yesil', s+90+j, dikis=.4, ton=-.2), Parca(kemer(-355, -h*j-13, 24 if j > 2 else 14, 48, .8), 'gece', s+100+j, dikis=.5)]
     return T(O+[Parca(kutu(-398, -482, 86, 14), 'fildis', s+110, dikis=.7)], tasi(x, y)@olc(k))
 def yarim(r, tas, s, n=4): a = np.linspace(math.pi, 2*math.pi, n+1); return [Parca(np.vstack([[r*math.cos((a[i]+a[i+1])/2)*.0, 0], daire(0, 0, r, r*.8, 7, a[i], a[i+1]*1.0+1e-9)]), tas, s+i, ton=.08-.12*i, dikis=.7) for i in range(n)]
@@ -36,11 +39,11 @@ def vecchio(x, y, k=1., s=500):
     O = [Parca(kutu(-90, -220, 200, 220), 'paesina', s, .1, .8, -.05, (.1, .35, .1), dikis=.9), Parca(kutu(-102, -252, 224, 34), 'paesina', s+1, .1, .8, .06, dikis=.8), Parca(kutu(-30, -430, 46, 180), 'paesina', s+2, .1, .8, .02, (.1, .4, .1), dikis=.9), Parca(kutu(-38, -468, 62, 40), 'paesina', s+3, .1, .8, .08, dikis=.8), Parca(A((-26, -496), (12, -496), (-7, -548)), 'yesil', s+4, dikis=.7)]+[Parca(kutu(-24+i*26, -496, 7, 30), 'paesina', s+5+i, dikis=.4) for i in range(2)]
     O += [Parca(kutu(-100+i*25, -268, 15, 17), 'paesina', s+8+i, .1, dikis=.6, ton=.03) for i in range(9)]+[Parca(kutu(-37+i*17, -482, 10, 15), 'paesina', s+18+i, .1, dikis=.5) for i in range(4)]
     return T(O+[Parca(kemer(-62+i*48, -118, 20, 46), 'gece', s+22+i, dikis=.6) for i in range(4)]+[Parca(kemer(-10, 0, 44, 78), 'agac', s+27, ton=-.2, dikis=.7)], tasi(x, y)@olc(k))
-def floransa(gun=1.):
+def floransa(gun=1., yarim_=False):
     O = ufuk([('gok', .02), ('gok', .12), ('kalsedon', -.05), ('siena', .10)], -20, 640, 11)+[_p([(-60, 640), (180, 520), (420, 575), (760, 505), (1100, 570), (1450, 490), (1760, 560), (1980, 500), (1980, 900), (-60, 900)], 'malakit', 21, -.18, (1.57, .4, .1), n=8, dikis=.9), _p([(-60, 720), (260, 640), (640, 690), (980, 640), (1380, 690), (1980, 620), (1980, 1000), (-60, 1000)], 'yesil', 22, .02, (1.57, .4, .15), n=8, dikis=.9)]
     r = R(5); D = ['siena', 'paesina', 'fildis', 'siena', 'tugla']
     for i in range(17): x = -40+i*122+r.random()*40; O += ev(x, 850+r.random()*18, 74+r.random()*50, 74+r.random()*70, 600+i*20, D[int(r.random()*5)], ton=-.06)
-    O += vecchio(1330, 880, 1.02)+duomo(840, 900, 1.12)
+    O += vecchio(1330, 880, 1.02)+duomo(840, 900, 1.12, yarim_=yarim_)
     for i in range(15): x = -30+i*138+r.random()*50; O += ev(x, 985+r.random()*14, 92+r.random()*54, 84+r.random()*56, 1000+i*20, D[int(r.random()*5)], ton=.04)
     O += [q for i, (x, h) in enumerate([(120, 200), (178, 150), (1610, 190), (1672, 230), (1740, 160), (470, 130)]) for q in servi(x, 990, h, 1400+i*3)]
     return O+ufuk([('deniz', .05), ('deniz', -.12)], 980, 1140, 31)

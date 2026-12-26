@@ -56,7 +56,7 @@ _bg = 372/344*.66
 def bos_goz(i, kenar=.5): return kirp(oyuk(uygula(tasi(goz_yer(i), 250)@olc(.62), _S), kenar=kenar, ad='bosluk' if i == 0 else f'bosluk{i}'), goz_ic(i))
 _DB = list(defter_sayfa())+[p for i in range(7) for p in bos_goz(i)]
 def s_defter(t): return _DB
-ekle(b('B01', -.9), s_defter, 1.9, kam=[(b('B01'), 330, 330, 1.9), (sz('B01', 'Geçmişten')+.2, 480, 420, 1.35), (sz('B01', 'üç'), 1100, 420, 1.12), (s('B01'), 2500, 420, 1.12), (b('B02', 1.), 2830, 400, 1.16)], yeni=(.1, .5), sinir=(-380, -38, 4400, 1118))
+ekle(b('B01', -.9), s_defter, 1.9, kam=[(b('B01'), 330, 330, 1.9), (sz('B01', 'Geçmişten')+.2, 480, 420, 1.35), (sz('B01', 'üç'), 1100, 420, 1.12), (s('B01'), 2500, 420, 1.12), (b('B02', 1.), 2830, 400, 1.16)], yeni=(.1, .5), sinir=(-380, -38, 4400, 1164))
 _arma = T(arma(1.75), tasi(700, 500))
 def s_arma(t): return gok_(3, 1140, 'karanlik', 0, -.25)+_arma+harfler('MEDICI', 1320, 560, 150, 'fildis', 'Cinzel_900Black.ttf')
 ekle(b('B02', -.5), s_arma, 1.6, 'dal', pen=goz_ic(5), kam=[(b('B02'), 700, 500, 1.35), (b('B02', 1.4), 960, 520, 1.0), (b('B02', 4), 960, 520, 1.05)])
@@ -66,7 +66,7 @@ ekle(sz('B02', 'Floransalı')-.3, s_flo, 1.9, kam=[(b('B02', 2), 960, 520, 1.12)
 _duv = cinili(-40, -20, 1980, 1140)
 def goz_(t, L): return 1-max([math.exp(-((t-x)/.085)**2) for x in L]+[0])
 def fatih_bas(t, x, y, k, bak=0., kas=0., egik=0., kirpma=(), goz=1.):
-    by = 3*math.sin(t*1.3); kaf = yuz(burun=.9, kemer_=.75, goz=goz_(t, kirpma)*goz, bak=bak, kas=kas)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)); F = boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60)); return T(etiket(F, 'fatih'), tasi(x, y+by)@olc(k))
+    by = 3*math.sin(t*1.3); kaf = yuz(burun=.9, kemer_=.75, goz=goz_(t, kirpma)*goz, bak=bak, kas=kas)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)); F = boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60)); return T(tek(F, 'K|fatih|yari'), tasi(x, y+by)@olc(k))
 def pencere(x, y, w, h, ic, cer='fildis'): return [Parca(kemer(x, y+18, w+48, h+48, .9), cer, 3, .1, 1., -.1, (.1, .3), dikis=1.1, ad='#pencere'), Parca(kemer(x, y, w, h, .9), 'kizil', 4, .1, dikis=.8, ad='#pencere')]+kirp(ic, kemer(x, y-18, w-42, h-44, .9))
 _ist = istanbul()
 def haliclik(t, gx=1330, hiz=9, t0=0): return _ist+dalga(t, 800, 1080)+T(gemi(.8), tasi(gx-(t-t0)*hiz, 884+4*math.sin(t*1.5)))
@@ -77,9 +77,6 @@ def s_b03(t):
     M = tasi(400, 1010)@olc(-1.0, 1.0)@tasi(0, -738); u = ara(t, c0-.5, c0+.3)
     k_ = golge(tam('katil', bk=dict(goz=goz_(t, (c0+1.2,)))), .93-.0*u, 'karanlik'); O += T(k_, M)
     return O+fatih_bas(t, 1480, 400, 2.0, bak=-.5*ara(t, b('B03', 1.8), b('B03', 2.6)), kas=-.3*u, kirpma=(b('B03', 1.2), b('B03', 4.4)))
-def golge(L, k=.9, tas='karanlik', dikis=.5):
-    """kişiyi tek taş gölgeye çevirir; k: koyuluk"""
-    return [p.kop(tas=tas, ton=-.55*k+.25*max(-.4, min(.4, p.ton)), dikis=p.dikis*dikis, parla=.4) for p in L]
 ekle(b('B03', -.8), s_b03, 1.9, kam=[(b('B03'), 1240, 520, 1.16), (b('B03', 2.6), 1180, 520, 1.1), (sz('B03', 'İçerideki'), 960, 550, 1.0), (s('B03', .6), 820, 560, 1.06)])
 UC = [(400, 'İSTENEN'), (960, 'KAPIYI AÇAN'), (1520, 'BEDEL')]
 def el_kapi(x, y, k): return kirp(T(_kanat(520, 900), tasi(x-430, y+420))+T(kol((240, 330), (150, 210), (10, 60), 'lapis', (120, 110, 78), elo=2.6, tut=.95, manset='altin'), tasi(x, y)), kemer(x, y+230, 420, 520, .5))

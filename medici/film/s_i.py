@@ -91,7 +91,7 @@ def df_yigin(u=1.):
 def sutun4(u=1.): return df_cem()+acan(3, 'papa')+df_yigin(u)+ad_yaz(3, 'CEM')
 def s_d4(t):
     c = b('I07'); v = kon(t, c-.1, .5); pr = ara(t, sz('I07', 'Oğlu'), sz('I07', 'ödüyordu')+.3); O = taban(3+(v > 0))+sutun3(); return O+(dus(df_cem(), v, -60) if v > 0 else [])+acan(3, 'papa')+df_yigin(pr)+gorun(ad_yaz(3, 'CEM'), ara(t, c, c+.5))
-ekle(b('I07', -.8), s_d4, 1.6, sinir=SD, kam=[(b('I07'), 1580, 470, 1.15), (sz('I07', 'Oğlu'), 1800, 520, 1.45), (sz('I07', 'ödüyordu')+.4, 1830, 580, 1.65)])
+ekle(b('I07', -.8), s_d4, 1.6, sinir=SD, kam=[(b('I07'), 1580, 470, 1.15), (sz('I07', 'Oğlu')-.3, 1800, 540, 1.12), (sz('I07', 'ödüyordu')+.4, 1830, 566, 1.0)])
 def s_tabut(t):
     a = sz('I07', 'Cem'); u = (t-a+.6)/4.5; O = ufuk([('gece', .05), ('porfir', .0), ('mercan', -.2), ('siena', -.1)], -20, 720, 321)+dalga(t, 690, 1140, 7); G_ = gemi(1.5, .8, arma='kara')
     TB = [Parca(A((-150, 0), (150, 0), (132, -66), (-132, -66)), 'agac', 6000, .1, .8, .05, (1.57, .4, .1), dikis=1.), Parca(A((-132, -66), (132, -66), (104, -96), (-104, -96)), 'yesil', 6001, ton=-.1, dikis=.9)]+T(ad_(kavuk('fildis', 'turkuaz'), 'k'), tasi(-112, -86)@olc(.46)); return O+T(G_[:11]+G_[11:]+T(TB, tasi(30, -92)@olc(1.25)), tasi(1500-760*u, 900+8*math.sin(t*1.4))@don(.015*math.sin(t*1.1)))

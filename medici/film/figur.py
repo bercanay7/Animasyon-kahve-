@@ -72,11 +72,12 @@ def el(ten='ten', tut=0., ton=0.):
     k = tut; O = [_p([(6, -11), (-10, -14), (-26, -12), (-30, 2), (-24, 13), (-8, 13), (6, 9)], ten, 1, ton, (1.2, .3, .1), dikis=.4)]
     for i, (y, L) in enumerate([(-9.5, 23), (-3.4, 27), (2.8, 26), (8.6, 20)]): a = (-.12+i*.07)*(1-k); x1, y1 = -28-L*.5*(1-.25*k), y+L*.5*(a+.9*k); x2, y2 = x1-L*.5*(1-1.55*k), y1+L*.5*(a+.75*k); O += [Parca(serit([(-20, y), (x1, y1), (x2, y2)], (8, 7.4, 5.2), 7), ten, 2+i, ton=ton-.05*(i % 2)-.03, yon=(1.2, .25, .1), dikis=.4)]
     return O+[Parca(serit([(-6, -9), (-20, -17+4*k), (-33+6*k, -17+10*k)], (9, 8, 5), 7), ten, 7, ton=ton+.05, dikis=.4)]
-def kol(o, d, b, renk, w=(40, 40, 28), y=400, ton=0., elk=None, ten='ten', tut=0., manset=None, elo=1., bol=0.):
+def kol(*a, uz=0., **k): return tek(_kol(*a, uz=uz, **k), f"E|{a[3]}{int(uz > 0)}")
+def _kol(o, d, b, renk, w=(40, 40, 28), y=400, ton=0., elk=None, ten='ten', tut=0., manset=None, elo=1., bol=0., uz=0.):
     """omuz, dirsek, bilek: tek parça kıvrılan yen; bol: sarkan geniş yen ağzı"""
     o, d, b = A(*o), A(*d), A(*b); a = math.atan2(*(b-d)[::-1]); O = T(el(ten, tut, ton*.4), tasi(*b)@don(a+math.pi)@olc(elo)) if elk is None else list(elk); q = lambda v, p: o+(d-o)*v if p else d+(b-d)*v
     C = egri([o, q(.55, 1), d+(o-d)*.10+(b-d)*.10, q(.5, 0), b], False, 9); t = np.linspace(0, 1, len(C)); g = np.interp(t, [0, .3, .5, .75, 1], [w[0]*.9, w[0], w[1]*1.12, (w[1]+w[2])/2, w[2]+bol]); e = np.gradient(C, axis=0); e /= np.hypot(*e.T)[:, None]; n = np.stack([-e[:, 1], e[:, 0]], -1); a0 = math.atan2(*(-e[0])[::-1])
-    bas = np.array([C[0]+w[0]*.45*A(math.cos(a0+v), math.sin(a0+v)) for v in np.linspace(math.pi/2, -math.pi/2, 9)]); P = np.vstack([C+n*g[:, None]/2, (C-n*g[:, None]/2)[::-1], bas[::-1] if np.hypot(*(bas[-1]-(C-n*g[:, None]/2)[0])) < np.hypot(*(bas[0]-(C-n*g[:, None]/2)[0])) else bas])
+    bas = np.array([C[0]+w[0]*.45*A(math.cos(a0+v), math.sin(a0+v)) for v in np.linspace(math.pi/2, -math.pi/2, 9)])+uz*A(math.cos(a0), math.sin(a0)); P = np.vstack([C+n*g[:, None]/2, (C-n*g[:, None]/2)[::-1], bas[::-1] if np.hypot(*(bas[-1]-(C-n*g[:, None]/2)[0])) < np.hypot(*(bas[0]-(C-n*g[:, None]/2)[0])) else bas])
     ust = math.atan2(*(d-o)[::-1])+1.57; O += [Parca(P, renk, y, None, .8, ton, (ust if math.sin(ust) > 0 else ust+math.pi, .42, .16), dikis=.9)]; k = int(len(C)*.5); s_ = 1 if (d-o)[0]*(b-d)[1]-(d-o)[1]*(b-d)[0] > 0 else -1
     for i, (v, L) in enumerate([(-7, .72), (-2, .8), (3, .8), (8, .66)]): c = C[k+v]; m = n[k+v]*s_*g[k+v]/2; O += [Parca(serit([c+m*.95, c+m*(1-L)+e[k+v]*v*1.6, c+m*(1-L*1.35)+e[k+v]*v*3.2], (3.2*w[0]/60, 4.5*w[0]/60, .4), 6), renk, y+2+i, ton=ton-.5, dikis=0, a=.7)]   # dirsek kırışığı
     return O+([Parca(serit([b-(b-d)/np.hypot(*(b-d))*w[2]*.42, b+(b-d)/np.hypot(*(b-d))*w[2]*.06], (w[2]*1.1+bol,)*2, 3), manset, y+9, dikis=.7)] if manset else [])

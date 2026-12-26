@@ -5,7 +5,7 @@ from s_c import _salon, pencereler, kese, nokta, defter, bos_, acan
 from s_d import iplik
 def yarif(t, x, y, k, ters=False, agiz=0., bak=0., kas=0., egik=0., goz=1., kollar=()):
     """Fatih bel plan, iki yöne de bakabilir"""
-    kaf = yuz(burun=.9, kemer_=.75, goz=goz*kirpar(t, 2), bak=bak, kas=kas, agiz=agiz)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)); F = boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60))
+    kaf = yuz(burun=.9, kemer_=.75, goz=goz*kirpar(t, 2), bak=bak, kas=kas, agiz=agiz)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)); F = tek(boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60)), 'K|fatih|yari')
     for w in kollar: F += w
     return T(F, tasi(x, y+3*math.sin(t*1.3))@olc(-k if ters else k, k))
 # --- papa mührü basar
@@ -99,8 +99,8 @@ _ds = None
 def s_d2(t):
     v = kon(t, sz('E06', 'İstenen')-.1, .6); g = ara(t, sz('E06', 'Bedel')-.1, sz('E06', 'savaş')); f = kon(t, sz('E06', 'savaş')-.35, .55); D_ = karart(list(defter_sayfa()), g, goz_yer(1))
     O = D_+[p for i in range(7) if i > 1 for p in bos_(i)]+sutun1(); return O+(dus(df_lorenzo(), v, -60) if v > 0 else bos_(1))+dus(df_savas(), f, -120)+gorun(ad_yaz(1, 'LORENZO'), ara(t, sz('E06', 'Lorenzo')-.1, sz('E06', 'Lorenzo')+.3))+acan(1, 'halk')
-SD = (-380, -38, 4400, 1118)
-ekle(b('E06', -.8), s_d2, 1.7, sinir=SD, kam=[(b('E06'), 580, 470, 1.0), (sz('E06', 'İstenen'), 830, 410, 1.5), (sz('E06', 'Verilmedi'), 830, 420, 1.55), (sz('E06', 'savaş'), 830, 560, 1.6), (s('E06', .6), 830, 560, 1.7)])
+SD = (-380, -38, 4400, 1164)
+ekle(b('E06', -.8), s_d2, 1.7, sinir=SD, kam=[(b('E06'), 580, 470, 1.0), (sz('E06', 'İstenen'), 830, 410, 1.5), (sz('E06', 'Verilmedi'), 830, 440, 1.4), (sz('E06', 'savaş')-.3, 830, 560, 1.06), (s('E06', .6), 830, 566, 1.0)])
 # ==== F
 def galata_kulesi(x, y, k=1.):
     O = [Parca(kutu(-70, -420, 140, 420), 'paesina', 3100, .1, .9, -.12, (.05, .5, .15), dikis=1.)]+[Parca(serit([(-70, -90*j), (70, -90*j)], 3, 2), 'kara', 3101+j, dikis=0, a=.5) for j in range(1, 5)]+[Parca(kutu(-82, -470, 164, 56), 'paesina', 3110, ton=.0, dikis=1.)]+[Parca(kemer(-48+i*32, -426, 16, 34), 'altin', 3111+i, dikis=.6) for i in range(4)]+[Parca(A((-92, -470), (92, -470), (0, -660)), 'gri', 3116, .1, ton=-.2, yon=(.1, .5, .2), dikis=1.)]+[Parca(kemer(-30+(j % 2)*50, -120-j*90, 16, 36), 'kara', 3117+j, dikis=.5) for j in range(3)]

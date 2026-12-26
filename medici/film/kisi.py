@@ -72,7 +72,7 @@ def tam(kim, t=0., yuru=0., renk=None, ton=None, ic=True, kollar=None, bas=True,
     if ek: O += ek
     if bas: O += T(bas_(kim, **(bk or {})), don(-egik, 14, 56))
     if k_: O += kol((22, 132), *k_[0][:2], r, (62, 54, 36), 400, tn+.04, tut=k_[0][2], elo=1.08, ten=q['y'].get('ten', 'ten'))
-    return O
+    return tek(O, f'K|{kim}|tam')
 def cevir(L): return T(L, olc(-1, 1))
 def koy(L, x, y, k=1., ters=False):
     """ayağı (x, y) noktasına basar; k: 1 iken 800 piksel boy"""
@@ -83,7 +83,7 @@ def mini(renk, s=0, bas='sac', ten='ten', ton=0., kavuk_=False):
     y = -172*h; O += [_p([(-14, y-14), (-17, y-4), (-22, y+4), (-16, y+7), (-17, y+15), (-10, y+22), (6, y+20), (14, y+4), (12, y-14), (0, y-20)], ten, s*9+3, 0, (.3, .3, .1), n=5, dikis=.6)]
     if bas == 'sac': O += [_p([(-15, y-12), (-10, y-24), (8, y-26), (21, y-10), (20, y+14), (12, y+24), (6, y+4), (-4, y-8)], ['agac', 'kara', 'siena', 'boz'][int(r.random()*4)], s*9+4, .0, (.8, .3, .1), n=5, dikis=.6)]
     elif bas: O += [_p([(-18, y-10), (-15, y-26), (6, y-30), (22, y-18), (20, y-2), (24, y+26), (13, y+16), (8, y-6)], bas, s*9+4, -.05, (.8, .3, .1), n=5, dikis=.6)]
-    return O
+    return tek(O, f'M|{s}')
 def kalabalik(n, x0, x1, y, k=1., s=1, taslar=('kizil', 'lapis', 'yesil', 'siena', 'porfir', 'malakit', 'mercan', 'gri'), ters=None, ton=0., t=None, bosluk=None):
     r = R(s); O = []
     for i in range(n):
@@ -102,7 +102,7 @@ def sirt(renk='karanlik', ton=0., sac_='karanlik', bas=True):
     if bas:
         O += [f([(q*43, -16), (q*54, -15), (q*52, 14), (q*42, 20)], renk, 10+q, .16, dikis=.5) for q in (-1, 1)]+[f([(-26, 58), (-40, 36), (-46, -8), (-44, -46), (-24, -68), (0, -73), (24, -68), (44, -46), (46, -8), (40, 36), (26, 58), (0, 50)], sac_, 12, .10, yon=(.5, .5, .25), dikis=.8)]
         O += [Parca(serit([(x*.15, -52), (x*.8, -20), (x*.72, 44)], (.4, 4.5, .8), 7), sac_, 14+i, ton=ton-.32, dikis=0, a=.7) for i, x in enumerate((-40, -22, -4, 14, 32))]
-    return S_, O
+    return S_, tek(O, 'K|sirt|on')
 def onden(renk=1., goz=1., bak=(0, 0), agiz=0., kas=0., govde_=True, isilti=0.):
     """Galileo önden: ak sakallı, yorgun. renk 0..1: taşlar gölgeden renge döner. baş ortası (0,0)"""
     O = []; f = lambda P, tas, y, tn=0., **k: O.append(_p(P, tas, y, tn-(1-renk)*.72, **k))
@@ -127,7 +127,7 @@ def onden(renk=1., goz=1., bak=(0, 0), agiz=0., kas=0., govde_=True, isilti=0.):
     for i, (x0, y0, x1, y1, w) in enumerate([(-41, 22, -40, 78, 11), (41, 22, 41, 78, 11), (-31, 34, -28, 104, 13), (32, 34, 30, 104, 13), (-18, 44, -15, 126, 14), (19, 44, 17, 126, 14), (0, 50, 1, 142, 15)]): f(serit([(x0, y0), ((x0+x1)/2-4*(1 if x0 < 0 else -1), (y0+y1)/2), (x1, y1)], (3, w, 1), 7), 'kalsedon', 51+i, .04 if x0 <= 0 else -.10, n=1, yon=(.8, .28, .2), dikis=.4)
     f([(-13, 38), (0, 35.5), (13, 38), (9, 42+7*agiz), (0, 44+9*agiz), (-9, 42+7*agiz)], 'tugla', 60, -.3, dikis=.3)
     for s in (-1, 1): f([(0, 28), (s*10, 27), (s*24, 33), (s*33, 46), (s*22, 43), (s*8, 38), (0, 35)], 'kalsedon', 61+s, .08 if s < 0 else -.04, yon=(1.2, .25, .2), dikis=.45)
-    return O
+    return tek(O, 'K|sirt|on')
 def gelin_(L, a): return [p.kop(a=p.a*a) for p in L]
 if __name__ == '__main__':
     import sys; L = []; n = 0

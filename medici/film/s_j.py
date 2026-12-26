@@ -148,10 +148,10 @@ ekle(b('J11', -.7), s_haber, 1.4, kam=[(b('J11'), 1080, 540, 1.12), (sz('J11', '
 def df_mik(): return goze(tam('mik'), 4, .90, -6)
 def lahit(x, y, k=1., s=0): return T([Parca(A((-130, 0), (130, 0), (112, 86), (-112, 86)), 'kalsedon', 6960+s, .1, .8, -.05, (.2, .45, .15), dikis=1.), Parca(kutu(-140, 82, 280, 22), 'fildis', 6961+s, ton=-.12, dikis=.9), Parca(egri([(-142, 0), (-130, -26), (-60, -52), (0, -58), (60, -52), (130, -26), (142, 0)], n=6, sert=(0, 6)), 'fildis', 6962+s, ton=.04, yon=(1.57, .4, .2), dikis=1.), Parca(serit([(-90, 30), (0, 46), (90, 30)], (3, 9, 3), 7), 'boz', 6963+s, ton=-.1, dikis=.5)], tasi(x, y)@olc(k))
 def df_mezar(): return lahit(goz_yer(4), 684, .66)
-def sutun5(): return df_mik()+df_mezar()+acan(4, 'klem')+ad_yaz(4, 'MICHELANGELO', boy=28)
+def sutun5(): return df_mik()+df_mezar()+acan(4, 'klem')+ad_yaz(4, 'MICHELANGELO', boy=40)
 def s_d5(t):
-    c = b('J12'); v = kon(t, c-.05, .5); f = kon(t, sz('J12', 'mezar')-.25, .55); O = taban(5)+sutun3()+sutun4()+(dus(df_mik(), v, -60) if v > 0 else bos_(4)); return O+dus(df_mezar(), f, -160)+acan(4, 'klem')+gorun(ad_yaz(4, 'MICHELANGELO', boy=28), ara(t, c+.2, c+.7))
-ekle(b('J12', -.8), s_d5, 1.5, sinir=SD, kam=[(b('J12'), 2200, 440, 1.2), (sz('J12', 'mezar'), 2330, 560, 1.55), (s('J12', .4), 2330, 580, 1.65)])
+    c = b('J12'); v = kon(t, c-.05, .5); f = kon(t, sz('J12', 'mezar')-.25, .55); O = taban(5)+sutun3()+sutun4()+(dus(df_mik(), v, -60) if v > 0 else bos_(4)); return O+dus(df_mezar(), f, -160)+acan(4, 'klem')+gorun(ad_yaz(4, 'MICHELANGELO', boy=40), ara(t, c+.2, c+.7))
+ekle(b('J12', -.8), s_d5, 1.5, sinir=SD, kam=[(b('J12'), 2200, 440, 1.2), (sz('J12', 'mezar')-.2, 2300, 556, 1.06), (s('J12', .4), 2320, 566, 1.0)])
 # --- iki kardeş, bir kaide
 _mez = duvar(-60, -60, 1980, 900, 'fildis', 280, 130, 395, -.42)+doseme(900, 1140, 960, 640, 'gri', 'fildis', 3, 16, 330, 396, -.35)+[Parca(kemer(960, 900, 1180, 860, .0), 'gri', 6980, .1, 1., -.18, dikis=1.), Parca(kemer(960, 900, 1080, 800, .0), 'karanlik', 6981, .1, 1., -.02, dikis=1.)]
 def s_kaide(t):

@@ -135,4 +135,4 @@ def sutun7():
     _dh = _dh or df_hepsi(); return list(_dh)+acan(6, 'annamaria')+ad_yaz(6, 'HER ŞEY')
 def s_d7(t):
     c = b('N05'); return tumu(6)+[p for p in sutun7()[:0]]+(dus(list(sutun7()), kon(t, c-.3, .6), -40) if t > c-.3 else bos_(6)+acan(6, 'annamaria'))
-ekle(b('N05', -.8), s_d7, 1.6, sinir=SD, kam=[(b('N05'), 3330, 420, 1.35), (sz('N05', 'kesin'), 3330, 440, 1.55), (sz('N05', 'Keşke'), 3080, 430, 1.35), (sz('N05', 'Galileo'), 2830, 430, 1.6), (s('N05', .8), 2830, 420, 1.75)])
+ekle(b('N05', -.8), s_d7, 1.6, sinir=SD, kam=[(b('N05'), 3330, 460, 1.2), (sz('N05', 'kesin'), 3330, 566, 1.02), (sz('N05', 'Keşke'), 3080, 430, 1.35), (sz('N05', 'Galileo'), 2830, 430, 1.6), (s('N05', .8), 2830, 420, 1.75)])

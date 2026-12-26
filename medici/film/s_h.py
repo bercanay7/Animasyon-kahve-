@@ -3,7 +3,7 @@ from canli import *; from figur import _p; from esya import _kanat
 from s_ab import golge, _duv, haliclik
 from s_c import nokta, defter, bos_, acan, tuy_kalem
 from s_ef import yarif, sutun1, df_lorenzo, df_savas, karart, SD, _cd, sutunlar, muhur, _h2, NAP2, IST2
-def fbas(ters=True, **k): return T(boyun()+T(govde('kizil', 'agac', 1.12, 'lapis', 'altin'), np.eye(3))+yuz(burun=.9, kemer_=.75, **k)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)), olc(-1 if ters else 1, 1))
+def fbas(ters=True, **k): return T(tek(boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+yuz(burun=.9, kemer_=.75, **k)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',)), 'K|fatih|yari'), olc(-1 if ters else 1, 1))
 def bos_madalya(r=300): return [p for p in madalyon(r)]
 def fatih_madalya(r=300, ton=.0): return madalyon(r, T(doktur(fbas(False), 'altin', ton), tasi(0, -r*.12)@olc(r/300*1.55)))
 def s_istek(t):
@@ -67,7 +67,7 @@ def df_katil(): return kirp(oyuk(uygula(tasi(goz_yer(2)+14, 256)@olc(.88), silue
 def taban(n): return karart(list(defter_sayfa()), 1, goz_yer(1))+[p for i in range(7) if i >= n for p in bos_(i)]+(sutun1() if n > 0 else [])+(sutun2() if n > 1 else [])
 def s_d3(t):
     f = kon(t, sz('H04', 'avuç')+.05, .55); v = ara(t, b('H04', -.2), b('H04', .4)); return taban(3)+df_katil()+dus(df_medal(), f, -170)+acan(2, 'fatih')+gorun(ad_yaz(2, 'KATİL'), v)
-ekle(b('H04', -.85), s_d3, 1.6, sinir=SD, kam=[(b('H04'), 1330, 430, 1.35), (sz('H04', 'yazılır'), 1330, 440, 1.5), (sz('H04', 'avuç')+.2, 1330, 620, 1.75), (s('H04', .5), 1330, 640, 2.0)])
+ekle(b('H04', -.85), s_d3, 1.6, sinir=SD, kam=[(b('H04'), 1330, 430, 1.35), (sz('H04', 'yazılır'), 1330, 440, 1.5), (sz('H04', 'avuç')-.1, 1330, 556, 1.08), (s('H04', .5), 1330, 566, 1.0)])
 # --- topuk
 _h4 = Har(17.75, 40.45, 215); OTR, AVL = _h4.B(18.49, 40.15), _h4.B(19.45, 40.45)
 def s_topuk(t):

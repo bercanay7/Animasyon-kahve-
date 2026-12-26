@@ -168,4 +168,4 @@ def sutun6(): return df_gal()+df_bakir()+acan(5, 'duk')+ad_yaz(5, 'GALILEO')
 def tumu(n=6): return taban(n)+(sutun3() if n > 2 else [])+(sutun4() if n > 3 else [])+(sutun5() if n > 4 else [])+(sutun6() if n > 5 else [])
 def s_d6(t):
     c = b('L11'); v = kon(t, c-.05, .5); f = kon(t, sz('L11', 'aylık')-.35, .55); O = taban(6)+sutun3()+sutun4()+sutun5()+(dus(df_gal(), v, -60) if v > 0 else bos_(5)); return O+dus(df_bakir(), f, -160)+acan(5, 'duk')+gorun(ad_yaz(5, 'GALILEO'), ara(t, sz('L11', 'Galileo')-.2, sz('L11', 'Galileo')+.3))
-ekle(b('L11', -.8), s_d6, 1.5, sinir=SD, kam=[(b('L11'), 2830, 440, 1.25), (sz('L11', 'Bedel'), 2830, 600, 1.7), (sz('L11', 'masraf'), 2830, 640, 1.9), (s('L11', 1.2), 1900, 540, .52)])
+ekle(b('L11', -.8), s_d6, 1.5, sinir=SD, kam=[(b('L11'), 2830, 440, 1.25), (sz('L11', 'Bedel'), 2830, 566, 1.05), (sz('L11', 'masraf'), 2830, 600, 1.25), (s('L11', 1.2), 1900, 540, .52)])

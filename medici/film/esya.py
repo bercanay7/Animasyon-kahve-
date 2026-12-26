@@ -4,6 +4,12 @@ from shapely.geometry import MultiPolygon
 def siluet(L, k=0.):
     """parçaların dış çizgisi tek çokgen"""
     u = unary_union([Pg(p.P).buffer(.6) for p in L if p.a > .5 and len(p.P) > 3]).buffer(3).buffer(-3+k); u = max(getattr(u, 'geoms', [u]), key=lambda g: g.area); return np.array(u.simplify(.5).exterior.coords)[:-1]
+def golge(L, k=.9, tas='kara', dikis=1., kenar=.55):
+    """kişinin düz gölgesi: yüz çizgisi yok, tek parça siyah; ışık gelen kenarında ince altın çizgi"""
+    u = unary_union([Pg(p.P).buffer(.6) for p in L if p.a > .5 and len(p.P) > 3]).buffer(3).buffer(-3); O = []
+    for i, g in enumerate(sorted(getattr(u, 'geoms', [u]), key=lambda g: -g.area)[:4]):
+        P = np.array(g.simplify(.5).exterior.coords)[:-1]; O += [Parca(P+A(-2.4, -2.2), 'altin', 1+i, ton=-.05, dikis=0, a=kenar, parla=0), Parca(P, tas, 10+i, .3, 1.2, -.40*k, dikis=dikis, parla=.25)]
+    return tek(O, 'K|golge|x')
 def oyuk(P, ad='bosluk', a=1., y=1, kenar=.35):
     """taşın sökülmüş yeri: siyah, alt kenarında ince ışık"""
     return [Parca(P+A(2.6, 3.4), 'fildis', y, ton=.1, dikis=0, a=a*kenar, parla=0, ad=ad+'k'), Parca(P, 'kara', y, .3, 1.2, -.35, dikis=1.3, a=a, parla=.35, ad=ad)]
@@ -151,17 +157,22 @@ def baslik_(): return [p for i, (s, y) in enumerate([('İSTENEN', 86), ('BEDEL',
 def defter_sayfa(n=8):
     """uzun fildişi sayfa: her sütun bir teslimat"""
     O = [Parca(kutu(-2400, -1600, 9200, 4300), 'agac', 1200, .02, 1.6, -.35, dikis=1.)]
-    for i in range(-1, n+1): O += [Parca(kutu(goz_yer(i)-250, -14, 500, 1108), 'fildis', 1201+i, .1, 1., -.02-.04*(i % 2), (1.57, .12, .05), dikis=1.)]
+    for i in range(-1, n+1): O += [Parca(kutu(goz_yer(i)-250, -14, 500, 1190), 'fildis', 1201+i, .1, 1., -.02-.04*(i % 2), (1.57, .12, .05), dikis=1.)]
     for i in range(n):
         x = goz_yer(i); O += [Parca(kemer(x, 566, 372, 520, .5), 'altin', 1220+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(kemer(x, 556, 344, 494, .5), 'karanlik', 1240+i, .1, 1., -.1, (1.57, .3, .0), dikis=.8)]
         O += [Parca(daire(x, 696, 82, n=40), 'fildis', 1260+i, ton=-.20, yon=(-2.3, .3, .2), dikis=.9), Parca(daire(x, 928, 116, n=50), 'altin', 1280+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(daire(x, 928, 102, n=50), 'karanlik', 1300+i, .1, 1., -.05, dikis=.8)]
-        O += [Parca(serit([(x-250, 40), (x-250, 560), (x-250, 1080)], 5, 3), 'altin', 1320+i, ton=-.25, dikis=.5)]+[Parca(A((x-250, y-15), (x-239, y), (x-250, y+15), (x-261, y)), 'kizil', 1340+i*3+j, dikis=.6) for j, y in enumerate((150, 640, 1000))]
+        O += [Parca(serit([(x-250, 40), (x-250, 560), (x-250, 1130)], 5, 3), 'altin', 1320+i, ton=-.25, dikis=.5)]+[Parca(A((x-250, y-15), (x-239, y), (x-250, y+15), (x-261, y)), 'kizil', 1340+i*3+j, dikis=.6) for j, y in enumerate((150, 640, 1000))]
     return O
 def goz_ic(i): return kemer(goz_yer(i), 556, 344, 494, .5)
 def goze(L, i, k=.60, dy=0, dx=0): return kirp(T(L, tasi(goz_yer(i)+dx, 262+dy)@olc(k)), goz_ic(i))     # boydan kişinin üstü göze sığar
+ACAN = {0: 'YÖNETİCİ', 1: 'FLORANSA', 2: 'FATİH', 3: 'PAPA', 4: 'PAPA', 5: 'DÜK', 6: 'ANNA MARIA'}
 @onbellek
-def acan(i, kim): x = goz_yer(i); return kirp(T(boyun(KIM[kim]['y'].get('ten', 'ten'))+T(govde(KIM[kim]['renk'], None, .8, KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .5, 0, 78))+bas_(kim), tasi(x+4, 938)@olc(.82)), daire(x, 928, 101, n=50))
-def ad_yaz(i, s, y=606, boy=34): return harfler(s, goz_yer(i), y, boy, 'agac', 'Cinzel_900Black.ttf', y0=5200+i*20, ad=None)
+def acan(i, kim):
+    """kapıyı açan: yüzü ve altında adı"""
+    x = goz_yer(i); D_ = daire(x, 928, 101, n=50); AD = harfler(ACAN[i], x, 1090, 38, 'agac', 'Cinzel_900Black.ttf', y0=5400+i*20, ton=-.1, ad=None)
+    if kim == 'halk': return kirp([Parca(kutu(x-110, 820, 220, 130), 'siena', 5480, ton=-.35, dikis=.6)]+[p for j, (dx, dy, r) in enumerate([(-58, 0, 'lapis'), (0, -8, 'kizil'), (56, 0, 'yesil'), (-84, 34, 'siena'), (-30, 36, 'porfir'), (28, 34, 'mercan'), (82, 36, 'malakit')]) for p in T(mini(r, 40+j), tasi(x+dx, 1010+dy)@olc(.80))], D_)+AD
+    return kirp(T(boyun(KIM[kim]['y'].get('ten', 'ten'))+T(govde(KIM[kim]['renk'], None, .8, KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .5, 0, 78))+bas_(kim), tasi(x+4, 938)@olc(.82)), D_)+AD
+def ad_yaz(i, s, y=606, boy=44): return harfler(s, goz_yer(i), y, boy, 'agac', 'Cinzel_900Black.ttf', y0=5200+i*20, ad=None)
 if __name__ == '__main__':
     import sys
     if sys.argv[1] == '1':

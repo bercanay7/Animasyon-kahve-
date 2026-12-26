@@ -33,10 +33,10 @@ def kemer(x, y, w, h, sivri=0., n=20):
 # --- parça
 _say = [0]
 class Parca:
-    __slots__ = 'P tas D ton yon kalk a e parla ad dikis kes delik'.split()
+    __slots__ = 'P tas D ton yon kalk a e parla ad dikis kes delik yer'.split()
     def __init__(s, P, tas, yer=None, aci=None, buyuk=1., ton=0., yon=None, kalk=0., a=1., parla=1., ad=None, dikis=1., kes=None, delik=None):
         P = np.asarray(P, float); _say[0] += 1; r = np.random.default_rng(abs(hash((tas, round(float(P[0, 0]), 1), round(float(P[0, 1]), 1), len(P)))) % 2**32) if yer is None else np.random.default_rng(int(yer*7919) % 2**32); c = P.mean(0); q = r.random(6)
-        s.P = P; s.tas = tas; s.D = tasi(*c)@don(q[2]*6.28 if aci is None else aci)@olc(buyuk)@tasi(-300-q[0]*800, -300-q[1]*800); s.ton = ton; s.yon = yon; s.kalk = kalk; s.a = a; s.e = (q[3]-.5, q[4]-.5); s.parla = parla; s.ad = ad; s.dikis = dikis; s.kes = kes; s.delik = delik
+        s.P = P; s.tas = tas; s.D = tasi(*c)@don(q[2]*6.28 if aci is None else aci)@olc(buyuk)@tasi(-300-q[0]*800, -300-q[1]*800); s.ton = ton; s.yon = yon; s.kalk = kalk; s.a = a; s.e = (q[3]-.5, q[4]-.5); s.parla = parla; s.ad = ad; s.dikis = dikis; s.kes = kes; s.delik = delik; s.yer = yer
     def kop(s, **k):
         o = object.__new__(Parca)
         for n in s.__slots__: setattr(o, n, getattr(s, n))
@@ -119,11 +119,68 @@ def esle(LA, LB):
     """aynı taş aynı taşa, büyük büyüğe, yakın yakına -> [(a, b)] (b'nin sırasıyla)"""
     from scipy.optimize import linear_sum_assignment as lsa
     a = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LA]); b = np.array([[*p.P.mean(0), math.sqrt(alan(p.P)+1)] for p in LB]); C = np.hypot(a[:, None, 0]-b[None, :, 0], a[:, None, 1]-b[None, :, 1])*.55+np.abs(a[:, None, 2]-b[None, :, 2])*1.6+np.array([[(0 if p.tas == q.tas else 420)-(1600 if p.ad and p.ad == q.ad else 0) for q in LB] for p in LA]); u = lambda L: np.array([np.ptp(p.P[:, 0]) > 1300 for p in L]); C += 4000*(u(LA)[:, None] != u(LB)[None, :]); i, j = lsa(C); return {int(y): int(x) for x, y in zip(i, j) if C[x, y] < 3000}
+def tek(L, g):
+    """kişi: geçişte dağılmaz, tek levha gibi döner. g: 'K|ad|duruş', 'M|..' küçük insan, 'E|..' tek kol"""
+    n = {}
+    for p in L:
+        if p.ad is None or p.ad[:2] in ('E|', 'M|') or (g[:2] == 'K|' and p.ad[:2] == 'K|'): k = f'{p.tas}{p.yer}'; n[k] = n.get(k, 0)+1; p.ad = f'{g}:{k}.{n[k]}'
+    return L
 def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
+_kisi = lambda p: p.kes is None and p.ad is not None and p.ad[:2] in ('K|', 'M|', 'E|')
+def _tut(L):
+    """grubun tutamağı: yüz varsa yüzün ortası ve boyu, yoksa gövdenin"""
+    y = [p for p in L if p.yer == 2 and p.tas[:3] == 'ten' and len(p.P) > 60]; P = max(y, key=lambda p: alan(p.P)).P if y else np.vstack([p.P for p in L]); a, b = P.min(0), P.max(0); return (a[0]+b[0])/2, (a[1]+b[1])/2, max(1., b[1]-a[1])
+class Kisiler:
+    """geçişte insanlar: aynı kişi aynı duruştaysa taş taşa yürür; değilse levha döner, arkasından öteki çıkar; kol geldiği yere çekilir"""
+    def __init__(s, LA, LB, tohum):
+        from scipy.optimize import linear_sum_assignment as lsa
+        s.A0, s.B0 = LA, LB; s.LA = [p for p in LA if not _kisi(p)]; s.LB = [p for p in LB if not _kisi(p)]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
+        for q, L in enumerate((LA, LB)):
+            gor = {}
+            for i, p in enumerate(L):
+                if not _kisi(p): continue
+                g = p.ad.split(':')[0]; w = gor.setdefault(g, [0, set()])
+                if p.ad in w[1]: w[0] += 1; w[1] = set()                                       # aynı kişiden bir tane daha
+                w[1].add(p.ad); G[q].setdefault(g+f'|{w[0]}', []).append((i, p))
+        z = [{g: max(i for i, _ in v)/n[q] for g, v in G[q].items()} for q in (0, 1)]; G = [{g: [p for _, p in v] for g, v in d.items()} for d in G]; r = np.random.default_rng(tohum); s.es = []; s.it = []
+        ort = [g for g in G[0] if g in G[1] and g[:2] != 'M|']                                            # aynı kişi, aynı duruş
+        for g in ort:
+            a = {p.ad: p for p in G[0][g]}; b = {p.ad: p for p in G[1][g]}; s.es.append((z[0][g], z[1][g], [(a.get(q.ad), q, *((_esn(a[q.ad].P), _esn(q.P)) if q.ad in a else (None, None))) for q in G[1][g]], [p for p in G[0][g] if p.ad not in b], _tut(G[0][g]), _tut(G[1][g])))
+        ka = [g for g in G[0] if g not in ort]; kb = [g for g in G[1] if g not in ort]; cif = []
+        for tur in ('K|', 'M|'):
+            x = [g for g in ka if g[:2] == tur]; y = [g for g in kb if g[:2] == tur]
+            if x and y:
+                TA, TB = [_tut(G[0][g]) for g in x], [_tut(G[1][g]) for g in y]; C = np.array([[math.hypot(a[0]-b[0], a[1]-b[1])-(5000 if tur == 'K|' and p.split('|')[1] == q.split('|')[1] else 0) for q, b in zip(y, TB)] for p, a in zip(x, TA)]); i, j = lsa(C); cif += [(x[k], y[l]) for k, l in zip(i, j) if C[k, l] < 900]
+        es_a, es_b = {a for a, _ in cif}, {b for _, b in cif}; cif += [(a, None) for a in ka if a not in es_a]+[(None, b) for b in kb if b not in es_b]
+        for a, b in cif: s.it.append((z[0].get(a, 0), z[1].get(b, 0), G[0].get(a), G[1].get(b), _tut(G[0][a]) if a else None, _tut(G[1][b]) if b else None, .30*r.random() if (a or b)[:2] == 'M|' else .12, (a or b)[:2] == 'E|'))
+    def __call__(s, u):
+        O = []
+        for za, zb, L, art, ta, tb in s.es:
+            v = ss(ara(u, .10, .90)); z = za*(1-v)+zb*v
+            for i, (p, q, P, Q) in enumerate(L):
+                if p is None:
+                    k = ta[2]/tb[2]*(1-v)+v; O.append((z+i*1e-6, q.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-tb[0], -tb[1])).kop(a=q.a*ara(v, .5, .9)))); continue
+                R = P*(1-v)+Q*v; w = p if v < .5 else q; O.append((z+i*1e-6, w.kop(P=R, D=tasi(*(R.mean(0)-w.P.mean(0)))@w.D, a=p.a*(1-v)+q.a*v, ton=p.ton*(1-v)+q.ton*v, dikis=p.dikis*(1-v)+q.dikis*v, delik=None)))
+            for i, p in enumerate(art):
+                if v < .5: k = 1-v+v*tb[2]/ta[2]; O.append((z+i*1e-6, p.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-ta[0], -ta[1])).kop(a=p.a*(1-ara(v, .1, .5)))))
+        for za, zb, LA, LB, ta, tb, g, kol_ in s.it:
+            if kol_:
+                L, v, z = (LA, ss(ara(u, 0, .45)), za) if LA else (LB, 1-ss(ara(u, .45, 1)), zb)
+                if v < 1: d = _cekil(L)*v; O += [(z+i*1e-6, p.t(tasi(*d))) for i, p in enumerate(L)]
+                continue
+            v = ara(u, g, g+.62) if LA and LB else ara(u, g*.5, g*.5+.62) if LA else ara(u, g+.1, g+.72); e = ss(v); f = math.cos(math.pi*e); L = LA if f > 0 else LB; t_ = ta if f > 0 else tb; z = za if f > 0 else zb
+            if not L or abs(f) < .015: continue
+            a, b = ta or tb, tb or ta; c = [a[j]*(1-e)+b[j]*e for j in range(3)]; M = tasi(c[0], c[1])@olc(abs(f)*c[2]/t_[2], c[2]/t_[2])@tasi(-t_[0], -t_[1]); O += [(z+i*1e-6, p.t(M)) for i, p in enumerate(L)]
+        return O
+def _esn(P, n=72):
+    P = np.vstack([P, P[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; s = np.arange(n)/n*d[-1]; return np.stack([np.interp(s, d, P[:, i]) for i in (0, 1)], -1)
+def _cekil(L):
+    """kolun geldiği yöne, kare dışına yol"""
+    p = [q for q in L if q.tas[:3] == 'ten']; k = max(L, key=lambda q: alan(q.P)); e = np.vstack([q.P for q in p]).mean(0) if p else k.P[0]; d = k.P.mean(0)-e; return d/(np.hypot(*d)+1e-6)*1500
 class Donus:
     """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
     def __init__(s, LA, LB, dag=.45, yay=60., tohum=3, yeni=(.12, .6)):
-        s.yeni = yeni
+        s.yeni = yeni; s.K = Kisiler(LA, LB, tohum); LA, LB = s.K.LA, s.K.LB
         s.A, s.B = LA, LB; s.mer = [{a: np.vstack([p.P for p in L if p.ad == a]).mean(0) for a in {p.ad for p in L if p.ad and p.ad[0] == '#'}} for L in (LA, LB)]; g_ = lambda p: (p.kes is None and p.ad != 'yeni' and not (p.ad and p.ad[0] == '#')) or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
         r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = [i for i in range(len(LA)) if i not in set(s.e.values())]; s.o = {}; s.grup = set()
         G = {}; [G.setdefault(p.ad.split(':')[0], []).append(j) for j, p in enumerate(LB) if p.ad and ':' in p.ad and j in s.e and LA[s.e[j]].ad == p.ad]
@@ -131,9 +188,9 @@ class Donus:
         for j, i in s.e.items():
             P, Q = esnek(LA[i].P), esnek(LB[j].P); f = lambda X: (X-X.mean(0))/(np.ptp(X, axis=0)+1e-6); a, b = f(P), f(Q); k = 0 if j in s.grup else min(range(0, 72, 2), key=lambda k: ((a-np.roll(b, -k, 0))**2).sum()); s.o[j] = (P, np.roll(Q, -k, 0))
     def __call__(s, u):
-        if u <= 0: return s.A
-        if u >= 1: return s.B
-        O = []; nA, nB = len(s.A), len(s.B); kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
+        if u <= 0: return s.K.A0
+        if u >= 1: return s.K.B0
+        O = s.K(u); nA, nB = len(s.A), len(s.B); kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
         for i in s.k:
             p = s.A[i]; g = .04 if yas(p) else s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
             if v >= .99: continue
