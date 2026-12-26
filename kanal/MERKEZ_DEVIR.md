@@ -19,6 +19,8 @@
 - **Neon dinletmesi yok:** kullanıcı bitmiş filmleri kendisi dinledi (26 Aralık). Yeni film için karar ayrıca verilir.
 
 ## Son üç filmde işe yarayan sıra
+**Tamamı: `kanal/FILM_YONTEMI.md`.** Kullanıcı 26 Aralık'ta söyledi: "Hani burada ne yaptıysak aynı şekilde istiyorum çünkü son işlerini gerçekten beğendim." Yeni filme başlarken okunur; aşağısı kısa özeti.
+
 1. İzleyicinin başına ne geleceği yazılır, üslup ondan çıkar. Önce `truva/`, `sahmeran/` ve `kavalci/` klasörlerindeki `geriye_bakis.md` okunur.
 2. Senaryo cümle cümle, her cümlenin yanına kameranın yapamayacağı bir resim olayı yazılır. Kaynak denetimi seslendirmeden önce biter, metin kilitlenir (Şahmeran ve Kavalcı'da ikinci ses turu gerekmedi).
 3. Kredi: karakter × çekim ve tavan söylenir, açık onay alınır. Kalan kredi okunamıyor (hesap izni yok), bu da söylenir. Son iki film 2.776 ve 2.992 kredi tuttu.

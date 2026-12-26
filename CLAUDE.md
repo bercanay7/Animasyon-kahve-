@@ -36,4 +36,4 @@ Bedel ve dram yumuşatılmaz (kullanıcının kararı); sınırı ve hukukun tam
 - Kullanıcıya neyin hâlâ zayıf olduğu ve neyin denetlenemediği söylenir.
 
 ## Yerler
-Durum `kanal/DURUM.md` · takvim `kanal/TAKVIM.md` · iş akışı `kanal/IS_AKISI.md` · senaryo ve görüntü `kanal/TAVSIYELER.md` · kapak `kanal/KAPAK_SISTEMI.md` · ölçüt çizgisi `kanal/OLCUT_CIZGISI.md` · teknik tuzaklar `kanal/TEKNIK.md` · model seçimi `kanal/MODEL_SECIMI.md` · araç seçimi `araclar/ADAYLAR.md` · GPT işleri `kanal/GPT_DEVIR.md`
+Durum `kanal/DURUM.md` · film yöntemi `kanal/FILM_YONTEMI.md` · takvim `kanal/TAKVIM.md` · iş akışı `kanal/IS_AKISI.md` · senaryo ve görüntü `kanal/TAVSIYELER.md` · kapak `kanal/KAPAK_SISTEMI.md` · ölçüt çizgisi `kanal/OLCUT_CIZGISI.md` · teknik tuzaklar `kanal/TEKNIK.md` · model seçimi `kanal/MODEL_SECIMI.md` · araç seçimi `araclar/ADAYLAR.md` · GPT işleri `kanal/GPT_DEVIR.md`
