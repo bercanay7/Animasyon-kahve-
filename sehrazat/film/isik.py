@@ -1,7 +1,8 @@
 """Fener motoru. Tek bir gece odası, tek bir delikli fener. Bütün masallar aynı 1001 ışık beneğiyle çizilir.
 Her yüzey üç ışıkla aydınlanır: gece (hep var), fener (sıcak), gün (soluk; masalı siler).
 Boya iki kata konur: A yüzeyin kendi rengi, L o noktaya düşen (fener, gün, kendi parıltısı)."""
-import skia, numpy as np, cv2, math, os
+import skia, numpy as np, cv2, math, os, hashlib, inspect
+cv2.setNumThreads(2)
 from contextlib import contextmanager
 W, H = 1920, 1080; f32 = np.float32; OLC = float(os.environ.get('OLC', 1)); PW, PH = round(W*OLC), round(H*OLC)
 N_ISIK = 1001
@@ -53,8 +54,14 @@ def _cini(A, x, y, n, renk):
     C = renk('1c3a57')*(1-ton[..., None])+renk('2b5a72')*ton[..., None]; C = C*np.exp(n*1.1)[..., None]; e = np.clip((d-.035)/.02, 0, 1)[..., None]; C = C*e+renk('8a6a34')*(1-e); m = np.clip(1-(np.hypot(gx, gy)-.085)/.03, 0, 1)[..., None]; C = C*(1-m)+renk('b98a3f')*m
     A[b] = C[b]; bb = np.clip(1-(np.abs(y-58)-1.7)/.5, 0, 1)[..., None]; A = A*(1-bb)+renk('a87c38')*np.exp(n)[..., None]*bb; return A.astype(f32)
 def doku():
-    """duvar, tavan, zemin: (A renk, F fener ışığı, G gün ışığı); her biri doğrusal ışıkta"""
     if _D: return _D
+    y = os.environ.get('SEH', '/tmp/claude-0/s/591165240433/scratchpad/seh')+'/veri/doku_'+hashlib.md5(inspect.getsource(_doku).encode()+inspect.getsource(_cini).encode()).hexdigest()[:8]+'.npz'
+    if os.path.exists(y):
+        z = np.load(y); [_D.setdefault(k[:-2], [None]*3).__setitem__(int(k[-1]), z[k].astype(f32)) for k in z.files]
+    else: _doku(); np.savez(y+f'.{os.getpid()}.npz', **{f'{k}_{i}': v.astype(np.float16) for k, q in _D.items() for i, v in enumerate(q)}); os.replace(y+f'.{os.getpid()}.npz', y)
+    return _D
+def _doku():
+    """duvar, tavan, zemin: (A renk, F fener ışığı, G gün ışığı); her biri doğrusal ışıkta"""
     def renk(h): return np.array([LIN[int(h[i:i+2], 16)] for i in (0, 2, 4)], f32)
     def fen(P, n):
         d = FENER-P; r2 = (d**2).sum(-1); c = np.maximum(0., (d*n).sum(-1))/np.sqrt(r2); return (c/r2*9e4).astype(f32)
@@ -62,7 +69,10 @@ def doku():
     w, h = int((X1-X0)*DK), int(Y1*DK); n = _gur(h, w, 60, 1)*.10+_gur(h, w, 9, 2)*.055+_gur(h, w, 1.4, 3)*.045; m = _gur(h, w, 22, 4); cat = np.abs(m) < .025
     A = renk('a3978a')*np.exp(n)[..., None]; A[cat] *= .86; Y, X = np.mgrid[0:h, 0:w]; y = Y1-Y/DK; x = X0+X/DK
     A = _cini(A, x, y, n, renk)
-    P = np.stack([x, y, np.full_like(x, Z1)], -1); F = fen(P, np.array([0, 0, -1.])); G = np.exp(-((x-330)/330)**2-((y-150)/260)**2).astype(f32); _D['arka'] = (A.astype(f32), F, G)
+    P = np.stack([x, y, np.full_like(x, Z1)], -1); F = fen(P, np.array([0, 0, -1.])); _D['arka'] = None
+    def leke(x, y, cx=60., cy=196., w=104., h=128.):
+        xx = x-cx+(y-cy)*.34; yy = y-cy; en = w*np.where(yy > 40, np.sqrt(np.clip(1-((yy-40)/(h-40))**2, 0, 1))**.8, 1.); d = np.minimum(en-np.abs(xx), np.minimum(yy+h, h-yy)); ic = np.clip(d/7, 0, 1); a, b = xx/27., yy/27.; px, py = 1., math.sqrt(3); ax, ay = np.mod(a, px)-px/2, np.mod(b, py)-py/2; bx, by = np.mod(a-px/2, px)-px/2, np.mod(b-py/2, py)-py/2; k = (ax**2+ay**2) < (bx**2+by**2); gx, gy = np.where(k, ax, bx), np.where(k, ay, by); e = .5-np.maximum(np.abs(gx), np.abs(gx)*.5+np.abs(gy)*math.sqrt(3)/2); return ic*np.clip((e-.055)/.05, 0, 1)
+    G = (cv2.GaussianBlur((leke(x, y)*1.35).astype(f32), (0, 0), 3.5*DK/3)+.18*np.exp(-((x-60)/300)**2-((y-190)/220)**2)).astype(f32); _D['arka'] = (A.astype(f32), F, G)
     # yan duvarlar (sol: kapı; sağ: pencere). eksen: z
     w = int((Z1-Z0)*DK)
     for ad, xx, nn, th in (('sol', X0, np.array([1., 0, 0]), 11), ('sag', X1, np.array([-1., 0, 0]), 21)):
@@ -95,6 +105,12 @@ def oda(k):
     if len(_K) > 5: _K.pop(next(iter(_K)))
     _K[k.k] = (A, F, G, P); return _K[k.k]
 # ---------------------------------------------------------------- figür katı
+def sis_yol(q, w=3.):
+    """yolu w/2 kadar şişirir"""
+    p = skia.Paint(Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=w, StrokeJoin=skia.Paint.kRound_Join); d = skia.Path()
+    try: skia.PathUtils.FillPathWithPaint(q, p, d)
+    except AttributeError: p.getFillPath(q, d)
+    return d
 class Tuval:
     def __init__(s): s.sa, s.sl = skia.Surface(PW, PH), skia.Surface(PW, PH); s.A, s.L = s.sa.getCanvas(), s.sl.getCanvas(); s.T = (s.A, s.L); [(c.clear(0), c.scale(OLC, OLC)) for c in s.T]
     @contextmanager
@@ -104,6 +120,7 @@ class Tuval:
         for c in s.T: c.restore()
     @contextmanager
     def icinde(s, q):
+        q = sis_yol(q)
         for c in s.T: c.save(); c.clipPath(q, doAntiAlias=True)
         yield
         for c in s.T: c.restore()
@@ -140,9 +157,8 @@ class Tuval:
                 a, n, g = np.array(a), np.array(n), np.array(g)[:, None]; s.dol(cok(np.vstack([a+n*g, (a-n*g)[::-1]])), r, fen, gun, al=al)
             if not m.nextContour(): break
     def al(s):
-        a = s.sa.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType); l = s.sl.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType); return a, l
+        a, l = (q.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType, alphaType=skia.AlphaType.kPremul_AlphaType) for q in (s.sa, s.sl)); return a, l   # ön çarpılmış
 # ---------------------------------------------------------------- ışık benekleri
-TV = 1.75
 def duvar(P):
     """masal düzlemi (u: ortadan cm, v: yerden cm; duvar bitince tavana kıvrılır) -> 3B, yüzey normali"""
     P = np.asarray(P, float); u, v = P[..., 0], P[..., 1]; t = v > Y1; Q = np.stack([u, np.where(t, Y1, v), np.where(t, Z1-(v-Y1)*TV, Z1)], -1); return Q, t
@@ -212,24 +228,34 @@ def _el_payi():
     g = lambda s, th: (lambda n: n/n.std())(cv2.GaussianBlur(np.random.default_rng(th).standard_normal((PH, PW)).astype(f32), (0, 0), max(.5, s*OLC))); yy, xx = np.mgrid[0:PH, 0:PW].astype(f32); dx = (g(16, 61)*1.0+g(4., 62)*.42)*OLC; dy = (g(16, 63)*1.0+g(4., 64)*.42)*OLC
     n = np.random.default_rng(65).standard_normal((PH, PW)).astype(f32); n = cv2.GaussianBlur(n, (0, 0), sigmaX=max(.6, 11*OLC), sigmaY=max(.5, 1.5*OLC)); M = cv2.getRotationMatrix2D((PW/2, PH/2), 24, 1.5); n = cv2.warpAffine(n, M, (PW, PH), borderMode=cv2.BORDER_REFLECT); n /= n.std(); return xx+dx, yy+dy, np.clip(1+.055*n+.05*g(40, 66), .6, 1.4)
 KAYX, KAYY, FIRCA = _el_payi()
-GECE = np.array([.010, .021, .066], f32); FEN = np.array([1., .53, .19], f32); GUN = np.array([.80, .86, 1.0], f32)
+GECE = np.array([.012, .023, .066], f32); FEN = np.array([1., .53, .19], f32); FENF = np.array([1., .62, .33], f32); GUN = np.array([.62, .74, 1.0], f32); GUNP = np.array([1., .66, .52], f32)
 _g = np.random.default_rng(5); _GR = [cv2.GaussianBlur(_g.standard_normal((PH, PW)).astype(f32), (0, 0), .7)*1.6 for _ in range(4)]
 _yy, _xx = np.mgrid[0:PH, 0:PW].astype(f32); VIN = 1-.42*np.clip((((_xx/PW-.5)/.62)**2+((_yy/PH-.5)/.62)**2), 0, 1.6)**1.3
-def birles(k, tuval, benekler=None, dolgu=None, fener=1., gun=0., gece=1., t=0., gunrenk=None, resim_g=5.2):
-    """odayı, figürleri ve benekleri tek ışıkta birleştirir -> bgr u8. benekler/dolgu: (h,w,3) ışık"""
-    A, F, G, _ = oda(k); a, l = tuval.al(); a, l = (cv2.remap(q, KAYX, KAYY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in (a, l)); gr = GUN if gunrenk is None else np.array(gunrenk, f32); fl = fener*(1+.05*math.sin(t*9.1)+.035*math.sin(t*23.7+1)+.03*math.sin(t*4.3)); F_ = np.minimum(F, 6.)
-    I = GECE*gece*1.0+(F_*fl*.20)[..., None]*FEN+(G*gun)[..., None]*gr*1.1+gun*.16*gr
-    sis = 0.
-    if benekler is not None:
-        ince = yay(benekler, 1.1); hale = yay_buyuk(benekler, 26); I = I+ince*4.2+yay(benekler, 6.)*1.3+hale*1.7; sis = hale*.05
-    if dolgu is not None: hd = yay_buyuk(dolgu, 34); I = I+dolgu*resim_g+hd*1.1; sis = sis+hd*.05
-    im = A*I; al = a[..., 3:4].astype(f32)/255
-    if al.max() > 0:
-        with np.errstate(divide='ignore', invalid='ignore'): L = np.minimum(1., np.where(al > .004, l[..., :3].astype(f32)/255/np.maximum(l[..., 3:4].astype(f32)/255, .004), 0.))
-        C = LIN[np.clip(a[..., :3].astype(f32)/np.maximum(al, .004), 0, 255).astype(np.uint8)]; L = L*FIRCA[..., None]
-        J = GECE*gece*1.15+(L[..., 0:1]**1.6)*fl*1.25*FEN+(L[..., 1:2]**1.4)*gun*gr*1.15+gun*.12*gr; 
-        if benekler is not None: J = J+hale*.5
-        im = im*(1-al)+al*C*J+al*L[..., 2:3]**2*FEN*6.
-    im = im+sis; bl = yay_buyuk(np.maximum(0., im-.55), 22)*.55; im = im+bl
-    im = im*VIN[..., None]; im = im*1.55; im = im/(1+im*.42); im = np.clip(im, 0, 1)**(1/2.2); g = _GR[int(t*30) % 4]; im = im+g[..., None]*.011
+def titre(t, fener=1.): return fener*(1+.05*math.sin(t*9.1)+.035*math.sin(t*23.7+1)+.03*math.sin(t*4.3))
+def zemin(k, benekler=None, dolgu=None, fener=1., gun=0., gece=1., t=0., gunrenk=None, resim_g=3.0, leke=1.):
+    """oda yüzeyleri -> doğrusal kare, figürlere vuran yansıma"""
+    A, F, G, _ = oda(k); gr = GUN if gunrenk is None else np.array(gunrenk, f32); fl = titre(t, fener); I = GECE*gece+(np.minimum(F, 6.)*fl*.20)[..., None]*FEN+(G*gun*leke)[..., None]*GUNP*1.15+gun*.20*gr; sis = 0.; ya = 0.
+    if benekler is not None: ince = yay(benekler, 1.1); hale = yay_buyuk(benekler, 26); I = I+ince*3.6+yay(benekler, 6.)*1.0+hale*1.3; sis = hale*.04; ya = hale*.35
+    if dolgu is not None: hd = yay_buyuk(dolgu, 34); I = I+dolgu*resim_g+hd*.62; sis = sis+hd*.03; ya = ya+hd*.30
+    return A*I+sis, ya
+def uzerine(im, tuval, fener=1., gun=0., gece=1., t=0., gunrenk=None, ya=0., ton_f=None):
+    """boyanmış figürleri doğrusal karenin üstüne koyar"""
+    a, l = tuval.al() if isinstance(tuval, Tuval) else tuval; a, l = (cv2.remap(q, KAYX, KAYY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in (a, l)); al = a[..., 3:4].astype(f32)/255
+    if al.max() <= 0: return im
+    gr = GUN if gunrenk is None else np.array(gunrenk, f32); fl = titre(t, fener); FF = FENF if ton_f is None else np.array(ton_f, f32)
+    L = np.minimum(1., l[..., :3].astype(f32)/np.maximum(l[..., 3:4].astype(f32), 1.)); C = LIN[np.clip(a[..., :3].astype(f32)/np.maximum(al, .004), 0, 255).astype(np.uint8)]; L = L*FIRCA[..., None]
+    J = GECE*gece*1.3+(L[..., 0:1]**1.6)*fl*1.15*FF+(L[..., 1:2]**1.4)*gun*(GUNP*.62+gr*.5)+gun*.13*gr+ya*(.25+L[..., 0:1])
+    return im*(1-al)+al*C*J+al*L[..., 2:3]**2*FEN*6.
+def bitir(im, t=0., ust=None, ton=1., vin=1.):
+    """son ışık: havadaki parıltı, ışıma, kenar kararması, ton eğrisi, gren -> bgr u8"""
+    if ust is not None: im = im+ust+yay_buyuk(ust, 16)*.6
+    im = im+yay_buyuk(np.maximum(0., im-.6), 22)*.40; im = im*(1-(1-VIN[..., None])*vin)*1.55*ton; m = im.max(-1, keepdims=True); im = im*(1/(1+m*.50))*.62+im/(1+im*.42)*.38; im = np.clip(im, 0, 1)**(1/2.2)+_GR[int(t*30) % 4][..., None]*.011
     return (np.clip(im, 0, 1)[..., ::-1]*255).astype(np.uint8)
+def birles(k, tuval, benekler=None, dolgu=None, fener=1., gun=0., gece=1., t=0., gunrenk=None, resim_g=3.0, ust=None, leke=1., ton=1.):
+    """odayı, figürleri ve benekleri tek ışıkta birleştirir -> bgr u8. ust: havadaki ışık (figürlerin de önünde)"""
+    im, ya = zemin(k, benekler, dolgu, fener, gun, gece, t, gunrenk, resim_g, leke); return bitir(uzerine(im, tuval, fener, gun, gece, t, gunrenk, ya), t, ust, ton)
+def ac(im): return LIN[im[..., ::-1]]                                  # bitmiş kareyi yeniden doğrusal ışığa çevirir (yaklaşık)
+def goz_kapagi(im, u):
+    """kralın göz kapakları: u 0 açık, 1 kapalı; kenarı yumuşak ve kavisli"""
+    if u <= .002: return im
+    u = min(1., u); x = (_xx/PW-.5)*2; ust = -.16+u*(.74+.16-.10*x*x); alt = 1.16-u*(.62-.05*x*x); y = _yy/PH; m = np.clip((y-ust)/.10, 0, 1)*np.clip((alt-y)/.08, 0, 1); m = m*m*(3-2*m); return (im*m[..., None]+np.array([8., 5., 9.], f32)*(1-m[..., None])).astype(np.uint8)
