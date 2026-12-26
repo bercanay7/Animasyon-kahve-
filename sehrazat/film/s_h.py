@@ -9,7 +9,7 @@ def ic_ice(p, t, u, soz=0.):
         s = kat_(0)
         if .02 < s < 60:                                                  # adam: ağzı (0,0)'da
             with p.yer(0, 0, s*3.3), p.kat(1-ss((u-1.02)/.25)):
-                p.dol(egri([(-78, -92), (-62, -34), (-34, -14), (30, -14), (58, -34), (76, -92)], True, .5), ((-60, 0), (60, 0), LACI, TURK)); bas(p, -4, 9.5, 1., 1, 'kisa', 'sarik', max(soz, 1.15*ss(u*3.2)), 0., 1., 0., dict(baslik=(TURK, AK), yakin=1))
+                p.dol(egri([(-50, -120), (-47, -52), (-34, -22), (-14, -12), (14, -12), (33, -22), (46, -52), (50, -120)], True, .5), ((-50, 0), (50, 0), *BLK['kaf'])); p.cz([(-10, -14), (-2, -46), (-4, -120)], 6, AMB, .8, .5); bas(p, -4, 9.5, 1., 1, 'kisa', 'bere', max(soz, 1.15*ss(u*3.2)), 0., 1., 0., {**BLK, 'yakin': 1})
         s = kat_(1)
         if .035 < s < 60:                                                 # kuş: gagası (0,0)'da
             with p.yer(0, 0, s*1.25), p.kat(ss((u-.12)/.25)*(1-ss((u-1.80)/.22))): kus(p, -84, -28, 1., t, 1.0*ss((u-.9)*3))
@@ -59,6 +59,8 @@ def _obje(ad, f):
     if ad not in _OB: T = Tuval(); f(T); a = tuple(q.copy() for q in T.al()); _OB[ad] = (a, tkontur(a))
     return _OB[ad]
 _KIL = lambda T, y=0., x=0.: kilic(T, y=28+y, x=x); _TEP = lambda T: tepsi(T, y=4); _MIN = lambda T: minder(T, y=14)
+AKS = sz('H03', 'akşamı')-.15
+def _soluk(T, a): x, y = T.al(); return (x.astype(f32)*a).astype(np.uint8), (y.astype(f32)*a).astype(np.uint8)
 def _yer_m(T, t): k = _kam_h(t); x, y, z = k.pr([SX, 0., 268.]); yer_minderi(T, x, y, k.f/z*.50)
 def H(t):
     """geceler: hiç kesilmez. Güneş kafesi -> masalcının yüzü -> kuş -> gemi -> ay; gündüzler geçer, ay her gece başka masal taşır; kılıç -> tepsi -> minder -> kadının yeri"""
@@ -77,16 +79,18 @@ def H(t):
         res = dusur(k, p)*a_*(1-ss((t-SAF)/.6)); leke = ss((t-SAF-.1)/.5) if t > SAF-.5 else 0.
     ck = ss((t-SAF+.15)/.95)
     if ck < 1:                                                            # kadın: her gündüz bir parça daha yakın
-        Z_ = SZ-15*(q3(0)+q3(1)+q3(2)) if t > H1+3 else SZ; x, y, s = kadin(T0, k, t, Y=SY-160*ck+9*q3(1)+7*q3(2), Z_=Z_, gul=.15+.15*q3(1)+.30*q3(2), don=.22+.12*q3(0)-.30*q3(1)+.14*q3(2), kas=.35*(1-q3(1)), isik=1.2); h = ss((t-H1+.1)/.7)*(1-ss((t-GUN[0]+.3)/.6))
+        Z_ = SZ-15*(q3(0)+q3(1)+q3(2)) if t > H1+3 else SZ; x, y, s = kadin(T0, k, t, Y=SY+9*q3(1)+7*q3(2), Z_=Z_, gul=.15+.15*q3(1)+.30*q3(2), don=.22+.12*q3(0)-.30*q3(1)+.14*q3(2), kas=.35*(1-q3(1)), isik=1.2); h = ss((t-H1+.1)/.7)*(1-ss((t-GUN[0]+.3)/.6))
         if h > .02: el(T0, x+335*s, y+kar(620, 20, h)*s, 1.2*s, rot=.40+.07*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
     if t < LT1+.4: kardes(T0, k, t, X=DX+22, Y=DY-150*ss((t-LT0-.1)/.9), Z_=DZ_+34, gul=.4, isik=1.)
     # dizdeki nesne: kılıç -> tepsi -> minder -> yerdeki minder
-    ob = None; A = [('kil', _KIL, GUN[1]-.34, GUN[1]+.30), ('tep', _TEP, GUN[2]-.34, GUN[2]+.30), ('min', _MIN, MN0, MN1)]; T1 = Tuval(); sd = 1-ss((t-H0)/3.); L = [T0]
+    ob = None; A = [('kil', _KIL, GUN[1]-.34, GUN[1]+.30), ('tep', _TEP, GUN[2]-.34, GUN[2]+.30), ('min', _MIN, MN0, MN1)]; T1 = Tuval(); sd = 1-ss((t-H0)/3.); L = [_soluk(T0, 1-ck) if ck > 0 else T0]                  # gün ışığında silinir, akşam kararınca yerine gelir
     for i, (ad, f, a, b) in enumerate(A):
         if t < a: _KIL(T1, (3.2*math.sin(t*1.35)+1.6*math.sin(t*.7))*sd, 1.5*math.sin(t*.9)*sd) if i == 0 else f(T1); ob = T1; break
         if t < b:
             n = A[i+1][:2] if i < 2 else ('yer', lambda T: _yer_m(T, MN1)); r = tmorf(*_obje(ad, f), *_obje(*n), ss((t-a)/(b-a)), .15); ob = r[:2]; ust = ekran_savrul(r[2], (t-a)/(b-a), t, 260, 60) ; break
     if ob is None: _yer_m(T1, t); ob = T1
+    gl = ss((t-AKS)/1.0)
+    if gl > 0: T3 = Tuval(); kadin(T3, k, t, gul=.45, don=.05, isik=1.25); L.append(ob); ob = _soluk(T3, gl)
     L.append(ob); vr = [ss((t-MN1-.1)/.4)*max(0., math.sin(t*7.2-j*.75))**3 for j in range(4)]; it = ss((t-MN0+.3)/.5)*(1-ss((t-MN1+.2)/.6)); eller(T2, t, 'bos', y=40-6*ss((t-H3)/1.)-70*it, x=26*it, vur=vr); L.append(T2)
     if t > H3+1: ben = bosta(k, t, ss((w-.55)/.45)*.8)
     gu = g*(1-.92*w); return kare_c(k, L, t, res, ben, .85*(.12+.88*w) if t > SAF+.3 else .85, gu, gunrenk=(kar(.62, .50, w), kar(.74, .36, w), kar(1., .62, w)) if t > SAF else None, leke=leke*(1-.6*w) if t > SAF or t < LT1 else .0, ust=ust)

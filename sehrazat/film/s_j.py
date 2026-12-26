@@ -3,11 +3,15 @@ from sahne import *; from donus import *; import s_i, s_cd
 J1, J2, J3, J4, J5 = [Z[f'J0{i}'][0] for i in range(1, 6)]; JS = AN['Json']; KEN = sz('J05', 'bir', -1) if False else sz('J05', 'kendisi')
 JS0 = J2-.40; KK = J3+1.55; KC = J3+2.95                      # halının baklavaları kalkar; karanlık pencereye varış, ayrılış
 def _kam_j(t): return kam(t, [(J1-1., dict(pitch=-3.2, f=1.22, dz=8, yaw=0)), (J1+.6, dict(pitch=-2.6, f=1.10)), (J2-1.6, dict(pitch=-2., f=1.04, dz=-8)), (J2+.2, dict(pitch=-7.5, f=1.02, dz=0)), (J2+1.4, dict(pitch=-9))])
+DUS = sz('J01', 'pişman')+.30                                         # kral pişman olur: parmaklar açılır, kılıç düşer
+def _birak(T, t):
+    w = t-DUS; y = 26+360*(1-ss((t-J1-.05)/.7))-200*ss((t-J1-.45)/1.0)
+    if w <= 0: eller(T, t, y=y+8*ss((w+.2)/.2), x=0); return
+    v = -166+90*w+2300*w*w; v < 330 and kilic(T, y=v); w < .10 and eller(T, t, y=-166-60*w, x=0, nesne=False); w >= .10 and eller(T, t, 'bos', y=kar(-185, 40, ss((w-.35)/1.1)))
 def J_gun(t):
     """telefonun içine girilir: sabah ışığı bu kez ne kadını ne masalı siler"""
-    k = _kam_j(t); g = .96*ss((t-J1+1.6)/1.5); T = Tuval(); p = Perde(); u = (t-J1+.2)/4.4; res = None; tel = 1-ss((t-J1+1.0)/1.25)
-    if u > 0: kus(p, kar(-330, 330, u), 216+16*math.sin(u*5), .78, t, .25*max(0, math.sin(t*4)), al=min(1, u*6)*(1-ss((u-.9)/.1))); [p.dol(elips(kar(-330, 330, u)-110-i*16, 212+16*math.sin(u*5-i*.12)+14*math.sin(i*2.1), 3.4-.18*i), AK, max(0., .9-i*.07)*(1-ss((u-.9)/.1))) for i in range(12) if u > i*.03]; res = dusur(k, p)
-    kadin(T, k, t, gul=.25+.45*ss((t-sz('J01', 'yaşadı')+.6)/1.), bak=(0, 0)); tel < .02 and eller(T, t, 'bos', y=kar(300, 40, ss((t-J1-.1)/.8))); im = kare_(k, T, t, res, bosta(k, t, .55*(1-.5*g)), .9, g, resim_g=5.5, ust=_baklava(t, k, None))
+    k = _kam_j(t); g = .96*ss((t-J1+1.6)/1.5); T = Tuval(); res = None; tel = 1-ss((t-J1+1.0)/1.25)
+    kadin(T, k, t, gul=.25+.45*ss((t-sz('J01', 'yaşadı')+.6)/1.), bak=(0, 0)); tel < .02 and _birak(T, t); im = kare_(k, T, t, res, bosta(k, t, .55*(1-.5*g)), .9, g, resim_g=5.5, ust=_baklava(t, k, None, T))
     return s_i.I_tel(t, tel, im) if tel > .001 else im
 _J = np.random.default_rng(3).uniform(0, 1, N_K); BAKS = dict(x=960., y=600., z=1.12); KZ = s_cd._sec[0]; KB_ = (*s_cd._pc(KZ, 3.42),)
 def _sofra_yeri():
@@ -26,15 +30,19 @@ def _sofra_yeri():
 SOF = _sofra_yeri(); _BK = [(x, z) for z in (190., 310., 430.) for x in (-180., -90., 0., 90., 180.)]; _BR = np.random.default_rng(14).uniform(0, 1, (len(SOF), 3))
 def _masa(x, y, w): return np.array([(x, y-.02*w), (x+.07*w, y-.17*w), (x+.93*w, y-.17*w), (x+w, y-.02*w)])
 def _varma(): return JS0+1.05+_BR[:, 0]*.95
-def _baklava(t, k, bk):
+def _baklava(t, k, bk, T=None):
     """halının baklavaları ışır, kalkar, damlara sofra diye iner (ekran ışığı)"""
     if t < JS0-.5 or t > JS0+2.2: return None
     s, c = _yuzey(); vr = _varma()
     for i, (x, y, w) in enumerate(SOF):
         X, Z_ = _BK[i % 15]; b = .74 if i < 15 else .42; A = k.pr([(X-45*b, 1., Z_), (X, 1., Z_+60*b), (X+45*b, 1., Z_), (X, 1., Z_-60*b)])[:, :2]; u = min(1., max(0., (t-vr[i]+1.15)/1.15)); v = ss(u); g = ss((t-JS0+.45)/.5)*(1-ss((t-vr[i])/.25)); P = A
         if bk is not None and u > 0: B_ = (_masa(x, y, w)-bk[:2])*math.exp(bk[2])+(960, 540); P = A*(1-v)+B_*v; m = P.mean(0); a = 1.6*math.sin(math.pi*v)*(_BR[i, 1]-.5); d = P-m; P = m+np.stack([d[:, 0]*math.cos(a)-d[:, 1]*math.sin(a), d[:, 0]*math.sin(a)+d[:, 1]*math.cos(a)], -1)-(0, 120*math.sin(math.pi*v))
-        c.drawPath(cok(P), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1., kar(.50, .80, v), kar(.22, .50, v), .85*g))); c.drawPath(cok(P), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color4f=skia.Color4f(1., .86, .55, g)))
-    I = _dizi(s); return I*1.3+yay_buyuk(I, 16)*.8
+        c.drawPath(cok(P), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(.62, kar(.24, .40, v), kar(.12, .20, v), .85*g))); m = P.mean(0); ic = 1-ss((v-.45)/.4); [ic > .02 and c.drawPath(cok(m+(P-m)*q), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*r_, g*ic))) for q, r_ in ((.66, (.20, .32, .62)), (.44, (.86, .22, .16)), (.17, (1., .74, .34)))]
+        if v > .4: [c.drawCircle(*map(float, (P[0]+P[1])/2*(1-q)+(P[2]+P[3])/2*q), .055*np.linalg.norm(P[3]-P[0]), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(*((1., .42, .20), (.62, .80, .30), (1., .86, .52))[(i+int(q*10)) % 3], g*ss((v-.4)/.3)))) for q in (.17, .34, .5, .66, .83)]
+        c.drawPath(cok(P), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=3, Color4f=skia.Color4f(1., .86, .55, g)))
+    I = _dizi(s)
+    if T is not None: m = T.al()[0][..., 3:4]; I = I*(1-cv2.resize(m, (I.shape[1], I.shape[0]), interpolation=cv2.INTER_AREA).reshape(I.shape[0], I.shape[1], 1)/255.)          # desen kadının ve ellerin arkasında ışır
+    return I*1.3+yay_buyuk(I, 16)*.8
 def _sofralar(t, g):
     """damlardaki sofralar: örtü, tabaklar, çevresinde oturanlar"""
     vr = _varma()
@@ -116,7 +124,7 @@ def _balikci(t):
     if CD0 <= t < CD1: u = (t-CD0)/(CD1-CD0); r = morf(*_hk('dum', lambda q: _duman(q, CD0)), *_hk('cin', lambda q: _cinK(q, CD1)), ss(u), .3, .4); a = ustune(a, r); S_ = (r[2], u)
     o = Perde()
     with o.kat(gel):
-        ip = 1-ss((t-MA1+.15)/.5); q = kar(236, KX, cek); y = kar(66, KY-18, cek); ip > .02 and [o.cz([(-190, 206-i*7), ((-190+q)/2, 190-i*12+5*math.sin(t*3+i)), (q-62+i*8, y+130-i*5)], 3., AK, .8, .8, al=ip) for i in range(3)]
+        ip = 1-ss((t-MA0-.10)/.35); q = kar(236, KX, cek); y = kar(66, KY-18, cek); ip > .02 and [o.cz([(-190, 206-i*7), ((-190+q)/2, 190-i*12+5*math.sin(t*3+i)), (q-62+i*8, y+130-i*5)], 3., AK, .8, .8, al=ip) for i in range(3)]
         dalga(o, 90, t, LACI, R('2f7f90'), 8, 2.4, -300, 420, 40, .96); o.dol(egri([(-440, 30), (-440, 118), (-300, 122), (-190, 114), (-120, 92), (-78, 62), (-60, 30)], True, .5), ((0, 122), (0, 44), R('a8703c'), R('4a2c2a')))         # kıyı
         ko = ss((t-CD0+.1)/.5); gu = ss((t-GUL+.1)/.5); hl = ss((t-MA1+.1)/.6); eg = (.13*math.sin(t*2.6)-.10)*(1-hl)
         kol = kr([(16, 118), (40, 104), (56, 96+5*math.sin(t*2.6))], [(16, 118), (34, 98), kar_p((52, 84), (26, 122), ko*(1-gu))], hl); k2 = kr([(-14, 118), (22, 100), (48, 90)], [(-16, 118), (-31, 92), (-22, 70)], hl)
@@ -131,7 +139,7 @@ def K_(t):
     if mas: a_, S_ = _balikci(t); res = un(dusur(k, a_), g); bn = savrul(k, S_[0], a_.shape[1]/800., S_[1], t, 420) if S_ else None
     s_ = ss((t-sz('K04', 'Demiş')-.2)/.9); goz = s_*ss((t-S2+1.6)/.8)*(1-ss((t-S2-2.2)/.9))
     if t < K2+.3 or s_ > 0: _sonuk(T, k, 1., 1-ss(g*1.4))
-    if g > .3: kardes(T, k, t, X=-128, Y=72, Z_=232., gul=.3, isik=1.)
+    if g > .3: kardes(T, k, t, X=-112, Y=72, Z_=236., gul=.3, isik=1.)
     x, y, s = kadin(T, k, t, Y=SY-130*ss((t-K2+.1)/1.)*(1-ss((t-sz('K04', 'Demiş')+.4)/1.1)), kas=.95*ss((t-K1-.1)/.5)*(1-ss((t-K2+.2)/.6)), gul=.25*(t < K2)+.80*s_*(1-.45*ss((t-S2-1)/1.5)), bak=(.75*goz, .12*goz), agiz=konus(t)*(1-g), kirp=kirpma(t, .6, 4.1))
     h = ss((t-K2+.3)/.8)*(1-ss((t-K2-.8)/.6))
     if h > .02: el(T, x+335*s, y+kar(640, 30, h)*s, 1.2*s, rot=.40+.06*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)

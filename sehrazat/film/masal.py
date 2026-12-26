@@ -116,7 +116,7 @@ def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', basli
         a1 = kol1 or ([(16, 120), (36, 100), (51, 92)] if degnek else [(16, 120), (31, 94), (30-f*9, 72)]); q = uzuv(a1, [23, 21, 14]); p.dol(q, ((0, 80), (36, 100), K0, K1), al); p.cz([(a1[0][0]-8, a1[0][1]), (a1[1][0]-9, a1[1][1]), (a1[2][0]-6, a1[2][1])], 1.8, KOY, al=.8); elcik(p, a1, 6.3, al, 1)
     iz(p, ((-35, 5), (-28, 50), (-26, 96), (-20, 128), (-14, 150), (0, 178)), u, v, s, ay); iz(p, ((0, 178), (16, 150), (20, 128), (24, 96), (27, 50), (35, 5)), u, v, s, ay)
 VEZ = dict(kaf=(R('4b3184'), R('8a5cb8')), ic=R('2f8a78'), baslik=(R('2f8a78'), R('e9d9a8')), sakal=R('8d8791'), tel=R('4a4350'), kus=AMB)   # kırmızı kaftan + ak sakal küçük boyda Noel Baba okunuyordu
-IHT = [dict(kaf=(LACI, TURK), ic=AMB, baslik=(AMB, AK), kus=NARC), dict(kaf=(TUR, SARI), ic=NARC, baslik=(TURK, AK), kus=LACI), dict(kaf=(R('5d2a4a'), PEM), ic=AMB, baslik=(LACI, TURK), kus=SARI)]
+IHT = [dict(kaf=(LACI, TURK), ic=AMB, baslik=(AMB, AK), kus=NARC), dict(kaf=(R('2f6a44'), R('8fbf6a')), ic=AMB, baslik=(TURK, AK), kus=NARC), dict(kaf=(R('5d2a4a'), PEM), ic=AMB, baslik=(LACI, TURK), kus=SARI)]
 BLK = dict(kaf=(R('27566a'), TURK), ic=AMB, baslik=(TUR, SARI), kus=TUR)
 def kiz(p, u, v, s=1., ay=1, t=0., yuru=0., rk=(LACI, TURK, SARI), kol1=None, kol2=None, goz=1., eg=0., orta=True, al=1.):
     """ayakta genç kız (150 boy), dörtte üç dönük"""

@@ -38,8 +38,8 @@ def eller(T, t, poz='kilic', y=0., x=0., isik=1., cik=0., bas=0., par=0., vur=No
     y = y+3.2*math.sin(t*1.35)+1.6*math.sin(t*.7); x_ = 1.5*math.sin(t*.9)
     if poz in ('kilic', 'tepsi'):
         if nesne: kilic(T, y=y, x=x_, cik=cik, isik=isik, par=par) if poz == 'kilic' else tepsi(T, y=y, isik=isik, t=t)
-        for a in (-1, 1): parmaklar(T, a, x=-x, y=y, isik=isik, t=t, ust=-17 if poz == 'kilic' else -10)
-        for a in (-1, 1): avuc_bas(T, a, x=-x, y=y, isik=isik, bas=bas, t=t, it=it if a < 0 else 0.)
+        ck_ = .8*cik; [parmaklar(T, a, x=-x+(ck_ if a > 0 else 0), y=y, isik=isik, t=t, ust=-17 if poz == 'kilic' else -10) for a in (-1, 1)]
+        for a in (-1, 1): avuc_bas(T, a, x=-x+(ck_ if a > 0 else 0), y=y, isik=isik, bas=bas, t=t, it=it if a < 0 else 0.)
     else:
         if poz == 'minder': minder(T, y=y*.5, isik=isik)
         v0 = vur or (0, 0, 0, 0)

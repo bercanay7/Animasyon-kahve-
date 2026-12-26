@@ -184,19 +184,27 @@ def el_diz(v, ta=1, x=0., y=0., rot=0., isik=1., gun=.6, t=0., vur=(0, 0, 0, 0),
         with v.icinde(bp): v.isik(uzuv([(80, 214), (0, 170), (-80, 116)], [40, 26, 14]), F(.14), .3, .7, 9); v.dol(egri([(-112, 66), (-106, 50), (-90, 50), (-82, 64), (-90, 78), (-104, 80)], True), TKT, F(.9), .8, al=.85)
         if ta > 0: v.cz([(-26, 92), (-22, 118), (-34, 146)], 14, ALT, .8, .8, F(.8), .7); v.dol(egri([(-36, 102), (-22, 96), (-14, 110), (-20, 126), (-36, 126)], True), R('1d5a60'), F(.95), .7)
         _yen(v, F, [(176, 196), (214, 120), (270, 66), (470, 0), (520, 360), (110, 360), (138, 260)], [(128, 288), (168, 204), (212, 120), (272, 62)])
+KLC = 1430.                                                            # kının ağzı: sağ el kabzada, sol el kında
+def kav(x): return 30*((x-880)/960)**2-12                              # kının eğrisi
+def balcak(v, F, s=1., al=1.):
+    """siper: iki ucu ters yöne kıvrılan kısa kollar, ortada badem (haç, hilal ve yuvarlak tabla okunmasın). Merkez (0,0)"""
+    with v.yer(0, 0, s):
+        for a in (-1, 1): v.dol(uzuv([(0, 0), (-a*1, a*26), (-a*7, a*46), (-a*21, a*58), (-a*32, a*53)], [30, 22, 17, 15, 12], 14), ALT, ((-20, -56), (24, 56), F(1.), F(.45)), .72, al=al); v.dol(elips(-a*33, a*51, 9.5), ALT, F(.85), .7, al=al)
+        q = egri([(-44, 0), (0, -25), (44, 0), (0, 25)], True, .35); v.dol(q, ALT, ((0, -26), (0, 26), F(1.), F(.5)), .75, al=al); v.cz(egri([(-28, 0), (0, -14), (28, 0), (0, 14)], True, .35), 3, R('6b4a1e'), 1, 1, F(.5), .4, True, al=al); v.dol(elips(0, 0, 6.5), R('2f8f86'), F(.9), .8, al=al)
 def kilic(v, y=0., x=0., cik=0., isik=1., par=0.):
-    """dizde yatan kınlı kılıç. cik: kından çıkan çelik (ekran birimi), par: kızıl parıltı 0..1"""
-    F = lambda f: f*isik; Y = 1006+y; K_ = 1010
-    kin = egri([(-60+x, Y-24), (400+x, Y-29), (K_+x, Y-27), (K_+x, Y+29), (400+x, Y+33), (-60+x, Y+30)], True, .1); v.dol(kin, R('4a1c1f'), ((0, Y), (1000, Y), F(.34), F(.78)), .45)
-    v.isik(uzuv([(0+x, Y-16), (500+x, Y-20), (1000+x, Y-17)], [5, 9, 8]), F(1.), .85, .7, 4); v.isik(uzuv([(0+x, Y+22), (500+x, Y+27), (1000+x, Y+23)], [12, 14, 12]), F(.08), .2, .7, 5)
-    for i in range(3): a = 470+i*190+x; v.dol(cok([(a, Y-31), (a+28, Y-31), (a+28, Y+34), (a, Y+34)]), ALT, F(.45+.14*i), .65); v.isik(cok([(a+3, Y-26), (a+25, Y-26), (a+25, Y-15), (a+3, Y-15)]), F(1.), .9, .7, 2); v.cz([(a+14, Y-20), (a+14, Y+24)], 5, R('6b4a1e'), .3, .3, F(.4), .4)
-    if cik > 1: v.dol(cok([(K_+x-2, Y-18), (K_+x+cik+6, Y-19), (K_+x+cik+6, Y+18), (K_+x-2, Y+19)]), R('93a3b4'), ((0, Y-19), (0, Y+18), F(1.), F(.5)), .62); v.cz([(K_+x, Y-12), (K_+x+cik, Y-13)], 4, R('dfe6ee'), .9, .9, F(1.), .9); v.isik(cok([(K_+x-2, Y+4), (K_+x+cik+6, Y+4), (K_+x+cik+6, Y+19), (K_+x-2, Y+19)]), F(.35), .5, .8, 2); v.cz([(K_+x, Y-2), (K_+x+cik, Y-3)], 2.5, R('6a7680'), .9, .9, F(.7), .7)
-    b = K_+cik+x
-    v.dol(uzuv([(b+20, Y+2), (b+400, Y), (b+900, Y-2)], [42, 46, 52]), R('241a20'), ((b, Y), (b+500, Y), F(.8), F(.3)), .4)
-    for i in range(27): v.cz([(b+44+i*30, Y-25), (b+58+i*30, Y+2), (b+46+i*30, Y+27)], 6, R('7a5626'), .4, .4, F(max(.12, .8-.025*i)), .5)
-    # balçak: yuvarlak tabla (haç da hilal de okunmasın)
-    v.dol(elips(b+20, Y, 21, 66), ALT, ((b, Y-60), (b+30, Y+60), F(1.), F(.45)), .72); v.cz(elips(b+20, Y, 13, 52), 4, R('6b4a1e'), 1, 1, F(.5), .4, True); [v.dol(elips(b+20+15*math.cos(a), Y+57*math.sin(a), 3.6), INCI, F(.8), .7) for a in np.arange(0, 6.2, 6.283/8)]
-    if par > 0: v.isik(egri([(-60+x, Y-32), (1900, Y-32), (1900, Y+36), (-60+x, Y+36)], True, .1), F(.9), 0, par*.7, 6, e=par*.10)
+    """dizde yatan kınlı eğri kılıç. cik: kından çıkan çelik (ekran birimi), par: kızıl parıltı 0..1"""
+    F = lambda f: f*isik; Y = 1006+y; K_ = KLC; e = lambda q, d: (q+x, Y+kav(q)+d); X_ = np.linspace(-60, K_, 9)
+    kin = egri([e(q, -25-3*math.sin((q+60)/480.)) for q in X_]+[e(q, 29+3*math.sin((q+60)/480.)) for q in X_[::-1]], True, .3); v.dol(kin, R('4a1c1f'), ((0, Y), (K_, Y), F(.34), F(.78)), .45)
+    v.isik(uzuv([e(q, -17) for q in (0, 360, 760, 1100, K_-10)], [5, 8, 9, 9, 7]), F(1.), .85, .7, 4); v.isik(uzuv([e(q, 22) for q in (0, 500, 1000, K_-10)], [12, 14, 14, 12]), F(.08), .2, .7, 5)
+    for i, a in enumerate((560, 900, 1240, K_-34)):                     # yaldız halkalar; sonuncusu kının ağzı
+        n = 34 if i < 3 else 36; f = .45+.12*i; v.dol(cok([e(a, -33), e(a+n, -33), e(a+n, 36), e(a, 36)]), ALT, F(f), .65); v.isik(cok([e(a+4, -28), e(a+n-4, -28), e(a+n-4, -16), e(a+4, -16)]), F(1.), .9, .7, 2); i < 3 and v.dol(egri([e(a+n/2, -13), e(a+n/2+9, 2), e(a+n/2, 17), e(a+n/2-9, 2)], True, .3), R('6b4a1e'), F(.5), .4)
+    c0 = kav(K_)
+    if cik > 1: Yc = Y+c0; v.dol(cok([(K_+x-2, Yc-18), (K_+x+cik+6, Yc-19), (K_+x+cik+6, Yc+18), (K_+x-2, Yc+19)]), R('93a3b4'), ((0, Yc-19), (0, Yc+18), F(1.), F(.5)), .62); v.cz([(K_+x, Yc-12), (K_+x+cik, Yc-13)], 4, R('dfe6ee'), .9, .9, F(1.), .9); v.isik(cok([(K_+x-2, Yc+4), (K_+x+cik+6, Yc+4), (K_+x+cik+6, Yc+19), (K_+x-2, Yc+19)]), F(.35), .5, .8, 2); v.cz([(K_+x, Yc-2), (K_+x+cik, Yc-3)], 2.5, R('6a7680'), .9, .9, F(.7), .7)
+    b = K_+cik+x; Yb = Y+c0
+    sap = uzuv([(b+18, Yb), (b+120, Yb-3), (b+260, Yb+1), (b+380, Yb+16), (b+470, Yb+52), (b+500, Yb+96)], [38, 40, 45, 52, 62, 58], 26); v.dol(sap, R('8a6a44'), ((b, Yb-20), (b+420, Yb+30), F(.95), F(.35)), .55)          # boynuz kabza, ucu aşağı kıvrılır
+    v.isik(uzuv([(b+40, Yb-12), (b+150, Yb-15), (b+280, Yb-13), (b+390, Yb-1)], [6, 8, 9, 9]), F(1.), .9, .6, 5); v.dol(cok([(b+46, Yb-22), (b+66, Yb-22), (b+66, Yb+20), (b+46, Yb+20)]), ALT, F(.75), .6); [v.dol(elips(b+q, Yb+d, 6.5), ALT, F(.9), .8) for q, d in ((120, -2), (190, -2))]
+    with v.yer(b+16, Yb, 1.): balcak(v, F)
+    if par > 0: v.isik(egri([(-60+x, Y-32), (1900, Y-32), (1900, Y+44), (-60+x, Y+44)], True, .1), F(.9), 0, par*.7, 6, e=par*.10)
 def tepsi(v, y=0., isik=1., t=0.):
     """iki elle tutulan bakır tepsi: hurma, nar"""
     F = lambda f: f*isik; Y = 1000+y; q = elips(960, Y, 800, 118); v.dol(elips(960, Y+16, 806, 122), R('5a2c14'), F(.4), .4); v.dol(q, R('a65a2a'), ((200, Y), (1700, Y), F(.35), F(.95)), .6); v.dol(elips(960, Y+8, 730, 94), R('7a3c1a'), ((200, Y), (1700, Y), F(.30), F(.80)), .5)

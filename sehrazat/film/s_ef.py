@@ -8,7 +8,7 @@ def _kapak(t):
         if a < t < a+d: u = max(u, m*math.sin(math.pi*(t-a)/d)**1.4)
     return u
 GLG = E5-.15; CNO = sz('E05', 'Cin'); CN0, CN1 = CNO-.28, CNO+.50; KPN = ES-1.05; CIZ0, CIZ1 = KPN+.02, ES-.30              # kın kapanır; çeliğin son çizgisi kapı aralığı olur
-CZX, CZY = 1026., 948.
+CZX, CZY = KLC+16., 950.
 def cizgi_isik(t):
     """kapanan kından kalan parlak çizgi: önce kınla balçak arasında, sonra boydan boya kapı aralığı"""
     u = ss((t-CIZ0)/(CIZ1-CIZ0-.08)); a, b = kar(CZY-24, 86, u), kar(CZY+22, 968, u); w = kar(5, 3.4, u); x = kar(CZX, 960, u); return ekran_sekil([(x-w, b), (x-w*.6, a), (x+w*.6, a), (x+w, b)], (.95, .95, 1.) if u < .5 else (1., .94, .84), 1., 1.3, 26, 1.5)

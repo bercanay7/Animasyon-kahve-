@@ -41,15 +41,15 @@ def _kam_a(t):
     return kam(t, [(0., dict(pitch=5.2, dz=-30, f=1.42, yaw=-20)), (A0+.8, dict(f=1.52, yaw=-20.5)), (ATI-1.2, dict(pitch=5.4, f=1.72, yaw=-20)), (ATI+.02, dict(f=1.74)), (BIR-.05, dict(pitch=19.6, dz=-90, f=1.20, yaw=0)), (KOC-.1, dict(f=1.27, pitch=20.)), (KOC+1.3, dict(pitch=17.5, dz=-130, f=.90, yaw=2)), (SEN-.3, dict(pitch=17.8)), (SEN+.9, dict(pitch=15.4, dz=-90, f=1.0, yaw=-4)), (SIM-.4, dict(yaw=-3)), (SIM+.7, dict(pitch=21.5, dz=-60, f=1.14, yaw=5)), (Y3-.1, dict(f=1.19)), (Y3+.75, dict(pitch=9., dz=0, f=1.25, yaw=-15)), (DIN-.15, dict(f=1.29)), (DIN+.6, dict(pitch=19, dz=-100, f=1.0, yaw=3)), (KAL-.2, dict(f=1.02)), (KAL+1.0, dict(pitch=22, dz=-120, f=.96, yaw=3)), (S1+.3, dict(pitch=22.6, dz=-105)), (S1+1.7, dict(pitch=-1., dz=0, f=1.02, yaw=-1)), (YALN+.4, dict(pitch=-3)), (YALN+1.8, dict(pitch=-9.5, f=1.06)), (KAP+.3, dict(pitch=-10, f=1.10))])
 KN_Y = 1036.; _K1 = _palaK(1.)[2]; _kt = lambda L: np.array([_K1(a, b) for a, b in L])+(KU, 0)
 _l0, _l1 = np.linspace(4, 446, 31), np.linspace(446, 4, 30); _CEL = _kt(list(zip(_l0, np.interp(_l0, [4, 120, 240, 340, 400, 446], [-7, -10, -12, -11, -3, 14])))+list(zip(_l1[1:], np.interp(_l1[1:], [4, 120, 230, 330, 396, 446], [7, 7, 8, 10, 13, 14]))))   # çelik: sırt, uç, ağız
-_KIN = np.array([(1010-1090*i/30, KN_Y-28) for i in range(31)]+[(-80+1090*i/29, KN_Y+30) for i in range(1, 30)])
-_SAP, _SAP1 = _kt([(6, -5), (-22, -6), (-46, -7), (-52, 0), (-46, 7), (-22, 6), (6, 5)]), np.array([(1030, KN_Y-21), (1450, KN_Y-23), (1900, KN_Y-25), (1960, KN_Y), (1900, KN_Y+25), (1450, KN_Y+23), (1030, KN_Y+23)])
+_KIN = np.array([(KLC-(KLC+80)*i/30, KN_Y-28+kav(KLC-(KLC+80)*i/30)) for i in range(31)]+[(-80+(KLC+80)*i/29, KN_Y+30+kav(-80+(KLC+80)*i/29)) for i in range(1, 30)])
+_SAP, _SAP1 = _kt([(6, -5), (-22, -6), (-46, -7), (-52, 0), (-46, 7), (-22, 6), (6, 5)]), np.array([(KLC+14, KN_Y-21), (KLC+230, KN_Y-24), (KLC+440, KN_Y+6), (KLC+500, KN_Y+90), (KLC+430, KN_Y+70), (KLC+230, KN_Y+24), (KLC+14, KN_Y+21)])
 def dusen(T, t):
     """masaldaki pala duvardan kopar, sabah ışığında kadının önünden süzülüp kralın dizine iner; çelik kına girer. Havada boyanmış, gerçek bir nesnedir -> havadaki ışık"""
     k0 = _kam_a(S1+.22); u = ss((t-S1-.25)/1.35); v = ss((t-INIS+.70)/.70)**1.3; al = ss((t-S1-.05)/.12); f = lambda P: k0.pr(duvar(P)[0])[:, :2]; C0, S0 = f(_CEL), f(_SAP); m = C0.mean(0); h = np.array((kar(0, 40, u)+4*math.sin(t*2.1), kar(0, 690-m[1], u)+7*math.sin(t*2.7)*u*(1-v))); r = (.05*math.sin(t*1.9)-.03)*u*(1-v); R_ = np.array([[math.cos(r), math.sin(r)], [-math.sin(r), math.cos(r)]])
     yer_ = lambda P, Q: ((P-m)@R_*(1-.10*u)+m+h)*(1-v)+Q*v; C, S = yer_(C0, _KIN), yer_(S0, _SAP1); e = .45*(1-ss((t-S1-.1)/.6)); renk_ = lambda a, b: skia.Color(*(int(kar(x, y, ss(v*1.4-.4))) for x, y in zip(a, b))); w = 60*(1-v)+30*v; kab = C[0]*.5+C[-1]*.5; T.dol(cok(S), renk_((124, 26, 24), (36, 26, 32)), .8, .6, e*.4, al=al)
     T.dol(cok(C), renk_((172, 180, 192), (74, 28, 31)), (tuple(C[8]), tuple(C[-8]), 1., kar(.62, .5, v)), (kar(1., .45, v), kar(.58, .45, v)), e, al=al); T.cz([tuple(q) for q in (C[:30:4]*.45+C[:30:-1][:30:4]*.55)], 5*(1-v)+.6, R('8a6a4a'), .8, .1, .5, .5, al=al*(1-v)); T.cz([tuple(q) for q in C[31:59:4]], 4*(1-v)+.6, R('fff6e4'), .8, .1, 1., 1., al=al*(1-v))
     a = math.atan2(*(C[3]-C[0])[::-1])
-    with T.yer(kab[0]+10*v, kab[1], 1, a): T.dol(elips(6, 0, 15+6*v, 44+22*v), ALT, .9, .75, e*.4, al=al)
+    with T.yer(kab[0]+10*v, kab[1], 1, a): balcak(T, lambda f: f, .78+.22*v, al)
     return ekran_sekil(C, (1., .93, .80), .05*al*(1-v)*(1+4*e), 1.5, 16, 1.2)
 def A(t):
     k = _kam_a(t); T = Tuval(); g = sabah(t, S1, 1.4); ben = res = ust = None
@@ -61,8 +61,8 @@ def A(t):
     if S1+.05 < t < INIS: ust = topla_isik(ust, dusen(T, t))
     if t > INIS-.75 and t >= S1+1.4:
         v = (t-INIS)/.5; ic = ss((t-OLC_+.05)/.22); y = 30+300*(1-ss((t-INIS+.75)/.75))**2+(16*math.sin(v*math.pi)*math.exp(-v*2.2) if v > 0 else 0.); eller(T, t, y=y, isik=1.15, nesne=t > INIS-.02, cik=34*ic, it=30*ic, bas=ic)
-        if t < INIS+.28: X_ = 1010-1100*ss((t-INIS)/.28); ust = topla_isik(ust, ekran_sekil([(X_-70, KN_Y-25), (X_, KN_Y-29), (X_+70, KN_Y-25), (X_, KN_Y-21)], (1., .93, .80), .9*math.sin(math.pi*min(1, max(0, (t-INIS)/.28))), 2, 18, 1.2)) if t >= INIS else ust
-        if ic > 0: r = ic*(.55+.45*math.exp(-max(0, t-OLC_-.2)*2.)); ust = ekran_sekil([(1010, KN_Y-52), (1046, KN_Y-52), (1046, KN_Y-15), (1010, KN_Y-15)], (.92, .97, 1.), .9*r, 1.5, 24, 1.6)
+        if t < INIS+.28: X_ = KLC-1500*ss((t-INIS)/.28); ust = topla_isik(ust, ekran_sekil([(X_-70, KN_Y-25), (X_, KN_Y-29), (X_+70, KN_Y-25), (X_, KN_Y-21)], (1., .93, .80), .9*math.sin(math.pi*min(1, max(0, (t-INIS)/.28))), 2, 18, 1.2)) if t >= INIS else ust
+        if ic > 0: r = ic*(.55+.45*math.exp(-max(0, t-OLC_-.2)*2.)); ust = ekran_sekil([(KLC, KN_Y-18), (KLC+36, KN_Y-19), (KLC+36, KN_Y+2), (KLC, KN_Y+2)], (.92, .97, 1.), .9*r, 1.5, 24, 1.6)
     im = kare_(k, T, t, res, ben, .5, g*.95, ton=min(1., .35+t*1.5), ust=ust); u = (t-KAP)/.42
     return im if u <= 0 else _yarik(goz_kapagi(im, .97*ss(u)), t)
 YAR = .628                                                              # kapağın kapandığı yer: son kalan ışık yarığı
