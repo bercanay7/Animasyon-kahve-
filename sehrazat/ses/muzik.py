@@ -160,7 +160,7 @@ def miks(dm=-6., ds=-6., de=-4.5, gm=7., gs=7., ge=6.):
     else: so = np.zeros(len(t[::48])); [so.__setitem__(slice(int(a*1000), int(c*1000)), 1.) for a, c in Z.values()]
     k1 = np.exp(-1/(1000*.10)); so = lfilter([1-k1], [1, -k1], so); so = lfilter([1-k1], [1, -k1], so[::-1])[::-1]; so = np.repeat(so, 48)[:N_]; so = np.pad(so, (0, N_-len(so)))
     m, s_, e = M_*db(gm)*db(dm*so)[:, None], S_*db(gs)*db(ds*so)[:, None], E_*db(ge)*db(de*so)[:, None]; vs = yankila(v, 'oda', -21.)[:N_] if sesli else np.zeros((N_, 2)); r_ = R_(11); od = np.stack([alc(yuk(r_.standard_normal(N_), 70, n=1), 520, n=1) for _ in (0, 1)], 1); od *= db(-57)/np.sqrt((od**2).mean())
-    alt = m+s_+e+od; o = vs+alt; g = 0.
+    alt = (m+s_+e+od)*db(-4.5*np.clip((t-AN['sabah2']-1.4)/1.4, 0, 1))[:, None]; o = vs+alt; g = 0.          # son söz bitince müzik bitiş ekranının altına çekilir
     for ad, x in (('ana', o), ('ana_sozsuz', alt)):
         x = x[:int(D*SR)]; x = np.tanh(x*.9)/.9; yaz(VERI+f'/_{ad}.wav', x); r = subprocess.run(['ffmpeg', '-hide_banner', '-i', VERI+f'/_{ad}.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr; j = json.loads(r[r.rindex('{'):]); g = -14-float(j['input_i']) if ad == 'ana' and sesli else g
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', VERI+f'/_{ad}.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.68:level=false:attack=3:release=60:asc=1', '-ar', '48000', '-c:a', 'pcm_s16le', VERI+f'/{ad}.wav'], check=True); print(ad, j['input_i'], j['input_tp'], round(g, 2))
