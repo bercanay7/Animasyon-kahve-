@@ -5,7 +5,7 @@ TUC = dict(kaf=(AMB, SARI), ic=MERC, baslik=(MERC, SARI), kus=NARC); YV = 84.; B
 def _yuru(t, a, b, x0, x1): u = np.clip((t-a)/(b-a), 0, 1); return kar(x0, x1, u), (1. if 0 < u < 1 else 0.)
 def tel(p, x, yb, B, t, u, i, w=13.):
     """ihtiyarın sakalı uzar: yerden yatay akar, cinin tüccara uzanan bileğine dolanır; üstünde küçük bir hayvan yürür"""
-    yy = (150, 124, 98)[i]; K = [(x-4, yb+8), (x-16, yb-8), (x-52, yy-6), (x-110, yy+7*math.sin(t*1.5+i)), (kar(x-110, B[0], .38), yy+16+9*math.sin(t*1.3+i+1)), (kar(x-110, B[0], .72), yy+26+9*math.sin(t*1.4+i+2)), (B[0]+46, B[1]-26+i*8), (B[0]+4, B[1]-10+i*7)]; m = skia.PathMeasure(egri(K), False); L = m.getLength(); P = [m.getPosTan(L*u*j/60)[0] for j in range(61)]; q = [(o.x(), o.y()) for o in P]; p.cz(q, w, AK, 1., .35); p.cz([(a, b+2.4) for a, b in q], 1.8, AMB, .8, .3, al=.9); p.cz([(a, b-2.4) for a, b in q], 1.5, AMB, .8, .3, al=.7)
+    yy = (150, 124, 98)[i]; K = [(x-4, yb+8), (x-16, yb-8), (x-52, yy-6), (x-110, yy+7*math.sin(t*1.5+i)), (kar(x-110, B[0], .38), yy+16+9*math.sin(t*1.3+i+1)), (kar(x-110, B[0], .72), yy+26+9*math.sin(t*1.4+i+2)), (B[0]+46, B[1]-26+i*8), (B[0]+4, B[1]-10+i*7)]; m = skia.PathMeasure(egri(K), False); L = m.getLength(); P = [m.getPosTan(L*u*j/60)[0] for j in range(61)]; q = [(o.x(), o.y()) for o in P]; p.cz(q, w, AK, .15, .35); p.cz([(a, b+2.4) for a, b in q], 1.8, AMB, .8, .3, al=.9); p.cz([(a, b-2.4) for a, b in q], 1.5, AMB, .8, .3, al=.7)
     j = int(30+9*math.sin(t*.3+i)-6*i); u > .5 and hayvan(p, q[j][0], q[j][1]+w*.35, 1.25, i, t, ss((u-.5)/.3), -1)
 def G(t):
     gu = max(.30*ss((t-G6)/2.5), .96*sabah(t, G9-.5, 1.3)); L = ss((t-G8)/1.4)*(1-ss((t-G9+.4)/.7))
@@ -49,8 +49,8 @@ def G(t):
     kad = max(ss((t-G5-2.4)/1.6), 1-ss((t-G2+.1)/.7)*(t < G5)); kon = ss((t-G7)/.6)
     if kad > .01:
         x, y, s = kadin(T, k, t, isik=1.25*kad if t > G5 else 1.25, Y=SY-(70*(1-kad) if t < G5 else 0), kas=.7*f(G7+.2, G8+1.5)+.15, gul=.12+.35*f(BLK_, G9)+.25*ss((t-G9)/1.), bak=(0, 0)); h = f(G1-.5, G2-.2, .7); h2 = f(BLK_-.6, G8-.1, .6)
-        if h > .02 and t < G2+1: el(T, x+335*s, y+kar(620, 0, h)*s, 1.2*s, rot=.14+.05*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
-        if h2 > .02: el(T, x+335*s, y+kar(620, 20, h2)*s, 1.2*s, rot=.22, poz='isaret', yen=SEH_R['kaf'], isik=1.3)
+        if h > .02 and t < G2+1: el(T, x+335*s, y+kar(620, 0, h)*s, 1.2*s, rot=.40+.05*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
+        if h2 > .02: el(T, x+335*s, y+kar(620, 20, h2)*s, 1.2*s, rot=.42, poz='acik', yen=SEH_R['kaf'], isik=1.3)
     if t > G9-.2: kardes(T, k, t, gul=.4, isik=1.)
     cik = 96*ss((t-G6-.3)/1.4)*(1-ss((t-BLK_-.2)/.8)); br = ss((t-G9-.1)/.8)
     if br < 1: eller(T, t, y=28-165*f(G6-.2, G7-.2, .8)+330*br, cik=cik, it=30*ss((t-G6-.2)/.8)*(1-ss((t-G7)/.8)), par=par, isik=kar(.62, 1, kad))

@@ -33,9 +33,15 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
         if sakal == 'uzun':
             p.dol(egri([(-14, -3), (-17, -20), (-10, -46), (4, -62), (15, -40), (16, -8), (9, -9), (2, -8), (-6, -8)], True), SK, al)
             for i in range(5): p.cz([(-10+i*5.4, -12), (-9+i*4.4, -32), (-3+i*2.4, -50)], 1.5, AMB, al=.9)
-        p.dol(elips(4, -9.5, 4.4, 1.2+4.2*max(agiz, k*.9)), KOY)
+        p.dol(elips(4, -9.5, 3.8, .9+2.3*max(agiz, k*.8)), R('6a1f18'))
         if sakal != 'yok': p.cz([(-6, -5), (3, -3.6), (12, -5)], 3., SK)
-        for x_ in (-3, 9): p.dol(elips(x_, 2.4, 2.9, (1.6+1.7*k)*max(.12, goz)), KOY); p.dol(elips(x_+.9, 3.2, .9*goz), AK); p.cz([(x_-4.5, 6.5+2*k), (x_, 8.6+3*k), (x_+4.5, 6.8+2.6*k)], 1.8, SK if sakal != 'uzun' else R('a0683a'))
+        if (rk or {}).get('yakin'):                                       # duvarı kaplayan yüz: göz akı, iris, kapak, kaş ayrı ayrı
+            for x_, w_ in ((-3.6, 4.4), (8.8, 3.7)):
+                g_ = egri([(x_-w_, 2.2), (x_-w_*.3, 4.6), (x_+w_*.5, 4.4), (x_+w_, 2.4), (x_+w_*.3, .6), (x_-w_*.4, .5)], True); p.dol(g_, R('f4e2bc'))
+                with p.icinde(g_): p.dol(elips(x_+.9, 2.6, 2.15, 2.3), R('6a3416')); p.dol(elips(x_+.9, 2.6, 1.05), R('1c0a08')); p.dol(elips(x_+1.6, 3.5, .5), AK)
+                p.cz([(x_-w_-.5, 2.), (x_-w_*.3, 4.9), (x_+w_*.5, 4.7), (x_+w_+.4, 2.4)], .9, R('3a1410')); p.cz([(x_-w_-.2, 7.2), (x_, 9.4), (x_+w_+.4, 7.6)], 1.7, SK)
+        else:
+          for x_ in (-3, 9): p.dol(elips(x_, 2.4, 2.9, (1.6+1.7*k)*max(.12, goz)), KOY); p.dol(elips(x_+.9, 3.2, .9*goz), AK); p.cz([(x_-4.5, 6.5+2*k), (x_, 8.6+3*k), (x_+4.5, 6.8+2.6*k)], 1.8, SK if sakal != 'uzun' else R('a0683a'))
         p.cz([(4.2, 3), (8.2, -2), (4, -2.8)], 1.5, R('8d3a1c'))
         c0, c1 = (rk or {}).get('baslik', (MERC, SARI))
         if baslik == 'kulah': p.dol(egri([(-17, 8), (-15, 20), (-3, 30), (11, 27), (18, 15), (17, 8), (0, 12)], True), ((-14, 14), (16, 22), c0, c1), al); p.cz([(-17, 9), (0, 13), (18, 9)], 5.4, AK, .7, .7); [p.cz([(x_, 15), (x_+2, 25)], 1.4) for x_ in (-10, -2, 6)]
@@ -44,7 +50,7 @@ def bas(p, x, y, s=1., ay=1, sakal='kisa', baslik='sarik', agiz=0., kork=0., goz
             q = egri([(-20, 12), (-21, 24), (-10, 31), (4, 32), (18, 27), (23, 15), (15, 7), (0, 10), (-14, 6)], True); p.dol(q, ((-16, 14), (20, 22), c1, AK), al)
             with p.icinde(q): [p.cz([(-19+a, 13), (-6+a, 22), (6+a, 30)], 1.6) for a in (0, 8, 16)]
         elif baslik == 'sarik':
-            q = egri([(-20, 9), (-20, 20), (-8, 29), (6, 29), (19, 21), (21, 11), (12, 6), (0, 9), (-13, 5)], True); p.dol(q, ((-16, 14), (20, 22), c0, c1), al)
+            q = egri([(-19, 9), (-21, 20), (-9, 30), (6, 30), (19, 23), (21, 13), (13, 10), (0, 13), (-12, 10)], True); p.dol(q, ((-16, 14), (20, 22), c0, c1), al)
             with p.icinde(q): [p.cz([(-18+a, 11), (-6+a, 19), (3+a, 27)], 1.6) for a in (0, 8, 17)]
         elif baslik == 'bere': p.dol(egri([(-16, 8), (-14, 18), (-2, 23), (12, 20), (18, 10), (0, 13)], True), ((-14, 14), (16, 18), c0, c1), al); p.cz([(-16, 9), (0, 13), (17, 10)], 3., AK, .6, .6)
 def tuccar(p, u, v, s=1., kork=0., agiz=0., t=0., ay=1, hurma=True, kol=None, kefen=False, al=1.):
@@ -59,7 +65,7 @@ def tuccar(p, u, v, s=1., kork=0., agiz=0., t=0., ay=1, hurma=True, kol=None, ke
         p.cz(X([(-26, 38), (0, 33), (26, 38)], [(-34, 37), (-8, 32), (18, 37)]), 7, NARC); p.cz(X([(-26, 38), (0, 33), (26, 38)], [(-34, 37), (-8, 32), (18, 37)]), 2., SARI)
         for q in (((-8, 74), (0, 56), (1, 38)), ((9, 73), (2, 56), (1, 38))): p.cz(X(q, [(x-17+y*.05, y) for x, y in q]), 2.)
         hx, hy = X([(0, 91)], [(-24, 90)])[0]; bas(p, hx+tir, hy, 1., 1, 'kisa', 'kulah', agiz, k, 1., .22*k, al=al)
-        A = kol or [(20, 62), (36, 46), (18, 73)]; q = X(A, [(2, 62), (26, 70), (30, 101)]); kl = uzuv(q, [18, 15, 9]); p.dol(kl, ((0, 60), (36, 70), AMB, SARI), al); p.cz([q[0], q[1], q[2]], 1.4, KOY, al=.5)
+        A = kol or [(20, 62), (36, 46), (18, 73)]; q = X(A, [(2, 62), (24, 80), (12, 112)]); kl = uzuv(q, [18, 15, 9]); p.dol(kl, ((0, 60), (36, 70), AMB, SARI), al); p.cz([q[0], q[1], q[2]], 1.4, KOY, al=.5)
         ex, ey = q[2]; p.dol(elips(ex, ey+3, 5.6, 6.), TENI, al)
         if k > .3: [p.dol(uzuv([(ex, ey+5), (ex+math.sin(a)*13, ey+5+math.cos(a)*13*k)], [4.6, 3.2]), TENI, al) for a in (-.5, -.15, .2, .55)]
         elif hurma: p.dol(elips(ex-4, ey+8, 2.6, 4.), NARC, al)
@@ -81,7 +87,7 @@ def adam(p, u, v, s=1., ay=1, t=0., yuru=0., eg=0., rk=None, sakal='kisa', basli
         a2 = kol2 or [(-16, 118), (-31, 92), (-22+f*9, 70)]; p.dol(uzuv(a2, [22, 20, 13]), K0, al); p.dol(elips(*a2[2], 6, 6), TENI, al)
         go = egri([(-20, 128), (-26, 96), (-28, 50), (-35-f*5, 5), (0, 3), (35+f*7, 5), (27, 50), (24, 96), (20, 128), (0, 134)], True, .45); p.dol(go, ((-28, 40), (30, 70), K0, K1), al)
         with p.icinde(go):
-            p.dol(egri([(0, 136), (8, 100), (7, 50), (12+f*5, 0), (30, 0), (18, 60), (17, 136)], True, .3), I0, al)
+            p.dol(egri([(9, 78), (8, 50), (4+f*5, 0), (30, 0), (21, 46), (13, 78)], True, .25), I0, al)
             for x in (-22, -12, 24): p.cz([(x*.7, 70), (x*.9, 40), (x*1.1-f*3, 6)], 2.4)
             p.cz([(8, 130), (9, 80), (13+f*5, 4)], 2.2); p.cz([(-30, 80), (0, 76), (30, 80)], 9, rk.get('kus', NARC)); p.cz([(-30, 80), (0, 76), (30, 80)], 2, SARI)
         kd = 0. if kefen in (True, False) else float(kefen)-1
@@ -115,14 +121,14 @@ def duman(K, G):
     m = skia.PathMeasure(egri(K), False); L = m.getLength(); n = 70; q = skia.Path(); g = np.interp(np.linspace(0, 1, n+1), np.linspace(0, 1, len(G)), G)
     for i in range(n+1): o = m.getPosTan(L*i/n)[0]; q.addOval(skia.Rect(o.x()-g[i]/2, o.y()-g[i]/2, o.x()+g[i]/2, o.y()+g[i]/2))
     return skia.Simplify(q) or q
-def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0., kilic=1., v=54., agiz=None, bilek=False, dalli=1.):
+def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0., kilic=1., v=54., agiz=None, bilek=False, dalli=1., kuy=70.):
     """dumandan yükselen cin; başı tavanda. boy 0..1 yükselir, kol 0..1 kılıcı kaldırır, keyif 0..1 dinler, yumuşar. kilic: kılıcın görünürlüğü"""
     b = ss(boy); nf = math.sin(t*1.5)
     with p.yer(u, v, 1.), p.kat(al*min(1., boy*3)):
         p.C.scale(.30+.70*b, .06+.94*b); p.C.translate(0, -54)
         sal = lambda y: 7*math.sin(t*1.7+y*.035)
         # ---- duman: tek kıvrılan kuyruk, yerden göğse genişler
-        K = [(70+sal(44), 48), (6+sal(60), 58), (-34+sal(84), 82), (-6+sal(112), 112), (26+sal(142), 142), (4, 180), (0, 230)]; G_ = [3, 20, 42, 62, 104, 178, 270]
+        K = [(kuy+sal(44)*kuy/70, 48-(70-kuy)*.3), (6+sal(60), 58), (-34+sal(84), 82), (-6+sal(112), 112), (26+sal(142), 142), (4, 180), (0, 230)]; G_ = [3, 20, 42, 62, 104, 178, 270]
         q = duman(K, G_); p.dol(q, ('o', (0, 230), 210, MERC, NARC)); p.dol(q, ((0, 50), (0, 170), SARI, R('00000000'[:6], 0)), .8)
         with p.icinde(q):
             for w, r_, g_ in ((-.34, SARI, 2.6), (-.12, AMB, 3.), (.12, SARI, 2.4), (.34, AMB, 3.)): p.cz([(x+w*g*(1+.12*math.sin(t*1.2+y*.05+w*9)), y) for (x, y), g in zip(K, G_)], g_, r_, .1, .1, al=.8)
@@ -139,7 +145,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
         bx, by = E_[2]; p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 15, SARI, .9, .9); p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 3.4, NARC, .9, .9)
         for i in range(4): x = bx-19+i*12; p.dol(uzuv([(x+3, by+2), (x-3+i*2, by-22), (x+6+i*2, by-42)], [14, 12, 8]), TUR); p.dol(cok([(x+2+i*2, by-40), (x+10+i*2, by-42), (x+9+i*2, by-60)]), AK)
         # ---- sağ kol: kılıç başın üstünden geçer
-        kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy = kar(214, 246, kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
+        kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy = kar(214, 246, kk)+112*math.sin(math.pi*kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
         # palanın yayı: kabzadan uca kıvrılan ince çelik
         def K_(l, w): e = 78*(l/440)**2; return (hx+l*math.cos(c)-(w+e)*math.sin(c), hy+l*math.sin(c)+(w+e)*math.cos(c))
         def kilicla():

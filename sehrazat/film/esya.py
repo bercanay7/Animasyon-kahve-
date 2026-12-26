@@ -28,12 +28,11 @@ def kus(p, u, v, s=1., t=0., gaga=0., ay=1, al=1., rk=(TURK, YES, SARI)):
     with p.yer(u, v, s, .06*k, ay), p.kat(al):
         for i, (a, b) in enumerate(((-128, 18), (-138, -8), (-124, -36))): p.dol(uzuv([(-38, -4), (-84, (b-4)*.6+6*math.sin(t*3+i)), (a, b+10*math.sin(t*3+i))], [20, 17, 5], 12), (rk[0], rk[2], MERC)[i]); p.dol(elips(a+6, b+10*math.sin(t*3+i), 6), AK)
         p.dol(uzuv([(-10, 12), (-34, 40+34*k), (-70, 58+74*k)], [40, 34, 6], 14), ((-10, 10), (-70, 60), LACI, rk[0]))
-        g = egri([(-52, -6), (-22, 24), (18, 28), (38, 44), (62, 46), (74, 30), (66, 14), (46, -4), (20, -24), (-20, -26)], True); p.dol(g, ((-50, 0), (70, 30), rk[0], rk[1])); [p.cz([(-18+i*13, -18+i*2), (-10+i*13, -8+i*3), (-1+i*13, -15+i*4)], 2.2) for i in range(4)]
+        a = 16*gaga; p.dol(cok([(60, 38), (60, 16), (90, 27)]), KOY) if gaga > .1 else None; p.dol(egri([(58, 44), (80, 39+a*.4), (106, 30+a), (84, 30+a*.25), (58, 27)], True, .25), SARI); p.dol(egri([(56, 30), (78, 27-a*.2), (99, 23-a), (76, 18-a*.55), (54, 12)], True, .25), AMB)
+        g = egri([(-52, -6), (-22, 24), (18, 28), (38, 44), (62, 46), (74, 30), (66, 14), (46, -4), (20, -24), (-20, -26)], True); p.dol(g, ((-50, 0), (70, 30), rk[0], rk[1])); [p.dol(uzuv([(2+i*17, -13+i*6), (8+i*17, -7+i*6), (15+i*17, -11+i*7)], [1.2, 2.2, .8], 10), KOY, .7) for i in range(3)]
         p.dol(uzuv([(-4, 10), (-30, 34+44*k), (-64, 40+92*k)], [44, 36, 6], 14), ((0, 10), (-64, 80), rk[1], SARI)); [p.cz([(-8-i*8, 8), (-28-i*9, 30+40*k), (-46-i*6, 38+70*k)], 2.) for i in range(3)]
-        a = 16*gaga; p.dol(cok([(72, 38), (72, 28), (104, 30+a)]), SARI); p.dol(cok([(71, 28), (66, 18), (98, 23-a)]), AMB)
-        if gaga > .1: p.dol(cok([(70, 30), (70, 26), (88, 27)]), KOY)
         p.dol(elips(58, 35, 4.6), KOY); p.dol(elips(59.5, 36.5, 1.7), AK)
-        for i in range(3): p.cz([(46, 44), (38-i*7, 58+i*3), (30-i*9, 66+i*2)], 3.4, rk[2], .8, .3); p.dol(elips(30-i*9, 66+i*2, 4), MERC)
+        for i in range(3): p.dol(uzuv([(48, 40), (39-i*7, 57+i*3), (30-i*9, 66+i*2)], [4.5, 3.4, 1.6], 12), rk[2]); p.dol(elips(30-i*9, 66+i*2, 4), MERC)
 def dalga(p, y, t, r0=LACI, r1=TURK, am=9., faz=0., x0=-420, x1=420, dib=-40, al=1.):
     X = np.arange(x0, x1+1, 14.); Y_ = y+am*np.sin(X*.024+t*1.1+faz)+am*.45*np.sin(X*.052-t*1.6+faz*2); q = skia.Path(); q.moveTo(float(X[0]), dib)
     for a, b in zip(X, Y_): q.lineTo(float(a), float(b))

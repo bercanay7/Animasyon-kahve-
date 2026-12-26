@@ -32,6 +32,15 @@ def _ev(c, e, gun):
 def _pen(c, x, y, b, r, al=1.): q = skia.Path(); q.moveTo(x-b, y+b*1.5); q.lineTo(x-b, y-b*.4); q.cubicTo(x-b, y-b*1.3, x-b*.3, y-b*1.6, x, y-b*1.9); q.cubicTo(x+b*.3, y-b*1.6, x+b, y-b*1.3, x+b, y-b*.4); q.lineTo(x+b, y+b*1.5); q.close(); c.drawPath(q, skia.Paint(AntiAlias=True, Color=skia.ColorSetA(r, int(255*al))))
 def _yuzey(): s = skia.Surface(PW, PH); c = s.getCanvas(); c.clear(0xFF000000); c.scale(OLC, OLC); return s, c
 def _dizi(s): return LIN[s.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType)[..., :3]]
+def _senlik():
+    """ışık dizilerinin yeri: üst üste binip çam ağacına benzemesin diye aralıklı"""
+    r = np.random.default_rng(31); L = []
+    for _ in range(900):
+        x, y = r.uniform(110, 1800), r.uniform(600, 905); w = kar(50, 190, (y-600)/300)
+        if all(abs(y-b) > 26+(y-600)*.11 or x > a+c+26 or a > x+w+26 for a, b, c in L): L.append((x, y, w))
+        if len(L) >= 26: break
+    return L
+_SENLIK = _senlik()
 def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960, 540, 1.), kivil=None, senlik=0., gos=0., parla=None):
     """k_: 1000 pencerenin yanması 0..1; b_: dönenlerin pencereleri; kervan: yoldaki fenerlerin yeri (0..1 dizi);
     gos: sönük kalan pencerelerin görünürlüğü 0..1; parla: her sönük pencerenin soğuk parıltısı -> doğrusal kare"""
@@ -64,8 +73,8 @@ def sehir(t, k_=None, b_=None, saray=0., vezir=1., kervan=None, gun=0., bak=(960
             if 0 < q < 1: o = m.getPosTan(q*L)[0]; g = min(1., q*12, (1-q)*9); c.drawCircle(o.x()+2*math.sin(i*3.3), o.y()-5-1.6*abs(math.sin(t*5+i)), kar(3.6, 1.7, q), skia.Paint(AntiAlias=True, Color=skia.Color(255, 196, 110, int(255*g))))
     if senlik > 0:                                                        # sokaklara gerilmiş ışık dizileri, sofralar
         r = np.random.default_rng(31)
-        for i in range(34):
-            x, y = r.uniform(120, 1800), r.uniform(600, 900); w = kar(50, 190, (y-600)/300); g = min(1., max(0., senlik*34-i)); [c.drawCircle(x+w*j/9, y+w*.16*math.sin(math.pi*j/9), kar(1.8, 3.6, (y-600)/300), skia.Paint(AntiAlias=True, Color=(skia.Color(255, 206, 120, int(255*g)), skia.Color(255, 130, 80, int(255*g)), skia.Color(150, 214, 190, int(255*g)))[(i+j) % 3])) for j in range(10)]
+        for i, (x, y, w) in enumerate(_SENLIK):
+            g = min(1., max(0., senlik*len(_SENLIK)-i)); [c.drawCircle(x+w*j/9, y+w*.16*math.sin(math.pi*j/9), kar(1.8, 3.6, (y-600)/300), skia.Paint(AntiAlias=True, Color=(skia.Color(255, 206, 120, int(255*g)), skia.Color(255, 140, 84, int(255*g)), skia.Color(255, 226, 170, int(255*g)))[(i+j) % 3])) for j in range(10)]
     if kivil is not None:
         for x, y, b, g in kivil: c.drawCircle(x, y, b, skia.Paint(AntiAlias=True, Color=skia.Color(255, 200, 120, int(255*min(1, g)))))
     I = _dizi(s); im = im+I*2.0+yay_buyuk(I, 9)*1.5+yay_buyuk(I, 46)*1.3

@@ -24,7 +24,7 @@ def E(t):
             res = un(dusur(k, p), g)
     ku = ss((t-E4+.5)/.8); in_ = ss((t-SA5-.7)/1.3); gu = .15*ss((t-E3)/1.)+.55*ss((t-sz('E07', 'asıl'))/1.)*(1-.4*ss((t-E8)/1.)); x, y, s = kadin(T, k, t, kirp=0. if E3 < t < EV+1.5 else kirpma(t), gul=gu, kas=.35*ss((t-E3-.4)/.5)*(1-ss((t-E4)/.8)))
     if ku*(1-in_) > .01:
-        if t < E5+.3: el(T, x-330*s, y+kar(640, -10, ku)*s, 1.2*s, rot=-.18+.07*math.sin(t*2.1), ayna=-1, poz='isaret' if t+FARK > s_ab.ATI-.3 else 'yassi', yen=SEH_R['kaf'], isik=1.35)
+        if t < E5+.3: el(T, x-330*s, y+kar(640, -10, ku)*s, 1.2*s, rot=-.34+.07*math.sin(t*2.1), ayna=-1, poz='acik', yen=SEH_R['kaf'], isik=1.35)
         else: el(T, x+335*s, y+(kar(600, -30, ss((t-E5-.1)/.6))+640*in_)*s, 1.25*s, rot=.10+_sal(t), poz='acik', yen=SEH_R['kaf'], isik=1.4)
     c_ = ss((t-E8-.2)/1.6)*(1-ss((t-GERI+.1)/.6)); eller(T, t, y=26-190*ss((t-E8)/.9)*(1-ss((t-ES+.8)/.8)), cik=96*c_, bas=.4*ss((t-GERI+.3)/.3)*(1-ss((t-GERI-1.)/.5)), it=34*c_)
     return goz_kapagi(kare_(k, T, t, res, ben, .9 if not mas else .75, g*.95), _kapak(t))
@@ -53,5 +53,5 @@ def F(t):
         ic = egri([(-250, 430), (-250, -170), (-232, -290), (-150, -390), (0, -450), (150, -390), (232, -290), (250, -170), (250, 430)], False, .5); ic.close(); d = skia.Path(); d.addRect(skia.Rect(-2200, -1500, 2200, 430)); q = skia.Op(d, ic, skia.PathOp.kDifference_PathOp); T.dol(q, R('6a6058'), .1, ((-250, 0), (250, 0), .20, .24) if False else .22, .1); T.dol(egri([(-2200, 428), (2200, 428), (2200, 1300), (-2200, 1300)], True, .02), R('4a2c40'), .08, .26); T.dol(egri([(-250, 430), (250, 430), (470, 900), (-470, 900)], True, .03), R('8a6a70'), .1, .75, al=.75)
         K = [(-250, 430), (-250, -170), (-232, -290), (-150, -390), (0, -450), (150, -390), (232, -290), (250, -170), (250, 430)]; T.cz(K, 34, R('1f4a66'), .95, .95, .1, .5); T.cz([(x*1.07, y*1.045+(20 if y > 0 else 0)) for x, y in K], 7, ALT, .9, .9, .1, .6); T.cz([(x*.94, y*.965) for x, y in K], 5, ALT, .9, .9, .1, .8)
         for a in (-1, 1):                                                 # açık kapı kanatları
-            q = egri([(a*262, 440), (a*262, -290), (a*520, -330), (a*520, 520)], True, .03); T.dol(q, R('5a3424'), .1, .34); T.cz([(a*276, 420), (a*276, -270), (a*505, -306), (a*505, 490)], 5, ALT, .9, .9, .1, .4); [T.dol(egri([(a*390, y0-52), (a*446, y0+2), (a*390, y0+58), (a*334, y0+2)], True, .25), R('7a4a2c'), .1, .42) for y0 in (-180, -20, 140, 300)]
+            q = egri([(a*262, 440), (a*262, 120), (a*262, -170), (a*286, -286), (a*366, -384), (a*522, -436), (a*522, 60), (a*520, 520)], True, .16); T.dol(q, R('5a3424'), .1, .34); T.cz([(a*280, 420), (a*280, -166), (a*302, -276), (a*376, -366), (a*504, -418), (a*506, -200), (a*505, 490)], 5, ALT, .9, .9, .1, .4); [T.dol(egri([(a*392, y0-46), (a*432, y0+2), (a*392, y0+50), (a*352, y0+2)], True, .02), R('7a4a2c'), .1, .42) for y0 in (-180, -20, 140, 300)]
     eller(T, t, y=20, isik=.9); im = uzerine(im, T, .3, .95, .6, t); im = im+yay_buyuk(np.maximum(0, im-.35), 40)*.30; return bitir(im, t)

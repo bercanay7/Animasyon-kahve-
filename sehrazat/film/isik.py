@@ -93,7 +93,7 @@ _K = {}
 def oda(k):
     """ışın izleme: her ekran pikselinin değdiği yüzey -> A (h,w,3), F, G"""
     if k.k in _K: return _K[k.k]
-    D = doku(); yy, xx = np.mgrid[0:PH, 0:PW].astype(f32); d = np.stack([((xx+.5)/OLC-W/2)/k.f, -((yy+.5)/OLC-H/2)/k.f, np.ones_like(xx)], -1)@k.M.T.astype(f32); C = k.C
+    D = doku(); yy, xx = np.mgrid[0:PH, 0:PW].astype(f32); d = np.stack([((xx+.5)/OLC-W/2)/k.f, -((yy+.5)/OLC-H/2)/k.f, np.ones_like(xx)], -1)@k.M.T.astype(f32); d = np.where(np.abs(d) < 1e-7, 1e-7, d).astype(f32); C = k.C   # tam sıfır yön NaN üretip bulanıklıkta kara kare bırakıyordu
     with np.errstate(divide='ignore', invalid='ignore'):
         tx = np.where(d[..., 0] > 0, (X1-C[0])/d[..., 0], (X0-C[0])/d[..., 0]); ty = np.where(d[..., 1] > 0, (Y1-C[1])/d[..., 1], (0-C[1])/d[..., 1]); tz = np.where(d[..., 2] > 0, (Z1-C[2])/d[..., 2], (Z0-C[2])/d[..., 2])
     t = np.minimum(np.minimum(tx, ty), tz); P = C.astype(f32)+d*t[..., None].astype(f32); A = np.zeros((PH, PW, 3), f32); F = np.zeros((PH, PW), f32); G = np.zeros((PH, PW), f32)

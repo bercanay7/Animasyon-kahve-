@@ -65,7 +65,7 @@ def un(im, u, t=0.):
     if u <= 0: return im
     if u >= 1: return im*0
     if _GUR is None: g = np.random.default_rng(3).standard_normal((PH, PW)).astype(f32); g = cv2.GaussianBlur(g, (0, 0), 26*OLC)/.012/OLC**-1*0+cv2.GaussianBlur(g, (0, 0), 20*OLC)*70*OLC*.55+cv2.GaussianBlur(g, (0, 0), max(.6, 2.2*OLC))*7*OLC*.45+g*.10; _GUR = np.clip(.5+g*.30, 0, 1)
-    m = np.clip((_GUR-(u*1.35-.2))/.16, 0, 1)[..., None]; M = np.float32([[1, 0, 10*u*OLC], [0, 1, 46*u*u*OLC]]); return cv2.warpAffine(im*m, M, (PW, PH))*(1-u*.35)
+    m = np.clip((_GUR-(u*1.35-.2))/.16, 0, 1)[..., None]; M = np.float32([[1, 0, 10*u*OLC], [0, 1, 46*u*u*OLC]]); return cv2.warpAffine(im*m, M, (PW, PH), borderMode=cv2.BORDER_REPLICATE)*(1-u*.35)
 def sabah(t, t0, s=1.5): return ss((t-t0)/s)
 def kare_(k, T, t, resim=None, ben=None, fener=.9, gun=0., resim_g=3.0, ust=None, ton=1., gece=1., gunrenk=None, leke=1.): return birles(k, T, ben, resim, fener*(1-.85*gun), gun, gece, t, gunrenk, resim_g, ust, leke, ton)
 def yazi_yol(s, boy, x, y, al=0.):

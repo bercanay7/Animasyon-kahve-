@@ -55,6 +55,6 @@ def B_(t):
     if a2 > 0: [_kup(p, x, 150+y, s*kar(.85, 1, a2), a2, r) for x, y, s, r in ((-130, 40, .8, (LACI, TURK)), (4, 20, 1.15, (TUR, SARI)), (140, 40, .8, (NARC, MERC)))]
     if a3 > 0: _hali(p, kar(-250, 190, ss((t-BM)/(Z['B01'][1]-BM+.6)*.9)), 235+12*math.sin(t*1.6), 1.25, a3, t)
     T = Tuval(); gec = max(a1, a2, a3); x, y, s = kadin(T, k, t, bak=(0, 0), agiz=0., gul=.35*ss((t-BL)/.6)*(1-ss((t-Z['B02'][0])/.5)), kas=.4*gec)
-    if gec > .02: el(T, x+330*s, y+kar(470, -10, ss((t-BL+.2)/.7)*(1-ss((t-Z['B02'][0]+.5)/.7)))*s, 1.2*s, rot=.10+.05*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.25)
+    if gec > .02: el(T, x+330*s, y+kar(470, -10, ss((t-BL+.2)/.7)*(1-ss((t-Z['B02'][0]+.5)/.7)))*s, 1.2*s, rot=.40+.05*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.25)
     bs = ss((t-sz('B02', 'öldürecek')-.5)/.4)*(1-ss((t-sz('B02', 'öldürecek')-2.4)/.5)); eller(T, t, y=26-60*ss((t-sz('B02', 'öldürecek'))/.9)*(1-ss((t-e-.4)/1.)), bas=bs, it=26*bs, isik=1.1)
     return kare_(k, T, t, dusur(k, p) if gec > 0 else None, bosta(k, t, 1-.75*gec), .95)

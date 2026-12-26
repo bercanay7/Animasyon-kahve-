@@ -4,7 +4,7 @@ J1, J2, J3, J4, J5 = [Z[f'J0{i}'][0] for i in range(1, 6)]; JS = AN['Json']; KEN
 def J_gun(t):
     """telefonun içine girilir: sabah ışığı bu kez ne kadını ne masalı siler"""
     k = kam(t, [(J1-1., dict(pitch=-3.2, f=1.22, dz=8, yaw=0)), (J1+.6, dict(pitch=-3, f=1.16)), (J2+.3, dict(pitch=-1.5, f=1.04, dz=-8))]); g = .96*ss((t-J1+1.6)/1.5); T = Tuval(); p = Perde(); u = (t-J1+.2)/4.2; res = None; tel = 1-ss((t-J1+1.0)/1.25)
-    if u > 0: kus(p, kar(-330, 250, u), 215+26*math.sin(u*5), 1.0, t, .25*max(0, math.sin(t*4)), al=min(1, u*6)); [p.dol(elips(kar(-330, 250, u)-120-i*17, 210+26*math.sin(u*5-i*.12)+14*math.sin(i*2.1), 3.4-.18*i), AK, max(0., .9-i*.07)) for i in range(12) if u > i*.03]; res = dusur(k, p)
+    if u > 0: kus(p, kar(-330, 250, u), 200+26*math.sin(u*5), 1.0, t, .25*max(0, math.sin(t*4)), al=min(1, u*6)); [p.dol(elips(kar(-330, 250, u)-120-i*17, 195+26*math.sin(u*5-i*.12)+14*math.sin(i*2.1), 3.4-.18*i), AK, max(0., .9-i*.07)) for i in range(12) if u > i*.03]; res = dusur(k, p)
     kadin(T, k, t, gul=.25+.45*ss((t-sz('J01', 'yaşadı')+.6)/1.), bak=(0, 0)); tel < .02 and eller(T, t, 'bos', y=kar(300, 40, ss((t-J1-.1)/.8))); im = kare_(k, T, t, res, bosta(k, t, .55*(1-.5*g)), .9, g, resim_g=5.5)
     return s_i.I_tel(t, tel, im) if tel > .001 else im
 _J = np.random.default_rng(3).uniform(0, 1, N_K); BAKS = dict(x=960., y=600., z=1.12)
@@ -43,7 +43,7 @@ def _balikci(t):
         p.dol(elips(300, 306, 17), AK, .0)
         q = kar(230, KX, ss(cek)); y = kar(78, KY-18, ss(cek)); 
         if b > 0: 
-            with p.yer(KX, KY+126, .60): cin(p, 0, t, b, 0., 1., (kar(-.9, 0, ss((t-NAS+.6)/.6)), -.7), 1., agiz=.25+.75*konus(t) if K3 < t < Z['K03'][1] else .4, kilic=0., v=0, dalli=0., bilek=.35)
+            with p.yer(KX, KY+126, .60): cin(p, 0, t, b, 0., 1., (kar(-.9, 0, ss((t-NAS+.6)/.6)), -.7), 1., agiz=.25+.75*konus(t) if K3 < t < Z['K03'][1] else .4, kilic=0., v=0, dalli=0., bilek=.35, kuy=8.)
         kup(p, q, y, 1.0, 1., 1-kk, .16*math.sin(t*5)*(1-ac_)+.05*math.sin(t*22)*(1-kk)*ss((t-MUH-.5)/.4)); 
         if 0 < t-KIR_ < 1.2: w = t-KIR_; [p.dol(egri([(KX+(i-2)*46*w-6, KY+134+(150-46*abs(i-2))*w-190*w*w), (KX+(i-2)*46*w+7, KY+140+(150-46*abs(i-2))*w-190*w*w), (KX+(i-2)*46*w, KY+126+(150-46*abs(i-2))*w-190*w*w)], True, .2), MERC, 1-w/1.2) for i in range(5)]
         if ac_ < 1:                                                       # ağ: küpü sarar, sonra çözülür
@@ -61,18 +61,18 @@ def K_(t):
     T = Tuval(); res = None; mas = K2-.5 < t < S2+1.7
     if mas: res = un(dusur(k, _balikci(t)), g)
     s_ = ss((t-sz('K04', 'Demiş')-.2)/.9); goz = s_*ss((t-S2+1.6)/.8)*(1-ss((t-S2-2.2)/.9))
-    if g > .2: _sonuk(T, k, ss((g-.2)/.8))
+    if t < K2+.3 or s_ > 0: _sonuk(T, k, ss((t-JS)/1.2) if t < K2+.3 else 1., 1-ss(g*1.4))
     if g > .3: kardes(T, k, t, X=-128, Y=72, Z_=232., gul=.3, isik=1.)
     x, y, s = kadin(T, k, t, Y=SY-130*ss((t-K2+.1)/1.)*(1-ss((t-sz('K04', 'Demiş')+.4)/1.1)), kas=.95*ss((t-K1-.1)/.5)*(1-ss((t-K2+.2)/.6)), gul=.25*(t < K2)+.80*s_*(1-.45*ss((t-S2-1)/1.5)), bak=(.75*goz, .12*goz), agiz=konus(t)*(1-g), kirp=kirpma(t, .6, 4.1))
     h = ss((t-K2+.3)/.8)*(1-ss((t-K2-.8)/.6))
-    if h > .02: el(T, x+335*s, y+kar(640, 30, h)*s, 1.2*s, rot=.16+.06*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
+    if h > .02: el(T, x+335*s, y+kar(640, 30, h)*s, 1.2*s, rot=.40+.06*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
     eller(T, t, 'bos' if t < K2 or t > K2 else 'kilic', y=40)
     im = kare_(k, T, t, res, bosta(k, t, (1-g)*(1 if not mas else .0)+.35*(1-g)*s_), .85, .96*g); u = 1-ss((t-JS)/.8)
     return im if u <= 0 else np.clip(im+u*np.array([70, 120, 170], f32), 0, 255).astype(np.uint8)
-def _sonuk(T, k, a):
-    """sabah: sönük fener yerde, delikleri kara"""
+def _sonuk(T, k, a, yan=0.):
+    """fener yerde: gece delikleri yanar (yan 1), sabah hepsi kara (yan 0)"""
     x, y, z = k.pr([96., 0., 330.]); s = k.f/z*86/640
     with T.yer(x-FX*s, y-(FY+318)*s, s):
-        T.dol(elips(FX+10, FY+322, 190, 26), R('150a1c'), .02, .1, al=.7*a); T.dol(elips(FX, FY, 10), ALT, al=0); fener_govde(T, a, .9)
-        for px, py, c, d in FP: T.dol(elips(px, py, (.7+3.1*c)*d*1.15), R('160e0a'), .05, .1, al=.9*a)
-        T.dol(elips(SON_DELIK[0], SON_DELIK[1]+22, 8.5), R('120a0c'), .05, .1, al=a)
+        T.dol(elips(FX+10, FY+322, 190, 26), R('150a1c'), .02, .1, al=.7*a); T.dol(elips(FX, FY, 10), ALT, al=0); fener_govde(T, a, .9-.35*yan); D_ = tuple(kar(p_, q_, yan) for p_, q_ in ((22, 255), (14, 224), (10, 150))); D_ = R('%02x%02x%02x' % tuple(int(q_) for q_ in D_))
+        for px, py, c, d in FP: T.dol(elips(px, py, (.7+3.1*c)*d*1.15), D_, .05, .1, .85*yan, .9*a)
+        T.dol(elips(SON_DELIK[0], SON_DELIK[1]+22, 8.5), D_, .05, .1, .95*yan, a)

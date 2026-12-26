@@ -11,7 +11,7 @@ def ic_ice(p, t, u):
         s = kat_(0)
         if .02 < s < 60:                                                  # adam: ağzı (0,0)'da
             with p.yer(0, 0, s*3.3), p.kat(1-ss((u-1.02)/.25)):
-                p.dol(egri([(-78, -92), (-62, -34), (-34, -14), (30, -14), (58, -34), (76, -92)], True, .5), ((-60, 0), (60, 0), LACI, TURK)); bas(p, -4, 9.5, 1., 1, 'kisa', 'sarik', 1.15*ss(u*3.2), 0., 1., 0., dict(baslik=(TURK, AK)))
+                p.dol(egri([(-78, -92), (-62, -34), (-34, -14), (30, -14), (58, -34), (76, -92)], True, .5), ((-60, 0), (60, 0), LACI, TURK)); bas(p, -4, 9.5, 1., 1, 'kisa', 'sarik', 1.15*ss(u*3.2), 0., 1., 0., dict(baslik=(TURK, AK), yakin=1))
         s = kat_(1)
         if .035 < s < 60:                                                 # kuş: gagası (0,0)'da
             with p.yer(0, 0, s*1.25), p.kat(ss((u-.12)/.25)*(1-ss((u-2.02)/.25))): kus(p, -84, -28, 1., t, 1.0*ss((u-.9)*3))
@@ -31,7 +31,7 @@ def H(t):
     kp = goz_kirp(t, KB, .30); T = Tuval(); p = Perde()
     if n <= 1:
         u = np.clip((t-H1-.3)/(H2-H1-1.6), 0, 1)*2.03; k = kam(t, [(KB[0]-.5, dict(pitch=6, f=.98, dz=-40)), (H1+1.0, dict(pitch=9., f=1.02)), (H2, dict(pitch=9.5, f=1.1))]); ic_ice(p, t, u); a = ss((t-KB[0]-.1)/.5)
-        x, y, s = kadin(T, k, t, Y=SY-8, isik=1.2); el(T, x+335*s, y+20*s, 1.2*s, rot=.15+.07*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3); eller(T, t, y=30); im = kare_(k, T, t, dusur(k, p)*a, None, .8)
+        x, y, s = kadin(T, k, t, Y=SY-8, isik=1.2); el(T, x+335*s, y+20*s, 1.2*s, rot=.40+.07*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3); eller(T, t, y=30); im = kare_(k, T, t, dusur(k, p)*a, None, .8)
     elif n <= 4:
         i = n-2; k = kam(t, [(KB[1], dict(pitch=(-1., -2.6, -5.)[i], f=(1.0, 1.2, 1.62)[i], dz=(-10, 6, 22)[i], yaw=(-3, 2, 0)[i])), (KB[4], dict(f=(1.1, 1.3, 1.76)[i]))]); _gece(p, i, t); kadin(T, k, t, gul=(.15, .3, .55)[i], don=(.35, .1, .2)[i], kas=(.4, 0, .1)[i]); i < 2 and kardes(T, k, t, gul=.3, X=DX+i*8); eller(T, t, ('kilic', 'tepsi', 'minder')[i], y=(24, 6, 30)[i]); im = kare_(k, T, t, dusur(k, p), bosta(k, t, .35), .85)
     else:                                                                 # gündüz: boş minder, parmaklar dizde; ışık çekilir
