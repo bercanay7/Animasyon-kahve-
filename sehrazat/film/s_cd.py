@@ -25,7 +25,11 @@ def kivilcim(t, z):
 def _goc(t):
     """kaçan ailelerin ışığı: pencereden çıkar, yolun başına süzülür"""
     u = (t-GIT)/UC; return [(kar(x, YOLU[0][0], e), kar(y, YOLU[0][1]-5, e)-34*math.sin(math.pi*e), kar(3.2, 3.4, e), min(1, w*8)*.95) for (x, y, b), w in zip(PB, u) if 0 < w < 1 for e in (ss(w),)]
-def _kam_d(t): return kam(t, [(D1-1., dict(pitch=9.5, dz=-40, f=1.02, yaw=0)), (D1+4.5, dict(yaw=2, f=1.06)), (D2-.2, dict(yaw=1, f=1.06)), (D2+1.6, dict(yaw=-5, f=1.06)), (D3, dict(yaw=-4, f=1.12)), (D4-.3, dict(yaw=1, f=1.18)), (KIZ-.2, dict(yaw=4, f=1.16)), (KIZ+.6, dict(yaw=5, pitch=12.5, f=1.0)), (KOR+.5, dict(yaw=7, pitch=11, f=1.06)), (YAO-.1, dict(yaw=9, f=1.14)), (YAO+1.4, dict(yaw=11, pitch=11.5, f=1.6)), (D5-.4, dict(f=1.7)), (D5+.9, dict(yaw=6, pitch=11.5, f=1.0)), (ACI+.5, dict(f=1.06)), (PLN, dict(pitch=12, yaw=11, f=1.7)), (D6-.3, dict(f=1.85)), (D6+.7, dict(pitch=11.2, f=1.14, yaw=0)), (DS-1.3, dict(f=1.24)), (DS+.3, dict(f=1.8))], .8)
+BUL, OLR, BGN, EVE, DON = sz('D01', 'bulmak'), sz('D01', 'öldürtmek'), sz('D01', 'bulamadı'), sz('D01', 'eve'), sz('D01', 'döndü')
+IKI, DIS, BEN, KAR_, YNN = sz('D02', 'iki'), sz('D02', 'bu'), sz('D03', 'beni'), sz('D06', 'kız'), sz('D06', 'götürdü')
+FS0 = YNN-.35; FS1 = FS0+1.15
+KD = [(D1-1., dict(pitch=9.5, dz=-40, f=1.02, yaw=0)), (D1+1.4, dict(yaw=-3.5, f=1.08)), (OLR+.9, dict(yaw=2.5, f=1.10)), (BGN, dict(yaw=5, f=1.22)), (EVE-.1, dict(yaw=4.5, f=1.24)), (DON+.3, dict(yaw=-2, f=1.0)), (IKI+.7, dict(yaw=-4, f=1.05)), (DIS+.9, dict(yaw=-7, f=1.24)), (D3-.1, dict(yaw=-7, f=1.30)), (BEN+1.1, dict(yaw=0, f=1.08)), (YAL+.2, dict(yaw=1.5, f=1.16)), (KIZ+.35, dict(yaw=3, pitch=12.5, f=.98)), (KOR+.5, dict(yaw=4, pitch=11, f=1.04)), (YAO-.1, dict(yaw=5, f=1.12)), (D5-.9, dict(yaw=7.5, pitch=11, f=1.44)), (D5+.8, dict(yaw=5, pitch=11.5, f=1.0)), (ACI+.5, dict(f=1.06)), (PLN, dict(pitch=12, yaw=10, f=1.62)), (D6-.1, dict(f=1.70)), (D6+1.2, dict(pitch=9.5, f=1.06, yaw=-1)), (FS1, dict(pitch=11.2, f=1.12, yaw=0)), (DS-1.3, dict(f=1.22)), (DS, dict(f=1.30))]
+def _kam_d(t): return kam(t, KD, .8)
 PEN_D = .918, 60+150*.918                                              # vezirin penceresi odanın duvarında: cm/birim, taban
 def _son_durak():
     """C'nin son penceresi, D'nin duvarındaki pencereyle aynı yerde ve boyda dursun"""
@@ -204,52 +208,124 @@ def _pen_d(p, t):
     with p.yer(0, PEN_D[1], PEN_D[0]):
         q = _PC(); q.close()
         with p.icinde(q): _pencere_ici(p, q, t)
-def D(t):
-    """vezir ve iki kız tek bir sahnede sürer: kimse sönüp yeniden belirmez; vezir küçülür, dev olur, kapı olur"""
-    k = _kam_d(t)
-    p = Perde(); ben = None; f = lambda a, b, s=.5: ss((t-a)/s)*(1-ss((t-b)/s)); a1 = f(D1-1.2, D2-.4, .6)
-    if a1 > 0:                                                            # vezir eve döner
-        q = sz('D01', 'Bir'); yol(p, -395, 395, Y0, a1); _ev_isik(p, 232, Y0, 1.25, a1*ss((t-q+.8)/.8)); g = 1-ss((t-D1+.4)/.9)
-        if False: q = egri([(-120, 60), (-120, 250), (-70, 330), (0, 372), (70, 330), (120, 250), (120, 60)], False, .5); q.close(); p.dol(q, SARI, g)
-    a2 = f(D2-.3, D4-.1, .55); ad = ss((t-sz('D03', 'beni')+.2)/2.0); DI = sz('D02', 'bu')
-    if a2 > 0:                                                            # çember
-        cz_ = ss((t-DI+.3)/1.3); r = 156*(1+.01*math.sin(t*2)); g = (1-.8*ad)*ss((t-DI-.5)/1.); p.dol(elips(CX, Y0+112, r, r*.97), ((CX-156, 100), (CX+150, 300), AMB, SARI), .22*a2*g, 8); th0 = .9*ad
-        if cz_ > .02: p.cz([(CX+r*math.cos(a), Y0+112+r*.97*math.sin(a)) for a in np.linspace(th0+.03, th0+.03+(2*math.pi-2*th0-.06)*cz_, 40)], 5, SARI, .9, .9, al=a2*(1-.5*ad))
-        kiz(p, CX-48, Y0+4, BOY*.80, 1, t+1, rk=DUNK, al=a2)
-    ae = f(D1-1.2, KOR+.02, .22) if t > D4 else float(t >= VD1); b3 = ss((t-KOR+.2)/.22); ak = 1-ss((t-D5+.35)/.5)
-    if ae > 0 and b3 < 1:                                                 # vezir: aynı adam, önce yorgun, sonra yalvarır, sonra dev
-        yu = ss((t-VD1)/.4) if VD1 < t < sz('D01', 'döndü')+.3 else 0.; x = kar(kar(VX0, 96, ss((t-VD1)/(sz('D01', 'döndü')-VD1+.6))), VX, ss((t-D2+.3)/1.2)); don = kar(1., -1., ss((t-D2-.3)/.35)); don = don if abs(don) > .08 else .08
-        kc = ss((t-D4+.1)/.6); de = ss((t-KIZ+.3)/.45); s_ = BOY*kar(kar(1., .60, kc), 2.2, de); K1 = [(16, 118), (26, 92), (30-5*math.sin(t*4.2)*yu, 66)]; K1 = kr(K1, [(16, 118), (34, 100), (46, 104)], ad); K1 = kr(K1, [(16, 118), (36, 104), (46, 122)], kc); K1 = kr(K1, [(16, 120), (46, 100), (70, 128)], de); K2 = kr(kr([(-16, 118), (-31, 92), (-22, 70)], [(-14, 118), (20, 98), (42, 114)], kc), [(-16, 118), (-46, 100), (-66, 124)], de)
-        adam(p, x-30*de, Y0-80*de, s_, don, t, yu, -.05*(t < D2)+.08*kc, kol1=K1, kol2=K2, bas_eg=kar(-.22, -.05, ss((t-D2)/1.))+.12*de, goz=kar(.55, 1., ss((t-D2-.3)/.8)), kork=(.5*ad+.2*kc)*(1-de)-.4*de, agiz=.4*kc+.6*de, al=ae, **VZ)
-    if b3 > 0 and ak > 0:                                                 # kapı: vezirin kaftanı kapı kanadı olmuş
-        ge = ss((t-VAZ+.3)/.8)
-        with p.yer(VX-30, Y0-4, 1.75), p.kat(b3*ak):
-            d = egri([(-76, 0), (-76, 100), (-58, 146), (0, 178), (58, 146), (76, 100), (76, 0)], False, .5); d.close(); p.dol(d, KOY); p.dol(d, SARI, .8*ge, 6)
+ZR = [(MERC, R('e8603a'), SARI), (YESK, YES, AK), (R('5d2a4a'), PEM, YES), (LACI, R('4a8ad0'), AMB), (R('8a5a1a'), SARI, MERC)]                      # zincirdeki kızlar: hiçbiri ötekinin renginde değil
+SNK = [OLR+.05+.34*i for i in range(5)]                                 # zincir uçtan söner
+EVX, EVS = -205., 1.28; _EVC = np.array([(EVX+EVS*a, Y0+EVS*b) for a, b in ornek(egri([(120, 0), (120, 150), (60, 170), (0, 205), (-60, 170), (-120, 150), (-120, 0)], False, .5), 90)])
+CMX, CMY, CMR = CX+34, Y0+108, 126.; _th = np.linspace(-math.pi/2, 1.5*math.pi, 90); _CMC = np.stack([CMX+CMR*np.cos(_th), CMY+CMR*.98*np.sin(_th)], -1); _YOLC = np.stack([np.linspace(395, -395, 90), Y0+1.5*np.sin(np.linspace(0, 9, 90))], -1)
+_yum = lambda w: w*w*(3-2*w)
+def _vx(t): return kar(VX0, 212, ss((t-VD1)/(OLR+1.0-VD1)))-42*ss((t-EVE)/1.2)
+def _zincir(p, t):
+    """vezir kızları el ele getirir; "öldürtmek" sözünde uçtan birer birer sönerler, kıvılcımları göğe çıkar"""
+    x0 = _vx(t); g0 = ss((t-VD1+.25)/.5)
+    for i in range(4, -1, -1):
+        x = x0-88-78*i; sn = ss((t-SNK[4-i])/.26); a = g0*(1-sn)*ss((x+402)/60); yu = 1. if VD1 < t < OLR+.9 else 0.
+        if a > .01: kiz(p, x, Y0+2, 1.06+.05*(i % 2), 1, t+i*.7, yu, rk=ZR[i], al=a, kol1=[(11, 105), (26, 92), (42, 86+2*math.sin(t*4+i))], kol2=[(-11, 104), (-24, 92), (-36, 85)] if i < 4 else None, goz=.6)
+        u = (t-SNK[4-i]-.05)/2.4
+        if 0 < u < 1:
+            for j in range(7): v = max(0., u-.02*j); p.dol(elips(x+14*math.sin(v*7+i)*v, Y0+120+230*ss(v), 5.2-.6*j), AK, (1-j/7)*(1-ss((u-.8)/.2))*g0)
+def _ev(p, t, a=1.):
+    """yürüdüğü çizgi kalkar, evi olur; sonra ev büyük kızın çevresinde çember, çember de yine yol olur"""
+    yaz = np.clip((t-EVE+.35)/1.15, 0, 1); cb = np.clip((t-DIS+.25)/1.05, 0, 1); ac_ = np.clip((t-BEN+.35)/1.25, 0, 1); n = len(_EVC); L = np.arange(n)/n
+    if yaz <= 0: return
+    w = _yum(np.clip(cb*1.5-.5*np.abs(L-.5)*2, 0, 1))[:, None]; v = _yum(np.clip(ac_*1.6-.6*(1-np.abs(L-.5)*2), 0, 1))[:, None]; C_ = _EVC*(1-w)+_CMC*w; C_ = C_*(1-v)+_YOLC*v; m = max(3, int(n*ss(yaz)*.999)+1); ka = float((1-ss(cb*2))*a)
+    cz_ = [tuple(q) for q in C_[:m:3]]+[tuple(C_[m-1])]
+    if len(cz_) > 2: p.cz(cz_, 6-2.4*ss(ac_), kr_renk(AMB, SARI, ss(cb)*(1-ss(ac_))), .9, .9, al=a)
+    if ka > .01 and yaz >= 1: p.dol(cok(_EVC), AMB, .10*ka)
+    if cb > .5 and ac_ < 1: p.dol(cok(C_), SARI, .13*ss((cb-.5)*2)*(1-ss(ac_*3))*a, 8)
+    k = ss((t-DON+.55)/.5)*ka
+    if k > .01:
+        with p.yer(EVX, Y0, EVS), p.kat(k): d = egri([(-30, 0), (-30, 60), (-20, 84), (0, 97), (20, 84), (30, 60), (30, 0)], False, .5); d.close(); p.dol(d, ((0, 0), (0, 106), AMB, TUR), .85); p.cz([(-30, 1), (-30, 60), (-20, 84), (0, 97), (20, 84), (30, 60), (30, 1)], 3, SARI, .8, .8)
+def kr_renk(a, b, u): return skia.Color(*(int(kar((int(a) >> k) & 255, (int(b) >> k) & 255, u)) for k in (16, 8, 0)))
+def _evpen(p, d):
+    """evin penceresi (d -1 sol, 1 sağ): içinde ışık"""
+    with p.yer(EVX+d*76*EVS, Y0, EVS): w = egri([(-17, 72), (-17, 104), (0, 126), (17, 104), (17, 72)], False, .5); w.close(); p.dol(w, ('o', (0, 98), 44, AK, AMB))
+SX0, KX0 = CX+34, CX-52                                                # büyük ve küçük kızın evdeki yeri
+_KOLS = [(11, 105), (22, 90), (26, 80)], [(-11, 104), (-20, 87), (1, 77)]
+def _kapi_yol(e=0.): q = egri([(-76-e, 0), (-76-e, 100), (-58-e, 146+e*.4), (0, 178+e), (58+e, 146+e*.4), (76+e, 100), (76+e, 0)], False, .5); q.close(); return q
+KPX = VX-30
+def _kapi(p, ge, s=1.75, ic=None, al=1., isik_=1., kiz_=None):
+    """vezirin kaftanı: iki mor kapı kanadı. ge 0 kapalı, 1 açık; ic: kapının içinde görünen dünya"""
+    with p.kat(al):
+        with p.yer(KPX, Y0-4, s): p.dol(_kapi_yol(), KOY)
+        if ge > 0:
+            p.C.save(); p.C.translate(KPX, Y0-4); p.C.scale(s, s); p.C.clipPath(_kapi_yol(), doAntiAlias=True); p.C.scale(1/s, 1/s); p.C.translate(-KPX, -(Y0-4))
+            ic is not None and ic(p)
+            isik_ > .01 and p.dol(_kapi_kare(s), SARI, .85*ge*isik_); kiz_ is not None and kiz_(p); p.C.restore()
+        with p.yer(KPX, Y0-4, s):
             for a in (-1, 1):
-                w = 1-.72*ge; q = egri([(a*66, 2), (a*66, 98), (a*(66-w*20), 140), (a*(66-w*66), 166*w+118*(1-w)), (a*(66-w*66), 2)], True, .15); p.dol(q, ((a*66, 0), (0, 0), NARC, MERC)); [p.dol(egri([(a*(66-w*(16+36*(i % 2))), 24+i*26), (a*(66-w*(30+36*(i % 2))), 36+i*26), (a*(66-w*(16+36*(i % 2))), 48+i*26), (a*(66-w*(4+36*(i % 2))), 36+i*26)], True, .3), SARI, .9) for i in range(4)]
-            p.cz([(-82, 0), (-82, 100), (-64, 154), (0, 190), (64, 154), (82, 100), (82, 0)], 14, LACI, .9, .9); p.cz([(-75, 0), (-75, 100), (-58, 148), (0, 180), (58, 148), (75, 100), (75, 0)], 3, SARI, .8, .8)
-    a5 = f(D5-.3, D6-.3, .55)
-    if a5 > 0:
-        raf(p, t, a5*(1-.45*ss((t-PLN+.6)/.8)), ss((t-ACI)/3.2))
-    a6_ = f(D2-.3, D6-.3, .55)
-    if a6_ > 0:                                                           # Şehrazat: çemberden kitaplığa kadar tek figür
-        d1 = ss((t-D4)/(VAZ-D4)); d2 = ss((t-VAZ+.1)/2.2); x = kar(CX+32, 14, ad)+34*d1+(GX-48)*d2; yu = 1. if .02 < ad < .98 or D4 < t < VAZ+1.9 else 0.; ok = ss((t-D5+.2)/.8)
-        A1 = kr([(11, 105), (22, 90), (26, 80+6*ad)], [(11, 105), (24, 92), (22, 108)], ok); A2 = kr([(-11, 104), (-20, 87), (1, 77)], [(-11, 104), (-24, 88), (16, 98)], ok); kiz(p, x, Y0+4, BOY, 1, t, yu, rk=SEHK, al=a6_, kol1=A1, kol2=A2)
-    if a5 > 0:
-        P, g = _sac(t); ben = benek(k, duvar(P)[0], 1.5, guc=g*a5)
-    a6 = f(D6-.2, DS+3, .6)
-    if a6 > 0:
-        so = abs(math.sin(t*7))*(1. if sz('D06', 'Gece')-.3 < t < Z['D06'][1] else .15); ya = kar(46, 10, ss((t-D6)/2.4))+16*ss((t-DS+1.9)/1.4)+2*math.sin(t*.8); p.C.save(); p.C.translate(0, 38); p.C.scale(.80, .80); profil(p, -ya, 1, (TENI, AK), R('5a2416'), SARI, TURK, t, so, 1., a6); profil(p, ya+4, -1, (R('e8a86c'), AK), R('6a3018'), YES, PEM, t+1, 0, .93, a6)
-        g = ss((t-DS+1.7)/1.2)
-        if g > 0:
-            q = egri([(-x*.86, y) for x, y in _FB[::-1]]+[(x*.86, y) for x, y in _FB[1:]], True, .4); p.dol(q, ((0, 134), (0, 416), AMB, SARI), g*.9)
-            with p.icinde(q): [p.dol(elips((j-4+(i % 2)*.5)*19, 196+i*17, 3.4), AK, g) for i in range(12) for j in range(9)]; [p.cz([(-90, y), (0, y-5), (90, y)], 7, NARC, .9, .9, al=g) for y in (186, 404)]
-        p.C.restore()
-    res = p
-    if t < VD1:
-        if 'v' not in _VM: A = levha(lambda p: _pen_d(p, CS)); B_ = levha(lambda p: adam(p, VX0, Y0, BOY, 1, VD1, 0., .02, kol1=[(16, 118), (26, 92), (30, 66)], kol2=[(-16, 118), (-31, 92), (-22, 70)], bas_eg=-.22, goz=.55, **VZ)); _VM['v'] = (A, kontur(A), B_, kontur(B_))
-        a = p.al(); u = (t-VD0)/(VD1-VD0)
-        if u <= 0: res = np.maximum(a, levha(lambda p: _pen_d(p, t)))
-        else: r = morf(*_VM['v'], ss(u), .35); res = ustune(a, r); ben = savrul(k, r[2], a.shape[1]/800., u, t, 420)
-    res = dusur(k, res); T = Tuval(); eller(T, t, y=34+260*(1-ss((t-VD0)/.9)), isik=.75); im = kare_(k, T, t, res, ben, .38, resim_g=3.0); u = (t-DS+.55)/.55
-    return im if u <= 0 else cv2.addWeighted(im, 1-.8*ss(u), np.full_like(im, (120, 190, 250)), .8*ss(u), 0)
+                w = 1-.72*ge; q = egri([(a*66, 2), (a*66, 98), (a*(66-w*20), 140), (a*(66-w*66), 166*w+118*(1-w)), (a*(66-w*66), 2)], True, .15); p.dol(q, ((a*66, 0), (0, 0), R('4b3184'), R('8a5cb8'))); [p.dol(egri([(a*(66-w*(16+36*(i % 2))), 24+i*26), (a*(66-w*(30+36*(i % 2))), 36+i*26), (a*(66-w*(16+36*(i % 2))), 48+i*26), (a*(66-w*(4+36*(i % 2))), 36+i*26)], True, .3), AMB, .95) for i in range(4)]
+            p.cz([(-82, 0), (-82, 100), (-64, 154), (0, 190), (64, 154), (82, 100), (82, 0)], 14, R('2f8a78'), .9, .9); p.cz([(-75, 0), (-75, 100), (-58, 148), (0, 180), (58, 148), (75, 100), (75, 0)], 3, SARI, .8, .8)
+def _kapi_kare(s): return cok([(KPX-90*s, Y0-10), (KPX+90*s, Y0-10), (KPX+90*s, Y0+200*s), (KPX-90*s, Y0+200*s)])
+def _dev(p, t):
+    """kızan baba: kareye sığmaz, eliyle eve dön der"""
+    adam(p, VX-34, Y0-70, BOY*2.15, -1, t, 0, .05, kol1=[(16, 120), (50, 114), (80, 88+2*math.sin(t*9))], kol2=[(-16, 118), (-46, 96), (-24, 78)], bas_eg=.10, goz=1., kork=-.4, agiz=.85, **VZ)
+def _sab(ad, f, **k):
+    if ad not in _VM: a = levha(f); _VM[ad] = (a, kontur(a, **k))
+    return _VM[ad]
+def fener_boslugu(p, g):
+    q = egri([(-x*.86, y) for x, y in _FB[::-1]]+[(x*.86, y) for x, y in _FB[1:]], True, .4); p.dol(q, ((0, 134), (0, 416), AMB, SARI), g*.9)
+    with p.icinde(q): [p.dol(elips((j-4+(i % 2)*.5)*19, 196+i*17, 3.4), AK, g) for i in range(12) for j in range(9)]; [p.cz([(-90, y), (0, y-5), (90, y)], 7, R('4b3184'), .9, .9, al=g) for y in (186, 404)]
+FS0 = YNN-.35; FS1 = FS0+1.15                                          # iki kız, iki koca yüz olur
+def _yuzler(p, t, i=None, a=1.):
+    so = abs(math.sin(t*7))*(1. if sz('D06', 'Ona')-.1 < t < Z['D06'][1] else .15); ya = kar(40, 10, ss((t-FS1)/2.4))+16*ss((t-DS+1.9)/1.4)+2*math.sin(t*.8)*ss((t-FS1)/.5); p.C.save(); p.C.translate(0, 38); p.C.scale(.80, .80)
+    if i in (None, 0): profil(p, ya+4, -1, (TENI, AK), R('5a2416'), SARI, TURK, t, so, 1., a)
+    if i in (None, 1): profil(p, -ya, 1, (R('e8a86c'), AK), R('6a3018'), YES, PEM, t+1, 0, .93, a)
+    p.C.restore()
+def fisilti(p, t, a=1.):
+    """iki profil; aralarındaki boşluk fener olur"""
+    _yuzler(p, t, None, a); g = ss((t-DS+1.7)/1.2)
+    if g > 0: p.C.save(); p.C.translate(0, 38); p.C.scale(.80, .80); fener_boslugu(p, g); p.C.restore()
+FEN_P = np.array([((j-4+(i % 2)*.5)*19*.80, 38+.80*(196+i*17)) for i in range(12) for j in range(9)]); FEN_P = FEN_P[np.arange(N_ISIK) % len(FEN_P)]+np.random.default_rng(6).normal(0, 2.6, (N_ISIK, 2))
+def D(t):
+    """vezir ve iki kız tek sahnede sürer; kimse sönüp yeniden belirmez. zincir -> yol -> ev -> çember -> yol; vezir -> dev -> kapı -> kitaplık; iki kız -> iki yüz -> fener"""
+    k = _kam_d(t); p = Perde(); ben = None; S_ = []; ust_ = []; morf_ = []
+    kap0, kap1 = KOR-.12, KOR+.50; ge = ss((t-VAZ+.2)/.9); bu = ss((t-D5+1.0)/1.7); rf = 1-ss((t-YNN+.1)/.8)
+    if t < D5+.4: yol(p, -395, 395, Y0, ss((t-VD0)/.8)*(1-ss((t-D5+.6)/.6))); _ev(p, t, 1-ss((t-D5+.6)/.6))
+    if t < SNK[4]+2.6: _zincir(p, t)
+    rafi = lambda q: raf(q, t, 1-.45*ss((t-PLN+.6)/.8), ss((t-ACI)/3.2)*(1-ss((t-D6-.2)/1.2)))
+    if t > D5+.75 and rf > 0:
+        with p.kat(rf): rafi(p)
+    def bes(q):
+        for i, x in enumerate((222, 186, 150, 114, 78)):
+            g = ss((t-YAO+.9-.12*i)/.7)*(1-ss((t-D5+1.0)/.6)); y = ss((t-BUR+.35-.13*i)/.35)
+            if g > 0: kiz(q, x, Y0+18+7*(i % 2), .96, -1, t+i, rk=(R('8a3f16'),)*3, al=g*.75*(1-y)); y > 0 and kiz(q, x, Y0+18+7*(i % 2), .96, -1, t+i, rk=ZR[i], al=g*y)
+    if kap1 <= t < D5+.76: _kapi(p, ge, 1.75+7.5*bu**2.2, rafi if bu > 0 else None, 1., 1-ss((t-D5+1.0)/.7), bes)
+    # kız kardeş
+    if IKI-.1 < t < FS1:
+        x = kar(KX0, CX-150, ss((t-DIS+.2)/1.)); a = 1-ss((t-D5+.7)/.5) if t < D5+.5 else 1.
+        if t > D5+.5: x = kar(-440, -118, ss((t-D6-.1)/1.7)); a = ss((x+402)/60)
+        yu = 1. if DIS-.2 < t < DIS+.8 or D6 < t < D6+1.6 else 0.
+        A_ = kr(_KOLS[0], [(11, 105), (28, 94), (46, 98)], ss((t-D6-1.)/.6)) if t > D5 else None; ks = lambda q: kiz(q, x, Y0+4, BOY*.80, 1 if t > DIS+.9 or t < DIS-.2 else -1, t+1, yu, rk=DUNK, al=a, kol1=A_)
+        t < FS0 and a > .01 and t > IKI+.62 and ks(p)
+    # vezir
+    if t >= VD1 and t < kap1:
+        d1 = ss((t-BGN+.35)/.35); don = kar(1., -1., d1); don = don if abs(don) > .08 else .08; yu = 1. if t < OLR+.9 or EVE < t < DON+.3 else 0.; ad = ss((t-BEN+.2)/1.2); kc = ss((t-D4+.1)/.6)*(1-ss((t-KIZ+.14)/.3)); de = ss((t-KIZ+.16)/.42)
+        if t < kap0+.02:
+            K1 = [(16, 118), (26, 92), (30-5*math.sin(t*4.2)*yu, 66)]; K1 = kr(K1, [(16, 118), (36, 102), (54, 104)], ss((t-BGN+.1)/.4)*(1-ss((t-EVE+.1)/.5))); K1 = kr(K1, [(16, 118), (34, 100), (46, 104)], ad); K1 = kr(K1, [(16, 118), (36, 104), (46, 126)], kc); K1 = kr(K1, [(16, 120), (50, 114), (80, 88+2*math.sin(t*9))], de)
+            K2 = kr([(-16, 118), (-31, 92), (-22, 70)], [(-16, 118), (-38, 98), (-50, 86)], (1-ss((t-OLR-1.)/.6))*ss((t-VD1)/.4)); K2 = kr(K2, [(-14, 118), (20, 98), (42, 118)], kc); K2 = kr(K2, [(-16, 118), (-46, 96), (-24, 78)], de)
+            adam(p, kar(_vx(t), VX-34, ss((t-D4+.3)/.5)), Y0-70*de-10*kc, BOY*kar(kar(1., .74, kc), 2.15, de), don, t, yu, .02+.14*kc+.03*de, kol1=K1, kol2=K2, bas_eg=kar(-.22, -.02, ss((t-D2)/1.))-.12*ss((t-BGN)/.4)*(1-ss((t-D2)/.6))+.12*de, goz=kar(.55, 1., ss((t-IKI)/.8)), kork=(.5*ad+.3*kc)*(1-de)-.4*de, agiz=.5*kc+.85*de, **VZ)
+    # Şehrazat: pencereden kitaplığa kadar tek figür
+    adm = ss((t-BEN+.2)/1.8); yr = ss((t-D4-.1)/(VAZ-D4)); ic_ = ss((t-VAZ+.1)/2.1); xs = kar(SX0, -52, adm)+22*yr+(GX-22+52-22)*ic_; xs = kar(xs, 96, ss((t-D6-.1)/1.4)); yu = 1. if .02 < adm < .98 or D4 < t < VAZ+1.9 else 0.; ok = ss((t-D5+.2)/.8)*(1-ss((t-D6-.4)/.7)); A1 = kr(_KOLS[0], [(11, 105), (24, 92), (22, 108)], ok); A2 = kr(_KOLS[1], [(-11, 104), (-24, 88), (16, 98)], ok); A2 = kr(A2, [(-11, 104), (-30, 94), (-48, 90)], ss((t-D6-1.)/.6))
+    sk = lambda q: kiz(q, xs, Y0+4, BOY, 1, t, yu, rk=SEHK, kol1=A1, kol2=A2)
+    if IKI+.62 < t < FS0: sk(p)
+    Lv = None
+    if t < VD1:                                                           # son pencere -> vezir
+        A, PA = _sab('pen', lambda q: _pen_d(q, CS)); B_, PB = _sab('vez', lambda q: adam(q, VX0, Y0, BOY, 1, VD1, 1., .02, kol1=[(16, 118), (26, 92), (30-5*math.sin(VD1*4.2), 66)], kol2=[(-16, 118), (-31, 92), (-22, 70)], bas_eg=-.22, goz=.55, **VZ)); u = (t-VD0)/(VD1-VD0)
+        if u <= 0: Lv = np.maximum(p.al(), levha(lambda q: _pen_d(q, t)))
+        else: morf_.append(((A, PA, B_, PB), u, .35))
+    if DON-.55 < t < IKI+.64:                                             # evin iki penceresi -> iki kız
+        u = (t-IKI+.22)/.86
+        if u <= 0: k_ = ss((t-DON+.55)/.5); [_evpen(p, d) for d in (-1, 1)] if k_ >= 1 else [p.C.saveLayerAlpha(None, int(255*k_)), [_evpen(p, d) for d in (-1, 1)], p.C.restore()]
+        else:
+            for ad_, d, x_, s_, rk_, t_ in (('kk', -1, KX0, BOY*.80, DUNK, 1), ('sk', 1, SX0, BOY, SEHK, 0)): morf_.append(((*_sab('ep%d' % d, lambda q: _evpen(q, d)), *_sab(ad_, lambda q: kiz(q, x_, Y0+4, s_, 1, IKI+.64+t_, 0., rk=rk_, kol1=None if t_ else _KOLS[0], kol2=None if t_ else _KOLS[1]))), u, .3))
+    if kap0 < t < kap1: morf_.append(((*_sab('dev', lambda q: _dev(q, kap0)), *_sab('kap', lambda q: _kapi(q, 0.))), (t-kap0)/(kap1-kap0), .25))
+    if FS0 <= t < FS1:
+        for ad_, i, f_ in (('sf', 0, sk), ('kf', 1, ks)): morf_.append(((*_sab(ad_+'a', lambda q: f_(q)), *_sab(ad_+'b', lambda q: _yuzler(q, FS1, i))), (t-FS0)/(FS1-FS0), .3))
+    if t >= FS1: fisilti(p, t)
+    Lv = p.al() if Lv is None else Lv; Lv = Lv.copy() if morf_ else Lv
+    for M_, u, kk_ in morf_: r = morf(*M_, ss(u), kk_, .35); Lv = ustune(Lv, r); S_.append((r[2], u))
+    if morf_ and kap0 < t < kap1: q = Perde(); sk(q); b = q.al(); m = cv2.GaussianBlur((b.max(-1) > 3).astype(f32), (0, 0), .8)[..., None]; Lv = (Lv*(1-m)+b*m).astype(np.uint8)          # kız kapının önünde kalır
+    for M, u in S_: ben = topla_isik(ben, savrul(k, M, Lv.shape[1]/800., u, t, 420 if len(S_) == 1 else 220))
+    if D5-.3 < t < FS1:
+        P, g = _sac(t); P[:, 0] += xs-(GX-0)+0; ben = topla_isik(ben, benek(k, duvar(P)[0], 1.5, guc=g*(1-ss((t-FS0)/.6))))
+    res = dusur(k, Lv); T = Tuval(); eller(T, t, y=34+260*(1-ss((t-VD0)/.9)), isik=.75); return kare_(k, T, t, res, ben, .38, resim_g=3.0)

@@ -45,3 +45,19 @@
 - **Geçiş fikirleri, denenecek:** F → G kefen bezi açılıp tüccarın yolu olur; G07 → H balığın pulları pencerenin kafesi olur.
 - **Alınmadı:** C → D'de pencere kemerinin kapı olması. Pilotta son pencere vezirin kendisine dönüşüyor, daha doğrudan.
 - **Kavrayan yumruklar:** pilotta eller öne gelince okunuyor (42–48); alttan yarım göründükleri yerlerde hâlâ zayıf, D–K'de aynı yükseklik kullanılacak.
+
+## Dönüşüm zinciri, D–K (26 Aralık; kullanıcı pilotu beğendi: "böyle devam edebiliriz")
+Kural: hiçbir sahne kesilmez, erimez; kesen tek şey sabahtır. Her halka anlatılan sözü resmeder.
+- **D01** vezir elinde el ele tutuşmuş ışıktan kızlar zinciri çeker (kız bulmak), "öldürtmek" sözünde zincir uçtan söner, eli boş kalır; yürüdüğü çizgi kalkıp evi olur.
+- **D01 → D02** evin iki yanık penceresi iki kız olur (pencere = kız, C'deki dil). Evin çizgisi yalnız büyüğün çevresinde çember olur.
+- **D03 → D04** çember çözülüp üstünde yürüdüğü yol olur. Vezir diz çöker, büyür, kaftanı kapı kanadı olur; kız içinden geçerken kapı büyür, içerisi kitaplıktır.
+- **D05 → D06** saçındaki benekler profil olur; aradaki boşluk fener. **D → E** profiller beneğe dağılır, benekler odanın tavanına konar.
+- **E05** önce elin gölgesi, o gölge cin olur. **E → F** kınına giren çeliğin son parlak yarığı dikleşir, kapı aralığı olur.
+- **F → G** kefen bezi açılır, kareyi kaplar, masalın vurduğu duvar olur. G02 → G03 ayakta tüccar oturan tüccara dönüşür.
+- **G03** ihtiyarların sözü ağızlarından renkli şerit olur, hayvanlar üstünde yürür. **G04** kılıç dala döner, dal hurma ağacına geri takılır (A'daki dönüşün tersi).
+- **G05** cinin iki kolu yere uzanıp bizim ellerimiz olur; kınımız yaprak açar. **G06** çelik çıkınca yapraklar kurur, düşer. **G09** kılıç halıya konur.
+- **G → H** duvardaki güneş kafesi masalcı adamın yüzü olur; ağız → kuş → gemi → ay. **H02** gün ve gece odayı süpürür; kılıç tepsiye, tepsi mindere döner. **H03** kral minderi kadının yerine koyar. **H03 → H04** duvarda yanan ilk benekler geri dönen ışıklar olur.
+- **H → I** vezirin penceresi açık kitap olur; kitap kutu olur; son yaprak iç içe odanın duvarına oturur, oda söz söz çizilir.
+- **I08** önce karanlıkta yalnız eller; sonra filmin sahneleri birbirinin içinden açılır. **I10** çeliğin ışığı uzayıp telefonun ekranı olur.
+- **J01 → J02** halının baklavaları şehre uçup sofra olur. **J03** C'deki dört kız soluk ışıkla pencerelerinde. **J04** karanlık pencereler fenerin delikleri (vardı). **J → K** son deliğin içinden Şehrazat'ın yüzü.
+- **K02** ağ küp olur, duman cin olur. **K05** sabah.
