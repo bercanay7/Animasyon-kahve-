@@ -8,7 +8,13 @@ def oyuk(P, ad='bosluk', a=1., y=1, kenar=.35):
     """taşın sökülmüş yeri: siyah, alt kenarında ince ışık"""
     return [Parca(P+A(2.6, 3.4), 'fildis', y, ton=.1, dikis=0, a=a*kenar, parla=0, ad=ad+'k'), Parca(P, 'kara', y, .3, 1.2, -.35, dikis=1.3, a=a, parla=.35, ad=ad)]
 def isik_(P, g=1., tas='altin', ton=.45, yon=None, y=5): return Parca(P, tas, y, ton=ton, dikis=0, a=g, parla=0, yon=yon)
-@functools.lru_cache(None)
+def onbellek(f):
+    """önbellekten her seferinde yeni liste verir: `O = duvar(..); O += ..` önbelleğin kendisini şişiriyordu (eski kareler altta kalıyor, çizim ağırlaşıyordu)"""
+    g = functools.lru_cache(None)(f)
+    @functools.wraps(f)
+    def h(*a, **k): q = g(*a, **k); return list(q) if isinstance(q, list) else q
+    return h
+@onbellek
 def duvar(x0, y0, x1, y1, tas='porfir', bw=190, bh=92, s=1, ton=0., oyna=.12, dikis=.9):
     r = R(s); O = []; y = y0; j = 0
     while y < y1:
@@ -19,7 +25,7 @@ def duvar(x0, y0, x1, y1, tas='porfir', bw=190, bh=92, s=1, ton=0., oyna=.12, di
             x += w
         y += h; j += 1
     return O
-@functools.lru_cache(None)
+@onbellek
 def doseme(y0, y1, vx=960, yv=None, tas1='gri', tas2='karanlik', n=8, m=16, gen=330, s=1, ton=0., us=1.9, sag=2000):
     """kaçışlı satranç döşeme; sag: çizilecek en sağ yer"""
     yv = y0-120 if yv is None else yv; Y = [y0+(y1-y0)*(i/n)**us for i in range(n+1)]; f = lambda i, y: vx+(i-m/2)*gen*(y-yv)/(y1-yv); O = []
@@ -35,7 +41,7 @@ def kanat(w, h, kemerli=True, tas='agac', ton=-.18, s=0):
         x = np.linspace(w*i/n, w*(i+1)/n, 7); O.append(Parca(np.vstack([[(q, ust(q)) for q in x], [(w*(i+1)/n, 0), (w*i/n, 0)]]), tas, 700+s+i, 1.5+.03*i, .8, ton-.05*(i % 2), (0, .3, .1), dikis=.9))
     for y in (-.16, -.44, -.70): O += [Parca(kutu(2, h*y-9, w-6, 18), 'gri', 710+s+int(-y*10), .1, .6, -.25, (1.57, .4, .2), dikis=.7)]+[Parca(daire(w*(i+.5)/5, h*y, 5.2, n=14), 'altin', 720+s+i, ton=-.05, dikis=.6) for i in range(5)]
     O += [Parca(halka(w*.80, -h*.40+16, 9, 15, 0, 6.28, 22), 'altin', 730+s, ton=-.1, dikis=.6), Parca(daire(w*.80, -h*.40, 8, n=16), 'altin', 731+s, dikis=.6)]; return O
-@functools.lru_cache(None)
+@onbellek
 def _kanat(w, h): return kanat(w, h)
 def kapi(x, y, w, h, sol=0., sag=None, isik=1., ic=None, cerceve='boz', s=60, ad=None, icton=.42, kton=-.12):
     """iki kanatlı kemerli kapı; sol/sag 0 kapalı 1 açık; ic: aralıktan görünen parçalar"""
@@ -55,7 +61,7 @@ def kapi_isigi(x, y, w, ac, uz=420, g=.8, kay=0., tas='altin'):
     O = [isik_(A((x-w/2+4, y-5), (x+w/2-4, y-5), (x+w/2-2, y+5), (x-w/2+2, y+5)), g, tas, .6)]; a = .06+.94*ac
     O += [isik_(A((x-w*.5, y+3), (x+w*.5, y+3), (x+w*(.5+.5*v)+kay*v, y+uz*v), (x-w*(.5+.5*v)+kay*v, y+uz*v)), g*a*c, tas, .3) for v, c in ((1., .16), (.62, .22), (.30, .30), (.12, .30))]; return O
 def zarf(w=620, h=400, muhur='kizil', kir=0.): return ad_(mektup(w, h, muhur), 'zarf')
-@functools.lru_cache(None)
+@onbellek
 def kagit(w=560, h=760, satir=0, s=0, ton=.06):
     """açılmış mektup, kat izleriyle; (0,0) ortası"""
     r = R(s+3); f = lambda y: np.stack([np.linspace(-w/2, w/2, 12), y+(r.random(12)-.5)*5], -1); a, c = f(-h/2), f(h/2); O = [Parca(np.vstack([a, c[::-1]]), 'fildis', 40+s, .1, .8, ton, (.9, .22, .1), dikis=1.)]
@@ -125,17 +131,19 @@ def sapka(k=1., s=0):
     O = [Parca(daire(0, 0, 150, 26, 40), 'kizil', 1030+s, ton=-.12, yon=(1.57, .4, .15), dikis=1.), _p([(-62, -4), (-56, -44), (-26, -62), (26, -62), (56, -44), (62, -4), (0, 8)], 'kizil', 1031+s, .02, (.4, .45, .2), dikis=.9), Parca(serit([(-61, -10), (0, 0), (61, -10)], 9, 7), 'kizil', 1032+s, ton=-.35, dikis=.6)]
     for q in (-1, 1): O += [Parca(serit([(q*120, 10), (q*128, 70), (q*122, 104)], 5, 6), 'kizil', 1033+s+q, ton=-.2, dikis=.6)]+[Parca(A((q*122+dx, dy), (q*122+dx-11, dy+34), (q*122+dx+11, dy+34)), 'kizil', 1036+s+q*3+j, ton=.0, dikis=.6) for j, (dx, dy) in enumerate([(0, 100), (-13, 132), (13, 132)])]
     return T(O, olc(k))
-@functools.lru_cache(None)
+@onbellek
 def gok_(s=0, y1=1100, tas='gece', n=70, ton=0.):
     r = R(s+77); O = ufuk([(tas, ton-.12), (tas, ton), (tas, ton+.04), (tas, ton+.02)], -40, y1, 51+s, egim=-.03)
     return O+[isik_(yildiz_(r.random()*1960-20, r.random()**1.2*(y1-60), 2.2+4.5*r.random()**3), .55+.4*r.random(), 'fildis', .6) for _ in range(n)]
-def yildiz_(x, y, r, n=4): return np.array([(x+(r if i % 2 == 0 else r*.32)*math.cos(math.pi*i/n), y+(r if i % 2 == 0 else r*.32)*math.sin(math.pi*i/n)) for i in range(2*n)])
+def yildiz_(x, y, r, n=8):
+    """sekiz kollu ışıltı: dört uzun dört kısa kol (dört kol tek başına haç gibi okunuyordu)"""
+    q = [r*(.27 if i % 2 else 1. if i % 4 == 0 else .62) for i in range(2*n)]; return np.array([(x+q[i]*math.cos(math.pi*i/n+.2), y+q[i]*math.sin(math.pi*i/n+.2)) for i in range(2*n)])
 def kar(t, n=60, s=0, g=1.):
     r = R(s+5); q = r.random((n, 4)); return [Parca(daire((q[i, 0]*2100+30*math.sin(t*.9+q[i, 2]*9)-t*28) % 2100-90, (q[i, 1]*1180+t*(70+60*q[i, 3])) % 1180-50, 3+4.5*q[i, 3], n=8), 'fildis', 1100+i, ton=.6, dikis=0, a=g*(.45+.5*q[i, 2]), parla=0) for i in range(n)]
 # --- defter: istenen (göz), bedel, kapıyı açan
 def goz_yer(i): return 330+i*500
 def baslik_(): return [p for i, (s, y) in enumerate([('İSTENEN', 86), ('BEDEL', 640), ('KAPIYI AÇAN', 1000)]) for p in []]
-@functools.lru_cache(None)
+@onbellek
 def defter_sayfa(n=8):
     """uzun fildişi sayfa: her sütun bir teslimat"""
     O = [Parca(kutu(-2400, -1600, 9200, 4300), 'agac', 1200, .02, 1.6, -.35, dikis=1.)]
@@ -147,7 +155,7 @@ def defter_sayfa(n=8):
     return O
 def goz_ic(i): return kemer(goz_yer(i), 556, 344, 494, .5)
 def goze(L, i, k=.60, dy=0, dx=0): return kirp(T(L, tasi(goz_yer(i)+dx, 262+dy)@olc(k)), goz_ic(i))     # boydan kişinin üstü göze sığar
-@functools.lru_cache(None)
+@onbellek
 def acan(i, kim): x = goz_yer(i); return kirp(T(boyun(KIM[kim]['y'].get('ten', 'ten'))+T(govde(KIM[kim]['renk'], None, .8, KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .5, 0, 78))+bas_(kim), tasi(x+4, 938)@olc(.82)), daire(x, 928, 101, n=50))
 def ad_yaz(i, s, y=606, boy=34): return harfler(s, goz_yer(i), y, boy, 'agac', 'Cinzel_900Black.ttf', y0=5200+i*20, ad=None)
 if __name__ == '__main__':

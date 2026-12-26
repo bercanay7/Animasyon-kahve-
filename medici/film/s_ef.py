@@ -51,7 +51,7 @@ def _uc_yuz():
 _uy = _uc_yuz()
 def s_salon3(t):
     a = sz('E03', 'Elinizdeyim')-.4; w = ara(t, a, a+.7); O = list(_uy)+[Parca(daire(960, 1035, 210, 46, 50), 'fildis', 130, ton=-.15, dikis=1.)]; k = .66
-    return O+tasin(tam('lorenzo', t, kollar=[((-80-10*w, 230-50*w), (-110-110*w, 320-120*w), .3-.3*w), ((80*w-20, 236-40*w), (40+170*w, 320-90*w), .3-.3*w)], bk=yuz_k(t, 'lorenzo', agiz=konusur(t, 'E03') if t > a else 0, kas=.8, bak=-.2)), 960, 1035-738*k, k)
+    return O+tasin(tam('lorenzo', t, kollar=[((-80-14*w, 230+14*w), (-110-62*w, 320-6*w), .3-.3*w), ((80*w-20, 236+14*w), (40+128*w, 320-2*w), .3-.3*w)], bk=yuz_k(t, 'lorenzo', agiz=konusur(t, 'E03') if t > a else 0, kas=.8, bak=-.2)), 960, 1035-738*k, k)
 ekle(b('E03', -.65), s_salon3, 1.6, kam=[(b('E03'), 960, 560, 1.0), (sz('E03', 'topladı'), 960, 600, 1.08), (sz('E03', 'Elinizdeyim')+.4, 960, 800, 1.75), (s('E03', .6), 960, 780, 1.9)])
 def s_vermez(t):
     a = sz('E04', 'Ve')-.35; c = sz('E04', 'vermedi')+.35; W_k, H_k = 560, 760; X, Y = 960, 1000; O = duvar(-60, -60, 1980, 1000, 'paesina', 230, 108, 131, -.42)+doseme(1000, 1140, 960, 860, 'gri', 'boz', 2, 16, 330, 132, -.35)
