@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 26 Ara | "Sıradaki film için yeni konular getir" (kullanıcı) | yapılıyor | Beş aday `analiz/2026-12-26-siradaki-film.md` (spoiler içerir); öneri **Mekanik Türk**, ikinci Nasreddin Hoca'nın mezarı. Kullanıcının seçimi bekleniyor |
 | 25 Ara | "Sıradaki ne olsun" → **Fareli Köyün Kavalcısı** ("Olsun", kullanıcı) | bitti | `kavalci/` (main). Kullanıcı 26 Aralık'ta izledi: "Güzel olmuş eline sağlık". Ses 2.992 kredi (onaylı tavan 3.200). Yayın gününü kullanıcı seçer |
 | 25 Ara | "Sıradaki film için yeni konular getir"; "seni kısıtlamaktan korkuyorum, hiçbir şeyde kısıtlamıyorum" (kullanıcı) | bitti (25 Ara: "bu videolarla alakalı her şeyde özgürsün" üzerine merkez **Şahmeran**'ı seçti; kullanıcı izledi: "Çok güzel olmuş, Truva'dan sonra 2'ye koyarım") | main, klasör `sahmeran/` (yayın paketi `yayin.md`, dersler `geriye_bakis.md`). Pilot yorumu "daha yaratıcı animasyonlar olabilir gibi" işlendi. Kredi yaklaşık 2.776, onay yalnız bu film içindi. Kullanılmayan dört aday: `analiz/2026-12-25-siradaki-film.md` |
 | 25 Ara | "Bundan sonra yaptığımız her videoda sonuna kadar özgürsün ve hiçbir kurala asla bağlı değilsin" (kullanıcı; Truva'yı izledikten sonra: "hayatımın şokunu yaşadım", "animasyon üslup diline hayran kaldım") | kalıcı | Yaratıcı kararların hepsi yapanda (üslup, kurgu, süre, anlatım). Merkezin yorumu: para, telif, doğruluk ve hukuk bunun dışında; kredi her filmde yine sorulur. `CLAUDE.md`'ye yazıldı. |
