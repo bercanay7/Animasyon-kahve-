@@ -2,7 +2,7 @@
 import json, os, re
 K = os.path.dirname(os.path.abspath(__file__)); Y = os.environ.get('SEH', '/tmp/claude-0/s/591165240433/scratchpad/seh')+'/veri/zaman.json'; Z = json.load(open(Y))
 BAGLI = set('ki da de için gibi kadar var yok eder etti edip ederdi oldu olur olmuş mi mı mu mü mıydı miydi muydu bile ile diye dedi dediler ise ne kenarında'.split()); ACIK = set('bir ya en daha o bu şu her hiç çok iki üç dört on ne ilk tek ve ama kendi bütün eski sana seni beni'.split())      # önünden, ardından bölünmez
-AD = {'Ş': '[Şehrazat] ', 'D': '[kız kardeşi] ', 'E': ''}
+AD = {'?': '[Kadın] ', 'Ş': '[Şehrazat] ', 'D': '[kız kardeşi] ', 'E': ''}
 def ikiye(x):
     """42 harften uzunsa iki satır: ortaya yakın, tercihen virgülden sonra; söz öbeğinin içinden bölmez"""
     if len(x) <= 42: return x
@@ -18,10 +18,10 @@ def parcala(m):
     return P
 ts = lambda t: (lambda q: f'{q//3600000:02d}:{q//60000 % 60:02d}:{q//1000 % 60:02d},{q % 1000:03d}')(int(round(max(0, t)*1000)))
 def srt():
-    L = []; onceki = 'Ş'                                                  # açılışta konuşanın adı yazılmaz: kim olduğunu film söyler
+    L = []; onceki = 'Ş'                                                  # açılışta ad verilmez, yalnız [Kadın] denir: kim olduğunu film söyler
     for i in Z['Z']:
         m = Z['SOZ'][i].replace('ve...', 've…').replace('Demiş ki...', 'Demiş ki…').split(); w = Z['W'][i]; assert len(m) == len(w), (i, len(m), len(w)); ki = Z['KIM'][i]
-        for n, (a, e) in enumerate(parcala(m)): x = ' '.join(m[a:e+1]).replace(' "', ' “').replace('" ', '” ').replace(',"', ',”').replace('."', '.”'); x = re.sub(r'^"', '“', x); L.append([w[a][1], w[e][2], ikiye((AD[ki] if n == 0 and ki != onceki else '')+x)])
+        for n, (a, e) in enumerate(parcala(m)): x = ' '.join(m[a:e+1]).replace(' "', ' “').replace('" ', '” ').replace(',"', ',”').replace('."', '.”'); x = re.sub(r'^"', '“', x); L.append([w[a][1], w[e][2], ikiye((AD['?'] if not L else AD[ki] if n == 0 and ki != onceki else '')+x)])
         onceki = ki
     o = []
     for i, (a, b, x) in enumerate(L):

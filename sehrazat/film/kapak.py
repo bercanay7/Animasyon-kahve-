@@ -10,7 +10,7 @@ def yazi(im, L, x, y, boy, ara=.93):
     a = s.toarray(colorType=skia.ColorType.kRGBA_8888_ColorType).astype(f32); m = a[..., 3:]/255; g = cv2.GaussianBlur(m[..., 0], (0, 0), 26)[..., None]; g2 = cv2.GaussianBlur(m[..., 0], (0, 0), 7)[..., None]; im = im.astype(f32)*(1-np.clip(g*.75+g2*.55, 0, .88)); return np.clip(im*(1-m)+a[..., 2::-1]*m, 0, 255).astype(np.uint8)
 def A():
     k = kam(0., [(0., dict(pitch=-3.6, yaw=-15., f=1.92, dz=24))], 0.); T = Tuval(); kadin(T, k, 299., Y=SY, kirp=0., gul=.05, don=-.10, bak=(0, 0), kas=.25, isik=1.2)
-    kilic(T, y=-14, cik=300, isik=1.35); [parmaklar(T, s, y=-14, isik=1.25, t=299.) for s in (-1, 1)]; im = birles(k, T, bosta(k, 299., 1.), None, .95, t=299.); im = np.clip(255*(im.astype(f32)/255)**.86, 0, 255).astype(np.uint8); return yazi(im, [('BİTİRSE', FIL), ('ÖLECEKTİ', ALT)], 70, 330, 325)
+    kilic(T, y=-14, x=-310, cik=360, isik=1.35); [parmaklar(T, s, y=-14, isik=1.25, t=299.) for s in (-1, 1)]; im = birles(k, T, bosta(k, 299., 1.), None, .95, t=299.); im = np.clip(255*(im.astype(f32)/255)**.86, 0, 255).astype(np.uint8); return yazi(im, [('BİTİRSE', FIL), ('ÖLECEKTİ', ALT)], 70, 330, 325)
 def B():
     ka = s_ab.kam; s_ab.kam = lambda t, K, sal=1.: (lambda d: Kamera(**{**d, 'yaw': d.get('yaw', 0)-11., 'f': d.get('f', 1.)*.92}))(anahtar(t, K))
     try: im = film.kare(s_ab.KAL+1.15)
