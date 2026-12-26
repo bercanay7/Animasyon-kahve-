@@ -5,7 +5,7 @@ def pencereler(X, y, w=150, h=300, gun=0.): return [p for x in X for p in [Parca
 _flo = floransa(); _DAM = [(120+i*118, 300+46*math.sin(i*1.9)) for i in range(16)]
 def s_sehir(t): return _flo
 ekle(B['C']+.15, s_sehir, 2.2, kam=[(B['C'], 960, 540, 1.0), (b('C01', 1.2), 960, 540, 1.02), (sz('C01', 'Bu')+.3, 1330, 640, 1.9), (sz('C01', 'Yöneticilerin'), 1325, 800, 4.2)])
-kunye(b('C01', -.4), b('C01', 2.9), '1433, Floransa')
+kunye(b('C01', -.4), b('C01', 2.9), '1433, Floransa', 210)
 # --- torba: seçilen oturur, kalkar
 KIS = ['rakip', 'usta', 'gardiyan', 'bellini', 'yonetici']; RNK = ['lapis', 'yesil', 'mercan', 'porfir', 'malakit']
 def cektir(t, t0, hx, hy, i, tb=(960, 610)):

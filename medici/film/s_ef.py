@@ -9,7 +9,7 @@ def yarif(t, x, y, k, ters=False, agiz=0., bak=0., kas=0., egik=0., goz=1., koll
     for w in kollar: F += w
     return T(F, tasi(x, y+3*math.sin(t*1.3))@olc(-k if ters else k, k))
 # --- papa mührü basar
-def muhur(r=100, s=0, ez=1.): return [_p([(r*(1.0+.10*math.sin(a*5+1)+.05*math.sin(a*9))*math.cos(a), r*(1.0+.10*math.sin(a*5+1)+.05*math.sin(a*9))*math.sin(a)*ez) for a in np.linspace(0, 6.28, 25)[:-1]], 'kizil', 2600+s, .0, (.7, .55, .4), n=4, dikis=1.), Parca(daire(0, 0, r*.72, r*.72*ez, 40), 'kizil', 2601+s, ton=-.22, yon=(-2.3, .4, .3), dikis=.8)]+[Parca(serit(egri([(r*.6*math.cos(a), r*.6*ez*math.sin(a)), (r*.3*math.cos(a+.9), r*.3*ez*math.sin(a+.9)), (0, 0)], False, 5), (r*.05, r*.02), 6), 'kizil', 2602+s+i, ton=.18, dikis=0) for i, a in enumerate(np.linspace(0, 6.28, 9)[:-1])]
+def muhur(r=100, s=0, ez=1.): return [_p([(r*(1.0+.10*math.sin(a*5+1)+.05*math.sin(a*9))*math.cos(a), r*(1.0+.10*math.sin(a*5+1)+.05*math.sin(a*9))*math.sin(a)*ez) for a in np.linspace(0, 6.28, 25)[:-1]], 'kizil', 2600+s, .0, (.7, .55, .4), n=4, dikis=1.), Parca(daire(0, 0, r*.72, r*.72*ez, 40), 'kizil', 2601+s, ton=-.22, yon=(-2.3, .4, .3), dikis=.8)]+[_p([(r*(.13*math.cos(q)+c*math.cos(a)), r*ez*(.13*math.sin(q)+c*math.sin(a))) for q in np.linspace(0, 6.28, 9)[:-1]], 'kizil', 2610+s+i, .16 if i < 5 else -.05, dikis=.5) for i, (a, c) in enumerate([(-1.57+6.2832*k/5, .36) for k in range(5)]+[(0, 0)])]
 def s_papa(t):
     a = b('E01'); bs = a+.35; v = ara(t, bs-.35, bs); O = list(_salon)+pencereler((300, 1000), 400, 200, 340); zi = 5*math.exp(-max(0, t-bs)*7)*math.sin((t-bs)*50)*(t > bs)
     i1 = sz('E01', 'Öldürülen')-.2; i2 = sz('E01', 'asılan')-.2; g1 = ara(t, i1, i1+.5)*(1-ara(t, sz('E01', 'değil'), sz('E01', 'değil')+.6)); g2 = ara(t, i2, i2+.5)
@@ -65,10 +65,10 @@ def s_vermez(t):
 ekle(b('E04', -.5), s_vermez, 1.2, kam=[(b('E04'), 960, 560, 1.0), (sz('E04', 'vermedi')+.5, 960, 600, 1.12), (b('E05', -.4), 960, 600, 1.15)])
 # --- iki kış
 def _tarla():
-    O = []; r = R(14); y = [560, 640, 745, 885, 1080]
+    O = []; r = R(14); y = [560, 640, 745, 885, 1140]
     for j in range(4):
-        for i in range(-1, 9):
-            f = lambda x, yy: 960+(x-960)*(.42+.62*(yy-560)/520); xa, xb = -340+i*300+(j % 2)*120, -340+(i+1)*300+(j % 2)*120; O.append((Parca(A((f(xa, y[j]), y[j]), (f(xb, y[j]), y[j]), (f(xb, y[j+1]), y[j+1]), (f(xa, y[j+1]), y[j+1])), ['yesil', 'siena', 'malakit', 'altin', 'yesil', 'tugla'][int(r.random()*6)], 2900+j*12+i, r.random()*3, 1., -.18-.1*r.random(), (.8, .3, .1), dikis=1.), r.random()))
+        for i in range(-5, 13):
+            f = lambda x, yy: 960+(x-960)*(.42+.62*(yy-560)/520); xa, xb = -340+i*300+(j % 2)*120, -340+(i+1)*300+(j % 2)*120; O.append((Parca(A((f(xa, y[j]), y[j]), (f(xb, y[j]), y[j]), (f(xb, y[j+1]), y[j+1]), (f(xa, y[j+1]), y[j+1])), ['yesil', 'siena', 'malakit', 'altin', 'yesil', 'tugla'][int(r.random()*6)], 2900+j*20+i+5, r.random()*3, 1., -.18-.1*r.random(), (.8, .3, .1), dikis=1.), r.random()))
     return O
 _tr = _tarla(); _gk = ufuk([('gok', -.2), ('kalsedon', -.25), ('gri', -.2)], -20, 460, 141)+[_p([(-60, 470), (400, 380), (900, 450), (1500, 370), (1980, 440), (1980, 640), (-60, 640)], 'malakit', 142, -.35, (1.57, .4, .1), n=8, dikis=.9)]
 def s_kis(t):
