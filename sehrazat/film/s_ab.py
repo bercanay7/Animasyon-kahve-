@@ -130,8 +130,8 @@ def B_(t, el_y=0., sade=False):
     if gec > .02:                                                         # el resimleri yönetir: her dönüşümde bilek döner
         v = sum(math.sin(math.pi*min(1, max(0, (t-n+.1)/(NS+.1)))) for n in (N1, N2, N3)); el(T, x+(322+26*v)*s, y+kar(470, 24-46*v, gec)*s, 1.2*s, rot=.92+.05*math.sin(t*2)-.50*v, poz='yassi', yen=SEH_R['kaf'], isik=1.25)
     ic = ss((t-O2-.45)/.35)*(1-ss((t-O2-2.3)/.4))
-    if ic > 0: T.isik(uzuv([(x-120*s, y-34*s), (x, y-52*s), (x+130*s, y-74*s)], [4*s, 13*s, 5*s]), 1., .9, .9*ic, 3, .30)               # çekilen çeliğin ışığı boynuna vurur
-    eller(T, t, y=26-34*ss((t-HL-1.2)/.9)*(1-ss((t-B3-.4)/1.))+el_y+230*(1-ss((t-Z['B01'][0]+1.)/1.)), bas=ic, cik=36*ic, it=30*ic, isik=1.1)
+    if ic > 0: T.isik(uzuv([(x-40*s, y+2*s), (x+4*s, y-14*s), (x+44*s, y-34*s)], [3*s, 15*s, 4*s]), 1., .9, .75*ic, 5, .22)               # çekilen çeliğin ışığı boynuna vurur
+    yk = ss((t-sz('B02', 'adam')+.3)/1.1)*(1-ss((t-B3-.5)/1.2)); eller(T, t, y=26-150*yk+el_y+230*(1-ss((t-Z['B01'][0]+1.)/1.)), bas=ic, cik=(36+90*ss((t-O2-.45)/.7)*yk)*ic, it=(30+70*ss((t-O2-.45)/.7)*yk)*ic, isik=1.1)
     im = kare_(k, T, t, res, ben, .95*L, gece=kar(.05, 1, L)); return _yarik(im, t) if t < TI+.02 else im
 def kadin_cizgi(t, n=220):
     """kadının dış çizgisi (ekran birimi)"""

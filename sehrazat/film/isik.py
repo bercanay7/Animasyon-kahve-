@@ -240,16 +240,18 @@ def zemin(k, benekler=None, dolgu=None, fener=1., gun=0., gece=1., t=0., gunrenk
     return A*I+sis, ya
 def uzerine(im, tuval, fener=1., gun=0., gece=1., t=0., gunrenk=None, ya=0., ton_f=None):
     """boyanmış figürleri doğrusal karenin üstüne koyar"""
-    a, l = tuval.al() if isinstance(tuval, Tuval) else tuval; a, l = (cv2.remap(q, KAYX, KAYY, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in (a, l)); al = a[..., 3:4].astype(f32)/255
-    if al.max() <= 0: return im
+    a, l = tuval.al() if isinstance(tuval, Tuval) else tuval; m = a[..., 3]; ys, xs = np.nonzero(m.any(1))[0], np.nonzero(m.any(0))[0]
+    if not len(ys): return im
+    y0, y1, x0, x1 = max(0, ys[0]-8), min(PH, ys[-1]+9), max(0, xs[0]-8), min(PW, xs[-1]+9); S = np.s_[y0:y1, x0:x1]                    # yalnız figürün kapladığı dikdörtgen hesaplanır
+    a, l = (cv2.remap(q, KAYX[S], KAYY[S], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) for q in (a, l)); al = a[..., 3:4].astype(f32)/255
     gr = GUN if gunrenk is None else np.array(gunrenk, f32); fl = titre(t, fener); FF = FENF if ton_f is None else np.array(ton_f, f32)
-    L = np.minimum(1., l[..., :3].astype(f32)/np.maximum(l[..., 3:4].astype(f32), 1.)); C = LIN[np.clip(a[..., :3].astype(f32)/np.maximum(al, .004), 0, 255).astype(np.uint8)]; L = L*FIRCA[..., None]
-    J = GECE*gece*1.3+(L[..., 0:1]**1.6)*fl*1.15*FF+(L[..., 1:2]**1.4)*gun*(GUNP*.62+gr*.5)+gun*.13*gr+ya*(.25+L[..., 0:1])
-    return im*(1-al)+al*C*J+al*L[..., 2:3]**2*FEN*6.
+    L = np.minimum(1., l[..., :3].astype(f32)/np.maximum(l[..., 3:4].astype(f32), 1.)); C = LIN[np.clip(a[..., :3].astype(f32)/np.maximum(al, .004), 0, 255).astype(np.uint8)]; L = L*FIRCA[S][..., None]; us = lambda x, p: cv2.pow(np.ascontiguousarray(x), p)[..., None]
+    J = GECE*gece*1.3+us(L[..., 0], 1.6)*fl*1.15*FF+(us(L[..., 1], 1.4)*gun*(GUNP*.62+gr*.5) if gun else 0.)+gun*.13*gr+(ya[S] if isinstance(ya, np.ndarray) else ya)*(.25+L[..., 0:1]); im = im.copy()
+    im[S] = im[S]*(1-al)+al*C*J+al*L[..., 2:3]**2*FEN*6.; return im
 def bitir(im, t=0., ust=None, ton=1., vin=1.):
     """son ışık: havadaki parıltı, ışıma, kenar kararması, ton eğrisi, gren -> bgr u8"""
     if ust is not None: im = im+ust+yay_buyuk(ust, 16)*.6
-    im = im+yay_buyuk(np.maximum(0., im-.6), 22)*.40; im = im*(1-(1-VIN[..., None])*vin)*1.55*ton; m = im.max(-1, keepdims=True); im = im*(1/(1+m*.50))*.62+im/(1+im*.42)*.38; im = np.clip(im, 0, 1)**(1/2.2)+_GR[int(t*30) % 4][..., None]*.011
+    im = im+yay_buyuk(np.maximum(0., im-.6), 22)*.40; im = im*(1-(1-VIN[..., None])*vin)*1.55*ton; m = im.max(-1, keepdims=True); im = im*(1/(1+m*.50))*.62+im/(1+im*.42)*.38; im = cv2.pow(np.clip(im, 0, 1).astype(f32), 1/2.2)+_GR[int(t*30) % 4][..., None]*.011
     return (np.clip(im, 0, 1)[..., ::-1]*255).astype(np.uint8)
 def birles(k, tuval, benekler=None, dolgu=None, fener=1., gun=0., gece=1., t=0., gunrenk=None, resim_g=3.0, ust=None, leke=1., ton=1.):
     """odayı, figürleri ve benekleri tek ışıkta birleştirir -> bgr u8. ust: havadaki ışık (figürlerin de önünde)"""
