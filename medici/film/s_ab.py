@@ -46,7 +46,7 @@ def mektup_ac(t, z, w, M=None, soz='SUÇLU', ad_a=1.):
     H_ = harfler(soz, 0, 52, 142, 'kizil', 'Cinzel_900Black.ttf')
     for i in range(6):
         v = otur((t-z['suclu']-i*.055)/.32); G_ = [q for q in H_ if q.ad == f'harf{i}']
-        if v > 0 and G_: c = np.vstack([q.P for q in G_]).mean(0); O += T([q.t(olc(1+.7*(1-v), cx=c[0], cy=c[1])).kop(kalk=(1-v)*1.5, a=min(1, v*3), ad='suclu%d' % i) for q in G_], M)
+        if v > 0 and G_: c = np.vstack([q.P for q in G_]).mean(0); O += T([q.t(olc(1+.3*(1-v), cx=c[0], cy=c[1])).kop(kalk=(1-v)*1.5, a=min(1, v*3), ad='suclu%d' % i) for q in G_], M)
     return O+T([p for i in range(4) for p in yazi_satiri(-240, 170+i*34, 480*(1 if i < 3 else .4), 8, 80+i)], M)
 ZA = dict(vur=(.35, .72, 1.09), gel=sz('A01', 'Uzak')-.1, adam=b('A02'), kagit=b('A03', -.2), ad_=sz('A03', 'Adının'), suclu=sz('A03', 'suçlu')-.35, dost=sz('A04', 'Verirsen'), karan=sz('A04', 'Vermezsen'), sor=b('A05'), bos=b('A06', .3))
 def s_a(t): return oda(t, ZA)

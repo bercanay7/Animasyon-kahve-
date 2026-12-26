@@ -69,9 +69,9 @@ _mz = None
 def s_masa_son(t):
     global _mz; _mz = _mz or masa_yuzu(); O = list(_mz); O += [Parca(serit(np.vstack([_PA, _PA[:1]]), 9, 1), 'altin', 9200, ton=-.05, dikis=1.), Parca(_PA, 'karanlik', 9201, .1, 1.2, -.55, dikis=1.)]
     # parlak taşta yansıma
-    g = (t*.11) % 1.6-.3; O += kirp([Parca(A((PX-500+1400*g, -100), (PX-380+1400*g, -100), (PX-700+1400*g, 1200), (PX-900+1400*g, 1200)), 'fildis', 9202, dikis=0, a=.07, parla=0)], _PA)
+    g = (t*.11) % 1.6-.3; O += kirp([Parca(A((PX-440+1400*g-w_, -100), (PX-440+1400*g+w_, -100), (PX-800+1400*g+w_*1.3, 1200), (PX-800+1400*g-w_*1.3, 1200)), 'fildis', 9202, dikis=0, a=.016, parla=0) for w_ in (40, 80, 120, 160, 200, 240)], _PA)
     yn = ara(t, b('P03', -.6), sz('P03', 'senin')); kay = 90*(1-ara(t, b('P03'), sz('P03', 'adın')+.2))
-    if yn > 0: O += kirp([p.kop(a=p.a*.42*yn, dikis=0, parla=0) for p in T([Parca(_adam, 'gri', 9203, ton=-.25, dikis=0)], tasi(PX+kay, PY-150+40+3*math.sin(t*1.6))@olc(1.02))]+[p.kop(a=.30*yn, parla=0, dikis=0) for p in T([Parca(daire(0, -6, 40, 58, 40), 'fildis', 9204, ton=-.35, dikis=0)], tasi(PX+kay, PY-108+3*math.sin(t*1.6))@olc(1.02))], _PA)
+    if yn > 0: O += kirp([p.kop(a=p.a*.42*yn, dikis=0, parla=0) for p in T([Parca(_adam, 'gri', 9203, ton=-.25, dikis=0)], tasi(PX+kay, PY-150+40+3*math.sin(t*1.6))@olc(1.02))]+[p.kop(a=.05*yn, parla=0, dikis=0) for k_ in (1., .86, .72, .58, .44) for p in T([Parca(daire(0, -6, 44, 64, 40), 'fildis', 9204, ton=-.3, dikis=0)], tasi(PX+kay, PY-108+3*math.sin(t*1.6))@olc(1.02*k_))], _PA)
     vur = tikla(t, [sz('P01', 'çalacak')+x for x in (-.1, .22, .54)]); ze = sz('P02', 'Önce')-.3; v = ss((t-ze)/1.1); O = O if vur < .02 else [p.t(tasi(2.4*vur, 0)) for p in O]
     if v > 0: O += T(zarf(), tasi(-420+960*v, 830)@don(-.22+.10*v)@olc(.62)); pa = sz('P02', 'kendi')-.35; w = kon(t, pa, .6); O += dus([Parca(daire(1390, 830, 104, n=60), 'altin', 9210, ton=-.12, yon=(.8, .5, .3), dikis=1.1), Parca(daire(1390, 830, 84, n=56), 'altin', 9211, .3, .8, .04, (-2.3, .35, .2), dikis=.8)], w, -300)
     return O
