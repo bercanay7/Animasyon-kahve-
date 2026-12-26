@@ -13,3 +13,4 @@
 - **Kredi:** ses 2.939, efekt 53, toplam 2.992 (tavan 3.200). Metin seslendirmeden önce kilitlendi, ikinci ses turu gerekmedi.
 - **Süre:** 1080p çizim 5 işçiyle 34 dakika; plan parçaları ayrı dosyada durduğu için son düzeltmede yalnız sekiz parça yeniden çizildi.
 - **Denetlenemeyen:** sesi bağımsız bir kulak dinlemedi (Neon kotası 29 Aralık'a kadar kapalı); oyunun gerçekten yakalayıp yakalamadığı gerçek bir izleyicide denenmedi.
+- **Kullanıcının hükmü (26 Aralık): "Güzel olmuş eline sağlık."** Sıralama vermedi; Truva ve Şahmeran'daki coşku bu cümlede yok.
