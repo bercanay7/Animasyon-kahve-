@@ -21,7 +21,7 @@ def _kur():
         if 6 < x < 1914 and y < 942 and not ((o[:, 0] < x+b_) & (o[:, 0]+o[:, 2] > x-b_) & (o[:, 1]-o[:, 3] < y+b_*1.4)).any(): G.append((x, y, b))
     G = np.array(G); i = r.permutation(len(G)); return E, G[i]
 EV, _P = _kur(); PK, PB = _P[:N_K], _P[N_K:N_K+260]                     # PK: üç yılın kızları; PB: kaçıp dönenler
-YOLU = [(1180, 520), (1290, 478), (1400, 470), (1500, 440), (1440, 408), (1360, 388), (1450, 352), (1570, 330), (1530, 300), (1610, 268)]
+YOLU = [(1180, 520), (1290, 478), (1400, 470), (1500, 440), (1440, 408), (1350, 392), (1300, 366), (1345, 342), (1400, 322), (1385, 300), (1352, 284), (1366, 264)]          # sırtın çizgisinde biter; göğe taşmaz
 def _bakis(cx, cy, z): return lambda P: (np.asarray(P, float)-(cx, cy))*z+(960, 540)
 def _ev(c, e, gun):
     x, y, w, h, u, tip, a = e; k = skia.Paint(AntiAlias=True); t0, t1 = np.array((44, 58, 96.)), np.array((22, 27, 50.)); g0, g1 = np.array((214, 176, 160.)), np.array((150, 104, 84.)); f = kar(kar(t0, t1, u), kar(g0, g1, u), gun)*(1+.13*a); R_ = lambda q: skia.Color(*(int(min(255, max(0, v))) for v in q))

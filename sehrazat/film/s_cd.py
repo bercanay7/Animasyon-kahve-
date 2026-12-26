@@ -5,7 +5,8 @@ _ilk = [i for i in range(N_K) if 640 < PK[i, 1] < 830 and 680 < PK[i, 0] < 1240]
 for i in _ilk:
     if len(_sec) < 7 and all(np.hypot(*(PK[i, :2]-PK[j, :2])) > 95 for j in _sec): _sec.append(i)
 KIR = [C2+.9+j*(C3-C2-1.4)/len(_sec) for j in range(len(_sec))]; _a = C3+.1; KIR2 = []
-for d in (.0, .62, .50, .41, .34, .29, .25, .23, .22, .21, .21): _a += d; KIR2.append(_a)
+for d in (.0, .66, .55, .47, .36, .28, .22, .19, .18, .17, .17): _a += d; KIR2.append(_a)
+_DER = [.97]*(len(KIR)+4)+[.52, .38, .30, .26, .24, .22, .20]                  # hızlanınca kapak kısılır: tam kare saniyede üçten çok yanıp sönmesin (ışığa duyarlı izleyici)
 _n = [6, 14, 30, 56, 86, 118, 140, 150, 145, 130]; _n.append(N_K-len(_sec)-sum(_n)); SON_AN = np.zeros(N_K); _k = [i for i in range(N_K) if i not in _sec]; SON_AN[_sec] = KIR; _j = 0
 for a, n in zip(KIR2, _n): SON_AN[_k[_j:_j+n]] = a+np.linspace(-.05, .16, n); _j += n
 _r = np.random.default_rng(5); _KV = _r.uniform(0, 1, (N_K, 3)); GIT = C4+.2+_r.uniform(0, 1, len(PB))*(Z['C04'][1]-C4-.6)
@@ -19,7 +20,7 @@ def kivilcim(t, L=2.3):
 def C(t):
     b = anahtar(t, [(C0, dict(x=960, y=540, z=0., c=1.0)), (C0+2.6, dict(z=.03)), (SAO-.5, dict(x=720, y=560, z=.52, c=1.4)), (SAO+1.0, dict(x=715, y=562, z=.56, c=1.45)), (C2+.8, dict(x=960, y=728, z=.86, c=1.9)), (C3-.3, dict(x=960, y=720, z=.80, c=1.85)), (KIR2[-1]+.3, dict(x=960, y=540, z=0., c=1.0)), (C4, dict(x=985, y=530, z=.02)), (Z['C04'][1]-1.6, dict(x=1400, y=430, z=.50, c=1.5)), (CS-1.5, dict(x=1390, y=440, z=.50, c=1.5)), (CS-.75, dict(x=VEV[0], y=VEV[1]-3, z=1.1, c=2.2)), (CS+.35, dict(z=3.35, c=6.))]); b['z'] = math.exp(b['z'])
     kv = np.clip((t-GIT-.3)/5.2, 0, 1); kv = kv[kv > 0]; im = sehir(t, yanan(t), np.clip((GIT-t)/.5, 0, 1), saray=float(np.clip((SAO-t)/.12, 0, 1)), kervan=kv if len(kv) else None, bak=(b['x']+4*math.sin(t*.5)/b['z'], b['y']+3*math.sin(t*.7)/b['z'], b['z']), kivil=kivilcim(t))
-    T = Tuval(); cerceve(T, b['c'], isik=.9); eller(T, t, 'diz', y=20+260*ss((b['c']-2)/3), isik=.62); im = uzerine(im, T, .62, t=t); im = bitir(im, t, ton=1.+1.2*ss((t-CS+.5)/.8)); return goz_kapagi(im, .97*goz_kirp(t, KIR+KIR2, .15))
+    T = Tuval(); cerceve(T, b['c'], isik=.9); eller(T, t, 'diz', y=20+260*ss((b['c']-2)/3), isik=.62); im = uzerine(im, T, .62, t=t); im = bitir(im, t, ton=1.+1.2*ss((t-CS+.5)/.8)); return goz_kapagi(im, max(d*goz_kirp(t, [a], .15) for a, d in zip(KIR+KIR2, _DER)))
 # ------------------------------------------------------------------ D
 D1, D2, D3, D4, D5, D6, DS = [Z[f'D0{i}'][0] for i in range(1, 7)]+[AN['Dson']]; VZ = dict(rk=VEZ, baslik='kavuk', sakal='uzun'); Y0 = 78.; BOY = 1.42
 YAL, KIZ, KOR, VAZ, YAO, BUR = sz('D04', 'yalvardı'), sz('D04', 'kızdı'), sz('D04', 'korkuttu'), sz('D04', 'vazgeçmedi'), sz('D04', 'Ya'), sz('D04', 'burada'); ACI = sz('D05', 'unutmadığı'); PLN = sz('D05', 'planı')

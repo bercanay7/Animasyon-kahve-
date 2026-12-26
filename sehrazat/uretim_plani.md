@@ -16,3 +16,5 @@
 - **J02, şenlik:** ışık dizileri seyrek ve sıcak renkte; sık ve yeşil-kırmızı olunca yılbaşı ağacına benziyordu.
 - **J04–K:** delikleri dolan fener odada kalır, K'de Şehrazat'ın yanında yanar, sabah söner. Son planda kız kardeş de yanındadır.
 - **K02–K04:** balıkçı masalı boyunca Şehrazat kareden çekilir, yalnız eli görünür; masal duvarı kaplasın ve son planda ona dönmek bir şey ifade etsin.
+- C03 göz kırpma: hızlanan kısımda kapak artık tam kapanmıyor (ilk dördü tam, sonrası yarım ve daha az). Tam kare saniyede dört–beş kez yanıp sönüyordu; ışığa duyarlı izleyici için sınır saniyede üç.
+- Kamera anahtarları saate göre yer değiştirirse artık sıçramıyor (`sahne.py` anahtar sırası en az 0,3 sn aralıkla korunur); gerçek ses gelince de geçerli.

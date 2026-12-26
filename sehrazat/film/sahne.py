@@ -5,7 +5,10 @@ CZ = skia.Typeface.MakeFromFile(os.path.dirname(os.path.abspath(__file__))+'/../
 def anahtar(t, K):
     """[(zaman, dict)] arası yumuşak geçiş; verilmeyen alan öncekinden sürer"""
     d = {}; K2 = []
-    for a, q in K: d = {**d, **q}; K2.append((a, d))
+    for a, q in K:
+        d = {**d, **q}
+        if K2: a = max(a, K2[-1][0]+.3)                                    # saat değişince anahtarlar yer değiştirebilir; o zaman kamera zıplardı
+        K2.append((a, d))
     if t <= K2[0][0]: return dict(K2[0][1])
     for (a, p), (b, q) in zip(K2, K2[1:]):
         if t < b: u = ss((t-a)/(b-a)); return {k: kar(p.get(k, q[k]), q[k], u) for k in q}

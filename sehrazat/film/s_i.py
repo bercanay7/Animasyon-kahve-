@@ -51,13 +51,18 @@ _K8 = [s_ab.SEN+1.2, s_cd.D2+5., s_cd.ACI+1.6, s_ef.E4+3., s_ef.KEF+1.6, s_g.G3+
 def _dizi_plan():
     L = []; n = len(_K8); [L.append((I8-.1+i*(YUZ-.1-I8)/n, T0)) for i, T0 in enumerate(_K8)]; L.append((YUZ-.1, None)); n = len(_K9); [L.append((HEP-.15+i*(KIL-HEP+.0)/n, T0)) for i, T0 in enumerate(_K9)]; L.append((KIL-.1, s_ab.KAL+.2)); L.append((GIT-.1, s_g.G8+1.2)); return L
 DIZ = _dizi_plan()
+def _karanlik(t): T = Tuval(); eller(T, t, y=18, isik=1.15); return bitir(uzerine(np.zeros((PH, PW, 3), f32)+np.array([.0022, .0018, .003], f32), T, .8, gece=.4, t=t), t)
 def I_kare(t):
     import film
     i = max(j for j, q in enumerate(DIZ) if q[0] <= t+1e-6) if t >= DIZ[0][0] else 0; t0, T0 = DIZ[i]
     if T0 is None:                                                        # yüzü hiç görünmeyen: karanlıkta yalnız eller
-        T = Tuval(); eller(T, t, y=18, isik=1.15); im = uzerine(np.zeros((PH, PW, 3), f32)+np.array([.0022, .0018, .003], f32), T, .8, gece=.4, t=t); im = bitir(im, t); u = ss((t-t0)/.3); 
+        im = _karanlik(t); u = ss((t-t0)/.3)
     else: im = film.kare(T0+(t-t0)); u = ss((t-t0)/.14)
-    if u < 1 and i > 0 and DIZ[i-1][1] is not None: a = film.kare(DIZ[i-1][1]+(t-DIZ[i-1][0])); im = cv2.addWeighted(a, 1-u, im, u, 0)
+    if u < 1:                                                             # öncekinden erir; ilk kare odadan, karanlıktan çıkış siyahtan
+        if i == 0: a = I_oda(t)
+        elif DIZ[i-1][1] is None: a = _karanlik(t)
+        else: a = film.kare(DIZ[i-1][1]+(t-DIZ[i-1][0]))
+        im = cv2.addWeighted(a, 1-u, im, u, 0)
     par = 26*(1-ss((t-t0)/.22)) if T0 is not None else 0; return np.clip(im.astype(np.int16)+int(par), 0, 255).astype(np.uint8) if par > 1 else im
 # ---------------------------------------------------------------- telefon
 def I_tel(t, u=None, ekran=None):

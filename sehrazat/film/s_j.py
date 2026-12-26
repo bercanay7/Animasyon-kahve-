@@ -30,9 +30,8 @@ def J_fener(t):
     s = ss((t-KEN+.1)/1.5); 
     if s > 0:                                                             # en üstte bir delik daha
         X, Y = (SON_DELIK[0]-FX)*z+x, (SON_DELIK[1]+22-FY)*z+y; I = ekran_benek([(X, Y)], 8.5*z*s, 1., (1., .86, .58)); im = im+I*np.array([1., .75, .45], f32)*3.2+yay_buyuk(I, 10)*np.array([1., .62, .30], f32)*3.2*s+yay_buyuk(I, 70)*np.array([1., .55, .22], f32)*16.*s*(1+.08*math.sin(t*1.7))
-    u = ss((t-JS+.5)/.9)
-    if u > 0: im = im*(1-u*.0)+np.array([1., .70, .38], f32)*u*.55
-    return bitir(im, t)
+    im = bitir(im, t); u = ss((t-JS+.55)/.55)                             # son deliğin ışığı kareyi doldurur, K aynı ışıktan açılır
+    return im if u <= 0 else np.clip(im+u*np.array([70, 120, 170], f32), 0, 255).astype(np.uint8)
 # ---------------------------------------------------------------- K
 K1, K2, K3, K4, K5 = [Z[f'K0{i}'][0] for i in range(1, 6)]; S2 = AN['sabah2']; BIT = AN['bit']; MUH = sz('K02', 'mühürlü'); KIR_ = sz('K02', 'kırmış'); FIR = sz('K02', 'fırlamış'); BAK = sz('K04', 'bakmış'); SCN = sz('K04', 'sonra'); GUL = sz('K04', 'Gülümsemiş'); NAS = sz('K03', 'Nasıl')
 KX, KY = 34., 108.
@@ -61,7 +60,7 @@ def K_(t):
     T = Tuval(); res = None; mas = K2-.5 < t < S2+1.7
     if mas: res = un(dusur(k, _balikci(t)), g)
     s_ = ss((t-sz('K04', 'Demiş')-.2)/.9); goz = s_*ss((t-S2+1.6)/.8)*(1-ss((t-S2-2.2)/.9))
-    if t < K2+.3 or s_ > 0: _sonuk(T, k, ss((t-JS)/1.2) if t < K2+.3 else 1., 1-ss(g*1.4))
+    if t < K2+.3 or s_ > 0: _sonuk(T, k, 1., 1-ss(g*1.4))
     if g > .3: kardes(T, k, t, X=-128, Y=72, Z_=232., gul=.3, isik=1.)
     x, y, s = kadin(T, k, t, Y=SY-130*ss((t-K2+.1)/1.)*(1-ss((t-sz('K04', 'Demiş')+.4)/1.1)), kas=.95*ss((t-K1-.1)/.5)*(1-ss((t-K2+.2)/.6)), gul=.25*(t < K2)+.80*s_*(1-.45*ss((t-S2-1)/1.5)), bak=(.75*goz, .12*goz), agiz=konus(t)*(1-g), kirp=kirpma(t, .6, 4.1))
     h = ss((t-K2+.3)/.8)*(1-ss((t-K2-.8)/.6))
