@@ -43,7 +43,7 @@ def oda(t, z, son=None):
 def mektup_ac(t, z, w, M=None, soz='SUÇLU', ad_a=1.):
     M = tasi(560, 560)@don(-.035)@olc(1.02, .35+.65*w) if M is None else M; O = T(kagit(640, 800, 0), M); y = yazi_satiri(-190, -190, 380, 26, 7, 'agac', -.45); n = int(len(y)*ara(t, z['ad_']-.1, z['ad_']+.9)) if ad_a < 2 else len(y)
     O += T([p for i in range(4) for p in yazi_satiri(-240, -320+i*30, 480*(1 if i < 3 else .5), 8, 60+i)], M)+T(y[:n], M)+T([Parca(serit([(-215, -140), (0, -136), (215, -140)], (1, 3, 1), 5), 'agac', 7, ton=-.3, dikis=0)], M)
-    H_ = harfler(soz, 0, 60, 168, 'kizil', 'Cinzel_900Black.ttf')
+    H_ = harfler(soz, 0, 52, 142, 'kizil', 'Cinzel_900Black.ttf')
     for i in range(6):
         v = otur((t-z['suclu']-i*.055)/.32); G_ = [q for q in H_ if q.ad == f'harf{i}']
         if v > 0 and G_: c = np.vstack([q.P for q in G_]).mean(0); O += T([q.t(olc(1+.7*(1-v), cx=c[0], cy=c[1])).kop(kalk=(1-v)*1.5, a=min(1, v*3), ad='suclu%d' % i) for q in G_], M)
