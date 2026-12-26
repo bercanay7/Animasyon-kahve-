@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 26 Ara | Yeni merkez için: "senin için ne geçerliyse orada da … tamamen serbestsiniz, bütün süreç ve yaratıcılık size ait" (kullanıcı) | kalıcı | Yeni merkeze iletildi, `MERKEZ_DEVIR.md`'de yazılı. Kredi, telif, doğruluk ve git kuralları bunun dışında |
 | 26 Ara | "Bir de yeni merkez açalım mı" → "Tamamdır taşıyalım" (kullanıcı) | bitti | Devir notu `kanal/MERKEZ_DEVIR.md`; eski merkez arşivlenmedi |
 | 26 Ara | "Neona dinletmeyelim ben dinledim" (kullanıcı; Truva, Thor, Şahmeran, Kavalcı, Cem Sultan) | bitti | 29 Aralık'taki Neon dinletmesi iptal, `DURUM.md` düzeltildi |
 | 26 Ara | "Sıradaki film için yeni konular getir" (kullanıcı) | yapılıyor | Beş aday `analiz/2026-12-26-siradaki-film.md` (spoiler içerir); öneri **Mekanik Türk**, ikinci Nasreddin Hoca'nın mezarı. Kullanıcının seçimi bekleniyor |
