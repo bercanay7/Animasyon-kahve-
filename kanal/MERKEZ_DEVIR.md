@@ -14,8 +14,8 @@
 - Sevdiği iki şey: izleyicinin başına bir şey gelmesi ve cümle başına bir resim fikri.
 
 ## Şu an
-- **Yarım film yok.** Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı. Yayın günlerini ve yüklemeyi kullanıcı yürütüyor; hatırlatıcı kurulmaz. Hangisinin yayında olduğu `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur.
-- **Sıradaki film seçilmedi.** İlk beş aday kullanıcının ilgisini çekmedi (26 Aralık). İkinci tur: `analiz/2026-12-26-siradaki-film-2.md` (spoiler içerir), önerimiz Şehrazat. Kavalcı'daki "gizli figür" oyunu tekrarlanmaz.
+- **Yarım film yok.** Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat. Yayın günlerini ve yüklemeyi kullanıcı yürütüyor; hatırlatıcı kurulmaz. Hangisinin yayında olduğu `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur.
+- **Sıradaki film:** seçilmedi. Son film Şehrazat 26 Aralık'ta teslim edildi (`sehrazat/`, dersler `geriye_bakis.md`); kullanıcının izleme yorumu gelince oraya eklenir. Kesmek yerine dönüştürmek kullanıcının sevdiği dil (`kanal/FILM_YONTEMI.md`, 2. bölüm; kural değil).
 - **Neon dinletmesi yok:** kullanıcı bitmiş filmleri kendisi dinledi (26 Aralık). Yeni film için karar ayrıca verilir.
 
 ## Son üç filmde işe yarayan sıra
