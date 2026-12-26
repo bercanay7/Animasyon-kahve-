@@ -148,11 +148,15 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
             for a in (-1, 1): p.cz([(a*6, 312), (a*60, 292), (a*128, 296), (a*170, 326)], 5.); p.cz([(a*12, 258), (a*52, 248), (a*92, 262)], 3.6); p.cz([(a*12, 222), (a*42, 212), (a*70, 224)], 3.2)
             # göğüste yaldız kıvrımlar (minyatür bulutu)
             for a in (-1, 1): p.cz([(a*150, 340), (a*110, 318), (a*92, 336), (a*108, 350), (a*122, 340)], 3.2, SARI, .2, .2, al=.9)
-        # ---- sol kol: pençe
-        E_ = kr([(-190, 318), (-262, 250), (-244, 172)], [(-190, 318), (-288, 332), (-262, 288)], ss(float(bilek)))
-        kl = uzuv(E_, [74, 56, 36], 20); p.dol(kl, ((-280, 240), (-190, 260), NARC, TUR)); p.cz([(-214, 314), (E_[1][0]+10, E_[1][1]+12), (E_[2][0]+3, E_[2][1]+30)], 4)
-        bx, by = E_[2]; p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 15, SARI, .9, .9); p.cz([(bx-20, by+30), (bx+2, by+23), (bx+24, by+27)], 3.4, NARC, .9, .9)
-        for i in range(4): x = bx-19+i*12; p.dol(uzuv([(x+3, by+2), (x-3+i*2, by-22), (x+6+i*2, by-42)], [14, 12, 8]), TUR); p.dol(cok([(x+2+i*2, by-40), (x+10+i*2, by-42), (x+9+i*2, by-60)]), AK)
+        # ---- sol kol: pençe (elinde kılıç yoksa iki kol da)
+        bos_el = kilic <= .01 and not dalli
+        def pence(a):
+            E_ = kr([(-190*a, 318), (-262*a, 250), (-244*a, 172)], [(-190*a, 318), (-288*a, 332), (-262*a, 288)], ss(float(bilek)))
+            kl = uzuv(E_, [74, 56, 36], 20); p.dol(kl, ((-280*a, 240), (-190*a, 260), NARC, TUR) if a > 0 else ((190, 300), (300, 380), TUR, SARI)); p.cz([(-214*a, 314), (E_[1][0]+10*a, E_[1][1]+12), (E_[2][0]+3*a, E_[2][1]+30)], 4)
+            bx, by = E_[2]; B_ = [(bx-20*a, by+30), (bx+2*a, by+23), (bx+24*a, by+27)]; p.cz(B_, 15, SARI, .9, .9); p.cz(B_, 3.4, NARC, .9, .9)
+            for i in range(4): x = bx-19*a+i*12*a; p.dol(uzuv([(x+3*a, by+2), (x+(-3+i*2)*a, by-22), (x+(6+i*2)*a, by-42)], [14, 12, 8]), TUR); p.dol(cok([(x+(2+i*2)*a, by-40), (x+(10+i*2)*a, by-42), (x+(9+i*2)*a, by-60)]), AK)
+        pence(1)
+        if bos_el: pence(-1)
         # ---- sağ kol: kılıç başın üstünden geçer
         kk = ss(kol); dx, dy = kar(286, 296, kk), kar(226, 402, kk); hx, hy = kar(214, 246, kk)+112*math.sin(math.pi*kk), kar(150, 512, kk); c = kar(2.80, 2.93, kk)
         # palanın yayı: kabzadan uca kıvrılan ince çelik
@@ -160,7 +164,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
         def kilicla():
             q = egri([K_(8, -7), K_(120, -10), K_(240, -12), K_(340, -12), K_(400, -2), K_(446, 14), K_(396, 13), K_(330, 10), K_(230, 8), K_(120, 7), K_(8, 7)], True, .4); p.dol(q, AK, .22*kilic, 7); p.dol(q, (K_(0, 0), K_(400, 0), R('f2dcb0'), AK), kilic); p.cz([K_(24, 1), K_(150, 0), K_(280, 0), K_(400, 7)], 2., TUR, al=kilic); p.cz([K_(4, -28), K_(12, -12), K_(12, 12), K_(20, 28)], 9, SARI, .4, .4, al=kilic); p.cz([K_(-44, -6), K_(6, 0)], 11, NARC, .8, .8, al=kilic); p.dol(elips(*K_(-48, -7), 7), SARI, kilic)
             iz(p, (K_(10, -7), K_(210, -8), K_(400, -2), K_(446, 14), K_(206, 8), K_(10, 7)), u, v-54, 1, 1, 1.6)
-        kl = uzuv([(188, 312), (dx, dy), (hx, hy)], [76, 60, 40], 22); p.dol(kl, ((190, 300), (300, 380), TUR, SARI)); p.cz([(206, 310), (dx-14, dy-6), (hx-4, hy-20)], 4)
+        if not bos_el: kl = uzuv([(188, 312), (dx, dy), (hx, hy)], [76, 60, 40], 22); p.dol(kl, ((190, 300), (300, 380), TUR, SARI)); p.cz([(206, 310), (dx-14, dy-6), (hx-4, hy-20)], 4)
         # ---- baş
         gx, gy = bak; yu = 4*nf
         with p.yer(0, 386+yu, .98):
@@ -185,7 +189,7 @@ def cin(p, u=60., t=0., boy=1., kol=1., kiz_=1., bak=(0., -1.), al=1., keyif=0.,
             if DL > 0:
                 with p.icinde(cok([K_(DL, -160), K_(560, -160), K_(560, 200), K_(DL, 200)])): kl_ = kilic; kilic = 1.; kilicla(); kilic = kl_
             else: kilicla()
-        for i in range(4): p.dol(uzuv([K_(-34+i*8.6, -14), K_(-34+i*8.6, 12)], [10, 9]), TUR); p.cz([K_(-38+i*8.6, -12), K_(-38+i*8.6, 12)], 1.8)
+        for i in range(0 if bos_el else 4): p.dol(uzuv([K_(-34+i*8.6, -14), K_(-34+i*8.6, 12)], [10, 9]), TUR); p.cz([K_(-38+i*8.6, -12), K_(-38+i*8.6, 12)], 1.8)
         if DL > 1:                                                        # kılıç hurma dalına döner
             nn = max(2, int(25*min(1., DL/420))); X = [K_(l, 0) for l in np.linspace(0, min(420, DL), nn+1)]; p.cz(X, 5, YESK, .8, .1)
             for i in range(1, nn+1):

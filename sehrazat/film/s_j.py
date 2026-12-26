@@ -42,7 +42,7 @@ def _balikci(t):
         p.dol(elips(300, 306, 17), AK, .0)
         q = kar(230, KX, ss(cek)); y = kar(78, KY-18, ss(cek)); 
         if b > 0: 
-            with p.yer(KX, KY+126, .60): cin(p, 0, t, b, 0., 1., (kar(-.9, 0, ss((t-NAS+.6)/.6)), -.7), 1., agiz=.25+.75*konus(t) if K3 < t < Z['K03'][1] else .4, kilic=0., v=0, dalli=0., bilek=.35, kuy=8.)
+            with p.yer(KX, KY+126, .60): cin(p, 0, t, b, 0., 1., (kar(-.9, 0, ss((t-NAS+.6)/.6)), -.7), 1., agiz=.25+.75*konus(t) if K3 < t < Z['K03'][1] else .4, kilic=0., v=0, dalli=0., bilek=.35+.36*ss((t-NAS+.3)/.9)*(1-.6*ss((t-SCN)/1.2)), kuy=8.)
         kup(p, q, y, 1.0, 1., 1-kk, .16*math.sin(t*5)*(1-ac_)+.05*math.sin(t*22)*(1-kk)*ss((t-MUH-.5)/.4)); 
         if 0 < t-KIR_ < 1.2: w = t-KIR_; [p.dol(egri([(KX+(i-2)*46*w-6, KY+134+(150-46*abs(i-2))*w-190*w*w), (KX+(i-2)*46*w+7, KY+140+(150-46*abs(i-2))*w-190*w*w), (KX+(i-2)*46*w, KY+126+(150-46*abs(i-2))*w-190*w*w)], True, .2), MERC, 1-w/1.2) for i in range(5)]
         if ac_ < 1:                                                       # ağ: küpü sarar, sonra çözülür
@@ -69,7 +69,7 @@ def K_(t):
     return im if u <= 0 else np.clip(im+u*np.array([70, 120, 170], f32), 0, 255).astype(np.uint8)
 def _sonuk(T, k, a, yan=0.):
     """fener yerde: gece delikleri yanar (yan 1), sabah hepsi kara (yan 0)"""
-    x, y, z = k.pr([96., 0., 330.]); s = k.f/z*86/640
+    x, y, z = k.pr([88., 26., 392.]); s = k.f/z*86/640
     with T.yer(x-FX*s, y-(FY+318)*s, s):
         T.dol(elips(FX+10, FY+322, 190, 26), R('150a1c'), .02, .1, al=.7*a); T.dol(elips(FX, FY, 10), ALT, al=0); fener_govde(T, a, .9-.35*yan); D_ = tuple(kar(p_, q_, yan) for p_, q_ in ((22, 255), (14, 224), (10, 150))); D_ = R('%02x%02x%02x' % tuple(int(q_) for q_ in D_))
         for px, py, c, d in FP: T.dol(elips(px, py, (.7+3.1*c)*d*1.15), D_, .05, .1, .85*yan, .9*a)

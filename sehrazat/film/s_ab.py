@@ -24,7 +24,7 @@ def A(t):
     if g < 1:
         p = ilk_masal(min(t, S1+1.5)); u = (t+1.0)/(A0+1.4); res = dusur(k, p)*ss((u-.62)/.5); res = un(res, g); ben = topla(k, 'A', p, u, t) if t < CIN-.4 else None
     if t > S1+.5: a = ss((t-S1-1.7)/1.5); xy = kadin(T, k, t, gul=0., bak=(.3*(1-a), .35*(1-a))); a < .98 and el(T, xy[0]+(330-30*a)*xy[2], xy[1]+(20+620*a)*xy[2], 1.25*xy[2], rot=.42+.4*a, poz='yassi', yen=SEH_R['kaf'], isik=1.1)
-    eller(T, t, y=30, isik=kar(.55, 1., ss((t-CIN)/1.5)))
+    eller(T, t, y=30, isik=kar(.85, 1.15, ss((t-CIN)/1.5)))
     im = kare_(k, T, t, res, ben, .5, g*.95, ton=min(1., .35+t*1.2)); u = (t-AN['ad']+.25)/.45
     if u > 0: im = goz_kapagi(im, ss(u))
     return im

@@ -18,3 +18,13 @@
 - **K02–K04:** balıkçı masalı boyunca Şehrazat kareden çekilir, yalnız eli görünür; masal duvarı kaplasın ve son planda ona dönmek bir şey ifade etsin.
 - C03 göz kırpma: hızlanan kısımda kapak artık tam kapanmıyor (ilk dördü tam, sonrası yarım ve daha az). Tam kare saniyede dört–beş kez yanıp sönüyordu; ışığa duyarlı izleyici için sınır saniyede üç.
 - Kamera anahtarları saate göre yer değiştirirse artık sıçramıyor (`sahne.py` anahtar sırası en az 0,3 sn aralıkla korunur); gerçek ses gelince de geçerli.
+- **D, vezir:** eriyerek değişen dört vezir yerine tek figür: yorgun gelir, döner, yalvarırken küçülür, kızınca büyür, kapı olur. Erimelerde aynı kişi karede iki kez görünüyordu.
+- **F → G:** sola kayma yerine göz kırpma; vezir, tüccar ve Şehrazat üst üste biniyordu.
+- **G04, kılıç → dal:** kabzadan uca silinerek döner; iki resim üst üste binmez.
+- **Kavrayan eller:** parmaklar bitişik ve kıvrık; ayrık hâli ayak parmağı gibi okunuyordu.
+- **K03, küpteki cin:** kılıcı yok, iki eli de pençe. K01'de fener kralın elinin arkasında kalmasın diye duvara çekildi.
+
+## Müzik (26 Aralık)
+- Şehrazat'ın ezgisi (Uşşak) hep karar sesinden bir önce kesilir; karar sesi filmde bir kez, J05'te son delik açılırken duyulur.
+- Sönen pencerelerin çınlaması ile masalları çizen beneklerin çınlaması aynı seslerdir.
+- Gece cırcır böceği, sabah kuş sesi. I07'de gerçek sessizlik.
