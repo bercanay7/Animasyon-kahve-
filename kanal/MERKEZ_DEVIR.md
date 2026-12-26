@@ -1,7 +1,7 @@
 # Merkez (26 Aralık 2026)
 
 **Kullanıcının kararı (26 Aralık, kendi sözü: "Tamamdır taşıyalım"):** merkez yeni sohbete geçti.
-- **Yeni merkez:** `(yeni sohbet kendi kimliğini buraya yazar)`
+- **Yeni merkez:** `session_01DiDBPDYLzTt5dfzgo19gT3` (26 Aralık'tan beri)
 - **Eski merkez:** `session_01DiDBPC3jX6wY4PK4ERwZ8e` (13–26 Aralık). Arşivlenmedi; aşağıdaki "Yalnız eski ortamda duranlar" için açık bırakıldı. İş dağıtmaz, takvim tutmaz.
 - Önceki devir notları: `kanal/arsiv/`.
 
