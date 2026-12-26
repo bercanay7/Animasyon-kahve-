@@ -105,7 +105,7 @@ def I_kare(t):
     j = max(i for i, q in enumerate(DIZ) if q[0] <= t+1e-6); S = .52; i = j
     if DIZ[1][0] <= t < DIZ[2][0]: d = ss((t-DK0)/.8); im = np.clip(I_oda(t, False).astype(f32)*(1-d)+5*d, 0, 255).astype(np.uint8) if d < 1 else al_(1)      # oda kararır, eller kalır
     else:
-        while i > 2 and t-DIZ[i][0] < S: i -= 1
+        while i > 1 and t-DIZ[i][0] < S: i -= 1
         im = al_(i); par = None
         for n in range(i+1, j+1):
             u = np.clip((t-DIZ[n][0])/S, 0, 1); r = 10+1560*ss(u)**1.5*.5+1560*u**2.2*.5; P = _kemer(*MRK[n], r); m = poli(P, 1.6); im = np.clip(im.astype(f32)*(1-m)+al_(n).astype(f32)*m, 0, 255).astype(np.uint8); im = perdele(im, ekran_cizgi(P, 5+r*.012, (1., .74, .36), .8*(1-ss((u-.6)/.4)) if DIZ[n][1] is not None else .22*(1-u)))

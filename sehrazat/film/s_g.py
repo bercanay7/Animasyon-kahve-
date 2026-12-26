@@ -86,10 +86,14 @@ def G(t):
     # cinin iki elinden akan kızıl ışık: duvar, zemin, bizim iki elimiz
     par = ss((t-OLD-.55)/.7)*(1-.85*ss((t-VZG+.2)/1.3))*(1-ss((t-G6)/.8)); ak = (t-OLD+.35)/1.35
     if 0 < ak < 2.2:
-        I_ = np.zeros((PH, PW, 3), f32); n = 240; q = np.arange(n)/n; g = np.clip((ak-q)/.10, 0, 1)*np.clip((q-(ak-1.05))/.25, 0, 1)
+        n = 90; q = np.arange(n)/(n-1); g = np.clip((ak-q)/.16, 0, 1)*np.clip((q-(ak-1.05))/.35, 0, 1); s, c = _yuzey(); r = np.random.default_rng(12).uniform(0, 1, (70, 4))
         for d, (u0, v0) in ((-1, (CNX-262, 300.)), (1, (CNX+262, 300.))):
-            A, C_ = k.pr([duvar([u0, v0])[0]])[0, :2], np.array((960+d*800., 985.)); b1, b2 = np.array((A[0]+d*30, kar(A[1], C_[1], .62))), np.array((960+d*560., kar(A[1], C_[1], .93))); s_ = q[:, None]; P = (1-s_)**3*A+3*(1-s_)**2*s_*b1+3*(1-s_)*s_**2*b2+s_**3*C_; P[:, 0] += 12*np.sin(q*14-t*6)*np.sin(np.pi*q); I_ = I_+ekran_benek(P, 9+40*q**1.4, g*.5, (1., .15, .04))
-        ust = yay(I_, 7)*.55+yay_buyuk(I_, 40)*1.1
+            A, C_ = k.pr([duvar([u0, v0])[0]])[0, :2], np.array((960+d*800., 985.)); b1, b2 = np.array((A[0]+d*30, kar(A[1], C_[1], .62))), np.array((960+d*560., kar(A[1], C_[1], .93))); yol_ = lambda q: (lambda s_: (1-s_)**3*A+3*(1-s_)**2*s_*b1+3*(1-s_)*s_**2*b2+s_**3*C_)(np.atleast_1d(q)[:, None])
+            for h in range(5):                                            # beş ince alev ipliği, birbirine dolanarak iner
+                P = yol_(q); a = q*(7+h*1.3)-t*(3.4+.5*h)+h*1.9; P[:, 0] += (16+44*q)*np.sin(a)*np.sin(np.pi*np.clip(q, 0, 1))**.7; P[:, 1] += 9*np.cos(a*1.3)*np.sin(np.pi*q)
+                for m in range(n-1): g[m] > .02 and c.drawLine(*map(float, P[m]), *map(float, P[m+1]), skia.Paint(AntiAlias=True, StrokeCap=skia.Paint.kRound_Cap, StrokeWidth=float((2.2+1.3*(h % 3))*(.5+1.1*math.sin(math.pi*min(1, q[m]+.08)))), Color4f=skia.Color4f(1., (.34, .52, .24, .66, .42)[h], (.08, .16, .05, .26, .12)[h], float(g[m]*(.95, .7, .8, .6, .9)[h]))))
+            u = (r[:, 0]+t*(.35+.4*r[:, 1])) % 1.; P = yol_(u); gg = np.clip((ak-u)/.16, 0, 1)*np.clip((u-(ak-1.05))/.35, 0, 1); [gg[m] > .05 and c.drawCircle(float(P[m, 0]+(r[m, 2]-.5)*150*u[m]), float(P[m, 1]+(r[m, 3]-.5)*70), 1.6+2.*float(r[m, 1]), skia.Paint(AntiAlias=True, Color4f=skia.Color4f(1., .62, .24, float(gg[m])))) for m in range(70)]
+        I_ = _dizi(s); ust = I_*1.1+yay_buyuk(I_, 10)*.9+yay_buyuk(I_, 46)*.8
     # kadın
     cz = ss((t-SH1+.35)/.7); kad = max(cz, (1-ss((t-G2+.1)/.7))*(t < G5)); kd = dict(kas=.7*f(G7+.2, G8+1.5)+.15, gul=.12+.35*f(BLK_, G9)+.25*ss((t-G9)/1.), bak=(0, 0))
     if kad > .01:
@@ -97,7 +101,7 @@ def G(t):
         if h > .02 and t < G2+1: el(T, x+335*s, y+kar(620, 0, h)*s, 1.2*s, rot=.40+.05*math.sin(t*2), poz='yassi', yen=SEH_R['kaf'], isik=1.3)
         if h2 > .02: el(T, x+335*s, y+kar(620, 20, h2)*s, 1.2*s, rot=.42, poz='acik', yen=SEH_R['kaf'], isik=1.3)
     if SH0 < t < SH1+.8:                                                  # tüccarın çizgisi kopar, anlatanın çizgisi olur
-        TK = Tuval(); kadin(TK, k, t, **kd); P1 = tkontur(TK.al(), 420)/OLC; P0 = k.pr(duvar(cm(kontur(_hz('ot2', lambda q: _tuc_otur(q, SH0, 0.))[0], 420), _VG['ot2'][0].shape[1]/800.))[0])[:, :2]; r = np.random.default_rng(8).uniform(0, 1, (420, 3)); P1 = hizala(P0, P1); w = np.clip((t-SH0)/(SH1-SH0)*1.4-r[:, 0]*.4, 0, 1); w = (w*w*(3-2*w))[:, None]; P = P0*(1-w)+P1*w; P = P+np.stack([np.cos(r[:, 1]*6.28+t*2), np.sin(r[:, 1]*6.28+t*2)], -1)*60*np.sin(np.pi*w)*r[:, 2:]; I_ = ekran_benek(P, 3.6, ss((t-SH0)/.25)*(1-ss((t-SH1-.15)/.6)), (1., .74, .36)); I_ = I_*2.+yay_buyuk(I_, 12)*1.6; ust = I_ if ust is None else ust+I_
+        TK = Tuval(); kadin(TK, k, t, **kd); P1 = tkontur(TK.al(), 420)/OLC; P0 = k.pr(duvar(cm(kontur(_hz('ot2', lambda q: _tuc_otur(q, SH0, 0.))[0], 420), _VG['ot2'][0].shape[1]/800.))[0])[:, :2]; P1 = hizala(P0, P1); w = np.clip((t-SH0)/(SH1-SH0)*1.35-.35*(.5+.5*np.cos(np.arange(420)/420*6.283)), 0, 1); w = (w*w*(3-2*w))[:, None]; P = P0*(1-w)+P1*w; gz = ss((t-SH0)/.25)*(1-ss((t-SH1-.15)/.6)); I_ = ekran_cizgi(P, 5, (1., .66, .30), gz, 12, 1.1); r = np.random.default_rng(8).uniform(0, 1, (120, 3)); Q = P[(r[:, 0]*419).astype(int)]+np.stack([np.cos(r[:, 1]*6.28+t*2), np.sin(r[:, 1]*6.28+t*2)], -1)*46*np.sin(np.pi*w[(r[:, 0]*419).astype(int)])*r[:, 2:]; I_ = I_+ekran_benek(Q, 2.4, gz*.7, (1., .58, .24)); ust = I_ if ust is None else ust+I_
     if t > G9-.5: kardes(T, k, t, X=DX+22, Y=DY-95*(1-ss((t-G9+.4)/.9)), Z_=DZ_+34, gul=.4, isik=1.)
     cik = 96*ss((t-G6-1.1)/1.2)*(1-ss((t-BLK_+.42)/.5)); br = ss((t-G9-.1)/.8); yy = 28-150*f(VZG-.35, BLK_-.1, .9); w0 = 1-ss((t-s_ef.KZ1-.1)/.5)
     if br < 1: eller(T, t, y=yy, cik=cik, it=30*ss((t-G6-1.)/.8)*(1-ss((t-BLK_+.5)/.6)), par=par, isik=kar(.62, 1, kad), nesne=True) if br <= 0 else (kilic(T, y=yy+3.2*math.sin(t*1.35)+1.6*math.sin(t*.7), x=1.5*math.sin(t*.9)), eller(T, t, y=yy+330*br, nesne=False))
