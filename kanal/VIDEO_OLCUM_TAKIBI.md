@@ -117,10 +117,28 @@ Kaynak: Studio Since published (20:21 TSİ, 23 Aralık 20:00 TSİ yayın saatine
 
 Kaynak: Studio First 7 days video performance, 25 Aralık 20:22 TSİ, 18 Aralık 20:00 yayını (yaklaşık 168s22dk). Aynı saat civarı Since published ek anlık rapor: 0:30 %54,4; Browse/Suggested/Search view payı %36,2/%57,2/%1,5; abone dışı izlenme süresi %76,2; A/B üç kapak sürüyor. Bu ek değerler kesin 7g tablosuyla aynı zaman kapsamı olmayabilir.
 
+## 26 Aralık 2026 — Shorts ölçümleri (12:19–12:21 TSİ)
+
+### Shorts — 48s birikimli anlık kayıt
+
+| Short (ID) | Yaş | Görüntüleme | Engaged views | Shorts akışında gösterilme | Stayed to watch % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---|---:|---|---|
+| Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) | ~48s20dk | 1647 | 691 | — | 47,1 | 0:19 | 60 | Mitoloji/masal | Halk masalları |
+
+Kaynak: 24 Aralık 12:00 TSİ planına göre ~48s20dk; Studio listesinde 24 Aralık Public doğrulandı, saat önceki yayın planından. Liste 1647, Insights Since published ≈1,6 bin; 4,7 saat ve +1 abone, Shorts feed view payı %92,7; arama %5,0. Engagement Since published: %52,9 kaydırdı. Akış gösterim sayısı ayrı verilmedi; thumbnail gösterimi onun yerine kullanılmadı. First 24 hours raporunda 1597 views, ayrı pencere; yaşayan anlık veriler işleme gecikmesi nedeniyle birebir örtüşmeyebilir. Kayan gerçek zamanlı 1200 (son 48 saat) ilk 48s olarak kullanılmadı.
+
+### Shorts — 7g kontrolü (Marcus, geçici; kesin 7g henüz yok)
+
+| Short (ID) | Yaş/kapsam | Görüntüleme | Engaged views | Shorts akışında gösterilme | Stayed to watch % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---|---:|---|---|
+| Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) | 19 Aralık public; 26 Aralık 12:21 TSİ Since published, saat kesinleşmedi | 2275 | 983 | — | 53,4 | 0:28 | 64 | Felsefe/düşünür | Tarih, yanlış atıf |
+
+Studio liste 2275, Insights Since published ≈2,2 bin; 8,3 saat, +5 abone, 35 beğeni, Shorts feed view payı ≈%79. First 7 days video performance tablosunda henüz yer almıyor; kesin 7g metrikleri için sonraki kontrol, geçici satırı 7g medyanına katma. First 24 hours ayrı pencere: 1923 views, 931 küçük resim gösterimi, %8,4 TO, 0:27 AVD, %63,2 APV. 7g raporu çıkınca tamamla; 48h rolling 20 yalnız son 48 saattir.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
-- 7g henüz dolmamış uzunlar (25 Aralık 20:23 TSİ kontrolü): Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs, 25 Aralık 20:00 public). Kırmızı Başlıklı Kız ve Öldüren Şaka için 48s de bekliyor.
-- Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) 7g; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s ve 7g; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s ve 7g bekliyor. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
+- 7g henüz dolmamış uzunlar (26 Aralık 12:21 TSİ kontrolü): Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs, 25 Aralık 20:00 public). Kırmızı Başlıklı Kız ve Öldüren Şaka için 48s de bekliyor.
+- Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g raporu için yeniden kontrol; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, Orfeus’un Hikâyesinde Bir Hile Var (HJjNwHm13RA) 26 Aralık public, 48s ve 7g bekliyor. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
 - Truva Atı: yayımlandığı doğrulanınca olağan 48s/7g dışında bir kez 24s ve 72s birikimli ölçüm de alınacak; 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
 
 ## 24 Aralık erişim teşhisi (ayrı, ilk 24 saat referansı)
