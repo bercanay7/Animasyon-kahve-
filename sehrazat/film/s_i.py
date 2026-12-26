@@ -120,7 +120,7 @@ def I_kare(t):
 # ---------------------------------------------------------------- telefon
 def _cerceve_yol(u, a):
     """çeliğin ışığı: kabzadan çıkar, karenin (sonra telefonun) kenarını iki yandan dolaşır, tepede birleşir. a 0..1"""
-    x0, y0, x1, y1 = [kar(p, q, w) for p, q, w in zip((6., 6., 1914., 1006.), EKR, (u, u, u, ss(u*2)))]; r = 6+50*u; q = skia.Path(); q.addRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), r, r)); m = skia.PathMeasure(q, False); L = m.getLength(); P = np.array([(o.x(), o.y()) for o in (m.getPosTan(L*i/400)[0] for i in range(400))]); i0 = int(np.argmin(np.hypot(P[:, 0]-KLC-50, P[:, 1]-y1))); n = int(200*a); i = np.arange(i0-n, i0+n+1) % 400; return P[i]
+    x0, y0, x1, y1 = [kar(p, q, w) for p, q, w in zip((6., 6., 1914., 1006.), EKR, (u, u, u, ss(u*2)))]; r = 6+10*u; q = skia.Path(); q.addRRect(skia.RRect.MakeRectXY(skia.Rect(x0, y0, x1, y1), r, r)); m = skia.PathMeasure(q, False); L = m.getLength(); P = np.array([(o.x(), o.y()) for o in (m.getPosTan(L*i/400)[0] for i in range(400))]); i0 = int(np.argmin(np.hypot(P[:, 0]-KLC-50, P[:, 1]-y1))); n = int(200*a); i = np.arange(i0-n, i0+n+1) % 400; return P[i]
 def I_tel(t, u=None, ekran=None):
     """başparmak kılıcı iter; çeliğin ışığı uzar, ekranın kenarı olur. Eller aynı eller"""
     ger = u is not None; u = ss((t-I10+.92)/1.25) if u is None else u; e = I_oda(t, False) if ekran is None else ekran; im, ya = telefon_yap(e, t, u); a = 0. if ger else 1-ss((u-.05)/.35); T = Tuval(); it = 0. if ger else ss((t-TL0-.05)/.35)*(1-ss((t-TL0-.95)/.5)); ck = 0. if ger else ss((t-TL0-.10)/.40)
