@@ -223,7 +223,8 @@ class Donus:
                 if v <= .001: O.append((s.e[j]/nA, p)); continue
                 d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
                 DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z_*abs(2*v-1) for z_ in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; N_ = dict(delik=None, kes=None, ton=ton, kalk=h*(.12 if gr else .7), yon=y, dikis=dk)
-                if q.kes is not None: ck = q.kes.mean(0); N_['kes'] = ck+(q.kes-ck)*(1+5*(1-v)**1.6)
+                if q.kes is not None and p.kes is not None and np.abs(p.kes.min(0)-q.kes.min(0)).max()+np.abs(p.kes.max(0)-q.kes.max(0)).max() < 5: N_['kes'] = q.kes          # aynı pencerede yerinde duran
+                elif q.kes is not None: ck = q.kes.mean(0); N_['kes'] = ck+(q.kes-ck)*(1+5*(1-v)**1.6)
                 if p.tas == q.tas: O.append((z, (p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, a=al, **N_)))
                 else: O.append((z, p.kop(P=R, D=DP, a=al, **N_))); w = ara(v, .25, .75); O += [(z+1e-7, q.kop(P=R, D=DQ, a=w*al, **N_))] if w > 0 else []
             elif yas(q) or q.ad == 'yeni':

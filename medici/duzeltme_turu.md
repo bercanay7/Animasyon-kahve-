@@ -74,3 +74,4 @@ Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (nede
 - [x] 2:34 havada duran tabak ve mum: masa geçişte birlikte geliyor
 - [x] 19:10 cami ve kubbe parçalanmıyor, bütün döner
 - [x] Kendi bulduğum: geçişte masanın önündeki kol gövdeden ayrı dönüyordu, mermer yüzler dağılıyordu
+- [x] Kendi bulduğum (üç saniyede bir kareyle baştan sona tarama): 17:01'de örülmüş duvar geceden güne geçerken küçülüp büyüyordu, yerinde duruyor; 13:13'te taç giyen kişi saydamlaşıyordu, levha gibi dönüyor; 7:04'te penceredeki adam filmin başka bir kişisine benziyordu, rengi ayrıldı

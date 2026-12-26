@@ -64,7 +64,7 @@ def tuglalar(v, geri=False):
     """v: 0 açık, 1 örülü. her tuğla sırayla"""
     N_ = kemer(960, 880, 420, 610, .3); O = []; n = len(_TUG)
     for q, (j, i, x, y) in enumerate(_TUG): w = min(1., max(0., (v*1.12-q/n)*9)); O += [Parca(kutu(x, y, 82, 46), 'tugla', 8420+q, None, .8, -.18+.08*math.sin(q*2.3), (.1, .3, .1), dikis=.8, a=min(1, w*2), kalk=1.2*(1-otur(w))).t(tasi(0, -150*(1-otur(w))))] if w > 0 else []
-    return kirp(O, N_)
+    return etiket(kirp(O, N_), 'tugla')
 def hucre(t, v, g=1.):
     N_ = kemer(960, 880, 420, 610, .3); P = uygula(tasi(960, 872-738*.74)@olc(.74), siluet(tam('galileo'))); O = list(_kul)+[Parca(kemer(960, 884, 470, 660, .3), 'gri', 8401, ton=-.12, dikis=1.1), Parca(N_, 'kara', 8402, ton=-.3, dikis=1.)]
     return O+gorun(yildizli(P, t), 1-ara(v, .01, .10))+[Parca(daire(x_, y_, 3.4+1.2*math.sin(t*2+x_), n=10), 'fildis', 8480+i, ton=.5, dikis=0, a=ara(v, .02, .12), parla=0) for i, (x_, y_) in enumerate(((842, 470), (930, 410), (1010, 500), (1082, 430), (880, 590), (985, 640), (1068, 600), (836, 720), (945, 760), (1050, 740)))]+tuglalar(max(0, (v-.10)/.90))
