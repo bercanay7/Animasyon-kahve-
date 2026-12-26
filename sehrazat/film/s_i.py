@@ -58,9 +58,9 @@ def _ic_oda(t, k):
     s_ = ss((t-KIZ4+.55)/1.1)
     if s_ > 0: _kadin_i(T, k, t, SY-150*(1-s_), isik=1.25*s_)
     eller(T, t, y=26, isik=ss((t-I4-.05)/.5), x=0); fe = .20+.55*ss((t-I4)/.6)+.20*s_; return birles(k, T, bosta(k, t, .55*ss((t-MSL+.3)/.8)), None, fe, g, t=t)
-def _yapistir(R0, R1, H, al=1., parla=0.):
+def _yapistir(R0, R1, H, al=1., parla=0., isi=1.):
     """R1'i R0'ın duvarındaki dörtgene ışık olarak düşürür"""
-    W_ = cv2.warpPerspective(R1, H, (PW, PH), flags=cv2.INTER_AREA); m = np.zeros((PH, PW), np.uint8)+255; m = cv2.warpPerspective(m, H, (PW, PH)); m = cv2.GaussianBlur(m, (0, 0), 1.6*OLC+.3).astype(f32)[..., None]/255*al; hd = cv2.GaussianBlur(cv2.resize(m[..., 0], (PW//8, PH//8)), (0, 0), 5*OLC+1); hd = cv2.resize(hd, (PW, PH))[..., None]*(1-m); return np.clip(R0*(1-m)+np.minimum(255, W_*np.array([.98, 1.08, 1.16], f32)*(1+parla)+3)*m+hd*np.array([10, 22, 34], f32)*(1+3*parla), 0, 255).astype(np.uint8)
+    W_ = cv2.warpPerspective(R1, H, (PW, PH), flags=cv2.INTER_AREA); m = np.zeros((PH, PW), np.uint8)+255; m = cv2.warpPerspective(m, H, (PW, PH)); m = cv2.GaussianBlur(m, (0, 0), 1.6*OLC+.3).astype(f32)[..., None]/255*al; hd = cv2.GaussianBlur(cv2.resize(m[..., 0], (PW//8, PH//8)), (0, 0), 5*OLC+1); hd = cv2.resize(hd, (PW, PH))[..., None]*(1-m); return np.clip(R0*(1-m)+np.minimum(255, W_*(1+np.array([-.02, .08, .16], f32)*isi)*(1+parla)+3*isi)*m+hd*np.array([10, 22, 34], f32)*(1+3*parla), 0, 255).astype(np.uint8)
 def _kose(k): return np.array([k.pr([RU+a*RW/2, RV+b*RH/2, Z1])[:2] for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))], f32)
 def _nokta(k, g): I_ = ekran_benek([_delik(k)], 7+5*g, g, (1., .84, .52)); return I_*1.6+yay_buyuk(I_, 26)*2.6
 def _Hk(K): return cv2.getPerspectiveTransform(np.float32([[0, 0], [PW, 0], [PW, PH], [0, PH]]), np.float32(K)*OLC)
@@ -78,15 +78,15 @@ def I_oda(t, el=True):
     if t < MSL+1.4:
         L1 = _ic_oda(t, k); a2 = ss((t-MSL)/.9); R1 = L1
         if a2 > 0:
-            for _ in range(3): R1 = _yapistir(L1, R1, H, a2)
+            for _ in range(3): R1 = _yapistir(L1, R1, H, a2, .22)
     else:
-        for _ in range(4): R1 = _yapistir(R0, R1, H, 1.)
+        for _ in range(4): R1 = _yapistir(R0, R1, H, 1., .22)
     q = 3.*ss((t-DAL)/(NOK-DAL))
     if q <= 0 or q >= 3:
         im = _yapistir(R0, R1, H, 1-ss((gz-.90)/.1), .22*(1-ss(gz/.3))+1.6*ss((gz-.5)/.4)); gz > .6 and (im := perdele(im, _nokta(k, ss((gz-.6)/.4)))) is None; pg = 1-ss((t-IO)/.8)
         if pg <= 0: return im
         p = Perde(); _sayfa(p, RU, RV, 1., t, 13); T = Tuval(); _kadin_i(T, k, t); _el(T, t); return cv2.addWeighted(kare_(k, T, t, dusur(k, p), bosta(k, t, .55), .9), pg, im, 1-pg, 0)          # boş yaprağın ışığı odaya açılır
-    f = q % 1; w, V = np.linalg.eig(H); c = [np.real(V[:, i]/V[2, i]) for i in range(3)]; c = [x[:2] for x in c if 0 < x[0] < PW and 0 < x[1] < PH]; c = c[0] if c else np.array([PW*.66, PH*.4]); pt = lambda *P: cv2.perspectiveTransform(np.float32([P]), H)[0]; a_, b_ = pt((PW, 0), (0, 0)); sg = np.linalg.norm(a_-b_)/PW; S = sg**(-f); M = np.array([[S, 0, c[0]*(1-S)], [0, S, c[1]*(1-S)], [0, 0, 1.]]); D = cv2.warpPerspective(R0, M, (PW, PH)); return _yapistir(D, R1, M@H, 1., .22)
+    f = q % 1; w, V = np.linalg.eig(H); c = [np.real(V[:, i]/V[2, i]) for i in range(3)]; c = [x[:2] for x in c if 0 < x[0] < PW and 0 < x[1] < PH]; c = c[0] if c else np.array([PW*.66, PH*.4]); pt = lambda *P: cv2.perspectiveTransform(np.float32([P]), H)[0]; a_, b_ = pt((PW, 0), (0, 0)); sg = np.linalg.norm(a_-b_)/PW; S = sg**(-f); M = np.array([[S, 0, c[0]*(1-S)], [0, S, c[1]*(1-S)], [0, 0, 1.]]); D = cv2.warpPerspective(R0, M, (PW, PH)); g_ = 1-ss((f-.15)/.85); return _yapistir(D, R1, M@H, 1., .22*g_, g_)          # içeri girdikçe oda kendi ışığına kavuşur: katlar arasında sıçrama olmaz
 # ---------------------------------------------------------------- filmin kendi kareleri: hiç kesilmez, pencereler birbirinin içinden açılır, eller kıpırdamaz
 YUZ = sz('I08', 'Kralın'); KIL = sz('I09', 'Kılıç'); GIT = sz('I09', 'Gitmedin'); SENI = sz('I09', 'dinledikçe')-.45; DK0 = I8-.45; TL0 = I10-1.60
 DIZ = [(DK0, 'oda'), (DK0+.02, None), (sz('I08', 'başından')-.30, 1.9), (sz('I08', 'beri')+.16, s_h.IC2+1.35), (YUZ-.22, None),

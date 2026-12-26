@@ -15,5 +15,13 @@
 - Parlayan renk iki kat verilince yeşil kanal önce dolmuyor, turuncu sarı-yeşile kayıyor. Işıkta renk, güç verilmeden önce koyu seçilir.
 - `ss()` dizide çalışmaz, `a` adı hem saydamlık hem levha için kullanılmaz: ikisi de yarım saat yedi.
 
+## Taze gözlerin öğrettiği
+- **Nesnenin milleti var.** Yuvarlak tablalı, sarmalı kabzalı kılıç üç kişiye de "katana" dedirtti. Eğri kın, aşağı dönen boynuz kabza, S biçimli siper koyunca film yerine oturdu. Dönem eşyası üslup karesinde büyük boyda denetlenmeli, film bittikten sonra değil.
+- **Elde ne olduğu bir hikâyedir.** Kral kılıcı bir yerde bırakıyor, yirmi saniye sonra kılıç açıklamasız elindeydi. Şimdi masal başlayınca kılıç geri geliyor, pişmanlıkta gerçekten düşüyor. Her filmde "baş kişinin elinde ne var" diye baştan sona tek satırlık bir çizelge tutulmalı.
+- **Boş yer ölüm diye okunuyor.** Anlatıcının minderi gündüz boş kalınca izleyen "öldürüldü" sandı. Giden kişi yerinde solar, dönen kişi aynı yerde belirir.
+- **Benek kalabalığı biçim çiziyor.** Saça konan bin benek sarı peruğa benzedi. Benek hedefe varınca söner; yalnız birkaçı kalır.
+- **Söz "uyku girmiyor" derken göz kapanmaz.** Kapak ağır iner, yarıda birden açılır.
+- Pencere içinde pencere en çok iki kez üst üste açılır; dördüncüde kimse neye baktığını bilmiyor.
+
 ## Denetlenemeyen
 - Neon ve Carbon bu ortamda kurulu değildi (giriş kodu gerekiyor); yerlerine filmi bilmeyen iki göz baktı. Sesi hiçbir göz dinlemedi, yalnız ölçüldü.
