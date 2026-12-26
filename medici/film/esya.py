@@ -74,8 +74,12 @@ def yazi_satiri(x, y, w, k=9, s=0, tas='agac', ton=-.5):
     while u < w: g = k*(1.6+3.4*r.random()); g = min(g, w-u); O.append(Parca(serit([(x+u, y+r.random()*3), (x+u+g*.4, y-k*.4*r.random()), (x+u+g*.8, y+k*.3*r.random())], (.6*k/4, k*.42, .5*k/4), 3), tas, s*30+len(O), ton=ton, dikis=0, parla=0)); u += g+k*1.1
     return O
 def sikke(x=0, y=0, r=26, tas='altin', s=0, ton=0., yuz_=True):
-    O = [Parca(daire(x, y, r, n=30), tas, 800+s, None, .5, ton-.08, (.8, .4, .25), dikis=.8), Parca(daire(x, y, r*.80, n=26), tas, 801+s, None, .5, ton+.06, (-2.3, .35, .2), dikis=.45)]
-    return O+([_p([(x-r*.05+r*.42*math.cos(a)*(1 if k % 2 else .45), y+r*.45*math.sin(a)*(1 if k % 2 else .45)) for k, a in enumerate(np.linspace(0, 6.2832, 13)[:-1])], tas, 802+s, ton-.2, dikis=.3)] if yuz_ else [])
+    n = int(min(96, max(26, r*.7))); O = [Parca(daire(x, y, r, n=n), tas, 800+s, None, .5, ton-.08, (.8, .4, .25), dikis=.8), Parca(daire(x, y, r*.80, n=n), tas, 801+s, None, .5, ton+.06, (-2.3, .35, .2), dikis=.45)]
+    return O+(zambak(x, y, r, tas, 802+s, ton-.24) if yuz_ else [])
+def zambak(x, y, r, tas, s, ton):
+    """Floransa'nın zambağı: florinin üstündeki çiçek"""
+    g = lambda P, k, sert=(): _p([(x+r*a, y+r*b) for a, b in P], tas, s+k*.1, ton, dikis=.3, n=6, sert=sert); yan = [(.08, .12), (.17, -.16), (.36, -.38), (.58, -.22), (.52, .02), (.40, -.08), (.31, -.02), (.24, .12)]; alt = [(.08, .22), (.22, .22), (.38, .34), (.30, .46), (.14, .34)]; ay = lambda P: [(-a, b) for a, b in P]
+    return [g(yan, 1), g(ay(yan), 2), g(alt, 3), g(ay(alt), 4), g([(-.05, .22), (.05, .22), (.08, .40), (0, .60), (-.08, .40)], 5, (3,)), g([(0, -.62), (.17, -.30), (.09, .12), (-.09, .12), (-.17, -.30)], 6, (0,))]
 def yatik(x, y, r, tas='altin', s=0, ton=0.): return [Parca(np.vstack([daire(x, y+r*.17, r, r*.30, 18, 0, math.pi), daire(x, y, r, r*.30, 18, math.pi, 2*math.pi)]), tas, 810+s, ton=ton-.28, yon=(0, .4, .2), dikis=.6), Parca(daire(x, y, r, r*.30, 26), tas, 811+s, ton=ton+.08, dikis=.6)]
 def yigin(x, y, n, r=26, tas='altin', s=0, ton=0.): j = R(s+5); return [q for i in range(n) for q in yatik(x+(j.random()-.5)*r*.18, y-i*r*.24, r, tas, s+i*2, ton-.05*(i % 2))]
 def torba(x=0, y=0, k=1., ac=1., s=0, tas='agac', ton=-.10, bant='altin'):
@@ -151,7 +155,7 @@ def defter_sayfa(n=8):
     for i in range(n):
         x = goz_yer(i); O += [Parca(kemer(x, 566, 372, 520, .5), 'altin', 1220+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(kemer(x, 556, 344, 494, .5), 'karanlik', 1240+i, .1, 1., -.1, (1.57, .3, .0), dikis=.8)]
         O += [Parca(daire(x, 696, 82, n=40), 'fildis', 1260+i, ton=-.20, yon=(-2.3, .3, .2), dikis=.9), Parca(daire(x, 928, 116, n=50), 'altin', 1280+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(daire(x, 928, 102, n=50), 'karanlik', 1300+i, .1, 1., -.05, dikis=.8)]
-        O += [Parca(serit([(x-250, 40), (x-250, 560), (x-250, 1080)], 5, 3), 'altin', 1320+i, ton=-.25, dikis=.5)]+[Parca(yildiz_(x-250, y, 17), 'kizil', 1340+i*3+j, dikis=.6) for j, y in enumerate((150, 640, 1000))]
+        O += [Parca(serit([(x-250, 40), (x-250, 560), (x-250, 1080)], 5, 3), 'altin', 1320+i, ton=-.25, dikis=.5)]+[Parca(A((x-250, y-15), (x-239, y), (x-250, y+15), (x-261, y)), 'kizil', 1340+i*3+j, dikis=.6) for j, y in enumerate((150, 640, 1000))]
     return O
 def goz_ic(i): return kemer(goz_yer(i), 556, 344, 494, .5)
 def goze(L, i, k=.60, dy=0, dx=0): return kirp(T(L, tasi(goz_yer(i)+dx, 262+dy)@olc(k)), goz_ic(i))     # boydan kişinin üstü göze sığar
