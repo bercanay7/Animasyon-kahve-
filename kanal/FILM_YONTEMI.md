@@ -23,6 +23,7 @@ Sınaması: oyun konunun kendisinden mi çıkıyor (Kavalcı'da en eski metin "g
 - En çok üç fikir. İzleyici konuyu bilmiyor, bir kez ve hızlı izliyor; arkadaşa anlatır gibi. Vurucu cümle yalnız iki üç büyük anda.
 - **Her cümlenin altına bir RESİM satırı:** kameranın yapamayacağı, resmin yapabileceği tek bir olay (sakal yılları sayar, akan farelerin sırtları dalga olur, avuçta kapanan para kurşuna döner). "Adam konuşur" resim fikri değildir. Örnek biçim: `kavalci/senaryo.md`.
 - Bölümler arası geçiş de senaryoda yazılır: eski resmin bir parçası yenisinin parçası olur.
+- **Kesmek yerine dönüştürmek (kullanıcının gözü, 26 Aralık, Şehrazat; kural değil, tercih):** "sahne içindeki bir şeyden başka bir şeye bağlayarak böyle hepsinin birbirine dönüşüp geçişlerin yapılması çok daha yaratıcı ve izlenebilesi yüksek geliyor"; "Çok estetik ve hani canlı durdurtuyor." Yeni filme buradan başlanır. Dönüşümün anlamı olsun: iki şey aynı fikri paylaşıyorsa birbirine döner (kılıç → kapı aralığı), yalnız süs olsun diye dönmez. Kesme yasak değil; sert bir an istendiğinde bilerek saklanır. Zincir önce yazıyla kurulur, araç hazır: `sehrazat/film/donus.py`.
 - Kör bir okur bir kez okur, takıldığı yer düzelir. Sonra metin kilitlenir.
 
 ## 3. Üslup karesi ve motor
