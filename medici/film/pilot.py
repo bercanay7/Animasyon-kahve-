@@ -15,18 +15,18 @@ _duv = cinili(-40, -20, 1980, 1100)
 def s_fatih(t):
     W_ = kemer(450, 800, 470, 620, .9); M = T(istanbul()+dalga(t, 800, 1080)+T(gemi(.8), tasi(1330-(t-24)*9, 884+4*math.sin(t*1.5))), tasi(-350, 180)@olc(.72)); by = 3*math.sin(t*1.3)
     bak = -1.1*ara(t, 27, 27.6)+1.1*ara(t, 30.6, 31.2); kas = .5*ara(t, 30.8, 31.4)-.35*ara(t, 27.4, 28.2)*(1-ara(t, 30.6, 31.2)); egik = .055*ara(t, 27, 27.8)*(1-ara(t, 30.5, 31.4)); kaf = yuz(burun=.9, kemer_=.75, goz=goz_(t, (26.3, 28.9, 32.2))*(1-.28*ara(t, 27, 27.5)*(1-ara(t, 30.6, 31.1))), bak=bak, kas=kas)+sakal('agac', .35, .04)+ad_(kavuk(), 'yelken', ('kalsedon',))
-    F = boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60)); F = T(etiket(F, 'fatih') if t > 30 else F, tasi(1290, 470+by)@olc(2.25)); b = A(705, 838+by*1.4-26*ara(t, 26.6, 27.6)+20*ara(t, 31, 32)); K = kol((1190, 760+by), (930, 1070), b, 'kizil', (190, 168, 104), elo=2.6, tut=.75, manset='altin')
+    F = boyun()+govde('kizil', 'agac', 1.12, 'lapis', 'altin')+T(kaf, don(-egik, 16, 60)); F = T(etiket(F, 'fatih') if t > 30 else F, tasi(1290, 470+by)@olc(2.25)); b = A(705, 838+by*1.4-26*ara(t, 26.6, 27.6)+20*ara(t, 31, 32)); in_ = ss((t-31.8)/1.6); b = b*(1-in_)+A(1250, 1390)*in_; K = kol((1190+50*in_, 760+by), (930+320*in_, 1070+20*in_), b, 'kizil', (190, 168, 104), elo=2.6, tut=.75, manset='altin')
     return _duv+[Parca(kemer(450, 836, 560, 712, .9), 'fildis', 3, .1, 1., -.1, (.1, .3), dikis=1.1, ad='#pencere'), Parca(kemer(450, 818, 512, 664, .9), 'kizil', 4, .1, dikis=.8, ad='#pencere')]+kirp(M, W_)+T(mektup(250, 164), tasi(b[0]-62, b[1]-46)@don(-.12))+ad_(K, '#kol')+F
 _mad = T([q if q.ad else q.kop(ad='yeni') for q in madalyon(430, T(etiket(doktur(fatih()), 'fatih'), tasi(20, 60)@olc(2.35)))], tasi(960, 440)@olc(.8))
 def s_mad(t): return _mad
 SAHNE = [(0, s_mektup, None), (4.4, s_flo, 7.2), (10.4, s_acik, 13.2), (16.2, s_ist, 18.8), (21.8, s_fatih, 25.0), (33.4, s_mad, 36.4)]     # (dönüşüm başı, sahne, dönüşüm sonu)
 KAM = [(0, 960, 540, 1.10), (4.4, 960, 520, 1.0), (7.2, 960, 540, 1.0), (10.4, 850, 500, 1.22), (13.2, 960, 560, 1.0), (16.2, 960, 540, 1.04), (18.8, 960, 540, 1.0), (21.8, 1010, 640, 1.42), (25., 960, 540, 1.0), (33.4, 1010, 520, 1.13), (36.4, 960, 540, 1.0), (45, 960, 500, 1.06)]
-SOZ = [(1.5, 4.7, 'Yıl 1479. Floransa’dan bir mektup yola çıkıyor.'), (13.0, 16.4, 'Mektupta bir adam isteniyor.'), (18.6, 21.8, 'İstenen adam İstanbul’da.'), (27.4, 32.6, 'Fatih onu neden versin?')]
+SOZ = [(1.5, 4.7, 'Yıl 1479. Floransa’dan bir mektup yola çıkıyor.'), (13.0, 16.4, 'Mektupta bir adam isteniyor.'), (18.6, 21.8, 'İstenen adam İstanbul’da.'), (27.4, 32.2, 'Fatih onu neden versin?')]
 _don = {}
 def sahne(t):
     i = max(k for k, q in enumerate(SAHNE) if q[0] <= t+1e-6); a, f, b = SAHNE[i]
     if b is None or t >= b: return f(t)
-    if i not in _don: _don[i] = Donus(SAHNE[i-1][1](a), f(b), tohum=i+20)
+    if i not in _don: _don[i] = Donus(SAHNE[i-1][1](a), f(b), tohum=i+20, yeni=(.58, .9) if f is s_mad else (.12, .6))
     return _don[i]((t-a)/(b-a))
 def kam_(t):
     i = max(k for k, q in enumerate(KAM) if q[0] <= t+1e-6); i = min(i, len(KAM)-2); a, b = KAM[i], KAM[i+1]; u = ss((t-a[0])/(b[0]-a[0])); return kamera(a[1]+(b[1]-a[1])*u, a[2]+(b[2]-a[2])*u, a[3]*(b[3]/a[3])**u)

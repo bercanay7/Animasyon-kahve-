@@ -104,7 +104,8 @@ def esle(LA, LB):
 def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
 class Donus:
     """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
-    def __init__(s, LA, LB, dag=.45, yay=60., tohum=3):
+    def __init__(s, LA, LB, dag=.45, yay=60., tohum=3, yeni=(.12, .6)):
+        s.yeni = yeni
         s.A, s.B = LA, LB; s.mer = [{a: np.vstack([p.P for p in L if p.ad == a]).mean(0) for a in {p.ad for p in L if p.ad and p.ad[0] == '#'}} for L in (LA, LB)]; g_ = lambda p: (p.kes is None and p.ad != 'yeni' and not (p.ad and p.ad[0] == '#')) or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
         r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = [i for i in range(len(LA)) if i not in set(s.e.values())]; s.o = {}; s.grup = set()
         G = {}; [G.setdefault(p.ad.split(':')[0], []).append(j) for j, p in enumerate(LB) if p.ad and ':' in p.ad and j in s.e and LA[s.e[j]].ad == p.ad]
@@ -134,7 +135,7 @@ class Donus:
                 if p.tas == q.tas: O.append((z, (p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, a=al, **N_)))
                 else: O.append((z, p.kop(P=R, D=DP, a=al, **N_))); w = ara(v, .25, .75); O += [(z+1e-7, q.kop(P=R, D=DQ, a=w*al, **N_))] if w > 0 else []
             elif yas(q) or q.ad == 'yeni':
-                v = ara(u, .3, .85) if yas(q) else ara(u, .12, .6)
+                v = ara(u, .3, .85) if yas(q) else ara(u, *s.yeni)
                 if v <= .01: continue
                 if yas(q): c = q.kes.mean(0) if q.kes is not None else s.mer[1][q.ad]; m = q.t(olc(v, cx=c[0], cy=c[1]))                        # pencere içiyle birlikte açılır
                 else: m = q.kop(a=v*q.a, kalk=1-v)
