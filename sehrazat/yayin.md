@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" bölümü filmin sonunu açık eder.
 
-**Süre:** 6:33 · **Altyazı:** `sehrazat.tr.srt` (123 satır)
+**Süre:** 6:33 · **Altyazı:** `sehrazat.tr.srt` (124 satır)
 
 ## Başlık
 - **Asıl:** Şehrazat Neden Masalları Hep Yarıda Kesti?

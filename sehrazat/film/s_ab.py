@@ -32,7 +32,7 @@ def ilk_levha(t, kilic_=True):
     if BIR-.16 < t < BIR+.2:                                              # çekirdek ikiye bölünür, badem olur
         p = Perde(); v = ss((t-BIR+.16)/.22); g = 1-ss((t-BIR-.02)/.16); [p.dol(elips(KU+37*c*v, GZ, kar(4.6, 21, v), kar(5.4, 2.2, v)), AK, g) for c in (-1, 1)]; [p.dol(elips(KU+37*c*v, GZ, 30, 12), AMB, .5*g, 6) for c in (-1, 1)]; a = np.maximum(a, p.al())
     if t > BIR-.06:
-        p = Perde(); bx = -1. if t < SIM-.2 or Y3 < t < DIN else (.9 if DIN < t < KAL-.1 else 0.); cin(p, KU, t, 1., kol, 1., (bx, -.9), agiz=.25+.75*konus(t) if SEN < t < Z['A02'][1] else .45, elde=t >= D1 and kilic_, dalli=1); c = p.al(); m, kor = _acil(c, t) if t < KOC+1.6 else (np.float32(1.), 0.); al = cv2.GaussianBlur((c.max(-1) > 3).astype(f32), (0, 0), .8)[..., None]*m; a = a*(1-al)+c*al; a = np.clip(a+al*kor*np.array([255, 150, 60], f32)*.8, 0, 255).astype(np.uint8)
+        p = Perde(); bx = -1. if t < SIM-.2 or Y3 < t < DIN else (.9 if DIN < t < KAL-.1 else 0.); cin(p, KU, t, 1., kol, 1., (bx, -.9), agiz=.25+.75*konus(t) if SEN < t < Z['A02'][1] else .45, bilek=.42, elde=t >= D1 and kilic_, dalli=1); c = p.al(); m, kor = _acil(c, t) if t < KOC+1.6 else (np.float32(1.), 0.); al = cv2.GaussianBlur((c.max(-1) > 3).astype(f32), (0, 0), .8)[..., None]*m; a = a*(1-al)+c*al; a = np.clip(a+al*kor*np.array([255, 150, 60], f32)*.8, 0, 255).astype(np.uint8)
     if ucar:
         u = (t-D0)/(D1-D0); A, PA = _hazir('dal', lambda p: dal(p, -300, 92, 1.32, D0)); B, PB = _hazir('pala', lambda p: pala(p, KU, 0.)); r = morf(A, PA, B, PB, ss(u), .25, .3); a = ustune(a, r); S_.append((r[2], u))
     return a, S_
