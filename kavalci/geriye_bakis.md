@@ -12,6 +12,6 @@
 - **"Kusur bul" yetmiyor:** ikinci ajana "burada ne olabilirdi" soruldu; tek büyük boşluk ve çentikler o turdan çıktı.
 - **Kredi:** ses 2.939, efekt 53, toplam 2.992 (tavan 3.200). Metin seslendirmeden önce kilitlendi, ikinci ses turu gerekmedi.
 - **Süre:** 1080p çizim 5 işçiyle 34 dakika; plan parçaları ayrı dosyada durduğu için son düzeltmede yalnız sekiz parça yeniden çizildi.
-- **Denetlenemeyen:** sesi bağımsız bir kulak dinlemedi (Neon kotası 29 Aralık'a kadar kapalı).
+- **Denetlenemeyen:** sesi teslimden önce bağımsız bir kulak dinlemedi (Neon kotası kapalıydı); sonra kullanıcı dinledi, kusur yazmadı.
 - **Kullanıcının hükmü (26 Aralık): "Güzel olmuş eline sağlık."** Sıralama vermedi; Truva ve Şahmeran'daki coşku bu cümlede yok.
 - **Oyun ilk gerçek izleyicide tuttu:** kullanıcı soldaki kızı sonuna kadar fark etmedi ("Sonuna kadar kaçtı"), üstelik filmin ortasında "bu sefer sola" denmişken. Kareleri tek tek inceleyen ajan ise kızı baştan görmüştü: bir oyunu duran karelere bakan göz değil, filmi izleyen göz sınar. Tek kişilik kanıt; yayından sonra sabit yorumun cevaplarına bakılır.
