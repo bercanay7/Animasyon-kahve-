@@ -2,13 +2,20 @@
 Sahneler birbirine döner: 'don' taşlar yer değiştirir; 'dal' eski sahnedeki bir pencereden (boşluk, sikke, ağız) yenisine girilir; 'cik' yenisinin içindeki pencereden geri çekilir; 'kay' tezgâhta yan komşuya kayılır."""
 from esya import *; from saat import *; import saat
 SAHNE = []; _d = {}
-def ekle(t0, f, gec=1.8, tur='don', kam=None, pen=None, yon=(1, 0), tohum=None, **k): SAHNE.append(dict(t0=t0, f=f, gec=gec, tur=tur, kam=kam, pen=pen, yon=yon, tohum=tohum if tohum is not None else len(SAHNE)+3, k=k))
+def ekle(t0, f, gec=1.8, tur='don', kam=None, pen=None, yon=(1, 0), tohum=None, sinir=(-38, -38, 1958, 1118), **k): SAHNE.append(dict(sinir=sinir, t0=t0, f=f, gec=gec, tur=tur, kam=kam, pen=pen, yon=yon, tohum=tohum if tohum is not None else len(SAHNE)+3, k=k))
 def hazirla(): SAHNE.sort(key=lambda q: q['t0'])
+def _sik(q, x, y, z, a=0.):
+    """kamera sahnenin dışını göstermez; q['k']['sinir']: sahnenin sınırı ya da False"""
+    B_ = q.get('sinir', (-38, -38, 1958, 1118))
+    if B_: hx, hy = 960/z, 540/z; x = min(max(x, B_[0]+hx), B_[2]-hx) if B_[2]-B_[0] > 2*hx else (B_[0]+B_[2])/2; y = min(max(y, B_[1]+hy), B_[3]-hy) if B_[3]-B_[1] > 2*hy else (B_[1]+B_[3])/2
+    return kamera(x, y, z, a)
 def kam_(q, t):
-    K = q['kam'] or [(0, 960, 540, 1.)]; K = [tuple(k)+(0.,)*(5-len(k)) for k in K]
-    if t <= K[0][0]: a = K[0]; return kamera(*a[1:5])
-    if t >= K[-1][0]: a = K[-1]; return kamera(*a[1:5])
-    i = max(j for j, k in enumerate(K) if k[0] <= t); a, c = K[i], K[i+1]; u = ss((t-a[0])/(c[0]-a[0])); return kamera(a[1]+(c[1]-a[1])*u, a[2]+(c[2]-a[2])*u, a[3]*(c[3]/a[3])**u, a[4]+(c[4]-a[4])*u)
+    K = q['kam'] or [(0, 960, 540, 1.)]
+    if callable(K): return _sik(q, *K(t))
+    K = [tuple(k)+(0.,)*(5-len(k)) for k in K]
+    if t <= K[0][0]: return _sik(q, *K[0][1:5])
+    if t >= K[-1][0]: return _sik(q, *K[-1][1:5])
+    i = max(j for j, k in enumerate(K) if k[0] <= t); a, c = K[i], K[i+1]; u = ss((t-a[0])/(c[0]-a[0])); return _sik(q, a[1]+(c[1]-a[1])*u, a[2]+(c[2]-a[2])*u, a[3]*(c[3]/a[3])**u, a[4]+(c[4]-a[4])*u)
 def karis(A_, B_, u):
     """iki kamera arası: ortadaki nokta ve büyüklük ayrı yürür"""
     f = lambda M: (np.linalg.inv(M)@A(960, 540, 1))[:2]; z = lambda M: math.hypot(M[0, 0], M[1, 0]); r = lambda M: math.atan2(M[1, 0], M[0, 0]); p = f(A_)*(1-u)+f(B_)*u; return kamera(p[0], p[1], z(A_)*(z(B_)/z(A_))**u, r(A_)*(1-u)+r(B_)*u)
@@ -30,6 +37,8 @@ def is_(t):
     if q['tur'] == 'dal': KA, P, KB = _dal(t, t, o, q, u, q['pen']); R_ = [(KA, None, cagir(o, t))] if not _dolu(P) else []; return R_+[(KB, P, cagir(q, t))]
     if q['tur'] == 'cik': KA, P, KB = _dal(t, t, q, o, 1-u, q['pen']); R_ = [(KA, None, cagir(q, t))] if not _dolu(P) else []; return R_+[(KB, P, cagir(o, t))]
 def _dolu(P): return bool(skia.Path and all(yol_(P).contains(float(x), float(y)) for x, y in [(0, 0), (W, 0), (W, H), (0, H), (W/2, 0), (W/2, H), (0, H/2), (W, H/2)]))
+def simdi(t):
+    i = max([j for j, q in enumerate(SAHNE) if q['t0'] <= t+1e-6] or [0]); return kam_(SAHNE[i], t)
 UST = []     # (t0, t1, f(im, t)) kare üstü yazılar
 def kare_t(t):
     if not SAHNE or 't0' not in SAHNE[0]: raise SystemExit('sahne yok')
@@ -38,4 +47,4 @@ def kare_t(t):
         if a <= t <= c: im = f(im, t)
     k = ara(t, 0, .8)*(1-ara(t, saat.SON-1.6, saat.SON-.2)); return im if k > .995 else (im*k).astype(np.uint8)
 def belir(t, a, c, g=.5): return min(ara(t, a, a+g), 1-ara(t, c-g, c))
-def kunye(t0, t1, s, y=985, boy=64): UST.append((t0, t1, lambda im, t: yazi(im, s, y, boy, belir(t, t0, t1))))
+def kunye(t0, t1, s, y=985, boy=88): UST.append((t0, t1, lambda im, t: yazi(im, s, y, boy, belir(t, t0, t1))))

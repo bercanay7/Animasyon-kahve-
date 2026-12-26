@@ -140,7 +140,7 @@ def defter_sayfa(n=8):
     """uzun fildişi sayfa: her sütun bir teslimat"""
     O = [Parca(kutu(-400, -60, 1200+n*500, 1200), 'agac', 1200, .02, 1., -.35, dikis=1.)]
     for i in range(-1, n+1): O += [Parca(kutu(goz_yer(i)-250, -14, 500, 1108), 'fildis', 1201+i, .1, 1., -.02-.04*(i % 2), (1.57, .12, .05), dikis=1.)]
-    for i in range(-1, n+1):
+    for i in range(n):
         x = goz_yer(i); O += [Parca(kemer(x, 566, 372, 520, .5), 'altin', 1220+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(kemer(x, 556, 344, 494, .5), 'karanlik', 1240+i, .1, 1., -.1, (1.57, .3, .0), dikis=.8)]
         O += [Parca(daire(x, 696, 82, n=40), 'fildis', 1260+i, ton=-.20, yon=(-2.3, .3, .2), dikis=.9), Parca(daire(x, 928, 116, n=50), 'altin', 1280+i, .1, .7, -.15, (.8, .4, .25), dikis=1.), Parca(daire(x, 928, 102, n=50), 'karanlik', 1300+i, .1, 1., -.05, dikis=.8)]
         O += [Parca(serit([(x-250, 40), (x-250, 560), (x-250, 1080)], 5, 3), 'altin', 1320+i, ton=-.25, dikis=.5)]+[Parca(yildiz_(x-250, y, 17), 'kizil', 1340+i*3+j, dikis=.6) for j, y in enumerate((150, 640, 1000))]

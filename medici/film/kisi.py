@@ -18,10 +18,11 @@ KIM = dict(
     galileo=dict(y=dict(burun=.7, kemer_=.1, yas=1., ten='ten', kasrenk='kalsedon'), sac=('kalsedon', 'ense', -.05), sakal=('kalsedon', 1.0, .02), bas=None, renk='kara', ic='fildis', ton=.16),
     annamaria=dict(y=dict(burun=.6, kemer_=.2, yas=.9, cene=-.2, ten='ten', kasrenk='boz'), sac=('gri', 'topuz', .22), sakal=None, bas=None, renk='gece', ic='fildis', ton=.02),
     rakip=dict(y=dict(burun=1.1, kemer_=.7, cene=.6, yas=.5, ten='ten2', kasrenk='kara'), sac=('gri', 'ense', 0), sakal=None, bas=('malakit', -.3), renk='malakit', ic='kara', ton=-.3),
-    gardiyan=dict(y=dict(burun=.8, kemer_=-.3, cene=.8, ten='ten2', kasrenk='agac'), sac=('agac', 'kisa', -.2), sakal=('agac', .4, -.2), bas=None, renk='boz', ic='agac', ton=-.12),
+    gardiyan=dict(y=dict(burun=.8, kemer_=-.3, cene=.8, ten='ten2', kasrenk='agac'), sac=('agac', 'kisa', -.2), sakal=('agac', .4, -.2), bas=None, renk='gri', ic='agac', ton=-.12),
     asker=dict(y=dict(burun=.9, cene=1., ten='ten2', kasrenk='kara'), sac=('agac', 'ense', -.2), sakal=('agac', .1, -.2), bas=('migfer', 0), renk='gri', ic='agac', ton=-.05),
     rahip=dict(y=dict(burun=.8, cene=.2, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'tepe', -.1), sakal=None, bas=None, renk='kara', ic='kara', ton=.10),
     kral=dict(y=dict(burun=1.1, kemer_=.2, cene=1., yas=.6, ten='ten2', kasrenk='kara'), sac=('gri', 'omuz', -.1), sakal=None, bas=('tac', 0), renk='porfir', ic='altin', ton=.06),
+    yonetici=dict(y=dict(burun=1.0, kemer_=.2, cene=.6, yas=.6, ten='ten', kasrenk='boz'), sac=('boz', 'ense', 0), sakal=None, bas=('kepk', 0), renk='mercan', ic='altin', ton=-.12),
     halk=dict(y=dict(), sac=('agac', 'omuz', 0), sakal=None, bas=None, renk='yesil', ic=None, ton=0))
 def kivir(renk, ton=0.):
     """kıvırcık saç: iç içe lüleler"""
@@ -42,7 +43,7 @@ def bas_(kim, boy=False, ton=0., **k):
     elif c and c[1] == 'tepe': O += sac(c[0], 'ense', c[2]+ton)+[_p([(-31, -38), (-30, -49), (-20, -50), (4, -42), (24, -30), (20, -18), (4, -30), (-14, -38)], c[0], 58, c[2]+ton, dikis=.5)]
     elif c: O += sac(c[0], 'kisa', c[2]+ton)+[_p([(20, -62), (44, -74), (62, -52), (54, -26), (34, -24)], c[0], 58, c[2]+ton-.05, (.6, .3, .2), dikis=.6)]
     if s: O += ([_p([(-41, 28), (-36, 23), (-27, 24), (-17, 31), (-10, 29), (-18, 35), (-29, 32), (-37, 30)], q['y'].get('kasrenk', 'agac'), 44, ton-.05, dikis=.4), _p([(-39, 47), (-33, 45), (-32, 58), (-37, 66), (-40, 57)], q['y'].get('kasrenk', 'agac'), 45, ton-.05, dikis=.4)] if s[0] == 'biyik' else sakal(s[0], s[1], s[2]+ton))
-    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=takke, kep=kep, tac=tac_).get(b[0], lambda: basortu(b[0], b[1]+ton))()
+    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=takke, kep=kep, kepk=lambda: kep('kizil', -.05), tac=tac_).get(b[0], lambda: basortu(b[0], b[1]+ton))()
     return O
 def etek(renk, ton=0., t=0., yuru=0., gen=1., kisa=0., s=88):
     """boydan giysi: omuzdan yere. yuru: adım salınımı"""
@@ -74,7 +75,7 @@ def mini(renk, s=0, bas='sac', ten='ten', ton=0., kavuk_=False):
     if bas == 'sac': O += [_p([(-15, y-12), (-10, y-24), (8, y-26), (21, y-10), (20, y+14), (12, y+24), (6, y+4), (-4, y-8)], ['agac', 'kara', 'siena', 'boz'][int(r.random()*4)], s*9+4, .0, (.8, .3, .1), n=5, dikis=.6)]
     elif bas: O += [_p([(-18, y-10), (-15, y-26), (6, y-30), (22, y-18), (20, y-2), (24, y+26), (13, y+16), (8, y-6)], bas, s*9+4, -.05, (.8, .3, .1), n=5, dikis=.6)]
     return O
-def kalabalik(n, x0, x1, y, k=1., s=1, taslar=('kizil', 'lapis', 'yesil', 'siena', 'porfir', 'malakit', 'mercan', 'boz'), ters=None, ton=0., t=None, bosluk=None):
+def kalabalik(n, x0, x1, y, k=1., s=1, taslar=('kizil', 'lapis', 'yesil', 'siena', 'porfir', 'malakit', 'mercan', 'gri'), ters=None, ton=0., t=None, bosluk=None):
     r = R(s); O = []
     for i in range(n):
         x = x0+(x1-x0)*(i+.5*r.random())/max(1, n-1); q = r.random(5); u = 0 if t is None else 3*math.sin(t*1.1+q[4]*6); tr = q[1] < .5 if ters is None else ters

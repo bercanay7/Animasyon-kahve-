@@ -18,21 +18,22 @@ MER = lambda e: math.degrees(math.log(math.tan(math.pi/4+math.radians(e)/2)))
 # bölge kutuları (yaklaşık): ad -> (taş, ton, çokgen)
 BOLGE = [('italya', 'siena', .06, [(6.8, 45.2), (7, 44), (9.5, 43.9), (9, 41), (8, 38.5), (12, 36), (16.5, 36.5), (19.2, 40), (16.5, 42), (13.9, 44.6), (13.8, 46.6), (10.5, 46.8), (7.8, 46)]),
     ('osmanli', 'kizil', -.12, [(26, 45), (22.5, 44.8), (19.8, 44.4), (17.9, 43.4), (18.8, 42), (19.3, 40), (20, 37), (23, 35.6), (27, 35.8), (31, 36), (36, 36.6), (41, 40), (41.5, 42.5), (30, 43.5), (29, 45)]),
-    ('fransa', 'lapis', .16, [(-5.5, 48.8), (-2, 43.3), (3.2, 42.4), (6, 42.8), (7.4, 43.8), (6.9, 45.4), (6, 46.6), (7.6, 48), (6, 49.6), (2.5, 51.1), (-1.5, 50)]),
-    ('ingiltere', 'boz', .1, [(-11, 49.6), (1.3, 50.8), (3, 53), (0, 61), (-11, 60)]),
+    ('fransa', 'gok', -.22, [(-5.5, 48.8), (-2, 43.3), (3.2, 42.4), (6, 42.8), (7.4, 43.8), (6.9, 45.4), (6, 46.6), (7.6, 48), (6, 49.6), (2.5, 51.1), (-1.5, 50)]),
+    ('ingiltere', 'gri', .16, [(-11, 49.6), (1.3, 50.8), (3, 53), (0, 61), (-11, 60)]),
     ('misir', 'mercan', .04, [(20, 34), (20, 20), (36, 20), (34.3, 31.4), (36.2, 36.4), (43, 37), (45, 20)]),
-    ('macar', 'malakit', .02, [(13.8, 46.6), (16, 48), (22, 49.4), (26.5, 48), (26, 45), (22.5, 44.8), (19.8, 44.4), (17.9, 43.4), (14, 45)])]
+    ('macar', 'yesil', .10, [(13.8, 46.6), (16, 48), (22, 49.4), (26.5, 48), (26, 45), (22.5, 44.8), (19.8, 44.4), (17.9, 43.4), (14, 45)])]
 @functools.lru_cache(None)
 def _bolge():
     K = _kara(); g = box(-13, 27, 46, 62); K = [q.intersection(g) for q in K if q.intersects(g)]; T = unary_union([q for q in K if not q.is_empty]); O = []; kalan = T
     for ad, tas, ton, P in BOLGE: b = Pg(P).buffer(0); q = kalan.intersection(b); kalan = kalan.difference(b); O.append((ad, tas, ton, q))
-    return O+[('oteki', 'agac', .10, kalan)]
+    return O+[('oteki', 'boz', -.22, kalan)]
 class Har:
     """harita penceresi: orta boylam/enlem, derece başına piksel"""
     def __init__(s, bo, en, k, tol=.9): s.bo, s.en, s.k, s.tol = bo, MER(en), k, tol; s._L = None
     def B(s, b, e): return A(960+(b-s.bo)*s.k, 540-(MER(e)-s.en)*s.k)
-    def parca(s, sonuk=(), renk={}):
-        if s._L is None or sonuk or renk:
+    def parca(s, sonuk=(), renk=()):
+        renk = dict(renk); k = (tuple(sonuk), tuple(sorted(renk.items()))); s._L = s._L or {}
+        if k not in s._L:
             O = [Parca(kutu(-80, -80, 2080, 1240), 'deniz', 1, .05, 1.4, -.30, dikis=0)]; r = np.random.default_rng(3)
             for i in range(26): y = -60+i*46; x = r.random()*300-300; O += [Parca(serit([(x+j*360+r.random()*90, y), (x+j*360+120, y+7), (x+j*360+220+r.random()*60, y)], (.3, 2.2, .3), 5), 'deniz', 2+i*8+j, ton=.12, dikis=0, a=.55) for j in range(7)]
             y0 = 400
@@ -45,9 +46,8 @@ class Har:
                     h = Pg(P).buffer(s.tol*2).buffer(-s.tol*2).simplify(s.tol).intersection(box(-120, -120, 2040, 1200))
                     for m in getattr(h, 'geoms', [h]):
                         if m.geom_type == 'Polygon' and m.area > 60: O.append(Parca(np.array(m.exterior.coords)[:-1], tas, y0, .2, 1.1, ton, dikis=.8 if m.area > 900 else .4, kalk=0)); y0 += 1
-            if sonuk or renk: return O
-            s._L = O
-        return s._L
+            s._L[k] = O
+        return s._L[k]
 def yol_tas(P, renk='kizil', u=1., g=13, n=None, s=0, ton=0., u0=0.):
     """taş döşeli yol: P noktalarından geçen eğri; u: ne kadarı döşendi"""
     C = egri(P, False, 14); d = np.r_[0, np.cumsum(np.hypot(*np.diff(C, axis=0).T))]; n = n or max(3, int(d[-1]/30)); O = []
