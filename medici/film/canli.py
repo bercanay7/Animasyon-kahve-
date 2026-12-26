@@ -40,8 +40,8 @@ def at_(t, hiz=1., renk='tugla', ton=-.35, ortu='kizil', s=0):
 def atli(kim, t, hiz=1., at_renk='tugla', at_ton=-.35, kollar=(((-60, 240), (-150, 262), .9),), renk=None, elde=(), **y_):
     f = 5*math.sin(t*10*hiz)*min(1, hiz); q = oturan(kim, t, kollar, renk=renk, **y_); q = [p for p in q]; return tek(at_(t, hiz, at_renk, at_ton)+T(q+list(elde), tasi(26, -196-112-338*.76+f)@olc(.76)), f'K|{kim}|atli')
 def tasin(q, x, y, k=1., ters=False, a=0.): return T(q, tasi(x, y)@don(a)@olc(-k if ters else k, k))
-def isim(t0, t1, s_, y=1000, boy=86, renk=(250, 224, 160)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
-def kose(t0, t1, s_, x=0, y=1000, boy=72, renk=(246, 236, 214)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
+def isim(t0, t1, s_, y=170, boy=92, renk=(250, 224, 160)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
+def kose(t0, t1, s_, x=0, y=170, boy=80, renk=(246, 236, 214)): UST.append((t0, t1, lambda im, t: yazi(im, s_, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', renk)))
 def yanda(t0, t1, s_, x, y, boy=60, renk=(246, 236, 214)):
     """karede istenen yere yazı"""
     UST.append((t0, t1, lambda im, t: yaz_yer(im, s_, x, y, boy, belir(t, t0, t1), renk)))
@@ -75,6 +75,9 @@ def elde(L, x, y, a=0., sap=230):
     return T(L, tasi(x, y)@don(a)@tasi(0, sap))
 def hanc(x, y, a=0., k=1., s=0): return elde(hancer(k, s), x, y, a, 230*k)
 def kili(x, y, a=0., k=1., s=0): return elde(kilic(k, s), x, y, a, 588*k)
+def kolla(L, *K):
+    """kolu kişiye bağlar: geçişte gövdeyle birlikte döner"""
+    g = next(p.ad for p in L if p.ad and p.ad[:2] == 'K|').split(':')[0]; return list(L)+[p for k in K for p in tek(k, g)]
 def uzan(S, H, renk, w=(120, 110, 76), buk=90, **k):
     """omuzu S'de duran, eli H'ye uzanan kol; dirsek aşağıda"""
     S, H = A(*S), A(*H); d = S-H; n = max(1., np.hypot(*d)); k.setdefault('elo', 2.2); return T(kol(tuple(d), tuple(d*.52+A(0, buk)), tuple(d/n*46+A(0, 12)), renk, w, **k), tasi(*H))

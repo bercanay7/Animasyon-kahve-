@@ -126,7 +126,8 @@ def tek(L, g):
         if p.ad is None or p.ad[:2] in ('E|', 'M|') or (g[:2] == 'K|' and p.ad[:2] == 'K|'): k = f'{p.tas}{p.yer}'; n[k] = n.get(k, 0)+1; p.ad = f'{g}:{k}.{n[k]}'
     return L
 def etiket(L, g): return [p.kop(ad=f'{g}:{i}') for i, p in enumerate(L)]
-_kisi = lambda p: p.kes is None and p.ad is not None and p.ad[:2] in ('K|', 'M|', 'E|')
+_kisi = lambda p, a=(): p.ad is not None and p.ad[:2] in ('K|', 'M|', 'E|') and (p.kes is None or p.ad.split(':')[0] in a)
+def _acik(L): return {p.ad.split(':')[0] for p in L if _kisi(p) and p.ad[:2] == 'K|'}          # yarısı masanın ardında kalan kişi de kişidir
 def _tut(L):
     """grubun tutamağı: yüz varsa yüzün ortası ve boyu, yoksa gövdenin"""
     y = [p for p in L if p.yer == 2 and p.tas[:3] == 'ten' and len(p.P) > 60]; P = max(y, key=lambda p: alan(p.P)).P if y else np.vstack([p.P for p in L]); a, b = P.min(0), P.max(0); return (a[0]+b[0])/2, (a[1]+b[1])/2, max(1., b[1]-a[1])
@@ -134,11 +135,11 @@ class Kisiler:
     """geçişte insanlar: aynı kişi aynı duruştaysa taş taşa yürür; değilse levha döner, arkasından öteki çıkar; kol geldiği yere çekilir"""
     def __init__(s, LA, LB, tohum):
         from scipy.optimize import linear_sum_assignment as lsa
-        s.A0, s.B0 = LA, LB; s.LA = [p for p in LA if not _kisi(p)]; s.LB = [p for p in LB if not _kisi(p)]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
+        s.A0, s.B0 = LA, LB; ac = [_acik(LA), _acik(LB)]; s.LA = [p for p in LA if not _kisi(p, ac[0])]; s.LB = [p for p in LB if not _kisi(p, ac[1])]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
         for q, L in enumerate((LA, LB)):
             gor = {}
             for i, p in enumerate(L):
-                if not _kisi(p): continue
+                if not _kisi(p, ac[q]): continue
                 g = p.ad.split(':')[0]; w = gor.setdefault(g, [0, set()])
                 if p.ad in w[1]: w[0] += 1; w[1] = set()                                       # aynı kişiden bir tane daha
                 w[1].add(p.ad); G[q].setdefault(g+f'|{w[0]}', []).append((i, p))
@@ -160,7 +161,7 @@ class Kisiler:
             for i, (p, q, P, Q) in enumerate(L):
                 if p is None:
                     k = ta[2]/tb[2]*(1-v)+v; O.append((z+i*1e-6, q.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-tb[0], -tb[1])).kop(a=q.a*ara(v, .5, .9)))); continue
-                R = P*(1-v)+Q*v; w = p if v < .5 else q; O.append((z+i*1e-6, w.kop(P=R, D=tasi(*(R.mean(0)-w.P.mean(0)))@w.D, a=p.a*(1-v)+q.a*v, ton=p.ton*(1-v)+q.ton*v, dikis=p.dikis*(1-v)+q.dikis*v, delik=None)))
+                R = P*(1-v)+Q*v; w = p if v < .5 else q; d = R.mean(0)-w.P.mean(0); O.append((z+i*1e-6, w.kop(P=R, D=tasi(*d)@w.D, a=p.a*(1-v)+q.a*v, ton=p.ton*(1-v)+q.ton*v, dikis=p.dikis*(1-v)+q.dikis*v, delik=None, kes=None if w.kes is None else w.kes+d)))
             for i, p in enumerate(art):
                 if v < .5: k = 1-v+v*tb[2]/ta[2]; O.append((z+i*1e-6, p.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-ta[0], -ta[1])).kop(a=p.a*(1-ara(v, .1, .5)))))
         for za, zb, LA, LB, ta, tb, g, kol_ in s.it:
@@ -248,5 +249,5 @@ def yazi(im, s, y=965, boy=46, a=1., font='EBGaramond_500Medium.ttf', renk=(246,
     """altta okunur düz yazı"""
     if a <= .01 or not s: return im
     S, c = yuzey(); c.scale(OLC, OLC); f = skia.Font(yuz_tipi(font), boy); w = f.measureText(s); x = (W-w)/2
-    c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(0, 0, 0, 230), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9), Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=9)); c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*renk)))
+    c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*((0, 0, 0) if sum(renk) > 330 else (250, 238, 208)), 230), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9), Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=9)); c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*renk)))
     q = S.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType).astype(f32); m = q[..., 3:]/255*a; return np.clip(im*(1-m)+q[..., :3]*a, 0, 255).astype(np.uint8)

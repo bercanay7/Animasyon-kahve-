@@ -1,6 +1,8 @@
 """C: Bin florin. Cosimo, 1433."""
 from canli import *; from figur import _p
 _salon = duvar(-60, -60, 1980, 720, 'siena', 260, 120, 11, -.62)+doseme(720, 1130, 960, 520, 'fildis', 'tugla', 6, 16, 330, 12, -.42)
+_psalon = duvar(-60, -60, 1980, 720, 'kizil', 360, 156, 12, -.50)+[Parca(kutu(-60, 96, 2040, 14), 'altin', 900, ton=-.35, dikis=.7), Parca(kutu(-60, 640, 2040, 80), 'fildis', 901, .1, 1., -.38, (1.57, .3, .1), dikis=.9)]+doseme(720, 1130, 960, 520, 'fildis', 'gri', 6, 16, 330, 13, -.36)     # papanın salonu
+_ksalon = duvar(-60, -60, 1980, 720, 'gri', 230, 112, 14, -.52)+doseme(720, 1130, 960, 520, 'gri', 'karanlik', 6, 16, 330, 15, -.30)      # asker odası
 def pencereler(X, y, w=150, h=300, gun=0.): return [p for x in X for p in [Parca(kemer(x, y+10, w+34, h+30, .4), 'fildis', 3+x, ton=-.35, dikis=.9), Parca(kemer(x, y, w, h, .4), 'gok', 4+x, ton=-.1+gun, dikis=.8), Parca(kutu(x-4, y-h+8, 8, h-8), 'fildis', 5+x, ton=-.4, dikis=.5)]]
 _flo = floransa(); _DAM = [(120+i*118, 300+46*math.sin(i*1.9)) for i in range(16)]
 _flo33 = floransa(yarim_=True)

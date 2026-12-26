@@ -47,4 +47,4 @@ def kare_t(t):
         if a <= t <= c: im = f(im, t)
     k = ara(t, 0, .8)*(1-ara(t, saat.SON-1.6, saat.SON-.2)); return im if k > .995 else (im*k).astype(np.uint8)
 def belir(t, a, c, g=.5): return min(ara(t, a, a+g), 1-ara(t, c-g, c))
-def kunye(t0, t1, s, y=985, boy=104): UST.append((t0, t1, lambda im, t: yazi(im, s, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', (250, 240, 214))))
+def kunye(t0, t1, s, y=170, boy=104): UST.append((t0, t1, lambda im, t: yazi(im, s, y, boy, belir(t, t0, t1), 'Cinzel_900Black.ttf', (250, 240, 214))))

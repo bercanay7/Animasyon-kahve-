@@ -6,6 +6,8 @@ KIM = dict(
     kardes=dict(y=dict(burun=.75, kemer_=.25, cene=.2, ten='ten', kasrenk='kara'), sac=('kara', 'kivir', .12), sakal=None, bas=None, renk='lapis', ic='fildis', ton=.12),
     katil=dict(y=dict(burun=1.15, kemer_=.4, cene=.5, yas=.8, ince=.6, ten='ten2', kasrenk='kara'), sac=('gri', 'kisa', -.25), sakal=('gri', .15, -.3), bas=None, renk='porfir', ic='kara', ton=-.25),
     papa=dict(y=dict(burun=1.0, kemer_=.5, cene=.7, yas=.9, ten='ten', kasrenk='boz'), sac=('fildis', 'ense', -.12), sakal=None, bas=('takke', 0), renk='fildis', ic='kizil', ton=-.04),
+    papa2=dict(y=dict(burun=.65, kemer_=-.25, cene=1.3, yas=.55, ten='ten', kasrenk='gri'), sac=('gri', 'ense', .10), sakal=None, bas=('takke', 'kizil'), renk='kizil', ic='fildis', ton=.04),
+    papa3=dict(y=dict(burun=1.05, kemer_=.35, cene=.2, yas=.5, ten='ten2', kasrenk='kara'), sac=('gri', 'ense', -.10), sakal=('gri', .45, -.10), bas=('takke', 'kizil'), renk='porfir', ic='fildis', ton=.06),
     fatih=dict(y=dict(burun=.9, kemer_=.75), sac=None, sakal=('agac', .35, .04), bas=('kavuk', 0), renk='kizil', ic='lapis', ton=0),
     cem=dict(y=dict(burun=.95, kemer_=.7, kasrenk='agac'), sac=None, sakal=('agac', .1, .12), bas=('kavuk2', 0), renk='turkuaz', ic='fildis', ton=-.05),
     bellini=dict(y=dict(burun=.8, kemer_=.2, yas=.6, kasrenk='boz'), sac=('agac', 'omuz', .06), sakal=None, bas=('kep', 0), renk='kara', ic='fildis', ton=.12),
@@ -18,6 +20,7 @@ KIM = dict(
     galileo=dict(y=dict(burun=.7, kemer_=.1, yas=1., ten='ten', kasrenk='kalsedon'), sac=('kalsedon', 'ense', -.05), sakal=('kalsedon', 1.0, .02), bas=None, renk='kara', ic='fildis', ton=.16),
     annamaria=dict(y=dict(burun=.6, kemer_=.2, yas=.9, cene=-.2, ten='ten', kasrenk='boz'), sac=('gri', 'topuz', .22), sakal=None, bas=None, renk='gece', ic='fildis', ton=.02),
     rakip=dict(y=dict(burun=1.1, kemer_=.7, cene=.6, yas=.5, ten='ten2', kasrenk='kara'), sac=('gri', 'ense', 0), sakal=None, bas=('malakit', -.3), renk='malakit', ic='kara', ton=-.3),
+    banker=dict(y=dict(burun=1.3, kemer_=.15, cene=.9, yas=.45, ten='ten', kasrenk='agac'), sac=('agac', 'ense', -.1), sakal=('biyik', 0, 0), bas=('kep', 0), renk='siena', ic='kara', ton=-.10),
     gardiyan=dict(y=dict(burun=.8, kemer_=-.3, cene=.8, ten='ten2', kasrenk='agac'), sac=('agac', 'kisa', -.2), sakal=('agac', .4, -.2), bas=None, renk='gri', ic='agac', ton=-.12),
     asker=dict(y=dict(burun=.9, cene=1., ten='ten2', kasrenk='kara'), sac=('agac', 'ense', -.2), sakal=('agac', .1, -.2), bas=('migfer', 0), renk='gri', ic='agac', ton=-.05),
     rahip=dict(y=dict(burun=.8, cene=.2, yas=.3, ten='ten', kasrenk='agac'), sac=('agac', 'tepe', -.1), sakal=None, bas=None, renk='kara', ic='kara', ton=.10),
@@ -52,7 +55,7 @@ def bas_(kim, boy=False, ton=0., **k):
     elif c and c[1] == 'tepe': O += sac(c[0], 'ense', c[2]+ton)+[_p([(-31, -38), (-30, -49), (-20, -50), (4, -42), (24, -30), (20, -18), (4, -30), (-14, -38)], c[0], 58, c[2]+ton, dikis=.5)]
     elif c: O += sac(c[0], 'kisa', c[2]+ton)+[_p([(20, -62), (44, -74), (62, -52), (54, -26), (34, -24)], c[0], 58, c[2]+ton-.05, (.6, .3, .2), dikis=.6)]
     if s: O += ([_p([(-41, 28), (-36, 23), (-27, 24), (-17, 31), (-10, 29), (-18, 35), (-29, 32), (-37, 30)], q['y'].get('kasrenk', 'agac'), 44, ton-.05, dikis=.4), _p([(-39, 47), (-33, 45), (-32, 58), (-37, 66), (-40, 57)], q['y'].get('kasrenk', 'agac'), 45, ton-.05, dikis=.4)] if s[0] == 'biyik' else sakal(s[0], s[1], s[2]+ton))
-    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=takke, kep=kep, kepk=lambda: kep('kizil', -.05), tac=tac_).get(b[0], lambda: basortu(b[0], b[1]+ton))()
+    if b: O += dict(kavuk=kavuk, kavuk2=kivirli_kavuk, migfer=migfer, takke=lambda: takke(b[1] or 'fildis'), kep=kep, kepk=lambda: kep('kizil', -.05), tac=tac_).get(b[0], lambda: basortu(b[0], b[1]+ton))()
     return O
 def etek(renk, ton=0., t=0., yuru=0., gen=1., kisa=0., s=88):
     """boydan giysi: omuzdan yere. yuru: adım salınımı"""
@@ -92,15 +95,15 @@ def kalabalik(n, x0, x1, y, k=1., s=1, taslar=('kizil', 'lapis', 'yesil', 'siena
         O += T(mini(taslar[int(q[0]*len(taslar))], s*50+i, ['sac', 'sac', 'kizil', 'kara', 'fildis'][int(q[2]*5)], 'ten' if q[3] < .6 else 'ten2', ton), tasi(x, y+u)@olc(-k if tr else k, k))
     return O
 SIRT = [(-26, 62), (-38, 40), (-43, 22), (-52, 14), (-54, -14), (-46, -16), (-44, -46), (-24, -68), (0, -73), (24, -68), (44, -46), (46, -16), (54, -14), (52, 14), (43, 22), (38, 40), (26, 62), (34, 84), (84, 102), (128, 124), (150, 176), (160, 260), (166, 350), (158, 420), (140, 440), (136, 560), (150, 706), (-150, 706), (-136, 560), (-140, 440), (-158, 420), (-166, 350), (-160, 260), (-150, 176), (-128, 124), (-84, 102), (-34, 84)]
-def sirt(renk='karanlik', ton=0., sac_='karanlik', bas=True):
+def sirt(renk='karanlik', ton=0., sac_='karanlik', bas=True, ten='ten'):
     """arkası dönük adam: (siluet, taşlar). baş ortası (0,0), ayak 706; açılışın ve sonun adamı"""
     S_ = egri(SIRT, n=7, sert=(26, 27)); f = lambda P, tas, y, tn, **k: _p(P, tas, y, tn+ton, **k); O = []
-    O += [f([(-24, 40), (-30, 88), (0, 108), (30, 88), (24, 40)], renk, 1, .20, yon=(1.57, .5, .1), dikis=.7)]
+    te = renk if renk == 'karanlik' else ten; O += [_p([(-24, 40), (-30, 88), (0, 108), (30, 88), (24, 40)], te, 1, .20+ton if te == renk else -.12, yon=(1.57, .5, .1), dikis=.7)]
     O += [f([(-34, 84), (-84, 102), (-128, 124), (-150, 176), (-160, 260), (-166, 350), (-158, 420), (-140, 440), (-136, 560), (-150, 706), (150, 706), (136, 560), (140, 440), (158, 420), (166, 350), (160, 260), (150, 176), (128, 124), (84, 102), (34, 84), (0, 100)], renk, 2, .0, yon=(.15, .5, .2), n=8, sert=(9, 10), dikis=1.)]
     O += [Parca(serit(P, w, 8), renk, 5+i, ton=ton-.45, dikis=0, a=.75) for i, (P, w) in enumerate([([(-112, 176), (-118, 300), (-122, 436)], (.6, 5, 3)), ([(112, 176), (118, 300), (122, 436)], (.6, 5, 3)), ([(-66, 330), (-70, 520), (-82, 704)], (.6, 6, 5)), ([(-18, 300), (-20, 520), (-24, 704)], (.6, 7, 5)), ([(34, 320), (38, 520), (44, 704)], (.6, 7, 5)), ([(80, 340), (86, 520), (98, 704)], (.6, 6, 5))])]
     O += [f([(-34, 82), (0, 96), (34, 82), (44, 92), (0, 116), (-44, 92)], renk, 9, .26, yon=(1.57, .4, .1), dikis=.6)]
     if bas:
-        O += [f([(q*43, -16), (q*54, -15), (q*52, 14), (q*42, 20)], renk, 10+q, .16, dikis=.5) for q in (-1, 1)]+[f([(-26, 58), (-40, 36), (-46, -8), (-44, -46), (-24, -68), (0, -73), (24, -68), (44, -46), (46, -8), (40, 36), (26, 58), (0, 50)], sac_, 12, .10, yon=(.5, .5, .25), dikis=.8)]
+        O += [_p([(q*43, -16), (q*54, -15), (q*52, 14), (q*42, 20)], te, 10+q, .16+ton if te == renk else -.04, dikis=.5) for q in (-1, 1)]+[f([(-26, 58), (-40, 36), (-46, -8), (-44, -46), (-24, -68), (0, -73), (24, -68), (44, -46), (46, -8), (40, 36), (26, 58), (0, 50)], sac_, 12, .10, yon=(.5, .5, .25), dikis=.8)]
         O += [Parca(serit([(x*.15, -52), (x*.8, -20), (x*.72, 44)], (.4, 4.5, .8), 7), sac_, 14+i, ton=ton-.32, dikis=0, a=.7) for i, x in enumerate((-40, -22, -4, 14, 32))]
     return S_, tek(O, 'K|sirt|on')
 def onden(renk=1., goz=1., bak=(0, 0), agiz=0., kas=0., govde_=True, isilti=0.):

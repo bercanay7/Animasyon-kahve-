@@ -7,7 +7,7 @@ def fbas(ters=True, **k): return T(tek(boyun()+govde('kizil', 'agac', 1.12, 'lap
 def bos_madalya(r=300): return [p for p in madalyon(r)]
 def fatih_madalya(r=300, ton=.0): return madalyon(r, T(doktur(fbas(False), 'altin', ton), tasi(0, -r*.12)@olc(r/300*1.55)))
 def s_istek(t):
-    O = _cd+sutunlar((140, 1790)); a = b('H01'); O += T(bos_madalya(270), tasi(1210, 470)); q = sz('H01', 'Floransa')-.2; return O+yarif(t, 520, 400, 2.05, True, bak=-.1+.3*math.sin((t-a)*.9), kas=.2, agiz=0)+T(kol((-540, 190), (-320, 190), (-70, 40), 'kizil', (180, 168, 112), elo=3., tut=.1, manset='altin'), tasi(960, 850+6*math.sin(t*1.5)))
+    O = _cd+sutunlar((140, 1790)); a = b('H01'); O += T(bos_madalya(270), tasi(1210, 470)); q = sz('H01', 'Floransa')-.2; return O+kolla(yarif(t, 520, 400, 2.05, True, bak=-.1+.3*math.sin((t-a)*.9), kas=.2, agiz=0), uzan((652, 690), (910, 800+6*math.sin(t*1.5)), 'kizil', (152, 140, 98), 130, elo=2.6, tut=.1, manset='altin'))
 ekle(b('H01', -.95), s_istek, 1.7, kam=[(b('H01'), 1130, 480, 1.35), (sz('H01', 'adam')+.6, 900, 540, 1.08), (sz('H01', 'değil'), 920, 540, 1.12)])
 # --- Venedik
 def saray(x, y, w, h, tas, s, kat=3):
@@ -42,7 +42,7 @@ def tuval(u, zem='yesil'):
 _ist_oda = pencereler_ = None
 def s_tuval(t):
     a = sz('H02', "Fatih'in"); u = min(1, max(0, (t-a+.3)/2.9)); O = _cd+tuval(u); f = 1 if u < 1 else 0; hx, hy = 1090+60*math.sin(t*5)*f, 560+90*math.sin(t*3.1)*f
-    return O+yari('bellini', t, 1500, 360, 2.1, bak=-.1, egik=.03)+T(kol((480, -60), (330, 120), (70, 40), 'kara', (140, 130, 92), elo=2.4, tut=.9, manset='fildis', ton=.12), tasi(hx, hy))+T(firca(1.2), tasi(hx-8, hy+10)@don(-.9))
+    return O+kolla(yari('bellini', t, 1500, 360, 2.1, bak=-.1, egik=.03), uzan((1366, 652), (hx+20, hy+20), 'kara', (138, 128, 90), 110, elo=2.4, tut=.9, manset='fildis', ton=.12))+T(firca(1.2), tasi(hx-8, hy+10)@don(-.9))
 ekle(sz('H02', "Fatih'in")-.7, s_tuval, 1.4, kam=[(sz('H02', 'bugün'), 1040, 540, 1.0), (sz('H02', 'yüzünü'), 900, 500, 1.12), (s('H02', .4), 800, 480, 1.25)])
 # --- döküm
 MX, MY = 1010, 500
@@ -53,12 +53,12 @@ def s_dokum(t):
     O += [Parca(kemer(1690, 850, 330, 420, .5), 'boz', 5730, ton=-.25, dikis=1.), Parca(kemer(1690, 850, 250, 350, .5), 'mercan', 5731, ton=.05+.1*math.sin(t*9), dikis=.8), Parca(egri([(1590, 850), (1610, 740+20*math.sin(t*7)), (1660, 780), (1690, 660+26*math.sin(t*8+1)), (1730, 770), (1770, 720+20*math.sin(t*6+2)), (1790, 850)], n=6), 'altin', 5732, .3, dikis=0)]
     if lo > 0: O += gorun(yari('lorenzo', t, 1560, 400, 2.0, ton=.05), .62*lo)
     M = T(bos_madalya(300), tasi(MX, MY)); O += M+[Parca(daire(MX, MY, 262, n=60), 'kara', 5733, ton=-.2, dikis=.8)]
-    if u > 0: y0 = MY+300-600*u; O += kirp(T(fatih_madalya(300), tasi(MX, MY)), np.vstack([[(MX-320, y0+6*math.sin(t*5)), (MX, y0-5*math.sin(t*6)), (MX+320, y0+5*math.sin(t*4.4))], [(MX+320, MY+320), (MX-320, MY+320)]]))
-    if 0 < u < 1: O += [Parca(serit([(MX-40, 70), (MX-30, 200), (MX-34+4*math.sin(t*20), MY+290-590*u)], (15, 12, 8), 6), 'altin', 5734, ton=.35, dikis=.3)]
+    if u > 0: y0 = MY+300-600*u; O += kirp(T(fatih_madalya(300), tasi(MX, MY)), egri([(MX-20*(1-u)+330*u**.7*(1+.05*math.sin(q*3+t*5)*(1-u))*math.cos(q), MY-60*(1-u)+330*u**.7*(1+.05*math.sin(q*4-t*4)*(1-u))*math.sin(q)) for q in np.linspace(0, 6.2832, 15)[:-1]], n=5))
+    if 0 < u < 1: O += [Parca(serit([(MX-40, 70), (MX-30, 200), (MX-30+4*math.sin(t*20), MY-60)], (15, 12, 8), 6), 'altin', 5734, ton=.35, dikis=.3)]
     dk = ara(t, d0-.5, d0+.1)*(1-ara(t, d1, d1+.6)); O += T([_p([(-90, -60), (90, -60), (76, 40), (0, 74), (-76, 40)], 'gri', 5735, -.2, (.8, .5, .3), n=6, sert=(0, 1), dikis=1.), Parca(kutu(-84, -66, 168, 18), 'altin', 5736, ton=.3, dikis=.5)], tasi(MX-120, 50+60*(1-dk)-200*(1-dk))@don(.55*dk))
-    O += T([Parca(daire(0, 0, 1), 'gri', 5737)], tasi(0, 0)) if 0 else []; k1 = (MX-230, 20-200*(1-dk))
-    O += T(kol((-560, 560), (-420, 330), (-30, 20), 'siena', (120, 110, 78), elo=2.4, tut=.95, manset=None, ton=-.45, ten='ten2'), tasi(*k1))+yari('usta', t, 330, 420, 2.0, True, bak=-.1, renk='siena')
-    return O+T(kol((-520, 200), (-300, 190), (-60, 20), 'ten2', (110, 104, 84), elo=2.7, tut=.55, manset=None, ten='ten2'), tasi(MX-270, MY+190+4*math.sin(t*1.7)))
+    H_ = A(700, 372+70*(1-dk)); C_ = A(MX-196, 62-150*(1-dk)); O += [Parca(serit([H_+A(-60, 40+q*9), (H_+C_)/2+A(q*16, q*10), C_+A(4, q*30)], (11, 13, 9), 6), 'gri', 5737+q, ton=-.25, dikis=.7) for q in (-1, 1)]          # uzun maşa
+    O += [Parca(A((MX-190, 858), (MX-150, 770), (MX+150, 770), (MX+190, 858)), 'agac', 5740, ton=-.1, dikis=1.)]                                                                    # kalıbın sehpası
+    return O+kolla(yari('usta', t, 330, 420, 2.0, True, bak=-.1, renk='siena'), uzan((464, 690), tuple(H_), 'siena', (132, 122, 84), 120, elo=2.5, tut=.95, manset='agac', ton=-.12, ten='ten2'))
 ekle(b('H03', -.75), s_dokum, 1.6, kam=[(b('H03'), 760, 520, 1.06), (sz('H03', 'döktü'), MX-60, MY, 1.35), (sz('H03', 'Muhtemelen'), 1120, 500, 1.12), (sz('H03', 'teşekkürdü')+.5, 1080, 500, 1.3)])
 # --- defter 3
 def df_medal(): x = goz_yer(2); return T(fatih_madalya(66), tasi(x, 696))
@@ -83,6 +83,7 @@ def _h4_ic(P):
     try:
         import shapely.geometry as g; B_ = _bolge(); it = [q for q in B_ if q[0] == 'italya'][0]; geo = [x for x in it if hasattr(x, 'contains')][0]; bo = _h4.bo+(P[0]-960)/_h4.k; me = _h4.en-(P[1]-540)/_h4.k; en = math.degrees(2*math.atan(math.exp(math.radians(me)))-math.pi/2); return geo.contains(g.Point(bo, en))
     except Exception: return P[0] < OTR[0]-6
+yerde(b('H05', -.1), sz('H05', 'öldü')+.2, 'İtalya', _h4.B(16.35, 40.95), 0, 72); yerde(b('H05', -.1), sz('H05', 'öldü')+.2, 'Osmanlı', _h4.B(20.05, 41.35), 0, 72)
 ekle(b('H05', -.75), s_topuk, 1.6, kam=[(b('H05'), 960, 540, 1.0), (sz('H05', 'çıktı'), 1080, 580, 1.3), (sz('H05', 'öldü')+.3, 1100, 590, 1.55)])
 def s_onbes(t):
     a = sz('H05', 'Papa'); O = ufuk([('gok', -.1), ('kalsedon', -.05), ('mercan', -.15)], -20, 640, 281)+dalga(t, 600, 1140, 7); af = sz('H05', 'bağışladı'); ac = ara(t, af-.9, af-.2); g0 = sz('H05', 'karşı')-.5; g1 = sz('H05', 'gemisi')+.2

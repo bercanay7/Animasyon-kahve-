@@ -65,6 +65,12 @@ def gemi(k=1., yel=1., s=800, arma='kizil'):
     O += [Parca(serit([(-142+i*4, -46+i*22), (-20, -14+i*20), (100, -22+i*22), (166-i*8, -64+i*24)], (3, 5, 5, 3), 7), 'siena', s+12+i, ton=-.1, dikis=.4) for i in range(3)]+[Parca(kemer(150+i*0, -66, 14, 16), 'altin', s+16, dikis=.4)]
     O += [Parca(egri([(6, -352), (-34-Y*10, -346), (-70-Y*14, -356), (-34, -334), (6, -330)], n=6, sert=(0, 2, 4)), arma, s+17, dikis=.6)]
     return T(O, olc(k))
+def gemide(G, L): """güvertedekiler: yelkenin önünde, küpeştenin ardında"""; return G[:10]+L+G[10:]
+def kurek(t, k=1., n=9, s=850, hiz=2.6):
+    """kadırganın kürekleri: gövdenin yanından suya; hep birlikte çekilir"""
+    f = math.sin(t*hiz); O = []
+    for i in range(n): x = -112+i*28; dx = -34-22*f; dy = 92+10*math.cos(t*hiz); O += [Parca(serit([(x, 2), (x+dx*.6, dy*.6), (x+dx, dy)], (5, 5, 5), 3), 'siena', s+i, ton=.12, dikis=.5), Parca(serit([(x+dx*.86, dy*.86), (x+dx*1.12, dy*1.12)], (8, 12), 3), 'siena', s+20+i, ton=.0, dikis=.5)]
+    return T(O, olc(k))
 def cami(x, y, k=1., s=900, minare=2, duvar='mercan', ton=-.15):
     """İstanbul'un büyük kubbesi, yan kubbeler, ince minareler"""
     O = [Parca(kutu(-150, -104, 300, 104), duvar, s, .1, .8, ton, (.1, .3, .1), dikis=.8), Parca(kutu(-96, -150, 192, 50), duvar, s+1, .1, .8, ton+.05, dikis=.8)]+[Parca(kemer(-120+i*48, -26, 20, 48), 'gece', s+2+i, dikis=.5) for i in range(6)]+[Parca(kemer(-70+i*28, -112, 10, 24), 'altin', s+10+i, dikis=.4, ton=-.1) for i in range(6)]
