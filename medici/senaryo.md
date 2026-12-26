@@ -159,7 +159,7 @@
 
 ## H. Avuç içi kadar bir teşekkür (1480)
 *Geçiş: çanın ağzı yuvarlak bir madalya olur, boş.*
-- H01 O yaz Fatih de bir adam istemişti. Ama Floransa'dan değil. Venedik'e yazdı: Bana portre yapmayı bilen iyi bir ressam gönderin.
+- H01 Katili verdiği yaz, Fatih de bir adam istemişti. Ama Floransa'dan değil. Venedik'e yazdı: Bana portre yapmayı bilen iyi bir ressam gönderin.
   - RESİM: zarf İstanbul'dan Venedik'e; kapı açılır, içeride fırçalı bir adam.
 - H02 Venedik kendi ressamı Bellini'yi gemiye bindirdi. Fatih'in bugün bildiğimiz yüzünü o çizdi.
   - RESİM: Bellini yandan, tuvalin önünde; tuvalde taşlar Fatih olur. (Kendi Fatih'imiz; tablonun kopyası değil.)
@@ -167,7 +167,7 @@
   - RESİM: tuvaldeki yüz altına dökülür, madalyaya oturur. Kalıbı tutan usta: sakallı, elli yaşlarında, sol kolu sıvalı.
 - H04 Bir katilin karşısına ne yazılır? Ben şunu yazdım: avuç içi kadar tunç.
   - RESİM: defterin üçüncü gözü; siyah boşluğun yanına madalya düşer.
-- H05 O yaz Fatih'in donanması İtalya'nın topuğuna çıktı. Bir şehir düştü, çok insan öldü. Papa korktu, Floransa'yı sonunda bağışladı. Karşılığında da bir şey istedi: Fatih'e karşı on beş savaş gemisi.
+- H05 Bin dört yüz seksen yazında Fatih'in donanması İtalya'nın topuğuna çıktı. Bir şehir düştü, çok insan öldü. Papa korktu, Floransa'yı sonunda bağışladı. Karşılığında da bir şey istedi: Fatih'e karşı on beş savaş gemisi.
   - RESİM: çizmenin topuğu kararır; papalık mührü zarfı açar, içinden on beş küçük gemi çıkar.
 
 ## I. Fatih'in oğlu (1481–1489)
@@ -220,7 +220,7 @@
 
 ## K. Dört yıldız (1610)
 *Geçiş: mezar odasının tavanı açılır, gece olur.*
-- K01 Seksen yıl geçti. Floransa'da artık torba yok, seçim yok. Medici artık şehrin dükü.
+- K01 Kuşatmanın üstünden seksen yıl geçti. Floransa'da artık torba yok, seçim yok. Medici artık şehrin dükü.
   - RESİM: C01'deki torba raftadır, tozlu; sandalye tahta dönüşmüştür.
 - K02 Venedik topraklarında bir öğretmen, bir borunun iki ucuna cam takıp göğe baktı. Jüpiter'in yanında dört ışık gördü. Dört ay. O güne kadar kimsenin bilmediği dört dünya. Adını koymak ona düşüyordu.
   - RESİM: boru (kendi taş kakma teleskobumuz), Jüpiter agat bir küre, çevresinde dört inci döner. Öğretmen arkadan görünür.

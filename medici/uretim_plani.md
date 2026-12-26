@@ -41,4 +41,4 @@ Söylenen adlar: Medici, Cosimo, Lorenzo, Fatih, Leonardo, Bellini, Michelangelo
 
 ## Metin kilitli (26 Aralık)
 - 123 cümle, yaklaşık 14.000 karakter, tahminen 18-20 dakika. Kör okur ve bağımsız olgu denetimi işlendi.
-- **Ses:** yalnız Emrullah, 9 bölüm, ikişer çekim. Geçmiş harcamaya göre karakter başına iki çekim birlikte yaklaşık 1 kredi: yaklaşık 14.000, önerilen tavan 15.500. Kalan kredi okunamıyor. **Onay bekliyor.**
+- **Ses:** yalnız Emrullah, 12 bölüm, ikişer çekim. Geçmiş harcamaya göre karakter başına iki çekim birlikte yaklaşık 1 kredi: yaklaşık 14.000, önerilen tavan 15.500. Kalan kredi okunamıyor. **Kullanıcı 26 Aralık'ta onayladı (en fazla 15.500, yalnız anlatım).**
