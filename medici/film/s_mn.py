@@ -47,7 +47,7 @@ _BUS = boyun()+[_p([(-34, 80), (-58, 104), (-52, 132), (46, 132), (56, 104), (34
 def mezar(x, y, kim=None, k=1., s=0, ters=False):
     """kendi tasarımımız: kaide, lahit, üstünde baş"""
     O = [Parca(kutu(-230, -60, 460, 60), 'gri', 8300+s, ton=-.1, dikis=1.), Parca(kutu(-200, -330, 400, 274), 'fildis', 8301+s, .1, .8, -.12, (.1, .45, .15), dikis=1.), Parca(kutu(-236, -362, 472, 38), 'fildis', 8302+s, ton=-.02, dikis=1.)]+lahit(0, -470, 1.2, 60+s)
-    if kim: O += T([p.kop(ton=max(-.10, p.ton)) for p in mermer(_BUS+bas_(kim), .0)], tasi(0, -540-136)@olc(1.05))
+    if kim: O += etiket(T([p.kop(ton=max(-.10, p.ton)) for p in mermer(_BUS+bas_(kim), .0)], tasi(0, -540-136)@olc(1.05)), f'M|bust|{kim}')
     return T(O, tasi(x, y)@olc(-k if ters else k, k))
 _kil = duvar(-60, -60, 1980, 860, 'fildis', 290, 134, 501, -.42)+doseme(860, 1140, 960, 520, 'tugla', 'fildis', 4, 18, 330, 502, -.35)+pencereler((960,), 480, 200, 360)
 _mzc = [serit(np.vstack([q, q[:1]]), 6.5, 1) for q in [kutu(-230, -60, 460, 60), kutu(-200, -330, 400, 274), kutu(-236, -362, 472, 38), kutu(-170, -470, 340, 108), egri([(-180, -470), (-150, -520), (0, -550), (150, -520), (180, -470)], n=6, sert=(0, 4)), uygula(tasi(0, -676)@olc(1.05), siluet(boyun()+bas_('galileo')))]]
@@ -67,7 +67,7 @@ def tuglalar(v, geri=False):
     return kirp(O, N_)
 def hucre(t, v, g=1.):
     N_ = kemer(960, 880, 420, 610, .3); P = uygula(tasi(960, 872-738*.74)@olc(.74), siluet(tam('galileo'))); O = list(_kul)+[Parca(kemer(960, 884, 470, 660, .3), 'gri', 8401, ton=-.12, dikis=1.1), Parca(N_, 'kara', 8402, ton=-.3, dikis=1.)]
-    return O+(kirp_iki(yildizli(P, t), N_) if v < 1 and g > 0 else [])+tuglalar(v)
+    return O+gorun(yildizli(P, t), 1-ara(v, .01, .10))+[Parca(daire(x_, y_, 3.4+1.2*math.sin(t*2+x_), n=10), 'fildis', 8480+i, ton=.5, dikis=0, a=ara(v, .02, .12), parla=0) for i, (x_, y_) in enumerate(((842, 470), (930, 410), (1010, 500), (1082, 430), (880, 590), (985, 640), (1068, 600), (836, 720), (945, 760), (1050, 740)))]+tuglalar(max(0, (v-.10)/.90))
 def kirp_iki(L, N_): return L
 def s_hucre(t):
     a = sz('M03', 'kulesinin')-.6; v = min(1, max(0, (t-a-.3)/3.3)); O = hucre(t, v); k = ara(t, sz('M03', 'odaya')+.1, sz('M03', 'koydular')+.5); return O+T(can_(1.15, .05*math.sin(t*2)), tasi(960, 120))*0+([Parca(kutu(-60, -60, 2040, 1240), 'kara', 8410, dikis=0, a=.66*k, parla=0)] if k > 0 else [])
@@ -118,7 +118,7 @@ def s_madde(t):
     if t > mz-.6: v = ara(t, mz-.6, mz-.1)-.55*ara(t, mz+.15, mz+.5); O += (T(muhur(66, 150, .55), tasi(1080, 1030)) if t > mz else [])+kolla(AM, uzan((1290, 734), (1120, 830+130*v), 'porfir', (138, 124, 82), 110, elo=2.4, tut=.95, manset='fildis', ton=.14))[len(AM):]+T([Parca(kutu(-20, -90, 40, 90), 'agac', 8760, dikis=.9), Parca(kutu(-42, -4, 84, 26), 'altin', 8761, dikis=.9)], tasi(1086, 880+128*v))
     return O
 ekle(b('N03', -.75), s_madde, 1.7, kam=[(b('N03'), 1360, 520, 1.3), (sz('N03', 'Maria'), 1380, 480, 1.4), (sz('N03', 'masaya')+.3, 960, 560, 1.0), (sz('N03', 'yazdırdı'), 960, 720, 1.3), (sz('N03', 'Resimler'), 960, 540, 1.02), (sz('N03', 'burada'), 960, 540, 1.0), (sz('N03', 'götürülmeyecek'), 1040, 800, 1.55), (s('N03', .5), 1040, 800, 1.6)])
-isim(sz('N03', 'Anna')-.05, sz('N03', 'Yeni')-.1, 'ANNA MARIA')
+yanda(sz('N03', 'Anna')-.05, sz('N03', 'Yeni')-.1, 'ANNA MARIA', 520, 760, 84, (250, 224, 160))
 # --- salon
 def tac_mucevher(x, y, k=1., s=0): return T([Parca(daire(0, 0, 60, n=8), 'altin', 8800+s, dikis=.9), Parca(daire(0, 0, 40, n=8), ['kizil', 'malakit', 'lapis', 'mercan'][s % 4], 8801+s, ton=.1, yon=(.8, .5, .4), dikis=.9), Parca(A((-22, -14), (0, -30), (6, -6), (-12, 4)), 'fildis', 8802+s, ton=.6, dikis=0, a=.6)], tasi(x, y)@olc(k))
 def ibrik(x, y, u, k=1., s=0): return T([_p([(-50, -150), (-34, -110), (-74, -40), (-60, 20), (-40, 40), (40, 40), (60, 20), (74, -40), (34, -110), (50, -150)], 'gri', 8810+s, .22, (.2, .5, .35), n=6, sert=(0, 9), dikis=1.).t(tasi(0, 40)@olc(1+.7*u, 1-.88*u)@tasi(0, -40)), Parca(daire(0, 44, 60+120*u, 6+12*u, 30), 'gri', 8811+s, ton=.30, yon=(1.57, .4, .3), dikis=.8)], tasi(x, y)@olc(k))

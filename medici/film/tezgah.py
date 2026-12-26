@@ -156,13 +156,19 @@ class Kisiler:
         ort = [g for g in G[0] if g in G[1] and g[:2] != 'M|']                                            # aynı kişi, aynı duruş
         for g in ort:
             a = {p.ad: p for p in G[0][g]}; b = {p.ad: p for p in G[1][g]}; s.es.append((z[0][g], z[1][g], [(a.get(q.ad), q, *((_esn(a[q.ad].P), _esn(q.P)) if q.ad in a else (None, None))) for q in G[1][g]], [p for p in G[0][g] if p.ad not in b], _tut(G[0][g]), _tut(G[1][g])))
-        ka = [g for g in G[0] if g not in ort]; kb = [g for g in G[1] if g not in ort]; cif = []
+        kl = lambda q, g: g[:2] == 'K|' and g[-2:] != '|0' and g.rsplit('|', 1)[0]+'|0' in G[q] and not any(p.yer == 2 and p.tas[:3] == 'ten' and len(p.P) > 60 for p in G[q][g])          # masanın önüne çizilmiş kol: gövdesiyle birlikte döner
+        ka = [g for g in G[0] if g not in ort and not kl(0, g)]; kb = [g for g in G[1] if g not in ort and not kl(1, g)]; cif = []; bag = {}
         for tur in ('K|', 'M|'):
             x = [g for g in ka if g[:2] == tur]; y = [g for g in kb if g[:2] == tur]
             if x and y:
                 TA, TB = [_tut(G[0][g]) for g in x], [_tut(G[1][g]) for g in y]; C = np.array([[math.hypot(a[0]-b[0], a[1]-b[1])-(5000 if tur == 'K|' and p.split('|')[1] == q.split('|')[1] else 0) for q, b in zip(y, TB)] for p, a in zip(x, TA)]); i, j = lsa(C); cif += [(x[k], y[l]) for k, l in zip(i, j) if C[k, l] < 900]
         es_a, es_b = {a for a, _ in cif}, {b for _, b in cif}; cif += [(a, None) for a in ka if a not in es_a]+[(None, b) for b in kb if b not in es_b]
-        for a, b in cif: s.it.append((z[0].get(a, 0), z[1].get(b, 0), G[0].get(a), G[1].get(b), _tut(G[0][a]) if a else None, _tut(G[1][b]) if b else None, .30*r.random() if (a or b)[:2] == 'M|' else .12, (a or b)[:2] == 'E|'))
+        for a, b in cif: s.it.append((z[0].get(a, 0), z[1].get(b, 0), G[0].get(a), G[1].get(b), _tut(G[0][a]) if a else None, _tut(G[1][b]) if b else None, .30*r.random() if (a or b)[:2] == 'M|' else .12, (a or b)[:2] == 'E|', bool(a and b))); bag.update({(0, a): s.it[-1], (1, b): s.it[-1]})
+        for q in (0, 1):
+            for g in G[q]:
+                if g in ort or not kl(q, g): continue
+                w = bag.get((q, g.rsplit('|', 1)[0]+'|0')); T_ = _tut(G[q][g]); X = [None, None]; X[q] = G[q][g]
+                s.it.append((z[q][g], z[q][g], *X, w[4], w[5], w[6], False, w[8]) if w else (z[q][g], z[q][g], *X, None if q else T_, T_ if q else None, .12, False, False))
     def __call__(s, u):
         O = []
         for za, zb, L, art, ta, tb in s.es:
@@ -173,12 +179,12 @@ class Kisiler:
                 R = P*(1-v)+Q*v; w = p if v < .5 else q; d = R.mean(0)-w.P.mean(0); O.append((z+i*1e-6, w.kop(P=R, D=tasi(*d)@w.D, a=p.a*(1-v)+q.a*v, ton=p.ton*(1-v)+q.ton*v, dikis=p.dikis*(1-v)+q.dikis*v, delik=None, kes=None if w.kes is None else w.kes+d)))
             for i, p in enumerate(art):
                 if v < .5: k = 1-v+v*tb[2]/ta[2]; O.append((z+i*1e-6, p.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-ta[0], -ta[1])).kop(a=p.a*(1-ara(v, .1, .5)))))
-        for za, zb, LA, LB, ta, tb, g, kol_ in s.it:
+        for za, zb, LA, LB, ta, tb, g, kol_, iki in s.it:
             if kol_:
                 L, v, z = (LA, ss(ara(u, 0, .45)), za) if LA else (LB, 1-ss(ara(u, .45, 1)), zb)
                 if v < 1: d = _cekil(L)*v; O += [(z+i*1e-6, p.t(tasi(*d))) for i, p in enumerate(L)]
                 continue
-            v = ara(u, g, g+.62) if LA and LB else ara(u, g*.5, g*.5+.62) if LA else ara(u, g+.1, g+.72); e = ss(v); f = math.cos(math.pi*e); L = LA if f > 0 else LB; t_ = ta if f > 0 else tb; z = za if f > 0 else zb
+            v = ara(u, g, g+.62) if iki else ara(u, g*.5, g*.5+.62) if LA else ara(u, g+.1, g+.72); e = ss(v); f = math.cos(math.pi*e); L = LA if f > 0 else LB; t_ = ta if f > 0 else tb; z = za if f > 0 else zb
             if not L or abs(f) < .015: continue
             a, b = ta or tb, tb or ta; c = [a[j]*(1-e)+b[j]*e for j in range(3)]; M = tasi(c[0], c[1])@olc(abs(f)*c[2]/t_[2], c[2]/t_[2])@tasi(-t_[0], -t_[1]); O += [(z+i*1e-6, p.t(M)) for i, p in enumerate(L)]
         return O

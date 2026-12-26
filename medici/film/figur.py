@@ -80,7 +80,7 @@ def _kol(o, d, b, renk, w=(40, 40, 28), y=400, ton=0., elk=None, ten='ten', tut=
     bas = np.array([C[0]+w[0]*.45*A(math.cos(a0+v), math.sin(a0+v)) for v in np.linspace(math.pi/2, -math.pi/2, 9)])+uz*A(math.cos(a0), math.sin(a0)); P = np.vstack([C+n*g[:, None]/2, (C-n*g[:, None]/2)[::-1], bas[::-1] if np.hypot(*(bas[-1]-(C-n*g[:, None]/2)[0])) < np.hypot(*(bas[0]-(C-n*g[:, None]/2)[0])) else bas])
     ust = math.atan2(*(d-o)[::-1])+1.57; O += [Parca(P, renk, y, None, .8, ton, (ust if math.sin(ust) > 0 else ust+math.pi, .42, .16), dikis=.9)]; k = int(len(C)*.5); s_ = 1 if (d-o)[0]*(b-d)[1]-(d-o)[1]*(b-d)[0] > 0 else -1
     ac_ = math.acos(max(-1, min(1, float(e[max(0, k-7)]@e[min(len(e)-1, k+8)])))); h_ = min(1., .7*np.hypot(*np.diff(C[max(0, k-7):k+9], axis=0).T).sum()/(ac_+1e-3)/(g[k]/2))      # keskin dirsekte kırışıklar kesişmesin
-    for i, (v, L) in enumerate([(-7, .72), (-2, .8), (3, .8), (8, .66)]): c = C[k+v]; m = n[k+v]*s_*g[k+v]/2*h_; O += [Parca(serit([c+m*.95, c+m*(1-L)+e[k+v]*v*1.6, c+m*(1-L*1.35)+e[k+v]*v*3.2], (3.2*w[0]/60, 4.5*w[0]/60, .4), 6), renk, y+2+i, ton=ton-.5, dikis=0, a=.7)]   # dirsek kırışığı
+    for i, (v, L) in enumerate([(-7, .72), (-2, .8), (3, .8), (8, .66)] if ac_ < .62 else []): c = C[k+v]; m = n[k+v]*s_*g[k+v]/2*h_; O += [Parca(serit([c+m*.95, c+m*(1-L)+e[k+v]*v*1.6, c+m*(1-L*1.35)+e[k+v]*v*3.2], (3.2*w[0]/60, 4.5*w[0]/60, .4), 6), renk, y+2+i, ton=ton-.5, dikis=0, a=.7)]   # dirsek kırışığı
     return O+([Parca(serit([b-(b-d)/np.hypot(*(b-d))*w[2]*.42, b+(b-d)/np.hypot(*(b-d))*w[2]*.06], (w[2]*1.1+bol,)*2, 3), manset, y+9, dikis=.7)] if manset else [])
 def basortu(renk='kizil', ton=0.):
     """Floransalı erkeğin başlığı (cappuccio): başı saran simit, tepeden sarkan kumaş"""

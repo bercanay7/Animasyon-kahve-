@@ -132,17 +132,22 @@ def s_oda(t):
     O += [Parca(kutu(300, 130, 250, 280), 'fildis', 40, ton=-.5, dikis=1.), Parca(kutu(320, 150, 210, 240), 'gok', 41, ton=.25-.05*gece, dikis=.8), Parca(kutu(320, 150, 210, 240), 'gece', 42, ton=-.1, dikis=0, a=gece)]+kafes(425, 390, 210, 240, 4, s=30)
     O += [isik_(A((330, 400), (520, 400), (900, 1140), (430, 1140)), .20*(1-gece), 'altin', .4)]
     ge = sz('C08', 'gardiyan')-.6; r = ara(t, ge, ge+1.2); sa = sz('C08', 'ağlayarak')-.3; sr = ss((t-sa)/1.1); ye = sz('C08', 'yemekten'); ka = [ye+.3, ye+1.5]; kas_ = max([math.exp(-((t-x)/.38)**2) for x in ka]+[0])
-    if r > 0: O += tasin(sandalye(.95, 9, ton=-.1), 520-(1-ss(r))*900, 1030, 1., True)+(tasin(oturan('gardiyan', t, (((-60-10*kas_, 240-60*kas_), (-150+70*kas_, 230-168*kas_), .8), ((-80, 250), (-170, 262), .4)), egik=.05+.10*kas_, agiz=.5*kas_, bak=-.2), 520-(1-ss(r))*900, 1030-612*.95, .95, True))
-    O += tasin(sandalye(.95), 1400, 1030); CX = 1400-610*sr
+    ay = ara(sr, .45, 1.)                                                                              # ikisi de kalkar, masanın önünde sarılır
+    if r > 0: O += tasin(sandalye(.95, 9, ton=-.1), 520-(1-ss(r))*900, 1030, 1., True)+gorun(tasin(oturan('gardiyan', t, (((-60-10*kas_, 240-60*kas_), (-150+70*kas_, 230-168*kas_), .8), ((-80, 250), (-170, 262), .4)), egik=.05+.10*kas_, agiz=.5*kas_, bak=-.2), 520-(1-ss(r))*900, 1030-612*.95, .95, True), 1-ara(sr, 0, .5))
+    O += tasin(sandalye(.95), 1400, 1030); CX = 1400-300*min(1, sr*2)
     ag = ara(t, sz('C08', 'ağlayarak')-.5, sz('C08', 'ağlayarak')+.3); cos = oturan('cosimo', t, (((-80-20*sr, 230-10*sr), (-150-120*sr, 262-46*sr), .3), ((-90, 240), (-180-60*sr, 250-10*sr), .2)), egik=.10+.10*ag, bak=-.9 if t < ge else .1, kas=.8*(t < ye)+.6*ag, goz=1-.45*ag, agiz=.25*ag)
     M = lambda y: masa(960, 800, 640, 250, 'agac', 5, -.12)+tabak(1010, 768, 120)+ekmek(1010, 760, max(.22, 1-.78*max(0, min(1, gun/4))-.0), 1., 3)+tabak(830, 778, 84, 'gri', 5)+[p for i in range(3) for p in top_(806+i*24, 758-(i == 1)*12, 15, 'fildis', 40+i)]+mum(700, 776, 74, t, 3, max(gece, r))
-    G = tasin(cos, CX, 1030-612*.95-20*sr, .95)
-    if ag > 0: G += [Parca(egri([(CX-24, 460+k*46+((t*60+k*23) % 46)), (CX-30, 474+k*46+((t*60+k*23) % 46)), (CX-24, 480+k*46+((t*60+k*23) % 46)), (CX-18, 474+k*46+((t*60+k*23) % 46))], n=4), 'kalsedon', 90+k, ton=.4, dikis=.3, a=ag) for k in range(1)]
-    return O+(M(0)+G if sr > .02 else G+M(0))
+    G = tasin(cos, CX, 1030-612*.95, .95)
+    if ag > 0 and sr < .5: G += [Parca(egri([(CX-24, 460+k*46+((t*60+k*23) % 46)), (CX-30, 474+k*46+((t*60+k*23) % 46)), (CX-24, 480+k*46+((t*60+k*23) % 46)), (CX-18, 474+k*46+((t*60+k*23) % 46))], n=4), 'kalsedon', 90+k, ton=.4, dikis=.3, a=ag) for k in range(1)]
+    if sr <= .02: return O+G+M(0)
+    nf = 5*math.sin(t*3); GX_ = 556; HX = GX_+118+420*(1-ay)
+    SG = tasin(tam('gardiyan', t, kollar=[((-96, 214), (-168, 236), .3)], egik=.16, bk=yuz_k(t, 'gardiyan', goz=.35, kas=.4)), GX_, 1064-738*.95, .95, True)
+    SC = tasin(tam('cosimo', t, kollar=[((-104, 200+nf*.3), (-196, 212+nf*.3), .25)], egik=.30, bk=yuz_k(t, 'cosimo', goz=.12, kas=.9, agiz=.2)), HX, 1078-738*.95, .95)
+    return O+M(0)+gorun(G, 1-ara(sr, .1, .5))+gorun(SG, ara(sr, .35, .8))+gorun(SC, ay)
 ekle(b('C08', -.75), s_oda, 1.7, kam=[(b('C08'), 1180, 620, 1.35), (sz('C08', 'Dört'), 1040, 700, 1.5), (sz('C08', 'yemedi'), 1000, 700, 1.42), (sz('C08', 'gardiyan'), 960, 620, 1.05), (sz('C08', 'yemekten')+.2, 760, 600, 1.22), (sz('C08', 'ağlayarak'), 900, 580, 1.15), (s('C08', .5), 760, 520, 1.4)])
 # --- küçük kâğıt
 def s_kagit(t):
-    a = sz('C09', 'eline')-.2; u = ss((t-a)/1.3); O = list(_oda); O += [Parca(kutu(-60, 470, 2040, 90), 'agac', 50, .05, 1., -.05, (1.57, .4, .1), dikis=1.1), Parca(kutu(-60, 556, 2040, 34), 'agac', 51, .05, 1., -.40, dikis=.9), Parca(kutu(-60, 590, 2040, 600), 'kara', 52, ton=-.4, dikis=0, a=.55, parla=0)]
+    a = sz('C09', 'eline')-.2; u = ss((t-a)/1.3); O = list(_oda); O += etiket([Parca(kutu(-60, 470, 2040, 90), 'agac', 50, .05, 1., -.05, (1.57, .4, .1), dikis=1.1), Parca(kutu(-60, 556, 2040, 34), 'agac', 51, .05, 1., -.40, dikis=.9), Parca(kutu(-60, 590, 2040, 600), 'kara', 52, ton=-.4, dikis=0, a=.55, parla=0)], 'M|masa|uzun')
     O += tabak(1150, 452, 130, s=20)+ekmek(1150, 446, .3, 1.1, 12)+mum(700, 474, 120, t, 5)
     for kim, x, te in (('cosimo', 1520, False), ('usta', 330, True)): O += [p for p in yari(kim, t, x, 158, 1.56, te, agiz=.35*(kim == 'cosimo')*ara(t, b('C09', .6), b('C09', 1.2)), bak=-1.*ara(t, a-.6, a), renk='yesil' if te else None) if p.P[:, 1].min() < 470]
     O = [p if not (p.P[:, 1].max() > 472 and p.P[:, 1].min() < 470 and p.tas in ('kizil', 'yesil', 'kara', 'fildis') and np.ptp(p.P[:, 1]) > 200) else p.kop(kes=kutu(-60, -60, 2040, 532)) for p in O]

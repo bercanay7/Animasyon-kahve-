@@ -48,3 +48,29 @@ Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (nede
 
 ## Uygulanmayacak
 - [-] "Dağılma geçişini azalt": kullanıcı sahnelerin birbirine dönüşmesini özellikle seviyor; sıklık kalır, kişiler tek parça ve sözün dışında olur.
+
+## Üçüncü taze göz (26 Aralık) — hepsi karede yeniden bakıldı
+- [x] 7:03 pencerede iri gözler ve asılı burun (karikatür gibi okunuyordu): yerine pencereden bakan iki adam
+- [x] 14:52, 15:57 kalem dirsekte, el başka yerde: kâğıt uzağa alındı, kalem elin içinde
+- [x] 6:11 papanın kolu çeneden çıkıyordu: omuzdan
+- [x] 2:32 sarılma kucağa oturma gibiydi: ikisi ayağa kalkıp masanın önünde sarılıyor
+- [x] Aynı yüzler: Galileo'yu isteyen papa, rüşvet alan yönetici ve Mısır sultanı ayrı yüz, ayrı renk aldı
+- [x] 12:58 kovulan Medici: başı açık gençler, ellerinde aile arması; aynı kişiler sürgünde ve taç takarken de aynı
+- [x] 11:55 hortum kollar: yerine babaların arasında kız ile oğul, sonunda halka
+- [x] 5:17 yara: arkadaş aynı ölçekte, boyunda küçük kesik
+- [x] 5:12 beş dilimli pelerin tek kumaş oldu
+- [x] 5:31 yerde yatan: kolu bacağı belli, altında mavi giysisi
+- [x] Elsiz yazan kalem (3:50) ve havada duran mektuplar (11:16) el aldı. 16:02'de mektup yazandan yatağa uçuyor, bilerek böyle
+- [x] 10:48 harita: madalyonlar kendi yerinde, adlar sonuna kadar duruyor
+- [x] Yazı çakışmaları (YENİ PAPA, ANNA MARIA, MICHELANGELO)
+- [x] Bükülen kolda üst üste binen kırışıklar kaldırıldı
+- [x] 8:54 iki asker arasındaki simsiyah adam baştan renkli
+- [x] 16:57 tuğla ayakta duran bedenin önüne örülüyordu: beden önce söner, yerinde yıldızlar kalır
+- [x] 9:51 ressam küçülmeden gemiye yürüyor
+- [x] 5:36 en yaşlı banker ak saçlı
+- [x] 10:35 dua gibi duran eller kavuğu iki yandan tutuyor
+- [x] 13:48 ipte sallanan fener: ikinci asker elinde uzatıyor
+- [x] 14:09 altın büstler mermer oldu
+- [x] 2:34 havada duran tabak ve mum: masa geçişte birlikte geliyor
+- [x] 19:10 cami ve kubbe parçalanmıyor, bütün döner
+- [x] Kendi bulduğum: geçişte masanın önündeki kol gövdeden ayrı dönüyordu, mermer yüzler dağılıyordu

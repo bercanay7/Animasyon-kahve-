@@ -62,7 +62,7 @@ def masa_yuzu():
     for i in range(-2, 26): O += [Parca(A((i*84-40, -64), (i*84+2, -22), (i*84+44, -64)), ['kizil', 'fildis', 'malakit'][i % 3], 8980+i, dikis=.8), Parca(A((i*84-40, 1124), (i*84+2, 1082), (i*84+44, 1124)), ['kizil', 'fildis', 'malakit'][(i+1) % 3], 9010+i, dikis=.8)] if -64 <= i*84 <= 1980 else []
     n = len(K); PT = [(PX+800*np.sign(math.cos(q))*abs(math.cos(q))**.85, 520+400*math.sin(q)) for q in np.linspace(math.pi/2+.62, math.pi*2.5-.62, n)]
     for i in range(n-1): p, q = A(*PT[i]), A(*PT[(i+1) % n]); m = (p+q)/2; c = m+(m-A(PX, 530))*.16; O += [Parca(serit(egri([p, c, q], False, 10), 7, 0), 'altin', 9040+i, ton=.05, dikis=.7)]
-    O += duomo(520, 660, .50, 9100)+T(cami(0, 0, .62, 9140), tasi(1400, 660))+[Parca(serit([(330, 666), (520, 674), (710, 666)], (2, 7, 2), 6), 'altin', 9170, dikis=.6), Parca(serit([(1210, 666), (1400, 674), (1590, 666)], (2, 7, 2), 6), 'altin', 9171, dikis=.6)]
+    O += etiket(duomo(520, 660, .50, 9100), 'M|duomo|son')+etiket(T(cami(0, 0, .62, 9140), tasi(1400, 660)), 'M|cami|son')+[Parca(serit([(330, 666), (520, 674), (710, 666)], (2, 7, 2), 6), 'altin', 9170, dikis=.6), Parca(serit([(1210, 666), (1400, 674), (1590, 666)], (2, 7, 2), 6), 'altin', 9171, dikis=.6)]
     for i, (kim, z) in enumerate(K): O += pul(A(*PT[i]), bas_(kim), 94, z, 9060+i*4)
     return O
 _mz = None

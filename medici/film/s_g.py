@@ -46,10 +46,10 @@ ekle(b('G04', -.75), s_calar, 1.5, 'dal', pen=kutu(ZX-46, ZY-72, 92, 66), kam=[(
 # --- katil girer; renklenir
 def mesale(x, y, t, s=0, k=1.): f = 1+.10*math.sin(t*13+s*3)+.06*math.sin(t*21+s); return T([Parca(kutu(-9, 0, 18, 150), 'agac', 4400+s, 1.5, dikis=.8), Parca(kutu(-20, -16, 40, 24), 'gri', 4401+s, ton=-.2, dikis=.8), _p([(-22, -14), (-30, -50*f), (-8, -84*f), (2, -124*f), (16, -80*f), (30, -44*f), (20, -14)], 'mercan', 4402+s, .1, (1.3, .5, .3), n=6, dikis=.5), _p([(-11, -16), (-14, -42*f), (2, -80*f), (14, -40*f), (10, -16)], 'altin', 4403+s, .3, (1.3, .5, .3), n=6, dikis=0)], tasi(x, y)@olc(k))
 def kaftanli(t, yuru, u, **k):
-    """gölge 0 -> renkli 1: mavi kaftan, tilki kürkü, taba başlık"""
+    """mavi kaftan, tilki kürkü, taba başlık; u: gece karanlığından çıkışı"""
     r = [_p([(-14, 78), (-30, 96), (-40, 200), (-40, 330), (-52, 540), (-64, 700), (-22, 702), (-8, 520), (0, 320), (2, 180), (8, 92)], 'siena', 96, -.05, (.3, .6, .4), n=7, sert=(5, 6), dikis=.8)]+[Parca(serit([(-44+j*3-i*3.2, 120+i*46), (-26-i*2.5, 134+i*46), (-8-i*2, 124+i*46)], (1, 5, 1), 5), 'tugla', 97+i, ton=.1, dikis=0) for i in range(13) for j in (0,)]
     L = tam('katil', t, yuru, 'lapis', .06, ek=r, kemer_r='kara', **k); L += T([_p([(-42, -34), (-44, -54), (-20, -78), (16, -80), (46, -60), (50, -34), (22, -40), (-16, -36)], 'siena', 98, -.15, (1.2, .4, .3), dikis=.8)], np.eye(3)) if 1 else []
-    return [p.kop(tas='karanlik' if u < e else p.tas, ton=p.ton if u >= e else -.5+.25*max(-.4, min(.4, p.ton))) for e, p in zip(np.linspace(.05, .95, len(L)), L)]
+    return [p.kop(ton=p.ton-.20*(1-u)) for p in L]
 _sur = ufuk([('gece', .05), ('gece', -.05), ('porfir', -.1)], -20, 700, 221)+duvar(-60, 330, 1980, 900, 'paesina', 230, 108, 222, -.42)+[Parca(kutu(-60+i*150, 268, 96, 70), 'paesina', 223+i, ton=-.32, dikis=.9) for i in range(14)]+[Parca(kutu(-60, 890, 2040, 300), 'fildis', 240, .1, 1.3, -.32, (1.57, .3, .1), dikis=1.)]
 def s_girer(t):
     a = b('G05'); u = ss((t-a-.2)/4.2); x = 1880-800*u; yr = 1. if .01 < u < .985 else 0.; X = 640; O = list(_sur)+kapi(X, 900, 420, 640, 1, 1, .55, ufuk([('gece', .1), ('porfir', .0), ('mercan', -.3)], 200, 900, 241)+[p for i in range(5) for p in ev(440+i*90, 900, 80, 150+(i*37) % 90, 4500+i*20, ['siena', 'tugla'][i % 2], ton=-.4, isik=True)], s=6000, kton=-.05)

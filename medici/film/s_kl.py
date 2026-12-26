@@ -66,9 +66,9 @@ _vpen = kirp(T(_vn, tasi(-20, -40)@olc(1.)), kemer(960, 760, 1100, 700, .25))
 def s_dost(t):
     a = b('K04'); g = sz('K04', 'Yine')-.1; u = ss((t-g)/2.2); it = ara(t, sz('K04', 'teleskobunu')-.3, sz('K04', 'koyar')+.2); yz = t > sz('K04', 'Bir')-.2; O = duvar(-60, -60, 1980, 1140, 'malakit', 250, 116, 401, -.45)+[Parca(kemer(960, 784, 1160, 760, .25), 'fildis', 7300, ton=-.15, dikis=1.1)]+_vpen
     O += [Parca(kutu(955, 80, 10, 690), 'fildis', 7301, ton=-.3, dikis=.6)]; O += gorun(T(OGR, tasi(620-820*u, 340+8*abs(math.sin(t*5))*(0 < u < 1))@olc(1.35)), 1-ara(u, .85, 1.))
-    DS = yari('dost', t, 1500, 360, 2.0, bak=-.2-.5*yz, egik=.1*yz, kas=.4*ara(u, .3, 1)); O += DS; O += masa(960, 860, 1560, 330, 'kizil', 11)
-    tx = 640+330*it; O += T(teleskop(.72), tasi(tx, 806)@don(-.02+.10*it)); 
-    if yz: q = 10*math.sin(t*9); O += T(kagit(300, 210, 3, 7), tasi(1290, 846)@olc(1, .45))+kolla(DS, uzan((1362, 632), (1268+q+20*((t*.7) % 1), 806+q*.3), 'malakit', (134, 122, 82), 130, elo=2.2, tut=.95, manset='altin', ton=.10))[len(DS):]+T(tuy_kalem(1.1), tasi(1236+q+20*((t*.7) % 1), 834+q*.3)@don(.5))
+    DS = yari('dost', t, 1610, 360, 2.0, bak=-.2-.5*yz, egik=.1*yz, kas=.4*ara(u, .3, 1)); O += DS; O += masa(960, 860, 1560, 330, 'kizil', 11)
+    tx = 600+240*it; O += T(teleskop(.72), tasi(tx, 806)@don(-.02+.10*it)); 
+    if yz: q = 10*math.sin(t*9); O += T(kagit(300, 210, 3, 7), tasi(1240, 852)@olc(1, .45))+kolla(DS, uzan((1482, 640), (1196+q+40*((t*.7) % 1), 826+q*.3), 'malakit', (134, 122, 80), 56, elo=2.2, tut=.95, manset='altin', ton=.10))[len(DS):]+T(tuy_kalem(1.2), tasi(1180+q+40*((t*.7) % 1), 848+q*.3)@don(.5))
     if t > sz('K04', 'Dükün')-.4: e = ara(t, sz('K04', 'Dükün')-.3, sz('K04', 'işi')+.3); O += uzan((-260-520*(1-e), 1130), (tx-20-520*(1-e), 800), 'mercan', (156, 144, 98), 60, elo=2.7, tut=.1, manset='altin')
     return O
 ekle(b('K04', -.7), s_dost, 1.5, kam=[(b('K04'), 900, 520, 1.0), (sz('K04', 'gitti'), 900, 540, 1.06), (sz('K04', 'arkasından'), 1300, 560, 1.3), (sz('K04', 'daha'), 960, 660, 1.2), (s('K04', .4), 1000, 720, 1.35)])
@@ -130,13 +130,13 @@ ekle(b('L07', -.75), s_duk, 1.6, kam=[(b('L07'), 1040, 640, 1.2), (sz('L07', 'ya
 _uz = duvar(-60, -60, 3900, 860, 'lapis', 260, 120, 431, -.62)+doseme(860, 1140, 1900, 560, 'fildis', 'gri', 3, 40, 330, 432, -.45, sag=4000)
 def s_elden(t):
     d0 = sz('L08', 'Sonra')-.3; u = ss((t-d0)/1.3); g1 = sz('L08', 'Dük', 1)-.6; w = ss((t-g1)/1.5); O = list(_uz)+pencereler((960, 2100), 420, 190, 340)
-    dr = math.sin((t-b('L08'))*2.4)*16*(1-u); DK = yari('duk', t, 420, 380, 2.0, True, bak=-.2, kas=-.4+.8*u, agiz=0); KT = yari('katip', t, 1640, 400, 1.9, bak=.4-.9*(u >= 1), egik=.10, agiz=.0); O += KT+(DK if u >= 1 else [])
-    O += masa(1420, 880, 820, 300, 'yesil', 13); X, Y = (820-dr, 760) if u <= 0 else (820+(1230-820)*u, 760+80*u-120*math.sin(math.pi*u)); yaz = ara(t, sz('L08', 'cevabı')-.4, sz('L08', 'yazdı'))
-    if u >= 1: O += T(kagit(330, 420, 0, 8), tasi(1330, 852)@olc(1.1, .42))+T([p for i in range(5) for v in [ara(t, sz('L08', 'cevabı')+i*.62, sz('L08', 'cevabı')+i*.62+.6)] if v > 0 for p in yazi_satiri(-130, -120+i*50, 260*v, 14, 70+i)], tasi(1330, 852)@olc(1.1, .42)) if t < g1 else []
-    if u >= 1 and t < g1+.2: q = (t-sz('L08', 'cevabı'))/.62; O += kolla(KT, uzan((1500, 668), (1240+230*(q % 1), 776+int(max(0, min(4, q)))*20), 'gri', (128, 116, 78), 130-60*(q % 1), elo=2.1, tut=.95, manset='fildis', ton=.05))[len(KT):]+T(tuy_kalem(1.3), tasi(1210+230*(q % 1), 800+int(max(0, min(4, q)))*20)@don(.45))
+    dr = math.sin((t-b('L08'))*2.4)*16*(1-u); DK = yari('duk', t, 420, 380, 2.0, True, bak=-.2, kas=-.4+.8*u, agiz=0); KT = yari('katip', t, 1760, 400, 1.9, bak=.4-.9*(u >= 1), egik=.10, agiz=.0); O += KT+(DK if u >= 1 else [])
+    O += masa(1420, 880, 820, 300, 'yesil', 13); X, Y = (820-dr, 760) if u <= 0 else (820+(1210-820)*u, 760+80*u-120*math.sin(math.pi*u)); yaz = ara(t, sz('L08', 'cevabı')-.4, sz('L08', 'yazdı'))
+    if u >= 1: O += T(kagit(330, 420, 0, 8), tasi(1210, 852)@olc(1.1, .42))+T([p for i in range(5) for v in [ara(t, sz('L08', 'cevabı')+i*.62, sz('L08', 'cevabı')+i*.62+.6)] if v > 0 for p in yazi_satiri(-130, -120+i*50, 260*v, 14, 70+i)], tasi(1210, 852)@olc(1.1, .42)) if t < g1 else []
+    if u >= 1 and t < g1+.2: q = (t-sz('L08', 'cevabı'))/.62; f_ = max(0, q-min(4, int(max(0, q)))) if q < 5 else 1.; f_ = min(1, f_); kx, ky = 1067+286*f_, 802+int(max(0, min(4, q)))*21; O += kolla(KT, uzan((1636, 660), (kx+17, ky-20), 'gri', (128, 116, 76), 50, elo=2.1, tut=.95, manset='fildis', ton=.05))[len(KT):]+T(tuy_kalem(1.3), tasi(kx, ky)@don(.45))
     O += T(yatak(t, 2900, 1.-.75*ara(t, sz('L08', 'üzgün')-.6, sz('L08', 'üzgün')+.2), -.3), np.eye(3))
     if u < 1: O += T(zarf(), tasi(X, Y)@don(-.1)@olc(.42))+kolla(DK, uzan((552, 650), ((X if u < .5 else 1025-420*(2*u-1))-110, 780), 'gece', (142, 132, 88), 120, elo=2.4, tut=.9*(1-u), manset='altin', ton=.14))
-    if t > g1: zx, zy = 1330+(2850-1330)*w, 800-190*math.sin(math.pi*w)-150*w; O += T(zarf(620, 400, 'altin'), tasi(zx, zy)@don(-.3*math.sin(math.pi*w)-.10*w)@olc(.40, .40-.10*w))
+    if t > g1: zx, zy = 1210+(2850-1210)*w, 800-190*math.sin(math.pi*w)-150*w; O += T(zarf(620, 400, 'altin'), tasi(zx, zy)@don(-.3*math.sin(math.pi*w)-.10*w)@olc(.40, .40-.10*w))
     return O
 ekle(b('L08', -.7), s_elden, 1.4, sinir=(-38, -38, 3860, 1118), kam=[(b('L08'), 620, 560, 1.15), (sz('L08', 'direndi'), 620, 560, 1.2), (sz('L08', 'cevabı'), 1420, 600, 1.2), (sz('L08', 'gerekiyor')+.4, 1400, 680, 1.45), (sz('L08', 'önleyemediği'), 2820, 620, 1.1), (s('L08', .6), 2980, 580, 1.35)])
 # --- tahtırevan

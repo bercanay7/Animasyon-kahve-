@@ -19,7 +19,7 @@ def s_iki(t):
     D_ = daire(960, 560, 470, n=90); si = sz('D01', 'Şiir'); ko = sz('D01', 'burnu'); q = ara(t, si-.4, si+.3); r = ara(t, ko-.3, ko+.4)*(1-ara(t, k0-.3, k0+.4))
     L = yari('lorenzo', t, 740, 430, 1.75, egik=.10*r, agiz=.12*r, goz=1-.55*r, bak=-.4*q*(1-r)); K = gorun(yari('kardes', t+3, 1180, 430, 1.75, True, agiz=.22+.1*math.sin(t*3), kas=.4), u)
     O += kirp(K+L, D_)
-    if q > 0 and r < 1: O += gorun(T(kagit(300, 210, 0, 9), tasi(420, 880)@don(-.10))+[p for i in range(3) for p in T(yazi_satiri(-120, -50+i*44, 230*min(1, max(0, (t-si)/.9-i*.6)), 9, 720+i), tasi(420, 880)@don(-.10))]+T(tuy_kalem(.9), tasi(420+60*math.sin(t*6), 900+4*math.sin(t*13))), q*(1-r))
+    if q > 0 and r < 1: O += gorun(T(kagit(300, 210, 0, 9), tasi(420, 880)@don(-.10))+[p for i in range(3) for p in T(yazi_satiri(-120, -50+i*44, 230*min(1, max(0, (t-si)/.9-i*.6)), 9, 720+i), tasi(420, 880)@don(-.10))]+kolla(L, uzan((622, 668), (436+44*math.sin(t*6), 884+4*math.sin(t*13)), 'mercan', (118, 108, 70), 30, elo=1.9, tut=.95, manset='fildis', ton=.05))[len(L):]+T(tuy_kalem(1.), tasi(420+44*math.sin(t*6), 904+4*math.sin(t*13))@don(.35)), q*(1-r))
     if r > 0: O += gorun(T(gul(1.), tasi(530, 560+40*(1-r))@don(-.35+.05*math.sin(t*2))), r)
     if u > 0:
         h = sz('D01', 'gözbebeği')-.8; w = ara(t, h, h+.9); O += T(kalabalik(17, 1080, 1900, 1130+230*(1-w), 1.15, 41, ters=False, t=t*2.4), tasi(0, 0)) if w > 0 else []
@@ -149,7 +149,10 @@ def s_kac(t):
     f = t*9; dk = ara(t, a+.6, a+2.0); eld = (-170, 235) if t > kc-.2 else (-30, 128)
     q = tam('lorenzo', t*2.1, 2.3 if kos else 0., egik=.05*kos, kollar=[((-90, 210), eld, .95), ((60, 220), (110, 300), .5)] if kos or t > kc-.3 else [((-60, 190), (-14, 108), .6), ((-80, 240), (-130, 310), .5)], bk=yuz_k(t, 'lorenzo', kas=-.6, agiz=.3, bak=.0))
     PL = []                                                                                          # pelerin: omuzdan çıkan beş dilim, uçları açık, arkaya savrulur
-    for j in range(5): e = kos*(.55+.45*ara(t, kc, kc+.5)); yl = 40*e*math.sin(f*.9+j*.8); PL += [Parca(serit(egri([(10+8*j, 92+3*j), (56+30*j*(.5+.5*e), 210+20*j), (74+44*j+(90+34*j)*e, 400-26*j*e+yl*.5), (70+46*j+(230+58*j)*e, 640-70*j*e+yl)], False, 7), (22, 52, 66, 74), 3), 'kizil', 60+j, ton=-.05-.10*(j % 2), yon=(.4, .4, .12), dikis=.9)]
+    for j in range(5): e = kos*(.55+.45*ara(t, kc, kc+.5)); yl = 40*e*math.sin(f*.9+j*.8); PL += [(egri([(10+8*j, 92+3*j), (56+30*j*(.5+.5*e), 210+20*j), (74+44*j+(90+34*j)*e, 400-26*j*e+yl*.5), (70+46*j+(230+58*j)*e, 640-70*j*e+yl)], False, 7))]
+    et = [PL[0][-1]]                                                                                    # etek ucu: beş kıvrımın arası dalgalı tek kumaş
+    for j in range(4): m = (PL[j][-1]+PL[j+1][-1])/2; dg = m-A(26, 98); et += [m+dg/np.hypot(*dg)*(20 if j % 2 else -26), PL[j+1][-1]]
+    PL = [Parca(np.vstack([PL[0]-A(16, 0), egri(et, False, 6), (PL[4]+A(12, -14))[::-1]]), 'kizil', 60, ton=-.08, yon=(.4, .4, .12), dikis=1.)]+[Parca(serit(PL[j][5:], (1, 6, 11), 4), 'kizil', 62+j, ton=-.5, dikis=0, a=.55) for j in (1, 2, 3)]
     if u < 1 or kp < .5:
         w = 1-ara(u, .985, 1)*ara(t, ka, ka+.3); L = PL+q
         if t > kc-.15: L += kili(-172, 236, 1.25, .62, 7)
@@ -168,7 +171,8 @@ def s_yara(t):
     em = sz('D10', 'yarayı')-.5; w = ara(t, em, em+.8)*(1-ara(t, sz('D10', 'Aynı')-.3, sz('D10', 'Aynı')+.6)); so = sz('D10', 'Kardeşim'); d = lambda L, z: [p.kop(ton=p.ton-z) for p in L]
     O += d(yari('gardiyan', t+2, 690, 470, 1.5, bak=-1., kas=.6, renk='yesil', goz=.8), .30)+d(yari('usta', t, 1790, 420, 1.7, True, bak=-1., kas=.6, renk='lapis', goz=.8), .30)
     O += d(yari('lorenzo', t, 1130, 400, 2.25, agiz=max(konusur(t, 'D10') if t > so-.1 else 0, .16*abs(math.sin(t*3.4)) if t > sz('D10', 'Lorenzo') else 0), kas=1., bak=-.2, egik=.04), .22)
-    O += d(yari('halk', t, 1440-150*w, 640-70*w, 1.95, egik=.18*w, goz=1-.8*w, kas=.4, renk='siena', ton=-.15), .34); return O
+    O += [Parca(serit([(1106, 520), (1122, 536), (1146, 545)], (1, 9, 1), 5), 'mercan', 90, ton=.10, dikis=.5)]
+    O += d(yari('halk', t, 1500-226*w, 620-74*w, 2.15, egik=.06*w, goz=1-.8*w, kas=.4, renk='siena', ton=-.15), .30); return O
 ekle(b('D10', -.8), s_yara, 1.6, 'dal', pen=kutu(GX-12, 420, 24, 440), kam=[(b('D10'), 1230, 540, 1.12), (sz('D10', 'emdi'), 1250, 520, 1.3), (sz('D10', 'Lorenzo'), 1080, 470, 1.35), (so_ := sz('D10', 'Kardeşim')-.3, 960, 480, 1.35), (s('D10', .6), 700, 600, 1.2)])
 # --- org balkonu, sonra yukarıdan
 def _orgk():
@@ -192,9 +196,16 @@ def _zem():
             x, y = i*160, j*160; t1 = [('fildis', -.12), ('mercan', -.30), ('yesil', -.20), ('siena', -.18)][(i*3+j*5) % 4]; O.append(Parca(kutu(x, y, 160, 160), t1[0], 1, r.random()*3, 1., t1[1]+.06*r.random(), dikis=.9))
             if (i+j) % 2: O.append(Parca(A((x+80, y+18), (x+142, y+80), (x+80, y+142), (x+18, y+80)), ['fildis', 'gri', 'altin'][(i+2*j) % 3], 2, ton=-.2, dikis=.8))
     return O
-_zm = _zem(); _yat = uygula(tasi(1130, 760)@don(1.35)@olc(.64)@tasi(0, -330), _S)
+_zm = _zem(); _YM = tasi(1130, 760)@don(1.35)@olc(.64)@tasi(0, -330)
+def _yatan():
+    """tepeden, sırtüstü yatan genç: bir kolu başının yanında, öteki kalçasında, bacakları ayrık"""
+    from shapely.geometry import Polygon as Pg; from shapely.ops import unary_union
+    L = [daire(0, 0, 50, 56, 30)]+[daire(46*math.cos(a), -8+50*math.sin(a), 20, n=14) for a in np.linspace(math.pi, 2*math.pi, 7)]+[egri([(-26, 40), (-96, 92), (-104, 150), (-82, 330), (-104, 500), (-30, 520), (0, 500), (34, 520), (108, 496), (82, 330), (104, 150), (96, 92), (26, 40)], n=5)]
+    L += [serit(egri(P, False, 6), w, 2) for P, w in (([(-84, 120), (-196, 214), (-150, 356), (-146, 388)], (62, 56, 36, 34)), ([(84, 118), (206, 70), (214, -62), (206, -96)], (62, 56, 36, 34)), ([(-58, 480), (-86, 620), (-112, 742)], (74, 58, 44)), ([(56, 480), (72, 600), (46, 736)], (74, 58, 44)))]+[daire(-122, 756, 24, 40, 16), daire(40, 752, 24, 40, 16)]
+    return np.array(unary_union([Pg(q).buffer(.5) for q in L]).buffer(9).buffer(-9).simplify(.6).exterior.coords)[:-1]
+_yat = uygula(_YM, _yatan()); _pel = [_p(uygula(_YM, np.array(q, float)), 'lapis', 14+i, tn, (1.2, .5, .15), n=7, dikis=.9) for i, (q, tn) in enumerate((([(-70, 90), (-190, 250), (-262, 470), (-214, 640), (-60, 600), (90, 640), (196, 560), (150, 360), (120, 120), (0, 70)], -.22), ([(-120, 240), (-226, 470), (-190, 610), (-120, 560), (-130, 400)], -.36)))]
 def s_ustten(t):
-    a = sz('D11', "Lorenzo'yu"); u = ss((t-a+.6)/5.2); yol = egri([(1900, 250), (1500, 330), (1130, 290), (760, 330), (420, 620), (60, 900)], False, 24); P, an = yolda(yol, .10+.72*u); O = list(_zm)+oyuk(_yat, kenar=.7); L = []; sk = ara(t, sz('D11', 'sardılar')-.5, sz('D11', 'sardılar')+.3)
+    a = sz('D11', "Lorenzo'yu"); u = ss((t-a+.6)/5.2); yol = egri([(1900, 250), (1500, 330), (1130, 290), (760, 330), (420, 620), (60, 900)], False, 24); P, an = yolda(yol, .10+.72*u); O = list(_zm)+_pel+oyuk(_yat, kenar=.7); L = []; sk = ara(t, sz('D11', 'sardılar')-.5, sz('D11', 'sardılar')+.3)
     for i in range(11):
         q = i/11*6.283+.2; r = 150+70*(1-sk)*(1+.5*math.sin(i*2.3)); d = A(math.cos(q)*r*1.12, math.sin(q)*r); L += T(ustten(['yesil', 'siena', 'gri', 'lapis', 'malakit', 'porfir', 'siena'][i % 7], i, an+math.pi, 1., adim=t*7+i), tasi(P[0]+d[0], P[1]+d[1]))
     return O+T(ustten('mercan', 20, an+math.pi, 1.08, 'kara', adim=t*7), tasi(*P))+L
@@ -213,7 +224,7 @@ def s_meydan(t):
     r = R(5)
     for i in range(9): x0 = 420+i*175; kc = hs[0]+.2+r.random()*2.2; d = 1 if i % 2 else -1; v = max(0, t-kc); O += gorun(T(mini(['yesil', 'siena', 'gri', 'lapis', 'porfir'][i % 5], 60+i, 'sac'), tasi(x0+d*v*230, 930+10*abs(math.sin(v*9)))@olc(-1.12*d, 1.12)), 1-ara(v, 1.6, 2.2)) if v < 2.2 else []
     at = ara(t, sz('D12', 'atına')-.8, sz('D12', 'meydanda')); x = 1900-880*at; hz = 1. if 0 < at < 1 else 0.
-    ag = max([math.exp(-((t-h-.22)/.28)**2) for h in hs]+[0]); bk = -.5+1.1*math.sin((t-km)*2.2)*(t > km); O += T(atli('banker', t, hz, 'fildis', -.20, kollar=(((-70, 200-60*ag), (-140, 215-120*ag), .1),), agiz=.7*ag, kas=-.3+.9*(t > km), bak=bk), tasi(x, 1075)@olc(.98)); return O
+    ag = max([math.exp(-((t-h-.22)/.28)**2) for h in hs]+[0]); bk = -.5+1.1*math.sin((t-km)*2.2)*(t > km); O += T(atli('yasli', t, hz, 'fildis', -.20, kollar=(((-70, 200-60*ag), (-140, 215-120*ag), .1),), agiz=.7*ag, kas=-.3+.9*(t > km), bak=bk), tasi(x, 1075)@olc(.98)); return O
 ekle(b('D12', -.8), s_meydan, 1.7, kam=[(b('D12'), 1200, 620, 1.12), (sz('D12', 'bağırdı'), 1000, 620, 1.12), (sz('D12', 'Halk')+.3, 980, 600, 1.12), (sz('D12', 'Kimse')+.6, 960, 560, 1.0)])
 # --- şehir hesabını görür
 _cp = duvar(-60, -60, 1980, 560, 'paesina', 190, 92, 97, -.38)+[Parca(kutu(-60, 548, 2040, 34), 'fildis', 98, ton=-.35, dikis=1.)]+[Parca(kutu(-60, 582, 2040, 620), 'gri', 99, .1, 1.4, -.45, (1.57, .4, .1), dikis=1.)]
