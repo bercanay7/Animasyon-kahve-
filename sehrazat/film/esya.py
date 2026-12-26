@@ -63,9 +63,10 @@ def ag(p, P, Q, n=9, w=2.2, r=AK, al=1., sark=.18):
     for E_ in (P, Q): p.cz([tuple(x) for x in E_], w*2, r, .8, .8, al=al)
 def kup(p, u, v, s=1., al=1., muhur=1., rot=0.):
     with p.yer(u, v, s, rot), p.kat(al):
-        g = egri([(-24, 0), (-52, 38), (-54, 78), (-30, 112), (-20, 126), (20, 126), (30, 112), (54, 78), (52, 38), (24, 0)], True); p.dol(g, ((-50, 40), (52, 70), NARC, R('e07a3a')))
-        with p.icinde(g): p.dol(egri([(18, 0), (60, 30), (60, 90), (24, 124), (40, 80), (38, 40)], True), SARI, .5, 5)
-        p.cz([(-50, 84), (0, 74), (52, 84)], 3); p.cz([(-52, 40), (0, 30), (52, 40)], 3); [p.dol(egri([(a, 68), (a+9, 56), (a, 44), (a-9, 56)], True, .3), KOY, .85) for a in (-32, -10, 12, 34)]; p.dol(egri([(-28, 124), (-25, 136), (25, 136), (28, 124)], True, .3), SARI)
+        g = egri([(-24, 0), (-52, 38), (-54, 78), (-30, 112), (-20, 126), (20, 126), (30, 112), (54, 78), (52, 38), (24, 0)], True); p.dol(g, ((-54, 60), (54, 74), R('8a3a1a'), R('d8843c')))
+        with p.icinde(g): p.dol(egri([(22, 0), (60, 30), (60, 90), (26, 124), (44, 80), (42, 40)], True), SARI, .5, 5); p.dol(egri([(-30, 34), (-37, 66), (-26, 100), (-19, 104), (-26, 68), (-21, 36)], True), AK, .72, 4); [p.dol(elips(-46+j*13.5+6.7*(i % 2), 12+i*11.5, 4.2, 3.4), (AK, R('5a1e0c'))[(i+j) % 2], .20, 1.2) for i in range(10) for j in range(9)]          # dövme bakır: keskin parıltı, çekiç izleri
+        [p.cz([(a*22, 119), (a*50, 122), (a*57, 101), (a*46, 90)], 6.5, R('d8843c'), .8, .8) for a in (-1, 1)]; p.cz([(-20, 122), (0, 119), (20, 122)], 5, R('ffc27a'), .8, .8)
+        p.cz([(-50, 84), (0, 74), (52, 84)], 3); p.cz([(-52, 40), (0, 30), (52, 40)], 3); p.cz([(-52, 80), (0, 70), (53, 80)], 2, R('ffc27a'), .8, .8, al=.8); p.cz([(-51, 36), (0, 26), (51, 36)], 2, R('ffc27a'), .8, .8, al=.8); p.dol(egri([(-28, 124), (-25, 136), (25, 136), (28, 124)], True, .3), SARI)
         if muhur > 0: p.dol(egri([(-22, 136), (-20, 150), (0, 155), (20, 150), (22, 136)], True, .4), MERC, muhur); p.dol(egri([(0, 151), (7, 144), (0, 138), (-7, 144)], True, .3), SARI, muhur)
 def satir(p, x0, x1, y, w=3.4, al=1., th=0, dolu=1.):
     """soyut el yazısı satırı: aralıklı, boyu değişen sözcük izleri (hiçbir alfabe değil). dolu 0..1: sağdan sola yazılan kısım"""
@@ -75,17 +76,19 @@ def satir(p, x0, x1, y, w=3.4, al=1., th=0, dolu=1.):
         if x > son+1.5: p.cz([(x, y), ((x*2+a)/3, y+w*.30), ((x+a*2)/3, y-w*.22), (a, y+w*.12)], w, R('5a2412'), .7, .5, al=al)
         x -= b+g.uniform(4.5, 7)
 def kitap(p, u, v, s, t, cev, son=0., al=1.):
-    """açık, ışıktan kitap. cev: çevrilen sayfa sayısı (sürekli); son 0..1: son sayfanın satırları belirir, yarım kalır"""
+    """açık, ışıktan masal kitabı; sağdan sola: dolu sayfa sağda, yarım kalan solda. cev: çevrilen sayfa sayısı (sürekli); son 0..1: son sayfanın satırları belirir, yarım kalır"""
     with p.yer(u, v, s), p.kat(al):
         for a in (-1, 1): p.dol(egri([(0, -70), (a*60, -82), (a*132, -74), (a*138, 74), (a*62, 68), (0, 78)], True, .3), NARC); q = egri([(0, -60), (a*60, -72), (a*124, -64), (a*128, 80), (a*62, 72), (0, 84)], True, .3); p.dol(q, ((0, 0), (a*128, 0), SARI, AK))
         for a in (-1, 1):
             for i in range(9):
                 y = 66-i*14; x0, x1 = (-114, -14) if a < 0 else (14, 114); w = 1.
-                if a > 0 and son > 0: w = np.clip(son*8-i, 0, 1)*(1. if i < 6 else .46 if i == 6 else 0.)
+                if a > 0 and i in (2, 3, 4): continue
+                if a < 0 and son > 0: w = np.clip(son*8-i, 0, 1)*(1. if i < 6 else .46 if i == 6 else 0.)
                 if w > .02: satir(p, x0, x1, y, 3.6, .9, i+20*(a > 0), w)
+        q = egri([(22, 44), (64, 45), (106, 44), (108, 24), (106, 4), (64, 3), (22, 4), (20, 24)], True, .3); p.dol(q, LACI); p.dol(egri([(24, 17), (44, 21), (64, 17), (84, 21), (104, 17), (104, 7), (24, 7)], True, .3), TURK); p.dol(egri([(44, 21), (50, 11), (78, 11), (86, 23)], True, .3), MERC); p.dol(egri([(63, 23), (62, 41), (82, 25)], True, .3), AK); p.dol(elips(36, 35, 4), SARI); p.cz(q, 2.6, NARC, 1, 1)      # küçük resim: masal kitabı olduğu görülsün
         f = cev % 1
         if 0 < f < 1 and son <= 0:
-            for d in (0., .33, .66): g = (f+d) % 1; c = math.cos(math.pi*g); h = 20*math.sin(math.pi*g); q = egri([(0, -60), (c*60, -72+h*.7), (c*124, -64+h), (c*128, 80+h), (c*62, 72+h*.7), (0, 84)], True, .12); p.dol(q, ((0, 0), (c*128+.01, 0), AMB, AK), .9)
+            for d in (0., .33, .66): g = (f+d) % 1; c = -math.cos(math.pi*g); h = 20*math.sin(math.pi*g); q = egri([(0, -60), (c*60, -72+h*.7), (c*124, -64+h), (c*128, 80+h), (c*62, 72+h*.7), (0, 84)], True, .12); p.dol(q, ((0, 0), (c*128+.01, 0), AMB, AK), .9)
         p.cz([(0, 84), (0, 10), (0, -66)], 4)
 def yaprak(p, x, y, s=1., rot=0., al=1., th=0, kiv=0.):
     with p.yer(x, y, s, rot), p.kat(al):

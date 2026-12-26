@@ -110,7 +110,7 @@ def G(t):
     bo = ss((t-G9-.65)/.7)
     if bo > 0: eller(T, t, 'bos', y=kar(330, 40, bo))
     if BLK_-.42 < t < BLK_+.30:                                           # çelikten kopan parıltı duvardaki balığa uçar
-        r = np.random.default_rng(4).uniform(0, 1, (170, 4)); A = np.stack([KLC+2+92*r[:, 0], 990+yy+26*r[:, 1]], -1); B_ = k.pr(duvar(np.stack([106+46*(r[:, 2]-.5), 146+20*(r[:, 3]-.5)], -1))[0])[:, :2]; w = np.clip((t-BLK_+.42)/.55*1.35-r[:, 0]*.35, 0, 1); w = (w*w*(3-2*w))[:, None]; P = A*(1-w)+B_*w+np.stack([90*np.sin(np.pi*w[:, 0])*(r[:, 1]-.2), -80*np.sin(np.pi*w[:, 0])*r[:, 3]], -1); I_ = ekran_benek(P, 3.2, 1-ss((t-BLK_-.1)/.2), (1., .86, .62)); I_ = I_*2.2+yay_buyuk(I_, 12)*1.8; ust = I_ if ust is None else ust+I_
+        r = np.random.default_rng(4).uniform(0, 1, (170, 4)); A = np.stack([KLC+2+92*r[:, 0], 990+yy+26*r[:, 1]], -1); B_ = k.pr(duvar(np.stack([106+52*np.sqrt(r[:, 2])*np.cos(6.283*r[:, 3]), 146+17*np.sqrt(r[:, 2])*np.sin(6.283*r[:, 3])], -1))[0])[:, :2]; w = np.clip((t-BLK_+.42)/.55*1.35-r[:, 0]*.35, 0, 1); w = (w*w*(3-2*w))[:, None]; P = A*(1-w)+B_*w+np.stack([90*np.sin(np.pi*w[:, 0])*(r[:, 1]-.2), -80*np.sin(np.pi*w[:, 0])*r[:, 3]], -1); I_ = ekran_benek(P, 3.2, 1-ss((t-BLK_-.1)/.2), (1., .86, .62)); I_ = I_*2.2+yay_buyuk(I_, 12)*1.8; ust = I_ if ust is None else ust+I_
     b0 = topla(k, 'G', top, (t-G1+.4)/1.9, t) if top is not None and t > G1-.2 else bosta(k, t, ss((t-VZG)/1.8)*(1-gu)*(1-.5*(0 < ba < 1))) if t > VZG else None
     ben = topla_isik(ben, b0); im = kare_(k, T, t, res, ben, .85, gu, ust=ust)
     if w0 > 0:                                                            # bez geceye karışır; eller yerinde

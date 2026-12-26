@@ -13,7 +13,7 @@ CZX, CZY = KLC+16., 950.
 def cizgi_isik(t):
     """kapanan kından kalan parlak çizgi: önce kınla balçak arasında, sonra boydan boya kapı aralığı"""
     u = ss((t-CIZ0)/(CIZ1-CIZ0-.08)); a, b = kar(CZY-24, 86, u), kar(CZY+22, 968, u); w = kar(5, 3.4, u); x = kar(CZX, 960, u); return ekran_sekil([(x-w, b), (x-w*.6, a), (x+w*.6, a), (x+w, b)], (.95, .95, 1.) if u < .5 else (1., .94, .84), 1., 1.3, 26, 1.5)
-def _cin5(p, kol=0., t=None): cin(p, 40, CN1 if t is None else t, 1., kol, 1., (0, -.9))
+def _cin5(p, kol=0., t=None): cin(p, 74, CN1 if t is None else t, 1., kol, 1., (0, -.9), bilek=.42)
 def E(t):
     g = sabah(t, SA5-.1, 1.4); gir = ss((t-DS0)/1.2); k = kam(t, [(DS0, anahtar(DS0, s_cd.KD)), (E1+.1, dict(pitch=-3.5, f=.98, dz=-20, yaw=-3)), (GO-.3, dict(f=1.02)), (GO+1.0, dict(pitch=31, f=.96, yaw=2)), (E2-.4, dict(pitch=29.5, yaw=-1)), (E2+.7, dict(pitch=-6, yaw=-15, f=1.12, dz=0)), (E3-.1, dict(f=1.18, yaw=-16)), (E3+.8, dict(pitch=-6, yaw=-1, f=1.22, dz=6)), (EV+1.4, dict(f=1.38)), (E4+.6, dict(pitch=4.5, yaw=-4, f=.94, dz=-70)), (E5-.1, dict(f=.98)), (E5+.9, dict(pitch=14.2, yaw=1, f=.83, dz=-124)), (KA5+.4, dict(pitch=14.6)), (SA5-.5, dict(pitch=7.5, yaw=2, f=.92, dz=-100)), (SA5+.6, dict(pitch=6.5)), (E6-.5, dict(pitch=-5, yaw=-13, f=1.1, dz=0)), (E7-.1, dict(yaw=-14, f=1.16)), (E7+.7, dict(pitch=-6, yaw=-1, f=1.24, dz=6)), (E8-.3, dict(f=1.44, dz=12)), (E8+.8, dict(pitch=-13, f=1.12, dz=0)), (KPN, dict(pitch=-12, f=1.22))], .8)
     k0 = onay(t, EV, 2, 7.)
@@ -50,7 +50,7 @@ def _hazir5(ad, f, **k):
 def _sal(t): return .10*math.sin(t*2.2)
 def _golge(p, t, al, buy=1.):
     """cinin yerinde aynı küçük elin duvara düşen büyük ışığı: parmaklar cinin saçıdır"""
-    with p.yer(kar(118, 40, buy), kar(150, 330, buy), kar(.55, 2.35, buy), -_sal(t)), p.kat(.92*al):
+    with p.yer(kar(118, 74, buy), kar(150, 330, buy), kar(.55, 2.35, buy), -_sal(t)), p.kat(.92*al):
         p.dol(egri([(-30, -128), (-22, -60), (22, -60), (30, -128)], True, .2), ((0, -128), (0, -60), TUR, AMB)); p.dol(egri([(-23, -66), (-30, -20), (-26, 14), (24, 16), (30, -16), (22, -66)], True), ((0, -60), (0, 20), AMB, SARI))
         for i, (a, h) in enumerate(((-.30, 62), (-.10, 72), (.08, 68), (.27, 52))): x = -20+i*13.4; q = uzuv([(x, 4), (x+math.sin(a)*h*.5, 10+h*.5), (x+math.sin(a)*h, 12+h)], [15, 13, 9]); p.dol(q, ((0, 0), (0, 80), SARI, AK)); p.cz([(x-4, 14+h*.42), (x+5+math.sin(a)*h*.4, 13+h*.42)], 1., KOY, al=.5)
         p.dol(uzuv([(22, -30), (42, -8), (54, 14)], [20, 15, 10]), ((20, -30), (54, 14), SARI, AK)); p.cz([(-26, -40), (0, -46), (25, -40)], 1.4, KOY, al=.6); p.cz([(-24, -8), (-4, -14), (18, 2)], 1.2, KOY, al=.5); p.cz([(-20, -2), (0, -2), (22, 8)], 1., KOY, al=.4)

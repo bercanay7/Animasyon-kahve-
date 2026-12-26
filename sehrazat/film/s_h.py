@@ -58,7 +58,7 @@ _OB = {}
 def _obje(ad, f):
     if ad not in _OB: T = Tuval(); f(T); a = tuple(q.copy() for q in T.al()); _OB[ad] = (a, tkontur(a))
     return _OB[ad]
-_KIL = lambda T, y=0., x=0.: kilic(T, y=28+y, x=x); _TEP = lambda T: tepsi(T, y=4); _MIN = lambda T: minder(T, y=14)
+_KIL = lambda T, y=0., x=0.: kilic(T, y=28+y, x=x); _TEP = lambda T: tepsi(T, y=-22); _MIN = lambda T: minder(T, y=14)
 AKS = sz('H03', 'akşamı')-.15
 def _soluk(T, a): x, y = T.al(); return (x.astype(f32)*a).astype(np.uint8), (y.astype(f32)*a).astype(np.uint8)
 def _yer_m(T, t): k = _kam_h(t); x, y, z = k.pr([SX, 0., 268.]); yer_minderi(T, x, y, k.f/z*.50)

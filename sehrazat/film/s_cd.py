@@ -220,8 +220,8 @@ def _zincir(p, t):
     """vezir kızları el ele getirir; "öldürtmek" sözünde uçtan birer birer sönerler, kıvılcımları göğe çıkar"""
     x0 = _vx(t); g0 = ss((t-VD1+.25)/.5)
     for i in range(4, -1, -1):
-        x = x0-88-78*i; sn = ss((t-SNK[4-i])/.26); a = g0*(1-sn)*ss((x+402)/60); yu = 1. if VD1 < t < OLR+.9 else 0.
-        if a > .01: kiz(p, x, Y0+2, 1.06+.05*(i % 2), 1, t+i*.7, yu, rk=ZR[i], al=a, kol1=[(11, 105), (26, 92), (42, 86+2*math.sin(t*4+i))], kol2=[(-11, 104), (-24, 92), (-36, 85)] if i < 4 else None, goz=.6)
+        x = x0-122-98*i; sn = ss((t-SNK[4-i])/.26); a = g0*(1-sn)*ss((x+402)/60); yu = 1. if VD1 < t < OLR+.9 else 0.
+        if a > .01: kiz(p, x, Y0+2, BOY*(.97+.04*(i % 2)), 1, t+i*.7, yu, rk=ZR[i], al=a, kol1=[(11, 105), (26, 92), (42, 86+2*math.sin(t*4+i))], kol2=[(-11, 104), (-24, 92), (-36, 85)] if i < 4 else None, goz=.6)
         u = (t-SNK[4-i]-.05)/2.4
         if 0 < u < 1:
             for j in range(7): v = max(0., u-.02*j); p.dol(elips(x+14*math.sin(v*7+i)*v, Y0+120+230*ss(v), 5.2-.6*j), AK, (1-j/7)*(1-ss((u-.8)/.2))*g0)

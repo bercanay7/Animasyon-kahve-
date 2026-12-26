@@ -25,3 +25,9 @@
 
 ## Denetlenemeyen
 - Neon ve Carbon bu ortamda kurulu değildi (giriş kodu gerekiyor); yerlerine filmi bilmeyen iki göz baktı. Sesi hiçbir göz dinlemedi, yalnız ölçüldü.
+
+### Son taze göz (tam boy çizimden hemen önce)
+- Üçüncü göz bir engel buldu: vezirin eli gelinin göğsüne düşüyordu, gelinler de kız kardeş kadar kısaydı. İki eski göz ve biz bunu görmemiştik. El ele tutuşan iki figürde bilek hizası karakterlerin boyuyla birlikte denetlenir; "gelin" diye anılan herkes yetişkin boyunda çizilir.
+- Sözde geçen malzeme resimde de o malzeme olmalı: "bakır küp" toprak rengindeydi. Dövme izi, kulp ve keskin parıltı bakırı anlattı.
+- Doğu kitabı sağdan sola akar: dolu sayfa sağda, yarım kalan solda. Küçük bir resim, sessiz izleyene bunun bir masal kitabı olduğunu söyler.
+- Ders: son taze göz tam boy çizimden önce gelir, çizim sürerken değil. Bu kez çizim başından durduruldu, kayıp on dakikaydı.

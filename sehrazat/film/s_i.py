@@ -5,7 +5,7 @@ RU, RV, RW = 172., 202., 368.; RH = RW*9/16                               # duva
 IB0, IB1, IK0, IK1, IO = I1+.95, I1+2.0, I2-.40, I2+.75, I4-.2; ELA, ELB = sz('I05', 'Ben'), sz('I05', 'tanıyorum'); DAL, NOK = I6-.1, sz('I06', 'hikâyem')-.5; SEH3 = sz('I03', 'Şehrazat')
 KIZ4 = sz('I04', 'gece'); MSL = sz('I04', 'masal'); KIZL = [sz('I04', 'akşam')-.1, sz('I04', 'evlenir')-.1, sz('I04', 'olunca')-.25, sz('I04', 'öldürtürmüş')-.1]
 KO = [(IO-1.3, dict(pitch=1., yaw=7.5, f=1.0, dz=-10)), (I4+.2, dict(yaw=8., f=1.05)), (I4+2.0, dict(pitch=2.6, yaw=10.5, f=1.32)), (KIZ4+.2, dict(f=1.38)), (MSL+1.2, dict(pitch=1.6, yaw=9, f=1.14)), (I5+.4, dict(pitch=1., yaw=8.5, f=1.08)), (NOK, dict(yaw=8, f=1.10)), (NOK+1.9, dict(pitch=-3.5, yaw=-1, f=1.62, dz=16)), (I7+1.4, dict(f=1.78, dz=20)), (I8+1, dict(f=1.82)), (sz('I09', 'Sen')-.6, dict(pitch=-4, f=1.34, dz=10)), (I10-1.4, dict(f=1.46, dz=14)), (I10+.4, dict(pitch=-3.2, f=1.22, dz=8, yaw=0))]
-KA = [(HS_, d) for HS_, d in ((B['I']-1., dict(pitch=9.5, f=1.02, dz=-40, yaw=0)), (IB0, dict(f=1.06)), (IB1+.1, dict(pitch=9, f=1.0, dz=-20)), (SOY, dict(pitch=9.5, f=1.1)), (SOY+1.2, dict(pitch=9, f=1.22, yaw=3)), (KES, dict(pitch=6.5, f=1.75, yaw=6.5)), (IK0, dict(f=1.82)), (IK1, dict(pitch=9, f=1.0, yaw=0)), (YAN-.2, dict(pitch=8, f=1.08)), (YAN+.6, dict(pitch=4.6, f=1.5)), (CIK-.3, dict(f=1.5)), (CIK+.8, dict(pitch=10.5, f=1.0)), (I3+.3, dict(pitch=9.5, f=1.0)))]+KO
+KA = [(HS_, d) for HS_, d in ((B['I']-1., dict(pitch=9.5, f=1.02, dz=-40, yaw=0)), (IB0, dict(f=1.06)), (IB1+.1, dict(pitch=9, f=1.0, dz=-20)), (SOY, dict(pitch=9.5, f=1.1)), (SOY+1.2, dict(pitch=9, f=1.22, yaw=-3)), (KES, dict(pitch=6.5, f=1.75, yaw=-6.5)), (IK0, dict(f=1.82)), (IK1, dict(pitch=9, f=1.0, yaw=0)), (YAN-.2, dict(pitch=8, f=1.08)), (YAN+.6, dict(pitch=4.6, f=1.5)), (CIK-.3, dict(f=1.5)), (CIK+.8, dict(pitch=10.5, f=1.0)), (I3+.3, dict(pitch=9.5, f=1.0)))]+KO
 def _oda_kam(t): return kam(t, KA, .6)
 def _kitap(p, t, al=1.):
     ce = 2.4*(min(t, SOY+.6)-IB1); so = ss((t-SOY-.7)/.3)*np.clip((t-SOY-.7)/(KES+.1-SOY-.7), 0, 1); kitap(p, 0, 212, 1.55, t, ce if t > IB1 else 0., max(.001, so) if t > SOY+.6 else 0., al)
@@ -23,7 +23,7 @@ def I_a(t):
     if t < IB0: s_cd._pen_d(p, t)
     elif t < IB1: pass
     elif t < IK0:
-        _kitap(p, t); t > KES and p.dol(elips(1.55*(114-100*.46-9), 212+1.55*(-18), 3.2), MERC, .5+.5*math.sin((t-KES)*7))
+        _kitap(p, t); t > KES and p.dol(elips(1.55*(-14-100*.46-9), 212+1.55*(-18), 3.2), MERC, .5+.5*math.sin((t-KES)*7))
     elif t >= IK1 and b > 0: kutu(p, 0, 160, 1.25, ss((t-CIK+.35)/.7), b, ss((t-YAN-.05)/.4))
     for a, c, A, B_ in ((IB0, IB1, ('pn', lambda q: s_cd._pen_d(q, IB0)), ('kt', lambda q: _kitap(q, IB1))), (IK0, IK1, ('k2', lambda q: _kitap(q, IK0)), ('ku', lambda q: kutu(q, 0, 160, 1.25, 0., 1., 0.)))):
         if a <= t < c: u = (t-a)/(c-a); r = morf(*s_g._hz(*A), *s_g._hz(*B_), ss(u), .3, .35); Lv = ustune(p.al(), r); ben = savrul(k, r[2], Lv.shape[1]/800., u, t, 420)
