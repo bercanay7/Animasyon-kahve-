@@ -31,3 +31,10 @@ Söylenen adlar: Medici, Cosimo, Lorenzo, Fatih, Leonardo, Bellini, Michelangelo
 - **Finalin iki adımı:** (1) "Soru, verir misin değilmiş." (2) İstenen kişi izleyicinin kendisi olabilir. Siyah parlak taş yansıtır.
 - **Cem Sultan köprüsü:** Fatih'in kendi oğlu da istenen adam oldu; mektup tersinden: "bize vermeyin". Papa, Lorenzo'nun dünürü; üçüncü perdenin papalarına nedenle bağlar. Olgular E raporunda.
 - **Üslup sınaması:** pilotta taşlar bir sahneden ötekine taşınıyor (zarf → Floransa → gemi → İstanbul → Fatih → madalya). Büyük levhalar yalnız büyük levhaya dönüşür, yüzler dağılmaz, yeni gök üstten, yer alttan kayar.
+
+## Kör okurdan sonra (26 Aralık, `senaryo_v2.md`)
+- **En büyük delik kapandı:** kör okur, açılıştaki mektubun katile ait olduğunu söyleyen satır olmadığı için "kandırıldım" dedi. Şimdi F09 bunu açıkça söylüyor; izleyici rahatladıktan sonra aynı mektup ikinci kez geliyor.
+- **Finalin fikri değişti:** "Ne yaptığını sor" yetmiyordu, çünkü dük biliyordu ve yine verdi. Defterin bedel sütunu istenenin değil, kapıyı açanın değerini yazıyor. Son söz: "Umarım o gün kapıyı açan, seni ucuza vermez."
+- **Sıra:** 1737 finalden önceye alındı (duvar örülür, duvar sökülür); defter ile kapı art arda geliyor.
+- **Kısalan:** izci adamın öyküsü, ağustos süresi, yün şiltenin sözü (resimde kalıyor), "İstenen / Bedel" kalıbının iki tekrarı.
+- **İsim:** öldürülen kardeş ve katil adsız kaldı (kullanıcının isim ölçüsü; katilde "Adını söylemeyeceğim. Yaptığını unutma."). Son bölümde tek yeni ad: Anna Maria.
