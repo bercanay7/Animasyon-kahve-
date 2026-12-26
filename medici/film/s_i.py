@@ -28,6 +28,7 @@ def s_rodos(t):
     O += dalga(t, 905, 1140, 4); O += T(gemi(.95)+(T(tam('cem', t), tasi(66, -236)@olc(.25)) if w <= 0 else []), tasi(2050-690*u, 960+6*math.sin(t*1.6))); return O
 ekle(sz('I01', 'Kaybeden')-.55, s_rodos, 1.5, kam=[(sz('I01', 'Cem'), 1330, 700, 1.35), (sz('I01', 'geçip')+.3, 1180, 680, 1.2), (sz('I01', 'sığındı'), 760, 700, 1.4), (sz('I01', 'gidersin'), 600, 720, 1.6), (s('I01', .6), RX, 730, 2.0)])
 isim(sz('I01', 'Cem')-.1, sz('I01', 'geçip')+.6, 'CEM SULTAN')
+kose(sz('I01', 'Rodos')-.1, sz('I01', 'sığındı')+.4, 'RODOS')
 # --- dört zarf, sonra tersten yazılan
 _sv = duvar(-60, -60, 1980, 800, 'siena', 250, 116, 301, -.42)+doseme(800, 1140, 960, 560, 'gri', 'boz', 3, 16, 360, 302, -.38)
 def pul_zarf(kim, w=620, h=400, s=0, ters=False):

@@ -21,7 +21,7 @@ def B():
 def C():
     """Fatih, elinde o mektup: tek kelime"""
     O = duvar(-60, -60, 1980, 1140, 'malakit', 330, 150, 907, -.55)+yari('fatih', 0., 1440, 330, 2.7, egik=.05, bak=-.2, kas=.4)
-    O += T(zarf(), tasi(1010, 850)@don(-.08)@olc(.85))+uzan((1560, 860), (1270, 860), 'kizil', (190, 170, 118), 60, elo=3.0, tut=.9, manset='altin')
+    O += T(zarf(), tasi(1010, 850)@don(-.08)@olc(.85))+uzan((1272, 700), (1190, 880), 'kizil', (190, 172, 116), 170, elo=3.0, tut=.9, manset='altin')
     return yazi_(kare(O), [('KATİLİ', KIR), ('GERİ VERDİ', FIL)], y=300, boy=290)
 if __name__ == '__main__':
     os.makedirs('../kapak', exist_ok=True)

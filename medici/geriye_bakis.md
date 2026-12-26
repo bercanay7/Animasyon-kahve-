@@ -11,3 +11,11 @@
 ## Ne zaman yaktı
 - **Önbellek şişmesi:** `O = duvar(...)` önbellekteki listenin kendisini veriyor, `O += ...` onu her karede büyütüyordu. Üç sahnede eski kareler altta birikti; bir parça altı dakikada bitmedi. Şimdi `onbellek` her seferinde yeni liste veriyor. **Yeni motorda kural: önbellekten çıkan liste kopyalanır.** Sınama: aynı kare iki kez çizilince parça sayısı aynı kalmalı.
 - **Varsayılan şekiller simge taşıyor:** dört kollu yıldız haç, sikkedeki altı köşeli yıldız Davut yıldızı (banker sahnesinde kabul edilemez), mühürdeki dönen kollar gamalı haça yakın okunuyordu. Sırasıyla sekiz kollu ışıltı, Floransa zambağı ve beş yapraklı çiçek oldu. Yeni üslupta süsler üslup karesinde bir kez simge taramasından geçirilmeli.
+
+## Düzeltme turundan (iki taze göz, elliye yakın kusur)
+- **Kopuk kol en çok görülen kusurdu.** El doğru yerdeydi ama kol havada başlıyordu. Çare: kolun omzu gövdeden hesaplanır (`uzan`), kol kişiye bağlanır (`kolla`); gövdesi görünmeyen kol kadrajın dışından girer. Yeni figür motorunda kol baştan böyle yazılmalı, sahnede elle konmamalı.
+- **Geçişte dağılan insan rahatsız ediyordu.** Kullanıcı sahnelerin birbirine dönüşmesini seviyor; dağılan duvarlar olsun, insanlar tek parça kalsın. Motor artık kişiyi etiketinden tanıyor ve bir sonraki sahnedeki eşine çeviriyor.
+- **Siyah gölge iki iş birden göremez.** Bu filmde siyah siluet "verilen adam" demek. Papayı da gölgeyle göstermek hem kukuletalı cellat gibi okunuyor hem dili bozuyordu. Papalar gerçek kişi oldu, boşluk yalnız verilenlere kaldı.
+- **Aynı oda, aynı yüz karıştırıyor.** Üç yüz yılda üç papa, iki banker, birkaç saray var; adını söylemediğimiz kişinin kılığı, rengi, duvarı ayrı olmalı. Motor kurulurken "kim, hangi yüzyıl, hangi renk" çizelgesi çıkarılmalı.
+- **Söz bir liste sayıyorsa resim de saymalı.** "Papa istedi, Macar kralı istedi…" ilk sürümde aynı kapıya gelen dört mektuptu; haritada dört ipin aynı adamı çekiştirmesi hem anlaşılır hem canlı oldu.
+- **Taş üslubunda gülen yüz kolay bozulur.** Faunun ilk hâli internet şakasına benziyordu; filmdeki yüz çiziminin mermeri kullanılınca oturdu. Yeni yüz çizmeden önce eldeki yüz motoru denenmeli.

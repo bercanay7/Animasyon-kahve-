@@ -1,50 +1,50 @@
 # Düzeltme turu (SPOILER; kaba film 1, iki taze göz, 26 Aralık)
-Durum: [ ] bekliyor · [x] yapıldı ve bakıldı · [-] uygulanmadı (neden)
+Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (neden)
 
 ## Genel
 - [x] sikke: altı köşeli yıldız → Floransa zambağı
 - [x] mühür: dönen kollar → beş yapraklı çiçek
 - [x] defter çizgisi: dört kollu yıldız → baklava
 - [x] ışıltılar: sekiz kollu
-- [ ] G3 katil ve bütün gölgeler: yüz çizgisi yok, düz siluet (0:45, 4:57, 5:57–6:10, 6:57–7:10, 8:00, 8:54; papalar 12:51, 15:51, 16:54)
-- [ ] G1 kol omza bağlansın (7:33, 8:00, 10:36, 12:09, 15:42, 17:39); G2 havada küt başlayan kol kadraj kenarından girsin (1:42, 1:45, 1:54, 2:39, 3:24)
-- [ ] G8 dağılma geçişinde kişi tek parça kalsın (2:33, 2:48, 3:57, 5:06, 7:42, 9:45); önemli sözün üstüne binmesin (4:15, 9:24, 15:24)
-- [ ] G4 papalar ayrışsın: 1478 beyaz; 1489 yeni papa kırmızı pelerin, etiket YENİ PAPA; 1633 sakallı
-- [ ] G5 1478'in bankeri 1433'ün rakibinden ayrı renk, yüz; suikast kolları Lorenzo renginde olmasın, kısa etiket
-- [ ] G6 Anna Maria yeni yüz, 18. yüzyıl saçı ve elbisesi; G7 1737 kralları peruk ve üç köşe şapka
-- [ ] G10 defter durakları: üç bölme de kadrajda, kapıyı açanın altında ad; Lorenzo'da şehir/kalabalık; 18:45'te bedel yüzün yanına
-- [ ] G12 yazılar: LEONARDO DA VINCI okunur ve adla aynı anda; yer adları (ROMA, NAPOLİ, RODOS, İSTANBUL)
-- [ ] mekân duvarları ayrışsın (Floransa meclisi, papanın salonu, asker odası, sofra)
-- [ ] müzik "Verir misin?" ve "Bu Galileo" sonrası sussun
+- [x] G3 katil ve bütün gölgeler: yüz çizgisi yok, düz siluet (0:45, 4:57, 5:57–6:10, 6:57–7:10, 8:00, 8:54; papalar 12:51, 15:51, 16:54)
+- [x] G1 kol omza bağlansın (7:33, 8:00, 10:36, 12:09, 15:42, 17:39); G2 havada küt başlayan kol kadraj kenarından girsin (1:42, 1:45, 1:54, 2:39, 3:24)
+- [x] G8 dağılma geçişinde kişi tek parça kalsın (2:33, 2:48, 3:57, 5:06, 7:42, 9:45); önemli sözün üstüne binmesin (4:15, 9:24, 15:24)
+- [x] G4 papalar ayrışsın: 1478 beyaz; 1489 yeni papa kırmızı pelerin, etiket YENİ PAPA; 1633 sakallı
+- [x] G5 1478'in bankeri 1433'ün rakibinden ayrı renk, yüz; suikast kolları Lorenzo renginde olmasın, kısa etiket
+- [x] G6 Anna Maria yeni yüz, 18. yüzyıl saçı ve elbisesi; G7 1737 kralları peruk ve üç köşe şapka
+- [x] G10 defter durakları: üç bölme de kadrajda, kapıyı açanın altında ad; Lorenzo'da şehir/kalabalık; 18:45'te bedel yüzün yanına
+- [x] G12 yazılar: LEONARDO DA VINCI okunur ve adla aynı anda; yer adları (ROMA, NAPOLİ, RODOS, İSTANBUL)
+- [x] mekân duvarları ayrışsın (Floransa meclisi, papanın salonu, asker odası, sofra)
+- [x] müzik "Verir misin?" ve "Bu Galileo" sonrası sussun
 
 ## Sahne sahne
-- [ ] 1:03 1433'te kubbe yarım, iskeleli; 3:36'da bitmiş
-- [ ] 2:39 iki gövdenin başı kesik
-- [ ] 3:12 at mil taşını yiyor gibi
-- [ ] 3:36, 9:36 insanlar nehrin üstünde: rıhtım
-- [ ] 4:00 masadan papanın kucağına giden sarı çubuk
-- [ ] 4:48 sarılma: kol sırttan beli sarsın
-- [ ] 4:57 çan askısız · 5:27 aşağı baksın · 5:30 cesedin ölçeği
-- [ ] 5:08–5:13 zemin yarım; pelerin balon; adım pozu
-- [ ] 5:39 bağırış yayları (Wi-Fi) kalksın
-- [ ] 6:03 kadırgaya kürek; yolcular güverteye bassın (6:06, 10:39); tabut (11:51)
-- [ ] 7:03 pencerede tek göz → çift göz
-- [ ] 7:42–7:52 hançer: kapı eşiğinde gölge, Fatih kapıya dönük
-- [ ] 8:15 siluetin karnında oval harita → göğüs
-- [ ] 8:26–8:37 Lorenzo masada 11 sn hareketsiz
-- [ ] 9:09–9:30 enseler yeşil/kırmızı → ten
-- [ ] 9:54–10:06 portre ve madalya başsız başlıyor; ustanın kolu; bitmiş hâl 2 sn dursun
-- [ ] 10:46–11:11 ikiye böl: haritada çekişen dört hükümdar, sonra parmaklık ardında Cem ve yağan altın
-- [ ] 11:24 kardinal şapkası küçülsün
-- [ ] 12:18–12:32 faun: internet memine benziyor, baştan çiz; çekicin sapı ağızda
-- [ ] 12:33–13:05 aynı sofra 30 sn; yıl noktaları okunmuyor
-- [ ] 13:09 papanın cüppesi masanın altında kesik
-- [ ] 13:27–13:36 surda gri dikdörtgen (dizüstü bilgisayar); keski elden kopuk
-- [ ] 14:03, 16:48, 17:09 lahit kavisi gülen ağız
-- [ ] 14:37 dört boş levha · 18:16 boş kâğıt → BU ADAM NE YAPTI?
-- [ ] 16:12 ensede başlıklı direk · 16:15 tahtırevan boş görünsün
-- [ ] 17:09 büstte Jüpiter ağıza geliyor; profesörler kalası tutsun · 17:15 yastık havada
-- [ ] 18:37 yedi sayfa birden, adlar okunmuyor
+- [x] 1:03 1433'te kubbe yarım, iskeleli; 3:36'da bitmiş
+- [x] 2:39 iki gövdenin başı kesik
+- [x] 3:12 at mil taşını yiyor gibi
+- [x] 3:36, 9:36 insanlar nehrin üstünde: rıhtım
+- [x] 4:00 masadan papanın kucağına giden sarı çubuk
+- [x] 4:48 sarılma: kol sırttan beli sarsın
+- [x] 4:57 çan askısız · 5:27 aşağı baksın · 5:30 cesedin ölçeği
+- [x] 5:08–5:13 zemin yarım; pelerin balon; adım pozu
+- [x] 5:39 bağırış yayları (Wi-Fi) kalksın
+- [x] 6:03 kadırgaya kürek; yolcular güverteye bassın (6:06, 10:39); tabut (11:51)
+- [x] 7:03 pencerede tek göz → çift göz
+- [x] 7:42–7:52 hançer: kapı eşiğinde gölge, Fatih kapıya dönük
+- [x] 8:15 siluetin karnında oval harita → göğüs
+- [x] 8:26–8:37 Lorenzo masada 11 sn hareketsiz
+- [x] 9:09–9:30 enseler yeşil/kırmızı → ten
+- [x] 9:54–10:06 portre ve madalya başsız başlıyor; ustanın kolu; bitmiş hâl 2 sn dursun
+- [x] 10:46–11:11 ikiye böl: haritada çekişen dört hükümdar, sonra parmaklık ardında Cem ve yağan altın
+- [x] 11:24 kardinal şapkası küçülsün
+- [x] 12:18–12:32 faun: internet memine benziyor, baştan çiz; çekicin sapı ağızda
+- [x] 12:33–13:05 aynı sofra 30 sn; yıl noktaları okunmuyor
+- [x] 13:09 papanın cüppesi masanın altında kesik
+- [x] 13:27–13:36 surda gri dikdörtgen (dizüstü bilgisayar); keski elden kopuk
+- [x] 14:03, 16:48, 17:09 lahit kavisi gülen ağız
+- [x] 14:37 dört boş levha · 18:16 boş kâğıt → BU ADAM NE YAPTI?
+- [x] 16:12 ensede başlıklı direk · 16:15 tahtırevan boş görünsün
+- [x] 17:09 büstte Jüpiter ağıza geliyor; profesörler kalası tutsun · 17:15 yastık havada
+- [x] 18:37 yedi sayfa birden, adlar okunmuyor
 
 ## Uygulanmayacak
 - [-] "Dağılma geçişini azalt": kullanıcı sahnelerin birbirine dönüşmesini özellikle seviyor; sıklık kalır, kişiler tek parça ve sözün dışında olur.
