@@ -1,7 +1,7 @@
 """B: kapı (A05), adın değişmesi (B01), aktar dükkânı (B02), sayfadan duvara (B03). Kapının nişleri rafların gözü olur; kuş sayfadan kalkıp duvara geçer."""
 from ortak import *; from saat import *; import s_a, os
 DX, DY = 960., 2560.; HW, HD = 240., 300.; ALTIN = (222, 170, 78); AHS = (150, 96, 60); TEN = (196, 146, 108); ISIK = (255, 246, 222)
-KUC = (700., 1880.); KAY = -3360.                                                        # küçük kuşun C duvarındaki yeri; B duvarı C'den bu kadar yukarıda
+KUC = (690., 1950.); KAY = -3360.                                                        # küçük kuşun C duvarındaki yeri; B duvarı C'den bu kadar yukarıda
 def kemer(w, h1, h2, x=DX, y=DY): p = skia.Path(); p.moveTo(x-w, y); p.lineTo(x-w, y-h1); p.cubicTo(x-w, y-h1-(h2-h1)*.55, x-w*.42, y-h2+(h2-h1)*.22, x, y-h2); p.cubicTo(x+w*.42, y-h2+(h2-h1)*.22, x+w, y-h1-(h2-h1)*.55, x+w, y-h1); p.lineTo(x+w, y); p.close(); return p
 SEK = [[(-44, 0), (-60, -12), (-62, -60), (-56, -120), (-64, -146), (-40, -164), (-38, -184)], [(-36, 0), (-58, -20), (-82, -72), (-76, -122), (-42, -152), (-34, -176)], [(-40, 0), (-66, -30), (-70, -74), (-44, -112), (-18, -138), (-16, -204)], [(-52, 0), (-56, -40), (-74, -92), (-66, -134), (-46, -152), (-46, -166)]]
 RNK = [(AK, KOB, MER), (KOB, AK, TUR), (TUR, AK, KOB), (AK, ZUM, KOB), (MER, AK, KOB), (AK, TUR, MER)]
@@ -65,8 +65,8 @@ def aktar_kavanoz(c, u, t):                                                     
     if u <= 0: return
     x0, y0 = -240., DY-1500+600; c.saveLayerAlpha(None, int(255*u)); c.drawRect(skia.Rect.MakeLTRB(x0+3, y0, x0+477, y0+274), dolgu(kar(LAC, KOB, .25))); c.save(); c.translate(x0+240, y0+273); p = yol([(-150, 0), (-196, -30), (-206, -120), (-180, -190), (-120, -216), (-116, -232), (116, -232), (120, -216), (180, -190), (206, -120), (196, -30), (150, 0)], True); c.drawPath(p, dolgu(AK)); c.save(); c.clipPath(p, True)
     [c.drawLine(-230, y, 230, y, kalem(KOB, w)) for y, w in ((-14, 12), (-192, 10), (-30, 3), (-178, 3))]; c.restore(); c.drawPath(p, kalem(TAH, 4)); k = yol([(-126, -230), (-110, -256), (0, -272), (110, -256), (126, -230)], True); c.drawPath(k, dolgu(MER)); c.drawPath(k, kalem(TAH, 4))
-    v = sm(t, kel('B02', 'Attar')-.35, kel('B02', 'Attar')+.15); f = fnt(118); X = dizi('AKTAR', 118, .05); X2 = dizi('ATTAR', 118, .05)
-    for j, h in enumerate('AKTAR'): q = 1.; h = ('T' if v >= .5 else 'K') if j == 1 else h; q = max(.03, abs(math.cos(math.pi*v))) if j == 1 else 1.; c.save(); c.translate(X[j]+(X2[j]-X[j])*v, -66); c.scale(q, 1); c.drawString(h, -f.measureText(h)/2, 0, f, dolgu(MER if j == 1 and v > 0 else KOB)); c.restore()
+    v = sm(t, kel('B02', 'Attar')-.35, kel('B02', 'Attar')+.15); f = fnt(100); X = dizi('AKTAR', 100, .05); X2 = dizi('ATTAR', 100, .05)
+    for j, h in enumerate('AKTAR'): q = 1.; h = ('T' if v >= .5 else 'K') if j == 1 else h; q = max(.03, abs(math.cos(math.pi*v))) if j == 1 else 1.; c.save(); c.translate(X[j]+(X2[j]-X[j])*v, -72); c.scale(q, 1); c.drawString(h, -f.measureText(h)/2, 0, f, dolgu(MER if j == 1 and v > 0 else KOB)); c.restore()
     c.restore(); c.drawRect(skia.Rect.MakeLTRB(x0, y0+274, x0+480, y0+300), dolgu(AHS)); c.drawRect(skia.Rect.MakeLTRB(x0, y0+274, x0+480, y0+300), kalem(TAH, 3)); c.restore()
 SAY = (1330., 1800., 1890., 2500.)                                                       # sayfa
 def satir(i, g): x0, y0, x1, _ = SAY; y = y0+92+i*34; X = np.linspace(x0+70, x1-70, 60); X = X[:max(2, int(60*g))]; return [(float(x), y+7*math.sin(x*.16+i*2)+4*math.sin(x*.41+i)) for x in X]

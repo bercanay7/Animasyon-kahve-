@@ -42,6 +42,9 @@ def yol_dal():                                                                  
 YOL = yol_dal()
 def hel_c(): return dolgu_im('hel_c', 3000, 2000, HEL)
 def gelis(k): return Z['C01'][0]-1.1+.13*((k*7) % 19)
+def kucuk_c(c, t, c1):                                                                   # sayfadan gelen küçük kuş: ördek konunca dalın altına kaçar
+    q = max(0., t-gelis(1)-1.15)/.55; s = 2.0-.8*sm(t, c1-1.6, c1+.9); yk = 1000+76-.93*41*s; X = 690+150*q; Y = yk-90*math.sin(math.pi*min(1, q*1.15))+330*max(0, q-.45)
+    if q < 1.7: kus(c, 'kuyruksallayan', X, Y, s, -1 if q <= 0 else 1, egim=-.30+.5*min(1, q), kuy=.30*max(0, math.sin(t*13))*(math.sin(t*1.9) > -.2), bak=(1, 0), bas=.25*sm(t, c1-.4, c1)-.3*sm(t, c1+.6, c1+.9), t=t)
 def kare_c(t):
     c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960+20*math.sin(t*.4)*(1-q0), 540; w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.24*w; cy += 215*w
     w = sm(t, c3-.3, c3+1.3)*(1-sm(t, c4-.3, c4+.7)); cy -= 290*w; z *= 1+.06*w
@@ -69,6 +72,7 @@ def kare_c(t):
     # tüy: hüthütün arkasından süzülür, "bize yakın" derken önden geçer
     tt = kel('C02', 'O tüy'); q = (t-tt+.6)/3.4
     if 0 < q < 1 and t < kel('C02', 'O bize')-.2: a = -.4+.5*math.cos(q*9); X = 1500+200*math.sin(q*9)-60*q; Y = -200+760*q; tuy(c, X, Y, a, .62)
+    if 'B03' in Z and t < c1+3.2: kucuk_c(c, t, c1)
     for i, (P, y_) in enumerate(zip(D1, Y1)): gg = sm(t, c1-1.7+.18*i, c1+.5+.18*i); gg > 0 and dal(c, P, 16 if i != 4 else 19, ZUM if i == 4 else TUR, gg, y_, t)
     for j, (b_, u_, tr_, yk_) in enumerate(CIC):
         x, y = _ust(D1[b_], u_); g_ = sm(t, c1-.7+.09*j, c1+.4+.09*j); a_ = -1.57+(.35 if b_ % 2 else -.35)+.04*math.sin(t*1.4+j)
