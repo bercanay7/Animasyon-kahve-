@@ -92,6 +92,9 @@ def siir(k, t):
     for i in range(4):
         v = min(1, g-i)
         if v <= 0: break
+        if i > 0:                                                                                                                        # kalem kalkar, öteki satırın başına yürür
+            if v < .17: q = yumusak(v/.17); uc = (1470-1130*q, 68+i*128+128*q-46*math.sin(math.pi*q)); break
+            v = (v-.17)/.83
         y = 200+i*128; X1 = 340+1130*v; dl = ara(t, T0+(i+.55)*(T1-T0)/top, T0+(i+1.7)*(T1-T0)/top) if i < 3 else 0; r = _rs(i+4); x = 340
         if dl > 0:                                                                                                                       # satır denize döner
             f = lambda q: y+dl*19*math.sin(q*.0105+t*1.3+i*1.8); P = [(q, f(q)) for q in np.linspace(330, max(360, X1), 26)]; c.saveLayerAlpha(None, int(255*dl)); c.drawPath(serit([(q, w+16) for q, w in P], (2, 34, 38, 34, 2), 60), boya('dalga', DENIZ, .6, 0, t*26, y)); c.drawPath(serit(P, (1, 5, 6, 5, 1), 60), duz('krem')); i == 1 and gemi(c, 900+30*math.sin(t*.4), f(900)+8, 2.6*dl, 'krem', 'toprak', 'nar', t, 2); c.restore()
@@ -156,7 +159,7 @@ def platon(k, t):
         v = adim(t, tm-.1+i*.18, tm+.6+i*.18)
         if v <= 0: continue
         x, y = 190+(i % 2)*92, 250+(i//2)*104; [ciz(c, cizgi(P[:max(2, int(len(P)*v+.99))]), 'civit', 3.4) for P in ([(x-34, y, 1), (x-22, y+15), (x+20, y+15), (x+36, y-4, 1)], [(x, y+8), (x, y-34)], [(x, y-32), (x+22, y-20), (x, y-8)]) if i < 5 or P[0][0] == x-34]
-    c.restore(); bs = ara(t, ks+.1, ks+1.2); w = ara(t, tm-.4, tm+.2); i = min(5, max(0, int((t-tm+.1)/.18))); hx, hy = uc[0]*(1-w)+(190+(i % 2)*92)*w, uc[1]*(1-w)+(250+(i//2)*104)*w
+    c.restore(); bs = ara(t, ks+.1, ks+1.2); w = ara(t, tm-.4, tm+.2); f_ = min(5, max(0, (t-tm+.1)/.18)); i = min(4, int(f_)); f_ = yumusak(f_-i); gx, gy = [p*(1-f_)+q_*f_ for p, q_ in zip((190+(i % 2)*92, 250+(i//2)*104), (190+((i+1) % 2)*92, 250+((i+1)//2)*104))]; hx, hy = uc[0]*(1-w)+gx*w, uc[1]*(1-w)+gy*w
     kalem(c, hx+(1090-hx)*bs, hy+(930-hy)*bs+3*math.sin(t*14)*(1-bs), -34, 1.05, 'platon', t, omuz=(1470, 930)); c.restore()
 def ekle(ek):
     z, k = Z, kel

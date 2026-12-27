@@ -120,7 +120,7 @@ def yargi(k, t, altin=None):
     L_.append((655, 960, -1))
     for y, x, i in sorted(L_):
         if i < 0:
-            [koy(c, yol([(960+dx-26, 668+dy, 1), (960+dx-14, 640+dy), (960+dx+6, 632+dy), (960+dx+24, 650+dy), (960+dx+28, 668+dy, 1)]), duz(kar(('asi', 'kor', 'nar')[j % 3], 'isik', max(g, .25+.3*math.sin(t*2.6+j*1.7)))), [('kor', 4), ('is_', 1)]) for j, (dx, dy) in enumerate(((-54, 0), (-20, -10), (22, -8), (56, 2), (-34, 14), (4, 18), (38, 16)))]; isik_hale(c, 960, 648, 170, 'isik' if g > .5 else 'kor', .9*kz); continue
+            [koy(c, yol([(960+dx-26, 668+dy, 1), (960+dx-14, 640+dy), (960+dx+6, 632+dy), (960+dx+24, 650+dy), (960+dx+28, 668+dy, 1)]), duz(kar(('asi', 'kor', 'nar')[j % 3], 'isik', max(g, .25+.3*math.sin(t*2.6+j*1.7)))), [('kor', 4), ('is_', 1)]) for j, (dx, dy) in enumerate(((-54, 0), (-20, -10), (22, -8), (56, 2), (-34, 14), (4, 18), (38, 16)))]; isik_hale(c, 960, 648, 170, kar('kor', 'isik', ara(g, .3, .8)), .9*kz); continue
         ga = ara(g, .15+.06*((i*3) % 10), .55+.04*((i*3) % 10)); oturan(c, x, y, 1.5+.35*(y-410)/500, kar('nar' if i % 3 else 'turkuaz', 'civit', ara(t, kel('C06', 'lacivert')-.3+i*.05, kel('C06', 'lacivert')+.6+i*.05)), kar('kor', 'isik', g), 1 if x < 960 else -1, ga, t, i, ga, ara(g, .7, 1.))
     c.restore()
 KIM['kralg'] = dict(KIM['kral'], bez=ALTIN, kenar='nar'); KIM['kraly'] = dict(KIM['kral'], tac=False)
