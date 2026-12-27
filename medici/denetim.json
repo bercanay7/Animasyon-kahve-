@@ -15,5 +15,9 @@
     "NEDEN VERDİ?",
     "BU ADAMI BİZE VER",
     "KATİLİ GERİ VERDİ"
-  ]
+  ],
+  "alt_bant": {
+    "durum": "UYARI",
+    "kanit": "yazı taşıyan sahnelerden 53 kareye altyazı basılıp bakıldı (27 Aralık). Başlıklar, tarih, yer ve üst sıradaki kişi adları altyazının üstünde kalıyor. Defterin en alt sırasındaki küçük adlar (Yönetici, Floransa, Fatih, Papa) ara sayfalarda altyazı açıkken kısmen kapanıyor ve o sayfalarda sözle söylenmiyor; kişi bir önceki sahnede görülmüş oluyor. Sıranın önem kazandığı son defter sahnesinde (18:45) adlar altyazının üstünde ve açık."
+  }
 }
