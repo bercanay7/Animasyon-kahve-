@@ -11,11 +11,11 @@ def solon_kapi(k, t):
     """her gün biri gelir: uzanan kollar"""
     c = k.c; t0 = Z['B02'][0]; c.drawPaint(boya('hafif', ('krem', 'acik', 'mavi', 'acik', kar('acik', 'mavi', .4)), 1.7, 15, 200, 80)); sutunlar(c, (170, 560, 950, 1340, 1730), 60, 900, 120); koy(c, yol([(-40, 860), (500, 845), (1100, 868), (1960, 850), (1960, 1120, 1), (-40, 1120, 1)]), boya('tas', ('kum', 'bal', 'krem', 'kiremit', 'kum'), .8), [('krem', 6), ('bal', 2.5)])
     a = kel('B02', 'Her gün'); g = ara(t, a, a+3.2)
-    w = ara(t, t0-1.2, t0-.4)*(1-ara(t, a, a+.5)); y5 = min(4.99, max(0, (t-t0+1.4)/1.1)); hx = -270+150*(y5 % 1)*w+(1-w)*70+10*g; hy = 176+13*int(y5)*w+2.5*math.sin(t*15)*w-(1-w)*20+14*math.sin(t*1.9)*g
+    w = ara(t, t0-1.2, t0-.4)*(1-ara(t, a, a+.5)); st = (a-t0+1.4)/4.8; y5 = min(4.78, max(0, (t-t0+1.4)/st)); f5 = y5 % 1; q5 = f5/.78 if f5 < .78 else 1-yumusak((f5-.78)/.22); hx = -270+150*q5*w+(1-w)*70+10*g; hy = 176+13*(int(y5)+yumusak((f5-.78)/.22))*w-16*math.sin(math.pi*max(0, (f5-.78)/.22))*w+2.5*math.sin(t*15)*w-(1-w)*20+14*math.sin(t*1.9)*g
     def tablet():
         c.save(); c.translate(1000, 905); c.rotate(-2); koy(c, yol([(-330, -150, 1), (250, -150, 1), (330, 40, 1), (-400, 40, 1)]), boya('kumas', ('bal', 'kum', 'kiremit', 'toprak', 'bal'), .7, 90, 0, 0, goz=0), [('krem', 9), ('toprak', 4)], ('toprak', 3)); koy(c, dik(-400, 40, 730, 34, 3), duz('toprak'), [('bal', 3)])
         for i in range(5):
-            y = -118+i*32; u = max(0, min(1, (t-t0+1.4)/1.1-i)); X0, X1 = -290-i*14, 210+i*13
+            y = -118+i*32; u = max(0, min(1, ((t-t0+1.4)/st-i)/.78)); X0, X1 = -290-i*14, 210+i*13
             for j in range(int(15*u)): x = X0+(X1-X0)*j/15; z = (i*7+j*5) % 4; ciz(c, cizgi([(x, y), (x+(4, 13, 9, 15)[z], y-(13, 3, 14, 9)[z]), (x+19, y+(0, -3, 2, -12)[z])], ger=.2), 'is_', 3)
         c.restore()
     X0_ = 1440+26*g; yarim(c, 'solon', X0_, 330, 2.35, False, t, 1, egik=3+5*g, one=-6*g, kas=.1+.9*g, bak=-.9*w+.5*math.sin(t*2.1)*g, agiz=.0); tablet(); n = 1.6*math.sin(t*1.35+2.1)
@@ -23,7 +23,7 @@ def solon_kapi(k, t):
     for i in range(7):
         u = yumusak((t-a-i*.42)/.8)
         if u <= 0: continue
-        y = 210+118*i+(18 if i % 2 else -10); x = -160+(720+150*((i*37) % 5)/4+(-60 if i in (0, 6) else 60)+22*math.sin(t*2.2+i*1.7))*u; c.save(); c.translate(-60, y+60); c.scale(-2.1, 2.1); kol(c, f'k{i}', (0, 40 if i < 3 else -20), (-(x+60)/2.1, -28+6*math.sin(t*2.6+i)), 1 if i < 3 else -1, L=(210, 200), w=(52, 40, 27), poz=KOLLAR[i][2], elk=1.35, elters=i % 3 == 1); c.restore()
+        y = 210+118*i+(18 if i % 2 else -10); x = 560+150*((i*37) % 5)/4+(-60 if i in (0, 6) else 60)+22*math.sin(t*2.2+i*1.7); c.save(); c.translate(-60-980*(1-u), y+60+(1-u)*(-130 if i < 3 else 130)); c.scale(-2.1, 2.1); kol(c, f'k{i}', (0, 40 if i < 3 else -20), (-(x+60)/2.1, -28+6*math.sin(t*2.6+i)), 1 if i < 3 else -1, L=(210, 200), w=(52, 40, 27), poz=KOLLAR[i][2], elk=1.35, elters=i % 3 == 1); c.restore()
 def gokyuzu(c, t, renk=('krem', 'acik', 'gumus', 'beyaz', 'gul'), k=1.25): c.drawPaint(boya('bulbul', renk, k, 0, -t*9, 40+4*math.sin(t*.3)))
 def dalgalar(c, t, y0, n=6, dy=78, renk=DENIZ, hiz=1., one=None, one_i=2):
     """kıyıdan öne dalga şeritleri; one: şeritlerin arasına çizilen"""

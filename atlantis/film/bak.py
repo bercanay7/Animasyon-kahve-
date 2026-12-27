@@ -1,8 +1,9 @@
 """Kare sayfası: python bak.py MODUL cikti.jpg [--s .34] [--n 4] zaman... ("a:b:n" aralık). Dört işlemde çizer."""
+import os; os.environ['NUMBA_NUM_THREADS'] = '1'
 import sys, importlib, numpy as np, cv2, os
 from concurrent.futures import ProcessPoolExecutor
 def _is(a):
-    os.environ['NUMBA_NUM_THREADS'] = '1'; m = importlib.import_module(a[0]); im = m.kare(a[1], a[2]).copy(); cv2.putText(im, f'{a[1]:.2f}', (8, 22), 0, .6, (255, 0, 0), 2); return im
+    m = importlib.import_module(a[0]); im = m.kare(a[1], a[2]).copy(); cv2.putText(im, f'{a[1]:.2f}', (8, 22), 0, .6, (255, 0, 0), 2); return im
 if __name__ == '__main__':
     A = sys.argv[1:]; S, n = .34, 4
     if '--s' in A: i = A.index('--s'); S = float(A[i+1]); del A[i:i+2]

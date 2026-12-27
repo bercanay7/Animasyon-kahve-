@@ -1,8 +1,9 @@
 """Video çizer: python cek.py MODUL cikti.mp4 [--s 1] [--fps 30] [--a 0] [--b son] [--q 14]. Dört işlem, her biri kendi dilimini yazar; dilimler birleştirilir."""
 import sys, os, importlib, subprocess, time
+os.environ['NUMBA_NUM_THREADS'] = '1'                                    # numba yüklenmeden önce; sonradan değişirse derleme durur
 from concurrent.futures import ProcessPoolExecutor
 def dilim(a):
-    os.environ['NUMBA_NUM_THREADS'] = '1'; m_, yol, i0, i1, fps, S, q = a; import cv2; cv2.setNumThreads(1); m = importlib.import_module(m_); w, h = int(1920*S)//2*2, int(1080*S)//2*2
+    m_, yol, i0, i1, fps, S, q = a; import cv2; cv2.setNumThreads(1); m = importlib.import_module(m_); w, h = int(1920*S)//2*2, int(1080*S)//2*2
     if os.path.exists(yol) and os.path.exists(yol+'.tamam'): return yol
     p = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(q), '-pix_fmt', 'yuv420p', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-threads', '1', yol], stdin=subprocess.PIPE)
     for i in range(i0, i1): im = m.kare(i/fps, S); p.stdin.write(im[:h, :w].tobytes())

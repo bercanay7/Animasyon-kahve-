@@ -55,8 +55,9 @@ PlayResY: 1080
 WrapStyle: 2
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: A,EB Garamond Medium,78,&H00F4FBFF,&H00FFFFFF,&H28101820,&H60000000,0,0,0,0,100,100,0.4,0,1,4.6,2,2,120,120,46,1
+Style: A,EB Garamond Medium,86,&H00F4FBFF,&H00FFFFFF,&H10101820,&H60000000,0,0,0,0,100,100,0.6,0,1,4.4,0,2,120,120,44,1
+Style: G,EB Garamond Medium,86,&H48101418,&H48101418,&H48101418,&HFF000000,0,0,0,0,100,100,0.6,0,1,26,0,2,120,120,44,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
-"""+''.join(f"Dialogue: 0,{z(a)},{z(b)},A,,0,0,0,,{{\\fad(150,120)}}{m.replace('|', chr(92)+'N')}\n" for a, b, m in O))
+"""+''.join(f"Dialogue: {j},{z(a)},{z(b)},{s},,0,0,0,,{{\\fad(150,120){e}}}{m.replace('|', chr(92)+'N')}\n" for a, b, m in O for j, s, e in ((0, 'G', chr(92)+'blur14'), (1, 'A', ''))))
 print('tamam', round(T, 2), len(O), 'altyazı')
