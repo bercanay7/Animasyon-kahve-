@@ -15,6 +15,10 @@
 - **Uzun saç, sakal ve mavi giysi yakın planda dinî tasviri çağrıştırdı.** Kralın saçı kısaldı.
 - **Çıkıntılı renkli saçak pagoda okutuyor.** Kat silmesi duvarla aynı renk ve ince, tepede üçgen alınlık: şehir Akdenizli oldu.
 - **Sınırsız önbellek dört işlemde belleği doldurdu.** Her desen 16 MB. `su._desen_im` 40, `sehir.kutup` 8 ile sınırlı; ses hesabı 32 bit ve yerinde. Çekim sürerken ağır başka iş açılmaz.
+- **Ağır anlar resimde karşılığını bulmamıştı.** İlk kaba sürümde savaşın kazanılması bir halka dalgayla, batış kuşbakışı dönen bir daireyle, final de boş denizle geçiyordu; taze göz üçünü de "olay olmadı" diye işaretledi. Kural: hikâyenin döndüğü yerde kamera insan boyuna iner, izleyicinin önceden tanıdığı kişi ya da yer değişir. Kalkan duvarı, içinden batan aynı liman, gözünü yuman dört tanıdık yüz ve yarım kalan satır böyle kuruldu (`s_h.py`).
+- **Söz "kitap burada kesilir" derken resim bunu göstermiyordu.** Final artık yazılan satırın kendisi: kalem, ses ve müzik aynı anda durur.
+- **Kalabalık yan yana kopyayla olmuyor.** Her at arabası 14 koşu anında bir kez çizilip resme alınır, yüz elliden fazlası ayrı hızda ve sıklıkta basılır (`_arabak`); kamera açıldıkça ordunun büyüklüğü görünür.
+- **Damla geçişi on altı kez kullanılınca bıktırdı.** Yarısı değişti: su kabından açılan resim (`gecis.kap`) nesneyi nesneye bağladığı için en iyi çalışan geçiş oldu.
 - **Kol gövdeye takılan kütük gibi duruyordu.** Omuz ucu kumaşın içinde eriyor, dirsek aşağı ve geriye bükülüyor (`kisi.kol`, `er=True`).
 
 ## Motor yeniden kullanılacaksa

@@ -170,3 +170,14 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Tek tek uçan giysi parçaları:** kopuk uzuv. Giysi tek parça sıyrılır.
 - **Yatak başında mum ve diz çöken kişi:** ayin sahnesi. Mum yerine camlı gece feneri.
 - **Yalnız başörtüsü görünen, yüzü boş baş:** kafa ters dönmüş gibi. Sırta inen saç örgüsü "arkası dönük" dedirtir.
+
+## Atlantis (27 Aralık 2026, bağımsız simge gözü; hepsi karede doğrulandı ve düzeltildi)
+- **Geçişte bükülen yüz:** koyu saçlı, sakallı yüz uzayınca burun büyür, etnik karikatür okunur. Yüzlü sahnede dalgalı ya da girdaplı geçiş yapılmaz; kamera kesintisiz yaklaşır ya da geçiş yüzün dışından (kaptan, kalkandan) açılır.
+- **Ortadaki ışığa aynı anda uzanan on kişi:** tapınma ya da selam. Her birinin duruşu ve hareket anı ayrı olur, bazısı hiç uzanmaz.
+- **Bağdaş kurmuş altın giysili kişi:** Buda heykeli. Bir diz yukarı kalkar.
+- **Kıvrık asa + külah + koyun:** piskopos ya da "iyi çoban". Geniş kenarlı şapka, kısa tunik, düz değnek.
+- **Suyun altından yukarı uzanan tek kol:** boğulan biri. Kol yandan girer.
+- **Kırmızı, beyaz, lacivert halkalar (sütun süsü):** bayrak. Renk aşı kırmızısı, sarı ve yeşile döndü.
+- **Mavi zeminde eşit aralıklı on iki parlak nokta:** Avrupa Birliği bayrağı. Işıkların boyu, yüksekliği ve aralığı değişir.
+- **İki rengin tek kıvrımlı sınırı:** yandan insan yüzü. Sınır eğik ve dişli çizilir.
+- **Kırmızıya çalan, iri benekli zemin:** çiğ et. Toprak kahverengiye çekildi, desen taraklı oldu.
