@@ -20,7 +20,7 @@ def kiz_tepe(k, t):
     isik_hale(c, 1262+110*(1-u), 1050-(640*u+70*math.sin(t*.8))*.55, 210, 'isik', .9*u)
     koy(c, yol([(-60, 860), (160, 800), (420, 790), (760, 850), (1060, 1010), (1160, 1130, 1), (-60, 1130, 1)]), boya('iri', ('fistik', 'zeytin', 'yesil', 'kum', 'bal'), 1.1, 0, 60, 30), [('krem', 10), ('zeytin', 5)], ('yesil', 2))
     r = _rs(3)
-    yarim(c, 'kiz', 520, 420, 2.2, True, t, 2, egik=-4*u, bak=.7*u, kas=.3); e = ara(t, a+1.6, a+3.); c.save(); c.translate(520, 420); c.scale(-2.2, 2.2); kol(c, 'kiz', (-40, 192), (-150-40*e, 250-96*e+3*math.sin(t*1.3)), 1, L=(110, 104), w=(30, 24, 18), poz='acik', ela=10-26*e, elters=True); c.restore()
+    yarim(c, 'kiz', 520, 420, 2.2, True, t, 2, egik=-4*u, bak=.7*u, kas=.3); e = ara(t, a+1.6, a+3.); c.save(); c.translate(520, 420); c.scale(-2.2, 2.2); kol(c, 'kiz', (-40, 192), (-150-40*e, 250-96*e+3*math.sin(t*1.3)), -1, L=(110, 104), w=(29, 21, 15.5), poz='acik', ela=10-26*e, elters=True); c.restore()
     for i in range(26): x, y = r.uniform(-20, 900), 0; y = 900+.12*abs(x-420)+r.uniform(0, 150); [koy(c, daire(x+6*math.cos(q*1.257), y+6*math.sin(q*1.257), 4.6), duz(('nar', 'beyaz', 'gul', 'zirnik')[i % 4])) for q in range(5)]; c.drawPath(daire(x, y, 3.4), duz('altin'))
 RW = [84, 64, 62, 48]     # dıştan içe: kara, deniz, kara, deniz (halkali ölçüsü)
 def halka_dogum(k, t):
@@ -132,7 +132,7 @@ def kral_yakin(k, t):
         oturan(c, 250, 900, 3.4, 'civit', 'kor', 1, 1. if ek else 0, t, 3, 1. if ek else 0); oturan(c, 60, 1010, 4.0, 'civit', 'kor', 1, 1. if ek else 0, t, 5, 1. if ek else 0)
         yarim(c, kisi, 1230, 330, 2.7, False, t, 1, egik=-7*(1-g)+4*g+2*math.sin(t*.7)-4*tc*(1-ti), bak=-.9*(1-g)+.4*g, kas=-.1+.5*g, goz_=.62+.38*g, agiz=0.)
         if tc > 0 and not ek:                                                                                                          # altını yük sayar: tacını yere bırakır
-            hx, hy = -120, 330-110*tc+250*ti; c.save(); c.translate(1230, 330); c.scale(2.7, 2.7); c.save(); c.translate(hx-34, hy+10); koy(c, yol([(-46, 18, 1), (-52, -16, 1), (-28, -2), (-16, -30, 1), (0, -6), (16, -30, 1), (28, -2), (52, -16, 1), (46, 18, 1), (0, 26)]), boya('kumlu', ALTIN, .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(q, 8, 4), duz('nar'), [('gul', 1)]) for q in (-26, 0, 26)]; c.restore(); kol(c, 'kral', (-50, 208), (hx, hy), 1, L=(118, 112), w=(37, 29, 21), poz='tut', ela=-6); c.restore()
+            hx, hy = -120, 330-110*tc+250*ti; c.save(); c.translate(1230, 330); c.scale(2.7, 2.7); c.save(); c.translate(hx-34, hy+10); koy(c, yol([(-46, 18, 1), (-52, -16, 1), (-28, -2), (-16, -30, 1), (0, -6), (16, -30, 1), (28, -2), (52, -16, 1), (46, 18, 1), (0, 26)]), boya('kumlu', ALTIN, .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(q, 8, 4), duz('nar'), [('gul', 1)]) for q in (-26, 0, 26)]; c.restore(); kol(c, 'kral', (-50, 208), (hx, hy), -1, L=(118, 112), w=(36, 26, 18), poz='tut', ela=-6); c.restore()
         c.restore()
     ciz_(c, 'kraly', False)
     if g > 0:

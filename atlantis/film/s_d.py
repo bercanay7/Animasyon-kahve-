@@ -90,8 +90,8 @@ def sais_d(k, t):
         for i in range(34): an = r.uniform(0, 6.283); q = dg*(60+170*r.random()); koy(c, daire(q*math.cos(an), 6+q*.23*math.sin(an), 9*(1-dg*.6)*(.5+r.random()), 4*(1-dg*.6)), duz(('kum', 'kiremit', 'zeytin', 'bal', 'krem')[i % 5], min(1, dg*6)*(1-dg*.7)))
         [ciz(c, daire(-60, 4, (30+170*adim(dg, i*.15, 1)), (30+170*adim(dg, i*.15, 1))*.22), 'krem', 3, (1-dg)*.9) for i in range(3)]
     c.restore()
-    c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, 'solon', (-46, 200), (-110-22*dk, 238+50*dk+4*math.sin(t*1.7)), 1, L=(104, 104), w=(37, 29, 21), poz='acik', ela=6-30*dk, elters=True); c.restore()
-    q = ara(t, a6-.2, a6+1.)*(1-ara(t, b7+.8, b7+2.)); c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-60-118*q*ara(t, b6-.6, a7+.2)-20*q+3*math.sin(t*1.9), 320-96*q-26*ara(t, b6-.6, a7+.2)*q), 1, L=(112, 112), w=(35, 28, 20), poz='isaret' if t > b6-.5 else 'acik', ela=4); gerdanlik(c, 1.6*math.sin(t*1.35)); c.restore(); c.restore()
+    c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, 'solon', (-46, 200), (-110-22*dk, 238+50*dk+4*math.sin(t*1.7)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=6-30*dk, elters=True, er=.6-.18*g2); c.restore()
+    q = ara(t, a6-.2, a6+1.)*(1-ara(t, b7+.8, b7+2.)); c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-60-118*q*ara(t, b6-.6, a7+.2)-20*q+3*math.sin(t*1.9), 320-96*q-26*ara(t, b6-.6, a7+.2)*q+170*(1-q)), -1, L=(112, 112), w=(34, 25, 17.5), poz='isaret' if t > b6-.5 else 'acik', ela=4-62*ara(t, b6-.6, b6-.1)); gerdanlik(c, 1.6*math.sin(t*1.35)); c.restore(); c.restore()
 def ekle(ek):
     z, k = Z, kel
     ek('sefer', sefer, z['D01'][0]-1.2, 'damla', 2., x=960, y=540, par=.08); ek('harita', harita, k('D01', "Afrika'da")-.5, 'tarak', 2., aci=0, ar=128, guc=430); ek('savascilar', savascilar, z['D03'][0]-.7, 'damla', 1.7, x=1610, y=520); ek('kusatma', kusatma, k('D03', 'Başta')-.4, 'damla', 1.7, x=960, y=760); ek('sais_d', sais_d, z['D06'][0]-.9, 'girdap', 2.2, x=960, y=540)

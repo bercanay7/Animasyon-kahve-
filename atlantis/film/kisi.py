@@ -95,14 +95,17 @@ ELLER = dict(acik=([(6, -12), (-10, -15), (-27, -14), (-46, -11), (-62, -6), (-6
     tut=([(6, -12), (-10, -16), (-26, -15), (-34, -6), (-33, 6), (-26, 14), (-10, 15), (6, 12)], [[(-32, -7), (-18, -7)], [(-34, 0), (-18, 0)], [(-32, 7), (-18, 7)]]))
 def el(c, x, y, a, ten, poz='acik', k=1., ters=False):
     P, L = ELLER[poz]; c.save(); c.translate(x, y); c.rotate(a); c.scale(k, -k if ters else k); koy(c, yol(P), duz(ten), [(kar(ten, 'krem', .4), 2.6), (ten, 1.2)], (kar(ten, 'asi', .55), 1.2)); [ince(c, l, kar(ten, 'asi', .6), (.3, 1.2, .3)) for l in L]; c.restore()
-def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(38, 30, 22), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True):
+def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True, er=True):
     """omuzdan ele: dirsek kendi bulunur; buk işareti dirseğin yönü. El her zaman kola bağlıdır."""
     k = KIM[kim]; ox, oy = omuz; dx, dy = uc[0]-ox, uc[1]-oy; d = math.hypot(dx, dy); a, b = L; m = (a+b)*.995; f = max(1., d/m); a, b = a*f, b*f; q = math.acos(max(-1, min(1, (a*a+d*d-b*b)/(2*a*max(d, 1e-6))))); t = math.atan2(dy, dx)+q*buk; ex, ey = ox+a*math.cos(t), oy+a*math.sin(t); s = math.atan2(uc[1]-ey, uc[0]-ex); bz = renk or k['bez']; koyu = kar(bz[0], 'toprak', .5)
     el(c, uc[0], uc[1], math.degrees(s)+180+ela, k['ten'], poz, elk, elters)
-    wx, wy = uc[0]-4*math.cos(s), uc[1]-4*math.sin(s); p = birlestir(serit([(ox, oy), (ex, ey)], (w[0], w[0]*1.02, w[1])), daire(ox, oy, w[0]), daire(ex, ey, w[1]), serit([(ex, ey), (wx, wy)], (w[1], w[1]*.92, w[2]))); koy(c, p, boya('kumas', bz, .5, math.degrees(s)+90, 0, 0, goz=0), [(koyu, 4.4), (bz[1], 2.8), (koyu, .8)])
+    wx, wy = uc[0]-4*math.cos(s), uc[1]-4*math.sin(s); p = birlestir(serit([(ox, oy), (ex, ey)], (w[0], w[0]*1.02, w[1])), daire(ox, oy, w[0]), daire(ex, ey, w[1]), serit([(ex, ey), (wx, wy)], (w[1], w[1]*.92, w[2])))
+    if er: c.saveLayer(p.getBounds().makeOutset(8, 8))                                                                                # kol omuzda gövdenin kumaşına karışır
+    koy(c, p, boya('kumas', bz, .5, math.degrees(s)+90, 0, 0, goz=0), [(koyu, 4.4), (bz[1], 2.8), (koyu, .8)])
     c.save(); c.clipPath(p, True); f = lambda u, q, X, Y, a_: (X[0]+(Y[0]-X[0])*u-math.sin(a_)*q, X[1]+(Y[1]-X[1])*u+math.cos(a_)*q); O, E_, W_ = (ox, oy), (ex, ey), (wx, wy)
     for i in range(4): q = (i-1.5)*.42; ince(c, [f(.1+.1*i, q*w[0], O, E_, t), f(.75, q*w[1]*1.3, O, E_, t), f(.12, q*w[1]*1.5, E_, W_, s), f(.85, q*w[2]*1.2, E_, W_, s)], koyu if i % 2 else bz[1], (.3, 2.4, 2., .3), .8)
     c.restore()
+    if er: r_ = a*(.6 if er is True else er); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), r_, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, .30, 1.]))); c.restore()
     n = (-math.sin(s), math.cos(s)); ciz(c, cizgi([(wx+n[0]*w[2], wy+n[1]*w[2]), (wx-n[0]*w[2], wy-n[1]*w[2])]), k['kenar'], 6); return ex, ey
 def yarim(c, kim, x, y, k=1., ters=False, t=0., s=0, kollar=(), arka=(), egik=0., one=0., **y_):
     """bel üstü kişi. kollar: (omuz, uç, bük, {…}) öne; arka: gövdenin arkasına"""

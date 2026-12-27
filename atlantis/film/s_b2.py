@@ -7,7 +7,7 @@ def kart(k, t):
     c = k.c; kagit_zemin(c, k.S); c.save(); c.translate(1400, 540); c.scale(.98, .98); halkali(c, 40.); c.restore(); c.drawPath(daire(1400, 540, 420), skia.Paint(AntiAlias=True, Color=ren('#f4ead2', .22)))
     yazi(c, 'ATLANTİS', 500, 566, 176, boya('gelgit', ('civit', 'lacivert', 'mavi', 'civit', 'turkuaz'), .8, 0, 0, t*0)); ince(c, [(180, 632), (500, 640), (820, 630)], 'asi', (.6, 3.2, .6))
     a = Z['B01'][0]; u = ara(t, a-2.4, a-1.0)                                                                       # kalem gelir, mürekkebi damlatır
-    if u > 0: kalem(c, 960+500*(1-u), 500-360*(1-u)+4*math.sin(t*2), -42, 1.)
+    if u > 0 and t < a+2: kalem(c, 960+500*(1-u), 500-360*(1-u)+4*math.sin(t*2), -42, 1.)
 def murekkep(k, t):
     """damladan ada çıkar: tek kaynak bir kalemin ucudur; başka tomarlar boş; kitap yarım"""
     c = k.c; a, b = Z['B01']; kagit_zemin(c, k.S); q1, q2 = kel('B01', 'Platon'), kel('B01', 'Üstelik'); u = .06+.94*yumusak((t-a-.6)/(q2-a+.4)); on = kel('B01', 'Ondan'); X = 1290
