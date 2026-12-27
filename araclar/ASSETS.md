@@ -88,3 +88,4 @@
 | Crimson Pro (Thor kapanış kartı) | github.com/Fonthausen/CrimsonPro | OFL 1.1 | `thor/font/CrimsonPro-OFL.txt` |
 | skia-python 144.1 (Şahmeran çizim aracı, 25 Aralık 2026) | pypi.org/project/skia-python, github.com/kyamagu/skia-python | BSD-3-Clause (paket METADATA: BSD License) | yalnız araç; depoda dosyası yok |
 | UnifrakturMaguntia (Kavalcı, 25 Aralık 2026) | npm @fontsource/unifrakturmaguntia 6.0.0 | OFL-1.1 | `kavalci/font/unifraktur.ttf`, lisans `kavalci/font/OFL_unifraktur.txt`; yazma sayfasındaki Latince ve eski Almanca |
+| earcut 2.2.4 (Don Kişot, 27 Aralık 2026) | npm earcut, github.com/mapbox/earcut | ISC | lisans metni `don-kisot/film/earcut.js` başında; kod npm paketiyle bire bir aynı |

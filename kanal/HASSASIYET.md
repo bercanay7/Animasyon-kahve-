@@ -159,3 +159,14 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Kırmızı, beyaz, yeşil şerit yan yana; hele üstünde sarı daire:** bayrak dizilişi. Araya başka renk girer, daire sarı olmaz.
 - **Karanlıkta kalan yüzde açık kalan göz akı:** siyaha boyanmış yüz okunur; ışık çekilirken göz de söner.
 - **Yüzsüz beyaz çocuk biçimi:** saç telleri çizilmezse kukuleta okunur.
+
+## Don Kişot (27 Aralık 2026, bağımsız simge gözü; hepsi karede doğrulandı ve düzeltildi)
+- **Elde tutulan ayna kırığında yalnız yüz:** kesik baş. Kırıkta soluk cam yüzden geniş olur, kenarı parlar, üstünden eğik ışık geçer.
+- **Şapkanın, siperin ya da havadaki nesnenin gölgesinde tümden kararan yüz:** siyaha boyanmış yüz. Yüz gölgeyi az alır (üçte bir); siluet yalnız ters ışıkta ve bütün gövdeyle birlikte kullanılır.
+- **Duvara düşen kol gölgesi bel hizasında yatay:** uygunsuz okunur. Kol dirsekten yukarı kırılır, gölge göğüs hizasında kalır.
+- **Boşlukta oturur gibi çömelen kukla:** çişini yapıyor okunabilir; altına kütük ya da taş konur, iki bacak ayrılır.
+- **Yatakta yatanın başı tahtanın arkasında, kolu gövdeden ayrı:** parçalanmış beden. Baş yastıkta bütün görünür, omuz gövdeye değer, dirsek kırılır.
+- **Boş zırhta omuz ve kol parçası:** başsız, kolu kesik gövde. Masada yalnız göğüslük durur.
+- **Tek tek uçan giysi parçaları:** kopuk uzuv. Giysi tek parça sıyrılır.
+- **Yatak başında mum ve diz çöken kişi:** ayin sahnesi. Mum yerine camlı gece feneri.
+- **Yalnız başörtüsü görünen, yüzü boş baş:** kafa ters dönmüş gibi. Sırta inen saç örgüsü "arkası dönük" dedirtir.
