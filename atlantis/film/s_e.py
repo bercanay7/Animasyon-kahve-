@@ -173,7 +173,7 @@ def platon(k, t):
     for i in range(6):                                                                                                                   # savaş başlayacaktır: gemilerin yalnız çizgisi
         v = adim(t, tm-.1+i*.18, tm+.6+i*.18)
         if v <= 0: continue
-        x, y = 190+(i % 2)*92, 250+(i//2)*104; [ciz(c, cizgi(P[:max(2, int(len(P)*v+.99))]), 'civit', 3.4) for P in ([(x-34, y, 1), (x-22, y+15), (x+20, y+15), (x+36, y-4, 1)], [(x, y+12), (x, y-40)], [(x-20, y-34), (x+18, y-34), (x+27, y-18), (x+20, y-2), (x-18, y-2), (x-11, y-18), (x-20, y-34)]) if i < 5 or P[0][0] == x-34]
+        x, y = 190+(i % 2)*92, 250+(i//2)*104; [ciz(c, cizgi(P[:max(2, int(len(P)*(v-v0)/v1+.99))]), 'civit', 3.4) for P, v0, v1 in (([(x-34, y, 1), (x-22, y+15), (x+20, y+15), (x+36, y-4, 1)], 0, .4), ([(x-18, y-6), (x-11, y-22), (x-20, y-38), (x+18, y-38), (x+27, y-22), (x+20, y-6), (x-18, y-6)], .4, .5), ([(x+1, y-6), (x+1, y+12)], .9, .1)) if v > v0 and (i < 5 or v0 == 0)]      # gövde, yelken, direk: yarım çizim hiçbir anda haç gibi durmaz
     c.restore(); bs = ara(t, ks+.1, ks+1.2); w = ara(t, tm-.4, tm+.2); f_ = min(5, max(0, (t-tm+.1)/.18)); i = min(4, int(f_)); f_ = yumusak(f_-i); gx, gy = [p*(1-f_)+q_*f_ for p, q_ in zip((190+(i % 2)*92, 250+(i//2)*104), (190+((i+1) % 2)*92, 250+((i+1)//2)*104))]; hx, hy = uc[0]*(1-w)+gx*w, uc[1]*(1-w)+gy*w
     kalem(c, hx+(1090-hx)*bs, hy+(930-hy)*bs+3*math.sin(t*14)*(1-bs), -34, 1.05, 'platon', t, omuz=(1505, 850), er=.42); c.restore()
 def ekle(ek):
