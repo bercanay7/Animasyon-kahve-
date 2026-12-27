@@ -18,3 +18,12 @@
 - Dosyalar: `film/saat.py` (tek saat), `ortak.py`, `s_a.py`, `s_c.py`, `s_d.py`, `pilot.py`, `cek.py`, `bak.py`; ses `ses/calgi.py`, `ses/pilot_ses.py`.
 - skia-python: `drawRect((a, b, c, d))` dörtlüyü sol-üst-sağ-alt değil x-y-en-boy sayar; her yerde `skia.Rect.MakeLTRB`.
 - Baykuşun `bas` değeri radyan (derece sanılınca başı ters döndü).
+- Konarken kanadın bir karede kaybolması `kus.kapan` ile giderildi (kanat 0,2 sn'de toplanır); yer değiştirme `kus.donus` ile (yon çarpanı).
+- Pilotun ölçümleri: sıçrama taraması 9 olaydan 1'e indi (kalan, hızlı kanat çırpışı); ses −15,1 LUFS, tepe −2,3 dB. Müziği kimse kulakla dinlemedi, Neon izleyemedi.
+
+## Seslendirme (onay bekliyor)
+- 4.370 karakter × 2 çekim, tahmini 4.500 kredi, önerilen tavan 5.200. Kalan bakiye okunamıyor (hesap izni yok). Ses Emrullah, `eleven_v4`.
+
+## Film (yapılıyor)
+- `film/film.py` bütün filmin sırası; `film/s_b.py`: kapı, adın değişmesi, aktar dükkânı, sayfadan duvara (kaba, bakıldı).
+- Kapının nişleri rafların gözüne döner. Sayfadaki küçük kuş duvara konar, C'de kalabalık gelince dalın altına kaçar: izleyici onu en baştan görmüş olur, kimse saymaz.
