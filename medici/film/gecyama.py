@@ -5,7 +5,7 @@ from multiprocessing import Pool
 os.makedirs(k, exist_ok=True); SON=int(saat.SON*30); A=[] if 'yalniz' in Y else [(q['t0'],q['t0']+q['gec']) for q in plan.SAHNE[1:]]; A=sorted(A+[e for e in ek if e[0]>=0]); L=[]
 for a,b in A:
     a,b=max(0,math.floor(a*30)-1),min(SON,math.ceil(b*30)+2)
-    if L and a<=L[-1][1]: L[-1][1]=max(L[-1][1],b)
+    if L and a<=L[-1][1] and 'yalniz' not in Y: L[-1][1]=max(L[-1][1],b)
     else: L.append([a,b])
 J=[(a,b,f'{k}/g{a:06d}_{b:06d}.mp4') for a,b in L]; J=[j for j in J if not os.path.exists(j[2])]; print(len(J),'aralık',sum(b-a for a,b,_ in J),'kare',flush=True)
 with Pool(n, maxtasksperchild=6) as p: p.starmap(film.parca, J, chunksize=1)

@@ -43,7 +43,7 @@ def s_hesap(t):
     r = tam('banker', t, kollar=[((-90, 220), (-190, 240), .2+.6*g), ((-90, 230), (-180, 250), .3)], bk=yuz_k(t, 'banker', agiz=.22*g, bak=-.3)); O += tasin(r, 1790, 1080-738*.98, .98)
     for k in range(5): v = (t-gi-1.0-k*.22)/.8; O += sikke(*(egri([(1094, 506), (1310, 720), (1560, 800)], False, 20)[int(39*min(1, max(0, v)))]-A(0, 14)), 22, s=k*3) if 0 < v < 1 else []
     return O
-ekle(b('D02', -.75), s_hesap, 1.6, kam=[(b('D02'), 760, 600, 1.12), (sz('D02', 'Lorenzo'), 620, 580, 1.25), (sz('D02', 'Papa'), 900, 580, 1.08), (s('D02', .4), 1180, 600, 1.12)])
+ekle(b('D02', -.75), s_hesap, 1.6, kam=[(b('D02'), 760, 600, 1.12), (sz('D02', 'Lorenzo'), 620, 580, 1.25), (sz('D02', 'Papa', 2), 900, 580, 1.08), (s('D02', .4), 1180, 600, 1.12)])
 # --- üç el, bir sikke
 def cift_sikke(k=1., ayrik=0.):
     L = [Parca(daire(0, 0, 210, n=70), 'altin', 1830, .1, .8, -.05, (.8, .45, .25), dikis=1.2), Parca(daire(0, 0, 184, n=70), 'altin', 1831, .1, .9, -.32, (.8, .35, .3), dikis=.8)]
@@ -96,7 +96,7 @@ def s_kubbe(t):
     O = list(_kat)+cemaat(t); kr = sz('D06', 'Kardeşi')-.2; w = ara(t, kr, kr+.7); k = .86; O += tasin(tam('lorenzo', t, bk=yuz_k(t, 'lorenzo', bak=-.2+1.*w)), LX, 1110-738*k, k, True)
     if w > 0: O += gorun(ks_('kardes', KX_, 1110-738*k, k), w)
     return O
-ekle(b('D06', -.8), s_kubbe, 1.7, kam=[(b('D06'), 960, 330, 1.35), (b('D06', 1.4), 960, 380, 1.3), (sz('D06', 'altı'), 960, 560, 1.0), (sz('D06', 'orada'), 760, 700, 1.4), (sz('D06', 'evde'), 1130, 720, 1.42), (s('D06', .5), 1190, 740, 1.6)])
+ekle(b('D06', -.8), s_kubbe, 1.7, kam=[(b('D06'), 960, 330, 1.35), (b('D06', 1.4), 960, 380, 1.3), (sz('D06', 'altı', 1), 960, 560, 1.0), (sz('D06', 'orada'), 760, 700, 1.4), (sz('D06', 'evde'), 1130, 720, 1.42), (s('D06', .5), 1190, 740, 1.6)])
 kunye(b('D06', -.1), b('D06', 3.4), '26 Nisan 1478, Pazar')
 # --- üç adam yürür
 def _uzun_sokak():

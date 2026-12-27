@@ -132,10 +132,10 @@ def s_yakala(t):
 ekle(sz('F02', 'Bin')-.3, s_yakala, 1.4, kam=[(sz('F02', 'baharında'), 800, 520, 1.12), (sz('F02', 'Mehmed'), 620, 480, 1.3), (sz('F02', 'yakalattı')+.3, 1160, 560, 1.15), (s('F02', .5), 1100, 560, 1.12)])
 def s_hep(t):
     """güçlü olan hep istedi: üç zarf kapıya gelir; sonra kapıdan ilk kez bir zarf çıkar"""
-    a = b('F03'); c = sz('F03', 'Bu')-.1; O = oda_duvar(-.26); ac = ara(t, c, c+1.); O += kapi(KX+340, KY, 420, 640, ac, ac, 1., s=5600, kton=-.1)+kapi_isigi(KX+340, KY, 420, .2+.7*ac, 330, 1.)
+    a = b('F03'); c = sz('F03', 'Bu', 1)-.1; O = oda_duvar(-.26); ac = ara(t, c, c+1.); O += kapi(KX+340, KY, 420, 640, ac, ac, 1., s=5600, kton=-.1)+kapi_isigi(KX+340, KY, 420, .2+.7*ac, 330, 1.)
     for i in range(3): v = ss((t-a-.1-i*.55)/.7); x0 = (-200, 2100, -200)[i]; x1 = (560, 1330, 760)[i]; O += T(zarf(620, 400), tasi(x0+(x1-x0)*v, 880+i*34+60*(1-v))@don((-.12, .10, -.03)[i])@olc(.40, .30)) if v > 0 else []
     u = ss((t-sz('F03', 'güçlü', 1)+.2)/2.2); P = egri([(KX+340, 520), (KX+420, 560), (KX+300, 480), (KX-60, 330)], False, 12); q = P[int(u*(len(P)-1))]; O += T(zarf(620, 400, 'altin'), tasi(q[0], q[1])@don(.12*math.sin(t*2))@olc(.12+.75*u)) if u > .02 else []; return O
-ekle(b('F03', -.6), s_hep, 1.3, kam=[(b('F03'), 960, 700, 1.15), (sz('F03', 'Bu'), 960, 640, 1.1), (sz('F03', "Floransa'nın"), 900, 500, 1.15), (sz('F03', 'resmî')+.3, 800, 430, 1.3)])
+ekle(b('F03', -.6), s_hep, 1.3, kam=[(b('F03'), 960, 700, 1.15), (sz('F03', 'Bu', 1), 960, 640, 1.1), (sz('F03', "Floransa'nın"), 900, 500, 1.15), (sz('F03', 'resmî')+.3, 800, 430, 1.3)])
 _h2 = Har(20.2, 41.6, 74); FLO2, IST2, ROM2, NAP2 = _h2.B(11.25, 43.78), _h2.B(28.97, 41.01), _h2.B(12.5, 41.9), _h2.B(14.25, 40.85)
 YF = [IST2, _h2.B(24.5, 39.2), _h2.B(20.2, 37.6), _h2.B(17.6, 41.0), _h2.B(14.2, 43.4), FLO2]
 def spot(P, r, s=0, renk='siena'): return [Parca(daire(P[0]+r*.62*math.cos(i*1.05), P[1]+r*.62*math.sin(i*1.05), r*.40, n=7), [renk, 'tugla', 'fildis'][i % 3], 3700+s+i, ton=.05, dikis=.8) for i in range(6)]+[Parca(daire(*P, r*.44, n=8), 'tugla', 3710+s, ton=.05, dikis=.9)]

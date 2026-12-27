@@ -170,10 +170,10 @@ class Kisiler:
                 if g in ort or not kl(q, g): continue
                 w = bag.get((q, g.rsplit('|', 1)[0]+'|0')); T_ = _tut(G[q][g]); X = [None, None]; X[q] = G[q][g]
                 s.it.append((z[q][g], z[q][g], *X, w[4], w[5], w[6], False, w[8]) if w else (z[q][g], z[q][g], *X, None if q else T_, T_ if q else None, .12, False, False))
-    def __call__(s, u):
-        O = []
+    def __call__(s, u, uz=None):
+        O = []; uz = u if uz is None else uz
         for za, zb, L, art, ta, tb in s.es:
-            v = ss(ara(u, .10, .90)); z = za*(1-v)+zb*v
+            v = ss(ara(u, .10, .90)); vz = ss(ara(uz, .10, .90)); z = za*(1-vz)+zb*vz
             for i, (p, q, P, Q) in enumerate(L):
                 if p is None:
                     k = ta[2]/tb[2]*(1-v)+v; O.append((z+i*1e-6, q.t(tasi(ta[0]*(1-v)+tb[0]*v, ta[1]*(1-v)+tb[1]*v)@olc(k)@tasi(-tb[0], -tb[1])).kop(a=q.a*ara(v, .5, .9)))); continue
@@ -185,7 +185,7 @@ class Kisiler:
                 L, v, z = (LA, ss(ara(u, 0, .45)), za) if LA else (LB, 1-ss(ara(u, .45, 1)), zb)
                 if v < 1: d = _cekil(L)*v; O += [(z+i*1e-6, p.t(tasi(*d))) for i, p in enumerate(L)]
                 continue
-            v = ara(u, g, g+.62) if iki else ara(u, g*.5, g*.5+.62) if LA else ara(u, g+.1, g+.72); e = ss(v); f = math.cos(math.pi*e); L = LA if f > 0 else LB; t_ = ta if f > 0 else tb; z = za if f > 0 else zb
+            v = ara(u, g, g+.62) if iki else ara(u, g*.5, g*.5+.62) if LA else ara(u, g+.1, g+.72); e = ss(v); f = math.cos(math.pi*e); L = LA if f > 0 else LB; t_ = ta if f > 0 else tb; z = za if math.cos(math.pi*ss(ara(uz, g, g+.62) if iki else ara(uz, g*.5, g*.5+.62) if LA else ara(uz, g+.1, g+.72))) > 0 else zb
             if not L or abs(f) < .015: continue
             a, b = ta or tb, tb or ta; c = [a[j]*(1-e)+b[j]*e for j in range(3)]; M = tasi(c[0], c[1])@olc(abs(f)*c[2]/t_[2], c[2]/t_[2])@tasi(-t_[0], -t_[1]); O += [(z+i*1e-6, p.t(M)) for i, p in enumerate(L)]
         return O
@@ -206,10 +206,11 @@ class Donus:
         yb = [j for j, i in s.e.items() if j not in s.grup and LA[i].tas == LB[j].tas and np.abs(np.r_[LA[i].P.min(0)-LB[j].P.min(0), LA[i].P.max(0)-LB[j].P.max(0)]).max() < 5]; s.g[yb] = .5*dag; s.grup |= set(yb)          # yerinde duran taş kalkmaz, üst üstelik sırası bozulmaz
         for j, i in s.e.items():
             P, Q = esnek(LA[i].P), esnek(LB[j].P); f = lambda X: (X-X.mean(0))/(np.ptp(X, axis=0)+1e-6); a, b = f(P), f(Q); k = 0 if j in s.grup else min(range(0, 72, 2), key=lambda k: ((a-np.roll(b, -k, 0))**2).sum()); s.o[j] = (P, np.roll(Q, -k, 0))
-    def __call__(s, u):
+    def __call__(s, u, uz=None):
+        """uz: üst üstelik sırasının okunduğu an; büyük levha tek karede öne sıçramasın diye iki sıra birkaç karede birbirine karıştırılır (plan.YUMUSAK)"""
         if u <= 0: return s.K.A0
         if u >= 1: return s.K.B0
-        O = s.K(u); zA, zB = s.K.zA, s.K.zB; kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
+        uz = u if uz is None else uz; O = s.K(u, uz); zA, zB = s.K.zA, s.K.zB; kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
         for i in s.k:
             p = s.A[i]; g = .04 if yas(p) else s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
             if v >= .99: continue
@@ -221,9 +222,9 @@ class Donus:
         for j, q in enumerate(s.B):
             v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup; zb = zB[j]+.0005
             if j in s.o:
-                p = s.A[s.e[j]]; P, Q = s.o[j]; z = zA[s.e[j]]*(1-v)+zb*v
-                if v >= .999: O.append((zb, q)); continue
-                if v <= .001: O.append((zA[s.e[j]], p)); continue
+                p = s.A[s.e[j]]; P, Q = s.o[j]; vz = ara(uz, s.g[j], s.g[j]+1-s.dag); z = zA[s.e[j]]*(1-vz)+zb*vz
+                if v >= .999: O.append((z, q)); continue
+                if v <= .001: O.append((z, p)); continue
                 d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
                 DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z_*abs(2*v-1) for z_ in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; N_ = dict(delik=None, kes=None, ton=ton, kalk=h*(.12 if gr else .7), yon=y, dikis=dk)
                 if q.kes is not None and p.kes is not None and np.abs(p.kes.min(0)-q.kes.min(0)).max()+np.abs(p.kes.max(0)-q.kes.max(0)).max() < 5: N_['kes'] = q.kes          # aynı pencerede yerinde duran

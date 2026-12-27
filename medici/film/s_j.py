@@ -42,7 +42,7 @@ def s_faun(t):
     geri = 60*(1-ara(t, vu-.6, vu-.2))*(1-tk)+40*ara(t, vu+.3, vu+.9); px, py = X-30*K-geri-6*vr, Y+35.5*K; q = 1-vr; ac = -(.95*(sal if tk else 1. if t < vu+.4 else .55)*q+.02); hx, hy = px-205, py+96
     O += kolla(CK, T(keski(1.1), tasi(px, py)@don(-math.pi/2)), uzan((408, 726), (px-118, py+10), 'yesil', (112, 104, 72), 120, elo=2.0, tut=.95, manset='fildis', ton=.06))
     O += kolla(CK, T(tokmak(1.05), tasi(hx, hy)@don(ac)@tasi(0, -104)), uzan((398, 736), (hx-10, hy+6), 'yesil', (112, 104, 72), 190, elo=2.0, tut=.95, manset='fildis', ton=-.04))[len(CK):]; return O
-ekle(b('J02', -.7), s_faun, 1.5, kam=[(b('J02'), 760, 540, 1.2), (sz('J02', 'Lorenzo'), 1000, 540, 1.05), (sz('J02', 'durur'), 1060, 540, 1.08), (sz('J02', 'Dönüp')-.7, 800, 580, 1.5), (sz('J02', 'geldiğinde'), 1020, 540, 1.1), (sz('J02', 'Çocuk'), 960, 560, 1.15), (s('J02', .3), 830, 590, 2.4)])
+ekle(b('J02', -.7), s_faun, 1.5, kam=[(b('J02'), 760, 540, 1.2), (sz('J02', 'Lorenzo'), 1000, 540, 1.05), (sz('J02', 'durur'), 1060, 540, 1.08), (sz('J02', 'Dönüp')-.7, 800, 580, 1.5), (sz('J02', 'geldiğinde'), 1020, 540, 1.1), (sz('J02', 'Çocuk', 1), 960, 560, 1.15), (s('J02', .3), 830, 590, 2.4)])
 # --- sofra
 SX = dict(mik=(1010, 470, 1.5), leo=(610, 470, 1.5), klem=(270, 480, 1.5), lor=(1520, 350, 1.9))
 def portre(x, y, kim, w=230, h=280, s=0, zem='yesil'): return cerceve(x, y, w, h, T(boyun()+T(govde(KIM[kim]['renk'], None, 1., KIM[kim]['ic'], ton=KIM[kim]['ton']), olc(1, .8, 0, 80))+bas_(kim), tasi(x+4, y-24)@olc(w/230*1.05)), zem=zem, s=s)

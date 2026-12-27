@@ -25,14 +25,14 @@ def _dal(tA, tB, qa, qb, u, pen):
     zs = 1.; hed = 1/min(np.ptp(S0[:, 0])/W, np.ptp(S0[:, 1])/H)*1.75; z = hed**w; v = (z-1)/(hed-1) if hed > 1.001 else w; c = c0*(1-v)+A(W/2, H/2)*v; M = tasi(*c)@olc(z)@tasi(-c0[0], -c0[1])
     S1 = uygula(M, S0); k = max(np.ptp(S1[:, 0])/W, np.ptp(S1[:, 1])/H); k = min(1., k); o = (S1.min(0)+S1.max(0))/2; N = tasi(*o)@olc(k)@tasi(-W/2, -H/2); return M@KA, S1, N@kam_(qb, tB)
 def cagir(q, t): return list(q['f'](t))
-def is_(t):
+def is_(t, tz=None):
     """o anda çizilecek katmanlar"""
     i = max([j for j, q in enumerate(SAHNE) if q['t0'] <= t+1e-6] or [0]); q = SAHNE[i]; a = q['t0']; c = a+q['gec']
     if i == 0 or t >= c: return [(kam_(q, t), None, cagir(q, t))]
     o = SAHNE[i-1]; u = (t-a)/(c-a)
     if q['tur'] == 'don':
         if i not in _d: _d.clear(); _d[i] = Donus(cagir(o, a), cagir(q, c), tohum=q['tohum'], **q['k'])
-        return [(karis(kam_(o, t), kam_(q, t), ss(u)), None, _d[i](u))]
+        return [(karis(kam_(o, t), kam_(q, t), ss(u)), None, _d[i](u, None if tz is None else (tz-a)/(c-a)))]
     if q['tur'] == 'kay': e = ss(u); y = A(*q['yon']); K = kam_(o, t); L = kam_(q, t); return [(tasi(-e*W*y[0], -e*H*y[1])@K, None, cagir(o, t)), (tasi((1-e)*W*y[0], (1-e)*H*y[1])@L, uygula(tasi((1-e)*W*y[0], (1-e)*H*y[1]), kutu(0, 0, W, H)), cagir(q, t))]
     if q['tur'] == 'dal': KA, P, KB = _dal(t, t, o, q, u, q['pen']); R_ = [(KA, None, cagir(o, t))] if not _dolu(P) else []; return R_+[(KB, P, cagir(q, t))]
     if q['tur'] == 'cik': KA, P, KB = _dal(t, t, q, o, 1-u, q['pen']); R_ = [(KA, None, cagir(q, t))] if not _dolu(P) else []; return R_+[(KB, P, cagir(o, t))]
@@ -40,9 +40,12 @@ def _dolu(P): return bool(skia.Path and all(yol_(P).contains(float(x), float(y))
 def simdi(t):
     i = max([j for j, q in enumerate(SAHNE) if q['t0'] <= t+1e-6] or [0]); return kam_(SAHNE[i], t)
 UST = []     # (t0, t1, f(im, t)) kare üstü yazılar
+YUMUSAK = [k/30 for k in (8727, 16948, 18242, 24992, 25611)]          # geçişte büyük bir levhanın öne geçtiği kareler (tekkare.py bulur): iki sıra sekiz karede birbirine karışır
 def kare_t(t):
     if not SAHNE or 't0' not in SAHNE[0]: raise SystemExit('sahne yok')
-    im = kareler(is_(t), isik=(t*.085) % 1.25-.1)
+    f_ = (t*.085) % 1.25-.1; p = next((p for p in YUMUSAK if abs(t-p+1/60) < .13), None)
+    if p is None: im = kareler(is_(t), isik=f_)
+    else: im = cv2.addWeighted(kareler(is_(t, min(t, p-1/30)), isik=f_), 1-ss((t-p+1/60+.13)/.26), kareler(is_(t, max(t, p)), isik=f_), ss((t-p+1/60+.13)/.26), 0)
     for a, c, f in UST:
         if a <= t <= c: im = f(im, t)
     k = ara(t, 0, .8)*(1-ara(t, saat.SON-1.6, saat.SON-.2)); return im if k > .995 else (im*k).astype(np.uint8)

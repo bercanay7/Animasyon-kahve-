@@ -40,9 +40,9 @@ kose(sz('G03', 'Napoli')-.25, sz('G03', 'sarayıydı')+.5, 'NAPOLİ')
 # --- kendi çalar
 _dk = duvar(-60, -60, 1980, 860, 'paesina', 250, 118, 211, -.45)+doseme(860, 1140, 960, 600, 'gri', 'boz', 3, 16, 330, 212, -.42)
 def s_calar(t):
-    v0 = [sz('G04', 'O')-.35+i*.36 for i in range(3)]; hz = max([math.exp(-((t-x)/.07)**2) for x in v0]+[0]); ac = ara(t, sz('G04', 'götürdü')-.2, sz('G04', 'götürdü')+1.1); u = ss((t-b('G04')+.5)/1.6); x = 1700-480*u; k = .98
+    v0 = [sz('G04', 'O', 1)-.50+i*.34 for i in range(3)]; hz = max([math.exp(-((t-x)/.07)**2) for x in v0]+[0]); ac = ara(t, sz('G04', 'götürdü')-.2, sz('G04', 'götürdü')+1.1); u = ss((t-b('G04')+.5)/1.6); x = 1700-480*u; k = .98
     O = list(_dk)+T(kapi(720, 860, 400, 660, ac, ac, 1., s=5900, kton=-.1), tasi(2*hz, 0))+kapi_isigi(720, 860, 400, .12+.85*ac, 260, 1.); q = tam('lorenzo', t, 1. if .02 < u < .97 else 0., kollar=[((-96, 176), (-190-34*hz, 116), .9), ((-60, 240), (-96, 330), .2)] if u > .9 else None, bk=yuz_k(t, 'lorenzo', kas=.2)); return O+tasin(q, x, 1060-738*k, k)+(kar(t, 50, 7, .8))
-ekle(b('G04', -.75), s_calar, 1.5, 'dal', pen=kutu(ZX-46, ZY-72, 92, 66), kam=[(b('G04'), 1100, 560, 1.02), (sz('G04', 'O'), 960, 540, 1.25), (s('G04', .5), 860, 560, 1.4)])
+ekle(b('G04', -.75), s_calar, 1.5, 'dal', pen=kutu(ZX-46, ZY-72, 92, 66), kam=[(b('G04'), 1100, 560, 1.02), (sz('G04', 'O', 1), 960, 540, 1.25), (s('G04', .5), 860, 560, 1.4)])
 # --- katil girer; renklenir
 def mesale(x, y, t, s=0, k=1.): f = 1+.10*math.sin(t*13+s*3)+.06*math.sin(t*21+s); return T([Parca(kutu(-9, 0, 18, 150), 'agac', 4400+s, 1.5, dikis=.8), Parca(kutu(-20, -16, 40, 24), 'gri', 4401+s, ton=-.2, dikis=.8), _p([(-22, -14), (-30, -50*f), (-8, -84*f), (2, -124*f), (16, -80*f), (30, -44*f), (20, -14)], 'mercan', 4402+s, .1, (1.3, .5, .3), n=6, dikis=.5), _p([(-11, -16), (-14, -42*f), (2, -80*f), (14, -40*f), (10, -16)], 'altin', 4403+s, .3, (1.3, .5, .3), n=6, dikis=0)], tasi(x, y)@olc(k))
 def kaftanli(t, yuru, u, **k):
