@@ -34,3 +34,4 @@
 ## Kullanıcı izledikten sonra (27 Aralık)
 - **"Güzel olmuş ama biraz da yoruldum izlerken … uzunluğu yordu, kötü olduğundan değil."** 19:21 yordu. Ölçünce: on altı bölümün on üçü dakikada 100–112 kelimeyle akıyor, on dokuz dakikada en uzun sessizlik 3,4 saniye, sahneler baştan sona ortalama sekiz saniyede bir değişiyor. Belki yalnız dakika değil, hiç değişmeyen tempo da yordu (benim yorumum, sınanmadı).
 - **Sonraki uzun filmde:** senaryo kilitlenmeden "bu olay çıksa ne eksilir" sorusu her satıra sorulsun; on dakikayı geçen filmde iki üç yerde sözsüz, tek görüntüyle duran bir nefes yazılsın. Kural değil, denenecek şey.
+- **"Çok yaratıcı ve güzel olmuş, özellikle animasyonlar için kullandığın tekniğe bayıldım."** Tutan şey: taş kakma üslubu ve bir sahnenin taşlarının ötekine dönüşmesi. Motor `film/tas.py`, `film/tezgah.py`, `film/plan.py`; yeniden kullanılacaksa önce bu dosyanın "Ne zaman yaktı" bölümü okunur.
