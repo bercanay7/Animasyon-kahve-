@@ -18,4 +18,6 @@
 - **Siyah gölge iki iş birden göremez.** Bu filmde siyah siluet "verilen adam" demek. Papayı da gölgeyle göstermek hem kukuletalı cellat gibi okunuyor hem dili bozuyordu. Papalar gerçek kişi oldu, boşluk yalnız verilenlere kaldı.
 - **Aynı oda, aynı yüz karıştırıyor.** Üç yüz yılda üç papa, iki banker, birkaç saray var; adını söylemediğimiz kişinin kılığı, rengi, duvarı ayrı olmalı. Motor kurulurken "kim, hangi yüzyıl, hangi renk" çizelgesi çıkarılmalı.
 - **Söz bir liste sayıyorsa resim de saymalı.** "Papa istedi, Macar kralı istedi…" ilk sürümde aynı kapıya gelen dört mektuptu; haritada dört ipin aynı adamı çekiştirmesi hem anlaşılır hem canlı oldu.
+- **Geçişin yalnız ortasına bakmak yetmiyor.** Kusurların çoğu ilk ve son çeyrekteydi: eşya insanın önüne çıkıyor, geniş levha son karede sıçrıyordu. Motor kurulunca her geçişin son karesi ile sonraki sahnenin ilk karesi arasındaki fark ölçülmeli (`sicra.py`: iki küçük kare, tek sayı). Bunu bitmiş 1080p filmden sonra yaptığım için geçişlerin tamamını ikinci kez çizdim.
+- **İnsan ile eşya tek sırada durmalı.** İki ayrı listeyi kendi sırasına göre dizmek, birinin ötekinin önüne geçmesi demek.
 - **Taş üslubunda gülen yüz kolay bozulur.** Faunun ilk hâli internet şakasına benziyordu; filmdeki yüz çiziminin mermeri kullanılınca oturdu. Yeni yüz çizmeden önce eldeki yüz motoru denenmeli.

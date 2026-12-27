@@ -75,3 +75,12 @@ Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (nede
 - [x] 19:10 cami ve kubbe parçalanmıyor, bütün döner
 - [x] Kendi bulduğum: geçişte masanın önündeki kol gövdeden ayrı dönüyordu, mermer yüzler dağılıyordu
 - [x] Kendi bulduğum (üç saniyede bir kareyle baştan sona tarama): 17:01'de örülmüş duvar geceden güne geçerken küçülüp büyüyordu, yerinde duruyor; 13:13'te taç giyen kişi saydamlaşıyordu, levha gibi dönüyor; 7:04'te penceredeki adam filmin başka bir kişisine benziyordu, rengi ayrıldı
+
+## Bitmiş filmin büyük karelerle taranması (27 Aralık) — dört saniyede bir kare, geçişlerin başı, ortası ve sonu ayrıca
+- [x] 4:05 papanın başı geçişte yarım saniye pencerenin arkasına giriyordu: kişiler ile eşya iki ayrı sıraya göre diziliyordu, tek sıraya alındı (133 geçişin 107'si değişti)
+- [x] 7:53 yeni gelen geniş levhalar son kareye kadar altta kalıp bir anda öne sıçrıyordu: kendi sırasında geliyor
+- [x] Siyah boşluğun ince fildişi ışığı geçişte tek başına soluk bir gövde gibi yürüyordu: yerinde sönüyor, yerinde yanıyor
+- [x] 7:56 gemi ile atlı üst üste saydamlaşıyordu: aynı levhanın iki yüzü gibi dönüyor
+- [x] 9:26 Leonardo yazısının arkasındaki sert beyaz leke: yumuşak kâğıt ışığı oldu
+- [x] 9:54 portre başsız gövdeyle başlıyordu: önce bütün taslak boyasız duruyor, renkler üstüne oturuyor
+- [x] 14:49 pencerenin önündeki saydam kişi, 12:33 ve 14:13'te masanın önüne çıkan sandalye: sıra düzelince gitti

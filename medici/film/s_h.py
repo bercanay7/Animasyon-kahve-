@@ -37,7 +37,7 @@ _ft = _fatih_tuval()
 def tuval(u, zem='yesil'):
     """u: taşların kaçta kaçı yerinde"""
     x, y, w, h = _TV; O = [Parca(serit([(x-230, 1180), (x-60, -40)], 24, 3), 'agac', 5720, 1.5, dikis=.9), Parca(serit([(x+230, 1180), (x+60, -40)], 24, 3), 'agac', 5721, 1.5, dikis=.9), Parca(kutu(x-w/2-60, y+h/2+16, w+120, 34), 'agac', 5722, ton=-.1, dikis=1.)]+[Parca(kutu(x-w/2-18, y-h/2-18, w+36, h+36), 'agac', 5723, ton=-.3, dikis=1.), Parca(kutu(x-w/2, y-h/2, w, h), 'fildis', 5724, .1, .9, .02, dikis=.8), Parca(kutu(x-w/2, y-h/2, w, h), zem, 5725, .1, 1., -.4, dikis=0, a=min(1, u*3))]
-    n = len(_ft)
+    n = len(_ft); O += [p.kop(tas='fildis', ton=p.ton*.35-.30, ad=None, parla=.5) for i, p in enumerate(_ft) if u*1.25-i/n < .125]          # önce bütün taslak boyasız durur; renkli taşlar üstüne oturur
     for i, p in enumerate(_ft): v = min(1, max(0, (u*1.25-i/n)*8)); O += [p] if v >= 1 else [p.t(tasi(420*(1-otur(v)), 120*(1-otur(v)))).kop(a=p.a*min(1, v*2), kalk=1-v, kes=None)] if v > 0 else []
     return O
 _ist_oda = pencereler_ = None
