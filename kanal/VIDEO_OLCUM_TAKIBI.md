@@ -165,11 +165,21 @@ Kaynak: Studio Since published; 24 Aralık 18:00 TSİ yayını (takvim ve public
 
 - Orfeus'un Hikâyesinde Bir Hile Var (HJjNwHm13RA), Mitoloji/masal: 26 Aralık 12:00 TSİ planlı ve public doğrulanmış yayın; 14:25 civarı kullanıcı isteğiyle gizli, kaldırma anında 200 views (yaklaşık 2s25dk). 18:21 Studio Private doğrulaması; silinmedi. İlk 48s/7g public penceresi tamamlanmadı, normal kategori medyanlarına katılmaz. Public döneme açıkça ayrıştırılmış engaged views, feed gösterimi, stayed to watch, AVD/APV ve trafik kırılımı bilinmiyor; gizli dönemin verileri kullanılmadı. 200 views tek başına nedeni göstermez. Aynı kanalın Kırmızı Başlıklı Kız Short'u ilk 24s 1597 views aldı, ~48s20dk views payının %92,7'si Shorts Feed; kanal genelinde sıfır feed trafiği iddiasını desteklemez, Orfeus için ayrı tanı değildir.
 
+## 27 Aralık 2026 — Shorts 48s birikimli anlık ölçümü (12:39–12:41 TSİ)
+
+| Short (ID) | Yaş | Görüntüleme | Engaged views | Shorts akışında gösterilme | Stayed to watch % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---:|---|---:|---|---|
+| Medusa'nın Saçı Neden Yılan? (IgiKvsXKZL8) | ~48s40dk | 1432 | 574 | — | 44,0 | 0:25 | 76 | Mitoloji/masal | — |
+
+Kaynak: Studio Since published (25 Aralık 12:00 TSİ planlanan yayın, Public tarihi doğrulandı). Advanced Content toplam 1432 views, 4,6 saat, +1 abone, 485 küçük resim gösterimi / %3,7 TO (Shorts akış gösterimi değil); Engagement 574 engaged, %44,0 stayed / %56,0 swiped, 0:25 / %76 APV (34 sn), 14 beğeni. Overview Since published views payı yaklaşık %93 Shorts Feed, %5 arama. Feed gösterimi sayısı sunulmadı; —. İlk 24 saat ayrı raporda 1392 views / 391 küçük resim gösterimi / %3,8 TO / 4,5 saat; sonraki ~24s40dk +40 views, ilk gün yaklaşık %97,2. Kayan son 48 saat 1115 ayrı pencere, ilk 48 saat yerine kullanılmadı. Ölçüm rutin yayın paketi hazırlığı nedeniyle ~40 dakika gecikmeli; işleme farkları olabilir. 7g 1 Ocak 12:15'te kontrol.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
 - 7g henüz dolmamış uzunlar (26 Aralık 20:20 TSİ kontrolü): Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs, 25 Aralık 20:00 public). Kırmızı Başlıklı Kız için 48s işlendi; Öldüren Şaka için 48s bekliyor.
-- Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g işlendi; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s ve 7g bekliyor. Orfeus (HJjNwHm13RA) erken gizlendi; eşit pencere takibi iptal; kesintiye uğramış public yayın notu yukarıda. Pandora (XGqH5t3pFMI) henüz planlı 27 Aralık. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
+- Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g işlendi; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s anlık kayıt işlendi, 7g bekliyor. Orfeus (HJjNwHm13RA) erken gizlendi; eşit pencere takibi iptal; kesintiye uğramış public yayın notu yukarıda. Pandora Short (XGqH5t3pFMI) 27 Aralık planı kullanıcı isteğiyle kaldırıldı; hiç public olmadı, ölçüm yok. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
 - Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; olağan 48s/7g dışında bir kez 24s ve 72s birikimli ölçüm de alınacak; 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
+
+- Plan değişikliği (27 Aralık): Yeni Medici (29 Aralık 20:00 TSİ; Tarih) Arakne yerine; Arakne 8 Ocak 2027 18:00 TSİ, Lale’den 48 saat sonra. Yeni Medici, geçmiş Medici (8ypi9eVU9qs) kaydından ayrı video. Yalnız gerçekten public olduklarında yeni ölçüm aç; planlanan Medici 31 Aralık 20:15 / 5 Ocak 20:15, Arakne 10 Ocak 18:15 / 15 Ocak 18:15.
 
 ## 24 Aralık erişim teşhisi (ayrı, ilk 24 saat referansı)
 
