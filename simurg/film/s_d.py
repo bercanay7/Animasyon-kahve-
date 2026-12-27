@@ -192,7 +192,7 @@ def el(c, x, y, lokma):                                                         
     c.drawPath(yol([(200, -40), (330, -78), (500, -58), (500, 88), (350, 122), (240, 90)], True), dolgu(TEN)); r = skia.Path(); r.addPoly([skia.Point(*q) for q in ((470, -130), (1500, -330), (1500, 420), (480, 170))], True); c.drawPath(r, dolgu(TUR)); c.save(); c.clipPath(r, True); [bas(c, sprite('kolc', 220, 220, lambda c: gul(c, 0, 0, 92, AK)), 640+i*230, -60+(i % 2)*170, 1.) for i in range(4)]; c.restore(); c.drawPath(r, kalem(TAH, 7)); m = skia.Path(); m.addPoly([skia.Point(*q) for q in ((440, -132), (520, -146), (530, 184), (450, 172))], True); c.drawPath(m, dolgu(ALT)); c.drawPath(m, kalem(TAH, 6)); c.restore()
 # ------------------------------------------------------------------ deniz
 BAL = (V[0]-760, V[1]+330)
-def kam5(): a, b = Z['D05']; q = T5(); return [(q+.05, q+2.0, V[0]+120, V[1]-190, .60), (kel('D05', 'Ama')-.8, kel('D05', 'Ama')+.8, V[0]-420, V[1]+110, 1.02), (kel('D05', '"deniz')-.4, b+1.4, V[0]+260, V[1]-260, .50)]
+def kam5(): a, b = Z['D05']; q = T5(); return [(q+.05, q+2.0, V[0]+120, V[1]-190, .60), (kel('D05', 'Ama')-.8, kel('D05', 'Ama')+.8, V[0]-420, V[1]+110, 1.02), (kel('D05', 'Ama')+1.0, kel('D05', 'Ama')+2.1, V[0]-330, V[1]-150, .80), (kel('D05', '"deniz')-.4, b+1.4, V[0]+260, V[1]-260, .50)]
 def kare_d5(t, ad=False):
     cx, cy, z = kam(t, (*V, 1.7), kam5()); k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t; q = T5(); u = sm(t, q-.1, q+1.4); b = Z['D05'][1]; c.translate(0, OY); c.save(); c.translate(*O)
     c.drawRect(skia.Rect.MakeLTRB(-4200, -2600, 3000, 2600), dolgu(KOB))
