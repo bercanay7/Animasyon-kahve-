@@ -69,9 +69,9 @@ def kusatma(k, t):
             th = (i+.0)/n*6.2832; r = R_+34; x, y = r*math.cos(th), r*math.sin(th)*.80; b = v*(1.4+.5*math.sin(i*2.2)); gemi(c, x, y+18, 1.35, ('zirnik', 'isik')[i % 2], 'toprak', 'nar', t, i, v == 0, x > 0, a=70*b*(1 if i % 2 else -1))
     dm = t-w                                                                                                                           # tek koyu damla
     c.save(); s = .60*(1+.10*math.sin(min(1, max(0, dm)/.7)*math.pi)); c.scale(s, s); sade(c, t); c.restore()
-    if -.6 < dm < 0: q = 1+dm/.6; r = 60-34*q; koy(c, daire(130*(1-q)**2, -260*(1-q)**2, r), duz('gulbahar'), [('nar', r*.4), ('gul', r*.12)], ('is_', 1.5))
+    if -.6 < dm < 0: q = 1+dm/.6; r = 60-34*q; koy(c, daire(130*(1-q)**2, -260*(1-q)**2, r), duz('krem'), [('beyaz', r*.4), ('fistik', r*.12)], ('is_', 1.5))
     if 0 <= dm < 2.2:
-        for i in range(3): q = adim(dm, i*.16, 1.4+i*.2); r_ = 1-(1-q)**2.2; 0 < q < 1 and [c.drawPath(serit([((1500*r_+22*math.sin(4*th+i*2+t*2))*math.cos(th), (1200*r_+18*math.sin(5*th+i))*math.sin(th)) for th in np.linspace(math.radians(a0), math.radians(a0+62), 14)], (.6, (30-8*i)*(1-q)+2, .6), 30), duz(('gulbahar', 'krem', 'kiremit')[i], 1-q)) for a0 in range(int(30*i), 360+int(30*i), 90)]
+        for i in range(3): q = adim(dm, i*.16, 1.4+i*.2); r_ = 1-(1-q)**2.2; 0 < q < 1 and [c.drawPath(serit([((1500*r_+22*math.sin(4*th+i*2+t*2))*math.cos(th), (1200*r_+18*math.sin(5*th+i))*math.sin(th)) for th in np.linspace(math.radians(a0), math.radians(a0+62), 14)], (.6, (30-8*i)*(1-q)+2, .6), 30), duz(('krem', 'fistik', 'acik')[i], 1-q)) for a0 in range(int(30*i), 360+int(30*i), 90)]
     c.restore()
 def tepecik(c, u, t, k=1.):
     """havuzun suyunda beliren tepe"""
