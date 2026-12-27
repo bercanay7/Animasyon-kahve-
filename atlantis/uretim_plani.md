@@ -19,4 +19,9 @@
 - A01–A05 ve B02–B05, 1:35, 1080p 30 kare/sn, gömülü altyazı, seslendirme yok. Müzik ve su sesleri `ses/calgi.py` + `ses/pilot_ses.py` ile hesaplanıyor; anlatım gelince aynı çalgılar kullanılır.
 - Tam boy çizim dört işlemde saniyede 11–17 kare: 8 dakikalık film yaklaşık 20 dakika. `cek.py` yarıda kalırsa biten dilimleri korur; kod değişince ilgili dilimler başka klasöre taşınır, yoksa eski kare kalır.
 - Dersler: kol sahneye uzayarak değil kayarak girsin (kısa mesafede dirsek tek karede savruluyor); kat alfa ile çarpılmış okunmalı (yoksa gölge ışık gibi parlıyor); desenli zeminde altyazıya bulanık koyu gölge gerekiyor.
-- Kredi harcanmadı. Seslendirme tahmini iki çekim yaklaşık 5.250, tavan 6.200; onay kullanıcıya soruldu.
+- Pilotta kredi harcanmadı.
+
+## Seslendirme (27 Aralık, gece)
+- Kullanıcı onayladı: en çok 6.200 kredi. Harcanan **5.408** (dokuz blok, iki çekim, `eleven_v4`). Anlatıcı Emrullah, yaşlı rahip "Dede Hasan" (yaşlı, sıcak, bilge; üç replik).
+- On sekiz çekimin hepsi yazıya dökülüp metinle karşılaştırıldı: eksik ya da yanlış söz yok. Seçilenler `ses/secim.json`, saat `ses/zaman.json` (yalnız sayılar). Ham ses depoya girmedi.
+- Film 8:34. En uzun sözsüz yer batış sahnesi (8 sn), sonda 11 sn sessizlik.
