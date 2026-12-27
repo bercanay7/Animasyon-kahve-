@@ -8,7 +8,8 @@
 - **Risk notu:** film "hastayı iyileştirmeyin" diye okunmasın: "Onu seviyorlardı" (I01) kalır; açıklamaya bunun bir roman yorumu olduğu yazılır.
 - **Pilot (27 Aralık, 56 saniye):** kitap açılır, oda kalkar, tarlalar kitaba döner, gölge şövalye olur, karton miğfer, kâğıt yol. Anlatım altyazıda, ses yalnız gitar ve kâğıt. İlk sürümü filmi bilmeyen bir göz izledi; en zayıf yer miğferin giyilmesiydi (elsiz uçuyordu, kılıç yok oluyordu). Şimdi miğfer kılıcın ucundan havalanıp başa düşüyor, mızrak kareye alttan giriyor, tarlalar gidince pencerede kesik çizgili boş yerleri kalıyor.
 - **Pilotun dersi:** bir nesne sahneden çıkacaksa nedeni görünmeli. "Birden yok oldu" diyen her not haklı çıktı (kitap, kılıç, tarla).
-- **Bilinen zayıflıklar:** bıyık ve ağız sırıtma gibi okunuyor, hüzünlü sahneler için aşağı bakan bir ağız gerek; koyu yüzeylerde gölge kumlu; uzak tepeler sade.
+- **Yüz:** `k.huz` (0–1) bıyığı indirir, kaşın içini kaldırır; hüzünlü sahnelerde kullanılır (sınama `o_yuz`).
+- **Bilinen zayıflıklar:** koyu yüzeylerde gölge kumlu; uzak tepeler sade.
 - **Süre ölçüsü:** 1080p'de kare yaklaşık 0,3 saniye (dört tarayıcı). Bütün film bir buçuk saat; bu yüzden çekim parça parça yapılır (`cek.js` kaldığı yerden sürer).
 - **Kredi tahmini:** Medici'de 13.945 karakter 14.146, Şehrazat'ta 4.235 karakter 4.362 kredi tuttu (ikişer çekim). Bu film 6.053 karakter, yani yaklaşık 6.200.
 - **Sanço'nun sesi (aday, kredi onayından sonra):** ElevenLabs listesinden "Orhan - Expressive Istanbul Actor" (duygusu geniş, tiyatro eğitimli). Beş replik, 352 karakter. Emrullah'tan ayrılsın diye; kullanıcı istemezse hepsi Emrullah.

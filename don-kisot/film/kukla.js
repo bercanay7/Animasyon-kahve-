@@ -37,10 +37,10 @@ KURUCU.kukla = () => {
   K('mizrakUc', Y().m(1.50, -.030).l(1.56, -.045).l(1.80, 0).l(1.56, .045).l(1.50, .030), { renk: '#c9c3b4', kalin: .02, yaldiz: .35 });
   K('kalkan', Y().daire(0, 0, .30), { renk: '#8d4a2c', kalin: .05, boya(c) { kat(c, Y().daire(0, 0, .30).daire(0, 0, .25), '#5f2f1c', { g: .016 }); kat(c, Y().daire(0, 0, .075), '#d8a441', { g: .02 }); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = '#e0b04c'; c.beginPath(); c.arc(Math.cos(a) * .275, Math.sin(a) * .275, .011, 0, 7); c.fill(); } } });
 };
-// kafa: g göz açıklığı 0–1, bak: [x,y], kas: kaş açısı, sip: siperlik açısı (0 kapalı → 1 açık), mig: miğfer var mı
-function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0, cene = 0, gs = {} } = {}) { const c = (a, m, s = {}) => Motor.ciz(KP[a], M.carp(T, m), { harf, harfYer: [0, 0, .42, 1.8], ...s, ...gs });
+// kafa: huz hüzün 0–1 (bıyık iner, kaşın içi kalkar), g göz açıklığı 0–1, bak: [x,y], kas: kaş açısı, sip: siperlik açısı (0 kapalı → 1 açık), mig: miğfer var mı
+function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0, cene = 0, huz = 0, gs = {} } = {}) { const c = (a, m, s = {}) => Motor.ciz(KP[a], M.carp(T, m), { harf, harfYer: [0, 0, .42, 1.8], ...s, ...gs });
   c('dkKafa', M.bir()); c('dkGoz', M.yer(.086 + bak[0] * .012, .222 + bak[1] * .010, .022), { harf: 0 }); c('dkKapak', M.zincir(M.yer(.085, .222 + g * .010, .026), M.olcek(1, .12 + (1 - g) * .50, 1), M.yer(0, 0, 0)), { harf: harf * .5 }); if (g < .35) c('dkKapak', M.zincir(M.yer(.085, .224, .025), M.olcek(1, -.42, 1)), { harf: 0 });
-  c('dkSakal', M.zincir(M.yer(.075, .02, .030), M.dz(-cene * .12), M.yer(-.0, 0, 0))); c('dkBiyik', M.zincir(M.yer(.155, .122, .045), M.dz(cene * .1))); c('dkKas', M.zincir(M.yer(.092, .262, .036), M.dz(kas)));
+  c('dkSakal', M.zincir(M.yer(.075, .02, .030), M.dz(-cene * .12), M.yer(-.0, 0, 0))); c('dkBiyik', M.zincir(M.yer(.155, .122, .045), M.dz(cene * .1 + huz * .74), M.olcek(1 + huz * .12, 1 + huz * .10, 1))); c('dkKas', M.zincir(M.yer(.092, .262 + huz * .006, .036), M.dz(kas + huz * .42)));
   if (mig) { c('miger', M.zincir(M.yer(-.01, .028, .046), M.dz(.05))); c('siper', M.zincir(M.yer(-.07, .315, .085), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0))); } }
 // atlı. y: { t, hiz(koşu 0–1), faz, mizrak açısı, kol, govde, kafa... }
 function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA = .5, onA = 1.1, harf = 0, kalkan = 0, mizrak = 1, mizY = 0, k = {}, atKaf = 0, boy = 0, atHarf = 0 } = {}) {
