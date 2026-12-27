@@ -84,3 +84,7 @@ Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (nede
 - [x] 9:26 Leonardo yazısının arkasındaki sert beyaz leke: yumuşak kâğıt ışığı oldu
 - [x] 9:54 portre başsız gövdeyle başlıyordu: önce bütün taslak boyasız duruyor, renkler üstüne oturuyor
 - [x] 14:49 pencerenin önündeki saydam kişi, 12:33 ve 14:13'te masanın önüne çıkan sandalye: sıra düzelince gitti
+- [x] 16:32 diz çöken kişinin yüzü geçişte eriyordu: tek parça dönüyor
+- [x] 16:46 yıldızlı bedenin çizgisi boş bir örtü gibi kalıyordu: beden bütün hâlde dönüp mermer başa çevriliyor
+- [x] 5:06 kişinin gölgesi ayrı dönüp altın bir hayalet oluyordu: gölge kişiyle birlikte dönüyor
+- [x] 19:10 boşluğun altın çizgisi parçalanıp iki yüz gibi okunuyordu: yerinde sönüyor

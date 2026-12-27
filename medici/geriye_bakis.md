@@ -21,3 +21,8 @@
 - **Geçişin yalnız ortasına bakmak yetmiyor.** Kusurların çoğu ilk ve son çeyrekteydi: eşya insanın önüne çıkıyor, geniş levha son karede sıçrıyordu. Motor kurulunca her geçişin son karesi ile sonraki sahnenin ilk karesi arasındaki fark ölçülmeli (`sicra.py`: iki küçük kare, tek sayı). Bunu bitmiş 1080p filmden sonra yaptığım için geçişlerin tamamını ikinci kez çizdim.
 - **İnsan ile eşya tek sırada durmalı.** İki ayrı listeyi kendi sırasına göre dizmek, birinin ötekinin önüne geçmesi demek.
 - **Taş üslubunda gülen yüz kolay bozulur.** Faunun ilk hâli internet şakasına benziyordu; filmdeki yüz çiziminin mermeri kullanılınca oturdu. Yeni yüz çizmeden önce eldeki yüz motoru denenmeli.
+
+## Tam boy çizim ve teslim (27 Aralık)
+- **Düzeltilen geçişi bütün filme yeniden çizdirmek gerekmiyor.** `gecyama.py` yalnız değişen aralıkları çiziyor (133 geçiş 23 dakika; bütün film bir buçuk saat), `dik.py` onları on saniyelik parçaların içine yerleştiriyor.
+- **Kareyi renge çevirip geri yazmak her seferinde iki basamak koyulaştırıyor.** `dik.py` kareleri olduğu gibi (yuv420p) taşıyor; ölçülen kayma sıfıra yakın. Yeni birleştirme aracında ilk iş yamasız karenin farkına bakmak.
+- **Kişi etiketi her figürde olmalı.** Yüzü geçişte eriyen, çizgisi hayalet gibi kalan dört yerin dördü de etiketsiz figürdü (diz çöken, yıldızlı beden, gölge, boşluğun çizgisi). Yeni figür işlevi `tek(...)` ile bitmeli.
