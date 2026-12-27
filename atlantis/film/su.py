@@ -31,49 +31,52 @@ def _desen(N, ops, sx, sy):
             for k in range(m-1, -1, -1):
                 o = ops[k]; q = o[0]
                 if q == 0:
-                    dx = x-o[1]; dy = y-o[2]; d = dx*dx+dy*dy; r = o[3]*o[3]
+                    dx = x-o[1]; dy = y-o[2]; dx -= math.floor(dx+.5); dy -= math.floor(dy+.5); d = dx*dx+dy*dy; r = o[3]*o[3]
                     if d < r: c = int(o[4]); break
-                    s = math.sqrt(1-r/d); x = o[1]+dx*s; y = o[2]+dy*s
+                    q2 = min(.2, 110*r)
+                    if d > q2: continue
+                    g = (d/q2-.3)/.7; g = 1. if g < 0 else 1-g*g*(3-2*g); s = (math.sqrt(1-r/d)-1)*g; x += dx*s; y += dy*s
                 elif q == 1:
                     ca = math.cos(o[1]); sa = math.sin(o[1]); u = -x*sa+y*ca-o[3]; d = abs((u/o[2]) % 1.0-.5)*o[2]; f = o[4]*math.exp(-(o[2]*.5-d)/o[5]); x -= ca*f; y -= sa*f
                 elif q == 2:
-                    dx = x-o[1]; dy = y-o[2]; d = math.sqrt(dx*dx+dy*dy); a = -o[3]*math.exp(-d/o[4]); ca = math.cos(a); sa = math.sin(a); x = o[1]+dx*ca-dy*sa; y = o[2]+dx*sa+dy*ca
+                    dx = x-o[1]; dy = y-o[2]; dx -= math.floor(dx+.5); dy -= math.floor(dy+.5); d = math.sqrt(dx*dx+dy*dy); a = -o[3]*math.exp(-d/o[4]); ca = math.cos(a); sa = math.sin(a); x += dx*ca-dy*sa-dx; y += dx*sa+dy*ca-dy
                 elif q == 3:
                     ca = math.cos(o[1]); sa = math.sin(o[1]); u = x*ca+y*sa; f = o[3]*math.sin(u/o[2]*6.2832+o[4]); x -= -sa*f; y -= ca*f
             out[j, i] = c
     return out
-def damlalar(r, n, rmin, rmax, renk=(1, 2, 3, 4), alan=1.25, us=1.6): o = []; [o.append((0, (r.random()-.5)*alan+.5, (r.random()-.5)*alan+.5, rmin+(rmax-rmin)*r.random()**us, renk[i % len(renk)], 0)) for i in range(n)]; return o
+def damlalar(r, n, rmin, rmax, renk=(1, 2, 3, 4), alan=1.25, us=1.6): o = []; [o.append((0, r.random(), r.random(), rmin+(rmax-rmin)*r.random()**us, renk[i % len(renk)], 0)) for i in range(n)]; return o
 def tara(aci, ara_, kay, guc, keskin): return (1, math.radians(aci), ara_, kay, guc, keskin)
-def girdaplar(k, A, r_, kaydir=.5): return [(2, (i+.5+(kaydir if j % 2 else 0))/k, (j+.5)/k, A*(1 if (i+j) % 2 else -1), r_, 0) for j in range(k) for i in range(-1, k+1)]
+def girdaplar(k, A, r_, kaydir=.5): return [(2, (i+.5+(kaydir if j % 2 else 0))/k, (j+.5)/k, A*(1 if (i+j) % 2 else -1), r_, 0) for j in range(k) for i in range(k)]
 def _ops(ad):
     r = np.random.default_rng(zlib.crc32(ad.encode())); B = damlalar(r, 420, .012, .062)
-    gg = [tara(0, .12, 0, .16, .018), tara(180, .12, .06, .16, .018)]
+    gg = [tara(0, 1/8, 0, .16, .018), tara(180, 1/8, 1/16, .16, .018)]
     return dict(battal=B, iri=damlalar(r, 150, .02, .11), ince=damlalar(r, 1500, .006, .026),
         kumlu=damlalar(r, 260, .03, .09, (1, 1, 2))+damlalar(r, 2600, .002, .0065, (3, 4, 3)),
-        gelgit=B+gg, dalga=damlalar(r, 700, .008, .04)+[tara(0, .07, 0, .22, .012), tara(180, .07, .035, .22, .012), (3, 0, .25, .011, 0, 0)],
-        tarakli=B+gg+[tara(90, .032, 0, .05, .006)], kumas=damlalar(r, 700, .008, .034)+[tara(90, .05, 0, .5, .012), tara(90, .021, .01, .25, .005)],
-        sal=B+gg+[tara(90, .04, 0, .06, .008)]+girdaplar(5, 1.9, .05), bulbul=B+gg+girdaplar(6, 6.5, .034), hafif=damlalar(r, 90, .04, .2),
-        sacak=damlalar(r, 900, .006, .03)+[tara(90, .03, 0, .7, .007), (3, math.pi/2, .3, .02, 0, 0)], tas=damlalar(r, 900, .012, .034, (1, 2, 3, 1, 4))).get(ad)
+        gelgit=B+gg, dalga=damlalar(r, 700, .008, .04)+[tara(0, 1/14, 0, .22, .012), tara(180, 1/14, 1/28, .22, .012), (3, 0, .25, .011, 0, 0)],
+        tarakli=B+gg+[tara(90, 1/32, 0, .05, .006)], kumas=damlalar(r, 700, .008, .034)+[tara(90, 1/20, 0, .5, .012), tara(90, 1/48, .01, .25, .005)],
+        sal=B+gg+[tara(90, 1/24, 0, .06, .008)]+girdaplar(4, 1.9, .055), bulbul=B+gg+girdaplar(6, 6.5, .034), hafif=damlalar(r, 90, .04, .2),
+        sacak=damlalar(r, 900, .006, .03)+[tara(90, 1/32, 0, .7, .007), (3, math.pi/2, 1/3, .02, 0, 0)], tas=damlalar(r, 900, .012, .034, (1, 2, 3, 1, 4))).get(ad)
 @functools.lru_cache(None)
-def pay(ad, N=1024):
-    p = f'{DOKU}/{ad}_{N}.npz'
+def pay(ad, N=2048):
+    p = f'{DOKU}/{ad}_{N}t.npz'
     if os.path.exists(p): return np.load(p)['a']
     d = _desen(N*2, np.array([tuple(list(o)+[0]*(6-len(o))) for o in _ops(ad)], np.float64), 1., 1.); a = np.stack([cv2.resize((d == k).astype(f32), (N, N), interpolation=cv2.INTER_AREA) for k in range(5)], -1); np.savez_compressed(p, a=a.astype(np.float16)); return a
+def _dikissiz(r, N, s): g = np.tile(r.standard_normal((N, N)).astype(f32), (1, 1)); g = cv2.copyMakeBorder(g, 4*s, 4*s, 4*s, 4*s, cv2.BORDER_WRAP); return cv2.GaussianBlur(g, (0, 0), s)[4*s:-4*s, 4*s:-4*s]
 @functools.lru_cache(None)
-def zerre(N=1024):
-    r = np.random.default_rng(5); a = cv2.GaussianBlur(r.standard_normal((N, N)).astype(f32), (0, 0), .8); b = cv2.GaussianBlur(r.standard_normal((N, N)).astype(f32), (0, 0), 14); a /= a.std(); b /= b.std(); return a*.022+b*.028
+def zerre(N=2048):
+    r = np.random.default_rng(5); a = cv2.GaussianBlur(r.standard_normal((N, N)).astype(f32), (0, 0), 1.5); b = _dikissiz(r, N, 28); a /= a.std(); b /= b.std(); return a*.022+b*.028
 @functools.lru_cache(None)
 def _desen_im(ad, renkler, goz):
     a = np.asarray(pay(ad), f32); k = np.array([rgb(c) for c in renkler], f32); im = (a[..., :len(k), None]*k[None, None]).sum(2); im *= (1+zerre())[..., None]
     if goz:                                                                    # öd gözleri: suyun boyayı açtığı iğne başı delikler
         r = np.random.default_rng(zlib.crc32(ad.encode())+7); m = np.zeros(im.shape[:2], f32)
-        for _ in range(goz): cv2.circle(m, (int(r.integers(0, m.shape[1]*8)), int(r.integers(0, m.shape[0]*8))), int(8*(.7+2.6*r.random()**3)), 1., -1, cv2.LINE_AA, 3)
+        for _ in range(goz): cv2.circle(m, (int(r.integers(0, m.shape[1]*8)), int(r.integers(0, m.shape[0]*8))), int(16*(.7+2.6*r.random()**3)), 1., -1, cv2.LINE_AA, 3)
         im = im*(1-m[..., None]*.8)+np.array(rgb('krem'), f32)*m[..., None]*.8
     o = np.dstack([np.clip(im, 0, 255), np.full(im.shape[:2], 255, f32)]).astype(np.uint8); return skia.Image.fromarray(np.ascontiguousarray(o), colorType=skia.kRGBA_8888_ColorType).makeRasterImage()
 def boya(ad, renkler, k=1., aci=0., x=0., y=0., goz=110):
     """desen boyası: k=1 iken 1024 piksellik desen 1024 birim"""
-    renkler = tuple((list(renkler)+[renkler[-1]]*5)[:5]); m = skia.Matrix(); m.setRotate(aci); m.preScale(k, k); m.postTranslate(x, y)
-    return skia.Paint(AntiAlias=True, Shader=_desen_im(ad, renkler, goz).makeShader(skia.TileMode.kMirror, skia.TileMode.kMirror, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), m))
+    renkler = tuple((list(renkler)+[renkler[-1]]*5)[:5]); m = skia.Matrix(); m.setRotate(aci); m.preScale(k/2, k/2); m.postTranslate(x, y)
+    return skia.Paint(AntiAlias=True, Shader=_desen_im(ad, renkler, goz).makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear), m))
 def duz(c, a=1.): return skia.Paint(AntiAlias=True, Color=ren(c, a))
 
 # ---- yol yardımcıları
@@ -169,24 +172,47 @@ def _dalgacik(w, h, S, t):
     for a, b, o, f, g in _D: s = np.cos(x*a*1.25+y*b*1.25+t*o*1.35+f)*g; k = math.hypot(a, b); gx += s*a/k; gy += s*b/k
     M = np.array([[1/(n*S), 0, .5/(n*S)-.0], [0, 1/(n*S), .5/(n*S)]], f32); q = lambda v: cv2.warpAffine(v, M, (w, h), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP, borderMode=cv2.BORDER_REPLICATE); return q(gx), q(gy)
 @njit(parallel=True, fastmath=True, cache=True)
-def _goz(U, B, G1, G2, su, golge, par, isik):
-    """U: boya (premul RGBA u8), B: boyanın bulanık alfası (dipteki gölge), G: su eğimi"""
+def _taban(U, B, su, golge):
+    """U: boya (premul RGBA u8), B: boyanın bulanık alfası (dipteki gölge)"""
     h, w = U.shape[:2]; O = np.empty((h, w, 3), np.uint8)
     for j in prange(h):
         for i in range(w):
-            a = U[j, i, 3]/255.; g = B[j, i]/255.; gx = G1[j, i]; gy = G2[j, i]; k = 1-golge*g*(1-a)
-            e = gx*.8-gy*.6; p = max(0., 1-abs(e-1.05)/.34); p = p*p*(3-2*p)*par; q = 1+.035*(gx+gy)
-            for c in range(3): v = su[j, i, c]*k*(1-a)+U[j, i, c]; v = v*q; v = v+(isik[c]-v)*p; O[j, i, c] = 0 if v < 0 else 255 if v > 255 else int(v)
+            a = U[j, i, 3]/255.; k = 1-golge*B[j, i]/255.*(1-a)
+            for c in range(3): O[j, i, c] = int(min(255., max(0., su[j, i, c]*k*(1-a)+U[j, i, c]+.5)))
     return O
+@njit(parallel=True, fastmath=True, cache=True)
+def _parla(R, G1, G2, par, isik):
+    h, w = R.shape[:2]; O = np.empty((h, w, 3), np.uint8)
+    for j in prange(h):
+        for i in range(w):
+            gx = G1[j, i]; gy = G2[j, i]; e = gx*.8-gy*.6; p = max(0., 1-abs(e-1.05)/.34); p = p*p*(3-2*p)*par; q = 1+.035*(gx+gy)
+            for c in range(3): v = R[j, i, c]*q; v = v+(isik[c]-v)*p; O[j, i, c] = 0 if v < 0 else 255 if v > 255 else int(v+.5)
+    return O
+@njit(parallel=True, fastmath=True, cache=True)
+def _halkalar(X, Y, L):
+    """düşen damlanın halka dalgaları: L satırı (x, y, yaş, güç)"""
+    h, w = X.shape; A = np.zeros_like(X); B = np.zeros_like(X)
+    for j in prange(h):
+        for i in range(w):
+            for k in range(L.shape[0]):
+                dx = X[j, i]-L[k, 0]; dy = Y[j, i]-L[k, 1]; d = math.sqrt(dx*dx+dy*dy)+1e-3; y = L[k, 2]; f = d-y*330.; g = L[k, 3]*math.exp(-(f/95.)**2)*math.exp(-y*.85)*math.sin(f*.085)/(1+d*.0016); A[j, i] += dx/d*g; B[j, i] += dy/d*g
+    return A, B
 @functools.lru_cache(8)
 def su_rengi(w, h, a='su', b='kum', guc=.35):
     """kitreli suyun kendisi: süt gibi, kenarlara doğru koyulur"""
     y, x = np.mgrid[0:h, 0:w].astype(f32); r = np.random.default_rng(3); n = cv2.resize(cv2.GaussianBlur(r.standard_normal((36, 64)).astype(f32), (0, 0), 2.2), (w, h), interpolation=cv2.INTER_CUBIC); d = np.hypot((x/w-.5)*1.05, (y/h-.5)*.95); m = np.clip((d-.25)/.55, 0, 1)[..., None]*guc+np.clip(n, -1, 1)[..., None]*.10
     return (np.array(rgb(a), f32)*(1-m)+np.array(rgb(b), f32)*m).astype(f32)
-def goz(U, t, S=1., su=('su', 'kum', .35), golge=.42, par=.13, isik=(255, 252, 240)):
-    """boya katı → son kare (RGB)"""
-    h, w = U.shape[:2]; k = 4; A = cv2.resize(U[..., 3], (w//k, h//k), interpolation=cv2.INTER_AREA); A = cv2.GaussianBlur(A, (0, 0), 9*S/k*2); A = cv2.warpAffine(A, np.array([[1, 0, 14*S/k], [0, 1, 20*S/k]], f32), (w//k, h//k)); A = cv2.resize(A, (w, h), interpolation=cv2.INTER_LINEAR); g = _dalgacik(w, h, S, t)
-    return _goz(U, A, g[0], g[1], su_rengi(w, h, *su), golge, par, np.array(isik, f32))
+def taban(U, S=1., su=('su', 'kum', .35), golge=.42):
+    """boya katı + su → opak resim (parıltısız)"""
+    h, w = U.shape[:2]; k = 4; A = cv2.resize(U[..., 3], (w//k, h//k), interpolation=cv2.INTER_AREA)
+    if A.min() == 255: return U[..., :3].copy()
+    A = cv2.GaussianBlur(A, (0, 0), 9*S/k*2); A = cv2.warpAffine(A, np.array([[1, 0, 14*S/k], [0, 1, 20*S/k]], f32), (w//k, h//k)); return _taban(U, cv2.resize(A, (w, h), interpolation=cv2.INTER_LINEAR), su_rengi(w, h, *su), golge)
+def parla(I, t, S=1., par=.13, isik=(255, 252, 240), halkalar=()):
+    """suyun kendi kıpırtısı ve ışığı; en son uygulanır. halkalar: [(x, y, düşme anı, güç)]"""
+    h, w = I.shape[:2]; g1, g2 = _dalgacik(w, h, S, t); m = Harita(S, w/S, h/S).dalga(t); L = [(x, y, t-t0, k) for x, y, t0, k in halkalar if 0 <= t-t0 < 6]
+    if L: a, b = _halkalar(m.x, m.y, np.array(L, f32)); m.x = m.x+a*5; m.y = m.y+b*5; g1 = g1+a*1.3; g2 = g2+b*1.3
+    return _parla(m.bas(I), g1, g2, par, np.array(isik, f32))
+def goz(U, t, S=1., **k): return parla(taban(U, S, **{q: k[q] for q in ('su', 'golge') if q in k}), t, S, **{q: k[q] for q in ('par', 'isik', 'halkalar') if q in k})
 def ustune(A, B, m=None):
     """B, A'nın üstüne (premul). m: 0..1 maske"""
     return _ust(A, B, np.ones(A.shape[:2], f32) if m is None else m.astype(f32))

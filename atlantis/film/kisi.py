@@ -22,6 +22,7 @@ def cizgiler(c, P, Q, n, renk, g=(.3, 1.4, .3), a=1.):
 def bas(c, kim, goz_=1., agiz=0., kas=0., bak=0.):
     k = KIM[kim]; T = k['ten']; ac, ko = kar(T, 'krem', .45), kar(T, 'asi', .45); gg = k.get('genc', 0); z = k.get('zayif', 0); y = k['yas']; j = 6*agiz; B = 1-.45*gg
     td = boya('hafif', (T, kar(T, 'krem', .16), kar(T, 'gul', .28), kar(T, 'bal', .22), kar(T, 'krem', .1)), .34, 20, 30, 10, goz=20)
+    if gg >= .9: return _cocuk(c, k, goz_, agiz, kas, bak)
     if k['sacb'] == 'topuz': _sac_arka(c, k)
     P = [(-8, -60), (-26, -52), (-35, -38), (-37.5, -24), (-36.5, -14), (-35, -8), (-38, -1), (-43-1*B, 7), (-48.5-2*B, 15), (-46-B, 20.5), (-39.4, 22.4), (-38.6, 26), (-42, 30), (-38.8, 33.4), (-40.8, 37.4+j*.8), (-36.6, 42+j), (-38.4, 50+j), (-34, 60+j), (-20, 63+j*.8), (2, 54+j*.4), (17, 36), (26, 6), (28, -28), (14, -56)]
     if gg: P = [(x*.96-(1.5 if 20 < q < 60 else 0), q) for x, q in P]
@@ -67,18 +68,18 @@ def _sac(c, k, kim, T, ko, ac, j):
             for x, q, r in [(-28, -50, 8), (-15, -62, 9), (2, -69, 10), (19, -65, 10), (33, -51, 10), (41, -33, 9.5), (42, -14, 9), (37, 5, 9), (30, 20, 8), (-14, -46, 7), (2, -52, 8.5), (18, -46, 9), (29, -32, 9), (29, -14, 8), (8, -33, 7)]: lule(c, x, q, r*.86, S, x*.13+q*.07)
     if b == 'seyrek': koy(c, yol([(10, -40), (24, -34), (24, 10), (34, 24), (42, 4), (42, -24), (32, -44)]), _tel(k, 80, .26), [(S[1], 2)], None)
     if b == 'kulah': koy(c, yol([(-36, -32), (-34, -54), (-8, -78), (24, -74), (44, -44), (44, -14), (20, -24), (-10, -28)]), boya('ince', ('kum', 'krem', 'bal', 'toprak', 'krem'), .5), [('krem', 5), ('bal', 2.4)], ('toprak', 1.4))
-    if k.get('bant'): koy(c, yol([(-37, -38), (-10, -48), (20, -44), (43, -30), (42, -23), (20, -36), (-10, -40), (-37, -30)]), duz(k['bant']), [('isik', 2.2)], ('tunc', .8))
+    if k.get('bant'): koy(c, yol([(-35, -40), (-10, -49), (20, -45), (43, -30), (42, -23), (20, -37), (-10, -41), (-35.6, -32)]), duz(k['bant']), [('isik', 2.2)], ('tunc', .8))
     if k.get('tac'): koy(c, yol([(-39, -34, 1), (-41, -58, 1), (-26, -50), (-14, -76, 1), (0, -58), (16, -78, 1), (28, -56), (46, -62, 1), (44, -24, 1), (6, -40)]), boya('kumlu', ('altin', 'zirnik', 'bal', 'isik', 'isik'), .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(x, q, 3.6), duz('nar'), [('gul', 1)]) for x, q in ((-26, -40), (0, -47), (26, -42))]
     if k.get('migfer') and k.get('_m', True): koy(c, yol([(-37, -30), (-38, -52), (-14, -80), (18, -80), (44, -54), (50, -12), (60, 26), (38, 20), (28, 2), (4, -18), (-12, -28)]), boya('hafif', ('tunc', 'bal', 'altin', 'kiremit', 'tunc'), .3), [('isik', 4.6), ('tunc', 3), ('krem', 1)], ('is_', 1.2)); koy(c, yol([(-24, -72), (0, -104), (40, -96), (66, -56), (70, -14, 1), (52, -50), (24, -78)]), _tel(dict(sac=('nar', 'gulbahar', 'mercan', 'is_', 'nar')), 40, .22), [('gulbahar', 3)], None)
 def lule(c, x, y, r, S, a=0.):
     koy(c, daire(x, y, r, r*.92), duz(S[0]), [(kar(S[0], S[1], .7), 1.3)]); p = [(x+r*(.80-.70*u)*math.cos(a+u*6.6), y+r*(.76-.68*u)*math.sin(a+u*6.6)) for u in np.linspace(0, 1, 14)]; c.drawPath(serit(p, (r*.05, r*.16, r*.06), 26), duz(kar(S[0], S[2], .75)))
 def gerdanlik(c, n=0.):
-    P = [(-52, 108), (-20, 122), (12, 128), (44, 122), (76, 104)]
-    for w, r_ in ((62, 'turkuaz'), (48, 'krem'), (43, 'nar'), (31, 'krem'), (26, 'altin'), (13, 'krem'), (9, 'turkuaz')): ciz(c, cizgi([(12+(x-12)*(1+w*.0055), y+w*.5-n) for x, y in P]), r_, w if w > 60 else w)
-    for i in range(9): u = i/8; x = -66+156*u; koy(c, daire(x, 172-n-30*abs(u-.5)**2*4, 4.4), duz('altin'), [('isik', 1.4)])
+    P = [(-40, 110), (-16, 122), (12, 127), (42, 121), (66, 106)]
+    for w, r_ in ((46, 'turkuaz'), (36, 'krem'), (32, 'nar'), (23, 'krem'), (19, 'altin'), (10, 'krem'), (7, 'turkuaz')): ciz(c, cizgi([(12+(x-12)*(1+w*.012), y+w*.62-n) for x, y in P]), r_, w if w > 60 else w)
+    for i in range(9): u = i/8; x = -50+124*u; koy(c, daire(x, 151-n-19*abs(u-.5)**2*4, 3.6), duz('altin'), [('isik', 1.4)])
 def govde(c, kim, gen=1., nefes=0.):
     """bel üstü gövde (y 560'a kadar iner)"""
-    k = KIM[kim]; g = gen*(1-.10*k.get('zayif', 0)-.22*k.get('genc', 0)); n = nefes; G = yol([(-26*min(1, g), 100-n), (-46*g, 106-n), (-86*g, 134-n), (-108*g, 205), (-112*g, 330), (-128*g, 600, 1), (178*g, 600, 1), (160*g, 330), (146*g, 200), (118*g, 134-n), (74*g, 103-n), (50, 96-n), (34, 118-n), (10, 128-n), (-12, 120-n)])
+    k = KIM[kim]; g = gen*(1-.10*k.get('zayif', 0)-.22*k.get('genc', 0)*(not k.get('genis'))); n = nefes; G = yol([(-26*min(1, g), 100-n), (-46*g, 106-n), (-86*g, 134-n), (-108*g, 205), (-112*g, 330), (-128*g, 600, 1), (178*g, 600, 1), (160*g, 330), (146*g, 200), (118*g, 134-n), (74*g, 103-n), (50, 96-n), (34, 118-n), (10, 128-n), (-12, 120-n)])
     koy(c, G, boya('kumas', k['bez'], .62, 0, 20, 0, goz=0), [(kar(k['bez'][0], 'toprak', .35), 5), (k['bez'][1], 3), (kar(k['bez'][0], 'toprak', .5), .9)]); c.save(); c.clipPath(G, True); d = kar(k['bez'][0], 'toprak', .5)
     for i in range(9): x = (-92+i*29)*g; ince(c, [(12+(x-12)*.42, 122), (x*.92, 230), (x*1.06, 420), (x*1.16, 620)], d if i % 2 else k['bez'][1], (.3, 2.6, 3.4, 2), .8)
     if k.get('ortu'):                                                                                                                      # omuzdan inen şal
@@ -107,10 +108,26 @@ def yarim(c, kim, x, y, k=1., ters=False, t=0., s=0, kollar=(), arka=(), egik=0.
     """bel üstü kişi. kollar: (omuz, uç, bük, {…}) öne; arka: gövdenin arkasına"""
     c.save(); c.translate(x, y); c.scale(-k if ters else k, k); n = 1.6*math.sin(t*1.35+s*2.1); u = (t+s*1.37) % 3.7; y_ = dict(y_); y_['goz_'] = y_.get('goz_', 1.)*(1-math.exp(-((u-1.7)/.07)**2)); q = KIM[kim]
     for o, e, b, z in arka: kol(c, kim, o, e, b, **z)
-    c.save(); c.translate(-8-one, 14-n*.5); c.rotate(egik+.7*math.sin(t*.8+s), 14, 70); (q['sacb'] in ('uzun',)) and _sac_arka(c, q); c.restore()
     bogaz(c, kim, n); govde(c, kim, nefes=n)
+    if q['sacb'] == 'uzun': c.save(); c.translate(-8-one, 14-n*.5); c.rotate(egik+.7*math.sin(t*.8+s), 14, 70); _sac_arka(c, q); c.restore()
     if not q.get('gerdan'): [kol(c, kim, o, e, b, **z) for o, e, b, z in kollar if z.get('altta')]
     c.save(); c.translate(-8-one, 14-n*.5); c.rotate(egik+.7*math.sin(t*.8+s), 14, 70); bas(c, kim, **y_); c.restore()
     for o, e, b, z in kollar: kol(c, kim, o, e, b, **z)
     if q.get('gerdan'): gerdanlik(c, n)
+    c.restore()
+KIM['solonc'] = dict(KIM['solon'], sakal=0, sacb='cocuk', yas=0, genc=1, genis=1, sac=('toprak', 'is_', 'asi', 'bal', 'toprak'))   # rahibin gözünde Solon
+def _cocuk(c, k, goz_, agiz, kas, bak):
+    """çocuk başı: yuvarlak alın, küçük burun, iri göz"""
+    T = k['ten']; ac, ko = kar(T, 'krem', .4), kar(T, 'asi', .4); j = 5*agiz; c.save(); c.translate(6, 22); c.scale(.86, .86)
+    F = yol([(-6, -62), (-27, -56), (-40, -42), (-43, -25), (-40, -11), (-37, -3), (-38, 2), (-42, 8), (-45, 12.5), (-42.4, 17), (-37.6, 18.6), (-37.4, 21.6), (-40.4, 25), (-37.4, 28), (-39, 31+j*.7), (-34.6, 35+j), (-35.6, 42+j), (-29, 50+j), (-16, 52+j*.7), (4, 45), (20, 28), (30, 4), (32, -28), (16, -56)])
+    koy(c, F, boya('hafif', (T, kar(T, 'krem', .2), kar(T, 'gul', .3), kar(T, 'krem', .1), T), .34, 20, 30, 10, goz=10), [(ac, 4), (kar(T, 'krem', .1), 2.4), (ko, .9)]); [koy(c, daire(-15, 18, q, q*.9), duz(r_)) for q, r_ in ((12.5, kar(T, 'gul', .55)), (9, kar(T, 'mercan', .25)), (5, kar(T, 'gul', .7)))]
+    koy(c, yol([(-40.4, 25), (-37.4, 22.2), (-31, 24.6), (-26.6, 27.4), (-37, 28.6)]), duz(kar('mercan', T, .15))); koy(c, yol([(-37.2, 28.6+j*.4), (-39, 31+j*.8), (-34.6, 34+j), (-27.6, 28.2)]), duz(kar('mercan', 'gul', .35)))
+    if agiz > .1: koy(c, yol([(-37.4, 28, 1), (-27, 27.6, 1), (-36.4, 29+j*.8, 1)]), duz('is_'))
+    o = 7*goz_
+    if goz_ > .12: p = yol([(-36.4, -2, 1), (-29.6, -4-o*.95), (-17.4, -1.4, 1), (-24, 1.2+o*.55), (-32, 1+o*.45)]); koy(c, p, duz('beyaz')); c.save(); c.clipPath(p, True); koy(c, daire(-29, -1.6-1.8*bak, 5.4, 7), duz('toprak'), [('is_', 1.2)]); c.drawPath(daire(-29.8, -1.6-1.8*bak, 2.7, 3.7), duz('is_')); c.drawPath(daire(-31.4, -4.6-1.8*bak, 1.7), duz('beyaz')); c.restore()
+    ince(c, [(-37.6, -1.6), (-29.6, -4.8-o*.95), (-20, -3.4-o*.2), (-14, 0)], 'is_', (.6, 2.6, 1.9, .3)); ince(c, [(-40, -17-3*kas), (-30, -22-4*kas), (-17, -17-2*kas)], k['sac'][1], (.8, 2.3, .4))
+    koy(c, yol([(7, -7), (15, -13), (23, -6), (21, 7), (14, 16), (8, 11), (7, 2)]), duz(T), [(ac, 2.2), (ko, .9)]); ince(c, [(17, -6), (12, -4), (12, 6), (15, 8)], ko, (.4, 1.8, .4))
+    koy(c, yol([(-42, -44), (-43, -26), (-36, -33), (-31, -23), (-25, -32), (-17, -22), (-11, -31), (-3, -19), (3, -7), (14, -15), (24, -6), (24, 20), (33, 30), (45, 8), (48, -28), (34, -62), (4, -78), (-24, -70)]), _tel(k, 70, .26), [(k['sac'][1], 2.6), (k['sac'][2], 1.)], None)
+    for i in range(6): u = i/5; ince(c, [(-24+22*u, -54-8*u), (2+16*u, -64+10*u), (26+12*u, -36+28*u)], k['sac'][2] if i % 2 else k['sac'][4], (.3, 1.8, .3), .9)
+    if k.get('bant'): koy(c, yol([(-42, -42), (-14, -52), (18, -48), (47, -32), (46, -24), (18, -40), (-14, -44), (-42.6, -34)]), duz(k['bant']), [('isik', 2.2)], ('tunc', .8))
     c.restore()
