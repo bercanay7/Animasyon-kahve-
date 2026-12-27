@@ -48,7 +48,7 @@ def fil(c, x, y, k=1., t=0., s=0, ters=False):
     koy(c, yol([(-25, -22), (-22, -39), (-4, -46), (16, -44), (25, -50), (37, -47), (41, -35), (41+2*f, -18), (46+3*f, -7), (41+3*f, -5), (35+2*f, -17), (32, -27), (25, -21), (22, -12), (0, -14), (-16, -12)]), duz(g), [(kar(g, 'su', .55), 3.6), (g, 2.2), (kar(g, 'su', .4), .9)], (g2, 1))
     for q, z in ((-19, 1), (19, -1)): koy(c, yol([(q-5.5, -20, 1), (q-5+3*f*z, 1, 1), (q+5+3*f*z, 1, 1), (q+6, -20, 1)]), duz(g), [(kar(g, 'su', .45), 1.6)], (g2, .8))
     koy(c, yol([(22, -46), (13, -42), (12, -29), (20, -24), (28, -32)]), duz(kar(g, 'gul', .35)), [(kar(g, 'su', .6), 2.2)], (g2, .9)); koy(c, yol([(35, -26, 1), (47, -23), (52, -30, 1), (45, -26)]), duz('beyaz')); koy(c, daire(33, -38, 1.5), duz('is_')); ciz(c, cizgi([(-24, -33), (-30, -24), (-29, -15)]), g2, 2); c.restore()
-@functools.lru_cache(None)
+@functools.lru_cache(8)
 def kutup(ad, renkler, sarim=6, N=2600):
     """desen halka boyunca akar: açı → x, yarıçap → y"""
     p = np.asarray(_desen_im(ad, renkler, 0).toarray(colorType=skia.kRGBA_8888_ColorType)); y, x = np.mgrid[0:N, 0:N].astype(f32); x = x-N/2+.5; y = y-N/2+.5; r = np.hypot(x, y); a = np.arctan2(y, x)/6.2832+.5; n = p.shape[0]

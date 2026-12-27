@@ -65,7 +65,7 @@ def _dikissiz(r, N, s): g = np.tile(r.standard_normal((N, N)).astype(f32), (1, 1
 @functools.lru_cache(None)
 def zerre(N=2048):
     r = np.random.default_rng(5); a = cv2.GaussianBlur(r.standard_normal((N, N)).astype(f32), (0, 0), 1.5); b = _dikissiz(r, N, 28); a /= a.std(); b /= b.std(); return a*.022+b*.028
-@functools.lru_cache(None)
+@functools.lru_cache(40)          # her biri 16 MB; sınırsızken dört işlem belleği doldurdu
 def _desen_im(ad, renkler, goz):
     a = np.asarray(pay(ad), f32); k = np.array([rgb(c) for c in renkler], f32); im = (a[..., :len(k), None]*k[None, None]).sum(2); im *= (1+zerre())[..., None]
     if goz:                                                                    # öd gözleri: suyun boyayı açtığı iğne başı delikler
