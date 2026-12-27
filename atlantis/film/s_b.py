@@ -74,7 +74,7 @@ def msutun(c, x, y0, y1, w, t=0.):
     koy(c, yol([(x-w*.5, y1, 1), (x-w*.5, y0+w*.9), (x-w*.36, y0+w*.55, 1), (x+w*.36, y0+w*.55, 1), (x+w*.5, y0+w*.9), (x+w*.5, y1, 1)]), boya('kumlu', ('kum', 'krem', 'bal', 'bal', 'kiremit'), .8, 0, x), [('bal', 7), ('krem', 3)], ('toprak', 1.5))
     koy(c, yol([(x-w*.36, y0+w*.58, 1), (x-w*.52, y0+w*.2), (x-w*.86, y0-w*.12, 1), (x+w*.86, y0-w*.12, 1), (x+w*.52, y0+w*.2), (x+w*.36, y0+w*.58, 1)]), duz('turkuaz'), [('krem', 6), ('yesim', 3)], ('toprak', 1.5))
     for i in range(7): q = (i-3)/3; c.drawPath(serit([(x+q*w*.30, y0+w*.56), (x+q*w*.44, y0+w*.2), (x+q*w*.76, y0-w*.08)], (1, w*.045, w*.02)), duz('krem' if i % 2 else 'nar'))
-    for j, r_ in enumerate(('nar', 'krem', 'lacivert')): koy(c, dik(x-w*.47, y0+w*.62+j*w*.12, w*.94, w*.1, 2), duz(r_))
+    for j, r_ in enumerate(('asi', 'zirnik', 'yesim')): koy(c, dik(x-w*.47, y0+w*.62+j*w*.12, w*.94, w*.1, 2), duz(r_))
     for j in range(int((y1-y0-w*1.3)//(w*.52))): im_(c, YAZI[(j*3+int(x*.013)) % 8], x, y0+w*1.35+j*w*.52, w*.0125)
 def sais_zemin(c, t):
     c.drawPaint(boya('tarakli', (kar('bal', 'kiremit', .30), kar('bal', 'kiremit', .62), kar('bal', 'kiremit', .16), 'kiremit', kar('kiremit', 'asi', .35)), 2.6, 0, 300, 120)); c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 560), 1150, [ren('isik', .42), ren('bal', .12), ren('asi', .78)], [0, .5, 1])))

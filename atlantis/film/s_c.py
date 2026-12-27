@@ -13,7 +13,7 @@ def cebeli(k, t):
 def kiz_tepe(k, t):
     """denizden kalkan dalga kıza eğilir"""
     c = k.c; a = Z['C02'][0]; u = ara(t, a-.6, a+3.2); gokyuzu(c, t, ('acik', 'gumus', 'krem', 'gul', 'beyaz'), 1.7); isik_hale(c, 1500, 190, 560, 'isik', .6)
-    koy(c, yol([(300, 640), (700, 620), (1300, 632), (1990, 610), (1990, 1130, 1), (300, 1130, 1)]), boya('dalga', DENIZ, 1.2, 0, -t*20), [('krem', 7)])
+    koy(c, yol([(-80, 652), (300, 640), (700, 620), (1300, 632), (1990, 610), (1990, 1130, 1), (-80, 1130, 1)]), boya('dalga', DENIZ, 1.2, 0, -t*20), [('krem', 7)])
     n = 5
     for i in range(n):                                                                                                                 # iç içe kıvrılan dalga
         q = 1-i*.13; yk = (640*u+70*math.sin(t*.8))*q; x0 = 1960; X = lambda v: x0-160*i*.4-(720*u)*v*v*q-260*(1-q); P = [(2080, 1100), (1980-60*i, 760), (1820-70*i, 1000-yk*1.05), (1560-60*i, 860-yk*1.02), (1330-20*i+60*(1-u), 900-yk*.92), (1230+16*i+120*(1-u), 1010-yk*.72), (1262+12*i+110*(1-u), 1050-yk*.55)]; c.drawPath(serit(P, (190*q, 200*q, 150*q, 96*q, 60*q, 26*q, 3), 60), boya('dalga', [DENIZ, ('turkuaz', 'mavi', 'acik', 'lacivert', 'yesim')][i % 2], .9, -40, t*60, i*90)); c.drawPath(serit([(x-6, y-6) for x, y in P], (3, 5, 6, 7, 6, 5, 1), 60), duz('krem' if i % 2 == 0 else 'acik', ara(u, .12, .45)))
@@ -57,7 +57,7 @@ def saray_yuk(k, t):
         koy(c, dik(X-w/2-16, Y-hk+2, w+32, 18, 5), duz(r1[1]), [('altin', 4)], ('toprak', 1.4))
         g = ara(t, q+.55, q+1.05); g < 1 and _krkol(c, X+yon*(w/2-20), Y-hk*.4, yon, i, g)
     c.restore()
-def _krkol(c, x, y, yon, i, g): c.save(); c.translate(x+yon*g*700, y); c.scale(-2.1*yon, 2.1); kol(c, f'kr{i % 5}', (-400, 60 if i % 3 else -70), (0, 0), 1 if i % 3 else -1, L=(230, 215), w=(48, 38, 26), poz='acik', elk=1.3); c.restore()
+def _krkol(c, x, y, yon, i, g): c.save(); c.translate(x+yon*g*700, y); c.scale(-2.1*yon, 2.1); kol(c, f'kr{i % 5}', (-640, 110 if i % 3 else -120), (0, 0), 1 if i % 3 else -1, L=(350, 330), w=(54, 42, 26), poz='acik', elk=1.3, er=False); c.restore()
 def tapinak_ici(c, t, a=1.):
     c.drawPaint(boya('kumas', ('civit', 'gece', 'lacivert', 'civit', 'gece'), 1.6, 90)); sutunlar(c, (120, 480, 1440, 1800), 130, 960, 116, ('gumus', 'beyaz', 'kalay', 'acik', 'gumus'), 'kalay'); koy(c, dik(-20, 0, 1960, 74), boya('kumlu', ('altin', 'zirnik', 'bal', 'isik', 'isik'), .7), [('isik', 5), ('tunc', 2)], ('is_', 2))
     koy(c, yol([(-40, 955), (960, 940), (1960, 955), (1960, 1130, 1), (-40, 1130, 1)]), boya('tas', ('kalay', 'gumus', 'acik', 'kalay', 'civit'), .9), [('beyaz', 5), ('kalay', 2)])
@@ -106,9 +106,14 @@ def on_el(k, t):
         X = 960-yon*(112+(j*37) % 40); c.save(); c.translate(X-yon*(1-v)*1000, y+3*math.sin(t*1.1+i)+(1-v)*60); c.scale(-2.05*yon, 2.05); kol(c, 'kral', (440, (-64, 10, 50, 80, 110)[j]*.6), (0, 0), 1 if j > 1 else -1, L=(240, 225), w=(46, 37, 26), poz='acik', elk=1.35, elters=j % 2 > 0); c.restore()
     isik_hale(c, 960, 540, 420, 'isik', .30*pr*ara(t, ya, ya+1.)); c.restore()
 KON = [(math.radians(i*36), i) for i in range(10)]      # hiçbir baş közün tam önünde durmasın (hale gibi okunuyordu)
+def _yuze(t, giris):
+    """kamera halkadan 0. kralın yüzüne girer (giris) ya da yüzden halkaya çıkar: (oran, büyütme, ekrandaki baş yeri). Portreyle aynı ölçüde buluşur."""
+    if giris: h = kel('C06', 'haksızlık'); return ara(t, h-2.7, h-.25), 2.7*1.75/(.40*KB0), 1097, 431
+    a = kel('C07', 'Hep'); return 1-ara(t, a-.55, a+1.5), 2.7/(.40*KB0), 1208, 368
+KB0 = 1.5+.35*250/500                                                                                                                     # 0. kralın ölçüsü (x 1600, y 660)
 def yargi(k, t, altin=None):
     """karanlıkta yere oturmuş on kral, ortada köz"""
-    c = k.c; a, b = Z['C06']; so = kel('C06', 'söndürür'); u = ara(t, a-.5, b); g = altin(t) if altin else 0.; c.drawPaint(boya('kumas', ('gece', 'gece', 'civit', 'gece', 'civit'), 2., 0)); z = 1.0+.13*u; c.save(); c.translate(960, 590); c.scale(z, z); c.translate(-960, -590)
+    c = k.c; a, b = Z['C06']; so = kel('C06', 'söndürür'); u = ara(t, a-.5, b); g = altin(t) if altin else 0.; c.drawPaint(boya('kumas', ('gece', 'gece', 'civit', 'gece', 'civit'), 2., 0)); z = 1.0+.13*u; yu, yz, yx, yy = _yuze(t, not altin); X0, Y0 = 1600, 660-114*KB0-1.1*math.sin(t*.9)*KB0; q_ = yz/z; z2 = z*q_**yu; v_ = (z2-z)/(yz-z); sx, sy = 960+(X0-960)*z, 590+(Y0-590)*z; sx, sy = sx+(yx-sx)*yu, sy+(yy-sy)*yu; c.save(); c.translate(sx, sy); c.scale(z2, z2); c.translate(-X0, -Y0)
     isik = 1-ara(t, kel('C06', 'bütün')-.4, so+.5); 
     koy(c, daire(960, 640, 860, 380), boya('tas', ('civit', 'gece', 'lacivert', 'gece', 'civit'), .9), [(kar('civit', 'altin', max(isik*.7, g)), 5)]); kz = .85+.15*math.sin(t*3.1)*math.sin(t*1.9+1); isik_hale(c, 960, 640, 640, 'kor', .5*kz*(1-isik*.5)); g > 0 and isik_hale(c, 960, 640, 980*g+60, 'altin', .8*g)
     for i in range(12):                                                                                                                  # çevredeki kandiller tek tek söner
@@ -121,22 +126,22 @@ def yargi(k, t, altin=None):
     for y, x, i in sorted(L_):
         if i < 0:
             [koy(c, yol([(960+dx-26, 668+dy, 1), (960+dx-14, 640+dy), (960+dx+6, 632+dy), (960+dx+24, 650+dy), (960+dx+28, 668+dy, 1)]), duz(kar(('asi', 'kor', 'nar')[j % 3], 'isik', max(g, .25+.3*math.sin(t*2.6+j*1.7)))), [('kor', 4), ('is_', 1)]) for j, (dx, dy) in enumerate(((-54, 0), (-20, -10), (22, -8), (56, 2), (-34, 14), (4, 18), (38, 16)))]; isik_hale(c, 960, 648, 170, kar('kor', 'isik', ara(g, .3, .8)), .9*kz); continue
-        ga = ara(g, .15+.06*((i*3) % 10), .55+.04*((i*3) % 10)); oturan(c, x, y, 1.5+.35*(y-410)/500, kar('nar' if i % 3 else 'turkuaz', 'civit', ara(t, kel('C06', 'lacivert')-.3+i*.05, kel('C06', 'lacivert')+.6+i*.05)), kar('kor', 'isik', g), 1 if x < 960 else -1, ga, t, i, ga, ara(g, .7, 1.))
+        ga = ara(g, .15+.06*((i*3) % 10), .55+.04*((i*3) % 10)) if i or not altin else ara(t, kel('C07', 'Hep')-1.2, kel('C07', 'Hep')+.9); oturan(c, x, y, 1.5+.35*(y-410)/500, kar('nar' if i % 3 else 'turkuaz', 'civit', ara(t, kel('C06', 'lacivert')-.3+i*.05, kel('C06', 'lacivert')+.6+i*.05)), kar('kor', 'isik', g), 1 if x < 960 else -1, ga, t, i, ga if i or not altin else 1., ara(g, .7, 1.))
     c.restore()
 KIM['kralg'] = dict(KIM['kral'], bez=ALTIN, kenar='nar'); KIM['kraly'] = dict(KIM['kral'], tac=False)
+TAC = [(-39, -34, 1), (-41, -58, 1), (-26, -50), (-14, -76, 1), (0, -58), (16, -78, 1), (28, -56), (46, -62, 1), (44, -24, 1), (6, -40)]
 def kral_yakin(k, t):
-    """kralın yüzü; közün ışığı. Altın kumaşa aşağıdan sızar."""
-    c = k.c; a, b = Z['C06']; a7, b7 = Z['C07']; h = kel('C06', 'haksızlık'); s_ = kel('C07', 'Sonra'); hp = kel('C07', 'Hep'); g = adim(t, s_-.4, hp-.3)**1.4; w_ = ara(t, h-1.2, a7+.6); z = 1.75-.75*w_; ay = kel('C07', 'Altını'); tc = ara(t, ay-.5, ay+.4); ti = ara(t, ay+.7, ay+2.1)
-    def ciz_(c, kisi, ek):
-        c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-1130+170*w_, -430-110*w_); c.drawPaint(boya('kumas', ('gece', 'gece', 'civit', 'gece', 'civit') if not ek else ('tunc', 'bal', 'altin', 'asi', 'tunc'), 2., 0)); isik_hale(c, 330, 1000, 900, 'kor' if not ek else 'isik', .55)
-        oturan(c, 250, 900, 3.4, 'civit', 'kor', 1, 1. if ek else 0, t, 3, 1. if ek else 0); oturan(c, 60, 1010, 4.0, 'civit', 'kor', 1, 1. if ek else 0, t, 5, 1. if ek else 0)
-        yarim(c, kisi, 1230, 330, 2.7, False, t, 1, egik=-7*(1-g)+4*g+2*math.sin(t*.7)-4*tc*(1-ti), bak=-.9*(1-g)+.4*g, kas=-.1+.5*g, goz_=.62+.38*g, agiz=0.)
-        if tc > 0 and not ek:                                                                                                          # altını yük sayar: tacını yere bırakır
-            hx, hy = -120, 330-110*tc+250*ti; c.save(); c.translate(1230, 330); c.scale(2.7, 2.7); c.save(); c.translate(hx-34, hy+10); koy(c, yol([(-46, 18, 1), (-52, -16, 1), (-28, -2), (-16, -30, 1), (0, -6), (16, -30, 1), (28, -2), (52, -16, 1), (46, 18, 1), (0, 26)]), boya('kumlu', ALTIN, .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(q, 8, 4), duz('nar'), [('gul', 1)]) for q in (-26, 0, 26)]; c.restore(); kol(c, 'kral', (-50, 208), (hx, hy), -1, L=(118, 112), w=(36, 26, 18), poz='tut', ela=-6); c.restore()
-        c.restore()
-    ciz_(c, 'kraly', False)
-    if g > 0:
-        m = Kat(k.S); ciz_(m.c, 'kralg', True); B = m.al(); y, x = np.mgrid[0:B.shape[0], 0:B.shape[1]].astype(f32); x = x/k.S; y = y/k.S; e = 1190-1300*g+54*np.sin(x*.0062+t*.6)+24*np.sin(x*.0151+1.3*t*.5); M = np.clip((y-e)/3, 0, 1); A = k.al(); O = ustune(A, B, M); q = np.exp(-((y-e)/20)**2)[..., None]*np.array((255, 224, 130, 0), f32)*.8; O = np.clip(O+q, 0, 255).astype(np.uint8); O[..., 3] = 255; return O[..., :3].copy()
+    """kralın yüzü; tacı yerde, yük gibi durur: eliyle öteye iter. Sonra eli geri uzanır, onu alır ve takar."""
+    c = k.c; a7, b7 = Z['C07']; h = kel('C06', 'haksızlık'); s_ = kel('C07', 'Sonra'); hp = kel('C07', 'Hep'); g = ara(t, s_+.6, hp-.3); w_ = ara(t, h+.6, a7+.4); z = 1.75-.75*w_; ay = kel('C07', 'Altını'); al = ara(t, s_+1.0, hp-1.2); tk = al >= .999
+    c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-1130+170*w_, -430-110*w_); c.drawPaint(boya('kumas', ('gece', 'gece', 'civit', 'gece', 'civit'), 2., 0)); isik_hale(c, 330, 1000, 900, 'kor', .55*(1-.6*g)); g > 0 and isik_hale(c, 700, 1080, 1100, 'altin', .75*g)
+    oturan(c, 250, 900, 3.4, 'civit', kar('kor', 'isik', g), 1, 0, t, 1, 0); oturan(c, 60, 1010, 4.0, 'civit', kar('kor', 'isik', g), 1, 0, t, 2, 0)
+    bk = -.9*ara(t, a7+.1, ay-.2)*(1-ara(t, ay+1.0, s_))-.8*ara(t, s_+.2, s_+.8)*(1-ara(t, hp-1.7, hp-1.1))+.4*ara(t, hp-1.2, hp-.6); eg = 2*math.sin(t*.7)-3+4*bk*(bk < 0)+3*g; n = 1.6*math.sin(t*1.35+2.1); yarim(c, 'kral' if tk else 'kraly', 1230, 330, 2.7, False, t, 1, egik=eg, bak=bk, kas=-.1+.6*g, goz_=.8+.2*g, agiz=0.)
+    c.save(); c.translate(1230, 330); c.scale(2.7, 2.7); ea = eg+.7*math.sin(t*.8+1); it = ara(t, ay+.35, ay+1.0); F = (-196-34*it, 272); q = al; B = lambda i, m: (1-q)**2*F[i]+2*q*(1-q)*m+q*q*0; dx, dy = B(0, -170), B(1, 10)
+    if not tk:
+        isik_hale(c, dx-5, dy-40, 90, 'altin', .30+.35*g); c.save(); c.translate(-8+dx, 14-n*.5*q+dy); c.rotate(ea*q-7*(1-q), 14*q, 70*q); koy(c, yol(TAC), boya('kumlu', ('altin', 'zirnik', 'bal', 'isik', 'isik'), .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(x, y, 3.6), duz('nar'), [('gul', 1)]) for x, y in ((-26, -40), (0, -47), (26, -42))]; c.restore()
+    u1 = ara(t, ay-.25, ay+.4)*(1-ara(t, ay+1.0, ay+1.7)); u2 = ara(t, s_+.35, s_+1.05); u3 = ara(t, hp-1.2, hp-.5); u = max(u1, u2)*(1-u3); w = yumusak(min(1, q*1.15)); hx, hy = dx-5+(40-88*w), dy-42+(2+17*w)
+    if u > .01: X, Y = hx+(-70-hx)*(1-u)-60*u3*(u), hy+(420-hy)*(1-u); kol(c, 'kral', (-52, 214), (X, Y), -1, L=(134, 128), w=(36, 26, 18), poz='tut', elk=1.2, ela=(12+44*w)*u, elters=w > .5)
+    c.restore(); c.restore()
 def yargi_altin(k, t): a = kel('C07', 'Hep'); return yargi(k, t, lambda q: ara(q, a-1.6, a+2.6))
 def parlak(k, t):
     """en parlak hâli; bir an gölge geçer (görmeyi bilen), sonra ışık her yeri örter (bilmeyen)"""
@@ -145,9 +150,9 @@ def parlak(k, t):
         m = Kat(k.S); m.c.drawPaint(duz('is_', 0)); A = k.al(); n = Harita(k.S); n.tarak(0, 74, 0, 90*d, 12); O = n.bas(A).astype(f32); gr = O[..., :3].mean(-1, keepdims=True); O = O[..., :3]*(1-.62*d)+(gr*np.array((.42, .36, .46), f32))*.62*d; return np.clip(O, 0, 255).astype(np.uint8)
     for i in range(9): r = _rs(i); f = t*.9+i*2.1; q = max(0, math.sin(f))**6*(.4+.6*p); q > .02 and isik_hale(c, 960+r.uniform(-420, 420)*z, 540+r.uniform(-360, 360)*z, 120*q+20, 'beyaz', q)
     p > 0 and isik_hale(c, 960, 520, 400+1100*p, 'altin', .6*p); q = ara(t, b-1.2, b+2.4)
-    if q > 0: c.saveLayerAlpha(None, int(255*min(1, q*1.5))); koy(c, daire(960, 540, 1250*q+40), boya('kumlu', ALTIN, 1.2, t*3, 960, 540), [('isik', 12)]); c.restore()
+    if q > 0: koy(c, daire(960, 540, 1260*q), boya('kumlu', ALTIN, 1.2, t*3, 960, 540), [('isik', 12)])
 def ekle(ek):
     z, k = Z, kel
     ek('cebeli', cebeli, z['C01'][0]-1.5, 'tarak', 2.4, aci=0); ek('kiz', kiz_tepe, z['C02'][0]-.6, 'damla', 1.8, x=960, y=500); ek('halka', halka_dogum, k('C02', 'Kızın')+.2, 'damla', 1.8, x=960, y=520)
     ek('saray', saray_yuk, k('C03', 'Her')-.7, 'damla', 1.6, x=960, y=560); ek('at', altin_at, z['C04'][0]-.7, 'bat', 1.5, par=.08); ek('liman', liman_a, k('C04', 'Liman')-.35, 'damla', 1.7, x=1400, y=250)
-    ek('on_el', on_el, z['C05'][0]-.9, 'girdap', 2., x=960, y=540, par=.06); ek('yargi', yargi, z['C06'][0]-1.1, 'bat', 1.9, par=.05); ek('kral', kral_yakin, k('C06', 'haksızlık')-1.1, 'erit', 1.8, par=.05); ek('yargi2', yargi_altin, k('C07', 'Hep')-.9, 'erit', 1.6, par=.07); ek('parlak', parlak, z['C08'][0]-.8, 'damla', 1.8, x=960, y=640)
+    ek('on_el', on_el, z['C05'][0]-.9, 'girdap', 2., x=960, y=540, par=.06); ek('yargi', yargi, z['C06'][0]-1.1, 'bat', 1.9, par=.05); ek('kral', kral_yakin, k('C06', 'haksızlık')-.1, 'erit', .6, par=.05, guc=0); ek('yargi2', yargi_altin, k('C07', 'Hep')-.6, 'erit', .5, par=.07, guc=0); ek('parlak', parlak, z['C08'][0]-.8, 'damla', 1.8, x=960, y=640)

@@ -1,5 +1,6 @@
 """D: sefer, tarak, öteki şehir, Sais'e dönüş"""
 from s_c import *
+import s_h
 from gecis import _cephe
 from s_b import _konus
 from sehir import _rs
@@ -94,4 +95,5 @@ def sais_d(k, t):
     q = ara(t, a6-.2, a6+1.)*(1-ara(t, b7+.8, b7+2.)); c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-60-118*q*ara(t, b6-.6, a7+.2)-20*q+3*math.sin(t*1.9), 320-96*q-26*ara(t, b6-.6, a7+.2)*q+170*(1-q)), -1, L=(112, 112), w=(34, 25, 17.5), poz='isaret' if t > b6-.5 else 'acik', ela=4-62*ara(t, b6-.6, b6-.1)); gerdanlik(c, 1.6*math.sin(t*1.35)); c.restore(); c.restore()
 def ekle(ek):
     z, k = Z, kel
-    ek('sefer', sefer, z['D01'][0]-1.2, 'damla', 2., x=960, y=540, par=.08); ek('harita', harita, k('D01', "Afrika'da")-.5, 'tarak', 2., aci=0, ar=128, guc=430); ek('savascilar', savascilar, z['D03'][0]-.7, 'damla', 1.7, x=1610, y=520); ek('kusatma', kusatma, k('D03', 'Başta')-.4, 'damla', 1.7, x=960, y=760); ek('sais_d', sais_d, z['D06'][0]-.9, 'girdap', 2.2, x=960, y=540)
+    ek('sefer', sefer, z['D01'][0]-1.2, 'damla', 2., x=960, y=540, par=.08); ek('harita', harita, k('D01', "Afrika'da")-.5, 'tarak', 2., aci=0, ar=128, guc=430); ek('savascilar', savascilar, z['D03'][0]-.7, 'damla', 1.7, x=1610, y=520); ek('kusatma', kusatma, k('D03', 'Başta')-.4, 'damla', 1.7, x=960, y=760); ek('direnis', s_h.direnis, k('D03', 'Tek')+1.75, 'tarak', 1.3, aci=0, ar=128); ek('serbest', kusatma, z['D05'][0]-.55, 'damla', 1.3, x=1420, y=900)
+    ek('sais_d', sais_d, z['D06'][0]-.9, 'kap', 2.4, x=620, y=1180)

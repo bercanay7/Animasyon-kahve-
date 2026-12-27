@@ -11,7 +11,7 @@ KIM = dict(
     kral=dict(ten='ten', sac=('is_', 'is_', 'toprak', 'kalay', 'is_'), sakal=.7, sacb='kisa', tac=True, bez=('civit', 'gece', 'lacivert', 'mavi', 'civit'), kenar='altin', yas=.2),
     er=dict(ten='ten', sac=('toprak', 'is_', 'bal', 'asi', 'toprak'), sakal=.45, sacb='kisa', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=.1),
     kadin=dict(ten='ten', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=0, sacb='topuz', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=0),
-    coban=dict(ten='tenk', sac=('kum', 'krem', 'toprak', 'beyaz', 'kum'), sakal=.7, sacb='kulah', bez=('kum', 'krem', 'toprak', 'bal', 'kum'), kenar='toprak', yas=.7))
+    coban=dict(ten='ten2', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=.6, sacb='kisa', petasos=True, bez=('kum', 'krem', 'toprak', 'bal', 'kum'), kenar='toprak', yas=.7))
 def birlestir(*L):
     b = skia.OpBuilder(); [b.add(p, skia.PathOp.kUnion_PathOp) for p in L]; return b.resolve()
 def ince(c, P, renk, g=(.3, 1.6, .3), a=1.): c.drawPath(serit(P, g, 18), duz(renk, a))
@@ -68,6 +68,7 @@ def _sac(c, k, kim, T, ko, ac, j):
             for x, q, r in [(-28, -50, 8), (-15, -62, 9), (2, -69, 10), (19, -65, 10), (33, -51, 10), (41, -33, 9.5), (42, -14, 9), (37, 5, 9), (30, 20, 8), (50, 0, 9), (50, 15, 9), (44, 29, 8.5), (35, 33, 7), (-14, -46, 7), (2, -52, 8.5), (18, -46, 9), (29, -32, 9), (29, -14, 8), (8, -33, 7)]: lule(c, x, q, r*.86, S, x*.13+q*.07)
     if b == 'seyrek': koy(c, yol([(10, -40), (24, -34), (24, 10), (34, 24), (42, 4), (42, -24), (32, -44)]), _tel(k, 80, .26), [(S[1], 2)], None)
     if b == 'kulah': koy(c, yol([(-36, -32), (-34, -54), (-8, -78), (24, -74), (44, -44), (44, -14), (20, -24), (-10, -28)]), boya('ince', ('kum', 'krem', 'bal', 'toprak', 'krem'), .5), [('krem', 5), ('bal', 2.4)], ('toprak', 1.4))
+    if k.get('petasos'): koy(c, yol([(-30, -46), (-24, -72), (0, -84), (26, -74), (38, -44)]), duz('kum'), [('krem', 5), ('bal', 2)], ('toprak', 1.6)); c.save(); c.rotate(-5, 0, -46); koy(c, daire(2, -46, 66, 13), duz('kum'), [('krem', 4), ('bal', 2)], ('toprak', 1.6)); c.restore()
     if k.get('bant'): koy(c, yol([(-35, -40), (-10, -49), (20, -45), (43, -30), (42, -23), (20, -37), (-10, -41), (-35.6, -32)]), duz(k['bant']), [('isik', 2.2)], ('tunc', .8))
     if k.get('tac'): koy(c, yol([(-39, -34, 1), (-41, -58, 1), (-26, -50), (-14, -76, 1), (0, -58), (16, -78, 1), (28, -56), (46, -62, 1), (44, -24, 1), (6, -40)]), boya('kumlu', ('altin', 'zirnik', 'bal', 'isik', 'isik'), .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4)); [koy(c, daire(x, q, 3.6), duz('nar'), [('gul', 1)]) for x, q in ((-26, -40), (0, -47), (26, -42))]
     if k.get('migfer') and k.get('_m', True): koy(c, yol([(-37, -30), (-38, -52), (-14, -80), (18, -80), (44, -54), (50, -12), (60, 26), (38, 20), (28, 2), (4, -18), (-12, -28)]), boya('hafif', ('tunc', 'bal', 'altin', 'kiremit', 'tunc'), .3), [('isik', 4.6), ('tunc', 3), ('krem', 1)], ('is_', 1.2)); koy(c, yol([(-24, -72), (0, -104), (40, -96), (66, -56), (70, -14, 1), (52, -50), (24, -78)]), _tel(dict(sac=('nar', 'gulbahar', 'mercan', 'is_', 'nar')), 40, .22), [('gulbahar', 3)], None)
@@ -92,20 +93,21 @@ def bogaz(c, kim, n=0.):
     c.drawPath(yol([(-8, 44), (25, 12) if k['sac'] else (15, 27), (32, 40) if k['sac'] else (24, 48), (10, 66), (-8, 72)]), duz(ko, .4)); k.get('zayif') and cizgiler(c, [(2, 66), (0, 88), (-8, 108)], [(26, 60), (28, 86), (26, 110)], 3, ko)
 ELLER = dict(acik=([(6, -12), (-10, -15), (-27, -14), (-46, -11), (-62, -6), (-61, -1.5), (-48, -1), (-60, 3), (-58, 7), (-44, 6), (-52, 10), (-48, 13.6), (-32, 12), (-22, 13), (-14, 23), (-8, 25), (-5, 17), (6, 12)], [[(-46, -1), (-28, -2)], [(-44, 6), (-28, 4)]]),
     isaret=([(6, -12), (-12, -15), (-30, -14), (-50, -12.6), (-68, -10), (-69, -5.4), (-50, -4.6), (-34, -4), (-36, 3), (-32, 9), (-22, 13), (-8, 13), (6, 12)], [[(-34, -3), (-20, -3)], [(-35, 3), (-21, 3)]]),
-    tut=([(6, -12), (-10, -16), (-26, -15), (-34, -6), (-33, 6), (-26, 14), (-10, 15), (6, 12)], [[(-32, -7), (-18, -7)], [(-34, 0), (-18, 0)], [(-32, 7), (-18, 7)]]))
+    tut=([(6, -12), (-9, -15), (-24, -17), (-36, -13), (-44, -5), (-42, 1), (-34, 0), (-43, 5), (-39, 10), (-30, 8), (-33, 14), (-24, 17), (-12, 15), (6, 12)], [[(-34, 0), (-20, -2)], [(-30, 8), (-18, 6)], [(-10, -13), (-20, -7), (-31, -8)]]),
+    koy=([(6, -12), (-10, -17), (-30, -19), (-46, -11), (-53, 3), (-49, 6), (-41, -1), (-30, -4), (-24, 3), (-27, 13), (-23, 17), (-14, 11), (6, 12)], [[(-40, -4), (-26, -8)], [(-32, -5), (-20, -6)]]))
 def el(c, x, y, a, ten, poz='acik', k=1., ters=False):
     P, L = ELLER[poz]; c.save(); c.translate(x, y); c.rotate(a); c.scale(k, -k if ters else k); koy(c, yol(P), duz(ten), [(kar(ten, 'krem', .4), 2.6), (ten, 1.2)], (kar(ten, 'asi', .55), 1.2)); [ince(c, l, kar(ten, 'asi', .6), (.3, 1.2, .3)) for l in L]; c.restore()
-def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True, er=True):
+def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True, er=True, elsiz=False):
     """omuzdan ele: dirsek kendi bulunur; buk işareti dirseğin yönü. El her zaman kola bağlıdır."""
     k = KIM[kim]; ox, oy = omuz; dx, dy = uc[0]-ox, uc[1]-oy; d = math.hypot(dx, dy); a, b = L; m = (a+b)*.995; f = max(1., d/m); a, b = a*f, b*f; q = math.acos(max(-1, min(1, (a*a+d*d-b*b)/(2*a*max(d, 1e-6))))); t = math.atan2(dy, dx)+q*buk; ex, ey = ox+a*math.cos(t), oy+a*math.sin(t); s = math.atan2(uc[1]-ey, uc[0]-ex); bz = renk or k['bez']; koyu = kar(bz[0], 'toprak', .5)
-    el(c, uc[0], uc[1], math.degrees(s)+180+ela, k['ten'], poz, elk, elters)
+    elsiz or el(c, uc[0], uc[1], math.degrees(s)+180+ela, k['ten'], poz, elk, elters)
     wx, wy = uc[0]-4*math.cos(s), uc[1]-4*math.sin(s); p = birlestir(serit([(ox, oy), (ex, ey)], (w[0], w[0]*1.02, w[1])), daire(ox, oy, w[0]), daire(ex, ey, w[1]), serit([(ex, ey), (wx, wy)], (w[1], w[1]*.92, w[2])))
     if er: c.saveLayer(p.getBounds().makeOutset(8, 8))                                                                                # kol omuzda gövdenin kumaşına karışır
     koy(c, p, boya('kumas', bz, .5, math.degrees(s)+90, 0, 0, goz=0), [(koyu, 4.4), (bz[1], 2.8), (koyu, .8)])
     c.save(); c.clipPath(p, True); f = lambda u, q, X, Y, a_: (X[0]+(Y[0]-X[0])*u-math.sin(a_)*q, X[1]+(Y[1]-X[1])*u+math.cos(a_)*q); O, E_, W_ = (ox, oy), (ex, ey), (wx, wy)
     for i in range(4): q = (i-1.5)*.42; ince(c, [f(.1+.1*i, q*w[0], O, E_, t), f(.75, q*w[1]*1.3, O, E_, t), f(.12, q*w[1]*1.5, E_, W_, s), f(.85, q*w[2]*1.2, E_, W_, s)], koyu if i % 2 else bz[1], (.3, 2.4, 2., .3), .8)
     c.restore()
-    if er: r_ = a*(.6 if er is True else er); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), r_, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, .30, 1.]))); c.restore()
+    if er: r_ = a*(.46 if er is True else er); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), r_, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, .42, .92]))); c.restore()
     n = (-math.sin(s), math.cos(s)); ciz(c, cizgi([(wx+n[0]*w[2], wy+n[1]*w[2]), (wx-n[0]*w[2], wy-n[1]*w[2])]), k['kenar'], 6); return ex, ey
 def yarim(c, kim, x, y, k=1., ters=False, t=0., s=0, kollar=(), arka=(), egik=0., one=0., **y_):
     """bel üstü kişi. kollar: (omuz, uç, bük, {…}) öne; arka: gövdenin arkasına"""

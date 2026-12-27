@@ -2,7 +2,7 @@
 from su import *
 from su import _izgara
 def _gi(u): return u*u*(3-2*u)
-def damla(A, B, u, S, t, x=W/2, y=H/2, serpme=0, s=0, ters=False):
+def damla(A, B, u, S, t, x=W/2, y=H/2, serpme=0, s=0, ters=False, esnek=1.):
     """B bir damlanın içinde açılır, A kenara itilip ince damar olur. serpme: önce küçük damlalar serpilir"""
     m = Harita(S, A.shape[1]/S, A.shape[0]/S); m.dalga(t*1.7, 5*math.sin(u*math.pi)); R_ = math.hypot(max(x, W-x), max(y, H-y))*1.12; M = np.zeros_like(m.x); r = np.random.default_rng(s+5); D = []
     for i in range(serpme): z = .05+.38*i/serpme; D.append((r.uniform(60, W-60), r.uniform(50, H-50), z, r.uniform(70, 210)))
@@ -10,6 +10,7 @@ def damla(A, B, u, S, t, x=W/2, y=H/2, serpme=0, s=0, ters=False):
     for X, Y, z, b in sorted(D, key=lambda q: -q[2]):
         v = max(0, (u-z)/(1-z)); q = R_*v**1.55 if b is None else b*(1-(1-min(1, v*2.6))**3)
         if q > 1: k = m.damla(X, Y, q); M = np.maximum(M, k)
+    if esnek < 1: m.x = (xs+(m.x-xs)*esnek).astype(f32); m.y = (ys+(m.y-ys)*esnek).astype(f32)                                        # yüz bükülmesin
     O = karistir(m.bas(A), B, M); e = cv2.GaussianBlur(M, (0, 0), 5*S); kn = np.clip(4*e*(1-e), 0, 1)**3; return _kenar(O, kn.astype(f32), np.array(rgb('krem'), f32))
 @njit(parallel=True, fastmath=True, cache=True)
 def _kenar(O, k, c):
@@ -54,7 +55,12 @@ def kalk(A, B, u, S, t):
     """kâğıt sudan kaldırılır: yukarı çekilir, altından su yüzü (B) çıkar"""
     h, w = A.shape[:2]; X, Y = _izgara(w, h, S); v = _gi(u); on = H*1.16-(H*1.34)*v+18*np.sin(X*.0036+.8); d = on-Y; m = np.clip(d/3+.5, 0, 1).astype(f32); M = np.array([[1, 0, 0], [0, 1, -90*v*S]], f32); K = cv2.warpAffine(A, M, (w, h), borderMode=cv2.BORDER_REPLICATE); k = np.exp(-(np.clip(d, 0, None)/60)**2)
     K = np.clip(K*(1-.28*np.exp(-((d-86)/40)**2))[..., None]+k[..., None]*24, 0, 255).astype(np.uint8); g = 1-.45*np.exp(-np.clip(-d, 0, None)/80); return karistir(np.clip(B*g[..., None], 0, 255).astype(np.uint8), K, m)
-def erit(A, B, u, S, t):
+def erit(A, B, u, S, t, guc=26):
     """su bulanır, durulunca öteki resimdir"""
-    g = 26*math.sin(u*math.pi); a = Harita(S, A.shape[1]/S, A.shape[0]/S).dalga(t*2.1, g*.6); return karistir(a.bas(A), a.bas(B), _gi(u))
-GEC = dict(damla=damla, tarak=tarak, girdap=girdap, bat=bat, kagit=kagit, kalk=kalk, erit=erit)
+    g = guc*math.sin(u*math.pi); a = Harita(S, A.shape[1]/S, A.shape[0]/S).dalga(t*2.1, g*.6); return karistir(a.bas(A), a.bas(B), _gi(u))
+def kap(A, B, u, S, t, x=W/2, y=H, rx=600, ry=143, ters=False):
+    """çanağın suyu: A küçülüp kabın içine iner, çevresinde B kalır. ters: B kabın suyundan açılır, bütün kareyi kaplar"""
+    if ters: return kap(B, A, 1-u, S, t, x, y, rx, ry)
+    v = _gi(u); R1 = 1500*(rx/1500)**v; R2 = 1500*(ry/1500)**v; q = v**1.2; X0 = W/2+(x-W/2)*q; Y0 = H/2+(y-H/2)*q; m = Harita(S, A.shape[1]/S, A.shape[0]/S); X, Y = m.x.copy(), m.y.copy(); dx, dy = X-X0, Y-Y0; ks = max(R1/1500, .30); d = np.sqrt((dx/R1)**2+(dy/R2)**2); th = np.arctan2(dy, dx); d = d*(1+.012*np.sin(th*5+t*2)+.008*np.sin(th*9-t*3))
+    m.x = (W/2+dx/ks).astype(f32); m.y = (H/2+dy/ks/max(.34, (R2/R1))*1.0 if R2 < R1 else H/2+dy/ks).astype(f32); O = m.bas(A); w = np.clip((1-d)*min(R1, R2*2)/3+.5, 0, 1)*(1-_gi(max(0, (u-.86)/.14))); O = karistir(B, O, w.astype(f32)); e = np.exp(-(((1-d)*min(R1, R2*2)-7)/9)**2)*(1-_gi(max(0, (u-.86)/.14)))*min(1, u*8); return _kenar(O, e.astype(f32), np.array(rgb('krem'), f32))
+GEC = dict(kap=kap, damla=damla, tarak=tarak, girdap=girdap, bat=bat, kagit=kagit, kalk=kalk, erit=erit)

@@ -29,15 +29,16 @@ def kiyi(k, t):
         if a <= t < b+.1:
             r = _rs(i+31); n = 9
             for j in range(n):
-                x = 130+j*98+r.uniform(-14, 14); y = 700-34*math.sin(j*1.9+i)+(j % 2)*56; v = adim(t, a+j*.09, a+.5+j*.09); bat_ = d
+                x = 130+j*98+r.uniform(-14, 14); y = 700-34*math.sin(j*1.9+i)+(j % 2)*56; v = adim(t, a+j*.09, a+.5+j*.09) if i < 3 else adim(t, a+.35+(8-j)*.46, a+.6+(8-j)*.46)
                 if i < 3: c.save(); c.translate(0, 0); bel(c, v, x, y, lambda: (tapinak(c, x, y, 1.25, 'krem', YAPI[i][0], 5, 90, 46) if j == 4 else ev(c, x, y, 2.6+.5*(j % 3 == 0), *YAPI[i], ters=j % 2 > 0))); c.restore()
-                else: v > 0 and _oyuncak(c, x, y-60*(1-cik(v)), 1., j)
+                else: v > 0 and _oyuncak(c, x, y, 1., j)
     if t > T[3][0]-.2:                                                                                                                  # çocuk eli son evleri kurar; aşağıdan gelir, gökten gelen el tanrı eli gibi okunuyordu
-        a = T[3][0]; j = min(8, (t-a)/.09/6); h = ara(t, a-.2, a+.4); g = ara(t, a+4.6, a+6); X = 160+j*98; c.save(); c.translate(X-20+90*math.sin(t*3)*.12, 650-14*abs(math.sin(t*5.2))+(1-h)*700+g*760); c.scale(2.1, 2.1); kol(c, 'cocuk', (-250, 330), (0, 0), 1, L=(210, 200), w=(40, 30, 21), poz='tut', ela=0, elters=False); c.restore()
-    y0 = 860-330*su_; dalgalar(c, t, y0, n=5, dy=70, hiz=1+su_*.5)
+        a = T[3][0]; q = max(0, min(8, (t-a-.35)/.46)); i0 = int(q); f = yumusak((q-i0)/.8); r = _rs(34); XY = [(130+m*98+r.uniform(-14, 14), 700-34*math.sin(m*1.9+3)+(m % 2)*56) for m in range(9)]; A, B = XY[8-i0], XY[max(0, 7-i0)]; g = ara(t, a+.35+8.3*.46, a+5.6); X = A[0]+(B[0]-A[0])*f-900*g-900*(1-ara(t, a-.35, a+.25)); Y = A[1]+(B[1]-A[1])*f-40*math.sin(math.pi*f)                # yandan uzanan çocuk eli evleri tek tek bırakır (aşağıdan kalkan kol boğulan birini andırıyordu)
+        q < 8 and _oyuncak(c, X, Y-4, 1., 8-i0-(f > .5)); c.save(); c.translate(X-34, Y-66); c.scale(-2.1, 2.1); kol(c, 'cocuk', (500, 130+6*math.sin(t*1.3)), (0, 0), 1, er=False, L=(270, 250), w=(40, 30, 19), poz='tut', ela=16, elters=False); c.restore()
+    y0 = 860-330*su_
     if su_ > .02:                                                                                                                       # köpüklü tepe
-        for i in range(12): x = -40+i*180+30*math.sin(t*1.4+i); r_ = (34+16*math.sin(i*2.3))*su_; c.drawPath(serit(yay(x, y0-10+12*math.sin(x*.005+t), r_, 160, 420, 1.), (2, 7, 5, 1), 18), duz('krem'))
-    c.restore()
+        for i, (x_, h_) in enumerate(((-260, 330), (330, 450), (960, 360), (1640, 430))): h = h_*su_*(1+.06*math.sin(t*2+i)); kivrik(c, x_+300*(1-su_)+40*math.sin(t*.9+i), y0+.30*h, h, 1, t, s=i, n=4, en=1.25, kal=1.5)
+    dalgalar(c, t, y0, n=5, dy=70, hiz=1+su_*.5); c.restore()
 def _oyuncak(c, x, y, k, j):
     """çocuğun yaptığı ev: eğri büğrü, tek çizgi"""
     yer(c, x, y, k*2.4, (-7, 5, -4, 8, -6, 3, 7, -5, 4)[j]); r_ = ('mercan', 'zirnik', 'yesim', 'gul', 'acik')[j % 5]; koy(c, yol([(-15, 0, 1), (-16, -20, 1), (14, -22, 1), (15, 1, 1)]), duz('krem'), (), (r_, 3)); koy(c, yol([(-20, -19, 1), (0, -38, 1), (19, -21, 1)]), duz(r_), (), (kar(r_, 'toprak', .4), 2)); ciz(c, dik(-5, -11, 8, 11), kar(r_, 'toprak', .4), 2); c.restore()
@@ -54,5 +55,5 @@ def yazi_duvar(k, t):
             if j/16 > yz: break
             x = 74+j*120+v*46*math.sin(t*.8+i+j*.4); im_(c, YAZI[(i*5+j*3) % 8], x, f(x)+4, 2.35, ('asi', 'civit', 'toprak')[(i+j) % 3] if v < .5 else kar('civit', 'krem', yumusak((v-.5)*2)))
     s = ara(t, a-1.2, a-.2)*(1-ara(t, r_+.4, r_+1.8))                                                                    # rahibin eli satırı izler
-    if s > 0: hx = 420+900*ara(t, a-.2, r_+.9); hy = 560+18*math.sin(t*1.3); c.save(); c.translate(hx, hy+(1-s)*700); c.scale(2.7, 2.7); kol(c, 'rahip', (190, 210), (0, 0), 1, L=(170, 170), w=(42, 34, 24), poz='isaret', ela=0); c.restore()
+    if s > 0: hx = 420+900*ara(t, a-.2, r_+.9); hy = 560+18*math.sin(t*1.3); c.save(); c.translate(hx, hy+(1-s)*700); c.scale(2.7, 2.7); kol(c, 'rahip', (430, 470), (0, 0), 1, L=(345, 330), w=(52, 40, 25), poz='isaret', ela=0, er=False); c.restore()
     c.restore()

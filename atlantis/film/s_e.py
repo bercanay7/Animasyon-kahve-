@@ -160,8 +160,8 @@ def platon(k, t):
         if v <= 0: continue
         x, y = 190+(i % 2)*92, 250+(i//2)*104; [ciz(c, cizgi(P[:max(2, int(len(P)*v+.99))]), 'civit', 3.4) for P in ([(x-34, y, 1), (x-22, y+15), (x+20, y+15), (x+36, y-4, 1)], [(x, y+8), (x, y-34)], [(x, y-32), (x+22, y-20), (x, y-8)]) if i < 5 or P[0][0] == x-34]
     c.restore(); bs = ara(t, ks+.1, ks+1.2); w = ara(t, tm-.4, tm+.2); f_ = min(5, max(0, (t-tm+.1)/.18)); i = min(4, int(f_)); f_ = yumusak(f_-i); gx, gy = [p*(1-f_)+q_*f_ for p, q_ in zip((190+(i % 2)*92, 250+(i//2)*104), (190+((i+1) % 2)*92, 250+((i+1)//2)*104))]; hx, hy = uc[0]*(1-w)+gx*w, uc[1]*(1-w)+gy*w
-    kalem(c, hx+(1090-hx)*bs, hy+(930-hy)*bs+3*math.sin(t*14)*(1-bs), -34, 1.05, 'platon', t, omuz=(1470, 930)); c.restore()
+    kalem(c, hx+(1090-hx)*bs, hy+(930-hy)*bs+3*math.sin(t*14)*(1-bs), -34, 1.05, 'platon', t, omuz=(1505, 850), er=.42); c.restore()
 def ekle(ek):
     z, k = Z, kel
-    ek('felaket', felaket, z['E01'][0]-1.0, 'damla', 2.2, x=960, y=880, par=.10); ek('ordu', ordu, z['E04'][0]-1.1, 'bat', 1.8, par=.06); ek('dip', dip, z['E05'][0]-.7, 'bat', 1.9, par=.05); ek('dag', dag, z['E06'][0]-1.5, 'bat', 2.6)
+    ek('felaket', felaket, z['E01'][0]-1.0, 'damla', 2.2, x=960, y=880, par=.10); ek('batis', s_h.batis, k('E02', 'seller')+.1, 'erit', 1.0, par=.05); ek('ordu', s_h.ordu, z['E04'][0]-1.0, 'bat', 1.8, par=.06); ek('dip', dip, z['E05'][0]-.7, 'bat', 1.9, par=.05); ek('dag', dag, z['E06'][0]-1.5, 'bat', 2.6)
     ek('siir', siir, z['F01'][0]-1.2, 'damla', 1.9, x=1010, y=900); ek('el_ele', el_ele, z['F02'][0]-.6, 'tarak', 2.0, aci=0); ek('torun', torun, k('F02', 'Doksanına')-.5, 'damla', 1.7, x=960, y=700); ek('platon', platon, z['F03'][0]-.8, 'damla', 1.9, x=1010, y=300)

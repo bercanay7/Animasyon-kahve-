@@ -109,7 +109,7 @@ def pinarlar(c, t, u):
     """sıcak ve soğuk iki kaynak"""
     for x, r1, r2, sicak in ((-66, 'nar', 'gul', 1), (68, 'mavi', 'acik', 0)):
         yer(c, x, 92, u*.92); koy(c, daire(0, 0, 21, 11), duz('krem'), [('tunc', 1.4)], ('toprak', 1)); koy(c, daire(0, -1, 16, 7.5), duz(r1), [(r2, 3), ('krem', 1)])
-        for i in range(3): q = (t*.8+i/3) % 1; ciz(c, cizgi([(-6+6*i, -4-q*22), (-3+6*i+3*math.sin(t*2+i), -12-q*24), (-7+6*i, -20-q*26)]), 'beyaz' if sicak else r2, 2.4, (1-q)*q*3.4)
+        for i in range(3): q = (t*(.55 if sicak else .9)+i/3) % 1; h_ = 1.5 if sicak else .8; c.drawPath(serit([(-8+8*i, -4-q*30*h_), (-2+8*i+5*math.sin(t*1.7+i), -16-q*34*h_), (-9+8*i-4*math.sin(t*1.3+i), -28-q*38*h_)], (.4, 3.6 if sicak else 2., .3), 12), duz('beyaz' if sicak else r2, min(1, (1-q)*q*4.4)))
         c.restore()
 def halkali(c, t=0., parla=1., gemi_=1., fil_=1., halka_=1., kopru=1., sur=1., saray_=1., evler=1., pinar=1.):
     r = _rs(9); D = daire(0, 0, 400); K = ('kum', 'kiremit', 'bal', 'krem', 'zeytin'); c.save(); c.clipPath(D, True); h = [1-(1-sira(halka_, i, 4, .45))**3 for i in range(4)]
@@ -133,7 +133,7 @@ def halkali(c, t=0., parla=1., gemi_=1., fil_=1., halka_=1., kopru=1., sur=1., s
             N.append((y+9, 'e' if z[0] < .68 else 's', x+z[1]*14-7, y+9+z[2]*14-7, k_*(.9+.25*z[3]), i))
     if sur > .9: N += [(R_*math.sin(math.radians(a)), 'k', R_*math.cos(math.radians(a))*(.62 if R_ < 200 else .42), R_*math.sin(math.radians(a))+14, 1.25, 0) for a, R_ in ((116, HR[1]), (64, HR[1]), (120, HR[3]), (60, HR[3]))]
     if fil_ > 0:
-        for i, (a0, yon) in enumerate(((292, 1), (158, -1), (3, 1), (20, 1), (39, 1))): a = math.radians(a0+(yon*6*math.sin(t*.25+i) if i < 2 else -1.6*(t % 60)+48)); N += [(222*math.sin(a)+16, 'f', 222*math.cos(a), 222*math.sin(a)+16, (.82, .82, .92, .74, .86)[i], i+1)] if i < 2 or -75 < math.degrees(a) < 75 else []
+        for i, (a0, yon) in enumerate(((292, 1), (158, -1), (3, 1), (20, 1), (39, 1))): a = math.radians(a0+(yon*6*math.sin(t*.25+i) if i < 2 else -1.6*(t % 60)+48)); N += [(222*math.sin(a)+16, 'f', 222*math.cos(a), 222*math.sin(a)+16, (.62, .62, .70, .56, .65)[i], i+1)] if i < 2 or -75 < math.degrees(a) < 75 else []
     n = len(N)
     for j, (y_, q, x, y, k_, i) in enumerate(sorted(N)):
         f = (lambda: ev(c, x, y, k_, ('gulbahar', 'kiremit', 'nar')[i % 3], 'beyaz', i % 2 > 0)) if q == 'e' else (lambda: servi(c, x, y, k_*.8)) if q == 's' else (lambda: kule(c, x, y, k_)) if q == 'k' else (lambda: fil(c, x, y, k_, t*1.3, i, i >= 3)); bel(c, sira(evler, j, n) if q in 'es' else fil_ if q == 'f' else 1, x, y, f)
