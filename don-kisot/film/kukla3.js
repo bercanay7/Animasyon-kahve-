@@ -1,7 +1,8 @@
 // Yan kişiler (papaz, berber, yeğen, kâhya, Karrasko, doktor, soylu, tüccarlar, köylü kızları) ve ek duruşlar.
 // Hepsi aynı kalıptan: gövde + kafa + saç/şapka + iki kol (+ iki bacak). Yan görünüş +x'e bakar; sola bakacaksa sol(T).
 const sol = T => M.zincir(T, M.olcek(-1, 1, 1));
-const dik = (x, z, u, y = 0) => M.zincir(M.yer(x, y, z), M.dx(-(1 - u) * Math.PI / 2)); // yatıktan dikeye kalkan yer
+const kalkY = u => .17 * Math.sin(kis(1 - u) * Math.PI / 2); // yatarken biraz yükselir: arka katlar yere gömülüp başsız elbise gibi kalmasın
+const dik = (x, z, u, y = 0) => M.zincir(M.yer(x, y + kalkY(u), z), M.dx(-(1 - u) * Math.PI / 2)); // yatıktan dikeye kalkan yer
 const KSI = {
   papaz: { tip: 'cubbe', r: '#37323f', r2: '#47414f', ten: '#d9a881', bu: .055, sac: '#8b8378', sap: 'bonet', sapR: '#2b2733' },
   berber: { tip: 'erkek', r: '#8a6a4c', r2: '#efe6d2', ten: '#cf9a6c', bu: .075, sac: '#5b4433', sap: 'kel', on: 1, biyik: '#4a3527', bac: '#4b5a66' },
