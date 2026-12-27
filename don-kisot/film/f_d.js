@@ -28,7 +28,7 @@ function citD(t, Z) { const [X, ZZ] = CIT, Y0 = ovaY(X, ZZ) - .02, c = Motor.ciz
   if (yat > 0) cift(yum(ara(Z.gece + .3, Z.gece + 1.3, t))) && 0;
   if (KARIS.yan && t > Z.gece + .3) return ovaD(t, Z);
   const k = kamF([kam(Z.bas - .2, [X + .2, Y0 + 7.2, ZZ + 7.5], [X + .1, Y0 + 9.4, ZZ - 4], 46, 14, .4), kam(Z.bas + 1.4, [X + .1, Y0 + 3.2, ZZ + 7.4], [X, Y0 + 2.2, ZZ - 1], 42, 8, .5), kam(Z.on + .3, [X - .5, Y0 + 1.55, ZZ + 4.7], [X - .75, Y0 + 1.02, ZZ], 37, 5.0, .7), kam(Z.sa + .4, [X - .05, Y0 + 1.60, ZZ + 4.5], [X - .10, Y0 + 1.12, ZZ], 37, 4.6, .7), kam(Z.ada + .4, [X - .10, Y0 + 1.68, ZZ + 3.7], [X - .12, Y0 + 1.30, ZZ], 38, 3.75, .9), kam(Z.gece, [X - .08, Y0 + 1.62, ZZ + 3.8], [X - .10, Y0 + 1.30, ZZ], 38, 3.85, .8), kam(Z.gece + 1.2, [X + .8, Y0 + 1.7, ZZ + 6.4], [X + .8, Y0 + 1.5, ZZ], 40, 6.8, .5)], t);
-  perdeDuman(k, t, ara(Z.bas - .1, Z.bas + .75, t), ara(Z.bas + 1.0, Z.bas + 2.1, t));
+  if (t < Z.bas + 2.2) k.odakGuc *= yum(ara(Z.bas + 1.4, Z.bas + 2.2, t)); perdeDuman(k, t, ara(Z.bas - .1, Z.bas + .75, t), ara(Z.bas + 1.0, Z.bas + 2.1, t));
   const I = isikK2({ ...SABAH, gunes: [-.45, .85, .60] }, GECED, yum(ara(Z.gece, Z.gece + 1.1, t))); return Motor.bitir({ ...I, golgeMerkez: [X, Y0 + .8, ZZ], golgeYari: 4.2, kose: .34, ...k }); }
 // gece yürüyüşü, değirmenlerin doğuşu, hücum, düşüş
 const LX = 2.45; // mızrak ucunun atlı orijinine uzaklığı
