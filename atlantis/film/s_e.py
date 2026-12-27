@@ -5,6 +5,7 @@ from s_b2 import kagit_zemin
 from s_b import tekne
 from s_a import L, Rr
 from gecis import GEC
+from su import _izgara
 AKSAM = ('lacivert', 'mavi', 'civit', 'turkuaz', 'gece'); GECE = ('civit', 'gece', 'lacivert', 'gece', 'civit')
 def _koyult(I, d, renk='gece'):
     """derine indikçe ışık azalır"""
@@ -65,12 +66,12 @@ def ordu(k, t):
 def dip(k, t):
     """denizin dibi: altınla toprak yan yana yatar, sonra ayırt edilmez"""
     S = k.S; a, b = Z['E05']; am = kel('E05', 'Ama'); hk = kel('E05', 'Haklıydılar'); kz = kel('E05', 'kazandılar'); sn = kel('E05', 'sonra'); v = ara(t, am-.4, b+1.4); z = 1.16-.16*ara(t, a-1, b)
-    g1 = Kat(S); g1.c.drawPaint(boya('gelgit', ('altin', 'zirnik', 'bal', 'isik', 'tunc'), 1.5, 0, 0, 60)); A = g1.al(); g2 = Kat(S); g2.c.drawPaint(boya('iri', ('kiremit', 'kum', 'zeytin', 'bal', 'toprak'), 1.4, 0, 0, 0)); B = g2.al()
+    g1 = Kat(S); g1.c.drawPaint(boya('gelgit', ('altin', 'zirnik', 'bal', 'isik', 'tunc'), 1.5, 0, 0, 60)); A = g1.al(); g2 = Kat(S); g2.c.drawPaint(boya('tarakli', ('toprak', 'bal', 'kum', 'toprak', 'tunc'), 2.0, 0, 0, 0)); B = g2.al()
     m = Harita(S); m.kamera(960, 540, z); m.girdap(960, 560, 2.3*v, 620); m.girdap(430, 330, -1.3*v, 330); m.girdap(1500, 800, -1.5*v, 360); m.tarak(8, 150, 0, 120*v, 34)
-    e = 960+120*np.sin(m.y*.0058+.6)+34*np.sin(m.y*.017); M = np.clip((m.x-e)/3+.5, 0, 1).astype(f32); O = karistir(m.bas(A), m.bas(B), M); ed = np.exp(-((m.x-e)/9)**2)[..., None]; O = np.clip(O*(1-ed)+np.array((*rgb('krem'), 255), f32)*ed, 0, 255).astype(np.uint8)
+    e = 1120-.33*m.y+15*np.sin(m.y*.046); M = np.clip((m.x-e)/3+.5, 0, 1).astype(f32); O = karistir(m.bas(A), m.bas(B), M); ed = np.exp(-((m.x-e)/9)**2)[..., None]; O = np.clip(O*(1-ed)+np.array((*rgb('krem'), 255), f32)*ed, 0, 255).astype(np.uint8)
     q = Kat(S); c = q.c; bt = ara(t, sn-.2, b+1.8); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540)
     c.save(); c.translate(560, 620); c.rotate(-16); koy(c, yol([(-150, 70, 1), (-176, -66, 1), (-92, -8), (-56, -118, 1), (0, -24), (56, -118, 1), (92, -8), (176, -66, 1), (150, 70, 1), (0, 96)]), boya('kumlu', ALTIN, .6), [('isik', 7), ('altin', 3)], ('tunc', 3)); [koy(c, daire(x, 34, 13), duz('nar'), [('gul', 3)], ('tunc', 1)) for x in (-92, 0, 92)]; c.restore()
-    kalkan(c, 1350, 600, 178, 0, .93); isik_hale(c, 1290, 520, 190, 'isik', .65*(gecis_(t, hk, kz+1.4)))
+    kalkan(c, 1350, 600, 178, 3, .93); isik_hale(c, 1290, 520, 190, 'isik', .65*(gecis_(t, hk, kz+1.4)))
     c.restore(); O = ustune(O, q.al())
     if bt > 0: O = Harita(S).girdap(960, 600, 1.5*bt, 560).tarak(0, 92, 18*bt, 210*bt, 24).tarak(90, 116, 0, 70*bt, 22).bas(O)                       # taç da kalkan da aynı çamura taranır
     x, y = m.w, m.h; X, Y = np.meshgrid(np.linspace(0, W, x, dtype=f32), np.linspace(0, H, y, dtype=f32)); isik = .50+.34*np.exp(-((X-960-240*math.sin(t*.25))/620)**2)+.10*np.sin(X*.006+Y*.002+t*.8)*np.sin(X*.0023-t*.5); isik = isik*(1-.42*ara(t, sn, b+1.5)); C = np.array((*rgb('mavi'), 255), f32)*.62; O = O.astype(f32)*isik[..., None]+C*(.40+.16*(Y/H))[..., None]*(1-.2*ara(t, sn, b+1.5)); return np.clip(O[..., :3], 0, 255).astype(np.uint8)
@@ -80,8 +81,8 @@ def dag(k, t):
     dalgalar(c, t, 610, n=3, dy=74, hiz=.6); [koy(c, yol([(x-w, 650, 1), (x-w*.5, 604), (x, 575-h), (x+w*.5, 606), (x+w, 650, 1)]), duz(kar('fistik', 'acik', .45)), [('krem', 5)]) for x, w, h in ((180, 170, 20), (520, 90, 0))]
     koy(c, yol([(330, 1300, 1), (420, 930), (640, 800), (930, 745), (1250, 720), (1560, 735), (1840, 700), (2060, 690), (2060, 1300, 1)]), boya('iri', ('fistik', 'zeytin', 'kum', 'bal', 'yesil'), 1.35, 10, 0, 0), [('krem', 11), ('zeytin', 5)], ('yesil', 2)); zeytin(c, 1690, 735, 6.4, s=4); r = _rs(3)
     for i in range(30): x = r.uniform(640, 1900); y = r.uniform(830, 1060); [koy(c, daire(x+7*math.cos(q*1.257), y+7*math.sin(q*1.257), 5), duz(('nar', 'beyaz', 'gul', 'zirnik')[i % 4])) for q in range(5)]; c.drawPath(daire(x, y, 3.6), duz('altin'))
-    coban_(c, 1440, 800, 7.2, t); u = ara(t, ad-.4, ad+2.2); x = 2050-470*u; insan(c, x, 818-10*abs(math.sin(t*7))*(1-u), 4.7, 'nar', t*2.2 if u < 1 else t, 2, .9*(1-u), True, sac='toprak')
-    X, Y = 1010, 902; c.save(); c.translate(X, Y); koy(c, yol([(-196, -6), (-150, 62), (0, 88), (150, 62), (196, -6)]), boya('bulbul', ('kiremit', 'asi', 'bal', 'kum', 'krem'), 1.), [('tunc', 14), ('isik', 5)], ('is_', 2)); koy(c, daire(0, -8, 200, 47), duz('tunc'), [('isik', 5)], ('is_', 2)); p = daire(0, -6, 178, 37); c.drawPath(p, boya('dalga', DENIZ, .4, 0, t*20)); iç = 3; [ciz(c, daire(-96+iç*8, -4, 14+30*((t*.7+i/3) % 1), (14+30*((t*.7+i/3) % 1))*.24), 'krem', 1.8, 1-((t*.7+i/3) % 1)) for i in range(3)]; c.restore()
+    coban_(c, 1440, 800, 7.2, t); u = adim(t, ad-.6, ad+2.3); x = 2050-470*u; insan(c, x, 818, 4.7, 'nar', t*2.0 if u < 1 else t, 2, 1.1 if u < 1 else 0, True, sac='toprak')
+    X, Y = 1010, 902; c.save(); c.translate(X, Y); koy(c, yol([(-206, -10), (-168, 52), (0, 84), (168, 52), (206, -10)]), boya('bulbul', ('bal', 'kum', 'kiremit', 'krem', 'asi'), 1.2, 120, 80, -60), [('tunc', 10), ('isik', 4)], ('is_', 2)); koy(c, daire(0, -12, 214, 62), duz('tunc'), [('isik', 6)], ('is_', 2)); koy(c, daire(0, -11, 188, 49), boya('bulbul', ('bal', 'kum', 'kiremit', 'krem', 'asi'), 1.2, 120, 80, -60), [('toprak', 4)]); p = daire(0, -2, 150, 33); c.save(); c.clipPath(daire(0, -11, 188, 49), True); koy(c, p, boya('dalga', DENIZ, .4, 0, t*20), [('krem', 3)]); c.restore(); c.drawPath(serit([(-62, -36), (-30, -70), (34, -72), (64, -38)], (7, 11, 11, 7), 24), duz('is_')); c.drawPath(serit([(-62, -37), (-30, -72), (34, -74), (64, -39)], (4, 7.5, 7.5, 4), 24), duz('asi')); iç = 3; [ciz(c, daire(-96+iç*8, -4, 14+30*((t*.7+i/3) % 1), (14+30*((t*.7+i/3) % 1))*.24), 'krem', 1.8, 1-((t*.7+i/3) % 1)) for i in range(3)]; c.restore()
     for i, (x, y, kk, tr) in enumerate(((742, 905, 7.4, False), (1300, 922, 7.8, True), (640, 990, 7.0, False))): dy = 5*math.sin(t*2.2+i)*(i < 2); koyun(c, x, y+dy*.4, kk, t, i, tr)
     c.restore()
 def siir(k, t):
@@ -135,7 +136,7 @@ def torun(k, t):
     if u <= 0: return A
     m = Kat(k.S); _torun(m.c, t, 1); B = m.al()[..., :3].copy()
     if u >= 1: return B
-    z, X, Y = _torun_kam(t); return GEC['girdap'](A, B, u, k.S, t, x=960+(1430-X)*z, y=540+(450-Y)*z, tur=1.1, r=270*z)
+    x, y = _izgara(m.w, m.h, k.S); e = 1190-1400*u+22*np.sin(x*.006+t*1.6)+11*np.sin(x*.017-t*2.2); O = karistir(A, B, np.clip((y-e)/3+.5, 0, 1).astype(f32)); q = np.exp(-((y-e-6)/6)**2)[..., None]*.9; return np.clip(O*(1-q)+np.array(rgb('krem'), f32)*q, 0, 255).astype(np.uint8)                       # yıllar su gibi yükselir: çocuk ayaktan başa adam olur
 def _torun_kam(t): yl, b = kel('F02', 'Yıllar'), Z['F02'][1]; g = ara(t, yl-.3, b+1.4); return 1.02+.30*g, 960+130*g, 540+50*g
 def _torun(c, t, son):
     b = Z['F02'][1]; dk = kel('F02', 'Doksanına'); on = kel('F02', 'on yaşındaki'); tk = kel('F02', 'Çocuk'); yl = kel('F02', 'Yıllar'); z, X, Y = _torun_kam(t); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-X, -Y); c.drawPaint(boya('kumas', ('gul', 'krem', 'mercan', 'krem', 'gul') if not son else ('acik', 'krem', 'mavi', 'gumus', 'acik'), 2.0, 90, 0, 0)); isik_hale(c, 930, 560, 820, 'isik', .6)
@@ -145,8 +146,9 @@ def _torun(c, t, son):
     else: yarim(c, 'cocuk', 1430, 452, 2.15, False, t, 1, egik=-8-4*pul, kas=.5+.4*pul, goz_=1.1, bak=-.75, agiz=.5*pul)
     canak(c, 955, 800, 1.7, t, can*(1-.55*pul)+.10*pul, .4+.5*can+.3*g)
     if not son:
-        c.save(); c.translate(470, 330); c.scale(-2.35, 2.35); kol(c, 'dede', (-46, 206), (-116-14*can, 236-26*can*math.sin(t*1.1)), -1, L=(112, 112), w=(34, 25, 17.5), poz='acik', ela=-20, elters=True, er=.45); c.restore()
-        c.save(); c.translate(1430, 452); c.scale(2.15, 2.15); kol(c, 'cocuk', (-34, 196), (-88-34*pul, 214-20*pul), -1, L=(84, 80), w=(29, 21, 15), poz='acik', ela=-30-14*pul, er=.45); c.restore()
+        c.save(); c.translate(470, 330); c.scale(-2.35, 2.35); kol(c, 'dede', (-46, 206), (-116-14*can, 236-26*can*math.sin(t*1.1)), -1, L=(66, 64), w=(34, 25, 17.5), poz='acik', ela=-20, elters=True, er=.34); c.restore()
+        c.save(); c.translate(1430, 452); c.scale(2.15, 2.15); kol(c, 'cocuk', (-34, 196), (-88-34*pul, 214-20*pul), -1, L=(58, 54), w=(29, 21, 15), poz='acik', ela=-30-14*pul, er=.34); c.restore()
+    if son: c.save(); c.translate(1430, 382); c.scale(2.3, 2.3); kol(c, 'genc', (-40, 204), (-98, 212+3*math.sin(t*1.2)), -1, L=(58, 54), w=(33, 24, 17), poz='acik', ela=-26, er=.34); c.restore()
     c.restore()
 def platon(k, t):
     """köprüler, kanallar, duvarlar; ölçüsüyle. Sonra kalem durur."""
@@ -163,5 +165,5 @@ def platon(k, t):
     kalem(c, hx+(1090-hx)*bs, hy+(930-hy)*bs+3*math.sin(t*14)*(1-bs), -34, 1.05, 'platon', t, omuz=(1505, 850), er=.42); c.restore()
 def ekle(ek):
     z, k = Z, kel
-    ek('felaket', felaket, z['E01'][0]-1.0, 'damla', 2.2, x=960, y=880, par=.10); ek('batis', s_h.batis, k('E02', 'seller')+.1, 'erit', 1.0, par=.05); ek('ordu', s_h.ordu, z['E04'][0]-1.0, 'bat', 1.8, par=.06); ek('dip', dip, z['E05'][0]-.7, 'bat', 1.9, par=.05); ek('dag', dag, z['E06'][0]-1.5, 'bat', 2.6)
-    ek('siir', siir, z['F01'][0]-1.2, 'damla', 1.9, x=1010, y=900); ek('el_ele', el_ele, z['F02'][0]-.6, 'tarak', 2.0, aci=0); ek('torun', torun, k('F02', 'Doksanına')-.5, 'damla', 1.7, x=960, y=700); ek('platon', platon, z['F03'][0]-.8, 'damla', 1.9, x=1010, y=300)
+    ek('felaket', felaket, z['E01'][0]-1.0, 'kap', 2.4, x=1034, y=975, rx=467, ry=112, ters=True, par=.10); ek('batis', s_h.batis, k('E02', 'seller')+.1, 'erit', 1.0, par=.05); ek('ordu', s_h.ordu, z['E04'][0]-1.0, 'bat', 1.8, par=.06); ek('dip', dip, z['E05'][0]-.7, 'bat', 1.9, par=.05); ek('dag', dag, z['E06'][0]-1.5, 'bat', 2.6)
+    ek('siir', siir, z['F01'][0]-1.2, 'kap', 2.2, x=1010, y=900, rx=150, ry=33, ters=True); ek('el_ele', el_ele, z['F02'][0]-.6, 'tarak', 2.0, aci=0); ek('torun', torun, k('F02', 'Doksanına')-.5, 'damla', 1.7, x=960, y=700, esnek=.2); ek('platon', platon, z['F03'][0]-.8, 'kap', 2.2, x=782, y=817, rx=314, ry=83, ters=True)

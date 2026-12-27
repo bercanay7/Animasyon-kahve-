@@ -19,7 +19,7 @@ def liman_b(k, t):
         for i in range(26):
             u = ((t-yz+.9)*.40-i*.030); 
             if not 0 < u < 1: continue
-            s_ = _rs(i); x0 = (-80, 2000)[i % 2]; y0 = s_.uniform(560, 1000); x1, y1 = 960+s_.uniform(-150, 150), 510; e = yumusak(u); x = x0+(x1-x0)*e; y = y0+(y1-y0)*e-90*math.sin(e*math.pi); kk = 2.3-1.2*e; koy(c, dik(x-24*kk, y-16*kk, 48*kk, 30*kk, 4), duz(('nar', 'yesim', 'mor', 'zeytin', 'mercan', 'turkuaz')[i % 6]), [('altin', 5)], ('is_', 1.6)); koy(c, yol([(x-22*kk, y-15*kk, 1), (x-10*kk, y-28*kk), (x+10*kk, y-28*kk), (x+22*kk, y-15*kk, 1)]), duz('altin'), [('isik', 3)], ('tunc', 1.2))
+            s_ = _rs(i); x0 = (-80, 2000)[i % 2]; y0 = s_.uniform(560, 1000); x1, y1 = 960+s_.uniform(-150, 150), 510; e = yumusak(u); x = x0+(x1-x0)*e; y = y0+(y1-y0)*e-90*math.sin(e*math.pi); kk = 2.3-1.2*e; koy(c, yol([(x-22*kk, y-12*kk, 1), (x-15*kk, y-24*kk), (x-4*kk, y-21*kk), (x+5*kk, y-28*kk), (x+15*kk, y-22*kk), (x+22*kk, y-12*kk, 1)]), boya('kumlu', ALTIN, .3), [('isik', 3)], ('tunc', 1.2)); koy(c, yol([(x-26*kk, y-14*kk, 1), (x+26*kk, y-14*kk, 1), (x+21*kk, y+14*kk, 1), (x-21*kk, y+14*kk, 1)]), duz(('nar', 'yesim', 'mor', 'zeytin', 'mercan', 'turkuaz')[i % 6]), [('altin', 4)], ('is_', 1.6)); ince(c, [(x-24*kk, y-1*kk), (x, y+1*kk), (x+23*kk, y-1*kk)], 'isik', (1, 2.4, 1))
         h = ara(t, yz+.7, yz+2.4); h > 0 and koy(c, yol([(960-190*h, 512, 1), (960-90*h, 512-52*h), (960, 512-96*h), (960+90*h, 512-52*h), (960+190*h, 512, 1)]), boya('kumlu', ALTIN, .5), [('isik', 5), ('altin', 3)], ('tunc', 2))
     c.restore(); ck = ara(t, yz-.6, yz+.8); yarim(c, 'platonc', 330-620*ck, 500+90*ck, 2.5, True, t, 1, egik=3+2*math.sin(t*.7), kas=.8, goz_=1.12, bak=.15)
 def heykel(k, t):
@@ -75,7 +75,7 @@ def parlak_son(k, t):
     return O
 def adsiz(k, t):
     """kâğıda yalnız altın şehir geçti; öteki suda kaldı, adsız"""
-    c = k.c; a = Z['H04'][0]; u = ara(t, Z['H03'][1]-.4, a+.6); c.save(); c.translate(960, 540); z = 1.0+.28*u; c.scale(z, z); c.translate(-960+460*u, -540+20*u); c.save(); c.translate(*L); c.scale(1.02, 1.02); sade(c, t); c.restore(); c.restore()
+    c = k.c; a = Z['H04'][0]; u = ara(t, Z['H03'][0]+.4, a+.6); c.save(); c.translate(960, 540); z = 1.0+.28*u; c.scale(z, z); c.translate(-960+460*u, -540+20*u); c.save(); c.translate(*L); c.scale(1.02, 1.02); sade(c, t); c.restore(); c.restore()
 def meclis(k, t):
     """karanlık su; ışıklar on kralın oturduğu düzende toplanır"""
     c = k.c; a, b = Z['H04']; ze = kel('H04', 'Zeus'); ce = kel('H04', 'Akılları'); bu = kel('H04', 'Bütün'); kt = kel('H04', 'Kitap'); a5, b5 = Z['H05']; so = b5+.06; ka = 1 if t < so else max(0, 1-(t-so)/.16); c.drawPaint(boya('dalga', GECE, 1.5, 0, (min(t, so)+max(0, t-so)*.25)*14)); c.drawPaint(duz('gece', .45+.25*(1-ka))); u = ara(t, a-1, b5); z = 1.0+.10*u; c.save(); c.translate(960, 590); c.scale(z, z); c.translate(-960, -590)
@@ -84,13 +84,13 @@ def meclis(k, t):
     nz = 1+.05*math.sin(t*1.7); q = ara(t, ze-.1, ze+1.3)*ka; X, Y = 960, 210+60*ara(t, bu, b)
     if q > 0: isik_hale(c, X, Y, 460*nz*q, 'isik', .75*q); isik_hale(c, X, Y, 170*nz, 'beyaz', .95*q); c.save(); c.clipRect(skia.Rect.MakeLTRB(-200, 380, 2200, 1300)); isik_hale(c, 960, 640, 600, 'isik', .22*q); c.restore()
     for q_, i in KON:                                                                                                                 # C06'daki on yer
-        x, y = 960+640*math.cos(q_), 660+250*math.sin(q_); s = ara(t, bu-.2+i*.24, bu+1.0+i*.24); e = s*ka
+        x, y = 960+640*math.cos(q_), 660+250*math.sin(q_); j_ = (i*3) % 10; s = ara(t, bu-.2+j_*.15, bu+.8+j_*.15); b_ = (1.25, .7, .95, .6, 1.1, .8, 1.3, .65, 1., .75)[i]; y += (-26, 34, 10, -40, 20, 44, -12, 30, -30, 8)[i]; x += (30, -46, 12, 60, -20, 38, -56, 18, -8, 44)[i]; e = s*ka
         if e <= 0: continue
-        dx = (960-x)*.05*ara(t, kt, b); f = 1+.10*math.sin(t*2.1+i*1.3); y1 = y-60-420*(1-s)**2; isik_hale(c, x+dx, y1, 150*f, ('isik', 'zirnik', 'acik')[i % 3], .62*e); isik_hale(c, x+dx, y1, 46*f, 'beyaz', .95*e); [c.drawPath(serit([(x+dx-w, y+44+j*17), (x+dx, y+46+j*17+3*math.sin(t*2+j+i)), (x+dx+w, y+44+j*17)], (.3, 3.2, .3), 12), duz('isik', .5*e*(1-j*.22))) for j, w in enumerate((58, 40, 26))]
-    c.restore(); v = ara(t, b5+3.0, b5+4.6)*(1-ara(t, SON_-1.4, SON_-.2)); v > 0 and yazi(c, 'Platon’un kitabı burada, bu cümlenin ortasında biter.', 960, 560, 68, duz('krem', .94*v))
+        dx = (960-x)*.05*ara(t, kt, b); f = 1+.10*math.sin(t*2.1+i*1.3); y1 = y-60-420*(1-s)**2; isik_hale(c, x+dx, y1, 150*f*b_, ('isik', 'zirnik', 'acik')[i % 3], .62*e); isik_hale(c, x+dx, y1, 46*f*b_, 'beyaz', .95*e); [c.drawPath(serit([(x+dx-w, y+44+j*17), (x+dx, y+46+j*17+3*math.sin(t*2+j+i)), (x+dx+w, y+44+j*17)], (.3, 3.2, .3), 12), duz('isik', .5*e*(1-j*.22))) for j, w in enumerate((58, 40, 26))]
+    c.restore();
 SON_ = 1e9
 def ekle(ek):
     global SON_
     import json, film; SON_ = json.load(open(film.SES+'/zaman.json'))['_D'][0]; z, k = Z, kel
-    ek('isikli', isikli, z['G01'][0]-1.2, 'bat', 1.9, par=.06); ek('liman_b', liman_b, z['G02'][0]-.5, 'damla', 2.2, x=960, y=560); ek('heykel', heykel, k('G02', 'Tapınağında')-.6, 'damla', 1.8, x=960, y=440); ek('donanma', donanma, z['G03'][0]-.6, 'tarak', 2., aci=180); ek('ayna_iki', ayna_iki, z['G04'][0]-.9, 'erit', 1.8); ek('ayna', ayna, z['G06'][0]-.9, 'damla', 2., x=960, y=540)
-    ek('basa', basa, z['H01'][0]-1.1, 'bat', 2.2, su=('su', 'kum', .35)); ek('parlak_son', parlak_son, z['H02'][0]-.4, 'erit', .8); ek('kart_son', kart, z['H02'][1]+1.9, 'kagit', 1.9, par=.05); ek('adsiz', adsiz, k('H03', 'adını')+.5, 'kalk', 1.9); ek('meclis', meclis, z['H04'][0]-.9, 'bat', 2.0, par=.05); ek('sonsayfa', s_h.sonsayfa, k('H04', 'Kitap')+.3, 'kagit', 2.2, par=.05)
+    ek('isikli', isikli, z['G01'][0]-1.2, 'bat', 1.9, par=.06); ek('liman_b', liman_b, z['G02'][0]-.5, 'tarak', 2.2, aci=-90); ek('heykel', heykel, k('G02', 'Tapınağında')-.6, 'damla', 1.8, x=960, y=440, esnek=.3); ek('donanma', donanma, z['G03'][0]-.6, 'tarak', 2., aci=180); ek('ayna_iki', ayna_iki, z['G04'][0]-.9, 'erit', 1.8); ek('ayna', ayna, z['G06'][0]-.9, 'tarak', 2.0, aci=90)
+    ek('basa', basa, z['H01'][0]-1.1, 'bat', 2.2, su=('su', 'kum', .35)); ek('parlak_son', parlak_son, z['H02'][0]-.4, 'erit', .8); ek('kart_son', kart, z['H02'][1]+.75, 'kagit', 1.5, par=.05); ek('adsiz', adsiz, z['H03'][0]+.15, 'kalk', 1.9); ek('meclis', meclis, z['H04'][0]-.9, 'bat', 2.0, par=.05); ek('sonsayfa', s_h.sonsayfa, k('H04', 'Kitap')+.3, 'kagit', 2.2, par=.05)

@@ -7,7 +7,7 @@ def dusen(c, x, y, t, td, renk):
     if 0 < u < 1: k = 1-u; r = 13+46*k*k; c.drawPath(daire(x+120*k*k, y+170*k*k, r*.9), skia.Paint(AntiAlias=True, Color=ren('toprak', .32*u), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 3+26*k))); koy(c, daire(x, y, r), duz(renk), [(kar(renk, 'beyaz', .35), r*.16), (renk, r*.08)]); koy(c, daire(x-r*.32, y-r*.34, r*.2, r*.15), duz('beyaz', .8))
 def yayil(u): return 0 if u <= 0 else 1-math.exp(-u*2.6)*(1+1.1*u) if u < 4 else 1.
 def a_zaman():
-    return dict(d1=Z['A01'][0]+.55, d2=Z['A01'][0]+1.25)
+    return dict(d1=.75, d2=1.55)
 def kamera(t, K):
     """anahtarlar (t, x, y, büyütme) arasında akan kamera (PCHIP)"""
     from scipy.interpolate import PchipInterpolator as P
@@ -32,9 +32,9 @@ def sehirler(k, t):
 def _sehirler(k, t):
     c = k.c; q = a_zaman(); r1, r2 = yayil((t-q['d1'])*.9), yayil((t-q['d2'])*.9); dusen(c, *L, t, q['d1'], 'zeytin'); dusen(c, *Rr, t, q['d2'], 'altin'); s2, s3 = Z['A02'], Z['A03']; sl = 7*math.sin(t*.55)
     itme = 26*math.sin(min(1, max(0, (t-q['d2'])/1.6))*math.pi)                                                                                           # ikinci damla birinciyi iter, sonra yer yerine oturur
-    kg = kayma(t); kg > 0 and iz(c, t)
+    kg = kayma(t); kg > 0 and iz(c, t); a5 = Z['A05'][0]; w5 = ara(t, a5-.2, a5+.5)*(1-ara(t, Z['A06'][0]-.8, Z['A06'][0]-.1)) if 'A06' in Z else 0; n1, n2 = [1+.045*w5*max(0, q*math.sin((t-a5)*2.3)) for q in (1, -1)]               # hangisi? sırayla öne gelirler
     if r1 > 0 and kg < 1400:
-        c.save(); c.translate(L[0]-itme-kg, L[1]+sl*.6); c.scale(OY*r1*(1-itme*.0012), OY*r1); on = ara(t, s2[0]-.2, s2[0]+1.4)
+        c.save(); c.translate(L[0]-itme-kg, L[1]+sl*.6); c.scale(OY*r1*(1-itme*.0012)*n1, OY*r1*n1); on = ara(t, s2[0]-.2, s2[0]+1.4)
         if on < 1: _ham(c, ('fistik', 'zeytin', 'yesil', 'kum', 'bal'), t)
         if on > 0:
             c.save(); c.clipPath(daire(0, 0, 402*on), True)
@@ -44,7 +44,7 @@ def _sehirler(k, t):
         if 0 < u < 1:
             v = yumusak(u); x = L[0]+60+(Rr[0]-L[0]-60)*yumusak(max(0, (u-.22)/.78)); y = L[1]+30-210*math.sin(max(0, (u-.22)/.78)*math.pi); g = 17*min(1, u*7)*(1-.0*v); koy(c, yol([(x+g*1.05*math.cos(z)*(1+.35*math.sin(v*math.pi)), y+g*math.sin(z)) for z in np.linspace(0, 6.283, 9)[:-1]]), duz('altin'), [('isik', g*.36), ('altin', g*.18), ('beyaz', 1)])
     if r2 > 0:
-        c.save(); c.translate(Rr[0]+itme*.3, Rr[1]-sl*.6); c.scale(OY*r2, OY*r2); on = ara(t, s3[0]-.3, s3[0]+.9)
+        c.save(); c.translate(Rr[0]+itme*.3, Rr[1]-sl*.6); c.scale(OY*r2*n2, OY*r2*n2); on = ara(t, s3[0]-.3, s3[0]+.9)
         if on < 1: _ham(c, ('bal', 'altin', 'zirnik', 'kum', 'tunc'), t+9)
         if on > 0:
             c.save(); c.clipPath(daire(0, 0, 402*on), True); h = s3[0]+.1; sr = kel('A03', 'Surlarından'); tp = kel('A03', 'Tapınağı'); pn = kel('A03', 'Yerden'); fl = kel('A03', 'Adada')

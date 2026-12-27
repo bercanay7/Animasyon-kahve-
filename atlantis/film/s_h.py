@@ -16,16 +16,20 @@ def direnis(k, t):
     c = k.c; w = Z['D04'][0]+.12; a = kel('D03', 'Tek')+1.2; it = ara(t, w-.10, w+.55); cek = adim(t, w+.05, w+2.3); cek = 1-(1-cek)**2.2; yk = ara(t, a-.4, w-.3); nab = math.sin(t*5.2)*.5+math.sin(t*8.3+1)*.3; bas_ = yk*(1-it)
     c.drawPaint(boya('sal', ('kum', 'bal', 'krem', 'gul', 'zirnik'), 1.7, 0, t*10, 0)); c.drawPaint(duz('asi', .30*(1-cek))); isik_hale(c, 1500, 260, 900, 'isik', .25+.55*cek)
     koy(c, yol([(x, 800+10*math.sin(x*.006+t*1.2)) for x in range(-80, 2041, 90)]+[(2040, 1200, 1), (-80, 1200, 1)]), boya('dalga', DENIZ, .9, 0, t*30), [('krem', 8), ('acik', 4)]); koy(c, yol([(760, 1110), (980, 930), (1300, 860), (1700, 830), (2060, 840), (2060, 1200, 1), (760, 1200, 1)]), boya('iri', ('kum', 'bal', 'zeytin', 'kiremit', 'fistik'), .9), [('krem', 8)])
-    h = (930+36*nab*bas_+70*yk)*(1-.62*cek); X = 590+330*yk+14*nab*bas_-1650*cek; Y = 1130+60*cek
+    h = (800+36*nab*bas_+60*yk)*(1-.62*cek); X = 600+300*yk+14*nab*bas_-1700*cek; Y = 1130+60*cek
     def dalga_():
-        koy(c, yol([(X-h*2.3-300, Y+100, 1), (X-h*2.3-300, Y-h*.62), (X-h*1.5, Y-h*.80), (X-h*.95, Y-h*.93), (X-h*.55, Y-h*.96), (X-h*.30, Y-h*.80), (X-h*.33, Y-h*.45), (X-h*.20, Y+100, 1)]), boya('gelgit', ALTP[0], 1.2, 20, X*.6, t*20), [('krem', 9), ('isik', 5)], ('tunc', 2))
-        for i, (q, z, kk) in enumerate(((1.95, .72, 1.7), (1.42, .83, 2.2), (.92, .97, 2.6))): gemi(c, X-h*q, Y-h*z+10, kk*(1-.3*cek), ('zirnik', 'isik', 'altin')[i], 'toprak', 'nar', t, i, True, a=(-6, -4, 10)[i]-24*cek*(1 if i % 2 else -1))
+        for i, (q, z, kk) in enumerate(((1.0, 1.0, 1.9), (.63, 1.035, 2.5))): gemi(c, X-h*q, Y-h*z+22+8*math.sin(t*2+i), kk*(1-.3*cek), ('isik', 'zirnik')[i], 'toprak', 'nar', t, i, True, a=(4, 9)[i]-24*cek*(1 if i % 2 else -1))
+        koy(c, yol([(X-h*2.6-300, Y+100, 1), (X-h*2.6-300, Y-h*.70), (X-h*1.9, Y-h*.84), (X-h*1.35, Y-h*.90), (X-h*.95, Y-h*.98), (X-h*.55, Y-h*.97), (X-h*.30, Y-h*.80), (X-h*.36, Y-h*.45), (X-h*.20, Y+100, 1)]), boya('dalga', ALTP[0], 1.5, -14, t*46, 0), [('krem', 9), ('isik', 5)], ('tunc', 2))
+        for i in range(3): ss = i*.22+.18; c.drawPath(serit([(X-h*2.6, Y-h*(.62-ss)), (X-h*1.7, Y-h*(.78-ss)+10*math.sin(t*2+i)), (X-h*1.05, Y-h*(.86-ss*1.2)), (X-h*.62, Y-h*(.70-ss*1.3))], (3, 9, 7, .5), 40), duz(('krem', 'isik')[i % 2], .85))
         kivrik(c, X, Y, h, -1, t, s=2, n=4, pal=ALTP, kenar=('krem', 'isik'), en=.98, kal=1.35)
+    def etek():
+        n = 1-cek; n > .02 and [koy(c, yol([(-80, 1300, 1), (-80, 880+60*i+300*cek), (180, 868+60*i+12*math.sin(t*2.6+i)+300*cek), (430, 900+56*i+14*math.sin(t*2.2+i*2)+300*cek), (680, 950+50*i+12*math.sin(t*3+i)+300*cek), (900, 1022+40*i+300*cek), (1120, 1100+30*i+300*cek), (1300, 1300, 1)]), boya('dalga', ALTP[i], .9, 0, t*(90+30*i), i*80), [('krem', 8), ('isik', 4)], ('tunc', 1.5)) for i in range(2)]
     dalga_(); r = _rs(5); ge = -46*bas_-6*nab*bas_+64*it                                                                                     # itilirler, sonra bir adım öne
     for j in range(6): x = 1130+j*170+20*math.sin(j*2)-ge*.7; y = 392+16*math.sin(j*1.7); mizrak(c, x+260, y+150, x-330-30*it, y-60-14*math.sin(j), 4.6); c.save(); c.translate(x, y); c.scale(1.0, 1.0); c.rotate(-7*bas_-3, 30, 560); _bas_er(c, ('er2', 'kadin', 'er', 'kadin2')[j % 4], t, j); c.restore()
     for j, (x, kim) in enumerate(((1800, 'er2'), (1520, 'kadin'), (1250, 'er'), (985, 'kadin2'))):
         y = 366+(16 if j % 2 else 0)+4*math.sin(t*1.2+j); x -= ge; mizrak(c, x+330, y+330, x-470-70*it, y+96-30*it+5*nab*bas_, 7.6); c.save(); c.translate(x, y); c.rotate(-9*bas_-3+3*cek, 60, 640); c.translate(-x, -y); yarim(c, kim, x, y, 1.95, False, t, j, egik=-5*bas_+4*cek, kas=-.7*(1-cek)+.35*cek, bak=.35*bas_, goz_=1-.35*bas_, agiz=.45*it*(1-ara(t, w+.7, w+1.6))); c.restore()
     for j, x in enumerate((1690, 1440, 1185, 935)): kalkan(c, x-ge*1.15-26*it*(1-cek), 850+(16 if j % 2 else 0)+110*ara(t, w+1.5, w+2.8)+3*nab*bas_, 214, 3-j)
+    etek()
     if bas_ > .02 or it > 0:                                                                                                             # dalganın kalkana vurduğu yerde altın sıçrar
         for i in range(42): f = (t*(1.2+.5*r.random())+r.random()) % 1; an = math.radians(r.uniform(150, 285)); d = f*(120+300*r.random()); x0 = 760-ge-300*cek*f; y0 = 690+r.uniform(-130, 190); g_ = (bas_*.9+it*(1-cek))*(1-f); g_ > .03 and koy(c, daire(x0+d*math.cos(an), y0+d*math.sin(an)+190*f*f, (5+13*r.random())*(1-f*.5)), duz(('altin', 'isik', 'zirnik')[i % 3], min(1, g_*2)))
     it > 0 and isik_hale(c, 800, 640, 620*it, 'isik', .75*it*(1-ara(t, w+.3, w+1.5)))
@@ -133,7 +137,7 @@ SATIR = 'Zeus onları topladı ve dedi ki'
 def sonsayfa(k, t):
     """kitabın son satırı yazılır; kalem cümlenin ortasında durur. Sayfanın gerisi boştur."""
     from film import KEL
-    c = k.c; a5, b5 = Z['H05']; KW = [q[0]-a5 for q in KEL['H05']]; KW = [a5+q-KW[0] for q in KW]+[b5-.02]; XH = 58; x0, y0 = 300, 640; H_ = _hat(SATIR, XH, x0, y0); cy = 420+150*ara(t, a5-2.4, a5+.2)+430*ara(t, b5+1.9, b5+9.5); z = 1.0+.05*ara(t, a5-3, b5+1)
+    c = k.c; a5, b5 = Z['H05']; KW = [q[0]-a5 for q in KEL['H05']]; KW = [a5+q-KW[0] for q in KW]+[b5-.02]; XH = 58; x0, y0 = 300, 668; H_ = _hat(SATIR, XH, x0, y0); cy = 420+150*ara(t, a5-2.4, a5+.2)+430*ara(t, b5+1.9, b5+9.5); z = 1.0+.05*ara(t, a5-3, b5+1)
     c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -cy); koy(c, yol([(60, -200, 1), (1860, -200, 1), (1860, 2300, 1), (60, 2300, 1)]), boya('kumas', ('krem', 'su', 'kum', 'krem', 'su'), 1.3, 0, 0, 0, goz=0), [('kum', 10), ('krem', 4)], ('bal', 3)); r = _rs(41); isik_hale(c, 960, 640, 1100, 'isik', .22)
     for i in range(6):                                                                                                                   # önceki satırlar: okunmayan yazı
         y = -40+i*112; x = x0
@@ -152,3 +156,36 @@ def sonsayfa(k, t):
     son = H_[-1][1][-1]; uc = uc or (x0, y0-1.7*XH); gl = ara(t, a5-2.2, a5-.7); gt = ara(t, b5+1.5, b5+3.0); yz = KW[0]-.55 <= t < b5; kx = uc[0]+(1-gl)*900+gt*1200; ky = uc[1]+(1-gl)*620+gt*760-18*ara(t, b5+.9, b5+1.5)*(1-gt)+(1.2*math.sin(t*31) if yz else .8*math.sin(t*2.1)); d_ = ara(t, b5+.05, b5+1.1); d_ > 0 and koy(c, daire(son[0]+1, son[1]+2, 3+6.5*d_, 3+5.5*d_), duz('civit'))
     gt < 1 and kalem(c, kx, ky, -40, 1.12, 'platon', t, omuz=(kx+620, ky+760)); c.restore(); q = ara(t, SURE_()-1.7, SURE_()-.1); q > 0 and c.drawPaint(duz('is_', .80*q))
 def SURE_(): import tam; return tam.SURE
+
+# ---- sefer: kalabalık küçük kalıplardan kurulur (her at arabası 14 koşu anında bir kez çizilir)
+FAZ = 14
+@functools.lru_cache(700)
+def _arabak(f, v, k, S):
+    q = k*S*1.25; h = skia.Surface(max(4, int(350*q)), max(4, int(200*q))); d = h.getCanvas(); d.clear(0); d.scale(q, q); d.translate(160, 168); araba(d, 0, 0, 1., f/FAZ*2*math.pi/7.4, v*1.3, ('altin', 'zirnik')[v % 2], ('civit', 'gulbahar', 'mor')[v % 3], ('bal', 'krem', 'toprak', 'kum')[v % 4])
+    if v == 1: ince(d, [(-120, -60), (-124, -160)], 'is_', (2, 2, 1.4)); koy(d, yol([(-124, -160, 1), (-60, -146, 1), (-123, -128, 1)]), duz('nar'), [('isik', 2.4)], ('is_', 1))
+    return h.makeImageSnapshot()
+def _araba(c, x, y, k, t, v, s, S): c.drawImageRect(_arabak(int(((t*7.4/6.2832+s) % 1)*FAZ), v % 12, k, S), skia.Rect.MakeXYWH(x-160*k, y-168*k, 350*k, 200*k), skia.SamplingOptions(skia.FilterMode.kLinear), skia.Paint(AntiAlias=True))
+def sefer(k, t):
+    """önce at arabalarının arasındayız; kamera açıldıkça ordunun büyüklüğü, sonra da denizdeki gemiler görünür"""
+    c = k.c; S = k.S; a = Z['D01'][0]; gm = kel('D01', 'gemi'); u = ara(t, a+.2, gm+.5); z = 1.32*(.66/1.32)**u; cy = 560+330*u; c.drawPaint(boya('sal', ('isik', 'krem', 'bal', 'gul', 'zirnik'), 1.7, 0, t*6, 0)); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -cy); isik_hale(c, 1700, 170, 900, 'isik', .8); r = _rs(8)
+    for i, (x, w, h) in enumerate(((-400, 700, 120), (300, 560, 90), (1150, 760, 140), (2050, 700, 110))): koy(c, yol([(x-w, 260, 1), (x-w*.5, 190-h*.4), (x, 190-h), (x+w*.5, 180-h*.3), (x+w, 260, 1)]), duz(kar(('gul', 'bal')[i % 2], 'krem', .35)), [('krem', 6)])
+    R_ = ((222, .32, 44), (270, .46, 34), (334, .64, 26), (424, .90, 19), (556, 1.28, 14), (752, 1.85, 10)); X0, X1 = -760, 2680
+    for i, (y, kk, n) in enumerate(R_):
+        koy(c, yol([(x, y-34*kk-12+8*math.sin(x*.004+i*2)) for x in range(-900, 2901, 200)]+[(2900, 1500, 1), (-900, 1500, 1)]), boya('tarakli', (('bal', 'krem', 'kum', 'zirnik', 'bal'), ('kum', 'bal', 'krem', 'kiremit', 'kum'))[i % 2], .5+.22*i, 0, i*90, y), [('krem', 3+i)])
+        L_ = X1-X0; N = sorted(((r.uniform(-.30, .30)*24*kk+y, (j+r.uniform(-.38, .38))*L_/n, r.random(), int(r.integers(0, 12)), j) for j in range(n)))
+        for y1, x0, f, v, j in N:
+            x = (x0+t*150*kk*(.93+.14*f)+18*kk*math.sin(t*.7+j)) % L_+X0
+            for q in range(3): p = (t*1.6+f+q/3) % 1; c.drawPath(daire(x-(140+130*p)*kk, y1-(6+26*p)*kk, (18+34*p)*kk), duz(kar('krem', 'bal', .35), .34*(1-p)))                       # toz
+            _araba(c, x, y1, kk, t, v, f, S)
+    g = ara(t, a+2.2, gm+.6)
+    for i, (y, kk, n) in enumerate(((905, 1.0, 25), (985, 1.35, 20), (1095, 1.85, 15), (1245, 2.6, 11), (1445, 3.5, 8))):
+        koy(c, yol([(x, y-26*kk+(7+4*i)*math.sin(x*.0046+i*1.9+t*(.8+.1*i))) for x in range(-900, 2901, 90)]+[(2900, 1900, 1), (-900, 1900, 1)]), boya('dalga', DENIZ, .7+.17*i, 0, -t*(20+10*i), y), [('krem', 6+i), ('acik', 3)]); L_ = X1-X0+500
+        for j in range(n): f = r.random(); x = ((j+r.uniform(-.3, .3)+.5*(i % 2))*L_/n+t*(46+26*i)*(.92+.16*f)) % L_+X0-250-(1-g)*(700+500*f); gemi(c, x, y+(8+r.uniform(-6, 6))*kk, kk*(.92+.2*f), ('zirnik', 'isik', 'altin')[(i+j) % 3], ('toprak', 'asi')[j % 2], ('nar', 'gulbahar')[j % 2], t*1.3, i*5+j, True)
+    c.restore()
+# ---- harita
+CIZME = [(-80, -80, 1), (-80, 210), (180, 268), (420, 236), (600, 262), (730, 206), (800, 204), (868, 232), (905, 314), (969, 366), (1052, 416), (1112, 466), (1136, 536), (1112, 584, 1), (1150, 578, 1), (1180, 526), (1160, 478), (1190, 440), (1250, 482, 1), (1262, 440, 1), (1172, 384), (1132, 340), (1056, 304), (1022, 242), (984, 196), (1010, 152), (1080, 178), (1150, 238), (1290, 262), (1420, 336), (1500, 312), (1560, 236), (1760, 262), (2000, 210), (2000, -80, 1)]
+def etiket(c, s, x, y, u, boy=66):
+    """haritada yer adı: küçük ekranda da okunur"""
+    if u <= 0: return
+    c.save(); c.translate(x, y+16*(1-u)); f = harf(boy); w = f.measureText(s); p = duz('civit', .92*u); c.drawRoundRect(skia.Rect.MakeLTRB(-w/2-30, -boy*.80, w/2+30, boy*.30), 16, 16, p); c.drawRoundRect(skia.Rect.MakeLTRB(-w/2-23, -boy*.80+7, w/2+23, boy*.30-7), 11, 11, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=2.6, Color=ren('altin', u))); yazi(c, s, 0, 0, boy, duz('krem', u)); c.restore()
+def piramit(c, x, y, k): koy(c, yol([(x-62*k, y, 1), (x, y-84*k, 1), (x+62*k, y, 1)]), duz('bal'), [('krem', 4)], ('toprak', 1.6)); c.drawPath(yol([(x, y-80*k, 1), (x+57*k, y-2, 1), (x+16*k, y-2, 1)]), duz('kiremit', .55))

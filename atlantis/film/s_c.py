@@ -153,6 +153,6 @@ def parlak(k, t):
     if q > 0: koy(c, daire(960, 540, 1260*q), boya('kumlu', ALTIN, 1.2, t*3, 960, 540), [('isik', 12)])
 def ekle(ek):
     z, k = Z, kel
-    ek('cebeli', cebeli, z['C01'][0]-1.5, 'tarak', 2.4, aci=0); ek('kiz', kiz_tepe, z['C02'][0]-.6, 'damla', 1.8, x=960, y=500); ek('halka', halka_dogum, k('C02', 'Kızın')+.2, 'damla', 1.8, x=960, y=520)
-    ek('saray', saray_yuk, k('C03', 'Her')-.7, 'damla', 1.6, x=960, y=560); ek('at', altin_at, z['C04'][0]-.7, 'bat', 1.5, par=.08); ek('liman', liman_a, k('C04', 'Liman')-.35, 'damla', 1.7, x=1400, y=250)
-    ek('on_el', on_el, z['C05'][0]-.9, 'girdap', 2., x=960, y=540, par=.06); ek('yargi', yargi, z['C06'][0]-1.1, 'bat', 1.9, par=.05); ek('kral', kral_yakin, k('C06', 'haksızlık')-.1, 'erit', .6, par=.05, guc=0); ek('yargi2', yargi_altin, k('C07', 'Hep')-.6, 'erit', .5, par=.07, guc=0); ek('parlak', parlak, z['C08'][0]-.8, 'damla', 1.8, x=960, y=640)
+    ek('cebeli', cebeli, z['C01'][0]-1.5, 'tarak', 2.4, aci=0); ek('kiz', kiz_tepe, z['C02'][0]-.6, 'damla', 1.8, x=960, y=500, esnek=.3); ek('halka', halka_dogum, k('C02', 'Kızın')+.2, 'damla', 1.8, x=960, y=520)
+    ek('saray', saray_yuk, k('C03', 'Her')-.7, 'tarak', 1.8, aci=-90); ek('at', altin_at, z['C04'][0]-.7, 'bat', 1.5, par=.08); ek('liman', liman_a, k('C04', 'Liman')-.35, 'damla', 1.7, x=1330, y=960)
+    ek('on_el', on_el, z['C05'][0]-.9, 'tarak', 2., aci=90, par=.06); ek('yargi', yargi, z['C06'][0]-1.1, 'bat', 1.9, par=.05); ek('kral', kral_yakin, k('C06', 'haksızlık')-.1, 'erit', .6, par=.05, guc=0); ek('yargi2', yargi_altin, k('C07', 'Hep')-.6, 'erit', .5, par=.07, guc=0); ek('parlak', parlak, z['C08'][0]-.8, 'damla', 1.8, x=960, y=640, esnek=.3)
