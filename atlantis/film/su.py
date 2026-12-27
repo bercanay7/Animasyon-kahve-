@@ -107,7 +107,7 @@ def serit(P, G, n=24):
 class Kat:
     """suyun yüzünde bir boya katı"""
     def __init__(s, S=1., w=W, h=H): s.S = S; s.w, s.h = int(round(w*S)), int(round(h*S)); s.yuzey = skia.Surface(s.w, s.h); s.c = s.yuzey.getCanvas(); s.c.clear(0); s.c.scale(S, S)
-    def al(s): return s.yuzey.toarray(colorType=skia.kRGBA_8888_ColorType)
+    def al(s): return s.yuzey.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kPremul_AlphaType)
 def koy(c, p, dolgu, bant=(), kontur=None, a=1.):
     """şekil: desen dolgu, içeride iç içe damla bantları (geniş → dar), dışta ince çizgi"""
     if a < 1: c.saveLayerAlpha(None, int(255*max(0, a)))

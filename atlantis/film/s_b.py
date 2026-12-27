@@ -98,8 +98,8 @@ def sais(k, t, solon='solon'):
     yarim(c, 'rahip', 1440, 322, 2.35, False, t, 0, egik=-3+2*math.sin(t*.5)-3*q, kas=.15+.4*q, agiz=_konus(t, 'B05'), bak=-.6*(1-ara(t, a4[0], a4[0]+.8)))
     yarim(c, solon, 480, 330, 2.35, True, t, 1, egik=2-4*b, kas=.2+.6*b, bak=-.7*(1-ara(t, an+2.4, an+3.2)))
     tekne(c, 960, 950, 1.95, t, max(0, tf))
-    c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); h = 1-ara(t, an+2.2, an+3.2); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_, 226-24*h*el_+44*(1-h)), 1, L=(104, 104), w=(37, 29, 21), poz='acik', ela=10-30*h, elters=True); c.restore()
-    if q > 0: c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-70-104*q+5*math.sin(t*2.3), 330-120*q-24*w), 1, L=(104, 104), w=(35, 28, 20), poz='acik', ela=-10*w+8); gerdanlik(c, n0); c.restore()
+    c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); h = 1-ara(t, an+2.2, an+3.2); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), 1, L=(104, 104), w=(37, 29, 21), poz='acik', ela=10-30*h, elters=True); c.restore()
+    if q > 0: c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-70-104*q+5*math.sin(t*2.3), 330-120*q-66*w), 1, L=(104, 104), w=(35, 28, 20), poz='acik', ela=-10*w+8); gerdanlik(c, n0); c.restore()
     c.restore()
 def _konus(t, *I): a = 0.; [a := max(a, (.35+.35*math.sin(t*13.1)+.3*math.sin(t*21.7+1))*gecis_(t, *Z[i])) for i in I]; return max(0., a)
 def gecis_(t, a, b): return ara(t, a, a+.12)*(1-ara(t, b-.15, b))
@@ -110,7 +110,7 @@ def sais_cocuk(k, t):
         S = k.S; u = ara(t, a, a+1.2) if t < b-.2 else 1-ara(t, b, b+1.1); k1 = Kat(S); sais(k1, t); A = k1.al()[..., :3]
         if u <= 0: return A.copy()
         k2 = Kat(S); sais(k2, t, 'solonc'); B = k2.al()[..., :3]; s, X, Y = sais_kam(t); x, y = 960+(495-X)*s, 540+(362-Y)*s
-        g = math.sin(u*math.pi)**2; m = Harita(S).girdap(x, y, 6.2*g*(u if u < .5 else -(1-u))*2, 105*s/1.44); d = np.hypot(_izgara(m.w, m.h, S)[0]-x, _izgara(m.w, m.h, S)[1]-y); q = np.clip((u-.5)/.12+.5, 0, 1); M = np.full_like(m.x, q); return karistir(m.bas(A), m.bas(B), M)
+        rr = 105*s/1.44; mA = Harita(S).girdap(x, y, 6.6*yumusak(u/.72), rr); mB = Harita(S).girdap(x, y, -6.6*yumusak((1-u)/.72), rr); M = np.full_like(mA.x, yumusak((u-.34)/.32)); return karistir(mA.bas(A), mB.bas(B), M)
     sais(k, t)
 from gecis import _gi
 from su import _izgara

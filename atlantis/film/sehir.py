@@ -127,7 +127,9 @@ def halkali(c, t=0., parla=1., gemi_=1., fil_=1., halka_=1., kopru=1., sur=1., s
     for R_, n, k_ in ((352, 36, 1.0), (222, 20, .86)):
         for i in range(n):
             a = i/n*6.2832+.06; x, y = R_*math.cos(a), R_*math.sin(a); d = math.degrees(a) % 360; z = r.random(4)
-            if abs(d-90) < (9 if R_ > 300 else 13) or abs(d-326) < 9 or (R_ < 300 and min(abs(d-q) for q in (292, 158, 2, 22, 42)) < 12): continue
+            if abs(d-90) < (9 if R_ > 300 else 13) or abs(d-326) < 9 or (R_ < 300 and (d < 62 or min(abs(d-q) for q in (292, 158, 352)) < 12) and r.random() < 2):
+                if R_ < 300 and i % 2 == 0 and abs(d-326) > 9: N.append((y+9, 's', x*1.06, y*1.06+7, k_*.9, i))
+                continue
             N.append((y+9, 'e' if z[0] < .68 else 's', x+z[1]*14-7, y+9+z[2]*14-7, k_*(.9+.25*z[3]), i))
     if sur > .9: N += [(R_*math.sin(math.radians(a)), 'k', R_*math.cos(math.radians(a))*(.62 if R_ < 200 else .42), R_*math.sin(math.radians(a))+14, 1.25, 0) for a, R_ in ((116, HR[1]), (64, HR[1]), (120, HR[3]), (60, HR[3]))]
     if fil_ > 0:
