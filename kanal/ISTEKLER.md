@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 27 Ara | "Sıradaki filmin konusunu yine sen seç" ve "İsa'nın böyle uzun soluklu bi hikayesini mi yapsak … bütünüyle öneri ama" (kullanıcı) | bekliyor (öneri sunuldu, 27 Ara) | Baştan sona hayatı gerekçesiyle geri çevrildi; yerine Dostoyevski'nin "Büyük Engizisyoncu" bölümü: `analiz/2026-12-27-siradaki-film-2.md` |
 | 27 Ara | "Pilot çok güzel olmuş eline sağlık krediyi onaylıyorum" (kullanıcı; Don Kişot, en çok 7.500 ElevenLabs kredisi) | kalıcı | Harcanan 6.252 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Sıradaki filmin konusunu sen seç, sana bırakıyorum" (kullanıcı) | bitti (27 Ara: film teslim) | Don Kişot seçildi: `analiz/2026-12-27-siradaki-film.md` (spoiler `don-kisot/`). Dal `video/don-kisot` |
 | 27 Ara | "Çok yaratıcı ve güzel olmuş; özellikle animasyonlar için kullandığın tekniğe bayıldım" (kullanıcı; Medici'nin taş kakma tekniği) | kalıcı | Beğeni, kural değil. Motor `medici/film/`, dersleri `medici/geriye_bakis.md` |
