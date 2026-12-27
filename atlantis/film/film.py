@@ -8,6 +8,9 @@ Z, KEL = {}, {}
 def zaman_yukle(p):
     Z.clear(); KEL.clear(); d = json.load(open(p, encoding='utf-8'))
     for k, v in d.items(): Z[k] = (v[0], v[1]); KEL[k] = v[2] if len(v) > 2 else None
+def film_saati(p=os.path.join(SES, 'zaman.json')):
+    """gerçek ses: {id: [baş, son, [[söz başı, söz sonu], ..]]}"""
+    zaman_yukle(p); return Z.pop('_D')[0]
 def kel(id_, soz, n=0):
     """satırdaki sözün başladığı an; kelime zamanı yoksa harf oranından"""
     a, b = Z[id_]; s = SOZ[id_]; i = -1
@@ -26,5 +29,5 @@ def kare(t, S=1.):
     if i and sc.gec and t < sc.t0+sc.sure/2: A, B, u = FILM[i-1], sc, .5+(t-sc.t0)/sc.sure
     elif i+1 < n and FILM[i+1].gec and t > FILM[i+1].t0-FILM[i+1].sure/2: A, B, u = sc, FILM[i+1], .5+(t-FILM[i+1].t0)/FILM[i+1].sure
     if A is None: I, par, isik = resim(sc, t, S), sc.par, sc.isik
-    else: I = gecis.GEC[B.gec](resim(A, t, S), resim(B, t, S), u, S, t, **B.gk); par = A.par+(B.par-A.par)*u; isik = tuple(np.array(A.isik)*(1-u)+np.array(B.isik)*u)
+    else: I = gecis.GEC[B.gec](np.ascontiguousarray(resim(A, t, S)), np.ascontiguousarray(resim(B, t, S)), u, S, t, **B.gk); par = A.par+(B.par-A.par)*u; isik = tuple(np.array(A.isik)*(1-u)+np.array(B.isik)*u)
     return parla(I, t, S, par, isik, [h for h in HALKA if -.1 < t-h[2] < 6])

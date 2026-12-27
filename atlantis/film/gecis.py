@@ -39,4 +39,22 @@ def bat(A, B, u, S, t):
         if q <= 0: return I
         m = Harita(S, I.shape[1]/S, I.shape[0]/S).dalga(t*1.6, 14*q); m.kamera(W/2, H/2, 1/(1+.16*q)); O = m.bas(I); O = cv2.GaussianBlur(O, (0, 0), max(.01, 16*q*S)); return karistir(O, np.full_like(O, 0)+np.array(rgb('civit'), np.uint8), .75*q)
     return karistir(in_(A, _gi(min(1, u*1.7))), in_(B, _gi(min(1, (1-u)*1.7))), _gi(max(0, min(1, (u-.35)/.3))))
-GEC = dict(damla=damla, tarak=tarak, girdap=girdap, bat=bat)
+@functools.lru_cache(2)
+def bos_kagit(w, h, S):
+    """aharlı kâğıt: krem, lifli, hafif bulutlu"""
+    r = np.random.default_rng(12); n = cv2.resize(cv2.GaussianBlur(r.standard_normal((68, 120)).astype(f32), (0, 0), 2), (w, h), interpolation=cv2.INTER_CUBIC); f = cv2.GaussianBlur(r.standard_normal((h, w)).astype(f32), (0, 0), .8*max(1, S), sigmaY=.5); lif = np.zeros((h, w), f32)
+    for _ in range(340): x, y, a, u = r.uniform(0, w), r.uniform(0, h), r.uniform(0, 6.3), r.uniform(14, 46)*S; cv2.line(lif, (int(x), int(y)), (int(x+u*math.cos(a)), int(y+u*math.sin(a))), float(r.uniform(.3, 1)), 1, cv2.LINE_AA)
+    return np.clip(np.array(rgb('#f4ead2'), f32)*(1+.05*n+.018*f/f.std())[..., None]-lif[..., None]*np.array((13, 16, 22), f32), 0, 255).astype(np.uint8)
+def kagit(A, B, u, S, t, yon=1):
+    """kâğıt suya yatırılır: kenarı kıvrılarak ilerler, ıslandıkça boya arkasından görünür (B: baskılı kâğıt)"""
+    h, w = A.shape[:2]; K = bos_kagit(w, h, S); X, Y = _izgara(w, h, S); q = X if yon > 0 else W-X; on = -260+(W+900)*_gi(min(1, u/.8)); e = on+34*np.sin(Y*.0031+1.2)+16*np.sin(Y*.0083); d = e-q                                  # d>0: kâğıdın altında
+    m = np.clip(d/3+.5, 0, 1); isl = np.clip((d-360)/420+max(0, u-.72)*3.2, 0, 1); isl = isl*isl*(3-2*isl); O = karistir(K, B, isl.astype(f32)); kiv = np.exp(-(np.clip(d, 0, None)/70)**2)*np.where(d > 0, 1, 0); O = np.clip(O*(1-.30*np.exp(-((d-96)/44)**2)*(d > 0))[..., None]+kiv[..., None]*26, 0, 255).astype(np.uint8)
+    g = (1-.42*np.exp(-np.clip(-d, 0, None)/60)*(d <= 0))[..., None]; return karistir(np.clip(A*g, 0, 255).astype(np.uint8), O, m.astype(f32))
+def kalk(A, B, u, S, t):
+    """kâğıt sudan kaldırılır: yukarı çekilir, altından su yüzü (B) çıkar"""
+    h, w = A.shape[:2]; X, Y = _izgara(w, h, S); v = _gi(u); on = H*1.16-(H*1.34)*v+18*np.sin(X*.0036+.8); d = on-Y; m = np.clip(d/3+.5, 0, 1).astype(f32); M = np.array([[1, 0, 0], [0, 1, -90*v*S]], f32); K = cv2.warpAffine(A, M, (w, h), borderMode=cv2.BORDER_REPLICATE); k = np.exp(-(np.clip(d, 0, None)/60)**2)
+    K = np.clip(K*(1-.28*np.exp(-((d-86)/40)**2))[..., None]+k[..., None]*24, 0, 255).astype(np.uint8); g = 1-.45*np.exp(-np.clip(-d, 0, None)/80); return karistir(np.clip(B*g[..., None], 0, 255).astype(np.uint8), K, m)
+def erit(A, B, u, S, t):
+    """su bulanır, durulunca öteki resimdir"""
+    g = 26*math.sin(u*math.pi); a = Harita(S, A.shape[1]/S, A.shape[0]/S).dalga(t*2.1, g*.6); return karistir(a.bas(A), a.bas(B), _gi(u))
+GEC = dict(damla=damla, tarak=tarak, girdap=girdap, bat=bat, kagit=kagit, kalk=kalk, erit=erit)

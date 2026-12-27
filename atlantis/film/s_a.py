@@ -14,14 +14,27 @@ def kamera(t, K):
     T = [q[0] for q in K]; t = min(max(t, T[0]), T[-1]); return [float(P(T, [q[i] for q in K])(t)) for i in (1, 2)]+[math.exp(float(P(T, [math.log(q[3]) for q in K])(t)))]
 def a_kamera(t):
     z = lambda *a: kel(*a); a2, a3 = Z['A02'][0], Z['A03'][0]; sr = z('A03', 'Surlarından'); X, Y = Rr
-    return kamera(t, [(0, 960, 540, 1.0), (Z['A01'][1], 960, 540, 1.03), (a2+2.2, L[0]+20, 520, 1.42), (z('A02', 'Askerleri')-.2, L[0]+10, 560, 1.7), (z('A02', 'Askerleri')+2.2, L[0]+8, 440, 2.35), (z('A02', 'Altını')+.2, L[0]+30, 450, 2.3), (z('A02', 'Kendilerine')+.4, 1000, 500, 1.15), (a3, X-20, Y, 1.5), (sr-.4, X-10, Y, 1.42), (sr+1., X-255, Y-215, 2.3), (z('A03', 'En içteki')+.3, X-70, Y-70, 2.6), (z('A03', 'Tapınağı')+.9, X, Y-4, 3.0), (z('A03', 'Yerden')+1., X+4, Y+62, 3.4), (z('A03', 'Adada')+.9, X+214, Y+60, 3.2), (Z['A03'][1]+.1, X+208, Y+54, 3.0), (Z['A04'][0]+1.4, 960, 540, 1.0), (Z['A05'][1]+9, 960, 540, 1.05)])
+    return kamera(t, [(0, 960, 540, 1.0), (Z['A01'][1], 960, 540, 1.03), (a2+2.2, L[0]+20, 520, 1.42), (z('A02', 'Askerleri')-.2, L[0]+10, 560, 1.7), (z('A02', 'Askerleri')+2.2, L[0]+8, 440, 2.35), (z('A02', 'Altını')+.2, L[0]+30, 450, 2.3), (z('A02', 'Kendilerine')+.4, 1000, 500, 1.15), (a3, X-20, Y, 1.5), (sr-.4, X-10, Y, 1.42), (sr+1., X-255, Y-215, 2.3), (z('A03', 'En içteki')+.3, X-70, Y-70, 2.6), (z('A03', 'Tapınağı')+.9, X, Y-4, 3.0), (z('A03', 'Yerden')+1., X+4, Y+62, 3.4), (z('A03', 'Adada')+.9, X+214, Y+60, 3.2), (Z['A03'][1]+.1, X+208, Y+54, 3.0), (Z['A04'][0]+1.4, 960, 540, 1.0), *(_devam() if 'A06' in Z else [(Z['A05'][1]+9, 960, 540, 1.05)])])
+def _devam(): a, b = Z['A06'], Z['A07']; return [(a[0]-.1, 960, 540, 1.05), (a[0]+2.3, 1400, 520, 1.5), (kel('A06', 'Yüzyıllardır')+.6, 1420, 512, 2.1), (a[1]+.5, 1424, 508, 2.3), (kel('A07', 'pek')+.5, 700, 530, 1.18), (b[1]+2.5, 640, 530, 1.24)]
+def kayma(t):
+    """soldaki şehir kenara itilir, kareden çıkar"""
+    if 'A06' not in Z: return 0.
+    a = kel('A06', 'ikincisini'); return 1500*yumusak((t-a)/6.2)
+def iz(c, t):
+    """giden şehrin suda bıraktığı renkler"""
+    a = Z['A06'][0]+1.6
+    if 'A06' not in Z or t < a: return
+    d = kayma(t); r = np.random.default_rng(8)
+    for i, q in enumerate(('zeytin', 'kum', 'fistik', 'kiremit', 'krem', 'zeytin', 'bal', 'fistik', 'kum')):
+        y = L[1]-150+i*37; x1 = L[0]+150-abs(i-4)*52+30*r.random(); x0 = x1-min(d, 900+120*r.random()); P = [(x0+(x1-x0)*u, y+13*math.sin(u*7+i*1.7+t*.5)+6*math.sin(u*17+i)) for u in np.linspace(0, 1, 9)]; c.drawPath(serit(P, (2, 11+5*r.random(), 7, 3, .4), 46), duz(q, .85)); i % 2 and c.drawPath(serit([(x, y_+5) for x, y_ in P], (1, 2.4, 2, 1, .3), 46), duz('krem', .8))
 def sehirler(k, t):
     c = k.c; x, y, z = a_kamera(t); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-x, -y); _sehirler(k, t); c.restore()
 def _sehirler(k, t):
     c = k.c; q = a_zaman(); r1, r2 = yayil((t-q['d1'])*.9), yayil((t-q['d2'])*.9); dusen(c, *L, t, q['d1'], 'zeytin'); dusen(c, *Rr, t, q['d2'], 'altin'); s2, s3 = Z['A02'], Z['A03']; sl = 7*math.sin(t*.55)
     itme = 26*math.sin(min(1, max(0, (t-q['d2'])/1.6))*math.pi)                                                                                           # ikinci damla birinciyi iter, sonra yer yerine oturur
-    if r1 > 0:
-        c.save(); c.translate(L[0]-itme, L[1]+sl*.6); c.scale(OY*r1*(1-itme*.0012), OY*r1); on = ara(t, s2[0]-.2, s2[0]+1.4)
+    kg = kayma(t); kg > 0 and iz(c, t)
+    if r1 > 0 and kg < 1400:
+        c.save(); c.translate(L[0]-itme-kg, L[1]+sl*.6); c.scale(OY*r1*(1-itme*.0012), OY*r1); on = ara(t, s2[0]-.2, s2[0]+1.4)
         if on < 1: _ham(c, ('fistik', 'zeytin', 'yesil', 'kum', 'bal'), t)
         if on > 0:
             c.save(); c.clipPath(daire(0, 0, 402*on), True)
