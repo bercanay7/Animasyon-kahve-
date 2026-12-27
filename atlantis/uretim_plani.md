@@ -25,3 +25,9 @@
 - Kullanıcı onayladı: en çok 6.200 kredi. Harcanan **5.408** (dokuz blok, iki çekim, `eleven_v4`). Anlatıcı Emrullah, yaşlı rahip "Dede Hasan" (yaşlı, sıcak, bilge; üç replik).
 - On sekiz çekimin hepsi yazıya dökülüp metinle karşılaştırıldı: eksik ya da yanlış söz yok. Seçilenler `ses/secim.json`, saat `ses/zaman.json` (yalnız sayılar). Ham ses depoya girmedi.
 - Film 8:34. En uzun sözsüz yer batış sahnesi (8 sn), sonda 11 sn sessizlik.
+
+## İlk kaba film ve taze gözler (27 Aralık, gece)
+- Saf izleyici ikinci şehri seçti ve oyunu kendi buldu ("beni baştan taraf yaptı"). Zayıf bulduğu üç yer: savaşın kazanılışı, batış ve son; üçü de `s_h.py` içinde yeniden kuruldu (`direnis`, `batis`, `ordu`, `sonsayfa`). Kral sahnesi kesintisiz bir yaklaşmaya çevrildi: ağır taç yerde, uzun bir bekleyişten sonra yine başa konur.
+- Haritaya İtalya ve Mısır'ın adı kondu, sefer kalabalıklaştı, Solon'un "Atina" anı tekneden yükselen tepeyle söylendi.
+- Damla geçişi on altı kezden sekize indi; Mısır'dan her çıkış ve dönüş artık aynı su kabından (`gecis.kap`).
+- 60 kare/sn yapılmadı: ebru deseni suyla yavaş akıyor, hız 30 karede de akıcı okunuyor; çizim süresi iki katına çıkardı, tazelenen her kare denetimden bir tur çalardı.
