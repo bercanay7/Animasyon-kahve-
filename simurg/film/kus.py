@@ -75,7 +75,7 @@ def _kuyruk(c, T, L, H, ka, tah, t, ac=1.):
             if tp == 'band': c.save(); c.clipPath(y, True); c.drawRect(skia.Rect.MakeLTRB(-KL*.72, -40, -KL*.52, 40), dolgu(AK)); c.restore()
             if tp == 'uzun' and i in (0, n-1): c.drawPath(yol(_don([(-KL*.2, 0), (-KL*.92, 0)], -a)), kalem(AK, w*.28))
     c.restore()
-def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0., boyun=0., gaga=0., goz=1., bak=(.3, 0.), kuy=0., adim=None, bacak=True, t=0., tah=2.4, solgun=0., yaw=22., el=26., baslik=False, ibik=1., kac=1.):
+def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0., boyun=0., gaga=0., goz=1., bak=(.3, 0.), kuy=0., adim=None, bacak=True, t=0., tah=2.4, solgun=0., yaw=22., el=26., baslik=False, ibik=1., kac=1., kboy=1.):
     T = TUR_[tur]; L, H = T['L'], T['H']; c.save(); c.translate(x, y); c.scale(s*yon, s); tah = tah/max(s, .35)**.72; sk = T['sirt']; kk = T['karin']; bs = T.get('bs', sk)
     BL = T['bc']
     if bacak:
@@ -84,7 +84,7 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
             hx, hy = z+2, H*.34; dz = (hx-BL*.10+math.sin(f)*BL*.4, hy+BL*.45); ay = (hx+BL*.10+math.sin(f)*BL*.9, hy+BL-max(0, math.cos((adim or 0)+(0 if z < 0 else math.pi)))*(BL*.18 if adim is not None else 0)); w = max(3.2, L*.032); c.drawPath(yol([(hx, hy-6), dz, ay]), kalem(TAH, w+tah)); c.drawPath(yol([(hx, hy-6), dz, ay]), kalem(gc, w*.8))
             for a in (-.25, .15, .5, 2.9): c.drawLine(ay[0], ay[1], ay[0]+math.cos(a)*BL*.05+math.cos(a)*9, ay[1]+abs(math.sin(a))*3, kalem(gc if gc != TAH else TAH, w*.7))
     c.save(); c.rotate(math.degrees(egim)); omuz = (L*.12, -H*.18)
-    if kanat_ is not None: kanat(c, T, omuz[0], omuz[1], kanat_, elg, False, L*T['kan'], tah, ac, yaw, el)
+    if kanat_ is not None: kanat(c, T, omuz[0], omuz[1], kanat_, elg, False, L*T['kan']*kboy, tah, ac, yaw, el)
     _kuyruk(c, T, L, H, kuy, tah, t, kac)
     Bg = [(-L*.50, -H*.04), (-L*.26, -H*.40), (L*.10, -H*.50), (L*.40, -H*.30), (L*.47, H*.06), (L*.30, H*.40), (-L*.02, H*.50), (-L*.32, H*.26)]; yg = yol(Bg, True)
     BY = T['by']; ba = -egim*.92-D(62)+boyun; r = T['bas']; n0 = (L*.30, -H*.16); bx = n0[0]+math.cos(ba)*(BY+r*.8); by = n0[1]+math.sin(ba)*(BY+r*.8)
@@ -122,7 +122,7 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
         c.restore(); c.drawCircle(ex, ey, er, kalem(TAH, tah*.95))
     c.restore()
     if kanat_ is None: _kapali(c, T, L, H, tah)
-    else: kanat(c, T, omuz[0], omuz[1], kanat_, elg, True, L*T['kan'], tah, ac, yaw, el)
+    else: kanat(c, T, omuz[0], omuz[1], kanat_, elg, True, L*T['kan']*kboy, tah, ac, yaw, el)
     c.restore(); c.restore()
 def baykus(c, x, y, s=1., goz=1., bak=(0, 0), bas=0., t=0., tah=2.4):                   # önden baykuş
     c.save(); c.translate(x, y); c.scale(s, s); tah /= max(s, .35)**.72; P = [(0, -58), (-40, -44), (-52, 0), (-40, 52), (0, 66), (40, 52), (52, 0), (40, -44)]; y_ = _ciz(c, P, KOB, tah); c.save(); c.clipPath(y_, True); c.drawPath(yol([(0, -22), (-30, 6), (-26, 58), (0, 74), (26, 58), (30, 6)], True), dolgu(AK))
@@ -139,3 +139,6 @@ def ucus(faz):                                                                  
 
 def bas_yeri(tur, x, y, s=1., yon=1, egim=-.35, boyun=0., dx=0., dy=-1.):                # başın (dx,dy yarıçap kadar ötesinin) duvardaki yeri
     T = TUR_[tur]; L, H, r = T['L'], T['H'], T['bas']; ba = -egim*.92-D(62)+boyun; bx = L*.30+math.cos(ba)*(T['by']+r*.8); by = -H*.16+math.sin(ba)*(T['by']+r*.8); X = bx*math.cos(egim)-by*math.sin(egim)+dx*r; Y = bx*math.sin(egim)+by*math.cos(egim)+dy*r; return x+X*s*yon, y+Y*s
+def donus(u): f = math.cos(math.pi*max(0., min(1., u))); return f if abs(f) > .12 else math.copysign(.12, f)   # olduğu yerde dönüş: yon çarpanı
+def kapan(u, pz):                                                                       # u 0..1: açık kanat gövdeye toplanır (sonra kapalı çizilir)
+    u = max(0., min(1., u)); u = u*u*(3-2*u); return dict(kanat_=pz['kanat_']*(1-u)-46*u, elg=pz['elg']*(1-u)-34*u, ac=pz['ac']*(1-u)+.05*u, kboy=1-.42*u)

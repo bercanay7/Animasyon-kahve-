@@ -12,12 +12,13 @@ def yer(k): tr, d_, u, s, yon = SUR[k]; x, y = _ust(D1[d_], u); return x, y-baca
 def bak_(k, t, hedef=None):                                                              # bakış ve baş: seyrek, ani; hedef verilirse ona döner
     n = math.floor(t*.55+k*.37); r = np.random.default_rng(n*97+k*13+5); a = r.uniform(-.5, 1.); b = (np.random.default_rng((n-1)*97+k*13+5)).uniform(-.5, 1.); f = sm((t*.55+k*.37)-n, 0, .16); return b+(a-b)*f
 def goz_(k, t): u = (t*.41+k*.293) % 1.; return 1-sm(1-abs(u-.5)/.018, 0, 1)
-def kon(c, k, t, t0, ofk=(0, 0), **p):                                                   # uçuşla gelir, kanat açar, oturur
+def kon(c, k, t, t0, ofk=(0, 0), don=1., **p):                                                   # uçuşla gelir, kanat açar, oturur
     tr, d_, u, s, yon = SUR[k]; x, y = yer(k); q = (t-t0)/1.25
     if q <= 0: return
     if q < 1:
         e = yay(q*.98); sx, sy = x-yon*1500-150*(k % 3), y-760+190*(k % 5); X = sx+(x-sx)*e; Y = sy+(y-sy)*e+110*math.sin(math.pi*q)*(1 if k % 2 else -.4); pz, yk = ucus(t*3.1+k*.37); kus(c, tr, X, Y+yk*(1-q), s, yon, egim=-.12-.42*sm(q, .55, .95), bacak=q > .7, **{**pz, 'kanat_': pz['kanat_']+20*sm(q, .6, 1)}); return
-    b = bak_(k, t); otr = yayl(t, t0+1.25, .45); kus(c, tr, x+ofk[0], y+ofk[1]+7*(1-otr), s, yon, **{**dict(egim=(-.35 if TUR_[tr]['by'] < 40 else -.15)+.03*math.sin(t*1.3+k), bak=(.4*b, .15*math.sin(t*.9+k)), bas=.14*b, goz=goz_(k, t), kuy=.05*math.sin(t*2.1+k)+(.25*math.exp(-(t-t0-1.25)*4)), t=t), **p})
+    if t < t0+1.25+.20 and 'kanat_' not in p: p = {**p, **kapan((t-t0-1.25)/.20, {**ucus((t0+1.25)*3.1+k*.37)[0], 'kanat_': ucus((t0+1.25)*3.1+k*.37)[0]['kanat_']+20})}
+    b = bak_(k, t); otr = yayl(t, t0+1.25, .45); kus(c, tr, x+ofk[0], y+ofk[1]+7*(1-otr), s, yon*don, **{**dict(egim=(-.35 if TUR_[tr]['by'] < 40 else -.15)+.03*math.sin(t*1.3+k), bak=(.4*b, .15*math.sin(t*.9+k)), bas=.14*b, goz=goz_(k, t), kuy=.05*math.sin(t*2.1+k)+(.25*math.exp(-(t-t0-1.25)*4)), t=t), **p})
 def tac(c, x, y, s, tur_, a=1.):                                                         # ülkelerin kralları: yalnız başlıklar
     c.save(); c.translate(x, y); c.scale(s*a, s*a); ln = 2.6
     if tur_ == 0:                                                                        # kavuk ve sorguç
@@ -42,7 +43,7 @@ YOL = yol_dal()
 def hel_c(): return dolgu_im('hel_c', 3000, 2000, HEL)
 def gelis(k): return Z['C01'][0]-1.1+.13*((k*7) % 19)
 def kare_c(t):
-    c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960+20*math.sin(t*.4)*(1-q0), 540; w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.62*w; cy += 250*w; cx += -190*w+40*sm(t, c5, c5+3)
+    c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960+20*math.sin(t*.4)*(1-q0), 540; w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.24*w; cy += 215*w
     w = sm(t, c3-.3, c3+1.3)*(1-sm(t, c4-.3, c4+.7)); cy -= 290*w; z *= 1+.06*w
     if 'D01' in Z: cx, cy, z = kam(t, (cx, cy, z), s_d.kam1())
     k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t
@@ -89,14 +90,14 @@ def kare_c(t):
         if ck-.1 < t < ink+1.6:                                                          # coşku: kanat çırpar; yol uzadıkça kanatlar birer birer iner
             dur = ink-.5+.10*((i*5) % 19); e = sm(t, ck+.05*(i % 5), ck+.25+.05*(i % 5))*(1-sm(t, dur, dur+.35)); f = math.sin(t*15+i)
             if e > .05: p = dict(kanat_=25+48*f*e, elg=-22*math.cos(t*15+i), ac=1., gaga=.5*max(0, math.sin(t*9+i*2)), bas=-.2); kon(c, i, t, gelis(i), (0, -9*abs(f)*e), **p); continue
-        if t > c5-.4: m = sm(t, c5-.2+.16*(i % 6), c5+.15+.16*(i % 6))*(1-sm(t, d1_-.5+.1*(i % 5), d1_-.1+.1*(i % 5))); tr = SUR[i][0]; p = [dict(bak=(-1*m, -.7*m), bas=-.35*m), dict(bas=1.2*m, bak=(0, 1.*m), boyun=.55*m), dict(bak=(-1.*m, .2), bas=.1), dict(goz=1-.85*m, bak=(1, 0))][i % 4]
+        if t > c5-.4: m = sm(t, c5-.2+.16*(i % 6), c5+.15+.16*(i % 6))*(1-sm(t, d1_-.5+.1*(i % 5), d1_-.1+.1*(i % 5))); tr = SUR[i][0]; sr = {6: 0, 12: 1, 11: 2, 2: 3, 14: 4, 15: 5, 8: 6, 3: 7, 1: 8, 4: 9}.get(i, 10+i % 4); q_ = c5-.05+.11*sr; g_ = d1_+.9+.09*sr; p = dict(don=donus(sm(t, q_, q_+.24)-sm(t, g_, g_+.3)), **[dict(bak=(.6, -.7*m), bas=-.25*m), dict(bas=1.1*m, bak=(0, 1.*m), boyun=.5*m), dict(bak=(.7, .2)), dict(goz=1-.85*m, bak=(1, 0))][i % 4])
         kon(c, i, t, gelis(i), **p)
     # hüthüt
     hg = c2-1.2
     if t > hg and not ('D01' in Z and t > s_d.hut_kalk()):
         q = (t-hg)/1.25; X, Y = 960, 700-bacak_boy('huthut', 1.45)*.93; P0 = bez((800, 742), (900, 690), (1040, 700), (1130, 735), 20); dal(c, P0, 16, ZUM, sm(t, hg-.3, hg+.6), [(.3, 1, 70, 20, TUR, KOB), (.8, -1, 70, 20, TUR, KOB)], t); ib = .05+.95*yayl(t, kel('C02', 'İbiği'), .5); ib = ib if t > kel('C02', 'İbiği') else .1; kon_ = t > kel('C02', '"Bizim')-.05 and t < Z['C02'][1]+.1; ga = .55*abs(math.sin(t*11))*(.4+.6*abs(math.sin(t*2.3))) if kon_ else 0
         if q < 1: e = yay(q); pz, yk = ucus(t*2.9); kus(c, 'huthut', X-900*(1-e), Y-520*(1-e)-60*math.sin(math.pi*q)+yk*(1-q), 1.45, 1, egim=-.12-.4*sm(q, .6, 1), bacak=q > .7, ibik=.1, **pz)
-        else: kus(c, 'huthut', X, Y+8*(1-yayl(t, hg+1.25, .45)), 1.45, 1, egim=-.32+.05*math.sin(t*1.7)-(.10*sm(t, uz-.4, uz) if t < c4 else 0), ibik=min(1.1, ib), gaga=ga, bas=.06*math.sin(t*3.1)*(1 if kon_ else .3)-(.30*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4)) if t < c4 else 0), bak=(.5, -.6*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4))), goz=goz_(3, t), kuy=.05*math.sin(t*2))
+        else: kus(c, 'huthut', X, Y+8*(1-yayl(t, hg+1.25, .45)), 1.45, donus(sm(t, c5+.75, c5+1.0)-sm(t, c5+1.65, c5+1.9)), egim=-.32+.05*math.sin(t*1.7)-(.10*sm(t, uz-.4, uz) if t < c4 else 0), ibik=min(1.1, ib)*(1-.75*sm(t, c5+.5, c5+1.6)), gaga=ga, bas=.06*math.sin(t*3.1)*(1 if kon_ else .3)-(.30*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4)) if t < c4 else 0), bak=(.5, -.6*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4))), goz=goz_(3, t), kuy=.05*math.sin(t*2), **(kapan((t-hg-1.25)/.2, ucus((hg+1.25)*2.9)[0]) if t < hg+1.45 else {}))
     yk_ = (t-kel('C02', 'O bize')+.35)/1.9                                               # yakın: tüy gözümüzün önünden geçer
     if 0 < yk_ < 1: X = 1960-2700*yk_; Y = 60+560*yk_+80*math.sin(yk_*7); tuy(c, X, Y, 2.6+.5*math.sin(yk_*6), 2.0)
     if 'D01' in Z and t > Z['D01'][0]-1.5: s_d.d1(k, c, d, t)

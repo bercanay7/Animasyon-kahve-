@@ -8,7 +8,7 @@ def tp(): return Z['D02'][1]+.45                                                
 def T4(): return Z['D03'][1]+1.3
 def T5(): return Z['D04'][1]+1.3
 def kam1():
-    a, b = Z['D01']; e3 = Z['D03'][1]; return [(a-.8, a+.6, 1470, 600, 1.72), (b-.1, tl()+.35, 1560, 2140, 1.30), (tp()-.5, tp()+1.6, X0+30, 1955, 1.14), (tp()+2.2, e3-.5, X0+60, 1990, 1.30), (e3-.4, e3+1.25, *O, 2.0)]
+    a, b = Z['D01']; e3 = Z['D03'][1]; return [(a-.8, a+.6, 1470, 600, 1.72), (b-.1, tl()+.35, 1560, 2140, 1.30), (tp()-.5, tp()+1.6, X0+30, 1955, 1.14), (tp()+2.2, e3-.5, X0+60, 1990, 1.30), (e3-.4, e3+1.25, O[0], O[1]+30, 2.3)]
 PET = [(kt, i, 360*(i+r)/n, L) for kt, (n, r, L) in enumerate(((8, 0, 100), (7, .4, 76), (5, .1, 50))) for i in range(n)]; SP = 4
 def petal(c, q, col): y = yol([(0, 0), (-q*.34, -q*.42), (-q*.26, -q*.88), (0, -q*.80), (q*.26, -q*.88), (q*.34, -q*.42)], True); c.drawPath(y, dolgu(col)); c.drawPath(y, kalem(TAH, 2.4)); c.drawLine(0, -q*.1, 0, -q*.58, kalem(kar(col, TAH, .35), 2))
 PC = (kar(MER, TAH, .12), MER, kar(MER, AK, .35))
@@ -32,12 +32,12 @@ def d1(k, c, d, t):
                 u0 = t-kel('D01', '"Ben'); gx, gy = X-92, Y-86; f_ = lambda v: (gx-20*v-60*v*v+30*math.sin(v*7-t*2.4)*min(1, v*3), gy-26*min(1, v*6)-215*v); n_ = 30; vm = min(1, u0/1.3)
                 serit(c, np.array([f_(v*vm) for v in np.linspace(0, 1, n_)]), np.linspace(2, 6, n_), KOB)
                 for i in range(7): v = ((u0*.42+i/7) % 1.); v < vm and u0*.42 > v-.02 and (yildiz(c, *f_(v), (15+7*(i % 3))*sm(v, 0, .2)*(1-sm(v, .85, 1)), (MER, KOB, TUR)[i % 3]))
-            kus(c, 'bulbul', X, Y+7*(1-yayl(t, a-.1, .4)), 2.0, -1, egim=-.42+.05*math.sin(t*2.2), gaga=(.55+.45*math.sin(t*13))*(.5+.5*math.sin(t*2.9)) if soy else 0, goz=1-.88*sm(t, kel('D01', 'O bana')-.3, kel('D01', 'O bana')) , bas=-.28*(.5+.5*math.sin(t*2.9)) if soy else 0, kuy=.07*math.sin(t*8 if soy else t), bak=(.3, -.3), t=t)
+            gc_ = sm(t, a-.55, a+.35); kus(c, 'bulbul', 1596+(X-1596)*gc_, 677+(Y-677)*gc_, 1.38+.62*gc_, donus(1+sm(t, a-.5, a-.2)) if t < a-.2 else -1, egim=-.42+.05*math.sin(t*2.2), gaga=(.55+.45*math.sin(t*13))*(.5+.5*math.sin(t*2.9)) if soy else 0, goz=1-.88*sm(t, kel('D01', 'O bana')-.3, kel('D01', 'O bana')) , bas=-.28*(.5+.5*math.sin(t*2.9)) if soy else 0, kuy=.07*math.sin(t*8 if soy else t), bak=(.3, -.3), t=t)
         hk = hut_kalk(); hi = kel('D01', '"O gül')-.05                                    # hüthüt gelir, konar, söyler
         if t > hk:
             u = (t-hk)/(hi-hk); XH, YH = 1215, 604; K_ = t < b and t > hi
             if u < 1: e = yay(u*.97); pz, yk = ucus(t*2.9); kus(c, 'huthut', 960+(XH-960)*e, 618+(YH-618)*e-120*math.sin(math.pi*u)+yk*(1-u), 1.45, 1, egim=-.15-.35*sm(u, .6, 1), bacak=u > .7 or u < .15, ibik=.15, **pz)
-            else: kus(c, 'huthut', XH, YH+8*(1-yayl(t, hi, .45)), 1.45, 1, egim=-.34+.05*math.sin(t*1.7), ibik=.1+.9*yayl(t, hi, .5), gaga=.55*abs(math.sin(t*11)) if K_ else 0, bak=(1, .1), bas=.05*math.sin(t*3), goz=goz2(t, 1), t=t)
+            else: kus(c, 'huthut', XH, YH+8*(1-yayl(t, hi, .45)), 1.45, 1, egim=-.34+.05*math.sin(t*1.7), ibik=.1+.9*yayl(t, hi, .5), gaga=.55*abs(math.sin(t*11)) if K_ else 0, bak=(1, .1), bas=.05*math.sin(t*3), goz=goz2(t, 1), t=t, **(kapan((t-hi)/.2, ucus(hi*2.9)[0]) if t < hi+.2 else {}))
     if t > b-.4 and t < T4()+.1: su_harabe(k, c, d, t)
     if t > b-.15 and t < tl()+.02: X, Y, r, u = yaprak_yeri(t); u < 1 and (c.save(), c.translate(X, Y), c.rotate(math.degrees(r)), c.scale(1.55, 1.55*(.4+.6*abs(math.cos(u*8)))), c.translate(0, 40), petal(c, 100, PC[0]), c.restore())
 def yatik(c, x, y, a=0., s=1.): c.save(); c.translate(x, y); c.rotate(math.degrees(a)); c.scale(s, s); y_ = yol([(-66, -20), (-30, 2), (6, 4), (62, -26), (48, 10), (8, 24), (-40, 16)], True); c.drawPath(y_, dolgu(PC[0])); c.drawPath(y_, kalem(TAH, 3)); c.drawPath(yol([(-44, -2), (0, 13), (40, -4)]), kalem(kar(MER, TAH, .4), 2)); c.restore()
@@ -57,7 +57,7 @@ def ordek_yer(t):
     if t < ck: return None
     if t < c1: return xs(t), Y0-16+190*(1-yayl(t, ck, .55))+3*math.sin(t*3), 1, dict(egim=-.25*(1-sm(t, ck, ck+.6)), bacak=False, bak=(.6, -.6*(1-sm(t, ck+.5, ck+.9))), goz=sm(t, ck+.1, ck+.3)), s
     if t < c3: u = (t-c1)/(c3-c1); x0 = xs(c1); x = x0+(1850-x0)*(u*.55+.45*sm(u)); w = sm(u, 0, .4); y = (Y0-16)*(1-w)+(kiyi(x)-ay)*w-6*abs(math.sin(x*.045))*w; return x, y, 1, dict(egim=-.35*math.sin(math.pi*min(1, u*1.6))+.10*math.sin(x*.045), adim=x*.045, bak=(.6, .1), kuy=.12*math.sin(x*.09)), s
-    if t < j0: K_ = t > kel('D02', '"Ben'); return 1850, kiyi(1850)-ay+7*sm(t, j0-.3, j0), yn if abs(yn) > .12 else .12*(1 if yn > 0 else -1), dict(egim=-.06+.05*math.sin(t*2)+.18*sm(t, j0-.3, j0), gaga=.8*abs(math.sin(t*10)) if K_ and t < Z['D02'][1] else 0, bas=.18*sm(t, dn, dn+.4), bak=(.9, .35), kuy=.10*math.sin(t*9)*sm(t, dn, dn+.3), goz=goz2(t, 2)), s
+    if t < j0: K_ = t > kel('D02', '"Ben'); return 1850, kiyi(1850)-ay+7*sm(t, j0-.3, j0), yn if abs(yn) > .12 else .12*(1 if yn > 0 else -1), dict(egim=-.06+.05*math.sin(t*2)+.18*sm(t, j0-.3, j0), gaga=.8*abs(math.sin(t*10)) if K_ and t < Z['D02'][1] else 0, bas=.18*sm(t, dn, dn+.4), bak=(.9, .35), kuy=.10*math.sin(t*9)*sm(t, dn, dn+.3), goz=goz2(t, 2), **(kapan((j0-t)/.22, ucus(j0*4)[0]) if t > j0-.22 else {})), s
     if t < j1+.35: u = (t-j0)/(j1-j0); pz, _ = ucus(t*4); return 1850+(X0-1850)*min(u, 1.2), kiyi(1850)-ay+(Y0-kiyi(1850)+ay+10)*u*u-330*u*(1-u), -1, dict(egim=-.3+.9*u, bacak=u < .5, gaga=.7, **pz), s
     return None
 RNG = [(476, KUM, 17), (396, SOL, 15), (316, KUM, 13), (238, TUR, 11)]; KOP = {(0, j) for j in (10, 11, 12, 13, 14)} | {(1, 11)}
@@ -77,7 +77,7 @@ def su_harabe(k, c, d, t):
         for x, y, r, h in TOZ:
             x += X0; y += Y0
             if tip == 'cicek': yildiz(c, x+8*math.sin(t+h), y, 13*r, (232, 150, 140), al)
-            elif tip == 'yaz' and h < .95: bulut(c, x+26*t % 90, y-160, 105*r*sm(al), AK, 1., 1)
+            elif tip == 'yaz' and h < .95: bulut(c, x+26*f, y-160, 105*r*sm(al), AK, 1., 1)
             elif tip == 'guz': yy = (y-Y0+760+f*420*r) % 800-760+Y0; c.save(); c.translate(x+40*math.sin(f*7+h), yy); c.rotate(math.degrees(h+f*5)); c.scale(1, .5+.5*abs(math.cos(f*9+h))); c.drawPath(yol([(-20*r, 0), (0, -9*r), (22*r, 0), (0, 9*r)], True), dolgu(MER if h < 3 else (170, 84, 40), al)); c.restore()
             elif tip == 'kis': yy = (y-Y0+760+f*230*r) % 800-760+Y0; c.drawCircle(x+18*math.sin(f*5+h), yy, 6.5*r, dolgu(AK, al))
     od = ordek_yer(t); ks = 1-sm(t, t0+.7, t0+1.7)
@@ -126,7 +126,7 @@ def harabe(c, t, g):
     if u > 0:
         XH, YH = X0+545, Y0-20-30-46
         if u < 1: e_ = yay(u*.97); pz, yk = ucus(t*2.9); kus(c, 'huthut', XH+800*(1-e_), YH-420*(1-e_)+yk*(1-u), 1.5, -1, egim=-.15-.35*sm(u, .6, 1), bacak=u > .7, ibik=.15, **pz)
-        else: kus(c, 'huthut', XH, YH+8*(1-yayl(t, hu-.05, .45)), 1.5, -1, egim=-.34+.05*math.sin(t*1.7), ibik=.1+.9*yayl(t, hu-.05, .5), gaga=.55*abs(math.sin(t*11)) if t < Z['D03'][1] else 0, bak=(1, 0), bas=.05*math.sin(t*3)+.25*sm(t, Z['D03'][1]-.3, Z['D03'][1]+.3), t=t)
+        else: kus(c, 'huthut', XH, YH+8*(1-yayl(t, hu-.05, .45)), 1.5, -1, egim=-.34+.05*math.sin(t*1.7), ibik=.1+.9*yayl(t, hu-.05, .5), gaga=.55*abs(math.sin(t*11)) if t < Z['D03'][1] else 0, bak=(1, 0), bas=.05*math.sin(t*3)+.25*sm(t, Z['D03'][1]-.3, Z['D03'][1]+.3), t=t, **(kapan((t-hu+.05)/.2, ucus((hu-.05)*2.9)[0]) if t < hu+.15 else {}))
 def _saz():
     r = np.random.default_rng(5); Y, S = [], []
     for n_, yy in enumerate((-330, -200, -70, 60, 190, 320)):
@@ -160,7 +160,7 @@ def _bord(c):
     c.drawRect(skia.Rect.MakeXYWH(-120, -90, 240, 180), dolgu(KOB)); [c.drawRect(skia.Rect.MakeXYWH(-120, y, 240, 14), dolgu(TUR)) for y in (-90, 76)]; lale(c, 0, 66, -1.57, 96, AK, ic=MER); [yaprak(c, z*8, 62, -1.57+z*.95, 104, 26, AK, SOL, .5*z, 2.2) for z in (-1, 1)]; [yildiz(c, z*98, -34, 17, MER) for z in (-1, 1)]
 def bordur(c): im = sprite('bord', 240, 184, _bord); [bas(c, im, -2400+240*i, y) for i in range(30) for y in (O[1]-1060, )]
 def kare_d4(t):
-    cx, cy, z = kam(t, (*O, 2.0), kam4()); k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t; c.translate(0, OY); bas(c, s_c.hel_c(), O[0]+300, O[1]-300, 1.5, 1, .9); bordur(c); c.save(); c.translate(*O); sal = 6*math.sin(t*1.1); c.translate(0, sal)
+    cx, cy, z = kam(t, (O[0], O[1]+30, 2.3), kam4()); k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t; c.translate(0, OY); bas(c, s_c.hel_c(), O[0]+300, O[1]-300, 1.5, 1, .9); bordur(c); c.save(); c.translate(*O); sal = 6*math.sin((t-T4())*1.1)*sm(t, T4(), T4()+1.5); c.translate(0, sal)
     # kol: içte yapraklı kumaş
     p = yol([(-1000, -210), (-200, -262), (540, -290), (575, 0), (560, 300), (-200, 350), (-1000, 430)], True); r = skia.Path(); r.addPoly([skia.Point(*q) for q in ((-1000, -230), (545, -292), (575, 0), (560, 304), (-1000, 440))], True); c.drawPath(r, dolgu(MER)); c.save(); c.clipPath(r, True); c.translate(0, -sal*0); saz(c, d, t*0+T4(), (0, 0), 1., 1.); c.restore(); c.drawPath(r, kalem(TAH, 7))
     # yumruk (kalın deri eldiven)

@@ -71,8 +71,8 @@ PlayResY: 1080
 WrapStyle: 2
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: A,EB Garamond Medium,84,&H00F6FBFF,&H00FFFFFF,&H003A1A0C,&H60000000,0,0,0,0,100,100,0.6,0,1,5.2,0,2,120,120,40,1
-Style: G,EB Garamond Medium,84,&H30461E0E,&H30461E0E,&H30461E0E,&HFF000000,0,0,0,0,100,100,0.6,0,1,24,0,2,120,120,40,1
+Style: A,EB Garamond Medium,98,&H00F6FBFF,&H00FFFFFF,&H003A1A0C,&H60000000,0,0,0,0,100,100,0.6,0,1,5.2,0,2,120,120,40,1
+Style: G,EB Garamond Medium,98,&H30461E0E,&H30461E0E,&H30461E0E,&HFF000000,0,0,0,0,100,100,0.6,0,1,24,0,2,120,120,40,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """+''.join(f"Dialogue: {j},{z_(a)},{z_(b)},{s_},,0,0,0,,{{\\fad(150,120){e}}}{m.replace('|', chr(92)+'N')}\n" for a, b, m in O for j, s_, e in ((0, 'G', chr(92)+'blur13'), (1, 'A', ''))))

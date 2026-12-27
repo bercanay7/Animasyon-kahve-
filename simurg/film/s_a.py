@@ -28,7 +28,7 @@ def tur_sec(h, i, j): return TURL[int(abs(h[3])*977+i*7+j*11) % len(TURL)]
 def son_ucanlar(c, t):                                                                   # C başlarken gökte kalanlar
     d = Duvar(960+20*math.sin(t*.4), 1490, .435, 240)
     for j in range(d.n[0]):
-        for i in range(d.n[1]): X, Y = float(d.X[j, i]), float(d.Y[j, i]); h = d.R[j, i]; kus_uc(c, t, X, Y, 1.6, tur_sec(h, i, j), h, Z['A04'][0]+1.7+.55*abs(float(h[2])))
+        for i in range(d.n[1]): X, Y = float(d.X[j, i]), float(d.Y[j, i]); h = d.R[j, i]; kus_uc(c, t, X, Y, 1.6, tur_sec(h, i+d.i0, j+d.j0), h, Z['A04'][0]+1.7+.55*abs(float(h[2])))
 def kare_a(t):
     A3 = Z['A03'][0]; A4 = Z['A04'][0]; x, y, a, u = tuy_yeri(t); cy = 540+max(0, min(1, 1))*0; w = sm(t, Z['A01'][0]-.2, kel('A02', 'ortasına')+.3); cy = 330+(1240-330)*w; uz = sm(t, A3-.1, kel('A03', 'Bütün')+.6); z = 1-.565*uz; cy += 250*uz
     k = Kare(t, 960+20*math.sin(t*.4), cy, z); c, d = k.c, k.d; T0 = .5; nj, ni = d.n; d.isx = .02*t; d.sir[:] = .35+.65*sm(t, .4, 2.2)
@@ -45,9 +45,9 @@ def kare_a(t):
             for i in range(ni):
                 X, Y = float(d.X[j, i]), float(d.Y[j, i]); r = math.hypot((X-YER_[0]-60)*.8, Y-YER_[1]+60); t1 = A3+.1+(son-A3-.6)*min(1, r/2100)**.8+.15*abs(d.R[j, i, 0]); q = t-t1
                 if q <= 0: continue
-                v = (((i+d.i0+99)*73856093 ^ (j+d.j0+99)*19349663 ^ 0x5bd1) // 7) % 8; v = 0 if v == 7 and (i+j) % 3 else v; e = sm(q, 0, .22); kn = kanatla(t, r, d.R[j, i, 5]); t0 = Z['A04'][0]+1.7+.55*abs(float(d.R[j, i, 2])); gi = sm(t, t0+.10, t0+.55); karo(c, d, j, i, AK, e); gi < 1 and karo(c, d, j, i, KOPYA[v][0], e*(1-gi))
+                v = (((i+d.i0+99)*73856093 ^ (j+d.j0+99)*19349663 ^ 0x5bd1) // 7) % 8; v = 0 if v == 7 and (i+d.i0+j+d.j0) % 3 else v; e = sm(q, 0, .22); kn = kanatla(t, r, d.R[j, i, 5]); t0 = Z['A04'][0]+1.7+.55*abs(float(d.R[j, i, 2])); gi = sm(t, t0+.10, t0+.55); karo(c, d, j, i, AK, e); gi < 1 and karo(c, d, j, i, KOPYA[v][0], e*(1-gi))
                 for ev, (p0, p1) in enumerate(((.05, .3), (.32, .62), (.66, 1.0))): al = sm(q, p0, p1)*(1-sm(q, .7, 1.0) if ev == 0 else 1); al > 0 and kn < 1 and bas(c, kop_im(v, ev), X, Y, 1+.05*math.sin(q*3)*(1-min(1, q)), 1, al*(1-sm(kn, .45, .8)), kn*1.2)
-                d.egx[j, i] += .10*math.exp(-q*3.2)*math.sin(q*9); d.sir[j, i] = min(d.sir[j, i], .25+.75*sm(q, .7, 1.3)); kn > .3 and ku.append((X, Y, kn, tur_sec(d.R[j, i], i, j), d.R[j, i], t0))
+                d.egx[j, i] += .10*math.exp(-q*3.2)*math.sin(q*9); d.sir[j, i] = min(d.sir[j, i], .25+.75*sm(q, .7, 1.3)); kn > .3 and ku.append((X, Y, kn, tur_sec(d.R[j, i], i+d.i0, j+d.j0), d.R[j, i], t0))
         for q_ in ku: kus_uc(c, t, *q_)
     if t < A3+.6 or True:
         s = 1.22; a2 = a if t < tz else -.35+.05*math.exp(-(t-tz)*2)*math.sin((t-tz)*9); al = 1-sm(t, A3+1.0, A3+1.5)
