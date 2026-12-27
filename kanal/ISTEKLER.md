@@ -9,7 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 27 Ara | "Sıradaki filmin konusunu yine sen seç" … "Yok ya sıfırdan sen araştır" (kullanıcı) | yapılıyor | İsa'nın hayatı ve "Büyük Engizisyoncu" elendi, bir daha açılmaz. Atlantis seçildi: `analiz/2026-12-27-siradaki-film-3.md` (spoiler `atlantis/`). Dal `video/atlantis`. Senaryo kilitli, pilot gönderiliyor; ses kredisi için onay YOK |
+| 27 Ara | "Sıradaki filmin konusunu yine sen seç" … "Yok ya sıfırdan sen araştır" (kullanıcı) | yapılıyor | İsa'nın hayatı ve "Büyük Engizisyoncu" elendi, bir daha açılmaz. Atlantis seçildi: `analiz/2026-12-27-siradaki-film-3.md` (spoiler `atlantis/`). Dal `video/atlantis`. Senaryo kilitli, pilot gönderildi; ses kredisi soruldu (en çok 6.200), onay YOK |
 | 27 Ara | "Pilot çok güzel olmuş eline sağlık krediyi onaylıyorum" (kullanıcı; Don Kişot, en çok 7.500 ElevenLabs kredisi) | kalıcı | Harcanan 6.252 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Sıradaki filmin konusunu sen seç, sana bırakıyorum" (kullanıcı) | bitti (27 Ara: film teslim) | Don Kişot seçildi: `analiz/2026-12-27-siradaki-film.md` (spoiler `don-kisot/`). Dal `video/don-kisot` |
 | 27 Ara | "Çok yaratıcı ve güzel olmuş; özellikle animasyonlar için kullandığın tekniğe bayıldım" (kullanıcı; Medici'nin taş kakma tekniği) | kalıcı | Beğeni, kural değil. Motor `medici/film/`, dersleri `medici/geriye_bakis.md` |
