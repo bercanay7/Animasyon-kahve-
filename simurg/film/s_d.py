@@ -58,7 +58,7 @@ def ordek_yer(t):
     if t < c1: return xs(t), Y0-16+190*(1-yayl(t, ck, .55))+3*math.sin(t*3), 1, dict(egim=-.25*(1-sm(t, ck, ck+.6)), bacak=False, bak=(.6, -.6*(1-sm(t, ck+.5, ck+.9))), goz=sm(t, ck+.1, ck+.3)), s
     if t < c3: u = (t-c1)/(c3-c1); x0 = xs(c1); x = x0+(1850-x0)*(u*.55+.45*sm(u)); w = sm(u, 0, .4); y = (Y0-16)*(1-w)+(kiyi(x)-ay)*w-6*abs(math.sin(x*.045))*w; return x, y, 1, dict(egim=-.35*math.sin(math.pi*min(1, u*1.6))+.10*math.sin(x*.045), adim=x*.045, bak=(.6, .1), kuy=.12*math.sin(x*.09)), s
     if t < j0: K_ = t > kel('D02', '"Ben'); return 1850, kiyi(1850)-ay+7*sm(t, j0-.3, j0), yn if abs(yn) > .12 else .12*(1 if yn > 0 else -1), dict(egim=-.06+.05*math.sin(t*2)+.18*sm(t, j0-.3, j0), gaga=.8*abs(math.sin(t*10)) if K_ and t < Z['D02'][1] else 0, bas=.18*sm(t, dn, dn+.4), bak=(.9, .35), kuy=.10*math.sin(t*9)*sm(t, dn, dn+.3), goz=goz2(t, 2), **(kapan((j0-t)/.22, ucus(j0*4)[0]) if t > j0-.22 else {})), s
-    if t < j1+.35: u = (t-j0)/(j1-j0); pz, _ = ucus(t*4); return 1850+(X0-1850)*min(u, 1.2), kiyi(1850)-ay+(Y0-kiyi(1850)+ay+10)*u*u-330*u*(1-u), -1, dict(egim=-.3+.9*u, bacak=u < .5, gaga=.7, **pz), s
+    if t < j1+.35: u = (t-j0)/(j1-j0); pz, _ = ucus(t*4); return 1850+(X0-1850)*min(u, 1.2), kiyi(1850)-ay+(Y0-kiyi(1850)+ay+10)*u*u-330*u*(1-u), -1, dict(egim=-.3+.9*u+.42*(1-sm(u, 0, .4)), bas=.18*(1-sm(u, 0, .4)), bacak=u < .5, gaga=.7*sm(u, 0, .2), **pz), s
     return None
 RNG = [(476, KUM, 17), (396, SOL, 15), (316, KUM, 13), (238, TUR, 11)]; KOP = {(0, j) for j in (10, 11, 12, 13, 14)} | {(1, 11)}
 MEV = [((206, 226, 206), 'cicek'), ((140, 196, 210), 'yaz'), ((224, 176, 108), 'guz'), ((30, 48, 110), 'kis')]
