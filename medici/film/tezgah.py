@@ -144,7 +144,8 @@ class Kisiler:
     """geçişte insanlar: aynı kişi aynı duruştaysa taş taşa yürür; değilse levha döner, arkasından öteki çıkar; kol geldiği yere çekilir"""
     def __init__(s, LA, LB, tohum):
         from scipy.optimize import linear_sum_assignment as lsa
-        s.A0, s.B0 = LA, LB; LA, LB = _kavuk(LA, LB), _kavuk(LB, LA); ac = [_acik(LA), _acik(LB)]; s.LA = [p for p in LA if not _kisi(p, ac[0])]; s.LB = [p for p in LB if not _kisi(p, ac[1])]; G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
+        s.A0, s.B0 = LA, LB; LA, LB = _kavuk(LA, LB), _kavuk(LB, LA); ac = [_acik(LA), _acik(LB)]; s.LA = [p for p in LA if not _kisi(p, ac[0])]; s.LB = [p for p in LB if not _kisi(p, ac[1])]; s.zA, s.zB = ([i/max(1, len(L)) for i, p in enumerate(L) if not _kisi(p, c)] for L, c in ((LA, ac[0]), (LB, ac[1])));          # kişiler çıkınca da sıra bozulmasın: hepsi aynı ölçekte
+        G = [{}, {}]; n = [max(1, len(LA)), max(1, len(LB))]
         for q, L in enumerate((LA, LB)):
             gor = {}
             for i, p in enumerate(L):
@@ -193,11 +194,12 @@ def _esn(P, n=72):
 def _cekil(L):
     """kolun geldiği yöne, kare dışına yol"""
     p = [q for q in L if q.tas[:3] == 'ten']; k = max(L, key=lambda q: alan(q.P)); e = np.vstack([q.P for q in p]).mean(0) if p else k.P[0]; d = k.P.mean(0)-e; return d/(np.hypot(*d)+1e-6)*1500
+_iz = lambda p: p.kes is None and p.tas == 'fildis' and p.ad is not None and p.ad[:3] == 'bos'          # siyah boşluğun ince ışığı: tek başına yürürse soluk bir gövde gibi görünüyor, yerinde söner
 class Donus:
     """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
     def __init__(s, LA, LB, dag=.45, yay=60., tohum=3, yeni=(.12, .6)):
         s.yeni = yeni; s.K = Kisiler(LA, LB, tohum); LA, LB = s.K.LA, s.K.LB
-        s.A, s.B = LA, LB; s.mer = [{a: np.vstack([p.P for p in L if p.ad == a]).mean(0) for a in {p.ad for p in L if p.ad and p.ad[0] == '#'}} for L in (LA, LB)]; g_ = lambda p: (p.kes is None and p.ad != 'yeni' and not (p.ad and p.ad[0] == '#')) or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
+        s.A, s.B = LA, LB; s.mer = [{a: np.vstack([p.P for p in L if p.ad == a]).mean(0) for a in {p.ad for p in L if p.ad and p.ad[0] == '#'}} for L in (LA, LB)]; g_ = lambda p: not _iz(p) and (p.kes is None and p.ad != 'yeni' and not (p.ad and p.ad[0] == '#')) or (p.ad and ':' in p.ad); ia = [i for i, p in enumerate(LA) if g_(p)]; ib = [j for j, p in enumerate(LB) if g_(p)]; e = esle([LA[i] for i in ia], [LB[j] for j in ib]) if ia and ib else {}; s.e = {ib[j]: ia[i] for j, i in e.items()}
         r = np.random.default_rng(tohum); cb = np.array([p.P.mean(0) for p in LB]); x = (cb-cb.min(0))/(np.ptp(cb, axis=0)+1e-6); s.g = (x[:, 0]*.6+x[:, 1]*.1+r.random(len(LB))*.3)*dag; s.dag = dag; s.r = r.random((max(len(LA), len(LB)), 3)); s.yay = yay; s.k = [i for i in range(len(LA)) if i not in set(s.e.values())]; s.o = {}; s.grup = set()
         G = {}; [G.setdefault(p.ad.split(':')[0], []).append(j) for j, p in enumerate(LB) if p.ad and ':' in p.ad and j in s.e and LA[s.e[j]].ad == p.ad]
         for J in G.values(): s.g[J] = s.g[J].mean(); s.grup |= set(J)
@@ -207,26 +209,28 @@ class Donus:
     def __call__(s, u):
         if u <= 0: return s.K.A0
         if u >= 1: return s.K.B0
-        O = s.K(u); nA, nB = len(s.A), len(s.B); kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
+        O = s.K(u); zA, zB = s.K.zA, s.K.zB; kay = lambda P, v: (1-v)*(H+90-P[:, 1].min() if P[:, 1].mean() > H*.5 else -(P[:, 1].max()+90)); yas = lambda p: p.kes is not None or (p.ad and p.ad[0] == '#')
         for i in s.k:
             p = s.A[i]; g = .04 if yas(p) else s.r[i, 0]*s.dag*.6; v = ara(u, g, g+.45); c = p.P.mean(0)
             if v >= .99: continue
+            if _iz(p): O += [(zA[i], p.kop(a=p.a*(1-ara(u, 0, .08))))] if u < .08 else []; continue
             if yas(p): c = p.kes.mean(0) if p.kes is not None else s.mer[0][p.ad]; q = p.t(olc(1-v, cx=c[0], cy=c[1]))                       # pencere içiyle birlikte kapanır
             elif np.ptp(p.P[:, 0]) > 1300: q = p.t(tasi(0, kay(p.P, 1-v))); q.kalk = v*.6
             else: q = p.t(tasi(0, -40*v)@don(v*(s.r[i, 1]-.5)*1.4*min(1, 190/(max(np.ptp(p.P, axis=0))+1)), *c)@olc(1-v, cx=c[0], cy=c[1])); q.kalk = v
-            O.append((i/nA, q))
+            O.append((zA[i], q))
         for j, q in enumerate(s.B):
-            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup; zb = j/nB+.0005
+            v = ara(u, s.g[j], s.g[j]+1-s.dag); h = math.sin(math.pi*v); gr = j in s.grup; zb = zB[j]+.0005
             if j in s.o:
-                p = s.A[s.e[j]]; P, Q = s.o[j]; z = s.e[j]/nA*(1-v)+zb*v
+                p = s.A[s.e[j]]; P, Q = s.o[j]; z = zA[s.e[j]]*(1-v)+zb*v
                 if v >= .999: O.append((zb, q)); continue
-                if v <= .001: O.append((s.e[j]/nA, p)); continue
+                if v <= .001: O.append((zA[s.e[j]], p)); continue
                 d = Q.mean(0)-P.mean(0); n = A(-d[1], d[0])/(np.hypot(*d)+1e-6); R = P*(1-v)+Q*v+(0 if gr else n*s.yay*h*(s.r[j, 1]-.5)*min(1, np.hypot(*d)/200))
                 DP = tasi(*(R.mean(0)-P.mean(0)))@p.D; DQ = tasi(*(R.mean(0)-Q.mean(0)))@q.D; ton = p.ton*(1-v)+q.ton*v; al = p.a*(1-v)+q.a*v; dk = p.dikis*(1-v)+q.dikis*v; y = p.yon if v < .5 else q.yon; y = tuple([y[0]]+[z_*abs(2*v-1) for z_ in (y[1:] if len(y) > 2 else (y[1], y[1]*.45))]) if y else None; N_ = dict(delik=None, kes=None, ton=ton, kalk=h*(.12 if gr else .7), yon=y, dikis=dk)
                 if q.kes is not None and p.kes is not None and np.abs(p.kes.min(0)-q.kes.min(0)).max()+np.abs(p.kes.max(0)-q.kes.max(0)).max() < 5: N_['kes'] = q.kes          # aynı pencerede yerinde duran
                 elif q.kes is not None: ck = q.kes.mean(0); N_['kes'] = ck+(q.kes-ck)*(1+5*(1-v)**1.6)
                 if p.tas == q.tas: O.append((z, (p if v < .5 else q).kop(P=R, D=DP if v < .5 else DQ, a=al, **N_)))
                 else: O.append((z, p.kop(P=R, D=DP, a=al, **N_))); w = ara(v, .25, .75); O += [(z+1e-7, q.kop(P=R, D=DQ, a=w*al, **N_))] if w > 0 else []
+            elif _iz(q): O += [(zb, q.kop(a=q.a*ara(u, .92, 1)))] if u > .92 else []
             elif yas(q) or q.ad == 'yeni':
                 v = ara(u, .3, .85) if yas(q) else ara(u, *s.yeni)
                 if v <= .01: continue
@@ -235,7 +239,7 @@ class Donus:
                 O.append((zb-(1 if q.ad == 'yeni' else 0), m))
             elif v > .01:
                 c = q.P.mean(0)
-                if np.ptp(q.P[:, 0]) > 1300: m = q.t(tasi(0, kay(q.P, v))); m.kalk = (1-v)*.6; O.append((zb-1, m))                      # gök üstten, yer alttan bütün levha olarak, her şeyin altında kayar
+                if np.ptp(q.P[:, 0]) > 1300: m = q.t(tasi(0, kay(q.P, v))); m.kalk = (1-v)*.6; O.append((zb, m))                      # gök üstten, yer alttan bütün levha olarak, kendi sırasında kayar: ekran dışından girdiği için hiçbir karede sıçramaz
                 else: k = min(1, 190/(max(np.ptp(q.P, axis=0))+1)); m = q.t(tasi((1-v)*(s.r[j, 1]-.5)*260, (1-v)*90)@don((1-v)*(s.r[j, 2]-.5)*1.6*k, *c)@olc(.25+.75*v, cx=c[0], cy=c[1])); m.kalk = 1-v; m.a = min(1, v*3)*q.a; O.append((zb, m))
         O.sort(key=lambda t: t[0]); return [p for _, p in O]
 # --- yazı: harf harf kesilmiş taş, ya da düz yazı
@@ -267,4 +271,4 @@ def yazi(im, s, y=965, boy=46, a=1., font='EBGaramond_500Medium.ttf', renk=(246,
     if a <= .01 or not s: return im
     S, c = yuzey(); c.scale(OLC, OLC); f = skia.Font(yuz_tipi(font), boy); w = f.measureText(s); x = (W-w)/2
     c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*((0, 0, 0) if sum(renk) > 330 else (250, 238, 208)), 230), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9), Style=skia.Paint.kStrokeAndFill_Style, StrokeWidth=9)); c.drawString(s, x, y, f, skia.Paint(AntiAlias=True, Color=skia.Color(*renk)))
-    q = S.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType).astype(f32); m = q[..., 3:]/255*a; return np.clip(im*(1-m)+q[..., :3]*a, 0, 255).astype(np.uint8)
+    q = S.toarray(colorType=skia.ColorType.kBGRA_8888_ColorType).astype(f32); m = q[..., 3:]/255*a; return np.clip(im*(1-m)+q[..., :3]*(m if sum(renk) <= 330 else a), 0, 255).astype(np.uint8)          # koyu yazının açık ışığı: çarpılmadan eklenince beyaz leke oluyordu

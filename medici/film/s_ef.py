@@ -190,9 +190,9 @@ _pn = _pano(); PB = b('F08')
 def pano_x(t): u = min(1, max(0, (t-PB+.6)/(sz('F08', 'Elinde')+.2-PB+.6))); return 700+4300*(u*u*(3-2*u)*.35+u*.65)
 def s_pano(t):
     x = pano_x(t); O = [p for p in _pn if p.P[:, 0].max() > x-1300 and p.P[:, 0].min() < x+1300]; O = [p for p in O if p.P[:, 0].min() < 2000 or p.P[:, 0].max() > 3800 or 1]; D_ = [T(dalga(t+j*3, 800, 1140), tasi(1980+j*0, 0)@olc(.98, 1)) for j in (0,)][0]; O = [p for p in O if p.P[:, 1].max() < 720]+(kirp(D_, kutu(1900, 700, 2000, 500)) if 700 < x < 5000 else [])+[p for p in O if p.P[:, 1].max() >= 720]
-    dz = ara(x, 1960, 2080)*(1-ara(x, 3660, 3800)); Z_ = T(zarf(300, 194), tasi(-176, 226)@don(.1)); at = lambda: T(atli('duk', t, 1.25, renk='mercan', kollar=(((-70, 210), (-140, 236), .85),), elde=Z_), tasi(x, 1010)@olc(-.86, .86))
-    if dz < 1: O += gorun(at(), 1-dz)
-    if dz > 0: O += gorun(T(T(gemi(1.35), olc(-1, 1))+T(zarf(), tasi(30, -470)@olc(.24)), tasi(x, 930+9*math.sin(t*2.2))@don(.03*math.sin(t*1.8))), dz)
+    dz = ara(x, 1900, 2140)*(1-ara(x, 3590, 3850)); cv = lambda L, c: [p.t(olc(max(.02, c), 1, x, 0)) for p in L]; Z_ = T(zarf(300, 194), tasi(-176, 226)@don(.1)); at = lambda: T(atli('duk', t, 1.25, renk='mercan', kollar=(((-70, 210), (-140, 236), .85),), elde=Z_), tasi(x, 1010)@olc(-.86, .86))
+    if dz < .5: O += cv(at(), math.cos(math.pi*dz)) if dz > 0 else at()          # at ile gemi aynı levhanın iki yüzü: döner, öteki çıkar
+    else: O += cv(T(T(gemi(1.35), olc(-1, 1))+T(zarf(), tasi(30, -470)@olc(.24)), tasi(x, 930+9*math.sin(t*2.2))@don(.03*math.sin(t*1.8))), -math.cos(math.pi*dz))
     return O
 ekle(PB-.75, s_pano, 1.5, sinir=(-38, -38, 5880, 1118), kam=lambda t: (pano_x(t)+40, 640, 1.18))
 def s_verir(t):
