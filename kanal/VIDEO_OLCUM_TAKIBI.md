@@ -173,13 +173,21 @@ Kaynak: Studio Since published; 24 Aralık 18:00 TSİ yayını (takvim ve public
 
 Kaynak: Studio Since published (25 Aralık 12:00 TSİ planlanan yayın, Public tarihi doğrulandı). Advanced Content toplam 1432 views, 4,6 saat, +1 abone, 485 küçük resim gösterimi / %3,7 TO (Shorts akış gösterimi değil); Engagement 574 engaged, %44,0 stayed / %56,0 swiped, 0:25 / %76 APV (34 sn), 14 beğeni. Overview Since published views payı yaklaşık %93 Shorts Feed, %5 arama. Feed gösterimi sayısı sunulmadı; —. İlk 24 saat ayrı raporda 1392 views / 391 küçük resim gösterimi / %3,8 TO / 4,5 saat; sonraki ~24s40dk +40 views, ilk gün yaklaşık %97,2. Kayan son 48 saat 1115 ayrı pencere, ilk 48 saat yerine kullanılmadı. Ölçüm rutin yayın paketi hazırlığı nedeniyle ~40 dakika gecikmeli; işleme farkları olabilir. 7g 1 Ocak 12:15'te kontrol.
 
+## 27 Aralık 2026 — Truva Atı ilk 24 saat (18:19–18:20 TSİ)
+
+| Video (ID) | Eşit pencere | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---|---|
+| Truva Atı (KwAOw0PTw_U) | İlk 24s | 88 | 913 | 3,4 | 4:12 | 47,4 | Mitoloji/masal | Edebiyat, tarih |
+
+Kaynak: Studio Advanced → First 24 hours video performance; 26 Aralık 18:00 TSİ public yayın planına göre tam ilk gün raporu. Yaklaşık 24s20dk Since published canlı kartları ayrı: 89 views, 920 gösterim, %3,4 TO, 4:12 / yaklaşık %47 APV, 3,2 saat, +0 abone; trafik view payı Browse %79,8 / Suggested %9,0 / Search %3,4 / Notifications %5,6 / diğer %2,2. 0:30 ve abone dışı pay henüz işlenmedi; iki başlık/kapak testi sürüyor. Funnel daha eski işlenmiş kapsam: 815 gösterim, %2,8 TO, 23 engaged views from impressions, 4:25 AVD, 1,7 saat. Bu değerler eşit 24s tablosuna eklenmez. İlk 24s gösterimi önceki 19 uzun medyanı 3147'nin yaklaşık %29'u (−%71); TO %3,4 başlangıç hedefinde, 8:53 süreye göre APV %47,4 güçlü bir erken sinyal, fakat yalnız 88 görüntüleme. İlk 48s ve 72s artışına bakılacak; düşük dağıtımın nedeni veya ceza tek başına kanıtlanmaz.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
 - 7g henüz dolmamış uzunlar (26 Aralık 20:20 TSİ kontrolü): Marcus (l-1NDxz63FY), Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs, 25 Aralık 20:00 public). Kırmızı Başlıklı Kız için 48s işlendi; Öldüren Şaka için 48s bekliyor.
 - Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g işlendi; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s anlık kayıt işlendi, 7g bekliyor. Orfeus (HJjNwHm13RA) erken gizlendi; eşit pencere takibi iptal; kesintiye uğramış public yayın notu yukarıda. Pandora Short (XGqH5t3pFMI) 27 Aralık planı kullanıcı isteğiyle kaldırıldı; hiç public olmadı, ölçüm yok. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
-- Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; olağan 48s/7g dışında bir kez 24s ve 72s birikimli ölçüm de alınacak; 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
+- Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; ilk 24s işlendi; 48s 28 Aralık 18:15, 72s 29 Aralık 18:15, 7g 2 Ocak 18:15 kontrolü. 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
 
-- Plan değişikliği (27 Aralık): Yeni Medici (29 Aralık 20:00 TSİ; Tarih) Arakne yerine; Arakne 8 Ocak 2027 18:00 TSİ, Lale’den 48 saat sonra. Yeni Medici, geçmiş Medici (8ypi9eVU9qs) kaydından ayrı video. Yalnız gerçekten public olduklarında yeni ölçüm aç; planlanan Medici 31 Aralık 20:15 / 5 Ocak 20:15, Arakne 10 Ocak 18:15 / 15 Ocak 18:15.
+- Plan değişikliği (27 Aralık): Yeni Medici (GX3PU-BoRGs, 29 Aralık 20:00 TSİ; Tarih) Arakne yerine; geçmiş Medici (8ypi9eVU9qs) kaydından ayrı video. Son doğrulanan Ocak sırası: Şehrazat (-Jd6EinimLg) 6 Ocak 18:00, Arakne (dIgmDjBoEKM) 8 Ocak 18:00, Lale (qU27goNiuzM) 10 Ocak 18:00 TSİ. Yalnız gerçekten public olduklarında ölçüm aç. Planlanan ilk 48s / 7g: Medici 31 Aralık 20:15 / 5 Ocak 20:15; Şehrazat 8 / 13 Ocak 18:15; Arakne 10 / 15 Ocak 18:15; Lale 12 / 17 Ocak 18:15.
 
 ## 24 Aralık erişim teşhisi (ayrı, ilk 24 saat referansı)
 
