@@ -101,8 +101,8 @@ def sais(k, t, solon='solon'):
     def solon_kol(): c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=10-30*h, elters=True); c.restore()
     solon_kol(); tekne(c, 960, 950, 1.95, t, max(0, tf)); on_ = ara(h, .25, .75)                                                         # eli sakalına gidince dirseği havuzun arkasında kalır, suya girmez
     if on_ > .01: c.saveLayerAlpha(None, int(255*on_)); solon_kol(); c.restore()
-    q *= 1-ara(t, a5[0]+1.2, a5[0]+2.1); w = 0                                                                                             # kamera Solon'a girerken rahibin eli iner, sahipsiz el kalmaz
-    if q > 0: c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-70-104*q+5*math.sin(t*2.3), 330-120*q-66*w), -1, L=(104, 104), w=(34, 25, 17.5), poz='acik', ela=-10*w+8); gerdanlik(c, n0); c.restore()
+    q *= 1-ara(t, a5[0]+1.2, a5[0]+2.1);                                                                                            # kamera Solon'a girerken rahibin eli iner, sahipsiz el kalmaz
+    if q > 0: c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-70-90*q+5*math.sin(t*2.3), 330-200*q), -1, L=(104, 104), w=(34, 25, 17.5), poz='acik', ela=8-24*q); gerdanlik(c, n0); c.restore()
     c.restore()
 def _konus(t, *I): a = 0.; [a := max(a, (.35+.35*math.sin(t*13.1)+.3*math.sin(t*21.7+1))*gecis_(t, *Z[i])) for i in I]; return max(0., a)
 def gecis_(t, a, b): return ara(t, a, a+.12)*(1-ara(t, b-.15, b))
