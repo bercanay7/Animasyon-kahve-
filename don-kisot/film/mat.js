@@ -1,3 +1,4 @@
+const SAHNE = {}, KURUCU = {};
 // Küçük matris ve yardımcılar (sütun öncelikli 4×4, WebGL düzeni)
 const M = {
   bir: () => [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1],

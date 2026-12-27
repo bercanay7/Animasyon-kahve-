@@ -17,9 +17,9 @@ function degirmenKur() {
   const kulah = donelKabuk([[2.18, 5.18], [2.12, 5.26], [.10, 7.35], [.0, 7.40]], { n: 48, tw: 2048, th: 768, renk: '#6a4327', sizma: .06, doku: .5, boya(c, w, h) { // saman yerine şerit kâğıt
     for (let j = 0; j < 9; j++) { const y = h - j * h / 9; for (let i = 0; i < 64; i++) { const x = i * w / 64 + (j % 2) * w / 128; c.save(); c.shadowColor = 'rgba(15,6,2,.55)'; c.shadowBlur = 8; c.shadowOffsetY = 4; c.fillStyle = ['#7a4f2e', '#6b4226', '#5c3820', '#85583a'][(hash(i * 7 + j * 13) * 4) | 0]; c.fillRect(x + 1, y - h / 9 - 18, w / 64 - 2, h / 9 + 12); c.restore(); } } } });
   // kanat: orta kol, iki yanı eşit kafes, üstünde krem bez
-  const L = 5.0, G = .62, kn = Y().m(-.10, 0).l(.10, 0).l(.075, .95).l(G, .95).l(G, L).l(-G, L).l(-G, .95).l(-.075, .95);
-  const br = 9; for (let i = 0; i < br; i++) for (const s of [-1, 1]) { const y0 = .95 + (L - .95) / br * i + .07, y1 = .95 + (L - .95) / br * (i + 1) - .05, a = .10, b = G - .07; if (!((i * 7 + (s > 0 ? 3 : 0)) % 3 === 0)) continue; kn.m(s * a, y0).l(s * b, y0).l(s * b, y1).l(s * a, y1); }
-  const kanat = karton(kn, { kalin: .035, renk: '#efe2c4', sizma: 1.0, px: 190, boya(c) { for (let i = 0; i < br; i++) for (const s of [-1, 1]) { const y0 = .95 + (L - .95) / br * i, dy = (L - .95) / br; c.fillStyle = ['#f2e7cd', '#eadbb8', '#f6eeda'][(hash(i * 3 + s) * 3) | 0]; c.fillRect(s > 0 ? .02 : -G, y0, G, dy); }
+  const L = 5.0, G = .54, kn = Y().m(-.10, 0).l(.10, 0).l(.075, .95).l(G, .95).l(G, L).l(-G, L).l(-G, .95).l(-.075, .95);
+  const br = 9; for (let i = 0; i < br; i++) for (const s of [-1, 1]) { const y0 = .95 + (L - .95) / br * i + .07, y1 = .95 + (L - .95) / br * (i + 1) - .05, a = .10, b = G - .07; if (!((i * 5 + (s > 0 ? 2 : 0)) % 9 === 0)) continue; kn.m(s * a, y0).l(s * b, y0).l(s * b, y1).l(s * a, y1); }
+  const kanat = karton(kn, { kalin: .035, renk: '#efe2c4', sizma: .13, px: 190, boya(c) { for (let i = 0; i < br; i++) for (const s of [-1, 1]) { const y0 = .95 + (L - .95) / br * i, dy = (L - .95) / br; c.fillStyle = ['#f2e7cd', '#eadbb8', '#f6eeda'][(hash(i * 3 + s) * 3) | 0]; c.fillRect(s > 0 ? .02 : -G, y0, G, dy); }
     const td = (x, y, w, h, r = '#6f4526') => kat(c, Y().kutu(x, y, w, h), r, { g: .03, k: .5, kenar: .18 }); for (let i = 0; i <= br; i++) td(-G, .95 + (L - .95) / br * i - .035, G * 2, .07); td(-G, .92, .075, L - .92); td(G - .075, .92, .075, L - .92); td(-.10, 0, .20, L, '#54321b'); } });
   const gobek = donelKabuk([[.30, 0], [.30, .32], [.16, .44], [0, .46]], { n: 20, renk: '#4a2c18' });
   const kuyruk = karton(Y().m(-.09, 0).l(.09, 0).l(.07, 7.6).l(-.07, 7.6), { kalin: .14, renk: '#5b3820' });
@@ -29,7 +29,7 @@ function degirmenKur() {
 function degirmen(x, y, z, { olc = 1, yon = 0, a = 0, isik = 0, harf = 0, yik = 0, kanatOlc = 1, egik = 0 } = {}) {
   const T = M.zincir(M.yer(x, y, z), M.dy(yon), M.dx(yik), M.olcek(olc)), c = Motor.ciz, mr = [x, y + 3 * olc, z]; const h = { harf };
   c(DG.govde, T, h); c(DG.kulah, M.carp(T, M.zincir(M.yer(0, 5.2, 0), M.dz(egik), M.yer(0, -5.2, 0))), h);
-  for (const s of [-1, 1]) { const q = s * .40, R = 1.80, W = M.zincir(T, M.dy(q), M.yer(0, 4.62, R)); c(DG.oyuk, W, { isir: isik, tint: isik ? [1, .62, .25] : renk('#120b07') }); c(DG.pen, M.carp(W, M.yer(0, 0, .02))); }
+  for (const s of [-1, 1]) { const q = s * .27, R = 1.815, W = M.zincir(T, M.dy(q), M.yer(0, 4.08, R), M.olcek(1.12)); c(DG.oyuk, W, { isir: isik, tint: isik ? [1, .62, .25] : renk('#120b07') }); c(DG.pen, M.carp(W, M.yer(0, 0, .02))); }
   const G = M.zincir(T, M.yer(0, 5.72, 1.62), M.dx(-.10)); c(DG.gobek, M.carp(G, M.dx(Math.PI / 2)));
   for (let i = 0; i < 4; i++) c(DG.kanat, M.zincir(G, M.yer(0, 0, .24 + i * .012), M.dz(a + Math.PI / 4 + i * Math.PI / 2), M.olcek(kanatOlc, kanatOlc, 1), M.yer(0, .1, 0)), h);
   c(DG.kuyruk, M.zincir(T, M.yer(0, 0, -6.2), M.dx(.80)));
