@@ -43,14 +43,14 @@ function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0
   c('dkSakal', M.zincir(M.yer(.075, .02, .030), M.dz(-cene * .12), M.yer(-.0, 0, 0))); c('dkBiyik', M.zincir(M.yer(.155, .122, .045), M.dz(cene * .1 + huz * .74), M.olcek(1 + huz * .12, 1 + huz * .10, 1))); c('dkKas', M.zincir(M.yer(.092, .262 + huz * .006, .036), M.dz(kas + huz * .42)));
   if (mig) { const Y = yamuk ? M.zincir(M.yer(0, .25, 0), M.dz(yamuk), M.yer(0, -.25 + Math.abs(yamuk) * .04, 0)) : M.bir(); c('miger', M.zincir(Y, M.yer(-.01, .028, .046), M.dz(.05))); c('siper', M.zincir(Y, M.yer(-.07, .315, .085), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0))); } }
 // atlı. y: { t, hiz(koşu 0–1), faz, mizrak açısı, kol, govde, kafa... }
-function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA = .5, onA = 1.1, harf = 0, kalkan = 0, mizrak = 1, mizY = 0, k = {}, atKaf = 0, boy = 0, atHarf = 0, binici = 1, yat = 0, el = null } = {}) {
-  const c = (a, m, s = {}) => Motor.ciz(KP[a], m, s), P = 6.2832, sc = kos * .07 * Math.sin(faz * P) + yur * .018 * Math.sin(faz * 2 * P), eg = kos * .05 * Math.cos(faz * P);
+function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA = .5, onA = 1.1, harf = 0, kalkan = 0, mizrak = 1, mizY = 0, k = {}, atKaf = 0, boy = 0, atHarf = 0, binici = 1, yat = 0, el = null, ust = null, atR = null } = {}) {
+  const c = (a, m, s = {}) => Motor.ciz(KP[a], m, atR && a[0] === 'a' ? { ...s, tint: (s.tint || [1, 1, 1]).map((v, i) => v * atR[i]) } : s), P = 6.2832, sc = kos * .07 * Math.sin(faz * P) + yur * .018 * Math.sin(faz * 2 * P), eg = kos * .05 * Math.cos(faz * P);
   const A = M.zincir(T, M.yer(0, kar(1.16, .40, yat) + sc, 0), M.dz(eg)), at = { harf: atHarf };
   // bacaklar: [x, z, faz kayması]
   for (const [i, [x, z, f, ar]] of [[.52, -.10, .5, 0], [-.62, -.10, 0, 1], [.52, .10, .08, 0], [-.62, .10, .56, 1]].entries()) { const w = (faz + f) % 1, a = (kos * .62 + yur * .30) * Math.sin(w * P), d = Math.max(0, Math.sin(w * P + 1.1)); const U = M.zincir(A, M.yer(x, -.12, z), M.dz(kar(a + (ar ? -.06 : .02), ar ? 1.30 : 1.42, yat))); c('atUst', U, { ...at, tint: z < 0 ? [.72, .70, .68] : [1, 1, 1] }); c('atAlt', M.zincir(U, M.yer(0, -.48, z > 0 ? .02 : -.02), M.dz((ar ? 1 : -1) * (kos * 1.0 + yur * .5) * d + (ar ? .06 : -.02) + yat * (ar ? -.10 : -2.5))), { ...at, tint: z < 0 ? [.72, .70, .68] : [1, 1, 1] }); }
   c('atKuyruk', M.zincir(A, M.yer(-.82, .14, 0), M.dz(-.25 - kos * .8 + .10 * Math.sin(faz * P)))); c('atGovde', A, at);
   const B = M.zincir(A, M.yer(.60, .12, .03), M.dz(-.22 + boy + kos * .16 * Math.sin(faz * P + .8) - kos * .12)); c('atYele', M.carp(B, M.yer(0, 0, -.02)), at); c('atBoyun', B, at); const H = M.zincir(B, M.yer(.30, .72, .03), M.dz(.10 + atKaf - boy * .6)); c('atKulak', M.zincir(H, M.yer(.0, .06, -.03), M.dz(.25))); c('atKafa', H, at); c('atKulak', M.zincir(H, M.yer(.04, .07, .02), M.dz(-.05)));
-  c('eyer', M.zincir(A, M.yer(-.02, .16, .05)), at); if (!binici) return;
+  c('eyer', M.zincir(A, M.yer(-.02, .16, .05)), at); if (!binici) { if (ust) ust(A); return; }
   const G = M.zincir(A, M.yer(-.04, .20, .02), M.dz(gov - kos * .20 + kos * .05 * Math.sin(faz * P + 1))), h = { harf };
   // uzak kol: kalkan
   const K2 = M.zincir(G, M.yer(-.01, .62, -.07), M.dz(.75)); c('dkKol', K2, { ...h, tint: [.8, .78, .75] }); const O2 = M.zincir(K2, M.yer(0, -.30, -.01), M.dz(1.0)); c('dkOnkol', O2, { ...h, tint: [.8, .78, .75] });

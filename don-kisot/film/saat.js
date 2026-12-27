@@ -7,3 +7,5 @@ const kirpi = (t, v = 0, h = .31) => { const w = (t * h + v) % 1; return w > .96
 const tepe = (t, a, b, c, d) => yum(ara(a, b, t)) * (1 - yum(ara(c, d, t))); // girer, durur, çıkar
 const kamF = (R, t) => yumusakKamera(R, t);
 const kam = (t, goz, hedef, fov, odak, odakGuc = .6) => ({ t, goz, hedef, fov, odak, odakGuc });
+
+const SONRA = []; // kurulumdan sonra bir kez çizilenler

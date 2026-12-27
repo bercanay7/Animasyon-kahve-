@@ -13,6 +13,7 @@ const KSI = {
   tuccar1: { tip: 'erkek', r: '#b8802f', r2: '#f1e3c2', ten: '#d6a37b', bu: .06, sac: '#6b4a35', sap: 'genis', sapR: '#7a4a24', bac: '#5c4a5e', biyik: '#5b3f2c' },
   tuccar2: { tip: 'erkek', r: '#5c4a6e', r2: '#e9d9b6', ten: '#cf9a6c', bu: .08, sac: '#2f221a', sap: 'bere', sapR: '#8d3a2a', bac: '#8a6a4c', sakal: '#2f221a' },
   yardimci: { tip: 'erkek', r: '#7d6a3a', r2: '#d9c79c', ten: '#cb9060', bu: .10, sac: '#5b4433', sap: 'genis', sapR: '#59492a', bac: '#6b4f3a', gen: 1.2 },
+  gezgin: { tip: 'erkek', r: '#9c7a4e', r2: '#efe6d2', ten: '#cf9a6c', bu: .06, sac: '#6b4a35', sap: 'kel', bac: '#5a6b52', biyik: '#5b3f2c', gen: 1.1 },
   kiz1: { tip: 'elbise', r: '#8c4a5a', r2: '#d9b48f', ten: '#d6a37b', sap: 'ortu', sapR: '#efe3c8' },
   kiz2: { tip: 'elbise', r: '#5b7a86', r2: '#cfd6c8', ten: '#d6a37b', sap: 'ortu', sapR: '#d9a441' },
   kiz3: { tip: 'elbise', r: '#7f8a4c', r2: '#e2d8b4', ten: '#d6a37b', sap: 'ortu', sapR: '#c4673f' },
