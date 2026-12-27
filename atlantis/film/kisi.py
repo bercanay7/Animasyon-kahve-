@@ -56,7 +56,9 @@ def _sac(c, k, kim, T, ko, ac, j):
     koy(c, yol([(7, -11), (15, -17), (22, -10), (20, 3), (13, 13), (7, 9), (7, -1)]), duz(T), [(ac, 2.2), (ko, .9)]); ince(c, [(17, -10), (12, -8), (12, 2), (15, 5)], ko, (.4, 1.8, .4))                                       # kulak
     if k['sakal']:
         u = k['sakal']; Q = [(12, -6), (4, 14), (-8, 24), (-24, 25), (-36, 24.6), (-45, 32), (-41, 43+j), (-45, 58+j), (-41, 74*u+8+j), (-26, 96*u+6+j), (-20, 112*u+4+j, 1), (-6, 92*u+6+j*.7), (10, 66*u+6), (21, 38), (24, 8)]; koy(c, yol(Q), _tel(k, 8, .26, -10, 0), [(S[2], 2.6), (S[0], 1.2)], None)
+        c.save(); c.clipPath(yol(Q), True)
         for i in range(6): x = -34+i*9; ince(c, [(x+4, 34+i*2+j), (x-1, 56*u+j), (x+6-i*2, (84-abs(i-2)*9)*u+j)], S[2] if i % 2 else S[1], (.3, 2., .3))
+        c.restore()
         koy(c, yol([(-39, 25), (-30, 23), (-14, 30), (-8, 42), (-20, 38), (-33, 32), (-46, 33)]), _tel(k, 60, .2), [(S[2], 1)]); koy(c, yol([(-39.6, 35+j*.6), (-41, 38+j*.9), (-35, 40.6+j), (-27, 35+j*.4)]), duz(kar('mercan', T, .35)))
     if b in ('kisa', 'kivir', 'topuz', 'uzun', 'cocuk'):
         H = [(-24, -52), (-34, -42), (-22, -40), (-10, -36), (0, -26), (4, -12), (12, -18), (22, -10), (22, 14), (30, 22), (40, 4), (43, -26), (32, -58), (6, -74), (-14, -68)]
@@ -76,7 +78,7 @@ def lule(c, x, y, r, S, a=0.):
     koy(c, daire(x, y, r, r*.92), duz(S[0]), [(kar(S[0], S[1], .7), 1.3)]); p = [(x+r*(.80-.70*u)*math.cos(a+u*6.6), y+r*(.76-.68*u)*math.sin(a+u*6.6)) for u in np.linspace(0, 1, 14)]; c.drawPath(serit(p, (r*.05, r*.16, r*.06), 26), duz(kar(S[0], S[2], .75)))
 def gerdanlik(c, n=0.):
     P = [(-40, 110), (-16, 122), (12, 127), (42, 121), (66, 106)]
-    for w, r_ in ((46, 'turkuaz'), (36, 'krem'), (32, 'nar'), (23, 'krem'), (19, 'altin'), (10, 'krem'), (7, 'turkuaz')): ciz(c, cizgi([(12+(x-12)*(1+w*.012), y+w*.62-n) for x, y in P]), r_, w if w > 60 else w)
+    for w, r_ in ((46, 'turkuaz'), (36, 'krem'), (32, 'lacivert'), (23, 'krem'), (19, 'altin'), (10, 'krem'), (7, 'turkuaz')): ciz(c, cizgi([(12+(x-12)*(1+w*.012), y+w*.62-n) for x, y in P]), r_, w if w > 60 else w)
     for i in range(9): u = i/8; x = -50+124*u; koy(c, daire(x, 151-n-19*abs(u-.5)**2*4, 3.6), duz('altin'), [('isik', 1.4)])
 def govde(c, kim, gen=1., nefes=0.):
     """bel üstü gövde (y 560'a kadar iner)"""
@@ -97,10 +99,10 @@ ELLER = dict(acik=([(6, -12), (-10, -15), (-27, -14), (-46, -11), (-62, -6), (-6
     koy=([(6, -12), (-10, -17), (-30, -19), (-46, -11), (-53, 3), (-49, 6), (-41, -1), (-30, -4), (-24, 3), (-27, 13), (-23, 17), (-14, 11), (6, 12)], [[(-40, -4), (-26, -8)], [(-32, -5), (-20, -6)]]))
 def el(c, x, y, a, ten, poz='acik', k=1., ters=False):
     P, L = ELLER[poz]; c.save(); c.translate(x, y); c.rotate(a); c.scale(k, -k if ters else k); koy(c, yol(P), duz(ten), [(kar(ten, 'krem', .4), 2.6), (ten, 1.2)], (kar(ten, 'asi', .55), 1.2)); [ince(c, l, kar(ten, 'asi', .6), (.3, 1.2, .3)) for l in L]; c.restore()
-def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True, er=True, elsiz=False):
+def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=1.15, renk=None, elters=False, ela=0., yen=True, er=True, elsiz=False, elm=None):
     """omuzdan ele: dirsek kendi bulunur; buk işareti dirseğin yönü. El her zaman kola bağlıdır."""
     k = KIM[kim]; ox, oy = omuz; dx, dy = uc[0]-ox, uc[1]-oy; d = math.hypot(dx, dy); a, b = L; m = (a+b)*.995; f = max(1., d/m); a, b = a*f, b*f; q = math.acos(max(-1, min(1, (a*a+d*d-b*b)/(2*a*max(d, 1e-6))))); t = math.atan2(dy, dx)+q*buk; ex, ey = ox+a*math.cos(t), oy+a*math.sin(t); s = math.atan2(uc[1]-ey, uc[0]-ex); bz = renk or k['bez']; koyu = kar(bz[0], 'toprak', .5)
-    elsiz or el(c, uc[0], uc[1], math.degrees(s)+180+ela, k['ten'], poz, elk, elters)
+    elsiz or el(c, uc[0], uc[1], math.degrees(s)+180+ela if elm is None else 180-elm, k['ten'], poz, elk, elters)          # elm: elin baktığı mutlak yön (0 sağ, 90 yukarı)
     wx, wy = uc[0]-4*math.cos(s), uc[1]-4*math.sin(s); p = birlestir(serit([(ox, oy), (ex, ey)], (w[0], w[0]*1.02, w[1])), daire(ox, oy, w[0]), daire(ex, ey, w[1]), serit([(ex, ey), (wx, wy)], (w[1], w[1]*.92, w[2])))
     r_ = max(a*(.46 if er is True else er or .1), w[0]*1.10+.20*a); B_ = p.getBounds().makeOutset(8, 8)
     def soldur(q0, q1): c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), q1, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, q0/q1, 1]))); c.restore()

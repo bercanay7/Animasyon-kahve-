@@ -15,7 +15,7 @@ def canak_yeri(t):
 def kur():
     z, k = Z, kel; F = [Sahne('sehirler', s_a.sehirler, 0, 0)]; ek = lambda ad, f, t0, gec=None, sure=1.6, **q: F.append(Sahne(ad, f, t0, 0, gec, sure, **q))
     ek('kart', kart, z['A07'][1]+1.5, 'kagit', 2.6, par=.05); ek('murekkep', murekkep, z['B01'][0]-.55, 'damla', 1.9, x=960, y=500, par=.05)
-    ek('kapi', solon_kapi, z['B02'][0]-1.0, 'damla', 2.2, x=1290, y=540, esnek=.3); ek('gemi', solon_gemi, k('B02', 'bir gemi')-.1, 'tarak', 2.3, aci=0); ek('nil', nil, z['B03'][0]-.5, 'damla', 2., x=960, y=1000, serpme=7); ek('sais', sais_cocuk, k('B03', 'Eskilerden')-.9, 'tarak', 2.2, aci=-90)
+    ek('kapi', solon_kapi, z['B02'][0]-1.0, 'damla', 2.2, x=1290, y=540, esnek=.3); ek('gemi', solon_gemi, k('B02', 'bir gemi')-.1, 'tarak', 2.3, aci=0, duzA=True); ek('nil', nil, z['B03'][0]-.5, 'damla', 2., x=960, y=1000, serpme=7); ek('sais', sais_cocuk, k('B03', 'Eskilerden')-.9, 'tarak', 2.2, aci=-90, duzB=True)
     ek('kiyi', kiyi, z['B06'][0]-.6, 'kap', 2.3, ters=True, **canak_yeri(z['B06'][0]-.6)); ek('duvar', yazi_duvar, z['B07'][0]-.7, 'bat', 1.8)
     for m in ('s_c', 's_d', 's_e', 's_g'):
         M = _al(m); M and M.ekle(ek)

@@ -1,6 +1,7 @@
 """A: iki damla, iki şehir"""
 from film import *
 L, Rr, OY = (500, 520), (1420, 520), 1.02
+def adim(t, a, b): return max(0., min(1., (t-a)/(b-a)))
 def dusen(c, x, y, t, td, renk):
     """yukarıdan düşen damla (kuşbakışı): küçülür, gölgesi altına gelir"""
     u = (t-td+.55)/.55
@@ -19,10 +20,10 @@ def _devam(): a, b = Z['A06'], Z['A07']; return [(a[0]-.1, 960, 540, 1.05), (a[0
 def kayma(t):
     """soldaki şehir kenara itilir, kareden çıkar"""
     if 'A06' not in Z: return 0.
-    a = kel('A06', 'ikincisini'); return 1500*yumusak((t-a)/6.2)
+    a = kel('A07', 'pek')-.1; return 1500*adim(t, a, a+3.9)**1.9
 def iz(c, t):
     """giden şehrin suda bıraktığı renkler"""
-    a = Z['A06'][0]+1.6
+    a = kel('A07', 'pek')-.1
     if 'A06' not in Z or t < a: return
     d = kayma(t); r = np.random.default_rng(8)
     for i, q in enumerate(('zeytin', 'kum', 'fistik', 'kiremit', 'krem', 'zeytin', 'bal', 'fistik', 'kum')):
@@ -38,7 +39,7 @@ def _sehirler(k, t):
         if on < 1: _ham(c, ('fistik', 'zeytin', 'yesil', 'kum', 'bal'), t)
         if on > 0:
             c.save(); c.clipPath(daire(0, 0, 402*on), True)
-            b = kel('A02', 'Toprağı'); s_ = kel('A02', 'suyu'); e = kel('A02', 'Askerleri'); sade(c, t, tarla=ara(t, b-.1, b+1.8), agac=(t-b)/3.6, pinar=(t-s_+.2)/1.9, evler=(t-e)/2.8, tepe=(t-s2[0]-.2)/1.7, halk=(t-e-1.)/2.4); c.restore()
+            b = kel('A02', 'Toprağı'); s_ = kel('A02', 'suyu'); e = kel('A02', 'Askerleri'); sade(c, t, tarla=ara(t, b-.1, b+1.8), agac=(t-b+.7)/3.2, pinar=(t-s_+.2)/1.9, evler=(t-e)/2.8, tepe=(t-s2[0]-.2)/1.7, halk=(t-e-1.)/2.4, asker=(t-e+.15)/1.1); c.restore()
         a = kel('A02', 'Altını'); u = (t-a)/3.6                                                                                                          # altın damla tutunamaz, öteki şehre kayar
         c.restore()
         if 0 < u < 1:

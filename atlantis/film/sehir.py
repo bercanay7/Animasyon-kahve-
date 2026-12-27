@@ -79,7 +79,9 @@ def bel(c, u, x, y, f):
 def sira(u, i, n, ort=.35):
     """n parçadan i'nincinin kendi 0..1'i"""
     return max(0., min(1., (u*(1+ort)-i/max(1, n))/ort))
-def sade(c, t=0., tarla=1., agac=1., pinar=1., evler=1., tepe=1., halk=1.):
+def _nobet(c, x, y, t, i):
+    c.save(); c.translate(x, y); c.scale(1.12, 1.12); s = .5*math.sin(t*1.3+i); ciz(c, cizgi([(9+s, -47), (8, 1)]), 'is_', 1.7); c.drawPath(yol([(9+s, -57, 1), (6+s, -47), (12+s, -47)]), duz('is_')); koy(c, yol([(0, -29), (-6, -24), (-8, -3), (8, -3), (6, -24)]), duz('asi'), [('krem', 1.6)], ('is_', .8)); koy(c, daire(0, -33, 5, 5.6), duz('ten2')); koy(c, yol([(-6.4, -32, 1), (-6, -38), (0, -42), (6, -38), (6.4, -32, 1), (0, -35)]), duz('tunc'), [('isik', 1.4)], ('is_', .8)); koy(c, daire(-3.5, -15, 9.6), duz(('kiremit', 'bal')[i % 2]), [('tunc', 2.6), ('isik', 1)], ('is_', 1)); c.restore()
+def sade(c, t=0., tarla=1., agac=1., pinar=1., evler=1., tepe=1., halk=1., asker=1.):
     G = ('fistik', 'zeytin', 'kum', 'bal', 'yesil'); r = _rs(4); D = daire(0, 0, 400); c.save(); c.clipPath(D, True)
     c.drawPaint(boya('battal', ('fistik', 'zeytin', 'kum', 'bal', 'yesil'), .72, 0, -200, -300))
     for i, (x, y, w, h, a, q) in enumerate([(-250, 190, 190, 120, -18, 0), (-60, 270, 210, 110, 6, 1), (170, 240, 200, 120, 20, 2), (-330, 20, 130, 150, 8, 1), (320, 60, 130, 170, -10, 0)]):
@@ -90,7 +92,9 @@ def sade(c, t=0., tarla=1., agac=1., pinar=1., evler=1., tepe=1., halk=1.):
         v = sira(tepe, k_, 4, .5); v = 1-(1-v)**3
         if v <= 0: continue
         w, h = w*v, h*v
-        P = [(w*math.cos(a)*(1+.07*math.sin(3*a+k_*1.3)), -52-k_*20+h*math.sin(a)*(1+.06*math.cos(2*a+k_))) for a in np.linspace(0, 6.283, 15)[:-1]]; koy(c, yol(P), boya('iri', ('kum', 'bal', 'kum', 'kiremit', 'bal') if k_ % 2 == 0 else ('bal', 'kum', 'kiremit', 'bal', 'kum'), .5, 30*k_), [('krem', 9), (r1, 6.5), (r2, 2.4)], ('toprak', 1.4))
+        P = [(w*math.cos(a)*(1+.07*math.sin(3*a+k_*1.3)), -52-k_*20+h*math.sin(a)*(1+.06*math.cos(2*a+k_))) for a in np.linspace(0, 6.283, 15)[:-1]]; koy(c, yol(P), boya('iri', ('kum', 'bal', 'zeytin', 'kum', 'toprak') if k_ % 2 == 0 else ('bal', 'kum', 'fistik', 'bal', 'kum'), .5, 30*k_), [('krem', 9), (r1, 6.5), (r2, 2.4)], ('toprak', 1.4))
+    if asker > 0:                                                                                                                        # tepenin sırtında nöbet: kalkan ve mızrak
+        for i, x in enumerate((-128, -92, -54, -14, 28, 68, 104, 138)): bel(c, sira(asker, i, 8), x, -168+.0021*x*x, lambda: _nobet(c, x, -168+.0021*x*x, t, i))
     if pinar > 0: S = [(8, -86), (30, -40), (-6, 10), (34, 70), (6, 140), (54, 220), (40, 330), (70, 420)]; c.save(); c.clipRect(skia.Rect.MakeLTRB(-400, -140, 400, -140+560*yumusak(pinar))); c.drawPath(serit(S, (5, 8, 9, 12, 14, 18, 24, 30), 60), boya('dalga', DENIZ, .5, 90, 60, t*14)); [ciz(c, cizgi([(x+q, y) for x, y in S]), 'krem', 1.6, .8) for q in (-3, 5)]; c.restore(); koy(c, daire(6, -92, 15*min(1, pinar*5), 9*min(1, pinar*5)), duz('mavi'), [('krem', 2.6), ('acik', 4.6)], ('toprak', 1.6))
     E = [(-104, -106), (-62, -120), (-20, -128), (30, -130), (74, -122), (112, -104), (-92, -66), (-50, -76), (56, -76), (96, -64)]
     for i, (x, y) in enumerate(sorted(E, key=lambda q: q[1])): bel(c, sira(evler, i, 10), x, y, lambda: ev(c, x, y, 1.18))

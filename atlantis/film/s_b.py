@@ -40,7 +40,7 @@ def solon_gemi(k, t):
     dalgalar(c, t, 560, one=g, one_i=0)
 def nil(k, t):
     """delta yukarıdan: ırmak tarak gibi kollara ayrılır, gemi bir koldan içeri girer"""
-    c = k.c; t0 = Z['B03'][0]; u = t-t0; z = 1+.10*ara(t, t0-1, t0+3.4); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540); c.drawPaint(boya('battal', ('kum', 'bal', 'kum', 'kiremit', 'krem'), 1.1, 10)); D = [(-140, 1130, 1), (-140, 190), (330, 235), (960, 215), (1560, 238), (2060, 180), (2060, 1130, 1)]
+    c = k.c; t0 = Z['B03'][0]; u = t-t0; z = 1+.10*ara(t, t0-1, t0+3.4); c.save(); c.translate(960, 540); c.scale(z, z); c.translate(-960, -540); c.drawPaint(boya('battal', ('kum', 'bal', 'kum', 'zirnik', 'krem'), 1.1, 10)); D = [(-140, 1130, 1), (-140, 190), (330, 235), (960, 215), (1560, 238), (2060, 180), (2060, 1130, 1)]
     yesil_ = yol([(960, 1010), (300, 230), (640, 205), (960, 200), (1300, 206), (1640, 232)]); koy(c, yesil_, boya('tarakli', ('fistik', 'yesil', 'zeytin', 'kum', 'fistik'), .8, 0, 0, 0), [('krem', 10), ('bal', 4)])
     deniz_ = yol([(-100, -100, 1), (-100, 180), (300, 232), (640, 208), (960, 198), (1300, 210), (1640, 236), (2040, 170), (2040, -100, 1)]); koy(c, deniz_, boya('dalga', DENIZ, 1., 0, t*30, 0), [('krem', 11), ('acik', 6)])
     q = ara(t, t0-1.2, t0+1.6); W_ = boya('dalga', DENIZ, .6, 90, 0, t*36)
@@ -73,8 +73,8 @@ def msutun(c, x, y0, y1, w, t=0.):
     """Mısır sütunu: papirüs başlıklı"""
     koy(c, yol([(x-w*.5, y1, 1), (x-w*.5, y0+w*.9), (x-w*.36, y0+w*.55, 1), (x+w*.36, y0+w*.55, 1), (x+w*.5, y0+w*.9), (x+w*.5, y1, 1)]), boya('kumlu', ('kum', 'krem', 'bal', 'bal', 'kiremit'), .8, 0, x), [('bal', 7), ('krem', 3)], ('toprak', 1.5))
     koy(c, yol([(x-w*.36, y0+w*.58, 1), (x-w*.52, y0+w*.2), (x-w*.86, y0-w*.12, 1), (x+w*.86, y0-w*.12, 1), (x+w*.52, y0+w*.2), (x+w*.36, y0+w*.58, 1)]), duz('turkuaz'), [('krem', 6), ('yesim', 3)], ('toprak', 1.5))
-    for i in range(7): q = (i-3)/3; c.drawPath(serit([(x+q*w*.30, y0+w*.56), (x+q*w*.44, y0+w*.2), (x+q*w*.76, y0-w*.08)], (1, w*.045, w*.02)), duz('krem' if i % 2 else 'nar'))
-    for j, r_ in enumerate(('asi', 'zirnik', 'yesim')): koy(c, dik(x-w*.47, y0+w*.62+j*w*.12, w*.94, w*.1, 2), duz(r_))
+    for i in range(7): q = (i-3)/3; c.drawPath(serit([(x+q*w*.30, y0+w*.56), (x+q*w*.44, y0+w*.2), (x+q*w*.76, y0-w*.08)], (1, w*.045, w*.02)), duz('krem' if i % 2 else 'lacivert'))
+    for j, r_ in enumerate(('lacivert', 'krem', 'turkuaz')): koy(c, dik(x-w*.47, y0+w*.62+j*w*.12, w*.94, w*.1, 2), duz(r_))
     for j in range(int((y1-y0-w*1.3)//(w*.52))): im_(c, YAZI[(j*3+int(x*.013)) % 8], x, y0+w*1.35+j*w*.52, w*.0125)
 def sais_zemin(c, t):
     c.drawPaint(boya('tarakli', (kar('bal', 'kiremit', .30), kar('bal', 'kiremit', .62), kar('bal', 'kiremit', .16), 'kiremit', kar('kiremit', 'asi', .35)), 2.6, 0, 300, 120)); c.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 560), 1150, [ren('isik', .42), ren('bal', .12), ren('asi', .78)], [0, .5, 1])))
@@ -97,8 +97,11 @@ def sais(k, t, solon='solon'):
     q = ara(t, a5[0]+.1, a5[0]+1.); w = ara(t, a5[0]+2.6, a5[0]+3.4); b = ara(t, an+2.6, an+3.6); n0, n1 = 1.6*math.sin(t*1.35), 1.6*math.sin(t*1.35+2.1)
     yarim(c, 'rahip', 1440, 322, 2.35, False, t, 0, egik=-3+2*math.sin(t*.5)-3*q, kas=.15+.4*q, agiz=_konus(t, 'B05'), bak=-.6*(1-ara(t, a4[0], a4[0]+.8)))
     yarim(c, solon, 480, 330, 2.35, True, t, 1, egik=2-4*b, kas=.2+.6*b, bak=-.7*(1-ara(t, an+2.4, an+3.2)))
-    tekne(c, 960, 950, 1.95, t, max(0, tf))
-    c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); h = 1-ara(t, an+2.2, an+3.2); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=10-30*h, elters=True); c.restore()
+    h = 1-ara(t, an+2.2, an+3.2)
+    def solon_kol(): c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=10-30*h, elters=True); c.restore()
+    solon_kol(); tekne(c, 960, 950, 1.95, t, max(0, tf)); on_ = ara(h, .25, .75)                                                         # eli sakalına gidince dirseği havuzun arkasında kalır, suya girmez
+    if on_ > .01: c.saveLayerAlpha(None, int(255*on_)); solon_kol(); c.restore()
+    q *= 1-ara(t, a5[0]+1.2, a5[0]+2.1); w = 0                                                                                             # kamera Solon'a girerken rahibin eli iner, sahipsiz el kalmaz
     if q > 0: c.save(); c.translate(1440, 322); c.scale(2.35, 2.35); kol(c, 'rahip', (-46, 210), (-70-104*q+5*math.sin(t*2.3), 330-120*q-66*w), -1, L=(104, 104), w=(34, 25, 17.5), poz='acik', ela=-10*w+8); gerdanlik(c, n0); c.restore()
     c.restore()
 def _konus(t, *I): a = 0.; [a := max(a, (.35+.35*math.sin(t*13.1)+.3*math.sin(t*21.7+1))*gecis_(t, *Z[i])) for i in I]; return max(0., a)
@@ -106,11 +109,12 @@ def gecis_(t, a, b): return ara(t, a, a+.12)*(1-ara(t, b-.15, b))
 def sais_cocuk(k, t):
     """rahip 'hep çocuksunuz' deyince Solon'un yüzünden bir girdap geçer: çocuk olur"""
     a = kel('B05', 'çocuksunuz')-.25; b = Z['B05'][1]+.9
-    if a < t < b+1.1:
-        S = k.S; u = ara(t, a, a+1.2) if t < b-.2 else 1-ara(t, b, b+1.1); k1 = Kat(S); sais(k1, t); A = k1.al()[..., :3]
+    if a < t < a+1.3:
+        S = k.S; u = ara(t, a, a+1.25); k1 = Kat(S); sais(k1, t); A = k1.al()[..., :3]
         if u <= 0: return A.copy()
         k2 = Kat(S); sais(k2, t, 'solonc'); B = k2.al()[..., :3]; s, X, Y = sais_kam(t); x, y = 960+(495-X)*s, 540+(362-Y)*s
-        rr = 105*s/1.44; mA = Harita(S).girdap(x, y, 6.6*yumusak(u/.72), rr); mB = Harita(S).girdap(x, y, -6.6*yumusak((1-u)/.72), rr); M = np.full_like(mA.x, yumusak((u-.34)/.32)); return karistir(mA.bas(A), mB.bas(B), M)
-    sais(k, t)
+        X_, Y_ = _izgara(A.shape[1], A.shape[0], S); y += (-210+280*yumusak(u*1.25))*s/1.44; R_ = 345*s/1.44*u**1.1; an = np.arctan2(Y_-y, X_-x); d = R_*(1+.03*np.sin(an*5+t*3)+.02*np.sin(an*3-t*2))-np.hypot(X_-x, Y_-y); M = np.clip(d/3+.5, 0, 1).astype(f32); O = karistir(A, B, M)     # tepesine bir ebru damlası düşer: içinde aynı adam çocuktur, yüz hiç bükülmez
+        hal = lambda w0, w1: (np.clip((d-w0)/3+.5, 0, 1)*np.clip((w1-d)/3+.5, 0, 1)).astype(f32)*(1 if u < .8 else max(0, (1-u)/.2)); kr = lambda O, m, renk: np.clip(O*(1-m[..., None])+np.array(rgb(renk), f32)*m[..., None], 0, 255).astype(np.uint8); g = 13*s; O = kr(O, hal(-g, 0), 'krem'); O = kr(O, hal(0, g*.7), 'turkuaz'); return kr(O, hal(g*.7, g*1.2), 'krem')
+    sais(k, t, 'solonc' if t >= a+1.3 else 'solon')
 from gecis import _gi
 from su import _izgara

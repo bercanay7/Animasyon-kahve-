@@ -27,9 +27,10 @@ def _cephe(X, Y, a, ar, kay, guc, keskin, on, L, isaret):
             x = X[j, i]; y = Y[j, i]; u = -x*sa+y*ca-kay; k = math.floor(u/ar); d = abs((u/ar) % 1.0-.5)*ar; e = math.exp(-(ar*.5-d)/keskin); v = (on-(x*ca+y*sa)+e*ar*.9)/L; v = 0. if v < 0 else 1. if v > 1 else v; M[j, i] = v
             g = v*2 if v < .5 else 2-2*v; g = g*g*(3-2*g); f = guc*g*(e-.25)*isaret; A[j, i] = x-ca*f; B[j, i] = y-sa*f
     return A, B, M
-def tarak(A, B, u, S, t, aci=0., ar=54, guc=430, keskin=11, L=1500):
-    """tarak A'yı çizgilere çeker, çizgiler durulunca B'dir"""
-    m = Harita(S, A.shape[1]/S, A.shape[0]/S); a = math.radians(aci); c = [q[0]*math.cos(a)+q[1]*math.sin(a) for q in ((0, 0), (W, 0), (0, H), (W, H))]; on = min(c)-ar+(max(c)-min(c)+L+ar)*(u*.35+.65*_gi(u)); X, Y, M = _cephe(m.x, m.y, a, ar, 0, guc, keskin, on, L, 1.); m.x, m.y = X, Y; n = Harita(S, A.shape[1]/S, A.shape[0]/S); X, Y, _ = _cephe(n.x, n.y, a, ar, 0, guc, keskin, on, L, -1.); n.x, n.y = X, Y
+def tarak(A, B, u, S, t, aci=0., ar=54, guc=430, keskin=11, L=1500, duzA=False, duzB=False):
+    """tarak A'yı çizgilere çeker, çizgiler durulunca B'dir. duzA/duzB: o resimde yüz var, boyası çekilmez; dişler yalnız önünden geçer"""
+    m = Harita(S, A.shape[1]/S, A.shape[0]/S); a = math.radians(aci); c = [q[0]*math.cos(a)+q[1]*math.sin(a) for q in ((0, 0), (W, 0), (0, H), (W, H))]; on = min(c)-ar+(max(c)-min(c)+L+ar)*(u*.35+.65*_gi(u)); X, Y, M = _cephe(m.x, m.y, a, ar, 0, 0. if duzA else guc, keskin, on, L, 1.); m.x, m.y = X, Y; n = Harita(S, A.shape[1]/S, A.shape[0]/S); X, Y, _ = _cephe(n.x, n.y, a, ar, 0, 0. if duzB else guc, keskin, on, L, -1.); n.x, n.y = X, Y
+    if duzA or duzB: M = np.clip((M-.47)/.05, 0, 1); e = cv2.GaussianBlur(M, (0, 0), 3*S); return _kenar(karistir(m.bas(A), n.bas(B), M), (np.clip(4*e*(1-e), 0, 1)**2).astype(f32), np.array(rgb('krem'), f32))
     return karistir(m.bas(A), n.bas(B), np.clip((M-.40)/.2, 0, 1))
 def girdap(A, B, u, S, t, x=W/2, y=H/2, tur=2.6, r=520):
     """su döner, A girdaba dolanır, çözülünce B'dir"""

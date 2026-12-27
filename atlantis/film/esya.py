@@ -103,17 +103,18 @@ def oturan(c, x, y, k, renk, isikr, yon=1, altin=0., t=0., s=0, tac=0., el_=0.):
     """yerde bağdaş kurmuş kral; ortaya bakan yanı közle aydınlanır. Her birinin yüzü ve oturuşu ayrı."""
     n = 1.1*math.sin(t*.9+s); yer(c, x, y, k, 0, yon < 0); r2 = kar(renk, 'altin', altin); kim = f'mk{s % 5}'; ten = kar(KIM[kim]['ten'], isikr, .16); g_ = altin >= .5; kz = kar(r2, 'mavi' if not g_ else 'isik', .35); ko = kar(r2, 'gece' if not g_ else 'toprak', .55); ku = lambda a_=0: duz(r2) if not g_ else boya('kumlu', ALTIN, .4, a_)
     c.save(); c.translate(0, -114-n); c.scale(-.40, .40); bogaz(c, kim); c.restore()
-    D = 8*(s % 3); koy(c, yol([(-52, 4), (-58, -14), (-36, -28), (10, -30), (60, -20), (84, -8), (88, 4), (30, 8)]), ku(20), [(kz, 4), (r2, 2.4)], ('gece' if not g_ else 'tunc', 1.4)); koy(c, daire(92, 1, 11, 5.5), duz(ten), (), (kar(ten, 'asi', .6), 1))
+    D = 8*(s % 3); koy(c, yol([(-52, 4), (-58, -14), (-36, -28), (10, -30), (60, -20), (84, -8), (88, 4), (30, 8)]), ku(20), [(kz, 4), (r2, 2.4)], ('gece' if not g_ else 'tunc', 1.4)); koy(c, daire(92, 1, 11, 5.5), duz(kar(ten, 'is_', .62)), (), ('is_', 1))
     koy(c, yol([(-33, -20), (-43, -56-n), (-37, -80-n), (-17, -92-n), (10, -93-n), (31, -84-n), (40, -60-n), (36, -22), (4, -12)]), ku(80), [(kz, 4.5), (r2, 2.8)], ('gece' if not g_ else 'tunc', 1.5)); [ince(c, [(-22+i*13, -84-n), (-28+i*15, -50), (-24+i*14, -18)], ko, (.3, 1.7, .5)) for i in range(4)]
-    koy(c, yol([(-20, 4), (-18, -22), (16, -44), (44, -64-D), (58, -66-D), (67, -56-D), (68, -30), (74, 0), (66, 6), (46, 6), (40, -20), (20, -8), (4, 6)]), ku(50), [(kz, 4.5), (r2, 2.8)], ('gece' if not g_ else 'tunc', 1.5)); [ince(c, [(52-i*13, -60-D+i*11), (40-i*14, -34+i*6), (52-i*20, 2)], ko, (.3, 1.8, .5)) for i in range(3)]; koy(c, daire(72, 3, 12, 5.5), duz(ten), (), (kar(ten, 'asi', .6), 1))
-    c.drawPath(serit([(12, -92-n), (32, -83-n), (40, -66)], (1, 4.4, 1), 18), duz(isikr, .8)); c.drawPath(serit([(58, -65-D), (67, -55-D), (68, -28), (73, -2)], (.8, 3.6, 3.6, 1), 14), duz(isikr, .7)); ciz(c, cizgi([(-12, -92-n), (0, -86-n), (10, -92-n)]), 'altin', 3)
+    koy(c, yol([(-20, 4), (-18, -22), (16, -44), (44, -64-D), (58, -66-D), (67, -56-D), (68, -30), (74, 0), (66, 6), (46, 6), (40, -20), (20, -8), (4, 6)]), ku(50), [(kz, 4.5), (r2, 2.8)], ('gece' if not g_ else 'tunc', 1.5)); [ince(c, [(52-i*13, -60-D+i*11), (40-i*14, -34+i*6), (52-i*20, 2)], ko, (.3, 1.8, .5)) for i in range(3)]; koy(c, daire(72, 3, 12, 5.5), duz(kar(ten, 'is_', .62)), (), ('is_', 1))
+    c.drawPath(serit([(12, -92-n), (32, -83-n), (40, -66)], (1, 4.4, 1), 18), duz(isikr, .8)); c.drawPath(serit([(58, -65-D), (67, -55-D), (68, -28), (73, -2)], (.4, 2., 1.8, .4), 14), duz(isikr, .55)); ciz(c, cizgi([(-12, -92-n), (0, -86-n), (10, -92-n)]), 'altin', 3)
     c.save(); c.translate(0, -114-n); c.scale(-.40, .40); c.rotate(3*math.sin(t*.6+s*1.7)-3, 10, 60); bas(c, kim, goz_=1.)
     if tac > 0: koy(c, yol([(-39, -34, 1), (-41, -34-26*tac, 1), (-26, -36-16*tac), (-14, -38-40*tac, 1), (0, -38-22*tac), (16, -38-42*tac, 1), (28, -36-22*tac), (46, -30-34*tac, 1), (44, -24, 1), (6, -40)]), boya('kumlu', ALTIN, .3), [('isik', 3), ('altin', 1.6)], ('tunc', 1.4))
-    c.restore(); p = s % 4; e = el_; K_ = lambda P, G: koy(c, serit(P, G, 14), ku(50), [(kz, 2)], ('gece' if not g_ else 'tunc', 1.1)); H = lambda X, Y: koy(c, daire(X, Y, 6.6, 5.6), duz(ten), (), (kar(ten, 'asi', .6), 1))                 # duruşlar: eller dizde / kollar kavuşuk / el göğüste / el yerde; altın gelince her biri ayrı davranır
-    if p == 0: X, Y = 58+22*e, -66-D+6*e; H(X+3, Y+1); K_([(24, -78-n), (38, -62), (X-2, Y)], (10, 8.6, 6))
-    elif p == 1: H(-6, -50); K_([(27, -76-n), (40, -52), (4, -48)], (10, 9, 7)); e > 0 and koy(c, daire(22, -44, 13*e, 9*e), boya('kumlu', ALTIN, .3), [('isik', 2)], ('tunc', 1))
-    elif p == 2: H(8, -66-n); K_([(27, -76-n), (44, -58), (15, -64-n)], (10, 8.6, 6))
-    else: X, Y = -46+62*e, 0-54*e; H(X, Y); K_([(-26, -78-n), (-52+80*e, -40-10*e), (X-3, Y-3)], (10, 8.6, 6))
+    c.restore(); p = 2 if s == 0 else s % 4; e = el_; K_ = lambda P, G: koy(c, serit(P, G, 14), ku(50), [(kz, 2)], ('gece' if not g_ else 'tunc', 1.1)); A_ = lambda P, d=0: el(c, P[-1][0], P[-1][1], math.degrees(math.atan2(P[-1][1]-P[-2][1], P[-1][0]-P[-2][0]))+180+d, ten, 'koy', .40)                 # duruşlar: eller dizde / kollar kavuşuk / el göğüste / el yerde; altın gelince her biri ayrı davranır
+    def kol_(P, G, d=0): A_(P, d); K_(P, G)
+    if p == 0: X, Y = 56+22*e, -66-D+6*e; kol_([(24, -78-n), (38, -60), (X-8, Y)], (10, 8.6, 6), 20)
+    elif p == 1: e > 0 and koy(c, daire(22, -44, 13*e, 9*e), boya('kumlu', ALTIN, .3), [('isik', 2)], ('tunc', 1)); kol_([(-22, -74-n), (-14, -48), (18, -50)], (9, 8.4, 6.4)); kol_([(27, -76-n), (40, -50), (6, -45)], (10, 9, 7))
+    elif p == 2: kol_([(27, -76-n), (44, -56), (17, -63-n)], (10, 8.6, 6), 10)
+    else: X, Y = -46+62*e, 0-54*e; kol_([(-26, -78-n), (-52+80*e, -40-10*e), (X-3, Y-8)], (10, 8.6, 6))
     c.restore()
 def kiyi_tepe(c, t, x=1560, y=560, k=1.):
     """hep aynı tepe, aynı çoban, aynı üç koyun"""

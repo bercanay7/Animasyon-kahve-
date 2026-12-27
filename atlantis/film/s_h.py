@@ -14,7 +14,7 @@ def direnis(k, t):
     """altın dalga üstlerine devrilir; omuz omuza kalkanlar onu tutar, sonra geri iter"""
     from s_d import kalkan
     c = k.c; w = Z['D04'][0]+.12; a = kel('D03', 'Tek')+1.2; it = ara(t, w-.10, w+.55); cek = adim(t, w+.05, w+2.3); cek = 1-(1-cek)**2.2; yk = ara(t, a-.4, w-.3); nab = math.sin(t*5.2)*.5+math.sin(t*8.3+1)*.3; bas_ = yk*(1-it)
-    c.drawPaint(boya('sal', ('kum', 'bal', 'krem', 'gul', 'zirnik'), 1.7, 0, t*10, 0)); c.drawPaint(duz('asi', .30*(1-cek))); isik_hale(c, 1500, 260, 900, 'isik', .25+.55*cek)
+    c.drawPaint(boya('sal', ('kum', 'bal', 'krem', 'gul', 'zirnik'), 1.7, 0, t*10, 0)); c.drawPaint(duz('asi', .30*(1-cek))); isik_hale(c, 1500, 260, 900, 'isik', .25+.55*cek); vr = math.exp(-max(0, t-w)*3.2)*(t > w-.05); zz = 1.03+.05*bas_-.02*cek; c.save(); c.translate(960+16*vr*math.sin(t*41)+2.4*nab*bas_, 540+10*vr*math.sin(t*53+1)); c.scale(zz, zz); c.translate(-960, -540)      # vuruşta kadraj sarsılır
     koy(c, yol([(x, 800+10*math.sin(x*.006+t*1.2)) for x in range(-80, 2041, 90)]+[(2040, 1200, 1), (-80, 1200, 1)]), boya('dalga', DENIZ, .9, 0, t*30), [('krem', 8), ('acik', 4)]); koy(c, yol([(760, 1110), (980, 930), (1300, 860), (1700, 830), (2060, 840), (2060, 1200, 1), (760, 1200, 1)]), boya('iri', ('kum', 'bal', 'zeytin', 'kiremit', 'fistik'), .9), [('krem', 8)])
     h = (800+36*nab*bas_+60*yk)*(1-.62*cek); X = 600+300*yk+14*nab*bas_-1700*cek; Y = 1130+60*cek
     def dalga_():
@@ -24,15 +24,19 @@ def direnis(k, t):
         kivrik(c, X, Y, h, -1, t, s=2, n=4, pal=ALTP, kenar=('krem', 'isik'), en=.98, kal=1.35)
     def etek():
         n = 1-cek; n > .02 and [koy(c, yol([(-80, 1300, 1), (-80, 880+60*i+300*cek), (180, 868+60*i+12*math.sin(t*2.6+i)+300*cek), (430, 900+56*i+14*math.sin(t*2.2+i*2)+300*cek), (680, 950+50*i+12*math.sin(t*3+i)+300*cek), (900, 1022+40*i+300*cek), (1120, 1100+30*i+300*cek), (1300, 1300, 1)]), boya('dalga', ALTP[i], .9, 0, t*(90+30*i), i*80), [('krem', 8), ('isik', 4)], ('tunc', 1.5)) for i in range(2)]
-    dalga_(); r = _rs(5); ge = -46*bas_-6*nab*bas_+64*it                                                                                     # itilirler, sonra bir adım öne
-    for j in range(6): x = 1130+j*170+20*math.sin(j*2)-ge*.7; y = 392+16*math.sin(j*1.7); mizrak(c, x+260, y+150, x-330-30*it, y-60-14*math.sin(j), 4.6); c.save(); c.translate(x, y); c.scale(1.0, 1.0); c.rotate(-7*bas_-3, 30, 560); _bas_er(c, ('er2', 'kadin', 'er', 'kadin2')[j % 4], t, j); c.restore()
-    for j, (x, kim) in enumerate(((1800, 'er2'), (1520, 'kadin'), (1250, 'er'), (985, 'kadin2'))):
-        y = 366+(16 if j % 2 else 0)+4*math.sin(t*1.2+j); x -= ge; mizrak(c, x+330, y+330, x-470-70*it, y+96-30*it+5*nab*bas_, 7.6); c.save(); c.translate(x, y); c.rotate(-9*bas_-3+3*cek, 60, 640); c.translate(-x, -y); yarim(c, kim, x, y, 1.95, False, t, j, egik=-5*bas_+4*cek, kas=-.7*(1-cek)+.35*cek, bak=.35*bas_, goz_=1-.35*bas_, agiz=.45*it*(1-ara(t, w+.7, w+1.6))); c.restore()
-    for j, x in enumerate((1690, 1440, 1185, 935)): kalkan(c, x-ge*1.15-26*it*(1-cek), 850+(16 if j % 2 else 0)+110*ara(t, w+1.5, w+2.8)+3*nab*bas_, 214, 3-j)
+    dalga_(); r = _rs(5); ad_ = adim(t, w+.1, w+2.4); ge = -58*bas_-8*nab*bas_+92*it+150*(1-(1-ad_)**1.6)+(9*math.sin(ad_*12.5) if 0 < ad_ < 1 else 0); it2 = ara(t, w-.06, w+.22)*(1-.45*ara(t, w+.5, w+1.6))          # itilirler, sonra omuz omuza üstüne yürürler
+    ar_ = [(1130+j*170+20*math.sin(j*2)-ge*.7, 392+16*math.sin(j*1.7)) for j in range(7)]
+    for j, (x, y) in enumerate(ar_): mizrak(c, x+66+16*bas_, 900, x+18-70*it2, y-286-18*math.sin(j*2.1), 4.6)                          # arka sıra: mızraklar başların arkasında dik durur
+    for j, (x, y) in enumerate(ar_): c.save(); c.translate(x, y); c.rotate(-8*bas_-3+4*it2, 30, 560); _bas_er(c, ('er2', 'kadin', 'er', 'kadin2')[j % 4], t, j); c.restore()
+    for j, (x, kim) in enumerate(((1800, 'er2'), (1520, 'kadin'), (1250, 'er'), (985, 'kadin2'))):                                     # ön sıra: mızrak başın üstünden, elde
+        y = 372+(16 if j % 2 else 0)+4*math.sin(t*1.2+j)+10*bas_; x -= ge; its = 120*it2*(1+.12*math.sin(j*2.4)); hx, hy = x+40-its*.42, y-206+10*nab*bas_+14*it2; mizrak(c, hx+330, hy-92+10*it2, hx-430-its*.55, hy+12-22*it2+5*nab*bas_, 7.6)
+        ic = lambda X, Y: ((X-x)/1.95, (Y-y)/1.95); c.save(); c.translate(x, y); c.rotate(-10*bas_-3+7*it2, 60, 640); c.translate(-x, -y); yarim(c, kim, x, y, 1.95, False, t, j, arka=((( 34, 176), ic(hx, hy), -1, dict(L=(150, 158), w=(33, 24, 17), poz='tut', elm=80, elk=1.15)),), egik=-6*bas_+5*it2, kas=-1.*(1-cek)+.45*cek, bak=.35*bas_, goz_=1-.52*bas_, agiz=.95*it2*(1-ara(t, w+1., w+1.9))); c.restore()
+    for j, x in enumerate((1690, 1440, 1185, 935)): kalkan(c, x-ge*1.12-46*it2, 850+(16 if j % 2 else 0)+70*ara(t, w+1.8, w+2.9)+4*nab*bas_, 214, 3-j)
     etek()
     if bas_ > .02 or it > 0:                                                                                                             # dalganın kalkana vurduğu yerde altın sıçrar
         for i in range(42): f = (t*(1.2+.5*r.random())+r.random()) % 1; an = math.radians(r.uniform(150, 285)); d = f*(120+300*r.random()); x0 = 760-ge-300*cek*f; y0 = 690+r.uniform(-130, 190); g_ = (bas_*.9+it*(1-cek))*(1-f); g_ > .03 and koy(c, daire(x0+d*math.cos(an), y0+d*math.sin(an)+190*f*f, (5+13*r.random())*(1-f*.5)), duz(('altin', 'isik', 'zirnik')[i % 3], min(1, g_*2)))
     it > 0 and isik_hale(c, 800, 640, 620*it, 'isik', .75*it*(1-ara(t, w+.3, w+1.5)))
+    c.restore()
 def _bas_er(c, kim, t, s): q = KIM[kim]; bogaz(c, kim, 0); govde(c, kim); c.save(); c.translate(-8, 14); bas(c, kim, goz_=.8, kas=-.4); c.restore()
 # ---- batış
 SEHIR = {}
@@ -80,8 +84,12 @@ def batis(k, t):
     db = 1-.55*son
     for i in range(3): y = yw+i*(34+20*i); koy(d, serit([(x, y+(12+5*i)*db*math.sin(x*.0062+t*(1.5+.3*i)*(1 if i % 2 else -1)+i*2)+5*db*math.sin(x*.017-t*2.2+i)) for x in range(-120, 2061, 70)], (12+3*i, 17+4*i, 11+3*i), 90), boya('dalga', DENIZ if i % 2 else GECEP[1], .7, 0, t*50, y), [('krem', 4.4-i), ('acik', 2)])
     by = ara(t, sl-.2, sl+1.2)*(1-ara(t, a3+4.8, a3+7.2))
-    for i, (x0, v, h0, yn, f0) in enumerate(((-420, 150, 560, -1, 0.), (2280, -170, 640, 1, .55), (520, -90, 380, 1, .3), (1500, 80, 430, -1, .8))):
-        f = ((t-sl)*.19+f0) % 1; h = h0*by*math.sin(math.pi*f)**.8*(1+.22*ara(t, tg, a3+2)); h > 20 and kivrik(d, x0+v*(f*7), max(yw, 780)+330+40*math.sin(t+i), h, yn, t, s=i, n=4, pal=GECEP, en=1.15, kal=1.5)
+    for i, (x0, v, h0, f0, gn) in enumerate(((1560, -95, 300, .55, 420), (330, 80, 270, .0, 380), (980, -70, 230, .8, 330), (1900, -110, 260, .3, 360))):                                  # dolu, tepesi köpüklü kabarmalar: içi boş kıvrım kaburga okunuyordu
+        f = ((t-sl)*.17+f0) % 1; h = h0*by*math.sin(math.pi*f)**.9*(1+.22*ara(t, tg, a3+2)); X = x0+v*(f*5); Y = max(yw, 780)+210+40*math.sin(t+i)
+        if h > 14:
+            yn = 1 if v > 0 else -1; Q = [(X+gn*1.5*u+yn*h*(.62*math.exp(-(u*3.4-.12*yn)**2)-.10*math.sin(u*5)), Y+210*u*u-h*(math.exp(-(u*2.6)**2)+.10*math.exp(-((u+.55*yn)*5)**2))+5*math.sin(u*19+t*2.2+i)) for u in np.linspace(-1, 1, 41)]; koy(d, yol(Q+[(X+gn*1.5, 1400, 1), (X-gn*1.5, 1400, 1)]), boya('dalga', GECEP[i % len(GECEP)] if i % 2 else DENIZ, .8, -10*yn, t*60*yn, i*90), [('acik', 5)], None)
+            K_ = Q[15:26]; d.drawPath(serit(K_, (.4, 5, 11, 7, .4), 60), duz('krem')); [d.drawPath(serit([(x-yn*(8+16*n_)*(1-abs(k-5)/6), y+(16+20*n_)) for k, (x, y) in enumerate(K_)], (.3, 3.6-n_, 3.2-n_, .3), 40), duz(('acik', 'krem')[n_ % 2], .8-.2*n_)) for n_ in range(3)]; X, h = X+yn*h*.62, h
+            for m_ in range(7): z_ = (t*.9+m_/7+i*.3) % 1; koy(d, daire(X+yn*(18+46*z_+9*m_), Y-h*1.0+(m_*5)+110*z_*z_, (3+2.4*(m_ % 3))*(1-z_*.7)), duz('krem', 1-z_))
     yg = ara(t, sl-.6, sl+.6)*(1-.8*ara(t, a3+4.5, a3+7.5))
     for i in range(int(150*yg)): ph = (t*2.3+r.random()) % 1; rr = _rs(i*977+int(t*2.3+i*.37)*13); x, y = rr.uniform(-60, W+160), rr.uniform(-260, H); ince(d, [(x-60*ph, y+260*ph), (x-60*ph-19, y+260*ph+82)], 'acik', (.3, 1.9, .3), .55)
     u = ara(t, a3+4.4, a3+6.2); x = 1330-26*(t-a3-4.4); u > 0 and (gemi(d, x, yw+34+10*math.sin(t*1.5), 2.3*u, 'krem', 'toprak', 'nar', t, 3, False, a=8*math.sin(t*1.3)))                                             # geriye bir kayık kalır
