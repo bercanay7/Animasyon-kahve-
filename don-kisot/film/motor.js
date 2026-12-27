@@ -11,7 +11,7 @@ const Motor = (() => {
     n = normalize(n - vec3(2.*uBuk.x*aP.x+uBuk.z*aP.y, 2.*uBuk.y*aP.y+uBuk.z*aP.x, 0.)*n.z);
     vec4 w=uM*vec4(p,1.); vP=w.xyz; vN=mat3(uM)*n; vU=aU; vL=aP; gl_Position=uVP*w; }`;
   const FSg = `#version 300 es
-  precision highp float; in vec3 vP,vN,vU,vL; uniform vec4 uKirp; void main(){ if(vL.x<uKirp.x||vL.x>uKirp.y||vL.z<uKirp.z||vL.z>uKirp.w) discard; }`;
+  precision highp float; in vec3 vP,vN,vU,vL; uniform vec4 uKirp; uniform sampler2D uTex; uniform float uKesik; void main(){ if(vL.x<uKirp.x||vL.x>uKirp.y||vL.z<uKirp.z||vL.z>uKirp.w) discard; if(uKesik>.5 && texture(uTex,vU.xy).a<.5) discard; }`;
   const FS = `#version 300 es
   precision highp float; precision highp sampler2DShadow;
   in vec3 vP, vN, vU, vL; out vec4 o;
@@ -20,7 +20,7 @@ const Motor = (() => {
   uniform vec4 uMal; // x: arkadan sızma, y: harf, z: doku gücü, w: parlaklık(yaldız)
   uniform vec4 uHp; // harf: xy kayma, z ölçek, w eşik yönü
   uniform vec4 uOdak; // uzaklık, güç, en çok, yakın güç
-  uniform float uTexVar, uIsir, uGolY, uSaydam, uPoz, uGolAl, uDokO, uKat; uniform vec3 uKenar, uMur; uniform vec4 uKirp;
+  uniform float uTexVar, uIsir, uGolY, uSaydam, uPoz, uGolAl, uDokO, uKat, uKesik, uAyna; uniform vec3 uKenar, uMur; uniform vec4 uKirp;
   const vec2 PD[16]=vec2[](vec2(-.942,-.399),vec2(.946,-.769),vec2(-.094,-.929),vec2(.345,.294),vec2(-.916,.458),vec2(-.815,-.879),vec2(-.383,.277),vec2(.975,.756),vec2(.443,-.975),vec2(.537,-.474),vec2(-.265,-.418),vec2(.792,.191),vec2(-.242,.997),vec2(-.814,.914),vec2(.199,.786),vec2(.143,-.141));
   float ign(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
   float golge(vec3 p, float ndl){
@@ -30,7 +30,7 @@ const Motor = (() => {
     for(int i=0;i<8;i++){ float d=texture(uSmD,c.xy+R*PD[i*2]*ara).r; if(d<c.z-.0006){eng+=d;n+=1.;} }
     if(n<.5) return 1.;
     float pen=clamp((c.z-eng/n)*uGolY, .0006, .013);
-    float g=0.; for(int i=0;i<16;i++) g+=texture(uSm, vec3(c.xy+R*PD[i]*pen, c.z-.0004-pen*.06)); return g/16.; }
+    float g=0.; for(int i=0;i<16;i++) g+=texture(uSm, vec3(c.xy+R*PD[i]*pen, c.z-.0004-pen*.06)); for(int i=0;i<8;i++) g+=texture(uSm, vec3(c.xy-R*PD[i]*pen*.62, c.z-.0004-pen*.06)); return smoothstep(.02,.98,g/24.); }
   float acik(vec3 p, vec3 n){ // tepeden açıklık
     vec4 s=uTV*vec4(p+n*.02,1.); vec3 c=s.xyz*.5+.5; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.) return 1.;
     float a=ign(gl_FragCoord.xy+17.)*6.2832; mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a)); float g=0.;
@@ -38,7 +38,7 @@ const Motor = (() => {
   void main(){
     if(vL.x<uKirp.x||vL.x>uKirp.y||vL.z<uKirp.z||vL.z>uKirp.w) discard;
     vec3 N=normalize(vN); vec3 Vd=uGoz-vP; float uz=length(Vd); Vd/=uz; if(dot(N,Vd)<0.) N=-N;
-    vec4 t = uTexVar>.5 ? texture(uTex,vU.xy) : vec4(1.); vec3 alb = pow(t.rgb,vec3(2.2))*uTint.rgb;
+    vec4 t = uTexVar>.5 ? texture(uTex,vU.xy) : vec4(1.); if(uKesik>.5 && t.a<.5) discard; vec3 alb = pow(t.rgb,vec3(2.2))*uTint.rgb;
     alb = mix(alb, uKenar, vU.z);
     // kâğıt lifi: aynı doku hem renk hem eğim
     vec3 an=abs(N); vec2 dv = uDokO>0. ? (an.y>.7? vP.xz : (an.x>an.z? vP.zy : vP.xy))*uDokO : vL.xy*(-uDokO);
@@ -46,9 +46,9 @@ const Motor = (() => {
     N=normalize(N+T*eg.x+B*eg.y); alb*= 1.+(d.z-.5)*.34*min(1.,uMal.z*2.);
     if(uKat>0.){ float kt=uKat*exp(-uz*.045); float m=min(vU.x,min(vU.y,1.-vU.x-vU.y)); float w=fwidth(m)*1.1+.006; alb=mix(alb,alb*1.22+.03,(1.-smoothstep(w*.4,w*1.4,m))*kt); alb*=1.-.22*kt*(smoothstep(w,w*2.2,m)-smoothstep(w*2.,w*7.,m)); }
     // harf
-    if(uMal.y>0.001 && vU.z<.5){ vec2 hv=vec2(vL.x,-vL.y)*uHp.z+uHp.xy; vec4 h=texture(uHarf,hv); float e=smoothstep(.0,.10,uMal.y*1.12-(h.g*.75+.25*fract(hv.x*.31+hv.y*.17+h.b))); alb=mix(alb,uMur,h.r*e*.88); }
+    if(uMal.y>0.001 && vU.z<.5){ vec2 hv=vec2(vL.x*uAyna,-vL.y)*uHp.z+uHp.xy; vec4 h=texture(uHarf,hv); float rs=h.g*.75+.25*fract(hv.x*.31+hv.y*.17+h.b); if(uHp.w!=0.) rs=clamp(.5+vL.y*uHp.w,0.,1.)*.72+.28*rs; float e=smoothstep(.0,.10,uMal.y*1.12-rs); alb=mix(alb,uMur,h.r*e*.88); }
     float ndl=dot(N,uL); float yon=ndl>=0.?1.:-1.;
-    vec3 pg=vP+normalize(vN)*sign(dot(vN,uL))*.012+uL*.01;
+    vec3 pg=vP+normalize(vN)*sign(dot(vN,uL))*.012+uL*(ndl<0.?.22:.012);
     float g = uGolAl>.5 ? golge(pg,abs(ndl)) : 1.;
     float on=max(ndl,0.), ar=max(-ndl,0.);
     float ac=acik(vP,N);
@@ -121,7 +121,7 @@ const Motor = (() => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); const an = gl.getExtension('EXT_texture_filter_anisotropic'); if (an && mip) gl.texParameterf(gl.TEXTURE_2D, an.TEXTURE_MAX_ANISOTROPY_EXT, 4); return t; }
   function orgu(v, ix) { const a = gl.createVertexArray(); gl.bindVertexArray(a); const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); [0, 1, 2].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); }); const e = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null); return { a, n: ix.length }; }
   // o: {tex, tint, sizma, harf, doku, yaldiz, kenar, buk, saydam, golgesiz (gölge düşürmez), golgeAl, isir, dokuOlcek}
-  const ciz = (o, m, s = {}) => { liste.push({ o, m, s }); };
+  let kok = null; const ciz = (o, m, s = {}) => { liste.push({ o, m: kok ? M.carp(kok, m) : m, s }); };
   const VARS = { tint: [1, 1, 1, 1], sizma: .45, harf: 0, doku: .30, yaldiz: 0, kenar: [.72, .60, .42], buk: [0, 0, 0, 0], saydam: 1, golgeAl: 1, isir: 0, kirp: [-1e6, 1e6, -1e6, 1e6], dokuOlcek: .55, kat: 0, harfYer: [0, 0, .42, 0], murekkep: [.035, .022, .016] };
   function bitir(k) { // k: kamera, ışık, sis, post ayarları
     const en = W / H, goz = k.goz, VPk = M.carp(M.mercek(k.fov * DER, en, k.yakin || .08, k.uzak || 400), M.carp(M.dz((k.egim || 0) * DER), M.bak(goz, k.hedef)));
@@ -130,7 +130,7 @@ const Motor = (() => {
     const TV = M.carp(M.dik(-gr, gr, -gr, gr, 0, gr * 2), M.bak([gm[0], gr * 1.2, gm[2]], [gm[0], 0, gm[2]], [0, 0, 1]));
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     // gölge ve tepe geçişi
-    gl.useProgram(P.g.p); for (const [f, vp] of [[FB.sm, SV], [FB.tm, TV]]) { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.n, f.n); gl.clear(gl.DEPTH_BUFFER_BIT); koy(P.g, 'uVP', vp); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.2, 2); for (const { o, m, s } of liste) { if (s.golgesiz || (s.saydam ?? 1) < 1) continue; koy(P.g, 'uM', m); koy(P.g, 'uBuk', s.buk || VARS.buk); koy(P.g, 'uKirp', s.kirp || VARS.kirp); gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); } gl.disable(gl.POLYGON_OFFSET_FILL); }
+    gl.useProgram(P.g.p); for (const [f, vp] of [[FB.sm, SV], [FB.tm, TV]]) { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.n, f.n); gl.clear(gl.DEPTH_BUFFER_BIT); koy(P.g, 'uVP', vp); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.2, 2); for (const { o, m, s } of liste) { if (s.golgesiz || (s.saydam ?? 1) < 1) continue; const ke = o.kesik ? 1 : 0; koy(P.g, 'uKesik', ke); if (ke) { bag(0, o.tex); koy(P.g, 'uTex', 0); } koy(P.g, 'uM', m); koy(P.g, 'uBuk', s.buk || VARS.buk); koy(P.g, 'uKirp', s.kirp || VARS.kirp); gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); } gl.disable(gl.POLYGON_OFFSET_FILL); }
     // ana geçiş
     gl.bindFramebuffer(gl.FRAMEBUFFER, FB.ms); gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.useProgram(P.gok.p); gl.bindVertexArray(FB.bos); bag(1, dokular.kagit); koy(P.gok, 'uDoku', 1);
@@ -139,9 +139,9 @@ const Motor = (() => {
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
     const A = P.ana; gl.useProgram(A.p); bag(1, dokular.kagit); bag(2, dokular.harf); bag(3, FB.sm.t); bag(4, FB.sm.t); gl.bindSampler(4, FB.kars); bag(5, FB.tm.t);
     koy(A, 'uTex', 0); koy(A, 'uDoku', 1); koy(A, 'uHarf', 2); koy(A, 'uSmD', 3); koy(A, 'uSm', 4); koy(A, 'uTmD', 5); koy(A, 'uVP', VPk); koy(A, 'uSV', SV); koy(A, 'uTV', TV); koy(A, 'uGoz', goz); koy(A, 'uL', L); koy(A, 'uGun', k.gunR); koy(A, 'uGok', k.ortamUst); koy(A, 'uYer', k.ortamAlt); koy(A, 'uDol', V.birim(k.dolgu || [-.6, .3, .7])); koy(A, 'uDolR', k.dolguR || [0, 0, 0]); koy(A, 'uSis', k.sis || [.5, .5, .5]); koy(A, 'uSisG', k.sisGun || k.sis || [.5, .5, .5]); koy(A, 'uSisP', k.sisP || [0, .1, 0, 1]); koy(A, 'uPoz', k.poz || 1); koy(A, 'uGolY', k.golgeYumusak ?? .55); koy(A, 'uOdak', [k.odak || 8, k.odakGuc ?? 1.2, k.odakEn ?? 1, k.odakYakin ?? k.odakGuc ?? 1.2]);
-    const say = [], op = []; for (const x of liste) ((x.s.saydam ?? 1) < 1 ? say : op).push(x);
+    const say = [], op = []; for (const x of liste) if (!x.s.gizli) ((x.s.saydam ?? 1) < 1 ? say : op).push(x);
     const uzak = x => { const c = x.s.merkez || [x.m[12], x.m[13], x.m[14]]; return V.boy(V.cik(c, goz)); }; op.sort((a, b) => uzak(a) - uzak(b)); say.sort((a, b) => uzak(b) - uzak(a));
-    const bas = ({ o, m, s }) => { const q = (n) => s[n] ?? o[n] ?? VARS[n]; koy(A, 'uM', m); const tex = s.tex || o.tex; koy(A, 'uTexVar', tex ? 1 : 0); if (tex) bag(0, tex); const ti = q('tint'); koy(A, 'uTint', ti.length === 4 ? ti : [...ti, 1]); koy(A, 'uMal', [q('sizma'), q('harf'), q('doku'), q('yaldiz')]); koy(A, 'uKenar', q('kenar')); koy(A, 'uBuk', q('buk')); koy(A, 'uSaydam', q('saydam')); koy(A, 'uGolAl', q('golgeAl')); koy(A, 'uIsir', q('isir')); koy(A, 'uDokO', q('dokuOlcek')); koy(A, 'uKat', q('kat')); koy(A, 'uKirp', q('kirp')); koy(A, 'uHp', q('harfYer')); koy(A, 'uMur', q('murekkep')); gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); };
+    const bas = ({ o, m, s }) => { const q = (n) => s[n] ?? o[n] ?? VARS[n]; koy(A, 'uM', m); const tex = s.tex || o.tex; koy(A, 'uTexVar', tex ? 1 : 0); koy(A, 'uKesik', o.kesik ? 1 : 0); koy(A, 'uAyna', s.ayna ? -1 : 1); if (tex) bag(0, tex); const ti = q('tint'); koy(A, 'uTint', ti.length === 4 ? ti : [...ti, 1]); koy(A, 'uMal', [q('sizma'), q('harf'), q('doku'), q('yaldiz')]); koy(A, 'uKenar', q('kenar')); koy(A, 'uBuk', q('buk')); koy(A, 'uSaydam', q('saydam')); koy(A, 'uGolAl', q('golgeAl')); koy(A, 'uIsir', q('isir')); koy(A, 'uDokO', q('dokuOlcek')); koy(A, 'uKat', q('kat')); koy(A, 'uKirp', q('kirp')); koy(A, 'uHp', q('harfYer')); koy(A, 'uMur', q('murekkep')); gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); };
     op.forEach(bas); if (say.length) { gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false); say.forEach(bas); gl.depthMask(true); gl.disable(gl.BLEND); }
     gl.bindSampler(4, null);
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, FB.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, FB.duz.f); gl.blitFramebuffer(0, 0, W, H, 0, 0, W, H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
@@ -152,5 +152,5 @@ const Motor = (() => {
     bag(0, FB.duz.t); bag(2, FB.bul.t); bag(3, FB.i2.t); bag(1, dokular.kagit); tam(P.son, null, { uA: 0, uB: 2, uI: 3, uDoku: 1, uEn: en, uAy: [k.isilti ?? .35, k.kose ?? .42, k.tane ?? .05, k.doygun ?? 1.05], uRen: [k.kontrast ?? .35, k.isi ?? 0, k.karart ?? 1, 0], uKay: k.taneKay || [0, 0] });
     const n = liste.length; liste = []; return { n, VPk };
   }
-  return { kur, doku, orgu, ciz, bitir, dokular, get gl() { return gl; }, get boy() { return [W, H]; } };
+  return { set kok(m) { kok = m; }, kur, doku, orgu, ciz, bitir, dokular, get gl() { return gl; }, get boy() { return [W, H]; } };
 })();

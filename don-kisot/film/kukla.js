@@ -38,7 +38,7 @@ KURUCU.kukla = () => {
   K('kalkan', Y().daire(0, 0, .30), { renk: '#8d4a2c', kalin: .05, boya(c) { kat(c, Y().daire(0, 0, .30).daire(0, 0, .25), '#5f2f1c', { g: .016 }); kat(c, Y().daire(0, 0, .075), '#d8a441', { g: .02 }); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; c.fillStyle = '#e0b04c'; c.beginPath(); c.arc(Math.cos(a) * .275, Math.sin(a) * .275, .011, 0, 7); c.fill(); } } });
 };
 // kafa: g göz açıklığı 0–1, bak: [x,y], kas: kaş açısı, sip: siperlik açısı (0 kapalı → 1 açık), mig: miğfer var mı
-function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0, cene = 0 } = {}) { const c = (a, m, s = {}) => Motor.ciz(KP[a], M.carp(T, m), { harf, ...s });
+function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0, cene = 0, gs = {} } = {}) { const c = (a, m, s = {}) => Motor.ciz(KP[a], M.carp(T, m), { harf, harfYer: [0, 0, .42, 1.8], ...s, ...gs });
   c('dkKafa', M.bir()); c('dkGoz', M.yer(.086 + bak[0] * .012, .222 + bak[1] * .010, .022), { harf: 0 }); c('dkKapak', M.zincir(M.yer(.085, .222 + g * .010, .026), M.olcek(1, .12 + (1 - g) * .50, 1), M.yer(0, 0, 0)), { harf: harf * .5 }); if (g < .35) c('dkKapak', M.zincir(M.yer(.085, .224, .025), M.olcek(1, -.42, 1)), { harf: 0 });
   c('dkSakal', M.zincir(M.yer(.075, .02, .030), M.dz(-cene * .12), M.yer(-.0, 0, 0))); c('dkBiyik', M.zincir(M.yer(.155, .122, .045), M.dz(cene * .1))); c('dkKas', M.zincir(M.yer(.092, .262, .036), M.dz(kas)));
   if (mig) { c('miger', M.zincir(M.yer(-.01, .028, .046), M.dz(.05))); c('siper', M.zincir(M.yer(-.07, .315, .085), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0))); } }
@@ -61,3 +61,10 @@ function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA =
   if (mizrak) { const El = M.zincir(O1, M.yer(0, -.335, -.012)), e = M.nokta(El, [0, 0, 0]); const m = M.zincir(M.yer(...e), M.dy(Math.atan2(-T[2], T[0])), M.dz(miz)); c('mizrak', m, h); c('mizrakUc', m); }
   c('dkOnkol', O1, h);
 }
+
+// ayakta zırhlı şövalye (gövde, bacak, isteğe bağlı mızrak/kalkan)
+function dkAyakta(T, { gov = 0, kaf = 0, kolA = .4, onA = .8, kolB = .3, onB = .7, miz = 1.5, mizrak = 0, kalkan = 0, harf = 0, k = {}, gs = {}, adim = 0, el = null, kafa = 1 } = {}) { const c = (a, m, s = {}) => Motor.ciz(KP[a], m, { harf, ...s, ...gs }), G = M.zincir(T, M.yer(0, .92, 0), M.dz(gov));
+  for (const [z, s] of [[-.07, -1], [.07, 1]]) { const L = M.zincir(T, M.yer(0, .92, z), M.dz(adim * s * .45)), t = { tint: z < 0 ? [.8, .78, .76] : [1, 1, 1] }; c('dkBut', L, t); c('dkBaldir', M.zincir(L, M.yer(0, -.42, .02), M.dz(-Math.max(0, -adim * s) * .5)), t); }
+  const K2 = M.zincir(G, M.yer(-.01, .62, -.07), M.dz(kolB)); c('dkKol', K2, { tint: [.8, .78, .75] }); const O2 = M.zincir(K2, M.yer(0, -.30, -.01), M.dz(onB)); c('dkOnkol', O2, { tint: [.8, .78, .75] }); if (kalkan) c('kalkan', M.zincir(O2, M.yer(.02, -.12, .09)));
+  c('dkGovde', M.carp(G, M.olcek(1, 1.17, 1))); if (kafa) dkKafa(M.zincir(G, M.yer(.01, .82, 0), M.dz(kaf)), { harf, gs, ...k });
+  const K1 = M.zincir(G, M.yer(-.01, .62, .07), M.dz(kolA)); c('dkKol', K1); const O1 = M.zincir(K1, M.yer(0, -.30, .03), M.dz(onA)); if (mizrak) { const e = M.nokta(M.zincir(O1, M.yer(0, -.335, -.012)), [0, 0, 0]), m = M.zincir(M.yer(...e), M.dz(miz), M.olcek(mizrak, gs.gizli ? 1.9 : 1, 1)); c('mizrak', m); c('mizrakUc', m); } if (el) el(M.zincir(O1, M.yer(0, -.34, 0))); c('dkOnkol', O1); }

@@ -1,0 +1,42 @@
+// Miğfer atölyesi (makas, karton, kılıç) ve kâğıt şeritten açılan yol
+const YL = {};
+const MGYOL = () => Y().egri([[-.175, .20, 1], [-.17, .32], [-.10, .44], [.0, .475], [.10, .44], [.155, .33], [.165, .27, 1], [.05, .255], [-.06, .235]]);
+const SPYOL = () => Y().egri([[-.02, .07], [.08, .065], [.145, .035], [.215, -.01, 1], [.14, -.055], [.0, -.05]]);
+KURUCU.yol = () => { const KR = '#b98d58', KRK = '#8f6638', K = (ad, y, o) => (YL[ad] = karton(y, { px: 520, doku: .34, sizma: .2, ...o }));
+  const on = (c, S) => { for (let x = S[0]; x < S[2]; x += .022) kalem(c, [[x, S[1]], [x, S[3]]], .005, 'rgba(70,40,15,.30)'); };
+  const kay = (y, dx, dy) => { y.h = y.h.map(v => v.map(([a, b]) => [a + dx, b + dy])); return y; };
+  YL.mgK = [-.22, -.33]; YL.spK = [.30, -.02]; // sac üstündeki yerleri
+  K('sac', Y().kutu(-.62, -.40, 1.24, .80), { kalin: .035, renk: KR, boya: on }); const d = Y().kutu(-.62, -.40, 1.24, .80); d.h.push(kay(MGYOL(), ...YL.mgK).h[0]); d.h.push(kay(SPYOL(), ...YL.spK).h[0]); K('sacDelik', d, { kalin: .035, renk: KR, boya: on });
+  // miğfer üç parça: arka, ön, tepe
+  const pr = MGYOL().h[0], kes = (f) => { const y = Y(), g = pr.filter(p => f(p[0])); y.m(...g[0]); g.slice(1).forEach(p => y.l(...p)); return y; };
+  K('mgA', kes(x => x < .012), { kalin: .05, renk: KR, boya(c, S) { on(c, S); kat(c, Y().egri([[-.18, .235], [-.06, .27], [.06, .29], [.06, .24], [-.06, .215], [-.18, .18]]), KRK, { g: .016 }); } }); K('mgO', kes(x => x > -.012), { kalin: .05, renk: KR, boya(c, S) { on(c, S); kat(c, Y().egri([[-.06, .27], [.06, .29], [.17, .305], [.17, .25], [.05, .235], [-.06, .215]]), KRK, { g: .016 }); } });
+  K('mgT', Y().egri([[-.13, .42], [-.02, .50], [.12, .44], [.06, .425], [-.01, .448], [-.08, .405]]), { kalin: .07, renk: KRK, boya: on });
+  K('demir', Y().kutu(-.012, 0, .024, .20, .008), { kalin: .02, renk: '#8a8f96', yaldiz: .25 });
+  // makas
+  K('makasA', Y().m(-.012, -.02).l(.26, .004).l(.27, .012).l(-.01, .03).l(-.16, .07).q(-.27, .12, -.25, .03).q(-.21, -.03, -.14, .02).l(-.02, -.01), { kalin: .012, renk: '#c9ccd0', yaldiz: .3, boya(c) { kat(c, Y().daire(-.20, .062, .056, .046).daire(-.20, .062, .030, .022), '#a4472c', { g: .008 }); raptiye(c, 0, .004, .013); } });
+  // kılıç: ince ağız, kavisli siper
+  K('kilic', Y().m(.10, -.016).l(.98, -.008).l(1.06, .004).l(.98, .014).l(.10, .018), { kalin: .014, renk: '#c4c8cc', yaldiz: .35, boya(c) { kalem(c, [[.12, 0], [.95, .003]], .005, 'rgba(60,60,70,.5)'); } });
+  K('kabza', Y().egri([[-.10, .0], [-.085, .035], [-.03, .022], [.06, .024], [.075, .10], [.115, .115], [.125, .02], [.115, -.055], [.075, -.075], [.06, -.022], [-.03, -.02], [-.085, -.03]]), { kalin: .03, renk: '#c2912f', yaldiz: .2 });
+  // --- yol ---
+  YL.f = (x, z) => { const u = yum((Math.abs(z) - 1.2) / 5); return u * (.45 * Math.sin(x * .13 + z * .3) + .5 * Math.sin(x * .05 - z * .11 + 1) + .10 * Math.max(0, -z - 6)) - .03; };
+  YL.yer = arazi(YL.f, [-60, 80, 90], [-46, 12, 40], { renk: '#b7924f', kenar: renk('#94743b'), sizma: 0, doku: .7, tohum: 9 });
+  YL.serit = levha(140, 1.7, 1, 1, { renk: '#efe5cd', sizma: .2, dokuOlcek: .5 }); YL.rulo = donelKabuk([[.30, -.85], [.30, .85]], { n: 40, renk: '#f3ead4' }); YL.ruloIc = karton(Y().daire(0, 0, .30).daire(0, 0, .245).daire(0, 0, .19).daire(0, 0, .14).daire(0, 0, .09), { kalin: .01, renk: '#d9caa6' });
+  const TP = ['#c9a45c', '#b98f4a', '#8d9a5e', '#a7ab74']; YL.tepe = [0, 1, 2, 3].map(k => karton(Y().egri([[-6, -4, 1], [6, -4, 1], [5.6, .2], [3.6, 1.0 + hash(k) * .6], [1.3, .7], [-1.0, 1.5 + hash(k + 5) * .7], [-3.6, .8], [-5.6, .3]]), { kalin: .06, renk: TP[k], px: 70, boya(c, S) { benek(c, S, 60 + k, 160, ['#d5b26c', '#c69c57', '#98a56a', '#b3b783'][k], .14); for (let i = 0; i < 9; i++) kalem(c, [[-5 + i * 1.2, -.9], [-4.6 + i * 1.1, -.2], [-3.9 + i * .9, .5]], .03, 'rgba(255,246,214,.16)'); } }));
+  const r = tohum(44); YL.basak = [0, 1, 2].map(k => { const y = Y(), u = []; for (let i = 0; i < 9; i++) u.push([-.42 + i * .10 + r() * .03, .42 + r() * .26, (r() - .5) * .16]); y.m(-.46, -.08); for (const [x, h, e] of u) { const X = f => x + e * f * f, w = f => .021 * Math.sin(Math.PI * kis((f - .60) / .40, .06, .97)) + .006; y.l(x, 0).l(X(.60) - .005, h * .60); for (let k = 0; k <= 4; k++) { const f = .64 + k * .075; y.l(X(f) - w(f) - .006, h * f).l(X(f + .02) - w(f) * .55, h * (f + .022)); } y.l(X(1), h * 1.02); for (let k = 4; k >= 0; k--) { const f = .64 + k * .075; y.l(X(f + .02) + w(f) * .55, h * (f + .022)).l(X(f) + w(f) + .006, h * f); } y.l(X(.60) + .007, h * .60).l(x + .016, 0); } y.l(.50, -.08); return karton(y, { kalin: .008, renk: ['#dcb257', '#cf9f45', '#e4c06c'][k], sizma: .8, doku: .4, px: 200 }); });
+  // künye kartı: yerden kalkan etiket
+  YL.kunye = (() => { const mk = (s, w) => { const o = karton(Y().m(-w / 2, 0).l(w / 2, 0).l(w / 2 + .10, .17).l(w / 2, .34).l(-w / 2, .34).l(-w / 2 - .10, .17), { kalin: .03, renk: '#f4ebd6', px: 420, doku: .3, kenar: renk('#b89a62'), boya(c, S) { kat(c, Y().kutu(S[0] + .13, .035, S[2] - S[0] - .26, .27).kutu(S[0] + .142, .047, S[2] - S[0] - .284, .246), '#a4472c', { g: .005, k: .2 }); yazi(c, s, 0, .105, .20, '#33180f', 'center', 700); } }); return o; }; return { at: mk('ROSINANTE', 1.45), dk: mk('DON KİŞOT', 1.40), sa: mk('SANÇO', .95) }; })();
+};
+function makas(T, ac) { Motor.ciz(YL.makasA, M.zincir(T, M.dz(ac))); Motor.ciz(YL.makasA, M.zincir(T, M.yer(0, 0, .014), M.olcek(1, -1, 1), M.dz(ac))); }
+// miğfer parçaları. da: dağılma 0–1 (balistik), bar: demir çubuk, T: miğferin yeri
+function migerParca(T, { da = 0, bar = 0, sip = 1, dik = 1 } = {}) { const c = Motor.ciz, P = [['mgA', -.62, 1.5, -5.2, -.1], ['mgO', .66, 1.7, 4.6, .16], ['mgT', .12, 2.6, 7.5, .05]]; const uc = (vx, vy, w, vz) => { const y = vy * da - 3.4 * da * da, yy = Math.max(-.20, y); return M.zincir(M.yer(vx * da, yy, vz * da), M.yer(0, .33, 0), M.dz(w * Math.min(da, .62)), M.yer(0, -.33, 0)); };
+  for (const [a, vx, vy, w, vz] of P) c(YL[a], M.carp(T, uc(vx, vy, w, vz))); c(KP.siper, M.zincir(T, uc(.95, 1.0, -6, .25), M.yer(-.06, .285, .04), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0)));
+  if (bar > 0) for (let i = 0; i < 4; i++) { const u = yay(kis(bar * 4 - i)); if (bar * 4 > i) c(YL.demir, M.zincir(T, M.yer(-.105 + i * .068, .245 + (1 - cik(bar * 4 - i)) * .4, -.036), M.olcek(1, Math.max(.05, u) * (i % 3 ? .92 : .62), 1))); } }
+const kilicCiz = (T) => { Motor.ciz(YL.kilic, T); Motor.ciz(YL.kabza, T); };
+// yol: rulo x'te; önde açılmamış, arkada yazılı
+function yolCiz(rx, { bas = -60, kalk = 1, bos = null, t = 0, m = 0, ruz = 1, harf = 1, tepeX = 0 } = {}) { const c = Motor.ciz; c(YL.yer, M.bir(), { merkez: [0, 0, -200] }); const R = .30 * kis((90 - rx) / 40, .55, 1);
+  c(YL.serit, M.zincir(M.yer(-60, .012, .85), YATAY), { harf, harfYer: [0, .03, .098, 0], kirp: [bas + 60, rx + 60, -1e6, 1e6] }); const A = M.zincir(M.yer(rx, R + .012, 0), M.dx(Math.PI / 2)), S = M.olcek(R / .3, 1, R / .3); c(YL.rulo, M.zincir(A, M.dy(rx / R), S), { harf: harf * .9, harfYer: [0, 0, .098, 0] }); for (const z of [-.85, .85]) c(YL.ruloIc, M.zincir(M.yer(rx, R + .012, z), M.dz(-rx / R), M.olcek(R / .3)));
+  // tepeler, rulo geçtikçe kalkar
+  for (let i = 0; i < 26; i++) { const x = -34 + i * 4.6 + hash(i * 3) * 2, z = -9 - (i % 4) * 5.5 - hash(i) * 2, u = Math.min(kalk, yay(kis((rx + 9 - x + (i % 4) * 4) / 7))); if (u <= .01) continue; c(YL.tepe[i % 4], M.zincir(M.yer(x, YL.f(x, z) - .1, z), M.dx(-(1 - u) * 1.5), M.olcek(1 + (i % 4) * .25, 1 + (i % 4) * .22, 1)), { golgesiz: i % 4 > 1 }); } 
+  const r = tohum(17); for (let i = 0; i < 230; i++) { const x = m - 11 + ((r() * 24 - m) % 24 + 24) % 24, arka = r() < .80, z = arka ? -1.3 - Math.pow(r(), 1.4) * 9 : 1.55 + r() * 1.6, k = (r() * 3) | 0, o = .7 + r() * .6, d = (r() - .5) * .9, u = yay(kis((rx + 1.0 - x) / 2.0)); if (u <= .02 || (bos && z > 1 && bos(x))) continue; const s = ruz * (.07 * Math.sin(t * 2.3 + x * .9 + z * .4) + .05); c(YL.basak[k], M.zincir(M.yer(x, YL.f(x, z) - .03, z), M.dy(d), M.dz(-s), M.olcek(o * .95, o * u * (arka ? 1 : .8), 1)), { buk: [0, s * .4, 0, 0] }); }
+  for (let i = 0; i < 9; i++) { const x = -20 + i * 7.3 + hash(i + 40) * 3, z = -4.5 - hash(i + 9) * 5, u = yay(kis((rx + 2 - x) / 4)); if (u > .02) c(OD.agac, M.zincir(M.yer(x, YL.f(x, z) - .05, z), M.dz(.02 * Math.sin(t * 1.3 + i)), M.olcek(4.6 + hash(i) * 2, (4.6 + hash(i) * 2) * u, 2))); } }
+function kunye(k, x, z, u, on = 1) { if (u <= 0) return; Motor.ciz(YL.kunye[k], M.zincir(M.yer(x, .02, z), M.dx(-(1 - yay(kis(u))) * 1.55 - .12))); }
