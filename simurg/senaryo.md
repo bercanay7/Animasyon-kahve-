@@ -1,12 +1,12 @@
-# Simurg: senaryo (v2, 28 Aralık)
+# Simurg: senaryo (v3, KİLİTLİ, 28 Aralık)
 
 > Spoiler: kullanıcı bu dosyayı okumadan izleyecek.
-> v1'den fark: hiç bilmeyen okurun takıldığı yerler işlendi (`uretim_plani.md`).
+> Hiç bilmeyen okur ve Farsça aslıyla olgu denetimi işlendi (`uretim_plani.md`).
 
-**Oyun: kendini saymayan kuş.** "Beni saymayın" diyen küçük kuş yolu bizim gözümüz olarak görür. Kapıda yirmi dokuz sayar, aynada otuz. Unutmamıştır; kendini hiç saymamıştır. Film "İçeride kimse yoktu" diye açılır, "Orada biri var" diye biter: ekran gerçekten kararır, telefonun camı aynaya döner, izleyici de sayılır.
+**Oyun: kendini saymayan kuş.** "Beni saymayın" diyen küçük kuş yolu bizim gözümüz olarak görür. Kapıda yirmi dokuz sayar, aynada otuz. Unutmamıştır; kendini hiç saymamıştır. Film "Ama kimseyi göremediler" diye açılır, "Orada biri var" diye biter: ekran gerçekten kararır, telefonun camı aynaya döner, izleyici de sayılır.
 **Neden bu konudan çıkıyor:** Attar'ın sonunda kapının ardında bir ayna vardır, gelen kendini görür; "sî murg" otuz kuş demektir.
 **Önceki oyunlardan farkı:** geri sarma yok, seçim yok; sayıya izleyicinin kendisi girer.
-**Üç fikir:** (1) herkesin kendince haklı bir bahanesi var, (2) en küçük olmadan Simurg eksik, (3) "sır" üç kez: çininin camı (B03), ateşte parlayan (F03), aynanın arkası (H09).
+**Üç fikir:** (1) herkesin kendince haklı bir bahanesi var, (2) en küçük olmadan ad eksik kalır, (3) "sır" üç kez: çininin camı (B03), ateşte parlayan (F03), aynanın arkası (H09).
 **Dünya:** çini duvarı. Kuşlar karodan karoya uçar. Giden kuşun karosu bembeyaz kalır. Üslup yol boyunca pişer: önce kömür tozu ve çizgi, sonra mat boya, ateşten sonra sır, en sonda ayna.
 **Yolcu şekil:** tüy → kanat → yol → alev → rüzgâr → perde. Baştaki tüy sonda aynı salınışla yine düşer.
 **Ses:** yalnız Emrullah; bütün kuşları masalcı gibi o konuşturur.
@@ -23,7 +23,7 @@
   - RESİM: tüyün kömür tozundan kopyaları karo karo çoğalır; her biri biraz başka.
 - A04 E Yüz binlerce kuş, o tüyün sahibini aramaya çıktı. Neredeyse hepsi yolda kayboldu.
   - RESİM: tüyler kanat olur, duvar kuşla dolar; sonra karolar birer birer beyazlar.
-- A05 E Kapıya ulaşanlar içeri girdi. İçeride kimse yoktu.
+- A05 E Kapıya ulaşanlar içeri girdi. Ama kimseyi göremediler.
   - RESİM: karanlıkta bir kapı aralanır, içinden ışık sızar; içi görünmez. Kapı kapanır, üstünde ad: SİMURG.
 
 ## B. Aktar
@@ -51,8 +51,8 @@
 *Her bahane bir öncekinin içinden açılır: gül → su halkası → harabe → padişahın kolu → kıyı.*
 - D01 E Bülbül, "Ben bir güle âşığım," dedi. "O bana yeter." "O gül bir haftaya solar," dedi hüthüt.
   - RESİM: gül bülbülün çevresinde açılır, sonra yaprakları dökülür; bülbül görmez, öter.
-- D02 E Ördek sudan çıkmadı bile. "Benim yerim burası."
-  - RESİM: gül yaprağı suya düşer; ördek halkaların ortasında döner.
+- D02 E Ördek sudan çıkıp geldi, ama aklı suda kaldı. "Ben karada yapamam," dedi.
+  - RESİM: gül yaprağı suya düşer; ördek kıyıya çıkar, iki adım atar, suya geri döner.
 - D03 E Baykuş bir harabede oturuyordu. "Hazine harabede olur," dedi. "Bekliyorum." "Diyelim buldun," dedi hüthüt. "Ömrün de orada geçti."
   - RESİM: baykuş, altında kapalı sandık; çevresinde mevsimler geçer, sarmaşık baykuşu da sarar.
 - D04 E Şahin bir padişahın kolundaydı. Gözünde deri bir başlık. "Benim kralım var zaten," dedi. "Beni eliyle besliyor."
@@ -63,7 +63,7 @@
   - RESİM: beş kuş beş karoda yan yana, bize bakar.
 - D07 E En son, avuç içi kadar bir kuş çıktı ortaya. Kuyruksallayan. "Karınca kadar gücüm yok," dedi. "Ben o yolda ya ölürüm ya yanarım. Beni saymayın."
   - RESİM: kalabalığın bacakları arasından küçük kuş; kuyruğu durmadan sallanır.
-- D08 E Hüthüt yutmadı. "Sus, yürü," dedi. "Herkes yanarsa sen de yanarsın."
+- D08 E Hüthüt yutmadı. "Sus, yürü," dedi. "Herkes yanacaksa sen de yan."
   - RESİM: hüthütün gölgesi küçük kuşun üstüne düşer; kuyruk durur, sonra yeniden sallanır.
 
 ## E. Yola çıkış
@@ -77,13 +77,13 @@
 ## F. Yedi vadi
 - F01 E Önlerinde yedi vadi vardı.
   - RESİM: yedi kemer iç içe, uzağa doğru.
-- F02 E İlki Arayış Vadisi. Burada elinde ne varsa bırakman gerekir. Kimi bıraktı, uçtu. Kimi bırakamadı, geri döndü.
+- F02 E İlki Arayış Vadisi. Burada elinde ne varsa bırakman gerekir. Kimi bıraktı, uçtu. Kimi bırakamadı, orada kaldı.
   - RESİM: gül, inci, sandık, taneler yağmur gibi düşer. Bırakmayanlar ağırlaşıp alçalır.
-- F03 E Sonra ateş. Aşk Vadisi. Attar'a göre aşk ateştir, akıl onun dumanı. Sonunu düşünen döndü. Geçenler parlayarak çıktı. Çininin sırrı da ateşte parlar.
+- F03 E Sonra ateş. Aşk Vadisi. Attar'a göre aşk ateştir, akıl onun dumanı. Sonunu düşünen orada kaldı. Geçenler parlayarak çıktı. Çininin sırrı da ateşte parlar.
   - RESİM: kırmızı laleler alev olur, duvar fırına döner. Mat kuşlar ateşe girer, sırlı çıkar.
-- F04 E Bilgi Vadisi'nde yol bin parçaya ayrıldı. Küçük kuş, "Hangisi doğru?" diye sordu. "Senin yolunu ben bilemem," dedi hüthüt.
+- F04 E Bilgi Vadisi'nde yol bin parçaya ayrıldı. Küçük kuş, "Hangisi doğru?" diye sordu. "Herkesin yolu kendine," dedi hüthüt. "İki kuş aynı yolu uçmaz."
   - RESİM: karolar döner, dallar kopup yeniden bağlanır; her kuş kendi dalında uzaklaşır.
-- F05 E Aldırmazlık Vadisi'nde bir rüzgâr çıktı. Kim olduğuna bakmıyordu. Ne kadar yorulduğuna da bakmıyordu.
+- F05 E İhtiyaçsızlık Vadisi'nde bir rüzgâr çıktı. Kimseye ihtiyacı olmayan bir rüzgâr. Kim olduğuna bakmıyordu. Ne kadar yorulduğuna da.
   - RESİM: yedi sekiz saniye söz yok. Rüzgâr duvarı baştan başa siler; kuşlar karo karo beyazlar.
 - F06 E Rüzgâr dindi. Küçük kuş, ilk kez, hepsini sayabildi. Kötü haber buydu.
   - RESİM: bembeyaz duvarda seyrek kuşlar.
@@ -105,7 +105,7 @@
   - RESİM: her sayıda bir kuşun karosu hafifçe parlar.
 - G04 E Yüz binlercesinden, yirmi dokuz.
   - RESİM: kamera açılır; arkalarında ufka kadar beyaz karo.
-- G05 E Kapının bekçisi çıktı. "Siz kimsiniz?" dedi. "Kralımızı görmeye geldik." "Olsanız da bir, olmasanız da bir. Haydi, geri dönün."
+- G05 E Kapının bekçisi çıktı. "Siz kimsiniz?" dedi. "Kralımızı görmeye geldik." "Siz olsanız da kral o, olmasanız da. Haydi, geri dönün."
   - RESİM: kapının aralığında uzun bir gölge ve bir asa; yüz görünmez.
 - G06 E Dönmediler. "Pervane böceği ateşten kaçar mı?" dediler.
   - RESİM: kapının ışığında dönen küçük bir pervane.
@@ -115,7 +115,7 @@
 ## H. Ayna
 - H01 E Bir perde kalktı, arkasından bir perde daha. Yüzlerce perde.
   - RESİM: çiçekli perdeler üst üste açılır, her biri bir öncekinden sade.
-- H02 E İçeride kimse yoktu. Güneş gibi parlayan bir ayna vardı.
+- H02 E İçeride kimseyi göremediler. Karşılarında güneş gibi parlayan bir ayna vardı.
   - RESİM: ışık kısılır, duvar ayna olur; içinde kuşlar.
 - H03 E Küçük kuş, alışkanlık işte, aynadakileri saydı. Yirmi sekiz. Yirmi dokuz.
   - RESİM: aynadaki kuşlar birer birer parlar.
@@ -123,11 +123,11 @@
   - RESİM: son parıltı aynadaki küçük kuşta durur. Kuyruğu sallanır; aynadaki de sallar.
 - H05 E Dışarıda yirmi dokuz. Aynada otuz. Eksik olan oydu. Kendini hiç saymamıştı.
   - RESİM: küçük kuş aynaya yaklaşır; gaga gagaya. Göğsündeki kırmızı benek parlar.
-- H06 E Farsçada otuz, sî demek. Kuş, murg. Otuz kuş: sî murg.
+- H06 E Attar'ın sona sakladığı bir oyun var. Farsçada otuz, sî demek. Kuş, murg. Otuz kuş: sî murg.
   - RESİM: otuz karo yan yana gelir; yol boyunca karoların kenarında anlamsız duran çizgiler birbirine değer.
 - H07 E Simurg.
   - RESİM: çizgiler birleşir, otuz karodan tek bir büyük kuş çıkar. Beş altı saniye söz yok.
-- H08 E Aynaya baktılar: Simurg. Kendilerine baktılar: Simurg. Yirmi dokuz kuş yetmezdi. "Beni saymayın" diyen o küçük kuş olmadan, Simurg eksikti.
+- H08 E Aynaya baktılar: Simurg. Kendilerine baktılar: Simurg. Yirmi dokuz kuş, sî murg etmez. "Beni saymayın" diyen o küçük kuş olmasa, o ad eksik kalırdı.
   - RESİM: büyük kuşun gözü boş bir karodur; küçük kuş konar, göz açılır.
 - H09 E Camı ayna yapan, arkasındaki ince kattır. Onun da adı sır. Şu baktığın ekran da bir cam.
   - RESİM: büyük kuşun kanadından bir tüy kopar, baştaki gibi sallanarak iner; indikçe karolar söner.
