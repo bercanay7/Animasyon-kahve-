@@ -14,8 +14,8 @@
 - Sevdiği iki şey: izleyicinin başına bir şey gelmesi ve cümle başına bir resim fikri.
 
 ## Şu an
-- Yapımda: Medici. Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat. Yayın günlerini ve yüklemeyi kullanıcı yürütüyor; hatırlatıcı kurulmaz. Hangisinin yayında olduğu `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur.
-- **Sıradaki film: Medici** (kullanıcının siparişi, 26 Aralık; dal `video/medici`, plan `medici/uretim_plani.md`, spoiler). Son biten film Şehrazat 26 Aralık'ta teslim edildi (`sehrazat/`, dersler `geriye_bakis.md`); kullanıcı izledi: "Güzel olmuş eline sağlık". Kesmek yerine dönüştürmek kullanıcının sevdiği dil (`kanal/FILM_YONTEMI.md`, 2. bölüm; kural değil).
+- Yapımda film yok. Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici. Yayın günlerini ve yüklemeyi kullanıcı yürütüyor; hatırlatıcı kurulmaz. Hangisinin yayında olduğu `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur.
+- **Son biten film: Medici** (27 Aralık; `medici/`, dersler `medici/geriye_bakis.md`, spoiler). Ondan önce Şehrazat (26 Aralık; "Güzel olmuş eline sağlık"). Sıradaki filmi kullanıcı seçer. Kesmek yerine dönüştürmek kullanıcının sevdiği dil (`kanal/FILM_YONTEMI.md`, 2. bölüm; kural değil).
 - **Neon dinletmesi yok:** kullanıcı bitmiş filmleri kendisi dinledi (26 Aralık). Yeni film için karar ayrıca verilir.
 
 ## Son üç filmde işe yarayan sıra
