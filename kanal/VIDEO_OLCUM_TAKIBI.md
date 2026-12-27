@@ -12,6 +12,22 @@
 
 - **Kategori yöntemi (24 Aralık kararı; 25 Aralık 2026 uygulaması):** İlk eksen uzun/Shorts; her video için, izleyiciye verilen ana vaade göre tek bir ana kategori (Mitoloji/masal, Felsefe/düşünür, Edebiyat, Tarih, Psikoloji, Film/çizgi roman, Bilim/diğer). İkincil temalar ayrı sütunda; hibritler gerçek içerik ve paket bağlamıyla etiketlenir, iki ana kategoriye birden sayılmaz. Aynı konu farklı formatta farklı vaat taşıyabilir (Narkissos uzun = psikoloji; mitoloji olayı anlatan Short = mitoloji). İlk 48s/7g ayrı; kategori içinde eşit yaş, benzer süre, trafik kaynağı/yüzeyi ile kıyasla. Kategori bazında n≥3 ise medyan ve dağılımı göster; n<3 yalnız betimle, n<5 genelleme zayıf. Kanal geneli medyanı ikincil referanstır. Gösterim, CTR, 0:30 tutma, AVD/APV ve trafik ayrı; kategori farkı tek başına kapak, hook, kurgu, model veya ceza nedenselliği göstermez. Sonraki Pazar analizlerinde kategoriye özgü hook/kurgu deneylerini ve izleyici davranışını biriktir.
 
+### Uzun video hedef aralıkları (27 Aralık 2026)
+
+Bunlar Zaman Kuryesi'nin **gelişim hedefleri**, dış kanalların doğrulanmış ortalamaları ya da YouTube dağıtım eşikleri değildir. Gerçek Studio ölçümlerinden ayrı değerlendirilir.
+
+| Metrik | Çalışma hedefi | Güçlü sinyal / not |
+|---|---|---|
+| Gösterim tıklama oranı (CTR) | %3–5 | %5–7 güçlü; trafik yüzeyi ve gösterim hacmiyle birlikte |
+| İlk 30 saniye tutma | %65–75 | %75 üzeri çok güçlü; tüm video APV'si değil |
+| 5 dk video — APV / AVD | %45–55 | 2:15–2:45 |
+| 10 dk video — APV / AVD | %40–50 | 4:00–5:00 |
+| 30 dk video — APV / AVD | %25–35 | 7:30–10:30 |
+
+Ara süreler için yaklaşık bağlam; hedefler katı üretim kuralları, ceza testi veya izlenme garantisi değildir. Önce aynı kategori, benzer süre ve yayın yaşı, trafik kaynağı ile örneklem büyüklüğüne göre kendi kanal medyanıyla kıyasla. CTR iyi ama gösterim düşükse dağıtımı ayrı incele; 0:30 güçlü ama APV düşükse tutma grafiğinde sonraki düşüşleri araştır. Pazar analizinde hedeflerden farkı, haftalık gelişimi ve denenecek bir öncelikli kapak/başlık, hook veya kurgu önerisini belirt. Shorts'a bu aralıkları uygulama.
+
+Kaynak bağlamı: [YouTube CTR rehberi](https://support.google.com/youtube/answer/7628154?hl=tr) kanalların ve videoların yarısının CTR'ının %2–10 aralığında olduğunu belirtir; bu ortalama değildir. [YouTube izleyici tutma rehberi](https://support.google.com/youtube/answer/9314415?hl=tr) benzer uzunluktaki videolarla karşılaştırmayı sunar. [Eğitim/bilgilendirme kanallarından sınırlı örnek](https://humbleandbrag.com/blog/youtube-audience-retention-benchmarks) ve [Risk Bites animasyon kanalı üzerine akademik çalışma](https://www.frontiersin.org/journals/communication/articles/10.3389/fcomm.2020.572181/full) farklı süre/kitleler için yön gösterir, doğrudan Türkçe mitoloji/tarih kanalı ortalaması sayılmaz.
+
 ## İlk 7 gün — Studio raporu (24 Aralık 2026, 21:55 TSİ)
 
 Yayın tarihleri 1 Ekim–24 Aralık, First 7 days. Pencereyi tamamlayan 19 uzun video ve 15 Shorts. AVD = ortalama izleme süresi; APV = ortalama izlenen yüzde. Bu tablo Studio'nun geriye dönük eşit yaşlı raporudur; geçmiş anlık gözlemlerle küçük farklar olabilir.
