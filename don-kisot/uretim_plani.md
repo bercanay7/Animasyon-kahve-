@@ -17,3 +17,5 @@
 - **Işık geçişi (27 Aralık):** zıt yönlü iki ışık arasında güneş artık kısılıp yön değiştirmiyor; sahne iki ışıkla ayrı çiziliyor ve görüntüde karıştırılıyor (`cift(w)`, `isikGec`, `ana.js`). Eski yöntem dört yerde tek karelik sıçrama yapıyordu. Aynı `cift` bir nesne kümesini de yumuşakça değiştirir. Bedeli: geçiş karesi iki kat sürer.
 - **Sıçrama ölçümü:** bitmiş videoda kareler arası fark, çevresinin ortancasından ayrılan kareler (`fark.py`, pilotta bulundu); bütün filmde her parça için çalıştırılır.
 - **Ses alındı (27 Aralık):** 6.252 kredi (onay 7.500). Anlatıcı Emrullah, Sanço "Orhan" (ses kimliği `y6X1mFgtBqHFtQwrOezf`); model eleven_v4, ikişer çekim. Bölümler `ses/bolumler.py`, denetim `ses/dinlet.py`, saat `ses/zamanla.py`, seçim `ses/secim.json`.
+- **Simge taraması, bütün film (27 Aralık):** bağımsız göz 31 sayfayı taradı; 14 bulgu karede doğrulanıp düzeltildi (ayna kırığı, gölgede kararan yüzler, oturduğu kütük, yatış, duvar yoklaması, sıyrılan giysi, sayfalar, perde). Üçü zararsız bulunup bırakıldı.
+- **Yüzler gölgeyi üçte bir alır** (`YUZG`, `kukla.js`): karton gerçekliğinden bilerek sapma; açılıştaki siluet bundan ayrı.

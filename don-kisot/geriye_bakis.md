@@ -16,6 +16,9 @@
 - **Nesnenin biçimi adından önce gelir.** Leğen hasır şapka, örülen kapı beyaz şilte, aynalı giysi sahanda yumurta gibi görünüyordu. Boyun oyuğu, duvarla aynı renk ve tek sert parıltı yetti.
 - **Birden kaybolan her şey fark ediliyor.** Pilotta öğrenmiştik, kaba filmde yedi yerde yine çıktı. `fark.py` tek karelik sıçramayı buluyor, sahneler biter bitmez çalıştırılmalı.
 
+- **Simge gözü son çizimden önce gelmeli.** Bağımsız tarama tam boy çizim başladıktan sonra bitti; ayna kırığındaki yüz kesik baş gibi okunuyordu ve çizim baştan başladı. Bulgular `kanal/HASSASIYET.md`'de. Sıra: kaba film, taze göz, simge gözü, sonra tam boy.
+- **`cek.js` var olan kareyi atlar.** Klasörde eski denemenin kareleri kalmıştı. Son çizimde `yaz` seçeneği verilir ya da boş klasör açılır.
+
 ## Motor yeniden kullanılacaksa
 - `film/motor.js` ışık ve gölgeyi gerçekten hesaplar; yarım boyda kare 0,12, tam boyda 0,33 saniye (dört tarayıcı).
 - `cift(w)` karede tek ağırlık taşır, son çağrı kazanır: aynı anda iki yumuşak değişim istenirse biri ölçekle ya da yatırarak yapılır.
