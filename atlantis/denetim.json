@@ -1,0 +1,22 @@
+{
+  "srt": "atlantis.tr.srt",
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Atlantis'i Batmadan Önce Kim Yendi?",
+    "Platon İki Şehir Anlattı, Biz Yanlışını Arıyoruz",
+    "Atlantis'in Kitabı Bir Cümlenin Ortasında Biter"
+  ],
+  "kapak_yazilari": [
+    "SAVAŞI KAYBETTİ",
+    "HANGİSİ ATLANTİS?",
+    "KİTAP YARIM"
+  ],
+  "alt_bant": {
+    "durum": "GEÇTİ",
+    "kanit": "filme yayılmış 32 kareye altyazı basılıp bakıldı (27 Aralık): kişiler, eylem, harita yazıları ve son satır altyazının üstünde kalıyor."
+  }
+}
