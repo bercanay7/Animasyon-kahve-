@@ -10,7 +10,7 @@ function denizG(t, cx, ak = 0) { const c = Motor.ciz, kY = ((Math.round(cx / 20)
   for (const [x, z, s, h] of [[-1.5, -8.2, 1.15, 1], [4.8, -9.2, .85, 1.4], [RX + 6, -8.2, 1.1, 1]]) { const y = .62 + .06 * Math.sin(t * 1.1 + x), T = M.zincir(M.yer(x + Math.sin(t * .1 + x) * .5, y, z), M.dz(.05 * Math.sin(t * .9 * h)), M.olcek(s)); c(DK.yelken, T, { ak }); c(DK.kayik, T, { ak }); } }
 function sehirG(x, z, u, s = 1.25) { for (let k = 2; k >= 0; k--) { const q = kis(u * 1.5 - (2 - k) * .25); if (q >= 1) continue; Motor.ciz(DK.sehir[k], M.zincir(M.yer(x + k * .9, 0, z - k * .75), M.dx(-yumc(q) * Math.PI / 2 * .995), M.olcek(s))); } }
 let AYGY = null;
-const AYKAT = { hep: [.70, .80, .96], kaTuy: [.30, .85, 3.2] }; // başka zırh, başka sorguç: kim olduğu siperlik kalkınca anlaşılır
+const AYKAT = { hep: [.10, .17, .37], murekkep: [.80, .80, .72], kaTuy: [.30, .85, 3.2] }; // başka zırh, başka sorguç: kim olduğu siperlik kalkınca anlaşılır
 const ayKalkan = (is = .10) => (A, h2) => { const m = M.zincir(A, M.yer(.22, .55, .28)); AYGY = M.nokta(m, [0, 0, 0]); Motor.ciz(AY.ay, M.zincir(m, M.olcek(.34)), { isir: is }); Motor.ciz(AY.cerceve, M.zincir(m, M.yer(0, 0, .0), M.olcek(.335)), { tint: [.42, .44, .50] }); };
 SAHNE.fG = t => { const Z = ZGF(); if (t > Z.son - .3) { const b = cift(yum(ara(Z.son - .3, Z.son + .5, t))); return b ? hastaH(t, ZHF()) : odaG(t, Z); } if (t < Z.bas + .55 && !cift(yum(ara(Z.bas - .02, Z.bas + .55, t)))) return yolF(t, ZFF()); return t < Z.oda ? kumsalG(t, Z) : t < Z.oda + .7 ? (cift(yum(ara(Z.oda, Z.oda + .7, t))) ? odaG(t, Z) : kumsalG(t, Z)) : odaG(t, Z); };
 function kumsalG(t, Z) { KAT = AYKAT; const R = kumsalG2(t, Z); KAT = null; return R; }
