@@ -31,8 +31,8 @@ def saray(c, x, y, k=1., kat_=3, renk='krem', cati='gulbahar'):
     for i in range(kat_):
         koy(c, dik(-w/2, yy-26, w, 26, 1), duz(kar(renk, 'gul', .25*(i % 2))), [('kum', 2)], ('toprak', 1.1)); m = max(2, int(w/17))
         for j in range(m): koy(c, dik(-w/2+w*(j+.5)/m-3.4, yy-18, 6.8, 13, 3.4), duz('civit'), [('altin', .9)])
-        koy(c, dik(-w/2-1.5, yy-31, w+3, 6, 1), duz(cati), [('altin', 1.4)], ('toprak', 1)); yy -= 31; w *= .86
-    m = max(3, int(w/11)); [koy(c, dik(-w/2+w*(j+.5)/m-2.6, yy-6, 5.2, 7, .6), duz(cati)) for j in range(m)]; koy(c, yol([(-w*.24, yy, 1), (-w*.24, yy-7), (0, yy-19), (w*.24, yy-7), (w*.24, yy, 1)]), duz('altin'), [('isik', 2.6)], ('tunc', 1)); c.restore()
+        c.drawPath(dik(-w/2+1, yy-25, w-2, 3.4, .4), duz(cati)); koy(c, dik(-w/2-.6, yy-30, w+1.2, 4.4, .6), duz('krem'), [('altin', 1.2)], ('toprak', .9)); yy -= 30; w *= .89      # çıkıntılı renkli saçak pagoda okunuyordu
+    koy(c, yol([(-w*.52, yy, 1), (0, yy-w*.24, 1), (w*.52, yy, 1)]), duz('altin'), [('isik', 2.6)], ('tunc', 1)); c.drawPath(yol([(-w*.3, yy-2.5, 1), (0, yy-w*.15, 1), (w*.3, yy-2.5, 1)]), duz(cati)); c.restore()
 def kule(c, x, y, k=1., renk='tunc', cati='gulbahar'):
     yer(c, x, y, k); koy(c, yol([(-9, 0, 1), (-7.5, -30, 1), (7.5, -30, 1), (9, 0, 1)]), duz(renk), [(kar(renk, 'isik', .55), 3.2), (renk, 1.6)], ('is_', 1.1)); koy(c, yol([(-11, -29, 1), (0, -46, 1), (11, -29, 1)]), duz(cati), [('altin', 1.8)], ('is_', 1)); koy(c, dik(-2, -17, 4, 9, 2), duz('is_')); c.restore()
 def gemi(c, x, y, k=1., yelken='krem', govde_='toprak', seritr='nar', t=0., s=0, kurek=True, ters=False, a=0.):
