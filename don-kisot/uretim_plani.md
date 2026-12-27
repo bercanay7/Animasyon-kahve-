@@ -14,3 +14,5 @@
 - **Kredi tahmini:** Medici'de 13.945 karakter 14.146, Şehrazat'ta 4.235 karakter 4.362 kredi tuttu (ikişer çekim). Bu film 6.053 karakter, yani yaklaşık 6.200.
 - **Sanço'nun sesi (aday, kredi onayından sonra):** ElevenLabs listesinden "Orhan - Expressive Istanbul Actor" (duygusu geniş, tiyatro eğitimli). Beş replik, 352 karakter. Emrullah'tan ayrılsın diye; kullanıcı istemezse hepsi Emrullah.
 - **Simge taraması, pilot:** miğferdeki çarpı dikişler iki eğik ilmeğe çevrildi (küçük boyda beyaz haç okunabiliyordu). Pencerede yalnız dikey çıta var. Gölge şövalyenin alt eli görünmüyor.
+- **Işık geçişi (27 Aralık):** zıt yönlü iki ışık arasında güneş artık kısılıp yön değiştirmiyor; sahne iki ışıkla ayrı çiziliyor ve görüntüde karıştırılıyor (`cift(w)`, `isikGec`, `ana.js`). Eski yöntem dört yerde tek karelik sıçrama yapıyordu. Aynı `cift` bir nesne kümesini de yumuşakça değiştirir. Bedeli: geçiş karesi iki kat sürer.
+- **Sıçrama ölçümü:** bitmiş videoda kareler arası fark, çevresinin ortancasından ayrılan kareler (`fark.py`, pilotta bulundu); bütün filmde her parça için çalıştırılır.
