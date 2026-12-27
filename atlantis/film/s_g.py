@@ -97,5 +97,5 @@ SON_ = 1e9
 def ekle(ek):
     global SON_
     import json, film; SON_ = json.load(open(film.SES+'/zaman.json'))['_D'][0]; z, k = Z, kel
-    ek('isikli', isikli, z['G01'][0]-1.2, 'bat', 1.9, par=.06); ek('liman_b', liman_b, z['G02'][0]-.5, 'tarak', 2.2, aci=-90, duzB=True); ek('heykel', heykel, k('G02', 'Tapınağında')-.6, 'damla', 1.8, x=960, y=440, esnek=.3); ek('donanma', donanma, z['G03'][0]-.6, 'tarak', 2., aci=180); ek('ayna_iki', ayna_iki, z['G04'][0]-.9, 'erit', 1.8); ek('ayna', ayna, z['G06'][0]-.9, 'tarak', 2.0, aci=90)
+    ek('isikli', isikli, z['G01'][0]-1.2, 'bat', 1.9, par=.06); ek('liman_b', liman_b, z['G02'][0]-.5, 'tarak', 2.2, aci=-90, duzB=True); ek('heykel', heykel, k('G02', 'Tapınağında')-.6, 'damla', 1.8, x=960, y=440, esnek=.3); ek('donanma', donanma, z['G03'][0]-.6, 'tarak', 2., aci=180); ek('ayna_iki', ayna_iki, z['G04'][0]-.9, 'erit', 1.8, guc=9); ek('ayna', ayna, z['G06'][0]-.9, 'tarak', 2.0, aci=90)
     ek('basa', basa, z['H01'][0]-1.1, 'bat', 2.2, su=('su', 'kum', .35)); ek('parlak_son', parlak_son, z['H02'][0]-.4, 'erit', .8); ek('kart_son', kart, z['H02'][1]+.35, 'kagit', 1.4, par=.05); ek('adsiz', adsiz, z['H03'][0]-.6, 'kalk', 1.9); ek('meclis', meclis, z['H04'][0]-.9, 'bat', 2.0, par=.05); ek('sonsayfa', s_h.sonsayfa, k('H04', 'Kitap')+.3, 'kagit', 2.2, par=.05)
