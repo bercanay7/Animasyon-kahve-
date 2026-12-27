@@ -12,6 +12,8 @@ KURUCU.yol = () => { const KR = '#b98d58', KRK = '#8f6638', K = (ad, y, o) => (Y
   K('mgA', kes(x => x < .012), { kalin: .05, renk: KR, boya(c, S) { on(c, S); kat(c, Y().egri([[-.18, .235], [-.06, .27], [.06, .29], [.06, .24], [-.06, .215], [-.18, .18]]), KRK, { g: .016 }); } }); K('mgO', kes(x => x > -.012), { kalin: .05, renk: KR, boya(c, S) { on(c, S); kat(c, Y().egri([[-.06, .27], [.06, .29], [.17, .305], [.17, .25], [.05, .235], [-.06, .215]]), KRK, { g: .016 }); } });
   K('mgT', Y().egri([[-.13, .42], [-.02, .50], [.12, .44], [.06, .425], [-.01, .448], [-.08, .405]]), { kalin: .07, renk: KRK, boya: on });
   K('demir', Y().kutu(-.012, 0, .024, .20, .008), { kalin: .02, renk: '#8a8f96', yaldiz: .25 });
+  // onarım ilmekleri: yalnız ikinci yapımda (çarpı değil, iki eğik ilmek)
+  { const y = Y(); for (const [x, h] of [[-.12, .24], [.10, .27]]) for (const q of [-1, 1]) { const X = x + q * .0076; y.m(X - .0105, h - .010).l(X + .0005, h + .010).l(X + .0105, h + .010).l(X - .0005, h - .010); } K('ilmek', y, { kalin: .004, renk: '#e9dcc0', px: 420 }); }
   // makas
   K('makasA', Y().m(-.012, -.02).l(.26, .004).l(.27, .012).l(-.01, .03).l(-.16, .07).q(-.27, .12, -.25, .03).q(-.21, -.03, -.14, .02).l(-.02, -.01), { kalin: .012, renk: '#c9ccd0', yaldiz: .3, boya(c) { kat(c, Y().daire(-.20, .062, .056, .046).daire(-.20, .062, .030, .022), '#a4472c', { g: .008 }); raptiye(c, 0, .004, .013); } });
   // kılıç: ince ağız, kavisli siper
@@ -28,8 +30,9 @@ KURUCU.yol = () => { const KR = '#b98d58', KRK = '#8f6638', K = (ad, y, o) => (Y
 };
 function makas(T, ac) { Motor.ciz(YL.makasA, M.zincir(T, M.dz(ac))); Motor.ciz(YL.makasA, M.zincir(T, M.yer(0, 0, .014), M.olcek(1, -1, 1), M.dz(ac))); }
 // miğfer parçaları. da: dağılma 0–1 (balistik), bar: demir çubuk, T: miğferin yeri
-function migerParca(T, { da = 0, bar = 0, sip = 1, dik = 1 } = {}) { const c = Motor.ciz, P = [['mgA', -.40, 1.5, -4.2, -.05], ['mgO', .34, 1.7, 3.4, -.06], ['mgT', -.02, 2.5, 6.5, -.02]]; const uc = (vx, vy, w, vz) => { const y = vy * da - 3.4 * da * da, ye = (vy + Math.sqrt(vy * vy + 4 * 3.4 * .10)) / 6.8, k = Math.min(da, ye) / ye, D = Math.min(da, ye + .12); return M.zincir(M.yer(vx * D, Math.max(-.10, y), vz * D), M.yer(0, .33, 0), M.dx(-1.42 * yum(k)), M.dz(w * Math.min(da, ye) * .8), M.yer(0, -.33, 0)); };
+function migerParca(T, { da = 0, bar = 0, sip = 1, dik = 0 } = {}) { const c = Motor.ciz, P = [['mgA', -.40, 1.5, -4.2, -.05], ['mgO', .34, 1.7, 3.4, -.06], ['mgT', -.02, 2.5, 6.5, -.02]]; const uc = (vx, vy, w, vz) => { const y = vy * da - 3.4 * da * da, ye = (vy + Math.sqrt(vy * vy + 4 * 3.4 * .10)) / 6.8, k = Math.min(da, ye) / ye, D = Math.min(da, ye + .12); return M.zincir(M.yer(vx * D, Math.max(-.10, y), vz * D), M.yer(0, .33, 0), M.dx(-1.42 * yum(k)), M.dz(w * Math.min(da, ye) * .8), M.yer(0, -.33, 0)); };
   for (const [a, vx, vy, w, vz] of P) c(YL[a], M.carp(T, uc(vx, vy, w, vz))); c(KP.siper, M.zincir(T, uc(.54, 1.25, -5, .10), M.yer(-.06, .285, .04), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0)));
+  if (dik) c(YL.ilmek, M.carp(T, M.yer(0, 0, .034)));
   if (bar > 0) for (let i = 0; i < 4; i++) { const u = yay(kis(bar * 4 - i)); if (bar * 4 > i) c(YL.demir, M.zincir(T, M.yer(-.105 + i * .068, .245 + (1 - cik(bar * 4 - i)) * .4, -.036), M.olcek(1, Math.max(.05, u) * (i % 3 ? .92 : .62), 1))); } }
 const kilicCiz = (T) => { Motor.ciz(YL.kilic, T); Motor.ciz(YL.kabza, T); };
 // yol: rulo x'te; önde açılmamış, arkada yazılı

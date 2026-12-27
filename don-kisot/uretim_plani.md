@@ -11,3 +11,5 @@
 - **Bilinen zayıflıklar:** bıyık ve ağız sırıtma gibi okunuyor, hüzünlü sahneler için aşağı bakan bir ağız gerek; koyu yüzeylerde gölge kumlu; uzak tepeler sade.
 - **Süre ölçüsü:** 1080p'de kare yaklaşık 0,3 saniye (dört tarayıcı). Bütün film bir buçuk saat; bu yüzden çekim parça parça yapılır (`cek.js` kaldığı yerden sürer).
 - **Kredi tahmini:** Medici'de 13.945 karakter 14.146, Şehrazat'ta 4.235 karakter 4.362 kredi tuttu (ikişer çekim). Bu film 6.053 karakter, yani yaklaşık 6.200.
+- **Sanço'nun sesi (aday, kredi onayından sonra):** ElevenLabs listesinden "Orhan - Expressive Istanbul Actor" (duygusu geniş, tiyatro eğitimli). Beş replik, 352 karakter. Emrullah'tan ayrılsın diye; kullanıcı istemezse hepsi Emrullah.
+- **Simge taraması, pilot:** miğferdeki çarpı dikişler iki eğik ilmeğe çevrildi (küçük boyda beyaz haç okunabiliyordu). Pencerede yalnız dikey çıta var. Gölge şövalyenin alt eli görünmüyor.

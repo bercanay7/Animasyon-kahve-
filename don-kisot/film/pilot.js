@@ -60,7 +60,7 @@ function atolye(t, Z) { const c = Motor.ciz, MX = .40, MZ = -.42, gel = yay(kis(
     if (!uc && ku > 0) uc = [YL.spK[0], YL.spK[1] + .06, 0]; const g = yumc((t - Z.sac - .2) / .5), bs = [iz[0][0], iz[0][1], 0], P = ku > 0 ? uc || bs : bs; const YA = YL.ya = ku > 0 ? ya : 1.4; makas(M.zincir(ST, M.yer(P[0] + (1 - g) * .8, P[1] + (1 - g) * .5, .045), M.dz(yonYum(iz, m)), M.yer(-.19, 0, 0)), .07 + .16 * Math.abs(Math.sin(t * 9.5))); }
   else { // parçalar kartondan çıkıp miğfer olur
     const da0 = t >= Z.vur ? Math.min(1.15, (t - Z.vur) * 1.5) : 0, tp = yumc(ara(...Z.topla, t)), da = da0 * (1 - tp), bas = ara(Z.bas[0], Z.bas[1], t), Hh = [AYAKX + 0, 1.73, -.45], D = [MX, .775 - .195, MZ + .10], S0 = [MX + .02 + YL.mgK[0], 1.21 + YL.mgK[1], MZ + .06], q = V.kar(S0, D, kop); let P = V.kar(q, Hh, bas); P[1] += 4 * bas * (1 - bas) * .62 + Math.sin(kop * Math.PI) * .10; const sars = t > Z.vur ? 0 : 0;
-    if (t < Z.bas[1]) migerParca(M.zincir(M.yer(...P), M.dy(-.12 * (1 - bas)), M.yer(0, .33, 0), M.dz(6.2832 * yum(bas)), M.yer(0, -.33, 0)), { da, bar: ara(...Z.bar, t), sip: kar(kar(.27, .05, kop), 1.05, bas) }); }
+    if (t < Z.bas[1]) migerParca(M.zincir(M.yer(...P), M.dy(-.12 * (1 - bas)), M.yer(0, .33, 0), M.dz(6.2832 * yum(bas)), M.yer(0, -.33, 0)), { da, dik: t > Z.topla[1] ? 1 : 0, bar: ara(...Z.bar, t), sip: kar(kar(.27, .05, kop), 1.05, bas) }); }
 }
 const yonYum = (iz, m) => { let x = 0, y = 0; for (let k = -3; k <= 3; k++) { const i = Math.max(0, Math.min(iz.length - 2, (m | 0) + k)), p = iz[i], q = iz[i + 1]; if (!p || !q) continue; x += q[0] - p[0]; y += q[1] - p[1]; } return Math.atan2(y, x); };
 // yol: oda bir kök dönüşümüyle taşınır; baş aynı yerde kalır
