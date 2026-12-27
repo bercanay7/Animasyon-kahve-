@@ -102,12 +102,19 @@ def kol(c, kim, omuz, uc, buk=1., L=(120, 116), w=(36, 27, 19), poz='acik', elk=
     k = KIM[kim]; ox, oy = omuz; dx, dy = uc[0]-ox, uc[1]-oy; d = math.hypot(dx, dy); a, b = L; m = (a+b)*.995; f = max(1., d/m); a, b = a*f, b*f; q = math.acos(max(-1, min(1, (a*a+d*d-b*b)/(2*a*max(d, 1e-6))))); t = math.atan2(dy, dx)+q*buk; ex, ey = ox+a*math.cos(t), oy+a*math.sin(t); s = math.atan2(uc[1]-ey, uc[0]-ex); bz = renk or k['bez']; koyu = kar(bz[0], 'toprak', .5)
     elsiz or el(c, uc[0], uc[1], math.degrees(s)+180+ela, k['ten'], poz, elk, elters)
     wx, wy = uc[0]-4*math.cos(s), uc[1]-4*math.sin(s); p = birlestir(serit([(ox, oy), (ex, ey)], (w[0], w[0]*1.02, w[1])), daire(ox, oy, w[0]), daire(ex, ey, w[1]), serit([(ex, ey), (wx, wy)], (w[1], w[1]*.92, w[2])))
-    if er: c.saveLayer(p.getBounds().makeOutset(8, 8))                                                                                # kol omuzda gövdenin kumaşına karışır
-    koy(c, p, boya('kumas', bz, .5, math.degrees(s)+90, 0, 0, goz=0), [(koyu, 4.4), (bz[1], 2.8), (koyu, .8)])
-    c.save(); c.clipPath(p, True); f = lambda u, q, X, Y, a_: (X[0]+(Y[0]-X[0])*u-math.sin(a_)*q, X[1]+(Y[1]-X[1])*u+math.cos(a_)*q); O, E_, W_ = (ox, oy), (ex, ey), (wx, wy)
-    for i in range(4): q = (i-1.5)*.42; ince(c, [f(.1+.1*i, q*w[0], O, E_, t), f(.75, q*w[1]*1.3, O, E_, t), f(.12, q*w[1]*1.5, E_, W_, s), f(.85, q*w[2]*1.2, E_, W_, s)], koyu if i % 2 else bz[1], (.3, 2.4, 2., .3), .8)
+    r_ = max(a*(.46 if er is True else er or .1), w[0]*1.10+.20*a); B_ = p.getBounds().makeOutset(8, 8)
+    def soldur(q0, q1): c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), q1, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, q0/q1, 1]))); c.restore()
+    if er: c.saveLayer(B_)                                                                                # kumaş omuz yuvarlağının içinde gövdeye karışır, kolun geri kalanı örtücü kalır; çizgiler daha geç başlar
+    koy(c, p, boya('kumas', bz, .5, math.degrees(s)+90, 0, 0, goz=0))
+    if er: ux, uy = math.cos(t)*w[0], math.sin(t)*w[0]; c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeLinear([(ox-.05*ux, oy-.05*uy), (ox+1.25*ux, oy+1.25*uy)], [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)]))); c.restore(); c.saveLayer(B_)
+    koy(c, p, duz('krem', 0.), [(koyu, 4.4), (bz[1], 2.8), (koyu, .8)]); c.save(); c.clipPath(p, True); f = lambda u, q, X, Y, a_: (X[0]+(Y[0]-X[0])*u-math.sin(a_)*q, X[1]+(Y[1]-X[1])*u+math.cos(a_)*q); O, E_, W_ = (ox, oy), (ex, ey), (wx, wy)
+    kes = abs((math.degrees(s-t)+180) % 360-180) > 62                                                       # keskin dirsekte kıvrımlar dolanıp düğüm olmasın: iki parça ayrı çizilir
+    for i in range(4):
+        q = (i-1.5)*.42; r3 = koyu if i % 2 else bz[1]; U = [f(.1+.1*i, q*w[0], O, E_, t), f(.75, q*w[1]*1.3, O, E_, t)]; A = [f(.12, q*w[1]*1.5, E_, W_, s), f(.85, q*w[2]*1.2, E_, W_, s)]
+        if kes: ince(c, [U[0], f(.45, q*w[1]*1.35, O, E_, t), U[1]], r3, (.3, 2., .3), .8); ince(c, [f(.16+.07*i, q*w[1]*1.3, E_, W_, s), f(.5, q*w[1]*1.1, E_, W_, s), A[1]], r3, (.3, 2.2, .3), .8)
+        else: ince(c, U+A, r3, (.3, 2.4, 2., .3), .8)
     c.restore()
-    if er: r_ = a*(.46 if er is True else er); c.drawPaint(skia.Paint(BlendMode=skia.BlendMode.kDstIn, Shader=skia.GradientShader.MakeRadial((ox, oy), r_, [skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 0), skia.Color(0, 0, 0, 255)], [0, .42, .92]))); c.restore()
+    if er: soldur(w[0]*1.10, r_)
     n = (-math.sin(s), math.cos(s)); ciz(c, cizgi([(wx+n[0]*w[2], wy+n[1]*w[2]), (wx-n[0]*w[2], wy-n[1]*w[2])]), k['kenar'], 6); return ex, ey
 def yarim(c, kim, x, y, k=1., ters=False, t=0., s=0, kollar=(), arka=(), egik=0., one=0., **y_):
     """bel üstü kişi. kollar: (omuz, uç, bük, {…}) öne; arka: gövdenin arkasına"""
