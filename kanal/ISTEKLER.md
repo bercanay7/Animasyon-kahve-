@@ -9,7 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 27 Ara | "Sıradaki filmin konusunu yine sen seç" … "Yok ya sıfırdan sen araştır" (kullanıcı) | yapılıyor | İsa'nın hayatı ve "Büyük Engizisyoncu" elendi, bir daha açılmaz. Atlantis seçildi: `analiz/2026-12-27-siradaki-film-3.md` (spoiler `atlantis/`). Dal `video/atlantis`. Senaryo kilitli, pilot beğenildi, seslendirme bitti; kaba film taze gözlerden geçti, düzeltiliyor |
+| 27 Ara | "Sıradaki filmin konusunu yine sen seç" … "Yok ya sıfırdan sen araştır" (kullanıcı) | bitti (27 Ara) | İsa'nın hayatı ve "Büyük Engizisyoncu" elendi, bir daha açılmaz. Atlantis seçildi: `analiz/2026-12-27-siradaki-film-3.md` (spoiler `atlantis/`). Film, üç kapak, altyazı ve yayın metni teslim edildi; yayın günü kullanıcıda |
 | 27 Ara | "Onaylıyorum pilotta çok güzel olmuş" (kullanıcı; Atlantis, en çok 6.200 ElevenLabs kredisi) | kalıcı | Harcanan 5.408 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Pilot çok güzel olmuş eline sağlık krediyi onaylıyorum" (kullanıcı; Don Kişot, en çok 7.500 ElevenLabs kredisi) | kalıcı | Harcanan 6.252 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Sıradaki filmin konusunu sen seç, sana bırakıyorum" (kullanıcı) | bitti (27 Ara: film teslim) | Don Kişot seçildi: `analiz/2026-12-27-siradaki-film.md` (spoiler `don-kisot/`). Dal `video/don-kisot` |

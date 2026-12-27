@@ -24,6 +24,9 @@
 - **Geçişler durağan karelerde güzel, ortalarında çirkindi.** Simge gözü 13 nokta buldu, çoğu geçişin yarım saniyesinde bozulan yüzdü. Yeni kural: her geçişin %25, %50 ve %75 anı ayrıca bakılır (`gec.py` şeridi gibi).
 - **Hareket söze göre değil, ele göre inandırıcı oluyor.** Taç kendiliğinden kalkıyordu; el ön kenarını tutup birlikte kalkınca sahne ağırlık kazandı. Nesne kalkıyorsa önce onu tutan el görünür.
 - **Dipteki eşyalar baştan yerindeyken sahne resim gibi duruyordu.** Sallanarak inip çamur kaldırınca "yok oldular" sözü görüldü.
+- **Kolun eriyen omuz ucu gövdenin dışına taşınca kol saydam görünüyor.** Omuz noktası su kabının üstüne denk geldiğinde kabın kenarı kolun içinden geçiyordu. Omuz her zaman elbisenin üstünde seçilir; bu ancak tam boy karede fark edildi.
+- **Çizilirken yarım kalan şekil de taranır.** Kâğıttaki gemiler bitince gemiydi, çizilirken bir an haça benziyordu. Sıra değişti: gövde, yelken, en son direk.
+- **Gürültü sözün üstüne değil arkasına konur.** Çatırtı ve dalga cümlenin son kelimesine denk gelince konuşma tanıyıcı "battı"yı "baktı" duydu. Vuruş cümle bitince gelir; karışımın kendisi bölüm bölüm tanıyıcıya okutulur, yalnız ham ses yetmez.
 
 ## Motor yeniden kullanılacaksa
 - `su.py` desenleri ve suyu, `gecis.py` sahneler arası dönüşümü, `kisi.py` yüzleri, `sehir.py` şehirleri çizer. Desenler ilk seferde hesaplanıp geçici klasöre yazılır.
