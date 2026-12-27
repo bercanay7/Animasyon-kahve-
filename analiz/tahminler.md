@@ -319,3 +319,11 @@ Başlık "Truva Atı'ndan Ses Geldi. Neden Durmadılar?", kapak "DÖRT KEZ DUYDU
 | TH2 | TO **%2,8** (1,6-4,2), son beşin ortancasının üstünde: tanıdık ad + beklenmedik eylem | arşiv, 7. gün | %1,9'un altı: Thor adı tek başına tıklatmıyor, Loki yapılmaz |
 | TH3 | 7 günde 270 görüntüleme (150-600), 1.000'i geçme ~%7 | arşiv, 7. gün | düzeni konu değil dağıtım belirliyor |
 
+## 27 Aralık 2026: ilk pazar okuması (`analiz/2026-12-27-pazar.md`)
+- **SE1 tutmadı:** Neron/Seneca 0:30 %54,4 (7. gün civarı anlık; beklenen ≥ %62). **SE4 tutmadı:** 7. gün TO %0,8 (beklenen ≥ %2,9), 16.980 gösterim.
+- **KB4 tutmadı:** "Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı?" izlemeye devam eden %47,1 (beklenen %58), 48. saatte 1.647 görüntüleme.
+- **Okunamadı (arşivde alan yok):** SK2, SK3, EP1–EP3, SE2, SE3, ÖL1–ÖL3, İV1, İV2.
+
+| # | Tahmin (27 Aralık, yazıldığında önerinin uygulanıp uygulanmayacağı belli değil) | Nasıl sınanır | Tutmazsa |
+|---|---|---|---|
+| PZ1 | Bir önceki uzun videodan en az üç gün sonra çıkan ilk uzun video 48. saatte **≥ 2.000** gösterim alır (19–24 Aralık'taki üç video 646–1.100) | arşivin 48. saat satırı | Sıkışma açıklaması zayıflar; aday 2 (önceki videoların düşük tıklanması) ve konu öne geçer |
