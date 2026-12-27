@@ -8,7 +8,7 @@ window.HAZIR = false;
   for (const f of SONRA) f(t); // ön çizimler (aynadaki görüntüler)
   // karışım: sahne cift(w) derse iki hâl ayrı çizilip w oranında karıştırılır; sonuç her zaman window.CIKTI
   const C2 = document.createElement('canvas'); C2.width = t.width; C2.height = t.height; const g2 = C2.getContext('2d', { alpha: false });
-  window.kare = (ad, sn, bek = false) => { KARIS.w = 0; KARIS.yan = 0; let r = SAHNE[ad](sn); window.CIKTI = t; if (KARIS.w > 0) { const w = KARIS.w; g2.globalAlpha = 1; g2.drawImage(t, 0, 0); KARIS.yan = 1; r = SAHNE[ad](sn); g2.globalAlpha = w; g2.drawImage(t, 0, 0); window.CIKTI = C2; } if (bek) { const p = new Uint8Array(4); Motor.gl.readPixels(0, 0, 1, 1, Motor.gl.RGBA, Motor.gl.UNSIGNED_BYTE, p); } return r && r.n; };
+  window.kare = (ad, sn, bek = false) => { KARIS.w = 0; KARIS.yan = 0; YUZG.v = .30; let r = SAHNE[ad](sn); window.CIKTI = t; if (KARIS.w > 0) { const w = KARIS.w; g2.globalAlpha = 1; g2.drawImage(t, 0, 0); KARIS.yan = 1; r = SAHNE[ad](sn); g2.globalAlpha = w; g2.drawImage(t, 0, 0); window.CIKTI = C2; } if (bek) { const p = new Uint8Array(4); Motor.gl.readPixels(0, 0, 1, 1, Motor.gl.RGBA, Motor.gl.UNSIGNED_BYTE, p); } return r && r.n; };
   window.HAZIR = true;
 })().catch(e => { console.error(e.stack || e); window.HATA = String(e.stack || e); });
 
