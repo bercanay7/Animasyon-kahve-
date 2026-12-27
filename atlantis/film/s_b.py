@@ -98,7 +98,7 @@ def sais(k, t, solon='solon'):
     yarim(c, 'rahip', 1440, 322, 2.35, False, t, 0, egik=-3+2*math.sin(t*.5)-3*q, kas=.15+.4*q, agiz=_konus(t, 'B05'), bak=-.6*(1-ara(t, a4[0], a4[0]+.8)))
     yarim(c, solon, 480, 330, 2.35, True, t, 1, egik=2-4*b, kas=.2+.6*b, bak=-.7*(1-ara(t, an+2.4, an+3.2)))
     h = 1-ara(t, an+2.2, an+3.2)
-    def solon_kol(): c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, solon, (-46, 200), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=10-30*h, elters=True); c.restore()
+    def solon_kol(): c.save(); c.translate(480, 330); c.scale(-2.35, 2.35); kol(c, solon, (-46, 200-42*h), (-138-14*h+12*math.sin(t*1.7)*el_+66*(1-h), 226-24*h*el_-62*(1-h)), -1, L=(104, 104), w=(36, 26, 18), poz='acik', ela=10-30*h, elters=True); c.restore()
     solon_kol(); tekne(c, 960, 950, 1.95, t, max(0, tf)); on_ = ara(h, .25, .75)                                                         # eli sakalına gidince dirseği havuzun arkasında kalır, suya girmez
     if on_ > .01: c.saveLayerAlpha(None, int(255*on_)); solon_kol(); c.restore()
     q *= 1-ara(t, a5[0]+1.2, a5[0]+2.1);                                                                                            # kamera Solon'a girerken rahibin eli iner, sahipsiz el kalmaz
