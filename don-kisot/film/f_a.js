@@ -1,11 +1,13 @@
 // A: devler. Açılış çekimi I bölümünde aynen döner: ikisi de acilisF kullanır.
 const KAP = 14, KAPZ = -19.8, KITA = M.zincir(M.yer(0, -.45, KAPZ), M.olcek(KAP)); // filmin kitabı, dünyanın altında
-const acKam = s => ({ goz: [1.5 - .012 * s, 1.0 + .004 * s, 15.6 - .055 * s], hedef: [-1.0, 4.9 + .006 * s, 0], fov: 46, odak: 17, odakGuc: .5 });
+const acDuz = s => ({ goz: [1.5 - .012 * s, 1.0 + .004 * s, 15.6 - .055 * s], hedef: [-1.0, 4.9 + .006 * s, 0], fov: 46, odak: 17, odakGuc: .5 });
+// ilk cümlede tek bir gövde, alttan ve yakından: yalnız baş, iki göz, kalkan iki kol. Sonra ötekiler.
+const acKam = s => s > 14 ? acDuz(s) : kamF([kam(-1, [-2.9, .55, 8.6], [-4.75, 5.35, -2], 50, 14, 2.6), kam(3.3, [-2.3, .65, 9.4], [-4.6, 5.45, -2], 49, 12.5, 1.1), { t: 6.7, ...acDuz(6.7) }, { t: 9, ...acDuz(9) }, { t: 14, ...acDuz(14) }], s);
 // tozun önündeki katlar alt kolları ve gövdeyi örter: geriye baş, gözler ve kalkan iki kol kalır
-const TOZF = [[-4, 5.6, 22, 6.0, .84], [-7, 3.0, 26, 7.4, .80], [4, -3.5, 40, 7.6, .78], [-10, -10, 50, 7.0, .70], [8, -20, 80, 7.2, .66], [-6, -36, 110, 9, .60], [0, -56, 150, 12, .55]];
-const tozlar = (s, a) => { if (a > .01) for (const [x, z, w, h, q] of TOZF) for (const k of [0, 1]) toz(x + (k ? -3.2 : 0) + s * (.14 + k * .10), ovaY(x, z) - 1.0 - k * .4 - (1 - a) * 1.6, z - k * .4, w, h * (k ? .82 : 1), q * a, { rk: [.62, .40, .22] }); };
+const TOZF = [[-4, 5.6, 22, 5.0, .84], [-7, 3.0, 26, 8.6, .92], [4, -3.5, 40, 8.8, .84], [-10, -10, 50, 7.0, .70], [8, -20, 80, 7.2, .66], [-6, -36, 110, 9, .60], [0, -56, 150, 12, .55]];
+const tozlar = (s, a) => { if (a > .01) for (const [x, z, w, h, q] of TOZF) for (const k of [0, 1]) toz(x + (k ? -3.2 : 0) + s * (.14 + k * .10), ovaY(x, z) - 1.0 - k * .4 - (1 - a) * 1.6, z - k * .4, z > 0 ? w * 1.7 : w, h * (k ? .82 : 1) * (z > 0 ? kar(.56, 1, yum(ara(2.6, 7, s))) : 1), q * a, { rk: [.62, .40, .22] }); };
 // s: çekimin kendi saati, u: ışığın açılması, ruz: rüzgâr
-function acilisF(s, u, { ruz = 1, ek = null, kam = acKam(s), L = isikKar(yumc(u)), gy = 26 } = {}) { ova(); otlar(120, [-9, 9], [5.5, 13.2], { ruz, t: s, tohumN: 8, olc: .8 }); dizi(s, { ruz, isik: kar(4.2, 0, yum(u * 1.6)), bez: .13 * yum(u * 1.3) }); tozlar(s, 1 - yum(u * 1.2)); if (ek) ek(); return Motor.bitir({ golgeMerkez: [0, 2, -2], golgeYari: gy, poz: .86, kose: kar(.5, .22, u), odakYakin: .38, odakPx: 9, ...L, ...kam }); }
+function acilisF(s, u, { ruz = 1, ek = null, kam = acKam(s), L = isikKar(yumc(u)), gy = 26 } = {}) { ova(); otlar(120, [-9, 9], [5.5, 13.2], { ruz, t: s, tohumN: 8, olc: .8 }); dizi(s, { ruz, isik: kar(4.2, 0, yum(u * 1.6)), bez: .13 * yum(u * 1.3), dolu: 1 }); tozlar(s, 1 - yum(u * 1.2)); if (ek) ek(); return Motor.bitir({ golgeMerkez: [0, 2, -2], golgeYari: gy, poz: .86, kose: kar(.5, .22, u), odakYakin: .38, odakPx: 9, ...L, ...kam }); }
 SAHNE.fA = t => { const Z = bir('A', () => ({ miz: ZK('A02', 'Mızrağını'), at: ZK('A02', 'atını'), ef: ZB('A03'), isik: [ZK('A03', 'Onlar') - .15, ZK('A03', 'değirmeni') + .25], yakin: ZB('A04'), ad: ZK('A04', 'Don'), dur: [ZK('A05', 'sonunu'), ZK('A05', 'bilmez') + .6], kat: [ZK('A05', 'sonunda') + .2, ZK('A05', 'yalvarıyor')], kapan: [ZK('A05', 'Ne') + .1, ZS('A05') + 1.0], son: ZM.B.B }));
   const u = ara(...Z.isik, t), yr = yumc(ara(Z.at - .9, Z.ef + .9, t)), yk = yumc(ara(Z.kat[0], Z.kat[1], t)), ruz = 1 - yum(ara(...Z.dur, t));
   // atlı: önden dalar, durur

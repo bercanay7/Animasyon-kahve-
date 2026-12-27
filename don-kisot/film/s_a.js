@@ -1,6 +1,6 @@
 // A: değirmenler. Dizilim filmin başında ve sonunda aynıdır.
 const DIZI = (() => { const r = tohum(21), v = [[-4.6, -2, 1.0, .10], [5.2, -9, 1.0, -.12], [-13.5, -13, 1.0, .22], [15, -18, 1.05, -.25], [-.6, -25, 1.0, .02], [-24, -27, 1.0, .3], [9.5, -34, 1.0, -.1], [26, -33, 1.0, -.3], [-10, -42, 1, .1], [-34, -48, 1, .3], [20, -52, 1, -.2], [2.5, -56, 1, 0], [-20, -62, 1, .2], [37, -60, 1, -.3], [-4, -74, 1, 0], [13, -78, 1, -.1], [-30, -80, 1, .2], [29, -84, 1, -.2], [-14, -92, 1, 0], [5, -98, 1, 0]]; return v.map(([x, z, o, y], i) => ({ x, z, o, y: ovaY(x, z) - .25, yon: y, f: r() * 6.28, h: .6 + r() * .5 })); })();
-function dizi(t, { ruz = 1, isik = 0, harf = 0, bez = null } = {}) { DIZI.forEach((d, i) => degirmen(d.x, d.y, d.z, { olc: d.o, yon: d.yon, a: ruz * (i ? .34 : .30) * Math.sin(t * (i ? .62 * d.h : .62) + (i ? d.f : 0)), isik, harf, bez })); }
+function dizi(t, { ruz = 1, isik = 0, harf = 0, bez = null, dolu = 0 } = {}) { DIZI.forEach((d, i) => degirmen(d.x, d.y, d.z, { olc: d.o, yon: d.yon, a: ruz * (i ? .34 : .30) * Math.sin(t * (i ? .62 * d.h : .62) + (i ? d.f : 0)), isik, harf, bez, dolu })); }
 SAHNE.a_isik = (t, u = kis(t / 10)) => { // sınama: aynı kare, ışık akşamdan öğleye
   ova(); otlar(150, [-11, 11], [4, 20.5], { ruz: 1, t }); dizi(2.2, { isik: .0 });
   for (const [x, z, w, a] of [[0, 1, 34, .30], [6, -14, 60, .34], [-8, -30, 90, .36], [0, -50, 120, .4]]) toz(x, ovaY(x, z) - .6, z, w, 3.6 + w * .03, a * (1 - u), {});
