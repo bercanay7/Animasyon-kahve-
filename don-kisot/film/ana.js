@@ -11,3 +11,5 @@ window.HAZIR = false;
   window.kare = (ad, sn, bek = false) => { KARIS.w = 0; KARIS.yan = 0; let r = SAHNE[ad](sn); window.CIKTI = t; if (KARIS.w > 0) { const w = KARIS.w; g2.globalAlpha = 1; g2.drawImage(t, 0, 0); KARIS.yan = 1; r = SAHNE[ad](sn); g2.globalAlpha = w; g2.drawImage(t, 0, 0); window.CIKTI = C2; } if (bek) { const p = new Uint8Array(4); Motor.gl.readPixels(0, 0, 1, 1, Motor.gl.RGBA, Motor.gl.UNSIGNED_BYTE, p); } return r && r.n; };
   window.HAZIR = true;
 })().catch(e => { console.error(e.stack || e); window.HATA = String(e.stack || e); });
+
+SAHNE.film = t => { const k = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']; let i = 0; while (i < 8 && t >= ZM.B[k[i + 1]]) i++; return SAHNE['f' + k[i]](t); };
