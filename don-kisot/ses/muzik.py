@@ -240,6 +240,7 @@ guc=lambda x: np.sqrt((x**2).mean()); print('ham rms',guc(M_),guc(E_))
 GM,GE,DM,DE=[float(x) for x in os.environ.get('MIKS','6,3,-6.5,-6').split(',')]
 m,e=M_*db(GM)*db(DM*so)[:,None],E_*db(GE)*db(DE*so)[:,None]; kv=np.stack([yan(v,7),yan(v,8)],1)*db(-21); alt=m+e
 ze=lambda x,p: np.sqrt(np.convolve((x[:N//48*48].reshape(-1,48)**2).mean(1),np.ones(p)/p,'same')+1e-12); sv=maximum_filter1d(ze(v,60),280); sa=maximum_filter1d(ze(alt.mean(1),24),30); gk=np.where(sv>.02,np.minimum(1.,db(-9.)*sv/sa),1.); gk=np.minimum(gk,np.convolve(gk,np.ones(40)/40,'same')); gk=np.convolve(np.pad(gk,40,'edge'),np.hanning(81)/np.hanning(81).sum(),'valid'); print('en çok kısılan',round(20*np.log10(gk.min()),1),'dB; 3 dB üstü',round(float((gk<.708).sum())/1000,1),'sn'); alt=alt*np.interp(np.arange(N)/48.,np.arange(len(gk))+.5,gk)[:,None]
+i=int((z('I08',son=1)+.5)*SR); alt[i:]*=db(-4.3*np.clip(np.arange(N-i)/(1.2*SR),0,1))[:,None] # kapanış: son soru söylendikten sonra müzik sözün üstüne çıkmaz
 vs=v[:,None]+kv
 for ad,x in (('ana',vs+alt),('ana_sozsuz',alt)):
     x=np.tanh(x*.9)/.9; yaz(VERI+f'/_{ad}.wav',x); r=subprocess.run(['ffmpeg','-hide_banner','-i',VERI+f'/_{ad}.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(r[r.rindex('{'):]); g=-14-float(j['input_i']) if ad=='ana' else g

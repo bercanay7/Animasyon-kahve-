@@ -8,6 +8,8 @@ const GURUP = { gunes: [.42, .16, -1], gunR: [3.6, 1.75, .60], ortamUst: [.085, 
 // iki ışık arasında yön değişecekse ortada söner
 // iki hâlin yumuşak karışımı: cift(w) B tarafı çizilirken true döner (karıştırmayı ana.js yapar)
 const KARIS = window.KARIS = { w: 0, yan: 0 }, cift = w => w >= .997 ? true : w <= .003 ? false : (KARIS.w = w, KARIS.yan === 1);
+// iki sahne işlevi arasında kısa kaynaşma: ikisi de aynı anda çizilebiliyorsa sert geçiş kalmaz
+const kaynas = (t, T, sure, a, b) => t < T ? a() : t >= T + sure ? b() : cift(yum(ara(T, T + sure, t))) ? b() : a();
 const isikGec = (A, B, u) => { const o = isikK2(A, B, yum(u)); if (V.nokta(V.birim(A.gunes), V.birim(B.gunes)) < .2) { const b = cift(yum(u)), S = b ? B : A; o.yan = b; for (const k of ['gunes', 'gunR', 'gunHale', 'sisGun']) if (S[k]) o[k] = S[k]; } return o; };
 const ZP = { ac: [2.5, 4.9], kur: [4.5, 7.3], uc: [7.9, 9.7, 10.5, 11.2, 11.8, 12.3], ucS: [3.5, 2.7, 2.6, 2.5, 2.4, 2.4], gun: [14.0, 21.0], harf: [14.6, 21.0], kalk: [22.2, 23.4], lamba: [21.8, 23.0], golge: 23.6, sabah: [27.0, 28.0], sac: 27.6, kes: [28.2, 30.0], cat: [30.0, 31.0], vur: 32.0, topla: [33.4, 34.4], bar: [34.2, 35.0], vur2: 35.6, indir: [36.45, 37.25], bas: [37.45, 38.35], at: 39.0, duvar: [39.5, 40.7], yolBas: 40.4, kunye: [42.9, 45.3], sanco: 49.0, gurup: [48.4, 53.0], son: 56.0 };
 const HEDEFLER_I = [13, 14, 4, 22, 5, 23];

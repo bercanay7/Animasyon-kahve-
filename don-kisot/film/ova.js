@@ -14,7 +14,7 @@ function ovaKur() {
 }
 function ova({ harf = 0, tint = null } = {}) { Motor.ciz(OV.yer, M.bir(), { harf, golgesiz: false, merkez: [0, 0, -300], ...(tint ? { tint } : {}) }); }
 // otlar: kameranın önündeki şeritte sabit tohumla
-function otlar(n, [x0, x1], [z0, z1], { ruz = 0, t = 0, tohumN = 4, olc = 1, bos = null } = {}) { const r = tohum(tohumN); for (let i = 0; i < n; i++) { const x = kar(x0, x1, r()), z = kar(z0, z1, Math.pow(r(), .8)), k = (r() * 5) | 0, o = (.7 + r() * .8) * olc, d = (r() - .5) * 1.1; if (bos && bos(x, z)) continue; const s = ruz * (.10 * Math.sin(t * 2.1 + x * .8 + z * .3) + .10); Motor.ciz(OV.ot[k], M.zincir(M.yer(x, ovaY(x, z) - .04, z), M.dy(d), M.dz(-s), M.olcek(o)), { buk: [0, s * .5, 0, 0] }); } }
+function otlar(n, [x0, x1], [z0, z1], { ruz = 0, t = 0, tohumN = 4, olc = 1, bos = null, goz = null } = {}) { const r = tohum(tohumN); for (let i = 0; i < n; i++) { const x = kar(x0, x1, r()), z = kar(z0, z1, Math.pow(r(), .8)), k = (r() * 5) | 0, o = (.7 + r() * .8) * olc, d = (r() - .5) * 1.1; if (bos && bos(x, z)) continue; const yk = goz ? yum(kis((Math.hypot(x - goz[0], z - goz[2]) - .55) / .95)) : 1; /* kameraya değen ot ekranı kapatmasın */ if (yk <= .01) continue; const s = ruz * (.10 * Math.sin(t * 2.1 + x * .8 + z * .3) + .10); Motor.ciz(OV.ot[k], M.zincir(M.yer(x, ovaY(x, z) - .04, z), M.dy(d), M.dz(-s), M.olcek(o * yk)), { buk: [0, s * .5, 0, 0] }); } }
 function toz(x, y, z, w, h, a, { rk = [1, .78, .5], yon = 0 } = {}) { Motor.ciz(OV.toz, M.zincir(M.yer(x, y, z), M.dy(yon), M.olcek(w / 2, h, 1)), { saydam: a, tint: rk, sizma: 1.2, golgeAl: 0, doku: 0, isir: .15 }); }
 // ışık durumları: 0 = akşam (karşıdan, alçak), 1 = öğle
 const ISIK = {

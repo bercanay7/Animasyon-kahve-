@@ -12,4 +12,4 @@ window.HAZIR = false;
   window.HAZIR = true;
 })().catch(e => { console.error(e.stack || e); window.HATA = String(e.stack || e); });
 
-SAHNE.film = t => { const k = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'], bas = q => q === 'C' ? ZBF().sarma[1] : ZM.B[q] + ({ D: .95, H: .5 }[q] || 0); let i = 0; while (i < 8 && t >= bas(k[i + 1])) i++; if (i === 2 && t > ZM.B.D + .75) i = cift(ara(ZM.B.D + .75, ZM.B.D + .95, t)) ? 3 : 2; return SAHNE['f' + k[i]](t); };
+SAHNE.film = t => { const k = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I'], bas = q => q === 'C' ? ZBF().sarma[1] : ZM.B[q] + ({ D: .95, H: .5 }[q] || 0); let i = 0; while (i < 8 && t >= bas(k[i + 1])) i++; if (i === 2 && t > ZM.B.D + .75) i = cift(ara(ZM.B.D + .75, ZM.B.D + .95, t)) ? 3 : 2; return i === 1 ? kaynas(t, ZM.B.B, .3, () => SAHNE.fA(t), () => SAHNE.fB(t)) : SAHNE['f' + k[i]](t); };

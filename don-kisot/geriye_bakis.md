@@ -18,6 +18,9 @@
 
 - **Simge gözü son çizimden önce gelmeli.** Bağımsız tarama tam boy çizim başladıktan sonra bitti; ayna kırığındaki yüz kesik baş gibi okunuyordu ve çizim baştan başladı. Bulgular `kanal/HASSASIYET.md`'de. Sıra: kaba film, taze göz, simge gözü, sonra tam boy.
 - **`cek.js` var olan kareyi atlar.** Klasörde eski denemenin kareleri kalmıştı. Son çizimde `yaz` seçeneği verilir ya da boş klasör açılır.
+- **Sıçrama listesine bakmak yetmez, karelere bakılır.** Kaba filmde listeyi "hızlı hareket" diye geçtim; tam boyda dört yerde sahne tek karede değişiyordu (avluya geçiş, gece yola çıkış, miğferden ata geçiş, kitabın ilk karesi) ve açılışta bir ot ekranın önünden fırlıyordu. `fark.py` artık her olayın çevresini sayfa olarak diziyor.
+- **İki sahne işlevi arasında `kaynas` kullanılır.** Eski ve yeni sahne çeyrek saniye birlikte çizilip karışır; ikisinin kamerası ve kuklanın yeri aynı değilse çift görüntü çıkar, önce onlar eşitlenir. `cift` tam 1 olunca ağırlık bildirmez: dönüş değeri kullanılmazsa tek karelik boşluk kalır.
+- **Kameraya bağlı gölge haritası eşikten geçince oda birden aydınlanır.** Tavan kirişi tepe haritasına girip çıkıyordu; `tepeY` ile iki hâl karıştırıldı.
 
 ## Motor yeniden kullanılacaksa
 - `film/motor.js` ışık ve gölgeyi gerçekten hesaplar; yarım boyda kare 0,12, tam boyda 0,33 saniye (dört tarayıcı).

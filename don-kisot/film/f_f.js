@@ -43,9 +43,9 @@ function masaF(t, Z) { const c = Motor.ciz; c(DK.wDuvar, M.yer(0, 0, -1.35)); c(
   const N = ['kaBut', 'kaBaldir', 'kaGovde', 'kaKol', 'kaOnkol', 'kaMiger', 'kaSiper', 'kaTuy'], TX = [-.30, -.10, .10, .32, .52, .74, .95, 1.12], giy = (A2) => yumc(ara(Z.giy[0] + N.indexOf(A2) * .17, Z.giy[0] + N.indexOf(A2) * .17 + .8, t)), hep = ara(Z.giy[0], Z.giy[0] + 2.4, t);
   const PX = -1.35, on = agizK(t, 'F01') * 0, el = tepe(t, Z.kar, Z.kar + .4, Z.giy[0] + .2, Z.giy[0] + .8), mk = yum(ara(Z.mak - .2, Z.mak + .4, t)) * (1 - yum(ara(Z.ev + .8, Z.ev + 1.4, t))), T = M.zincir(M.yer(PX, 0, .25), M.olcek(.90));
   const poz = { gov: .02 * Math.sin(t * 1.2) + .04 * mk, kaf: kar(.02, -.14, Math.max(mk, tepe(t, Z.ad + 1, Z.ad + 1.6, Z.kar + .3, Z.kar + .8))), kolA: kar(kar(.35, .95, el), 1.10 + .12 * Math.sin(t * 5), mk), onA: kar(.7, .35, Math.max(el, mk)), kolB: .3, onB: .8 };
-  if (hep < 1) kisi(M.yer(PX, 0, .25), 'karrasko', { ...poz, harf: .55 * hep, k: { bak: [.7, -.2], g: .8 * (1 - kirpi(t, .2)), kas: -.15 * el, agiz: .12 } });
+  const giyS = cift(yum(ara(Z.giy[0] + 2.2, Z.giy[0] + 2.55, t))); if (!giyS) kisi(M.yer(PX, 0, .25), 'karrasko', { ...poz, harf: .55 * hep, k: { bak: [.7, -.2], g: .8 * (1 - kirpi(t, .2)), kas: -.15 * el, agiz: .12 } });
   let say = {}; const uc = (A2, m) => { const u = giy(A2), i = N.indexOf(A2); say[A2] = (say[A2] || 0) + 1; if (u >= 1) return m; const j = say[A2] - 1, m0 = M.zincir(M.yer(TX[i] - .30 + j * .07, .935 + j * .012, .22 + (i % 2) * .22 - j * .06), M.dx(-Math.PI / 2), M.dz((i * 1.3) % 1.2 - .6 + j * .3), M.olcek(.55)); if (u <= 0) return m0; const o = m.map((v, k) => kar(m0[k], v, u)); o[13] += .55 * Math.sin(u * Math.PI); return o; };
-  kaAyakta(T, { ...poz, ay: -1, uc, sip: kar(1, .72, hep), yuz: hep >= 1 ? 'karrasko' : null, k: { bak: [.7, -.4], g: .8 * (1 - kirpi(t, .2)) } });
+  kaAyakta(T, { ...poz, ay: -1, uc, sip: kar(1, .72, hep), yuz: giyS ? 'karrasko' : null, k: { bak: [.7, -.4], g: .8 * (1 - kirpi(t, .2)) } });
   makas(M.zincir(M.yer(1.65, .93, .42), M.dx(-Math.PI / 2), M.dz(.6)), .25); for (let i = 0; i < 4; i++) c(DK.sayfa, M.zincir(M.yer(-.52 + i * .10, .925 + i * .004, -.12 - i * .05), M.dx(-Math.PI / 2), M.dz(.2 + i * .35)), { harf: 1, harfYer: [i * .3, .1, .9, 0] });
   kunye('ka', PX + .15, 1.25, (t - Z.ad) / .5 * (t < Z.mak ? 1 : 0) + 0);
   // maket

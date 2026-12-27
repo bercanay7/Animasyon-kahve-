@@ -127,7 +127,7 @@ const Motor = (() => {
     const en = W / H, goz = k.goz, VPk = M.carp(M.mercek(k.fov * DER, en, k.yakin || .08, k.uzak || 400), M.carp(M.dz((k.egim || 0) * DER), M.bak(goz, k.hedef)));
     const L = V.birim(k.gunes), gm = k.golgeMerkez || k.hedef, gr = k.golgeYari || 12;
     const SV = M.carp(M.dik(-gr, gr, -gr, gr, 0, gr * 6), M.bak(V.top(gm, V.kat(L, gr * 3)), gm, Math.abs(L[1]) > .98 ? [0, 0, 1] : [0, 1, 0]));
-    const TV = M.carp(M.dik(-gr, gr, -gr, gr, 0, gr * 2), M.bak([gm[0], gr * 1.2, gm[2]], [gm[0], 0, gm[2]], [0, 0, 1]));
+    const TV = M.carp(M.dik(-gr, gr, -gr, gr, 0, gr * 2), M.bak([gm[0], k.tepeY || gr * 1.2, gm[2]], [gm[0], 0, gm[2]], [0, 0, 1]));
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
     // gölge ve tepe geçişi
     gl.useProgram(P.g.p); for (const [f, vp] of [[FB.sm, SV], [FB.tm, TV]]) { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.n, f.n); gl.clear(gl.DEPTH_BUFFER_BIT); koy(P.g, 'uVP', vp); gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.2, 2); for (const { o, m, s } of liste) { if (s.golgesiz || (s.saydam ?? 1) < 1) continue; const ke = o.kesik ? 1 : 0; koy(P.g, 'uKesik', ke); if (ke) { bag(0, o.tex); koy(P.g, 'uTex', 0); } koy(P.g, 'uM', m); koy(P.g, 'uBuk', s.buk || VARS.buk); koy(P.g, 'uKirp', s.kirp || VARS.kirp); koy(P.g, 'uKirpY', s.kirpY || VARS.kirpY); gl.bindVertexArray(o.a); gl.drawElements(gl.TRIANGLES, o.n, gl.UNSIGNED_INT, 0); } gl.disable(gl.POLYGON_OFFSET_FILL); }
