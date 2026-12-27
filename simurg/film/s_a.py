@@ -21,6 +21,14 @@ def zemin(c, t, g):
 KOPYA = [(AK, TUR, KOB, MER), (KOB, AK, SOL, MER), (AK, KOB, SOL, MER), (TUR, AK, KOB, MER), (AK, MER, KOB, TUR), (GEC, TUR, AK, MER), (AK, ZUM, KOB, MER), (MER, AK, KOB, TUR)]
 def kop_im(v, ev):                                                                       # ev: 0 toz, 1 çizgi, 2 boya
     zm, an, ic, gz = KOPYA[v]; a = -1.05+.28*((v*5) % 4-1.5); return sprite(('kop', v, ev), 260, 260, lambda c: tuy(c, -86*math.cos(a)*1.02, -86*math.sin(a)*1.02, a, .43, 1. if ev == 2 else 0., 1. if ev else 0., 1. if ev == 0 else 0., an, ic, gz))
+TURL = [k for k in TUR_ if k not in ('kuyruksallayan',)]
+def kus_uc(c, t, X, Y, kn, tr, h, t0):                                                    # tüy → kanat → kuş; sonra karosundan çıkar, karo beyaz kalır
+    q = max(0., t-t0); X2 = X+q*q*520*(1+.2*h[0])+q*60; Y2 = Y-q*q*190*(1+.3*h[1])+26*math.sin(q*3+h[3])*min(1, q); X2 < 3600 and bas(c, ucan(tr, t*2.6+h[4]), X2, Y2, .62*sm(kn, .3, .85), 1, sm(kn, .3, .7), -.18*min(1, q))
+def tur_sec(h, i, j): return TURL[int(abs(h[3])*977+i*7+j*11) % len(TURL)]
+def son_ucanlar(c, t):                                                                   # C başlarken gökte kalanlar
+    d = Duvar(960+20*math.sin(t*.4), 1490, .435, 240)
+    for j in range(d.n[0]):
+        for i in range(d.n[1]): X, Y = float(d.X[j, i]), float(d.Y[j, i]); h = d.R[j, i]; kus_uc(c, t, X, Y, 1.6, tur_sec(h, i, j), h, Z['A04'][0]+1.7+.55*abs(float(h[2])))
 def kare_a(t):
     A3 = Z['A03'][0]; A4 = Z['A04'][0]; x, y, a, u = tuy_yeri(t); cy = 540+max(0, min(1, 1))*0; w = sm(t, Z['A01'][0]-.2, kel('A02', 'ortasına')+.3); cy = 330+(1240-330)*w; uz = sm(t, A3-.1, kel('A03', 'Bütün')+.6); z = 1-.565*uz; cy += 250*uz
     k = Kare(t, 960+20*math.sin(t*.4), cy, z); c, d = k.c, k.d; T0 = .5; nj, ni = d.n; d.isx = .02*t; d.sir[:] = .35+.65*sm(t, .4, 2.2)
@@ -39,12 +47,10 @@ def kare_a(t):
                 if q <= 0: continue
                 v = (((i+d.i0+99)*73856093 ^ (j+d.j0+99)*19349663 ^ 0x5bd1) // 7) % 8; v = 0 if v == 7 and (i+j) % 3 else v; e = sm(q, 0, .22); kn = kanatla(t, r, d.R[j, i, 5]); t0 = Z['A04'][0]+1.7+.55*abs(float(d.R[j, i, 2])); gi = sm(t, t0+.10, t0+.55); karo(c, d, j, i, AK, e); gi < 1 and karo(c, d, j, i, KOPYA[v][0], e*(1-gi))
                 for ev, (p0, p1) in enumerate(((.05, .3), (.32, .62), (.66, 1.0))): al = sm(q, p0, p1)*(1-sm(q, .7, 1.0) if ev == 0 else 1); al > 0 and kn < 1 and bas(c, kop_im(v, ev), X, Y, 1+.05*math.sin(q*3)*(1-min(1, q)), 1, al*(1-sm(kn, .45, .8)), kn*1.2)
-                d.egx[j, i] += .10*math.exp(-q*3.2)*math.sin(q*9); d.sir[j, i] = min(d.sir[j, i], .25+.75*sm(q, .7, 1.3)); kn > .3 and ku.append((X, Y, kn, TURL[int(abs(d.R[j, i, 3])*977+i*7+j*11) % len(TURL)], d.R[j, i], t0))
-        for X, Y, kn, tr, h, t0 in ku:                                                   # tüy → kanat → kuş; sonra karosundan çıkar, karo beyaz kalır
-            q = max(0., t-t0); X2 = X+q*q*520*(1+.2*h[0])+q*60; Y2 = Y-q*q*190*(1+.3*h[1])+26*math.sin(q*3+h[3])*min(1, q); bas(c, ucan(tr, t*2.6+h[4]), X2, Y2, .62*sm(kn, .3, .85), 1, sm(kn, .3, .7), -.18*min(1, q))
+                d.egx[j, i] += .10*math.exp(-q*3.2)*math.sin(q*9); d.sir[j, i] = min(d.sir[j, i], .25+.75*sm(q, .7, 1.3)); kn > .3 and ku.append((X, Y, kn, tur_sec(d.R[j, i], i, j), d.R[j, i], t0))
+        for q_ in ku: kus_uc(c, t, *q_)
     if t < A3+.6 or True:
         s = 1.22; a2 = a if t < tz else -.35+.05*math.exp(-(t-tz)*2)*math.sin((t-tz)*9); al = 1-sm(t, A3+1.0, A3+1.5)
         if al > 0: X, Y = (x, y) if t < tz else YER_; c.save(); p = skia.Paint(Color=renk(SOL, .30*al), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 60), AntiAlias=True); c.drawOval(skia.Rect.MakeXYWH(X-250, Y-150, 500, 300), p); c.restore(); tuy(c, X-232*math.cos(a2), Y-232*math.sin(a2), a2, s)if al >= 1 else None
     return k
-TURL = [k for k in TUR_ if k not in ('kuyruksallayan',)]
 def kanatla(t, r, z): return max(0., min(1.6, (t-Z['A04'][0]-.05-.9*min(1, r/2300)-.12*z)/.55))

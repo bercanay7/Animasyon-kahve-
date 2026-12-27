@@ -7,7 +7,7 @@ D = math.radians
 TUR_ = dict(
   kuyruksallayan=dict(L=78, H=44, by=6, bas=19, gaga=(17, 5, 0), ky=('uzun', 78, 3), bc=26, sirt=SOL, karin=AK, kn=(KOB, SOL, KOB), leke=MER, tac=KOB, kan=1.25),
   huthut=dict(L=100, H=52, by=20, bas=20, gaga=(48, 6, .35), ky=('band', 62, 4), bc=22, sirt=(226, 138, 92), karin=(240, 206, 172), kn=((226, 138, 92), AK, TAH), ibik='yelpaze', serit=True, kan=1.4),
-  bulbul=dict(L=84, H=48, by=6, bas=20, gaga=(18, 6, 0), ky=('duz', 46, 3), bc=26, sirt=MER, karin=(246, 214, 190), kn=(MER, KOB, TAH), kan=1.3),
+  bulbul=dict(L=84, H=48, by=6, bas=20, gaga=(18, 6, 0), ky=('duz', 46, 3), bc=26, sirt=(226, 170, 84), karin=(250, 234, 204), kn=((226, 170, 84), KOB, TAH), kan=1.3),
   ordek=dict(L=124, H=66, by=26, bas=25, gaga=(34, 13, -.1), ky=('kisa', 28, 3), bc=14, sirt=TUR, karin=AK, bs=ZUM, tasma=AK, kn=(TUR, MER, KOB), pul=True, kan=1.3),
   sahin=dict(L=112, H=62, by=14, bas=24, gaga=(20, 13, .8), ky=('duz', 66, 4), bc=22, sirt=KOB, karin=AK, kn=(KOB, SOL, LAC), benek=TAH, kan=1.85),
   balikcil=dict(L=104, H=50, by=96, bas=17, gaga=(58, 8, 0), ky=('kisa', 24, 3), bc=112, sirt=SOL, karin=AK, kn=(SOL, AK, LAC), ibik='sarkik', tac=LAC, kan=1.7),
@@ -72,7 +72,7 @@ def _kuyruk(c, T, L, H, ka, tah, t, ac=1.):
         w = {'uzun': 15, 'duz': 17, 'band': 17, 'kisa': 15}[tp]
         for i in range(n):
             u = (i-(n-1)/2)/max(1, (n-1)/2); a = D((5 if tp == 'uzun' else 9)*u*ac); P = _don([(8, -w*.4), (-KL*.55, -w*.55), (-KL*.96, -w*.34), (-KL*(1-.04*abs(u)), w*.10), (-KL*.55, w*.50), (8, w*.4)], -a); cc = k3 if tp != 'band' else TAH; y = _ciz(c, P, cc if i % 2 == 0 else kar(cc, k2, .4), tah)
-            if tp == 'band': c.save(); c.clipPath(y, True); c.drawRect((-KL*.72, -40, -KL*.52, 40), dolgu(AK)); c.restore()
+            if tp == 'band': c.save(); c.clipPath(y, True); c.drawRect(skia.Rect.MakeLTRB(-KL*.72, -40, -KL*.52, 40), dolgu(AK)); c.restore()
             if tp == 'uzun' and i in (0, n-1): c.drawPath(yol(_don([(-KL*.2, 0), (-KL*.92, 0)], -a)), kalem(AK, w*.28))
     c.restore()
 def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0., boyun=0., gaga=0., goz=1., bak=(.3, 0.), kuy=0., adim=None, bacak=True, t=0., tah=2.4, solgun=0., yaw=22., el=26., baslik=False, ibik=1., kac=1.):
@@ -88,9 +88,9 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
     _kuyruk(c, T, L, H, kuy, tah, t, kac)
     Bg = [(-L*.50, -H*.04), (-L*.26, -H*.40), (L*.10, -H*.50), (L*.40, -H*.30), (L*.47, H*.06), (L*.30, H*.40), (-L*.02, H*.50), (-L*.32, H*.26)]; yg = yol(Bg, True)
     BY = T['by']; ba = -egim*.92-D(62)+boyun; r = T['bas']; n0 = (L*.30, -H*.16); bx = n0[0]+math.cos(ba)*(BY+r*.8); by = n0[1]+math.sin(ba)*(BY+r*.8)
-    if BY > 40: e_ = (n0[0]+math.cos(ba+.75)*BY*.45, n0[1]+math.sin(ba+.75)*BY*.45); g_ = (bx-math.cos(ba-.8)*BY*.32, by-math.sin(ba-.8)*BY*.32); from_ = np.array([(1-v)**3*np.array(n0)+3*(1-v)**2*v*np.array(e_)+3*(1-v)*v*v*np.array(g_)+v**3*np.array((bx, by)) for v in np.linspace(0, 1, 18)])
-    else: from_ = np.array([(n0[0]+(bx-n0[0])*v, n0[1]+(by-n0[1])*v) for v in np.linspace(0, 1, 6)])
-    m = len(from_); d = np.gradient(from_, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N = np.stack([-d[:, 1], d[:, 0]], 1); v = np.linspace(0, 1, m); kn = (H*.46*(1-v)**1.8+r*(.94 if BY < 40 else .56)*(1-(1-v)**2.2)+ (0 if BY < 40 else r*.10)); yb = skia.Path(); yb.addPoly([skia.Point(*p) for p in np.concatenate([from_+N*kn[:, None], (from_-N*kn[:, None])[::-1]])], True); kf = skia.Path(); kf.addCircle(bx, by, r)
+    if BY > 40: e_ = (n0[0]+math.cos(ba+.75)*BY*.45, n0[1]+math.sin(ba+.75)*BY*.45); g_ = (bx-math.cos(ba-.8)*BY*.32, by-math.sin(ba-.8)*BY*.32); from_ = np.array([(1-v)**3*np.array((L*.12, -H*.02))+3*(1-v)**2*v*np.array(e_)+3*(1-v)*v*v*np.array(g_)+v**3*np.array((bx, by)) for v in np.linspace(0, 1, 18)])
+    else: s0 = (L*.17, -H*.03); from_ = np.array([(s0[0]+(bx-s0[0])*v, s0[1]+(by-s0[1])*v) for v in np.linspace(0, 1, 10)])
+    m = len(from_); d = np.gradient(from_, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; N = np.stack([-d[:, 1], d[:, 0]], 1); v = np.linspace(0, 1, m); kn = (H*(.40 if BY < 40 else .36)*(1-v)**1.8+r*(.94 if BY < 40 else .56)*(1-(1-v)**2.2)+ (0 if BY < 40 else r*.10)); yb = skia.Path(); yb.addPoly([skia.Point(*p) for p in np.concatenate([from_+N*kn[:, None], (from_-N*kn[:, None])[::-1]])], True); kf = skia.Path(); kf.addCircle(bx, by, r)
     tam = skia.Op(skia.Op(yg, yb, skia.kUnion_PathOp), kf, skia.kUnion_PathOp); c.drawPath(tam, dolgu(sk)); c.save(); c.clipPath(tam, True)
     if bs != sk: kb = skia.Path(); kb.addCircle(bx, by, r*1.16); c.drawPath(kb, dolgu(bs)); (BY > 40) and c.drawPath(yol([tuple(p) for p in from_[m//3:]]), kalem(bs, r*2.2))
     kr = yol([(L*.62, -H*.30), (L*.30, -H*.02), (L*.02, H*.10), (-L*.30, H*.12), (-L*.52, H*.02), (-L*.4, H*.9), (L*.6, H*.9)], True); c.drawPath(kr, dolgu(kk))
@@ -110,7 +110,7 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
     elif T.get('ibik') == 'telli':
         for i in range(4): a = D(-128+i*18); q = r*2.1; c.drawLine(math.cos(a)*r*.8, math.sin(a)*r*.8, math.cos(a)*q, math.sin(a)*q, kalem(TAH, tah)); c.drawCircle(math.cos(a)*q, math.sin(a)*q, r*.24, dolgu(TUR)); c.drawCircle(math.cos(a)*q, math.sin(a)*q, r*.24, kalem(TAH, tah*.7))
     elif T.get('ibik') == 'sarkik':
-        for i in range(2): serit(c, np.array([(-r*.2, -r*.7+i*4), (-r*1.4, -r*.8+i*6), (-r*2.6, r*.1+i*9), (-r*3.2, r*.9+i*10)]), 6, LAC)
+        for i in range(2): P_ = np.array([((1-v)**3*-.2*r+3*(1-v)**2*v*-1.4*r+3*(1-v)*v*v*-2.6*r+v**3*-3.2*r, (1-v)**3*(-.7*r+i*4)+3*(1-v)**2*v*(-1.*r+i*6)+3*(1-v)*v*v*(.0*r+i*10)+v**3*(1.1*r+i*12)) for v in np.linspace(0, 1, 16)]); serit(c, P_, 8, TAH); serit(c, P_, 5, LAC)
     if T.get('tac'): kc = skia.Path(); kc.addCircle(0, 0, r*.97); c.save(); c.clipPath(kc, True); c.drawPath(yol([(r*1.1, -r*.25), (r*.1, -r*.30), (-r*.6, -r*.02), (-r*1.3, r*.3), (-r*1.3, -r*1.4), (r*1.2, -r*1.4)], True), dolgu(T['tac'])); c.restore()
     gl, gh, ge = T['gaga']; ga = gaga*.38; gr = T.get('gg', TAH if tur in ('karga', 'kuyruksallayan', 'huthut', 'kirlangic', 'saksagan', 'turac') else (222, 150, 70))
     alt = [(r*.72, gh*.12), (r*.9+gl*.6, gh*.25+ge*gh*.45), (r*.9+gl*.90, gh*.10+ge*gl*.30), (r*.75, gh*.62)]; _ciz(c, _don(alt, ga*1.2), kar(gr, TAH, .2), tah*.9)
@@ -118,7 +118,7 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
     if baslik: _ciz(c, [(r*.62, -r*.62), (0, -r*1.12), (-r*.98, -r*.5), (-r*1.0, r*.35), (-r*.2, r*.66), (r*.62, r*.42)], MER, tah); c.drawLine(0, -r*1.1, -r*.1, -r*1.6, kalem(TAH, tah*1.4)); c.drawCircle(-r*.12, -r*1.7, r*.2, dolgu(KUM)); c.drawPath(yol([(-r*.9, -r*.05), (-r*.1, r*.12), (r*.6, -r*.1)]), kalem(KUM, r*.13))
     else:
         er = r*.40*(1.12 if tur in ('kuyruksallayan', 'serce', 'bulbul') else 1.); ex, ey = r*.26, -r*.16; c.drawCircle(ex, ey, er, dolgu(AK)); c.save(); kg = skia.Path(); kg.addCircle(ex, ey, er); c.clipPath(kg, True); c.drawCircle(ex+bak[0]*er*.55, ey+bak[1]*er*.55, er*.58, dolgu(TAH)); c.drawCircle(ex+bak[0]*er*.55+er*.18, ey+bak[1]*er*.55-er*.2, er*.17, dolgu(AK))
-        if goz < 1: c.drawRect((ex-er*1.2, ey-er*1.2, ex+er*1.2, ey-er*1.1+er*2.3*(1-goz)), dolgu(kar(bs if not T.get('tac') else T['tac'], AK, .15))); c.drawLine(ex-er, ey-er*1.1+er*2.3*(1-goz), ex+er, ey-er*1.1+er*2.3*(1-goz), kalem(TAH, tah*.8))
+        if goz < 1: c.drawRect(skia.Rect.MakeLTRB(ex-er*1.2, ey-er*1.2, ex+er*1.2, ey-er*1.1+er*2.3*(1-goz)), dolgu(kar(bs if not T.get('tac') else T['tac'], AK, .15))); c.drawLine(ex-er, ey-er*1.1+er*2.3*(1-goz), ex+er, ey-er*1.1+er*2.3*(1-goz), kalem(TAH, tah*.8))
         c.restore(); c.drawCircle(ex, ey, er, kalem(TAH, tah*.95))
     c.restore()
     if kanat_ is None: _kapali(c, T, L, H, tah)
@@ -132,7 +132,10 @@ def baykus(c, x, y, s=1., goz=1., bak=(0, 0), bas=0., t=0., tah=2.4):           
     c.save(); c.translate(0, -44); c.rotate(math.degrees(bas)); Q = [(0, -30), (-26, -36), (-44, -50), (-44, -10), (-30, 20), (0, 30), (30, 20), (44, -10), (44, -50), (26, -36)]; _ciz(c, Q, KOB, tah)
     for z in (-1, 1):
         c.drawCircle(z*19, -4, 19, dolgu(AK)); c.drawCircle(z*19, -4, 19, kalem(TAH, tah)); c.drawCircle(z*19, -4, 12.5, dolgu((232, 170, 76))); c.drawCircle(z*19+bak[0]*5, -4+bak[1]*5, 7.5, dolgu(TAH)); c.drawCircle(z*19+bak[0]*5+2.4, -7+bak[1]*5, 2.4, dolgu(AK))
-        if goz < 1: c.save(); k = skia.Path(); k.addCircle(z*19, -4, 18.5); c.clipPath(k, True); c.drawRect((z*19-20, -24, z*19+20, -24+40*(1-goz)), dolgu(SOL)); c.drawLine(z*19-20, -24+40*(1-goz), z*19+20, -24+40*(1-goz), kalem(TAH, tah)); c.restore()
+        if goz < 1: c.save(); k = skia.Path(); k.addCircle(z*19, -4, 18.5); c.clipPath(k, True); c.drawRect(skia.Rect.MakeLTRB(z*19-20, -24, z*19+20, -24+40*(1-goz)), dolgu(SOL)); c.drawLine(z*19-20, -24+40*(1-goz), z*19+20, -24+40*(1-goz), kalem(TAH, tah)); c.restore()
     _ciz(c, [(0, 2), (-6, 8), (0, 24), (6, 8)], (222, 150, 70), tah*.9); c.restore(); c.restore()
 def ucus(faz):                                                                          # faz 0..1 → çırpış açısı, el farkı, açıklık, gövde yükselişi
     a = 2*math.pi*faz; return dict(kanat_=14+44*math.cos(a), elg=-30*math.sin(a)-6, ac=1-.45*max(0, -math.sin(a))), -7*math.cos(a-.5)
+
+def bas_yeri(tur, x, y, s=1., yon=1, egim=-.35, boyun=0., dx=0., dy=-1.):                # başın (dx,dy yarıçap kadar ötesinin) duvardaki yeri
+    T = TUR_[tur]; L, H, r = T['L'], T['H'], T['bas']; ba = -egim*.92-D(62)+boyun; bx = L*.30+math.cos(ba)*(T['by']+r*.8); by = -H*.16+math.sin(ba)*(T['by']+r*.8); X = bx*math.cos(egim)-by*math.sin(egim)+dx*r; Y = bx*math.sin(egim)+by*math.cos(egim)+dy*r; return x+X*s*yon, y+Y*s

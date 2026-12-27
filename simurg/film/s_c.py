@@ -1,5 +1,5 @@
 """C: kral arayanlar. Kuşlar beyaz duvara konar; hüthüt söyler, yol dal gibi uzar, bahaneler başlar. Yerel eksen: ekran (960,540) → duvar (960,1490)."""
-from ortak import *; from saat import *; from s_a import dag, KOPYA
+from ortak import *; from saat import *; from s_a import dag, KOPYA, son_ucanlar
 OY = 950.                                                                                # A sahnesinin son kamerası burada durur
 D1 = [bez((-420, 740), (60, 900), (260, 640), (770, 690), 46), bez((2340, 780), (1880, 930), (1660, 650), (1170, 700), 46), bez((-420, 380), (0, 500), (240, 280), (610, 372), 40), bez((2340, 390), (1960, 500), (1720, 280), (1330, 376), 40), bez((-300, 1110), (300, 990), (1500, 1170), (2300, 1030), 60), bez((-420, 60), (100, 170), (300, -30), (640, 70), 36), bez((2340, 40), (1900, 160), (1700, -20), (1300, 74), 36)]
 Y1 = [yapraklar(9, 150, 11), yapraklar(9, 150, 12), yapraklar(8, 135, 13), yapraklar(8, 135, 14), yapraklar(12, 150, 15), yapraklar(7, 130, 16), yapraklar(7, 130, 17)]
@@ -39,11 +39,17 @@ def yol_dal():                                                                  
         a, b, c_, d_ = P[max(0, i-1)], P[i], P[i+1], P[min(len(P)-1, i+2)]; Q += [(b[0]+(c_[0]-b[0])*u+.0, b[1]+(c_[1]-b[1])*u) if False else tuple(.5*((2*b[m])+(-a[m]+c_[m])*u+(2*a[m]-5*b[m]+4*c_[m]-d_[m])*u*u+(-a[m]+3*b[m]-3*c_[m]+d_[m])*u**3) for m in (0, 1)) for u in np.linspace(0, 1, 9)[:-1]]
     return np.array(Q+[P[-1]])
 YOL = yol_dal()
+def hel_c(): return dolgu_im('hel_c', 3000, 2000, HEL)
 def gelis(k): return Z['C01'][0]-1.1+.13*((k*7) % 19)
 def kare_c(t):
-    c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960, 540-20*(1-q0); w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.62*w; cy += 250*w; cx += -190*w+40*sm(t, c5, c5+3)
-    k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; c.translate(0, OY); d.isx = .02*t+.03; jj, ii = np.where(d.olc > 0)
-    hq = sm(t, c1-1.2, c1+1.2); hq > 0 and bas(c, dolgu_im('hel_c', 3000, 2000, HEL), 960, 540, 1, 1, hq)
+    c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960+20*math.sin(t*.4)*(1-q0), 540; w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.62*w; cy += 250*w; cx += -190*w+40*sm(t, c5, c5+3)
+    if 'D01' in Z: cx, cy, z = kam(t, (cx, cy, z), s_d.kam1())
+    k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t
+    if t < c1+1: son_ucanlar(c, t)
+    c.translate(0, OY)
+    if cy-540/z > 1500: s_d.d1(k, c, d, t); return k
+    bul = 'D01' in Z and t > Z['D01'][0]-.6
+    hq = sm(t, c1-1.2, c1+1.2); hq > 0 and bas(c, hel_c(), 960, 540, 1, 1, hq)
     # Kaf Dağı: laleler dağ olur
     kf = kel('C02', 'Kaf'); uz = kel('C02', 'O bize')+.6; g = yay((t-kf+.5)/1.3); u = sm(t, uz, uz+1.8); lal = sm(t, kf-.75, kf-.1)
     if lal > 0:
@@ -71,24 +77,27 @@ def kare_c(t):
         for i in range(5):
             x = 960+(i-2)*240; X = (math.floor(x/240)+.5)*240; Y = (math.floor((120+OY)/240)+.5)*240-OY; e = yayl(t, ku+.28*i, .45)*cik if i < 4 else 0
             if i < 4: c.drawRect(skia.Rect.MakeXYWH(X-120, Y-120, 240, 240), dolgu([KOB, AK, TUR, AK][i], min(1, e))); tac(c, X, Y+6, 1.25, i, e)
-            elif t > bo-.2: e = sm(t, bo-.1, bo+.3)*cik; c.drawRect(skia.Rect.MakeXYWH(X-102, Y-102, 204, 204), kalem(MER, 6, e*(.6+.4*math.sin(t*5)))); j_, i_ = int((Y+OY)//240)-d.j0, int(X//240)-d.i0; 0 <= j_ < d.n[0] and 0 <= i_ < d.n[1] and d.sir.__setitem__((j_, i_), 1)
+            elif t > bo-.2: e = sm(t, bo-.1, bo+.3)*cik; c.drawRect(skia.Rect.MakeXYWH(X-120, Y-120, 240, 240), dolgu(AK, e)); c.drawRect(skia.Rect.MakeXYWH(X-98, Y-98, 196, 196), kalem(MER, 7, e*(.75+.25*math.sin(t*5)))); j_, i_ = int((Y+OY)//240)-d.j0, int(X//240)-d.i0; 0 <= j_ < d.n[0] and 0 <= i_ < d.n[1] and d.sir.__setitem__((j_, i_), 1)
     # kuşlar
-    ck = kel('C04', 'Kuşlar'); ink = kel('C04', 'Yıllar')
+    d1_ = Z['D01'][0] if 'D01' in Z else 1e9; ck = kel('C04', 'Kuşlar'); ink = kel('C04', 'Yıllar')
     for i in range(len(SUR)):
+        if bul and i == 2: continue
         p = {}; x, y = yer(i); s_ = SUR[i][4]
         if bo-.1 < t < c2+.4: X = 1440; p = dict(bak=(max(-1, min(1, (X-x)*s_/500)), -.8), bas=-.30 if (X-x)*s_ > 0 else -.12)
         elif c2+.4 < t < ck: p = dict(bak=(max(-1, min(1, (960-x)*s_/400)), .1))
         if ck-.1 < t < ink+1.6:                                                          # coşku: kanat çırpar; yol uzadıkça kanatlar birer birer iner
             dur = ink-.5+.10*((i*5) % 19); e = sm(t, ck+.05*(i % 5), ck+.25+.05*(i % 5))*(1-sm(t, dur, dur+.35)); f = math.sin(t*15+i)
             if e > .05: p = dict(kanat_=25+48*f*e, elg=-22*math.cos(t*15+i), ac=1., gaga=.5*max(0, math.sin(t*9+i*2)), bas=-.2); kon(c, i, t, gelis(i), (0, -9*abs(f)*e), **p); continue
-        if t > c5-.4: m = sm(t, c5-.2+.16*(i % 6), c5+.15+.16*(i % 6)); tr = SUR[i][0]; p = [dict(bak=(-1*m, -.7*m), bas=-.35*m), dict(bas=1.2*m, bak=(0, 1.*m), boyun=.55*m), dict(bak=(-1.*m, .2), bas=.1), dict(goz=1-.85*m, bak=(1, 0))][i % 4]
+        if t > c5-.4: m = sm(t, c5-.2+.16*(i % 6), c5+.15+.16*(i % 6))*(1-sm(t, d1_-.5+.1*(i % 5), d1_-.1+.1*(i % 5))); tr = SUR[i][0]; p = [dict(bak=(-1*m, -.7*m), bas=-.35*m), dict(bas=1.2*m, bak=(0, 1.*m), boyun=.55*m), dict(bak=(-1.*m, .2), bas=.1), dict(goz=1-.85*m, bak=(1, 0))][i % 4]
         kon(c, i, t, gelis(i), **p)
     # hüthüt
     hg = c2-1.2
-    if t > hg:
+    if t > hg and not ('D01' in Z and t > s_d.hut_kalk()):
         q = (t-hg)/1.25; X, Y = 960, 700-bacak_boy('huthut', 1.45)*.93; P0 = bez((800, 742), (900, 690), (1040, 700), (1130, 735), 20); dal(c, P0, 16, ZUM, sm(t, hg-.3, hg+.6), [(.3, 1, 70, 20, TUR, KOB), (.8, -1, 70, 20, TUR, KOB)], t); ib = .05+.95*yayl(t, kel('C02', 'İbiği'), .5); ib = ib if t > kel('C02', 'İbiği') else .1; kon_ = t > kel('C02', '"Bizim')-.05 and t < Z['C02'][1]+.1; ga = .55*abs(math.sin(t*11))*(.4+.6*abs(math.sin(t*2.3))) if kon_ else 0
         if q < 1: e = yay(q); pz, yk = ucus(t*2.9); kus(c, 'huthut', X-900*(1-e), Y-520*(1-e)-60*math.sin(math.pi*q)+yk*(1-q), 1.45, 1, egim=-.12-.4*sm(q, .6, 1), bacak=q > .7, ibik=.1, **pz)
         else: kus(c, 'huthut', X, Y+8*(1-yayl(t, hg+1.25, .45)), 1.45, 1, egim=-.32+.05*math.sin(t*1.7)-(.10*sm(t, uz-.4, uz) if t < c4 else 0), ibik=min(1.1, ib), gaga=ga, bas=.06*math.sin(t*3.1)*(1 if kon_ else .3)-(.30*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4)) if t < c4 else 0), bak=(.5, -.6*sm(t, kf-.2, kf+.4)*(1-sm(t, c4-.3, c4))), goz=goz_(3, t), kuy=.05*math.sin(t*2))
     yk_ = (t-kel('C02', 'O bize')+.35)/1.9                                               # yakın: tüy gözümüzün önünden geçer
     if 0 < yk_ < 1: X = 1960-2700*yk_; Y = 60+560*yk_+80*math.sin(yk_*7); tuy(c, X, Y, 2.6+.5*math.sin(yk_*6), 2.0)
+    if 'D01' in Z and t > Z['D01'][0]-1.5: s_d.d1(k, c, d, t)
     return k
+import s_d

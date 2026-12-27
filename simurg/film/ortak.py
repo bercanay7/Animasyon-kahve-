@@ -57,3 +57,9 @@ def helezon(c, x, y, r, yon=1, col=SOL, a=.62, w=2.6, faz=0., cic=MER):         
         q = th[i]+(1.1 if (i//5) % 2 else -2.0)*yon; L = 9+11*(1-u[i]); y_ = yol([(0, 0), (L*.5, -L*.30), (L*1.25, 0), (L*.5, L*.30)], True); c.save(); c.translate(X[i], Y[i]); c.rotate(math.degrees(q)); c.drawPath(y_, dolgu(col, a)); c.restore()
     yildiz(c, X[-1], Y[-1], 17, KOB, a*.75); yildiz(c, X[30], Y[30], 11, cic, a*.8)
 def dolgu_im(ad, w, h, L, **p): return sprite(ad, w, h, lambda c: [helezon(c, x-w/2, y-h/2, r, yn, **{**p, 'faz': f}) for x, y, r, yn, f in L])
+def kam(t, b, K):                                                                       # kamera: b'den başlayıp (t0,t1,x,y,z) hedeflerine yumuşakça geçer
+    x, y, z = b
+    for t0, t1, x1, y1, z1 in K:
+        w = sm(t, t0, t1)
+        if w > 0: x += (x1-x)*w; y += (y1-y)*w; z = math.exp(math.log(z)+(math.log(z1)-math.log(z))*w)
+    return x, y, z
