@@ -67,7 +67,7 @@ def masa_yuzu():
     return O
 _mz = None
 def s_masa_son(t):
-    global _mz; _mz = _mz or masa_yuzu(); O = list(_mz); O += [Parca(serit(np.vstack([_PA, _PA[:1]]), 9, 1), 'altin', 9200, ton=-.05, dikis=1.), Parca(_PA, 'karanlik', 9201, .1, 1.2, -.55, dikis=1.)]
+    global _mz; _mz = _mz or masa_yuzu(); O = list(_mz); O += [Parca(serit(np.vstack([_PA, _PA[:1]]), 9, 1), 'altin', 9200, ton=-.05, dikis=1., ad='iz'), Parca(_PA, 'karanlik', 9201, .1, 1.2, -.55, dikis=1.)]
     # parlak taşta yansıma
     g = (t*.11) % 1.6-.3; O += kirp([Parca(A((PX-440+1400*g-w_, -100), (PX-440+1400*g+w_, -100), (PX-800+1400*g+w_*1.3, 1200), (PX-800+1400*g-w_*1.3, 1200)), 'fildis', 9202, dikis=0, a=.016, parla=0) for w_ in (40, 80, 120, 160, 200, 240)], _PA)
     yn = ara(t, b('P03', -.6), sz('P03', 'senin')); kay = 90*(1-ara(t, b('P03'), sz('P03', 'adın')+.2))

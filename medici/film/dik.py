@@ -11,7 +11,7 @@ def yap(f):
     cv2.setNumThreads(1); a=int(f[1:7]); c=cv2.VideoCapture(f'{E}/{f}'); n=int(c.get(7)); d=[i for i in range(a,a+n) if i in H]; y=f'{Y}/{f}'
     if os.path.exists(y): return 0
     if not d: shutil.copyfile(f'{E}/{f}',y); return 0
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','14','-threads','1','-pix_fmt','yuv420p',y+'.tmp.mp4'],stdin=subprocess.PIPE); src=(None,None,-1)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1920x1080','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','11','-threads','1','-pix_fmt','yuv420p',y+'.tmp.mp4'],stdin=subprocess.PIPE); src=(None,None,-1)
     for i in range(a,a+n):
         ok,k=c.read(); assert ok,(f,i)
         if i in H:

@@ -133,7 +133,7 @@ def s_ilk(t):
 ekle(b('D08', -.7), s_ilk, 1.3, kam=[(b('D08'), 960, 470, 1.15), (sz('D08', 'hançer'), 1150, 640, 1.25), (sz('D08', 'indi')-.1, 1200, 700, 1.55), (sz('D08', 'Vuran'), 1190, 720, 1.75)])
 def s_vuran(t):
     a = sz('D08', 'Vuran'); g = ara(t, sz('D08', 'evden')-.6, sz('D08', 'evden')+.8)*(1-.80*ara(t, sz('D08', 'unutma')+.2, s('D08', .9))); O = [Parca(kutu(-60, -60, 2040, 1240), 'kara', 1, ton=-.4, dikis=0, parla=0)]
-    q = yari('katil', t, 1030, 440, 3.1, kas=-.5, bak=-.1+1.1*ara(t, sz('D08', 'Yaptığını')-.1, sz('D08', 'Yaptığını')+.4), agiz=0); ko = ara(1-g, .30, .85); return O+[p.kop(ton=p.ton-.42*(1-g)-.10*(p.P[:, 0].mean() > 1080), parla=p.parla*g) for p in q]+([p.kop(a=p.a*ko, ad=None) for p in golge(q)] if ko > 0 else [])
+    q = yari('katil', t, 1030, 440, 3.1, kas=-.5, bak=-.1+1.1*ara(t, sz('D08', 'Yaptığını')-.1, sz('D08', 'Yaptığını')+.4), agiz=0); ko = ara(1-g, .30, .85); return O+[p.kop(ton=p.ton-.42*(1-g)-.10*(p.P[:, 0].mean() > 1080), parla=p.parla*g) for p in q]+([p.kop(a=p.a*ko, ad=f"{q[0].ad.split(':')[0]}:g{i}") for i, p in enumerate(golge(q))] if ko > 0 else [])
 ekle(sz('D08', 'Vuran')-.55, s_vuran, 1.2, 'dal', pen=daire(KX_-4, 1110-738*.86+250, 44, 110), kam=[(sz('D08', 'Vuran'), 960, 540, 1.0), (s('D08', .8), 930, 500, 1.16)])
 # --- kaçış
 def _yan():

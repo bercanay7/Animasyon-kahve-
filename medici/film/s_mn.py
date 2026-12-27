@@ -17,7 +17,7 @@ def diz(kim, t, kollar=(((-60, 230), (-130, 214), .8),), egik=.2, ton=None, **y_
     if q['ic']: O += [_p([(-22, 82), (-34, 100), (-48, 200), (-52, 312), (-24, 330), (-18, 200), (-6, 96)], q['ic'], 95, .02, (.1, .4, .1), n=7, dikis=.6)]
     O += T(bas_(kim, **yuz_k(t, kim, **y_)), don(-egik, 14, 56))
     for i, w in enumerate(kollar): O += kol((22-30*i, 134), *w[:2], r, (62, 54, 36), 400, tn+.04-.1*i, tut=w[2], elo=1.08, ten=te)
-    return O
+    return tek(O, f'K|{kim}|diz')
 _hol = duvar(-60, -60, 1980, 800, 'karanlik', 300, 140, 471, -.15)+doseme(800, 1140, 960, 560, 'gri', 'karanlik', 5, 18, 330, 472, -.45)+[p for x in (150, 1770) for p in [Parca(kutu(x-70, -60, 140, 900), 'gri', 8000+x, .1, .8, -.38, (.1, .5, .15), dikis=1.), Parca(kutu(x-96, 800, 192, 56), 'gri', 8001+x, ton=-.42, dikis=.9)]]
 _YZ = [(620+R(77+i).random()*680, 120+R(177+i).random()*420, 10+14*R(277+i).random()) for i in range(26)]
 def s_diz(t):
@@ -40,7 +40,7 @@ OTX, OTY = 960, 560
 def s_evren(t):
     a = sz('M02', 'Şimdi')-.2; c = sz('M02', 'sığdığı')+.5; u = ara(t, a, c); K = 16*(1.02/16)**u; kz = 1.-.24*u; O = []
     if u > .02: O += duvar(-60, -60, 1980, 900, 'karanlik', 250, 116, 491, -.3)+doseme(900, 1140, 960, 640, 'gri', 'karanlik', 3, 16, 330, 492, -.55)+tasin(sandalye(1.32, 3), OTX+18, OTY+(612-250)*1.02)
-    P = uygula(tasi(OTX, OTY)@olc(K)@tasi(-10, -250), _otg); return O+kirp(T(evren(t), tasi(960+188*u, 540+31*u)@olc(kz)@tasi(-960, -540)), P)+([Parca(serit(np.vstack([P, P[:1]]), 3.5, 1), 'fildis', 8210, ton=.2, dikis=0, a=.8)] if u > .3 else [])
+    P = uygula(tasi(OTX, OTY)@olc(K)@tasi(-10, -250), _otg); et_ = (lambda L: etiket(L, 'M|yildiz|adam')) if u > .9 else list; return O+et_(kirp(T(evren(t), tasi(960+188*u, 540+31*u)@olc(kz)@tasi(-960, -540)), P)+([Parca(serit(np.vstack([P, P[:1]]), 3.5, 1), 'fildis', 8210, ton=.2, dikis=0, a=.8)] if u > .3 else []))
 ekle(sz('M02', 'dostuna')-.5, s_evren, 1.6, kam=[(sz('M02', 'Gökyüzünü'), 760, 470, 1.5), (sz('M02', 'büyütmüştüm')+.3, 960, 540, 1.0), (sz('M02', 'Şimdi'), 960, 540, 1.0), (s('M02'), 960, 560, 1.05), (s('M02', .8), 960, 560, 1.12)])
 # --- görkemli mezar: önce altın çizgi, sonra papa
 _BUS = boyun()+[_p([(-34, 80), (-58, 104), (-52, 132), (46, 132), (56, 104), (34, 80), (0, 90)], 'fildis', 8303, dikis=.8)]

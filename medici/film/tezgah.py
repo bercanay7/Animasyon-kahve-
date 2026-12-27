@@ -194,7 +194,7 @@ def _esn(P, n=72):
 def _cekil(L):
     """kolun geldiği yöne, kare dışına yol"""
     p = [q for q in L if q.tas[:3] == 'ten']; k = max(L, key=lambda q: alan(q.P)); e = np.vstack([q.P for q in p]).mean(0) if p else k.P[0]; d = k.P.mean(0)-e; return d/(np.hypot(*d)+1e-6)*1500
-_iz = lambda p: p.kes is None and p.tas == 'fildis' and p.ad is not None and p.ad[:3] == 'bos'          # siyah boşluğun ince ışığı: tek başına yürürse soluk bir gövde gibi görünüyor, yerinde söner
+_iz = lambda p: p.ad == 'iz' or (p.kes is None and p.tas == 'fildis' and p.ad is not None and p.ad[:3] == 'bos')          # siyah boşluğun ince ışığı: tek başına yürürse soluk bir gövde gibi görünüyor, yerinde söner
 class Donus:
     """LA -> LB. Eşi olmayan taş kalkıp küçülerek gider, yeni gelen kenardan kayıp oturur. 'grup:no' etiketli taşlar birlikte yürür (yüz dağılmaz). Pencere içi (kes) kendi penceresinde değişir."""
     def __init__(s, LA, LB, dag=.45, yay=60., tohum=3, yeni=(.12, .6)):
