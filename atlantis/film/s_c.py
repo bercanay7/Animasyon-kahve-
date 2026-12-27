@@ -55,9 +55,9 @@ def saray_yuk(k, t):
         koy(c, dik(X-w/2, Y-hk+16, w, hk-16, 3), boya('kumlu', (r1[0], kar(r1[0], 'krem', .4), kar(r1[0], 'bal', .4), 'bal', 'krem'), .7, 0, X, Y), [('krem', 6), ('kum', 2.4)], ('toprak', 1.8)); m = int(w/78)
         for j in range(m): x = X-w/2+w*(j+.5)/m; koy(c, yol([(x-16, Y, 1), (x-16, Y-58), (x, Y-80), (x+16, Y-58), (x+16, Y, 1)]), duz(r1[1]), [('altin', 4), ('isik', 1.4)], ('toprak', 1.2))
         koy(c, dik(X-w/2-16, Y-hk+2, w+32, 18, 5), duz(r1[1]), [('altin', 4)], ('toprak', 1.4))
-        g = ara(t, q+.55, q+1.05); g < 1 and _krkol(c, X+yon*(w/2-20), Y-hk*.4, yon, i, g)
+        g = ara(t, q+.55, q+1.05); g < 1 and _krkol(c, X+yon*(w/2-20), Y-hk*.4, yon, i, g, zk)
     c.restore()
-def _krkol(c, x, y, yon, i, g): c.save(); c.translate(x+yon*g*700, y); c.scale(-2.1*yon, 2.1); kol(c, f'kr{i % 5}', (-640, 110 if i % 3 else -120), (0, 0), 1 if i % 3 else -1, L=(350, 330), w=(54, 42, 26), poz='acik', elk=1.3, er=False); c.restore()
+def _krkol(c, x, y, yon, i, g, zk=1.): c.save(); c.translate(x+yon*g*700, y); c.scale(-2.1*yon, 2.1); kol(c, f'kr{i % 5}', (-640*max(1, .82/zk), 110 if i % 3 else -120), (0, 0), 1 if i % 3 else -1, L=(350*max(1, .82/zk), 330*max(1, .82/zk)), w=(54, 42, 26), poz='acik', elk=1.3, er=False); c.restore()
 def tapinak_ici(c, t, a=1.):
     c.drawPaint(boya('kumas', ('civit', 'gece', 'lacivert', 'civit', 'gece'), 1.6, 90)); sutunlar(c, (120, 480, 1440, 1800), 130, 960, 116, ('gumus', 'beyaz', 'kalay', 'acik', 'gumus'), 'kalay'); koy(c, dik(-20, 0, 1960, 74), boya('kumlu', ('altin', 'zirnik', 'bal', 'isik', 'isik'), .7), [('isik', 5), ('tunc', 2)], ('is_', 2))
     koy(c, yol([(-40, 955), (960, 940), (1960, 955), (1960, 1130, 1), (-40, 1130, 1)]), boya('tas', ('kalay', 'gumus', 'acik', 'kalay', 'civit'), .9), [('beyaz', 5), ('kalay', 2)])
