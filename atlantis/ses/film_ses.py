@@ -91,11 +91,11 @@ g_ = G['sais_d']; supur(g_-1.2, 2.3, .42, 160, 2600); dem(('E2', 'B2', 'E3'), g_
 # ---- E: bir gün, bir gece
 g_ = G['felaket']; damla(g_-.6, .6, 0, 300, .45); dem(('D2', 'A2'), g_, 14, .11, .2, .2); lir([(n, i) for i, n in enumerate(('D3', 'A3', 'D4', 'E4'))], g_+.7, .5, .2, -.5); arp(g_+2.6, Z['E02'][0]-.2, .30, .12, AK, 0)
 dp, sl, a3 = k('E02', 'depremler'), k('E02', 'seller'), Z['E03'][0]; gumbur(dp-.4, a3-dp+2, .95); [def_(dp+i*.31+rg.uniform(-.05, .05), rg.uniform(.16, .36), 0, rg.uniform(-.5, .5)) for i in range(17)]; m = int((a3+7-sl)*SR); [ef(bant(rg.normal(0, 1, m), 1400, 9000)*zarf(m, .2, .5)/3, sl-.3, .26, p, .1) for p in (-.6, .6)]; yagmur(sl, a3+4-sl, 70, .16, 900, 2400); supur(dp-.2, 2.4, .4, 180, 1500); supur(dp+2.2, 2.6, .4, 1700, 200, -1)
-tg = k('E02', 'Tek'); [catirti(t, g, p) for t, g, p in ((sl-.3, .55, -.5), (tg-.15, .5, .5), (tg+1.3, .4, .4), (a3-.35, .42, -.4), (a3+1.9, .5, .5))]; [dalga(sl+i*1.9, 3.6, .42) for i in range(5)]
+tg = k('E02', 'Tek'); [catirti(t, g, p) for t, g, p in ((sl-.3, .55, -.5), (tg-.15, .5, .5), (tg+1.3, .4, .4), (a3-.35, .42, -.4), (a3+2.4, .5, .5))]; [dalga(sl+i*1.9, 3.6, .42) for i in range(5)]
 u = a3-.4; i = 0; dt = .24                                                                    # batan şehrin ezgisi: yavaşlar, alçalır, suyun altında kalır
 while u < a3+8.4:
     v = AK[(i//8) % 6]; e = (u-a3)/8.6; n = v[YON[i % 8]]; x = tel(n, 2.6, max(.12, .55-.45*max(0, e))); r_ = 1+.62*max(0, e)**1.3; x = np.interp(np.arange(0, len(x)-1, 1/r_), np.arange(len(x)), x); x = sosfilt(butter(2, max(320, 7000*(1-max(0, e))**2.2)/(SR/2), output='sos'), x); koy(x, u, .27*(1-.45*max(0, e)), .3*np.sin(i), .75); u += dt; dt *= 1.062; i += 1
-dalga(a3-.8, 5.2, .85); dalga(a3+1.6, 5.6, .6); akinti(a3, 8.4, .34, 160, 900, .15, .5); yagmur(a3+1.5, 6.4, 42, .22, 260, 760); dem(('D1', 'A1', 'D2'), a3-.5, 10, .2, .2, .35); gumbur(a3+.5, 7, .5, 24, 70); damla(a3+8.2, .5, .1, 260, .6)
+dalga(a3-.8, 5.2, .85); dalga(a3+2.15, 5.2, .6); akinti(a3, 8.4, .34, 160, 900, .15, .5); yagmur(a3+1.5, 6.4, 42, .22, 260, 760); dem(('D1', 'A1', 'D2'), a3-.5, 10, .2, .2, .35); gumbur(a3+.5, 7, .5, 24, 70); damla(a3+8.2, .5, .1, 260, .6)
 a, b = Z['E04']; tp = k('E04', 'Atina')
 for s, n in enumerate(('D3', 'C3', 'Bb2', 'A2')):                                                      # dört sıra, dört davul; sırayla susar
     t = a-.8+s*.12
@@ -130,7 +130,7 @@ for i, n in enumerate(('D5', 'F5', 'A5', 'C6', 'E5', 'G5', 'A5', 'D6', 'F6', 'A6
 kagit_(G['sonsayfa']-.9, 2., .34); yaz(a5-.55, b5+.02, .22); [tel_(n, kt+d, .19, 0) for n, d in (('D3', 0), ('A3', .55), ('D4', 1.1), ('F4', 1.65))]; [tel_(n, a5+d, .22, 0) for n, d in (('D3', -.7), ('A3', -.2), ('D4', .3), ('E4', .8), ('F4', 1.3), ('G4', 1.8))]        # ezgi son sese varmadan kesilir
 for bus in ('mz', 'ef'): f = int(.09*SR); i = int(so*SR); [(x.__setitem__(slice(i, i+f), x[i:i+f]*np.linspace(1, 0, f)), x.__setitem__(slice(i+f, None), 0)) for x in M[bus]]
 damla(so+.75, .10, .4, 620, .2); kagit_(so+1.5, 1.4, .10); dalga(so+4.6, 6, .08, .3); damla(T-2.3, .16, 0, 420, .4)                       # müzik ile kalem sözle birlikte susar; geriye boş sayfa kalır
-kis(Z['E01'][0]-.2, Z['E01'][1], 6); kis(k('E02', 'Tek')-.2, Z['E02'][1], 3); kis(Z['E03'][0]-.2, Z['E03'][1]+.1, 6); kis(Z['H01'][0]-.1, Z['H01'][1], 5); kis(k('E04', 'toprak')-.2, Z['E04'][1]+.05, 6)
+kis(Z['E01'][0]-.2, Z['E01'][1], 6); kis(k('E02', 'Tek')-.2, Z['E02'][1], 3); kis(Z['E03'][0]-.2, Z['E03'][1]+.1, 8); kis(Z['H01'][0]-.1, Z['H01'][1], 5); kis(k('E04', 'toprak')-.2, Z['E04'][1]+.05, 6)
 if __name__ == '__main__':
     w = wave.open(sys.argv[1]); v = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float)/32768; assert w.getframerate() == SR; v = v if w.getnchannels() == 1 else v.reshape(-1, 2).mean(1); v = v.copy(); rm = lambda x: np.sqrt((x[np.abs(x) > .012]**2).mean()); R = {i: rm(v[int(z[0]*SR):int(z[1]*SR)]) for i, z in Z.items()}; o_ = np.median(list(R.values())); K = np.ones(len(v))
     for i, z in Z.items(): K[int((z[0]-.12)*SR):int((z[1]+.35)*SR)] = np.clip((o_/R[i])**.8, .62, 1.75)*10**({'E01': 2.5, 'E02': 1.5, 'E03': 2., 'H01': 2.5, 'D04': 1.5}.get(i, 0)/20)                # cümleler birbirine yaklaşır, fısıltı fısıltı kalır
