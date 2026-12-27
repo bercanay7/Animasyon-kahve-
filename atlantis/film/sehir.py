@@ -113,7 +113,7 @@ def pinarlar(c, t, u):
     """sıcak ve soğuk iki kaynak"""
     for x, r1, r2, sicak in ((-66, 'nar', 'gul', 1), (68, 'mavi', 'acik', 0)):
         yer(c, x, 92, u*.92); koy(c, daire(0, 0, 21, 11), duz('krem'), [('tunc', 1.4)], ('toprak', 1)); koy(c, daire(0, -1, 16, 7.5), duz(r1), [(r2, 3), ('krem', 1)])
-        for i in range(3): q = (t*(.55 if sicak else .9)+i/3) % 1; h_ = 1.5 if sicak else .8; c.drawPath(serit([(-8+8*i, -4-q*30*h_), (-2+8*i+5*math.sin(t*1.7+i), -16-q*34*h_), (-9+8*i-4*math.sin(t*1.3+i), -28-q*38*h_)], (.4, 3.6 if sicak else 2., .3), 12), duz('beyaz' if sicak else r2, min(1, (1-q)*q*4.4)))
+        for i in range(3): q = (t*(.55 if sicak else .9)+i/3) % 1; h_ = 1.5 if sicak else .8; c.drawPath(serit([(-8+8*i, -4-q*30*h_), (-2+8*i+5*math.sin(t*1.7+i), -16-q*34*h_), (-9+8*i-4*math.sin(t*1.3+i), -28-q*38*h_)], (.3, 2.2 if sicak else 1.5, .2), 12), duz('krem' if sicak else r2, .62*min(1, (1-q)*q*4.4)))
         c.restore()
 def halkali(c, t=0., parla=1., gemi_=1., fil_=1., halka_=1., kopru=1., sur=1., saray_=1., evler=1., pinar=1.):
     r = _rs(9); D = daire(0, 0, 400); K = ('kum', 'kiremit', 'bal', 'krem', 'zeytin'); c.save(); c.clipPath(D, True); h = [1-(1-sira(halka_, i, 4, .45))**3 for i in range(4)]
