@@ -30,3 +30,7 @@
 - **`tekkare.py` kaba filmde çalıştırılmalı.** Bir karede olup biten sıçramayı kareden kareye bakan göz görmüyor, ölçüm dört dakikada sekizini de buldu. Bunu birleşmiş 1080p filmden sonra yaptığım için üç sahne ikinci kez çizildi.
 - **Uzun filmin YouTube kopyası yarım saat sürüyor** (iki geçiş, 11 + 19 dakika). Arka plan süresi baştan uzun verilmeli; yarıda kalırsa `teslim.py --ikinci` ilk geçişi tekrarlamaz. Telefon kopyası ile YouTube kopyası aynı anda değil sırayla çıkar.
 - **Altyazı bandı yerleşim çizilirken düşünülmeli.** Defterin alt sırası (kapıyı açan) altyazı açıkken kısmen kapanıyor; bunu bitmiş filme altyazı basınca gördüm. Tablo gibi duran sahnede en alttaki yazı karenin alt altıda birinin üstünde kalmalı.
+
+## Kullanıcı izledikten sonra (27 Aralık)
+- **"Güzel olmuş ama biraz da yoruldum izlerken … uzunluğu yordu, kötü olduğundan değil."** 19:21 yordu. Ölçünce: on altı bölümün on üçü dakikada 100–112 kelimeyle akıyor, on dokuz dakikada en uzun sessizlik 3,4 saniye, sahneler baştan sona ortalama sekiz saniyede bir değişiyor. Belki yalnız dakika değil, hiç değişmeyen tempo da yordu (benim yorumum, sınanmadı).
+- **Sonraki uzun filmde:** senaryo kilitlenmeden "bu olay çıksa ne eksilir" sorusu her satıra sorulsun; on dakikayı geçen filmde iki üç yerde sözsüz, tek görüntüyle duran bir nefes yazılsın. Kural değil, denenecek şey.
