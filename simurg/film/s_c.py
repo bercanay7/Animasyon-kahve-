@@ -43,6 +43,7 @@ def hel_c(): return dolgu_im('hel_c', 3000, 2000, HEL)
 def gelis(k): return Z['C01'][0]-1.1+.13*((k*7) % 19)
 def kare_c(t):
     c1, c2, c3, c4, c5 = (Z[i][0] for i in ('C01', 'C02', 'C03', 'C04', 'C05')); q0 = sm(t, c1-1.6, c1+1.6); z = .435+.565*q0; cx, cy = 960+20*math.sin(t*.4)*(1-q0), 540; w = sm(t, c2-.3, c2+1.3); z *= 1+.34*w; cy += 60*w; w = sm(t, kel('C02', 'Kaf')-.3, kel('C02', 'O bize')-.1); z *= 1-.32*w; cy += -170*w; w = sm(t, c4-.2, c4+1.2); z *= 1+.10*w; cy += 60*w; w = sm(t, kel('C04', 'Sonra'), kel('C04', 'Sonra')+1.4); z *= 1-.08*w; cy -= 90*w; w = sm(t, c5-.5, c5+.7); z *= 1+.62*w; cy += 250*w; cx += -190*w+40*sm(t, c5, c5+3)
+    w = sm(t, c3-.3, c3+1.3)*(1-sm(t, c4-.3, c4+.7)); cy -= 290*w; z *= 1+.06*w
     if 'D01' in Z: cx, cy, z = kam(t, (cx, cy, z), s_d.kam1())
     k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t
     if t < c1+1: son_ucanlar(c, t)
@@ -60,7 +61,7 @@ def kare_c(t):
             for j in range(d.n[0]):
                 for i in range(d.n[1]):
                     Y = d.Y[j, i]-OY; X = d.X[j, i]
-                    if Y < y-300*s-40: v = sm(t, c3-.2+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900, c3+.5+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900); d.olc[j, i] = 1-v if abs(X-960) > 200*s or Y < y-880*s else 1
+                    if Y < y-300*s-40: v = sm(t, c3-.2+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900, c3+.5+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900); d.olc[j, i] = 1-v if abs(X-960) > 130 or Y < y-760*s-150 else 1
     # yol
     ys = kel('C04', 'Sonra')-.2; yg = sm(t, ys, kel('C04', 'Yıllar')+1.0)
     if yg > 0: dal(c, YOL, 15, MER, yg, [(u_, z_, 74-34*u_, 20-8*u_, cc, None) for u_, z_, cc in zip(np.linspace(.05, .95, 22), [1, -1]*11, [ZUM, TUR]*11)], t)

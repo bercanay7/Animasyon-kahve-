@@ -87,7 +87,7 @@ def su_harabe(k, c, d, t):
         [yaprak(c, x+dx, kiyi(x)+8, -1.57+.3*(i % 3-1)+.05*math.sin(t*1.8+i), 95, 22, TUR, KOB, .3*(1 if i % 2 else -1)) for i, x in enumerate((1770, 2040, 2115, 2195, 2270, 2370))]
     if od: x, y, yn, pz, s = od; kus(c, 'ordek', x, y, s, yn, t=t, **pz); hx, hy = bas_yeri('ordek', x, y, s, yn, pz['egim'], dy=-1.0); j_ = max(0, t-(tp()-.62)); yatik(c, hx-6*yn+130*j_, hy-8-260*j_+620*j_*j_, .08*math.sin(t*4)+pz['egim']*.6*yn+3*j_, .92)
     if t > tp()+.1: yatik(c, 1560+40*(t-tp()), Y0-6+5*math.sin(t*2.2)+60*(1-min(1, (t-tp()-.1)*4)), .1*math.sin(t*1.9), 1.)
-    kem = sm(t, t0+.45, t0+1.75); kem > 0 and harabe(c, t, kem)
+    kem = sm(t, t0+.22, t0+1.6); kem > 0 and harabe(c, t, kem)
     # su
     X = np.linspace(-400, 3400, 90); dl = 5*np.sin(X*.021+t*1.8)+3*np.sin(X*.047-t*2.3); 
     for rr, tt in ((tl(), 6.), (t0, 26.)): u = t-rr; u > 0 and dl.__iadd__(-tt*math.exp(-u*1.6)*np.exp(-((abs(X-(YX if rr != t0 else X0))-u*420)/70)**2)*np.cos((abs(X-(YX if rr != t0 else X0))-u*420)/40))

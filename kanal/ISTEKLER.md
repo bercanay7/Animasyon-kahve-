@@ -9,6 +9,8 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 27 Ara | "Sıradaki filmin konusunu yine sen seç" → "Her şey sende ben karışmıyorum" (kullanıcı) | yapılıyor | **Simurg** seçildi: `analiz/2026-12-28-siradaki-film.md` (spoiler `simurg/`). Dal `video/simurg`. Senaryo kilitli (52 cümle, 4.370 karakter), pilot hazır; ses kredisi pilotla birlikte sorulur |
+| 27 Ara | "Hiç bilmeyen biri anlayacağı şekilde anlatalım mı (öneri)"; "uygulamak zorunda değilsin … yaratıcılığının önünde engel olmak istemiyorum" (kullanıcı; Simurg) | yapılıyor | Öneri alındı: metin hiç bilmeyen bir okura okutuldu, takıldığı yerler düzeltildi (`simurg/uretim_plani.md`) |
 | 27 Ara | "Sıradaki filmin konusunu yine sen seç" … "Yok ya sıfırdan sen araştır" (kullanıcı) | bitti (27 Ara) | İsa'nın hayatı ve "Büyük Engizisyoncu" elendi, bir daha açılmaz. Atlantis seçildi: `analiz/2026-12-27-siradaki-film-3.md` (spoiler `atlantis/`). Film, üç kapak, altyazı ve yayın metni teslim edildi; yayın günü kullanıcıda |
 | 27 Ara | "Onaylıyorum pilotta çok güzel olmuş" (kullanıcı; Atlantis, en çok 6.200 ElevenLabs kredisi) | kalıcı | Harcanan 5.408 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Pilot çok güzel olmuş eline sağlık krediyi onaylıyorum" (kullanıcı; Don Kişot, en çok 7.500 ElevenLabs kredisi) | kalıcı | Harcanan 6.252 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |

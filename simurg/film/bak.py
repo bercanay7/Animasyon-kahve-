@@ -13,5 +13,5 @@ if __name__ == '__main__':
     if '--n' in A: i = A.index('--n'); n = int(A[i+1]); del A[i:i+2]
     T = []
     for x in A[2:]: T += list(np.linspace(*[float(v) for v in x.split(':')[:2]], int(x.split(':')[2]))) if ':' in x else [float(x)]
-    with ProcessPoolExecutor(4) as p: O = list(p.map(_is, [(A[0], float(t), S) for t in T], chunksize=max(1, len(T)//8)))
+    with ProcessPoolExecutor(int(os.environ.get("ISLEM", 4))) as p: O = list(p.map(_is, [(A[0], float(t), S) for t in T], chunksize=max(1, len(T)//8)))
     O += [O[0]*0]*(-len(O) % n); cv2.imwrite(A[1], np.vstack([np.hstack(O[i:i+n]) for i in range(0, len(O), n)])[..., ::-1], [cv2.IMWRITE_JPEG_QUALITY, 90])
