@@ -43,7 +43,7 @@ function dkKafa(T, { g = .72, bak = [.4, 0], kas = 0, sip = 1, mig = 1, harf = 0
   c('dkSakal', M.zincir(M.yer(.075, .02, .030), M.dz(-cene * .12), M.yer(-.0, 0, 0))); c('dkBiyik', M.zincir(M.yer(.155, .122, .045), M.dz(cene * .1))); c('dkKas', M.zincir(M.yer(.092, .262, .036), M.dz(kas)));
   if (mig) { c('miger', M.zincir(M.yer(-.01, .028, .046), M.dz(.05))); c('siper', M.zincir(M.yer(-.07, .315, .085), M.dz(sip * 1.05 - .28), M.yer(.02, 0, 0))); } }
 // atlı. y: { t, hiz(koşu 0–1), faz, mizrak açısı, kol, govde, kafa... }
-function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA = .5, onA = 1.1, harf = 0, kalkan = 0, mizrak = 1, k = {}, atKaf = 0, boy = 0, atHarf = 0 } = {}) {
+function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA = .5, onA = 1.1, harf = 0, kalkan = 0, mizrak = 1, mizY = 0, k = {}, atKaf = 0, boy = 0, atHarf = 0 } = {}) {
   const c = (a, m, s = {}) => Motor.ciz(KP[a], m, s), P = 6.2832, sc = kos * .07 * Math.sin(faz * P) + yur * .018 * Math.sin(faz * 2 * P), eg = kos * .05 * Math.cos(faz * P);
   const A = M.zincir(T, M.yer(0, 1.16 + sc, 0), M.dz(eg)), at = { harf: atHarf };
   // bacaklar: [x, z, faz kayması]
@@ -58,7 +58,7 @@ function atli(T, { faz = 0, kos = 0, yur = 0, miz = .1, gov = 0, kaf = 0, kolA =
   if (kalkan) c('kalkan', M.zincir(A, M.yer(-.36, .06, .16), M.dy(.1)), h);
   const L = M.zincir(A, M.yer(.0, .22, .12), M.dz(.95)); c('dkBut', L, h); c('dkBaldir', M.zincir(L, M.yer(0, -.40, .02), M.dz(-.98 - kos * .1)), h);
   const K1 = M.zincir(G, M.yer(-.01, .62, .07), M.dz(kolA)); c('dkKol', K1, h); const O1 = M.zincir(K1, M.yer(0, -.30, .03), M.dz(onA)); 
-  if (mizrak) { const El = M.zincir(O1, M.yer(0, -.335, -.012)), e = M.nokta(El, [0, 0, 0]); const m = M.zincir(M.yer(...e), M.dy(Math.atan2(-T[2], T[0])), M.dz(miz)); c('mizrak', m, h); c('mizrakUc', m); }
+  if (mizrak) { const El = M.zincir(O1, M.yer(0, -.335, -.012)), e = M.nokta(El, [0, 0, 0]); const m = M.zincir(M.yer(e[0], e[1] - mizY, e[2]), M.dy(Math.atan2(-T[2], T[0])), M.dz(miz)); c('mizrak', m, h); c('mizrakUc', m); }
   c('dkOnkol', O1, h);
 }
 

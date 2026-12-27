@@ -32,9 +32,9 @@ const Motor = (() => {
     float pen=clamp((c.z-eng/n)*uGolY, .0006, .013);
     float g=0.; for(int i=0;i<16;i++) g+=texture(uSm, vec3(c.xy+R*PD[i]*pen, c.z-.0004-pen*.06)); for(int i=0;i<8;i++) g+=texture(uSm, vec3(c.xy-R*PD[i]*pen*.62, c.z-.0004-pen*.06)); return smoothstep(.02,.98,g/24.); }
   float acik(vec3 p, vec3 n){ // tepeden açıklık
-    vec4 s=uTV*vec4(p+n*.02,1.); vec3 c=s.xyz*.5+.5; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.) return 1.;
+    vec4 s=uTV*vec4(p+n*.06,1.); vec3 c=s.xyz*.5+.5; if(c.x<0.||c.x>1.||c.y<0.||c.y>1.) return 1.;
     float a=ign(gl_FragCoord.xy+17.)*6.2832; mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a)); float g=0.;
-    for(int i=0;i<7;i++){ float d=texture(uTmD,c.xy+R*PD[i*2+1]*.030).r; g+= (d<c.z-.004)? 1.-smoothstep(0.,.25,c.z-d)*.55-.25 : 1.; } return g/7.; }
+    for(int i=0;i<14;i++){ float d=texture(uTmD,c.xy+R*PD[i]*.030).r; g+= (d<c.z-.004)? 1.-smoothstep(0.,.25,c.z-d)*.55-.25 : 1.; } return g/14.; }
   void main(){
     if(vL.x<uKirp.x||vL.x>uKirp.y||vL.z<uKirp.z||vL.z>uKirp.w) discard;
     vec3 N=normalize(vN); vec3 Vd=uGoz-vP; float uz=length(Vd); Vd/=uz; if(dot(N,Vd)<0.) N=-N;

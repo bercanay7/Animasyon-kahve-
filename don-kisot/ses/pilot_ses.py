@@ -1,6 +1,6 @@
 """Pilotun müziği ve sesleri: baştan sona hesapla üretilir (Karplus-Strong gitar, kajon, kâğıt sesleri). Dış varlık yok."""
 import numpy as np, sys, wave
-SR=48000; T=57.5; N=int(SR*T); L=np.zeros(N+SR*4); R=np.zeros(N+SR*4); YL=np.zeros_like(L); YR=np.zeros_like(L); rg=np.random.default_rng(1605)
+SR=48000; T=56.0; N=int(SR*T); L=np.zeros(N+SR*4); R=np.zeros(N+SR*4); YL=np.zeros_like(L); YR=np.zeros_like(L); rg=np.random.default_rng(1605)
 from scipy.signal import lfilter, butter, sosfilt, fftconvolve
 def koy(x,t,g=1,p=0,y=.25):
     i=int(t*SR)
@@ -92,26 +92,26 @@ koy(vuv(.4,600,3500),35.0,.9,.1)
 # 35.6–36.6 kılıç havada: titreme
 for i in range(15): koy(tel(mid('E5'),.5,.6),35.55+i*.075,.05+.011*i if i<11 else .17-.02*(i-11),.15,.5)
 for n,t in (('B3',36.85),('G#3',37.15),('E3',37.5)): koy(tel(mid(n),2,.5),t,.28,0,.4)
-koy(vuv(.9,200,1500),37.6,.7); koy(tok(120,.3),38.88,1.0); koy(hisirti(.3,1200,8000,.8),38.85,1)
+koy(vuv(.35,500,3200),37.38,1.3); koy(vuv(.7,250,1600),37.55,.8); koy(tok(150,.3),38.35,1.1); koy(hisirti(.45,900,7000,.9),37.95,1); koy(tok(110,.25),38.36,.6)
 # 38.9 yol: tam tema, 3'lü tartı (ölçü 1.26 sn)
-O=1.26; t0=38.92; ak=['Am','Am','G','G','F','F','E','E','Am','G','F','E','Am','G']
+O=1.26; t0=38.92; ak=['Am','Am','G','G','F','F','E','E','Am','G','F','E']
 for i,a in enumerate(ak):
     t=t0+i*O; g=.17 if i<2 else .21; rasg(a,t,g,0,.010); rasg(a,t+O*.5,g*.55,1,.007); rasg(a,t+O*2/3,g*.7,0,.007); rasg(a,t+O*5/6,g*.5,1,.007); bas(AK[a][0],t,.36); koy(kajon(),t,.36); koy(kajon(1,1),t+O*.5,.22); koy(kajon(),t+O*2/3,.20); koy(alkis(),t+O/3,.16,-.4); koy(alkis(),t+O*5/6,.14,.4)
-ez=[('A4',2,.5),('B4',2.5,.5),('C5',3,.67),('D5',3.67,.33),('E5',4,1.5),('D5',5.5,.5),('C5',6,.5),('B4',6.5,.5),('E5',7,.6),('F5',8,.67),('E5',8.67,.33),('D5',9,.5),('C5',9.5,.5),('C5',10,.67),('D5',10.67,.33),('B4',11,1),('A4',12,.5),('C5',12.5,.5),('B4',13,.5),('D5',13.5,.5)]
+ez=[('A4',2,.5),('B4',2.5,.5),('C5',3,.67),('D5',3.67,.33),('E5',4,1.5),('D5',5.5,.5),('C5',6,.5),('B4',6.5,.5),('E5',7,.6),('F5',8,.67),('E5',8.67,.33),('D5',9,.5),('C5',9.5,.5),('C5',10,.67),('D5',10.67,.33),('B4',11,1),('A4',12,2)]
 ezgi(ez,t0,O,.36,.12)
-koy(vuv(1.2,120,900),39.5,1.5); koy(hisirti(1.0,700,6000,1.4),39.6,1); koy(tok(80,.4),40.7,.8)
+koy(vuv(.6,300,2000),38.95,.7,.3); koy(vuv(1.2,120,900),39.5,1.5); koy(hisirti(1.0,700,6000,1.4),39.6,1); koy(tok(80,.4),40.7,.8)
 koy(hisirti(4.5,1500,6500,.5),41.4,1,.5)
-for t in (42.9,45.3): koy(tok(330,.1),t+.12,.5); koy(hisirti(.25,2000,9000,.8),t,1)
+for t in (42.9,45.3,49.9): koy(tok(330,.1),t+.12,.5); koy(hisirti(.25,2000,9000,.8),t,1)
 # nal: kâğıt tıkırtı
 t=41.3
-while t<56.2:
+while t<54.8:
     s=1 if t<50 else kis if False else max(.2,1-(t-50)/7); koy(tok(260+rg.uniform(-20,20),.09),t,.17*s,.1,.15); koy(gur(.03,1200,5000,.001,3),t,.12*s,.1,.1)
     if t>48.4: koy(tok(360+rg.uniform(-20,20),.07),t+.17,.10*s,-.35,.15)
     t+=.3506
 # 56.5'e kapanış
-tE=t0+14*O
+tE=t0+12*O
 for i,a in enumerate(('F','E7')): arp(a,tE-0+i*.0,0.01,0) if False else None
-yayli(('A3','C4','E4','A4'),48.6,9.0,.09); arp('Am',tE,1.0,.24,(0,2,3,4,5,4)); 
+yayli(('A3','C4','E4','A4'),47.6,8.4,.09); arp('Am',tE,1.0,.24,(0,2,3,4,5,4)); 
 son=min(tE,56.56)
 # oda sesi ve karışım
 n=int(2.2*SR); tt=np.arange(n)/SR; ir=lambda s: sosfilt(butter(2,[180/(SR/2),5200/(SR/2)],'band',output='sos'),np.random.default_rng(s).normal(0,1,n))*np.exp(-tt*3.1)*np.minimum(1,tt/.012)
