@@ -3,7 +3,10 @@ Sahneler birbirine döner: 'don' taşlar yer değiştirir; 'dal' eski sahnedeki 
 from esya import *; from saat import *; import saat
 SAHNE = []; _d = {}
 def ekle(t0, f, gec=1.8, tur='don', kam=None, pen=None, yon=(1, 0), tohum=None, sinir=(-38, -38, 1958, 1118), **k): SAHNE.append(dict(sinir=sinir, t0=t0, f=f, gec=gec, tur=tur, kam=kam, pen=pen, yon=yon, tohum=tohum if tohum is not None else len(SAHNE)+3, k=k))
-def hazirla(): SAHNE.sort(key=lambda q: q['t0'])
+def hazirla():
+    SAHNE.sort(key=lambda q: q['t0'])
+    for q in SAHNE:                                               # duraklar zaman sırasında değilse kamera bir karede sıçrar (kelime araması cümledeki ilk benzeri bulmuştur)
+        K = q['kam'] if isinstance(q['kam'], (list, tuple)) else []; assert all(a[0] <= c[0]+1e-6 for a, c in zip(K, K[1:])), (q['f'].__name__, [round(k[0], 2) for k in K])
 def _sik(q, x, y, z, a=0.):
     """kamera sahnenin dışını göstermez; q['k']['sinir']: sahnenin sınırı ya da False"""
     B_ = q.get('sinir', (-38, -38, 1958, 1118))

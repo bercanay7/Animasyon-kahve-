@@ -88,3 +88,10 @@ Durum: [ ] bekliyor · [x] yapıldı, karede bakıldı · [-] uygulanmadı (nede
 - [x] 16:46 yıldızlı bedenin çizgisi boş bir örtü gibi kalıyordu: beden bütün hâlde dönüp mermer başa çevriliyor
 - [x] 5:06 kişinin gölgesi ayrı dönüp altın bir hayalet oluyordu: gölge kişiyle birlikte dönüyor
 - [x] 19:10 boşluğun altın çizgisi parçalanıp iki yüz gibi okunuyordu: yerinde sönüyor
+
+## Yerleştirilmiş film kare kare ölçüldü (`tekkare.py`, 27 Aralık)
+- [x] Yanıp sönen ya da yanlış yere girmiş tek kare yok
+- [x] 3:58, 4:34, 12:19 kamera bir karede sıçrıyordu: durak yanlış kelimeye bağlıydı ("Papa" yerine "papalığın"); doğru söze alındı, sıra artık film açılırken denetleniyor
+- [x] 7:10 kapı "Buraya kadar" derken açılıyordu: "Bu kez" sözünde açılıyor, gıcırtısı da oraya taşındı
+- [x] 8:48 kapı üç kez "Kimse onu" derken çalıyordu: "O da" sözünden hemen önce çalıyor, sesiyle aynı anda
+- [x] 4:51, 9:25, 10:08, 13:53, 14:14 geçişte büyük bir levha tek karede öne çıkıyordu: sekiz kareye yayıldı
