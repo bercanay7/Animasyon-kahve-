@@ -80,13 +80,13 @@ def kalem(c, x, y, a=-38, k=1., kim='platon', t=0., omuz=None, er=False):
         c.drawPath(serit([(x, y), (x+20*k*C, y+20*k*S_), (x+300*k*math.cos(r3), y+300*k*math.sin(r3))], (1.2*k, 8*k, 7*k), 20), duz('bal')); ince(c, [(x+24*k*C, y+24*k*S_), (x+290*k*math.cos(r3), y+290*k*math.sin(r3))], 'toprak', (.8, 2, .8)); c.drawPath(serit([(x, y), (x+26*k*C, y+26*k*S_)], (1.*k, 6*k), 8), duz('is_'))
     o = omuz or (max(2140, x+760*k), max(y+330*k, 620)); W_ = (ux+62*k, uy+74*k); _yazan_el(c, (x+84*k*C, y+84*k*S_), (W_[0]-4*k, W_[1]-4*k), KIM[kim]['ten'], ciz_)
     c.save(); c.translate(ux, uy); c.scale(2.3*k, 2.3*k); kol(c, kim, ((o[0]-ux)/2.3/k, (o[1]-uy)/2.3/k), (62/2.3, 74/2.3), -1, L=(250, 230), w=(46, 36, 21), elsiz=True, er=er); c.restore()
-def kivrik(c, x, y, h, yon=1, t=0., s=0, n=4, pal=None, kenar=('krem', 'acik'), a=1., en=1., kal=1.):
+def kivrik(c, x, y, h, yon=1, t=0., s=0, n=4, pal=None, kenar=('krem', 'acik'), a=1., en=1., kal=1., kopuk=1.):
     """kıvrılıp devrilen dalga; ucu (x,y) tarafında, yüksekliği h. yon=1: sola bakar"""
     if h < 6: return
     P0 = [(.98, .06), (.90, -.36), (.70, -.84), (.40, -1.0), (.13, -.90), (.0, -.64), (.045, -.45)]; w0 = (.22, .23, .17, .108, .066, .030, .003); pal = pal or (DENIZ, ('turkuaz', 'mavi', 'acik', 'lacivert', 'yesim')); so = .02*math.sin(t*1.7+s)
     for i in range(n):
         q = 1-i*.13; P = [(x+yon*h*en*(px*(1-.10*i)+.17*i+so*py), y+h*py*q) for px, py in P0]; c.drawPath(serit(P, [g*h*q*(1+(kal-1)*(j < 3))*((0, .55, 1.05, 1.2, 1.1, 1, 1)[j] if i else 1) for j, g in enumerate(w0)], 50), boya('dalga', pal[i % len(pal)], max(.45, .9*h/700), -40*yon, t*60, i*90+s*37)); c.drawPath(serit([(X-yon*.006*h, Y-.006*h) for X, Y in P], [z*max(.5, h/600)*q for z in (3, 5, 6, 7, 6, 5, 1)], 50), duz(kenar[i % 2], a))
-    for i in range(7): f = t*2.6+i*1.9+s; q = (f*.35) % 1; koy(c, daire(x+yon*h*(.02+.05*math.sin(i*2.2))-yon*q*.14*h, y-h*(.52-.10*i/7)+q*q*.34*h, (.017+.010*(i % 3))*h*(1-q*.6)), duz(kenar[0], min(1, 3*(1-q))))
+    for i in range(7): f = t*2.6+i*1.9+s; q = (f*.35) % 1; koy(c, daire(x+yon*h*(.02+.05*math.sin(i*2.2))-yon*q*.14*h, y-h*(.52-.10*i/7)+q*q*.34*h, (.017+.010*(i % 3))*h*kopuk*(1-q*.6)), duz(kenar[0], min(1, 3*(1-q))))
 # ---- yazı şeridi, tomar
 def tomar(c, x, y, w, h, u, dolu=0., t=0., s=0):
     """aşağı açılan papirüs; dolu=0 boş"""
