@@ -88,8 +88,8 @@ Oysa hikâye onun için anlatılmıştı.
 Atlantis'i anlatan tek bir kaynağımız var:
 
 23
-00:01:10,950 --> 00:01:14,365
-Platon'un iki bin dört yüz yıl
+00:01:10,950 --> 00:01:14,270
+Platon'un 2.400 yıl
 önce yazdığı bir kitap.
 
 24
@@ -176,8 +176,8 @@ tapınaklarda saklanmıştı.
 
 42
 00:02:21,710 --> 00:02:25,110
-Rahip dokuz bin yıl
-öncesini anlatmaya başladı.
+Rahip 9.000 yıl öncesini
+anlatmaya başladı.
 
 43
 00:02:28,370 --> 00:02:32,370
@@ -290,8 +290,8 @@ yapmamışken savaş açtılar.
 
 67
 00:04:10,520 --> 00:04:14,850
-Yalnız başkentten on bin savaş
-arabası, bin iki yüz gemi.
+Yalnız başkentten 10.000
+savaş arabası, 1.200 gemi.
 
 68
 00:04:15,240 --> 00:04:19,120
@@ -307,9 +307,9 @@ Kalanını tek hamlede alacaklardı.
 Karşılarına birinci şehir çıktı.
 
 71
-00:04:26,670 --> 00:04:29,710
-Kadınlı erkekli yirmi
-bin kadar savaşçısı vardı.
+00:04:26,670 --> 00:04:29,640
+Kadınlı erkekli 20.000
+kadar savaşçısı vardı.
 
 72
 00:04:29,870 --> 00:04:31,222

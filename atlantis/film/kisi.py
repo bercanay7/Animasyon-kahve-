@@ -8,7 +8,7 @@ KIM = dict(
     dede=dict(ten='ten', sac=('beyaz', 'kalay', 'krem', 'gumus', 'kum'), sakal=1.45, sacb='seyrek', bez=('zeytin', 'fistik', 'krem', 'yesil', 'zeytin'), kenar='krem', yas=1.3, zayif=1),
     cocuk=dict(ten='ten', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=0, sacb='cocuk', bez=('krem', 'beyaz', 'kum', 'gul', 'krem'), kenar='nar', yas=0, genc=1),
     kiz=dict(ten='ten', sac=('is_', 'toprak', 'asi', 'mor', 'is_'), sakal=0, sacb='uzun', bez=('beyaz', 'gul', 'krem', 'acik', 'beyaz'), kenar='mercan', yas=0, genc=.6),
-    kral=dict(ten='ten2', sac=('is_', 'toprak', 'mor', 'asi', 'is_'), sakal=.8, sacb='uzun', tac=True, bez=('civit', 'gece', 'lacivert', 'mavi', 'civit'), kenar='altin', yas=.2),
+    kral=dict(ten='ten2', sac=('is_', 'is_', 'mor', 'kalay', 'is_'), sakal=.62, sacb='kivir', tac=True, bez=('civit', 'gece', 'lacivert', 'mavi', 'civit'), kenar='altin', yas=.2),
     er=dict(ten='ten', sac=('toprak', 'is_', 'bal', 'asi', 'toprak'), sakal=.45, sacb='kisa', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=.1),
     kadin=dict(ten='ten', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=0, sacb='topuz', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=0),
     coban=dict(ten='tenk', sac=('kum', 'krem', 'toprak', 'beyaz', 'kum'), sakal=.7, sacb='kulah', bez=('kum', 'krem', 'toprak', 'bal', 'kum'), kenar='toprak', yas=.7))
@@ -65,7 +65,7 @@ def _sac(c, k, kim, T, ko, ac, j):
         koy(c, yol(H), _tel(k, 70, .26), [(S[1], 2.6), (S[2], 1.)], None)
         for i in range(6): u = i/5; ince(c, [(-22+20*u, -50-8*u), (2+16*u, -62+10*u), (24+12*u, -34+26*u)], S[2] if i % 2 else S[4], (.3, 1.8, .3), .9)
         if b == 'kivir':
-            for x, q, r in [(-28, -50, 8), (-15, -62, 9), (2, -69, 10), (19, -65, 10), (33, -51, 10), (41, -33, 9.5), (42, -14, 9), (37, 5, 9), (30, 20, 8), (-14, -46, 7), (2, -52, 8.5), (18, -46, 9), (29, -32, 9), (29, -14, 8), (8, -33, 7)]: lule(c, x, q, r*.86, S, x*.13+q*.07)
+            for x, q, r in [(-28, -50, 8), (-15, -62, 9), (2, -69, 10), (19, -65, 10), (33, -51, 10), (41, -33, 9.5), (42, -14, 9), (37, 5, 9), (30, 20, 8), (50, 0, 9), (50, 15, 9), (44, 29, 8.5), (35, 33, 7), (-14, -46, 7), (2, -52, 8.5), (18, -46, 9), (29, -32, 9), (29, -14, 8), (8, -33, 7)]: lule(c, x, q, r*.86, S, x*.13+q*.07)
     if b == 'seyrek': koy(c, yol([(10, -40), (24, -34), (24, 10), (34, 24), (42, 4), (42, -24), (32, -44)]), _tel(k, 80, .26), [(S[1], 2)], None)
     if b == 'kulah': koy(c, yol([(-36, -32), (-34, -54), (-8, -78), (24, -74), (44, -44), (44, -14), (20, -24), (-10, -28)]), boya('ince', ('kum', 'krem', 'bal', 'toprak', 'krem'), .5), [('krem', 5), ('bal', 2.4)], ('toprak', 1.4))
     if k.get('bant'): koy(c, yol([(-35, -40), (-10, -49), (20, -45), (43, -30), (42, -23), (20, -37), (-10, -41), (-35.6, -32)]), duz(k['bant']), [('isik', 2.2)], ('tunc', .8))

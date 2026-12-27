@@ -7,7 +7,7 @@ def kart(k, t):
     c = k.c; kagit_zemin(c, k.S); c.save(); c.translate(1400, 540); c.scale(.98, .98); halkali(c, 40.); c.restore(); c.drawPath(daire(1400, 540, 420), skia.Paint(AntiAlias=True, Color=ren('#f4ead2', .22)))
     yazi(c, 'ATLANTİS', 500, 566, 176, boya('gelgit', ('civit', 'lacivert', 'mavi', 'civit', 'turkuaz'), .8, 0, 0, t*0)); ince(c, [(180, 632), (500, 640), (820, 630)], 'asi', (.6, 3.2, .6))
     a = Z['B01'][0]; u = ara(t, a-2.4, a-1.0)                                                                       # kalem gelir, mürekkebi damlatır
-    if u > 0 and t < a+2: kalem(c, 960+500*(1-u), 500-360*(1-u)+4*math.sin(t*2), -42, 1.)
+    if u > 0 and t < a+2: q = yumusak(u); kalem(c, 960+1450*(1-q), 500-420*(1-q)+4*math.sin(t*2), -42, 1.)
 def murekkep(k, t):
     """damladan ada çıkar: tek kaynak bir kalemin ucudur; başka tomarlar boş; kitap yarım"""
     c = k.c; a, b = Z['B01']; kagit_zemin(c, k.S); q1, q2 = kel('B01', 'Platon'), kel('B01', 'Üstelik'); u = .06+.94*yumusak((t-a-.6)/(q2-a+.4)); on = kel('B01', 'Ondan'); X = 1290
@@ -32,8 +32,8 @@ def kiyi(k, t):
                 x = 130+j*98+r.uniform(-14, 14); y = 700-34*math.sin(j*1.9+i)+(j % 2)*56; v = adim(t, a+j*.09, a+.5+j*.09); bat_ = d
                 if i < 3: c.save(); c.translate(0, 0); bel(c, v, x, y, lambda: (tapinak(c, x, y, 1.25, 'krem', YAPI[i][0], 5, 90, 46) if j == 4 else ev(c, x, y, 2.6+.5*(j % 3 == 0), *YAPI[i], ters=j % 2 > 0))); c.restore()
                 else: v > 0 and _oyuncak(c, x, y-60*(1-cik(v)), 1., j)
-    if t > T[3][0]-.2:                                                                                                                  # çocuk eli son evleri kurar
-        a = T[3][0]; j = min(8, (t-a)/.09/6); h = ara(t, a-.2, a+.4); g = ara(t, a+4.6, a+6); X = 160+j*98; c.save(); c.translate(X-20+90*math.sin(t*3)*.12, 560-16*abs(math.sin(t*5.2))-(1-h)*700-g*760); c.scale(2.1, 2.1); kol(c, 'cocuk', (-330, -215), (0, 0), -1, L=(210, 200), w=(40, 30, 21), poz='tut', ela=0, elters=False); c.restore()
+    if t > T[3][0]-.2:                                                                                                                  # çocuk eli son evleri kurar; aşağıdan gelir, gökten gelen el tanrı eli gibi okunuyordu
+        a = T[3][0]; j = min(8, (t-a)/.09/6); h = ara(t, a-.2, a+.4); g = ara(t, a+4.6, a+6); X = 160+j*98; c.save(); c.translate(X-20+90*math.sin(t*3)*.12, 650-14*abs(math.sin(t*5.2))+(1-h)*700+g*760); c.scale(2.1, 2.1); kol(c, 'cocuk', (-250, 330), (0, 0), 1, L=(210, 200), w=(40, 30, 21), poz='tut', ela=0, elters=False); c.restore()
     y0 = 860-330*su_; dalgalar(c, t, y0, n=5, dy=70, hiz=1+su_*.5)
     if su_ > .02:                                                                                                                       # köpüklü tepe
         for i in range(12): x = -40+i*180+30*math.sin(t*1.4+i); r_ = (34+16*math.sin(i*2.3))*su_; c.drawPath(serit(yay(x, y0-10+12*math.sin(x*.005+t), r_, 160, 420, 1.), (2, 7, 5, 1), 18), duz('krem'))

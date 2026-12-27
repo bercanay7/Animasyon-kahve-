@@ -43,11 +43,12 @@ def araba(c, x, y, k, t, s, renk='altin', kisi='civit', atr='bal'):
 # ---- kâğıt üstünde mürekkep plan
 def plan(c, cx, cy, k, u, renk='civit', yarim_=True, w=4., t=0.):
     """Platon'un çizdiği ada: halkalar içten dışa, köprü, kanal, ölçü çentikleri; en dış halka yarım kalır. Kalemin ucunu döndürür."""
-    H_ = [(54, 0, 360), (92, 20, 360), (136, 60, 360), (182, 100, 360), (236, 140, 205 if yarim_ else 360)]; top = sum(r*a for r, _, a in H_); g = u*top; uc = None
+    H_ = [(54, 0, 360), (92, 20, 360), (136, 60, 360), (182, 100, 360), (236, 140, 205 if yarim_ else 360)]; bas_ = lambda i: yay(cx, cy, H_[i][0]*k, H_[i][1], H_[i][1]+1, titre=1.3, s=i*2.1, n=2)[0]; ATLA = 2600.; top = sum(r*a for r, _, a in H_)+ATLA*(len(H_)-1); g = u*top; uc = None      # ATLA: kalem kalkıp öteki halkaya geçer
     for i, (r, a0, a) in enumerate(H_):
         v = min(1, max(0, g/(r*a))); g -= r*a
         if v <= 0: break
         P = yay(cx, cy, r*k, a0, a0+a*v, titre=1.3, s=i*2.1, n=max(4, int(a*v/7)+2)); c.drawPath(serit(P, (w*.4, w*.62, w*.5, w*.66, w*.34), max(12, len(P)*2)), duz(renk)); uc = P[-1]
+        if g > 0 and i < len(H_)-1: q = yumusak(g/ATLA); n_ = bas_(i+1); uc = (P[-1][0]*(1-q)+n_[0]*q+16*k*math.sin(math.pi*min(1, q)), P[-1][1]*(1-q)+n_[1]*q-26*k*math.sin(math.pi*min(1, q))); g -= ATLA
     q = ara(u, .30, .42)
     if q > 0: [c.drawPath(yol([(cx+x*k, cy+20*k, 1), (cx+x*k, cy-14*k*q, 1), (cx+(x+17)*k, cy-(34)*k*q, 1), (cx+(x+34)*k, cy-14*k*q, 1), (cx+(x+34)*k, cy+20*k, 1)]), skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w*.8, Color=ren(renk))) for x in (-17,)]
     q = ara(u, .55, .72)
@@ -80,9 +81,9 @@ def coban_(c, x, y, k, t, renk='toprak', ters=False):
     yer(c, x, y, k, 0, ters); insan(c, 0, 0, 1., renk, t, 0, 0, sac='kum'); c.drawPath(yol([(-6, -36), (-1, -45), (6, -37), (3, -34)]), duz('kum')); ciz(c, cizgi([(-13, 0), (-12, -30), (-11, -43), (-16, -48), (-20, -43)]), 'toprak', 1.7); koy(c, daire(-11.6, -20, 2), duz('ten')); c.restore()
 def oturan(c, x, y, k, renk, isikr, yon=1, altin=0., t=0., s=0, tac=0., el_=0.):
     """yerde oturan kral: tek damla lacivert; ortaya bakan yanı közle aydınlanır"""
-    n = 1.2*math.sin(t*.9+s); yer(c, x, y, k, 0, yon < 0); r2 = kar(renk, 'altin', altin); G = yol([(-66, 0), (-58, -30), (-30, -74-n), (-6, -92-n), (14, -90-n), (36, -66-n), (58, -30), (72, -2), (4, 8)]); koy(c, G, duz(r2) if altin < .5 else boya('kumlu', ALTIN, .4), [(kar(r2, 'mavi' if altin < .5 else 'isik', .35), 5), (r2, 3)], ('gece' if altin < .5 else 'tunc', 1.6))
+    n = 1.2*math.sin(t*.9+s); yer(c, x, y, k, 0, yon < 0); r2 = kar(renk, 'altin', altin); G = yol([(-58, 0), (-60, -24), (-47, -62-n), (-24, -90-n), (18, -92-n), (46, -64-n), (60, -26), (68, -2), (4, 8)]); koy(c, G, duz(r2) if altin < .5 else boya('kumlu', ALTIN, .4), [(kar(r2, 'mavi' if altin < .5 else 'isik', .35), 5), (r2, 3)], ('gece' if altin < .5 else 'tunc', 1.6))
     for i in range(4): ince(c, [(-10+i*10, -78-n), (-22+i*22, -40), (-34+i*30, -4)], kar(r2, 'gece' if altin < .5 else 'toprak', .5), (.3, 2, .6))
-    c.drawPath(serit([(20, -88-n), (42, -60-n), (62, -28), (72, -4)], (1, 5, 5, 1), 18), duz(isikr, .85)); koy(c, daire(8, -112-n, 17, 20), duz(kar('ten2', isikr, .25)), (), ('is_', 1)); c.drawPath(yol([(-8, -118-n), (-6, -134-n), (12, -138-n), (24, -128-n), (12, -122-n), (4, -108-n), (6, -92-n), (-4, -92-n), (-11, -104-n)]), duz('is_')); c.drawPath(yol([(8, -104-n), (24, -106-n), (24, -92-n), (12, -84-n)]), duz(kar('is_', isikr, .18))); c.drawPath(serit([(24, -122-n), (26, -112-n), (24, -104-n)], (.5, 2.4, .5), 8), duz(isikr, .9))
+    c.drawPath(serit([(22, -90-n), (47, -62-n), (61, -26), (68, -4)], (1, 5, 5, 1), 18), duz(isikr, .85)); koy(c, daire(8, -112-n, 17, 20), duz(kar('ten2', isikr, .25)), (), ('is_', 1)); c.drawPath(yol([(-8, -118-n), (-6, -134-n), (12, -138-n), (24, -128-n), (12, -122-n), (4, -108-n), (6, -92-n), (-4, -92-n), (-11, -104-n)]), duz('is_')); c.drawPath(yol([(8, -104-n), (24, -106-n), (24, -92-n), (12, -84-n)]), duz(kar('is_', isikr, .18))); c.drawPath(serit([(24, -122-n), (26, -112-n), (24, -104-n)], (.5, 2.4, .5), 8), duz(isikr, .9))
     if tac > 0: koy(c, yol([(-10, -128-n, 1), (-14, -128-22*tac-n, 1), (-2, -138-8*tac-n), (6, -138-24*tac-n, 1), (14, -138-6*tac-n), (28, -132-20*tac-n, 1), (26, -124-n, 1)]), duz('altin'), [('isik', 2)], ('tunc', 1))
     if el_ > 0: c.drawPath(serit([(30, -58-n), (62, -62-n-20*el_), (62+48*el_, -66-n-26*el_)], (9, 8, 6), 14), duz(kar(r2, 'is_', .15))); koy(c, daire(66+48*el_, -67-n-27*el_, 7, 6), duz('ten2'))
     c.restore()

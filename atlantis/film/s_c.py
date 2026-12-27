@@ -105,7 +105,7 @@ def on_el(k, t):
         if v <= 0: continue
         X = 960-yon*(112+(j*37) % 40); c.save(); c.translate(X-yon*(1-v)*1000, y+3*math.sin(t*1.1+i)+(1-v)*60); c.scale(-2.05*yon, 2.05); kol(c, 'kral', (440, (-64, 10, 50, 80, 110)[j]*.6), (0, 0), 1 if j > 1 else -1, L=(240, 225), w=(46, 37, 26), poz='acik', elk=1.35, elters=j % 2 > 0); c.restore()
     isik_hale(c, 960, 540, 420, 'isik', .30*pr*ara(t, ya, ya+1.)); c.restore()
-KON = [(math.radians(18+i*36), i) for i in range(10)]
+KON = [(math.radians(i*36), i) for i in range(10)]      # hiçbir baş közün tam önünde durmasın (hale gibi okunuyordu)
 def yargi(k, t, altin=None):
     """karanlıkta yere oturmuş on kral, ortada köz"""
     c = k.c; a, b = Z['C06']; so = kel('C06', 'söndürür'); u = ara(t, a-.5, b); g = altin(t) if altin else 0.; c.drawPaint(boya('kumas', ('gece', 'gece', 'civit', 'gece', 'civit'), 2., 0)); z = 1.0+.13*u; c.save(); c.translate(960, 590); c.scale(z, z); c.translate(-960, -590)

@@ -3,7 +3,7 @@ import json, os, re, sys
 K = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, K+'/ses'); import bolumler as B
 _z = json.load(open(K+'/ses/zaman.json')); D = float(_z.pop('_D')[0]); Z = dict(Z=list(_z), W={i: [(0, a, b) for a, b in v[2]] for i, v in _z.items()}, SOZ=B.SOZ)
 BAGLI = set('ki da de için gibi kadar var yok eder etti edip ederdi oldu olur olmuş mi mı mu mü mıydı miydi muydu bile ile diye dedi ise ne'.split()); ACIK = set('yirmi dokuz yüz bir ya en daha o bu şu her hiç çok iki üç dört on ne ilk tek ve ama kendi bütün eski sana seni beni son yeni'.split())
-SAYI = []
+SAYI = [('iki bin dört yüz yıl', '2.400 yıl'), ('dokuz bin yıl', '9.000 yıl'), ('on bin savaş arabası', '10.000 savaş arabası'), ('bin iki yüz gemi', '1.200 gemi'), ('yirmi bin kadar', '20.000 kadar')]
 def rakam(x):
     for a, b in SAYI: x = x.replace(a, b)
     return x
