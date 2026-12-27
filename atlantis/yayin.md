@@ -31,7 +31,7 @@ Platon, Timaios 20d–26e ve Kritias 108e–121c (Benjamin Jowett çevirisi, Pro
 Plutarkhos, Solon'un Hayatı 25–26 ve 31–32 (Dryden ve Clough çevirisi, Project Gutenberg 674)
 Thukydides, Peloponnesos Savaşı 2.13, 6.6 ve 7.87 (Richard Crawley çevirisi, Project Gutenberg 7142)
 Pierre Vidal-Naquet, The Atlantis Story: A Short History of Plato's Myth, 2007
-Türkçe cümleler bizim aktarımımız, basılı bir çeviriden alınmadı.
+Türkçe cümleler bizim aktarımımız, basılı bir çeviriden alınmadı; rahibin sözleri Platon'un metninin kısaltılmışıdır. Solon'un anlattığı büyük tufan, Yunan mitindeki Deukalion tufanı.
 
 Görüntüler ve ses
 Film ebruyla anlatılıyor: su üstünde yüzen boya. Bütün resimler bu film için kodla çizildi. Kişilerin yüzleri ve sahneler canlandırmadır, Platon'un ya da Solon'un gerçek görünüşünü bilmiyoruz. Müzik ve su sesleri bu film için kodla yazıldı. Anlatım yapay zekâ sesi (ElevenLabs).
@@ -65,5 +65,5 @@ atlantis, atlantis kayıp şehir, platon, atlantis efsanesi, atlantis gerçek mi
 3. Oynatma listesi: mitoloji ya da "Kitapların Sorduğu Sorular", hangisi sana uygunsa. Kitle: çocuklara özel değil.
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Atlantis - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 7 saniye (8:27'den sona). Film bilerek yarıda kesilir ve susar; ekrandaki tek cümleyi kapatma: videoyu ve abone düğmesini altta, iki yana koy.
+6. Bitiş ekranı: son 7 saniye (8:27'den sona). Film bilerek yarıda kesilir ve susar; ekranda boş bir sayfa kalır. Videoyu ve abone düğmesini bu boş yere, yarım satırın altına koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

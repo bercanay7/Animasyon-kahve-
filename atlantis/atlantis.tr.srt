@@ -149,7 +149,7 @@ Aranızda bir tane bile yaşlı yok.”
 
 36
 00:02:01,490 --> 00:02:03,940
-Siz tek bir tufan hatırlıyorsunuz.
+“Siz tek bir tufan hatırlıyorsunuz.
 
 37
 00:02:03,990 --> 00:02:06,120
@@ -167,7 +167,7 @@ Dağdaki çobanlar kaldı.
 40
 00:02:12,590 --> 00:02:16,020
 Siz de her seferinde
-çocuk gibi baştan başladınız.
+çocuk gibi baştan başladınız.”
 
 41
 00:02:17,480 --> 00:02:21,410

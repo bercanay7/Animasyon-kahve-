@@ -29,7 +29,7 @@ def parcala(m):
         else: O.append((a, e))
     return O
 RAKAM = set('on bin iki yüz yirmi'.split()); _I = None
-SANCO = {'B05', 'D07'}  # rahibin ağzından söylenenler tırnak içinde
+SANCO = {'B05', 'B06', 'D07'}  # rahibin ağzından söylenenler tırnak içinde
 ts = lambda t: (lambda q: f'{q//3600000:02d}:{q//60000 % 60:02d}:{q//1000 % 60:02d},{q % 1000:03d}')(int(round(max(0, t)*1000)))
 def srt():
     global _I; L = []
