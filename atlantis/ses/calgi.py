@@ -74,6 +74,6 @@ def bitir(yol, hedef=-16., soz=None, efk=1., mzk=1., kis=.42):
     [x.__iadd__(y) for x, y in zip(A, B)]; del B; yl, yr = yanki(A[2], A[3]); L, R = A[0]+yl, A[1]+yr; del A, yl, yr
     if soz is not None: L, R = L+v, R+v
     L, R = [sosfilt(butter(2, 32/(SR/2), 'high', output='sos'), x)[:M['N']] for x in (L, R)]; X = np.stack([L, R]).astype(np.float32); del L, R; k = int(.4*SR); p = sum(np.add.reduceat(sosfilt(butter(2, 90/(SR/2), 'high', output='sos'), x)**2, np.arange(0, len(x), k))/k for x in X); p = p[p > 10**(-7)]; p = p[p > .1*p.mean()]; g = 10**((hedef+.7-10*np.log10(p.mean()))/20); X *= g
-    t = .84; a = np.abs(X).max(0); e = maximum_filter1d(np.maximum(1, a/t), 480); e = np.convolve(e, np.ones(480)/480, 'same'); X = np.clip(X/np.maximum(e, 1), -.87, .87); f = int(.02*SR); X[:, :f] *= np.linspace(0, 1, f); X[:, -int(1.2*SR):] *= np.linspace(1, 0, int(1.2*SR))
+    t = .74; a = np.abs(X).max(0); e = maximum_filter1d(np.maximum(1, a/t), 480); e = np.convolve(e, np.ones(480)/480, 'same'); X = np.clip(X/np.maximum(e, 1), -.78, .78); f = int(.02*SR); X[:, :f] *= np.linspace(0, 1, f); X[:, -int(1.2*SR):] *= np.linspace(1, 0, int(1.2*SR))
     with wave.open(yol, 'wb') as o: o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((X.T*32767).astype('<i2').tobytes())
     return X

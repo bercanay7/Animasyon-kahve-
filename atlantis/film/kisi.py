@@ -8,7 +8,7 @@ KIM = dict(
     dede=dict(ten='ten', sac=('beyaz', 'kalay', 'krem', 'gumus', 'kum'), sakal=1.45, sacb='seyrek', bez=('zeytin', 'fistik', 'krem', 'yesil', 'zeytin'), kenar='krem', yas=1.3, zayif=1),
     cocuk=dict(ten='ten', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=0, sacb='cocuk', bez=('krem', 'beyaz', 'kum', 'gul', 'krem'), kenar='nar', yas=0, genc=1),
     kiz=dict(ten='ten', sac=('is_', 'toprak', 'asi', 'mor', 'is_'), sakal=0, sacb='uzun', bez=('beyaz', 'gul', 'krem', 'acik', 'beyaz'), kenar='mercan', yas=0, genc=.6),
-    kral=dict(ten='ten2', sac=('is_', 'is_', 'mor', 'kalay', 'is_'), sakal=.62, sacb='kivir', tac=True, bez=('civit', 'gece', 'lacivert', 'mavi', 'civit'), kenar='altin', yas=.2),
+    kral=dict(ten='ten', sac=('is_', 'is_', 'toprak', 'kalay', 'is_'), sakal=.7, sacb='kisa', tac=True, bez=('civit', 'gece', 'lacivert', 'mavi', 'civit'), kenar='altin', yas=.2),
     er=dict(ten='ten', sac=('toprak', 'is_', 'bal', 'asi', 'toprak'), sakal=.45, sacb='kisa', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=.1),
     kadin=dict(ten='ten', sac=('toprak', 'is_', 'asi', 'bal', 'toprak'), sakal=0, sacb='topuz', migfer=True, bez=('kiremit', 'asi', 'bal', 'kum', 'kiremit'), kenar='krem', yas=0),
     coban=dict(ten='tenk', sac=('kum', 'krem', 'toprak', 'beyaz', 'kum'), sakal=.7, sacb='kulah', bez=('kum', 'krem', 'toprak', 'bal', 'kum'), kenar='toprak', yas=.7))
@@ -88,8 +88,8 @@ def govde(c, kim, gen=1., nefes=0.):
     c.restore()
     Y = cizgi([(-30*min(1, g), 100-n), (-12, 120-n), (10, 128-n), (34, 118-n), (52, 96-n)]); ciz(c, Y, k['kenar'], 7); ciz(c, Y, 'krem', 1.6)
 def bogaz(c, kim, n=0.):
-    k = KIM[kim]; T = k['ten']; ko = kar(T, 'asi', .45); koy(c, yol([(-6, 34), (-6, 66), (-18, 92), (-44, 112-n), (-20, 150), (50, 150), (70, 108-n), (44, 88), *(((32, 58), (30, 10)) if k['sac'] else ((26, 60), (15, 26)))]), boya('hafif', (T, kar(T, 'krem', .14), kar(T, 'gul', .2), kar(T, 'bal', .2), T), .34, 20, 30, 10, goz=20), [(ko, 1.2)])
-    c.drawPath(yol([(-8, 44), (30, 10) if k['sac'] else (15, 27), (32, 40) if k['sac'] else (24, 48), (10, 66), (-8, 72)]), duz(ko, .4)); k.get('zayif') and cizgiler(c, [(2, 66), (0, 88), (-8, 108)], [(26, 60), (28, 86), (26, 110)], 3, ko)
+    k = KIM[kim]; T = k['ten']; ko = kar(T, 'asi', .45); koy(c, yol([(-6, 34), (-6, 66), (-18, 92), (-44, 112-n), (-20, 150), (50, 150), (70, 108-n), (44, 88), *(((33, 60), (31, 36), (24, 6, 1)) if k['sac'] else ((26, 60), (15, 26)))]), boya('hafif', (T, kar(T, 'krem', .14), kar(T, 'gul', .2), kar(T, 'bal', .2), T), .34, 20, 30, 10, goz=20), [(ko, 1.2)])
+    c.drawPath(yol([(-8, 44), (25, 12) if k['sac'] else (15, 27), (32, 40) if k['sac'] else (24, 48), (10, 66), (-8, 72)]), duz(ko, .4)); k.get('zayif') and cizgiler(c, [(2, 66), (0, 88), (-8, 108)], [(26, 60), (28, 86), (26, 110)], 3, ko)
 ELLER = dict(acik=([(6, -12), (-10, -15), (-27, -14), (-46, -11), (-62, -6), (-61, -1.5), (-48, -1), (-60, 3), (-58, 7), (-44, 6), (-52, 10), (-48, 13.6), (-32, 12), (-22, 13), (-14, 23), (-8, 25), (-5, 17), (6, 12)], [[(-46, -1), (-28, -2)], [(-44, 6), (-28, 4)]]),
     isaret=([(6, -12), (-12, -15), (-30, -14), (-50, -12.6), (-68, -10), (-69, -5.4), (-50, -4.6), (-34, -4), (-36, 3), (-32, 9), (-22, 13), (-8, 13), (6, 12)], [[(-34, -3), (-20, -3)], [(-35, 3), (-21, 3)]]),
     tut=([(6, -12), (-10, -16), (-26, -15), (-34, -6), (-33, 6), (-26, 14), (-10, 15), (6, 12)], [[(-32, -7), (-18, -7)], [(-34, 0), (-18, 0)], [(-32, 7), (-18, 7)]]))
