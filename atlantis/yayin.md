@@ -44,12 +44,21 @@ Film ebruyla anlatılıyor: su üstünde yüzen boya. Bütün resimler bu film i
 Platon'un kitabı gerçekten bu sözle biter. Neden yarım kaldığını bilmiyoruz; yazmayı bırakmış da olabilir, gerisi kaybolmuş da.
 Atlantis'i Platon'dan önce anan tek satır bugüne ulaşmadı. "Uydurdu" demek tarihçilerin çoğunun vardığı sonuç, kanıtlanmış bir olgu değil.
 Kitapta anlatılan savaş, tarihî bir savaş değil. Yirmi bin savaşçı, on bin araba ve bin iki yüz gemi Platon'un verdiği sayılar.
+Savaşın sonucu, bitmiş olan Timaios'ta birkaç cümleyle söylenir. Ayrıntısı Kritias'a bırakılmıştı; yarım kalan kitap odur.
 ```
 
 ## Sabit yorum
 ```
 Başta hangisini seçtin: birincisini mi, ikincisini mi? Dürüst ol, ben ikincisini seçerdim.
 ```
+
+## Yorumlarda sorulursa
+- **"Siz Yunanlar hep çocuksunuz" nereden?** Platon, Timaios 22b: Mısırlı rahip Solon'a söyler. Bugünkü bir halk için söylenmiyor.
+- **Atlantis gerçek mi?** Bildiğimiz tek kaynak Platon. Tarihçilerin çoğu onun kurduğunu düşünüyor; kanıtlanmış bir şey gibi yazma.
+
+## Kısa video kesilecekse
+- Depremle batış bölümünü ya da "ceza" sözünü tek başına kesme: gerçek bir afete söylenmiş gibi durur.
+- Kralların bozulduğu bölümü bugünkü siyasete gönderme gibi duracak bir başlıkla verme.
 
 ## Etiketler
 atlantis, atlantis kayıp şehir, platon, atlantis efsanesi, atlantis gerçek mi, solon, timaios, kritias, antik yunan, yunan mitolojisi, kayıp kıta, felsefe, tarih, ebru, animasyon, zaman kuryesi

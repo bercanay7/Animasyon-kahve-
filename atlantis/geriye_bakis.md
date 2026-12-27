@@ -21,6 +21,10 @@
 - **Damla geçişi on altı kez kullanılınca bıktırdı.** Yarısı değişti: su kabından açılan resim (`gecis.kap`) nesneyi nesneye bağladığı için en iyi çalışan geçiş oldu.
 - **Kol gövdeye takılan kütük gibi duruyordu.** Omuz ucu kumaşın içinde eriyor, dirsek aşağı ve geriye bükülüyor (`kisi.kol`, `er=True`).
 
+- **Geçişler durağan karelerde güzel, ortalarında çirkindi.** Simge gözü 13 nokta buldu, çoğu geçişin yarım saniyesinde bozulan yüzdü. Yeni kural: her geçişin %25, %50 ve %75 anı ayrıca bakılır (`gec.py` şeridi gibi).
+- **Hareket söze göre değil, ele göre inandırıcı oluyor.** Taç kendiliğinden kalkıyordu; el ön kenarını tutup birlikte kalkınca sahne ağırlık kazandı. Nesne kalkıyorsa önce onu tutan el görünür.
+- **Dipteki eşyalar baştan yerindeyken sahne resim gibi duruyordu.** Sallanarak inip çamur kaldırınca "yok oldular" sözü görüldü.
+
 ## Motor yeniden kullanılacaksa
 - `su.py` desenleri ve suyu, `gecis.py` sahneler arası dönüşümü, `kisi.py` yüzleri, `sehir.py` şehirleri çizer. Desenler ilk seferde hesaplanıp geçici klasöre yazılır.
 - `cek.py` biten dilimi yeniden çizmez: kod değişince o dilimler başka klasöre taşınır.

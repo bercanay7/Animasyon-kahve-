@@ -177,7 +177,11 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Bağdaş kurmuş altın giysili kişi:** Buda heykeli. Bir diz yukarı kalkar.
 - **Kıvrık asa + külah + koyun:** piskopos ya da "iyi çoban". Geniş kenarlı şapka, kısa tunik, düz değnek.
 - **Suyun altından yukarı uzanan tek kol:** boğulan biri. Kol yandan girer.
-- **Kırmızı, beyaz, lacivert halkalar (sütun süsü):** bayrak. Renk aşı kırmızısı, sarı ve yeşile döndü.
+- **Kırmızı, beyaz, lacivert halkalar (sütun süsü):** bayrak. İlk düzeltme kırmızı, sarı ve yeşil yaptı; o da başka bayrakların üçlüsü. Son renk lacivert, krem ve turkuaz.
 - **Mavi zeminde eşit aralıklı on iki parlak nokta:** Avrupa Birliği bayrağı. Işıkların boyu, yüksekliği ve aralığı değişir.
 - **İki rengin tek kıvrımlı sınırı:** yandan insan yüzü. Sınır eğik ve dişli çizilir.
 - **Kırmızıya çalan, iri benekli zemin:** çiğ et. Toprak kahverengiye çekildi, desen taraklı oldu.
+- **Taraklı ve girdaplı geçişte parçalanan yüz:** geçişin ortasındaki yarım saniyede göz ve ağız ayrı yerlere kayar. Yüz olan sahne çekiştirilmez, tarağın dişi onun önünden geçer (`gecis.tarak`, `duzA`/`duzB`) ya da değişim bir damlanın içinde olur.
+- **Yatay altın çizgi + dikey dökülen altın:** haç. Dökülen altın kaba girince çizgi kabın dışına taşmaz.
+- **Baş üstünde kalkan ya da başta duran el:** selam okunmasın diye el tacı kenarından tutar, takınca yüzden uzaklaşır; mızrak tutan yumruk mızrağı görünür biçimde kavrar.
+- **Aynı yerde yavaş karışan iki yüz:** çift başlı görüntü. Yüz değişecekse birkaç karede, örten bir şeyin (su, damla) arkasında değişir.
