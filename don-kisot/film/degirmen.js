@@ -26,11 +26,11 @@ function degirmenKur() {
   DG = { govde, pen, oyuk, kulah, kanat, gobek, kuyruk };
 }
 // a: kanat açısı (0 = çapraz duruş), yon: değirmenin yüzü, isik: pencerelerin içi
-function degirmen(x, y, z, { olc = 1, yon = 0, a = 0, isik = 0, harf = 0, yik = 0, kanatOlc = 1, egik = 0 } = {}) {
+function degirmen(x, y, z, { olc = 1, yon = 0, a = 0, isik = 0, harf = 0, yik = 0, kanatOlc = 1, egik = 0, bez = null, sars = 0 } = {}) {
   const T = M.zincir(M.yer(x, y, z), M.dy(yon), M.dx(yik), M.olcek(olc)), c = Motor.ciz, mr = [x, y + 3 * olc, z]; const h = { harf };
   c(DG.govde, T, h); c(DG.kulah, M.carp(T, M.zincir(M.yer(0, 5.2, 0), M.dz(egik), M.yer(0, -5.2, 0))), h);
   for (const s of [-1, 1]) { const q = s * .27, R = 1.815, W = M.zincir(T, M.dy(q), M.yer(0, 4.08, R), M.olcek(1.12)); c(DG.oyuk, W, { isir: isik, tint: isik ? [1, .62, .25] : renk('#120b07') }); c(DG.pen, M.carp(W, M.yer(0, 0, .02))); }
   const G = M.zincir(T, M.yer(0, 5.72, 1.62), M.dx(-.10)); c(DG.gobek, M.carp(G, M.dx(Math.PI / 2)));
-  for (let i = 0; i < 4; i++) c(DG.kanat, M.zincir(G, M.yer(0, 0, .24 + i * .012), M.dz(a + Math.PI / 4 + i * Math.PI / 2), M.olcek(kanatOlc, kanatOlc, 1), M.yer(0, .1, 0)), h);
+  for (let i = 0; i < 4; i++) c(DG.kanat, M.zincir(G, M.yer(0, 0, .24 + i * .012), M.dz(a + Math.PI / 4 + i * Math.PI / 2), M.olcek(kanatOlc, kanatOlc, 1), M.yer(0, .1, 0)), bez === null ? h : { harf, sizma: bez, tint: [kar(.55, 1, bez / .13), kar(.5, 1, bez / .13), kar(.45, 1, bez / .13)] });
   c(DG.kuyruk, M.zincir(T, M.yer(0, 0, -6.2), M.dx(.80)));
 }

@@ -9,7 +9,7 @@ const Motor = (() => {
   void main(){ vec3 p=aP, n=aN; 
     p.z += uBuk.x*p.x*p.x + uBuk.y*p.y*p.y + uBuk.z*p.x*p.y;
     n = normalize(n - vec3(2.*uBuk.x*aP.x+uBuk.z*aP.y, 2.*uBuk.y*aP.y+uBuk.z*aP.x, 0.)*n.z);
-    vec4 w=uM*vec4(p,1.); vP=w.xyz; vN=mat3(uM)*n; vU=aU; vL=aP; gl_Position=uVP*w; }`;
+    vec4 w=uM*vec4(p,1.); vP=w.xyz; mat3 m3=mat3(uM); vN=mat3(cross(m3[1],m3[2]),cross(m3[2],m3[0]),cross(m3[0],m3[1]))*n; vU=aU; vL=aP; gl_Position=uVP*w; }`;
   const FSg = `#version 300 es
   precision highp float; in vec3 vP,vN,vU,vL; uniform vec4 uKirp; uniform sampler2D uTex; uniform float uKesik; void main(){ if(vL.x<uKirp.x||vL.x>uKirp.y||vL.z<uKirp.z||vL.z>uKirp.w) discard; if(uKesik>.5 && texture(uTex,vU.xy).a<.5) discard; }`;
   const FS = `#version 300 es

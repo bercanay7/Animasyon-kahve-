@@ -2,7 +2,7 @@
 window.HAZIR = false;
 (async () => {
   const q = new URLSearchParams(location.search), t = document.getElementById('t'); t.width = +(q.get('en') || 1920); t.height = +(q.get('boy') || 1080);
-  await document.fonts.load('600 40px "EB Garamond"'); const metin = await (await fetch('metin1605.txt')).text();
+  await document.fonts.load('600 40px "EB Garamond"'); const metin = await (await fetch('metin1605.txt')).text(); ZM = await (await fetch('zaman.json')).json();
   Motor.kur(t, { golge: +(q.get('golge') || 2048), ms: +(q.get('ms') || 4) }); Motor.dokular.kagit = kagitDoku(); Motor.dokular.harf = harfDoku(metin);
   degirmenKur(); ovaKur(); for (const k in KURUCU) KURUCU[k]();
   // karışım: sahne cift(w) derse iki hâl ayrı çizilip w oranında karıştırılır; sonuç her zaman window.CIKTI
