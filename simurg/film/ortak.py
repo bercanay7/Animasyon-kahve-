@@ -40,6 +40,11 @@ def sprite(ad, w, h, f):                                                        
 SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 def bas(c, im, x, y, s=1., yon=1, a=1., r=0.): c.save(); c.translate(x, y); c.rotate(math.degrees(r)); c.scale(s*yon, s); c.drawImage(im, -im.width()/2, -im.height()/2, SO, skia.Paint(Alpha=int(255*max(0, min(1, a))), AntiAlias=True)); c.restore()
 def ucan(tur, faz, n=16, s=1.): k = int(faz*n) % n; return sprite(('uc', tur, k), 520, 420, lambda c: (lambda p: kus(c, tur, 0, 10+p[1], 1., egim=-.12, bacak=False, tah=2.8, **p[0]))(ucus(k/n)))
+def ucan_g(tur, faz, n=16):                                                              # gece kuşu: çevresinde ince ay ışığı
+    k = int(faz*n) % n
+    def f(c):
+        im = ucan(tur, faz, n); p = skia.Paint(ColorFilter=skia.ColorFilters.Matrix([0, 0, 0, 0, .66, 0, 0, 0, 0, .76, 0, 0, 0, 0, .93, 0, 0, 0, .9, 0])); [c.drawImage(im, -im.width()/2+6*math.cos(q*.5236), -im.height()/2+6*math.sin(q*.5236), SO, p) for q in range(12)]; c.drawImage(im, -im.width()/2, -im.height()/2, SO)
+    return sprite(('ucg', tur, k), 540, 440, f)
 def yazi(c, s, x, y, boy, col=AK, a=1., orta=True, F={}):
     import os; yol_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'don-kisot', 'film', 'font', 'EBGaramond_500Medium.ttf'); F.setdefault('t', skia.Typeface.MakeFromFile(yol_)); f = skia.Font(F['t'], boy); f.setEdging(skia.Font.Edging.kAntiAlias); c.drawString(s, x-(f.measureText(s)/2 if orta else 0), y, f, dolgu(col, a))
 def ara(t, a, b): return sm(t, a, b)

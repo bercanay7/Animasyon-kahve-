@@ -10,6 +10,11 @@ def beyaz(c, x, y, s, yn=1, a=0., im=None, kenar=(120, 140, 170)):              
     for q in range(8): c.drawImage(im, -w/2+5*math.cos(q*.785), -h/2+5*math.sin(q*.785), SO, p)
     c.drawImage(im, -w/2, -h/2, SO, AKB); c.restore()
 def dur(tr, **p): return sprite(('dur', tr, str(p)), 520, 420, lambda c: kus(c, tr, 0, 0, 1.6, 1, **p))
+def sivri(c, x, y):                                                                       # susuz sıradağ: köşeli, yarıklı, tepesi iğne gibi
+    k = lambda P: (lambda q: (q.addPoly([skia.Point(x+a, y+b) for a, b in P], True), q)[1])(skia.Path())
+    for P, col in (([(-400, 40), (-400, -380), (-330, -520), (-262, -430), (-190, -500), (-60, -260), (60, -300), (180, -560), (250, -470), (330, -640), (400, -520), (400, 40)], (206, 156, 108)), ([(-400, 40), (-400, -150), (-300, -290), (-236, -240), (-120, -520), (-84, -480), (0, -760), (46, -640), (84, -660), (170, -380), (214, -420), (320, -170), (400, -250), (400, 40)], (170, 112, 74))): c.drawPath(k(P), dolgu(col)); c.drawPath(k(P), kalem(TAH, 6))
+    for P in ([(0, -760), (46, -640), (84, -660), (170, -380), (214, -420), (320, -170), (400, -250), (400, 40), (120, 40), (150, -120), (60, -260), (90, -420), (24, -560)], [(-120, -520), (-84, -480), (-60, -400), (-96, -250), (-50, -120), (-80, 40), (-170, 40), (-150, -160), (-190, -270)]): c.drawPath(k(P), dolgu((132, 82, 58)))
+    for P in ([(-300, -290), (-280, -180), (-320, -60)], [(-20, -560), (-34, -420), (10, -300), (-20, -150)], [(214, -420), (226, -260), (270, -140)]): q = skia.Path(); q.moveTo(x+P[0][0], y+P[0][1]); [q.lineTo(x+a, y+b) for a, b in P[1:]]; c.drawPath(q, kalem(TAH, 5))
 def pano(c, n, t):
     x0 = PX0()+n*EN; y0 = PY; r = skia.Rect.MakeLTRB(x0, y0, x0+EN, y0+BOY); c.save(); c.clipRect(r, True); xm = x0+EN/2
     if n == 0:                                                                           # deniz
@@ -19,12 +24,11 @@ def pano(c, n, t):
             if q == 4: beyaz(c, xm-10+16*math.sin(t*.8), y0+640+12*math.sin(t*1.1), 1.35, 1, .42+.05*math.sin(t*.9), ucan('karga', .30))
         for i in range(7): c.drawCircle(xm+90+24*math.sin(t+i), y0+560-60*i+(t*30 % 60)*-1+60, 9+i % 3*4, kalem(AK, 4))
     if n == 1:                                                                           # dağ başı
-        c.drawRect(r, dolgu((236, 200, 140))); c.drawCircle(xm+190, y0+190, 84, dolgu(MER)); c.drawCircle(xm+190, y0+190, 84, kalem(TAH, 5)); dag(c, xm-230, y0+BOY+40, 620, 560, (190, 140, 96), (222, 180, 130)); dag(c, xm+260, y0+BOY+40, 640, 480, (190, 140, 96), (222, 180, 130)); dag(c, xm, y0+BOY+30, 700, 790, (168, 112, 74), (214, 164, 112)); beyaz(c, xm+6, y0+BOY-815, 1.05, 1, 0, dur('keklik', egim=-.02, bas=.75, boyun=.5, goz=.1))
-        [c.drawPath(yol([(xm-120+i*70, y0+BOY-120), (xm-100+i*70, y0+BOY-190), (xm-130+i*70, y0+BOY-250), (xm-105+i*70, y0+BOY-300)]), kalem(TAH, 4, .6)) for i in range(4)]
+        c.drawRect(r, dolgu((236, 200, 140))); c.drawCircle(xm+190, y0+190, 84, dolgu(MER)); c.drawCircle(xm+190, y0+190, 84, kalem(TAH, 5)); sivri(c, xm, y0+BOY); beyaz(c, xm+6, y0+BOY-815, 1.05, 1, 0, dur('keklik', egim=-.02, bas=.75, boyun=.5, goz=.1))
     if n == 2:                                                                           # güneş
         c.drawRect(r, dolgu((246, 190, 92))); gx, gy = xm+30, y0+330
         for i in range(18): a = i*math.pi/9+t*.06; L = 330 if i % 2 else 250; c.save(); c.translate(gx, gy); c.rotate(math.degrees(a)); p = yol([(0, -150), (-30, -190), (12, -240), (-6, -L), (34, -230), (30, -170)], True); c.drawPath(p, dolgu((222, 84, 40) if i % 2 else MER)); c.drawPath(p, kalem(TAH, 4)); c.restore()
-        c.drawCircle(gx, gy, 168, dolgu((252, 222, 130))); c.drawCircle(gx, gy, 168, kalem(TAH, 6)); c.drawCircle(gx, gy, 136, kalem(MER, 7)); beyaz(c, xm-40, y0+820+14*math.sin(t*.9), 1.55, 1, .30, ucan('sahin', .46)); [telek_(c, xm-150+i*110, y0+930+((t*70+i*97) % 260), .6*math.sin(t+i), 1.1) for i in range(3)]
+        c.drawCircle(gx, gy, 168, dolgu((252, 222, 130))); c.drawCircle(gx, gy, 168, kalem(TAH, 6)); c.drawCircle(gx, gy, 136, kalem(MER, 7)); beyaz(c, xm-20, y0+830+14*math.sin(t*.9), 1.60, 1, .22, ucan('turna', .12)); [telek_(c, xm-150+i*110, y0+930+((t*70+i*97) % 260), .6*math.sin(t+i), 1.1) for i in range(3)]
     if n == 3:                                                                           # hasta, geride
         c.drawRect(r, dolgu((112, 138, 178))); [c.drawPath(yol([(x0-20, y0+200+i*300), (x0+240, y0+170+i*300), (x0+520, y0+215+i*300), (x0+760, y0+185+i*300)]), kalem((136, 160, 196), 60)) for i in range(4)]
         for i in range(7): bas(c, golge(TURL[(i*3) % len(TURL)], t*2+i*.2), xm-120+i*72+18*math.sin(t+i), y0+320-i*30+(i % 2)*46, .30, 1, .75, -.1)

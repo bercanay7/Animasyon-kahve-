@@ -87,16 +87,12 @@ def kare_e(t):
             for i in range(d.n[1]): r = abs(d.X[j, i]+470)/2600*1.15+.12*abs(d.R[j, i, 0])+.05*abs(d.Y[j, i]-3400)/1000; u = (t-a-1.25+r)/.5; d.don[j, i] = math.pi*sm(u); 0 < u-1 < 2 and d.egx.__setitem__((j, i), .10*math.sin((u-1)*9)*math.exp(-(u-1)*2.6))
         return k
     cx, cy, z = kam(t, son_d5(), kam_e()); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t; ka = Z['E01'][0]-1.1
-    if t < ka+1.6: sahne(c, d, t)
+    if t < ka+1.6: sahne(c, d, t); t > ka and (pano_kus(c, 0, t, 0), hut_e(c, t))
     if t > ka: sayfa(c, d, t)
     if t > Z['D07'][0]-.6:
         an = kel('E01', 'sonra bir'); bn = kel('E01', 'Ben onu'); mu = sm(t, ka+.3, ka+1.0)*(1-sm(t, bn-.1, bn+.6)); sol_ = 1-.84*sm(t, an+.3, kel('E01', 'anmaz')+.3)*(1-sm(t, bn-.15, bn+.4))
         if mu > 0: P = s_b.murekkep(1-mu); P.setAlpha(int(255*sol_)); c.saveLayer(None, P); kucuk_e(c, t); c.restore()
         else: kucuk_e(c, t)
-    if t < ka+1.6:
-        if t > ka: c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 0, 0, 0))
-        pano_kus(c, 0, t, 0); hut_e(c, t)
-        if t > ka: c.restore()
-    if t > ka and t < ka+1.2: al = 1-sm(t, ka+.2, ka+.8); al > 0 and (c.saveLayerAlpha(None, int(255*al)), pano_kus(c, 0, t, 0), hut_e(c, t), c.restore())
+    if t <= ka: pano_kus(c, 0, t, 0); hut_e(c, t)
     return k
 def son_d5(): return s_d.kam(T6()+2.3, (*s_d.V, 1.7), s_d.kam5())[0], s_d.kam(T6()+2.3, (*s_d.V, 1.7), s_d.kam5())[1]+950, s_d.kam(T6()+2.3, (*s_d.V, 1.7), s_d.kam5())[2]

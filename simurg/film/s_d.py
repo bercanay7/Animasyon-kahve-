@@ -206,7 +206,7 @@ def kare_d5(t, ad=False):
     # kıyı ve balıkçıl
     ks = sm(t, q+.5, q+1.8); x0, y0 = BAL; y1 = y0+(1-ks)*1500; P = [(x0-1500, y1-60), (x0-700, y1-66), (x0-150, y1-20), (x0+210, y1+36), (x0+420, y1+150), (x0+300, y1+420), (x0-200, y1+900), (x0-1500, y1+1000)]; p = yol(P, True); c.drawPath(p, dolgu(KUM)); c.drawPath(p, kalem(AK, 26)); c.drawPath(p, kalem(TAH, 5)); [c.drawCircle(x0-900+i*97 % 1100, y1+60+(i*61) % 400, 7, dolgu(kar(KUM, TAH, .35))) for i in range(34)]
     ic = kel('D05', 'Ama'); uz = sm(t, ic-1.0, ic-.1)*(1-sm(t, ic+1.1, ic+1.9)); K_ = kel('D05', '"Bir') < t < b and not kel('D05', 'dedi') < t < kel('D05', '"deniz'); s = 3.3; by = y1-30-(50*.34+112)*s*.95; bk = sm(t, b+.2, b+.9)
-    kus(c, 'balikcil', x0+70, by, s, 1, egim=-.30+.80*uz, boyun=.0+1.15*uz+.06*math.sin(t*1.2), bas=1.05*uz+.05*math.sin(t*1.7)-.35*bk, gaga=(.5*abs(math.sin(t*9)) if K_ else .10*uz), goz=goz2(t, 1)*(.72 if not bk else 1), bak=(.8, .5*uz-.8*bk), t=t, solgun=.3)
+    bhx, bhy = bas_yeri('balikcil', x0+70, by, s, 1, -.30+.80*uz, 0+1.15*uz, 1.2, 0.); c.drawCircle(bhx, bhy, 380, skia.Paint(Shader=skia.GradientShader.MakeRadial((bhx, bhy), 380, [renk(KOB, .92), renk(KOB, .80), renk(KOB, 0)], [0, .45, 1]), AntiAlias=True)); kus(c, 'balikcil', x0+70, by, s, 1, egim=-.30+.80*uz, boyun=.0+1.15*uz+.06*math.sin(t*1.2), bas=1.05*uz+.05*math.sin(t*1.7)-.35*bk, gaga=(.5*abs(math.sin(t*9)) if K_ else .10*uz), goz=goz2(t, 1)*(.72 if not bk else 1), bak=(.8, .5*uz-.8*bk), t=t, solgun=.3)
     if ad and t > b+1.6: baslik(k, d, t, b+1.7, z)
     return k
 def baslik(k, d, t, t0, z):                                                              # karolar döner, arkalarında gece ve ad
