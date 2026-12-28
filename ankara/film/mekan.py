@@ -3,9 +3,11 @@ from oyuncu import *
 def pano(b, x0, y0, x1, y1, col, ic, sus=ALTIN, h=6, tohum=1):
     """Duvar panosu: kadife zemin, sırma çerçeve, ortada yuvarlak şemse, köşelerde kıvrım."""
     p = dik(x0, y0, x1, y1, 10); b.parca(p, col, 'kadife', h, 60, 22, kal=.9); w, g = x1-x0, y1-y0; cx, cy = (x0+x1)/2, (y0+y1)/2; q = dik(x0+22, y0+26, x1-22, y1-26, 8); b.kordon(q, sus, 6); b.dikis(dik(x0+36, y0+40, x1-36, y1-40, 6), kar(sus, FIL, .3), 10, 9, 2.4)
+    if ic is not None: _semse(b, cx, cy, w, ic, col, sus, h)
+    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)): X, Y = cx+sx*(w/2-48), cy+sy*(g/2-54); b.kordon(egri([(X-sx*2, Y+0-sy*0), (X-sx*34, Y-sy*4), (X-sx*48, Y-sy*24), (X-sx*32, Y-sy*36), (X-sx*20, Y-sy*24)], False), sus, 5); b.kordon(egri([(X, Y), (X-sx*2, Y-sy*34), (X-sx*8, Y-sy*62)], False), sus, 5)
+def _semse(b, cx, cy, w, ic, col, sus, h):
     m = egri([(cx+math.cos(a)*(w*.27+(9 if i % 2 else 0)), cy+math.sin(a)*(w*.36+(11 if i % 2 else 0))) for i, a in enumerate(np.linspace(0, 2*math.pi, 17)[:-1])]); b.parca(m, ic, 'atlas', h+6, 24, 12); b.kordon(m, sus, 5.5); gunes_(b, cx, cy, w*.17, sus, col, 12, h+16)
     for z in (-1, 1): b.parca(yaprak(cx, cy+z*w*.40, z*math.pi/2, w*.22, w*.045), sus, 'sirma', h+6, 6, 5, ol=.7)
-    for sx, sy in ((-1, -1), (1, -1), (-1, 1), (1, 1)): X, Y = cx+sx*(w/2-48), cy+sy*(g/2-54); b.kordon(egri([(X-sx*2, Y+0-sy*0), (X-sx*34, Y-sy*4), (X-sx*48, Y-sy*24), (X-sx*32, Y-sy*36), (X-sx*20, Y-sy*24)], False), sus, 5); b.kordon(egri([(X, Y), (X-sx*2, Y-sy*34), (X-sx*8, Y-sy*62)], False), sus, 5)
 def sacakli(b, y, d, n, col, sus=ALTIN, h=20, x0=-80, x1=W+80, ust=-100, sal=0.):
     D = dilim([(x0, y), ((x0+x1)/2, y+18+sal), (x1, y)], n, d); p = egri([(x0, ust, 's'), (x1, ust, 's')]+[(a, c) if i % 8 else (a, c, 's') for i, (a, c) in enumerate(D[::-1])]); b.parca(p, col, 'kadife', h, 40, 20); b.kordon(egri([(a, c) if i % 8 else (a, c, 's') for i, (a, c) in enumerate(D)], False), sus, 8, h=4); b.kordon(egri([(x0, y-46), ((x0+x1)/2, y-28+sal), (x1, y-46)], False), sus, 6)
     for i in range(n): a, c = D[i*8+4]; gunes_(b, a, c-d*.72, d*.40, sus, kar(col, SIYAH, .3), 12, h+12)
@@ -19,9 +21,9 @@ def hali(b, y0, col=rgb('6b1a26'), ic=rgb('24406e'), sus=rgb('d9b56a')):
         d = 34*(1+(y-y0)/330.); r = (1+(y-y0)/520.)
         for i in range(-7, 8): x = 960+i*118*r; q = egri([(x-44*r, y+d*.5, 's'), (x, y, 's'), (x+44*r, y+d*.5, 's'), (x, y+d, 's')]); b.parca(q, (ic, sus, ZEYTIN)[(i+k) % 3], 'kece', 13, 8, 5); b.dikis(q, FIL, 7, 7, 2.2)
         y += d*1.5
-def otag_ici(b, col=rgb('8c1c2c'), ic=rgb('1f3566'), n=5, dip=760, renk2=None):
+def otag_ici(b, col=rgb('8c1c2c'), ic=rgb('1f3566'), n=5, dip=760, renk2=None, bos=()):
     b.parca(tum(), kar(col, SIYAH, .45), 'kadife', 0, 1, 0); g = W/n
-    for i in range(-1, n+1): pano(b, i*g+18, 96, (i+1)*g-18, dip-10, col if i % 2 == 0 else (renk2 or kar(col, MOR, .45)), ic, h=5, tohum=i)
+    for i in range(-1, n+1): pano(b, i*g+18, 96, (i+1)*g-18, dip-10, col if i % 2 == 0 else (renk2 or kar(col, MOR, .45)), None if i in bos else ic, h=5, tohum=i)
     hali(b, dip); b.kordon(yol([(-50, dip), (W+50, dip)]), ALTIN, 10, h=5); sacakli(b, 92, 62, 11, kar(col, SIYAH, .15))
 def taht(b, x, y, s=1., col=rgb('a3202c'), sus=ALTIN, minder=rgb('24407e'), h=26):
     """Boş taht: geniş alçak sedir, dilimli arkalık. (x,y) yerde orta."""

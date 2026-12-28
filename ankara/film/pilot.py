@@ -1,7 +1,7 @@
 """Pilot: A01-A05, C01-C03, D03, E03-E05 (tahmini saat; anlatım altyazıda)."""
 from saat import *; import saat
 PID = ['A01', 'A02', 'A03', 'A04', 'A05', 'C01', 'C02', 'C03', 'D03', 'E03', 'E04', 'E05']
-tahmin(PID, dict(A01=.2, A02=.9, A03=.5, A04=1.1, A05=.9, C01=3.6, C02=1.0, C03=.9, D03=1.6, E03=1.6, E04=2.0, E05=2.4, son=4.5), bas=1.2)
+tahmin(PID, dict(A01=.2, A02=.9, A03=.5, A04=1.1, A05=.9, C01=3.6, C02=1.0, C03=.9, D03=1.6, E03=1.6, E04=2.0, E05=2.4, son=4.4), bas=1.2)
 from dunya import *; import s_a, s_c, s_d
 def sahne(t, S):
     if t < s_a.T_a2(): return s_a.ilk(t, S)

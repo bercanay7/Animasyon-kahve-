@@ -19,7 +19,8 @@ def a1(b, t):
     T1 = kel('A01', 'esir'); b.save(); v = sm(t, .40, 3.9); g = sm(t, 3.2, z_('A02')+.6); kamera(b, lerp(lerp(945, 975, v), 930, g), lerp(lerp(402, 548, v), 520, g), math.exp(lerp(math.log(2.8), math.log(1.03), v))*(1+.15*g)); bas(b, 'a1arka', _a1_arka, 1.4); _mizraklar(b, t, 0, .1, T1+.3); bas(b, 'a1tepe', _a1_tepe)
     gz = .15+.75*sm(t, .56, .68)-1.75*sm(t, .98, 1.12)+1.7*sm(t, 1.75, 1.9)-1.5*sm(t, 2.9, 3.05)+1.5*sm(t, 4.4, 4.55)-1.0*sm(t, 5.4, 5.6)
     hu = math.sin(t*1.9); ur = sm(t, T1-.6, T1+.5); atli(b, 'bayezid', 905, 762, .92, 1, 0, 0, at_=dict(bas=.06+.10*ur+.05*hu, boyun=.05+.10*math.sin(t*1.3), kulak=.2+.6*ur+.5*sm(t, .5, .62)*(1-sm(t, .8, 1.3)), goz=1., kuyruk=.3*hu, yele=SIYAH), ifade=dict(bak=(gz, .1), kas=.3+.5*ur+.3*sm(t, .5, .65)*(1-sm(t, 2, 3)), cat=.35, goz=1.+.12*ur), bin=dict(pelerin=KOYUY, ruz=.6), t=t)
-    for i, (x, y, a, t0) in enumerate(((1146, 322, -.10, .50), (764, 338, .11, .92), (1222, 356, -.14, 1.22), (694, 372, .15, 1.42))): u = yay(t, t0, t0+.34, 1.2); (igne(b, x-math.sin(a)*(1-u)*620, y+(1-u)*620, 900, a+.006*math.sin(t*2.6+i), 12, flama=None, t=t+i, h=26) if u > 0 else None)     # ilk mızraklar yüzün önünden geçer
+    for i, (x, y, a, t0, xk, yk_) in enumerate(((1146, 322, -.10, .50, 1082, 262), (764, 338, .11, .92, 764, 262), (1222, 356, -.14, 1.22, 1160, 280), (694, 372, .15, 1.42, 690, 282), (1004, 900, 0, T1-.12, 1004, 250), (616, 900, 0, T1-.02, 616, 300))):     # 'esir': mızraklar çevresinde parmaklık gibi dikilir
+        u = yay(t, t0, t0+.34, 1.2); kf = yay(t, T1-.20+.05*i, T1+.20+.05*i, 1.1); x, y, a = lerp(x, xk, kf), lerp(y, yk_, kf), a*(1-kf); (igne(b, x-math.sin(a)*(1-u)*620, y+(1-u)*620, 900, a+.006*math.sin(t*2.6+i), 12, flama=None, t=t+i, h=26) if u > 0 else None)     # ilk mızraklar yüzün önünden geçer
     _mizraklar(b, t, 1, 1.5, T1+.75); b.restore(); L = dict(AKSAM); L['arka'] = (1330, 400, 1500, ((255, 215, 120), (250, 120, 46), (120, 28, 26)), (0, .42, 1), 1.15); L['nok'] = []; return L
 # ---- A02: ülke dikişlerinden söküler, altında karanlık otağ
 CEK = ((960, 490), (330, 190), (180, 640), (560, 1100), (1120, 1150), (1600, 300), (1560, 800), (1950, 480), (1840, 1080), (940, -200))       # kişi ve atı tek parçada kalır
@@ -112,7 +113,7 @@ def satir(x0, x1, y, tohum, s=1.):
     while x > x0+60:
         w = r.uniform(58, 150)*s; w = min(w, x-x0); n = max(4, int(w/13)); P = [(x-w*i/(n-1), y+s*(9*math.sin(i*2.1+r.random()*2)-(26 if r.random() > .80 else 0)+(12 if r.random() > .86 else 0))) for i in range(n)]; O.append(P); x -= w+r.uniform(24, 40)*s
     return O
-_SY = [satir(150, 875, 628+58*i, i) for i in range(6)]
+_SY = [satir(150, 875, 618+48*i, i) for i in range(5)]                                      # altyazının üstünde biter
 YAMA = 3                                                                                  # son satırda örtülen kelime
 def _sayfa(b):
     b.parca(tum(), rgb('eadcb8'), 'keten', 0, 1, 0, kal=.8, dokuH=.55); r = _r(82)
