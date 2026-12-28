@@ -30,13 +30,16 @@ def boya(col, a=1., isik=None):
     if isik is None: k = ('b', tuple(col)); 
     else: k = None
     if k in _D and a >= 1: return _D[k]
-    ds = doku().makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, SO)
+    if 'ds' not in _D: _D['ds'] = doku().makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, SO)
+    ds = _D['ds']
     if isik is None: cs = skia.Shaders.Color(renk(col))
     elif isik[0] == 'r': cs = skia.GradientShader.MakeRadial((isik[1], isik[2]), isik[3], [renk(isik[4]), renk(col)])
     else: cs = skia.GradientShader.MakeLinear([(isik[0], isik[1]), (isik[2], isik[3])], [renk(col), renk(isik[4])])
-    p = skia.Paint(AntiAlias=True, Shader=skia.Shaders.Blend(skia.BlendMode.kModulate, cs, ds)); p.setAlphaf(max(0., min(1., a)))
-    if k and a >= 1: _D[k] = p
-    return p
+    if k and k in _D: p = skia.Paint(_D[k])
+    else:
+        p = skia.Paint(AntiAlias=True, Shader=skia.Shaders.Blend(skia.BlendMode.kModulate, cs, ds))
+        if k: _D[k] = skia.Paint(p)
+    p.setAlphaf(max(0., min(1., a))); return p
 def duz(col, a=1.): return skia.Paint(AntiAlias=True, Color=renk(col, a))
 def kalem(col, w, a=1.): return skia.Paint(AntiAlias=True, Color=renk(col, a), Style=skia.Paint.kStroke_Style, StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
 def golge(c, p, h, a=1.):
@@ -54,9 +57,9 @@ def yol(P, kapali=False):
     p = skia.Path(); p.moveTo(*map(float, P[0])); [p.lineTo(float(x), float(y)) for x, y in P[1:]]
     if kapali: p.close()
     return p
-def egri(P, kapali=True, g=.5):
+def egri(P, kapali=True, g=1.1):
     """Noktalardan geçen yumuşak eğri (Catmull-Rom). g gerginlik; nokta (x,y,'s') ise köşe sivri kalır."""
-    Q = [(float(q[0]), float(q[1])) for q in P]; S = [len(q) > 2 for q in P]; n = len(Q); p = skia.Path(); p.moveTo(*Q[0]); k = g/3*2
+    Q = [(float(q[0]), float(q[1])) for q in P]; S = [len(q) > 2 for q in P]; n = len(Q); p = skia.Path(); p.moveTo(*Q[0]); k = g/3
     def teg(i):
         if S[i % n]: return (0., 0.)
         a, b = (Q[(i-1) % n], Q[(i+1) % n]) if kapali else (Q[max(0, i-1)], Q[min(n-1, i+1)]); return ((b[0]-a[0])*k*.5, (b[1]-a[1])*k*.5)
