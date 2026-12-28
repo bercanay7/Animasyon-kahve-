@@ -258,7 +258,7 @@ def koy(b, t):
     r = _r(694); n = 26
     for i in range(n):
         a = i*2*math.pi/n+.08*math.sin(i*3.); q = sm(t, e-.35+.02*i, sr+.45+.01*i); R = lerp(900, 330+34*(i % 2), q); ust_adam(b, MX+R*math.cos(a), MY+R*.72*math.sin(a), a-1.57+.08*math.sin(t*3+i), .92, (rgb('6a5a48'), rgb('4a5a6a'), MUS, rgb('7a4a3a'), rgb('5a6a4a'))[i % 5], (rgb('d8c49a'), rgb('8a7a5a'), rgb('efe6d0'))[i % 3], t, i % 3 == 0)
-    u = ln(t, T-.1, e+.4); dn = 3.2*sm(t, e+.1, sr+.7); x, y = (MX, MY) if u >= 1 else yol_nokta([(MX-900, MY+560), (MX-420, MY+240), (MX-150, MY+110), (MX, MY)], sm(u))[:2]; ust_atli(b, x, y, lerp(1.05, 1.05+dn, 1), 1.32, t, 1-.85*sm(t, e, sr)); b.restore()
+    u = ln(t, T-.1, e+.4); dn = 3.2*sm(t, e+.1, sr+.7); x, y = (MX, MY) if u >= 1 else yol_nokta([(MX-900, MY+560), (MX-420, MY+240), (MX-150, MY+110), (MX, MY)], sm(u))[:2]; ust_atli(b, x, y, lerp(1.05, 1.05+dn, 1), lerp(1.85, 1.5, sm(t, e, sr)), t, 1-.85*sm(t, e, sr)); b.restore()
 def ortu2(b, t):
     """Dantel dantel inen kar; kat kat örter."""
     To = T_or()

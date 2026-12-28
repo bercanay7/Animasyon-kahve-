@@ -77,7 +77,9 @@ def l1(b, t):
     if t < T+1.9:
         P = ip_gez([(1180, 300), (1182, 420), (1180, 640)], otag_yol(OX, OY, OS), g, 40); a = 1-sm(t, T+1.5, T+1.9); b.kat(a); iplik_(b, P, lerp(9, 7, g)); b.restore()
         if t < T+.6: y = -900*dus_(t, T, T+.6); igne(b, 1180, 300+y, 250, .16, 11, (236, 230, 214), h=30)                                                             # iğne yukarı çekilir
-    askerler(b, t); bas(b, 'l_on', _l_on, pay=400, y=500*(1-sm(t, T+1.9, T+2.6))); b.restore()
+    askerler(b, t); bas(b, 'l_on', _l_on, pay=400, y=500*(1-sm(t, T+1.9, T+2.6))); yk = 1-sm(t, kel('L01', 'ama')-.35, kel('L01', 'ama')+.05)
+    if yk > 0: [adlik(b, m, 470, y, KIZIL, sm(t, a, a+.5)*yk, by, 90) for m, y, by, a in (('1389', 190, 104, kel('L01', '1389')-.05), ('Kosova', 316, 60, kel('L01', 'Kosova')-.05))]
+    b.restore()
 def l1_isik(t): T = T0(); L = harman(CIG_L, KOS, sm(t, T+1.0, T+2.4)); return harman(L, DUV_L(t), sm(t, kel('L01', 'ama')+.2, T_goz()+.1))
 # ---- şerit dünya: gölgeli duvar (0-2560) → kapı önünde Bayezid → dere → Yakub (2560-5200)
 def DUV_L(t): return isik_((-.40, -.76, .52), (.34, .31, .36), (.11, .11, .17), (.03, .02, .03), [], None, 1.12, parla=.8, ruz=.8)
