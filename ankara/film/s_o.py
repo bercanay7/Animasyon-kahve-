@@ -205,7 +205,7 @@ def istanbul(b, u, t):
     b.restore()
 def k_kam(t):
     """Kapanış: bütün pano, sonra kuşağın boş kalan yerine yaklaşır."""
-    v = sm(t, T_6(), T_('O06', 'söyle')+.9); z = math.exp(lerp(math.log(.5), math.log(1.58), v)); f = (1/z-1/1.58)/(2-1/1.58); return (lerp(905, 1920, f), lerp(452, 1080, f), z)
+    v = sm(t, T_6(), T_('O06', 'söyle')+.9); z = math.exp(lerp(math.log(.5), math.log(1.58), v)); f = (1/z-1/1.58)/(2-1/1.58); w = sm(t, z_('O06')+1.2, SON['t']); X, Y = lerp(905, 1920, f), lerp(452, 1080, f); return (X-30*w, Y-34*w, z*(1+.085*w))            # soru beklerken kuşağın boş yerine ağır ağır sokulur
 KAB = [(470, 1800, 430, 330), (2790, 1740, 230, 200), (2160, 560, 190, 190)]
 ERK = ((1950, 1150, .62), (2360, 1130, .52), (1240, 1180, .50), (2620, 1420, .72), (2010, 1560, .86), (1480, 1650, .80), (3560, 1560, .74), (3420, 1240, .42))
 def pano_o(t, S):
@@ -227,10 +227,10 @@ def pano_o(t, S):
 def kabar_(A, dh, m): A = yuk_ekle(A, dh); A = list(A); C = A[0].astype(np.float32); C[..., :3] *= (1+.22*m)[..., None]; A[0] = np.clip(C, 0, 255).astype(np.uint8); return A
 def igne_o(U, t, uc):
     """Kuşağı işleyen iğne; 'Dördünü'den sonra kalkar, durur, sonra gözü bize döner."""
-    d = T_('O05', 'Dördünü'); q = sm(t, d+.15, d+1.0); v = sm(t, T_6()+.25, T_('O06', 'söyle')+.75); x, y = uc; dik_ = 20*math.sin(t*19)*(t < d+.10); X, Y = lerp(x, 850, q), lerp(y, 236, q)-90*math.sin(math.pi*q); X, Y = lerp(X, 1060, v), lerp(Y, 690, v); L = lerp(560, 520, v); a = lerp(.62, -.42, v)+.04*math.sin(t*19)*(t < d); al_ = 1.
+    d = T_('O05', 'Dördünü'); q = sm(t, d+.15, d+1.0); v = sm(t, T_6()+.25, T_('O06', 'söyle')+.75); x, y = uc; dik_ = 20*math.sin(t*19)*(t < d+.10); X, Y = lerp(x, 850, q), lerp(y, 236, q)-90*math.sin(math.pi*q); X, Y = lerp(X, 1060, v), lerp(Y, 690, v); bk_ = sm(t, z_('O06')+1.4, z_('O06')+3.); X += 7*bk_*math.sin(t*1.3); Y += 9*bk_*math.sin(t*1.9+.6); L = lerp(560, 520, v); a = lerp(.62, -.42, v)+.04*math.sin(t*19)*(t < d); al_ = 1.
     if v > 0:                                                                              # kol, iğneyi ucundan tutup uzatır
         hx, hy = X+34, Y-20; e_ = 1-sm(t, T_6()+.25, T_6()+1.3); cig_kol(U, [(hx+2300+900*e_, hy+1700+500*e_), (hx+900+900*e_, hy+560+500*e_), (hx+52+900*e_, hy+30+500*e_)], 260, 150, h=150, els=3.7, a=3.5)
-    igne(U, X, Y+dik_, L, math.pi+a, 19, (240, 234, 218), h=170); g = (X+math.sin(a)*(L-22), Y+dik_-math.cos(a)*(L-22)); w = 9*math.sin(t*1.7); U.ip(egri([g, (g[0]+70, g[1]+110+w), (g[0]+10+w, g[1]+250), (g[0]+100, g[1]+380-w), (g[0]+60, g[1]+560)], False), lerp3(LACI, KIZIL, v), 13, 1., 7., .5)
+    igne(U, X, Y+dik_, L, math.pi+a, 19, (240, 234, 218), h=170); g = (X+math.sin(a)*(L-22), Y+dik_-math.cos(a)*(L-22)); bk = sm(t, z_('O06')+1.4, z_('O06')+3.); w = (9+17*bk)*math.sin(t*1.7); U.ip(egri([g, (g[0]+70, g[1]+110+w), (g[0]+10+w, g[1]+250), (g[0]+100, g[1]+380-w), (g[0]+60, g[1]+560)], False), lerp3(LACI, KIZIL, v), 13, 1., 7., .5)
 def lerp3(a, b, u): return kar(a, b, u)
 def tb_pano(t, S):
     """Türbenin penceresinden bütün işlemeye: pencere büyür, arkasında resim durur."""
@@ -247,7 +247,7 @@ def sahne(t, S):
     if t < T_5():
         u = sm(t, T_ac(), T_ac()+1.25); hp = T_('O04', 'Hepsi'); b = Bez(S); b.save(); z = kf(t, (T_ac(), 1.10), (T_('O04', 'Murad')+.6, 1.14), (hp-.4, 1.10), (hp+1.0, 1.0), (9e9, 1.0)); cx = kf(t, (T_('O04', 'Murad')+.4, 930), (T_('O04', 'Süleyman'), 880), (T_('O04', 'Musa')+.3, 960), (T_('O04', 'Yakub'), 1020), (hp+1.0, 960), (9e9, 960)); kamera(b, cx, 560 if z > 1.06 else 540, z) if False else (b.tasi(960, 540), b.olc(z), b.tasi(-sinir1(cx, z), -540)); R = _pencere_gok(b); tb_ic(b, t); b.restore(); acil_(b, t, u) if u < 1 else None; return b, harman(o3_isik(t), tb_isik(t), sm(u)), None
     if t < T_5()+1.75: return tb_pano(t, S)
-    A = pano_o(t, S); so = sm(t, s_('O06')+1.6, s_('O06')+4.6); L = dict(TUM_L); 
+    A = pano_o(t, S); so = sm(t, SON['t']-2.6, SON['t']-.35); L = dict(TUM_L); 
     if so > 0: L = harman(L, isik_((-.42, -.72, .56), (0., 0., 0.), (0., 0., 0.), (0., 0., 0.), [], None, 1.0, ruz=.1), so)
     return A, L, None
 def sinir1(cx, z): return max(960/z, min(1920-960/z, cx))

@@ -223,6 +223,7 @@ a, b = Z['O04']; dem(('A2', 'E3', 'A3'), a, 11.4, .07, .3, .3); [(cin(n, kel('O0
 a, b = Z['O05']; t = a-.6; q = .225; sf = an('s_o', 'dort_kabar'); n_ = int((sf-t)/(5*q)); usul(t, q, n_, .22, .3); dg(t, q, 0, n_, .22); dem(('A2', 'E3'), t, sf-t-.05, .09, .15, .01); [akor(A_, t+i*10*q, .13, .05) for i, A_ in enumerate((('A2', 'E3', 'A3'), ('G2', 'D3', 'B3-'), ('F2', 'C3', 'A3'))) if t+i*10*q < sf-1]
 # son: ezginin son ölçüsü, son notasız
 [kopuz(n, z('O06')+2.1+x, .22, .05, 3., .5, False) for n, x in (('D4', 0), ('C4', .62), ('B3-', .93), ('C4', 1.24), ('B3-', 1.65))]
+[kopuz(n, z('O06')+8.0+x*1.15, .13, -.05, 3.4, .5, False) for n, x in (('D4', 0), ('C4', .62), ('B3-', .93), ('C4', 1.24), ('B3-', 1.65))]     # bir daha sorar, yine bitirmez
 n = int((T+1)*SR); u = np.arange(n)/SR                                                    # filmin havası: bezin çok hafif soluğu; boşluklar kopuk sessizlik olmasın
 for p in (-.6, .6): ef(bant(rg.normal(0, 1, n), 110, 750)*(.7+.3*np.sin(2*np.pi*u/7.3+p)), 0, .012, p, 0)
 def sus(a, b, y=('mz', 'ef'), k=.05):
