@@ -4,13 +4,13 @@ a_ = lambda i: Z[i][0]
 NINE = dict(sacr=((206, 208, 214), (150, 154, 168)), ust=rgb('6b4a78'))
 def T_d1(): return a_('D01')-1.35
 def t_ist(i): return kel('D01', 'büyükannesi')+.15+.26*i
-def oda(c, t):
+def oda(c, t, T=0.):
     zemin(c, rgb('3d3357'), ('r', 960, 430, 1150, rgb('6d5480')))
     for x, w, hh in ((960, 330, 640), (330, 190, 470), (1590, 190, 470)):
-        p = _pen(x, 800, w*1.16, hh*1.10); kagit(c, p, rgb('8d6f8f'), 9); p = _pen(x, 800, w, hh); kagit(c, p, rgb('1f6a72'), 1); c.save(); c.clipPath(p, True); parla(c, x, 330, 380, KOPUK, .32); kabarciklar(c, t+x, 6, int(x), x-w/2, x+w/2, 50); (balik_surusu(c, 760+46*(t-T_d1()), 470, 6, t, .5, 1, 4, GUL, 80) if x == 960 else None); c.restore(); golge(c, p, 0)
+        p = _pen(x, 800, w*1.16, hh*1.10); kagit(c, p, rgb('8d6f8f'), 9); p = _pen(x, 800, w, hh); kagit(c, p, rgb('1f6a72'), 1); c.save(); c.clipPath(p, True); parla(c, x, 330, 380, KOPUK, .32); kabarciklar(c, t+x, 6, int(x), x-w/2, x+w/2, 50); (balik_surusu(c, (760+46*(t-T)-200) % 900+500, 470, 6, t, .5, 1, 4, GUL, 80) if x == 960 else None); c.restore(); golge(c, p, 0)
     kagit(c, yol([(-60, 860), (W+60, 846), (W+60, 1200), (-60, 1200)], True), rgb('5a4472'), 14); [c.drawPath(yol([(960+(q-960)*.72, 856), (960+(q-960)*1.7, 1100)]), kalem(rgb('4a3862'), 4)) for q in range(-300, 2300, 190)]
 def kare_d1(c, t):
-    T0 = T_d1(); aci, sus_ = kel('D01', '"Acıyor')-.15, kel('D01', '"Süs')-.15; b = Z['D01'][1]; oda(c, t); K = [t_ist(i) for i in range(8)]; n = sum(t > k+.42 for k in K); ir = sum(math.exp(-(t-k-.42)*7)*math.sin((t-k-.42)*38) for k in K if t > k+.42); yuz = max([math.exp(-(t-k-.42)*3.2) for k in K if t > k+.42]+[0]); sz = sm(t, aci, aci+.4)*(1-sm(t, b+.1, b+.5))
+    T0 = T_d1(); aci, sus_ = kel('D01', '"Acıyor')-.15, kel('D01', '"Süs')-.15; b = Z['D01'][1]; oda(c, t, T_d1()); K = [t_ist(i) for i in range(8)]; n = sum(t > k+.42 for k in K); ir = sum(math.exp(-(t-k-.42)*7)*math.sin((t-k-.42)*38) for k in K if t > k+.42); yuz = max([math.exp(-(t-k-.42)*3.2) for k in K if t > k+.42]+[0]); sz = sm(t, aci, aci+.4)*(1-sm(t, b+.1, b+.5))
     kk = 0. if s_c_KALK() is None else max(0., t-s_c_KALK()); sil = math.sin(kk*30)*max(0, 1-kk/.42) if kk > 0 else 0; cek = 60*sm(kk, .05, .40)-2500*max(0., kk-.40)**2
     # sandık
     kagit(c, egri([(1120, 838, 's'), (1140, 768), (1390, 768), (1410, 838, 's'), (1392, 912, 's'), (1138, 912, 's')], True), rgb('b98399'), 12); kagit(c, skia.Path().addOval(skia.Rect.MakeLTRB(1118, 744, 1412, 800)), rgb('35263f'), 3); [istiridye(c, 1160+62*j, 792+6*(j % 2), -1.4+.2*j, 40, .5) for j in range(4) if j*2+1 >= n or True]
