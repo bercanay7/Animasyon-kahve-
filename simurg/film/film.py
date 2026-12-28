@@ -29,6 +29,8 @@ def kare(t, S=1.):
     if q < t < q+.35: im = kat(im, s_f0.kare_f0(t).pisir(), (t-q)/.35)
     q = Z['A05'][0]-1.5
     if q <= t < q+.35: im = kat(s_a.kare_a(t).pisir(), im, (t-q)/.35)                    # beyaz duvar B'nin duvarına oturur
+    q = Z['C01'][0]-1.7
+    if q <= t < q+.25: im = kat(s_b.kare_b(t).pisir(), im, (t-q)/.25)                    # duvarın parıltısı yumuşak söner
     q = Z['F04'][0]-1.8
     if q <= t < q+.45: im = kat(s_f1.kare_f3(t).pisir(), im, (t-q)/.45)                  # solda kalan ateş ve duman söner
     q = s_f1.T10()

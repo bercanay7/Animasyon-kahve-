@@ -26,6 +26,7 @@
 - **Dönen karoların arkası gri beton gibiydi.** Sıva açık kireç rengine çekildi (`cini.py`, `gm`).
 - **Önbellek anahtarı eksikti.** `cevre` nokta sayısını anahtara katmadığı için film sekizinci vadide çöktü. Önbellekli her fonksiyonun anahtarında bütün girdiler durur.
 - **Sahne değişiminde kamera, ışık ve yıldız tek karede sıçrıyordu.** `fark.py` on altı olay buldu, beşi gerçekti. Kaba filmden sonra bu tarama her seferinde yapılır.
+- **15 karelik kaba filmde görünmeyen sıçrama 60 karede çıktı.** Tam boy filmin taraması altı yer daha buldu: kuşun boyu ve kanat anı sahne sınırında tutmuyor, kapı ışığı eşikte açılıp kapanıyordu. Sahne sınırlarının bir saniyesi kaba aşamada da küçük boy, 60 kare çizilip `fark.py` ile taranırsa tam boy çizim ikinci kez beklenmez. Düzeltmede yalnız değişen parçalar yeniden çizildi (`cek.py` dört saniyelik parçaları saklar): bir saat yerine beş dakika.
 - **`skia.Image.toarray` kırmızı ile maviyi değişik sırayla veriyor.** Diziye çevrilip geri konan resimde kanallar elle yer değiştirir (`s_g.tek_parca`).
 
 ## Motor yeniden kullanılacaksa
