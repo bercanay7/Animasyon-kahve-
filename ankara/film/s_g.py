@@ -6,6 +6,7 @@ def T0(): return z_('G01')-1.05
 def T_kur(): return T0()+1.45                                                             # ip haritayı çizdi
 def T_at(): return kel('G01', 'geri verdi')-.05                                            # ip atar
 def T_uc(): return kel('G01', 'birkaç')-.35
+P_AD = dict(suleyman='Süleyman', isa='İsa', mehmed='Mehmed')
 def T_s(): return kel('G01', 'Edirne')-.10
 def T_i(): return kel('G01', 'Bursa')-.10
 def T_m(): return kel('G01', 'Amasya')-.10
@@ -54,7 +55,9 @@ def harita(b, t, kardes_=True, uc=True):
     if mu > 0 and kardes_: b.save(); b.kirp(dik(1100, 0, 1700, 462)); boydan(b, 'musa', 1452, lerp(560, 452, mu), .50, -1, dict(bak=(.7, 0), kas=.2, cat=.4), t=t); b.restore()
     for i, (kim, P, col, ad, F, Y_, TT) in enumerate(UC):
         u = yay(t, TT(), TT()+.42, 1.4)
-        if u > 0 and kardes_: b.boya(daire(F[0]+26, F[1]-6, 76, 15), (20, 6, 16), .4*min(1, u), 9); kardes(b, i, t, F[0], F[1]-9, .52, u, (1, 1, -1)[i], bak=((.2, 0), (-.6, 0), (.6, 0))[i]); levha(b, ad, *Y_, col, t, TT())
+        sn_ = (1-sm(t, T_2()-.50, T_2()-.05)) if kardes_ else 0            # künyeler, eller gelmeden kapanır
+        if sn_ > 0: b.kat(sn_); adlik(b, P_AD[kim], Y_[0], Y_[1]+78, col, sm(t, TT()+.35, TT()+.95), 50, 70); (levha(b, ad, *Y_, col, t, TT()) if u > 0 else None); b.restore()
+        if u > 0 and kardes_: b.boya(daire(F[0]+26, F[1]-6, 76, 15), (20, 6, 16), .4*min(1, u), 9); kardes(b, i, t, F[0], F[1]-9, .52, u, (1, 1, -1)[i], bak=((.2, 0), (-.6, 0), (.6, 0))[i])
     # sınır ipi
     if t < A+.75:
         P0 = s_f.yazi_yol(); L0 = np.concatenate([np.array(p, float) for p in P0]); q = ln(t, T+.15, K); C = np.array(ornek(ANA+[ANA[0]], 200)); R = np.array(ornek(RUM+[RUM[0]], 120)); col = rgb('5a1a2a')
@@ -150,10 +153,15 @@ def kusatma(b, t, u):
     b.save(); b.tasi(0, 330*(1-u)); gen(b, 'kusat', _kusat, 2040, 640, .8, -60, 560); b.restore()
 def _kusat(b):
     r = _r(421); mizrak(b, np.linspace(10, 2030, 60)+r.uniform(-9, 9, 60), 420, 190, rgb('4a2c22'), 7, rgb('f4e4c0'), 12, .06, (rgb('b03a30'), rgb('8a2a30'), rgb('c0803a'))); [cadir(b, x, 446, .82, c, .5, i+3) for i, (x, c) in enumerate(((180, KIZIL), (560, rgb('c8b48e')), (1010, BORDO), (1450, rgb('c8b48e')), (1840, KIZIL)))]; P = [(-60, 440), (600, 424), (1300, 444), (2100, 426)]; q = tepe(b, P, rgb('8a7a48'), h=120, kabH=26); tarla(b, q, P, 122, rgb('9a8850'), rgb('74683e'), 10, 120, .85, .2)
+def imp_kol(b, P, w0, w1, **k):
+    """İmparatorun kolu: fildişi yen, enine vişne ve sırma şeritler (mor Mustafa'nındır, bu kolda kullanılmaz)."""
+    k.setdefault('manset', ALTIN); kol(b, P, w0, w1, rgb('e2d4b4'), **k); Q = ornek(P, 24)
+    for i in (7, 13, 19):
+        d_ = Q[i+1]-Q[i-1]; d_ = d_/max(1e-6, np.hypot(*d_)); w = lerp(w0, w1, i/23.)*.5-2; q = np.array([-d_[1], d_[0]])*w; h = k.get('h', 60)+3; b.kordon(yol([tuple(Q[i]-q), tuple(Q[i]+q)]), rgb('9a3048'), 12, h=3, met=0); b.kordon(yol([tuple(Q[i]-q+d_*10), tuple(Q[i]+q+d_*10)]), ALTIN, 5, h=4)
 def sur_eli(b, x, y, t, yan=1, agirlik=None, pa=1., ic=1.):
     """Kulenin mazgalından uzanan uzun kol; yüzü yok. Erguvan yen, sırma manşet; kimin olduğu yazmaz."""
     kx, ky = KULE[yan]; X0, Y0 = kx, ky+76; b.save(); b.tasi(kx, ky+126); b.olc(1, max(.02, pa)); b.tasi(-kx, -ky-126);                  # mazgal açılır, kol içinden yükselir
-    b.save(); b.tasi(x, y); (agirlik or agirlik_altin)(b) if agirlik is not False else None; b.restore(); k = egri([(kx-76, ky+126, 's'), (kx-76, ky+10), (kx, ky-46), (kx+76, ky+10), (kx+76, ky+126, 's')]); b.parca(k, rgb('2a1c2c'), 'bez', 66, 12, -8); b.kordon(k, rgb('b4543a'), 9, h=5, met=0); b.restore(); hx, hy = x+yan*30, y-104; b.save(); (b.kirp(k), b.tasi(0, 230*(1-ic))) if ic < 1 else None; ic > .02 and kol(b, [(X0, Y0), ((X0+hx)/2+yan*34, (Y0+hy)/2-46), (hx, hy)], 96, 66, rgb('6a3a7a'), 'atlas', 160, ten=rgb('d8a684'), els=2.5, manset=ALTIN, a=math.pi/2+yan*.55); b.restore(); b.parca(dik(kx-96, ky+108, kx+96, ky+136, 5), rgb('c0a878'), 'keten', 176, 9, 8, dokuH=.4)
+    b.save(); b.tasi(x, y); (agirlik or agirlik_altin)(b) if agirlik is not False else None; b.restore(); k = egri([(kx-76, ky+126, 's'), (kx-76, ky+10), (kx, ky-46), (kx+76, ky+10), (kx+76, ky+126, 's')]); b.parca(k, rgb('2a1c2c'), 'bez', 66, 12, -8); b.kordon(k, rgb('b4543a'), 9, h=5, met=0); b.restore(); hx, hy = x+yan*30, y-104; b.save(); (b.kirp(k), b.tasi(0, 230*(1-ic))) if ic < 1 else None; ic > .02 and imp_kol(b, [(X0, Y0), ((X0+hx)/2+yan*34, (Y0+hy)/2-46), (hx, hy)], 96, 66, mat='atlas', h=160, ten=rgb('d8a684'), els=2.5, a=math.pi/2+yan*.55); b.restore(); b.parca(dik(kx-96, ky+108, kx+96, ky+136, 5), rgb('c0a878'), 'keten', 176, 9, 8, dokuH=.4)
 def _kefe_ici(b, r, on):
     ry = r*.34
     if not on: b.parca(egri([(-r, 0, 's'), (-r*.8, r*.34), (0, r*.52), (r*.8, r*.34), (r, 0, 's')]), rgb('b98127'), 'sirma', 90, 40, 26, ol=.8); p = daire(0, 0, r, ry); b.parca(p, rgb('8a5a22'), 'sirma', 96, 30, -14, ol=.9); b.kordon(p, ALTIN, 11, h=6)

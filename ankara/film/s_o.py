@@ -86,7 +86,9 @@ def tera(b, t):
     b.save(); b.tasi(0, 1100*(1-g)); kk = math.sin(math.pi*ln(t, w-.15, w+.75))**2*.62+.12*math.sin(math.pi*ln(t, q-.05, q+.4)); pr = sm(t, s_-.1, s_+.3)*(1-sm(t, s_+.9, s_+1.7))
     sol = lambda c: serit_p(c, kk, t, True)
     def sag(c): serit_p(c, 0, t, False); c.isik(dik(-190, -160, 190, -20, 20), (255, 220, 150), .22*pr, 40) if pr > 0 else None
-    s_g.terazi(b, t, e, sol, sag, 1.); b.restore()
+    s_g.terazi(b, t, e, sol, sag, 1.)
+    for yan, ad, c, i in ((-1, 'Kronik', KIZIL, 'Kronik'), (1, 'Kanun', LACI, 'Kanun')): X_, Y_ = s_g.kefe_yeri(yan, e); b.kordon(yol([(X_, Y_+72), (X_, Y_+118)]), ALTIN, 6, h=60, met=.4); adlik(b, ad, X_, Y_+150, c, sm(t, T_('O02', i)-.10, T_('O02', i)+.5), 62)
+    b.restore()
 def _ciz_ip(b, t):
     """Düz satırın ipi kefeden çıkar, bizi sağa götürür."""
     u = ln(t, T_('O02', 'saklamadı')+.25, T_('O03', 'Kitabında')); P = ornek(ip_sag(), 220); n = max(2, int(219*sm(u))); b.kordon(yol(P[:n]), LACI, 7, met=0, h=6) if u > 0 else None
@@ -212,7 +214,7 @@ def istanbul(b, u, t):
     b.restore()
 def k_kam(t):
     """Kapanış: bütün pano, sonra kuşağın boş kalan yerine yaklaşır."""
-    v = sm(t, T_6(), T_('O06', 'söyle')+.9); z = math.exp(lerp(math.log(.5), math.log(1.58), v)); f = (1/z-1/1.58)/(2-1/1.58); w = sm(t, z_('O06')+1.2, SON['t']); X, Y = lerp(905, 1920, f), lerp(452, 1080, f); return (X-30*w, Y-34*w, z*(1+.085*w))            # soru beklerken kuşağın boş yerine ağır ağır sokulur
+    v = sm(t, T_6(), T_('O06', 'söyle')+.9); w = sm(t, z_('O06')+4.4, SON['t']-1.4); g = v*(1-.80*w); z = math.exp(lerp(math.log(.5), math.log(1.58), g)); f = (1/z-1/1.58)/(2-1/1.58); return (lerp(905, 1920, f), lerp(452, 1080, f), z)            # iğne uzatılır, bekler; sonra bütün işleme yeniden açılır
 KAB = [(470, 1800, 430, 330), (2790, 1740, 230, 200), (2160, 560, 190, 190)]
 ERK = ((1950, 1150, .62), (2360, 1130, .52), (1240, 1180, .50), (2620, 1420, .72), (2010, 1560, .86), (1480, 1650, .80), (3560, 1560, .74), (3420, 1240, .42))
 def pano_o(t, S):
@@ -236,7 +238,7 @@ def igne_o(U, t, uc):
     """Kuşağı işleyen iğne; 'Dördünü'den sonra kalkar, durur, sonra gözü bize döner."""
     d = T_('O05', 'Dördünü'); q = sm(t, d+.15, d+1.0); v = sm(t, T_6()+.25, T_('O06', 'söyle')+.75); x, y = uc; dik_ = 20*math.sin(t*19)*(t < d+.10); X, Y = lerp(x, 850, q), lerp(y, 236, q)-90*math.sin(math.pi*q); X, Y = lerp(X, 1060, v), lerp(Y, 690, v); bk_ = sm(t, z_('O06')+1.4, z_('O06')+3.); X += 7*bk_*math.sin(t*1.3); Y += 9*bk_*math.sin(t*1.9+.6); L = lerp(560, 520, v); a = lerp(.62, -.42, v)+.04*math.sin(t*19)*(t < d); al_ = 1.
     if v > 0:                                                                              # kol, iğneyi ucundan tutup uzatır
-        hx, hy = X+34, Y-20; e_ = 1-sm(t, T_6()+.25, T_6()+1.3); cig_kol(U, [(hx+2300+900*e_, hy+1700+500*e_), (hx+900+900*e_, hy+560+500*e_), (hx+52+900*e_, hy+30+500*e_)], 260, 150, h=150, els=3.7, a=3.5)
+        hx, hy = X+34, Y-20; e_ = 1-sm(t, T_6()+.25, T_6()+1.3)+2.6*sm(t, z_('O06')+3.9, z_('O06')+6.4); e_ < 3.55 and cig_kol(U, [(hx+2300+900*e_, hy+1700+500*e_), (hx+900+900*e_, hy+560+500*e_), (hx+52+900*e_, hy+30+500*e_)], 260, 150, h=150, els=3.7, a=3.5)
     igne(U, X, Y+dik_, L, math.pi+a, 19, (240, 234, 218), h=170); g = (X+math.sin(a)*(L-22), Y+dik_-math.cos(a)*(L-22)); bk = sm(t, z_('O06')+1.4, z_('O06')+3.); w = (9+17*bk)*math.sin(t*1.7); U.ip(egri([g, (g[0]+70, g[1]+110+w), (g[0]+10+w, g[1]+250), (g[0]+100, g[1]+380-w), (g[0]+60, g[1]+560)], False), lerp3(LACI, KIZIL, v), 13, 1., 7., .5)
 def lerp3(a, b, u): return kar(a, b, u)
 def tb_pano(t, S):

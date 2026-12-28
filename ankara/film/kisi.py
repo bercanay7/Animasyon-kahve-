@@ -34,7 +34,7 @@ def sarik(b, x=0, y=0, en=128, boy=88, col=KEMIK, tepe=KIZIL, a=0., n=5, tepeh=5
         q = daire(en*.36, -boy*.46, 15); T = [SIYAH, LACI, kar(LACI, FIL, .45), FIL]; killar(b, [(en*.31, -boy*.55), (en*.42, -boy*.55)], [(en*.10, -boy*2.10), (en*.42, -boy*2.35), (en*.80, -boy*2.05)], T, 60, 3, 2., .05, (.65, 1.), 7); b.parca(q, ALTIN, 'sirma', 26, 8, 7, ol=.6); b.kordon(q, SAFRAN, 3.6); b.parca(daire(en*.36, -boy*.46, 8.5), tas, 'atlas', 30, 9, 8)
     b.restore()
 # ---- yüz (dörtte üç, sağa bakar)
-def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1., biyik=1., goz=1., bak=(0, 0), kas=0., cat=0., agiz=0., gul=0., en=1., burun=1., gozr=rgb('4a3420'), yas=0., don=0., kask=None, sac=None, kasr=None, tohum=1, kulak=True):
+def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1., biyik=1., goz=1., bak=(0, 0), kas=0., cat=0., agiz=0., gul=0., en=1., burun=1., gozr=rgb('4a3420'), yas=0., don=0., kask=None, sac=None, kasr=None, tohum=1, kulak=True, dudak=(172, 74, 60)):
     """goz 0-1.4 açıklık; kas kalkma, cat çatma; agiz 0-1; don: başın dönüşü (-1..1, özellikler kayar); yas 0-1 kırışık."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); b.olc(en, 1); eskid = b.dol; b.dol = eskid/max(.4, s*b.bas_olc)**.75; K_ = kar(ten, (92, 34, 22), .62); KY = kar(ten, (70, 24, 20), .80); kasr = kasr or kar(sakal, (16, 8, 8), .35); d = 9*don; ag = agiz
     if kulak: p = egri([(-84, -30), (-70, -38), (-62, -14), (-68, 18), (-80, 22), (-92, -4)]); b.parca(p, kar(ten, (150, 60, 40), .20), 'ten', 3, 12, 7); b.ip(egri([(-84, -20), (-74, -26), (-70, -6), (-78, 10)], False), K_, 2., .8)
@@ -65,7 +65,7 @@ def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1.,
     # ağız
     ax, ay = 34+d*1.2, 70+3*ag
     if ag > .06: q = egri([(ax-24, ay-4-3*gul), (ax-4, ay-8), (ax+20, ay-4-2*gul), (ax+17, ay+8+20*ag), (ax-4, ay+13+30*ag), (ax-20, ay+7+18*ag)]); b.parca(q, (62, 12, 16), 'atlas', 5, 6, -4, dokuH=0); b.save(); b.kirp(q); b.parca(egri([(ax-22, ay-10), (ax+20, ay-10), (ax+17, ay-1), (ax-18, ay-1)]), (238, 226, 200), 'ten', 7, 5, 3); b.parca(egri([(ax-14, ay+14+26*ag), (ax, ay+6+18*ag), (ax+14, ay+16+22*ag), (ax, ay+30+30*ag)]), (176, 62, 58), 'ten', 6, 8, 5); b.restore(); b.ip(q, (150, 52, 44), 4., 1., 2., .5)
-    else: b.parca(egri([(ax-22, ay-3-3*gul, 's'), (ax-4, ay-1), (ax+20, ay-3-2*gul, 's'), (ax+8, ay+9), (ax-8, ay+10)]), (172, 74, 60), 'ten', 9, 9, 6); b.ip(egri([(ax-25, ay-4-4*gul), (ax-4, ay+1), (ax+22, ay-4-3*gul)], False), (92, 30, 28), 2.6, 1., .6, .3)
+    else: b.parca(egri([(ax-22, ay-3-3*gul, 's'), (ax-4, ay-1), (ax+20, ay-3-2*gul, 's'), (ax+8, ay+9), (ax-8, ay+10)]), dudak, 'ten', 9, 9, 6); b.ip(egri([(ax-25, ay-4-4*gul), (ax-4, ay+1), (ax+22, ay-4-3*gul)], False), (92, 30, 28), 2.6, 1., .6, .3)
     # sakal
     if sakalt != 'yok':
         L = {'top': 86, 'sivri': 112, 'uzun': 190, 'kisa': 40, 'catal': 120}[sakalt]*sboy; dy = 24*ag; T = ton4(sakal); cx = 14

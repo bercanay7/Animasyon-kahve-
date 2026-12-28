@@ -113,6 +113,10 @@ def yazi(b, m, x, y, boy, col=ALTIN, u=1., mat='sirma', h=14, ara=0., orta=True,
             b.parca(p, col, mat, h, boy*.06, boy*.045, aci=1.25, ol=max(.55, boy/210)); b.kordon(p, kont or kar(col, FIL, .4), max(1.8, boy*.018), met=.8, h=1.6); b.restore()
         X += w
     return yer_
+def adlik(b, m, x, y, col, u=1., boy=44, h=120):
+    """Kişinin adı: kendi renginde kenarlı küçük bez künye. (x, y) künyenin ortası; u açılış."""
+    if u <= 0: return
+    f = skia.Font(skia.Typeface.MakeFromFile(os.path.join(YER, 'font', 'EBGaramond_500Medium.ttf')), boy); w = f.measureText(m)/2+boy*.55; k = boy*.66; b.save(); b.tasi(x, y); b.olc(max(.02, min(1, u*1.6)), 1); p = egri([(-w-14, -k, 's'), (w+14, -k, 's'), (w, 0, 's'), (w+14, k, 's'), (-w-14, k, 's'), (-w, 0, 's')]); b.parca(p, FIL, 'atlas', h, boy*.18, boy*.11); b.kordon(p, col, boy*.09, h=3); b.restore(); yazi(b, m, x, y+boy*.30, boy, kar(col, SIYAH, .35), max(0, min(1, u*1.5-.5)), mat='atlas', h=h+8, kont=kar(col, SIYAH, .55), tohum=len(m))
 __all__ = [n for n in globals() if not n.startswith('__')]
 def ustune(A, ust):
     """Beş dizinin üstüne saydam bir Bez serer (bükmeden)."""

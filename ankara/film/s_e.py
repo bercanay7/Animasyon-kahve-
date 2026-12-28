@@ -32,7 +32,7 @@ def _sil(kim):
 def yer_izi(b, kim, x, y, s, u, col, yon=1, tohum=1):
     """u: dikişin atması 0→1. Önce kenar dikişi, sonra uçları kalkmış iplikler ve koyu iz."""
     if u <= 0: return
-    p = _sil(kim); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.kat(min(1, u*3)); b.parca(p, kar(rgb('7a4028'), col, .42), 'kece', 6, 16, -9); b.restore(); m = skia.PathMeasure(p, False); L = m.getLength(); n = int(L/30); T = skia.Path(); r = _r(351, tohum)
+    p = _sil(kim); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.kat(min(1, u*3)); b.parca(p, kar(rgb('2a5a8a'), rgb('1e5ac0'), .6) if kim == 'isa' else kar(rgb('7a4028'), col, .42), 'kece', 6, 16, -9); b.restore(); m = skia.PathMeasure(p, False); L = m.getLength(); n = int(L/30); T = skia.Path(); r = _r(351, tohum)
     for i in range(int(n*u)):
         q = m.getPosTan(L*i/n); X, Y, tx, ty = q[0].x(), q[0].y(), q[1].x(), q[1].y(); a = r.uniform(12, 30); z = r.choice((-1, 1)); T.moveTo(X, Y); T.quadTo(X-ty*a*.5*z+tx*8, Y+tx*a*.5*z+ty*8+3, X-ty*a*z+tx*r.uniform(-9, 9), Y+tx*a*z+ty*r.uniform(-9, 9))
     b.ip(T, kar(col, KEMIK, .35), 5, 1., 3.4, .6); b.restore()
@@ -113,7 +113,8 @@ def davul_yer(b, t):
     b.restore()
 # ---- tek ip: Musa, Schiltberger, boş ilmek
 IP = [(-900, 860), (-400, 880), (330, 800), (620, 812), (1150, 860), (1720, 800), (1990, 808), (2500, 870), (3120, 806), (3420, 830)]
-KIM['schiltg'] = dict(KIM['schilt'], y=dict(KIM['schilt']['y'], sakalt='yok', biyik=0, yas=0), bas=lambda c: sac(c, KIM['schilt']['y']['sakal'], 1.25))      # genç esir: börksüz
+KIM['schiltg'] = dict(KIM['schilt'], y=dict(KIM['schilt']['y'], sakalt='yok', biyik=0, yas=0, kasr=rgb('7a4f22'), dudak=(200, 122, 96)), bas=lambda c: sac(c, KIM['schilt']['y']['sakal'], .62))
+KIM['schiltg'].pop('arkasac', None)      # genç esir: börksüz
 NOB = dict(sakal=rgb('3a241a'), sakalt='sivri', sboy=.5, biyik=1.3, ten=rgb('b98058'), en=1.12, burun=.9, goz=.8, cat=.4, tohum=71)
 NOB2 = dict(sakal=rgb('6a4a30'), sakalt='yok', biyik=1.5, ten=rgb('c79068'), en=1.06, burun=1.1, goz=.85, yas=.5, tohum=72)
 def _ip_arka(b):
@@ -133,11 +134,11 @@ def ip_sahne(b, t):
     T, T2, T3 = T_ip(), T_sch(), T_mus(); a, c = sm(t, T2-.45, T2+.45), sm(t, T3-.35, T3+.65); w = t-T3; cx = lerp(-700, 470, sm(t, T-.1, T+.75))+30*sm(t, T+.6, T2)+1340*a+1240*c+90*sm(t, T3+.6, T3+4); z = 1.10-.07*math.sin(math.pi*a)+.10*c+.42*sm(t, T3+.4, T3+3.4); cy = lerp(560, 660, c)+110*sm(t, T3+.4, T3+3.4)
     b.save(); b.tasi((960-cx)*.05, 30); bas(b, 'ogok', _o_gok, pay=170); b.restore(); b.save(); kamera(b, cx*.45+628, cy, 1+(z-1)*.8); gen(b, 'iparka', _ip_arka, 3700, 1000, .8, -640, 250); b.restore(); b.save(); kamera(b, cx, cy, z); sl = 7*math.sin(t*3.1)
     Q = np.array(ornek([(x, y+sl*math.sin(i*2.1)) for i, (x, y) in enumerate(IP)], 240))
-    kk = sm(t, T+.7, T+1.); esir(b, 'musa', 470, t, (lerp(-.7, .75, kk), .05), .02, cat=.75, kas=-.1, goz=1.05*kirp_goz(t, T+.68, T+1.9)); g = kel('E07', 'Timur'); bb = lerp(-.3, .8, sm(t, g-.2, g+.05)); bb = lerp(bb, .05, sm(t, g+.7, g+.95)); esir(b, 'schiltg', 1840, t, (bb, .0), .03, kas=.7, cat=-.6, goz=1.08*kirp_goz(t, T2+.5, g+.68, T3-.1))
+    kk = sm(t, T+.7, T+1.); esir(b, 'musa', 470, t, (lerp(-.7, .75, kk), .05), .02, cat=.75, kas=-.1, goz=1.05*kirp_goz(t, T+.68, T+1.9)); g = kel('E07', 'Timur'); bb = lerp(-.3, .8, sm(t, g-.2, g+.05)); bb = lerp(bb, .05, sm(t, g+.7, g+.95)); esir(b, 'schiltg', 1840, t, (bb, .0), .03, kas=.7, cat=-.7, gul=-1.9, goz=1.08*kirp_goz(t, T2+.5, g+.68, T3-.1))
     b.kordon(yol(Q[Q[:, 0] < 2640]), rgb('b98a4c'), 17, h=9, met=0)                       # ip esirlerin önünden, nöbetçilerin arkasından geçer
     nobetci(b, -10, 350, .98, 1, t, NOB, rgb('1f4a56'), lambda q: bork(q, False, rgb('dfe6e2'), rgb('4a2c1c')), 0, (.9, .3)); nobetci(b, 960, 330, .96, -1, t, NOB2, rgb('24605e'), lambda q: kulah(q, -4, -62, rgb('dfe6e2'), rgb('4a2c1c'), uc=.6, en=94), 1, (.9, .3)); nobetci(b, 2300, 340, .98, -1, t, dict(NOB, sakalt='kisa', tohum=73, ten=rgb('c08a62')), rgb('1d3a44'), lambda q: bork(q, False, rgb('dfe6e2'), rgb('4a2c1c')), 2, (.8, .2))
     # boş ilmek, mor kumaş
-    b.kordon(yol(Q[(Q[:, 0] > 2560) & (Q[:, 0] < 3080)]), rgb('b98a4c'), 17, h=9, met=0); gx, gy = 3120, 800; sa = .10*math.sin(t*1.8); b.save(); b.tasi(gx, gy); b.don(sa); [b.kordon(egri([(-70*k, -6), (-46*k, 54*k), (10, 84*k), (66*k, 44*k), (72*k, -10), (30*k, -46), (-34*k, -44)]), rgb('c79a5a'), 15, h=8, met=0) for k in (1., .84)]; b.kordon(egri([(60, -20), (130, -4), (190, 30), (210, 84+8*math.sin(t*2.4))], False), rgb('c79a5a'), 15, h=8, met=0)
+    b.kordon(yol(Q[(Q[:, 0] > 2560) & (Q[:, 0] < 3080)]), rgb('b98a4c'), 17, h=9, met=0); gx, gy = 3120, 800; sa = .10*math.sin(t*1.8); b.save(); b.tasi(gx, gy); b.don(sa); b.kordon(egri([(-60, 10), (20, 26), (110, 14), (196, 34+5*math.sin(t*2.4))], False), rgb('b98a4c'), 17, h=9, met=0); [b.ip(egri([(190, 34+5*math.sin(t*2.4)), (222+8*k, 30+13*k+6*math.sin(t*2.4+k)), (256+5*k*k, 34+22*k+9*math.sin(t*2.8+k))], False), (rgb('c79a5a'), rgb('a5763a'))[k % 2], 5, 1., 4., .4) for k in (-2, -1, 0, 1, 2)]                       # ip burada kopmuş; ilmek değil
     f = [16*math.sin(t*4.2+i*.9) for i in range(6)]; p = egri([(-36, 66, 's'), (10, 80), (30, 62, 's'), (90, 118+f[1]), (180, 128+f[2]), (300, 92+f[3], 's'), (262, 150+f[3]), (322, 206+f[4], 's'), (190, 214+f[2]), (80, 186+f[1])]); b.parca(p, MTF, 'atlas', 78, 26, 18); [b.kivrim([(20+60*i, 90), (60+70*i, 140+f[i]), (120+70*i, 180+f[i+1])], 20, 11, p) for i in range(3)]; b.dikis(egri([(40, 82), (180, 140+f[2]), (290, 104+f[3])], False), kar(MTF, KEMIK, .5), 12, 9, 3.4); b.restore()
     b.restore()
 IPL = isik_((-.44, -.68, .55), (1.10, .78, .54), (.30, .24, .30), (.14, .08, .06), [], (1330, 420, 1500, ((255, 200, 110), (232, 100, 46), (92, 30, 40)), (0, .42, 1), 1.0), 1.06, ruz=.5)

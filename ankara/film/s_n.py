@@ -48,20 +48,26 @@ def mor_uc(b, t):
     """Yarıktan çıkan mor kumaş köşesi; Ankara'da yine kaybolur. Sağdaki parçanın altından çıkar."""
     a = kel('N01', 'Mustafa'); u = yay(t, a-.45, a+.55, .7)*(1-sm(t, T_kay()+.05, T_kay()+.85))
     if u <= .01: return
-    sl = 7*math.sin(t*2.6); X = lambda q: AX+150-(q+80)*u; ux, uy = X(520), AY-250+sl; p = egri([(AX+175, AY-300, 's'), (X(150), AY-330), (X(330), AY-316+sl), (ux, uy, 's'), (X(400), AY-176+sl), (X(250), AY-90), (X(120), AY-44), (AX+110, AY-36, 's')]); q = _p(Color=renk((0, 0, 0), .5), MaskFilter=bul(18)); b.C.save(); b.C.translate(8, 26); b.C.drawPath(p, q); b.C.restore(); b.parca(p, MTF, 'kadife', 40, 44, 26); [b.kivrim([(AX+130, AY-330+72*k), (X(180), AY-330+62*k+sl*.4), (ux+60+20*k, uy+(k-1.5)*16)], 24, 15, p) for k in range(1, 4)]
-    b.kordon(egri([(AX+175, AY-300), (X(150), AY-330), (X(330), AY-316+sl), (ux, uy)], False), rgb('c9a24a'), 7); b.kordon(egri([(ux, uy), (X(400), AY-176+sl), (X(250), AY-90), (X(120), AY-44), (AX+110, AY-36)], False), rgb('c9a24a'), 7); [b.ip(egri([(ux+4, uy), (ux-22+3*k, uy+26+4*abs(k)), (ux-30+11*k+6*math.sin(t*2.6+k*.4), uy+92-3*abs(k))], False), rgb('d9a441') if k % 2 else rgb('b98428'), 9, 1., 8., .5) for k in range(-3, 4)]; b.parca(daire(ux-6, uy+14, 17, 19), rgb('c9a24a'), 'sirma', 60, 10, 8)      # köşenin püskülü
+    f = [15*math.sin(t*4.2+i*.9) for i in range(7)]; X = lambda q: AX+170-q*u; y = AY-190                       # Ankara'da ipte kalan mor bezin aynısı
+    p = egri([(AX+175, y-74, 's'), (X(150), y-66+f[1]), (X(300), y-86+f[2]), (X(450), y-58+f[3]), (X(610), y-92+f[4], 's'), (X(552), y+2+f[4]), (X(628), y+86+f[5], 's'), (X(450), y+84+f[3]), (X(300), y+58+f[2]), (X(150), y+82+f[1]), (AX+175, y+70, 's')]); q = _p(Color=renk((0, 0, 0), .5), MaskFilter=bul(18)); b.C.save(); b.C.translate(8, 26); b.C.drawPath(p, q); b.C.restore(); b.parca(p, MTF, 'atlas', 40, 40, 24); [b.kivrim([(X(90+150*k), y-70+f[k]), (X(130+150*k), y+f[k+1]), (X(100+150*k), y+70+f[k])], 30, 18, p) for k in range(4)]
+    b.dikis(egri([(AX+150, y-48), (X(150), y-40+f[1]), (X(300), y-60+f[2]), (X(450), y-32+f[3]), (X(570), y-58+f[4])], False), kar(MTF, KEMIK, .5), 16, 12, 4.6)
     tt = min(t, s_('M04')+1.6); b.save(); b.kirp(dik(AX-6, -200, 2600, 1500)); s_m._parcala(b, tt, (s_m.A_,)); b.restore()
 def golgeli(b, ciz, a, y0, y1, renk_=(34, 20, 52)):
     """Figürü ayrı katmana çizer, tepesinden aşağı koyultur: arkasından ışık alan adam. y0, y1 dünya yüksekliği."""
     if a <= .01: ciz(b); return
     f = Bez(b.S, saydam=True); m = b.C.getTotalMatrix(); [c.setMatrix(m) for c in f.k]; ciz(f); u, v = m.mapXY(0, y0).y(), m.mapXY(0, y1).y(); f.C.save(); f.C.resetMatrix(); f.C.drawPaint(skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, u), (0, v)], [renk(renk_, a), renk(renk_, a*.92), renk(renk_, a*.22)], [0, .45, 1]), BlendMode=skia.BlendMode.kSrcATop)); f.C.restore(); b.save(); [(c.resetMatrix(), c.scale(b.S, b.S)) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore()
+def _pece(c):
+    """Sarığın ucu yüzün alt yarısını örter: kim olduğu belli değil."""
+    K = KIM['mustafa']; p = egri([(-94, -34, 's'), (-60, -2), (0, 14), (56, 6), (92, -30, 's'), (98, 40), (78, 104), (26, 146), (-34, 140), (-82, 96), (-102, 30)]); T = kar(K['sar']['col'], MTF, .30); c.parca(p, T, 'bez', 26, 30, 18); [c.kivrim([(-88+6*i, -10+22*i), (-20, 40+26*i), (84-6*i, 0+24*i)], 14, 9, p) for i in range(4)]; c.kordon(egri([(-94, -34), (-60, -2), (0, 14), (56, 6), (92, -30)], False), ALTIN, 5, h=3)
+    q = dict(K['sar']); en, by = q.pop('en')*.76, q.pop('boy')*.76; sarik(c, -6, -76, en, by, tohum=K['y']['tohum'], **q)
+KIM['mustafa_p'] = dict(KIM['mustafa'], bas=_pece)
 def mustafa_(b, t):
     """Yarıktan doğrulan adam; yüzü gölgede kalır."""
     u = 1-(1-ln(t, T_cik(), T_cik()+1.0))**2.4; k = ln(t, T_kac(), T_kac()+1.75); gir = sm(t, T_kac()+1.45, T_kac()+1.75)
     if u <= 0 or t > T_kac()+2.2: return
     be = kel('N01', 'benim'); h = sm(t, be-.55, be-.1)*(1-sm(t, T_n2()+.5, T_n2()+.9)); kr = sm(t, kel('N02', '"düzmece"')-.05, kel('N02', '"düzmece"')+.35); s = lerp(1.08, .80, gir); X = lerp(AX, OX+960, k**1.35); Y = lerp(lerp(AY+620*(1-u), 1000, sm(k)), 984, gir); f = t*13*(0 < k < 1); ko = 0 < k < 1
     b.save(); (b.kirp(dik(-600, -900, 9000, AY-4)) if u < 1 else None); gz = lerp(.05, .75, sm(t, T_n2()+.3, T_n2()+.7))
-    golgeli(b, lambda q: boydan(q, 'mustafa', X, Y, s, 1, ifade=dict(bak=(gz, .0), goz=.95*kirp_goz(t, be+.4, kel('N02', 'sahte')), kas=.3+.4*kr, cat=.2, agiz=konus(t, be-.55, s_('N01')), gozr=rgb('30302a')), kol1=((lerp(-34, -30, h), lerp(76, 72, h)), (lerp(18, 62, h)+30*math.sin(f)*ko, lerp(128, 62, h))), kol2=((40, 76), (36-30*math.sin(f)*ko, 130)), tut=(False, False), faz=f, yur=1.25*ko, egil=.10*ko, bas=.05*kr+.02*math.sin(t*1.2), t=t), max(.86*(1-.35*sm(k, .2, .6)), .97*sm(t, T_kac()+1.6, T_kac()+2.1)), Y-600*s, Y-250*s); b.restore()
+    golgeli(b, lambda q: boydan(q, 'mustafa_p', X, Y, s, 1, ifade=dict(bak=(gz, .0), goz=.95*kirp_goz(t, be+.4, kel('N02', 'sahte')), kas=.3+.4*kr, cat=.2, agiz=konus(t, be-.55, s_('N01')), gozr=rgb('30302a')), kol1=((lerp(-34, -30, h), lerp(76, 72, h)), (lerp(18, 62, h)+30*math.sin(f)*ko, lerp(128, 62, h))), kol2=((40, 76), (36-30*math.sin(f)*ko, 130)), tut=(False, False), faz=f, yur=1.25*ko, egil=.10*ko, bas=.05*kr+.02*math.sin(t*1.2), t=t), max(.30*(1-.35*sm(k, .2, .6)), .97*sm(t, T_kac()+1.6, T_kac()+2.1)), Y-600*s, Y-250*s); b.restore()
 def tanik(b, t):
     """İki köylü omuz başından bakar, birbirine döner."""
     c = kel('N01', 'çıktı')

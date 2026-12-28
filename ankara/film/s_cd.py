@@ -108,6 +108,8 @@ def c4(b, t):
     if cx < 1560 or t > t_kalk(): hoca_(b, t) if t < T_pen()+1.2 else None
     if t > adi(2)-1.: agabeyler(b, t)
     cocuklar(b, t); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
+    [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < t_kalk()+1.3]
+    [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA))]
     if t >= t_kon(): kitap(b, RX_, RY_-2, 1.0, 0, 1, max(y_ if y_ < 1 else 0, y2)); 
     b.restore(); return cx, cy, z
 def tum_genis(): return skia.Path().addRect(skia.Rect.MakeLTRB(-900, -900, 3000, 2000))

@@ -20,6 +20,11 @@ def migfer(b, x, y, s=1., a=0., tohum=1, tuy=None, h=20):
     p = egri([(-62, 40, 's'), (-68, -20), (-40, -78), (6, -100), (50, -76), (70, -14), (66, 44, 's'), (0, 60)]); b.parca(p, c, 'atlas', h, 46, 34, aci=1.4, ton=('r', -16, -50, 130, kar(c, (255, 255, 255), .45)))
     b.parca(egri([(-6, -20), (30, -30), (72, -18), (74, -2), (32, -8), (-2, 0)]), rgb('1c1820'), 'bez', h+3, 5, -4); b.kordon(egri([(-10, -24), (30, -36), (76, -22)], False), rgb('d8dde2'), 5, met=.5); [b.boya(daire(20+13*i, 20+3*(i % 2), 3.2), (24, 20, 28), .9) for i in range(4)]
     b.kordon(egri([(-62, 40), (0, 58), (66, 44)], False), rgb('c9a24a'), 7, h=4); b.kordon(egri([(4, -98), (-8, -40), (-10, 50)], False), rgb('c9ced4'), 4, met=.6); b.restore()
+def migfer_on(b, x, y, s=1., a=0., h=60):
+    """Önden bakan miğfer: iki göz yarığı, burun sırtı, kırmızı tüy."""
+    b.save(); b.tasi(x, y); b.don(a); b.olc(s); c = rgb('9aa4ae'); [b.parca(yaprak(4*i, -92, -1.57+.30*i, 74-10*abs(i), 13), kar(KIZIL, (255, 255, 255), .10*abs(i)), 'atlas', h-4+i, 8, 6) for i in (-2, 2, -1, 1, 0)]
+    p = egri([(-62, 46, 's'), (-66, -24), (-38, -80), (0, -102), (38, -80), (66, -24), (62, 46, 's'), (0, 66)]); b.parca(p, c, 'atlas', h, 46, 34, aci=1.4, ton=('r', -16, -50, 130, kar(c, (255, 255, 255), .45)))
+    [b.parca(egri([(z*10, -10), (z*32, -20), (z*58, -14), (z*56, -2), (z*30, -4), (z*12, 2)]), rgb('1c1820'), 'bez', h+3, 5, -4) for z in (-1, 1)]; b.kordon(egri([(0, -100), (0, -20), (0, 62)], False), rgb('d8dde2'), 9, h=5, met=.5); b.kordon(egri([(-64, -28), (0, -38), (64, -28)], False), rgb('d8dde2'), 6, met=.5); b.kordon(egri([(-62, 46), (0, 64), (62, 46)], False), ALTIN, 8, h=4); b.restore()
 def flama(b, x, y, L, a, col, col2, t=0., tohum=1, h=26):
     """Sırıklı, iki uçlu bayrak; a: yana yatış (rad)."""
     b.save(); b.tasi(x, y); b.don(a); b.parca(serit(ornek([(0, 10), (0, -L*.5), (0, -L)], 10), 9), rgb('6e4a2c'), 'iplik', h, 5, 5, aci=1.57); b.parca(yaprak(0, -L, -1.57, 26, 6), rgb('d8dde2'), 'atlas', h+2, 4, 3); w = [9*math.sin(t*3.4+i*1.2+tohum) for i in range(4)]
@@ -140,7 +145,7 @@ def genc3(b, t):
     bx = .55*math.sin(t*.7)*(1-k1); bx = lerp(lerp(bx, -.95, max(k1, k2)), -.55, sm(t, c2+1.0, c2+1.3)); by = .85*us; bx = lerp(bx, 0., us); bx = lerp(bx, -.92, gor); g_ = kirp_goz(t, 52.9, 54.4, 57.95, 61.95, 64.6, 66.0, 69.95, 70.8)
     ey = lerp(ip_y(x-60, t)-2, 846, sm(dus, 0, .5)); genc(b, 'oglan', x, 452, 1.16, t, 0, lerp(x-66, x-10, sm(dus, .5, 1.2)), ey, bak=(bx, lerp(by, -.1, gor)), goz=(1.02+.26*max(s, .6*k2)-.10*ra)*g_, kas=.5+.55*max(s, k2)*(1-ra)+.35*gor*(1-ra), cat=-.7*max(k1, s)*(1-.7*ra), agiz=.22*s*(1-gor)+.14*gor*(1-sm(t, kel('B04', 'gördü'), kel('B04', 'gördü')+.4)), gul=lerp(-2.2, .2, ra))
     # efendisinin miğferi kolunun altında
-    yy = 742+2*math.sin(t*1.7+OX); b.save(); b.tasi(x+122, yy); b.olc(1.62); migfer(b, 0, 0, .96, .14, 3, None, h=60); b.restore(); K = KIM['oglan']; kol(b, [(x+150, 660), (x+252, 770), (x+128, 852)], 90, 58, kar(K['kaf'], SIYAH, .10), 'kece', 96, ten=K['y']['ten'], manset=kar(K['kaf'], SIYAH, .4), els=2.4, a=3.0)
+    yy = 742+2*math.sin(t*1.7+OX); b.save(); b.tasi(x+122, yy); b.olc(1.62); migfer_on(b, 4, 6, .92, .10); b.restore(); K = KIM['oglan']; kol(b, [(x+150, 660), (x+252, 770), (x+128, 852)], 90, 58, kar(K['kaf'], SIYAH, .10), 'kece', 96, ten=K['y']['ten'], manset=kar(K['kaf'], SIYAH, .4), els=2.4, a=3.0)
 def t_dus4(): return kel('B04', 'bırakın')+.50
 EL0, EL1 = kel('B04', 'Padişahın')-.25, kel('B04', 'Sağ')-.35
 def kol_yer(t):

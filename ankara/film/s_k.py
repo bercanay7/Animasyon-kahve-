@@ -15,7 +15,7 @@ def _p_gok(b):
     gok(b, 1500, -560, rgb('2a2550'), rgb('a04a4a'), 34, None, 16, tohum=41, ton=.07); [bulut(b, x, y, s, rgb(c), .9, 'bez', tohum=i+410, ic=rgb('c87a68'), en=1.5, h=7) for i, (x, y, s, c) in enumerate(((250, 210, 1.5, '5a3a62'), (980, 130, 1.1, '6a4060'), (1700, 260, 1.4, '7a4458')))]
 def _p_yer(b):
     P = [(-1000, 772), (-200, 742), (600, 760), (1400, 736), (2200, 762), (3400, 744)]; q = egri([(P[0][0], 1500, 's'), (*P[0], 's')]+P[1:-1]+[(*P[-1], 's'), (P[-1][0], 1500, 's')]); b.parca(q, rgb('5f5a52'), 'kece', 16, 60, 26); tarla(b, q, P, 121, rgb('6a5f50'), rgb('4a5a4a'), 15, 200, .8, .3); yolcuk(b, [(-900, 960), (300, 930), (900, 900), (1700, 930), (3300, 960)], (80, 100), rgb('9a8468'), 24)
-KRM = rgb('5a6a34')
+KRM = rgb('74777d')
 def krm_er(b, x, y, s, yon, i, t, **k):
     r = _r(831, i); yk = dict(sakal=[rgb('2a1c18'), rgb('5a3a24'), rgb('7f7468'), rgb('4a2c1c')][i % 4], sakalt=['kisa', 'catal', 'yok', 'top'][i % 4], sboy=.4+.3*r.random(), biyik=.9+.4*r.random(), ten=[rgb('c08a5c'), rgb('d6a274'), rgb('b57c52')][i % 3], en=.92+.22*r.random(), burun=.8+.5*r.random(), tohum=170+i, **k.pop('ifade', {})); adam(b, x, y, s, yon, (KRM, rgb('6a4a34'), rgb('4a5a5a'), rgb('7a6a3a'))[i % 4], kusak=KIREM, yuzk=yk, baslik=lambda c: kalpak(c, (KRM, rgb('6a4a34'), rgb('4a5a5a'), rgb('7a6a3a'))[i % 4]), tohum=170+i, t=t, **k)
 def tx(t): return kd(t, (T_1()-.6, -760), (T_('K01', 'kapıdaydı')+.1, 560), (T_('K01', 'dediler')-.2, 860), (T_('K01', 'dediler')+.3, 880))
@@ -73,7 +73,7 @@ def k3(b, t, dy=0.):
     # Karamanoğlu ve atlıları önde, uzaklaşır
     ileri = 60+520*sm(t, kc-.2, se)+900*sm(t, se, ol)+900*sm(t, ol-.3, ol+1.2)
     if ileri < 1900:
-        [krm_atli(b, 1130+ileri*1.05+190*i, 860+18*(i % 2), .64, f+i*1.7, i, t) for i in range(2)]; atli(b, 'karaman', 950+ileri, 930, .82, 1, f, 1., 1., at_=dict(col=YAGIZ, ortu=rgb('3a4422')), ifade=dict(bak=(-.8, 0), kas=1., goz=1.3, cat=-.4), bin=dict(kol_=((30, 40), (96, 10)), pelerin=rgb('4a5a2a'), ruz=1.2, egil=.10), t=t)
+        [krm_atli(b, 1130+ileri*1.05+190*i, 860+18*(i % 2), .64, f+i*1.7, i, t) for i in range(2)]; atli(b, 'karaman', 950+ileri, 930, .82, 1, f, 1., 1., at_=dict(col=YAGIZ, ortu=rgb('3a3d44')), ifade=dict(bak=(-.8, 0), kas=1., goz=1.3, cat=-.4), bin=dict(kol_=((30, 40), (96, 10)), pelerin=rgb('55585e'), ruz=1.2, egil=.10), t=t)
     ho = abs(math.sin(f*.5))*kos; kn = konus(t, T_('K03', 'Osmanoğlu')-.05, s_('K03'), 14); ef = .22+.18*math.sin(t*13); K = KIM['sisman']; sx = lerp(-420, 640, sm(t, kc, sm_+.5)); yz = dict(K['y'], goz=1.05+.15*d, kas=.9, bak=(lerp(.9, 0, sm(t, ol, ol+.3)), lerp(-.1, .05, d)), agiz=kn if kn > 0 else ef*(1-.6*d), cat=-.3)
     b.save(); b.tasi(sx, 1010); at(b, 0, 0, .82, 1, f*lerp(1, .0, d), rgb('b9a48a'), rgb('7a6a58'), yur=.2+.8*kos, kos=.6*kos, t=t, ortu=rgb('7a5a3a'), bas=.30*sm(t, ol, ol+.4)+.1, tohum=6); b.save(); b.tasi(0, -6-46*ho); b.olc(.82); sisman_bin(b, yz, t, ho, d); b.restore(); b.restore()
     for i in range(6):                                                                    # nefes nefese: ağızdan çıkan küçük buğular
@@ -83,7 +83,7 @@ def _k_yer(b):
     P = [(0, 780), (520, 752), (1100, 776), (1700, 750), (2200, 772), (2600, 780)]; q = egri([(0, 1500, 's'), (*P[0], 's')]+P[1:-1]+[(*P[-1], 's'), (2600, 1500, 's')]); b.parca(q, rgb('4a4658'), 'kece', 16, 60, 26); tarla(b, q, P, 122, rgb('524a58'), rgb('3a4a50'), 13, 200, .8, .3); yolcuk(b, [(0, 960), (900, 930), (1700, 950), (2600, 960)], (90, 90), rgb('7a6a72'), 24); [selvi(b, x, y, s) for x, y, s in ((340, 800, .8), (440, 806, .6), (1360, 790, .7), (2120, 806, .9), (2010, 800, .6))]
 def selvi(b, x, y, s, col=rgb('24403e')): b.parca(egri([(x-26*s, y, 's'), (x-44*s, y-150*s), (x, y-330*s, 's'), (x+44*s, y-150*s), (x+26*s, y, 's')]), col, 'kadife', 30, 24, 16)
 def krm_atli(b, x, y, s, faz, i, t):
-    b.save(); b.tasi(x, y); b.olc(s); at(b, 0, 0, 1, 1, faz, col=[DORU, KIR][i % 2], yur=1., kos=1., t=t, ortu=rgb('3a4422'), tohum=i+13); b.tasi(0, -14*abs(math.sin(faz))); binici(b, dict(sakal=rgb('3a241a'), sakalt='kisa', sboy=.5, ten=rgb('c08a5c'), en=1., burun=1., tohum=190+i, bak=(-.6, 0), kas=.8, goz=1.2), lambda c_: kalpak(c_, KRM), kaf=(rgb('6a4a34'), KRM)[i % 2], kusak=KIREM, faz=faz, t=t, kol_=((26, 60), (90, 60))); b.restore()
+    b.save(); b.tasi(x, y); b.olc(s); at(b, 0, 0, 1, 1, faz, col=[DORU, KIR][i % 2], yur=1., kos=1., t=t, ortu=rgb('3a3d44'), tohum=i+13); b.tasi(0, -14*abs(math.sin(faz))); binici(b, dict(sakal=rgb('3a241a'), sakalt='kisa', sboy=.5, ten=rgb('c08a5c'), en=1., burun=1., tohum=190+i, bak=(-.6, 0), kas=.8, goz=1.2), lambda c_: kalpak(c_, KRM), kaf=(rgb('6a4a34'), KRM)[i % 2], kusak=KIREM, faz=faz, t=t, kol_=((26, 60), (90, 60))); b.restore()
 def sisman_bin(b, yz, t, ho, d):
     """Koca göbek at sırtında; (0,0) atın yeri, birim atın ölçeği."""
     K = KIM['sisman']; kf_ = K['kaf']; g = 10*math.sin(t*10.4*.5*2)*(1-d); b.save(); b.tasi(-6, -300)

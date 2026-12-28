@@ -1,6 +1,7 @@
 """J: Musa. Titreyen sofra, kurbağa, Boğaz, çamur; sarı kaftan güneş olur. (Üçüncü örtü; en güzel sabah.)"""
 from yardim import *
 import s_h, s_i, ulke
+import s_g
 from s_h import kf, kd, donen
 from ulke import zemin, kur, gunes, catlak, tahtta, canli, J_KAM, TUM_KAM, GX, GY, GR, SABAH_U, GECE_U, TUM_L
 T_ = lambda i, w, **k: kel(i, w, **k)
@@ -46,7 +47,7 @@ def j1(b, t, bosl=False):
     sg = 1-(1-ln(t, T_('J02', 'Önüne')-.35, T_('J02', 'Önüne')+.45))**2; kx = lerp(1010, EX, sg)
     if t > T_('J02', 'Önüne')-.4:
         ka = sm(t, t_kapak(), t_kapak()+.55); lg = t > t_lok()+.25; b.kat(min(1, sg*6)); kapakli(b, kx, 772, 96, ka if ka > 0 else 0)
-        if ka > 0 and t < ts: seg = max(0, math.sin(t*17))*(math.sin(t*2.6) > .1); (kurbaga(b, kx+46, 736, .66, t+1.3, seg*.6) if t < t_lok()-.02 else None); kurbaga(b, kx-10*(t < t_lok()), 742, .92, t, seg)
+        if ka > 0 and t < ts: seg = max(0, math.sin(t*17))*(math.sin(t*2.6) > .1); (kurbaga(b, kx+148, 778-26*abs(math.sin(t*3.1))**8, .52, t+1.3, seg*.6) if t < t_lok()-.02 else None); kurbaga(b, kx-10*(t < t_lok()), 742, .92, t, seg)
         if ka < 1: kapakli_ust(b, kx, 772, 96, ka)
         b.restore(); (kol(b, [(1130, 690), (lerp(1080, 1210, sg), 806), (kx-104, 762)], 92, 58, MUS, h=112, ten=KIM['musa']['y']['ten'], els=2.1) if t < T_('J02', 'Önüne')+.9 else None)
     if t > t_lok()-.5: e = sm(t, t_lok()-.45, t_lok()-.02); w = lerp(0, 1, lok)*(1-sm(t, t_lok()+.7, t_lok()+1.3)); hx, hy = lerp(lerp(EX+150, EX+70, e), EX-6, w), lerp(lerp(900, 742, e), 640, w); (b.parca(serit(ornek([(hx-26, hy-26), (hx-44, hy-40), (hx-56, hy-30)], 8), 13), rgb('55802c'), 'kadife', 118, 6, 6) if t_lok()-.02 < t < t_lok()+.42 else None); kol(b, [(EX+130, 700), (EX+190, 850), (hx, hy)], 82, 52, KIM['evrenos']['kaf'], h=112, ten=KIM['evrenos']['y']['ten'], els=1.9)
@@ -84,7 +85,7 @@ def sehir(b, t, el, gx, gy):
     bas(b, 'bsehir', f, 1.2, pay=60); yarim(b, 'imparator', 470, 560, .60, 1, .04*math.sin(t*1.1), uz=130, bak=(.9, .4), cat=.2, gul=.5*sm(t, T_('J03', 'hesap')-.3, T_('J03', 'hesap')+.2), kas=.3, agiz=0); bas(b, 'bon', lambda c: ([c.parca(p, TS, 'keten', 64, 7, 6, dokuH=.4) for p in s_a._dis(c, 384, 556, 690, 32, 34)], c.parca(dik(376, 688, 560, 760, 3), TS, 'keten', 64, 14, 9, dokuH=.45)), 1.2, pay=60)
     b.restore()
 def sehir_kol(b, t, el, gx, gy):
-    b.save(); kol(b, [(540, 660), (lerp(600, 820, el), lerp(720, 560, el)), (lerp(580, gx-20, el), lerp(690, gy-360, el))], 74, 48, KIM['imparator']['kaf'], h=90, ten=KIM['imparator']['y']['ten'], manset=rgb('7a2036'), els=2.0)
+    b.save(); s_g.imp_kol(b, [(540, 660), (lerp(600, 820, el), lerp(720, 560, el)), (lerp(580, gx-20, el), lerp(690, gy-360, el))], 74, 48, h=90, ten=KIM['imparator']['y']['ten'], els=2.0)
     b.restore()
 def j3(t, S):
     a, gc, ku, im, gm, hs = z_('J03'), T_('J03', 'geçti'), T_('J03', 'kuşatınca'), T_('J03', 'imparator'), T_('J03', 'gemilerle'), T_('J03', 'hesap'); T4 = T_4(); A = s_h.deniz_(S, t, 452, .35, par=0, gokf=lambda b: bas(b, 'bgok', _b_gok), ton2=rgb('8fc0d0')); U = Bez(S, saydam=True); s_h.marti(U, t, 4, y0=90, y1=300); bas(U, 'bkiyi', _b_kiyi, 1., pay=100)

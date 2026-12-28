@@ -78,7 +78,7 @@ def dkam(t):
     return K[-1][1]
 def ucan(t):
     """Ok ucunun yeri: (x, y, ölçek, açı)."""
-    a = T0()+.95; u = sm(t, a-.25, T_in()); w = ln(t, a-.25, T_in()); x = lerp(960, 960, w)+520*math.sin(w*math.pi)*(1-w*.2)*(1 if w < .5 else 1); y = lerp(540, 846, u)-240*math.sin(w*math.pi)*(1-w); z = math.exp(lerp(0, math.log(.17), sm(w, 0, .75))); an = lerp(0, math.pi*.5, sm(w, .1, .35))-lerp(0, 0, w)+math.pi*sm(w, .30, .95)*1.0; an = -.5*math.sin(w*math.pi*1.0)+sm(w, .45, 1.)*math.pi*.5+.10*math.sin(max(0, t-T_in())*26)*math.exp(-6*max(0, t-T_in())); return x, y, z, an
+    a = T0()+.95; u = sm(t, a-.25, T_in()); w = ln(t, a-.25, T_in()); x = lerp(960, 960, w)+520*math.sin(w*math.pi)*(1-w*.2)*(1 if w < .5 else 1); y = lerp(540, 738, u)-240*math.sin(w*math.pi)*(1-w); z = math.exp(lerp(0, math.log(.17), sm(w, 0, .75))); an = lerp(0, math.pi*.5, sm(w, .1, .35))-lerp(0, 0, w)+math.pi*sm(w, .30, .95)*1.0; an = -.5*math.sin(w*math.pi*1.0)-.05*sm(w, .45, 1.)+.10*math.sin(max(0, t-T_in())*26)*math.exp(-6*max(0, t-T_in())); return x, y, z, an
 def okucu(b, t, S):
     x, y, z, a = ucan(t); b.save(); b.tasi(x, y); b.don(a); b.olc(z); b.tasi(-1100 if z < .9 else lerp(-960, -1100, sm(z, .99, .7)), -540); katli(b, son_gok(S), S, 3*ln(t, T0(), T0()+1.0)); b.restore()
 def sayfa(b, t, S):
