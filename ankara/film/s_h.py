@@ -51,8 +51,8 @@ def h1(b, t, ustsuz=False, gokb=1.):
     cx, cy, cz = kf(t, (T0(), (1000, 600, 1.12)), (c-.25, (1010, 660, 1.62)), (w-.15, (1000, 655, 1.55)), (g-.1, (BX+190, 560, 1.12)), (g+.55, (BX+170, 545, 1.18)), (k+.02, (2500, 640, 1.30)), (k+.55, (2790, 640, 1.55)), (to+.35, (2720, 640, 1.52)), (y-.25, (1150, 600, 1.05)), (y+.55, (1300, 600, 1.05)), (s2, (1290, 600, 1.08)), (s2+.7, (1130, 655, 1.62)), (s2+1.7, (1500, 640, 1.35)), (z_('H02')+1.4, (2500, 620, 1.08)), (z_('H02')+3.6, (3010, 600, 1.0)))
     b.save(); b.tasi(960, 540); b.olc(gokb); b.tasi(-960, -540); bas(b, 'hgok', _h_gok, 1.); b.restore(); e = [t-q for q in C if 0 <= t-q < .7]; sr = 12*math.exp(-e[-1]*6)*math.sin(e[-1]*46) if e else 0; b.save(); kamera(b, cx, cy+sr, cz)
     b.save(); b.tasi(cx*.55, 0); bolge(b, 'hdag', _h_dag, -1700, 380, 4100, 1300, .6, dx=-cx*.55*.0-960*.0); b.restore()
-    b.save(); b.tasi(BX, 806); (bolge(b, 'bursa', lambda q: bursa(q), -920, -780, 720, 80, 1.) if cx < 700 else None); u = yay(t, g-.05, g+.35, 1.4)                                   # kapıya yeşil sancak
-    if u > 0 and cx < 700: x_ = 8*math.sin(t*5); b.kordon(yol([(0, -210), (0, -210-150*u)]), KAHVE, 7, met=0); b.parca(egri([(0, -210-148*u, 's'), (50, -216-140*u+x_*.4), (112, -200-140*u+x_, 's'), (60, -170-120*u-x_*.3), (0, -160-110*u, 's')]), MEH, 'atlas', 40, 10, 6)
+    b.save(); b.tasi(BX, 806); (bolge(b, 'bursa', lambda q: bursa(q), -920, -780, 720, 80, 1.) if cx-960/cz < BX+760 else None); u = yay(t, g-.05, g+.35, 1.4)                                   # kapıya yeşil sancak
+    if u > 0 and cx-960/cz < BX+760: x_ = 8*math.sin(t*5); b.kordon(yol([(0, -210), (0, -210-150*u)]), KAHVE, 7, met=0); b.parca(egri([(0, -210-148*u, 's'), (50, -216-140*u+x_*.4), (112, -200-140*u+x_, 's'), (60, -170-120*u-x_*.3), (0, -160-110*u, 's')]), MEH, 'atlas', 40, 10, 6)
     b.restore(); bolge(b, 'hyer', _h_yer, -1900, 740, 4100, 1300, .75)
     # yeşiller
     mx = meh_x(t); my = donen(t, (0, 1), (w+.12, -1), (ge-.55, 1), (s2+30, 1)); ic = sm(t, g+.05, g+.35)*(1-sm(t, ge-.5, ge-.3)); kos = abs(meh_x(t+.05)-meh_x(t-.05))/.1/700.; f = t*9.5; kosm = min(1., kos)

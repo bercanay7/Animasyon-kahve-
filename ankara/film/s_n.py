@@ -205,14 +205,14 @@ def n12(b, t):
     """Yarık, alacakaranlık, Mehmed; sonra surlara koşu."""
     c = ncam(t); b.save(); kamera(b, *c); d = sm(t, T_kay()+.35, T_cik()+.92); d1 = sm(t, T_kay()+.35, T_cik()+.25); x1 = c[0]+960/c[2]
     if c[0]-960/c[2] < 2330:
-        if d < 1: b.save(); b.kirp(dik(-600, -500, 2600, 400)); bas(b, 'n_gok', _n_gok, pay=430) if d > 0 else None; b.save(); b.tasi(0, 1500*d1**2.2); b.save(); b.kirp(dik(-600, -900, 2600, 400)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore(); b.restore(); b.restore(); b.save(); b.kirp(dik(-600, 398, 2600, 1800)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore()
+        if d < 1: bas(b, 'n_gok', _n_gok, pay=430) if d > 0 else None; b.save(); b.kirp(dik(-600, -500, 2600, 400+900*sm(t, T_kay()+.75, T_cik()+.92))); b.save(); b.tasi(0, 1500*d1**2.2); b.save(); b.kirp(dik(-600, -900, 2600, 400)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore(); b.restore(); b.restore(); b.save(); b.kirp(dik(-600, 398+900*sm(t, T_kay()+.75, T_cik()+.92), 2600, 1800)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore()
         else: bas(b, 'n_gok', _n_gok, pay=430)
         g = sm(t, T_cik()-.6, T_cik()+.9)
         if g > 0: bas(b, 'n_yer', _n_yer, pay=430, y=560*(1-g))
         parcalar_(b, t); mor_uc(b, t); tanik(b, t) if t < T_n2()+.7 else None
         if t < T_kac(): mustafa_(b, t)
         ilk_akce(b, t); (tanik(b, t) if t >= T_n2()+.7 else None)
-    if x1 > OX-420:
+    if x1 > OX-540:
         b.save(); b.tasi(OX, 0); sur_(b, t); imparator_(b, t); b.restore(); b.parca(dik(OX-520, -400, OX-400, 1200), rgb('6a4a36'), 'iplik', 60, 40, 24, aci=1.57)
     if t >= T_kac(): mustafa_(b, t)
     mehmed_on(b, t); b.restore(); return harman(harman(s_m.KLM, ALACA, d), GUN, sm(c[0], 1500, 2900))

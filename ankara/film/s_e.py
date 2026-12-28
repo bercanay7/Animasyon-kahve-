@@ -158,7 +158,7 @@ def sahne(t, S):
         davul_yer(b, t); return b, IPL, topla(*D_) if D_ else None
     b = Bez(S)
     if t < Ti+.70:                                                                         # kamera ipin peşinden kayar; araya bir çadır kanadı girer
-        u = sm(t, Ti+.05, Ti+.70); d = 2000; b.save(); b.tasi(-d*u, 0); davul_yer(b, Ti+.05); b.restore(); f = Bez(S, saydam=True); x = d*(1-u); f.save(); f.tasi(x, 0); f.kirp(dik(-40, -60, W+2200, H+60)); ip_sahne(f, t); f.restore(); kanat(f, x-40); return ustune(b.dizi(), f), IPL, None
+        u = sm(t, Ti+.05, Ti+.70); d = 2000; b.save(); b.tasi(-d*u, 0); davul_yer(b, Ti+.05); b.restore(); f = Bez(S, saydam=True); x = d*(1-u); f.save(); f.tasi(x, 0); f.kirp(dik(-40, -60, W+2200, H+60)); ip_sahne(f, t); f.restore(); kanat(f, x-40-270*sm(u, .84, 1.)); return ustune(b.dizi(), f), IPL, None
     ip_sahne(b, t); return b, IPL, None
 def kanat(b, x, w=430):
     """Önden geçen çadır kanadı: direk, pileli bez, sırma şerit."""

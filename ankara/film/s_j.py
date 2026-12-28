@@ -52,7 +52,7 @@ def j1(b, t, bosl=False):
         if ka < 1: kapakli_ust(b, kx, 772, 96, ka)
         b.restore(); None
     if on_ek(t): o_ = T_('J02', 'Önüne'); k_ = sm(t, o_-.75, o_-.36)*(1-sm(t, o_+.62, o_+1.05)); hk = (lerp(1070, kx-104, k_), lerp(742, 762, k_)); b.save(); b.kirp(dik(0, -200, 1920, 776+90*k_)); kol(b, [(1130, 670), (lerp(1210, (1130+hk[0])/2+70, k_), lerp(800, 812, k_)), hk], 94, 59, MUS, h=112, ten=KIM['musa']['y']['ten'], els=2.1); b.restore()
-    if t > t_lok()-.5: e = sm(t, t_lok()-.45, t_lok()-.02); w = lerp(0, 1, lok)*(1-sm(t, t_lok()+.7, t_lok()+1.3)); hx, hy = lerp(lerp(EX+150, EX+70, e), EX-6, w), lerp(lerp(900, 742, e), 640, w); (b.parca(serit(ornek([(hx-26, hy-26), (hx-44, hy-40), (hx-56, hy-30)], 8), 13), rgb('55802c'), 'kadife', 118, 6, 6) if t_lok()-.02 < t < t_lok()+.42 else None); kol(b, [(EX+130, 700), (EX+190, 850), (hx, hy)], 82, 52, KIM['evrenos']['kaf'], h=112, ten=KIM['evrenos']['y']['ten'], els=1.9)
+    if True: e = sm(t, t_lok()-.45, t_lok()-.02); w = lerp(0, 1, lok)*(1-sm(t, t_lok()+.7, t_lok()+1.3)); hx, hy = lerp(lerp(EX+150, EX+70, e), EX-6, w), lerp(lerp(900, 742, e), 640, w); (b.parca(serit(ornek([(hx-26, hy-26), (hx-44, hy-40), (hx-56, hy-30)], 8), 13), rgb('55802c'), 'kadife', 118, 6, 6) if t_lok()-.02 < t < t_lok()+.42 else None); b.save(); b.kirp(dik(-200, -200, 2200, lerp(776, 1080, sm(t, t_lok()-.52, t_lok()-.14)))); kol(b, [(EX+130, 700), (EX+190, 850), (hx, hy)], 82, 52, KIM['evrenos']['kaf'], h=112, ten=KIM['evrenos']['y']['ten'], els=1.9); b.restore()
     b.restore(); return cx, cy, cz
 minder_ot = s_i.minder_ot
 def kapakli_ust(b, x, y, w, acik): b.save(); b.tasi(x+60*acik, y-10-230*acik); b.don(.5*acik); b.kat(1-sm(acik, .7, 1.)); g = egri([(-w*.92, 0, 's'), (-w*.86, -44), (-w*.40, -84), (0, -94), (w*.40, -84), (w*.86, -44), (w*.92, 0, 's'), (0, 8)]); b.parca(g, rgb('c98a48'), 'sirma', 96, 40, 26); b.kordon(egri([(-w*.92, 0), (0, 8), (w*.92, 0)], False), ALTIN, 8, h=4); b.parca(daire(0, -104, 13), ALTIN, 'sirma', 110, 9, 9); b.restore(); b.restore()
@@ -163,7 +163,8 @@ def j4(b, t):
         for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6))), ('musa', hx, hy, 1, cik*mus)):
             if al <= 0: continue
             b.kat(al)
-            if ku < 1: b.save(); b.tasi(X, Y); b.olc(1-.42*ku); b.kat(1-sm(ku, .35, .65)); boydan(b, kim, 0, 0, .84, yo, ifade=dict(bak=(.8, 0), cat=.3 if kim == 'musa' else .1, kas=.2), t=t, faz=t*7, yur=yr if kim == 'musa' else 0); b.restore(); b.restore()
+            eg = sm(t, t_kaybol()-.46, t_kaybol()-.10) if kim == 'musa' else 0.             # tahtırevana eğilip biner
+            if ku < 1: b.save(); b.tasi(X, Y-150*eg); b.olc(1-.42*ku-.14*eg, 1-.42*ku-.56*eg); b.kat(1-sm(ku, .35, .65)); boydan(b, kim, 0, 0, .84, yo, ifade=dict(bak=(.8, 0), cat=.3 if kim == 'musa' else .1, kas=.2), t=t, faz=t*7, yur=yr if kim == 'musa' else 0); b.restore(); b.restore()
             if ku > 0: b.save(); b.tasi(X, Y); b.olc(.86+.14*ku); b.kat(sm(ku, .35, .65)); cocuk(b, kim, 0, 0, .56, yo, ifade=dict(bak=(.8, 0), gul=.4), t=t); b.restore(); b.restore()
             b.restore()
         if tut > 0 and sol > 0 and False: b.kat(cik*sol); yaya(b, hx+92, hy+16, .74, -1, MEH, 82, t, faz=t*7+1, yur=yr, kol1=((40, 60), (76, 84))) if False else None; b.restore()

@@ -94,7 +94,7 @@ def ucler(b, t, tavan=True, uz=0.):
     T, M = T_2(), T_mu(); cx, cy, z = goz_yolu(t); b.save(); kamera(b, cx, cy, z); q = sm(t, T+.05, T+.95); (b.parca(dik(-100, -400, 2800, 1500, 2), rgb('4a3a1e'), 'kadife', 0, 1, 0), [pano(b, x, 90, x+318, 852, rgb(c), rgb('7a5a20'), h=5, tohum=j) for j, (x, c) in enumerate(((2012, 'a8842e'), (2342, '94702a')))]) if q >= 1 else None
     for i in (2, 1, 0):
         A, B = np.array(ornek(UC[i][1]+[UC[i][1][0]], 120)), np.array(ornek(duvar_yol(i)+[duvar_yol(i)[0]], 120)); A = np.roll(A[:-1], -int(np.argmin(A[:-1].sum(1))), 0); B = np.roll(B[:-1], -int(np.argmin(B[:-1].sum(1))), 0); A = (A-[960, 520])*1.06*1.02+[cx, cy]; p = yol(A*(1-q)+B*q, True); b.parca(p, (SUL, ISA, MEH)[i], 'kadife', 6+2*i, 40, 22, kal=.8); b.kordon(p, ALTIN, 8, h=5)
-        if q >= 1: b.save(); b.kirp(p); _duvar_ic(b, i); b.restore()
+        if q >= 1: b.save(); b.kirp(p); b.kat(sm(t, T+.95, T+1.45)); _duvar_ic(b, i); b.restore(); b.restore()
     y0 = lerp(1500, 0, sm(t, T+.2, T+.9)); gen(b, 'ucyer', _uc_yer, 2760, 860, .8, 0, 440+y0) if y0 < 1400 else None
     dk = [kel('G02', 'babasının')-.10+.24*i for i in range(3)]; ka = [kel('G02', 'tahtını')+.5+.10*i for i in range(3)]
     for i in (2, 1, 0):                                                                    # gölge komşusunun üstüne düşer

@@ -91,7 +91,7 @@ def zemin(S, k, t, acil=1., gunesu=1., dikis=(1., 1., 1.), turuncu=0., erg=0., c
 def canli(b, t, k, gem=True):
     """Üstte kıpırdayan küçükler: gemi, kuş, duman."""
     if gem and k[2] < .95: gemi(b, 480+14*math.sin(t*.3), 1700, .80, 1, t); gemi(b, 820, 1960, .5, -1, t+2, FIL if False else rgb('5a3a34'), rgb('f0dcae'), LACI)
-    for i in range(7): x = (900+i*330+t*(26+5*i)) % 3700; y = 300+60*math.sin(i*2.)+14*math.sin(t+i); s = 26; q = .55+.45*math.sin(t*6+i*1.9); b.parca(egri([(x-s, y-s*.5*q, 's'), (x-s*.45, y-s*.42*q), (x, y+2), (x+s*.45, y-s*.42*q), (x+s, y-s*.5*q, 's'), (x+s*.4, y-s*.16*q), (x, y+s*.24), (x-s*.4, y-s*.16*q)]), rgb('fdf6e4'), 'atlas', 24, 4, 3)
+    for i in range(7): x = (900+i*330+t*(26+5*i)) % 3700; y = 300+60*math.sin(i*2.)+14*math.sin(t+i); s = 38; q = .55+.45*math.sin(t*6+i*1.9); b.parca(egri([(x-s, y-s*.5*q, 's'), (x-s*.45, y-s*.42*q), (x, y+2), (x+s*.45, y-s*.42*q), (x+s, y-s*.5*q, 's'), (x+s*.4, y-s*.16*q), (x, y+s*.24), (x-s*.4, y-s*.16*q)]), rgb('fdf6e4'), 'atlas', 24, 4, 3)
 TX_, TY_ = 1560, 1290
 def tahtta(b, t, kim='mehmed', u=1., otur=1., s=.86, ifade=None):
     """Ortadaki taht. u: çıkışı; otur: üstündeki."""

@@ -201,7 +201,7 @@ def masa(t, S):
     A = b.dizi()
     for i in range(3):
         dx = (i-k)*D; u = ln(t, t_kal(i), t_kal(i)+1.15)
-        if abs(dx) < D and u < 1: A = koy_resim(A, _resim(i, S), S, 960+dx-RW/2, 540-RH/2, RW, RH, u, t=t)
+        if abs(dx) < D and u < 1: A = koy_resim(A, _resim(i, S), S, 960+dx-RW/2, 540-RH/2, RW, RH, u, golge=1-sm(u, .70, .98), t=t)
     U = Bez(S, saydam=True)
     for i in range(3):                                                                    # sökülen yama ipleri
         u = ln(t, t_kal(i)-.25, t_kal(i)+.75); dx = (i-k)*D; yx, yy = ((960, 834), (960, 560), (1206, 540))[i]

@@ -119,9 +119,9 @@ def i3(b, t):
     else:                                                                                # atına biner; ardı kalabalıklaşır
         mx = kd(t, (kis-.35, 1010), (bs, 1050), (T_hm()+.6, 1130)); n = 11
         for i in range(n):
-            g = sm(t, kis-.3+.13*i, kis+.25+.13*i)
+            g = 1-(1-ln(t, kis-.3+.13*i, kis+.55+.13*i))**2.2
             if g <= 0: continue
-            X = mx-230-118*(i % 6)-60*(i//6)-420*(1-g); Yy = 880-46*(i % 3)-12*(i//6); er(b, X, Yy, .64+.05*(2-i % 3), 1, t*5.5+i*1.7, .15, MUS, i+30, t, .8); (fener(b, X+58, Yy-300, .8), b.isik(daire(X+58, Yy-272, 90), (255, 150, 60), .25, 30)) if i % 3 == 0 else None
+            X = mx-230-118*(i % 6)-60*(i//6)-(1100-118*(i % 6))*(1-g); Yy = 880-46*(i % 3)-12*(i//6); er(b, X, Yy, .64+.05*(2-i % 3), 1, t*5.5+i*1.7, .15, MUS, i+30, t, .8); (fener(b, X+58, Yy-300, .8), b.isik(daire(X+58, Yy-272, 90), (255, 150, 60), .25, 30)) if i % 3 == 0 else None
         atli(b, 'musa', mx, 950, 1.0, 1, t*5.5, .8, 0., at_=dict(col=DORU, ortu=rgb('7a4a1c'), goz=1.), ifade=dict(cat=.95, bak=(.8, 0)), bin=dict(pelerin=rgb('c98f1e'), ruz=1., kol_=((34, 30), (104, -4))), t=t)
     b.restore(); kar_yagisi(b, t, int(30+90*sm(t, y, kis)), a=sm(t, y-.8, y+.6), ruz=-120)
 def kar_yigin(b, x, y, u): p = egri([(x-190, y+16, 's'), (x-120, y-34*u), (x, y-56*u), (x+130, y-30*u), (x+200, y+16, 's'), (x, y+30)]); b.parca(p, rgb('eef1f8'), 'kece', 40, 30, 20)
@@ -235,7 +235,7 @@ def sofra_ust(t, S, cic=None, kb=None, tab=None, yama=None, el_=True):
     for i, (x, y, r, n) in enumerate(TAB):
         q = 1. if tab is not None else yay(t, Tb+.35+.09*i, Tb+.80+.09*i, .5); 
         if q > 0: b.save(); b.tasi(x, y); b.olc(1+.9*(1-q)); b.tasi(-x, -y); b.kat(min(1, q*2.5)); tabak(b, x, y, r, n, 26+90*max(0, 1-q)); b.restore(); b.restore()
-    cicek(b, MX, MY, 1.12, u, t); A = b.dizi(); k = (sm(t, To+.7, To+1.5)*(1-sm(t, Tb+1.05, Tb+2.0))) if kb is None else kb
+    cicek(b, MX, MY, 1.12*(1+.020*math.sin(t*1.7)*(cic is None)), u, t); A = b.dizi(); k = (sm(t, To+.7, To+1.5)*(1-sm(t, Tb+1.05, Tb+2.0))) if kb is None else kb
     if k > 0: hx = sm(t, Tb+.9, Tb+2.0); g = alan(S, lambda X, Y: np.exp(-(((X-MX+.3*(Y-MY))/215.)**2+((Y-MY)/128.)**2)**1.25)*60*(1+.09*np.sin(X*.034+Y*.02+1.4*np.sin(Y*.02)))); A = yuk_ekle(A, g*k)
     g_ = (1-sm(t, Tb-.2, Tb+.9)) if kb is None else 0
     if g_ > 0: A = yuk_ekle(A, alan(S, lambda X, Y: 16*(np.sin(X*.013+Y*.006+1.2*np.sin(Y*.007))*np.sin(Y*.011-X*.003)+.6*np.sin(X*.021-Y*.017)))*g_)
@@ -245,7 +245,7 @@ def sofra_ust(t, S, cic=None, kb=None, tab=None, yama=None, el_=True):
     n = yama if yama is not None else [ln(t, z_('I06')-.45+.42*i, z_('I06')+.0+.42*i) for i in range(2)]
     if n[0] > 0:
         x, y = yama_say(U, MX, MY, 2, n, 150, 84, 5)
-        if yama is None and t < z_('I06')+1.9: g = sm(t, z_('I06')+.8, z_('I06')+1.4); igne(U, x+560*g, y-380*g+6*math.sin(t*20)*(n[1] < 1), 330, .75, 12, (238, 232, 216), h=70, ip_=KIZIL)
+        if yama is None and t < z_('I06')+1.9: g = sm(t, z_('I06')+.8, z_('I06')+1.4); igne(U, x+1500*g, y-1000*g+6*math.sin(t*20)*(n[1] < 1), 330, .75, 12, (238, 232, 216), h=70, ip_=KIZIL)
     return ustune(A, U)
 SOFRA_UST = isik_((-.48, -.62, .60), (1.20, 1.10, .92), (.36, .36, .40), (.10, .09, .08), [], (700, 200, 1700, ((255, 244, 214), (240, 214, 170), (180, 150, 130)), (0, .5, 1), .28), .98, ruz=.34, parla=.4)
 SAFAK = isik_((.46, -.66, .56), (1.02, .92, .90), (.32, .36, .48), (.10, .10, .12), [], (1500, 200, 1500, ((255, 226, 200), (210, 200, 220), (130, 140, 190)), (0, .4, 1), .35), 1.0, ruz=.35)

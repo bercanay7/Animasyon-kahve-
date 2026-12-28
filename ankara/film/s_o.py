@@ -160,7 +160,7 @@ def o3(b, t):
     if x1 > 3360 and x0 < 4780: bolge(b, 'evo', _ev, 3360, -60, 4780, 1200, 1.4)
     if x1 > 4800: bolge(b, 'bursao', _bursa_g, 4800, -60, 7100, 1200, 1.); bursa_o(b, t)
     if x0 < 2200: b.parca(dik(1990, -200, 2110, 1300, 4), rgb('5f3a20'), 'iplik', 200, 34, 22, aci=1.57)
-    if 2060 < x1 and x0 < 4780:
+    if 2060 < x1 and x0 < 4900:
         _ciz_ip(b, t); (schilt_(b, t) if t > T_3()-.3 else None)
         if x1 > 3360: bolge(b, 'masao', _masa_o, EV-660, 760, EV+660, 1200, 1.5); toplar(b, math.sin(math.pi*ln(t, T_('O03', "Süleyman'dı")-.05, T_('O03', "Süleyman'dı")+.6))); kasnak(b, t, None, sm(t, T_('O03', 'şehzadeyi')-.35, T_('O03', 'yazdı')+.1)); bolge(b, 'evon', _ev_on, 3240, -400, 4880, 1200, 1.)
     b.restore()
@@ -239,7 +239,7 @@ def igne_o(U, t, uc):
     """Kuşağı işleyen iğne; 'Dördünü'den sonra kalkar, durur, sonra gözü bize döner."""
     d = T_('O05', 'Dördünü'); q = sm(t, d+.15, d+1.0); v = sm(t, T_6()+.25, T_('O06', 'söyle')+.75); x, y = uc; dik_ = 20*math.sin(t*19)*(t < d+.10); X, Y = lerp(x, 850, q), lerp(y, 236, q)-90*math.sin(math.pi*q); X, Y = lerp(X, 1060, v), lerp(Y, 690, v); bk_ = sm(t, z_('O06')+1.4, z_('O06')+3.); X += 7*bk_*math.sin(t*1.3); Y += 9*bk_*math.sin(t*1.9+.6); L = lerp(560, 520, v); a = lerp(.62, -.42, v)+.04*math.sin(t*19)*(t < d); al_ = 1.
     if v > 0:                                                                              # kol, iğneyi ucundan tutup uzatır
-        hx, hy = X+34, Y-20; e_ = 1-sm(t, T_6()+.25, T_6()+1.3)+2.6*sm(t, z_('O06')+3.9, z_('O06')+6.4); e_ < 3.55 and cig_kol(U, [(hx+2300+900*e_, hy+1700+500*e_), (hx+900+900*e_, hy+560+500*e_), (hx+52+900*e_, hy+30+500*e_)], 260, 150, h=150, els=3.7, a=3.5)
+        hx, hy = X+34, Y-20; e_ = 3.3*(1-sm(t, T_6()+.25, T_6()+1.3))+2.6*sm(t, z_('O06')+3.9, z_('O06')+6.4); e_ < 3.55 and cig_kol(U, [(hx+2300+900*e_, hy+1700+500*e_), (hx+900+900*e_, hy+560+500*e_), (hx+52+900*e_, hy+30+500*e_)], 260, 150, h=150, els=3.7, a=3.5)
     igne(U, X, Y+dik_, L, math.pi+a, 19, (240, 234, 218), h=170); g = (X+math.sin(a)*(L-22), Y+dik_-math.cos(a)*(L-22)); bk = sm(t, z_('O06')+1.4, z_('O06')+3.); w = (9+17*bk)*math.sin(t*1.7); U.ip(egri([g, (g[0]+70, g[1]+110+w), (g[0]+10+w, g[1]+250), (g[0]+100, g[1]+380-w), (g[0]+60, g[1]+560)], False), lerp3(LACI, KIZIL, v), 13, 1., 7., .5)
 def lerp3(a, b, u): return kar(a, b, u)
 def tb_pano(t, S):

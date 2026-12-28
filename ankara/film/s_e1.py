@@ -121,7 +121,7 @@ def saf(b, t):
     for y, tip, k, ren, x, yon, hz, i in sorted(L, key=lambda q: q[0]):
         if tip == 2: fil_yan(b, x, y, k, 1, .4*math.sin(t), t=t, kulak=.4*math.sin(t*2.2), ortu=rgb('1f4a56'), kuleb=rgb('24605e'))
         else: _koy_at(b, k, ren, x, y, t, yon, 1.02 if tip else .96, hz, i)
-        if tip == 1 and hz > 5 and t > g+.2: u = (t*2.4+i*.37) % 1; bulut(b, x-yon*(90+60*u), y-6, .22+.2*u, rgb('f0d79c'), .7*(1-u), tohum=i+330, h=30)
+        if tip == 1 and hz > 5 and t > g+.2: u = (t*2.4+i*.37) % 1; bulut(b, x-yon*(90+60*u), y-6, .22+.2*u, rgb('f0d79c'), .7*(1-u)*sm(u, 0, .22)*sm(t, g+.2, g+.5), tohum=i+330, h=30)
     b.isik(tum(), (255, 232, 180), .16*math.exp(-abs(t-T)*6))
 SAFI = isik_((-.42, -.72, .58), (1.30, 1.10, .82), (.36, .33, .32), (.14, .10, .06), [], (960, 520, 1500, ((255, 236, 180), (240, 190, 110), (150, 90, 50)), (0, .45, 1), .45), 1.0, ruz=.3)
 def sahne(t, S):

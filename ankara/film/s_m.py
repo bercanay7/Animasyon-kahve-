@@ -69,7 +69,7 @@ def divan(b, t, golge=0., kac=0.):
         o = dict(yk, bak=(lerp(.7, .8, gb), .75*gb+.1), kas=.3+.4*golge+.3*gb, goz=kirp_goz(t, T_in()+.5+i*.3, T_gol()+.9+i*.4)); adam(b, x, y, s, yo, kf, kusak=ALTIN, yuzk=o, baslik=lambda c, i=i: sarik(c, -2, -72, 128, 84, KEMIK, (rgb('7a3a44'), rgb('35507a'))[i], tepeh=54, n=4, tohum=91+i), kol1=((-30, 78), (44, 104)), kol2=((36, 76), (10, 112)), t=t, bas=.05*gb+.03*math.sin(t*1.1+i), tohum=91+i)
 def golge_otur(b, x, y, s, t, g=1.):
     """İkinci gölge: bir kardeşin biçimi; yüzü, rengi yok."""
-    f = Bez(b.S, saydam=True); f.save(); kamera(f, *dkam(t)); f.tasi(0, y); f.olc(1, max(.03, g)); f.tasi(0, -y); oturan(f, 'suleyman', x, y, s, -1, dict(goz=.02), t=t, h=96, egil=.04); f.restore(); f.pusla((34, 26, 58), 1.); b.save(); b.kat(.86); [c.resetMatrix() or c.scale(b.S, b.S) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore(); b.restore()
+    f = Bez(b.S, saydam=True); f.save(); kamera(f, *dkam(t)); f.tasi(0, y); f.olc(1, max(.03, g)); f.tasi(0, -y); oturan(f, 'suleyman', x, y, s, -1, dict(goz=.02), t=t, h=96, egil=.04); f.restore(); f.pusla((34, 26, 58), 1.); b.save(); b.kat(.86*sm(g, .02, .42)); [c.resetMatrix() or c.scale(b.S, b.S) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore(); b.restore()
 def okur(t): u = sm(t, T_cev(), T_cev()+.55); return u, sm(t, kel('M01', 'sığmaz')-.15, kel('M01', 'sığmaz')+.2)
 def dkam(t):
     K = [(T0(), (960, 600, 1.35)), (T_in()-.1, (960, 560, 1.0)), (T_ac()+.1, (960, 590, 1.10)), (T_cev()-.05, (960, 600, 1.12)), (T_cev()+.24, (960, 600, 1.12)), (T_cev()+.25, (960, 540, 1.0)), (T_at()+.20, (960, 520, 1.07)), (T_at()+.21, (960, 440, 1.7)), (T_at()+1.1, (960, 556, 1.06)), (T_gol(), (1000, 552, 1.08)), (T_yir(), (985, 520, 1.20)), (T_ac2()+.9, (960, 540, 1.24))]
@@ -224,6 +224,9 @@ KS_ = [s_a.satir(-150, 165, -96, 761, .82), s_a.satir(-176, 190, -46, 762, .82)]
 def yaz_u(t):
     """İğnenin yeri 0-3; duraksamaz: hızı sabittir."""
     a, c, d = kel('M03', '"Zindana')-.55, kel('M03', 'boğdu')-.10, kel('M03', 'aldı')+.35; return 2*ln(t, a, c)+ln(t, c, d)
+def _uc_yeri(u, N):
+    if u > 2: return np.array(ornek(KZ, 90)[max(2, int((u-2)*90))-1], float)
+    v = min(u, 2)/2*len(N); j = min(int(v), len(N)-1); P = N[j]; return np.array(P[max(2, int(math.ceil((v-j)*len(P))))-1], float)
 def schilt_(b, t):
     """Schiltberger, ön planda; kasnağına bakarak işler."""
     a = yay(t, T_sch()+.15, T_sch()+.85, .6); o = sm(t, T_dag(), T_dag()+.6); w = sm(t, T_yaz(), T_yaz()+.75); o += sm(t, kel('M03', 'Bir')-.35, kel('M03', 'Bir')+.35)*(1-w)*(1-sm(t, T_yaz()-.1, T_yaz()+.5))
@@ -237,6 +240,7 @@ def schilt_(b, t):
         m = max(2, int(math.ceil(f*len(P)))); b.ip(yol(P[:m]), MUR, 6, 1., 2.4, .5); tip = P[m-1]
     if u > 2: Q = ornek(KZ, 90); m = max(2, int((u-2)*90)); b.kordon(yol(Q[:m]), KIZIL, 15, met=0, h=8); tip = tuple(Q[m-1])
     b.restore(); b.restore(); p = skia.Op(daire(hx, hy, r+18), daire(hx, hy, r-4), skia.PathOp.kDifference_PathOp); b.parca(p, rgb('a8703a'), 'iplik', 118, 14, 12); b.parca(dik(hx-22, hy-r-40, hx+22, hy-r-8, 6), ALTIN, 'sirma', 122, 10, 8, ol=.6)
+    tip = np.mean([_uc_yeri(yaz_u(t+q_), N) for q_ in np.linspace(-.13, .13, 11)], 0)          # satırdan satıra ışınlanmaz, kayar
     tx, ty = hx+tip[0]*r/250*1.12, hy+tip[1]*r/250*1.12; sv = 1-ln(t, T_yaz()+.5, T_yaz()+.9); d = 12*abs(math.sin(t*9.5))*(0 < u < 3)+90*sv; igne(b, tx+d*.6, ty-d, 150, -.95, 9, (238, 232, 216), h=134); L_ = [(tx, ty), (tx+40, ty-34-d*.3), (tx+96+d*.6, ty-20-d), (tx+124+d*.6, ty+88-d)]; b.ip(yol(ornek(L_, 14)), KIZIL if u > 2 else MUR, 5, 1., 6., .5)
     kol(b, [(X+196, 700+dy_), (X+206, 960+dy_), (lerp(X+100, tx+70+d*.6, min(1, w*1.0)), lerp(900+dy_, ty+44-d, w))], 108, 62, KIM['schilt']['kaf'], 'kece', h=138, ten=KIM['schilt']['y']['ten'], els=2.1, a=-2.7, manset=KEMIK); b.restore()
 def m3(b, t):
