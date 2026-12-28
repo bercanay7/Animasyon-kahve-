@@ -38,6 +38,8 @@ Truva'yı en sevilen yapan görünüşü değil: video gerçekten dört kez dond
 - **Müzik:** özgün ezgi, Hüseyni, Türk aksağı (5/8): kopuz, zurna, def, davul, hepsi sentez. 1402'nin müziği diye sunulmaz.
 - **Açılış yüzden başlar:** ilk taslakta atlı altı saniye uzakta kıpırdamadan duruyordu (ilk denemenin hatası). Kardeşler de sırayla yakından geçilir.
 - **Simge taraması (pilot):** davulun iç içe halkaları (hedef tahtası) teke indi; sayfanın kızıl-ak-yeşil kenarı bayrak gibi duruyordu, hardal oldu; ön mızrakların renkli flamaları bayram süsü gibiydi, koyulaştı; Timur'un kalkık kolu bükük ve yumruklu, selam okunmuyor.
+- **Pilotun kör gözü (28 Aralık akşamı; yalnız kare ve altyazı gördü):** hikâyeyi doğru anlattı, "izlerdim" dedi. Bulduğu ve düzeltilen: kızıl zeminde sarı güneşli sancak bugünkü bir ülkenin bayrağına benziyordu (üç benek oldu); fil örtüsü yuvarlak başlı sütun gibiydi (sırttaki sepetin köşeleri, iki okçunun külahı belli oldu, hortum örtünün altından çıkıyor); nedim kırmızı külah ve ak kürkle Noel Baba'ydı (hardal külah, koyu kürk); padişahın iki yanındaki şemseler kulak gibiydi (o iki panoda şemse yok); ferman havadaydı (kendi eli tutuyor, sonra bırakıyor); taşan su yüzde gözyaşı gibiydi (iki yana sıçrıyor); "esir düştü" sözünde esaret görünmüyordu (mızraklar çevresinde parmaklık gibi dikiliyor); Schiltberger'in iki tutamı zülüf gibiydi (omza inen saç); son dört saniye donuktu (uzaktan bir boru daha gelir, yamanın altındaki söz kıpırdar).
+- **Ders:** bir satırı silerken aynı satırdaki `b.restore()` yakınlaşmayı bozmuş, yarım boy taslakta fark edilmemişti. Son çizimin tabakasına da bakılır, yalnız taslağınkine değil.
 - **Çizim hızı:** tam boy kare 1,2-2 sn (tek çekirdek); on dakika 60 kare ≈ 4 saat.
 
 ## Kullanıcının istedikleri
