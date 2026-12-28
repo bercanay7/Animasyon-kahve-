@@ -2,7 +2,7 @@
 from kisi import *
 DORU, KIR, YAGIZ, AL, KULA = rgb('7a4426'), rgb('c9c2b4'), rgb('2c2530'), rgb('a5532a'), rgb('c09458')
 def bacak(b, P, W_, col, toyn=SIYAH, h=5., seki=None):
-    Q = ornek(P, 22); u = np.linspace(0, 1, 22); w = np.interp(u, np.linspace(0, 1, len(W_)), W_); b.parca(serit(Q, w), col, 'kadife', h, 14, 9); 
+    Q = ornek(P, 22); u = np.linspace(0, 1, 22); w = np.interp(u, np.linspace(0, 1, len(W_)), W_); g = skia.Path(serit(Q, w)); g = skia.Op(g, daire(Q[0][0], Q[0][1], w[0]*.52, w[0]*.62), skia.PathOp.kUnion_PathOp) or g; b.parca(g, col, 'kadife', h, 26, 8, ton=(Q[8][0], Q[8][1], Q[0][0], Q[0][1]-w[0]*.4, kar(col, (255, 226, 190), .16))); 
     if seki is not None: b.parca(serit(Q[14:20], w[14:20]*1.04), seki, 'kadife', h+1, 10, 6)
     q, d = Q[-1], Q[-1]-Q[-3]; d /= np.hypot(*d); n = np.array([-d[1], d[0]]); f = lambda a, c: tuple(q+d*a+n*c); b.parca(yol([f(-1, 8), f(12, 12), f(12, -11), f(-1, -8)], True), toyn, 'atlas', h+2, 5, 4)
 def at_boyun(b, x, y, P, w0, w1, col=DORU, yele=SIYAH, tohum=2, dizgin=None):
@@ -47,7 +47,7 @@ def at(b, x, y, s=1., yon=1, faz=0., col=DORU, yele=SIYAH, yur=1., bas=0., goz=.
         for i in range(3): gunes_(b, -84+58*i, -200+6*(i % 2), 17, ortud)
     # yele
     M = [(78, -268), (104, -318+30*bn), (142-20*bn, -374+70*bn), (ex-14, ey-16)]; UU = [(58, -226), (72, -274+30*bn), (104-20*bn, -330+70*bn), (ex-50, ey+14)]; b.parca(egri(M+UU[::-1]), T[0], 'iplik', 9, 10, 6, aci=1.2); killar(b, M, UU, T, 110, tohum+50, 2.6, .03, (.7, 1.25), 7)
-    at_bas(b, ex-4, ey+2, .92, bas, col, yele, goz, kulak, agiz, dizgin, t, akitma, tohum); killar(b, [(ex-10, ey-12), (ex+14, ey-14)], [(ex+18, ey+28), (ex+44, ey+24)], T, 24, tohum+60, 2.4, .05, (.8, 1.1), 4)
+    at_bas(b, ex-4, ey+2, .92, bas, col, yele, goz, kulak, agiz, dizgin, t, akitma, tohum); killar(b, [(ex-10, ey-12), (ex+14, ey-14)], [(ex+4, ey+20), (ex+24, ey+16)], T, 16, tohum+60, 2.4, .05, (.7, 1.0), 3)
     b.restore()
 def sacak(b, P, col, boy=22, n=30, tohum=3, met=.5):
     Q = ornek(P, n); p = skia.Path(); r = _r(8, tohum)

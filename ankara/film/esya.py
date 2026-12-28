@@ -1,12 +1,16 @@
 """Filmin eşyası: perdeli tahtırevan, fener, çadır, ağaç, ay, yıldız, yol, taht."""
 from yer import *
-def ay(b, x, y, r, col=(246, 238, 214)): b.parca(daire(x, y, r), col, 'atlas', 4, r*.7, 10, aci=.4, kal=.5, ton=('r', x-r*.3, y-r*.3, r*1.5, (255, 252, 240))); b.dikis(daire(x, y, r-9), (255, 255, 246), 9, 8, 2.4)
+def ay(b, x, y, r, col=(196, 194, 184), a=0., hale=1.):
+    """Dolunay: bez yuvarlak; lekeleri bir ton koyu kumaştan, gümüş dikişle tutturulmuş."""
+    b.save(); b.tasi(x, y); b.don(a); g = daire(0, 0, r); b.isik(daire(0, 0, r*1.5), (120, 140, 230), .30*hale, r*.55); b.parca(g, col, 'bez', 5, r*.8, 12, kal=1.1, ton=('r', -r*.3, -r*.3, r*1.7, kar(col, (255, 250, 232), .5)), dokuH=.4); b.save(); b.kirp(g)
+    for P, k in (([(-.98, .10), (-.80, -.30), (-.46, -.52), (-.20, -.34), (.06, -.44), (.30, -.24), (.20, .02), (-.06, .06), (-.14, .34), (-.40, .46), (-.62, .30)], .26), ([(.40, .06), (.66, -.10), (.80, .16), (.60, .40), (.44, .30)], .20), ([(.02, .66), (.20, .54), (.34, .70), (.16, .84)], .16)): p = egri([(u*r, v*r) for u, v in P]); b.parca(p, kar(col, (110, 118, 150), k*2.), 'bez', 6, 8, 2.5, dokuH=.4); b.dikis(p, (236, 236, 240), 6, 6, 1.9, .55, .8)
+    b.isik(g, (255, 246, 222), .42*hale, 3); b.restore(); b.kordon(daire(0, 0, r-3), (226, 226, 230), 5, met=.6, h=2.4); b.restore()
 def yildizlar(b, n, tohum=1, y1=600, col=KEMIK, t=0., x0=0, x1=W, sk=None):
     r = _r(15, tohum); p = skia.Path()
     for i in range(n):
         x, y, q = r.uniform(x0, x1), r.uniform(0, y1)**1., r.uniform(1.6, 4.6)
         if sk and math.hypot(x-sk[0], y-sk[1]) < sk[2]: continue
-        if q > 3.9: [p.addPath(yaprak(x, y, k*math.pi/3+q, q*2.6, q*.42)) for k in range(6)]
+        if q > 3.9: [p.addPath(yaprak(x, y, k*math.pi/4+q, q*(2.9 if k % 2 else 1.9), q*.40)) for k in range(8)]
         else: p.addCircle(x, y, q)
         b.isik(daire(x, y, q*1.6), kar(col, (170, 190, 255), r.random()), (.20+.20*math.sin(t*1.9+i*2.3))*q/4, 2)
     p.setFillType(skia.PathFillType.kWinding); b.parca(p, col, 'atlas', 5, 3, 3)
@@ -27,12 +31,12 @@ def cadir(b, x, y, s=1., col=KIZIL, isik=0., tohum=1, tepe=ALTIN):
     k = egri([(-26, 6, 's'), (-14, -98, 's'), (14, -98, 's'), (26, 6, 's')]); b.parca(k, SIYAH if isik <= 0 else kar(SIYAH, SAFRAN, .5), 'bez', 9, 4, 0, kal=.4)
     if isik: b.isik(k, (255, 176, 80), .75*isik, 3); b.isik(egri([(-110, -4), (-100, -110), (100, -110), (110, -4)]), (255, 130, 60), .16*isik, 26)
     b.parca(daire(0, -266, 9), ALTIN, 'sirma', 14, 6, 6, ol=.6); b.restore()
-def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, uc=None, perde=0., at1=DORU, at2=KIR, sus=ALTIN, bas=(.05, .10), kalkik=0.):
+def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, uc=None, perde=0., at1=DORU, at2=KIR, sus=ALTIN, bas=(.05, .10), kalkik=0., aortu=None):
     """İki at arasında, iki uzun sırık üstünde perdeli kutu. uc: perdeden sarkan kumaşın rengi; perde: esinti (0-1); kalkik: öndeki perdenin açılması."""
     sal = 2.6*math.sin(2*faz)*yur; b.save(); b.tasi(x, y); b.olc(s*yon, s)
-    def sirik(uzak): P = [(-560, -196+sal*.5), (0, -186+sal), (560, -196+sal*.5)]; p = serit(ornek(P, 30), 13); b.parca(p, kar(KAHVE, SIYAH, .35 if uzak else 0), 'iplik', 4 if uzak else 20, 6, 6); [b.kordon(yol([(X-2, -206), (X+6, -180)]), sus, 6) for X in (-548, -170, 170, 548)] if not uzak else None
+    def sirik(uzak): P = [(-770, -196+sal*.5), (0, -186+sal), (600, -196+sal*.5)]; p = serit(ornek(P, 30), 13); b.parca(p, kar(KAHVE, SIYAH, .35 if uzak else 0), 'iplik', 4 if uzak else 20, 6, 6); [b.kordon(yol([(X-2, -206), (X+6, -180)]), sus, 6) for X in (-756, -172, 172, 586)] if not uzak else None
     b.save(); b.tasi(0, -22); b.olc(.985); sirik(1); b.restore()
-    at(b, 345, 0, 1.12, 1, faz, at1, yur=yur*.62, bas=bas[0], boyun=.30, ortu=None, dizgin=KIZIL, t=t, tohum=3); at(b, -385, 0, 1.12, 1, faz+2.2, at2, kar(at2, (70, 60, 60), .5) if at2 == KIR else SIYAH, yur=yur*.62, bas=bas[1], boyun=.42, dizgin=KIZIL, t=t, tohum=5)
+    at(b, 385, 0, 1.12, 1, faz, at1, yur=yur*.62, bas=bas[0], boyun=.30, ortu=aortu, dizgin=KIZIL, t=t, tohum=3); at(b, -560, 0, 1.12, 1, faz+2.2, at2, kar(at2, (70, 60, 60), .5) if at2 == KIR else SIYAH, yur=yur*.62, bas=bas[1], boyun=.42, ortu=aortu, dizgin=KIZIL, t=t, tohum=5)
     sirik(0); b.tasi(0, sal); b.don(.010*math.sin(2*faz+.6)*yur)
     g = egri([(-160, -118, 's'), (-154, -394, 's'), (154, -394, 's'), (160, -118, 's'), (0, -108)]); b.parca(g, kar(col, SIYAH, .30), 'kadife', 18, 20, 8, kal=.55)
     # pencere: kafes işi, içinden ışık
@@ -55,4 +59,25 @@ def fener(b, x, y, s=1., yan=1.):
     b.save(); b.tasi(x, y); b.olc(s); b.kordon(egri([(-15, 4), (0, -26), (15, 4)], False), ALTIN, 4); p = egri([(-17, 4), (17, 4), (21, 30), (14, 58), (-14, 58), (-21, 30)]); b.parca(p, SAFRAN, 'bez', 24, 14, 10, kal=.3); [b.ip(egri([(k*15, 5), (k*20, 30), (k*13, 57)], False), KAHVE, 2.6, 1., 1.5, .3) for k in (-.9, -.3, .3, .9)]; b.parca(dik(-18, 0, 18, 8, 3), ALTIN, 'sirma', 27, 4, 4, ol=.6); b.parca(dik(-15, 54, 15, 62, 3), ALTIN, 'sirma', 27, 4, 4, ol=.6)
     if yan: b.isik(p, (255, 190, 96), .95*yan, 3); b.isik(daire(0, 30, 70), (255, 140, 60), .22*yan, 26)
     b.restore()
+def tarla(b, kirp, P, tohum=1, col=KUM, col2=ZEYTIN, n=9, der=230, a=.8, koyu=.30, egim=.0, dik_=True):
+    """Tepenin üstüne yama yama tarla: her yamanın sürüm yönü ve tonu ayrı. P: tepenin sırt noktaları."""
+    r = _r(33, tohum); Q = ornek(P, n*6+1); b.save(); b.kirp(kirp); S_ = [0]
+    while S_[-1] < n*6: S_.append(min(n*6, S_[-1]+int(r.integers(4, 9))))
+    for k in range(2):
+        for i0, i1 in zip(S_[:-1], S_[1:]):
+            u = Q[i0:i1+1]; ka = der*(k+egim); kb = der*(k+1)*r.uniform(.86, 1.1); c = kar(kar(col, col2, r.random()), SIYAH, koyu*r.random()); o = r.uniform(20, 70); p = egri([tuple(u[0]+[0, ka])+('s',)]+[tuple(q+[0, ka]) for q in u[1:-1:2]]+[tuple(u[-1]+[0, ka])+('s',), tuple(u[-1]+[o, kb])+('s',)]+[tuple(q+[o, kb]) for q in u[-2:0:-2]]+[tuple(u[0]+[o, kb])+('s',)])
+            b.parca(p, c, ('kece', 'kadife', 'bez')[int(r.integers(3))], 9+k, 18, 7, a=a); b.save(); b.kirp(p); an = r.uniform(-.5, .5)+(1.2 if r.random() > .6 else 0); cx, cy = u.mean(0)+[0, (ka+kb)/2]; ca, sa = math.cos(an), math.sin(an)
+            for j in range(-14, 15):
+                e = j*19; b.dikis(yol([(cx-sa*e-ca*420, cy+ca*e-sa*420), (cx-sa*e+ca*420, cy+ca*e+sa*420)]), kar(c, KEMIK, .34), 9, 8, 2.2, .7*a, 1.6, faz=j*7)
+            b.restore()
+    b.restore()
+def ot(b, X, y, s=1., col=ZEYTIN, tohum=1, t=0., cicek=None):
+    """Tepe kenarında iplik iplik ot; y sayı ya da x'ten yüksekliğe giden fonksiyon."""
+    r = _r(34, tohum); p, q = skia.Path(), skia.Path()
+    for x in X:
+        Y = y(x) if callable(y) else y
+        for k in range(5): a = -1.57+(k-2)*.24+r.normal(0, .08)+.07*math.sin(t*2+x*.01); L = s*r.uniform(24, 44); p.moveTo(x+2*k-4, Y+4); p.quadTo(x+L*.5*math.cos(a), Y+L*.6*math.sin(a), x+L*math.cos(a)*1.25, Y+L*math.sin(a))
+        if cicek and r.random() > .5: q.addCircle(x+r.uniform(-8, 8)*s, Y-s*r.uniform(30, 46), 4.2*s)
+    b.ip(p, col, 2.6*s, 1., 2.2, .4); 
+    if cicek: b.parca(q, cicek, 'atlas', 8, 4, 4)
 __all__ = [n for n in globals() if not n.startswith('__')]

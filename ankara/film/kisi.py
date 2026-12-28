@@ -74,6 +74,7 @@ def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1.,
         elif sakalt == 'catal': UC = [(-98, 20), (-96, 78), (-78, 150+dy*.5), (-40, 112+L+dy), (cx-2, 116+L*.45+dy), (62, 110+L*.95+dy), (88, 124+dy*.5), (92, 46)]
         else: UC = [(-96, 18), (-94, 66+L*.12), (-74, 98+L*.45+dy*.5), (-36, 106+L*.92+dy), (cx, 112+L+dy), (58, 104+L*.86+dy), (86, 74+L*.42+dy*.5), (90, 44)]
         IC = [(-66, 2), (-52, 44), (-30, 60), (-6, 84+dy*.3), (ax-2, 100+dy), (56, 82+dy*.7), (68+d*.4, 58+dy*.2), (76+d*.4, 34)]
+        AL = [(-82, -46)]+AL+[(82, 6)]; UC = [(-88, -46)]+UC+[(86, 6)]; IC = [(-77, -48)]+IC+[(79, 2)]                       # favori: sarığın altına doğru incelir
         gv = egri([(q[0], q[1]) for q in UC]+[(q[0], q[1]) for q in IC[::-1]]); b.parca(gv, T[0], 'iplik', 12, 22, 12, aci=1.3); b.boya(gv, T[0], .6)
         O = [(np.array(p[:2])*.5+np.array(q[:2])*.5) for p, q in zip(AL, UC)]; O2 = [(np.array(p[:2])*.75+np.array(q[:2])*.25) for p, q in zip(AL, UC)]
         killar(b, O, UC, T, int(130*max(.7, sboy)), tohum+11, 2.7, .02, (.8, 1.08), 5); killar(b, O2, [np.array(p)*.25+np.array(q)*.75 for p, q in zip(O, UC)], T, 130, tohum+12, 2.6, .02, (.8, 1.1), 4); killar(b, IC, O, T[1:]+[kar(sakal, (255, 230, 190), .42)], 170, tohum+13, 2.4, .02, (.6, 1.1), 3.5)

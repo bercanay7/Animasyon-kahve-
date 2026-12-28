@@ -52,7 +52,7 @@ def kule_(b, x, y, s, renk_=None, tohum=1, okcu=None):
     """Sırttaki savaş kulesi: gergin bez, sırma şerit, iki okçu."""
     c = renk_ or LACI; b.save(); b.tasi(x, y); b.olc(s)
     for i, (kx, tn, sk, st, en_, br, ys, ck, kk) in enumerate(((-70, rgb('b9805a'), SIYAH, 'yok', 1.05, .8, 0, .9, KIREM), (68, rgb('9c6242'), rgb('8d8378'), 'sivri', .90, 1.3, 1, .4, TURKU))):
-        b.save(); b.tasi(kx, -190); b.olc(-.62, .62); bust(b, 0, 0, 1., 1, (ZEYTIN, HARDAL)[i], None, KAHVE, mat='bez', uz=190); yuz(b, 0, 0, 1., 1, sakal=sk, sakalt=st, sboy=.6, ten=tn, tohum=tohum+i, goz=.8, cat=ck, en=en_, burun=br, yas=ys, bak=(.4, .5)); kulah(b, -2, -60, kk, uc=(1., .72)[i]); b.restore()
+        b.save(); b.tasi(kx, -166); b.olc(-.52, .52); bust(b, 0, 0, 1., 1, (ZEYTIN, HARDAL)[i], None, KAHVE, mat='bez', uz=190, omuz=.74); yuz(b, 0, 0, 1., 1, sakal=sk, sakalt=st, sboy=.6, ten=tn, tohum=tohum+i, goz=.8, cat=ck, en=en_, burun=br, yas=ys, bak=(.4, .5)); kulah(b, -2, -60, kk, uc=(1., .72)[i]); b.restore()
     p = egri([(-160, -118, 's'), (0, -106), (160, -118, 's'), (140, 20, 's'), (0, 34), (-140, 20, 's')]); b.parca(p, c, 'kadife', 26, 40, 18, pay=5); [b.kivrim([(-110+44*i, -110), (-104+42*i, -40), (-98+40*i, 28)], 18, 8, p) for i in range(6)]
     b.kordon(p, ALTIN, 8, h=3.6); b.kordon(egri([(-154, -84), (0, -72), (154, -84)], False), ALTIN, 6, h=3.); b.kordon(egri([(-146, -8), (0, 4), (146, -8)], False), ALTIN, 6, h=3.); [gunes_(b, -96+64*i, -40+4*math.cos(i), 24, ALTIN, KIZIL, 12, 34) for i in range(4)]; b.restore()
 def kulah(b, x, y, col=KIREM, kurk=KAHVE, uc=1., en=92, a=0., tohum=4):
