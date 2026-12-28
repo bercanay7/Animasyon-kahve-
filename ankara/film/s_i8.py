@@ -141,7 +141,7 @@ def i11(t, S):
     else: ekmek(b, kx_, ky_, 1.25, -.22*bo, 2); ekmek(b, bx, by, 1.25, .16*bo*(1-ve), 1)
     e2 = (lerp(lerp(lerp(880, 872, ka), bx+34, bo), 900, br), lerp(lerp(lerp(776, 712, ka), by+36, bo), 772, br)); kol(b, [(700, 660), (lerp(lerp(790, 940, ve), 800, br), lerp(lerp(806, 800, ve), 812, br)), e2], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.25)
     kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); kol(b, [(1270, 670), (1250, 812), (lerp(1310, 1236, al), lerp(780, by+40, al))], 86, 52, MU['kaf'], h=132, ten=tU, els=1.9, tut=False, a=3.4)
-    b.restore(); return b, AMA_L
+    [adlik(b, ad, x, 912, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]; b.restore(); return b, AMA_L
 def sahne8(t, S):
     """I08 başından I11 sonuna: (dizi, ışık)."""
     T = T_ama()

@@ -65,7 +65,7 @@ def i1(b, t, oda=True):
     for i, (q, xa, xb) in enumerate(((ta[0], -260, 640), (ta[1], 2200, 1290))):
         if q > 0: x = lerp(xa, xb, 1-(1-q)**2); sehir_tabak(b, x, 756+4*math.sin(t*30)*math.sin(math.pi*q), 1., i, t)
     l_, r_ = sm(ta[0], .35, 1.), sm(ta[1], .35, 1.); e = (lerp(lerp(860, 1000, yu), 806, l_), lerp(lerp(735, 640, yu), 748, l_)); kol(b, [(1160, 700), (1186+22*r_, 806), (lerp(1066, 1116, r_), 746)], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1, a=3.0); kol(b, [(760, 700), (752-20*l_, 804), e], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1); (b.parca(egri([(e[0]-10, e[1]-76, 's'), (e[0]+60, e[1]-76, 's'), (e[0]+46, e[1]-14), (e[0]+30, e[1]+4, 's'), (e[0]+12, e[1]+4, 's'), (e[0]+2, e[1]-14)]), ALTIN, 'sirma', 100, 14, 12) if yu > .02 else None)
-    b.restore()
+    adlik(b, 'Süleyman', 960, 906, SUL, sm(t, z_('I01')+.1, z_('I01')+.65)*(1-sm(t, z_('I01')+2.3, z_('I01')+2.6)), 50); b.restore()
 def hamam_kubbe(b, x, y, t):
     """Bahçenin ucundaki hamam: kubbesi delik delik, bacasından buhar."""
     b.save(); b.tasi(x, y); b.parca(dik(-230, -150, 230, 80, 4), rgb('d9c4a0'), 'keten', 24, 20, 12, dokuH=.4); g = egri([(-190, -150, 's'), (-180, -250), (-100, -340), (0, -366), (100, -340), (180, -250), (190, -150, 's')]); b.parca(g, rgb('8f97aa'), 'kadife', 30, 80, 44); [b.parca(daire(dx, dy, 13), rgb('ffe6a8'), 'atlas', 46, 7, 5) for dx, dy in ((-100, -230), (-34, -260), (34, -260), (100, -230), (-66, -300), (0, -318), (66, -300), (-130, -180), (130, -180), (0, -200))]; b.parca(egri([(-44, 82, 's'), (-44, -40), (0, -84), (44, -40), (44, 82, 's')]), rgb('4a2c30'), 'bez', 32, 8, -4)
@@ -292,10 +292,10 @@ def _tek_arka(b):
     gok(b, 1300, -480, rgb('8f94c0'), rgb('f2cdb8'), 34, None, 16, tohum=27, ton=.06); [bulut(b, x, y, s, rgb('d8c4cc'), .9, tohum=i+280, ic=rgb('f4e2dc'), en=1.5, h=7) for i, (x, y, s) in enumerate(((330, 170, 1.2), (1040, 100, .9), (1660, 210, 1.3)))]
     P = [(-80, 520), (300, 486), (800, 512), (1300, 480), (2000, 520)]; q = egri([(-80, 1200, 's'), (-80, 520, 's')]+P[1:-1]+[(2000, 520, 's'), (2000, 1200, 's')]); b.parca(q, rgb('dfe5f0'), 'kece', 12, 60, 26); tarla(b, q, P, 95, rgb('dfe5f0'), rgb('c6cfe2'), 11, 190, .7, .12); r = _r(699)
     for i, x in enumerate((60, 330, 610, 1210, 1500, 1790)): w, h, y = 104+16*(i % 3), 96+14*(i % 2), 590+26*(i % 3); b.parca(dik(x-w, y-h, x+w, y+40, 3), rgb('b98f6a') if i % 2 else rgb('a87f60'), 'keten', 22, 14, 9, dokuH=.4); b.parca(dik(x-22, y-h+34, x+20, y-h+82, 3), rgb('4a3040'), 'bez', 24, 5, -3); b.parca(egri([(x-w-26, y-h+12, 's'), (x, y-h-92, 's'), (x+w+26, y-h+12, 's')]), rgb('9a4a38'), 'kadife', 32, 12, 9); b.parca(egri([(x-w-28, y-h+6, 's'), (x-w*.3, y-h-70), (x, y-h-104), (x+w*.3, y-h-70), (x+w+28, y-h+6, 's'), (x+w*.5, y-h-20), (x, y-h-44), (x-w*.5, y-h-20)]), rgb('f4f6fb'), 'kece', 40, 20, 15)
-def tek(b, t):
+def tek(b, t, kam=None):
     """Halkanın içinde, göz hizasında: o da birini arar; bakışını tutan çıkmaz."""
     a, r_, o = z_('I10'), kel('I10', 'araya'), kel('I10', 'olmadı'); so = s_('I10'); b1, b2 = sm(t, a-.10, a+.22), sm(t, r_-.02, r_+.32); b3 = sm(t, o-.12, o+.22); bx = lerp(lerp(.2, -.9, b1), .92, b2)*(1-b3)
-    b.save(); kamera(b, 960, 540, 1.04+.07*sm(t, a-.5, so+.8)); bas(b, 'tekarka', _tek_arka, pay=60)
+    b.save(); kamera(b, *(kam or (960, 540, 1.04+.07*sm(t, a-.5, so+.8)))); bas(b, 'tekarka', _tek_arka, pay=60)
     for i, (x, y, s, yon) in enumerate(((190, 452, .60, 1), (470, 430, .54, 1), (1450, 432, .54, -1), (1730, 456, .60, -1))):
         g = (b1*(1-0) if yon > 0 else b2); d_ = sm(g, .45, 1.); yarim(b, 'tk%d' % i, x+2*math.sin(t+i), y+3*math.sin(t*1.2+i)+16*d_, s, yon, .15*d_, uz=1700, bak=(lerp(.75, .35, d_), lerp(0, .95, d_)), goz=lerp(1.02, .42, d_), kas=.3, cat=.1)
     y = 420+3*math.sin(t*1.6); uz_ = b1*(1-b3); K = KIM['suleyman']; yon_h = -1 if t < r_+.12 else 1
