@@ -49,9 +49,9 @@ def kose_yer(u, r=150., dal=26., aci=.46):
 def ustune(im, f, t, S):
     """Hazır karenin üstüne kanvasla çizer."""
     y = skia.Surface.MakeRaster(skia.ImageInfo.Make(im.shape[1], im.shape[0], skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)); c = y.getCanvas(); c.drawImage(skia.Image.fromarray(np.ascontiguousarray(np.dstack([im, np.full(im.shape[:2], 255, np.uint8)])), colorType=skia.kRGBA_8888_ColorType), 0, 0); c.scale(S, S); f(c, t); return oku(y)[..., :3].copy()
-def ceviren(c, t, k, u, n):
+def ceviren(c, t, k, u, n, kal=1.):
     """Köşeyi tutan: önce yalnız el, sonra kol ve yüz, en son bütün kız."""
-    x, y = kose_yer(u); g = sm(u, 0, .42); dx, dy = -250+640*g, -330+560*g; gor = sm(.62-u, 0, .14); o = min(1., .25+.22*k) if k > 0 else 0.
+    x, y = kose_yer(u); g = sm(u, 0, .42); dx, dy = -250+640*g, -330+560*g; gor = sm(.62-u, 0, .14)*kal; o = min(1., .25+.22*k) if k > 0 else 0.
     if o > 0:                                                                              # sola bakar, eli köşede
         s = 1.75; kb = (-dx/s if False else dx/s*1., -dy/s); hx, hy = x+dx, y+dy; c.save(); c.saveLayerAlpha(None, int(255*.78*o*gor)); c.translate(hx, hy); c.rotate(-24*g); insan(c, 0, 383*s, s, -1, t, ust=USTS, etek=(ETS, 176, 270, -.7-.2*math.sin(t*3)), sactur='uzun', sac_=dict(L=235, n=11, a0=2.4, dal=.18, hiz=3), sacr=SACS, kolr=USTS, h=10, gul=.7, yanak=.4, kas=.4, basa=.05, kb=_el_yeri(dx, dy, -24*g, s), ka=(60, 60)); c.restore(); c.restore()
     if k < 3: el_say(c, x, y, 2.75-.9*(1-g), 1.25, gor*(1-sm(k, 1.5, 3)*0)*(1 if k == 0 else .85 if k == 1 else .0))

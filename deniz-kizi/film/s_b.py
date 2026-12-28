@@ -145,7 +145,7 @@ def kare_b1(c, t):
             for i in range(26):                                                            # kırpıntı yağar
                 v = t-tk-.13*i
                 if 0 < v < 1.5 and t-v < tg_: r = np.random.default_rng(i); x0 = X+140-150*ln(t-v, tk, tg_); parca2(c, x0+r.uniform(-50, 40)*v*2, Y-150+250*ln(t-v, tk, tg_)+620*v*v, r.uniform(9, 20), v*6+i, .4+.6*abs(math.sin(v*9+i)))
-        el_b(c, X-330, Y+70, .06, 1.2, 1, .4); makas(c, px+190+900*cik, py-70-420*cik, 2.80+.05*math.sin(t*3), 1.5, mv, 22); el_b(c, px+470+900*cik, py-150-420*cik, 2.72, 1.2, -1, .8)
+        el_b(c, X-330, Y+70, .06, 1.2, 1, .4); asg = 620*(1-q2); makas(c, px+190+1400*cik, py-70-520*cik+asg, 2.80+.05*math.sin(t*3), 1.5, mv, 22); el_b(c, px+470+1400*cik, py-150-520*cik+asg, 2.72, 1.2, -1, .8)
     c.restore()
 def parca2(c, x, y, w, a, q): s_j.parca(c, x, y, w, a, q, 9)
 def cocuk(c, x, y, s, t, uf=0., yon=-1, gul=None, kas=.4, basa=.10, bak=.4, goz=None, ruz=0., dil=0.):
@@ -153,10 +153,10 @@ def cocuk(c, x, y, s, t, uf=0., yon=-1, gul=None, kas=.4, basa=.10, bak=.4, goz=
     c.save(); c.translate(x, y); c.scale(yon*s, s); boyun(c, -10, 16, -30, 60, 6, w=22, omz=34); kagit(c, egri([(-90, 92, 's'), (-30, 60), (26, 82, 's'), (44, 230), (64, 460, 's'), (-150, 460, 's'), (-128, 230)], True), rgb('6f8a68'), 9); [kagit(c, serit(np.array([(-34, 4), (-52, 40), (-46, 84), (-58-70*ruz, 118+4*math.sin(t*2)-60*ruz)]), np.array([26, 24, 20, 12])), rgb('8a4f2e'), 6)]; bas_yan(c, 0, 0, basa, 1., 1, sacr=((150, 92, 52), (120, 70, 40)), h=8, gul=.3-.3*uf if gul is None else gul, agiz=.34*uf+.3*dil, goz=1-.45*uf if goz is None else goz, kas=kas, yanak=.9, bak=bak); (kagit(c, _d(34, 22, 34+16*dil, 31, 4), rgb('d9737c'), 2) if dil > .1 else None); kagit(c, egri([(-52, 2), (-66, -16), (-58, 22), (-44, 30)], True), rgb('5b7f94'), 4); c.restore()
 def kare_b2(c, t):
     a, b = Z['B02']; T2 = a-.55; ac = yay(ln(t, T2, T2+1.3)); tu = kel('B02', 'hafifçe')-.25; uf = sm(t, tu, tu+.35)*(1-sm(t, tu+1.0, a_('B03')-1.05)); gl = sm(t, a+.6, a+1.6); CX, CY, CZ = 1000, 640, 1.26
-    c.save(); kam(c, 1000, 640, 1.26-.02*sm(t, a, b)); oda_b(c, t, 0, makas_=0, katli_=0, deste_=False); bebekler(c, 880, 880, 1.25, 7, ac, t, .12+uf if t > T2+1.2 else .1, 0, 12)
+    c.save(); kam(c, 1000, 620+20*sm(t, T2, T2+1.6), 1.26-.02*sm(t, a, b)); oda_b(c, t, 0, makas_=0, katli_=0, deste_=False); bebekler(c, 880, 880, 1.25, 7, ac, t, .12+uf if t > T2+1.2 else .1, 0, 12)
     if gl > 0: cocuk(c, 1640+420*(1-gl)-20*uf, 760, 2.35, t, uf)
     if uf > .05: [c.drawPath(egri([(1490-240*v_-60, 800+26*k+10*math.sin(t*5+k)), (1490-240*v_-150, 806+30*k), (1490-240*v_-240, 798+36*k)], False), kalem(AK, 6*(1-v_)+.5, .7*uf*(1-v_))) for k in range(-1, 2) for v_ in [((t*1.5+k*.33) % 1.)]]
-    e = 1-sm(t, T2-.2, T2+.6); (el_b(c, 500-260*(1-e), 760+200*(1-e), .2, 1.2, 1, .4) if e > 0 else None); c.restore()
+    e = 1-sm(t, T2, T2+.7); (el_b(c, 530-420*(1-e), 710+300*(1-e), .06+.14*(1-e), 1.2, 1, .4) if e > 0 else None); c.restore()
 def t_kose1(): return b_('B03')-1.05
 def T_c(): return b_('B04')+.25                                                            # ilk yaprak döner
 def kare_b3(c, t):

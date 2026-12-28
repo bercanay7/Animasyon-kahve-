@@ -28,7 +28,10 @@ def geri(t, S):
         q = T-.35-.6*(t-B[j]); _sus(q); return ciz(f, q, S)
     if k < 0: return yuz(-1, t)
     v = ln(t, B[k], B[k]+s_l.SURE[k]); u = 1-(v*v*(3-2*v)*.7+.3*v); im = kivir(yuz(k, t), yuz(k-1, t), u) if u > 0 else yuz(k, t)
-    _sus(999); return s_l.ustune(im, lambda c, q: s_l.ceviren(c, q, k, u, len(G)), t, S) if u > 0 or k < len(G)-1 else im
+    def el(c, q):                                                                           # önceki sayfadaki kız yeni sayfa kalkarken silinir, birden kaybolmaz
+        if k > 0 and t < B[k]+.24: w = ln(t, B[k-1], B[k-1]+s_l.SURE[k-1]); s_l.ceviren(c, q, k-1, 1-(w*w*(3-2*w)*.7+.3*w), len(G), 1-sm(t, B[k], B[k]+.24))
+        s_l.ceviren(c, q, k, u, len(G), 1-sm(t, B[k]+1.15, B[k]+1.62) if k == len(G)-1 else 1.)
+    _sus(999); return s_l.ustune(im, el, t, S)
 def kare(t, S=1.):
     B = s_l.ger_bas(); son = B[-2]+s_l.SURE[-1]
     if t < B[0]: im = ham(t, S)
