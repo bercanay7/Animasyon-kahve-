@@ -33,9 +33,9 @@ def mercan(c, x, y, L, col=MERCAN, tohum=0, h=7., k=5, w=15., a=-math.pi/2, S=1.
         q = skia.OpBuilder(); [q.add(p, skia.PathOp.kUnion_PathOp) for p in mercan_dal(0, 0, L, a, k, np.random.default_rng(tohum), w)]; _K[ad] = q.resolve()
     c.save(); c.translate(x, y); kagit(c, _K[ad], col, h); c.restore()
 def kabarcik(c, x, y, r, a=.9): p = skia.Path().addCircle(x, y, r); p.addCircle(x, y, r*.72); p.setFillType(skia.PathFillType.kEvenOdd); golge(c, p, 4, .6*a); c.drawPath(p, boya(KOPUK, a)); c.drawPath(yaprak(x-r*.42, y-r*.10, -1.0, r*.5, r*.12), duz(AK, a))
-def kabarciklar(c, t, n=14, tohum=3, x0=0, x1=W, hiz=60., col=None):
+def kabarciklar(c, t, n=14, tohum=3, x0=0, x1=W, hiz=60., col=None, ac=1.):
     r = np.random.default_rng(tohum)
-    for i in range(n): x, y0, q, f = r.uniform(x0, x1), r.uniform(0, H+100), r.uniform(4, 15), r.uniform(0, 6.3); v = hiz*(.6+q/18); y = (y0-t*v) % (H+120)-60; kabarcik(c, x+11*math.sin(t*1.3+f), y, q, .85)
+    for i in range(n): x, y0, q, f = r.uniform(x0, x1), r.uniform(0, H+100), r.uniform(4, 15), r.uniform(0, 6.3); v = hiz*(.6+q/18); y = (y0-t*v) % (H+120)-60; kabarcik(c, x+11*math.sin(t*1.3+f), y, q, .85*ac)
 def cicek(c, x, y, r, a=0., col=MERCAN, ic=MERK, n=7, h=5., ac=1.):
     """Kesme çiçek: çift kat yaprak."""
     for k, (rr, cc) in enumerate(((1., col), (.62, kar(col, ic, .45)))):

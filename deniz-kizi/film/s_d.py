@@ -33,13 +33,13 @@ def yukselis(c, t):
         if k == 5: [deniz_anasi(c, q, yy-260-120*i, .7+.15*i, t+i, AK) for i, q in enumerate((1500, 380))]
         c.restore()
     if t > K[4][0]: isinlar(c, 960, -60, t, 11, AK, .20*sm(t, K[4][0], K[6][0])*(1-sm(t, t_su()-.7, t_su())), 1500, 2.2)
-    (t < K[-1][0] and kabarciklar(c, t, 20, 6, 300, W-300, 330))
+    (t < K[-1][0] and kabarciklar(c, t, 20, 6, 300, W-300, 330, ac=sm(t, T0, T0+.7)))
     a, s = K[-1]                                                                          # son yaprak: gök
     if t > a: e = -80+(SUY+80)*(1-(1-ln(t, a, a+s))**2.4); c.save(); p = skia.Path(); x = np.linspace(-60, W+60, 60); yk = e+14*np.sin(x/130.+t*1.6)+8*np.sin(x/61.-t); p = yol([(-60, -80)]+list(zip(x, yk))+[(W+60, -80)], True); h_ = 30*(1-sm(t, t_su()-.25, t_su()+.18)); (h_ > .5 and golge(c, p, h_)); c.clipPath(p, True); c.translate(0, e-SUY); gok_aksam(c, t); c.restore(); c.drawPath(yol(list(zip(x, yk))), kalem(KOPUK, 9))
     u = ln(t, T0+.5, t_su()+.1); y = 1500-900*sm(t, T0+.75, T0+2.3)-60*u-(560-SUY+150)*0; q = sm(t, t_su()-.7, t_su()+.15); x = 960+70*math.sin((t-T0)*1.25)*(1-q); y = y+(SUY+20-y)*q; a0 = math.pi/2+.28*math.cos((t-T0)*1.25)*(1-q)
     serpinti(c, t)
     denizkizi(c, x, y, 1.22, 1, t, a0=a0, kiv=(.05, -.1+.3*math.sin((t-T0)*2.5), .25), vur=.36*(1-.5*q), hiz=8.5, basa=-.42, ka=(96, -88), kb=(-34+10*math.sin(t*4), 104), sac_=dict(L=300, n=12, a0=1.85, hiz=3.), gul=.75, bak=.2, goz=1.)
-    for i in range(12): v = (t*1.6+i/12.) % 1.; kabarcik(c, x-24+90*math.sin(i*2.4)*v, y+470+560*v, 5+9*math.sin(i*1.7)**2, .8*(1-v))
+    for i in range(12): v = (t*1.6+i/12.) % 1.; kabarcik(c, x-24+90*math.sin(i*2.4)*v, y+470+560*v, 5+9*math.sin(i*1.7)**2, .8*(1-v)*sm(t, T0+.1, T0+.8))
 # ---- yüzey
 def gok_aksam(c, t): zemin(c, rgb('f4a77c'), (0, 0, 0, 760, rgb('fbe0a6'))); gunes(c, 745, 720, 215, t, (MERCAN, rgb('f3865c'), rgb('fbd7a4')), 22); [bulut(c, x+6*t, y, s, k, 9, i) for i, (x, y, s, k) in enumerate(((270, 250, 1.2, rgb('ef8f7c')), (700, 130, .8, rgb('f7c09a')), (1640, 230, 1.25, rgb('ef8f7c')), (1180, 160, .7, rgb('f7c09a'))))]
 def gok_gece(c, t): zemin(c, GECE, (0, 0, 0, 800, rgb('2f3568'))); yildizlar(c, t, 90, 8, 660)

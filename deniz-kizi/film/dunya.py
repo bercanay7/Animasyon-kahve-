@@ -177,8 +177,8 @@ def makas(c, x, y, a, s=1., ac=.3, h=10., col=rgb('c9cfd6'), sap=rgb('2b2536')):
         k = egri([(-10, 2*z, 's'), (-54, 10*z), (-86, 16*z), (-128, 12*z), (-150, 38*z), (-122, 66*z), (-80, 60*z), (-66, 38*z), (-40, 22*z), (-10, 12*z, 's')], True); k.addPath(skia.Path().addOval(skia.Rect.MakeLTRB(-134, min(22*z, 55*z), -84, max(22*z, 55*z)))); k.setFillType(skia.PathFillType.kEvenOdd); kagit(c, k, sap, h); c.restore()
     c.drawCircle(0, 0, 7, duz(rgb('f2d58a'))); c.drawCircle(-1.5, -2, 2.4, duz((255, 255, 255), .8)); c.restore()
 def kesik(c, x, y, L, a=0., ac=1., en=.17, alt=MERCAN):
-    """Kâğıtta açılmış kesik: altından mercan kat görünür."""
+    """Kâğıtta ince, dişli yırtık: altından mercan kat görünür."""
     if ac <= .02: return
-    c.save(); c.translate(x, y); c.rotate(D2(a)); r = L*en*ac; q = L*.5*min(1, ac*1.6); p = skia.Path(); p.moveTo(-q, 0); p.quadTo(0, -2*r, q, 0); p.quadTo(0, 2*r, -q, 0); p.close(); c.drawPath(p, boya(alt)); c.save(); c.clipPath(p, True); u = skia.Path(p); u.offset(0, r*.62); g = skia.Path(); g.addRect(skia.Rect.MakeLTRB(-L, -4*r, L, 4*r)); g.addPath(u); g.setFillType(skia.PathFillType.kEvenOdd); c.drawPath(g, skia.Paint(AntiAlias=True, Color=skia.Color(50, 6, 12, 150), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(.6, r*.22)))); c.restore()
-    k = skia.Path(); k.moveTo(-q, 0); k.quadTo(0, 2*r, q, 0); c.drawPath(k, kalem((255, 252, 240), 1.6, .65)); c.restore()
+    c.save(); c.translate(x, y); c.rotate(D2(a)); r = L*en*ac*.62; q = L*.5*min(1, ac*1.6); n = 11; Z_ = [(-q+2*q*i/n, math.sin(math.pi*i/n)**.6*r*(.95+.42*math.sin(i*2.4+L))) for i in range(1, n)]; p = yol([(-q, 0)]+[(u_, -v_) for u_, v_ in Z_]+[(q, 0)]+[(u_+q/n, v_*(1.+.35*math.sin(i*2.9+L))) for i, (u_, v_) in enumerate(Z_[::-1])], True); c.drawPath(p, boya(alt)); c.save(); c.clipPath(p, True); u = skia.Path(p); u.offset(0, r*.62); g = skia.Path(); g.addRect(skia.Rect.MakeLTRB(-L, -4*r, L, 4*r)); g.addPath(u); g.setFillType(skia.PathFillType.kEvenOdd); c.drawPath(g, skia.Paint(AntiAlias=True, Color=skia.Color(50, 6, 12, 150), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(.6, r*.22)))); c.restore()
+    c.drawPath(p, kalem((255, 252, 240), 1.3, .55)); c.restore()
 

@@ -37,7 +37,7 @@ def kare_k1(c, t):
     for i, (X, Y, s_, r_, yn, d_) in enumerate(((250, 300, .92, 8, 1, 0), (1120, 250, .86, -6, -1, .5), (330, 760, .80, 14, 1, .9), (1240, 640, .90, 4, -1, .25))):   # öteki kızlar
         q = sm(t, tc+d_, tc+d_+1.6); g = 1-sm(t, ti+.2, ti+2.2)*.55; (hkiz(c, X+(1-q)*(-620 if yn > 0 else 760)+14*math.sin(t*.8+i*2), Y-260*(1-q)+16*math.sin(t*1.1+i*1.7), s_, t+i*1.3, r_+30*(1-q), yn, .50*q*g+.02, kb=(92, 20), ka=(-60, 80), ust=(rgb('d6e6ee'), rgb('e9e2ee'), rgb('dcefe4'), rgb('f0e6da'))[i], gul=.6, goz=1 if (t+i) % 3.7 < 3.58 else 0) if q > 0 else None)
     if t > tv-.3 or t > ts:                                                                # sesi: ince saydam şerit; geminin yanından geçer, kimse dönmez
-        u1 = sm(t, ts, ts+1.8)*.42+.58*sm(t, tv, ti+2.6); q = np.linspace(0, u1, 90); hx, hy = kx+s*52, ky-s*214; x = hx+(1980-hx)*q; y = hy+(640-hy)*q**1.6+70*np.sin(q*9-t*1.5)*np.sin(np.pi*np.clip(q*1.05, 0, 1)); (kurdele(c, np.stack([x, y], 1), 22, -t*1.1, 9, 6, a=.62) if u1 > .03 else None)
+        u1 = sm(t, ts, ts+1.8)*.42+.58*sm(t, tv, ti+2.6); q = np.linspace(0, u1, 90); hx, hy = kx+s*50, ky-s*188; x = hx+(1980-hx)*q; y = hy+(640-hy)*q**1.6+70*np.sin(q*9-t*1.5)*np.sin(np.pi*np.clip(q*1.05, 0, 1)); (kurdele(c, np.stack([x, y], 1), 22, -t*1.1, 9, 6, a=.62) if u1 > .03 else None)
     if ol > 0: hkiz(c, kx, ky, s, t, 5*math.sin(t*.6), 1, .66*ol, .18, kb=(88-20*uy, 60-30*uy+10*math.sin(t*1.2)), ka=(-66, 70), basa=-.05-.10*sm(t, tc, tc+.6)+.14*sm(t, ti, ti+.8), goz=uy*(1.08 if (t % 3.9) < 3.78 else 0), agiz=kon, gul=.1+.4*sm(t, tv, tv+.6)-.3*sm(t, ti+1.2, ti+2.2), kas=.6*uy, h=9)
     for i in range(NK):
         j = SIRA[i]; v = t-t_kal(i); D = 1.9+.5*((j*7) % 10)/10.; u = v/D
@@ -91,8 +91,8 @@ def kare_k3(c, t):
         g = sm(t, ta-.2, ta+1.2); s_ = np.linspace(0, sg, 80); X = 560+1330*s_; Y = 262+34*np.sin(s_*6-t*1.2)-30*np.sin(np.pi*s_); P = np.stack([X, Y], 1); c.saveLayerAlpha(None, int(255*(1-.75*g))); kagit(c, serit(P, 46), AK, 11); r = skia.Path(); [(r.moveTo(560+1330*q, 262+34*math.sin(q*6-t*1.2)-30*math.sin(math.pi*q)-21), r.lineTo(560+1330*q, 262+34*math.sin(q*6-t*1.2)-30*math.sin(math.pi*q)-(-1 if i % 10 == 0 else 9))) for i in range(100) for q in [(i+.5)/100.] if q < sg]; c.drawPath(r, kalem(rgb('8d6f8f'), 2.8)); x, y = P[-1]; kr = sm(t, tk, tk+.8); (parla(c, x+10, y, 150*kr, ALTIN, .8*kr), kagit(c, damla(x+14, y, 19*kr), ALTIN, 6)) if kr > 0 else None; c.restore(); hkiz(c, x+70, y+150, .74, t+2, -8, -1, .6*(1-.7*g), kb=(64, -34), ka=(60, 0))
     # uçan kızlar
     gd = sm(t, ts-.2, ts+1.); 
-    for i, (dx, dy, s_, d_) in enumerate(((-330, -40, .74, 0), (-560, 70, .66, .4), (240, -90, .70, .2))): x = xo-120+dx+(1400*sm(t, ts+.4+d_, ts+3.2+d_)); (hkiz(c, x, 300+dy+18*math.sin(t*1.4+i*2), s_, t+i, 52, 1, .56, kb=(120, -30), ka=(-50, 40), ust=(rgb('d6e6ee'), rgb('e9e2ee'), rgb('dcefe4'))[i]) if x < 3000 else None)
-    yk = sm(t, ts-.1, ts+1.1); kx = (xo-120)*(1-yk)+905*yk; ky = 330*(1-yk)+(560-150*sm(t, tu-.2, tu+1.2))*yk+8*math.sin(t*1.3); ge = sm(t, ta, ta+1.2)
+    for i, (dx, dy, s_, d_) in enumerate(((-330, -40, .74, 0), (-560, 70, .66, .4), (240, -90, .70, .2))): x = xo-120+dx+(1400*sm(t, ts+.4+d_, ts+3.2+d_)); (hkiz(c, x, 300+dy-150*sm(t, ts+.2, ts+1.4)+18*math.sin(t*1.4+i*2), s_, t+i, 52, 1, .56, kb=(120, -30), ka=(-50, 40), ust=(rgb('d6e6ee'), rgb('e9e2ee'), rgb('dcefe4'))[i]) if x < 3000 else None)
+    yk = sm(t, ts-.1, ts+1.1); kx = (xo-120)*(1-yk)+905*yk; ky = 330*(1-yk)+(812-402*sm(t, tu-.6, tu+1.2))*yk+8*math.sin(t*1.3); ge = sm(t, ta, ta+1.2)
     if ge > 0: q = ge; hkiz(c, 1190+500*(1-q), 428+10*math.sin(t*1.2), .98, t+1, 0, -1, .60*q, kb=(100, 96), ka=(40, 130), ust=rgb('d6e6ee'), gul=.55, agiz=konus(t, ta+.3, b, 8)*.8, kas=.5)
     hkiz(c, kx, ky, .98, t, 50*(1-yk), 1, .72, kb=(130-20*ge-20*yk*(1-ge), 30+70*ge+16*math.sin(t*2.4)*(1-ge)), ka=(-50+80*ge, 60+80*ge), gul=.5-.7*sm(t, ta, ta+.5)+1.0*sm(t, tv, tv+.8), kas=.4+.3*ge, basa=-.05+.10*sm(t, ta, ta+.5)-.12*sm(t, tv, tv+.6), h=8, goz=1.05 if (t % 3.8) < 3.67 else 0); c.restore()
 # ---- K04: masada mektup; satır ipliğe döner, makas ipliği keser
@@ -120,7 +120,7 @@ def kare_k5(c, t):
     a, b = Z['K05']; T5 = T_k5(); tl = a+.15; ta = kel('K05', 'ilk')-.1; k = sm(t, ta, ta+.6); isk = sm(t, ta+.35, ta+1.3); du = max(0., t-(b+.15)); z = ara(t, [(T5, (960, 540, 1.)), (tl+1.2, (960, 540, 1.03)), (ta+.3, (800, 420, 1.62)), (b+.6, (800, 420, 1.66))]); zemin(c, rgb('8fc7d6'), (0, 0, 0, 1080, rgb('fbe6c0'))); c.save(); kam(c, *z); gunes(c, 1420, 420, 330, t, h=12); parla(c, 1420, 420, 900, rgb('fff0c8'), .35); [bulut(c, x+5*(t-T5), y, s, rgb('fdf3df'), 9, i, .95) for i, (x, y, s) in enumerate(((240, 180, 1.1), (1050, 900, 1.3), (1700, 860, 1.)))]
     q = sm(t, tl, tl+1.3); s = 2.35; X, Y = 660, 1330+8*math.sin(t*1.1); c.saveLayerAlpha(None, int(255*.74)); insan(c, X, Y, s, 1, t, ust=USTS, etek=(ETS, 190, 220, .1*math.sin(t)), sactur='uzun', sac_=dict(L=235, n=12, a0=2.2, dal=.14), sacr=SACS, kolr=USTS, h=11, gul=.2+.3*q, kas=.6, yanak=.4, basa=-.10-.12*q+.10*k, kb=(66+48*q, 110-150*q), ka=(40+50*q, 140-190*q), bak=.3, goz=(1.-.25*k) if (t % 4.1) < 3.97 else 0, damla_=k if du <= 0 else 1, dolgu=kar(rgb('3f6f80'), rgb('ffe08a'), isk)); c.restore()
     bs = -.10-.12*q+.10*k; hx, hy = X+s*(12+30*math.sin(bs)), Y-s*425; dx, dy = hx+s*20, hy+s*22; (parla(c, dx, dy, 170*isk, rgb('ffe9a8'), .75*isk) if isk > 0 else None)
-    if du > 0: yy = dy+20+520*du*du; parla(c, dx, yy, 130, rgb('ffe9a8'), .8); kagit(c, damla(dx, yy, 13), rgb('ffe08a'), 8)
+    if du > 0 and t < T_k6(): yy = dy+20+520*du*du; parla(c, dx, yy, 130, rgb('ffe9a8'), .8); kagit(c, damla(dx, yy, 13), rgb('ffe08a'), 8)
     c.restore()
 # ---- K06: gemide
 def guverte_yan(c, t, on=None, arka=None):
@@ -132,19 +132,22 @@ def kare_k6(c, t):
     a, b = Z['K06']; tk = kel('K06', 'Köpüğe')-.2; tb = kel('K06', 'biliyormuş')-.1; ti = kel('K06', 'Kız')-.35; to = kel('K06', 'gelini alnından')-.1; tp = kel('K06', 'prense')-.3; s = 1.12; CX, CY, CZ = ara(t, [(T_k6(), (960, 540, 1.)), (tk+.2, (960, 540, 1.02)), (ti, (900, 500, 1.12)), (to+.4, (840, 400, 1.42)), (tp+1, (840, 400, 1.46))]); c.save(); kam(c, CX, CY, CZ)
     in_ = sm(t, ti, to+.1); op = sm(t, to, to+.45)*(1-sm(t, tp-.35, tp+.2)); sr = sm(t, to+.1, to+.5); ey = sm(t, a+.3, a+1.); ge = sm(t, tp-.2, tp+.6)
     def arka():
-        insan(c, 1190, 716, s, -1, t, **{**PRENS, **dict(kb=(60, 118), ka=(40, 150), basa=.05+.24*ey-.22*ge, gul=-.35, kas=.7, goz=(.9 if (t % 4.3) < 4.17 else 0), bak=.3)})
-        gelin(c, 860, 716, s, -1, t, sal=.03, kb=(66, 122), ka=(44, 146), basa=.05+.22*ey-.06*op, gul=-.25+.5*sr*op, kas=.6, goz=(.9-.85*op) if (t % 3.9) < 3.78 else 0, sac_=dict(L=190, n=10, a0=1.95+.26*sr*(1-.5*sm(t, tp, tp+1)), dal=.12+.25*sr))
+        insan(c, 1190, 716, s, -1, t, **{**PRENS, **dict(kb=(60, 118), ka=(40, 150), basa=.05+.34*ey-.32*ge, gul=-.35, kas=.7, goz=(.9 if (t % 4.3) < 4.17 else 0), bak=.3)})
+        gelin(c, 860, 716, s, -1, t, sal=.03, kb=(66, 122), ka=(44, 146), basa=.05+.32*ey-.16*op, gul=-.25+.5*sr*op, kas=.6, goz=(.9-.85*op) if (t % 3.9) < 3.78 else 0, sac_=dict(L=190, n=10, a0=1.95+.26*sr*(1-.5*sm(t, tp, tp+1)), dal=.12+.25*sr))
     def on():                                                                              # suda kalan son köpük
         pass
     guverte_yan(c, t, on, arka); [kagit(c, skia.Path().addCircle(180+58*i+14*math.sin(i*3+t*.6), 850+34*math.sin(i*2.3)+5*math.sin(t*1.4+i), 9+7*abs(math.sin(i*1.9))), KOPUK, 4) for i in range(9)]
-    if in_ > 0: x = 300+(652-300)*in_+16*op; y = -40+(476+40)*in_-66*op+7*math.sin(t*1.4); hkiz(c, x, y, s*.98, t, 14*(1-in_)+10*op, 1, .70*sm(t, ti, ti+.5), .2, kb=(70+34*op, 60+10*op), ka=(-50, 90), basa=-.04+.26*op, gul=.3+.25*op, goz=1-.9*op, h=8)
+    if in_ > 0: x = -330+(652+330)*in_+16*op; y = 330+(476-330)*in_-150*math.sin(math.pi*in_)*(1-in_)-66*op+7*math.sin(t*1.4); hkiz(c, x, y, s*.98, t, 66*(1-in_)+10*op, 1, .70*sm(t, ti, ti+.5), .2, kb=(70+34*op, 60+10*op), ka=(-50, 90), basa=-.04+.26*op, gul=.3+.25*op, goz=1-.9*op, h=8)
     c.restore()
+def _k5_damla():
+    """K05'in düşen damlası T_k6 anında ekranın neresinde: geçiş oradan devralır."""
+    b = Z['K05'][1]; bs = -.10-.12+.10; X, Y, s = 660, 1330+8*math.sin(T_k6()*1.1), 2.35; dx, dy = X+s*(12+30*math.sin(bs))+s*20, Y-s*425+s*22; yy = dy+20+520*(T_k6()-b-.15)**2; return 960+(dx-800)*1.66, 540+(yy-420)*1.66
 def kare_k6w(c, t):
     """Damlayla aşağı: gök kayar, altından gemi gelir."""
     T6 = T_k6(); u = sm(t, T6, T6+1.35)
     if u >= 1: return kare_k6(c, t)
     c.save(); c.translate(0, -H*u); kare_k5(c, t); c.restore(); c.save(); c.translate(0, H*(1-u)); c.clipRect(skia.Rect.MakeLTRB(-60, 0, W+60, H)); kare_k6(c, t); c.restore()
-    s_ = skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, H*(1-u)-190), (0, H*(1-u)+190)], [renk(rgb('fbe6c0'), 0), renk(rgb('fbe6c0'), 1), renk(rgb('fbe6c0'), 0)])); c.drawRect(skia.Rect.MakeLTRB(-60, H*(1-u)-190, W+60, H*(1-u)+190), s_); x, y = 800, 640+60*math.sin(math.pi*u)-120*u; parla(c, x, y, 130, rgb('ffe9a8'), .8*(1-sm(u, .8, 1))); kagit(c, damla(x, y, 21), rgb('ffe08a'), 8, 1-sm(u, .8, 1))
+    s_ = skia.Paint(Shader=skia.GradientShader.MakeLinear([(0, H*(1-u)-190), (0, H*(1-u)+190)], [renk(rgb('fbe6c0'), 0), renk(rgb('fbe6c0'), min(1, u*7)), renk(rgb('fbe6c0'), 0)])); c.drawRect(skia.Rect.MakeLTRB(-60, H*(1-u)-190, W+60, H*(1-u)+190), s_); xa, ya = _k5_damla(); y_ = sm(u, 0, .7); x, y = xa+(800-xa)*y_, ya+(640-ya)*y_+60*math.sin(math.pi*u)-120*u; parla(c, x, y, 130, rgb('ffe9a8'), .8*(1-sm(u, .8, 1))); kagit(c, damla(x, y, 21.6), rgb('ffe08a'), 8, 1-sm(u, .8, 1))
 def kare_k6b(c, t):
     """Üçüncü kez aynı iki yüz: bu kez kız saydam, prens içinden bakar."""
     a, b = Z['K06']; tp = kel('K06', 'prense')-.2; tg = kel('K06', 'Prens onu')-.15; T7 = T_k7(); zemin(c, rgb('9fd6d4'), (0, 0, 0, 800, rgb('fdf0cf'))); bulut(c, 420+5*(t-T7), 170, 1.1, rgb('fdf3df'), 9, 2); bulut(c, 1330+5*(t-T7), 130, .9, rgb('fdf3df'), 9, 5); dalga_kati(c, 640, 10, 380, t*.9, rgb('6db9b8'), 14, 9); dalga_kati(c, 740, 13, 450, -t*.9, rgb('4aa0a4'), 18, 9)

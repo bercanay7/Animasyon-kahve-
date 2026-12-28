@@ -26,7 +26,7 @@ def halk(c, t, al=0.):
     for i, (x, y, s, yon, k) in enumerate(HALK):
         sr, us = ABLA[k] if k < 5 else ((206, 208, 214), (150, 154, 168)), rgb('6b4a78')
         if k < 5: sr, us = ABLA[k]
-        el = 16*abs(math.sin(t*9+i))*al; denizkizi(c, x, y+8*math.sin(t*1.2+i*1.7)-20, s, yon, t+i, a0=1.56, kiv=(0, .2, .5), vur=.06, hiz=1.6, basa=-.14+.05*math.sin(t*1.3+i), ka=(62+4*al, 40-10*al-el), kb=(74, 40-10*al+el), sac_=dict(L=190, n=9, a0=2.3), sacr=sr, ust=us, gul=.8, bak=-.1, h=5, sus=0)
+        el = 16*abs(math.sin(t*9+i))*al; r_ = ((38, 100, 56, 88), (26, 104, 72, 60), (50, 74, 88, 48))[i % 3]; R = lambda j, q: r_[j]+(q-r_[j])*min(1, al*1.6); denizkizi(c, x, y+8*math.sin(t*1.2+i*1.7)-20, s, yon, t+i, a0=1.56, kiv=(0, .2, .5), vur=.06, hiz=1.6, basa=-.14+.05*math.sin(t*1.3+i), ka=(R(0, 66), R(1, 30-el)), kb=(R(2, 74), R(3, 30+el)), sac_=dict(L=190, n=9, a0=2.3), sacr=sr, ust=us, gul=.8, bak=-.1, h=5, sus=0)
 def sarkici(c, t, x=960, y=470, s=1.18):
     q = t > t_sar() and t < t_alk()-.5; kagit(c, egri([(790, 836, 's'), (820, 772), (960, 748), (1100, 772), (1130, 836, 's')], True), rgb('d9a3a0'), 9); midye(c, 960, 838, 150, -math.pi/2, rgb('e8bfb6'), 8, 1.)
     v = sm(t, t_sar()-.3, t_sar()+.8)*(1-sm(t, t_alk()-.6, t_alk())); kiz_on(c, x, y+8*math.sin(t*1.4), s, t, kolA=(-70-46*v, 96-60*v+8*math.sin(t*1.7)), kolB=(70+46*v, 96-60*v+8*math.cos(t*1.7)), sacL=230, sal=.12*math.sin(t*1.1), basa=.06*math.sin(t*1.5), agiz=(.55+.35*math.sin(t*3.1)+.12*math.sin(t*7.3))*v if q else 0, gul=.75, bak=(.5*math.sin(t*.7)*v, -.5*v), h=6)
@@ -74,8 +74,8 @@ def cadi(c, x, y, s, t, kolA=None, kolB=None, agiz=0., bak=0., kas=0., gul=.3, e
     for z in (-1, 1):                                                                      # gövdedeki kesikler: iki yanda aynı
         for k, (u, v, r) in enumerate(((44, 120, 17), (92, 160, 13), (40, 200, 24), (104, 250, 18), (52, 300, 30), (128, 350, 21), (54, 410, 26), (150, 450, 24), (60, 510, 30))): G.addPath(yaprak(z*u, v-r*1.3, math.pi/2, r*2.6, r*.55)); (G.addPath(yaprak(z*u-r*1.0, v, 0, r*2.0, r*.30)) if k % 2 == 0 and False else None)
     G.setFillType(skia.PathFillType.kEvenOdd); parla(c, 0, 300, 420, rgb('8fbf6a'), .30); c.drawPath(egri([(q[0]*.97, q[1]+3) for q in R]+[(-q[0]*.97, q[1]+3) for q in R[::-1][:-1]], True, .9), boya(rgb('a9c766'))); kagit(c, G, CAD, 7)
-    if kolA: kol(c, -112, 78, *kolA, yon=1, u=150, l=150, w=40, ten=rgb('55447a'), h=10, el=1.6)
-    if kolB: kol(c, 112, 78, *kolB, yon=-1, u=150, l=150, w=40, ten=rgb('55447a'), h=10, el=1.6)
+    if kolA: kol(c, -104, 84, *kolA, yon=1, u=150, l=150, w=40, ten=rgb('55447a'), h=10, el=1.6, om=33); kagit(c, skia.Path().addCircle(-104, 84, 9), rgb('a9c766'), 3)
+    if kolB: kol(c, 104, 84, *kolB, yon=-1, u=150, l=150, w=40, ten=rgb('55447a'), h=10, el=1.6, om=33); kagit(c, skia.Path().addCircle(104, 84, 9), rgb('a9c766'), 3)
     kagit(c, yol([(-26, 44), (-22, -30), (22, -30), (26, 44)], True), CADK, 4)
     c.save(); c.translate(0, -78); c.rotate(D2(eg)); Y_ = [(0, -96), (44, -88), (74, -52), (70, -6), (50, 34), (24, 66), (0, 84)]; f = egri([(q[0], q[1]) for q in Y_]+[(-q[0], q[1]) for q in Y_[::-1][1:-1]], True, .95); D = skia.Path()
     for z in (-1, 1):
@@ -113,16 +113,18 @@ def kare_f3(c, t):
         q = sm(t, a7-.2, a7+.8); s2 = sm(t, a8-.7, a8+.5)*(1-sm(t, tc+.9, tc+1.9)); mz = sm(t, a8-.7, a8+.5)*(1-sm(t, tc+.9, tc+1.9)); wB = (wB[0]*(1-q)+(-147+5*math.sin(t*2))*q, wB[1]*(1-q)+(60-26*sm(t, tc+.2, tc+1.4)+4*math.sin(t*1.4))*q); wA = (eA[0]*(1-s2)-213*s2, eA[1]*(1-s2)-93*s2)
     CYY = 470+30*(1-gel)+5*math.sin(t*1.1)*(1-sm(t, a7-1, a7)); cadi(c, 1400+240*(1-gel), CYY, 1.5, t, None if kay > 0 else wA, wB, agiz=kon, kas=.4*math.sin(t*1.3), gul=.6, bak=-1, eg=.05*math.sin(t*1.4)-.04)
     ist = konus(t, kel('F06', '"İstiyorum'), b6, 8)+konus(t, kel('F07', '"Sesimi'), ts-.2, 9); ge = sm(t, tc, tc+.12)*(1-sm(t, tc+.5, tc+1.5)); aci = sm(t, tc, tc+.1)*(1-sm(t, tc+1.3, tc+1.9)); bos = sm(t, tc+1.7, tc+2.1); GX, GY = 420-26*ge, 430+7*math.sin(t*1.2)*(1-sm(t, a7-1, a7)); se = sm(t, a6-1.4, a6-.2); bogaz = sm(t, tc+.35, tc+1.1)
-    denizkizi(c, GX, GY, 1.42, 1, t, a0=1.60, kiv=(0, -.2, -.5), vur=.07, hiz=2., basa=.02+.14*sm(t, a4, a4+.6)*(1-se)-.05*ist-.24*ge+.12*bos, ka=(50, 78), kb=(56-34*bogaz, 62-46*bogaz), sac_=dict(L=225, n=11, a0=2.35), gul=-.15-.5*sm(t, AD[0], AD[2])+.45*se-.6*sm(t, tc, tc+.4), kas=.7+.3*sm(t, AD[0], AD[2])-.55*se+.7*sm(t, tc, tc+.1), bak=.3, yanak=.55*(1-sm(t, a6-1.6, a6-.2)), agiz=min(1, ist)+.55*bos*(1-sm(t, tc+3., tc+3.4)), h=8, goz=(1. if (t % 3.9) < 3.77 else 0)*(1-aci))
+    BS = .02+.14*sm(t, a4, a4+.6)*(1-se)-.05*ist-.24*ge+.12*bos; ses_ = sm(t, ts-.1, ts+.3)*(1-sm(t, tc+.2, tc+.7))
+    denizkizi(c, GX, GY, 1.42, 1, t, a0=1.60, kiv=(0, -.2, -.5), vur=.07, hiz=2., basa=BS, ka=(50, 78), kb=(56-34*bogaz, 62-46*bogaz), sac_=dict(L=225, n=11, a0=2.35), gul=-.15-.5*sm(t, AD[0], AD[2])+.45*se-.6*sm(t, tc, tc+.4), kas=.7+.3*sm(t, AD[0], AD[2])-.55*se+.7*sm(t, tc, tc+.1), bak=.3, yanak=.55*(1-sm(t, a6-1.6, a6-.2)), agiz=max(min(1, ist)+.55*bos*(1-sm(t, tc+3., tc+3.4)), .62*ses_), h=8, goz=(1. if (t % 3.9) < 3.77 else 0)*(1-aci))
     masa(c, t)
     for i, k in enumerate(AD[:8]):                                                          # her adımın altında bir kesik
         o = sm(t, k+.10, k+.34); xk = X0-150+290*(i+.35)/7.+(10 if i % 2 else -6); (parla(c, xk, 846, 46*o, MERCAN, .5*o) if o > 0 else None); kesik(c, xk, 846+5*(i % 2), 52, -.06+.12*(i % 3), o)
     kg = sm(t, a3-.2, a3+.5)
     if kay > 0: kol(c, 1232, 587, X+34, Y0+190-10*0, yon=1, u=225, l=225, w=60, ten=rgb('55447a'), h=12, el=1.7, ela=math.pi+.05)
     if t > tuf:                                                                             # avuçta ufalanır
-        q = ln(t, tuf, tuf+1.7); al = 176-330*q; rr = np.random.default_rng(31); (kagit_kiz(c, X, Y0, 1., 1., v, 0, alt=al) if q < 1 else None)
+        q = ln(t, tuf, tuf+1.7); al = max(-46, 176-330*q); al_b = 1-sm(q, .60, .84); rr = np.random.default_rng(31)
+        if al_b > .01: c.saveLayerAlpha(None, int(255*al_b)); kagit_kiz(c, X, Y0, 1., 1., v, 0, alt=al); c.restore()
         for i in range(60):
-            f = rr.uniform(0, 1); t1 = tuf+1.7*f; d = t-t1; y1 = Y0+176-330*f; x1 = X+rr.uniform(-26, 30); R = rr.uniform(4, 12); vx = rr.uniform(-46, 46)
+            f = rr.uniform(0, 1); t1 = tuf+1.7*min(f, .62+.16*((i*.618) % 1)); d = t-t1; y1 = Y0+176-330*f; x1 = X+rr.uniform(-26, 30); R = rr.uniform(4, 12); vx = rr.uniform(-46, 46)
             if d > 0: y = min(Y0+178-rr.uniform(0, 26), y1+260*d*d) if i % 3 else y1+40*d+420*d*d; (kopuk(c, x1+vx*min(d, .9), y, R) if y < 1100 else None)
     elif t > tk-.6 or True:
         if kg > 0 and t < kn+1.2:                                                           # kâğıt: kesildikçe çevresi düşer
@@ -132,8 +134,8 @@ def kare_f3(c, t):
             c.restore()
         if t > kn-.02: kagit_kiz(c, X, Y0, 1., ay, v, yur)
     if mk > .02: makas(c, mx, my-120*(1-mk), 2.72+.18*math.sin(t*2), .92, ac)
-    if t > ts:                                                                              # ses: boyundan çıkan şerit
-        u = sm(t, ts, ts+2.9); n = 150; q = np.linspace(0, 1, n); HX, HY = 1400+1.5*wB[0]-22, CYY+1.5*wB[1]-6; BX, BY = 441, 452; g = np.minimum(1, q/.70); X_ = BX+(HX-BX)*g; Y_ = BY+(HY-BY)*g**1.4+(34*np.sin(g*7.4-t*1.5)+14*np.sin(g*15-t*2.2))*np.sin(np.pi*g)**.8+26*np.sin(np.pi*g); sr = np.maximum(0, (q-.70)/.30); R = 30-8*sr; X_ += (R*np.sin(sr*13))*(sr > 0); Y_ += (-34*sr+R*.45*(1-np.cos(sr*13)))*(sr > 0); P = np.stack([X_, Y_], 1)
+    if t > ts:                                                                              # ses: ağzından çıkan şerit
+        u = sm(t, ts, ts+2.9); n = 150; q = np.linspace(0, 1, n); HX, HY = 1400+1.5*wB[0]-22, CYY+1.5*wB[1]-6; BX, BY = GX+1.42*(9+30*math.sin(BS)+41*math.cos(BS)-20*math.sin(BS)), GY+1.42*(-38+10*abs(BS)+20*math.cos(BS)+41*math.sin(BS)); g = np.minimum(1, q/.70); X_ = BX+(HX-BX)*g; Y_ = BY+(HY-BY)*g**1.4+(34*np.sin(g*7.4-t*1.5)+14*np.sin(g*15-t*2.2))*np.sin(np.pi*g)**.8+26*np.sin(np.pi*g); sr = np.maximum(0, (q-.70)/.30); R = 30-8*sr; X_ += (R*np.sin(sr*13))*(sr > 0); Y_ += (-34*sr+R*.45*(1-np.cos(sr*13)))*(sr > 0); P = np.stack([X_, Y_], 1)
         if t < tc: m = int(n*u); kurdele(c, P[:m], 25, -t*1.1, 9*u, 9)
         else:
             k = int(n*.42); d_ = t-tc; w_ = P[k:].copy(); cs = 1-.62*sm(d_, .05, 2.2); r = np.linspace(0, 1, len(w_)); f = r-0; z_ = (1-np.minimum(1, r/.52)); w_[:, 0] = w_[:, 0]*(1-0)+(HX-w_[:, 0])*(1-cs)*z_*1.35; w_[:, 1] += 120*np.sin(math.pi*min(1, d_*1.0))*z_**1.4*(1-sm(d_, .6, 1.6))*.7; ro = sm(d_, .5, 2.2)*z_**.8*9; w_[:, 0] += 34*np.sin(ro)*z_*sm(d_, .4, 1.6); w_[:, 1] += (46*(1-np.cos(ro))*.8+30*z_)*sm(d_, .4, 1.6); kurdele(c, w_[::-1], 25, 1.2-t*.3, 5, 9)

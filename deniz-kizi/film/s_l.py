@@ -65,10 +65,10 @@ def kare_son(c, t):
         o = .74*gel*(1-git)
         if o > .01:
             ag = .5*(.5+.5*math.sin(t*9))*sm(t, ts, ts+.2)*(1-sm(t, ts+1.2, ts+1.5)); c_ = ARKA[0]; c_.save(); c_.saveLayerAlpha(None, int(255*o)); kiz_on(c_, 1070, 418+5*math.sin(t*1.2)-26*git, 1.95, t, sacr=SACS, ust=USTS, kolA=(-74, 118+3*math.sin(t*1.3)), kolB=(74, 118-3*math.sin(t*1.3)), sacL=240, basa=.03*math.sin(t*.9)+.05*sm(t, tb, tb+.5), bak=(-.12, .15), goz=1.06 if (t % 3.6) < 3.47 else 0, gul=.45-.5*sm(t, ts, ts+.5)+.45*sm(t, tb+.3, tb+1.2), kas=.7, agiz=ag, h=8); c_.restore(); c_.restore()
-    c.save(); kam(c, 960+90*(z-1)/.16, 540-40*(z-1)/.16, z); ARKA[0] = c; ac = sm(t, ta, ta+2.6); kal = sm(t, ta-.6, ta+.5)
+    z2 = .13*sm(t, ta+3.0, SON['t']-.6); c.save(); kam(c, 960, 700, 1+z2); kam(c, 960+90*(z-1)/.16, 540-40*(z-1)/.16, z); ARKA[0] = c; ac = sm(t, ta, ta+2.6); kal = sm(t, ta-.6, ta+.5)
     oda_b(c, t, 0, None, 0, es, 0, ac <= 0 and kal < .05, None, True, arka)
     if kal > 0:                                                                            # katlı kâğıt kalkar, açılır
-        x = 330+(960-330)*sm(t, ta-.2, ta+2.3); y = 880+(1010-880)*sm(t, ta-.2, ta+1.6)-60*math.sin(math.pi*kal); n = 9; q = .04+.96*ac; ruz = .30*math.exp(-((t-ta-2.9)/.8)**2)+.10+.04*math.sin(t*.8); kabar = 1.42; bebekler(c, x, y, kabar*(.55+.45*kal), n, q if ac < 1 else 1, t, ruz, 1, 14, orta=yay(ln(t, ta+2.4, ta+3.4))); 
+        x = 330+(960-330)*sm(t, ta-.2, ta+2.3); y = 880+(1010-880)*sm(t, ta-.2, ta+1.6)-60*math.sin(math.pi*kal); n = 9; q = .04+.96*ac; ruz = .30*math.exp(-((t-ta-2.9)/.8)**2)+.10+.04*math.sin(t*.8)+.26*math.exp(-((t-ta-7.2)/1.0)**2); kabar = 1.42; bebekler(c, x, y, kabar*(.55+.45*kal), n, q if ac < 1 else 1, t, ruz, 1, 14, orta=yay(ln(t, ta+2.4, ta+3.4))); 
         for i in range(9): w = (t-ta-1.0-.22*i)/3.4; (parca(c, 330+230*i-420*w, 760-420*w+50*math.sin(w*7+i), 9, w*13+i, .3+.7*abs(math.sin(w*17+i)), 8, AK, min(1, w*6, (1-w)*4)) if 0 < w < 1 else None)
     c.restore(); (c.drawRect(skia.Rect.MakeWH(W, H), duz((0, 0, 0), ko)) if ko > 0 else None)
 ARKA = [None]

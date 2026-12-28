@@ -44,28 +44,32 @@ def ikiye(c, x, y, s, t, us, ac, ay, **k):
         A, B = _yarim(o, z, us, ac, ay); p = yol(list(A)+list(B[::-1]), True)
         fx, fy = (A[-1]+B[-1])/2
         if ay < 1: c.save(); c.translate(fx, fy-6); c.rotate(-z*(32-14*ay)); c.scale((1-ay*.8), 1-ay*.7); kagit(c, egri([(-12, -8, 's'), (12, -8), (30, 40), (34, 90), (12, 128, 's'), (4, 92), (-8, 118, 's'), (-22, 60)], True), AK, 5, 1-ay**4); c.restore()
-        if ay > .3: c.save(); c.translate(fx, fy); c.scale(z, 1); kagit(c, egri([(-10, -16, 's'), (9, -16), (17, 10), (24, 34*ay), (8, 42*ay, 's'), (-11, 34*ay), (-13, 8)], True), AK, 4, sm(ay, .3, .6)); c.restore()
+        if ay > .3: c.save(); c.translate(fx, fy); c.scale(z, 1); kagit(c, egri([(-10, -16, 's'), (9, -16), (14, 6), (19, 20*ay), (8, 26*ay, 's'), (-9, 21*ay), (-12, 6)], True), AK, 4, sm(ay, .3, .6)); [c.drawPath(yol([(q_, 17*ay), (q_+.6, 23*ay)]), kalem(rgb('9d8f86'), 1.2, .8*sm(ay, .6, 1))) for q_ in (-3, 3, 9)]; c.restore()
         kagit(c, p, AK, 5)
         if ay < 1:                                                                         # pullar bacakla birlikte silinir
             for i in range(9): j = 6+4*i; X0, Y0 = A[j]; X1, Y1 = B[j]; [c.drawPath(yaprak(X0+(X1-X0)*q_-5, Y0, math.pi/2-.5, 11, 3), duz(rgb('9fb0b4'), .7*(1-ay))) for q_ in (.25, .72)]
     c.restore()
 def kare_g2(c, t):
     T2 = T_g2(); a, b = Z['G02']; ti = kel('G02', 'iksiri')-.5; tk = kel('G02', 'İçinden')-.1; ty = tk+1.55; tb = b+.35; v = sm(t, T2, T2+1.15); g = .10*sm(t, a, b+2)
-    zz = 1+.50*sm(t, a+.4, ti+.8)-.12*sm(t, tb, tb+1.2); yy = 540-10*sm(t, a+.4, ti+.8)+140*sm(t, tk-.7, tk+.3)-120*sm(t, tb-.3, tb+.9); c.save(); c.translate(0, 560*(1-v)); kam(c, 960, yy, zz); gok_erken(c, t, g); bulut(c, 300+5*t % 400, 170, .9, rgb('8d6f8f'), 8, 4); bulut(c, 1560, 120, .7, rgb('8d6f8f'), 8, 7); konak(c, 372, .30+.3*g, s=.92); merdiven(c, isik=.42+.3*g)
-    ot = sm(t, T2+.95, a+1.1); X = 960-300*(1-ot); Y = 416+700*(1-ot)+3*math.sin(t*1.4)*(1-ot); us = 1-.72*ln(t, tk, tk+1.35) if t > tk else 1.; ac = sm(t, tk+.2, ty+.4); ay = sm(t, ty, ty+.9); s = 1.32
+    zz = 1+.50*sm(t, a+.4, ti+.8)-.12*sm(t, tb, tb+1.2); yy = 540-10*sm(t, a+.4, ti+.8)+78*sm(t, tk-.7, tk+.3)-24*sm(t, tb-.3, tb+.9); c.save(); c.translate(0, 560*(1-v)); kam(c, 960, yy, zz); gok_erken(c, t, g); bulut(c, 300+5*t % 400, 170, .9, rgb('8d6f8f'), 8, 4); bulut(c, 1560, 120, .7, rgb('8d6f8f'), 8, 7); konak(c, 372, .30+.3*g, s=.92); merdiven(c, isik=.42+.3*g)
+    ot = sm(t, T2+.95, a+1.1); X = 960-300*(1-ot); Y = 416+700*(1-ot)+3*math.sin(t*1.4)*(1-ot); us = 1-.72*ln(t, tk+.40, tk+1.45) if t > tk else 1.; ac = sm(t, tk+.2, ty+.4); ay = sm(t, ty, ty+.9); s = 1.32
     acI = sm(t, tk, tk+.2)*(1-sm(t, tb, tb+.6)); by = sm(t, tb, tb+.9); ic = sm(t, ti, ti+.6)*(1-sm(t, tk-.35, tk)); ti2 = sm(t, a+.9, a+1.3)
-    TO = a+1.1; kd = max(.05, math.sin(math.pi/2*min(1., abs(t-TO)/.14))); c.save(); c.translate(X, 0); c.scale(kd, 1); c.translate(-X, 0)
+    TO = a+1.1; kd = max(.05, math.sin(math.pi/2*min(1., abs(t-TO)/.14))); ot_ = sm(t, TO+.05, TO+.85)*(1-sm(t, tk-.30, tk+.08)); Y += 96*ot_; c.save(); c.translate(X, 0); c.scale(kd, 1); c.translate(-X, 0)
     if ot < 1: denizkizi(c, X, Y, 1.32, 1, t, a0=1.9-.25*ot, vur=.2, hiz=5, basa=-.2, ka=(60, 40), kb=(74, 20), sac_=dict(L=240, n=11, a0=2.3), gul=-.1, kas=.4, h=8)
     else:
-        if t < tk: kiz_on(c, X, Y, s, t, kolA=(-46, 104), kolB=(52-34*ic, 78-86*ic), sacL=250, basa=-.04, goz=1 if ic < .4 else 0, bak=(0, .5*(1-ic)-.3), gul=-.2, kas=.5, h=7)
+        if t < tk+.08: kiz_on(c, X, Y, s, t, sal=1.12*ot_, kolA=(-46-14*ot_, 104-10*ot_), kolB=(52-4*ic, 78-94*ic), sacL=250, basa=-.04, goz=1 if ic < .4 else 0, bak=(0, .5*(1-ic)-.3), gul=-.2, kas=.5, h=7)
         else:
             tit = 3*math.sin(t*52)*acI*(1-sm(t, tk+.5, tk+1.6)); ikiye(c, X+tit, Y+6*by, s, t, us, ac, ay); c.save(); c.translate(X+tit, Y+6*by); c.scale(s, s); o = Omurga(0, 0, 1., math.pi/2, (0, 0, 0), .05, t, 2.2, 400); sac_on(c, 0, -38, 1., 250+40*by, t*(1-.8*by), (ALTIN, BAL), 1., 3)
             for q_, z in (((-46-10*acI, 104-20*acI+30*by), -1), ((52+8*acI, 86-10*acI+46*by), 1)): kol(c, z*24, 34, *q_, yon=z, h=5)
-            boyun(c, 0, -10, 0, 16, 7); ustluk(c, o, MERCAN, h=5); ek = 1+1.75*sm(t, tk+.1, ty+.2); [[kagit(c, yaprak((i-3)*15+7*(j % 2), 88+30*j*(ek-1), math.pi/2+(3-i)*.075, 66*(1+.45*(ek-1))-5*abs(i-3), 14+3*(ek-1)), kar(MERCAN, MERK, .25*((i+j) % 2)), 4) for i in range(7)] for j in range(2 if ek > 1.1 else 0, -1, -1)]; bas_on(c, 0, -38+7*by, .42*by, h=7, t=t, goz=1.35*acI+(1-acI)*(1-by), agiz=.75*acI*(1-by), gul=-.4, kas=1.2*acI, bak=(0, -.2)); c.restore()
+            boyun(c, 0, -10, 0, 16, 7); ustluk(c, o, MERCAN, h=5); ek = 1+1.75*sm(t, tk+.02, tk+.62); [[kagit(c, yaprak((i-3)*15+7*(j % 2), 88+30*j*(ek-1), math.pi/2+(3-i)*.075, 66*(1+.45*(ek-1))-5*abs(i-3), 14+3*(ek-1)), kar(MERCAN, MERK, .25*((i+j) % 2)), 4) for i in range(7)] for j in range(2 if ek > 1.1 else 0, -1, -1)]; bas_on(c, 0, -38+7*by, .42*by, h=7, t=t, goz=1.35*acI+(1-acI)*(1-by), agiz=.75*acI*(1-by), gul=-.4, kas=1.2*acI, bak=(0, -.2)); c.restore()
     c.restore()
-    if t > ti-.9 and ot >= 1 and t < tk+1.2: q = max(0., t-tk+.05); sise(c, X+s*(56-34*ic)+60*q, Y+s*(70-92*ic)+900*q*q, -1.7*ic+4*q, 1.05, dolu=1-sm(t, ti+.6, tk-.3))
-    if t > tk:                                                                              # yarık boyunca ışık
-        q = ln(t, tk, tk+1.35); yk = max(Y+s*(400*us), Y+s*(155+120*sm(t, tk+.1, ty+.2))); w = 1-sm(t, ty-.5, ty+.3); parla(c, X, yk, 105, rgb('fff0c4'), .8*w); k = skia.Path(); k.moveTo(X, Y+s*394); k.lineTo(X, yk); c.drawPath(k, kalem(rgb('ffd98a'), 7*w+.01, .95*w)); c.drawPath(k, kalem((255, 246, 224), 2.6*w+.01, w))
+    if t > ti-.9 and ot >= 1 and t < tk+1.2: q = max(0., t-tk+.05); sise(c, X+s*(56-34*ic)+36*ic+60*q, Y+s*(70-92*ic)+900*q*q, -1.7*ic+4*q, 1.05, dolu=1-sm(t, ti+.6, tk-.3))
+    if t > tk:                                                                              # kılıç: sahneyi köşeden köşeye geçen tek ışık
+        q = sm(t, tk, tk+.24); q0 = sm(t, tk+.16, tk+.52); w = 1-sm(t, tk+.42, tk+.9); A, B = (X-900, Y-430), (X+900, Y+640); P_ = lambda r: (A[0]+(B[0]-A[0])*r, A[1]+(B[1]-A[1])*r); nx_, ny_ = -.511, .860
+        if q > q0: (x0_, y0_), (x1_, y1_) = P_(q0), P_(q); mx_, my_ = (x0_+x1_)/2, (y0_+y1_)/2; [c.drawPath(egri([(x0_, y0_, 's'), (mx_+nx_*g_, my_+ny_*g_), (x1_, y1_, 's'), (mx_-nx_*g_, my_-ny_*g_)], True), duz(k_, a_g*w)) for g_, k_, a_g in ((13, rgb('ffd98a'), .75), (5, (255, 250, 236), 1.))]; parla(c, x1_, y1_, 150, rgb('fff0c4'), .8*w)
+        parla(c, X, Y+s*150, 330, rgb('fff0c4'), .55*sm(t, tk+.05, tk+.2)*(1-sm(t, tk+.3, tk+1.3)))
+        for i_ in range(8):                                                                  # istiridyeler dökülür
+            d_ = t-tk-.08-.035*i_; x_, y_, a_i = isyeri(Omurga(0, 0, 1., math.pi/2, (0, 0, 0), .05, t, 2.2, 400), i_); e_ = max(0, d_); yn_ = 1 if x_ > 0 else -1; (istiridye(c, X+s*x_+yn_*150*e_, Y+s*y_-160*e_+1250*e_*e_, a_i+yn_*4*e_, 31*s, .15, 7) if e_ < 1.1 else None)
     dalga_kati(c, 985, 9, 420, t*.9, rgb('2c4a78'), 18, 9); dalga_kati(c, 1040, 10, 470, -t*.8+1, rgb('233d68'), 22, 9); c.restore()
 def kare_g2w(c, t):
     """Su yüzeyinin geçişi: alttan yukarı değil, üstten aşağı iner."""

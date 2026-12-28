@@ -36,17 +36,19 @@ def bas_yan(c, x, y, a=0., s=1., yon=1, ten=AK, sacr=(ALTIN, BAL), goz=1., bak=0
     if agiz > .08:
         q = skia.Path(); m = 7.5*agiz; q.moveTo(45.5, 16.5); q.cubicTo(38, 15, 33, 18, 32, 20.5+m*.45); q.cubicTo(34, 21+m*1.15, 41, 21+m*1.2, 45, 20.5+m*.8); q.close(); c.drawPath(q, duz((120, 34, 38)))
     else: q = skia.Path(); q.moveTo(46, 20); q.cubicTo(41, 21-1.0*gul, 37, 20.5-2.0*gul, 32.5, 20.5-5.2*gul); c.drawPath(q, kalem((168, 58, 52), 2.6))
-    if damla_ > 0: d = damla(27, 14, 5.2*damla_); c.drawPath(d, duz((24, 60, 78) if dolgu is None else dolgu)); c.drawPath(d, kalem((214, 204, 184), 1.1))
+    if damla_ > 0 and dolgu is not None: d = damla(27, 14, 5.2*damla_); c.drawPath(d, duz(dolgu)); c.drawPath(d, kalem((214, 204, 184), 1.1))
+    elif damla_ > 0:                                                                       # olmayan gözyaşı: yalnız kesik kesik çizgi
+        d = damla(26, 13, 7.2*damla_); c.drawPath(d, duz((255, 255, 252), .55)); k = kalem(rgb('35506e'), 1.7, .95); k.setPathEffect(skia.DashPathEffect.Make([3.6, 2.5], 0)); c.drawPath(d, k)
     if onsac:                                                                            # tepeden geriye akan tutamlar
         for i, T in enumerate(TUTAM):
             q = egri([list(z) for z in T], True, 1.); kagit(c, q, kar(sacr[0], sacr[1], (.55, .10, .45, 0)[i]), 3.6)
             m = CIZG[i]; k = skia.Path(); k.moveTo(*m[0]); k.cubicTo(*m[1], *m[2], *m[3]); c.drawPath(k, kalem(kar(sacr[1], (90, 50, 20), .25), 1.7, .75))
     c.restore()
 # ---- kol
-def kol(c, x, y, hx, hy, yon=1, u=72., l=66., w=17., ten=AK, h=4., el=1., ela=None, kolluk=None):
+def kol(c, x, y, hx, hy, yon=1, u=72., l=66., w=17., ten=AK, h=4., el=1., ela=None, kolluk=None, om=0.):
     """Omuz (x,y), el (hx,hy); yon dirseğin tarafı. el: parmak açıklığı."""
     dx, dy = hx-x, hy-y; d = max(1e-3, min(u+l-.5, math.hypot(dx, dy))); a = math.atan2(dy, dx); q = math.acos(max(-1, min(1, (u*u+d*d-l*l)/(2*u*d)))); ex, ey = x+u*math.cos(a+yon*q), y+u*math.sin(a+yon*q); hx, hy = x+d*math.cos(a), y+d*math.sin(a); b = math.atan2(hy-ey, hx-ex)
-    s = np.linspace(0, 1, 18)[:, None]; P = (1-s)**2*np.array([[x, y]])+2*s*(1-s)*np.array([[ex*1.45-.225*(x+hx), ey*1.45-.225*(y+hy)]])+s**2*np.array([[hx, hy]]); kagit(c, serit(P, w*(1-.42*s[:, 0])), ten, h)
+    s = np.linspace(0, 1, 18)[:, None]; P = (1-s)**2*np.array([[x, y]])+2*s*(1-s)*np.array([[ex*1.45-.225*(x+hx), ey*1.45-.225*(y+hy)]])+s**2*np.array([[hx, hy]]); Sk = serit(P, w*(1-.42*s[:, 0])); Sk = (skia.Op(Sk, skia.Path().addCircle(x, y, om), skia.PathOp.kUnion_PathOp) or Sk) if om else Sk; kagit(c, Sk, ten, h)      # om: omuzdaki yuvarlak ek yeri
     if kolluk: m = int(18*kolluk[1]); kagit(c, serit(P[:m], w*(1.25+.5*np.linspace(0, 1, m)*kolluk[2])), kolluk[0], h)
     b = b if ela is None else ela; c.save(); c.translate(hx, hy); c.rotate(D2(b)); r = w*.42
     q = egri([(-4, -r), (6, -r*1.25), (13, -r*1.0), (24, -r*.75-3*el), (25, -r*.35-2.4*el), (16, -r*.1), (27, r*.05), (27, r*.5), (16, r*.45), (23, r*.95+1.6*el), (21, r*1.35+1.6*el), (11, r*1.15), (6, r*1.5+5*el), (2, r*1.4+4.5*el), (1, r*1.0), (-4, r)], True, .9); kagit(c, q, ten, h*.8); c.restore(); return (ex, ey), (hx, hy)
@@ -138,7 +140,7 @@ def kiz_on(c, x, y, s=1., t=0., sacr=(ALTIN, BAL), ust=MERCAN, renkli=1., kolA=N
     c.save(); c.translate(x, y); c.scale(s, s); o = Omurga(0, 0, 1., math.pi/2, (0, sal*.4, sal), .05+.05*abs(sal), t, 2.2, L); sac_on(c, 0, -38, 1., sacL, t, sacr, renkli, kes=kes)
     for q, z in ((kolA, -1), (kolB, 1)):
         if q is not None: kol(c, z*24, 34, *q, yon=z, h=h*.7)
-    boyun(c, 0, -10, 0, 16, h); yuzgec(c, o, t, h=h); kagit(c, ekle(o.dis(.05, 1.), dantel(o, .36, .95, 11)), AK, h); ustluk(c, o, kar(AK, ust, renkli), h=h*.8); bas_on(c, 0, -38, basa, sacr=sacr, h=h, renkli=renkli, t=t, **yz); c.restore()
+    boyun(c, 0, -10, 0, 16, h); yuzgec(c, o, t, h=h); kagit(c, ekle(o.dis(.05, 1.), dantel(o, .36, .95, 11)), AK, h); istiridyeler(c, o, SUS[0] if ust == MERCAN else 0, h); ustluk(c, o, kar(AK, ust, renkli), h=h*.8); bas_on(c, 0, -38, basa, sacr=sacr, h=h, renkli=renkli, t=t, **yz); c.restore()
 # ---- insan (yandan)
 def insan(c, x, y, s=1., yon=1, t=0., ust=PETROL, alt=KREM, ten=AK, basa=0., gov=0., ka=(30, 175), kb=(45, 170), ay=((-14, 0), (16, 0)), etek=None, cizme=MUR, sac_=None, sactur='kisa', sacr=((38, 34, 44), (22, 20, 28)), h=5., kusak=None, yaka=None, ton=None, dirsek=(1, 1), kolr=None, tac=False, **yz):
     """(x,y) ayakların ortası. Boyun -395, kalça -205. etek: (renk, en, boy, sallanma) olursa elbise. ton: tek renk (heykel)."""
@@ -173,5 +175,5 @@ def erkek_sac(c, sacr, tur='kisa'):
     for w_ in (((34, -40), (6, -52), (-30, -40), (-42, 0)), ((26, -34), (4, -38), (-20, -22), (-30, 4))): k = skia.Path(); k.moveTo(*w_[0]); k.cubicTo(*w_[1], *w_[2], *w_[3]); c.drawPath(k, kalem(kar(sacr[0], (150, 140, 160), .28), 1.8, .8))
 def _bas_heykel(c, x, y, a, ton, h, tur='kisa'):
     c.save(); c.translate(x, y); c.rotate(D2(a)); kagit(c, egri([list(q) for q in YUZ], True, 1.), ton, h); g = kar(ton, (70, 90, 110), .5); k = skia.Path(); k.moveTo(13, -8); k.cubicTo(19, -14, 29, -14, 34, -9); k.moveTo(14, -7); k.cubicTo(20, -3, 28, -3, 33, -8); c.drawPath(k, kalem(g, 2.)); c.drawPath(yol([(33, 20), (45, 20)]), kalem(g, 2.)); kagit(c, egri(ESAC['kisa'], True, 1.), kar(ton, (120, 140, 160), .16), 4); [(k := skia.Path(), k.moveTo(*w_[0]), k.cubicTo(*w_[1], *w_[2], *w_[3]), c.drawPath(k, kalem(kar(ton, (90, 110, 130), .42), 2.2))) for w_ in (((36, -40), (6, -54), (-32, -44), (-46, 6)), ((30, -34), (6, -40), (-22, -28), (-38, 14)), ((14, -32), (-2, -26), (-16, -14), (-22, 2)), ((20, -58), (-10, -66), (-42, -50), (-52, -14)))]; c.restore()
-PRENS = dict(ust=rgb('31537a'), alt=KREM, yaka=AK, kusak=ALTIN, cizme=MUR, kirpik=0, yanak=.3)
+PRENS = dict(ust=rgb('31537a'), alt=rgb('9d9593'), yaka=AK, kusak=ALTIN, cizme=MUR, kirpik=0, yanak=.3)
 def sapka(c, bx, by, a, col, h=4): c.save(); c.translate(bx, by); c.rotate(D2(a)); kagit(c, egri([(-54, -44, 's'), (-40, -78), (-4, -90), (34, -80), (46, -46, 's')], True), col, h); kagit(c, egri([(-68, -36, 's'), (-20, -48), (24, -46), (70, -30, 's'), (20, -38), (-20, -38)], True), kar(col, (0, 0, 0), .25), h); c.restore()

@@ -42,7 +42,7 @@ def t_birak(): return T_kiyi()+1.5
 def t_mer(): return kel('D07', 'mermer')-.35
 def t_sak(): return kel('D07', 'Kız kayaların')-.3
 def t_bir(): return kel('D08', 'çevresindeki')-.1                                          # gülüşün başladığı an
-KUM = rgb('f0d9a8'); KIZ2 = dict(sacr=((92, 56, 40), (66, 38, 30)))
+KUM = rgb('f0d9a8'); GELR = rgb('c9dfe8'); KIZ2 = dict(sacr=((92, 56, 40), (66, 38, 30)))
 def limon(c, x, y, s, t, i=0):
     kagit(c, serit(np.array([(x, y), (x+6*s, y-70*s), (x-4*s, y-150*s)]), np.array([26*s, 19*s, 13*s])), rgb('8a5a3c'), 6); r = np.random.default_rng(i+3); P = [(x+math.cos(b)*92*s*(1+.12*(j % 2)), y-215*s+math.sin(b)*82*s*(1+.12*(j % 2))) for j, b in enumerate(np.linspace(0, 2*np.pi, 16, endpoint=False))]; kagit(c, egri(P), rgb('5f9a6d'), 9)
     for j in range(16): b, q = r.uniform(0, 6.28), r.uniform(10, 74); kagit(c, yaprak(x+math.cos(b)*q*s, y-215*s+math.sin(b)*q*s, b+.1*math.sin(t+j), 38*s, 12*s), kar(rgb('5f9a6d'), rgb('8dbf86') if j % 2 else rgb('3f7a58'), .6), 3)
@@ -71,7 +71,7 @@ def kare_d78(c, t):
     otur = sm(t, kel('D08', 'Prens')-.2, kel('D08', 'Prens')+.9); uy = sm(t, kel('D08', 'Prens')-.4, kel('D08', 'Prens')); X, Y = 1190, 858; gel = sm(t, a8-.5, a8+1.7); kal = sm(t, b8+.2, b8+1.0); ay_ = kal
     isk = lambda i: math.exp(-((t-tg-(.35, .65, .95, 0.12)[i])/.30)**2)                    # ışığın üstünden geçtiği an
     if bir:
-        for i, (hx, col, sc, sr, et) in enumerate(((1520, rgb('b98a5a'), 1.0, (120, 116, 118), 0), (1660, rgb('8a86b8'), .98, (70, 46, 36), 1), (1800, rgb('6f9a8c'), 1.02, (40, 34, 38), 0))):
+        for i, (hx, col, sc, sr, et) in enumerate(((1668, rgb('b98a5a'), 1.0, (120, 116, 118), 0), (1782, rgb('8a86b8'), .98, (70, 46, 36), 1), (1896, rgb('6f9a8c'), 1.02, (40, 34, 38), 0))):
             v = ln(t, a8+1.3+.25*i, a8+3.1+.25*i); hiz = 1 if 0 < v < 1 else 0; xx = 2150+100*i-(2150+100*i-hx)*(v*v*(3-2*v)); gl = sm(t, tg+.2+.22*i, tg+.5+.22*i); v > 0 and kisi_yuru(c, xx, 838+6*i, sc*1.06, -1, t+i, hiz, ust=col, alt=rgb('8a6a50'), sacr=(sr, tuple(int(q*.7) for q in sr)), kirpik=et, gul=-.2+1.2*gl, kas=.5, basa=.06-.10*gl, kb=(60-20*gl, 90-40*gl), ka=(40, 120), **(dict(etek=(kar(col, KREM, .3), 170, 200, .04*math.sin(t*3)), sactur='uzun', sac_=dict(L=150, n=8)) if et else {}))
         c.save(); c.clipRect(skia.Rect.MakeLTRB(-60, -60, W+60, 905))
         nef = 1+.012*math.sin(t*2.2)
@@ -79,10 +79,10 @@ def kare_d78(c, t):
         if mr > 0: c.save(); q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(X-700, 300, X+400-(1160)*(1-1), 1000)); e = X+330-1000*mr; q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(e, 200, X+500, 1000)); c.clipPath(q, True); yatan(c, X, Y, 1.30*nef, a_g, t, ton=MERMER, basa=-.10, kb=(24, 150), ka=(-20, 150)); c.restore()
         c.restore()
         if gel > 0:                                                                       # onu bulan kız
-            v = ln(t, a8-.5, a8+1.9); hz = 1 if v < 1 else 0; xk = 2060-(2060-1385)*(v*v*(3-2*v)); eg = sm(t, a8+1.7, a8+2.4); gl = sm(t, tg-.05, tg+.35); kisi_yuru(c, xk, 852, 1.10, -1, t, hz, ust=rgb('fbf6ea'), etek=(rgb('fbf6ea'), 190, 205, .05*math.sin(t*3)+.10*hz), kusak=rgb('5f86b5'), sactur='uzun', sac_=dict(L=190, n=10), **KIZ2, gov=.20*eg, basa=.16*eg, kb=(74+20*eg, 70+20*eg), ka=(50, 120), gul=.2+.8*gl, kas=.7*eg*(1-gl), agiz=.4*eg*(1-gl)*(1 if t < a8+3 else 0), kolr=rgb('fbf6ea'))
+            v = ln(t, a8-.5, a8+1.9); hz = 1 if v < 1 else 0; xk = 2060-(2060-1532)*(v*v*(3-2*v)); eg = sm(t, a8+1.7, a8+2.4); gl = sm(t, tg-.05, tg+.35); kisi_yuru(c, xk, 852, 1.10, -1, t, hz, ust=GELR, etek=(GELR, 190, 205, .05*math.sin(t*3)+.10*hz), kusak=rgb('5f86b5'), yaka=AK, sactur='uzun', sac_=dict(L=190, n=10), **KIZ2, gov=.20*eg, basa=.16*eg, kb=(74+20*eg, 70+20*eg), ka=(50, 120), gul=.2+.8*gl, kas=.7*eg*(1-gl), agiz=.4*eg*(1-gl)*(1 if t < a8+3 else 0), kolr=GELR)
     # ---- kaya ve kız
     sk = sm(t, ts, ts+1.7); L_ = math.exp(-((t-tg-1.62)/.34)**2); sonr = sm(t, tg+1.9, tg+2.6)
-    if bir and sk < 1: q = sk; xk = 850+(250-850)*q; yk = 742+26*math.sin(t*1.5)*(1-q)+40*math.sin(math.pi*q)-20*q; denizkizi(c, xk, yk+30*0, 1.42, 1 if q < .06 or q > .94 else -1, t, a0=1.4 if q < .06 else 1.05, kiv=(0, .2, .3), vur=.2, basa=.10*(1-q), ka=(120, 30) if q < .06 else (70, 60), kb=(136, 62) if q < .06 else (60, 90), sac_=dict(L=230, n=11), gul=.4, kas=.3, bak=.2)
+    if bir and sk < 1: q = sk; TD_ = ts+.36; dn_ = max(.05, math.sin(math.pi/2*min(1., abs(t-TD_)/.13))); xk = 850+(250-850)*q; yk = 742+26*math.sin(t*1.5)*(1-q)+40*math.sin(math.pi*q)-20*q; c.save(); c.translate(xk, 0); c.scale(dn_, 1); c.translate(-xk, 0); denizkizi(c, xk, yk+30*0, 1.42, 1 if t < TD_ else -1, t, a0=1.4 if t < TD_ else 1.05, kiv=(0, .2, .3), vur=.2, basa=.10*(1-q), ka=(120, 30) if t < TD_ else (70, 60), kb=(136, 62) if t < TD_ else (60, 90), sac_=dict(L=230, n=11), gul=.4, kas=.3, bak=.2); c.restore()
     for i, (P, k_, h_) in enumerate(kaya(c, t)):
         c.save(); c.translate(-520*(1-pan), 0); kagit(c, egri(P), kar(k_, rgb('2a3350'), .6*(1-g)), h_); c.restore()
         if i == 0 and sk >= 1: ya = 726-10*sm(t, a8, a8+1)+3*math.sin(t*1.3)+26*sonr; denizkizi(c, 250, ya, 1.42, 1, t, a0=1.5, basa=-.04+.06*sonr, sac_=dict(L=200, n=10, a0=2.7), gul=.1+.7*L_-.7*sonr, kas=.5+.4*L_, bak=.4, goz=1.08 if (t % 3.9) < 3.78 else 0); [kagit(c, skia.Path().addCircle(212+q_*22, ya-150+abs(q_-1.6)*10+3*math.sin(t*2+q_), 13+3*math.sin(q_*2)), KOPUK, 4) for q_ in range(-1, 5)]

@@ -1,13 +1,13 @@
 """Kara: elbiseli kız, merdiven, sarnıç; adımın altında açılan kesikler."""
 from dunya import *; from dunya import _d, _pen
 from kisi import kol, bas_yan, sac, insan, PRENS, boyun, kiz_on, don
-MAVI = PRENS['ust']; MER = rgb('f2ead9'); MER2 = rgb('d9cdb8'); KIZ2 = dict(sacr=((92, 56, 40), (66, 38, 30)))
+MAVI = PRENS['ust']; MER = rgb('f2ead9'); MER2 = rgb('d9cdb8'); GELR = rgb('c9dfe8'); KIZ2 = dict(sacr=((92, 56, 40), (66, 38, 30)))
 def ayak(c, x, y, s, yon=1, h=4., a=0.): c.save(); c.translate(x, y); c.rotate(D2(a)); c.scale(yon*s, s); kagit(c, egri([(-10, -34, 's'), (8, -34, 's'), (11, -13), (30, -6), (36, 0, 's'), (-10, 0, 's'), (-13, -12)], True, 1.), AK, h); c.restore()
 def kiz(c, x, y, s=1., yon=1, t=0., ay=((-13, 0), (13, 0)), sal=0., etr=AK, ust=MERCAN, L=235, sac_=None, en=196, boy=200, h=5., aya=(0, 0), **k):
     """Elbiseli kız, yandan; ay: ayak yerleri (x,y), yalın ayak."""
     for i, (ax, ay_) in enumerate(ay): ayak(c, x+yon*ax*s, y+ay_*s, s*.92, yon, h*.6, aya[i])
     return insan(c, x, y, s, yon, t, **{**dict(ust=ust, etek=(etr, en, boy, sal), sactur='uzun', sac_={**dict(L=L, n=12, a0=1.95+.5*abs(sal)), **(sac_ or {})}, sacr=(ALTIN, BAL), kolr=ust, h=h, gul=.3, yanak=.55), **k})
-def gelin(c, x, y, s=1., yon=-1, t=0., sal=0., tac=True, h=5., **k): return insan(c, x, y, s, yon, t, **{**dict(ust=rgb('fbf6ea'), etek=(rgb('fbf6ea'), 205, 205, sal), kusak=rgb('5f86b5'), sactur='uzun', sac_=dict(L=190, n=10), kolr=rgb('fbf6ea'), tac=tac, h=h, gul=.5, **KIZ2), **k})
+def gelin(c, x, y, s=1., yon=-1, t=0., sal=0., tac=True, h=5., **k): return insan(c, x, y, s, yon, t, **{**dict(ust=GELR, etek=(GELR, 205, 205, sal), kusak=rgb('5f86b5'), yaka=AK, sactur='uzun', sac_=dict(L=190, n=10), kolr=GELR, tac=tac, h=h, gul=.5, **KIZ2), **k})
 def merdiven(c, y0=905, n=9, ad=60, w0=820, dw=40, isik=1., golg=(30, 34, 70)):
     """Önden merdiven: aşağıdaki basamak en geniş."""
     for k in range(n-1, -1, -1):

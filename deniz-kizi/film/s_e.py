@@ -13,6 +13,10 @@ def omur(t, u, x0=1322, x1=-60, y=548):
     s = np.linspace(0, u, 90); return np.stack([x0+(x1-x0)*s, y+46*np.sin(s*7.5-t*1.1)*np.minimum(1, s*5)-60*np.sin(np.pi*s)], 1)
 def kopuk(c, x, y, r, a=1.): kagit(c, skia.Path().addCircle(x, y, r), KOPUK, 5, a); c.drawCircle(x-r*.3, y-r*.3, r*.28, duz((255, 255, 255), .7*a))
 def kare_e(c, t):
+    """Oda tek plan kalmaz: göz sözün gittiği yere süzülür, yakın plandan önce bütüne döner."""
+    A = lambda s: kel('E01', s); B = lambda s: kel('E02', s); a1, b1 = Z['E01']; a2, b2 = Z['E02']; ts, tk, ti, so, ol, ku, ip = A('"Biz'), A('Sonra'), A('İnsanın'), B('"Bir insan'), B('Ama olmaz'), B('O güzel'), B('İlle')
+    c.save(); kam(c, *ara(t, [(ts-.2, (960, 540, 1.)), (tk-.3, (975, 500, 1.13)), (tk+2.3, (960, 520, 1.02)), (ti+.7, (1215, 520, 1.36)), (a2-1.1, (1200, 500, 1.36)), (a2+.1, (600, 480, 1.48)), (so-.1, (600, 480, 1.52)), (so+1., (1130, 575, 1.27)), (ol+.2, (1140, 570, 1.29)), (ku+.6, (660, 655, 1.33)), (ip-.1, (660, 655, 1.35)), (ip+.8, (1080, 610, 1.18)), (b2, (960, 540, 1.))])); _kare_e(c, t); c.restore()
+def _kare_e(c, t):
     s_d1.oda(c, t); A = lambda s: kel('E01', s); B = lambda s: kel('E02', s); a1, b1 = Z['E01']; a2, b2 = Z['E02']; ts = A('"Biz')-.1; tk = A('Sonra')-.1; tb = A('bizden'); ti = A('İnsanın')-.2; tr = A('Ama bir')-.1; dn = sm(t, A('Büyükannesine')-.3, A('Büyükannesine')+.3)
     so = kel('E02', '"Bir insan'); el2 = B('"Bir insan')-.1; ol = B('Ama olmaz')-.1; ku = B('O güzel')-.1; ip = B('İlle')-.2
     # büyükanne
