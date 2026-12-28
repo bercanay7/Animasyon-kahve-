@@ -248,7 +248,7 @@ def isla(b, key=(-.55, -.70, .62), kr=(1.25, 1.12, .92), ort=(.34, .38, .48), ye
     return _bitir(o, pr, poz, kos, S)
 def arka_ciz(f, S=.25, bul_=0.):
     """Bezin arkasındaki ışığı çizer: f(c) 1920x1080 ölçüsünde; karanlıkta gölge, aydınlıkta ışık. Dönüş doğrusal float."""
-    y = skia.Surface.MakeRaster(skia.ImageInfo.Make(int(W*S), int(H*S), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)); c = y.getCanvas(); c.clear(skia.ColorBLACK); c.scale(S, S); f(c); a = y.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3].astype(np.float32)/255.; a = a*a
+    y = skia.Surface.MakeRaster(skia.ImageInfo.Make(int(round(W*S)), int(round(H*S)), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)); c = y.getCanvas(); c.clear(skia.ColorBLACK); c.scale(S, S); f(c); a = y.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3].astype(np.float32)/255.; a = a*a
     return cv2.GaussianBlur(a, (0, 0), bul_*S) if bul_ else a
 def ruzgar(t, S=1., A=1., L=620., hiz=300., aci=.35, tohum=0., kay=2.2):
     """Bütün bezi dolaşan esinti: (mx,my,yükseklik)."""

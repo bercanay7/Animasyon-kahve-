@@ -1,0 +1,22 @@
+{
+  "srt": "ankara.tr.srt",
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Ankara Savaşı: Osmanlı Nasıl Geri Geldi?",
+    "Fetret Devri: Beş Kardeşin Taht Savaşı",
+    "Yıldırım Bayezid Esir Düşünce Ne Oldu?"
+  ],
+  "kapak_yazilari": [
+    "OSMANLI BİTTİ",
+    "5 KARDEŞ 1 TAHT",
+    "PADİŞAH ESİR"
+  ],
+  "sapmalar": {
+    "video_bicim": "60 kare bilerek: her şey dalgalanan kumaş; kullanıcı 60 kareyi 22 Aralık isteğinde seçmişti (uretim_plani.md)",
+    "konusmasiz_ses": "üç geçiş (4:57, 5:51, 6:44) ve sonun on saniyesi bilerek sözsüz; 7:22 ve 10:57 tam sessizlik filmin oyunu"
+  }
+}
