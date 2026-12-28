@@ -7,7 +7,7 @@ def lerp(a, b, u): return a+(b-a)*u
 def yay(t, a, b, z=1.1): u = ln(t, a, b); return 1+(z+1)*(u-1)**3+z*(u-1)**2 if u > 0 else 0.                     # hafif aşıp oturur
 def dus_(t, a, b): u = ln(t, a, b); return u*u
 # ---- önbellek
-_ON = {}; EN_COK = 9
+_ON = {}; EN_COK = 14
 def onb(ad, S, f, k=1., pay=0):
     a = (ad, S, k)
     if a not in _ON:
@@ -54,7 +54,7 @@ def topla(*D):
     return mx, my, dh
 def halka(S, x, y, r, g, L=130., kay=1.3, en=170.):
     """(x,y)'den yayılan halka dalga: r yarıçapta, g şiddet (davul, fil adımı, boru)."""
-    w, h = int(round(W*S)), int(round(H*S)); q = .25; X, Y = np.meshgrid(np.arange(int(w*q)+1, dtype=np.float32)/q/S, np.arange(int(h*q)+1, dtype=np.float32)/q/S); d = np.hypot(X-x, Y-y)+1e-3; e = np.exp(-((d-r)/en)**2); f = g*np.cos((d-r)*2*np.pi/L)*e; gx = cv2.Sobel(f, cv2.CV_32F, 1, 0)/8*q; gy = cv2.Sobel(f, cv2.CV_32F, 0, 1)/8*q; R = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC); X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); return X+R(gx)*kay*4*S, Y+R(gy)*kay*4*S, R(f)*S
+    x, y, r, g = float(x), float(y), float(r), float(g); w, h = int(round(W*S)), int(round(H*S)); q = .25; X, Y = np.meshgrid(np.arange(int(w*q)+1, dtype=np.float32)/q/S, np.arange(int(h*q)+1, dtype=np.float32)/q/S); d = np.hypot(X-x, Y-y)+1e-3; e = np.exp(-((d-r)/en)**2); f = g*np.cos((d-r)*2*np.pi/L)*e; gx = cv2.Sobel(f, cv2.CV_32F, 1, 0)/8*q; gy = cv2.Sobel(f, cv2.CV_32F, 0, 1)/8*q; R = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC); X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); return X+R(gx)*kay*4*S, Y+R(gy)*kay*4*S, R(f)*S
 # ---- geçişler
 _PAR = {}
 def parcalar(tohum=1, n=8, kutu=(-60, -60, W+60, H+60), puruz=16.):                              # n: sayı ya da çekirdek noktaları

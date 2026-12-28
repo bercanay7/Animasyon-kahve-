@@ -20,7 +20,7 @@ def a1(b, t):
     hu = math.sin(t*1.9); ur = sm(t, T1-.6, T1+.5); atli(b, 'bayezid', 905, 762, .92, 1, 0, 0, at_=dict(bas=.06+.10*ur+.05*hu, boyun=.05+.10*math.sin(t*1.3), kulak=.2+.6*ur, goz=1.1, kuyruk=.3*hu, yele=SIYAH), ifade=dict(bak=(-.7+1.4*sm(math.sin(t*1.7), -.3, .3), .1), kas=.3+.5*ur, cat=.35, goz=1.+.12*ur), bin=dict(pelerin=KOYUY, ruz=.6), t=t)
     _mizraklar(b, t, 1, .6, T1+.75); b.restore(); L = dict(AKSAM); L['arka'] = (1330, 400, 1500, ((255, 215, 120), (250, 120, 46), (120, 28, 26)), (0, .42, 1), 1.15); L['nok'] = []; return L
 # ---- A02: ülke dikişlerinden söküler, altında karanlık otağ
-CEK = ((880, 440), (330, 190), (180, 640), (560, 1010), (1090, 1030), (1420, 330), (1500, 760), (1880, 480), (1840, 1040), (940, -160))       # kişinin parçası bütün kalır
+CEK = ((960, 490), (330, 190), (180, 640), (560, 1100), (1120, 1150), (1600, 300), (1560, 800), (1950, 480), (1840, 1080), (940, -200))       # kişi ve atı tek parçada kalır
 def T_a2(): return z_('A02')-.10
 def _dus(t):
     T = T_a2(); r = _r(62, 3); K = [(r.uniform(-.5, .5), r.random()) for _ in range(12)]; t1 = kel('A02', 'toprakları')-.1; t2 = kel('A02', 'Osmanlı')-.1
@@ -38,7 +38,7 @@ def a2oda(b, t, tahtli=True, kard=True):
 def oda_isik(t):
     a, c = kel('A02', 'kardeşler'), kel('A02', 'tek'); u, v = sm(t, a-.2, a+.5), sm(t, c-.1, c+.6); L = dict(KARA); L['nok'] = [(330, 360, 230, 430, tuple(1.5*u*q for q in (1.3, .82, .46))), (1600, 360, 230, 430, tuple(1.5*u*q for q in (1.3, .82, .46))), (650, 380, 230, 340, tuple(1.2*u*q for q in (1.2, .82, .5))), (1290, 380, 230, 340, tuple(1.2*u*q for q in (1.2, .82, .5))), (962, 300, 300, 420, tuple(2.6*v*q for q in (1.4, 1.02, .56)))]; L['ruz'] = .3; return L
 def a2(t, S):
-    b = Bez(S); T = T_a2(); a2oda(b, t); u = ln(t, T, T+1.); f = Bez(S, saydam=True)
+    b = Bez(S); T = T_a2(); a2oda(b, t); d_ = kel('A02', 'Osmanlı')-.1; b.pusla((16, 6, 14), .90*(1-sm(t, d_+.25, d_+1.15))) if t < d_+1.2 else None; u = ln(t, T, T+1.); f = Bez(S, saydam=True)
     if t < kel('A02', 'Osmanlı')+1.6: L0 = a1(f, t); yirt(b, f.resim(), S, u, 4, CEK, rgb('f0d8a0'), _dus(t))
     else: L0 = AKSAM
     return b, harman(L0, oda_isik(t), sm(t, kel('A02', 'Osmanlı')-.1, kel('A02', 'Osmanlı')+.9)), None
