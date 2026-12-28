@@ -10,6 +10,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
 | 28 Ara | "Sıradaki filmin konusunu yine sen seç" (kullanıcı; Simurg tesliminden sonra) | yapılıyor | **Küçük Deniz Kızı** seçildi: `analiz/2026-12-28-siradaki-film-2.md` (spoiler `deniz-kizi/`). Seslendirme kredisi pilotla birlikte sorulacak |
+| 28 Ara | "Onaylıyorum" (kullanıcı; Küçük Deniz Kızı seslendirmesi, en çok 7.800 ElevenLabs kredisi) | yapılıyor | Tahmin 6.950 (15 blok, iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 28 Ara | "Onaylıyorum" (kullanıcı; Simurg seslendirmesi, en çok 5.200 ElevenLabs kredisi) | kalıcı | Harcanan 4.546 (iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
 | 27 Ara | "Sıradaki filmin konusunu yine sen seç" → "Her şey sende ben karışmıyorum" (kullanıcı) | bitti (28 Ara) | **Simurg** seçildi: `analiz/2026-12-28-siradaki-film.md` (spoiler `simurg/`). Film, üç kapak, altyazı ve yayın metni teslim edildi; yayın günü kullanıcıda |
 | 27 Ara | "Hiç bilmeyen biri anlayacağı şekilde anlatalım mı (öneri)"; "uygulamak zorunda değilsin … yaratıcılığının önünde engel olmak istemiyorum" (kullanıcı; Simurg) | bitti (28 Ara) | Öneri alındı: metin hiç bilmeyen bir okura okutuldu, takıldığı yerler düzeltildi (`simurg/uretim_plani.md`) |
