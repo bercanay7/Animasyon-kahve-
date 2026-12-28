@@ -1,6 +1,28 @@
-# Ankara filmi: ilk okuma notları (28 Aralık 2026)
+# Ankara filmi: kaynak dosyası (okuma 28 Aralık 2026'da başladı, bitmedi)
 
-> Spoiler içerir. Film dalı açılınca `ankara/KAYNAK_DOSYASI.md`ye taşınır.
+> Spoiler içerir; sohbete taşınmaz. Kararlar ve sıradaki adım: `ankara/uretim_plani.md`.
+
+## Künyeler ve bağlantılar (hepsi açık erişim; `curl -L` ile iniyor, `pdftotext` ile okunuyor)
+| Kaynak | Bağlantı | Okuma |
+|---|---|---|
+| Schiltberger, *Bondage and Travels* (Telfer çev., Hakluyt 1879; kamu malı) | gutenberg.org/cache/epub/52569/pg52569.txt | ilgili bölümler okundu |
+| Emecen, "İhtirasın Gölgesinde Bir Sultan: Yıldırım Bayezid" | dergipark.org.tr/tr/download/article-file/112130 | tam |
+| Keskin, "…Bursa Sarayı'nın Yağmalanması" | belleten.gov.tr/tam-metin-pdf/214/tur | tam |
+| Kastritsis, *The Sons of Bayezid* tanıtımı | belleten.gov.tr/tam-metin-pdf/2776/tur · dergipark …/tr/download/article-file/1290582 | tam |
+| Ekinci, "Osmanlı Hukukunda Şehzâde Katli" | dergipark …/tr/download/article-file/2896600 | tam |
+| Ekinci, "Fratricide in Ottoman Law" | belleten.gov.tr/tam-metin-pdf/354/eng | tam |
+| Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi" | dergipark …/en/download/article-file/3553463 | tam |
+| Kılıç, "Musa Çelebi 1403'te 'Sultan' Oldu mu?" (2012) | dergipark …/en/download/article-file/214272 | tam |
+| Kılıç, "Byzantine-Ottoman Relations in Early 1420's" (2013) | dergipark …/en/download/article-file/272463 | tam |
+| Gürbüz, "Mustafa Çelebi ve Küçük Mustafa İsyanları", OTAM 56 (2024) | dergipark …/tr/download/article-file/4381003 | tam |
+| Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans" (2009) | dergipark …/en/download/article-file/2153301 | sonu okunmadı |
+| Saeedi, "In the shadow of Tīmūr" (2024) | dergipark …/en/download/article-file/4328802 | sonu okunmadı |
+| Atay, "Osmanlı Hukuk Düzeninde Kanunnâmeler…" (2025) | dergipark …/tr/download/article-file/4959664 | madde ve çevresi |
+| "Chalkokondyles'in Anlatımına Göre Sultan II. Murad'ın Tahta Çıkışı" | dergipark …/tr/download/article-file/782115 | **okunmadı** |
+| Özyurt Ulutaş, "Çevrenin Gözünden Bir Sultanın Portresi: Yıldırım Bayezid" (2017) | dergipark …/tr/download/article-file/333644 | **okunmadı** (Bayezid'in kişiliği için) |
+| Şafakcı, "Osmanlılar ile Karamanlılar…: Akçay Savaşı" | dergipark …/en/download/article-file/2752947 | gerekirse |
+
+Kısaltma: "dergipark …" = `https://dergipark.org.tr`.
 
 ## Schiltberger'in kendi kitabı (Telfer çevirisi, Hakluyt; Gutenberg 52569, kamu malı)
 - **Hayatını bir şehzade kurtardı.** Niğbolu'dan sonraki gün esirler üçer üçer iplere bağlı getiriliyor. Sıra ona gelince "the king's son saw me and ordered that I should be left alive"; yirmi yaşından küçükler öldürülmüyor, o "scarcely sixteen". Hangi şehzade olduğunu yazmıyor.
@@ -75,6 +97,7 @@ Kaynaklar: Ş. Kılıç, "Byzantine-Ottoman Relations in Early 1420's", U.Ü. Fe
 - **Fatih'in bebek kardeşi tartışmalı:** Ekinci tahta çıktığında yaşayan kardeşi olmadığını yazıyor, başkaları tersini. Girerse iki görüşle girer, yoksa hiç girmez.
 - Fillerin sayısı için ikinci bir ana kaynak bulunamadı; "otuz iki" yalnız Schiltberger'e bağlanarak söylenir. Savaş günü için 20 ve 28 Temmuz birlikte dolaşıyor; okunan makaleler 28 Temmuz diyor.
 
-## Henüz doğrulanmayanlar
+## Henüz doğrulanmayanlar (senaryo kilitlenmeden biter)
+- Musa'nın sonu ve Süleyman'ı kimin öldürdüğü birincil kaynağında; Mehmed'in Şahruh'a cevabının özgün sözü (Feridun Bey, Münşeât; bulunmazsa dolaylı anlatım).
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
