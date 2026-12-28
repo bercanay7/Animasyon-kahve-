@@ -191,3 +191,12 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Boş renkli kaftanın ak V yakası:** iç çamaşırı. Kaftan bir örtünün altından kısmen görünür, yaka sırmalı ve kapalı olur.
 - **Koyu giyside ak kuşak ile ak gömlek açıklığı:** haç. Kuşak renkli olur.
 - **Yüz yıkayan ya da su içen iki el:** tek karede dua. Suyun damladığı an karede kalırsa doğru okunur.
+- **Havada ya da kucakta sivri ucu aşağı duran katlı kâğıt:** hançer, uygunsuz. Yatay iner, iki elle tutulur.
+- **Yerde ya da havada kapanan ip halkası:** ilmek. Kopmuş ipin ucu saçaklı ve açık olur.
+- **Koyultulmuş yüz ya da tepeden tırnağa kara bir figür:** boyalı yüz gibi okunuyor. Gizlenen kişi peçeyle örtülür, gölge ise yüzü olmayan düz ve saydam bir gölge olur.
+- **Yarım küre başlık ve iki yanda sarkan saç:** bir halkın karikatürü. Özellikle öldürülen kişide olmaz.
+- **Başın arkasında kalan güneşli yuvarlak ya da sekizgen pano:** hale. Uzun ak sofranın ortasında oturan kişiyle birlikte dinî bir tabloyu andırır. Panolar başların arasına düşer.
+- **Örtünün altında ucu yuvarlak uzun kabartı:** uygunsuz ya da ceset. Geniş, kırışıklı bir tümsek olur.
+- **Ten rengi davul derisi ve ortasında halka:** göğüs. Deri krem, dalga ortadan başlamaz.
+- **Çift sarmal duman:** DNA. Tek kıvrım.
+- **Sarığın altında saçı hiç görünmeyen çocuk:** kel. Şakakta saç gösterilir.

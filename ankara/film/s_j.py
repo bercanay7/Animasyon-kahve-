@@ -11,7 +11,8 @@ BEY = [(250, .62, 1, dict(kaf=rgb('6a4a7a'), yk=dict(sakal=rgb('4a3020'), sakalt
        (530, .64, 1, dict(kaf=rgb('3f6f6a'), yk=dict(sakal=rgb('a89a88'), sakalt='sivri', sboy=.6, ten=rgb('dcb088'), en=.88, burun=1.35, yas=.7, tohum=92), sar=rgb('3f6f6a'))),
        (1690, .62, -1, dict(kaf=rgb('8a4a36'), yk=dict(sakal=rgb('2a1a16'), sakalt='kisa', sboy=.5, biyik=1.1, ten=rgb('b07a50'), en=1.0, burun=.9, tohum=93), sar=rgb('d9a441')))]
 EX, EY = 1400, 545
-def _j_oda(b): otag_ici(b, rgb('3a4a3c'), rgb('8a5a1c'), 5, 760, rgb('5a4a22'))
+def _j_oda(b):                                                                            # şemseler başların arkasına değil aralarına düşer
+    o = lambda: otag_ici(b, rgb('3a4a3c'), rgb('8a5a1c'), 5, 760, rgb('5a4a22')); o(); b.save(); b.kirp(dik(-80, -80, 2000, 748)); b.tasi(192, 0); o(); b.restore()
 def kurbaga(b, x, y, s, t, seg=0., uz=0.):
     """Kumaştan kurbağa. seg: bacak seğirmesi; uz: sıçrayış (bacaklar uzar)."""
     K = rgb('6f9a3a'); K2 = rgb('55802c'); b.save(); b.tasi(x, y); b.olc(s)

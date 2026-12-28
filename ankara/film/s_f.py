@@ -89,7 +89,7 @@ def f2(b, t, yak=0.):
         b.restore()
     # fener: öldü sözünde söner
     fx, fy = 232, KY_-186; b.save(); b.tasi(fx, fy); b.don(.05*math.sin(t*1.9)*(1+es)); fener(b, 0, 26, 1.15, 1-so); b.restore()
-    for i in range(3):
+    for i in range(1):
         u = (t-kel('F02', 'öldü')-.12-.32*i)/1.7
         if 0 < u < 1: X = fx+16*math.sin(u*5+i); b.ip(egri([(X, fy+18-150*u), (X+13, fy-6-150*u), (X-9, fy-32-160*u), (X+8, fy-60-170*u)], False), rgb('dfe2ea'), 5, .7*math.sin(math.pi*u), 1.5, .2)
     # hizmetçi, kuşak ve yastık
