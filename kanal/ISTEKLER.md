@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 28 Ara | "Onaylıyorum pilot da güzel olmuş ellerine sağlık" (kullanıcı; Ankara seslendirmesi, en çok 8.000 ElevenLabs kredisi) | kalıcı | Yalnız Ankara filminin seslendirmesi için; artan pay başka filme geçmez. Pilotu beğendi |
 | 28 Ara | "Seni hiç kısıtlamıyorum … yaratıcılıkta da tamamen serbestsin, beni şaşırt yaptığın işle … hiçbir kuralımız da yok, tamamen özgürsün bu işlerde" (kullanıcı; Ankara) | kalıcı | Yaratıcı özgürlük. Kredi onayı değildir; pilotla ayrıca sorulur |
 | 28 Ara | "En sevdiğim iş de bu arada truva. O da aklında bir yerde kalsın" (kullanıcı; Ankara'nın ilk iki karesinden sonra) | kalıcı | Beğeni, kural değil. Truva'dan taşınan görünüş değil, izleyicinin başına gerçekten bir şey gelmesi. Ankara'daki karşılığı `ankara/uretim_plani.md` → "Truva dersi" (spoiler) |
 | 28 Ara | "Bu merkezi durdur … şu an olduğu konumu sevmedim. Yeni bir merkezden bu sefer tam hiçbir şeyi atlamadan, sanki sen oraya gitmişsin gibi … devam et" (kullanıcı) | yapılıyor | İlk Ankara merkezi durduruldu. Yeni pilot 28 Aralık akşamı gönderildi, seslendirme kredisi (en çok 8.000) soruldu, cevap bekleniyor. Yeni merkez Ankara'nın görsel dünyasını sıfırdan kurar; örnek resimler `kanal/ornek/`, neden `kanal/MERKEZ_DEVIR.md` |

@@ -2,7 +2,7 @@
 
 > Spoiler içerir; sohbete taşınmaz.
 
-**Dal:** `video/ankara`. **Aşama (28 Aralık, 19.30 UTC):** pilot (98 sn, `film/pilot.py`, `ses/pilot_ses.py`, birleştirme `ses/birlestir.sh`) dış gözden geçti, düzeltildi, kullanıcıya gönderildi. Kredi soruldu: yaklaşık 6.950 karakter × iki çekim, en çok 8.000 ElevenLabs kredisi; **cevap bekleniyor, onay yok.** Kalan kredi bu ortamdan okunamıyor (bağlayıcının izni yok).
+**Dal:** `video/ankara`. **Aşama (28 Aralık, 19.30 UTC):** pilot (98 sn, `film/pilot.py`, `ses/pilot_ses.py`, birleştirme `ses/birlestir.sh`) dış gözden geçti, düzeltildi, kullanıcıya gönderildi. Kredi soruldu: yaklaşık 6.950 karakter × iki çekim, en çok 8.000 ElevenLabs kredisi; **onaylandı (kullanıcı, 28 Aralık: "Onaylıyorum pilot da güzel olmuş ellerine sağlık").** Kalan kredi bu ortamdan okunamıyor (bağlayıcının izni yok).
 
 ## Yeniden başlangıç (28 Aralık akşamı; geçerli olan bu bölümdür)
 Kullanıcı ilk denemenin karelerini görünce yönü beğenmedi: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın." Görsel dünya sıfırdan kurulur.
