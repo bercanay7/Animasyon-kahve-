@@ -154,3 +154,28 @@ def deniz_anasi(c, x, y, s, t, col=SEFT, a=1.):
     u = .5+.5*math.sin(t*2.4); c.save(); c.translate(x, y-10*u); c.scale(s*(1+.10*u), s*(1-.08*u)); r = skia.Path()
     for i in range(6): q = -48+19*i; yy = np.linspace(0, 1, 14); r.addPath(serit(np.stack([q+13*np.sin(yy*6-t*2.2+i)*yy, 4+yy*(120+18*(i % 3))], 1), 8*(1-.6*yy)))
     r.setFillType(skia.PathFillType.kWinding); kagit(c, r, kar(col, AK, .3), 4, a); kagit(c, egri([(-70, 6, 's'), (-66, -34), (-36, -66), (0, -74), (36, -66), (66, -34), (70, 6, 's'), (47, -5), (24, 7, 's'), (0, -5), (-24, 7, 's'), (-47, -5)], True), col, 7, a); [c.drawPath(yaprak(q, -14, -math.pi/2, 34, 5), duz(kar(col, MERK, .25), .6*a)) for q in (-34, 0, 34)]; c.restore()
+# ---- kurdele (ses), makas, kesik
+def kurdele(c, P, w=26., faz=0., tur=3., h=7., col=(MERCAN, MERK), uc=True, a=1.):
+    """Dönen şerit: P orta çizgi; enine dönüşü tur kez. Ön yüz col[0], arka yüz col[1]."""
+    P = np.asarray(P, float); n = len(P)
+    if n < 4: return
+    s = np.linspace(0, 1, n); g = np.cos(faz+s*tur*math.pi); W_ = w*(.30+.70*np.abs(g))
+    if uc: W_ = W_*np.minimum(1, (1-s)*n/7.+.02)
+    i = 0
+    while i < n-2:
+        j = i+1
+        while j < n-1 and (g[j] > 0) == (g[i] > 0): j += 1
+        q = P[max(0, i-1):j+1]; kagit(c, serit(q, W_[max(0, i-1):j+1]), col[0] if g[min(i+1, n-1)] > 0 else col[1], h, a, kenar=.8); i = j
+def makas(c, x, y, a, s=1., ac=.3, h=10., col=rgb('c9cfd6'), sap=rgb('2b2536')):
+    """Pimi (x,y), uçları a yönünde; ac: kolların açısı (rad)."""
+    c.save(); c.translate(x, y); c.rotate(D2(a)); c.scale(s, s)
+    for z in (1, -1):
+        c.save(); c.rotate(D2(z*ac*.5)); p = egri([(-16, -9*z, 's'), (30, -13*z), (150, -7*z), (214, 1*z, 's'), (140, 5*z), (0, 8*z), (-16, 6*z, 's')], True); kagit(c, p, col if z < 0 else kar(col, (90, 100, 116), .28), h); c.drawPath(yol([(6, 3*z), (196, 1.5*z)]), kalem((255, 255, 255), 1.6, .6))
+        k = egri([(-10, 2*z, 's'), (-54, 10*z), (-86, 16*z), (-128, 12*z), (-150, 38*z), (-122, 66*z), (-80, 60*z), (-66, 38*z), (-40, 22*z), (-10, 12*z, 's')], True); k.addPath(skia.Path().addOval(skia.Rect.MakeLTRB(-134, min(22*z, 55*z), -84, max(22*z, 55*z)))); k.setFillType(skia.PathFillType.kEvenOdd); kagit(c, k, sap, h); c.restore()
+    c.drawCircle(0, 0, 7, duz(rgb('f2d58a'))); c.drawCircle(-1.5, -2, 2.4, duz((255, 255, 255), .8)); c.restore()
+def kesik(c, x, y, L, a=0., ac=1., en=.17, alt=MERCAN):
+    """Kâğıtta açılmış kesik: altından mercan kat görünür."""
+    if ac <= .02: return
+    c.save(); c.translate(x, y); c.rotate(D2(a)); r = L*en*ac; q = L*.5*min(1, ac*1.6); p = skia.Path(); p.moveTo(-q, 0); p.quadTo(0, -2*r, q, 0); p.quadTo(0, 2*r, -q, 0); p.close(); c.drawPath(p, boya(alt)); c.save(); c.clipPath(p, True); u = skia.Path(p); u.offset(0, r*.62); g = skia.Path(); g.addRect(skia.Rect.MakeLTRB(-L, -4*r, L, 4*r)); g.addPath(u); g.setFillType(skia.PathFillType.kEvenOdd); c.drawPath(g, skia.Paint(AntiAlias=True, Color=skia.Color(50, 6, 12, 150), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, max(.6, r*.22)))); c.restore()
+    k = skia.Path(); k.moveTo(-q, 0); k.quadTo(0, 2*r, q, 0); c.drawPath(k, kalem((255, 252, 240), 1.6, .65)); c.restore()
+
