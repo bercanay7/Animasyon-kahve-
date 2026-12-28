@@ -61,8 +61,9 @@ def kare_f7(t):
 _K = {}
 def cevre(tr, k, n=16, N=72):                                                            # kuşun dış çizgisi, gagadan başlayıp dönen N nokta (sprite ekseninde)
     if (tr, k, n, N) not in _K:
-        im = ucan(tr, (k+.5)/n); a = np.zeros((420, 520, 4), np.uint8); im.readPixels(skia.ImageInfo.Make(520, 420, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a, 520*4, 0, 0); m = cv2.morphologyEx((a[..., 3] > 128).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); C = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float); C = np.roll(C, -int(np.argmax(C[:, 0])), 0); s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[C, C[:1]], axis=0).T))]; q = np.linspace(0, s[-1], N+1); D = np.r_[C, C[:1]]; _K[(tr, k, n, N)] = np.stack([np.interp(q, s, D[:, 0]), np.interp(q, s, D[:, 1])], 1)-[260, 210]
+        im = ucan(tr, (k+.5)/n) if n == 16 else sprite(('ucn', tr, k, n), 520, 420, lambda c: (lambda p: kus(c, tr, 0, 10+p[1], 1., egim=-.12, bacak=False, tah=2.8, **p[0]))(ucus((k+.5)/n))); a = np.zeros((420, 520, 4), np.uint8); im.readPixels(skia.ImageInfo.Make(520, 420, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a, 520*4, 0, 0); m = cv2.morphologyEx((a[..., 3] > 128).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9) if n == 16 else (17, 17), np.uint8)); C = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float); C = np.roll(C, -int(np.argmax(C[:, 0])), 0); s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[C, C[:1]], axis=0).T))]; q = np.linspace(0, s[-1], N+1); D = np.r_[C, C[:1]]; _K[(tr, k, n, N)] = np.stack([np.interp(q, s, D[:, 0]), np.interp(q, s, D[:, 1])], 1)-[260, 210]
     return _K[(tr, k, n, N)]
+def cevre_ak(tr, f, N, n=48): k = int(math.floor(f*n)); u = f*n-k; return cevre(tr, k % n, n, N)*(1-u)+cevre(tr, (k+1) % n, n, N)*u     # büyük çizgi kuş: kanat her karede yürür
 NB = 36; _b = np.random.default_rng(17)
 def yerler():
     P = []
@@ -83,8 +84,8 @@ def birlik(c, d, t, cx, cy, z):
         if g > 0 and dol > 0: x, y = YB[i]; tr = TURL[(i*7+2) % len(TURL)]; bas(c, ucan(tr, math.floor((t*2.3+i*.17)*16)/16.), BX()+x+24*math.sin(t*.8+i)-900*(1-yay((t-a-.035*i)/1.2)), BY_+y+22*math.sin(t*1.3+i*1.7), .74, 1, g*dol)
     x, y = kuc8(t)
     if t > am-.4 and kc < 1:
-        n = len(P); Bk = cevre('guvercin', int(t*1.5*16) % 16, 16, n-1)*(4.3-2.6*0)+[BX()+60, BY_-90+20*math.sin(t*1.2)]
-        if kc > 0: H = cevre('kuyruksallayan', int(t*4.1*16) % 16, 16, n-1)*2.0+[x, y]; Bk = Bk*(1-kc)+H*kc
+        n = len(P); Bk = cevre_ak('guvercin', t*1.5, n-1)*(4.3-2.6*0)+[BX()+60, BY_-90+20*math.sin(t*1.2)]
+        if kc > 0: H = cevre_ak('kuyruksallayan', t*4.1, n-1)*2.0+[x, y]; Bk = Bk*(1-kc)+H*kc
         w = np.clip(u*1.6-np.linspace(0, .6, n), 0, 1); w = (w*w*(3-2*w))[:, None]; Q = P*(1-w)+Bk*w; al = sm(t, am-.4, am+.2)*(1-sm(kc, .8, 1.)); kl = 9+7*u-6*kc; i = 0
         if bg >= 1 or u > 0: serit2(c, Q, kl, al)
         else:

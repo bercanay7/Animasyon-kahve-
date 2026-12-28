@@ -121,6 +121,7 @@ def kare_b(t):
     if ic:
         for j in range(d.n[0]):                                                          # gece kenarlardan kapıya kapanır
             for i in range(d.n[1]): rr = math.hypot(d.X[j, i]-DX, (d.Y[j, i]-1700)*1.3); g = sm(t, a5-1.5+.9*(1-min(1, rr/2300))+.12*d.R[j, i, 0], a5-1.1+.9*(1-min(1, rr/2300))+.12*d.R[j, i, 0]); g > 0 and karo(c, d, j, i, GEC if (i+d.i0+j+d.j0) % 2 else kar(GEC, LAC, .35), g)
+        t < a5+.6 and s_a.son_ucanlar(c, t)                                               # A'dan gökte kalanlar
         kg = sm(t, a5-.9, a5-.1); ac = .62*sm(t, a5-.35, a5+.9)*(1-sm(t, kel('A05', 'Ama')+.5, Z['A05'][1]+.1)); isik = 1-.72*sm(t, kel('A05', 'Ama')-.1, Z['A05'][1]); u = sm(t, b2-.1, b2+1.0)
         [yildiz(c, x, y, r, a=.7*kg*(1-u)*(.5+.5*math.sin(t*1.5+f))) for x, y, r, f in [(-1100+i*331 % 4200, 300+(i*577) % 2200, 9+i % 6, i) for i in range(40)] if not (120 < x < 1800 and y > 640) and not (-700 < x < 2700 and y < 780)]
         if ac > 0: c.drawOval(skia.Rect.MakeLTRB(DX-1000*ac-200, DY-1750, DX+1000*ac+200, DY+300), skia.Paint(Color=renk(ISIK, .34*isik*ac), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 150), AntiAlias=True))

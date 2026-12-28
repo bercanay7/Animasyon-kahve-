@@ -34,7 +34,7 @@ def kur():                                                                      
 def zaman4(i, j):                                                                         # karonun dönüş anları
     r = np.random.default_rng((i*131+j*977) & 0xffff); a = kel('F04', 'bin')-.5; b = kel('F04', '"Herkesin')-.25; m = 2*int(r.integers(1, 3)); return a, b, sorted(r.uniform(a, b-.5, m+1))
 def kare_f4(t):
-    kur(); _, S, G = YOLLAR; f4, f5 = Z['F04'], Z['F05']; w = sm(t, f4[0]-1.8, f4[0]+.6); s3 = s_f1.kam_f3(t); cx, cy, z = s3[0]+(CX4()-s3[0])*w, 540+(CY4-540)*w, s3[2]+(.66-s3[2])*w; w = sm(t, f5[0]-2.0, f5[0]); z += (.56-z)*w
+    kur(); _, S, G = YOLLAR; f4, f5 = Z['F04'], Z['F05']; w = sm(t, f4[0]-1.8, f4[0]+.6); s3 = s_f1.kam_f3(t); cx, cy, z = s3[0]+(CX4()-s3[0])*w, 540+(CY4-540)*w, s3[2]+(.66-s3[2])*w; w = sm(t, f5[0]-2.0, f5[0]-.45); z += (.56-z)*w
     if t < f4[0]-.3: k = s_f1.kare_f3(t); d0 = k.d; d = Duvar(cx, cy, z); k.y = tuval(); k.c = k.y.getCanvas(); k.c.clear(0); k.d = d; d.ekle(k.c); s_f1_kalan(k, t, cx, z); 
     else: k = Kare(t, cx, cy, z)
     c, d = k.c, k.d; d.isx = .02*t+.8; son = kel('F04', '"Herkesin'); hz = 720.
@@ -62,10 +62,11 @@ def kare_f4(t):
         if q < 0: X = x0+90*(1 if x0 < CX4()-1000 else 0); Y = y0+(130 if y0 < CY4-800 else -130 if y0 > CY4+800 else 0)+16*math.sin(t*2+n); yn = 1 if X < CX4()+200 else -1; X -= yn*900*(1-gl); eg = 0
         elif m >= len(P)-2: continue
         else: X, Y = A+(B-A)*f; C = P[min(len(P)-1, i+5)]; yn = 1 if C[0] >= A[0] else -1; eg = math.atan2(C[1]-A[1], abs(C[0]-A[0])+40)*.7*yn; w = sm(q, 0, 300); X = X*w+(1-w)*(x0+90*(x0 < CX4()-1000)); Y = Y*w+(1-w)*(y0+(130 if y0 < CY4-800 else -130 if y0 > CY4+800 else 0))
-        bas(U, ucan(tr, t*2.6+n*.3), X, Y, .95, yn, 1, eg)
+        al = 1-sm(t, f5[0]-1.0, f5[0]-.45); al > 0 and bas(U, ucan(tr, t*2.6+n*.3), X, Y, .95, yn, al, eg)
     # küçük kuş sorar, hüthüt cevap verir
     kx, hx = cx-380, cx+360; so = kel('F04', '"Hangisi'); ce = son; e5 = sm(t, f5[0]-1.9, f5[0]-.9); a = f4[0]-.8; g = yay((t-a)/1.2)
-    s_f1.kucuk_f(U, t, kx-1500*(1-g)*(t < f4[0]+1) if False else (s_f1.kam_f3(t)[0]-60)*(1-w4(t))+kx*w4(t), 660, 1.35+1.0*w4(t), 0., gaga=.7*abs(math.sin(t*12)) if so < t < Z['F04'][0]+(kel('F04', 'diye')-Z['F04'][0]) else 0, bas=.35*math.sin(t*2.6)*sm(t, kel('F04', 'yol bin'), kel('F04', 'yol bin')+.5)*(1-sm(t, ce, ce+.5)), bak=(.8, .3*math.sin(t*3)))
+    w5 = sm(t, f5[0]-1.8, f5[0]-.8); a5_ = 1-sm(t, f5[0]-.65, f5[0]-.42); kx = kx+((IC+.5)*240-kx)*w5; a5_ < 1 and U.saveLayerAlpha(None, int(255*a5_))      # sonraki duvardaki yerine süzülür
+    s_f1.kucuk_f(U, t, (s_f1.kam_f3(t)[0]-60)*(1-w4(t))+kx*w4(t), 580+80*w4(t)+((JC+.5)*240-660)*w5, 1.75+.60*w4(t)-.93*w5, 0., gaga=.7*abs(math.sin(t*12)) if so < t < Z['F04'][0]+(kel('F04', 'diye')-Z['F04'][0]) else 0, bas=.35*math.sin(t*2.6)*sm(t, kel('F04', 'yol bin'), kel('F04', 'yol bin')+.5)*(1-sm(t, ce, ce+.5)), bak=(.8, .3*math.sin(t*3))); a5_ < 1 and U.restore()
     gh = yay((t-kel('F04', 'Küçük')+.4)/1.0)*(1-sm(t, f5[0]-1.7, f5[0]-.8)); pz, yk = ucus(t*2.8); gh > 0 and kus(U, 'huthut', hx+1500*(1-gh), 590+yk*2+20*math.sin(t*1.4), 2.3, -1, egim=-.16, bacak=False, ibik=.3+.7*sm(t, ce-.2, ce+.1), gaga=.6*abs(math.sin(t*11)) if (ce < t < kel('F04', 'dedi')) or kel('F04', '"İki') < t < f4[1] else 0, bas=.05*math.sin(t*3), t=t, **pz)
     return k
 def w4(t): return sm(t, Z['F04'][0]-1.8, Z['F04'][0]+.6)
@@ -74,7 +75,7 @@ def s_f1_kalan(k, t, cx, z):                                                    
     for j in range(d.n[0]):
         for i in range(d.n[1]): o = (i+d.i0+j+d.j0) % 2; karo(c, d, j, i, AK if o else kar(AK, SOL, .16))
     D = [bez((xs-300, 1130), (xs+300, 900), (xs+900, 1050), (xs+1500, 860), 40), bez((xs-100, -60), (xs+400, 160), (xs+900, -20), (xs+1500, 190), 40)]; [dal(c, P, 16, TUR, 1., s_f1.s_c.Y1[i], t) for i, P in enumerate(D)]; [gul(c, *P[i], 70, MER if i % 2 else KOB) for P in D for i in (12, 25, 37)]
-    sx = s_f1.kam_f3(t)[0]; [s_f1.bir_kus(c, tr, sx+dx+90*math.sin(t*.7+i)+1500*sm(t, Z['F04'][0]-1.8, Z['F04'][0]-.4), yy+26*math.sin(t*1.6+i*1.3), s, t, i*.37) for i, (tr, dx, yy, s) in enumerate(s_f1.GEC_K)]
+    sx = s_f1.kam_f3(t)[0]; ESKI = {K_[0]: i for i, K_ in enumerate(s_f1.KUSL) if K_[5]}; [s_f1.bir_kus(c, tr, sx+dx+90*math.sin(t*.7+i)+1500*sm(t, Z['F04'][0]-1.8, Z['F04'][0]-.4), yy+26*math.sin(t*1.6+i*1.3), s, t, ESKI.get(tr, i)*.37) for i, (tr, dx, yy, s) in enumerate(s_f1.GEC_K)]
 # ------------------------------------------------------------------ rüzgâr
 KK = lambda: (IC, JC)                                                                     # küçük kuşun karosu
 def kayip(I, J):                                                                          # rüzgârın o karoyu aldığı an (soldan sağa üç hamle); kalan için None
@@ -123,7 +124,7 @@ def kare_f5(t):
         for j in range(d.n[0]):
             for i in range(d.n[1]): u = (t-a-.055*(i+d.i0-IC+9)-.15*abs(d.R[j, i, 0]))/.45; d.don[j, i] = math.pi*sm(u); u > 0 and d.rot.__setitem__((j, i), 0)
     else: cx, cy, z = kam_f5(t); k = Kare(t, cx, cy, z); k.d.isx = .02*t+.8; duvar5(k, k.c, k.d, t); k.arka()
-    cx, cy, z = k.d.cx, k.d.cy, k.d.z; r = ruz(t); U = k.ust() if t >= f5[0]-.4 else k.yu.getCanvas(); r > .02 and teller(U, t, cx, cy, z, min(1, r*1.5)); telekler(U, t, z); g = sm(t, a+.9, a+1.6); x, y = (IC+.5)*240, (JC+.5)*240; din = sm(t, f6[0]-.6, f6[0]+.3)
+    cx, cy, z = k.d.cx, k.d.cy, k.d.z; r = ruz(t); U = k.ust() if t >= f5[0]-.4 else k.yu.getCanvas(); r > .02 and teller(U, t, cx, cy, z, min(1, r*1.5)); telekler(U, t, z); g = sm(t, a+.9, a+1.25); x, y = (IC+.5)*240, (JC+.5)*240; din = sm(t, f6[0]-.6, f6[0]+.3)
     if t >= a+.9:
         pz, yk = ucus(t*(4.1+1.6*r)); ko = kel('F06', 'Kötü'); sa = sm(t, kel('F06', 'ilk'), kel('F06', 'ilk')+.4)*(1-sm(t, ko-.1, ko+.3)); yn = donus(sm(t, f6[0]+.5, f6[0]+.8)-sm(t, ko-.9, ko-.6)); s = 1.42; U.save(); 
         if g < 1: U.saveLayerAlpha(None, int(255*g))

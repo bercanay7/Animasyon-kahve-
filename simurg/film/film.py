@@ -27,6 +27,10 @@ def sec(t):
 def kare(t, S=1.):
     im = sec(t).pisir(); q = s_e.T7()-.35
     if q < t < q+.35: im = kat(im, s_f0.kare_f0(t).pisir(), (t-q)/.35)
+    q = Z['A05'][0]-1.5
+    if q <= t < q+.35: im = kat(s_a.kare_a(t).pisir(), im, (t-q)/.35)                    # beyaz duvar B'nin duvarına oturur
+    q = Z['F04'][0]-1.8
+    if q <= t < q+.45: im = kat(s_f1.kare_f3(t).pisir(), im, (t-q)/.45)                  # solda kalan ateş ve duman söner
     q = s_f1.T10()
     if q-.30 < t < q: im = kat(im, s_f1.kare_f2(t).pisir(), (t-q+.30)/.30)
     q = s_g.T11()

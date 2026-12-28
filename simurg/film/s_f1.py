@@ -146,7 +146,7 @@ def kare_f3(t):
     for i, (tr, dx, yy, s) in enumerate(GEC_K):                                          # ateşe mat girer, sırlı çıkar
         X_, yb = dx+90*math.sin(t*.7+i), yy+26*math.sin(t*1.6+i*1.3); j_ = ESKI.get(tr); fz = (i if j_ is None else j_)*.37
         if w < 1: qx, qy, qs = f2_yeri(t, j_) if j_ is not None else (dx-2300, yy, s); X_ += (qx-X_)*(1-w); yb += (qy-yb)*(1-w); s = s+(qs-s)*(1-w)
-        x = sx+X_; e = sm(x, xs-1000, xs-350); m = m0*(1-e); bir_kus(c, tr, x, yb, s, t, fz, m if m > .02 else 0)
+        x = sx+X_+1500*sm(t, Z['F04'][0]-1.8, Z['F04'][0]-.4); e = sm(x, xs-1000, xs-350); m = m0*(1-e); bir_kus(c, tr, x, yb, s, t, fz, m if m > .02 else 0)
         if .2 < e: [yildiz(c, x+70*math.cos(q*2.1+t*2), yb-30+60*math.sin(q*2.1+t*2), 13*max(0, math.sin(t*5+q*1.7))*(1-sm(x, xs+500, xs+1600)), (255, 226, 140)) for q in range(5)]
     # sonunu düşünen: ateşin önünde durur
     xd = x0-230; yd = ZY-s_e.ayak('turac', 1.7)+4; 

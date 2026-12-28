@@ -96,7 +96,8 @@ def kare_g(t):
     kapi_g(c, d, t, ac, .25*(t > g5[0]-.5)*0+1.)
     if ak > 0: c.drawRect(skia.Rect.MakeLTRB(GX-775, GY-1850, GX+775, GY), dolgu(GEC, .34*ak*(1-isi)))
     if ac > .1: c.save(); c.clipPath(kemer_(480, 900, 1500), True); u = sm(ac, .1, .8); q = 480*(1-math.cos(ac*1.42)); s_h.perde_kapi(c, t, GX, GY-750, q, bk_ > 0); c.restore(); bk_ > 0 and bekci_ici(c, t, q)
-    if .02 < ac < .1 or bk_ > 0 and ac < .1: s = 480*(1-math.cos(ac*1.42)); isik_kutle(c, GX, GY-560, 620, .55*ak); c.drawPath(yol([(GX-max(6, s*6), GY), (GX-3, GY-1470), (GX+3, GY-1470), (GX+max(6, s*6), GY)], True), dolgu((255, 242, 206), ak)); isik_kutle(c, GX, GY-560, 230, .9*ak*(.92+.08*math.sin(t*7)))
+    gl = ak*sm(ac, .004, .04)*(1-sm(ac, .05, .30 if t > g(6)[0] else .16))                  # aralıktaki ışık: kapı açıldıkça içerininkine karışır
+    if gl > 0: s = 480*(1-math.cos(ac*1.42)); isik_kutle(c, GX, GY-560, 620, .55*gl); c.drawPath(yol([(GX-max(6, s*6), GY), (GX-3, GY-1470), (GX+3, GY-1470), (GX+max(6, s*6), GY)], True), dolgu((255, 242, 206), gl)); isik_kutle(c, GX, GY-560, 230, .9*gl*(.92+.08*math.sin(t*7)))
     p6 = g(6); pa = sm(t, p6[0]-.3, p6[0]+.4)*(1-sm(t, kel('G07', 'açıldı')+.2, kel('G07', 'açıldı')+.8))
     if pa > 0: th = (t-p6[0])*3.3; R = 300-120*sm(t, p6[0], p6[1]); pervane(c, GX+R*math.cos(th)*1.25, GY-560+R*.72*math.sin(th*1.0)+30*math.sin(t*5), 1.15, t, pa)
     # kuşlar
