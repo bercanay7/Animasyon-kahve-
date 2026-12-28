@@ -182,8 +182,8 @@ while t < bi_-.3: kanun([['D4', None, 'F4', None, 'A4', None, 'F4', None], ['C4'
 for q, n in ((kel('H06', 'sî demek'), 'D5'), (kel('H06', 'murg.'), 'A5')): cin(n, q, .07, 3.4, 0); tik(q, .18, 0, 1500, .5)
 [tik(kel('H06', 'Otuz kuş')-.2+i*.05, .08, rg.uniform(-.7, .7), 1300+30*i) for i in range(30)]; cin('D5', bi_+.05, .06, 3.); cin('A5', bi_+.05, .06, 3.)
 # H07 büyük kuş: bütün çalgılar, ezgi ilk kez tamam
-dn = s_h.DON(); tikirti(dn, 1.5, 180, .17, 900, 2600); supur(dn-.5, 2.2, .7, 100, 5200); g0 = dn+1.0; [def_(g0+d, v) for d, v in ((0, .5), (.03, .4), (1.6, .3), (3.2, .34), (4.8, .3))]; dem(('D1', 'D2', 'A2', 'D3', 'F3', 'A3', 'D4'), g0-.4, 7.4, .34, .12, .35); [(tel_(n, g0+i*.05, .30, -.6+.13*i, 4.5), cin(n, g0+i*.05, .06, 5., -.6+.13*i)) for i, n in enumerate(('D3', 'A3', 'D4', 'F4', 'A4', 'D5', 'F5', 'A5', 'D6'))]
-ezgi(g0+.1, .15, -.2, .80, 0, True); ezgi(g0+.1, .10, .25, .80, 1, True); kanatlar(g0+.2, 3.4, 30, .10, 5.2); civilti(g0+.6, 4.6, 70, .07); [supur(g0+1.1+i*1.4, 1.3, .34, 90, 900) for i in range(3)]
+dn = s_h.DON(); tikirti(dn, 1.5, 180, .17, 900, 2600); supur(dn-.5, 2.2, .7, 100, 5200); g0 = dn+1.0; [def_(g0+d, v) for d, v in ((0, .5), (.03, .4), (1.6, .3), (3.2, .34), (4.8, .3))]; dem(('D1', 'D2', 'A2', 'D3', 'F3', 'A3', 'D4'), g0-.4, 7.4, .27, .12, .35); [(tel_(n, g0+i*.05, .30, -.6+.13*i, 4.5), cin(n, g0+i*.05, .06, 5., -.6+.13*i)) for i, n in enumerate(('D3', 'A3', 'D4', 'F4', 'A4', 'D5', 'F5', 'A5', 'D6'))]
+ezgi(g0+.1, .14, -.2, .80, 0, True); ezgi(g0+.1, .085, .25, .80, 1, True); kanatlar(g0+.2, 3.4, 30, .10, 5.2); civilti(g0+.6, 4.6, 70, .07); [supur(g0+1.1+i*1.4, 1.3, .34, 90, 900) for i in range(3)]
 dt = .16; t = g0+.1; r = 0
 while t < g0+6.0: kanun([['D4', 'F4', 'A4', 'D5', 'A4', 'F4', 'A4', 'D5'], ['C4', 'G4', 'C5', 'E5-40', 'C5', 'G4', 'C5', 'E5-40'], ['B3-40', 'F4', 'B4-40', 'D5', 'B4-40', 'F4', 'B4-40', 'D5'], ['A3', 'E4-40', 'A4', 'C5', 'A4', 'E4-40', 'A4', 'C5']][r % 4], t, dt, .19*(1 if r < 3 else .75), -.3); kudum(t, dt, 'D.tkD.t.', .22*(1 if r < 3 else .7)); t += 8*dt; r += 1
 # H08 bakarlar; küçük kuş göze konar

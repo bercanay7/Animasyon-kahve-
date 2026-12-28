@@ -119,7 +119,8 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
     else:
         er = r*.40*(1.12 if tur in ('kuyruksallayan', 'serce', 'bulbul') else 1.); ex, ey = r*.26, -r*.16; c.drawCircle(ex, ey, er, dolgu(AK)); c.save(); kg = skia.Path(); kg.addCircle(ex, ey, er); c.clipPath(kg, True); c.drawCircle(ex+bak[0]*er*.55, ey+bak[1]*er*.55, er*.58, dolgu(TAH)); c.drawCircle(ex+bak[0]*er*.55+er*.18, ey+bak[1]*er*.55-er*.2, er*.17, dolgu(AK))
         if goz < 1: c.drawRect(skia.Rect.MakeLTRB(ex-er*1.2, ey-er*1.2, ex+er*1.2, ey-er*1.1+er*2.3*(1-goz)), dolgu(kar(bs if not T.get('tac') else T['tac'], AK, .15))); c.drawLine(ex-er, ey-er*1.1+er*2.3*(1-goz), ex+er, ey-er*1.1+er*2.3*(1-goz), kalem(TAH, tah*.8))
-        c.restore(); c.drawCircle(ex, ey, er, kalem(TAH, tah*.95))
+        if goz < .12: c.drawCircle(ex, ey, er*1.2, dolgu(kar(bs if not T.get('tac') else T['tac'], AK, .15 if not T.get('tac') else 0.))); c.restore(); c.drawPath(yol([(ex-er*.95, ey-er*.05), (ex-er*.45, ey+er*.42), (ex+er*.3, ey+er*.46), (ex+er*.95, ey+er*.02)]), kalem(TAH, tah*1.15))      # uyuyan göz: halka değil kirpik çizgisi
+        else: c.restore(); c.drawCircle(ex, ey, er, kalem(TAH, tah*.95))
     c.restore()
     if kanat_ is None: _kapali(c, T, L, H, tah)
     else: kanat(c, T, omuz[0], omuz[1], kanat_, elg, True, L*T['kan']*kboy, tah, ac, yaw, el)

@@ -75,7 +75,7 @@ def kare_g(t):
             if isi > 0: f = isik_(X, Y); w = sm(isi*2.3-(1-f)*1.25-.12*abs(float(d.R[j, i, 1])), 0, .22); karo(c, d, j, i, kar((255, 236, 184), (240, 206, 140), (1-f) if (I+J) % 2 else (1-f)*.6), w)
             if n is not None:
                 u = t-T_[n]
-                if u > 0: d.egx[j, i] += .13*math.sin(u*10)*math.exp(-u*3.4); karo(c, d, j, i, (255, 226, 140), .75*sm(u, 0, .08)*math.exp(-u*2.2)); rakam(c, str(n+1), X+84, Y-66, sm(u, 0, .12)*(1-sm(t, g(4)[1]+.3, g(4)[1]+1.2)))
+                if u > 0: d.egx[j, i] += .13*math.sin(u*10)*math.exp(-u*3.4); karo(c, d, j, i, (255, 226, 140), .75*sm(u, 0, .08)*math.exp(-u*2.2)); rakam(c, str(n+1), X-84*yon_(n), Y-66, sm(u, 0, .12)*(1-sm(t, g(4)[1]+.3, g(4)[1]+1.2)))
     if ac > .02 and isi < 1:                                                             # aralıktan yere düşen ışık
         w = 26+480*(1-math.cos(min(ac, .5)*1.42))*.92; a = sm(ac, 0, .04)*(1-isi)*ak; c.drawPath(duz_([(GX-w, GY), (GX-w*1.5-200, GY+1500), (GX+w*1.5+200, GY+1500), (GX+w, GY)]), skia.Paint(Shader=skia.GradientShader.MakeLinear([skia.Point(GX, GY), skia.Point(GX, GY+1500)], [renk((255, 224, 150), .85*a), renk((255, 224, 150), 0)]), AntiAlias=True))
     kapi_g(c, d, t, ac, .25*(t > g5[0]-.5)*0+1.)

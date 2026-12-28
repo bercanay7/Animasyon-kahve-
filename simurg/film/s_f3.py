@@ -56,9 +56,9 @@ def kare_f7(t):
 # ------------------------------------------------------------------ Birlik: tek çizgi
 _K = {}
 def cevre(tr, k, n=16, N=72):                                                            # kuşun dış çizgisi, gagadan başlayıp dönen N nokta (sprite ekseninde)
-    if (tr, k) not in _K:
-        im = ucan(tr, (k+.5)/n); a = np.zeros((420, 520, 4), np.uint8); im.readPixels(skia.ImageInfo.Make(520, 420, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a, 520*4, 0, 0); m = cv2.morphologyEx((a[..., 3] > 128).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); C = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float); C = np.roll(C, -int(np.argmax(C[:, 0])), 0); s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[C, C[:1]], axis=0).T))]; q = np.linspace(0, s[-1], N+1); D = np.r_[C, C[:1]]; _K[(tr, k)] = np.stack([np.interp(q, s, D[:, 0]), np.interp(q, s, D[:, 1])], 1)-[260, 210]
-    return _K[(tr, k)]
+    if (tr, k, n, N) not in _K:
+        im = ucan(tr, (k+.5)/n); a = np.zeros((420, 520, 4), np.uint8); im.readPixels(skia.ImageInfo.Make(520, 420, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), a, 520*4, 0, 0); m = cv2.morphologyEx((a[..., 3] > 128).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)); C = max(cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0], key=cv2.contourArea)[:, 0].astype(float); C = np.roll(C, -int(np.argmax(C[:, 0])), 0); s = np.r_[0, np.cumsum(np.hypot(*np.diff(np.r_[C, C[:1]], axis=0).T))]; q = np.linspace(0, s[-1], N+1); D = np.r_[C, C[:1]]; _K[(tr, k, n, N)] = np.stack([np.interp(q, s, D[:, 0]), np.interp(q, s, D[:, 1])], 1)-[260, 210]
+    return _K[(tr, k, n, N)]
 NB = 36; _b = np.random.default_rng(17)
 def yerler():
     P = []

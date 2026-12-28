@@ -1,0 +1,22 @@
+{
+  "srt": "simurg.tr.srt",
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Kuşlar Simurg'un Kapısında Ne Gördü?",
+    "Zümrüdüanka'yı Aramaya Çıkan En Küçük Kuş",
+    "Zümrüdüanka: Kimsenin Görmediği Kuşun Peşinde"
+  ],
+  "kapak_yazilari": [
+    "İÇERİDE KİMSE YOK",
+    "BENİ SAYMAYIN",
+    "TEK BİR TÜY"
+  ],
+  "alt_bant": {
+    "durum": "BEKLİYOR",
+    "kanit": ""
+  }
+}
