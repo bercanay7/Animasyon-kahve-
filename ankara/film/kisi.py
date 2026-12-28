@@ -99,7 +99,7 @@ def cintemani(b, kirp, x0, y0, x1, y1, ad=120, col=ALTIN, zem=KIZIL, s=1., aci=0
 def bust(b, x, y, s=1., yon=1, col=KIZIL, desen=None, kurk=None, ic=FIL, kusak=ALTIN, cap=ALTIN, a=0., tohum=1, uz=520, mat='kadife', omuz=1.):
     """Başın altındaki gövde; (x,y) başın ortası. kurk: yaka kürkü rengi; desen: 'cinte' ya da None."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s*yon, s); e = b.dol; b.dol = e/max(.4, s*b.bas_olc)**.75; o = omuz
-    p = egri([(-58, 78), (-150*o, 122), (-222*o, 196), (-262*o, 330), (-276*o, uz, 's'), (262*o, uz, 's'), (246*o, 330), (206*o, 204), (128*o, 130), (62, 84)]); b.parca(p, col, mat, 6, 90, 44, pay=4)
+    q_ = min(330, uz-40); p = egri([(-58, 78), (-150*o, 122), (-222*o, 196), (-262*o, q_), (-276*o, uz, 's'), (262*o, uz, 's'), (246*o, q_), (206*o, 204), (128*o, 130), (62, 84)]); b.parca(p, col, mat, 6, 90, 44, pay=4)
     if desen == 'cinte': cintemani(b, p, -300, 90, 320, uz+40, 128, cap, col, .92)
     for q in ([(-205*o, 215), (-170*o, 340), (-190*o, uz)], [(-120, 190), (-96, 330), (-112, uz)], [(196*o, 230), (168*o, 350), (176*o, uz)], [(118, 210), (104, 340), (110, uz)]): b.kivrim(q, 34, 11, p)
     g = egri([(-34, 100), (4, 190), (12, uz, 's'), (44, uz, 's'), (40, 190), (52, 100)]); b.parca(g, ic, 'atlas', 9, 14, 6); [b.kivrim([(16, 200+i*46), (28, 206+i*46), (40, 200+i*46)], 8, -3, g) for i in range(8)]

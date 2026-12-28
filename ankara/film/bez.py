@@ -250,7 +250,7 @@ def arka_ciz(f, S=.25, bul_=0.):
     """Bezin arkasındaki ışığı çizer: f(c) 1920x1080 ölçüsünde; karanlıkta gölge, aydınlıkta ışık. Dönüş doğrusal float."""
     y = skia.Surface.MakeRaster(skia.ImageInfo.Make(int(W*S), int(H*S), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)); c = y.getCanvas(); c.clear(skia.ColorBLACK); c.scale(S, S); f(c); a = y.makeImageSnapshot().toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3].astype(np.float32)/255.; a = a*a
     return cv2.GaussianBlur(a, (0, 0), bul_*S) if bul_ else a
-def ruzgar(t, S=1., A=1., L=620., hiz=300., aci=.35, tohum=0., kay=6.):
+def ruzgar(t, S=1., A=1., L=620., hiz=300., aci=.35, tohum=0., kay=2.2):
     """Bütün bezi dolaşan esinti: (mx,my,yükseklik)."""
     w, h = int(round(W*S)), int(round(H*S)); q = .25; x, y = np.meshgrid(np.arange(int(w*q)+1, dtype=np.float32)/q/S, np.arange(int(h*q)+1, dtype=np.float32)/q/S); ca, sa = math.cos(aci), math.sin(aci); u = x*ca+y*sa; v = -x*sa+y*ca; k = 2*np.pi/L
     f = np.sin(k*(u-hiz*t)+1.3*np.sin(v*.0031+tohum+t*.35))+.55*np.sin(k*1.73*(u-hiz*1.15*t)+.9*np.sin(v*.0052+1.7+tohum)); g = .5+.5*np.sin(u*.0011-t*.45+tohum+.6*np.sin(v*.0017)); f = f*g*A; dh = 15*f; gx = cv2.Sobel(dh, cv2.CV_32F, 1, 0)/8*q; gy = cv2.Sobel(dh, cv2.CV_32F, 0, 1)/8*q; r = lambda a: cv2.resize(a, (w, h), interpolation=cv2.INTER_CUBIC)

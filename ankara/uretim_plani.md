@@ -22,6 +22,16 @@ Kullanıcı ilk denemenin karelerini görünce yönü beğenmedi: "şu an olduğ
 
 **Sıra:** 1) iki üç malzemeyi birer küçük kareyle yokla; 2) kazananla fil anının ve sakin bir gecenin tam boy, bitmiş gibi iki karesi; ikisi de `alti_film_kareler.jpg` yanında ezilmiyorsa geç; 3) bir geçişin sekiz karelik şeridi (`alti_film_gecisler.jpg` gibi); 4) bu ilk kareleri kullanıcıya göster (onay beklemeden sürdürerek); 5) RESİM satırlarını yeni malzemeye göre yaz; 6) pilot; 7) pilotla birlikte kredi sorusu.
 
+**Seçilen malzeme (28 Aralık gecesi): otağ bezi.** Örtmecenin malzemesi örtü. Tek fizik: ışık kabarıklığa çarpar ya da bezin arkasından geçer. Kod `film/`: `bez.py` (motor), `kisi.py`, `at.py`, `fil.py`, `yer.py`, `esya.py`, `oyuncu.py` (sabit yüz ve renkler), `mekan.py`, `dunya.py` (ışık halleri, geçişler). Üslup kareleri `uslup_fil.py`, `uslup_gece.py`; altı filmin yanında duruyor, kullanıcıya gösterildi.
+
+## Truva dersi (28 Aralık; kullanıcı: "En sevdiğim iş de bu arada truva. O da aklında bir yerde kalsın")
+Truva'yı en sevilen yapan görünüşü değil: video gerçekten dört kez dondu, izleyici kandı, film bunu yüzüne söyledi ve geri sarıp gösterdi. Ankara'da karşılığı:
+- **Güzel geçiş örtünün kendisidir.** Üç kardeşin gidişi (H02, I05, J05) her seferinde filmin en güzel geçişiyle kapanır: izleyici geçişe hayran kalırken biri örtülür. Bezin altında kabartısı bir an kalır, sonra düzleşir; üstünde küçük bir yama dikili kalır. Kullanıcının en sevdiği şey (geçişler) filmin hilesi olur.
+- **Fil borusu anahtar.** E04'te boru bir kelimeyi örter, izleyici onu gülerek hemen tamamlar. K'da söylenir: onu bir anda tamamladın; üç kez daha bir kelime örttüm, onları sormadın. Kullanıcının tek ricası böylece filmin kilidi olur.
+- **Geri sarma ve açma (K05-K07):** film o üç geçişe geri döner ve bu kez örtüyü kaldırır. K02 tek kesmedir, çünkü orada örtü yoktur.
+- **Adil ipucu:** her örtmecede ekranda gerçekten bir yama dikilir; dördü de baştan sona görünür. Altyazıda örtülen söz yamayla gösterilir (yalnız fil anında; ötekilerde altyazı temiz kalır, ipucu resimdedir).
+- Yapılacak: senaryonun E05, H02, I05, J05, K05-K08, O05-O06 satırları bu düzene göre yeniden yazılır; olgular değişmez.
+
 ## Kullanıcının istedikleri
 - "Kesinlikle tarih videosu", Osmanlı'nın kuruluşu gibi bir konu; "gerekirse 1 saatlik bile içerik yaparız". Konuyu bize bıraktı. Medici'de (19 dk) uzunluktan yorulduğunu söyledi: "Uzunluğu yordu kötü olduğundan değil."
 - **Tek ricası:** Bayezid filleri görünce kısa bir canlandırma: "Adam fil getirmiş a…" Karar onun (28 Aralık, "Böyle kalsın, fil borusu bastırsın"): son sözün üstüne filin borusu biner. Hemen ardından anlatıcı ciddi sesle bunu hiçbir kroniğin yazmadığını, ama otuz iki fili yazan biri olduğunu söyler. Açıklamaya canlandırma notu girer. Altyazıda da son söz açık yazılmaz (bizim önerimiz; yoksa boru boşa çalar).
