@@ -8,14 +8,14 @@ def yay(t, a, b, z=1.1): u = ln(t, a, b); return 1+(z+1)*(u-1)**3+z*(u-1)**2 if 
 def dus_(t, a, b): u = ln(t, a, b); return u*u
 # ---- önbellek
 _ON = {}; EN_COK = 9
-def onb(ad, S, f, k=1.):
+def onb(ad, S, f, k=1., pay=0):
     a = (ad, S, k)
     if a not in _ON:
         if len(_ON) >= EN_COK: _ON.pop(next(iter(_ON)))
-        b = Bez(S*k, saydam=True); f(b); _ON[a] = b.resim()
+        b = Bez(S*k, W+2*pay, H+2*pay, saydam=True); b.tasi(pay, pay); f(b); _ON[a] = b.resim()
     else: _ON[a] = _ON.pop(a)
     return _ON[a]
-def bas(b, ad, f, k=1., a=1., x=0., y=0.): b.koy(onb(ad, b.S, f, k), x, y, b.S*k, a)
+def bas(b, ad, f, k=1., a=1., x=0., y=0., pay=0): b.koy(onb(ad, b.S, f, k, pay), x-pay, y-pay, b.S*k, a)            # pay: kare dışına taşan kenar
 def kamera(b, x, y, z=1., a=0.): b.tasi(W/2, H/2); b.olc(z); b.don(a); b.tasi(-x, -y)
 def kaldir(b, p, h, blur=0.):
     """Parçayı yerden kaldırır: altına gölge düşer."""
@@ -38,7 +38,7 @@ def _arka(s):
     return _AR[k]
 AKSAM = isik_(nok=[(620, 560, 420, 620, (.60, .40, .22))], arka=(770, 330, 1350, ((255, 220, 130), (255, 140, 50), (130, 34, 24)), (0, .42, 1), 1.2))
 GECE_ = isik_((.42, -.72, .50), (.50, .60, .92), (.13, .165, .31), (.05, .05, .10), [], (1450, 235, 1150, ((150, 160, 215), (104, 124, 205), (26, 34, 90)), (0, .3, 1), .62), 1.25, parla=.8)
-SABAH = isik_((-.50, -.70, .58), (1.22, 1.10, .92), (.36, .38, .46), (.12, .09, .06), [], (960, 380, 1400, ((255, 236, 190), (250, 190, 140), (120, 130, 180)), (0, .4, 1), .85), 1.0)
+SABAH = isik_((-.50, -.70, .58), (1.10, .96, .78), (.27, .29, .38), (.12, .09, .06), [], (960, 380, 1400, ((255, 226, 170), (246, 160, 110), (90, 100, 160)), (0, .4, 1), .70), .92)
 OTAG = isik_((-.40, -.78, .55), (.95, .70, .44), (.24, .18, .20), (.10, .05, .03), [], (960, 120, 1500, ((255, 150, 80), (190, 50, 36), (60, 10, 20)), (0, .45, 1), .9), 1.1, parla=.7)
 KARA = isik_((-.2, -.80, .52), (.34, .30, .32), (.10, .09, .13), (.03, .02, .03), [], None, 1.1, parla=.9)
 OGLE = isik_((.30, -.80, .62), (1.38, 1.18, .86), (.36, .34, .36), (.16, .11, .06), [], (1300, 160, 1500, ((255, 240, 180), (246, 200, 110), (190, 120, 60)), (0, .4, 1), .75), .98)
@@ -113,4 +113,15 @@ def yazi(b, m, x, y, boy, col=ALTIN, u=1., mat='sirma', h=14, ara=0., orta=True,
             b.parca(p, col, mat, h, boy*.06, boy*.045, aci=1.25, ol=max(.55, boy/210)); b.kordon(p, kont or kar(col, FIL, .4), max(1.8, boy*.018), met=.8, h=1.6); b.restore()
         X += w
     return yer_
+__all__ = [n for n in globals() if not n.startswith('__')]
+def ustune(A, ust):
+    """Beş dizinin üstüne saydam bir Bez serer (bükmeden)."""
+    U = ust.dizi() if isinstance(ust, Bez) else ust; o = []; al = U[0][..., 3:4].astype(np.float32)/255.
+    for i in range(5):
+        if i == 1: o.append(A[1].astype(np.float32)*(1-al)+U[1].astype(np.float32))
+        else: o.append(np.clip(A[i].astype(np.float32)*(1-al)+U[i], 0, 255).astype(np.uint8))
+    return o
+def gecis(eski, yeni, S, u, L0, L1, ust=None, dlg=None, **k):
+    """dalga_gecis + ışık harmanı; ust: geçişin üstünde kalan nesne."""
+    A, d = dalga_gecis(eski, yeni, S, u, **k); A = A if ust is None else ustune(A, ust); return A, harman(L0, L1, sm(u, .15, .85)), d
 __all__ = [n for n in globals() if not n.startswith('__')]
