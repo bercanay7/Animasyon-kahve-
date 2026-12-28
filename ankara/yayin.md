@@ -90,5 +90,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, çel
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 12 saniye (11:04'ten sona). Ekranda bir el iğneyi uzatır, üstte boş bir kumaş şerit bekler: **şeridi ve iğneyi kapatma**, filmin son sorusu o. Video kutusunu sağdaki buluta, abone düğmesini sol alta koy.
+6. Bitiş ekranı: son 12 saniye (11:04'ten sona). El iğneyi bırakıp çekilir, iğne ortada asılı kalır, üstte boş bir kumaş şerit bekler: **şeridi ve iğneyi kapatma**, filmin son sorusu o. Video kutusunu sağdaki buluta, abone düğmesini sol alta koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.
