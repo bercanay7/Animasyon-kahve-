@@ -34,3 +34,5 @@
 ## Son çekim (28 Aralık)
 - 1080p60, 170 parça; altyazılı izleme sayfalarında baştan sona bakıldı. Açılıştaki kâğıt gelin kızın hayali olduğu için sarı saçlı yapıldı.
 - Tam boy sıçrama taraması on olay buldu; altı yer düzeldi (makaslı el, 0:39 kamera, 4:20 yosun, geri akışta her sayfada birden silinen figür). Kalanlar olayın kendisi: gemi çatlıyor, perde kapanıyor.
+- Teslim denetimi YouTube kopyasıyla: **GEÇTİ** (13 geçti, 3 uyarı, 2 sapma). 380 MB, 60 kare, −14,0 LUFS, tepe −1,2 dB, süre 11:21,6. "Donuk" uyarılarına bakıldı: saç, dalga ve kâğıt oynuyor; 0:48–0:51 boş oda bilerek duruyor (kimse yokken köşe kalkacak).
+- Bakılmayan: kulakla dinleme, Neon ve Carbon (kota 29 Aralık'a kadar dolu).
