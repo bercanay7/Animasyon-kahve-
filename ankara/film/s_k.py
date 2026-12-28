@@ -291,7 +291,7 @@ def sahne(t, S):
             u = sm(v, -.75, 0); w = sm(v, .15, .9); U = Bez(S, saydam=True); y = lerp(1500, 1120, min(1, u*1.5))+900*w; bo = lerp(0, 7.2, u)*(1-w)
             U.parca(egri([(-60, 1200, 's'), (-60, lerp(1200, -200, u)+1500*w, 's')]+[(x, lerp(1220, -160, u)+90*math.sin(x*.012+t*7)+1500*w) for x in range(100, 1900, 150)]+[(1980, lerp(1200, -200, u)+1500*w, 's'), (1980, 1200, 's')]), rgb('f2842a'), 'atlas', 80, 40, 20) if u > .1 and w < 1 else None
             for k in range(4 if w < 1 else 0):                                              # kat kat: her sıranın dibini öndeki dalga örter
-                yb = lerp(1300+60*k, 330+250*k, u)+1500*w; [alev(U, -40+260*i+130*(k % 2)+30*math.sin(i*2.+k), yb+24*math.sin(i*1.7+k), 2.7+.5*((i+k) % 3)*.6, t, i+20+10*k) for i in range(9)]; U.parca(egri([(-80, 1500+1500*w, 's'), (-80, yb-30, 's')]+[(x, yb-26+30*math.sin(x*.011+k*2+t*4)) for x in range(80, 1900, 140)]+[(2000, yb-30, 's'), (2000, 1500+1500*w, 's')]), (rgb('f2842a'), rgb('e8662a'), rgb('d9482a'), rgb('c23a24'))[k], 'atlas', 84+6*k, 30, 14)
+                yb = lerp(2050+60*k, 330+250*k, min(1, u*1.25)**.8)+1500*w; [alev(U, -40+260*i+130*(k % 2)+30*math.sin(i*2.+k), yb+24*math.sin(i*1.7+k), 2.7+.5*((i+k) % 3)*.6, t, i+20+10*k) for i in range(9)]; U.parca(egri([(-80, 1500+1500*w, 's'), (-80, yb-30, 's')]+[(x, yb-26+30*math.sin(x*.011+k*2+t*4)) for x in range(80, 1900, 140)]+[(2000, yb-30, 's'), (2000, 1500+1500*w, 's')]), (rgb('f2842a'), rgb('e8662a'), rgb('d9482a'), rgb('c23a24'))[k], 'atlas', 84+6*k, 30, 14)
             A = ustune(b.dizi(), U); q = u*(1-w); return A, harman(L, dict(KACIS_L, kr=(1.1, .9, .7), ort=(.44, .34, .30)), q), None
         return b, L, None
     if t < T4: b = Bez(S); k3(b, t); return b, KACIS_L, None

@@ -150,9 +150,10 @@ def kusatma(b, t, u):
     b.save(); b.tasi(0, 330*(1-u)); gen(b, 'kusat', _kusat, 2040, 640, .8, -60, 560); b.restore()
 def _kusat(b):
     r = _r(421); mizrak(b, np.linspace(10, 2030, 60)+r.uniform(-9, 9, 60), 420, 190, rgb('4a2c22'), 7, rgb('f4e4c0'), 12, .06, (rgb('b03a30'), rgb('8a2a30'), rgb('c0803a'))); [cadir(b, x, 446, .82, c, .5, i+3) for i, (x, c) in enumerate(((180, KIZIL), (560, rgb('c8b48e')), (1010, BORDO), (1450, rgb('c8b48e')), (1840, KIZIL)))]; P = [(-60, 440), (600, 424), (1300, 444), (2100, 426)]; q = tepe(b, P, rgb('8a7a48'), h=120, kabH=26); tarla(b, q, P, 122, rgb('9a8850'), rgb('74683e'), 10, 120, .85, .2)
-def sur_eli(b, x, y, t, yan=1, agirlik=None):
+def sur_eli(b, x, y, t, yan=1, agirlik=None, pa=1., ic=1.):
     """Kulenin mazgalından uzanan uzun kol; yüzü yok. Erguvan yen, sırma manşet; kimin olduğu yazmaz."""
-    kx, ky = KULE[yan]; X0, Y0 = kx, ky+76; b.save(); b.tasi(x, y); (agirlik or agirlik_altin)(b) if agirlik is not False else None; b.restore(); k = egri([(kx-76, ky+126, 's'), (kx-76, ky+10), (kx, ky-46), (kx+76, ky+10), (kx+76, ky+126, 's')]); b.parca(k, rgb('2a1c2c'), 'bez', 66, 12, -8); b.kordon(k, rgb('b4543a'), 9, h=5, met=0); hx, hy = x+yan*30, y-104; kol(b, [(X0, Y0), ((X0+hx)/2+yan*34, (Y0+hy)/2-46), (hx, hy)], 96, 66, rgb('6a3a7a'), 'atlas', 160, ten=rgb('d8a684'), els=2.5, manset=ALTIN, a=math.pi/2+yan*.55); b.parca(dik(kx-96, ky+108, kx+96, ky+136, 5), rgb('c0a878'), 'keten', 176, 9, 8, dokuH=.4)
+    kx, ky = KULE[yan]; X0, Y0 = kx, ky+76; b.save(); b.tasi(kx, ky+126); b.olc(1, max(.02, pa)); b.tasi(-kx, -ky-126);                  # mazgal açılır, kol içinden yükselir
+    b.save(); b.tasi(x, y); (agirlik or agirlik_altin)(b) if agirlik is not False else None; b.restore(); k = egri([(kx-76, ky+126, 's'), (kx-76, ky+10), (kx, ky-46), (kx+76, ky+10), (kx+76, ky+126, 's')]); b.parca(k, rgb('2a1c2c'), 'bez', 66, 12, -8); b.kordon(k, rgb('b4543a'), 9, h=5, met=0); b.restore(); hx, hy = x+yan*30, y-104; b.save(); (b.kirp(k), b.tasi(0, 230*(1-ic))) if ic < 1 else None; ic > .02 and kol(b, [(X0, Y0), ((X0+hx)/2+yan*34, (Y0+hy)/2-46), (hx, hy)], 96, 66, rgb('6a3a7a'), 'atlas', 160, ten=rgb('d8a684'), els=2.5, manset=ALTIN, a=math.pi/2+yan*.55); b.restore(); b.parca(dik(kx-96, ky+108, kx+96, ky+136, 5), rgb('c0a878'), 'keten', 176, 9, 8, dokuH=.4)
 def _kefe_ici(b, r, on):
     ry = r*.34
     if not on: b.parca(egri([(-r, 0, 's'), (-r*.8, r*.34), (0, r*.52), (r*.8, r*.34), (r, 0, 's')]), rgb('b98127'), 'sirma', 90, 40, 26, ol=.8); p = daire(0, 0, r, ry); b.parca(p, rgb('8a5a22'), 'sirma', 96, 30, -14, ol=.9); b.kordon(p, ALTIN, 11, h=6)
@@ -182,13 +183,14 @@ def _ic_taht(kim, s, k, y=1): return lambda b: (taht(b, -30, 40, s*.62, h=100), 
 def sahne3(b, t, y_=0.):
     """G03'ün son düzeni; t, G03'ün sonundan 3 sn sonrasına kadar çizilir."""
     g, E_ = T_gu(), T_el(); nf = math.sin(math.pi*ln(t, T_nf(), T_nf()+1.55))**1.3; e = egim(t); ac = yay(t, T_hs()-.25, T_hs()+.35, .8); el = None; kon = E_+.62
-    if t > E_-.35:                                                                          # el kuleden uzanır, ağırlığı bırakır, çekilir
-        if t < kon: u = sm(t, E_-.35, kon); Xk, Yk = kefe_yeri(1, egim(kon)); el = (lerp(1690, Xk+140, u), lerp(700, Yk+30, u)-150*math.sin(math.pi*u))
-        else: v = sm(t, kon+.30, kon+1.15); Xk, Yk = kefe_yeri(1, egim(kon)); el = (lerp(Xk+140, 1690, v), lerp(Yk+30, 690, v)-120*math.sin(math.pi*v)) if v < 1 else None
+    pa = sm(t, E_-.62, E_-.40)*(1-sm(t, kon+1.38, kon+1.62)); ic = sm(t, E_-.44, E_-.16)*(1-sm(t, kon+1.10, kon+1.40))
+    if t > E_-.62:                                                                          # el kuleden uzanır, ağırlığı bırakır, çekilir
+        if t < kon: u = sm(t, E_-.18, kon); Xk, Yk = kefe_yeri(1, egim(kon)); el = (lerp(1690, Xk+140, u), lerp(700, Yk+30, u)-150*math.sin(math.pi*u))
+        else: v = sm(t, kon+.30, kon+1.15); Xk, Yk = kefe_yeri(1, egim(kon)); el = (lerp(Xk+140, 1690, v), lerp(Yk+30, 690, v)-120*math.sin(math.pi*v)) if pa > .02 else None
     hk = ln(t, T_nf()+.35, T_nf()+1.35); ks = sm(t, T_kon()-.15, T_kon()+.55)*(1-sm(t, T_nf()-.25, T_nf()+.75)); surlu_sehir(b, t, nefes=nf, halk=hk); by = 1+.30*sm(t, g-.45, g+.3); kz = _ic_taht('suleyman', .62*by, 1.); ys = _ic_taht('mehmed', .62, 1., -1)
     def sag(q): ys(q); (q.save(), q.tasi(140, 30), agirlik_altin(q), q.restore()) if t >= kon else None
     terazi(b, t, e, kz, sag, ac); kusatma(b, t, ks)
-    if el: sur_eli(b, el[0], el[1], t, 1, None if t < kon else False)
+    if el: sur_eli(b, el[0], el[1], t, 1, (None if t < kon else False) if ic >= 1 or t >= kon else False, pa, ic)
 def KEFE(t=None): x, y = kefe_yeri(1, egim(t if t is not None else z_('H01')-1.15)); return x, y, KFR
 def son_kefe(b, t): sahne3(b, t)
 # ---- akış

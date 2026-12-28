@@ -149,7 +149,7 @@ def yesil_kol(b, t):
 def imparator_(b, t):
     a = sm(t, T_kac()+.9, T_kac()+1.5)
     if a <= 0 or t > T_ort()+1.2: return
-    e = max([0]+[1-abs(t-(T_yag(i)+.3))/.5 for i in range(4)]); sag = t > T_goz()+1.6; g = sm(t, T_ol()+.1, T_ol()+.6); X = 1340 if sag else 612; kp = sm(t, T_kac()+1.2, T_kac()+1.5)*(1-sm(t, T_yag(0)-.5, T_yag(0))); so = 1-sm(t, T_ort()+.2, T_ort()+1.2)
+    e = max([0]+[1-abs(t-(T_yag(i)+.3))/.5 for i in range(4)]); sag = t > T_goz()+1.6; g = sm(t, T_ol()+.1, T_ol()+.6); X = 1340+520*(1-sm(t, T_goz()+1.6, T_goz()+2.5)) if sag else 612-520*sm(t, T_goz()+.7, T_goz()+1.6); kp = sm(t, T_kac()+1.2, T_kac()+1.5)*(1-sm(t, T_yag(0)-.5, T_yag(0))); so = 1-sm(t, T_ort()+.2, T_ort()+1.2)
     X += 640*(1-so); boydan(b, 'imparator', X, 1010, .98, -1 if sag and so >= 1 else 1, ifade=dict(bak=(.8, .15-.6*e*(not sag)-.5*g*(1-sm(t, T_yik(), T_yik()+.4))), kas=.35+.4*e+.4*g, gul=.6*(1-g), goz=kirp_goz(t, T_kac()+2.2, T_yag(1)-.2, T_yag(3)+.9, T_yik()+.9)), kol1=((-30, 76), (lerp(30, 46, e), 108-16*e)), kol2=((lerp(40, 58, kp), lerp(76, 44, kp)), (lerp(12, 104, kp), lerp(118, 34, kp))), tut=(True, kp < .5), faz=t*9, yur=1.*(0 < so < 1), t=t)
 def yuruyen(b, t):
     """Duvar yıkılınca kapıdan çıkar, tahta yürür; ilk kez yüzü ışıktadır."""
@@ -194,9 +194,9 @@ def n3_isik(t):
     n = sm(t, T_goz()-.6, T_goz()+.5)*(1-sm(t, T_ol()-.3, T_yik()+.9)); L = harman(GUN, GECE_N, n); return harman(L, s_a.sur_isik(t), sm(t, T_ort()+1.5, T_ort()+3.6))
 def n12(b, t):
     """Yarık, alacakaranlık, Mehmed; sonra surlara koşu."""
-    c = ncam(t); b.save(); kamera(b, *c); d = sm(t, T_kay()+.35, T_cik()+.15); x1 = c[0]+960/c[2]
+    c = ncam(t); b.save(); kamera(b, *c); d = sm(t, T_kay()+.35, T_cik()+.92); d1 = sm(t, T_kay()+.35, T_cik()+.25); x1 = c[0]+960/c[2]
     if c[0]-960/c[2] < 2330:
-        if d < 1: b.save(); b.kirp(dik(-600, -500, 2600, 400)); bas(b, 'n_gok', _n_gok, pay=430) if d > 0 else None; b.save(); b.tasi(0, 470*d*d); b.save(); b.kirp(dik(-600, -900, 2600, 400)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore(); b.restore(); b.restore(); b.save(); b.kirp(dik(-600, 398, 2600, 1800)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore()
+        if d < 1: b.save(); b.kirp(dik(-600, -500, 2600, 400)); bas(b, 'n_gok', _n_gok, pay=430) if d > 0 else None; b.save(); b.tasi(0, 1500*d1**2.2); b.save(); b.kirp(dik(-600, -900, 2600, 400)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore(); b.restore(); b.restore(); b.save(); b.kirp(dik(-600, 398, 2600, 1800)); bas(b, 'm_kyer', s_m._klm_yer, pay=400); b.restore()
         else: bas(b, 'n_gok', _n_gok, pay=430)
         g = sm(t, T_cik()-.6, T_cik()+.9)
         if g > 0: bas(b, 'n_yer', _n_yer, pay=430, y=560*(1-g))

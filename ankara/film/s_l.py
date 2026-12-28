@@ -167,7 +167,7 @@ def yakub_(b, t, u4):
     X, Y = 4300, 470; g1 = sm(t, kel('L02', 'Yakub.')-.15, kel('L02', 'Yakub.')+.2)*(1-sm(t, kel('L02', 'haberi')-.1, kel('L02', 'haberi')+.3)); w0, w1, w2 = yikan(t); av = sm(t, w0, w1-.1)*(1-sm(t, w2, w2+.25)); yk = sm(t, w2+.20, w2+.45)
     ifd = dict(gul=1.2, cat=.28, bak=((.75*(1-g1)-.05*g1 if not sag else lerp(.8, .15, yk)), .35*(1-g1)*(1-sag)), goz=(1.08+.10*g1)*kirp_goz(t, y+.95, y+2.6, l3+.5, w2+.6)*(1-.95*av), kas=.25+.35*g1+.3*sag*(1-av), don=-.2*g1)
     if sag:
-        h = 1-(1-ln(t, don_-.05, don_+.50))**2.5; ko = konus(t, kel('L03', '"Gel'), s_('L03')); ba = sm(t, kel('L03', 'baban')-.1, kel('L03', 'baban')+.15); yarim(b, 'haberci', lerp(4380, 4850, h), 540-6*abs(math.sin(t*9))*(1-sm(t, don_+.4, don_+1.)), .98, -1, .10*ba, uz=700, agiz=max(ko, .18*(1-sm(t, don_+.4, don_+.8))), bak=(lerp(.7, .1, ba), lerp(0, .9, ba)), kas=.7, cat=-.3, goz=.95*kirp_goz(t, don_+.7))
+        h = 1-(1-ln(t, don_-.05, don_+.50))**2.5; ko = konus(t, kel('L03', '"Gel'), s_('L03')); ba = sm(t, kel('L03', 'baban')-.1, kel('L03', 'baban')+.15); h = 1-(1-ln(t, don_+.12, don_+.56))**2.5; yarim(b, 'haberci', lerp(4600, 4850, h), 540+820*(1-h)-6*abs(math.sin(t*9))*(1-sm(t, don_+.4, don_+1.)), .98, -1, .10*ba, uz=700, agiz=max(ko, .18*(1-sm(t, don_+.4, don_+.8))), bak=(lerp(.7, .1, ba), lerp(0, .9, ba)), kas=.7, cat=-.3, goz=.95*kirp_goz(t, don_+.7))
     b.save(); b.tasi(X, Y+5*math.sin(t*1.5)+12*av); b.olc(abs(yo) if False else 1, 1); yarim(b, 'yakub', 0, 0, 1.12, yo, (ba := .05*math.sin(t*1.1)-.06*g1+.10*av), uz=740, **ifd); gulus(b, 0, 0, 1.12, yo, ba, (.55+.45*max(g1, yk))*(1-av)*(1-.6*sm(t, l3+.1, l3+.4)*(1-yk)), -.2*g1); b.restore()
     if not sag: kx, ky = 3830, 800+5*math.sin(e)+300*(1-kf); kol(b, [(X-215, 720), (4040, 930+200*(1-kf)), (3912, ky-8)], 128, 82, YAK, h=66, ten=KIM['yakub']['y']['ten'], els=2.3, a=3.1, manset=rgb('2f6f7a')); kova(b, kx, ky+30, 1.02, .04*math.sin(e))
     else:
@@ -203,8 +203,9 @@ def _ic_golge(b, t, ic):
     b.restore()
 def yakub_gir(b, t):
     a, c = T_l4()+.55, z_('L04')+.45; u = ln(t, a, c); g = ln(t, c, c+.55)
-    if g >= 1 or t < a-.3: return
-    b.save(); b.kirp(egri([(TX4-92, TY4+14, 's'), (TX4-88, TY4-216), (TX4, TY4-272), (TX4+90, TY4-216), (TX4+94, TY4+14, 's')])) if g > .02 else None; x = lerp(610, TX4-6, u); boydan(b, 'yakub', x+10*g, TY4+34-34*g, .50*(1-.16*g), 1, faz=t*8.5, yur=.9*(u < 1 or g < .8), ifade=dict(gul=2., bak=(.8, 0), kas=.3, cat=.2), t=t); (b.boya(dik(TX4-140, TY4-400, TX4+140, TY4+60), (30, 8, 10), .9*sm(g, .2, .9)) if g > .2 else None); b.restore()
+    if t > c+1.0 or t < a-.3: return
+    b.kat(1-sm(t, c+.50, c+.95)); b.save();                                             # silueti kapının ışığında erir
+    b.kirp(egri([(TX4-92, TY4+14, 's'), (TX4-88, TY4-216), (TX4, TY4-272), (TX4+90, TY4-216), (TX4+94, TY4+14, 's')])) if g > .02 else None; x = lerp(610, TX4-6, u); boydan(b, 'yakub', x+10*g, TY4+34-34*g, .50*(1-.16*g), 1, faz=t*8.5, yur=.9*(u < 1 or g < .8), ifade=dict(gul=2., bak=(.8, 0), kas=.3, cat=.2), t=t); (b.boya(dik(TX4-140, TY4-400, TX4+140, TY4+60), (30, 8, 10), .9*sm(g, .2, .9)) if g > .2 else None); b.restore(); b.restore()
 def bekleyen(b, t):
     """Yakub'un atı kapıda bekler; içeri, sonra göğe bakar."""
     k = sm(t, T_boya()+1.0, T_boya()+2.0); u = 1-(1-ln(t, T_l4()+.55, z_('L04')+.1))**2; ku = max(0, math.sin(t*2.3))**6; at(b, lerp(330, 560, u), TY4+42, .54, 1, t*7*(u < 1), col=KULA, yele=rgb('4a2f1e'), yur=.8*(1-u), bas=.16-.42*k+.06*math.sin(t*.9), boyun=.22-.30*k, kulak=.3+.7*ku, ortu=rgb('2f6f7a'), dizgin=rgb('2f6f7a'), goz=.95*kirp_goz(t, z_('L04')+2.4, z_('L04')+3.9, T_boya()+.6)+.12*k, kuyruk=.25*math.sin(t*1.4), t=t, tohum=7)

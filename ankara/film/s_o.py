@@ -48,8 +48,15 @@ def kanun(b, t):
         for P in S_:
             if u <= 0: break
             n = min(len(P), u); u -= len(P); Q = ornek(P, 60)[:max(2, int(60*n/len(P)))]; b.ip(yol(Q), LACI, 10, 1., 4., .5); [b.ip(daire(P[j][0], P[j][1]-32, 2.6), LACI, 6, 1., 3., .4) for j in range(2, int(n)-1, 5)]; uc = Q[-1]
-    # el: ilk kez duraksamadan
-    ex, ey = uc if uc is not None else (1750, 452); gi, ci = sm(t, a-1.2, a-.1), sm(t, z+.05, z+.9); dk = 16*math.sin(t*21)*(a < t < z); X, Y = ex+700*(1-gi)+760*ci, ey+640*(1-gi)+520*ci
+    # el: ilk kez duraksamadan; satır sonundan başına sıçramaz, kayar
+    def yer(q):
+        v = ln(q, a, z)*N_
+        for S_ in KSY:
+            for P in S_:
+                if v <= len(P): return ornek(P, 60)[min(59, int(60*max(v, 0)/len(P)))]
+                v -= len(P)
+        return P[-1]
+    Q_ = [yer(t+.025*i) for i in range(-4, 5)]; ex, ey = sum(p[0] for p in Q_)/9, sum(p[1] for p in Q_)/9; gi, ci = sm(t, a-1.2, a-.1), sm(t, z+.05, z+.9); dk = 16*math.sin(t*21)*(a < t < z); X, Y = ex+700*(1-gi)+760*ci, ey+640*(1-gi)+520*ci
     # mühür: "Uygundur"
     m = T_('O01', 'Uygundur')
     if t > m-.32:

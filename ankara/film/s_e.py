@@ -43,9 +43,9 @@ def dikili(b, kim, x, y, s, u, col, yon=1):
 def sancak(b, x, y, s, col, t, yon=1, boy=560, h=44, ruz=1.):
     """Uzun gönderde çatal uçlu sancak, tek sırma şemse."""
     b.save(); b.tasi(x, y); b.olc(s*yon, s); b.don(.02*math.sin(t*1.7+x)); b.parca(serit(np.linspace([0, 0], [0, -boy], 10), 12), rgb('7a4a26'), 'iplik', h, 5, 5, aci=1.57); b.parca(yaprak(0, -boy+6, -1.57, 52, 13), ALTIN, 'sirma', h+6, 8, 7); w = [12*ruz*math.sin(t*3.6+i*1.15) for i in range(6)]; f = egri([(6, -boy+34, 's'), (80, -boy+38+w[0]), (170, -boy+26+w[1]), (290, -boy+46+w[3], 's'), (216, -boy+104+w[2]), (300, -boy+166+w[4], 's'), (170, -boy+170+w[1]), (80, -boy+182+w[0]), (6, -boy+178, 's')]); b.parca(f, col, 'atlas', h+8, 22, 14); [b.kivrim([(60+62*i, -boy+36), (54+62*i, -boy+110+w[i]), (60+62*i, -boy+176)], 22, 10, f) for i in range(3)]; b.kordon(f, ALTIN, 6); [b.parca(daire(X_, -boy+Y_+w[1], 17), ALTIN, 'sirma', h+22, 9, 9, ol=.7) for X_, Y_ in ((92, 128), (146, 124), (118, 80))]; b.restore()
-def takim(b, x, y, s, yon, t, hiz, n=4, ren='os', tohum=1):
+def takim(b, x, y, s, yon, t, hiz, n=4, ren='os', tohum=1, kon=None):
     """Arkadan gelen seçme atlılar."""
-    for i in range(n): X = x-yon*(150+118*i)*s; Y_ = y+(-26 if i % 2 else 22)*s; f = int((t*hiz+i*1.3) % 4) if hiz > .2 else (i % 2)*2; hp = -8*abs(math.sin((t*hiz+i*1.3)*math.pi/2))*(hiz > .2); im = atlicik((i+tohum) % 3, b.S, ren, f); b.save(); b.tasi(X, Y_+hp); b.olc(1.75*s*yon, 1.75*s); b.koy(im, -112, -238, b.S*1.15); b.restore()
+    for i in range(n): X = x-(yon if kon is None else kon)*(150+118*i)*s; Y_ = y+(-26 if i % 2 else 22)*s; f = int((t*hiz+i*1.3) % 4) if hiz > .2 else (i % 2)*2; hp = -8*abs(math.sin((t*hiz+i*1.3)*math.pi/2))*(hiz > .2); im = atlicik((i+tohum) % 3, b.S, ren, f); b.save(); b.tasi(X, Y_+hp); b.olc(1.75*s*yon, 1.75*s); b.koy(im, -112, -238, b.S*1.15); b.restore()
 def _kopus(t, a): return ln(t, a, a+.55)
 def ova_(b, t, baba=True):
     T, T1, Ts, Tm, Ti, Tb, Tt = T0(), T_in(), T_sul(), T_meh(), T_isa(), T_bab(), T_tep()
@@ -68,17 +68,17 @@ def ova_(b, t, baba=True):
             if 0 < u < 1: bulut(b, X+yo*k*(-40+190*i+120*u), y-12*i, k*(.32+.34*sm(u, 0, .6)), rgb('e8ac62'), .7*sm(u, 0, .12)*(1-sm(u, .4, 1)), tohum=i+350, ic=rgb('f8dca0'), h=50)
     # İsa (arkada, batıya)
     g = git(Ti+.30, 620); X = ISX-g; yf = dn(Ti+.10); hz = 9 if g > 0 else 0
-    if X > -1100: takim(b, X+20, 852, .60, -1 if g > 0 else 1, t, 7 if g > 0 else 0, 3, tohum=2); sancak(b, X+(70 if g == 0 else 90), 842, .74, ISA, t, 1, h=30, ruz=1+(g > 0)); atli(b, 'isa', X, 858, .74, yf, t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=KIR, yele=rgb('6a5a50'), boyun=.1), ifade=dict(bak=(-.8 if g == 0 else .5, 0), kas=.4, goz=kirp_goz(t, Ti-.3)), bin=dict(pelerin=kar(ISA, SIYAH, .25), ruz=1.*(g > 0)), t=t)
+    if X > -1100: takim(b, X+20, 852, .60, yf, t, 7 if t > Ti+.10 else 0, 3, tohum=2, kon=1-2*sm(t, Ti+.10, Ti+.95)); sancak(b, X+70+20*min(1, g/90), 842, .74, ISA, t, 1, h=30, ruz=1+(g > 0)); atli(b, 'isa', X, 858, .74, yf, t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=KIR, yele=rgb('6a5a50'), boyun=.1), ifade=dict(bak=(-.8 if g == 0 else .5, 0), kas=.4, goz=kirp_goz(t, Ti-.3)), bin=dict(pelerin=kar(ISA, SIYAH, .25), ruz=1.*(g > 0)), t=t)
     toz((Ti+.2, ISX, -1, 846, .62))
     # ortada baba
     hu = math.sin(t*1.6); ba = lerp(-.9, .9, sm(t, Tm-.2, Tm+.3)); ba = lerp(ba, .5, sm(t, Ti, Ti+.3)); ba = lerp(ba, -.7, sm(t, Tb+1.6, Tb+1.9)); ba = lerp(ba, .8, sm(t, Tb+2.7, Tb+3.))
     if baba: atli(b, 'bayezid', BX, BY, .92, 1, 0, 0, at_=dict(bas=.10+.05*hu+.12*sm(t, Tb+1.2, Tb+2.4), boyun=.10+.10*sm(t, Tb+1.2, Tb+2.6), kulak=.3*max(0, math.sin(t*2.7)), kuyruk=.3*hu), ifade=dict(bak=(ba, .05), kas=.45, cat=.2, goz=kirp_goz(t, Tb+.8, Tb+2.2, Tb+3.3)-.10*sm(t, Tb+1.5, Tb+3)), bin=dict(pelerin=KOYUY, ruz=.5), t=t)
     # Mehmed: genç; atının dizginini lalası çeker
     g = git(Tm+.55, 600); X = MHX+g
-    if X < 3300: takim(b, X-60, 906, .74, 1, t, 7 if g else 0, 3, tohum=1) if g else takim(b, X+330, 906, .74, -1, t, 0, 2, tohum=1); sancak(b, X-84, 900, .90, MEH, t, 1, h=34, ruz=1+(g > 0)); yf = s_d.donus(t, Tm+.18, .34)*-1; atli(b, 'mehmed', X, 906, .92, yf, t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=AL, yele=SIYAH, boyun=.05), ifade=dict(bak=(.8 if g == 0 else -.4, .05), kas=.7, cat=-.4, goz=1.1*kirp_goz(t, Tm+.1)), bin=dict(pelerin=kar(MEH, SIYAH, .3), ruz=1.*(g > 0)), t=t)
+    if X < 3300: mk = sm(t, Tm+.18, Tm+1.10); takim(b, X+lerp(330, -60, mk), 906, .74, -s_d.donus(t, Tm+.30, .34), t, 7 if t > Tm+.18 else 0, 3, tohum=1, kon=2*mk-1); sancak(b, X-84, 900, .90, MEH, t, 1, h=34, ruz=1+(g > 0)); yf = s_d.donus(t, Tm+.18, .34)*-1; atli(b, 'mehmed', X, 906, .92, yf, t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=AL, yele=SIYAH, boyun=.05), ifade=dict(bak=(.8 if g == 0 else -.4, .05), kas=.7, cat=-.4, goz=1.1*kirp_goz(t, Tm+.1)), bin=dict(pelerin=kar(MEH, SIYAH, .3), ruz=1.*(g > 0)), t=t)
     # Süleyman: önde, en büyük sancak
     g = git(Ts+.12, 640); X = SX-g
-    if X > -1500: takim(b, X+30, 930, .86, 1 if g == 0 else -1, t, 7 if g else 0, 4); sancak(b, X+110, 912, 1.0, SUL, t, 1, h=40, ruz=1+(g > 0)); atli(b, 'suleyman', X, 922, 1.04, dn(Ts-.12), t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=YAGIZ, yele=rgb('14101a'), boyun=.06, ortu=rgb('6e2a1e')), ifade=dict(bak=(.8 if t < Ts-.8 else -.5, .1 if t < Ts-.8 else .4), cat=.3, kas=.1, goz=1.12*kirp_goz(t, T1+.6, Ts-.8)), bin=dict(pelerin=kar(SUL, SIYAH, .3), ruz=1.*(g > 0)), t=t)
+    if X > -1500: takim(b, X+30, 930, .86, dn(Ts-.02), t, 7 if t > Ts-.12 else 0, 4, kon=1-2*sm(t, Ts-.12, Ts+.80)); sancak(b, X+110, 912, 1.0, SUL, t, 1, h=40, ruz=1+(g > 0)); atli(b, 'suleyman', X, 922, 1.04, dn(Ts-.12), t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=YAGIZ, yele=rgb('14101a'), boyun=.06, ortu=rgb('6e2a1e')), ifade=dict(bak=(.8 if t < Ts-.8 else -.5, .1 if t < Ts-.8 else .4), cat=.3, kas=.1, goz=1.12*kirp_goz(t, T1+.6, Ts-.8)), bin=dict(pelerin=kar(SUL, SIYAH, .3), ruz=1.*(g > 0)), t=t)
     toz((Ts, SX, -1, 915, 1.)); toz((Tm+.45, MHX, 1, 915, 1.))
     b.restore(); return cx, cy, z
 IKINDI = isik_((-.40, -.72, .58), (1.34, 1.08, .72), (.34, .30, .30), (.16, .10, .05), [], (1330, 300, 1600, ((255, 236, 170), (252, 186, 100), (190, 100, 60)), (0, .42, 1), .85), 1.04, ruz=.55)

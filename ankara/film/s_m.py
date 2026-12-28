@@ -91,7 +91,8 @@ def sayfa(b, t, S):
     if k > 0:
         u = 3*(1-g)
         if u > .02: katli(b, None, S, u)
-        else: _mektup_yuz(b, t)
+        else:
+            al = sm(t, T_ac()+.54, T_ac()+.95); kagit(b, 60, 1.) if al < 1 else None; b.kat(al); _mektup_yuz(b, t); b.restore()
     else: b.parca(dik(-14, -14, 1934, 1094), KAG, 'keten', 60, 10, 4); b.save(); b.kirp(dik(0, 0, 1920, 1080)); b.koy(son_gok(S), 0, 0, S); b.restore(); [b.kivrim(P, 26, z_*14) for P, z_ in (([(1920, 540), (616, 0)], 1), ([(1920, 540), (616, 1080)], 1), ([(1920, 540), (0, 158)], -1), ([(1920, 540), (0, 922)], -1))]; b.kordon(dik(-2, -2, 1922, 1082), kar(KAG, SAFRAN, .4), 9, met=0)
     b.restore()
     if k < 0 and t < T_at()+.24:                                                           # kenarı tutan parmaklar
@@ -115,7 +116,11 @@ def okuyan(b, t):
 def _yakin(b):
     b.parca(tum(), rgb('8a2434'), 'kadife', 4, 1, 0, kal=1.3); [b.kivrim([(60+150*i, -60), (50+152*i, 500), (60+150*i, 1140)], 34, 18) for i in range(13)]; b.save(); b.tasi(960, 1420); b.olc(2.75); taht(b, 0, 0, 1., rgb('a3202c'), h=30); b.restore()
 def m12(b, t, S):
-    if T_cev()+.25 <= t < T_at()+.21: b.save(); kamera(b, *dkam(t)); okuyan(b, t); b.restore()
+    c = T_cev()
+    if c-.12 <= t < c+.40:                                                                  # mektup dönerken tahta yaklaşırız, arkasından Mehmed belirir
+        u = ln(t, c-.12, c+.40)**1.6; b.save(); kamera(b, 960, lerp(600, 470, u), 1.12*(2.2/1.12)**u); divan(b, t, sm(t, T_gol()+.05, T_gol()+1.05)); b.restore(); al = sm(t, c+.12, c+.40)
+        if al > 0: g = Bez(S); g.save(); kamera(g, 960, 540, 1.); okuyan(g, t); g.restore(); b.koy(g.resim(), 0, 0, S, al)
+    elif c+.25 <= t < T_at()+.21: b.save(); kamera(b, *dkam(t)); okuyan(b, t); b.restore()
     else: b.save(); kamera(b, *dkam(t)); divan(b, t, sm(t, T_gol()+.05, T_gol()+1.05)); b.restore()
     if T0()+.9 <= t < T_ac(): okucu(b, t, S)
     elif T_ac() <= t < T_at()+.6: sayfa(b, t, S)

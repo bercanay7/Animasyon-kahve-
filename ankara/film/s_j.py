@@ -82,7 +82,9 @@ def sehir(b, t, el, gx, gy):
         k = egri([(170, 470, 's'), (174, 400), (220, 340), (290, 316), (360, 340), (406, 400), (410, 470, 's')]); c.parca(dik(180, 440, 400, 560, 4), rgb('e2cda0'), 'keten', 27, 14, 8, dokuH=.4); c.parca(k, rgb('7f96a8'), 'kadife', 30, 60, 34); [c.dikis(egri([(290+z*110, 462), (290+z*88, 390), (290, 322)], False), rgb('dfe8ea'), 10, 9, 3) for z in (-1, -.5, 0, .5, 1)]; c.parca(daire(290, 306, 13), ALTIN, 'sirma', 40, 8, 8)
         [c.parca(p, TS, 'keten', 44, 7, 6, dokuH=.4) for p in s_a._dis(c, -60, 620, 690, 32, 34)]; c.parca(yol([(-60, 690), (620, 690), (640, 900), (-60, 900)], True), TS, 'keten', 44, 18, 9, dokuH=.45); [c.dikis(yol([(-60, y), (630, y)]), kar(TS, SIYAH, .3), 24, 9, 3, faz=y) for y in (740, 790, 840)]; [(c.parca(dik(x-46, 640, x+46, 910, 3), kar(TS, FIL, .25), 'keten', 52, 14, 9, dokuH=.45), [c.parca(p, kar(TS, FIL, .25), 'keten', 52, 6, 6, dokuH=.4) for p in s_a._dis(c, x-52, x+52, 640, 22, 24)]) for x in (90, 330, 590)]
     bas(b, 'bsehir', f, 1.2, pay=60); yarim(b, 'imparator', 470, 560, .60, 1, .04*math.sin(t*1.1), uz=130, bak=(.9, .4), cat=.2, gul=.5*sm(t, T_('J03', 'hesap')-.3, T_('J03', 'hesap')+.2), kas=.3, agiz=0); bas(b, 'bon', lambda c: ([c.parca(p, TS, 'keten', 64, 7, 6, dokuH=.4) for p in s_a._dis(c, 384, 556, 690, 32, 34)], c.parca(dik(376, 688, 560, 760, 3), TS, 'keten', 64, 14, 9, dokuH=.45)), 1.2, pay=60)
-    if el > 0: kol(b, [(540, 660), (lerp(600, 820, el), lerp(720, 560, el)), (lerp(580, gx-20, el), lerp(690, gy-360, el))], 74, 48, KIM['imparator']['kaf'], h=90, ten=KIM['imparator']['y']['ten'], manset=rgb('7a2036'), els=2.0)
+    b.restore()
+def sehir_kol(b, t, el, gx, gy):
+    b.save(); kol(b, [(540, 660), (lerp(600, 820, el), lerp(720, 560, el)), (lerp(580, gx-20, el), lerp(690, gy-360, el))], 74, 48, KIM['imparator']['kaf'], h=90, ten=KIM['imparator']['y']['ten'], manset=rgb('7a2036'), els=2.0)
     b.restore()
 def j3(t, S):
     a, gc, ku, im, gm, hs = z_('J03'), T_('J03', 'geçti'), T_('J03', 'kuşatınca'), T_('J03', 'imparator'), T_('J03', 'gemilerle'), T_('J03', 'hesap'); T4 = T_4(); A = s_h.deniz_(S, t, 452, .35, par=0, gokf=lambda b: bas(b, 'bgok', _b_gok), ton2=rgb('8fc0d0')); U = Bez(S, saydam=True); s_h.marti(U, t, 4, y0=90, y1=300); bas(U, 'bkiyi', _b_kiyi, 1., pay=100)
@@ -98,12 +100,12 @@ def j3(t, S):
     if kz > 0:
         for i in range(6): x = -110+96*i+(-420)*(1-sm(t, ku-1.1+.06*(5-i), ku-.25+.06*(5-i))); yaya(U, x, 1040+16*(i % 2), .62, 1, MUS, i+50, t, faz=t*7+i, yur=1-kz, on=lambda c: igne(c, 84, -10, 470, .05+.05*math.sin(t*6+i)*kz, 9, h=60)) if False else None
     el = sm(t, im-.1, gm-.35)*(1-sm(t, gm+.45, gm+1.0)); ind = sm(t, im-.05, gm+.10); gx0, gy0 = 1230, 900; sail = max(0, t-gm-.55); gx = gx0-min(1500, 40*sail+72*sail**2); gy = gy0-430*(1-ind)
-    sehir(U, t, 0, gx, gy) if el <= 0 else None
+    sehir(U, t, 0, gx, gy); sc = sm(t, im-.1, gm-.35)**.8                 # gemi elin içinde büyür, suya konur
     if kz > 0:
         for i in range(6): x = -60+100*i-520*(1-sm(t, ku-1.1+.06*(5-i), ku-.2+.06*(5-i))); yaya(U, x, 1100+18*(i % 2), .74, 1, MUS, i+50, t, faz=t*7+i, yur=(1-kz), ifade=dict(bak=(.8, -.5)), kol2=((56, 30), (92, -10+14*math.sin(t*8+i)*kz)), on=lambda c, i=i: igne(c, 96, 40+14*math.sin(t*8+i)*kz, 430, .06, 9, h=70))
     if t > im-.1: 
-        ic_ = lambda c: (c.save(), c.kirp(yol([(-400, -900), (400, -900), (400, -20), (-400, -20)], True)), boydan(c, 'mehmed', -96, 92, .56, 1, ifade=dict(bak=(.7, 0), gul=.3), t=t), c.restore()); U.save(); bin_ = sm(t, gm+.2, gm+.55); gemi(U, gx, gy, 1.0, -1, t, rgb('6a4430'), FIL, MEH, icinde=ic_ if bin_ > .5 else None, flama=MEH); U.restore()
-        if el > 0: sehir(U, t, el, gx, gy)
+        ic_ = lambda c: (c.save(), c.kirp(yol([(-400, -900), (400, -900), (400, -20), (-400, -20)], True)), boydan(c, 'mehmed', -96, 92, .56, 1, ifade=dict(bak=(.7, 0), gul=.3), t=t), c.restore()); U.save(); bin_ = sm(t, gm+.2, gm+.55); gx_, gy_ = (gx, gy) if t > gm-.3 else (lerp(580, gx-20, sm(t, im-.1, gm-.35))+20*sc, lerp(690, gy-360, sm(t, im-.1, gm-.35))+360*sc); gemi(U, gx_, gy_, max(.04, sc), -1, t, rgb('6a4430'), FIL, MEH, icinde=ic_ if bin_ > .5 else None, flama=MEH); U.restore()
+        if el > 0: sehir_kol(U, t, el, gx, gy)
     if t < gm+.5: q = sm(t, gm-.1, gm+.45); boydan(U, 'mehmed', lerp(1560, 1330, q), 930-90*math.sin(math.pi*q)-60*q, .56, -1, ifade=dict(bak=(.8, 0)), t=t, faz=t*8, yur=.6*math.sin(math.pi*q)) if q < 1 else None
     A = ustune(A, U)
     if ind > .98 and t < gm+1.4: u = t-(gm+.10); d = alan(S, lambda X, Y: 20*np.exp(-u*2.)*np.sin((np.hypot(X-gx0, (Y-gy0-10)*2.4)-430*u)/26.)*np.exp(-((np.hypot(X-gx0, (Y-gy0-10)*2.4)-430*u)/90.)**2)); A = yuk_ekle(A, d)
@@ -126,7 +128,7 @@ def gec_(t): return sm(t, z_('J05')-1.5, z_('J05')+.2)                          
 def j4(b, t):
     """Ülkenin önünde: Mehmed gelir, döner, yine gelir; Musa'nın atı batar."""
     a, y, dn, g, sp, yk, ge = z_('J04'), T_('J04', 'yenildi'), T_('J04', 'döndü'), T_('J04', 'geldi'), t_sap(), T_('J04', 'Yakalayıp'), T_('J04', 'getirdiler'); f = t*9.6; n5 = z_('J05')
-    bas(b, 'camur', _camur_yer, 1.2, a=sm(t, a-.6, a), pay=100)
+    bas(b, 'camur', _camur_yer, 1.2, a=sm(t, a-.6, a)*(1-sm(t, n5+.1, n5+1.9)), pay=100)
     # Mehmed ve yanındakiler (sağdan)
     mx = kd(t, (a-.75, 2500), (y-.05, 1150), (y+.35, 1230), (dn+.35, 1500), (dn+1.0, 2350), (g-.75, 2400), (g+.35, 1640), (sp-1.0, 1590), (sp+.4, 1600)); mv = donen(t, (0, -1), (y+.10, 1), (g-.8, -1), (9e9, -1)); vv = min(1., abs(mx-kd(t-.06, (a-.75, 2500), (y-.05, 1150), (y+.35, 1230), (dn+.35, 1500), (dn+1.0, 2350), (g-.75, 2400), (g+.35, 1640), (sp-1.0, 1590), (sp+.4, 1600)))/36.); yn = 1 if mv > 0 else -1; in_ = sm(t, yk-.3, yk+.25)
     sol = 1-sm(t, ge+.9, n5-.35); KAL = 6 if t > g-.8 else 2; REN = (MEH, MEH, BEY[0][3]['kaf'], BEY[1][3]['kaf'], BEY[2][3]['kaf'], rgb('4b5a50'))

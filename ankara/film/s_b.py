@@ -66,7 +66,7 @@ def b1(b, t, kav=True):
     z = math.exp(lerp(lerp(lerp(math.log(4.2), math.log(1.04), u), math.log(2.55), v), math.log(1.12), w))*(1+.06*g*(1-v)); cx = lerp(lerp(lerp(600, 900, u)+60*g, 1330, v), 960, w); cy = lerp(lerp(lerp(590, 560, u), 452, v), 640, w); b.save(); kamera(b, cx, cy, z); p = .92
     b.save(); b.tasi((cx-960)*.12, 0); bas(b, 'b1gok', _b1_gok, pay=430); b.restore(); nehir(b, t); bas(b, 'b1yer', _b1_yer, pay=430)
     for i, (x, y, L, c1, c2, a, d) in enumerate(BAN): t0 = kel('B01', 'Haçlı')+.15+d*1.25; e = ln(t, t0, t0+.62); q = e*e*(1+.10*math.sin(min(1, e)*3.14)); sn = .10*math.exp(-max(0, t-t0-.62)*6)*math.sin((t-t0)*20)*(e >= 1); flama(b, x, y, L, .06*math.sin(t*1.7+i)*(1-e)+(a-(sn*(1 if a > 0 else -1)))*q, c1, c2, t, i)
-    gz = kirp_goz(t, 41.6, 43.45); ac = sm(t, C_-.25, C_+.35); atli(b, 'bayezid', X, 905, 1.0, -1, 1.1+(2260-X)*.0125, 1-dur, at_=dict(col=YAGIZ, bas=.10+.42*sm(t, B-.2, C_+.2), boyun=.10+.10*sm(t, B, C_), ortu=rgb('7a1f2a'), kulak=.2, kuyruk=.2*math.sin(t*1.7)), ifade=dict(bak=(.55, lerp(.05, .95, sm(t, B+.35, B+.7))), goz=(1.+.16*ac)*gz, kas=.5*ac, cat=.35+.35*ac, agiz=.16*ac), bin=dict(pelerin=rgb('8c1c28'), ruz=.5, egil=.05*sm(t, B, C_)), t=t)
+    gz = kirp_goz(t, 41.6, 43.45); ac = sm(t, C_-.25, C_+.35); atli(b, 'bayezid', X, 905+620*sm(t, D-.60, D-.02)**1.4, 1.0, -1, 1.1+(2260-X)*.0125, 1-dur, at_=dict(col=YAGIZ, bas=.10+.42*sm(t, B-.2, C_+.2), boyun=.10+.10*sm(t, B, C_), ortu=rgb('7a1f2a'), kulak=.2, kuyruk=.2*math.sin(t*1.7)), ifade=dict(bak=(.55, lerp(.05, .95, sm(t, B+.35, B+.7))), goz=(1.+.16*ac)*gz, kas=.5*ac, cat=.35+.35*ac, agiz=.16*ac), bin=dict(pelerin=rgb('8c1c28'), ruz=.5, egil=.05*sm(t, B, C_)), t=t)
     if kav and w > 0: q = sm(t, D+.10, D+1.15); bas(b, 'b1kavuk', _b1_kavuk, y=lerp(760, 0, w)+900*q*q, pay=430)
     b.restore(); return cx, cy, z
 B1L = isik_((-.45, -.72, .52), (.98, .98, 1.04), (.27, .30, .38), (.08, .08, .08), [], (640, 60, 1500, ((206, 214, 236), (120, 140, 186), (40, 50, 84)), (0, .4, 1), .72), 1.10, parla=.6, ruz=.6)
@@ -230,7 +230,7 @@ def kosan(b, x, y, s, f, bb, t, ifade):
     b.save(); b.tasi(10, -440); b.don(-.13+.03*math.sin(f*2)); b.bas_olc = s; o = dict(K['y']); o.update(ifade); arka_sac(SARI, .35)(b, bb, 0); yuz(b, 0, 0, bb, **o); b.olc(bb); K['bas'](b); b.bas_olc = 1.; b.restore(); kol_(f, 0); b.restore(); b.dol = e
 def b6(b, t):
     """Atın önünde koşan oğlan; altından mevsimler geçer, bastığı yer yazı olur."""
-    cx, cy, z = b6_kam(t); b.save(); kamera(b, cx, cy, z); X = yol_x(t); b.save(); b.tasi((cx-960)*.5-.05*(X % 100000)*.4, 0); bas(b, 'b6gok', _b6_gok, pay=430); b.restore(); B = buyu(t); f = t*8.6
+    cx, cy, z = b6_kam(t); b.save(); kamera(b, cx, cy, z); X = yol_x(t); b.save(); b.tasi((cx-960)*.5-.02*max(0, X), 0); bas(b, 'b6gok', _b6_gok, pay=430); b.restore(); B = buyu(t); f = t*8.6
     if cy > 200:
         for i in range(4, -2, -1):
             x0 = i*1920-X-300

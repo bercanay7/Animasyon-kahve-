@@ -46,8 +46,12 @@ def f1_kam(t):
     """(cx, cy, z): kafes -> muhafızın yanında -> iki at arası."""
     a, c = sm(t, T_muh()-.55, T_muh()+.65), sm(t, T_ata()-.10, T_ata()+1.35); z = math.exp(lerp(lerp(math.log(KZ*lerp(1.0, .95, sm(t, T_ak(), T_muh()-.5))), math.log(1.95), a), math.log(1.15), c)); cx = lerp(lerp(0, -165, a), -80, c); cy = lerp(lerp(KUT[1], KUT[1]+36, a), 648, c); e = sm(t, T_2()-.45, T_2()+.55); return lerp(cx, -190, e), lerp(cy, KUT[1]+20, e), lerp(z, 1.72, e)
 def f1(b, t):
-    cx, cy, z = f1_kam(t); d = 118*max(0, t-T0()); g = T_ata()+.2; u = sm(t, T_muh()+.55, g); v = sm(t, kel('F01', 'başka')-.1, g+.35); f1_arka(b, t, cx, cy, z, d); b.save(); kamera(b, cx, cy, z); faz = t*4.6; [_koy_at(b, i % 3, 'ti', X, KY_-150+6*(i % 2), t, 1, 1.5, 5, i) for i in range(9) for X in [-1250+330*i+14*(t-T0())] if z < 2.4]; tahtirevan(b, 0, KY_, 1., 1, faz, 1., t, .55, perde=.35); b.save(); b.tasi(0, KY_+2.6*math.sin(2*faz)); b.don(.010*math.sin(2*faz+.6)); PARCA[0] & 2 and kafes(b, t, u, v, (lerp(0, -.7, sm(t, T_muh()+.2, T_muh()+.4)), lerp(0, .55, sm(t, T_muh()-1., T_muh()-.7)*(1-sm(t, T_muh()+.2, T_muh()+.4))))); b.restore()
-    [bulut(b, -900+640*i+30*math.sin(t*.4+i)-.5*(d % 1280), KY_+70+12*(i % 2), .8, rgb('b9b4c8'), .5, tohum=i+380, ic=rgb('e0d8e0'), h=60, en=1.6) for i in range(6)] if z < 3 else None; b.restore(); return muhafiz(b, t)
+    cx, cy, z = f1_kam(t); d = 118*max(0, t-T0()); g = T_ata()+.2; u = sm(t, T_muh()+.55, g); v = sm(t, kel('F01', 'başka')-.1, g+.35); f1_arka(b, t, cx, cy, z, d); b.save(); kamera(b, cx, cy, z); faz = t*4.6; at_g = 1-sm(z, 2.3, 4.2); (b.kat(at_g), [_koy_at(b, i % 3, 'ti', X, KY_-150+6*(i % 2), t, 1, 1.5, 5, i) for i in range(9) for X in [-1250+330*i+14*(t-T0())]], b.restore()) if at_g > .01 else None; tahtirevan(b, 0, KY_, 1., 1, faz, 1., t, .55, perde=.35); b.save(); b.tasi(0, KY_+2.6*math.sin(2*faz)); b.don(.010*math.sin(2*faz+.6)); PARCA[0] & 2 and kafes(b, t, u, v, (lerp(0, -.7, sm(t, T_muh()+.2, T_muh()+.4)), lerp(0, .55, sm(t, T_muh()-1., T_muh()-.7)*(1-sm(t, T_muh()+.2, T_muh()+.4))))); b.restore()
+    [bulut(b, -900+640*i+30*math.sin(t*.4+i)-.5*(d % 1280), KY_+70+12*(i % 2), .8, rgb('b9b4c8'), .5, tohum=i+380, ic=rgb('e0d8e0'), h=60, en=1.6) for i in range(6)] if z < 3 else None; b.restore(); cubuk_soner(b, t); return muhafiz(b, t)
+def cubuk_soner(b, t):
+    """Mızraktan dönen parmaklığın parlaklığı kafesin kendi rengine yavaşça iner."""
+    q = 1-sm(t, T_ak(), T_ak()+.55)
+    if q > .01 and t >= T_ak() and PARCA[0] & 2: b.kat(q); [igne(b, 960+cubuk_x(i)*KZ, -520, 2400, 0, 48, rgb('6b7388'), h=96) for i in range(8)]; b.restore()
 def f1_isik(t, m):
     if not m: return SAFAK
     x, y, u = m; return dict(SAFAK, nok=[(x, y, 170, 480, (.95*u, .56*u, .22*u))])
@@ -72,7 +76,7 @@ def _ayak_sehpa(b):
 HZ = dict(sakal=rgb('4a3428'), sakalt='kisa', sboy=.6, biyik=1., ten=rgb('c89070'), en=.98, burun=1.05, goz=.72, tohum=82)
 def T_kat(): return (z_('F02')+.35, kel('F02', 'öldü')-.05, kel('F02', 'öldü')+.70)          # iki kat, yastığa bırakış
 def f2(b, t, yak=0.):
-    T, (a1, a2, a3) = T_2(), T_kat(); so = sm(t, kel('F02', 'öldü')-.05, kel('F02', 'öldü')+.25); e = sm(t, T_yak()-.15, T_yak()+.85); c3 = sm(t, T_3()-.2, T_3()+1.35); cx, cy, z = lerp(-190, -130, e), KUT[1]+lerp(20, 40, e), lerp(1.72, 2.30, e)+.03*sm(t, T_yak()+.8, T_3()); cx, cy, z = f3_gec(t, cx, cy, z)
+    T, (a1, a2, a3) = T_2(), T_kat(); so = sm(t, kel('F02', 'öldü')-.05, kel('F02', 'öldü')+.25); e = sm(t, T_yak()-.15, T_yak()+.85); c3 = sm(t, T_3()-.2, T_3()+1.35); cx, cy, z = lerp(-190, -130, e), KUT[1]+lerp(20, 40, e), lerp(1.72, 2.30, e)+.03*sm(t, T_yak()+.8, T_3()); cx, cy, z = f3_gec(t, cx, cy, z) if t > T+.56 else f1_kam(t)
     b.save(); b.tasi(0, 10); bas(b, 'akgok', _ak_gok, pay=60); b.restore(); b.save(); kamera(b, cx*.8, lerp(cy, 620, .25), 1+(z-1)*.72); gen(b, 'akyer', _ak_yer, 2500, 1200, .8, -1250, 60); b.restore()
     b.save(); kamera(b, cx, cy, z); badem(b, -560, KY_-40, 1.05, 0, t); b.tasi(0, KY_); _ayak_sehpa(b); b.tasi(0, -KY_); es = sm(t, a1+.4, a1+1.1)*(1-sm(t, kel('F02', 'eliyle')-.05, kel('F02', 'eliyle')+.45)); kn = .30*es*(1+.22*math.sin(t*2.3)); b.save(); kp = skia.Path(); kp.addRect(skia.Rect.MakeLTRB(-196, 0, 196, KY_-352)); kp.addRect(skia.Rect.MakeLTRB(-166, KY_-353, 166, KY_+60)); kp.setFillType(skia.PathFillType.kWinding); b.kirp(kp); tahtirevan(b, 0, KY_, 1., 1, 0, 0, t, 0., perde=.35+.8*es, kalkik=kn); b.restore()
     # perdenin üstünde iki gölge: biri fısıldar, biri başka söyler
@@ -210,8 +214,8 @@ def sahne(t, S):
     if t < T3+1.05:                                                                         # tersi: bahar iki yandan gelir, atlar tahtırevana yanaşır
         u = ln(t, T3, T3+1.05); q = f2(b, t); g = Bez(S); PARCA[0] = 1; f3(g, t); PARCA[0] = 3; return iki_kanat(b, g, 1-sm(u)**.9, S, t, q), harman(f2_isik(q), BAHAR, sm(u, .1, .9)), None
     if t < T4: f3(b, t); return b, BAHAR, None
-    if t < T4+.75:                                                                          # tanıktan yükseliriz: yakın plan aşağı iner, ova açılır
-        u = sm(t, T4, T4+.75); b.save(); ufuk(b, t); b.restore(); f = Bez(S, saydam=True); k = u; f.save(); f.tasi(0, 1240*k); yer_on(f, t); f.restore(); return ustune(b.dizi(), f), BAHAR, None
+    if t < T4+1.:                                                                           # tanıktan yükseliriz: yakın plan aşağı iner, ova açılır
+        u = sm(t, T4+.24, T4+1.); b.save(); ufuk(b, t); b.restore(); es = 1-sm(t, T4, T4+.28); (lambda g: (f3(g, t), b.koy(g.resim(), 0, 0, S, es)))(Bez(S)) if es > .01 else None; f = Bez(S, saydam=True); k = u; f.save(); f.tasi(0, 1240*k); yer_on(f, t); f.restore(); return ustune(b.dizi(), f), BAHAR, None
     if t < Tp: ufuk(b, t); return b, BAHAR, None
     if t < Tp+.85:                                                                          # dikiş çizgisinden keten açılır
         u = ln(t, Tp, Tp+.85); ufuk(b, t); g = Bez(S); sayfa4(g, t); X, Y = izgara(S); Q = ornek(YOL, 200); yl = np.interp(X[0]/1., Q[:, 0], Q[:, 1])[None, :]; r = 1240*u*u; d = np.abs(Y-yl)+14*np.sin(X*.013)*min(1, r/200); m = cv2.GaussianBlur((d < r).astype(np.float32), (0, 0), 1.1*S)[..., None]; A = [np.where(m > .5, q, p) if i == 1 else (p*(1-m)+q*m+.5).astype(np.uint8) for i, (p, q) in enumerate(zip(b.dizi(), g.dizi()))]; kb = np.exp(-((d-r+20)/46)**2)*34*min(1, r/80); Gx, Gy = np.meshgrid(np.arange(X.shape[1], dtype=np.float32), np.arange(X.shape[0], dtype=np.float32)); return A, harman(BAHAR, KETEN, sm(u)), (Gx, Gy, (kb*S).astype(np.float32))

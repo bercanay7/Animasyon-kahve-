@@ -208,17 +208,19 @@ def d1(b, t):
         u1, u2 = sm(t, tc+.9, tc+1.9), sm(t, tc+.9, tc+1.9)
         def sal(q0): return math.sin(math.pi*ln(t, q0-.28, q0+.22))                            # atış
         kb = max(sal(M[1][0]), sal(M[3][0]-.02)); kt = max(sal(M[0][0]), sal(M[2][0])); o2 = max(of[1]*.7, sm(t, kel('D02', 'vermedi')-.3, kel('D02', 'vermedi')))
+        def dikil(x, y, k): b.tasi(x, y); b.olc(1+.35*(1-min(1, k)), max(.02, k)); b.tasi(-x, -y)          # otağ gibi yerden kabarır
+        kd = yay(t, tc+.62, tc+1.15, 1.1)
         def ikisi():
-            boydan(b, 'bayezid', lerp(360, 640, u1), 874, .97, 1, ifade=dict(bak=(.85, .1-.5*(0 < t-M[0][0] < .3)), cat=1.1*o2, kas=.2-.3*o2, goz=(1.+.12*o2)*kirp_goz(t, 133.0, 135.4, 137.1), agiz=konus(t, kel('D02', 'vermedi')-.25, kel('D02', 'vermedi')+.35)), faz=t*6, yur=.8*(0 < u1 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kb), lerp(52, 6, kb)), (lerp(108, 128, kb), lerp(-6, -66, kb))) if t > A else ((40, 74), (60, 132)), t=t, bas=.04*math.sin(t*1.3))
-            boydan(b, 'timur', lerp(1560, 1288, u2), 876, .96, -1, ifade=dict(bak=(.85, .1), cat=.4+.7*of[0], kas=.1, goz=(.8+.1*of[0])*kirp_goz(t, 132.6, 134.9, 138.5), agiz=konus(t, kel('D02', 'geri')-.2, kel('D02', 'istedi')+.3)), faz=t*6, yur=.8*(0 < u2 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kt), lerp(52, 6, kt)), (lerp(104, 124, kt), lerp(-6, -66, kt))) if t > A else ((40, 74), (60, 132)), t=t, bas=.03*math.sin(t*1.1+1))
+            b.save(); dikil(lerp(360, 640, u1), 874, kd); boydan(b, 'bayezid', lerp(360, 640, u1), 874, .97, 1, ifade=dict(bak=(.85, .1-.5*(0 < t-M[0][0] < .3)), cat=1.1*o2, kas=.2-.3*o2, goz=(1.+.12*o2)*kirp_goz(t, 133.0, 135.4, 137.1), agiz=konus(t, kel('D02', 'vermedi')-.25, kel('D02', 'vermedi')+.35)), faz=t*6, yur=.8*(0 < u1 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kb), lerp(52, 6, kb)), (lerp(108, 128, kb), lerp(-6, -66, kb))) if t > A else ((40, 74), (60, 132)), t=t, bas=.04*math.sin(t*1.3)); b.restore()
+            b.save(); dikil(lerp(1560, 1288, u2), 876, kd); boydan(b, 'timur', lerp(1560, 1288, u2), 876, .96, -1, ifade=dict(bak=(.85, .1), cat=.4+.7*of[0], kas=.1, goz=(.8+.1*of[0])*kirp_goz(t, 132.6, 134.9, 138.5), agiz=konus(t, kel('D02', 'geri')-.2, kel('D02', 'istedi')+.3)), faz=t*6, yur=.8*(0 < u2 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kt), lerp(52, 6, kt)), (lerp(104, 124, kt), lerp(-6, -66, kt))) if t > A else ((40, 74), (60, 132)), t=t, bas=.03*math.sin(t*1.1+1)); b.restore()
         # kaçanlar: önce soldan sağa, sonra sağdan sola; varınca sığındığının arkasına geçer
         for i in range(3):
             t0 = z_('D02')+.02+.34*i; u = ln(t, t0, t0+1.75)
-            if u > 0: x = lerp(470, 1452+74*i, u); kacak(b, x, 846+8*i, .60, 1 if u < 1 else -1, i, t, float(u < 1))
+            if u > 0: x = lerp(470, 1452+74*i, u); b.save(); dikil(x, 846+8*i, ln(u, 0, .13)); kacak(b, x, 846+8*i, .60, 1 if u < 1 else -1, i, t, float(u < 1)); b.restore()
         for i in range(2):
             t0 = kel('D02', 'kaçanlar')-.35+.36*i; u = ln(t, t0, t0+1.6)
-            if u > 0: x = lerp(1440, 474-84*i, u); kacak(b, x, 850+8*i, .60, -1 if u < 1 else 1, i+3, t, float(u < 1))
-        ikisi() if u1 > 0 else None; S_ = t_sap(); (etek(b, 760*(1-sm(t, S_-.42, S_-.02))) if t > S_-.45 else None)
+            if u > 0: x = lerp(1440, 474-84*i, u); b.save(); dikil(x, 850+8*i, ln(u, 0, .13)); kacak(b, x, 850+8*i, .60, -1 if u < 1 else 1, i+3, t, float(u < 1)); b.restore()
+        ikisi() if kd > .02 else None; S_ = t_sap(); (etek(b, 760*(1-sm(t, S_-.42, S_-.02))) if t > S_-.45 else None)
         if t > M[0][0]-.6:
             i = max([j for j in range(4) if t >= M[j][0]] or [-1])
             if i < 0: mektup(b, ET[0]-6, ET[1]-12, math.pi+.25, .55, 0)
@@ -239,7 +241,7 @@ def sahne(t, S):
     if t < T:
         b.save(); b.tasi(0, 1240*v); s_c.c2(b, t); b.restore(); L = s_c.c2_isik(t); k = sm(t, t_at()-.5, t_at()-.05)
         ia = k*(1-sm(t, t_at()+.25, t_at()+.7)); b.save(); b.tasi(0, 1240*v); (kol(b, [(560, 1090), (640, 930+300*(1-ia)), (696, 640+500*(1-ia))], 138, 88, KIM['bayezid']['kaf'], h=96, ten=KIM['bayezid']['y']['ten'], els=2.6, a=-1.35) if ia > 0 else None); b.restore()
-        if v > 0: b.save(); b.tasi(0, -1240*(1-v)); c4(b, t); b.restore()
+        if v > 0: b.save(); b.tasi(0, -1240*(1-v)); b.kirp(dik(-400, -400, W+400, 1240)); c4(b, t); b.restore(); b.kordon(yol([(-40, 1240*v), (W+40, 1240*v)]), ALTIN, 13*(v < 1)+.1, h=8)
         ucus(b, t); return b, harman(L, c4_isik(t), sm(v, .2, .9)), None
     if t < T_pen()+1.75:
         c4(b, t); L = c4_isik(t); q = t-t_kon(); return b, L, (halka(S, 960, 760, 40+900*q, 9*math.exp(-q*5)) if 0 < q < .7 else None)
