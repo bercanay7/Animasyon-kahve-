@@ -1,6 +1,8 @@
 """B: Niğbolu. Satırın mavisi Tuna olur; miğferler, kavuklar, ip, üç arkadaş, boyasız kol, koşan oğlan."""
 from ortak import *
+import s_a
 from s_a import _duvar, _kule
+from s_c import konus
 NEH = rgb('2f5590')
 def T0(): return z_('B01')-.95
 def T_nehir(): return T0()+1.35
@@ -190,6 +192,7 @@ def b3(b, t):
         if ya > 0: X, Y_ = lerp(XB-60, XB-505, ya)-28*vv, lerp(80, 545, ya)+42*vv; igne(b, X, Y_, 300, .62+.05*math.sin(t*3), 13, (238, 232, 216), h=120, ip_=CIG)
     b.restore(); return cx, cy, z
 IKI = dict(b2_isik(1e4)); IKI['ruz'] = .45
+B7_L = isik_((-.55, -.62, .60), (1.22, .98, .70), (.33, .29, .32), (.13, .08, .06), [], (330, 250, 1500, ((255, 226, 176), (226, 160, 128), (130, 92, 112)), (0, .4, 1), .6), 1.06, ruz=.45)
 def b3_isik(t): k = sm(t, t_dus4()-.4, t_dus4()+1.); return harman(IKI, isik_((-.30, -.68, .60), (1.30, 1.06, .74), (.33, .29, .30), (.13, .09, .05), [], (1400, 280, 1500, ((255, 246, 206), (252, 190, 116), (186, 100, 76)), (0, .45, 1), 1.0), 1.0, ruz=.45), k)
 # ---- B06: yıllarca koştu
 def T_kos(): return z_('B06')-.12
@@ -260,8 +263,36 @@ def yele_gecis(b, t):
     cx, cy, z = b3_kam(t); P, a = kol_yer(t); hx, hy = P[2]; F = lambda x, y: ((x-cx)*z+960, (y-cy)*z+540); kx, ky, kz = b6_kam(t); r = _r(166); on = sm(u, 0, .28)*(1-sm(u, .82, 1)); G = lambda x, y: ((x-kx)*kz+960, (y-ky)*kz+540); Y = yele_dunya(t)
     for i in range(54):
         v = i/53.; j = min(3, int(v*4)); fy = hy-40+27*j; o = 26*((v*4) % 1)-13; A = [F(hx+40+4*j, fy+o), F(hx+100, fy-6+5*j+o), F(hx+168-10*abs(j-1.5), fy+6*j-6+o*.6)]; q = ornek(Y, 60)[int(4+50*v)]; dl = r.uniform(70, 118); B = [G(q[0]+8, q[1]-6), G(q[0]-26, q[1]+24+8*math.sin(t*9+i)), G(q[0]-52-14*math.sin(t*8+i*.7), q[1]+dl)]; w = sm(u, .12+.18*r.random(), .62+.2*r.random()); b.ip(yol(ip_gez(A, B, w, 30, 24)), kar(kar(rgb('dcae86'), SIYAH, sm(w, .1, .6)), rgb('6a4a50'), .25*(i % 3 == 0)), lerp(24, 9, sm(w, 0, .5)), on, 4, .8)
+# ---- B07: oğlanın gözünden
+def T7(): return z_('B07')-.18                                                             # göz kapanır, onun gözüyle açılır
+def T7s(): return s_('B07')+.42
+def kapak_(t): return max(sm(t, q-.24, q-.03)*(1-sm(t, q+.05, q+.36)) for q in (T7(), T7s(), kel('B07', 'Etrafında')-.30))
+def goz_kapagi(b, u):
+    """İçeriden göz kapağı: iki koyu bez, kenarında kirpik."""
+    if u <= .005: return
+    for z in (-1, 1): y = 540+z*lerp(760, -26, u); e = lerp(260, 40, u); P = [(x, y-z*e*(1-((x-960)/1250)**2)+z*e) for x in np.linspace(-120, W+120, 15)]; p = egri([(-140, 540+z*1500, 's')]+[(a, c, 's') if i in (0, 14) else (a, c) for i, (a, c) in enumerate(P)]+[(W+140, 540+z*1500, 's')]); b.parca(p, rgb('3a1c1e'), 'kadife', 230, 60, 30); b.kordon(egri(P, False), rgb('1c0c10'), 13, h=6, met=0); [b.kordon(egri([(x, y_), (x+(x-960)*.03, y_-z*22), (x+(x-960)*.07, y_-z*38)], False), rgb('1c0c10'), 6, h=4, met=0) for x, y_ in ornek(P, 34)[1::2]]
+_B7 = (('bk0', 300, 470, .84, 1, 41), ('bk1', 1650, 452, .86, -1, 42), ('bk2', 640, 400, .98, 1, 43), ('bk3', 1300, 396, 1.0, -1, 44), ('bk4', 968, 352, 1.22, 1, 45))
+for i_, (k_, tn, sk_, st, bo, kf_, ks_, bs_) in enumerate((('bk0', 'c98f68', '3a2418', 'top', .5, '7a2a34', 'd9a441', lambda c: sarik(c, -4, -76, 100, 60, rgb('e4dac4'), rgb('7a2a34'), n=4, tepeh=30, tohum=41)), ('bk1', 'b67a52', '2a1a14', 'kisa', .6, '2f5a5e', 'c98a2e', lambda c: bork(c, False, rgb('efe6d2'), rgb('c9a24a'), 92, .98)), ('bk2', 'd8a67c', '5a3820', 'uzun', .5, '3f4f7a', 'a8322c', lambda c: bork(c, False, rgb('a8322c'), rgb('e8dcc0'), 92, 1.)), ('bk3', 'c08058', 'b8aa98', 'uzun', .6, '6a5a34', '2f6f74', lambda c: sarik(c, -4, -78, 108, 64, rgb('efe8d8'), rgb('2f6f74'), n=5, tepeh=34, tohum=44)), ('bk4', 'cc9068', '2c1c16', 'top', .75, '8a2230', 'd9a441', lambda c: bork(c, False, rgb('f2ead8'), rgb('d9a441'), 92, 1.02)))): KIM[k_] = dict(y=dict(sakal=rgb(sk_), sakalt=st, sboy=bo, biyik=1.1, ten=rgb(tn), en=1.0+.02*(i_ % 3), burun=1.0+.1*(i_ % 2), goz=.92, tohum=41+i_), bas=bs_, kaf=rgb(kf_), kusak=rgb(ks_), mat='kece', cap=ALTIN)
+def b7(b, t):
+    """Aşağıdan yukarı bakan göz: üstümüze eğilmiş beş yüz, anlaşılmayan sözler; sonra susup hepsi bize bakar."""
+    q = T7(); H_ = kel('B07', 'Herkes'); su = sm(t, H_-.30, H_-.02); ge = sm(t, q, s_('B07')+.4); sa = 1-su; kx, ky = 7*math.sin(t*1.3), 6*math.sin(t*2.1); b.save(); kamera(b, 960+kx, 540+ky-26*sm(t, q, q+1.2), 1.02+.085*ge+.02*math.sin(t*2.1)*0)
+    bas(b, 'b2gok', _b2_gok, pay=430); b.parca(daire(330, 250, 92), rgb('fff0c4'), 'atlas', 3, 40, 8); [igne(b, x, 760, 900, a, 13, (150, 140, 130), h=18, ip_=None) or b.parca(egri([(x+a*640-4, 180+y, 's'), (x+a*640+110+8*math.sin(t*3+x), 204+y), (x+a*640+4, 262+y, 's')]), c, 'atlas', 22, 12, 9) for x, a, y, c in ((120, .04, 20, rgb('a8402f')), (500, -.03, -40, rgb('c08a3a')), (1130, .03, -60, rgb('a8402f')), (1480, -.02, -20, rgb('c08a3a')), (1830, .03, 30, rgb('a8402f')))]
+    for i, (k, x, y, s, yon, to) in enumerate(_B7):
+        ko = konus(t, kel('B07', 'Etrafında')-.6+.17*i, H_-.25, 9.+i*1.3)*(.55+.45*math.sin(t*2.3+i*2.1) > .35); yb = (.55, .1, -.6, .7, -.35)[i]*math.sin(t*1.2+i)*sa; dy = 5*math.sin(t*1.5+i*1.3); b.save(); b.tasi(960, 1500); b.olc(1+.05*ge*(i == 4)); b.tasi(-960, -1500)
+        yarim(b, k, x+10*math.sin(t*.8+i), y+dy+18*su*(i == 4), s, yon, (.05*math.sin(t*1.7+i)*sa+(.05, -.05, .04, -.04, 0)[i])*yon, uz=900, bak=(lerp(yb, ((960-x)/960)*.42*yon, su), lerp(.18, .62, max(su, .35))), kas=lerp(.35+.3*ko, .15, su), cat=lerp(.15, .55, su), agiz=.75*ko*sa, goz=lerp(1., 1.12, su)*kirp_goz(t, q+.9+.37*i, q+2.6+.21*i)); b.restore()
+    # ağızlardan çıkan, okunmayan söz ipleri
+    for i, (x0, x1, y, to, c) in enumerate(((90, 520, 196, 61, '7a2a34'), (1390, 1800, 172, 62, '2f5a5e'), (690, 1010, 92, 63, '8a2230'))):
+        a = kel('B07', 'Etrafında')+.05+.42*i; u = sm(t, a, a+.95); c_ = sm(t, H_-.30+.06*i, H_+.10+.06*i)
+        if u <= 0 or c_ >= 1: continue
+        b.save(); b.tasi(-420*c_*(1 if i != 1 else -1), -160*c_); P = s_a.satir(x0, x1, y+6*math.sin(t*2+i), to, 1.25); n = max(1, int(len(P)*u+.99)); [b.ip(egri(q_, False), rgb(c), 10, 1-c_, 8, .6) for q_ in P[:n]]; b.restore()
+    # kendi elleri: ipli
+    y = 890+8*math.sin(t*1.9)-20*sm(t, q, q+.8); K = KIM['oglan']; tr = 2.4*math.sin(t*23)*(.4+.6*su)
+    for z in (-1, 1): kol(b, [(960+z*520, 1330), (960+z*330, 1180), (960+z*70+tr, y)], 210, 128, kar(K['kaf'], SIYAH, .10), 'kece', 170, ten=K['y']['ten'], manset=kar(K['kaf'], SIYAH, .4), els=3.3, a=-1.57-z*.50)
+    [b.kordon(egri([(960-170, y+58+22*j), (960, y+80+22*j), (960+170, y+58+22*j)], False), rgb('cdb486'), 19, h=10, met=0) for j in range(3)]; b.kordon(egri([(960, y+96), (1010, y+170), (1180, y+260)], False), rgb('cdb486'), 19, h=9, met=0); b.restore()
 def sahne(t, S):
     b = Bez(S); A, K = T_nehir(), T_kos()
+    if T7()-.26 < t < T7s()+.40:
+        ic = T7() < t < T7s(); b7(b, t) if ic else b3(b, t); goz_kapagi(b, kapak_(t)); return b, (B7_L if ic else b3_isik(t)), None
     if t < A+.22:
         murekkep(b, t) if t < A+.22 else None; L = s_a.a5_isik(t); u = ln(t, A-.12, A+.22)
         if u > 0: g = Bez(S, saydam=True); b1(g, t); f = Bez(S); [f.koy([im], 0, 0, S) for im in ()]; b.koy(g.resim(), 0, 0, S, u)

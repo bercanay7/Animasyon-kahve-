@@ -2,6 +2,7 @@
 from yardim import *
 import s_h
 from s_h import kf, kd, donen, yama_say, tul_
+from s_i8 import sahne8, olay8, T_ort, is_u
 T_ = lambda i, w, **k: kel(i, w, **k)
 def T0(): return s_h.T_i()
 # ---- I01: gölgelik ve sofra
@@ -48,7 +49,7 @@ def sehir_tabak(b, x, y, s, ne, t):
 def yudum(t): a = T_('I01', 'iyi'); return sm(t, a-.2, a+.3)*(1-sm(t, a+1.0, a+1.4))
 def i1(b, t, oda=True):
     T = T0(); a = T_('I01', 'Şairleri'); c = T_('I01', 'sofrası'); h = T_('I01', 'hamamı'); d = T_('I01', 'Bir ara'); br, an = T_('I01', "Bursa'yı"), T_('I01', "Ankara'yı"); al = T_('I01', 'aldı'); so = s_('I01')
-    cx, cy, cz = kf(t, (T+.6, (960, 540, 1.0)), (a-.5, (960, 560, 1.10)), (a+.1, (520, 560, 1.45)), (c-.2, (560, 570, 1.45)), (c+.35, (960, 700, 1.75)), (h-.2, (1010, 690, 1.75)), (h+.4, (1390, 520, 1.38)), (d-.1, (1360, 520, 1.36)), (d+.6, (960, 560, 1.22)), (so+.1, (960, 545, 1.16)), (so+1.1, (1010, 440, 2.6))); cx, cy, cz = sinir(cx, cy, cz, -40, 1960)
+    cx, cy, cz = kf(t, (T+.6, (960, 540, 1.0)), (a-.5, (960, 560, 1.10)), (a+.1, (520, 560, 1.45)), (c-.2, (560, 570, 1.45)), (c+.35, (960, 700, 1.75)), (h-.2, (1010, 690, 1.75)), (h+.4, (1390, 520, 1.38)), (d-.1, (1360, 520, 1.36)), (d+.6, (960, 560, 1.22)), (so+.1, (960, 545, 1.16)), (z_('I08')-.15, (965, 470, 1.86)), (T_ort()-.45, (965, 466, 1.92)), (T_ort()+.35, (960, 984, 3.7))); cx, cy, cz = sinir(cx, cy, cz, -40, 1960)
     b.save(); kamera(b, cx, cy, cz); bas(b, 'igok', _i_gok, 1.3, pay=60)
     if h-.9 < t < d+1.: k = sm(t, h-.7, h+.1)*(1-sm(t, d+.1, d+.8)); hamam_kubbe(b, 1880, 700+330*(1-k), t)
     bas(b, 'ibahce', _i_bahce, 1.2, pay=60); golgelik(b, t); so_ = .6+.4*math.sin(t*3.2); g = .55+.45*sm(t, T, T+1.); kah = max(sm(t, z_('I01')+.7, z_('I01')+1.1)*(1-sm(t, a, a+.5)), sm(t, al-.1, al+.2)); su = 7*abs(math.sin(t*10))*kah
@@ -80,7 +81,7 @@ def kayik(b, x, y, s, yon, t, kim='musa', ifade=None, kurek=True, kolk=0.):
     g = egri([(-400, -70, 's'), (-260, -34), (0, -18), (250, -36), (400, -96, 's'), (330, 10), (200, 62), (0, 74), (-220, 62), (-340, 14)]); b.parca(g, rgb('8a4e2a'), 'iplik', 60, 40, 24, aci=.02); b.kordon(egri([(-400, -70), (-260, -34), (0, -18), (250, -36), (400, -96)], False), ALTIN, 9, h=5); b.dikis(egri([(-360, -6), (-180, 24), (0, 32), (200, 24), (350, -14)], False), KEMIK, 16, 10, 4.4)
     if kurek: b.parca(serit(ornek([(-100+20*math.sin(w), -160+16*math.cos(w)), (-20, -30), (60-70*math.sin(w), 110-20*math.cos(w))], 12), np.linspace(13, 30, 12)), rgb('6a3d20'), 'iplik', 80, 6, 5, aci=1.2)
     b.ip(egri([(-420, 60), (-200, 84+4*math.sin(t*2)), (0, 88-4*math.sin(t*2)), (230, 82), (420, 48)], False), rgb('eef6f4'), 9, .95, 6., .5); b.restore()
-def T_2(): return s_('I01')+.35
+def T_2(): return s_('I11')+.35
 def i2(t, S):
     """Aynı deniz: Mehmed kıyıda, Musa kayıkta."""
     a, y, m, g, so = z_('I02'), T_('I02', 'yolladı'), T_('I02', 'Musa,'), T_('I02', 'bağlı'), s_('I02'); T3 = T_3(); cx, cy, cz = kf(t, (T_2(), (960, 540, 1.0)), (a+.4, (760, 560, 1.12)), (y-.6, (780, 560, 1.16)), (m-.4, (1120, 560, 1.12)), (m+.5, (1290, 640, 1.75)), (so, (1330, 640, 1.85)), (T3+.6, (1500, 610, 1.3))); cx, cy, cz = sinir(cx, cy, cz, 0, 1920)
@@ -268,10 +269,14 @@ def ortu2(b, t):
         g = u*u*(3-2*u); k = 1-u; dantel(b, x+90*k*math.sin(i), y-520*k*k, r*(1+.55*k), a+1.4*k, 34+130*k, i, min(1, u*4))
 def sahne(t, S):
     T = T0(); T2, T3, Th, T5, Tk, To = T_2(), T_3(), T_hm(), T_5(), T_ko(), T_or()
-    if t < T2+1.15:
+    if T_ort()-.05 < t < T2+1.15:                                                       # örtüdeki anı, sonra Amasya'daki sofra
+        A, L = sahne8(t, S); g = is_u(t)
+        if g < 1: b = Bez(S); i1(b, t); return [np.where(g > .5, p, k) if i == 1 else (k*(1-g)+p*g+.5).astype(np.uint8) for i, (p, k) in enumerate(zip(A, b.dizi()))], harman(SOFRA_L, L, g), None
+        if t > T2: A = A.dizi() if isinstance(A, Bez) else A; B, L2 = i2(t, S); u = ln(t, T2, T2+1.15); return tente(A, B, S, u, t, False), harman(L, L2, sm(u)), None
+        return A, L, None
+    if t < T2:
         b = Bez(S); i1(b, t); L = SOFRA_L
         if t < T+2.: return yelken_gir(b, t, S)
-        if t > T2: A, L2 = i2(t, S); u = ln(t, T2, T2+1.15); return tente(b.dizi(), A, S, u, t), harman(SOFRA_L, L2, sm(u)), None
         return b, L, None
     if t < T3+.8:
         A, L = i2(t, S)
@@ -299,11 +304,12 @@ def karla(A, B, S, u, t):
     m = np.clip(alan(S, lambda X, Y: (u*1.5-.25-(X*.00030+Y*.00012)+.10*np.sin(X*.006+Y*.004+t)+.06*np.sin(X*.013-Y*.011-t*2))*7), 0, 1)[..., None]; o = [np.where(m > .5, b_, a_) if i == 1 else (a_*(1-m)+b_*m).astype(np.uint8) for i, (a_, b_) in enumerate(zip(A, B))]; U = Bez(S, saydam=True); q = lerp(-500, 2500, u)
     for i in range(14): r = _r(696, i); x, y = q+r.uniform(-300, 300)-(i % 7)*0, -40+1160*((i*.618) % 1); bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), kar(rgb('f4f6f8'), rgb('dfe6f0'), r.random()), .93*math.sin(math.pi*min(1, max(0, u)))**.3, tohum=i+200, ic=rgb('ffffff'), h=70, n=6)
     return ustune(o, U)
-def tente(A, B, S, u, t):
+def tente(A, B, S, u, t, serit_=True):
     """Gölgeliğin tentesi iner, kareyi örter; ardında deniz vardır, tente yelken olup gider."""
     U = Bez(S, saydam=True); d, g = 1-(1-ln(u, 0, .46))**2.2, ln(u, .54, 1.)**1.7; dx, dy = 2500*g, -1480*(1-d); sis = 190*math.sin(math.pi*min(1, g*1.3)); r = 26*math.sin(t*5); U.save(); U.tasi(dx, dy)
     al = [(2160-200*i, 1190+(64 if i % 2 else 0)+10*math.sin(t*6+i)) for i in range(13)]; p = egri([(-200, -220, 's'), (960, -240), (2140, -220, 's'), (2170+sis, 480+r)]+al+[(-240, 1180, 's'), (-160+sis, 480+r)]); U.parca(p, FIL, 'keten', 60, 90, 50, kal=.6, dokuH=.8); U.save(); U.kirp(p)
-    [U.parca(egri([(-240+310*i, -260), (-85+310*i, -260), (-85+310*i+sis*.8, 480+r), (-85+310*i, 1300), (-240+310*i, 1300), (-240+310*i+sis*.8, 480+r)]), KIZIL, 'atlas', 66, 14, 4, kal=.6) for i in range(8)]; [U.kivrim([(x, -200), (x+sis, 480+r), (x+30, 1240)], 70, 20, p) for x in range(-100, 2200, 260)]; U.restore(); U.kordon(p, ALTIN, 13, h=6)
+    if not serit_: [U.dikis(egri([(-150+sis*.8, 480+r+z), (960, 1050+z), (2060+sis, 480+r+z)], False), KIZIL, 18, 12, 5) for z in (0, 26)]
+    [U.parca(egri([(-240+310*i, -260), (-85+310*i, -260), (-85+310*i+sis*.8, 480+r), (-85+310*i, 1300), (-240+310*i, 1300), (-240+310*i+sis*.8, 480+r)]), KIZIL, 'atlas', 66, 14, 4, kal=.6) for i in range(8 if serit_ else 0)]; [U.kivrim([(x, -200), (x+sis, 480+r), (x+30, 1240)], 70, 20, p) for x in range(-100, 2200, 260)]; U.restore(); U.kordon(p, ALTIN, 13, h=6)
     [U.parca(yaprak(al[i][0], al[i][1]+34, 1.57, 78, 15), ALTIN, 'sirma', 70, 9, 7) for i in range(1, 13, 2)]; U.restore(); return ustune(A if u < .5 else B, U)
 def iris(A, B, S, u):
     """Uzaktaki deniz şeridi büyür, öbür kıyı olur."""
@@ -319,5 +325,5 @@ def yelken_gir(b, t, S):
     return ustune(A, U), harman(L0, SOFRA_L, sm(t, T+.6, T+1.7)), None
 kare = kareci(sahne)
 def olay():
-    O = [(T0(), 'yelken', .8, 1.6), (z_('I01')-.3, 'kopuz_sofra', .7, 7.), (z_('I01')+.7, 'kahkaha', .5, 1.4), (T_('I01', "Bursa'yı")-.1, 'tabak', .7, .3), (T_('I01', "Ankara'yı")-.1, 'tabak', .7, .3), (T_2(), 'yelken', .8, 1.2), (T_2()+.5, 'deniz', .6, 7.5), (T_('I02', 'yolladı')-.4, 'kayik', .6, 4.), (T_3()-.1, 'ruzgar', .8, 10.), (T_3()+.3, 'at_kos', .8, 2.6), (T_('I03', 'yenildi')-.05, 'dusus', .8, .5), (T_('I03', 'kışında')-1.2, 'ordu_yuru', .8, 4.3), (T_hm()+.2, 'hamam', .6, 10.), (T_('I04', 'yoldurdu')+.02, 'yolma', .9, .4), (T_('I04', 'yoldurdu')+1.1, 'damla', .6, .4), (T_5()+.1, 'at_kos', .8, 1.4), (T_ko()+.2, 'kalabalik', .6, 3.), (T_or()-.4, 'kar_ortu', .9, 3.)]; Tb = T_or()+2.05; return O+[(Tb+.55+.09*i, 'tabak', .5, .25) for i in range(len(TAB))]+[(Tb+1.0, 'bez_oksa', .7, 1.1), (Tb+2.0, 'igne_hizli', .5, 1.4)]+[(z_('I06')-.30+.42*i, 'igne', .7, .25) for i in range(2)]
+    O = [(T0(), 'yelken', .8, 1.6), (z_('I01')-.3, 'kopuz_sofra', .7, 7.), (z_('I01')+.7, 'kahkaha', .5, 1.4), (T_('I01', "Bursa'yı")-.1, 'tabak', .7, .3), (T_('I01', "Ankara'yı")-.1, 'tabak', .7, .3), (T_2(), 'yelken', .8, 1.2), (T_2()+.5, 'deniz', .6, 7.5), (T_('I02', 'yolladı')-.4, 'kayik', .6, 4.), (T_3()-.1, 'ruzgar', .8, 10.), (T_3()+.3, 'at_kos', .8, 2.6), (T_('I03', 'yenildi')-.05, 'dusus', .8, .5), (T_('I03', 'kışında')-1.2, 'ordu_yuru', .8, 4.3), (T_hm()+.2, 'hamam', .6, 10.), (T_('I04', 'yoldurdu')+.02, 'yolma', .9, .4), (T_('I04', 'yoldurdu')+1.1, 'damla', .6, .4), (T_5()+.1, 'at_kos', .8, 1.4), (T_ko()+.2, 'kalabalik', .6, 3.), (T_or()-.4, 'kar_ortu', .9, 3.)]; Tb = T_or()+2.05; return O+olay8()+[(Tb+.55+.09*i, 'tabak', .5, .25) for i in range(len(TAB))]+[(Tb+1.0, 'bez_oksa', .7, 1.1), (Tb+2.0, 'igne_hizli', .5, 1.4)]+[(z_('I06')-.30+.42*i, 'igne', .7, .25) for i in range(2)]
 __all__ = [n for n in globals() if not n.startswith('__')]

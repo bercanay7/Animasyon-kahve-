@@ -39,16 +39,25 @@ def _h_yer(b):
     q = egri([(YP[0][0], 1500, 's'), (*YP[0], 's')]+YP[1:-1]+[(*YP[-1], 's'), (YP[-1][0], 1500, 's')]); b.parca(q, rgb('c2a452'), 'kece', 16, 60, 24); tarla(b, q, YP, 73, rgb('ccb05c'), rgb('93a04e'), 20, 210, .85, .22); yolcuk(b, [(-620, 800), (0, 880), (900, 905), (2000, 890), (4000, 910)], (60, 110), rgb('e2cf98'), 24)
 def _h_ot(b): ot(b, np.linspace(-1800, 4000, 80)+34*np.sin(np.arange(80)*2.7), 1070, 1.6, rgb('7d8a3a'), 9, 0., rgb('d8503c'))
 BX = -640
+def T5(w): return kel('H05', w)
+def isa_faz(t):
+    """Atın adımı: koşudan yorgun yürüyüşe, durmaya, yine koşuya."""
+    a = s_('H01')+.85; return 10.07*min(t, a)+kd(t, (a, 0), (T5('Geri')-.15, 4.3*(T5('Geri')-.15-a)), (T5('Geri')+.9, 4.3*(T5('Geri')-.15-a)+6.5), (z_('H02')-.1, 4.3*(T5('Geri')-.15-a)+7.2), (z_('H02')+9, 4.3*(T5('Geri')-.15-a)+7.2+91))
 def isa_x(t):
     c, w, g = T_('karşılaştı'), T_('kazandı'), T_('girdi'); k, to, ge, y, s = T_('kaçtı'), T_('topladı'), T_('geri'), T_('yenildi'), T_('Yine', son=False)
     y2 = z_('H01')+(T_('yenildi')-z_('H01')); s2 = s_('H01')-.75
-    return kd(t, (T0(), 2300), (c, 1130), (c+.5, 1190), (w-.05, 1160), (w+.7, 1500), (k-.35, 2250), (k+.55, 2830), (to+.1, 2860), (ge+.25, 2300), (y-.12, 1120), (y+.55, 1650), (s2-.12, 1720), (s2+.62, 1130), (s2+1.0, 1160), (s2+1.6, 1500), (z_('H02')+1.2, 2360), (z_('H02')+3.6, 3000))
+    return kd(t, (T0(), 2300), (c, 1130), (c+.5, 1190), (w-.05, 1160), (w+.7, 1500), (k-.35, 2250), (k+.55, 2830), (to+.1, 2860), (ge+.25, 2300), (y-.12, 1120), (y+.55, 1650), (s2-.12, 1720), (s2+.62, 1130), (s2+1.0, 1160), (s2+1.6, 1500), (z_('H05')+.6, 1580), (T5('Bir')-.1, 1960), (T5('Geri')-.15, 2010), (T5('Geri')+.9, 1900), (s_('H05')+1.0, 1880), (z_('H02')-.1, 1880), (z_('H02')+1.2, 2360), (z_('H02')+3.6, 3000))
 def meh_x(t):
     c, w, g = T_('karşılaştı'), T_('kazandı'), T_('girdi'); ge, y = T_('geri'), T_('yenildi'); s2 = s_('H01')-.75; return kd(t, (T0(), -420), (c, 880), (c+.5, 830), (w, 850), (w+.35, 780), (g+.15, BX), (ge-.4, BX+60), (y-.12, 870), (y+.4, 960), (s2, 940), (s2+.62, 890), (s2+1.2, 960), (s2+2.4, 940))
+def isa_yuz(t, o):
+    """H05: yazılmamış gülüş bir an görünür, silinir. H04: bize bakar."""
+    y = sm(t, z_('H05')-.4, z_('H05')+.5)*(1-sm(t, z_('H02')-.3, z_('H02')+.1)); g = sm(t, T5('Nasıl')+.15, T5('gülerdi')+.15)*(1-sm(t, T5('neyi')+.1, T5('neyi')+.75)); s = sm(t, T5('neyi')+.2, T5('neyi')+.6)*(1-sm(t, T5('kimse')-.1, T5('kimse')+.4)); r = sm(t, T5('Geri')-.25, T5('Geri')+.1); h = sm(t, z_('H04')-.5, z_('H04')-.15); nf = .5+.5*math.sin(t*5.2)
+    w = dict(bak=(lerp(lerp(lerp(.55, .75, g), .35, s), lerp(.85, .02, h), r), lerp(lerp(.45, -.25, g), lerp(.75, lerp(-.10, .0, h), r), max(s, r))), cat=lerp(lerp(.15, -.6, g), .25, r*(1-h)), kas=lerp(lerp(.1, .65, g), .5, r), goz=lerp(lerp(.82, .74, g), 1.06, r)*kirp_goz(t, z_('H05')+1.3, T5('gülerdi')+.75, T5('kimse')+.5, T5('Bir')+.3, z_('H04')+.9, s_('H04')+.7), gul=3.2*g-.6*(1-g)*(1-r), agiz=(.055*g if g > .05 else .15*nf*(r+.4*(1-r))))
+    return {k: (tuple(lerp(m, n, y) for m, n in zip(o[k], w[k])) if k == 'bak' else lerp(o.get(k, 0 if k in ('gul', 'agiz') else 1), w[k], y)) for k in w}
 def _carpis(): return [T_('karşılaştı'), T_('yenildi')-.10, s_('H01')-.75+.64]
 def h1(b, t, ustsuz=False, gokb=1.):
     c, w, g, k, to, ge, y = [T_(q) for q in ('karşılaştı', 'kazandı', 'girdi', 'kaçtı', 'topladı', 'geri', 'yenildi')]; s2 = s_('H01')-.75; C = _carpis()
-    cx, cy, cz = kf(t, (T0(), (1000, 600, 1.12)), (c-.25, (1010, 660, 1.62)), (w-.15, (1000, 655, 1.55)), (g-.1, (BX+190, 560, 1.12)), (g+.55, (BX+170, 545, 1.18)), (k+.02, (2500, 640, 1.30)), (k+.55, (2790, 640, 1.55)), (to+.35, (2720, 640, 1.52)), (y-.25, (1150, 600, 1.05)), (y+.55, (1300, 600, 1.05)), (s2, (1290, 600, 1.08)), (s2+.7, (1130, 655, 1.62)), (s2+1.7, (1500, 640, 1.35)), (z_('H02')+1.4, (2500, 620, 1.08)), (z_('H02')+3.6, (3010, 600, 1.0)))
+    cx, cy, cz = kf(t, (T0(), (1000, 600, 1.12)), (c-.25, (1010, 660, 1.62)), (w-.15, (1000, 655, 1.55)), (g-.1, (BX+190, 560, 1.12)), (g+.55, (BX+170, 545, 1.18)), (k+.02, (2500, 640, 1.30)), (k+.55, (2790, 640, 1.55)), (to+.35, (2720, 640, 1.52)), (y-.25, (1150, 600, 1.05)), (y+.55, (1300, 600, 1.05)), (s2, (1290, 600, 1.08)), (s2+.7, (1130, 655, 1.62)), (s2+1.7, (1500, 640, 1.35)), (z_('H05')+1.5, (isa_x(z_('H05')+1.5)+40, 600, 2.35)), (T5('neyi'), (isa_x(T5('neyi'))+40, 590, 2.62)), (T5('Bir'), (isa_x(T5('Bir'))+10, 590, 2.62)), (T5('Geri')+.8, (1890, 600, 2.3)), (z_('H04')-.2, (1862, 588, 2.7)), (s_('H04')+.6, (1860, 584, 2.95)), (z_('H02')+1.4, (2500, 620, 1.08)), (z_('H02')+3.6, (3010, 600, 1.0)))
     b.save(); b.tasi(960, 540); b.olc(gokb); b.tasi(-960, -540); bas(b, 'hgok', _h_gok, 1.); b.restore(); e = [t-q for q in C if 0 <= t-q < .7]; sr = 12*math.exp(-e[-1]*6)*math.sin(e[-1]*46) if e else 0; b.save(); kamera(b, cx, cy+sr, cz)
     b.save(); b.tasi(cx*.55, 0); bolge(b, 'hdag', _h_dag, -1700, 380, 4100, 1300, .6, dx=-cx*.55*.0-960*.0); b.restore()
     b.save(); b.tasi(BX, 806); (bolge(b, 'bursa', lambda q: bursa(q), -920, -780, 720, 80, 1.) if cx-960/cz < BX+760 else None); u = yay(t, g-.05, g+.35, 1.4)                                   # kapıya yeşil sancak
@@ -62,7 +71,7 @@ def h1(b, t, ustsuz=False, gokb=1.):
         for i in (2, 0, 1): X = mx-(1 if my > 0 else -1)*(190+150*i)+20*math.sin(i*2.1); er(b, X, Y0-34+34*i, .74+.03*i, my, f+i*1.7, kosm, MEH, i, t, max(.2, kosm), sah=.6*sh*(i == 1))
         atli(b, 'mehmed', mx, Y0+18, .84, my, f, max(.15, kosm), kosm, sah=sh, at_=dict(col=KIR, yele=rgb('5a5058'), ortu=rgb('24583a')), ifade=dict(bak=(.8, 0), cat=.35, kas=.2), t=t, bin=dict(kol_=((30, 40), (96, 20)), pelerin=rgb('2b6238'), ruz=.7*kosm)); b.restore() if ic > 0 else None
     # maviler: her dönüşte biraz daha az
-    ix = isa_x(t); iy = donen(t, (0, -1), (w+.05, 1), (to-.15, -1), (y+.02, 1), (s2-.38, -1), (s2+1.05, 1)); v = (isa_x(t+.05)-isa_x(t-.05))/.1; kk = min(1., abs(v)/700.); yn = 1 if iy > 0 else -1
+    ix = isa_x(t); iy = donen(t, (0, -1), (w+.05, 1), (to-.15, -1), (y+.02, 1), (s2-.38, -1), (s2+1.05, 1), (T5('Geri')-.12, -1), (z_('H02')-.45, 1)); v = (isa_x(t+.05)-isa_x(t-.05))/.1; kk = min(1., abs(v)/700.); yn = 1 if iy > 0 else -1
     say = 5 if t < k+.3 else 3
     for i in range(5):
         if t < w+.2: gor, dx = 1, 0                                                       # ilk ordu
@@ -72,7 +81,7 @@ def h1(b, t, ustsuz=False, gokb=1.):
         else: gor = float(i < 1)*(1-sm(t, s2+.7, s2+1.1)); dx = -260*ln(t, s2+.62, s2+1.1)
         if gor <= .02: continue
         b.kat(gor) if gor < 1 else None; X = ix-yn*(180+140*i)*(1 if t > to else 1)+dx+16*math.sin(i*1.7); er(b, X, Y0-40+22*(i % 3), .70+.03*(i % 3), iy, f*1.03+i*1.9, max(kk, .0), ISA, i+4, t, max(.2, kk), sah=.7*sh*(i == 0)); b.restore() if gor < 1 else None
-    a_ = donen(t, (0, 0), (9e9, 0)); yor = sm(t, y, s2+1.5); atli(b, 'isa', ix, Y0+34, .84, iy, f*1.06, max(.15, kk), kk, sah=sh+.26*math.sin(math.pi*ln(t, to-.2, to+.35)), at_=dict(col=AL, ortu=rgb('24406e')), ifade=dict(bak=(.8-1.5*sm(t, k+.1, k+.35)*(1-sm(t, to-.3, to-.1)), 0), cat=.5+.4*yor, kas=.4*yor, goz=1.05-.15*yor), t=t, bin=dict(kol_=((30, 40), (96, 16)), pelerin=rgb('234a8a'), ruz=.4+.8*kk))
+    a_ = donen(t, (0, 0), (9e9, 0)); yor = sm(t, y, s2+1.5); atli(b, 'isa', ix, Y0+34, .84, iy, isa_faz(t), max(.15, kk, .55*sm(t, z_('H05')-.6, z_('H05'))*(1-sm(t, T5('Geri')+.7, T5('Geri')+1.))), kk, sah=sh+.26*math.sin(math.pi*ln(t, to-.2, to+.35)), at_=dict(col=AL, ortu=rgb('24406e')), ifade=isa_yuz(t, dict(bak=(.8-1.5*sm(t, k+.1, k+.35)*(1-sm(t, to-.3, to-.1)), 0), cat=.5+.4*yor, kas=.4*yor, goz=1.05-.15*yor)), t=t, bin=dict(kol_=((30, 40), (96, 16)), pelerin=rgb('234a8a'), ruz=.4+.8*kk) if not T5('neyi') < t < T5('kimse')+.5 else dict(kol_=((30, 40), (lerp(96, 132+12*math.sin(t*3.4), sm(t, T5('neyi'), T5('neyi')+.5)*(1-sm(t, T5('kimse')-.1, T5('kimse')+.45))), lerp(16, -6+7*math.sin(t*3.4), sm(t, T5('neyi'), T5('neyi')+.5)*(1-sm(t, T5('kimse')-.1, T5('kimse')+.45))))), pelerin=rgb('234a8a'), ruz=.4+.8*kk))
     for q in C:                                                                           # çarpışma tozu
         z = t-q
         if -.02 < z < 1.5: [bulut(b, 1010+(i-2)*150*(1+.5*z), 960-60*(i % 2)-50*z, (.35+.7*sm(z, 0, .5)), rgb('ead7a0'), .85*(1-sm(z, .6, 1.5)), tohum=i+90, ic=rgb('fff2cc'), h=40) for i in range(5)]
