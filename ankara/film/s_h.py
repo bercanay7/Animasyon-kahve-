@@ -46,10 +46,10 @@ def isa_x(t):
 def meh_x(t):
     c, w, g = T_('karşılaştı'), T_('kazandı'), T_('girdi'); ge, y = T_('geri'), T_('yenildi'); s2 = s_('H01')-.75; return kd(t, (T0(), -420), (c, 880), (c+.5, 830), (w, 850), (w+.35, 780), (g+.15, BX), (ge-.4, BX+60), (y-.12, 870), (y+.4, 960), (s2, 940), (s2+.62, 890), (s2+1.2, 960), (s2+2.4, 940))
 def _carpis(): return [T_('karşılaştı'), T_('yenildi')-.10, s_('H01')-.75+.64]
-def h1(b, t, ustsuz=False):
+def h1(b, t, ustsuz=False, gokb=1.):
     c, w, g, k, to, ge, y = [T_(q) for q in ('karşılaştı', 'kazandı', 'girdi', 'kaçtı', 'topladı', 'geri', 'yenildi')]; s2 = s_('H01')-.75; C = _carpis()
     cx, cy, cz = kf(t, (T0(), (1000, 600, 1.12)), (c-.25, (1010, 660, 1.62)), (w-.15, (1000, 655, 1.55)), (g-.1, (BX+190, 560, 1.12)), (g+.55, (BX+170, 545, 1.18)), (k+.02, (2500, 640, 1.30)), (k+.55, (2790, 640, 1.55)), (to+.35, (2720, 640, 1.52)), (y-.25, (1150, 600, 1.05)), (y+.55, (1300, 600, 1.05)), (s2, (1290, 600, 1.08)), (s2+.7, (1130, 655, 1.62)), (s2+1.7, (1500, 640, 1.35)), (z_('H02')+1.4, (2500, 620, 1.08)), (z_('H02')+3.6, (3010, 600, 1.0)))
-    bas(b, 'hgok', _h_gok, 1.); e = [t-q for q in C if 0 <= t-q < .7]; sr = 12*math.exp(-e[-1]*6)*math.sin(e[-1]*46) if e else 0; b.save(); kamera(b, cx, cy+sr, cz)
+    b.save(); b.tasi(960, 540); b.olc(gokb); b.tasi(-960, -540); bas(b, 'hgok', _h_gok, 1.); b.restore(); e = [t-q for q in C if 0 <= t-q < .7]; sr = 12*math.exp(-e[-1]*6)*math.sin(e[-1]*46) if e else 0; b.save(); kamera(b, cx, cy+sr, cz)
     b.save(); b.tasi(cx*.55, 0); bolge(b, 'hdag', _h_dag, -1700, 380, 4100, 1300, .6, dx=-cx*.55*.0-960*.0); b.restore()
     b.save(); b.tasi(BX, 806); (bolge(b, 'bursa', lambda q: bursa(q), -920, -780, 720, 80, 1.) if cx < 700 else None); u = yay(t, g-.05, g+.35, 1.4)                                   # kapıya yeşil sancak
     if u > 0 and cx < 700: x_ = 8*math.sin(t*5); b.kordon(yol([(0, -210), (0, -210-150*u)]), KAHVE, 7, met=0); b.parca(egri([(0, -210-148*u, 's'), (50, -216-140*u+x_*.4), (112, -200-140*u+x_, 's'), (60, -170-120*u-x_*.3), (0, -160-110*u, 's')]), MEH, 'atlas', 40, 10, 6)
@@ -168,7 +168,7 @@ def giris(b, t, S):
     """G'den: inen kefenin içi ova olur."""
     try: import s_g
     except Exception: return None
-    T = T0(); u = ln(t, T, T+1.0); f = Bez(S); s_g.son_kefe(f, t); x, y, r = s_g.KEFE(); k = sm(u)**1.6; X, Y, R = lerp(x, 960, k), lerp(y, 540, k), lerp(r, 1500, k); U = Bez(S, saydam=True); U.save(); p = daire(X, Y, R, R*lerp(.34, 1., k)); U.kirp(p); U.tasi(X, Y); q = lerp(r/960., 1, k); U.olc(max(.12, q)); U.tasi(-960, -540); h1(U, t); U.restore(); U.kordon(p, ALTIN, 12*(1-k)+1, h=6); return ustune(f.dizi(), U)
+    T = T0(); u = ln(t, T, T+1.0); f = Bez(S); s_g.son_kefe(f, t); x, y, r = s_g.KEFE(); k = sm(u)**1.6; X, Y, R = lerp(x, 960, k), lerp(y, 540, k), lerp(r, 1500, k); U = Bez(S, saydam=True); U.save(); p = daire(X, Y, R, R*lerp(.34, 1., k)); U.kirp(p); U.tasi(X, Y); q = lerp(r/960., 1, k); U.olc(max(.12, q)); U.tasi(-960, -540); U.parca(dik(-6000, -6000, 8000, 620, 0), rgb('d6e2cf'), 'atlas', 0, 1, 0); U.parca(dik(-6000, 610, 8000, 8000, 0), rgb('9aa25c'), 'kece', 2, 1, 0); h1(U, t, gokb=1/max(.12, q)); U.restore(); U.kordon(p, ALTIN, 12*(1-k)+1, h=6); return ustune(f.dizi(), U)
 kare = kareci(sahne)
 def olay():
     C = _carpis(); O = [(q, 'carpisma', .9, 1.2) for q in C]+[(T0()+.4, 'at_kos', .7, 1.6), (T_('kazandı')+.1, 'at_kos', .7, 1.4), (T_('kaçtı')-.3, 'at_kos', .6, 1.1), (T_('geri')-.2, 'at_kos', .8, 1.3), (s_('H01')-.9, 'at_kos', .8, .9), (z_('H02')-.6, 'at_kos_uzak', .5, 3.2), (T_('girdi')-.05, 'sancak', .6, .5), (T_or()-.2, 'ruzgar_bez', 1., 2.2), (T_uf()-.3, 'deniz', .9, 10.)]; return O+[(z_('H03')-.30+.40*i, 'igne', .7, .25) for i in range(3)]

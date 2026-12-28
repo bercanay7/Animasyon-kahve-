@@ -50,7 +50,7 @@ def _sic_gok(b):
 def _sic_orta(b):
     P = [(-60, 500), (500, 470), (1100, 510), (1700, 460), (2400, 500), (2960, 480)]; q = tepe(b, P, rgb('c9a562'), h=5, kabH=16); tarla(b, q, P, 22, rgb('d2b06a'), rgb('b39a58'), 12, 150, .85, .15); r = _r(311); mizrak(b, np.linspace(20, 2880, 96)+r.uniform(-9, 9, 96), 560, 352, rgb('7a5636'), 5, rgb('fbf0d0'), 7, .07, (rgb('a8483a'), rgb('6e3a30'), rgb('c0803a')))
     for i in range(24):                                                                    # yorgun kalabalık: oturan, mızrağa yaslanan
-        x = 60+i*122+r.uniform(-26, 26); y = 640+r.uniform(-16, 26)+(34 if i % 2 else 0); c = (rgb('9a6a4a'), rgb('6f7a66'), rgb('8a5546'), rgb('7a6a50'), rgb('a88a5a'))[i % 5]; Y = ASK[i % 3]; adam(b, x, y+104*(i % 2), .62, (1, -1)[int(r.integers(2))], c, kusak=rgb('c9b48a'), yuzk=dict(Y[0], goz=.35, bak=(0, .8), tohum=60+i), baslik=Y[2], bas=.16, egil=.05, kol1=((-20, 80), (34, 60)), tohum=i)
+        x = 60+i*122+r.uniform(-26, 26); y = 640+r.uniform(-16, 26)+(34 if i % 2 else 0); c = (rgb('9a6a4a'), rgb('6f7a66'), rgb('8a5546'), rgb('7a6a50'), rgb('a88a5a'))[i % 5]; Y = ASK[i % 3]; adam(b, x, y+104*(i % 2), .62, (1, -1)[int(r.integers(2))], c, kusak=(rgb('8c3a2a'), rgb('3f6a66'), rgb('b8862e'))[i % 3], yuzk=dict(Y[0], goz=.35, bak=(0, .8), tohum=60+i), baslik=Y[2], bas=.16, egil=.05, kol1=((-20, 80), (34, 60)), tohum=i)
     p = skia.Path(); [p.addCircle(x, 742+r.uniform(-8, 8), r.uniform(44, 62)) for x in np.linspace(-20, 2920, 40)]; p.addRect(skia.Rect.MakeLTRB(-60, 742, 2960, 1100)); p.setFillType(skia.PathFillType.kWinding); b.parca(p, rgb('d9b878'), 'kece', 16, 40, 22); b.pusla(rgb('f2dcab'), .22)
 def gen(b, ad, f, w, h, k=1., x=0., y=0., a=1.):
     """w x h boyunda önbellekli katman."""
@@ -63,7 +63,7 @@ def gen(b, ad, f, w, h, k=1., x=0., y=0., a=1.):
 def ter(b, x, y, u, s=1.):
     if 0 < u < 1: Y = y+46*u*u*s; b.parca(egri([(x, Y-13*s, 's'), (x+7*s, Y+2*s), (x, Y+9*s), (x-7*s, Y+2*s)]), rgb('bfe0ea'), 'atlas', 80, 6, 6)
 def asker(b, i, t, cx, tx, ty, tut, ic, su):
-    Y, kf, bs = ASK[i]; s = 1.22; so = 6*math.sin(t*2.5+i*1.3); b.save(); b.tasi(MX[i], 446+so*.6); bust(b, 0, 0, s, 1, kf, None, None, cap=kar(kf, FIL, .5), kusak=rgb('c9b48a'), uz=760, tohum=51+i, omuz=1.02+.012*so/6)
+    Y, kf, bs = ASK[i]; s = 1.22; so = 6*math.sin(t*2.5+i*1.3); b.save(); b.tasi(MX[i], 446+so*.6); bust(b, 0, 0, s, 1, kf, None, None, cap=kar(kf, FIL, .5), kusak=(rgb('8c3a2a'), rgb('b8862e'), rgb('3f6a66'))[i % 3], uz=760, tohum=51+i, omuz=1.02+.012*so/6)
     dx = np.clip((tx-MX[i])/420., -1, 1); g = .58-.30*ic; gk = kirp_goz(t, T0()+1.2+i*.9, T0()+3.7+i*1.3, T0()+6.1+i*.4, T0()+7.5+i*.7); a = .05*dx-.10*ic+.012*math.sin(t*1.7+i); b.save(); b.don(a); yuz(b, 0, 0, s, goz=max(.05, g*gk+.22*(tut > .5 and ic < .1)), bak=(.85*dx, .75-.5*ic), agiz=.16*(1-ic)*(.5+.5*math.sin(t*2.5+i*1.3)), kas=.35, cat=-.35, gul=-.25, **Y); b.save(); b.olc(s); bs(b); b.restore(); [ter(b, X, y0, ((t+f) % 2.4)/1.1, 1.1) for X, y0, f in ((104, -66, .3+i*.7), (-106, -50, 1.5+i*.5))]; b.restore(); b.restore()
 def eller(b, i, t, tx, ty, tut, on):
     """Kollar tastan önce (on=False), parmaklar sonra."""
@@ -100,7 +100,7 @@ def atlicik(k, S, ren, faz):
     if a not in _AT:
         R = RENK[ren]; b = Bez(S*1.15, 230, 262, saydam=True); b.tasi(112, 238); b.olc(.36); f = faz*math.pi/2+.4; q = (rgb('9a6a44'), KIR, YAGIZ, DORU)[(k+(1 if ren == 'ti' else 0)) % 4]; b.dol = 2.2
         at(b, 0, 0, 1, 1, f, col=q, yele=kar(q, SIYAH, .6), yur=.85, ortu=R[0], tohum=k+3, dizgin=R[1], ortud=R[3] if ren == 'os' else rgb('e6dcc0')); igne(b, 70, -640, 470, .10, 13, rgb('f2ead8'), h=20); b.parca(egri([(64, -600, 's'), (-40, -590), (-150, -572, 's'), (-110, -536), (-160, -494, 's'), (-40, -506), (56, -500, 's')]), R[0], 'atlas', 30, 20, 12)
-        binici(b, dict(ASK[k % 3][0], goz=1.1, bak=(.8, 0)), (lambda c: bork(c, False, R[2], R[3], 96, .9)) if k % 2 == 0 else (lambda c: kulah(c, -4, -62, R[2], R[3], uc=.55, en=96)), kaf=R[1], kusak=R[2], faz=f, bb=.58, kol_=((26, 60), (100, 20))); _AT[a] = b.resim()
+        binici(b, dict(ASK[k % 3][0], goz=1.1, bak=(.8, 0)), (lambda c: bork(c, False, R[2], R[3], 96, .9)) if k % 2 == 0 else (lambda c: kulah(c, -4, -62, R[2], R[3], uc=.55, en=96)), kaf=R[1], kusak=HARDAL, faz=f, bb=.58, kol_=((26, 60), (100, 20))); _AT[a] = b.resim()
     return _AT[a]
 def _koy_at(b, k, ren, x, y, t, yon=1, s=1., hiz=0., i=0):
     f = int((t*hiz+i*1.7) % 4) if hiz else i % 2*2; hp = -7*abs(math.sin((t*hiz+i*1.7)*math.pi/2)) if hiz else 0; im = atlicik(k, b.S, ren, f); b.save(); b.tasi(x, y+hp); b.olc(s*yon, s); b.koy(im, -112, -238, b.S*1.15); b.restore()

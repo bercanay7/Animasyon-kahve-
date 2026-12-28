@@ -52,7 +52,7 @@ def er(b, x, y, s=1., yon=1, faz=0., kos=1., renk_=ISA, i=0, t=0., yur=1., mizra
 def yaya(b, x, y, s=1., yon=1, renk_=MUS, i=0, t=0., faz=0., yur=0., ifade=None, fener_=False, **k):
     r = _r(512, i); yk = dict(sakal=[rgb('2a1c18'), rgb('6a4a30'), rgb('8a7f74'), rgb('4a2c1c')][i % 4], sakalt=['kisa', 'yok', 'sivri', 'top'][i % 4], sboy=.4+.3*r.random(), biyik=.9+.4*r.random(), ten=[rgb('c08a5c'), rgb('d6a274'), rgb('b57c52'), rgb('e0b086')][(i//2) % 4], en=.92+.22*r.random(), burun=.8+.5*r.random(), tohum=70+i); yk.update(ifade or {})
     if fener_: k.setdefault('kol2', ((58, 40), (104, 24))); k.setdefault('on', lambda c: fener(c, 170, -372, .9))
-    adam(b, x, y, s, yon, renk_, kusak=(KEMIK, KIREM, HARDAL)[i % 3], yuzk=yk, baslik=lambda c: kulah(c, -4, -62, kar(renk_, KEMIK, .2 if i % 2 else .55), rgb('4a3222'), uc=.62+.2*(i % 3 == 0), en=92), tohum=70+i, faz=faz, yur=yur, t=t, **k)
+    adam(b, x, y, s, yon, renk_, kusak=(TURKU, KIREM, HARDAL)[i % 3], yuzk=yk, baslik=lambda c: kulah(c, -4, -62, kar(renk_, KEMIK, .2 if i % 2 else .55), rgb('4a3222'), uc=.62+.2*(i % 3 == 0), en=92), tohum=70+i, faz=faz, yur=yur, t=t, **k)
 def bos_kaftan(b, x, y, s, a, col, kusak=None, t=0., h=16, acik=0., ic=FIL):
     """Yere serilmiş, içi boş kaftan: iki kol yana düşmüş (hafif kırık, simge okunmasın), yaka açık."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); q = _p(Color=renk((0, 0, 0), .34), MaskFilter=bul(20)); b.C.drawPath(egri([(-150, -200), (150, -200), (210, 300), (0, 340), (-210, 300)]), q); K = kar(col, SIYAH, .25)
