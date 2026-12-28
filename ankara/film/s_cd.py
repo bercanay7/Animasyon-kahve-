@@ -98,8 +98,9 @@ def agabeyler(b, t):
 def hoca_(b, t): 
     k = max(0, math.sin(t*2.2))**3*(t < adi(0)-.3); yarim(b, 'hoca', 452, 470+3*math.sin(t*1.3), .92, 1, .05+.05*math.sin(t*1.1), uz=520, bak=(.75, .55), goz=.9*kirp_goz(t, 114.6, 116.4, 122.4), kas=.4+.3*k, gul=.45, agiz=konus(t, T_oda()+.6, adi(0)-.5, 11.)*.5); kol(b, [(560, 650), (640, 730), (790, 694-16*k)], 84, 54, KIM['hoca']['kaf'], h=84, ten=KIM['hoca']['y']['ten'], els=1.7, a=.15)
 def PD(t): return 64*sm(t, T_pen()+1.05, T_pen()+1.66)
+ANI = None                                                                                 # (x, y, z): başka sahnede anı olarak çizilirken sabit kamera, etiketsiz
 def c4(b, t):
-    cx, cy, z = c4_kam(t); b.save(); kamera(b, cx, cy, z)
+    cx, cy, z = ANI or c4_kam(t); b.save(); kamera(b, cx, cy, z)
     if PEN[2] > cx-990/z:
         x0, y0, x1, y1 = PEN; b.save(); b.kirp(_pen_yol(3+PD(t))); b.tasi(x0, y0); b.olc((x1-x0)/1920.)
         if t < T_pen()-.1: bas(b, 'd1sakin', lambda c: d1(c, 0.), .6)
@@ -116,7 +117,7 @@ def c4(b, t):
     if cx < 1560 or t > t_kalk(): hoca_(b, t) if t < T_pen()+1.2 else None
     if t > adi(2)-1.: agabeyler(b, t)
     cocuklar(b, t); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
-    [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2]
+    [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2 and not ANI]
     if z_('C07') < t < z_('C08')+.6: [(b.isik(daire(x, 640 if y > 500 else y+230, 190, 330 if y > 500 else 240), (255, 214, 130), .26*sm(t, ren_t(i)-.1, ren_t(i)+.25)*(1-sm(t, ren_t(i)+1.0, ren_t(i)+1.7)), 60), adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], sm(t, ren_t(i)-.05, ren_t(i)+.45)*(1-sm(t, z_('C08')-.25, z_('C08')+.25)), 50, w)) for i, (ad, x, y, w) in enumerate(RENK)]
     [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA))]
     y3 = lerp(ln(t, t_cev(), t_vur()-.05)*.80, .0, sm(t, t_vur(), t_vur()+.22)) if t_cev() < t < t_vur()+.25 else 0
@@ -125,6 +126,12 @@ def c4(b, t):
     if hm > 0: lx = 960+106*math.cos(math.pi*max(y3, .02)) if t < t_vur() else lerp(890, 850, sm(t, t_vur(), t_vur()+.3)); kol(b, [(812, 690), (lerp(840, 880, hm), 742), (lerp(850, lx, hm), lerp(770, 712-46*math.sin(math.pi*y3), hm))], 66, 44, KIM['mehmed']['kaf'], h=92, ten=KIM['mehmed']['y']['ten'], els=1.6, tut=False)
     if hs > 0: kol(b, [(1010, 676), (1062, 716), (lerp(1050, 1004, hs), lerp(690, 742, hs))], 66, 44, KIM['musa']['kaf'], h=100, ten=KIM['musa']['y']['ten'], els=1.7, tut=False)
     b.restore(); return cx, cy, z
+def ani(b, u, kam=(960, 612, 2.0)):
+    """Üç çocuk, bir kitap: ders anı ağır çekimde. u: anının içinde geçen saniye."""
+    global ANI
+    ANI = kam
+    try: c4(b, min(adi(2)+.55+.16*u, z_('C06')-.45))
+    finally: ANI = None
 def tum_genis(): return skia.Path().addRect(skia.Rect.MakeLTRB(-900, -900, 3000, 2000))
 def t_kon(): return T_oda()-.05
 SICAK = isik_((.48, -.66, .58), (1.36, 1.02, .62), (.38, .30, .24), (.18, .11, .05), [(1850, 560, 260, 620, (.75, .50, .20)), (560, 150, 150, 330, (.8, .5, .2))], (1200, 260, 1700, ((255, 236, 170), (255, 186, 96), (170, 84, 40)), (0, .45, 1), .8), 1.04, parla=.7, ruz=.35)

@@ -1,6 +1,6 @@
 """M: Tek taht. İlk göğün bezi katlanır, mektup olur; mektup tahta düşer; taht ortadan atar; yırtığın altından Timur'un kilimi çıkar."""
 from ortak import *
-import s_l
+import s_l, s_cd
 from s_l import oturan
 KAG = rgb('efe2c4'); MUR = rgb('3a2a2a')
 def _brk(c, col, k=rgb('4a2c1c')): return lambda b: bork(b, True, col, k, 92, .74)
@@ -16,8 +16,10 @@ def T_cev(): return kel('M01', 'Kardeşlerini')-.55                             
 def T_at(): return z_('M02')-.35
 def T_gol(): return kel('M02', 'Bir')-.15
 def T_yir(): return kel('M02', 'sığmaz')-.05
-def T_ac2(): return s_('M02')+.25
-def T_m3(): return T_ac2()+1.1                                                                # yırtık kapandı, yalnız kilim
+def T_ac2(): return s_('M02')+.25                                                            # yırtığın altından ders odası: üç çocuk, bir kitap
+def T_yir2(): return s_('M05')+.75                                                           # oda da kitabın ortasından yırtılır
+def T_ac3(): return s_('M05')+1.45
+def T_m3(): return T_ac3()+1.1                                                                # yırtık kapandı, yalnız kilim
 def T_sch(): return kel('M03', 'Schiltberger')-.45
 def T_yaz(): return kel('M03', 'Şöyle')-.35
 def T_dag(): return s_('M03')+.20
@@ -127,9 +129,10 @@ def m12(b, t, S):
 # ---- tahtın ortasından geçen yırtık
 def _dis_cizgi():
     r = _r(361); Y = np.linspace(-120, 1200, 34); return [(962+(16 if i % 2 else -15)+r.uniform(-8, 8), y) for i, y in enumerate(Y)]
-def yirtik(b, im, S, t):
+def yirtik(b, im, S, t, ty=None, ta=None):
     """Kare tahtın ortasından ikiye ayrılır; iplikler gerilir, kopar."""
-    a = yay(t, T_yir(), T_yir()+.30, 1.6)*.018+sm(t, T_yir()+.35, T_ac2())*.010; g = ln(t, T_ac2(), T_ac2()+1.05); g = g*g*(3-2*g); a += .10*g; dx = 1180*g**1.5; C = _dis_cizgi(); L = []
+    ty = T_yir() if ty is None else ty; ta = T_ac2() if ta is None else ta
+    a = yay(t, ty, ty+.30, 1.6)*.018+sm(t, ty+.35, ta)*.010; g = ln(t, ta, ta+1.05); g = g*g*(3-2*g); a += .10*g; dx = 1180*g**1.5; C = _dis_cizgi(); L = []
     for z in (-1, 1):
         b.save(); b.tasi(960+z*dx, 1260); b.don(z*a); b.tasi(-960, -1260); p = yol(C+[(960+z*2400, 1300), (960+z*2400, -400)], True); q = _p(Color=renk((0, 0, 0), .5), MaskFilter=bul(26)); b.C.drawPath(yol([(x-z*16, y+10) for x, y in C]+[(960+z*200, 1300), (960+z*200, -400)], True), q); b.save(); b.kirp(p); b.koy(im, 0, 0, S); b.restore(); kaldir(b, p, 30); r = _r(362, z+1); T = skia.Path()
         for (x0, y0), (x1, y1) in zip(C, C[1:]):
@@ -216,7 +219,7 @@ def makas_kol(b, t):
     e = sm(t, T_kes(3)+.5, T_kes(3)+.95); x, y = lerp(x, 1290, e), lerp(y, 440, e); s = -1 if x < 960 else 1; kol(b, [(960+s*150, 330), ((960+s*150+x)/2+s*70, (330+y)/2-70), (x+16, y-74)], 92, 58, KIM['timur']['kaf'], h=90, ten=KIM['timur']['y']['ten'], els=1.9, a=1.9)
     b.save(); b.tasi(x, y); b.don(.22); b.parca(egri([(0, 0, 's'), (-16, -34), (-13, -78, 's'), (13, -78, 's'), (19, -40)]), rgb('dfe3ea'), 'atlas', 104, 8, 6, ton=(-14, 0, 16, 0, (255, 255, 255))); b.parca(dik(-14, -128, 14, -74, 9), rgb('7a4a26'), 'iplik', 106, 10, 8, aci=1.57); b.kordon(yol([(-15, -78), (15, -78)]), ALTIN, 6); b.restore()
 def kkam(t):
-    T = T_ac2(); K = [(T, (960, 540, 1.10)), (T_m3()+.2, (960, 500, 1.06)), (kel('M03', 'bölüştürmüştü')+.3, (960, 548, 1.0)), (T_sch(), (960, 556, 1.02)), (T_sch()+.9, (1150, 800, 1.62)), (kel('M03', 'Bir')-.35, (1156, 798, 1.66)), (kel('M03', 'Bir')+.45, (980, 762, 2.12)), (kel('M03', 'gelmedi')+.35, (1000, 758, 2.24)), (T_yaz()+.8, (1210, 806, 1.62)), (T_dag()-.05, (1215, 806, 1.66)), (T_dag()+.9, (960, 600, 1.04)), (s_('M04')+.9, (960, 660, 1.22))]
+    T = T_ac3(); K = [(T, (960, 540, 1.10)), (T_m3()+.2, (960, 500, 1.06)), (kel('M03', 'bölüştürmüştü')+.3, (960, 548, 1.0)), (T_sch(), (960, 556, 1.02)), (T_sch()+.9, (1150, 800, 1.62)), (kel('M03', 'Bir')-.35, (1156, 798, 1.66)), (kel('M03', 'Bir')+.45, (980, 762, 2.12)), (kel('M03', 'gelmedi')+.35, (1000, 758, 2.24)), (T_yaz()+.8, (1210, 806, 1.62)), (T_dag()-.05, (1215, 806, 1.66)), (T_dag()+.9, (960, 600, 1.04)), (s_('M04')+.9, (960, 660, 1.22))]
     for (a, p), (c, q) in zip(K, K[1:]):
         if t < c: u = sm(t, a, c); return tuple(lerp(x, y, u) for x, y in zip(p, q))
     return K[-1][1]
@@ -246,16 +249,19 @@ def schilt_(b, t):
 def m3(b, t):
     b.save(); kamera(b, *kkam(t)); bas(b, 'm_kyer', _klm_yer, pay=400)
     if t < T_sch()+1.2:
-        a = sm(t, kel('M03', 'Haklı')-.1, kel('M03', 'Haklı')+.2)*(1-sm(t, T_kes(0)-.4, T_kes(0)-.1)); yarim(b, 'timur', 960, 236+4*math.sin(t*1.3), .80, 1, .03*math.sin(t*1.1), uz=330, bak=(lerp(.0, .1, a)+.5*math.sin(t*1.2)*(1-a)*.6, lerp(.85, 0, a)), kas=.6*a, cat=.4, goz=.86*kirp_goz(t, T_ac2()+.9, T_kes(1), T_kes(3)+.8, T_tht(6)))
+        a = sm(t, kel('M03', 'Haklı')-.1, kel('M03', 'Haklı')+.2)*(1-sm(t, T_kes(0)-.4, T_kes(0)-.1)); yarim(b, 'timur', 960, 236+4*math.sin(t*1.3), .80, 1, .03*math.sin(t*1.1), uz=330, bak=(lerp(.0, .1, a)+.5*math.sin(t*1.2)*(1-a)*.6, lerp(.85, 0, a)), kas=.6*a, cat=.4, goz=.86*kirp_goz(t, T_ac3()+.9, T_kes(1), T_kes(3)+.8, T_tht(6)))
     if T_kes(3)+.95 <= t < T_sch()+1.2: makas_kol(b, t)
     _parcala(b, t); makas_kol(b, t) if t < T_kes(3)+.95 else None; b.restore(); schilt_(b, t)
+def ani_(b, t): u = t-T_yir(); s_cd.ani(b, u, (960, 612, 1.92+.035*u))
 def sahne(t, S):
     b = Bez(S); T = T0()
     if t < T+1.0:                                                                          # göğün bezi katlanır, altından divan çıkar
         b.save(); kamera(b, *dkam(t)); divan(b, t); b.restore(); x, y, z, a = ucan(t); b.boya(tum(), (10, 4, 8), .45*(1-ln(t, T+.3, T+1.0)), 1); okucu(b, t, S); return b, harman(s_l.TURUN, SAL, sm(t, T, T+.75)), None
     if t < T_yir(): m12(b, t, S); return b, SAL, None
-    if t < T_ac2()+1.05: m3(b, t); f = Bez(S); m12(f, min(t, T_ac2()+.2), S); yirtik(b, f.resim(), S, t); return b, harman(SAL, KLM, sm(t, T_ac2(), T_ac2()+.9)), None
+    if t < T_ac2()+1.05: ani_(b, t); f = Bez(S); m12(f, min(t, T_ac2()+.2), S); yirtik(b, f.resim(), S, t); return b, harman(SAL, s_cd.SICAK, sm(t, T_ac2(), T_ac2()+.9)), None
+    if t < T_yir2(): ani_(b, t); return b, s_cd.SICAK, None
+    if t < T_ac3()+1.05: m3(b, t); f = Bez(S); ani_(f, t); yirtik(b, f.resim(), S, t, T_yir2(), T_ac3()); return b, harman(s_cd.SICAK, KLM, sm(t, T_ac3(), T_ac3()+.9)), None
     m3(b, t); return b, KLM, None
 kare = kareci(sahne)
 def olay():
-    T = T0(); return [(T+.05, 'bez katlanır', .6, .3), (T+.38, 'bez katlanır', .6, .3), (T+.71, 'bez katlanır', .6, .3), (T+.95, 'ok uçar', .5, .7), (T_in(), 'ok saplanır', .6, .3), (T_ac(), 'kâğıt açılır', .5, .5), (kel('M01', 'Şahruh'), 'kamış yazar', .4, 1.6), (T_cev(), 'kâğıt döner', .4, .5), (T_at(), 'kâğıt atılır', .4, .5), (T_gol(), 'ağır adım', .4, 1.), (T_gol()+1.0, 'taht gıcırdar', .5, .8), (T_yir(), 'bez yırtılır', .9, .5), (T_ac2(), 'bez yırtılır', .8, 1.)]+[(T_kes(i), 'keski yürür', .5, .4) for i in range(4)]+[(T_tht(i), 'küçük taht oturur', .35, .15) for i in range(8)]+[(kel('M03', 'bölüştürmüştü'), 'parçalar ayrılır', .5, .5), (T_yaz()+.8, 'iğne hiç durmaz', .5, kel('M03', 'aldı')-T_yaz()-.4), (kel('M03', '"Zindana'), 'kilim kayar', .6, 1.), (kel('M03', 'boğdu'), 'bez boğuk oturur', .6, .4), (T_dag(), 'kilimler kayar', .7, 2.)]
+    T = T0(); return [(T+.05, 'bez katlanır', .6, .3), (T+.38, 'bez katlanır', .6, .3), (T+.71, 'bez katlanır', .6, .3), (T+.95, 'ok uçar', .5, .7), (T_in(), 'ok saplanır', .6, .3), (T_ac(), 'kâğıt açılır', .5, .5), (kel('M01', 'Şahruh'), 'kamış yazar', .4, 1.6), (T_cev(), 'kâğıt döner', .4, .5), (T_at(), 'kâğıt atılır', .4, .5), (T_gol(), 'ağır adım', .4, 1.), (T_gol()+1.0, 'taht gıcırdar', .5, .8), (T_yir(), 'bez yırtılır', .9, .5), (T_ac2(), 'bez yırtılır', .8, 1.), (T_yir2(), 'bez yırtılır', .8, .5), (T_ac3(), 'bez yırtılır', .8, 1.)]+[(T_kes(i), 'keski yürür', .5, .4) for i in range(4)]+[(T_tht(i), 'küçük taht oturur', .35, .15) for i in range(8)]+[(kel('M03', 'bölüştürmüştü'), 'parçalar ayrılır', .5, .5), (T_yaz()+.8, 'iğne hiç durmaz', .5, kel('M03', 'aldı')-T_yaz()-.4), (kel('M03', '"Zindana'), 'kilim kayar', .6, 1.), (kel('M03', 'boğdu'), 'bez boğuk oturur', .6, .4), (T_dag(), 'kilimler kayar', .7, 2.)]
