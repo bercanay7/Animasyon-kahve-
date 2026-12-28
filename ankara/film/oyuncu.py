@@ -11,13 +11,20 @@ KIM = {
  'mehmed': dict(y=_y(sakal=rgb('6e3d1e'), sakalt='kisa', sboy=.32, biyik=.62, ten=rgb('efc7a4'), en=.95, burun=.72, goz=1.06, tohum=5), sar=dict(en=146, boy=96, tas=FIL, col=rgb('f8f1e0'), tepe=MEH, tepeh=44), kaf=MEH, kusak=FIL),
  'nedim': dict(y=_y(sakal=rgb('8a8178'), sakalt='sivri', sboy=.42, biyik=.7, ten=rgb('c98a60'), en=1.12, burun=1.5, goz=1.1, yas=.7, tohum=6), kaf=TURKU, kusak=KIREM),
 }
+def baslik_(kim):
+    """Kişinin başlığı: yuz() koordinatında çizen işlev (sarık ya da KIM'deki 'bas')."""
+    K = KIM[kim]
+    if 'bas' in K: return K['bas']
+    q = dict(K['sar']); en, by = q.pop('en')*.76, q.pop('boy')*.76; return lambda c: sarik(c, -6, -76, en, by, tohum=K['y']['tohum'], **q)
 def bas_ciz(b, kim, s=1., a=0., **k):
     """Başı (0,0)'da çizer; k: ifade."""
-    K = KIM[kim]; o = dict(K['y']); o.update(k); yuz(b, 0, 0, s, a=a, **o); q = dict(K['sar']); sarik(b, -8*s, -76*s, q.pop('en')*.76*s, q.pop('boy')*.76*s, a=a, tohum=o['tohum'], **q)
+    K = KIM[kim]; o = dict(K['y']); o.update(k); (K['arkasac'](b, s, a) if 'arkasac' in K else None); yuz(b, 0, 0, s, a=a, **o); 
+    if 'bas' in K: b.save(); b.olc(s); b.don(a); K['bas'](b); b.restore(); return
+    q = dict(K['sar']); sarik(b, -8*s, -76*s, q.pop('en')*.76*s, q.pop('boy')*.76*s, a=a, tohum=o['tohum'], **q)
 def yarim(b, kim, x, y, s=1., yon=1, a=0., uz=460, omuz=1., **k):
-    K = KIM[kim]; b.save(); b.tasi(x, y); b.olc(yon, 1); b.bas_olc = 1.; bust(b, 0, 0, s, 1, K['kaf'], K.get('desen'), K.get('kurk'), kusak=K['kusak'], uz=uz, tohum=K['y']['tohum'], omuz=omuz); bas_ciz(b, kim, s, a, **k); b.restore()
+    K = KIM[kim]; b.save(); b.tasi(x, y); b.olc(yon, 1); b.bas_olc = 1.; bust(b, 0, 0, s, 1, K['kaf'], K.get('desen'), K.get('kurk'), kusak=K['kusak'], uz=uz, tohum=K['y']['tohum'], omuz=omuz*K.get('en', 1.), mat=K.get('mat', 'kadife'), cap=K.get('cap', ALTIN)); bas_ciz(b, kim, s, a, **k); b.restore()
 def boydan(b, kim, x, y, s=1., yon=1, ifade=None, **k):
-    K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); q = dict(K['sar']); en, by = q.pop('en')*.76, q.pop('boy')*.76; adam(b, x, y, s, yon, K['kaf'], kusak=K['kusak'], desen=K.get('desen'), yuzk=o, baslik=lambda c: sarik(c, -6, -76, en, by, tohum=o['tohum'], **q), tohum=o['tohum'], **k)
+    K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); k.setdefault('mat', K.get('mat', 'kadife')); k.setdefault('kalin', K.get('kalin', 1.)); adam(b, x, y, s, yon, K['kaf'], kusak=K['kusak'], desen=K.get('desen'), yuzk=o, baslik=baslik_(kim), tohum=o['tohum'], **k)
 def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rgb('8a4a22'), kol_=((26, 66), (88, 92)), bas=0., egil=0., t=0., pelerin=None, elde=None, bb=.46, kurk=None, ruz=0.):
     """at() koordinatında (ayak ortası 0,0; sağa bakar) eyerin üstünde oturan kişi."""
     e = b.dol; b.dol = e/.7; b.save(); b.tasi(-14, -252); b.don(egil); T = kar(kaf, SIYAH, .22); s_ = 5*math.sin(t*2.6)*(.4+ruz)
@@ -37,8 +44,8 @@ def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rg
     b.restore(); b.dol = e
 def atli(b, kim, x, y, s=1., yon=1, faz=0., yur=0., kos=0., sah=0., at_=None, ifade=None, bin=None, t=0., **k):
     """sah: şahlanma açısı (rad)."""
-    K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); q = dict(K['sar']); en, by = q.pop('en')*.76, q.pop('boy')*.76; b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(-110, 0); b.don(-sah); b.tasi(110, 0); A = dict(col=DORU, ortu=rgb('24407e'), dizgin=KIZIL, boyun=.12); A.update(at_ or {}); at(b, 0, 0, 1, 1, faz, yur=yur, kos=kos, t=t, **A); b.tasi(0, -4*abs(math.sin(faz))*yur-14*kos*abs(math.sin(faz)))
-    B = dict(kaf=K['kaf'], kusak=K['kusak'], desen=K.get('desen'), kurk=K.get('kurk')); B.update(bin or {}); binici(b, o, lambda c: sarik(c, -6, -76, en, by, tohum=o['tohum'], **q), faz=faz, t=t, **B); b.restore()
+    K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(-110, 0); b.don(-sah); b.tasi(110, 0); A = dict(col=DORU, ortu=rgb('24407e'), dizgin=KIZIL, boyun=.12); A.update(at_ or {}); at(b, 0, 0, 1, 1, faz, yur=yur, kos=kos, t=t, **A); b.tasi(0, -4*abs(math.sin(faz))*yur-14*kos*abs(math.sin(faz)))
+    B = dict(kaf=K['kaf'], kusak=K['kusak'], desen=K.get('desen'), kurk=K.get('kurk')); B.update(bin or {}); binici(b, o, baslik_(kim), faz=faz, t=t, **B); b.restore()
 def igne(b, x, y, L, a, w=9., col=rgb('dfe3ea'), flama=None, t=0., h=40, ip_=None):
     """Mızrak: dev bir iğne. (x,y) ucu; a yönü (0 = dik yukarı); gözünden iplik ya da flama geçer."""
     b.save(); b.tasi(x, y); b.don(a); p = egri([(0, 0, 's'), (w*.34, w*5), (w*.5, w*14), (w*.5, L-w*3), (w*.75, L-w), (0, L+w, 's'), (-w*.75, L-w), (-w*.5, L-w*3), (-w*.5, w*14), (-w*.34, w*5)]); b.parca(p, col, 'atlas', h, w*.9, w*.7, aci=1.57, dokuH=0, ton=(-w*.5, 0, w*.5, 0, (255, 255, 255)))
