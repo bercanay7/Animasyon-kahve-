@@ -8,7 +8,7 @@ TUR_ = dict(
   kuyruksallayan=dict(L=78, H=44, by=6, bas=19, gaga=(17, 5, 0), ky=('uzun', 78, 3), bc=26, sirt=SOL, karin=AK, kn=(KOB, SOL, KOB), leke=MER, tac=KOB, kan=1.25),
   huthut=dict(L=100, H=52, by=20, bas=20, gaga=(48, 6, .35), ky=('band', 62, 4), bc=22, sirt=(226, 138, 92), karin=(240, 206, 172), kn=((226, 138, 92), AK, TAH), ibik='yelpaze', serit=True, kan=1.4),
   bulbul=dict(L=84, H=48, by=6, bas=20, gaga=(18, 6, 0), ky=('duz', 46, 3), bc=26, sirt=(226, 170, 84), karin=(250, 234, 204), kn=((226, 170, 84), KOB, TAH), kan=1.3),
-  ordek=dict(L=124, H=66, by=26, bas=25, gaga=(34, 13, -.1), ky=('kisa', 28, 3), bc=14, sirt=TUR, karin=AK, bs=ZUM, tasma=AK, kn=(TUR, MER, KOB), pul=True, kan=1.3),
+  ordek=dict(L=130, H=80, by=30, bas=27, yassi=True, gaga=(34, 17, 0), ky=('kisa', 28, 3), bc=14, sirt=TUR, karin=AK, bs=ZUM, tasma=AK, kn=(TUR, MER, KOB), pul=True, kan=1.3),
   sahin=dict(L=112, H=62, by=14, bas=24, gaga=(20, 13, .8), ky=('duz', 66, 4), bc=22, sirt=KOB, karin=AK, kn=(KOB, SOL, LAC), benek=TAH, kan=1.85),
   balikcil=dict(L=104, H=50, by=96, bas=17, gaga=(58, 8, 0), ky=('kisa', 24, 3), bc=112, sirt=SOL, karin=AK, kn=(SOL, AK, LAC), ibik='sarkik', tac=LAC, kan=1.7),
   tavus=dict(L=112, H=58, by=62, bas=16, gaga=(18, 7, .2), ky=('tavus', 190, 7), bc=40, sirt=TUR, karin=KOB, bs=KOB, kn=(ZUM, MER, KOB), ibik='telli', pul=True, kan=1.3),
@@ -112,9 +112,13 @@ def kus(c, tur, x, y, s=1., yon=1, egim=-.35, kanat_=None, elg=0., ac=1., bas=0.
     elif T.get('ibik') == 'sarkik':
         for i in range(2): P_ = np.array([((1-v)**3*-.2*r+3*(1-v)**2*v*-1.4*r+3*(1-v)*v*v*-2.6*r+v**3*-3.2*r, (1-v)**3*(-.7*r+i*4)+3*(1-v)**2*v*(-1.*r+i*6)+3*(1-v)*v*v*(.0*r+i*10)+v**3*(1.1*r+i*12)) for v in np.linspace(0, 1, 16)]); serit(c, P_, 8, TAH); serit(c, P_, 5, LAC)
     if T.get('tac'): kc = skia.Path(); kc.addCircle(0, 0, r*.97); c.save(); c.clipPath(kc, True); c.drawPath(yol([(r*1.1, -r*.25), (r*.1, -r*.30), (-r*.6, -r*.02), (-r*1.3, r*.3), (-r*1.3, -r*1.4), (r*1.2, -r*1.4)], True), dolgu(T['tac'])); c.restore()
-    gl, gh, ge = T['gaga']; ga = gaga*.38; gr = T.get('gg', TAH if tur in ('karga', 'kuyruksallayan', 'huthut', 'kirlangic', 'saksagan', 'turac') else (222, 150, 70))
-    alt = [(r*.72, gh*.12), (r*.9+gl*.6, gh*.25+ge*gh*.45), (r*.9+gl*.90, gh*.10+ge*gl*.30), (r*.75, gh*.62)]; _ciz(c, _don(alt, ga*1.2), kar(gr, TAH, .2), tah*.9)
-    ust = [(r*.70, -gh*.62), (r*.9+gl*.5, -gh*.40+ge*gh*.08), (r*.9+gl, gh*.05+ge*gl*.42), (r*.9+gl*.55, gh*.22+ge*gl*.12), (r*.72, gh*.20)]; _ciz(c, _don(ust, -ga*.5), gr, tah*.9)
+    gl, gh, ge = T['gaga']; ga = gaga*.38; ys = T.get('yassi'); gr = T.get('gg', TAH if tur in ('karga', 'kuyruksallayan', 'huthut', 'kirlangic', 'saksagan', 'turac') else (222, 150, 70))
+    if ys:                                                                               # ördek: yassı, ucu yuvarlak gaga
+        _ciz(c, _don([(r*.70, gh*.10), (r*.9+gl*.5, gh*.42), (r*.9+gl*.92, gh*.40), (r*.9+gl*.96, gh*.62), (r*.9+gl*.4, gh*.74), (r*.72, gh*.56)], ga*1.2), kar(gr, TAH, .2), tah*.9)
+        _ciz(c, _don([(r*.66, -gh*.66), (r*.9+gl*.28, -gh*.30), (r*.9+gl*.70, -gh*.02), (r*.9+gl*1.04, gh*.02), (r*.9+gl*1.08, gh*.34), (r*.9+gl*.75, gh*.46), (r*.9+gl*.3, gh*.40), (r*.70, gh*.42)], -ga*.5), gr, tah*.9); c.drawCircle(r*.9+gl*.26, -gh*.06, 1.9, dolgu(TAH))
+    else:
+        alt = [(r*.72, gh*.12), (r*.9+gl*.6, gh*.25+ge*gh*.45), (r*.9+gl*.90, gh*.10+ge*gl*.30), (r*.75, gh*.62)]; _ciz(c, _don(alt, ga*1.2), kar(gr, TAH, .2), tah*.9)
+        ust = [(r*.70, -gh*.62), (r*.9+gl*.5, -gh*.40+ge*gh*.08), (r*.9+gl, gh*.05+ge*gl*.42), (r*.9+gl*.55, gh*.22+ge*gl*.12), (r*.72, gh*.20)]; _ciz(c, _don(ust, -ga*.5), gr, tah*.9)
     if baslik: _ciz(c, [(r*.62, -r*.62), (0, -r*1.12), (-r*.98, -r*.5), (-r*1.0, r*.35), (-r*.2, r*.66), (r*.62, r*.42)], MER, tah); c.drawLine(0, -r*1.1, -r*.1, -r*1.6, kalem(TAH, tah*1.4)); c.drawCircle(-r*.12, -r*1.7, r*.2, dolgu(KUM)); c.drawPath(yol([(-r*.9, -r*.05), (-r*.1, r*.12), (r*.6, -r*.1)]), kalem(KUM, r*.13))
     else:
         er = r*.40*(1.12 if tur in ('kuyruksallayan', 'serce', 'bulbul') else 1.); ex, ey = r*.26, -r*.16; c.drawCircle(ex, ey, er, dolgu(AK)); c.save(); kg = skia.Path(); kg.addCircle(ex, ey, er); c.clipPath(kg, True); c.drawCircle(ex+bak[0]*er*.55, ey+bak[1]*er*.55, er*.58, dolgu(TAH)); c.drawCircle(ex+bak[0]*er*.55+er*.18, ey+bak[1]*er*.55-er*.2, er*.17, dolgu(AK))

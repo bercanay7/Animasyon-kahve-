@@ -35,7 +35,7 @@ def d1(k, c, d, t):
             gc_ = sm(t, a-.55, a+.35); kus(c, 'bulbul', 1596+(X-1596)*gc_, 677+(Y-677)*gc_, 1.38+.62*gc_, donus(1+sm(t, a-.5, a-.2)) if t < a-.2 else -1, egim=-.42+.05*math.sin(t*2.2), gaga=(.55+.45*math.sin(t*13))*(.5+.5*math.sin(t*2.9)) if soy else 0, goz=1-.88*sm(t, kel('D01', 'O bana')-.3, kel('D01', 'O bana')) , bas=-.28*(.5+.5*math.sin(t*2.9)) if soy else 0, kuy=.07*math.sin(t*8 if soy else t), bak=(.3, -.3), t=t)
         hk = hut_kalk(); hi = kel('D01', '"O gül')-.05                                    # hüthüt gelir, konar, söyler
         if t > hk:
-            u = (t-hk)/(hi-hk); XH, YH = 1215, 604; K_ = t < b and t > hi
+            u = (t-hk)/(hi-hk); XH, YH = 1085, 604; K_ = t < b and t > hi
             if u < 1: e = yay(u*.97); pz, yk = ucus(t*2.9); kus(c, 'huthut', 960+(XH-960)*e, 618+(YH-618)*e-120*math.sin(math.pi*u)+yk*(1-u), 1.45, 1, egim=-.15-.35*sm(u, .6, 1), bacak=u > .7 or u < .15, ibik=.15, **pz)
             else: kus(c, 'huthut', XH, YH+8*(1-yayl(t, hi, .45)), 1.45, 1, egim=-.34+.05*math.sin(t*1.7), ibik=.1+.9*yayl(t, hi, .5), gaga=.55*abs(math.sin(t*11)) if K_ else 0, bak=(1, .1), bas=.05*math.sin(t*3), goz=goz2(t, 1), t=t, **(kapan((t-hi)/.2, ucus(hi*2.9)[0]) if t < hi+.2 else {}))
     if t > b-.4 and t < T4()+.1: su_harabe(k, c, d, t)
@@ -85,7 +85,7 @@ def su_harabe(k, c, d, t):
         dx = 700*(1-ks); X = np.linspace(1560, 2700, 40); p = yol([(x+dx, kiyi(x)) for x in X]+[(2700+dx, Y0+700), (1500+dx, Y0+700)], True); c.drawPath(p, dolgu(ZUM)); c.drawPath(p, kalem(TAH, 3)); c.save(); c.clipPath(p, True); [c.drawPath(yol([(x+dx, kiyi(x)+26*n_) for x in X]), kalem(TUR, 5)) for n_ in (1, 2, 3)]; c.restore()
         for i, x in enumerate((2080, 2150, 2230, 2320, 2420)): [lale, karanfil][i % 2](c, x+dx, kiyi(x)+6, -1.57+.06*math.sin(t*1.5+i)+.12*(i-2), 125, (MER, KOB, MER, KOB, MER)[i], 1.)
         [yaprak(c, x+dx, kiyi(x)+8, -1.57+.3*(i % 3-1)+.05*math.sin(t*1.8+i), 95, 22, TUR, KOB, .3*(1 if i % 2 else -1)) for i, x in enumerate((1770, 2040, 2115, 2195, 2270, 2370))]
-    if od: x, y, yn, pz, s = od; kus(c, 'ordek', x, y, s, yn, t=t, **pz); hx, hy = bas_yeri('ordek', x, y, s, yn, pz['egim'], dy=-1.0); j_ = max(0, t-(tp()-.62)); yatik(c, hx-6*yn+130*j_, hy-8-260*j_+620*j_*j_, .08*math.sin(t*4)+pz['egim']*.6*yn+3*j_, .92)
+    if od: x, y, yn, pz, s = od; kus(c, 'ordek', x, y, s, yn, t=t, **pz); hx, hy = bas_yeri('ordek', x, y, s, yn, pz['egim'], dy=-1.0); j_ = max(0, t-(tp()-.62)); yatik(c, hx-6*yn+130*j_, hy-8-260*j_+620*j_*j_, .08*math.sin(t*4)+pz['egim']*.6*yn+3*j_, .66)
     if t > tp()+.1: yatik(c, 1560+40*(t-tp()), Y0-6+5*math.sin(t*2.2)+60*(1-min(1, (t-tp()-.1)*4)), .1*math.sin(t*1.9), 1.)
     kem = sm(t, t0+.22, t0+1.6); kem > 0 and harabe(c, t, kem)
     # su
@@ -130,7 +130,7 @@ def harabe(c, t, g):
 def _saz():
     r = np.random.default_rng(5); Y, S = [], []
     for n_, yy in enumerate((-330, -200, -70, 60, 190, 320)):
-        yn = 1 if n_ % 2 else -1; X = np.linspace(-760*yn, 760*yn, 60); P = np.stack([X, yy+46*np.sin(X/118.+n_*1.3)], 1); S.append(P)
+        yn = 1 if n_ % 2 else -1; X = np.linspace(-1010*yn, 1010*yn, 60); P = np.stack([X, yy+46*np.sin(X/118.+n_*1.3)], 1); S.append(P)
         for j in range(12): i = 3+int(j*4.7); d = P[min(59, i+1)]-P[i-1]; z = 1 if j % 2 else -1; Y.append((n_, i/59., P[i], math.atan2(d[1], d[0])+z*r.uniform(.55, .95), r.uniform(105, 150), r.uniform(30, 40), -.5*z, j % 4))
     return S, Y
 SAZ = _saz(); SAZC = [(n_, i/59., SAZ[0][n_][i]) for n_ in range(6) for i in ((14, 40) if n_ % 2 else (26, 52))]

@@ -65,7 +65,7 @@ def kare_c(t):
             for j in range(d.n[0]):
                 for i in range(d.n[1]):
                     Y = d.Y[j, i]-OY; X = d.X[j, i]
-                    if Y < y-300*s-40: v = sm(t, c3-.2+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900, c3+.5+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900); d.olc[j, i] = 1-v if abs(X-960) > 130 or Y < y-760*s-150 else 1
+                    if Y < y-300*s-280: v = sm(t, c3-.2+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900, c3+.5+.5*abs(d.R[j, i, 0])*.6+max(0, (y-300*s-Y))/900); d.olc[j, i] = 1-v if abs(X-960) > 130 or Y < y-760*s-150 else 1
     # yol
     ys = kel('C04', 'Sonra')-.2; yg = sm(t, ys, kel('C04', 'Yıllar')+1.0)
     if yg > 0: dal(c, YOL, 15, MER, yg, [(u_, z_, 74-34*u_, 20-8*u_, cc, None) for u_, z_, cc in zip(np.linspace(.05, .95, 22), [1, -1]*11, [ZUM, TUR]*11)], t)

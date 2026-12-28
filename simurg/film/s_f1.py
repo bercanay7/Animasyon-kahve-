@@ -1,23 +1,26 @@
 """F01-F04: ay kemer olur, yedi kemer iç içe; Arayış (yükler dökülür), Aşk (lale alevleri, sır), Bilgi (dallar kopup bağlanır)."""
 from ortak import *; from saat import *; from s_a import TURL, dag; from s_c import tac; from s_b import kemer, kavanoz
 import s_e, s_f0, s_d
-KUMR = (232, 208, 160); VR = [KUMR, MER, TUR, SOL, KOB, GEC, (246, 246, 240)]             # yedi vadinin rengi; en içteki beyaz (yokluk)
+KUMR = (232, 208, 160); VR = [KUMR, MER, TUR, SOL, KOB, LAC, (255, 226, 150)]             # yedi vadinin rengi; en içtekinde ışık
 AX, AY_, AR = s_f0.AY
 def T10(): return Z['F01'][1]+1.75                                                       # birinci kemerden içeri
 GW = (1180., 1400., 2250.); ZK = .42                                                     # kapıların boyu; duvarın yakınlığı
 def olcek(i, c, e): return 1/max(.02, 1+.42*i-c+e*i)                                      # i: 0 en yakın kemer .. 6 en uzak
 def kem(s, da=0.): return kemer(GW[0]*s-da, GW[1]*s-da*.6, GW[2]*s-da*1.35, AX, AY_+GW[2]*s*.46)
+_VD = [(0, 1035), (150, 985), (300, 800), (520, 690), (620, 450), (880, 330), (980, 60), (1290, -130), (1420, -450), (1790, -680), (2050, -1080), (2560, -1500)]
+def vadi(s, i=0, da=0.):                                                                 # iki yamacın arası: üstü göğe açık, dibi sivri
+    k = lambda m: 1+.09*math.sin(i*2.1+m*1.7); sag = [(AX+max(0, x*s*k(m)-da*.75), AY_+y*s-da*(1.3 if m == 0 else .8)) for m, (x, y) in enumerate(_VD)]; sol = [(AX-max(0, x*s*k(m+5)-da*.75), AY_+y*s-da*.8) for m, (x, y) in enumerate(_VD)][:0:-1]
+    p = yol(sol+sag); T_ = AY_-max(4600, 4600*s); p.lineTo(sag[-1][0]+900*s, T_); p.lineTo(sol[0][0]-900*s, T_); p.close(); return p
 def ay_kemer(u):                                                                         # ay daireden sivri kemere
     n = 72; a = np.linspace(0, 2*math.pi, n, endpoint=False)-math.pi/2; C = np.stack([AX+AR*np.cos(a), AY_+AR*np.sin(a)], 1); m = skia.PathMeasure(kem(olcek(6, 0, 0)), True); L = m.getLength(); Q = np.array([(lambda v: (v.x(), v.y()))(m.getPosTan(L*i/n)[0]) for i in range(n)]); Q = np.roll(Q, -int(np.argmin(Q[:, 1])), 0); r = skia.Path(); r.addPoly([skia.Point(*v) for v in (C*(1-u)+Q*u)], True); return r
 def kemerler(c, t, cc, e, acilis=None, orta=(None, None), a=1.):
     for i in range(7):
-        s = olcek(i, cc, e); g, q = (1., 1.) if acilis is None or i == 6 else acilis(i)
+        s = olcek(i, cc, e); g, q = (1., 1.) if acilis is None else acilis(i)
         if q <= 0: continue
         if s > 6: c.drawRect(skia.Rect.MakeLTRB(AX-4000, AY_-3000, AX+4000, AY_+3000), dolgu(VR[i], q)); continue
         s *= .72+.28*g; q *= a; k_ = min(3., s/.6); c.save()
         if orta[0] is not None: c.translate(orta[0]-AX, orta[1]-AY_); c.translate(AX, AY_); c.scale(orta[2], orta[2]); c.translate(-AX, -AY_)
-        c.drawPath(kem(s), dolgu(VR[i], q)); c.drawPath(kem(s), kalem(TAH, 11*k_, q)); i < 6 and c.drawPath(kem(s, 52*s+8), kalem(AK if i != 3 else KOB, 8*k_, q))
-        if i < 6: cols = [v for v in (AK, KOB, MER) if v != VR[i] and not (i == 5 and v == KOB)]; [yildiz(c, AX+zz*GW[0]*s*.865, AY_+GW[2]*s*.46-GW[1]*s*(.12+.27*m), 58*s, cols[(i+m) % len(cols)], q) for zz in (-1, 1) for m in range(4)]
+        c.drawPath(vadi(s, i), dolgu(VR[i], q)); c.drawPath(vadi(s, i), kalem(TAH, 11*k_, q)); i < 6 and [c.drawPath(vadi(s, i, w_*s+8), kalem(AK if i != 3 else KOB, h_*k_, q)) for w_, h_ in ((60, 8), (120, 4))]
         c.restore()
 def kare_f1(t):
     a, b = Z['F01']; t0 = T10(); cx, cy, z = kam(t, (AX, AY_, .62), [(a-1.2, a+.8, AX, AY_, ZK)]); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t
@@ -25,8 +28,11 @@ def kare_f1(t):
         for i in range(d.n[1]): karo(c, d, j, i, GEC if (i+d.i0+j+d.j0) % 2 else kar(GEC, LAC, .35))
     for i in range(110): x, y = AX-2700+(i*911) % 5400, AY_-1600+(i*577) % 3200; yildiz(c, x, y, 11+i % 5*3, a=(.45+.45*math.sin(t*1.4+i))*sm(t, a-1.5, a-.7))
     u = sm(t, a-1.5, a-.3); cc = .985*sm(t, b-.35, t0+.1)**1.25; e = 1.9*sm(t, b-.35, t0+.1)
-    if u < 1: p = ay_kemer(u); c.drawPath(p, dolgu(kar((250, 244, 222), VR[6], u))); c.drawPath(p, kalem(kar(SOL, TAH, u), 20-6*u)); [c.drawCircle(AX+dx*AR, AY_+dy*AR, q*AR, dolgu((222, 214, 190), .7*(1-min(1, u*2)))) for dx, dy, q in ((-.36, -.28, .19), (.30, .22, .26), (.18, -.50, .10), (-.44, .40, .11), (.52, -.22, .08))]
-    if t > a-.55: kemerler(c, t, cc, e, lambda i: (yayl(t, a-.5+.27*(5-i), .5), sm(t, a-.5+.27*(5-i), a-.3+.27*(5-i))))
+    ay_s = 1-.62*sm(t, a-1.2, a+1.0); ay_y = AY_-60*sm(t, a-1.2, a+1.0); ay_a = 1-sm(t, b-.5, b+.2)
+    def ay_ciz(): c.drawCircle(AX, ay_y, AR*ay_s, dolgu((250, 244, 222), ay_a)); c.drawCircle(AX, ay_y, AR*ay_s, kalem(SOL, 20*ay_s, ay_a)); [c.drawCircle(AX+dx*AR*ay_s, ay_y+dy*AR*ay_s, q*AR*ay_s, dolgu((222, 214, 190), .7*ay_a)) for dx, dy, q in ((-.36, -.28, .19), (.30, .22, .26), (.18, -.50, .10), (-.44, .40, .11), (.52, -.22, .08))]
+    t < a-.5 and ay_ciz()
+    if t > a-1.0: kemerler(c, t, cc, e, lambda i: (yayl(t, a-.5+.27*(5-i)-(.45 if i == 6 else 0), .5), sm(t, a-.5+.27*(5-i)-(.45 if i == 6 else 0), a-.3+.27*(5-i))))
+    t >= a-.5 and ay_ciz()
     for i in range(26):                                                                  # kuşlar kapıya doğru akar
         q = (t-a+.6-.11*i)/2.7
         if 0 < q < 1: h = (i*37 % 19)/19.; yn = 1 if i % 4 else -1; X = AX-(2700-200*(i % 3))*(1-q)**1.2*yn; Y = AY_+1000*(h-.35)*(1-q)+150*math.sin(q*6+i)*(1-q); bas(c, ucan(TURL[(i*7+1) % len(TURL)], t*2.7+i*.31), X, Y, 1.35-1.0*q, yn, 1-sm(q, .85, 1.))
@@ -41,7 +47,8 @@ KUSL = [('kirlangic', -900, 330, 1.75, 'gul', 1), ('bulbul', -560, 500, 1.75, 'g
 def yuk(c, ad, x, y, s=1., a=0.):
     c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s)
     if ad == 'gul': sap(c, [(0, 0), (4, 40), (-4, 84)], 8, ZUM); gul(c, 0, 0, 44)
-    elif ad == 'inci': [(c.drawCircle(math.cos(q)*36, 26+math.sin(q)*30, 10, dolgu(AK)), c.drawCircle(math.cos(q)*36, 26+math.sin(q)*30, 10, kalem(TAH, 2.6))) for q in np.linspace(0, 2*math.pi, 12)[:-1]]
+    elif ad == 'inci': c.drawPath(yol([(-34, 0), (-30, 30), (0, 54), (30, 30), (34, 0), (0, -12)], True), kalem(TAH, 11)); c.drawPath(yol([(-34, 0), (-30, 30), (0, 54), (30, 30), (34, 0), (0, -12)], True), kalem(s_d.ALT, 6)); q_ = yol([(-15, 56), (0, 46), (15, 56), (0, 84)], True); c.drawPath(q_, dolgu(MER)); c.drawPath(q_, kalem(TAH, 3))            # taşlı kolye
+    elif ad == 'boncuk': [(c.drawCircle(math.cos(q)*36, 26+math.sin(q)*30, 10, dolgu(AK)), c.drawCircle(math.cos(q)*36, 26+math.sin(q)*30, 10, kalem(TAH, 2.6))) for q in np.linspace(0, 2*math.pi, 12)[:-1]]
     elif ad == 'sandik': c.translate(0, 74); c.scale(.62, .62); [(c.drawRect(skia.Rect.MakeLTRB(-88, -78, 88, 4), p), c.drawPath(yol([(-92, -76), (-88, -112), (-50, -124), (50, -124), (88, -112), (92, -76)], True), q)) for p, q in ((dolgu(MER), dolgu(kar(MER, TAH, .18))), (kalem(TAH, 4), kalem(TAH, 4)))]; [(c.drawRect(skia.Rect.MakeLTRB(v-8, -122, v+8, 4), dolgu(s_d.ALT)), c.drawRect(skia.Rect.MakeLTRB(v-8, -122, v+8, 4), kalem(TAH, 2.6))) for v in (-58, 58)]
     elif ad == 'tac': tac(c, 0, 26, .80, 1)
     elif ad == 'kavanoz': c.translate(0, 84); c.scale(.46, .46); kavanoz(c, 5, 1)
@@ -69,7 +76,7 @@ def vadi1(k, c, d, t):
 def kemerler_uzak(c, t, sx, g):                                                          # F01'in son hali: geride kalan altı kemer küçülerek ufka çekilir
     c.save(); s = ZK/.92*(.25+.75*g); c.translate(sx, 540+260*(1-g)); c.scale(s, s); c.translate(-AX, -AY_); V_ = VR[0]; kemerler_ic(c, t, g); c.restore()
 def kemerler_ic(c, t, g):
-    for i in range(1, 7): s = olcek(i, .985, 1.9); k_ = min(3., s/.6); c.drawPath(kem(s), dolgu(VR[i], min(1, g*2))); c.drawPath(kem(s), kalem(TAH, 11*k_, min(1, g*2)))
+    for i in range(1, 7): s = olcek(i, .985, 1.9); k_ = min(3., s/.6); c.drawPath(vadi(s, i), dolgu(VR[i], min(1, g*1.5))); c.drawPath(vadi(s, i), kalem(TAH, 11*k_, min(1, g*1.5)))
 def dusen(t, i, x0, y0, tb):                                                             # bırakılan yük: düşer, seker, geride kalır
     u = t-tb; yz = ZY-58; h = max(1., yz-y0); T_ = math.sqrt(2*h/1500.); X = x0+HIZ*.55*min(u, T_+.5)
     if u < T_: return X, y0+750*u*u, u*90*(1 if i % 2 else -1)

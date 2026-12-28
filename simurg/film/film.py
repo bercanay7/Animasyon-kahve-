@@ -31,6 +31,7 @@ def kare(t, S=1.):
     if q-.30 < t < q: im = kat(im, s_f1.kare_f2(t).pisir(), (t-q+.30)/.30)
     q = s_g.T11()
     if q <= t < q+.35: im = kat(s_g.kare_g(t).pisir(), im, (t-q)/.35)                    # perde üst üste oturur; yalnız derzler değişir
+    im = s_h.cam_isigi(im, t)
     if S != 1.: import cv2; im = cv2.resize(im, (int(1920*S), int(1080*S)), interpolation=cv2.INTER_AREA)
     return im
 if __name__ == '__main__': print({k: v for k, v in Z.items()}, SON)

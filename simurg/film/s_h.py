@@ -40,11 +40,11 @@ def sayH():                                                                     
     a, b = kel('H03', 'Küçük')+.2, kel('H03', 'Yirmi sekiz')-.25; T = {}
     for m, n in enumerate(SAYS): T[n] = a+(b-a)*(m/27.)**.85 if m < 27 else kel('H03', ('Yirmi sekiz', 'Yirmi dokuz')[m-27])+.12
     T[KN] = kel('H04', 'Otuz')+.08; return T
-def DON(): return Z['H07'][0]-.30                                                          # karoların büyük kuşa döndüğü an
+def DON(): return Z['H07'][0]-.05                                                          # karoların büyük kuşa döndüğü an
 def KON(): return kel('H08', 'o küçük')+.35                                                # küçük kuşun göze konuşu
 def TUYA(): return Z['H09'][0]+.35                                                         # tüyün kopuşu
 def kam_h(t):
-    kx, ky = hucre(KN); M = AYX; h3 = Z['H03'][0]; ot = sayH()[KN]; ds = kel('H05', 'Dışarıda'); return kam(t, (M, HY, .72), [(h3-.5, h3+1.3, M+90, ky+110, 1.24), (ot-.5, ot+2.0, M+120, ky+30, 1.62), (ds-.75, ds+.25, M, HY, .72), (kel('H05', 'Eksik')-.75, kel('H05', 'Eksik')+.95, M, ky+20, 2.05), (Z['H06'][0]-1.1, Z['H06'][0]+.5, M, HY-330, .50), (DON()-.5, DON()+1.2, M, HY, .72), (kel('H08', 'Aynaya')-.4, kel('H08', 'Aynaya')+1., M+260, HY-40, .80), (kel('H08', 'Kendilerine')-.4, kel('H08', 'Kendilerine')+1., M-260, HY-40, .80), (kel('H08', 'Yirmi')-.5, kel('H08', 'Yirmi')+1.2, M-330, HY-300, 1.18), (Z['H09'][0]-.9, Z['H09'][0]+1.0, M-150, HY+50, .74)])
+    kx, ky = hucre(KN); M = AYX; h3 = Z['H03'][0]; ot = sayH()[KN]; ds = kel('H05', 'Dışarıda'); return kam(t, (M, HY, .72), [(h3-.5, h3+1.3, M+90, ky+110, 1.24), (ot-.5, ot+2.0, M+120, ky+30, 1.62), (ds-.75, ds+.25, M, HY, .72), (kel('H05', 'Eksik')-.75, kel('H05', 'Eksik')+.95, M, ky+20, 2.05), (Z['H06'][0]-1.1, Z['H06'][0]+.5, M, HY-330, .50), (DON()+1.7, DON()+3.4, M, HY, .72), (kel('H08', 'Aynaya')-.4, kel('H08', 'Aynaya')+1., M+260, HY-40, .80), (kel('H08', 'Kendilerine')-.4, kel('H08', 'Kendilerine')+1., M-260, HY-40, .80), (kel('H08', 'Yirmi')-.5, kel('H08', 'Yirmi')+1.2, M-330, HY-300, 1.18), (Z['H09'][0]-.9, Z['H09'][0]+1.0, M-150, HY+50, .74)])
 def kus_im(tr, hal, n): return s_g.yorgun(tr, SIRAL.index(n), hal, .20)
 def dur(c, tr, x, y, yn, t, n, hal=2, s=1.):
     im = kus_im(tr, hal, n); nef = 1+.018*math.sin(t*2.3+n*1.7); c.save(); c.translate(x, y+105); c.scale(yn/2*s, nef/2*s); c.drawImage(im, -im.width()/2, -im.height()/2-210, SO); c.restore()
@@ -101,7 +101,7 @@ def kuslar(c, t, ayna):
         ara_ = sm(t, f2-.9+.03*n, f2-.7+.03*n)-sm(t, f2+.25+.03*n, f2+.45+.03*n); yn = donus(ara_) if t < f2+2 else 1; h = 1 if s_e.goz1(t*.8, n*.37) < .5 else 2; dur(c, tr, 2*AYX-x if ayna else x, y, -yn if ayna else yn, t, n, h)
     g < 1 and c.restore()
 def yazilar(c, t):                                                                       # sî + murg
-    U = Y0-90; a6 = Z['H06']; f = s_b.fnt(360); f2 = s_b.fnt(200); so = kel('H06', 'sî demek'); mu = kel('H06', 'murg.'); bi = kel('H06', 'sî murg.'); dn = DON(); cik = 1-sm(t, dn-.3, dn+.1); w1, w2 = f.measureText('SÎ'), f.measureText('MURG'); q = sm(t, bi-.5, bi+.2); x1 = -620+(620-(w1+w2+70)/2)*q; x2 = 420+(-(w1+w2+70)/2+w1+70-420)*q; r = sm(t, dn-.55, dn-.1); x1 += 35*r; x2 -= 35*r
+    U = Y0-90; a6 = Z['H06']; f = s_b.fnt(360); f2 = s_b.fnt(200); so = kel('H06', 'sî demek'); mu = kel('H06', 'murg.'); bi = kel('H06', 'sî murg.'); dn = DON(); cik = 1-sm(t, dn+1.9, dn+2.5); w1, w2 = f.measureText('SÎ'), f.measureText('MURG'); q = sm(t, bi-.5, bi+.2); x1 = -620+(620-(w1+w2+70)/2)*q; x2 = 420+(-(w1+w2+70)/2+w1+70-420)*q; r = sm(t, dn-.75, dn-.2); x1 += 35*r; x2 -= 35*r
     for s, x, a, al, w in (('SÎ', x1, so, 'otuz', w1), ('MURG', x2, mu, 'kuş', w2)):
         g = sm(t, a-.12, a+.12)*cik; g > 0 and c.drawString(s, AYX+x, U, f, dolgu(KOB, g)); h = sm(t, a-1.2, a-.9)*cik*(1-q); h > 0 and c.drawString(al, AYX+x+(w-f2.measureText(al))/2, U-338, f2, dolgu(MER, h))
 def tuy_yol(t):                                                                          # kopan tüy: baştaki gibi salınarak iner
@@ -134,7 +134,7 @@ def kare_h(t):
                 U.saveLayerAlpha(None, int(255*cik))
             kk_ = sm(t, dn+.2, dn+1.)*(1-sm(t, KON()-.4, KON())); kk_ > 0 and s_g.isik_kutle(U, 2*AYX-K[0] if ay else K[0], K[1]-30, 250, .62*kk_, (255, 240, 200))
             ciz_kucuk(U, K, t, ay); kz > 0 and s_g.isik_kutle(U, (2*AYX-K[0]-26 if ay else K[0]+26), K[1]-4, 62*(1+.12*math.sin(t*6)), .85*kz, (255, 150, 90)); ay and cik < 1 and U.restore()
-    t > Z['H06'][0]-.2 and t < dn+.3 and yazilar(U, t)
+    t > Z['H06'][0]-.2 and t < dn+2.6 and yazilar(U, t)
     ot = sayH()[KN]; kr = .50*sm(t, ot-.05, ot+.35)*(1-sm(t, kel('H05', 'Dışarıda')-.8, kel('H05', 'Dışarıda')-.1))+.46*sm(t, kel('H05', 'Eksik')-.2, kel('H05', 'Eksik')+.6)*(1-sm(t, Z['H06'][0]-1., Z['H06'][0]))
     if kr > 0: k.kar = np.full(d.n, kr, np.float32); [k.kar.__setitem__((KN//5+IY-d.j0, i_+IX-d.i0), 0.) for i_ in (KN % 5, 9-KN % 5) if 0 <= KN//5+IY-d.j0 < d.n[0] and 0 <= i_+IX-d.i0 < d.n[1] and (i_ >= 5 or t > kel('H05', 'Dışarıda')-1.)]     # sözü edilen kuş ışıkta kalır
     if t > ta-.1: x, y, a, u = tuy_yol(t); al = sm(t, ta-.1, ta+.1)*(1-sm(u, .93, 1.)); al > 0 and (s_g.isik_kutle(U, x, y, 520, .55*al*sm(u, .02, .12), (255, 236, 190)), tuy(U, x-300*math.cos(a), y-300*math.sin(a), a, 1.55, 1., 1.)) if al > .3 else None; k.kar = sonme(d, t, x, y, u)
@@ -168,6 +168,10 @@ def buyuk_sahne(k, t, dn):                                                      
     yn = kel('H08', 'Aynaya'), kel('H08', 'Kendilerine')
     for q, x in ((yn[0]+.7, AYX+600), (yn[1]+.9, AYX-600)): dalga_kit(d, x, HY, t-q, 1400, .16)
 # ------------------------------------------------------------------ son
+def cam_isigi(im, t):                                                                    # siyah ekranın üstünden bir kez geçen yansıma: ekranın kendisi cam
+    a = Z['H10'][0]-.55; q = (t-a)/3.4
+    if not 0 < q < 1: return im
+    h, w = im.shape[:2]; x = (np.arange(w)[None, :]/w*1920+np.arange(h)[:, None]/h*1080*.55); m = -500+3100*q; g = 21*np.exp(-((x-m)/150)**2)+13*np.exp(-((x-m-330)/34)**2); g = (g*math.sin(math.pi*q)**.7)[..., None]*np.array([.80, .90, 1.15]); return np.clip(im+g, 0, 255).astype(np.uint8)
 def kare_son(t):                                                                         # karanlık; sonra tek karo yanar, yanında boş bir ayna karosu
     a = kel('H11', 'Onu')+.05; k = Kare(t, 120, 120, 1.55+.12*sm(t, a, a+8)); c, d = k.c, k.d; d.isx = .02*t; k.kar = np.ones(d.n, np.float32); u = t-a; v = t-a-1.5
     for j in range(d.n[0]):

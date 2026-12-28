@@ -47,7 +47,9 @@ def _pis(A, B, yum, cx, cy, z, T, bos, isi, sir, egx, egy, don, rot, olc, i0, j0
             if kn < derz:                                                              # derz
                 kc = max(0., min(1., derz-kn)); d0 = 126.+10*inc+18*al
             else: kc = 0.; d0 = 126.
-            if kn < derz-1. : o[y, x, 0] = int(max(0, min(255, d0*1.0*acik))); o[y, x, 1] = int(max(0, min(255, d0*.97*acik))); o[y, x, 2] = int(max(0, min(255, d0*.90*acik))); continue
+            if kn < derz-1. :
+                gm = max(0., min(1., (derz-kn-2.5)/7.)); d1 = 204.+14*inc+26*(al-.5); d2 = d0+(d1-d0)*gm      # geniş boşlukta açık sıva, ince derzde gri
+                o[y, x, 0] = int(max(0, min(255, d2*1.0*acik))); o[y, x, 1] = int(max(0, min(255, d2*(.97-.01*gm)*acik))); o[y, x, 2] = int(max(0, min(255, d2*(.90-.03*gm)*acik))); continue
             tx = (DAL[(my*2) & 1023, (mx*2) & 1023]-.5)*7.; ty = (DAL[(my*2+400) & 1023, (mx*2+90) & 1023]-.5)*7.
             if duz: fx = x+(KE[kj, ki, 2]*.9+tx)*zt; fy = y+(KE[kj, ki, 3]*.9+ty)*zt
             else: fx = (((ti+.5+p)*T)-cx)*z+960.; fy = (((tj+.5+q)*T)-cy)*z+540.-oy
@@ -71,7 +73,7 @@ def _pis(A, B, yum, cx, cy, z, T, bos, isi, sir, egx, egy, don, rot, olc, i0, j0
                 else: ny += u*.55*(1 if q > 0 else -1)
                 kg = 1-.16*u; br *= kg; bg *= kg; bb *= kg
             ex = (x/w*.62+isx+nx*1.5) % 1.; ey = min(max((y+oy)/1080.*.62+isy+ny*1.5, 0.), .999); E = ORT[int(ey*539), int(ex*959)]
-            sp = s*guc*E; ct_ = CAT[my, mx]; br -= ct_*9*s*(.35+1.2*E); bg -= ct_*9*s*(.35+1.2*E); bb -= ct_*8*s*(.35+1.2*E)
+            sp = s*guc*E*(1-.30*min(1., pa)); ct_ = CAT[my, mx]; br -= ct_*9*s*(.35+1.2*E); bg -= ct_*9*s*(.35+1.2*E); bb -= ct_*8*s*(.35+1.2*E)
             if ayg > 0:                                                                # ayna: sırın arkası gümüş
                 aa = ayg*(1-.0*pa); br += (ayna[sy, sx, 0]-br)*aa; bg += (ayna[sy, sx, 1]-bg)*aa; bb += (ayna[sy, sx, 2]-bb)*aa
             is_ = isi[jj, ii]

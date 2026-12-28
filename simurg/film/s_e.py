@@ -87,7 +87,7 @@ def kare_e(t):
             for i in range(d.n[1]): r = abs(d.X[j, i]+470)/2600*1.15+.12*abs(d.R[j, i, 0])+.05*abs(d.Y[j, i]-3400)/1000; u = (t-a-1.25+r)/.5; d.don[j, i] = math.pi*sm(u); 0 < u-1 < 2 and d.egx.__setitem__((j, i), .10*math.sin((u-1)*9)*math.exp(-(u-1)*2.6))
         return k
     cx, cy, z = kam(t, son_d5(), kam_e()); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t; ka = Z['E01'][0]-1.1
-    if t < ka+1.6: sahne(c, d, t); golge_e(c, t)
+    if t < ka+1.6: sahne(c, d, t)
     if t > ka: sayfa(c, d, t)
     if t > Z['D07'][0]-.6:
         an = kel('E01', 'sonra bir'); bn = kel('E01', 'Ben onu'); mu = sm(t, ka+.3, ka+1.0)*(1-sm(t, bn-.1, bn+.6)); sol_ = 1-.84*sm(t, an+.3, kel('E01', 'anmaz')+.3)*(1-sm(t, bn-.15, bn+.4))

@@ -114,7 +114,7 @@ def koku(c, t):                                                                 
         if g <= 0 or al <= 0: continue
         x = i*HW+120; y = DY-1500+r*HD+272+kav_sekil(kno(i, r))[1][1]-46; v = np.linspace(0, 1, 40); P = [(x+(46*math.sin(w*9+t*1.1+n)*w+20*w), y-300*w) for w in v[:max(2, int(40*g))]]; c.drawPath(yol(P[::2]+[P[-1]]), kalem(ALTIN, 6, al)); [yildiz(c, *P[m], 15-m*.12, (AK, MER, SOL)[(m//6+n) % 3], al) for m in range(6, len(P), 6)]
 def kamB():
-    b2, b3 = Z['B02'][0], Z['B03'][0]; return [(b2-.5, b2+1.5, 760, 1430, 1.30), (kel('B02', 'bir aktar')-.7, kel('B02', 'bir aktar')+.9, 1190, 2150, .92), (kel('B02', 'İlaç')-.3, kel('B02', 'İlaç')+1., 760, 1900, 1.02), (kel('B02', 'Adı da')-.5, kel('B02', 'Adı da')+.6, 20, 1800, 1.75), (kel('B02', 'Kitabı')-.3, kel('B02', 'Kitabı')+1.4, 1010, 1830, .82), (b3-.5, b3+.9, 1560, 2140, 1.22), (kalkis()-.05, konus()+.1, 960, 1490+KAY, .435), (kel('B03', 'üstünde')-1.5, kel('B03', 'üstünde')+.3, KUC[0]-20, KUC[1]+KAY-60, 1.7), (kel('B03', 'Ustalar')-.35, kel('B03', 'Ustalar')+.75, 960, 1490+KAY, .435)]
+    b2, b3 = Z['B02'][0], Z['B03'][0]; b1 = Z['B01'][0]; return [(b1-1.2, b1+1.0, 960, 1110, .47), (b2-.5, b2+1.5, 760, 1430, 1.30), (kel('B02', 'bir aktar')-.7, kel('B02', 'bir aktar')+.9, 1190, 2150, .92), (kel('B02', 'İlaç')-.3, kel('B02', 'İlaç')+1., 760, 1900, 1.02), (kel('B02', 'Adı da')-.5, kel('B02', 'Adı da')+.6, 20, 1800, 1.75), (kel('B02', 'Kitabı')-.3, kel('B02', 'Kitabı')+1.4, 1010, 1830, .82), (b3-.5, b3+.9, 1560, 2140, 1.22), (kalkis()-.05, konus()+.1, 960, 1490+KAY, .435), (kel('B03', 'üstünde')-1.5, kel('B03', 'üstünde')+.3, KUC[0]-20, KUC[1]+KAY-60, 1.7), (kel('B03', 'Ustalar')-.35, kel('B03', 'Ustalar')+.75, 960, 1490+KAY, .435)]
 def kare_b(t):
     a5 = Z['A05'][0]; b2 = Z['B02'][0]; cx, cy, z = kam(t, (960+20*math.sin(t*.4), 1490, .435), kamB()); son = sm(t, konus()-.6, konus()+.1); cx += 20*math.sin(t*.4)*son*(1-0) if t > kalkis() else 0; k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t; ic = t < b2+1.7; ka = sm(t, a5-1.4, a5-.2)
     if ic:
@@ -126,8 +126,11 @@ def kare_b(t):
         if kg > 0: c.saveLayerAlpha(None, int(255*kg)) if kg < 1 else c.save(); kapi(c, ac, isik, u, t); c.restore()
         for n in range(9):                                                               # kapıya ulaşanlar
             q = (t-a5+1.1-.24*n)/2.0
-            if 0 < q < 1: e = sm(q); sx, sy = (-900 if n % 2 else 2900), 700+230*(n % 5); X = sx+(DX-sx)*e+0*n; Y = sy+(DY-640-sy)*e-240*math.sin(math.pi*e); bas(c, ucan(s_a.TURL[(n*5+2) % len(s_a.TURL)], t*2.7+n*.31), X, Y, 1.0-.72*e, 1 if n % 2 else -1, 1-sm(q, .86, 1.))
-        ad(c, t) if u < 1 else None
+            if 0 < q < 1: e = sm(q); sx, sy = (-900 if n % 2 else 2900), 700+230*(n % 5); X = sx+(DX-sx)*e+0*n; Y = sy+(DY-640-sy)*e-240*math.sin(math.pi*e); bas(c, ucan(s_a.TURL[(n*5+2) % len(s_a.TURL)], t*2.7+n*.31), X, Y, 1.9-1.25*e, 1 if n % 2 else -1, 1-sm(q, .86, 1.))
+        tq = (t-Z['B01'][0]+.9)/(b2-Z['B01'][0]+.6)                                     # adı aranan kuşun tüyü, harflerin arkasından iner
+        if 0 < tq < 1: s_a.tuy(c, 960+760*math.sin(tq*9.4+.6)*(1-.45*tq), -330+2500*tq-90*abs(math.sin(tq*9.4+.6)), -.35+.75*math.cos(tq*9.4+.6), 1.9, sm(tq, 0, .06)*(1-sm(tq, .90, 1.)))
+        ga_ = 1-sm(t, b2-.55, b2-.10)
+        if ga_ > 0: c.saveLayerAlpha(None, int(255*ga_)) if ga_ < 1 else c.save(); ad(c, t); c.restore()
     if t > b2-.1:                                                                        # raflar kapıdan dışa doğru açılır
         kc = kel('B02', 'ama kuşlarla')-.35; bos = {(i, r) for i, r, _, _ in KONAN}
         for r in range(-1, 6):

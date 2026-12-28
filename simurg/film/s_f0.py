@@ -75,6 +75,6 @@ def kare_f0(t):
         n = [sm(1-abs(t-kel('E03', w)-.1)/.28, 0, 1) for w in ('Bir,', 'iki,', 'üç...')]; cık = sm(t, Z['E03'][1]-.3, Z['E03'][1]+1.0); pz, yk = ucus(t*4.1); X, Y = x+2600*cık, y-900*cık
         for m, (dx, dy, tr) in enumerate(((-560, -300, 'papagan'), (180, -390, 'turna'), (640, -180, 'karga'))):   # sayılan üç kuş yanından geçer
             q = (t-kel('E03', ('Bir,', 'iki,', 'üç...')[m])+.9)/1.9
-            if 0 < q < 1.15: XX, YY = x+(dx-500+1000*q)/z, y+(dy+60*math.sin(q*5))/z; n[m] > .02 and c.drawCircle(XX, YY, 190/z*(.7+.3*n[m]), dolgu((255, 226, 140), .85*n[m])); bas(c, ucan(tr, t*2.6+m*.3), XX, YY, 1.2/z, 1, sm(q, 0, .1)*(1-sm(q, 1., 1.15)), -.12)
+            if 0 < q < 1.15: XX, YY = x+(dx-500+1000*q)/z, y+(dy+60*math.sin(q*5))/z; n[m] > .02 and yazi(c, str(m+1), XX+40/z, YY-120/z-14*n[m]/z, 170/z, (255, 214, 96), n[m]); bas(c, ucan(tr, t*2.6+m*.3), XX, YY, 1.2/z, 1, sm(q, 0, .1)*(1-sm(q, 1., 1.15)), -.12)
         sasa = sm(t, br-.1, br+.2); kus(c, 'kuyruksallayan', X, Y+yk*s, s, 1, egim=-.14, bacak=u < .12, bas=-.30*sum(n)*.8+.25*sasa*math.sin(t*6)*(1-sm(t, br+.9, br+1.3)), bak=(.5, -.8*max(n)), gaga=.5*max(n), t=t, **pz)
     gs > 0 and sel(c, t, cx, cy, z, gs, True); return k
