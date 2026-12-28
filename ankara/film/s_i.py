@@ -180,10 +180,20 @@ def ust_adam(b, x, y, a, s, col, bas_, t=0., sopa=True):
     if sopa: b.parca(serit(ornek([(26, 14), (34, -30), (38, -74)], 8), 7), rgb('6a4426'), 'iplik', 44, 4, 4, aci=1.57); b.isik(daire(38, -78, 26), (255, 160, 70), .7, 9); b.parca(yaprak(38, -70, -1.5+.2*math.sin(t*9+x), 26, 8), rgb('ffb84a'), 'atlas', 50, 5, 4)
     b.parca(daire(0, -2, 17), bas_, 'bez', 52, 14, 12); b.parca(daire(0, -2, 8), kar(bas_, SIYAH, .3), 'bez', 64, 6, 6); b.restore()
 def ust_atli(b, x, y, a, s, t, kos=1.):
-    """Tepeden bakılan kızıl atlı."""
-    f = t*11*kos; b.save(); b.tasi(x, y); b.don(a); b.olc(s); q = _p(Color=renk((30, 36, 80), .36), MaskFilter=bul(9)); b.C.drawPath(daire(14, 14, 34, 96), q); K = rgb('2a1a20')
-    [b.parca(serit(ornek([(z*16, dy), (z*26, dy+18*math.sin(f+p_))], 5), 10), K, 'kadife', 22, 4, 4) for z, dy, p_ in ((-1, -44, 0), (1, -44, 2.), (-1, 50, 3.), (1, 50, 5.))]; b.parca(egri([(-24, 70), (-28, 20), (-22, -40), (-14, -78), (0, -92), (14, -78), (22, -40), (28, 20), (24, 70), (0, 84)]), K, 'kadife', 34, 24, 18); b.parca(egri([(-9, -80), (-13, -112), (0, -134), (13, -112), (9, -80)]), K, 'kadife', 40, 9, 9); b.parca(serit(ornek([(0, 80), (6*math.sin(f*.5), 110), (12*math.sin(f*.5), 146)], 8), np.linspace(14, 5, 8)), K, 'iplik', 30, 5, 4, aci=1.57)
-    w = 10*math.sin(f*.7); b.parca(egri([(-30, -10), (-44, 34), (-40-w, 92), (0, 112+w), (40-w, 92), (44, 34), (30, -10), (0, -24)]), SUL, 'kadife', 50, 26, 18); b.parca(daire(0, 0, 34, 22), kar(SUL, SIYAH, .12), 'kadife', 62, 16, 12); b.parca(daire(0, -4, 21), rgb('f2e6d0'), 'bez', 80, 15, 12); b.parca(daire(0, -4, 9), SUL, 'kadife', 92, 7, 7); b.restore()
+    """Tepeden bakılan kızıl atlı: sağrı, yele, kulaklar, dizgini tutan kollar, sarılmış sarık."""
+    f = t*11*kos; b.save(); b.tasi(x, y); b.don(a); b.olc(s); q = _p(Color=renk((30, 36, 80), .36), MaskFilter=bul(9)); b.C.drawPath(daire(14, 14, 40, 112), q); K, KO, YE = rgb('8a4a2a'), rgb('6a3420'), rgb('241318'); bs = 4*math.sin(f*.5)
+    [b.parca(serit(ornek([(z*20, dy), (z*34, dy+20*math.sin(f+p_))], 5), 12), KO, 'kadife', 22, 5, 5) for z, dy, p_ in ((-1, -48, 0), (1, -48, 2.), (-1, 62, 3.), (1, 62, 5.))]
+    [b.ip(egri([(0, 104), (5*math.sin(f*.5+k), 138), (k*6+13*math.sin(f*.5+k*.5), 178+4*k)], False), YE if k % 2 else rgb('3a2024'), 7, 1., 34+k, .7) for k in (-2, -1, 0, 1, 2)]
+    b.parca(egri([(0, 112), (-30, 100), (-37, 62), (-27, 14), (-31, -34), (-20, -74), (0, -90), (20, -74), (31, -34), (27, 14), (37, 62), (30, 100)]), K, 'kadife', 36, 32, 24, ton=(-36, 0, 36, 0, kar(K, (255, 210, 150), .25)))
+    b.parca(egri([(-15, -70), (-14, -112+bs), (-19, -138+bs), (-12, -172+bs), (0, -182+bs), (12, -172+bs), (19, -138+bs), (14, -112+bs), (15, -70), (0, -56)]), K, 'kadife', 46, 15, 14); b.parca(egri([(-5, -146+bs), (-4, -168+bs), (0, -174+bs), (4, -168+bs), (5, -146+bs), (0, -138+bs)]), FIL, 'kadife', 58, 5, 4); [b.parca(yaprak(z*13, -128+bs, -1.57+z*.42, 24, 9), KO, 'kadife', 60, 5, 4) for z in (-1, 1)]
+    [b.ip(egri([(0, y0), (k*5, y0+8), (k*13+3*math.sin(f+y0), y0+22)], False), YE, 5, 1., 62, .7) for y0 in range(-122, -44, 9) for k in (-1, .1, 1)]; b.kordon(egri([(-17, -150+bs), (-26, -96), (-13, -46)], False), ALTIN, 4, h=8); b.kordon(egri([(17, -150+bs), (26, -96), (13, -46)], False), ALTIN, 4, h=8)
+    b.parca(dik(-33, -6, 33, 56, 9), rgb('24304e'), 'keten', 46, 10, 8); b.kordon(dik(-33, -6, 33, 56, 9), ALTIN, 4, h=8); w = 9*math.sin(f*.7)
+    b.parca(egri([(-26, 2), (-33, 40), (-28-w*.6, 96), (-10-w, 122), (12-w*.6, 108), (29-w*.3, 90), (33, 40), (26, 2), (0, -14)]), kar(SUL, SIYAH, .10), 'kadife', 58, 26, 18); [b.kivrim([(z*8, 16), (z*14-w*.2, 60), (z*12-w*.7, 108)], 9, 9, None) for z in (-1, .1, 1.1)]
+    for z in (-1, 1): b.parca(serit(ornek([(z*27, 2), (z*35, -26), (z*13, -48)], 10), np.linspace(22, 15, 10)), SUL, 'kadife', 66, 10, 8); b.parca(daire(z*9, -51, 8), rgb('dba47c'), 'ten', 72, 6, 5)
+    b.parca(daire(0, 2, 38, 23), SUL, 'kadife', 70, 18, 14); b.save(); b.tasi(0, -2); b.don(.25); b.parca(daire(0, 0, 28, 25), rgb('cdb596'), 'bez', 84, 16, 12)
+    for i in range(6): c = i*1.05+.3; v_ = np.linspace(0, 1, 16); b.parca(serit([(lerp(24, 15, v)*math.cos(c+2.1*v), lerp(21, 13, v)*math.sin(c+2.1*v)) for v in v_], 3+12*np.sin(np.pi*np.clip(v_, .06, .94))), rgb('f2e6d0') if i % 2 else rgb('e6d6ba'), 'bez', 92+i, 6, 5)
+    for i in range(6): c = i*1.05+.5; b.ip(egri([(lerp(25, 13, v)*math.cos(c+1.9*v), lerp(22, 12, v)*math.sin(c+1.9*v)) for v in (0, .5, 1)], False), rgb('a88c68'), 1.8, .8, 100, .5)
+    b.parca(egri([(-10, 7), (-13, -3), (-5, -13), (6, -12), (12, -3), (8, 8)]), SUL, 'kadife', 104, 12, 9); [b.kivrim([(-2, -4), (9*math.cos(c), 9*math.sin(c)-2)], 3, 6, None) for c in (.3, 1.5, 2.8, 4.1, 5.3)]; b.restore(); b.restore()
 def dantel(b, x, y, r, a, h=60, tohum=1, al=1.):
     """Tığ işi büyük kar tanesi: ortası delikli dantel."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(r/100.); n = 8+2*(tohum % 2); D = egri([((100 if j % 2 else 86)*math.cos(j*math.pi/n), (100 if j % 2 else 86)*math.sin(j*math.pi/n)) for j in range(2*n)]); d2 = skia.Path(D); [d2.addPath(yaprak(34*math.cos(q), 34*math.sin(q), q, 38, 9)) for q in np.arange(n)*2*math.pi/n]; [d2.addCircle(80*math.cos(q+math.pi/n), 80*math.sin(q+math.pi/n), 5.5) for q in np.arange(n)*2*math.pi/n]; d2.setFillType(skia.PathFillType.kEvenOdd); b.parca(d2, rgb('fbfaf4'), 'keten', h, 5, 5, a=al, dokuH=.6, kal=.4); b.kordon(D, rgb('ffffff'), 5, met=0, h=3, a=al); b.kordon(daire(0, 0, 29), rgb('ffffff'), 5, met=0, h=3, a=al); gunes_(b, 0, 0, 21, rgb('f2eee2'), None, 8, h+4) if al > .5 else None; b.restore()
@@ -245,7 +255,7 @@ def koy(b, t):
     r = _r(694); n = 26
     for i in range(n):
         a = i*2*math.pi/n+.08*math.sin(i*3.); q = sm(t, e-.35+.02*i, sr+.45+.01*i); R = lerp(900, 330+34*(i % 2), q); ust_adam(b, MX+R*math.cos(a), MY+R*.72*math.sin(a), a-1.57+.08*math.sin(t*3+i), .92, (rgb('6a5a48'), rgb('4a5a6a'), MUS, rgb('7a4a3a'), rgb('5a6a4a'))[i % 5], (rgb('d8c49a'), rgb('8a7a5a'), rgb('efe6d0'))[i % 3], t, i % 3 == 0)
-    u = ln(t, T-.1, e+.4); dn = 3.2*sm(t, e+.1, sr+.7); x, y = (MX, MY) if u >= 1 else yol_nokta([(MX-900, MY+560), (MX-420, MY+240), (MX-150, MY+110), (MX, MY)], sm(u))[:2]; ust_atli(b, x, y, lerp(1.05, 1.05+dn, 1), 1.25, t, 1-.85*sm(t, e, sr)); b.restore()
+    u = ln(t, T-.1, e+.4); dn = 3.2*sm(t, e+.1, sr+.7); x, y = (MX, MY) if u >= 1 else yol_nokta([(MX-900, MY+560), (MX-420, MY+240), (MX-150, MY+110), (MX, MY)], sm(u))[:2]; ust_atli(b, x, y, lerp(1.05, 1.05+dn, 1), 1.32, t, 1-.85*sm(t, e, sr)); b.restore()
 def ortu2(b, t):
     """Dantel dantel inen kar; kat kat örter."""
     To = T_or()
