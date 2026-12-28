@@ -31,11 +31,11 @@ def heykel(c, x, y, s, a=0.): c.save(); c.translate(x, y); c.rotate(D2(a)); kagi
 from dunya import _d
 def zincir(c, t):
     """Altı kız, katlı kâğıttan el ele açılır."""
-    tz = t_zinc(); u = ln(t, tz+.35, tz+1.75); v = yay(u); fi = 1.42*(1-v); w = math.cos(fi)
+    tz = t_zinc(); u = ln(t, tz+.30, tz+2.3); v = u*u*(3-2*u)*(1+.10*math.sin(math.pi*u)*u); fi = 1.42*(1-v); w = math.cos(fi)
     if t < tz+.2: return
     A = 236*w; y = D-335; kap = sm(t, tz+.2, tz+.8); s0 = .55+.25*kap; tk = t_kop(); don_ = ln(t, tk+.05, tk+.42); ay = 60*yay(ln(t, tk, tk+.6)); top = sm(t, tk+1.6, tk+2.8)
     for i in (0, 5, 1, 4, 2, 3):
-        x = XS+(i-2.5)*A+(ay if i == 5 else -10*(ay > 0)); yy = y+16*math.sin(t*1.5+i*.9)*v+(1-kap)*120; sg = 1 if i % 2 else -1; q = w*(1+.0*sg)
+        x = XS+(i-2.5)*A+(ay if i == 5 else -10*sm(t, tk, tk+.7)); yy = y+16*math.sin(t*1.5+i*.9)*v+(1-kap)*120; sg = 1 if i % 2 else -1; q = w*(1+.0*sg)
         ks = lambda z: (z*(150-6*math.sin(t+i)), 74+10*math.sin(t*1.5+i*.9+z*.45))
         kA, kB = ks(-1), ks(1); 
         if i == 0: kA = (-96, 110)
@@ -82,6 +82,7 @@ def dip(c, t, sis=None):
         if cx < 3300: [yosun(c, XS+q, D+20, L, t, rgb('1d6269'), k, tur=k % 2, eg=-.10*es) for q, L, k in ((-900, 420, 1), (-780, 300, 2), (820, 380, 3), (930, 270, 4))]; saray(c, XS, D+6, 1.18, t, .35+.65*sm(t, Z['C01'][1]-2.6, Z['C01'][1]-.6), sm(t, t_zinc()-.1, t_zinc()+.5))
         if cx > 2500:
             [yosun(c, XB+q, D+16, L, t, rgb('1d6269') if k % 2 else rgb('217079'), k, tur=k % 3 % 2, eg=-.16*esin(t, (t_bah(), t_yuk()), 960+q)) for q, L, k in ((-900, 520, 5), (-760, 340, 6), (790, 430, 7), (930, 560, 8), (-1100, 420, 10))]; mercan(c, XB-640, D+22, 82, rgb('7b6f8d'), 3); mercan(c, XB+690, D+20, 74, rgb('8a7a52'), 12)
+            v_ = t-t_yuz(); balik_surusu(c, XB+900-95*v_, D-640, 7, t, .8, -1, 4, kar(SEFT, DIP, .35), 110); balik_surusu(c, XB-900+70*v_, D-830, 6, t, .62, 1, 6, kar(LIM, DIP, .45), 90); [deniz_anasi(c, XB+q, D-dy-14*v_, s_, t+i, kar(k_, DIP, .35)) for i, (q, dy, s_, k_) in enumerate(((-560, 560, .75, SEFT), (650, 700, .9, LILA), (-240, 780, .5, GUL)))]
             tb = t_bah(); ac = sm(t, tb, tb+1.1); cic = ln(t, tb+.7, tb+3.0); th = t_hey(); v = t-th
             hy = lambda: ara(t, [(th-.4, D-1500), (th+3.0, YB-4)]); bahce(c, t, ac, cic, on=False)
             if v > -.4: q = sm(t, th+2.2, th+3.0); heykel(c, XB+34*math.sin(v*1.7)*(1-q), hy(), 1.14, .20*math.sin(v*1.7+.6)*(1-q)); 
@@ -102,7 +103,7 @@ def dip(c, t, sis=None):
         for i in range(8): yy = 1500+i*640; (abs(yy-cy*1.32) < 1400 and yosun(c, XK*1.32+(-1010 if i % 2 else 1010), yy+420, 900, t, kar(rgb('1b6069'), DERIN, i/7.), 40+i, en=60, tur=(i//2) % 2, h=26, eg=.12 if i % 2 else -.12))
     c.restore(); kabarciklar(c, t, 12, 3, 40, W-40, 75) if cy > 300 else None
 # ---- anlatılanlar: güneş mercek olur
-def cember_kat(c, x, y, r, t, col, h, k=0): p = skia.Path(); p.addRect(skia.Rect.MakeLTRB(-300, -300, W+300, H+300)); n = 90; b = np.linspace(0, 2*np.pi, n, endpoint=False); q = r*(1+.030*np.sin(9*b+t*.4+k)+.018*np.sin(15*b-t*.5+k)); ekle(p, yol(list(zip(x+q*np.cos(b), y+q*np.sin(b))), True)); kagit(c, p, col, h)
+def cember_kat(c, x, y, r, t, col, h, k=0): p = skia.Path(); p.addRect(skia.Rect.MakeLTRB(-300, -300, W+300, H+300)); n = 260; b = np.linspace(0, 2*np.pi, n, endpoint=False); q = r*(1+.030*np.sin(9*b+t*.4+k)+.018*np.sin(15*b-t*.5+k)); ekle(p, yol(list(zip(x+q*np.cos(b), y+q*np.sin(b))), True)); kagit(c, p, col, h)
 def sehir(c, t, u, sz, ink):
     """Gece şehri; pencereler sz ile söner (kuğu olur), ink ile iner."""
     c.save(); c.translate(0, 900*ink); r = np.random.default_rng(6); PN = []
@@ -111,12 +112,12 @@ def sehir(c, t, u, sz, ink):
         while x < 1760: w = r.uniform(95, 165); hh = hm*r.uniform(.45, 1.); tp = r.integers(0, 3); yy = y0-hh*u; q += [(x, y0), (x, yy)]+([(x+w/2, yy-w*.55)] if tp == 0 else [(x+w*.3, yy), (x+w*.3, yy-26), (x+w*.7, yy-26), (x+w*.7, yy)] if tp == 1 else [])+[(x+w, yy), (x+w, y0)]; X.append((x, yy, w, y0)); x += w+r.uniform(-6, 16)
         kagit(c, yol(q+[(1820, y0), (1820, 1250), (100, 1250)], True), col, 12)
         for x, yy, w, y1 in X:
-            for a in range(int(w//42)):
-                for b in range(int(max(0, y1-yy-20)//52)):
-                    if r.random() < .72: PN.append((x+26+a*40, yy+34+b*52, k))
-    for i, (x, y, k) in enumerate(PN):
-        g = 1-ln(sz, (i % 17)/24., (i % 17)/24.+.18)
-        if g > .03: parla(c, x, y, 30, ALTIN, .32*g*u); c.drawPath(_pen(x, y+11, 15, 25), boya(kar(rgb('2a2a50'), rgb('ffd37a'), g*u)))
+            m = int((w-22)//38)
+            for a in range(m):
+                for b in range(int(max(0, y1+90-yy-20)//52)):
+                    if r.random() < .66:
+                        px, py, i = x+w/2+(a-(m-1)/2)*38, yy+34+b*52, len(PN); PN.append((px, py, k)); g = 1-ln(sz, (i % 17)/24., (i % 17)/24.+.18)
+                        if g > .03: parla(c, px, py, 30, ALTIN, .32*g*u); c.drawPath(_pen(px, py+11, 15, 25), boya(kar(rgb('2a2a50'), rgb('ffd37a'), g*u)))
     c.restore(); return PN
 from dunya import _pen
 KUGU = [(-70, 6), (-58, 26), (-20, 38), (26, 34), (52, 12), (60, -18), (54, -52), (62, -74), (84, -76), (96, -66), (78, -62), (72, -48), (76, -18), (64, 20), (30, 44), (-24, 48)]
@@ -158,7 +159,7 @@ def kare_c4(c, t):
     c.restore()
     Yk = sy+(470-sy)*g; ka = (1-g)**1.3
     for k, (dr, col, h) in enumerate(((0, rgb('e6a24e'), 24), (62, rgb('1f6a72'), 26), (150, rgb('174c58'), 28), (270, rgb('123f4c'), 30))): (k == 0 and g < 1) or cember_kat(c, X_, Yk, R+dr+(1350+120*k)*ka+cik*90*k, t+k, col, h, k*1.7)
-    if g < 1: n = 90; b_ = np.linspace(0, 2*np.pi, n, endpoint=False); f_ = lambda r_: yol(list(zip(X_+r_*np.cos(b_), Yk+r_*np.sin(b_))), True); w1 = (1+.030*np.sin(9*b_+t*.4)+.018*np.sin(15*b_-t*.5)); kagit(c, ekle(f_((sr0*1.32*(1-g)+(R+66)*g)*w1), f_(R*w1)), kar(SEFT, rgb('e6a24e'), g), 16)
+    if g < 1: n = 260; b_ = np.linspace(0, 2*np.pi, n, endpoint=False); f_ = lambda r_: yol(list(zip(X_+r_*np.cos(b_), Yk+r_*np.sin(b_))), True); w1 = (1+.030*np.sin(9*b_+t*.4)+.018*np.sin(15*b_-t*.5)); kagit(c, ekle(f_((sr0*1.32*(1-g)+(R+66)*g)*w1), f_(R*w1)), kar(SEFT, rgb('e6a24e'), g), 16)
     q = yay(ln(t, tm+.1, tm+1.1)); ac = sm(t, tm+.2, tm+.8)                               # abla ve küçük kız
     sr, us = ABLA[0 if t < tk else 1 if t < tz else 2]; yy = 660+520*(1-q)+620*cik; f = 1.
     for T_ in (tk, tz): f = min(f, abs(math.cos(math.pi*ln(t, T_-.18, T_+.18))) if abs(t-T_) < .18 else 1)
@@ -189,7 +190,7 @@ def kare_c5(c, t):
     for i in range(N):
         v = t-ts-.22*i; X0 = 190+385*i; Y0 = 800+20*math.sin(t*1.6+i*1.3)
         if v > 0:
-            L = min(1, v/2.0); hx, hy = ex-60+30*i, gy-330-26*(i % 3); s = np.linspace(0, L, 60); ay = np.sin(s*9-t*4+i)*34*np.sin(np.pi*np.clip(s, 0, 1))**.7; Px = (1-s)**2*X0+2*s*(1-s)*(X0+(140 if i < 2 else -140 if i > 2 else 60))+s*s*hx; Py = (1-s)**2*(Y0-12)+2*s*(1-s)*(Y0-400)+s*s*hy+ay; w = 15*(1-.35*s); rz = sm(t, te, te+.8); cut = .60 if rz > 0 else 1.1; m = s <= cut+.5*(1-rz)
+            L = min(1, v/2.0); hx, hy = ex-60+30*i, gy-330-26*(i % 3); s = np.linspace(0, L, 60); ay = np.sin(s*9-t*4+i)*34*np.sin(np.pi*np.clip(s, 0, 1))**.7; yd = 1 if i < 3 else -1; b0, b1, b2, b3 = (1-s)**3, 3*s*(1-s)**2, 3*s*s*(1-s), s**3; Px = b0*(X0+4*yd)+b1*(X0+(250 if i != 2 else 330)*yd)+b2*(hx-(90 if i != 2 else -330)*yd)+b3*hx; Py = b0*(Y0-13)+b1*(Y0-20-(60 if i == 2 else 0))+b2*(hy+270)+b3*hy+ay; w = 17*(1-.30*s)*np.clip(s/.10, .30, 1); rz = sm(t, te, te+.8); cut = .60 if rz > 0 else 1.1; m = s <= cut+.5*(1-rz)
             if m.sum() > 3: kagit(c, serit(np.stack([Px, Py], 1)[m], w[m]), kar(ABLA[i][1], AK, .18), 9)
             if rz > 0 and L > .7:                                                          # sözün rüzgâra döndüğü yer
                 for j in range(5): q = ((t*1.5+j*.2+i*.13) % 1); xx, yy = ex-520+q*1240, gy-520+95*j+17*i; Lr = 130*math.sin(math.pi*q)*rz; k = skia.Path(); k.moveTo(xx-Lr, yy); k.cubicTo(xx-Lr*.4, yy-14, xx+Lr*.4, yy+14, xx+Lr, yy-4); c.drawPath(k, kalem(rgb('cfd8e2'), 4.5, .55*rz*math.sin(math.pi*q)))
@@ -202,7 +203,7 @@ def yagmur_ciz(c, t, a):
 # ---- C06: tek başına
 def kare_c6(c, t, son=None):
     """Karanlık bahçe, yakın. Gözün altında damla biçiminde bir kesik açılır; içi boş."""
-    ta = kel('C06', 'gözyaşı')-.45; t0 = T_c6(); z = 1+.10*sm(t, t0, Z['C06'][1]+1.); k = sm(t, ta, ta+.9); zemin(c, rgb('12404c'), ('r', 1330, -60, 1250, rgb('2f8a8b')))
+    ta = kel('C06', 'gözyaşı')-.45; t0 = T_c6(); z = 1+.05*sm(t, t0, t0+4)+.17*sm(t, ta-1.6, ta+3.2); k = sm(t, ta, ta+.9); zemin(c, rgb('12404c'), ('r', 1330, -60, 1250, rgb('2f8a8b')))
     c.save(); kam(c, 960, 540, z, .5); gunes_su(c, 1410, 60, 120, t, (rgb('c98f52'), rgb('dbb592'), rgb('e6d9bd')), .85); isinlar(c, 1410, 40, t, 7, KOPUK, .10, 1500, 1.3, 1.9); c.restore()
     r = np.random.default_rng(5)                                                           # giden ablalar: küçücük
     for i in range(5): v = (t-t0); denizkizi(c, 1160+105*i+20*v, 330-46*i-34*v+10*math.sin(t*2+i), .17*(1-.05*v), 1, t+i, a0=2.2, vur=.3, hiz=6, ka=(80, -40), kb=(90, -20), sacr=ABLA[i][0], ust=ABLA[i][1], sac_=dict(n=5, L=170), h=3)

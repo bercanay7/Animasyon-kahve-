@@ -32,7 +32,7 @@ def ciz(f, t, S=1.):
 # ---- dalga ve gök
 def dalga_kati(c, y0, A, L, faz, col, h=18, kop=9, x0=-140, x1=W+140, isik=None, alt=H+200, tohum=1):
     """Sivri tepeli dalga yaprağı; tepesinde ince köpük şeridi."""
-    n = int((x1-x0+2*L)/(L/30.)); a = np.linspace(x0-L, x1+L, n); k = 2*np.pi/L; g = 1+.35*np.sin(a*k*.37+tohum*2.1); X = a-A*.95*g*np.sin(k*a+faz); Y = y0-A*g*np.cos(k*a+faz)+A*.3*np.sin(a*k*.23+tohum)
+    n = int((x1-x0+2*L)/(L/30.)); a = np.linspace(x0-L, x1+L, n); k = 2*np.pi/L; g = 1+.35*np.sin(a*k*.37+tohum*2.1); X = a-np.minimum(A*.95*g, .80/k)*np.sin(k*a+faz); Y = y0-A*g*np.cos(k*a+faz)+A*.3*np.sin(a*k*.23+tohum)
     P = list(zip(X, Y)); p = yol([(X[0], alt)]+P+[(X[-1], alt)], True)
     if kop: kagit(c, p, KOPUK, h, kenar=.8); q = yol([(X[0], alt)]+[(x, y+kop*(.75+.5*math.sin(x*.013+tohum))) for x, y in P]+[(X[-1], alt)], True); sur(c, q, col, 1., isik); return
     kagit(c, p, col, h, isik=isik)
@@ -150,3 +150,7 @@ def balina(c, x, y, s, t, col=rgb('2f6f84'), yon=1, a=1.):
     kagit(c, egri([(-330, 6, 's'), (-420, -40-k), (-520, -92-2*k, 's'), (-470, -30-k), (-452, 8-k), (-500, 70-2*k, 's'), (-400, 40-k)], True), kar(col, MUR, .08), 9, a)
     p = egri([(-350, 10, 's'), (-220, -70), (-40, -128), (170, -120), (300, -50), (318, 30), (262, 92), (90, 128), (-90, 104), (-240, 50)], True); kagit(c, p, col, 12, a); c.save(); c.clipPath(p, True); kagit(c, egri([(330, 40, 's'), (200, 58), (60, 72), (-120, 78), (-260, 50, 's'), (-100, 180), (330, 180)], True), rgb('b9d6cf'), 3, a); [c.drawPath(egri([(320, 58+15*i), (180, 74+13*i), (20, 88+10*i)], False), kalem(rgb('7fa8a8'), 2.6, .8*a)) for i in range(5)]; c.restore()
     c.drawCircle(226, 12, 8.5, duz(MUR, a)); c.drawCircle(229, 9, 2.8, duz(AK, a)); c.drawPath(egri([(208, -2), (226, -10), (244, -2)], False), kalem(kar(col, MUR, .5), 3, a)); kagit(c, egri([(110, 84, 's'), (70, 150+k), (0, 196+1.6*k, 's'), (16, 130+k), (50, 78)], True), kar(col, MUR, .10), 9, a); c.restore()
+def deniz_anasi(c, x, y, s, t, col=SEFT, a=1.):
+    u = .5+.5*math.sin(t*2.4); c.save(); c.translate(x, y-10*u); c.scale(s*(1+.10*u), s*(1-.08*u)); r = skia.Path()
+    for i in range(6): q = -48+19*i; yy = np.linspace(0, 1, 14); r.addPath(serit(np.stack([q+13*np.sin(yy*6-t*2.2+i)*yy, 4+yy*(120+18*(i % 3))], 1), 8*(1-.6*yy)))
+    r.setFillType(skia.PathFillType.kWinding); kagit(c, r, kar(col, AK, .3), 4, a); kagit(c, egri([(-70, 6, 's'), (-66, -34), (-36, -66), (0, -74), (36, -66), (66, -34), (70, 6, 's'), (47, -5), (24, 7, 's'), (0, -5), (-24, 7, 's'), (-47, -5)], True), col, 7, a); [c.drawPath(yaprak(q, -14, -math.pi/2, 34, 5), duz(kar(col, MERK, .25), .6*a)) for q in (-34, 0, 34)]; c.restore()
