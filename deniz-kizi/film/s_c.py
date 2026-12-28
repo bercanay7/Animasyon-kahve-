@@ -153,9 +153,9 @@ def kare_c4(c, t):
         for i in range(7):
             v = t-tk-.09*i; q = sm(v, 0, 1.0); x0, y0 = X-330+110*i, 760-40*(i % 3); x1, y1 = X-300+105*i+30*math.sin(t+i), 300+60*abs(i-3)+14*math.sin(t*1.3+i); s = .10+.62*q
             if v > 0 and bz < .98: b_ = sm(t, tz-.25+.06*i, tz+.6+.06*i); c.save(); kugu(c, x0+(x1-x0)*q+60*(v), y0+(y1-y0)*q+320*b_, s*(1+.7*b_), t+i*.35, -.12*(1-b_), 1, 1-b_); c.restore()
-    if bz > 0:
-        for i, (x, s, d) in enumerate(((X+190, .86, .10), (X-250, .92, .18), (X-10, 1.02, 0))): u = yay(ln(t, tz-.15+d*2, tz+.75+d*2)); buz(c, x, 770+520*(1-u)+7*math.sin(t*1.1+i), s, (1, 2, 0)[i], 0)
-        c.save(); c.translate(0, 330*(1-bz)); dalga_kati(c, 795, 12, 400, t*1.1, rgb('4fa7ab'), 18, 8); dalga_kati(c, 868, 13, 470, -t*1.2, rgb('348b93'), 24, 10); c.restore()
+    if t > tz-.42:
+        for i, (x, s, d) in enumerate(((X+190, .86, .10), (X-250, .92, .18), (X-10, 1.02, 0))): u = 1-(1-ln(t, tz-.12+d*2, tz+.85+d*2))**3; buz(c, x, 770+520*(1-u)+7*math.sin(t*1.1+i), s, (1, 2, 0)[i], 0)
+        c.save(); c.translate(0, 330*(1-sm(t, tz-.42, tz+.22))); dalga_kati(c, 795, 12, 400, t*1.1, rgb('4fa7ab'), 18, 8); dalga_kati(c, 868, 13, 470, -t*1.2, rgb('348b93'), 24, 10); c.restore()
     c.restore()
     Yk = sy+(470-sy)*g; ka = (1-g)**1.3
     for k, (dr, col, h) in enumerate(((0, rgb('e6a24e'), 24), (62, rgb('1f6a72'), 26), (150, rgb('174c58'), 28), (270, rgb('123f4c'), 30))): (k == 0 and g < 1) or cember_kat(c, X_, Yk, R+dr+(1350+120*k)*ka+cik*90*k, t+k, col, h, k*1.7)
@@ -174,9 +174,10 @@ def kare_c5(c, t):
     for i in range(6): bulut(c, -120+400*i+(16+4*i)*(t-ty)-300*(1-f), 100+70*(i % 3)-260*(1-f), 1.5-.1*(i % 3), kar(rgb('3a4560'), rgb('2a3350'), (i % 3)/2), 14, i+20)
     dal = 1+1.5*f; ex = 960; eg = (3.2*math.sin(t*1.25)+5.*bo)*f; gy = 742+16*math.sin(t*1.25+1)*f
     dalga_kati(c, 795-75*f, 12*(1-f)+35*f, 400, t*1.1, kar(rgb('4fa7ab'), rgb('2f6a7a'), f), 18, 8)
-    if u < .999:
-        for i, (x, s, k) in enumerate(((1150, .86, 1), (710, .92, 2), (950, 1.02, 0))): XX = (ex+232, ex-228, ex+8)[i]; buz(c, x+(XX-x)*u, 770+7*math.sin(t*1.1+i)+(gy-150-770)*u, s*(1-u)+(1.05, 1.0, 1.25)[i]*u, k, u)
-    if u > .5: q = sm(u, .5, .95); c.save(); c.translate(0, 190*(1-q)); gemi(c, ex, gy, 1.14, t, eg, 0., 26+64*bo+10*math.sin(t*4)*bo, 0., .16*f, yel=1. if u > .999 else 0., pencere=True); c.restore()
+    vk = ln(t, ty+1.20, ty+1.70); kap = max(.03, abs(math.cos(math.pi*vk)))                  # yekpare yelken direğinde döner, dönünce ikiye bölünmüştür
+    if vk < .5:
+        for i, (x, s, k) in enumerate(((1150, .86, 1), (710, .92, 2), (950, 1.02, 0))): XX = (ex+232, ex-228, ex+8)[i]; c.save(); c.translate(XX, 0); c.scale(kap, 1); c.translate(-XX, 0); buz(c, x+(XX-x)*u, 770+7*math.sin(t*1.1+i)+(gy-150-770)*u, s*(1-u)+(1.05, 1.0, 1.25)[i]*u, k, u); c.restore()
+    if u > .5: q = sm(u, .5, .95); c.save(); c.translate(0, 190*(1-q)); gemi(c, ex, gy, 1.14, t, eg, 0., 26+64*bo+10*math.sin(t*4)*bo, 0., .16*f, yel=1. if vk >= .5 else 0., pencere=True, en=kap if vk >= .5 else 1.); c.restore()
     if u > .9:                                                                             # güvertede üç denizci: şapkasını tutan, kulağını kapatan
         c.save(); c.translate(ex, gy); c.rotate(eg); c.scale(1.14, 1.14); a = sm(u, .9, 1)
         for i, (x, col) in enumerate(((-118, rgb('3f6f8f')), (92, rgb('a5483d')), (300, rgb('55704a')))): k = 1.*bo; c.save(); c.translate(x, -96); c.scale(.34*a, .34*a); yo = 1 if i != 1 else -1; bx, by = insan(c, 0, 60, 1., yo, t, ust=col, alt=KREM, kb=(18+30*k, 170-248*k), ka=(26, 170), gov=.10*k, sacr=(MUR, MUR), kirpik=0, agiz=.0, gul=.3-.9*k, kas=.8*k); c.save(); c.translate(0, 60); c.scale(yo, 1); sapka(c, bx, by, .10*k, KAHVE); c.restore(); c.restore()
@@ -190,7 +191,7 @@ def kare_c5(c, t):
     for i in range(N):
         v = t-ts-.22*i; X0 = 190+385*i; Y0 = 800+20*math.sin(t*1.6+i*1.3)
         if v > 0:
-            L = min(1, v/2.0); hx, hy = ex-60+30*i, gy-330-26*(i % 3); s = np.linspace(0, L, 60); ay = np.sin(s*9-t*4+i)*34*np.sin(np.pi*np.clip(s, 0, 1))**.7; yd = 1 if i < 3 else -1; b0, b1, b2, b3 = (1-s)**3, 3*s*(1-s)**2, 3*s*s*(1-s), s**3; Px = b0*(X0+4*yd)+b1*(X0+(250 if i != 2 else 330)*yd)+b2*(hx-(90 if i != 2 else -330)*yd)+b3*hx; Py = b0*(Y0-13)+b1*(Y0-20-(60 if i == 2 else 0))+b2*(hy+270)+b3*hy+ay; w = 17*(1-.30*s)*np.clip(s/.10, .30, 1); rz = sm(t, te, te+.8); cut = .60 if rz > 0 else 1.1; m = s <= cut+.5*(1-rz)
+            L = min(1, v/2.0); hx, hy = ex+(-270, -30, 60, 178, 236)[i], gy-330-26*(i % 3)-(60 if i == 4 else 0); s = np.linspace(0, L, 60); ay = np.sin(s*9-t*4+i)*30*np.sin(np.pi*np.clip(s, 0, 1))**1.4; yd = 1 if i < 3 else -1; b0, b1, b2, b3 = (1-s)**3, 3*s*(1-s)**2, 3*s*s*(1-s), s**3; Px = b0*(X0+4*yd)+b1*(X0+(250 if i != 2 else 215)*yd)+b2*(hx-(90 if i != 2 else -120)*yd)+b3*hx; Py = b0*(Y0-13)+b1*(Y0-20)+b2*(hy+270)+b3*hy+ay; w = 17*(1-.30*s)*np.clip(s/.10, .30, 1); rz = sm(t, te, te+.8); cut = .60 if rz > 0 else 1.1; m = s <= cut+.5*(1-rz)
             if m.sum() > 3: kagit(c, serit(np.stack([Px, Py], 1)[m], w[m]), kar(ABLA[i][1], AK, .18), 9)
             if rz > 0 and L > .7:                                                          # sözün rüzgâra döndüğü yer
                 for j in range(5): q = ((t*1.5+j*.2+i*.13) % 1); xx, yy = ex-520+q*1240, gy-520+95*j+17*i; Lr = 130*math.sin(math.pi*q)*rz; k = skia.Path(); k.moveTo(xx-Lr, yy); k.cubicTo(xx-Lr*.4, yy-14, xx+Lr*.4, yy+14, xx+Lr, yy-4); c.drawPath(k, kalem(rgb('cfd8e2'), 4.5, .55*rz*math.sin(math.pi*q)))

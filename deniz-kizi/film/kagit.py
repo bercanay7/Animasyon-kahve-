@@ -104,9 +104,9 @@ def kivir(U, A, u, aci=.46, r=150., dal=26., faz=0., golg=.5):
     def al(qq):
         mx, my = qq*F(ca)-v*F(sa), qq*F(sa)+v*F(ca); m = al1(np.minimum(np.minimum(mx, w-1-mx), np.minimum(my, h-1-my))+F(.5)); return cv2.remap(U, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(F), m
     def ort(z, m): nonlocal im; im += (z-im)*m[..., None]
-    ort(U.astype(F), al1(F(.5)-x)); t = al1(x/F(r)); as_ = np.arcsin(t); ic = al1(F(r)-x+F(.5))*al1(x+F(.5)); o, mo = al(ek+F(r)*as_); ort(o*(1-F(.34)*t*t)[..., None], ic*mo)       # düz kalan, sonra yükselen ön yüz
-    KG = np.array([240, 231, 212], F)*F(.78); a_, ma = al(ek+F(r)*(F(math.pi)-as_)); b_, mb = al(ek+F(r*math.pi)-x); mb = mb*al1(F(.5)-x); ku = cv2.GaussianBlur(mb, (0, 0), 16*s); ku = np.roll(ku, (int(14*s), int(9*s)), (0, 1)); im *= (1-F(.42)*ku*al1(F(1)-x/F(8*s+1))*(1-mb))[..., None]
-    ort((a_*F(.22)+KG)*(F(.70)+F(.30)*np.sqrt(np.maximum(1-t*t, 0)))[..., None], ic*ma); ort((b_*F(.22)+KG)*(F(.95)+F(.05)*np.exp(np.minimum(x, 0)/F(r*1.2)))[..., None], mb)               # arka yüz: kıvrım, sonra yatan parça
+    ort(U.astype(F), al1(F(2)-x)); t = al1(x/F(r)); as_ = np.arcsin(t); ic = al1(F(r)-x+F(.5))*al1(x+F(.5)); o, mo = al(ek+F(r)*as_); ort(o*(1-F(.34)*t*t)[..., None], ic*mo)       # düz kalan, sonra yükselen ön yüz
+    KG = np.array([240, 231, 212], F)*F(.78); a_, ma = al(ek+F(r)*(F(math.pi)-as_)); b_, mb = al(ek+F(r*math.pi)-x); mb = mb*al1(F(.5)-x); ku = cv2.GaussianBlur(mb, (0, 0), 16*s); ku = cv2.warpAffine(ku, np.float32([[1, 0, int(9*s)], [0, 1, int(14*s)]]), (w, h), borderMode=cv2.BORDER_REPLICATE); im *= (1-F(.42)*ku*al1(F(1)-x/F(8*s+1))*(1-mb))[..., None]
+    ort((a_*F(.22)+KG)*(F(.70)+F(.30)*np.sqrt(np.maximum(1-t*t, 0)))[..., None], al1(F(r)-x+F(.5))*(x > F(-2))*ma); ort((b_*F(.22)+KG)*(F(.95)+F(.05)*np.exp(np.minimum(x, 0)/F(r*1.2)))[..., None], mb)               # arka yüz: kıvrım, sonra yatan parça
     return np.clip(im, 0, 255).astype(np.uint8)
 def isikla(im, kos=.30, sic=(1.02, 1., .965)):
     """Bütün karenin üstündeki yumuşak ışık ve köşe kararması."""

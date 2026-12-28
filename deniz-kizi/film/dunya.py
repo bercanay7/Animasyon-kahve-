@@ -103,14 +103,14 @@ YEL = [(-196, 372), (6, 470), (200, 350)]
 def yelken(x, y0, y1, w0, w1, sis, yir=0.):
     """Kabaran yelken; sis: kabarma (sağa artı)."""
     p = skia.Path(); p.moveTo(x-w0, y0); p.quadTo(x+sis*.25, y0-10, x+w0, y0); p.quadTo(x+w0+sis, (y0+y1)/2, x+w1+sis*.35, y1); p.quadTo(x+sis*.6, y1+16+abs(sis)*.18, x-w1+sis*.35, y1); p.quadTo(x-w0+sis*.72, (y0+y1)/2, x-w0, y0); p.close(); return p
-def gemi(c, x, y, s=1., t=0., egim=0., yan=0., sis=26., yanan=1., koyu=0., govde=rgb('6d3b2e'), yel=1., pencere=True, h=8):
+def gemi(c, x, y, s=1., t=0., egim=0., yan=0., sis=26., yanan=1., koyu=0., govde=rgb('6d3b2e'), yel=1., pencere=True, h=8, en=1.):
     """yan: gece ışığı; yanan: yanan fener oranı; yel: yelken açıklığı."""
     K = lambda q: kar(q, rgb('10182f'), koyu); c.save(); c.translate(x, y); c.rotate(egim); c.scale(s, s); Y0 = -96
     for (mx, mh), w in zip(YEL, (80, 102, 78)):
         kagit(c, yol([(mx-6, Y0+20), (mx-3, Y0-mh), (mx+3, Y0-mh), (mx+6, Y0+20)], True), K(KAHVE), h*.6)
         b = Y0-mh; f_ = 10*math.sin(t*5+mx); kagit(c, egri([(mx, b-26, 's'), (mx+22+sis*.3, b-30+f_*.3), (mx+52+sis*.4, b-20+f_, 's'), (mx+24+sis*.3, b-12+f_*.3), (mx, b-6, 's')], True), K(GUL), h*.5)
         for q0, q1, a, b_ in ((.10, .44, .74, .92), (.48, .90, .94, 1.12)):
-            if yel > .02: kagit(c, yelken(mx, b+mh*q0, b+mh*(q0+(q1-q0)*yel), w*a, w*b_, sis+3*math.sin(t*1.8+mx)), K(kar(KREM, SEFT, .25*(q0 > .3))), h)
+            if yel > .02: kagit(c, yelken(mx, b+mh*q0, b+mh*(q0+(q1-q0)*yel), w*a*en, w*b_*en, (sis+3*math.sin(t*1.8+mx))*en), K(kar(KREM, SEFT, .25*(q0 > .3))), h)
     p = egri([(-392, Y0-46, 's'), (-352, Y0+6), (-300, Y0+2), (280, Y0+2), (352, Y0-22), (436, Y0-62, 's'), (398, Y0+22), (330, 46), (270, 72, 's'), (-268, 72, 's'), (-338, 30)], True); kagit(c, p, K(govde), h*1.2); c.save(); c.clipPath(p, True); c.drawPath(egri([(-420, Y0+34), (-200, Y0+42), (260, Y0+40), (460, Y0-14)], False), kalem(K(ALTIN), 9)); c.drawPath(egri([(-420, Y0+118), (0, Y0+126), (460, Y0+96)], False), kalem(K(kar(govde, MUR, .35)), 5)); c.restore()
     if pencere:
         for i in range(7): q = -268+88*i; kagit(c, skia.Path().addCircle(q, Y0+78, 19), K(ALTIN), 2); c.drawPath(skia.Path().addCircle(q, Y0+78, 13.5), boya(kar(K(rgb('2a3646')), rgb('ffd87f'), yan))); (parla(c, q, Y0+78, 46, ALTIN, .35*yan) if yan > .02 else None)
