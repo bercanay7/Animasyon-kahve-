@@ -146,7 +146,7 @@ def surdakiler(b, t, u):
         v = yay(u, .06*i, .06*i+.45, 1.4)
         if v <= 0: continue
         b.save(); b.tasi(x, 790-186*v+2*math.sin(t*3+i)); s = .34; b.parca(egri([(-46, 24), (0, 12), (46, 24), (54, 120, 's'), (-54, 120, 's')]), C[i % 5], 'kece', 34, 14, 9); yuz(b, 0, 0, s, a=.06*math.sin(t*2+i), ten=(rgb('e0b088'), rgb('cf9a70'), rgb('ecc4a0'))[i % 3], sakal=(rgb('4a3020'), rgb('8a5a30'), rgb('c9c0b0'))[i % 3], sakalt=('yok', 'kisa', 'uzun')[i % 3], biyik=0 if i % 3 == 0 else .8, sboy=.4, bak=(.5*math.sin(t*.9+i), .3), kas=.5, gul=.5, agiz=.35*(u < 1), goz=1.05*kirp_goz(t, T_nf()+1.1+.23*i, T_nf()+3.+.17*i), tohum=90+i); b.save(); b.olc(s); b.parca(egri([(-96, -30), (-92, -92), (-50, -134), (0, -146), (50, -134), (92, -92), (96, -30), (60, -64), (0, -76), (-60, -64)]), kar(C[(i+2) % 5], KEMIK, .3), 'kece', 40, 30, 20); b.restore(); b.restore()
-    v = yay(u, .1, .7, 1.1); (b.save(), b.tasi(150, lerp(760, 452, v)), b.olc(.62), yarim(b, 'imparator', 0, 0, 1., 1, .02*math.sin(t*1.5), uz=420, bak=(.8, .25), kas=.3, goz=kirp_goz(t, T_nf()+1.6, T_nf()+4.)), b.restore()) if v > 0 else None
+    v = yay(u, .1, .7, 1.1); (b.save(), b.tasi(150, lerp(760, 366, v)), b.olc(.55), yarim(b, 'imparator', 0, 0, 1., 1, .02*math.sin(t*1.5), uz=420, bak=(.8, .25), kas=.3, goz=kirp_goz(t, T_nf()+1.6, T_nf()+4.)), b.restore()) if v > 0 else None
 def kusatma(b, t, u):
     """Beri kıyıda yıllanmış kuşatma: çadırlar ve mızraklar. u: 1 yerinde, 0 kare altında."""
     if u <= 0: return

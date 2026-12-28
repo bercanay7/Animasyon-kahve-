@@ -117,7 +117,7 @@ def deniz_(S, t, y0, sakin=0., kabarti=0., kat=0., ust=None, ton2=rgb('7aa6cf'),
     if kat > 0:
         f = lambda X, Y: savruk(X, Y, t)
         d = d*(1-kat)+alan(S, f)*kat
-    if kabarti > 0: cy = IC[1]+70; g = alan(S, lambda X, Y: np.exp(-(((X-IC[0]+30+.25*(Y-cy))/190.)**2+((Y-cy)/92.)**2)**1.3)*66+np.exp(-(((X-IC[0]-176)/66.)**2+((Y-cy+34)/60.)**2)**1.2)*46); d = d*(1-.6*np.clip(kabarti*g/66, 0, 1))+g*kabarti
+    if kabarti > 0: cy = IC[1]+70; g = alan(S, lambda X, Y: np.exp(-(((X-IC[0]+.25*(Y-cy))/235.)**2+((Y-cy)/136.)**2)**1.25)*64*(1+.09*np.sin(X*.032+Y*.02+1.4*np.sin(Y*.02)))); d = d*(1-.6*np.clip(kabarti*g/66, 0, 1))+g*kabarti
     return yuk_ekle(A, d, m, .16)
 GEMI = ((-.0, 60, .30, 26), (1.3, 128, .52, 44), (2.6, 268, .92, 74))
 def gemiler(b, t, y0, t0):
@@ -161,7 +161,7 @@ def sahne(t, S):
         u = ln(t, To, To+1.35); U = Bez(S, saydam=True); ortu1(U, t, u); A = b.dizi(); V = U.dizi(); m = V[0][..., 3].astype(np.float32)/255.; X = deniz_(S, t, -1500, .15, sm(t, To+.7, To+1.4), 1.); V[1] = V[1].astype(np.float32)
         f = lambda X_, Y_: savruk(X_, Y_, t)
         d = alan(S, f); kb = sm(t, To+.7, To+1.4)
-        if kb > 0: cy = IC[1]+70; g = alan(S, lambda X, Y: np.exp(-(((X-IC[0]+30+.25*(Y-cy))/190.)**2+((Y-cy)/92.)**2)**1.3)*66+np.exp(-(((X-IC[0]-176)/66.)**2+((Y-cy+34)/60.)**2)**1.2)*46); d = d*(1-.6*np.clip(kb*g/66, 0, 1))+g*kb
+        if kb > 0: cy = IC[1]+70; g = alan(S, lambda X, Y: np.exp(-(((X-IC[0]+.25*(Y-cy))/235.)**2+((Y-cy)/136.)**2)**1.25)*64*(1+.09*np.sin(X*.032+Y*.02+1.4*np.sin(Y*.02)))); d = d*(1-.6*np.clip(kb*g/66, 0, 1))+g*kb
         V = yuk_ekle(V, d, m, .16); return ustune(A, V), harman(L, ACIK, sm(u)), None
     A, L = deniz(t, S); return A, L, None
 def giris(b, t, S):

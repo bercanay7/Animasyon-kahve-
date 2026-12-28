@@ -50,9 +50,9 @@ def vezir(b, i, t, kay, dy=0., bak=(-.9, .1)):
 def davul(b, x, y, r, a=0., vur=0., col=rgb('9a2f2a')):
     """Önden davul; vur: deri titreşimi."""
     b.save(); b.tasi(x, y); b.don(a); g = egri([(-r*.98, -r*.2), (-r*.8, -r*.9), (0, -r*1.12), (r*.8, -r*.9), (r*.98, -r*.2), (r*1.02, r*.3), (r*.8, r*.98), (0, r*1.2), (-r*.8, r*.98), (-r*1.02, r*.3)]); b.parca(g, col, 'kadife', 40, r*.4, r*.18); b.kordon(g, ALTIN, r*.07)
-    Zg = skia.Path(); n = 18; [(Zg.moveTo(r*1.02*math.cos(q), r*1.10*math.sin(q)), Zg.lineTo(r*.84*math.cos(q+math.pi/n), r*.84*math.sin(q+math.pi/n)), Zg.lineTo(r*1.02*math.cos(q+2*math.pi/n), r*1.10*math.sin(q+2*math.pi/n))) for q in np.arange(n)*2*math.pi/n]; b.ip(Zg, KEMIK, r*.05, 1., 3.); d = daire(0, 0, r*.86); b.parca(d, rgb('ecd9b2'), 'ten', 50, r*.5, r*.10, ton=('r', 0, 0, r, rgb('f8ecd0'))); b.kordon(d, KIREM, r*.08, met=0)
+    Zg = skia.Path(); n = 18; [(Zg.moveTo(r*1.02*math.cos(q), r*1.10*math.sin(q)), Zg.lineTo(r*.84*math.cos(q+math.pi/n), r*.84*math.sin(q+math.pi/n)), Zg.lineTo(r*1.02*math.cos(q+2*math.pi/n), r*1.10*math.sin(q+2*math.pi/n))) for q in np.arange(n)*2*math.pi/n]; b.ip(Zg, KEMIK, r*.05, 1., 3.); d = daire(0, 0, r*.86); b.parca(d, rgb('efe6cc'), 'keten', 50, r*.5, r*.10, ton=('r', 0, 0, r, rgb('f8ecd0'))); b.kordon(d, KIREM, r*.08, met=0)
     for i in (2,): k = r*(.27+.2*i); b.dikis(daire(0, 0, k*(1+.05*vur*math.sin(i*2))), rgb('c89a62'), 9, 9, 2.6, .8)
-    if vur > .02: b.kabart(daire(0, 0, r*.4), -10*vur, r*.2, d)
+    if vur > .02: b.kabart(daire(0, 0, r*.72), -9*vur, r*.34, d)
     b.restore()
 def tokmak(b, x0, y0, x1, y1, w=11): Q = ornek([(x0, y0), ((x0+x1)/2, (y0+y1)/2-6), (x1, y1)], 12); b.parca(serit(Q, np.linspace(w, w*1.3, 12)), rgb('8a5a30'), 'iplik', 70, 6, 5, aci=math.atan2(y1-y0, x1-x0)); b.parca(daire(x1, y1, w*1.9), rgb('d9c49a'), 'kece', 74, 12, 12)
 KUL = rgb('d39a34')
@@ -134,7 +134,7 @@ DM = (1002., 880.); DR = 158*.8*.86                                             
 def d_kam(t): u = sm(t, T_d(), T_h()); return (1004, lerp(846, 868, u), lerp(2.35, 2.75, u))
 def deri(b, x, y, r, u):
     """Davuldan kalkan deri; u 1'de hayalin güneşi."""
-    b.parca(daire(x, y, r), kar(rgb('ecd9b2'), rgb('ffe9a8'), u), 'ten' if u < .5 else 'atlas', lerp(70, 5, u), r*.5, r*.10, ton=('r', x, y, r, kar(rgb('f8ecd0'), rgb('ffe9a8'), u))); b.dikis(daire(x, y, r*.717), kar(rgb('c89a62'), rgb('fffbe8'), u), 12, 10, 3.4)
+    b.parca(daire(x, y, r), kar(rgb('efe6cc'), rgb('ffe9a8'), u), 'keten' if u < .5 else 'atlas', lerp(70, 5, u), r*.5, r*.10, ton=('r', x, y, r, kar(rgb('f8ecd0'), rgb('ffe9a8'), u))); b.dikis(daire(x, y, r*.717), kar(rgb('c89a62'), rgb('fffbe8'), u), 12, 10, 3.4)
 def F_(k, x, y): return (x-k[0])*k[2]+960, (y-k[1])*k[2]+540
 def sahne(t, S):
     T = T_c1()
@@ -151,7 +151,7 @@ def sahne(t, S):
     b = Bez(S); y2 = t_yak()
     if t < y2: c1g(b, t); f = sm(t, y2-.16, y2-.02); b.isik(tum(), (210, 220, 255), f*.95); return b, firtina_isik(t), None
     Th, Ts = T_h(), T_hs(); L = c2_isik(t); d = None; V = [q for q in vurus(t) if 0 <= t-q < .9]
-    if V and not T_b() <= t < T_d(): q = t-max(V); y_ = not (T_d() <= t < Th+.1 or Ts+.3 < t < Ts+.7); d = halka(S, 1000 if y_ else 960, 880 if y_ else 560, 60+1500*q, 15*math.exp(-q*3.2))
+    if V and not T_b() <= t < T_d(): q = t-max(V); y_ = not (T_d() <= t < Th+.1 or Ts+.3 < t < Ts+.7); d = halka(S, 1000 if y_ else 960, 880 if y_ else 560, 230+1500*q, 15*math.exp(-q*3.2))
     for T_s, y_ in ((T_b(), -1), (T_d(), 1)):                                              # karşı açıya kesmeyle değil, başını çevirir gibi geçilir
         if abs(t-T_s) < .18:
             from ortak import savur

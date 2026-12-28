@@ -11,7 +11,7 @@ def T_gun(): return kel('B02', 'Sabahtan')-.15
 def T_uc(): return z_('B03')-1.35
 XB = 3000.                                                                                # ipin ucundaki üç gencin dünyadaki yeri
 KIM.update(yoldas1=dict(y=dict(sakal=rgb('5a3a24'), sakalt='kisa', sboy=.28, biyik=.5, ten=rgb('e2b490'), en=1.02, burun=1.1, tohum=41, kasr=rgb('4a2e1c'), gozr=rgb('4a6a5a')), bas=lambda c: sac(c, rgb('6a4326'), .8), arkasac=arka_sac(rgb('6a4326'), .6), kaf=rgb('6a4a5a'), kusak=rgb('3a2a30'), mat='kece', cap=KEMIK),
-           yoldas2=dict(y=dict(sakal=rgb('a04a24'), sakalt='yok', biyik=0, ten=rgb('efc6a4'), en=1.08, burun=1.0, goz=1.05, tohum=42, kasr=rgb('8a3e1c'), gozr=rgb('5a5a3a')), bas=lambda c: (sac(c, rgb('b0562a'), .5, False), takke(c, rgb('7a8a94'))), arkasac=arka_sac(rgb('b0562a'), .3), kaf=rgb('4a6272'), kusak=rgb('3a2a30'), mat='kece', cap=KEMIK))
+           yoldas2=dict(y=dict(sakal=rgb('a04a24'), sakalt='yok', biyik=0, ten=rgb('efc6a4'), en=1.08, burun=1.0, goz=1.05, tohum=42, kasr=rgb('8a3e1c'), gozr=rgb('5a5a3a')), bas=lambda c: sac(c, rgb('b0562a'), .42), arkasac=arka_sac(rgb('b0562a'), .3), kaf=rgb('4a6272'), kusak=rgb('3a2a30'), mat='kece', cap=KEMIK))
 # ---- eşya
 def migfer(b, x, y, s=1., a=0., tohum=1, tuy=None, h=20):
     """Yuvarlak çelik başlık, tek yatay göz yarığı."""
@@ -104,7 +104,7 @@ def golge_adam(b, x, y, s, tohum, a, yur=0., t=0.):
     b.boya(p, (52, 28, 44), .66*a, 5*s)
 def gurup(b, i, t):
     """i. üçlü: ipin üstünde üç düğüm, arkasında üç gölge."""
-    g = 1-(1-ln(t, T_ip()+.55, T_ip()+3.3))**2; x0 = GR[i]-(1150+60*i)*(1-g); gx = gunes_x(t); k = sm(gx-GR[i], -110, 190); y = [ip_y(x0+d, t) for d in (-86, 0, 86)]; yu = sm(1-g, 0, .15)
+    g = 1-(1-ln(t, T_ip()+.55, T_ip()+3.3))**2; x0 = GR[i]-(1150+60*i)*(1-g); gx = gunes_x(t); k = sm(gx-GR[i], -110, 95); y = [ip_y(x0+d, t) for d in (-86, 0, 86)]; yu = sm(1-g, 0, .15)
     [golge_adam(b, x0+d, y[j]+34*k, .86, i*3+j, (1-k)*sm(t, T_ip()+.4, T_ip()+1.1), yu, t) for j, d in enumerate((-86, 0, 86))]; return [(x0+d, y[j], sm(k, .25+.12*j, .85+.05*j)) for j, d in enumerate((-86, 0, 86))]
 def ip_ciz(b, t, x0=-700, x1=3300, kop=0.):
     X = np.linspace(x0, x1, 120); d = 0; P = [(x, ip_y(x, t)) for x in X]; b.kordon(egri(P, False), rgb('cdb486'), 17, h=8, met=0)

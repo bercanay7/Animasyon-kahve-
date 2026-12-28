@@ -19,6 +19,7 @@ MD = (520, 520, 300)                                                            
 def _kanun(b):
     b.parca(tum(), rgb('e9dcbc'), 'keten', 0, 1, 0, kal=.8, dokuH=.55)
     for k, c, m in ((26, rgb('1f4a5c'), 'kadife'), (66, rgb('8c2230'), 'kadife')): p = skia.Path(); p.addPath(dik(k, k, W-k, H-k, 16)); p.addPath(dik(k+26, k+26, W-k-26, H-k-26, 10)); p.setFillType(skia.PathFillType.kEvenOdd); b.parca(p, c, m, 6, 11, 7)
+    p = skia.Path(); p.addPath(dik(50, 50, W-50, H-50, 10)); p.addPath(dik(68, 68, W-68, H-68, 10)); p.setFillType(skia.PathFillType.kEvenOdd); b.parca(p, rgb('c8963a'), 'sirma', 5, 8, 4)
     b.kordon(dik(25, 25, W-25, H-25, 16), ALTIN, 6); b.kordon(dik(98, 98, W-98, H-98, 8), ALTIN, 6)
     for x, y in ((62, 62), (W-62, 62), (W-62, H-62), (62, H-62)): b.parca(daire(x, y, 42), rgb('1f4a5c'), 'kadife', 14, 20, 10); gunes_(b, x, y, 33, ALTIN, KIZIL, 12, 22)
     # başlık tezhibi: lacivert bir kubbe
@@ -229,9 +230,9 @@ def pano_o(t, S):
         igne_o(U, t, uc)
     U.restore(); A = ustune(A, U)
     if p > .003:                                                                          # dört renk altından bir kez kabarır
-        h, w = A[0].shape[:2]; X, Y = np.meshgrid((np.arange(w, dtype=np.float32)/S-W/2)/k[2]+k[0], (np.arange(h, dtype=np.float32)/S-H/2)/k[2]+k[1]); m = np.zeros_like(X)
-        for cx, cy, rx, ry in KAB+[(x-10, y-200*s*1.1, 150*s*1.5, 150*s*1.4) for x, y, s in ERK]: q = np.clip(1-((X-cx)/rx)**2-((Y-cy)/ry)**2, 0, 1); m = np.maximum(m, q*q*(3-2*q)*min(1., rx/200.))
-        A = yuk_ekle(A, 74*p*m, None, .16) if False else kabar_(A, 74*p*m, m*p)
+        h, w = A[0].shape[:2]; X, Y = np.meshgrid((np.arange(w, dtype=np.float32)/S-W/2)/k[2]+k[0], (np.arange(h, dtype=np.float32)/S-H/2)/k[2]+k[1]); m = np.zeros_like(X); mi = np.zeros_like(X)
+        for cx, cy, rx, ry in KAB+[(x-10, y-200*s*1.1, 150*s*1.5, 150*s*1.4) for x, y, s in ERK]: q = np.clip(1-((X-cx)/rx)**2-((Y-cy)/ry)**2, 0, 1); v_ = q*q*(3-2*q)*min(1., rx/200.); m = np.maximum(m, v_); mi = np.maximum(mi, v_*(2.6 if (cx, cy) == KAB[0][:2] else 1.))
+        A = yuk_ekle(A, 74*p*m, None, .16) if False else kabar_(A, 74*p*m, mi*p)
     return A
 def kabar_(A, dh, m): A = yuk_ekle(A, dh); A = list(A); C = A[0].astype(np.float32); C[..., :3] *= (1+.22*m)[..., None]; A[0] = np.clip(C, 0, 255).astype(np.uint8); return A
 def igne_o(U, t, uc):

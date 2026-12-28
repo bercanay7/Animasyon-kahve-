@@ -109,10 +109,12 @@ def cocuk_u(t): c = kel('N03', 'gerçek'); return sm(t, c-1.15, c-.45)*(1-sm(t, 
 def tutsak(b, t):
     """Kapının içinde Mustafa; gözleri C04'teki çocuğun gözleri."""
     x, y = yuz_yeri(t); g = T_goz(); u = cocuk_u(t); v = sm(t, T_kac()+2.0, T_yag(0)+.1); sk = lerp(.58, .86, v); y = lerp(650, y, v); o = dict(bak=(.25*math.sin(t*1.1)*(1-u)-.2*(t < g), lerp(-.35*(t < g), .0, sm(t, g-.2, g+.3))), goz=1.15*kirp_goz(t, g+1.5, g+3.0, g+5.2, g+6.9, T_yag(1)+.2, T_yag(3)-.2), kas=.45, gozr=rgb('58b03e')); koy_ = lerp(.97, .62, v)*(1-.72*sm(t, g+.2, g+.9))
-    if u < 1: golgeli(b, lambda q: yarim(q, 'mustafa', x, y, sk, -1, .02*math.sin(t), uz=560, **o), koy_, y-180, y+330)
-    if u > 0:
-        b.kat(u); b.parca(dik(x-190, y-260, x+190, y+420), rgb('2a2036'), 'bez', 44, 20, 0, kal=.4); b.save(); b.tasi(x-2, y-4); b.olc(-1, 1); b.parca(egri([(-54, 70), (-120, 128), (-150, 300, 's'), (150, 300, 's'), (120, 128), (54, 70)]), MTF, 'kadife', 50, 40, 26); b.kordon(egri([(-44, 92), (4, 116), (56, 92)], False), rgb('c9a24a'), 7); cocuk_bas(b, 'mustafa', .84, .05*math.sin(t*1.3), bak=(.0, .0), goz=1.40*kirp_goz(t, g+3.0, g+5.2), gozr=rgb('58a83e'), kas=.75, gul=1.3, agiz=0)
+    dn = max(.03, abs(math.cos(math.pi*u))); b.save(); b.tasi(x, 0); b.olc(dn, 1); b.tasi(-x, 0)                    # akçe gibi döner: öbür yüzünde çocuk
+    if u < .5: golgeli(b, lambda q: yarim(q, 'mustafa', x, y, sk, -1, .02*math.sin(t), uz=560, **o), koy_, y-180, y+330)
+    if u >= .5:
+        b.kat(1); b.parca(dik(x-190, y-260, x+190, y+420), rgb('2a2036'), 'bez', 44, 20, 0, kal=.4); b.save(); b.tasi(x-2, y-4); b.olc(-1, 1); b.parca(egri([(-54, 70), (-120, 128), (-150, 300, 's'), (150, 300, 's'), (120, 128), (54, 70)]), MTF, 'kadife', 50, 40, 26); b.kordon(egri([(-44, 92), (4, 116), (56, 92)], False), rgb('c9a24a'), 7); cocuk_bas(b, 'mustafa', .84, .05*math.sin(t*1.3), bak=(.0, .0), goz=1.40*kirp_goz(t, g+3.0, g+5.2), gozr=rgb('58a83e'), kas=.75, gul=1.3, agiz=0)
         b.boya(daire(-30, 32, 20, 14), (220, 100, 80), .30, 8); b.boya(daire(58, 30, 13, 12), (220, 100, 80), .28, 7); b.restore(); b.restore()
+    b.restore()
 def _akceler():
     """Duvardaki akçeler: (x, y, yıl, sıra içindeki gecikme, tohum sayıları)."""
     r = _r(381); L = []; n = 0
@@ -172,7 +174,8 @@ def besinci(b, t):
     if t < T or so <= 0: return
     H = lerp(560, 26, e)*(1-.5*cek); w = lerp(172, 330, e)*(1-cek); y0 = y-980*(1-d); s_ = 8*math.sin(t*2.7)*(1-e); L = 40*(1-d)
     h1 = lerp(330, 22, e); hb = lerp(86, w*.5, e)
-    p = egri([(x-w*1.30, y0+26+L, 's'), (x-w*1.12, y0-h1*.35), (x-w*.98, y0-h1*.92), (x-w*.80, y0-lerp(400, 24, e)), (x-hb+s_, y0-lerp(432, 25, e)), (x-hb*1.12+s_, y0-H*.93), (x-hb*.78+s_, y0-H*1.06), (x+s_, y0-H*1.09), (x+hb*.78+s_, y0-H*1.06), (x+hb*1.12+s_, y0-H*.93), (x+hb+s_, y0-lerp(432, 25, e)), (x+w*.80, y0-lerp(400, 24, e)), (x+w*.98, y0-h1*.92), (x+w*1.12, y0-h1*.35), (x+w*1.30, y0+26+L, 's'), (x+w*.7, y0+40), (x, y0+30), (x-w*.7, y0+42)])
+    sr = lerp(1.14, 1., e); bo_ = 1.
+    p = egri([(x-w*1.30, y0+26+L, 's'), (x-w*1.12, y0-h1*.35), (x-w*.98, y0-h1*.92), (x-w*.80, y0-lerp(400, 24, e)), (x-hb*bo_+s_, y0-lerp(432, 25, e)), (x-hb*1.12*sr+s_, y0-H*.95), (x-hb*.80*sr+s_, y0-H*1.08), (x+s_, y0-H*1.13), (x+hb*.80*sr+s_, y0-H*1.08), (x+hb*1.12*sr+s_, y0-H*.95), (x+hb*bo_+s_, y0-lerp(432, 25, e)), (x+w*.80, y0-lerp(400, 24, e)), (x+w*.98, y0-h1*.92), (x+w*1.12, y0-h1*.35), (x+w*1.30, y0+26+L, 's'), (x+w*.7, y0+40), (x, y0+30), (x-w*.7, y0+42)])
     if t > T+1.3:                                                                          # iplikler yer boyunca ağaçlara
         for i, (X, Y, S_, to, yo) in enumerate(s_a.ERG_YER):
             q = abs(X-x)/1300; g = ln(t, T+1.15+.2*q, T+1.45+1.9*q); P = ornek([(x+(40 if X > x else -40), y+6), ((x+X)/2, y+30+10*(i % 3)), (X, Y+2), (X, Y-70*S_)], 60)

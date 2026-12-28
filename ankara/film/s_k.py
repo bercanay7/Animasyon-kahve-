@@ -279,8 +279,8 @@ KET_L = CIG_L
 def sahne(t, S):
     T, T1, Tk, T3, T4, T5, T6, T7 = T0(), T_1(), T_kes(), T_3(), T_4(), T_5(), T_6(), T_7(); T9 = T_('K08', 'geçtin')+1.25
     if t < T1:
-        u = ln(t, T, T1-.15); z = math.exp(lerp(math.log(.5), math.log(2.), sm(u))); f = (1/z-2)/(.5-2); k = (lerp(1920, 3130, f), lerp(1080, 1020, f), z); A, _ = zemin(S, k, t, 1.); U = Bez(S, saydam=True); U.save(); kur(U, k); ulke.tahtta(U, t); ulke.canli(U, t, k); s_j.yama_gunes(U, t, 1., (1-sm(t, T+.2, T+.6))); U.restore(); A = ustune(A, U); L = harman(TUM_L, PERDE_L, sm(t, T+.5, T1)); v = sm(t, T1-1.0, T1-.1)
-        if v > 0: b = Bez(S); b.save(); q = z/2.; b.tasi(960+(1180-0-960)*0, 540); b.olc(q); b.tasi(-960-(3240-k[0]-(220))*0, -540); k1(b, t); b.restore(); A = [(p.astype(np.float32)*(1-v)+r.astype(np.float32)*v).astype(np.float32 if i == 1 else np.uint8) for i, (p, r) in enumerate(zip(A, b.dizi()))]
+        u = ln(t, T, T1-.15); z = math.exp(lerp(math.log(.5), math.log(2.), sm(u))); f = (1/z-2)/(.5-2); k = (lerp(1920, 3130, f), lerp(1080, 1020, f), z); A, _ = zemin(S, k, t, 1.); U = Bez(S, saydam=True); U.save(); kur(U, k); ulke.tahtta(U, t); ulke.canli(U, t, k); s_j.yama_gunes(U, t, 1., (1-sm(t, T+.2, T+.6))); U.restore(); A = ustune(A, U); L = harman(TUM_L, PERDE_L, sm(t, T+.5, T1)); v = ln(t, T1-1.0, T1-.05)
+        if v > 0: b = Bez(S); k1(b, t); Y0 = lerp(-90, 1190, v*v*(3-2*v)); ke = lambda x: Y0+34*np.sin(x*.0065+t*2.2)+14*np.sin(x*.017-t*3.); m = np.clip(alan(S, lambda X, Y: (ke(X)-Y)/3.+.5), 0, 1)[..., None]; A = [np.where(m > .5, r, p) if i == 1 else (p*(1-m)+r*m).astype(np.uint8) for i, (p, r) in enumerate(zip(A, b.dizi()))]; U = Bez(S, saydam=True); U.kordon(yol([(x, float(ke(x))) for x in range(-40, 2000, 40)]), ALTIN, 12, h=40, met=.6); A = ustune(A, U)
         return A, L, None
     if t < Tk: b = Bez(S); k1(b, t); return b, PERDE_L, None
     if t < T3+.9:

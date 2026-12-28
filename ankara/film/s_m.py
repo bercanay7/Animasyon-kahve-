@@ -5,8 +5,8 @@ from s_l import oturan
 KAG = rgb('efe2c4'); MUR = rgb('3a2a2a')
 def _brk(c, col, k=rgb('4a2c1c')): return lambda b: bork(b, True, col, k, 92, .74)
 KIM.update(sahruh=dict(y=dict(sakal=rgb('4a2e22'), sakalt='sivri', sboy=.55, biyik=1., ten=rgb('d8a678'), en=1.04, burun=1.05, goz=.88, kas=.2, tohum=62), bas=lambda c: bork(c, True, rgb('f0e6d0'), rgb('2f5f68'), 94, .70), kaf=rgb('2f6f78'), kusak=SAFRAN, desen='cinte'))
-_OG = (('9a3f2c', dict(sakal=rgb('3a2418'), sakalt='kisa', sboy=.5, en=1.12, goz=.85, burun=.95, ten=rgb('cf9a6c'))), ('35607a', dict(sakal=rgb('5a3a26'), sakalt='sivri', sboy=.5, en=1.0, goz=.9, ten=rgb('d9a87c'))), ('c08a2e', dict(sakal=rgb('8a5232'), sakalt='kisa', sboy=.4, en=1.08, goz=.86, burun=1.1, ten=rgb('c98f64'))), ('4f7a4a', dict(sakal=rgb('2e201c'), sakalt='yok', biyik=1.1, en=.96, goz=.95, ten=rgb('dcb08a'))))
-_TR = (('6a4a86', 0), ('2f8a86', 1), ('b8452f', 2), ('8a7a3a', 3))
+_OG = (('24505a', dict(sakal=rgb('3a2418'), sakalt='kisa', sboy=.5, en=1.12, goz=.85, burun=.95, ten=rgb('cf9a6c'))), ('3c6a72', dict(sakal=rgb('5a3a26'), sakalt='sivri', sboy=.5, en=1.0, goz=.9, ten=rgb('d9a87c'))), ('557d80', dict(sakal=rgb('8a5232'), sakalt='kisa', sboy=.4, en=1.08, goz=.86, burun=1.1, ten=rgb('c98f64'))), ('2f5d58', dict(sakal=rgb('2e201c'), sakalt='yok', biyik=1.1, en=.96, goz=.95, ten=rgb('dcb08a'))))
+_TR = (('86a09c', 0), ('6d8f92', 1), ('9aaca2', 2), ('5f8480', 3))
 for i, (k, y) in enumerate(_OG): KIM[f'ogul{i}'] = dict(y=dict(y, tohum=70+i), bas=_brk(None, rgb('efe4cc')), kaf=rgb(k), kusak=ALTIN)
 for k, i in _TR: KIM[f'torun{i}'] = dict(y=dict(sakal=rgb(('4a2e20', '2e1e18', '6a4028', '3a261c')[i]), sakalt='yok', biyik=0., en=(1.10, 1.04, 1.12, 1.08)[i], burun=.7, goz=1.18, kas=.2, ten=rgb(('e6bb92', 'd8a47c', 'e2b48c', 'cf9a70')[i]), tohum=80+i), bas=_brk(None, rgb(('e9d9b8', 'dfe6e0', 'efdcc0', 'e6dcc6')[i]), rgb(k)), kaf=rgb(k), kusak=SAFRAN)
 def T0(): return z_('M01')-1.75
@@ -69,7 +69,7 @@ def divan(b, t, golge=0., kac=0.):
         o = dict(yk, bak=(lerp(.7, .8, gb), .75*gb+.1), kas=.3+.4*golge+.3*gb, goz=kirp_goz(t, T_in()+.5+i*.3, T_gol()+.9+i*.4)); adam(b, x, y, s, yo, kf, kusak=ALTIN, yuzk=o, baslik=lambda c, i=i: sarik(c, -2, -72, 128, 84, KEMIK, (rgb('7a3a44'), rgb('35507a'))[i], tepeh=54, n=4, tohum=91+i), kol1=((-30, 78), (44, 104)), kol2=((36, 76), (10, 112)), t=t, bas=.05*gb+.03*math.sin(t*1.1+i), tohum=91+i)
 def golge_otur(b, x, y, s, t, g=1.):
     """İkinci gölge: bir kardeşin biçimi; yüzü, rengi yok."""
-    f = Bez(b.S, saydam=True); f.save(); kamera(f, *dkam(t)); f.tasi(0, y); f.olc(1, max(.03, g)); f.tasi(0, -y); oturan(f, 'suleyman', x, y, s, -1, dict(goz=.02), t=t, h=96, egil=.04); f.restore(); f.pusla((24, 18, 34), .93); b.save(); [c.resetMatrix() or c.scale(b.S, b.S) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore()
+    f = Bez(b.S, saydam=True); f.save(); kamera(f, *dkam(t)); f.tasi(0, y); f.olc(1, max(.03, g)); f.tasi(0, -y); oturan(f, 'suleyman', x, y, s, -1, dict(goz=.02), t=t, h=96, egil=.04); f.restore(); f.pusla((34, 26, 58), 1.); b.save(); b.kat(.86); [c.resetMatrix() or c.scale(b.S, b.S) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore(); b.restore()
 def okur(t): u = sm(t, T_cev(), T_cev()+.55); return u, sm(t, kel('M01', 'sığmaz')-.15, kel('M01', 'sığmaz')+.2)
 def dkam(t):
     K = [(T0(), (960, 600, 1.35)), (T_in()-.1, (960, 560, 1.0)), (T_ac()+.1, (960, 590, 1.10)), (T_cev()-.05, (960, 600, 1.12)), (T_cev()+.24, (960, 600, 1.12)), (T_cev()+.25, (960, 540, 1.0)), (T_at()+.20, (960, 520, 1.07)), (T_at()+.21, (960, 440, 1.7)), (T_at()+1.1, (960, 556, 1.06)), (T_gol(), (1000, 552, 1.08)), (T_yir(), (985, 520, 1.20)), (T_ac2()+.9, (960, 540, 1.24))]
@@ -229,7 +229,7 @@ def schilt_(b, t):
     a = yay(t, T_sch()+.15, T_sch()+.85, .6); o = sm(t, T_dag(), T_dag()+.6); w = sm(t, T_yaz(), T_yaz()+.75); o += sm(t, kel('M03', 'Bir')-.35, kel('M03', 'Bir')+.35)*(1-w)*(1-sm(t, T_yaz()-.1, T_yaz()+.5))
     if a <= 0 or o >= 1: return
     X, Y = 1560+60*(1-w)+900*o, lerp(1300, 392, a)-40*w; g = sm(t, kel('M03', 'Bir', True)-.1, kel('M03', 'Bir', True)+.2)*(1-w); u = yaz_u(t); b.save(); yarim(b, 'schilt', X, Y+4*math.sin(t*1.5), 1.0, -1, .05+.05*w+.02*math.sin(t*1.1), uz=760, bak=(lerp(.15+.6*g, .30, w), lerp(.75-.55*g, .95, w)), kas=.25+.25*g, cat=.15+.2*w, goz=.98*kirp_goz(t, T_sch()+1.5, T_yaz()-.3), agiz=0)
-    hx, hy = lerp(1430, 1400, w)+900*o, lerp(980, 742, w)+500*(1-a); r = lerp(200, 250, w); kol(b, [(X-150, 720), (hx-r*.72, hy+r*1.35), (hx-r*.80, hy+r*.72)], 112, 80, KIM['schilt']['kaf'], 'kece', h=88, ten=KIM['schilt']['y']['ten'], els=2.2, a=-1.3, manset=KEMIK)
+    hx, hy = lerp(1430, 1400, w)+900*o, lerp(980, 742, w)+908*(1-a); r = lerp(200, 250, w); dy_ = 908*(1-a); kol(b, [(X-150, 720+dy_), (hx-r*.72, hy+r*1.35), (hx-r*.80, hy+r*.72)], 112, 80, KIM['schilt']['kaf'], 'kece', h=88, ten=KIM['schilt']['y']['ten'], els=2.2, a=-1.3, manset=KEMIK)
     q = _p(Color=renk((0, 0, 0), .45), MaskFilter=bul(26)); b.C.drawPath(daire(hx-12, hy+24, r+14), q); b.parca(daire(hx, hy, r), rgb('efe4cc'), 'keten', 104, 20, 8, dokuH=.8); b.save(); b.kirp(daire(hx, hy, r-6)); b.save(); b.tasi(hx, hy); b.olc(r/250*1.12); N = [p for L in KS_ for p in L]; n = len(N); v = min(u, 2)/2*n; tip = N[0][0]
     for j, P in enumerate(N):
         f = min(1., v-j)
@@ -238,12 +238,13 @@ def schilt_(b, t):
     if u > 2: Q = ornek(KZ, 90); m = max(2, int((u-2)*90)); b.kordon(yol(Q[:m]), KIZIL, 15, met=0, h=8); tip = tuple(Q[m-1])
     b.restore(); b.restore(); p = skia.Op(daire(hx, hy, r+18), daire(hx, hy, r-4), skia.PathOp.kDifference_PathOp); b.parca(p, rgb('a8703a'), 'iplik', 118, 14, 12); b.parca(dik(hx-22, hy-r-40, hx+22, hy-r-8, 6), ALTIN, 'sirma', 122, 10, 8, ol=.6)
     tx, ty = hx+tip[0]*r/250*1.12, hy+tip[1]*r/250*1.12; sv = 1-ln(t, T_yaz()+.5, T_yaz()+.9); d = 12*abs(math.sin(t*9.5))*(0 < u < 3)+90*sv; igne(b, tx+d*.6, ty-d, 150, -.95, 9, (238, 232, 216), h=134); L_ = [(tx, ty), (tx+40, ty-34-d*.3), (tx+96+d*.6, ty-20-d), (tx+124+d*.6, ty+88-d)]; b.ip(yol(ornek(L_, 14)), KIZIL if u > 2 else MUR, 5, 1., 6., .5)
-    kol(b, [(X+196, 700), (X+206, 960), (lerp(X+100, tx+70+d*.6, min(1, w*1.0)), lerp(900, ty+44-d, w))], 108, 62, KIM['schilt']['kaf'], 'kece', h=138, ten=KIM['schilt']['y']['ten'], els=2.1, a=-2.7, manset=KEMIK); b.restore()
+    kol(b, [(X+196, 700+dy_), (X+206, 960+dy_), (lerp(X+100, tx+70+d*.6, min(1, w*1.0)), lerp(900+dy_, ty+44-d, w))], 108, 62, KIM['schilt']['kaf'], 'kece', h=138, ten=KIM['schilt']['y']['ten'], els=2.1, a=-2.7, manset=KEMIK); b.restore()
 def m3(b, t):
     b.save(); kamera(b, *kkam(t)); bas(b, 'm_kyer', _klm_yer, pay=400)
     if t < T_sch()+1.2:
         a = sm(t, kel('M03', 'Haklı')-.1, kel('M03', 'Haklı')+.2)*(1-sm(t, T_kes(0)-.4, T_kes(0)-.1)); yarim(b, 'timur', 960, 236+4*math.sin(t*1.3), .80, 1, .03*math.sin(t*1.1), uz=330, bak=(lerp(.0, .1, a)+.5*math.sin(t*1.2)*(1-a)*.6, lerp(.85, 0, a)), kas=.6*a, cat=.4, goz=.86*kirp_goz(t, T_ac2()+.9, T_kes(1), T_kes(3)+.8, T_tht(6)))
-    _parcala(b, t); makas_kol(b, t) if t < T_sch()+1.2 else None; b.restore(); schilt_(b, t)
+    if T_kes(3)+.95 <= t < T_sch()+1.2: makas_kol(b, t)
+    _parcala(b, t); makas_kol(b, t) if t < T_kes(3)+.95 else None; b.restore(); schilt_(b, t)
 def sahne(t, S):
     b = Bez(S); T = T0()
     if t < T+1.0:                                                                          # göğün bezi katlanır, altından divan çıkar

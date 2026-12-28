@@ -60,9 +60,9 @@ def i1(b, t, oda=True):
     ta = [sm(t, br-.35, br+.35), sm(t, an-.35, an+.35)]; yu = yudum(t); yarim(b, 'suleyman', 960, 520-su, .86, 1, .03*math.sin(t*1.4)-.06*kah, uz=430, goz=1.-.35*kah, gul=.5+.5*kah, agiz=.55*kah*so_, kas=.3+.3*kah, bak=(lerp(.5, -.75, ta[0]*(1-ta[1]))+.3*ta[1], .3*max(ta)))
     sofra_yan(b, t=t); X = [250, 470, 700, 1000, 1240, 1450, 1660]; [sahan(b, x, 772, 78, n) for x, n in zip(X, (1, 0, 2, 3, 0, 1, 2))]
     b.parca(egri([(846, 700, 's'), (906, 700, 's'), (896, 752), (884, 770, 's'), (868, 770, 's'), (856, 752)]), ALTIN, 'sirma', 90, 14, 12) if yu < .02 else None
-    e = (lerp(860, 1000, yu), lerp(735, 640, yu)); kol(b, [(760, 700), (752, 800), e], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1); (b.parca(egri([(e[0]-10, e[1]-76, 's'), (e[0]+60, e[1]-76, 's'), (e[0]+46, e[1]-14), (e[0]+30, e[1]+4, 's'), (e[0]+12, e[1]+4, 's'), (e[0]+2, e[1]-14)]), ALTIN, 'sirma', 100, 14, 12) if yu > .02 else None)
     for i, (q, xa, xb) in enumerate(((ta[0], -260, 640), (ta[1], 2200, 1290))):
-        if q > 0: x = lerp(xa, xb, 1-(1-q)**2); sehir_tabak(b, x, 756+4*math.sin(t*30)*math.sin(math.pi*q), 1., i, t); kol(b, [(780 if i == 0 else 1140, 690), (x+(180 if i == 0 else -180), 830), (x+(150 if i == 0 else -150), 760)], 92, 58, SUL, h=112, ten=KIM['suleyman']['y']['ten'], els=2.1, a=(3.0 if i == 0 else .1)) if q > .45 else None
+        if q > 0: x = lerp(xa, xb, 1-(1-q)**2); sehir_tabak(b, x, 756+4*math.sin(t*30)*math.sin(math.pi*q), 1., i, t)
+    l_, r_ = sm(ta[0], .35, 1.), sm(ta[1], .35, 1.); e = (lerp(lerp(860, 1000, yu), 806, l_), lerp(lerp(735, 640, yu), 748, l_)); kol(b, [(1160, 700), (1186+22*r_, 806), (lerp(1066, 1116, r_), 746)], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1, a=3.0); kol(b, [(760, 700), (752-20*l_, 804), e], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1); (b.parca(egri([(e[0]-10, e[1]-76, 's'), (e[0]+60, e[1]-76, 's'), (e[0]+46, e[1]-14), (e[0]+30, e[1]+4, 's'), (e[0]+12, e[1]+4, 's'), (e[0]+2, e[1]-14)]), ALTIN, 'sirma', 100, 14, 12) if yu > .02 else None)
     b.restore()
 def hamam_kubbe(b, x, y, t):
     """Bahçenin ucundaki hamam: kubbesi delik delik, bacasından buhar."""
@@ -88,7 +88,7 @@ def i2(t, S):
     q = sm(t, y-.55, y+2.6)**1.2; X = lerp(900, 1330, q)+60*max(0, t-m); Y = lerp(905, 800, q); el_ = sm(t, m+.1, m+.5); kn = s_h.konus(t, g-.7, so-.35, 15); kayik(U, X, Y, lerp(.98, .80, q), 1, t, ifade=dict(bak=(lerp(-.9, .15, sm(t, so-.5, so)), .05-.1*el_), cat=.25, gul=.35*el_*(1-sm(t, so-.35, so+.1)), kas=.3*el_, agiz=kn), kolk=1-abs(1-el_)*1. if False else 0.) if False else None
     ek = dict(bak=(-.8+.95*sm(t, so-.45, so-.05), 0), cat=.25+.3*sm(t, so-.45, so), gul=.4*el_*(1-sm(t, so-.45, so)), agiz=kn); kayik(U, X, Y, lerp(.98, .80, q), 1, t, ifade=ek, kolk=el_*.62)
     bas(U, 'kkiyi', _k_kiyi, 1., pay=700 if False else 380); om = sm(t, a+.5, a+.9)*(1-sm(t, y-.5, y-.1)); vur = max(0, math.sin((t-a-.9)*9))*(a+.9 < t < a+1.7); X2 = 470; ks = sm(t, y+.1, y+.5); it = sm(t, y-.45, y-.1)*(1-sm(t, y+.1, y+.5))
-    boydan(U, 'mehmed', X2, 1040, 1.42, 1, ifade=dict(bak=(.8, -.1), gul=.4*om, kas=.2, cat=.15*(1-om)), kol1=((-20, 80), (18, 138)), kol2=((lerp(60, 80, max(om, it)), lerp(70, 40, max(om, it))), (lerp(70, 190+40*it, max(om, it)), lerp(130, 40-22*vur, max(om, it)))), t=t); U.restore(); return ustune(A, U), s_h.DENIZ_L
+    boydan(U, 'mehmed', X2, 1040, 1.42, 1, ifade=dict(bak=(.8, -.1), gul=.4*om, kas=.2, cat=.15*(1-om)), kol1=((-20, 80), (18, 138)), kol2=((lerp(60, 96, max(om, it)), lerp(70, 92, max(om, it))), (lerp(70, 236+20*it, max(om, it)), lerp(130, 104-20*vur, max(om, it)))), t=t); U.restore(); return ustune(A, U), s_h.DENIZ_L
 # ---- I03: kar, baskın
 def T_3(): return z_('I03')-.75
 def T_hm(): return T_('I03', 'Süleyman hamamdaydı')-.55
@@ -236,12 +236,12 @@ def sofra_ust(t, S, cic=None, kb=None, tab=None, yama=None, el_=True):
         q = 1. if tab is not None else yay(t, Tb+.35+.09*i, Tb+.80+.09*i, .5); 
         if q > 0: b.save(); b.tasi(x, y); b.olc(1+.9*(1-q)); b.tasi(-x, -y); b.kat(min(1, q*2.5)); tabak(b, x, y, r, n, 26+90*max(0, 1-q)); b.restore(); b.restore()
     cicek(b, MX, MY, 1.12, u, t); A = b.dizi(); k = (sm(t, To+.7, To+1.5)*(1-sm(t, Tb+1.05, Tb+2.0))) if kb is None else kb
-    if k > 0: hx = sm(t, Tb+.9, Tb+2.0); g = alan(S, lambda X, Y: np.exp(-(((X-MX+18+.3*(Y-MY))/150.)**2+((Y-MY-10)/86.)**2)**1.3)*62+np.exp(-(((X-MX-150)/60.)**2+((Y-MY+28)/54.)**2)**1.2)*44); A = yuk_ekle(A, g*k)
+    if k > 0: hx = sm(t, Tb+.9, Tb+2.0); g = alan(S, lambda X, Y: np.exp(-(((X-MX+.3*(Y-MY))/215.)**2+((Y-MY)/128.)**2)**1.25)*60*(1+.09*np.sin(X*.034+Y*.02+1.4*np.sin(Y*.02)))); A = yuk_ekle(A, g*k)
     g_ = (1-sm(t, Tb-.2, Tb+.9)) if kb is None else 0
     if g_ > 0: A = yuk_ekle(A, alan(S, lambda X, Y: 16*(np.sin(X*.013+Y*.006+1.2*np.sin(Y*.007))*np.sin(Y*.011-X*.003)+.6*np.sin(X*.021-Y*.017)))*g_)
     U = Bez(S, saydam=True); K = rgb('5a7a86')
     if el_ and Tb+.55 < t < Tb+2.75:                                                      # örtüyü okşayıp düzelten el
-        q = sm(t, Tb+.6, Tb+1.0); w = sm(t, Tb+2.1, Tb+2.7); v = ln(t, Tb+1.0, Tb+2.1); hx, hy = MX+lerp(330, -210, sm(v))+60*math.sin(v*9.4)*(1-v)+900*(1-q)+1000*w, MY+40+26*math.sin(v*6.3)+260*(1-q)+260*w; kol(U, [(hx+760, hy+430), (hx+430, hy+190), (hx+70, hy+8)], 150, 92, K, h=110, ten=rgb('d6a274'), manset=ALTIN, els=3.4, tut=False, a=3.1)
+        q = sm(t, Tb+.6, Tb+1.0); w = sm(t, Tb+2.1, Tb+2.7); v = ln(t, Tb+1.0, Tb+2.1); hx, hy = MX+lerp(330, -210, sm(v))+60*math.sin(v*9.4)*(1-v)+900*(1-q)+1000*w, MY+40+26*math.sin(v*6.3)+260*(1-q)+260*w; kol(U, [(hx+1180, hy+720), (hx+520, hy+236), (hx+70, hy+8)], 150, 92, K, h=110, ten=rgb('d6a274'), manset=ALTIN, els=3.4, tut=False, a=3.1)
     n = yama if yama is not None else [ln(t, z_('I06')-.45+.42*i, z_('I06')+.0+.42*i) for i in range(2)]
     if n[0] > 0:
         x, y = yama_say(U, MX, MY, 2, n, 150, 84, 5)
@@ -268,10 +268,10 @@ def ortu2(b, t):
         g = u*u*(3-2*u); k = 1-u; dantel(b, x+90*k*math.sin(i), y-520*k*k, r*(1+.55*k), a+1.4*k, 34+130*k, i, min(1, u*4))
 def sahne(t, S):
     T = T0(); T2, T3, Th, T5, Tk, To = T_2(), T_3(), T_hm(), T_5(), T_ko(), T_or()
-    if t < T2+.95:
+    if t < T2+1.15:
         b = Bez(S); i1(b, t); L = SOFRA_L
         if t < T+2.: return yelken_gir(b, t, S)
-        if t > T2: A, L2 = i2(t, S); u = ln(t, T2, T2+.95); return iris(b.dizi(), A, S, u), harman(SOFRA_L, L2, sm(u)), None
+        if t > T2: A, L2 = i2(t, S); u = ln(t, T2, T2+1.15); return tente(b.dizi(), A, S, u, t), harman(SOFRA_L, L2, sm(u)), None
         return b, L, None
     if t < T3+.8:
         A, L = i2(t, S)
@@ -299,6 +299,12 @@ def karla(A, B, S, u, t):
     m = np.clip(alan(S, lambda X, Y: (u*1.5-.25-(X*.00030+Y*.00012)+.10*np.sin(X*.006+Y*.004+t)+.06*np.sin(X*.013-Y*.011-t*2))*7), 0, 1)[..., None]; o = [np.where(m > .5, b_, a_) if i == 1 else (a_*(1-m)+b_*m).astype(np.uint8) for i, (a_, b_) in enumerate(zip(A, B))]; U = Bez(S, saydam=True); q = lerp(-500, 2500, u)
     for i in range(14): r = _r(696, i); x, y = q+r.uniform(-300, 300)-(i % 7)*0, -40+1160*((i*.618) % 1); bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), kar(rgb('f4f6f8'), rgb('dfe6f0'), r.random()), .93*math.sin(math.pi*min(1, max(0, u)))**.3, tohum=i+200, ic=rgb('ffffff'), h=70, n=6)
     return ustune(o, U)
+def tente(A, B, S, u, t):
+    """Gölgeliğin tentesi iner, kareyi örter; ardında deniz vardır, tente yelken olup gider."""
+    U = Bez(S, saydam=True); d, g = 1-(1-ln(u, 0, .46))**2.2, ln(u, .54, 1.)**1.7; dx, dy = 2500*g, -1480*(1-d); sis = 190*math.sin(math.pi*min(1, g*1.3)); r = 26*math.sin(t*5); U.save(); U.tasi(dx, dy)
+    al = [(2160-200*i, 1190+(64 if i % 2 else 0)+10*math.sin(t*6+i)) for i in range(13)]; p = egri([(-200, -220, 's'), (960, -240), (2140, -220, 's'), (2170+sis, 480+r)]+al+[(-240, 1180, 's'), (-160+sis, 480+r)]); U.parca(p, FIL, 'keten', 60, 90, 50, kal=.6, dokuH=.8); U.save(); U.kirp(p)
+    [U.parca(egri([(-240+310*i, -260), (-85+310*i, -260), (-85+310*i+sis*.8, 480+r), (-85+310*i, 1300), (-240+310*i, 1300), (-240+310*i+sis*.8, 480+r)]), KIZIL, 'atlas', 66, 14, 4, kal=.6) for i in range(8)]; [U.kivrim([(x, -200), (x+sis, 480+r), (x+30, 1240)], 70, 20, p) for x in range(-100, 2200, 260)]; U.restore(); U.kordon(p, ALTIN, 13, h=6)
+    [U.parca(yaprak(al[i][0], al[i][1]+34, 1.57, 78, 15), ALTIN, 'sirma', 70, 9, 7) for i in range(1, 13, 2)]; U.restore(); return ustune(A if u < .5 else B, U)
 def iris(A, B, S, u):
     """Uzaktaki deniz şeridi büyür, öbür kıyı olur."""
     k = sm(u)**1.5; y0, y1 = lerp(430, -60, k), lerp(560, 1140, k); m = np.clip(alan(S, lambda X, Y: np.minimum(Y-(y0+10*np.sin(X*.008)), (y1+12*np.sin(X*.009+1))-Y)/9.+.5, 2), 0, 1)[..., None]*sm(u, 0, .25); return [np.where(m > .5, b_, a_) if i == 1 else (a_*(1-m)+b_*m).astype(np.uint8) for i, (a_, b_) in enumerate(zip(A, B))]
