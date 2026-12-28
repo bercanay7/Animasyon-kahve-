@@ -24,7 +24,7 @@ def rakam(c, s, x, y, a, col=KOB, boy=74): yazi(c, s, x, y, boy, col, a)
 def say_an():                                                                            # yirmi dokuz karonun sayılma anları
     a, b = kel('G03', 'Küçük'), kel('G03', 'Yirmi yedi')-.25; T = [a+(b-a)*(i/26.)**.85 for i in range(26)]; return T+[kel('G03', w)+.12 for w in ('Yirmi yedi', 'Yirmi sekiz', 'Yirmi dokuz')]
 def inis(n): return kel('G02', 'Önünde')-.9+.11*((n*11) % 29)                               # eşiğe varış
-def KP(): return GX-240*1., GY+240*3.5+0                                                   # küçük kuşun karosu: ızgaranın altında, ayrı
+def KP(): return GX-360., GY+240*3.5                                                   # küçük kuşun karosu: ızgaranın altında, ayrı
 def aksam(t): return sm(t, Z['G04'][1]+.1, Z['G05'][0]+.4)
 def ISI(t): return sm(t, kel('G07', 'açıldı')-.25, kel('G07', 'açıldı')+1.4)
 def T11(): return Z['H01'][0]-.15                                                        # perdenin duvarına geçiş
