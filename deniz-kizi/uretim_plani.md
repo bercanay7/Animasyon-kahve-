@@ -10,3 +10,8 @@
 ## Kör okur ve olgu denetimi (28 Aralık)
 - Hiç bilmeyen okur oyunu yakaladı: "ben de prens gibi fark etmedim… tüylerimi ürpertti." Takıldıkları düzeldi: 2137 hesabı sayfa cümlesinden öncesine alındı, "Havanın Kızları" mektubu filmden çıktı, prensesin kıyıdaki kız olduğu açıkça söylendi, ilk soruyu frenleyen "benim sorum başka" silindi.
 - Danca aslıyla karşılaştırma bir engel buldu: üç yüz yıl masalda sabit değil. L02 ve "belki" eklendi. On iki küçük düzeltme işlendi (yayımladı, evlenirse, direk, ablalar, güneşin sırası, prensin köpüğe bilir gibi bakması).
+
+## Pilot (28 Aralık)
+- 1:43, A01, C01–C06, D02, D03 ve ad. Anlatım altyazıda; müzik, kızın sesi ve kâğıt sesleri hesapla üretildi, dış varlık yok, kredi harcanmadı.
+- **Ezgi:** kızın kendi ezgisi (16 ölçülük ninni). Yalnız o söylediğinde "ses" ile, onu dinlemediğimiz yerde tek telle çalınır. Tam filmde ses kesilince ezgi de tellere iner; sonda yeniden duyulur.
+- Bakınca düzelenler: buz dağları denizden önce geliyor, altı havada kalıyordu (deniz öne alındı); yekpare yelkenler bir karede bölünüyordu (direğinde dönerek değişiyor); şarkı şeritleri denizcilerin yüzünden geçiyordu; dönen sayfada saç teli bir çizgi vardı; "kuğular" bir solukta geçiyordu, söz listelerinde nefes payı kondu (`saat.tahmin(soluk=…)`). Seslendirmede de o liste arasına boşluk konur.

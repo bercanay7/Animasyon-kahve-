@@ -37,10 +37,11 @@ def yukselis(c, t):
 # ---- yüzey
 def gok_aksam(c, t): zemin(c, rgb('f4a77c'), (0, 0, 0, 760, rgb('fbe0a6'))); gunes(c, 745, 720, 215, t, (MERCAN, rgb('f3865c'), rgb('fbd7a4')), 22); [bulut(c, x+6*t, y, s, k, 9, i) for i, (x, y, s, k) in enumerate(((270, 250, 1.2, rgb('ef8f7c')), (700, 130, .8, rgb('f7c09a')), (1640, 230, 1.25, rgb('ef8f7c')), (1180, 160, .7, rgb('f7c09a'))))]
 def gok_gece(c, t): zemin(c, GECE, (0, 0, 0, 800, rgb('2f3568'))); yildizlar(c, t, 90, 8, 660)
+AD = [1]                                                                                   # pilotta ad burada yükselir; filmde 0
 def T_ad(): return Z['D03'][1]+1.5
 def yuzey(c, t, ge):
     """ge 0 akşam, 1 gece. Aynı kadraj; sayfa dönünce aynı gemi ışıklarıyla görünür."""
-    ts = t_su(); ta = T_ad(); up = sm(t, ta, ta+1.9)*ge; (gok_gece if ge else gok_aksam)(c, t); yn = sm(t, T_gece()+.35, T_gece()+2.4) if ge else 0.; g = [kar(a, b, ge) for a, b in ((rgb('4fa7ab'), rgb('24427a')), (rgb('2f8790'), rgb('1b3365')), (rgb('226f7b'), rgb('142850')))]
+    ts = t_su(); ta = T_ad(); up = sm(t, ta, ta+1.9)*ge*AD[0]; (gok_gece if ge else gok_aksam)(c, t); yn = sm(t, T_gece()+.35, T_gece()+2.4) if ge else 0.; g = [kar(a, b, ge) for a, b in ((rgb('4fa7ab'), rgb('24427a')), (rgb('2f8790'), rgb('1b3365')), (rgb('226f7b'), rgb('142850')))]
     c.save(); c.translate(0, 700*up)
     if ge: FS = [(480, 230, 170, SIG, AK), (1660, 210, 190, ALTIN, GUL), (1000, 150, 150, GUL, LIM), (1390, 130, 130, LIM, AK), (250, 330, 130, ALTIN, AK), (760, 270, 160, SEFT, GUL)]; t1 = kel('D03', 'Prensin')-.35; [fisek(c, x, y-250*up, r, (t-t1-.42*i)/1.15, k, k2, tohum=i) for i, (x, y, r, k, k2) in enumerate(FS)]; [fisek(c, x, y-250*up, r*.9, (t-t1-2.2-.4*i)/1.15, k2, k, tohum=i+9) for i, (x, y, r, k, k2) in enumerate(FS[::-1])]
     ku = 1-sm(t, ts-.02, ts+1.0) if not ge else 0.
