@@ -1,6 +1,8 @@
 # Ankara: senaryo (v2, 28 Aralık; kör okur ve olgu denetimi işlendi)
 
 > Spoiler: kullanıcı bu dosyayı okumadan izleyecek.
+>
+> 28 Aralık akşamı: söz geçerli, "Dünya" satırı ve mürekkebe bağlı RESİM satırları geçersiz; yeni dünya `uretim_plani.md` → "Yeniden başlangıç".
 
 **Oyun: söylenmeyen kelime.** Anlatıcı başta der ki: "Kroniklerin sözüyle anlatacağım. Tuhafına giden bir şey olursa sor." Yabancılar için düz konuşur: öldürdüler, boğdu. Kardeşler için hiç demez: "görünmez oldu", "köyden çıkamadı", "dedesinin yanına gönderdiler". İzleyici geçer. Karamanoğlu tabutu açınca anlar. Son cümleyi anlatıcı bitirmez, izleyiciye bırakır.
 **Neden bu konudan çıkıyor:** kroniklerin kendisi böyle yazıyor; sözler Neşrî'nin, Anonim'in, Âşıkpaşazâde'nin. Olaylara en yakın metin sıkılarak anlatıyor, elli yıl sonrakiler düz geçiyor, sonra kanun geliyor.

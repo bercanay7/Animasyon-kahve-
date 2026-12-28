@@ -2,14 +2,32 @@
 
 > Spoiler içerir; sohbete taşınmaz.
 
-**Dal:** `video/ankara`. **Aşama (28 Aralık):** kaynaklar okundu, senaryo v2 yazıldı, üslup karesi ve motor sürüyor; kredi sorulmadı.
+**Dal:** `video/ankara`. **Aşama (28 Aralık):** kaynaklar okundu, senaryo v2 yazıldı, görsel dünya sıfırdan kuruluyor; kredi sorulmadı.
+
+## Yeniden başlangıç (28 Aralık akşamı; geçerli olan bu bölümdür)
+Kullanıcı ilk denemenin karelerini görünce yönü beğenmedi: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın." Görsel dünya sıfırdan kurulur.
+- **Kalan:** `KAYNAK_DOSYASI.md` (olgular), senaryo v2'nin sözü ve oyunu (söylenmeyen kelime), nefes yerleri, tek nefes fikri. Metin güçlü; yine de yapan isterse değiştirir.
+- **Giden:** Siyah Kalem yolu mürekkep, boş aharlı kâğıt, iri başlı kısa figürler, RESİM satırlarının mürekkebe bağlı olanları. Kod `ilk_deneme/` klasöründe yalnız bakmak için duruyor; üstüne kurulmaz, film bitince silinir.
+- Neden olmadığı resimle: `kanal/ornek/ankara_ilk_deneme.jpg` ile `kanal/ornek/alti_film_kareler.jpg` yan yana; açıklaması `kanal/FILM_YONTEMI.md` 3b.
+
+**Önceki merkezin fikri (ben olsam buradan başlardım; kural değil, tek karede sınanır, daha iyisi varsa bırakılır): otağ bezi.**
+- "Bu hikâyede bu neyden yapılmış?" sorusunun cevabı örtü. Kroniklerin yaptığının Türkçe adı **örtmece**: söylenmesi ağır olanın üstünü başka sözle örtmek (TDK'de edebikelam). Filmin oyunu bu; malzemesi de örtü olur. Çini "sır"rı Simurg'da nasıl çalıştıysa öyle.
+- Hikâye zaten bezin içinde geçiyor: Bayezid'in perdeli tahtırevanı, Yakub'un girdiği çadır, Musa'nın gece yolundaki perdesi, Karamanoğlu'nun açtığı örtü, sandukaların örtüsü. Bir günde yıkılan devlet yıkılan otağdır, on bir yılda yeniden kurulur.
+- **Görünüş:** kare uçtan uca bir otağ duvarı. Kesilip dikilmiş renkli kumaşlar (aplike), kordonla dikilmiş dış çizgiler, kemerli bölmeler, kızıl, lacivert, altın, zeytin; gündüz güneş bezin arkasından geçer, gece içeride kandil yanar, dışarıda ateşler. Boş kâğıt yok, her saatin kendi ışığı var. Yüzler büyük boyda insan gibi, ağırbaşlı; karikatür değil.
+- **Fizik:** rüzgâr dalgası, kıvrım, gerilen ip, arkadan ışık, bezin ardında kalan gölge. Kordon sökülüp başka bir şeyin dış çizgisine akar; kumaş parçası katlanıp yeni parça olur; dalga geçer, arkasındaki resim değişmiştir; etek kalkar, içeride başka bir yer vardır.
+- **Fil:** bezin arkasından önce ağır bir kabartı geçer, direkler titrer, sonra hortum eteği kaldırır. Kullanıcının istediği an tam burada: "Adam fil getirmiş a…" ve boru.
+- **Tek kesme (K02):** film boyunca hiçbir örtünün arkası gösterilmez; yalnız orada açılır.
+- **Dikkat:** (1) Küçük Deniz Kızı kesilmiş kâğıttı; fark kıvrımdan, arkadan gelen ışıktan, kadife ve sırmadan gelmeli, yoksa ona benzer. (2) Thor dokumaydı; burada ilmek değil dikiş var. (3) Çadır direği, ip ve gergi haç ya da darağacı gibi okunabilir. (4) Bugüne kalan Osmanlı otağları daha geç dönemden (17. yüzyıl ve sonrası); 1402 çadırının böyle göründüğü iddia edilmez. Clavijo'nun 1404'te Timur'un çadırlarını anlattığı bölüm kaynağında okunmadı, okunmadan kullanılmaz.
+- **Bakılacak yerler:** Cleveland Museum of Art "Tent Wall Panel" (hak durumu eserin sayfasında doğrulanır); Heidelberg'deki Żygulski kitabı (kırmızı keçe üstüne ipek ve keten aplike, Ingolstadt); Viyana'daki devlet çadırı (ipek ve altın yaldızlı deri). Yalnız ışığına ve zanaatına bakılır, eser kopyalanmaz.
+
+**Sıra:** 1) iki üç malzemeyi birer küçük kareyle yokla; 2) kazananla fil anının ve sakin bir gecenin tam boy, bitmiş gibi iki karesi; ikisi de `alti_film_kareler.jpg` yanında ezilmiyorsa geç; 3) bir geçişin sekiz karelik şeridi (`alti_film_gecisler.jpg` gibi); 4) bu ilk kareleri kullanıcıya göster (onay beklemeden sürdürerek); 5) RESİM satırlarını yeni malzemeye göre yaz; 6) pilot; 7) pilotla birlikte kredi sorusu.
 
 ## Kullanıcının istedikleri
 - "Kesinlikle tarih videosu", Osmanlı'nın kuruluşu gibi bir konu; "gerekirse 1 saatlik bile içerik yaparız". Konuyu bize bıraktı. Medici'de (19 dk) uzunluktan yorulduğunu söyledi: "Uzunluğu yordu kötü olduğundan değil."
 - **Tek ricası:** Bayezid filleri görünce kısa bir canlandırma: "Adam fil getirmiş a…" Karar onun (28 Aralık, "Böyle kalsın, fil borusu bastırsın"): son sözün üstüne filin borusu biner. Hemen ardından anlatıcı ciddi sesle bunu hiçbir kroniğin yazmadığını, ama otuz iki fili yazan biri olduğunu söyler. Açıklamaya canlandırma notu girer. Altyazıda da son söz açık yazılmaz (bizim önerimiz; yoksa boru boşa çalar).
 - Kullanıcıya söylenen: konu Ankara Savaşı, dört kardeşin on bir yılı ve Osmanlı'nın ikinci kuruluşu; önce kısa pilot, sonra ayrı kredi sorusu; pilotta fil sahnesi de olacak. Bunların dışında oyun, düğüm ve son söylenmedi.
 
-## Kararlar (28 Aralık)
+## Kararlar (28 Aralık; ilk deneme. Oyun ve olgu maddeleri geçerli, görünüş maddeleri geçersiz)
 - **Oyun, dünya ve müzik:** `senaryo.md`'nin başında. Kısaca: söylenmeyen kelime; Siyah Kalem yolu mürekkep; renk yalnız kardeşlerde.
 - **Tek nefes:** film kesilmez, her resim öncekinden doğar; tek kesme K02'de. Kullanıcı (28 Aralık): "Bütün kararlarında özgürsün dilediğin gibi yaratıcı olabilirsin hiçbir kuralımız yok sadece benim beğendiğim işlerde geçişler her şey birbirine falan dönüşüyordu takıldığın yerde eski merkeze sorabilirsin." Bu söz kredi onayı değildir; kredi pilotla ayrıca sorulur.
 - **Ağaç baskı ↔ minyatür fikri bırakıldı:** kodla çizilen iki ayrı dünya birbirine dönüşemiyor; tek mürekkep her şeye dönüşebiliyor. Cem Sultan'a da benzemiyor.
@@ -19,7 +37,7 @@
 - **Olgu denetimi (v1):** tek engel O01-O02'nin sırasıydı ("önce sakladılar sonra yazdılar" kaynağa uymuyor: Enverî ve Halilnâme kanundan önce düz yazıyor); düzeldi. Şahruh'un sözü ağırlaştırıldı, tırnaksız ve dolaylı.
 - **Açıklamaya girecek notlar:** fil sözü canlandırma; kronik sözleri sadeleştirildi (Neşrî, Anonim, Âşıkpaşazâde); aynı olayları düz yazan kronikler de var; türbedeki sandukaların kime ait olduğu kesin değil.
 
-## Sıradaki adımlar
+## Sıradaki adımlar (ilk deneme; yukarıdaki "Sıra" geçerli)
 1. Üslup karesi ve motor (`film/kalem.py`, `film/cizim.py`), dönüşüm aracı.
 2. Spoilersız pilot: A01–A05, C01–C03, D03, E03–E05. Seslendirme yok, gömülü altyazı, müzik sentez.
 3. Kullanıcıya pilotla birlikte **yeni** kredi sorusu (karakter × iki çekim ve tavan). Önceki filmlerin artan payı bu filme geçmez.
