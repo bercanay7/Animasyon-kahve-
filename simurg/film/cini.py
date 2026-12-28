@@ -42,7 +42,7 @@ def _pis(A, B, yum, cx, cy, z, T, bos, isi, sir, egx, egy, don, rot, olc, i0, j0
                 if ro != 0.: cr = math.cos(ro); sr = math.sin(ro); p, q = p*cr+q*sr, -p*sr+q*cr
                 if th != 0.:
                     ct = math.cos(th); arka = ct < 0; p /= max(abs(ct), .02); golg = .55+.45*abs(ct)
-            ap = abs(p); aq = abs(q); m = max(ap, aq); r = .5-m; kn = r*Tz*ol
+            ap = abs(p); aq = abs(q); m = max(ap, aq); r = .5-m; kn = r*Tz*max(ol, 1e-3) if ol > .02 else -99.
             mx = int(vx*1.0) & 1023; my = int(vy*1.0) & 1023; al = AL[my, mx]; inc = IN[my, mx]
             if kn < derz:                                                              # derz
                 kc = max(0., min(1., derz-kn)); d0 = 126.+10*inc+18*al
