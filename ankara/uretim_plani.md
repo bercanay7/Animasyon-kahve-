@@ -2,27 +2,27 @@
 
 > Spoiler içerir; sohbete taşınmaz.
 
-**Dal:** `video/ankara`. **Aşama (28 Aralık):** konu seçildi, kaynakların çoğu okundu (`KAYNAK_DOSYASI.md`). Senaryo, üslup karesi ve pilot yok; kredi sorulmadı.
+**Dal:** `video/ankara`. **Aşama (28 Aralık):** kaynaklar okundu, senaryo v2 yazıldı, üslup karesi ve motor sürüyor; kredi sorulmadı.
 
 ## Kullanıcının istedikleri
 - "Kesinlikle tarih videosu", Osmanlı'nın kuruluşu gibi bir konu; "gerekirse 1 saatlik bile içerik yaparız". Konuyu bize bıraktı. Medici'de (19 dk) uzunluktan yorulduğunu söyledi: "Uzunluğu yordu kötü olduğundan değil."
 - **Tek ricası:** Bayezid filleri görünce kısa bir canlandırma: "Adam fil getirmiş a…" Karar onun (28 Aralık, "Böyle kalsın, fil borusu bastırsın"): son sözün üstüne filin borusu biner. Hemen ardından anlatıcı ciddi sesle bunu hiçbir kroniğin yazmadığını, ama otuz iki fili yazan biri olduğunu söyler. Açıklamaya canlandırma notu girer. Altyazıda da son söz açık yazılmaz (bizim önerimiz; yoksa boru boşa çalar).
 - Kullanıcıya söylenen: konu Ankara Savaşı, dört kardeşin on bir yılı ve Osmanlı'nın ikinci kuruluşu; önce kısa pilot, sonra ayrı kredi sorusu; pilotta fil sahnesi de olacak. Bunların dışında oyun, düğüm ve son söylenmedi.
 
-## Eldeki fikirler (hiçbiri kilit değil; yapan daha iyisini görürse değiştirir)
-- **Soru:** bir devleti kurtarmak için neyi göze alırsın? Olay kapanır, hüküm izleyicide kalır.
-- **Göz:** Johann Schiltberger. Niğbolu'da on altı yaşında esir düşüyor, hayatını adını yazmadığı bir şehzade kurtarıyor; sonra o şehzade birbiriyle savaşan kardeşlerden biri oluyor. Ankara'dan sonra Timur'la doğuya gittiği için kardeş savaşını görmüyor; film bunu açıkça söyler.
-- **En güçlü düğüm:** en yakın metin İsa için "öldürüldü" demiyor, "ortadan kayboldu" diyor; sonraki kronikler aynı olayı sıradan anlatıyor. Kanundan önce kelime değişmiş. Oyun buradan çıkabilir: bir kelime film boyunca izleyicinin gözü önünde değişebilir.
-- **Dayanak:** Şahruh'un kınaması ile Mehmed'in cevabı; filmin sorusunu iki hükümdar zaten konuşmuş.
-- **Üslup adayı:** bakan göze göre değişir. Schiltberger'in gözü erken Alman ağaç baskısı, Timur'un sarayı kendi minyatürü. Cem Sultan 1496 tahta baskılarını kullandı; aynısına düşmemek için deneme karesinde sınanır.
-- **Biçim:** üç perde, her perde kendi merakıyla başlar ve kapanır; süre önden konmaz.
+## Kararlar (28 Aralık)
+- **Oyun, dünya ve müzik:** `senaryo.md`'nin başında. Kısaca: söylenmeyen kelime; Siyah Kalem yolu mürekkep; renk yalnız kardeşlerde.
+- **Tek nefes:** film kesilmez, her resim öncekinden doğar; tek kesme K02'de. Kullanıcı (28 Aralık): "Bütün kararlarında özgürsün dilediğin gibi yaratıcı olabilirsin hiçbir kuralımız yok sadece benim beğendiğim işlerde geçişler her şey birbirine falan dönüşüyordu takıldığın yerde eski merkeze sorabilirsin." Bu söz kredi onayı değildir; kredi pilotla ayrıca sorulur.
+- **Ağaç baskı ↔ minyatür fikri bırakıldı:** kodla çizilen iki ayrı dünya birbirine dönüşemiyor; tek mürekkep her şeye dönüşebiliyor. Cem Sultan'a da benzemiyor.
+- **Süre:** yaklaşık on dakika. Uzunluk hedefi yok; eklenen her satır "çıksa ne eksilir" diye soruldu. Medici'de 19 dakika yormuştu.
+- **Başlık adayı:** "Ankara Savaşı: Bir Günde Yıkılan Osmanlı Nasıl Geri Geldi?" Kapak yazısı adayı: "OSMANLI BİTTİ" (fil ve karşısında tek adam). Talep: "ankara savaşı" ilk on ortancası 512 bin, son 12 ayın dört videosunda 201 bin.
+- **Kör okur (v1):** üç örtük sözü birleştirmedi, K07 işledi. Süleyman'ın öldüğünü anladı ama lafın dolandırıldığını fark etmedi. Takıldığı yerler (Mustafa, Musa'nın Mehmed'in yanına gelişi, "dört kardeş" sayısı, rehin çocuklar) v2'de düzeldi.
+- **Olgu denetimi (v1):** tek engel O01-O02'nin sırasıydı ("önce sakladılar sonra yazdılar" kaynağa uymuyor: Enverî ve Halilnâme kanundan önce düz yazıyor); düzeldi. Şahruh'un sözü ağırlaştırıldı, tırnaksız ve dolaylı.
+- **Açıklamaya girecek notlar:** fil sözü canlandırma; kronik sözleri sadeleştirildi (Neşrî, Anonim, Âşıkpaşazâde); aynı olayları düz yazan kronikler de var; türbedeki sandukaların kime ait olduğu kesin değil.
 
 ## Sıradaki adımlar
-1. Kaynak dosyasındaki açık maddeler ve okunmamış iki makale.
-2. Başlık ve kapak sınaması senaryodan önce ("Fetret Devri" sözü tıklatmıyor; Ankara Savaşı ve yıkılıp geri gelme üzerinden). Talep tablosu `analiz/2026-12-28-siradaki-film-3.md`.
-3. Senaryo (cümle altına RESİM satırı), hiç bilmeyen kör okur, bağımsız olgu denetimi, kilit.
-4. Üslup karesi ve motor, spoiler vermeyen kısa pilot (fil sahnesiyle).
-5. Kullanıcıya pilotla birlikte **yeni** kredi sorusu (karakter × iki çekim ve tavan). Önceki filmlerin artan payı bu filme geçmez.
+1. Üslup karesi ve motor (`film/kalem.py`, `film/cizim.py`), dönüşüm aracı.
+2. Spoilersız pilot: A01–A05, C01–C03, D03, E03–E05. Seslendirme yok, gömülü altyazı, müzik sentez.
+3. Kullanıcıya pilotla birlikte **yeni** kredi sorusu (karakter × iki çekim ve tavan). Önceki filmlerin artan payı bu filme geçmez.
 
 ## Hassasiyet
 - Timur ve Bayezid ulusal gurur konusu; ikisi de küçültülmez, fil şakası da Bayezid'i küçültmez.
