@@ -87,12 +87,23 @@ def ustluk(c, o, col=MERCAN, h=3.5):
     kagit(c, o.dis(.092, .27, 1.04), col, h); s = o.s; [kagit(c, yaprak(*o.n(.105, v)[:2], o.n(.1)[2]+math.pi-v*.35, 21*s, 8.5*s), kar(col, (120, 24, 30), (.15 if min(col) < 215 else .03)*(i % 2)), 2) for i, v in enumerate((-.72, -.24, .24, .72))]
     for i in range(5): v = (i-2)/2*.86; x, y, a = o.n(.255, v); kagit(c, yaprak(x, y, a+v*-.10, (46-6*abs(i-2))*s, 9*s), kar(col, (120, 24, 30), (.28 if min(col) < 215 else .04) if i % 2 else 0), h*.7)
     for i in range(4): x, y, a = o.n(.11+.036*i, 0); w = float(np.interp(.11+.036*i, o.u, o.w)); c.drawPath(yol([(x+math.sin(a)*w*.30-math.cos(a)*4*s, y-math.cos(a)*w*.30-math.sin(a)*4*s), (x+math.cos(a)*3*s, y+math.sin(a)*3*s), (x-math.sin(a)*w*.30-math.cos(a)*4*s, y+math.cos(a)*w*.30-math.sin(a)*4*s)]), kalem(kar(col, MERK, .8) if tuple(col) == MERCAN else kar(col, (40, 26, 50), .34 if min(col) < 215 else .10), 2.*s, .8))
-def denizkizi(c, x, y, s=1., yon=1, t=0., a0=math.pi/2, kiv=(0., .2, .3), vur=.22, hiz=2.6, basa=0., ka=None, kb=None, sac_=None, ust=MERCAN, sacr=(ALTIN, BAL), h=5., omg=None, **yz):
+SUS = [0.]                                                                                 # kuyruğundaki istiridye sayısı (D01'den sonra 8)
+def istiridye(c, x, y, a, r, ac=.75, h=4.):
+    for z, q in ((-1, .82), (1, 1.)):
+        p = skia.Path(); p.moveTo(x, y); n = 5
+        for i in range(n+1): b = a+z*(.10+ac*.35)+(i/n-.5)*1.75; R = r*q*(1-.10*abs(i/n-.5)); X, Y = x+math.cos(b)*R, y+math.sin(b)*R; (p.lineTo(X, Y) if i == 0 else p.quadTo(x+math.cos(b-.175)*R*1.14, y+math.sin(b-.175)*R*1.14, X, Y))
+        p.close(); kagit(c, p, rgb('8f7fae') if z < 0 else rgb('c9a6c4'), h)
+        for i in range(1, n): b = a+z*(.10+ac*.35)+(i/n-.5)*1.75; c.drawPath(yol([(x+math.cos(b)*r*q*.25, y+math.sin(b)*r*q*.25), (x+math.cos(b)*r*q*.86, y+math.sin(b)*r*q*.86)]), kalem(rgb('f1dfe6') if z > 0 else rgb('c3b4d6'), 1.5))
+def isyeri(o, i): u = .40+.066*i; z = -1 if i % 2 else 1; x, y, a = o.n(u, .82*z); return x, y, a+z*math.pi/2*.92
+def istiridyeler(c, o, k, h=4.):
+    for i in range(8):
+        if k > i: x, y, a = isyeri(o, i); istiridye(c, x, y, a, 31*o.s, .15, h*.8)
+def denizkizi(c, x, y, s=1., yon=1, t=0., a0=math.pi/2, kiv=(0., .2, .3), vur=.22, hiz=2.6, basa=0., ka=None, kb=None, sac_=None, ust=MERCAN, sacr=(ALTIN, BAL), h=5., omg=None, sus=None, onde=None, **yz):
     """(x,y) boyun. yon -1 ise ayna. ka/kb: arka ve ön kolun el noktası (boyuna göre, s=1 ölçüsünde)."""
     c.save(); c.translate(x, y); c.scale(yon*s, s); o = omg or Omurga(0, 0, 1., a0, kiv, vur, t, hiz); so = o.n(.095, 0); S = dict(a0=2.35, L=250, n=11, genis=34, en=24, t=t); S.update(sac_ or {}); bx, by = 9+30*math.sin(basa), -38+10*abs(basa)
     if ka is not None: kol(c, so[0]-7, so[1]+3, *ka, yon=1, h=h*.7)
     sac(c, bx-24, by-6, col=sacr, h=h*.8, **S)
-    boyun(c, bx-8, by+14, o.X[2], o.Y[2]+6, h); yuzgec(c, o, t, h=h*.8); kagit(c, ekle(o.dis(.05, 1.), dantel(o, .36, .95, 11)), AK, h); ustluk(c, o, ust); bas_yan(c, bx, by, basa, 1., 1, sacr=sacr, h=h, **yz)
+    boyun(c, bx-8, by+14, o.X[2], o.Y[2]+6, h); yuzgec(c, o, t, h=h*.8); kagit(c, ekle(o.dis(.05, 1.), dantel(o, .36, .95, 11)), AK, h); istiridyeler(c, o, (SUS[0] if ust == MERCAN else 0) if sus is None else sus, h); (onde(c, o) if onde else None); ustluk(c, o, ust); bas_yan(c, bx, by, basa, 1., 1, sacr=sacr, h=h, **yz)
     if kb is not None: kol(c, so[0]+3, so[1]+4, *kb, yon=1, h=h)
     c.restore(); return o
 

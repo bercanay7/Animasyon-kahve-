@@ -5,6 +5,7 @@ KAT = [rgb('123f4c'), rgb('17525e'), rgb('1f6a72'), rgb('2c8488'), rgb('46a39f')
 def T_d2(): return a_('D02')-1.0
 def t_su(): return Z['D02'][1]+5.2                                                         # başının suyu deldiği an
 def T_gece(): return kel('D03', 'yüzlerce')-1.05
+ONCE = [lambda c, t: s_c.kare_c6(c, t)]                                                     # yükselişten önceki sahne (filmde büyükanne)
 def _inis(t):
     """Her yaprağın inişi: (başlangıç, süre)."""
     a = T_d2()+.42; b = t_su()-.95; n = len(KAT)-1; return [(a+(b-a)*(k/n)**.92, 1.75-.75*k/n) for k in range(n)]+[(t_su()-.55, .75)]
@@ -13,7 +14,7 @@ def yukselis(c, t):
     T0 = T_d2(); K = _inis(t); en = 0
     for k, (a, s) in enumerate(K[:-1]):
         if t > a+s: en = k+1
-    if t < K[0][0]+K[0][1]: s_c.kare_c6(c, t) if en == 0 and t < K[0][0]+K[0][1] else None
+    if t < K[0][0]+K[0][1]: ONCE[0](c, t)
     else: k = max(0, en-1); a, s = K[k]; e = -150+(H+330)*((t-a)/s)**1.25; zemin(c, KAT[k], (0, e-900, 0, e, kar(KAT[k], KAT[max(0, k-1)], .35)))
     hiz = 1.
     for k, (a, s) in enumerate(K[:-1]):

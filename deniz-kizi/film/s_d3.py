@@ -58,9 +58,9 @@ def kaya(c, t):
     for P, k, h in (([(-60, 760, 's'), (20, 610), (120, 640), (190, 560), (300, 640), (380, 770), (430, 980, 's'), (-60, 980, 's')], rgb('7d8a92'), 14), ([(-60, 850, 's'), (70, 742), (170, 790), (262, 734), (372, 836), (470, 1010, 's'), (-60, 1010, 's')], rgb('5f6d78'), 18)): yield P, k, h
 def kisi_yuru(c, x, y, s, yon, t, hiz, **k): q = math.sin(t*7)*hiz; insan(c, x, y-6*abs(q), s, yon, t, ay=((-14-34*q, -10*max(0, q)), (16+34*q, -10*max(0, -q))), **k)
 def kare_d78(c, t):
-    T0 = T_kiyi(); tb = t_birak(); g = safak(t); pan = sm(t, T0-.0, T0+2.0); gok_d(c, t); a8, b8 = Z['D08']; tm, ts, tg = t_mer(), t_sak(), t_bir(); sx = 2100*(1-pan)
-    kagit(c, skia.Path().addCircle(560, 520-330*sm(t, T0-1.6, T0+7), 70), rgb('fff1cf'), 12, g)
-    bulut(c, 900+8*(t-T0)+.2*sx, 170, 1.15, rgb('fdf3df'), 9, 3, g); bulut(c, 1560+6*(t-T0)+.2*sx, 250, .85, rgb('fdf3df'), 9, 5, g)
+    T0 = T_kiyi(); tb = t_birak(); g = safak(t); g2 = sm(t, T0, T0+1.3); pan = sm(t, T0-.0, T0+2.0); gok_d(c, t); a8, b8 = Z['D08']; tm, ts, tg = t_mer(), t_sak(), t_bir(); sx = 2100*(1-pan)
+    kagit(c, skia.Path().addCircle(560, 520-330*sm(t, T0-1.6, T0+7), 70), rgb('fff1cf'), 12, g2)
+    bulut(c, 900+8*(t-T0)+.2*sx, 170, 1.15, rgb('fdf3df'), 9, 3, g2); bulut(c, 1560+6*(t-T0)+.2*sx, 250, .85, rgb('fdf3df'), 9, 5, g2)
     c.save(); c.translate(sx*.7, 0); kagit(c, egri([(560, 760, 's'), (860, 640), (1200, 560), (1560, 520), (2060, 540, 's'), (2060, 1100, 's'), (560, 1100, 's')]), rgb('a9c79a'), 10); yapi(c, 1490, 548, 1.); limon(c, 1010, 640, 1.0, t, 1); limon(c, 1900, 590, 1.12, t, 2); limon(c, 1200, 612, .74, t, 4); c.restore()
     A = 1-.55*g; k = [kar(a, b, g) for a, b in ((rgb('2b4f7a'), rgb('6db9b8')), (rgb('203f68'), rgb('4aa0a4')), (rgb('162d50'), rgb('2f8089')))]; dalga_kati(c, 690, 26*A, 470, t*1.2, k[0], 17, 9)
     dalga_kati(c, 800+60*pan, 34*A, 540, -t*1.4, k[1], 23, 10)

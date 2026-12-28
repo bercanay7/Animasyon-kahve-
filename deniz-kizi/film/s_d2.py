@@ -22,10 +22,11 @@ def pencere(c, t):
     if q < 1: c.save(); kam(c, wx-(X-W/2)/z, wy-(Y-H/2)/z, z); s_d.yuzey(c, t, 1); c.restore()
     ka = sm(q, .45, .80)
     if q >= 1 or ka > 0:
-        if q >= 1:
-            G = rgb('5a3122'); zemin(c, G, ('r', X, Y, 1300, rgb('3a1f1c')))
+        kd = sm(q, .80, .985)                                                              # yakından bakınca kaplama tahtaları seçilir
+        if kd > 0:
+            (kd < 1 and c.saveLayerAlpha(None, int(255*kd))); G = rgb('5a3122'); zemin(c, G, ('r', X, Y, 1300, rgb('3a1f1c')))
             for i in range(-1, 4): yy = Y-520+290*i; c.drawPath(yol([(-20, yy), (W+20, yy+16)]), kalem(rgb('2f1814'), 5)); [c.drawCircle(90+230*k+70*(i % 2), yy+30, 5, duz(rgb('2f1814'))) for k in range(9)]
-            kagit(c, ekle(skia.Path().addCircle(X, Y, R*1.40), skia.Path().addCircle(X, Y, R)), ALTIN, 14); [c.drawCircle(X+R*1.2*math.cos(b), Y+R*1.2*math.sin(b), 13, duz(rgb('b9822e'))) for b in np.linspace(0, 2*np.pi, 12, endpoint=False)]
+            kagit(c, ekle(skia.Path().addCircle(X, Y, R*1.40), skia.Path().addCircle(X, Y, R)), ALTIN, 14); [c.drawCircle(X+R*1.2*math.cos(b), Y+R*1.2*math.sin(b), 13, duz(rgb('b9822e'))) for b in np.linspace(0, 2*np.pi, 12, endpoint=False)]; (kd < 1 and c.restore())
         c.save(); (ka < 1 and c.saveLayerAlpha(None, int(255*ka))); pencere_ici(c, t, X, Y, R, ka); (ka < 1 and c.restore()); c.restore()
     u = yay(ln(t, T0+1.0, T0+2.3))                                                         # kız, dışarıdan bakar
     if u > 0: parla(c, 760, 560, 620, ALTIN, .16*u); y = 700+620*(1-u)+8*math.sin(t*1.4); goz = 1.12 if (t % 3.7) < 3.58 else 0; denizkizi(c, 420-160*(1-u), y, 2.15, 1, t, a0=1.5, kiv=(0, .05, .1), basa=-.12, ka=(120, -10), kb=(112, 40), sac_=dict(L=225, n=12, a0=2.5), gul=.35+.5*sm(t, kel('D04', 'Gözünü'), kel('D04', 'Gözünü')+1), bak=.4, kas=.6, goz=goz); dalga_kati(c, 985+300*(1-u), 14, 420, t*1.1, rgb('142850'), 26, 10)
