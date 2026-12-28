@@ -1,7 +1,7 @@
 # Merkez (28 Aralık 2026)
 
 **Kullanıcının kararı (28 Aralık, kendi sözü: "Kendini yeni merkeze aktar Ankara savaşını o yapsın"):** merkez yeni sohbete geçti; Ankara filmini yeni merkez kendisi yapar.
-- **Yeni merkez:** YENI_MERKEZ_KIMLIGI (28 Aralık'tan beri)
+- **Yeni merkez:** `session_01DiDBPAQrCn5mioNjpF5BCB` (28 Aralık'tan beri)
 - **Önceki merkez:** `session_01DiDBPDYLzTt5dfzgo19gT3` (26–28 Aralık; Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı). Arşivlenmedi; aşağıdaki "Yalnız eski ortamlarda duranlar" için açık. İş dağıtmaz, takvim tutmaz.
 - **Ondan önceki:** `session_01DiDBPC3jX6wY4PK4ERwZ8e` (13–26 Aralık).
 - Önceki devir notları: `kanal/arsiv/`.
