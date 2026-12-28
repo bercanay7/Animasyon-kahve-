@@ -2,7 +2,7 @@
 
 > Spoiler içerir; sohbete taşınmaz.
 
-**Dal:** `video/ankara`. **Aşama (28 Aralık):** kaynaklar okundu, senaryo v2 yazıldı, görsel dünya sıfırdan kuruluyor; kredi sorulmadı.
+**Dal:** `video/ankara`. **Aşama (28 Aralık gecesi):** pilotun bütün sahneleri, sesi ve gömülü altyazısı hazır (98 sn, `film/pilot.py`, `ses/pilot_ses.py`); senaryo v3 yazıldı; kredi pilotla birlikte sorulacak.
 
 ## Yeniden başlangıç (28 Aralık akşamı; geçerli olan bu bölümdür)
 Kullanıcı ilk denemenin karelerini görünce yönü beğenmedi: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın." Görsel dünya sıfırdan kurulur.
@@ -30,7 +30,15 @@ Truva'yı en sevilen yapan görünüşü değil: video gerçekten dört kez dond
 - **Fil borusu anahtar.** E04'te boru bir kelimeyi örter, izleyici onu gülerek hemen tamamlar. K'da söylenir: onu bir anda tamamladın; üç kez daha bir kelime örttüm, onları sormadın. Kullanıcının tek ricası böylece filmin kilidi olur.
 - **Geri sarma ve açma (K05-K07):** film o üç geçişe geri döner ve bu kez örtüyü kaldırır. K02 tek kesmedir, çünkü orada örtü yoktur.
 - **Adil ipucu:** her örtmecede ekranda gerçekten bir yama dikilir; dördü de baştan sona görünür. Altyazıda örtülen söz yamayla gösterilir (yalnız fil anında; ötekilerde altyazı temiz kalır, ipucu resimdedir).
-- Yapılacak: senaryonun E05, H02, I05, J05, K05-K08, O05-O06 satırları bu düzene göre yeniden yazılır; olgular değişmez.
+- **Bulunan karşılık (28 Aralık gecesi): her örtülen kardeş, manzaranın en güzel parçası olur.** İsa'nın kaftanı deniz, Süleyman'ınki sofradaki kızıl çiçek, Musa'nınki doğan güneş, Yakub'unki filmin açılışındaki turuncu gök, Mustafa'nınki surların dibindeki erguvan. J07'deki "güzel bitti" karesi gerçekten onlardan yapılmıştır. Yakub ile erguvan söylenmez. Senaryo v3 buna göre yazıldı; söz neredeyse aynı (yalnız K07-K08 yeni).
+- **Pilotta sınanan:** malzeme, geçişler, yüzler, fil anı. **Pilotta olmayan:** üç örtü ve K; kullanıcıya oyunu bozmamak için söylenmez.
+
+## Bu denemenin kararları ve nedenleri (28 Aralık gecesi)
+- **Fil borusu gerçek kayıt** (CC0, USC Cinema arşivi): Truva'da imza ses sentezle olmamıştı; filmin anahtarı bu ses. Künye `VARLIKLAR.md`, üretim `ses/kayit.py`. Ham ses depoda yok.
+- **Müzik:** özgün ezgi, Hüseyni, Türk aksağı (5/8): kopuz, zurna, def, davul, hepsi sentez. 1402'nin müziği diye sunulmaz.
+- **Açılış yüzden başlar:** ilk taslakta atlı altı saniye uzakta kıpırdamadan duruyordu (ilk denemenin hatası). Kardeşler de sırayla yakından geçilir.
+- **Simge taraması (pilot):** davulun iç içe halkaları (hedef tahtası) teke indi; sayfanın kızıl-ak-yeşil kenarı bayrak gibi duruyordu, hardal oldu; ön mızrakların renkli flamaları bayram süsü gibiydi, koyulaştı; Timur'un kalkık kolu bükük ve yumruklu, selam okunmuyor.
+- **Çizim hızı:** tam boy kare 1,2-2 sn (tek çekirdek); on dakika 60 kare ≈ 4 saat.
 
 ## Kullanıcının istedikleri
 - "Kesinlikle tarih videosu", Osmanlı'nın kuruluşu gibi bir konu; "gerekirse 1 saatlik bile içerik yaparız". Konuyu bize bıraktı. Medici'de (19 dk) uzunluktan yorulduğunu söyledi: "Uzunluğu yordu kötü olduğundan değil."
