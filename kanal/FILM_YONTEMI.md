@@ -28,7 +28,7 @@ Sınaması: oyun konunun kendisinden mi çıkıyor (Kavalcı'da en eski metin "g
 
 ## 3. Üslup karesi ve motor
 - Üslup gerçek bir zanaattan alınır, ışığına ve malzemesine müzenin açık lisanslı fotoğrafında bakılır, hiçbir eser kopyalanmaz.
-- Tek kare bitmiş gibi çizilir, motor ondan sonra kurulur. Motor küçüktür ve tek bir fiziği vardır: camın arkasından ışık, ilmeğin renk değiştirmesi, yaldızın parlaması. Az hareketli plan bile o fizikle yaşar.
+- Tek kare bitmiş gibi çizilir, motor ondan sonra kurulur (28 Aralık: bu sıra atlanınca Ankara’nın ilk denemesi durduruldu; bkz. 3b, "Resimle"). Motor küçüktür ve tek bir fiziği vardır: camın arkasından ışık, ilmeğin renk değiştirmesi, yaldızın parlaması. Az hareketli plan bile o fizikle yaşar.
 - Ucuz duran şey yamanmaz, değiştirilir. Kavalcı'da rastgele çokgenli gök halkalara dönünce bütün film değişti.
 - Örnek motorlar: `kavalci/film/vitray.py`, `sahmeran/film/cam.py`, `thor/film/dokuma.py`, `truva/film/`.
 
@@ -54,6 +54,22 @@ Kullanıcının sevdiğini söylediği iki şey burada: her filmin çiziminin ke
 - Aynı geçiş çok yinelenince bıktırıyor (Atlantis'te damla on altıdan sekize indi). Arada sözsüz, sakin anlar kalır.
 - Her geçişin %25, %50 ve %75 anına ve son karesine ayrıca bakılır: çirkinlik ve yanlış simge hep oradaydı.
 - Dönüm noktasında kamera insan boyuna iner; geçişin güzelliği olayın önüne geçmez.
+
+### Resimle: ne beğenildi, ne beğenilmedi
+Yazı yetmiyor, önce bunlara bakılır:
+- `kanal/ornek/alti_film_kareler.jpg`: altı filmden sekizer kare (üst sıra Şehrazat ve Medici, orta Don Kişot ve Atlantis, alt Simurg ve Küçük Deniz Kızı).
+- `kanal/ornek/alti_film_gecisler.jpg`: her satır soldan sağa akar. İlk altı satır iki üç saniyelik geçişler: şehrin ışığı → pencere → vezir; elin ucundan çıkan çizgi → ev; sayfadaki kuş → duvar; duvar → bahçe; kan izi → dönen sayfa → balo; şehir → kapı → zindan. Son iki satır Atlantis ve Don Kişot'tan kırk saniye.
+- `kanal/ornek/ankara_ilk_deneme.jpg`: 28 Aralık'ta durdurulan ilk Ankara denemesi. Kullanıcı: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın", "bu yapılan iş hiç senin yapacağın bir iş gibi değildi."
+
+**İkisi arasındaki fark (yönteme uyduğu halde neden olmadı):**
+- Altı filmde malzeme kareyi uçtan uca doldurur; kişinin arkasında hep bir yer, bir saat, bir hava vardır. Denemede boş kâğıdın ortasında figür duruyor. Simurg'un boş duvarı boş değildir: karoları, sırı ve ışığı vardır, az sonra bahçe olacaktır.
+- Altı filmde ışık anlatır (fener, mum, sabah, denizin dibi). Denemede gece ile gündüz aynı kahverengi.
+- Altı filmde renk doygun ve kararlıdır, bölümden bölüme değişir. "Renk yalnız kardeşlerde" iyi bir fikirdi ama kalan her şey soluk kalınca kare öldü.
+- Altı filmde malzeme bir şey yapar: ışık akar, taş yerinden oynar, karo döner, kâğıt kıvrılır. Denemede mürekkep adı var, davranışı yok; kişiler kâğıdın üstünde kayan çıkartma gibi.
+- Kâğıt, mürekkep ve yazan el Atlantis'in açılışında vardı. İlk akla gelen çözüm çoğu zaman bir önceki filmin artığıdır.
+- Zincir, tek kare güzelleşmeden kuruldu. Altı filmin hiçbirinde öyle olmadı: önce tek kare bitmiş film gibi göründü, geçiş ondan sonra geldi.
+
+**Tek kareye bakarken sorduklarım:** Bunu duvara asar mıydım? Yazıyı ve sesi kapatınca hangi film olduğu belli mi? Karenin boş yeri neden boş? Işık nereden geliyor? Bu malzeme başka bir filme taşınsa da olur muydu (olursa yanlış malzeme)? Cevap içime sinmeyince yamalamadım, malzemeyi değiştirdim.
 
 ## 4. Ses
 - Metin 8–10 bloğa bölünür, her blok iki çekim (Emrullah, `eleven_v4`), sayılar yazıyla. Çağrıdan önce karakter × çekim ve tavan söylenir, onay alınır. Aynı anda en çok üç üretim.

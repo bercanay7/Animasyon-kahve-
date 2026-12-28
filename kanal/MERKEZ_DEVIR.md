@@ -1,13 +1,17 @@
 # Merkez (28 Aralık 2026)
 
-**Kullanıcının kararı (28 Aralık, kendi sözü: "Kendini yeni merkeze aktar Ankara savaşını o yapsın"):** merkez yeni sohbete geçti; Ankara filmini yeni merkez kendisi yapar.
-- **Yeni merkez:** `session_01DiDBPAQrCn5mioNjpF5BCB` (28 Aralık'tan beri)
-- **Önceki merkez:** `session_01DiDBPDYLzTt5dfzgo19gT3` (26–28 Aralık; Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı). Arşivlenmedi; aşağıdaki "Yalnız eski ortamlarda duranlar" için açık. İş dağıtmaz, takvim tutmaz.
+**Kullanıcının kararı (28 Aralık akşamı):** ilk devredilen merkez durduruldu, iş yeni bir merkezle baştan alınıyor. Kendi sözü: "Şimdi bu merkezi durdur … şu an olduğu konumu sevmedim. Yeni bir merkezden bu sefer tam hiçbir şeyi atlamadan, hani sanki sen oraya gitmişsin gibi, şu an ne yapıyorsan aynı şekilde orada devam et kendini yani." Ve: "Sana müdahale etmek istemiyorum beni yanlış anlama sadece senin neler yapabildiğini gördüm ve bu yapılan iş hiç senin yapacağın bir iş gibi değildi."
+- **Yeni merkez:** YENI_KIMLIK (28 Aralık akşamından beri). Ankara filmini kendisi yapar.
+- **Önceki merkez:** `session_01DiDBPDYLzTt5dfzgo19gT3` (26–28 Aralık; Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı). Arşivlenmedi; soru ve aşağıdaki "Yalnız eski ortamlarda duranlar" için açık. İş dağıtmaz, takvim tutmaz.
+- **Durdurulan merkez:** `session_01DiDBPAQrCn5mioNjpF5BCB` (28 Aralık, yarım saat). Yazılmaz, iş verilmez.
 - **Ondan önceki:** `session_01DiDBPC3jX6wY4PK4ERwZ8e` (13–26 Aralık).
 - Önceki devir notları: `kanal/arsiv/`.
 
+## İlk devir neden tutmadı
+Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise resimdi. Yöntemi okuyan merkez doğru cümleleri kurup boş kâğıda kahverengi figürler çizdi. Bu yüzden bu sefer sıra şöyle: **önce `kanal/ornek/` içindeki üç resme bak**, sonra `kanal/FILM_YONTEMI.md` 3b'yi oku, ancak ondan sonra Ankara'nın malzemesini düşün.
+
 ## Şu an
-- **Yapımdaki film: Ankara Savaşı 1402 ve sonrası.** Dal `video/ankara`, klasör `ankara/`. Önce `ankara/uretim_plani.md` (kullanıcının istedikleri, fikirler, sıradaki adımlar), sonra `ankara/KAYNAK_DOSYASI.md`. Kaynakların çoğu okundu; senaryo, pilot ve kredi sorusu yok.
+- **Yapımdaki film: Ankara Savaşı 1402 ve sonrası.** Dal `video/ankara`, klasör `ankara/`. `ankara/uretim_plani.md`'nin başındaki "Yeniden başlangıç" bölümü geçerli olandır. Kaynaklar okundu (`KAYNAK_DOSYASI.md`), senaryo v2 var ve iyi; görsel dünya sıfırdan kurulacak. Pilot ve kredi sorusu yok.
 - **Son biten film: Küçük Deniz Kızı** (28 Aralık, `main`; `deniz-kizi/`). Dosyalar kullanıcıya gönderildi, izleyip ne dediği henüz gelmedi. Ses düzeltmesi isterse ses çekimleri önceki merkezin ortamında; ona yazılır. Bilinen en zayıf yer 8:00.
 - Bitmiş ve `main`'de: Cem Sultan, Kırmızı Başlıklı Kız, Truva, Thor, Şahmeran, Kavalcı, Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı. Yükleme ve yayın günleri kullanıcıda; hatırlatıcı kurulmaz. Yayında olan `kanal/VIDEO_OLCUM_TAKIBI.md`'den okunur (o dosyayı merkez değiştirmez).
 

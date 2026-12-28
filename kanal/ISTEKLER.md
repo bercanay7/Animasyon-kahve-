@@ -9,7 +9,8 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 28 Ara | "Kendini yeni merkeze aktar Ankara savaşını o yapsın" (kullanıcı) | bitti | Yeni merkez sohbeti açıldı, devir notu `kanal/MERKEZ_DEVIR.md`; Ankara filmini yeni merkez kendisi yapar (`ankara/uretim_plani.md`) |
+| 28 Ara | "Bu merkezi durdur … şu an olduğu konumu sevmedim. Yeni bir merkezden bu sefer tam hiçbir şeyi atlamadan, sanki sen oraya gitmişsin gibi … devam et" (kullanıcı) | yapılıyor | İlk Ankara merkezi durduruldu. Yeni merkez Ankara'nın görsel dünyasını sıfırdan kurar; örnek resimler `kanal/ornek/`, neden `kanal/MERKEZ_DEVIR.md` |
+| 28 Ara | "Kendini yeni merkeze aktar Ankara savaşını o yapsın" (kullanıcı) | bitti (üstteki satır yerini aldı) | Yeni merkez sohbeti açıldı, devir notu `kanal/MERKEZ_DEVIR.md`; Ankara filmini yeni merkez kendisi yapar (`ankara/uretim_plani.md`) |
 | 28 Ara | "Tek ricam: Ankara Savaşı'nda Bayezid filleri gördüğünde bir canlandırma yapalım, desin ki 'adam fil getirmiş a…'" (kullanıcı) | yapılıyor | Ankara filminde kısa canlandırma. Karar (kullanıcı, "böyle kalsın, fil borusu bastırsın"): son sözü filin borusu bastırır; ardından anlatıcı bunu kroniklerin yazmadığını, ama otuz iki fili yazdığını söyler (Schiltberger, böl. 13). Açıklamaya canlandırma notu |
 | 28 Ara | "Sıradaki videoyu kesinlikle tarih videosu yapalım … Osmanlı'nın kuruluşu falan gibi, konuyu gene sen bulursun; gerekirse 1 saatlik bile yaparız … biraz fazla böyle gittik sanki" (kullanıcı) | yapılıyor | Küçük Deniz Kızı'ndan sonraki film. Masal ve efsane arası veriliyor; konu seçimi `analiz/2026-12-28-siradaki-film-3.md` |
 | 28 Ara | "Sıradaki filmin konusunu yine sen seç" (kullanıcı; Simurg tesliminden sonra) | bitti | **Küçük Deniz Kızı** seçildi ve teslim edildi: `analiz/2026-12-28-siradaki-film-2.md` (spoiler `deniz-kizi/`) |
