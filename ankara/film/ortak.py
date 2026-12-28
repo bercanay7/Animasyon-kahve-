@@ -2,6 +2,8 @@
 Sözleşme: her s_*.py şunları verir: T0() (bölümün başladığı an), sahne(t, S) -> (Bez ya da beş dizi, ışık, dalga), kare = kareci(sahne),
 olay() -> [(t, 'ses adı', şiddet 0-1, süre)] (görüntüdeki her vuruşun sesi). Geçiş SONRAKİ bölümündür: bölümün son sahnesi bitişinden 2 sn sonrasına da çizilebilir."""
 from kadro import *
+import json, os
+from saat import YER
 import s_a
 from s_a import yama_ciz
 CIG = rgb('e2d3b0')
@@ -26,7 +28,8 @@ def cig_kol(b, P, w0=150, w1=104, h=40, els=2.6, a=None, tut=False, ten=rgb('dca
     if ilmek: Q = ornek(P, 40); b.dikis(yol(serit_kenar_(Q, np.linspace(w0, w1, 40)*.36)), rgb('8f7d58'), 16, 14, 4, .9); b.dikis(yol(serit_kenar_(Q, -np.linspace(w0, w1, 40)*.36)), rgb('8f7d58'), 16, 14, 4, .9)
 def serit_kenar_(Q, w): Q = np.asarray(Q, float); d = np.gradient(Q, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; return Q+np.stack([-d[:, 1], d[:, 0]], 1)*np.broadcast_to(np.asarray(w, float), (len(Q),))[:, None]
 def konus(t, a, b_, hiz=17.): return 0 if t < a or t > b_ else .16+.40*abs(math.sin(t*hiz)*math.sin(t*hiz*.37+1))
-def kirp_goz(t, *A): return 1-.95*max([0]+[1-abs(t-q)/.08 for q in A])
+_ES = np.array(json.load(open(os.path.join(YER, 'zaman.json'))).get('ESKI') or [[0, 0], [1, 1]], float)
+def kirp_goz(t, *A): return 1-.95*max([0]+[1-abs(t-q)/.08 for q in A]+[1-abs(t-q)/.08 for q in np.interp(A, _ES[:, 0], _ES[:, 1])])     # elle yazılmış kırpmalar v3 saatindedir, yeni saate kayar
 def yol_nokta(P, u, n=200):
     """P eğrisinin u (0-1) yerindeki nokta ve açı."""
     Q = ornek(P, n); i = max(0., min(1., u))*(n-1); j = min(n-2, int(i)); q = Q[j]+(Q[j+1]-Q[j])*(i-j); d = Q[j+1]-Q[j]; return float(q[0]), float(q[1]), math.atan2(d[1], d[0])

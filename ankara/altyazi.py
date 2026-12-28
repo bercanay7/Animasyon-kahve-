@@ -55,7 +55,7 @@ def srt():
         for j in range(len(P)-1, 0, -1):
             if w[P[j][1]][2]-w[P[j][0]][1] < .8 and P[j][0] and len(rakam(' '.join(m[P[j-1][0]:P[j][1]+1]))) <= 78 and w[P[j][0]][1]-w[P[j-1][1]][2] < .7: P[j-1:j+1] = [(P[j-1][0], P[j][1])]
         for j, (a, e) in enumerate(P): x = rakam(' '.join(m[a:e+1])); L.append([w[a][1], w[e][2], ikiye(x)])
-    o = []
+    L.sort(key=lambda q: q[0]); o = []
     for i, (a, b, x) in enumerate(L): n = L[i+1][0] if i+1 < len(L) else D; b = max(min(max(b+.3, a+1.1, a+len(x)/16.), n-.06), a+.5); a = a if len(x)/(b-a) < 17 else max(a-.25, (L[i-1][1]+.08) if i else 0); L[i][:2] = [a, b]; o.append(f'{i+1}\n{ts(a-.04)} --> {ts(b)}\n{x}\n')
     open(K+'/ankara.tr.srt', 'w').write('\n'.join(o)); return L
 if __name__ == '__main__':

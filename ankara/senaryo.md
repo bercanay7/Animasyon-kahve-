@@ -1,4 +1,4 @@
-# Ankara: senaryo (v3, 28 Aralık gecesi; otağ bezine göre)
+# Ankara: senaryo (v4, 29 Aralık; otağ bezine göre, soluk eklendi)
 
 > Spoiler: kullanıcı bu dosyayı okumadan izleyecek. Söz v2'nin aynısı; yalnız K07-K08 yeni, K08 → K09 oldu. RESİM satırlarının tamamı yeniden yazıldı. Olgular `KAYNAK_DOSYASI.md`.
 
@@ -7,6 +7,7 @@
 **Resmin oyunu (Truva dersi): her örtülen kardeş, manzaranın en güzel parçası olur.** İsa deniz, Süleyman sofradaki kızıl çiçek, Musa doğan güneş, Yakub filmin açılışındaki turuncu gök, Mustafa surların dibindeki erguvan. Her biri filmin en güzel geçişidir; izleyici geçişe bakarken biri örtülür. Bezin altında bir an kabartı kalır, sonra düzleşir, yanına küçük bir yama dikilir (adil ipucu: hepsi gerçekten ekrandadır). K'da film geri döner ve örtüleri kaldırır: altında boş kaftan. Yakub ile erguvan söylenmez, görene kalır.
 **Anahtar fil:** boru bir kelimeyi bastırır, izleyici onu anında tamamlar; öteki üçünü tamamlamaz.
 **Üç fikir:** (1) devlet geri geldi, bedeli kardeşlerdi; (2) bedel söylenmedi, izleyici de sormadı; (3) paylaşmak da kurtarmadı, kelimeyi düz yazmak da durdurmadı. Hüküm açık.
+**Soluk (v4, 29 Aralık; dışarıdan gelen "anlamıyorum, yaşatmıyorsun" yorumu üzerine):** on bir kısa satır ve uzun susmalar. Üç küçük şey üç yerde döner: kitap (C06 → J09 → M05 → N04), kuşak (C05 → I07), oda (C08 → O04). Kaynakta kardeşlerin aynı hocada okuduğu var; sayfa ve kuşak canlandırma, sözde "belki" ile.
 **Malzeme:** otağ bezi; aplike, sırma, kordon, arkadan ışık. Renkler: Süleyman kızıl, İsa mavi, Musa sarı, Mehmed yeşil, Mustafa mor, Yakub turuncu. Bayezid koyu kızıl kaftan, altın kuşak. "Padişahın oğlu"nun kolu çiğ keten, boyasız.
 **Örtülü tahtırevan:** iki at arasında, perdeli; önce Bayezid'i, sonra cenazesini, sonra Musa'yı taşır; hep aynı.
 **Tek nefes:** her resim öncekinden doğar. Bütün filmde tek kesme: K02, çünkü orada örtü yoktur.
@@ -51,8 +52,14 @@
   - RESİM: davul vurur, bez dalgalanır, vezirler zıplar. Hayal: iki kişi, biri sancaklı biri davullu; karşıda ufuk boyu mızrak. Bayezid güler.
 - C04 E Oğullarının üçü aynı hocanın önünde okudu: Mehmed, Musa, Mustafa.
   - RESİM: davulun derisi yukarıdan bakılan yuvarlak bir minder olur: başında yeşil, sarı, mor üç çocuk, ortada tek kitap. Biri ötekine sayfayı gösterir.
+- C06 E Belki biri sayfayı erken çevirdi, öteki kızdı. Çocuk bunlar.
+  - RESİM: Mehmed sayfayı çevirir; Musa elini bastırıp geri çevirir. Mustafa güler.
 - C05 E Büyükleri vardı bir de. Süleyman ile İsa.
   - RESİM: kapıda iki uzun boylu: kızıl ile mavi. Kızıl eğilir, küçüğün kayan kuşağını bağlar. Beş renk tek karede; filmin en sıcak ışığı.
+- C07 E Adları karışırsa renklerine bak. İsa mavi, Süleyman kızıl. Musa sarı, Mustafa mor, Mehmed yeşil.
+  - RESİM: kamera kapıdan rahleye geri gelir; adı söylenen aydınlanır, adı yanında.
+- C08 E Beş kardeş, aynı odada.
+  - RESİM: beşi tek karede, iki saniye sessiz. O04 aynı odayı mezarda gösterir.
 
 ## D. Doğudan gelen
 - D01 E Doğudan Timur geliyordu. Geçtiği yerde şehirler yıkılıyordu.
@@ -85,8 +92,12 @@
   - RESİM: perde rüzgârla bir parmak aralanır, içerisi karanlık. Dışarıda bir hizmetçi altın kuşağı katlar, yastığa koyar. Perde iner. Yöntem yok.
 - F03 E Timur, Musa'yı babasının cenazesiyle geride bıraktı. Musa'yı sonra kardeşi Mehmed'e yolladılar. Timur doğuya döndü, Schiltberger'i de götürdü.
   - RESİM: aynı tahtırevan, yanında yürüyen sarı kaftan. Karşı yöne uzun bir kervan; kuyruğunda dönüp bakan Schiltberger.
+- F05 E Yol uzundu. Oğul, babasının yanında yürüdü.
+  - RESİM: F03'ün içinde, "bıraktı"dan sonra: tahtırevanın yanında sarı kaftan; baharda, tek başına.
 - F04 E Yani tanığımız gitti. Bundan sonrasını kronikler anlatacak. En ayrıntılısı da kazananın çevresinde yazıldı.
   - RESİM: kervan ufukta ince bir dikiş olur; dikişi iğne diker, iğneyi süslü yeşil bir yen tutar.
+- F06 E Yani o günlerin tarih defterleri.
+  - RESİM: F04'ün içinde, "anlatacak"tan sonra: açılan defter.
 
 ## G. Parçalar
 - G01 E Timur eski beylere topraklarını geri verdi. Osmanlı'nın elinde birkaç parça kaldı: Edirne'de Süleyman, Bursa'da İsa, Amasya'da Mehmed.
@@ -99,6 +110,8 @@
 ## H. İsa
 - H01 E Önce Mehmed ile İsa karşılaştı. Mehmed kazandı, Bursa'ya girdi. İsa kaçtı, asker topladı, geri geldi. Yine yenildi. Yine geldi.
   - RESİM: inen kefe ovaya döner. Mavi atlı bir kenardan girer, yeşille çarpışır, öbür kenardan çıkar; girişler hızlanır, her seferinde yanındakiler azalır.
+- H04 E Sen olsan kaç kere geri gelirdin?
+  - RESİM: İsa atının üstünde tek başına, nefes nefese; bize bakar.
 - H02 E Sonunda Karaman'a kaçtı. Kroniğin sözüyle: "Orada görünmez oldu. Bir daha adı sanı belirmedi."
   - RESİM: **Birinci örtü (deniz).** Mavi atlı kat kat inen tülün içine yürür. Rüzgâr mavi kaftanı açar, kaftan büyür, bütün kareyi kaplar ve deniz olur: dalga dalga saten, üstünde güneş, içinden üç yelkenli geçer. Filmin o ana kadarki en güzel geçişi. Dalganın altında bir an bir kabartı kalır, düzleşir.
 - H03 E Kaldı üç.
@@ -111,6 +124,8 @@
   - RESİM: Mehmed aynı denizin kıyısında; Musa'yı kayığa bindirir, omzuna vurur. Musa elini göğsüne koyar.
 - I03 E Süleyman geri dönmek zorunda kaldı. Musa önce yenildi, vazgeçmedi. 1411 kışında Edirne'yi bastı. Süleyman hamamdaydı. "Musa kim ki benim üstüme gelsin?"
   - RESİM: kayık karaya çıkınca kar. Sarı atlı büyür, arkası kalabalıklaşır. İçeride buhar, tembel bir el havada sallanır; karla buhar aynı tül.
+- I07 E Kim olacak, kardeşin. Belki kuşağını sen bağlamıştın.
+  - RESİM: hamamın buharında C05: kızıl ağabey küçüğün kuşağını bağlar. Buhar dağılır.
 - I04 E Bir ağası çıkıp yalvardı: Kalk, geldiler. Süleyman adamın sakalını yoldurdu.
   - RESİM: ağa yalvarır, eli sakalında. Suya bir tutam ip düşer, yüzer.
 - I05 E Gece kaçtı. Sabah bir köyde etrafını sardılar. Süleyman o köyden çıkamadı.
@@ -127,6 +142,8 @@
   - RESİM: kurbağa sahandan sıçrar, düştüğü su Boğaz (H02'nin mavisi). Surdaki el yine ağırlık koyar; ağırlık bir gemidir, içinde yeşil kaftan.
 - J04 E Mehmed yenildi, döndü. Yine geldi. 5 Temmuz 1413'te, Çamurlu'da, Musa'nın atı çamura saplandı. Yakalayıp Mehmed'e getirdiler.
   - RESİM: çamur kadife gibi ağır; sarı atlı batar. Mehmed attan iner. İkisi bir an C04'teki boylarıyla yan yana, sonra yine büyük.
+- J09 E Bir zamanlar aynı kitaptan okumuşlardı.
+  - RESİM: ikisi çocuk hâlleriyle, aralarında C04'ün kitabı; kitap kapanınca yine büyük.
 - J05 E Kronik şöyle yazıyor: "O gece Bursa'ya, dedesinin yanına gönderdiler."
   - RESİM: **Üçüncü örtü (güneş).** Gece; tahtırevan yola çıkar, perdenin arasında sarı bir uç. Yıldızlar sırma. Sarı uç rüzgârda uzar, tepeyi aşar, yuvarlanır ve güneş olur: bütün ülke ağarır, tarlalar renk renk açılır. Yedi saniye söz yok, tek ney; filmin en güzel sabahı.
 - J06 E Kaldı bir. On bir yıl bitti. Mehmed tahta oturdu, parçaları topladı. Osmanlı geri geldi.
@@ -163,6 +180,8 @@
   - RESİM: biri kapıda, altın kuşak ona uzatılıyor. Öteki uzakta atını suluyor, turuncu kaftanlı, bize gülümser.
 - L03 E Adam yolladılar: "Gel, seni baban ister."
   - RESİM: haberci koşar. Yakub yüzünü yıkar, yakasını düzeltir, babasına gider gibi hazırlanır.
+- L06 E Belki babası onu övecek sandı.
+  - RESİM: Yakub'un gülümsemesi, yakın.
 - L04 E Çadıra girdi. Kroniğin sözüyle: "Onu da babası gibi ettiler."
   - RESİM: **Dördüncü örtü (gök).** Otağın bezi arkasından kapanır; dışarıda atı bekler. Turuncu, beze yayılır, tepeye çıkar.
 - L05 E Taht Bayezid'e kaldı. Ankara'daki o tepede tek başına kalan adama.
@@ -173,6 +192,8 @@
   - RESİM: D02'nin ok ucu geri gelir, açıla açıla mektup olur, tahtın önüne düşer.
 - M02 E Mehmed'in cevabı kısaca şuydu: Bir ülkeye iki padişah sığmaz.
   - RESİM: yeşil kaftan tahtta; yanına ikinci bir gölge oturmaya çalışır, tahtın kumaşı ortadan atar.
+- M05 E Oysa bir kitaba üç çocuk sığmıştı.
+  - RESİM: tahtın arkasındaki gölge üç küçük baş ile bir kitap olur, söner.
 - M03 E Haklı mıydı? Timur ülkesini oğullarına, torunlarına bölüştürmüştü. Schiltberger bu kez oradaydı. Bir torun kardeşini çağırdı, kardeşi gelmedi. Şöyle yazmış: "Zindana attı, boğdu, ülkesini aldı."
   - RESİM: Timur'un büyük kilimi düzgünce kesilir, her parçada küçük bir taht. Parçalar birbirinin üstüne kayar. Schiltberger kelimeyi işler; iğnesi hiç duraksamaz, yama yoktur.
 - M04 E Paylaşmak da yetmedi yani.
@@ -181,6 +202,8 @@
 ## N. Düzmece
 - N01 E Bir de Mustafa vardı. Ankara'da kaybolan. On üç yıl sonra biri çıktı, Mustafa benim, dedi.
   - RESİM: kilimin altından mor bir uç çıkar. Yüzü gölgede.
+- N04 E Kitabın başındaki üçüncü çocuk.
+  - RESİM: N01'in içinde, "kaybolan"dan sonra.
 - N02 E Mehmed "düzmece" dedi, sahte yani. Adam yenilip Bizans'a sığındı. Mehmed, onu salmasınlar diye her yıl üç yüz bin akçe ödemeyi kabul etti.
   - RESİM: akçeler mor kaftanın önüne yağar, yığılır, duvar olur; mor duvarın arkasında kalır.
 - N03 E Sahte biri için epey para. Bugünkü tarihçilerin çoğu da onun gerçek Mustafa olduğunu düşünüyor. Mehmed ölünce salındı, tahta yürüdü. Sonu kardeşlerine benzedi.
