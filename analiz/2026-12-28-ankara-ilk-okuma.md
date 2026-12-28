@@ -20,5 +20,21 @@
 - Hayatını kurtaran şehzade, sonra on bir yıl birbiriyle savaşan kardeşlerden biri. Tanık onu bir daha görmez, çünkü kendisi Timur'la doğuya gider.
 - Kardeş savaşında tanığımız yok. Üçüncü perdeyi kronikler anlatır; film bunu açıkça söyler.
 
+## Açık erişimli makalelerden doğrulananlar (tam metin okundu)
+Kaynaklar: **Emecen** = Feridun M. Emecen, "İhtirasın Gölgesinde Bir Sultan: Yıldırım Bayezid" (DergiPark 112130) · **Keskin** = Mustafa Çağhan Keskin, "Çağdaş Kaynaklarda Ankara Savaşı Sonrası Bursa Sarayı'nın Yağmalanması" (Belleten 214) · **Kastritsis tanıtımı** = *The Sons of Bayezid* (Brill 2007) kitabının Türkçe tanıtımı (Belleten 2776) · **Ekinci** = "Osmanlı Hukukunda Şehzâde Katli" (DergiPark 2896600).
+
+- **Gün:** 28 Temmuz 1402 (Keskin; Kastritsis'in bölüm başlığı da öyle). Bursa'daki İtalyan tüccar Gerardo Sagredo yağmacıların 3 Ağustos'ta geldiğini yazmış.
+- **Oğullar:** Musa ve Mustafa esir; Süleyman Bursa'ya (birkaç gün), sonra Edirne'ye; İsa Balıkesir'e; Mehmed Amasya'ya (Keskin).
+- **Aynı sınıf:** İbn Cezerî, Bayezid'in oğulları Mehmed, Mustafa ve Musa'ya hocalık etmiş, Arapçayı kendi çocuklarından iyi konuşur olduklarını yazmış. Bayezid Niğbolu esirlerinden beşini ona verip okutmasını istemiş (Emecen, dn. 66). *Kardeşlerin birlikte okuduğu bir sahne için kaynaklı dayanak.*
+- **Bayezid'in ölümü:** 9 Mart 1403, Akşehir (Telfer notu 8 Mart). Bir kısım kaynak hastalık, bir kısmı kendini zehirleme der; tartışma Köprülü 1937. Film kesin söylemez, yöntem anlatmaz.
+- **Kafes:** Rivayet Avrupa'da XVI. yüzyıl ikinci yarısında resim ve tiyatroyla yayılmış (Emecen, Mayer'den). "Kafes" sözünün tartışması için Köprülü 1937 okunacak.
+- **Cenaze:** Timur, Musa'yı babasının naaşıyla Bursa'ya bırakmış (Keskin, Yezdî'den).
+- **Yakub:** Kosova'nın (28 Haziran 1389) ardından, olandan habersizken çağrılıp öldürtülmüş (Emecen, dn. 3).
+- **Savaşların sırası (Kastritsis):** Ulubad 1403 (Mehmed–İsa) · Mehmed babasını Bursa'da gömüp tahta çıkar · Süleyman Bursa ve Ankara'yı alır · Musa Eflak üzerinden Rumeli'ye · Kosmidion 15 Haziran 1410, Edirne 14 Temmuz 1410 · Süleyman'ın ölümü 17 Şubat 1411 · İnceğiz 1412? · Çamurlu 5 Temmuz 1413.
+- **"Fetret" sözü o çağın değil:** Dönemin kaynaklarında geçmez, Hammer'den yayılmış (Kastritsis). Filmde söylenebilir.
+- **En ayrıntılı kaynak taraflı:** *Ahvâl* metni kazanan Mehmed'in çevresinde yazılmış. Film bunu açıkça söyler.
+- **Kanun:** Bugünkü ilim çevrelerinde hakiki sayılıyor; "sahte" diyen de var (Ekinci). Madde zorunlu kılmıyor, izin veriyor.
+
 ## Henüz doğrulanmayanlar
-- Şehzadelerin sonları (İsa, Süleyman 1411, Musa 5 Temmuz 1413), Mustafa'nın gerçek olup olmadığı, savaşın günü, Yakub, kanunname. Vikipedi yalnız yön verir; Kastritsis, Neşrî ve Dukas'tan bakılacak. İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı.
+- İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
+- İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
