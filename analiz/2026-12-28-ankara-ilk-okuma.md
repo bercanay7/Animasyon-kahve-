@@ -46,6 +46,12 @@ Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten VII/27 (Derg
 - **Şahruh'un mektubu (Şubat 1416):** Timur'un oğlu, Mehmed'i kardeşleriyle savaştığı için kınar (Kastritsis s. 203-204). Mehmed'in cevabı aranacak: *filmin sorusu burada iki hükümdarın ağzından zaten sorulmuş.*
 - **En ayrıntılı metin** Mehmed'in çevresinden (Neşrî içindeki menâkıbnâme; İnalcık'a göre Ahmedî'nin).
 
+## Filmin son dayanağı: mektup ve madde (Ekinci, DergiPark 2896600; Belleten 354)
+- **Mehmed'in Şahruh'a cevabı** (Ekinci'nin aktarımı): "Atalarım bazı müşkülleri tecrübeyle halletmiştir. İki padişah bir ülkede barınamaz." Özgün metin Feridun Bey'in Münşeât'ında aranacak; bulunmazsa film dolaylı anlatımla söyler.
+- **Fatih'in maddesi:** "Ve her kimesneye evlâdımdan saltanat müyesser ola, karındaşların nizâm-ı âlem içün katl itmek münâsibdir. Ekser ulemâ dahi tecviz etmişlerdir. Anınla âmil olalar." "Münasiptir" der, "vaciptir" demez.
+- **Fatih'in küçük kardeşi tartışmalı.** Ekinci bir makalesinde "tahta çıktığında hayatta kardeşi yoktu" der, ötekinde "iddia doğruysa" diye bırakır; Dukas öldürüldüğünü yazar. Film iki tarafı söyler ya da hiç girmez.
+- Ekinci'nin yazıları uygulamayı savunan bir hukukçu bakışıdır; filmde karşı görüş de yer alır. Hüküm izleyicinindir.
+
 ## Henüz doğrulanmayanlar
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
