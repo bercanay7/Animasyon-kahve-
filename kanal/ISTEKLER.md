@@ -9,6 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
+| 28 Ara | "Takvimi ve güncel verili ölçüm takipten takip edebilirsin ocak sonuna kadar her gün var video sonra 2 günde bir" · "Olmadı ilk haftadan sonra 3 günde biri de deneriz" (kullanıcı; önceki merkez iletti) | yapılıyor | Takvim `VIDEO_OLCUM_TAKIBI.md`'den okunur. Ocak sonuna kadar her gün, sonra iki günde bir; üç günde bir yedek plan, karar değil. Shorts'un sayılıp sayılmadığı ve "ilk hafta"nın hangisi olduğu sözden belli değil. İlk bakış 3 Ocak pazar analizi: her yeni uzun videonun ilk 24 saat gösterimi |
 | 28 Ara | "Onaylıyorum pilot da güzel olmuş ellerine sağlık" (kullanıcı; Ankara seslendirmesi, en çok 8.000 ElevenLabs kredisi) | kalıcı | Yalnız Ankara filminin seslendirmesi için; artan pay başka filme geçmez. Pilotu beğendi. **Harcanan 7.280** (28 Aralık) |
 | 28 Ara | "Seni hiç kısıtlamıyorum … yaratıcılıkta da tamamen serbestsin, beni şaşırt yaptığın işle … hiçbir kuralımız da yok, tamamen özgürsün bu işlerde" (kullanıcı; Ankara) | kalıcı | Yaratıcı özgürlük. Kredi onayı değildir; pilotla ayrıca sorulur |
 | 28 Ara | "En sevdiğim iş de bu arada truva. O da aklında bir yerde kalsın" (kullanıcı; Ankara'nın ilk iki karesinden sonra) | kalıcı | Beğeni, kural değil. Truva'dan taşınan görünüş değil, izleyicinin başına gerçekten bir şey gelmesi. Ankara'daki karşılığı `ankara/uretim_plani.md` → "Truva dersi" (spoiler) |

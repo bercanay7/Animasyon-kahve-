@@ -34,7 +34,7 @@ Not eksiksiz görünüyordu ama yazıydı; kullanıcının sevdiği şey ise res
 ## Açık işler
 1. **Çernobil 3 Ocak'ta yayınlanacak.** Kullanıcının dört Milliyet sayfasına bakması bekleniyor (`cernobil/yayin.md`).
 2. **Pazar analizi** her pazar 10:42 (İstanbul), yeni merkeze bağlı. Son analiz 27 Aralık (`analiz/`); 3 Ocak'ta tahmin PZ1 sınanır (videolar arası en az 72 saat).
-3. **Bilinen yayın sırası (kullanıcı değiştirebilir):** Medici 29 Aralık 20:00, Çernobil 3 Ocak, Şehrazat 6 Ocak, Arakne 8 Ocak, Don Kişot 10 Ocak, Lale 12 Ocak. Atlantis, Simurg ve Küçük Deniz Kızı'nın günü belli değil.
+3. **Yayın düzeni (28 Aralık, kullanıcının sözü):** ocak sonuna kadar her gün, sonra iki günde bir; günler `VIDEO_OLCUM_TAKIBI.md`'den okunur. **O dosyada 28 Aralık'ta yazan sıra:** Medici 29 Aralık 20:00, Çernobil 3 Ocak, Şehrazat 6 Ocak, Arakne 8 Ocak, Don Kişot 10 Ocak, Lale 12 Ocak. Atlantis, Simurg ve Küçük Deniz Kızı'nın günü belli değil.
 4. **Neon ve Carbon** (`izle` becerisi) son beş filmi izlemedi: kota 29 Aralık'a kadar dolu, giriş de bu ortamlarda yok. Ankara filminde gerekirse kullanıcıdan giriş istenir.
 5. **Depoda ham anlatım sesleri var** (eski filmlerin `vo/` klasörleri); depo herkese açık, kural ham ses girmez diyor. Kullanıcıya söylenmedi. Silmek geçmişi de temizlemeyi gerektirir; onaysız dokunulmaz.
 6. İsteğe bağlı: "Balıkçı ne dedi?" adlı kısa video fikri. The Sandman ve öteki GPT videoları denetimden geçmedi (`GPT_DEVIR.md`). Odysseia durdu, kullanıcı söylemeden açılmaz.
