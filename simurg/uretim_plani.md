@@ -21,8 +21,10 @@
 - Konarken kanadın bir karede kaybolması `kus.kapan` ile giderildi (kanat 0,2 sn'de toplanır); yer değiştirme `kus.donus` ile (yon çarpanı).
 - Pilotun ölçümleri: sıçrama taraması 9 olaydan 1'e indi (kalan, hızlı kanat çırpışı); ses −15,1 LUFS, tepe −2,3 dB. Müziği kimse kulakla dinlemedi, Neon izleyemedi.
 
-## Seslendirme (onay bekliyor)
-- 4.370 karakter × 2 çekim, tahmini 4.500 kredi, önerilen tavan 5.200. Kalan bakiye okunamıyor (hesap izni yok). Ses Emrullah, `eleven_v4`.
+## Seslendirme (28 Aralık, bitti)
+- Kullanıcı onayladı: en çok 5.200 kredi. Harcanan **4.546** (on blok, iki çekim, `eleven_v4`, Emrullah). Kalan 654 yalnız bu filmin düzeltmesi içindir.
+- Yirmi çekimin hepsi yazıya dökülüp metinle karşılaştırıldı: eksik ya da yanlış söz yok. Tanıyıcı ipucusuz dinleyince "Attar"ı iki yerde "Atlar" yazıyor, ipucuyla doğru yazıyor; B02'de ad ağır ağır söylendiği ve kavanozda yazdığı için yeniden okutulmadı.
+- Seçim `ses/secim.json`, saat `film/zaman.json` (yalnız sayılar). Ham ses depoya girmedi.
 
 ## Film (yapılıyor)
 - `film/film.py` bütün filmin sırası; `film/s_b.py`: kapı, adın değişmesi, aktar dükkânı, sayfadan duvara (kaba, bakıldı).
