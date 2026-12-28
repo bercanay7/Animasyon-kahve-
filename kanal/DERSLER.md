@@ -254,3 +254,12 @@ Tek videoluk (ikinci videoda görülmeden kural olmaz): tekrar eden nesne ilk g�
 Kural değil, gözlem (kullanıcı: "bu bir kural olmasın, böyle de çok beğendim").
 - Kullanıcıya göre Truva "bütün bu yaptıklarımız arasında en iyisi: hem görsel hem kurgu, her şeyiyle". Thor'u da çok beğendi. Zevk çıtası için bakılacak film Truva'dır.
 - Farkı bizce şu yaptı: Truva'da biçim izleyicinin başına bir şey getiriyordu (video gerçekten dört kez durdu), Thor'da dokuma güzel bir dünya olarak kaldı. Yeni filmde akılda tutulacak bir soru olabilir: izleyiciye ne oluyor? Her filmin böyle bir oyunu olması gerekmez.
+
+## Dışarıdan bir göz: "anlamıyorum, duygu yok, yaşatmıyorsun" (29 Aralık 2026)
+Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi metinlerimizle sınanınca büyük kısmı tuttu.
+- **Abone olmayan daha erken gidiyor:** Truva 4:09'a karşı 3:21, Öldüren Şaka 2:43'e karşı 1:57, Kırmızı Başlıklı Kız 3:23'e karşı 1:23 (`VIDEO_OLCUM_TAKIBI.md`). Üç küçük örnek; her kanalda abone daha uzun kalır, nedeni tek başına kanıtlamaz.
+- **Açıklamadığı şey:** ilk otuz saniyede on kişiden dördü gidiyor. O kadar erken giden duygu eksiğinden gitmez; orası açılışın ve kapağın işi. Az kişiye ulaşmak da ayrı sorun: önerilenlerde tıklama %1 dolayında.
+- **"Daha uzun" tek başına çare değil:** Prometheus 24 dakikada da beş dakikalık filmler kadar yüzde tuttu, yani uzunluk zarar vermiyor; ama 19 dakikalık Medici kullanıcıyı yordu. Çare daha çok olay değil, **daha az olay ve onların içinde daha uzun kalmak**.
+- **Yükün ölçüsü özel ad.** Altyazılardan kabaca: Ankara 43 ad (11 dk), Truva 21, Deniz Kızı 18, Kavalcı 9. Bilen kulak bunu fark etmez, ilk kez duyan üçüncü adda kaybolur.
+- **Bizim payımız:** `OKUMA_SESI.md` "duygusal olan değil düşünsel olan" diyor. Melodram istememek doğruydu; biz onu "duyguyu hiç anlatma"ya çevirdik. Duygu "üzüldü" demek değildir: birini tanıtıp onunla biraz kalmak, sonra onu kaybetmektir.
+- **Yeni filmde akılda tutulacak üç soru:** Kimi seviyoruz? Onu kaybetmeden önce onunla kaç saniye geçirdik? Konuyu hiç bilmeyen biri ortadan girse kimin kim olduğunu anlar mı?
