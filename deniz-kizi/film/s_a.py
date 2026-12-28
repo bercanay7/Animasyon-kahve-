@@ -10,7 +10,7 @@ def cift(c, x, y, s, t, u):
     c.save(); c.translate(x, y); c.scale(s, s*yay(u)); 
     p = egri([(-190, 0, 's'), (-205, -150), (-110, -330), (0, -392), (110, -330), (205, -150), (190, 0, 's')], True); kagit(c, p, KREM, 10); q = egri([(-170, 0, 's'), (-184, -146), (-98, -312), (0, -368), (98, -312), (184, -146), (170, 0, 's')], True); kagit(c, q, rgb('9fd3c7'), 2)
     for i in range(11): b = math.pi*(1.0+i/10.); cicek(c, 0+math.cos(b)*196*(1 if i not in (0, 10) else .97), -168+math.sin(b)*(208 if 0 < i < 10 else 170), 25, i, GUL if i % 2 else KREM, SEFT, 6, 4)
-    c.save(); c.scale(.62, .62); insan(c, -72, 0, 1., 1, t, **PRENS, gul=1., kb=(68, 118), ka=(30, 175)); insan(c, 78, 0, 1., -1, t, ust=AK, etek=(AK, 215, 205, .05*math.sin(t*2)), sactur='uzun', sac_=dict(L=170, n=8), kolr=AK, kb=(68, 118), ka=(40, 150), gul=1.); c.restore()
+    c.save(); c.scale(.62, .62); insan(c, -94, 0, 1., 1, t, **PRENS, gul=1., kb=(78, 104), ka=(30, 175)); insan(c, 100, 0, 1., -1, t, sacr=(ALTIN, BAL), ust=AK, etek=(AK, 215, 205, .05*math.sin(t*2)), sactur='uzun', sac_=dict(L=170, n=8), kolr=AK, kb=(78, 104), ka=(40, 150), gul=1.); c.restore()
     c.restore()
 def kare_a(c, t):
     es = esin(t, (t_ucar(),)); zemin(c, GECE, ('r', 1240, 560, 1150, rgb('43305f'))); yildizlar(c, t, 46, 4, 520, .9)
