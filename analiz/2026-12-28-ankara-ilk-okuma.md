@@ -1,0 +1,80 @@
+# Ankara filmi: ilk okuma notları (28 Aralık 2026)
+
+> Spoiler içerir. Film dalı açılınca `ankara/KAYNAK_DOSYASI.md`ye taşınır.
+
+## Schiltberger'in kendi kitabı (Telfer çevirisi, Hakluyt; Gutenberg 52569, kamu malı)
+- **Hayatını bir şehzade kurtardı.** Niğbolu'dan sonraki gün esirler üçer üçer iplere bağlı getiriliyor. Sıra ona gelince "the king's son saw me and ordered that I should be left alive"; yirmi yaşından küçükler öldürülmüyor, o "scarcely sixteen". Hangi şehzade olduğunu yazmıyor.
+- Yaralı olduğu için Mısır sultanına hediye gönderilen altmış oğlanın arasına konmuyor. Altı yıl padişahın önünde yaya koşuyor, sonra ata binmesine izin veriliyor.
+- Altmış esir kaçıyor, yakalanıyor. Komutan "önce beni öldürsün" diye yemin ettiği için canları bağışlanıyor; dokuz ay hapis, on ikisi ölüyor. Bayramda **en büyük oğul** (Telfer notu: Emîr Süleyman) araya girip onları kurtarıyor. Bir daha kaçmayacaklarına söz veriyorlar.
+- Ankara (o "Augury" yazar): ön saftaki Tatarlar Timur'a geçiyor; otuz iki fil öğleden sonra sürülüyor; Bayezid bin atlıyla bir tepeye çekiliyor, tepe kuşatılıyor, esir düşüyor. "And so I became Tämerlin's prisoner."
+- Kafesten söz etmez. Telfer'in notu: Hammer'e göre demir kafes anlatısının aslı yok.
+- Timur'un ölümü: gömüldükten sonra bir yıl her gece uluduğu, esir zanaatkârlar salınınca sustuğu anlatılır. Söylenti olarak kullanılabilir.
+- 1427'de döner.
+
+## Güvenilmez yerleri
+- Bayezid'in yanında on iki yıl kaldığını yazar; aradaki süre altı yıldır (1396–1402). Çevirmen de düzeltir.
+- Ordu sayıları inanılır değil (1,4 ve 1,6 milyon).
+- Yola çıkışını 1394 yazar; Niğbolu 1396.
+
+## Filmin kurgusu için açılan kapı
+- Hayatını kurtaran şehzade, sonra on bir yıl birbiriyle savaşan kardeşlerden biri. Tanık onu bir daha görmez, çünkü kendisi Timur'la doğuya gider.
+- Kardeş savaşında tanığımız yok. Üçüncü perdeyi kronikler anlatır; film bunu açıkça söyler.
+
+## Açık erişimli makalelerden doğrulananlar (tam metin okundu)
+Kaynaklar: **Emecen** = Feridun M. Emecen, "İhtirasın Gölgesinde Bir Sultan: Yıldırım Bayezid" (DergiPark 112130) · **Keskin** = Mustafa Çağhan Keskin, "Çağdaş Kaynaklarda Ankara Savaşı Sonrası Bursa Sarayı'nın Yağmalanması" (Belleten 214) · **Kastritsis tanıtımı** = *The Sons of Bayezid* (Brill 2007) kitabının Türkçe tanıtımı (Belleten 2776) · **Ekinci** = "Osmanlı Hukukunda Şehzâde Katli" (DergiPark 2896600).
+
+- **Gün:** 28 Temmuz 1402 (Keskin; Kastritsis'in bölüm başlığı da öyle). Bursa'daki İtalyan tüccar Gerardo Sagredo yağmacıların 3 Ağustos'ta geldiğini yazmış.
+- **Oğullar:** Musa ve Mustafa esir; Süleyman Bursa'ya (birkaç gün), sonra Edirne'ye; İsa Balıkesir'e; Mehmed Amasya'ya (Keskin).
+- **Aynı sınıf:** İbn Cezerî, Bayezid'in oğulları Mehmed, Mustafa ve Musa'ya hocalık etmiş, Arapçayı kendi çocuklarından iyi konuşur olduklarını yazmış. Bayezid Niğbolu esirlerinden beşini ona verip okutmasını istemiş (Emecen, dn. 66). *Kardeşlerin birlikte okuduğu bir sahne için kaynaklı dayanak.*
+- **Bayezid'in ölümü:** 9 Mart 1403, Akşehir (Telfer notu 8 Mart). Bir kısım kaynak hastalık, bir kısmı kendini zehirleme der; tartışma Köprülü 1937. Film kesin söylemez, yöntem anlatmaz.
+- **Kafes:** Rivayet Avrupa'da XVI. yüzyıl ikinci yarısında resim ve tiyatroyla yayılmış (Emecen, Mayer'den). "Kafes" sözünün tartışması için Köprülü 1937 okunacak.
+- **Cenaze:** Timur, Musa'yı babasının naaşıyla Bursa'ya bırakmış (Keskin, Yezdî'den).
+- **Yakub:** Kosova'nın (28 Haziran 1389) ardından, olandan habersizken çağrılıp öldürtülmüş (Emecen, dn. 3).
+- **Savaşların sırası (Kastritsis):** Ulubad 1403 (Mehmed–İsa) · Mehmed babasını Bursa'da gömüp tahta çıkar · Süleyman Bursa ve Ankara'yı alır · Musa Eflak üzerinden Rumeli'ye · Kosmidion 15 Haziran 1410, Edirne 14 Temmuz 1410 · Süleyman'ın ölümü 17 Şubat 1411 · İnceğiz 1412? · Çamurlu 5 Temmuz 1413.
+- **"Fetret" sözü o çağın değil:** Dönemin kaynaklarında geçmez, Hammer'den yayılmış (Kastritsis). Filmde söylenebilir.
+- **En ayrıntılı kaynak taraflı:** *Ahvâl* metni kazanan Mehmed'in çevresinde yazılmış. Film bunu açıkça söyler.
+- **Kanun:** Bugünkü ilim çevrelerinde hakiki sayılıyor; "sahte" diyen de var (Ekinci). Madde zorunlu kılmıyor, izin veriyor.
+
+## İkinci tur (Köprülü 1943 · Kılıç 2012 · Gürbüz 2024; tam metin)
+Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten VII/27 (DergiPark 3553463) · Şahin Kılıç, "Musa Çelebi 1403'te Sultan Oldu mu?" (DergiPark 214272) · Süleyman Abdullah Gürbüz, OTAM 56 (DergiPark 4381003).
+
+- **Kafesin kaynağı bir görgü tanığı.** Âşıkpaşazâde kendi kendine sorar: sen o savaşta yoktun, bunu kimden naklediyorsun? Cevap: Bursa'nın yaşlı bir naibinden. O adam Bayezid'in solağıymış, esir düştüğünde ve öldüğünde yanındaymış. Dediği: iki at arasında **kafes gibi bir tahtırevan**; göçerken önünden yürütürlermiş, konunca kendi çadırının önüne indirirlermiş. Mehmed onu Amasya dizdarı, Murad Bursa naibi yapmış. Köprülü bunu demir kafesin kanıtı sayar; metin "kafes gibi tahtırevan" der. *Film metnin dediğini söyler, "demir" sözünün sonradan büyüdüğünü ekler.*
+- **Ölüm:** Saraya yakın yazarlar ecel, halk için yazılan tarihler ve Dukas intihar der. Timur'un tarihçileri nefes darlığı ve boğaz hastalığı yazar. Köprülü intiharı, Yinanç hastalığı savunur. Film ikisini de söyler.
+- **Rehin verilen çocuklar:** Süleyman, kız kardeşi **Fâtıma Hatun** ile küçük kardeşi **Kasım**'ı Bizans'a rehin bırakmış (Oruç Beğ; Kılıç'ta tam alıntı).
+- **Altı oğul:** "Altı oğlu kaldı, beşi malum, biri nâbedid" (Âşıkpaşazâde). Kaybolan Mustafa.
+- **Mustafa:** İbn Arabşah, Timur'un adamları onu ararken otuza yakın Mustafa'nın öldürüldüğünü yazar (Sanders çev., s. 187). Şahruh Ocak 1415'te serbest bırakmış; 1416'da yenilip Bizans'a sığınmış, Mehmed yılda 300.000 akçe ödemiş. "Düzmece" lakabı yenen tarafın sözü olabilir.
+- **Şahruh'un mektubu (Şubat 1416):** Timur'un oğlu, Mehmed'i kardeşleriyle savaştığı için kınar (Kastritsis s. 203-204). Mehmed'in cevabı aranacak: *filmin sorusu burada iki hükümdarın ağzından zaten sorulmuş.*
+- **En ayrıntılı metin** Mehmed'in çevresinden (Neşrî içindeki menâkıbnâme; İnalcık'a göre Ahmedî'nin).
+
+## Filmin son dayanağı: mektup ve madde (Ekinci, DergiPark 2896600; Belleten 354)
+- **Mehmed'in Şahruh'a cevabı** (Ekinci'nin aktarımı): "Atalarım bazı müşkülleri tecrübeyle halletmiştir. İki padişah bir ülkede barınamaz." Özgün metin Feridun Bey'in Münşeât'ında aranacak; bulunmazsa film dolaylı anlatımla söyler.
+- **Fatih'in maddesi:** "Ve her kimesneye evlâdımdan saltanat müyesser ola, karındaşların nizâm-ı âlem içün katl itmek münâsibdir. Ekser ulemâ dahi tecviz etmişlerdir. Anınla âmil olalar." "Münasiptir" der, "vaciptir" demez.
+- **Fatih'in küçük kardeşi tartışmalı.** Ekinci bir makalesinde "tahta çıktığında hayatta kardeşi yoktu" der, ötekinde "iddia doğruysa" diye bırakır; Dukas öldürüldüğünü yazar. Film iki tarafı söyler ya da hiç girmez.
+- Ekinci'nin yazıları uygulamayı savunan bir hukukçu bakışıdır; filmde karşı görüş de yer alır. Hüküm izleyicinindir.
+
+## Kullanıcının ricası: fil sahnesi (28 Aralık)
+Bayezid filleri ilk gördüğünde kısa bir canlandırma: "Adam fil getirmiş a…" Son sözün üstüne filin borusu biner, herkes ne dediğini anlar. Hemen ardından anlatıcı: bunu hiçbir kronik yazmıyor, ama otuz iki fili yazan biri var. Şaka böylece tanığa bağlanır ve uydurma söz gerçek diye geçmez. Filler savaşa öğleden sonra sürülüyor; sahne yenilgiden önceki son nefes. Bayezid küçük düşmez, şaşkınlığı insanca.
+
+## İkinci okuma: Mustafa ve Timur'un gözü (28 Aralık)
+Kaynaklar: F. K. Mollaoğlu, "Düzmece Olarak Anılan Mustafa Çelebi ve Bizans", DTCF Dergisi 49/2 (2009); N. Saeedi, "In the shadow of Tīmūr", tarihyazımı 6/2 (2024). İkisi de açık erişim.
+- **Mustafa'nın "düzmece" adı ilk iddiasında (1415) kardeşinin sarayından çıkıyor.** Halkokondiles ve Dukas onu gerçek oğul sayıyor; yalnız Sfrancis "sahte" diyor. Osmanlı kronikleri ilk ortaya çıkışını hiç anlatmıyor. Bugünkü araştırmacılar gerçek oğul olduğunda birleşiyor (makalenin yargısı, Uzunçarşılı, Tekindağ ve Heywood'a dayanarak).
+- 15 ve 18 Ocak 1415 Venedik Senatosu kararları: Mustafa'nın elçisi gemi istiyor, Venedik geri çeviriyor ama onu "Venedik'in dostu" sayıyor.
+- 1416 sonu ya da 1417 başı: Bizans, Mehmed yaşadıkça Mustafa'yı tutacak; karşılığı yılda 300.000 akçe.
+- 1403 antlaşması: Süleyman, Selanik'i ve kıyıları Bizans'a bırakıyor; Osmanlı gemileri imparatorun izni olmadan boğazlara girmeyecek; Bizans haraç ödemekten çıkıyor. Kurulan düzenin özeti: güçlenen şehzadeye karşı zayıf olan desteklenir.
+- **Savaştan önceki mektupların aslı tartışmalı** (A. Daş, 2004; Saeedi). Filmde mektuptan tırnaklı söz yok; "sonradan yazılmış olabilir" denir.
+- Timur yanlısı anlatı (Lârî, Yezdî): Timur savaşmak istemedi, istediği Kara Yusuf'un verilmesi ve bir oğlun yanına yollanmasıydı. Osmanlı anlatısı (Hoca Sadeddin): sığınan teslim edilmez. İki taraf da kendi hükümdarını haklı çıkarıyor.
+- Hâfız-ı Ebrû, Timur'un yanında savaştaydı: Schiltberger'in karşı yakadaki dengi.
+- **Fillerin geldiği yer:** Schiltberger, Timur'un Hindistan seferini de anlatıyor (böl. 16; sefer sırasında orada değildi, duyduğunu yazıyor). Önce Timur'un atları fillerden ürküyor; fillerin üstüne sırtında yanan odun olan develer sürülüyor; sefer bitince Timur ülkesine yüz fille dönüyor. Fil sahnesinin öncesi olabilir: karşısında ilk kez fil gören yalnız Bayezid değil, Timur da bu şaşkınlığı yaşamıştı.
+
+## Üçüncü okuma: kardeşler sırası ve kelimenin değişmesi (28 Aralık)
+Kaynaklar: Ş. Kılıç, "Byzantine-Ottoman Relations in Early 1420's", U.Ü. Fen-Edebiyat Fak. Sosyal Bilimler Dergisi 14/25 (2013); Kastritsis kitabının tanıtımı (`dp1290582`); E. Atay, "Fatih Kanunnâmesi…", ASEAD 12/3 (2025). Üçü de açık erişim.
+- **Sıra:** Süleyman, İsa ve Mehmed savaştan kaçıyor; Mustafa ve Musa esir. 1403 başında Süleyman Rumeli'de, İsa Bursa'da, Mehmed Rum'da (Amasya, Tokat). İsa yenilip Konstantinopolis'e sığınıyor, 18 Mayıs 1403'te Süleyman'ın araya girmesiyle bırakılıyor, izleyen aylarda yenilip ölüyor. Musa'yı 1403'ten beri yanında tutan Mehmed; 1409'da onu Süleyman'ın üstüne gönderenlerden biri. Süleyman, oğlu Orhan'ı imparatora rehin veriyor. 17 Şubat 1411 Süleyman öldürülüyor. Musa üç kenti kuşatıyor; imparator önce Orhan'ı, sonra Mehmed'i Musa'nın karşısına çıkarıyor. Mehmed ilk ikisinde başaramıyor, üçüncüde kazanıyor: 5 Temmuz 1413.
+- **Filmin en güçlü düğümü:** olaylara en yakın anlatı (Ahvâl, Mehmed'in çevresinden) İsa için "öldürüldü" demiyor, *ortadan kayboldu* diyor; kardeş öldürmeyi zorunluluk gibi, sıkılarak anlatıyor. Hemen ardından yazılan Halilnâme'de ve yarım yüzyıl sonraki kroniklerde aynı olay sıradanlaşıyor (tanıtımın aktardığı biçimiyle Kastritsis). Yani kanundan önce kelime değişmiş.
+- **Madde, birebir:** "Ve her kimesneye evlâdımdan saltanat müyesser ola, karındaşların nizâm-ı âlem içün katl itmek münâsibdir. Ekser ulemâ dahi tecviz etmişlerdir. Anınla âmil olalar." (Özcan 1980-81, s. 46; Atay s. 89). Kanunname'nin tek nüshası yurt dışında; tamamının ya da bir bölümünün sonradan yazıldığını savunanlar var. Film "Fatih'e ait sayılan" der.
+- **Kardeş öldürme bu savaşla başlamadı:** Bayezid de tahta çıkınca kardeşini öldürtmüştü. Film bunu saklamaz.
+- **Fatih'in bebek kardeşi tartışmalı:** Ekinci tahta çıktığında yaşayan kardeşi olmadığını yazıyor, başkaları tersini. Girerse iki görüşle girer, yoksa hiç girmez.
+- Fillerin sayısı için ikinci bir ana kaynak bulunamadı; "otuz iki" yalnız Schiltberger'e bağlanarak söylenir. Savaş günü için 20 ve 28 Temmuz birlikte dolaşıyor; okunan makaleler 28 Temmuz diyor.
+
+## Henüz doğrulanmayanlar
+- İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
+- İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.

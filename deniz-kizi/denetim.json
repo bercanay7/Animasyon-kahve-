@@ -1,0 +1,26 @@
+{
+  "srt": "deniz-kizi.tr.srt",
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Küçük Deniz Kızı'na Neden Bıçak Verdiler?",
+    "Küçük Deniz Kızı Sesiyle Ne Satın Aldı?",
+    "Küçük Deniz Kızı'nın Gerçek Sonu"
+  ],
+  "kapak_yazilari": [
+    "YA O, YA SEN",
+    "SESİYLE ÖDEDİ",
+    "NEDEN SUSTU?"
+  ],
+  "alt_bant": {
+    "durum": "GEÇTİ",
+    "kanit": "filme yayılmış 40 kareye altyazı basılıp bakıldı (28 Aralık, son çekim): yüzler, eylem ve 1837/2137 yazıları altyazının dışında kalıyor; kapanan yalnız dalga, masa ve çiçek."
+  },
+  "sapmalar": {
+    "video_bicim": "60 kare bilerek: her şey esen kâğıt, saç ve dalga; 60 karede kâğıdın dönüşü akıcı. Kullanıcı 60 kareyi 22 Aralık isteğinde seçmişti (uretim_plani.md)",
+    "konusmasiz_ses": "son 20 saniye ve 8:40 dolayı bilerek öne çıkan ezgi: kızın ezgisi 5:08'de yarıda kesilir, sonda ilk kez tam çalınır; gürültü yatağı yok"
+  }
+}
