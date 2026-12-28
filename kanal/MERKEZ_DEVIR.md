@@ -1,7 +1,7 @@
 # Merkez (28 Aralık 2026)
 
 **Kullanıcının kararı (28 Aralık akşamı):** ilk devredilen merkez durduruldu, iş yeni bir merkezle baştan alınıyor. Kendi sözü: "Şimdi bu merkezi durdur … şu an olduğu konumu sevmedim. Yeni bir merkezden bu sefer tam hiçbir şeyi atlamadan, hani sanki sen oraya gitmişsin gibi, şu an ne yapıyorsan aynı şekilde orada devam et kendini yani." Ve: "Sana müdahale etmek istemiyorum beni yanlış anlama sadece senin neler yapabildiğini gördüm ve bu yapılan iş hiç senin yapacağın bir iş gibi değildi."
-- **Yeni merkez:** YENI_KIMLIK (28 Aralık akşamından beri). Ankara filmini kendisi yapar.
+- **Yeni merkez:** `session_01DiDBPCwmNV2C3N1LbcNkXy` (28 Aralık akşamından beri). Ankara filmini kendisi yapar.
 - **Önceki merkez:** `session_01DiDBPDYLzTt5dfzgo19gT3` (26–28 Aralık; Şehrazat, Medici, Don Kişot, Atlantis, Simurg, Küçük Deniz Kızı). Arşivlenmedi; soru ve aşağıdaki "Yalnız eski ortamlarda duranlar" için açık. İş dağıtmaz, takvim tutmaz.
 - **Durdurulan merkez:** `session_01DiDBPAQrCn5mioNjpF5BCB` (28 Aralık, yarım saat). Yazılmaz, iş verilmez.
 - **Ondan önceki:** `session_01DiDBPC3jX6wY4PK4ERwZ8e` (13–26 Aralık).
