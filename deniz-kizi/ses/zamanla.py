@@ -5,7 +5,7 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); from bolu
 S = os.environ.get('DZ', '/tmp/claude-0/s/591165240433/scratchpad/dz'); VO = S+'/vo'; VERI = S+'/veri'; os.makedirs(VERI, exist_ok=True); SR = 48000
 SEC = {k: 'a' for k in BOL}; SEC.update(json.load(open(D+'/secim.json')))
 ARA = dict(A01=1.3, A02=1.1, A03=1.5, B01=5.2, B02=1.2, B03=1.6, B04=2.6, C01=2.2, C02=1.4, C03=1.6, C04=1.4, C05=1.5, C06=1.9, D01=2.2, D02=2.0, D03=7.4, D04=1.9, D05=1.6, D06=2.2, D07=2.6, D08=1.4,
-    E01=2.6, E02=1.6, E03=1.8, F01=2.0, F02=8.6, F03=3.4, F04=1.4, F05=1.6, F06=1.8, F07=1.4, F08=2.2, G01=5.2, G02=2.6, G03=3.8, G04=3.6, H01=2.8, H02=1.4, H03=8.2, H04=2.2, H05=2.0, H06=2.6, H07=1.9, I01=3.8, I02=2.4, I03=1.3, I04=1.7, I05=2.8,
+    E01=2.6, E02=1.6, E03=1.8, F01=2.0, F02=8.6, F03=3.4, F04=1.4, F05=1.6, F06=1.8, F07=1.4, F08=2.2, G01=5.2, G02=2.6, G03=3.8, G04=3.6, H01=4.6, H02=1.4, H03=8.2, H04=2.2, H05=2.0, H06=2.6, H07=1.9, I01=3.8, I02=2.4, I03=1.3, I04=1.7, I05=2.8,
     J01=4.8, J02=1.7, J03=1.5, J04=2.6, J05=1.7, J06=5.2, J07=2.2, K01=7.2, K02=2.0, K03=1.5, K04=2.1, K05=2.6, K06=2.8, K07=1.7, L01=3.6, L02=1.7, L03=1.5, L04=1.7, L05=9.4, L06=1.9); SONU = 21.
 IC = dict(B03=[('Pencere', .5), ('Üfleyen', .6)], C04=[('kuğular', .5), ('buz', 1.2)], D06=[('Sonra hatırladı', .4), ('Bütün', 1.0)], H05=[('Bir gece', .9), ('El salladı', .6)], J04=[('Uykusunda', .6)], K02=[('"Kimlere', .5)], L03=[('Belki', .5)], L04=[('Ama', .5)], L05=[('Sormuştum', .5)])   # satır içi nefes: (söz, saniye)
 def dalga(f): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
