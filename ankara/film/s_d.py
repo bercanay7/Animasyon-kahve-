@@ -140,7 +140,7 @@ def parmak(b, x, y, zz):
     for i in range(4): p = egri([(-24, -4+20*i), (20, -7+20*i), (44-4*abs(i-1.2), -3+20*i), (50-4*abs(i-1.2), 5+20*i), (42-4*abs(i-1.2), 13+20*i), (16, 14+20*i), (-24, 14+20*i)]); b.parca(p, T, 'ten', 104+i, 10, 8); b.ip(egri([(-8, 15+20*i), (20, 15+20*i), (42-4*abs(i-1.2), 13+20*i)], False), kar(T, (92, 34, 22), .7), 2.6, .8, 1.2)
     p = egri([(-58, -14), (-40, -44), (-10, -62), (10, -60), (12, -46), (-8, -34), (-22, -8)]); b.parca(p, T, 'ten', 112, 12, 9); b.ip(egri([(-22, -8), (-8, -34), (12, -46)], False), kar(T, (92, 34, 22), .7), 2.4, .7, 1.); b.restore()
 def ova(b, t):
-    T0, T1, D, B = T_ge(), T_ge1(), t_dus(), t_boru(); u = sm(t, T0, T1); y0 = KY+KK*_tas(0, 150)[1]; z0, z1 = 5.75/KK, 1.52; z = math.exp(lerp(math.log(z0), math.log(z1), u)); w = (1/z-1/z0)/(1/z1-1/z0); cx, cy = lerp(KX, 372, w), lerp(y0, 640, w); g = sm(t, D+.62, D+2.0); z = lerp(z, 1., g); cx, cy = lerp(cx, 960, g), lerp(cy, 540, g); V = gum(); e = min([t-q for q in V if t >= q] or [9]); sars = 10*math.exp(-e*5)*math.sin(e*38); bo = sm(t, B, B+.16)*(1-.5*sm(t, B+1.5, B+2.2)); tr = bo*math.sin(t*41)
+    ara_ = 'E02' in Z; T0, T1, D, B = T0b() if ara_ else T_ge(), T_ge1(), t_dus(), t_boru(); u = sm(t, T0, T1); y0 = KY+KK*_tas(0, 150)[1]; eg = 1-u if ara_ and t >= T0 else 0.; z0, z1 = (2.973/KK if eg > 0 else 5.75/KK), 1.52; z = math.exp(lerp(math.log(z0), math.log(z1), u)); w = (1/z-1/z0)/(1/z1-1/z0); cx, cy = lerp(KX, 372, w), lerp(KY if eg > 0 else y0, 640, w); g = sm(t, D+.62, D+2.0); z = lerp(z, 1., g); cx, cy = lerp(cx, 960, g), lerp(cy, 540, g); V = gum(); e = min([t-q for q in V if t >= q] or [9]); sars = 10*math.exp(-e*5)*math.sin(e*38); bo = sm(t, B, B+.16)*(1-.5*sm(t, B+1.5, B+2.2)); tr = bo*math.sin(t*41)
     ks = math.exp(-(t-B)*2.1)*sm(t, B, B+.05) if t > B else 0; b.save(); kamera(b, cx+(17*math.sin(t*67)-46*sm(t, B, B+.14)*math.exp(-max(0, t-B)*1.4))*ks, cy+sars/z+13*math.sin(t*53+1)*ks, z*(1+.055*sm(t, B, B+.13)-.03*sm(t, B+.3, B+1.3)), .006*math.sin(t*47)*ks)     # boru: kamera geri tepmek yerine sarsılır
     if z*KK < 2.6:
         bas(b, 'earka', _e_arka, pay=520, y=0)
@@ -161,7 +161,10 @@ def ova(b, t):
         kd = KY-hop+ky_; kl = sm(t, T1-.4, T1+.1)*0
         if z*KK < 2.6:
             for zz in (-1, 1): el_x = KX+zz*RX*KK*.80; kol(b, [(330+zz*310, 1000+ky_*.4), (KX+zz*352, 1010+ky_*.5), (el_x+zz*26, kd+128+ky_*.1)], 120, 74, KIM['bayezid']['kaf'], h=60, ten=KIM['bayezid']['y']['ten'], els=2.7, a=-1.57-zz*.75)
-        b.save(); b.tasi(KX, kd); b.don(.9*f*f); b.olc(KK); kase(b, t, (min(t, T1)-T_ka())*.11, [t-q for q in V[:3]]); b.restore()
+        b.save(); b.tasi(KX, kd); b.don(.9*f*f); b.olc(KK); H_ = [t-q for q in V[:3]]; yr = (min(t, T1)-T_ka())*.11
+        if eg > 0: import s_e1; s_e1.tas_(b, t, yr, 1., eg, H_, lambda c: s_e1.saf(c, t), sm(t, T0+.05, T0+.75))     # savaş düzeni tasın dibindeymiş; üstünü son yudum örter
+        else: kase(b, t, yr, H_)
+        b.restore()
         if z*KK < 2.6: [parmak(b, KX+zz*RX*KK*.80, kd+112+ky_*.1, zz) for zz in (-1, 1)]
         if f > 0:
             r = _r(101)
@@ -214,17 +217,20 @@ def sayfa2(b, t):
     d = np.array([hx-560, hy-800]); L_ = max(1, np.hypot(*d)); d /= L_; e = np.array([hx, hy])-d*130; igne(b, hx, hy, 210, math.atan2(d[0], -d[1]), 10, (238, 232, 216), h=44, ip_=KIZIL); kol(b, [(548, 800), tuple((np.array([548, 800])+e)/2+[0, 40]), tuple(e)], 92, 58, rgb('8a7a48'), 'kece', 58, ten=TN, manset=KEMIK, els=2.1); b.restore()
 SAYFA = isik_((-.55, -.66, .52), (1.18, 1.06, .88), (.34, .34, .38), (.10, .08, .06), [], (560, 300, 1700, ((255, 236, 196), (244, 214, 160), (190, 150, 110)), (0, .5, 1), .35), 1.0, ruz=.30)
 def T0(): return T_k()
+def T0b(): return Z['E02'][1]+.20                                                     # E01-E02 araya girer (s_e1); tas geri gelir
 def sahne(t, S):
     Tk, Th, Ta, Ts = T_k(), T_hi(), T_ka(), T_s()
-    if t < Tk+.95: g = Bez(S); koz(g, t); f = s_c.sahne(t, S); return gecis(f[0], g, S, ln(t, Tk, Tk+.95), f[1], KOZ, aci=.2)
+    if t < Th: import s_cd; return s_cd.koz_acilis(t, S)                                  # yere saplanan ok, örtünün eteğini mıhlamış
     if t < Th: b = Bez(S); koz(b, t); return b, KOZ, None
     if t < Th+.95:
         b = Bez(S); hint(b, t); f = Bez(S); koz(f, t); u = ln(t, Th, Th+.95); mx, my, dh = dus_perde(S, u, tohum=2.); n = my.shape[0]; return birles(b, f, mx[::-1].copy(), (n-1-my[::-1]).astype(np.float32), 30, dh[::-1].copy()), harman(KOZ, hint_isik(t), sm(u)), None
     if t < Ta:
         b = Bez(S); hint(b, t); D_ = [halka(S, 1180, 960, 60+900*(t-q), 7*math.exp(-(t-q)*4), en=110) for q in adim_i(t) if 0 < t-q < .6]; return b, hint_isik(t), topla(*D_) if D_ else None
     b = Bez(S)
-    if t < Ta+.85: f = Bez(S); hint(f, t); ova(b, t); return gecis(f, b, S, ln(t, Ta, Ta+.85), hint_isik(t), KUSAK, aci=.2)
-    if t < Ts: ova(b, t); return b, harman(KUSAK, OVA, sm(t, T_ge()+.4, T_ge1())), ova_dalga(t, S)
-    if t < Ts+.80: ova(b, t); g = Bez(S); sayfa2(g, t); A, L, d = gecis(b, g, S, ln(t, Ts, Ts+.80), OVA, SAYFA, aci=-.2, boy=80, yon=-1); e = ova_dalga(t, S); return A, L, d if e is None else topla(d, e)
+    if t < Ta+1.15:                                                                       # götürülen fil önümüzden geçer; arkasında kafile artık bir su tasının kuşağıdır
+        u = ln(t, Ta-.1, Ta+1.15); X_ = lerp(3240, -960, u); f = Bez(S); hint(f, t); ova(b, t); A, B_ = f.dizi(), b.dizi(); k = int(max(0, min(A[0].shape[1], (X_+150)*S))); o = [np.concatenate([p[:, :k], q[:, k:]], 1) for p, q in zip(A, B_)]; g = Bez(S, saydam=True); fil_yan(g, X_, 1420+10*math.sin(t*9), 1.95, 1, t*6.2, kulak=.5*math.sin(t*5), t=t, tohum=1, ortu=KIZIL); return ustune(o, g), harman(hint_isik(t), KUSAK, sm(u, .3, .75)), None
+    if t < Ts: ova(b, t); import s_e1; return b, (harman(s_e1.SAFI, OVA, sm(t, T0b()+.2, T_ge1()-.1)) if 'E02' in Z and t > T_ge()+.5 else harman(KUSAK, OVA, sm(t, T_ge()+.4, T_ge1()))), ova_dalga(t, S)
+    if t < Ts+.95:                                                                        # borunun halkası bezi açar: geçtiği yerde sayfa kalır
+        ova(b, t); g = Bez(S); sayfa2(g, t); u = ln(t, Ts, Ts+.95); X, Y = izgara(S); d = np.hypot(X-817, Y-219)+30*np.sin(np.arctan2(Y-219, X-817)*7+2); R_ = -160+1720*u*(.55+.45*u); m = cv2.GaussianBlur((d < R_).astype(np.float32), (0, 0), 1.1*S)[..., None]; A = [np.where(m > .5, q, p) if i == 1 else (p*(1-m)+q*m+.5).astype(np.uint8) for i, (p, q) in enumerate(zip(b.dizi(), g.dizi()))]; k = np.exp(-((d-R_-26)/104)**2); GX_, GY_ = np.meshgrid(np.arange(X.shape[1], dtype=np.float32), np.arange(X.shape[0], dtype=np.float32)); kay = -(d-R_)/230*k*36*S; r_ = np.maximum(d, 1); e = ova_dalga(t, S); D = (GX_+kay*(X-817)/r_, GY_+kay*(Y-219)/r_, (k*84*S).astype(np.float32)); D = (D[0].astype(np.float32), D[1].astype(np.float32), D[2]); return A, harman(OVA, SAYFA, sm(u, .2, .85)), D if e is None else topla(D, e)
     sayfa2(b, t); D_ = [halka(S, *yer_(30+i), 30+900*(t-q), 8*math.exp(-(t-q)*4), en=110) for i, q in enumerate(fil_an()[30:]) if 0 < t-q < .6]; return b, SAYFA, topla(*D_) if D_ else None
 __all__ = [n for n in globals() if not n.startswith('__')]
