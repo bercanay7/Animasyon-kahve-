@@ -5,9 +5,9 @@
 **Süre:** 11:21 · **Altyazı:** `deniz-kizi.tr.srt`
 
 ## Başlık
-- **Asıl:** Küçük Deniz Kızı'nın Eline Neden Bıçak Verdiler? (kapak A ile)
-- **Yedek:** Küçük Deniz Kızı'nın Gerçek Masalı: Sesiyle Ne Satın Aldı? (kapak B ile)
-- **Yedek:** Küçük Deniz Kızı Neden Sustu? (kapak C ile)
+- **Asıl:** Küçük Deniz Kızı'na Neden Bıçak Verdiler? (kapak A ile)
+- **Yedek:** Küçük Deniz Kızı Sesiyle Ne Satın Aldı? (kapak B ile)
+- **Yedek:** Küçük Deniz Kızı'nın Gerçek Sonu (kapak C ile)
 
 ## Açıklama
 ```
