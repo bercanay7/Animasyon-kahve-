@@ -38,9 +38,9 @@ KIM.update(
  schilt2=dict(y=dict(sakal=rgb('e0d6bc'), sakalt='top', sboy=.8, biyik=1., ten=rgb('e8bd98'), en=.94, burun=.95, goz=.9, yas=1., tohum=12, kasr=rgb('c8b890'), gozr=rgb('4a6a8a')), bas=lambda c: (sac(c, rgb('e0d6bc'), .9, False), kece_sapka(c, rgb('7a3a30'))), arkasac=arka_sac(rgb('e0d6bc'), .8), kaf=rgb('8a7a48'), kusak=KIZIL, mat='kece', cap=KEMIK))
 def cocuk(b, kim, x, y, s=.62, yon=1, ifade=None, t=0., **k):
     """Aynı kişi, sekiz on yaşında: sakalsız, iri başlı, kısa gövdeli."""
-    K = KIM[kim]; o = dict(K['y']); o.update(sakalt='yok', biyik=0, yas=0, cat=0, en=1.04, burun=.62, goz=1.25, kasr=kar(K['y'].get('sakal', KAHVE), SIYAH, .2)); o.update(ifade or {}); q = dict(K['sar']); adam(b, x, y, s, yon, K['kaf'], kusak=K['kusak'], yuzk=o, baslik=lambda c: sarik(c, -4, -76, 92, 58, q.get('col', KEMIK), q.get('tepe', KIZIL), tepeh=44, n=4, tohum=o['tohum']), tohum=o['tohum'], bb=.60, omuz=.86, t=t, **k)
+    K = KIM[kim]; o = dict(K['y']); o.update(sakalt='yok', biyik=0, yas=0, cat=0, en=1.17, burun=.58, goz=1.3, kasr=kar(K['y'].get('sakal', KAHVE), SIYAH, .2)); o.update(ifade or {}); q = dict(K['sar']); adam(b, x, y, s, yon, K['kaf'], kusak=K['kusak'], yuzk=o, baslik=lambda c: sarik(c, -4, -76, 92, 58, q.get('col', KEMIK), q.get('tepe', KIZIL), tepeh=44, n=4, tohum=o['tohum']), tohum=o['tohum'], bb=.66, omuz=.86, t=t, **k)
 def cocuk_bas(b, kim, s=1., a=0., **k):
-    K = KIM[kim]; o = dict(K['y']); o.update(sakalt='yok', biyik=0, yas=0, cat=0, en=1.04, burun=.62, goz=1.25, kasr=kar(K['y'].get('sakal', KAHVE), SIYAH, .2)); o.update(k); yuz(b, 0, 0, s, a=a, **o); q = K['sar']; sarik(b, -4*s, -76*s, 96*s, 60*s, q.get('col', KEMIK), q.get('tepe', KIZIL), tepeh=44*s, n=4, a=a, tohum=o['tohum'])
+    K = KIM[kim]; o = dict(K['y']); o.update(sakalt='yok', biyik=0, yas=0, cat=0, en=1.17, burun=.58, goz=1.3, kasr=kar(K['y'].get('sakal', KAHVE), SIYAH, .2)); o.update(k); yuz(b, 0, 0, s, a=a, **o); q = K['sar']; sarik(b, -4*s, -76*s, 96*s, 60*s, q.get('col', KEMIK), q.get('tepe', KIZIL), tepeh=44*s, n=4, a=a, tohum=o['tohum'])
 __all__ = [n for n in globals() if not n.startswith('__')]
 def _kadro(t, S):
     b = Bez(S); b.parca(tum(), rgb('6a7a6a'), 'keten', 0, 1, 0); A = ['timur', 'yakub', 'mustafa', 'murad', 'karaman', 'sisman', 'evrenos', 'aga', 'hoca', 'imparator', 'oglan', 'schilt', 'schilt2']

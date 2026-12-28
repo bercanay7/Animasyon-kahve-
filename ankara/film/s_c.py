@@ -107,6 +107,7 @@ def c3h(b, t):
     atli(b, 'bayezid', x+170, 980, .78, 1, f, .8, bin=dict(elde=lambda c, p: _sancak(c, p, t), kol_=((20, 40), (70, 20))), ifade=dict(bak=(.8, 0), cat=.5), t=t)
     K = KIM['nedim']; vr = max([math.exp(-(t-q)*7) if t >= q else 0 for q in vurus(t)]+[.8*max(0, math.sin(t*7.4))**6]); adam(b, x-150, 1000, .80, 1, K['kaf'], faz=t*5.6, yur=1., kusak=KIREM, yuzk=dict(K['y'], gul=.9, bak=(.7, 0), agiz=.25), baslik=lambda q: kulah(q, -4, -64, KUL, kurk=rgb('4a3222'), uc=.9, a=-.05), kol1=((-22, 70), (36, 110)), kol2=((60, 60), (120, 90-50*vr)), on=lambda c: davul(c, 34, -262, 62, 0, vr), t=t); b.restore()
 HAYAL = isik_((-.50, -.72, .55), (1.24, 1.12, .92), (.32, .36, .42), (.12, .10, .06), [], (330, 230, 1600, ((255, 246, 200), (200, 220, 190), (90, 140, 160)), (0, .4, 1), .6), 1.0, ruz=.8)
+def T0(): return T_c1()-.1
 def sahne(t, S):
     T = T_c1()
     if t < T+1.15:

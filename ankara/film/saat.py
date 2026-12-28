@@ -17,3 +17,4 @@ def kel(i, s, son=False):
     if KEL.get(i):                                                                     # [[harf konumu, baş, son], ...]
         q = [w for w in KEL[i] if (w[0] < p if son else w[0] <= p)][-1]; return q[2] if son else q[1]
     return a+(b-a)*p/len(m)
+if os.path.exists(os.path.join(YER, 'zaman.json')): yukle(os.path.join(YER, 'zaman.json'))                     # gerçek ses saati; pilot.py kendi tahminini kurar

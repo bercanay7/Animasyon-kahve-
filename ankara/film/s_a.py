@@ -1,5 +1,6 @@
 """A: kanca. Tepe ve mızraklar; sökülen ülke; boş taht; sur; kardeşler; dikilen satır ve ad."""
 from mekan import *
+from erguvan import erguvan
 z_ = lambda i: Z[i][0]
 TP = [(-80, 860), (200, 830), (520, 760), (860, 700), (1180, 716), (1500, 800), (1800, 850), (2000, 880)]
 def _a1_arka(b):
@@ -76,6 +77,8 @@ def _kapi_on(b):
     for i in range(0, 58, 3): b.parca(serit(Q[i:i+3], 50), (rgb('ead9b4'), rgb('b4543a'))[(i//3) % 2], 'keten', 50, 8, 7, dokuH=.4)
     b.kordon(K, ALTIN, 8, h=4)
 def KAPI(d=0): return egri([(792-d, 1140, 's'), (792-d, 700), (808-d, 622-d*.4), (872-d*.6, 560-d*.8), (960, 538-d), (1048+d*.6, 560-d*.8), (1112+d, 622-d*.4), (1128+d, 700), (1128+d, 1140, 's')])
+ERG_YER = ((92, 1012, .92, 3, 1), (330, 1000, .74, 7, -1), (590, 996, .62, 5, 1), (1338, 996, .64, 9, 1), (1600, 1000, .78, 4, -1), (1834, 1012, .94, 6, 1))
+def _erg_dip(b): [erguvan(b, x, y, s, 1., to, 0., yo) for x, y, s, to, yo in ERG_YER]                     # sur dibi; N03 ve O05 aynı yerlere bakar
 def _yol_on(b): P = [(-80, 1000), (500, 985), (960, 978), (1400, 985), (2000, 1000)]; q = tepe(b, P, rgb('8f7a42'), h=52, kabH=22); tarla(b, q, P, 12, rgb('a08a4a'), rgb('7a7038'), 9, 120, .85, .25); b.parca(yol([(800, 972), (1120, 972), (1400, 1140), (520, 1140)], True), rgb('d9bd8c'), 'keten', 64, 20, 8, dokuH=.5); ot(b, np.linspace(20, 1900, 17)+24*np.sin(np.arange(17)*2.3), 1056, 1.3, rgb('6f7434'), 5)
 TX, TY, TZ = 962, 1024, .667                                                              # tahtın sur dünyasındaki yeri: otağdakiyle ekranda üst üste
 def T_a4(): return z_('A04')-1.15
@@ -87,7 +90,7 @@ def a3b(b, t):
     """Sur sabahı; kapının açıklığında boş taht."""
     T, T4 = T_a3(), T_a4(); v, w = sm(t, T, T+2.8), dus_(t, T4, T4+1.15); b.save(); kamera(b, 960, lerp(lerp(760, 590, v), 812, sm(t, T4, T4+1.0)), lerp(1.5, 1.0, v)*(1+4.8*w)); bas(b, 'surarka', _sur_arka, pay=130); bas(b, 'sur', _sur, pay=130)
     b.save(); b.kirp(KAPI(2)); b.parca(KAPI(4), rgb('f0c878'), 'bez', 20, 40, 0, kal=.5, ton=('r', 960, 760, 420, rgb('fff0c8'))); u = sm(t, kel('A03', "İstanbul'u")-.2, kel('A03', "İstanbul'u")+.9); b.isik(KAPI(4), (255, 206, 120), .30+.35*u); [b.isik(yaprak(960, 700, a+.12*math.sin(t*.6), 620, 40), (255, 200, 110), .16*u, 12) for a in np.linspace(.2, 6., 9)]; b.restore()
-    bas(b, 'kapion', _kapi_on, pay=130); bas(b, 'yolon', _yol_on, pay=130); taht(b, TX, TY, TZ, h=70); b.restore(); altin(b, sm(t, T4+.55, T4+1.12))
+    bas(b, 'kapion', _kapi_on, pay=130); bas(b, 'ergdip', _erg_dip, pay=130); bas(b, 'yolon', _yol_on, pay=130); taht(b, TX, TY, TZ, h=70); b.restore(); altin(b, sm(t, T4+.55, T4+1.12))
 def sur_isik(t): L = dict(SABAH); L['nok'] = [(960, 760, 200, 420, (.7, .46, .2))]; return L
 def a3(t, S):
     T = T_a3(); b = Bez(S); a3b(b, t); u = ln(t, T, T+1.05); L = harman(oda_isik(t), sur_isik(t), sm(t, T+.05, T+.95))
@@ -155,4 +158,11 @@ def a4s(t, S):
     b = Bez(S); T = T_a4()+1.12; a4ic(b, t); altin(b, 1-sm(t, T, T+.75)); return b, a4_isik(t), None
 def a5s(t, S): b = Bez(S); a5(b, t); return b, a5_isik(t), None
 def ilk(t, S): b = Bez(S); return b, a1(b, t), None
+def T0(): return 0.
+def sahne(t, S):
+    if t < T_a2(): return ilk(t, S)
+    if t < T_a3(): return a2(t, S)
+    if t < T_a4()+1.12: return a3(t, S)
+    if t < T_a5(): return a4s(t, S)
+    return a5s(t, S)
 __all__ = [n for n in globals() if not n.startswith('__')]
