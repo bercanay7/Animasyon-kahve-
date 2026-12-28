@@ -46,7 +46,7 @@ def f1_kam(t):
     """(cx, cy, z): kafes -> muhafızın yanında -> iki at arası."""
     a, c = sm(t, T_muh()-.55, T_muh()+.65), sm(t, T_ata()-.10, T_ata()+1.35); z = math.exp(lerp(lerp(math.log(KZ*lerp(1.0, .95, sm(t, T_ak(), T_muh()-.5))), math.log(1.95), a), math.log(1.15), c)); cx = lerp(lerp(0, -165, a), -80, c); cy = lerp(lerp(KUT[1], KUT[1]+36, a), 648, c); e = sm(t, T_2()-.45, T_2()+.55); return lerp(cx, -190, e), lerp(cy, KUT[1]+20, e), lerp(z, 1.72, e)
 def f1(b, t):
-    cx, cy, z = f1_kam(t); d = 118*max(0, t-T0()); g = T_ata()+.2; u = sm(t, T_muh()+.55, g); v = sm(t, kel('F01', 'başka')-.1, g+.35); f1_arka(b, t, cx, cy, z, d); b.save(); kamera(b, cx, cy, z); faz = t*4.6; [_koy_at(b, i % 3, 'ti', X, KY_-150+6*(i % 2), t, 1, 1.5, 5, i) for i in range(9) for X in [-1250+330*i+14*(t-T0())] if z < 2.4]; tahtirevan(b, 0, KY_, 1., 1, faz, 1., t, .55, perde=.35); b.save(); b.tasi(0, KY_+2.6*math.sin(2*faz)); b.don(.010*math.sin(2*faz+.6)); kafes(b, t, u, v, (lerp(0, -.7, sm(t, T_muh()+.2, T_muh()+.4)), lerp(0, .55, sm(t, T_muh()-1., T_muh()-.7)*(1-sm(t, T_muh()+.2, T_muh()+.4))))); b.restore()
+    cx, cy, z = f1_kam(t); d = 118*max(0, t-T0()); g = T_ata()+.2; u = sm(t, T_muh()+.55, g); v = sm(t, kel('F01', 'başka')-.1, g+.35); f1_arka(b, t, cx, cy, z, d); b.save(); kamera(b, cx, cy, z); faz = t*4.6; [_koy_at(b, i % 3, 'ti', X, KY_-150+6*(i % 2), t, 1, 1.5, 5, i) for i in range(9) for X in [-1250+330*i+14*(t-T0())] if z < 2.4]; tahtirevan(b, 0, KY_, 1., 1, faz, 1., t, .55, perde=.35); b.save(); b.tasi(0, KY_+2.6*math.sin(2*faz)); b.don(.010*math.sin(2*faz+.6)); PARCA[0] & 2 and kafes(b, t, u, v, (lerp(0, -.7, sm(t, T_muh()+.2, T_muh()+.4)), lerp(0, .55, sm(t, T_muh()-1., T_muh()-.7)*(1-sm(t, T_muh()+.2, T_muh()+.4))))); b.restore()
     [bulut(b, -900+640*i+30*math.sin(t*.4+i)-.5*(d % 1280), KY_+70+12*(i % 2), .8, rgb('b9b4c8'), .5, tohum=i+380, ic=rgb('e0d8e0'), h=60, en=1.6) for i in range(6)] if z < 3 else None; b.restore(); return muhafiz(b, t)
 def f1_isik(t, m):
     if not m: return SAFAK
@@ -204,10 +204,11 @@ def sahne(t, S):
             a = T+.05*((i*3) % 8); u = ln(t, a, a+.30); y = lerp(1220, -520, 1-(1-u)**2); k = sm(t, T+.55, T_ak()); igne(f, 960+cubuk_x(i)*KZ+.0, y, 2400, 0, 48, kar(rgb('dfe3ea'), rgb('6b7388'), k), h=96) if u > 0 else None
         f.restore(); u = sm(t, T+.25, T_ak()); return ustune(b.dizi(), f), harman(s_e.IPL, SAFAK, u), None
     if t < T2+.10: m = f1(b, t); return b, f1_isik(t, m), None
-    if t < T2+.95:                                                                          # kar perdesi: dünyanın arkası değişir, tahtırevan yerinde kalır
-        u = ln(t, T2+.10, T2+.95); f1(b, t); g = Bez(S); q = f2(g, t); return karis(b, g, u, S, 1, t), harman(SAFAK, f2_isik(q), sm(u, .1, .9)), None
+    if t < T2+1.05:                                                                         # sabah ortadan ikiye açılır, atlar kendi yarısıyla gider; tahtırevan yerinde kalır, arkası kış
+        u = ln(t, T2+.10, T2+1.05); q = f2(b, t); g = Bez(S); PARCA[0] = 1; f1(g, t); PARCA[0] = 3; return iki_kanat(b, g, sm(u)**.9, S, t, q), harman(SAFAK, f2_isik(q), sm(u, .1, .9)), None
     if t < T3: q = f2(b, t); return b, f2_isik(q), None
-    if t < T3+.95: u = ln(t, T3, T3+.95); q = f2(b, t); g = Bez(S); f3(g, t); return karis(b, g, u, S, -1, t), harman(f2_isik(q), BAHAR, sm(u, .1, .9)), None
+    if t < T3+1.05:                                                                         # tersi: bahar iki yandan gelir, atlar tahtırevana yanaşır
+        u = ln(t, T3, T3+1.05); q = f2(b, t); g = Bez(S); PARCA[0] = 1; f3(g, t); PARCA[0] = 3; return iki_kanat(b, g, 1-sm(u)**.9, S, t, q), harman(f2_isik(q), BAHAR, sm(u, .1, .9)), None
     if t < T4: f3(b, t); return b, BAHAR, None
     if t < T4+.75:                                                                          # tanıktan yükseliriz: yakın plan aşağı iner, ova açılır
         u = sm(t, T4, T4+.75); b.save(); ufuk(b, t); b.restore(); f = Bez(S, saydam=True); k = u; f.save(); f.tasi(0, 1240*k); yer_on(f, t); f.restore(); return ustune(b.dizi(), f), BAHAR, None
@@ -218,9 +219,17 @@ def sahne(t, S):
 def yer_on(f, t):
     """F03'ün son karesi, ön katman: tanık ve yer (gök yok)."""
     cx, cy, z = f3_kam(min(t, T_4()+.02)); a = T_kv(); f.save(); kamera(f, cx, cy, z); gen(f, 'bhyer', _bh_yer, 5400, 900, .7, -1700, 388); X = KVX+92*(t-a-1.05); f.save(); f.kirp(dik(cx-1200, -400, cx+1400, 1500)); s_d.deve(f, X-1360, KY_+8, .92, 1, t*4.+1, 1., col=rgb('b98650'), t=t, tohum=4); yuk(f, X-1360, KY_-300, 1., 1); tanik(f, t, X-1850, KY_, 1., 1.); f.restore(); f.restore()
-def karis(b, g, u, S, yon, t):
-    """Kar gibi benekli, aşağı inen (yon 1) ya da yukarı kalkan (-1) sınır."""
-    X, Y = izgara(S); e = 150; y0 = lerp(-e-60, H+e+60, u) if yon > 0 else lerp(H+e+60, -e-60, u); n = np.sin(X*.021+2*np.sin(Y*.013))*np.sin(Y*.027+1.7*np.sin(X*.011)); d = (Y-y0)*yon+n*130; m = cv2.GaussianBlur((d < 0).astype(np.float32), (0, 0), 1.6*S)[..., None]; return [np.where(m > .5, q, p) if i == 1 else (p*(1-m)+q*m+.5).astype(np.uint8) for i, (p, q) in enumerate(zip(b.dizi(), g.dizi()))]
+def iki_kanat(b, g, u, S, t, q):
+    """g'nin iki yarısı tahtırevanın ortasından perde gibi açılır (u 0-1), altında b durur; tahtırevanın kutusu hep b'den, en üstte."""
+    cx, cy, z = q[3:]; X = (0-cx)*z+960; A = b.dizi(); G = g.dizi(); w = A[0].shape[1]; x0 = int(round(X*S)); d = int(round(u*(max(X, W-X)+90)*S)); o = [a.copy() for a in A]
+    for p, k in zip(o, G):
+        if x0-d > 0: p[:, :x0-d] = k[:, d:x0]
+        if x0+d < w: p[:, x0+d:] = k[:, x0:w-d]
+    f = Bez(S, saydam=True)
+    if 0 < u < 1:                                                                          # kanatların sırma kenarı ve kıvrımı
+        for k in (-1, 1): e = X+k*d/S; Y = np.linspace(-40, H+40, 14); P = [(e+k*(5+5*math.sin(y*.012+t*6)), y) for y in Y]; f.parca(serit(ornek(P, 60), 26), rgb('7a5a8a') if t < T_2()+3 else rgb('8fa262'), 'atlas', 60, 13, 12); [f.kivrim([(e+k*(40+34*i), -20), (e+k*(46+38*i), H+20)], 20, 12*math.sin(math.pi*min(1, u*1.6))) for i in range(3)]; f.kordon(egri(P, False), ALTIN, 7, h=6)
+    o = ustune(o, f); m = arka_ciz(lambda c: (c.translate(W/2, H/2), c.scale(z, z), c.translate(-cx, KY_-cy), c.drawPath(egri([(-192, -390, 's'), (-120, -430), (0, -462), (120, -430), (192, -390, 's'), (190, -366, 's'), (166, -360, 's'), (168, -88, 's'), (-168, -88, 's'), (-166, -360, 's'), (-190, -366, 's')]), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))), S)[:A[0].shape[0], :w, 0:1]
+    return [np.where(m > .5, a, p) if i == 1 else (p*(1-m)+a*m+.5).astype(np.uint8) for i, (p, a) in enumerate(zip(o, A))]
 kare = kareci(sahne)
 def olay():
     T, (a1, a2, a3) = T0(), T_kat()

@@ -239,8 +239,8 @@ def l5_cam(t): v = sm(t, T_at()+.2, kel('L05', 'başına')); w = sm(t, kel('L05'
 def l5(b, t):
     """A01'in tepesi; üstünde önce taht, sonra at. Son kare filmin ilk karesidir."""
     T = T_l5(); k = 1-(1-ln(t, T, T+1.75))**2.4; A = T_at(); dn = ln(t, A, A+.42); c = math.cos(math.pi*dn); kx = max(.12, abs(c)); dy = 560*(1-k); b.save(); kamera(b, *l5_cam(t)); bas(b, 'a1arka', s_a._a1_arka, 1.4)
-    d = 1-sm(t, T+.2, T+2.1)                                                               # göğün altında bir an otağın kabartısı
-    if d > 0: b.save(); b.tasi(TX4, TY4); b.olc(TS4); [b.kabart(p, 26*d, 26) for p in (_duv(), _cati())]; [b.kivrim([(i*88, -322), (i*93, -160), (i*97, 8)], 20, 12*d) for i in range(-4, 5)]; b.restore(); b.kat(sm(d, .55, 1.)); bas(b, 'l_otT', _otk(YK, True), 1.2); b.restore()
+    q = ln(t, T+.10, T+1.55)                                                             # otağ soluğunu verir, iner; yükselen tepe üstünü örter
+    if q < 1: sy = max(.02, 1-q**1.7*(1+.10*math.sin(q*9)*(1-q))); b.save(); b.tasi(TX4, TY4); b.olc(1+.16*q**1.5, sy); b.don(.02*math.sin(q*7)*(1-q)); b.tasi(-TX4, -TY4); bas(b, 'l_otT', _otk(YK, True), 1.2); b.restore()
     if t < T+1.8: b.save(); b.tasi(0, 260*k); bekleyen(b, t); b.restore()
     mt = lambda q: q; s_a._mizraklar(b, t, 0, A+.35, A+1.6); bas(b, 'a1tepe', s_a._a1_tepe, y=dy, pay=0)
     b.save(); b.tasi(905, dy); b.olc(kx, 1); hu = math.sin(t*1.9)

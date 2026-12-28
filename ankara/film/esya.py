@@ -31,13 +31,16 @@ def cadir(b, x, y, s=1., col=KIZIL, isik=0., tohum=1, tepe=ALTIN):
     k = egri([(-26, 6, 's'), (-14, -98, 's'), (14, -98, 's'), (26, 6, 's')]); b.parca(k, SIYAH if isik <= 0 else kar(SIYAH, SAFRAN, .5), 'bez', 9, 4, 0, kal=.4)
     if isik: b.isik(k, (255, 176, 80), .75*isik, 3); b.isik(egri([(-110, -4), (-100, -110), (100, -110), (110, -4)]), (255, 130, 60), .16*isik, 26)
     b.parca(daire(0, -266, 9), ALTIN, 'sirma', 14, 6, 6, ol=.6); b.restore()
+PARCA = [3]                                                                              # tahtırevanın çizilen parçaları: 1 atlar ve sırıklar, 2 kutu, 3 ikisi (s_f geçişleri ayırır)
 def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, uc=None, perde=0., at1=DORU, at2=KIR, sus=ALTIN, bas=(.05, .10), kalkik=0., aortu=None):
     """İki at arasında, iki uzun sırık üstünde perdeli kutu. uc: perdeden sarkan kumaşın rengi; perde: esinti (0-1); kalkik: öndeki perdenin açılması."""
     sal = 2.6*math.sin(2*faz)*yur; b.save(); b.tasi(x, y); b.olc(s*yon, s)
     def sirik(uzak): P = [(-770, -196+sal*.5), (0, -186+sal), (600, -196+sal*.5)]; p = serit(ornek(P, 30), 13); b.parca(p, kar(KAHVE, SIYAH, .35 if uzak else 0), 'iplik', 4 if uzak else 20, 6, 6); [b.kordon(yol([(X-2, -206), (X+6, -180)]), sus, 6) for X in (-756, -172, 172, 586)] if not uzak else None
-    b.save(); b.tasi(0, -22); b.olc(.985); sirik(1); b.restore()
-    at(b, 385, 0, 1.12, 1, faz, at1, yur=yur*.62, bas=bas[0], boyun=.30, ortu=aortu, dizgin=KIZIL, t=t, tohum=3); at(b, -560, 0, 1.12, 1, faz+2.2, at2, kar(at2, (70, 60, 60), .5) if at2 == KIR else SIYAH, yur=yur*.62, bas=bas[1], boyun=.42, ortu=aortu, dizgin=KIZIL, t=t, tohum=5)
-    sirik(0); b.tasi(0, sal); b.don(.010*math.sin(2*faz+.6)*yur)
+    if PARCA[0] & 1: b.save(); b.tasi(0, -22); b.olc(.985); sirik(1); b.restore()
+    if PARCA[0] & 1: at(b, 385, 0, 1.12, 1, faz, at1, yur=yur*.62, bas=bas[0], boyun=.30, ortu=aortu, dizgin=KIZIL, t=t, tohum=3); at(b, -560, 0, 1.12, 1, faz+2.2, at2, kar(at2, (70, 60, 60), .5) if at2 == KIR else SIYAH, yur=yur*.62, bas=bas[1], boyun=.42, ortu=aortu, dizgin=KIZIL, t=t, tohum=5)
+    if PARCA[0] & 1: sirik(0)
+    if not PARCA[0] & 2: b.restore(); return
+    b.tasi(0, sal); b.don(.010*math.sin(2*faz+.6)*yur)
     g = egri([(-160, -118, 's'), (-154, -394, 's'), (154, -394, 's'), (160, -118, 's'), (0, -108)]); b.parca(g, kar(col, SIYAH, .30), 'kadife', 18, 20, 8, kal=.55)
     # pencere: kafes işi, içinden ışık
     k = dik(-128, -372, 128, -300, 8); b.parca(k, kar(SIYAH, SAFRAN, .25+.5*isik), 'bez', 19, 8, 0, kal=.3); 

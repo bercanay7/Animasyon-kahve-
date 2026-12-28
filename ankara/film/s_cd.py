@@ -153,7 +153,9 @@ def ev_an(x): T = z_('D01'); return float(np.interp(-(x+60), [-2380, -1560, -60,
 def _d1_toz(b):
     r = _r(325); O = []
     for i in range(30): u = i/29.; O.append((60+1750*u+r.uniform(-60, 60), 905-r.uniform(20, 90+210*min(1, u*2.2)), lerp(.42, 1.15, min(1, u*2.2))*r.uniform(.8, 1.15), i))
-    for x, y, s, i in sorted(O, key=lambda q: q[1]): bulut(b, x, y, s, (rgb('d2a066'), rgb('dfb377'), rgb('c4935a'))[i % 3], .72, tohum=i+330, ic=rgb('f3d8a4'), h=36+(i % 5)*3, en=1.0)
+    for x, y, s, i in sorted(O, key=lambda q: q[1]): bulut(b, x, y, s, (rgb('b5703f'), rgb('cf8a4e'), rgb('94523a'))[i % 3], .90, tohum=i+330, ic=rgb('f0c080'), h=36+(i % 5)*3, en=1.0)
+def _d1_toz2(b):
+    r = _r(326); [bulut(b, 760+150*i+r.uniform(-30, 30), 800+r.uniform(-16, 22), r.uniform(.42, .66), (rgb('cf8a4e'), rgb('b5703f'))[i % 2], .92, tohum=i+390, ic=rgb('f0c080'), h=44, en=1.2) for i in range(11)]
 def t_cad(): return z_('D02')-.55
 CB, CT = (330, 812, 1.95), (1590, 812, 1.95)                                             # Bayezid'in ve Timur'un otağı
 KAC = ((rgb('8a6a2e'), 0), (rgb('5f7f3f'), 1), (rgb('8a4a6a'), 2))
@@ -190,7 +192,11 @@ def d1(b, t):
     # toz evlerin üstünden geçer, Timur tozun önünde ağır ağır yürür
     if T < t < tc+1.6: inc = 1-.22*sm(t, T+2.4, T+4.6); bas(b, 'd1toz', _d1_toz, x=xd, y=14*math.sin(t*1.3), a=.92*sa*inc, pay=430)
     g = ln(t, T-.6, tc+.4); X = lerp(2290, 1500, g**.6)
-    if T-.6 < t < tc+1.0: b.save(); b.tasi(X, 886); b.olc(-1.02, 1.02); at(b, 0, 0, 1, 1, (2420-X)*.017, col=rgb('5a4a48'), yele=SIYAH, yur=.8, ortu=rgb('24405a'), t=t, tohum=8, dizgin=ALTIN); K = KIM['timur']; binici(b, dict(K['y'], bak=(.6, .05), kas=.1, goz=.78*kirp_goz(t, 127.9, 129.8)), bork, kaf=K['kaf'], kusak=K['kusak'], kurk=K['kurk'], pelerin=rgb('3a2a3a'), ruz=1.2, faz=(2420-X)*.017, t=t); b.restore()
+    if T-.2 < t < tc+1.0:                                                                 # arkasındaki atlılar tozun içinden belirir
+        import s_d; b.kat(1-sm(t, tc-.35, tc+.45))
+        for i in range(9): xi = X-520+165*i+lerp(1100, 0, sm(t, T+.2+.12*i, T+3.2)); s_d.suvari(b, xi, 742+9*(i % 3), .60, -1, t*6+i, .8*sa, 0, 0, t, i % 3) if xi < 2350 and t < tc+.45 else None
+        b.restore(); bas(b, 'd1toz2', _d1_toz2, x=lerp(1500, 0, g**.6), y=9*math.sin(t*1.1+1), a=.95*sa, pay=430)
+    if T-.6 < t < tc+1.0: b.kat(1-sm(t, tc+.5, tc+.95)); b.save(); b.tasi(X, 886); b.olc(-1.02, 1.02); at(b, 0, 0, 1, 1, (2420-X)*.017, col=rgb('5a4a48'), yele=SIYAH, yur=.8, ortu=rgb('24405a'), t=t, tohum=8, dizgin=ALTIN); K = KIM['timur']; binici(b, dict(K['y'], bak=(.6, .05), kas=.1, goz=.78*kirp_goz(t, 127.9, 129.8)), bork, kaf=K['kaf'], kusak=K['kusak'], kurk=K['kurk'], pelerin=rgb('3a2a3a'), ruz=1.2, faz=(2420-X)*.017, t=t); b.restore(); b.restore()
     if T+.4 < t < tc+.9:
         for i in range(7): u = (t*.9+i*.143) % 1; bulut(b, X+90+330*u, 925-60*u, .20+.34*u, rgb('dcae72'), .7*(1-u)*sa, tohum=i+350, ic=rgb('f3d8a4'), h=70)
     if t > tc:
