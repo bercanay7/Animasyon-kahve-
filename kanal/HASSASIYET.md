@@ -185,3 +185,9 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Yatay altın çizgi + dikey dökülen altın:** haç. Dökülen altın kaba girince çizgi kabın dışına taşmaz.
 - **Baş üstünde kalkan ya da başta duran el:** selam okunmasın diye el tacı kenarından tutar, takınca yüzden uzaklaşır; mızrak tutan yumruk mızrağı görünür biçimde kavrar.
 - **Aynı yerde yavaş karışan iki yüz:** çift başlı görüntü. Yüz değişecekse birkaç karede, örten bir şeyin (su, damla) arkasında değişir.
+
+## Ankara Savaşı (28 Aralık 2026; hepsi tam boy karede doğrulandı ve düzeltildi)
+- **Tepeden bakılan sarıklı insan:** iç içe iki daire, hedef tahtası; at sırtında kuş. Sarığın katları sarmal çizilir, atın sağrısı, yelesi ve kulakları görünür.
+- **Boş renkli kaftanın ak V yakası:** iç çamaşırı. Kaftan bir örtünün altından kısmen görünür, yaka sırmalı ve kapalı olur.
+- **Koyu giyside ak kuşak ile ak gömlek açıklığı:** haç. Kuşak renkli olur.
+- **Yüz yıkayan ya da su içen iki el:** tek karede dua. Suyun damladığı an karede kalırsa doğru okunur.

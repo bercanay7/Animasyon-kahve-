@@ -15,3 +15,6 @@
 - **Aynı renkteki toz sahneyi tek renge indiriyordu.** Koyu ve sıcak iki katman ile tozun içinden beliren atlılar sahneyi açtı.
 - **Küsuratlı ölçekte bir piksel yuvarlama farkı kaba çizimi üç kez durdurdu.** Kök `bez.py` içindeki `int` idi, `round` oldu. Ders: çökme çağrının olduğu yerde değil kökünde düzeltilir, uzun çizimden önce her parçadan dörder kare denenir (yarım dakika).
 - **Karışarak geçen iki dünya yama yama görünüyordu.** Ortak nesne (tahtırevan) ortada kalıp iki dünya perde gibi iki yana açılınca temizlendi.
+- **"Şu saniyeden sonra çiz" diyen her satır bir sıçrama.** Kaba filmde kare farkı 819 aday verdi, yirmi üçü gerçekti: tek karede beliren kale, kaybolan muhafızlar, yer değiştiren maiyet, satır başına ışınlanan el. Hiçbiri tek tek karelere bakarken görünmemişti, çünkü iki kare de kendi başına doğruydu. Ders: her şeyin bir gelişi ve bir gidişi olur (yerden kabarır, kadrajın dışından girer, kapının içinden çıkar); sahne yazılırken `if t >` satırının yanına nasıl geldiği de yazılır. Tarama kaba filmde yapılır, son çizimden sonra değil.
+- **Dönen önderin arkasındaki asker de dönmeli.** Önder yavaşça döner, arkasındakiler tek karede öteki yana geçerdi; artık yürüyerek geçiyorlar.
+- **Son kare tekrarı değil, son hareket:** iki yerde bir buçuk saniye boyunca hiçbir şey kıpırdamıyordu. Kumaşın kendi dalgası yetti.

@@ -247,7 +247,7 @@ def sofra_ust(t, S, cic=None, kb=None, tab=None, yama=None, el_=True):
         x, y = yama_say(U, MX, MY, 2, n, 150, 84, 5)
         if yama is None and t < z_('I06')+1.9: g = sm(t, z_('I06')+.8, z_('I06')+1.4); igne(U, x+560*g, y-380*g+6*math.sin(t*20)*(n[1] < 1), 330, .75, 12, (238, 232, 216), h=70, ip_=KIZIL)
     return ustune(A, U)
-SOFRA_UST = isik_((-.48, -.62, .60), (1.20, 1.10, .92), (.36, .36, .40), (.10, .09, .08), [], (700, 200, 1700, ((255, 244, 214), (240, 214, 170), (180, 150, 130)), (0, .5, 1), .28), .98, ruz=.10, parla=.4)
+SOFRA_UST = isik_((-.48, -.62, .60), (1.20, 1.10, .92), (.36, .36, .40), (.10, .09, .08), [], (700, 200, 1700, ((255, 244, 214), (240, 214, 170), (180, 150, 130)), (0, .5, 1), .28), .98, ruz=.34, parla=.4)
 SAFAK = isik_((.46, -.66, .56), (1.02, .92, .90), (.32, .36, .48), (.10, .10, .12), [], (1500, 200, 1500, ((255, 226, 200), (210, 200, 220), (130, 140, 190)), (0, .4, 1), .35), 1.0, ruz=.35)
 def kacis(b, t):
     """Gece: karda kızıl atlı."""
@@ -313,5 +313,5 @@ def yelken_gir(b, t, S):
     return ustune(A, U), harman(L0, SOFRA_L, sm(t, T+.6, T+1.7)), None
 kare = kareci(sahne)
 def olay():
-    O = [(T0(), 'yelken', .8, 1.6), (z_('I01')-.3, 'kopuz_sofra', .7, 7.), (z_('I01')+.7, 'kahkaha', .5, 1.4), (T_('I01', "Bursa'yı")-.1, 'tabak', .7, .3), (T_('I01', "Ankara'yı")-.1, 'tabak', .7, .3), (T_2(), 'deniz', .6, 8.), (T_('I02', 'yolladı')-.4, 'kayik', .6, 4.), (T_3()-.1, 'ruzgar', .8, 10.), (T_3()+.3, 'at_kos', .8, 2.6), (T_('I03', 'yenildi')-.05, 'dusus', .8, .5), (T_('I03', 'kışında')-.3, 'ordu_yuru', .8, 3.4), (T_hm()+.2, 'hamam', .6, 10.), (T_('I04', 'yoldurdu')+.02, 'yolma', .9, .4), (T_('I04', 'yoldurdu')+1.1, 'damla', .6, .4), (T_5()+.1, 'at_kos', .8, 1.4), (T_ko()+.2, 'kalabalik', .6, 3.), (T_or()-.4, 'kar_ortu', .9, 3.)]; Tb = T_or()+2.05; return O+[(Tb+.55+.09*i, 'tabak', .5, .25) for i in range(len(TAB))]+[(Tb+1.0, 'bez_oksa', .7, 1.1), (Tb+2.0, 'igne_hizli', .5, 1.4)]+[(z_('I06')-.30+.42*i, 'igne', .7, .25) for i in range(2)]
+    O = [(T0(), 'yelken', .8, 1.6), (z_('I01')-.3, 'kopuz_sofra', .7, 7.), (z_('I01')+.7, 'kahkaha', .5, 1.4), (T_('I01', "Bursa'yı")-.1, 'tabak', .7, .3), (T_('I01', "Ankara'yı")-.1, 'tabak', .7, .3), (T_2(), 'deniz', .6, 8.), (T_('I02', 'yolladı')-.4, 'kayik', .6, 4.), (T_3()-.1, 'ruzgar', .8, 10.), (T_3()+.3, 'at_kos', .8, 2.6), (T_('I03', 'yenildi')-.05, 'dusus', .8, .5), (T_('I03', 'kışında')-1.2, 'ordu_yuru', .8, 4.3), (T_hm()+.2, 'hamam', .6, 10.), (T_('I04', 'yoldurdu')+.02, 'yolma', .9, .4), (T_('I04', 'yoldurdu')+1.1, 'damla', .6, .4), (T_5()+.1, 'at_kos', .8, 1.4), (T_ko()+.2, 'kalabalik', .6, 3.), (T_or()-.4, 'kar_ortu', .9, 3.)]; Tb = T_or()+2.05; return O+[(Tb+.55+.09*i, 'tabak', .5, .25) for i in range(len(TAB))]+[(Tb+1.0, 'bez_oksa', .7, 1.1), (Tb+2.0, 'igne_hizli', .5, 1.4)]+[(z_('I06')-.30+.42*i, 'igne', .7, .25) for i in range(2)]
 __all__ = [n for n in globals() if not n.startswith('__')]
