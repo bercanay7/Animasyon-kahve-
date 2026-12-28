@@ -152,6 +152,10 @@ def sahne(t, S):
     if t < y2: c1g(b, t); f = sm(t, y2-.16, y2-.02); b.isik(tum(), (210, 220, 255), f*.95); return b, firtina_isik(t), None
     Th, Ts = T_h(), T_hs(); L = c2_isik(t); d = None; V = [q for q in vurus(t) if 0 <= t-q < .9]
     if V and not T_b() <= t < T_d(): q = t-max(V); y_ = not (T_d() <= t < Th+.1 or Ts+.3 < t < Ts+.7); d = halka(S, 1000 if y_ else 960, 880 if y_ else 560, 60+1500*q, 15*math.exp(-q*3.2))
+    for T_s, y_ in ((T_b(), -1), (T_d(), 1)):                                              # karşı açıya kesmeyle değil, başını çevirir gibi geçilir
+        if abs(t-T_s) < .18:
+            from ortak import savur
+            q = Bez(S); c2t(q, t); I = isikla(q, TERS, t, S); q = Bez(S); c2(q, t, None if y_ < 0 else d_kam(max(t, T_d()))); J = isikla(q, L, t, S); return (savur(J, I, (t-T_s+.18)/.36, -1) if y_ < 0 else savur(I, J, (t-T_s+.18)/.36, 1)), None, None
     if T_b() <= t < T_d(): c2t(b, t); return b, TERS, None
     if T_d() <= t < Th: c2(b, t, d_kam(t)); return b, L, d
     if Th <= t < Th+.95:                                                                   # deri davuldan kalkar, küçülüp güneş olur; kasnağın içinde hayal açılır
@@ -165,6 +169,7 @@ def sahne(t, S):
     c2(b, t); f = 1-sm(t, y2, y2+.30)
     if f > 0: b.isik(tum(), (210, 220, 255), f*.95)
     return b, L, d
+kare = None if False else __import__("ortak").kareci(sahne)
 def olay():
     T = T_c1(); return [(T-.05, 'yele', .4, .6), (T+.1, 'sirma_ugultu', .4, 2.0), (T+1.1, 'yagmur', .6, 6.), (t_cak()-.08, 'yildirim', 1., 2.6), (t_cak()+.05, 'at_kisner', .7, 1.2), (T_c2()+.1, 'cadir_iner', .6, 1.), (kel('C02', 'bir sürü')-.3, 'kumas_acilir', .5, 1.6), (kel('C02', 'korkudan')-.1, 'kumas_kalkar', .5, .8), (kel('C02', 'korkudan')+.1, 'kumas_duser', .5, .5)]+[(q, 'davul', .8, .8) for q in sorted(vurus(0))]+[(T_h()+.1, 'deri_kalkar', .5, .8), (T_h()+.5, 'nal_yavas', .35, 2.4)]
 __all__ = [n for n in globals() if not n.startswith('__')]

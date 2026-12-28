@@ -8,7 +8,7 @@ KIM = {
  'suleyman': dict(y=_y(sakal=rgb('1e1416'), sakalt='kisa', sboy=.85, ten=rgb('dba67c'), en=1.13, goz=.74, burun=.95, biyik=1.15, tohum=2), sar=dict(en=168, boy=104, col=rgb('f2e6d0'), tepe=SUL, tepeh=74, seritr=ALTIN), kaf=SUL, kusak=SAFRAN),
  'isa': dict(y=_y(sakal=rgb('b0793e'), sakalt='sivri', sboy=.95, ten=rgb('ecc4a0'), en=.87, burun=1.45, kas=.35, tohum=3), sar=dict(en=126, boy=112, col=rgb('dfe4ec'), tepe=ISA, tepeh=96, n=4), kaf=ISA, kusak=GOK),
  'musa': dict(y=_y(sakal=rgb('2b1912'), sakalt='yok', biyik=1.5, ten=rgb('b97b4e'), en=1.0, burun=1.1, cat=.55, tohum=4, kasr=rgb('1c0e0a')), sar=dict(en=140, boy=84, col=rgb('ecd9a8'), tepe=MUS, tepeh=60, n=4), kaf=MUS, kusak=KIREM),
- 'mehmed': dict(y=_y(sakal=rgb('6e3d1e'), sakalt='kisa', sboy=.32, biyik=.62, ten=rgb('efc7a4'), en=.95, burun=.72, goz=1.06, tohum=5), sar=dict(en=146, boy=96, tas=FIL, col=rgb('f8f1e0'), tepe=MEH, tepeh=44), kaf=MEH, kusak=FIL),
+ 'mehmed': dict(y=_y(sakal=rgb('6e3d1e'), sakalt='kisa', sboy=.32, biyik=.62, ten=rgb('efc7a4'), en=.95, burun=.72, goz=1.06, tohum=5), sar=dict(en=146, boy=96, tas=FIL, col=rgb('f8f1e0'), tepe=MEH, tepeh=44), kaf=MEH, kusak=ALTIN),
  'nedim': dict(y=_y(sakal=rgb('8a8178'), sakalt='sivri', sboy=.42, biyik=.7, ten=rgb('c98a60'), en=1.12, burun=1.5, goz=1.1, yas=.7, tohum=6), kaf=TURKU, kusak=KIREM),
 }
 def baslik_(kim):

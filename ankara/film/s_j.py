@@ -92,7 +92,7 @@ def j3(t, S):
         if 0 < u < 1.0: x, y = lerp(690, 1440, sm(u)), 800+56*i+20*u; k = BEY[i][3]; kucuk_kayik(U, x, y, .60, 1, t+i, k, min(1, u*6)*(1-sm(u, .94, 1.)))
     say = [sm(t, a+1.75+.62*i-.15, a+1.75+.62*i+.25) for i in range(3)]
     for i in range(3):
-        if say[i] > 0: k = BEY[i][3]; x = 1900-105*i; U.kat(say[i]); adam(U, x, 905+20*i, .46, -1, k['kaf'], kusak=KEMIK, yuzk=dict(k['yk'], bak=(.8, 0)), baslik=lambda c, k=k: sarik(c, -6, -76, 118, 84, col=rgb('f0e6d0'), tepe=k['sar'], tepeh=46, n=5, tohum=k['yk']['tohum']), tohum=k['yk']['tohum'], t=t); U.restore()
+        if say[i] > 0: k = BEY[i][3]; x = 1900-105*i; U.kat(say[i]); adam(U, x, 905+20*i, .46, -1, k['kaf'], kusak=(KIREM, HARDAL, KIZIL)[i % 3], yuzk=dict(k['yk'], bak=(.8, 0)), baslik=lambda c, k=k: sarik(c, -6, -76, 118, 84, col=rgb('f0e6d0'), tepe=k['sar'], tepeh=46, n=5, tohum=k['yk']['tohum']), tohum=k['yk']['tohum'], t=t); U.restore()
     # Musa'nın eri: kuşatma
     kz = sm(t, ku-1.1, ku-.1)
     if kz > 0:
@@ -109,7 +109,7 @@ def j3(t, S):
     if ind > .98 and t < gm+1.4: u = t-(gm+.10); d = alan(S, lambda X, Y: 20*np.exp(-u*2.)*np.sin((np.hypot(X-gx0, (Y-gy0-10)*2.4)-430*u)/26.)*np.exp(-((np.hypot(X-gx0, (Y-gy0-10)*2.4)-430*u)/90.)**2)); A = yuk_ekle(A, d)
     return A
 def kucuk_kayik(b, x, y, s, yon, t, k, a=1.):
-    b.kat(a); b.save(); b.tasi(x, y+4*math.sin(t*1.7)); b.don(.03*math.sin(t*1.5)); b.olc(s*yon, s); b.save(); b.kirp(yol([(-900, -1400), (900, -1400), (900, 20), (-900, 20)], True)); adam(b, 0, 130, .86, 1, k['kaf'], kusak=KEMIK, yuzk=dict(k['yk'], bak=(.8, 0), kas=.3), baslik=lambda c: sarik(c, -6, -76, 118, 84, col=rgb('f0e6d0'), tepe=k['sar'], tepeh=46, n=5, tohum=k['yk']['tohum']), tohum=k['yk']['tohum'], t=t); b.restore()
+    b.kat(a); b.save(); b.tasi(x, y+4*math.sin(t*1.7)); b.don(.03*math.sin(t*1.5)); b.olc(s*yon, s); b.save(); b.kirp(yol([(-900, -1400), (900, -1400), (900, 20), (-900, 20)], True)); adam(b, 0, 130, .86, 1, k['kaf'], kusak=HARDAL, yuzk=dict(k['yk'], bak=(.8, 0), kas=.3), baslik=lambda c: sarik(c, -6, -76, 118, 84, col=rgb('f0e6d0'), tepe=k['sar'], tepeh=46, n=5, tohum=k['yk']['tohum']), tohum=k['yk']['tohum'], t=t); b.restore()
     g = egri([(-230, -56, 's'), (-120, -26), (0, -16), (120, -26), (230, -64, 's'), (180, 14), (90, 44), (-90, 44), (-180, 14)]); b.parca(g, rgb('7a4a2c'), 'iplik', 60, 30, 20, aci=.02); b.kordon(egri([(-230, -56), (-120, -26), (0, -16), (120, -26), (230, -64)], False), ALTIN, 8, h=5); b.ip(egri([(-250, 44), (0, 58), (250, 40)], False), rgb('eef6f4'), 8, .9, 5., .5); b.restore(); b.restore()
 BOGAZ_L = isik_((-.42, -.72, .56), (1.24, 1.10, .88), (.33, .37, .43), (.12, .10, .07), [], (1000, 200, 1600, ((255, 246, 210), (210, 220, 200), (110, 150, 170)), (0, .4, 1), .5), 1.02, ruz=.5, parla=.7)
 # ---- J04: çamur

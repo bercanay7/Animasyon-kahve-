@@ -37,7 +37,7 @@ def kopuz(b, x, y, a, s=1., tel=0.):
 SAIR = dict(sakal=rgb('8a7a6a'), sakalt='sivri', sboy=.6, ten=rgb('d8a67e'), en=.92, burun=1.3, tohum=81)
 SAZ = dict(sakal=rgb('3a241a'), sakalt='kisa', sboy=.5, ten=rgb('b98058'), en=1.05, burun=1.0, tohum=82)
 def misafir(b, x, y, s, yon, kaf, yk, sar, **k):
-    b.save(); b.tasi(x, y); b.olc(yon, 1); bust(b, 0, 0, s, 1, kaf, None, None, cap=kar(kaf, FIL, .5), kusak=KEMIK, uz=520, tohum=yk['tohum']); yuz(b, 0, 0, s, **dict(yk, **k)); sarik(b, -6*s, -76*s, 118*s, 84*s, col=rgb('f0e6d0'), tepe=sar, tepeh=46*s, n=5, tohum=yk['tohum']); b.restore()
+    b.save(); b.tasi(x, y); b.olc(yon, 1); bust(b, 0, 0, s, 1, kaf, None, None, cap=kar(kaf, FIL, .5), kusak=HARDAL, uz=520, tohum=yk['tohum']); yuz(b, 0, 0, s, **dict(yk, **k)); sarik(b, -6*s, -76*s, 118*s, 84*s, col=rgb('f0e6d0'), tepe=sar, tepeh=46*s, n=5, tohum=yk['tohum']); b.restore()
 def sehir_tabak(b, x, y, s, ne, t):
     """Tabağa konmuş küçük şehir: 0 Bursa (dağlı), 1 Ankara (kaleli)."""
     b.save(); b.tasi(x, y); b.olc(s); b.parca(egri([(-170, -8, 's'), (170, -8, 's'), (106, 34), (0, 44), (-106, 34)]), rgb('b8763a'), 'sirma', 96, 16, 12); b.kordon(yol([(-170, -8), (170, -8)]), ALTIN, 9, h=5)

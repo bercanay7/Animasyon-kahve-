@@ -161,7 +161,7 @@ def kacak(b, x, y, s, yon, i, t, yur=1.):
     """Sırtında bohça, geriye bakarak kaçan bey."""
     c = (rgb('8a6a2e'), rgb('5f7f3f'), rgb('8a4a6a'), rgb('3f6a8a'), rgb('a0522d'))[i % 5]; yk = dict(sakal=(rgb('3a261a'), rgb('9a9286'), rgb('6a4326'))[i % 3], sakalt=('kisa', 'sivri', 'top')[i % 3], sboy=.5, ten=(rgb('d6a274'), rgb('c98f64'), rgb('e0b48c'))[i % 3], en=(1.1, .92, 1.)[i % 3], burun=(1., 1.4, 1.2)[i % 3], goz=1.15, bak=(-.8, 0), kas=.8, cat=-.4, agiz=.25, tohum=50+i)
     def arka(q): b.parca(daire(-92, -330, 62, 56), kar(c, KEMIK, .45), 'kece', 2, 30, 22); b.kordon(egri([(-120, -384), (-92, -400), (-60, -380)], False), KAHVE, 6, met=0)
-    adam(b, x, y-10*abs(math.sin(t*9+i))*yur*s, s, yon, c, kusak=KEMIK, yuzk=yk, baslik=(lambda q: sarik(q, -6, -76, 104, 72, KEMIK, kar(c, SIYAH, .2), tepeh=40, n=4, tohum=i+3)) if i % 2 else (lambda q: bork(q, False, kar(c, KEMIK, .3))), faz=t*9+i, yur=1.35*yur, egil=.16*yur, arka=arka, kol1=((-30, 66), (30, 40)), kol2=((44, 60), (90, 84)), t=t, tohum=i)
+    adam(b, x, y-10*abs(math.sin(t*9+i))*yur*s, s, yon, c, kusak=(HARDAL, KIREM, TURKU, KIZIL)[i % 4], yuzk=yk, baslik=(lambda q: sarik(q, -6, -76, 104, 72, KEMIK, kar(c, SIYAH, .2), tepeh=40, n=4, tohum=i+3)) if i % 2 else (lambda q: bork(q, False, kar(c, KEMIK, .3))), faz=t*9+i, yur=1.35*yur, egil=.16*yur, arka=arka, kol1=((-30, 66), (30, 40)), kol2=((44, 60), (90, 84)), t=t, tohum=i)
 def mektup_an():
     a = kel('D02', 'istedi')-.75; c = kel('D02', 'vermedi'); return [(a, a+.62), (a+.95, a+1.45), (c-.62, c-.20), (c+.08, c+.42)]
 def t_sap(): return mektup_an()[-1][1]
