@@ -23,7 +23,7 @@ def kare_f1(t):
     a, b = Z['F01']; t0 = T10(); cx, cy, z = kam(t, (AX, AY_, .62), [(a-1.2, a+.8, AX, AY_, ZK)]); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t
     for j in range(d.n[0]):
         for i in range(d.n[1]): karo(c, d, j, i, GEC if (i+d.i0+j+d.j0) % 2 else kar(GEC, LAC, .35))
-    for i in range(110): x, y = AX-2700+(i*911) % 5400, AY_-1600+(i*577) % 3200; yildiz(c, x, y, 11+i % 5*3, a=.45+.45*math.sin(t*1.4+i))
+    for i in range(110): x, y = AX-2700+(i*911) % 5400, AY_-1600+(i*577) % 3200; yildiz(c, x, y, 11+i % 5*3, a=(.45+.45*math.sin(t*1.4+i))*sm(t, a-1.5, a-.7))
     u = sm(t, a-1.5, a-.3); cc = .985*sm(t, b-.35, t0+.1)**1.25; e = 1.9*sm(t, b-.35, t0+.1)
     if u < 1: p = ay_kemer(u); c.drawPath(p, dolgu(kar((250, 244, 222), VR[6], u))); c.drawPath(p, kalem(kar(SOL, TAH, u), 20-6*u)); [c.drawCircle(AX+dx*AR, AY_+dy*AR, q*AR, dolgu((222, 214, 190), .7*(1-min(1, u*2)))) for dx, dy, q in ((-.36, -.28, .19), (.30, .22, .26), (.18, -.50, .10), (-.44, .40, .11), (.52, -.22, .08))]
     if t > a-.55: kemerler(c, t, cc, e, lambda i: (yayl(t, a-.5+.27*(5-i), .5), sm(t, a-.5+.27*(5-i), a-.3+.27*(5-i))))

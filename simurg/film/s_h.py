@@ -110,7 +110,7 @@ def kare_h(t):
     if t < dn+1.6: sahne(c, d, t); kiri_hep(c, t); kuslar(c, t, False); pr = sm(t, AYt, AYt+.5); pr > 0 and cerceve(c, pr); kuslar(c, t, True)
     if t > dn: buyuk_sahne(k, t, dn)
     U = c if t < dn-.4 else k.ust()
-    if t < tp+.6: perdeler(c, t, AYX, HY)
+    if t < tp+.6: e_ = sm(t, s_g.T11()+.2, s_g.T11()+1.5); perdeler(c, t, AYX, HY-504*(1-e_), 3.428+(2.40-3.428)*e_)     # kapıdaki perdenin tam üstüne oturur, sonra yerine çekilir
     if t > AYt-.1 and t < AYt+4:                                                         # aynanın ilk parlayışı
         g = sm(t, AYt, AYt+.45)*(1-sm(t, AYt+1.0, AYt+2.8)); s_g.isik_kutle(c, AYX+600, HY, 1500, g, (255, 238, 180)); d.guc = .9+1.2*g; f = t-AYt; dalga_kit(d, AYX+600, HY, f, 1300, .2)
     if t >= varis(KN):

@@ -27,10 +27,10 @@ def sec(t):
 def kare(t, S=1.):
     im = sec(t).pisir(); q = s_e.T7()-.35
     if q < t < q+.35: im = kat(im, s_f0.kare_f0(t).pisir(), (t-q)/.35)
-    q = s_f1.T10()-.02
+    q = s_f1.T10()
     if q-.30 < t < q: im = kat(im, s_f1.kare_f2(t).pisir(), (t-q+.30)/.30)
-    q = s_g.T11()-.02
-    if q-.40 < t < q: im = kat(im, s_h.kare_h(t).pisir(), (t-q+.40)/.40)
+    q = s_g.T11()
+    if q <= t < q+.35: im = kat(s_g.kare_g(t).pisir(), im, (t-q)/.35)                    # perde üst üste oturur; yalnız derzler değişir
     if S != 1.: import cv2; im = cv2.resize(im, (int(1920*S), int(1080*S)), interpolation=cv2.INTER_AREA)
     return im
 if __name__ == '__main__': print({k: v for k, v in Z.items()}, SON)

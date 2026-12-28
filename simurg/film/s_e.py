@@ -69,7 +69,7 @@ def sayfa(c, d, t):                                                             
         P = [(float(x), y+9*math.sin(x*.095+i*2)+5*math.sin(x*.23+i)) for x in X[:n]]; c.drawPath(yol(P), kalem(TAH, 6.5, g*(.85 if not us else .9)))
 def ilk_kare(c): pass
 def kam_e():
-    e = Z['E01']; yl = kel('E01', 'Yolu'); gx, gy = goz_yeri(0); return [(Z['D06'][0]-2.4, Z['D06'][0]-.4, 840, 3340, .50), (Z['D06'][1]+.05, Z['D07'][0]+.9, -290, YZ-150, 1.55), (Z['D08'][0]-1.2, Z['D08'][0]+.2, -160, YZ-190, 1.36), (Z['D08'][1]+.1, e[0]+.5, KZ[0]+40, YZ-120, 1.8), (yl-.5, yl+.7, gx, gy, 4.6), (Z['E01'][1]-.75, Z['E01'][1]+.95, gx, gy, 480.)]
+    e = Z['E01']; yl = kel('E01', 'Yolu'); gx, gy = goz_yeri(0); return [(T6()+2.3, T6()+4.2, 840, 3340, .50), (Z['D06'][1]+.05, Z['D07'][0]+.9, -290, YZ-150, 1.55), (Z['D08'][0]-1.2, Z['D08'][0]+.2, -160, YZ-190, 1.36), (Z['D08'][1]+.1, e[0]+.5, KZ[0]+40, YZ-120, 1.8), (yl-.5, yl+.7, gx, gy, 4.6), (Z['E01'][1]-.75, Z['E01'][1]+.95, gx, gy, 480.)]
 def T6(): return Z['D06'][0]-2.5                                                          # denizden panolara geçiş başı
 def T7(): return Z['E01'][1]+.95                                                          # göz bebeği kareyi doldurur
 def sahne(c, d, t):

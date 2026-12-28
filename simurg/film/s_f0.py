@@ -27,8 +27,8 @@ def sel(c, t, cx, cy, z, g, on=True):                                           
         if q <= 0: continue
         Y2 += (1-yay(q))*1500/z; X2 -= (1-yay(q))*900/z; kx, ky = cx-40/z, cy+40/z; dx, dy = X2-kx, (Y2-ky)*1.25; rr = math.hypot(dx, dy)+1; R0 = (250+90*s)/z; X2, Y2 = (kx+dx/rr*(R0+rr*.45), ky+dy/rr*(R0+rr*.45)/1.25) if rr < R0/.55 else (X2, Y2); bas(c, ucan(TURL[tr % len(TURL)], t*(2.5+.5*h)+f), X2, Y2, s*.55/z*(1.15 if on else 1.), 1, 1, -.12-.10*math.cos(X*2.6+t*.5))
 AY = (6200., 1500., 560.)                                                                 # ayın yeri ve yarıçapı (duvar)
-def ay(c, x, y, r, a=1.):
-    for k, q in ((1.5, .10), (1.22, .16)): c.drawCircle(x, y, r*k, dolgu(SOL, a*q))
+def ay(c, x, y, r, a=1., hl=1.):
+    for k, q in ((1.5, .10), (1.22, .16)): c.drawCircle(x, y, r*k, dolgu(SOL, a*q*hl))
     c.drawCircle(x, y, r, dolgu((250, 244, 222), a)); c.drawCircle(x, y, r, kalem(SOL, r*.035, a)); [c.drawCircle(x+dx*r, y+dy*r, q*r, dolgu((222, 214, 190), a*.7)) for dx, dy, q in ((-.36, -.28, .19), (.30, .22, .26), (.18, -.50, .10), (-.44, .40, .11), (.52, -.22, .08))]
 _g = np.random.default_rng(5); GOL = [(_g.uniform(0, 1), _g.normal(0, .55), _g.uniform(.75, 1.7), _g.uniform(0, 1), int(_g.integers(0, 99)), _g.uniform(.8, 1.25)) for _ in range(210)]
 def golgeler(c, t):                                                                       # kuş gölgeleri ayın üstünden geçer; arttıkça ay kararır
@@ -62,9 +62,9 @@ def kare_f0(t):
                 ku.append((X, Y, u, tr, h, o)); d.egx[j, i] += .11*math.exp(-u*3)*math.sin(u*10)
     if t > gb: gok(c, d, t, lambda X, Y: gb+max(0, (6000-X)/9000+(Y-1000)/5200)*1.0+max(0, X-KUCX)/7000)
     if t > gb+.5:
-        for i in range(90): x, y = 600+(i*911) % 8200, -600+(i*577) % 3900; a = sm(t, gb+1, gb+2); math.hypot(x-AY[0], y-AY[1]) > AY[2]*1.3 and yildiz(c, x, y, 13+i % 5*3, a=a*(.45+.45*math.sin(t*1.4+i)))
-        ag = sm(t, gb+.6, gb+1.8); ay(c, *AY, ag); golgeler(c, t)
-        for i, (dx, dy, s, yn) in enumerate(((-1500, 700, 330, 1), (1250, -500, 300, -1), (-2300, -300, 300, 1), (900, 820, 360, 1), (-3400, 800, 330, -1))): bulut(c, AY[0]+dx+30*math.sin(t*.3+i), AY[1]+dy, s, (SOL, AK, TUR)[i % 3], sm(t, gb+.8+.2*i, gb+1.8+.2*i), yn)
+        for i in range(90): x, y = 600+(i*911) % 8200, -600+(i*577) % 3900; a = sm(t, gb+1, gb+2); math.hypot(x-AY[0], y-AY[1]) > AY[2]*1.3 and yildiz(c, x, y, 13+i % 5*3, a=a*(.45+.45*math.sin(t*1.4+i))*(1-sm(t, Z['F01'][0]-2.4, Z['F01'][0]-1.55)))
+        ag = sm(t, gb+.6, gb+1.8); sn_ = 1-sm(t, Z['F01'][0]-2.4, Z['F01'][0]-1.55); ay(c, *AY, ag, sn_); golgeler(c, t)
+        for i, (dx, dy, s, yn) in enumerate(((-1500, 700, 330, 1), (1250, -500, 300, -1), (-2300, -300, 300, 1), (900, 820, 360, 1), (-3400, 800, 330, -1))): bulut(c, AY[0]+dx+30*math.sin(t*.3+i), AY[1]+dy, s, (SOL, AK, TUR)[i % 3], sm(t, gb+.8+.2*i, gb+1.8+.2*i)*sn_, yn)
     for X, Y, u, tr, h, o in ku:                                                          # karodan çıkıp sağ yukarı akar
         e = u*u; X2 = X+130*u+420*e*(1+.25*h[0]); Y2 = Y-60*u-150*e*(1+.3*h[1])+30*math.sin(u*3+h[3]); s = .62+.40*min(1, u); X2 < cx+1300/z and bas(c, ucan(tr, t*(2.4+.3*h[2])+h[4]), X2, Y2, s, 1, 1, -.10-.14*min(1, u))
     if hu < 1.25: pz, yk = ucus(t*2.8); kus(c, 'huthut', hx, hy+yk*2, 3.3, 1, egim=-.12+.05*math.cos(hu*8.5), bacak=False, ibik=.85, gaga=.5*abs(math.sin(t*9)), t=t, **pz)

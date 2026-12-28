@@ -82,10 +82,12 @@ def kucuk_b(c, t):                                                              
     else: kus(c, 'kuyruksallayan', x, y+7*(1-yayl(t, b, .4))*(u >= 1), s, -1, egim=-.30, kuy=.30*max(0, math.sin(t*13))*(math.sin(t*1.9) > -.2)*(u >= 1 or t > a-.5), goz=1 if u >= 1 or t > a-.4 else 1, bak=(1, 0), t=t, **(kapan((t-b)/.2, ucus(b*3.4)[0]) if u >= 1 and t < b+.2 else {}))
     c.restore()
 def attar(c, t):                                                                         # arkadan; sarık, kaftan, kamış kalem
-    ya = kel('B02', 'bir aktar'); g = max(0., t-ya+1.2)/.62; i = min(9, int(g)); f = min(1., g-i) if i < 9 else 1.; x0, y0, x1, y1 = SAY; dr = sm(t, kel('B02', 'ama kuşlarla')+1.1, kel('B02', 'ama kuşlarla')+1.7)
+    ya = kel('B02', 'bir aktar'); g = max(0., t-ya+1.2)/.62; i = min(9, int(g)); f = min(1., (g-i)/.76) if i < 9 else 1.; x0, y0, x1, y1 = SAY; dr = sm(t, kel('B02', 'ama kuşlarla')+1.1, kel('B02', 'ama kuşlarla')+1.7)
     m = skia.Rect.MakeLTRB(1180, 2440, 2760, 3400); c.drawRect(m, dolgu(AHS)); c.drawRect(m, kalem(TAH, 5)); c.drawRect(skia.Rect.MakeLTRB(1160, 2420, 2780, 2470), dolgu(kar(AHS, KUM, .25))); c.drawRect(skia.Rect.MakeLTRB(1160, 2420, 2780, 2470), kalem(TAH, 5))
     r = skia.Rect.MakeLTRB(*SAY); c.drawRect(skia.Rect.MakeLTRB(x0+14, y0+14, x1+14, y1+14), dolgu(TAH, .35)); c.drawRect(r, dolgu((246, 238, 214))); c.drawRect(skia.Rect.MakeLTRB(x0+26, y0+26, x1-26, y1-26), kalem(ALTIN, 6)); c.drawRect(r, kalem(TAH, 5)); [c.drawPath(yol(satir(j, 1. if j < i else f)), kalem(TAH, 5.5)) for j in range(min(i+1, 9))]
-    uc = satir(i, f)[-1] if i < 9 else (1500+230*sm(t, kel('B02', 'ama kuşlarla'), kel('B02', 'ama kuşlarla')+1.2), 2230+90*math.sin(t*5)*(1-dr)); uc = (uc[0]+(1240-uc[0])*dr, uc[1]+(2560-uc[1])*dr); c.save(); s = 6*math.sin(t*1.2)
+    if i < 8 and g-i > .76: p_ = satir(i, 1.)[-1]; q_ = satir(i+1, 0.)[0]; r_ = sm((g-i-.76)/.24); uc = (p_[0]+(q_[0]-p_[0])*r_, p_[1]+(q_[1]-p_[1])*r_-40*math.sin(math.pi*r_))     # kalem satır başına döner
+    else: uc = satir(i, f)[-1] if i < 9 else (1500+230*sm(t, kel('B02', 'ama kuşlarla'), kel('B02', 'ama kuşlarla')+1.2), 2230+90*math.sin(t*5)*(1-dr)); uc = (uc[0]+(1240-uc[0])*dr, uc[1]+(2560-uc[1])*dr)
+    c.save(); s = 6*math.sin(t*1.2)
     # hokka
     h = yol([(1990, 2420), (1976, 2380), (1990, 2340), (2050, 2340), (2064, 2380), (2050, 2420)], True); c.drawPath(h, dolgu(KOB)); c.drawPath(h, kalem(TAH, 4)); gul(c, 2020, 2382, 24, AK)
     B = yol([(420, 3300), (452, 2700), (520, 2420), (650, 2270), (800, 2215+s*.4), (960, 2215+s*.4), (1110, 2270), (1240, 2420), (1310, 2700), (1340, 3300)], True); c.drawPath(B, dolgu(KOB)); c.save(); c.clipPath(B, True)
@@ -139,5 +141,5 @@ def kare_b(t):
     kucuk_b(c, t); kn = konus()                                                          # duvar: mat gelir, sır kuştan yayılır
     if t > kalkis():
         X, Y = KUC[0], KUC[1]+KAY; R = np.hypot(d.X-X, d.Y-Y); sr = kel('B03', 'üstünde'); m = sm(t, kalkis(), kn); s_ = np.clip((t-sr-R/1500)/.6, 0, 1); d.sir[:] = np.where(d.Y < 700, 1-m*(1-(.06+.94*s_*s_*(3-2*s_))), 1.); dalga(d, X, Y, t-sr, 1500, 260, .20); d.isx += .62*sm(t, kel('B03', 'Ustalar')-.2, Z['B03'][1]+.5); d.guc = .9+.5*sm(1-abs(t-kel('B03', 'Ustalar')-.9)/1.2, 0, 1)
-        g = sm(t, kel('B03', 'Ustalar'), kel('B03', 'Ustalar')+.5)*(1-sm(t, Z['B03'][1]+.5, Z['B03'][1]+1.0)); g > 0 and yazi(c, 'SIR', 960, 1590+KAY, 620, KOB, g)
+        g = sm(t, kel('B03', 'Ustalar'), kel('B03', 'Ustalar')+.5)*(1-sm(t, Z['B03'][1]+.3, Z['B03'][1]+.8)); g > 0 and yazi(c, 'SIR', 960, 1590+KAY, 620, KOB, g)
     return k
