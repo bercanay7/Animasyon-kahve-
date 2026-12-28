@@ -10,6 +10,10 @@ def _inis(t):
     """Her yaprağın inişi: (başlangıç, süre)."""
     a = T_d2()+.42; b = t_su()-.95; n = len(KAT)-1; return [(a+(b-a)*(k/n)**.92, 1.75-.75*k/n) for k in range(n)]+[(t_su()-.55, .75)]
 SUY = 742
+def serpinti(c, t):
+    ts = t_su(); v = ln(t, ts-.05, ts+.72)
+    if 0 < v < 1:                                                                          # suyu deler: kâğıt damlalar
+        for i in range(22): b = -math.pi/2+(i/21-.5)*2.3; q = 260+90*math.sin(i*3.1); kagit(c, damla(960+math.cos(b)*q*v*1.4, SUY+math.sin(b)*q*v*1.9+620*v*v, 9+5*math.sin(i*1.7)), KOPUK, 8, 1-v**3)
 def yukselis(c, t):
     T0 = T_d2(); K = _inis(t); en = 0
     for k, (a, s) in enumerate(K[:-1]):
@@ -31,8 +35,9 @@ def yukselis(c, t):
     if t > K[4][0]: isinlar(c, 960, -60, t, 11, AK, .20*sm(t, K[4][0], K[6][0])*(1-sm(t, t_su()-.7, t_su())), 1500, 2.2)
     (t < K[-1][0] and kabarciklar(c, t, 20, 6, 300, W-300, 330))
     a, s = K[-1]                                                                          # son yaprak: gök
-    if t > a: e = -80+(SUY+80)*(1-(1-ln(t, a, a+s))**2.4); c.save(); p = skia.Path(); x = np.linspace(-60, W+60, 60); yk = e+14*np.sin(x/130.+t*1.6)+8*np.sin(x/61.-t); p = yol([(-60, -80)]+list(zip(x, yk))+[(W+60, -80)], True); golge(c, p, 30); c.clipPath(p, True); c.translate(0, e-SUY); gok_aksam(c, t); c.restore(); c.drawPath(yol(list(zip(x, yk))), kalem(KOPUK, 9))
+    if t > a: e = -80+(SUY+80)*(1-(1-ln(t, a, a+s))**2.4); c.save(); p = skia.Path(); x = np.linspace(-60, W+60, 60); yk = e+14*np.sin(x/130.+t*1.6)+8*np.sin(x/61.-t); p = yol([(-60, -80)]+list(zip(x, yk))+[(W+60, -80)], True); h_ = 30*(1-sm(t, t_su()-.25, t_su()+.18)); (h_ > .5 and golge(c, p, h_)); c.clipPath(p, True); c.translate(0, e-SUY); gok_aksam(c, t); c.restore(); c.drawPath(yol(list(zip(x, yk))), kalem(KOPUK, 9))
     u = ln(t, T0+.5, t_su()+.1); y = 1500-900*sm(t, T0+.75, T0+2.3)-60*u-(560-SUY+150)*0; q = sm(t, t_su()-.7, t_su()+.15); x = 960+70*math.sin((t-T0)*1.25)*(1-q); y = y+(SUY+20-y)*q; a0 = math.pi/2+.28*math.cos((t-T0)*1.25)*(1-q)
+    serpinti(c, t)
     denizkizi(c, x, y, 1.22, 1, t, a0=a0, kiv=(.05, -.1+.3*math.sin((t-T0)*2.5), .25), vur=.36*(1-.5*q), hiz=8.5, basa=-.42, ka=(96, -88), kb=(-34+10*math.sin(t*4), 104), sac_=dict(L=300, n=12, a0=1.85, hiz=3.), gul=.75, bak=.2, goz=1.)
     for i in range(12): v = (t*1.6+i/12.) % 1.; kabarcik(c, x-24+90*math.sin(i*2.4)*v, y+470+560*v, 5+9*math.sin(i*1.7)**2, .8*(1-v))
 # ---- yüzey
@@ -47,10 +52,9 @@ def yuzey(c, t, ge):
     if ge: FS = [(480, 230, 170, SIG, AK), (1660, 210, 190, ALTIN, GUL), (1000, 150, 150, GUL, LIM), (1390, 130, 130, LIM, AK), (250, 330, 130, ALTIN, AK), (760, 270, 160, SEFT, GUL)]; t1 = kel('D03', 'Prensin')-.35; [fisek(c, x, y-250*up, r, (t-t1-.42*i)/1.15, k, k2, tohum=i) for i, (x, y, r, k, k2) in enumerate(FS)]; [fisek(c, x, y-250*up, r*.9, (t-t1-2.2-.4*i)/1.15, k2, k, tohum=i+9) for i, (x, y, r, k, k2) in enumerate(FS[::-1])]
     ku = 1-sm(t, ts-.02, ts+1.0) if not ge else 0.
     if ku > 0: x = np.linspace(-60, W+60, 60); yk = SUY+14*np.sin(x/130.+t*1.6)+8*np.sin(x/61.-t); kagit(c, yol([(-60, H+80)]+list(zip(x, yk))+[(W+60, H+80)], True), KAT[-2], 0, kenar=0); c.drawPath(yol(list(zip(x, yk))), kalem(KOPUK, 9))
-    gir = sm(t, ts+.55, ts+2.1) if not ge else 1.; dalga_kati(c, 748+420*ku, 10, 330, t*.9, g[0], 16, 8); gemi(c, 1270, 800+720*(1-gir)+7*math.sin(t*1.2), 1.18, t, 1.3*math.sin(t*1.0), ge*1., 20, yn if ge else 0, .10*ge); dalga_kati(c, 822+420*ku, 13, 370, -t, g[1], 22, 9); (yansima(c, 1270, 836, 1.2, t, yn) if ge else None)
+    gir = sm(t, ts+.55, ts+2.1) if not ge else 1.; dalga_kati(c, 748+420*ku, 10, 330, t*.9, g[0], 16, 8); gemi(c, 1270, 800+1030*(1-gir)+7*math.sin(t*1.2), 1.18, t, 1.3*math.sin(t*1.0), ge*1., 20, yn if ge else 0, .10*ge); dalga_kati(c, 822+420*ku, 13, 370, -t, g[1], 22, 9); (yansima(c, 1270, 836, 1.2, t, yn) if ge else None)
     y = 792+10*math.sin(t*1.4)
-    if t < ts+.75 and not ge:                                                              # suyu deler: kâğıt damlalar
-        for i in range(22): v = ln(t, ts-.05, ts+.72); b = -math.pi/2+(i/21-.5)*2.3; q = 260+90*math.sin(i*3.1); xx = 960+(505-960)*sm(t, ts+.1, ts+1.3)*0+math.cos(b)*q*v*1.4; yy = SUY+math.sin(b)*q*v*1.9+620*v*v; (v > 0 and kagit(c, damla(xx, yy, 9+5*math.sin(i*1.7)), KOPUK, 8, 1-v**3))
+    if not ge: serpinti(c, t)
     x = 960-430*sm(t, ts+.35, ts+2.0); w = sm(t, ts+.3, ts+.9)
     y = (SUY+20-40)*ku+y*(1-ku)
     denizkizi(c, x, y+40, 1.22+.36*w, 1, t, a0=1.5, kiv=(0, .1, .2), basa=-.42+.26*w-.10*sm(t, T_gece()+1.2, T_gece()+2.2)*ge, ka=(96-12*w, -88+160*w), kb=(-34+134*w, 104-24*w), sac_=dict(L=300-70*w, n=12, a0=1.85+.4*w), gul=.55+.4*ge, bak=.35, kas=.6*w, goz=1.08 if (t % 3.3) < 3.17 else 0, agiz=.35*sm(t, T_gece()+1.3, T_gece()+1.7)*(1-sm(t, T_gece()+2.6, T_gece()+3.1))*ge)
