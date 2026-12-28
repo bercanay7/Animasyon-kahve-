@@ -315,6 +315,6 @@ def sahne(t, S):
     b = Bez(S); k9(b, t); return b, CIG_L, None
 kare = kareci(sahne)
 def olay():
-    O = [(T0(), 'nal_uzak', .7, 3.), (T_1()-.4, 'ates_catir', .6, 11.), (T_('K01', 'dediler')+.1, 'dur_at', .5, .5), (T_('K02', 'Gidip'), 'adim', .5, 1.), (T_kes(), 'kesme_sus', 1., 2.4), (T_3()-.7, 'alev', 1., 2.4), (T_3()+.6, 'at_kos', .9, 6.), (T_('K03', 'ölüsünden')-.35, 'dur_at', .8, .6), (T_4()+.2, 'gece', .6, 4.), (T_5(), 'geri_sar', 1., z_('K05')+.35-T_5()), (T_('K05', 'Öldürdüler')-.1, 'ip_coz', .6, 1.)]
+    O = [(T0(), 'nal_uzak', .7, 3.), (T_1()-1.0, 'perde iner', .6, 1.), (T_1()-.4, 'ates_catir', .6, 11.), (T_('K01', 'dediler')+.1, 'dur_at', .5, .5), (T_('K02', 'Gidip'), 'adim', .5, 1.), (T_kes(), 'kesme_sus', 1., 2.4), (T_3()-.7, 'alev', 1., 2.4), (T_3()+.6, 'at_kos', .9, 6.), (T_('K03', 'ölüsünden')-.35, 'dur_at', .8, .6), (T_4()+.2, 'gece', .6, 4.), (T_5(), 'geri_sar', 1., z_('K05')+.35-T_5()), (T_('K05', 'Öldürdüler')-.1, 'ip_coz', .6, 1.)]
     O += [(t_kal(i)-.1, 'bez_kaldir', .9, 1.2) for i in range(3)]; import s_d; O += [(t_fil()+.35, 'boru_kisa', 1., 1.2)]; an, uc = T_('K07', 'anında'), T_('K07', 'Üç'); O += [(an+.2+.25*j, 'igne', .5, .2) for j in range(3)]+[(uc+.2+.42*i, 'igne', .6, .25) for i in range(3)]+[(T_('K08', 'geçtin')-.05, 'ruzgar_bez', .8, 1.2), (T_('K09', 'seçtim')-.1, 'igne', .7, .3)]; return O
 __all__ = [n for n in globals() if not n.startswith('__')]
