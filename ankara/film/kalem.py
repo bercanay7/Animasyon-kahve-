@@ -41,19 +41,31 @@ def kagit(h, w):
 
 class Levha:
     def __init__(s, S=1.):
-        s.S = S; s.h, s.w = int(H*S)//2*2, int(W*S)//2*2; s.T = np.ones((s.h, s.w, 3), np.float32); s.g = gurultu(s.h, s.w); s.altin = np.zeros((s.h, s.w), np.float32); s.M = np.eye(2, 3)
-    def kam(s, x=960, y=540, z=1., a=0.):
+        s.S = S; s.h, s.w = int(H*S)//2*2, int(W*S)//2*2; s.T = np.ones((s.h, s.w, 3), np.float32); s.al = np.zeros((s.h, s.w), np.float32); s.g = gurultu(s.h, s.w); s.kg = None; s.altin = np.zeros((s.h, s.w), np.float32); s.M = np.eye(2, 3)
+    def kam(s, x=960, y=540, z=1., a=0., ofs=(0, 0)):
         """Kamera: (x, y) dünyada ekranın ortası, z yakınlık."""
-        c, k = np.cos(a)*z*s.S, np.sin(a)*z*s.S; s.M = np.array([[c, -k, 960*s.S-c*x+k*y], [k, c, 540*s.S-k*x-c*y]]); s.z = z; return s
+        c, k = np.cos(a)*z*s.S, np.sin(a)*z*s.S; s.M = np.array([[c, -k, 960*s.S-c*x+k*y], [k, c, 540*s.S-k*x-c*y]]); s.z = z
+        if (x, y, z, a) != (960, 540, 1., 0.) or tuple(ofs) != (0, 0):                            # kâğıt ve doku kamerayla birlikte kayar
+            f = lambda A: cv2.warpAffine(A, M.astype(np.float32), (s.w, s.h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+            tz = z if .8 < z < 1.3 else (1.3*(z/1.3)**.3 if z > 1 else .8*(z/.8)**.4); X, Y = x+ofs[0], y+ofs[1]; c, k = np.cos(a)*tz, np.sin(a)*tz; M = np.array([[c, -k, 960*s.S-(c*X-k*Y)*s.S], [k, c, 540*s.S-(k*X+c*Y)*s.S]]); s.g = f(gurultu(s.h, s.w)); s.kg = f(kagit(s.h, s.w))
+        return s
+    def yavru(s):
+        """Aynı kamerayla boş, saydam bir kat: dönüşecek figür buraya çizilir."""
+        q = object.__new__(Levha); q.__dict__.update(s.__dict__); q.T = np.ones_like(s.T); q.al = np.zeros_like(s.al); q.altin = np.zeros_like(s.altin); return q
+    def bas_(s, q, a=1.):
+        """yavru katı üstüne basar."""
+        m = (q.al*a)[..., None]; s.T = s.T*(1-m)+q.T*m; s.altin = s.altin*(1-m[..., 0])+q.altin*a; s.al = s.al*(1-m[..., 0])+m[..., 0]
     def e(s, P): P = np.asarray(P, float); return P@s.M[:, :2].T+s.M[:, 2]
     @property
     def b(s): return float(np.hypot(*s.M[:, 0]))
-    def maske(s, cok, pay=2):
+    def maske(s, cok, pay=2, tek=False):
         """Ekran noktalarından yumuşak kenarlı maske; (m, y0, x0) ya da None."""
         A = np.vstack(cok); x0, y0 = np.floor(A.min(0)-pay).astype(int); x1, y1 = np.ceil(A.max(0)+pay).astype(int); x0, y0, x1, y1 = max(x0, 0), max(y0, 0), min(x1, s.w), min(y1, s.h)
         if x1-x0 < 2 or y1-y0 < 2: return None
         m = np.zeros((y1-y0, x1-x0), np.uint8); sf = skia.Surface.MakeRasterDirect(skia.ImageInfo.MakeA8(x1-x0, y1-y0), m, m.strides[0]); c = sf.getCanvas(); c.translate(-x0, -y0); p = skia.Paint(AntiAlias=True)
-        for q in cok:
+        if tek:                                                           # tek yol, çift-tek kural: harflerin içi boş kalır
+            yol = skia.Path(); yol.setFillType(skia.PathFillType.kEvenOdd); [yol.addPoly([skia.Point(*map(float, v)) for v in q], True) for q in cok]; c.drawPath(yol, p)
+        for q in (() if tek else cok):
             yol = skia.Path(); yol.addPoly([skia.Point(*map(float, v)) for v in q], True); c.drawPath(yol, p)
         sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None; return m.astype(np.float32)/255, y0, x0
     def bicim(s, P, renk='kir', yog=1., kenar=.55, gen=26, kont=3.2, kat=(), katg=16, katk=.5, isik=None, kes=None, alfa=1., don_=None, doku=.10, eri=None):
@@ -84,9 +96,9 @@ class Levha:
             K = bul(K, katg*b*.42); ink += katk*np.clip(K*1.6, 0, 1.2)*(1+.15*g)
         d = pig*(yog*(1+doku*g))[..., None] if not np.isscalar(yog) else pig*(yog*(1+doku*g))[..., None]
         t = np.exp(-np.clip(d, 0, 9)-np.clip(ink, 0, 4)[..., None]*1.25*MUREKKEP); a = m*alfa
-        if eri is not None:                                               # biçim eri[0]'da yok, eri[1]'de tam: gövdeye kaynayan uçlar
-            p, q = s.e(np.array(eri, float)); v = (q-p)/(np.sum((q-p)**2)+1e-9); yy, xx = np.ogrid[y0:y0+h, x0:x0+w]; f = np.clip((xx-p[0])*v[0]+(yy-p[1])*v[1], 0, 1); a = a*(f*f*(3-2*f)).astype(np.float32)
-        s.altin[sl] *= 1-a; a = a[..., None]; s.T[sl] = s.T[sl]*(1-a)+t*a
+        if eri is not None:                                               # eri = (nokta, r0, r1): noktanın çevresinde biçim erir, gövdeye kaynar
+            p = s.e(np.array([eri[0]], float))[0]; yy, xx = np.ogrid[y0:y0+h, x0:x0+w]; f = np.clip((np.hypot(xx-p[0], yy-p[1])/b-eri[1])/(eri[2]-eri[1]), 0, 1); a = a*(f*f*(3-2*f)).astype(np.float32)
+        s.altin[sl] *= 1-a; s.al[sl] = s.al[sl]*(1-a)+a; a = a[..., None]; s.T[sl] = s.T[sl]*(1-a)+t*a
         if kont: s.cevre(P, kont, eri)
         if kes is not None: return m, y0, x0
         return m, y0, x0
@@ -95,10 +107,10 @@ class Levha:
         P = np.asarray(P, float); d = np.hypot(*(P-np.roll(P, 1, 0)).T); P = P[d > 1e-6]; Q = np.vstack([P, P[:2]]); D = np.roll(P, -1, 0)-np.roll(P, 1, 0); L = np.hypot(*D.T)+1e-9; N = np.c_[D[:, 1], -D[:, 0]]/L[:, None]
         al = .5*np.sum(P[:, 0]*np.roll(P[:, 1], -1)-np.roll(P[:, 0], -1)*P[:, 1]); N = N if al > 0 else -N; E = s.e(P); Ne = N@s.M[:, :2].T/s.b; k = Ne@np.array([.5, .87]); l = np.cumsum(L)/2
         w = en*(.42+.85*np.clip(.5+.62*k, 0, 1)**1.6)*(1+.22*np.sin(l*.021+P[0, 0])+.12*np.sin(l*.067)); w = np.convolve(np.r_[w[-3:], w, w[:3]], np.ones(7)/7, 'valid')
-        if eri is not None: p, q = np.array(eri, float); v = (q-p)/(np.sum((q-p)**2)+1e-9); w = w*np.clip((P-p)@v*1.6-.5, 0, 1)
+        if eri is not None: w = w*np.clip((np.hypot(*(P-np.asarray(eri[0], float)).T)-eri[1])/(eri[2]-eri[1])*1.4-.4, 0, 1)
         i = np.r_[np.arange(len(P)), 0]; r = s._ser(s.e(P+N*w[:, None]*.62)[i], s.e(P-N*w[:, None]*.38)[i])
         if r is None: return
-        m, y0, x0 = r; sl = (slice(y0, y0+m.shape[0]), slice(x0, x0+m.shape[1])); a = (m*np.clip(.93-.22*np.clip(-s.g[sl]-.3, 0, 1.5), 0, 1))[..., None]; s.T[sl] = s.T[sl]*(1-a)+np.array([.075, .062, .055], np.float32)*a
+        m, y0, x0 = r; sl = (slice(y0, y0+m.shape[0]), slice(x0, x0+m.shape[1])); a = (m*np.clip(.93-.22*np.clip(-s.g[sl]-.3, 0, 1.5), 0, 1))[..., None]; s.T[sl] = s.T[sl]*(1-a)+np.array([.075, .062, .055], np.float32)*a; s.al[sl] = np.maximum(s.al[sl], a[..., 0])
     def serit(s, P, en, uc=(.2, .1), oyna=.25, yalniz=False, tohum=0, uclu=None):
         """Eni değişen fırça izi: uç inceliği, yön ve el titremesi. en dünya biriminde."""
         P = np.asarray(P, float); D = np.diff(P, axis=0); L = np.hypot(*D.T); P = P[np.r_[True, L > 1e-6]]
@@ -124,7 +136,7 @@ class Levha:
             km, ky, kx = kes; K = np.zeros((h, w), np.float32); a0, b0 = max(ky, y0), max(kx, x0); a1, b1 = min(ky+km.shape[0], y0+h), min(kx+km.shape[1], x0+w)
             if a1 <= a0 or b1 <= b0: return
             K[a0-y0:a1-y0, b0-x0:b1-x0] = km[a0-ky:a1-ky, b0-kx:b1-kx]; m = m*K
-        a = (m*np.clip(guc*(1-kuru*np.clip(-s.g[sl]-.5, 0, 1)), 0, 1))[..., None]; t = np.exp(-(np.array([2.6, 2.75, 2.9], np.float32) if renk is None else (RENK[renk] if isinstance(renk, str) else renk))); s.T[sl] = s.T[sl]*(1-a)+t*a
+        a = (m*np.clip(guc*(1-kuru*np.clip(-s.g[sl]-.5, 0, 1)), 0, 1))[..., None]; t = np.exp(-(np.array([2.6, 2.75, 2.9], np.float32) if renk is None else (RENK[renk] if isinstance(renk, str) else renk))); s.T[sl] = s.T[sl]*(1-a)+t*a; s.al[sl] = np.maximum(s.al[sl], a[..., 0])
     def yaldiz(s, P, guc=1., kes=None):
         r = s.maske([s.e(P)])
         if r is None: return
@@ -139,8 +151,48 @@ class Levha:
         """D (h,w): serbest mürekkep yoğunluğu."""
         s.T *= np.exp(-np.clip(D, 0, 4)[..., None]*MUREKKEP)
     def bitir(s, isik=.35, golge=None):
-        im = kagit(s.h, s.w)*s.T
+        im = (s.kg if s.kg is not None else kagit(s.h, s.w))*s.T
         if s.altin.max() > .01:
             x = np.linspace(0, 1, s.w, dtype=np.float32)[None]; y = np.linspace(0, 1, s.h, dtype=np.float32)[:, None]; p = np.exp(-((x+.35*y-isik*1.35)/.16)**2); g = s.g; a = s.altin[..., None]
             al = np.array([.80, .57, .20], np.float32)*(.86+.05*g[..., None])+np.array([.34, .30, .20], np.float32)*(p*(1+.25*g))[..., None]; im = im*(1-a)+np.clip(al, 0, 1)*a*np.clip(s.T[..., :1]*1.25, .12, 1)
         return (np.clip(im, 0, 1)*255+.5).astype(np.uint8)
+
+    def golge(s, x, y, w, guc=.30, h=None):
+        """Yerdeki kuru fırça gölgesi."""
+        h = h or w*.10; r = s.maske([s.e(elips(x, y, w, h))], int(w*.2*s.b)+4)
+        if r is None: return
+        m, y0, x0 = r; sl = (slice(y0, y0+m.shape[0]), slice(x0, x0+m.shape[1])); q = cv2.GaussianBlur(m, (0, 0), max(1., h*.6*s.b)); s.T[sl] *= np.exp(-np.clip(q*guc*(1+.55*s.g[sl]), 0, 2)[..., None]*MUREKKEP)
+
+# ---------- dönüşüm: çizgi çizgiye akar ----------
+def ss(u): u = np.clip(u, 0, 1); return u*u*(3-2*u)
+def gec(t, a, b): return float(ss((t-a)/(b-a)))
+def _esit(c, n):
+    c = np.vstack([c, c[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(c, axis=0).T))]; q = np.arange(n)/n*d[-1]; return np.stack([np.interp(q, d, c[:, i]) for i in (0, 1)], -1)
+def _yonlu(P): x, y = P.T; return P if (x*np.roll(y, -1)-y*np.roll(x, -1)).sum() > 0 else P[::-1]
+def kontur(q, n=260, kapa=30):
+    """yavru katın dış çizgisi (ekran pikseli)."""
+    k = 3; m = (q.al > .3).astype(np.uint8); m = cv2.resize(m, None, fx=1/k, fy=1/k, interpolation=cv2.INTER_AREA); p = 24; e = max(3, int(kapa*q.S/k)) | 1; m = cv2.copyMakeBorder(m, p, p, p, p, cv2.BORDER_REPLICATE); m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (e, e)))
+    C, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); c = max(C, key=cv2.contourArea)[:, 0].astype(float); f = np.ones(5)/5; c = np.stack([np.convolve(np.r_[c[-2:, i], c[:, i], c[:2, i]], f, 'valid') for i in (0, 1)], -1) if len(c) > 40 else c; return _yonlu(_esit((c-p+.5)*k, n))
+def _hizala(P, Q):
+    f = lambda A: (A-A.mean(0))/(np.ptp(A, axis=0)+1e-6); a, b = f(P), f(Q); return np.roll(Q, -min(range(len(P)), key=lambda i: ((a-np.roll(b, -i, 0))**2).sum()), 0)
+def _akis(A, B, u, k):
+    d = B.mean(0)-A.mean(0); L = np.hypot(*d); q = (A-A.mean(0))@(d/L) if L > 4 else np.hypot(*(A-A.mean(0)).T); q = (q-q.min())/(np.ptp(q)+1e-6); w = ss(u*(1+k)-(1-q)*k)[:, None]; return A*(1-w)+B*w
+def _bukum(M, P, x0, y0, w, h, ad=16):
+    gx, gy = np.linspace(x0, x0+w-1, max(3, w//ad)), np.linspace(y0, y0+h-1, max(3, h//ad)); G = np.stack(np.meshgrid(gx, gy), -1); W_ = 1/(((G[:, :, None]-M[None, None])**2).sum(-1)+9.)**1.7; W_ /= W_.sum(-1, keepdims=True); D = (W_@(P-M)).astype(np.float32)
+    mx, my = np.meshgrid(np.linspace(0, len(gx)-1, w, dtype=np.float32), np.linspace(0, len(gy)-1, h, dtype=np.float32)); D = cv2.remap(D, mx, my, cv2.INTER_LINEAR); yy, xx = np.mgrid[y0:y0+h, x0:x0+w].astype(np.float32); return xx+D[..., 0], yy+D[..., 1]
+def morf(L, fa, fb, u, k=.35, kapa=30, kont=4.5):
+    """fa(yavru) figürü fb(yavru) figürüne dönüşür ve L'ye basılır. u 0..1"""
+    if u <= 0: q = L.yavru(); fa(q); L.bas_(q); return
+    if u >= 1: q = L.yavru(); fb(q); L.bas_(q); return
+    A, B = L.yavru(), L.yavru(); fa(A); fb(B); PA = kontur(A, kapa=kapa); PB = _hizala(PA, kontur(B, kapa=kapa)); M = _akis(PA, PB, u, k); O = L.yavru()
+    r = O.maske([M], 3)
+    if r is None: return
+    m, y0, x0 = r; h, w = m.shape; sl = (slice(y0, y0+h), slice(x0, x0+w)); ca, cb = 1-float(ss((u-.16)/.30)), float(ss((u-.50)/.32)); X = []
+    for Q, P, g in ((A, PA, ca), (B, PB, cb)):
+        mx, my = _bukum(M, P, x0, y0, w, h); al = cv2.remap(Q.al, mx, my, cv2.INTER_LINEAR); T = cv2.remap(Q.T, mx, my, cv2.INTER_LINEAR); au = cv2.remap(Q.altin, mx, my, cv2.INTER_LINEAR); bos = np.exp(-(.95+.14*L.g[sl][..., None])*MUREKKEP); al = al[..., None]; T = T*al+bos*(1-al); X.append((np.log(np.clip(T, .02, 1))*g, au*g))
+    isl = (1-ca-cb)*.95; en = cv2.GaussianBlur(m, (0, 0), 9*L.b/max(L.z, .3)); isl = isl+(1-ca-cb)*.8*np.clip(1-en, 0, 1)   # ortada yalnız ıslak mürekkep gövdesi
+    O.T[sl] = np.exp(X[0][0]+X[1][0]-(isl*(1+.16*L.g[sl]))[..., None]*MUREKKEP); O.altin[sl] = X[0][1]+X[1][1]; O.al[sl] = m
+    Mi = cv2.invertAffineTransform(L.M.astype(np.float64)); O.cevre(M@Mi[:, :2].T+Mi[:, 2], kont*np.sin(np.pi*u)**.5/max(L.z, .3))
+    if u < .14: L.bas_(A, 1-u/.14)
+    elif u > .86: L.bas_(B, (u-.86)/.14)
+    L.bas_(O)
