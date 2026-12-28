@@ -8,7 +8,8 @@ CIG = rgb('e2d3b0')
 z_ = lambda i: Z[i][0]
 s_ = lambda i: Z[i][1]
 def kareci(f):
-    def kare(t, S=1.): b, L, d = f(t, S); return isikla(b, L, t, S, d if d is None else topla(ruzgar(t, S, L['ruz']), d))
+    def kare(t, S=1.):
+        b, L, d = f(t, S); return b if L is None else isikla(b, L, t, S, d if d is None else topla(ruzgar(t, S, L['ruz']), d))     # L None: resim zaten ışıklanmış
     return kare
 def cig_bez(b):
     """Boyasız, resimsiz keten: örtünün ve resmin altındaki zemin."""
