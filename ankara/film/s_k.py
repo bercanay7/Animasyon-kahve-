@@ -128,7 +128,7 @@ def film_kare(mod, t, S):
 SER = [(None, T_5(), 0.), ('j', 408.9, 5.), ('i', 351.0, 6.), ('h', 295.6, 5.), ('g', None, 5.), ('e', None, 5.), ('d', None, 5.), ('c', None, 5.), ('b', None, 0.)]
 def _ser():
     """Şeritteki resimler: (bölüm, başlangıç anı, geri akış hızı)."""
-    return [(T_5()-.08, 0.), (408.7, 4.6), (s_i.T_or()+3.3, 5.), (s_h.T_or()+1.1, 4.), (z_('E07')+6., 5.), (z_('D02')+3., 5.), (z_('C03')+3., 5.), (z_('B05')+3., 5.), (T_b2(), 0.)]
+    return [(T_5()-.08, 0.), (z_('J03')-3.6, 4.), (s_i.T_or()+3.3, 5.), (s_h.T_or()+1.1, 4.), (z_('E07')+6., 5.), (z_('D02')+3., 5.), (z_('C03')+3., 5.), (z_('B05')+3., 5.), (T_b2(), 0.)]
 def T_b2(): return kel('B02', 'Sabahtan')+.35                                             # ip dolu: düğümler daha çözülmemiş
 ARA = 70                                                                                  # iki resim arasındaki keten pay
 def ser_x(t):
@@ -192,12 +192,34 @@ def koy_resim(A, R, S, x, y, w, h, u=0., kal=14, golge=1., a=1., t=0.):
     return o
 def t_kal(i): return (T_('K06', 'İsa')+.10, T_('K06', 'Süleyman')+.05, T_('K06', "Musa'yı")+.05)[i]
 RW, RH = 1500, 844
+K10X = [360, 960, 1560]
+def t_ad(i): return (z_('K10'), kel('K10', 'Esirler'), kel('K10', 'Babasının'))[i]
+def nal_izi(b, x, y, a, s=1., u=1.):
+    """Keten üstüne basılmış at izi: küçük, açık ağızlı nal."""
+    if u <= 0: return
+    b.save(); b.tasi(x, y); b.don(a); b.olc(s*(1.25-.25*u)); b.kat(min(1, u*1.4)); b.kordon(egri([(-9, 14, 's'), (-15, -2), (0, -17), (15, -2), (9, 14, 's')], False), rgb('6b4a30'), 7, h=-3); b.restore(); b.restore()
+def izler():
+    """İsa'nın yolu: kareden çıkar, geri gelir. (x, y, açı)"""
+    P = ornek([(470, 762), (330, 758), (180, 768), (20, 764), (-110, 774), (-170, 812), (-110, 852), (20, 862), (180, 852), (330, 860), (470, 846)], 25); D = np.gradient(P, axis=0); return [(x, y, math.degrees(math.atan2(dy, dx))+90) for (x, y), (dx, dy) in zip(P, D)]
+def kalanlar(b, t):
+    """K10: üç boş kaftanın her birinde kendinden kalan bir şey. İzler, çözülmüş ip, tahtırevan."""
+    a, e, m = t_ad(0), t_ad(1), t_ad(2); L = izler(); n = len(L)
+    for i, (x, y, r) in enumerate(L): nal_izi(b, x+(9 if i % 2 else -9)*math.cos(math.radians(r)), y+(9 if i % 2 else -9)*math.sin(math.radians(r)), r, 1.15, ln(t, a-.05+1.65*i/n, a+.10+1.65*i/n))
+    u = ln(t, e-.10, e+.35)
+    if u > 0:
+        c = sm(t, kel('K10', 'araya')-.05, kel('K10', 'giren')+.45); y = 800+16*c; w = sm(u); q = [(960-250*w, y+10), (960-120*w, y-10*(1-c)+8*c)]; r = 34*(1-c)
+        P = q+[(960+r*.9, y+r*.2), (960+r*.7, y-r*1.1), (960-r*.7, y-r*1.1), (960-r*.9, y+r*.2)]+[(960+120*w, y-10*(1-c)-10*c), (960+250*w, y+14)]; Q = ornek(P, 90); b.ip(yol([tuple(p) for p in Q], False) if False else egri([tuple(p) for p in Q[::3]], False), rgb('c79a5a'), 15, min(1, u*2), 6., .6)
+        if c < 1: b.kordon(egri([(938, y-6), (960, y+6), (982, y-8)], False), rgb('a87c42'), 13*(1-c)+.1, h=9)
+    if t > m-.2: g = sm(t, m-.15, m+1.7); b.save(); b.kirp(dik(1290, 640, 1990, 1000)); tahtirevan(b, lerp(2130, 1580, g), 905, .34, -1, t*4.6, 1-sm(t, m+1.4, m+1.8), t, .55, rgb('3a4a3c'), uc=MUS, perde=.35); b.restore()
 def masa(t, S):
     """Çiğ keten masa: kamera üç resmin önünden geçer; her birinin örtüsü kalkar, altında boş bir kaftan."""
-    D = W; k = kf(t, (t_kal(0)+1.0, 0.), (t_kal(1)-.10, 1.), (t_kal(1)+1.0, 1.), (t_kal(2)-.10, 2.), (9e9, 2.)); b = Bez(S); bas(b, 'cig', cig_bez); 
+    D = W; kz = sm(t, s_('K06')+.15, z_('K10')-.05); k = kf(t, (t_kal(0)+1.0, 0.), (t_kal(1)-.10, 1.), (t_kal(1)+1.0, 1.), (t_kal(2)-.10, 2.), (9e9, 2.)); b = Bez(S); bas(b, 'cig', cig_bez); 
     for i in range(3):
-        dx = (i-k)*D
-        if abs(dx) < D: bos_kaftan(b, 960+dx, 520, 1.12, (-.16, .13, -.08)[i], RENK3[i], KUS3[i], t); q = dik(960+dx-RW/2-16, 540-RH/2-16, 960+dx+RW/2+16, 540+RH/2+16, 6); b.dikis(q, rgb('b39d70'), 22, 18, 4, .8)
+        dx = (i-k)*D; X_ = lerp(960+dx, K10X[i], kz); on = sm(t, t_ad(i)-.10, t_ad(i)+.40)*(kz > 0)
+        if -400 < X_ < W+400: bos_kaftan(b, X_, lerp(520, 432-10*on, kz), lerp(1.12, .84+.035*on, kz), (-.16, .13, -.08)[i]*(1-.5*on), RENK3[i], KUS3[i], t, h=16+8*on)
+        if kz < 1 and abs(dx) < D: q = dik(960+dx-RW/2-16, 540-RH/2-16, 960+dx+RW/2+16, 540+RH/2+16, 6); b.dikis(q, rgb('b39d70'), 22, 18, 4, .8*(1-sm(kz, 0, .35)))
+        if kz > 0: adlik(b, ('İsa', 'Süleyman', 'Musa')[i], K10X[i], 150, RENK3[i], sm(t, s_('K06')+.75+.14*i, s_('K06')+1.3+.14*i), 46, 30)
+    if kz > 0: kalanlar(b, t)
     A = b.dizi()
     for i in range(3):
         dx = (i-k)*D; u = ln(t, t_kal(i), t_kal(i)+1.15)
