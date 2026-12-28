@@ -66,6 +66,15 @@ Kaynaklar: F. K. Mollaoğlu, "Düzmece Olarak Anılan Mustafa Çelebi ve Bizans"
 - Hâfız-ı Ebrû, Timur'un yanında savaştaydı: Schiltberger'in karşı yakadaki dengi.
 - **Fillerin geldiği yer:** Schiltberger, Timur'un Hindistan seferini de anlatıyor (böl. 16; sefer sırasında orada değildi, duyduğunu yazıyor). Önce Timur'un atları fillerden ürküyor; fillerin üstüne sırtında yanan odun olan develer sürülüyor; sefer bitince Timur ülkesine yüz fille dönüyor. Fil sahnesinin öncesi olabilir: karşısında ilk kez fil gören yalnız Bayezid değil, Timur da bu şaşkınlığı yaşamıştı.
 
+## Üçüncü okuma: kardeşler sırası ve kelimenin değişmesi (28 Aralık)
+Kaynaklar: Ş. Kılıç, "Byzantine-Ottoman Relations in Early 1420's", U.Ü. Fen-Edebiyat Fak. Sosyal Bilimler Dergisi 14/25 (2013); Kastritsis kitabının tanıtımı (`dp1290582`); E. Atay, "Fatih Kanunnâmesi…", ASEAD 12/3 (2025). Üçü de açık erişim.
+- **Sıra:** Süleyman, İsa ve Mehmed savaştan kaçıyor; Mustafa ve Musa esir. 1403 başında Süleyman Rumeli'de, İsa Bursa'da, Mehmed Rum'da (Amasya, Tokat). İsa yenilip Konstantinopolis'e sığınıyor, 18 Mayıs 1403'te Süleyman'ın araya girmesiyle bırakılıyor, izleyen aylarda yenilip ölüyor. Musa'yı 1403'ten beri yanında tutan Mehmed; 1409'da onu Süleyman'ın üstüne gönderenlerden biri. Süleyman, oğlu Orhan'ı imparatora rehin veriyor. 17 Şubat 1411 Süleyman öldürülüyor. Musa üç kenti kuşatıyor; imparator önce Orhan'ı, sonra Mehmed'i Musa'nın karşısına çıkarıyor. Mehmed ilk ikisinde başaramıyor, üçüncüde kazanıyor: 5 Temmuz 1413.
+- **Filmin en güçlü düğümü:** olaylara en yakın anlatı (Ahvâl, Mehmed'in çevresinden) İsa için "öldürüldü" demiyor, *ortadan kayboldu* diyor; kardeş öldürmeyi zorunluluk gibi, sıkılarak anlatıyor. Hemen ardından yazılan Halilnâme'de ve yarım yüzyıl sonraki kroniklerde aynı olay sıradanlaşıyor (tanıtımın aktardığı biçimiyle Kastritsis). Yani kanundan önce kelime değişmiş.
+- **Madde, birebir:** "Ve her kimesneye evlâdımdan saltanat müyesser ola, karındaşların nizâm-ı âlem içün katl itmek münâsibdir. Ekser ulemâ dahi tecviz etmişlerdir. Anınla âmil olalar." (Özcan 1980-81, s. 46; Atay s. 89). Kanunname'nin tek nüshası yurt dışında; tamamının ya da bir bölümünün sonradan yazıldığını savunanlar var. Film "Fatih'e ait sayılan" der.
+- **Kardeş öldürme bu savaşla başlamadı:** Bayezid de tahta çıkınca kardeşini öldürtmüştü. Film bunu saklamaz.
+- **Fatih'in bebek kardeşi tartışmalı:** Ekinci tahta çıktığında yaşayan kardeşi olmadığını yazıyor, başkaları tersini. Girerse iki görüşle girer, yoksa hiç girmez.
+- Fillerin sayısı için ikinci bir ana kaynak bulunamadı; "otuz iki" yalnız Schiltberger'e bağlanarak söylenir. Savaş günü için 20 ve 28 Temmuz birlikte dolaşıyor; okunan makaleler 28 Temmuz diyor.
+
 ## Henüz doğrulanmayanlar
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
