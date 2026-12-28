@@ -200,11 +200,11 @@ def nal_izi(b, x, y, a, s=1., u=1.):
     b.save(); b.tasi(x, y); b.don(a); b.olc(s*(1.25-.25*u)); b.kat(min(1, u*1.4)); b.kordon(egri([(-9, 14, 's'), (-15, -2), (0, -17), (15, -2), (9, 14, 's')], False), rgb('6b4a30'), 7, h=-3); b.restore(); b.restore()
 def izler():
     """İsa'nın yolu: kareden çıkar, geri gelir. (x, y, açı)"""
-    P = ornek([(470, 762), (330, 758), (180, 768), (20, 764), (-110, 774), (-170, 812), (-110, 852), (20, 862), (180, 852), (330, 860), (470, 846)], 25); D = np.gradient(P, axis=0); return [(x, y, math.degrees(math.atan2(dy, dx))+90) for (x, y), (dx, dy) in zip(P, D)]
+    P = ornek([(470, 762), (330, 758), (180, 768), (20, 764), (-110, 774), (-170, 812), (-110, 852), (20, 862), (180, 852), (330, 860), (470, 846)], 25); D = np.gradient(P, axis=0); return [(x, y, math.atan2(dy, dx)+math.pi/2) for (x, y), (dx, dy) in zip(P, D)]
 def kalanlar(b, t):
     """K10: üç boş kaftanın her birinde kendinden kalan bir şey. İzler, çözülmüş ip, tahtırevan."""
     a, e, m = t_ad(0), t_ad(1), t_ad(2); L = izler(); n = len(L)
-    for i, (x, y, r) in enumerate(L): nal_izi(b, x+(9 if i % 2 else -9)*math.cos(math.radians(r)), y+(9 if i % 2 else -9)*math.sin(math.radians(r)), r, 1.15, ln(t, a-.05+1.65*i/n, a+.10+1.65*i/n))
+    for i, (x, y, r) in enumerate(L): nal_izi(b, x+(9 if i % 2 else -9)*math.cos(r), y+(9 if i % 2 else -9)*math.sin(r), r, 1.15, ln(t, a-.05+1.65*i/n, a+.10+1.65*i/n))
     u = ln(t, e-.10, e+.35)
     if u > 0:
         c = sm(t, kel('K10', 'araya')-.05, kel('K10', 'giren')+.45); y = 800+16*c; w = sm(u); q = [(960-250*w, y+10), (960-120*w, y-10*(1-c)+8*c)]; r = 34*(1-c)
