@@ -52,6 +52,9 @@ Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten VII/27 (Derg
 - **Fatih'in küçük kardeşi tartışmalı.** Ekinci bir makalesinde "tahta çıktığında hayatta kardeşi yoktu" der, ötekinde "iddia doğruysa" diye bırakır; Dukas öldürüldüğünü yazar. Film iki tarafı söyler ya da hiç girmez.
 - Ekinci'nin yazıları uygulamayı savunan bir hukukçu bakışıdır; filmde karşı görüş de yer alır. Hüküm izleyicinindir.
 
+## Kullanıcının ricası: fil sahnesi (28 Aralık)
+Bayezid filleri ilk gördüğünde kısa bir canlandırma: "Adam fil getirmiş a…" Son sözün üstüne filin borusu biner, herkes ne dediğini anlar. Hemen ardından anlatıcı: bunu hiçbir kronik yazmıyor, ama otuz iki fili yazan biri var. Şaka böylece tanığa bağlanır ve uydurma söz gerçek diye geçmez. Filler savaşa öğleden sonra sürülüyor; sahne yenilgiden önceki son nefes. Bayezid küçük düşmez, şaşkınlığı insanca.
+
 ## Henüz doğrulanmayanlar
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
