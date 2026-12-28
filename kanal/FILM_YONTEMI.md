@@ -33,7 +33,9 @@ Sınaması: oyun konunun kendisinden mi çıkıyor (Kavalcı'da en eski metin "g
 - Örnek motorlar: `kavalci/film/vitray.py`, `sahmeran/film/cam.py`, `thor/film/dokuma.py`, `truva/film/`.
 
 ## 3b. Son altı film: neden esinlendi, nasıl dönüştü (26–28 Aralık)
-Kullanıcının sevdiğini söylediği iki şey burada: her filmin çiziminin kendi hikâyesinden çıkması ve sahnelerin kesilmeden birbirine dönüşmesi. Örnek listesidir, kural değil; amaç aynı malzemeyi değil aynı düşünme biçimini taşımak.
+Kullanıcının sevdiğini söylediği iki şey burada: her filmin çiziminin kendi hikâyesinden çıkması ve sahnelerin kesilmeden birbirine dönüşmesi. 
+
+**Hiçbiri kural değil (kullanıcı, 28 Aralık: "kurala bağlı değil, onu da özellikle belirtelim").** Esin, üslup ve geçişler yalnız örnek. Yeni film bambaşka bir malzemeyle, başka bir geçiş diliyle, hatta kesmeyle kurulabilir; bu listeden ayrılmak için gerekçe yazmak ya da izin istemek gerekmez. Aşağıdaki dersler de denenmiş notlardır, yasak değil.
 
 | Film | Malzeme nereden geldi | Sahneden sahneye ne geçiyor | Kod |
 |---|---|---|---|
