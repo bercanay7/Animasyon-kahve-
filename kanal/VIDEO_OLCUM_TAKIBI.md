@@ -199,11 +199,33 @@ Kaynak: Studio Insights Since published, Advanced Content 25 Aralık–Now, 25 A
 
 Kaynak: Studio Advanced → First 7 days video performance, 27 Aralık 20:23 TSİ; 20 Aralık public tarihi listede doğrulandı. Ek Since published kartları 175 views, 4,9 saat, +1 abone, 0:30 %55,8; Browse/Suggested %56,0/%30,3 (views payı), Search —, abone dışı watch time %51,7; etkin A/B görünmüyor. Önceki paket değişimi nedeniyle tüm ilk hafta TO tek bir kapağı temsil etmez. Önceki 19 uzun arşivi ve Neron ile birlikte 21 örnek ilk hafta medyanı 278 views; Marcus 175 bunun altında. 24 Aralık'taki 19 örnek referansı yaklaşık 300 olarak korunur.
 
+## 28 Aralık 2026 — Truva Atı 48s birikimli anlık ölçümü (18:20–18:25 TSİ civarı)
+
+| Video (ID) | Yaş | Görüntüleme | Gösterim | TO % | AVD | APV % | 0:30 % | Abone dışı izlenme süresi % | Browse / Suggested / Search (views %) | A/B | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|---|---|---|
+| Truva Atı (KwAOw0PTw_U) | ~48s20dk | 128 | 1216 | 3,3 | 3:58 | 44,7 | 60,6 | 16,3 | 84,4 / 7,0 / 2,3 | 2 başlık/kapak, sürüyor | Mitoloji/masal | Edebiyat, tarih |
+
+Kaynak: Studio Since published (26 Aralık 18:00 TSİ yayın; public ve A/B Running, Notices — teyit edildi). Advanced Traffic source Total: 1216 gösterim, 128 views, %3,3 TO, 3:58 AVD, 3,8 saat; Advanced Content Since published %44,7 APV, typical 150–200 views ve 2:57–3:18 AVD. 7 beğeni, +0 abone. İşlenmiş Engagement Intro 0:30 %60,6 (retention kartı 3:59 / %44). Subscription status ayrı işlenmiş lifetime Dec 24–27: 120 views, 88 abone (%73,3) 4:09 / %46,8 APV ve 32 abone dışı (%26,7) 3:21 / %37,8; izlenme süresi payı %83,7 / %16,3. Bu 120 views canlı 128 ile aynı payda değil; abone dışı gösterim sayısı bilinmiyor. 116 kayan 48s views ilk 48s değil.
+
+| Since published trafik kaynağı | ~42s26dk gösterim (28 Aralık 12:26 TSİ) | ~48s20dk gösterim | Fark | TO % (48s) | Views (48s) | AVD (48s) |
+|---|---:|---:|---:|---:|---:|---|
+| Browse features | 461 | 499 | +38 | 6,0 | 108 | 4:28 |
+| Suggested videos | 668 | 686 | +18 | 0,9 | 9 | 4:08 |
+| YouTube search | 11 | 11 | 0 | 18,2 | 3 | 4:58 |
+| Kanal sayfaları | 20 | 20 | 0 | 10,0 | 2 | 4:43 |
+| Total | 1160 | 1216 | +56 | 3,3 | 128 | 3:58 |
+
+İlk kesin 24s (913 gösterim/88 views) → ~48s20dk (1216/128): +303 gösterim/+40 views; iki anlık Since published kıyası (24s20dk 920/89) → 48s20dk +296/+39. İlk 24s kaynak kırılımı views payıydı, gösterim sayısı değildi; 24→48 kaynak artışı hesaplanmadı. 42s→48s aynı kapsamda +56 gösterimin 38'i Browse, 18'i Suggested; 7 ek view Browse kaynaklı, Suggested toplamı 9'da kaldı. Browse TO %6,3→%6,0, AVD 4:14→4:28; Suggested TO %0,9 ve AVD 4:08 değişmedi. Suggested gösterimlerin %56,4'ü fakat views payı %7,0; yuvarlanmış TO yaklaşık 6 gösterim kaynaklı tıklamaya karşılık gelir, 9 toplam view ile aynı kapsam değildir. Browse yalnız ana sayfa değil, abonelik vb. gezinme yüzeyleri dahil. Normalden düşük görünürlük (yaklaşık 48s eski n12 medyan ~2800; tam eşit yaş değil), ortalama izleme süreye göre hedef içinde, 0:30 %65–75 gelişim hedefinin altında. Örneklem ve abonelik bileşimi nedeniyle nedensellik veya ceza teşhisi yapılamaz. Testi değiştirme; 72s kontrolü 29 Aralık 18:15.
+
+**Şahmeran erken karşılaştırma, 48s/7g tablosu değildir:** 28 Aralık 18:25 TSİ civarı (~22s25dk) Since published 162 views, 761 gösterim, %4,9 TO, 1:59 AVD (yaklaşık %40), 2,1 saat, +0 abone; Intro henüz işlenmemiş, A/B sürüyor. Browse 552 / %5,6 /148 /2:05; Suggested 182 /%2,8 /8 /1:05; arama 9/%0/—. ~16s24dk 575 gösterim, 129 views, %4,9, 2:08; +186 gösterim (143 Browse, 39 Suggested, 4 Search net değişimi; diğerleri toplamda değişmedi) ve +33 views; veri işlem düzeltmeleri olabilir. Suggested izleme 8 view örnekleminde düşük, Browse daha iyi, nedenselliğe yetmez. 29 Aralık 20:15 normal 48s kontrolü.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
 - 7g henüz dolmamış uzunlar (27 Aralık 20:23 TSİ): Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs); ilk 48s kayıtları var. Marcus (l-1NDxz63FY) ilk 7g işlendi. Şahmeran (Qbos1f8vOrI) 27 Aralık 20:00 public, 48s 29 Aralık 20:15, 7g 3 Ocak 20:15; eski özel kopya hariç.
 - Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g işlendi; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s anlık kayıt işlendi, 7g bekliyor. Orfeus (HJjNwHm13RA) erken gizlendi; eşit pencere takibi iptal; kesintiye uğramış public yayın notu yukarıda. Pandora Short (XGqH5t3pFMI) 27 Aralık planı kullanıcı isteğiyle kaldırıldı; hiç public olmadı, ölçüm yok. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
-- Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; ilk 24s işlendi; 48s 28 Aralık 18:15, 72s 29 Aralık 18:15, 7g 2 Ocak 18:15 kontrolü. 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
+- Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; ilk 24s ve ~48s20dk işlendi; 72s 29 Aralık 18:15, 7g 2 Ocak 18:15 kontrolü. 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
+
+- Cem Sultan (LP7-kZfU9Tg): 28 Aralık 18:00 TSİ, Public, HD tamam, A/B Running, Notices — doğrulandı (18:25 civarı); 48s 30 Aralık 18:15, 7g 4 Ocak 18:15. Eski silinen SD kopya dışarıda.
 
 - Plan değişikliği (27 Aralık): Yeni Medici (GX3PU-BoRGs, 29 Aralık 20:00 TSİ; Tarih) Arakne yerine; geçmiş Medici (8ypi9eVU9qs) kaydından ayrı video. Son doğrulanan Ocak sırası: Şehrazat (-Jd6EinimLg) 6 Ocak 18:00, Arakne (dIgmDjBoEKM) 8 Ocak 18:00, Don Kişot (TMi47tQ79ds) 10 Ocak 18:00, Lale (qU27goNiuzM) 12 Ocak 18:00 TSİ. Yalnız gerçekten public olduklarında ölçüm aç. Planlanan ilk 48s / 7g: Medici 31 Aralık 20:15 / 5 Ocak 20:15; Şehrazat 8 / 13 Ocak 18:15; Arakne 10 / 15 Ocak 18:15; Don Kişot 12 / 17 Ocak 18:15; Lale 14 / 19 Ocak 18:15.
 
