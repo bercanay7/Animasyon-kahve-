@@ -17,3 +17,9 @@
 - Bakınca düzelenler: buz dağları denizden önce geliyor, altı havada kalıyordu (deniz öne alındı); yekpare yelkenler bir karede bölünüyordu (direğinde dönerek değişiyor); şarkı şeritleri denizcilerin yüzünden geçiyordu; dönen sayfada saç teli bir çizgi vardı; "kuğular" bir solukta geçiyordu, söz listelerinde nefes payı kondu (`saat.tahmin(soluk=…)`). Seslendirmede de o liste arasına boşluk konur.
 - Pilotun son çekimi 102,9 sn, 1080p60. Bütün film sıçrama taramasında tek olay çıktı (yüzeye çıkışta gemi ve damlalar tek karede beliriyordu); gemi alttan, damlalar başından girince 0 olay. Ses −15,3 LUFS, tepe −0,9 dB. Kulakla dinlenmedi, Neon izlemedi.
 - Seslendirme onayı pilotla birlikte istendi: 6.684 karakter × iki çekim ≈ 6.950 kredi, tavan 7.800. Kalan kredi buradan okunamıyor.
+
+## Film (28 Aralık)
+- Seslendirme: 15 blok × iki çekim, yaklaşık 6.674 kredi (onay tavanı 7.800). Kalan yalnız bu filmin söz düzeltmesine.
+- Saat `film/zaman.json`; sahneler anlarını sözden alır (`kel`). Toplam 11:21,6.
+- **Kaba filmin taraması** (960×540, 30 kare; `don-kisot/film/fark.py`): otuz iki olay, on dokuzu gerçek sıçramaydı. Kesmeler dönüşüme çevrildi: bıçak ablanın elinde döner, büyür ve sahne olur; çadırın perdesi kapanıp açılır, son kapanışta kararıp fon olur; bıçaktaki güneş büyüyüp gerçek ufuk olur; kumsalın denizi alçalıp yakın planın denizi olur. Poz değiştiren figürler tek karede değil, ince kâğıt gibi ekseninde dönerek değişir (`dunya.don_`).
+- **60 kare** ve **sonda öne çıkan ezgi** bilerek sapma (`denetim.json`).

@@ -136,7 +136,7 @@ def kare_guv(c, t):
         if o > 0: x, y = y2(i); parla(c, x, y, 52, MERCAN, .34*o*ort); kesik(c, x, y, 62, .25*math.sin(i*2.3), o, .15)
     i = (min(t, dur)-t2_ad(0))/.30; x, y = y2(i); d_ = sm(t, dur, dur+.8); yu = sm(t, dur+.9, a-.1); x = x+(1010-x)*yu; y = y+(868-y)*yu; dn = (min(t, dur)-tg)*2.1; cs = math.cos(dn*math.pi*.6); hop = abs(math.sin(math.pi*max(0, i)))*(1-d_)
     if d_ < 1 and yu <= 0:
-        yon = 1 if cs >= 0 else -1; w_ = 1-(1-(.45+.55*abs(cs)))*(1-d_); k_ = math.sin(t*2.1)*(1-d_); c.save(); c.translate(x, y); c.scale(w_, 1); kiz(c, 0, 0, 1.18, yon if d_ < .5 else 1, t, ay=((-15-10*k_, -16*hop), (17+16*hop, -4*(1-d_))), sal=.5*math.sin(dn*2)*(1-d_), en=196+54*(1-d_), boy=192, kb=(96-40*d_, 20-70*max(0, k_)+90*d_), ka=(-88+120*d_, 26-60*max(0, -k_)+110*d_), basa=-.14, gul=.35-.4*d_, goz=0 if math.sin(t*.8) > .6 and d_ < .1 else 1, L=250, sac_=dict(a0=2.4-.4*d_, cek=.4*math.sin(dn*2)*(1-d_)), h=8); c.restore()
+        yon = 1 if cs >= 0 else -1; w_ = 1-(1-(.10+.90*abs(cs)))*(1-d_); k_ = math.sin(t*2.1)*(1-d_); c.save(); c.translate(x, y); c.scale(w_, 1); kiz(c, 0, 0, 1.18, yon if d_ < .5 else 1, t, ay=((-15-10*k_, -16*hop), (17+16*hop, -4*(1-d_))), sal=.5*math.sin(dn*2)*(1-d_), en=196+54*(1-d_), boy=192, kb=(96-40*d_, 20-70*max(0, k_)+90*d_), ka=(-88+120*d_, 26-60*max(0, -k_)+110*d_), basa=-.14, gul=.35-.4*d_, goz=0 if math.sin(t*.8) > .6 and d_ < .1 else 1, L=250, sac_=dict(a0=2.4-.4*d_, cek=.4*math.sin(dn*2)*(1-d_)), h=8); c.restore()
     else: ad = math.sin(t*6.5)*(0 < yu < 1); kiz(c, x, y, 1.18, 1, t, ay=((-13-24*ad, 0), (13+24*ad, 0)), kb=(66, 120), ka=(34, 160), basa=.05-.05*sm(t, a, a+1), gul=-.3, kas=.5+.3*sm(t, a+.8, a+1.8), bak=.4, goz=1 if (t % 3.9) < 3.77 else 0, h=8)
     c.restore()
 from s_h import RENK
@@ -150,7 +150,6 @@ def kare_i5(c, t):
     elif g > 0: c.saveLayerAlpha(None, int(255*g)); kare_guv(c, t); c.restore()
 def kare_i(c, t):
     if t < T_i2(): kare_i1p(c, t)
-    elif t < T_i3(): kare_i2(c, t)
-    elif t < T_i4(): kare_i3(c, t)
+    elif t < T_i4(): kare_i2(c, t)                                                         # I03'ü film.py çizer; dönen sayfanın önü değişmez
     elif t < T_i5(): kare_i4(c, t)
     else: kare_i5(c, t)

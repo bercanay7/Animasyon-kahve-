@@ -1,0 +1,24 @@
+{
+  "srt": "deniz-kizi.tr.srt",
+  "kapaklar": [
+    "kapak/kapak_A.jpg",
+    "kapak/kapak_B.jpg",
+    "kapak/kapak_C.jpg"
+  ],
+  "basliklar": [
+    "Küçük Deniz Kızı'nın Eline Neden Bıçak Verdiler?"
+  ],
+  "kapak_yazilari": [
+    "YA O, YA SEN",
+    "SESİYLE ÖDEDİ",
+    "NEDEN SUSTU?"
+  ],
+  "alt_bant": {
+    "durum": "BEKLİYOR",
+    "kanit": "tam filmde bakılacak"
+  },
+  "sapmalar": {
+    "video_bicim": "60 kare bilerek: her şey esen kâğıt, saç ve dalga; 60 karede kâğıdın dönüşü akıcı. Kullanıcı 60 kareyi 22 Aralık isteğinde seçmişti (uretim_plani.md)",
+    "konusmasiz_ses": "son 20 saniye ve 8:40 dolayı bilerek öne çıkan ezgi: kızın ezgisi 5:08'de yarıda kesilir, sonda ilk kez tam çalınır; gürültü yatağı yok"
+  }
+}

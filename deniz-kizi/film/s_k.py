@@ -24,7 +24,7 @@ def hedef(i):
 def t_kal(i): u = i/(NK-1.); a = Z['K01'][0]; return a+2.35 if i == 0 else a+3.35 if i == 1 else a+4.2+3.0*u**.75
 SIRA = np.random.default_rng(3).permutation(NK)
 def kare_k1(c, t):
-    a1, b1 = Z['K01']; a, b = Z['K02']; ty = kel('K02', 'Yükseliyordu')-.2; tc = kel('K02', 'Çevresinde')-.5; ts = kel('K02', '"Kimlere')-.1; tv = kel('K02', 'Yine')-.1; ti = kel('K02', 'Ama artık')-.2; U = 560*sm(t, ty-1.2, ty+2.6)-330*sm(t, ti-.6, ti+1.8); z = 1+.16*sm(t, a1-1, a1+3.4)*(1-sm(t, a-.6, a+1.8))
+    a1, b1 = Z['K01']; a, b = Z['K02']; ty = kel('K02', 'Yükseliyordu')-.2; tc = kel('K02', 'Çevresinde')-.5; ts = kel('K02', '"Kimlere')-.1; tv = kel('K02', 'Yine')-.1; ti = kel('K02', 'Ama artık')-.2; U = 560*sm(t, ty-1.2, ty+2.6)-330*sm(t, ti-.6, ti+1.8); z = 1+.16*sm(t, a1, a1+3.6)*(1-sm(t, a-.6, a+1.8))
     c.save(); kam(c, 960-60*(z-1)/.16*0, 540+170*(z-1)/.16, z); c.save(); c.translate(0, U); s_j.kare_j6(c, t, False, False)
     gm = sm(t, ti-.5, ti+1.6)
     if gm > 0: c.save(); c.clipRect(skia.Rect.MakeLTRB(-60, -700, W+60, 776)); gemi(c, 1500-60*sm(t, ti, b+2), 770+190*(1-gm)+4*math.sin(t*1.3), .62, t, 1.2*math.sin(t), 0, 26+10*math.sin(t*2.2)*sm(t, ti+1.2, ti+1.8), 0, 0, h=6); c.restore(); dalga_kati(c, 768, 11, 380, -t*.9, kar(rgb('4a9aa4'), rgb('6db3b8'), .4), 16, 8)
@@ -101,11 +101,11 @@ def kare_k4(c, t):
     MX, MY = 900, 850; c.save(); c.translate(MX, MY+20*m); c.rotate(-2.5); c.scale(1, .80-.12*m); kagit(c, _d(-270, -190, 270, 190, 3), rgb('fbf3df'), 12)
     yz = ln(t, T4+.5, tk-.1)*6
     for i in range(6):
-        q = max(0., min(1., yz-i)); L = (430, 400, 440, 380, 420, 300)[i]
+        q = max(0., min(1., (yz-i-.2*(i > 0))/(1-.2*(i > 0)))); L = (430, 400, 440, 380, 420, 300)[i]
         if q > 0 and not (i == 5 and m > 0): s = np.linspace(0, q, 50); c.drawPath(yol(list(zip(-220+L*s, -130+48*i+7*np.sin(s*70+i)*np.sin(s*23+2*i)))), kalem(rgb('4a3f63'), 4))
     c.restore()
     if m <= .5:                                                                            # yazan el
-        i = min(5, int(yz)); q = min(1., yz-i); L = (430, 400, 440, 380, 420, 300)[i]; px, py = MX-220+L*q, MY+(-130+48*i)*.8-0; g = 1-sm(t, T4+.1, T4+.6)+sm(t, tk-.05, tk+.45); c.save(); c.translate(700*g, 260*g); kagit(c, yol([(px, py), (px+16, py-26), (px+196, py-226), (px+176, py-238), (px+4, py-22)], True), rgb('f4ead6'), 9); kagit(c, yaprak(px+70, py-90, -.86, 210, 30), rgb('dfe8ea'), 8); s_b.el_b(c, px+205, py-30, 2.92, 1.05, -1, .75); c.restore()
+        i = min(5, int(yz)); q = min(1., yz-i); L = (430, 400, 440, 380, 420, 300)[i]; px, py = MX-220+L*q, MY+(-130+48*i)*.8-0; w_ = sm(q, 0, .2) if i else 1.; q = max(0., (q-.2)/.8) if i else q; Lo = (430, 400, 440, 380, 420)[i-1]; px, py = (MX-220+Lo*(1-w_), MY+(-130+48*(i-1+w_))*.8-22*math.sin(math.pi*w_)) if w_ < 1 else (MX-220+L*q, py); g = 1-sm(t, T4+.1, T4+.6)+sm(t, tk-.05, tk+.45); c.save(); c.translate(700*g, 260*g); kagit(c, yol([(px, py), (px+16, py-26), (px+196, py-226), (px+176, py-238), (px+4, py-22)], True), rgb('f4ead6'), 9); kagit(c, yaprak(px+70, py-90, -.86, 210, 30), rgb('dfe8ea'), 8); s_b.el_b(c, px+205, py-30, 2.92, 1.05, -1, .75); c.restore()
     if m > 0:                                                                              # iki kâğıt insan ve aralarındaki iplik
         kes = t > ts; X1, X2, Y = 640, 1180, 930; o = yay(ln(t, tk+.1, tk+1.0)); y1, y2 = Y-.66*300, Y-.66*300; yu = 46*sm(t, ts+.7, ts+2.4)
         for z_, f in ((0, lambda: insan(c, 0, 0, .74, -1, t, **{**PRENS, **dict(kb=(40, 150), ka=(-10, 160), gul=.1)})), ): c.save(); c.translate(X2, Y); c.scale(1, max(.02, o)); f(); c.restore()
