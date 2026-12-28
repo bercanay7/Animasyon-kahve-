@@ -30,7 +30,7 @@ ORT = _ortam()
 _r = np.random.default_rng(77); KE = _r.normal(0, 1, (64, 64, 6)).astype(np.float32).clip(-2, 2)   # karo başına: eğim x,y; kayma x,y; ton; kalınlık
 @njit(cache=True, fastmath=True)
 def _pis(A, B, yum, cx, cy, z, T, bos, isi, sir, egx, egy, don, rot, olc, i0, j0, isx, isy, guc, AL, IN, DAL, CAT, ORT, KE, derz, ayna, ayg, oy, acik):
-    h, w = A.shape[:2]; o = np.empty((h, w, 3), np.uint8); nj, ni = bos.shape; Tz = T*z; iz = 1/z
+    h, w = A.shape[:2]; o = np.empty((h, w, 3), np.uint8); nj, ni = bos.shape; Tz = T*z; iz = 1/z; zt = min(z, 1.8) if z < 5. else 1.8*5./z
     for y in range(h):
         vy = (y+oy-540.)*iz+cy; fj = vy/T; tj = math.floor(fj); qb = fj-tj-.5
         for x in range(w):
@@ -49,7 +49,7 @@ def _pis(A, B, yum, cx, cy, z, T, bos, isi, sir, egx, egy, don, rot, olc, i0, j0
             else: kc = 0.; d0 = 126.
             if kn < derz-1. : o[y, x, 0] = int(max(0, min(255, d0*1.0*acik))); o[y, x, 1] = int(max(0, min(255, d0*.97*acik))); o[y, x, 2] = int(max(0, min(255, d0*.90*acik))); continue
             tx = (DAL[(my*2) & 1023, (mx*2) & 1023]-.5)*7.; ty = (DAL[(my*2+400) & 1023, (mx*2+90) & 1023]-.5)*7.
-            if duz: fx = x+(KE[kj, ki, 2]*.9+tx)*z; fy = y+(KE[kj, ki, 3]*.9+ty)*z
+            if duz: fx = x+(KE[kj, ki, 2]*.9+tx)*zt; fy = y+(KE[kj, ki, 3]*.9+ty)*zt
             else: fx = (((ti+.5+p)*T)-cx)*z+960.; fy = (((tj+.5+q)*T)-cy)*z+540.-oy
             fx = min(max(fx, 0.), w-1.001); fy = min(max(fy, 0.), h-1.001); sx = int(fx); sy = int(fy); u1 = fx-sx; v1 = fy-sy; K = B if arka else A
             w00 = (1-u1)*(1-v1); w01 = u1*(1-v1); w10 = (1-u1)*v1; w11 = u1*v1; pr = K[sy, sx, 0]*w00+K[sy, sx+1, 0]*w01+K[sy+1, sx, 0]*w10+K[sy+1, sx+1, 0]*w11; pg = K[sy, sx, 1]*w00+K[sy, sx+1, 1]*w01+K[sy+1, sx, 1]*w10+K[sy+1, sx+1, 1]*w11

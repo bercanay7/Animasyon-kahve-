@@ -45,11 +45,17 @@ def yazi(c, s, x, y, boy, col=AK, a=1., orta=True, F={}):
 def ara(t, a, b): return sm(t, a, b)
 def yayl(t, a, d=.5): u = max(0., (t-a)/d); return 0. if u <= 0 else 1-math.exp(-5*u)*math.cos(6.5*u) if u < 2 else 1.   # hafif sekerek oturma
 class Kare:
-    def __init__(k, t, cx=960, cy=540, z=1., T=240, sir=1.): k.t = t; k.y = tuval(); k.c = k.y.getCanvas(); k.c.clear(0); k.d = Duvar(cx, cy, z, T, sir); k.d.ekle(k.c); k.yb = None
+    """A: ön boya, arka(): dönen karonun arka yüzü, ust(): karo dönse de dönmeyen katman (uçan kuşlar), kar: karo başına karartma (1 söner), al: karo başına ikinci boya payı."""
+    def __init__(k, t, cx=960, cy=540, z=1., T=240, sir=1.): k.t = t; k.y = tuval(); k.c = k.y.getCanvas(); k.c.clear(0); k.d = Duvar(cx, cy, z, T, sir); k.d.ekle(k.c); k.yb = k.yu = None; k.kar = None
     def arka(k, cx=None, cy=None): k.yb = tuval(); b = k.yb.getCanvas(); b.clear(0); k.d.ekle(b); return b
+    def ust(k): k.yu = tuval(); b = k.yu.getCanvas(); b.clear(0); k.d.ekle(b); return b
     def pisir(k):
-        if k.yb is not None: k.d.B = oku(k.yb)
-        return k.d.pisir(oku(k.y))
+        d = k.d; d.B = oku(k.yb) if k.yb is not None else None; im = d.pisir(oku(k.y))
+        if k.yu is not None:
+            U = oku(k.yu); s = (d.rot, d.don, d.olc, d.bos, d.B); d.rot, d.don, d.olc, d.bos, d.B = s[0]*0, s[1]*0, s[2]*0+1, s[3]*0, None; i2 = d.pisir(U); d.rot, d.don, d.olc, d.bos, d.B = s; a = U[..., 3:].astype(np.float32)/255; im = (im*(1-a)+i2*a).astype(np.uint8)
+        if k.kar is not None:
+            x = np.clip(np.floor(((np.arange(W)-960)/d.z+d.cx)/d.T).astype(int)-d.i0, 0, d.n[1]-1); y = np.clip(np.floor(((np.arange(H)-540)/d.z+d.cy)/d.T).astype(int)-d.j0, 0, d.n[0]-1); im = (im*(1-np.clip(k.kar[y][:, x], 0, 1))[..., None]).astype(np.uint8)
+        return im
 
 def helezon(c, x, y, r, yon=1, col=SOL, a=.62, w=2.6, faz=0., cic=MER):                 # ince sarmal dal, ufak yaprak ve çiçek: duvarın sessiz dolgusu
     u = np.linspace(0, 1, 90); th = faz+yon*(u*4.1*math.pi); R = r*(1-u)**.9; X = x+R*np.cos(th); Y = y+R*np.sin(th); c.drawPath(yol(list(zip(X, Y))[::3]), kalem(col, w, a))
@@ -63,3 +69,9 @@ def kam(t, b, K):                                                               
         w = sm(t, t0, t1)
         if w > 0: x += (x1-x)*w; y += (y1-y)*w; z = math.exp(math.log(z)+(math.log(z1)-math.log(z))*w)
     return x, y, z
+
+SIY = skia.Paint(ColorFilter=skia.ColorFilters.Matrix([0, 0, 0, 0, .05, 0, 0, 0, 0, .07, 0, 0, 0, 0, .16, 0, 0, 0, 1, 0]))
+def solukluk(m, k=1.): s = 1-m; L = (.30, .55, .15); return skia.Paint(ColorFilter=skia.ColorFilters.Matrix(sum([[k*((s if a == b else 0)+m*L[b]*.86) for b in range(3)]+[0, m*o] for a, o in enumerate((.12, .10, .08))], [])+[0, 0, 0, 1, 0]))   # m: boyası uçmuşluk
+def ucan2(tur, faz, ad, boya, n=16): k = int(faz*n) % n; return sprite(('uc'+ad, tur, k), 520, 420, lambda c: (c.saveLayer(None, boya), c.drawImage(ucan(tur, (k+.5)/n), -260, -210), c.restore()))
+def golge(tur, faz): return ucan2(tur, faz, 'g', SIY)
+def dalga_kit(d, X, Y, dt, v=900., g=.12): dalga(d, X, Y, dt, v, 170., g)
