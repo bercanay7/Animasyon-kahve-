@@ -1,4 +1,4 @@
-# Son filmler nasıl yapıldı (Truva, Thor, Şahmeran, Kavalcı)
+# Son filmler nasıl yapıldı (Truva’dan Küçük Deniz Kızı’na)
 
 **Kullanıcı (26 Aralık 2026, yeni merkeze geçerken):** "Hani burada ne yaptıysak aynı şekilde istiyorum çünkü son işlerini gerçekten beğendim."
 
@@ -31,6 +31,27 @@ Sınaması: oyun konunun kendisinden mi çıkıyor (Kavalcı'da en eski metin "g
 - Tek kare bitmiş gibi çizilir, motor ondan sonra kurulur. Motor küçüktür ve tek bir fiziği vardır: camın arkasından ışık, ilmeğin renk değiştirmesi, yaldızın parlaması. Az hareketli plan bile o fizikle yaşar.
 - Ucuz duran şey yamanmaz, değiştirilir. Kavalcı'da rastgele çokgenli gök halkalara dönünce bütün film değişti.
 - Örnek motorlar: `kavalci/film/vitray.py`, `sahmeran/film/cam.py`, `thor/film/dokuma.py`, `truva/film/`.
+
+## 3b. Son altı film: neden esinlendi, nasıl dönüştü (26–28 Aralık)
+Kullanıcının sevdiğini söylediği iki şey burada: her filmin çiziminin kendi hikâyesinden çıkması ve sahnelerin kesilmeden birbirine dönüşmesi. Örnek listesidir, kural değil; amaç aynı malzemeyi değil aynı düşünme biçimini taşımak.
+
+| Film | Malzeme nereden geldi | Sahneden sahneye ne geçiyor | Kod |
+|---|---|---|---|
+| Şehrazat | masal geceyi aydınlatır: duvara vuran delikli fener ışığı; kare kralın gözü | nesnenin dış çizgisi öbür nesnenin çizgisine akar (hurma dalı → kılıç, son ışıklı pencere → vezir, kınına giren çelik → kapı aralığı). Yalnız sabah keser | `sehrazat/film/donus.py`; zincirin yazılışı `sehrazat/uretim_plani.md` |
+| Medici | ailenin kendi atölyesinin zanaatı: taş kakma. Verilen adamın yerinde kendi biçiminde siyah boşluk | bir sahnenin taşı sonrakinin taşı olur (zarf → Floransa → gemi → İstanbul). Büyük levha büyük levhaya döner, insan dağılmaz | `medici/film/` |
+| Don Kişot | romandaki karton miğfer: ışığı hesaplanan karton sahne | resim yerinde kalır, ışık ve söz değişir; parçalar menteşesinden katlanır | `don-kisot/film/motor.js` |
+| Atlantis | suyun yuttuğu şehir: suyun üstünde yüzen ebru | damla iter, tarak sürükler, batan boya iner; en iyisi su kabının içinde açılan sahne | `atlantis/film/gecis.py` |
+| Simurg | "sır" hem çininin camı hem aynanın arkası: çini duvarı | karolar döner; tüy → kanat → dal, gül yaprağı → ördeğin başı, sarmaşık → kaftan kolu, kaftanın dalgası → deniz | `simurg/film/cini.py` |
+| Küçük Deniz Kızı | Andersen masal anlatırken kâğıt keserdi, masaldaki her bedel de bir kesiktir | sayfa döner, figür kendi ekseninde döner; ortak nesne taşınır (uzatılan bıçak büyüyüp sahne olur, bıçaktaki güneş ufuk olur) | `deniz-kizi/film/dunya.py` |
+
+**Malzemeyi bulduran soru:** "hangisi güzel" değil, "bu hikâyede bu neyden yapılmış?" Bulunan malzemenin tek bir fiziği olur (ışık, yükseklik, su, katlanma); hareketler, geçişler ve son sahne o fizikten çıkar.
+
+**Geçişte öğrenilenler:**
+- Zincir önce yazıyla kurulur: her halka o an söylenen sözü resmeder. İki sahnede ortak bir nesne varsa o taşınır; yoksa malzemenin kendi hareketi (karo, sayfa, damla) devreye girer.
+- Çizgi çizgiye akınca bağ görülür; dağılan benek ya da bulut bağ kurmaz. İnsan geçişte dağılmaz, bölünmez.
+- Aynı geçiş çok yinelenince bıktırıyor (Atlantis'te damla on altıdan sekize indi). Arada sözsüz, sakin anlar kalır.
+- Her geçişin %25, %50 ve %75 anına ve son karesine ayrıca bakılır: çirkinlik ve yanlış simge hep oradaydı.
+- Dönüm noktasında kamera insan boyuna iner; geçişin güzelliği olayın önüne geçmez.
 
 ## 4. Ses
 - Metin 8–10 bloğa bölünür, her blok iki çekim (Emrullah, `eleven_v4`), sayılar yazıyla. Çağrıdan önce karakter × çekim ve tavan söylenir, onay alınır. Aynı anda en çok üç üretim.
