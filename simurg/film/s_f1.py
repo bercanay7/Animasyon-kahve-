@@ -37,7 +37,7 @@ def yurx(t): return X0+HIZ*(t-T10())                                            
 def ATES(): return yurx(Z['F03'][0]-1.4)+900                                              # lale tarlasının başı
 _r = np.random.default_rng(31)
 YUK = ['gul', 'inci', 'sandik', 'tac', 'kavanoz', 'kese', 'inci', 'tac', 'gul', 'kavanoz', 'kese', 'gul']
-KUSL = [('kirlangic', -900, 330, 1.75, 'gul', 1), ('bulbul', -560, 500, 1.75, 'gul', 1), ('papagan', -300, 290, 1.7, 'kese', 1), ('baykusl', 200, 470, 1.6, 'sandik', 0), ('guvercin', 520, 300, 1.6, 'inci', 1), ('tavus', 930, 430, 1.4, 'tac', 0), ('karga', -860, 610, 1.6, 'inci', 1), ('keklik', 600, 620, 1.55, 'kese', 0), ('ordek', 60, 330, 1.5, 'kavanoz', 1)]
+KUSL = [('kirlangic', -900, 330, 1.75, 'gul', 1), ('bulbul', -560, 500, 1.75, 'gul', 1), ('papagan', -300, 290, 1.7, 'kese', 1), ('baykusl', 330, 480, 1.6, 'sandik', 0), ('guvercin', 640, 250, 1.6, 'inci', 1), ('tavus', 930, 430, 1.4, 'tac', 0), ('karga', -860, 610, 1.6, 'inci', 1), ('keklik', 600, 620, 1.55, 'kese', 0), ('ordek', 60, 330, 1.5, 'kavanoz', 1)]
 def yuk(c, ad, x, y, s=1., a=0.):
     c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s)
     if ad == 'gul': sap(c, [(0, 0), (4, 40), (-4, 84)], 8, ZUM); gul(c, 0, 0, 44)
@@ -76,7 +76,7 @@ def dusen(t, i, x0, y0, tb):                                                    
     v = u-T_; b = .36; T2 = 2*b*T_; yy = yz-(750*T2*T2/4*4*(v/T2)*(1-v/T2) if v < T2 else 0); return X, yy, T_*90*(1 if i % 2 else -1)*(1-sm(v, 0, .4))
 def kare_f2(t):
     t0 = T10(); b = Z['F02'][1]; f3 = Z['F03'][0]; z = .92-.10*sm(t, t0, t0+2.); sx = yurx(t); k = Kare(t, sx, 540, z); c, d = k.c, k.d; d.isx = .02*t; d.sir[:] = 1-.62*sm(t, t0, t0+2.5); y = vadi1(k, c, d, t); m = pus(t); ata = ATES()
-    laleler(c, t, ata, sx+1100/z); yazi_vadi(c, 'ARAYIŞ', t, kel('F02', 'Arayış'), kel('F02', 'Burada')+1.2, sx, 44, MER, 170)
+    laleler(c, t, ata, sx+1100/z); yazi_vadi(c, 'ARAYIŞ', t, kel('F02', 'Arayış'), kel('F02', 'Burada')+1.2, sx, 112, MER, 200)
     for i, (tr, dx, yy, s, yk, br) in enumerate(KUSL):                                   # önce kalanlar ve bırakanlar
         g = yay((t-t0+.6-.08*i)/1.3); x = sx+dx*1.12-1500*(1-g); yb = yy+22*math.sin(t*1.5+i*1.7); tb = birak(i)
         if br:
@@ -89,7 +89,7 @@ def kare_f2(t):
             yuk(c, yk, X-6, Y+ay, 1.12, 6*math.sin(t*2+i)*(1-w))
             if u < 1.0 or tr == 'baykusl': bir_kus(c, tr, X, Y, s, t*(1+.5*w), i*.37, m) if u < 1 else (c.saveLayer(None, solukluk(m)), baykus(c, X, Y-8, s*.95, goz=.65, bas=.1*math.sin(t), t=t), c.restore())
             else: c.saveLayer(None, solukluk(m)); kus(c, tr, X, ZY-84*1.12-s_e.ayak(tr, s)+4, s, 1, egim=-.25, bas=.3, goz=.6, t=t); c.restore()
-    kucuk_f(c, t, sx-60/z, 640, 1.25, m); return k
+    s_g.isik_kutle(c, sx-110/z, 650, 300, .55, (255, 248, 226)); kucuk_f(c, t, sx-110/z, 650, 1.75, m*.25); return k
 def ayh(tr, s): return 62*s if tr == 'baykusl' else (TUR_[tr]['H']*.52+4)*s
 def kucuk_f(c, t, x, y, s, m=0., **p): pz, yk = ucus(t*4.1); m > 0 and c.saveLayer(None, solukluk(m)); kus(c, 'kuyruksallayan', x+30*math.sin(t*.9), y+yk*s+24*math.sin(t*1.3), s, 1, egim=-.14, bacak=False, t=t, **{**dict(bak=(.5, -.2), goz=s_e.goz1(t*1.2, .4)), **pz, **p}); m > 0 and c.restore()
 def yazi_vadi(c, s, t, a, b, x, y, col, boy=190, golge_=None):                            # vadinin adı: harf harf yazılır, geçince silinir
@@ -135,9 +135,10 @@ def kare_f3(t):
     # sonunu düşünen: ateşin önünde durur
     xd = x0-230; yd = ZY-s_e.ayak('turac', 1.7)+4; 
     if t > a-1: c.saveLayer(None, solukluk(m0)); u = (t-dur+1.0)/1.0; (kus(c, 'turac', xd-700*(1-yay(u)), yd-300*(1-yay(u)), 1.7, 1, egim=-.2, t=t, **ucus(t*2.6)[0]) if u < 1 else kus(c, 'turac', xd, yd, 1.7, donus(sm(t, dur+1.1, dur+1.35)), egim=-.28, bas=-.25*math.sin(max(0, t-dur)*1.6)*(t > dur), goz=s_e.goz1(t, .3), t=t)) if u > 0 else None; c.restore()
-    kx = sx-60; e = sm(kx, xs-1000, xs-350); kucuk_f(c, t, kx, 560-110*sm(t, a+.3, a+1.5)*(1-e), 1.35, m0*(1-e) if e < .97 else 0, goz=1-.75*sm(kx, x0+300, x0+1200)*(1-e))
+    kx = sx-60; e = sm(kx, xs-1000, xs-350); kucuk_f(c, t, kx, 580-90*sm(t, a+.3, a+1.5)*(1-e), 1.75, .3*m0*(1-e) if e < .97 else 0, goz=1-.75*sm(kx, x0+300, x0+1200)*(1-e))
     laleler(c, t, x0, sx+1100/z); yazi_vadi(c, 'AŞK', t, kel('F03', 'Aşk'), kel('F03', 'Attar')+1.6, sx, 40, (255, 226, 150), 260)
     pr = kel('F03', 'Çininin'); f = t-pr
     if f > -.2: dalga_kit(d, xs-200, 540, f+.2, 1700, .26); d.isx += .8*sm(f, -.2, 1.8); d.guc = .9+.8*sm(1-abs(f-.9)/1.1, 0, 1)
     return k
 import s_c
+import s_g

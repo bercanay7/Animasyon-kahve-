@@ -76,7 +76,7 @@ def sahne(c, d, t):
     c.drawRect(skia.Rect.MakeLTRB(-6000, YZ, 7000, YZ+240), dolgu((222, 206, 170))); [(lambda x: (c.drawPath(yol([(x, YZ+190), (x+60, YZ+90), (x+120, YZ+190)]), kalem(MER, 10)), yildiz(c, x+60, YZ+150, 24, KOB)))(-5880+240*i) for i in range(52)]; c.drawLine(-6000, YZ, 7000, YZ, kalem(TAH, 7)); c.drawLine(-6000, YZ+238, 7000, YZ+238, kalem(TAH, 5))
     [pano_zemin(c, n, t) for n in range(5)]
     for n in (1, 2, 3, 4): pano_kus(c, n, t, 0)
-    if t > Z['D07'][0]-.6: ka = kel('D07', 'kadar gücüm') if 'kadar gücüm' in SOZ['D07'] else 0; karinca(c, KZ[0]+430-95*max(0, t-ka+1.0) if t > ka-1.4 else 4000, YZ+6, t, 1.5)
+    if t > Z['D07'][0]-.6: ka = kel('D07', 'kadar gücüm') if 'kadar gücüm' in SOZ['D07'] else 0; karinca(c, KZ[0]+520-120*max(0, t-ka+1.0) if t > ka-1.4 else 4000, YZ+8, t, 2.9)
 def kare_e(t):
     a = T6()
     if t < a+2.3 and t < Z['D06'][0]+.4: k = s_d.kare_d5(t); cx, cy, z = k.d.cx, k.d.cy, k.d.z; B = k.arka(); don = 1

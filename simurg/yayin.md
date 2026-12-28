@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" bölümü filmin sonunu açık eder.
 
-**Süre:** 8:02 · **Altyazı:** `simurg.tr.srt`
+**Süre:** 7:57 · **Altyazı:** `simurg.tr.srt`
 
 ## Başlık
 - **Asıl:** Kuşlar Simurg'un Kapısında Ne Gördü? (kapak A ile)
@@ -16,15 +16,15 @@ Attar'ın sekiz yüz küsur yıllık kitabı Mantıku't-Tayr'ı, yola çıkan en
 
 Bölümler
 0:00 Gökten düşen tüy
-0:32 Simurg, Zümrüdüanka
-0:41 Attar ve kitabı
+0:31 Simurg, Zümrüdüanka
+0:40 Attar ve kitabı
 1:05 Kuşların kralı kim?
-1:39 Herkesin bir bahanesi var
-2:35 En küçük kuş
-3:06 Yola çıkış
-3:32 Yedi vadi
-5:41 Kapı
-6:27 Perdeler
+1:38 Herkesin bir bahanesi var
+2:33 En küçük kuş
+3:01 Yola çıkış
+3:31 Yedi vadi
+5:37 Kapı
+6:22 Perdeler
 
 Kaynaklar
 Feridüddin Attar, Mantıku't-Tayr (Kuşların Dili), 12. yüzyıl; Farsça metin ganjoor.net
@@ -75,5 +75,5 @@ simurg, zümrüdüanka, anka kuşu, simurg efsanesi, mantıkut tayr, kuşların 
 3. Oynatma listesi: mitoloji ya da "Kitapların Sorduğu Sorular", hangisi sana uygunsa. Kitle: çocuklara özel değil.
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Simurg - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 9 saniye (7:53'ten sona). Ekranda iki karo kalır, çevresi siyahtır. Video kutusunu ve abone düğmesini karoların dışındaki siyah yere koy; sağdaki boş karoyu kapatma, filmin son sözü o.
+6. Bitiş ekranı: son 9 saniye (7:48'den sona). Ekranda iki karo kalır, çevresi siyahtır. Video kutusunu ve abone düğmesini karoların dışındaki siyah yere koy; sağdaki boş karoyu kapatma, filmin son sözü o.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

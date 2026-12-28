@@ -7,29 +7,37 @@ KADRO = ['huthut', 'kirlangic', 'papagan', 'serce', 'turna', 'karga', 'guvercin'
 def boyu(tr): T = TUR_[tr]; return .86 if tr in ('turna', 'balikcil') else 1.0 if tr in ('saksagan', 'papagan', 'sahin', 'karga', 'ordek') else 1.18
 def yorgun(tr, n, hal, m=.42, ss=2.):                                                    # eşikteki kuş: boyası uçmuş, tüyü eksik. hal 0 bitkin, 1 gözü kapalı, 2 başı kalkık; n<0 yıpranmamış
     def f(c):
-        s = boyu(tr)*ss; r = np.random.default_rng(100+n); q = dict(egim=-.12, bas=.34, boyun=.12, goz=.62) if hal == 0 else dict(egim=-.10, bas=.38, boyun=.14, goz=.05) if hal == 1 else dict(egim=-.30, bas=-.08, goz=1., bak=(.4, -.5))
+        s = boyu(tr)*ss; r = np.random.default_rng(100+n); q = dict(egim=.02, bas=.50, boyun=.20, goz=.50) if hal == 0 else dict(egim=.04, bas=.56, boyun=.22, goz=.05) if hal == 1 else dict(egim=-.30, bas=-.08, goz=1., bak=(.4, -.5))
         if n < 0: c.save()
         else: c.saveLayer(None, solukluk(m))
         c.translate(0, 105*ss-s_e.ayak(tr, s)); kus(c, tr, 0, 0, s, 1, ibik=.25 if n == 0 else 1., tah=2.6, **q)
         if n >= 0:
             L, H = TUR_[tr]['L']*s, TUR_[tr]['H']*s; sil = skia.Paint(BlendMode=skia.BlendMode.kClear, AntiAlias=True)
-            for i in range(4):                                                           # dökülen tüyün yeri: kuyrukta ve kanat ucunda çentik; kenarı yanık
-                x = -L*(.62+.42*r.random()) if i < 3 else -L*.30; y = H*(-.05+.22*r.random()) if i < 3 else H*.10; a = r.uniform(-.5, .5)+(1.57 if i % 2 else -1.57); w = L*.045; h = H*(.34+.2*r.random()); P = [(x+math.cos(a+1.57)*w*k_+math.cos(a)*h*j_, y+math.sin(a+1.57)*w*k_+math.sin(a)*h*j_) for k_, j_ in ((-1.6, 1), (-.7, .25), (0, 0), (.8, .3), (1.5, 1))]; p = yol(P, True); yk_ = kalem((58, 44, 38), 9*ss/2); yk_.setBlendMode(skia.BlendMode.kSrcATop); c.drawPath(yol(P), yk_); c.drawPath(p, sil)
+            for i in range(6):                                                           # dökülen tüyün yeri: kuyrukta ve kanat ucunda çentik; kenarı yanık
+                x = -L*(.62+.42*r.random()) if i < 4 else -L*(.18+.22*r.random()); y = H*(-.05+.22*r.random()) if i < 4 else H*(-.02+.16*r.random()); a = r.uniform(-.5, .5)+(1.57 if i % 2 else -1.57); w = L*.055; h = H*(.40+.24*r.random()); P = [(x+math.cos(a+1.57)*w*k_+math.cos(a)*h*j_, y+math.sin(a+1.57)*w*k_+math.sin(a)*h*j_) for k_, j_ in ((-1.6, 1), (-.7, .25), (0, 0), (.8, .3), (1.5, 1))]; p = yol(P, True); yk_ = kalem((58, 44, 38), 9*ss/2); yk_.setBlendMode(skia.BlendMode.kSrcATop); c.drawPath(yol(P), yk_); c.drawPath(p, sil)
             if n == 0: bx, by = bas_yeri(tr, 0, 0, s, 1, q['egim'], q.get('boyun', 0), -1.25, -1.05); c.drawPath(yol([(bx-16*s, by-34*s), (bx+4*s, by+6*s), (bx+13*s, by-30*s)], True), sil)
         c.restore()
-    return sprite(('yor', tr, n, hal, m if n >= 0 else 0), int(300*ss), int(300*ss), f)
+    k_ = ('yor2', tr, n, hal, m if n >= 0 else 0)
+    if n < 0: return sprite(k_, int(300*ss), int(300*ss), f)
+    if k_ not in _TEK: _TEK[k_] = tek_parca(sprite(k_, int(300*ss), int(300*ss), f))
+    return _TEK[k_]
+_TEK = {}
+def tek_parca(im):                                                                       # gövdeden kopan parçalar atılır: dökülen tüy gitmiştir
+    a = np.array(im.toarray()); n, L, st, _ = cv2.connectedComponentsWithStats((a[..., 3] > 40).astype(np.uint8), connectivity=8)
+    if n > 2: b = 1+int(np.argmax(st[1:, 4])); m_ = cv2.dilate((L == b).astype(np.uint8), np.ones((3, 3), np.uint8)); a[m_ == 0] = 0
+    return skia.Image.fromarray(a[..., [2, 1, 0, 3]].copy()).withDefaultMipmaps()
 def karo_yeri(n): return (IX+n % 10+.5)*240, (IY+n//10+.5)*240
 def yon_(n): return 1 if n % 10 < 5 else -1
 def rakam(c, s, x, y, a, col=KOB, boy=74): yazi(c, s, x, y, boy, col, a)
 def say_an():                                                                            # yirmi dokuz karonun sayılma anları
     a, b = kel('G03', 'Küçük'), kel('G03', 'Yirmi yedi')-.25; T = [a+(b-a)*(i/26.)**.85 for i in range(26)]; return T+[kel('G03', w)+.12 for w in ('Yirmi yedi', 'Yirmi sekiz', 'Yirmi dokuz')]
-def inis(n): return kel('G02', 'Önünde')-.9+.11*((n*11) % 29)                               # eşiğe varış
+def inis(n): return kel('G02', 'Önünde')-1.1+.06*((n*11) % 29)                               # eşiğe varış
 def KP(): return GX-360., GY+240*3.5                                                   # küçük kuşun karosu: ızgaranın altında, ayrı
 def aksam(t): return sm(t, Z['G04'][1]+.1, Z['G05'][0]+.4)
 def ISI(t): return sm(t, kel('G07', 'açıldı')-.25, kel('G07', 'açıldı')+1.4)
 def T11(): return Z['H01'][0]-.15                                                        # perdenin duvarına geçiş
 def kam_g(t):
-    g = lambda i: Z['G0%d' % i]; return kam(t, (BX, BY_, .80), [(g(1)[0]-1.1, g(1)[1]+.2, GX, GY-560, .43), (g(2)[0]-.7, g(2)[0]+2.0, GX, GY+400, .74), (g(3)[1]+.1, g(4)[1]+.2, GX, GY+80, .165), (g(4)[1]+.9, g(5)[0]+1.4, GX, GY-50, .54), (g(5)[1]+.1, g(6)[0]+.9, GX+30, GY-610, .92), (g(6)[1]+.1, g(7)[0]+.1, GX, GY+60, .50), (g(7)[1]+.5, T11()-.03, GX, GY-600, 2.42)])
+    g = lambda i: Z['G0%d' % i]; ka = kel('G02', 'Kanatları'); kr = kel('G05', '"Kralımızı'); so = kel('G05', '"Siz olsanız'); return kam(t, (BX, BY_, .80), [(g(1)[0]-1.1, g(1)[1]+.2, GX, GY-560, .43), (g(2)[0]-.7, g(2)[0]+2.0, GX, GY+400, .74), (ka-.6, ka+.5, GX-640, GY+300, 1.36), (ka+.5, g(2)[1]+.5, GX+420, GY+330, 1.36), (g(2)[1]+.6, g(3)[0]+.9, GX, GY+400, .74), (g(3)[1]+.1, g(4)[1]+.2, GX, GY+80, .165), (g(4)[1]+.9, g(5)[0]+.7, GX, GY-420, .95), (kr-.45, kr+.4, GX-160, GY+560, 1.05), (so-.5, so+.6, GX, GY-150, .60), (g(5)[1]+.1, g(6)[0]+.9, GX+30, GY-610, .92), (g(6)[1]+.1, g(7)[0]+.1, GX, GY+60, .50), (g(7)[1]+.5, T11()-.03, GX, GY-600, 2.42)])
 def kapi_g(c, d, t, ac, isik):
     a = Z['G01'][0]; u = sm(t, a-1.25, a+.35); v = (t-a+.15)/1.25; P = [kemer_(480, 900, 1500), kemer_(560, 915, 1600), kemer_(620, 930, 1680), duz_([(GX-760, GY), (GX-760, GY-1840), (GX+760, GY-1840), (GX+760, GY)]), duz_([(GX-760, GY), (GX+760, GY)]), duz_([(GX, GY), (GX, GY-1500)])]
     if v < 1.6:                                                                          # önce çizgisi
@@ -45,15 +53,22 @@ def kapi_g(c, d, t, ac, isik):
 def duz_(P): p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in P], False); return p
 def kemer_(w, h1, h2): return s_b.kemer(w, h1, h2, GX, GY)
 def vurus(t): return sum(math.exp(-max(0, t-q)*9)*(t > q) for q in (kel('G05', '"Siz kimsiniz')-.35, kel('G05', 'Haydi')-.1))
-BK = [(-60, 0), (-74, -150), (-82, -330), (-92, -520), (-84, -600), (-46, -636), (-34, -650), (-52, -676), (-54, -730), (-30, -766), (0, -776), (30, -766), (54, -730), (52, -676), (34, -650), (46, -636), (84, -600), (92, -520), (82, -330), (74, -150), (60, 0)]
-def bekci_ici(c, t, q):                                                                  # aralıkta duran bekçi: kaftan, sarık, asa; yüz yok
+BK = [(-96, 0), (-104, -180), (-112, -380), (-118, -540), (-92, -606), (-46, -632), (-40, -660), (-50, -740), (-92, -772), (-72, -806), (-30, -816), (-22, -836), (0, -846), (22, -836), (30, -816), (76, -804), (92, -770), (50, -740), (40, -660), (46, -632), (92, -606), (118, -540), (112, -380), (104, -180), (96, 0)]
+def bekci_ici(c, t, q):                                                                  # aralıkta duran bekçi: kaftan, sarık, asa; kuşlara yukarıdan bakar
     if q < 40: return
-    s = 1.02; X = GX-14; g = Z['G05']; sal = 3*math.sin(t*1.1); c.save(); c.clipRect(skia.Rect.MakeLTRB(GX-q, GY-1500, GX+q, GY)); p = yol([(X+x*s+sal*(-y/776), GY+y*s) for x, y in BK], True); c.drawPath(p, dolgu((20, 26, 74))); c.drawPath(p, kalem((255, 226, 150), 5)); [c.drawPath(yol([(X+x*s, GY-20), (X+x*.8*s, GY-300), (X+x*.55*s, GY-560)]), kalem((60, 72, 140), 5)) for x in (-38, 0, 38)]; [c.drawPath(yol([(X-50*s, GY-(672+i*26)*s), (X, GY-(690+i*28)*s), (X+50*s, GY-(664+i*28)*s)]), kalem((90, 104, 170), 6)) for i in range(4)]
-    dy = -26*vurus(t); x = X+76*s; c.drawLine(x, GY+dy, x+10, GY-840+dy, kalem((96, 60, 40), 15)); c.drawLine(x, GY+dy, x+10, GY-840+dy, kalem((190, 130, 80), 7)); c.drawCircle(x+10, GY-852+dy, 21, dolgu(s_b.ALTIN)); c.drawCircle(x+10, GY-852+dy, 21, kalem(TAH, 5)); c.restore()
+    X = GX-16; g5 = Z['G05']; s1, kr, so, hy = (kel('G05', w) for w in ('"Siz kimsiniz', '"Kralımızı', '"Siz olsanız', 'Haydi')); kon = s1 < t < s1+1.0 or so < t < g5[1]; sal = 3*math.sin(t*1.1); eg = 5*sm(t, s1-.3, s1+.1)*(1-sm(t, kr, kr+.4))+5*math.sin((t-hy)*7)*sm(t, hy-.1, hy+.1)*(1-sm(t, hy+1.1, hy+1.5)); goz = s_e.goz1(t, .7)
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(GX-q, GY-1500, GX+q, GY)); c.translate(X, GY); c.save(); c.skew(-sal/776, 0)
+    kf = yol([(-96, 4), (-104, -180), (-112, -380), (-118, -540), (-92, -606), (-40, -632), (40, -632), (92, -606), (118, -540), (112, -380), (104, -180), (96, 4)], True); c.drawPath(kf, dolgu(MER)); c.save(); c.clipPath(kf, True)
+    [c.drawCircle(x+(26 if (y//70) % 2 else 0)+u*11, y-v*17, 8.5, dolgu(AK)) for y in range(-560, 0, 70) for x in range(-104, 120, 72) for u, v in ((-1, 0), (1, 0), (0, 1))]; c.drawRect(skia.Rect.MakeLTRB(-26, -640, 26, 10), dolgu(LAC)); [c.drawCircle(0, y, 7, dolgu(s_b.ALTIN)) for y in range(-590, 0, 44)]; c.drawRect(skia.Rect.MakeLTRB(-130, -372, 130, -326), dolgu(TUR)); c.drawRect(skia.Rect.MakeLTRB(-130, -372, 130, -326), kalem(TAH, 5)); c.restore(); c.drawLine(-26, -636, -26, 0, kalem(TAH, 4)); c.drawLine(26, -636, 26, 0, kalem(TAH, 4)); c.drawPath(kf, kalem(TAH, 7))
+    c.save(); c.translate(0, -640); c.rotate(eg); yz = yol([(-46, -96), (-49, -58), (-38, -20), (0, 6), (38, -20), (49, -58), (46, -96)], True); c.drawPath(yz, dolgu(s_b.TEN)); c.drawPath(yz, kalem(TAH, 5)); a_ = (7*abs(math.sin(t*13)) if kon else 0)
+    sk = yol([(-50, -66), (-44, -34), (-20, -40), (0, -46), (20, -40), (44, -34), (50, -66), (48, -14), (26, 30+a_), (0, 48+a_), (-26, 30+a_), (-48, -14)], True); c.drawPath(sk, dolgu((58, 48, 60))); c.drawPath(sk, kalem(TAH, 4)); c.drawOval(skia.Rect.MakeLTRB(-13, -27-a_*.4, 13, -19+a_), dolgu((176, 74, 60)))
+    for z in (-1, 1): e = skia.Rect.MakeLTRB(z*21-12, -78-6*goz, z*21+12, -78+6*goz); goz > .12 and (c.drawOval(e, dolgu(AK)), c.drawCircle(z*21+1, -75, 5.2*min(1, goz), dolgu(TAH))); c.drawOval(e, kalem(TAH, 3.4)); c.drawPath(yol([(z*8, -92), (z*22, -99), (z*37, -92)]), kalem(TAH, 6))
+    c.drawPath(yol([(-2, -80), (-7, -58), (4, -55)]), kalem(TAH, 3.6)); tk = yol([(-30, -150), (-22, -196), (0, -206), (22, -196), (30, -150)], True); c.drawPath(tk, dolgu(MER)); c.drawPath(tk, kalem(TAH, 5)); sr = yol([(-70, -102), (-92, -132), (-72, -166), (-20, -176), (30, -176), (76, -164), (92, -130), (68, -102), (0, -94)], True); c.drawPath(sr, dolgu(AK)); c.save(); c.clipPath(sr, True); [c.drawPath(yol([(-100+i*44, -88), (-70+i*44, -132), (-12+i*44, -180)]), kalem(SOL, 7)) for i in range(5)]; c.restore(); c.drawPath(sr, kalem(TAH, 6)); c.restore(); c.restore()
+    dy = -26*vurus(t); c.drawLine(118, dy, 124, -800+dy, kalem(TAH, 20)); c.drawLine(118, dy, 124, -800+dy, kalem((190, 130, 80), 11)); c.drawCircle(124, -812+dy, 24, dolgu(s_b.ALTIN)); c.drawCircle(124, -812+dy, 24, kalem(TAH, 5)); kl = yol([(84, -588), (128, -500), (140, -420+dy), (100, -404+dy), (72, -470)], True); c.drawPath(kl, dolgu(MER)); c.drawPath(kl, kalem(TAH, 6)); c.drawOval(skia.Rect.MakeLTRB(98, -440+dy, 146, -400+dy), dolgu(s_b.TEN)); c.drawOval(skia.Rect.MakeLTRB(98, -440+dy, 146, -400+dy), kalem(TAH, 5)); c.restore()
 def bekci(c, t):                                                                         # yere düşen uzun gölgesi
     g = Z['G05']; a = sm(t, g[0]-.1, g[0]+1.1)*(1-sm(t, g[1]-.2, g[1]+.6)); 
     if a <= 0: return
-    p = skia.Paint(Color=renk((10, 16, 60), .42*a), AntiAlias=True); c.drawPath(yol([(GX-14+x*(1.0+.0009*-y), GY-y*1.22*a) for x, y in BK], True), p); q = kalem((10, 16, 60), 18, .42*a); c.drawLine(GX+62, GY+2, GX+150, GY+(1010-34*vurus(t))*a, q); c.drawCircle(GX+152, GY+(1034-34*vurus(t))*a, 27, p)
+    p = skia.Paint(Color=renk((10, 16, 60), .42*a), AntiAlias=True); c.drawPath(yol([(GX-16+x*(1.0+.0006*-y), GY-y*1.22*a) for x, y in BK], True), p); q = kalem((10, 16, 60), 18, .42*a); c.drawLine(GX+104, GY+2, GX+170, GY+(1010-34*vurus(t))*a, q); c.drawCircle(GX+172, GY+(1034-34*vurus(t))*a, 27, p)
 def pervane(c, x, y, s, t, a=1.):                                                        # pervane böceği: dört kanat, telli duyarga
     if a <= 0: return
     c.save(); c.translate(x, y); c.rotate(26*math.sin(t*2.3)); c.scale(s, s); w = .28+.72*abs(math.sin(t*17)); 
@@ -65,7 +80,7 @@ def pervane(c, x, y, s, t, a=1.):                                               
 def isik_kutle(c, x, y, r, a, col=(255, 236, 190)): a > 0 and c.drawCircle(x, y, r, skia.Paint(Shader=skia.GradientShader.MakeRadial(skia.Point(x, y), r, [renk(col, a), renk(col, a*.45), renk(col, 0)], [0, .35, 1]), AntiAlias=True))
 def kare_g(t):
     cx, cy, z = kam_g(t); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t+.8; g = lambda i: Z['G0%d' % i]; ak = aksam(t); isi = ISI(t); d.derz = 1.6 if z > .3 else 1.6*z/.3
-    g5 = g(5); bk_ = sm(t, g5[0]-.5, g5[0]+.9)*(1-sm(t, g5[1]-.2, g5[1]+.8)); ac = .045*sm(t, g5[0]-.4, g5[0]+.5)+.40*bk_+(1.-.045)*sm(t, kel('G07', 'açıldı')-.3, kel('G07', 'açıldı')+1.6); T_ = say_an(); nn = {}
+    g5 = g(5); bk_ = sm(t, g5[0]-.5, g5[0]+.9)*(1-sm(t, g5[1]-.2, g5[1]+.8)); ac = .045*sm(t, g5[0]-.4, g5[0]+.5)+.60*bk_+(1.-.045)*sm(t, kel('G07', 'açıldı')-.3, kel('G07', 'açıldı')+1.6); T_ = say_an(); nn = {}
     for n in range(29): nn[(IY+n//10, IX+n % 10)] = n
     kx, ky = KP(); kj, ki = math.floor(ky/240), math.floor(kx/240); isik_ = lambda X, Y: max(0, 1-math.hypot((X-GX)*.8, max(0, Y-GY+200))/2100)
     for j in range(d.n[0]):
@@ -91,7 +106,7 @@ def kare_g(t):
             if u < 0: continue
             if u < 1.0:                                                                  # yorgun iniş
                 w = yay(u); bas(c, ucan2(tr, t*2.+n*.3, 'sol', solukluk(.42)), X-yn*620*(1-w), Y-300*(1-w)+14, boyu(tr)*.94, yn, 1, .12); continue
-            v = u-1.0; nef = 1+.022*math.sin(t*2.1+n*1.7); don_ = sm(t, g5[0]+.3+.02*n, g5[0]+.9+.02*n) if True else 0; kalk = sm(t, T_[n]-.05, T_[n]+.1)*(1-sm(t, T_[n]+1.3, T_[n]+1.8)) if n < 26 else sm(t, T_[n]-.05, T_[n]+.1)*(1-sm(t, T_[n]+2.2, T_[n]+2.7)); kalk = max(kalk, sm(t, kel('G06', 'Dönmediler')-.1+.012*n, kel('G06', 'Dönmediler')+.25+.012*n)); gk = s_e.goz1(t*.8, n*.37) < .5; h = 2 if kalk > .5 else 1 if gk else 0; im = yorgun(tr, n, h); cok = .16*math.exp(-v*3)*math.cos(v*9); c.save(); c.translate(X, Y+105); c.scale(yn/2, nef*(1-cok)/2); c.drawOval(skia.Rect.MakeLTRB(-120, -12, 120, 14), dolgu(SOL if ak < .5 else (120, 140, 180), .5)); c.drawImage(im, -im.width()/2, -im.height()/2-210, SO); c.restore()
+            v = u-1.0; nef = 1+.022*math.sin(t*2.1+n*1.7); don_ = sm(t, g5[0]+.3+.02*n, g5[0]+.9+.02*n) if True else 0; kalk = sm(t, T_[n]-.05, T_[n]+.1)*(1-sm(t, T_[n]+1.3, T_[n]+1.8)) if n < 26 else sm(t, T_[n]-.05, T_[n]+.1)*(1-sm(t, T_[n]+2.2, T_[n]+2.7)); kr = kel('G05', '"Kralımızı'); so = kel('G05', '"Siz olsanız'); kalk = max(kalk, sm(t, kr-.4+.01*n, kr-.1+.01*n)*(1-sm(t, so+.6+.02*n, so+1.+.02*n)), sm(t, kel('G06', 'Dönmediler')-.1+.012*n, kel('G06', 'Dönmediler')+.25+.012*n)); gk = s_e.goz1(t*.8, n*.37) < .5; h = 2 if kalk > .5 else 1 if gk else 0; im = yorgun(tr, n, h); cok = .16*math.exp(-v*3)*math.cos(v*9); c.save(); c.translate(X, Y+105); c.scale(yn/2, nef*(1-cok)/2); c.drawOval(skia.Rect.MakeLTRB(-120, -12, 120, 14), dolgu(SOL if ak < .5 else (120, 140, 180), .5)); c.drawImage(im, -im.width()/2, -im.height()/2-210, SO); c.restore()
             if isi > 0: isik_kutle(c, X+yn*24, Y+6, 130, .75*isi*(1-sm(t, kel('G07', 'açıldı')+2., kel('G07', 'açıldı')+3.)), (255, 206, 110))
         kucuk_g(c, t, kx, ky, isi)
     bekci(c, t) if t < g5[1]+1 else None

@@ -35,20 +35,21 @@ def perde_kapi(c, t, x, y, ac, bos=False):
 # ------------------------------------------------------------------ anlar
 def AY(): return kel('H02', 'güneş')-.45                                                   # aynanın parlaması
 def varis(n): return kel('H02', 'İçeride')-.75+.05*((n*13) % 30)                            # kuşların içeri girişi
+SAYS = sorted(SIRAL, key=lambda n: (-max(abs(n//5-KN//5), abs(n % 5-KN % 5)), math.atan2(n//5-KN//5+.1, n % 5-KN % 5-.1)))      # sayım uzaktan başlar, son iki kuş küçük kuşun yanındadır
 def sayH():                                                                              # aynadakiler: yirmi sekizinci ve yirmi dokuzuncu sözle, otuzuncu küçük kuş
     a, b = kel('H03', 'Küçük')+.2, kel('H03', 'Yirmi sekiz')-.25; T = {}
-    for m, n in enumerate(SIRAL): T[n] = a+(b-a)*(m/27.)**.85 if m < 27 else kel('H03', ('Yirmi sekiz', 'Yirmi dokuz')[m-27])+.12
+    for m, n in enumerate(SAYS): T[n] = a+(b-a)*(m/27.)**.85 if m < 27 else kel('H03', ('Yirmi sekiz', 'Yirmi dokuz')[m-27])+.12
     T[KN] = kel('H04', 'Otuz')+.08; return T
 def DON(): return Z['H07'][0]-.30                                                          # karoların büyük kuşa döndüğü an
 def KON(): return kel('H08', 'o küçük')+.35                                                # küçük kuşun göze konuşu
 def TUYA(): return Z['H09'][0]+.35                                                         # tüyün kopuşu
 def kam_h(t):
-    kx, ky = hucre(KN); M = AYX; return kam(t, (M, HY, .72), [(kel('H05', 'Eksik')-.9, kel('H05', 'Eksik')+.9, M, ky+20, 2.05), (Z['H06'][0]-1.1, Z['H06'][0]+.5, M, HY-245, .525), (DON()-.5, DON()+1.2, M, HY, .72), (kel('H08', 'Aynaya')-.4, kel('H08', 'Aynaya')+1., M+260, HY-40, .80), (kel('H08', 'Kendilerine')-.4, kel('H08', 'Kendilerine')+1., M-260, HY-40, .80), (kel('H08', 'Yirmi')-.5, kel('H08', 'Yirmi')+1.2, M-330, HY-300, 1.18), (Z['H09'][0]-.9, Z['H09'][0]+1.0, M-150, HY+50, .74)])
+    kx, ky = hucre(KN); M = AYX; h3 = Z['H03'][0]; ot = sayH()[KN]; ds = kel('H05', 'Dışarıda'); return kam(t, (M, HY, .72), [(h3-.5, h3+1.3, M+90, ky+110, 1.24), (ot-.5, ot+2.0, M+120, ky+30, 1.62), (ds-.75, ds+.25, M, HY, .72), (kel('H05', 'Eksik')-.75, kel('H05', 'Eksik')+.95, M, ky+20, 2.05), (Z['H06'][0]-1.1, Z['H06'][0]+.5, M, HY-330, .50), (DON()-.5, DON()+1.2, M, HY, .72), (kel('H08', 'Aynaya')-.4, kel('H08', 'Aynaya')+1., M+260, HY-40, .80), (kel('H08', 'Kendilerine')-.4, kel('H08', 'Kendilerine')+1., M-260, HY-40, .80), (kel('H08', 'Yirmi')-.5, kel('H08', 'Yirmi')+1.2, M-330, HY-300, 1.18), (Z['H09'][0]-.9, Z['H09'][0]+1.0, M-150, HY+50, .74)])
 def kus_im(tr, hal, n): return s_g.yorgun(tr, SIRAL.index(n), hal, .20)
 def dur(c, tr, x, y, yn, t, n, hal=2, s=1.):
     im = kus_im(tr, hal, n); nef = 1+.018*math.sin(t*2.3+n*1.7); c.save(); c.translate(x, y+105); c.scale(yn/2*s, nef/2*s); c.drawImage(im, -im.width()/2, -im.height()/2-210, SO); c.restore()
 def kucukH(t):                                                                           # küçük kuşun hali: (x, y, s, yön, uçuyor mu, seçenekler); dışarıdaki
-    kx, ky = hucre(KN); s = 1.30; yk = 105-s_e.ayak('kuyruksallayan', s); T = sayH(); h3 = Z['H03']; ot = T[KN]; e5 = kel('H05', 'Eksik'); say = sm(t, h3[0]-.2, h3[0])*(1-sm(t, h3[1]+.3, h3[1]+.7)); sal = s_e.salla(t, 13)*(sm(t, ot+.3, ot+.5)*(1-sm(t, ot+2.4, ot+2.8))+.4); yak = sm(t, e5-.5, e5+.8)*(1-sm(t, Z['H06'][0]-.8, Z['H06'][0]+.2)); ks = kel('H05', 'Kendini'); eg = sm(t, ks-.1, ks+.4)*(1-sm(t, Z['H05'][1]+.9, Z['H05'][1]+1.4)); m = [n for n in T if n != KN and T[n] < t]; tx, ty = hucre(max(m, key=lambda n: T[n])) if m else (kx, ky); tx = 2*AYX-tx; n_ = sum(sm(1-abs(t-T[n]-.05)/.16, 0, 1) for n in SIRAL[25:]); dn = DON()
+    kx, ky = hucre(KN); s = 1.30; yk = 105-s_e.ayak('kuyruksallayan', s); T = sayH(); h3 = Z['H03']; ot = T[KN]; e5 = kel('H05', 'Eksik'); say = sm(t, h3[0]-.2, h3[0])*(1-sm(t, h3[1]+.3, h3[1]+.7)); sal = s_e.salla(t, 13)*(sm(t, ot+.3, ot+.5)*(1-sm(t, ot+2.4, ot+2.8))+.4); yak = sm(t, e5-.5, e5+.8)*(1-sm(t, Z['H06'][0]-.8, Z['H06'][0]+.2)); ks = kel('H05', 'Kendini'); eg = sm(t, ks-.1, ks+.4)*(1-sm(t, Z['H05'][1]+.9, Z['H05'][1]+1.4)); m = [n for n in T if n != KN and T[n] < t]; tx, ty = hucre(max(m, key=lambda n: T[n])) if m else (kx, ky); tx = 2*AYX-tx; n_ = sum(sm(1-abs(t-T[n]-.05)/.16, 0, 1) for n in SAYS[25:]); dn = DON()
     p = dict(egim=-.32-.05*yak, bas=-.10*say*(ty < ky)-.10*n_+.42*eg, boyun=.10*eg, bak=(max(-1, min(1, (tx-kx)/700)), max(-1, min(1, (ty-ky)/500))) if say > .5 else (.7*(1-eg)+.1, .8*eg-.1), kuy=sal, goz=s_e.goz1(t, .3), gaga=.5*n_, t=t)
     x = kx+34*yak+(6 if yak else 0)*0; y = ky+yk
     if t < varis(KN)+.9: w = yay((t-varis(KN))/.9); return x-900*(1-w), y-200*(1-w), s, 1, True, dict(egim=-.15, t=t)
@@ -73,7 +74,7 @@ def sahne(c, d, t, B=None):
     for j in range(d.n[0]):
         for i in range(d.n[1]):
             I, J = i+d.i0-IX, j+d.j0-IY; X, Y = float(d.X[j, i]), float(d.Y[j, i]); ay = I >= 5; ii = 9-I if ay else I; n = J*5+ii if 0 <= ii < 5 and 0 <= J < 6 else None; o = (I+J) % 2
-            if ay and n is not None: karo(c, d, j, i, kar((232, 238, 244), (206, 218, 234), .7*o), pr)                                         # ayna camı
+            if ay and n is not None: karo(c, d, j, i, kar(kar((255, 232, 150), (255, 246, 206), o), kar((232, 238, 244), (206, 218, 234), .7*o), sm(t, AYt+1.3, AYt+2.7)), pr)                                         # ayna camı
             elif n is not None: karo(c, d, j, i, kar((250, 244, 226), AK, .5*o), 1.)
             else: karo(c, d, j, i, kar((246, 232, 198), (238, 220, 180), o), 1.)
             if n is None: continue
@@ -83,10 +84,10 @@ def sahne(c, d, t, B=None):
             if v > 0 and (ay or n != KN): karo(c, d, j, i, (255, 224, 130), .55*sm(v, 0, .1)*math.exp(-v*2.)); d.egx[j, i] += .08*math.sin(v*10)*math.exp(-v*3.4)
     if t < dn+1.2: rk(c, t, T, h5, L30)
 def rk(c, t, T, h5, L30):                                                                # karoların numaraları
-    sn = 1-sm(t, DON()-.4, DON()); no = {n: m+1 for m, n in enumerate(SIRAL)}; no[KN] = 30
+    sn = 1-sm(t, DON()-.4, DON()); no = {n: m+1 for m, n in enumerate(SAYS)}; no[KN] = 30; e5 = kel('H05', 'Eksik'); sak = 1-sm(t, e5-.3, e5+.3)*(1-sm(t, Z['H06'][0]-.5, Z['H06'][0]+.3))     # yakın planda yalnız onun sayısı kalır
     for n in range(30):
-        x, y = hucre(n); a = sm(t, T[n], T[n]+.12)*sn; a > 0 and yazi(c, str(no[n]), 2*AYX-x+68, y-68, 62, KOB if n != KN else MER, a)
-        q = sm(t, h5+.02*n, h5+.02*n+.15) if n != KN else sm(t, L30, L30+.25); q > 0 and yazi(c, str(no[n]), x-68, y-68, 62, KOB if n != KN else MER, q*sn)
+        x, y = hucre(n); a = sm(t, T[n], T[n]+.12)*sn; a > 0 and yazi(c, str(no[n]), 2*AYX-x+68, y-68, 62, KOB if n != KN else MER, a*(sak if n != KN else 1))
+        q = sm(t, h5+.02*n, h5+.02*n+.15) if n != KN else sm(t, L30, L30+.25); q > 0 and yazi(c, str(no[n]), x-68, y-68, 62, KOB if n != KN else MER, q*sn*(sak if n != KN else 1))
 def cerceve(c, a):                                                                       # aynanın kenarı
     r = skia.Rect.MakeLTRB(AYX, Y0, AYX+1200, Y0+1440); [c.drawRect(r, kalem(q, w, a)) for q, w in ((TAH, 34), (s_b.ALTIN, 26), (TAH, 8), (AK, 3))]
 def kuslar(c, t, ayna):
@@ -100,11 +101,22 @@ def kuslar(c, t, ayna):
         ara_ = sm(t, f2-.9+.03*n, f2-.7+.03*n)-sm(t, f2+.25+.03*n, f2+.45+.03*n); yn = donus(ara_) if t < f2+2 else 1; h = 1 if s_e.goz1(t*.8, n*.37) < .5 else 2; dur(c, tr, 2*AYX-x if ayna else x, y, -yn if ayna else yn, t, n, h)
     g < 1 and c.restore()
 def yazilar(c, t):                                                                       # sî + murg
-    U = Y0-95; a6 = Z['H06']; f = s_b.fnt(300); f2 = s_b.fnt(116); so = kel('H06', 'sî demek'); mu = kel('H06', 'murg.'); bi = kel('H06', 'sî murg.'); dn = DON(); cik = 1-sm(t, dn-.3, dn+.1); w1, w2 = f.measureText('SÎ'), f.measureText('MURG'); q = sm(t, bi-.5, bi+.2); x1 = -620+(620-(w1+w2+70)/2)*q; x2 = 420+(-(w1+w2+70)/2+w1+70-420)*q; r = sm(t, dn-.55, dn-.1); x1 += 35*r; x2 -= 35*r
+    U = Y0-90; a6 = Z['H06']; f = s_b.fnt(360); f2 = s_b.fnt(200); so = kel('H06', 'sî demek'); mu = kel('H06', 'murg.'); bi = kel('H06', 'sî murg.'); dn = DON(); cik = 1-sm(t, dn-.3, dn+.1); w1, w2 = f.measureText('SÎ'), f.measureText('MURG'); q = sm(t, bi-.5, bi+.2); x1 = -620+(620-(w1+w2+70)/2)*q; x2 = 420+(-(w1+w2+70)/2+w1+70-420)*q; r = sm(t, dn-.55, dn-.1); x1 += 35*r; x2 -= 35*r
     for s, x, a, al, w in (('SÎ', x1, so, 'otuz', w1), ('MURG', x2, mu, 'kuş', w2)):
-        g = sm(t, a-.12, a+.12)*cik; g > 0 and c.drawString(s, AYX+x, U, f, dolgu(KOB, g)); h = sm(t, a-1.2, a-.9)*cik*(1-q); h > 0 and c.drawString(al, AYX+x+(w-f2.measureText(al))/2, U-300, f2, dolgu(MER, h))
+        g = sm(t, a-.12, a+.12)*cik; g > 0 and c.drawString(s, AYX+x, U, f, dolgu(KOB, g)); h = sm(t, a-1.2, a-.9)*cik*(1-q); h > 0 and c.drawString(al, AYX+x+(w-f2.measureText(al))/2, U-338, f2, dolgu(MER, h))
 def tuy_yol(t):                                                                          # kopan tüy: baştaki gibi salınarak iner
     a = TUYA(); b = Z['H10'][0]-.7; u = max(0., min(1., (t-a)/(b-a))); x = X0+300+(230*math.sin(u*9.2)*(1-.3*u)+330*u)*sm(u, 0, .12); y = Y0+640+(1440+330-640)*(u**1.15); return x, y, -2.75+(2.25+.75*math.cos(u*9.2))*sm(u, 0, .16)*(1-.12*u), u
+def h_son(): return DON()-.2
+def isin(c, t, a):                                                                       # aynadan taşan güneş: eşit olmayan ışın dilimleri
+    g = sm(t, a, a+.35)*(1-sm(t, a+1.5, a+3.0))
+    if g <= 0: return
+    X, Y = AYX+600, HY; r = 420+2600*yay((t-a)/1.1); P = skia.Paint(Shader=skia.GradientShader.MakeRadial(skia.Point(X, Y), 2700, [renk((255, 236, 160), .95*g), renk((255, 214, 110), .55*g), renk((255, 214, 110), 0)], [0, .45, 1]), AntiAlias=True)
+    for i in range(17): b = i*2*math.pi/17+.12*(t-a)+.09*math.sin(i*5.1); w = .075+.05*((i*7) % 5)/5.; p = skia.Path(); p.addPoly([skia.Point(float(X+q*math.cos(e)), float(Y+q*math.sin(e))) for q, e in ((60, b), (r, b-w), (r, b+w))], True); c.drawPath(p, P)
+def cam(c, t, a):                                                                        # camın üstünden arada bir geçen ışık: ayna olduğu unutulmasın
+    q = ((t-a-2.6) % 4.6)/1.5
+    if t < a+2.6 or q > 1: return
+    x = AYX-500+2300*q; c.save(); c.clipRect(skia.Rect.MakeLTRB(AYX+14, Y0+14, AYX+1186, Y0+1426)); [c.drawPath(yol_([(x+dx, Y0+1500), (x+dx+w, Y0+1500), (x+dx+w+520, Y0-60), (x+dx+520, Y0-60)]), dolgu((255, 255, 255), al)) for dx, w, al in ((0, 190, .34), (250, 46, .26))]; c.restore()
+def yol_(P): p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in P], True); return p
 def kare_h(t):
     dn = DON(); cx, cy, z = kam_h(t); k = Kare(t, cx, cy, z); c, d = k.c, k.d; d.isx = .02*t+.3; AYt = AY(); tp = acilis(NP-1)+.9; K = kucukH(t); ta = TUYA()
     if t < dn+1.6: sahne(c, d, t); kiri_hep(c, t); kuslar(c, t, False); pr = sm(t, AYt, AYt+.5); pr > 0 and cerceve(c, pr); kuslar(c, t, True)
@@ -113,20 +125,24 @@ def kare_h(t):
     if t < tp+.6: e_ = sm(t, s_g.T11()+.2, s_g.T11()+1.5); perdeler(c, t, AYX, HY-504*(1-e_), 3.428+(2.40-3.428)*e_)     # kapıdaki perdenin tam üstüne oturur, sonra yerine çekilir
     if t > AYt-.1 and t < AYt+4:                                                         # aynanın ilk parlayışı
         g = sm(t, AYt, AYt+.45)*(1-sm(t, AYt+1.0, AYt+2.8)); s_g.isik_kutle(c, AYX+600, HY, 1500, g, (255, 238, 180)); d.guc = .9+1.2*g; f = t-AYt; dalga_kit(d, AYX+600, HY, f, 1300, .2)
+    if AYt < t < h_son(): isin(U, t, AYt); cam(U, t, AYt)
     if t >= varis(KN):
         cik = sm(t, AYt+1.0, AYt+2.4); ks = kel('H05', 'Kendini'); kz = sm(t, ks+.1, ks+.7)*(1-sm(t, Z['H06'][0]-.6, Z['H06'][0]))
         for ay in (False, True):
             if ay and cik < 1: 
                 if cik <= 0: continue
                 U.saveLayerAlpha(None, int(255*cik))
+            kk_ = sm(t, dn+.2, dn+1.)*(1-sm(t, KON()-.4, KON())); kk_ > 0 and s_g.isik_kutle(U, 2*AYX-K[0] if ay else K[0], K[1]-30, 250, .62*kk_, (255, 240, 200))
             ciz_kucuk(U, K, t, ay); kz > 0 and s_g.isik_kutle(U, (2*AYX-K[0]-26 if ay else K[0]+26), K[1]-4, 62*(1+.12*math.sin(t*6)), .85*kz, (255, 150, 90)); ay and cik < 1 and U.restore()
     t > Z['H06'][0]-.2 and t < dn+.3 and yazilar(U, t)
+    ot = sayH()[KN]; kr = .50*sm(t, ot-.05, ot+.35)*(1-sm(t, kel('H05', 'Dışarıda')-.8, kel('H05', 'Dışarıda')-.1))+.46*sm(t, kel('H05', 'Eksik')-.2, kel('H05', 'Eksik')+.6)*(1-sm(t, Z['H06'][0]-1., Z['H06'][0]))
+    if kr > 0: k.kar = np.full(d.n, kr, np.float32); [k.kar.__setitem__((KN//5+IY-d.j0, i_+IX-d.i0), 0.) for i_ in (KN % 5, 9-KN % 5) if 0 <= KN//5+IY-d.j0 < d.n[0] and 0 <= i_+IX-d.i0 < d.n[1] and (i_ >= 5 or t > kel('H05', 'Dışarıda')-1.)]     # sözü edilen kuş ışıkta kalır
     if t > ta-.1: x, y, a, u = tuy_yol(t); al = sm(t, ta-.1, ta+.1)*(1-sm(u, .93, 1.)); al > 0 and (s_g.isik_kutle(U, x, y, 520, .55*al*sm(u, .02, .12), (255, 236, 190)), tuy(U, x-300*math.cos(a), y-300*math.sin(a), a, 1.55, 1., 1.)) if al > .3 else None; k.kar = sonme(d, t, x, y, u)
     return k
 def sonme(d, t, x, y, u):                                                                # ışık tüyle birlikte küçülür: uzaktaki karolar önce söner
     R = 2700*(1-u)**1.25+330; r = np.hypot(d.X-x, (d.Y-y)*1.1)+260*d.R[..., 0]; g = np.clip((r-R)/300., 0, 1)*sm(u, .0, .05); return np.maximum(g*g*(3-2*g), sm(u, .93, 1.)).astype(np.float32)
 def kiri_hep(c, t):                                                                      # sayımdan önce bile karoların kenarında duran parçalar; oyunda parlar
-    g = .45*sm(t, AY()+1.5, AY()+3.)+.55*sm(t, kel('H06', 'Otuz kuş')-.4, kel('H06', 'Otuz kuş')+.4); 
+    g = sm(t, kel('H06', 'Otuz kuş')-.5, kel('H06', 'Otuz kuş')+1.2)
     if g <= 0: return
     im = kiri_im(); c.drawImage(im, X0, Y0, SO, skia.Paint(Alpha=int(255*g))); c.save(); c.translate(2*AYX-X0, Y0); c.scale(-1, 1); c.drawImage(im, 0, 0, SO, skia.Paint(Alpha=int(200*g))); c.restore()
 def kiri_im(): return sprite('kiri', 1200, 1440, lambda c: (c.translate(-600, -720), [kiri(c, n, 1.) for n in range(30)]))
@@ -141,6 +157,7 @@ def buyuk_sahne(k, t, dn):                                                      
             if not bit and n != KN: q = t-dn-.055*((ii*7+J*11) % 13); u = sm(q, 0, .5); d.don[j, i] = math.pi*u; d.egx[j, i] += .10*math.sin(max(0, q-.5)*12)*math.exp(-max(0, q-.5)*4)*(q > .5)
     for ay in (False, True):
         B.save(); B.translate(2*AYX-X0, Y0) if ay else B.translate(X0, Y0); ay and B.scale(-1, 1); e = skia.Rect.MakeXYWH(960, 240, 240, 240)
+        if gz < 1: B.save(); B.clipRect(e); B.saveLayerAlpha(None, 34); bk.buyuk(B, t, fl); B.restore(); B.restore()                     # boyanmamış yüz: solgun izi durur
         if gz < 1: B.save(); B.clipRect(e, skia.ClipOp.kDifference); bk.buyuk(B, t, fl+sars*.5); B.restore()
         if gz > 0: B.save(); r = skia.Path(); r.addCircle(1080, 360, 175*gz+2); B.clipRect(e); B.clipPath(r, True); B.drawRect(e, dolgu(LAC)); bk.buyuk(B, t, fl+sars*.5); bk.goz(B, max(.03, gz*kp), t); B.restore()
         gz >= 1 and (bk.buyuk(B, t, fl+sars*.5), bk.goz(B, max(.03, kp), t)); ic_kus(B, t, sm(t, dn+.6, dn+1.6)*(1-.45*sm(t, dn+4., dn+6.))); B.restore()

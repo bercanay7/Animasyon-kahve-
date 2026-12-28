@@ -48,7 +48,7 @@ def panolar(c, d, t):                                                           
             if tam or t > a+.045*((i*7+j*5) % 11): cl.addRect(skia.Rect.MakeXYWH((i+d.i0)*240, (j+d.j0)*240, 240, 240)); u = t-a-.045*((i*7+j*5) % 11); u < 1.5 and d.egx.__setitem__((j, i), .10*math.sin(u*11)*math.exp(-u*3))
         c.save(); c.clipPath(cl); pano(c, n, t); c.restore()
 def kam_f7(t):
-    f = Z['F07']; K = [(kel('F07', SIRA[n])-.75, kel('F07', SIRA[n])+.45, PNX(n)+(0 if n < 4 else -60), PY+600+(0 if n < 4 else 160), .82 if n < 4 else 1.18) for n in range(1, 5)]; return kam(t, (PNX(0), PY+600, .82), K+[(f[1]+.3, Z['F08'][0]+.3, BX(), BY_, .62)])
+    f = Z['F07']; K = [(kel('F07', SIRA[n])-.75, kel('F07', SIRA[n])+.45, PNX(n)+(0 if n < 4 else -60), PY+600+(0 if n < 4 else 160), .82 if n < 4 else 1.18) for n in range(1, 5)]; return kam(t, (PNX(0), PY+600, .82), K+[(f[1]+.3, Z['F08'][0]+.1, BX(), BY_-70, .53), (kel('F08', 'küçük')+.2, kel('F08', 'küçük')+1.6, BX(), BY_, .62)])
 def BX(): return PNX(4)-120+2160
 BY_ = PY+720.
 def kare_f7(t):
@@ -90,7 +90,7 @@ def birlik(c, d, t, cx, cy, z):
                 if G[s_] == 1: v = max(0., min(1., bg*1.9-.9*q/len(m))); S = S[:max(2, int(len(S)*v))] if v > 0 else S[:0]
                 len(S) > 1 and serit2(c, S, kl, al)
     s = 2.0; pz, yk = ucus(t*4.1); sy = [kel('F08', 'küçük'), kel('F08', 'ne zaman')]; n = sum(sm(1-abs(t-sy[0]-.35*i-.3)/.2, 0, 1) for i in range(5)); g = sm(t, a+.5, a+1.3); kus(c, 'kuyruksallayan', x-1200*(1-yay((t-a-.3)/1.4)), y+yk*s*.6, s, 1, egim=-.18, bacak=False, bas=-.35-.16*n+.4*sm(t, bi+.2, bi+.6)*math.sin(t*5)*(1-sm(t, bi+1.4, bi+1.8)), bak=(.7, -.6), gaga=.6*n, goz=s_e.goz1(t, .3), t=t, **pz)
-    s_f1.yazi_vadi(c, 'BİRLİK', t, kel('F08', 'Birlik'), kel('F08', 'küçük')+.5, BX(), BY_-690, KOB, 250)
+    s_f1.yazi_vadi(c, 'BİRLİK', t, kel('F08', 'Birlik'), kel('F08', 'küçük')+.5, BX(), BY_-800, KOB, 270)
 def serit2(c, Q, w, a): p = skia.Path(); p.addPoly([skia.Point(float(x), float(y)) for x, y in Q], False); c.drawPath(p, kalem(LAC, w, a))
 def kuc8(t): w = sm(t, Z['F09'][0]-2.2, Z['F09'][0]-.5); return BX()-1000+1000*w, BY_+640-640*w
 def kare_f8(t):
@@ -136,7 +136,10 @@ def yok_an(I, J, _=None):                                                       
 def kare_f9(t):
     f10 = Z['F10']; a = f10[1]; k = Kare(t, BX(), BY_, .86-.06*sm(t, Z['F09'][0], a)); d = k.d; d.isx = .02*t+.8; 
     if t < a+2: hayret(k, t); s_f1.yazi_vadi(k.ust(), 'HAYRET', t, kel('F09', 'Hayret'), kel('F09', 'gece')+.9, BX(), BY_-330, MER, 250, AK); yok_yazi(k, t)
-    q = sm(t, a-.3, a+2.0)*(1-sm(t, Z['G01'][0]-2.0, Z['G01'][0]-.6)); d.derz = 1.6*(1-.80*q); u = t-a-2.6; d.isx += .5*sm(u, 0, 3.5); return k
+    q = sm(t, a-.3, a+2.0)*(1-sm(t, Z['G01'][0]-2.0, Z['G01'][0]-.6)); d.derz = 1.6*(1-.80*q); u = t-a-2.6; d.isx += .5*sm(u, 0, 3.5)
+    iz = sm(t, kel('F10', 'Biz')-.3, kel('F10', 'Biz')+.5)*(1-sm(t, a+.6, a+3.6))
+    if iz > 0: x, y, s = kon9(t); U = k.ust(); vur = math.exp(-((t*1.05) % 1.)*5); U.saveLayer(None, skia.Paint(Alpha=int(255*iz*(.40+.24*vur)), ColorFilter=skia.ColorFilters.Matrix([.30, .30, .30, 0, .10, .30, .30, .30, 0, .16, .30, .30, .30, 0, .32, 0, 0, 0, 1, 0]))); kus(U, 'kuyruksallayan', x, y, s, 1, egim=-.22, bas=-.05, goz=1-sm(t, a, a+.6), t=0); U.restore()       # sesi çıkmayan son nefes
+    return k
 def yok_yazi(k, t):
     U = k.yu.getCanvas(); f = s_b_f(250); s = 'YOKLUK'; G = [f.measureText(h) for h in s]; X = BX()-(sum(G)+25*5)/2; a = kel('F10', 'Yokluk'); b = kel('F10', 'Attar')-.1
     for i, (h, g) in enumerate(zip(s, G)): q = sm(t, a-.15+.05*i, a+.15+.05*i)*(1-sm(t, b+.22*i, b+.7+.22*i)); q > 0 and (U.drawString(h, X, BY_-330, f, skia.Paint(Color=renk(AK, q), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=16)), U.drawString(h, X, BY_-330, f, dolgu(KOB, q))); X += g+25

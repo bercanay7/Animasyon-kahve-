@@ -2,7 +2,7 @@
 from ortak import *; from saat import *
 YER_ = (1010., 1500.); R_ = np.random.default_rng(3); YIL = [(R_.uniform(-300, 2200), R_.uniform(-500, 1150), R_.uniform(7, 15), R_.uniform(0, 6)) for _ in range(120)]
 def tuy_yeri(t):                                                                         # sarkaç salınışı: yanlarda yavaşlar ve hafif yükselir
-    a, b = Z['A01'][0]-.7, kel('A02', 'ortasına')+.1; u = max(0., min(1., (t-a)/(b-a))); f = 2*math.pi*(1.75*u); g = 330*(1-u)**.75; x = YER_[0]+g*math.sin(f+.4)-0*u; y = -330+(YER_[1]+330)*(u**1.05)-46*(1-u)*abs(math.sin(f+.4)); hiz = math.cos(f+.4)*(1-u)**.6
+    a, b = Z['A01'][0]-2.0, kel('A02', 'ortasına')+.1; u = max(0., min(1., (t-a)/(b-a))); f = 2*math.pi*(1.75*u); g = 330*(1-u)**.75; x = YER_[0]+g*math.sin(f+.4)-0*u; y = -330+(YER_[1]+330)*(u**1.05)-46*(1-u)*abs(math.sin(f+.4)); hiz = math.cos(f+.4)*(1-u)**.6
     return x, y, -.25+.62*hiz*(1 if u < 1 else 0)-.10*u, u
 def cevre(c, t, gn):                                                                     # Çin: bulut bantları, kayalar, dolunay
     for x, y, r, f in YIL:
@@ -31,7 +31,7 @@ def son_ucanlar(c, t):                                                          
         for i in range(d.n[1]): X, Y = float(d.X[j, i]), float(d.Y[j, i]); h = d.R[j, i]; kus_uc(c, t, X, Y, 1.6, tur_sec(h, i+d.i0, j+d.j0), h, Z['A04'][0]+1.7+.55*abs(float(h[2])))
 def kare_a(t):
     A3 = Z['A03'][0]; A4 = Z['A04'][0]; x, y, a, u = tuy_yeri(t); cy = 540+max(0, min(1, 1))*0; w = sm(t, Z['A01'][0]-.2, kel('A02', 'ortasına')+.3); cy = 330+(1240-330)*w; uz = sm(t, A3-.1, kel('A03', 'Bütün')+.6); z = 1-.565*uz; cy += 250*uz
-    k = Kare(t, 960+20*math.sin(t*.4), cy, z); c, d = k.c, k.d; T0 = .5; nj, ni = d.n; d.isx = .02*t; d.sir[:] = .35+.65*sm(t, .4, 2.2)
+    k = Kare(t, 960+20*math.sin(t*.4), cy, z); c, d = k.c, k.d; T0 = -1.0; nj, ni = d.n; d.isx = .02*t; d.sir[:] = .55+.45*sm(t, 0, 1.2)
     gec = lambda X, Y: sm(t-T0-(Y+400)/1500*1.1, 0, .55)
     for j in range(nj):
         for i in range(ni): g = sm(t-T0-(d.Y[j, i]+400)/1500*1.1-.45*abs(d.R[j, i, 4])*.5, 0, .4); g > 0 and karo(c, d, j, i, GEC if (i+d.i0+j+d.j0) % 2 else kar(GEC, LAC, .35), g)

@@ -106,6 +106,8 @@ def duvar5(k, c, d, t, geri=False):                                             
             karo(c, d, j, i, s_f0.BG[v]); u = 0 if tk is None else max(0, t-tk)/.42; yr = sm(t, f6-.8, f6+.6)
             bas(c, ucan(tr, t*(2.6+1.4*r)+I*.3+J*.7), X+10*r*math.sin(t*11+I)+6, Y+8*math.sin(t*7+J*2)*(.4+r), .56, -1 if yr < .5 else (-1 if (I+J) % 2 else 1), 1, .16*r)
             if u > 0: d.don[j, i] = math.pi*sm(u)
+            J == JC-1 and abs(I-IC) <= 4 and pl(t, I) > 0 and karo(c, d, j, i, LAC, pl(t, I))
+def pl(t, I): a = kel('F05', 'İhtiyaç')-.1; b = kel('F05', 'Kimseye')+.35; return sm(t, a+.05*abs(I-IC), a+.25+.05*abs(I-IC))*(1-sm(t, b+.05*(I-IC+4), b+.25+.05*(I-IC+4)))
 def telekler(U, t, z):                                                                    # giden kuşun ardından savrulan tüy
     for I in range(IC-10, IC+11):
         for J in range(JC-6, JC+7):
@@ -128,7 +130,7 @@ def kare_f5(t):
         if din < 1: kus(U, 'kuyruksallayan', x+(22*r)*math.sin(t*13)+34*r, y+yk+9*math.sin(t*9)*r, s, -1, egim=-.10+.18*r, bacak=False, goz=1-.55*r, bas=.2*r, kuy=.25*math.sin(t*16)*r, t=t, **(pz if din < .98 else {}))
         else: kus(U, 'kuyruksallayan', x, y+82-s_e.ayak('kuyruksallayan', s)+0, s, -yn, egim=-.30+.12*sm(t, ko, ko+.6), bas=.22*math.sin(t*2.7)*sa+.32*sm(t, ko, ko+.7), bak=(.5*math.sin(t*2.7)*sa+.3, -.3*sa+.6*sm(t, ko, ko+.6)), goz=s_e.goz1(t, .1), t=t, **(kapan((t-f6[0]-.3)/.2, pz) if t < f6[0]+.5 else {}))
         g < 1 and U.restore(); U.restore()
-        if kel('F05', 'İhtiyaç') < t+.3: s_f1.yazi_vadi(U, 'İHTİYAÇSIZLIK', t, kel('F05', 'İhtiyaç')+.1, kel('F05', 'Kimseye')-.1, cx, cy-250, AK, 230, LAC)
+        if kel('F05', 'İhtiyaç') < t+.3: s_f1.yazi_vadi(U, 'İHTİYAÇSIZLIK', t, kel('F05', 'İhtiyaç')+.1, kel('F05', 'Kimseye')-.1, x, (JC-.5)*240+74, AK, 224, LAC)
     if t > f6[0]-.8: [telek(U, X+70*math.sin(t*1.3+i), Y, .5*math.sin(t*1.3+i+1.2), 1.5, (SOL, TUR, (226, 138, 92), KOB)[i % 4]) for X, Y, i in yavas(t)]
     if t > f6[1]: s_f3.panolar(k.c, k.d, t)
     return k

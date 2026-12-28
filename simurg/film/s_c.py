@@ -71,7 +71,7 @@ def kare_c(t):
     if yg > 0: dal(c, YOL, 15, MER, yg, [(u_, z_, 74-34*u_, 20-8*u_, cc, None) for u_, z_, cc in zip(np.linspace(.05, .95, 22), [1, -1]*11, [ZUM, TUR]*11)], t)
     # tüy: hüthütün arkasından süzülür, "bize yakın" derken önden geçer
     tt = kel('C02', 'O tüy'); q = (t-tt+.6)/3.4
-    if 0 < q < 1 and t < kel('C02', 'O bize')-.2: a = -.4+.5*math.cos(q*9); X = 1500+200*math.sin(q*9)-60*q; Y = -200+760*q; tuy(c, X, Y, a, .62)
+    if 0 < q < 1 and t < kel('C02', 'O bize')-.2: a = -.4+.5*math.cos(q*9); X = cx+(420+150*math.sin(q*9)-60*q)/z; Y = cy+(-640+1180*q)/z; tuy(c, X, Y, a, .95)
     if 'B03' in Z and t < c1+3.2: kucuk_c(c, t, c1)
     for i, (P, y_) in enumerate(zip(D1, Y1)): gg = sm(t, c1-1.7+.18*i, c1+.5+.18*i); gg > 0 and dal(c, P, 16 if i != 4 else 19, ZUM if i == 4 else TUR, gg, y_, t)
     for j, (b_, u_, tr_, yk_) in enumerate(CIC):
