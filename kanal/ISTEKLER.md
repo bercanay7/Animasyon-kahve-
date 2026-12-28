@@ -9,7 +9,7 @@ Kullanıcının her isteği tek satırla buraya girer; merkez tutar ve güncelle
 ## Açık istekler
 | Tarih | İstek | Durum | Not |
 |---|---|---|---|
-| 28 Ara | "Tek ricam: Ankara Savaşı'nda Bayezid filleri gördüğünde bir canlandırma yapalım, desin ki 'adam fil getirmiş a…'" (kullanıcı) | yapılıyor | Ankara filminde kısa canlandırma. Öneri: son sözü filin borusu bastırır; ardından anlatıcı bunu kroniklerin yazmadığını, ama otuz iki fili yazdığını söyler (Schiltberger, böl. 13). Açıklamaya canlandırma notu |
+| 28 Ara | "Tek ricam: Ankara Savaşı'nda Bayezid filleri gördüğünde bir canlandırma yapalım, desin ki 'adam fil getirmiş a…'" (kullanıcı) | yapılıyor | Ankara filminde kısa canlandırma. Karar (kullanıcı, "böyle kalsın, fil borusu bastırsın"): son sözü filin borusu bastırır; ardından anlatıcı bunu kroniklerin yazmadığını, ama otuz iki fili yazdığını söyler (Schiltberger, böl. 13). Açıklamaya canlandırma notu |
 | 28 Ara | "Sıradaki videoyu kesinlikle tarih videosu yapalım … Osmanlı'nın kuruluşu falan gibi, konuyu gene sen bulursun; gerekirse 1 saatlik bile yaparız … biraz fazla böyle gittik sanki" (kullanıcı) | yapılıyor | Küçük Deniz Kızı'ndan sonraki film. Masal ve efsane arası veriliyor; konu seçimi `analiz/2026-12-28-siradaki-film-3.md` |
 | 28 Ara | "Sıradaki filmin konusunu yine sen seç" (kullanıcı; Simurg tesliminden sonra) | yapılıyor | **Küçük Deniz Kızı** seçildi: `analiz/2026-12-28-siradaki-film-2.md` (spoiler `deniz-kizi/`). Seslendirme kredisi pilotla birlikte sorulacak |
 | 28 Ara | "Onaylıyorum" (kullanıcı; Küçük Deniz Kızı seslendirmesi, en çok 7.800 ElevenLabs kredisi) | kalıcı | Harcanan ≈ 6.674 (15 blok, iki çekim). Kalan pay yalnız bu filmin seslendirme düzeltmesi içindir |
