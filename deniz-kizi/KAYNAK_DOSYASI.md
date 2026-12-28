@@ -9,16 +9,16 @@
 | Filmde | Kaynakta | Not |
 |---|---|---|
 | Masal 1837'de basıldı | 7 Nisan 1837 (Dal) | |
-| Basılmadan bir yıl önce bir arkadaşı ondan "Havanın Kızları" diye söz ediyor | Henriette Hanck'ın 12 Şubat 1836 mektubu, "Luftens Døtre" (Dal) | Dal: "bununla sonradan Deniz Kızı olacak metni kastettiği varsayılmalı"; yani güçlü ama tahmin. Andersen 13 Mayıs 1836'da "Havets Døttre" (Denizin Kızları) der. Filmde "büyük ihtimalle bu masal" payı bırakılır |
+| Basılmadan bir yıl önce bir arkadaşı ondan "Havanın Kızları" diye söz ediyor | Henriette Hanck'ın 12 Şubat 1836 mektubu, "Luftens Døtre" (Dal) | Dal: "bununla sonradan Deniz Kızı olacak metni kastettiği varsayılmalı"; yani güçlü ama tahmin. Andersen 13 Mayıs 1836'da "Havets Døttre" (Denizin Kızları) der. Filmden çıkarıldı (kör okur: "neyi kanıtladığını anlamadım"); yayın açıklamasında "büyük ihtimalle" payıyla yazılır |
 | "Yazarken beni duygulandıran tek eserim" | Ingemann'a mektup, 11 Şubat 1837: "det eneste af mine Arbeider, som har rørt mig selv, idet jeg skrev det" (Dal, BfA I 369) | Dolaylı aktarılır |
-| Kızın kaderini bir insanın sevgisine bağlamadı, "daha doğal" bir yol verdi | aynı mektup: Undine'den farkı, "en naturligere, guddommeligere Vei" (Dal). Mektubun İngilizcesi: Frank 2005 s. 104, Wullschlager 2001 s. 171 (Vikipedi'den) | Dolaylı aktarılır; "daha ilahi" sözü söylenmez, açıklamada yazılır |
+| Kızın kaderini bir insanın sevgisine bağlamadı, "daha doğal" bir yol verdi | aynı mektup: Undine'den farkı, "en naturligere, guddommeligere Vei" (Dal). Mektubun tam cümlesi İngilizcesinden biliniyor: Frank 2005 s. 104, Wullschlager 2001 s. 171 (Vikipedi'den; mektubun kendisi görülmedi) | Dolaylı aktarılır; "daha ilahi" sözü söylenmez, açıklamada yazılır |
 | Masal anlatırken katlanmış kâğıdı makasla keserdi | "eyewitness accounts" (nawe.co.uk, *Andersen's Scissors*); LoC blogu "surprisingly large pair of scissors"; Princeton | Kaç kesiğin kaldığı söylenmez, kaynaklar ayrılıyor |
 | Bir kız, kesilen kâğıt bebekleri masaya dizer, üfleyip kıpırdatırdı; o kocaman ellerle, o koca makasla nasıl kestiğine akıl erdiremezdi | Holsteinborg malikânesinin büyük kızı, sonra barones (*La Revue des livres pour enfants* no. 226, "Les ciseaux", s. 99) | **Oyunun tohumu.** Birebir: "posées sur une table où elle les faisait voleter ... en soufflant légèrement dessus" |
 
 ## Masal (Danca metindeki sırayla)
 | Filmde | Kaynakta |
 |---|---|
-| Su mısır çiçeği gibi mavi, cam gibi duru; dibe çan kuleleri üst üste konsa yetmez | giriş |
+| Su mısır çiçeği gibi mavi, cam gibi duru; dipten yukarı varmak için pek çok kule üst üste konmalı | giriş |
 | Kralın sarayı: duvarlar mercan, pencereler kehribar, çatı istiridye | giriş |
 | Altı kız kardeş, en küçüğü en sessizi; büyükanneleri bakar | 2. bölüm |
 | En küçüğün bahçesi güneş gibi yuvarlak, çiçekleri kırmızı; batıktan düşen mermer bir oğlan heykeli | bahçe |
@@ -50,12 +50,12 @@
 | "Kime geldim?" "Havanın kızlarına" | |
 | Havanın kızları: sıcak ülkelerde serinlik estirir, çiçek kokusunu taşır, iyi işlerle üç yüz yılda ruh kazanır | |
 | İlk kez gözyaşı | "for første Gang følte hun Taarer" |
-| Gemide onu ararlar, köpüğe bakarlar; görünmeden gelinin alnını öper, prense gülümser | |
+| Prens ile gelini onu arar, "biliyormuş gibi" köpüğe bakar; kız görünmeden gelinin alnını öper, prense gülümser | |
 | Çocuk olan evlere görünmeden girerler; iyi bir çocuk bulup gülümserlerse üç yüz yıldan bir yıl silinir; kötü çocuğa döktükleri her gözyaşı bir gün ekler; çocuk onların odadan geçtiğini bilmez | son paragraf |
 
 ## Bizim eklediğimiz (yayın açıklamasında yazılacak)
 - Filmde kâğıtları çeviren esinti bizim oyunumuz. Masaldaki dayanağı: havanın kızları odalardan görünmeden geçer.
-- "1837 artı üç yüz, 2137" hesabı bizim: masal olayın yılını söylemez, basıldığı yılı başlangıç saydık.
+- "1837 artı üç yüz, 2137" hesabı bizim: masal olayın yılını söylemez, basıldığı yılı başlangıç saydık. Süre masalda sabit değildir (çocuklara göre uzar, kısalır); filmde söylenir ve "belki" denir.
 - Bacakların açılışı, saçların ve sesin kâğıt şerit gibi kesilmesi, dansın kâğıtta kesik bırakması anlatım biçimimiz.
 - Masaldaki "kilise" ve düğündeki tören ayrıntıları, ruhun nasıl geçeceğine dair rahip sözü filme alınmadı.
 
