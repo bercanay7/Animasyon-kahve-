@@ -51,6 +51,7 @@ def kare_c(t):
     if 'D01' in Z: cx, cy, z = kam(t, (cx, cy, z), s_d.kam1())
     k = Kare(t, cx, cy+OY, z); c, d = k.c, k.d; d.isx = .02*t
     if t < c1+1: son_ucanlar(c, t)
+    if t < Z['B03'][1]+.85: yazi(c, 'SIR', 960, 1590, 620, KOB, 1-sm(t, Z['B03'][1]+.3, Z['B03'][1]+.8))     # B duvarındaki söz burada söner
     c.translate(0, OY)
     if cy-540/z > 1500: s_d.d1(k, c, d, t); return k
     bul = 'D01' in Z and t > Z['D01'][0]-.6
