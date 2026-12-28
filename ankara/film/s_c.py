@@ -36,9 +36,9 @@ def t_yum(): return kel('C01', 'yumuşardı')-.55
 def T_c2(): return z_('C02')-.75
 def ofke(t):
     """0 sakin, 1 köpürmüş."""
-    a = sm(t, t_yak(), t_yak()+.45)*(1-sm(t, t_yum(), t_yum()+.7)); c = sm(t, kel('C02', 'küçük'), kel('C02', 'küçük')+.5)*(1-.45*sm(t, kel('C03', 'Bunlar'), kel('C03', 'Bunlar')+.7)-.55*sm(t, t_guler()-.2, t_guler()+.3)); return max(a, c)
+    a = sm(t, t_yak(), t_yak()+.45)*(1-sm(t, t_yum(), t_yum()+.7)); c = sm(t, kel('C02', 'bir sürü'), kel('C02', 'bir sürü')+.5)*(1-.45*sm(t, kel('C03', 'Bunlar'), kel('C03', 'Bunlar')+.7)-.55*sm(t, t_guler()-.2, t_guler()+.3)); return max(a, c)
 def t_guler(): return kel('C03', 'Bayezid')-.10
-def gul_(t): return max(sm(t, t_yum()+.2, t_yum()+.9)*(1-sm(t, kel('C02', 'küçük')-.2, kel('C02', 'küçük')+.3)), sm(t, t_guler(), t_guler()+.35))
+def gul_(t): return max(sm(t, t_yum()+.2, t_yum()+.9)*(1-sm(t, kel('C02', 'bir sürü')-.2, kel('C02', 'bir sürü')+.3)), sm(t, t_guler(), t_guler()+.35))
 def konus(t, a, b_, hiz=17.): return 0 if t < a or t > b_ else .16+.40*abs(math.sin(t*hiz)*math.sin(t*hiz*.37+1))
 VZ = ((930, 470, .66, dict(sakal=rgb('d8d2c6'), sakalt='uzun', sboy=.55, yas=1., ten=rgb('d9a782'), en=.92, burun=1.3, tohum=11), rgb('6d6a4c')), (1160, 500, .62, dict(sakal=rgb('4a3a30'), sakalt='kisa', sboy=1.2, ten=rgb('c08a62'), en=1.18, burun=1.0, tohum=12), rgb('4d5a72')), (1385, 460, .68, dict(sakal=rgb('8b8580'), sakalt='catal', sboy=.8, yas=.7, ten=rgb('e2b490'), en=.98, burun=1.5, tohum=13), rgb('74505a')), (1612, 505, .61, dict(sakal=rgb('6a4a2e'), sakalt='sivri', sboy=.6, ten=rgb('b97f58'), en=1.06, burun=.8, tohum=14), rgb('5c6f5e')), (1822, 470, .66, dict(sakal=rgb('bdb6aa'), sakalt='top', sboy=.9, yas=.9, ten=rgb('d8a27a'), en=1.1, burun=1.2, tohum=15), rgb('6a5a7a')))
 def vezir(b, i, t, kay, dy=0., bak=(-.9, .1)):

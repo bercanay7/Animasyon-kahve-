@@ -116,3 +116,10 @@ Kronikler kardeşlerin sonunu düz sözle değil, örtülü sözle yazıyor. Bir
 
 ## Açık kalan
 - Mehmed'in cevabının özgün Farsçası (dolaylı söylenir). Fatih'in küçük kardeşi filme girmez. Schiltberger'i kurtaran şehzadenin adı bilinmiyor.
+
+## Seslendirme öncesi son denetim (28 Aralık)
+- **O04, türbe:** bursa.com.tr ("Mausoleum of Murad I, the Sovereign"): Murad ortada, iki yanında Bayezid'in oğulları Süleyman ve Musa; pencere kenarındaki sandukalar arasında Yakub. Kültür Portalı: Murad'dan başka yedi sanduka. Öztürk s. 59 ise Musa için "babasının yanında" der; bu yüzden filmde "derler". https://www.bursa.com.tr/en/mekan/mausoleum-of-murad-i-the-sovereign-50/
+- **C02:** o günün sebebini kronik yazmıyor; "küçük bir suç için" çıkarıldı. **C04:** "aynı kitaptan" kaynakta yok, çıkarıldı. **B06:** Schiltberger "altı yıl yaya koştum, altı yıl ata bindim" der; Niğbolu ile Ankara arası altı yıldan kısa, bu yüzden "yıllarca". **N02:** kaynaklar "ödemeyi kabul etti" der, her yıl ödendiği yazmıyor; söz buna çevrildi.
+- **F03:** Musa'yı cenazeyle birlikte Mehmed getirtiyor (Keskin s. 901, Öztürk s. 49).
+- **K03:** kaçan beyin dostu Anonim'de "gâyet semenle mevsûf", yani çok şişman.
+- **M01, M02:** mektup ve cevap Ekinci'nin aktarımıyla (s. 97); özgün metin görülmedi, bu yüzden tırnaksız.

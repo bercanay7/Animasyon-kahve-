@@ -39,17 +39,17 @@
   - RESİM: kenardan yalnız bir el girer; kolu dikilmemiş, çiğ keten. El kalkar. İp düşer. İki saniye söz yok.
 - B05 E Hangi oğlu? Yazmamış. "Padişahın oğlu" demiş, geçmiş. Aklında tut, çünkü o oğullardan söz edeceğiz.
   - RESİM: çiğ keten kolun üstüne sırayla kızıl, mavi, sarı, yeşil kumaş tutulur; hiçbiri dikilmez.
-- B06 E Oğlan altı yıl Bayezid'in atının önünde koştu. Otuz yıl sonra evine dönüp gördüklerini yazacak. Bizim gözümüz o.
+- B06 E Oğlan yıllarca Bayezid'in atının önünde koştu. Otuz yıl sonra evine dönüp gördüklerini yazacak. Bizim gözümüz o.
   - RESİM: el inerken parmakları at yelesine döner. Oğlan atın önünde koşar; altında tarlalar mevsim mevsim değişir, boyu uzar.
 
 ## C. Baba ve oğullar
 - C01 E Bayezid'e Yıldırım derlerdi. Çabuk öfkelenir, çabuk yumuşardı.
   - RESİM: atın yelesinden bir sırma kopar, göğe çıkar, yıldırım olur; at şahlanır (pilotta sırma, adın altındaki çizgidir). Yakın: Bayezid'in kaşı çatılır, sonra yağmur diner, yüzü yumuşar.
-- C02 E Bir gün, küçük bir suç için bir sürü adamı öldürtecekti. Vezirler korkudan ağzını açamadı. Nedimini öne sürdüler.
+- C02 E Bir gün öfkelendi, bir sürü adamı öldürtecekti. Vezirler korkudan ağzını açamadı. Nedimini öne sürdüler.
   - RESİM: üstüne otağ iner. Tomar vezirlerin önünden uzar gider; kavuklar gözlerine kayar. Arkadan davullu nedim.
 - C03 E "Öldür hepsini," dedi nedim. "Bunlar neye gerek? Timur geliyormuş. Sen sancağı al, ben davulu. İkimiz yeteriz." Bayezid vazgeçti.
   - RESİM: davul vurur, bez dalgalanır, vezirler zıplar. Hayal: iki kişi, biri sancaklı biri davullu; karşıda ufuk boyu mızrak. Bayezid güler.
-- C04 E Oğullarının üçü aynı hocanın önünde okudu: Mehmed, Musa, Mustafa. Aynı kitaptan.
+- C04 E Oğullarının üçü aynı hocanın önünde okudu: Mehmed, Musa, Mustafa.
   - RESİM: davulun derisi yukarıdan bakılan yuvarlak bir minder olur: başında yeşil, sarı, mor üç çocuk, ortada tek kitap. Biri ötekine sayfayı gösterir.
 - C05 E Büyükleri vardı bir de. Süleyman ile İsa.
   - RESİM: kapıda iki uzun boylu: kızıl ile mavi. Kızıl eğilir, küçüğün kayan kuşağını bağlar. Beş renk tek karede; filmin en sıcak ışığı.
@@ -57,7 +57,7 @@
 ## D. Doğudan gelen
 - D01 E Doğudan Timur geliyordu. Geçtiği yerde şehirler yıkılıyordu.
   - RESİM: minderin saçağı rüzgârda çözülür, doğudan toz kalkar; tozun değdiği şehirlerin dikişi atar, çatılar düz kumaşa iner. Tozun önünde ağır bir atlı.
-- D02 E Bayezid'den kaçan beyler ona sığındı, ondan kaçanlar Bayezid'e. Timur kaçanı geri istedi, Bayezid vermedi.
+- D02 E Bayezid'den kaçan beyler ona sığındı. Ondan kaçanlar da Bayezid'e. Timur kaçanı geri istedi, Bayezid vermedi.
   - RESİM: iki otağ, arada gidip gelen bir ulak; taşıdığı mektup her seferinde bir kat daha katlanır, sivrilir, sonunda ok ucu olur ve yere saplanır.
 - D03 E Timur'un yolda bir kozu vardı. Birkaç yıl önce Hindistan'da karşısına savaş filleri çıkmıştı. Atları ürktü. O da develere odun yükledi, ateşe verip üstlerine sürdü. Sonra filleri alıp götürdü.
   - RESİM: okun saplandığı yer mor bir örtünün eteğidir: örtünün altında kocaman bir şey. Örtü kalkar, Hindistan. Atlar kaçar, alev taşıyan develer koşar. Kafile, bir su tasının kuşağı olur.
@@ -65,13 +65,13 @@
 ## E. Ankara
 - E01 E 28 Temmuz 1402. Osmanlı ordusu yorgun, susuz.
   - RESİM: aynı tas elden ele gezer, her elde su azalır; atların dudağı kuru bezde.
-- E02 E Savaş başladı. Ön saftaki Tatar atlıları karşıya geçti.
+- E02 E Savaş başladı. Öndeki Tatar atlıları Timur'un safına geçti.
   - RESİM: tasın dibindeki dikiş halkası savaş düzeni olur; ön saf yürürken ortasından katlanır, ucu geri döner, renkleri değişir.
 - E03 E Öğleden sonra...
   - RESİM: Bayezid son yudumu içerken su titrer. Bir halka. Bir halka daha.
 - E04 BAYEZID Adam fil getirmiş a—
   - RESİM: tas düşer, tozdan hortum, sonra dağ gibi alın. Bayezid'in kavuğu geriye kayar. Boru son sözü bastırır, bütün bez şişer. Altyazıda sözün üstüne yama iner.
-- E05 E Bunu hiçbir kronik yazmıyor. Ama filler yazıyor. Schiltberger oradaydı, sayısını da vermiş: otuz iki.
+- E05 E Bunu hiçbir kronik yazmıyor. Ama filleri yazan var. Schiltberger oradaydı, sayısını da vermiş: otuz iki.
   - RESİM: sayfa döner: Schiltberger'in iğnesinden otuz iki küçük fil sıçrar, beşer beşer, sonuncusu iki. Satırın sonunda bir yama dikilidir.
 - E06 E En büyük oğul Süleyman askerin seçmesini alıp çekildi. Mehmed Amasya'ya, İsa batıya. Babaları kaldı.
   - RESİM: sayfadaki fillerin altından savaş alanı; kızıl, yeşil, mavi üç sancak kumaştan sökülüp ayrı yönlere gider. Ortada biri kalır. Akşam. Üç saniye söz yok.
@@ -79,11 +79,11 @@
   - RESİM: A01'in tepesi, aynı turuncu gök. Halka kapanır. Yerde devrik davul; bir nal değer, tok bir ses.
 
 ## F. Perdeli tahtırevan
-- F01 E Demir kafesi duymuşsundur. Onu esirken gören yaşlı bir muhafız ise şöyle anlatmış: iki at arasında, kafes gibi bir tahtırevan.
+- F01 E Demir kafesi duymuşsundur. Onu esirken gören yaşlı bir muhafız başka anlatmış: iki at arasında, kafes gibi bir tahtırevan.
   - RESİM: mızraklar kafes parmaklığı olur; parmaklık incelir, ahşap ve perde kalır: iki at arasında salınan tahtırevan. Perdesi kapalı.
 - F02 E Ertesi mart, Akşehir'de öldü. Kimi hastalıktan dedi, kimi kendi eliyle.
   - RESİM: perde rüzgârla bir parmak aralanır, içerisi karanlık. Dışarıda bir hizmetçi altın kuşağı katlar, yastığa koyar. Perde iner. Yöntem yok.
-- F03 E Timur, Musa'yı babasının cenazesiyle geride bıraktı. Musa sonunda ağabeyi Mehmed'in yanına düştü. Timur doğuya döndü, Schiltberger'i de götürdü.
+- F03 E Timur, Musa'yı babasının cenazesiyle geride bıraktı. Musa'yı sonra kardeşi Mehmed'e yolladılar. Timur doğuya döndü, Schiltberger'i de götürdü.
   - RESİM: aynı tahtırevan, yanında yürüyen sarı kaftan. Karşı yöne uzun bir kervan; kuyruğunda dönüp bakan Schiltberger.
 - F04 E Yani tanığımız gitti. Bundan sonrasını kronikler anlatacak. En ayrıntılısı da kazananın çevresinde yazıldı.
   - RESİM: kervan ufukta ince bir dikiş olur; dikişi iğne diker, iğneyi süslü yeşil bir yen tutar.
@@ -91,7 +91,7 @@
 ## G. Parçalar
 - G01 E Timur eski beylere topraklarını geri verdi. Osmanlı'nın elinde birkaç parça kaldı: Edirne'de Süleyman, Bursa'da İsa, Amasya'da Mehmed.
   - RESİM: iğnenin diktiği dikiş haritanın sınırıdır; gerilir, atar. Üç parça, üçünün üstünde kızıl, mavi, yeşil. Sarı, yeşilin arkasında.
-- G02 E Üçü de babasının tahtını istiyordu.
+- G02 E Üçü de babasının tahtını istiyordu. Dördüncüsü, Musa, şimdilik bekliyordu.
   - RESİM: her parçaya aynı taht dikilir; üç taht birbirinin gölgesinde.
 - G03 E Yıllardır kuşatılan Konstantinopolis derin bir nefes aldı. Oradaki hesap basitti: Hangisi güçlenirse, ötekini destekle.
   - RESİM: tahtlardan birinin sırtlığı uzar, terazinin direği, sonra surlu bir şehir olur. Surdan bir el, hangi kefe inse ötekine ağırlık koyar.
@@ -107,7 +107,7 @@
 ## I. Süleyman
 - I01 E Süleyman Edirne'de iyi yaşadı. Şairleri vardı, sofrası, hamamı. Bir ara Bursa'yı ve Ankara'yı bile aldı.
   - RESİM: yelkenlinin yelkeni Edirne'de bir sofra gölgeliği olur: şairler, sazlar, hamam buharı; Süleyman'ın kahkahası. Uzakta denizin mavisi hâlâ görünür.
-- I02 E Mehmed, yanındaki Musa'yı denizin öbür yakasına yolladı, Süleyman'ın arkasına. Musa, sana bağlı kalırım dedi.
+- I02 E Mehmed, yanındaki Musa'yı denizin öbür yakasına, Süleyman'ın evine yolladı. Musa, sana bağlı kalırım dedi.
   - RESİM: Mehmed aynı denizin kıyısında; Musa'yı kayığa bindirir, omzuna vurur. Musa elini göğsüne koyar.
 - I03 E Süleyman geri dönmek zorunda kaldı. Musa önce yenildi, vazgeçmedi. 1411 kışında Edirne'yi bastı. Süleyman hamamdaydı. "Musa kim ki benim üstüme gelsin?"
   - RESİM: kayık karaya çıkınca kar. Sarı atlı büyür, arkası kalabalıklaşır. İçeride buhar, tembel bir el havada sallanır; karla buhar aynı tül.
@@ -123,7 +123,7 @@
   - RESİM: o sofranın başında Musa; beyler dik oturur, dizleri masanın altında titrer. Evrenos'un gözleri kapalı, biri aralanır, kapanır.
 - J02 E Musa inanmadı. Önüne et diye kurbağa koydurttu. Evrenos hiç bozmadan yedi.
   - RESİM: önüne kapaklı bir sahan gelir; kapak kalkar: kurbağa, bacağı seğirir. Evrenos lokmayı ağzına götürür, yüzünde kıl kıpırdamaz, şakağından tek damla ter.
-- J03 E Beyler birer birer Mehmed'e geçti. Musa Konstantinopolis'i kuşatınca imparator da Mehmed'i gemilerle karşıya taşıdı. Terazi yine çalıştı.
+- J03 E Beyler birer birer Mehmed'e geçti. Musa Konstantinopolis'i kuşatınca imparator da Mehmed'i gemilerle karşıya taşıdı. O basit hesap yine tuttu.
   - RESİM: kurbağa sahandan sıçrar, düştüğü su Boğaz (H02'nin mavisi). Surdaki el yine ağırlık koyar; ağırlık bir gemidir, içinde yeşil kaftan.
 - J04 E Mehmed yenildi, döndü. Yine geldi. 5 Temmuz 1413'te, Çamurlu'da, Musa'nın atı çamura saplandı. Yakalayıp Mehmed'e getirdiler.
   - RESİM: çamur kadife gibi ağır; sarı atlı batar. Mehmed attan iner. İkisi bir an C04'teki boylarıyla yan yana, sonra yine büyük.
@@ -137,9 +137,9 @@
   - RESİM: güneşin altındaki yama kıpırdar. Uzaktan nal sesi.
 
 ## K. Perde
-- K01 E O günlerde Bursa kuşatma altındaydı. Karamanoğlu haftalardır kapıdaydı. Musa Çelebi geldi, dediler.
+- K01 E O günlerde Bursa kuşatma altındaydı. Karaman beyi haftalardır kapıdaydı. Musa Çelebi geldi, dediler.
   - RESİM: işlemenin bir köşesine yaklaşırız: Bursa, çevresinde ateşler. İki at, bir tahtırevan, kuşatanların arasından geçer, durur.
-- K02 E İnanmadı. Gidip yüzüne baktı.
+- K02 E Bey inanmadı. Gidip yüzüne baktı.
   - RESİM: Karamanoğlu feneri kaldırır, perdeyi tutar. **KESME (filmin tek kesmesi):** tabut, üstünde sarı kaftan örtülü. Yüz gösterilmez; fenerin ışığı Karamanoğlu'nun yüzünde donar. Müzik yok.
 - K03 E Tanıdı. Şehrin çevresini ateşe verip kaçtı. Şişman bir dostu vardı, nefes nefese arkasından seslendi: "Osmanoğlu'nun ölüsünden böyle kaçıyorsan, dirisi gelse ne yapardın?"
   - RESİM: kaçan atlılar, arkada zıplayan koca bir göbek. "Ölüsünden" sözünde at durur, adam bize bakar.
@@ -149,9 +149,9 @@
   - RESİM: film geri sarar: bütün geçişler tersinden, hızla. B02'nin ipinde durur, düğümler çözülür.
 - K06 E Kardeşlere gelince... İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
   - RESİM: üç yere geri döneriz, bu kez geçiş yapılmaz, örtü kaldırılır. Deniz bir uçtan kalkar: altında yere serilmiş boş mavi kaftan. Sofra örtüsü çekilir: kızıl kaftan. Güneş katlanır: sarı kaftan. Üç yama sökülür.
-- K07 E Savaşta fil bir kelimeyi bastırdı, sen anında buldun. Ben üç kez daha bastırdım. Sor demiştim. Sordun mu?
+- K07 E Savaşta fil bir kelimeyi bastırdı, sen anında buldun. Üç kez de ben bastırdım.
   - RESİM: fil anı bir saniyeliğine geri gelir: boru, altyazıdaki yama. Sonra öteki üç yama aynı sırada, aynı boyda.
-- K08 E Her seferinde de en güzel geçişi yaptım. Baktın, geçtin.
+- K08 E Her seferinde en güzel resmi çizdim. Baktın, geçtin.
   - RESİM: üç güzel geçişin en güzel karesi yan yana; hepsi durur. "Geçtin" sözünde bez bir kez dalgalanır, resimler gider, çiğ keten kalır.
 - K09 E İsa ile Musa'nınki kroniklerden. Süleyman'ınkini ben seçtim. Kolay oluyormuş.
   - RESİM: iğne bizim elimizde (kurye); ucunda kızıl iplik.
@@ -159,7 +159,7 @@
 ## L. Kosova
 - L01 E Bu işin öncesi de var. 1389, Kosova. Osmanlı savaşı kazandı, ama padişah Murad öldürüldü. Musa'nın dedesi.
   - RESİM: kızıl iplik yere iner, ovada bir otağın dikişi olur. Otağın bezinde yatan bir gölge; kavuğu yanında.
-- L02 E İki oğlu sahadaydı. Biri Bayezid, öteki Yakub. Yakub'un haberi yoktu.
+- L02 E İki oğlu sahadaydı. Biri Bayezid, öteki Yakub. Yakub'un, babasının öldüğünden haberi yoktu.
   - RESİM: biri kapıda, altın kuşak ona uzatılıyor. Öteki uzakta atını suluyor, turuncu kaftanlı, bize gülümser.
 - L03 E Adam yolladılar: "Gel, seni baban ister."
   - RESİM: haberci koşar. Yakub yüzünü yıkar, yakasını düzeltir, babasına gider gibi hazırlanır.
@@ -173,7 +173,7 @@
   - RESİM: D02'nin ok ucu geri gelir, açıla açıla mektup olur, tahtın önüne düşer.
 - M02 E Mehmed'in cevabı kısaca şuydu: Bir ülkeye iki padişah sığmaz.
   - RESİM: yeşil kaftan tahtta; yanına ikinci bir gölge oturmaya çalışır, tahtın kumaşı ortadan atar.
-- M03 E Haklı mıydı? Timur ülkesini oğullarına, torunlarına paylaştırmıştı. Schiltberger bu kez onların yanındaydı. Bir torun, kardeşini yanına çağırdı. Kardeşi gelmedi. Schiltberger şöyle yazmış: "Zindana attı, boğdu, ülkesini aldı."
+- M03 E Haklı mıydı? Timur ülkesini oğullarına, torunlarına bölüştürmüştü. Schiltberger bu kez oradaydı. Bir torun kardeşini çağırdı, kardeşi gelmedi. Şöyle yazmış: "Zindana attı, boğdu, ülkesini aldı."
   - RESİM: Timur'un büyük kilimi düzgünce kesilir, her parçada küçük bir taht. Parçalar birbirinin üstüne kayar. Schiltberger kelimeyi işler; iğnesi hiç duraksamaz, yama yoktur.
 - M04 E Paylaşmak da yetmedi yani.
   - RESİM: kilim yine parça parça.
@@ -181,21 +181,21 @@
 ## N. Düzmece
 - N01 E Bir de Mustafa vardı. Ankara'da kaybolan. On üç yıl sonra biri çıktı, Mustafa benim, dedi.
   - RESİM: kilimin altından mor bir uç çıkar. Yüzü gölgede.
-- N02 E Mehmed "düzmece" dedi, sahte yani. Adam yenilip Bizans'a sığındı. Mehmed, onu salmasınlar diye her yıl üç yüz bin akçe ödedi.
+- N02 E Mehmed "düzmece" dedi, sahte yani. Adam yenilip Bizans'a sığındı. Mehmed, onu salmasınlar diye her yıl üç yüz bin akçe ödemeyi kabul etti.
   - RESİM: akçeler mor kaftanın önüne yağar, yığılır, duvar olur; mor duvarın arkasında kalır.
-- N03 E Sahte biri için epey para. Bugünkü tarihçilerin çoğu da onun gerçek Mustafa olduğunu düşünüyor. Mehmed ölünce salındı, tahta yürüdü. Sonu ağabeylerine benzedi.
+- N03 E Sahte biri için epey para. Bugünkü tarihçilerin çoğu da onun gerçek Mustafa olduğunu düşünüyor. Mehmed ölünce salındı, tahta yürüdü. Sonu kardeşlerine benzedi.
   - RESİM: **Beşinci örtü (erguvan).** Akçe duvarındaki aralıktan C04'teki üçüncü çocuğun gözleri. Duvar yıkılır; mor, tomur tomur dallara yayılır: İstanbul surlarının dibinde açmış erguvanlar. A03'ün surları.
 
 ## O. Kelime
-- O01 E Altmış yıl kadar sonra o kelime kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan bir kanuna. Tahta geçen, kardeşlerini dünyanın düzeni için öldürebilir. Uygundur, diyordu.
+- O01 E Sakladığım o kelime sonunda kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan bir kanuna: Tahta geçen, kardeşlerini dünyanın düzeni için öldürebilir. Uygundur.
   - RESİM: erguvanlı kapıdan içeri: bir el satırı işler, ilk kez duraksamadan. Satır düzgün, altında mühür. Yama yok.
 - O02 E Kronik bazen saklıyordu, belki utancından. Kanun saklamadı.
   - RESİM: yamalı satır ile düz satır, terazinin iki kefesinde; kefeler yerinde titrer.
 - O03 E Schiltberger 1427'de evine döndü. Kitabında onu kurtaran şehzadeyi yazdı, adını yazmadı. Belki Süleyman'dı. Belki değildi.
   - RESİM: sakalı ağarmış adam masada; el kaldıran kolu çiğ ketenden keser. Kumaşlara uzanır, durur, dikmez.
-- O04 E Bursa'da eski bir türbe var. Ortada Murad yatar. Yanındaki sandukalardan ikisinin Süleyman ile Musa'ya ait olduğu söylenir. Birbirinin üstüne yürüyen iki kardeş, dedelerinin yanında.
-  - RESİM: J05'in türbe kapısı, bu kez gündüz. Işık içeri girer; ortada büyük bir sanduka, ötekiler gölgede. İkisinin üstünde soluk kızıl, soluk sarı.
-- O05 E Devlet geri geldi. Kırk yıl sonra İstanbul'u alacak. Taht için dört kardeş savaşmıştı. Üçünü...
-  - RESİM: J07'nin güzel karesi, bu kez hepsiyle: mavi deniz, kızıl çiçek, sarı güneş, erguvanlar, turuncu gök. Tahtta yeşil, tek başına. "Üçünü" sözünde üç renk altından bir kez kabarır. Ses yok; iğne satırın sonunda durur.
+- O04 E Bursa'da eski bir türbe var. Ortada Murad yatar. İki yanında Süleyman ile Musa var, derler. Pencere kenarında da Yakub. Hepsi aynı odada.
+  - RESİM: J05'in türbe kapısı, bu kez gündüz. Işık içeri girer; ortada büyük bir sanduka, ötekiler gölgede. İki yanındakilerin üstünde soluk kızıl, soluk sarı; pencere kenarındakinde soluk turuncu.
+- O05 E Devlet geri geldi. Kırk yıl sonra İstanbul'u da aldı. Taht için beş kardeş savaşmıştı. Dördünü...
+  - RESİM: J07'nin güzel karesi, bu kez hepsiyle: mavi deniz, kızıl çiçek, sarı güneş, erguvanlar, turuncu gök. Tahtta yeşil, tek başına. "Dördünü" sözünde dört renk (mavi, kızıl, sarı, mor) altından bir kez kabarır. Ses yok; iğne satırın sonunda durur.
 - O06 E Bu sefer sen söyle.
   - RESİM: iğne yamayı dikmez, bize uzatılır. Altı boş. Kararır.
