@@ -14,6 +14,10 @@
 - **Figür tek karede poz değiştiriyordu** (yandan öne, oturandan ayağa). Kâğıt figür kendi ekseninde bir kez döner, poz ince kaldığı anda değişir (`dunya.don_`).
 - **Bıçağı atmak için kaldırınca bıçak yüzün önünden geçiyordu.** Kendine zarar gibi okunur; kol geriye ve aşağı açılır, bıçak gövdeden uzağa bakar.
 
+- **Taze göz sözle resmi karşılaştırdı, biz bakmamıştık.** "Ağlayamaz" derken çizilen damla, "oturdu" derken ayakta duran kız, ağızdan çıkması gereken şeridin boyundan çıkması. Kaba film bitince her cümlenin fiili tek tek kareyle eşlenmeli; bu listeyi yapan kendisi okuyunca atlıyor.
+- **Bir figürü parça parça silerken baş en sona kalıyordu** (üç ayrı yerde). Silme ayaktan başlar, gövde ile baş birlikte biter.
+- **Aynı kişi iki sahnede başka saçla çıktı** (çadırdaki gelin). Kişinin renkleri tek sözlükte durur, sahne yeniden yazmaz.
+
 ## Motor yeniden kullanılacaksa
 - `kagit.py`: tek fizik yaprağın yüksekliğidir (`h`); gölge ondan çıkar. Işık sayfanın sol üstünden, esinti hep sağ alttan gelir.
 - `dunya.sayfa` sayfa dönüşü, `dunya.don_` figür dönüşü, `s_j.perde` çizgili perde. Eğik perspektif için kanvas eğilmez (gölge bozulur); önce resme çizilir, resim eğilir.

@@ -11,7 +11,7 @@ def oda(c, t, T=0.):
     kagit(c, yol([(-60, 860), (W+60, 846), (W+60, 1200), (-60, 1200)], True), rgb('5a4472'), 14); [c.drawPath(yol([(960+(q-960)*.72, 856), (960+(q-960)*1.7, 1100)]), kalem(rgb('4a3862'), 4)) for q in range(-300, 2300, 190)]
 def kare_d1(c, t):
     T0 = T_d1(); aci, sus_ = kel('D01', '"Acıyor')-.15, kel('D01', '"Süs')-.15; b = Z['D01'][1]; oda(c, t, T_d1()); K = [t_ist(i) for i in range(8)]; n = sum(t > k+.42 for k in K); ir = sum(math.exp(-(t-k-.42)*7)*math.sin((t-k-.42)*38) for k in K if t > k+.42); yuz = max([math.exp(-(t-k-.42)*3.2) for k in K if t > k+.42]+[0]); sz = sm(t, aci, aci+.4)*(1-sm(t, b+.1, b+.5))
-    kk = 0. if s_c_KALK() is None else max(0., t-s_c_KALK()); sil = math.sin(kk*30)*max(0, 1-kk/.42) if kk > 0 else 0; cek = 60*sm(kk, .05, .40)-2500*max(0., kk-.40)**2
+    kk = 0. if s_c_KALK() is None else max(0., t-s_c_KALK()); sil = math.sin(kk*24)*max(0, 1-kk/.50)*sm(kk, 0, .16) if kk > 0 else 0; cek = 60*sm(kk, .05, .40)-2500*max(0., kk-.40)**2
     # sandık
     kagit(c, egri([(1120, 838, 's'), (1140, 768), (1390, 768), (1410, 838, 's'), (1392, 912, 's'), (1138, 912, 's')], True), rgb('b98399'), 12); kagit(c, skia.Path().addOval(skia.Rect.MakeLTRB(1118, 744, 1412, 800)), rgb('35263f'), 3); [istiridye(c, 1160+62*j, 792+6*(j % 2), -1.4+.2*j, 40, .5) for j in range(4) if j*2+1 >= n or True]
     gx, gy = 610, 352+cek+8*math.sin(t*1.3); O = []

@@ -23,3 +23,10 @@
 - Saat `film/zaman.json`; sahneler anlarını sözden alır (`kel`). Toplam 11:21,6.
 - **Kaba filmin taraması** (960×540, 30 kare; `don-kisot/film/fark.py`): otuz iki olay, on dokuzu gerçek sıçramaydı. Kesmeler dönüşüme çevrildi: bıçak ablanın elinde döner, büyür ve sahne olur; çadırın perdesi kapanıp açılır, son kapanışta kararıp fon olur; bıçaktaki güneş büyüyüp gerçek ufuk olur; kumsalın denizi alçalıp yakın planın denizi olur. Poz değiştiren figürler tek karede değil, ince kâğıt gibi ekseninde dönerek değişir (`dunya.don_`).
 - **60 kare** ve **sonda öne çıkan ezgi** bilerek sapma (`denetim.json`).
+- **İki taze göz** (biri masalı hiç bilmeyen izleyici, biri yalnız simge ve hassasiyet) kaba filmi izledi. Hiç bilmeyen izleyici oyunu kendi yakaladı. Düzelenler:
+  - Söz ve görüntü çelişiyordu: "denizkızları ağlayamaz" denirken yanakta damla duruyordu. Damla artık kesik çizgili boş bir yer; dolu damla yalnız ilk gözyaşında çiziliyor.
+  - "Oturdu" denirken ayaktaydı; şişe ağzına değmiyordu; ses şeridi boyundan çıkıyordu. Üçü de sözle eşlendi.
+  - Çadırdaki gelinin saçı ve kumdaki yüzün gölgesi başkasına benziyordu; ikisi de aynı kişiye çevrildi.
+  - İkiye ayrılma anındaki dikey ışık sahneyi köşeden köşeye geçen tek çizgi oldu.
+  - Düz yukarı kalkan kollar bükülü; parçalanan figürlerde baş ve gövde birlikte dağılıyor; elbise ten renginden ayrıldı; kâğıt bebeklere gülümseme ve kolye verildi.
+  - Büyükannenin odası 30 saniye tek plandı; göz artık sözün gittiği yere süzülüyor.
