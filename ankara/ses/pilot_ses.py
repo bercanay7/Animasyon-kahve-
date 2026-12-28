@@ -63,7 +63,7 @@ for i, P_ in PR.items():
     assert ' '.join(P_).replace('|', ' ') == SOZ[i], (i, SOZ[i]); B_ = [kel(i, p.replace('|', ' ')) for p in P_]+[Z[i][1]+.45]; O += [(B_[j], B_[j+1]-.05, p) for j, p in enumerate(P_)]
 z_ = lambda t: f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"; bs = chr(92); F = ImageFont.truetype(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film', 'font', 'EBGaramond_500Medium.ttf'), 72); m = 'Adam fil getirmiş a'; w = F.getlength(m); x0 = 960-(w+150)/2; a, c = z('E04')-.02, B+1.25; EK = ''
 for j, s_, e in ((0, 'G', bs+'blur13'), (1, 'A', '')): EK += f"Dialogue: {j},{z_(a)},{z_(c)},{s_},,0,0,0,,{{{bs}an1{bs}pos({x0:.0f},1040){bs}fad(150,120){e}}}{m}\n"
-X, Y = x0+w+10, 962; dk = ''.join(f'm {u} {v} l {u+7} {v-16} {u+11} {v-14} {u+4} {v+2} ' for u, v in [(12+22*k, 10) for k in range(6)]+[(12+22*k, 72) for k in range(6)])
+X, Y = x0+w-14, 962; dk = ''.join(f'm {u} {v} l {u+7} {v-16} {u+11} {v-14} {u+4} {v+2} ' for u, v in [(12+22*k, 10) for k in range(6)]+[(12+22*k, 72) for k in range(6)])
 EK += f"Dialogue: 2,{z_(B)},{z_(c)},A,,0,0,0,,{{{bs}an7{bs}pos({X:.0f},{Y}){bs}1c&HCDE7F3&{bs}3c&H302510&{bs}bord3{bs}fscx40{bs}fscy40{bs}t(0,110,{bs}fscx108{bs}fscy108){bs}t(110,190,{bs}fscx100{bs}fscy100){bs}p1}}m 3 4 l 138 0 141 64 0 67{{{bs}p0}}\nDialogue: 3,{z_(B+.10)},{z_(c)},A,,0,0,0,,{{{bs}an7{bs}pos({X:.0f},{Y}){bs}1c&H30228C&{bs}bord0{bs}p1}}{dk}{{{bs}p0}}\n"
 open(K+'/pilot.ass', 'w', encoding='utf-8').write("""[Script Info]
 ScriptType: v4.00+
