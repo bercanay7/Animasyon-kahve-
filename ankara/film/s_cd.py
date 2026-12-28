@@ -127,7 +127,7 @@ def c4(b, t):
     cocuklar(b, t); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
     [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2 and not ANI]
     if z_('C07') < t < z_('C08')+.6: [(b.isik(daire(x, 640 if y > 500 else y+230, 190, 330 if y > 500 else 240), (255, 214, 130), .26*sm(t, ren_t(i)-.1, ren_t(i)+.25)*(1-sm(t, ren_t(i)+1.0, ren_t(i)+1.7)), 60), adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], sm(t, ren_t(i)-.05, ren_t(i)+.45)*(1-sm(t, z_('C08')-.25, z_('C08')+.25)), 50, w)) for i, (ad, x, y, w) in enumerate(RENK)]
-    [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA))]
+    [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA)) if not ANI]
     y3 = lerp(ln(t, t_cev(), t_vur()-.05)*.80, .0, sm(t, t_vur(), t_vur()+.22)) if t_cev() < t < t_vur()+.25 else 0
     if t >= t_kon(): kitap(b, RX_, RY_-2, 1.0, 0, 1, max(y_ if y_ < 1 else 0, y2, y3))
     hm = sm(t, t_cev()-.5, t_cev())*(1-sm(t, t_vur()+.7, t_vur()+1.2)); hs = sm(t, t_vur()-.28, t_vur()+.04)*(1-sm(t, kel('C06', 'Çocuk')+.2, kel('C06', 'Çocuk')+.7))
@@ -139,6 +139,12 @@ def ani(b, u, kam=(960, 612, 2.0)):
     global ANI
     ANI = kam
     try: c4(b, min(adi(2)+.55+.16*u, z_('C06')-.45))
+    finally: ANI = None
+def ani5(b, u, kam=(1600, 585, 1.0)):
+    """Süleyman küçük Musa'nın kuşağını bağlıyor: ağır çekim anı (I07)."""
+    global ANI
+    ANI = kam
+    try: c4(b, t_bag()-.15+.42*max(0, u-.9))
     finally: ANI = None
 def tum_genis(): return skia.Path().addRect(skia.Rect.MakeLTRB(-900, -900, 3000, 2000))
 def t_kon(): return T_oda()-.05
