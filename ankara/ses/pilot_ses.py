@@ -6,7 +6,7 @@ K = sys.argv[1]; T = SON['t']; kur(T); z = lambda i: Z[i][0]; Q = .235
 # A01: tepe, iğneden mızraklar halka olur
 dem(('A2', 'E3'), .1, 6.6, .10, .2, .2); ruzgar(0, 6.4, .16, 200, 1100); bez_s(.3, 2.2, .16, -.3); bez_s(3.0, 2.4, .16, .3); ney('E4', .5, 1.5, .08, .1, 'D4'); ney('D4', 2.05, .5, .07); ney('C4', 2.6, .5, .07); ney('B3-', 3.15, 1.2, .08); a, b = Z['A01']
 for i in range(30): u = i/29; t = 1.5+(kel('A01', 'esir')-1.5)*u**.85; cirp(t, .10+.08*u, (-1)**i*(.8-.7*u)); (cin(('A5', 'B5-', 'D6', 'E6')[i % 4], t+.02, .012, .7, (-1)**i*.6) if i % 2 else None)
-davul(kel('A01', 'esir')-.02, .75); gumbur(kel('A01', 'esir')-.02, .35); kopuz('A2', kel('A01', 'esir'), .34, 0, 2.6)
+[(cirp(t, .34, p), supur(t-.06, .34, .16, 500, 5200, -1 if p > 0 else 1), davul(t+.02, .20, p, 62, .5)) for t, p in ((.52, .6), (.94, -.6), (1.24, .75), (1.44, -.75))]; davul(kel('A01', 'esir')-.02, .75); gumbur(kel('A01', 'esir')-.02, .35); kopuz('A2', kel('A01', 'esir'), .34, 0, 2.6)
 # A02: yırtılır, düşer; karanlık otağ
 T2 = s_a.T_a2(); [yirt_s(T2+.05+i*.30, .75, .30-.03*i, (-.6, .5, -.2, .7)[i]) for i in range(4)]; [yirt_s(kel('A02', 'toprakları')-.1+i*.35, .5, .16, .6*(-1)**i) for i in range(4)]; dem(('A1', 'E2', 'B2-'), T2, 4.2, .14, .2, .2)
 to = kel('A02', 'Osmanlı')-.1; [(bez_s(to+.15*i, .9, .24, (-.7, .6, -.2, .3, 0)[i], 120, 1500), davul(to+.75+.16*i, .30, (-.6, .5, -.2, .3, 0)[i], 48)) for i in range(5)]; dem(('A2', 'E3', 'A3'), kel('A02', 'Geride')-.4, 3.8, .10, .3, .3)
@@ -44,10 +44,10 @@ O_, A_, R = kel('D03', 'O da')-.1, kel('D03', 'ateşe'), kel('D03', 'üstlerine'
 # kafile, tasın kuşağı: ezgi ağırlaşır, tek çana iner
 bez_s(TA_, .95, .4, 0, 150, 2600); Tg, T1 = s_d.T_ge(), s_d.T_ge1(); [davul(TA_+.6+.62*i, .22, 0, 50, .6) for i in range(5)]; [cin('A5' if i % 2 else 'E5', TA_+.75+.31*i, .022, 1.4, .5*np.sin(i)) for i in range(11)]; ezgi(TA_+.6, .31, 0, 1, .20, .1); ezgi(TA_+.6+5*.31, .31, 7, 8, .20, .1); dem(('A2', 'E3'), TA_+.4, 4.4, .09, .2, .4); cin('A4', Tg+1.0, .05, 4.5); ney('A4', Tg+.4, 1.6, .06, .1, 'B4')
 # E03: su titrer
-gm = s_d.gum(); [gumbur(v, (.55, .72, .95, .8, .7)[i]) for i, v in enumerate(gm)]; [[damla(v+.10+.16*j, .20-.04*j, .1*(-1)**j, 420+90*j, .3) for j in range(4)] for v in gm[:3]]; ruzgar(T1, 5., .12, 120, 500); D = s_d.t_dus(); supur(D, .5, .2, 1200, 300); [damla(D+.12+.05*i, .20, rg.uniform(-.5, .3), rg.uniform(500, 1300), .16) for i in range(14)]; ef(bant(rg.normal(0, 1, 9600), 300, 4000)*np.exp(-np.arange(9600)/1500.), D+.62, .5, -.4, .3); cin('F4', D+.63, .10, 1.4, -.4)
+gm = s_d.gum(); [gumbur(v, (.50, .62, .78, .62, .55)[i]) for i, v in enumerate(gm)]; [[damla(v+.10+.16*j, .20-.04*j, .1*(-1)**j, 420+90*j, .3) for j in range(4)] for v in gm[:3]]; ruzgar(T1, 5., .12, 120, 500); D = s_d.t_dus(); supur(D, .5, .2, 1200, 300); [damla(D+.12+.05*i, .20, rg.uniform(-.5, .3), rg.uniform(500, 1300), .16) for i in range(14)]; ef(bant(rg.normal(0, 1, 9600), 300, 4000)*np.exp(-np.arange(9600)/1500.), D+.62, .5, -.4, .3); cin('F4', D+.63, .10, 1.4, -.4)
 bez_s(D+.6, 1.6, .34, .4, 80, 900); fil('gurleme', D+.75, .20, .4, .85, .4, 40, 1500); dem(('A1', 'A2'), D+.3, 2.0, .15, .4, .05)
 # E04: boru sözü bastırır; bütün bez şişer
-B = s_d.t_boru(); fil('boru', B-.03, 1.0, .15, .97, .5); fil('boru', B-.01, .42, -.2, .80, .6); fil('gurleme', B, .42, .3, .8); gumbur(B, .8); bez_s(B, 1.8, .8, 0, 80, 1400); bez_s(B+.25, 1.6, .4, -.4, 600, 5200); fil('uzak', B+.55, .20, -.7); fil('uzak2', B+.95, .16, .8)
+B = s_d.t_boru(); fil('boru', B-.03, 1.25, .15, .97, .5); fil('boru', B-.01, .42, -.2, .80, .6); fil('gurleme', B, .42, .3, .8); gumbur(B, .8); bez_s(B, 1.8, .8, 0, 80, 1400); bez_s(B+.25, 1.6, .4, -.4, 600, 5200); fil('uzak', B+.55, .20, -.7); fil('uzak2', B+.95, .16, .8)
 # E05: sayfa; beşer beşer
 TS, AN = s_d.T_s(), s_d.fil_an(); bez_s(TS, 1.1, .6, 0, 150, 3200); cirp(TS+.72, .35)
 t = TS+.75

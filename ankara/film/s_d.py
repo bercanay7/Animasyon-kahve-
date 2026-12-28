@@ -141,7 +141,7 @@ def parmak(b, x, y, zz):
     p = egri([(-58, -14), (-40, -44), (-10, -62), (10, -60), (12, -46), (-8, -34), (-22, -8)]); b.parca(p, T, 'ten', 112, 12, 9); b.ip(egri([(-22, -8), (-8, -34), (12, -46)], False), kar(T, (92, 34, 22), .7), 2.4, .7, 1.); b.restore()
 def ova(b, t):
     T0, T1, D, B = T_ge(), T_ge1(), t_dus(), t_boru(); u = sm(t, T0, T1); y0 = KY+KK*_tas(0, 150)[1]; z0, z1 = 5.75/KK, 1.52; z = math.exp(lerp(math.log(z0), math.log(z1), u)); w = (1/z-1/z0)/(1/z1-1/z0); cx, cy = lerp(KX, 372, w), lerp(y0, 640, w); g = sm(t, D+.62, D+2.0); z = lerp(z, 1., g); cx, cy = lerp(cx, 960, g), lerp(cy, 540, g); V = gum(); e = min([t-q for q in V if t >= q] or [9]); sars = 10*math.exp(-e*5)*math.sin(e*38); bo = sm(t, B, B+.16)*(1-.5*sm(t, B+1.5, B+2.2)); tr = bo*math.sin(t*41)
-    b.save(); kamera(b, cx, cy+sars/z, z)
+    ks = math.exp(-(t-B)*2.1)*sm(t, B, B+.05) if t > B else 0; b.save(); kamera(b, cx+(17*math.sin(t*67)-46*sm(t, B, B+.14)*math.exp(-max(0, t-B)*1.4))*ks, cy+sars/z+13*math.sin(t*53+1)*ks, z*(1+.055*sm(t, B, B+.13)-.03*sm(t, B+.3, B+1.3)), .006*math.sin(t*47)*ks)     # boru: kamera geri tepmek yerine sarsılır
     if z*KK < 2.6:
         bas(b, 'earka', _e_arka, pay=520, y=0)
         for i, d in enumerate((.35, .75, 1.05)): k = 1-(1-ln(t, D+d+.3, D+d+1.3))**2; (bas(b, 'efil%d' % i, _e_fil(i), y=330*(1-k)) if k > 0 else None)
