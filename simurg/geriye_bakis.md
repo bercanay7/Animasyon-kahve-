@@ -18,6 +18,12 @@
 - **Yüzsüz bekçi donuktu.** Siluet tasarruf gibi görünür ama konuşan kişi belli olmaz; sıradan bir insan yüzü sahneyi açtı.
 - **Vadi adları kalabalığın üstünde eridi, kenara yapıştı.** Ad ya boş zemine ya kendi karolarına yazılır; kenardan en az yüzde altı içeride durur.
 - **İlk kare bej duvardı.** Akışta ilk saniye boş geçmez: film gecenin ve tüyün içinden başlar.
+- **İç içe sivri kemerler seccadeye benziyordu.** Çini, sivri kemer ve çiçek bordürü bir araya gelince kare dinî bir eşya gibi okunuyor. Yedi vadi, iç içe açılan yedi dağ yarığı oldu; cümleye de daha yakın.
+- **Yuvarlak tepeli tek dağ, iki yanında iki tümsek.** Küçük boyda istenmeyen bir şekle dönüyordu; dağ köşeli, yarıklı ve kalabalık çizildi. Tek başına duran her dikey şekle telefon boyunda bir kez bakılır.
+- **Sayılan kuşun arkasındaki sarı daire hale oldu.** Yerine rakam kondu, hem de söz ekranda görünür oldu.
+- **Aynı kuşlar iki sahnede başka yerdeydi.** İki vadi arasındaki kesme tek karede dağı, baykuşu ve tavusu siliyordu. Sahne sınırında iki tarafın kuşları aynı işlevden (`f2_yeri`, `inen`) okunur.
+- **Gece göğünde koyu kuş okunmuyor.** Çevresine ince ay ışığı kondu (`ucan_g`); ayın önünden geçen gölgeler de küçüldü ki tek tek seçilsin.
+- **Dönen karoların arkası gri beton gibiydi.** Sıva açık kireç rengine çekildi (`cini.py`, `gm`).
 - **Önbellek anahtarı eksikti.** `cevre` nokta sayısını anahtara katmadığı için film sekizinci vadide çöktü. Önbellekli her fonksiyonun anahtarında bütün girdiler durur.
 - **Sahne değişiminde kamera, ışık ve yıldız tek karede sıçrıyordu.** `fark.py` on altı olay buldu, beşi gerçekti. Kaba filmden sonra bu tarama her seferinde yapılır.
 - **`skia.Image.toarray` kırmızı ile maviyi değişik sırayla veriyor.** Diziye çevrilip geri konan resimde kanallar elle yer değiştirir (`s_g.tek_parca`).

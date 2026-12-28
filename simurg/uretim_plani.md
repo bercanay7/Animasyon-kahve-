@@ -29,10 +29,15 @@
 ## Film (yapılıyor)
 - `film/film.py` bütün filmin sırası; `film/s_b.py`: kapı, adın değişmesi, aktar dükkânı, sayfadan duvara (kaba, bakıldı).
 - Kapının nişleri rafların gözüne döner. Sayfadaki küçük kuş duvara konar, C'de kalabalık gelince dalın altına kaçar: izleyici onu en baştan görmüş olur, kimse saymaz.
-- **Vadiler (`s_f1`, `s_f2`, `s_f3`):** her vadi duvarın bir özelliğinden çıkar. Arayış: iç içe kemerler, bırakılan yükler. Aşk: fırın ateşi ve parlayan sır. Bilgi: dönen karolarla yol örgüsü. İhtiyaçsızlık: karoları söken rüzgâr. Birlik: bütün kuşlar tek çizgi. Hayret: gece ve gündüz dama. Yokluk: beyazlayan karolar ve ses.
+- **Vadiler (`s_f1`, `s_f2`, `s_f3`):** her vadi duvarın bir özelliğinden çıkar. Arayış: iç içe yedi dağ yarığı, bırakılan yükler. Aşk: fırın ateşi ve parlayan sır. Bilgi: dönen karolarla yol örgüsü. İhtiyaçsızlık: karoları söken rüzgâr. Birlik: bütün kuşlar tek çizgi. Hayret: gece ve gündüz dama. Yokluk: beyazlayan karolar ve ses.
 - **Yitenler** boyanmamış beyaz siluet; ölüm gösterilmez. Beşinci panodaki kuş renkli, çünkü o yaşıyor, yalnız unutmuş.
 - **Rakam karoya yazılır** (G ve H): izleyici de sayabilsin. Yirmi dokuz karonun yanında küçük kuşun karosu rakamsız kalır; dikkatli izleyici oyunu önceden yakalayabilir, bu istenen bir şey.
 - **Ayna solda gerçek kuşlar, sağda yansıma:** aynı otuz karo iki kez görünür, sağ taraf numaralanır, solda bir karo eksik kalır.
 - **Büyük kuş** otuz karonun arka yüzüdür; içinde kuşlar beyaz çizgiyle durur, göz karosu küçük kuşa ayrılmıştır. Ayrı bir kuş olarak hiç çizilmez.
 - **Son kare** 30 numaralı karo ve boş bir ayna karosu (31). Cümle "onu da say"; karo izleyicinindir.
 - **Müzik (`ses/film_ses.py`):** ana ezgi yedi notadır, film boyunca altıncıda durur. Yedinci nota ilk kez "otuz" sözünde gelir. Yokluk ile son karanlıkta müzik bilerek susar.
+
+## Taze gözler (28 Aralık)
+- **Kör izleyici** omurgayı ve oyunu anladı; ayna sayımı, bekçi, yorgun kuşlar ve açılış onun notlarıyla yeniden kuruldu.
+- **Titiz göz** seksene yakın an yazdı. Karede doğrulananlar düzeltildi: kemerler, hale, dağ, ördeğin gagası, kesik başlar, sıva rengi, hüthütün gölgesi, hayalet geçişler, iki vadi arasındaki sıçrama, ekranda kalmayan ad, uzun siyah ekran. Doğrulanmayanlar ve bilerek bırakılanlar: baykuşun nişi, geceleyin açık kalan karolar, aynadaki simetri.
+- Siyah ekranda bir kez geçen yansıma: "şu baktığın ekran da bir cam" sözünün karşılığı.
