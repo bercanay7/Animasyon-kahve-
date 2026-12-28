@@ -1,11 +1,11 @@
 """Filmin saati. SES=klasör python zamanla.py -> film/zaman.json (yalnız sayılar) ve SES/vo.wav. Kayıt depoya girmez.
 Z[id]=[t0,t1]; KEL[id]=[[harf konumu, t0, t1], ..]; ARA: satırdan önceki nefes (dönüşümler burada olur); IC: satır içi nefes."""
 import sys, os, json, wave, subprocess, numpy as np
-D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); from bolumler import BOL, idler, SOZ, OKU, SAY, YENI
+D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D); from bolumler import BOL, idler, SOZ, OKU, SAY, EK
 S = os.environ['SES']; VO = S+'/vo'; SR = 48000; SEC = {k: 'a' for k in BOL}; SEC.update(json.load(open(D+'/secim.json')) if os.path.exists(D+'/secim.json') else {})
-ARA = dict(A01=1.4, A02=.9, A03=.5, A04=1.1, A05=.9, B01=3.6, B02=1.5, B03=1.6, B04=1.2, B05=2.9, B06=1.0, C01=1.8, C02=1.0, C03=.9, C04=2.0, C06=.75, C05=1.9, C07=1.7, C08=1.3, D01=4.6, D02=1.2, D03=1.6, E01=2.2, E02=1.3, E03=1.5, E04=2.0, E05=2.4, E06=2.4, E07=3.7,
-    F01=2.4, F02=1.5, F03=2.8, F04=1.4, G01=2.0, G02=1.1, G03=1.3, H01=1.8, H04=1.0, H02=2.2, H03=6.2, I01=2.4, I02=1.3, I03=1.4, I07=1.1, I04=2.6, I05=1.3, I06=6.2, J01=2.2, J02=1.1, J03=2.0, J04=1.4, J09=2.6, J05=3.8, J06=7.4, J07=2.2, J08=3.4,
-    K01=2.8, K02=1.4, K03=2.6, K04=1.6, K05=3.8, K06=1.2, K07=3.0, K08=1.1, K09=1.7, L01=3.0, L02=1.3, L03=1.1, L06=1.0, L04=2.7, L05=5.2, M01=2.4, M02=1.1, M05=1.2, M03=2.6, M04=1.4, N01=2.0, N02=1.1, N03=1.1, O01=4.4, O02=1.3, O03=2.2, O04=1.9, O05=3.2, O06=2.8); SONU = 14.18
+ARA = dict(A01=1.4, A02=.9, A03=.5, A04=1.1, A05=.9, B01=3.6, B02=1.5, B03=1.6, B07=1.5, B04=1.3, B05=2.9, B06=1.0, C01=1.8, C02=1.0, C03=.9, C04=2.0, C09=.85, C06=.95, C05=1.9, C07=1.7, C08=1.3, D01=4.6, D02=1.2, D03=1.6, E01=2.2, E02=1.3, E03=1.5, E04=2.0, E05=2.4, E06=2.4, E07=3.7,
+    F01=2.4, F07=1.7, F08=1.6, F02=2.0, F03=2.8, F04=1.4, G01=2.0, G02=1.1, G03=1.3, H01=1.8, H05=1.5, H04=1.4, H02=2.2, H03=6.2, I01=2.4, I08=1.5, I11=2.6, I02=1.5, I03=1.4, I07=1.1, I12=1.1, I04=2.6, I05=1.3, I06=6.2, J01=2.2, J02=1.1, J03=2.0, J04=1.4, J09=2.6, J11=1.9, J05=3.6, J06=7.4, J07=2.2, J08=3.4,
+    K01=2.8, K02=1.4, K03=2.6, K04=1.6, K05=3.8, K06=1.2, K10=1.5, K07=3.2, K08=1.1, K09=1.7, L01=3.0, L02=1.3, L03=1.1, L06=1.0, L04=2.7, L05=5.2, M01=2.4, M02=1.1, M05=1.2, M03=2.6, M04=1.4, N01=2.0, N02=1.1, N03=1.1, N05=4.6, N07=1.4, N08=1.8, O01=5.6, O02=1.3, O03=2.2, O04=1.9, O05=3.2, O06=2.8); SONU = 14.18
 IC = json.load(open(D+'/nefes.json')) if os.path.exists(D+'/nefes.json') else {}                   # {id: [[söz, saniye] ya da [söz, önce, araya giren satır, sonra], ..]}
 FIL_KES = .13                                                                                  # E04: son sözün "a"sından sonra kesilir, boru oradan girer
 YENI_G = 10**(1.3/20)                                                                                   # sonradan alınan çekim 1,3 dB kısık
@@ -24,7 +24,7 @@ def parcalar():
             a = max(0., w[0][1]-.12) if j == 0 else max((U[j-1][1][-1][2]+w[0][1])/2, w[0][1]-.12); b = len(x)/SR if j == len(U)-1 else min((w[-1][2]+U[j+1][1][0][1])/2, w[-1][2]+.30)
             if q == 'E04': b = w[-1][1]+FIL_KES; w = w[:-1]+[[w[-1][0], w[-1][1], b]]
             y = x[int(a*SR):int(b*SR)].copy(); n = int(.012*SR); y[:n] *= np.linspace(0, 1, n); m = int((.03 if q == 'E04' else .05)*SR); y[-m:] *= np.linspace(1, 0, m); w = esle(q, w); P[q] = (y, [[s, u-a, v-a] for s, u, v in w], w[0][1]-a, w[-1][2]-a)
-        if k == 'yeni': P.update({q: (P[q][0]*YENI_G, *P[q][1:]) for q in idler(k)})
+        if k in EK: P.update({q: (P[q][0]*YENI_G, *P[q][1:]) for q in idler(k)})
     return P
 def parca(y, a, b):
     z = y[int(a*SR):(None if b is None else int(b*SR))].copy(); n = int(.012*SR)
