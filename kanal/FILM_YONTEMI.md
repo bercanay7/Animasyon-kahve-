@@ -1,4 +1,4 @@
-# Son filmler nasıl yapıldı (Truva, Thor, Şahmeran, Kavalcı)
+# Son filmler nasıl yapıldı (Truva’dan Küçük Deniz Kızı’na)
 
 **Kullanıcı (26 Aralık 2026, yeni merkeze geçerken):** "Hani burada ne yaptıysak aynı şekilde istiyorum çünkü son işlerini gerçekten beğendim."
 
@@ -28,9 +28,48 @@ Sınaması: oyun konunun kendisinden mi çıkıyor (Kavalcı'da en eski metin "g
 
 ## 3. Üslup karesi ve motor
 - Üslup gerçek bir zanaattan alınır, ışığına ve malzemesine müzenin açık lisanslı fotoğrafında bakılır, hiçbir eser kopyalanmaz.
-- Tek kare bitmiş gibi çizilir, motor ondan sonra kurulur. Motor küçüktür ve tek bir fiziği vardır: camın arkasından ışık, ilmeğin renk değiştirmesi, yaldızın parlaması. Az hareketli plan bile o fizikle yaşar.
+- Tek kare bitmiş gibi çizilir, motor ondan sonra kurulur (28 Aralık: bu sıra atlanınca Ankara’nın ilk denemesi durduruldu; bkz. 3b, "Resimle"). Motor küçüktür ve tek bir fiziği vardır: camın arkasından ışık, ilmeğin renk değiştirmesi, yaldızın parlaması. Az hareketli plan bile o fizikle yaşar.
 - Ucuz duran şey yamanmaz, değiştirilir. Kavalcı'da rastgele çokgenli gök halkalara dönünce bütün film değişti.
 - Örnek motorlar: `kavalci/film/vitray.py`, `sahmeran/film/cam.py`, `thor/film/dokuma.py`, `truva/film/`.
+
+## 3b. Son altı film: neden esinlendi, nasıl dönüştü (26–28 Aralık)
+Kullanıcının sevdiğini söylediği iki şey burada: her filmin çiziminin kendi hikâyesinden çıkması ve sahnelerin kesilmeden birbirine dönüşmesi. 
+
+**Hiçbiri kural değil (kullanıcı, 28 Aralık: "kurala bağlı değil, onu da özellikle belirtelim").** Esin, üslup ve geçişler yalnız örnek. Yeni film bambaşka bir malzemeyle, başka bir geçiş diliyle, hatta kesmeyle kurulabilir; bu listeden ayrılmak için gerekçe yazmak ya da izin istemek gerekmez. Aşağıdaki dersler de denenmiş notlardır, yasak değil.
+
+| Film | Malzeme nereden geldi | Sahneden sahneye ne geçiyor | Kod |
+|---|---|---|---|
+| Şehrazat | masal geceyi aydınlatır: duvara vuran delikli fener ışığı; kare kralın gözü | nesnenin dış çizgisi öbür nesnenin çizgisine akar (hurma dalı → kılıç, son ışıklı pencere → vezir, kınına giren çelik → kapı aralığı). Yalnız sabah keser | `sehrazat/film/donus.py`; zincirin yazılışı `sehrazat/uretim_plani.md` |
+| Medici | ailenin kendi atölyesinin zanaatı: taş kakma. Verilen adamın yerinde kendi biçiminde siyah boşluk | bir sahnenin taşı sonrakinin taşı olur (zarf → Floransa → gemi → İstanbul). Büyük levha büyük levhaya döner, insan dağılmaz | `medici/film/` |
+| Don Kişot | romandaki karton miğfer: ışığı hesaplanan karton sahne | resim yerinde kalır, ışık ve söz değişir; parçalar menteşesinden katlanır | `don-kisot/film/motor.js` |
+| Atlantis | suyun yuttuğu şehir: suyun üstünde yüzen ebru | damla iter, tarak sürükler, batan boya iner; en iyisi su kabının içinde açılan sahne | `atlantis/film/gecis.py` |
+| Simurg | "sır" hem çininin camı hem aynanın arkası: çini duvarı | karolar döner; tüy → kanat → dal, gül yaprağı → ördeğin başı, sarmaşık → kaftan kolu, kaftanın dalgası → deniz | `simurg/film/cini.py` |
+| Küçük Deniz Kızı | Andersen masal anlatırken kâğıt keserdi, masaldaki her bedel de bir kesiktir | sayfa döner, figür kendi ekseninde döner; ortak nesne taşınır (uzatılan bıçak büyüyüp sahne olur, bıçaktaki güneş ufuk olur) | `deniz-kizi/film/dunya.py` |
+
+**Malzemeyi bulduran soru:** "hangisi güzel" değil, "bu hikâyede bu neyden yapılmış?" Bulunan malzemenin tek bir fiziği olur (ışık, yükseklik, su, katlanma); hareketler, geçişler ve son sahne o fizikten çıkar.
+
+**Geçişte öğrenilenler:**
+- Zincir önce yazıyla kurulur: her halka o an söylenen sözü resmeder. İki sahnede ortak bir nesne varsa o taşınır; yoksa malzemenin kendi hareketi (karo, sayfa, damla) devreye girer.
+- Çizgi çizgiye akınca bağ görülür; dağılan benek ya da bulut bağ kurmaz. İnsan geçişte dağılmaz, bölünmez.
+- Aynı geçiş çok yinelenince bıktırıyor (Atlantis'te damla on altıdan sekize indi). Arada sözsüz, sakin anlar kalır.
+- Her geçişin %25, %50 ve %75 anına ve son karesine ayrıca bakılır: çirkinlik ve yanlış simge hep oradaydı.
+- Dönüm noktasında kamera insan boyuna iner; geçişin güzelliği olayın önüne geçmez.
+
+### Resimle: ne beğenildi, ne beğenilmedi
+Yazı yetmiyor, önce bunlara bakılır:
+- `kanal/ornek/alti_film_kareler.jpg`: altı filmden sekizer kare (üst sıra Şehrazat ve Medici, orta Don Kişot ve Atlantis, alt Simurg ve Küçük Deniz Kızı).
+- `kanal/ornek/alti_film_gecisler.jpg`: her satır soldan sağa akar. İlk altı satır iki üç saniyelik geçişler: şehrin ışığı → pencere → vezir; elin ucundan çıkan çizgi → ev; sayfadaki kuş → duvar; duvar → bahçe; kan izi → dönen sayfa → balo; şehir → kapı → zindan. Son iki satır Atlantis ve Don Kişot'tan kırk saniye.
+- `kanal/ornek/ankara_ilk_deneme.jpg`: 28 Aralık'ta durdurulan ilk Ankara denemesi. Kullanıcı: "şu an olduğu konumu sevmedim", "Sen bence böyle yapmazdın", "bu yapılan iş hiç senin yapacağın bir iş gibi değildi."
+
+**İkisi arasındaki fark (yönteme uyduğu halde neden olmadı):**
+- Altı filmde malzeme kareyi uçtan uca doldurur; kişinin arkasında hep bir yer, bir saat, bir hava vardır. Denemede boş kâğıdın ortasında figür duruyor. Simurg'un boş duvarı boş değildir: karoları, sırı ve ışığı vardır, az sonra bahçe olacaktır.
+- Altı filmde ışık anlatır (fener, mum, sabah, denizin dibi). Denemede gece ile gündüz aynı kahverengi.
+- Altı filmde renk doygun ve kararlıdır, bölümden bölüme değişir. "Renk yalnız kardeşlerde" iyi bir fikirdi ama kalan her şey soluk kalınca kare öldü.
+- Altı filmde malzeme bir şey yapar: ışık akar, taş yerinden oynar, karo döner, kâğıt kıvrılır. Denemede mürekkep adı var, davranışı yok; kişiler kâğıdın üstünde kayan çıkartma gibi.
+- Kâğıt, mürekkep ve yazan el Atlantis'in açılışında vardı. İlk akla gelen çözüm çoğu zaman bir önceki filmin artığıdır.
+- Zincir, tek kare güzelleşmeden kuruldu. Altı filmin hiçbirinde öyle olmadı: önce tek kare bitmiş film gibi göründü, geçiş ondan sonra geldi.
+
+**Tek kareye bakarken sorduklarım:** Bunu duvara asar mıydım? Yazıyı ve sesi kapatınca hangi film olduğu belli mi? Karenin boş yeri neden boş? Işık nereden geliyor? Bu malzeme başka bir filme taşınsa da olur muydu (olursa yanlış malzeme)? Cevap içime sinmeyince yamalamadım, malzemeyi değiştirdim.
 
 ## 4. Ses
 - Metin 8–10 bloğa bölünür, her blok iki çekim (Emrullah, `eleven_v4`), sayılar yazıyla. Çağrıdan önce karakter × çekim ve tavan söylenir, onay alınır. Aynı anda en çok üç üretim.
