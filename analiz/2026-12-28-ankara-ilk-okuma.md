@@ -35,6 +35,17 @@ Kaynaklar: **Emecen** = Feridun M. Emecen, "İhtirasın Gölgesinde Bir Sultan: 
 - **En ayrıntılı kaynak taraflı:** *Ahvâl* metni kazanan Mehmed'in çevresinde yazılmış. Film bunu açıkça söyler.
 - **Kanun:** Bugünkü ilim çevrelerinde hakiki sayılıyor; "sahte" diyen de var (Ekinci). Madde zorunlu kılmıyor, izin veriyor.
 
+## İkinci tur (Köprülü 1943 · Kılıç 2012 · Gürbüz 2024; tam metin)
+Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten VII/27 (DergiPark 3553463) · Şahin Kılıç, "Musa Çelebi 1403'te Sultan Oldu mu?" (DergiPark 214272) · Süleyman Abdullah Gürbüz, OTAM 56 (DergiPark 4381003).
+
+- **Kafesin kaynağı bir görgü tanığı.** Âşıkpaşazâde kendi kendine sorar: sen o savaşta yoktun, bunu kimden naklediyorsun? Cevap: Bursa'nın yaşlı bir naibinden. O adam Bayezid'in solağıymış, esir düştüğünde ve öldüğünde yanındaymış. Dediği: iki at arasında **kafes gibi bir tahtırevan**; göçerken önünden yürütürlermiş, konunca kendi çadırının önüne indirirlermiş. Mehmed onu Amasya dizdarı, Murad Bursa naibi yapmış. Köprülü bunu demir kafesin kanıtı sayar; metin "kafes gibi tahtırevan" der. *Film metnin dediğini söyler, "demir" sözünün sonradan büyüdüğünü ekler.*
+- **Ölüm:** Saraya yakın yazarlar ecel, halk için yazılan tarihler ve Dukas intihar der. Timur'un tarihçileri nefes darlığı ve boğaz hastalığı yazar. Köprülü intiharı, Yinanç hastalığı savunur. Film ikisini de söyler.
+- **Rehin verilen çocuklar:** Süleyman, kız kardeşi **Fâtıma Hatun** ile küçük kardeşi **Kasım**'ı Bizans'a rehin bırakmış (Oruç Beğ; Kılıç'ta tam alıntı).
+- **Altı oğul:** "Altı oğlu kaldı, beşi malum, biri nâbedid" (Âşıkpaşazâde). Kaybolan Mustafa.
+- **Mustafa:** İbn Arabşah, Timur'un adamları onu ararken otuza yakın Mustafa'nın öldürüldüğünü yazar (Sanders çev., s. 187). Şahruh Ocak 1415'te serbest bırakmış; 1416'da yenilip Bizans'a sığınmış, Mehmed yılda 300.000 akçe ödemiş. "Düzmece" lakabı yenen tarafın sözü olabilir.
+- **Şahruh'un mektubu (Şubat 1416):** Timur'un oğlu, Mehmed'i kardeşleriyle savaştığı için kınar (Kastritsis s. 203-204). Mehmed'in cevabı aranacak: *filmin sorusu burada iki hükümdarın ağzından zaten sorulmuş.*
+- **En ayrıntılı metin** Mehmed'in çevresinden (Neşrî içindeki menâkıbnâme; İnalcık'a göre Ahmedî'nin).
+
 ## Henüz doğrulanmayanlar
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
