@@ -98,9 +98,9 @@ def _yuzler(c, t, o=1.):
     for (x, t0, kim, yon) in ((70, tp, 0, 1), (218, tk, 1, -1)):
         q = sm(t, t0, t0+.35)
         if q <= 0: continue
-        c.save(); c.saveLayerAlpha(None, int(240*q)); c.drawRect(skia.Rect.MakeLTRB(*((-5, -40, 146, 40) if kim == 0 else (146, -40, 330, 40))), duz(rgb('31537a') if kim == 0 else MERCAN, .45)); c.save(); c.translate(x, 4); c.scale(yon*.50, .50)
-        if kim == 0: bas_yan(c, 0, 0, 0, 1., 1, h=2, onsac=False, sacr=((38, 34, 44), (22, 20, 28)), kirpik=0, yanak=.3, gul=0); s_h.erkek_sac(c, ((38, 34, 44), (22, 20, 28)), 'kisa')
-        else: sac(c, -24, -8, 2.6, 190, 9, t, 34, 24, col=(ALTIN, BAL), h=2); bas_yan(c, 0, 0, 0, 1., 1, h=2, gul=-.2, kas=.5)
+        c.save(); c.saveLayerAlpha(None, int(240*q)); c.drawRect(skia.Rect.MakeLTRB(*((-5, -40, 146, 40) if kim == 0 else (146, -40, 330, 40))), duz(rgb('31537a') if kim == 0 else MERCAN, .45)); c.save(); c.translate(x, -4); c.scale(yon*.41, .41)
+        if kim == 0: boyun(c, -6, 16, -14, 46, 2, w=24, omz=36); kagit(c, egri([(-92, 72, 's'), (-14, 48), (52, 68, 's'), (80, 160, 's'), (-120, 160, 's')], True), rgb('27508a'), 2); bas_yan(c, 0, 0, 0, 1., 1, h=2, onsac=False, sacr=((38, 34, 44), (22, 20, 28)), kirpik=0, yanak=.3, gul=0); s_h.erkek_sac(c, ((38, 34, 44), (22, 20, 28)), 'kisa')
+        else: sac(c, -24, -8, 2.6, 190, 9, t, 34, 24, col=(ALTIN, BAL), h=2); boyun(c, -6, 14, -14, 46, 2, w=22, omz=34); kagit(c, egri([(-84, 72, 's'), (-14, 50), (44, 68, 's'), (70, 160, 's'), (-110, 160, 's')], True), MERK, 2); bas_yan(c, 0, 0, 0, 1., 1, h=2, gul=-.2, kas=.5)
         c.restore(); c.restore(); c.restore()
 def kare_a3(c, t):
     """Aynı iki yüz, aynı yerde: gece dalgada, sonra gündüz sarayda."""
