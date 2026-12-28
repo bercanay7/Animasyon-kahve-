@@ -25,33 +25,35 @@ def doku():
     if 'd' not in _D: _D['d'] = _doku()
     return _D['d']
 def renk(col, a=1.): return skia.Color(int(col[0]), int(col[1]), int(col[2]), int(255*max(0., min(1., a))))
-def boya(col, a=1., isik=None):
-    """Kâğıt boyası. isik: (x0,y0,x1,y1,renk2) doğrusal ton geçişi ya da ('r',x,y,r,renk2) ışık lekesi."""
-    if isik is None: k = ('b', tuple(col)); 
-    else: k = None
-    if k in _D and a >= 1: return _D[k]
+def _ds():
     if 'ds' not in _D: _D['ds'] = doku().makeShader(skia.TileMode.kRepeat, skia.TileMode.kRepeat, SO)
-    ds = _D['ds']
-    if isik is None: cs = skia.Shaders.Color(renk(col))
-    elif isik[0] == 'r': cs = skia.GradientShader.MakeRadial((isik[1], isik[2]), isik[3], [renk(isik[4]), renk(col)])
-    else: cs = skia.GradientShader.MakeLinear([(isik[0], isik[1]), (isik[2], isik[3])], [renk(col), renk(isik[4])])
-    if k and k in _D: p = skia.Paint(_D[k])
-    else:
-        p = skia.Paint(AntiAlias=True, Shader=skia.Shaders.Blend(skia.BlendMode.kModulate, cs, ds))
-        if k: _D[k] = skia.Paint(p)
-    p.setAlphaf(max(0., min(1., a))); return p
+    return _D['ds']
+def boya(col, a=1.):
+    """Dokulu düz kâğıt boyası (renk süzgeciyle; gölgelendirici karıştırmak çağrı başına 300 ms sürüyordu)."""
+    return skia.Paint(AntiAlias=True, Shader=_ds(), ColorFilter=skia.ColorFilters.Blend(renk(col), skia.BlendMode.kModulate), Alphaf=max(0., min(1., a)))
+def sur(c, p, col, a=1., isik=None):
+    """Yolu (p None ise bütün tuvali) kâğıtla kaplar. isik: (x0,y0,x1,y1,renk2) doğrusal ton ya da ('r',x,y,r,renk2) ışık lekesi."""
+    f = c.drawPaint if p is None else (lambda q: c.drawPath(p, q))
+    if isik is None: f(boya(col, a)); return
+    cs = skia.GradientShader.MakeRadial((isik[1], isik[2]), isik[3], [renk(isik[4]), renk(col)]) if isik[0] == 'r' else skia.GradientShader.MakeLinear([(isik[0], isik[1]), (isik[2], isik[3])], [renk(col), renk(isik[4])]); a = max(0., min(1., a)); f(skia.Paint(AntiAlias=True, Shader=cs, Alphaf=a)); f(skia.Paint(AntiAlias=True, Shader=_ds(), BlendMode=skia.BlendMode.kMultiply, Alphaf=a))
+def zemin(c, col, isik=None): sur(c, None, col, 1., isik)
 def duz(col, a=1.): return skia.Paint(AntiAlias=True, Color=renk(col, a))
 def kalem(col, w, a=1.): return skia.Paint(AntiAlias=True, Color=renk(col, a), Style=skia.Paint.kStroke_Style, StrokeWidth=w, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join)
+def _yon(c, dx, dy):
+    """Işık hep sayfanın sol üstünden: çevrilmiş, döndürülmüş parçada da gölge sağ alta düşer."""
+    m = c.getTotalMatrix(); a, b, k, d = m.getScaleX(), m.getSkewX(), m.getSkewY(), m.getScaleY(); q = a*d-b*k
+    if abs(q) < 1e-9: return dx, dy
+    s = math.sqrt(abs(q)); return max(-60, min(60, s*(d*dx-b*dy)/q)), max(-60, min(60, s*(a*dy-k*dx)/q))
 def golge(c, p, h, a=1.):
     if h <= 0 or a <= 0: return
-    c.save(); c.translate(h*.16, h*.26); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.Color(6, 14, 24, int(105*a)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, .8+h*.14))); c.restore()
-    c.save(); c.translate(h*.55, h*.95); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.Color(6, 14, 24, int(92*a)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.5+h*.55))); c.restore()
+    c.save(); c.translate(*_yon(c, h*.16, h*.26)); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.Color(6, 14, 24, int(105*a)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, .8+h*.14))); c.restore()
+    c.save(); c.translate(*_yon(c, h*.55, h*.95)); c.drawPath(p, skia.Paint(AntiAlias=True, Color=skia.Color(6, 14, 24, int(92*a)), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 1.5+h*.55))); c.restore()
 def kagit(c, p, col, h=5., a=1., isik=None, kenar=1., gol=1.):
     """Bir kâğıt parçası basar. p: skia.Path (delikler EvenOdd)."""
     golge(c, p, h, gol*a)
     if kenar > 0:
-        k = kenar; c.save(); c.translate(.8*k, 1.25*k); c.drawPath(p, duz(kar(col, (20, 24, 34), .42), a)); c.restore(); c.save(); c.translate(-.55*k, -.9*k); c.drawPath(p, duz(kar(col, (255, 252, 240), .62), a)); c.restore()
-    c.drawPath(p, boya(col, a, isik))
+        k = kenar; c.save(); c.translate(*_yon(c, .8*k, 1.25*k)); c.drawPath(p, duz(kar(col, (20, 24, 34), .42), a)); c.restore(); c.save(); c.translate(*_yon(c, -.55*k, -.9*k)); c.drawPath(p, duz(kar(col, (255, 252, 240), .62), a)); c.restore()
+    sur(c, p, col, a, isik)
 # yol kurucular
 def yol(P, kapali=False):
     p = skia.Path(); p.moveTo(*map(float, P[0])); [p.lineTo(float(x), float(y)) for x, y in P[1:]]
@@ -89,18 +91,22 @@ def katman(ad, f, S=1., w=W, h=H, x0=0, y0=0):
     return _K[k]
 def bas(c, im, x, y, S=1., a=1.): c.save(); c.translate(x, y); c.scale(1/S, 1/S); c.drawImage(im, 0, 0, SO, skia.Paint(Alphaf=max(0., min(1., a)))); c.restore()
 # esinti: bir kareyi yaprak gibi kıvırır
-def kivir(U, A, u, aci=-.42, r=150., dal=26., faz=0., golg=.5):
-    """U: üstteki yaprak (HxWx3), A: alttaki. u 0..1 dönme oranı; aci kıvrım yönü (rad); r silindir yarıçapı."""
+def kivir(U, A, u, aci=.46, r=150., dal=26., faz=0., golg=.5):
+    """U: üstteki yaprak (HxWx3), A: alttaki. u 0..1 dönme oranı; aci kıvrım yönü (rad); r silindir yarıçapı. Kenarlar yumuşak örtülür."""
     import cv2
     if u <= 0: return U
     if u >= 1: return A
-    h, w = U.shape[:2]; s = w/1920.; r = r*s; ca, sa = math.cos(aci), math.sin(aci); X, Y = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); K = np.array([[0, 0], [w, 0], [0, h], [w, h]], np.float32); D = K@np.array([ca, sa], np.float32); d0, d1 = D.min(), D.max()
-    q = X*ca+Y*sa; v = -X*sa+Y*ca; e = d1-(d1-d0+math.pi*r+dal*s*2)*u; ek = e+dal*s*np.sin(v/(260*s)+faz)*min(1, u*4)*min(1, (1-u)*4+.3); x = q-ek       # x: kıvrım çizgisine uzaklık
-    im = A.astype(np.float32); g = np.exp(-np.maximum(x-r*.2, 0)/(r*.9))*(x > -r)*golg*min(1, (1-u)*3); im *= (1-g*(x > 0))[..., None]                 # açılan yere düşen gölge
-    def al(qq): return cv2.remap(U, (qq*ca-v*sa).astype(np.float32), (qq*sa+v*ca).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=(0, 0, 0)), ((qq*ca-v*sa >= 0)&(qq*ca-v*sa <= w-1)&(qq*sa+v*ca >= 0)&(qq*sa+v*ca <= h-1))
-    m = x <= 0; im[m] = U[m]; t = np.clip(x/r, 0, 1); as_ = np.arcsin(t); o, mo = al(ek+r*as_); k = (x > 0)&(x < r)&mo; sh = (1-.34*t**2)[..., None]; im = np.where(k[..., None], o*sh, im)    # yükselen ön yüz
-    a_, ma = al(ek+r*(math.pi-as_)); k = (x > 0)&(x < r)&ma; ar = (a_.astype(np.float32)*.22+np.array([240, 231, 212], np.float32)*.78); im = np.where(k[..., None], ar*(.70+.34*np.sqrt(np.maximum(1-t*t, 0)))[..., None], im)
-    b_, mb = al(ek+r*math.pi-x); k = (x <= 0)&mb; ku = cv2.GaussianBlur(k.astype(np.float32), (0, 0), 16*s); ku = np.roll(ku, (int(14*s), int(9*s)), (0, 1)); im = im*(1-.42*ku*(~k))[..., None]; ab = (b_.astype(np.float32)*.22+np.array([240, 231, 212], np.float32)*.78)*(1.02-.10*np.exp(x/(r*1.2)))[..., None]; im = np.where(k[..., None], ab, im)
+    h, w = U.shape[:2]; s = w/1920.; r = r*s; ca, sa = math.cos(aci), math.sin(aci); k = ('xy', w, h)
+    if k not in _D: _D[k] = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32))
+    X, Y = _D[k]; K = np.array([[0, 0], [w, 0], [0, h], [w, h]], np.float32); D = K@np.array([ca, sa], np.float32); d0, d1 = D.min(), D.max(); F = np.float32; q = X*F(ca)+Y*F(sa); v = -X*F(sa)+Y*F(ca); e = d1-(d1-d0+math.pi*r+dal*s*2)*u
+    ek = F(e)+F(dal*s*min(1, u*4)*min(1, (1-u)*4+.3))*np.sin(v*F(1/(260*s))+F(faz)); x = q-ek; im = A.astype(F); al1 = lambda z: np.clip(z, 0, 1)
+    im *= (1-al1(x)*np.exp(-np.maximum(x-F(r*.2), 0)/F(r*.9))*F(golg*min(1, (1-u)*3)))[..., None]                                                      # açılan yere düşen gölge
+    def al(qq):
+        mx, my = qq*F(ca)-v*F(sa), qq*F(sa)+v*F(ca); m = al1(np.minimum(np.minimum(mx, w-1-mx), np.minimum(my, h-1-my))+F(.5)); return cv2.remap(U, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(F), m
+    def ort(z, m): nonlocal im; im += (z-im)*m[..., None]
+    ort(U.astype(F), al1(F(.5)-x)); t = al1(x/F(r)); as_ = np.arcsin(t); ic = al1(F(r)-x+F(.5))*al1(x+F(.5)); o, mo = al(ek+F(r)*as_); ort(o*(1-F(.34)*t*t)[..., None], ic*mo)       # düz kalan, sonra yükselen ön yüz
+    KG = np.array([240, 231, 212], F)*F(.78); a_, ma = al(ek+F(r)*(F(math.pi)-as_)); b_, mb = al(ek+F(r*math.pi)-x); mb = mb*al1(F(.5)-x); ku = cv2.GaussianBlur(mb, (0, 0), 16*s); ku = np.roll(ku, (int(14*s), int(9*s)), (0, 1)); im *= (1-F(.42)*ku*al1(F(1)-x/F(8*s+1))*(1-mb))[..., None]
+    ort((a_*F(.22)+KG)*(F(.70)+F(.30)*np.sqrt(np.maximum(1-t*t, 0)))[..., None], ic*ma); ort((b_*F(.22)+KG)*(F(.95)+F(.05)*np.exp(np.minimum(x, 0)/F(r*1.2)))[..., None], mb)               # arka yüz: kıvrım, sonra yatan parça
     return np.clip(im, 0, 255).astype(np.uint8)
 def isikla(im, kos=.30, sic=(1.02, 1., .965)):
     """Bütün karenin üstündeki yumuşak ışık ve köşe kararması."""

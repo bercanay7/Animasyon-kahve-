@@ -6,7 +6,7 @@ def gurlu(n, tohum, oct_=4):
     return y/1.9
 def su_kati(c, y0, gen, tohum, col, h=16, t=0., sag=0., isik=None, alt=True, x0=-80, x1=W+80, sal=1.):
     """Üst kenarı dalgalı, ekran boyu yaprak."""
-    n = 46; x = np.linspace(x0, x1, n); y = y0+gen*gurlu(n, tohum)+sal*5*np.sin(x/310.+t*.7+tohum)+sag*(x-960)/960.; P = list(zip(x, y))+[(x1, H+160, 's'), (x0, H+160, 's')] if alt else list(zip(x, y))+[(x1, -160, 's'), (x0, -160, 's')]
+    n = 46; x = np.linspace(x0, x1, n); y = y0+gen*gurlu(n, tohum)+sal*5*np.sin(x/310.+t*.7+tohum)+sag*(x-960)/960.; P = list(zip(x, y))+[(x1, y0+1500, 's'), (x0, y0+1500, 's')] if alt else list(zip(x, y))+[(x1, -160, 's'), (x0, -160, 's')]
     P[0] = (*P[0], 's'); P[n-1] = (*P[n-1], 's'); kagit(c, egri(P, True, 1.), col, h, isik=isik)
 def oyuk(cx, cy, rx, ry, tohum, piril=.16, t=0., n=30):
     """Kayalık ağzı: düzensiz kapalı eğri."""
