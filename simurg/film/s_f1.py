@@ -29,7 +29,7 @@ def kare_f1(t):
     if t > a-.55: kemerler(c, t, cc, e, lambda i: (yayl(t, a-.5+.27*(5-i), .5), sm(t, a-.5+.27*(5-i), a-.3+.27*(5-i))))
     for i in range(26):                                                                  # kuşlar kapıya doğru akar
         q = (t-a+.6-.11*i)/2.7
-        if 0 < q < 1: h = (i*37 % 19)/19.; yn = 1 if i % 4 else -1; X = AX-(2700-200*(i % 3))*(1-q)**1.2*yn; Y = AY_+1000*(h-.35)*(1-q)+150*math.sin(q*6+i)*(1-q); bas(c, ucan(TURL[(i*5+1) % len(TURL)], t*2.7+i*.31), X, Y, 1.35-1.0*q, yn, 1-sm(q, .85, 1.))
+        if 0 < q < 1: h = (i*37 % 19)/19.; yn = 1 if i % 4 else -1; X = AX-(2700-200*(i % 3))*(1-q)**1.2*yn; Y = AY_+1000*(h-.35)*(1-q)+150*math.sin(q*6+i)*(1-q); bas(c, ucan(TURL[(i*7+1) % len(TURL)], t*2.7+i*.31), X, Y, 1.35-1.0*q, yn, 1-sm(q, .85, 1.))
     kq = (t-a-.8)/3.2; kq > 0 and kucuk_f(c, t, AX-1900*(1-yay(kq)), AY_+500-260*yay(kq), 2.3+.6*sm(t, b, t0)); return k
 # ------------------------------------------------------------------ Arayış
 ZY = 860.; HIZ = 430.; X0 = 0.
@@ -37,7 +37,7 @@ def yurx(t): return X0+HIZ*(t-T10())                                            
 def ATES(): return yurx(Z['F03'][0]-1.4)+900                                              # lale tarlasının başı
 _r = np.random.default_rng(31)
 YUK = ['gul', 'inci', 'sandik', 'tac', 'kavanoz', 'kese', 'inci', 'tac', 'gul', 'kavanoz', 'kese', 'gul']
-KUSL = [('kirlangic', -900, 330, 1.75, 'gul', 1), ('bulbul', -560, 500, 1.75, 'gul', 1), ('papagan', -300, 290, 1.7, 'kese', 1), ('baykusl', 200, 470, 1.6, 'sandik', 0), ('guvercin', 520, 300, 1.6, 'inci', 1), ('tavus', 930, 430, 1.4, 'tac', 0), ('karga', -860, 610, 1.6, 'inci', 1), ('keklik', 600, 620, 1.55, 'kese', 0), ('ordek', 60, 230, 1.5, 'kavanoz', 1)]
+KUSL = [('kirlangic', -900, 330, 1.75, 'gul', 1), ('bulbul', -560, 500, 1.75, 'gul', 1), ('papagan', -300, 290, 1.7, 'kese', 1), ('baykusl', 200, 470, 1.6, 'sandik', 0), ('guvercin', 520, 300, 1.6, 'inci', 1), ('tavus', 930, 430, 1.4, 'tac', 0), ('karga', -860, 610, 1.6, 'inci', 1), ('keklik', 600, 620, 1.55, 'kese', 0), ('ordek', 60, 330, 1.5, 'kavanoz', 1)]
 def yuk(c, ad, x, y, s=1., a=0.):
     c.save(); c.translate(x, y); c.rotate(a); c.scale(s, s)
     if ad == 'gul': sap(c, [(0, 0), (4, 40), (-4, 84)], 8, ZUM); gul(c, 0, 0, 44)
@@ -76,7 +76,7 @@ def dusen(t, i, x0, y0, tb):                                                    
     v = u-T_; b = .36; T2 = 2*b*T_; yy = yz-(750*T2*T2/4*4*(v/T2)*(1-v/T2) if v < T2 else 0); return X, yy, T_*90*(1 if i % 2 else -1)*(1-sm(v, 0, .4))
 def kare_f2(t):
     t0 = T10(); b = Z['F02'][1]; f3 = Z['F03'][0]; z = .92-.10*sm(t, t0, t0+2.); sx = yurx(t); k = Kare(t, sx, 540, z); c, d = k.c, k.d; d.isx = .02*t; d.sir[:] = 1-.62*sm(t, t0, t0+2.5); y = vadi1(k, c, d, t); m = pus(t); ata = ATES()
-    laleler(c, t, ata, sx+1100/z); yazi_vadi(c, 'ARAYIŞ', t, kel('F02', 'Arayış'), kel('F02', 'Burada')+1.2, sx, 120, MER)
+    laleler(c, t, ata, sx+1100/z); yazi_vadi(c, 'ARAYIŞ', t, kel('F02', 'Arayış'), kel('F02', 'Burada')+1.2, sx, 44, MER, 170)
     for i, (tr, dx, yy, s, yk, br) in enumerate(KUSL):                                   # önce kalanlar ve bırakanlar
         g = yay((t-t0+.6-.08*i)/1.3); x = sx+dx*1.12-1500*(1-g); yb = yy+22*math.sin(t*1.5+i*1.7); tb = birak(i)
         if br:
@@ -117,7 +117,7 @@ def duman(c, t, sx, z):
     g = sm(t, kel('F03', 'akıl')-.5, kel('F03', 'akıl')+.5); x0 = ATES()
     if g <= 0: return
     for i in range(16): x = x0+300+i*360+80*math.sin(t*.4+i); y = 150-60*(i % 3)-((t*46+i*61) % 170); bulut(c, x, y, 190+30*(i % 3), kar((150, 146, 158), AK, .25*(i % 2)), g*(1-.35*((t*46+i*61) % 170)/170), 1 if i % 2 else -1); helezon(c, x+120, y+210, 110, 1 if i % 2 else -1, (176, 170, 180), .7*g, 9, i)
-GEC_K = [('karga', -880, 330, 1.7), ('sahin', -470, 180, 1.55), ('papagan', -120, 330, 1.65), ('guvercin', 620, 430, 1.6), ('kirlangic', 830, 200, 1.7), ('ordek', -560, 520, 1.6), ('serce', 240, 140, 1.8), ('keklik', 330, 500, 1.55)]
+GEC_K = [('karga', -880, 330, 1.7), ('sahin', -480, 230, 1.55), ('papagan', -120, 330, 1.65), ('guvercin', 620, 430, 1.6), ('kirlangic', 830, 200, 1.7), ('ordek', -560, 520, 1.6), ('serce', 240, 200, 1.8), ('keklik', 330, 500, 1.55)]
 def kam_f3(t):
     a = Z['F03'][0]; g0 = kel('F03', 'Geçenler')-.5; g1 = g0+2.4; v = yurx(min(t, a-.4)); dr = sm(t, a-.6, a+1.2); son = ATES()+UZ+700; x = v+(ATES()+520-yurx(a-.4))*sm(t, a-.6, a+1.8)+18*max(0, min(t, g0)-a); x = x+(son-x)*sm(t, g0, g1+.2); return x+70*max(0, t-g1), 540, .82-.10*sm(t, a, a+3)+.14*sm(t, g0, g1)
 def kare_f3(t):
@@ -136,7 +136,7 @@ def kare_f3(t):
     xd = x0-230; yd = ZY-s_e.ayak('turac', 1.7)+4; 
     if t > a-1: c.saveLayer(None, solukluk(m0)); u = (t-dur+1.0)/1.0; (kus(c, 'turac', xd-700*(1-yay(u)), yd-300*(1-yay(u)), 1.7, 1, egim=-.2, t=t, **ucus(t*2.6)[0]) if u < 1 else kus(c, 'turac', xd, yd, 1.7, donus(sm(t, dur+1.1, dur+1.35)), egim=-.28, bas=-.25*math.sin(max(0, t-dur)*1.6)*(t > dur), goz=s_e.goz1(t, .3), t=t)) if u > 0 else None; c.restore()
     kx = sx-60; e = sm(kx, xs-1000, xs-350); kucuk_f(c, t, kx, 560-110*sm(t, a+.3, a+1.5)*(1-e), 1.35, m0*(1-e) if e < .97 else 0, goz=1-.75*sm(kx, x0+300, x0+1200)*(1-e))
-    laleler(c, t, x0, sx+1100/z); yazi_vadi(c, 'AŞK', t, kel('F03', 'Aşk'), kel('F03', 'Attar')+1.6, sx, 210, (255, 226, 150), 260)
+    laleler(c, t, x0, sx+1100/z); yazi_vadi(c, 'AŞK', t, kel('F03', 'Aşk'), kel('F03', 'Attar')+1.6, sx, 40, (255, 226, 150), 260)
     pr = kel('F03', 'Çininin'); f = t-pr
     if f > -.2: dalga_kit(d, xs-200, 540, f+.2, 1700, .26); d.isx += .8*sm(f, -.2, 1.8); d.guc = .9+.8*sm(1-abs(f-.9)/1.1, 0, 1)
     return k

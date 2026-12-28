@@ -68,7 +68,7 @@ _b0 = _b.uniform(-1, 1, (NB, 2)); YB = yerler(); SB = [(r*9+(s if r % 2 == 0 els
 def cizgi_nokta(t, tk):                                                                  # bütün kuşlar tek kalemde: (nokta dizisi, bağ mı)
     P, G = [], []
     for m, i in enumerate(SB):
-        tr = TURL[(i*5+2) % len(TURL)]; f = t*2.3+i*.17; C = cevre(tr, int(f*16) % 16)*.74; x, y = YB[i]; x += 24*math.sin(t*.8+i); y += 22*math.sin(t*1.3+i*1.7); P.append(C+[BX()+x, BY_+y]); G.append(np.zeros(len(C)))
+        tr = TURL[(i*7+2) % len(TURL)]; f = t*2.3+i*.17; C = cevre(tr, int(f*16) % 16)*.74; x, y = YB[i]; x += 24*math.sin(t*.8+i); y += 22*math.sin(t*1.3+i*1.7); P.append(C+[BX()+x, BY_+y]); G.append(np.zeros(len(C)))
         if m < NB-1: P.append(None); G.append(None)
     for q in range(1, len(P), 2): a, b = P[q-1][-1], P[q+1][0]; dx = b[0]-a[0]; P[q] = bez(a, (a[0]+90, a[1]+70), (b[0]+90, b[1]-70), b, 20); G[q] = np.ones(20)
     return np.concatenate(P), np.concatenate(G)
@@ -76,7 +76,7 @@ def birlik(c, d, t, cx, cy, z):
     f8 = Z['F08']; a = f8[0]-1.9; am = kel('F08', 'ama'); bi = kel('F08', 'bir çıkıyordu'); sn = f8[1]; f9 = Z['F09'][0]; P, G = cizgi_nokta(t, 0); dol = 1-sm(t, am-.3, am+.6); bg = sm(t, am-.1, bi+.05); u = sm(t, bi-.35, bi+1.0); kc = sm(t, f9-2.0, f9-.6)
     for i in range(NB):                                                                  # renkli kuşlar; sonra boyaları çekilir
         g = sm(t, a+.035*i, a+.6+.035*i)
-        if g > 0 and dol > 0: x, y = YB[i]; tr = TURL[(i*5+2) % len(TURL)]; bas(c, ucan(tr, math.floor((t*2.3+i*.17)*16)/16.), BX()+x+24*math.sin(t*.8+i)-900*(1-yay((t-a-.035*i)/1.2)), BY_+y+22*math.sin(t*1.3+i*1.7), .74, 1, g*dol)
+        if g > 0 and dol > 0: x, y = YB[i]; tr = TURL[(i*7+2) % len(TURL)]; bas(c, ucan(tr, math.floor((t*2.3+i*.17)*16)/16.), BX()+x+24*math.sin(t*.8+i)-900*(1-yay((t-a-.035*i)/1.2)), BY_+y+22*math.sin(t*1.3+i*1.7), .74, 1, g*dol)
     x, y = kuc8(t)
     if t > am-.4 and kc < 1:
         n = len(P); Bk = cevre('guvercin', int(t*1.5*16) % 16, 16, n-1)*(4.3-2.6*0)+[BX()+60, BY_-90+20*math.sin(t*1.2)]
