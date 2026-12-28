@@ -15,11 +15,14 @@
 | Kılıç, "Musa Çelebi 1403'te 'Sultan' Oldu mu?" (2012) | dergipark …/en/download/article-file/214272 | tam |
 | Kılıç, "Byzantine-Ottoman Relations in Early 1420's" (2013) | dergipark …/en/download/article-file/272463 | tam |
 | Gürbüz, "Mustafa Çelebi ve Küçük Mustafa İsyanları", OTAM 56 (2024) | dergipark …/tr/download/article-file/4381003 | tam |
-| Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans" (2009) | dergipark …/en/download/article-file/2153301 | sonu okunmadı |
-| Saeedi, "In the shadow of Tīmūr" (2024) | dergipark …/en/download/article-file/4328802 | sonu okunmadı |
+| Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans" (2009) | dergipark …/en/download/article-file/2153301 | tam |
+| Saeedi, "In the shadow of Tīmūr" (2024) | dergipark …/en/download/article-file/4328802 | tam |
 | Atay, "Osmanlı Hukuk Düzeninde Kanunnâmeler…" (2025) | dergipark …/tr/download/article-file/4959664 | madde ve çevresi |
-| "Chalkokondyles'in Anlatımına Göre Sultan II. Murad'ın Tahta Çıkışı" | dergipark …/tr/download/article-file/782115 | **okunmadı** |
-| Özyurt Ulutaş, "Çevrenin Gözünden Bir Sultanın Portresi: Yıldırım Bayezid" (2017) | dergipark …/tr/download/article-file/333644 | **okunmadı** (Bayezid'in kişiliği için) |
+| "Chalkokondyles'in Anlatımına Göre Sultan II. Murad'ın Tahta Çıkışı" | dergipark …/tr/download/article-file/782115 | okundu |
+| Özyurt Ulutaş, "Çevrenin Gözünden Bir Sultanın Portresi: Yıldırım Bayezid" (2017) | dergipark …/tr/download/article-file/333644 | okundu (Bayezid'in kişiliği için) |
+| Öztürk, "…Musa Çelebi ile Çelebi Mehmed…", Türk Kültürü İncelemeleri 1 (1999), 47-62 | dergipark …/tr/download/article-file/3173322 | tam; **Neşrî ve anonimlerin kendi sözleri dipnotta** |
+| Musalı-Yakupoğlu, İsfendiyâr Bey'in mektubu (2020) | dergipark …/en/download/article-file/1296280 | Şahruh mektubu bölümü |
+| Anonim Tevârîh (haz. C. Çimen, 2006; geç dilli nüsha) | archive.org/details/AnonimTevarih-iAl-iOsmanKurulustan8921487yeKadar | Süleyman, Musa, Bursa kuşatması |
 | Şafakcı, "Osmanlılar ile Karamanlılar…: Akçay Savaşı" | dergipark …/en/download/article-file/2752947 | gerekirse |
 
 Kısaltma: "dergipark …" = `https://dergipark.org.tr`.
@@ -97,7 +100,19 @@ Kaynaklar: Ş. Kılıç, "Byzantine-Ottoman Relations in Early 1420's", U.Ü. Fe
 - **Fatih'in bebek kardeşi tartışmalı:** Ekinci tahta çıktığında yaşayan kardeşi olmadığını yazıyor, başkaları tersini. Girerse iki görüşle girer, yoksa hiç girmez.
 - Fillerin sayısı için ikinci bir ana kaynak bulunamadı; "otuz iki" yalnız Schiltberger'e bağlanarak söylenir. Savaş günü için 20 ve 28 Temmuz birlikte dolaşıyor; okunan makaleler 28 Temmuz diyor.
 
-## Henüz doğrulanmayanlar (senaryo kilitlenmeden biter)
-- Musa'nın sonu ve Süleyman'ı kimin öldürdüğü birincil kaynağında; Mehmed'in Şahruh'a cevabının özgün sözü (Feridun Bey, Münşeât; bulunmazsa dolaylı anlatım).
-- İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
-- İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
+## Dördüncü okuma: kroniklerin kendi sözcükleri (28 Aralık; filmin omurgası)
+Kronikler kardeşlerin sonunu düz sözle değil, örtülü sözle yazıyor. Birebir:
+- **Yakub (1389), Âşıkpaşazâde** (Ulutaş s. 103): savaş meydanında çağırıyorlar: "gel seni baban ister"; "Çadıra gelir gelmez onu da babası gibi ettiler." Babası (I. Murad) az önce ölmüştü. "O gece asker arasında huzursuzluk ve kargaşa oldu."
+- **İsa (1403 sonu, bazı takvimde 1405), Neşrî** (Öztürk dn. 17): "ol yerde nâ-bedîd oldı. Ayruk nâm u nişânı belürmedi." (görünmez oldu, bir daha adı sanı belirmedi.) Öbür kronikler: "Musa İsa'yı giderdi" (Âşıkpaşazâde), "aradan götürdi" (Oruç, Anonim), "hamamda boğduruldu" (Hoca Sadeddin). Kimin yaptığında üç ayrı rivayet var: Musa, Mehmed, Süleyman.
+- **Süleyman (17 Şubat 1411):** Neşrî: Edirne'den kaçarken Düğüncü köyünde sabah sarılıyor, bağlanıyor, Musa'nın emriyle Koyun Musası eliyle "şehid edildi". Anonimler: köylüler öldürdü, Musa öfkelenip köyü evleriyle yaktı. Çağrıldıkça "Musa kimdür ki benüm üstüme gele" deyip hamamdan çıkmamış; onu uyaran Hasan Ağa'nın sakalını yoldurmuş.
+- **Musa (5 Temmuz 1413; Neşrî 10 Temmuz), Anonim** (Öztürk dn. 38): "Musa'nun kaydın gördiler. **Ol gice Bursa'ya dedesinün yanına gönderdiler.**" Dedesi I. Murad 1389'da ölmüştü. Neşrî ve geç anonim: yay kirişi. Dukas: kolundan yaralanıp bataklıkta kan kaybından.
+- **Aynı oda:** Bursa Çekirge'de Hüdavendigâr Türbesi: ortada I. Murad, iki yanında Emir Süleyman ve Musa (TDV Hudâvendigâr Külliyesi; belediye kaydı). Yakub ve Süleyman'ın oğlu Orhan da orada sayılır. Bugünkü yapı 1855 depreminden sonra yenilenmiş.
+- **Musa'nın tabutu Bursa'ya vardığında** Karamanoğlu Mehmed Bey şehri otuz beş gündür kuşatıyordu (kaleyi Hacı İvaz Paşa savunuyor). Haberi hile sandı, cenazeye gidip yüzüne baktı, tanıdı, şehri yakıp kaçtı. Nedimi Harman Danası: "Osmanoğulları'nun ölüsünden böyle kaçdugınız sûretde dirisi gelse acaba ne yapardınuz?" Karamanoğlu onu astırdı (kronik "meşhurdur" der).
+- **Evrenos ve kurbağa:** Musa'dan korkan Evrenos kör numarası yapıyor; Musa sınamak için önüne et yerine kurbağa pişirtip koyduruyor, o da yiyor.
+- **Yabancı düz sözle yazıyor.** Schiltberger, Timur'un torunu Ebubekir için: kardeşi Mansur'u çağırdı, gelmeyince alıp "put him into prison and strangled him, and took his country" (böl. 24). Orada kendisi de vardı. Timur'un ailesinde ülke oğullara paylaştırıldı, savaş yine bitmedi (böl. 21-24).
+- **Ankara'da** (İbn Arabşah, Sanders çev.): Osmanlı ordusu susuz, sıcakta; "many destroyed by thirst and heat". Süleyman ordunun seçme kısmını alıp babasını bırakarak çekiliyor. Yanında yalnız yayalar kalıyor, güneş doğumundan akşama dek dayanıyorlar.
+- **Bayezid'in maskarası** (Anonim, Emecen dn. 59): padişah öfkeyle adamlarını öldürtecekken Habeşî nedimi: "bunları kır; dahi sen sancak getir ben davul çalayım, varalım Timur ile uğraşalım, heman biz ikimiz ona cevap veririz." Padişah vazgeçiyor.
+- **Şahruh'un mektubu** 15 Şubat 1416. Mehmed'in cevabı Ekinci'nin aktarımıyla: "Atalarım bazı müşkülleri tecrübeyle halletmiştir. İki padişah bir ülkede barınamaz." Özgün metin bulunamadı: filmde dolaylı anlatılır.
+
+## Açık kalan
+- Mehmed'in cevabının özgün Farsçası (dolaylı söylenir). Fatih'in küçük kardeşi filme girmez. Schiltberger'i kurtaran şehzadenin adı bilinmiyor.
