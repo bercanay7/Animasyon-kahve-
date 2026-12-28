@@ -5,6 +5,10 @@ def bacak(b, P, W_, col, toyn=SIYAH, h=5., seki=None):
     Q = ornek(P, 22); u = np.linspace(0, 1, 22); w = np.interp(u, np.linspace(0, 1, len(W_)), W_); b.parca(serit(Q, w), col, 'kadife', h, 14, 9); 
     if seki is not None: b.parca(serit(Q[14:20], w[14:20]*1.04), seki, 'kadife', h+1, 10, 6)
     q, d = Q[-1], Q[-1]-Q[-3]; d /= np.hypot(*d); n = np.array([-d[1], d[0]]); f = lambda a, c: tuple(q+d*a+n*c); b.parca(yol([f(-1, 8), f(12, 12), f(12, -11), f(-1, -8)], True), toyn, 'atlas', h+2, 5, 4)
+def at_boyun(b, x, y, P, w0, w1, col=DORU, yele=SIYAH, tohum=2, dizgin=None):
+    """Ense (x,y)'den aşağı inen boyun: P orta çizgi noktaları; yele üst kenarda."""
+    Q = ornek([(x, y)]+list(P), 40); u = np.linspace(0, 1, 40); w = w0+(w1-w0)*u; d = np.gradient(Q, axis=0); d /= np.hypot(d[:, 0], d[:, 1])[:, None]; Nn = np.stack([-d[:, 1], d[:, 0]], 1); p = serit(Q, w); b.parca(p, col, 'kadife', 8, w0*.4, w0*.20, ton=('r', *Q[14], w1, kar(col, (255, 226, 190), .18))); [b.kivrim(Q[6+4*i:26+3*i]-Nn[6+4*i:26+3*i]*w1*(.05+.10*i), 16, 6, p) for i in range(2)]
+    U = Q+Nn*w[:, None]*.46; T = ton4(yele); b.parca(serit(U[1:-2], 26), T[0], 'iplik', 14, 12, 8, aci=1.2); killar(b, U, U-Nn*w[:, None]*.42+d*w0*.35, T, 150, tohum+70, 3.2, .02, (.7, 1.25), 9)
 def at_bas(b, x, y, s=1., a=0., col=DORU, yele=SIYAH, goz=1., kulak=0., agiz=0., dizgin=KIZIL, t=0., akitma=None, tohum=2, puskul=True, soluk=0.):
     """Baş; (x,y) ense. a: başın eğimi."""
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); K = kar(col, (20, 8, 10), .55); L = kar(col, (255, 226, 190), .22)

@@ -111,4 +111,39 @@ def bust(b, x, y, s=1., yon=1, col=KIZIL, desen=None, kurk=None, ic=FIL, kusak=A
             Q = ornek(P, 40); b.parca(serit(Q, 62), T[0], 'iplik', 12, 24, 14, aci=1.4); d = np.gradient(Q, axis=0); d /= np.hypot(d[:, 0], d[:, 1])[:, None]; Nn = np.stack([-d[:, 1], d[:, 0]], 1)
             for j, off in enumerate((-20, -6, 8, 20)): b.ip(demet(Q+Nn*off, Q+Nn*(off+15*(1 if off > 0 else -1))+d*22, 120, r, .02, (.6, 1.2), 4), T[(j+1) % 4], 2.6, 1., 2., .5)
     b.dol = e; b.restore()
+def el(b, x, y, a, s=1., ten=TEN, tut=True, h=22, yon=1):
+    """Küçük el. tut: yumruk (bir şey tutar), yoksa açık parmaklar."""
+    b.save(); b.tasi(x, y); b.don(a); b.olc(s, s*yon); K = kar(ten, (92, 34, 22), .6)
+    if tut: b.parca(egri([(-10, -10), (10, -14), (24, -8), (27, 6), (18, 15), (-6, 13)]), ten, 'ten', h, 12, 8); [b.ip(egri([(8+6*i, -11+i), (13+6*i, -2), (10+6*i, 9)], False), K, 1.7, .8, .5, .2) for i in range(3)]; b.parca(egri([(-2, -11), (12, -15), (18, -9), (6, -4)]), kar(ten, (255, 230, 200), .15), 'ten', h+3, 6, 5)
+    else: b.parca(egri([(-10, -10), (10, -12), (18, 0), (10, 12), (-10, 10)]), ten, 'ten', h, 10, 7); [b.parca(serit(ornek([(10, -8+5.4*i), (24, -12+7*i), (36-abs(i-1.5)*3, -13+8*i)], 8), np.linspace(7.5, 5.5, 8)), ten, 'ten', h+1, 5, 4) for i in range(4)]; b.parca(serit(ornek([(-2, -9), (8, -20), (18, -24)], 8), np.linspace(8, 6, 8)), ten, 'ten', h+2, 5, 4)
+    b.restore()
+def kol(b, P, w0, w1, col, mat='kadife', h=16, elb=None, ten=TEN, manset=ALTIN, tut=True, els=1.15, a=None):
+    """Omuz, dirsek, bilek noktaları; ucunda el."""
+    Q = ornek(P, 24); w = np.linspace(w0, w1, 24); p = serit(Q, w); d = Q[-1]-Q[-4]; an = math.atan2(d[1], d[0]) if a is None else a
+    el(b, Q[-1][0]+math.cos(an)*8, Q[-1][1]+math.sin(an)*8, an, els, ten, tut, h-3); b.parca(daire(*Q[0], w0*.5), col, mat, h-1, w0*.4, w0*.2); b.parca(p, col, mat, h, w0*.45, w0*.24); [b.kivrim([Q[11+i*2]+[-w0*.3, -w0*.1], Q[12+i*2]+[w0*.2, 0]], 6, 4, p) for i in range(3)]; b.kordon(yol([Q[-2]+np.array([-d[1], d[0]])/max(1e-6, np.hypot(*d))*w1*.5, Q[-2]-np.array([-d[1], d[0]])/max(1e-6, np.hypot(*d))*w1*.5]), manset, 6, h=3)
+def adam(b, x, y, s=1., yon=1, col=KIZIL, etek=None, ic=FIL, kusak=ALTIN, kaftan=None, desen=None, yuzk=None, baslik=None, faz=0., yur=0., kol1=((-34, 74), (22, 128)), kol2=((40, 74), (60, 132)), tut=(True, True), t=0., bas=0., egil=0., cizme=KAHVE, mat='kadife', arka=None, on=None, tohum=1, omuz=1., cap=None, bb=.44, kalin=1.):
+    """Ayakta insan; (x,y) yerde. kol1 öndeki, kol2 arkadaki kol: (dirsek, el) omuza göre. baslik: f(b) başın içinde. kaftan: üst kaftan rengi (açık önlü)."""
+    b.save(); b.tasi(x, y); b.olc(s*yon, s); e = b.dol; b.dol = e/max(.35, s)**.6; q = math.sin(faz)*yur; o = omuz; k_ = kalin
+    for f, uz in ((faz+math.pi, 1), (faz, 0)):
+        a = .34*math.sin(f)*yur; ge = max(0, math.cos(f))*yur; kx = (12 if uz else -12); X = kx+120*math.sin(a); Y_ = -14-20*ge; b.parca(egri([(X-17, -96), (X+15, -96), (X+15, Y_-6), (X+44, Y_+4), (X+46, Y_+14), (X-18, Y_+14)]), kar(cizme, SIYAH, .35*uz), 'kadife', 2+uz, 12, 8)
+    b.don(egil); ek = 34*abs(q); et = etek or col; sal = 8*math.sin(t*1.7+faz)*(.4+yur)
+    if arka: arka(b)
+    OM = (-70*o, -404), (66*o, -400)
+    kol(b, [(OM[1][0]-6, OM[1][1]+8), (OM[1][0]+kol2[0][0], OM[1][1]+kol2[0][1]), (OM[1][0]+kol2[1][0], OM[1][1]+kol2[1][1])], 48, 34, kar(col, SIYAH, .28), mat, 4, tut=tut[1], ten=(yuzk or {}).get('ten', TEN))
+    G = egri([(-40, -432), (-84*o, -404), (-92*o*k_, -330), (-78*k_, -262), (-96*k_-ek*.5, -150), (-112*k_-ek+sal*.4, -52, 's'), (-40+sal, -40), (40+sal, -38), (110*k_+ek+sal, -50, 's'), (92*k_+ek*.5, -150), (72*k_, -262), (84*o*k_, -330), (80*o, -402), (40, -432)]); b.parca(G, col, mat, 7, 60, 32, pay=4)
+    if desen == 'cinte': cintemani(b, G, -150, -420, 150, -30, 62, cap or kusak, col, .52)
+    elif callable(desen): b.save(); b.kirp(G); desen(b); b.restore()
+    for P in ([(-52, -250), (-66-ek*.3, -150), (-76-ek*.6, -48)], [(-14, -250), (-22, -140), (-20+sal, -44)], [(30, -250), (38, -140), (40+sal, -44)], [(56, -250), (74+ek*.4, -150), (84+ek*.7, -50)]): b.kivrim(P, 17, 9, G)
+    p = egri([(-12, -424), (14, -330), (10, -250), (4+sal*.5, -42, 's'), (34+sal, -40, 's'), (34, -250), (32, -330), (30, -426)]); b.parca(p, ic, 'atlas', 9, 9, 4)
+    b.kordon(egri([(-14, -424), (13, -330), (9, -250), (3+sal*.5, -42)], False), cap or kusak, 5.5, h=2.6)
+    if cap: [b.kordon(egri([(-34, -372+24*i), (12, -364+24*i), (56, -372+24*i)], False), cap, 5, h=2.6) for i in range(4)]
+    if kusak is not None: p = egri([(-84*k_, -276), (0, -262), (80*k_, -276), (78*k_, -238), (0, -224), (-82*k_, -238)]); b.parca(p, kusak, 'sirma' if kusak in (ALTIN, SAFRAN) else 'atlas', 13, 10, 7, ol=.7); [b.kivrim([(-76*k_, -270+11*i), (0, -256+11*i), (74*k_, -270+11*i)], 5, 3, p) for i in range(3)]; b.parca(daire(18, -244, 13), ALTIN, 'sirma', 18, 6, 6, ol=.6) if kusak in (ALTIN, SAFRAN) else None
+    if on: on(b)
+    if kaftan:
+        for z in (-1, 1): p = egri([(z*22, -434), (z*86*o, -406), (z*112*o*k_, -300), (z*122*k_+z*ek*.6, -150), (z*138*k_+z*ek+sal*.4, -34, 's'), (z*70+sal*.6, -30, 's'), (z*58, -160), (z*50, -300), (z*34, -380)]); b.parca(p, kaftan, mat, 14, 40, 20, pay=4); b.kordon(egri([(z*22, -434), (z*34, -380), (z*50, -300), (z*58, -160), (z*70+sal*.6, -30)], False), cap or ALTIN, 6, h=2.8); [b.kivrim([(z*(76+20*j), -260), (z*(84+22*j), -150), (z*(92+26*j), -40)], 14, 8, p) for j in range(2)]
+    b.save(); b.tasi(4, -478); b.don(bas); b.bas_olc = s; yuz(b, 0, 0, bb, **(yuzk or {})); 
+    if baslik: b.save(); b.olc(bb); baslik(b); b.restore()
+    b.bas_olc = 1.; b.restore()
+    kol(b, [(OM[0][0]+4, OM[0][1]+8), (OM[0][0]+kol1[0][0], OM[0][1]+kol1[0][1]), (OM[0][0]+kol1[1][0], OM[0][1]+kol1[1][1])], 54, 36, kaftan or col, mat, 22, tut=tut[0], ten=(yuzk or {}).get('ten', TEN))
+    b.dol = e; b.restore()
 __all__ = [n for n in globals() if not n.startswith('__')]                                    # alt çizgili adlar da geçsin

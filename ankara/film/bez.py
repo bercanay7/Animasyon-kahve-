@@ -21,13 +21,13 @@ N = 512
 def _gur(n, s, r):
     a = np.fft.ifft2(np.fft.fft2(r.standard_normal((n, n)))*np.exp(-2*(np.pi*s)**2*(np.fft.fftfreq(n)[:, None]**2+np.fft.fftfreq(n)[None]**2))).real; return (a/a.std()).astype(np.float32)
 def _dokular():
-    f = os.path.join(ONB, 'doku6.npz')
+    f = os.path.join(ONB, 'doku7.npz')
     if os.path.exists(f): z = np.load(f); return {k: z[k] for k in z.files}
     r = np.random.default_rng(3); y, x = np.mgrid[0:N, 0:N].astype(np.float32); D = {}; T2 = 2*np.pi
     bul = _gur(N, 40, r); ince = _gur(N, .7, r); orta = _gur(N, 5, r)
     # düz dokuma: 4 px atkı, 4 px çözgü
     p = 4.; a = np.abs(np.sin(np.pi*x/p)); b = np.abs(np.sin(np.pi*y/p)); us = ((np.floor(x/p)+np.floor(y/p)) % 2) > .5; h = np.where(us, a*(.6+.4*np.sin(np.pi*((y/p) % 1))), b*(.6+.4*np.sin(np.pi*((x/p) % 1)))); tx = 1+.05*np.repeat(r.standard_normal((1, N//4)), 4, 1).repeat(N, 0)+.05*np.repeat(r.standard_normal((N//4, 1)), 4, 0).repeat(N, 1)
-    D['dok'] = np.stack([.86+.14*h, h]); D['dok'][0] *= (1+(tx-1)*.38)*(1+.022*bul+.014*orta)
+    D['dok'] = np.stack([.90+.10*h, h]); D['dok'][0] *= (1+(tx-1)*.38)*(1+.022*bul+.014*orta)
     # atlas: uzun yatay atlamalar, çok ince
     s = np.zeros((N, N), np.float32)
     for i in range(0, N, 2): k = r.integers(0, N); L = np.roll((np.arange(N) % 64) < 60, k); s[i:i+2] = np.where(L, 1., .72)*(1+.06*r.standard_normal())
@@ -54,9 +54,9 @@ def _dokular():
 _D = _dokular(); SO = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
 def _im(a): return skia.Image.fromarray(np.clip(a*255, 0, 255).astype(np.uint8), skia.kRGBA_8888_ColorType).withDefaultMipmaps()
 _T = {k: (_im(np.dstack([v[0]/1.0]*3+[np.ones((N, N))])), _im(np.dstack([v[1], v[1]*0, v[1]*0, np.ones((N, N))]))) for k, v in _D.items()}
-_g = np.clip(.52+.48*_D['tul'][1], 0, 1); _T['tul'] = (_im(np.dstack([_D['tul'][0]*_g]*3+[_g])), _T['tul'][1])
+_g = np.clip(.76+.24*_D['tul'][1], 0, 1); _T['tul'] = (_im(np.dstack([_D['tul'][0]*_g]*3+[_g])), _T['tul'][1])
 # kumaş: doku, kadife, atlas, sırma payı, doku yüksekliği(px), bez kalınlığı (arkadan ışığı keser)
-MAT = {'bez': ('dok', .0, .06, 0., .40, .50), 'keten': ('dok', .0, .0, 0., 1.0, .55), 'atlas': ('atl', .0, .75, 0., .35, .55), 'kadife': ('kad', 1., .0, 0., .34, 1.25), 'kece': ('kec', .45, .0, 0., .60, 1.35), 'iplik': ('ipl', .0, .50, 0., 1.5, 1.05), 'sirma': ('sir', .0, .15, 1., 1.6, 1.5), 'tul': ('tul', .0, .05, 0., .3, .10), 'ten': ('atl', .04, .12, 0., .18, .85)}
+MAT = {'bez': ('dok', .0, .06, 0., .30, .50), 'keten': ('dok', .0, .0, 0., 1.0, .55), 'atlas': ('atl', .0, .75, 0., .35, .55), 'kadife': ('kad', 1., .0, 0., .34, 1.25), 'kece': ('kec', .45, .0, 0., .60, 1.35), 'iplik': ('ipl', .0, .50, 0., 1.5, 1.05), 'sirma': ('sir', .0, .15, 1., 1.6, 1.5), 'tul': ('tul', .0, .05, 0., .22, .10), 'ten': ('atl', .04, .12, 0., .18, .85)}
 _S = {}
 def _sha(d, k, aci, ol, kx=0., ky=0.):
     a = (d, k, round(aci, 2), round(ol, 3), kx, ky)
