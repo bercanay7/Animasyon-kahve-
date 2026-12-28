@@ -18,6 +18,8 @@
 - **Bir figürü parça parça silerken baş en sona kalıyordu** (üç ayrı yerde). Silme ayaktan başlar, gövde ile baş birlikte biter.
 - **Aynı kişi iki sahnede başka saçla çıktı** (çadırdaki gelin). Kişinin renkleri tek sözlükte durur, sahne yeniden yazmaz.
 
+- **Tek karede belirip kaybolan şeyler ancak tam boy filmde çıktı.** Elin makası, zemindeki yosun ve sayfayı çeviren figür eşik geçilince birden çiziliyordu. "Görünürlük > 0 ise çiz" yazılan her yerde nesne ya kadrajın dışından girer ya sıfırdan koyulaşır. Tam boyda sıçrama taraması dört parça hâlinde, aynı anda yapılırsa bir dakika sürüyor.
+
 ## Motor yeniden kullanılacaksa
 - `kagit.py`: tek fizik yaprağın yüksekliğidir (`h`); gölge ondan çıkar. Işık sayfanın sol üstünden, esinti hep sağ alttan gelir.
 - `dunya.sayfa` sayfa dönüşü, `dunya.don_` figür dönüşü, `s_j.perde` çizgili perde. Eğik perspektif için kanvas eğilmez (gölge bozulur); önce resme çizilir, resim eğilir.

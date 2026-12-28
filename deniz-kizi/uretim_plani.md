@@ -30,3 +30,7 @@
   - İkiye ayrılma anındaki dikey ışık sahneyi köşeden köşeye geçen tek çizgi oldu.
   - Düz yukarı kalkan kollar bükülü; parçalanan figürlerde baş ve gövde birlikte dağılıyor; elbise ten renginden ayrıldı; kâğıt bebeklere gülümseme ve kolye verildi.
   - Büyükannenin odası 30 saniye tek plandı; göz artık sözün gittiği yere süzülüyor.
+
+## Son çekim (28 Aralık)
+- 1080p60, 170 parça; altyazılı izleme sayfalarında baştan sona bakıldı. Açılıştaki kâğıt gelin kızın hayali olduğu için sarı saçlı yapıldı.
+- Tam boy sıçrama taraması on olay buldu; altı yer düzeldi (makaslı el, 0:39 kamera, 4:20 yosun, geri akışta her sayfada birden silinen figür). Kalanlar olayın kendisi: gemi çatlıyor, perde kapanıyor.

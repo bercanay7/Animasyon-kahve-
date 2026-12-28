@@ -55,6 +55,17 @@ Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten VII/27 (Derg
 ## Kullanıcının ricası: fil sahnesi (28 Aralık)
 Bayezid filleri ilk gördüğünde kısa bir canlandırma: "Adam fil getirmiş a…" Son sözün üstüne filin borusu biner, herkes ne dediğini anlar. Hemen ardından anlatıcı: bunu hiçbir kronik yazmıyor, ama otuz iki fili yazan biri var. Şaka böylece tanığa bağlanır ve uydurma söz gerçek diye geçmez. Filler savaşa öğleden sonra sürülüyor; sahne yenilgiden önceki son nefes. Bayezid küçük düşmez, şaşkınlığı insanca.
 
+## İkinci okuma: Mustafa ve Timur'un gözü (28 Aralık)
+Kaynaklar: F. K. Mollaoğlu, "Düzmece Olarak Anılan Mustafa Çelebi ve Bizans", DTCF Dergisi 49/2 (2009); N. Saeedi, "In the shadow of Tīmūr", tarihyazımı 6/2 (2024). İkisi de açık erişim.
+- **Mustafa'nın "düzmece" adı ilk iddiasında (1415) kardeşinin sarayından çıkıyor.** Halkokondiles ve Dukas onu gerçek oğul sayıyor; yalnız Sfrancis "sahte" diyor. Osmanlı kronikleri ilk ortaya çıkışını hiç anlatmıyor. Bugünkü araştırmacılar gerçek oğul olduğunda birleşiyor (makalenin yargısı, Uzunçarşılı, Tekindağ ve Heywood'a dayanarak).
+- 15 ve 18 Ocak 1415 Venedik Senatosu kararları: Mustafa'nın elçisi gemi istiyor, Venedik geri çeviriyor ama onu "Venedik'in dostu" sayıyor.
+- 1416 sonu ya da 1417 başı: Bizans, Mehmed yaşadıkça Mustafa'yı tutacak; karşılığı yılda 300.000 akçe.
+- 1403 antlaşması: Süleyman, Selanik'i ve kıyıları Bizans'a bırakıyor; Osmanlı gemileri imparatorun izni olmadan boğazlara girmeyecek; Bizans haraç ödemekten çıkıyor. Kurulan düzenin özeti: güçlenen şehzadeye karşı zayıf olan desteklenir.
+- **Savaştan önceki mektupların aslı tartışmalı** (A. Daş, 2004; Saeedi). Filmde mektuptan tırnaklı söz yok; "sonradan yazılmış olabilir" denir.
+- Timur yanlısı anlatı (Lârî, Yezdî): Timur savaşmak istemedi, istediği Kara Yusuf'un verilmesi ve bir oğlun yanına yollanmasıydı. Osmanlı anlatısı (Hoca Sadeddin): sığınan teslim edilmez. İki taraf da kendi hükümdarını haklı çıkarıyor.
+- Hâfız-ı Ebrû, Timur'un yanında savaştaydı: Schiltberger'in karşı yakadaki dengi.
+- **Fillerin geldiği yer:** Schiltberger, Timur'un Hindistan seferini de anlatıyor (böl. 16; sefer sırasında orada değildi, duyduğunu yazıyor). Önce Timur'un atları fillerden ürküyor; fillerin üstüne sırtında yanan odun olan develer sürülüyor; sefer bitince Timur ülkesine yüz fille dönüyor. Fil sahnesinin öncesi olabilir: karşısında ilk kez fil gören yalnız Bayezid değil, Timur da bu şaşkınlığı yaşamıştı.
+
 ## Henüz doğrulanmayanlar
 - İsa'nın ve Musa'nın sonu, Süleyman'ı kimin öldürdüğü; Mustafa'nın gerçek olup olmadığı; Fatih'in küçük kardeşi; kanun maddesinin tam metni; Schiltberger'in hayatını kurtaran şehzadenin kim olduğu (kitap ad vermiyor, film de vermez).
 - İslam Ansiklopedisi'nin sitesi otomatik okumaya kapalı (403), zorlanmadı. Brill kitabının izinsiz kopyaları indirilmedi.
