@@ -75,7 +75,7 @@ def c2(b, t):
     k1, k2 = sm(t, kel('C02', 'korkudan')-.7, kel('C02', 'korkudan')+.5), sm(t, kel('C02', 'Nedimini')-.5, kel('C02', 'Nedimini')+.6); k3 = sm(t, z_('C03')+.2, T_h()); k4 = sm(t, T_h(), T_h()+.3)*1.; kx_, ky_, kz_ = lerp(760, 960, v), lerp(470, 540, v), lerp(1.55, 1.0, v)*(1+.05*sm(t, T, T2)*(1-v))
     for a_, (px, py, pz) in ((k1, (1290, 500, 1.42)), (k2, (800, 545, 1.30)), (k3, (880, 560, 1.44)), (k4, (760, 545, 1.24))): kx_, ky_, kz_ = lerp(kx_, px, a_), lerp(ky_, py, a_), lerp(kz_, pz, a_)
     b.save(); kamera(b, kx_, ky_, kz_); 
-    if v < 1: bas(b, 'c1arka', _c1_arka); b.restore(); yagmur_ip(b, t, 1-sm(t, t_yum(), t_yum()+.6))
+    if v < 1: bas(b, 'c1arka', _c1_arka); yagmur_ip(b, t, 1-sm(t, t_yum(), t_yum()+.6))
     i_ = yay(t, T2, T2+1.0, .7)
     if i_ > 0: bas(b, 'c2oda', _c2_oda, y=-1240*(1-i_), pay=60)
     for i in (1, 3, 0, 2, 4):
@@ -98,7 +98,7 @@ def _h_arka(b):
     p = skia.Path(); [p.addCircle(x, 628+r.uniform(-6, 8), r.uniform(15, 20)) for x in np.linspace(-10, 1930, 78)]; p.setFillType(skia.PathFillType.kWinding); b.parca(p, rgb('5a4a60'), 'kece', 14, 14, 9); p = skia.Path(); [p.addCircle(x, 652+r.uniform(-6, 8), r.uniform(18, 24)) for x in np.linspace(-20, 1940, 62)]; p.setFillType(skia.PathFillType.kWinding); b.parca(p, rgb('43364c'), 'kece', 18, 16, 10)
     P = [(-80, 690), (480, 668), (960, 676), (1440, 662), (2000, 690)]; q = tepe(b, P, rgb('b9a552'), h=26, kabH=26); tarla(b, q, P, 41, rgb('c9b45c'), rgb('8aa050'), 9, 170, .9, .22); yolcuk(b, [(1960, 700), (1500, 760), (900, 860), (300, 1000), (100, 1120)], (30, 260), rgb('e2cf98'), 34)
 def _sancak(b, p, t, s=1.):
-    x, y = p; b.save(); b.tasi(x, y); b.don(.05*math.sin(t*2)); b.parca(serit(ornek([(0, 60), (0, -120), (0, -330)], 12), 11), rgb('7a4a26'), 'iplik', 50, 5, 5, aci=1.57); b.parca(daire(0, -340, 13), ALTIN, 'sirma', 54, 9, 9); w = [10*math.sin(t*4+i*1.2) for i in range(5)]; f = egri([(4, -320, 's'), (-90, -314+w[0]), (-190, -324+w[1]), (-270, -306+w[2], 's'), (-214, -250+w[3]), (-266, -196+w[2], 's'), (-180, -206+w[1]), (-90, -194+w[0]), (4, -204, 's')]); b.parca(f, KIZIL, 'atlas', 56, 18, 11); [b.kivrim([(-60-66*i, -316), (-66-66*i, -260+w[i]), (-60-66*i, -200)], 20, 9, f) for i in range(3)]; b.kordon(f, ALTIN, 6); gunes_(b, -100, -260+w[0], 34, ALTIN, KIZIL, 12, 70); b.restore()
+    x, y = p; b.save(); b.tasi(x, y); b.don(.05*math.sin(t*2)); b.parca(serit(ornek([(0, 60), (0, -120), (0, -330)], 12), 11), rgb('7a4a26'), 'iplik', 50, 5, 5, aci=1.57); b.parca(daire(0, -340, 13), ALTIN, 'sirma', 54, 9, 9); w = [10*math.sin(t*4+i*1.2) for i in range(5)]; f = egri([(4, -320, 's'), (-90, -314+w[0]), (-190, -324+w[1]), (-270, -306+w[2], 's'), (-214, -250+w[3]), (-266, -196+w[2], 's'), (-180, -206+w[1]), (-90, -194+w[0]), (4, -204, 's')]); b.parca(f, KIZIL, 'atlas', 56, 18, 11); [b.kivrim([(-60-66*i, -316), (-66-66*i, -260+w[i]), (-60-66*i, -200)], 20, 9, f) for i in range(3)]; b.kordon(f, ALTIN, 6); [(b.parca(daire(-102+dx, -257+dy+w[0], 17), ALTIN, 'sirma', 70, 9, 8), b.parca(daire(-102+dx, -257+dy+w[0], 7), KIZIL, 'atlas', 78, 5, 4)) for dx, dy in ((0, -22), (-24, 18), (24, 18))]; b.restore()
 def c3h(b, t):
     T = T_h(); v = sm(t, T, T_hs()+.5); b.save(); kamera(b, lerp(700, 850, v), lerp(735, 655, v), lerp(1.72, 1.30, v)); bas(b, 'harka', _h_arka, 1.4, pay=40); x = lerp(520, 660, ln(t, T, T_hs()+.8)); f = t*5.2
     atli(b, 'bayezid', x+170, 980, .78, 1, f, .8, bin=dict(elde=lambda c, p: _sancak(c, p, t), kol_=((20, 40), (70, 20))), ifade=dict(bak=(.8, 0), cat=.5), t=t)
