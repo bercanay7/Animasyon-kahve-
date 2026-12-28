@@ -53,13 +53,13 @@ def kare_f1(c, t):
         if ko > 0: c.saveLayerAlpha(None, int(255*(1-ko)))
         c.translate(-sol*.45, 0); kam(c, 960, 500, z); salon(c, t); P = ses_yolu(t, sm(t, ts, tk-1.2)**.9*(1.)); u0 = sm(t, tk-1.6, tk+.4); n = len(P); i0 = int(n*u0)
         U = max(.001, sm(t, ts, tk-1.2)**.9); m0, m1 = int(n*min(1, .045/U)), int(n*min(1, .70/U)); tw = lambda i, j: (-t*1.3+i/n*U*15*math.pi, (j-i)/n*U*15); (t > ts and i0 < m1 and kurdele(c, P[max(i0, m0):m1+1], 34, *tw(max(i0, m0), m1), 8, uc=m1 >= n-1))
-        halk(c, t, al); (sarkici(c, t) if t < ty-.4 else kagit(c, egri([(790, 836, 's'), (820, 772), (960, 748), (1100, 772), (1130, 836, 's')], True), rgb('d9a3a0'), 9))
+        halk(c, t, al); (don_(c, t, ty-.4, 960, lambda: sarkici(c, t), lambda: None) if t < ty-.4 else kagit(c, egri([(790, 836, 's'), (820, 772), (960, 748), (1100, 772), (1130, 836, 's')], True), rgb('d9a3a0'), 9))
         if t > ts: (i0 < m0 and kurdele(c, P[i0:m0+1], 26, *tw(i0, m0), 6, uc=m0 >= n-1)); (m1 < n-2 and u0 < 1 and kurdele(c, P[max(i0, m1-1):], 40, *tw(max(i0, m1-1), n), 14))
         if ko > 0: c.restore()
         c.restore()
     if ko > 0:                                                                              # gövdeler
         c.save(); [yosun(c, 300+330*i-(cx-960)*.55, 1010, 640+90*math.sin(i*2.1), t, kar(KOYU, rgb('1f544c'), .55), i, en=60, tur=i % 2, h=9) for i in range(9)] if ko > .02 else None; c.restore()
-    if t > ty-.4: s = 1.18-.16*sm(t, ty-.4, ty+1.); denizkizi(c, kx-(cx-960), 470+90*math.sin(g*2.1)*sm(g, 0, 1), s, 1, t, a0=1.57+1.0*sm(g, 0, .7), kiv=(0, .1, .1), vur=.08+.26*sm(g, 0, .6), hiz=8.5, basa=-.08, ka=(96, 10), kb=(112, 26), sac_=dict(L=250, n=11, a0=2.9), gul=.35-.6*u, kas=.7*u, bak=.4, h=9)
+    if t > ty-.4: s = 1.18-.16*sm(t, ty-.4, ty+1.); don_(c, t, ty-.4, kx-(cx-960), lambda: None, lambda: denizkizi(c, kx-(cx-960), 470+90*math.sin(g*2.1)*sm(g, 0, 1), s, 1, t, a0=1.57+1.0*sm(g, 0, .7), kiv=(0, .1, .1), vur=.08+.26*sm(g, 0, .6), hiz=8.5, basa=-.08, ka=(96, 10), kb=(112, 26), sac_=dict(L=250, n=11, a0=2.9), gul=.35-.6*u, kas=.7*u, bak=.4, h=9))
     if t > tk-.5: c.save(); c.translate(-(cx-960)*1.25, 0); kollar(c, t, u, al); c.restore()
     if ko > 0: k_ = .55*ko; c.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Shader=skia.GradientShader.MakeRadial((960, 500), 1150, [renk((4, 16, 18), 0), renk((4, 16, 18), k_)], [.35, 1])))
 # ---- cadı: ikiye katlanıp kesilmiş koyu kâğıt

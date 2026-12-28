@@ -44,6 +44,9 @@ def yildiz(c, x, y, r, col=KREM, a=1., n=5, don_=0.): c.drawPath(yol([(x+math.co
 def yildizlar(c, t, n=60, tohum=4, y1=600, a=1., don_=0.):
     r = np.random.default_rng(tohum)
     for i in range(n): x, y, q, f = r.uniform(0, W), r.uniform(0, y1), r.uniform(3.5, 9.5), r.uniform(0, 6.3); yildiz(c, x, y, q, kar(KREM, ALTIN, r.random()*.6), a*(.65+.35*math.sin(t*1.7+f)), 5 if q > 6 else 4, f)
+def don_(c, t, T, x, A, B, s=.13):
+    """Kâğıt figür T anında dikey ekseninde döner: önce A, sonra B yüzü."""
+    k = max(.05, math.sin(math.pi/2*min(1., abs(t-T)/s))); c.save(); c.translate(x, 0); c.scale(k, 1); c.translate(-x, 0); (A if t < T else B)(); c.restore()
 def bulut(c, x, y, s, col=KOPUK, h=9, tohum=0, a=1.):
     r = np.random.default_rng(tohum+50); p = skia.Path(); n = 6
     for i in range(n): u = i/(n-1); q = (34+44*math.sin(math.pi*u)*r.uniform(.8, 1.15))*s; p.addCircle(x+(u-.5)*310*s, y-q*.55, q)

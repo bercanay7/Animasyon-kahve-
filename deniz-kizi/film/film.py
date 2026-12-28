@@ -6,7 +6,7 @@ def _f(c, t): T = s_f.T_f3()+.6; (s_f.kare_f1 if t < T else s_f.kare_f3)(c, t); 
 def _h6(c, t): (s_h.kare_h7 if t > s_h.T_h7() else s_h.kare_h6)(c, t)
 # (başlangıç, sahne, sayfa dönüşüyle mi)
 P = [(0., s_a.kare_a, 0), (a_('A02')-.7, s_b.kare_a2, 0), (s_b.T_a3(), s_b.kare_a3, 1), (s_b.T_ad(), s_b.kare_ad, 1), (s_b.T_b(), s_b.kare_ab, 1), (s_b.T_c(), s_c.dip, 1), (s_b.T_c()+1.4, s_c.kare_c, 0), (s_c.T_c6(), s_c.kare_c6, 1), (s_d1.T_d1(), s_d1.kare_d1, 1), (s_d.T_d2()+.02, s_d.yukselis, 0), (s_d.t_su()+.2, lambda c, q: s_d.yuzey(c, q, 0), 0), (s_d.T_gece(), lambda c, q: s_d.yuzey(c, q, 1), 1),
-     (s_d2.T_pen()-.6, s_d2.kare_d45, 0), (s_d3.T_dal(), s_d3.kare_d6, 0), (s_d3.T_kiyi(), s_d3.kare_d78, 0), (s_e.T_e(), s_e.kare_e, 1), (a_('E03')-1.1, s_e.kare_e3, 0), (s_f.T_f1(), _f, 1), (s_g.T_g1(), s_g.kare_g2w, 1), (s_g.T_g3(), s_g.kare_g3, 1), (s_h.T_h1(), s_h.kare_h1, 1), (s_h.T_h1()+1.4, s_h.kare_h, 0), (s_h.T_h6(), _h6, 1),
+     (s_d2.T_pen()-.6, s_d2.kare_d45, 0), (s_d3.T_dal(), s_d3.kare_d6, 0), (s_d3.T_kiyi(), s_d3.kare_d78, 0), (s_e.T_e(), s_e.kare_e, 1), (s_e.T_e3(), s_e.kare_e3, 0), (s_f.T_f1(), _f, 1), (s_g.T_g1(), s_g.kare_g2w, 1), (s_g.T_g3(), s_g.kare_g3, 1), (s_h.T_h1(), s_h.kare_h1, 1), (s_h.T_h1()+1.4, s_h.kare_h, 0), (s_h.T_h6(), _h6, 1),
      (s_i.T_i1()-.3, s_i.kare_i, 0), (s_i.T_i3(), s_i.kare_i3, 1), (s_i.T_i4(), s_i.kare_i4, 1), (s_i.T_i5(), s_i.kare_i5, 0), (s_j.T_j2()-.5, s_j.kare_j, 0), (a_('K01'), s_k.kare_k1, 0), (s_k.T_k3(), s_k.kare_k3, 1), (s_k.T_k4(), s_k.kare_k4, 1), (s_k.T_k5(), s_k.kare_k5, 1), (s_k.T_k6(), s_k.kare_k6w, 0), (s_k.T_k6b(), s_k.kare_k6b, 1), (s_k.T_k7(), s_k.kare_k7w, 0), (a_('L01')-1.2, s_l.kare_l1, 0)]
 DON = [q[0] for q in P if q[2]]
 def _sus(t): kisi.SUS[0] = 8 if t > s_d.T_d2() else 0

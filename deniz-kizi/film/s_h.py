@@ -40,7 +40,7 @@ def sarki_yolu(t, u, x0, y0, n=90):
     K = np.array([(x0, y0), (x0+110, y0-60), (x0+260, y0-20), (1300, 330), (1440, 250), (1560, 330), (1500, 470), (1370, 520), (1330, 420)], float); s = np.linspace(0, 1, len(K)); q = np.linspace(0, u, n); P = CubicSpline(s, K)(q); P[:, 1] += 11*np.sin(q*19-t*2.4)*np.minimum(1, q*8); return P
 def kare_h1(c, t, bahce_=True):
     a, b = Z['H01']; a2, b2 = Z['H02']; T1 = T_h1(); tz = kel('H01', 'Kız')-.5; td = t_dans(); te = t_egim(); a3, b3 = Z['H03']; eg = sm(t, te, te+2.1); k = .26+.74*eg; hh = math.sqrt(max(0, 1-(eg*.99)**2)); tb = kel('H01', '"Bir bilse')-.2
-    CX, CY, CZ = ara(t, [(T1, (1010, 540, 1.06)), (tz, (1010, 540, 1.06)), (tz+1.5, (560, 500, 1.55)), (b-.1, (580, 500, 1.62)), (a2+1.0, (960, 560, 1.)), (te, (960, 590, 1.04)), (te+2.1, (960, 800, .84)), (b3+1.5, (960, 800, .88))]); c.save(); kam(c, CX, CY, CZ); kasr(c, t, k)
+    CX, CY, CZ = ara(t, [(T1, (1010, 540, 1.06)), (tz, (1010, 540, 1.06)), (tz+1.5, (560, 500, 1.55)), (b-.1, (580, 500, 1.62)), (a2+1.0, (960, 560, 1.)), (te, (960, 590, 1.04)), (te+2.1, (960, 800, .84)), (T_h4(), (960, 800, .88))]); c.save(); kam(c, CX, CY, CZ); kasr(c, t, k)
     # şarkıcılar
     cek = sm(t, b-.2, td+.2); al = sm(t, kel('H01', 'alkışladı')-.6, kel('H01', 'alkışladı'))*(1-sm(t, tz+.4, tz+1.6)); u = sm(t, T1+.9, a+1.9); u0 = sm(t, tz-.4, tz+1.4)
     if cek < 1:
@@ -97,17 +97,18 @@ def _kapi(c, t, a, b, tk, kp):
     ts, te = kel('H04', '"küçük')-.1, kel('H04', 'dedi')-.05; gor = 1-sm(t, tk+.7, tk+1.5); insan(c, KAPX-10-60*sm(t, tk-.2, tk+1.2), 832, 1.32, 1 if t < tk else 1, t, **{**PRENS, **dict(kb=(110-60*sm(t, tk-.6, tk), 70+60*sm(t, tk-.6, tk)), ka=(24, 170), gul=.8, basa=.05, agiz=konus(t, ts, te, 9))})
     for z in (-1, 1): w = 270*(.12+.88*kp); q = _d(0, 40, w, 842); c.save(); c.translate(KAPX+z*270, 0); c.scale(-z, 1); kagit(c, q, rgb('7a4a34'), 14); [kagit(c, _d(w*.16, 150+330*j, w*.84, 420+330*j, 6), rgb('8d5a3f'), 3) for j in range(2)]; kagit(c, skia.Path().addOval(skia.Rect.MakeLTRB(w*.86-9*kp-2, 548, w*.86+9*kp+2, 578)), ALTIN, 4); c.restore()
     c.restore(); golge(c, p, 0); isl = .75+.10*math.sin(t*1.7)
-    if kp > .4: parla(c, KAPX, 850, 330, rgb('ffcf7a'), .55*sm(kp, .4, 1)); c.drawRect(skia.Rect.MakeLTRB(KAPX-262, 834, KAPX+262, 846), duz(rgb('ffe6a6'), sm(kp, .5, 1)))
+    if kp > .4: parla(c, KAPX, 850, 330, rgb('ffcf7a'), .55*sm(kp, .4, 1)*(1-sm(t, T_h5()-.55, T_h5()-.05))); c.drawRect(skia.Rect.MakeLTRB(KAPX-262, 834, KAPX+262, 846), duz(rgb('ffe6a6'), sm(kp, .5, 1)))
 def _minder(c, t, a, b, tk, T4):
     MX, MY = 1330, 962; ot = sm(t, tk+.5, tk+1.5); uy = sm(t, b-1.2, b+.1)
     q = sm(t, T4+.1, T4+1.5); R = RS*1.06*.88*(1-q)+212*q; kk = 1-.72*q; X = 960+(MX-960)*q; Y = 540+(MY-540)*q                               # bahçe minder olur
     col = kar(rgb('24314e'), rgb('b0413a'), sm(q, .4, 1)); kagit(c, skia.Path().addOval(skia.Rect.MakeLTRB(X-R, Y-R*kk+26*q, X+R, Y+R*kk+40*q)), kar(col, (0, 0, 0), .28), 12); kagit(c, skia.Path().addOval(skia.Rect.MakeLTRB(X-R, Y-R*kk-10*q, X+R, Y+R*kk+4*q)), col, 3)
-    for i in range(N_AD if q < .95 else 0): (bb, r) = YOL[i]; cicek(c, X+math.cos(bb)*r*R/1.06, Y-4*q+math.sin(bb)*r*R*kk/1.06, 80*.88*R/(RS*.93)*(1-q**2), bb, MERCAN, MERK, 7, 5*(1-q)+1, .82)
+    for i in range(N_AD if q < .95 else 0): (bb, r) = YOL[i]; cicek(c, X+math.cos(bb)*r*R/1.06, Y-4*q+math.sin(bb)*r*R*kk/1.06, 80*.88*R/(RS*.93)*(1-q**2), bb+math.pi/2+.35*(-1)**i+.06*math.sin(t+i)*(1-q), MERCAN, MERK, 7, 5*(1-q)+1, .82)
     if q < .6: dn = (t_ad(N_AD-1)-t_dans())*2.35+.35*(t-t_ad(N_AD-1)); kiz_tepe(c, X, Y, kk, -D2(dn*1.2), 1-sm(q, .4, .6), .88*(1-.5*q))
     if q > .35:
-        g = sm(q, .35, .8)
+        g = sm(q, .35, .8); TO = tk+1.0; c.save(); c.translate(MX, 0); c.scale(max(.05, math.sin(math.pi/2*min(1., abs(t-TO)/.14))), 1); c.translate(-MX, 0)
         if ot < .5: kiz(c, X-20, Y+14+30*ot, 1.16*(.35+.65*g), -1, t, basa=.05, kb=(60, 100), ka=(40, 130), gul=.7, h=7)
         else: oturan(c, MX+26, MY-250+34*sm(ot, .5, 1)+3*math.sin(t*1.5), 1.05, t, basa=.05+.42*uy, yon=-1, gul=.15, goz=(1-uy)*(1 if (t % 3.3) < 3.17 else 0), kas=.2, kb=(108, 96), h=7)
+        c.restore()
 # ---- gece merdiveni
 def gece_deniz(c, t, ay=1., ev=.0, ax=560, ay_y=210):
     zemin(c, rgb('151c3c'), (0, 0, 0, 700, rgb('3a4a86'))); yildizlar(c, t, 80, 8, 560, .9); parla(c, ax, ay_y, 330, rgb('f4ecc8'), .34*ay); p = skia.Path().addCircle(ax, ay_y, 74); kagit(c, p, rgb('f8f0d2'), 9, ay)

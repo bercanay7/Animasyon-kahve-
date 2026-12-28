@@ -85,8 +85,10 @@ def kare_a2(c, t):
     """Aynı gece: güneş düğün gemisinin arkasında batar; sudan bir bıçak uzanır."""
     a, b = Z['A02']; tb = t_bic(); ty = t_ya(); v = sm(t, a-.7, a+3.6); zemin(c, GECE, ('r', 1240, 560, 1150, kar(rgb('43305f'), rgb('3a3568'), v))); yildizlar(c, t, 46, 4, 520, .9); gunes(c, 1240, 640+150*v, 400*(1-.12*v), t); bulut(c, 270+t*7, 300, 1.05, rgb('2a2f5c'), 9, 1); bulut(c, 1720+t*5, 190, .8, rgb('2a2f5c'), 9, 2)
     gs = sm(t, a-.2, a+1.7); ek = sm(t, tb-.3, tb+1.1); z = 1+.10*sm(t, ty-.3, ty+1.); c.save(); kam(c, 1040, 540, z); gemi(c, 1240, 742+560*(1-gs)+5*math.sin(t*1.2), .92, t, 1.2*math.sin(t), 1., 18, sm(t, a+1.0, a+2.4), .15); dalga_kati(c, 722, 17, 330, t*1.1, s_a.G1, 20)
-    y = 580+9*math.sin(t*1.5); bl = 0. if (t % 3.1) > 2.98 else 1.; px = 600-90*ek; kiz_on(c, px, y, 1.72, t, kolA=(-100, 128+6*math.sin(t*1.4)), kolB=(100-10*ek, 128-6*math.sin(t*1.4)-70*ek), sacL=215, basa=.04*ek, bak=(.6*gs+.4*ek, -.1+.4*ek), goz=bl*(1+.1*ek), gul=.07-.4*ek, kas=.2+.7*ek)
-    dalga_kati(c, 836, 24, 390, -t*.95, s_a.G2, 24, 10)
+    tu_ = s_a.t_ucar(); tc_ = s_a.t_cift(); ug = sm(t, tu_+.3, tu_+1.3)
+    if t < tu_+1.6: v_ = max(0., t-tu_); g_ = v_*v_; c.save(); c.translate(1240-760*g_-120*v_, 742-560*g_-60*v_); c.rotate(-46*g_+5*math.sin(v_*16)*min(1, v_*3)); s_a.cift(c, 0, 0, 1.12*(1-.25*min(1, g_)), t, ln(t, tc_, tc_+.75)); c.restore(); kirpinti(c, t, tc_+.25, 26, 1240, 420, 40, 130, 5, (GUL, AK, LIM, SIG), 2.4, (210, 110), .75)
+    y = 580+9*math.sin(t*1.5); bl = 0. if (t % 3.1) > 2.98 else 1.; px = 600-90*ek; kiz_on(c, px, y, 1.72, t, kolA=(-100, 128+6*math.sin(t*1.4)), kolB=(100-10*ek, 128-6*math.sin(t*1.4)-70*ek), sacL=215, basa=.04*ek+.04*(1-ug), bak=(max(1-ug, .6*gs+.4*ek), -.1+.4*ek-.15*(1-ug)), goz=bl*(1+.1*ek), gul=.07-.4*ek, kas=.2+.7*ek)
+    dalga_kati(c, 836, 24, 390, -t*.95, s_a.G2, 24, 10); (kirpinti(c, t, tu_, 34, 1500, 800, -640, -260, 3) if t < tu_+2.4 else None)
     if ek > 0:                                                                             # saçı kesik iki el, ortada bıçak
         for i, (X, z_) in ((1, (1640, -1)), (3, (1440, -1))): c.save(); c.translate(X, 890+300*(1-ek)+6*math.sin(t*1.4+i)); c.scale(-1.24, 1.24); s_j.kisa(c, 0, 0, 1., t, i, ka=(52, 90), kb=(90 if i == 3 else 60, 30 if i == 3 else 90), basa=-.08, gul=-.35, kas=.9); c.restore()
         o = sm(t, ty+.1, ty+.7); yn = lambda c: _yuzler(c, t, o); (s_j.bicak(c, 1215, 812+330*(1-ek)+6*math.sin(t*1.6), math.pi+.30, 1.5, 0, 20, None) if t <= ty else None); parla(c, 900, 700+200*(1-ek), 200, rgb('ffffff'), .16*ek)
@@ -119,7 +121,7 @@ def kare_ad(c, t):
 # ---- B
 def kare_b1(c, t):
     """Lamba ışığında iki el: 1837 kesilmiş kâğıt, sonra katlı kâğıtta makas."""
-    T1 = T_b(); a, b = Z['B01']; tm = kel('B01', 'Masal')-.35; tk = kel('B01', 'kocaman')-.3; a2 = a_('B02'); q = sm(t, tm-.85, tm-.05); q2 = sm(t, tm-.25, tm+.6); kes = t > tk-.2 and t < a2-.3
+    T1 = T_b(); a, b = Z['B01']; tm = kel('B01', 'Masal')-.35; tk = kel('B01', 'kocaman')-.3; a2 = a_('B02'); q = sm(t, tm-.85, tm-.05); q2 = sm(t, tm-.25, tm+.6); tg_ = a2-1.05; cik = sm(t, tg_, tg_+.45); kes = t > tk-.2 and t < tg_
     def on():
         pass
     c.save(); kam(c, 1000, 640-20*sm(t, tm, b), 1.16+.10*sm(t, tm, b)); oda_b(c, t, 0, makas_=0, katli_=0, deste_=False)
@@ -137,20 +139,20 @@ def kare_b1(c, t):
             x += gw+18
         el_b(c, 1290+300*(1-gel)+500*q, 690+120*(1-gel)+300*q, 2.95, 1.15, -1, .25); el_b(c, 510-300*(1-gel)-500*q, 720+120*(1-gel)+300*q, .15, 1.15, 1, .25)
     if q2 > 0:
-        X, Y = 860, 640+680*(1-q2); ks = ln(t, tk, a2-.5); mv = .16+.5*abs(math.sin((t-tk)*4.6)) if kes else .3; px, py = X+140-150*ks, Y-150+250*ks
-        c.save(); c.translate(X, Y); c.rotate(-3); [kagit(c, _d(-150+5*i, -190+5*i, 130+5*i, 190+5*i, 3), kar(AK, (190, 176, 160), .10*(3-i)), 6) for i in range(4)]; s = np.linspace(0, ks, 30); (c.drawPath(yol([(135-30*math.sin(v*9)-150*v, -150+250*v) for v in s]), kalem(rgb('8d7f8f'), 4)) if ks > 0 else None); c.restore()
-        if kes:
+        X, Y = 860, 640+680*(1-q2); ks = ln(t, tk, tg_); dar = max(.03, math.cos(math.pi/2*ln(t, a2-.80, a2-.55))); mv = .16+.5*abs(math.sin((t-tk)*4.6)) if kes else .3; px, py = X+140-150*ks, Y-150+250*ks
+        c.save(); c.translate(X, Y); c.scale(dar, 1); c.rotate(-3); [kagit(c, _d(-150+5*i, -190+5*i, 130+5*i, 190+5*i, 3), kar(AK, (190, 176, 160), .10*(3-i)), 6) for i in range(4)]; s = np.linspace(0, ks, 30); (c.drawPath(yol([(135-30*math.sin(v*9)-150*v, -150+250*v) for v in s]), kalem(rgb('8d7f8f'), 4)) if ks > 0 else None); c.restore()
+        if t > tk-.2:
             for i in range(26):                                                            # kırpıntı yağar
                 v = t-tk-.13*i
-                if 0 < v < 1.5: r = np.random.default_rng(i); x0 = X+140-150*ln(t-v, tk, a2-.5); parca2(c, x0+r.uniform(-50, 40)*v*2, Y-150+250*ln(t-v, tk, a2-.5)+620*v*v, r.uniform(9, 20), v*6+i, .4+.6*abs(math.sin(v*9+i)))
-        el_b(c, X-330, Y+70, .06, 1.2, 1, .4); makas(c, px+190, py-70, 2.80+.05*math.sin(t*3), 1.5, mv, 22); el_b(c, px+470, py-150, 2.72, 1.2, -1, .8)
+                if 0 < v < 1.5 and t-v < tg_: r = np.random.default_rng(i); x0 = X+140-150*ln(t-v, tk, tg_); parca2(c, x0+r.uniform(-50, 40)*v*2, Y-150+250*ln(t-v, tk, tg_)+620*v*v, r.uniform(9, 20), v*6+i, .4+.6*abs(math.sin(v*9+i)))
+        el_b(c, X-330, Y+70, .06, 1.2, 1, .4); makas(c, px+190+900*cik, py-70-420*cik, 2.80+.05*math.sin(t*3), 1.5, mv, 22); el_b(c, px+470+900*cik, py-150-420*cik, 2.72, 1.2, -1, .8)
     c.restore()
 def parca2(c, x, y, w, a, q): s_j.parca(c, x, y, w, a, q, 9)
 def cocuk(c, x, y, s, t, uf=0., yon=-1, gul=None, kas=.4, basa=.10, bak=.4, goz=None, ruz=0., dil=0.):
     """Üfleyen küçük kız; sağdan eğilir."""
     c.save(); c.translate(x, y); c.scale(yon*s, s); boyun(c, -10, 16, -30, 60, 6, w=22, omz=34); kagit(c, egri([(-90, 92, 's'), (-30, 60), (26, 82, 's'), (40, 210, 's'), (-120, 210, 's')], True), rgb('6f8a68'), 9); [kagit(c, serit(np.array([(-34, 4), (-52, 40), (-46, 84), (-58-70*ruz, 118+4*math.sin(t*2)-60*ruz)]), np.array([26, 24, 20, 12])), rgb('8a4f2e'), 6)]; bas_yan(c, 0, 0, basa, 1., 1, sacr=((150, 92, 52), (120, 70, 40)), h=8, gul=.3-.3*uf if gul is None else gul, agiz=.34*uf+.3*dil, goz=1-.45*uf if goz is None else goz, kas=kas, yanak=.9, bak=bak); (kagit(c, _d(34, 22, 34+16*dil, 31, 4), rgb('d9737c'), 2) if dil > .1 else None); kagit(c, egri([(-52, 2), (-66, -16), (-58, 22), (-44, 30)], True), rgb('5b7f94'), 4); c.restore()
 def kare_b2(c, t):
-    a, b = Z['B02']; T2 = a-.55; ac = yay(ln(t, T2, T2+1.3)); tu = kel('B02', 'hafifçe')-.25; uf = sm(t, tu, tu+.35)*(1-sm(t, tu+1.5, tu+2.8)); gl = sm(t, a+.6, a+1.6); CX, CY, CZ = 1000, 640, 1.26
+    a, b = Z['B02']; T2 = a-.55; ac = yay(ln(t, T2, T2+1.3)); tu = kel('B02', 'hafifçe')-.25; uf = sm(t, tu, tu+.35)*(1-sm(t, tu+1.0, a_('B03')-1.05)); gl = sm(t, a+.6, a+1.6); CX, CY, CZ = 1000, 640, 1.26
     c.save(); kam(c, 1000, 640, 1.26-.02*sm(t, a, b)); oda_b(c, t, 0, makas_=0, katli_=0, deste_=False); bebekler(c, 880, 880, 1.25, 7, ac, t, .12+uf if t > T2+1.2 else .1, 0, 12)
     if gl > 0: cocuk(c, 1640+420*(1-gl)-20*uf, 760, 2.35, t, uf)
     if uf > .05: [c.drawPath(egri([(1490-240*v_-60, 800+26*k+10*math.sin(t*5+k)), (1490-240*v_-150, 806+30*k), (1490-240*v_-240, 798+36*k)], False), kalem(AK, 6*(1-v_)+.5, .7*uf*(1-v_))) for k in range(-1, 2) for v_ in [((t*1.5+k*.33) % 1.)]]
@@ -162,7 +164,7 @@ def kare_b3(c, t):
     a, b = Z['B03']; T3 = a-1.0; git = sm(t, T3, T3+1.15); t1 = t_kose1(); k = .75*math.sin(math.pi*ln(t, t1, t1+1.3))**1.4 if t1 < t < t1+1.3 else 0.; u = ln(t, b+.75, a_('B04')+.35); kt = sm(t, T3, T3+.8)
     c.save(); (kam(c, 1000*(1-git)+960*git, 640*(1-git)+540*git, 1.24*(1-git)+git) if git < 1 else None); dk = sm(t, T3+.35, T3+1.35)
     oda_b(c, t, u, None, k, 0, 1, kt >= 1, None, dk > 0, kay=1-dk)
-    if kt < 1: bebekler(c, 880-550*kt, 880+50*kt, 1.25-.62*kt, 7, 1-.985*kt, t, .08, 0, 12)
+    if kt < 1: bebekler(c, 880-550*kt, 880+50*kt, 1.25-.62*kt, 7, 1-.985*kt, t, .12, 0, 12)
     if git < 1: cocuk(c, 1640+620*git, 760, 2.35, t, 0)
     c.restore()
 def kare_b4(c, t): zemin(c, PETROL); 
