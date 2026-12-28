@@ -219,9 +219,29 @@ Kaynak: Studio Since published (26 Aralık 18:00 TSİ yayın; public ve A/B Runn
 
 **Şahmeran erken karşılaştırma, 48s/7g tablosu değildir:** 28 Aralık 18:25 TSİ civarı (~22s25dk) Since published 162 views, 761 gösterim, %4,9 TO, 1:59 AVD (yaklaşık %40), 2,1 saat, +0 abone; Intro henüz işlenmemiş, A/B sürüyor. Browse 552 / %5,6 /148 /2:05; Suggested 182 /%2,8 /8 /1:05; arama 9/%0/—. ~16s24dk 575 gösterim, 129 views, %4,9, 2:08; +186 gösterim (143 Browse, 39 Suggested, 4 Search net değişimi; diğerleri toplamda değişmedi) ve +33 views; veri işlem düzeltmeleri olabilir. Suggested izleme 8 view örnekleminde düşük, Browse daha iyi, nedenselliğe yetmez. 29 Aralık 20:15 normal 48s kontrolü.
 
+## 28 Aralık 2026 — Pandora ilk 7 gün, Şahmeran ilk 24 saat (20:20–20:27 TSİ civarı)
+
+### Uzun — kesin ilk 7 gün
+
+| Video (ID) | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---:|---:|---:|---|---:|---|---|
+| Pandora (cmn04xaM6vg) | 244 | 5205 | 1,6 | 3:04 | 44,7 | Mitoloji/masal | Felsefe, umut |
+
+Kaynak: Studio Advanced → First 7 days video performance; 21 Aralık 20:00 TSİ yayın, public tarih ve HD/Notices — doğrulandı. İlk 24s ayrı kesin pencere: 136 views / 3510 gösterim / %1,3 TO / 3:12 / %46,4; 2–7. günlerde toplam +108 views ve +1695 gösterim. İlk gün ilk haftanın gösterimlerinin %67,4'ü ve görüntülemelerinin %55,7'si. Önceki 21 uzun video ilk hafta medyanı 278 views; Pandora yaklaşık %12 altında. 6:54 sürede AVD/APV ve Intro güçlüye yakın; TO hedefin altında.
+
+Ek Since published (7 gün civarı, eşit 7g tablosundan ayrı): 244 views, 5205 gösterim, 3:04 AVD, 7,2 saat, +0 abone, 12 beğeni, 1 paylaşım; trafik Browse 741 gösterim / %5,1 / 157 views / 3:54; Suggested 4336 / %0,8 / 53 / 2:26; Search 24 / %4,2 / 2 / 2:40. Browse/Suggested/Search views payı %64,3/%21,7/%0,8; Suggested gösterim payı %83,3. İşlenmiş 0:30 %66,7 (retention kartı 3:03 / %44), abone dışı izlenme süresi %36,3 (view veya gösterim payı değil). Kayan son 48 saatte 10 views; ilk 48s geriye dönük kesin sayı yok. A/B kapak testi 21 Aralık 20:00–26 Aralık 05:56 tamamlandı: %47,7 / %31,8 / %20,4 izlenme süresi payı; YouTube kesin kazanan ilan etmedi, ilk seçenek tüm izleyicilere görünür. Testi veya kapağı değiştirme. Yüksek Suggested gösterimi ve düşük tıklama bu örnekte paket/audience fit sorusu doğuruyor, neden kesin değil.
+
+### Uzun — Şahmeran ilk 24 saat (eşit pencere; 48s/7g değil)
+
+| Video (ID) | Eşit pencere | Görüntüleme | Gösterim | TO % | AVD | APV % | Ana kategori | İkincil tema |
+|---|---|---:|---:|---:|---|---:|---|---|
+| Şahmeran (Qbos1f8vOrI) | İlk 24s | 171 | 816 | 4,9 | 1:59 | 40,3 | Mitoloji/masal | Anadolu halk anlatısı |
+
+Kaynak: Studio Advanced → First 24 hours video performance; 27 Aralık 20:00 TSİ gerçek public yayın. Önceki akşam erken Since published kaydı ayrı. 28 Aralık 20:20–27 TSİ civarı anlık Since published: 172 views, 819 gösterim, %4,9 TO, 1:59, 2,2 saat; Browse 595 gösterim/%5,4/156 views/2:00, Suggested 191/%3,1/9/1:12, Search 13/%7,7/1/5:06, kanal sayfaları 14/%7,1/1/0:02. 18:25'e göre +58 gösterim/+10 views; Browse +43 gösterim ve Suggested +9, Search +4, kanal sayfası +2. İlk 30s daha önce işlenmemiş, kesin değer yok; 48s 29 Aralık 20:15'te tekrar. İlk 24s gösterimi önceki 19 uzun video medyanı 3147'nin %26'sı, buna rağmen 171 views yakın tarihteki Truva 88, Kırmızı Başlıklı Kız 94, Pandora 136, Neron 160 gibi örneklerden daha yüksek. 4:57 süreli videonun APV'si hedefin biraz altında; CTR güçlüye yakın. Kısıtlı gösterim ve düşük örneklem nedeniyle tek başına ceza ya da nedensellik kanıtı değil, iki başlık/kapak testi sürüyor.
+
 ## Bekleyen ölçümler — yayınlandığı anda/sonrasında doğrula
 
-- 7g henüz dolmamış uzunlar (27 Aralık 20:23 TSİ): Pandora (cmn04xaM6vg), Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs); ilk 48s kayıtları var. Marcus (l-1NDxz63FY) ilk 7g işlendi. Şahmeran (Qbos1f8vOrI) 27 Aralık 20:00 public, 48s 29 Aralık 20:15, 7g 3 Ocak 20:15; eski özel kopya hariç.
+- 7g henüz dolmamış uzunlar (28 Aralık 20:25 TSİ civarı): Aristoteles (MDPoQ9vSx6o), Son Soru (pdyt33T20RE), Kırmızı Başlıklı Kız (oNeF0O9N_WU), Öldüren Şaka (HKgeP59pkqs); ilk 48s kayıtları var. Marcus (l-1NDxz63FY) ve Pandora (cmn04xaM6vg) ilk 7g işlendi. Şahmeran (Qbos1f8vOrI) 27 Aralık 20:00 public, ilk 24s işlendi; 48s 29 Aralık 20:15, 7g 3 Ocak 20:15; eski özel kopya hariç.
 - Shorts: Marcus Aurelius Bunu Hiç Söylemedi (vGinWqd5TEs) kesin 7g işlendi; Kırmızı Başlıklı Kız Kurttan Nasıl Kaçtı? (QI0cUKYcBrY) 48s işlendi, 7g bekliyor; Medusa’nın Saçı Neden Yılan? (IgiKvsXKZL8) 25 Aralık public, 48s anlık kayıt işlendi, 7g bekliyor. Orfeus (HJjNwHm13RA) erken gizlendi; eşit pencere takibi iptal; kesintiye uğramış public yayın notu yukarıda. Pandora Short (XGqH5t3pFMI) 27 Aralık planı kullanıcı isteğiyle kaldırıldı; hiç public olmadı, ölçüm yok. Diğer yeni yayınlar Studio'dan keşfedilir; planlanmış fakat çıkmamış videonun ölçümü yok.
 - Truva Atı (KwAOw0PTw_U): 26 Aralık 18:00 TSİ public doğrulandı; ilk 24s ve ~48s20dk işlendi; 72s 29 Aralık 18:15, 7g 2 Ocak 18:15 kontrolü. 24/48/72h artışları ayrı (ilk günlerden sonra dağıtımın kesilmesi hipotezi).
 
