@@ -68,3 +68,9 @@ Truva'yı en sevilen yapan görünüşü değil: video gerçekten dört kez dond
 - Toplu öldürme ve yara yakın plan gösterilmez. Bayezid'in ölümünde hastalık ve intihar görüşleri birlikte söylenir, yöntem anlatılmaz.
 - Savaştan önceki mektupların aslı tartışmalı: tırnak içinde söz alınmaz. "Otuz iki fil" yalnız Schiltberger'e bağlanır. "Kanunname" için "Fatih'e ait sayılan" denir.
 - Din karşılaştırması yok; dua ve ibadet kalabalığı, haç gibi okunan direk ve tuğ, darağacı gibi okunan çadır iskeleti küçük boyda taranır.
+
+## v6: sıfırdan kuruluş (28-29 Aralık)
+- **Neden:** v5 on beş ad, dört zaman sıçraması, doruktan sonra dört bölüm; soluk ve portre satırları sonradan yamanmıştı. Kullanıcının annesi "yaşatmıyorsun", kullanıcı "üst üste geliyor" ve "Zweig" dedi, sonra sıfırdan kurma yetkisini verdi.
+- **Ne:** tek kişi (Musa), yaşandığı sırayla, tek iplik: bırakıp gitmek. Belirleyici anlar: tepe · yol · mezar başı · akçe · külah · çamur. Örtmece kalır, güçlenir: izleyici artık örtülen kişiyi tanıyor.
+- **Atılan güzel şeyler (hizmet etmiyor):** Tuna ve ip (B), davullu nedim, Hindistan ve develer, terazi (G03), Şahruh mektubu, Timur'un torunları, Mustafa bölümü, Schiltberger'in dönüşü. Kodları modüllerde durur, filme girmez.
+- **İki soğuk okur (v6 ilk taslak):** ikisi de aynı yerleri güçlü buldu (eve götüren oğul, "Kolay oluyormuş", Yakub). İtirazları: son bölüm uzun · altı yıl kullanılmıyor · ordugâh ve terzi ânı hızlı · "boğdu" sözü finalin boşluğunu dolduruyor · cenazeyi kim getirdi belirsiz. Hepsi ikinci taslakta düzeldi.

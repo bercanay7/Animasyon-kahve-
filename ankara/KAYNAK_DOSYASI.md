@@ -124,3 +124,20 @@ Kronikler kardeşlerin sonunu düz sözle değil, örtülü sözle yazıyor. Bir
 - **F03:** Musa'yı cenazeyle birlikte Mehmed getirtiyor (Keskin s. 901, Öztürk s. 49).
 - **K03:** kaçan beyin dostu Anonim'de "gâyet semenle mevsûf", yani çok şişman.
 - **M01, M02:** mektup ve cevap Ekinci'nin aktarımıyla (s. 97); özgün metin görülmedi, bu yüzden tırnaksız.
+
+## Beşinci okuma: Musa'nın hayatı (28 Aralık; v6'nın omurgası)
+Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâde s. 84 dipnotlarda) · **Kılıç 2012** (tam) · **Anonim Tevârîh** (haz. Çimen 2006, 56b-60b; geç dilli nüsha) · **Keskin** s. 899-901.
+- **Babasıyla esir:** Neşrî: "Mûsâ atasıyla giriftâr olmuşdı" (Kılıç s. 290). Halkokondiles: ordugâh çevresinde dolaşmasına izin verildi (Kılıç dn. 19).
+- **Timur'un verdikleri (Yezdî):** hilat, kemer, kılıç, taşlı sadak, bir deve yükü altın, otuz at; babasının cenazesini Bursa'ya götürsün diye bıraktı (Keskin s. 899). Kılıç'ta 100 at; film "otuz" der.
+- **Kütahya'da bekleyiş:** Timur onu cenazeyle Kütahya'ya, Germiyan beyine gönderdi (Öztürk s. 48; Neşrî); Halkokondiles: orada babasının naaşının bekçisi (Kılıç dn. 5). Mehmed, İsa'yı Ulubad'da yenince mektupla tabutu ve Musa'yı istedi, babasını Bursa'ya gömdü (Öztürk s. 49).
+- **Öteki rivayet:** Âşıkpaşazâde, Oruç, Anonim: Musa, İsa ile Karesi'de çarpışıp bir süre Bursa'da oturdu, Süleyman gelince Karaman'a kaçtı. Film Neşrî'yi izler; açıklamada not.
+- **İsa dört kez yenildi** (Öztürk s. 50-51).
+- **Mehmed'e verdiği söz:** izni Musa istedi; Rumeli'de bey olursa parayı ve hutbeyi Mehmed'in adına yaptıracaktı, sözünü tutmadı (Öztürk s. 51-52). Yolda **Karaman beyinin yanında** kaldı (s. 52, dn. 18).
+- **İlk savaşta** beylerin bir kısmı Süleyman'a geçti, Musa yenildi (s. 52). Sakalı yoldurulan Hasan Ağa Musa'ya katıldı, öteki beyler ardından (s. 52).
+- **Akçe:** 813 Edirne; satıcı kataloglarının okuması "موسى بن بایزید" (Musa bin Bayezid), arkada "Edirne'de basıldı, mülkü daim olsun, 813"; 12-13,5 mm, ~1,16 g. Müze örneği: Fitzwilliam Museum, Cambridge (nesne 242634). *Müze sayfası denetim günü açılmadı; kayıt arama özetinden okundu. Teslimden önce bir kez daha bakılacak.*
+- **Beylere güvensizlik:** Süleyman'a sadakat göstermeyenlerin kendisine de ihanet edeceğini düşünüyordu; kimini öldürdü, malını aldı (Öztürk s. 56). Evrenos dönünce oğluyla Mehmed'e haber gönderdi (s. 56-57).
+- **Külah:** Anonim 58b-59a: "tebdil-i câme idüp külâh-ı nemedi ile birâderi askerine dâhil ve kemmiyyet-i sipâhdan âgâh olmagla mahzûn ve münfa'il olup me'yûsen leşkergâhına avdet eyledi." (mahzun, kırgın, umutsuz)
+- **Son gün:** yanında Mihal-oğlu Mehmed ile Timurtaş-oğlu Umur Bey'den başka tanınmış bey kalmadı (Anonim 59a; Öztürk s. 58 üç ad gibi okur): "iki üç bey". Âşıkpaşazâde ve anonimler: "Kaçarken atı çamura çökdi. Musa'nun bir kulı var idi. Derzi Saruca dirlerdi. Musa'nun atı sinirin çaldı. Musa düşdi. Saruca Musa'yı dutdı. Sultan Muhammed'e getürdi."
+- **Karaman beyi yüzünü tanıyordu:** "yüzine bakup mukaddemâ görüşdüginden hakîkat-ı hâle vâkıf olmagla" (Anonim 60b). Kuşatma otuz beş gün.
+- **Süleyman'ın sonu iki türlü:** Neşrî: Musa'nın emriyle; anonimler: köylüler öldürdü, Musa öfkelenip onları evleriyle yaktı (Öztürk dn. 20). Film "kimi kroniğe göre".
+- **Kullanılmadı:** Mehmed'in Musa'nın ardından ağladığı (doğrulanamadı); Dukas'ın yara anlatısı.
