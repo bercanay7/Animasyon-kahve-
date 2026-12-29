@@ -17,18 +17,18 @@ def kA():
     def f(t, S):
         b = Bez(S); b.save(); kamera(b, 960, 540, 1.12); s_a._a1_arka(b); b.restore(); fil_yan(b, 1560, 1130, 1.50, 1, .6, hort=None, agiz=.5, kulak=.5, bas=-.10, t=2., goz=1.15, tohum=2); atli(b, 'bayezid', 350, 1040, .80, 1, .8, 0, 0, sah=.0, at_=dict(bas=-.10, kulak=1., goz=1.2, yele=SIYAH), ifade=dict(bak=(.9, -.6), kas=-.4, cat=-.5, goz=1.3, agiz=.35), bin=dict(pelerin=KOYUY, ruz=.8), t=2.); return b, s_a.L_a1(0.) if hasattr(s_a, 'L_a1') else dict(AKSAM, nok=[]), None
     return ciz(f)
-KOLL = (KIZIL, ISA, MEH, SARI if 'SARI' in globals() else rgb('d9a02a'), rgb('6a2f86'))
 def kB():
-    """boş taht, ona uzanan beş yen"""
+    """yüz yüze iki kardeş, arkada tek taht"""
+    from yardim import yarim, kamera as kam_
     def f(t, S):
-        b = Bez(S); otag_ici(b, rgb('3a1420'), rgb('1f2a4a'), 5, 860); taht(b, 1230, 930, 1.55, h=30); H_ = [((1950, 260), (1640, 330), (1452, 420)), ((1960, 700), (1700, 700), (1512, 660)), ((700, 1130), (800, 930), (968, 780)), ((1560, 1140), (1500, 960), (1392, 870)), ((900, -60), (960, 150), (1096, 330))]
-        for i, P in enumerate(H_): d = np.array(P[2], float)-np.array(P[1], float); kol(b, [tuple(p) for p in P], 150, 100, KOLL[i], h=110+6*i, ten=rgb('e2b088'), els=2.6, manset=ALTIN, a=math.atan2(d[1], d[0]))
-        return b, isik_((-.45, -.70, .55), (1.18, .98, .78), (.30, .26, .30), (.12, .08, .06), [(1230, 520, 420, 900, (.5, .34, .16))], (1230, 420, 1300, ((255, 216, 150), (200, 90, 60), (60, 20, 36)), (0, .45, 1), .7), 1.0, ruz=.3), None
+        b = Bez(S); b.save(); kam_(b, 960, 560, 1.0); otag_ici(b, rgb('4a1626'), rgb('1f2a4a'), 5, 900); taht(b, 960, 1000, 1.18, h=30); b.restore()
+        yarim(b, 'musa', 300, 560, 2.15, 1, .05, uz=760, bak=(.95, .05), goz=1.08, cat=-.55, kas=-.1, agiz=.10); yarim(b, 'mehmed', 1640, 560, 2.15, -1, -.05, uz=760, bak=(.95, .05), goz=1.05, cat=-.35, kas=.1, agiz=0.)
+        return b, isik_((-.30, -.70, .60), (1.16, .98, .80), (.32, .28, .32), (.14, .09, .06), [(960, 640, 420, 900, (.5, .34, .16))], (960, 560, 1200, ((255, 220, 150), (200, 90, 60), (60, 20, 36)), (0, .42, 1), .75), 1.04, ruz=.3), None
     return ciz(f)
 def kC():
     """parmaklığın ardında padişah"""
-    t = 214.6; im = s_f.kare(t, 1.)[..., :3]; return im[60:60+855, 0:1520]
-O = [bas_('kapak_A.jpg', kA(), [[('OSMANLI', KREM)], [('BİTTİ', SARI_)]], 46, 196, 188, .98, guc=.85), bas_('kapak_B.jpg', kB(), [[('5 KARDEŞ', KREM)], [('1 TAHT', SARI_)]], 46, 196, 182, .98), bas_('kapak_C.jpg', kC(), [[('PADİŞAH', KREM)], [('ESİR', KIZ)]], 46, 196, 182, .98)]
+    import film; im = film.kare(197.75, 1.)[..., :3]; return im[60:60+855, 0:1520]
+O = [bas_('kapak_A.jpg', kA(), [[('OSMANLI', KREM)], [('BİTTİ', SARI_)]], 46, 196, 188, .98, guc=.85), bas_('kapak_B.jpg', kB(), [[('TEK ', KREM), ('TAHT', SARI_)]], 352, 188, 186, .98, guc=.8), bas_('kapak_C.jpg', kC(), [[('PADİŞAH', KREM)], [('ESİR', KIZ)]], 46, 196, 182, .98)]
 if len(sys.argv) > 2:
     ust = np.hstack([cv2.resize(o, (800, 450), interpolation=cv2.INTER_AREA) for o in O]); z = np.full((130, ust.shape[1], 3), 24, np.uint8)
     for i, o in enumerate(O): z[18:112, 40+i*800:208+i*800] = cv2.resize(o, (168, 94), interpolation=cv2.INTER_AREA); z[30:98, 260+i*800:380+i*800] = cv2.resize(o, (120, 68), interpolation=cv2.INTER_AREA)

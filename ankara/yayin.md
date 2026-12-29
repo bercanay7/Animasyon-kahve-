@@ -89,7 +89,7 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 
 ## Kapaklar
 - Asıl: `kapak/kapak_A.jpg`, yazısı "OSMANLI BİTTİ"
-- İkinci: `kapak/kapak_B.jpg`, yazısı "5 KARDEŞ 1 TAHT"
+- İkinci: `kapak/kapak_B.jpg`, yazısı "TEK TAHT"
 - Üçüncü: `kapak/kapak_C.jpg`, yazısı "PADİŞAH ESİR". Üçü de YouTube'un "Test ve karşılaştır" aracına konabilir.
 
 ## Yükleme adımları

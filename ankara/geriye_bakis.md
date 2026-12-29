@@ -23,3 +23,11 @@
 - **Yüzün üstünden geçen geçiş yüzü parçalar.** Araya bir cisim girer: tente iner, yelken olup gider. Karışarak geçen iki yer de böyle düzeldi (gece örtü gibi iner, toz bulutu iniş anını saklar, akçe gibi dönen yüz).
 - **Kardeşlerin rengini başkası giyemez.** Karaman beyi yeşil, Timur'un oğulları beş renk, Bizans'ın kolu mordu. Renk kimlikse filmin geri kalanı o renkleri kullanmaz.
 - **Ad bir kez söylenir, ekranda durursa kalır.** Beş kardeşi yalnız kulakla ayırmak zordu; okulda ve haritada adları yazınca çözüldü.
+
+## v6: sıfırdan kurmanın dersleri (28-29 Aralık)
+- **Yamayarak kurtarmak daha pahalıydı.** "Duygu yok, üst üste geliyor" eleştirisine önce soluk, portre ve ek cümleyle cevap verildi; film uzadı ama kimseye bağlanılmadı. Çözen şey tek kişiyi seçip on beş adı ikiye indirmekti. Ders: eleştiri "kimin hikâyesi" sorusuna değiyorsa metin baştan yazılır, sahne sonra konuşulur.
+- **Bağ olaydan değil, tekrar eden küçük işaretten geliyor.** Bırakıp gidenin yerinde teyelli boş bir iz kalır; aynı iki atlı tahtırevan üç kez geçer; kuşağı bağlayan ağabey sonra karşısına çıkar. Hiçbiri sözde açıklanmaz.
+- **Eski sahne yeni saate eşlenerek kullanıldı.** Her parça kendi eski saatinde çalışır, kurgu onu yeni söze tek düze kübikle bağlar. Bedeli: eşleme eski zamanı fazla ileri taşırsa eski filmin geçişi içeri sızar (başlık sayfası bir anda nehre dönüyordu). Parçanın sonunda eski zaman durdurulur, akmaya bırakılmaz.
+- **Önbellek anahtarı yalnız ad olunca iki sahne birbirinin katmanını kullandı.** Tek kareye bakınca kusur görünmüyordu, sırayla çizilince çıkıyordu. Anahtara modül, işlev ve ölçü girdi. Ders: tek karelik deneme yetmez, her kesimde birkaç kare aynı süreçte sırayla çizilir.
+- **Yazı ekranda okunacak kadar durmalı.** Başlık ve yer levhası bitince hemen kapanıyordu. Yazı biten yerde en az bir buçuk saniye bekler.
+- **Boş kalan kareyi süsleme, sözü göster.** Kanun sayfası iki saniye boştu; "O kelime sonunda bir kanuna girdi" denirken kelimenin üstündeki yama sökülüp düşüyor. Boşluk filmin en açık görüntüsü oldu.
