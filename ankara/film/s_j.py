@@ -73,7 +73,7 @@ def j1(b, t, bosl=False):
         b.restore(); None
     if on_ek(t): o_ = T_('J02', 'Önüne'); k_ = sm(t, o_-.75, o_-.36)*(1-sm(t, o_+.62, o_+1.05)); hk = (lerp(1070, kx-104, k_), lerp(742, 762, k_)); b.save(); b.kirp(dik(0, -200, 1920, 776+90*k_)); kol(b, [(1130, 670), (lerp(1210, (1130+hk[0])/2+70, k_), lerp(800, 812, k_)), hk], 94, 59, MUS, h=112, ten=KIM['musa']['y']['ten'], els=2.1); b.restore()
     if True: e = sm(t, t_lok()-.45, t_lok()-.02); w = lerp(0, 1, lok)*(1-sm(t, t_lok()+.7, t_lok()+1.3)); hx, hy = lerp(lerp(EX+150, EX+70, e), EX-6, w), lerp(lerp(900, 742, e), 640, w); (b.parca(serit(ornek([(hx-26, hy-26), (hx-44, hy-40), (hx-56, hy-30)], 8), 13), rgb('55802c'), 'kadife', 118, 6, 6) if t_lok()-.02 < t < t_lok()+.42 else None); b.save(); b.tasi(DX, 0); b.kirp(dik(-200, -200, 2200, lerp(776, 1080, sm(t, t_lok()-.52, t_lok()-.14)))); dx, dy = EX+lerp(190, 200, e), lerp(850, 764, e); b.parca(daire(dx-6, dy-2, 45), KIM['evrenos']['kaf'], 'kadife', 104, 14, 9); kol(b, [(EX+130, 700), (dx-10, dy), (hx, hy)], 82, 52, KIM['evrenos']['kaf'], h=112, ten=KIM['evrenos']['y']['ten'], els=1.9); b.restore()
-    adlik(b, 'Musa', 960, 902, MUS, acik_(t, z_('J01')+.15, z_('J01')+2.6), 50); adlik(b, 'Evrenos', Y_(EX)+(0 if YT[0] is None else 235), 866 if YT[0] is None else 392, rgb('4b5a50'), acik_(t, ev-.1, T_('J01', 'numarası')+.2), 46)
+    adlik(b, 'Musa', 960, 902, MUS, acik_(t, z_('J01')+.15, z_('J01')+2.6), 50); adlik(b, 'Evrenos', Y_(EX)+(0 if YT[0] is None else 6), 866, rgb('4b5a50'), acik_(t, ev-.1, T_('J01', 'numarası')+.2), 46)
     b.restore(); return cx, cy, cz
 minder_ot = s_i.minder_ot
 def kapakli_ust(b, x, y, w, acik): b.save(); b.tasi(x+60*acik, y-10-230*acik); b.don(.5*acik); b.kat(1-sm(acik, .7, 1.)); g = egri([(-w*.92, 0, 's'), (-w*.86, -44), (-w*.40, -84), (0, -94), (w*.40, -84), (w*.86, -44), (w*.92, 0, 's'), (0, 8)]); b.parca(g, rgb('c98a48'), 'sirma', 96, 40, 26); b.kordon(egri([(-w*.92, 0), (0, 8), (w*.92, 0)], False), ALTIN, 8, h=4); b.parca(daire(0, -104, 13), ALTIN, 'sirma', 110, 9, 9); b.restore(); b.restore()
@@ -241,7 +241,7 @@ def j_sahne(t, S, k=None):
     k = k or (kam4(t) if t < s_('J05')+3. else kamj(t)); ac = acil_(t) if t > z_('J05')-2 else 1.; dg = dog_(t); A, uc = zemin(S, k, t, max(ac, 1-gec_(t)), dg, dikis_(t)); U = Bez(S, saydam=True); U.save(); kur(U, k); gc = gec_(t)*(1-sm(ac, 0, .3))
     if gc > 0: U.kat(gc); yildizlar(U, 150, 9, 640, t=t, x0=900, x1=2900); U.restore()
     if t > z_('J06')+1.: tahtta(U, t, 'mehmed', yay(t, T_('J06', 'tahta')-.9, T_('J06', 'tahta')-.2, .9), sm(t, T_('J06', 'tahta')-.05, T_('J06', 'tahta')+.35), ifade={'goz': kirp_goz(t, 417.2, 420., 423.2), **sessiz_bak()})
-    yk_ = YT[0] is not None and YT[0] > y0('J07')+.2; yama_yakin(U) if yk_ else yama_gunes(U, t, ln(t, s_('J06')-.65, s_('J06')+.30), sm(t, z_('J08')-.5, z_('J08')-.2) if YT[0] is None else 0.); igne_j(U, t, uc) if t > z_('J06')-1 else None
+    yk_ = YT[0] is not None and y0('J07')+.2 < YT[0] < y0('K01')+2; yama_yakin(U) if yk_ else yama_gunes(U, t, ln(t, s_('J06')-.65, s_('J06')+.30), sm(t, z_('J08')-.5, z_('J08')-.2) if YT[0] is None else 0.); igne_j(U, t, uc) if t > z_('J06')-1 else None
     if t > z_('J07')-1.4: U.kat(sm(t, z_('J07')-1.4, z_('J07'))); canli(U, t, k); U.restore()
     U.restore(); return A, U
 def sessiz_kip():
