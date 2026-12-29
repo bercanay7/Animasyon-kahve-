@@ -16,7 +16,7 @@ def harita(H):
         if t >= x[-1]: return float(y[-1]+(t-x[-1])*max(.0, min(1., m[-1])))
         i = min(n-2, bisect.bisect_right(x.tolist(), t)-1); s = (t-x[i])/h[i]; return float((1+2*s)*(1-s)**2*y[i]+s*(1-s)**2*h[i]*m[i]+s*s*(3-2*s)*y[i+1]+s*s*(s-1)*h[i]*m[i+1])
     f.H = H; return f
-n_oda5_k = (700, 592, 1058, 812)                                                          # beş kardeşin odasında açık kitabın yeri (son kare)
+n_oda5_k = (700, 601, 1058, 802.4)                                                          # beş kardeşin odasında açık kitabın yeri (son kare)
 P = []                                                                                     # [ad, başlangıç, kaynak, geçiş, süre]
 def eski(ad, bas, H, gec=None, sure=0., mod=None): h = harita(H); P.append((ad, bas, ('eski', h, mod), gec, sure))
 def yeni(ad, bas, modul, gec=None, sure=0., f='sahne'): P.append((ad, bas, ('yeni', modul, f), gec, sure))
@@ -72,7 +72,7 @@ yeni('dil', y0('K09')-1.35, 'n_dil', 'erit', .8)
 # ---- L. Oda
 eski('taht', y0('M02')-1.6, [(y0('M02')-1.6, k('M02', 'Bir')-.62), (K('M02', 'ülkeye'), k('M02', 'Bir')+.02), (K('M02', 'iki'), k('M02', 'Bir')+.30), (K('M02', 'sığmaz', True), k('M02', 'sığmaz')-.10), (K('M02', 'Belki'), k('M02', 'sığmaz')+.05), (K('M02', 'Ama')-.10, ES('M02')+.25), (K('M02', 'Ama')+.95, ES('M02')+1.31), (y1('M02')+4., ES('M02')+1.45)], ('dal', dict(k=(790, 200, 1130, 540))), .9)
 yeni('oda5', K('M02', 'Ama')+.98, 'n_oda5')
-eski('kanun', y0('O01')-.15, [(y0('O01')-.15, EB('O01')-.1), (y0('O01')+1.5, EB('O01')+.7), (K('O01', 'Mehmed'), k('O01', 'Mehmed')), (y1('O01'), ES('O01')), (y1('O01')+1., ES('O01')+.5)], ('dal', dict(k=n_oda5_k)), 1.1)
+eski('kanun', y0('O01')-.15, [(y0('O01')-.15, EB('O01')+.33), (y0('O01')+1.5, EB('O01')+.9), (K('O01', 'Mehmed'), k('O01', 'Mehmed')), (y1('O01'), ES('O01')), (y1('O01')+1., ES('O01')+.5)], ('dal', dict(k=n_oda5_k)), 1.1)
 eski('turbe', y0('O04')-1.4, [(y0('O04')-1.4, EB('O04')-1.4), (y0('O04'), EB('O04')), (K('O04', 'Murad'), k('O04', 'Murad')), (K('O04', 'Musa'), k('O04', 'Süleyman')), (K('O04', 'Pencere'), k('O04', 'Pencere')), (y1('O04'), ES('O04')-.5), (y1('O04')+1., ES('O04')+.3)], 'savur', .7)
 yeni('yakub', y0('O08')-1.6, 'n_yakub', ('dal', dict(k=(1490, 345, 1775, 585))), 1.0)
 eski('cadir', y0('O09')-.9, [(y0('O09')-.9, EB('L04')-1.), (K('O09', '"Çadıra'), k('L04', 'Çadıra')), (y1('O09'), ES('L04')), (y0('O10'), EB('L05')), (y1('O10'), ES('L05')-.1), (y1('O10')+2., ES('L05')+.02)], 'erit', .45)

@@ -145,8 +145,8 @@
 - K04 E Dedesi Murad yirmi dört yıldır mezardaydı.
 - K05 E Murad'ı anlatırken o kelimeyi rahatça söylemiştim. Öldürdüler, dedim. Çünkü onu düşman öldürmüştü.
 - K06 E Ama sıra kardeşlere gelince, İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
-- K07 E Savaşta fil bir kelimeyi bastırmıştı, sen tamamladın. Üç kez de ben bastırdım, her seferinde en güzel resmi çizdim. Belki anladın. Ama sormadın.
-- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman için o sözü ben buldum, çünkü kimi kroniğe göre emri veren Musa'ydı. Onu sana sevdirmiştim, söylemeye dilim varmadı.
+- K07 E O kelimeyi üç kez örttüm, üstüne her seferinde en güzel resmi çizdim. Savaşta filin sesi bir kelimeyi yarıda kesince sen tamamlamıştın. Bunu belki anladın, ama sormadın.
+- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman için o sözü ben buldum, çünkü kimi kroniğe göre emri veren Musa'ydı. Beylerini öldürttüğünü söylemiştim. Sıra kardeşine gelince sustum. Musa'yı sana sevdirmiştim, söylemeye dilim varmadı.
 - K11 E Kolay oluyormuş.
 
 ## L. Oda

@@ -22,9 +22,10 @@ def perde(A, B, u, t, S):
 
 def pencere(A, B, u, t, S, k=(793, 84, 1210, 440), geri=True, rad=0):
     """A, B'nin içindeki bir pencereye çekilir (kamera geri çıkar). k: pencerenin B'deki yeri (1920x1080)."""
-    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; x0, y0_, x1, y1_ = [q*S for q in k]; u = _s(u); bw, bh = x1-x0, y1_-y0_; Z = max(w/bw, h/bh); z = math.exp(math.log(Z)*(1-u)); f = (z-1)/(Z-1); mx, my = (x0+x1)/2, (y0_+y1_)/2      # z=Z iken pencere kareyi doldurur
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; x0, y0_, x1, y1_ = [q*S for q in k]; u = _s(u); bw, bh = x1-x0, y1_-y0_; Z = max(w/bw, h/bh); z = math.exp(math.log(Z)*(1-u)); f = (z-1)*Z/((Z-1)*z); mx, my = (x0+x1)/2, (y0_+y1_)/2      # z=Z iken pencere kareyi doldurur
     cx, cy = lerp(w/2, mx, f), lerp(h/2, my, f); M = np.float32([[z, 0, w/2-cx*z], [0, z, h/2-cy*z]]); o = cv2.warpAffine(B, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    r = max(bw/w, bh/h)*z; N = np.float32([[r, 0, (mx-cx)*z+w/2-w*r/2], [0, r, (my-cy)*z+h/2-h*r/2]]); a = cv2.warpAffine(A, N, (w, h), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    Xc, Yc = (mx-cx)*z+w/2, (my-cy)*z+h/2; r = 2*max(max(min(bw*z/2, Xc), min(bw*z/2, w-Xc))/w, max(min(bh*z/2, Yc), min(bh*z/2, h-Yc))/h)      # pencere kareyi doldururken resim tam ölçüsüne iner, sonda sıçramaz
+    N = np.float32([[r, 0, Xc-w*r/2], [0, r, Yc-h*r/2]]); a = cv2.warpAffine(A, N, (w, h), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     m = np.zeros((h, w), np.float32); p0 = (int((x0-cx)*z+w/2), int((y0_-cy)*z+h/2)); p1 = (int((x1-cx)*z+w/2), int((y1_-cy)*z+h/2)); cv2.rectangle(m, p0, p1, 1., -1); q = max(1, int(3*S*z)); m = cv2.blur(m, (q, q)); m = (m*(1-sm(u, .80, 1.)))[..., None]; return (o*(1-m)+a*m+.5).astype(np.uint8)
 def dal(A, B, u, t, S, k=(793, 84, 1210, 440)):
     """Tersi: kamera A'nın içindeki bir yere dalar, orada B vardır."""
