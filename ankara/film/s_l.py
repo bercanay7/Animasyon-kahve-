@@ -177,7 +177,7 @@ def yakub_(b, t, u4):
     if not sag: kx, ky = 3830, 800+5*math.sin(e)+300*(1-kf); n_ = max(.42, abs(yo)); kol(b, [(X-220*n_, 730), (lerp(X-250*n_, 4040, kf), lerp(965, 930, kf)), (lerp(X-150*n_, 3912, kf), lerp(1150, 792+5*math.sin(e), kf))], 128, 82, YAK, h=66, ten=KIM['yakub']['y']['ten'], els=2.3, a=3.1, manset=rgb('2f6f7a')); kova(b, kx, ky+30, 1.02, .04*math.sin(e))
     else:
         for z in (-1, 1):                                                                 # iki avuç su yüze, sonra yaka
-            hx = X+z*lerp(150, 62, av)+14*(1-av); hy = lerp(1130, Y+42, av); hx, hy = lerp(hx, X+18+z*58, yk), lerp(hy, 660+6*math.sin(t*13)*z, yk); ek = max(.42, abs(dn)) if t < don_+.26 else 1; hx = X+(hx-X)*ek; kol(b, [(X+z*225*ek, 760), (X+z*250*ek, 960), (hx, hy)], 124*ek, 80, YAK, h=100, ten=KIM['yakub']['y']['ten'], els=2.35, a=-1.57-z*.25, tut=yk > .5, manset=rgb('2f6f7a'))
+            hx = X+z*lerp(150, 62, av)+14*(1-av); hy = lerp(1130, Y+42, av); hx, hy = lerp(hx, X+18+z*58, yk), lerp(hy, 660+6*math.sin(t*13)*z, yk); ek = max(.42, abs(dn)) if t < don_+.26 else 1; hx = X+(hx-X)*ek; kol(b, [(X+z*225*ek, 760), (X+z*250*ek, 960), (hx, hy)], 124*ek, 80, YAK if YT[0] is None else kar(YAK, SIYAH, .15), h=100, ten=KIM['yakub']['y']['ten'], els=2.35, a=-1.57-z*.25, tut=yk > .5, manset=rgb('2f6f7a'))
         q = t-w1+.12
         if 0 < q < 1.1: r = _r(341); damla(b, [(X+(a:=r.uniform(-1.3, 1.3))*150*(.5+q), Y+30-r.uniform(60, 260)*q+620*q*q, (1-q/1.1)*r.uniform(.6, 1.4)) for _ in range(22)], 9)
 def serit_isik(t, cam):
@@ -259,13 +259,14 @@ def l5(b, t):
         q = t-A-.42; gz = .15+.7*sm(q, .3, .42)-1.6*sm(q, 1.0, 1.14)+1.5*sm(q, 1.7, 1.84); atli(b, 'bayezid', 0, 762, .92, 1, 0, 0, at_=dict(bas=.06+.05*hu, boyun=.05+.10*math.sin(t*1.3), kulak=.4, goz=1.*kirp_goz(t, A+1.7), kuyruk=.3*hu, yele=SIYAH), ifade=dict(bak=(gz, .1), kas=.45, cat=.35, goz=1.05*kirp_goz(t, A+1.3, A+2.9)), bin=dict(pelerin=KOYUY, ruz=.6), t=t)
     b.restore(); b.restore()
 def l5_isik(t): return TURUN
+KES_C = .62                                                                           # küçük çadırdan büyüğüne eriyerek değil, atılıp keserek geçilir
 def sahne(t, S):
     Tg, Tl, Tb, T5 = T_goz(), T_l4(), T_boya(), T_l5(); b = Bez(S)
     if t < Tg-.35: l1(b, t); return b, l1_isik(t), None
     if t < Tg+.15:                                                                        # otağın duvarı kareyi doldurur
         l1(b, t); f = Bez(S, saydam=True); cam = serit_ciz(f, t); a = sm(t, Tg-.35, Tg+.15); b.kat(a); b.koy(f.resim(), 0, 0, S); b.restore(); return b, harman(l1_isik(t), serit_isik(t, cam), a), None
-    if t < Tl+.42: cam = serit_ciz(b, t); return b, serit_isik(t, cam), None
-    if t < Tl+.80: serit_ciz(b, t); f = Bez(S, saydam=True); l4(f, t); b.kat(sm(t, Tl+.42, Tl+.78)); b.koy(f.resim(), 0, 0, S); b.restore(); return b, KOS, None
+    if t < Tl+.42 or (YT[0] is not None and t < Tl+KES_C): cam = serit_ciz(b, t); return b, serit_isik(t, cam), None
+    if t < Tl+.80 and YT[0] is None: serit_ciz(b, t); f = Bez(S, saydam=True); l4(f, t); b.kat(sm(t, Tl+.42, Tl+.78)); b.koy(f.resim(), 0, 0, S); b.restore(); return b, KOS, None
     if t < Tb: l4(b, t); return b, l4_isik(t), None
     if t < T5:
         cam = l4_cam(t); l4(b, t, atli_=False); g = Bez(S); l4(g, t, True, False); m, o = boya_alan(t, S, cam); A = karistir(b.dizi(), g.dizi(), m); A[0] = np.clip(A[0].astype(np.float32)*(1-.30*o[..., None]*np.array([.35, .8, 1., 0], np.float32)), 0, 255).astype(np.uint8)     # ıslak ön kenar koyudur

@@ -34,7 +34,7 @@ def yol_(b, t):
     uc(b, t)
     if el >= .02:                                                                           # perdeyi tutan kol, kumaşın önünde
         C = KIM['musa']; sx_, sy_ = -262+.07*0+66*1.02*1.02, KY_+44-396*1.02; o = lambda p, q: (lerp(p[0], q[0], el), lerp(p[1], q[1], el)); kol(b, [(sx_, sy_), o((sx_+34*1.02, sy_+66*1.02), (sx_+44, sy_+100)), o((sx_-22*1.02, sy_+120*1.02), (ELX-16, ELY-4))], 56, 38, C['kaf'], h=104, ten=C['y']['ten'], els=1.3, a=None if el < .5 else 1.1)
-    a_ = .55+.45*sm(t, T+4, y0('F05')); y_ = 1-.7*sm(t, K5('eve'), K11('Bence')); sis(b, t, KY_+8, 1.0, .42*a_*y_, 8, 26., 440, h=150, x0=-1900, ad=470); sis(b, t+9, KY_+120, 1.5, .46*a_*y_, 7, 34., 470, h=156, x0=-1900, ad=560); b.restore()
+    a_ = .55+.45*sm(t, T+4, y0('F05')); y_ = 1-sm(t, K5('eve'), K11('Bence')-.3); sis(b, t, KY_+8, 1.0, .42*a_*y_, 8, 26., 440, h=150, x0=-1900, ad=470); sis(b, t+9, KY_+120, 1.5, .46*a_*y_, 7, 34., 470, h=156, x0=-1900, ad=560); b.restore()
     b.boya(dik(-60, 600, 1980, 1140), (226, 224, 230), .42*a_*y_, 70)
 def isik_y(t):
     """'Yol uzundu': bir gün bir gece geçer, sonra açılışın sabahı."""
