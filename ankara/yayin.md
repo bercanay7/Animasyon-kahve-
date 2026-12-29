@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 16:11 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 16:25 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -106,5 +106,8 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 16:01'de gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
+6. Bitiş ekranı: film 16:11'de kararır, ardından bu iş için çizilmiş küçük bir kapanış gelir. İki öğe ekle:
+   - **Abone ol**: 16:15'ten sona kadar. Kırmızı düğmenin tam üstüne koy.
+   - **Video** ("İzleyiciye en uygun"): 16:20'den sona kadar. Soldaki kesik çizgili boş çerçevenin içine koy; çerçeveden büyük kalırsa küçült.
+   16:11'den önceye hiçbir şey koyma: filmin son sözü 16:01'de, cevabı izleyici kendi veriyor.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

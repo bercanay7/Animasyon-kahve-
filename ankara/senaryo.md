@@ -169,3 +169,7 @@
 - O11 E Kaça patladı dersen, o geceye dönelim. Musa'yı kardeşine getirdiler. O gece onu...
   - RESİM: J11'in karesi; bu kez geçiş yok, örtü yok. İğne satırın sonunda durur.
 - O06 E Bu sefer sen söyle.
+
+## Kapanış kartı (film bitip karardıktan sonra; saate girmez, ayrı çizilir)
+Söz: "Geriye bir düğme kaldı, o da sende. Zaman Kuryesi'ne abone ol, sana bir soru daha getireyim."
+Resim: boyasız bezde tepeler, güneşin yerinde kırmızı bir düğme; dört ipliği dört kardeşin rengi, yan yana durur. Kurye atıyla gelir, mektubu boş çerçeveye uçar, içinden soru işareti çıkar. Dosyalar: `film/n_kapanis.py`, `ses/kapanis_ses.py`, `film/kapat.py`.
