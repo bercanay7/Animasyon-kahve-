@@ -113,14 +113,23 @@ def donus(b, t):
     X = xm(q2)-150-1250
     for i, s in enumerate(SOZL): (yazi(b, s, X+(205, 620, 1040)[i], 900, 124, rgb('3a2430'), sm(t, T_s(i)-.12, T_s(i)+.62), 'atlas', 40, tohum=i) if t > T_s(i)-.2 else None)
     dus = sm(t, KD('umutsuz')-.1, KD('umutsuz')+.8); boydan(b, 'musak', x, 1000, 1.0, 1, ifade=dict(bak=(.55, lerp(.35, .95, dus)), goz=lerp(.85, .55, dus)*kirp_goz(t, a+1.3, KD('üç')), kas=.55, cat=-.35), t=t, faz=(x-520)/45., yur=.55, kol1=((-16, 82), (14, 148)), kol2=((14, 82), (40, 146)), bas=lerp(.12, .26, dus), egil=.03+.03*dus); b.restore()
+def T_ge(): return KD('Kronik')-.12                                                       # önünden geçen nöbetçi kareyi örter, geniş yol açılır
+def nobetci(b, x, y, s, yon, t, i, **k):
+    yk = dict(sakal=[rgb('2a1c18'), rgb('6a4a30')][i % 2], sakalt=['kisa', 'top'][i % 2], sboy=.5, biyik=1.1, ten=[rgb('c08a5c'), rgb('d6a274')][i % 2], en=1.02, burun=1.05, tohum=170+i); yk.update(k); b.save(); b.tasi(x, y+7*abs(math.sin(t*6.+i))); b.olc(yon, 1); bust(b, 0, 0, s, 1, MEH, None, None, cap=kar(MEH, FIL, .5), kusak=HARDAL, uz=760, tohum=170+i); yuz(b, 0, 0, s, a=.03*math.sin(t*6.+i), **yk); b.save(); b.olc(s); kulah(b, -4, -62, kar(MEH, KEMIK, .3), rgb('4a3222'), uc=.7, en=100); b.restore(); b.restore()
+def yakin_don(b, t):
+    """Kimse onu tanımadı: başı önde yürür, yanından geçenler dönüp bakmaz."""
+    a, e = T5(), T_ge(); u = t-a; cx = 1500+190*u; b.save(); b.tasi((960-cx)*.03, 0); bas(b, 'dogok', _dg, pay=200); b.restore(); b.save(); kamera(b, cx, 560, 1.30); gen(b, 'geuz', _gu, 4400, 1300, .7, -200, 0); b.restore(); f = t*6.1
+    x = lerp(2250, -420, ln(t, a+.15, e+.55)); nobetci(b, x, 470, 1.12, -1, t, 0, bak=(.8, -.05), goz=.95, kas=.1, agiz=.10*abs(math.sin(t*9)))
+    yarim(b, 'musak', 930+10*math.sin(f), 455+13*abs(math.sin(f)), 1.36, 1, .035*math.sin(f)+.06, uz=760, bak=(lerp(-.6, .45, sm(t, a+.9, a+1.3)), .75), kas=.6, cat=-.35, goz=.74*kirp_goz(t, a+1.45), gul=-.35)
+    x = lerp(3300, 930, ln(t, e-.95, e)); nobetci(b, x, 380, 2.9, -1, t, 1, bak=(.8, 0), goz=.95, kas=.1)
 DO_L = isik_((.46, -.66, .56), (.66, .74, 1.02), (.22, .26, .40), (.06, .06, .10), [], (1480, 210, 1300, ((160, 170, 220), (104, 124, 200), (24, 32, 80)), (0, .28, 1), .5), 1.16, ruz=.35, parla=.8)
 def _c(f, L):
     def g(t, S, *a): b = Bez(S); f(b, t, *a); return np.asarray(isikla(b, L(t, *a) if callable(L) else L, t, S))
     return g
-C1, C2, C3, C4, C5, C6 = _c(giy, GIY_L), _c(ordu, OR_L), _c(gecit, GEC_L), _c(ates_basi, lambda t, ik: ates_L(ik, t)), _c(yesil, YES_L), _c(donus, DO_L)
+C7 = _c(yakin_don, DO_L); C1, C2, C3, C4, C5, C6 = _c(giy, GIY_L), _c(ordu, OR_L), _c(gecit, GEC_L), _c(ates_basi, lambda t, ik: ates_L(ik, t)), _c(yesil, YES_L), _c(donus, DO_L)
 def erit(A, B, u): u = sm(u); return (A*(1-u)+B*u).astype(np.uint8)
 def kare(t, S=1.):
-    P = [(T1(), .55, 'karart'), (T2(), .6, 'erit'), (T3(), .5, 'erit'), (T_ate(), .5, 'erit'), (T4(), .9, 'perde'), (T5(), .9, 'erit')]; F = [lambda: C1(t, S), lambda: C2(t, S), lambda: C3(t, S), lambda: C4(t, S, 0), lambda: C4(t, S, 1), lambda: C5(t, S), lambda: C6(t, S)]
+    P = [(T1(), .55, 'karart'), (T2(), .6, 'erit'), (T3(), .5, 'erit'), (T_ate(), .5, 'erit'), (T4(), .9, 'perde'), (T5(), .7, 'erit'), (T_ge(), 0, '')]; F = [lambda: C1(t, S), lambda: C2(t, S), lambda: C3(t, S), lambda: C4(t, S, 0), lambda: C4(t, S, 1), lambda: C5(t, S), lambda: C7(t, S), lambda: C6(t, S)]
     for i, (q, d, ne) in enumerate(P):
         if t < q: return F[i]()
         if t < q+d: u = (t-q)/d; A, B = F[i](), F[i+1](); return gecisler.perde(A, B, u, t, S) if ne == 'perde' else erit(A, B, u)

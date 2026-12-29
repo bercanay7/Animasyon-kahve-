@@ -78,11 +78,14 @@ def karart(A, S, k, acil, kapsam=1.):
     if acil >= 1: return A
     h, w = A[0].shape[:2]; N = _hucre(); z = k[2]*S; M = np.float32([[8*z, 0, w/2-k[0]*z], [0, 8*z, h/2-k[1]*z]]); n = cv2.warpAffine(N, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); X, Y = np.meshgrid((np.arange(w, dtype=np.float32)-w/2)/z+k[0], (np.arange(h, dtype=np.float32)-h/2)/z+k[1]); yk = np.clip((acil*4300-380-np.hypot(X-GX, (Y-880)*1.5)-(n-.5)*700)/150., 0, 1); gk = np.clip((acil*4300-np.hypot((X-GX)*.7, (Y-900)*1.6))/1300., 0, 1); sr = np.interp(X[0], [p[0] for p in SIRT], [p[1] for p in SIRT])[None]; m = np.where(Y < sr-8, gk*gk*(3-2*gk), yk)[..., None]; C = A[0].astype(np.float32); g = C[..., :3].mean(-1, keepdims=True)
     G = (C[..., :3]*.35+g*.65)*np.array((.46, .62, 1.04), np.float32); C[..., :3] = C[..., :3]*m+np.clip(G*.72, 0, 255)*(1-m)*kapsam+C[..., :3]*(1-m)*(1-kapsam); A = list(A); A[0] = np.clip(C, 0, 255).astype(np.uint8); return A
+k_YA = (1780, 700, 2420, 1010)
 def zemin(S, k, t, acil=1., gunesu=1., dikis=(1., 1., 1.), turuncu=0., erg=0., cerceve=True, sofra=1., kabar=None, catlakli=True, gunes_y=None):
     """Ülkenin yeri göğü (beş dizi). k: (cx, cy, z). gunesu: güneşin doğuşu 0-1. dikis: üç yarığın dikilişi."""
     b = Bez(S); b.save(); kur(b, k); bolge(b, 'ugok', _u_gok, 0, 0, UW, 1000, .6); (bolge(b, 'ugok2', _u_gok2, 0, 0, UW, 1000, .6, turuncu) if turuncu > 0 else None); gy = lerp(1010, GY, gunesu) if gunes_y is None else gunes_y
+    if k[2] > 2.2: bolge(b, 'ugoky', _u_gok, k_YA[0], k_YA[1]-120, k_YA[2], 1000, 4.)
     if gunesu > 0: gunes(b, GX, gy, GR, sm(gunesu, .55, 1.), .15*t*.1)
     bolge(b, 'uyer', _u_yer, 0, 740, UW, UH, 1.); uc = None
+    if k[2] > 2.2: bolge(b, 'uyery', _u_yer, k_YA[0], k_YA[1], k_YA[2], k_YA[3], 4.)              # yamanın çevresi yakından da keskin
     if catlakli: uc = [catlak(b, i, dikis[i], t) for i in range(3)]
     if erg > 0: bolge(b, 'uerg', _u_erg, 900, 600, UW, 1900, .8, erg)
     if k[2] < .95 or k[1] > 1000: bolge(b, 'usofra', _u_sofra, 2150, 1440, 3430, 2060, 1., sofra)

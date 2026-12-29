@@ -29,5 +29,5 @@ def bos_atli(b, x, y, s, yon, u, col=rgb('f0dfb4')):
     if u <= .01: return
     b.save(); b.tasi(x, y); b.olc(s*yon, s); b.kat(min(1, u)) if u < 1 else b.save(); P = egri(ATLI_P, False); [b.dikis(q, c, 24, 18, w, a, 2.) for q in (P, yol([(-96, 0), (-70, -120), (60, -120), (104, 0)])) for c, w, a in ((SIYAH, 12, .3), (col, 8, 1.))]; b.restore(); b.restore()
 _KEP = lambda c: kulah(c, -4, -44, rgb('7a5c40'), rgb('5a4230'), uc=.50, en=112)
-KIM['musak'] = dict(KIM['musa'], sar=None, bas=lambda c: (c.parca(egri([(-88, -34, 's'), (0, -58), (88, -34, 's'), (84, -8, 's'), (0, -26), (-84, -8, 's')]), MUS, 'bez', 16, 12, 10), _KEP(c)), kaf=rgb('6b523c'), kusak=rgb('4a3a2e'))
+KIM['musak'] = dict(KIM['musa'], sar=None, bas=lambda c: (c.save(), c.tasi(0, -15), c.parca(egri([(-88, -34, 's'), (0, -58), (88, -34, 's'), (84, -8, 's'), (0, -26), (-84, -8, 's')]), MUS, 'bez', 16, 12, 10), _KEP(c), c.restore()), kaf=rgb('6b523c'), kusak=rgb('4a3a2e'))
 KIM['saruca'] = dict(y=dict(sakal=rgb('4a3a30'), sakalt='yok', sboy=.4, biyik=.8, ten=rgb('d2a47c'), en=.86, burun=1.15, goz=.95, tohum=77), bas=lambda c: (c.parca(egri([(-84, -26, 's'), (-70, -92), (0, -122), (70, -92), (84, -26, 's'), (0, -46)]), rgb('8e3b46'), 'kadife', 18, 22, 16), [c.dikis(egri([(-60+30*i, -40), (-40+20*i, -108)], False), KEMIK, 9, 7, 3) for i in range(5)]), kaf=rgb('a99a80'), kusak=rgb('6a4a5a'))

@@ -33,11 +33,14 @@ def k1(b, t, yak=True):
     for i, (x_, s) in enumerate(((40, .80), (1880, .84))): krm_er(b, x_, 1130, s, 1 if x_ < 900 else -1, i+6, t, ifade=dict(bak=(.8, 0), kas=.4*don))
     b.restore()
 PERDE_L = isik_((-.45, -.66, .60), (.86, .74, .80), (.24, .22, .36), (.14, .07, .07), [], (1500, 480, 1300, ((255, 170, 120), (170, 80, 90), (50, 36, 80)), (0, .4, 1), .55), 1.08, ruz=.5, parla=.7)
+def kesme_goz(T):
+    """Bey yüzü okur: bakış satır satır gezer, sonunda kalkar."""
+    a, e = ykel('K03', 'Kimin'), ykel('K03', 'okudu'); return kf(T, (a-.3, (.75, .95)), (a, (.35, .90)), (a+.45, (.90, .92)), (a+.62, (.35, .96)), (a+1.05, (.90, .98)), (a+1.22, (.45, 1.)), (e+.05, (.85, 1.)), (e+.4, (.70, .10)), (9e9, (.70, .10)))
 def kesme(b, t):
     """Tek kesme: örtülü tabut ve feneri tutan yüz. Yüzü açılmaz."""
-    q = t-T_kes(); b.parca(tum(), rgb('2a2230'), 'kadife', 0, 1, 0); [b.kivrim([(x, -40), (x+20*math.sin(i), 500), (x-10, 1100)], 90, 26) for i, x in enumerate(range(-20, 2000, 170))]; b.kordon(egri([(-60, 46), (960, 84), (1980, 46)], False), ALTIN, 12, h=6); tr = 1.6*math.sin(t*23)*(q > .35)
+    q = t-T_kes(); T = YT[0]; yk = sm(T, ykel('K03', 'Tanıdı')-.1, ykel('K03', 'okudu')+.25) if T else 0.; b.save(); (b.tasi(960, 540), b.olc(1+1.05*yk), b.tasi(-lerp(960, 1300, yk), -lerp(540, 420, yk))) if yk > 0 else None; b.parca(tum(), rgb('2a2230'), 'kadife', 0, 1, 0); [b.kivrim([(x, -40), (x+20*math.sin(i), 500), (x-10, 1100)], 90, 26) for i, x in enumerate(range(-20, 2000, 170))]; b.kordon(egri([(-60, 46), (960, 84), (1980, 46)], False), ALTIN, 12, h=6); tr = 1.6*math.sin(t*23)*(q > .35)
     z = 1+.035*q; b.save(); b.tasi(960, 560); b.olc(z); b.tasi(-960, -560)
-    b.save(); b.tasi(1400, 372); b.olc(-1, 1); K = KIM['karaman']; bust(b, 0, 0, 1.12, 1, K['kaf'], None, None, cap=kar(K['kaf'], FIL, .5), kusak=K['kusak'], uz=700, tohum=24); yuz(b, 0, 0, 1.12, a=.05, **dict(K['y'], goz=lerp(1.0, 1.42, sm(q, .1, .45)), bak=(.75, .95), kas=.9*sm(q, .1, .5), cat=-.4*sm(q, .2, .6), agiz=.26*sm(q, .3, .7))); b.save(); b.olc(1.12); K['bas'](b); b.restore(); b.restore()
+    b.save(); b.tasi(1400, 372); b.olc(-1, 1); K = KIM['karaman']; bust(b, 0, 0, 1.12, 1, K['kaf'], None, None, cap=kar(K['kaf'], FIL, .5), kusak=K['kusak'], uz=700, tohum=24); yuz(b, 0, 0, 1.12, a=.05, **dict(K['y'], goz=lerp(1.0, 1.42, sm(q, .1, .45)), bak=(.75, .95) if not yk else kesme_goz(T), kas=.9*sm(q, .1, .5), cat=-.4*sm(q, .2, .6), agiz=.26*sm(q, .3, .7)*(1-sm(T or 0, ykel('K03', 'Tanıdı'), ykel('K03', 'Tanıdı')+.4)*(yk > 0)))); b.save(); b.olc(1.12); K['bas'](b); b.restore(); b.restore()
     # tabut: içinde sarı kaftan, ucunda sarık; bey örtünün ucunu kaldırmış, yüz örtünün ardında kalır
     kl = sm(q, -.25, .55); ox, oy = 806+tr, 640-70*kl+tr*.6
     b.parca(yol([(-120, 742), (1210, 706), (1300, 770), (1300, 900), (-120, 930)], True), rgb('8a5f3e'), 'iplik', 40, 20, 12, aci=-.02); b.boya(yol([(-120, 776), (1190, 742), (1262, 790), (1262, 900), (-120, 930)], True), (24, 12, 14), .78, 10)
@@ -50,7 +53,7 @@ def kesme(b, t):
     b.parca(yol([(-120, 900), (1330, 858), (1420, 1240), (-120, 1240)], True), rgb('6a4630'), 'iplik', 120, 26, 14, aci=-.03); b.parca(yol([(-120, 884), (1334, 842), (1342, 884), (-120, 928)], True), rgb('9a6d48'), 'iplik', 130, 16, 10, aci=-.03); [b.parca(daire(x, 1000-.03*x, 15), rgb('3a2a28'), 'sirma', 130, 12, 9) for x in (140, 1240)]
     ot = egri([(ox-14, oy-8, 's'), (ox-70, oy+90), (ox-150, 800), (ox-196, 960), (ox-150, 984), (ox-86, 962), (ox-20, 990), (ox+50, 958), (ox+116, 984), (ox+176, 950), (ox+128, 800), (ox+66, oy+90), (ox+16, oy-8, 's')]); b.parca(ot, rgb('e2d3b4'), 'keten', 140, 40, 26, dokuH=.5); [b.kivrim([(ox+k*6, oy+16), (ox+k*52, lerp(oy, 960, .55)), (ox+k*112, 966)], 26, 15, ot) for k in (-1.1, -.55, 0, .5, 1.05)]; b.dikis(egri([(ox-182, 938), (ox-90, 936), (ox-20, 962), (ox+50, 932), (ox+162, 926)], False), KIREM, 15, 10, 6)
     kol(b, [(1420, 700), (1130, 690), (ox+34, oy+4)], 140, 84, kar(K['kaf'], SIYAH, .10), h=150, ten=K['y']['ten'], els=2.7)
-    fx, fy = 1060+tr, 330+tr*.6; kol(b, [(1640, 690), (1400, 720), (fx+34, fy-6)], 150, 92, K['kaf'], h=130, ten=K['y']['ten'], els=3.0); fener(b, fx, fy+30, 2.5); b.restore()
+    fx, fy = 1060+tr, 330+tr*.6; kol(b, [(1640, 690), (1400, 720), (fx+34, fy-6)], 150, 92, K['kaf'], h=130, ten=K['y']['ten'], els=3.0); fener(b, fx, fy+30, 2.5); b.restore(); b.restore()
 def kes_isik(t): q = t-T_kes(); f = 1+.08*math.sin(t*19)*math.sin(t*7); return isik_((-.30, -.62, .66), (.40, .34, .36), (.15, .13, .20), (.03, .02, .03), [(1030, 440, 300, 900, (1.15*f, .74*f, .34*f))], None, 1.10, ruz=.12, parla=.8)
 # ---- K03: kaçış
 def yolx(t): return 560*(t-T_3())
@@ -307,6 +310,9 @@ def sahne(t, S):
     if t < Tk: b = Bez(S); k1(b, t); return b, PERDE_L, None
     if t < T3+.9:
         L0 = kes_isik(t); v = t-T3; b = Bez(S)
+        if YT[0] is not None:                                                                # v6: ateş yok; yüz okunur, sonra kaçış keser
+            if YT[0] < ykel('K03', 'kuşatmayı')-.12: kesme(b, t); return b, L0, None
+            k3(b, t); return b, KACIS_L, None
         if t < T3+.1: kesme(b, t); L = L0
         else: k3(b, t); L = KACIS_L
         if v > -.75:                                                                      # fenerin alevi büyür, kareyi tutar; indiğinde şehir yanıyordur

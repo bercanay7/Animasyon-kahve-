@@ -175,7 +175,7 @@ def j4(b, t):
     if t < n5+.4:
         b.kat(1-sm(t, n5-.6, n5+.3)); b.save(); b.tasi(x, 950+112*bt); b.don(.12*bt+sal); 
         if cik < 1: b.kat(1-cik) if cik > 0 else None; atli(b, 'musa', 0, 0, .86, 1, f*(1-.6*bt), max(.1, v2)+.35*bt*(1-cik), v2*(1-bt), at_=dict(col=DORU, ortu=rgb('7a4a1c'), goz=1.+.3*bt), ifade=dict(cat=.95, bak=(.8, .4*bt), agiz=.4*bt*(1-cik)), bin=dict(pelerin=rgb('c98f1e'), ruz=.3+.8*v2, kol_=((34, 30), (104, -4))), t=t); b.restore() if cik > 0 else None
-        if cik > 0: b.kat(cik*(1-kucul(t))); at(b, 0, 0, .86, 1, t*2, DORU, SIYAH, yur=.15, ortu=rgb('7a4a1c'), t=t, tohum=4, bas=.3); b.restore()
+        if cik > 0 and YT[0] is None: b.kat(cik*(1-kucul(t))); at(b, 0, 0, .86, 1, t*2, DORU, SIYAH, yur=.15, ortu=rgb('7a4a1c'), t=t, tohum=4, bas=.3); b.restore()
         b.restore(); b.restore()
     if t < y+1.7: [adlik(b, ad, X, 520, c, acik_(t, a-.45, y+1.0), 40) for ad, X, c in (('Musa', x+6, MUS), ('Mehmed', mx-6, MEH))]
     if bt > 0: b.kat(min(1, bt*2)*(1-sm(t, n5-.6, n5+.3))); camur(b, 1040, 985, bt, t); b.restore()
@@ -241,7 +241,7 @@ def j_sahne(t, S, k=None):
     k = k or (kam4(t) if t < s_('J05')+3. else kamj(t)); ac = acil_(t) if t > z_('J05')-2 else 1.; dg = dog_(t); A, uc = zemin(S, k, t, max(ac, 1-gec_(t)), dg, dikis_(t)); U = Bez(S, saydam=True); U.save(); kur(U, k); gc = gec_(t)*(1-sm(ac, 0, .3))
     if gc > 0: U.kat(gc); yildizlar(U, 150, 9, 640, t=t, x0=900, x1=2900); U.restore()
     if t > z_('J06')+1.: tahtta(U, t, 'mehmed', yay(t, T_('J06', 'tahta')-.9, T_('J06', 'tahta')-.2, .9), sm(t, T_('J06', 'tahta')-.05, T_('J06', 'tahta')+.35), ifade={'goz': kirp_goz(t, 417.2, 420., 423.2), **sessiz_bak()})
-    yama_gunes(U, t, ln(t, s_('J06')-.65, s_('J06')+.30), sm(t, z_('J08')-.5, z_('J08')-.2) if YT[0] is None else sessiz_kip()); igne_j(U, t, uc) if t > z_('J06')-1 else None
+    yk_ = YT[0] is not None and YT[0] > y0('J07')+.2; yama_yakin(U) if yk_ else yama_gunes(U, t, ln(t, s_('J06')-.65, s_('J06')+.30), sm(t, z_('J08')-.5, z_('J08')-.2) if YT[0] is None else 0.); igne_j(U, t, uc) if t > z_('J06')-1 else None
     if t > z_('J07')-1.4: U.kat(sm(t, z_('J07')-1.4, z_('J07'))); canli(U, t, k); U.restore()
     U.restore(); return A, U
 def sessiz_kip():
@@ -251,9 +251,22 @@ def sessiz_bak():
     if T is None or not y0('J07')-1 < T < y0('K01'): return {}
     u = sm(T, y1('J07')+.75, y1('J07')+1.0)*(1-sm(T, y1('J07')+2.15, y1('J07')+2.4)); return dict(bak=(.95*u, -.35*u), goz=1.02*kirp_goz(T, y0('J07')+.6, y1('J07')+.4, y1('J07')+2.2, y1('J08')+.5))
 def kamj(t):
+    """Soru sorulurken kamera güneşin altındaki yamaya iner, sessizlikte orada bekler."""
     if YT[0] is not None and y1('J06')+1.5 < YT[0] < y0('K01'):
-        k = _kamj(t); T = YT[0]; u = sm(T, y0('J07')+1.7, y0('J08')-.5)*(1-sm(T, y1('J08')+.45, y1('J08')+1.9)); return (lerp(k[0], 2060, u), lerp(k[1], 900, u), k[2]*math.exp(.42*u))
+        k = _kamj(t); T = YT[0]; u = sm(T, ykel('J07', 'Soracağın')-.45, y1('J07')+1.25); z = math.exp(lerp(math.log(k[2]), math.log(4.5), u)+.05*sm(T, y1('J07')+1., y0('J08')+1.)); f = (1/z-1/4.5)/(1/k[2]-1/4.5); return (lerp(YX, k[0], f), lerp(YY+12, k[1], f), z)
     return _kamj(t)
+def yama_yakin(b):
+    """Yamanın yakını: iki dikişinden biri gevşer, köşesi kalkar, altında koyu bir harf ucu görünür; "Peki" deyince kapanır."""
+    T = YT[0]; a = y1('J07')+.95; pk = y0('J08'); ka = (.55*sm(T, a, a+.55)+.45*sm(T, a+1.15, a+1.75)+.05*math.sin(T*17)*sm(T, a+.2, a+.6))*(1-sm(T, pk+.05, pk+.28)); w, h = 150, 78; b.save(); b.tasi(YX, YY); b.don(-.05)
+    P = [(-w/2-3, -h/2+2, 's'), (0, -h/2-3), (w/2+4, -h/2-2, 's'), (w/2+5, 0), (w/2+1, h/2+3, 's'), (0, h/2), (-w/2+2, h/2-2, 's'), (-w/2-4, 0)]; kes = 62*ka                                      # sağ alt köşe, kes kadar kıvrılır
+    if ka > .02:
+        A, B = (w/2+3, h/2+3-kes*.92), (w/2+3-kes*1.5, h/2+3); D = egri([(w/2-104, -h/2+8, 's'), (w/2-2, -h/2+8, 's'), (w/2-3, h/2-3, 's'), (w/2-104, h/2-3, 's')]); b.save(); b.kirp(egri([A+('s',), (w/2+3, h/2+3, 's'), B+('s',)])); b.parca(D, rgb('8d7a4c'), 'keten', 6, 6, -6, dokuH=.8); b.boya(D, (30, 18, 10), .34, 7); [b.ip(yol(q), rgb('4a1218'), 7.5, 1., 4., .5) for q in ([(26, 4), (27, 33)], [(38, 33), (39, 16), (50, 16), (51, 33)], [(63, 2), (63, 30), (70, 33)])]; b.restore()
+        q = egri([P[0], P[1], P[2], A+('s',), B+('s',), P[5], P[6], P[7]])
+    else: q = egri(P)
+    b.parca(q, rgb('f3e7cd'), 'keten', 20, 9, 5, dokuH=.9); b.save(); b.kirp(q); b.dikis(egri([(p[0]*.88, p[1]*.80) for p in P]), rgb('b9a67c'), 9, 8, 2.2, .9); b.restore()
+    if ka > .02:                                                                            # kıvrılan köşe: katın arka yüzü
+        n = np.array([-(B[1]-A[1]), B[0]-A[0]]); n = n/np.hypot(*n); C = np.array([w/2+3, h/2+3]); m = (np.array(A)+np.array(B))/2; R = C-2*np.dot(C-m, n)*n; R = R+(m-R)*.18; b.parca(egri([A+('s',), (float(R[0]), float(R[1])), B+('s',)]), rgb('e2d0a8'), 'keten', 34, 10, 9, dokuH=.7)
+    sal = 3*math.sin(T*2.1)*sm(T, a-.5, a); g = 1+.5*ka; Q = ornek([(-9*g, -h*.72), (3, -h*.1), (11*g, h*.72), (15+sal+10*ka, h*.72+22*ka+6)], 24); b.ip(yol(Q), rgb('b3202a'), 6.5, 1., 4.5, .6); b.restore()
 def _kamj(t):
     a, b_ = s_('J06')+.75, s_('J06')+2.9; q = sm(t, a, b_); q = q*q*(3-2*q) if False else q; z = math.exp(lerp(0, math.log(.5), q)); f = (1/z-1)/(1/.5-1); return (lerp(J_KAM[0], TUM_KAM[0], f), lerp(J_KAM[1], TUM_KAM[1], f), z)
 def L_j(t):

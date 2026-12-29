@@ -20,7 +20,7 @@ def Tu(): return KES()+.55                                                      
 def Tm(): return y0('J24')-.55                                                             # Mehmed'e
 CX_, CY_ = 2560, 960                                                                       # atın saplandığı yer
 def _cam(b):
-    b.tasi(-1500, 0); P = egri([(1560, 800), (2000, 768), (2600, 780), (3200, 764), (3700, 806), (3900, 900), (3700, 1080), (2900, 1140), (2100, 1130), (1600, 1050), (1460, 900)]); b.parca(P, rgb('6a4830'), 'kadife', 30, 70, -16); r = _r(191); [b.kivrim([(x-90, y), (x, y+26+8*r.random()), (x+90, y-6)], 24, -11, P) for x, y in ((1700+r.uniform(0, 2000), 800+r.uniform(0, 280)) for _ in range(30))]
+    b.tasi(-1500, 0); P = egri([(1690, 838), (1760, 800), (1880, 812), (2010, 772), (2600, 780), (3200, 764), (3700, 806), (3900, 900), (3700, 1080), (2900, 1140), (2240, 1146), (2060, 1092), (1930, 1106), (1850, 1040), (1730, 1052), (1660, 992), (1752, 944), (1610, 902)]); b.parca(P, rgb('6a4830'), 'kadife', 30, 70, -16); [b.parca(daire(x, y, q, q*.42), rgb('6a4830'), 'kadife', 24, 14, -6) for x, y, q in ((1570, 968, 34), (1600, 850, 24), (1690, 1100, 42), (1545, 1040, 18), (1800, 1128, 24))]; r = _r(191); [b.kivrim([(x-90, y), (x, y+26+8*r.random()), (x+90, y-6)], 24, -11, P) for x, y in ((1700+r.uniform(0, 2000), 800+r.uniform(0, 280)) for _ in range(30))]
     for x, y, q in ((1840, 880, 90), (2240, 1000, 130), (2880, 846, 110), (3140, 980, 150), (3480, 880, 100)): D = daire(x, y, q, q*.26); b.parca(D, rgb('8f9aa6'), 'atlas', 26, 9, -6, ton=(x, y-q*.26, x, y+q*.26, rgb('d8dfe2'))); b.kordon(D, rgb('523622'), 9, h=8, met=0)
 def sahne_(b, cx, cy, z, camur=True):
     b.save(); b.tasi((960-cx)*.05, (600-cy)*.1); bas(b, 'ucgok', n_uc._g, pay=220); b.restore(); b.save(); kamera(b, 960+(cx-960)*.42, lerp(600, cy, .4), 1+(z-1)*.4); gen(b, 'ucuz', n_uc._u, 4200, 1200, .6, -400, 0); b.restore(); b.save(); kamera(b, cx, cy, z); gen(b, 'ucon', n_uc._on, 4200, 1200, .7, -300, 0); (gen(b, 'camyer', _cam, 2500, 1200, .7, 1500, 0) if camur else None)
@@ -53,11 +53,11 @@ def gx(q): s_ = K1('saplandı'); return kd(q, (Tc()-.4, 700), (s_-.55, 2330), (s
 def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
     """Çamurdaki at. u: sırması sökülür, düz beze iner."""
     x = gx(t); v = min(1., abs(gx(t+.03)-gx(t-.03))/.06/900.); f = t*10; s = 1.0; ck = bat*(1-u)*(t < Tm()); b.save(); b.tasi(x, CY_+72*bat); b.don(.10*bat+.03*math.sin(t*5.2)*ck+.05*u); b.olc(s, s*(1-.22*sm(u))); A = dict(faz=f*(1-.55*bat), yur=max(.10, v)+.30*ck, kos=v*(1-bat), t=t, bas=.25*bat+.35*u, tohum=2)
-    DZ = rgb('b9a284'); at(b, 0, 0, 1, 1, col=DZ, yele=kar(DZ, SIYAH, .12), ortu=kar(DZ, FIL, .2), ortud=kar(DZ, SIYAH, .1), dizgin=kar(DZ, SIYAH, .2), goz=.35*(1-u), **A) if u > 0 else None
+    DZ = kar(DORU, rgb('b9a284'), .42); at(b, 0, 0, 1, 1, col=DZ, yele=kar(DZ, SIYAH, .12), ortu=kar(DZ, FIL, .2), ortud=kar(DZ, SIYAH, .1), dizgin=kar(DZ, SIYAH, .2), goz=.35*(1-u), **A) if u > 0 else None
     if u < 1:
         if u > 0: R_ = 60+640*u; q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(-900, -900, 900, 300)); q.addCircle(-150, -80, R_); q.setFillType(skia.PathFillType.kEvenOdd); b.save(); b.kirp(q)
         at(b, 0, 0, 1, 1, col=DORU, ortu=rgb('7a4a1c'), dizgin=KIZIL, goz=1.+.06*bat, boyun=.12, **A); (b.restore() if u > 0 else None)
-    K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('Terzi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(34, -56, el), lerp(30, 66, el)), (lerp(104, -128, el), lerp(-4, 118, el)))
+    K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('Terzi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(30, -56, el), lerp(66, 66, el)), (lerp(92, -128, el), lerp(92, 118, el))); (dizgin_(b, kl[1], .12, A['bas'], 0., KIZIL, 6*math.sin(f)) if el < .05 and u <= 0 else None)
     binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u); b.restore()
 def on_camur(b, x, y, u, t):
     b.kat(min(1, u*2.5)); P = egri([(x-560, y+150, 's'), (x-470, y+60-14*u), (x-300, y+26-30*u), (x-120, y+40-22*u), (x+60, y+18-34*u), (x+260, y+34-18*u), (x+450, y+58-10*u), (x+560, y+150, 's'), (x+240, y+190), (x-260, y+190)]); b.parca(P, rgb('5a3a26'), 'kadife', 100, 60, 34); [b.kivrim([(x-440+110*i, y+60), (x-380+110*i, y+92+8*math.sin(t*3+i)), (x-320+110*i, y+56)], 22, 14, P) for i in range(8)]; b.restore()
@@ -84,7 +84,7 @@ def kel_ad(t, a, e): return sm(t, a, a+.5)*(1-sm(t, e-.3, e))
 def _yk(b): gok(b, 1300, -260, rgb('9cb89a'), rgb('d9cf96'), 30, None, 14, tohum=192, ton=.05); q = egri([(-80, 640), (600, 610), (1400, 640), (2000, 600), (2000, 1200, 's'), (-80, 1200, 's')]); b.parca(q, rgb('6a4830'), 'kadife', 20, 60, 26); [b.kivrim([(120*i-60, 800+40*(i % 4)), (120*i, 830+40*(i % 4)), (120*i+70, 798+40*(i % 4))], 26, 14, q) for i in range(17)]
 def yakin(b, t):
     """Makas ile sırma: bir şırt sesi."""
-    a, k = Tk(), KES(); z = kf(t, (a-.2, (1000, 520, 1.06)), (k, (1030, 500, 1.24)), (Tu()+.5, (1030, 470, 1.28))); b.save(); kamera(b, *z); bas(b, 'camyk', _yk, 1.2, pay=170); u = sm(t, k, k+.9); DZ = rgb('b9a284')
+    a, k = Tk(), KES(); z = kf(t, (a-.2, (1000, 520, 1.06)), (k, (1030, 500, 1.24)), (Tu()+.5, (1030, 470, 1.28))); b.save(); kamera(b, *z); bas(b, 'camyk', _yk, 1.2, pay=170); u = sm(t, k, k+.9); DZ = kar(DORU, rgb('b9a284'), .42)
     P = egri([(870, -80, 's'), (900, 120), (960, 300), (1000, 430), (1030, 560), (1046, 760), (1030, 960, 's'), (1190, 960, 's'), (1180, 760), (1190, 560), (1230, 430), (1380, 260), (1560, 60), (1640, -80, 's')]); b.parca(P, DORU, 'kadife', 60, 80, 54); [b.ip(demet(ornek(A, 12), ornek(B, 12), 60, _r(193, i), .03, (.6, 1.), 5), kar(DORU, FIL, .22), 3, .9, 3) for i, (A, B) in enumerate((([(980, 40), (1080, 240)], [(1080, 60), (1150, 260)]), ([(1260, 60), (1200, 260)], [(1340, 100), (1240, 300)])))]
     if u > 0: b.save(); b.kirp(daire(1040, 520, 900*u)); b.parca(P, DZ, 'keten', 62, 80, 30, dokuH=.5); b.restore()
     b.parca(egri([(-80, 850, 's'), (300, 800), (820, 846), (1100, 806), (1500, 850), (2000, 800, 's'), (2000, 1200, 's'), (-80, 1200, 's')]), rgb('5a3a26'), 'kadife', 100, 60, 34)
@@ -118,7 +118,7 @@ def _c(f, L):
 F = [_c(karsi, CL), _c(dovus, CL), _c(saplan, lambda t: harman(CL, CS, sm(t, K1('Yanında'), K2('eğildi')))), _c(yakin, CK), _c(sokul, CS), _c(gotur, CS)]
 def erit(A, B, u): u = sm(u); return (A*(1-u)+B*u).astype(np.uint8)
 def kare(t, S=1.):
-    P = [(Tb(), .30, 'erit'), (Tc(), .5, 'savur'), (Tk(), .35, 'erit'), (Tu(), .35, 'erit'), (Tm(), .7, 'erit')]
+    P = [(Tb(), .30, 'savur'), (Tc(), .5, 'savur'), (Tk(), 0, ''), (Tu(), 0, ''), (Tm(), .5, 'savur')]           # yakın planlar kesmeyle gelir, yer değişimleri savrulmayla
     for i, (q, d, ne) in enumerate(P):
         if t < q: return F[i](t, S)
         if t < q+d: u = (t-q)/d; A, B = F[i](t, S), F[i+1](t, S); return gecisler.savur_(A, B, u, t, S) if ne == 'savur' else erit(A, B, u)
