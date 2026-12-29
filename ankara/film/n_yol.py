@@ -23,7 +23,7 @@ def sis(b, t, y, s, a, n=6, hiz=9., tohum=430, col=rgb('e4e4e6'), h=60, x0=-1900
     """Alçak sis: üst üste ince tül şeritler, uçları sivrilir; yuvarlak bulut değil."""
     for i in range(n):
         r = _r(tohum+i); x = x0+ad*i+((hiz*t*(1 if i % 2 else 1.4)) % ad)+r.uniform(-90, 90); w = s*r.uniform(760, 1080); k = s*r.uniform(34, 58); Y = y+r.uniform(-34, 34)*s+7*math.sin(t*.5+i); d = 10*math.sin(t*.7+i*2)
-        p = egri([(x-w/2, Y+6, 's'), (x-w*.30, Y-k*.55+d), (x-w*.05, Y-k), (x+w*.22, Y-k*.62-d), (x+w/2, Y-4, 's'), (x+w*.24, Y+k*.55), (x-w*.02, Y+k*.72+d), (x-w*.28, Y+k*.5)]); b.parca(p, col, 'tul', h+i, 60, 7, a=a, kal=.5, dokuH=.25)
+        p = egri([(x-w/2, Y+6, 's'), (x-w*.30, Y-k*.55+d), (x-w*.05, Y-k), (x+w*.22, Y-k*.62-d), (x+w/2, Y-4, 's'), (x+w*.24, Y+k*.55), (x-w*.02, Y+k*.72+d), (x-w*.28, Y+k*.5)]); b.boya(p, tuple(col), a*.92, 24*s) if h > 100 else b.parca(p, col, 'tul', h+i, 60, 7, a=a, kal=.5, dokuH=.25)          # öndeki sis yumuşak: ayağı kesen keskin kenar buz gibi duruyordu
 def tabut(b, t=0.):
     """Kutunun içinde: örtülü tabut, başucunda padişahın kavuğu."""
     p = dik(-128, -180, 128, -116, 8); b.parca(p, rgb('7c1420'), 'kadife', 19, 14, 10); b.kordon(yol([(-120, -170), (120, -170)]), ALTIN, 5); [b.parca(daire(x, -146, 9), ALTIN, 'sirma', 20, 6, 6, ol=.5) for x in (-84, -28, 28, 84)]
