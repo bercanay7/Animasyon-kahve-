@@ -71,8 +71,9 @@ def bizi(t): return sm(t, z_('C08')-.1, z_('C08')+.5)*(1-sm(t, t_esme()+.05, t_e
 def c4_kam(t):
     k = c4_kam_(t)
     if YT[0] is not None:                                                                  # yeni kurguda iki parçanın birleştiği yerde kamera kesilmez, geri çekilir
-        a = y0('C08')-.45; u = sm(YT[0], a-.55, a+.95)
-        if 0 < u < 1: A, B = (k, (1392, 562, 1.10)) if YT[0] < a else ((1661, 594.4, 1.466), k); return lerp(A[0], B[0], u), lerp(A[1], B[1], u), math.exp(lerp(math.log(A[2]), math.log(B[2]), u))
+        a = y0('C08')-.45; u = sm(YT[0], ykel('C05', 'mordaki')-.55, ykel('C05', 'mordaki')+1.15)
+        if u >= 1 and ykel('C05', 'mordaki') < YT[0] < a: return 1392, 562, 1.10
+        if 0 < u < 1: A, B = k, (1392, 562, 1.10); return lerp(A[0], B[0], u), lerp(A[1], B[1], u), math.exp(lerp(math.log(A[2]), math.log(B[2]), u))
     return k
 def c4_kam_(t):
     T = T_oda(); m = [adi(i)-.30 for i in range(3)]; K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.25, (742, 540, 2.15)), *(((m[1]-.12, (752, 540, 2.2)), (m[1]+.30, (958, 548, 2.2)), (m[2]-.20, (966, 548, 2.25)), (m[2]+.25, (1172, 536, 2.35)), (Z['C04'][1]+.25, (1176, 536, 2.40))) if m[1] < m[2] else ((m[2]-.12, (752, 540, 2.2)), (m[2]+.38, (1160, 540, 2.2)), (m[1]-.20, (1152, 540, 2.2)), (m[1]+.30, (962, 546, 2.35)), (Z['C04'][1]+.25, (958, 546, 2.40)))), (z_('C09')+.40, (420, 520, 1.86)), (kel('C09', 'iyi')+.1, (372, 524, 1.94)), (Z['C09'][1]-.25, (384, 526, 1.92)), (z_('C06')+.25, (902, 590, 1.92)), (t_kalk()+.10, (912, 584, 2.02)), (t_kalk()+1.15, (1640, 640, 1.42)), (t_bag()+.75, (1650, 640, 1.48)), (kel('C05', 'ile')+.10, (1655, 600, 1.46)), (Z['C05'][1]+.35, (1650, 596, 1.45)), (z_('C07')+.3, (1664, 594, 1.47)), (ren_t(0)-.1, (1690, 590, 1.50)), (ren_t(1)+.55, (1708, 590, 1.55)), (ren_t(2)+.15, (1500, 606, 1.72)), (ren_t(2)+.75, (1494, 606, 1.74)), (ren_t(3)+.15, (1170, 592, 1.80)), (ren_t(3)+.70, (1164, 592, 1.82)), (ren_t(4)+.15, (850, 590, 1.80)), (z_('C08')-.35, (846, 590, 1.82)), (z_('C08')+1.35, (1392, 552, 1.10)), (t_esme()-.1, (1388, 554, 1.15)), (T_pen(), (1392, 550, 1.14)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
@@ -168,6 +169,9 @@ def c4(b, t):
         for i in (2, 4):                                                                   # C08: yalnız ikisinin adı yeniden belirir
             ad, x, y, w = RENK[i]; T_ = z_('C08'); u = sm(t, T_+.25+.12*(i == 4), T_+.75+.12*(i == 4))*(1-sm(t, t_esme()-.35, t_esme()+.05))
             if u > 0 and t > T_ and not KZ and not ANI: adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
+        for i in (1, 0, 3):                                                                # C05: ağabeylerin ve mordakinin adı söylenince çıkar, "beş kardeş"te beşi birden okunur
+            ad, x, y, w = RENK[i]; q = ykel('C05', ad); u = sm(YT[0], q-.08, q+.42)*(1-sm(t, t_esme()-.35, t_esme()+.05))*(YT[0] < YZ['C08'][1]+4)
+            if u > 0 and not KZ and not ANI: adlik(b, ad, x+(34, -30, 0, 0)[i], y-(66 if i < 2 else 0), (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
     elif z_('C07') < t < z_('C08')+.6: [(b.isik(daire(x, 640 if y > 500 else y+230, 190, 330 if y > 500 else 240), (255, 214, 130), .26*sm(t, ren_t(i)-.1, ren_t(i)+.25)*(1-sm(t, ren_t(i)+1.0, ren_t(i)+1.7)), 60), adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], sm(t, ren_t(i)-.05, ren_t(i)+.45)*(1-sm(t, z_('C08')-.25, z_('C08')+.25)), 50, w)) for i, (ad, x, y, w) in enumerate(RENK)]
     [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA)) if not ANI and not v6()]
     if KZ and KZ_AD: ad, x, y, c, u = KZ_AD; adlik(b, ad, x, y, c, u, 58, 150)

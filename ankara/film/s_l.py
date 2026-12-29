@@ -158,8 +158,10 @@ def serit_ciz(b, t):
     b.restore(); return cam
 def kemer_(b, t, dy):
     """İki elin uzattığı altın kuşak: ortası sarkar, ucunda toka."""
-    s_ = 7*math.sin(t*1.9); Q = ornek([(2262, 958), (2270, 866), (2318, 792), (2362, 778), (2420, 826), (2506, 866+s_), (2592, 826), (2650, 778), (2696, 794), (2736, 872), (2742+s_, 950)], 64)+[0, dy]; p = serit(Q, 58); b.parca(p, ALTIN, 'sirma', 120, 13, 9, ol=.8); [b.kordon(yol(serit_kenar_(Q, z*26)), SAFRAN, 5) for z in (-1, 1)]
-    [(b.parca(daire(*Q[i], 13), (KIZIL, TURKU)[k % 2], 'atlas', 132, 10, 8), b.kordon(daire(*Q[i], 14), SAFRAN, 3.4)) for k, i in enumerate(range(5, 60, 6))]; x, y = Q[-1]; b.parca(dik(x-46, y-6, x+46, y+74, 16), ALTIN, 'sirma', 136, 14, 12); b.kordon(dik(x-46, y-6, x+46, y+74, 16), SAFRAN, 6); b.parca(daire(x, y+34, 18), KIZIL, 'atlas', 146, 12, 10); [b.kordon(yol([(Q[0][0]-26+13*k, Q[0][1]), (Q[0][0]-28+14*k+s_*.5, Q[0][1]+54)]), SAFRAN, 5) for k in range(5)]
+    s_ = 5*math.sin(t*1.9); Q = ornek([(2226, 842), (2290, 800), (2360, 784), (2506, 806+s_), (2650, 784), (2722, 800), (2786, 842)], 64)+[0, dy]; p = serit(Q, 74); b.parca(p, ALTIN, 'sirma', 120, 14, 10, ol=.8); [b.kordon(yol(serit_kenar_(Q, z*34)), SAFRAN, 6) for z in (-1, 1)]
+    [(b.parca(daire(*Q[i], 14), (KIZIL, TURKU)[k % 2], 'atlas', 132, 11, 8), b.kordon(daire(*Q[i], 15), SAFRAN, 3.4)) for k, i in enumerate((7, 15, 23, 40, 48, 56))]
+    for q, z in ((Q[0], -1), (Q[-1], 1)): x, y = q; b.parca(dik(x-22, y-44, x+22, y+44, 10), ALTIN, 'sirma', 134, 12, 10); b.kordon(dik(x-22, y-44, x+22, y+44, 10), SAFRAN, 5)      # ucundaki kapaklar
+    x, y = Q[len(Q)//2]; b.parca(daire(x, y, 62), ALTIN, 'sirma', 138, 18, 14); b.kordon(daire(x, y, 62), SAFRAN, 7); b.parca(daire(x, y, 40), KIZIL, 'atlas', 146, 14, 12); b.kordon(daire(x, y, 41), SAFRAN, 5); b.parca(daire(x, y, 13), FIL, 'atlas', 156, 8, 6)      # orta toka
 def bayezid_(b, t):
     a = kel('L02', 'Biri'); X, Y = 2030, 480; k = sm(t, a-.5, a+.1); g = kirp_goz(t, a-.55, a+.75); g2 = sm(t, a+.55, a+.8)
     yarim(b, 'bayezid', X, Y+4*math.sin(t*1.4), 1.10, 1, .02*math.sin(t*1.2)+.05*k*(1-g2), uz=700, **dict(GENC, bak=(lerp(.5, .95, g2), lerp(.35, .75, k)*(1-g2)+.0*g2), goz=g*(1.02-.18*k*(1-g2)), cat=.35+.3*g2, kas=.25*k-.1*g2))
