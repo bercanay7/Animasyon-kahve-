@@ -124,3 +124,11 @@ Neon v7f'e aynı notu verdi (7 / 7,5 / 6,5 / 8,5 / 8). Haklı olduğu yer: taht�
 - **İsa'nın hareketi:** rüzgârın kapattığı kapıyı küçükler geçsin diye tutar (`s_cd.kanat`, `isa_kol`). Aynı el anıda döner (`n_ani.kapi`), sonra Bursa'nın kapısı ona açılmaz; oda geri geldiğinde (`n_oda5`) o silinince kapı kendi kendine kapanır. Söz söylemeden üç kez.
 - **J09:** "Ama o günlerde soran biri çıkmıştı." "Soracağın bir şey var mı?" sorusuna bağlanıyor.
 Süre 16:17. Bilerek bırakılan: sahte bitişten sonra Karaman beyine dönüş, açıklanmayan yamalar, düz anlatıcı sesi, filin yüksek borusu. Bundan sonra yalnız gerçek hata düzeltilir.
+
+## v7h (29 Aralık): yarım kalan yan olay çıktı
+Neon v7g'de öyküyü ve sonu yine doğru anlattı, dört kardeş artık karışmıyor (6,5 / 7,5 / 6 / 8,5 / 7). Üç okumadır aynı yer sarkıyordu, 7:38-8:30: evlenme önerisi geliyor, sonu gelmiyor. Kaynağı olmadığı için sonunu söyleyemeyiz, o yüzden önerinin kendisi çıktı. Elçinin bezi sahnesi (`n_elci.py`) güzeldi ama işe yaramıyordu; dosya git geçmişinde.
+- **Tek plan:** iki harita planı kesintisiz birleşti (`n_harita.kuzey`): elçi, uzanan kızıl kol, beyin el edişi, arka kapı, sarı yelken, sancaklar.
+- **Boş yer burada yok:** kıyıda bekleyen teyelli yer denendi, küçük boyda şişe gibi okundu; atıldı.
+- **1:04'teki turuncu omuz** insan diye okunmuyordu: öteki eli atın burnunda (`s_l.yakub_`), sondaki aynı planda da öyle. L01 artık "Bayezid'in bir kardeşi" diyor.
+- **Ses:** iki kısa parça yeniden okundu (315 karakter, ikişer çekim, 317 kredi), eski çekime `ses/yama.py` ile eklendi.
+Süre 16:11. Bundan sonra yalnız gerçek hata düzeltilir.

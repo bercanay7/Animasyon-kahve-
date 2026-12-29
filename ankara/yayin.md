@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 16:17 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 16:11 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -30,16 +30,16 @@ Bölümler
 6:45 Altı yıl
 7:37 Karaman beyinin sofrası
 8:01 Denizin öte yakası
-9:21 Bir gümüş para
-9:47 Kim, hangi gece gidecek?
-10:35 Terzi
-10:56 Keçe külah
-11:39 Çamurlu, 1413
-12:37 Devlet geri geldi
-12:48 Soracağın bir şey var mı?
-14:47 Kanun
-15:03 Bursa'da eski bir türbe
-15:44 Kaça patladı?
+9:14 Bir gümüş para
+9:40 Kim, hangi gece gidecek?
+10:28 Terzi
+10:49 Keçe külah
+11:32 Çamurlu, 1413
+12:30 Devlet geri geldi
+12:41 Soracağın bir şey var mı?
+14:40 Kanun
+14:56 Bursa'da eski bir türbe
+15:37 Kaça patladı?
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
@@ -68,7 +68,7 @@ Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta
 Hocaları İbnü'l-Cezerî, Mehmed ve Musa ile birlikte kardeşleri Mustafa'yı da okuttuğunu yazar. Mustafa Ankara'dan sonra ortadan kayboldu, bu filmin yollarına karışmıyor; o yüzden odada onu göstermedik.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
 İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
-Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz; kısa yola inen kızıl kollu el, onun Karaman kapısına düşen gölgesi, Karadeniz'in öte yanına uzanan kol ve Süleyman'ın ardındaki küçük kapı canlandırmadır; "arka kapı" bizim benzetmemiz. "Bugünkü Romanya" dediğimiz yer o günün Eflak'ı; elçinin sözünü ve Musa'nın "asıl istediğim buydu" cevabını Neşrî'nin aktardığından kısaltıp bugünün Türkçesine çevirdik. Evlenip evlenmediklerini güvenilir bir kaynakta bulamadık, film de söylemiyor. Elçinin açtığı resimli bez, bezdeki yüzler ve kızın kendisi canlandırmadır. İsa'nın Bursa kapısındaki hâli de öyle; kapının açılmadığı ve şehrin yakıldığı kronikte geçer. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
+Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz; kısa yola inen kızıl kollu el, onun Karaman kapısına düşen gölgesi, Karadeniz'in öte yanına uzanan kol ve Süleyman'ın ardındaki küçük kapı canlandırmadır; "arka kapı" bizim benzetmemiz. "Bugünkü Romanya" dediğimiz yer o günün Eflak'ı; elçinin getirdiği haberi Neşrî'nin aktardığından tek söze indirdik. Neşrî'ye göre bey kızını da vermeyi önermişti; sonrası güvenilir bir kaynakta yok, o yüzden filme almadık. İsa'nın Bursa kapısındaki hâli de öyle; kapının açılmadığı ve şehrin yakıldığı kronikte geçer. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
 Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
 Bursa'daki türbede sandukaların kime ait olduğu kesin değil; bu yüzden "derler" dedik.
 "Fatih Kanunnamesi" bugün çoğu araştırmacıya göre onundur, sonradan eklendiğini savunanlar da var. Maddede "gerekir" değil, "uygundur" yazar.

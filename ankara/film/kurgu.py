@@ -19,7 +19,6 @@ def harita(H):
     f.H = H; return f
 n_oda5_k = (700, 601, 1058, 802.4)                                                          # dört kardeşin odasında açık kitabın yeri (son kare)
 CADIR_K = (882, 522, 1042, 612)                                                            # haritada Karaman çadırının ağzı (geçiş anındaki kare)
-ELCI_K = (701, 563, 1406, 959)                                                             # elçinin bezi (geçiş anındaki kare)
 PERDE_K = (560, 250, 1240, 632)                                                            # tahtırevanın perdesi (F08'in sonu, F02'nin başı)
 P = []                                                                                     # [ad, başlangıç, kaynak, geçiş, süre]
 def eski(ad, bas, H, gec=None, sure=0., mod=None): h = harita(H); P.append((ad, bas, ('eski', h, mod), gec, sure))
@@ -63,8 +62,6 @@ yeni('cevir', y0('I15')-1.0, 'n_cevir', ('disk', dict(a=(960, 540, 497), b=(960,
 yeni('uzunyol', y0('I13')-1.8, 'n_harita', 'savur', .7)
 yeni('fener', K('I13', 'Karaman')-.45, 'n_fener', ('dal', dict(k=CADIR_K, rad=20)), .85)
 yeni('kuzey', y0('I14')-1.05, 'n_harita', ('pencere', dict(k=CADIR_K, rad=20)), 1.0, 'kare2')
-yeni('elci', K('I14', "Musa'ya")-.55, 'n_elci', 'perde', .75)                                 # karşı kıyının elçisi sofrada bezini açar
-yeni('gecis', K('I14', 'Çünkü')-.55, 'n_harita', ('dal', dict(k=ELCI_K, rad=14)), .8, 'kare3')
 yeni('kar', K('I14', 'topladı.')+1.75, 'n_kar', 'kar', 1.0)
 eski('hamam', y0('I03')-1.4, [(y0('I03')-1.4, k('I03', 'Süleyman hamamdaydı')-1.4), (K('I03', 'Haberi'), k('I03', 'Süleyman hamamdaydı')), (K('I03', '"Musa'), k('I03', '"Musa')), (y1('I03'), ES('I03')), (y0('I07'), EB('I07')), (y1('I07'), ES('I07')), (y0('I04')-.3, EB('I04')-1.), (K('I04', 'yoldurdu'), k('I04', 'yoldurdu')), (K('I04', 'gitti')+.5, k('I04', 'yoldurdu')+1.6)], ('kar', dict(renk1='eef4f4', renk2='d4e2e2')) if False else 'savur', .7)
 yeni('gelen', K('I04', 'gitti')-.75, 'n_gelen', 'kar', 1.0)

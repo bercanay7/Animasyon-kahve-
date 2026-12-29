@@ -30,7 +30,7 @@ def parcala(m):
     return O
 # elle bölünen cümleler: ekran | ekran, satır / satır
 ELLE = {'Y01': "1403'te, Anadolu'da bir yoldan / bir cenaze geçiyordu.|Tabutta Osmanlı padişahı / Yıldırım Bayezid vardı,|yanında da bir tek oğlu.",
-        'L01': "Padişahlığı bir savaş meydanında / başlamıştı:|Kosova'da babası Murad'ı, / Musa'nın dedesini öldürdüler,|taht o gün ona geçti.|O gün orada bir kardeşi de vardı.|Onu sona saklıyorum.",
+        'L01': "Padişahlığı bir savaş meydanında / başlamıştı:|Kosova'da babası Murad'ı, / Musa'nın dedesini öldürdüler,|taht o gün ona geçti.|O gün orada Bayezid'in / bir kardeşi de vardı.|Onu sona saklıyorum.",
         'F11': "O yolda ne düşündüğünü bilmiyoruz.|Bence, atların adımına uyup giderken / bir şeye karar verdi:|onu kimse böyle bırakamayacaktı."}
 RAKAM = set('üç yüz iki'.split()); _I = None
 def tirnak(x): return re.sub(r'"([^"]*)"', '“\\1”', x)

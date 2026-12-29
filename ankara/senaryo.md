@@ -31,7 +31,7 @@
 ## B. Oda
 - C01 E Musa'nın babasına Yıldırım derlerdi. Çabuk öfkelenir, çabuk yumuşardı.
   - RESİM: sırma yıldırım, şahlanan at, yumuşayan yüz.
-- L01 E Padişahlığı bir savaş meydanında başlamıştı: Kosova'da babası Murad'ı, Musa'nın dedesini öldürdüler, taht o gün ona geçti. O gün orada bir kardeşi de vardı. Onu sona saklıyorum.
+- L01 E Padişahlığı bir savaş meydanında başlamıştı: Kosova'da babası Murad'ı, Musa'nın dedesini öldürdüler, taht o gün ona geçti. O gün orada Bayezid'in bir kardeşi de vardı. Onu sona saklıyorum.
   - RESİM: otağ; altın kuşak Bayezid'e uzatılır. Uzakta turuncu kaftanlı biri atını sular. Kuşak bağlanırken bir bez geçer, turuncu artık yoktur.
 - C04 E Oğulları çoktu. Adları karışırsa renklerine bak. En çok ikisini göreceksin: yeşil Mehmed, sarı Musa. Aynı hocanın önünde okurlardı.
   - RESİM: yukarıdan minder, tek kitap, üç çocuk.
@@ -93,7 +93,7 @@
   - RESİM (yeni): sinide iki nar yan yana, Mehmed'in eli ikisinin arasında; birini öbür yakaya iter, tek kalana bakar.
 - I13 E Kısa yol Süleyman'ın elindeydi, Musa uzun yoldan gitti. Önce güneye indi, Karaman beyinin kapısını çaldı. Bey Osmanlı'nın eski düşmanıydı, ama Süleyman'ın gözü onun da toprağındaydı. Musa'yı sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
-- I14 E Derken Karadeniz'in öbür kıyısından, bugünkü Romanya'dan bir elçi geldi. Oranın beyi de Süleyman'dan çekiniyordu, Musa'ya haber saldı: Gelsin, kızımı vereyim. Kronik, Musa'nın cevabını da yazmış: Asıl istediğim buydu. Çünkü o kıyı, Süleyman'ın arka kapısıydı. Musa denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
+- I14 E Derken Karadeniz'in öbür kıyısından, bugünkü Romanya'dan bir elçi geldi. Oranın beyi de Süleyman'dan çekiniyordu, Musa'ya haber saldı: Gelsin. O kıyı, Süleyman'ın arka kapısıydı. Musa denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
   - RESİM (yeni): kar; sarı sancağın altındaki atlılar tek tek döner, kızıla karışır; Musa'nın arkası boşalır.
 - I03 E Vazgeçmedi, 1411 kışında yine geldi. Haberi Süleyman'a hamamda verdiler. "Musa kim ki benim üstüme gelsin?" dedi.
 - I07 E Kim olacak, kardeşin. Belki kuşağını sen bağlamıştın.
