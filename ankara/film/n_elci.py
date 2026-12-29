@@ -37,13 +37,13 @@ def sofra(b, t):
     cx, cy, z = kam(t); b.save(); kamera(b, cx, cy, z); bas(b, 'foda2', n_fener._oda2, 1.2, pay=170); g, k = T_gel(), T_kiz(); sas = sm(t, k, k+.3)
     # elçi ortada, ayakta
     eg = .05*sm(t, T0(), T0()+.4)*(1-sm(t, T0()+.7, T0()+1.0)); K = KIM['haberci']; [kol(b, [(EX+zz*120, 440), (EX+zz*270, 530), (EX+zz*376, BY0-6)], 92, 60, K['kaf'], h=40, ten=K['y']['ten'], els=.01, tut=True) for zz in (-1, 1)]; yarim(b, 'haberci', EX, 268+3*math.sin(t*1.5), .92, 1, eg, uz=700, bak=(-.5+.2*math.sin(t*.8), .3), kas=.4, gul=1.4, goz=kirp_goz(t, T0()+1.2, g+.4), agiz=.25*konus(t, T_ac()+.2, g-.2))
-    yarim(b, 'musa', 372, 480+4*math.sin(t*1.6), .92, 1, -.05*sas, uz=560, bak=(.92, .25), cat=.05-.3*sas, kas=.2+.7*sas, gul=1.6*sm(t, k+.5, k+.9), agiz=.28*sas*(1-sm(t, k+.5, k+.9)), goz=(1.+.22*sas)*kirp_goz(t, T0()+1.5, g+.2)); yarim(b, 'karaman', 1610, 466+4*math.sin(t*1.4+1), .92, -1, .04*math.sin(t*1.1+2), uz=560, bak=(.85, .3), kas=.35+.3*sas, cat=0, gul=2.0, goz=.95*kirp_goz(t, T0()+.9, g+.8))
+    yarim(b, 'musa', 372, 480+4*math.sin(t*1.6), .92, 1, -.05*sas, uz=560, bak=(.92, .25), cat=.05-.3*sas, kas=.2+.4*sas, gul=1.6*sm(t, k+.5, k+.9), agiz=.28*sas*(1-sm(t, k+.5, k+.9)), goz=(1.+.22*sas)*kirp_goz(t, T0()+1.5, g+.2)); yarim(b, 'karaman', 1610, 466+4*math.sin(t*1.4+1), .92, -1, .04*math.sin(t*1.1+2), uz=560, bak=(.85, .3), kas=.35+.3*sas, cat=0, gul=2.0, goz=.95*kirp_goz(t, T0()+.9, g+.8))
     p = egri([(150, 850, 's'), (400, 820), (960, 810), (1520, 820), (1770, 850, 's'), (1830, 1240, 's'), (90, 1240, 's')]); b.parca(p, rgb('e8dcc0'), 'keten', 86, 26, 16, dokuH=.6); b.dikis(egri([(176, 882), (420, 854), (960, 844), (1500, 854), (1744, 882)], False), rgb('a8502c'), 18, 12, 5)
     from s_i import sahan
     sahan(b, 1690, 860, 112, 0, t); bez_(b, t); fener(b, 1500, 742, 1.7, 1.)
     [el(b, EX+zz*380, BY0+2, (math.pi/2-.3 if zz > 0 else math.pi/2+.3), 1.9, K['y']['ten'], True, 176) for zz in (-1, 1)]
     # Musa'nın eli: "ben mi?"
-    if sas > .01: kol(b, [(250, 780), (226, 950), (lerp(260, 372, sas), lerp(1000, 800, sas))], 96, 62, KIM['musa']['kaf'], h=150, ten=KIM['musa']['y']['ten'], els=1.9, tut=False, a=-.9)
+    if sas > .01: kol(b, [(270, 830), (262, 962), (lerp(260, 372, sas), lerp(1000, 800, sas))], 96, 62, KIM['musa']['kaf'], h=150, ten=KIM['musa']['y']['ten'], els=1.9, tut=False, a=-.9)
     b.isik(daire(1500, 800, 200), (255, 176, 84), .26, 80); b.restore(); return cx, cy, z
 def yer_k(t):
     cx, cy, z = kam(t); return tuple(round(v) for v in ((764-190-cx)*z+960, (612-cy)*z+540, (764+190-cx)*z+960, (612+214-cy)*z+540))

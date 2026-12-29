@@ -36,7 +36,7 @@ def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rg
     uk = uzak or ((kol_[0][0]*.8, kol_[0][1]*.9), (kol_[1][0]*.9, kol_[1][1])); kol(b, [(34, -132), (34+uk[0][0], -132+uk[0][1]), (34+uk[1][0], -132+uk[1][1])], 40, 28, T, 'kadife', 20)
     G = egri([(-24, -168), (-58, -150), (-66, -96), (-52, -36), (0, -26), (42, -36), (56, -96), (48, -148), (22, -168)]); b.parca(G, kaf, 'kadife', 24, 40, 22)
     if desen == 'cinte': cintemani(b, G, -70, -160, 70, -20, 58, ALTIN, kaf, .46)
-    b.parca(egri([(-8, -166), (14, -110), (16, -34, 's'), (32, -34, 's'), (32, -110), (22, -166)]), ic, 'atlas', 26, 7, 4); p = egri([(-58, -56), (0, -44), (50, -56), (50, -28), (0, -16), (-56, -28)]); b.parca(p, kusak, 'sirma' if kusak in (ALTIN, SAFRAN) else 'atlas', 28, 8, 6, ol=.7)
+    (b.parca(egri([(-8, -166), (14, -110), (16, -34, 's'), (32, -34, 's'), (32, -110), (22, -166)]), ic, 'atlas', 26, 7, 4) if ic is not None else None); p = egri([(-58, -56), (0, -44), (50, -56), (50, -28), (0, -16), (-56, -28)]); b.parca(p, kusak, 'sirma' if kusak in (ALTIN, SAFRAN) else 'atlas', 28, 8, 6, ol=.7)
     if kurk: T4 = ton4(kurk); [(b.parca(serit(ornek(P, 20), 24), T4[0], 'iplik', 27, 9, 6, aci=1.4), killar(b, np.array(ornek(P, 20))+[-9*z, 0], np.array(ornek(P, 20))+[10*z, 14], T4[1:], 60, 4, 2.4, .02, (.6, 1.2), 3)) for z, P in ((-1, [(-26, -170), (-24, -120), (-6, -60)]), (1, [(26, -170), (40, -120), (30, -60)]))]
     b.save(); b.tasi(4, -206); b.bas_olc = .7; yuz(b, 0, 0, bb, a=bas, **yuzk); b.save(); b.olc(bb); b.don(bas); baslik(b); b.restore(); b.bas_olc = 1.; b.restore()
     kol(b, [(-34, -130), (-34+kol_[0][0], -130+kol_[0][1]), (-34+kol_[1][0], -130+kol_[1][1])], 46, 30, kaf, 'kadife', 34)
