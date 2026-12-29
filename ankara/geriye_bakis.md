@@ -31,3 +31,12 @@
 - **Önbellek anahtarı yalnız ad olunca iki sahne birbirinin katmanını kullandı.** Tek kareye bakınca kusur görünmüyordu, sırayla çizilince çıkıyordu. Anahtara modül, işlev ve ölçü girdi. Ders: tek karelik deneme yetmez, her kesimde birkaç kare aynı süreçte sırayla çizilir.
 - **Yazı ekranda okunacak kadar durmalı.** Başlık ve yer levhası bitince hemen kapanıyordu. Yazı biten yerde en az bir buçuk saniye bekler.
 - **Boş kalan kareyi süsleme, sözü göster.** Kanun sayfası iki saniye boştu; "O kelime sonunda bir kanuna girdi" denirken kelimenin üstündeki yama sökülüp düşüyor. Boşluk filmin en açık görüntüsü oldu.
+
+## v7: ilk izleyicinin gözüyle (29 Aralık)
+- **"Adını sonra söylerim" izleyiciye borç yazar.** Beş kardeşi saklayarak merak uyandırmak istedik; izleyici merak etmedi, saymaya çalıştı. Çözüm bir cümle ve bir kare: üç ad yerinde söylenir, her ad kendi çalgısıyla çıkar, sonra beşi tek karede adıyla durur. Ders: merak bir soruyla kurulur, eksik bilgiyle değil.
+- **Finalde gelen yeni kişi sürpriz değil, yorgunluktur; meğer ki kolu baştan görünmüş olsun.** Yakub son iki dakikada ilk kez ortaya çıkıyordu. Şimdi filmin başında kamera onun turuncu koluna kadar gider ve durur: "Onu sona saklıyorum." Sonda aynı kamera hareketi durmaz, yüzüne varır.
+- **Bir özelliğin ne işe yaradığını tek cümle söyler.** "Parayı onun adına bastıracaktı" tarih bilene söz, bilmeyene bilmece. Yanına yedi kelime yetti: "Parada kimin adı varsa padişah odur."
+- **İzleyiciyi yakalamak ile azarlamak arasında bir cümle var.** "Bunu sormadın" suçluyor; "kusur sende değil, örten benim" aynı oyunu anlatıcının üstüne yıkıyor ve itirafı büyütüyor.
+- **Ad künyesi altyazının yerinde duramaz.** Yüzün göğsündeki güzel yer, telefonda altyazının altı. Künyeler artık karenin üst üçte ikisinde.
+- **Söz uzayınca resim fazladan yürür.** Cümle dört saniye uzadı, donmuş sandığımız fil resmi arka planda bir sonraki sahneye geçti. Sözü değişen her yere, sözün sonuna kadar yeniden bakılır.
+- **Resimsiz tek bakış:** altyazıyı küçük kopyanın üstüne basıp her cümleye bir kare bakmak (224 kare, beş sayfa) hem sözle resmin uyumunu hem örtülen adı hem yanlış yere bakan kamerayı bir dakikada gösterdi.
