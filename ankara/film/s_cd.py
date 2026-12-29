@@ -111,7 +111,7 @@ def cocuklar(b, t):
     if u > 0 and GIZ.get('musa', 1.) > 0:
         if u < .98: b.save(); b.kirp(dik(300, -400, 1290, 800)); 
         if GIZ.get('musa', 1.) < 1: b.kat(GIZ['musa'])
-        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.7, cat=-.55, gul=.9, agiz=.25*(ko > 0)+.10, goz=1.05*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104)))
+        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.95, cat=-1.15, gul=1.05, agiz=.25*(ko > 0)+.05, goz=1.28*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104)))
         if u < .98: b.restore()
         else:                                                                                    # kayan kuşak: ucu yerde sürünür, sonra bağlanır
             s = BS; bx, by = X+18*s, Y_-246*s; L = lerp(1., .34, bt); w = 12*math.sin(t*8)*ko; Q = ornek([(bx, by), (bx-34*s*L, by+80*L), (bx-60*s*L-50*ko+w, by+170*L), (bx-90*s*L-120*ko, by+228*L)], 24); b.parca(serit(Q, np.linspace(26, 34, 24)), KIM['musa']['kusak'], 'atlas', 40, 9, 6); (b.parca(egri([(bx-22, by-4), (bx, by-18), (bx+22, by-2), (bx, by+16)]), KIM['musa']['kusak'], 'atlas', 50, 9, 9, a=bt), b.parca(serit(ornek([(bx, by), (bx+30, by+40), (bx+34, by+76)], 12), 24), KIM['musa']['kusak'], 'atlas', 40, 8, 6, a=bt)) if bt > 0 else None
@@ -203,7 +203,7 @@ def c4(b, t):
             if u > 0 and t > T_ and not KZ and not ANI: adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
         for i in (1, 0):                                                                   # C05: ağabeylerin adı söylenince çıkar, "dört kardeş"te dördü birden okunur
             ad, x, y, w = RENK[i]; q = ykel('C05', ad); u = sm(YT[0], q-.08, q+.42)*(1-sm(t, t_esme()-.35, t_esme()+.05))*(YT[0] < YZ['C08'][1]+4)
-            if u > 0 and not KZ and not ANI: adlik(b, ad, x+(34, -30, 0, 0)[i], y-(66 if i < 2 else 0), (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
+            if u > 0 and not KZ and not ANI: adlik(b, ad, x+(34, -30, 0, 0)[i], y-(118 if i < 2 else 0), (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
     elif z_('C07') < t < z_('C08')+.6: [(b.isik(daire(x, 640 if y > 500 else y+230, 190, 330 if y > 500 else 240), (255, 214, 130), .26*sm(t, ren_t(i)-.1, ren_t(i)+.25)*(1-sm(t, ren_t(i)+1.0, ren_t(i)+1.7)), 60), adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], sm(t, ren_t(i)-.05, ren_t(i)+.45)*(1-sm(t, z_('C08')-.25, z_('C08')+.25)), 50, w)) for i, (ad, x, y, w) in enumerate(RENK)]
     [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA)) if not ANI and not v6()]
     if KZ and KZ_AD: ad, x, y, c, u = KZ_AD; adlik(b, ad, x, y, c, u, 58, 150)
