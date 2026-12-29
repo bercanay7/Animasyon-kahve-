@@ -8,7 +8,7 @@ SAY = {"1403'te,": 'bin dört yüz üçte,', '1402,': 'bin dört yüz iki,', '28
 OKU = {k: ' '.join(SAY.get(w, w) for w in v.split()) for k, v in SOZ.items()}; OKU = {k: re.sub(r'(^|[.!?] )([a-zçğıöşü])', lambda m: m[1]+{'i': 'İ', 'ı': 'I'}.get(m[2], m[2].upper()), v) for k, v in OKU.items()}
 OKU['E04'] = 'Adam fil getirmiş abi!'        # filin borusu "a"dan sonrasını bastırır; kayıt orada kesilir
 BOL = dict(a=('Y01', 'A05', '[calmly]'), b=('C01', 'C08', '[warmly]'), c=('D01', 'E03', '[calmly]'), fil=('E04', 'E04', '[astonished] [breathless]'), e=('E05', 'E08', '[calmly]'), f=('F01', 'F07', '[calmly]'), f3=('F08', 'F02', '[softly]'), f2=('F09', 'F11', '[calmly]'),
-    g=('G01', 'H06', '[warmly]'), g2=('H05', 'H03', '[calmly]'), i=('I01', 'I13', '[warmly]'), i3=('I14', 'I14', '[warmly]'), i2=('I03', 'I06', '[calmly]'), j=('J12', 'J25', '[warmly]'), h=('J17', 'J20', '[quietly]'), m=('J04', 'J08', '[calmly]'), k=('K01', 'K04', '[calmly]'), k2=('K05', 'K11', '[quietly]'), l=('M02', 'O04', '[calmly]'), o=('O08', 'O06', '[softly]'))
+    g=('G01', 'H06', '[warmly]'), g2=('H05', 'H03', '[calmly]'), i=('I01', 'I15', '[warmly]'), i3=('I13', 'I14', '[warmly]'), i2=('I03', 'I06', '[calmly]'), j=('J12', 'J25', '[warmly]'), h=('J17', 'J20', '[quietly]'), m=('J04', 'J08', '[calmly]'), k=('K01', 'K04', '[calmly]'), k2=('K05', 'K11', '[quietly]'), l=('M02', 'O04', '[calmly]'), o=('O08', 'O06', '[softly]'))
 YUM = {'I07': '[softly] ', 'J23': '[softly] '}     # satır içi ton
 def idler(k): L = list(SOZ); return L[L.index(BOL[k][0]):L.index(BOL[k][1])+1]
 def metin(k): return BOL[k][2]+' '+'\n\n'.join(YUM.get(i, '')+OKU[i] for i in idler(k))

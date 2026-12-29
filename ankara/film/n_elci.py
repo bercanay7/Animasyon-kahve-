@@ -10,6 +10,8 @@ def T0(): return KE('Oranın')-.75
 def T_ac(): return KE('Oranın')+.05                                                        # bez açılır
 def T_gel(): return KE('Gelsin,')-.10
 def T_kiz(): return KE('kızımı')-.05
+def T_as(): return KE('Asıl')-.05                                                          # Musa'nın cevabı (Neşrî: "asıl maksûd dahi buydu")
+def T_bu(): return KE('buydu.')+.05                                                       # eli boş yere değer
 GUL = rgb('b8727c')
 BX0, BX1, BY0, BY1 = 610, 1410, 508, 858
 EX = 1010                                                                                  # elçi                                                   # açık bezin yeri
@@ -29,21 +31,22 @@ def bez_(b, t):
     if e > .02:
         gu = sm(t, T_gel()-.1, T_gel()+.25); yarim(b, 'eflak', 1262, 694, .56, -1, .03*math.sin(t*1.1), uz=300, bak=(.8, .1), gul=1.2+1.2*gu, kas=.3+.4*gu, agiz=.4*konus(t, T_gel(), KE('vereyim')+.5), goz=kirp_goz(t, T_gel()+.9)); gelin(b, 1012, 690, .62, t)
         ip = sm(t, T_ac()+.35, T_gel()+.55); bos_yer(b, 764, 726, .60, ip, rgb('d9a21e'), 300, 1.5)
-        ka = .5+.5*math.sin(t*5.2); b.isik(daire(764, 716, 110), (255, 206, 90), (.10+.14*ka)*sm(t, T_kiz(), T_kiz()+.4), 46)
+        ka = .5+.5*math.sin(t*5.2); b.isik(daire(764, 716, 110), (255, 206, 90), (.10+.14*ka)*sm(t, T_kiz(), T_kiz()+.4)+.34*sm(t, T_bu(), T_bu()+.4), 46)
     b.restore(); b.kordon(p, ALTIN, 6, h=6)
     b.parca(serit(ornek([(BX0-34, BY0-2), (EX, BY0+12), (BX1+34, BY0-2)], 20), 26), rgb('8a5a34'), 'iplik', 160, 11, 9); [b.parca(daire(x, BY0-2, 17), ALTIN, 'sirma', 166, 10, 8) for x in (BX0-36, BX1+36)]
-def kam(t): return kf(t, (T0()-.3, (980, 560, 1.08)), (T_ac()+.35, (980, 556, 1.07)), (T_gel()-.15, (930, 590, 1.24)), (T_kiz()+.1, (760, 610, 1.62)), (KE('Musa', True)+1.0, (748, 620, 1.78)))
+def kam(t): return kf(t, (T0()-.3, (980, 560, 1.08)), (T_ac()+.35, (980, 556, 1.07)), (T_gel()-.15, (930, 590, 1.24)), (T_kiz()+.1, (760, 610, 1.62)), (KE('Kronik,')-.1, (752, 612, 1.66)), (T_as()-.2, (566, 556, 1.86)), (T_bu(), (590, 570, 1.84)), (T_bu()+1.6, (764, 612, 1.86)))
 def sofra(b, t):
     cx, cy, z = kam(t); b.save(); kamera(b, cx, cy, z); bas(b, 'foda2', n_fener._oda2, 1.2, pay=170); g, k = T_gel(), T_kiz(); sas = sm(t, k, k+.3)
     # elçi ortada, ayakta
     eg = .05*sm(t, T0(), T0()+.4)*(1-sm(t, T0()+.7, T0()+1.0)); K = KIM['haberci']; [kol(b, [(EX+zz*120, 440), (EX+zz*270, 530), (EX+zz*376, BY0-6)], 92, 60, K['kaf'], h=40, ten=K['y']['ten'], els=.01, tut=True) for zz in (-1, 1)]; yarim(b, 'haberci', EX, 268+3*math.sin(t*1.5), .92, 1, eg, uz=700, bak=(-.5+.2*math.sin(t*.8), .3), kas=.4, gul=1.4, goz=kirp_goz(t, T0()+1.2, g+.4), agiz=.25*konus(t, T_ac()+.2, g-.2))
-    yarim(b, 'musa', 372, 480+4*math.sin(t*1.6), .92, 1, -.05*sas, uz=560, bak=(.92, .25), cat=.05-.3*sas, kas=.2+.4*sas, gul=1.6*sm(t, k+.5, k+.9), agiz=.28*sas*(1-sm(t, k+.5, k+.9)), goz=(1.+.22*sas)*kirp_goz(t, T0()+1.5, g+.2)); yarim(b, 'karaman', 1610, 466+4*math.sin(t*1.4+1), .92, -1, .04*math.sin(t*1.1+2), uz=560, bak=(.85, .3), kas=.35+.3*sas, cat=0, gul=2.0, goz=.95*kirp_goz(t, T0()+.9, g+.8))
+    yarim(b, 'musa', 372, 480+4*math.sin(t*1.6), .92, 1, -.05*sas, uz=560, bak=(.92, .25), cat=.05-.3*sas, kas=.2+.4*sas, gul=1.2*sm(t, k+.5, k+.9)+1.2*sm(t, T_as()-.4, T_as()), agiz=.28*sas*(1-sm(t, k+.5, k+.9))+.55*konus(t, T_as(), T_bu()+.30), goz=(1.+.22*sas*(1-sm(t, k+.9, k+1.4)))*kirp_goz(t, T0()+1.5, g+.2, T_as()-.5)); yarim(b, 'karaman', 1610, 466+4*math.sin(t*1.4+1), .92, -1, .04*math.sin(t*1.1+2), uz=560, bak=(.85, .3), kas=.35+.3*sas, cat=0, gul=2.0, goz=.95*kirp_goz(t, T0()+.9, g+.8))
     p = egri([(150, 850, 's'), (400, 820), (960, 810), (1520, 820), (1770, 850, 's'), (1830, 1240, 's'), (90, 1240, 's')]); b.parca(p, rgb('e8dcc0'), 'keten', 86, 26, 16, dokuH=.6); b.dikis(egri([(176, 882), (420, 854), (960, 844), (1500, 854), (1744, 882)], False), rgb('a8502c'), 18, 12, 5)
     from s_i import sahan
     sahan(b, 1690, 860, 112, 0, t); bez_(b, t); fener(b, 1500, 742, 1.7, 1.)
     [el(b, EX+zz*380, BY0+2, (math.pi/2-.3 if zz > 0 else math.pi/2+.3), 1.9, K['y']['ten'], True, 176) for zz in (-1, 1)]
     # Musa'nın eli: "ben mi?"
-    if sas > .01: kol(b, [(270, 830), (262, 962), (lerp(260, 372, sas), lerp(1000, 800, sas))], 96, 62, KIM['musa']['kaf'], h=150, ten=KIM['musa']['y']['ten'], els=1.9, tut=False, a=-.9)
+    uz_ = sm(t, KE('istediğim')-.1, T_bu()); hx, hy = lerp(lerp(260, 372, sas), 628, uz_), lerp(lerp(1000, 800, sas), 742, uz_)
+    if sas > .01: kol(b, [(lerp(270, 280, uz_), lerp(830, 650, uz_)), (lerp(262, 424, uz_), lerp(962, 836, uz_)), (hx, hy)], 96, 62, KIM['musa']['kaf'], h=150, ten=KIM['musa']['y']['ten'], els=1.9, tut=False, a=lerp(-.9, -.25, uz_))
     b.isik(daire(1500, 800, 200), (255, 176, 84), .26, 80); b.restore(); return cx, cy, z
 def yer_k(t):
     cx, cy, z = kam(t); return tuple(round(v) for v in ((764-190-cx)*z+960, (612-cy)*z+540, (764+190-cx)*z+960, (612+214-cy)*z+540))

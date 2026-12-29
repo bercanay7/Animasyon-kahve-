@@ -5,7 +5,7 @@ from s_h import kf
 import s_i, s_e
 from s_i import _g_gok, _g_yer, GECEKAR
 K4 = lambda s, son=False: ykel('I14', s, son)
-def T0(): return K4('asker')-.35
+def T0(): return K4('topladı.')+1.75
 MX, MY = 640, 948
 def T_ge(i): return K4('atını')-.15+.34*i                                                  # sancak kızıla döner
 def sirt_(b):

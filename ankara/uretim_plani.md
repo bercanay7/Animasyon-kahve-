@@ -101,3 +101,11 @@ Carbon öyküyü doğru anlattı; anlaşılırlık 7, bağ 8, tempo 7, resim 8, 
 - **Elçi:** Musa denizi artık bir davetle geçiyor (I14, `n_harita.kuzey/gecis_`, `n_elci.py`). Elçinin açtığı bezde kızın yanında sarı teyelli boş bir yer var: filmde ilk kez bir boş yer birini bekliyor.
 - **Yakub ve oyun:** perdenin içi (F08, `n_iceride.py`). Bayezid tahta geçtiği günü anlatır, L01'in planı kumaşta dikili bir resim gibi yürür; turuncuya gelince ipi çeker, örtü resmi kapatır. Örtmece filmin ortasında bir babanın elinde başlar.
 Bilerek bırakılanlar: fil şakasının sesi, kurbağa anı, sonun katmanlı oluşu, "babası gibi ettiler" (kronik sözü). Yeni süre 15:42; seslendirme üç bölüm, 1.587 kredi.
+
+## v7e (29 Aralık): 5:50-8:10 arası yeniden
+Neon üçüncü izlemede öyküyü ve sonu doğru anlattı (7 / 7 / 6,5 / 8,5 / 7,5), ama aynı yerde yine hızlandı: Karaman, Romanya ve savaş üst üste biniyor, neden önce Karaman'a gittiği belli değil, kız ortada kalıyor, İsa'nın neden Bursa'ya döndüğü bilinmiyor. Üç satır yeniden yazıldı (H07, I13, I14), 1.006 kredi:
+- **Neden uzun yol:** "Kısa yol Süleyman'ın elindeydi" artık görülüyor da: haritaya kızıl kollu bir el iner, yolu kapatır, at döner (`n_harita.kizil_el`).
+- **Boş yer dolar:** Musa kronikteki cevabı verir, eli bezdeki sarı teyelli yere uzanır; sonra kıyıda aynı boş yer onu bekler, tekne varınca dolar, arkasından sarı sancaklar kalkar (`n_harita.karsila`). Kız böylece yarım kalmıyor; evlendiğini söylemiyoruz, çünkü kaynağı yok.
+- **İsa:** "Bursa bir zamanlar onundu": dönüşün nedeni tek cümle.
+- Nefesler uzadı: "Ama ilk savaşta"dan önce üç saniyeye yakın sessiz resim var. Yeni süre 15:57.
+Bilerek bırakılanlar v7d ile aynı.
