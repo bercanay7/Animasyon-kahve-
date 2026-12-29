@@ -2,7 +2,7 @@
 Oyun: herkesin bir çalgısı var. İsa zurna, Süleyman çift tel, Musa ney, Mustafa çan, Mehmed tek tel. Beşi yalnız odada birlikte çalar (C08). Örtülen her kardeşle çalgısı susar; örtülerde hep aynı altı nota (ortu).
 Oda geri geldiğinde (oda5) ezgi de geri gelir ve kardeşler silindikçe çalgılar sırayla düşer: geriye tek tel kalır. Boş yer çizildiğinde ters çekilmiş bir nota duyulur (iz). Son ölçünün son notası çalınmaz."""
 import sys, os; sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'film'))
-from efekt import *; import bisect, kurgu, olaylar, s_a, s_c, s_d, s_cd, n_tepe, n_kaftan, n_fener, n_izin, n_akce, n_evrenos, n_uc, n_kulah, n_camur, n_geri, n_dil, n_oda5, n_ogece
+from efekt import *; import bisect, kurgu, olaylar, s_a, s_c, s_d, s_cd, n_tepe, n_kaftan, n_fener, n_izin, n_akce, n_evrenos, n_uc, n_kulah, n_camur, n_geri, n_dil, n_ortu, n_oda5, n_ogece
 from saat import y0 as z, y1 as y, ykel as kel, YSON, YZ
 T = YSON; kur(T); Q = .235; OL = olaylar.topla(); PB = {p[0]: p for p in kurgu.P}
 def an(ad, i=0, a=0., b=1e9): return [o[0] for o in OL if o[1] == ad and a <= o[0] < b][i]
@@ -137,17 +137,18 @@ a, b = z('J05'), y('J05'); t = PB['gece'][1]; dem(('A2', 'E3'), t+.2, 6.6, .075,
 a, b = z('J06'), y('J06'); t = a+.2; q = .215; usul(t, q, 8, .30, .5); dg(t, q, 0, 8, .26); [akor(A_, t+i*10*q, .17, .05) for i, A_ in enumerate((('A2', 'E3', 'A3'), ('G2', 'D3', 'B3-'), ('F2', 'C3', 'A3'), ('E2', 'B2', 'G3')))]; dem(('A2', 'E3', 'A3'), t, 9.2, .08, .1, .2); te = t+40*q; akor(('A2', 'E3', 'A3', 'C#4', 'E4', 'A4'), te-.02, .30, .07); davul(te-.02, .5); [cin(n, te+i*.10, .033, 3.6, -.5+.2*i) for i, n in enumerate(('A4', 'C#5', 'E5', 'A5', 'C#6', 'E6'))]
 fx(y('J07')+.4, 'kuş', .5, 2.2); ruzgar(y('J07')-1., 5.2, .07, 220, 1100); kopuz('A2', y('J08')+.55, .12, 0, 3.4, .5, False)
 a, b = z('K01'), y('K01'); dem(('A1', 'E2'), a-.4, 11.4, .10, .3, .02); [davul(a+1.0+i*1.4, .14, 0, 44, .9) for i in range(7)]; yol_at(kel('K01', "Musa'yı")-.5, 5.6, .09, .44, -.4); kopuz('B2-', kel('K01', 'Musa Çelebi'), .16, 0, 2.6, .5, False); [kopuz(n, kel('K01', 'sofrasında')+i*.40, .09, -.2, 2., .5, False) for i, n in enumerate(('A3', 'C#4', 'E4', 'F#4'))]
-tk = an('kesme_sus'); t = an('alev'); q = .15; t = kel('K03', 'kuşatmayı')-.5; [(kopuz(('A2', 'E3', 'B2-', 'E3')[i % 4], t+i*q*2.5, .15, 0, .5, .9, False)) for i in range(9)]; usul(t, q, 4, .28, .9); kosu(t+.3, 2.8, .16, -.1, .8, .11); catir(an('alev'), 5.4, .22)
+tk = an('kesme_sus'); t = kel('K03', 'Kimin')-.1; dem(('A1', 'B1-'), z('K03')-.1, kel('K03', 'kuşatmayı')-z('K03'), .10, .2, .02); [davul(t+.55*i, .20+.03*i, 0, 44, .8) for i in range(4)]; kopuz('B2-', kel('K03', 'okudu')-.02, .22, 0, 2.2, .7, False)
+t = kel('K03', 'kuşatmayı')-.12; q = .15; carp(t, .34); usul(t, q, 4, .28, .9); [(kopuz(('A2', 'E3', 'B2-', 'E3')[i % 4], t+i*q*2.5, .15, 0, .5, .9, False)) for i in range(8)]; kosu(t, 3.0, .18, -.1, .8, .11)
 kopuz('A2', z('K04')-.5, .26, 0, 3.6, .5, False); kopuz('E3', kel('K04', 'mezardaydı')+.3, .18, 0, 3.6, .5, False); ruzgar(z('K04')-1.4, 6., .10, 160, 700)
 # ================ K. Geri sarma, itiraf
 t, e = n_geri.T_b(), n_geri.T_v(); R_ = [n for n, d in EZ][::-1]; k_ = 0; x = t
 while x < e: u = (x-t)/(e-t); ters(R_[k_ % len(R_)], x, .26, .5*np.sin(k_), .30); k_ += 1; x += .17-.10*np.sin(np.pi*u)
 supur(t, e-t, .30, 300, 5200, -1); [cirp(t+i*.11, .05, -.6) for i in range(int((e-t)/.11))]; cirp(e+.05, .42); ruzgar(e, 7.4, .12, 200, 1300); oldu(kel('K05', 'Öldürdüler'))
 for i in range(3): x = an('bez_kaldir', i, z('K06')); supur(x, .9, .22, 300, 2600, -1); kopuz('E4', x+.75, .22, 0, 2.8, .5, False); kopuz('G4', x+1.2, .16, 0, 2.8, .45, False)
-dem(('A1', 'E2'), z('K06')-.4, 9.6, .065, .3, .3); B2 = an('boru_kisa'); fil('boru2', B2, .70, .1, .97, .4); gumbur(B2, .4); [(kopuz(n, kel('K07', 'Üç')+.3+i*.75, .18, -.5+.5*i, 2.6, .5, False), cin(okt(n, 1), kel('K07', 'Üç')+.3+i*.75, .022, 2.6, -.5+.5*i)) for i, n in enumerate(('E4', 'G4', 'A4'))]
-kopuz('A2', kel('K07', 'Ama')-.05, .18, 0, 3.6, .5, False)
+dem(('A1', 'E2'), z('K06')-.4, 9.6, .065, .3, .3); B2 = n_ortu.T_ko(); fil('boru2', B2, .34, .1, .97, .4); gumbur(B2, .25); [(kopuz(n, n_ortu.t_y(i)+.08, .18, -.5+.5*i, 2.6, .5, False), cin(okt(n, 1), n_ortu.t_y(i)+.08, .022, 2.6, -.5+.5*i)) for i, n in enumerate(('E4', 'G4', 'A4'))]; cirp(B2+.02, .24, .1); kopuz('E4', n_ortu.T_se()+.1, .14, 0, 2.6, .5, False)
+kopuz('A2', kel('K07', 'ama')-.05, .18, 0, 3.6, .5, False)
 a, b = z('K09'), y('K09'); [cizik(kel('K09', 'kroniklerin')-.6+.17*i, .13, .06, .5*(-1)**i) for i in range(8)]; [dikis_s(kel('K09', 'o sözü')+.2*i, .14, .1) for i in range(7)]; kopuz('A2', kel('K09', "Musa'ydı")-.05, .24, 0, 3.8, .55, False); kopuz('B2-', kel('K09', "Musa'ydı")+.7, .12, 0, 3.4, .5, False)
-[cirp(an('resim', i), .16, (-.5, -.5, .5, .5)[i]) for i in range(4)]; kusak(kel('K09', 'Onu')-.1, .52, .17, 0, False, 5)                                                # kuşağın ezgisi: son notasına varmaz
+[cirp(an('resim', i), .16, (-.3, .3, -.5, -.5, .5, .5)[i]) for i in range(6)]; dem(('A1', 'B1-'), n_dil.T_by(), n_dil.T_su()-n_dil.T_by()+.1, .07, .4, .02); davul(n_dil.T_su()+.06, .34, 0, 46, 1.1); kusak(kel('K09', "Musa'yı")-.1, .52, .17, 0, False, 5)                                                # kuşağın ezgisi: son notasına varmaz
 a = z('M02'); [davul(a+.3+i*1.6, .13, 0, 44, .9) for i in range(3)]; dem(('A2', 'E3'), a-.8, 5.4, .06, .3, .3); t = an('taht gıcırdar'); [koy(tel(n, 2.2, .8), t, .24, p) for n, p in (('A3', -.4), ('B3-', .4))]; dem(('A1', 'B1-'), kel('M02', 'Bir ülkeye'), 2.8, .11, .3, .1); davul(an('bez yırtılır')+.05, .5)
 S_ = [an('iplik_cekilir', i) for i in range(4)]; t = an('bez yırtılır')+1.5; dem(('F2', 'C3', 'A3'), t-.1, 3.4, .06, .3, .3); birlikte(t, .235, 6, 8, .95, dict(mus=S_[0], isa=S_[1], sul=S_[2], musa=S_[3])); [iz(s+.05, .10, .5-.1*i, n) for i, (s, n) in enumerate(zip(S_, ('F#5', 'E5', 'D5', 'C5')))]
 # ================ L. Kanun, türbe, Yakub
@@ -162,6 +163,10 @@ supur(TP, 1.4, .22, 260, 2600, -1); a, b = z('O11'), y('O11'); t = kel('O11', 'O
 SON_ = (('D4', 0), ('C4', .62), ('B3-', .93), ('C4', 1.24), ('B3-', 1.65)); t = y('O06')+2.2; [kopuz(n, t+x, .21, .05, 3., .5, False) for n, x in SON_]; [kopuz(n, t+5.3+x*1.15, .13, -.05, 3.4, .5, False) for n, x in SON_]     # bir daha sorar, yine bitirmez
 n = int((T+1)*SR); u = np.arange(n)/SR                                                    # filmin havası: bezin çok hafif soluğu
 for p in (-.6, .6): ef(bant(rg.normal(0, 1, n), 110, 750)*(.7+.3*np.sin(2*np.pi*u/7.3+p)), 0, .012, p, 0)
+# v6 son düzen: kalkan köşe, "Peki", katlanan mektup, önden geçen nöbetçi
+a = y('J07')+.95; gicir(a+.02, .5, .05, .1, 300); cirp(a+.42, .13, .1); gicir(a+1.17, .5, .045, .1, 340); cirp(a+1.62, .11, .1); fis(z('J08')+.04, .26, .16, .1, 500, 4000); davul(z('J08')+.24, .26, .1, 60, .5); dikis_s(z('J08')+.26, .16, .1)
+t = PB['mezar'][1]; [cirp(t+1.3*x, .17, p) for x, p in ((.18, 0), (.31, 0), (.42, -.3), (.52, .3))]; davul(t+1.3*.55, .18, 0, 70, .3); fis(t+1.3*.62, .6, .15, 0, 900, 6500)
+bez_s(n_kulah.T_ge()-.15, .8, .24, .3, 120, 1600); [davul(n_kulah.T_ge()-.5+.34*i, .20, .5-.3*i, 60, .4) for i in range(3)]
 def sus(a, b, y=('mz', 'ef'), k=.05):
     """a-b arasında tam sessizlik; k saniyede kısılır."""
     for q in y:
