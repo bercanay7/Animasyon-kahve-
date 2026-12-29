@@ -194,7 +194,7 @@ SND = [(930, 930, 400, 330, None, 'Murad', rgb('b89c62')), (500, 960, 250, 200, 
 def tb_ic(b, t):
     bas(b, 'tbic', _tb_ic, 1.5, pay=60, ) ; hp = T_('O04', 'Hepsi')
     # kandil: zincirsiz, tek ışık
-    sl = 5*math.sin(t*1.1); b.kordon(yol([(930, -60), (930+sl, 300)]), ALTIN, 5, h=20); b.parca(egri([(930+sl-46, 300, 's'), (930+sl-34, 352), (930+sl, 372), (930+sl+34, 352), (930+sl+46, 300, 's')]), rgb('d8a84a'), 'atlas', 40, 14, 11); b.isik(daire(930+sl, 292, 20, 26), (255, 214, 130), .9, 8)
+    sl = 5*math.sin(t*1.1); b.kordon(yol([(930, -60), (930+sl, 206)]), ALTIN, 5, h=20); b.parca(egri([(930+sl-46, 206, 's'), (930+sl-34, 258), (930+sl, 278), (930+sl+34, 258), (930+sl+46, 206, 's')]), rgb('d8a84a'), 'atlas', 40, 14, 11); b.isik(daire(930+sl, 198, 20, 26), (255, 214, 130), .9, 8)
     for i in (3, 0, 1, 2):
         x, y, w, h_, c, ad, g = SND[i]; k = sm(t, T_('O04', ad)-.15, T_('O04', ad)+.7); q = daire(x, y+4, w*.62, w*.10); b.boya(q, (30, 20, 20), .45, 12); col = g if c is None else kar(kar(g, SIYAH, .30), c, .14+.44*k); col = kar(col, SIYAH, .22*(1-k)); sanduka(b, x, y, w, h_, col, kar(ALTIN, SIYAH, .35*(1-k)), hb=40+10*i)
     # kapıdan giren ışık

@@ -11,15 +11,16 @@ def aci(t):
     """Akçenin dönüşü (yarım tur = bir yüz). Güven derken sarı yüz bize bakar; hesap derken hızlanır; Kim yenilirse: sarı, yenilsin: kızıl."""
     q = [(T0()-.1, 0.), (T0()+1.0, .0), (K5('verdi')+.2, 3.0), (K5('kardeşine')+.1, 6.0), (K5('güvendi')+.45, 6.10), (K5('hesabı'), 8.0), (K5('basitti')+.4, 12.0), (K5('yenilirse')+.05, 14.0), (K5('yenilsin')-.05, 14.12), (K5('yenilsin')+.25, 15.0), (K5('bir')-.1, 15.10), (T_el()+.1, 19.4)]
     return float(np.interp(t, [a for a, _ in q], [v for _, v in q]))
-def _yuz_akce(b, kim, r):
+def _yuz_akce(b, kim, r, yan=0.):
     """Akçenin yüzü: kendi renginde, içinde o kardeş."""
     c = KIM[kim]['kaf']; b.parca(daire(0, 0, r), GUM, 'atlas', 118, 12, 10); D = daire(0, 0, r*.86); b.parca(D, kar(c, FIL, .16), 'kadife', 126, 10, 6); b.save(); b.kirp(D); b.tasi(0, r*.10); yarim(b, kim, 0, -r*.12, r/245., 1, 0., uz=430, bak=(.0, .0), kas=.2); b.restore(); b.kordon(D, ALTIN, 6, h=5)
+    if yan > 0: b.parca(daire(0, 0, r+1), kar(GUM, SIYAH, .12), 'atlas', 140, 12, 10, a=yan)          # yan dönerken yalnız gümüş kenarı görünür
 GUM = rgb('ced3da')
 def akce(b, t):
     a = aci(t); c = math.cos(math.pi*a); k = abs(c); i = int(round(a)) % 2; el = sm(t, T_el()-.14, T_el()+.02)
     if el >= 1 or t < T0()+.80: return
-    b.save(); b.tasi(MX, MY+AR*1.30*el*.0); b.C.drawPath(daire(0, AR+10, AR*(.35+.6*k), 13), _p(Color=renk((10, 10, 0), .45), MaskFilter=bul(8))); b.don(.05*math.sin(t*9)*(k < .97)); b.olc(max(.07, k), 1.)
-    _yuz_akce(b, ('musa', 'suleyman')[i], AR); b.restore()
+    b.save(); b.tasi(MX, MY+AR*1.30*el*.0); b.C.drawPath(daire(0, AR+10, AR*(.35+.6*k), 13), _p(Color=renk((10, 10, 0), .45), MaskFilter=bul(8))); b.don(.05*math.sin(t*9)*(k < .97)); b.olc(max(.10, k), 1.)
+    _yuz_akce(b, ('musa', 'suleyman')[i], AR, 1-sm(k, .16, .40)); b.restore()
 def oda_(b, t):
     b.save(); b.tasi(0, 0); bas(b, 'oda11', s_i8._oda11, 1.3, pay=60); b.save(); b.kirp(s_i8._pen11(3)); b.parca(dik(780, 60, 1140, 500), rgb('2a3568'), 'atlas', 1, 1, 0); yildizlar(b, 14, 5, 420); b.restore(); b.restore()
 def cevir(b, t):

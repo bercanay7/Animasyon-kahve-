@@ -41,7 +41,7 @@ def terzi(b, t):
     C = KIM['saruca']; te = C['y']['ten']; bz = ge
     if bz > .6: b.kat(sm(bz, .6, .95)); igne(b, nx+16, ny-10, 62, 2.30, 7); kol(b, [(xs-128, 712), (lerp(xs-96, xs-58, c), lerp(858, 826, c)), (nx+44, ny-22)], 88, 50, C['kaf'], h=182, ten=te, els=1.9, a=-2.6); b.restore()
     # makas: sofradan kalkar, ipliği keser
-    m = sm(t, ks-.75, ks-.15)*(1-sm(t, ks+.45, ks+1.05)); hx, hy = lerp(1330, 1258, m), lerp(792, 664, m); ax, ay = lerp(1.62, 1.571, m), .0; ag = .24*(1-sm(t, ks-.10, ks+.02))*m+.03
+    m = sm(t, ks-.75, ks-.15)*(1-sm(t, ks+.45, ks+1.05)); hx, hy = lerp(1330, 1252, m), lerp(792, 716, m); ax, ay = lerp(1.62, 1.571, m), .0; ag = .24*(1-sm(t, ks-.10, ks+.02))*m+.03          # makas masanın hizasında, terzinin boynundan uzakta
     makas(b, hx-20, hy-20*(1-m), .62, -1.571+.10*(1-m), ag); (kol(b, [(xs+140, 700), (xs+240, 846), (hx+92, hy+6)], 84, 50, C['kaf'], h=186, ten=te, els=1.9, a=math.pi+.1) if ge > .9 else None)
     ad = sm(t, K('Saruca')-.1, K('Saruca')+.4)*(1-sm(t, K('oturup')-.35, K('oturup')+.05)); (adlik(b, 'Terzi Saruca', 1250, 268, rgb('8e3b46'), ad, 50) if ad > 0 else None); b.restore(); return cx, cy, z
 def L_(t, q):

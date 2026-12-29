@@ -112,10 +112,11 @@ def cocuklar(b, t):
     if u > 0 and GIZ.get('musa', 1.) > 0:
         if u < .98: b.save(); b.kirp(dik(300, -400, 1290, 800)); 
         if GIZ.get('musa', 1.) < 1: b.kat(GIZ['musa'])
-        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.95, cat=-1.15, gul=1.05, agiz=.25*(ko > 0)+.05, goz=1.28*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); b.save(); b.tasi(X, 0); b.olc(.28+.72*ln(t, t_kalk(), t_kalk()+.10), 1); b.tasi(-X, 0); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104))); b.restore()
+        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); KU = 1-bt; s = BS; w = 12*math.sin(t*8)*ko; cx_, cy_ = X-52*s, Y_-246*s; (b.parca(serit(ornek([(cx_+14, cy_), (cx_-50*s-20*ko, cy_+66*KU), (cx_-84*s-60*ko+w, cy_+146*KU-24*ko), (cx_-112*s-110*ko, cy_+214*KU-40*ko)], 24), np.linspace(24, 32, 24)), KIM['musa']['kusak'], 'atlas', 5, 9, 6, a=min(1, KU*4)) if KU > 0 and u >= .98 else None); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.95, cat=-1.15, gul=1.05, agiz=.25*(ko > 0)+.05, goz=1.28*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); b.save(); b.tasi(X, 0); b.olc(.28+.72*ln(t, t_kalk(), t_kalk()+.10), 1); b.tasi(-X, 0); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104))); b.restore()
         if u < .98: b.restore()
         else:                                                                                    # kayan kuşak: ucu yerde sürünür, sonra bağlanır
-            s = BS; bx, by = X+18*s, Y_-246*s; L = lerp(1., .34, bt); w = 12*math.sin(t*8)*ko; Q = ornek([(bx, by), (bx-34*s*L, by+80*L), (bx-60*s*L-50*ko+w, by+170*L), (bx-90*s*L-120*ko, by+228*L)], 24); b.parca(serit(Q, np.linspace(26, 34, 24)), KIM['musa']['kusak'], 'atlas', 40, 9, 6); (b.parca(egri([(bx-22, by-4), (bx, by-18), (bx+22, by-2), (bx, by+16)]), KIM['musa']['kusak'], 'atlas', 50, 9, 9, a=bt), b.parca(serit(ornek([(bx, by), (bx+30, by+40), (bx+34, by+76)], 12), 24), KIM['musa']['kusak'], 'atlas', 40, 8, 6, a=bt)) if bt > 0 else None
+            s = BS; bx, by = X+66*s, Y_-246*s                                                    # düğüm yanda, kalçanın üstünde; önden hiçbir şey sarkmaz
+            if bt > 0: [b.parca(serit(ornek([(bx, by), (bx+dx*.6, by+38), (bx+dx, by+dy)], 12), np.linspace(18, 24, 12)), KIM['musa']['kusak'], 'atlas', 40, 8, 6, a=bt) for dx, dy in ((10, 74), (32, 60))]; b.parca(egri([(bx-20, by-3), (bx, by-16), (bx+20, by-2), (bx, by+15)]), KIM['musa']['kusak'], 'atlas', 50, 9, 9, a=bt)
         if GIZ.get('musa', 1.) < 1: b.restore()
 def cokuk(b, g):
     """Diz çöken kişi yerde biter: etek zemine yayılır."""
@@ -126,7 +127,7 @@ def bagla(b, t):
     """Kuşağı bağlayan iki el: çocuğun önünde, düğümün iki yanında."""
     g = t_bagla(t)
     if g < .02 or GIZ or ANI: return
-    oy = 9*math.sin(t*9)*(t > t_bag()+.4)*(1-sm(t, t_bag()+1.5, t_bag()+1.8)); C = KIM['suleyman']; x = lerp(1772, 1752, g); y = lerp(904, 1086, g); bx, by = 1530, 713
+    oy = 9*math.sin(t*9)*(t > t_bag()+.4)*(1-sm(t, t_bag()+1.5, t_bag()+1.8)); C = KIM['suleyman']; x = lerp(1772, 1772, g); y = lerp(904, 1086, g); bx, by = 1566, 713
     for (ox, oy_), (hx, hy), (sx_, sy_), w, h, k in (((-68, -447), (bx-24-oy, by+6), (40, 112), 52, 60, .28), ((75, -452), (bx+34+oy, by+10), (-30, 122), 58, 66, 0.)):
         p = (x+ox-30*g, y+oy_); r_ = (p[0]+(5 if k else -18), p[1]+140); e = (lerp(p[0]+(-34 if k else 32), (p[0]+hx)/2+sx_, g), lerp(p[1]+78, (p[1]+hy)/2+sy_*.62, g)); kol(b, [p, e, (lerp(r_[0], hx, g), lerp(r_[1], hy, g))], w, 38, kar(C['kaf'], SIYAH, k), h=h, ten=C['y']['ten'], els=1.35)
 # ---- kapının kanadı: rüzgâr kapamak ister, İsa tutar
@@ -329,27 +330,29 @@ def d1(b, t):
         def ikisi():
             b.save(); dikil(lerp(360, 640, u1), 874, kd); boydan(b, 'bayezid', lerp(360, 640, u1), 874, .97, 1, ifade=dict(bak=(.85, .1-.5*(0 < t-M[0][0] < .3)), cat=1.1*o2, kas=.2-.3*o2, goz=(1.+.12*o2)*kirp_goz(t, 133.0, 135.4, 137.1), agiz=konus(t, kel('D02', 'vermedi')-.25, kel('D02', 'vermedi')+.35)), faz=t*6, yur=.8*(0 < u1 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kb), lerp(52, 6, kb)), (lerp(108, 128, kb), lerp(-6, -66, kb))) if t > A else ((40, 74), (60, 132)), t=t, bas=.04*math.sin(t*1.3)); b.restore()
             b.save(); dikil(lerp(1560, 1288, u2), 876, kd); boydan(b, 'timur', lerp(1560, 1288, u2), 876, .96, -1, ifade=dict(bak=(.85, .1), cat=.4+.7*of[0], kas=.1, goz=(.8+.1*of[0])*kirp_goz(t, 132.6, 134.9, 138.5), agiz=konus(t, kel('D02', 'geri')-.2, kel('D02', 'istedi')+.3)), faz=t*6, yur=.8*(0 < u2 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kt), lerp(52, 6, kt)), (lerp(104, 124, kt), lerp(-6, -66, kt))) if t > A else ((40, 74), (60, 132)), t=t, bas=.03*math.sin(t*1.1+1)); b.restore()
-        # kaçanlar: önce soldan sağa, sonra sağdan sola; varınca sığındığının arkasına geçer
+        # kaçanlar: hepsi Timur'un yanından Bayezid'e koşar; varınca onun arkasına geçer
         for i in range(3):
             t0 = z_('D02')+.02+.34*i; u = ln(t, t0, t0+1.75)
-            if u > 0: x = lerp(470, 1452+74*i, u); b.save(); dikil(x, 846+8*i, ln(u, 0, .13)); kacak(b, x, 846+8*i, .60, 1 if u < 1 else -1, i, t, float(u < 1)); b.restore()
+            if u > 0: x = lerp(1440, 250+82*i, u); b.save(); dikil(x, 846+8*i, ln(u, 0, .13)); kacak(b, x, 846+8*i, .60, -1 if u < 1 else 1, i, t, float(u < 1)); b.restore()
         for i in range(2):
             t0 = kel('D02', 'kaçanlar')-.35+.36*i; u = ln(t, t0, t0+1.6)
-            if u > 0: x = lerp(1440, 474-84*i, u); b.save(); dikil(x, 850+8*i, ln(u, 0, .13)); kacak(b, x, 850+8*i, .60, -1 if u < 1 else 1, i+3, t, float(u < 1)); b.restore()
+            if u > 0: x = lerp(1440, 496+66*i, u); b.save(); dikil(x, 850+8*i, ln(u, 0, .13)); kacak(b, x, 850+8*i, .60, -1 if u < 1 else 1, i+3, t, float(u < 1)); b.restore()
         ikisi() if kd > .02 else None; S_ = t_sap(); (etek(b, 760*(1-sm(t, S_-.42, S_-.02))) if t > S_-.45 else None)
         if t > M[0][0]-.6:
             i = max([j for j in range(4) if t >= M[j][0]] or [-1])
-            if i < 0: mektup(b, ET[0]-6, ET[1]-12, math.pi+.25, .55, 0)
+            if i < 0: _orta(b, ET, -1, math.pi+.25, .55, 0)
             elif t < M[i][1]:
                 v = ln(t, *M[i])
-                if i < 3: p, q = (ET, EB) if i % 2 == 0 else (EB, ET); x, y = lerp(p[0], q[0], v), lerp(p[1], q[1], v)-86*math.sin(math.pi*v); a = (math.pi if i % 2 == 0 else 0)+(1 if i % 2 == 0 else -1)*(.55*math.cos(math.pi*v)); mektup(b, x, y, a, .62, i+.35*v)
-                else: x, y = lerp(EB[0]+20, 962, v), lerp(EB[1]-50, 872, v*v)-70*math.sin(math.pi*v)*(1-v); a = lerp(-.7, 1.62, sm(v, 0, .8)); mektup(b, x, y, a, lerp(.62, .56, v), lerp(2.4, 3., sm(v, 0, .5)))
-            elif i < 3: p = EB if i % 2 == 0 else ET; d = 1 if i % 2 else -1; kk = lerp(i+.35, i+1., sm(t, M[i][1], M[i][1]+.25)); mektup(b, p[0]-d*0, p[1]-6, 0 if i % 2 == 0 else math.pi, .60, kk)
+                if i < 3: p, q, dp = (ET, EB, -1) if i % 2 == 0 else (EB, ET, 1); a = (math.pi if i % 2 == 0 else 0)+(1 if i % 2 == 0 else -1)*(.55*math.cos(math.pi*v)); _orta(b, (lerp(p[0]+dp*YM, q[0]-dp*YM, v), lerp(p[1], q[1], v)-86*math.sin(math.pi*v)), 0, a, .62, i+.35*v)
+                else: x, y = lerp(EB[0]+YM+38, 962, v), lerp(EB[1]-30, 872, v*v)-70*math.sin(math.pi*v)*(1-v); a = lerp(-.7, 1.62, sm(v, 0, .8)); mektup(b, x, y, a, lerp(.62, .56, v), lerp(2.4, 3., sm(v, 0, .5)))
+            elif i < 3: p, d = (EB, 1) if i % 2 == 0 else (ET, -1); kk = lerp(i+.35, i+1., sm(t, M[i][1], M[i][1]+.25)); a0 = (math.pi-.55 if i % 2 == 0 else .55); a1 = (-.55 if i == 0 else math.pi+.55 if i == 1 else -.7); _orta(b, p, d, lerp(a0, a1, sm(t, max(M[i][1], M[i+1][0]-.34), M[i+1][0])), .60, kk)          # elde katlanır, öbür yana çevrilir
             else: ok_sapli(b, 962, 872, t-S_)
         for j in range(5):
             q = t-S_-.02*j
             if 0 < q < .7: bulut(b, 962+(j-2)*(16+70*q), 878-6*j*0-30*q, .05+.12*q, rgb('e0c088'), .8*(1-q/.7), tohum=j+340, h=60)
     b.restore(); return cx, cy, z
+YM = 40                                                                                    # mektubun ortası elin bu kadar dışında: kenarından tutulur
+def _orta(b, p, d, a, s, k): L = float(np.interp(k, [0, 1, 2, 3], (150, 130, 140, 170)))*s*.5; mektup(b, p[0]+d*YM+L*math.cos(a), p[1]-8+L*math.sin(a), a, s, k)
 def ok_sapli(b, x, y, q): mektup(b, x, y, 1.62, .56, 3., 96, .16*math.exp(-max(0, q)*5)*math.sin(q*46))
 _EVL = _evler()
 def sahne(t, S):

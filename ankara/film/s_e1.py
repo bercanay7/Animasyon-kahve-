@@ -47,7 +47,7 @@ def _pas(t):
     ic = [sm(t, T+1.45, T+1.95)*(1-sm(t, T+2.85, T+3.4)), sm(t, a+1.05, a+1.55)*(1-sm(t, c-.5, c)), 0.]; tut = [1-sm(t, a+.42, a+.75), sm(t, a-.1, a+.5)*(1-sm(t, c+.40, c+.72)), sm(t, c-.1, c+.5)]
     su = 1-.42*sm(t, T+1.9, T+2.9)-.36*sm(t, a+1.5, c-.4)-.12*sm(t, kel('E01', 'susuz')-.5, kel('E01', 'susuz')+.2)-.10*sm(t, T_eg()+.1, T_sv()-.25); return x, 815-238*max(ic)+34*math.sin(math.pi*f), .10*math.sin(2*math.pi*f)-.05*ic[1], su, tut, ic
 def _sic_gok(b):
-    gok(b, 1250, -420, rgb('e3bd76'), rgb('fff0c2'), 34, None, 16, tohum=21, ton=.06); b.parca(daire(1290, 170, 105), rgb('fff6d4'), 'atlas', 3, 50, 10); b.dikis(daire(1290, 170, 90), rgb('fffdf0'), 12, 10, 3.6)
+    gok(b, 1250, -420, rgb('e3bd76'), rgb('fff0c2'), 34, None, 16, tohum=21, ton=.06); b.parca(daire(1290, -34, 105), rgb('fff6d4'), 'atlas', 3, 50, 10); b.dikis(daire(1290, -34, 90), rgb('fffdf0'), 12, 10, 3.6)
 def _sic_orta(b):
     P = [(-60, 500), (500, 470), (1100, 510), (1700, 460), (2400, 500), (2960, 480)]; q = tepe(b, P, rgb('c9a562'), h=5, kabH=16); tarla(b, q, P, 22, rgb('d2b06a'), rgb('b39a58'), 12, 150, .85, .15); r = _r(311); mizrak(b, np.linspace(20, 2880, 96)+r.uniform(-9, 9, 96), 560, 352, rgb('7a5636'), 5, rgb('fbf0d0'), 7, .07, (rgb('a8483a'), rgb('6e3a30'), rgb('c0803a')))
     for i in range(24):                                                                    # yorgun kalabalık: oturan, mızrağa yaslanan

@@ -141,13 +141,16 @@ def i11(t, S):
     s_i.sofra_yan(b, 250, 1690, 800, t=t); s_i.sahan(b, 1010, 776, 84, 0); s_i.sahan(b, 1620, 776, 50, 2); s_i.sahan(b, 322, 776, 52, 1)
     ME, MU = KIM['mehmed'], KIM['musa']; tM, tU = ME['y']['ten'], MU['y']['ten']; bo = sm(t, AT('Belki')+.45, AT('Belki')+.80); EX, EY = 790, lerp(744, 672, ka); tit = 3*math.sin(t*40)*(ka > .9)*(bo < .05)
     bx, by = lerp(EX+26*bo, 1196 if YT[0] is None else 1086+110*br_(t), ve), lerp(EY, 706, ve)-70*math.sin(math.pi*ve)*.8-24*gu; kx_, ky_ = EX-34*bo-96*ve, EY+52*ve+6*bo; al = sm(t, AT('akşam')+.10, AT('akşam')+.55); br = br_(t)       # al: Musa uzanır; br: Mehmed bırakır
-    kol(b, [(1500, 670), (1540, 812), (lerp(1430, 1330 if YT[0] is None else bx+112, al), lerp(778, by+44, al))], 86, 52, MU['kaf'], h=98, ten=tU, els=1.9, tut=False, a=3.2)
-    uz_ = lambda h: kol(b, [(1270, 670), (1256, 806), (lerp(1310, bx+(46 if YT[0] else 40), al), lerp(780, by+(6 if YT[0] else 40), al))], 86, 52, MU['kaf'], h=h, ten=tU, els=1.9, tut=False, a=3.4)
-    if YT[0]: uz_(90)
+    uk_ = lambda h: kol(b, [(1500, 670), (1540, 812), (lerp(1430, 1330 if YT[0] is None else bx+108, al), lerp(778, by+(44 if YT[0] is None else 24), al))], 86, 52, MU['kaf'], h=h, ten=tU, els=1.9, tut=False, a=3.2)
+    if YT[0] is None or br <= 0: uk_(98)
+    def uz_(h):                                                                            # öndeki kol: ekmeğe uzanır, ekmek gelince sofraya döner
+        if YT[0] is None: return kol(b, [(1270, 670), (1256, 806), (lerp(1310, bx+40, al), lerp(780, by+40, al))], 86, 52, MU['kaf'], h=h, ten=tU, els=1.9, tut=False, a=3.4)
+        a_ = al*(1-br); kol(b, [(1270, 670), (lerp(1256, 1318, br), 806), (lerp(lerp(1310, 1196, br), bx+46, a_), lerp(lerp(780, 790, br), by+20, a_))], 86, 52, MU['kaf'], h=h, ten=tU, els=1.9, tut=False, a=3.3)
     if bo <= 0: ekmek(b, EX, EY, 1.25, tit*.006)
     else: ekmek(b, kx_, ky_, 1.25, -.22*bo, 2); ekmek(b, bx, by, 1.25, .16*bo*(1-ve), 1)
+    if YT[0] is not None and br > 0: uk_(118)                                              # ekmek göğse gelince arkadaki el onu önden tutar
     e2 = (lerp(lerp(lerp(880, 872, ka), bx+34, bo), 900, br), lerp(lerp(lerp(776, 712, ka), by+36, bo), 772, br)); kol(b, [(700, 660), (lerp(lerp(790, 940, ve), 800, br), lerp(lerp(806, 800, ve), 812, br)), e2], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.25)
-    kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); (uz_(132) if YT[0] is None else None)
+    kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); uz_(132)
     if YT[0] is None: [adlik(b, ad, x, 912, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]
     else: q0 = y0('I11'); [adlik(b, ad, x, 330, c, sm(YT[0], q0+a, q0+a+.5)*(1-sm(YT[0], ykel('I11', 'Belki')-.6, ykel('I11', 'Belki')-.1)), 54) for ad, x, c, a in (('Mehmed', 318, MEH, .75), ('Musa', 1640, MUS, 1.15))]
     b.restore(); return b, AMA_L

@@ -115,7 +115,7 @@ def yedi_ay(b, t):
     for i in range(7 if YT[0] is None else 1):                                             # yeni kurguda öbür altı ay n_aksehir.py'de geçer
         k = yay(t, T_ay()+.13*i, T_ay()+.13*i+.45, 1.3)*s_
         if k <= .01: continue
-        x, y = 330+210*i, 250-86*math.sin(math.pi*(i+.5)/7); R = 62; f = (.22, .5, .8, 1., .8, .5, .22)[i]; z = 1 if i < 3 else -1; b.save(); b.tasi(x, y); b.olc(max(.02, k)); g = daire(0, 0, R); b.isik(daire(0, 0, R*1.35), (150, 165, 240), .22, 26); b.parca(g, rgb('39457a'), 'bez', 9, 20, 8)
+        x, y = 330+210*i+(300 if YT[0] is not None else 0), 250-86*math.sin(math.pi*(i+.5)/7)-(40 if YT[0] is not None else 0); R = 62; f = (.22, .5, .8, 1., .8, .5, .22)[i]; z = 1 if i < 3 else -1; b.save(); b.tasi(x, y); b.olc(max(.02, k)); g = daire(0, 0, R); b.isik(daire(0, 0, R*1.35), (150, 165, 240), .22, 26); b.parca(g, rgb('39457a'), 'bez', 9, 20, 8)
         p = g if f >= 1 else egri([(0, -R, 's')]+[(z*R*math.cos(q), R*math.sin(q)) for q in np.linspace(-1.35, 1.35, 9)]+[(0, R, 's')]+[(z*R*(1-2*f)*math.cos(q), R*math.sin(q)) for q in np.linspace(1.35, -1.35, 9)]); b.parca(p, rgb('f0ead2'), 'bez', 30, 26, 12, ton=('r', -18, -18, 100, rgb('fffaf0'))); b.isik(p, (255, 246, 222), .35, 3); b.kordon(p, rgb('e4e2dc'), 4, h=2); b.restore()
 def FEN(): return (322, KY_-112)                                                           # fener yerde durur (asılı hâli darağacı gibi okunuyordu)
 def konak(b, t):
@@ -153,7 +153,7 @@ def badem(b, x, y, s, ac, t):
 def _ayak_sehpa(b):
     """At yokken tahtırevanın altındaki iki sehpa ve sırık uçları."""
     for z in (-1, 1): X = z*205; [b.parca(serit(np.linspace([X+k*8, -196], [X+k*42, 4], 8), 15), rgb('6a4a30'), 'iplik', 16, 7, 7, aci=1.4) for k in (-1, 1)]; b.parca(dik(X-34, -84, X+34, -70, 4), rgb('6a4a30'), 'iplik', 18, 6, 6)
-    [b.parca(serit(np.linspace([z*196, y], [z*330, y-3], 8), 13), KAHVE, 'iplik', 20, 6, 6) for z in (-1, 1) for y in (-189,)]; [b.kordon(yol([(z*316-4, -204), (z*316+4, -176)]), ALTIN, 6) for z in (-1, 1)]
+    [b.parca(serit(np.linspace([z*196, y], [z*240, y-1], 8), 13), KAHVE, 'iplik', 20, 6, 6) for z in (-1, 1) for y in (-189,)]; [b.kordon(yol([(z*231-3, -201), (z*231+3, -178)]), ALTIN, 6) for z in (-1, 1)]
 HZ = dict(sakal=rgb('4a3428'), sakalt='kisa', sboy=.6, biyik=1., ten=rgb('c89070'), en=.98, burun=1.05, goz=.72, tohum=82)
 def T_kat(): return (z_('F02')+.35, kel('F02', 'öldü')-.05, kel('F02', 'öldü')+.70)          # iki kat, yastığa bırakış
 def f2(b, t, yak=0.):

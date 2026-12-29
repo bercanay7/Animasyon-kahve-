@@ -44,7 +44,7 @@ def iki(b, t):
     yarim(b, 'musa', MX, MY+so*(1-.7*ka)+5*dk, MS, -1, .08-.05*don+.07*dk, uz=330, bak=(lerp(lerp(.35, -.95, don), .10, dk), lerp(lerp(.15, .10, don), 1., dk)), kas=lerp(.45, .75, don), cat=lerp(-.3, -.55, don), goz=lerp(lerp(.30, 1.12, don), .52, dk)*kirp_goz(t, o+1.35), gul=lerp(.7, -.7, sm(t, o+.3, o+1.2)))
     b.parca(et, kar(K['kaf'], SIYAH, .06), 'kadife', 74, 30, 20); [b.kivrim([(MX+k*30, KY_-26), (MX+k*62, KY_+4), (MX+k*92, KY_+44)], 14, 9, et) for k in (-1, 0, 1)]; b.kordon(egri([(MX-128, KY_+50), (MX, KY_+64), (MX+128, KY_+50)], False), ALTIN, 6)
     if q > 0: [b.parca(P, rgb('f4f6f8'), 'kece', 98, 10, 8, a=q) for P in (egri([(MX-98, MY+92, 's'), (MX-80, MY+66), (MX-52, MY+50), (MX-40, MY+54, 's'), (MX-66, MY+76)]), egri([(MX-118, KY_+10, 's'), (MX-88, KY_-12), (MX-44, KY_-24), (MX-50, KY_-10, 's'), (MX-90, KY_+8)]), egri([(MX+50, KY_-24, 's'), (MX+90, KY_-12), (MX+118, KY_+12, 's'), (MX+84, KY_+4)]))]
-    e8 = 1-cek; X, Y = lerp(30, OX, e8)+2*dus, lerp(KY_-186, OY+so*(1-.7*ka), e8)+7*dus
+    e8 = 1-cek; X, Y = lerp(112, OX, e8)+2*dus, lerp(KY_-196, OY+so*(1-.7*ka), e8)+7*dus          # perdenin arkasına kayar: kopuk el görünmez
     if e8 > .02:
         b.save(); b.kirp(yol([(-400, KY_-292), (1, KY_-292), (30, KY_-120), (30, KY_), (-400, KY_)], True)); kol(b, [(70, KY_-226), (44, KY_-lerp(206, 196, e8)), (X, Y)], 34, 25, rgb('5e1626'), 'kadife', 120, ten=KIM['bayezid']['y'].get('ten', TEN), manset=ALTIN, els=1.02, a=math.pi-.35-.25*dus); b.restore()
     el_izi(b, sm(t, o+.45, o+1.1))

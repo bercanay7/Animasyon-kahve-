@@ -29,6 +29,9 @@ def sahne_(b, cx, cy, z, camur=True):
     b.save(); b.tasi((960-cx)*.05, (600-cy)*.1); bas(b, 'ucgok', n_uc._g, pay=220); b.restore(); b.save(); kamera(b, 960+(cx-960)*.42, lerp(600, cy, .4), 1+(z-1)*.4); gen(b, 'ucuz', n_uc._u, 4200, 1200, .6, -400, 0); b.restore(); b.save(); kamera(b, cx, cy, z); gen(b, 'ucon', n_uc._on, 4200, 1200, .7, -300, 0); (gen(b, 'camyer', _cam, 2500, 1200, .7, 1500, 0) if camur else None)
 def kilic_(b, x, y, a, s=1.):
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); P = egri([(-7, 0, 's'), (-8, -90), (-2, -170), (22, -236, 's'), (12, -160), (9, -80), (8, 0, 's')]); b.parca(P, rgb('dfe5ec'), 'atlas', 90, 7, 7, ton=(-8, 0, 12, 0, (255, 255, 255))); b.parca(dik(-26, -4, 26, 6, 4), ALTIN, 'sirma', 96, 6, 6); b.parca(dik(-6, 4, 6, 34, 5), rgb('6a3a26'), 'iplik', 94, 6, 6); b.restore()
+def kilic_tut(q, p, dirsek, a, s=1., ten=None):
+    """Kabza yumruğun içinde: kılıç çizilir, yumruk üstüne yeniden çizilir. p: bilek, dirsek: aynı koordinatta."""
+    an = math.atan2(p[1]-dirsek[1], p[0]-dirsek[0]); fx, fy = p[0]+math.cos(an)*17, p[1]+math.sin(an)*17; kilic_(q, fx+math.sin(a)*19*s, fy-math.cos(a)*19*s, a, s); el(q, p[0]+math.cos(an)*8, p[1]+math.sin(an)*8, an, 1.15, ten or KIM['musa']['y']['ten'], True, 112)
 SAF = [('mehmed', 0, 0), (None, 190, 0), ('bey0', 400, 1), (None, 560, 1), ('bey2', 760, 0), ('bey3', 980, 1), (None, 1150, 0), ('evrenos', 1350, 1), ('bey4', 1580, 0), (None, 1740, 1), ('bey5', 1930, 0), (None, 2110, 1)]
 def karsi(b, t):
     """Karşıda uçsuz sıra; Musa'nın yanında üç atlı."""
@@ -39,14 +42,14 @@ def karsi(b, t):
         else: er(b, X, Y-6, .64, -1, dx*.1, 0, MEH, 60+dx//100, t, .08, mizrakli=True)
     for i in range(5): u = 1-sm(t, k+.2, k+.21) if False else 1.; bos_atli(b, 60-250*i, 880+26*(i % 2), .74, 1, u)
     [er(b, 700-170*(i+1), 880+22*(i % 2), .66, 1, i*2., 0, MUS, i+70, t, .08, mizrakli=True) for i in (2, 1, 0)]
-    ka = sm(t, Tb()-.5, Tb()+.1); atli(b, 'musa', 720, 946, .86, 1, 0, .08, 0, sah=.0, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.6, bak=(kf(t, (K4('yanında')-.2, (.85,)), (K4('iki'), (-.8,)), (K4('kalmıştı'), (-.8,)), (Tb()-.2, (.9,)))[0], .05), goz=1.*kirp_goz(t, K4('kalmıştı')+.2)), bin=dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((lerp(30, 20, ka), lerp(40, -60, ka)), (lerp(100, 70, ka), lerp(8, -110, ka))), elde=lambda q, *p: kilic_(q, *(p[0] if p and hasattr(p[0], '__len__') else p[:2] or (0, 0)), .15, .9)) if ka > 0 else dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((30, 40), (100, 8))), t=t)
+    ka = sm(t, Tb()-.5, Tb()+.1); atli(b, 'musa', 720, 946, .86, 1, 0, .08, 0, sah=.0, at_=dict(col=DORU, ortu=rgb('7a4a1c')), ifade=dict(cat=.6, bak=(kf(t, (K4('yanında')-.2, (.85,)), (K4('iki'), (-.8,)), (K4('kalmıştı'), (-.8,)), (Tb()-.2, (.9,)))[0], .05), goz=1.*kirp_goz(t, K4('kalmıştı')+.2)), bin=dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((lerp(30, 20, ka), lerp(40, -60, ka)), (lerp(100, 70, ka), lerp(8, -110, ka))), elde=lambda q, p: kilic_tut(q, p, (-34+lerp(30, 20, ka), -130+lerp(40, -60, ka)), .15, .9)) if ka > 0 else dict(pelerin=rgb('c98f1e'), ruz=.25, kol_=((30, 40), (100, 8))), t=t)
     b.restore()
     for m, u0, x, y, by in (('5 Temmuz 1413', y0('J04')-.1, 960, 180, 124), ('Çamurlu', K4('1413')+.1, 960, 288, 92)): u = sm(t, u0, u0+.9); cik = 1-sm(t, K4('ordudan')-.25, K4('ordudan')+.25); (b.kat(cik), yazi(b, m, x, y, by, rgb('6a2412'), u, 'atlas', 60, kont=rgb('fff3cf')), b.restore()) if t > u0 and cik > 0 else None
 def dovus(b, t):
     a, e = Tb(), Tc(); u = t-a; cx, cy, z = kf(t, (a-.3, (1000, 640, 1.42)), (e+.5, (1120, 630, 1.60))); d = 7*math.sin(t*31)*math.exp(-3*((u*1.6) % 1)); sahne_(b, cx, cy+d, z, False); f = t*9; v = [K4('Musa')+.05, K4('dövüştü')-.05, K4('dövüştü')+.42]; X = 1040+30*u
     for i, (x, y, yo, s) in enumerate(((1560, 858, -1, .66), (560, 866, 1, .66), (1780, 872, -1, .68), (330, 878, 1, .66))): er(b, x-yo*0+18*math.sin(t*3+i), y, s, yo, f*.6+i, .4, (MEH, KIM['bey0']['kaf'], KIM['bey3']['kaf'], MEH)[i], 60+i, t, .5, mizrakli=True)
     vur = max([math.exp(-4*max(0, t-q))*(t >= q) for q in v]+[0]); kal = max([sm(t, q-.34, q-.04)*(t < q) for q in v]+[0]); an = lerp(.45, 1.75, vur) if vur > .02 else lerp(.45, .05, kal); yo = -1 if v[1]-.2 < t < v[2]-.2 else 1
-    atli(b, 'musa', X, 948, .98, yo, f, .5, .3, sah=.16+.12*math.sin(t*5), at_=dict(col=DORU, ortu=rgb('7a4a1c'), goz=1.1), ifade=dict(cat=1., bak=(.85, 0), agiz=.35), bin=dict(pelerin=rgb('c98f1e'), ruz=.9, kol_=((lerp(52, 40, vur), lerp(-20, 26, vur)), (lerp(118, 136, vur), lerp(-92, 14, vur))), elde=lambda q, *p: kilic_(q, *(p[0] if p and hasattr(p[0], '__len__') else p[:2] or (0, 0)), an, 1.)), t=t)
+    atli(b, 'musa', X, 948, .98, yo, f, .5, .3, sah=.16+.12*math.sin(t*5), at_=dict(col=DORU, ortu=rgb('7a4a1c'), goz=1.1), ifade=dict(cat=1., bak=(.85, 0), agiz=.35), bin=dict(pelerin=rgb('c98f1e'), ruz=.9, kol_=((lerp(52, 40, vur), lerp(-20, 26, vur)), (lerp(118, 136, vur), lerp(-92, 14, vur))), elde=lambda q, p: kilic_tut(q, p, (-34+lerp(52, 40, vur), -130+lerp(-20, 26, vur)), an, 1.)), t=t)
     for i, (x, y, yo, s) in enumerate(((1470, 990, -1, .86), (620, 1002, 1, .84))): er(b, x+22*math.sin(t*3.6+i*2)-yo*40*vur, y, s, yo, f*.7+i, .4, (KIM['bey2']['kaf'], MEH)[i], 64+i, t, .5, mizrakli=True)
     for q in v:
         w = ln(t, q, q+.35)
@@ -97,7 +100,7 @@ def yakin(b, t):
     else:
         w = np.linspace(0, 1, 60); ust = np.stack([np.interp(w, [0, 1], [960, 1072])+60*q*np.sin(w*22+t*3)*w, -60+w*(kes+60)*(1-.72*sm(q))], 1); al = np.stack([np.interp(w, [0, 1], [1082, 1104])-150*q*w[::-1]+44*q*np.sin(w*15-t*2)*(1-w), lerp(kes, 800, sm(q))+w*(830-lerp(kes, 800, sm(q)))+30*q*np.cos(w*15)*(1-w)], 1); [b.kordon(yol(c), rgb('f0b63a'), 20, h=30, met=.8) for c in (ust, al)]
     # el ile makas soldan
-    gi = sm(t, a-.1, k-.45); ge = sm(t, k+.35, k+1.0); mx = lerp(lerp(180, 742, gi), 300, ge); my = 520; ac = .30*(1-sm(t, k-.12, k+.02))+.03; kol(b, [(mx-900, 1050), (mx-560, 800), (mx-236, my+26)], 190, 118, KIM['saruca']['kaf'], h=130, ten=KIM['saruca']['y']['ten'], els=3.4, a=-.30, tut=True); makas(b, mx, my, 1.36, 1.571, ac)
+    gi = sm(t, a-.1, k-.45); ge = sm(t, k+.35, k+1.0); mx = lerp(lerp(180, 742, gi), 300, ge); my = 520; ac = .30*(1-sm(t, k-.12, k+.02))+.03; kol(b, [(mx-900, 1050), (mx-560, 800), (mx-236, my+26)], 190, 118, KIM['saruca']['kaf'], h=130, ten=KIM['saruca']['y']['ten'], els=3.4, a=-.30, tut=True); makas(b, mx, my, 1.36, 1.571, ac); el(b, mx-228, my+24, -.30, 3.4, KIM['saruca']['y']['ten'], True, 150)
     pr = math.exp(-7*max(0, t-k))*(t >= k); (b.isik(daire(1078, kes, 90), (255, 236, 170), .8*pr, 24) if pr > .03 else None); b.restore()
 def sokul(b, t):
     """At düz beze iner; Musa'nın eli boşta kalır."""

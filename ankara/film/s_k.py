@@ -111,7 +111,7 @@ def turbe(b, x, y, s=1., gece=1., ac=1., ic=None, icisik=0.):
 def sanduka(b, x, y, w, h, col, ort=None, u=0, hb=40, a=1., sar=True):
     """Örtülü sanduka, önden: üçgen kapaklı, başında sarık."""
     b.kat(a) if a < 1 else None; g = egri([(x-w/2, y, 's'), (x-w/2, y-h*.55), (x-w*.36, y-h*.86), (x, y-h, 's'), (x+w*.36, y-h*.86), (x+w/2, y-h*.55), (x+w/2, y, 's')]); b.parca(g, col, 'kadife', hb, w*.3, w*.14); b.kordon(egri([(x-w/2, y-h*.5), (x, y-h*.62), (x+w/2, y-h*.5)], False), ort or ALTIN, max(3, w*.035)); b.kordon(egri([(x-w/2, y-6), (x, y-h*.06), (x+w/2, y-6)], False), ort or ALTIN, max(3, w*.04))
-    if sar: b.parca(serit(ornek([(x, y-h), (x, y-h*1.16)], 4), w*.09), kar(KAHVE, SIYAH, .2), 'iplik', hb+4, 3, 3); sarik(b, x, y-h*1.20, w*.31, w*.22, col=rgb('e6dcc4'), tepe=rgb('8f8a7c'), tepeh=w*.09, n=4, tohum=9)
+    if sar: b.parca(serit(ornek([(x, y-h), (x, y-h*1.16)], 4), w*.11), kar(KAHVE, FIL, .20), 'iplik', hb+4, 3, 3); sarik(b, x, y-h*1.20, w*.31, w*.22, col=rgb('e6dcc4'), tepe=rgb('8f8a7c'), tepeh=w*.09, n=4, tohum=9)
     b.restore() if a < 1 else None
 def k4(b, t, dy=0.):
     T = T_4(); b.save(); b.tasi(0, .18*dy); bas(b, 'ggok2', _g_gok, 1.3, pay=300); yildizlar(b, 70, 14, 560, t=t, sk=(1500, 210, 110)); b.restore(); cx, cy, cz = kf(t, (z_('K04')-.2, (960, 540, 1.)), (s_('K04')+.9, (1150, 660, 1.5))); b.save(); b.tasi(0, dy); kamera(b, cx, cy, cz); bas(b, 'tyer', _t_yer, 1.2, pay=60)

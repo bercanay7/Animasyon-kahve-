@@ -30,8 +30,8 @@ def gece(t, S):
         yazi(U, 'O gece onu', 372, 206, 138, rgb('f6e7c0'), u, 'atlas', 60, orta=False, kont=rgb('fff8e0')); w = sm(t, y1('O11')+.05, y1('O11')+.7)
         if w > 0: U.kat(w); U.dikis(KUT, SIYAH, 26, 18, 10, .35, .8); U.dikis(KUT, rgb('fff0c4'), 26, 18, 6.5, 1., 2.6); U.restore()
         # iğne: satırla yürür, durur, boş yerin başına saplanır
-        d = y1('O11')+.10; X = lerp(382, 1012, ln(t, a, d)) if t < d else 1012; Y = 190+(16*math.sin(t*17) if t < d else 0); g = sm(t, K6('Bu')-.35, K6('sen')); s1 = sm(t, d, d+.9)*(1-g); X = lerp(X, 1084, g); Y = lerp(Y, 166, g); X += 6*math.sin(t*1.7)*s1; an = lerp(-.62, -.95, g)+.10*math.sin(t*1.7)*s1; Le = 330; ex, ey = X-math.sin(an)*(Le-14), Y+math.cos(an)*(Le-14); r = 10*math.sin(t*1.5)
-        U.ip(egri([(min(X, 962), 212), (min(X, 962)+40, 278+r), (ex-120, ey+66), (ex-30, ey+50+r), (ex, ey)], False), rgb('c8222e'), 11, min(1, u*4), 7., .5); igne(U, X, Y, Le, an, 17, (244, 238, 222), h=150)
+        d = y1('O11')+.10; X = lerp(382, 1012, ln(t, a, d)) if t < d else 1012; Y = 190+(16*math.sin(t*17) if t < d else 0); g = sm(t, K6('Bu')-.35, K6('sen')); s1 = sm(t, d, d+.9)*(1-g); X = lerp(X, 1084, g); Y = lerp(Y, 166, g); X += 6*math.sin(t*1.7)*s1; an = lerp(-.62, -.95, g)+.10*math.sin(t*1.7)*s1; Le = 286; ex, ey = X-math.sin(an)*(Le-14), Y+math.cos(an)*(Le-14); r = 10*math.sin(t*1.5)
+        U.ip(egri([(min(X, 962), 212), (min(X, 962)+26, 250+r*.5), (lerp(min(X, 962), ex, .62), ey-64), (ex-26, ey-26+r*.4), (ex, ey)], False), rgb('c8222e'), 11, min(1, u*4), 7., .5); igne(U, X, Y, Le, an, 17, (244, 238, 222), h=150)
         el = sm(t, K6('Bu')-1.0, K6('Bu')-.35)*(1-sm(t, K6('söyle', True)+.25, K6('söyle', True)+1.3))
         if el > 0: hx, hy = ex+6+1100*(1-el), ey+6-60*(1-el); cig_kol(U, [(hx+1250, hy-150), (hx+560, hy-20), (hx+24, hy+4)], 138, 88, h=150, els=2.4, a=3.3)          # iki kardeşin yüzünün üstünden geçer
     L = dict(L); w = sm(t, a-.1, a+.6); L['nok'] = list(L['nok'])+([(960, 170, 420, 1050, tuple(w*c for c in (.62, .54, .40)))] if w > 0 else []); return isikla(ustune(A, U), L, 0., S)

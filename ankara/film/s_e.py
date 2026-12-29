@@ -16,7 +16,7 @@ def T_sch(): return kel('E07', 'Schilt')-.35
 def T_mus(): return kel('E07', 'Mustafa')-.40
 # ---- ova: bütün E06 tek yer; kamera içinde gezer. Dünya x: -900..2900
 SX, MHX, ISX, BX, BY = 140, 1780, 1330, 930, 900
-def _o_gok(b): gok(b, 1080, -460, rgb('d4602c'), rgb('f2ad4a'), 34, None, 17, tohum=2, ton=.07); b.parca(daire(1330, 400, 128), rgb('f7cf6c'), 'bez', 3, 60, 8, kal=.6); b.dikis(daire(1330, 400, 112), rgb('fff0c0'), 14, 12, 4)
+def _o_gok(b): gok(b, 1080, -460, rgb('d4602c'), rgb('f2ad4a'), 34, None, 17, tohum=2, ton=.07); b.parca(daire(1330, 572, 128), rgb('f7cf6c'), 'bez', 3, 60, 8, kal=.6); b.dikis(daire(1330, 572, 112), rgb('fff0c0'), 14, 12, 4)
 def _o_uzak(b):
     for P, c1, c2, s, n in (([(-60, 250), (500, 190), (1200, 270), (1900, 200), (2500, 260), (3260, 210)], 'c26a3c', 'a8583c', 3, 12), ([(-60, 380), (700, 340), (1500, 385), (2200, 330), (3260, 370)], 'b9632f', '8f4a34', 5, 13)): q = tepe(b, P, rgb(c1), h=5+s, kabH=16); tarla(b, q, P, s, rgb(c1), rgb(c2), n, 150, .85, .25)
     r = _r(341); mizrak(b, np.linspace(1500, 3240, 78)+r.uniform(-6, 6, 78), 372, 250, rgb('5a2c26'), 4, rgb('f0cf95'), 11, .05, (rgb('1f4a56'), rgb('24605e')))

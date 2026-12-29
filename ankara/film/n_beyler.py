@@ -29,7 +29,7 @@ def masa(b, t):
     # öldürttü: sarığı sofrada kalır
     if t > ol-.1: d = ln(t, ol-.05, ol+.4); hz = 1-(1-d)**2; b.save(); b.tasi(X(545), lerp(500, 754, d*d)-26*math.sin(math.pi*ln(t, ol+.4, ol+.62))); b.don(.32*hz); sarik(b, 0, 0, 80, 56, rgb('f0e6d0'), KIM['bey1']['sar']['tepe'], n=5, tepeh=30, tohum=92); b.restore()
     # malını aldı: sarı kol iki sahanı kendine çeker
-    if ml-.75 < t < ml+1.5: k_ = sm(t, ml-.75, ml-.35)*(1-sm(t, ml+.75, ml+1.4)); hx = lerp(lerp(820, 600, k_), 800, q0) if q0 < 1 else lerp(820, 800, k_); hx = lerp(840, hx, k_) ; lx = lerp(330, 690, q0); hx = lerp(850, lx+170*(1-q0)*.0+60, k_); kol(b, [(lerp(790, 800, k_), 671), (lerp(710, (800+lx+60)/2, k_), lerp(800, lerp(738, 820, q0), k_)), (lerp(850, lx+60, k_), lerp(742, 764, k_))], 95, 60, MUS, h=lerp(98, 112, k_), ten=KIM['musa']['y']['ten'], els=2.1, a=math.pi)
+    if ml-.75 < t < ml+1.5: k_ = sm(t, ml-.75, ml-.35)*(1-sm(t, ml+.75, ml+1.4)); hx = lerp(lerp(820, 600, k_), 800, q0) if q0 < 1 else lerp(820, 800, k_); hx = lerp(840, hx, k_) ; lx = lerp(330, 690, q0); hx = lerp(850, lx+170*(1-q0)*.0+60, k_); kol(b, [(lerp(790, 800, k_), 671), (lerp(716, min((800+lx+60)/2, 730), k_), lerp(752, lerp(738, 742, q0), k_)), (lerp(850, lx+60, k_), lerp(742, 764, k_))], 95, 60, MUS, h=lerp(150, 164, k_), ten=KIM['musa']['y']['ten'], els=2.1, a=lerp(math.pi*.0, math.pi, sm(k_, .15, .5)))
     b.restore()
 GEC = dict(MUSA_L, key=(.30, -.70, .56), kr=(.46, .54, .86), ort=(.14, .17, .30), yer=(.05, .05, .09), arka=(960, 200, 1300, ((120, 140, 200), (60, 74, 130), (20, 26, 56)), (0, .4, 1), .45), nok=[(960, 470, 260, 520, (.42, .24, .10))])
 def isik_b(t): return harman(MUSA_L, GEC, sm(t, K0('hangi')-.2, K0('hangi')+.35)*(1-sm(t, K5('Kimini')-.6, K5('Kimini')-.1)))
