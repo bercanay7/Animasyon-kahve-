@@ -41,7 +41,7 @@ def ulak(b, t):
     x, y, s = lerp(KX-20, KX-70, v), lerp(664, 842, v), lerp(.14, .74, v); hz = 1-sm(u, .8, 1.); b.save()
     if v < .5: b.kirp(egri([(KX-122, 800, 's'), (KX-122, 500), (KX-96, 420), (KX, 356, 's'), (KX+96, 420), (KX+122, 500), (KX+122, 800, 's')]))
     KIM.setdefault('ulak', dict(y=dict(sakal=rgb('3a2618'), sakalt='yok', biyik=1.2, ten=rgb('c98d63'), en=1., burun=1., tohum=74), kaf=MEH, kusak=ALTIN, bas=lambda c: bork(c, False, rgb('f0e8d4'), MEH, 90, .95)))
-    e = sm(u, .72, 1.); atli(b, 'ulak', x, y, s, -1, t*8, hz, .5*hz, at_=dict(col=KIR, yele=rgb('5a4a44'), ortu=MEH, boyun=.06), ifade=dict(bak=(.8, .2)), bin=dict(kol_=((26, 66), (lerp(88, 150, e), lerp(92, 40, e))), elde=(lambda q, p: _mektup(q, p[0]+16, p[1]-6, 1.0)) if e > .1 else None), t=t); b.restore()
+    e = sm(u, .72, 1.); atli(b, 'ulak', x, y, s, -1, t*8, hz, .5*hz, at_=dict(col=YAGIZ, yele=SIYAH, ortu=MEH, boyun=.06), ifade=dict(bak=(.8, .2)), bin=dict(kol_=((26, 66), (lerp(88, 150, e), lerp(92, 40, e))), elde=(lambda q, p: _mektup(q, p[0]+16, p[1]-6, 1.0)) if e > .1 else None), t=t); b.restore()
 def _mektup(b, x, y, s): b.save(); b.tasi(x, y); b.don(-.25); b.olc(s); b.parca(dik(-14, -34, 62, 16, 4), rgb('f6ecd0'), 'keten', 80, 10, 6, dokuH=.4); b.kordon(yol([(-14, -34), (24, -8), (62, -34)]), rgb('c9b48a'), 4, met=0); b.parca(daire(24, -6, 11), MEH, 'atlas', 90, 8, 8); b.restore()
 def avlu(b, t):
     T = T0(); a = K4('Orada'); u_ = T_ulak(); cx, cy, z = kf(t, (T, (250, 560, .96)), (K4('gelebildi')-.2, (230, 570, 1.02)), (a+.9, (-70, 664, 1.62)), (K4('onları'), (-64, 662, 1.70)), (u_-.15, (30, 652, 1.50)), (u_+.9, (240, 640, 1.30)), (u_+2.2, (300, 610, 1.50)))

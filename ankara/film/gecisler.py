@@ -72,3 +72,18 @@ def gozkapagi(A, B, u, t, S):
     for e, z in ((us[None, :], 1), (al[None, :], -1)):
         d = (e-y)*z; m = np.clip(d/2+.5, 0, 1); ton = np.clip(d/(h*.5), 0, 1); c = K*(1-.45*ton)[..., None]; f = f*(1-m[..., None])+c*m[..., None]; kr = np.exp(-(np.abs(d)/(9*S))**2)*(q > .02); f = f*(1-kr[..., None])+np.array([22, 12, 14], np.float32)*kr[..., None]; go = np.clip(1+d/(70*S), 0, 1)*(d < 0)*.6; f *= (1-go*q)[..., None]
     return np.clip(f, 0, 255).astype(np.uint8)
+def disk(A, B, u, t, S, a=(960, 540, 497), b=(200, 100, 60), tur=1, ay=.0):
+    """A'daki yuvarlak yerinden kopar, havada döner, küçülüp B'deki yuvarlağın yerine oturur (akçe ay olur)."""
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; q = _s(min(1, u/.92)); r = math.exp(lerp(math.log(a[2]), math.log(b[2]), q)); x, y = lerp(a[0], b[0], q**1.15), lerp(a[1], b[1], q)-150*math.sin(math.pi*q); k = r/a[2]; c = math.cos(2*math.pi*tur*_s(min(1, u/.90))); f = _s(min(1, max(0, (u-.05)/.50)))
+    z = 1+.25*f; M = np.float32([[z, 0, (1-z)*a[0]*S], [0, z, (1-z)*a[1]*S]]); Z = cv2.warpAffine(A, M, (w, h), borderMode=cv2.BORDER_REFLECT); mm = np.zeros((h, w), np.float32); cv2.circle(mm, (int(a[0]*S), int(a[1]*S)), int(a[2]*S), 1., -1, cv2.LINE_AA)
+    o = Z.astype(np.float32)*(1-f)+B.astype(np.float32)*f; kx = k*max(.04, abs(c)); T = np.float32([[kx, 0, (x-kx*a[0])*S], [0, k, (y-k*a[1])*S]]); D = cv2.warpAffine(A, T, (w, h), flags=cv2.INTER_AREA).astype(np.float32); m = cv2.warpAffine(mm, T, (w, h)); D = np.clip(D*(1+.55*(1-abs(c))*math.sin(math.pi*min(1, u/.9))), 0, 255)
+    g = cv2.GaussianBlur(np.roll(m, int(16*S), 0), (0, 0), 14*S)*(1-q); o *= (1-.45*g*(1-m))[..., None]; m = (m*(1-_s(max(0, (u-.82)/.18))))[..., None]; return np.clip(o*(1-m)+D*m, 0, 255).astype(np.uint8)
+def isikli_ust(o, U, L, t, S):
+    """Işıklı karenin üstüne kumaş katı koyar."""
+    import ortak; m = np.asarray(U.dizi()[0])[..., 3].astype(np.float32)/255; h, w = np.asarray(o).shape[:2]; c = np.asarray(ortak.isikla(U, L, t, S)).astype(np.float32)[:h, :w]; m = m[:h, :w, None]; return np.clip(np.asarray(o).astype(np.float32)*(1-m)+c*m, 0, 255).astype(np.uint8)
+KAR_L = None
+def kar(A, B, u, t, S, renk1='f4f6f8', renk2='dfe6f0', L=None):
+    """Kar (ya da köpük, buhar) yığını kareyi örter, geçince ardından B çıkar."""
+    import ortak as O; X, Y = np.meshgrid(np.arange(np.asarray(A).shape[1])/S, np.arange(np.asarray(A).shape[0])/S); m = np.clip((u*1.5-.25-(X*.00030+Y*.00012)+.10*np.sin(X*.006+Y*.004+t)+.06*np.sin(X*.013-Y*.011-t*2))*7, 0, 1)[..., None]; o = np.asarray(A)*(1-m)+np.asarray(B)*m; U = O.Bez(S, saydam=True); q = lerp(-500, 2500, u)
+    for i in range(16): r = O._r(696, i); x, y = q+r.uniform(-300, 300), -60+1240*((i*.618) % 1); O.bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), O.kar(O.rgb(renk1), O.rgb(renk2), r.random()), .95*math.sin(math.pi*min(1, max(0, u)))**.3, tohum=i+200, ic=O.rgb('ffffff'), h=70, n=6)
+    return isikli_ust(o, U, L or O.isik_((.40, -.70, .54), (.98, .98, 1.08), (.32, .34, .42), (.10, .10, .13), [], None, 1.05, ruz=0.), t, S)
