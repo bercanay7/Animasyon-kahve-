@@ -58,7 +58,7 @@ def _kagit(h, w):
         r = np.random.default_rng(5); n = cv2.resize(r.normal(0, 1, (h//3+1, w//9+1)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)*.016+cv2.resize(r.normal(0, 1, (h//40+2, w//40+2)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC)*.022; _KG[(h, w)] = (np.array([238, 223, 188], np.float32)[None, None]*(1+n[..., None]))
     return _KG[(h, w)]
 def katla(A, B, u, t, S, yon=1, muhur=(46, 122, 74)):
-    """Kare bir mektup gibi katlanır (üst, alt, iki yan), küçülür; yeşil bağı ve mührüyle iki kişinin arasından yukarı uçar."""
+    """Kare bir mektup gibi katlanır (üst, alt, iki yan), küçülür; kapağı ve yeşil mührüyle iki kişinin arasından yukarı uçar."""
     A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; k_ = lambda a, b: _s(min(1, max(0, (u-a)/(b-a)))); k1, k2, k3, k4 = k_(0, .20), k_(.13, .33), k_(.28, .44), k_(.38, .54); uc = max(0, (u-.60)/.40); a, c = h//3, h-h//3; e, g = w//3, w-w//3; K = _kagit(h, w); P = np.zeros((h, w, 3), np.float32); M = np.zeros((h, w), np.float32); P[a:c] = A[a:c, :, :3]; M[a:c] = 1; go = lambda k: 1-.38*math.sin(math.pi*k)
     def dik_(src, arka, k, ust):                                                          # k 0: açık, 1: ortanın üstüne kapanmış
         q = 1-2*k; n = int(abs(q)*src.shape[0])
@@ -74,8 +74,8 @@ def katla(A, B, u, t, S, yon=1, muhur=(46, 122, 74)):
     if k4 > 0: yan_(k4, False)
     if k3 > .5 and k4 > 0 and k4 < .5: pass
     b_ = _s(min(1, max(0, (u-.50)/.08)))
-    if b_ > 0:                                                                             # yeşil bağ ve mühür
-        m = tuple(float(v) for v in muhur); y = h//2; x = w//2; r = int(16*S); cv2.rectangle(P, (int(x-(x-e)*b_), y-r), (int(x+(g-x)*b_), y+r), m, -1); cv2.rectangle(P, (x-r, int(y-(y-a)*b_)), (x+r, int(y+(c-y)*b_)), m, -1); [cv2.circle(P, (x, y), int(q*S*b_), tuple(v*f for v in m), -1, cv2.LINE_AA) for q, f in ((54, .62), (45, 1.06), (30, .84))]
+    if b_ > 0:                                                                             # zarfın kapağı (V) ve yeşil mühür; çapraz bağ küçük boyda haç okunuyordu
+        m = tuple(float(v) for v in muhur); x = w//2; y = int(a+(c-a)*.56); [cv2.line(P, (q_, a), (int(q_+(x-q_)*b_), int(a+(y-a)*b_)), (150, 128, 92), max(1, int(7*S)), cv2.LINE_AA) for q_ in (e, g)]; [cv2.circle(P, (x, y), int(q*S*b_), tuple(v*f for v in m), -1, cv2.LINE_AA) for q, f in ((54, .62), (45, 1.06), (30, .84))]
     z = lerp(1., .66, k_(.10, .56))*lerp(1., .30, uc**1.2); an = yon*(-9*k_(.35, .6)+34*uc); X = w/2+yon*w*.05*math.sin(uc*5); Y = h/2+h*.05*math.sin(math.pi*min(1, uc*3))-h*.80*uc**1.9; R = cv2.getRotationMatrix2D((w/2, h/2), an, z); R[0, 2] += X-w/2; R[1, 2] += Y-h/2
     p = cv2.warpAffine(P, R, (w, h), flags=cv2.INTER_AREA if z < .6 else cv2.INTER_LINEAR); m = cv2.warpAffine(M, R, (w, h)); g_ = cv2.GaussianBlur(np.roll(np.roll(m, int(18*S), 0), int(12*S), 1), (0, 0), 16*S); f = B[..., :3].astype(np.float32)*(1-.5*g_*(1-m))[..., None]; return np.clip(f*(1-m[..., None])+p*m[..., None], 0, 255).astype(np.uint8)
 def gozkapagi(A, B, u, t, S):
