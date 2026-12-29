@@ -106,12 +106,13 @@ def cocuklar(b, t):
         kk = dict(kol1=((-34, 70), (40, 70+6*ok)), kol2=((40, 70), (0, 78))) if k != 'mehmed' else dict(kol1=((-30, 78), (104, 60-10*ok)), kol2=((40, 60), (150+16*math.sin(t*3), 62)), tut=(True, False))
         if k == 'mehmed' and 'yz' in GIZ: yz.update({a: (tuple(lerp(p, q, GIZ['u']) for p, q in zip(yz[a], c)) if a == 'bak' else lerp(yz.get(a, 0), c, GIZ['u'])) for a, c in GIZ['yz'].items()})
         if YT[0] is not None and uzanan(k, t) > 0: kk.update(kol2=None)
+        if k == 'musa' and t > t_kalk()-.08: b.tasi(x, 0); b.olc(1-.72*ln(t, t_kalk()-.08, t_kalk()), 1); b.tasi(-x, 0)          # dönerken kâğıt gibi incelir, tek karede yüz değiştirmez
         cocuk(b, k, x, y+478*KS+s_, KS, (1, -1)[i], yz, t, bas=.03*math.sin(t*1.7+i)+(.06 if i == 0 else 0)*(1-an), **kk); b.restore()
         if GIZ.get(k, 1.) < 1: b.restore()
     if u > 0 and GIZ.get('musa', 1.) > 0:
         if u < .98: b.save(); b.kirp(dik(300, -400, 1290, 800)); 
         if GIZ.get('musa', 1.) < 1: b.kat(GIZ['musa'])
-        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.95, cat=-1.15, gul=1.05, agiz=.25*(ko > 0)+.05, goz=1.28*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104)))
+        ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.95, cat=-1.15, gul=1.05, agiz=.25*(ko > 0)+.05, goz=1.28*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); b.save(); b.tasi(X, 0); b.olc(.28+.72*ln(t, t_kalk(), t_kalk()+.10), 1); b.tasi(-X, 0); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104))); b.restore()
         if u < .98: b.restore()
         else:                                                                                    # kayan kuşak: ucu yerde sürünür, sonra bağlanır
             s = BS; bx, by = X+18*s, Y_-246*s; L = lerp(1., .34, bt); w = 12*math.sin(t*8)*ko; Q = ornek([(bx, by), (bx-34*s*L, by+80*L), (bx-60*s*L-50*ko+w, by+170*L), (bx-90*s*L-120*ko, by+228*L)], 24); b.parca(serit(Q, np.linspace(26, 34, 24)), KIM['musa']['kusak'], 'atlas', 40, 9, 6); (b.parca(egri([(bx-22, by-4), (bx, by-18), (bx+22, by-2), (bx, by+16)]), KIM['musa']['kusak'], 'atlas', 50, 9, 9, a=bt), b.parca(serit(ornek([(bx, by), (bx+30, by+40), (bx+34, by+76)], 12), 24), KIM['musa']['kusak'], 'atlas', 40, 8, 6, a=bt)) if bt > 0 else None
@@ -210,8 +211,8 @@ def c4(b, t):
     y3 = lerp(ln(t, t_cev(), t_vur()-.05)*.80, .0, sm(t, t_vur(), t_vur()+.22)) if t_cev() < t < t_vur()+.25 else 0
     if t >= t_kon(): kitap(b, RX_, RY_-2, 1.0, 0, 1, max(y_ if y_ < 1 else 0, y2, y3))
     hm, hs = uzanan('mehmed', t), uzanan('musa', t)
-    if hm > 0: lx = 960+106*math.cos(math.pi*max(y3, .02)) if t < t_vur() else 890; g_ = sm(t, t_vur()-.05, t_vur()+.3); kol(b, [(826, 646), (lerp(862, lerp(898, 868, g_), hm), lerp(700, lerp(752, 716, g_), hm)), (lerp(872, lerp(lx, 900, g_), hm), lerp(706, lerp(712-46*math.sin(math.pi*y3), 744, g_), hm))], 58, 42, KIM['mehmed']['kaf'], h=92, ten=KIM['mehmed']['y']['ten'], els=1.5, tut=False)
-    if hs > 0: kol(b, [(1088, 650), (lerp(1056, 1072, hs), lerp(712, 716, hs)), (lerp(1100, 1012, hs), lerp(722, 742, hs))], 58, 42, KIM['musa']['kaf'], h=100, ten=KIM['musa']['y']['ten'], els=1.6, tut=False)
+    if hm > 0: lx = 960+106*math.cos(math.pi*max(y3, .02)) if t < t_vur() else 890; g_ = sm(t, t_vur()-.05, t_vur()+.3); b.kat(min(1., hm/.16)); kol(b, [(826, 646), (lerp(862, lerp(898, 868, g_), hm), lerp(700, lerp(752, 716, g_), hm)), (lerp(872, lerp(lx, 900, g_), hm), lerp(706, lerp(712-46*math.sin(math.pi*y3), 744, g_), hm))], 58, 42, KIM['mehmed']['kaf'], h=92, ten=KIM['mehmed']['y']['ten'], els=1.5, tut=False); b.restore()
+    if hs > 0: b.kat(min(1., hs/.16)); kol(b, [(1088, 650), (lerp(1056, 1072, hs), lerp(712, 716, hs)), (lerp(1100, 1012, hs), lerp(722, 742, hs))], 58, 42, KIM['musa']['kaf'], h=100, ten=KIM['musa']['y']['ten'], els=1.6, tut=False); b.restore()          # kol tek karede belirip kaybolmasın
     b.restore(); return cx, cy, z
 def ani(b, u, kam=(960, 612, 2.0)):
     """İki çocuk, bir kitap: ders anı ağır çekimde. u: anının içinde geçen saniye."""

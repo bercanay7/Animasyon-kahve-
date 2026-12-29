@@ -61,7 +61,8 @@ def otag(b, t):
     kn = K9('kaftan')+.05; ko_ = K9('giydirdi')-.05; gi = ln(t, kn-.35, ko_); ot = math.exp(-(t-ko_)*5)*math.sin((t-ko_)*17) if t > ko_ else 0; x = MX-330*ay*0-lerp(420, 0, 1-(1-ln(t, K9("Musa'yı")-.4, K9('çağırttı')+.25))**1.7); hz = 1-sm(t, K9('çağırttı'), K9('çağırttı')+.3); x -= 215*sm(t, so+.1, ba+.6)
     gz = kf(t, (T, (.75, -.1)), (kn-.4, (.75, -.1)), (kn-.15, (.1, -.9)), (ko_, (.2, .6)), (K9('beline')-.1, (.2, .6)), (K9('kılıç'), (.5, .8)), (K9('altın')-.2, (.7, .5)), (K9('altın')+.1, (.8, .9)), (ko+.1, (.8, .4)), (ko+.4, (.9, -.1)), (so, (.6, .1)), (ba, (.9, .0)))
     boydan(b, 'musa', x, YR_+10*max(0, ot), 1.12, 1, faz=t*7, yur=hz, ifade=dict(bak=gz, cat=.4+.25*sm(t, so, ba), kas=.2+.35*sm(t, ba-.1, ba+.2), goz=1.04*kirp_goz(t, T+2.0, K9('beline')-.2, K9('altın')+.8, so-.2)), kaftan=KAFT if t >= ko_ else None, kol1=((-38, 74), (14, 130)), kol2=((40, 78), (30, 134)), t=t, bas=.02+.05*max(0, ot)+.05*sm(t, K9('beline'), K9('kılıç'))*(1-sm(t, ko, ko+.4)), egil=.02*ot)
-    if 0 < gi < 1: v = 1-(1-gi)**1.3; bos_kaftan(b, x+4+26*math.sin(gi*7), lerp(-60, YR_-262, v), lerp(1.25, .96, v), .22*math.sin(gi*6)*(1-gi), KAFT, ALTIN, t, h=120)
+    kv = 1-ln(t, ko_, ko_+.14)                                                            # sırtına oturunca boş kaftan yedi karede giyilmişine karışır
+    if gi > 0 and kv > 0: v = 1-(1-gi)**1.3; b.kat(kv); bos_kaftan(b, x+4+26*math.sin(gi*7), lerp(-60, YR_-262, v), lerp(1.25, .96, v), .22*math.sin(gi*6)*(1-gi), KAFT, ALTIN, t, h=120); b.restore()
     kk = K9('kılıç')-.35; q = sm(t, kk, K9('kuşattı')-.05)
     if t > kk: X, Y_ = lerp(TX-190, x+56, q), lerp(YR_-560, YR_-268, q); kilic(b, X, Y_, 330, lerp(-2.75, 2.35-math.pi*0, q) if False else lerp(3.5, 2.30, q), 24, h=66)
     altinlar(b, t); b.restore()
