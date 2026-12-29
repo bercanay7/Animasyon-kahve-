@@ -24,7 +24,7 @@
   - RESİM: sur kapısı, altın ışık.
 - A04 E Arada ne oldu? Yıkılan bir devlet nasıl geri gelir? Kaça patlar?
   - RESİM: kardeşlerin yüzleri; "Kaça patlar?"da hepsi bize bakar.
-- A05 E Cevap bence bu oğlanın hayatında saklı. Onu sana eski kroniklerin sözüyle anlatacağım. Tuhafına giden bir şey olursa, sor.
+- A05 E Cevap bence bu oğlanın hayatında saklı. Onu sana eski tarih kitaplarının, kroniklerin sözüyle anlatacağım. Tuhafına giden bir şey olursa, sor.
   - RESİM: yazma, iğne, ad.
 - *Ad:* ANKARA SAVAŞI
 
@@ -33,12 +33,11 @@
   - RESİM: sırma yıldırım, şahlanan at, yumuşayan yüz.
 - L01 E Padişahlığı bir savaş meydanında başlamıştı: Kosova'da babası Murad'ı, Musa'nın dedesini öldürdüler, taht o gün ona geçti.
   - RESİM: otağ; altın kuşak Bayezid'e uzatılır. Uzakta turuncu kaftanlı biri atını sular. Kuşak bağlanırken bir bez geçer, turuncu artık yoktur.
-- C04 E Oğulları çoktu. Üçü aynı hocanın önünde okuyordu: Mehmed, Mustafa ve Musa.
+- C04 E Oğulları çoktu. İkisini aklında tut, yeter: yeşil Mehmed, sarı Musa. Aynı hocanın önünde okurlardı.
   - RESİM: yukarıdan minder, tek kitap, üç çocuk.
 - C09 E Hoca bunu yazmış bile: Arapçayı benim çocuklarımdan iyi konuşuyorlar, diyor.
 - C06 E Belki Mehmed sayfayı erken çevirdi, Musa kızıp geri çevirdi. Çocuk bunlar.
-- C05 E Belki kapıda iki büyük ağabey dururdu, İsa ile Süleyman; Süleyman eğilip Musa'nın çözülen kuşağını bağlardı.
-- C07 E Bu adların hepsini aklında tutma. İkisini tut, yeter: sarı Musa, yeşil Mehmed. Ötekileri sırası gelince ben söylerim.
+- C05 E Belki kapıda iki büyük ağabey dururdu. Biri eğilip Musa'nın çözülen kuşağını bağlardı. Onların adını sırası gelince söylerim.
 - C08 E Beş kardeş, bir oda.
   - RESİM: beşi tek karede, sessiz.
 
@@ -50,7 +49,7 @@
 - E03 E Öğleden sonra yer titremeye başladı.
 - E04 BAYEZID Adam fil getirmiş a—
 - E05 E Bu sözü ben uydurdum, hiçbir kronikte yok. Ama filler gerçek. Orduda Alman bir esir vardı, sayısını yazmış: otuz iki.
-- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman en iyi askerleri alıp gitti. İsa gitti. Mehmed gitti. Mustafa o karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
+- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman, hani o kuşağı bağlayan ağabey, en iyi askerleri alıp gitti. İsa gitti. Mehmed gitti. Mustafa o karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
   - RESİM: sancaklar tek tek sökülür, her "gitti"de biri.
 - E07 E Akşama doğru Bayezid bir tepedeydi, etrafını sarmışlardı. Musa yanındaydı. Kaldı mı, kaçamadı mı, kimse yazmamış. Kronikte bir tek şu var: babasıyla esir oldu.
   - RESİM: baba oğul sırt sırta; mızrak halkası kapanır.
@@ -79,16 +78,20 @@
 - H01 E Çağıran Mehmed oldu. İsa'yı yenip Bursa'ya girince bir mektup yazdı, babasını da Musa'yı da istedi.
 - H06 E Bayezid'i Bursa'ya gömdüler. Mehmed de o tepeden gidenlerdendi. Mezarın başında Musa'nın yüzüne bakabildi mi, bilmiyorum.
   - RESİM (yeni): türbe kapısında iki kardeş, sarı ile yeşil; tahtırevan boş döner.
-- I11 E Sonra, aynı hocadan okumuş o iki çocuk altı yıl aynı evde yaşadı. Belki her akşam aynı sofraya oturdular ve o tepeden hiç söz etmediler.
-- H05 E İsa ise hep geri geldi. Yenildi, geldi. Yine yenildi, yine geldi. Dört kere.
+- H05 E İsa ise, kapıda duran öteki ağabey, hiç vazgeçmedi. Dört kere yenildi, dört kere geri geldi.
+- H08 E Nasıl gülerdi, neyi severdi, kimse yazmamış. Bir tek bunu yazmışlar: Geri geldi.
+  - RESİM: yazılmamış gülüş bir an görünür, silinir.
 - H02 E Sonunda Karaman'a düştü. Kroniğin sözüyle: "Orada görünmez oldu. Bir daha adı sanı belirmedi."
   - RESİM: **Birinci örtü (deniz).**
 - H03 E Taht için dört kardeştiler. Kaldı üç.
 
 ## F. Ağabey
 - I01 E Öbür yakada, Edirne'de Süleyman tahttaydı ve güzel yaşıyordu: şairler, uzun sofralar, hamam.
-- I02 E Musa altı yıl başkasının sofrasında oturdu. Sonra bir gün Mehmed'den izin istedi: denizi geçecek, Süleyman'ın karşısına çıkacaktı. Söz de verdi. Orada padişah olursa parayı Mehmed'in adına bastıracaktı.
-- I13 E Yolda Karaman beyinin kapısını çaldı. Bey onu sofrasına aldı, bir süre misafir etti.
+- I11 E Bu yakada ise, aynı hocadan okumuş o iki çocuk altı yıl aynı evde yaşadı. Belki her akşam aynı sofraya oturdular. Ne o tepeden söz ettiler, ne İsa'dan.
+- I02 E Sonra bir gün Musa, Mehmed'den izin istedi: denizi geçecek, Süleyman'ın karşısına çıkacaktı. Söz de verdi. Orada padişah olursa parayı Mehmed'in adına bastıracaktı.
+- I15 E Mehmed izin verdi. Belki kardeşine güvendi. Belki de hesabı basitti: Kim yenilirse yenilsin, bir kardeş eksilecekti.
+  - RESİM (yeni): sinide iki nar yan yana, Mehmed'in eli ikisinin arasında; birini öbür yakaya iter, tek kalana bakar.
+- I13 E Yolda Musa, Osmanlı'nın eski düşmanı Karaman beyinin kapısını çaldı. Bey onu yine de sofrasına aldı, bir süre misafir etti. O yüzü unutmayacaktı.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
 - I14 E Sonra denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
   - RESİM (yeni): kar; sarı sancağın altındaki atlılar tek tek döner, kızıla karışır; Musa'nın arkası boşalır.
@@ -108,13 +111,15 @@
   - RESİM (yeni): akçenin kabartısında iki at, bir tahtırevan, yanında biri; söner. Yanına yeşil bir gölge düşer, geçer gider.
 - J10 E Sonra çevresindeki beylere baktı. Çoğu daha dün Süleyman'ın beyiydi. Belki her birine aynı soruyla baktı: Bu, hangi gece gidecek?
 - J15 E Kimini öldürttü, kiminin malını aldı. Kalanlar ondan korkmaya başladı.
-- J01 E Yaşlı akıncı Evrenos, yanına çağrılmamak için kör numarası yaptı. Musa inanmadı, önüne et diye kurbağa koydurttu. Evrenos hiç bozmadan yedi.
+- J01 E Musa'nın dedesiyle birlikte savaşmış yaşlı Evrenos bile, yanına çağrılmamak için kör numarası yaptı. Musa inanmadı, önüne et diye kurbağa koydurttu. Evrenos hiç bozmadan yedi.
 - J02 E Musa bu sefer inandı, adamı evine yolladı. Evrenos eve varınca ilk iş Mehmed'e haber saldı.
 - J03 E Musa güvenmedikçe gidiyorlardı. Gittikçe de Musa haklı çıkıyordu.
+- J25 E Gitmeyenlerden biri terzisiydi, Saruca. Belki o akşam da oturup Musa'nın sökülen kolunu dikti.
+  - RESİM (yeni): boşalan sofranın ucunda biri kalmış; dizinin dibine oturur, Musa'nın sökülen kolunu diker, ipi makasla keser.
 
 ## H. Külah
-- J17 E Mehmed iki kere üstüne geldi, ikisinde de yenilip döndü. 1413 yazında üçüncü kez geldi, bu kez Musa'dan kaçanlarla birlikte.
-- J18 E Bir gün Musa başına keçe bir külah geçirdi, kılığını değiştirdi, kardeşinin ordugâhına karıştı. Askeri sayacaktı.
+- J17 E Mehmed iki kere üstüne geldi, iki kere yenilip döndü. 1413 yazında üçüncü kez geldi. Bu kez yanında Musa'dan kaçanlar vardı.
+- J18 E Bir gün Musa başına keçe bir külah geçirdi, belki onu da Saruca dikmişti. Kılığını değiştirdi, kardeşinin ordugâhına karıştı. Askeri sayacaktı.
   - RESİM (yeni): Musa'nın gözünden akşam ordugâhı; ateşler, sırtını dönmüş tanıdık kaftanlar. Sarısı keçenin altında bir şerit.
 - J19 E Çadırların arasından geçti, ateşlerin başındaki yüzlere baktı. Ankara'da kimlerin gittiğini görmüştü. Şimdi nereye gittiklerini görüyordu.
   - RESİM (yeni): Musa'nın gözünden akşam ordugâhı; ateşlerin başında tanıdık kaftanlar, biri Evrenos, gözleri açık. Sarısı keçenin altında bir şerit.
@@ -124,8 +129,8 @@
 
 ## I. Çamur
 - J04 E 5 Temmuz 1413, Çamurlu. Koca ordudan yanında iki üç bey kalmıştı. Musa yine de dövüştü.
-- J21 E Yenilince atını sürdü, at çamura saplandı. Yanında bir adamı kalmıştı: Terzi Saruca.
-- J22 E Saruca eğildi. Musa belki yardım edecek sandı. Saruca atın sinirini kesti.
+- J21 E Yenilince atını sürdü, at çamura saplandı. Yanında terzisi Saruca vardı. O gitmemişti.
+- J22 E Saruca eğildi. Musa belki yardım edecek sandı. Saruca atın bacağındaki siniri kesti.
   - RESİM (yeni): makas; atın bacağındaki sırma sökülür, at düz beze iner. Yara yok.
 - J24 E Sonra Musa'yı tuttu, Mehmed'e götürdü.
   - RESİM (yeni): iki yanda atlılar, ortada sarı kaftan yürür.
@@ -138,10 +143,10 @@
 - J08 E Peki.
 
 ## K. Yüz
-- K01 E O günlerde Karaman beyi Bursa'yı kuşatmıştı, Musa'yı bir zamanlar sofrasında misafir eden bey. Musa Çelebi geldi, dediler.
+- K01 E Musa Bursa'ya vardığında şehir kuşatma altındaydı. Kapıda Karaman beyi vardı, onu bir zamanlar sofrasına alan bey. Musa Çelebi geldi, dediler.
 - K02 E Bey inanmadı. Gidip yüzüne baktı.
   - RESİM: I13'ün feneri, aynı el, aynı açı. **KESME.** Yüz gösterilmez.
-- K03 E Tanıdı. Kimin kazandığını o yüzde okudu, kuşatmayı bırakıp kaçtı.
+- K03 E Tanıdı. O yüz buradaysa Mehmed kazanmış demekti, sıra ona gelecekti. Kuşatmayı bırakıp kaçtı.
 - K04 E Dedesi Murad yirmi dört yıldır mezardaydı.
 - K05 E Murad'ı anlatırken o kelimeyi rahatça söylemiştim. Öldürdüler, dedim. Çünkü onu düşman öldürmüştü.
 - K06 E Ama sıra kardeşlere gelince, İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
@@ -153,7 +158,7 @@
 - M02 E Mehmed'e kardeşlerini soran oldu. Cevabı kısaydı: Bir ülkeye iki padişah sığmaz. Belki haklıydı. Ama bir odaya beş kardeş sığmıştı.
   - RESİM: tahtın kumaşı ikinci gölgeyle atar; gölge beş küçük baş ve bir kitap olur, söner.
 - O01 E O kelime sonunda bir kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan kanun şöyle der: Tahta geçen, dünyanın düzeni için kardeşlerini öldürebilir. Uygundur.
-- O04 E Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında da Yakub, Bayezid'in kardeşi.
+- O04 E Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında biri daha: Yakub, Bayezid'in kardeşi, Musa'nın amcası.
 - O08 E Murad'ın öldürüldüğü gün Yakub da Kosova'daydı, haberi yoktu. Adam yolladılar: "Gel, seni baban ister."
   - RESİM: L01'in arkasındaki turuncu kaftanlı; aynı kare, bu kez ona yaklaşırız.
 - O09 E Kronik diyor ki: "Çadıra gelir gelmez onu da babası gibi ettiler." Artık bu dili biliyorsun.

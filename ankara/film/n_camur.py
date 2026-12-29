@@ -57,7 +57,7 @@ def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
     if u < 1:
         if u > 0: R_ = 60+640*u; q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(-900, -900, 900, 300)); q.addCircle(-150, -80, R_); q.setFillType(skia.PathFillType.kEvenOdd); b.save(); b.kirp(q)
         at(b, 0, 0, 1, 1, col=DORU, ortu=rgb('7a4a1c'), dizgin=KIZIL, goz=1.+.06*bat, boyun=.12, **A); (b.restore() if u > 0 else None)
-    K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('Terzi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(30, -56, el), lerp(66, 66, el)), (lerp(92, -128, el), lerp(92, 118, el))); (dizgin_(b, kl[1], .12, A['bas'], 0., KIZIL, 6*math.sin(f)) if el < .05 and u <= 0 else None)
+    K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('terzisi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(30, -56, el), lerp(66, 66, el)), (lerp(92, -128, el), lerp(92, 118, el))); (dizgin_(b, kl[1], .12, A['bas'], 0., KIZIL, 6*math.sin(f)) if el < .05 and u <= 0 else None)
     binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u); b.restore()
 def on_camur(b, x, y, u, t):
     b.kat(min(1, u*2.5)); P = egri([(x-560, y+150, 's'), (x-470, y+60-14*u), (x-300, y+26-30*u), (x-120, y+40-22*u), (x+60, y+18-34*u), (x+260, y+34-18*u), (x+450, y+58-10*u), (x+560, y+150, 's'), (x+240, y+190), (x-260, y+190)]); b.parca(P, rgb('5a3a26'), 'kadife', 100, 60, 34); [b.kivrim([(x-440+110*i, y+60), (x-380+110*i, y+92+8*math.sin(t*3+i)), (x-320+110*i, y+56)], 22, 14, P) for i in range(8)]; b.restore()
@@ -79,7 +79,7 @@ def saplan(b, t):
     for i in range(11):                                                                    # sıçrayan çamur
         w = ln(t, s_-.05+.02*(i % 4), s_+.75+.03*(i % 5))
         if 0 < w < 1: an = -1.57+(i-5)*.24; v = 330+60*(i % 3); X = x+90+math.cos(an)*v*w; Y = CY_-10+math.sin(an)*v*w+760*w*w; r_ = (20+7*(i % 3))*(1-.5*w); b.parca(egri([(X-r_, Y), (X, Y-r_*1.2), (X+r_, Y), (X, Y+r_*.8)]), rgb('5a3a26'), 'kadife', 120, 9, 9)
-    ad = kel_ad(t, K1('Terzi')-.15, eg-.15); (adlik(b, 'Terzi Saruca', sx-10, 430, rgb('8e3b46'), ad, 40) if ad > 0 else None); b.restore()
+    ad = kel_ad(t, K1('terzisi')-.15, eg-.15); (adlik(b, 'Terzi Saruca', sx-10, 430, rgb('8e3b46'), ad, 40) if ad > 0 else None); b.restore()
 def kel_ad(t, a, e): return sm(t, a, a+.5)*(1-sm(t, e-.3, e))
 def _yk(b): gok(b, 1300, -260, rgb('9cb89a'), rgb('d9cf96'), 30, None, 14, tohum=192, ton=.05); q = egri([(-80, 640), (600, 610), (1400, 640), (2000, 600), (2000, 1200, 's'), (-80, 1200, 's')]); b.parca(q, rgb('6a4830'), 'kadife', 20, 60, 26); [b.kivrim([(120*i-60, 800+40*(i % 4)), (120*i, 830+40*(i % 4)), (120*i+70, 798+40*(i % 4))], 26, 14, q) for i in range(17)]
 def yakin(b, t):

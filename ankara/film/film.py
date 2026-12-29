@@ -21,7 +21,7 @@ def parca_kare(i, t, S):
     except ModuleNotFoundError as e:
         if e.name != k[1]: raise
         import numpy as np, cv2; o = np.full((int(round(1080*S)), int(round(1920*S)), 3), 60, np.uint8); cv2.putText(o, k[1], (int(100*S), int(500*S)), 0, 4*S, (240, 220, 160), max(1, int(6*S))); return o
-    return m.kare(t, S)
+    return (m.kare if k[2] == 'sahne' else getattr(m, k[2]))(t, S)
 def nerede(t): return max(0, sum(1 for q in P if q[1] <= t)-1)
 def kare(t, S=1.):
     i = nerede(t); ad, bas, k, g, sure = P[i]

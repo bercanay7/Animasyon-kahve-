@@ -54,8 +54,8 @@ def rahle(b):
     p = egri([(640, 760, 's'), (960, 748), (1280, 760, 's'), (1300, 800), (1284, 936, 's'), (960, 952), (636, 936, 's'), (620, 800)]); b.parca(p, rgb('8c2f4a'), 'kadife', 58, 40, 22); [b.kivrim([(690+90*i, 790), (684+92*i, 940)], 20, 9, p) for i in range(7)]; q = egri([(632, 716, 's'), (960, 700), (1288, 716, 's'), (1306, 770, 's'), (960, 786), (614, 770, 's')]); b.parca(q, rgb('d9a441'), 'atlas', 64, 24, 12); b.kordon(q, KIZIL, 7, met=0); b.kordon(egri([(640, 916), (960, 930), (1280, 916)], False), ALTIN, 8, h=4); [gunes_(b, 720+120*i, 850+6*math.sin(i), 28, ALTIN, LACI, 12, 74) for i in range(5)]
 KX3 = (('mehmed', 742, 556), ('musa', 960, 566), ('mustafa', 1176, 552))
 KS = .94
-def adi(i): return kel('C04', ('Mehmed', 'Musa', 'Mustafa')[i if YT[0] is None else (0, 2, 1)[i]])     # yeni metinde sıra Mehmed, Mustafa, Musa
-def son_adi(): return max(adi(1), adi(2))
+def adi(i): return kel('C04', ('Mehmed', 'Musa', 'Mustafa')[i]) if YT[0] is None or i < 2 else 1e4      # yeni metinde yalnız Mehmed ile Musa anılır
+def son_adi(): return max(adi(i) for i in range(3) if adi(i) < 1e3)
 def t_kalk(): return Z['C06'][1]+.35
 def t_bag(): return kel('C05', 'vardı')-.10
 def t_esme(): return Z['C08'][1]+2.35                                                    # doğudan esinti
@@ -64,14 +64,15 @@ def t_cev(): return kel('C06', 'sayfayı')-.05
 def t_vur(): return kel('C06', 'öteki')-.02                                              # el sayfaya iner, yaprak geri döner
 RENK = (('İsa', 2010, 806, 140), ('Süleyman', 1800, 806, 140), ('Musa', 1516, 408, 40), ('Mustafa', 1178, 372, 40), ('Mehmed', 738, 372, 40))     # C07'de adı söylenen
 def ren_t(i): return kel('C07', RENK[i][0])-.08
-def v6(): return YT[0] is not None and y0('C07')-.6 < YT[0] < y0('C08')+1.6
-def c7_an(i):
-    """v6 C07: adın takıldığı ve söküldüğü an (yeni saat). İkisi kalır."""
-    a = y0('C07')+.12*(4-i); K = ykel; return a, {0: K('C07', 'İkisini')-.55, 1: K('C07', 'İkisini')-.40, 3: K('C07', 'İkisini')-.2, 2: y0('C08')-.3, 4: y0('C08')-.3}[i]
+def v6(): return YT[0] is not None                                                        # yeni metin: C07 yok, C08'e kesmeyle geçilir
+KZ = None                                                                                  # n_ani: hatırlama planının kamerası
+KZ_AD = None                                                                               # n_ani: (ad, x, y, renk, açılma)
 def bizi(t): return sm(t, z_('C08')-.1, z_('C08')+.5)*(1-sm(t, t_esme()+.05, t_esme()+.4))
 def c4_kam(t):
     T = T_oda(); m = [adi(i)-.30 for i in range(3)]; K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.25, (742, 540, 2.15)), *(((m[1]-.12, (752, 540, 2.2)), (m[1]+.30, (958, 548, 2.2)), (m[2]-.20, (966, 548, 2.25)), (m[2]+.25, (1172, 536, 2.35)), (Z['C04'][1]+.25, (1176, 536, 2.40))) if m[1] < m[2] else ((m[2]-.12, (752, 540, 2.2)), (m[2]+.38, (1160, 540, 2.2)), (m[1]-.20, (1152, 540, 2.2)), (m[1]+.30, (962, 546, 2.35)), (Z['C04'][1]+.25, (958, 546, 2.40)))), (z_('C09')+.40, (420, 520, 1.86)), (kel('C09', 'iyi')+.1, (372, 524, 1.94)), (Z['C09'][1]-.25, (384, 526, 1.92)), (z_('C06')+.25, (902, 590, 1.92)), (t_kalk()+.10, (912, 584, 2.02)), (t_kalk()+1.15, (1640, 640, 1.42)), (t_bag()+.75, (1650, 640, 1.48)), (kel('C05', 'ile')+.10, (1655, 600, 1.46)), (Z['C05'][1]+.35, (1650, 596, 1.45)), (z_('C07')+.3, (1664, 594, 1.47)), (ren_t(0)-.1, (1690, 590, 1.50)), (ren_t(1)+.55, (1708, 590, 1.55)), (ren_t(2)+.15, (1500, 606, 1.72)), (ren_t(2)+.75, (1494, 606, 1.74)), (ren_t(3)+.15, (1170, 592, 1.80)), (ren_t(3)+.70, (1164, 592, 1.82)), (ren_t(4)+.15, (850, 590, 1.80)), (z_('C08')-.35, (846, 590, 1.82)), (z_('C08')+1.35, (1392, 552, 1.10)), (t_esme()-.1, (1388, 554, 1.15)), (T_pen(), (1392, 550, 1.14)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
-    if v6(): t = YT[0]; k = ykel; K = [(y0('C07')-.6, (1656, 594, 1.47)), (y0('C07')+.75, (1392, 560, 1.12)), (k('C07', 'sarı')-.75, (1392, 562, 1.15)), (k('C07', 'sarı')+.15, (1500, 600, 1.86)), (k('C07', 'yeşil')-.30, (1496, 600, 1.90)), (k('C07', 'yeşil')+.40, (800, 590, 1.86)), (k('C07', 'Ötekileri')-.25, (796, 590, 1.90)), (k('C07', 'Ötekileri')+1.1, (1392, 556, 1.10)), (y0('C08')+1.6, (1392, 552, 1.12))]
+    if v6():
+        m = [adi(0)-.30, adi(1)-.22]; C = Z['C04'][1]; i0 = K.index((z_('C09')+.40, (420, 520, 1.86))); i1 = [j for j, q in enumerate(K) if abs(q[0]-(z_('C07')+.3)) < 1e-6][0]
+        K = [(T-9, (960, 540, 1.)), (T-.1, (960, 540, 1.)), (T+1.9, (915, 556, 1.18)), (m[0]-.35, (900, 552, 1.24)), (m[0]+.30, (742, 540, 2.15)), (m[1]-.08, (752, 540, 2.2)), (m[1]+.34, (962, 546, 2.35)), (m[1]+.75, (958, 546, 2.38)), (C+.05, (860, 556, 1.22))]+K[i0:i1]+[(z_('C07')+.3, (1650, 600, 1.50)), (z_('C08')-1., (1392, 562, 1.10)), (z_('C08')-.6, (1392, 562, 1.10)), (z_('C08')+1.9, (1392, 554, 1.16)), (T_pen(), (1392, 550, 1.17)), (T_pen()+1.75, (940, 285.5, 1920/560.))]
     if t <= K[0][0]: return K[0][1]
     for (a, p), (c, q) in zip(K, K[1:]):
         if t < c: u = sm(t, a, c); return lerp(p[0], q[0], u), lerp(p[1], q[1], u), math.exp(lerp(math.log(p[2]), math.log(q[2]), u))
@@ -139,7 +140,7 @@ GIZ = {}                                                                        
 ARA = None                                                                                 # n_oda5: çocuklarla rahle arasına çizilen
 ANI = None                                                                                 # (x, y, z): başka sahnede anı olarak çizilirken sabit kamera, etiketsiz
 def c4(b, t):
-    cx, cy, z = ANI or c4_kam(t); b.save(); kamera(b, cx, cy, z)
+    cx, cy, z = ANI or KZ or c4_kam(t); b.save(); kamera(b, cx, cy, z)
     if PEN[2] > cx-990/z:
         x0, y0, x1, y1 = PEN; b.save(); b.kirp(_pen_yol(3+PD(t))); b.tasi(x0, y0); b.olc((x1-x0)/1920.)
         if t < T_pen()-.1: bas(b, 'd1sakin', lambda c: d1(c, 0.), .6)
@@ -156,17 +157,14 @@ def c4(b, t):
     if cx < 1560 or t > t_kalk(): hoca_(b, t) if t < T_pen()+1.2 else None
     if t > son_adi()-1.: agabeyler(b, t)
     cocuklar(b, t); bagla(b, t); (ARA(b, t) if ARA else None); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
-    [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2 and not ANI]
+    [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40 if YT[0] is None else 48) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2 and adi(i) < 1e3 and not ANI]
     if v6():
-        T_ = YT[0]
-        for i, (ad, x, y, w) in enumerate(RENK):
-            a, c = c7_an(i); u = sm(T_, a, a+.45); v = ln(T_, c, c+.55)
-            if u <= 0 or v >= 1: continue
-            b.save(); b.tasi(x, y-300*v*v); b.don((1 if i % 2 else -1)*.5*v*v)
-            if v > 0: b.kat(1-sm(v, .6, 1.))
-            adlik(b, ad, 0, 0, (ISA, SUL, MUS, MTF, MEH)[i], u, 50, w); b.restore(); (b.restore() if v > 0 else None)
+        for i in (2, 4):                                                                   # C08: yalnız ikisinin adı yeniden belirir
+            ad, x, y, w = RENK[i]; T_ = z_('C08'); u = sm(t, T_+.25+.12*(i == 4), T_+.75+.12*(i == 4))*(1-sm(t, t_esme()-.35, t_esme()+.05))
+            if u > 0 and t > T_ and not KZ and not ANI: adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], u, 58, w)
     elif z_('C07') < t < z_('C08')+.6: [(b.isik(daire(x, 640 if y > 500 else y+230, 190, 330 if y > 500 else 240), (255, 214, 130), .26*sm(t, ren_t(i)-.1, ren_t(i)+.25)*(1-sm(t, ren_t(i)+1.0, ren_t(i)+1.7)), 60), adlik(b, ad, x, y, (ISA, SUL, MUS, MTF, MEH)[i], sm(t, ren_t(i)-.05, ren_t(i)+.45)*(1-sm(t, z_('C08')-.25, z_('C08')+.25)), 50, w)) for i, (ad, x, y, w) in enumerate(RENK)]
-    [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA)) if not ANI]
+    [adlik(b, ad, x, 806, c, sm(t, kel('C05', ad)-.10, kel('C05', ad)+.5)*(1-sm(t, Z['C05'][1]+.2, Z['C05'][1]+.6)), 46, 140) for ad, x, c in (('Süleyman', 1800, SUL), ('İsa', 2010, ISA)) if not ANI and not v6()]
+    if KZ and KZ_AD: ad, x, y, c, u = KZ_AD; adlik(b, ad, x, y, c, u, 58, 150)
     y3 = lerp(ln(t, t_cev(), t_vur()-.05)*.80, .0, sm(t, t_vur(), t_vur()+.22)) if t_cev() < t < t_vur()+.25 else 0
     if t >= t_kon(): kitap(b, RX_, RY_-2, 1.0, 0, 1, max(y_ if y_ < 1 else 0, y2, y3))
     hm, hs = uzanan('mehmed', t), uzanan('musa', t)

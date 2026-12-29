@@ -133,8 +133,11 @@ def i11(t, S):
     bas(b, 'oda11', _oda11, 1.3, pay=60); [(b.ip(yol([(x, -20), (x+4*math.sin(t*1.2+x), 60)]), ALTIN, 5, 1., 6.), fener(b, x+4*math.sin(t*1.2+x), 62, 1.7, .85+.08*math.sin(t*7+x))) for x in (560, 1360)]
     ka, ve, gu = sm(t, AT('Belki')-.1, AT('Belki')+.35), sm(t, AT('akşam')-.05, AT('akşam')+.55), sm(t, AT('akşam')+.55, so-.25); uz = 1-sm(t, AT('Mehmed')-.1, AT('Mehmed')+.5)         # Musa'nın başı önde; ağabeyi seslenince kalkar
     so_ = sm(t, AT('yanında'), AT('yanında')+.3)*(1-sm(t, AT('Altı'), AT('Altı')+.4)); [s_i.minder_ot(b, x, 812, 250, c) for x, c in ((560, rgb('2f6a3c')), (1380, rgb('b07a24')))]
-    yarim(b, 'mehmed', 580, 468+3*math.sin(t*1.5), .90, 1, .03*math.sin(t*1.1)+.03, uz=480, bak=(.85, lerp(.05, .5, ka*(1-ve))), goz=kirp_goz(t, T+2., 418.4, 421.5), kas=.35+.3*so_, gul=.9+1.4*gu, agiz=0.)
-    yarim(b, 'musa', 1370, 478+3*math.sin(t*1.3+1)+22*uz, .88, -1, .02*math.sin(t*.9)+.14*uz, uz=480, bak=(lerp(.85, .5, uz), lerp(lerp(.05, .55, ve*(1-gu)), .95, uz)), goz=lerp(1., .5, uz)*kirp_goz(t, 417.3, 420.0), kas=.5, cat=lerp(-.25, -.5, uz), gul=2.8*gu-.5*uz+.3)
+    kc = 0. if YT[0] is None else sm(YT[0], ykel('I11', 'tepeden')-.1, ykel('I11', 'tepeden')+.4); gu *= 1-.85*kc
+    yarim(b, 'mehmed', 580, 468+3*math.sin(t*1.5)+6*kc, .90, 1, .03*math.sin(t*1.1)+.03+.05*kc, uz=480, bak=(lerp(.85, .15, kc), lerp(lerp(.05, .5, ka*(1-ve)), .95, kc)), goz=kirp_goz(t, T+2., 418.4, 421.5), kas=.35+.3*so_, gul=.9+1.4*gu, agiz=0.)
+    yarim(b, 'musa', 1370, 478+3*math.sin(t*1.3+1)+22*uz, .88, -1, .02*math.sin(t*.9)+.14*uz, uz=480, bak=(lerp(lerp(.85, .5, uz), -.35, kc), lerp(lerp(lerp(.05, .55, ve*(1-gu)), .95, uz), .9, kc)), goz=lerp(1., .5, uz)*kirp_goz(t, 417.3, 420.0), kas=.5, cat=lerp(-.25, -.5, uz), gul=2.8*gu-.5*uz+.3)
+    if YT[0] is not None:                                                                  # söz edilmeyen: aralarında İsa'nın teyelli boş yeri
+        import beyler_; u = sm(YT[0], ykel('I11', "ne İsa'dan")-.25, ykel('I11', "ne İsa'dan")+.55); beyler_.bos_yer(b, 978, 520, .66, u, col=kar(ISA, FIL, .45), kal=1.05)
     s_i.sofra_yan(b, 250, 1690, 800, t=t); s_i.sahan(b, 1010, 776, 84, 0); s_i.sahan(b, 1620, 776, 50, 2); s_i.sahan(b, 322, 776, 52, 1)
     ME, MU = KIM['mehmed'], KIM['musa']; tM, tU = ME['y']['ten'], MU['y']['ten']; bo = sm(t, AT('Belki')+.45, AT('Belki')+.80); EX, EY = 790, lerp(744, 672, ka); tit = 3*math.sin(t*40)*(ka > .9)*(bo < .05)
     bx, by = lerp(EX+26*bo, 1196 if YT[0] is None else 1086+110*br_(t), ve), lerp(EY, 706, ve)-70*math.sin(math.pi*ve)*.8-24*gu; kx_, ky_ = EX-34*bo-96*ve, EY+52*ve+6*bo; al = sm(t, AT('akşam')+.10, AT('akşam')+.55); br = br_(t)       # al: Musa uzanır; br: Mehmed bırakır
@@ -145,7 +148,9 @@ def i11(t, S):
     else: ekmek(b, kx_, ky_, 1.25, -.22*bo, 2); ekmek(b, bx, by, 1.25, .16*bo*(1-ve), 1)
     e2 = (lerp(lerp(lerp(880, 872, ka), bx+34, bo), 900, br), lerp(lerp(lerp(776, 712, ka), by+36, bo), 772, br)); kol(b, [(700, 660), (lerp(lerp(790, 940, ve), 800, br), lerp(lerp(806, 800, ve), 812, br)), e2], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.25)
     kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); (uz_(132) if YT[0] is None else None)
-    [adlik(b, ad, x if YT[0] is None else (1640 if ad == 'Musa' else 318), 912 if YT[0] is None else 330, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]; b.restore(); return b, AMA_L
+    if YT[0] is None: [adlik(b, ad, x, 912, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]
+    else: q0 = y0('I11'); [adlik(b, ad, x, 330, c, sm(YT[0], q0+a, q0+a+.5)*(1-sm(YT[0], ykel('I11', 'Belki')-.6, ykel('I11', 'Belki')-.1)), 54) for ad, x, c, a in (('Mehmed', 318, MEH, .75), ('Musa', 1640, MUS, 1.15))]
+    b.restore(); return b, AMA_L
 def sahne8(t, S):
     """I08 başından I11 sonuna: (dizi, ışık)."""
     T = T_ama()

@@ -7,7 +7,7 @@ from s_e1 import gen
 K7 = lambda s, son=False: ykel('J17', s, son)
 def T0(): return y0('J17')-1.4
 def V1(): return K7('kere')+.02
-def V2(): return K7('ikisinde')+.18
+def V2(): return K7('iki kere yenilip')+.42
 def T3(): return K7('1413')+.35
 def _g(b): gok(b, 1500, -340, rgb('86b4c0'), rgb('f3dfa6'), 34, None, 14, tohum=171, ton=.05); [bulut(b, x, y, s, rgb('f7efda'), .85, tohum=i+1710, ic=rgb('ffffff'), en=1.8, h=7) for i, (x, y, s) in enumerate(((260, 170, 1.1), (1020, 250, .8), (1700, 150, 1.2)))]
 def _u(b):
@@ -31,7 +31,7 @@ def uc(b, t):
     # Mehmed tarafı
     uc_ = t > e-.1; [er(b, mx+(230+150*i), 880+20*(i % 3), .62+.03*(i % 3), mv, f+i*1.7, vv, MEH, i+60, t, max(.08, vv), mizrakli=True) for i in ((1, 0) if not uc_ else (1, 0))]
     if uc_:
-        for ad, dx, dy in KAC[::-1]: s = .80; X = mx+640+dx; g = ad == 'evrenos'; bk = t > K7('kaçanlarla')+.2; atli(b, ad, X, 916+dy, s, -1, f+dx*.01, max(.08, vv), vv, at_=dict(col=(KIR, DORU, YAGIZ, rgb('9a6a44'))[dx//250 % 4], ortu=kar(KIM[ad]['kaf'], SIYAH, .25)), ifade=dict(bak=(.8, 0) if not g else (.75, .1), goz=1.*kirp_goz(t, K7('birlikte')+.15), kas=.2, gul=2.4*g), bin=dict(pelerin=kar(KIM[ad]['kaf'], SIYAH, .15), ruz=.2+.5*vv, kol_=((30, 44), (96, 24))), t=t)
+        for ad, dx, dy in KAC[::-1]: s = .80; X = mx+640+dx; g = ad == 'evrenos'; bk = t > K7('kaçanlar')+.2; atli(b, ad, X, 916+dy, s, -1, f+dx*.01, max(.08, vv), vv, at_=dict(col=(KIR, DORU, YAGIZ, rgb('9a6a44'))[dx//250 % 4], ortu=kar(KIM[ad]['kaf'], SIYAH, .25)), ifade=dict(bak=(.8, 0) if not g else (.75, .1), goz=1.*kirp_goz(t, K7('vardı')+.15), kas=.2, gul=2.4*g), bin=dict(pelerin=kar(KIM[ad]['kaf'], SIYAH, .15), ruz=.2+.5*vv, kol_=((30, 44), (96, 24))), t=t)
     atli(b, 'mehmed', mx, 950, .84, mv, f+1, max(.08, vv), vv, sah=.42*car, at_=dict(col=KIR, yele=rgb('5a5058'), ortu=rgb('24583a')), ifade=dict(bak=(.8, 0), cat=.35), bin=dict(pelerin=rgb('2b6238'), ruz=.2+.7*vv, kol_=((30, 40), (96, 20))), t=t)
     for q in (a, c):
         u = ln(t, q-.16, q+.95)

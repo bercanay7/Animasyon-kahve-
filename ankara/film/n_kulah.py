@@ -21,7 +21,7 @@ YES = rgb('2f7a4a')
 # ---- 1. külah
 def _cad(b): otag_ici(b, rgb('6a5230'), rgb('8a6a2c'), 5, 830, rgb('5a4a34'), bos=(0, 1, 2, 3, 4))
 def giy(b, t):
-    k = K8('keçe'); q = K8('kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (q, (960, 500, 1.30)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
+    k = K8('keçe'); q = K8('Kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (q, (960, 500, 1.30)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
     yarim(b, 'musa' if ot < .93 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0) if False else None
     K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e
     y = lerp(-420, 0, ot)

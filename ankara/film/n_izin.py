@@ -1,4 +1,4 @@
-"""I02: Mehmed'in sinisi, tepeden. Kâseler altı yıl döner. Ekmek kabuğu kayık olur, denizi geçip taçlı nara dayanır. Eller kavuşur; sini, üstünde Mehmed yazan gümüş bir akçeye döner."""
+"""I02: Mehmed'in sinisi, tepeden. Kâseler döner. Ekmek kabuğu kayık olur, denizi geçip taçlı nara dayanır. Eller kavuşur; sini, üstünde Mehmed yazan gümüş bir akçeye döner."""
 from ortak import *
 from s_h import kf
 from s_i import tabak, nar
@@ -24,7 +24,7 @@ def _gumus(b):
     for i in range(26):                                                                   # kenar yazısı: okunmayan nakış, kabartma çizgi
         a = i*2*math.pi/26; b.save(); b.tasi(CX+R*.785*math.cos(a), CY+R*.785*math.sin(a)); b.don(a+math.pi/2); w = r.uniform(24, 40); b.ip(egri([(-w, r.uniform(-4, 14)), (-w*.4, r.uniform(-26, 0)), (w*.2, r.uniform(4, 18)), (w, r.uniform(-18, 6))], False), rgb('565e69'), 7, .95, 5, .5); (b.ip(daire(r.uniform(-14, 14), -34, 3), rgb('565e69'), 6, .95, 4, .5) if i % 2 else None); b.restore()
 def kam(t):
-    T = T0(); return kf(t, (T, (1230, 640, 1.62)), (K2('altı')-.1, (1220, 636, 1.56)), (K2('oturdu')+.2, (960, 560, 1.10)), (K2('istedi')-.2, (1000, 560, 1.16)), (K2('geçecek'), (990, 500, 1.30)), (K2('çıkacaktı'), (968, 420, 1.46)), (K2('Söz')-.25, (962, 470, 1.36)), (K2('verdi')+.2, (960, 552, 1.56)), (T_ak()-.3, (960, 550, 1.50)), (T_ak()+1.0, (960, 540, 1.06)), (y1('I02')+.1, (960, 540, 1.10)), (y1('I02')+2., (960, 540, 1.12)))
+    T = T0(); return kf(t, (T, (1230, 640, 1.62)), (T+.75, (1200, 630, 1.52)), (K2('gün')+.1, (960, 560, 1.10)), (K2('istedi')-.2, (1000, 560, 1.16)), (K2('geçecek'), (990, 500, 1.30)), (K2('çıkacaktı'), (968, 420, 1.46)), (K2('Söz')-.25, (962, 470, 1.36)), (K2('verdi')+.2, (960, 552, 1.56)), (T_ak()-.3, (960, 550, 1.50)), (T_ak()+1.0, (960, 540, 1.06)), (y1('I02')+.1, (960, 540, 1.10)), (y1('I02')+2., (960, 540, 1.12)))
 def deniz(b, t, r):
     if r < 6: return
     p = daire(CX, CY, r); b.save(); b.kirp(p); b.parca(daire(CX, CY, R*.60), rgb('2f66a8'), 'atlas', 54, 26, -10, ton=('r', CX-60, CY-90, R*.8, rgb('1c4378')), dokuH=.3)
@@ -38,12 +38,12 @@ def tac_nar(b, x, y, s, t, u):
     """Taçlı nar: karşı yakanın sultanı."""
     b.save(); b.tasi(x, y); b.olc(s); b.don(.05*math.sin(t*1.7)); b.C.drawPath(daire(8, 12, 72), _p(Color=renk((30, 10, 10), .35), MaskFilter=bul(12))); nar(b, 0, 0, 68); b.parca(egri([(-26, -56, 's'), (-36, -104, 's'), (-14, -84), (0, -116, 's'), (14, -84), (36, -104, 's'), (26, -56, 's')]), ALTIN, 'sirma', 110, 9, 9); [b.parca(daire(q, -104-10*(q == 0), 6), KIZIL, 'atlas', 122, 5, 5) for q in (-34, 0, 34)]; b.restore()
 def sini(b, t):
-    T = T0(); an, iz, dz, gc, sl, ka, sz, vr, ak = K2('Sonra'), K2('izin'), K2('denizi'), K2('geçecek'), K2("Süleyman'ın"), K2('çıkacaktı'), K2('Söz'), K2('verdi'), T_ak(); b.save(); kamera(b, *kam(t)); bas(b, 'szem', _zem, 1.2, pay=170); q = _p(Color=renk((0, 10, 0), .45), MaskFilter=bul(26)); b.C.drawPath(daire(CX+14, CY+24, R+6), q); bas(b, 'ssini', _sini, 1.4)
+    T = T0(); an, iz, dz, gc, sl, ka, sz, vr, ak = K2('Sonra')+.45, K2('izin'), K2('denizi'), K2('geçecek'), K2("Süleyman'ın"), K2('çıkacaktı'), K2('Söz'), K2('verdi'), T_ak(); b.save(); kamera(b, *kam(t)); bas(b, 'szem', _zem, 1.2, pay=170); q = _p(Color=renk((0, 10, 0), .45), MaskFilter=bul(26)); b.C.drawPath(daire(CX+14, CY+24, R+6), q); bas(b, 'ssini', _sini, 1.4)
     u = sm(t, ak, ak+1.1)
     if u > 0: b.save(); b.kirp(daire(CX, CY, (R+30)*u)); bas(b, 'sgum', _gumus, 1.4); b.restore()
     deniz(b, t, R*.60*(sm(t, dz-.55, dz+.35)-sm(t, sz-.45, sz+.25)))
     # altı yıl: altı kâse, her yıl bir adım döner; sonra çekilirler
-    a0 = K2('altı')-.2; a1 = K2('oturdu')+.5; y_ = ln(t, a0, a1)*6; ad = math.floor(y_)+sm(y_-math.floor(y_), .1, .7) if y_ < 6 else 6.
+    a0 = T-.4; a1 = an+.9; y_ = ln(t, a0, a1)*3+3; ad = math.floor(y_)+sm(y_-math.floor(y_), .1, .7) if y_ < 6 else 6.
     for i in range(6):
         a = (i+ad)*math.pi/3+.52; c = sm(t, an+.25+.05*i, an+1.05+.05*i); r = 306+1250*c*c
         if c < 1: tabak(b, CX+r*math.cos(a), CY+r*math.sin(a), 92, (1, 2, 0, 3, 5, 4)[i], 74)
