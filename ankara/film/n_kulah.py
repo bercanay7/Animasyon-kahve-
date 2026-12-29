@@ -113,7 +113,8 @@ def _du(b):
 SOZL = ('mahzun,', 'kırgın,', 'umutsuz.')
 def T_s(i): return KD(('mahzun', 'kırgın', 'umutsuz')[i])
 def donus(b, t):
-    a, e = T5(), y1('J20'); v = 200.; q2 = T_s(2)+.75; xm = lambda q: 520+v*(min(q, q2)-a)+80*max(0, q-q2); x = xm(t); cx = x+lerp(60, -440, sm(t, KD('Kronik'), T_s(1))); z = kf(t, (a-.2, (1.30,)), (KD('Kronik'), (1.16,)), (T_s(2)+.4, (.98,)), (e+1.4, (.94,)))[0]; cy = kf(t, (a-.2, (640,)), (KD('Kronik'), (640,)), (e+1.4, (600,)))[0]
+    # son sözden sonra kamera durur, adam yürür: üç söz de kadrajda kalır (önce ilk harf soldan taşıyordu)
+    a, e = T5(), y1('J20'); v = 200.; q2 = T_s(2)+.75; xm = lambda q: 520+v*(min(q, q2)-a)+80*max(0, q-q2); x = xm(t); d = max(0, t-q2); d = d*d/1.6 if d < .8 else d-.4; cx = x+lerp(60, -520, sm(t, KD('Kronik'), T_s(1)))-80*d; z = kf(t, (a-.2, (1.30,)), (KD('Kronik'), (1.16,)), (T_s(2)+.4, (.98,)), (e+1.4, (.94,)))[0]; cy = kf(t, (a-.2, (640,)), (KD('Kronik'), (640,)), (e+1.4, (600,)))[0]
     b.save(); b.tasi((960-cx)*.03, 0); bas(b, 'dogok', _dg, pay=200); b.restore(); b.save(); kamera(b, cx, cy, z); gen(b, 'douz', _du, 3600, 1400, .8, -200, 0)
     [b.parca(daire(xx, 990+9*(j % 2), 17, 6.5), rgb('b5a47c'), 'keten', 27, 6, -7) for j, xx in enumerate(np.arange(300, x-30, 62))]
     X = xm(q2)-150-1250
