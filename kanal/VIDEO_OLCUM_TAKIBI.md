@@ -252,3 +252,26 @@ Kaynak: Studio Advanced → First 24 hours video performance; 27 Aralık 20:00 T
 ## 24 Aralık erişim teşhisi (ayrı, ilk 24 saat referansı)
 
 Studio 28 Ekim–24 Aralık tarih aralığı, ilk 24 saati tamamlamış önceki 19 uzun video medyanı 3.147 gösterim (Shorts hariç). Aristo 740 gösterim / %2,3 TO / %41,1 APV; Son Soru 448 / %4,7 / %37. Dağıtım düşüşü gerçek; görünür resmî ceza kanıtı yok. 48s/7g kıyaslarıyla doğrulanacak. Aynı yaşta karşılaştır, düşük gösterimde yüksek TO'nun küçük örnekten gelebileceğini unutma.
+
+## 29 Aralık 2026 — erişim teşhisi başlangıç ölçümü (00:19–00:36 TSİ)
+
+Bu bölüm 48 saat/7 gün arşivinden ayrı tanısal karşılaştırmadır. Studio Advanced Mode → First 24 hours video performance (1 Ekim–28 Aralık yayın aralığı, ilk 24 saati tamamlamış 28 public uzun video): son altı video (Aristoteles, Son Soru, Kırmızı Başlıklı Kız, Öldüren Şaka, Truva, Şahmeran) ilk 24s gösterim medyanı 768,5; önceki 22 medyanı 3.312,5 (yaklaşık −%77). Yaklaşık CTR × genel AVD (saniye) medyanı son altıda 4,851, önceki 22'de 2,897 (+%67). Truva 8,568; Şahmeran 5,831; Kırmızı Başlıklı Kız 5,754; Öldüren Şaka 3,312; Gılgamış 10,526; Mary Stuart 9,660; Prometheus 5,640; Sisifos 2,786; Neron 1,593. Bu çarpım gerçek YouTube öneri puanı değildir; genel AVD gösterim kaynaklı izleme ile aynı paydada olmayabilir. İki pencere eşleşen 22 uzun videoda bu ilk 24s yaklaşık değer ile 2.–7. gün ek gösterimlerinin Spearman rho'su −0,61; 7g/ilk24 gösterim oranıyla −0,05. Küçük gözlemsel örneklem, farklı süre/kategori/talep, trafik dağılımı ve ters nedensellik nedeniyle tek başına model doğrulaması veya ceza kanıtı değildir. Gerçek gösterim hunisi varsa aynı kapsamda gösterim kaynaklı izlenme saniyesi/gösterim ayrı hesaplanacaktır.
+
+### Yeni vs geri dönen izleyiciler (ilk iki takvim günü)
+
+Studio Advanced → Breakdown New and Returning Viewers; Thumbnail impressions, CTR, Views, AVD. Tarih aralığı Custom, yayın günü ve ertesi takvim günü (tam geçen 48 saat **değil**). Yayımlandığı saat/gün sınırı farklı olabilir. Yeni izleyici abonelik durumu değildir.
+
+| Public uzun video (ID) | Tarih 2026 | Yeni gösterim | Yeni TO % | Yeni views | Yeni AVD | Dönen gösterim | Dönen TO % | Dönen views | Dönen AVD |
+|---|---|---:|---:|---:|---|---:|---:|---:|---|
+| Sisifos (JLIYCsqOiQ4) | 24–25 Ekim | 12234 | 1,5 | 657 | 3:30 | 33 | 12,1 | 51 | 2:30 |
+| İkaros (L3ZG62RUzuY) | 14–15 Kasım | 8025 | 0,5 | 55 | 1:03 | 358 | 8,4 | 74 | 3:19 |
+| Gılgamış (Jr8RpowN3y8) | 2–3 Aralık | 1563 | 2,1 | 81 | 2:51 | 220 | 10,0 | 46 | 6:35 |
+| Neron (IM4C8B4YPgk) | 18–19 Aralık | 9777 | 0,6 | 100 | 2:20 | 380 | 5,8 | 92 | 3:30 |
+| Pandora (cmn04xaM6vg) | 21–22 Aralık | 3513 | 0,6 | 46 | 2:29 | 512 | 6,6 | 126 | 3:26 |
+| Truva Atı (KwAOw0PTw_U) | 26–27 Aralık | 753 | 1,1 | 27 | 1:13 | 400 | 7,5 | 93 | 4:28 |
+
+Truva 753/1153 gösterim (%65,3) yeni kitleye, 27/120 görüş (%22,5), işlenmiş izlenme süresinin %4,5'i yeni ve %95,5'i geri dönenlere ait. İkaros'ta yeni kitle TO ve AVD daha düşükken yeni gösterim ~10,7 kat; Pandora ve Neron'da geri dönen gösterimler Truva'ya yakın, fark ağırlıkla yeni kitle gösterimleri. Yeni kitlede düşük izleme süresi de ayrı bir sorun hipotezi; yanlış kitleye gösterim, paket/konu, giriş anlaşılırlığı, rekabet veya teknik olasılık tek başına kesinleşmez. Daha fazla gösterim ortalama davranışı düşürebilir. Aynı yaş, kategori, uzunluk ve trafik kaynağıyla kontrol et.
+
+Diğer farklı tarih kapsamları (yukarıdaki eşit iki takvim günüyle birleştirme): Şahmeran (Qbos1f8vOrI), yalnız 27 Aralık: yeni 292/%2,4/42/0:42, dönen 263/%7,6/81/2:47; yeni izlenme süresi %10,6. Kırmızı Başlıklı Kız (oNeF0O9N_WU), 24–27 Aralık: yeni 1069/%1,5/81/1:36, dönen 494/%5,9/94/3:09; yeni izlenme süresi %19, toplam views küçük işleme farkı. Cem Sultan (LP7-kZfU9Tg) ~6s35dk (29 Aralık 00:35 TSİ): Since published 522 gösterim, %2,1, 34 views, 4:38 AVD, ~1,3 saat; tipik aynı yaş 30–50 views, 2:41–3:02 AVD. New/Returning yayın sonrası verisi henüz işlenmemiş; yayın öncesi lifetime verisi public ölçüme dahil edilmedi.
+
+29 Aralık–10 Ocak tanısal gözlem: aynı yaşta yeni/geri dönen gösterim, CTR, AVD, mümkünse yeni izleyici Intro retenyonu ve gösterim hunisini ayrı izle; olgun katalog trafiğini ve aynı kategori/süre/kaynak kontrol örneklerini karşılaştır. 3 ve 10 Ocak Pazar değerlendirmeleri. First 24 hours / Since published seçildiğinde kitle tablosu toplamla sınırlanabilir; takvim aralığıyla canlı pencereyi birbirine karıştırma. Mevcut kapak/başlık, hook, yayın takvimi ve video içeriği değiştirilmeyecek; 28 Aralık Studio teknik geri bildirimi gönderildi, tek başına arıza veya shadowban kanıtı yok.
