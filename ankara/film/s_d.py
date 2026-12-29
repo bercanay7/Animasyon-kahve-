@@ -219,7 +219,7 @@ def sayfa2(b, t):
         for z in (-1, 1): x0 = 385+z*8; w_ = 268*(1-.94*q_); xk = 385+z*262; P_ = egri([(xk, 120, 's'), (xk-z*w_, 120, 's'), (xk-z*w_+z*10*math.sin(yn*3), 540), (xk-z*w_, 960, 's'), (xk, 960, 's')]); b.parca(P_, rgb('7a5a34'), 'kadife', 110, 30, 14); [b.kivrim([(xk-z*w_*k, 120), (xk-z*w_*k+z*6*math.sin(yn*2.4+k*5), 540), (xk-z*w_*k, 960)], 26*(1-.6*q_), 14, P_) for k in (.2, .42, .64, .86)]; b.kordon(yol([(xk-z*w_, 120), (xk-z*w_, 960)]), ALTIN, 8, h=114)
         b.restore()
     b.kordon(dik(127, 127, 643, 953, 6), ALTIN, 10, h=4)
-    if yn is not None: adlik(b, 'Schiltberger, esir', 385, 896, rgb('6a5a2a'), sm(yn, ykel('E05', 'Alman')-.05, ykel('E05', 'Alman')+.45), 46)
+    if yn is not None: adlik(b, 'Schiltberger, esir', 385, 806, rgb('6a5a2a'), sm(yn, ykel('E05', 'Alman')-.05, ykel('E05', 'Alman')+.45), 46)
     if yn is not None and yn < TA+.35: b.restore(); return
     # iğne tutan kol çerçeveden taşar; filler iğnenin ucundan sıçrar
     if t < A[0]-.45: u = sm(t, E_+1.3, A[0]-.45); hx, hy = lerp(ym[0]-40, 800, u)+26*math.sin(t*9)*(yu < 1), lerp(ym[1]+46, 700, u)+10*math.sin(t*18)*(yu < 1)
