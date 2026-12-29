@@ -47,10 +47,12 @@ a, b = z('L01'), y('L01'); ruzgar(a-1., 9.5, .16, 200, 1300); [bez_s(a-.6+i*1.3,
 OLD = kel('L01', 'öldürdüler')
 def oldu(t): cirp(t+.10, .42, .4); davul(t+.12, .50, .3, 48, 1.2); kopuz('A2', t+.16, .30, 0, 3.4, .7, False); kopuz('B2-', t+.20, .13, -.2, 3., .6, False)
 oldu(OLD); dem(('A1', 'E2', 'B2-'), OLD-.8, 4.2, .11, .3, .3); t = kel('L01', 'ona'); bez_s(t-.5, 1.1, .22, .5, 200, 2400); cirp(t+.2, .20, .4); kopuz('C3', t+.1, .20, 0, 2.6, .6, False)
+t = kel('L01', 'O gün orada')-.25; ruzgar(t, 5.0, .12, 200, 1300); akinti(t+.5, 4.4, .11, 220, 1300); fil('soluk', kel('L01', 'vardı')+.5, .06, .3, 2.); dem(('A2', 'E3'), t, 4.4, .06, .3, .3); [(kopuz(n, kel('L01', 'kardeşi')+x*.42, .15, .3, 2., .5, False), cin(okt(n, 1), kel('L01', 'kardeşi')+x*.42, .020, 2., .3)) for n, x in ORT[:3]]     # sona saklanan kardeşin ezgisi, yarısı
 a = z('C04'); q = .245; t = PB['oda'][1]+.7; dem(('A2', 'E3', 'A3'), t, 9.4, .06, .2, .2); ezgi(t, q, 3, 6, .13, .1); ezgi(t, q, 3, 6, .036, -.25, 1, 'cin'); [kardes(k, kel('C04', w)-.03, .17, .19, p, c) for k, w, p, c in (('meh', 'Mehmed', -.4, 'tek'), ('musa', 'Musa.', .2, 'ney'))]
 a, b = z('C09'), y('C09'); [(kopuz(n, a+.2+i*.42, .12, -.3, .6, .85, False), def_(a+.2+i*.42, .09, i % 2, -.3)) for i, n in enumerate(('A3', 'C4', 'A3', 'E4', 'D4', 'C4', 'B3-', 'C4', 'A3', 'G3', 'A3'))]
 a, b = z('C06'), y('C06'); [(fis(t+.05, .45, .22, .1, 800, 6000), cirp(t+.42, .20, .1), kardes(k, t+.1, .11, .22, p, c)) for t, k, p, c in ((kel('C06', 'erken'), 'meh', -.3, 'tek'), (kel('C06', 'geri'), 'musa', .2, 'kopuz'))]; [kopuz(n, kel('C06', 'Çocuk')+.1+i*.13, .15, 0, .8, .8, False) for i, n in enumerate(('A3', 'C4', 'E4', 'A4'))]
 a, b = z('C05'), y('C05'); dem(('F2', 'C3', 'A3'), a-.2, 3.6, .07, .3, .3); [kopuz(n, a+.1+i*.36, .12, .3, 1.6, .6) for i, n in enumerate(('A3', 'E3', 'A3', 'C4', 'D4', 'E4'))]; t = kel('C05', 'eğilip')-.1; dem(('A2', 'E3', 'C#4'), t, 4.6, .07, .3, .4); kusak(t, .44, .20, .1); fis(kel('C05', 'kuşağını'), .4, .14, .2, 1200, 6500); cirp(kel('C05', 'bağlardı')+.1, .20, .2)
+kardes('sul', kel('C05', 'Süleyman')-.02, .17, .17, .3); kardes('isa', kel('C05', 'İsa')-.02, .19, .15, .5, 'zurna'); kardes('mus', kel('C05', 'Mustafa')-.02, .19, .30, -.4, 'cin'); dem(('A2', 'E3', 'A3'), kel('C05', 'Süleyman')-.3, 5.2, .05, .3, .5)     # adı söylenen, çalgısıyla tanıtılır
 def birlikte(t, q, a_, b_, g=1., kim=dict()):
     """Beş çalgı bir arada. kim: çalgı -> sustuğu an (örtüsüz, elle)."""
     n0 = 0; t_ = t; v = 0
