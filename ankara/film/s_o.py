@@ -156,7 +156,7 @@ def _bursa_g(b):
 TBX = 5900
 def bursa_o(b, t):
     """Aynı türbe, bu kez gündüz: kapısı açık, içinden ışık geçer."""
-    def ic(c): c.isik(egri([(-60, -260), (60, -260), (110, 20), (-110, 20)]), (255, 210, 130), .5, 22); sanduka(c, 0, -4, 176, 128, rgb('5f7a5a'), rgb('c8a24a'), hb=34)
+    def ic(c): c.isik(egri([(-60, -260), (60, -260), (110, 20), (-110, 20)]), (255, 210, 130), .5, 22); sanduka(c, 0, -4, 176, 128, rgb('b89c62'), rgb('8c5a2a'), hb=34)
     turbe(b, TBX, 866, 1.06, 0., 1., ic)
 def kamo(t):
     a, dn, ki, ad, su, de = z_('O03'), T_('O03', 'döndü'), T_('O03', 'Kitabında'), T_('O03', 'adını'), T_("O03", "Süleyman'dı"), T_('O03', 'değildi')
@@ -190,7 +190,7 @@ def _tb_ic(b):
     for x_ in (330, 1290): b.parca(daire(x_, 330, 74), rgb('b98a4a'), 'kece', 8, 20, 8); b.kordon(daire(x_, 330, 74), rgb('8c5a3a'), 6, met=0, h=3); gunes_(b, x_, 330, 56, rgb('e8d9a8'), KIZIL, 16, 12)
     b.parca(dik(-60, 700, 1980, 1200, 0), rgb('8f7a5a'), 'kece', 14, 50, 14); b.kordon(yol([(-60, 702), (1980, 702)]), rgb('5f4a34'), 10, met=0, h=5)
     h_ = yol([(330, 1010), (1560, 1010), (1470, 770), (420, 770)], True); b.parca(h_, rgb('8c2230'), 'kadife', 20, 14, 8); b.kordon(yol([(350, 1000), (1540, 1000), (1456, 780), (434, 780), (350, 1000)]), ALTIN, 7); [gunes_(b, 480+110*i, 984, 18, SAFRAN, LACI, 10, 26) for i in range(10)]
-SND = [(930, 930, 400, 330, None, 'Murad', rgb('5f6a4e')), (500, 960, 250, 200, MUS, 'Süleyman', rgb('6a6656')), (1330, 960, 250, 200, SUL, 'Musa', rgb('6a6656')), (1690, 842, 200, 158, YAK, 'Yakub', rgb('6a6656'))]
+SND = [(930, 930, 400, 330, None, 'Murad', rgb('b89c62')), (500, 960, 250, 200, MUS, 'Süleyman', rgb('6a6656')), (1330, 960, 250, 200, SUL, 'Musa', rgb('6a6656')), (1690, 842, 200, 158, YAK, 'Yakub', rgb('6a6656'))]
 def tb_ic(b, t):
     bas(b, 'tbic', _tb_ic, 1.5, pay=60, ) ; hp = T_('O04', 'Hepsi')
     # kandil: zincirsiz, tek ışık

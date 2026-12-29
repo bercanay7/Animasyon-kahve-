@@ -17,7 +17,7 @@ def _yuz_akce(b, kim, r):
 GUM = rgb('ced3da')
 def akce(b, t):
     a = aci(t); c = math.cos(math.pi*a); k = abs(c); i = int(round(a)) % 2; el = sm(t, T_el()-.14, T_el()+.02)
-    if el >= 1: return
+    if el >= 1 or t < T0()+.80: return
     b.save(); b.tasi(MX, MY+AR*1.30*el*.0); b.C.drawPath(daire(0, AR+10, AR*(.35+.6*k), 13), _p(Color=renk((10, 10, 0), .45), MaskFilter=bul(8))); b.don(.05*math.sin(t*9)*(k < .97)); b.olc(max(.07, k), 1.)
     _yuz_akce(b, ('musa', 'suleyman')[i], AR); b.restore()
 def oda_(b, t):
@@ -33,7 +33,7 @@ def cevir(b, t):
     f = sm(t, a+.35, a+.75)*(1-sm(t, K5('verdi')+.1, K5('verdi')+.7)); M = KIM['mehmed']; tM = M['y']['ten']; el = sm(t, e-.30, e)
     kol(b, [(690, 640), (560, 850), (lerp(720, 800, f), lerp(790, 742, f))], 112, 66, M['kaf'], h=112, ten=tM, els=2.2, tut=False, a=-.15)
     if t > e-.02:                                                                          # yassılan akçenin kenarı elin altından görünür
-        b.parca(daire(MX, 786, AR*1.02, 20), GUM, 'atlas', 116, 9, 8)
+        b.C.drawPath(daire(MX, 796, AR*1.12, 20), _p(Color=renk((10, 10, 0), .4), MaskFilter=bul(8))); b.parca(daire(MX, 786, AR*1.10, 21), kar(GUM, SIYAH, .22), 'sirma', 116, 9, 8); b.kordon(daire(MX, 786, AR*.96, 16), SUL, 5, h=4)
     akce(b, t); hx, hy = lerp(1210, 1000, el), lerp(790, 756+dy, el)-150*math.sin(math.pi*sm(t, e-.34, e+.02)); kol(b, [(1230, 640), (1372, 860), (hx+30, hy)], 112, 66, M['kaf'], h=136, ten=tM, els=2.5 if t > e-.3 else 2.2, tut=False, a=math.pi+.05)
     b.restore(); return cx, cy, z
 def L_(t, q):

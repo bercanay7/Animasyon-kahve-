@@ -112,7 +112,7 @@ def kn_kam(t):
 def yedi_ay(b, t):
     """Yedi ay: incecikten doluna, dolundan inceye; her biri bir ay."""
     s_ = 1-sm(t, z_('F08')-.45, z_('F08')+.15)
-    for i in range(7):
+    for i in range(7 if YT[0] is None else 1):                                             # yeni kurguda öbür altı ay n_aksehir.py'de geçer
         k = yay(t, T_ay()+.13*i, T_ay()+.13*i+.45, 1.3)*s_
         if k <= .01: continue
         x, y = 330+210*i, 250-86*math.sin(math.pi*(i+.5)/7); R = 62; f = (.22, .5, .8, 1., .8, .5, .22)[i]; z = 1 if i < 3 else -1; b.save(); b.tasi(x, y); b.olc(max(.02, k)); g = daire(0, 0, R); b.isik(daire(0, 0, R*1.35), (150, 165, 240), .22, 26); b.parca(g, rgb('39457a'), 'bez', 9, 20, 8)

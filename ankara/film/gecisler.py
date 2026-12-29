@@ -140,3 +140,19 @@ def bicim(A, B, u, t, S, pa=None, pb=None, kalk=46, bas=.04, son=.90, don=0., ge
     if u > .86: z = _s((u-.86)/.14); o = o*(1-z)+B*z
     if u < .06: z = 1-u/.06; o = o*(1-z)+A*z
     return np.clip(o, 0, 255).astype(np.uint8)
+def kesim(A, B, u, t, S, y0_=905, y1_=862):
+    """Terzi makası resmi sağdan sola keser; iki parça kumaş gibi ayrılıp düşer, arkasından yeni resim çıkar."""
+    import ortak as O; from s_k import makas
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; X = np.arange(w)/S; yo = (y0_+(y1_-y0_)*(1920-X)/1920+16*np.sin(X/210.)+3.2*np.sin(X/23.)+1.6*np.sin(X/7.3)); Y = (np.arange(h)/S)[:, None]
+    q = min(1., u/.50); xb = 2010-2330*(q*q*(3-2*q)*.5+q*.5); ac = np.clip((X-xb)/1920, 0, 2); d = 26*np.clip((X-xb)/260, 0, 1)**.7+90*ac**1.6*min(1, u/.5); v = max(0., (u-.42)/.58); v = v**1.9
+    du, da = d*.55+v*900, d*.75+v*980; mx, my = np.meshgrid(np.arange(w, dtype=np.float32), np.arange(h, dtype=np.float32)); kiv = 1+.0*X
+    ust = cv2.remap(A, mx, (my+(du*S)[None, :]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32); alt = cv2.remap(A, mx, (my-(da*S)[None, :]).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    e1, e2 = (yo-du)[None, :], (yo+da)[None, :]; k = (X > xb)[None, :]; m1, m2 = np.clip((e1-Y)*S+.5, 0, 1), np.clip((Y-e2)*S+.5, 0, 1); ac_ = np.where(k, 1., 0.)
+    f = B.astype(np.float32); go = np.maximum(np.clip(1-(Y-e1-14)/70, 0, 1)*(Y > e1), np.clip(1-(e2-Y)/26, 0, 1)*(Y < e2)); f = f*(1-.62*go*(1-min(1, v)))[..., None]
+    kr1, kr2 = np.clip((e1-Y)/13, 0, 1), np.clip((Y-e2)/13, 0, 1); kn = np.array([246, 232, 200], np.float32)
+    ust = ust*(.80+.20*kr1)[..., None]*1.+0; alt = alt*(.92+.08*kr2)[..., None]; ks = lambda R, D: R+(kn-R)*(np.exp(-(D/3.6)**2)*(D > -4)*.85)[..., None]
+    ust, alt = ks(ust, e1-Y), ks(alt, Y-e2); f = f*(1-m1[..., None])+ust*m1[..., None]; f = f*(1-m2[..., None])+alt*m2[..., None]; o = np.where((ac_ > 0)[..., None], f, A.astype(np.float32))
+    if q < 1:
+        U = O.Bez(S, saydam=True); y = float(np.interp(xb, X, yo)) if 0 <= xb <= 1920 else (y0_ if xb > 1920 else y1_); makas(U, xb+150, y+8, 1.55, -1.571+math.atan2(y0_-y1_, 1920)*-1*-1, .03+.17*abs(math.sin(q*math.pi*3.5)))
+        o = isikli_ust(o, U, O.isik_((-.35, -.74, .58), (1.12, 1.02, .88), (.32, .30, .36), (.1, .08, .06), [], None, 1.05, ruz=0.), t, S)
+    return np.clip(o, 0, 255).astype(np.uint8)

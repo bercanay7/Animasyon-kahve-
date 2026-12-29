@@ -21,7 +21,7 @@ YES = rgb('2f7a4a')
 # ---- 1. külah
 def _cad(b): otag_ici(b, rgb('6a5230'), rgb('8a6a2c'), 5, 830, rgb('5a4a34'), bos=(0, 1, 2, 3, 4))
 def giy(b, t):
-    k = K8('keçe'); q = K8('Kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (q, (960, 500, 1.30)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
+    k = K8('keçe'); q = K8('Kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (K8('belki')-.25, (960, 480, 1.34)), (K8('Saruca')-.05, (1080, 500, 1.22)), (q, (1070, 505, 1.24)), (q+.8, (960, 510, 1.32)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
     yarim(b, 'musa' if ot < .93 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0) if False else None
     K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e
     y = lerp(-420, 0, ot)
@@ -29,8 +29,14 @@ def giy(b, t):
     # kaba keçe pelerin iki yandan kapanır; ortada bir şerit sarı kalır
     if kp > 0:
         for s_ in (-1, 1): X = lambda v: 960+s_*lerp(760+v*.6, v, kp); P = egri([(X(74), 604, 's'), (X(200), 640), (X(330), 760), (X(380), 1250, 's'), (X(26), 1250, 's'), (X(30), 900), (X(44), 720)]); b.parca(P, rgb('6b523c'), 'kece', 70, 60, 34); [b.kivrim([(X(120+70*i), 680+30*i), (X(110+84*i), 1200)], 30, 14, P) for i in range(3)]; b.dikis(egri([(X(60), 640), (X(46), 900), (X(42), 1240)], False), KEMIK, 16, 13, 5)
+    # Saruca yandan girer, külahın kenarına son dikişi atar
+    ge = sm(t, K8('belki')-.35, K8('Saruca')+.05)*(1-sm(t, q+.1, q+.75))
+    if ge > 0:
+        C = KIM['saruca']; xs = lerp(1960, 1372, ge); d = sm(t, K8('Saruca')+.1, K8('dikmişti')-.05); c = sm(t, K8('dikmişti')+.05, K8('dikmişti')+.55); yarim(b, 'saruca', xs, 560+3*math.sin(t*2), 1.04, -1, .04, uz=640, bak=(.85, lerp(-.35, .1, c)), kas=.3, gul=.8, goz=.9*kirp_goz(t, K8('dikmişti')+.5)); n = 6*d
+        [b.kordon(yol([(998+15*i-4, 440-3*i), (998+15*i+5, lerp(440, 466, min(1, n-i))-3*i)]), rgb('8a3418'), 6.5, h=60, met=0) for i in range(int(math.ceil(n-.02)))]; nx, ny = lerp(1088, 1168, c)+(xs-1372), lerp(436+14*math.sin(t*11)*(0 < d < 1), 372, c)
+        b.ip(egri([(1078, 446), ((1078+nx)/2, (446+ny)/2+16*(1-c)), (nx, ny)], False), rgb('8a3418'), 5, 1., 60, .7) if ge > .93 or d >= 1 else None; igne(b, nx+14, ny-6, 58, 2.3, 7, h=170); kol(b, [(xs-128, 760), (xs-150, 850), (nx+44, ny+26)], 92, 54, C['kaf'], h=182, ten=C['y']['ten'], els=2.0, a=-2.2)
     # eller
-    el = sm(t, k-.55, k-.2)*(1-sm(t, K8('geçirdi')+.25, q+.05))
+    el = sm(t, k-.55, k-.2)*(1-sm(t, K8('geçirdi', True)-.05, K8('geçirdi', True)+.42))
     if el > 0: [kol(b, [(960+s_*236, 790), (960+s_*360, lerp(1000, 640, el)), (960+s_*lerp(250, 118, el), lerp(1150, 446+y, el))], 118, 70, KIM['musa']['kaf'], h=130, ten=KIM['musa']['y']['ten'], els=2.2, a=-1.2 if s_ > 0 else -1.9) for s_ in (-1, 1)]
     b.restore()
 GIY_L = isik_((-.45, -.66, .60), (1.14, .86, .60), (.27, .25, .31), (.12, .08, .05), [(960, 520, 420, 760, (.42, .27, .13))], (900, 300, 1400, ((255, 216, 150), (180, 120, 70), (50, 40, 50)), (0, .42, 1), .55), 1.04, ruz=.2)

@@ -139,9 +139,13 @@ def ortu1(b, t, u):
     for j in range(n): th = j*2*math.pi/n; R = 74*sm(u, 0, .12)+1900*g; w = 1+.62*math.cos(th-3.75)*(1-g)-.25*math.cos(th-.6)*(1-g); R *= w*(1+.10*(1-g)*math.sin(th*5+t*6)+.07*math.sin(th*9-t*8)*(1-g*.6)+.035*math.sin(th*17+t*5)); P.append((IC[0]+R*math.cos(th), IC[1]-30+R*.86*math.sin(th)))
     p = egri(P); b.parca(p, rgb('2c5ca8'), 'atlas', 60, 40+80*g, 24, dokuH=.4); b.kordon(p, ALTIN, 9*(1-.4*g), h=5)
 YM = (960, 830)
-def yama_say(b, x, y, n, U, w=170, h=86, tohum=3, ip_=rgb('b3202a'), a=-.05, h0=20):
+def yama_say(b, x, y, n, U, w=170, h=86, tohum=3, ip_=rgb('b3202a'), a=-.05, h0=20, soz=True):
     """Küçük yama ve n ilmek: U = [her ilmeğin 0-1 ilerleyişi]; iğnenin yerini döndürür."""
-    k = sm(U[0], 0, .35); b.save(); b.tasi(x, y-30*(1-k)); b.don(a); r = _r(640, tohum); P = [(-w/2+r.uniform(-6, 6), -h/2+r.uniform(-4, 4), 's'), (0, -h/2+r.uniform(-5, 4)), (w/2+r.uniform(-6, 6), -h/2+r.uniform(-4, 4), 's'), (w/2+4, 0), (w/2+r.uniform(-6, 6), h/2+r.uniform(-4, 4), 's'), (0, h/2+r.uniform(-4, 5)), (-w/2+r.uniform(-6, 6), h/2+r.uniform(-4, 4), 's'), (-w/2-4, 0)]; p = egri(P); b.kat(min(1, k*2)); b.parca(p, rgb('f3e7cd'), 'keten', h0+20*(1-k), 14, 8, dokuH=.7); b.dikis(egri([(q[0]*.86, q[1]*.78) for q in P]), rgb('b9a67c'), 9, 8, 2.4, .8); uc = None
+    k = sm(U[0], 0, .35); b.save(); b.tasi(x, y-30*(1-k)); b.don(a); r = _r(640, tohum); P = [(-w/2+r.uniform(-6, 6), -h/2+r.uniform(-4, 4), 's'), (0, -h/2+r.uniform(-5, 4)), (w/2+r.uniform(-6, 6), -h/2+r.uniform(-4, 4), 's'), (w/2+4, 0), (w/2+r.uniform(-6, 6), h/2+r.uniform(-4, 4), 's'), (0, h/2+r.uniform(-4, 5)), (-w/2+r.uniform(-6, 6), h/2+r.uniform(-4, 4), 's'), (-w/2-4, 0)]; p = egri(P); b.kat(min(1, k*2))
+    if YT[0] is not None and soz:                                                          # örtülen söz: harf uçları yamanın iki yanından taşar, son ilmekle altına çekilir
+        g = 1-sm(U[-1], .35, 1.) if U[-1] < 1 else 0
+        if g > .02: b.save(); b.olc(w/170., h/86.); [b.ip(yol([(z*(80+(q[0]-80)*g), q[1]) for q in Q_]), rgb('4a1218'), 7.5, 1., 6., .5) for z, L_ in ((-1, ([(74, 14), (96, 12), (103, -14), (110, 14)], [(110, 14), (118, -10), (124, 14)])), (1, ([(74, 16), (98, 14), (102, -26)], [(98, 14), (114, 14), (119, -4), (126, 14)]))) for Q_ in L_]; b.restore()
+    b.parca(p, rgb('f3e7cd'), 'keten', h0+20*(1-k), 14, 8, dokuH=.7); b.dikis(egri([(q[0]*.86, q[1]*.78) for q in P]), rgb('b9a67c'), 9, 8, 2.4, .8); uc = None
     for i in range(n):
         v = sm(U[i], .3, 1.) if i == 0 else sm(U[i]); X = (i-(n-1)/2)*w/(n+.6)
         if v > 0: q = [(X-9, -h*.72), (X+3, -h*.1), (X+11, h*.72)]; Q = ornek(q, 20)[:max(2, int(20*v))]; b.ip(yol(Q), ip_, 9, 1., 5., .55); uc = (Q[-1][0], Q[-1][1]) if v < 1 or uc is None or i == n-1 else uc

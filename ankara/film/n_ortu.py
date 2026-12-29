@@ -37,7 +37,7 @@ def sahne(t, S):
         Q = dik(x-KW/2, KY-KW/2, x+KW/2, KY+KW/2, 6); acik = ln(t, t_r(i), t_r(i)+.5)
         if acik >= 1: continue
         b.dikis(Q, rgb('a58c58'), 24, 18, 5, .85); soz(b, x, KY); g = ln(t, t_y(i), t_y(i)+.26); w = ln(t, t_y(i)+.14, t_y(i)+.50)
-        if g > 0: yama_say(b, x, KY+4, 3-i, [min(g, .35)+w*.65, ln(w, .3, .8), ln(w, .5, 1.)][:3-i], 452, 214, 21+i, h0=30)      # 3, 2, 1 ilmek: filmdeki sayı
+        if g > 0: yama_say(b, x, KY+4, 3-i, [min(g, .35)+w*.65, ln(w, .3, .8), ln(w, .5, 1.)][:3-i], 452, 214, 21+i, h0=30, soz=False)      # 3, 2, 1 ilmek: filmdeki sayı
     # fil satırı: iplik sağdan sola yürür, boru sözü keser
     if cy+540/z > IY-120:
         kp = sm(t, T_ko(), T_ko()+.16); L = ornek([(FX+520-13*i, IY+13*math.sin(i*.9)*(.5+.5*math.sin(i*.23))) for i in range(81)], 240); yr = ln(t, T_f()+.5, T_ko()); n = max(3, int(122*yr)); sar = 40*kp*math.exp(-3.2*max(0, t-T_ko()))

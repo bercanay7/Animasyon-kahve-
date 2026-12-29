@@ -41,12 +41,13 @@ def harita(b, t, kardes_=True, uc=True):
     # beyliklerin parçaları: önce kızıl ülkenin içinde, ip atınca kendi rengine döner ve çekilir
     for j, (P, col, dx, dy) in enumerate(BEY):
         f = ln(t, A+.05+.13*j, A+.42+.13*j); cc = math.cos(math.pi*f); M = merkez(P); k = yay(t, A+.05+.13*j, A+.75+.13*j, 1.3) if t > A else 0; b.save(); b.tasi(M[0]+dx*k, M[1]+dy*k+tit*.4); b.olc(max(.07, abs(cc)), 1); b.tasi(-M[0], -M[1]); p = egri(P); (b.kat(on) if on < 1 else None)
-        if on > .01: b.parca(p, KIZIL if cc > 0 else kar(rgb(col), rgb('c8b48e'), (.15+.45*ku)), 'kece', 12, 26, 14-4*ku); b.dikis(egri([tuple(M+(np.array(q)-M)*.90) for q in P]), kar(rgb(col), KEMIK, .55) if cc <= 0 else rgb('e08a6a'), 14, 9, 4, .9); (sancakcik(b, M[0]-4, M[1]+34, rgb(col), t, j, yay(t, A+.5+.13*j, A+.95+.13*j)) if f >= 1 else None)
+        if on > .01: b.parca(p, KIZIL if cc > 0 else kar(rgb(col), rgb('c8b48e'), (.15+.45*ku)), 'kece', 12, 26, 14-4*ku); b.dikis(egri([tuple(M+(np.array(q)-M)*.90) for q in P]), kar(rgb(col), KEMIK, .55) if cc <= 0 else rgb('e08a6a'), 14, 9, 4, .9); ((b.save(), b.kirp(p), [gunes_(b, M[0]+dx, M[1]+dy, 27, ALTIN, rgb('7a1626'), 14, 24) for dx, dy in ((-70, -30), (64, 34), (0, 110), (90, -90), (-110, 80))], b.restore(), b.kordon(p, ALTIN, 6, h=4)) if cc > 0 and YT[0] is not None else None); (sancakcik(b, M[0]-4, M[1]+34, rgb(col), t, j, yay(t, A+.5+.13*j, A+.95+.13*j)) if f >= 1 else None)
         (b.restore() if on < 1 else None); b.restore()
     for i, (kim, P, col, ad, F, Y_, TT) in enumerate(UC if uc else ()):
         n = sm(t, TT()-.18, TT()+.45); M = merkez(P); b.save(); b.tasi(0, -9*ku+tit*.4); (b.kat(on) if on < 1 else None)
         if on > .01:
-            p = egri(P); b.parca(p, KIZIL, 'kadife', 16+26*ku, 34, 18+8*ku); 
+            p = egri(P); b.parca(p, KIZIL, 'kadife', 16+26*ku, 34, 18+8*ku)
+            if YT[0] is not None: b.save(); b.kirp(p); [gunes_(b, M[0]+dx, M[1]+dy, 27, ALTIN, rgb('7a1626'), 14, 24) for dx, dy in ((-170, -34), (-60, 24), (52, -36), (160, 22), (-172, 80), (54, 90), (-60, -100))]; b.restore(); b.kordon(p, ALTIN, 7, h=5)      # düz kızıl kadife çiğ et gibi okunuyordu: sırma güneşli kaftan kumaşı
             if n > 0: b.save(); b.kirp(p); b.parca(daire(F[0], F[1], 20+420*n), col, 'kadife', 46, 34, 14); b.restore()
             b.dikis(egri([tuple(M+(np.array(q)-M)*.92) for q in P]), kar(col if n > .5 else KIZIL, KEMIK, .5), 15, 10, 4.6, 1.); (b.kordon(p, ALTIN, 7*ku, h=5) if ku > .02 else None)
         (b.restore() if on < 1 else None); b.restore()

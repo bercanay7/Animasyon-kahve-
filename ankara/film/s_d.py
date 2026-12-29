@@ -170,6 +170,7 @@ def ova(b, t):
             r = _r(101)
             for i in range(18): zz = 1 if i % 2 else -1; vx, vy = zz*r.uniform(260, 760), r.uniform(-820, -260); X_, Y_ = KX+zz*RX*KK*r.uniform(.72, .95)+vx*f, KY-10+vy*f+1500*f*f; q = r.uniform(9, 20); b.parca(egri([(X_-q, Y_), (X_, Y_-q*1.5), (X_+q, Y_), (X_, Y_+q)]), rgb('5aa6c4'), 'atlas', 70, 9, 9)
     b.restore()
+    if YT[0] is not None: soz_seridi(b, YT[0])
 OVA = isik_(nok=[(620, 560, 420, 620, (.70, .46, .24))], arka=(GX, GY, 1350, ((255, 220, 130), (255, 140, 50), (130, 34, 24)), (0, .42, 1), 1.2), ruz=.5)
 KUSAK = isik_((-.45, -.74, .55), (1.25, 1.0, .70), (.32, .27, .28), (.14, .09, .05), [], (960, 300, 1500, ((255, 220, 140), (240, 150, 80), (120, 60, 50)), (0, .4, 1), .5), 1.05, ruz=.3)
 def ova_dalga(t, S):
@@ -202,19 +203,60 @@ def SONU(): return z_('E06')-.55 if 'E06' in Z else SON['t']                    
 def sayfa2(b, t):
     T = T_s(); E_ = z_('E05'); A = fil_an(); b.save(); k = sm(t, T, SONU()); so = max([math.exp(-(t-q)*7) for q in A[30:] if t >= q]+[0]); kamera(b, 960, 540+7*so*math.sin(t*50), 1+.03*k); bas(b, 'sbos', _s_bos, 1.2, pay=20)
     # satır ve yaması
-    for i, P in enumerate(_SS): b.ip(egri(P, False), LACI, 7, 1., 3.4, .45); [b.ip(daire(P[j][0], P[j][1]-23, 2), LACI, 4.4, 1., 2.8, .4) for j in range(2, len(P)-1, 5)]
-    b.dikis(yol([(760, 330), (1790, 330)]), rgb('b09a6a'), 14, 10, 2.6); Y = np.array(_SS[-1]); ym = Y.mean(0); yu = ln(t, T+.45, E_+1.25); pz = t-A[31]-2.12; zp = math.exp(-pz*1.9)*sm(pz, 0, .06) if pz > 0 else 0; b.save(); b.tasi(ym[0], ym[1]-2-26*zp*abs(math.sin(pz*11))); b.don(.13*zp*math.sin(pz*23)); b.olc(1+.20*zp*abs(math.sin(pz*11+.6))); s_a.yama_ciz(b, 0, 0, np.ptp(Y[:, 0])+34, 66, yu, tohum=5); b.restore()     # uzaktan bir boru daha: yamanın altındaki söz kıpırdar
+    yn = YT[0]; TA = ykel('E05', 'Orduda')-.15 if yn is not None else 0                     # TA: esirin çerçevesi açılır
+    if yn is not None: uydurma(b, yn)
+    for i, P in enumerate(_SS if yn is None else ()): b.ip(egri(P, False), LACI, 7, 1., 3.4, .45); [b.ip(daire(P[j][0], P[j][1]-23, 2), LACI, 4.4, 1., 2.8, .4) for j in range(2, len(P)-1, 5)]
+    (b.dikis(yol([(760, 330), (1790, 330)]), rgb('b09a6a'), 14, 10, 2.6) if yn is None else None); Y = np.array(_SS[-1]); ym = Y.mean(0) if yn is None else np.array(YM_); yu = ln(t, T+.45, E_+1.25) if yn is None else 1.; pz = t-A[31]-2.12; zp = math.exp(-pz*1.9)*sm(pz, 0, .06) if pz > 0 else 0; b.save(); b.tasi(ym[0], ym[1]-2-26*zp*abs(math.sin(pz*11))); b.don(.13*zp*math.sin(pz*23)); b.olc(1+.20*zp*abs(math.sin(pz*11+.6))); s_a.yama_ciz(b, 0, 0, np.ptp(Y[:, 0])+34 if yn is None else YW_, 66 if yn is None else 92, yu, tohum=5); b.restore()     # uzaktan bir boru daha: yamanın altındaki söz kıpırdar
     # filler
     for i, q in enumerate(A):
         if t < q: continue
-        x, y = yer_(i); u = yay(t, q, q+.36, 1.1); g_ = ln(t, q, q+.36); ux, uy = lerp(800, x, 1-(1-g_)**2), lerp(700, y, g_*g_)-(170 if i < 30 else 90)*4*g_*(1-g_); sn = SONU()-3.6+.045*i; hp = 26*math.sin(math.pi*ln(t, sn, sn+.32)); bb = 1. if i < 30 else 1.25; b.save(); b.tasi(ux, uy-hp); b.don(-.5*(1-g_)*math.sin(g_*6)); b.olc(bb*max(.05, u), bb*max(.05, u)); im = _filcik((i*3+i//5) % 4, b.S); b.koy(im, -82, -142, b.S*1.5); b.restore()
+        x, y = yer_(i); u = yay(t, q, q+.36, 1.1); g_ = ln(t, q, q+.36); ox, oy = (800, 700) if yn is None or i >= 8 else (YM_[0]-20, YM_[1]+30); ux, uy = lerp(ox, x, 1-(1-g_)**2), lerp(oy, y, g_*g_)-(170 if i < 30 else 90)*(4 if (ox, oy) == (800, 700) else .9)*g_*(1-g_); sn = SONU()-3.6+.045*i; hp = 26*math.sin(math.pi*ln(t, sn, sn+.32)); bb = 1. if i < 30 else 1.25; b.save(); b.tasi(ux, uy-hp); b.don(-.5*(1-g_)*math.sin(g_*6)); b.olc(bb*max(.05, u), bb*max(.05, u)); im = _filcik((i*3+i//5) % 4, b.S); b.koy(im, -82, -142, b.S*1.5); b.restore()
     # yazan genç
     p = dik(130, 130, 640, 950, 6); b.save(); b.kirp(p); bk = sm(t, kel('E05', 'Schilt')-.1, kel('E05', 'Schilt')+.2)*(1-sm(t, kel('E05', 'sayısını')-.1, kel('E05', 'sayısını')+.2)); sn = sm(t, SONU()-3.4, SONU()-3.1); gk = 1-.95*max([0]+[1-abs(t-q)/.08 for q in (E_+.9, kel('E05', 'oradaydı')+.4, SONU()-2.)]); X, Y_ = 372, 470; TN = rgb('efc8a4'); b.save(); b.tasi(X, Y_+4*math.sin(t*1.3)); SC = rgb('d9b060'); b.parca(egri([(-112, -90), (-150, 0), (-160, 110), (-120, 186), (0, 176), (120, 186), (160, 110), (150, 0), (112, -90)]), kar(SC, (60, 30, 10), .35), 'iplik', 8, 40, 12, aci=1.57); bust(b, 0, 0, 1.2, 1, rgb('8a7a48'), None, None, cap=KEMIK, kusak=KIZIL, uz=520, tohum=12, mat='kece')
-    gy = sm(t, A[31]+2.30, A[31]+2.48); r = _r(103); [killar(b, np.array(ornek([(z*40, -96), (z*112, -84), (z*124, 0), (z*112, 60)], 20)), np.array(ornek([(z*70, 40), (z*140, 90), (z*170, 130), (z*118, 196)], 20)), ton4(SC), 200, 13+z, 6, .02, (.75, 1.1), 8) for z in (-1, 1)]; yuz(b, 0, 0, 1.2, a=.05-.05*bk, ten=TN, sakal=SC, sakalt='yok', biyik=0, en=.93, burun=.85, goz=1.08*gk, bak=(lerp(lerp(.85, .15, bk), .8, sn), lerp(.25, 0, bk)-.9*gy), kas=.3+.5*bk+.4*so+.5*gy, gul=.35+.5*sn, tohum=12, kasr=rgb('9a6a30'), don=.3*(1-bk)); b.save(); b.olc(1.2); b.don(.04); sapka(b); b.restore(); b.restore(); b.restore(); b.kordon(dik(127, 127, 643, 953, 6), ALTIN, 10, h=4)
+    gy = sm(t, A[31]+2.30, A[31]+2.48); r = _r(103); [killar(b, np.array(ornek([(z*40, -96), (z*112, -84), (z*124, 0), (z*112, 60)], 20)), np.array(ornek([(z*70, 40), (z*140, 90), (z*170, 130), (z*118, 196)], 20)), ton4(SC), 200, 13+z, 6, .02, (.75, 1.1), 8) for z in (-1, 1)]; yuz(b, 0, 0, 1.2, a=.05-.05*bk, ten=TN, sakal=SC, sakalt='yok', biyik=0, en=.93, burun=.85, goz=1.08*gk, bak=(lerp(lerp(.85, .15, bk), .8, sn), lerp(.25, 0, bk)-.9*gy), kas=.3+.5*bk+.4*so+.5*gy, gul=.35+.5*sn, tohum=12, kasr=rgb('9a6a30'), don=.3*(1-bk)); b.save(); b.olc(1.2); b.don(.04); sapka(b); b.restore(); b.restore(); b.restore()
+    if yn is not None and yn < TA+.7:                                                      # portrenin önünde örtü: esirden söz edilince iki yana çekilir
+        q_ = sm(yn, TA, TA+.65); b.save(); b.kirp(p)
+        for z in (-1, 1): x0 = 385+z*8; w_ = 268*(1-.94*q_); xk = 385+z*262; P_ = egri([(xk, 120, 's'), (xk-z*w_, 120, 's'), (xk-z*w_+z*10*math.sin(yn*3), 540), (xk-z*w_, 960, 's'), (xk, 960, 's')]); b.parca(P_, rgb('7a5a34'), 'kadife', 110, 30, 14); [b.kivrim([(xk-z*w_*k, 120), (xk-z*w_*k+z*6*math.sin(yn*2.4+k*5), 540), (xk-z*w_*k, 960)], 26*(1-.6*q_), 14, P_) for k in (.2, .42, .64, .86)]; b.kordon(yol([(xk-z*w_, 120), (xk-z*w_, 960)]), ALTIN, 8, h=114)
+        b.restore()
+    b.kordon(dik(127, 127, 643, 953, 6), ALTIN, 10, h=4)
+    if yn is not None: adlik(b, 'Schiltberger, esir', 385, 896, rgb('6a5a2a'), sm(yn, ykel('E05', 'Alman')-.05, ykel('E05', 'Alman')+.45), 46)
+    if yn is not None and yn < TA+.35: b.restore(); return
     # iğne tutan kol çerçeveden taşar; filler iğnenin ucundan sıçrar
     if t < A[0]-.45: u = sm(t, E_+1.3, A[0]-.45); hx, hy = lerp(ym[0]-40, 800, u)+26*math.sin(t*9)*(yu < 1), lerp(ym[1]+46, 700, u)+10*math.sin(t*18)*(yu < 1)
     else: e = min([t-q for q in A if t >= q] or [9]); ck = sm(t, A[31]+.5, A[31]+1.1); hx, hy = lerp(800, 740, ck)+22*math.exp(-e*9), lerp(700, 1010, ck)-60*math.exp(-e*8)*abs(math.sin(e*14))
+    if yn is not None: q_ = sm(yn, TA+.35, TA+.8); hx, hy = lerp(640, hx, q_), lerp(900, hy, q_)
     d = np.array([hx-560, hy-800]); L_ = max(1, np.hypot(*d)); d /= L_; e = np.array([hx, hy])-d*130; igne(b, hx, hy, 210, math.atan2(d[0], -d[1]), 10, (238, 232, 216), h=44, ip_=KIZIL if YT[0] is None else None); kol(b, [(548, 800), tuple((np.array([548, 800])+e)/2+[0, 40]), tuple(e)], 92, 58, rgb('8a7a48'), 'kece', 58, ten=TN, manset=KEMIK, els=2.1); b.restore()
+YM_, YW_, _HF = (1690, 268), 196, []
+def harfler(m='Adam fil getirmiş a', boy=104):
+    """Uydurma sözün harfleri: (yol, x, genişlik)."""
+    if not _HF:
+        f = skia.Font(skia.Typeface.MakeFromFile(os.path.join(YER, 'font', 'EBGaramond_500Medium.ttf')), boy); x = 0.
+        for c, g, w in zip(m, f.textToGlyphs(m), f.getWidths(f.textToGlyphs(m))): _HF.append((c, f.getPath(g), x, w)); x += w
+    return _HF
+def uydurma(b, yn):
+    """Sayfada nakışlı uydurma söz; 'uydurdum' sözünde sökülüp düşer. Son söz yamalıdır, yazılmaz."""
+    H_ = harfler(); W_ = H_[-1][2]+H_[-1][3]; x0 = YM_[0]-YW_/2-16-W_; T = ykel('E05', 'uydurdum')+.15; r = _r(551); n = len(H_); C_ = kar(LACI, KIZIL, .25)
+    for i, (c, P, x, w) in enumerate(H_):
+        a = T+.075*((i*7) % n)+.12*r.random(); f = max(0., yn-a); don = r.uniform(-2.4, 2.4)*f*f; X, Y = x0+x+w/2+60*r.uniform(-1, 1)*f, YM_[1]+34+(1500*f*f-150*f if f > 0 else 0)
+        if c == ' ' or P is None or Y > 1250: continue
+        b.save(); b.tasi(X, Y); b.don(don); q = skia.Path(P); q.offset(-w/2, 0); b.parca(q, C_, 'atlas', 24, 6, 5, aci=1.25, ol=.7); b.kordon(q, kar(C_, FIL, .4), 2, met=.8, h=1.6); b.restore()
+    tt = ln(yn, T, T+2.0)                                                                  # sökülen iplik bir çizgi hâlinde kalır, sonra çekilip gider
+    if 0 < tt < 1: N = 70; w = np.linspace(0, 1, N); X = x0+W_*w; k = np.clip(tt*1.6-w*.6, 0, 1); b.ip(yol(np.stack([X+30*np.sin(w*40+yn*4), YM_[1]+20+16*np.sin(w*55)+160*k*k+500*np.clip(tt*2-1, 0, 1)**2], 1)), C_, 5, 1-tt**4, 5, .5)
+def soz_seridi(b, yn):
+    """Fili görünce ağzından çıkan söz, kurdelede; son sözün üstüne boru sesiyle bir yama iner."""
+    a = ykel('E04', 'Adam'); H_ = harfler(); W_ = H_[-1][2]+H_[-1][3]; B = y1('E04')+.02; u = sm(yn, a-.15, a+.2); g = sm(yn, a-.05, B-.35)
+    if u <= 0: return
+    e = max(0., yn-B); d_ = 26*math.exp(-e*1.6)*(e > 0); x0, y0_ = 210, 190; XS = [x0-70, x0+lerp(120, W_+260, g)]; n = 40; X = np.linspace(XS[0], XS[1], n); dal = lambda x: 7*math.sin(x*.009-yn*4)+d_*math.sin(x*.012-yn*24)*(.3+(x-x0)/900.)
+    b.save(); b.tasi(0, -40*(1-u)); b.kat(u) if u < 1 else b.save(); ust, alt = [(x, y0_-78+dal(x)) for x in X], [(x, y0_+58+dal(x)) for x in X[::-1]]; P = yol(ust+[(XS[1]-34, y0_-10+dal(XS[1]))]+alt+[(XS[0]+34, y0_-10+dal(XS[0]))], True); b.parca(P, FIL, 'atlas', 190, 16, 10); b.kordon(P, KIZIL, 8, h=194)
+    ks = [ykel('E04', w) for w in ('Adam', 'fil', 'getirmiş')]+[B-.30]; wi = 0
+    for i, (c, G, x, w) in enumerate(H_):
+        if c == ' ': wi += 1; continue
+        v = sm(yn, ks[wi]-.06, ks[wi]+.16)
+        if v <= 0: continue
+        q = skia.Path(G); q.offset(-w/2, 0); xx = x0+x+w/2; b.save(); b.tasi(xx, y0_+30+dal(xx)-30*(1-v)); b.olc(.4+.6*v); b.parca(q, KIZIL, 'atlas', 204, 6, 5, aci=1.25, ol=.7); b.kordon(q, kar(KIZIL, FIL, .4), 2, met=.8, h=1.6); b.restore()
+    ya = yay(yn, B+.02, B+.42, 1.6)
+    if ya > 0: xx = x0+W_+112; b.save(); b.tasi(xx, y0_-8+dal(xx)); b.don(-.05+.05*math.sin(yn*31)*math.exp(-e*2)); b.olc(max(.05, 1.9-.9*ya)); import s_a as s_a_; s_a_.yama_ciz(b, 0, 0, YW_, 96, 1., tohum=5); b.restore()
+    b.restore(); b.restore()
 SAYFA = isik_((-.55, -.66, .52), (1.18, 1.06, .88), (.34, .34, .38), (.10, .08, .06), [], (560, 300, 1700, ((255, 236, 196), (244, 214, 160), (190, 150, 110)), (0, .5, 1), .35), 1.0, ruz=.30)
 def T0(): return T_k()
 def T0b(): return Z['E02'][1]+.20                                                     # E01-E02 araya girer (s_e1); tas geri gelir

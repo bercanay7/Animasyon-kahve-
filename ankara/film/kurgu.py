@@ -37,8 +37,9 @@ yeni('ani_kusak', K('E06', 'hani')-.30, 'n_ani', 'erit', .5, 'kusak')
 eski('su2', K('E06', 'en iyi')-.30, H_SU, 'erit', .5)
 yeni('tepede', y0('E07')-1.6, 'n_tepe', ('bicim', dict(iz='tepede', pa=yuvarlak(1336, 372, 126), pb=yuvarlak(1385, 420, 137), ta=[q for q in yuvarlak(1336, 372, 126) if q[1] < 374], tb=[q for q in yuvarlak(1385, 420, 137) if q[1] < 474])), 1.0)
 # ---- D. Perde
-eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (y1('F08'), ES('F08')), (y0('F02'), EB('F02')-1.0), (K('F02', 'Akşehir'), k('F02', 'Akşehir')), (y1('F02'), ES('F02')), (y1('F02')+1., ES('F02')+1.)], 'gozkapagi', 1.1)
-yeni('kaftan', y0('F09')-1.6, 'n_kaftan', ('dal', dict(k=(912, 352, 1630, 756))), .95)
+eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (y1('F08'), ES('F08')), (y1('F08')+2., ES('F08')+.03)], 'gozkapagi', 1.1)
+yeni('aksehir', y0('F02')-1.2, 'n_aksehir', 'erit', .4)                                       # aynı kare sürer; yedi ay geçer, el çekilir
+yeni('kaftan', y0('F09')-1.65, 'n_kaftan', 'perde', 1.35)                                    # tahtırevanın perdesi kapanır, Timur'un otağı açılır
 yeni('yol2', y0('F03')-1.0, 'n_yol2', 'savur', .7)
 # ---- E. Aynı ev
 eski('harita', y0('G01')-1.6, [(y0('G01')-1.6, EB('G01')+1.0), (y0('G01'), k('G01', 'geri')-.2), (K('G01', 'Edirne'), k('G01', 'Edirne')), (K('G01', 'Bursa'), k('G01', 'Bursa')), (K('G01', 'Amasya'), k('G01', 'Amasya')), (K('G01', 'üçü'), EB('G02')), (y1('G01'), k('G02', 'Dördüncüsü')-.5)], ('bicim', dict(iz='harita', pa=[(1096, 312), (1250, 235), (1400, 178), (1535, 158), (1680, 178), (1800, 226), (1930, 300), (1930, 330), (1096, 330)], pb=[(630, 490), (690, 400), (850, 340), (1000, 315), (1130, 330), (1300, 310), (1450, 330), (1570, 320), (1700, 365), (1760, 480), (1755, 620), (1700, 690), (1500, 705), (1400, 750), (1250, 745), (1150, 805), (930, 810), (800, 740), (680, 620)])), 1.05)
@@ -51,7 +52,7 @@ eski('isa', K('H05', 'hiç')-.75, [(K('H05', 'hiç')-.75, k('H01', 'geri geldi')
 eski('sofra', y0('I11')-1.15, [(y0('I11')-1.15, EB('I11')-1.0), (y0('I11'), EB('I11')), (K('I11', 'aynı hocadan'), k('I11', 'Musa')), (K('I11', 'altı'), k('I11', 'Altı')), (K('I11', 'Belki'), k('I11', 'Belki')), (K('I11', 'Ne o'), ES('I11')-.2), (y1('I11')+1.6, ES('I11')+.34)], 'savur', .8)
 # ---- F. Ağabey
 yeni('izin', y0('I02')-1.1, 'n_izin', ('dal', dict(k=(914, 688, 1090, 787))), .9)
-yeni('cevir', y0('I15')-1.0, 'n_cevir', ('disk', dict(a=(960, 540, 497), b=(960, 700, 96))), 1.0)
+yeni('cevir', y0('I15')-1.0, 'n_cevir', ('disk', dict(a=(960, 540, 497), b=(960, 659, 123))), 1.0)
 yeni('fener', y0('I13')-.9, 'n_fener', 'savur', .7)
 eski('kayik', y0('I14')-1.05, [(y0('I14')-1.05, 429.15), (K('I14', 'asker')+.4, 431.4)], ('disk', dict(a=(960, 790, 62), b=(1010, 70, 150), tur=0, yay=430)), .95)
 yeni('kar', K('I14', 'asker')-.35, 'n_kar', 'kar', 1.0)
@@ -66,7 +67,7 @@ yeni('evine', y0('J02')-1.0, 'n_evrenos', ('bicim', dict(iz='evine', ta=[(966, 7
 yeni('bosalan', y0('J03')-1.0, 'n_bosalan', 'savur', .7)
 yeni('terzi', y0('J25')-1.3, 'n_terzi', 'erit', 1.2)
 # ---- H. Külah
-yeni('uc', y0('J17')-1.4, 'n_uc', ('bicim', dict(iz='uc', pa=[(958, 372), (1012, 430), (1012, 520), (1062, 556), (1112, 645), (806, 645), (856, 556), (906, 520), (906, 430)], pb=[(720, 384), (768, 430), (758, 522), (800, 590), (806, 690), (585, 690), (640, 590), (680, 522), (668, 430)])), 1.0)
+yeni('uc', y0('J17')-1.55, 'n_uc', 'kesim', 1.35)                                          # terzinin makası resmi keser
 yeni('kulah', y0('J18')-1.2, 'n_kulah', 'savur', .7)
 # ---- I. Çamur
 yeni('camur', y0('J04')-1.6, 'n_camur', ('bicim', dict(iz='camur', pa=yuvarlak(1452, 208, 62), pb=[(516, 262), (530, 180), (600, 150), (680, 90), (780, 75), (850, 110), (960, 80), (1060, 60), (1200, 90), (1300, 170), (1350, 262), (1200, 275), (1000, 320), (700, 315)])), 1.05)

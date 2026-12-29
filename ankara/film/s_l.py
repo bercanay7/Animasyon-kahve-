@@ -115,7 +115,7 @@ def _l_kiyi(b): b.save(); b.tasi(-2900, 0); P = [(2400, 968), (3200, 950), (4000
 KUS = [(2240, 756), (2410, 776), (2590, 770), (2750, 784), (2900, 812)]; DER = [(2790, 794), (2900, 812), (3240, 850), (3760, 820), (4300, 860), (4900, 836), (5700, 870)]
 def dere(b, t):
     """Altın kuşağın devamı: önce sırma, sonra su."""
-    Q = ornek(DER, 90); w = np.interp(np.linspace(0, 1, 90), [0, .06, .3, 1], [72, 80, 150, 190]); p = serit(Q, w); b.parca(p, rgb('3f86a6'), 'atlas', 18, 26, -8, ton=(2860, 0, 3000, 0, rgb('3f86a6'))); b.save(); b.kirp(p); [(b.kat(1-i/12), b.parca(serit(Q[max(0, 2*i-1):2*i+3], w[max(0, 2*i-1):2*i+3]+4), ALTIN, 'sirma', 20, 3, 2, ol=.8), b.restore()) for i in range(12)]
+    yn = YT[0] is not None; Q = ornek(DER if not yn else [(2540, 806), (2760, 822), (3000, 838)]+DER[2:], 90); w = np.interp(np.linspace(0, 1, 90), [0, .06, .3, 1], [72, 80, 150, 190] if not yn else [118, 122, 150, 190]); p = serit(Q, w); b.parca(p, rgb('3f86a6'), 'atlas', 18, 26, -8, ton=(2860, 0, 3000, 0, rgb('3f86a6'))); b.save(); b.kirp(p); [(b.kat(1-i/12), b.parca(serit(Q[max(0, 2*i-1):2*i+3], w[max(0, 2*i-1):2*i+3]+4), ALTIN, 'sirma', 20, 3, 2, ol=.8), b.restore()) for i in range(12 if not yn else 0)]
     for j in range(5):                                                                    # akan pırıltı dikişleri
         o = (j-2)*26; b.dikis(yol(Q+np.stack([np.zeros(90), o+5*np.sin(np.arange(90)*.5+t*3+j)], 1)), (rgb('d8f0ee'), rgb('f2cf7a'))[j % 2], 34, 46, 4.4, .85, 1.4, faz=-t*150-j*31, met=.4*(j % 2))
     b.restore(); [b.kordon(yol(serit_kenar_(Q, z*w*.5)), kar(ALTIN, KEMIK, .4), 5, met=.6) for z in (-1, 1)]
@@ -156,10 +156,15 @@ def serit_ciz(b, t):
         bayezid_(b, t)
     if y1 > 3000: yakub_(b, t, u4)
     b.restore(); return cam
+def kemer_(b, t, dy):
+    """İki elin uzattığı altın kuşak: ortası sarkar, ucunda toka."""
+    s_ = 7*math.sin(t*1.9); Q = ornek([(2262, 958), (2270, 866), (2318, 792), (2362, 778), (2420, 826), (2506, 866+s_), (2592, 826), (2650, 778), (2696, 794), (2736, 872), (2742+s_, 950)], 64)+[0, dy]; p = serit(Q, 58); b.parca(p, ALTIN, 'sirma', 120, 13, 9, ol=.8); [b.kordon(yol(serit_kenar_(Q, z*26)), SAFRAN, 5) for z in (-1, 1)]
+    [(b.parca(daire(*Q[i], 13), (KIZIL, TURKU)[k % 2], 'atlas', 132, 10, 8), b.kordon(daire(*Q[i], 14), SAFRAN, 3.4)) for k, i in enumerate(range(5, 60, 6))]; x, y = Q[-1]; b.parca(dik(x-46, y-6, x+46, y+74, 16), ALTIN, 'sirma', 136, 14, 12); b.kordon(dik(x-46, y-6, x+46, y+74, 16), SAFRAN, 6); b.parca(daire(x, y+34, 18), KIZIL, 'atlas', 146, 12, 10); [b.kordon(yol([(Q[0][0]-26+13*k, Q[0][1]), (Q[0][0]-28+14*k+s_*.5, Q[0][1]+54)]), SAFRAN, 5) for k in range(5)]
 def bayezid_(b, t):
     a = kel('L02', 'Biri'); X, Y = 2030, 480; k = sm(t, a-.5, a+.1); g = kirp_goz(t, a-.55, a+.75); g2 = sm(t, a+.55, a+.8)
     yarim(b, 'bayezid', X, Y+4*math.sin(t*1.4), 1.10, 1, .02*math.sin(t*1.2)+.05*k*(1-g2), uz=700, **dict(GENC, bak=(lerp(.5, .95, g2), lerp(.35, .75, k)*(1-g2)+.0*g2), goz=g*(1.02-.18*k*(1-g2)), cat=.35+.3*g2, kas=.25*k-.1*g2))
     u = yay(t, a-.95, a-.25, .8); dy = 460*(1-u)+4*math.sin(t*1.7); Q = ornek(KUS, 50)+[0, dy]; [kol(b, [(hx+60*z, 1190+dy), (hx+34*z, 1000+dy), (hx, 846+dy)], 118, 84, rgb('5c6a74'), h=70, ten=rgb('d9a782'), els=2.2, a=-1.5, tut=False, manset=KEMIK) for hx, z in ((2360, -1), (2650, 1))]
+    if YT[0] is not None: kemer_(b, t, dy); return
     p = serit(Q, 78); b.parca(p, ALTIN, 'sirma', 120, 14, 9, ol=.8); [b.kordon(yol(serit_kenar_(Q, z*36)), SAFRAN, 6) for z in (-1, 1)]; [(b.parca(daire(*Q[i], 17), KIZIL if i % 2 else TURKU, 'atlas', 132, 12, 10), b.kordon(daire(*Q[i], 18), SAFRAN, 4)) for i in range(5, 46, 8)]
 def haberci_kos(b, t):
     a, c = T_l3()+.05, T_l3()+1.12; u = ln(t, a, c)

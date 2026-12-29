@@ -21,7 +21,9 @@ def Tm(): return y0('J24')-.55                                                  
 CX_, CY_ = 2560, 960                                                                       # atın saplandığı yer
 def _cam(b):
     b.tasi(-1500, 0); P = egri([(1690, 838), (1760, 800), (1880, 812), (2010, 772), (2600, 780), (3200, 764), (3700, 806), (3900, 900), (3700, 1080), (2900, 1140), (2240, 1146), (2060, 1092), (1930, 1106), (1850, 1040), (1730, 1052), (1660, 992), (1752, 944), (1610, 902)]); b.parca(P, rgb('6a4830'), 'kadife', 30, 70, -16); [b.parca(daire(x, y, q, q*.42), rgb('6a4830'), 'kadife', 24, 14, -6) for x, y, q in ((1570, 968, 34), (1600, 850, 24), (1690, 1100, 42), (1545, 1040, 18), (1800, 1128, 24))]; r = _r(191); [b.kivrim([(x-90, y), (x, y+26+8*r.random()), (x+90, y-6)], 24, -11, P) for x, y in ((1700+r.uniform(0, 2000), 800+r.uniform(0, 280)) for _ in range(30))]
-    for x, y, q in ((1840, 880, 90), (2240, 1000, 130), (2880, 846, 110), (3140, 980, 150), (3480, 880, 100)): D = daire(x, y, q, q*.26); b.parca(D, rgb('8f9aa6'), 'atlas', 26, 9, -6, ton=(x, y-q*.26, x, y+q*.26, rgb('d8dfe2'))); b.kordon(D, rgb('523622'), 9, h=8, met=0)
+    for k, (x, y, q) in enumerate(((1840, 880, 90), (2240, 1000, 130), (2880, 846, 110), (3140, 980, 150), (3480, 880, 100))):
+        r = _r(192, k); E = lambda m: egri([(x+q*m*math.cos(a)*(1+.34*u), y+q*m*.24*math.sin(a)*(1+.5*v)) for a, u, v in [(a, r.uniform(-1, 1), r.uniform(-1, 1)) for a in np.linspace(0, 6.283, 10)[:-1]]]); D = E(1.); b.parca(D, rgb('5d6672'), 'atlas', 26, 9, -7, ton=(x, y-q*.26, x, y+q*.26, rgb('8b8f8c'))); b.kordon(D, rgb('4a2f1d'), 11, h=8, met=0)      # su birikintisi: göğün donuk yansıması, düzgün oval değil
+        b.save(); b.kirp(D); [b.ip(egri([(x+dx*q-q*.34, y+dy*q), (x+dx*q, y+dy*q-3), (x+dx*q+q*.34, y+dy*q)], False), rgb('c9c4ae'), 3.2, .55, 1.5, .3) for dx, dy in ((-.3, -.07), (.28, .05), (-.05, .14))]; b.restore()
 def sahne_(b, cx, cy, z, camur=True):
     b.save(); b.tasi((960-cx)*.05, (600-cy)*.1); bas(b, 'ucgok', n_uc._g, pay=220); b.restore(); b.save(); kamera(b, 960+(cx-960)*.42, lerp(600, cy, .4), 1+(z-1)*.4); gen(b, 'ucuz', n_uc._u, 4200, 1200, .6, -400, 0); b.restore(); b.save(); kamera(b, cx, cy, z); gen(b, 'ucon', n_uc._on, 4200, 1200, .7, -300, 0); (gen(b, 'camyer', _cam, 2500, 1200, .7, 1500, 0) if camur else None)
 def kilic_(b, x, y, a, s=1.):
@@ -100,7 +102,7 @@ def sokul(b, t):
     """At düz beze iner; Musa'nın eli boşta kalır."""
     a = Tu(); u = sm(t, a-.2, a+1.5); cx, cy, z = kf(t, (a-.2, (2440, 660, 1.62)), (Tm()+.5, (2470, 690, 1.40))); sahne_(b, cx, cy, z); el = 1-.35*sm(t, a+1.0, a+1.8); at_binek(b, t, max(.001, u), 1, el=el, yum=1-sm(t, a, a+.35), sagis=1.); on_camur(b, CX_-20, CY_+18, 1, t)
     # sökülen altın iplik çamurun üstünde kıvrılır
-    n = int(30+190*u); w = np.arange(n)/220.; ex = 2286+330*w; P = np.stack([ex+34*np.sin(w*60), 1004+22*np.cos(w*60)+26*np.sin(w*9)], 1); P = np.concatenate([[(CX_-150+20*math.sin(t*6), CY_-10+20*u)], P]) if u < .98 else P; b.C.drawPath(yol(P+np.array([4, 8])), _p(Color=renk((0, 0, 0), .35), Style=skia.Paint.kStroke_Style, StrokeWidth=8, MaskFilter=bul(4))); b.ip(yol(P), rgb('f0b63a'), 8, 1., 6, .6)
+    n = int(30+190*u); w = np.arange(n)/220.; ex = 2300+360*w; P = np.stack([ex+24*np.sin(w*9+1)*w, 1010+19*np.sin(w*10)+7*np.sin(w*19+2)], 1); P = np.concatenate([[(CX_-150+20*math.sin(t*6), CY_-10+20*u)], P]) if u < .98 else P; b.C.drawPath(yol(P+np.array([4, 8])), _p(Color=renk((0, 0, 0), .35), Style=skia.Paint.kStroke_Style, StrokeWidth=5, MaskFilter=bul(3))); b.ip(yol(P), rgb('e0aa3c'), 4.6, 1., 4, .6)
     saruca(b, 2190-30*sm(t, a+.3, a+1.2), 1020, .98, 1, t, 0, ifade=dict(bak=(.75, lerp(.7, 0, sm(t, a+.3, a+.9))), kas=-.1, goz=.8*kirp_goz(t, a+1.3), cat=.1), kol2=((26, 80), (70, 120))); b.restore()
 def gotur(b, t):
     """Saruca Musa'yı kolundan tutar, Mehmed'e yürür."""

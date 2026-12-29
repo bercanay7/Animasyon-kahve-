@@ -64,7 +64,7 @@ def sahne(t, S):
         g = sm(t, ta, ta+.32)
         if g > 0 and t < T_o()+1.7: w, h = 660*z*(1+.2*(1-g)), 470*z*(1+.2*(1-g)); X, Y = sx(PX+dx), sy(PY+20); A = koy_resim(A, ani_(i, S), S, X-w/2, Y-h/2, w, h, a=min(1, g*2), kal=14+50*(1-g), t=t)
     if t > T_su()-.1:
-        V = Bez(S, saydam=True); V.save(); kamera(V, cx, cy, z); g = ln(t, T_su(), T_su()+.55); yama_say(V, PX+600, PY+60, 2, [min(g, .35)+.65*ln(g, .3, .65), ln(g, .6, 1.)], 520, 300, 23, h0=34); V.restore(); A = ustune(A, V)
+        V = Bez(S, saydam=True); V.save(); kamera(V, cx, cy, z); g = ln(t, T_su(), T_su()+.55); yama_say(V, PX+600, PY+60, 2, [min(g, .35)+.65*ln(g, .3, .65), ln(g, .6, 1.)], 520, 300, 23, h0=34, soz=False); V.restore(); A = ustune(A, V)
     for i, (dx, dy, w, h, _, _) in enumerate(AN[:4]):
         g = sm(t, t_an(i), t_an(i)+.30)
         if g > 0: w, h = w*z*(1+.25*(1-g)), h*z*(1+.25*(1-g)); X, Y = sx(PX+dx), sy(PY+dy); A = koy_resim(A, ani_(i, S), S, X-w/2, Y-h/2, w, h, a=min(1, g*2), kal=14+50*(1-g), t=t)
@@ -77,7 +77,7 @@ def sahne(t, S):
     # son örtü: el gelir, durur; sonra kolayca iner
     if t > T_d():
         g = sm(t, T_d(), K('varmadı')-.1); ko = sm(t, T_k(), T_k()+.28); ck = sm(t, T_k()+1.25, T_k()+2.1); tr = (1-ko)*g*(4*math.sin(t*13)+3*math.sin(t*21)); X = lerp(lerp(PX+1500, PX+476, g), PX, ko); Y = lerp(lerp(1250, 330, g), 424, ko)+tr
-        s1, s2 = ln(t, T_k()+.30, T_k()+.52), ln(t, T_k()+.66, T_k()+.88); U.save(); U.tasi(X, Y); U.olc(1+.08*(1-ko)); U.don(.12*(1-ko)); yama_say(U, 0, 0, 0, [1.], 400, 400, 9, h0=60-24*ko); Q = ornek([(-14, -238), (2, -70), (6, 90), (16, 232)], 40); n = int(40*(.5*sm(s1)+.5*sm(s2)))      # Musa'nın yaması: tek ilmek, iki çekişte
+        s1, s2 = ln(t, T_k()+.30, T_k()+.52), ln(t, T_k()+.66, T_k()+.88); U.save(); U.tasi(X, Y); U.olc(1+.08*(1-ko)); U.don(.12*(1-ko)); yama_say(U, 0, 0, 0, [1.], 400, 400, 9, h0=60-24*ko, soz=False); Q = ornek([(-14, -238), (2, -70), (6, 90), (16, 232)], 40); n = int(40*(.5*sm(s1)+.5*sm(s2)))      # Musa'nın yaması: tek ilmek, iki çekişte
         if n > 1: U.ip(yol(Q[:n]), rgb('b3202a'), 17, 1., 6., .6)
         U.restore(); q2 = sm(t, T_k()+.05, T_k()+.30); q = .5*sm(s1)+.5*sm(s2); ix, iy = lerp(X+140, X-14+30*q, q2), lerp(Y+90, Y-238+470*q, q2); ix += 1500*ck; iy += 900*ck; hx, hy = ix+140, iy+140
         igne(U, ix, iy, 210, -.785, 13, (240, 234, 218), h=150, ip_=None); cig_kol(U, [(hx+1150, hy+900), (hx+470, hy+330), (hx+24, hy+30)], 170, 104, h=140, els=2.8, a=3.6)
