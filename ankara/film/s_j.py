@@ -53,7 +53,7 @@ def j1(b, t, bosl=False):
     qe = uza(t); Y_ = lambda x: yer_(x, qe); DX = Y_(EX)-EX; cx, cy, cz = sinir(cx, cy, cz, 0, 1920+1100*min(1, qe*3)*(t > s_('J10'))); b.save(); kamera(b, cx, cy, cz); bas(b, 'joda', _j_oda, 1.5); (bas(b, 'joda', _j_oda, 1.5, x=1536) if cx+960/cz > 1915 else None); tit = sm(t, a+.5, od)*(1-.5*sm(t, i2, i2+1.)); q = lambda i: 2.4*tit*math.sin(t*(41+3*i)+i*2)
     [minder_ot(b, Y_(x), 815, 170, c) for x, c in ((250, rgb('7a3a4a')), (530, rgb('8a6a2a')), (1400, rgb('4a5a6a')), (1690, rgb('3f6f4a')))]; minder_ot(b, 960, 800, 300, rgb('8c2230'))
     # Musa başta
-    gz = kf(t, (a+.2, -.7), (a+1.2, .7), (od, -.6), (z_('J10'), -.5), (z_('J10')+1.2, .70), (J_('Musa')+.1, .70), (J_('Musa')+.45, -.55), (J_('kimseye')+.05, -.55), (J_('kimseye')+.35, -.95), (J_('güvenmedi')-.05, -.95), (J_('güvenmedi')+.35, .95), (J_('Güvenmedikçe')+.6, .95), (s_('J10')+.3, .1), (ev-.2, .4), (ev+.3, .95), (9e9, .95)); b.save(); b.tasi(960, 812); b.olc(1-.42*qe); b.tasi(-960, -812); yalniz = sm(t, s_('J10')-.6, s_('J10')+.4)*(t < ev+.3); yarim(b, 'musa', 960, 470, .92, 1, .02*math.sin(t*1.2)+.05*sm(t, ev, ev+.4), uz=480, cat=1.-.8*yalniz, bak=(gz, .1+.6*yalniz), kas=-.1+.4*yalniz, goz=.92-.2*yalniz, agiz=0); [kol(b, [(960+z*170, 670), (960+z*250, 800), (960+z*110, 742)], 96, 60, MUS, h=98, ten=KIM['musa']['y']['ten'], els=2.1) for z in (-1, 1) if z < 0 or not on_ek(t)]; b.restore()
+    gz = kf(t, (a+.2, -.7), (a+1.2, .7), (od, -.6), (z_('J10'), -.5), (z_('J10')+1.2, .70), (J_('Musa')+.1, .70), (J_('Musa')+.45, -.55), (J_('kimseye')+.05, -.55), (J_('kimseye')+.35, -.95), (J_('güvenmedi')-.05, -.95), (J_('güvenmedi')+.35, .95), (J_('Güvenmedikçe')+.6, .95), (s_('J10')+.3, .1), (ev-.2, .4), (ev+.3, .95), (9e9, .95)); b.save(); b.tasi(960, 812); b.olc(1-.42*qe); b.tasi(-960, -812); yalniz = sm(t, s_('J10')-.6, s_('J10')+.4)*(t < ev+.3); yarim(b, 'musa', 960, 470, .92, 1, .02*math.sin(t*1.2)+.05*sm(t, ev, ev+.4), uz=480, cat=1.-.8*yalniz, bak=(gz, .1+.6*yalniz), kas=-.1+.4*yalniz, goz=.92-.2*yalniz, agiz=0); [kol(b, [(960+z*170, 670), (960+z*250, 800), (960+z*110, 742)], 96, 60, MUS, h=98, ten=KIM['musa']['y']['ten'], els=2.1) for z in (-1, 1) if z < 0 or not on_ek(t, .12)]; b.restore()
     if YT[0] is not None: import beyler_; beyler_.bos_yer(b, Y_(530), 560, .64, 1.)          # yeri boşalan bey: teyelli çizgisi kalır, sarığı sofrada
     for i, (x, s, yo, k) in enumerate(BEY):
      if YT[0] is None or i != 1: b.save(); b.tasi(q(i), 0); ut = sm(t, (J_('kimseye')+.30, J_('Musa')+.40, J_('güvenmedi')+.30)[i], (J_('kimseye')+.62, J_('Musa')+.72, J_('güvenmedi')+.62)[i])*(1-sm(t, i2-.6, i2+.4)); s_i.misafir(b, Y_(x), 560+16*ut, s, yo, k['kaf'], k['yk'], k['sar'], a=.17*ut, bak=(lerp(.9 if i < 2 else .8, .4, ut), lerp(-.2, .95, ut)), kas=.9-.4*ut, goz=lerp(1.25, .5, ut)*kirp_goz(t, a+1.1+i*.8, od+1.2+i*.5), cat=-.6, agiz=0); b.restore()
@@ -71,7 +71,7 @@ def j1(b, t, bosl=False):
         if ka > 0 and t < ts: seg = max(0, math.sin(t*17))*(math.sin(t*2.6) > .1); (kurbaga(b, kx+148, 778-26*abs(math.sin(t*3.1))**8, .52, t+1.3, seg*.6) if t < t_lok()-.02 else None); kurbaga(b, kx-10*(t < t_lok()), 742, .92, t, seg)
         if ka < 1: kapakli_ust(b, kx, 772, 96, ka)
         b.restore(); None
-    if on_ek(t): o_ = T_('J02', 'Önüne'); k_ = sm(t, o_-.75, o_-.36)*(1-sm(t, o_+.62, o_+1.05)); hk = (lerp(1070, kx-104, k_), lerp(742, 762, k_)); b.save(); b.kirp(dik(0, -200, 1920, 776+90*k_)); kol(b, [(1130, 670), (lerp(1210, (1130+hk[0])/2+70, k_), lerp(800, 812, k_)), hk], 94, 59, MUS, h=112, ten=KIM['musa']['y']['ten'], els=2.1); b.restore()
+    if on_ek(t): o_ = T_('J02', 'Önüne'); k_ = sm(t, o_-.63, o_-.30)*(1-sm(t, o_+.55, o_+.93)); hk = (lerp(1070, kx-104, k_), lerp(742, 762, k_)); b.kat(sm(t, o_-.75, o_-.63)*(1-sm(t, o_+.93, o_+1.05))); b.kirp(dik(0, -200, 1920, 776+90*k_)); kol(b, [(1130, 670), (lerp(1210, (1130+hk[0])/2+70, k_), lerp(800, 812, k_)), hk], 94, 59, MUS, h=112, ten=KIM['musa']['y']['ten'], els=2.1); b.restore()
     if True: e = sm(t, t_lok()-.45, t_lok()-.02); w = lerp(0, 1, lok)*(1-sm(t, t_lok()+.7, t_lok()+1.3)); hx, hy = lerp(lerp(EX+150, EX+70, e), EX-6, w), lerp(lerp(900, 742, e), 640, w); (b.parca(serit(ornek([(hx-26, hy-26), (hx-44, hy-40), (hx-56, hy-30)], 8), 13), rgb('55802c'), 'kadife', 118, 6, 6) if t_lok()-.02 < t < t_lok()+.42 else None); b.save(); b.tasi(DX, 0); b.kirp(dik(-200, -200, 2200, lerp(776, 1080, sm(t, t_lok()-.52, t_lok()-.14)))); dx, dy = EX+lerp(190, 200, e), lerp(850, 764, e); b.parca(daire(dx-6, dy-2, 45), KIM['evrenos']['kaf'], 'kadife', 104, 14, 9); kol(b, [(EX+130, 700), (dx-10, dy), (hx, hy)], 82, 52, KIM['evrenos']['kaf'], h=112, ten=KIM['evrenos']['y']['ten'], els=1.9); b.restore()
     adlik(b, 'Musa', 960, 902, MUS, acik_(t, z_('J01')+.15, z_('J01')+2.6), 50); adlik(b, 'Evrenos', Y_(EX)+(0 if YT[0] is None else 6), 866 if YT[0] is None else 778, rgb('4b5a50'), acik_(t, ev-.1, T_('J01', 'numarası')+.2), 46)
     b.restore(); return cx, cy, cz
@@ -89,7 +89,7 @@ def sofra_titre(b, t, tit, x0=110, x1=1810, y=800, qe=0.):
     b.parca(ust, rgb('fbf6e8'), 'keten', 62, 16, 7, dokuH=.5); b.kordon(yol([(x0-26, y+18), (x1+26, y+18)]), rgb('d9c9a0'), 6, met=0); b.dikis(yol([(x0-22, y+34), (x1+22, y+34)]), rgb('c23a34'), 14, 10, 3.6)
 MUSA_L = isik_((-.30, -.76, .56), (1.16, .92, .66), (.24, .25, .32), (.16, .10, .05), [(960, 330, 360, 760, (.42, .26, .12))], (960, 200, 1300, ((255, 214, 140), (190, 130, 70), (50, 60, 50)), (0, .4, 1), .55), 1.02, ruz=.25)
 # ---- J03: Boğaz
-def on_ek(t): o_ = T_('J02', 'Önüne'); return o_-.75 < t < o_+1.05                       # Musa sahanı iterken
+def on_ek(t, p=0.): o_ = T_('J02', 'Önüne'); return o_-.75+p < t < o_+1.05-p                       # Musa sahanı iterken
 def T_b(): return t_sic()+.62                                                            # kurbağa suya düşer
 SUYX, SUYY = 960, 880
 def _b_gok(b):
@@ -185,7 +185,7 @@ def j4(b, t):
         tut = 1-sm(t, ge+.5, ge+1.)
         if sol > 0: [(b.kat(cik*sol), yaya(b, hx-60+z*96-60, hy-14+18*(z > 0), .72, 1, MEH, 80+z, t, faz=t*7+z, yur=yr, kol2=((44, 60), (80, 80))), b.restore()) for z in (-1,)]
         mus = 1. if t < t_kaybol() else 0.; gl_ = sm(t, kel('J09', 'okumuşlardı')-.15, kel('J09', 'okumuşlardı')+.25)
-        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6)) if YT[0] is None else in_*(tah(t)[0] < mxx+6)), ('musa', hx, hy, 1, cik*mus)):
+        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6)) if YT[0] is None else in_*(1-sm(t, tah_an(mxx)-.05, tah_an(mxx)+.55))), ('musa', hx, hy, 1, cik*mus)):
             if al <= 0: continue
             b.kat(al)
             eg = sm(t, t_kaybol()-.46, t_kaybol()-.10) if kim == 'musa' else 0.             # tahtırevana eğilip biner
@@ -208,6 +208,11 @@ def toz_j4(b, t):
 def t_kaybol(): return T_('J05', 'gece')+.02
 def T_uz(): return s_('J05')-.35                                                         # sarı uç uzamaya başlar
 def T_dg(): return s_('J05')+2.1                                                         # güneş doğmaya başlar
+def tah_an(x):
+    """Tahtırevanın x'e vardığı an: Mehmed perdenin ardına geçerken söner."""
+    a, b_ = t_kaybol(), s_('J05')+2.4
+    for _ in range(30): m = (a+b_)/2; a, b_ = (m, b_) if tah(m)[0] < x else (a, m)
+    return a
 def tah(t):
     """Tahtırevanın yeri, boyu."""
     x = kd(t, (z_('J05')-1.6, -560), (t_kaybol(), 1230), (t_kaybol()+1.7, 1500), (s_('J05')+1.2, 2060), (s_('J05')+2.4, 2500)); return x, kd(t, (z_('J05')-1.6, 1004), (t_kaybol(), 1000), (s_('J05')+1.2, 948), (s_('J05')+2.4, 925)), kd(t, (0, .86), (t_kaybol()+.5, .86), (s_('J05')+2., .62))
@@ -229,9 +234,9 @@ def igne_j(b, t, uc):
     a, tp = z_('J06'), s_('J06')-1.05; D = dikis_(t)
     if t < a-.8 or t > s_('J06')+2.: return
     i = 0 if D[0] < 1 else 1 if D[1] < 1 else 2; x, y = uc[i]; S0 = [ulke.CAT[k] for k in range(3)]
-    if i > 0 and D[i] <= 0: q = 0.
+    if i > 0: e_ = (a-.2+2.3, T_('J06', 'parçaları')+.35)[i-1]; u = sm(t, e_, e_+.28); x, y = lerp(uc[i-1][0], x, u), lerp(uc[i-1][1], y, u)          # bir yarıktan ötekine kayar
     if t > tp: u = sm(t, tp, tp+.35); x, y = lerp(x, YX-70, u), lerp(y, YY-40, u); tk = max(0, math.sin((t-tp-.4)*9))*(t < s_('J06')+.35); y -= 16*tk; k = sm(t, s_('J06')+.6, s_('J06')+1.6); x += 900*k; y -= 700*k
-    g = sm(t, a-.8, a-.2); x += 700*(1-g); y -= 500*(1-g); igne(b, x, y, 330, .75+.12*math.sin(t*16)*(0 < D[i] < 1), 13, (238, 232, 216), h=110, ip_=KIZIL)
+    g = sm(t, a-.8, a-.2); x += 1700*(1-g); y -= 1200*(1-g); igne(b, x, y, 330, .75+.12*math.sin(t*16)*(0 < D[i] < 1), 13, (238, 232, 216), h=110, ip_=KIZIL)
 YX, YY = GX+6, 800
 def yama_gunes(b, t, u, kip=0.):
     if u <= 0: return

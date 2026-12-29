@@ -88,7 +88,7 @@ def h1(b, t, ustsuz=False, gokb=1.):
     a_ = donen(t, (0, 0), (9e9, 0)); yor = sm(t, y, s2+1.5); atli(b, 'isa', ix, Y0+34, .84, iy, isa_faz(t), max(.15, kk, .55*sm(t, z_('H05')-.6, z_('H05'))*(1-sm(t, T5('Geri')+.7, T5('Geri')+1.))), kk, sah=sh+.26*math.sin(math.pi*ln(t, to-.2, to+.35)), at_=dict(col=AL, ortu=rgb('24406e')), ifade=isa_yuz(t, dict(bak=(.8-1.5*sm(t, k+.1, k+.35)*(1-sm(t, to-.3, to-.1)), 0), cat=.5+.4*yor, kas=.4*yor, goz=1.05-.15*yor)), t=t, bin=dict(kol_=((30, 40), (96, 16)), pelerin=rgb('234a8a'), ruz=.4+.8*kk) if not T5('neyi') < t < T5('kimse')+.5 else dict(kol_=((30, 40), (lerp(96, 132+12*math.sin(t*3.4), sm(t, T5('neyi'), T5('neyi')+.5)*(1-sm(t, T5('kimse')-.1, T5('kimse')+.45))), lerp(16, -6+7*math.sin(t*3.4), sm(t, T5('neyi'), T5('neyi')+.5)*(1-sm(t, T5('kimse')-.1, T5('kimse')+.45))))), pelerin=rgb('234a8a'), ruz=.4+.8*kk))
     for q in C:                                                                           # çarpışma tozu
         z = t-q
-        if -.02 < z < 1.5: [bulut(b, 1010+(i-2)*150*(1+.5*z), 960-60*(i % 2)-50*z, (.35+.7*sm(z, 0, .5)), rgb('ead7a0'), .85*(1-sm(z, .6, 1.5)), tohum=i+90, ic=rgb('fff2cc'), h=40) for i in range(5)]
+        if -.02 < z < 1.5: [bulut(b, 1010+(i-2)*150*(1+.5*z), 960-60*(i % 2)-50*z, (.35+.7*sm(z, 0, .5)), rgb('ead7a0'), .85*sm(z, -.02, .16)*(1-sm(z, .6, 1.5)), tohum=i+90, ic=rgb('fff2cc'), h=40) for i in range(5)]
     if kk > .3: [bulut(b, ix-yn*(230+90*i+60*((t*3+i*.3) % 1)), 958, .20+.10*i, rgb('ead7a0'), .5*(1-((t*3+i*.3) % 1)), tohum=i+96, h=22, n=5) for i in range(3)]
     bolge(b, 'hot', _h_ot, -1850, 1000, 4100, 1110, .7); b.restore(); return cx, cy, cz
 OVA_L = isik_((-.46, -.72, .55), (1.26, 1.10, .84), (.32, .35, .40), (.14, .11, .06), [], (1180, 200, 1600, ((255, 246, 200), (220, 214, 170), (110, 150, 150)), (0, .4, 1), .6), 1.0, ruz=.7)
@@ -154,6 +154,13 @@ def yama_say(b, x, y, n, U, w=170, h=86, tohum=3, ip_=rgb('b3202a'), a=-.05, h0=
         v = sm(U[i], .3, 1.) if i == 0 else sm(U[i]); X = (i-(n-1)/2)*w/(n+.6)
         if v > 0: q = [(X-9, -h*.72), (X+3, -h*.1), (X+11, h*.72)]; Q = ornek(q, 20)[:max(2, int(20*v))]; b.ip(yol(Q), ip_, 9, 1., 5., .55); uc = (Q[-1][0], Q[-1][1]) if v < 1 or uc is None or i == n-1 else uc
     b.restore(); b.restore(); return (x+(uc[0] if uc else -w*.6), y+(uc[1] if uc else -h)) 
+def yama_uc(x, y, n, U, w, h):
+    """yama_say'ın iğne yeri, çizmeden."""
+    uc = None
+    for i in range(n):
+        v = sm(U[i], .3, 1.) if i == 0 else sm(U[i]); X = (i-(n-1)/2)*w/(n+.6)
+        if v > 0: Q = ornek([(X-9, -h*.72), (X+3, -h*.1), (X+11, h*.72)], 20)[:max(2, int(20*v))]; uc = (Q[-1][0], Q[-1][1]) if v < 1 or uc is None or i == n-1 else uc
+    return x+(uc[0] if uc else -w*.6), y+(uc[1] if uc else -h)
 def _kiyi(b):
     P = [(-80, 1010), (300, 960), (760, 925), (1200, 930), (1650, 975), (2000, 1020)]; q = tepe(b, P, rgb('e3bf82'), h=26, kabH=30, kab=60); r = _r(650); [b.parca(daire(r.uniform(0, 1920), r.uniform(1010, 1090), r.uniform(5, 13), r.uniform(4, 9)), (rgb('c99a6a'), FIL, rgb('a9785a'))[i % 3], 'kece', 40, 6, 5) for i in range(26)]; [b.dikis(egri([(x, y+26+20*i) for x, y in P], False), rgb('c79a5e'), 16, 14, 3, .8, faz=9*i) for i in range(4)]; b.kordon(egri([(x, y-2) for x, y in P], False), rgb('f6f4ea'), 10, met=0, h=4)
 def deniz(t, S, sade=False):

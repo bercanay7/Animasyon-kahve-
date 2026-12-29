@@ -13,7 +13,16 @@ def bolumler():
 def eski_kare(t, S, mod=None):
     from ortak import kareci
     m = importlib.import_module(mod) if mod else [m for a, m in bolumler() if a <= t][-1]; return kareci(m.sahne)(t, S)
+_SM = lambda t, a, b: (lambda u: u*u*(3-2*u))(min(1., max(0., (t-a)/(b-a))))
+# Resmin tamamen durduğu sakin planlarda çok ağır yaklaşma: (merkez x, y, yakınlık(t)). Plan bir geçişle bitiyorsa geri dönmez.
+SUZUL = {'kacis': (960, 552, lambda t: 1+.09*_SM(t, 550.8, 559.)), 'masa': (960, 560, lambda t: 1+.08*_SM(t, 823.5, 827.2)*(1-_SM(t, 827.2, 831.5))), 'kanun': (900, 540, lambda t: 1+.10*_SM(t, 895., 901.5))}
+SUZUL['ortu'] = SUZUL['masa']
 def parca_kare(i, t, S):
+    o = parca_ham(i, t, S); q = SUZUL.get(P[i][0]); z = q[2](t) if q else 1.
+    if z <= 1.00001: return o
+    import cv2, numpy as np
+    h, w = o.shape[:2]; return cv2.warpAffine(np.ascontiguousarray(o), np.float32([[z, 0, (1-z)*q[0]*S], [0, z, (1-z)*q[1]*S]]), (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
+def parca_ham(i, t, S):
     ad, bas, k, g, sure = P[i]
     YT[0] = t
     if k[0] == 'eski': return eski_kare(k[1](t), S, k[2])

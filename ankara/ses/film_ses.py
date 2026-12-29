@@ -212,13 +212,13 @@ sus(kel('E07', 'esir')+3.4, kel('E07', 'esir')+3.45) if False else None
 sus(tk, z('K03')-.1, k=.012)                                                               # filmin tek kesmesi: her şey bir anda susar
 sus(y('J07')+1.9, y('J08')+.5, ('mz',), .8); sus(TP+.1, y('O06')+2.1, ('mz',), .5); ruzgar(TP+.6, y('O06')+2.2-TP, .085, 180, 800); fil('soluk', kel('O11', 'getirdiler')+.8, .035, -.5, 2.1)
 # Söz payı: ölçümde müziğin söze çok yaklaştığı satırlarda iki yol da bu kadar dB iner (E04 bilerek dışarıda: boru sözü örtecek)
-KISIK = dict(E03=4.8, J08=1.6, H05=2., J06=3.5, O08=4.2, I05=3.2, D01=3., K05=2.4, K07=2.2, C08=2., E05=2., J17=2.8, E02=1.6, F09=1.4, C01=1.4, J04=1.4)
+KISIK = dict(E03=4.8, J08=1.6, H05=2., J06=3.5, O08=6.2, I05=3.2, D01=3., K05=2.4, K07=2.2, C08=2., E05=2., J17=2.8, E02=1.6, F09=1.4, C01=1.4, J04=1.4)
 for i_, d_ in KISIK.items():
     a_, b_ = int((z(i_)-.15)*SR), int((y(i_)+.15)*SR); m_ = int(.18*SR); g_ = 10**(-d_/20); e_ = np.full(b_-a_, g_, np.float32); e_[:m_] = np.linspace(1, g_, m_); e_[-m_:] = np.linspace(g_, 1, m_)
     for q_ in ('mz', 'ef'):
         for x_ in M[q_]: x_[a_:b_] *= e_
 # Boşluktaki tepeler: sözün 3,5 dB üstüne çıkan vuruşlar telefonda ürkütüyordu (dış izleyici); fırtına ve fil bilerek dışarıda
-for t_, s_, d_ in ((y('E05')-.05, .8, 2.), (y('H01')+1.85, 1.0, 3.5), (y('I04')+1.1, .8, 2.), (y('J06')+.5, 1.1, 2.4), (y('O01')-1.3, .9, 2.4)):
+for t_, s_, d_ in ((y('E05')-.05, .8, 2.), (y('H01')+1.85, 1.0, 3.5), (y('I04')+1.1, .8, 2.), (y('J06')+.5, 1.1, 2.4), (y('O01')-1.3, .9, 2.4), (y('O10')-3.4, 1.4, 3.)):
     a_, b_ = int(t_*SR), int((t_+s_)*SR); m_ = int(.12*SR); g_ = 10**(-d_/20); e_ = np.full(b_-a_, g_, np.float32); e_[:m_] = np.linspace(1, g_, m_); e_[-m_:] = np.linspace(g_, 1, m_)
     for q_ in ('mz', 'ef'):
         for x_ in M[q_]: x_[a_:b_] *= e_

@@ -16,7 +16,7 @@ def kitap(b, x, y, s, a, u, cev=0., h=70):
         for i in range(5): X = z*L*.14; T.moveTo(X, -g*.62+i*g*.32); [T.lineTo(X+z*q, -g*.62+i*g*.32+r.uniform(-4, 4)-6*u*math.sin(q/L*3)) for q in np.arange(10, L*.74, 12)]
         b.ip(T, LACI, 3.4, 1., 2., .4); b.restore(); b.kordon(p, KIZIL if u < .5 else rgb('c9a24a'), 3.4, met=.4)
     b.kivrim([(0, -g), (0, 0), (0, g)], 14, -8*u)
-    if 0 < cev < 1: c = math.cos(math.pi*cev); q = -math.sin(math.pi*cev)*84; p = egri([(0, -g, 's'), (c*L*.9, -g+q, 's'), (c*L*.94, g+q-6, 's'), (0, g, 's')]); b.parca(p, rgb('fffaf0'), 'keten', h+22, 14, 8, dokuH=.4); b.kordon(p, KIZIL, 3.4, met=0); b.ip(egri([(c*L*.24, -g*.5+q*.4), (c*L*.5, -g*.5+q*.7), (c*L*.76, -g*.5+q*.85)], False), LACI, 3.4, 1., 2., .4)
+    if 0 < cev < 1: b.kat(sm(min(cev, 1-cev), 0, .07)); c = math.cos(math.pi*cev); q = -math.sin(math.pi*cev)*84; p = egri([(0, -g, 's'), (c*L*.9, -g+q, 's'), (c*L*.94, g+q-6, 's'), (0, g, 's')]); b.parca(p, rgb('fffaf0'), 'keten', h+22, 14, 8, dokuH=.4); b.kordon(p, KIZIL, 3.4, met=0); r = _r(311, 9); [b.ip(yol([(c*L*v, -g*.62+i*g*.32+q*v**.7+r.uniform(-4, 4)) for v in np.linspace(.14, .84, 9)]), LACI, 3.4, 1., 2., .4) for i in range(5)]; b.restore()          # dönen yaprak da yazılı
     b.restore()
 # ---- hocanın odası
 KP = (1660, 250, 2060, 890)
@@ -328,8 +328,8 @@ def d1(b, t):
         def dikil(x, y, k): b.tasi(x, y); b.olc(1+.35*(1-min(1, k)), max(.02, k)); b.tasi(-x, -y)          # otağ gibi yerden kabarır
         kd = yay(t, tc+.62, tc+1.15, 1.1)
         def ikisi():
-            b.save(); dikil(lerp(360, 640, u1), 874, kd); boydan(b, 'bayezid', lerp(360, 640, u1), 874, .97, 1, ifade=dict(bak=(.85, .1-.5*(0 < t-M[0][0] < .3)), cat=1.1*o2, kas=.2-.3*o2, goz=(1.+.12*o2)*kirp_goz(t, 133.0, 135.4, 137.1), agiz=konus(t, kel('D02', 'vermedi')-.25, kel('D02', 'vermedi')+.35)), faz=t*6, yur=.8*(0 < u1 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kb), lerp(52, 6, kb)), (lerp(108, 128, kb), lerp(-6, -66, kb))) if t > A else ((40, 74), (60, 132)), t=t, bas=.04*math.sin(t*1.3)); b.restore()
-            b.save(); dikil(lerp(1560, 1288, u2), 876, kd); boydan(b, 'timur', lerp(1560, 1288, u2), 876, .96, -1, ifade=dict(bak=(.85, .1), cat=.4+.7*of[0], kas=.1, goz=(.8+.1*of[0])*kirp_goz(t, 132.6, 134.9, 138.5), agiz=konus(t, kel('D02', 'geri')-.2, kel('D02', 'istedi')+.3)), faz=t*6, yur=.8*(0 < u2 < 1), kol1=((-34, 74), (22, 128)), kol2=((lerp(52, 60, kt), lerp(52, 6, kt)), (lerp(104, 124, kt), lerp(-6, -66, kt))) if t > A else ((40, 74), (60, 132)), t=t, bas=.03*math.sin(t*1.1+1)); b.restore()
+            b.save(); dikil(lerp(360, 640, u1), 874, kd); boydan(b, 'bayezid', lerp(360, 640, u1), 874, .97, 1, ifade=dict(bak=(.85, .1-.5*(0 < t-M[0][0] < .3)), cat=1.1*o2, kas=.2-.3*o2, goz=(1.+.12*o2)*kirp_goz(t, 133.0, 135.4, 137.1), agiz=konus(t, kel('D02', 'vermedi')-.25, kel('D02', 'vermedi')+.35)), faz=t*6, yur=.8*(0 < u1 < 1), kol1=((-34, 74), (22, 128)), kol2=tuple(tuple(lerp(p, q, sm(t, A-.1, A+.35)) for p, q in zip(P, Q)) for P, Q in zip(((40, 74), (60, 132)), ((lerp(52, 60, kb), lerp(52, 6, kb)), (lerp(108, 128, kb), lerp(-6, -66, kb))))), t=t, bas=.04*math.sin(t*1.3)); b.restore()
+            b.save(); dikil(lerp(1560, 1288, u2), 876, kd); boydan(b, 'timur', lerp(1560, 1288, u2), 876, .96, -1, ifade=dict(bak=(.85, .1), cat=.4+.7*of[0], kas=.1, goz=(.8+.1*of[0])*kirp_goz(t, 132.6, 134.9, 138.5), agiz=konus(t, kel('D02', 'geri')-.2, kel('D02', 'istedi')+.3)), faz=t*6, yur=.8*(0 < u2 < 1), kol1=((-34, 74), (22, 128)), kol2=tuple(tuple(lerp(p, q, sm(t, A-.1, A+.35)) for p, q in zip(P, Q)) for P, Q in zip(((40, 74), (60, 132)), ((lerp(52, 60, kt), lerp(52, 6, kt)), (lerp(104, 124, kt), lerp(-6, -66, kt))))), t=t, bas=.03*math.sin(t*1.1+1)); b.restore()
         # kaçanlar: hepsi Timur'un yanından Bayezid'e koşar; varınca onun arkasına geçer
         for i in range(3):
             t0 = z_('D02')+.02+.34*i; u = ln(t, t0, t0+1.75)

@@ -168,9 +168,9 @@ ANX, ANY = 1440, 372                                                            
 def ani_u(t): return sm(t, z_('I07')+.95, z_('I07')+1.75)*(1-sm(t, z_('I12')-.35, z_('I12')+.45))
 def ani_buhar(D, t, S, kam):
     """I07: buharın içinde açılan anı: Süleyman küçük Musa'nın kuşağını bağlıyor (C05)."""
-    g = ani_u(t); D = D.dizi() if isinstance(D, Bez) else D
+    g0 = ani_u(t); g = sm(g0, 0, .35); D = D.dizi() if isinstance(D, Bez) else D        # resim belirmez, buhar açılır
     if g <= 0: return D
-    cx, cy, cz = kam; ox, oy = 960+(ANX-cx)*cz, 540+(ANY-cy)*cz; C = Bez(S); C.save(); C.tasi(ox-960, oy-540); s_cd.ani5(C, t-z_('I07')); C.restore(); q = .5+.5*g
+    cx, cy, cz = kam; ox, oy = 960+(ANX-cx)*cz, 540+(ANY-cy)*cz; C = Bez(S); C.save(); C.tasi(ox-960, oy-540); s_cd.ani5(C, t-z_('I07')); C.restore(); q = .12+.88*g0
     def f(X, Y): a = np.arctan2(Y-oy, X-ox); r = np.hypot((X-ox)/(420*cz*q), (Y-oy)/(276*cz*q)); return np.clip((1-r+.075*np.sin(a*7+t*.7)+.05*np.sin(a*4-t*.9))*7, 0, 1)
     m = (alan(S, f)*g)[..., None]; A = C.dizi(); A[0] = np.clip(A[0].astype(np.float32)*np.array([1.10, .98, .80, 1], np.float32), 0, 255).astype(np.uint8); o = [np.where(m > .5, p, k) if i == 1 else (k*(1-m)+p*m+.5).astype(np.uint8) for i, (p, k) in enumerate(zip(A, D))]
     U = Bez(S, saydam=True); U.save(); kamera(U, cx, cy, cz)
@@ -268,11 +268,13 @@ def sofra_ust(t, S, cic=None, kb=None, tab=None, yama=None, el_=True):
     if g_ > 0: A = yuk_ekle(A, alan(S, lambda X, Y: 16*(np.sin(X*.013+Y*.006+1.2*np.sin(Y*.007))*np.sin(Y*.011-X*.003)+.6*np.sin(X*.021-Y*.017)))*g_)
     U = Bez(S, saydam=True); K = rgb('5a7a86')
     if el_ and Tb+.55 < t < Tb+2.75:                                                      # örtüyü okşayıp düzelten el
-        q = sm(t, Tb+.6, Tb+1.0); w = sm(t, Tb+2.1, Tb+2.7); v = ln(t, Tb+1.0, Tb+2.1); hx, hy = MX+lerp(330, -210, sm(v))+60*math.sin(v*9.4)*(1-v)+900*(1-q)+1000*w, MY+40+26*math.sin(v*6.3)+260*(1-q)+260*w; kol(U, [(hx+1180, hy+720), (hx+520, hy+236), (hx+70, hy+8)], 150, 92, K, h=110, ten=rgb('d6a274'), manset=ALTIN, els=3.4, tut=False, a=3.1)
+        q = sm(t, Tb+.6, Tb+1.0); w = sm(t, Tb+2.1, Tb+2.7); v = ln(t, Tb+1.0, Tb+2.1); hx, hy = MX+lerp(330, -210, sm(v))+60*math.sin(v*9.4)*(1-v)+900*(1-q)+1700*w, MY+40+26*math.sin(v*6.3)+260*(1-q)+520*w; kol(U, [(hx+1180, hy+720), (hx+520, hy+236), (hx+70, hy+8)], 150, 92, K, h=110, ten=rgb('d6a274'), manset=ALTIN, els=3.4, tut=False, a=3.1)
     n = yama if yama is not None else [ln(t, z_('I06')-.45+.42*i, z_('I06')+.0+.42*i) for i in range(2)]
     if n[0] > 0:
-        x, y = yama_say(U, MX, MY, 2, n, 150, 84, 5)
-        if yama is None and t < z_('I06')+1.9: g = sm(t, z_('I06')+.8, z_('I06')+1.4); igne(U, x+1500*g, y-1000*g+6*math.sin(t*20)*(n[1] < 1), 330, .75, 12, (238, 232, 216), h=70, ip_=KIZIL)
+        yama_say(U, MX, MY, 2, n, 150, 84, 5)
+    if yama is None and z_('I06')-.95 < t < z_('I06')+1.9:                              # iğne sağ üstten gelir, ilmekten ilmeğe kayar
+        x, y = np.mean([s_h.yama_uc(MX, MY, 2, [ln(t+w_, z_('I06')-.45+.42*i, z_('I06')+.42*i) for i in range(2)], 150, 84) for w_ in np.linspace(-.08, .08, 9)], 0); g = sm(t, z_('I06')+.8, z_('I06')+1.4)+1-sm(t, z_('I06')-.95, z_('I06')-.40)
+        if g < 1: igne(U, x+1500*g, y-1000*g+6*math.sin(t*20)*(n[1] < 1), 330, .75, 12, (238, 232, 216), h=70, ip_=KIZIL)
     return ustune(A, U)
 SOFRA_UST = isik_((-.48, -.62, .60), (1.20, 1.10, .92), (.36, .36, .40), (.10, .09, .08), [], (700, 200, 1700, ((255, 244, 214), (240, 214, 170), (180, 150, 130)), (0, .5, 1), .28), .98, ruz=.34, parla=.4)
 SAFAK = isik_((.46, -.66, .56), (1.02, .92, .90), (.32, .36, .48), (.10, .10, .12), [], (1500, 200, 1500, ((255, 226, 200), (210, 200, 220), (130, 140, 190)), (0, .4, 1), .35), 1.0, ruz=.35)
@@ -301,7 +303,7 @@ def tek(b, t, kam=None):
         g = (b1*(1-0) if yon > 0 else b2); d_ = sm(g, .45, 1.); yarim(b, 'tk%d' % i, x+2*math.sin(t+i), y+3*math.sin(t*1.2+i)+16*d_, s, yon, .15*d_, uz=1700, bak=(lerp(.75, .35, d_), lerp(0, .95, d_)), goz=lerp(1.02, .42, d_), kas=.3, cat=.1)
     y = 420+3*math.sin(t*1.6); uz_ = b1*(1-b3); K = KIM['suleyman']; yon_h = -1 if t < r_+.12 else 1
     yarim(b, 'suleyman', 960, y+20*b3, 1.10, 1, -.04*b1+.08*b2-.02*b3, uz=760, bak=(bx, .1+.35*b3), goz=lerp(1.12, .82, b3)*kirp_goz(t, o+.55), kas=.9-.5*b3, cat=-.45, gul=-.2, agiz=0.)
-    e = lerp(0, 1, uz_)*abs(lerp(-1, 1, b2)); zz = lerp(-1, 1, b2); kol(b, [(960+zz*168, y+226), (960+zz*lerp(210, 330, e), y+lerp(420, 330, e)), (960+zz*lerp(120, 560, e), y+lerp(560, 236, e))], 122, 74, K['kaf'], h=90, ten=K['y']['ten'], els=2.5, tut=False, a=(math.pi if zz < 0 else 0)) if e > .02 else None
+    e = lerp(0, 1, uz_)*abs(lerp(-1, 1, b2)); zz = lerp(-1, 1, b2); (b.kat(sm(e, .01, .14)), kol(b, [(960+zz*168, y+226), (960+zz*lerp(210, 330, e), y+lerp(420, 330, e)), (960+zz*lerp(120, 560, e), y+lerp(560, 236, e))], 122, 74, K['kaf'], h=90, ten=K['y']['ten'], els=2.5, tut=False, a=(math.pi if zz < 0 else 0)), b.restore()) if e > .01 else None
     for i, (x, y_, s, yon) in enumerate(((40, 640, 1.25, 1), (1880, 650, 1.28, -1))):                                        # önde sırtı dönük iki adam
         c = (rgb('4a4238'), rgb('3f4a52'))[i]; x += 6*math.sin(t*.8+i*2); b.save(); b.tasi(x, y_); b.olc(s*yon, s); bust(b, 0, 0, 1., 1, c, None, None, cap=c, ic=c, uz=560, tohum=i+3, mat='kece'); b.parca(daire(0, -6, 82, 92), rgb('6a4a34'), 'ten', 60, 40, 20); sarik(b, 0, -58, 128, 88, col=(rgb('d8c49a'), rgb('e6dcc4'))[i], tepe=c, tepeh=24, n=5, tohum=i+5); b.restore()
     b.restore(); kar_yagisi(b, t, 60, 8, ruz=-60)
@@ -364,7 +366,7 @@ def iris(A, B, S, u):
 def yelken_gir(b, t, S):
     """Yakından geçen geminin yelkeni kareyi tutar; açılınca gölgelik."""
     T = T0(); D, L0 = s_h.deniz(t, S); u = ln(t, T, T+1.05); v = ln(t, T+.95, T+1.95); U = Bez(S, saydam=True)
-    A = D if v <= 0 else b.dizi(); x = lerp(-1500, 120, 1-(1-u)**2); r = 40*math.sin(t*2.2)
+    A = D if v <= 0 else b.dizi(); x = lerp(-2080, 120, 1-(1-u)**2); r = 40*math.sin(t*2.2)
     if v < 1:                                                                              # yelken: sonra üst kenarı gölgeliğe oturur
         q = sm(v); al = [(x-60, -180), (x+900, -160), (x+1760+r, 60), (x+1960+r, 560), (x+1840, 1000), (x+900, 1130), (x-200, 1100), (x-300, 500)]; ge = [(-80, -120), (960, -120), (2000, -120), (2000, 100), (2000, 340), (960, 210), (-80, 340), (-80, 100)]; P = [(lerp(a[0], g[0], q), lerp(a[1], g[1], q)) for a, g in zip(al, ge)]; p = egri(P); U.kat(1-sm(v, .82, 1.)); U.parca(p, FIL, 'keten', 60, 90, 50, kal=.6, dokuH=.5); U.save(); U.kirp(p)
         for i in range(-7, 8): U.parca(yol([(lerp(x+840+i*300-60, 960+i*70-22, q), lerp(-200, -120, q)), (lerp(x+840+i*300+60, 960+i*70+22, q), lerp(-200, -120, q)), (lerp(x+840+i*300+90, 960+i*250+70, q), lerp(1200, 460, q)), (lerp(x+840+i*300-30, 960+i*250-70, q), lerp(1200, 460, q))], True), KIZIL, 'atlas', 66, 14, 4, kal=.6)

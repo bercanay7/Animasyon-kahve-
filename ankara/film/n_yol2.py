@@ -30,10 +30,10 @@ def yol_(b, t):
     if t < T+8: ordu(b, t, d+300)
     el = sm(t, ka-.1, ka+.55); bk = kf(t, (T, (.55, .1)), (y0('F05'), (.75, .3)), (K5('Oğullarının')-.1, (.75, .3)), (K5('Oğullarının')+.3, (-.75, .15)), (K5('oğullarından')+.2, (-.75, .15)), (K5('eve'), (.8, .0)), (K11('Bence')-.1, (.6, .35)), (ka-.3, (.6, .35)), (ka+.1, (-.6, .8)), (K11('kimse')-.1, (-.6, .8)), (K11('kimse')+.35, (.8, .0)))
     s = sm(t, K11('kimse')-.1, K11('kimse')+.4)
-    kafile(b, t, d, 0., .30, ruz=.5, mk=dict(ifade=dict(bak=bk, kas=-.05+.1*s, cat=.5+.35*s, goz=(.95+.08*s)*kirp_goz(t, T+2., T+5.2, K5('tepede')+.4, y1('F05')+.6, K11('ne')+.5, K11('Bence')+.5, ka+.9, y1('F11')+.9)), kol1=((-34, 74), (22, 128)) if el < .02 else None))
+    kafile(b, t, d, 0., .30, ruz=.5, mk=dict(ifade=dict(bak=bk, kas=-.05+.1*s, cat=.5+.35*s, goz=(.95+.08*s)*kirp_goz(t, T+2., T+5.2, K5('tepede')+.4, y1('F05')+.6, K11('ne')+.5, K11('Bence')+.5, ka+.9, y1('F11')+.9)), kol1=((-34, 74), (22, 128)) if el < .10 else None))
     uc(b, t)
     if el >= .02:                                                                           # perdeyi tutan kol, kumaşın önünde
-        C = KIM['musa']; sx_, sy_ = -262+.07*0+66*1.02*1.02, KY_+44-396*1.02; o = lambda p, q: (lerp(p[0], q[0], el), lerp(p[1], q[1], el)); kol(b, [(sx_, sy_), o((sx_+34*1.02, sy_+66*1.02), (sx_+44, sy_+100)), o((sx_-22*1.02, sy_+120*1.02), (ELX-16, ELY-4))], 56, 38, C['kaf'], h=104, ten=C['y']['ten'], els=1.3, a=None if el < .5 else 1.1)
+        C = KIM['musa']; b.kat(min(1, (el-.02)/.08)); sx_, sy_ = -262+.07*0+66*1.02*1.02, KY_+44-396*1.02; o = lambda p, q: (lerp(p[0], q[0], el), lerp(p[1], q[1], el)); kol(b, [(sx_, sy_), o((sx_+34*1.02, sy_+66*1.02), (sx_+44, sy_+100)), o((sx_-22*1.02, sy_+120*1.02), (ELX-16, ELY-4))], 56, 38, C['kaf'], h=104, ten=C['y']['ten'], els=1.3, a=None if el < .5 else 1.1); b.restore()
     a_ = .55+.45*sm(t, T+4, y0('F05')); y_ = 1-sm(t, K5('eve'), K11('Bence')-.3); sis(b, t, KY_+8, 1.0, .42*a_*y_, 8, 26., 440, h=150, x0=-1900, ad=470); sis(b, t+9, KY_+120, 1.5, .46*a_*y_, 7, 34., 470, h=156, x0=-1900, ad=560); b.restore()
     b.boya(dik(-60, 600, 1980, 1140), (226, 224, 230), .42*a_*y_, 70)
 def isik_y(t):

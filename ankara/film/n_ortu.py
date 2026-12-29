@@ -24,8 +24,8 @@ def fil_an(t):
     u = t-T_ko(); return y1('E04')+(u if u < .5 else .5+.6*(1-math.exp(-.36*(u-.5))))     # yavaşlar, bir sonraki sahneye varmadan durur
 _F = {}
 def fil_(t, S):
-    k = (round(fil_an(t)*30), round(S, 4))
-    if k not in _F: _F.clear(); _F[k] = isiksiz(film_k(k[0]/30, S, False), S)
+    k = (round(fil_an(t)*600), round(S, 4))                                           # yavaşlarken de her kare yeni: adım adım yürümez
+    if k not in _F: _F.clear(); _F[k] = isiksiz(film_k(k[0]/600, S, False), S)
     return _F[k]
 def soz(b, x, y): yazi(b, 'öldürdüler', x, y+26, 92, rgb('6b1b26'))                         # K05'te üstü açılan kelime
 def sahne(t, S):

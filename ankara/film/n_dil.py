@@ -62,7 +62,7 @@ def sahne(t, S):
     if t < T_s()+.75: A = koy_resim(A, kirpik(1, S, 1.), S, sx(960)-280*z, sy(480)-280*z, 560*z, 560*z, ln(t, T_s()-.45, T_s()+.72), golge=1-ln(t, T_s()+.3, T_s()+.7), t=t)      # sofranın resmi soyulur
     for dx, ta, i in ((-600, T_by(), 4), (600, T_kd(), 5)):
         g = sm(t, ta, ta+.32)
-        if g > 0 and t < T_o()+1.7: w, h = 660*z*(1+.2*(1-g)), 470*z*(1+.2*(1-g)); X, Y = sx(PX+dx), sy(PY+20); A = koy_resim(A, ani_(i, S), S, X-w/2, Y-h/2, w, h, a=min(1, g*2), kal=14+50*(1-g), t=t)
+        if g > 0 and t < T_o()+1.7: w, h = 660*z*(1+.2*(1-g)), 470*z*(1+.2*(1-g)); X, Y = sx(PX+dx), sy(PY+20); A = koy_resim(A, ani_(i, S), S, X-w/2, Y-h/2, w, h, a=min(1, g*2)*(1-sm(t, T_o()+1.2, T_o()+1.7)), kal=14+50*(1-g), t=t)
     if t > T_su()-.1:
         V = Bez(S, saydam=True); V.save(); kamera(V, cx, cy, z); g = ln(t, T_su(), T_su()+.55); yama_say(V, PX+600, PY+60, 2, [min(g, .35)+.65*ln(g, .3, .65), ln(g, .6, 1.)], 520, 300, 23, h0=34, soz=False); V.restore(); A = ustune(A, V)
     for i, (dx, dy, w, h, _, _) in enumerate(AN[:4]):

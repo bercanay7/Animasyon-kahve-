@@ -146,12 +146,18 @@ def a5(b, t, cizgi=True):
     # ad
     au = ln(t, ta, ta+2.3); yazi(b, 'ANKARA', 1370, 520, 196, KIZIL, min(1, au*1.9), 'atlas', 14, 4, kont=ALTIN); yazi(b, 'SAVAŞI', 1370, 728, 196, KIZIL, max(0, au*1.9-.85), 'atlas', 14, 6, kont=ALTIN)
     if au > .55 and cizgi: k = sm(au, .55, 1); Q = ornek(ALTC, 80); b.kordon(yol(Q[int(39*(1-k)):int(41+39*k)]), ALTIN, 7); gunes_(b, 1370, 824, 26*k+.1, ALTIN, KIZIL, 12, 20)
-    # iğne
-    if t < ta+2.6:
-        if t < t1 and uc is not None: X, Y_ = uc; a = .9+.10*math.sin(t*16)
-        elif t < ta: r_ = ln(t, ty+.35, kel('A05', 'sor')+.35)*6.283; s0 = sm(t, t1, ty+.35); s1 = sm(t, ta-.55, ta); X, Y_ = ym[0]+66*math.cos(r_-1.57), ym[1]+30*math.sin(r_-1.57); X, Y_ = lerp(S_[-1][-1][0], X, s0), lerp(S_[-1][-1][1], Y_, s0); X, Y_ = lerp(X, 1110, s1), lerp(Y_, 430, s1)-120*math.sin(math.pi*s1); a = .9+.12*math.sin(t*14)
-        else: k = au*1.9; k2 = k if k < .98 else k-.98; X = 1080+590*min(1, k2*1.02); Y_ = (440 if k < .98 else 668)+44*math.sin(t*19); a = .75+.12*math.sin(t*19); c_ = sm(t, ta+2.3, ta+2.6); X, Y_ = X+500*c_, Y_-300*c_
-        G = np.array([X, Y_]); e = np.array([math.sin(a), -math.cos(a)]); U = G+e*-0; b.save(); q_ = _p(Color=renk((40, 20, 20), .30), MaskFilter=bul(7)); b.C.drawPath(yol([(X-26, Y_+30), (X+math.sin(a)*330-40, Y_-math.cos(a)*330+64)]), kalemle(q_, 12)); igne(b, X, Y_, 330, a+math.pi, 11, (236, 230, 214), h=26, ip_=None); g = np.array([X+math.sin(a)*318, Y_-math.cos(a)*318]); r = 14*math.sin(t*5); b.ip(egri([tuple(g), (g[0]+60, g[1]+60+r), (g[0]+20+r, g[1]+190), (g[0]+130, g[1]+330-r), (g[0]+90, g[1]+900)], False), (LACI if t < t1 else (rgb('8c2230') if t < ta-.3 else KIZIL)), 5, 1., 3., .5); b.restore()
+    # iğne: harften harfe ışınlanmaz, kayar; sağ üstten gelir, sağ üste gider
+    if t0-.45 < t < ta+2.6:
+        def yer(t):
+            v = max(1.01, ln(t, t0, t1)*N_); p = S_[0][0]
+            for i, P in enumerate(S_):
+                if v <= 1: break
+                n = min(len(P), v); v -= len(P); p = ornek(P, 60)[:max(2, int(60*n/len(P)))][-1]
+            if t < t1: return p[0], p[1]
+            if t < ta: r_ = ln(t, ty+.35, kel('A05', 'sor')+.35)*6.283; s0 = sm(t, t1, ty+.35); s1 = sm(t, ta-.55, ta); X, Y_ = ym[0]+66*math.cos(r_-1.57), ym[1]+30*math.sin(r_-1.57); X, Y_ = lerp(S_[-1][-1][0], X, s0), lerp(S_[-1][-1][1], Y_, s0); return lerp(X, 1110, s1), lerp(Y_, 430, s1)-120*math.sin(math.pi*s1)
+            k = ln(t, ta, ta+2.3)*1.9; k2 = k if k < .98 else k-.98; c_ = sm(t, ta+2.3, ta+2.6); return 1080+590*min(1, k2*1.02)+500*c_, (440 if k < .98 else 668)+44*math.sin(t*19)-300*c_
+        X, Y_ = np.mean([yer(t+q) for q in np.linspace(-.09, .09, 13)], 0); g0 = 1-sm(t, t0-.45, t0+.02); X += 1300*g0; Y_ -= 800*g0; a = .9+.10*math.sin(t*16) if t < ta else .75+.12*math.sin(t*19)
+        G = np.array([X, Y_]); e = np.array([math.sin(a), -math.cos(a)]); U = G+e*-0; b.save(); q_ = _p(Color=renk((40, 20, 20), .30), MaskFilter=bul(7)); b.C.drawPath(yol([(X-26, Y_+30), (X+math.sin(a)*330-40, Y_-math.cos(a)*330+64)]), kalemle(q_, 12)); igne(b, X, Y_, 330, a+math.pi, 11, (236, 230, 214), h=26, ip_=None); g = np.array([X+math.sin(a)*318, Y_-math.cos(a)*318]); r = 14*math.sin(t*5); b.ip(egri([tuple(g), (g[0]+60, g[1]+60+r), (g[0]+20+r, g[1]+190), (g[0]+130, g[1]+330-r), (g[0]+90, g[1]+900)], False), kar(kar(LACI, rgb('8c2230'), sm(t, t1, t1+.4)), KIZIL, sm(t, ta-.5, ta-.1)), 5, 1., 3., .5); b.restore()
     b.restore()
 def a5_isik(t): T = T_a5(); return harman(a4_isik(t), isik_((-.55, -.66, .52), (1.18, 1.06, .88), (.34, .34, .38), (.10, .08, .06), [], (560, 300, 1700, ((255, 236, 196), (244, 214, 160), (190, 150, 110)), (0, .5, 1), .35), 1.0, ruz=.35), sm(t, T+.2, T+1.8))
 def a4s(t, S):

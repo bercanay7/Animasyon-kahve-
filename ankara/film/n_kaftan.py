@@ -36,8 +36,9 @@ def kilic(b, x, y, L, a, w=26., h=60):
     b.parca(serit(np.array([[0, -30], [0, 30]], float), 12), ALTIN, 'sirma', h+4, 7, 7); b.parca(serit(ornek([(0, 0), (-40, 4), (-76, 18)], 10), np.linspace(18, 24, 10)), rgb('3a2030'), 'kadife', h+2, 10, 8); b.parca(daire(-80, 20, 15), ALTIN, 'sirma', h+6, 8, 8); b.restore()
 def altinlar(b, t):
     T = K9('altın')-.15; r = _r(601); K = sorted(((r.uniform(-120, 120), r.uniform(0, 1), i) for i in range(46)), key=lambda q: q[1])
+    ts = yay(t, T-.30, T+.05, 1.1)
+    if ts > .02: b.save(); b.tasi(MX+250, 1030); b.olc(ts); b.tasi(-MX-250, -1030); b.parca(egri([(MX+250-170, 992), (MX+250, 978), (MX+250+170, 992), (MX+250+130, 1024), (MX+250, 1036), (MX+250-130, 1024)]), rgb('8a5a22'), 'sirma', 40, 16, 12); b.restore()        # sini yerden kabarır
     if t < T: return
-    b.parca(egri([(MX+250-170, 992), (MX+250, 978), (MX+250+170, 992), (MX+250+130, 1024), (MX+250, 1036), (MX+250-130, 1024)]), rgb('8a5a22'), 'sirma', 40, 16, 12) if t > T else None
     for n, (dx, v, i) in enumerate(K):
         a = T+.9*v; u = ln(t, a, a+.42)
         if u <= 0: continue
@@ -47,9 +48,9 @@ def otag(b, t):
     cx, cy, z = kf(t, (T-.6, (1330, 560, 1.72)), (K9('Timur'), (1330, 566, 1.60)), (K9('çağırttı')+.35, (1010, 610, 1.12)), (K9('Sırtına')-.15, (1000, 610, 1.12)), (K9('kaftan')+.35, (760, 600, 1.62)), (K9('kuşattı')+.25, (770, 640, 1.70)), (K9('altın')+.3, (880, 680, 1.42)), (ko+.55, (985, 560, 1.03)), (so-.1, (985, 560, 1.05)), (ba+.55, (965, 600, 1.30)), (T_kil()+.8, (962, 604, 1.40)))
     b.save(); kamera(b, cx, cy, z)
     if ka > 0:
-        b.save(); b.tasi((cx-960)*.22, 0); bas(b, 'kdis', _dis, 1.3, pay=170); b.restore(); d = sm(t, so-.1, so+.4)
-        if d > 0:                                                                           # atların ardındaki
-            s = .60; tahtirevan(b, 965, 745, s, -1, .4, 0, t, .30*(1+0*d), perde=.22, bas=(.05+.03*math.sin(t*1.1), .10), aortu=rgb('2f2a44'))
+        b.save(); b.tasi((cx-960)*.22, 0); bas(b, 'kdis', _dis, 1.3, pay=170); b.restore(); d = sm(t, so-.1, so+.5)
+        if d > 0:                                                                           # atların ardından yükselir
+            s = .60; tahtirevan(b, 965, 745+200*(1-d), s, -1, .4, 0, t, .30*(1+0*d), perde=.22, bas=(.05+.03*math.sin(t*1.1), .10), aortu=rgb('2f2a44'))
         suru(b, t); sacak(b, [(-60, 100+0*ka), (1980, 100)], ALTIN, 44, 120, 3) if ka < 1 else None
     if ka < 1: b.save(); b.tasi(0, -890*ka); b.kirp(dik(-600, -1400, 2600, 752)); bas(b, 'kduvar', _duvar, 1.2, pay=170); b.parca(serit(np.array([[-80, 744], [2000, 744]], float), 30), ALTIN, 'sirma', 44, 12, 12) if ka > 0 else None; b.restore()
     bas(b, 'kyer', _yer, 1.2, pay=170); sacakli(b, 60, 62, 11, ZUK, h=70, sal=4*math.sin(t*1.3))
@@ -62,7 +63,7 @@ def otag(b, t):
     gz = kf(t, (T, (.75, -.1)), (kn-.4, (.75, -.1)), (kn-.15, (.1, -.9)), (ko_, (.2, .6)), (K9('beline')-.1, (.2, .6)), (K9('kılıç'), (.5, .8)), (K9('altın')-.2, (.7, .5)), (K9('altın')+.1, (.8, .9)), (ko+.1, (.8, .4)), (ko+.4, (.9, -.1)), (so, (.6, .1)), (ba, (.9, .0)))
     boydan(b, 'musa', x, YR_+10*max(0, ot), 1.12, 1, faz=t*7, yur=hz, ifade=dict(bak=gz, cat=.4+.25*sm(t, so, ba), kas=.2+.35*sm(t, ba-.1, ba+.2), goz=1.04*kirp_goz(t, T+2.0, K9('beline')-.2, K9('altın')+.8, so-.2)), kaftan=KAFT if t >= ko_ else None, kol1=((-38, 74), (14, 130)), kol2=((40, 78), (30, 134)), t=t, bas=.02+.05*max(0, ot)+.05*sm(t, K9('beline'), K9('kılıç'))*(1-sm(t, ko, ko+.4)), egil=.02*ot)
     kv = 1-ln(t, ko_, ko_+.14)                                                            # sırtına oturunca boş kaftan yedi karede giyilmişine karışır
-    if gi > 0 and kv > 0: v = 1-(1-gi)**1.3; b.kat(kv); bos_kaftan(b, x+4+26*math.sin(gi*7), lerp(-60, YR_-262, v), lerp(1.25, .96, v), .22*math.sin(gi*6)*(1-gi), KAFT, ALTIN, t, h=120); b.restore()
+    if gi > 0 and kv > 0: v = 1-(1-gi)**1.3; b.kat(kv); bos_kaftan(b, x+4+26*math.sin(gi*7), lerp(-470, YR_-262, v), lerp(1.25, .96, v), .22*math.sin(gi*6)*(1-gi), KAFT, ALTIN, t, h=120); b.restore()
     kk = K9('kılıç')-.35; q = sm(t, kk, K9('kuşattı')-.05)
     if t > kk: X, Y_ = lerp(TX-190, x+56, q), lerp(YR_-560, YR_-268, q); kilic(b, X, Y_, 330, lerp(-2.75, 2.35-math.pi*0, q) if False else lerp(3.5, 2.30, q), 24, h=66)
     altinlar(b, t); b.restore()

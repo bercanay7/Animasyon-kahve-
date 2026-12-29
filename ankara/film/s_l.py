@@ -148,7 +148,7 @@ def serit_ciz(b, t):
     if y1 > 2500:
         bas(b, 'l_cayir', _l_cayir, x=2900, pay=640); otag_(b, MX, MY, .11, ic=.6, t=t); b.boya(dik(MX-90, MY-80, MX+90, MY+8), (200, 220, 205), .16, 8)
         haberci_kos(b, t); dere(b, t); bas(b, 'l_kiyi', _l_kiyi, x=2900, pay=640)
-    if y0 < 2560:
+    if y0 < 3000:
         bas(b, 'l_duvar', _l_duvar, x=400, pay=400); b.parca(dik(2536, -400, 2572, 1000), rgb('6a4326'), 'iplik', 40, 16, 12, aci=1.57)
         kavuk_yastik(b, 1420, 936, .86)
         for i, (X, yk, kf, yo) in enumerate(((190, ASK[2][5], rgb('4f6470'), 1),)):                      # başı önde bir nöbetçi

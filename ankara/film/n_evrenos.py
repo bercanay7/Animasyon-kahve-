@@ -32,8 +32,8 @@ def yol_e(b, t):
     atli(b, 'evrenos', x, 910, .98, 1, f, vx, 0., at_=dict(col=KIR, yele=rgb('6a625e'), ortu=rgb('4b5a50'), boyun=.05), ifade=dict(goz=.05+.92*a2*kap, bak=(.75, -.1-.5*sm(t, s_, s_+.5)), kas=.1+.6*a1, gul=2.6*gu, agiz=.05*gu, cat=-.2*a1), bin=dict(kol_=((34, lerp(40, -20, el)), (lerp(80, 104, el), lerp(34, -104, el)))), t=t)
     if 0 < a1 and a2 < 1: goz_tek(b, x, 910-hop, a1)
     # güvercin
-    if t > s_-.55:
-        u = ln(t, s_, s_+2.3); hx, hy = x+112, 910-560; X, Y = hx+900*u**1.35, hy-30-620*u**1.1-24*math.sin(u*9); kus(b, X, Y, .62+.5*u, 1, -.42*sm(u, 0, .1), t*(9 if u <= 0 else 21), True)
+    if t > s_-.80:                                                                       # avucunda açılır, elle birlikte yükselir
+        u = ln(t, s_, s_+2.3); hx, hy = x+112, 910-560; X, Y = hx+900*u**1.35, hy-30-620*u**1.1-24*math.sin(u*9); e_ = 1-el; X -= 6*e_; Y += 200*e_; kus(b, X, Y, (.62+.5*u)*max(.05, sm(el, .02, .45)), 1, -.42*sm(u, 0, .1), t*(9 if u <= 0 else 21), True)
     b.restore()
 def goz_tek(b, x, y, a):
     """Yalnız öndeki göz açılır: muzip."""

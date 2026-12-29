@@ -3,7 +3,7 @@ from ortak import *
 from yardim import *
 from beyler_ import *
 from oyuncu import baslik_
-from s_h import kf, kd
+from s_h import kf, kd, donen
 from s_e1 import gen
 from s_k import makas
 import n_uc, gecisler
@@ -48,7 +48,7 @@ def karsi(b, t):
 def dovus(b, t):
     a, e = Tb(), Tc(); u = t-a; cx, cy, z = kf(t, (a-.3, (1000, 640, 1.42)), (e+.5, (1120, 630, 1.60))); d = 7*math.sin(t*31)*math.exp(-3*((u*1.6) % 1)); sahne_(b, cx, cy+d, z, False); f = t*9; v = [K4('Musa')+.05, K4('dövüştü')-.05, K4('dövüştü')+.42]; X = 1040+30*u
     for i, (x, y, yo, s) in enumerate(((1560, 858, -1, .66), (560, 866, 1, .66), (1780, 872, -1, .68), (330, 878, 1, .66))): er(b, x-yo*0+18*math.sin(t*3+i), y, s, yo, f*.6+i, .4, (MEH, KIM['bey0']['kaf'], KIM['bey3']['kaf'], MEH)[i], 60+i, t, .5, mizrakli=True)
-    vur = max([math.exp(-4*max(0, t-q))*(t >= q) for q in v]+[0]); kal = max([sm(t, q-.34, q-.04)*(t < q) for q in v]+[0]); an = lerp(.45, 1.75, vur) if vur > .02 else lerp(.45, .05, kal); yo = -1 if v[1]-.2 < t < v[2]-.2 else 1
+    vur = max([math.exp(-4*max(0, t-q))*sm(t, q-.05, q+.01) for q in v]+[0]); kal = max([sm(t, q-.34, q-.07)*(1-sm(t, q-.05, q+.01)) for q in v]+[0]); an = .45+1.30*vur-.40*kal*(1-vur); yo = donen(t, (0, 1), (v[1]-.33, -1), (v[2]-.33, 1))
     atli(b, 'musa', X, 948, .98, yo, f, .5, .3, sah=.16+.12*math.sin(t*5), at_=dict(col=DORU, ortu=rgb('7a4a1c'), goz=1.1), ifade=dict(cat=1., bak=(.85, 0), agiz=.35), bin=dict(pelerin=rgb('c98f1e'), ruz=.9, kol_=((lerp(52, 40, vur), lerp(-20, 26, vur)), (lerp(118, 136, vur), lerp(-92, 14, vur))), elde=lambda q, p: kilic_tut(q, p, (-34+lerp(52, 40, vur), -130+lerp(-20, 26, vur)), an, 1.)), t=t)
     for i, (x, y, yo, s) in enumerate(((1470, 990, -1, .86), (620, 1002, 1, .84))): er(b, x+22*math.sin(t*3.6+i*2)-yo*40*vur, y, s, yo, f*.7+i, .4, (KIM['bey2']['kaf'], MEH)[i], 64+i, t, .5, mizrakli=True)
     for q in v:
@@ -64,7 +64,7 @@ def at_binek(b, t, u, bat, el=0., yum=0., sagis=0.):
         if u > 0: R_ = 60+640*u; q = skia.Path(); q.addRect(skia.Rect.MakeLTRB(-900, -900, 900, 300)); q.addCircle(-150, -80, R_); q.setFillType(skia.PathFillType.kEvenOdd); b.save(); b.kirp(q)
         at(b, 0, 0, 1, 1, col=DORU, ortu=rgb('7a4a1c'), dizgin=KIZIL, goz=1.+.06*bat, boyun=.12, **A); (b.restore() if u > 0 else None)
     K = KIM['musa']; y = dict(K['y']); y.update(cat=lerp(.8, -.2, yum), bak=(lerp(.85, -.75, sagis), lerp(.1, .75, sagis)), kas=.5*yum, goz=lerp(1.05, .95, yum)*kirp_goz(t, K1('terzisi')+.2, K2('Musa')+.3), gul=1.7*yum*(1-u), agiz=.3*bat*(1-sm(t, K1('saplandı')+.4, K1('saplandı')+.9))); kl = ((lerp(30, -56, el), lerp(66, 66, el)), (lerp(92, -128, el), lerp(92, 118, el))); (dizgin_(b, kl[1], .12, A['bas'], 0., KIZIL, 6*math.sin(f)) if el < .05 and u <= 0 else None)
-    binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u); b.restore()
+    binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e') if el < .02 else None, ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u); (b.kat(1-sm(el, .02, .22)), binici(b, y, baslik_('musa'), kaf=K['kaf'], kusak=K['kusak'], faz=f, t=t, pelerin=rgb('c98f1e'), ruz=.15+.85*v, kol_=kl, egil=-.10*el+.06*u), b.restore()) if .02 <= el < .22 else None; b.restore()
 def on_camur(b, x, y, u, t):
     b.kat(min(1, u*2.5)); P = egri([(x-560, y+150, 's'), (x-470, y+60-14*u), (x-300, y+26-30*u), (x-120, y+40-22*u), (x+60, y+18-34*u), (x+260, y+34-18*u), (x+450, y+58-10*u), (x+560, y+150, 's'), (x+240, y+190), (x-260, y+190)]); b.parca(P, rgb('5a3a26'), 'kadife', 100, 60, 34); [b.kivrim([(x-440+110*i, y+60), (x-380+110*i, y+92+8*math.sin(t*3+i)), (x-320+110*i, y+56)], 22, 14, P) for i in range(8)]; b.restore()
 def alet(b):

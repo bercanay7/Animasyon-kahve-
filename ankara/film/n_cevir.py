@@ -18,8 +18,8 @@ def _yuz_akce(b, kim, r, yan=0.):
 GUM = rgb('ced3da')
 def akce(b, t):
     a = aci(t); c = math.cos(math.pi*a); k = abs(c); i = int(round(a)) % 2; el = sm(t, T_el()-.14, T_el()+.02)
-    if el >= 1 or t < T0()+.80: return
-    b.save(); b.tasi(MX, MY+AR*1.30*el*.0); b.C.drawPath(daire(0, AR+10, AR*(.35+.6*k), 13), _p(Color=renk((10, 10, 0), .45), MaskFilter=bul(8))); b.don(.05*math.sin(t*9)*(k < .97)); b.olc(max(.10, k), 1.)
+    if t > T_el()+.14 or t < T0()+.80: return
+    b.kat(1-sm(t, T_el()+.02, T_el()+.14)); b.tasi(MX, lerp(MY, 784, el)); b.C.drawPath(daire(0, (AR+10)*(1-el), AR*(.35+.6*k), 13), _p(Color=renk((10, 10, 0), .45*(1-el)), MaskFilter=bul(8))); b.don(.05*math.sin(t*9)*(k < .97)); b.olc(lerp(max(.10, k), 1.1, el), lerp(1., .20, el))          # el üstüne inerken yere yatar
     _yuz_akce(b, ('musa', 'suleyman')[i], AR, 1-sm(k, .16, .40)); b.restore()
 def oda_(b, t):
     b.save(); b.tasi(0, 0); bas(b, 'oda11', s_i8._oda11, 1.3, pay=60); b.save(); b.kirp(s_i8._pen11(3)); b.parca(dik(780, 60, 1140, 500), rgb('2a3568'), 'atlas', 1, 1, 0); yildizlar(b, 14, 5, 420); b.restore(); b.restore()

@@ -143,15 +143,18 @@ def _dis_cizgi():
 def yirtik(b, im, S, t, ty=None, ta=None):
     """Kare tahtın ortasından ikiye ayrılır; iplikler gerilir, kopar."""
     ty = T_yir() if ty is None else ty; ta = T_ac2() if ta is None else ta
-    a = yay(t, ty, ty+.30, 1.6)*.018+sm(t, ty+.35, ta)*.010; g = ln(t, ta, ta+1.05); g = g*g*(3-2*g); a += .10*g; dx = 1180*g**1.5; C = _dis_cizgi(); L = []
+    k_ = ln(t, ty, ty+.17); a = yay(t, ty+.15, ty+.42, 1.6)*.018+sm(t, ty+.35, ta)*.010; g = ln(t, ta, ta+1.05); g = g*g*(3-2*g); a += .10*g; dx = 1180*g**1.5; C = _dis_cizgi(); L = []; yk = sm(t, ty+.15, ty+.40)          # yırtık tepeden aşağı yürür, sonra kenarlar kalkar
+    inen = lambda: (b.save(), b.kirp(dik(-2100, -500, 4100, lerp(-60, 1160, k_) if k_ < 1 else 3000)))
     for z in (-1, 1):
-        b.save(); b.tasi(960+z*dx, 1260); b.don(z*a); b.tasi(-960, -1260); p = yol(C+[(960+z*2400, 1300), (960+z*2400, -400)], True); q = _p(Color=renk((0, 0, 0), .5), MaskFilter=bul(26)); b.C.drawPath(yol([(x-z*16, y+10) for x, y in C]+[(960+z*200, 1300), (960+z*200, -400)], True), q); b.save(); b.kirp(p); b.koy(im, 0, 0, S); b.restore(); kaldir(b, p, 30); r = _r(362, z+1); T = skia.Path()
+        b.save(); b.tasi(960+z*dx, 1260); b.don(z*a); b.tasi(-960, -1260); p = yol(C+[(960+z*2400, 1300), (960+z*2400, -400)], True); q = _p(Color=renk((0, 0, 0), .5*yk), MaskFilter=bul(26)); b.C.drawPath(yol([(x-z*16, y+10) for x, y in C]+[(960+z*200, 1300), (960+z*200, -400)], True), q); b.save(); b.kirp(p); b.koy(im, 0, 0, S); b.restore(); kaldir(b, p, 30*yk) if yk > 0 else None; r = _r(362, z+1); T = skia.Path()
         for (x0, y0), (x1, y1) in zip(C, C[1:]):
             for k in range(3): v = k/3; x, y = lerp(x0, x1, v), lerp(y0, y1, v); l = r.uniform(12, 44); T.moveTo(x, y); T.quadTo(x-z*l*.5, y+r.uniform(-6, 8), x-z*l, y+r.uniform(-4, 16))
-        b.ip(T, KEMIK, 3., 1., 2., .5); b.kordon(yol(C), kar(KEMIK, KAHVE, .3), 5, met=0); m = skia.Matrix(); m.preTranslate(960+z*dx, 1260); m.preRotate(math.degrees(z*a)); m.preTranslate(-960, -1260); L.append([tuple(np.array([m.mapXY(x, y).x(), m.mapXY(x, y).y()])) for x, y in C]); b.restore()
+        inen(); b.ip(T, KEMIK, 3., 1., 2., .5); b.kordon(yol(C), kar(KEMIK, KAHVE, .3), 5, met=0); b.restore(); m = skia.Matrix(); m.preTranslate(960+z*dx, 1260); m.preRotate(math.degrees(z*a)); m.preTranslate(-960, -1260); L.append([tuple(np.array([m.mapXY(x, y).x(), m.mapXY(x, y).y()])) for x, y in C]); b.restore()
+    inen()
     for i in range(4, 30, 3):                                                              # hâlâ tutan iplikler
         (x0, y0), (x1, y1) = L[0][i], L[1][i]; d = x1-x0
         if d < 120+60*(i % 4): b.ip(yol([(x0-20, y0), ((x0+x1)/2, (y0+y1)/2+6), (x1+20, y1)]), KIZIL if i % 2 else KEMIK, 4.2, 1., 3., .5)
+    b.restore()
 # ---- Timur'un kilimi
 def KP(u, v): w = v*.62+v*v*.38; return 960+(u-.5)*lerp(1330, 1880, w), lerp(424, 1030, w)
 def dortgen(u0, u1, v0, v1, n=6): return [KP(lerp(u0, u1, k/n), v0) for k in range(n)]+[KP(u1, lerp(v0, v1, k/n)) for k in range(n)]+[KP(lerp(u1, u0, k/n), v1) for k in range(n)]+[KP(u0, lerp(v1, v0, k/n)) for k in range(n)]

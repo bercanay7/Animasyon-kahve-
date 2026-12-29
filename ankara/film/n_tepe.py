@@ -39,8 +39,9 @@ def yolcu3(b, t, S_=1.):
         u = ln(t, T-.9+.95*i, ykel('E08', 'birer')+.5+1.05*i); q = u; s = math.exp(lerp(math.log(s0), math.log(.075), q)); g_ = (s0-s)/(s0-.075); x, y = lerp(A[0], B[0], g_), lerp(A[1], B[1], g_); a = 1.
         if a <= 0: continue
         b.save(); (b.kat(a) if a < 1 else None)
-        if s > .16: s_e.takim(b, x+yo*30*s, y-4*s, s*.8, yo, t, 7, n, tohum=i+1, kon=1); s_e.sancak(b, x-yo*84*s, y-6*s, s, col, t, yo, ruz=1.6); atli(b, k, x, y, s, yo, t*7.5+i, 1, .5, bin=dict(pelerin=kar(col, SIYAH, .25), ruz=1.), at_=dict(col=(YAGIZ, KIR, AL)[i], boyun=.08), t=t)
-        else: b.parca(serit(np.linspace([x, y], [x, y-560*s], 4), max(2., 14*s)), rgb('7a4a26'), 'iplik', 30, 3, 3); w_ = 10*s*math.sin(t*4+i); b.parca(egri([(x, y-540*s, 's'), (x+yo*170*s, y-520*s+w_), (x+yo*320*s, y-500*s-w_, 's'), (x+yo*190*s, y-440*s), (x+yo*300*s, y-380*s+w_, 's'), (x, y-370*s, 's')]), col, 'atlas', 34, 6, 5); b.parca(egri([(x-60*s, y+6*s), (x, y-190*s), (x+90*s, y+6*s)]), kar(col, SIYAH, .5), 'kece', 28, 5, 4)
+        ge = 1-sm(s, .125, .175)
+        if ge < 1: b.kat(1-ge) if ge > 0 else b.save(); s_e.takim(b, x+yo*30*s, y-4*s, s*.8, yo, t, 7, n, tohum=i+1, kon=1); s_e.sancak(b, x-yo*84*s, y-6*s, s, col, t, yo, ruz=1.6); atli(b, k, x, y, s, yo, t*7.5+i, 1, .5, bin=dict(pelerin=kar(col, SIYAH, .25), ruz=1.), at_=dict(col=(YAGIZ, KIR, AL)[i], boyun=.08), t=t); b.restore()
+        if ge > 0: b.kat(ge) if ge < 1 else b.save(); b.parca(serit(np.linspace([x, y], [x, y-560*s], 4), max(2., 14*s)), rgb('7a4a26'), 'iplik', 30, 3, 3); w_ = 10*s*math.sin(t*4+i); b.parca(egri([(x, y-540*s, 's'), (x+yo*170*s, y-520*s+w_), (x+yo*320*s, y-500*s-w_, 's'), (x+yo*190*s, y-440*s), (x+yo*300*s, y-380*s+w_, 's'), (x, y-370*s, 's')]), col, 'atlas', 34, 6, 5); b.parca(egri([(x-60*s, y+6*s), (x, y-190*s), (x+90*s, y+6*s)]), kar(col, SIYAH, .5), 'kece', 28, 5, 4); b.restore()
         b.restore(); (b.restore() if a < 1 else None)
         for j in range(3):                                                               # toz izi
             v = ((t*.7+j/3.) % 1); (bulut(b, x-yo*(150+140*v)*s*1.6, y-8*s, s*(.5+.5*v), rgb('e0a05a'), .7*(1-v)*a, tohum=j+950, ic=rgb('f4cf90'), h=20) if s > .09 else None)

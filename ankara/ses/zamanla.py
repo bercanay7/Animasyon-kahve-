@@ -21,6 +21,14 @@ def esle(q, w):
     o = []; i = 0
     for s in SOZ[q].split(): n = len(SAY.get(s, s).split()); o.append([s, w[i][1], w[i+n-1][2]]); i += n
     assert i == len(w), (q, i, len(w)); return o
+def sessiz(x, a, b):
+    """İki sözcük arasındaki en sessiz an. Kesim buradan yapılır: ortadan kesince son ünsüz sonraki satırın başına düşüyordu (“gönderdile … r”)."""
+    n = int(.02*SR); L = np.arange(int(max(0, a)*SR), max(int(max(0, a)*SR)+1, int(b*SR)-n), 240); E = np.array([(x[i:i+n]**2).mean() for i in L]); i = L[np.where(E <= max(E.min()*1.5, 1e-7))[0]]; k = 1
+    while k < len(i) and i[k]-i[k-1] <= 240: k += 1
+    return (i[:k][k//2]+n/2)/SR          # ilk sessizliğin ortası
+def giris(x, a, b):
+    """Kaydın başındaki tıkırtıyı atlar: 60 ms süren ilk sesin başı."""
+    n = 240; E = [np.sqrt((x[i:i+n]**2).mean()) > .0025 for i in range(int(a*SR), int((b+.6)*SR), n)]; return next((a+i*n/SR for i in range(len(E)-12) if all(E[i:i+12])), a)
 def parcalar():
     P = {}
     for k in BOL:
@@ -29,7 +37,8 @@ def parcalar():
         for j, (q, w) in enumerate(U):
             a = max(0., w[0][1]-.12) if j == 0 else max((U[j-1][1][-1][2]+w[0][1])/2, w[0][1]-.12); b = len(x)/SR if j == len(U)-1 else min((w[-1][2]+U[j+1][1][0][1])/2, w[-1][2]+.30)
             if q == 'E04': b = w[-1][1]+FIL_KES; w = w[:-1]+[[w[-1][0], w[-1][1], b]]
-            y = x[int(a*SR):int(b*SR)].copy(); n = int(.012*SR); y[:n] *= np.linspace(0, 1, n); m = int((.03 if q == 'E04' else .05)*SR); y[-m:] *= np.linspace(1, 0, m); w = esle(q, w); P[q] = (y, [[s, u-a, v-a] for s, u, v in w], w[0][1]-a, w[-1][2]-a)
+            s0 = max(a, giris(x, a, w[0][2])-.08) if j == 0 else sessiz(x, U[j-1][1][-1][2]-.02, w[0][2]); s1 = b if j == len(U)-1 or q == 'E04' else sessiz(x, w[-1][2]-.02, U[j+1][1][0][2]); a_, b = max(a, s0), max(b, min(s1, b+.5)) if s1 > b else min(b, max(s1, w[-1][2]+.02))
+            y = x[int(a*SR):int(b*SR)].copy(); y[:int((a_-a)*SR)] = 0; n = int(.012*SR); i_ = int((a_-a)*SR); y[i_:i_+n] *= np.linspace(0, 1, n); m = int((.03 if q == 'E04' else .05)*SR); y[-m:] *= np.linspace(1, 0, m); w = esle(q, w); P[q] = (y, [[s, u-a, v-a] for s, u, v in w], w[0][1]-a, w[-1][2]-a)
     return P
 def parca(y, a, b):
     z = y[int(a*SR):(None if b is None else int(b*SR))].copy(); n = int(.012*SR)
@@ -50,7 +59,7 @@ if __name__ == '__main__':
             p = SOZ[q].index(s, p)
             for g, x in G:
                 if g != p: continue
-                k = (onc+u)/2; YER.append((t-a+top+bas, parca(y, bas, k))); bas = k; e = t-a+top+onc; top += x[0]
+                k = sessiz(y, onc-.02, u); YER.append((t-a+top+bas, parca(y, bas, k))); bas = k; e = t-a+top+onc; top += x[0]
                 if len(x) > 1: _araya(P, x[1], e+x[0], Z, KEL, YER); top += Z[x[1]][1]-Z[x[1]][0]+x[2]
             KEL[q].append([p, round(t-a+u+top, 3), round(t-a+v+top, 3)]); p += len(s); onc = v
         YER.append((t-a+top+bas, parca(y, bas, None))); Z[q] = [round(t, 3), round(t+b-a+top, 3)]; t += b-a+top

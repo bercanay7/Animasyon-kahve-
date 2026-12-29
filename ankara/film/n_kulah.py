@@ -23,12 +23,12 @@ def _cad(b): otag_ici(b, rgb('6a5230'), rgb('8a6a2c'), 5, 830, rgb('5a4a34'), bo
 def giy(b, t):
     k = K8('keçe'); q = K8('Kılığını')-.1; cx, cy, z = kf(t, (T0()-.2, (960, 520, 1.10)), (k, (960, 470, 1.36)), (K8('belki')-.25, (960, 480, 1.34)), (K8('Saruca')-.05, (1080, 500, 1.22)), (q, (1070, 505, 1.24)), (q+.8, (960, 510, 1.32)), (T1()+.3, (960, 540, 1.42))); b.save(); kamera(b, cx, cy, z); bas(b, 'kucad', _cad, 1.4, pay=170); d = ln(t, k-.35, K8('geçirdi')+.05); ot = 1-(1-d)**2.4; kp = sm(t, q, q+.95)
     yarim(b, 'musa' if ot < .93 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0) if False else None
-    K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e
+    K = KIM['musak']; e = K['kaf']; K['kaf'] = KIM['musa']['kaf']; ku_ = 0 < d and ot < .97; (b.save(), b.kirp(dik(-600, 520+lerp(-420, 0, ot)-1.12*84, 2600, 2400))) if ku_ else None; yarim(b, 'musa' if ot < .97 else 'musak', 960, 520, 1.12, 1, .05*math.sin(math.pi*ln(t, k+.35, k+.9)), uz=640, bak=kf(t, (T0(), (.1, .2)), (k-.3, (0, -.6)), (k+.7, (0, -.2)), (q, (-.4, .5)), (q+1., (.7, .0))), cat=.35, kas=.1, goz=.95*kirp_goz(t, k+.75), agiz=0); K['kaf'] = e; b.restore() if ku_ else None        # külah inerken sarık içinde kalır, tepesi taşmaz
     y = lerp(-420, 0, ot)
     if ot < .97: b.save(); b.tasi(960, 520+y); b.olc(1.12); kulah(b, -4, -44, rgb('7a5c40'), rgb('5a4230'), uc=.50, en=112); b.restore()
     # kaba keçe pelerin iki yandan kapanır; ortada bir şerit sarı kalır
     if kp > 0:
-        for s_ in (-1, 1): X = lambda v: 960+s_*lerp(760+v*.6, v, kp); P = egri([(X(74), 604, 's'), (X(200), 640), (X(330), 760), (X(380), 1250, 's'), (X(26), 1250, 's'), (X(30), 900), (X(44), 720)]); b.parca(P, rgb('6b523c'), 'kece', 70, 60, 34); [b.kivrim([(X(120+70*i), 680+30*i), (X(110+84*i), 1200)], 30, 14, P) for i in range(3)]; b.dikis(egri([(X(60), 640), (X(46), 900), (X(42), 1240)], False), KEMIK, 16, 13, 5)
+        for s_ in (-1, 1): X = lambda v: 960+s_*lerp(1000+v*.6, v, kp); P = egri([(X(74), 604, 's'), (X(200), 640), (X(330), 760), (X(380), 1250, 's'), (X(26), 1250, 's'), (X(30), 900), (X(44), 720)]); b.parca(P, rgb('6b523c'), 'kece', 70, 60, 34); [b.kivrim([(X(120+70*i), 680+30*i), (X(110+84*i), 1200)], 30, 14, P) for i in range(3)]; b.dikis(egri([(X(60), 640), (X(46), 900), (X(42), 1240)], False), KEMIK, 16, 13, 5)
     # Saruca yandan girer, külahın kenarına son dikişi atar
     ge = sm(t, K8('belki')-.35, K8('Saruca')+.05)*(1-sm(t, q+.1, q+.75))
     if ge > 0:
@@ -37,7 +37,7 @@ def giy(b, t):
         b.ip(egri([(1078, 446), ((1078+nx)/2, (446+ny)/2+16*(1-c)), (nx, ny)], False), rgb('8a3418'), 5, 1., 60, .7) if ge > .93 or d >= 1 else None; igne(b, nx+14, ny-6, 58, 2.3, 7, h=170); kol(b, [(xs-128, 760), (xs-150, 850), (nx+44, ny+26)], 92, 54, C['kaf'], h=182, ten=C['y']['ten'], els=2.0, a=-2.2)
     # eller
     el = sm(t, k-.55, k-.2)*(1-sm(t, K8('geçirdi', True)-.05, K8('geçirdi', True)+.42))
-    if el > 0: [kol(b, [(960+s_*236, 790), (960+s_*360, lerp(1000, 640, el)), (960+s_*lerp(250, 118, el), lerp(1150, 446+y, el))], 118, 70, KIM['musa']['kaf'], h=130, ten=KIM['musa']['y']['ten'], els=2.2, a=-1.2 if s_ > 0 else -1.9) for s_ in (-1, 1)]
+    if el > 0: b.kat(sm(el, 0, .10)); [kol(b, [(960+s_*236, 790), (960+s_*lerp(262, 360, sm(el, 0, .5)), lerp(1000, 640, el)), (960+s_*lerp(250, 118, el), lerp(1150, 446+y, el))], 118, 70, KIM['musa']['kaf'], h=130, ten=KIM['musa']['y']['ten'], els=2.2, a=-1.2 if s_ > 0 else -1.9) for s_ in (-1, 1)]; b.restore()
     b.restore()
 GIY_L = isik_((-.45, -.66, .60), (1.14, .86, .60), (.27, .25, .31), (.12, .08, .05), [(960, 520, 420, 760, (.42, .27, .13))], (900, 300, 1400, ((255, 216, 150), (180, 120, 70), (50, 40, 50)), (0, .42, 1), .55), 1.04, ruz=.2)
 # ---- 2. ordugâh
@@ -101,7 +101,7 @@ def yesil(b, t):
     # dışarıdaki: Musa'nın kendi gölgesi aynı beze düşer
     x = kf(t, (a-.6, (-260,)), (du-.1, (560,)), (so+1.9, (590,)), (T5()+.6, (500,)))[0]; yr = 1-sm(t, du-.35, du+.05); st = 10*math.sin(t*6.2)*yr; e = sm(t, so-.25, so+.35)*(1-sm(t, so+1.15, so+1.7)); b.save(); b.tasi(x, 1000+abs(st)*.5); b.olc(1.20)
     golge(b, egri([(-120+st, 80, 's'), (-128, -120), (-118, -300), (-86, -420), (-20, -452), (50, -420), (84, -300), (100, -120), (112-st, 80, 's')]), .92, 9); golge(b, egri([(-64, -430), (-84, -500), (-70, -570), (-10, -596), (54, -574), (66, -534), (90, -508), (68, -494), (70, -470), (54, -440), (0, -420)]), .92, 9); golge(b, egri([(-92, -556, 's'), (-96, -596), (-52, -660), (-6, -716), (44, -660), (84, -600), (82, -560, 's'), (0, -574)]), .92, 9)
-    if e > 0: golge(b, serit(ornek([(40, -380), (lerp(110, 190, e), lerp(-250, -350, e)), (lerp(120, 330, e), lerp(-160, -400, e))], 16), np.linspace(66, 38, 16)), .92, 9); golge(b, daire(lerp(120, 340, e), lerp(-160, -404, e), 30, 26), .92, 8)
+    if e > 0: golge(b, serit(ornek([(40, -380), (lerp(110, 190, e), lerp(-250, -350, e)), (lerp(120, 330, e), lerp(-160, -400, e))], 16), np.linspace(66, 38, 16)), .92*sm(e, 0, .14), 9); golge(b, daire(lerp(120, 340, e), lerp(-160, -404, e), 30, 26), .92*sm(e, 0, .14), 8)
     b.restore(); b.restore()
 YES_L = isik_((.30, -.40, .86), (.62, .66, .50), (.40, .44, .34), (.03, .05, .04), [(1330, 560, 420, 1100, (.62, .55, .24))], None, 1.10, ruz=.25, parla=.3)
 # ---- 5. dönüş: üç söz

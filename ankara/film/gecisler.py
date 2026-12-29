@@ -84,7 +84,7 @@ def katla(A, B, u, t, S, yon=1, muhur=(46, 122, 74)):
     p = cv2.warpAffine(P, R, (w, h), flags=cv2.INTER_AREA if z < .6 else cv2.INTER_LINEAR); m = cv2.warpAffine(M, R, (w, h)); g_ = cv2.GaussianBlur(np.roll(np.roll(m, int(18*S), 0), int(12*S), 1), (0, 0), 16*S); f = B[..., :3].astype(np.float32)*(1-.5*g_*(1-m))[..., None]; return np.clip(f*(1-m[..., None])+p*m[..., None], 0, 255).astype(np.uint8)
 def gozkapagi(A, B, u, t, S):
     """Göz kapanır, açılır: iki kapak, kirpikler; A'dan B'ye bakışın içinden geçilir."""
-    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; o = (A if u < .46 else B).copy(); q = _s(min(1, u/.40)) if u < .46 else 1-_s(max(0, (u-.52)/.48)); X = np.linspace(-1, 1, w); kub = 1-.55*X**2; us = lerp(-.12, .56, q)*h*np.where(q > .97, 1., kub*q+1*(1-q)*0+(1-q)*(-.2)+q*(1-kub)*q); al = h-lerp(-.12, .46, q)*h*(kub*(1-q)+q)
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; o = (A if u < .46 else B).copy(); q = _s(min(1, u/.40)) if u < .46 else 1-_s(max(0, (u-.52)/.48)); X = np.linspace(-1, 1, w); kub = 1-.55*X**2; us = lerp(-.25, .56, q)*h*np.where(q > .97, 1., kub*q+1*(1-q)*0+(1-q)*.6+q*(1-kub)*q); al = h-lerp(-.32, .46, q)*h*(kub*(1-q)+q)
     y = np.arange(h)[:, None]; K = np.array([92, 52, 36], np.float32); f = o.astype(np.float32)
     for e, z in ((us[None, :], 1), (al[None, :], -1)):
         d = (e-y)*z; m = np.clip(d/2+.5, 0, 1); ton = np.clip(d/(h*.5), 0, 1); c = K*(1-.45*ton)[..., None]; f = f*(1-m[..., None])+c*m[..., None]; kr = np.exp(-(np.abs(d)/(9*S))**2)*(q > .02); f = f*(1-kr[..., None])+np.array([22, 12, 14], np.float32)*kr[..., None]; go = np.clip(1+d/(70*S), 0, 1)*(d < 0)*.6; f *= (1-go*q)[..., None]
@@ -101,8 +101,8 @@ def isikli_ust(o, U, L, t, S):
 KAR_L = None
 def kar(A, B, u, t, S, renk1='f4f6f8', renk2='dfe6f0', L=None):
     """Kar (ya da köpük, buhar) yığını kareyi örter, geçince ardından B çıkar."""
-    import ortak as O; X, Y = np.meshgrid(np.arange(np.asarray(A).shape[1])/S, np.arange(np.asarray(A).shape[0])/S); m = np.clip((u*1.5-.25-(X*.00030+Y*.00012)+.10*np.sin(X*.006+Y*.004+t)+.06*np.sin(X*.013-Y*.011-t*2))*7, 0, 1)[..., None]; o = np.asarray(A)*(1-m)+np.asarray(B)*m; U = O.Bez(S, saydam=True); q = lerp(-500, 2500, u)
-    for i in range(16): r = O._r(696, i); x, y = q+r.uniform(-300, 300), -60+1240*((i*.618) % 1); O.bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), O.kar(O.rgb(renk1), O.rgb(renk2), r.random()), .95*math.sin(math.pi*min(1, max(0, u)))**.3, tohum=i+200, ic=O.rgb('ffffff'), h=70, n=6)
+    import ortak as O; X, Y = np.meshgrid(np.arange(np.asarray(A).shape[1])/S, np.arange(np.asarray(A).shape[0])/S); q = lerp(-900, 3000, u); m = np.clip((q-90+.25*(540-Y)-X)/420+.5+.42*np.sin(X*.006+Y*.004+t)+.25*np.sin(X*.013-Y*.011-t*2), 0, 1)[..., None]; o = np.asarray(A)*(1-m)+np.asarray(B)*m; U = O.Bez(S, saydam=True)
+    for i in range(16): r = O._r(696, i); x, y = q+r.uniform(-300, 300), -60+1240*((i*.618) % 1); O.bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), O.kar(O.rgb(renk1), O.rgb(renk2), r.random()), .95, tohum=i+200, ic=O.rgb('ffffff'), h=70, n=6)
     return isikli_ust(o, U, L or O.isik_((.40, -.70, .54), (.98, .98, 1.08), (.32, .34, .42), (.10, .10, .13), [], None, 1.05, ruz=0.), t, S)
 
 def erit(A, B, u, t, S): u = _s(u); return (A*(1-u)+B*u).astype(np.uint8)
