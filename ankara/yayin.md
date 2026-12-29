@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 15:07 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 15:12 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -18,27 +18,27 @@ Bölümler
 0:00 Bir yol, bir cenaze
 0:46 Yıldırım
 1:08 Beş kardeş, bir oda
-1:46 Doğudan gelen
-2:01 Ankara, 1402
-2:54 Tepe
-3:20 Demir kafes var mıydı?
-3:57 Yedi ay
-4:27 Eve dönüş yolu
-4:56 Üçe bölünen ev
-5:27 Bursa'da bir mezar
-6:14 Altı yıl
-7:07 Karaman beyinin sofrası
-7:20 Denizin öte yakası
-8:16 Bir gümüş para
-8:42 Kim, hangi gece gidecek?
-9:30 Terzi
-9:51 Keçe külah
-10:34 Çamurlu, 1413
-11:32 Devlet geri geldi
-11:43 Soracağın bir şey var mı?
-13:39 Kanun
-13:55 Bursa'da eski bir türbe
-14:35 Kaça patladı?
+1:48 Doğudan gelen
+2:03 Ankara, 1402
+2:56 Tepe
+3:22 Demir kafes var mıydı?
+3:59 Yedi ay
+4:29 Eve dönüş yolu
+4:58 Üçe bölünen ev
+5:29 Bursa'da bir mezar
+6:16 Altı yıl
+7:09 Karaman beyinin sofrası
+7:24 Denizin öte yakası
+8:21 Bir gümüş para
+8:47 Kim, hangi gece gidecek?
+9:35 Terzi
+9:56 Keçe külah
+10:39 Çamurlu, 1413
+11:37 Devlet geri geldi
+11:48 Soracağın bir şey var mı?
+13:43 Kanun
+13:59 Bursa'da eski bir türbe
+14:40 Kaça patladı?
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
@@ -85,8 +85,8 @@ Bir sorum var, ama cevabı yazma: ilk hangi dakikada "bir dakika..." dedin? Yaln
 - **Mustafa'ya ne oldu?** "O ayrı bir film" de. Beğenilirse devam konusu hazır: Düzmece Mustafa.
 
 ## Kısa video kesilecekse
-- 11:43'ten sonrasını kesme, filmin bütün oyunu orada. 5:56–6:13, 8:02–8:15 ve 11:18–11:32 arası da tek başına çıkmasın.
-- Uygun parça: 2:17–2:37, fil anı. İkinci seçenek: 8:16–8:41, tırnak kadar bir gümüş para.
+- 11:48'ten sonrasını kesme, filmin bütün oyunu orada. 5:58–6:15, 8:07–8:20 ve 11:23–11:37 arası da tek başına çıkmasın.
+- Uygun parça: 2:19–2:39, fil anı. İkinci seçenek: 8:21–8:46, tırnak kadar bir gümüş para.
 
 ## Etiketler
 ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa çelebi, çelebi mehmed, emir süleyman, isa çelebi, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
@@ -102,5 +102,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 14:50'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
+6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 14:55'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

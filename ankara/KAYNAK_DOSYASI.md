@@ -152,3 +152,9 @@ Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâ
 - **"O gün orada bir kardeşi de vardı":** Yakub, 1389 Kosova (yukarıda satır "Yakub"; Emecen dn. 3, Âşıkpaşazâde).
 - **"Sonunda güneye, Karaman'a kaçtı":** İsa'nın Karaman'a çekilmesi Neşrî'de (Öztürk dn. 17) ve TDV "Fetret Devri"nde (https://islamansiklopedisi.org.tr/fetret-devri; arama özetiyle görüldü, sayfa bu ortamdan açılmıyor). TDV sonunu Eskişehir'de bağlar; film Neşrî'nin sözünü aktarır, öteki rivayetler açıklamada.
 - **"Parada kimin adı varsa padişah odur":** sikke ve hutbe hükümdarlık alametidir; Osmanlı'da her yeni padişah kendi adına para bastırır (genel bilgi; DergiPark makalelerinde ortak, örn. https://dergipark.org.tr/en/download/article-file/4212971, arama özetiyle görüldü).
+
+## v7c'de eklenen sözler (29 Aralık)
+- **"Sonra kuzeye çıktı, Karadeniz'i geçti":** Musa, İsfendiyar Bey'in yardımıyla Sinop'tan gemiyle Eflak'a geçti (TDV "İsfendiyar Bey", https://islamansiklopedisi.org.tr/isfendiyar-bey; Küre "Mûsâ Çelebi", https://kureansiklopedi.com/tr/detay/musa-celebi-2; ikisi de arama özetiyle görüldü). Karaman'dan önceki durak yukarıda (Öztürk s. 52, dn. 18). Film Sinop ve Eflak adlarını söylemez; haritada iplik kuzey kıyısından karşı yakaya geçer.
+- **Haritadaki yol canlandırmadır:** Musa'nın kızıl sınırda durup güneye dönmesi belgede yok; kısa yolun Süleyman'ın elinde olduğu bilgisinden çizildi.
+- **"Beylerini öldürttüğünü söylemiştim. Sıra kardeşine gelince sustum":** anlatıcının kendi sözü; Musa'nın Süleyman'ın ölümünde emri verdiği yalnız kimi kronikte (yukarıda "Süleyman'ın sonu iki türlü").
+- **"Bir yanında Musa, bir yanında Süleyman var, derler":** Bursa'daki I. Murad türbesi satırı yukarıda; "derler" kabirlerin kime ait olduğunun gelenekle söylendiğini belirtir.
