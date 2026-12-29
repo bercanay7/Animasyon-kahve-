@@ -37,9 +37,9 @@
   - RESİM: yukarıdan minder, tek kitap, üç çocuk.
 - C09 E Hoca bunu yazmış bile: Arapçayı benim çocuklarımdan iyi konuşuyorlar, diyor.
 - C06 E Belki Mehmed sayfayı erken çevirdi, Musa kızıp geri çevirdi. Çocuk bunlar.
-- C05 E Belki kapıda iki büyük ağabey dururdu. Biri eğilip Musa'nın çözülen kuşağını bağlardı: Süleyman. Yanındaki İsa'ydı, mordaki de Mustafa.
-- C08 E Beş kardeş, bir oda.
-  - RESİM: beşi tek karede, sessiz.
+- C05 E Belki kapıda iki büyük ağabey dururdu. Biri eğilip Musa'nın çözülen kuşağını bağlardı: Süleyman. Öteki, küçükler geçsin diye kapıyı tutardı: İsa.
+- C08 E Dört kardeş, bir oda.
+  - RESİM: dördü tek karede, sessiz.
 
 ## C. Tepe
 - D01 E Derken doğudan Timur geldi. Geçtiği yerde şehirler yıkılıyordu.
@@ -49,7 +49,7 @@
 - E03 E Öğleden sonra yer titremeye başladı.
 - E04 BAYEZID Adam fil getirmiş a—
 - E05 E Bu sözü ben uydurdum, hiçbir kronikte yok. Ama filler gerçek. Orduda Alman bir esir vardı, sayısını yazmış: otuz iki.
-- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman, hani o kuşağı bağlayan ağabey, en iyi askerleri alıp gitti. İsa gitti. Mehmed gitti. Mustafa o karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
+- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman, hani o kuşağı bağlayan ağabey, en iyi askerleri alıp gitti. İsa gitti. Mehmed gitti. Bir kardeşleri daha vardı, Mustafa. O karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
   - RESİM: sancaklar tek tek sökülür, her "gitti"de biri.
 - E07 E Akşama doğru Bayezid bir tepedeydi, etrafını sarmışlardı. Musa yanındaydı. Kaldı mı, kaçamadı mı, kimse yazmamış. Kronikte bir tek şu var: babasıyla esir oldu.
   - RESİM: baba oğul sırt sırta; mızrak halkası kapanır.
@@ -78,8 +78,8 @@
 - H01 E Çağıran Mehmed oldu. İsa'yı yenip Bursa'ya girince bir mektup yazdı, babasını da Musa'yı da istedi.
 - H06 E Bayezid'i Bursa'ya gömdüler. Mehmed de o tepeden gidenlerdendi. Mezarın başında Musa'nın yüzüne bakabildi mi, bilmiyorum.
   - RESİM (yeni): türbe kapısında iki kardeş, sarı ile yeşil; tahtırevan boş döner.
-- H05 E Kapıda duran öteki ağabey, İsa, nasıl gülerdi, neyi severdi, kimse yazmamış. Kaç kere yenilip geri geldiğini yazmışlar: dört.
-- H07 E Bursa bir zamanlar onundu. Bir gelişinde kapısına dayandı. Kardeşimle anlaştık, açın, dedi. Halk kaleye çekildi, kapıyı açmadı. İsa, babasının yattığı şehri ateşe verdi.
+- H05 E Kapıyı tutan ağabey, İsa, nasıl gülerdi, neyi severdi, kimse yazmamış. Kaç kere yenilip geri geldiğini yazmışlar: dört.
+- H07 E Bursa bir zamanlar onundu. Bir gelişinde kapısına dayandı. Kardeşimle anlaştık, açın, dedi. Halk kaleye çekildi, kapıyı açan olmadı. İsa, babasının yattığı şehri ateşe verdi.
   - RESİM (yeni): gece, kapalı kapı; içeride pencereler tek tek söner. Meşale; surun üstü kızıla döner, İsa'nın mavisi arkadan aydınlanır.
 - H02 E Sonunda güneye, Karaman'a kaçtı. Kroniğin sözüyle: "Orada görünmez oldu. Bir daha adı sanı belirmedi."
   - RESİM: **Birinci örtü (deniz).**
@@ -143,7 +143,7 @@
 - J08 E Peki.
 
 ## K. Yüz
-- J09 E Bu örtüyü ilk kaldıran ben değilim.
+- J09 E Ama o günlerde soran biri çıkmıştı.
   - RESİM (yeni): yamanın kalkan köşesi yakında durur; oradan perdeye, Bursa'ya.
 - K01 E Musa Bursa'ya vardığında şehir kuşatma altındaydı. Kapıda Karaman beyi vardı, onu bir zamanlar sofrasına alan bey. Musa Çelebi geldi, dediler.
 - K02 E Bey inanmadı. Gidip yüzüne baktı.
@@ -157,8 +157,8 @@
 - K11 E Kolay oluyormuş.
 
 ## L. Oda
-- M02 E Mehmed'e kardeşlerini soran oldu. Cevabı kısaydı: Bir ülkeye iki padişah sığmaz. Belki haklıydı. Ama bir odaya beş kardeş sığmıştı.
-  - RESİM: tahtın kumaşı ikinci gölgeyle atar; gölge beş küçük baş ve bir kitap olur, söner.
+- M02 E Mehmed'e kardeşlerini soran oldu. Cevabı kısaydı: Bir ülkeye iki padişah sığmaz. Belki haklıydı. Ama bir odaya dört kardeş sığmıştı.
+  - RESİM: tahtın kumaşı ikinci gölgeyle atar; gölge dört baş ve bir kitap olur, söner.
 - O01 E O kelime sonunda bir kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan kanun şöyle der: Tahta geçen, dünyanın düzeni için kardeşlerini öldürebilir. Uygundur.
 - O04 E Bir kardeşi sona saklamıştım. Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında biri daha: Yakub, Musa'nın amcası.
 - O08 E Murad'ın öldürüldüğü gün Yakub da Kosova'daydı, haberi yoktu. Adam yolladılar: "Gel, seni baban ister."

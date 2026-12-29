@@ -82,7 +82,7 @@ def uzanan(b, t):
     """Kısa yolu kapatan el, bu kez denizin öte yanına: kol uzadıkça uzar, parmaklar beyin kıyısına değer."""
     u = sm(t, T_uz(), T_uz()+.80)
     if u <= .01: return
-    x, y = lerp(478, 676, u), lerp(258, 62, u)+4*math.sin(t*9)*sm(t, T_uz()+.8, T_uz()+1.); K = KIM['suleyman']; b.boya(serit(ornek([(470, 300), (lerp(480, 560, u), 262), (x+6, y+22)], 20), 40), (20, 6, 16), .30*u, 10); kol(b, [(462, 278), (lerp(480, 566, u), lerp(276, 214, u)), (x-26, y+26)], 58, 44, K['kaf'], h=70, ten=K['y']['ten'], els=1.75, a=-.75, tut=False)
+    x, y = lerp(506, 676, u), lerp(204, 62, u)+4*math.sin(t*9)*sm(t, T_uz()+.8, T_uz()+1.); K = KIM['suleyman']; b.boya(serit(ornek([(470, 232), (lerp(490, 586, u), lerp(240, 206, u)), (x+6, y+22)], 20), 34), (20, 6, 16), .30*u, 10); kol(b, [(456, 206), (lerp(484, 580, u), lerp(222, 176, u)), (x-26, y+26)], 46, 42, K['kaf'], h=70, ten=K['y']['ten'], els=1.75, a=-.75, tut=False)
 def kuzey(b, t):
     """Çadırdan denize: karşı kıyı görünür, elçinin kayığı gelir. Sonra Musa'nınki gider."""
     T = T1(); ka, el, ro, ge = B_("Karadeniz'in"), B_('kıyısından,')-.35, B_("Romanya'dan"), T_in(); cx, cy, cz = kf(t, (T+.92, (1230, 754, 2.4)), (ka+.38, (1180, 200, 1.30)), (el+.2, (950, 72, 1.36)), (ro+.3, (900, 64, 1.38)), (ge, (980, 96, 1.46)), (T_uz()-.35, (930, 90, 1.44)), (T_uz()+.55, (720, 24, 1.50)), (T_uz()+2.4, (712, 18, 1.53))); b.save(); kamera(b, cx, cy, cz); zemin(b, t); kuzey_sabit(b, t, el, 0.); uzanan(b, t); mehmed_(b, t, ka+.9)
@@ -91,7 +91,8 @@ def kuzey(b, t):
 def kuzey_sabit(b, t, a, g, kiz=False):
     from s_e1 import gen
     gen(b, 'kzdeniz', _kuzey_deniz, 1960, 560, 1.7, 0, -420)
-    romanya(b, t, a, g, kiz); b.boya(daire(456, 396, 76, 15), (20, 6, 16), .4, 9); boydan(b, 'suleyman', 430, 392, .50, 1, dict(bak=(.7, .55) if kiz else (.75, -.4), kas=.5*g*(not kiz)+(.5*sm(t, T_uz(), T_uz()+.3) if not kiz else 0), goz=(1.+.15*g*(not kiz))*kirp_goz(t, a+.8)), t=t, kol1=((-40, 62), (-6, 104)), kol2=((44, 66), (30, 112)))
+    uk = 0. if kiz else sm(t, T_uz()-.10, T_uz()+.06)                                      # uzanan kolu ayrı çizilir, bedendeki kol onun altında kalır
+    romanya(b, t, a, g, kiz); b.boya(daire(456, 396, 76, 15), (20, 6, 16), .4, 9); boydan(b, 'suleyman', 430, 392, .50, 1, dict(bak=(.7, .55) if kiz else (.75, -.4), kas=.5*g*(not kiz)+(.5*sm(t, T_uz(), T_uz()+.3) if not kiz else 0), goz=(1.+.15*g*(not kiz))*kirp_goz(t, a+.8)), t=t, kol1=((-40, 62), (-6, 104)), kol2=((lerp(44, 34, uk), lerp(66, 16, uk)), (lerp(30, 62, uk), lerp(112, 6, uk))))
 def gelin_boy(b, x, y, t):
     from n_elci import gelin
     b.boya(daire(x, y+3, 62, 13), (20, 6, 16), .4, 9); b.parca(egri([(x-44, y-196), (x, y-206), (x+44, y-196), (x+40, y-120), (x+66, y-6, 's'), (x, y+3), (x-66, y-6, 's'), (x-40, y-120)]), rgb('4f8a7a'), 'kadife', 24, 20, 12); [b.kivrim([(x+q*.5, y-120), (x+q, y-14)], 9, 6) for q in (-34, 0, 34)]; b.save(); b.kirp(dik(x-90, y-330, x+90, y-128)); gelin(b, x, y-250, .245, t); b.restore(); b.kordon(egri([(x-42, y-130), (x, y-122), (x+42, y-130)], False), ALTIN, 6)
@@ -115,7 +116,7 @@ def arka_kapi(b, t):
     w = 68*max(.10, 1-.90*ac); q = egri([(-34, 0, 's'), (-34, -72), (-34+w*.18, -100), (-34+w*.5, -114, 's'), (-34+w*.82, -100), (-34+w, -72), (-34+w, 0, 's')]); b.parca(q, rgb('6e4526'), 'iplik', 90, 12, 9, aci=1.57); b.parca(daire(-34+w*.8, -50, 5.5), ALTIN, 'sirma', 100, 5, 5); b.restore()
 def gecis_(b, t):
     """Musa karşı kıyıya: sarı yelken."""
-    a = T_bin(); so = T_son(); cx, cy, cz = kf(t, (B_('Çünkü')-.6, (730, 34, 1.42)), (T_kp()+.1, (706, 30, 1.50)), (a-.25, (704, 28, 1.52)), (a+.85, (930, 50, 1.42)), (so+.25, (880, 10, 1.54)), (so+2.2, (806, -52, 1.88))); b.save(); kamera(b, cx, cy, cz); zemin(b, t); kuzey_sabit(b, t, a-9, 0., True); arka_kapi(b, t); mehmed_(b, t, a+.9); yazi(b, 'Karadeniz', 1160, -96, 84, rgb('eef6f2'), 1., 'atlas', 16, kont=rgb('2f6a80')); kunye(b, 'Romanya', 420, 8, rgb('9a4a58'), t, a-9)
+    a = T_bin(); so = T_son(); cx, cy, cz = kf(t, (B_('Çünkü')-.6, (752, 42, 1.47)), (T_kp()+.1, (720, 36, 1.53)), (a-.25, (718, 34, 1.55)), (a+.85, (930, 50, 1.42)), (so+.25, (880, 10, 1.54)), (so+2.2, (806, -52, 1.88))); b.save(); kamera(b, cx, cy, cz); zemin(b, t); kuzey_sabit(b, t, a-9, 0., True); arka_kapi(b, t); mehmed_(b, t, a+.9); yazi(b, 'Karadeniz', 1160, -96, 84, rgb('eef6f2'), 1., 'atlas', 16, kont=rgb('2f6a80')); kunye(b, 'Romanya', 420, 8, rgb('9a4a58'), t, a-9)
     u = sm(t, a-.25, so+.35); iz(b, KARA, 1.); kayik_(b, t, DONUS, u, MUS, .70); karsila(b, t); b.restore()
 KARA = [(1228, 768), (1130, 738), (1078, 660), (1064, 570), (1072, 450), (1110, 370), (1126, 290)]
 def sahne(t, S): b = Bez(S); guney(b, t); return b, s_g.HARITA, None

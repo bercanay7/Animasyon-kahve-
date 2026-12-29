@@ -17,7 +17,7 @@ def harita(H):
         if t >= x[-1]: return float(y[-1]+(t-x[-1])*max(.0, min(1., m[-1])))
         i = min(n-2, bisect.bisect_right(x.tolist(), t)-1); s = (t-x[i])/h[i]; return float((1+2*s)*(1-s)**2*y[i]+s*(1-s)**2*h[i]*m[i]+s*s*(3-2*s)*y[i+1]+s*s*(s-1)*h[i]*m[i+1])
     f.H = H; return f
-n_oda5_k = (700, 601, 1058, 802.4)                                                          # beş kardeşin odasında açık kitabın yeri (son kare)
+n_oda5_k = (700, 601, 1058, 802.4)                                                          # dört kardeşin odasında açık kitabın yeri (son kare)
 CADIR_K = (882, 522, 1042, 612)                                                            # haritada Karaman çadırının ağzı (geçiş anındaki kare)
 ELCI_K = (701, 563, 1406, 959)                                                             # elçinin bezi (geçiş anındaki kare)
 PERDE_K = (560, 250, 1240, 632)                                                            # tahtırevanın perdesi (F08'in sonu, F02'nin başı)
@@ -31,7 +31,7 @@ eski('tepe', y0('A02')-1.15, [(y0('A02')-1.15, 1.2), (K('A02', 'ordusu'), k('A02
 # ---- B. Oda
 eski('yildirim', y0('C01')-1.45, [(y0('C01')-1.45, 97.4), (K('C01', 'Yıldırım'), 98.62), (K('C01', 'Çabuk'), k('C01', 'Çabuk')), (y1('C01'), ES('C01')), (y1('C01')+1.6, ES('C01')+.2)], 'yildirim', 1.1)
 yeni('kosova', y0('L01')-1.2, 'n_kosova', 'yagmur', 1.05)
-eski('oda', y0('C04')-1.9, [(y0('C04')-1.9, 120.65), (y0('C04')+.4, EB('C04')+.4), (K('C04', 'Mehmed'), k('C04', 'Mehmed')), (K('C04', 'Musa.'), k('C04', 'Musa')), (K('C04', 'Aynı'), k('C04', 'Musa')+.80), (y1('C04')+.1, ES('C04')), (y0('C09'), EB('C09')), (y1('C09'), ES('C09')), (y0('C06'), EB('C06')), (y1('C06'), ES('C06')), (y0('C05')+.9, EB('C05')-.3), (K('C05', 'Biri'), k('C05', 'vardı')-.35), (K('C05', 'bağlardı', True), k('C05', 'ile')+.05), (K('C05', 'Yanındaki'), ES('C05')+.75), (y0('C08')-.45, ES('C05')+1.5)], 'pencere', 1.5)
+eski('oda', y0('C04')-1.9, [(y0('C04')-1.9, 120.65), (y0('C04')+.4, EB('C04')+.4), (K('C04', 'Mehmed'), k('C04', 'Mehmed')), (K('C04', 'Musa.'), k('C04', 'Musa')), (K('C04', 'Aynı'), k('C04', 'Musa')+.80), (y1('C04')+.1, ES('C04')), (y0('C09'), EB('C09')), (y1('C09'), ES('C09')), (y0('C06'), EB('C06')), (y1('C06'), ES('C06')), (y0('C05')+.9, EB('C05')-.3), (K('C05', 'Biri'), k('C05', 'vardı')-.35), (K('C05', 'bağlardı', True), k('C05', 'ile')+.05), (K('C05', 'Öteki'), ES('C05')+.75), (y0('C08')-.45, ES('C05')+1.5)], 'pencere', 1.5)
 eski('oda8', y0('C08')-.45, [(y0('C08')-.45, EB('C08')-.45), (y1('C08'), ES('C08')), (y1('C08')+2., ES('C08')+2.65), (y0('D01'), EB('D01')), (K('D01', 'Geçtiği'), k('D01', 'Geçtiği')), (y1('D01'), ES('D01')), (y0('D02'), EB('D02')), (K('D02', 'Timur'), k('D02', 'Timur')), (y1('D02'), ES('D02')), (y1('D02')+1., ES('D02')+1.)])
 # ---- C. Tepe
 H_SU = [(y0('E01')-1.5, EB('E01')-1.0), (y0('E01'), EB('E01')), (y1('E01'), ES('E01')), (y0('E02'), EB('E02')), (y1('E02'), ES('E02')), (y0('E03'), EB('E03')), (y1('E03'), ES('E03')+.6), (y0('E04'), EB('E04')), (y1('E04'), ES('E04')), (y0('E05'), EB('E05')), (K('E05', 'Ama'), k('E05', 'Ama')), (K('E05', 'otuz'), k('E05', 'otuz')), (y1('E05'), ES('E05')), (y0('E06'), EB('E06')), (K('E06', 'Süleyman'), k('E06', 'Süleyman')), (K('E06', 'alıp'), k('E06', 'çekildi')-.45), (K('E06', 'İsa'), k('E06', 'Mehmed')), (K('E06', 'Mehmed'), k('E06', 'İsa')), (y1('E06'), ES('E06'))]

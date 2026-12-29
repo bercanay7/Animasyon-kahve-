@@ -4,9 +4,9 @@ from s_h import kf
 import s_cd
 K = lambda s, son=False: ykel('M02', s, son)
 def T0(): return K('Ama')+.98
-SIRA = ('mustafa', 'isa', 'suleyman', 'musa')
-def t_git(i): return K('sığmıştı', True)+(.15, .62, 1.09, 1.72)[i]
-def cam(t): return kf(t, (K('Ama')-.2, (1392, 556, 1.10)), (t_git(0), (1392, 556, 1.12)), (t_git(3)+.1, (1380, 560, 1.15)), (y0('O01')-.10, (1010, 640, 1.62)))
+SIRA = ('isa', 'suleyman', 'musa')
+def t_git(i): return K('sığmıştı', True)+(.20, .92, 1.72)[i]
+def cam(t): return kf(t, (K('Ama')-.2, (1392, 556, 1.10)), (t_git(0), (1392, 556, 1.12)), (t_git(2)+.1, (1380, 560, 1.15)), (y0('O01')-.10, (1010, 640, 1.62)))
 def eski_an(t): return s_('C08')+.30+.16*(t-K('Ama'))
 _C = {}
 def dis(kim):
@@ -23,9 +23,9 @@ def ciz(b, t):
     def ara(b, _):
         for k, v in g.items():
             if v < 1 and k in C: p = yol(C[k], True); b.kat(sm(1-v, .1, .8)); b.dikis(p, SIYAH, 22, 15, 10, .30, .8); b.dikis(p, rgb('fff0c4'), 22, 15, 6.5, 1., 2.6); b.restore()
-    ba = sm(t, t_git(3)+.25, t_git(3)+.6); ge = sm(t, t_git(3)+1.0, t_git(3)+1.35)
-    try: s_cd.ANI = cam(t); s_cd.ARA = ara; s_cd.GIZ.update(g, u=ba, yz=dict(bak=(lerp(.95, .35, ge), lerp(.05, .9, ge)), gul=-.2, kas=.35, agiz=0., cat=-.3)); s_cd.c4(b, eski_an(t))
-    finally: s_cd.ANI = s_cd.ARA = None; s_cd.GIZ.clear()
+    ba = sm(t, t_git(2)+.25, t_git(2)+.6); ge = sm(t, t_git(2)+1.0, t_git(2)+1.35)
+    try: s_cd.ANI = cam(t); s_cd.ARA = ara; s_cd.KAPA = ln(t, t_git(0)+.30, t_git(0)+1.55)**1.7; s_cd.GIZ.update(g, u=ba, yz=dict(bak=(lerp(.95, .35, ge), lerp(.05, .9, ge)), gul=-.2, kas=.35, agiz=0., cat=-.3)); s_cd.c4(b, eski_an(t))
+    finally: s_cd.ANI = s_cd.ARA = None; s_cd.KAPA = 0.; s_cd.GIZ.clear()
 def sahne(t, S): b = Bez(S); ciz(b, t); return b, s_cd.SICAK, None
 kare = kareci(sahne)
-def olay(): return [(t_git(i), 'iplik_cekilir', .5, .4) for i in range(4)]
+def olay(): return [(t_git(i), 'iplik_cekilir', .5, .4) for i in range(3)]

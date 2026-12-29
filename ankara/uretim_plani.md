@@ -117,3 +117,10 @@ Neon v7e'de öyküyü yine doğru anlattı (7 / 7,5 / 6,5 / 8,5 / 8) ama 7:34-8:
 - **J09 "Bu örtüyü ilk kaldıran ben değilim":** sahte bitişten Karaman beyinin mezar sahnesine köprü. "Peki" ile kapanan örtünün ucu yeniden kalkar ve açık kalır.
 - **Müzik:** 5:30-8:30 tekdüzeydi; elçi gelince dokuz sekizlik bir oyun havası girer (`film_ses.rom`), Musa'nın cevabında susar, kapı aralanınca geri gelir, karı duyunca kesilir.
 Yeni süre 16:13. Tuzak: `ykel(id, söz, True)` sözün *son geçtiği yer* değil, ilk geçtiği yerin *bitişi*dir.
+
+## v7g (29 Aralık): dört kardeş, bir kapı
+Neon v7f'e aynı notu verdi (7 / 7,5 / 6,5 / 8,5 / 8). Haklı olduğu yer: tahtın yanında dört, odada beş, sonra yine dört kardeş sayılıyordu; İsa da hiç tanınmadan harcanıyordu; J09'daki köprü cümlesi anlaşılmadı. 1.042 kredi.
+- **Sayı dörtte kaldı:** Mustafa odadan çıktı, E06'da iki cümleyle anılıp bırakıldı. Mehmed ile Musa kitabın iki yanında, simetrik.
+- **İsa'nın hareketi:** rüzgârın kapattığı kapıyı küçükler geçsin diye tutar (`s_cd.kanat`, `isa_kol`). Aynı el anıda döner (`n_ani.kapi`), sonra Bursa'nın kapısı ona açılmaz; oda geri geldiğinde (`n_oda5`) o silinince kapı kendi kendine kapanır. Söz söylemeden üç kez.
+- **J09:** "Ama o günlerde soran biri çıkmıştı." "Soracağın bir şey var mı?" sorusuna bağlanıyor.
+Süre 16:17. Bilerek bırakılan: sahte bitişten sonra Karaman beyine dönüş, açıklanmayan yamalar, düz anlatıcı sesi, filin yüksek borusu. Bundan sonra yalnız gerçek hata düzeltilir.

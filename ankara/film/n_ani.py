@@ -15,8 +15,8 @@ def kusak(t, S=1.):
     """E06: kapıda kuşağı bağlayan ağabey, Süleyman."""
     a, e = ykel('E06', 'hani')-.30, ykel('E06', 'en iyi')+.2; u = ln(t, a, e); return solgun(_odada(kel('C05', 'vardı')+.35+1.05*u, S, (1640, 640-6*u, 1.72+.10*u), ('Süleyman', 1800, 784, SUL, sm(t, a+.25, a+.75))), S)
 def kapi(t, S=1.):
-    """H05: kapıda duran öteki ağabey, İsa."""
-    a, e = y0('H05')-1.45, ykel('H05', 'nasıl')-.05; u = ln(t, a, e); return solgun(_odada(kel('C05', 'İsa')-.30+1.25*u, S, (1846, 575, 2.12+.12*u), ('İsa', 1992, 682, ISA, sm(t, y0('H05')-.15, y0('H05')+.35))), S)
+    """H05: kapıyı tutan ağabey, İsa."""
+    a, e = y0('H05')-1.45, ykel('H05', 'nasıl')-.05; u = ln(t, a, e); return solgun(_odada(kel('C05', 'İsa')-.30+1.25*u, S, (1826, 534, 1.97+.06*u), ('İsa', 1966, 690, ISA, sm(t, y0('H05')-.15, y0('H05')+.35))), S)
 def bey(t, S=1.):
     """K01: onu bir zamanlar sofrasına alan bey."""
     a = ykel('K01', 'onu bir')-.30; return solgun(n_fener.kare(ykel('I13', 'sofrasına')+.9+(t-a), S), S)
