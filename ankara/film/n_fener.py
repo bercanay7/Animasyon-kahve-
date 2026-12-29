@@ -3,7 +3,7 @@ from ortak import *
 from s_h import kf
 from s_e1 import gen
 KF = lambda s, son=False: ykel('I13', s, son)
-def T0(): return y0('I13')-.9
+def T0(): return KF("Osmanlı'nın")-.30
 def T_vu(): return KF('Karaman')+.10                                                       # kapıyı vurur
 def T_ac(): return KF('kapısını')-.05                                                      # kapı aralanır
 def T_fe(): return KF('çaldı')+.05                                                         # fener kalkar

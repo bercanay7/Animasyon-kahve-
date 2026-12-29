@@ -26,10 +26,14 @@ def pencere(A, B, u, t, S, k=(793, 84, 1210, 440), geri=True, rad=0):
     cx, cy = lerp(w/2, mx, f), lerp(h/2, my, f); M = np.float32([[z, 0, w/2-cx*z], [0, z, h/2-cy*z]]); o = cv2.warpAffine(B, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     Xc, Yc = (mx-cx)*z+w/2, (my-cy)*z+h/2; r = 2*max(max(min(bw*z/2, Xc), min(bw*z/2, w-Xc))/w, max(min(bh*z/2, Yc), min(bh*z/2, h-Yc))/h)      # pencere kareyi doldururken resim tam ölçüsüne iner, sonda sıçramaz
     N = np.float32([[r, 0, Xc-w*r/2], [0, r, Yc-h*r/2]]); a = cv2.warpAffine(A, N, (w, h), flags=cv2.INTER_AREA if r < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    m = np.zeros((h, w), np.float32); p0 = (int((x0-cx)*z+w/2), int((y0_-cy)*z+h/2)); p1 = (int((x1-cx)*z+w/2), int((y1_-cy)*z+h/2)); cv2.rectangle(m, p0, p1, 1., -1); q = max(1, int(3*S*z)); m = cv2.blur(m, (q, q)); m = (m*(1-sm(u, .80, 1.)))[..., None]; return (o*(1-m)+a*m+.5).astype(np.uint8)
-def dal(A, B, u, t, S, k=(793, 84, 1210, 440)):
+    X0, Y0, X1, Y1 = (x0-cx)*z+w/2, (y0_-cy)*z+h/2, (x1-cx)*z+w/2, (y1_-cy)*z+h/2; r_ = max(2., (rad*S if rad else .045*min(bw, bh))*z); e = 9*S*min(1.6, max(1., z**.5)); g = 1-sm(u, .80, 1.)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)                                         # resim kesilmiş kâğıt değil, kenarı bastırılmış bez: yuvarlak köşe, krem pay, altın teyel, gölge
+    dd = lambda ox=0., oy=0.: np.hypot(np.maximum(np.abs(xx-(X0+X1)/2-ox)-(X1-X0)/2+r_, 0), np.maximum(np.abs(yy-(Y0+Y1)/2-oy)-(Y1-Y0)/2+r_, 0))-r_
+    D = dd(); Ds = dd(5*S, 9*S); go = (np.clip(1-Ds/(26*S), 0, 1)**2*.42*g*(D > 0))[..., None]; dis = np.clip(e-D+.5, 0, 1); ic = np.clip(.5-D, 0, 1); pay = (dis*(1-ic)*g)[..., None]; tey = np.clip(1.6*S-np.abs(D-e*.52)+.5, 0, 1)*(((xx+yy)/S % 24) < 14); hem = np.array([226, 208, 172], np.float32)*(1-tey[..., None])+np.array([172, 122, 52], np.float32)*tey[..., None]
+    o = o*(1-go); o = o*(1-pay)+hem*pay; m = (ic*g)[..., None]; return np.clip(o*(1-m)+a*m+.5, 0, 255).astype(np.uint8)
+def dal(A, B, u, t, S, k=(793, 84, 1210, 440), rad=0):
     """Tersi: kamera A'nın içindeki bir yere dalar, orada B vardır."""
-    return pencere(B, A, 1-u, t, S, k)
+    return pencere(B, A, 1-u, t, S, k, True, rad)
 def yildirim(A, B, u, t, S):
     """Sayfa tepeden aşağı altın bir yıldırımla yarılır, iki yarısı ayrılır; arkası fırtına."""
     A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; r = _r(521); Y = np.linspace(-.02, 1.02, 13); X = .52+.085*np.where(np.arange(13) % 2, 1, -1)*r.uniform(.5, 1.15, 13)+.02*np.linspace(1, -1, 13); yy = np.arange(h)/h; xx = np.interp(yy, Y, X)*w

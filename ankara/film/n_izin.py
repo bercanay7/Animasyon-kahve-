@@ -6,7 +6,7 @@ K2 = lambda s, son=False: ykel('I02', s, son)
 CX, CY, R = 960, 540, 452
 GUM_ = rgb('ced3da')
 def T0(): return y0('I02')-1.1
-def T_ak(): return K2('parayı')-.25                                                       # bakır gümüşe döner
+def T_ak(): return K2('Söz')+.10                                                       # bakır gümüşe döner
 def _zem(b):
     b.parca(tum(), rgb('1f5a3c'), 'kece', 0, 1, 0); r = _r(761)
     for i in range(-1, 9):
@@ -24,7 +24,8 @@ def _gumus(b):
     for i in range(26):                                                                   # kenar yazısı: okunmayan nakış, kabartma çizgi
         a = i*2*math.pi/26; b.save(); b.tasi(CX+R*.785*math.cos(a), CY+R*.785*math.sin(a)); b.don(a+math.pi/2); w = r.uniform(24, 40); b.ip(egri([(-w, r.uniform(-4, 14)), (-w*.4, r.uniform(-26, 0)), (w*.2, r.uniform(4, 18)), (w, r.uniform(-18, 6))], False), rgb('565e69'), 7, .95, 5, .5); (b.ip(daire(r.uniform(-14, 14), -34, 3), rgb('565e69'), 6, .95, 4, .5) if i % 2 else None); b.restore()
 def kam(t):
-    T = T0(); return kf(t, (T, (1230, 640, 1.62)), (T+.75, (1200, 630, 1.52)), (K2('gün')+.1, (960, 560, 1.10)), (K2('istedi')-.2, (1000, 560, 1.16)), (K2('geçecek'), (990, 500, 1.30)), (K2('çıkacaktı'), (968, 420, 1.46)), (K2('Söz')-.25, (962, 470, 1.36)), (K2('verdi')+.2, (960, 552, 1.56)), (T_ak()-.3, (960, 550, 1.50)), (T_ak()+1.0, (960, 540, 1.06)), (y1('I02')+.1, (960, 540, 1.10)), (y1('I02')+2., (960, 540, 1.12)))
+    T = T0(); return kf(t, (T, (1230, 640, 1.62)), (T+.75, (1200, 630, 1.52)), (K2('gün')+.1, (960, 560, 1.10)), (K2('istedi')-.2, (1000, 560, 1.16)), (K2('geçecek'), (990, 500, 1.30)), (K2('alacaktı'), (968, 420, 1.46)), (T_vr()-.55, (962, 480, 1.38)), (T_vr(), (960, 552, 1.56)), (T_vr()+.25, (960, 550, 1.52)), (T_ak()+1.2, (960, 540, 1.06)), (y1('I02')+.1, (960, 540, 1.10)), (y1('I02')+2., (960, 540, 1.12)))
+def T_vr(): return K2('Söz')-.10                                                            # eller kavuşur
 def deniz(b, t, r):
     if r < 6: return
     p = daire(CX, CY, r); b.save(); b.kirp(p); b.parca(daire(CX, CY, R*.60), rgb('2f66a8'), 'atlas', 54, 26, -10, ton=('r', CX-60, CY-90, R*.8, rgb('1c4378')), dokuH=.3)
@@ -38,7 +39,7 @@ def tac_nar(b, x, y, s, t, u):
     """Taçlı nar: karşı yakanın sultanı."""
     b.save(); b.tasi(x, y); b.olc(s); b.don(.05*math.sin(t*1.7)); b.C.drawPath(daire(8, 12, 72), _p(Color=renk((30, 10, 10), .35), MaskFilter=bul(12))); nar(b, 0, 0, 68); b.parca(egri([(-26, -56, 's'), (-36, -104, 's'), (-14, -84), (0, -116, 's'), (14, -84), (36, -104, 's'), (26, -56, 's')]), ALTIN, 'sirma', 110, 9, 9); [b.parca(daire(q, -104-10*(q == 0), 6), KIZIL, 'atlas', 122, 5, 5) for q in (-34, 0, 34)]; b.restore()
 def sini(b, t):
-    T = T0(); an, iz, dz, gc, sl, ka, sz, vr, ak = K2('Sonra')+.45, K2('izin'), K2('denizi'), K2('geçecek'), K2("Süleyman'ın"), K2('çıkacaktı'), K2('Söz'), K2('verdi'), T_ak(); b.save(); kamera(b, *kam(t)); bas(b, 'szem', _zem, 1.2, pay=170); q = _p(Color=renk((0, 10, 0), .45), MaskFilter=bul(26)); b.C.drawPath(daire(CX+14, CY+24, R+6), q); bas(b, 'ssini', _sini, 1.4)
+    T = T0(); an, iz, dz, gc, sl, ka, sz, vr, ak = K2('Sonra')+.45, K2('izin'), K2('denizi'), K2('geçecek'), K2("Süleyman'ın"), K2('alacaktı'), K2('alacaktı', True)+.02, T_vr(), T_ak(); b.save(); kamera(b, *kam(t)); bas(b, 'szem', _zem, 1.2, pay=170); q = _p(Color=renk((0, 10, 0), .45), MaskFilter=bul(26)); b.C.drawPath(daire(CX+14, CY+24, R+6), q); bas(b, 'ssini', _sini, 1.4)
     u = sm(t, ak, ak+1.1)
     if u > 0: b.save(); b.kirp(daire(CX, CY, (R+30)*u)); bas(b, 'sgum', _gumus, 1.4); b.restore()
     deniz(b, t, R*.60*(sm(t, dz-.55, dz+.35)-sm(t, sz-.45, sz+.25)))
@@ -51,18 +52,21 @@ def sini(b, t):
     k0 = sm(t, iz-.5, iz+.1); v = sm(t, dz+.1, ka+.15); B = egri_nokta(v); g = sm(t, sz-.5, sz+.1); bx, by = lerp(1640, B[0], k0), lerp(800, B[1], k0); by += 6*math.sin(t*2.); bx += 1300*g*g; by += 300*g*g
     if k0 > 0 and g < 1: kabuk(b, bx, by, B[2]*k0+.05*math.sin(t*1.9), .92, 1.)
     # eller
-    M, Y = KIM['mehmed'], KIM['musa']; so = 4*math.sin(t*1.4); cek = sm(t, K2('Orada')-.1, ak+.1); kv = sm(t, sz-.1, vr+.02)*(1-cek); sal = 9*math.sin((t-vr)*7)*math.exp(-(t-vr)*1.6) if t > vr else 0
+    M, Y = KIM['mehmed'], KIM['musa']; so = 4*math.sin(t*1.4); cek = sm(t, vr+.32, vr+1.05); kv = sm(t, sz-.1, vr+.02)*(1-cek); sal = 9*math.sin((t-vr)*7)*math.exp(-(t-vr)*1.6) if t > vr else 0
     ye = kd2(t, a0, an); gx, gy = lerp(lerp(560, 470, sm(t, an, an+.6)), 900, kv), lerp(lerp(748, 800, sm(t, an, an+.6))-60*ye, 584+sal, kv); gx -= 620*cek; gy += 260*cek
     kol(b, [(gx-760, gy+470), (gx-400, gy+225), (gx-70, gy+30+so*.5)], 170, 104, M['kaf'], h=120, ten=M['y']['ten'], els=3.2, tut=False, a=-.42+.30*kv)
     mx, my = (lerp(1395, bx+96, k0), lerp(742, by+76, k0)); mx, my = lerp(mx if g <= 0 else lerp(EL_SON[0], 1395, g), 1010, kv), lerp(my if g <= 0 else lerp(EL_SON[1], 742, g), 566+sal, kv); mx += 700*cek; my += 260*cek
     kol(b, [(mx+760, my+470), (mx+400, my+225), (mx+70, my+30-so*.5)], 170, 104, Y['kaf'], h=150, ten=Y['y']['ten'], els=3.2, tut=False, a=math.pi+.42-.30*kv)
-    if kv > .85: [b.parca(egri([(988+3*i, 530+19*i+sal), (952+3*i, 522+19*i+sal), (922+4*i, 531+19*i+sal), (921+4*i, 543+19*i+sal), (952+3*i, 541+19*i+sal), (988+3*i, 547+19*i+sal)]), M['y']['ten'], 'ten', 190+i, 9, 7) for i in range(4)]
+    if t < vr+.40 and kv > .85: pa = -620*cek, 260*cek; b.save(); b.tasi(*pa); b.kat(1-sm(t, vr+.32, vr+.40)); [b.parca(egri([(988+3*i, 530+19*i+sal), (952+3*i, 522+19*i+sal), (922+4*i, 531+19*i+sal), (921+4*i, 543+19*i+sal), (952+3*i, 541+19*i+sal), (988+3*i, 547+19*i+sal)]), M['y']['ten'], 'ten', 190+i, 9, 7) for i in range(4)]; b.restore(); b.restore()          # parmaklar elin üstünde, el çekilirken onunla gider
     w = ykel('I02', "Mehmed'in", False)
+    ke, dg = K2('kendi')-.10, K2('değil')
+    if ke < t < dg+.75:                                                                   # "kendi adına değil": sarı ad teyelle belirir, tutunamaz, düşer
+        q_ = ln(t, dg+.02, dg+.62); b.save(); b.tasi(CX, CY+44); b.don(.30*q_*q_); b.tasi(-CX, -CY-44+760*q_**2.2); b.kat(1-sm(q_, .55, 1.)); yazi(b, 'Musa', CX, CY+44, 150, MUS, sm(t, ke, ke+.60), 'atlas', 104, kont=rgb('7a5a1c')); b.restore(); b.restore()
     if t > ak+.2: yazi(b, 'Mehmed', CX, CY+44, 150, rgb('1f6b43'), sm(t, son_mehmed()-.25, son_mehmed()+.65), 'atlas', 104, kont=rgb('565e69')); 
     b.restore()
 def son_mehmed():
     from saat import YSOZ
-    return [q for q in YSOZ['I02'] if 'Mehmed' in str(q)][-1][1] if False else K2('adına')-.45
+    return [q for q in YSOZ['I02'] if 'Mehmed' in str(q)][-1][1] if False else K2("Mehmed'in")+.10
 def kd2(t, a, b_): return sum(max(0, math.sin((t-a)*math.pi/((b_-a)/3)-i*0))**2 for i in range(1)) if a < t < b_ else 0.
 def egri_nokta(v):
     P = np.array([(1130, 690), (1120, 590), (1030, 520), (962, 440), (960, 372)], float); Q = ornek([tuple(p) for p in P], 60); i = min(58, int(v*58)); f = v*58-i; p = Q[i]*(1-f)+Q[i+1]*f; d = Q[min(59, i+3)]-Q[max(0, i-3)]; return p[0], p[1], math.atan2(d[1], d[0])+math.pi/2

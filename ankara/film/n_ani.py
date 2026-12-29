@@ -1,6 +1,6 @@
 """Hatırlama planları: anlatıcı bir yüzü geri çağırınca o yüzün ilk göründüğü an, kenarları solmuş hâlde bir nefes görünür."""
 from ortak import *
-import s_cd, n_fener
+import s_cd, n_fener, n_kosova
 from kurgu import harita
 def solgun(A, S, u=1.):
     """Kenarlar krem beze solar: şimdi değil, hatırlanan."""
@@ -20,3 +20,6 @@ def kapi(t, S=1.):
 def bey(t, S=1.):
     """K01: onu bir zamanlar sofrasına alan bey."""
     a = ykel('K01', 'onu bir')-.30; return solgun(n_fener.kare(ykel('I13', 'sofrasına')+.9+(t-a), S), S)
+def at_(t, S=1.):
+    """O04: baştaki at, kova, turuncu yen; yüz hâlâ karenin dışında."""
+    a = y0('O04')-1.0; return solgun(n_kosova.kare(ykel('L01', 'vardı', True)+.05+.75*(t-a), S), S)

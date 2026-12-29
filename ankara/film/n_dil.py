@@ -11,7 +11,7 @@ K = lambda s, son=False: ykel('K09', s, son)
 K1 = lambda s, son=False: ykel('K11', s, son)
 def T0(): return y0('K09')-1.35
 def T_s(): return K('Süleyman')-.35                                                        # çiçek
-def T_c(): return K('çünkü')-.10                                                           # sarı iplik yola çıkar
+def T_c(): return K('Kimi')-.10                                                           # sarı iplik yola çıkar
 def T_by(): return K('Beylerini')-.15                                                     # boş kalan sofra
 def T_kd(): return K('Sıra')-.05                                                          # Süleyman'ın resmi
 def T_su(): return K('sustum')-.06                                                        # üstüne yama
@@ -23,7 +23,7 @@ def _masa(b):
     b.parca(dik(-20, -20, 4820, 1420), CIG, 'keten', 0, 1, 0, kal=.8, dokuH=.7); r = _r(301)
     for i in range(7): y = 60+200*i+r.uniform(-20, 20); b.kivrim([(-100+i*100, y), (1100, y+r.uniform(-30, 30)), (2300, y+r.uniform(-30, 30)), (3600, y+r.uniform(-30, 30)), (4900, y)], 60, 5)
 def cam(t):
-    k = [(T0(), (960, 540, 1.)), (T_s(), (960, 540, 1.05)), (K('o sözü'), (960, 520, 1.62)), (T_c()+.1, (985, 520, 1.68)), (K("Musa'ydı")+.05, (PX, 500, 1.42)), (T_by()-.10, (PX, 500, 1.42)), (T_by()+.45, (PX, 500, 1.02)), (T_o()+.45, (PX, 500, .97)), (T_d(), (PX, 505, .99)), (K('varmadı'), (PX+20, 480, 1.34)), (T_k(), (PX+20, 474, 1.40)), (y1('K11')+2.2, (PX, 460, 1.52))]
+    k = [(T0(), (960, 540, 1.)), (T_s(), (960, 540, 1.05)), (K('köyden'), (960, 520, 1.62)), (T_c()+.1, (985, 520, 1.68)), (K("Musa'ydı")+.05, (PX, 500, 1.42)), (T_by()-.10, (PX, 500, 1.42)), (T_by()+.45, (PX, 500, 1.02)), (T_o()+.45, (PX, 500, .97)), (T_d(), (PX, 505, .99)), (K('varmadı'), (PX+20, 480, 1.34)), (T_k(), (PX+20, 474, 1.40)), (y1('K11')+2.2, (PX, 460, 1.52))]
     return kf(t, *k)
 AN = [(-600, -196, 640, 400, lambda: ykel('C04', 'sarı')+.95, (.30, .10, .72, .92)), (-600, 246, 640, 400, lambda: y0('F08')+2.34, (.22, .22, .78, .98)), (600, -196, 640, 400, lambda: ykel('I13', 'çaldı')+.1, (.06, .06, .80, .98)), (600, 246, 640, 400, lambda: K_mut(), (.08, .10, .92, .96))]
 SUL_AN = 437.0
@@ -50,7 +50,7 @@ def sahne(t, S):
         [kronik(b, x, 862, ln(t, gk+.18*i, gk+1.1+.18*i), 61+i) for i, x in enumerate((370, 1550))]
         Q = dik(700, 200, 1220, 760, 6); v = sm(t, T_s()-.05, T_s()+.45); b.dikis(Q, rgb('a58c58'), 24, 18, 5, .9*(1-v)) if v < 1 else None
         if v > 0: b.kat(v); b.parca(Q, rgb('fbf5e6'), 'keten', 14, 12, 7, dokuH=.6); b.dikis(dik(722, 222, 1198, 738, 6), KIZIL, 16, 12, 3.4, .9); b.restore()
-        cicek(b, 960, 480, 1.12, ln(t, K('Süleyman')+.05, K('buldum', True)+.05), t)
+        cicek(b, 960, 480, 1.12, ln(t, K('Süleyman')+.05, K('diyen', True)+.05), t)
     if cx > 1500: musa_(b, t)
     # sarı iplik: çiçeğin göbeğinden Musa'ya
     u = sm(t, T_c(), K("Musa'ydı")+.05); R = ornek([(975, 484), (1130, 400), (1330, 520), (1640, 420), (1980, 540), (2330, 430), (2600, 470), (PX-262, 452)], 160)
@@ -70,7 +70,7 @@ def sahne(t, S):
         if g > 0: w, h = w*z*(1+.25*(1-g)), h*z*(1+.25*(1-g)); X, Y = sx(PX+dx), sy(PY+dy); A = koy_resim(A, ani_(i, S), S, X-w/2, Y-h/2, w, h, a=min(1, g*2), kal=14+50*(1-g), t=t)
     U = Bez(S, saydam=True); U.save(); kamera(U, cx, cy, z)
     # çiçeği işleyen el, iğnesinde kızıl iplik
-    a = K('Süleyman')+.05; c = K('buldum', True)+.05; gl = sm(t, a-.6, a)*(1-sm(t, c+.05, c+.7))
+    a = K('Süleyman')+.05; c = K('diyen', True)+.05; gl = sm(t, a-.6, a)*(1-sm(t, c+.05, c+.7))
     if gl > 0:
         e = (t-a)*7.; r = 60+110*sm(t, a, c); ix, iy = 960+r*math.cos(e*.55-.6), 480+r*.9*math.sin(e*.55-.6); q = 1-gl; ix += 900*q; iy += 700*q; U.ip(egri([(960, 480), ((960+ix)/2+20, (480+iy)/2+46), (ix, iy)], False), SUL, 8, 1-q, 12., .5) if q < .5 else None
         igne(U, ix, iy-14*abs(math.sin(e*1.4)), 230, -.785, 13, (240, 234, 218), h=120, ip_=None); hx, hy = ix+150, iy+150; cig_kol(U, [(hx+1150, hy+900), (hx+470, hy+330), (hx+20, hy+16)], 170, 104, h=130, els=2.8, a=3.6)

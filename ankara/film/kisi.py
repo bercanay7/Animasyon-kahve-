@@ -60,10 +60,10 @@ def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1.,
         for q in ([(-44, -10), (-54, -16)], [(-44, -5), (-57, -4)], [(-43, 0), (-54, 8)]): b.ip(egri(q, False), K_, 1.7, .6*yas, .6, .2)
         b.ip(egri([(-30, 14), (-14, 19), (4, 15)], False), K_, 1.9, .7*yas, .7, .2); [b.ip(egri([(-50+8*i, -72-9*i), (-8, -78-9*i), (44, -73-9*i)], False), K_, 1.8, .5*yas, .7, .2) for i in range(2)]; b.ip(egri([(16+d, 38), (2, 52), (-4, 66)], False), K_, 2., .6*yas, .8, .2)
     # kaşlar: kısa iplikler
-    ky = -13*kas; ct = 9*cat
+    ky = -18*kas; ct = 14*cat                                                              # v7c: telefonda kaş oyunu okunmuyordu, kazanç artırıldı
     for (K, U) in (([(-48, -30+ky*.6), (-26, -42+ky), (0, -44+ky+ct*.4), (20+d*.8, -34+ky*.7+ct)], [(-40, -42+ky*.6), (-14, -56+ky), (12, -54+ky+ct*.5), (27+d*.8, -42+ky*.7+ct)]), ([(42+d*1.1, -36+ky*.7+ct), (56+d*1.2, -44+ky+ct*.3), (74+d*1.1, -38+ky*.8)], [(46+d*1.1, -46+ky*.7+ct), (64+d*1.2, -56+ky+ct*.3), (81+d*1.1, -44+ky*.8)])): killar(b, K, U, [kasr, kar(kasr, (0, 0, 0), .35), kar(kasr, (255, 220, 170), .18)], 42, tohum+3, 3., .05, (.8, 1.1), 1.4, hh=1.6)
     # ağız
-    ax, ay = 34+d*1.2, 70+3*ag
+    ax, ay = 34+d*1.2, 70+3*ag; gul = 1.35*gul
     if ag > .06: q = egri([(ax-24, ay-4-3*gul), (ax-4, ay-8), (ax+20, ay-4-2*gul), (ax+17, ay+8+20*ag), (ax-4, ay+13+30*ag), (ax-20, ay+7+18*ag)]); b.parca(q, (62, 12, 16), 'atlas', 5, 6, -4, dokuH=0); b.save(); b.kirp(q); b.parca(egri([(ax-22, ay-10), (ax+20, ay-10), (ax+17, ay-1), (ax-18, ay-1)]), (238, 226, 200), 'ten', 7, 5, 3); b.parca(egri([(ax-14, ay+14+26*ag), (ax, ay+6+18*ag), (ax+14, ay+16+22*ag), (ax, ay+30+30*ag)]), (176, 62, 58), 'ten', 6, 8, 5); b.restore(); b.ip(q, (150, 52, 44), 4., 1., 2., .5)
     else: b.parca(egri([(ax-22, ay-3-3*gul, 's'), (ax-4, ay-1), (ax+20, ay-3-2*gul, 's'), (ax+8, ay+9), (ax-8, ay+10)]), dudak, 'ten', 9, 9, 6); b.ip(egri([(ax-25, ay-4-4*gul), (ax-4, ay+1), (ax+22, ay-4-3*gul)], False), (92, 30, 28), 2.6, 1., .6, .3)
     # sakal

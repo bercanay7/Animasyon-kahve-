@@ -33,7 +33,7 @@
   - RESİM: sırma yıldırım, şahlanan at, yumuşayan yüz.
 - L01 E Padişahlığı bir savaş meydanında başlamıştı: Kosova'da babası Murad'ı, Musa'nın dedesini öldürdüler, taht o gün ona geçti. O gün orada bir kardeşi de vardı. Onu sona saklıyorum.
   - RESİM: otağ; altın kuşak Bayezid'e uzatılır. Uzakta turuncu kaftanlı biri atını sular. Kuşak bağlanırken bir bez geçer, turuncu artık yoktur.
-- C04 E Oğulları çoktu. İkisini aklında tut, yeter: yeşil Mehmed, sarı Musa. Aynı hocanın önünde okurlardı.
+- C04 E Oğulları çoktu. Adları karışırsa renklerine bak. En çok ikisini göreceksin: yeşil Mehmed, sarı Musa. Aynı hocanın önünde okurlardı.
   - RESİM: yukarıdan minder, tek kitap, üç çocuk.
 - C09 E Hoca bunu yazmış bile: Arapçayı benim çocuklarımdan iyi konuşuyorlar, diyor.
 - C06 E Belki Mehmed sayfayı erken çevirdi, Musa kızıp geri çevirdi. Çocuk bunlar.
@@ -88,12 +88,12 @@
 ## F. Ağabey
 - I01 E Öbür yakada, Edirne'de Süleyman tahttaydı ve güzel yaşıyordu: şairler, uzun sofralar, hamam.
 - I11 E Bu yakada ise, aynı hocadan okumuş o iki çocuk altı yıl aynı evde yaşadı. Belki her akşam aynı sofraya oturdular. Ne o tepeden söz ettiler, ne İsa'dan.
-- I02 E Sonra bir gün Musa, Mehmed'den izin istedi: denizi geçecek, Süleyman'ın karşısına çıkacaktı. Söz de verdi. Orada padişah olursa parayı Mehmed'in adına bastıracaktı. Parada kimin adı varsa padişah odur.
+- I02 E Sonra bir gün Musa, Mehmed'den izin istedi: denizi geçecek, Süleyman'ın tahtını alacaktı. Söz de verdi: parayı kendi adına değil, Mehmed'in adına bastıracaktı. Parada kimin adı varsa padişah odur.
 - I15 E Mehmed izin verdi. Belki kardeşine güvendi. Belki de hesabı basitti: Kim yenilirse yenilsin, bir kardeş eksilecekti.
   - RESİM (yeni): sinide iki nar yan yana, Mehmed'in eli ikisinin arasında; birini öbür yakaya iter, tek kalana bakar.
-- I13 E Yolda Musa, Osmanlı'nın eski düşmanı Karaman beyinin kapısını çaldı. Bey onu yine de sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
+- I13 E Musa uzun yoldan gitti. Önce güneye indi, Osmanlı'nın eski düşmanı Karaman beyinin kapısını çaldı. Bey onu yine de sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
-- I14 E Sonra denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
+- I14 E Sonra kuzeye çıktı, Karadeniz'i geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
   - RESİM (yeni): kar; sarı sancağın altındaki atlılar tek tek döner, kızıla karışır; Musa'nın arkası boşalır.
 - I03 E Vazgeçmedi, 1411 kışında yine geldi. Haberi Süleyman'a hamamda verdiler. "Musa kim ki benim üstüme gelsin?" dedi.
 - I07 E Kim olacak, kardeşin. Belki kuşağını sen bağlamıştın.
@@ -151,14 +151,14 @@
 - K05 E Murad'ı anlatırken o kelimeyi rahatça söylemiştim. Öldürdüler, dedim. Çünkü onu düşman öldürmüştü.
 - K06 E Ama sıra kardeşlere gelince, İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
 - K07 E O kelimeyi üç kez örttüm, üstüne her seferinde en güzel resmi çizdim. Savaşta filin sesi bir kelimeyi yarıda kesince sen tamamlamıştın. Bunlarda belki duraksadın, belki geçip gittin. Kusur sende değil, örten benim.
-- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman için o sözü ben buldum, çünkü kimi kroniğe göre emri veren Musa'ydı. Beylerini öldürttüğünü söylemiştim. Sıra kardeşine gelince sustum. Musa'yı sana sevdirmiştim, söylemeye dilim varmadı.
+- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman için "köyden çıkamadı" diyen benim. Kimi kroniğe göre emri veren Musa'ydı. Beylerini öldürttüğünü söylemiştim. Sıra kardeşine gelince sustum. Musa'yı sana sevdirmiştim, söylemeye dilim varmadı.
 - K11 E Kolay oluyormuş.
 
 ## L. Oda
 - M02 E Mehmed'e kardeşlerini soran oldu. Cevabı kısaydı: Bir ülkeye iki padişah sığmaz. Belki haklıydı. Ama bir odaya beş kardeş sığmıştı.
   - RESİM: tahtın kumaşı ikinci gölgeyle atar; gölge beş küçük baş ve bir kitap olur, söner.
 - O01 E O kelime sonunda bir kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan kanun şöyle der: Tahta geçen, dünyanın düzeni için kardeşlerini öldürebilir. Uygundur.
-- O04 E Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında biri daha: sona sakladığım kardeş, Yakub. Musa'nın amcası.
+- O04 E Bir kardeşi sona saklamıştım. Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında biri daha: Yakub, Musa'nın amcası.
 - O08 E Murad'ın öldürüldüğü gün Yakub da Kosova'daydı, haberi yoktu. Adam yolladılar: "Gel, seni baban ister."
   - RESİM: L01'in arkasındaki turuncu kaftanlı; aynı kare, bu kez ona yaklaşırız.
 - O09 E Kronik diyor ki: "Çadıra gelir gelmez onu da babası gibi ettiler." Artık bu dili biliyorsun.
