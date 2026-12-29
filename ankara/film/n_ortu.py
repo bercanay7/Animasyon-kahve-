@@ -18,7 +18,7 @@ def T_f(): return K('Savaşta')-.62                                             
 def T_ko(): return K('yarıda')+.05                                                         # iplik kopar
 def T_se(): return K('sen')-.10                                                            # iğne izleyiciye uzanır
 def T_ge(): return K('Bunlarda')-.55                                                           # kamera açılır
-def cam(t): return kf(t, (T0(), (960, 500, 1.06)), (t_y(2)+.2, (960, 490, 1.12)), (T_f(), (960, 480, 1.04)), (T_f()+1.0, (FX, 1528, 1.05)), (T_ko(), (FX, 1532, 1.08)), (T_se()+.1, (FX, 1540, 1.10)), (T_ge(), (FX, 1544, 1.12)), (T_ge()+1.25, (960, 1020, .57)), (K('benim')+.1, (960, 1020, .575)), (y0('K09')-1.35, (960, 540, 1.)))
+def cam(t): return kf(t, (T0(), (960, 500, 1.06)), (t_y(2)+.2, (960, 490, 1.12)), (T_f(), (960, 480, 1.04)), (T_f()+1.0, (FX, 1528, 1.05)), (T_ko(), (FX, 1532, 1.08)), (T_se()+.1, (FX, 1540, 1.10)), (T_ge(), (FX, 1544, 1.12)), (T_ge()+1.35, (960, 520, .97)), (K('benim')+.1, (960, 516, 1.02)), (y0('K09')-1.35, (960, 540, 1.)))
 def fil_an(t):
     """Fil sahnesinin saati: borunun sözü kestiği an, "yarıda"ya denk gelir."""
     u = t-T_ko(); return y1('E04')+(u if u < .5 else .5+.6*(1-math.exp(-.36*(u-.5))))     # yavaşlar, bir sonraki sahneye varmadan durur
