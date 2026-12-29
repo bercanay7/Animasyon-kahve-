@@ -169,6 +169,12 @@ def sus(a, b, y=('mz', 'ef'), k=.05):
 sus(kel('E07', 'esir')+3.4, kel('E07', 'esir')+3.45) if False else None
 sus(tk, z('K03')-.1, k=.012)                                                               # filmin tek kesmesi: her şey bir anda susar
 sus(y('J07')+1.9, y('J08')+.5, ('mz',), .8); sus(TP+.1, y('O06')+2.1, ('mz',), .5); ruzgar(TP+.6, y('O06')+2.2-TP, .085, 180, 800); fil('soluk', kel('O11', 'getirdiler')+.8, .035, -.5, 2.1)
+# Söz payı: ölçümde müziğin söze çok yaklaştığı satırlarda iki yol da bu kadar dB iner (E04 bilerek dışarıda: boru sözü örtecek)
+KISIK = dict(E03=4., H05=5., J06=3.5, O08=3.5, I05=3.2, D01=3., K05=2.4, K07=2.2, C08=2., E05=2., J17=2., E02=1.6, F09=1.4, C01=1.4, J04=1.4)
+for i_, d_ in KISIK.items():
+    a_, b_ = int((z(i_)-.15)*SR), int((y(i_)+.15)*SR); m_ = int(.18*SR); g_ = 10**(-d_/20); e_ = np.full(b_-a_, g_, np.float32); e_[:m_] = np.linspace(1, g_, m_); e_[-m_:] = np.linspace(g_, 1, m_)
+    for q_ in ('mz', 'ef'):
+        for x_ in M[q_]: x_[a_:b_] *= e_
 if BOS: print('eşleşmeyen olay adları:', sorted(BOS))
 if __name__ == '__main__':
     Z = YZ; w = wave.open(sys.argv[1]); v = np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float)/32768; assert w.getframerate() == SR and w.getnchannels() == 1; v = v.copy(); rm = lambda x: np.sqrt((x[np.abs(x) > .012]**2).mean()); R = {i: rm(v[int(q[0]*SR):int(q[1]*SR)]) for i, q in Z.items()}; o_ = np.median(list(R.values())); K = np.ones(len(v))

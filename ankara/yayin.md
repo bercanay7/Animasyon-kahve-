@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 11:16 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 14:01 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -11,37 +11,42 @@
 
 ## Açıklama
 ```
-1402'de Yıldırım Bayezid Ankara'da Timur'a esir düştü, Osmanlı bitti sanıldı. Elli bir yıl sonra aynı aile İstanbul'u aldı.
-Arada ne oldu, kaça patladı? Eski kroniklerin sözüyle, otağ bezinden dikilmiş bir dünyada anlatıyoruz. Tuhafına giden bir şey olursa sor.
+1402'de Yıldırım Bayezid Ankara'da Timur'a esir düştü, Osmanlı bitti sanıldı. Elli yıl sonra aynı aile İstanbul'u aldı.
+Arada ne oldu, kaça patladı? Cevabı o tepede babasının yanında kalan oğlanın hayatında aradık. Eski kroniklerin sözüyle, otağ bezinden dikilmiş bir dünyada. Tuhafına giden bir şey olursa sor.
 
 Bölümler
-0:00 Bir padişah esir düştü
-0:32 İpin ucundaki oğlan
-1:28 Yıldırım ve nedimi
-2:06 Doğudan gelen
-2:37 Ankara, 1402
-3:33 Demir kafes var mıydı?
-4:10 Parçalanan ülke
-4:37 Mehmed ile İsa
-5:06 Süleyman
-5:59 Musa
-7:00 Sorun var mı?
-8:18 Kosova, 1389
-8:58 İki padişah
-9:31 Düzmece Mustafa
-10:05 Kanun
+0:00 Bir yol, bir cenaze
+0:44 Yıldırım
+1:02 Beş kardeş, bir oda
+1:46 Doğudan gelen
+2:00 Ankara, 1402
+2:50 Tepe
+3:16 Demir kafes var mıydı?
+4:23 Eve dönüş yolu
+4:51 Üçe bölünen ev
+5:35 Altı yıl
+6:26 Denizin öte yakası
+7:45 Bir gümüş para
+8:12 Kim, hangi gece gidecek?
+9:09 Keçe külah
+9:47 Çamurlu, 1413
+10:45 Devlet geri geldi
+10:54 Sorun var mı?
+12:37 Kanun
+12:52 Bursa'da eski bir türbe
+13:29 Bütün resim
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
 Neşrî, Âşıkpaşazâde, Oruç Beğ ve Anonim Tevârîh-i Âl-i Osman (aşağıdaki makalelerin aktardığı metinler)
+Necdet Öztürk, Musa Çelebi ile Çelebi Mehmed arasındaki mücadele ve Çamurlu Ova, Türk Kültürü İncelemeleri 1, 1999
+Şahin Kılıç, "Musa Çelebi 1403'te 'Sultan' Oldu mu?", 2012
 Feridun M. Emecen, "İhtirasın Gölgesinde Bir Sultan: Yıldırım Bayezid"
-Necdet Öztürk, "Çelebi Mehmed'e Saltanat Yolunu Açan Olay: Çamurlu-Ova Savaşı", Türk Kültürü İncelemeleri 1, 1999
 M. Çağhan Keskin, "Çağdaş Kaynaklarda Ankara Savaşı Sonrası Bursa Sarayı'nın Yağmalanması", Belleten
 M. Fuad Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten
 Dimitris Kastritsis, The Sons of Bayezid, Brill 2007 (Türkçe tanıtımlarından)
 Ekrem Buğra Ekinci, "Osmanlı Hukukunda Şehzâde Katli"
-S. Abdullah Gürbüz, "Mustafa Çelebi ve Küçük Mustafa İsyanları", OTAM 56, 2024
-F. K. Mollaoğlu, "'Düzmece' Olarak Anılan Mustafa Çelebi ve Bizans", 2009
+Vildan Aydın, Dr. Şevkullah Bal Koleksiyonu'ndaki Erken Osmanlı Sikkeleri, Anadolu Üniversitesi 2022 (paranın yazısı)
 
 Görüntüler ve ses
 Bütün resimler bu film için kodla dikilmiş kumaş gibi çizildi; bugüne kalan bir çadırın, minyatürün ya da filmin kopyası değildir. 1402'nin çadırları tam böyleydi demiyoruz. Müzik özgün, kodla yazıldı. Fil, deve ve at soluğu gerçek kayıt: USC Cinema ses arşivi, archive.org (CC0). Anlatım yapay zekâ sesi (ElevenLabs).
@@ -51,10 +56,12 @@ Bütün resimler bu film için kodla dikilmiş kumaş gibi çizildi; bugüne kal
 .
 İZLEDİKTEN SONRA OKU (filmin oyununu açık eder)
 Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta yazmaz. Fillerin sayısını yalnız Schiltberger verir: otuz iki.
+"Belki" ve "bence" ile söylenen her şey bizim yorumumuzdur: sayfa ve kuşak, perdenin dibi, iki kardeşin sofrası, ordugâhtaki yeşil çadır. Kronik yalnız Musa'nın kılık değiştirip karşı ordugâha girdiğini ve nasıl döndüğünü yazar.
 "Görünmez oldu" Neşrî'nin, "dedesinin yanına gönderdiler" Anonim'in, "babası gibi ettiler" Âşıkpaşazâde'nin sözü; hepsini bugünün Türkçesine sadeleştirdik. Süleyman için söylediğimiz söz bizim.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
-İsa'yı kimin öldürttüğü konusunda üç ayrı rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
-Şahruh'un mektubuyla Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
+İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
+Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
+Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
 Bursa'daki türbede sandukaların kime ait olduğu kesin değil; bu yüzden "derler" dedik.
 "Fatih Kanunnamesi" bugün çoğu araştırmacıya göre onundur, sonradan eklendiğini savunanlar da var. Maddede "gerekir" değil, "uygundur" yazar.
 ```
@@ -69,15 +76,16 @@ Bir sorum var, ama cevabı yazma: ilk hangi dakikada "bir dakika..." dedin? Yaln
 - **Demir kafes yalan mı?** Rivayet eski ve yaygın. Bayezid'in yanındaki bir muhafızdan aktarılan söz "kafes gibi bir tahtırevan" der. "Kesin yoktu" yazma.
 - **Bayezid intihar mı etti?** Kaynaklar bölünmüş; "bilmiyoruz" de, yöntem yazma. Kendine zarar yorumu gelirse ciddiye al, 112'yi yaz, tartışmaya girme.
 - **Timur mu haklıydı, Bayezid mi?** Taraf tutma; iki tarafın tarihçisi de kendi hükümdarını haklı çıkarıyor.
-- **"Osmanlı'ya katil mi diyorsunuz?"** Film hüküm vermiyor: Timur'un ailesi ülkeyi bölüştürdü, orada da kardeş kardeşi öldürdü. Hükmü izleyene bırak.
-- **Beş kardeş mi, dört mü, altı mı?** Taht için savaşan beşi: Süleyman, İsa, Mehmed, Musa, Mustafa. Küçük Kasım Bizans'a rehin verilmişti.
+- **"Osmanlı'ya katil mi diyorsunuz?"** Film hüküm vermiyor; kroniklerin nasıl anlattığını gösteriyor. Hükmü izleyene bırak.
+- **Beş kardeş mi, altı mı?** Taht için savaşan beşi: Süleyman, İsa, Mehmed, Musa, Mustafa. Küçük Kasım Bizans'a rehin verilmişti.
+- **Mustafa'ya ne oldu?** "O ayrı bir film" de. Beğenilirse devam konusu hazır: Düzmece Mustafa.
 
 ## Kısa video kesilecekse
-- 7:00'dan sonrasını kesme, filmin bütün oyunu orada. 4:49–5:02, 5:44–5:56 ve 6:30–6:50 arası da tek başına çıkmasın.
-- Uygun parça: 2:37–3:06, fil anı. İkinci seçenek: 1:29–1:53, padişahı vazgeçiren nedim.
+- 10:56'dan sonrasını kesme, filmin bütün oyunu orada. 6:00–6:11, 7:31–7:45 ve 10:31–10:45 arası da tek başına çıkmasın.
+- Uygun parça: 2:17–2:37, fil anı. İkinci seçenek: 7:55–8:12, tırnak kadar bir gümüş para.
 
 ## Etiketler
-ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, çelebi mehmed, musa çelebi, emir süleyman, düzmece mustafa, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
+ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa çelebi, çelebi mehmed, emir süleyman, isa çelebi, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
 
 ## Kapaklar
 - Asıl: `kapak/kapak_A.jpg`, yazısı "OSMANLI BİTTİ"
@@ -90,5 +98,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, çel
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: son 12 saniye (11:04'ten sona). El iğneyi bırakıp çekilir, iğne ortada asılı kalır, üstte boş bir kumaş şerit bekler: **şeridi ve iğneyi kapatma**, filmin son sorusu o. Video kutusunu sağdaki buluta, abone düğmesini sol alta koy.
+6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sorusu 13:45'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

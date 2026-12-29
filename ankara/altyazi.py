@@ -29,16 +29,9 @@ def parcala(m):
         else: O.append((a, e))
     return O
 # elle bölünen cümleler: ekran | ekran, satır / satır
-ELLE = {'A03': "Elli bir yıl sonra / aynı aile İstanbul'u aldı.",
-        'C03': '“Öldür hepsini,” dedi nedim. / “Bunlar neye gerek?|Timur geliyormuş.|Sen sancağı al, ben davulu. / İkimiz yeteriz.”|Bayezid vazgeçti.',
-        'G01': "Timur eski beylere / topraklarını geri verdi.|Osmanlı'nın elinde birkaç parça kaldı:|Edirne'de Süleyman, / Bursa'da İsa, Amasya'da Mehmed.",
-        'J03': "Beyler birer birer Mehmed'e geçti.|Musa Konstantinopolis'i kuşatınca|imparator da Mehmed'i / gemilerle karşıya taşıdı.|O basit hesap yine tuttu.",
-        'L02': "İki oğlu sahadaydı.|Biri Bayezid, öteki Yakub.|Yakub'un, babasının öldüğünden / haberi yoktu.",
-        'O05': "Devlet geri geldi.|Kırk yıl sonra İstanbul'u da aldı.|Taht için beş kardeş savaşmıştı.|Dördünü...",
-        'E03': 'Öğleden sonra...',
-        'K03': "Tanıdı. Şehrin çevresini / ateşe verip kaçtı.|Şişman bir dostu vardı,|nefes nefese arkasından seslendi:|“Osmanoğlu'nun ölüsünden / böyle kaçıyorsan,|dirisi gelse ne yapardın?”",
-        'I03': 'Süleyman geri dönmek zorunda kaldı.|Musa önce yenildi, vazgeçmedi.|1411 kışında Edirne\'yi bastı.|Süleyman hamamdaydı.|“Musa kim ki / benim üstüme gelsin?”',
-        'O01': 'Sakladığım o kelime / sonunda kanuna girdi.|Mehmed\'in torunu Fatih\'e ait / sayılan bir kanuna:|Tahta geçen, kardeşlerini|dünyanın düzeni için öldürebilir.|Uygundur.'}
+ELLE = {'Y01': "1403'te, Anadolu'da bir yoldan / bir cenaze geçiyordu.|Tabutta Osmanlı padişahı / Yıldırım Bayezid vardı,|yanında da bir tek oğlu.",
+        'L01': "Padişahlığı bir savaş meydanında / başlamıştı:|Kosova'da babası Murad'ı, / Musa'nın dedesini öldürdüler,|taht o gün ona geçti.",
+        'F11': "O yolda ne düşündüğünü bilmiyoruz.|Bence, atların adımına uyup giderken / bir şeye karar verdi:|onu kimse böyle bırakamayacaktı."}
 RAKAM = set('üç yüz iki'.split()); _I = None
 def tirnak(x): return re.sub(r'"([^"]*)"', '“\\1”', x)
 ts = lambda t: (lambda q: f'{q//3600000:02d}:{q//60000 % 60:02d}:{q//1000 % 60:02d},{q % 1000:03d}')(int(round(max(0, t)*1000)))

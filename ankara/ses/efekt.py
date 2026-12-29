@@ -61,6 +61,7 @@ def fx(t, ad, g=.5, s=.8):
     if v('akçe yağar'): [metal(t+rg.random()*s, .06*g, rg.uniform(-.6, .6), rg.uniform(.9, 1.8), 8) for i in range(18)]; return
     if v('akçe'): metal(t, .11*g, p, 1.35, 6); return
     if v('kese'): cirp(t, .4*g, p); [metal(t+.03*i, .05*g, p, 1+.1*i, 8) for i in range(5)]; return
+    if v('ekmek'): cirp(t, .10*g, p); fis(t, .25, .08*g, p, 500, 3000); return
     if v('tabak', 'kapak', 'sahan'): metal(t, .09*g, p, .62 if v('kapak') else .8+.06*(int(t*10) % 6), 6); cirp(t, .12*g, p); return
     if v('zincir', 'terazi', 'kefe iner'): [metal(t+.07*i, .05*g, p, .7+.05*i, 6) for i in range(5)]; gicir(t, .3, .06*g, p, 330); return
     if v('ağırlık'): davul(t, .5*g, p, 60, .6); metal(t, .08*g, p, .5, 5); return

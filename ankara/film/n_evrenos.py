@@ -37,8 +37,8 @@ def yol_e(b, t):
     b.restore()
 def goz_tek(b, x, y, a):
     """Yalnız öndeki göz açılır: muzip."""
-    O = GOZ_YER; X, Y_ = x+O[0], y+O[1]; T_ = KIM['evrenos']['y']['ten']; q = daire(X, Y_, 8.6, 6.6*a); b.parca(q, rgb('f8f4ea'), 'atlas', 128, 4, 3); b.save(); b.kirp(q); b.parca(daire(X+3.2, Y_-.4, 4.4), rgb('3a2a1c'), 'atlas', 134, 3, 3); b.parca(daire(X+4.6, Y_-2, 1.4), FIL, 'atlas', 140, 1, 1); b.restore(); b.ip(egri([(X-9.6, Y_+.6), (X-4, Y_-6.4*a), (X+4, Y_-6.8*a), (X+10, Y_+.4)], False), SIYAH, 2.4, 1., 3)
-GOZ_YER = (20, -478)
+    O = GOZ_YER; X, Y_ = x+O[0], y+O[1]; b.save(); b.tasi(X, Y_); b.olc(.82); X = Y_ = 0; q = daire(X, Y_, 8.6, 6.6*a); b.parca(q, rgb('f8f4ea'), 'atlas', 128, 4, 3); b.save(); b.kirp(q); b.parca(daire(X+3.2, Y_-.4, 4.4), rgb('3a2a1c'), 'atlas', 134, 3, 3); b.parca(daire(X+4.6, Y_-2, 1.4), FIL, 'atlas', 140, 1, 1); b.restore(); b.ip(egri([(X-9.6, Y_+.6), (X-4, Y_-6.4*a), (X+4, Y_-6.8*a), (X+10, Y_+.4)], False), SIYAH, 2.4, 1., 3); b.restore()
+GOZ_YER = (15.6, -453.5)
 E_L = isik_((.44, -.68, .58), (1.28, 1.10, .82), (.36, .37, .40), (.14, .12, .06), [], (1500, 200, 1600, ((255, 244, 200), (236, 222, 166), (140, 176, 190)), (0, .42, 1), .7), 1.02, ruz=.4)
 def sahne(t, S): b = Bez(S); yol_e(b, t); return b, E_L, None
 kare = kareci(sahne)

@@ -42,13 +42,21 @@ def _minyatur(b, u, t):
 def el_o(b, x, y, col, t, a=3.55, w0=150, w1=104, L=1., ten=rgb('c99a72'), h=60):
     """İşleyen el: iğneyi tutar; kol sağ alttan gelir."""
     kol(b, [(x+560*L, y+640*L), (x+330*L, y+300*L), (x+62, y+58)], w0, w1, col, 'kadife', h, ten=ten, els=2.4, a=a)
+ACK = (1, 1)                                                                              # "o kelime": bu yazıda örtüsüz duran kelime (satır, sıra)
+def _acilan(b, n):
+    """O kelime: yaması sökülür, düşer; altından kızıl iplikle yazılmış söz çıkar."""
+    P = np.array(KSY[ACK[0]][ACK[1]]); x, y = (P[:, 0].min()+P[:, 0].max())/2, P[:, 1].mean()-4; w = np.ptp(P[:, 0])+60; s_ = ykel('O01', 'sonunda')-.05; d = ykel('O01', 'kanuna')-.05; u = ln(n, d, d+.95)
+    b.ip(yol(ornek([tuple(p) for p in P], 60)), rgb('b3202a'), 12, 1., 5., .5)
+    if u < 1: b.save(); b.tasi(x+70*u, y+620*u*u); b.don(-.55*u); b.olc(1+.25*math.sin(math.pi*min(1, u*1.6))); s_a.yama_ciz(b, 0, 0, w, 92, 1-.80*sm(n, s_, d), tohum=5, h0=16+60*sm(u, 0, .3)); b.restore()
 def kanun(b, t):
     bas(b, 'kanun', _kanun, 1.2); _minyatur(b, ln(t, T_('O01', "Mehmed'in")+.25, T_('O01', "Fatih'e")+.75), t)
     a, z = T_('O01', 'Tahta')-.15, T_('O01', 'öldürebilir')+.62; N_ = sum(len(P) for S_ in KSY for P in S_); u = ln(t, a, z)*N_; uc = None
     for S_ in KSY:
         for P in S_:
             if u <= 0: break
-            n = min(len(P), u); u -= len(P); Q = ornek(P, 60)[:max(2, int(60*n/len(P)))]; b.ip(yol(Q), LACI, 10, 1., 4., .5); [b.ip(daire(P[j][0], P[j][1]-32, 2.6), LACI, 6, 1., 3., .4) for j in range(2, int(n)-1, 5)]; uc = Q[-1]
+            n = min(len(P), u); u -= len(P); Q = ornek(P, 60)[:max(2, int(60*n/len(P)))]; uc = Q[-1]
+            if YT[0] is None or P is not KSY[ACK[0]][ACK[1]]: b.ip(yol(Q), LACI, 10, 1., 4., .5); [b.ip(daire(P[j][0], P[j][1]-32, 2.6), LACI, 6, 1., 3., .4) for j in range(2, int(n)-1, 5)]
+    if YT[0] is not None: _acilan(b, YT[0])
     # el: ilk kez duraksamadan; satır sonundan başına sıçramaz, kayar
     def yer(q):
         v = ln(q, a, z)*N_
