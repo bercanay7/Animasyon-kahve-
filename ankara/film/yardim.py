@@ -1,8 +1,9 @@
 """H-K ve O bölümlerinin yardımcıları: geniş dünya önbelleği, deniz, gemi, er, boş kaftan, kar."""
 from ortak import *
+def _kim(f): return (getattr(f, '__module__', ''), getattr(f, '__qualname__', ''))        # aynı adlı iki katman karışmasın
 def bolge(b, ad, f, x0, y0, x1, y1, k=1., a=1., dx=0., dy=0.):
     """Kareden geniş dünyayı önbellekler: f dünya koordinatında çizer."""
-    q = ('B', ad, b.S, k)
+    q = ('B', ad, b.S, k, x0, y0, x1, y1, _kim(f))
     if q not in _ON:
         if len(_ON) >= EN_COK: _ON.pop(next(iter(_ON)))
         c = Bez(b.S*k, x1-x0, y1-y0, saydam=True); c.tasi(-x0, -y0); f(c); _ON[q] = c.resim()

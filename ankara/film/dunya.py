@@ -9,7 +9,7 @@ def dus_(t, a, b): u = ln(t, a, b); return u*u
 # ---- önbellek
 _ON = {}; EN_COK = 14
 def onb(ad, S, f, k=1., pay=0):
-    a = (ad, S, k)
+    a = (ad, S, k, pay, getattr(f, '__module__', ''), getattr(f, '__qualname__', ''))
     if a not in _ON:
         if len(_ON) >= EN_COK: _ON.pop(next(iter(_ON)))
         b = Bez(S*k, W+2*pay, H+2*pay, saydam=True); b.tasi(pay, pay); f(b); _ON[a] = b.resim()

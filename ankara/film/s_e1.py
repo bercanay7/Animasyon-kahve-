@@ -55,7 +55,7 @@ def _sic_orta(b):
     p = skia.Path(); [p.addCircle(x, 742+r.uniform(-8, 8), r.uniform(44, 62)) for x in np.linspace(-20, 2920, 40)]; p.addRect(skia.Rect.MakeLTRB(-60, 742, 2960, 1100)); p.setFillType(skia.PathFillType.kWinding); b.parca(p, rgb('d9b878'), 'kece', 16, 40, 22); b.pusla(rgb('f2dcab'), .22)
 def gen(b, ad, f, w, h, k=1., x=0., y=0., a=1.):
     """w x h boyunda önbellekli katman."""
-    key = ('gen', ad, b.S, k)
+    key = ('gen', ad, b.S, k, w, h, getattr(f, '__module__', ''), getattr(f, '__qualname__', ''))
     if key not in _ON:
         while len(_ON) >= EN_COK: _ON.pop(next(iter(_ON)))
         q = Bez(b.S*k, w, h, saydam=True); f(q); _ON[key] = q.resim()
