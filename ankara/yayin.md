@@ -64,7 +64,7 @@ Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta
 "Görünmez oldu" Neşrî'nin, "dedesinin yanına gönderdiler" Anonim'in, "babası gibi ettiler" Âşıkpaşazâde'nin sözü; hepsini bugünün Türkçesine sadeleştirdik. Süleyman için söylediğimiz söz bizim.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
 İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
-Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
+Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
 Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
 Bursa'daki türbede sandukaların kime ait olduğu kesin değil; bu yüzden "derler" dedik.
 "Fatih Kanunnamesi" bugün çoğu araştırmacıya göre onundur, sonradan eklendiğini savunanlar da var. Maddede "gerekir" değil, "uygundur" yazar.
