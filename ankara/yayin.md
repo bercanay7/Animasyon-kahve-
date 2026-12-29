@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 15:12 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 15:42 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -22,23 +22,24 @@ Bölümler
 2:03 Ankara, 1402
 2:56 Tepe
 3:22 Demir kafes var mıydı?
-3:59 Yedi ay
-4:29 Eve dönüş yolu
-4:58 Üçe bölünen ev
-5:29 Bursa'da bir mezar
-6:16 Altı yıl
-7:09 Karaman beyinin sofrası
-7:24 Denizin öte yakası
-8:21 Bir gümüş para
-8:47 Kim, hangi gece gidecek?
-9:35 Terzi
-9:56 Keçe külah
-10:39 Çamurlu, 1413
-11:37 Devlet geri geldi
-11:48 Soracağın bir şey var mı?
-13:43 Kanun
-13:59 Bursa'da eski bir türbe
-14:40 Kaça patladı?
+4:08 Yedi ay
+4:38 Eve dönüş yolu
+5:07 Üçe bölünen ev
+5:38 Bursa'da bir mezar
+6:04 Kapanan kapı
+6:38 Altı yıl
+7:31 Karaman beyinin sofrası
+7:46 Denizin öte yakası
+8:51 Bir gümüş para
+9:17 Kim, hangi gece gidecek?
+10:05 Terzi
+10:26 Keçe külah
+11:09 Çamurlu, 1413
+12:07 Devlet geri geldi
+12:18 Soracağın bir şey var mı?
+14:13 Kanun
+14:29 Bursa'da eski bir türbe
+15:10 Kaça patladı?
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
@@ -50,6 +51,8 @@ M. Çağhan Keskin, "Çağdaş Kaynaklarda Ankara Savaşı Sonrası Bursa Saray�
 M. Fuad Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten
 Dimitris Kastritsis, The Sons of Bayezid, Brill 2007 (Türkçe tanıtımlarından)
 Ekrem Buğra Ekinci, "Osmanlı Hukukunda Şehzâde Katli"
+Nezihi Aykut, "Îsâ Çelebi", Küre Ansiklopedi
+Nilgün Elam, "Musa Çelebi'nin Rumeli'ye Geçişinde Hıristiyan Aktörlerin Rolü", SDÜ SBE Dergisi 13, 2011, s. 20-22 ve dn. 74-79
 Vildan Aydın, Dr. Şevkullah Bal Koleksiyonu'ndaki Erken Osmanlı Sikkeleri, Anadolu Üniversitesi 2022 (paranın yazısı)
 
 Görüntüler ve ses
@@ -60,11 +63,11 @@ Bütün resimler bu film için kodla dikilmiş kumaş gibi çizildi; bugüne kal
 .
 İZLEDİKTEN SONRA OKU (filmin oyununu açık eder)
 Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta yazmaz. Fillerin sayısını yalnız Schiltberger verir: otuz iki.
-"Belki" ve "bence" ile söylenen her şey bizim yorumumuzdur: sayfa ve kuşak, perdenin dibi, iki kardeşin sofrası, terzinin o akşam diktiği kol ve keçe külah, ordugâhtaki yeşil çadır. Kronik yalnız Musa'nın kılık değiştirip karşı ordugâha girdiğini ve nasıl döndüğünü yazar.
+"Belki" ve "bence" ile söylenen her şey bizim yorumumuzdur: sayfa ve kuşak, Musa'nın perdenin dibine oturması, babasının orada anlattıkları, iki kardeşin sofrası, terzinin o akşam diktiği kol ve keçe külah, ordugâhtaki yeşil çadır. Kronik yalnız Musa'nın kılık değiştirip karşı ordugâha girdiğini ve nasıl döndüğünü yazar.
 "Görünmez oldu" Neşrî'nin, "dedesinin yanına gönderdiler" Anonim'in, "babası gibi ettiler" Âşıkpaşazâde'nin sözü; hepsini bugünün Türkçesine sadeleştirdik. Süleyman için söylediğimiz söz bizim.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
 İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
-Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
+Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz. "Bugünkü Romanya" dediğimiz yer o günün Eflak'ı; elçinin sözünü Neşrî'nin aktardığından kısalttık. Elçinin açtığı resimli bez, bezdeki yüzler ve kızın kendisi canlandırmadır. İsa'nın Bursa kapısındaki hâli de öyle; kapının açılmadığı ve şehrin yakıldığı kronikte geçer. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
 Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
 Bursa'daki türbede sandukaların kime ait olduğu kesin değil; bu yüzden "derler" dedik.
 "Fatih Kanunnamesi" bugün çoğu araştırmacıya göre onundur, sonradan eklendiğini savunanlar da var. Maddede "gerekir" değil, "uygundur" yazar.
@@ -85,8 +88,8 @@ Bir sorum var, ama cevabı yazma: ilk hangi dakikada "bir dakika..." dedin? Yaln
 - **Mustafa'ya ne oldu?** "O ayrı bir film" de. Beğenilirse devam konusu hazır: Düzmece Mustafa.
 
 ## Kısa video kesilecekse
-- 11:48'ten sonrasını kesme, filmin bütün oyunu orada. 5:58–6:15, 8:07–8:20 ve 11:23–11:37 arası da tek başına çıkmasın.
-- Uygun parça: 2:19–2:39, fil anı. İkinci seçenek: 8:21–8:46, tırnak kadar bir gümüş para.
+- 12:18'ten sonrasını kesme, filmin bütün oyunu orada. 6:20–6:38, 8:37–8:50 ve 11:53–12:07 arası da tek başına çıkmasın.
+- Uygun parça: 2:19–2:39, fil anı. İkinci seçenek: 8:51–9:16, tırnak kadar bir gümüş para.
 
 ## Etiketler
 ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa çelebi, çelebi mehmed, emir süleyman, isa çelebi, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
@@ -102,5 +105,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 14:55'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
+6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 15:25'te gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

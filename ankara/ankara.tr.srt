@@ -261,731 +261,762 @@ Timur yola çıkınca onu önünde yürütüyor,
 konaklayınca çadırının önüne indirtiyordu.
 
 61
-00:03:48,900 --> 00:03:52,450
+00:03:48,900 --> 00:03:51,910
 Musa'nın ordugâhta dolaşmasına izin vardı.
 
 62
-00:03:52,660 --> 00:03:55,600
+00:03:52,220 --> 00:03:55,380
 Belki akşamları, herkes
 ateşin başına çekilince,
 
 63
-00:03:55,620 --> 00:03:58,200
+00:03:55,400 --> 00:03:57,950
 gelip o perdenin dibine oturdu.
 
 64
-00:04:00,460 --> 00:04:02,290
-Böyle yedi ay geçti.
+00:03:58,950 --> 00:04:02,900
+Belki babası ona Kosova'yı,
+tahta geçtiği günü anlattı.
 
 65
-00:04:02,550 --> 00:04:05,280
-Martta, Akşehir'de Bayezid öldü.
+00:04:03,440 --> 00:04:06,042
+O gün orada olan kardeşini de anlattı mı?
 
 66
-00:04:05,530 --> 00:04:08,660
-Kimi hastalıktan dedi, kimi kendi eliyle.
+00:04:06,940 --> 00:04:08,080
+Hiç sanmam.
 
 67
-00:04:11,120 --> 00:04:13,180
-Timur, Musa'yı çağırttı.
+00:04:09,680 --> 00:04:11,740
+Böyle yedi ay geçti.
 
 68
-00:04:13,200 --> 00:04:20,100
+00:04:12,050 --> 00:04:14,880
+Martta, Akşehir'de Bayezid öldü.
+
+69
+00:04:15,150 --> 00:04:18,430
+Kimi hastalıktan öldü dedi,
+kimi canına kıydı.
+
+70
+00:04:20,890 --> 00:04:22,950
+Timur, Musa'yı çağırttı.
+
+71
+00:04:22,970 --> 00:04:29,870
 Sırtına kaftan giydirdi, beline kılıç
 kuşattı, altın verdi, otuz at verdi.
 
-69
-00:04:20,120 --> 00:04:22,110
+72
+00:04:29,890 --> 00:04:31,880
 Sonra babasını verdi.
 
-70
-00:04:22,820 --> 00:04:25,580
+73
+00:04:32,590 --> 00:04:35,350
 Ailesini dağıtan adam
 ona kılıç kuşatırken,
 
-71
-00:04:25,600 --> 00:04:29,450
+74
+00:04:35,370 --> 00:04:39,220
 kardeşleri babalarının
 tahtı için birbirine giriyordu.
 
-72
-00:04:30,910 --> 00:04:32,940
+75
+00:04:40,680 --> 00:04:42,710
 Timur doğuya döndü.
 
-73
-00:04:33,110 --> 00:04:35,120
+76
+00:04:42,880 --> 00:04:44,890
 Musa, babasıyla batıya.
 
-74
-00:04:36,580 --> 00:04:38,410
+77
+00:04:46,350 --> 00:04:48,180
 Yol uzundu.
 
-75
-00:04:38,710 --> 00:04:43,125
+78
+00:04:48,480 --> 00:04:52,895
 Oğullarının tepede bıraktığı adamı,
 oğullarından biri eve götürüyordu.
 
-76
-00:04:47,150 --> 00:04:49,315
+79
+00:04:56,920 --> 00:04:59,085
 O yolda ne düşündüğünü bilmiyoruz.
 
-77
-00:04:49,520 --> 00:04:53,630
+80
+00:04:59,290 --> 00:05:03,400
 Bence, atların adımına uyup giderken
 bir şeye karar verdi:
 
-78
-00:04:53,850 --> 00:04:56,230
+81
+00:05:03,620 --> 00:05:06,000
 onu kimse böyle bırakamayacaktı.
 
-79
-00:04:59,290 --> 00:05:01,980
+82
+00:05:09,060 --> 00:05:11,750
 Ama ev dediği yer üçe bölünmüştü.
 
-80
-00:05:02,210 --> 00:05:06,710
+83
+00:05:11,980 --> 00:05:16,480
 Edirne'de Süleyman, Bursa'da İsa,
 Amasya'da Mehmed oturuyordu;
 
-81
-00:05:06,930 --> 00:05:09,330
+84
+00:05:16,700 --> 00:05:19,100
 üçü de babasının tahtını istiyordu.
 
-82
-00:05:10,790 --> 00:05:13,490
+85
+00:05:20,560 --> 00:05:23,260
 Musa ancak Kütahya'ya kadar gelebildi.
 
-83
-00:05:13,740 --> 00:05:18,150
+86
+00:05:23,510 --> 00:05:27,920
 Orada, tabutun başında,
 onları eve kimin çağıracağını bekledi.
 
-84
-00:05:20,210 --> 00:05:21,750
+87
+00:05:29,980 --> 00:05:31,520
 Çağıran Mehmed oldu.
 
-85
-00:05:22,020 --> 00:05:27,740
+88
+00:05:31,790 --> 00:05:37,510
 İsa'yı yenip Bursa'ya girince bir mektup
 yazdı, babasını da Musa'yı da istedi.
 
-86
-00:05:30,000 --> 00:05:32,700
+89
+00:05:39,770 --> 00:05:42,470
 Bayezid'i Bursa'ya gömdüler.
 
-87
-00:05:33,000 --> 00:05:35,510
+90
+00:05:42,770 --> 00:05:45,280
 Mehmed de o tepeden gidenlerdendi.
 
-88
-00:05:35,800 --> 00:05:39,520
+91
+00:05:45,570 --> 00:05:49,290
 Mezarın başında Musa'nın yüzüne
 bakabildi mi, bilmiyorum.
 
-89
-00:05:41,780 --> 00:05:45,580
-İsa ise, kapıda duran öteki
-ağabey, hiç vazgeçmedi.
-
-90
-00:05:45,740 --> 00:05:48,830
-Dört kere yenildi, dört kere geri geldi.
-
-91
-00:05:50,290 --> 00:05:53,990
-Nasıl gülerdi, neyi severdi,
-kimse yazmamış.
-
 92
-00:05:54,260 --> 00:05:57,020
-Bir tek bunu yazmışlar: Geri geldi.
+00:05:51,550 --> 00:05:58,370
+Kapıda duran öteki ağabey, İsa, nasıl
+gülerdi, neyi severdi, kimse yazmamış.
 
 93
-00:05:58,680 --> 00:06:00,630
-Sonunda güneye, Karaman'a kaçtı.
+00:05:58,470 --> 00:06:02,290
+Kaç kere yenilip geri geldiğini yazmışlar:
+dört.
 
 94
-00:06:00,650 --> 00:06:04,230
-Kroniğin sözüyle: “Orada görünmez oldu.
+00:06:04,550 --> 00:06:07,840
+Bir gelişinde Bursa'nın kapısına dayandı.
 
 95
-00:06:04,360 --> 00:06:06,390
-Bir daha adı sanı belirmedi.”
+00:06:08,050 --> 00:06:10,490
+Kardeşimle anlaştık, açın, dedi.
 
 96
-00:06:11,650 --> 00:06:15,170
-Taht için dört kardeştiler. Kaldı üç.
+00:06:11,260 --> 00:06:13,930
+Halk kaleye çekildi, kapıyı açmadı.
 
 97
-00:06:17,230 --> 00:06:21,930
+00:06:15,000 --> 00:06:18,100
+İsa, babasının yattığı şehri ateşe verdi.
+
+98
+00:06:20,760 --> 00:06:23,080
+Sonunda güneye, Karaman'a kaçtı.
+
+99
+00:06:23,480 --> 00:06:26,530
+Kroniğin sözüyle: “Orada görünmez oldu.
+
+100
+00:06:26,660 --> 00:06:28,790
+Bir daha adı sanı belirmedi.”
+
+101
+00:06:34,050 --> 00:06:37,370
+Taht için dört kardeştiler. Kaldı üç.
+
+102
+00:06:39,430 --> 00:06:44,130
 Öbür yakada, Edirne'de Süleyman
 tahttaydı ve güzel yaşıyordu:
 
-98
-00:06:22,010 --> 00:06:25,060
+103
+00:06:44,210 --> 00:06:47,260
 şairler, uzun sofralar, hamam.
 
-99
-00:06:27,720 --> 00:06:33,140
+104
+00:06:49,920 --> 00:06:55,340
 Bu yakada ise, aynı hocadan okumuş
 o iki çocuk altı yıl aynı evde yaşadı.
 
-100
-00:06:33,440 --> 00:06:35,920
+105
+00:06:55,640 --> 00:06:58,120
 Belki her akşam aynı sofraya oturdular.
 
-101
-00:06:36,220 --> 00:06:39,130
+106
+00:06:58,420 --> 00:07:01,330
 Ne o tepeden söz ettiler, ne İsa'dan.
 
-102
-00:06:41,390 --> 00:06:44,940
+107
+00:07:03,590 --> 00:07:07,140
 Sonra bir gün Musa,
 Mehmed'den izin istedi:
 
-103
-00:06:45,220 --> 00:06:48,270
+108
+00:07:07,420 --> 00:07:10,470
 denizi geçecek,
 Süleyman'ın tahtını alacaktı.
 
-104
-00:06:48,550 --> 00:06:53,290
+109
+00:07:10,750 --> 00:07:15,490
 Söz de verdi: parayı kendi adına değil,
 Mehmed'in adına bastıracaktı.
 
-105
-00:06:53,530 --> 00:06:56,400
+110
+00:07:15,730 --> 00:07:18,600
 Parada kimin adı varsa padişah odur.
 
-106
-00:06:57,660 --> 00:06:59,550
+111
+00:07:19,860 --> 00:07:21,750
 Mehmed izin verdi.
 
-107
-00:06:59,810 --> 00:07:01,460
+112
+00:07:22,010 --> 00:07:23,660
 Belki kardeşine güvendi.
 
-108
-00:07:01,590 --> 00:07:06,980
+113
+00:07:23,790 --> 00:07:29,180
 Belki de hesabı basitti: Kim yenilirse
 yenilsin, bir kardeş eksilecekti.
 
-109
-00:07:09,440 --> 00:07:11,390
+114
+00:07:31,640 --> 00:07:33,590
 Musa uzun yoldan gitti.
 
-110
-00:07:11,630 --> 00:07:16,670
+115
+00:07:33,830 --> 00:07:38,870
 Önce güneye indi, Osmanlı'nın eski düşmanı
 Karaman beyinin kapısını çaldı.
 
-111
-00:07:17,030 --> 00:07:20,540
+116
+00:07:39,230 --> 00:07:42,740
 Bey onu yine de sofrasına aldı,
 bir süre misafir etti.
 
-112
-00:07:20,810 --> 00:07:22,788
+117
+00:07:43,010 --> 00:07:44,988
 Konuğunun yüzünü unutmayacaktı.
 
-113
-00:07:25,030 --> 00:07:29,000
-Sonra kuzeye çıktı, Karadeniz'i
-geçti, asker topladı.
+118
+00:07:47,630 --> 00:07:52,810
+Derken Karadeniz'in öbür kıyısından,
+bugünkü Romanya'dan bir elçi geldi.
 
-114
-00:07:29,300 --> 00:07:34,220
+119
+00:07:52,980 --> 00:07:56,810
+Oranın beyi Musa'yı istiyordu:
+Gelsin, kızımı vereyim.
+
+120
+00:07:57,060 --> 00:07:59,910
+Musa denizi geçti, asker topladı.
+
+121
+00:08:00,080 --> 00:08:05,060
 Ama ilk savaşta beylerin bir kısmı
 atını çevirip Süleyman'ın yanına geçti.
 
-115
-00:07:34,610 --> 00:07:37,820
+122
+00:08:05,320 --> 00:08:08,400
 Musa arkasına baktı: yine gidiyorlardı.
 
-116
-00:07:40,280 --> 00:07:44,060
+123
+00:08:10,860 --> 00:08:14,640
 Vazgeçmedi, 1411 kışında yine geldi.
 
-117
-00:07:44,310 --> 00:07:46,538
+124
+00:08:14,890 --> 00:08:17,118
 Haberi Süleyman'a hamamda verdiler.
 
-118
-00:07:46,790 --> 00:07:49,450
+125
+00:08:17,370 --> 00:08:20,030
 “Musa kim ki benim üstüme gelsin?” dedi.
 
-119
-00:07:50,410 --> 00:07:52,010
+126
+00:08:20,990 --> 00:08:22,590
 Kim olacak, kardeşin.
 
-120
-00:07:52,030 --> 00:07:54,400
+127
+00:08:22,610 --> 00:08:24,980
 Belki kuşağını sen bağlamıştın.
 
-121
-00:07:55,760 --> 00:07:58,488
+128
+00:08:26,340 --> 00:08:29,068
 Haberi getiren ağanın da
 sakalını yoldurdu.
 
-122
-00:07:58,630 --> 00:08:02,880
+129
+00:08:29,210 --> 00:08:33,460
 Ağa gitti, Musa'ya katıldı,
 arkasından öteki beyler.
 
-123
-00:08:03,120 --> 00:08:05,630
+130
+00:08:33,700 --> 00:08:36,210
 Bu kez gidenler Musa'ya geliyordu.
 
-124
-00:08:07,690 --> 00:08:09,250
+131
+00:08:38,270 --> 00:08:39,830
 Süleyman gece kaçtı.
 
-125
-00:08:09,410 --> 00:08:11,660
+132
+00:08:39,990 --> 00:08:42,240
 Sabah bir köyde etrafını sardılar.
 
-126
-00:08:11,800 --> 00:08:13,150
+133
+00:08:42,380 --> 00:08:43,730
 O köyden çıkamadı.
 
-127
-00:08:19,010 --> 00:08:20,150
+134
+00:08:49,590 --> 00:08:50,730
 Kaldı iki.
 
-128
-00:08:22,070 --> 00:08:26,180
+135
+00:08:52,650 --> 00:08:56,760
 Musa Edirne'de babasının tahtına
 oturdu, para bastırdı.
 
-129
-00:08:26,300 --> 00:08:29,800
+136
+00:08:56,880 --> 00:09:00,380
 Söz vermişti, üstünde
 Mehmed'in adı olacaktı.
 
-130
-00:08:31,260 --> 00:08:35,950
+137
+00:09:01,840 --> 00:09:06,530
 O paralardan biri bugün bir müzede
 duruyor, tırnak kadar bir gümüş.
 
-131
-00:08:36,120 --> 00:08:39,840
+138
+00:09:06,700 --> 00:09:10,420
 Üstünde şu yazıyor: Musa, Bayezid'in oğlu.
 
-132
-00:08:41,300 --> 00:08:44,230
+139
+00:09:11,880 --> 00:09:14,810
 Babasını yazmıştı, kardeşini yazmamıştı.
 
-133
-00:08:44,480 --> 00:08:46,110
+140
+00:09:15,060 --> 00:09:16,690
 Bu kez bırakan oydu.
 
-134
-00:08:48,370 --> 00:08:51,570
+141
+00:09:18,950 --> 00:09:22,150
 Sonra çevresindeki beylere baktı.
 
-135
-00:08:51,590 --> 00:08:54,330
+142
+00:09:22,170 --> 00:09:24,910
 Çoğu daha dün Süleyman'ın beyiydi.
 
-136
-00:08:54,350 --> 00:08:59,140
+143
+00:09:24,930 --> 00:09:29,720
 Belki her birine aynı soruyla baktı:
 Bu, hangi gece gidecek?
 
-137
-00:09:00,200 --> 00:09:02,940
+144
+00:09:30,780 --> 00:09:33,520
 Kimini öldürttü, kiminin malını aldı.
 
-138
-00:09:03,140 --> 00:09:05,320
+145
+00:09:33,720 --> 00:09:35,900
 Kalanlar ondan korkmaya başladı.
 
-139
-00:09:06,530 --> 00:09:10,020
+146
+00:09:37,110 --> 00:09:40,600
 Musa'nın dedesiyle birlikte
 savaşmış yaşlı Evrenos bile,
 
-140
-00:09:10,040 --> 00:09:12,760
+147
+00:09:40,620 --> 00:09:43,340
 yanına çağrılmamak için kör
 numarası yaptı.
 
-141
-00:09:12,780 --> 00:09:17,040
+148
+00:09:43,360 --> 00:09:47,620
 Musa inanmadı, önüne
 et diye kurbağa koydurttu.
 
-142
-00:09:17,240 --> 00:09:19,360
+149
+00:09:47,820 --> 00:09:49,940
 Evrenos hiç bozmadan yedi.
 
-143
-00:09:20,620 --> 00:09:23,660
+150
+00:09:51,200 --> 00:09:54,240
 Musa bu sefer inandı, adamı evine yolladı.
 
-144
-00:09:23,980 --> 00:09:27,560
+151
+00:09:54,560 --> 00:09:58,140
 Evrenos eve varınca ilk iş
 Mehmed'e haber saldı.
 
-145
-00:09:28,820 --> 00:09:31,030
+152
+00:09:59,400 --> 00:10:01,610
 Musa güvenmedikçe gidiyorlardı.
 
-146
-00:09:31,120 --> 00:09:33,660
+153
+00:10:01,700 --> 00:10:04,240
 Gittikçe de Musa haklı çıkıyordu.
 
-147
-00:09:36,120 --> 00:09:39,140
+154
+00:10:06,700 --> 00:10:09,720
 Gitmeyenlerden biri terzisiydi, Saruca.
 
-148
-00:09:39,370 --> 00:09:43,030
+155
+00:10:09,950 --> 00:10:13,610
 Belki o akşam da oturup
 Musa'nın sökülen kolunu dikti.
 
-149
-00:09:45,690 --> 00:09:49,780
+156
+00:10:16,270 --> 00:10:20,360
 Mehmed iki kere üstüne geldi,
 iki kere yenilip döndü.
 
-150
-00:09:50,240 --> 00:09:52,870
+157
+00:10:20,820 --> 00:10:23,450
 1413 yazında üçüncü kez geldi.
 
-151
-00:09:53,110 --> 00:09:55,770
+158
+00:10:23,690 --> 00:10:26,350
 Bu kez yanında Musa'dan kaçanlar vardı.
 
-152
-00:09:57,630 --> 00:10:03,620
+159
+00:10:28,210 --> 00:10:34,200
 Bir gün Musa başına keçe bir külah
 geçirdi, belki onu da Saruca dikmişti.
 
-153
-00:10:03,940 --> 00:10:07,520
+160
+00:10:34,520 --> 00:10:38,100
 Kılığını değiştirdi,
 kardeşinin ordugâhına karıştı.
 
-154
-00:10:07,730 --> 00:10:09,140
+161
+00:10:38,310 --> 00:10:39,720
 Askeri sayacaktı.
 
-155
-00:10:10,400 --> 00:10:14,520
+162
+00:10:40,980 --> 00:10:45,100
 Çadırların arasından geçti,
 ateşlerin başındaki yüzlere baktı.
 
-156
-00:10:14,830 --> 00:10:17,245
+163
+00:10:45,410 --> 00:10:47,825
 Ankara'da kimlerin gittiğini görmüştü.
 
-157
-00:10:17,300 --> 00:10:19,750
+164
+00:10:47,880 --> 00:10:50,330
 Şimdi nereye gittiklerini görüyordu.
 
-158
-00:10:22,010 --> 00:10:24,700
+165
+00:10:52,590 --> 00:10:55,280
 Belki yeşil bir çadırın önünde durdu.
 
-159
-00:10:24,940 --> 00:10:26,470
+166
+00:10:55,520 --> 00:10:57,050
 İçeride ışık yanıyordu.
 
-160
-00:10:29,330 --> 00:10:30,620
+167
+00:10:59,910 --> 00:11:01,200
 Kimse onu tanımadı.
 
-161
-00:10:31,270 --> 00:10:37,510
+168
+00:11:01,850 --> 00:11:08,090
 Kronik nasıl döndüğünü üç sözle yazmış:
 mahzun, kırgın, umutsuz.
 
-162
-00:10:40,170 --> 00:10:42,910
+169
+00:11:10,750 --> 00:11:13,490
 5 Temmuz 1413, Çamurlu.
 
-163
-00:10:42,930 --> 00:10:47,010
+170
+00:11:13,510 --> 00:11:17,590
 Koca ordudan yanında iki üç bey kalmıştı.
 
-164
-00:10:47,360 --> 00:10:49,140
+171
+00:11:17,940 --> 00:11:19,720
 Musa yine de dövüştü.
 
-165
-00:10:50,400 --> 00:10:53,870
+172
+00:11:20,980 --> 00:11:24,450
 Yenilince atını sürdü, at çamura saplandı.
 
-166
-00:10:54,260 --> 00:10:57,720
+173
+00:11:24,840 --> 00:11:28,300
 Yanında terzisi Saruca vardı.
 O gitmemişti.
 
-167
-00:10:59,380 --> 00:11:01,120
+174
+00:11:29,960 --> 00:11:31,700
 Saruca eğildi.
 
-168
-00:11:01,370 --> 00:11:03,600
+175
+00:11:31,950 --> 00:11:34,180
 Musa belki yardım edecek sandı.
 
-169
-00:11:03,910 --> 00:11:06,610
+176
+00:11:34,490 --> 00:11:37,190
 Saruca atın bacağındaki siniri kesti.
 
-170
-00:11:09,070 --> 00:11:11,850
+177
+00:11:39,650 --> 00:11:42,430
 Sonra Musa'yı tuttu, Mehmed'e götürdü.
 
-171
-00:11:14,110 --> 00:11:16,060
+178
+00:11:44,690 --> 00:11:46,640
 İki kardeş karşı karşıya.
 
-172
-00:11:16,600 --> 00:11:20,490
+179
+00:11:47,180 --> 00:11:51,070
 Göz göze geldiler mi,
 bir şey dediler mi? Yazmıyor.
 
-173
-00:11:24,550 --> 00:11:29,870
+180
+00:11:55,130 --> 00:12:00,450
 Kronikte yalnız şu var: “O gece Bursa'ya,
 dedesinin yanına gönderdiler.”
 
-174
-00:11:36,930 --> 00:11:38,290
+181
+00:12:07,510 --> 00:12:08,870
 Kaldı bir.
 
-175
-00:11:38,574 --> 00:11:40,230
+182
+00:12:09,154 --> 00:12:10,810
 On bir yıl bitmişti.
 
-176
-00:11:40,470 --> 00:11:43,400
+183
+00:12:11,050 --> 00:12:13,980
 Mehmed tahta oturdu, parçaları topladı.
 
-177
-00:11:43,650 --> 00:11:45,200
+184
+00:12:14,230 --> 00:12:15,780
 Osmanlı geri geldi.
 
-178
-00:11:47,060 --> 00:11:49,200
+185
+00:12:17,640 --> 00:12:19,780
 İşte böyle. Güzel bitti.
 
-179
-00:11:49,370 --> 00:11:50,972
+186
+00:12:19,950 --> 00:12:21,552
 Soracağın bir şey var mı?
 
-180
-00:11:53,790 --> 00:11:54,930
+187
+00:12:24,370 --> 00:12:25,510
 Peki.
 
-181
-00:11:56,890 --> 00:12:00,750
+188
+00:12:27,470 --> 00:12:31,330
 Musa Bursa'ya vardığında
 şehir kuşatma altındaydı.
 
-182
-00:12:00,970 --> 00:12:05,030
+189
+00:12:31,550 --> 00:12:35,610
 Kapıda Karaman beyi vardı,
 onu bir zamanlar sofrasına alan bey.
 
-183
-00:12:05,090 --> 00:12:07,650
+190
+00:12:35,670 --> 00:12:38,230
 Musa Çelebi geldi, dediler.
 
-184
-00:12:08,810 --> 00:12:10,010
+191
+00:12:39,390 --> 00:12:40,590
 Bey inanmadı.
 
-185
-00:12:10,170 --> 00:12:11,550
+192
+00:12:40,750 --> 00:12:42,130
 Gidip yüzüne baktı.
 
-186
-00:12:14,010 --> 00:12:15,090
+193
+00:12:44,590 --> 00:12:45,670
 Tanıdı.
 
-187
-00:12:15,110 --> 00:12:19,460
+194
+00:12:45,690 --> 00:12:50,040
 O yüz buradaysa Mehmed kazanmış
 demekti, sıra ona gelecekti.
 
-188
-00:12:19,690 --> 00:12:21,400
+195
+00:12:50,270 --> 00:12:51,980
 Kuşatmayı bırakıp kaçtı.
 
-189
-00:12:22,960 --> 00:12:26,030
+196
+00:12:53,540 --> 00:12:56,610
 Dedesi Murad yirmi dört yıldır mezardaydı.
 
-190
-00:12:29,290 --> 00:12:32,630
+197
+00:12:59,870 --> 00:13:03,210
 Murad'ı anlatırken o kelimeyi
 rahatça söylemiştim.
 
-191
-00:12:33,060 --> 00:12:34,570
+198
+00:13:03,640 --> 00:13:05,150
 Öldürdüler, dedim.
 
-192
-00:12:34,800 --> 00:12:36,610
+199
+00:13:05,380 --> 00:13:07,190
 Çünkü onu düşman öldürmüştü.
 
-193
-00:12:37,670 --> 00:12:41,780
+200
+00:13:08,250 --> 00:13:12,360
 Ama sıra kardeşlere gelince,
 İsa görünmez oldu.
 
-194
-00:12:41,980 --> 00:12:43,690
+201
+00:13:12,560 --> 00:13:14,270
 Süleyman köyden çıkamadı.
 
-195
-00:12:43,820 --> 00:12:46,172
+202
+00:13:14,400 --> 00:13:16,752
 Musa'yı dedesinin yanına gönderdiler.
 
-196
-00:12:48,570 --> 00:12:54,890
+203
+00:13:19,150 --> 00:13:25,470
 O kelimeyi üç kez örttüm, üstüne
 her seferinde en güzel resmi çizdim.
 
-197
-00:12:55,150 --> 00:12:59,540
+204
+00:13:25,730 --> 00:13:30,120
 Savaşta filin sesi bir kelimeyi
 yarıda kesince sen tamamlamıştın.
 
-198
-00:12:59,760 --> 00:13:02,860
+205
+00:13:30,340 --> 00:13:33,440
 Bunlarda belki duraksadın,
 belki geçip gittin.
 
-199
-00:13:03,050 --> 00:13:05,280
+206
+00:13:33,630 --> 00:13:35,860
 Kusur sende değil, örten benim.
 
-200
-00:13:06,940 --> 00:13:10,130
+207
+00:13:37,520 --> 00:13:40,710
 İsa ile Musa için kroniklerin
 sözünü kullandım.
 
-201
-00:13:10,640 --> 00:13:13,930
+208
+00:13:41,220 --> 00:13:44,510
 Süleyman için “köyden
 çıkamadı” diyen benim.
 
-202
-00:13:14,080 --> 00:13:16,820
+209
+00:13:44,660 --> 00:13:47,400
 Kimi kroniğe göre emri veren Musa'ydı.
 
-203
-00:13:17,030 --> 00:13:19,150
+210
+00:13:47,610 --> 00:13:49,730
 Beylerini öldürttüğünü söylemiştim.
 
-204
-00:13:19,170 --> 00:13:21,400
+211
+00:13:49,750 --> 00:13:51,980
 Sıra kardeşine gelince sustum.
 
-205
-00:13:21,640 --> 00:13:25,140
+212
+00:13:52,220 --> 00:13:55,720
 Musa'yı sana sevdirmiştim,
 söylemeye dilim varmadı.
 
-206
-00:13:26,500 --> 00:13:27,680
+213
+00:13:57,080 --> 00:13:58,260
 Kolay oluyormuş.
 
-207
-00:13:31,140 --> 00:13:33,490
+214
+00:14:01,720 --> 00:14:04,070
 Mehmed'e kardeşlerini soran oldu.
 
-208
-00:13:33,640 --> 00:13:37,560
+215
+00:14:04,220 --> 00:14:08,140
 Cevabı kısaydı:
 Bir ülkeye iki padişah sığmaz.
 
-209
-00:13:37,580 --> 00:13:39,060
+216
+00:14:08,160 --> 00:14:09,640
 Belki haklıydı.
 
-210
-00:13:39,080 --> 00:13:42,240
+217
+00:14:09,660 --> 00:14:12,820
 Ama bir odaya beş kardeş sığmıştı.
 
-211
-00:13:44,700 --> 00:13:47,790
+218
+00:14:15,280 --> 00:14:18,370
 O kelime sonunda bir kanuna girdi.
 
-212
-00:13:48,040 --> 00:13:51,500
+219
+00:14:18,620 --> 00:14:22,080
 Mehmed'in torunu Fatih'e ait
 sayılan kanun şöyle der:
 
-213
-00:13:51,820 --> 00:13:57,150
+220
+00:14:22,400 --> 00:14:27,730
 Tahta geçen, dünyanın düzeni için
 kardeşlerini öldürebilir. Uygundur.
 
-214
-00:14:00,010 --> 00:14:01,980
+221
+00:14:30,590 --> 00:14:32,560
 Bir kardeşi sona saklamıştım.
 
-215
-00:14:02,180 --> 00:14:05,620
+222
+00:14:32,760 --> 00:14:36,200
 Bursa'da eski bir türbede
 Murad ortada yatar.
 
-216
-00:14:05,850 --> 00:14:09,340
+223
+00:14:36,430 --> 00:14:39,920
 Bir yanında Musa, bir yanında
 Süleyman var, derler.
 
-217
-00:14:09,660 --> 00:14:14,040
+224
+00:14:40,240 --> 00:14:44,620
 Pencere kenarında biri daha:
 Yakub, Musa'nın amcası.
 
-218
-00:14:17,100 --> 00:14:21,410
+225
+00:14:47,680 --> 00:14:51,990
 Murad'ın öldürüldüğü gün Yakub da
 Kosova'daydı, haberi yoktu.
 
-219
-00:14:21,610 --> 00:14:24,620
+226
+00:14:52,190 --> 00:14:55,200
 Adam yolladılar: “Gel, seni baban ister.”
 
-220
-00:14:25,980 --> 00:14:30,520
+227
+00:14:56,560 --> 00:15:01,100
 Kronik diyor ki: “Çadıra gelir
 gelmez onu da babası gibi ettiler.”
 
-221
-00:14:30,580 --> 00:14:32,520
+228
+00:15:01,160 --> 00:15:03,100
 Artık bu dili biliyorsun.
 
-222
-00:14:34,080 --> 00:14:38,240
+229
+00:15:04,660 --> 00:15:08,820
 Taht o gün Bayezid'e kaldı,
 Musa'nın eve götürdüğü babaya.
 
-223
-00:14:40,700 --> 00:14:42,050
+230
+00:15:11,280 --> 00:15:12,630
 Devlet geri geldi.
 
-224
-00:14:42,160 --> 00:14:44,470
+231
+00:15:12,740 --> 00:15:15,050
 Kırk yıl sonra İstanbul'u da aldı.
 
-225
-00:14:46,930 --> 00:14:49,800
+232
+00:15:17,510 --> 00:15:20,380
 Kaça patladı dersen, o geceye dönelim.
 
-226
-00:14:50,060 --> 00:14:53,270
+233
+00:15:20,640 --> 00:15:23,850
 Musa'yı kardeşine getirdiler.
 O gece onu...
 
-227
-00:14:56,130 --> 00:14:57,940
+234
+00:15:26,710 --> 00:15:28,520
 Bu sefer sen söyle.

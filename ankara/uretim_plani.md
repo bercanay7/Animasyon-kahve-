@@ -94,3 +94,10 @@ Neon öyküyü doğru anlattı, Musa'ya bağlandı, terzi ve perde sahnelerini e
 
 ## v7c (29 Aralık): ilk kez izleyen Carbon'dan sonra
 Carbon öyküyü doğru anlattı; anlaşılırlık 7, bağ 8, tempo 7, resim 8, ses 7. Doğrulanıp düzeltilenler: "ikisini aklında tut, yeter" deyip ardından üç ad saymak çelişkiydi (şimdi "adları karışırsa renklerine bak"); paranın kimin adına basılacağı yanlış anlaşılıyordu (şimdi akçede önce Musa adı belirip düşüyor, yerine Mehmed işleniyor); Karaman'dan sonra birden deniz çıkması yolu koparıyordu (yeni sahne: aynı ülke haritasında sarı dikişle uzun yol, `n_harita.py`; gün batımındaki kayık sahnesi çıktı); yemin sahnesinde el çekilince dört parmak havada kalıyordu; yüzler telefonda kıpırtısızdı (kaş ve ağız kazancı arttı); boşluktaki dört vuruş sözün 4 dB üstündeydi. Yakub'un bölümü baştaki atın kısa hatırlamasıyla açılıyor. Pencere geçişlerinin keskin kenarı dikişli bez kenar oldu. Doğrulanmayan: "iki at ters yöne bakıyor" (ikisi de sağa bakıyor), "geçiş sesleri patlıyor" (0:14, 4:07, 8:16 ölçümde sözün altında).
+
+## v7d (29 Aralık): ikinci Neon izlemesinden sonra
+15:12'lik sürümde Neon üç yerde koptu: İsa'ya hiç bağlanmıyor, Karaman'dan denize geçiş neden belli değil, Yakub 14. dakikaya kadar unutuluyor. Üçü de yama ile değil sahneyle çözüldü:
+- **İsa:** iki özet satır kalktı, yerine tek bir gece geldi (H07, `n_kapida.py`): kapıda güler, ister; ışıklar kaleye çekilir, kapının gözü kapanır, şehir yanar. Yangın bezin kendisini yakar (`gecisler.yanik`) ve delikten son kaçışı görünür.
+- **Elçi:** Musa denizi artık bir davetle geçiyor (I14, `n_harita.kuzey/gecis_`, `n_elci.py`). Elçinin açtığı bezde kızın yanında sarı teyelli boş bir yer var: filmde ilk kez bir boş yer birini bekliyor.
+- **Yakub ve oyun:** perdenin içi (F08, `n_iceride.py`). Bayezid tahta geçtiği günü anlatır, L01'in planı kumaşta dikili bir resim gibi yürür; turuncuya gelince ipi çeker, örtü resmi kapatır. Örtmece filmin ortasında bir babanın elinde başlar.
+Bilerek bırakılanlar: fil şakasının sesi, kurbağa anı, sonun katmanlı oluşu, "babası gibi ettiler" (kronik sözü). Yeni süre 15:42; seslendirme üç bölüm, 1.587 kredi.
