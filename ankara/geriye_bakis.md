@@ -40,3 +40,10 @@
 - **Ad künyesi altyazının yerinde duramaz.** Yüzün göğsündeki güzel yer, telefonda altyazının altı. Künyeler artık karenin üst üçte ikisinde.
 - **Söz uzayınca resim fazladan yürür.** Cümle dört saniye uzadı, donmuş sandığımız fil resmi arka planda bir sonraki sahneye geçti. Sözü değişen her yere, sözün sonuna kadar yeniden bakılır.
 - **Resimsiz tek bakış:** altyazıyı küçük kopyanın üstüne basıp her cümleye bir kare bakmak (224 kare, beş sayfa) hem sözle resmin uyumunu hem örtülen adı hem yanlış yere bakan kamerayı bir dakikada gösterdi.
+
+## Son çizim ve kapanış (29 Aralık)
+- **Abone çağrısı filmden sonra ayrı bir kart oldu.** Film son sözünü söyler, yazılar biter, sonra aynı bezin boyanmamış yüzünde on dört saniyelik kart gelir. Çağrı filmin içine girmediği için sonun sessizliği bozulmadı. Kalıcı kural `kanal/IS_AKISI.md`'de.
+- **Kartın çizimi filmden bağımsız.** Ayrı modül, ayrı ses, sonda yeniden sıkıştırmadan ekleme (`film/kapat.py`): kart üç kez değişti, on altı dakikalık çizime dokunulmadı.
+- **Elin selamı ile kaldırılan yumruk arasında parmak var.** Kart önce iki kolu havada haberciyle bitiyordu; tek kol ve açık el yetti.
+- **Kayan zeminde duran yazı zeminle gider.** "Mahzun, kırgın, umutsuz" yolun üstüne dikilmişti, kamera yürüyenle birlikte gidince ilk harf kadrajdan çıktı. Bunu son çizimi parça parça izleyen göz buldu; benim baktığım kareler yazı yeni tamamlandığı andandı. Ders: yazıya belirdiği anda değil, sahnenin son karesinde bakılır.
+- **Uzun çizim dilimlere bölünür, dilim bittikçe izletilir.** Çizim iki saatlik sınırda üç kez durdu, her seferinde kaldığı yerden sürdü; bir kusur çıkınca yalnız üç dilim yeniden çizildi.
