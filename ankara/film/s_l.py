@@ -216,15 +216,15 @@ def bekleyen(b, t):
     k = sm(t, T_boya()+1.0, T_boya()+2.0); u = 1-(1-ln(t, T_l4()+.55, z_('L04')+.1))**2; ku = max(0, math.sin(t*2.3))**6; at(b, lerp(330, 560, u), TY4+42, .54, 1, t*7*(u < 1), col=KULA, yele=rgb('4a2f1e'), yur=.8*(1-u), bas=.16-.42*k+.06*math.sin(t*.9), boyun=.22-.30*k, kulak=.3+.7*ku, ortu=rgb('2f6f7a'), dizgin=rgb('2f6f7a'), goz=.95*kirp_goz(t, z_('L04')+2.4, z_('L04')+3.9, T_boya()+.6)+.12*k, kuyruk=.25*math.sin(t*1.4), t=t, tohum=7)
 _GU = {}
 def _gurultu(h, w):
-    if (h, w) not in _GU: r = _r(351); a = cv2.resize(r.standard_normal((34, 60)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); c = cv2.resize(r.standard_normal((130, 230)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); _GU[h, w] = .6*a+.4*c
+    if (h, w) not in _GU: r = _r(351); a = cv2.resize(r.standard_normal((34, 60)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); c = cv2.resize(r.standard_normal((130, 230)).astype(np.float32), (w, h), interpolation=cv2.INTER_CUBIC); _GU[h, w] = .9*a+.1*c
     return _GU[h, w]
 def boya_alan(t, S, cam):
-    """Boyanın yayılması: (maske, ön kenar). Etekten bezin katları boyunca tırmanır, tepeden göğün dilimlerine geçer."""
+    """Boyanın yayılması: (maske, ön kenar). Yumuşak boya lekesi (sivri dilliyken alev gibi okunuyordu): etekten tırmanır, tepeden göğün dilimlerine geçer."""
     X, Y = izgara(S); x, y, z = cam; X = (X-W/2)/z+x; Y = (Y-H/2)/z+y; n = _gurultu(*X.shape); T = T_boya()
     c = arka_ciz(lambda c: (c.translate(W/2, H/2), c.scale(z, z), c.translate(-x, -y), c.translate(TX4, TY4), c.scale(TS4, TS4), c.drawPath(_duv(), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)), c.drawPath(_cati(), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)), c.drawPath(daire(0, -652, 22), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE)), c.drawPath(yaprak(0, -660, -1.571, 46, 9), skia.Paint(AntiAlias=True, Color=skia.ColorWHITE))), S)[..., 0]; dl = X.shape; h_, w_ = min(c.shape[0], X.shape[0]), min(c.shape[1], X.shape[1]); c, X, Y, n = c[:h_, :w_], X[:h_, :w_], Y[:h_, :w_], n[:h_, :w_]     # küsuratlı ölçekte bir piksel fark edebiliyor
-    par = .10*np.sin((X-960)*.068)+.06*np.sin((X-960)*.15+1.2); d1 = (TY4-Y)/(655*TS4)+np.abs(X-960)/2100+par*np.clip((TY4-Y)/200, 0, 1)+.035*n; u1 = lerp(-.08, 1.32, ln(t, T, T+2.0)**.9)
-    th = np.arctan2(Y+460, X-1080)*34/(2*np.pi); i = np.floor(th).astype(int) % 34; r = _r(352).uniform(-.16, .16, 34).astype(np.float32); f_ = th-np.floor(th); d2 = np.hypot(X-960, (Y-300)*1.25)/1250+r[i]*np.minimum(1, np.hypot(X-960, Y-300)/300)+.10*np.abs(f_-.5)+.03*n; u2 = lerp(-.06, 1.30, dus_(t, T+1.55, T+3.75)**.72)
-    m = np.maximum(np.clip((u1-d1)/.018, 0, 1)*c, np.clip((u2-d2)/.018, 0, 1)); o = np.maximum(np.exp(-((u1-d1-.03)/.035)**2)*c*(u1 < 1.3), np.exp(-((u2-d2-.03)/.03)**2)*(u2 < 1.25)); pd = lambda q: np.pad(q, ((0, dl[0]-h_), (0, dl[1]-w_)), 'edge').astype(np.float32); return pd(m), pd(o)
+    par = .030*np.sin((X-960)*.021+.6); d1 = (TY4-Y)/(655*TS4)+np.abs(X-960)/2100+par*np.clip((TY4-Y)/200, 0, 1)+.022*n; u1 = lerp(-.08, 1.32, ln(t, T, T+2.0)**.9)
+    th = np.arctan2(Y+460, X-1080)*34/(2*np.pi); i = np.floor(th).astype(int) % 34; r = _r(352).uniform(-.015, .015, 34).astype(np.float32); f_ = th-np.floor(th); d2 = np.hypot(X-960, (Y-300)*1.25)/1250+.003*n; u2 = lerp(-.06, 1.30, dus_(t, T+1.55, T+3.75)**.72)
+    m = np.maximum(np.clip((u1-d1)/.07, 0, 1)*c, np.clip((u2-d2)/.10, 0, 1)); o = np.maximum(np.exp(-((u1-d1-.03)/.035)**2)*c*(u1 < 1.3), np.exp(-((u2-d2-.03)/.03)**2)*(u2 < 1.25)); pd = lambda q: np.pad(q, ((0, dl[0]-h_), (0, dl[1]-w_)), 'edge').astype(np.float32); return pd(m), pd(o)
 def karistir(A, B, m):
     m3 = m[..., None]; return [(a.astype(np.float32)*(1-m3)+b_.astype(np.float32)*m3) if i == 1 else (a*(1-m3)+b_*m3+.5).astype(np.uint8) for i, (a, b_) in enumerate(zip(A, B))]
 TURUN = dict(AKSAM, arka=(1330, 400, 1500, ((255, 215, 120), (250, 120, 46), (120, 28, 26)), (0, .42, 1), 1.15), nok=[])                                              # A01'in ışığı
