@@ -87,3 +87,5 @@ def kar(A, B, u, t, S, renk1='f4f6f8', renk2='dfe6f0', L=None):
     import ortak as O; X, Y = np.meshgrid(np.arange(np.asarray(A).shape[1])/S, np.arange(np.asarray(A).shape[0])/S); m = np.clip((u*1.5-.25-(X*.00030+Y*.00012)+.10*np.sin(X*.006+Y*.004+t)+.06*np.sin(X*.013-Y*.011-t*2))*7, 0, 1)[..., None]; o = np.asarray(A)*(1-m)+np.asarray(B)*m; U = O.Bez(S, saydam=True); q = lerp(-500, 2500, u)
     for i in range(16): r = O._r(696, i); x, y = q+r.uniform(-300, 300), -60+1240*((i*.618) % 1); O.bulut(U, x-90+.25*(540-y), y+70, r.uniform(.9, 1.5), O.kar(O.rgb(renk1), O.rgb(renk2), r.random()), .95*math.sin(math.pi*min(1, max(0, u)))**.3, tohum=i+200, ic=O.rgb('ffffff'), h=70, n=6)
     return isikli_ust(o, U, L or O.isik_((.40, -.70, .54), (.98, .98, 1.08), (.32, .34, .42), (.10, .10, .13), [], None, 1.05, ruz=0.), t, S)
+
+def erit(A, B, u, t, S): u = _s(u); return (A*(1-u)+B*u).astype(np.uint8)
