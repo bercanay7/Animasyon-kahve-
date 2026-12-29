@@ -21,6 +21,8 @@ araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini Neon (High)"]
 | Baştan sona 0,6 sn ses kayması | normal hızda kaçırdı; **4 kat yavaşlatınca 0,56–0,58 sn ölçtü** | kaçırdı |
 | (konulmamış) altyazıda AURELİUS, TYWİN LANNİSTER | **buldu**; merkez ve Fable kaçırmıştı | kaçırdı |
 | (konulmamış) 10 sn imza ile altyazı üst üste | **buldu** | — |
+| (konulmamış) Ankara: "Timur" bir yerde "Temur" okunmuş | **buldu**; aynı sözcüğü bağlamsız ve sırası gizli dinletince iki ayrı turda yine aynı yeri gösterdi | — |
+| (konulmamış) Ankara: kaydırmada güneşin hale yapması, sehpa (darağacı), düz balçak (haç) | **buldu**; 54 kontak sayfasına bakan yardımcı kaçırmıştı | — |
 
 **Carbon (aynı kopya, aynı istem):** donmayı, sessizliği, İ hatasını, imza çakışmasını buldu; 0,6 sn kaymayı yalnız 29–34 sn'de "altyazı ~0,8–1 sn önde" diye kısmen sezdi. Ama daha çok zayıf iddia getirdi (çadırda kan lekesi, hale, sancakta haç, selam, müzik sıçraması); karede bakılanlar ya çok küçük ya yok. Karar: render kontrolünde **Neon** birinci göz; **Carbon** son teslimde ikinci tarama (kayma ve simge için), iddiaları karede elenir.
 

@@ -132,3 +132,8 @@ Neon v7g'de öyküyü ve sonu yine doğru anlattı, dört kardeş artık karış
 - **1:04'teki turuncu omuz** insan diye okunmuyordu: öteki eli atın burnunda (`s_l.yakub_`), sondaki aynı planda da öyle. L01 artık "Bayezid'in bir kardeşi" diyor.
 - **Ses:** iki kısa parça yeniden okundu (315 karakter, ikişer çekim, 317 kredi), eski çekime `ses/yama.py` ile eklendi.
 Süre 16:11. Bundan sonra yalnız gerçek hata düzeltilir.
+
+## Son çizimden önceki tarama (29 Aralık)
+- **Üç göz:** `sicrama.py` + `donuk_kare.py`, filmi görmemiş bir yardımcının 54 kontak sayfası taraması, Neon'un ilk beş dakikası. Bulunanlar karede doğrulanıp düzeltildi: elde durmayan kılıç, mektup, kova, makas; el sıkışma; perdedeki kopuk yumruk; müzedeki tek parmak; hale yapan iki güneş; darağacı gibi sehpa; haç gibi balçak; ters yöne koşan kaçanlar.
+- **Yarım çizimi kurtarma:** çizim durduruldu, eski ve yeni kod aynı anlarda küçük boy çizilip karşılaştırıldı; yalnız değişen 41 dilim silindi, 47'si kaldı.
+- **Ad okunuşu:** F09'daki "Timur" iki çekimde de "Temur" okunmuş, ilk kayıttaki "Timur" ile değişti; L01'deki "Bayezid'in" cümlesi öteki çekimden alındı. D02 denendi, eskisi daha iyi çıktı. Kredi harcanmadı. Son ses `miks15`.
