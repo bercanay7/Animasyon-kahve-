@@ -17,7 +17,8 @@ def Tc(): return y0('J21')-.55                                                  
 def Tk(): return K2('atın')-.35                                                            # makas yakın
 def KES(): return K2('kesti')+.22
 def Tu(): return KES()+.55                                                                 # sökülen at
-def Tm(): return y0('J24')-.55                                                             # Mehmed'e
+def Ty(): return Tu()+1.22                                                                 # Musa'nın yüzü
+def Tm(): return K3("Mehmed'e")-.42                                                        # Mehmed'e
 CX_, CY_ = 2560, 960                                                                       # atın saplandığı yer
 def _cam(b):
     b.tasi(-1500, 0); P = egri([(1690, 838), (1760, 800), (1880, 812), (2010, 772), (2600, 780), (3200, 764), (3700, 806), (3900, 900), (3700, 1080), (2900, 1140), (2240, 1146), (2060, 1092), (1930, 1106), (1850, 1040), (1730, 1052), (1660, 992), (1752, 944), (1610, 902)]); b.parca(P, rgb('6a4830'), 'kadife', 30, 70, -16); [b.parca(daire(x, y, q, q*.42), rgb('6a4830'), 'kadife', 24, 14, -6) for x, y, q in ((1570, 968, 34), (1600, 850, 24), (1690, 1100, 42), (1545, 1040, 18), (1800, 1128, 24))]; r = _r(191); [b.kivrim([(x-90, y), (x, y+26+8*r.random()), (x+90, y-6)], 24, -11, P) for x, y in ((1700+r.uniform(0, 2000), 800+r.uniform(0, 280)) for _ in range(30))]
@@ -100,13 +101,23 @@ def yakin(b, t):
     pr = math.exp(-7*max(0, t-k))*(t >= k); (b.isik(daire(1078, kes, 90), (255, 236, 170), .8*pr, 24) if pr > .03 else None); b.restore()
 def sokul(b, t):
     """At düz beze iner; Musa'nın eli boşta kalır."""
-    a = Tu(); u = sm(t, a-.2, a+1.5); cx, cy, z = kf(t, (a-.2, (2440, 660, 1.62)), (Tm()+.5, (2470, 690, 1.40))); sahne_(b, cx, cy, z); el = 1-.35*sm(t, a+1.0, a+1.8); at_binek(b, t, max(.001, u), 1, el=el, yum=1-sm(t, a, a+.35), sagis=1.); on_camur(b, CX_-20, CY_+18, 1, t)
+    a = Tu(); u = sm(t, a-.2, a+1.25); cx, cy, z = kf(t, (a-.2, (2440, 660, 1.62)), (Ty()+.4, (2470, 690, 1.46))); sahne_(b, cx, cy, z); el = 1-.35*sm(t, a+1.0, a+1.8); at_binek(b, t, max(.001, u), 1, el=el, yum=1-sm(t, a, a+.35), sagis=1.); on_camur(b, CX_-20, CY_+18, 1, t)
     # sökülen altın iplik çamurun üstünde kıvrılır
     n = int(30+190*u); w = np.arange(n)/220.; ex = 2300+360*w; P = np.stack([ex+24*np.sin(w*9+1)*w, 1010+19*np.sin(w*10)+7*np.sin(w*19+2)], 1); P = np.concatenate([[(CX_-150+20*math.sin(t*6), CY_-10+20*u)], P]) if u < .98 else P; b.C.drawPath(yol(P+np.array([4, 8])), _p(Color=renk((0, 0, 0), .35), Style=skia.Paint.kStroke_Style, StrokeWidth=5, MaskFilter=bul(3))); b.ip(yol(P), rgb('e0aa3c'), 4.6, 1., 4, .6)
     saruca(b, 2190-30*sm(t, a+.3, a+1.2), 1020, .98, 1, t, 0, ifade=dict(bak=(.75, lerp(.7, 0, sm(t, a+.3, a+.9))), kas=-.1, goz=.8*kirp_goz(t, a+1.3), cat=.1), kol2=((26, 80), (70, 120))); b.restore()
+def bakis(b, t):
+    """Yakın: Musa'nın eli hâlâ uzanık. Önce Saruca'ya bakar, sonra onun diktiği koluna; aynı el o dikişin üstünden tutar."""
+    a, e, tu = Ty(), Tm()+.5, K3('tuttu'); sahne_(b, 2520, 600, 1.75); b.restore(); b.save(); kamera(b, lerp(975, 950, ln(t, a, e)), 548, lerp(1.20, 1.32, ln(t, a, e))); f = sm(t, a+.35, a+1.25); g = sm(t, tu-.42, tu+.02); d = 7*math.sin(t*40)*math.exp(-7*max(0, t-tu))*(t > tu)
+    bk = kf(t, (a, (1., -.45)), (a+.62, (1., -.45)), (a+.90, (.75, 1.35)), (tu-.22, (.75, 1.35)), (tu+.10, (1., -.40)))
+    yarim(b, 'musa', 1170+d, 500+5*math.sin(t*1.9), 1.46, -1, .17*f*(1-sm(t, tu-.12, tu+.12))-.03, uz=760, bak=bk, cat=lerp(.55, -.85, f), kas=lerp(.75, .5, f), gul=lerp(-.2, -1.1, f), agiz=.34*(1-sm(t, a+.5, a+1.1))+.12*sm(t, tu, tu+.2), goz=lerp(1.12, .78, f*(1-sm(t, tu-.1, tu+.1)))*kirp_goz(t, a+.76))
+    el, dx = lerp(0, 1, f), d; P = [(975+dx, 800), (720+dx, 905+18*el), (lerp(372, 430, el)+dx, lerp(806, 962, el))]; kol(b, P, 176, 112, MUS, h=130, ten=KIM['musa']['y']['ten'], els=3.3)
+    b.kordon(egri([(758+dx, 884+14*el), (800+dx, 860+14*el), (850+dx, 838+14*el), (892+dx, 812+14*el)], False), kar(MUS, SIYAH, .5), 5, h=5, met=0)
+    [b.kordon(yol([(778+22*i+q+dx-8, 838-9*i+14*el), (778+22*i+q+dx+9, 838-9*i+58+14*el)]), rgb('8a3418'), 9, h=9, met=0) for i in range(5) for q in (-6, )]      # Saruca'nın o akşamki dikişi
+    if g > 0: hx, hy = lerp(-160, 690, g)+dx, lerp(560, 846, g)+10*el; kol(b, [(-420, 300), (lerp(-300, 250, g), lerp(420, 520, g)), (hx, hy)], 190, 122, KIM['saruca']['kaf'], h=150, ten=KIM['saruca']['y']['ten'], els=3.6, tut=True)
+    b.restore()
 def gotur(b, t):
     """Saruca Musa'yı kolundan tutar, Mehmed'e yürür."""
-    a, e = Tm(), y1('J24'); X = kd(t, (a-.6, 1700), (e+.9, 2560)); yr = 1-sm(t, e+.5, e+1.0); cx, cy, z = kf(t, (a-.3, (1900, 640, 1.26)), (K3("Mehmed'e")-.2, (2230, 640, 1.22)), (e+1.6, (2700, 640, 1.34))); sahne_(b, cx, cy, z, True); f = t*7
+    a, e = Tm(), y1('J24'); X = kd(t, (a-.6, 2010), (e+.9, 2560)); yr = 1-sm(t, e+.5, e+1.0); cx, cy, z = kf(t, (a-.3, (2230, 640, 1.22)), (e+1.6, (2700, 640, 1.34))); sahne_(b, cx, cy, z, True); f = t*7
     for i, (dx, r_) in enumerate(((-420, MEH), (-640, KIM['bey0']['kaf']))): er(b, X+dx, 900+18*i, .70, 1, f+i, .3, r_, 61+i, t, .5*yr+.06, mizrakli=True)
     for i, (dx, ad) in enumerate(((620, 'evrenos'), (420, 'bey2'), (230, 'bey3'))): atli(b, ad, 2900+dx, 908, .74, -1, 0, .08, 0, at_=dict(col=(KIR, DORU, YAGIZ)[i], ortu=kar(KIM[ad]['kaf'], SIYAH, .25)), ifade=dict(bak=(.7, .3), goz=.9), bin=dict(pelerin=kar(KIM[ad]['kaf'], SIYAH, .15), ruz=.2, kol_=((30, 44), (96, 24))), t=t+i)
     boydan(b, 'mehmed', 2890, 1000, .92, -1, ifade=dict(bak=(.85, 0), goz=1.*kirp_goz(t, e+.2), kas=.2), t=t)
@@ -117,10 +128,10 @@ CS = isik_((.44, -.66, .58), (1.06, .92, .80), (.31, .32, .40), (.10, .08, .07),
 def _c(f, L):
     def g(t, S): b = Bez(S); f(b, t); return np.asarray(isikla(b, L(t) if callable(L) else L, t, S))
     return g
-F = [_c(karsi, CL), _c(dovus, CL), _c(saplan, lambda t: harman(CL, CS, sm(t, K1('Yanında'), K2('eğildi')))), _c(yakin, CK), _c(sokul, CS), _c(gotur, CS)]
+F = [_c(karsi, CL), _c(dovus, CL), _c(saplan, lambda t: harman(CL, CS, sm(t, K1('Yanında'), K2('eğildi')))), _c(yakin, CK), _c(sokul, CS), _c(bakis, CS), _c(gotur, CS)]
 def erit(A, B, u): u = sm(u); return (A*(1-u)+B*u).astype(np.uint8)
 def kare(t, S=1.):
-    P = [(Tb(), .30, 'savur'), (Tc(), .5, 'savur'), (Tk(), 0, ''), (Tu(), 0, ''), (Tm(), .5, 'savur')]           # yakın planlar kesmeyle gelir, yer değişimleri savrulmayla
+    P = [(Tb(), .30, 'savur'), (Tc(), .5, 'savur'), (Tk(), 0, ''), (Tu(), 0, ''), (Ty(), 0, ''), (Tm(), .5, 'savur')]           # yakın planlar kesmeyle gelir, yer değişimleri savrulmayla
     for i, (q, d, ne) in enumerate(P):
         if t < q: return F[i](t, S)
         if t < q+d: u = (t-q)/d; A, B = F[i](t, S), F[i+1](t, S); return gecisler.savur_(A, B, u, t, S) if ne == 'savur' else erit(A, B, u)

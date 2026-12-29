@@ -82,3 +82,9 @@ Truva'yı en sevilen yapan görünüşü değil: video gerçekten dört kez dond
 - **Son bakışta düzelenler:** Musa'nın küt bıyık ucu küçük ekranda puro gibi okunuyordu (kapak B dahil); masada uzanan kollar; ilk planların sert kenarlı sisi; kılıcın ağzındaki yansıma kayık gibi duruyordu.
 - Teslim denetiminin provası (29 Aralık, kaba görüntü + son ses): ses −14,6 LUFS çıktı, hedef −13,8'e alındı (ölçülen −14,3; denge aynı). Altyazı basılmış 212 kareye bakıldı, temiz. İlk cümle elle ölçüldü: 7 kelime, 4,4 saniye; 3 saniyelik öneriden uzun, bilerek: film yürüyüş hızında açılıyor.
 - Yakub'un otağı boyanırken turuncu sivri dillerle tırmanıyordu ve çadır yanıyor gibi okunuyordu; yumuşak leke oldu. Yeşil çadırdaki gölgenin tek sivri sorgucu kedi kulağına benziyordu, tel tel oldu.
+
+## v7: aynı görüntü dünyası, yeni metin ve kurgu (29 Aralık)
+- **Neden:** v6'yı ilk kez izleyen iki göz (Neon, Carbon) aynı yerde koptu, 5:50 ile 6:45 arası. Sebepleri: İsa'nın yenilgileri sırasız, Saruca ile Evrenos ihanetten önce hiç tanıtılmıyor, Karaman beyi "bu kimdi" dedirtiyor, Yakub en sonda yeni bir ad. Bunlar tek tek yamanacak şeyler değildi; kullanıcı da sıfırdan kurma yetkisini ve zamanı verdi.
+- **Ne değişti:** olaylar yaşandığı sırayla. Terzi, ihanetten iki dakika önce kol diken adam olarak giriyor. Karaman beyinin sofrası, sonra yüzü tanıması için baştan gösteriliyor. Bir kişi uzun aradan sonra dönünce iki üç saniyelik bir hatırlama planı var (kenarları kreme erimiş). İki kardeş tek cümleyle seçtiriliyor: yeşil Mehmed, sarı Musa.
+- **Güzel sahnelerdeki beyaz yama** artık bir sözün üstüne dikiliyor: harflerin ucu son dikişe kadar iki yandan görünüyor. Eskisinde yama ancak sonda anlam kazanıyordu.
+- **Üç geçiş (son bakış):** boş sofradaki adam ile terziyi bekleyen adam aynı yerde duruyor, sofra onun çevresinde kısalıyor; dere kenarında çift görüntü veren eritme kalktı; sofraya girerken önceki sahnenin esiri görünmüyor.

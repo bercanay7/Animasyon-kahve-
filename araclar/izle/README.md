@@ -60,3 +60,7 @@ Cevabı bilinen 10 kısa klip (yanlış iddialar, doğru bulgu, konulan hata): `
 - **Uzun film tek parça gitmez:** 9 dakikalık 720p kopya 24 MB oldu ve Neon "omitted: unavailable" dedi. Film ~190 sn'lik parçalara bölünür (854 px, CRF 30, ses 64k; parça ≈ 4 MB), isteme "filmdeki N. saniyeden başlar, zamanları film zamanına çevir" notu eklenir.
 - **Carbon'un "anlatıcı sesinde bozulma, uzayan hece" bulguları tam 30 saniyenin katlarına düşüyorsa filmde değildir:** parçayı 13 sn kaydırıp yeniden dinlettik, "bozulmalar" yine 0:30, 1:00, 1:30… üstüne, başka kelimelere düştü. Carbon'un ses dilimleme izi. Ses bulgusu ancak kaydırılmış ikinci dinlemede aynı KELİMEDE çıkarsa bulgudur.
 - Carbon simge taramasında Neon'dan sıkı (eğilen memur sırasını o yakaladı); yazı ve damga "bozuk" iddiaları düşük çözünürlük kaynaklı olabilir, tam boy karede bakılır.
+
+## İlk kez izleyen gözü (29 Aralık 2026, Ankara)
+- **Uzun film tek parça da gider:** 15 dakika, 640 px, 2 kare/sn, 16,7 MB kopya Neon'da ~4 dk, Carbon'da ~20 dk sürdü (`IZLE_HAZIR=1 IZLE_SURE=2400`). 24 MB'lik kopya reddedildi. Render denetimi için yine ~190 saniyelik parça gerekir; hikâye okuması için bütünü izletmek daha değerli, çünkü "bu kimdi" sorusu ancak öyle çıkıyor.
+- **İstem hikâye sorar, kusur sormaz:** nerede kapatırdın, kimi tanımadın, kime ne oldu, kimin için üzüldün. İkisi de aynı dakikada (5:50-6:45) koptu ve aynı üç kişiyi tanımadı; bu, filmin baştan kurulmasına yol açtı.

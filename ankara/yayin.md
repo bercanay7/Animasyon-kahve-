@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 14:07 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 14:51 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)

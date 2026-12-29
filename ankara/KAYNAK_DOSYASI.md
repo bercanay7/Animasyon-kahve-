@@ -141,3 +141,9 @@ Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâ
 - **Karaman beyi yüzünü tanıyordu:** "yüzine bakup mukaddemâ görüşdüginden hakîkat-ı hâle vâkıf olmagla" (Anonim 60b). Kuşatma otuz beş gün.
 - **Süleyman'ın sonu iki türlü:** Neşrî: Musa'nın emriyle; anonimler: köylüler öldürdü, Musa öfkelenip onları evleriyle yaktı (Öztürk dn. 20). Film "kimi kroniğe göre".
 - **Kullanılmadı:** Mehmed'in Musa'nın ardından ağladığı (doğrulanamadı); Dukas'ın yara anlatısı.
+
+## v7'de eklenen tanıtma sözleri (29 Aralık)
+- **"Osmanlı'nın eski düşmanı Karaman beyi":** Bayezid, Karaman beyi Alâeddin'i Akçay'da yendi ve topraklarını aldı (TDV, "Bayezid I", https://islamansiklopedisi.org.tr/bayezid-i). Musa'yı ağırlayan bey onun oğlu Mehmed Bey; "eski düşman" iki aile için söyleniyor.
+- **"Musa'nın dedesiyle birlikte savaşmış yaşlı Evrenos":** I. Murad'ın Rumeli fetihlerinde (https://kureansiklopedi.com/tr/detay/evrenosogullari).
+- **Saruca'nın daha önce görünmesi:** kronik onu yalnız son gün anar: "Musa'nun bir kulı var idi. Derzi Saruca dirlerdi." Terzisi olduğu kaynakta; kol dikmesi ve külahı onun dikmesi "belki" ile söylenir.
+- **"Sakalı yoldurulan ağa" ile beylerin Süleyman'dan geçişi:** yukarıda (Öztürk s. 52).

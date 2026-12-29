@@ -201,3 +201,4 @@ Biçim: `- \`düzenli ifade\` — neden (kaynak)`. Desen Türkçe küçük harfe
 - **Çift sarmal duman:** DNA. Tek kıvrım.
 - **Sarığın altında saçı hiç görünmeyen çocuk:** kel. Şakakta saç gösterilir.
 - (Ankara, 29 Aralık) küt uçlu koyu pala bıyık (ağızda puro); kirişten sarkan tek fener (darağacı); tek başına havada kalan baş ya da başlık (geçişte bile: başsız beden).
+- (Ankara v7, 29 Aralık) çapraz bağlanan kurdele ya da iplik (haç; tek eğik bağ yeter) · resmi boydan boya kesen makas çizgisinin birinin boynundan geçmesi (çizgi masa örtüsüne iner) · düz kızıl kadifeden harita parçaları (çiğ et; üstüne altın güneş işlenir) · kusursuz oval ve parlak su birikintisi (delik).

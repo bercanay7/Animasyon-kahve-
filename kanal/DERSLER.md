@@ -271,3 +271,6 @@ Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi me
 - **Yansımada nesne okunur kalmalı:** kılıcın ağzında sahne göstermek için önce kılıç kılıç gibi çizilir (balçak, kabza, tutan el), yansıma sonra.
 - **Savrulan geçiş varsayılan olunca söz söylemiyor:** geçişten önceki ve sonraki kare yan yana dizilince dönüşecek nesne çoğu yerde kendiliğinden çıktı. Bu yan yana levha kurgunun başında yapılırsa sahneler ona göre kurulur.
 - **Uzak kamera hazır katmana yaklaşınca ilmek erir:** yakın plan için yerel sık katman gerekir.
+- **İhanet edecek kişi ihanetten önce sevilir.** Terzi Saruca v6'da yalnız ihanet ânında vardı, iki izleyici de "bu kim" dedi. v7'de iki dakika önce kol dikiyor. İlk kez izleyen göz bunu bir turda bulur, biz bulamayız.
+- **Uzun aradan sonra dönen kişi iki üç saniyelik bir hatırlama planı ister** (ilk göründüğü an, kenarları solmuş). Adını yinelemek yetmiyor.
+- **Eritme, iki kare birbirine çok benzediğinde en kötü sonucu verir:** çift görüntü. Ya iki karedeki kişi aynı noktaya getirilir ya da saat birleştirilip geçiş kaldırılır. Her geçişin dört ara karesini tek levhada görmek yarım dakika sürüyor.
