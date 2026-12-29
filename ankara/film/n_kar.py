@@ -28,9 +28,9 @@ def kalan(b, t):
         if gor <= .02: continue
         b.save(); b.tasi(X, Yy); b.olc(max(.12, abs(1-2*don)), 1); b.tasi(-X, -Yy); er(b, X, Yy, s, yo, t*8+i*1.7, hz*.7, MUS, (30, 36, 43, 51)[i], t, hz, mizrakli=False); (s_e.sancak(b, X-84*s*yo, Yy-6*s, s, MUS, t, yo, ruz=1.3) if i == 1 else None); b.restore()
 def kam(t):
-    T, a, y, c = T0(), K4('ilk'), K4('Musa', True)-.05, K4('yine')-.35; return kf(t, (T, (470, 700, 1.30)), (a, (560, 690, 1.18)), (T_ge(0)-.2, (1080, 640, 1.10)), (K4('geçti.')+.15, (1170, 640, 1.18)), (y+.55, (700, 560, 2.15)), (K4('baktı', True), (690, 556, 2.30)), (c+.9, (120, 700, 1.42)), (y1('I14')+1.6, (-60, 720, 1.60)))
+    T, a, y, c = T0(), K4('ilk'), K4('arkasına')-.09, K4('yine')-.35; return kf(t, (T, (470, 700, 1.30)), (a, (560, 690, 1.18)), (T_ge(0)-.2, (1080, 640, 1.10)), (K4('geçti.')+.15, (1170, 640, 1.18)), (y+.55, (700, 560, 2.15)), (K4('baktı', True), (690, 556, 2.30)), (c+.9, (120, 700, 1.42)), (y1('I14')+1.6, (-60, 720, 1.60)))
 def kar_(b, t):
-    a, y, b_ = K4('ilk'), K4('Musa', True)-.05, K4('arkasına'); cx, cy, z = kam(t); b.save(); b.tasi((960-cx)*.05, (560-cy)*.08); bas(b, 'ggok', _g_gok, 1., pay=120); b.restore(); b.save(); kamera(b, cx, cy, z); bolge(b, 'gyer', _g_yer, -900, 480, 2900, 1300, .7); gen_sirt(b)
+    a, y, b_ = K4('ilk'), K4('arkasına')-.09, K4('arkasına'); cx, cy, z = kam(t); b.save(); b.tasi((960-cx)*.05, (560-cy)*.08); bas(b, 'ggok', _g_gok, 1., pay=120); b.restore(); b.save(); kamera(b, cx, cy, z); bolge(b, 'gyer', _g_yer, -900, 480, 2900, 1300, .7); gen_sirt(b)
     # karşı sırt: Süleyman ile kızıllar bekler
     [er(b, 1700+130*i, 752+8*(i % 2)+10*i, .52, -1, t+i, 0., SUL, i+20, t, .0) for i in range(3)]; s_e.sancak(b, 1500, 760, .60, SUL, t, -1, ruz=1.3); atli(b, 'suleyman', 1440, 778, .62, -1, 0., 0., 0., at_=dict(col=YAGIZ, ortu=rgb('7a1f2a')), ifade=dict(bak=(.8, .1), gul=1.2, cat=.1), bin=dict(pelerin=rgb('8c1c28'), ruz=.8), t=t)
     kalan(b, t); [None for _ in ()]

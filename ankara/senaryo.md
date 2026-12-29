@@ -91,9 +91,9 @@
 - I02 E Sonra bir gün Musa, Mehmed'den izin istedi: denizi geçecek, Süleyman'ın tahtını alacaktı. Söz de verdi: parayı kendi adına değil, Mehmed'in adına bastıracaktı. Parada kimin adı varsa padişah odur.
 - I15 E Mehmed izin verdi. Belki kardeşine güvendi. Belki de hesabı basitti: Kim yenilirse yenilsin, bir kardeş eksilecekti.
   - RESİM (yeni): sinide iki nar yan yana, Mehmed'in eli ikisinin arasında; birini öbür yakaya iter, tek kalana bakar.
-- I13 E Kısa yol Süleyman'ın elindeydi, Musa uzun yoldan gitti. Önce güneye indi, Osmanlı'nın eski düşmanı Karaman beyinin kapısını çaldı. Bey onu yine de sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
+- I13 E Kısa yol Süleyman'ın elindeydi, Musa uzun yoldan gitti. Önce güneye indi, Karaman beyinin kapısını çaldı. Bey Osmanlı'nın eski düşmanıydı, ama Süleyman'ın gözü onun da toprağındaydı. Musa'yı sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
-- I14 E Derken Karadeniz'in öbür kıyısından, bugünkü Romanya'dan bir elçi geldi. Oranın beyi Musa'yı istiyordu: Gelsin, kızımı vereyim. Kronik, Musa'nın cevabını da yazmış: Asıl istediğim buydu. Denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
+- I14 E Derken Karadeniz'in öbür kıyısından, bugünkü Romanya'dan bir elçi geldi. Oranın beyi de Süleyman'dan çekiniyordu, Musa'ya haber saldı: Gelsin, kızımı vereyim. Kronik, Musa'nın cevabını da yazmış: Asıl istediğim buydu. Çünkü o kıyı, Süleyman'ın arka kapısıydı. Musa denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
   - RESİM (yeni): kar; sarı sancağın altındaki atlılar tek tek döner, kızıla karışır; Musa'nın arkası boşalır.
 - I03 E Vazgeçmedi, 1411 kışında yine geldi. Haberi Süleyman'a hamamda verdiler. "Musa kim ki benim üstüme gelsin?" dedi.
 - I07 E Kim olacak, kardeşin. Belki kuşağını sen bağlamıştın.
@@ -143,6 +143,8 @@
 - J08 E Peki.
 
 ## K. Yüz
+- J09 E Bu örtüyü ilk kaldıran ben değilim.
+  - RESİM (yeni): yamanın kalkan köşesi yakında durur; oradan perdeye, Bursa'ya.
 - K01 E Musa Bursa'ya vardığında şehir kuşatma altındaydı. Kapıda Karaman beyi vardı, onu bir zamanlar sofrasına alan bey. Musa Çelebi geldi, dediler.
 - K02 E Bey inanmadı. Gidip yüzüne baktı.
   - RESİM: I13'ün feneri, aynı el, aynı açı. **KESME.** Yüz gösterilmez.

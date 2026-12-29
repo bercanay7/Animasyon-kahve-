@@ -256,8 +256,8 @@ def kamj(t):
         k = _kamj(t); T = YT[0]; u = sm(T, ykel('J07', 'Soracağın')-.45, y1('J07')+1.25); z = math.exp(lerp(math.log(k[2]), math.log(4.5), u)+.05*sm(T, y1('J07')+1., y0('J08')+1.)); f = (1/z-1/4.5)/(1/k[2]-1/4.5); return (lerp(YX, k[0], f), lerp(YY+12, k[1], f), z)
     return _kamj(t)
 def yama_yakin(b):
-    """Yamanın yakını: iki dikişinden biri gevşer, köşesi kalkar, altında koyu bir harf ucu görünür; "Peki" deyince kapanır."""
-    T = YT[0]; a = y1('J07')+.95; pk = y0('J08'); ka = (.55*sm(T, a, a+.55)+.45*sm(T, a+1.15, a+1.75)+.05*math.sin(T*17)*sm(T, a+.2, a+.6))*(1-sm(T, pk+.05, pk+.28)); w, h = 150, 78; b.save(); b.tasi(YX, YY); b.don(-.05)
+    """Yamanın yakını: iki dikişinden biri gevşer, köşesi kalkar, altında koyu bir harf ucu görünür; "Peki" deyince kapanır; J09'da yeniden, bu kez açık kalır."""
+    T = YT[0]; a = y1('J07')+.95; pk = y0('J08'); ka = (.55*sm(T, a, a+.55)+.45*sm(T, a+1.15, a+1.75)+.05*math.sin(T*17)*sm(T, a+.2, a+.6))*(1-sm(T, pk+.05, pk+.28))+(1.12*sm(T, y0('J09')-.40, y0('J09')+.45)+.04*math.sin(T*13)*sm(T, y0('J09')-.4, y0('J09')+.2)); w, h = 150, 78; b.save(); b.tasi(YX, YY); b.don(-.05)
     P = [(-w/2-3, -h/2+2, 's'), (0, -h/2-3), (w/2+4, -h/2-2, 's'), (w/2+5, 0), (w/2+1, h/2+3, 's'), (0, h/2), (-w/2+2, h/2-2, 's'), (-w/2-4, 0)]; kes = 62*ka                                      # sağ alt köşe, kes kadar kıvrılır
     if ka > .02:
         A, B = (w/2+3, h/2+3-kes*.92), (w/2+3-kes*1.5, h/2+3); D = egri([(w/2-104, -h/2+8, 's'), (w/2-2, -h/2+8, 's'), (w/2-3, h/2-3, 's'), (w/2-104, h/2-3, 's')]); b.save(); b.kirp(egri([A+('s',), (w/2+3, h/2+3, 's'), B+('s',)])); b.parca(D, rgb('8d7a4c'), 'keten', 6, 6, -6, dokuH=.8); b.boya(D, (30, 18, 10), .34, 7); [b.ip(yol(q), rgb('4a1218'), 7.5, 1., 4., .5) for q in ([(26, 4), (27, 33)], [(38, 33), (39, 16), (50, 16), (51, 33)], [(63, 2), (63, 30), (70, 33)])]; b.restore()

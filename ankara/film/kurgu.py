@@ -19,7 +19,7 @@ def harita(H):
     f.H = H; return f
 n_oda5_k = (700, 601, 1058, 802.4)                                                          # beş kardeşin odasında açık kitabın yeri (son kare)
 CADIR_K = (882, 522, 1042, 612)                                                            # haritada Karaman çadırının ağzı (geçiş anındaki kare)
-ELCI_K = (647, 550, 1353, 947)                                                             # elçinin bezi (geçiş anındaki kare)
+ELCI_K = (701, 563, 1406, 959)                                                             # elçinin bezi (geçiş anındaki kare)
 PERDE_K = (560, 250, 1240, 632)                                                            # tahtırevanın perdesi (F08'in sonu, F02'nin başı)
 P = []                                                                                     # [ad, başlangıç, kaynak, geçiş, süre]
 def eski(ad, bas, H, gec=None, sure=0., mod=None): h = harita(H); P.append((ad, bas, ('eski', h, mod), gec, sure))
@@ -61,10 +61,10 @@ eski('sofra', y0('I11')-1.15, [(y0('I11')-1.15, EB('I11')-.46), (y0('I11'), EB('
 yeni('izin', y0('I02')-1.1, 'n_izin', ('dal', dict(k=(914, 688, 1090, 787))), .9)
 yeni('cevir', y0('I15')-1.0, 'n_cevir', ('disk', dict(a=(960, 540, 497), b=(960, 659, 123))), 1.0)
 yeni('uzunyol', y0('I13')-1.8, 'n_harita', 'savur', .7)
-yeni('fener', K('I13', "Osmanlı'nın")-.30, 'n_fener', ('dal', dict(k=CADIR_K, rad=20)), .85)
+yeni('fener', K('I13', 'Karaman')-.45, 'n_fener', ('dal', dict(k=CADIR_K, rad=20)), .85)
 yeni('kuzey', y0('I14')-1.05, 'n_harita', ('pencere', dict(k=CADIR_K, rad=20)), 1.0, 'kare2')
-yeni('elci', K('I14', 'Oranın')-.70, 'n_elci', 'perde', .75)                                 # karşı kıyının elçisi sofrada bezini açar
-yeni('gecis', K('I14', 'Denizi')-.55, 'n_harita', ('dal', dict(k=ELCI_K, rad=14)), .8, 'kare3')
+yeni('elci', K('I14', "Musa'ya")-.55, 'n_elci', 'perde', .75)                                 # karşı kıyının elçisi sofrada bezini açar
+yeni('gecis', K('I14', 'Çünkü')-.55, 'n_harita', ('dal', dict(k=ELCI_K, rad=14)), .8, 'kare3')
 yeni('kar', K('I14', 'topladı.')+1.75, 'n_kar', 'kar', 1.0)
 eski('hamam', y0('I03')-1.4, [(y0('I03')-1.4, k('I03', 'Süleyman hamamdaydı')-1.4), (K('I03', 'Haberi'), k('I03', 'Süleyman hamamdaydı')), (K('I03', '"Musa'), k('I03', '"Musa')), (y1('I03'), ES('I03')), (y0('I07'), EB('I07')), (y1('I07'), ES('I07')), (y0('I04')-.3, EB('I04')-1.), (K('I04', 'yoldurdu'), k('I04', 'yoldurdu')), (K('I04', 'gitti')+.5, k('I04', 'yoldurdu')+1.6)], ('kar', dict(renk1='eef4f4', renk2='d4e2e2')) if False else 'savur', .7)
 yeni('gelen', K('I04', 'gitti')-.75, 'n_gelen', 'kar', 1.0)
@@ -83,9 +83,9 @@ yeni('kulah', y0('J18')-1.2, 'n_kulah', 'savur', .7)
 yeni('camur', y0('J04')-1.6, 'n_camur', ('bicim', dict(iz='camur', pa=yuvarlak(1452, 208, 62), pb=[(516, 262), (530, 180), (600, 150), (680, 90), (780, 75), (850, 110), (960, 80), (1060, 60), (1200, 90), (1300, 170), (1350, 262), (1200, 275), (1000, 320), (700, 315)])), 1.05)
 yeni('karsi', y0('J11')-1.05, 'n_karsi')
 eski('cocuk', y1('J11')+.15, [(y1('J11')+.15, EB('J09')-.18), (y1('J11')+3.4, ES('J09')+.9)], 'erit', 1.0)
-eski('gece', y0('J05')-1.35, [(y0('J05')-1.35, EB('J05')-1.35), (y0('J05'), EB('J05')), (y1('J05'), ES('J05')), (y0('J06'), EB('J06')), (K('J06', 'Mehmed'), k('J06', 'Mehmed')), (y1('J06'), ES('J06')), (y0('J07'), EB('J07')), (y1('J07'), ES('J07')), (y0('J08'), EB('J08')), (y1('J08')+1.1, EB('J08')+.6)], 'erit', 1.0)
-H_KA = [(y1('J08')+.95, EB('K01')+.22), (y0('K01')+.4, EB('K01')+1.2), (K('K01', 'Musa Çelebi'), k('K01', 'Musa')), (y1('K01'), ES('K01')), (y0('K02'), EB('K02')), (y1('K02'), ES('K02')), (y0('K03'), EB('K03')), (K('K03', 'Kuşatmayı'), k('K03', 'Şehrin')), (y1('K03'), k('K03', 'kaçtı', True)-.25), (y1('K03')+1., k('K03', 'kaçtı', True)-.05)]
-eski('karaman', y1('J08')+.95, H_KA, 'perde', .9)
+eski('gece', y0('J05')-1.35, [(y0('J05')-1.35, EB('J05')-1.35), (y0('J05'), EB('J05')), (y1('J05'), ES('J05')), (y0('J06'), EB('J06')), (K('J06', 'Mehmed'), k('J06', 'Mehmed')), (y1('J06'), ES('J06')), (y0('J07'), EB('J07')), (y1('J07'), ES('J07')), (y0('J08'), EB('J08')), (y1('J08')+1.1, EB('J08')+.6), (y1('J09')+1.6, EB('J08')+.9)], 'erit', 1.0)
+H_KA = [(y1('J09')+.55, EB('K01')+.22), (y0('K01')+.4, EB('K01')+1.2), (K('K01', 'Musa Çelebi'), k('K01', 'Musa')), (y1('K01'), ES('K01')), (y0('K02'), EB('K02')), (y1('K02'), ES('K02')), (y0('K03'), EB('K03')), (K('K03', 'Kuşatmayı'), k('K03', 'Şehrin')), (y1('K03'), k('K03', 'kaçtı', True)-.25), (y1('K03')+1., k('K03', 'kaçtı', True)-.05)]
+eski('karaman', y1('J09')+.55, H_KA, 'perde', .9)
 yeni('ani_bey', K('K01', 'onu bir')-.30, 'n_ani', 'erit', .5, 'bey')
 eski('karaman2', K('K01', 'Musa Çelebi')-.55, H_KA, 'erit', .5)
 eski('mezarda', y0('K04')-1.35, [(y0('K04')-1.35, EB('K04')-.75), (y0('K04'), EB('K04')), (y1('K04'), ES('K04')), (y1('K04')+2., ES('K04')+.4)], 'erit', .9)

@@ -6,8 +6,8 @@ import n_fener, s_l
 from beyler_ import bos_yer
 from kadro import sac, arka_sac
 KE = lambda s, son=False: ykel('I14', s, son)
-def T0(): return KE('Oranın')-.75
-def T_ac(): return KE('Oranın')+.05                                                        # bez açılır
+def T0(): return KE("Musa'ya")-.60
+def T_ac(): return KE("Musa'ya")+.12                                                        # bez açılır
 def T_gel(): return KE('Gelsin,')-.10
 def T_kiz(): return KE('kızımı')-.05
 def T_as(): return KE('Asıl')-.05                                                          # Musa'nın cevabı (Neşrî: "asıl maksûd dahi buydu")
