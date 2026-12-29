@@ -2,7 +2,7 @@
 
 > Bu dosyadaki "İzledikten sonra oku" ve "Yorumlarda sorulursa" bölümleri filmin oyununu açık eder.
 
-**Süre:** 15:57 · **Altyazı:** `ankara.tr.srt`
+**Süre:** 16:13 · **Altyazı:** `ankara.tr.srt`
 
 ## Başlık
 - **Asıl:** Ankara Savaşı: Osmanlı Nasıl Geri Geldi? (kapak A ile)
@@ -29,17 +29,17 @@ Bölümler
 6:04 Kapanan kapı
 6:41 Altı yıl
 7:33 Karaman beyinin sofrası
-7:53 Denizin öte yakası
-9:06 Bir gümüş para
-9:32 Kim, hangi gece gidecek?
-10:20 Terzi
-10:41 Keçe külah
-11:24 Çamurlu, 1413
-12:22 Devlet geri geldi
-12:33 Soracağın bir şey var mı?
-14:28 Kanun
-14:44 Bursa'da eski bir türbe
-15:25 Kaça patladı?
+7:57 Denizin öte yakası
+9:17 Bir gümüş para
+9:43 Kim, hangi gece gidecek?
+10:31 Terzi
+10:52 Keçe külah
+11:35 Çamurlu, 1413
+12:33 Devlet geri geldi
+12:44 Soracağın bir şey var mı?
+14:43 Kanun
+14:59 Bursa'da eski bir türbe
+15:40 Kaça patladı?
 
 Kaynaklar
 Johann Schiltberger, Bondage and Travels, çev. J. B. Telfer, Hakluyt Society 1879 (kamu malı)
@@ -52,7 +52,7 @@ M. Fuad Köprülü, "Yıldırım Bayezid'in İntiharı Mes'elesi", Belleten
 Dimitris Kastritsis, The Sons of Bayezid, Brill 2007 (Türkçe tanıtımlarından)
 Ekrem Buğra Ekinci, "Osmanlı Hukukunda Şehzâde Katli"
 Nezihi Aykut, "Îsâ Çelebi", Küre Ansiklopedi
-Nilgün Elam, "Musa Çelebi'nin Rumeli'ye Geçişinde Hıristiyan Aktörlerin Rolü", SDÜ SBE Dergisi 13, 2011, s. 20-22 ve dn. 74-79
+Nilgün Elam, "Musa Çelebi'nin Rumeli'ye Geçişinde Hıristiyan Aktörlerin Rolü", SDÜ SBE Dergisi 13, 2011, s. 20-23 ve dn. 74-81
 Vildan Aydın, Dr. Şevkullah Bal Koleksiyonu'ndaki Erken Osmanlı Sikkeleri, Anadolu Üniversitesi 2022 (paranın yazısı)
 
 Görüntüler ve ses
@@ -67,7 +67,7 @@ Bayezid'in filleri görünce söylediği söz canlandırmadır, hiçbir kaynakta
 "Görünmez oldu" Neşrî'nin, "dedesinin yanına gönderdiler" Anonim'in, "babası gibi ettiler" Âşıkpaşazâde'nin sözü; hepsini bugünün Türkçesine sadeleştirdik. Süleyman için söylediğimiz söz bizim.
 Aynı olayları düz yazan kronikler de var. Biz örtülü olanları seçtik, film de bunu söylüyor.
 İsa'yı ve Süleyman'ı kimin öldürttüğü konusunda birden çok rivayet var. Bayezid'in ölümünde hastalık da intihar da yazılmış.
-Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz; kısa yola inen kızıl kollu el canlandırmadır. "Bugünkü Romanya" dediğimiz yer o günün Eflak'ı; elçinin sözünü ve Musa'nın "asıl istediğim buydu" cevabını Neşrî'nin aktardığından kısaltıp bugünün Türkçesine çevirdik. Evlenip evlenmediklerini güvenilir bir kaynakta bulamadık, film de söylemiyor. Elçinin açtığı resimli bez, bezdeki yüzler ve kızın kendisi canlandırmadır. İsa'nın Bursa kapısındaki hâli de öyle; kapının açılmadığı ve şehrin yakıldığı kronikte geçer. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
+Musa'nın 1403'te bir süre Bursa'da oturduğunu yazan kronikler de var; biz Neşrî'nin anlattığını izledik. Haritadaki yolu kabaca çizdik: Karaman, sonra kuzey kıyısı, sonra Karadeniz; kısa yola inen kızıl kollu el, onun Karaman kapısına düşen gölgesi, Karadeniz'in öte yanına uzanan kol ve Süleyman'ın ardındaki küçük kapı canlandırmadır; "arka kapı" bizim benzetmemiz. "Bugünkü Romanya" dediğimiz yer o günün Eflak'ı; elçinin sözünü ve Musa'nın "asıl istediğim buydu" cevabını Neşrî'nin aktardığından kısaltıp bugünün Türkçesine çevirdik. Evlenip evlenmediklerini güvenilir bir kaynakta bulamadık, film de söylemiyor. Elçinin açtığı resimli bez, bezdeki yüzler ve kızın kendisi canlandırmadır. İsa'nın Bursa kapısındaki hâli de öyle; kapının açılmadığı ve şehrin yakıldığı kronikte geçer. Cenazelerin iki at arasındaki tahtırevanla taşınması canlandırmadır; kaynak bu tahtırevanı yalnız esir Bayezid için yazar.
 Mehmed'in cevabı kısaltılmış aktarmadır, birebir alıntı değildir.
 Bursa'daki türbede sandukaların kime ait olduğu kesin değil; bu yüzden "derler" dedik.
 "Fatih Kanunnamesi" bugün çoğu araştırmacıya göre onundur, sonradan eklendiğini savunanlar da var. Maddede "gerekir" değil, "uygundur" yazar.
@@ -88,8 +88,8 @@ Bir sorum var, ama cevabı yazma: ilk hangi dakikada "bir dakika..." dedin? Yaln
 - **Mustafa'ya ne oldu?** "O ayrı bir film" de. Beğenilirse devam konusu hazır: Düzmece Mustafa.
 
 ## Kısa video kesilecekse
-- 12:33'ten sonrasını kesme, filmin bütün oyunu orada. 6:23–6:41, 8:52–9:05 ve 12:08–12:22 arası da tek başına çıkmasın.
-- Uygun parça: 2:19–2:39, fil anı. İkinci seçenek: 9:06–9:31, tırnak kadar bir gümüş para.
+- 12:44'ten sonrasını kesme, filmin bütün oyunu orada. 6:23–6:41, 9:03–9:16 ve 12:19–12:33 arası da tek başına çıkmasın.
+- Uygun parça: 2:19–2:39, fil anı. İkinci seçenek: 9:17–9:42, tırnak kadar bir gümüş para.
 
 ## Etiketler
 ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa çelebi, çelebi mehmed, emir süleyman, isa çelebi, 1402, osmanlı kuruluş dönemi, tarih, animasyon, zaman kuryesi
@@ -105,5 +105,5 @@ ankara savaşı, yıldırım bayezid, timur, fetret devri, osmanlı tarihi, musa
 3. Oynatma listesi: "Tarihin Dönüm Noktaları". Kitle: **çocuklara özel değil** (savaş ve ölüm var).
 4. Daha fazla göster: "Değiştirilmiş ya da yapay içerik" (yeni adı "Yapay zeka kullanımı"): **Hayır**. Gerçekçi görüntü yok, kimsenin sesi taklit edilmiyor; yapay ses açıklamada yazılı. Etiketleri yapıştır. Video dili Türkçe, kategori Eğitim.
 5. Altyazı: Türkçe → Dosya yükle → Zamanlamalı → "Ankara Savaşı - altyazi.tr.srt". Otomatik altyazı gelirse silme.
-6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 15:40'ta gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
+6. Bitiş ekranı: **koyma ya da yalnız son 5 saniyeye koy.** Filmin son sözü 15:57'de gelir, cevabı izleyici kendi verir; o anın üstüne kutu binerse film biter. Son 5 saniyede ortadaki küçük resmi kapatma, kutuları iki yana koy.
 7. Görünürlük: planla, gün ve saat senin. Yayınlanınca sabit yorumu yaz ve sabitle.

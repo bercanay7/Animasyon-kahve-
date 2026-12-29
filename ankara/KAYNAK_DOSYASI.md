@@ -166,4 +166,7 @@ Kaynaklar: **Öztürk 1999** (ZMAO 34b-35a, Giese Anonimi s. 56, Âşıkpaşazâ
 - **F02 "kimi canına kıydı":** eskisiyle aynı bilgi (hastalık ve intihar rivayetleri), sözü açıklaştırıldı.
 - **I14 "Asıl istediğim buydu" (v7e):** Neşrî'nin yazdığı cevap: "asıl maksûd dahi buydu!" (Neşrî 474-477; aktaran Nilgün Elam, aynı makale, s. 22 ve dn. 77). Bugünün Türkçesine çevrildi, "Kronik … yazmış" diye söyleniyor. Kızla evlendiği yalnız kaynaksız derlemelerde geçiyor; film söylemiyor.
 - **I13 "Kısa yol Süleyman'ın elindeydi" (v7e):** Süleyman Rumeli'yi ve Bursa yanını tutuyordu (Elam s. 20-23). Haritaya inen el canlandırma.
+- **I13 "Süleyman'ın gözü onun da toprağındaydı" (v7f):** Karaman beyi Musa'yı Süleyman'ın tehdidine rağmen tuttu; Süleyman'ın Anadolu'daki hareketi Karaman'ın egemenliğini de tehdit ediyordu (Elam s. 22-23). "Osmanlı'nın eski düşmanı": yukarıdaki madde.
+- **I14 "Oranın beyi de Süleyman'dan çekiniyordu" (v7f):** Süleyman akıncıların Eflak'a girmesine göz yumuyordu; Mircea, Kastamonu ve Karaman beyleri ona karşı anlaştı (Alexandrescu-Dersca'dan aktaran Elam, dn. 81; Kastritsis anlaşmanın bazı yanlarını sorunlu bulur). Film bu yüzden "anlaştılar" demiyor, yalnız çekindiğini söylüyor.
+- **I14 "o kıyı, Süleyman'ın arka kapısıydı" (v7f):** anlatıcının coğrafya benzetmesi; Eflak Tuna'nın kuzeyinde, Süleyman'ın Rumeli topraklarının ardında. Musa Rumeli'ye oradan girdi (Elam s. 20-22).
 - **H07 "Bursa bir zamanlar onundu" (v7e):** İsa 1403 başında Bursa'daydı (yukarıda "Sıra").

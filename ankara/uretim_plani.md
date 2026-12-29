@@ -109,3 +109,11 @@ Neon üçüncü izlemede öyküyü ve sonu doğru anlattı (7 / 7 / 6,5 / 8,5 / 
 - **İsa:** "Bursa bir zamanlar onundu": dönüşün nedeni tek cümle.
 - Nefesler uzadı: "Ama ilk savaşta"dan önce üç saniyeye yakın sessiz resim var. Yeni süre 15:57.
 Bilerek bırakılanlar v7d ile aynı.
+
+## v7f (29 Aralık): tek ortak neden
+Neon v7e'de öyküyü yine doğru anlattı (7 / 7,5 / 6,5 / 8,5 / 8) ama 7:34-8:25 yine koptu: Karaman neden kapı açıyor, Romanya beyi neden yardım ediyor, "asıl istediğim buydu" kız mı fırsat mı? Kaynakta tek cevap vardı: ona kapı açan herkes Süleyman'dan çekiniyordu. I13 ve I14 buna göre yazıldı, 1.042 kredi (J09 ile).
+- **Aynı el üç kez:** kısa yolu kapatır, gölgesi Karaman kapısına düşer (`n_fener.golge_el`), kolu denizin öte yanına uzanır (`n_harita.uzanan`). Neden sözden önce resimde anlaşılıyor.
+- **Arka kapı:** Süleyman'ın ardında, kızıl toprağın kuzey kenarında küçük bir kapı aralanır (`n_harita.arka_kapi`); sarı teyel boş yerden o kapıya gider.
+- **J09 "Bu örtüyü ilk kaldıran ben değilim":** sahte bitişten Karaman beyinin mezar sahnesine köprü. "Peki" ile kapanan örtünün ucu yeniden kalkar ve açık kalır.
+- **Müzik:** 5:30-8:30 tekdüzeydi; elçi gelince dokuz sekizlik bir oyun havası girer (`film_ses.rom`), Musa'nın cevabında susar, kapı aralanınca geri gelir, karı duyunca kesilir.
+Yeni süre 16:13. Tuzak: `ykel(id, söz, True)` sözün *son geçtiği yer* değil, ilk geçtiği yerin *bitişi*dir.
