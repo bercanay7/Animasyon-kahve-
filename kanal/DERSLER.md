@@ -274,3 +274,4 @@ Kullanıcının annesi söyledi. Tek kişinin sözü; ama ölçümle ve kendi me
 - **İhanet edecek kişi ihanetten önce sevilir.** Terzi Saruca v6'da yalnız ihanet ânında vardı, iki izleyici de "bu kim" dedi. v7'de iki dakika önce kol dikiyor. İlk kez izleyen göz bunu bir turda bulur, biz bulamayız.
 - **Uzun aradan sonra dönen kişi iki üç saniyelik bir hatırlama planı ister** (ilk göründüğü an, kenarları solmuş). Adını yinelemek yetmiyor.
 - **Eritme, iki kare birbirine çok benzediğinde en kötü sonucu verir:** çift görüntü. Ya iki karedeki kişi aynı noktaya getirilir ya da saat birleştirilip geçiş kaldırılır. Her geçişin dört ara karesini tek levhada görmek yarım dakika sürüyor.
+- **Teslimden önce iki sayım:** `araclar/denetim/sicrama.py` (tek karede beliren ya da kaybolan şey) ve `araclar/denetim/ses_kirintisi.py` (kesimde kopan ünsüz). İkisi de gözün ve kulağın alıştığı kusuru bulur; ilk çizimden önce küçük boy kopyada çalıştırmak ucuzdur.

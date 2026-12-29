@@ -23,6 +23,7 @@ araclar/izle/izle.sh VIDEO.mp4 ISTEM.txt CIKTI.md ["Gemini Neon (High)"]
 | (konulmamış) 10 sn imza ile altyazı üst üste | **buldu** | — |
 | (konulmamış) Ankara: "Timur" bir yerde "Temur" okunmuş | **buldu**; aynı sözcüğü bağlamsız ve sırası gizli dinletince iki ayrı turda yine aynı yeri gösterdi | — |
 | (konulmamış) Ankara: kaydırmada güneşin hale yapması, sehpa (darağacı), düz balçak (haç) | **buldu**; 54 kontak sayfasına bakan yardımcı kaçırmıştı | — |
+| (konulmamış) Ankara: "gönderdiler"in son sesi kesilmiş, üç saniye sonra tek başına duyuluyor | **buldu** (saati üç saniye kayık verdi); ölçümde dört yerde daha çıktı | — |
 
 **Carbon (aynı kopya, aynı istem):** donmayı, sessizliği, İ hatasını, imza çakışmasını buldu; 0,6 sn kaymayı yalnız 29–34 sn'de "altyazı ~0,8–1 sn önde" diye kısmen sezdi. Ama daha çok zayıf iddia getirdi (çadırda kan lekesi, hale, sancakta haç, selam, müzik sıçraması); karede bakılanlar ya çok küçük ya yok. Karar: render kontrolünde **Neon** birinci göz; **Carbon** son teslimde ikinci tarama (kayma ve simge için), iddiaları karede elenir.
 
