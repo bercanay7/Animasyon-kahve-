@@ -102,3 +102,40 @@ def kar(A, B, u, t, S, renk1='f4f6f8', renk2='dfe6f0', L=None):
     return isikli_ust(o, U, L or O.isik_((.40, -.70, .54), (.98, .98, 1.08), (.32, .34, .42), (.10, .10, .13), [], None, 1.05, ruz=0.), t, S)
 
 def erit(A, B, u, t, S): u = _s(u); return (A*(1-u)+B*u).astype(np.uint8)
+
+def _duz(P, n=128):
+    """Çokgeni saat yönünde, tepe ışınından başlatıp eşit aralıkla örnekler; iki şekil noktası noktasına eşleşsin."""
+    P = np.array(P, np.float64)
+    if (np.roll(P[:, 0], -1)-P[:, 0])@(np.roll(P[:, 1], -1)+P[:, 1]) > 0: P = P[::-1]
+    Q = np.vstack([P, P[:1]]); d = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; s = np.linspace(0, d[-1], 4*n, endpoint=False); R = np.stack([np.interp(s, d, Q[:, i]) for i in (0, 1)], 1); lo, hi = R.min(0), R.max(0); m = (lo+hi)/2
+    k = int(np.argmin(np.where(R[:, 1] < m[1], np.abs(R[:, 0]-m[0]), 1e9))); return np.roll(R, -k, 0)[::4]
+def _delik(I, P, S, ters=False):
+    """Resimden parçayı çıkarır: yeri çevresinin rengiyle dolar (parça havadayken altında kopyası durmasın). ters: parça kalır, dışı parçanın kendi rengiyle dolar."""
+    h, w = I.shape[:2]; m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P*S*16).astype(np.int32)], 255, cv2.LINE_AA, 4); e = np.ones((int(9*S)|1,)*2, np.uint8); m = 255-cv2.erode(m, e) if ters else cv2.dilate(m, e); k = max(1, int(round((8 if ters else 16)*S))); a = cv2.resize(m, (w//k, h//k), interpolation=cv2.INTER_AREA).astype(np.float32)/255; s = cv2.resize(I.astype(np.float32), (w//k, h//k), interpolation=cv2.INTER_AREA); g = 1-a; g[g < .98] = 0
+    T, G = np.zeros_like(s), np.zeros_like(a)
+    for sg in (2, 5, 12, 30): q = 10.**(-sg/4); T += q*cv2.GaussianBlur(s*g[..., None], (0, 0), sg); G += q*cv2.GaussianBlur(g, (0, 0), sg)
+    d = cv2.resize(T/np.maximum(G, 1e-12)[..., None], (w, h), interpolation=cv2.INTER_CUBIC); m = cv2.GaussianBlur(m, (0, 0), max(.6, 2*S)).astype(np.float32)[..., None]/255; return I*(1-m)+d*m
+_IZ = {}
+def _tasi_iz(ad, k, u, P):
+    """Sahnenin kendi kamerası yürürken parça yerinden kaymasın: gecis_izi.json'daki ölçülmüş kayma (gecis_izi.py) çokgene uygulanır."""
+    if not _IZ:
+        import json, os; y = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gecis_izi.json'); _IZ.update(json.load(open(y)) if os.path.exists(y) else {}); _IZ[''] = 1
+    if ad not in _IZ: return P
+    L = _IZ[ad][k]; U = [q[0] for q in L]; M = np.array([np.interp(u, U, [q[1][i] for q in L]) for i in range(6)]).reshape(2, 3); return P@M[:, :2].T+M[:, 2]
+def _sik(P, n=14, yum=5):
+    P = np.array(P, np.float64); Q = np.roll(P, -1, 0); k = np.linspace(0, 1, n, endpoint=False)[None, :, None]; R = (P[:, None]*(1-k)+Q[:, None]*k).reshape(-1, 2); z = np.exp(-(np.arange(-12, 13)/yum)**2/2); z /= z.sum(); return np.stack([np.convolve(np.r_[R[-12:, i], R[:, i], R[:12, i]], z, 'valid') for i in (0, 1)], 1)
+def bicim(A, B, u, t, S, pa=None, pb=None, kalk=46, bas=.04, son=.90, don=0., genis=230, iz='', ta=None, tb=None, tam=False):
+    """Dönüşüm: A'daki bir şey (pa) yerinden kalkar, biçim değiştirerek B'deki başka bir şey (pb) olur; dünya onun çevresinde değişir."""
+    A, B = np.asarray(A)[..., :3], np.asarray(B)[..., :3]; h, w = A.shape[:2]; a, b = (_sik(pa), _sik(pb)) if tam else (_duz(pa), _duz(pb)); a, b = _tasi_iz(iz, 'a', u, a), _tasi_iz(iz, 'b', u, b); ka, kb = a if ta is None else _tasi_iz(iz, 'a', u, _duz(ta)), b if tb is None else _tasi_iz(iz, 'b', u, _duz(tb)); q = _s(min(1, max(0, (u-bas)/(son-bas)))); hv = math.sin(math.pi*q); g = _s(min(1, max(0, (u-(.06 if tam else .26))/(.24 if tam else .44)))); P = a*(1-q)+b*q; P[:, 1] -= kalk*hv
+    if don: c_ = P.mean(0); e = don*hv; P = (P-c_)@np.array([[math.cos(e), math.sin(e)], [-math.sin(e), math.cos(e)]])+c_
+    c = P.mean(0)*S; Y, X = np.ogrid[:h, :w]; uz = np.sqrt((X-c[0])**2+((Y-c[1])*1.15)**2, dtype=np.float32); en = max(math.hypot(c[0]-i*w, (c[1]-j*h)*1.15) for i in (0, 1) for j in (0, 1)); ge = genis*S; r = lerp(-ge, en+ge, min(1, max(0, (u-.12)/.70))**1.25); f = np.clip((r-uz)/ge*.5+.5, 0, 1); f = (f*f*(3-2*f))[..., None]      # yeni dünya parçanın çevresinden yayılır
+    o = _delik(B, b, S) if tam else _delik(A, a, S)*(1-f)+_delik(B, b, S)*f; m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(P*S*16).astype(np.int32)], 255, cv2.LINE_AA, 4); m = m.astype(np.float32)/255
+    def kutu(I, p):
+        l0, h0, l1, h1 = p.min(0), p.max(0), P.min(0), P.max(0); k = (h1-l1)/np.maximum(h0-l0, 1e-3); k, l0, l1 = (np.ones(2), h0, h1) if tam else (k, l0, l1); M = np.float32([[k[0], 0, (l1[0]-k[0]*l0[0])*S], [0, k[1], (l1[1]-k[1]*l0[1])*S]]); return cv2.warpAffine(I, M, (w, h), flags=cv2.INTER_AREA if min(k) < .6 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+    D = (kutu(A if tam else _delik(A, ka, S, True), a)*(1-g) if g < 1 else 0)+(kutu(_delik(B, kb, S, True), b)*g if g > 0 else 0)
+    if hv > .01:                                                                          # havadayken gölgesi düşer, kenarı ışık alır
+        gl = cv2.GaussianBlur(np.roll(np.roll(m, int(26*S*hv), 0), int(16*S*hv), 1), (0, 0), max(1, 18*S)); o *= (1-.42*hv*gl*(1-m))[..., None]; ic = cv2.GaussianBlur(m, (0, 0), max(.8, 3.2*S)); D *= (1+.05*hv+.55*hv*np.clip(1-ic, 0, .5)*m)[..., None]
+    y = min(1, u/.03)*(1-_s(max(0, (u-.92)/.08))); m = (m*y)[..., None]; o = o*(1-m)+D*m
+    if u > .86: z = _s((u-.86)/.14); o = o*(1-z)+B*z
+    if u < .06: z = 1-u/.06; o = o*(1-z)+A*z
+    return np.clip(o, 0, 255).astype(np.uint8)

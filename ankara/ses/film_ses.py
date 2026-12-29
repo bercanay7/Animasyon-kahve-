@@ -166,6 +166,8 @@ for p in (-.6, .6): ef(bant(rg.normal(0, 1, n), 110, 750)*(.7+.3*np.sin(2*np.pi*
 # v6 son düzen: kalkan köşe, "Peki", katlanan mektup, önden geçen nöbetçi
 a = y('J07')+.95; gicir(a+.02, .5, .05, .1, 300); cirp(a+.42, .13, .1); gicir(a+1.17, .5, .045, .1, 340); cirp(a+1.62, .11, .1); fis(z('J08')+.04, .26, .16, .1, 500, 4000); davul(z('J08')+.24, .26, .1, 60, .5); dikis_s(z('J08')+.26, .16, .1)
 t = PB['mezar'][1]; [cirp(t+1.3*x, .17, p) for x, p in ((.18, 0), (.31, 0), (.42, -.3), (.52, .3))]; davul(t+1.3*.55, .18, 0, 70, .3); fis(t+1.3*.62, .6, .15, 0, 900, 6500)
+for p_ in kurgu.P:                                                                        # dönüşen geçişler: bez kalkar, yerine iğnelenir
+    if isinstance(p_[3], tuple) and p_[3][0] == 'bicim': b_, s_u = p_[1], p_[4]; bez_s(b_, s_u*.80, .24, 0, 350, 4200); cirp(b_+s_u*.88, .20); (vrak(b_+.12, .22, .1) if p_[0] == 'evine' else None)
 bez_s(n_kulah.T_ge()-.15, .8, .24, .3, 120, 1600); [davul(n_kulah.T_ge()-.5+.34*i, .20, .5-.3*i, 60, .4) for i in range(3)]
 def sus(a, b, y=('mz', 'ef'), k=.05):
     """a-b arasında tam sessizlik; k saniyede kısılır."""

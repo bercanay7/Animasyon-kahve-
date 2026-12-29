@@ -80,7 +80,12 @@ def yuz(b, x, y, s=1., yon=1, a=0., ten=TEN, sakal=KAHVE, sakalt='top', sboy=1.,
         killar(b, O, UC, T, int(130*max(.7, sboy)), tohum+11, 2.7, .02, (.8, 1.08), 5); killar(b, O2, [np.array(p)*.25+np.array(q)*.75 for p, q in zip(O, UC)], T, 130, tohum+12, 2.6, .02, (.8, 1.1), 4); killar(b, IC, O, T[1:]+[kar(sakal, (255, 230, 190), .42)], 170, tohum+13, 2.4, .02, (.6, 1.1), 3.5)
     if biyik > 0:
         T = ton4(kar(sakal, (0, 0, 0), .10)); my = 50; k = biyik
-        for K, U in (([(ax+2, my-1), (ax-2, my+9), (ax-6, my+15)], [(ax-40*k, my+22+8*k-4*gul), (ax-46*k, my+32+12*k-5*gul), (ax-42*k, my+42+12*k-4*gul)]), ([(ax+4, my-1), (ax+6, my+8), (ax+6, my+14)], [(ax+30*k, my+18+6*k-3*gul), (ax+36*k, my+28+9*k-4*gul), (ax+32*k, my+36+9*k-3*gul)])):
+        if sakalt == 'yok' and k > 1.2:                                                    # pala bıyık: gür başlar, ucu incelip yukarı kıvrılır (küt ucu telefonda puro gibi okunuyordu)
+            q = k/1.5; gl = 3*gul
+            for K, U, P in (([(ax+1, my), (ax-2, my+9), (ax-6, my+17)], [(ax-68*q, my+14-gl), (ax-69*q, my+15-gl), (ax-66*q, my+18-gl)], [(ax+2, my-2), (ax-20*q, my+3), (ax-44*q, my+19-gl), (ax-60*q, my+20-gl), (ax-73*q, my+6-gl, 's'), (ax-65*q, my+31-gl), (ax-46*q, my+38-gl), (ax-20*q, my+31), (ax-3, my+17)]), ([(ax+4, my), (ax+6, my+8), (ax+7, my+16)], [(ax+46*q, my+9-gl), (ax+47*q, my+10-gl), (ax+45*q, my+13-gl)], [(ax+2, my-2), (ax+16*q, my+3), (ax+32*q, my+15-gl), (ax+41*q, my+15-gl), (ax+51*q, my+3-gl, 's'), (ax+46*q, my+24-gl), (ax+33*q, my+31-gl), (ax+17*q, my+27), (ax+3, my+17)])):
+                g = egri(P); b.parca(g, T[0], 'iplik', 15, 9, 6); b.save(); b.kirp(g); killar(b, [P[1][:2], P[0][:2], P[8][:2], P[7][:2]], [P[4][:2], U[0], U[1], P[5][:2]], T, 90, tohum+21, 2.5, .03, (.7, 1.02), 7); b.restore()
+        else:
+         for K, U in (([(ax+2, my-1), (ax-2, my+9), (ax-6, my+15)], [(ax-40*k, my+22+8*k-4*gul), (ax-46*k, my+32+12*k-5*gul), (ax-42*k, my+42+12*k-4*gul)]), ([(ax+4, my-1), (ax+6, my+8), (ax+6, my+14)], [(ax+30*k, my+18+6*k-3*gul), (ax+36*k, my+28+9*k-4*gul), (ax+32*k, my+36+9*k-3*gul)])):
             g = egri([K[0], ((K[0][0]+U[0][0])/2, (K[0][1]+U[0][1])/2-6), U[0], U[1], U[2], ((K[2][0]+U[2][0])/2, (K[2][1]+U[2][1])/2+1), K[2]]); b.parca(g, T[0], 'iplik', 15, 9, 6); killar(b, K, U, T, 60, tohum+21, 2.5, .03, (.7, 1.06), 3.4)
     b.dol = eskid; b.restore()
 # ---- desenler

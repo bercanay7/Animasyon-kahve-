@@ -219,7 +219,7 @@ def masa(t, S):
     D = W; kz = sm(t, s_('K06')+.15, z_('K10')-.05); k = kf(t, (t_kal(0)+1.0, 0.), (t_kal(1)-.10, 1.), (t_kal(1)+1.0, 1.), (t_kal(2)-.10, 2.), (9e9, 2.)); b = Bez(S); bas(b, 'cig', cig_bez); 
     for i in range(3):
         dx = (i-k)*D; X_ = lerp(960+dx, K10X[i], kz); on = sm(t, t_ad(i)-.10, t_ad(i)+.40)*(kz > 0)
-        if -400 < X_ < W+400: bos_kaftan(b, X_, lerp(520, 432-10*on, kz), lerp(1.12, .84+.035*on, kz), (-.16, .13, -.08)[i]*(1-.5*on), RENK3[i], KUS3[i], t, h=16+8*on)
+        if -400 < X_ < W+400: bos_kaftan(b, X_, lerp(520, 432-10*on, kz), lerp(1.12, .84+.035*on, kz), (-.16, .13, -.08)[i]*(1-.5*on)+.010*math.sin(((s_j.YT[0] if hasattr(s_j, "YT") else None) or t)*1.7+i), RENK3[i], KUS3[i], t, h=16+8*on)
         if kz < 1 and abs(dx) < D: q = dik(960+dx-RW/2-16, 540-RH/2-16, 960+dx+RW/2+16, 540+RH/2+16, 6); b.dikis(q, rgb('b39d70'), 22, 18, 4, .8*(1-sm(kz, 0, .35)))
         if kz > 0: adlik(b, ('İsa', 'Süleyman', 'Musa')[i], K10X[i], 150, RENK3[i], sm(t, s_('K06')+.75+.14*i, s_('K06')+1.3+.14*i), 46, 30)
     if kz > 0: kalanlar(b, t)
