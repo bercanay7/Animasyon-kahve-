@@ -18,7 +18,7 @@
   - RESİM: geniş, sabah sisi; iki at, arada perdeli tahtırevan; nal sesi.
 - Y02 E Oğlanın adı Musa'ydı.
   - RESİM: yakın yüz, sarı kaftan. Adı yanında.
-- A02 E Geçen yaz Ankara'da babasının ordusu dağılmış, ülkesi parçalanmış, kendisi esir düşmüştü. Osmanlı bitti sanılıyordu.
+- A02 E Geçen yaz Ankara'da yenilmiş, ordusu dağılmış, ülkesi parçalanmıştı. Osmanlı bitti sanılıyordu.
   - RESİM: ülke dikişlerinden sökülür.
 - A03 E Elli yıl sonra aynı aile İstanbul'u aldı.
   - RESİM: sur kapısı, altın ışık.
@@ -44,13 +44,13 @@
 
 ## C. Tepe
 - D01 E Derken doğudan Timur geldi. Geçtiği yerde şehirler yıkılıyordu.
-- D02 E Kendisinden kaçıp Bayezid'e sığınanları geri istedi. Bayezid, kendisine sığınanı vermedi.
+- D02 E Ondan kaçanlar Bayezid'e sığınmıştı. Timur geri istedi, Bayezid vermedi.
 - E01 E 28 Temmuz 1402, Ankara. Musa babasının ordusundaydı. Asker günlerdir yoldaydı, yorgundu, susuzdu.
 - E02 E Daha savaş başlarken öndeki Tatar atlıları Timur'un safına geçti.
 - E03 E Öğleden sonra yer titremeye başladı.
 - E04 BAYEZID Adam fil getirmiş a—
 - E05 E Bu sözü ben uydurdum, hiçbir kronikte yok. Ama filler gerçek. Orduda Alman bir esir vardı, sayısını yazmış: otuz iki.
-- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman askerin seçmesini alıp gitti. İsa gitti. Mehmed gitti. Mustafa o karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
+- E06 E Sonra gitmeler başladı. En büyük oğul Süleyman en iyi askerleri alıp gitti. İsa gitti. Mehmed gitti. Mustafa o karışıklıkta kayboldu; onu başka bir filme bırakıyorum.
   - RESİM: sancaklar tek tek sökülür, her "gitti"de biri.
 - E07 E Akşama doğru Bayezid bir tepedeydi, etrafını sarmışlardı. Musa yanındaydı. Kaldı mı, kaçamadı mı, kimse yazmamış. Kronikte bir tek şu var: babasıyla esir oldu.
   - RESİM: baba oğul sırt sırta; mızrak halkası kapanır.
@@ -58,7 +58,7 @@
   - RESİM: Musa'nın gözü; içinde uzaklaşan üç sancak.
 
 ## D. Perde
-- F01 E Bayezid'i demir kafese kapattılar, derler. Yanında kalan bir muhafız yaşlanınca başka türlü anlatmış: iki atın arasında, kafes gibi bir tahtırevan.
+- F01 E Bayezid'i demir kafese kapattılar, derler. Yanında kalan bir muhafız yaşlanınca başka türlü anlatmış: iki atın taşıdığı, kafes gibi bir tahtırevan.
 - F07 E Yıldırım dedikleri adam artık iki atın adımıyla gidiyordu. Timur yola çıkınca onu önünde yürütüyor, konaklayınca çadırının önüne indirtiyordu.
 - F08 E Musa'nın ordugâhta dolaşmasına izin vardı. Belki akşamları, herkes ateşin başına çekilince, gelip o perdenin dibine oturdu.
   - RESİM: gece; perdeden bir el, Musa'nın omzuna.
@@ -83,11 +83,10 @@
 - H05 E İsa ise hep geri geldi. Yenildi, geldi. Yine yenildi, yine geldi. Dört kere.
 - H02 E Sonunda Karaman'a düştü. Kroniğin sözüyle: "Orada görünmez oldu. Bir daha adı sanı belirmedi."
   - RESİM: **Birinci örtü (deniz).**
-- H03 E Dört kardeştiler. Kaldı üç.
+- H03 E Taht için dört kardeştiler. Kaldı üç.
 
 ## F. Ağabey
 - I01 E Öbür yakada, Edirne'de Süleyman tahttaydı ve güzel yaşıyordu: şairler, uzun sofralar, hamam.
-- I08 E Kötü biri değildi. Bir keresinde altmış esir kaçmış, yakalanıp zindana atılmışlar; o Alman da aralarında. Dokuz ay sonra, bir bayram günü, Süleyman babasına gidip onları istemiş. Babası da bırakmış.
 - I02 E Musa altı yıl başkasının sofrasında oturdu. Sonra bir gün Mehmed'den izin istedi: denizi geçecek, Süleyman'ın karşısına çıkacaktı. Söz de verdi. Orada padişah olursa parayı Mehmed'in adına bastıracaktı.
 - I13 E Yolda Karaman beyinin kapısını çaldı. Bey onu sofrasına aldı, bir süre misafir etti.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
@@ -145,24 +144,21 @@
 - K03 E Tanıdı. Kimin kazandığını o yüzde okudu, kuşatmayı bırakıp kaçtı.
 - K04 E Dedesi Murad yirmi dört yıldır mezardaydı.
 - K05 E Murad'ı anlatırken o kelimeyi rahatça söylemiştim. Öldürdüler, dedim. Çünkü onu düşman öldürmüştü.
-- K06 E Kardeşlere gelince, İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
+- K06 E Ama sıra kardeşlere gelince, İsa görünmez oldu. Süleyman köyden çıkamadı. Musa'yı dedesinin yanına gönderdiler.
 - K07 E Savaşta fil bir kelimeyi bastırmıştı, sen tamamladın. Üç kez de ben bastırdım, her seferinde en güzel resmi çizdim. Belki anladın. Ama sormadın.
-- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman'ınkini ben uydurdum. Çünkü kimi kroniğe göre emri veren Musa'ydı. Onu sana sevdirmiştim, söylemeye dilim varmadı.
+- K09 E İsa ile Musa için kroniklerin sözünü kullandım. Süleyman için o sözü ben buldum, çünkü kimi kroniğe göre emri veren Musa'ydı. Onu sana sevdirmiştim, söylemeye dilim varmadı.
 - K11 E Kolay oluyormuş.
 
 ## L. Oda
 - M02 E Mehmed'e kardeşlerini soran oldu. Cevabı kısaydı: Bir ülkeye iki padişah sığmaz. Belki haklıydı. Ama bir odaya beş kardeş sığmıştı.
   - RESİM: tahtın kumaşı ikinci gölgeyle atar; gölge beş küçük baş ve bir kitap olur, söner.
-- N05 E Mehmed sekiz yıl sonra öldü. İki küçük oğlu vardı, yedi ve sekiz yaşında. Bizanslı bir tarihçiye göre onları İstanbul'a, imparatorun yanına yollamak istedi.
-- N07 E Kimden saklıyordu? Kardeşe ne yapıldığını en iyi o biliyordu.
-- N08 E Çocukları yollamadılar.
-- O01 E O kelime sonunda kanuna girdi, Mehmed'in torunu Fatih'e ait sayılan bir kanuna: Tahta geçen, dünyanın düzeni için kardeşlerini öldürebilir. Uygundur.
+- O01 E O kelime sonunda bir kanuna girdi. Mehmed'in torunu Fatih'e ait sayılan kanun şöyle der: Tahta geçen, dünyanın düzeni için kardeşlerini öldürebilir. Uygundur.
 - O04 E Bursa'da eski bir türbede Murad ortada yatar. Bir yanında Musa, bir yanında Süleyman var, derler. Pencere kenarında da Yakub, Bayezid'in kardeşi.
 - O08 E Murad'ın öldürüldüğü gün Yakub da Kosova'daydı, haberi yoktu. Adam yolladılar: "Gel, seni baban ister."
   - RESİM: L01'in arkasındaki turuncu kaftanlı; aynı kare, bu kez ona yaklaşırız.
 - O09 E Kronik diyor ki: "Çadıra gelir gelmez onu da babası gibi ettiler." Artık bu dili biliyorsun.
-- O10 E Taht o gün Bayezid'e kaldı, Musa'nın on dört yıl sonra eve götüreceği adama.
+- O10 E Taht o gün Bayezid'e kaldı, Musa'nın eve götürdüğü babaya.
 - O05 E Devlet geri geldi. Kırk yıl sonra İstanbul'u da aldı.
-- O11 E Şimdi o geceye dönelim. Musa'yı kardeşine getirdiler. O gece onu...
+- O11 E Kaça patladı dersen, o geceye dönelim. Musa'yı kardeşine getirdiler. O gece onu...
   - RESİM: J11'in karesi; bu kez geçiş yok, örtü yok. İğne satırın sonunda durur.
 - O06 E Bu sefer sen söyle.
