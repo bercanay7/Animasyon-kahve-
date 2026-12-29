@@ -240,7 +240,11 @@ def oturan(b, kim, x, y, s=1., yon=1, ifade=None, kol1=((-44, 96), (6, 168)), ko
     ks = K['kusak'] if min(K['kusak'][:3]) < 170 else SAFRAN; p = egri([(-80, -206), (0, -190), (78, -206), (76, -168), (0, -154), (-78, -168)]); b.parca(p, ks, 'sirma' if ks in (ALTIN, SAFRAN) else 'atlas', h+18, 10, 7, ol=.7)
     kol(b, [(64, -328), (64+kol2[0][0], -328+kol2[0][1]), (64+kol2[1][0], -328+kol2[1][1])], 50, 34, kar(kf, SIYAH, .10), h=h+20, ten=o['ten']); b.save(); b.tasi(4, -404); b.don(bas); b.bas_olc = s; yuz(b, 0, 0, .44, **o); b.save(); b.olc(.44); baslik_(kim)(b); b.restore(); b.bas_olc = 1.; b.restore(); kol(b, [(-66, -328), (-66+kol1[0][0], -328+kol1[0][1]), (-66+kol1[1][0], -328+kol1[1][1])], 54, 36, kf, h=h+24, ten=o['ten']); b.dol = e; b.restore()
 def T_at(): return kel('L05', "Ankara'daki")-.35
-def l5_cam(t): v = sm(t, T_at()+.2, kel('L05', 'başına')); w = sm(t, kel('L05', 'tepede'), s_('L05')+.75); z = math.exp(lerp(lerp(0, math.log(1.10), v), math.log(2.8), w)); a = (1/z-1/1.1)/(1/2.8-1/1.1) if w > 0 else 0; return lerp(lerp(960, 930, v), 945, a), lerp(lerp(540, 530, v), 402, a), z
+def l5_cam(t):
+    A = _l5_cam(t)
+    if YT[0] is None: return A
+    w = sm(t, kel('L05', 'tepede'), s_('L05')-.05); return lerp(A[0], 1115, w), lerp(A[1], 415, w), math.exp(lerp(math.log(A[2]), math.log(1.95), w))      # yeni kurgu: güneş kadrajda kalır, geçiş ondan
+def _l5_cam(t): v = sm(t, T_at()+.2, kel('L05', 'başına')); w = sm(t, kel('L05', 'tepede'), s_('L05')+.75); z = math.exp(lerp(lerp(0, math.log(1.10), v), math.log(2.8), w)); a = (1/z-1/1.1)/(1/2.8-1/1.1) if w > 0 else 0; return lerp(lerp(960, 930, v), 945, a), lerp(lerp(540, 530, v), 402, a), z
 def l5(b, t):
     """A01'in tepesi; üstünde önce taht, sonra at. Son kare filmin ilk karesidir."""
     T = T_l5(); k = 1-(1-ln(t, T, T+1.75))**2.4; A = T_at(); dn = ln(t, A, A+.42); c = math.cos(math.pi*dn); kx = max(.12, abs(c)); dy = 560*(1-k); b.save(); kamera(b, *l5_cam(t)); bas(b, 'a1arka', s_a._a1_arka, 1.4)

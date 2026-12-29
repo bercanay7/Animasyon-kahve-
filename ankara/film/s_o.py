@@ -182,7 +182,7 @@ def _tb_ic(b):
     for x_ in (330, 1290): b.parca(daire(x_, 330, 74), rgb('b98a4a'), 'kece', 8, 20, 8); b.kordon(daire(x_, 330, 74), rgb('8c5a3a'), 6, met=0, h=3); gunes_(b, x_, 330, 56, rgb('e8d9a8'), KIZIL, 16, 12)
     b.parca(dik(-60, 700, 1980, 1200, 0), rgb('8f7a5a'), 'kece', 14, 50, 14); b.kordon(yol([(-60, 702), (1980, 702)]), rgb('5f4a34'), 10, met=0, h=5)
     h_ = yol([(330, 1010), (1560, 1010), (1470, 770), (420, 770)], True); b.parca(h_, rgb('8c2230'), 'kadife', 20, 14, 8); b.kordon(yol([(350, 1000), (1540, 1000), (1456, 780), (434, 780), (350, 1000)]), ALTIN, 7); [gunes_(b, 480+110*i, 984, 18, SAFRAN, LACI, 10, 26) for i in range(10)]
-SND = [(930, 930, 400, 330, None, 'Murad', rgb('5f6a4e')), (500, 960, 250, 200, SUL, 'Süleyman', rgb('6a6656')), (1330, 960, 250, 200, MUS, 'Musa', rgb('6a6656')), (1690, 842, 200, 158, YAK, 'Yakub', rgb('6a6656'))]
+SND = [(930, 930, 400, 330, None, 'Murad', rgb('5f6a4e')), (500, 960, 250, 200, MUS, 'Süleyman', rgb('6a6656')), (1330, 960, 250, 200, SUL, 'Musa', rgb('6a6656')), (1690, 842, 200, 158, YAK, 'Yakub', rgb('6a6656'))]
 def tb_ic(b, t):
     bas(b, 'tbic', _tb_ic, 1.5, pay=60, ) ; hp = T_('O04', 'Hepsi')
     # kandil: zincirsiz, tek ışık
@@ -218,8 +218,9 @@ def k_kam(t):
     v = sm(t, T_6(), T_('O06', 'söyle')+.9); w = sm(t, z_('O06')+4.4, SON['t']-1.4); g = v*(1-.80*w); z = math.exp(lerp(math.log(.5), math.log(1.58), g)); f = (1/z-1/1.58)/(2-1/1.58); return (lerp(905, 1920, f), lerp(452, 1080, f), z)            # iğne uzatılır, bekler; sonra bütün işleme yeniden açılır
 KAB = [(470, 1800, 430, 330), (2790, 1740, 230, 200), (2160, 560, 190, 190)]
 ERK = ((1950, 1150, .62), (2360, 1130, .52), (1240, 1180, .50), (2620, 1420, .72), (2010, 1560, .86), (1480, 1650, .80), (3560, 1560, .74), (3420, 1240, .42))
+PK = [None]                                                                                # n_ogece: kamera; son karede Mehmed o resme bakar
 def pano_o(t, S):
-    k = k_kam(t) if t > T_6()-.1 else TUM_KAM; A, _ = zemin(S, k, t, turuncu=1., erg=1.); U = Bez(S, saydam=True); U.save(); kur(U, k); ulke.tahtta(U, t, 'mehmed', ifade=dict(bak=(.35*math.sin(t*.7), .05), gul=0, kas=.15, goz=kirp_goz(t, 652.2, 655.6, 658.4))); ulke.canli(U, t, k); istanbul(U, ln(t, T_('O05', "İstanbul'u")-.35, T_('O05', "İstanbul'u")+.45), t); d = T_('O05', 'Dördünü'); p = sm(t, d-.02, d+.34)*(1-sm(t, d+.55, d+1.5)); y0 = z_('O05')-.35
+    k = PK[0] or (k_kam(t) if t > T_6()-.1 else TUM_KAM); A, _ = zemin(S, k, t, turuncu=1., erg=1.); U = Bez(S, saydam=True); U.save(); kur(U, k); ulke.tahtta(U, t, 'mehmed', ifade=dict(bak=(.35*math.sin(t*.7), .05) if len(PK) < 2 else PK[1], gul=0, kas=.15, goz=kirp_goz(t, 652.2, 655.6, 658.4))); ulke.canli(U, t, k); istanbul(U, ln(t, T_('O05', "İstanbul'u")-.35, T_('O05', "İstanbul'u")+.45), t); d = T_('O05', 'Dördünü'); p = sm(t, d-.02, d+.34)*(1-sm(t, d+.55, d+1.5)); y0 = z_('O05')-.35
     g = sm(t, y0, y0+.9)
     if g > 0:
         b_ = U; x0 = lerp(3480, 480, g); U.save(); U.kirp(dik(x0, 60, 3600, 400)); bolge(U, 'kusako', _kusak, 440, 90, 3540, 340, .8); a, z_n = y0+.55, d+.10; N_ = sum(len(P) for P in KSS); u = ln(t, a, z_n)*N_; uc = (KSS[0][0][0], KSS[0][0][1])
@@ -227,7 +228,7 @@ def pano_o(t, S):
             if u <= 0: break
             n = min(len(P), u); u -= len(P); Q = ornek(P, 60)[:max(2, int(60*n/len(P)))]; U.ip(yol(Q), LACI, 15, 1., 6., .5); uc = tuple(Q[-1])
         U.restore(); (U.parca(dik(x0-26, 118, x0+26, 312, 20), CIG, 'keten', 110, 26, 20) if g < 1 else None)
-        igne_o(U, t, uc)
+        igne_o(U, t, uc) if len(PK) < 2 else None
     U.restore(); A = ustune(A, U)
     if p > .003:                                                                          # dört renk altından bir kez kabarır
         h, w = A[0].shape[:2]; X, Y = np.meshgrid((np.arange(w, dtype=np.float32)/S-W/2)/k[2]+k[0], (np.arange(h, dtype=np.float32)/S-H/2)/k[2]+k[1]); m = np.zeros_like(X); mi = np.zeros_like(X)

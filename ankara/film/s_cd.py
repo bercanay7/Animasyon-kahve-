@@ -82,6 +82,8 @@ def cocuklar(b, t):
     A = [1-sm(abs(t-adi(i)-.25), .3, .75) for i in range(3)]
     for i, (k, x, y) in enumerate(KX3):
         if k == 'musa' and u > 0: continue
+        if GIZ.get(k, 1.) <= 0: continue
+        if GIZ.get(k, 1.) < 1: b.kat(GIZ[k])
         b.save(); b.kirp(dik(300, -400, 1600, 800)); an = A[i]; s_ = 3*math.sin(t*2+i*2); ok = .5+.5*math.sin(t*1.1+i)
         yz = dict(bak=((.35, 0., -.35)[i]*(1-an), lerp(.75, 0, an)-.6*e_), kas=.3+.5*an+.6*e_, gul=.55*an+.25, agiz=.10*an, goz=(1.+.12*an)*kirp_goz(t, 113.9+i*.6, 115.7+.4*i, adi(i)+.75, 122.1+i))
         if k == 'mustafa': yz.update(gozr=rgb('58a83e'), goz=yz['goz']*1.06, gul=.2+.3*an)
@@ -89,17 +91,21 @@ def cocuklar(b, t):
         if kv > 0: q_ = dict(mehmed=dict(bak=(lerp(.55, .9, vu), lerp(.75, -.05, vu)), gul=.6+.3*ku_, kas=.4+.5*vu, agiz=.18*vu+.30*gu_), musa=dict(bak=(lerp(.0, -.95, vu), lerp(.75, .10, vu)), kas=.2+.3*ku_, cat=.95*vu, agiz=.34*vu*abs(math.sin(t*9))+.30*gu_, gul=.25-1.1*vu+.7*ku_), mustafa=dict(bak=(-.85, .25), gul=.75, agiz=.12+.34*gu_*(vu < .5)+.22*vu, kas=.5))[k]; yz.update({a: lerp(yz.get(a, 0), c, kv) if not isinstance(c, tuple) else tuple(lerp(m, n, kv) for m, n in zip(yz[a], c)) for a, c in q_.items()}); s_ += 5*gu_
         bz = bizi(t); an2 = sm(t, ren_t(3 if k == 'mustafa' else 4)-.05, ren_t(3 if k == 'mustafa' else 4)+.25)*(1-bz) if k != 'musa' else 0; bz = max(bz, an2*(1-sm(t, ren_t(3 if k == 'mustafa' else 4)+1.2, ren_t(3 if k == 'mustafa' else 4)+1.6)) if t < z_('C08')-.1 else 0); yz.update(bak=(yz['bak'][0]*(1-bz), yz['bak'][1]*(1-bz)), gul=lerp(yz['gul'], .75, bz), kas=lerp(yz['kas'], .45, bz))
         kk = dict(kol1=((-34, 70), (40, 70+6*ok)), kol2=((40, 70), (0, 78))) if k != 'mehmed' else dict(kol1=((-30, 78), (104, 60-10*ok)), kol2=((40, 60), (150+16*math.sin(t*3), 62)), tut=(True, False))
+        if k == 'mehmed' and 'yz' in GIZ: yz.update({a: (tuple(lerp(p, q, GIZ['u']) for p, q in zip(yz[a], c)) if a == 'bak' else lerp(yz.get(a, 0), c, GIZ['u'])) for a, c in GIZ['yz'].items()})
         cocuk(b, k, x, y+478*KS+s_, KS, (1, 1, -1)[i], yz, t, bas=.03*math.sin(t*1.7+i)+(.06 if i == 0 else 0)*(1-an), **kk); b.restore()
-    if u > 0:
+        if GIZ.get(k, 1.) < 1: b.restore()
+    if u > 0 and GIZ.get('musa', 1.) > 0:
         if u < .98: b.save(); b.kirp(dik(300, -400, 1290, 800)); 
+        if GIZ.get('musa', 1.) < 1: b.kat(GIZ['musa'])
         ko = (t > t_kalk()+.15)*(1-ln(v, .86, 1)); f = t*11; bg = sm(t, t_bag(), t_bag()+.35); bt = sm(t, t_bag()+.75, t_bag()+1.5); bz = max(bizi(t), sm(t, ren_t(2)-.05, ren_t(2)+.2)*(1-sm(t, ren_t(2)+1., ren_t(2)+1.4))); yz = dict(bak=(.75*(1-bz), lerp(-.35, .55, bg*(1-bt))*(1-bz)), kas=.7, gul=.8, agiz=.25*(ko > 0)+.12, goz=1.05*kirp_goz(t, 120.9, 122.4, 123.7, z_('C07')+1.6, z_('C08')+1.)); cocuk(b, 'musa', X, Y_-10*abs(math.sin(f))*ko, BS, 1, yz, t, faz=f, yur=1.2*ko, kol1=((-40, 60), (-52+30*math.sin(f)*ko, 116)), kol2=((44, 56), (70-30*math.sin(f)*ko, 104)))
         if u < .98: b.restore()
         else:                                                                                    # kayan kuşak: ucu yerde sürünür, sonra bağlanır
             s = BS; bx, by = X+18*s, Y_-246*s; L = lerp(1., .34, bt); w = 12*math.sin(t*8)*ko; Q = ornek([(bx, by), (bx-34*s*L, by+80*L), (bx-60*s*L-50*ko+w, by+170*L), (bx-90*s*L-120*ko, by+228*L)], 24); b.parca(serit(Q, np.linspace(26, 34, 24)), KIM['musa']['kusak'], 'atlas', 40, 9, 6); (b.parca(egri([(bx-22, by-4), (bx, by-18), (bx+22, by-2), (bx, by+16)]), KIM['musa']['kusak'], 'atlas', 50, 9, 9, a=bt), b.parca(serit(ornek([(bx, by), (bx+30, by+40), (bx+34, by+76)], 12), 24), KIM['musa']['kusak'], 'atlas', 40, 8, 6, a=bt)) if bt > 0 else None
+        if GIZ.get('musa', 1.) < 1: b.restore()
 def agabeyler(b, t):
     g = sm(t, t_bag()-.25, t_bag()+.45)*(1-sm(t, kel('C05', 'ile')+.05, Z['C05'][1]+.65)); bz = bizi(t); hz = [max(bz, sm(t, ren_t(j)-.05, ren_t(j)+.2)*(1-sm(t, ren_t(j)+1., ren_t(j)+1.4))) for j in (0, 1)]; f = t*6; oy = 5*math.sin(t*9)*g*(t > t_bag()+.4); i_ = sm(t, kel('C05', 'İsa')-.25, kel('C05', 'İsa')+.15); e_ = sm(t, t_esme()+.1, t_esme()+.5)
-    boydan(b, 'isa', 1992, 896, 1.10, -1, ifade=dict(bak=(lerp(.55, .1, i_)*(1-hz[0])+(.5*(1-hz[0]) if t > z_('C07') else 0), .35*(1-i_)), kas=.4+.4*i_, gul=.75, agiz=.12, goz=kirp_goz(t, 121.7, 123.2, z_('C07')+.5, z_('C08')+.6)), kol1=((-20, 80), (40, 118)), kol2=((36, 78), (6, 126)), t=t, bas=-.05)
-    om = sm(t, z_('C08')+.35, z_('C08')+1.05)*(1-sm(t, t_esme(), t_esme()+.4)); s = sm(t, kel('C05', 'Süleyman')-.2, kel('C05', 'Süleyman')+.2)*(1-i_); boydan(b, 'suleyman', 1772, 904, 1.14, -1, ifade=dict(bak=(.7*(1-hz[1]), lerp(.35, .75, g)*(1-hz[1])-.5*e_), kas=.3+.3*hz[1], gul=.8, goz=1.05*kirp_goz(t, 120.6, 122.9, z_('C07')+.8, z_('C08')+1.7), agiz=.10), egil=.40*g, kol1=((lerp(-24, 62, g), lerp(80, 112, g)), (lerp(20, 158, g)+oy, lerp(130, 178, g))), kol2=((lerp(lerp(24, 84, g), 92, om), lerp(lerp(76, 92, g), 96, om)), (lerp(lerp(-10, 176, g)-oy, 176, om), lerp(lerp(132, 150, g), 116, om))), t=t, bas=.10*g+.05*om)
+    gi, gs = GIZ.get('isa', 1.), GIZ.get('suleyman', 1.); (b.kat(gi) if gi < 1 else b.save()); gi > 0 and boydan(b, 'isa', 1992, 896, 1.10, -1, ifade=dict(bak=(lerp(.55, .1, i_)*(1-hz[0])+(.5*(1-hz[0]) if t > z_('C07') else 0), .35*(1-i_)), kas=.4+.4*i_, gul=.75, agiz=.12, goz=kirp_goz(t, 121.7, 123.2, z_('C07')+.5, z_('C08')+.6)), kol1=((-20, 80), (40, 118)), kol2=((36, 78), (6, 126)), t=t, bas=-.05); b.restore()
+    om = sm(t, z_('C08')+.35, z_('C08')+1.05)*(1-sm(t, t_esme(), t_esme()+.4)); s = sm(t, kel('C05', 'Süleyman')-.2, kel('C05', 'Süleyman')+.2)*(1-i_); (b.kat(gs) if gs < 1 else b.save()); gs > 0 and boydan(b, 'suleyman', 1772, 904, 1.14, -1, ifade=dict(bak=(.7*(1-hz[1]), lerp(.35, .75, g)*(1-hz[1])-.5*e_), kas=.3+.3*hz[1], gul=.8, goz=1.05*kirp_goz(t, 120.6, 122.9, z_('C07')+.8, z_('C08')+1.7), agiz=.10), egil=.40*g, kol1=((lerp(-24, 62, g), lerp(80, 112, g)), (lerp(20, 158, g)+oy, lerp(130, 178, g))), kol2=((lerp(lerp(24, 84, g), 92, om), lerp(lerp(76, 92, g), 96, om)), (lerp(lerp(-10, 176, g)-oy, 176, om), lerp(lerp(132, 150, g), 116, om))), t=t, bas=.10*g+.05*om); b.restore()
 OGUL = (('hogul1', 74, 604, .015), ('hogul2', 214, 588, -.02))                              # hocanın kendi iki oğlu
 for i_, (k_, c_, tn_) in enumerate((('hogul1', '7a6a52', 'e0b48c'), ('hogul2', '5f7468', 'd8a67c'))): KIM[k_] = dict(KIM['mustafa'], kaf=rgb(c_), kusak=rgb('b89a62'), y=dict(KIM['mustafa']['y'], ten=rgb(tn_), tohum=91+i_, gozr=rgb('5a4028')), sar=dict(KIM['mustafa']['sar'], tepe=rgb(c_)))
 def ogullar(b, t):
@@ -111,6 +117,8 @@ def hoca_(b, t):
     if Z['C04'][1]-1. < t < z_('C06')+.8 and not ANI: ogullar(b, t)
     h9 = sm(t, kel('C09', 'benim')-.15, kel('C09', 'benim')+.15)*(1-sm(t, kel('C09', 'iyi')+.25, kel('C09', 'iyi')+.6)); k = max(0, math.sin(t*2.2))**3*(t < adi(0)-.3); yarim(b, 'hoca', 452, 470+3*math.sin(t*1.3), .92, 1, .05+.05*math.sin(t*1.1), uz=520, bak=(lerp(.75, -.85, h9), lerp(.55, .30, h9)), goz=.9*kirp_goz(t, 114.6, 116.4, 122.4), kas=.4+.3*k, gul=.45, agiz=konus(t, T_oda()+.6, adi(0)-.5, 11.)*.5+konus(t, z_('C09')+.2, s_('C09')-.1, 11.)*.45); kol(b, [(560, 650), (640, 730), (790, 694-16*k)], 84, 54, KIM['hoca']['kaf'], h=84, ten=KIM['hoca']['y']['ten'], els=1.7, a=.15)
 def PD(t): return 64*sm(t, T_pen()+1.05, T_pen()+1.66)
+GIZ = {}                                                                                   # n_oda5: kim -> görünürlük (1 tam, 0 yok)
+ARA = None                                                                                 # n_oda5: çocuklarla rahle arasına çizilen
 ANI = None                                                                                 # (x, y, z): başka sahnede anı olarak çizilirken sabit kamera, etiketsiz
 def c4(b, t):
     cx, cy, z = ANI or c4_kam(t); b.save(); kamera(b, cx, cy, z)
@@ -129,7 +137,7 @@ def c4(b, t):
     p = egri([(KP[0]-30, KP[1]-20, 's'), (KP[0]+120, KP[1]-26, 's'), (KP[0]+60, KP[1]+220), (KP[0]-20, KP[1]+360, 's'), (KP[0]-58, KP[1]+352, 's'), (KP[0]-46, KP[1]+120)]); b.parca(p, rgb('2f6f6a'), 'kadife', 38, 30, 18); [b.kivrim([(KP[0]-10+36*j, KP[1]-16), (KP[0]-20+26*j, KP[1]+180), (KP[0]-40+8*j, KP[1]+350)], 16, 9, p) for j in range(3)]
     if cx < 1560 or t > t_kalk(): hoca_(b, t) if t < T_pen()+1.2 else None
     if t > adi(2)-1.: agabeyler(b, t)
-    cocuklar(b, t); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
+    cocuklar(b, t); (ARA(b, t) if ARA else None); rahle(b); y_ = ln(t, kel('C04', 'önünde')-.2, kel('C04', 'önünde')+.45); y2 = ln((t-t_esme()) % .42, 0, .42) if t > t_esme()+.15 else 0
     [adlik(b, ad, (738, 958, 1178)[i], 364, (MEH, MUS, MTF)[i], sm(t, adi(i)-.10, adi(i)+.55)*(1-sm(t, z_('C06')-.35, z_('C06')+.15)), 40) for i, ad in enumerate(('Mehmed', 'Musa', 'Mustafa')) if t < z_('C06')+.2 and not ANI]
     if v6():
         T_ = YT[0]

@@ -65,7 +65,7 @@ def divan(b, t, golge=0., kac=0.):
     bas(b, 'm_divan', _divan, 1.3); tit = 5*math.sin(t*46)*sm(t, T_yir()-.5, T_yir()); b.save(); b.tasi(tit, 0); taht(b, 960, 900, 1.22, rgb('a3202c'), h=40)
     u, v = okur(t); kx = -92*golge; dn = konus(t, kel('M02', 'Bir'), s_('M02')); gb = sm(t, T_in()-.55, T_in())*(1-sm(t, T_ac(), T_ac()+.3))
     if golge > 0: golge_otur(b, lerp(1330, 1078, golge), 900, 1.2, t, yay(t, T_gol(), T_gol()+.9, .8))
-    if t < T_ac()+.2 or t > T_at()+.1: oturan(b, 'mehmed', 960+kx, 900, 1.2, 1, dict(bak=(.25+.5*golge-.2*gb, .85*gb+.05), kas=.2+.5*gb+.2*golge, cat=.25+.55*golge, goz=1.05*kirp_goz(t, T0()+1.1, T_in()+.75, T_at()+.9, T_gol()+1.5), agiz=dn), t=t, egil=-.05*golge, bas=.05*gb+.03*math.sin(t*1.2), h=84)
+    if t < T_ac()+.2 or t > T_at()+.1: oturan(b, 'mehmed', 960+kx, 900, 1.2, 1, dict(bak=(.25+.5*golge-.2*gb, .85*gb+.05), kas=.2+.5*gb+.2*golge, cat=.25+.55*golge, goz=1.05*kirp_goz(t, T0()+1.1, T_in()+.75, T_at()+.9, T_gol()+1.5), agiz=dn) | soru_(t), t=YT[0] or t, egil=-.05*golge, bas=.05*gb+.03*math.sin(t*1.2), h=84)
     b.restore()
     for i, (x, y, s, yo, kf, yk) in enumerate(NOB):
         o = dict(yk, bak=(lerp(.7, .8, gb), .75*gb+.1), kas=.3+.4*golge+.3*gb, goz=kirp_goz(t, T_in()+.5+i*.3, T_gol()+.9+i*.4)); adam(b, x, y, s, yo, kf, kusak=ALTIN, yuzk=o, baslik=lambda c, i=i: sarik(c, -2, -72, 128, 84, KEMIK, (rgb('7a3a44'), rgb('35507a'))[i], tepeh=54, n=4, tohum=91+i), kol1=((-30, 78), (44, 104)), kol2=((36, 76), (10, 112)), t=t, bas=.05*gb+.03*math.sin(t*1.1+i), tohum=91+i)
@@ -74,6 +74,17 @@ def golge_otur(b, x, y, s, t, g=1.):
     f = Bez(b.S, saydam=True); f.save(); kamera(f, *dkam(t)); f.tasi(0, y); f.olc(1, max(.03, g)); f.tasi(0, -y); oturan(f, 'suleyman', x, y, s, -1, dict(goz=.02), t=t, h=96, egil=.04); f.restore(); f.pusla((34, 26, 58), 1.); b.save(); b.kat(.86*sm(g, .02, .42)); [c.resetMatrix() or c.scale(b.S, b.S) for c in b.k]; b.koy(f.resim(), 0, 0, b.S); b.restore(); b.restore()
 def okur(t): u = sm(t, T_cev(), T_cev()+.55); return u, sm(t, kel('M01', 'sığmaz')-.15, kel('M01', 'sığmaz')+.2)
 def dkam(t):
+    A = _dkam(t); T = YT[0]
+    if T is None: return A
+    u = sm(T, y0('M02')-.7, ykel('M02', 'Cevabı')-.1)*(1-sm(T, ykel('M02', 'Bir')-.45, ykel('M02', 'iki')+.1)); q = ln(T, y0('M02')-.7, ykel('M02', 'Bir')); return lerp(A[0], 978, u), lerp(A[1], 420, u), lerp(A[2], 1.95+.18*q, u)       # soru sorulur: yüzüne yaklaşırız; cevapta geri açılır, gölge girer
+def soru_(t):
+    """Yeni kurgu, soru anı: baktığı yer sola (sorana), sonra yere, sonra karşıya."""
+    T = YT[0]
+    if T is None: return {}
+    a, c = ykel('M02', 'kardeşlerini'), ykel('M02', 'Cevabı')
+    if T > ykel('M02', 'Bir')+.2: return {}
+    k = sm(T, a-.1, a+.2)*(1-sm(T, a+.75, a+1.0)); y = sm(T, a+.75, a+1.05)*(1-sm(T, c-.05, c+.2)); return dict(bak=(.25-1.1*k, .05+.95*y), kas=.2+.35*y, cat=.25+.35*sm(T, c, c+.3), goz=1.05*kirp_goz(T, y0('M02')-.3, a+.8, c+.02), agiz=0)
+def _dkam(t):
     K = [(T0(), (960, 600, 1.35)), (T_in()-.1, (960, 560, 1.0)), (T_ac()+.1, (960, 590, 1.10)), (T_cev()-.05, (960, 600, 1.12)), (T_cev()+.24, (960, 600, 1.12)), (T_cev()+.25, (960, 540, 1.0)), (T_at()+.20, (960, 520, 1.07)), (T_at()+.21, (960, 440, 1.7)), (T_at()+1.1, (960, 556, 1.06)), (T_gol(), (1000, 552, 1.08)), (T_yir(), (985, 520, 1.20)), (T_ac2()+.9, (960, 540, 1.24))]
     for (a, p), (c, q) in zip(K, K[1:]):
         if t < c: u = sm(t, a, c); return tuple(lerp(x, y, u) for x, y in zip(p, q))
@@ -252,7 +263,9 @@ def m3(b, t):
         a = sm(t, kel('M03', 'Haklı')-.1, kel('M03', 'Haklı')+.2)*(1-sm(t, T_kes(0)-.4, T_kes(0)-.1)); yarim(b, 'timur', 960, 236+4*math.sin(t*1.3), .80, 1, .03*math.sin(t*1.1), uz=330, bak=(lerp(.0, .1, a)+.5*math.sin(t*1.2)*(1-a)*.6, lerp(.85, 0, a)), kas=.6*a, cat=.4, goz=.86*kirp_goz(t, T_ac3()+.9, T_kes(1), T_kes(3)+.8, T_tht(6)))
     if T_kes(3)+.95 <= t < T_sch()+1.2: makas_kol(b, t)
     _parcala(b, t); makas_kol(b, t) if t < T_kes(3)+.95 else None; b.restore(); schilt_(b, t)
-def ani_(b, t): u = t-T_yir(); s_cd.ani(b, u, (960, 612, 1.92+.035*u))
+def ani_(b, t):
+    if YT[0] is not None: import n_oda5; return n_oda5.ciz(b, YT[0])
+    u = t-T_yir(); s_cd.ani(b, u, (960, 612, 1.92+.035*u))
 def sahne(t, S):
     b = Bez(S); T = T0()
     if t < T+1.0:                                                                          # göğün bezi katlanır, altından divan çıkar

@@ -119,11 +119,11 @@ TURBE_L = isik_((.44, -.66, .56), (.56, .60, .92), (.19, .21, .36), (.07, .06, .
 # ---- K05: film bir şerittir; geri sarılır
 _KRE = {}
 def film_kare(mod, t, S):
-    """Başka bölümün bitmiş karesi (ışıklı)."""
-    k = (mod, round(t*30), round(S, 4))
+    """Eski saatle başka bölümün bitmiş karesi (ışıklı)."""
+    k = (mod, round(t*60), round(S, 4))
     if k not in _KRE:
         if len(_KRE) > 6: _KRE.pop(next(iter(_KRE)))
-        import film; m = importlib.import_module('film'); _KRE[k] = np.asarray(kareci(m.sahne)(round(t*30)/30., S))
+        import film; _KRE[k] = np.asarray(film.eski_kare(round(t*60)/60., S))
     return _KRE[k]
 SER = [(None, T_5(), 0.), ('j', 408.9, 5.), ('i', 351.0, 6.), ('h', 295.6, 5.), ('g', None, 5.), ('e', None, 5.), ('d', None, 5.), ('c', None, 5.), ('b', None, 0.)]
 def _ser():
