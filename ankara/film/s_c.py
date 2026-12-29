@@ -18,10 +18,11 @@ def yagmur_ip(b, t, a=1., n=110, tohum=5):
 def simsek(b, u, a, w=13, sil=0.):
     """Sırma çatal: u boyunca iner, a parlaklık."""
     if u <= 0: return
-    Q = np.array(ornek([(*p, 's') for p in YIL], 90)); n = max(2, int(90*u)); m = int(88*sil)
+    Q = np.array(ornek([(*p, 's') for p in YIL], 90)); n = max(2, int(90*u))
     if sil >= 1: return
-    b.kordon(yol(Q[m:n]), rgb('ffd766'), w*(1-.6*sil), h=6)
-    if u > .7 and sil < .9: [b.kordon(yol(ornek([(*q, 's') for q in P], 30)[int(26*sil):int(30*ln(u, .7, 1))+2]), rgb('ffd766'), w*.55*(1-.6*sil), h=5) for P in ([(900, 300), (820, 380), (850, 400), (740, 500)], [(1030, 150), (1130, 230), (1100, 250), (1210, 340)])]
+    b.kat((1-sil)**1.3) if sil > 0 else b.save(); b.kordon(yol(Q[:n]), rgb('ffd766'), w*(1-.3*sil), h=6)      # bütün hâlinde söner: ucundan silinince atın başında çubuk gibi kalıyordu
+    if u > .7 and sil < .9: [b.kordon(yol(ornek([(*q, 's') for q in P], 30)[:int(30*ln(u, .7, 1))+2]), rgb('ffd766'), w*.55*(1-.3*sil), h=5) for P in ([(900, 300), (820, 380), (850, 400), (740, 500)], [(1030, 150), (1130, 230), (1100, 250), (1210, 340)])]
+    b.restore()
     if a > 0: b.isik(serit(Q[:n], 16), (255, 236, 170), a, 3); b.isik(serit(Q[:n], 90), (190, 200, 255), .45*a, 40)
 def cak(t): d = t-t_cak(); return 0 if d < 0 else math.exp(-d*3.2)*(1 if d < .10 or d > .17 else .35)
 def YIL_IN(t): return 1-sm(t, T_c1()+1.40, T_c1()+2.05)                                  # 1: kamera gökte, 0: atın karşısında

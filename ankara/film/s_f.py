@@ -292,8 +292,8 @@ def sahne(t, S):
     if t < TK: m = f1(b, t); return b, f1_isik2(t, m), None
     if t < TK+.95: u = ln(t, TK, TK+.95); q = konak(b, t); g = Bez(S); PARCA[0] = 1; f1(g, t); PARCA[0] = 3; return iki_kanat(b, g, sm(u)**.9, S, t, (0, 0, 0, *q)), harman(KIS_L, konak_isik(t, q), sm(u, .1, .9)), None
     if t < T2+.10: q = konak(b, t); return b, konak_isik(t, q), None
-    if t < T2+1.05:                                                                         # sabah ortadan ikiye açılır, atlar kendi yarısıyla gider; tahtırevan yerinde kalır, arkası kış
-        u = ln(t, T2+.10, T2+1.05); q = f2(b, t); g = Bez(S); qk = konak(g, t); X, Y = izgara(S); r = 1500*u*u*(3-2*u); m = 1-np.clip((np.hypot(X-(0-q[3])*q[5]-960, (Y-(KUT[1]-q[4])*q[5]-540)*1.1)-r)/160+.5, 0, 1).astype(np.float32); m = (m*m*(3-2*m))[..., None]; return [np.where(m > .5, p, k) if i == 1 else (k*(1-m)+p*m+.5).astype(np.uint8) for i, (p, k) in enumerate(zip(b.dizi(), g.dizi()))], harman(konak_isik(t, qk), f2_isik(q), sm(u, .1, .9)), None
+    if t < T2+1.05:                                                                         # kış sağdan yürür, Musa bütün hâlinde silinir (ortadan açılınca önce başı gidiyordu); tahtırevan yerinde kalır
+        u = ln(t, T2+.10, T2+1.05); q = f2(b, t); g = Bez(S); qk = konak(g, t); X, Y = izgara(S); r = 800+2300*u*u*(3-2*u); m = 1-np.clip((np.hypot(X-2820, (Y-540)*.6)-r)/160+.5, 0, 1).astype(np.float32); m = (m*m*(3-2*m))[..., None]; return [np.where(m > .5, p, k) if i == 1 else (k*(1-m)+p*m+.5).astype(np.uint8) for i, (p, k) in enumerate(zip(b.dizi(), g.dizi()))], harman(konak_isik(t, qk), f2_isik(q), sm(u, .1, .9)), None
     if t < T3: q = f2(b, t); return b, f2_isik(q), None
     if t < T3+1.05:                                                                         # tersi: bahar iki yandan gelir, atlar tahtırevana yanaşır
         u = ln(t, T3, T3+1.05); q = f2(b, t); g = Bez(S); PARCA[0] = 1; f3(g, t); PARCA[0] = 3; return iki_kanat(b, g, 1-sm(u)**.9, S, t, q), harman(f2_isik(q), BAHAR, sm(u, .1, .9)), None
