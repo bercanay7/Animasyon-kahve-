@@ -33,7 +33,7 @@ def gece(t, S):
         d = y1('O11')+.10; X = lerp(382, 1012, ln(t, a, d)) if t < d else 1012; Y = 190+(16*math.sin(t*17) if t < d else 0); g = sm(t, K6('Bu')-.35, K6('sen')); s1 = sm(t, d, d+.9)*(1-g); X = lerp(X, 1084, g); Y = lerp(Y, 166, g); X += 6*math.sin(t*1.7)*s1; an = lerp(-.62, -.95, g)+.10*math.sin(t*1.7)*s1; Le = 330; ex, ey = X-math.sin(an)*(Le-14), Y+math.cos(an)*(Le-14); r = 10*math.sin(t*1.5)
         U.ip(egri([(min(X, 962), 212), (min(X, 962)+40, 278+r), (ex-120, ey+66), (ex-30, ey+50+r), (ex, ey)], False), rgb('c8222e'), 11, min(1, u*4), 7., .5); igne(U, X, Y, Le, an, 17, (244, 238, 222), h=150)
         el = sm(t, K6('Bu')-1.0, K6('Bu')-.35)*(1-sm(t, K6('söyle', True)+.25, K6('söyle', True)+1.3))
-        if el > 0: hx, hy = ex+6+1300*(1-el), ey+6+900*(1-el); cig_kol(U, [(hx+1250, hy+950), (hx+560, hy+380), (hx+20, hy+16)], 190, 116, h=150, els=3.0, a=3.6)
+        if el > 0: hx, hy = ex+6+1100*(1-el), ey+6-60*(1-el); cig_kol(U, [(hx+1250, hy-150), (hx+560, hy-20), (hx+24, hy+4)], 138, 88, h=150, els=2.4, a=3.3)          # iki kardeşin yüzünün üstünden geçer
     L = dict(L); w = sm(t, a-.1, a+.6); L['nok'] = list(L['nok'])+([(960, 170, 420, 1050, tuple(w*c for c in (.62, .54, .40)))] if w > 0 else []); return isikla(ustune(A, U), L, 0., S)
 def kare(t, S):
     if t < TP(): return isikla(pano(t, S, pkam(t)), TUM_L, 0., S)

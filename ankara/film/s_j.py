@@ -185,7 +185,7 @@ def j4(b, t):
         tut = 1-sm(t, ge+.5, ge+1.)
         if sol > 0: [(b.kat(cik*sol), yaya(b, hx-60+z*96-60, hy-14+18*(z > 0), .72, 1, MEH, 80+z, t, faz=t*7+z, yur=yr, kol2=((44, 60), (80, 80))), b.restore()) for z in (-1,)]
         mus = 1. if t < t_kaybol() else 0.; gl_ = sm(t, kel('J09', 'okumuşlardı')-.15, kel('J09', 'okumuşlardı')+.25)
-        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6))), ('musa', hx, hy, 1, cik*mus)):
+        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6)) if YT[0] is None else in_*(tah(t)[0] < mxx+6)), ('musa', hx, hy, 1, cik*mus)):
             if al <= 0: continue
             b.kat(al)
             eg = sm(t, t_kaybol()-.46, t_kaybol()-.10) if kim == 'musa' else 0.             # tahtırevana eğilip biner
@@ -219,7 +219,7 @@ def sari_uc(b, t):
     # ekran noktaları: perde -> yükselen kavis -> sırtın ardı
     K = [(x0, y0), (x0-60, y0-120), (lerp(x0, GXs, .35)-90, 360), (lerp(x0, GXs, .7), 250), (GXs+40, 330), (GXs+24, 480), (GXs, 620), (GXs, 760)]; Q = ornek(K, 160); a = max(g, g0); i0, i1 = int(159*bir), max(int(159*a), int(159*bir)+3)
     if i1-i0 < 4: return
-    q = Q[i0:min(160, i1)].copy(); n = len(q); v = np.linspace(0, 1, n); d = np.gradient(q, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; w_ = 26*np.sin(v*9-t*6.5)*np.sin(np.pi*np.clip(v, 0, 1))**.5*(.3+.7*g); q += np.stack([-d[:, 1], d[:, 0]], 1)*w_[:, None]; w = lerp(34, 96, g)*(.55+.45*np.sin(v*5+t*3))*np.clip(v*6+.35, 0, 1); p = serit(q, w); yk = yol([(GXs-260, 585), (GXs-60, 560), (GXs+100, 546), (GXs+180, 552), (GXs+180, 1200), (GXs-260, 1200)], True); b.save(); b.kirp(skia.Op(dik(-900, -900, 3200, 2400, 0), yk, skia.PathOp.kDifference_PathOp)) if t > T_uz()+.9 else None; b.parca(p, MUS, 'kadife', 60, 26, 18); [b.kordon(egri(serit_kenar_(q, z*(w/2-5)), False), ALTIN, 6, h=3) for z in (-1, 1)]; [b.kivrim([tuple(q[int(k)]), tuple(q[int(k)+n//9])], 22, 9, p) for k in np.linspace(2, n*.8, 6) if n > 24]; b.restore()
+    q = Q[i0:min(160, i1)].copy(); n = len(q); v = np.linspace(0, 1, n); d = np.gradient(q, axis=0); d /= np.maximum(np.hypot(d[:, 0], d[:, 1]), 1e-6)[:, None]; w_ = (26 if YT[0] is None else 40*min(1, n/60))*np.sin(v*(9 if YT[0] is None else 9+10*n/160)-t*6.5)*np.sin(np.pi*np.clip(v, 0, 1))**.5*(.3+.7*g); q += np.stack([-d[:, 1], d[:, 0]], 1)*w_[:, None]; w = lerp(34, 96, g)*(.55+.45*np.sin(v*5+t*3))*np.clip(v*6+.35, 0, 1) if YT[0] is None else lerp(26, 60, g)*(.78+.22*np.sin(v*13-t*7))*np.clip(np.minimum(v*7+.18, (1-v)*7+.30), 0, 1); p = serit(q, w); yk = yol([(GXs-260, 585), (GXs-60, 560), (GXs+100, 546), (GXs+180, 552), (GXs+180, 1200), (GXs-260, 1200)], True); b.save(); b.kirp(skia.Op(dik(-900, -900, 3200, 2400, 0), yk, skia.PathOp.kDifference_PathOp)) if t > T_uz()+.9 else None; b.parca(p, MUS, 'kadife', 60, 26, 18); [b.kordon(egri(serit_kenar_(q, z*(w/2-5)), False), ALTIN, 6, h=3) for z in (-1, 1)]; [b.kivrim([tuple(q[int(k)]), tuple(q[int(k)+n//9])], 22, 9, p) for k in np.linspace(2, n*.8, 6) if n > 24]; b.restore()
 def acil_(t): return 0. if t < T_dg()-.4 else sm(t, T_dg()+.1, T_dg()+4.4)**1.15
 def dog_(t): return sm(t, T_dg()+.15, T_dg()+3.3)
 def dikis_(t):

@@ -214,7 +214,7 @@ def sayfa2(b, t):
     # iğne tutan kol çerçeveden taşar; filler iğnenin ucundan sıçrar
     if t < A[0]-.45: u = sm(t, E_+1.3, A[0]-.45); hx, hy = lerp(ym[0]-40, 800, u)+26*math.sin(t*9)*(yu < 1), lerp(ym[1]+46, 700, u)+10*math.sin(t*18)*(yu < 1)
     else: e = min([t-q for q in A if t >= q] or [9]); ck = sm(t, A[31]+.5, A[31]+1.1); hx, hy = lerp(800, 740, ck)+22*math.exp(-e*9), lerp(700, 1010, ck)-60*math.exp(-e*8)*abs(math.sin(e*14))
-    d = np.array([hx-560, hy-800]); L_ = max(1, np.hypot(*d)); d /= L_; e = np.array([hx, hy])-d*130; igne(b, hx, hy, 210, math.atan2(d[0], -d[1]), 10, (238, 232, 216), h=44, ip_=KIZIL); kol(b, [(548, 800), tuple((np.array([548, 800])+e)/2+[0, 40]), tuple(e)], 92, 58, rgb('8a7a48'), 'kece', 58, ten=TN, manset=KEMIK, els=2.1); b.restore()
+    d = np.array([hx-560, hy-800]); L_ = max(1, np.hypot(*d)); d /= L_; e = np.array([hx, hy])-d*130; igne(b, hx, hy, 210, math.atan2(d[0], -d[1]), 10, (238, 232, 216), h=44, ip_=KIZIL if YT[0] is None else None); kol(b, [(548, 800), tuple((np.array([548, 800])+e)/2+[0, 40]), tuple(e)], 92, 58, rgb('8a7a48'), 'kece', 58, ten=TN, manset=KEMIK, els=2.1); b.restore()
 SAYFA = isik_((-.55, -.66, .52), (1.18, 1.06, .88), (.34, .34, .38), (.10, .08, .06), [], (560, 300, 1700, ((255, 236, 196), (244, 214, 160), (190, 150, 110)), (0, .5, 1), .35), 1.0, ruz=.30)
 def T0(): return T_k()
 def T0b(): return Z['E02'][1]+.20                                                     # E01-E02 araya girer (s_e1); tas geri gelir

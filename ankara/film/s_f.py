@@ -117,12 +117,13 @@ def yedi_ay(b, t):
         if k <= .01: continue
         x, y = 330+210*i, 250-86*math.sin(math.pi*(i+.5)/7); R = 62; f = (.22, .5, .8, 1., .8, .5, .22)[i]; z = 1 if i < 3 else -1; b.save(); b.tasi(x, y); b.olc(max(.02, k)); g = daire(0, 0, R); b.isik(daire(0, 0, R*1.35), (150, 165, 240), .22, 26); b.parca(g, rgb('39457a'), 'bez', 9, 20, 8)
         p = g if f >= 1 else egri([(0, -R, 's')]+[(z*R*math.cos(q), R*math.sin(q)) for q in np.linspace(-1.35, 1.35, 9)]+[(0, R, 's')]+[(z*R*(1-2*f)*math.cos(q), R*math.sin(q)) for q in np.linspace(1.35, -1.35, 9)]); b.parca(p, rgb('f0ead2'), 'bez', 30, 26, 12, ton=('r', -18, -18, 100, rgb('fffaf0'))); b.isik(p, (255, 246, 222), .35, 3); b.kordon(p, rgb('e4e2dc'), 4, h=2); b.restore()
+def FEN(): return (322, KY_-112)                                                           # fener yerde durur (asılı hâli darağacı gibi okunuyordu)
 def konak(b, t):
     cx, cy, z = kn_kam(t); b.save(); b.tasi(0, (KUT[1]+20-cy)*.10); bas(b, 'kngok', _kn_gok, pay=90); b.restore(); yedi_ay(b, t)
     b.save(); kamera(b, cx*.8, lerp(cy, 620, .25), 1+(z-1)*.72); gen(b, 'knyer', _kn_yer, 2500, 1200, .8, -1250, 60); s_l.otag_(b, 560, KY_-120, .74, rgb('1f5a60'), rgb('7a2a34'), ic=.8, t=t); b.restore()
     e8 = sm(t, T_el8(), T_el8()+.9)*(1-sm(t, s_('F08')+.35, s_('F08')+1.1)); kn = .34*sm(t, T_el8()-.35, T_el8()+.35)*(1-sm(t, s_('F08')+.7, s_('F08')+1.2))
     b.save(); kamera(b, cx, cy, z); b.tasi(0, KY_); _ayak_sehpa(b); b.tasi(0, -KY_); b.save(); kp = skia.Path(); kp.addRect(skia.Rect.MakeLTRB(-196, 0, 196, KY_-352)); kp.addRect(skia.Rect.MakeLTRB(-166, KY_-353, 166, KY_+60)); kp.setFillType(skia.PathFillType.kWinding); b.kirp(kp); tahtirevan(b, 0, KY_, 1., 1, 0, 0, t, .55, perde=.30, kalkik=kn); b.restore(); golge_baba(b, t, 0, 1.-.6*sm(t, T_el8()-.6, T_el8()), 0)
-    b.save(); b.tasi(232, KY_-186); b.don(.04*math.sin(t*1.7)); fener(b, 0, 26, 1.15, 1.); b.restore()
+    b.save(); b.tasi(*FEN()); fener(b, 0, 26, 1.15, 1.); b.restore()
     # Musa yere oturmuş, sırtı perdede
     g = sm(t, T_el8()+.55, T_el8()+1.05); mx, my, ms = -92, KY_-160, .50; so = 1.6*math.sin(t*1.5); K = KIM['musa']; et = egri([(mx-128, KY_+52, 's'), (mx-122, KY_+8), (mx-78, KY_-22), (mx, KY_-34), (mx+78, KY_-22), (mx+122, KY_+8), (mx+128, KY_+52, 's'), (mx, KY_+66)]); q = _p(Color=renk((0, 0, 0), .32*sm(t, T_kn()+.30, T_kn()+.48)), MaskFilter=bul(9)); b.C.drawPath(egri([(mx-140, KY_+56), (mx, KY_+44), (mx+144, KY_+56), (mx, KY_+72)]), q)
     ga = sm(t, T_kn()+.30, T_kn()+.48); b.kat(ga) if ga < 1 else b.save(); yarim(b, 'musa', mx, my+so, ms, -1, .03+.05*g, uz=330, bak=(lerp(.35, -.85, sm(t, T_el8()+.5, T_el8()+.7)*(1-sm(t, T_el8()+1.7, T_el8()+2.0))), lerp(.55, .15, g)), kas=.1+.35*g, cat=lerp(.35, -.3, g), goz=lerp(.86, .72, g)*kirp_goz(t, T_kn()+1.7, z_('F08')+.7, T_el8()+2.1)*(1-.85*sm(t, T_el8()+2.35, T_el8()+2.65)*(1-sm(t, s_('F08')+.1, s_('F08')+.4))), gul=.5*g)
@@ -133,7 +134,7 @@ def konak(b, t):
     b.restore(); return cx, cy, z
 KONAK_L = isik_((.40, -.70, .56), (.52, .56, .84), (.20, .22, .36), (.05, .05, .09), [], (1500, 200, 1500, ((130, 146, 200), (74, 88, 146), (30, 38, 82)), (0, .45, 1), .6), 1.14, parla=.7, ruz=.45)
 def konak_isik(t, q):
-    cx, cy, z = q; ti = 1+.05*math.sin(t*11)*math.sin(t*3.7); f = lambda x, y: ((x-cx)*z+960, (y-cy)*z+540); a, c = f(232, KY_-136), f(0, KY_-336); return dict(KONAK_L, nok=[(*a, 170*z/1.7, 560*z/1.7, (.92*ti, .54*ti, .22*ti)), (*c, 120*z/1.7, 330*z/1.7, (.42, .24, .10))])
+    cx, cy, z = q; ti = 1+.05*math.sin(t*11)*math.sin(t*3.7); f = lambda x, y: ((x-cx)*z+960, (y-cy)*z+540); a, c = f(FEN()[0], FEN()[1]+50), f(0, KY_-336); return dict(KONAK_L, nok=[(*a, 170*z/1.7, 560*z/1.7, (.92*ti, .54*ti, .22*ti)), (*c, 120*z/1.7, 330*z/1.7, (.42, .24, .10))])
 def f1_isik2(t, m): return harman(harman(f1_isik(t, m), GUZ_L, sm(t, T_gz()+.2, T_gz()+1.3)), KIS_L, sm(t, T_ks()+.2, T_ks()+1.3))
 # ---- F02: Akşehir, mart
 def _ak_gok(b): gok(b, 960, -700, rgb('aab4c4'), rgb('d6d4d0'), 30, None, 14, tohum=33, ton=.05)
@@ -168,7 +169,7 @@ def f2(b, t, yak=0.):
             y = z_i*2-1; b.save(); b.tasi(X+y*(-14+16*q), KY_-196+3*math.sin(t*2+z_i)); b.olc(-y*1.12, 1.12); b.don(.12*q); p = skia.Path(); p.addPath(egri([(-58, 90), (-52, 32), (-20, 16), (16, 16), (46, 36), (56, 92)])); p.addPath(egri([(-22, -34), (18, -38), (25, -20), (38, -8), (27, -2), (29, 8+3*q*math.sin(t*15)), (20, 24), (-14, 26), (-24, 0)])); p.addPath(egri([(-32, -34), (-30, -62), (0, -74), (28, -62), (28, -36), (0, -28)])); p.setFillType(skia.PathFillType.kWinding); b.boya(skia.Simplify(p) or p, (20, 8, 26), .80*g, 2.2); b.restore()
         b.restore()
     # fener: öldü sözünde söner
-    fx, fy = 232, KY_-186; b.save(); b.tasi(fx, fy); b.don(.05*math.sin(t*1.9)*(1+es)); fener(b, 0, 26, 1.15, 1-so); b.restore()
+    fx, fy = FEN(); b.save(); b.tasi(fx, fy); fener(b, 0, 26, 1.15, 1-so); b.restore()
     for i in range(1):
         u = (t-kel('F02', 'öldü')-.12-.32*i)/1.7
         if 0 < u < 1: X = fx+16*math.sin(u*5+i); b.ip(egri([(X, fy+18-150*u), (X+13, fy-6-150*u), (X-9, fy-32-160*u), (X+8, fy-60-170*u)], False), rgb('dfe2ea'), 5, .7*math.sin(math.pi*u), 1.5, .2)
