@@ -18,9 +18,13 @@ def donen(t, *P):
 def T0(): return z_('H01')-1.15
 T_ = lambda w, i='H01', **k: kel(i, w, **k)
 # ---- Bursa: dağın eteğinde kat kat damlar, önünde sur ve kapı. (0,0) kapının dibi
-def bursa(b, gece=0., tohum=1):
+def bursa(b, gece=0., tohum=1, kat=None):
+    """kat: 'dag' yalnız dağ, 'ev' yalnız damlar ve sur (arasına alev girebilsin)."""
+    if kat == 'ev': b.save(); b.kirp(dik(-9000, -9000, -8990, -8990))
     r = _r(601, tohum); G = lambda c: kar(c, rgb('1a2148'), .62*gece)
     P = [(-900, 40), (-700, -260), (-470, -470), (-300, -600), (-140, -690), (30, -640), (200, -520), (420, -330), (700, 30)]; q = egri([(-900, 60, 's')]+[(x, y) for x, y in P]+[(700, 60, 's')]); b.parca(q, G(rgb('6f7fa6')), 'kece', 3, 90, 40, ton=(0, -650, 0, 0, G(rgb('7f9a72')))); b.save(); b.kirp(q); b.parca(egri([(-420, -480), (-300, -640), (-130, -760), (60, -690), (250, -470), (170, -500), (110, -420), (40, -520), (-40, -430), (-130, -530), (-220, -440), (-310, -520)]), G(rgb('f4f1ea')), 'kece', 5, 26, 14); [b.kivrim([(-140+30*k, -640), (-190+110*k, -330), (-260+200*k, 0)], 46, 16, q) for k in (-1.4, -.4, .6, 1.5)]; b.restore(); b.dikis(egri(P[1:-1], False), G(KEMIK), 14, 12, 3.4)
+    if kat == 'ev': b.restore()
+    if kat == 'dag': return
     for k in range(4):                                                                    # damlar basamak basamak
         y0 = -60-58*k; X = np.arange(-520+60*k, 470-70*k, 74)
         for x in X:

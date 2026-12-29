@@ -25,7 +25,7 @@ def yarim(b, kim, x, y, s=1., yon=1, a=0., uz=460, omuz=1., **k):
     K = KIM[kim]; b.save(); b.tasi(x, y); b.olc(yon, 1); b.bas_olc = 1.; bust(b, 0, 0, s, 1, K['kaf'], K.get('desen'), K.get('kurk'), kusak=K['kusak'], uz=uz, tohum=K['y']['tohum'], omuz=omuz*K.get('en', 1.), mat=K.get('mat', 'kadife'), cap=K.get('cap', ALTIN)); bas_ciz(b, kim, s, a, **k); b.restore()
 def boydan(b, kim, x, y, s=1., yon=1, ifade=None, **k):
     K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); k.setdefault('mat', K.get('mat', 'kadife')); k.setdefault('kalin', K.get('kalin', 1.)); adam(b, x, y, s, yon, K['kaf'], kusak=K['kusak'], desen=K.get('desen'), yuzk=o, baslik=baslik_(kim), tohum=o['tohum'], **k)
-def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rgb('8a4a22'), kol_=((26, 66), (88, 92)), bas=0., egil=0., t=0., pelerin=None, elde=None, bb=.46, kurk=None, ruz=0.):
+def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rgb('8a4a22'), kol_=((26, 66), (88, 92)), bas=0., egil=0., t=0., pelerin=None, elde=None, bb=.46, kurk=None, ruz=0., ic=FIL, uzak=None):
     """at() koordinatında (ayak ortası 0,0; sağa bakar) eyerin üstünde oturan kişi."""
     e = b.dol; b.dol = e/.7; b.save(); b.tasi(-14, -252); b.don(egil); T = kar(kaf, SIYAH, .22); s_ = 5*math.sin(t*2.6)*(.4+ruz)
     if pelerin: p = egri([(-20, -146, 's'), (-60, -120), (-110-60*ruz+s_, -40), (-150-110*ruz+2*s_, 40), (-120-110*ruz+3*s_, 92, 's'), (-70-40*ruz+s_, 70), (-30, 20, 's')]); b.parca(p, pelerin, 'kadife', 10, 40, 20); [b.kivrim([(-30-10*i, -120), (-70-22*i-30*ruz+s_, -20), (-92-22*i-80*ruz+2*s_, 74)], 16, 8, p) for i in range(3)]
@@ -33,10 +33,10 @@ def binici(b, yuzk, baslik, kaf=KIZIL, kusak=ALTIN, faz=0., desen=None, cizme=rg
     b.parca(egri([(22, 60), (52, 66), (56, 118), (88, 128), (90, 142), (30, 142), (26, 110)]), cizme, 'kadife', 20, 12, 8); b.kordon(egri([(24, 74), (52, 78)], False), ALTIN, 4)
     b.parca(egri([(-46, -14), (10, -26), (64, 8), (70, 50), (54, 82), (18, 80), (-6, 48), (-52, 44)]), kar(kaf, KEMIK, .30), 'kadife', 18, 26, 16)
     p = egri([(-44, -40), (30, -40), (52, -4), (40, 34), (-6, 62), (-70, 84+s_), (-96, 60+s_), (-72, 10)]); b.parca(p, kaf, 'kadife', 22, 34, 18); [b.kivrim([(-20-6*i, -30), (-34-10*i, 20), (-50-8*i, 66+s_-6*i)], 15, 8, p) for i in range(4)]; b.kordon(egri([(52, -4), (40, 34), (-6, 62), (-70, 84+s_)], False), ALTIN, 5)
-    kol(b, [(34, -132), (34+kol_[0][0]*.8, -132+kol_[0][1]*.9), (34+kol_[1][0]*.9, -132+kol_[1][1])], 40, 28, T, 'kadife', 20)
+    uk = uzak or ((kol_[0][0]*.8, kol_[0][1]*.9), (kol_[1][0]*.9, kol_[1][1])); kol(b, [(34, -132), (34+uk[0][0], -132+uk[0][1]), (34+uk[1][0], -132+uk[1][1])], 40, 28, T, 'kadife', 20)
     G = egri([(-24, -168), (-58, -150), (-66, -96), (-52, -36), (0, -26), (42, -36), (56, -96), (48, -148), (22, -168)]); b.parca(G, kaf, 'kadife', 24, 40, 22)
     if desen == 'cinte': cintemani(b, G, -70, -160, 70, -20, 58, ALTIN, kaf, .46)
-    b.parca(egri([(-8, -166), (14, -110), (16, -34, 's'), (32, -34, 's'), (32, -110), (22, -166)]), FIL, 'atlas', 26, 7, 4); p = egri([(-58, -56), (0, -44), (50, -56), (50, -28), (0, -16), (-56, -28)]); b.parca(p, kusak, 'sirma' if kusak in (ALTIN, SAFRAN) else 'atlas', 28, 8, 6, ol=.7)
+    b.parca(egri([(-8, -166), (14, -110), (16, -34, 's'), (32, -34, 's'), (32, -110), (22, -166)]), ic, 'atlas', 26, 7, 4); p = egri([(-58, -56), (0, -44), (50, -56), (50, -28), (0, -16), (-56, -28)]); b.parca(p, kusak, 'sirma' if kusak in (ALTIN, SAFRAN) else 'atlas', 28, 8, 6, ol=.7)
     if kurk: T4 = ton4(kurk); [(b.parca(serit(ornek(P, 20), 24), T4[0], 'iplik', 27, 9, 6, aci=1.4), killar(b, np.array(ornek(P, 20))+[-9*z, 0], np.array(ornek(P, 20))+[10*z, 14], T4[1:], 60, 4, 2.4, .02, (.6, 1.2), 3)) for z, P in ((-1, [(-26, -170), (-24, -120), (-6, -60)]), (1, [(26, -170), (40, -120), (30, -60)]))]
     b.save(); b.tasi(4, -206); b.bas_olc = .7; yuz(b, 0, 0, bb, a=bas, **yuzk); b.save(); b.olc(bb); b.don(bas); baslik(b); b.restore(); b.bas_olc = 1.; b.restore()
     kol(b, [(-34, -130), (-34+kol_[0][0], -130+kol_[0][1]), (-34+kol_[1][0], -130+kol_[1][1])], 46, 30, kaf, 'kadife', 34)
@@ -50,7 +50,7 @@ def atli(b, kim, x, y, s=1., yon=1, faz=0., yur=0., kos=0., sah=0., at_=None, if
     K = KIM[kim]; o = dict(K['y']); o.update(ifade or {}); b.save(); b.tasi(x, y); b.olc(s*yon, s); b.tasi(-110, 0); b.don(-sah); b.tasi(110, 0); A = dict(col=DORU, ortu=rgb('24407e'), dizgin=KIZIL, boyun=.12); A.update(at_ or {}); at(b, 0, 0, 1, 1, faz, yur=yur, kos=kos, t=t, **A); b.tasi(0, -4*abs(math.sin(faz))*yur-14*kos*abs(math.sin(faz)))
     B = dict(kaf=K['kaf'], kusak=K['kusak'], desen=K.get('desen'), kurk=K.get('kurk')); B.update(bin or {}); 
     kl = B.get('kol_', ((26, 66), (88, 92))); u_ = 0. if B.get('elde') else sm(kl[1][1], -20, 30); kl = ((kl[0][0], kl[0][1]+(max(kl[0][1], 64)-kl[0][1])*u_), (kl[1][0]+(min(kl[1][0], 94)-kl[1][0])*u_, kl[1][1]+(max(kl[1][1], 90)-kl[1][1])*u_)); B['kol_'] = kl; diz = B.pop('dizgin', B.get('elde') is None and kl[1][1] > -20)
-    if diz: dizgin_(b, kl[1], A['boyun'], A.get('bas', 0.), B.get('egil', 0.), A['dizgin'], 5*math.sin(faz)*(yur+.2))
+    if diz or B.get('uzak'): dizgin_(b, kl[1] if diz else (B['uzak'][1][0]+58, B['uzak'][1][1]-2), A['boyun'], A.get('bas', 0.), B.get('egil', 0.), A['dizgin'], 5*math.sin(faz)*(yur+.2))
     binici(b, o, baslik_(kim), faz=faz, t=t, **B); b.restore()
 def igne(b, x, y, L, a, w=9., col=rgb('dfe3ea'), flama=None, t=0., h=40, ip_=None):
     """Mızrak: dev bir iğne. (x,y) ucu; a yönü (0 = dik yukarı); gözünden iplik ya da flama geçer."""

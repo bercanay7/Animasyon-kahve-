@@ -40,10 +40,11 @@ def kapi(b, t):
     b.restore(); return cx, cy, cz, lx+18, ly-70, f
 def fen(t):
     c, k = T_ac(), T_fe(); u = sm(t, k-.25, k+.35); return lerp(lerp(1330, 1120, sm(t, c+.4, k-.1)), 936, u), lerp(1010, 660, u)
-def _oda(b):
+def _oda2(b): _oda(b, False)                                                               # tabaksız: önünde duran başın ardında hale gibi okunmasın
+def _oda(b, tabak=True):
     b.parca(tum(), rgb('7d3328'), 'kadife', 0, 1, 0); [b.parca(dik(x, -40, x+70, 640), rgb('93432f'), 'atlas', 6, 14, 8) for x in range(-60, 2000, 140)]; b.kordon(yol([(-60, 640), (1980, 640)]), ALTIN, 10); b.parca(dik(-60, 640, 1980, 1200), rgb('3f4a5e'), 'kece', 10, 10, 6)
     for x in (300, 1620): P = egri([(x-110, 470, 's'), (x-110, 250), (x, 130, 's'), (x+110, 250), (x+110, 470, 's')]); b.parca(P, rgb('5a241e'), 'keten', 12, 14, -8); b.kordon(P, ALTIN, 8, h=6); b.parca(dik(x-130, 466, x+130, 490, 4), rgb('6a4426'), 'iplik', 26, 8, 8); [(b.parca(egri([(x+q-26, 466, 's'), (x+q-34, 400), (x+q-10, 350), (x+q-12, 318, 's'), (x+q+12, 318, 's'), (x+q+10, 350), (x+q+34, 400), (x+q+26, 466, 's')]), c, 'atlas', 30, 12, 14)) for q, c in ((-52, rgb('3f7d86')), (40, rgb('c9973e')))]
-    s_ = sorted([(960, 330, 150)]); b.parca(daire(960, 300, 120), rgb('8b8e94'), 'sirma', 14, 30, 14); gunes_(b, 960, 300, 92, ALTIN, rgb('3a4152'), 14, 26)
+    if tabak: b.parca(daire(960, 300, 120), rgb('8b8e94'), 'sirma', 14, 30, 14); gunes_(b, 960, 300, 92, ALTIN, rgb('3a4152'), 14, 26)
 def ic(b, t):
     """Sofra: iki yanda bey ile misafir, ortada aynı fener. Fitil kısalır, geceler geçer."""
     T = T_ic(); m = KF('misafir'); b.save(); kamera(b, *kf(t, (T-.6, (960, 560, 1.30)), (T+1.2, (960, 556, 1.10)), (y1('I13')+1.4, (960, 550, 1.18)))); bas(b, 'foda', _oda, 1.2, pay=170); q = sm(t, T+.2, T+.7)

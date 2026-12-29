@@ -40,7 +40,7 @@ def iki(b, t):
     u = (t-o-.15)/1.7
     if 0 < u < 1: X = FX+16*math.sin(u*5); b.ip(egri([(X, FY+18-150*u), (X+13, FY-6-150*u), (X-9, FY-32-160*u), (X+8, FY-60-170*u)], False), rgb('dfe2ea'), 5, .7*math.sin(math.pi*u), 1.5, .2)
     et = egri([(MX-128, KY_+52, 's'), (MX-122, KY_+8), (MX-78, KY_-22), (MX, KY_-34), (MX+78, KY_-22), (MX+122, KY_+8), (MX+128, KY_+52, 's'), (MX, KY_+66)]); b.C.drawPath(egri([(MX-140, KY_+56), (MX, KY_+44), (MX+144, KY_+56), (MX, KY_+72)]), _p(Color=renk((0, 0, 0), .32), MaskFilter=bul(9)))
-    don = sm(t, o+.25, o+.60); dk = sm(t, K2('kimi kendi')+.05, K2('kimi kendi')+.75); as_ = sm(t, K2('Kimi has')+.2, K2('Kimi has')+.8)
+    don = sm(t, o+.25, o+.60); dk = sm(t, K2('kimi canına')+.05, K2('kimi canına')+.75); as_ = sm(t, K2('Kimi has')+.2, K2('Kimi has')+.8)
     yarim(b, 'musa', MX, MY+so*(1-.7*ka)+5*dk, MS, -1, .08-.05*don+.07*dk, uz=330, bak=(lerp(lerp(.35, -.95, don), .10, dk), lerp(lerp(.15, .10, don), 1., dk)), kas=lerp(.45, .75, don), cat=lerp(-.3, -.55, don), goz=lerp(lerp(.30, 1.12, don), .52, dk)*kirp_goz(t, o+1.35), gul=lerp(.7, -.7, sm(t, o+.3, o+1.2)))
     b.parca(et, kar(K['kaf'], SIYAH, .06), 'kadife', 74, 30, 20); [b.kivrim([(MX+k*30, KY_-26), (MX+k*62, KY_+4), (MX+k*92, KY_+44)], 14, 9, et) for k in (-1, 0, 1)]; b.kordon(egri([(MX-128, KY_+50), (MX, KY_+64), (MX+128, KY_+50)], False), ALTIN, 6)
     if q > 0: [b.parca(P, rgb('f4f6f8'), 'kece', 98, 10, 8, a=q) for P in (egri([(MX-98, MY+92, 's'), (MX-80, MY+66), (MX-52, MY+50), (MX-40, MY+54, 's'), (MX-66, MY+76)]), egri([(MX-118, KY_+10, 's'), (MX-88, KY_-12), (MX-44, KY_-24), (MX-50, KY_-10, 's'), (MX-90, KY_+8)]), egri([(MX+50, KY_-24, 's'), (MX+90, KY_-12), (MX+118, KY_+12, 's'), (MX+84, KY_+4)]))]
@@ -48,7 +48,7 @@ def iki(b, t):
     if e8 > .02:
         b.save(); b.kirp(yol([(-400, KY_-292), (1, KY_-292), (30, KY_-120), (30, KY_), (-400, KY_)], True)); kol(b, [(70, KY_-226), (44, KY_-lerp(206, 196, e8)), (X, Y)], 34, 25, rgb('5e1626'), 'kadife', 120, ten=KIM['bayezid']['y'].get('ten', TEN), manset=ALTIN, els=1.02, a=math.pi-.35-.25*dus); b.restore()
     el_izi(b, sm(t, o+.45, o+1.1))
-    ko = sm(t, K2('kimi kendi')-.10, K2('kimi kendi')+.95); hx, hy = lerp(MX-10, OX-2, ko), lerp(KY_-26, OY+30, ko)-10*math.sin(math.pi*ko); kol(b, [(MX-46, MY+62+so), (lerp(MX-76, MX-62, ko), lerp(MY+118, MY+142, ko)), (hx, hy)], 40, 27, K['kaf'], 'kadife', 126, ten=ten, els=.95, a=lerp(.3, -.55, ko), tut=ko < .35)
+    ko = sm(t, K2('kimi canına')-.10, K2('kimi canına')+.95); hx, hy = lerp(MX-10, OX-2, ko), lerp(KY_-26, OY+30, ko)-10*math.sin(math.pi*ko); kol(b, [(MX-46, MY+62+so), (lerp(MX-76, MX-62, ko), lerp(MY+118, MY+142, ko)), (hx, hy)], 40, 27, K['kaf'], 'kadife', 126, ten=ten, els=.95, a=lerp(.3, -.55, ko), tut=ko < .35)
 def sahne(t, S):
     b = Bez(S); cx, cy, z = kam(t); q = kis(t); arka(b, t, cx, cy, z); b.save(); kamera(b, cx, cy, z); iki(b, t); b.restore(); a = sm(t, K2('yedi')+.5, K2('Akşehir')); r = _r(383)
     for i in range(80 if a > .01 else 0): v = r.uniform(60, 130); x0, y0_, s = r.uniform(-80, 2000), r.uniform(0, 1160), r.uniform(4, 10); b.parca(daire(x0+30*math.sin(t*.9+i)+18*math.sin(t*1.7+i*2), (y0_+v*(t-T0()+5)) % 1160-40, s), rgb('fbfbf8'), 'kece', 150, s, s*.8, a=a)
