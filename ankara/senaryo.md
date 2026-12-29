@@ -59,9 +59,9 @@
 ## D. Perde
 - F01 E Bayezid'i demir kafese kapattılar, derler. Yanında kalan bir muhafız yaşlanınca başka türlü anlatmış: iki atın taşıdığı, kafes gibi bir tahtırevan.
 - F07 E Yıldırım dedikleri adam artık iki atın adımıyla gidiyordu. Timur yola çıkınca onu önünde yürütüyor, konaklayınca çadırının önüne indirtiyordu.
-- F08 E Musa'nın ordugâhta dolaşmasına izin vardı. Belki akşamları, herkes ateşin başına çekilince, gelip o perdenin dibine oturdu.
+- F08 E Musa'nın ordugâhta dolaşmasına izin vardı. Belki akşamları, herkes ateşin başına çekilince, gelip o perdenin dibine oturdu. Belki babası ona Kosova'yı, tahta geçtiği günü anlattı. O gün orada olan kardeşini de anlattı mı? Hiç sanmam.
   - RESİM: gece; perdeden bir el, Musa'nın omzuna.
-- F02 E Böyle yedi ay geçti. Martta, Akşehir'de Bayezid öldü. Kimi hastalıktan dedi, kimi kendi eliyle.
+- F02 E Böyle yedi ay geçti. Martta, Akşehir'de Bayezid öldü. Kimi hastalıktan öldü dedi, kimi canına kıydı.
 - F09 E Timur, Musa'yı çağırttı. Sırtına kaftan giydirdi, beline kılıç kuşattı, altın verdi, otuz at verdi. Sonra babasını verdi.
   - RESİM (yeni): Timur'un otağı; Musa'nın üstüne ağır bir kaftan iner, kılıç, altın, atlar; en son otağın kapısı açılır, dışarıda tahtırevan.
 - F10 E Ailesini dağıtan adam ona kılıç kuşatırken, kardeşleri babalarının tahtı için birbirine giriyordu.
@@ -78,9 +78,9 @@
 - H01 E Çağıran Mehmed oldu. İsa'yı yenip Bursa'ya girince bir mektup yazdı, babasını da Musa'yı da istedi.
 - H06 E Bayezid'i Bursa'ya gömdüler. Mehmed de o tepeden gidenlerdendi. Mezarın başında Musa'nın yüzüne bakabildi mi, bilmiyorum.
   - RESİM (yeni): türbe kapısında iki kardeş, sarı ile yeşil; tahtırevan boş döner.
-- H05 E İsa ise, kapıda duran öteki ağabey, hiç vazgeçmedi. Dört kere yenildi, dört kere geri geldi.
-- H08 E Nasıl gülerdi, neyi severdi, kimse yazmamış. Bir tek bunu yazmışlar: Geri geldi.
-  - RESİM: yazılmamış gülüş bir an görünür, silinir.
+- H05 E Kapıda duran öteki ağabey, İsa, nasıl gülerdi, neyi severdi, kimse yazmamış. Kaç kere yenilip geri geldiğini yazmışlar: dört.
+- H07 E Bir gelişinde Bursa'nın kapısına dayandı. Kardeşimle anlaştık, açın, dedi. Halk kaleye çekildi, kapıyı açmadı. İsa, babasının yattığı şehri ateşe verdi.
+  - RESİM (yeni): gece, kapalı kapı; içeride pencereler tek tek söner. Meşale; surun üstü kızıla döner, İsa'nın mavisi arkadan aydınlanır.
 - H02 E Sonunda güneye, Karaman'a kaçtı. Kroniğin sözüyle: "Orada görünmez oldu. Bir daha adı sanı belirmedi."
   - RESİM: **Birinci örtü (deniz).**
 - H03 E Taht için dört kardeştiler. Kaldı üç.
@@ -93,7 +93,7 @@
   - RESİM (yeni): sinide iki nar yan yana, Mehmed'in eli ikisinin arasında; birini öbür yakaya iter, tek kalana bakar.
 - I13 E Musa uzun yoldan gitti. Önce güneye indi, Osmanlı'nın eski düşmanı Karaman beyinin kapısını çaldı. Bey onu yine de sofrasına aldı, bir süre misafir etti. Konuğunun yüzünü unutmayacaktı.
   - RESİM (yeni): kapıda fener; bey ışığı misafirin yüzüne tutar, tanır, sofraya buyur eder.
-- I14 E Sonra kuzeye çıktı, Karadeniz'i geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
+- I14 E Derken Karadeniz'in öbür kıyısından, bugünkü Romanya'dan bir elçi geldi. Oranın beyi Musa'yı istiyordu: Gelsin, kızımı vereyim. Musa denizi geçti, asker topladı. Ama ilk savaşta beylerin bir kısmı atını çevirip Süleyman'ın yanına geçti. Musa arkasına baktı: yine gidiyorlardı.
   - RESİM (yeni): kar; sarı sancağın altındaki atlılar tek tek döner, kızıla karışır; Musa'nın arkası boşalır.
 - I03 E Vazgeçmedi, 1411 kışında yine geldi. Haberi Süleyman'a hamamda verdiler. "Musa kim ki benim üstüme gelsin?" dedi.
 - I07 E Kim olacak, kardeşin. Belki kuşağını sen bağlamıştın.
