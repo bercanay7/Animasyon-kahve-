@@ -32,10 +32,12 @@ def kafile(b, t, d, kalkik=0., isik=0., musa=True, mk=None, xm=-262, g=1., ruz=.
     """Sola yürüyen tahtırevan (kutu x=0'da durur, yer d kadar geri kayar) ve yanında Musa."""
     f = d*.043+.4 if faz is None else faz; tahtirevan(b, 0, KY_, 1., -1, f, g, t, isik, perde=ruz, aortu=rgb('2f2a44'), kalkik=kalkik, ici=(lambda c: tabut(c, t)) if kalkik > .01 else None)
     if musa: m = dict(ifade=dict(bak=(.75, .25), kas=-.05, cat=.5, goz=.95*kirp_goz(t, 2.6, 6.1, 9.9, 12.4)), kol1=((-34, 74), (22, 128)), kol2=((44, 72), (52, 126))); m.update(mk or {}); boydan(b, 'musa', xm, KY_+44, 1.02, -1, faz=d*.05, yur=g, t=t, **m)
-def dunya_(b, t, d, cx, cy, z, on=True):
-    b.save(); b.tasi((960-cx)*.02, -(cy-560)*.05); bas(b, 'ygok', _y_gok, pay=170); b.restore(); b.save(); kamera(b, cx*.25+900-d*.03, 560+(cy-560)*.4, 1+(z-1)*.35); gen(b, 'ydag', _y_dag, 3000, 800, .7, -600, 330); b.restore()
-    b.save(); kamera(b, cx*.6+600-d*.35, 560+(cy-560)*.7, 1+(z-1)*.65); gen(b, 'yorta', _y_orta, 5400, 1300, .7, -1500, 0); sis(b, t, 640, 1.2, .62, 9, 14., 430, h=30, x0=-1900, ad=520); sis(b, t+20, 700, 1.0, .5, 9, 20., 455, h=34, x0=-1900, ad=520); b.restore()
-    b.save(); kamera(b, cx, cy, z); gen(b, 'yyer', _y_yer, 5400, 900, .7, -1500-((-d) % 1) + d - 0*d if False else -2900+d, 388); b.restore()
+def dunya_(b, t, d, cx, cy, z, kay=0.):
+    """kay: uzak katmanların kayması için d'den çıkarılan pay (uzun yolda kenar görünmesin)."""
+    e = d-kay
+    b.save(); b.tasi((960-cx)*.02, -(cy-560)*.05); bas(b, 'ygok', _y_gok, pay=170); b.restore(); b.save(); kamera(b, cx*.25+900-e*.03, 560+(cy-560)*.4, 1+(z-1)*.35); gen(b, 'ydag', _y_dag, 3000, 800, .7, -600, 330); b.restore()
+    b.save(); kamera(b, cx*.6+600-e*.35, 560+(cy-560)*.7, 1+(z-1)*.65); gen(b, 'yorta', _y_orta, 5400, 1300, .7, -1500, 0); sis(b, t, 640, 1.2, .62, 9, 14., 430, h=30, x0=-1900, ad=520); sis(b, t+20, 700, 1.0, .5, 9, 20., 455, h=34, x0=-1900, ad=520); b.restore()
+    b.save(); kamera(b, cx, cy, z); [gen(b, 'yyer', _y_yer, 5400, 900, .7, x, 388) for x in (-2900+d-5380, -2900+d) if x+5400 > cx-960/z-200 and x < cx+960/z+200]; b.restore()
 def kam(t):
     """Geniş yol -> perdenin aralığı -> Musa'nın yüzü."""
     a, c, e = ykel('Y01', 'Tabutta'), ykel('Y01', 'yanında'), y0('Y02')

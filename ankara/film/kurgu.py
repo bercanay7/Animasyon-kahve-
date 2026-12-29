@@ -31,13 +31,15 @@ eski('oda', y0('C04')-1.9, [(y0('C04')-1.9, 120.65), (y0('C04')+.4, EB('C04')+.4
 eski('su', y0('E01')-1.5, [(y0('E01')-1.5, EB('E01')-1.0), (y0('E01'), EB('E01')), (y1('E01'), ES('E01')), (y0('E02'), EB('E02')), (y1('E02'), ES('E02')), (y0('E03'), EB('E03')), (y1('E03'), ES('E03')+.6), (y0('E04'), EB('E04')), (y1('E04'), ES('E04')), (y0('E05'), EB('E05')), (K('E05', 'Ama'), k('E05', 'Ama')), (K('E05', 'otuz'), k('E05', 'otuz')), (y1('E05'), ES('E05')), (y0('E06'), EB('E06')), (K('E06', 'Süleyman'), k('E06', 'Süleyman')), (K('E06', 'İsa'), k('E06', 'Mehmed')), (K('E06', 'Mehmed'), k('E06', 'İsa')), (y1('E06'), ES('E06'))], 'savur', .7)
 yeni('tepede', y0('E07')-1.6, 'n_tepe', 'savur', .7)
 # ---- D. Perde
-eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (y1('F08'), ES('F08')), (y0('F02'), EB('F02')-1.0), (K('F02', 'Akşehir'), k('F02', 'Akşehir')), (y1('F02'), ES('F02')), (y1('F02')+1., ES('F02')+1.)], 'savur', .7)
+eski('perde', y0('F01')-1.4, [(y0('F01')-1.4, EB('F01')-.6), (y0('F01'), EB('F01')), (K('F01', 'Yanında'), k('F01', 'Onu')), (K('F01', 'iki'), k('F01', 'iki')), (y1('F01'), ES('F01')), (y0('F07'), EB('F07')), (K('F07', 'Timur'), k('F07', 'Timur')), (K('F07', 'konaklayınca'), k('F07', 'durunca')), (y1('F07'), k('F07', 'Yedi')-.5), (y0('F08'), k('F07', 'Yedi')+.6), (y1('F08'), ES('F08')), (y0('F02'), EB('F02')-1.0), (K('F02', 'Akşehir'), k('F02', 'Akşehir')), (y1('F02'), ES('F02')), (y1('F02')+1., ES('F02')+1.)], 'gozkapagi', 1.1)
 yeni('kaftan', y0('F09')-1.6, 'n_kaftan', 'savur', .7)
 yeni('yol2', y0('F03')-1.0, 'n_yol2', 'savur', .7)
 # ---- E. Aynı ev
 eski('harita', y0('G01')-1.6, [(y0('G01')-1.6, EB('G01')+1.0), (y0('G01'), k('G01', 'geri')-.2), (K('G01', 'Edirne'), k('G01', 'Edirne')), (K('G01', 'Bursa'), k('G01', 'Bursa')), (K('G01', 'Amasya'), k('G01', 'Amasya')), (K('G01', 'üçü'), EB('G02')), (y1('G01'), k('G02', 'Dördüncüsü')-.5)], 'savur', .7)
 yeni('kutahya', y0('G04')-.9, 'n_kutahya', 'savur', .7)
-yeni('mezar', y0('H06')-1.3, 'n_mezar', 'savur', .7)
+eski('cagiran', y0('H01')+.95, [(y0('H01')+.95, 343.9), (K('H01', "İsa'yı"), 344.7), (K('H01', 'yenip'), 345.6), (K('H01', "Bursa'ya"), 347.1), (K('H01', 'girince')+.5, 348.1)], 'savur', .55)
+eski('mektup', K('H01', 'mektup')-.75, [(K('H01', 'mektup')-.75, 306.6), (y1('H01')+1.3, 313.6)], ('dal', dict(k=(1150, 520, 1330, 640))), .9)
+yeni('mezar', y0('H06')-1.3, 'n_mezar', 'katla', 1.3)
 eski('sofra', y0('I11')-1.4, [(y0('I11')-1.4, EB('I11')-1.0), (y0('I11'), EB('I11')), (K('I11', 'altı'), k('I11', 'Altı')), (y1('I11'), ES('I11')), (y1('I11')+1., ES('I11')+.6)], 'savur', .7)
 eski('isa', y0('H05')-1.2, [(y0('H05')-1.2, k('H01', 'geri geldi')-1.6), (y0('H05'), k('H01', 'geri geldi')-.4), (y1('H05'), EB('H05')+4.), (y0('H02'), EB('H02')), (K('H02', 'Orada'), k('H02', 'Orada')), (y1('H02'), ES('H02')), (y0('H03'), EB('H03')), (y1('H03'), ES('H03')+.8), (y0('I01'), EB('I01')), (K('I01', 'şairler'), k('I01', 'Şairleri')), (y1('I01'), k('I01', 'Bir')+1.)], 'savur', .7)
 # ---- F. Ağabey

@@ -6,8 +6,8 @@ TKS = kar(YAK, SAFRAN, .4)
 def T0(): return s_d.SONU()
 def T_in(): return T0()+1.30                                                             # sayfadan ovaya inildi
 def T_sul(): return kel('E06', 'çekildi')-.55
-def T_meh(): return kel('E06', 'Mehmed')-.45
-def T_isa(): return kel('E06', 'İsa')-.15
+def T_meh(): return kel('E06', 'İsa')-.45                                                  # v6 metni: önce İsa, sonra Mehmed
+def T_isa(): return kel('E06', 'Mehmed')-.15
 def T_bab(): return kel('E06', 'Babaları')-.55
 def T_tep(): return z_('E07')-1.25                                                         # ovadan tepeye
 def T_dav(): return kel('E07', 'Nedimin')-.40
@@ -50,10 +50,10 @@ def _kopus(t, a): return ln(t, a, a+.55)
 def ova_(b, t, baba=True):
     T, T1, Ts, Tm, Ti, Tb, Tt = T0(), T_in(), T_sul(), T_meh(), T_isa(), T_bab(), T_tep()
     # kamera: Süleyman yakın -> Mehmed -> İsa -> geniş, tek adam -> tepeye doğru
-    k0 = (SX+230, 590, 1.42); k1 = (MHX-150, 600, 1.36); k2 = (ISX-260, 600, 1.24); k3 = (BX, 590, .80); k4 = (BX, 640, .98); a1, a2, a3, a4 = sm(t, Tm-.45, Tm+.35), sm(t, Ti-.45, Ti+.25), sm(t, Tb-.1, Tb+1.15), sm(t, Tb+1.3, Tt+.6)
+    k0 = (SX+230, 590, 1.42); k1 = (MHX-150, 600, 1.36); k2 = (ISX-260, 600, 1.24); k3 = (BX, 590, .80); k4 = (BX, 640, .98); a1, a2, a3, a4 = sm(t, Tm-.35, Tm+.35), sm(t, Ti-.75, Ti+.05), sm(t, Tb-.1, Tb+1.15), sm(t, Tb+1.3, Tt+.6)
     K = np.array(k0, float)
-    for a, k in ((a1, k1), (a2, k2), (a3, k3), (a4, k4)): K = K*(1-a)+np.array(k, float)*a
-    K[0] += 40*sm(t, T1, Ts)*(1-a1); cx, cy, z = K
+    for a, k in ((a2, k2), (a1, k1), (a3, k3), (a4, k4)): K = K*(1-a)+np.array(k, float)*a
+    K[0] += 40*sm(t, T1, Ts)*(1-a2); cx, cy, z = K
     b.save(); b.tasi((960-cx)*.10, (560-cy)*.10-20); bas(b, 'ogok', _o_gok, pay=170); b.restore()
     b.save(); kamera(b, cx*.45+520, cy, lerp(1., z, .7)); gen(b, 'ouzak', _o_uzak, 3200, 900, .8, -640, 380); b.restore(); b.save(); kamera(b, cx, cy, z); gen(b, 'oyer', _o_yer, 3800, 900, .8, -1050, 640)
     # izler ve dikişler
@@ -71,7 +71,7 @@ def ova_(b, t, baba=True):
     if X > -1100: takim(b, X+20, 852, .60, yf, t, 7 if t > Ti+.10 else 0, 3, tohum=2, kon=1-2*sm(t, Ti+.10, Ti+.95)); sancak(b, X+70+20*min(1, g/90), 842, .74, ISA, t, 1, h=30, ruz=1+(g > 0)); atli(b, 'isa', X, 858, .74, yf, t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=KIR, yele=rgb('6a5a50'), boyun=.1), ifade=dict(bak=(-.8 if g == 0 else .5, 0), kas=.4, goz=kirp_goz(t, Ti-.3)), bin=dict(pelerin=kar(ISA, SIYAH, .25), ruz=1.*(g > 0)), t=t)
     toz((Ti+.2, ISX, -1, 846, .62))
     # ortada baba
-    hu = math.sin(t*1.6); ba = lerp(-.9, .9, sm(t, Tm-.2, Tm+.3)); ba = lerp(ba, .5, sm(t, Ti, Ti+.3)); ba = lerp(ba, -.7, sm(t, Tb+1.6, Tb+1.9)); ba = lerp(ba, .8, sm(t, Tb+2.7, Tb+3.))
+    hu = math.sin(t*1.6); ba = lerp(-.9, .6, sm(t, Ti-.3, Ti+.1)); ba = lerp(ba, .9, sm(t, Tm-.1, Tm+.3)); ba = lerp(ba, -.7, sm(t, Tb+1.6, Tb+1.9)); ba = lerp(ba, .8, sm(t, Tb+2.7, Tb+3.))
     if baba: atli(b, 'bayezid', BX, BY, .92, 1, 0, 0, at_=dict(bas=.10+.05*hu+.12*sm(t, Tb+1.2, Tb+2.4), boyun=.10+.10*sm(t, Tb+1.2, Tb+2.6), kulak=.3*max(0, math.sin(t*2.7)), kuyruk=.3*hu), ifade=dict(bak=(ba, .05), kas=.45, cat=.2, goz=kirp_goz(t, Tb+.8, Tb+2.2, Tb+3.3)-.10*sm(t, Tb+1.5, Tb+3)), bin=dict(pelerin=KOYUY, ruz=.5), t=t)
     # Mehmed: genç; atının dizginini lalası çeker
     g = git(Tm+.55, 600); X = MHX+g
@@ -80,6 +80,12 @@ def ova_(b, t, baba=True):
     g = git(Ts+.12, 640); X = SX-g
     if X > -1500: takim(b, X+30, 930, .86, dn(Ts-.02), t, 7 if t > Ts-.12 else 0, 4, kon=1-2*sm(t, Ts-.12, Ts+.80)); sancak(b, X+110, 912, 1.0, SUL, t, 1, h=40, ruz=1+(g > 0)); atli(b, 'suleyman', X, 922, 1.04, dn(Ts-.12), t*7.5 if g else 0, min(1, g/60), min(1, g/200)*.5, at_=dict(col=YAGIZ, yele=rgb('14101a'), boyun=.06, ortu=rgb('6e2a1e')), ifade=dict(bak=(.8 if t < Ts-.8 else -.5, .1 if t < Ts-.8 else .4), cat=.3, kas=.1, goz=1.12*kirp_goz(t, T1+.6, Ts-.8)), bin=dict(pelerin=kar(SUL, SIYAH, .3), ruz=1.*(g > 0)), t=t)
     toz((Ts, SX, -1, 915, 1.)); toz((Tm+.45, MHX, 1, 915, 1.))
+    # Mustafa: herkesin önünde durur, üstünden toz geçer, yoktur; ötekiler gibi iz de bırakmaz
+    a_ = ykel('E06', 'Mustafa')-.75; q = (YT[0] or 0)-a_; c_ = ykel('E06', 'kayboldu')-a_; MX_, MY_ = 1235, 1056
+    if 0 < q < c_+3.6:
+        u = sm(q, 0, .75); hz = 1-sm(q, .6, .95)
+        if q < c_+.25: atli(b, 'mustafa', MX_+lerp(620, 0, 1-(1-ln(q, 0, .9))**1.8), MY_, 1.02, -1, q*7, hz, .3*hz, at_=dict(col=DORU, yele=SIYAH, boyun=.05), ifade=dict(bak=(lerp(.7, -.6, sm(q, c_-.8, c_-.5)), 0), kas=.6, cat=-.3), bin=dict(pelerin=kar(MTF, SIYAH, .25), ruz=.8), t=t)
+        for i in range(9): u = ln(q, c_-.95+.05*i, c_+2.2+.09*i); a = sm(u, .0, .16)*(1-sm(u, .50, .92)); (bulut(b, MX_+560-900*u+105*(i % 5)-130, MY_+20-72*(i % 4)-20*math.sin(i*2.2), 1.05+.16*(i % 3), rgb('e8ac62'), .97*a, tohum=i+370, ic=rgb('f8dca0'), h=70) if a > .02 else None)
     b.restore(); return cx, cy, z
 IKINDI = isik_((-.40, -.72, .58), (1.34, 1.08, .72), (.34, .30, .30), (.16, .10, .05), [], (1330, 300, 1600, ((255, 236, 170), (252, 186, 100), (190, 100, 60)), (0, .42, 1), .85), 1.04, ruz=.55)
 AKS = dict(AKSAM, arka=(1330, 400, 1500, ((255, 215, 120), (250, 120, 46), (120, 28, 26)), (0, .42, 1), 1.15), nok=[])

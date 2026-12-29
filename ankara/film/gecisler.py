@@ -50,3 +50,25 @@ def yagmur(A, B, u, t, S, n=64):
         if d < h: o[d:, x0:x1] = A[:h-d, x0:x1]; e = max(1, int(2*S)); (o.__setitem__((slice(d, None), slice(x0, x0+e)), (o[d:, x0:x0+e]*.6).astype(np.uint8)) if d else None)
         if 0 < d < h: s_ = int(26*S); y = max(0, d-s_); o[y:d, x0:x1] = (o[y:d, x0:x1]*np.linspace(1, .5, d-y)[:, None, None]).astype(np.uint8)
     return o
+def katla(A, B, u, t, S, yon=1, muhur=(46, 122, 74)):
+    """Kare bir mektup gibi üçe katlanır, mühürlenir, uçar gider."""
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; k1, k2, uc = _s(min(1, u/.30)), _s(min(1, max(0, (u-.22)/.30))), max(0, (u-.56)/.44); P = np.zeros_like(A).astype(np.float32); M = np.zeros((h, w), np.float32); a, c = h//3, h-h//3; ar = np.array([236, 220, 184], np.float32); P[a:c] = A[a:c]; M[a:c] = 1
+    def seritle(src, k, ust):                                                               # k 0: açık, 1: ortanın üstüne kapanmış
+        q = 1-2*k; n = int(abs(q)*src.shape[0])
+        if n < 1: return
+        s = (src if q > 0 else np.full_like(src, ar)[:] if False else np.broadcast_to(ar, src.shape).astype(np.float32)); s = cv2.resize(np.ascontiguousarray(s.astype(np.float32)), (w, n), interpolation=cv2.INTER_AREA)*(1-.35*math.sin(math.pi*k))
+        if ust: y0, y1 = (a-n, a) if q > 0 else (a, a+n)
+        else: y0, y1 = (c, c+n) if q > 0 else (c-n, c)
+        P[y0:y1] = s[:y1-y0]; M[y0:y1] = 1
+    seritle(A[c:], k2, False); seritle(A[:a], k1, True)
+    if k1 > .5 and k2 > .5: seritle(A[c:], k2, False)
+    if k2 > .95: cv2.circle(P, (w//2, h//2), int(62*S), tuple(float(v)*.7 for v in muhur), -1, cv2.LINE_AA); cv2.circle(P, (w//2, h//2), int(52*S), tuple(float(v) for v in muhur), -1, cv2.LINE_AA)
+    z = lerp(1., .62, _s(min(1, u/.6)))*lerp(1., .20, uc**1.4); an = yon*(-14*_s(min(1, max(0, (u-.3)/.3)))-40*uc); X = w/2+yon*w*.95*uc**1.7; Y = h/2-h*.50*math.sin(uc*2.2)*uc; R = cv2.getRotationMatrix2D((w/2, h/2), an, z); R[0, 2] += X-w/2; R[1, 2] += Y-h/2
+    p = cv2.warpAffine(P, R, (w, h), flags=cv2.INTER_AREA if z < .6 else cv2.INTER_LINEAR); m = cv2.warpAffine(M, R, (w, h)); g = cv2.GaussianBlur(np.roll(np.roll(m, int(18*S), 0), int(12*S), 1), (0, 0), 16*S); f = B.astype(np.float32)*(1-.5*g*(1-m))[..., None]; return np.clip(f*(1-m[..., None])+p*m[..., None]*1.0+(p*0), 0, 255).astype(np.uint8)
+def gozkapagi(A, B, u, t, S):
+    """Göz kapanır, açılır: iki kapak, kirpikler; A'dan B'ye bakışın içinden geçilir."""
+    A, B = np.asarray(A), np.asarray(B); h, w = A.shape[:2]; o = (A if u < .46 else B).copy(); q = _s(min(1, u/.40)) if u < .46 else 1-_s(max(0, (u-.52)/.48)); X = np.linspace(-1, 1, w); kub = 1-.55*X**2; us = lerp(-.12, .56, q)*h*np.where(q > .97, 1., kub*q+1*(1-q)*0+(1-q)*(-.2)+q*(1-kub)*q); al = h-lerp(-.12, .46, q)*h*(kub*(1-q)+q)
+    y = np.arange(h)[:, None]; K = np.array([92, 52, 36], np.float32); f = o.astype(np.float32)
+    for e, z in ((us[None, :], 1), (al[None, :], -1)):
+        d = (e-y)*z; m = np.clip(d/2+.5, 0, 1); ton = np.clip(d/(h*.5), 0, 1); c = K*(1-.45*ton)[..., None]; f = f*(1-m[..., None])+c*m[..., None]; kr = np.exp(-(np.abs(d)/(9*S))**2)*(q > .02); f = f*(1-kr[..., None])+np.array([22, 12, 14], np.float32)*kr[..., None]; go = np.clip(1+d/(70*S), 0, 1)*(d < 0)*.6; f *= (1-go*q)[..., None]
+    return np.clip(f, 0, 255).astype(np.uint8)

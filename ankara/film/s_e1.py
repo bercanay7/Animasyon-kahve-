@@ -40,6 +40,7 @@ ASK = ((dict(sakal=rgb('5a3a22'), sakalt='yok', biyik=1.35, ten=rgb('cf9468'), e
        (dict(sakal=rgb('2c1c16'), sakalt='kisa', sboy=.7, biyik=1.1, ten=rgb('b97b52'), en=1.16, burun=.95, tohum=52), rgb('4f6a66'), lambda c: sarik(c, -6, -76, 124, 78, rgb('ddd0ae'), rgb('7a4a34'), n=5, tepeh=40, tohum=52)),
        (dict(sakal=rgb('a59c8e'), sakalt='uzun', sboy=.42, biyik=1.1, yas=.9, ten=rgb('d09a72'), en=.96, burun=1.3, tohum=53), rgb('6b5a4c'), lambda c: bork(c, False, rgb('c8b48e'), rgb('5a4030'), 88, .72)))
 MX = (0., 800., 1600.)
+ASKE = (ASK[0], ({k: v for k, v in KIM['musa']['y'].items() if k not in ('cat', 'kas', 'gul', 'agiz', 'bak', 'goz')}, MUS, lambda c: sarik(c, 0, -76, tohum=52, **{**KIM['musa']['sar'], 'en': 128, 'boy': 78})), ASK[2])        # v6: tası içenlerden biri Musa
 def _pas(t):
     """Tasın kimde olduğu: 0..2 arası yol; (x, y, eğim, su, [her askerin tutuşu], [içişi])."""
     T = T0(); a, c = z_('E01')+1.15, kel('E01', 'yorgun,')-1.05; p = sm(t, a, a+1.05)+sm(t, c, c+.95); x = p*800.; f = p-math.floor(p) if p < 2 else 0
@@ -63,12 +64,12 @@ def gen(b, ad, f, w, h, k=1., x=0., y=0., a=1.):
 def ter(b, x, y, u, s=1.):
     if 0 < u < 1: Y = y+46*u*u*s; b.parca(egri([(x, Y-13*s, 's'), (x+7*s, Y+2*s), (x, Y+9*s), (x-7*s, Y+2*s)]), rgb('bfe0ea'), 'atlas', 80, 6, 6)
 def asker(b, i, t, cx, tx, ty, tut, ic, su):
-    Y, kf, bs = ASK[i]; s = 1.22; so = 6*math.sin(t*2.5+i*1.3); b.save(); b.tasi(MX[i], 446+so*.6); bust(b, 0, 0, s, 1, kf, None, None, cap=kar(kf, FIL, .5), kusak=(rgb('8c3a2a'), rgb('b8862e'), rgb('3f6a66'))[i % 3], uz=760, tohum=51+i, omuz=1.02+.012*so/6)
+    Y, kf, bs = ASKE[i]; s = 1.22; so = 6*math.sin(t*2.5+i*1.3); b.save(); b.tasi(MX[i], 446+so*.6); bust(b, 0, 0, s, 1, kf, None, None, cap=kar(kf, FIL, .5), kusak=(rgb('8c3a2a'), KIREM, rgb('3f6a66'))[i % 3], uz=760, tohum=51+i, omuz=1.02+.012*so/6)
     dx = np.clip((tx-MX[i])/420., -1, 1); g = .58-.30*ic; gk = kirp_goz(t, T0()+1.2+i*.9, T0()+3.7+i*1.3, T0()+6.1+i*.4, T0()+7.5+i*.7); a = .05*dx-.10*ic+.012*math.sin(t*1.7+i); b.save(); b.don(a); yuz(b, 0, 0, s, goz=max(.05, g*gk+.22*(tut > .5 and ic < .1)), bak=(.85*dx, .75-.5*ic), agiz=.16*(1-ic)*(.5+.5*math.sin(t*2.5+i*1.3)), kas=.35, cat=-.35, gul=-.25, **Y); b.save(); b.olc(s); bs(b); b.restore(); [ter(b, X, y0, ((t+f) % 2.4)/1.1, 1.1) for X, y0, f in ((104, -66, .3+i*.7), (-106, -50, 1.5+i*.5))]; b.restore(); b.restore()
 def eller(b, i, t, tx, ty, tut, on):
     """Kollar tastan önce (on=False), parmaklar sonra."""
     if tut < .02: return
-    Y, kf, _ = ASK[i]; T = Y['ten']
+    Y, kf, _ = ASKE[i]; T = Y['ten']
     for zz in (-1, 1):
         hx, hy = lerp(MX[i]+zz*300, tx+zz*RX*TKK*.80, tut), lerp(1240, ty+122, tut)
         if not on: kol(b, [(MX[i]+zz*262, 900), ((MX[i]+zz*330+hx+zz*60)/2, max(1000, hy+130)), (hx+zz*24, hy+16)], 118, 72, kf, h=60, ten=T, els=2.6, a=-1.57-zz*.75, manset=rgb('d8c49a'))

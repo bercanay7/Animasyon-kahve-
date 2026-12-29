@@ -15,3 +15,4 @@ YZ = {k: tuple(v) for k, v in _Y['Z'].items()}; YKEL = _Y['KEL']; YSON = _Y['son
 def y0(i): return YZ[i][0]
 def y1(i): return YZ[i][1]
 def ykel(i, s, son=False): return _kel(YSOZ, YZ, YKEL, i, s, son)
+YT = [None]                                                                                # o anda çizilen yeni an: eski sahne içinde yeni söze bağlı ayrıntı isteyen buna bakar

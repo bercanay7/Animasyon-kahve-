@@ -15,6 +15,7 @@ def eski_kare(t, S, mod=None):
     m = importlib.import_module(mod) if mod else [m for a, m in bolumler() if a <= t][-1]; return kareci(m.sahne)(t, S)
 def parca_kare(i, t, S):
     ad, bas, k, g, sure = P[i]
+    YT[0] = t
     if k[0] == 'eski': return eski_kare(k[1](t), S, k[2])
     try: m = importlib.import_module(k[1])
     except ModuleNotFoundError as e:

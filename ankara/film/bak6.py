@@ -11,7 +11,8 @@ def soz(t):
 def _is(a):
     import importlib; cv2.setNumThreads(1); m, t, S = a
     try: im = np.ascontiguousarray(importlib.import_module(m).kare(t, S)[..., :3]).copy()
-    except Exception as e: import traceback; q = traceback.extract_tb(e.__traceback__)[-1]; print('HATA', round(t, 2), repr(e)[:200], q.filename.split('/')[-1], q.lineno, flush=True); im = np.zeros((int(1080*S), int(1920*S), 3), np.uint8)
+    except Exception as e: import traceback; q = traceback.extract_tb(e.__traceback__)[-1]; print('HATA', round(t, 2), repr(e)[:200], q.filename.split('/')[-1], q.lineno, flush=True); im = np.zeros((int(round(1080*S)), int(round(1920*S)), 3), np.uint8)
+    im = cv2.resize(im, (int(1920*S), int(1080*S))) if im.shape[:2] != (int(1080*S), int(1920*S)) else im
     im = cv2.copyMakeBorder(im, 0, 18, 0, 2, cv2.BORDER_CONSTANT); k, o, w = soz(t); tr = str.maketrans('çğıöşüÇĞİÖŞÜ', 'cgiosuCGIOSU'); y = im.shape[0]-5; s = f'{t:.1f} {k} {o}'.translate(tr); cv2.putText(im, s, (3, y), 0, .36, (190, 190, 190), 1, cv2.LINE_AA); x = cv2.getTextSize(s, 0, .36, 1)[0][0]; cv2.putText(im, w.translate(tr), (6+x, y), 0, .38, (255, 230, 60), 1, cv2.LINE_AA); return im
 if __name__ == '__main__':
     A = sys.argv[1:]; n, S, a, b, d = int(A[1]), float(A[2]), *map(float, A[3:6]); m = A[6] if len(A) > 6 else 'film'; T = [float(x) for x in np.arange(a, b, d)]
