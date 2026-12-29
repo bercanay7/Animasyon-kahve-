@@ -340,7 +340,7 @@ def d1(b, t):
         ikisi() if kd > .02 else None; S_ = t_sap(); (etek(b, 760*(1-sm(t, S_-.42, S_-.02))) if t > S_-.45 else None)
         if t > M[0][0]-.6:
             i = max([j for j in range(4) if t >= M[j][0]] or [-1])
-            if i < 0: _orta(b, ET, -1, math.pi+.25, .55, 0)
+            if i < 0: _orta(b, ET, -1, math.pi+.25, .55*sm(t, M[0][0]-.6, M[0][0]-.32)+.004, 0)
             elif t < M[i][1]:
                 v = ln(t, *M[i])
                 if i < 3: p, q, dp = (ET, EB, -1) if i % 2 == 0 else (EB, ET, 1); a = (math.pi if i % 2 == 0 else 0)+(1 if i % 2 == 0 else -1)*(.55*math.cos(math.pi*v)); _orta(b, (lerp(p[0]+dp*YM, q[0]-dp*YM, v), lerp(p[1], q[1], v)-86*math.sin(math.pi*v)), 0, a, .62, i+.35*v)

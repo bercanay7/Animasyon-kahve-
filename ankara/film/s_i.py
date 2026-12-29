@@ -297,13 +297,15 @@ def _tek_arka(b):
     for i, x in enumerate((60, 330, 610, 1210, 1500, 1790)): w, h, y = 104+16*(i % 3), 96+14*(i % 2), 590+26*(i % 3); b.parca(dik(x-w, y-h, x+w, y+40, 3), rgb('b98f6a') if i % 2 else rgb('a87f60'), 'keten', 22, 14, 9, dokuH=.4); b.parca(dik(x-22, y-h+34, x+20, y-h+82, 3), rgb('4a3040'), 'bez', 24, 5, -3); b.parca(egri([(x-w-26, y-h+12, 's'), (x, y-h-92, 's'), (x+w+26, y-h+12, 's')]), rgb('9a4a38'), 'kadife', 32, 12, 9); b.parca(egri([(x-w-28, y-h+6, 's'), (x-w*.3, y-h-70), (x, y-h-104), (x+w*.3, y-h-70), (x+w+28, y-h+6, 's'), (x+w*.5, y-h-20), (x, y-h-44), (x-w*.5, y-h-20)]), rgb('f4f6fb'), 'kece', 40, 20, 15)
 def tek(b, t, kam=None):
     """Halkanın içinde, göz hizasında: o da birini arar; bakışını tutan çıkmaz."""
-    a, r_, o = z_('I10'), kel('I10', 'araya'), kel('I10', 'olmadı'); so = s_('I10'); b1, b2 = sm(t, a-.10, a+.22), sm(t, r_-.02, r_+.32); b3 = sm(t, o-.12, o+.22); bx = lerp(lerp(.2, -.9, b1), .92, b2)*(1-b3)
+    a, r_, o = z_('I10'), kel('I10', 'araya'), kel('I10', 'olmadı'); so = s_('I10'); b1, b2 = sm(t, a-.10, a+.22), sm(t, r_-.02, r_+.32); b3 = sm(t, o-.12, o+.22); bk_ = b2
+    if YT[0] is not None: b1, b2, b3, bk_ = sm(t, 466.7, 467.7), sm(t, 468.0, 469.0), sm(t, 468.9, 470.2), 0.          # yeni sözde üç jest yarım saniyeye sıkışıyordu: tek kol uzanır, gözler döner
+    bx = lerp(lerp(.2, -.9, b1), .92, b2)*(1-b3)
     b.save(); kamera(b, *(kam or (960, 540, 1.04+.07*sm(t, a-.5, so+.8)))); bas(b, 'tekarka', _tek_arka, pay=60)
     for i, (x, y, s, yon) in enumerate(((190, 452, .60, 1), (470, 430, .54, 1), (1450, 432, .54, -1), (1730, 456, .60, -1))):
         g = (b1*(1-0) if yon > 0 else b2); d_ = sm(g, .45, 1.); yarim(b, 'tk%d' % i, x+2*math.sin(t+i), y+3*math.sin(t*1.2+i)+16*d_, s, yon, .15*d_, uz=1700, bak=(lerp(.75, .35, d_), lerp(0, .95, d_)), goz=lerp(1.02, .42, d_), kas=.3, cat=.1)
     y = 420+3*math.sin(t*1.6); uz_ = b1*(1-b3); K = KIM['suleyman']; yon_h = -1 if t < r_+.12 else 1
     yarim(b, 'suleyman', 960, y+20*b3, 1.10, 1, -.04*b1+.08*b2-.02*b3, uz=760, bak=(bx, .1+.35*b3), goz=lerp(1.12, .82, b3)*kirp_goz(t, o+.55), kas=.9-.5*b3, cat=-.45, gul=-.2, agiz=0.)
-    e = lerp(0, 1, uz_)*abs(lerp(-1, 1, b2)); zz = lerp(-1, 1, b2); (b.kat(sm(e, .01, .14)), kol(b, [(960+zz*168, y+226), (960+zz*lerp(210, 330, e), y+lerp(420, 330, e)), (960+zz*lerp(120, 560, e), y+lerp(560, 236, e))], 122, 74, K['kaf'], h=90, ten=K['y']['ten'], els=2.5, tut=False, a=(math.pi if zz < 0 else 0)), b.restore()) if e > .01 else None
+    e = lerp(0, 1, uz_)*abs(lerp(-1, 1, bk_)); zz = lerp(-1, 1, bk_); (b.kat(sm(e, .01, .14)), kol(b, [(960+zz*168, y+226), (960+zz*lerp(210, 330, e), y+lerp(420, 330, e)), (960+zz*lerp(120, 560, e), y+lerp(560, 236, e))], 122, 74, K['kaf'], h=90, ten=K['y']['ten'], els=2.5, tut=False, a=(math.pi if zz < 0 else 0)), b.restore()) if e > .01 else None
     for i, (x, y_, s, yon) in enumerate(((40, 640, 1.25, 1), (1880, 650, 1.28, -1))):                                        # önde sırtı dönük iki adam
         c = (rgb('4a4238'), rgb('3f4a52'))[i]; x += 6*math.sin(t*.8+i*2); b.save(); b.tasi(x, y_); b.olc(s*yon, s); bust(b, 0, 0, 1., 1, c, None, None, cap=c, ic=c, uz=560, tohum=i+3, mat='kece'); b.parca(daire(0, -6, 82, 92), rgb('6a4a34'), 'ten', 60, 40, 20); sarik(b, 0, -58, 128, 88, col=(rgb('d8c49a'), rgb('e6dcc4'))[i], tepe=c, tepeh=24, n=5, tohum=i+5); b.restore()
     b.restore(); kar_yagisi(b, t, 60, 8, ruz=-60)

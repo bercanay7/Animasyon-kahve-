@@ -185,7 +185,7 @@ def j4(b, t):
         tut = 1-sm(t, ge+.5, ge+1.)
         if sol > 0: [(b.kat(cik*sol), yaya(b, hx-60+z*96-60, hy-14+18*(z > 0), .72, 1, MEH, 80+z, t, faz=t*7+z, yur=yr, kol2=((44, 60), (80, 80))), b.restore()) for z in (-1,)]
         mus = 1. if t < t_kaybol() else 0.; gl_ = sm(t, kel('J09', 'okumuşlardı')-.15, kel('J09', 'okumuşlardı')+.25)
-        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6)) if YT[0] is None else in_*(1-sm(t, tah_an(mxx)-.05, tah_an(mxx)+.55))), ('musa', hx, hy, 1, cik*mus)):
+        for kim, X, Y, yo, al in (('mehmed', mxx, 1000, -1, in_*(1-sm(t, t_kaybol()-.2, t_kaybol()+.6)) if YT[0] is None else in_*(1-sm(t, z_('J05')+1.95, z_('J05')+2.7))), ('musa', hx, hy, 1, cik*mus)):
             if al <= 0: continue
             b.kat(al)
             eg = sm(t, t_kaybol()-.46, t_kaybol()-.10) if kim == 'musa' else 0.             # tahtırevana eğilip biner
@@ -208,11 +208,6 @@ def toz_j4(b, t):
 def t_kaybol(): return T_('J05', 'gece')+.02
 def T_uz(): return s_('J05')-.35                                                         # sarı uç uzamaya başlar
 def T_dg(): return s_('J05')+2.1                                                         # güneş doğmaya başlar
-def tah_an(x):
-    """Tahtırevanın x'e vardığı an: Mehmed perdenin ardına geçerken söner."""
-    a, b_ = t_kaybol(), s_('J05')+2.4
-    for _ in range(30): m = (a+b_)/2; a, b_ = (m, b_) if tah(m)[0] < x else (a, m)
-    return a
 def tah(t):
     """Tahtırevanın yeri, boyu."""
     x = kd(t, (z_('J05')-1.6, -560), (t_kaybol(), 1230), (t_kaybol()+1.7, 1500), (s_('J05')+1.2, 2060), (s_('J05')+2.4, 2500)); return x, kd(t, (z_('J05')-1.6, 1004), (t_kaybol(), 1000), (s_('J05')+1.2, 948), (s_('J05')+2.4, 925)), kd(t, (0, .86), (t_kaybol()+.5, .86), (s_('J05')+2., .62))
@@ -302,7 +297,7 @@ def sahne(t, S):
     if t < s_('J05')+3.:
         V = Bez(S, saydam=True)
         V.save(); kur(V, kam4(t)); V.tasi(960, 260)
-        if t < z_('J05')+2.2: (j4(V, t), toz_j4(V, t))
+        if t < z_('J05')+(2.2 if YT[0] is None else 2.75): (j4(V, t), toz_j4(V, t))
         if t > z_('J05')-1.7:
             x, y, s = tah(t); sari_uc(V, t) if t > T_uz()+.3 else None; tahtirevan(V, x, y, s, 1, t*4.6, 1., t, .7, rgb('3a4a3c'), uc=MUS if t > t_kaybol()-.15 else None, perde=.5+.3*math.sin(t*2)); V.isik(daire(x, y-250*s, 200*s), (255, 150, 60), .20*gec_(t)*(1-acil_(t)), 60); sari_uc(V, t) if t <= T_uz()+.3 else None
         V.restore(); A = ustune(A, U); A = ustune(A, V); return A, L_j(t), None
