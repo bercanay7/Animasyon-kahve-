@@ -1,5 +1,6 @@
 """I08 ve I11: Süleyman'ın sofra örtüsünde işlenmiş anı (altmış esir) ile Amasya'da iki kardeşin sofrası."""
 from yardim import *
+from saat import YT
 import s_h, s_a, s_cd
 from s_h import kf, kd, donen
 def _i():
@@ -124,6 +125,7 @@ def ekmek(b, x, y, s, a=0., parca_=0):
     b.save(); b.tasi(x, y); b.don(a); b.olc(s); P = {0: [(-104, 6), (-80, -40), (0, -62), (80, -40), (104, 6), (60, 28), (-60, 28)], 1: [(104, 6), (80, -40), (0, -62), (-34, -54, 's'), (-22, -26, 's'), (-38, -8, 's'), (-24, 26, 's'), (60, 28)], 2: [(-36, -54, 's'), (-80, -40), (-104, 6), (-60, 28), (-26, 28, 's'), (-42, -8, 's'), (-24, -26, 's')]}[parca_]; q = egri(P); b.parca(q, rgb('d9a05a'), 'kece', 92, 34, 24, ton=(0, 28, 0, -62, rgb('eec07a')))
     if parca_: b.kordon(yol([(-34, -54), (-22, -26), (-38, -8), (-24, 26)] if parca_ == 1 else [(-36, -54), (-24, -26), (-42, -8), (-26, 28)]), rgb('fbeccb'), 13, met=0, h=5)
     b.save(); b.kirp(q); [b.dikis(egri([(-70+34*k, 20), (-60+36*k, -20), (-40+34*k, -60)], False), rgb('b0743a'), 11, 7, 3.4) for k in range(5)]; b.restore(); b.restore()
+def br_(t): return sm(t, AT('akşam')+.60, AT('akşam')+1.05)                                     # Mehmed ekmeği bırakır, Musa kendine çeker
 def i11(t, S):
     s_i = _i(); T = T_ama(); so = s_('I11'); cx, cy, cz = kf(t, (T-.1, (960, 960, 3.3)), (T+.35, (960, 940, 2.9)), (T+1.75, (960, 540, 1.05)), (AT('Belki'), (960, 545, 1.12)), (AT('akşam')+.2, (985, 580, 1.42)), (so+.3, (985, 575, 1.46)), (so+1.6, (985, 575, 1.50)))
     b = Bez(S); b.save(); kamera(b, cx, cy, cz)
@@ -135,13 +137,15 @@ def i11(t, S):
     yarim(b, 'musa', 1370, 478+3*math.sin(t*1.3+1)+22*uz, .88, -1, .02*math.sin(t*.9)+.14*uz, uz=480, bak=(lerp(.85, .5, uz), lerp(lerp(.05, .55, ve*(1-gu)), .95, uz)), goz=lerp(1., .5, uz)*kirp_goz(t, 417.3, 420.0), kas=.5, cat=lerp(-.25, -.5, uz), gul=2.8*gu-.5*uz+.3)
     s_i.sofra_yan(b, 250, 1690, 800, t=t); s_i.sahan(b, 1010, 776, 84, 0); s_i.sahan(b, 1620, 776, 50, 2); s_i.sahan(b, 322, 776, 52, 1)
     ME, MU = KIM['mehmed'], KIM['musa']; tM, tU = ME['y']['ten'], MU['y']['ten']; bo = sm(t, AT('Belki')+.45, AT('Belki')+.80); EX, EY = 790, lerp(744, 672, ka); tit = 3*math.sin(t*40)*(ka > .9)*(bo < .05)
-    bx, by = lerp(EX+26*bo, 1196, ve), lerp(EY, 706, ve)-70*math.sin(math.pi*ve)*.8-24*gu; kx_, ky_ = EX-34*bo-96*ve, EY+52*ve+6*bo; al = sm(t, AT('akşam')+.10, AT('akşam')+.55); br = sm(t, AT('akşam')+.60, AT('akşam')+1.05)       # al: Musa uzanır; br: Mehmed bırakır
-    kol(b, [(1500, 670), (1540, 812), (lerp(1430, 1330, al), lerp(778, by+44, al))], 86, 52, MU['kaf'], h=98, ten=tU, els=1.9, tut=False, a=3.2)
+    bx, by = lerp(EX+26*bo, 1196 if YT[0] is None else 1086+110*br_(t), ve), lerp(EY, 706, ve)-70*math.sin(math.pi*ve)*.8-24*gu; kx_, ky_ = EX-34*bo-96*ve, EY+52*ve+6*bo; al = sm(t, AT('akşam')+.10, AT('akşam')+.55); br = br_(t)       # al: Musa uzanır; br: Mehmed bırakır
+    kol(b, [(1500, 670), (1540, 812), (lerp(1430, 1330 if YT[0] is None else bx+112, al), lerp(778, by+44, al))], 86, 52, MU['kaf'], h=98, ten=tU, els=1.9, tut=False, a=3.2)
+    uz_ = lambda h: kol(b, [(1270, 670), (1256, 806), (lerp(1310, bx+(46 if YT[0] else 40), al), lerp(780, by+(6 if YT[0] else 40), al))], 86, 52, MU['kaf'], h=h, ten=tU, els=1.9, tut=False, a=3.4)
+    if YT[0]: uz_(90)
     if bo <= 0: ekmek(b, EX, EY, 1.25, tit*.006)
     else: ekmek(b, kx_, ky_, 1.25, -.22*bo, 2); ekmek(b, bx, by, 1.25, .16*bo*(1-ve), 1)
     e2 = (lerp(lerp(lerp(880, 872, ka), bx+34, bo), 900, br), lerp(lerp(lerp(776, 712, ka), by+36, bo), 772, br)); kol(b, [(700, 660), (lerp(lerp(790, 940, ve), 800, br), lerp(lerp(806, 800, ve), 812, br)), e2], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.25)
-    kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); kol(b, [(1270, 670), (1250, 812), (lerp(1310, 1236, al), lerp(780, by+40, al))], 86, 52, MU['kaf'], h=132, ten=tU, els=1.9, tut=False, a=3.4)
-    [adlik(b, ad, x, 912, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]; b.restore(); return b, AMA_L
+    kol(b, [(440, 660), (476, 806), (kx_-92, ky_+34)], 88, 54, ME['kaf'], h=130, ten=tM, els=2.0, tut=False, a=-.35); (uz_(132) if YT[0] is None else None)
+    [adlik(b, ad, x if YT[0] is None else (1640 if ad == 'Musa' else 318), 912 if YT[0] is None else 330, c, sm(t, a, a+.5)*(1-sm(t, AT('Altı')-.3, AT('Altı')+.1)), 46) for ad, x, c, a in (('Musa', 1370, MUS, AT('Musa')-.1), ('Mehmed', 580, MEH, AT('Mehmed')-.1))]; b.restore(); return b, AMA_L
 def sahne8(t, S):
     """I08 başından I11 sonuna: (dizi, ışık)."""
     T = T_ama()

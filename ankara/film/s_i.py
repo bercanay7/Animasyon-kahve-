@@ -1,5 +1,6 @@
 """I: Süleyman. Sofra, kayık, kar, hamam, sakal; kar sofra örtüsü olur. (İkinci örtü.)"""
 from yardim import *
+from saat import YT
 import s_h
 from s_h import kf, kd, donen, yama_say, tul_
 import s_cd
@@ -50,9 +51,9 @@ def sehir_tabak(b, x, y, s, ne, t):
 def yudum(t): a = T_('I01', 'iyi'); return sm(t, a-.2, a+.3)*(1-sm(t, a+1.0, a+1.4))
 def i1(b, t, oda=True):
     T = T0(); a = T_('I01', 'Şairleri'); c = T_('I01', 'sofrası'); h = T_('I01', 'hamamı'); d = T_('I01', 'Bir ara'); br, an = T_('I01', "Bursa'yı"), T_('I01', "Ankara'yı"); al = T_('I01', 'aldı'); so = s_('I01')
-    cx, cy, cz = kf(t, (T+.6, (960, 540, 1.0)), (a-.5, (960, 560, 1.10)), (a+.1, (520, 560, 1.45)), (c-.2, (560, 570, 1.45)), (c+.35, (960, 700, 1.75)), (h-.2, (1010, 690, 1.75)), (h+.4, (1390, 520, 1.38)), (d-.1, (1360, 520, 1.36)), (d+.6, (960, 560, 1.22)), (so+.1, (960, 545, 1.16)), (z_('I08')-.15, (965, 470, 1.86)), (T_ort()-.45, (965, 466, 1.92)), (T_ort()+.35, (960, 984, 3.7))); cx, cy, cz = sinir(cx, cy, cz, -40, 1960)
+    cx, cy, cz = kf(t, (T+.6, (960, 540, 1.0)), (a-.5, (960, 560, 1.10)), (a+.1, (520, 560, 1.45)), (c-.2, (560, 570, 1.45)), (c+.35, (960, 700, 1.75)), (h-.2, (1010, 690, 1.75)), (h+.4, (1390, 520, 1.38) if YT[0] is None else (1235, 510, 1.40)), (d-.1, (1360, 520, 1.36) if YT[0] is None else (1235, 508, 1.50)), (d+.6, (960, 560, 1.22)), (so+.1, (960, 545, 1.16)), (z_('I08')-.15, (965, 470, 1.86)), (T_ort()-.45, (965, 466, 1.92)), (T_ort()+.35, (960, 984, 3.7))); cx, cy, cz = sinir(cx, cy, cz, -40, 1960)
     b.save(); kamera(b, cx, cy, cz); bas(b, 'igok', _i_gok, 1.3, pay=60)
-    if h-.9 < t < d+1.: k = sm(t, h-.7, h+.1)*(1-sm(t, d+.1, d+.8)); hamam_kubbe(b, 1880, 700+330*(1-k), t)
+    if h-.9 < t < d+1.: k = sm(t, h-.7, h+.1)*(1-sm(t, d+.1, d+.8)); hamam_kubbe(b, 1880, 700+330*(1-k), t) if YT[0] is None else (b.save(), b.tasi(1262, 640+420*(1-k)), b.olc(1.16), hamam_kubbe(b, 0, 0, t), b.restore())
     bas(b, 'ibahce', _i_bahce, 1.2, pay=60); golgelik(b, t); so_ = .6+.4*math.sin(t*3.2); g = .55+.45*sm(t, T, T+1.); kah = max(sm(t, z_('I01')+.7, z_('I01')+1.1)*(1-sm(t, a, a+.5)), sm(t, al-.1, al+.2)); su = 7*abs(math.sin(t*10))*kah
     minder_ot(b, 960, 800, 330, rgb('24507a')); [minder_ot(b, x, 812, 190, c_) for x, c_ in ((380, rgb('6a7a3a')), (1540, rgb('8a4a66')))]
     # şair ve sazcı
@@ -65,7 +66,7 @@ def i1(b, t, oda=True):
     for i, (q, xa, xb) in enumerate(((ta[0], -260, 640), (ta[1], 2200, 1290))):
         if q > 0: x = lerp(xa, xb, 1-(1-q)**2); sehir_tabak(b, x, 756+4*math.sin(t*30)*math.sin(math.pi*q), 1., i, t)
     l_, r_ = sm(ta[0], .35, 1.), sm(ta[1], .35, 1.); e = (lerp(lerp(860, 1000, yu), 806, l_), lerp(lerp(735, 640, yu), 748, l_)); kol(b, [(1160, 700), (1186+22*r_, 806), (lerp(1066, 1116, r_), 746)], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1, a=3.0); kol(b, [(760, 700), (752-20*l_, 804), e], 92, 58, SUL, h=108, ten=KIM['suleyman']['y']['ten'], els=2.1); (b.parca(egri([(e[0]-10, e[1]-76, 's'), (e[0]+60, e[1]-76, 's'), (e[0]+46, e[1]-14), (e[0]+30, e[1]+4, 's'), (e[0]+12, e[1]+4, 's'), (e[0]+2, e[1]-14)]), ALTIN, 'sirma', 100, 14, 12) if yu > .02 else None)
-    adlik(b, 'Süleyman', 960, 906, SUL, sm(t, z_('I01')+.1, z_('I01')+.65)*(1-sm(t, z_('I01')+2.3, z_('I01')+2.6)), 50); b.restore()
+    adlik(b, 'Süleyman', *((960, 906) if YT[0] is None else (1226, 300)), SUL, sm(t, z_('I01')+.1, z_('I01')+.65)*(1-sm(t, z_('I01')+2.3, z_('I01')+2.6)), 50); b.restore()
 def hamam_kubbe(b, x, y, t):
     """Bahçenin ucundaki hamam: kubbesi delik delik, bacasından buhar."""
     b.save(); b.tasi(x, y); b.parca(dik(-230, -150, 230, 80, 4), rgb('d9c4a0'), 'keten', 24, 20, 12, dokuH=.4); g = egri([(-190, -150, 's'), (-180, -250), (-100, -340), (0, -366), (100, -340), (180, -250), (190, -150, 's')]); b.parca(g, rgb('8f97aa'), 'kadife', 30, 80, 44); [b.parca(daire(dx, dy, 13), rgb('ffe6a8'), 'atlas', 46, 7, 5) for dx, dy in ((-100, -230), (-34, -260), (34, -260), (100, -230), (-66, -300), (0, -318), (66, -300), (-130, -180), (130, -180), (0, -200))]; b.parca(egri([(-44, 82, 's'), (-44, -40), (0, -84), (44, -40), (44, 82, 's')]), rgb('4a2c30'), 'bez', 32, 8, -4)
