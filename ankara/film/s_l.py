@@ -135,8 +135,10 @@ def serit_cam(t):
         if t < c: u = sm(t, a, c); return tuple(lerp(x, y, u) for x, y in zip(p, q))
     return A[-1][1]
 L4Z = 8.36                                                                                 # küçük otağdan l4'ün otağına
+KAM = [None]                                                                               # v6: n_kosova kamerayı kendi sürer
 def _yak_cam(t):
     """L03 sonu: kamera uzaktaki otağa koşar."""
+    if KAM[0]: return KAM[0], 0.
     c = serit_cam(t); u = sm(t, T_l4(), T_l4()+1.0)
     if u <= 0: return c, 0.
     z = math.exp(lerp(math.log(c[2]), math.log(L4Z*1.5), u)); w = (1/z-1/c[2])/(1/(L4Z*1.5)-1/c[2]); return (lerp(c[0], MX-12, w), lerp(c[1], MY-16.5, w), z), u

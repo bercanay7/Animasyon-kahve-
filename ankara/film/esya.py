@@ -32,7 +32,7 @@ def cadir(b, x, y, s=1., col=KIZIL, isik=0., tohum=1, tepe=ALTIN):
     if isik: b.isik(k, (255, 176, 80), .75*isik, 3); b.isik(egri([(-110, -4), (-100, -110), (100, -110), (110, -4)]), (255, 130, 60), .16*isik, 26)
     b.parca(daire(0, -266, 9), ALTIN, 'sirma', 14, 6, 6, ol=.6); b.restore()
 PARCA = [3]                                                                              # tahtırevanın çizilen parçaları: 1 atlar ve sırıklar, 2 kutu, 3 ikisi (s_f geçişleri ayırır)
-def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, uc=None, perde=0., at1=DORU, at2=KIR, sus=ALTIN, bas=(.05, .10), kalkik=0., aortu=None):
+def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, uc=None, perde=0., at1=DORU, at2=KIR, sus=ALTIN, bas=(.05, .10), kalkik=0., aortu=None, ici=None):
     """İki at arasında, iki uzun sırık üstünde perdeli kutu. uc: perdeden sarkan kumaşın rengi; perde: esinti (0-1); kalkik: öndeki perdenin açılması."""
     sal = 2.6*math.sin(2*faz)*yur; b.save(); b.tasi(x, y); b.olc(s*yon, s)
     def sirik(uzak): P = [(-770, -196+sal*.5), (0, -186+sal), (600, -196+sal*.5)]; p = serit(ornek(P, 30), 13); b.parca(p, kar(KAHVE, SIYAH, .35 if uzak else 0), 'iplik', 4 if uzak else 20, 6, 6); [b.kordon(yol([(X-2, -206), (X+6, -180)]), sus, 6) for X in (-756, -172, 172, 586)] if not uzak else None
@@ -46,6 +46,7 @@ def tahtirevan(b, x, y, s=1., yon=1, faz=0., yur=1., t=0., isik=.6, col=BORDO, u
     k = dik(-128, -372, 128, -300, 8); b.parca(k, kar(SIYAH, SAFRAN, .25+.5*isik), 'bez', 19, 8, 0, kal=.3); 
     if isik: b.isik(k, (255, 170, 80), .62*isik, 3)
     L = skia.Path(); [(L.moveTo(-128+i*21.4, -372), L.lineTo(-128+i*21.4-34, -300), L.moveTo(-128+i*21.4, -372), L.lineTo(-128+i*21.4+34, -300)) for i in range(13)]; b.save(); b.kirp(k); b.ip(L, KAHVE, 5.5, 1., 3., .3); b.restore(); b.kordon(k, sus, 6, h=3)
+    if ici: ici(b)                                                                        # açılan perdenin ardında görünen
     # perde: iki kanat, dolgun kıvrımlı
     for z in (-1, 1):
         d = 46*kalkik; e_ = perde*(16+9*math.sin(t*2.2+z)); I = (z*(4+d*1.9), -120+e_*.2-40*kalkik); p = egri([(z*150, -298, 's'), (z*2, -298, 's'), (z*(3+d), -210), (*I, 's'), (z*80+e_*.6, -106), (z*(158)+e_*.3, -112, 's'), (z*154, -210)]); b.parca(p, col, 'kadife', 22, 30, 14, kal=.62); [b.kivrim([(z*(22+27*i), -298), (z*(24+27*i+d*.6*(1-i/5))+e_*.2, -200), (z*(20+29*i+d*.9*(1-i/5))+e_*.6, -108)], 15, 12, p) for i in range(5)]; b.kordon(egri([(z*2, -298), (z*(3+d), -210), I], False), sus, 5.5, h=2.8); sacak(b, [I, (z*80+e_*.6, -106), (z*158+e_*.3, -112)], sus, 20, 22, 4)
