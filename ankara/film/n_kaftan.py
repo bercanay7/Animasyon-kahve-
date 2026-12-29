@@ -68,7 +68,9 @@ def otag(b, t):
 OTL = isik_((-.42, -.74, .56), (.96, .84, .66), (.24, .24, .27), (.08, .07, .06), [(960, 330, 700, 560, (.42, .30, .14))], (960, 300, 1500, ((255, 206, 140), (120, 130, 130), (30, 50, 66)), (0, .45, 1), .7), 1.06, ruz=.3)
 def otag_isik(t): a = K9('otuz')-.5; L = harman(OTL, isik_((-.42, -.70, .56), (1.12, .98, .78), (.30, .30, .33), (.10, .08, .06), [(960, 330, 700, 560, (.22, .16, .08))], (960, 420, 1500, ((255, 226, 170), (236, 176, 126), (80, 100, 130)), (0, .45, 1), .8), 1.02, ruz=.4), sm(t, a, a+.8)); return L
 # ---- kılıcın ağzı: içinde iki kardeş
-def agiz_yolu(): return ornek([(40, 700), (360, 676), (960, 612), (1500, 528), (1830, 462)], 60)
+def agiz_yolu(): return ornek([(46, 930), (330, 822), (700, 716), (1120, 625), (1580, 540)], 80)
+_W = ornek([(0, 2), (30, 78), (90, 176), (170, 268), (290, 352), (430, 384), (620, 352), (1000, 330)], 300)
+def agiz_en(n): return np.interp(np.linspace(0, 1000, n), _W[:, 0], _W[:, 1])               # ucu genişleyen eğri kılıç
 def _kar_yer(b):
     gok(b, 960, 0, rgb('d9803e'), rgb('f4bd68'), 26, None, 12, tohum=66, ton=.05); P = [(-60, 720), (500, 700), (1100, 726), (1980, 696)]; q = tepe(b, P, rgb('b0703c'), h=10, kabH=18); tarla(b, q, P, 117, rgb('bd8246'), rgb('8f5632'), 12, 120, .8, .2)
 def carpis(b, t):
@@ -83,18 +85,22 @@ def carpis(b, t):
         e = (u-.5)*per
         if 0 < e < .5: [b.ip(yol([(960+math.cos(a)*(20+320*e), 430+math.sin(a)*(20+320*e)), (960+math.cos(a)*(60+420*e), 430+math.sin(a)*(60+420*e))]), rgb('fff0b0'), 8*(1-e/.5)+1, 1., 5, .3) for a in np.arange(0, 6.28, .7)]
 def agiz(b, t):
-    T = T_kil(); u = sm(t, T, y1('F10')+1.2); b.save(); kamera(b, 960, 560, 1.02+.05*u); so = 6*math.sin(t*1.4)
-    # arkada Musa'nın gövdesi: kaftan, kuşak
-    b.parca(tum(), kar(MUS, SIYAH, .10), 'kadife', 0, 1, 0); b.parca(yol([(700, -80), (1010, -80), (1060, 1200), (770, 1200)], True), FIL, 'atlas', 8, 16, 8); [b.kivrim([(x, -60), (x+30*math.sin(i), 500), (x+60*math.sin(i*2.), 1160)], 60, 26) for i, x in enumerate((90, 330, 560, 1230, 1500, 1800))]; [b.parca(yol([(x0, -80), (x1, -80), (x1+z*90, 1200), (x0+z*70, 1200)], True), KAFT, 'kadife', 16, 50, 26) for x0, x1, z in ((-80, 520, -1), (1200, 2040, 1))]; [b.kordon(yol([(x, -80), (x+z*80, 1200)]), ALTIN, 20, h=10) for x, z in ((520, -1), (1200, 1))]
-    p = egri([(-80, 760+so), (960, 820+so), (2000, 760+so), (2000, 990+so), (960, 1050+so), (-80, 990+so)]); b.parca(p, KIREM, 'atlas', 24, 50, 30); [b.kivrim([(-60, 800+44*i+so), (960, 862+44*i+so), (1980, 800+44*i+so)], 18, 11, p) for i in range(5)]
-    # kılıç kayarak girer; ağzında yansıma
-    k = 1-(1-ln(t, T-.1, T+.8))**2.6; b.save(); b.tasi(lerp(2300, 0, k), lerp(-420, 0, k)+so*.5); P = agiz_yolu(); w = np.interp(np.linspace(0, 1, 60), [0, .05, .14, .30, .6, 1], [6, 150, 300, 420, 452, 440]); A = serit(P, w); b.parca(A, rgb('dfe6ee'), 'atlas', 70, 26, 20, dokuH=0); I = serit(P[3:]+np.array([0, 8]), np.maximum(8, w[3:]-74)); [b.parca(serit(np.array(q, float), k), c, m, h, 20, 16) for q, k, c, m, h in (([[1815, 190], [1880, 730]], 74, ALTIN, 'sirma', 96), ([[1870, 455], [2300, 350]], 150, rgb('3a2030'), 'kadife', 88))]; [b.parca(daire(x, y, 46), ALTIN, 'sirma', 100, 22, 18) for x, y in ((1812, 180), (1884, 742))]; b.save(); b.kirp(I); g = K10('kardeşleri')-.9; a = sm(t, g, g+.7); at_ = sm(t, T+.30, T+.85)
-    if at_ > 0 and a < 1: b.save(); b.tasi(980, 600); b.don(-.075); b.kat(at_); b.parca(dik(-1200, -500, 1200, 500), rgb('27616b'), 'kadife', 72, 20, 4); bk = lerp(-.2, -.75, sm(t, K10('ona')-.2, K10('ona')+.1)); yarim(b, 'timur', 40, -40+3*math.sin(t*1.5), 1.05, -1, .02*math.sin(t*1.1), uz=900, bak=(bk, .25), cat=.5, kas=.1, goz=.95*kirp_goz(t, K10('adam')+.2)); b.restore(); b.restore()
-    if a > 0: b.save(); b.tasi(960, 600); b.don(-.075); b.olc(.86); b.tasi(-960, -560); b.kat(a); bas(b, 'kkar', _kar_yer, 1., pay=300); carpis(b, t); b.restore(); b.restore()
+    """Kılıç Musa'nın belinde, eli kabzasında; ağzında önce Timur, sonra iki kardeş yansır."""
+    T = T_kil(); u = sm(t, T, y1('F10')+1.2); b.save(); kamera(b, lerp(985, 850, u), lerp(560, 640, u), 1.02+.13*u); so = 6*math.sin(t*1.4)
+    b.parca(dik(-200, -200, 2120, 1280), kar(MUS, SIYAH, .10), 'kadife', 0, 1, 0); b.parca(yol([(700, -200), (1010, -200), (1060, 1300), (770, 1300)], True), FIL, 'atlas', 8, 16, 8); [b.kivrim([(x, -60), (x+30*math.sin(i), 500), (x+60*math.sin(i*2.), 1160)], 60, 26) for i, x in enumerate((90, 330, 560, 1230, 1500, 1800))]; [b.parca(yol([(x0, -200), (x1, -200), (x1+z*90, 1300), (x0+z*70, 1300)], True), KAFT, 'kadife', 16, 50, 26) for x0, x1, z in ((-280, 520, -1), (1200, 2240, 1))]; [b.kordon(yol([(x, -200), (x+z*80, 1300)]), ALTIN, 20, h=10) for x, z in ((520, -1), (1200, 1))]
+    p = egri([(-280, 96+so), (960, 170+so), (2200, 96+so), (2200, 330+so), (960, 404+so), (-280, 330+so)]); b.parca(p, KIREM, 'atlas', 24, 50, 30); [b.kivrim([(-260, 140+44*i+so), (960, 214+44*i+so), (2180, 140+44*i+so)], 18, 11, p) for i in range(5)]
+    k = 1-(1-ln(t, T-.1, T+.8))**2.6; b.save(); b.tasi(lerp(1500, 0, k), lerp(-300, 0, k)+so*.5); P = agiz_yolu(); w = agiz_en(len(P)); A = serit(P, w); b.parca(A, rgb('dfe6ee'), 'atlas', 70, 26, 20, dokuH=0); I = serit(P[5:]+np.array([0, 6]), np.maximum(6, w[5:]-58))
+    b.save(); b.kirp(I); g = K10('kardeşleri')-.9; a = sm(t, g, g+.7); at_ = sm(t, T+.30, T+.85)
+    if at_ > 0 and a < 1: b.save(); b.tasi(820, 690); b.don(-.17); b.kat(at_); b.parca(dik(-1200, -500, 1200, 500), rgb('3c7680'), 'kadife', 72, 20, 4); bk = lerp(-.2, -.75, sm(t, K10('ona')-.2, K10('ona')+.1)); yarim(b, 'timur', 0, -22+3*math.sin(t*1.5), .84, -1, .02*math.sin(t*1.1), uz=900, bak=(bk, .25), cat=.5, kas=.1, goz=.95*kirp_goz(t, K10('adam')+.2)); b.restore(); b.restore()
+    if a > 0: b.save(); b.tasi(856, 720); b.don(-.19); b.olc(.74); b.tasi(-960, -590); b.kat(a); bas(b, 'kkar', _kar_yer, 1., pay=500); carpis(b, t); b.restore(); b.restore()
+    # çeliğin kendi ışığı yansımanın üstünde kalır: kılıç olduğu unutulmaz
+    n = P[6:]; ww = w[6:]; b.boya(serit(n+np.stack([ww*0, -ww*.30], 1), 26), (255, 255, 255), .42, 7); b.boya(serit(n+np.stack([ww*0, ww*.33], 1), 20), (255, 255, 255), .30, 9); [b.boya(yol([(x, 300), (x+70, 300), (x-70, 1100), (x-140, 1100)], True), (240, 246, 255), .20, 16) for x in (420, 1330, 1500)]
     for q in (g-.05, y1('F10')+.35):                                                       # pırıltı ağız boyunca geçer
         v = ln(t, q, q+.95)
-        if 0 < v < 1: X = lerp(-500, 2400, v); b.isik(yol([(X, 200), (X+150, 200), (X-60, 1000), (X-210, 1000)], True), (255, 255, 250), .85, 40); b.isik(yol([(X+230, 200), (X+270, 200), (X+60, 1000), (X+20, 1000)], True), (255, 255, 250), .6, 14)
-    b.restore(); b.ip(yol(P+np.stack([w*0, -w/2+26], 1)), rgb('8fa2b8'), 7, 1., 3, .3); b.ip(yol(P+np.stack([w*0, w/2-20], 1)), rgb('ffffff'), 5, 1., 3, .3); b.restore(); b.restore()
+        if 0 < v < 1: X = lerp(-500, 2400, v); b.isik(yol([(X, 200), (X+150, 200), (X-60, 1100), (X-210, 1100)], True), (255, 255, 250), .85, 40); b.isik(yol([(X+230, 200), (X+270, 200), (X+60, 1100), (X+20, 1100)], True), (255, 255, 250), .6, 14)
+    b.restore(); b.ip(yol(P+np.stack([w*0, -w/2+20], 1)), rgb('8fa2b8'), 7, 1., 3, .3); b.ip(yol(P+np.stack([w*0, w/2-14], 1)), rgb('ffffff'), 5, 1., 3, .3)
+    b.save(); b.tasi(1580, 540); b.don(-.19); b.parca(egri([(14, -46), (380, -40), (430, -60), (440, 44), (380, 44), (14, 50)]), rgb('3a2030'), 'kadife', 88, 20, 16); [b.kordon(yol([(60+62*i, -44), (84+62*i, 46)]), ALTIN, 7, h=4) for i in range(6)]; b.parca(egri([(-22, -236), (22, -236), (26, 0), (22, 240), (-22, 240), (-26, 0)]), ALTIN, 'sirma', 96, 20, 16); [b.parca(daire(0, y_, 40), ALTIN, 'sirma', 100, 22, 18) for y_ in (-246, 250)]; b.restore()
+    K_ = KIM['musa']; kol(b, [(2240, -60), (2230, 330), (1836, 470)], 250, 150, K_['kaf'], 'kadife', 118, ten=K_['y']['ten'], els=3.7, a=math.pi-.1); b.restore(); b.restore()
 AGL = isik_((-.44, -.70, .55), (1.10, .94, .74), (.30, .29, .32), (.12, .10, .08), [], (960, 300, 1500, ((255, 226, 170), (190, 150, 110), (60, 60, 80)), (0, .45, 1), .5), 1.02, ruz=.2)
 def sahne(t, S):
     b = Bez(S)

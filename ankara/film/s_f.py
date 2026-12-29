@@ -130,7 +130,7 @@ def konak(b, t):
     b.parca(et, kar(K['kaf'], SIYAH, .06), 'kadife', 74, 30, 20); [b.kivrim([(mx+k*30, KY_-26), (mx+k*62, KY_+4), (mx+k*92, KY_+44)], 14, 9, et) for k in (-1, 0, 1)]; b.kordon(egri([(mx-128, KY_+50), (mx, KY_+64), (mx+128, KY_+50)], False), ALTIN, 6)
     kol(b, [(mx-46, my+62+so), (mx-76, my+118+so), (mx-10, KY_-26)], 40, 27, K['kaf'], 'kadife', 96, ten=K['y']['ten'], els=.95, a=.3); b.restore()
     if e8 > 0:                                                                             # perdeden yaşlı bir el: omza konur
-        X, Y_ = lerp(26, mx+48, e8), lerp(KY_-190, my+58+so, e8); b.save(); b.kirp(dik(-400, KY_-292, 22, KY_)); kol(b, [(70, KY_-226), (44, lerp(KY_-206, KY_-196, e8)), (X, Y_-6*math.sin(math.pi*e8))], 34, 25, rgb('5e1626'), 'kadife', 120, ten=KIM['bayezid']['y'].get('ten', TEN), manset=ALTIN, els=1.02, a=math.pi-.35); b.restore()
+        X, Y_ = lerp(26, mx+48, e8), lerp(KY_-190, my+58+so, e8); b.save(); b.kirp(dik(-400, KY_-292, 22, KY_) if YT[0] is None else yol([(-400, KY_-292), (1, KY_-292), (30, KY_-120), (30, KY_), (-400, KY_)], True)); kol(b, [(70, KY_-226), (44, lerp(KY_-206, KY_-196, e8)), (X, Y_-6*math.sin(math.pi*e8))], 34, 25, rgb('5e1626'), 'kadife', 120, ten=KIM['bayezid']['y'].get('ten', TEN), manset=ALTIN, els=1.02, a=math.pi-.35); b.restore()
     b.restore(); return cx, cy, z
 KONAK_L = isik_((.40, -.70, .56), (.52, .56, .84), (.20, .22, .36), (.05, .05, .09), [], (1500, 200, 1500, ((130, 146, 200), (74, 88, 146), (30, 38, 82)), (0, .45, 1), .6), 1.14, parla=.7, ruz=.45)
 def konak_isik(t, q):
